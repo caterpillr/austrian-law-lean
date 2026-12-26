@@ -169,3 +169,55 @@ Die Wortvergleichstabelle des Autors trifft im Übrigen zu.
 - Entscheidungen überwiegend als Rechtssätze gelesen, nicht im Volltext.
 - Suche beim VfGH zu § 212a nicht abgeschlossen.
 - Die vom Autor genannten überlebenden Mutanten mit Monat 0 nicht nachgestellt.
+
+## Erledigung
+
+Stand 26. Dezember 2026. Jeder Befund ist am Normtext geprüft.
+
+| Befund | Erledigung |
+| --- | --- |
+| K1.1 | `verfahrenshilfe` mit rechtlichen und tatsächlichen Schwierigkeiten und der Fähigkeit zur Selbstvertretung; eine einfache Rechtsfrage allein ergibt nie `nein`. Spannung (Höchstgericht) mit VfGH G 302/2019 und E 2851/2018, Frage und Befund angepasst. |
+| K1.2 | `einbringungsmassnahmenGesperrt` ersetzt `einhebungAufgehalten`; die Beschwerde ist keine Eingabe. Aussetzungsantrag (§ 230 Abs 6), bewilligte Aussetzung, Zahlungserleichterung und Vollstreckungsbescheid sind Eingaben. |
+| K1.3 | `nachantragWirksam`: `ja` nur für die Abgabenbehörde, für andere Parteien innerhalb der Frist `offen`. |
+| K1.4 | `zunaechstBerichterstatter` nach den aufgezählten Erledigungen; Aufhebung nach § 278 und Erkenntnis `nein`. |
+| K1.5 | `giltBeiMassnahmen .p260a` ist `true`. |
+| K1.6 | Befund und Befundseite: Rechtsirrtum nicht nach § 293, übernommene offensichtliche Irrtümer aber nach § 293b. |
+| K1.7 | Eigener Kalender entfernt, `FinStrG.CovidFristen.kalender2020` verwendet. |
+| K1.8 | Zeitgrenze des § 302 mit § 209a Abs 2 (`zeitgrenze302`); `folge295` kennt `.verfristet`; Frage „Ja, grundsätzlich bis zur Verjährung“. |
+| K2.1 | §§ 293, 293a, 293b, 294, 295, 295a erhalten die Zeitgrenze als Eingabe; § 293 zusätzlich ein Jahr ab Rechtskraft (`zeit293`). |
+| K2.2 | Bloßer Vorbehalt `offen`; `rueckwirkendOhneZustimmung` verlangt Abs 1. |
+| K2.3 | `aussichtslosOderMutwillig` ist `Wertung`, außerhalb der Beispiele `offen`. |
+| K2.4 | `antragNichtVerfrueht` mit Anlass; bei Säumnis erst nach dem letzten Fristtag. |
+| K2.5 | Umbenannt in `ersteNachfristZulaessig`. |
+| K2.6 | Ablehnung an falscher Stelle und Fortsetzungsantrag gegen einen Gerichtsbeschluss `offen`. |
+| K2.7 | Parameter `andersOderUnterblieben`. |
+| K2.8 | `befugt` (§§ 257 oder 259), `zuVerstaendigen` verlangt Zerlegung oder Zuteilung, `erkenntnisGesperrt258`, `gegenstandslos261 .sonst` `offen`; `antrag295_4` verlangt die Form eines Feststellungsbescheids, Antrag vor Rechtskraft `offen`. |
+| K2.9 | Eingabe `anhaengig`; hängt das Ende vom Neubeginn ab (30. April oder 1. Mai), `none`. Sätze mit Präfix `bao254_` usw. |
+| K3.1 | Neues Modul `BAO/Klaglosstellung289`; Fünfjahresfrist als Höchstfrist (freier Tag `offen`). |
+| K3.2 | Unmögliche Eingaben ergeben `none`; `mehrheitsbetrag` verlangt absteigende Beträge. |
+| K3.3 | `vorlageantragEinbringung` (§ 249 Abs 1), `wirtschaftlichBeteiligt` und `mittelFehlenJuristisch` (§ 292 Abs 3 und 4), § 295 Abs 4 Satz 4 in `verjaehrungHindertNicht` (Lesart, im Modulkopf genannt). |
+| K3.4 | Alle geänderten Module und die Fragen mit `tools/zitate.py` online geprüft. |
+| K4.1 | Wortlaut des Rechtssatzes eingesetzt. |
+| K4.2 | ECLI und Datum nach den RIS-Datensätzen. Abweichend vom Review: VwGH 2013/13/0090 hat auch einen Rechtssatz `X01` (21. September 2016); er ist jetzt zitiert. |
+| K4.3 | Abfragen ohne Absatzangabe wiederholt, Gericht, Suchform und Trefferzahl genannt. |
+| K4.4 | § 323c Abs 1 wörtlich. |
+| K4.5 | `J00` gestrichen; Stammrechtssatz-Verweise gekennzeichnet. |
+| K4.6 | „Im Rahmen derselben Sache“ in Frage, Befund und Modul, mit VwGH Ra 2020/13/0012 und Ra 2024/15/0034. |
+
+**Zitate** (`tools/zitate.py`, online; Zahl der »…«-Zitate je Datei, nicht gefunden: keines): `Beschwerdewirkung254` 6, `Vorlage262` 5, `Gerichtsverfahren268` 0, `Verhandlung274` 1, `Entscheidung278` 3, `Saeumnisbeschwerde283` 1, `Berichtigung293` 1, `Klaglosstellung289` 2, Fragen 0.
+
+**Offen:** VwGH Ra 2025/13/0107.L04 ist nur nach den Normangaben zitiert, der Text nicht gelesen (Abrufgrenze). § 302 wird auch im Paket zu §§ 299 und 302 gerechnet, § 323c auch im Paket zu §§ 323c und 323e; beides beim Zusammenführen vereinheitlichen. Kein `lake build AustrianLawLean`, kein Gate.
+
+**Mutation** (nur geänderte und neue Definitionen, `-j 1`, Stand nach den ergänzten Beispielen):
+
+| Modul | gültig | getötet | überlebt |
+| --- | --- | --- | --- |
+| Beschwerdewirkung254 | 79 | 78 | 1 |
+| Vorlage262 | 5 | 5 | 0 |
+| Gerichtsverfahren268 | 68 | 68 | 0 |
+| Verhandlung274 | 15 | 14 | 1 |
+| Saeumnisbeschwerde283 | 47 | 47 | 0 |
+| Berichtigung293 | 75 | 75 | 0 |
+| Klaglosstellung289 | 17 | 17 | 0 |
+
+Beide Überlebenden sind gleichwertig: In `letzterTag323c` steht `tagNr 2020 5 0` (der 30. April) in einem Zweig, der nur erreicht wird, wenn beide Tage dasselbe Ende ergeben; in `nachantragWirksam` ergibt `tagNr 2026 0 1` denselben Stichtag wie der 1. Jänner 2026.

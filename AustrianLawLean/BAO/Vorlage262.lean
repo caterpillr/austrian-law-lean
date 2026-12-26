@@ -40,14 +40,14 @@ Zitate:
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Frühjahr 2020:** Die Frist für den Vorlageantrag (§ 264) läuft vor der Abgabenbehörde und war nach § 323c
-Abs 1 BAO unterbrochen (`vorlageantragEnde323c`, siehe `BAO.Beschwerdewirkung254.letzterTag323c`). Ob die zwei
+Abs 1 BAO unterbrochen, wenn das Verfahren anhängig war (`vorlageantragEnde323c`, siehe
+`BAO.Beschwerdewirkung254.letzterTag323c`). Ob die zwei
 Monate des § 264 Abs 6 eine solche Frist sind, ist offen.
 
 ## Rechtsprechung
 
-Abfrage am 26. Dezember 2026: `ris.py judikatur "BAO §262 Abs2" --gericht Vwgh` (6 Treffer), `"BAO §264 Abs3"`
-(6 Treffer); gelesen die folgenden. Zu §§ 263, 265 bis 267 ergab die Abfrage ohne Absatz keinen Treffer, mit
-Absatz wurde nicht abgefragt.
+Abfrage am 26. Dezember 2026 beim VwGH, Rechtssätze, Norm ohne Absatzangabe: §262 44 Treffer, §263 37,
+§264 33, §265 23, §266 3, §267 1. Nicht alle Treffer sind gelesen; angeführt sind die folgenden.
 * **VwGH Fr 2021/16/0005** (ECLI:AT:VWGH:2022:FR2021160005.F01): »Die in § 262 Abs. 2 lit. a und lit. b BAO angeführten Voraussetzungen für das Unterbleiben einer Beschwerdevorentscheidung müssen kumulativ erfüllt sein« (deckt `BAO.Beschwerde.bveStatus`).
 * **VwGH Ra 2020/13/0041** (ECLI:AT:VWGH:2022:RA2020130041.L01): »Ist die Beschwerdevorentscheidung - von den in § 262 Abs. 2 bis 4 BAO normierten Ausnahmen abgesehen - noch nicht erlassen, besteht auch keine Entscheidungspflicht des BFG über ihm vorgelegte Beschwerden« (Entscheidungspflicht, siehe `BAO.Saeumnisbeschwerde283.entscheidungsfristStart`).
 * **VwGH Ra 2021/15/0072** (ECLI:AT:VWGH:2022:RA2021150072.L01): »Wird nach dem Ergehen der Beschwerdevorentscheidung iSd § 262 BAO rechtzeitig ein Vorlageantrag eingebracht, gilt die Beschwerde gemäß § 264 Abs. 3 BAO wiederum als unerledigt.« Die Beschwerdevorentscheidung »tritt mit dem Ergehen der abschließenden meritorischen Beschwerdeerledigung des VwG aus dem Rechtsbestand« (`beschwerdeUnerledigt`).
@@ -60,8 +60,9 @@ Keine belegte Spannung.
 ## Befunde
 
 * **Nach Zurücknahme lebt die Vorentscheidung erst wieder auf, wenn alle zurücknehmen
-  (`vorlageantrag_mehrere`).**
-* **Drei Fälle mit Auslandsbezug ohne Vorentscheidung (`abs5_vor_antrag`).**
+  (`bao262_vorlageantrag_mehrere`).**
+* **Ein rechtzeitiger Vorlageantrag beim Verwaltungsgericht reicht (`bao262_einbringung_beispiele`).**
+* **Drei Fälle mit Auslandsbezug ohne Vorentscheidung (`bao262_abs5_vor_antrag`).**
 
 **Annahmen:** Die Frist für den Vorlageantrag ist die Monatsfrist des § 245 (§ 264 Abs 4 lit a); Vorlage,
 Ermittlungen und Zurechnung sind Eingaben. § 262 Abs 1 bis 4 rechnet `BAO.Beschwerde.bveStatus`.
@@ -72,13 +73,12 @@ Ermittlungen und Zurechnung sind Eingaben. § 262 Abs 1 bis 4 rechnet `BAO.Besch
 
 @nicht-modelliert 10003940/p263/abs2: Hinweispflicht, ohne eigene Rechtsfolge im Gesetz.
 @nicht-modelliert 10003940/p264/abs1/satz2: Inhaltliches Erfordernis des Antrags, seine Folge (Mängelbehebung, § 85) ist nicht Gegenstand.
-@nicht-modelliert 10003940/p264/abs4/litb: Verweis auf § 93 Abs 6 und § 249 Abs 1 (Einbringung), dort nicht modelliert.
 @nicht-modelliert 10003940/p264/abs6/satz3: Inhalt der Vorlageerinnerung, ohne eigene Rechtsfolge.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 262 bis 267 BAO, VwGH Ra 2021/15/0072, Fr 2021/16/0005 | `vorlageantrag_mehrere`, `abs5_vor_antrag`, `akten_folge_nur_nach_nachfrist`
+-- Modultabelle: §§ 262 bis 267 BAO, VwGH Ra 2021/15/0072, Fr 2021/16/0005 | `bao262_vorlageantrag_mehrere`, `bao262_abs5_vor_antrag`, `bao262_einbringung_beispiele`, `bao262_akten_folge_nur_nach_nachfrist`
 
 namespace AustrianLawLean.BAO.Vorlage262
 
@@ -122,7 +122,7 @@ def vorentscheidung (abs5 : Option Streitbeilegung) (antragKeineBve vorgelegtBin
 /-- § 262 Abs 5: Jeder der drei Fälle schließt die Vorentscheidung aus, auch ohne Antrag; ohne sie bleibt
     die Pflicht.
     * @key 10003940/p262/abs5/satz1 -/
-theorem abs5_vor_antrag :
+theorem bao262_abs5_vor_antrag :
     vorentscheidung (some .zurueckweisung) false false false false = .unterbleibtStreitbeilegung ∧
     vorentscheidung (some .keinZugang) false false false false = .unterbleibtStreitbeilegung ∧
     vorentscheidung (some .keinSchiedsgericht) false false false false = .unterbleibtStreitbeilegung ∧
@@ -150,7 +150,7 @@ def erledigung263 (zurueckzuweisen zurueckgenommenOderGegenstandslos : Bool) : E
 
 /-- § 263 Abs 1: die drei Ausgänge; die Zurückweisung geht vor.
     * @key 10003940/p263/abs1/s1 -/
-theorem erledigung263_beispiele :
+theorem bao262_erledigung263_beispiele :
     erledigung263 true true = .zurueckweisen ∧ erledigung263 false true = .gegenstandslos ∧
     erledigung263 false false = .inDerSache := by decide
 
@@ -164,7 +164,7 @@ def wirktWie : Erledigung → Nat
 
 /-- § 263 Abs 3.
     * @key 10003940/p263/abs3 -/
-theorem wirktWie_beispiele : wirktWie .inDerSache = 279 ∧ wirktWie .zurueckweisen = 278 := by decide
+theorem bao262_wirktWie_beispiele : wirktWie .inDerSache = 279 ∧ wirktWie .zurueckweisen = 278 := by decide
 
 /-- § 263 Abs 4 BAO: § 281 Abs 2 gilt für Vorentscheidungen nur, soweit sich aus der Bindung der §§ 278
     Abs 3 oder 279 Abs 3 nichts anderes ergibt.
@@ -212,7 +212,7 @@ def beschwerdeUnerledigt (antraege : List Antrag) : Bool := antraege.any (fun a 
 
 /-- § 264 Abs 3: mehrere Antragsteller.
     * @key 10003940/p264/abs3/satz3 -/
-theorem vorlageantrag_mehrere :
+theorem bao262_vorlageantrag_mehrere :
     beschwerdeUnerledigt [⟨true, true⟩, ⟨true, false⟩] = true ∧
     beschwerdeUnerledigt [⟨true, true⟩, ⟨true, true⟩] = false ∧
     beschwerdeUnerledigt [⟨false, false⟩] = false ∧ beschwerdeUnerledigt [] = false := by decide
@@ -223,7 +223,7 @@ def bveWirksam (_antraege : List Antrag) (abschliessendEntschieden : Bool) : Boo
 
 /-- § 264 Abs 3 Satz 2: Der Vorlageantrag berührt die Wirksamkeit nicht.
     * @key 10003940/p264/abs3/satz2 -/
-theorem vorlageantrag_laesst_bve (a : List Antrag) : bveWirksam a false = bveWirksam [] false ∧
+theorem bao262_vorlageantrag_laesst_bve (a : List Antrag) : bveWirksam a false = bveWirksam [] false ∧
     bveWirksam a false = true ∧ bveWirksam a true = false := by
   exact ⟨rfl, rfl, rfl⟩
 
@@ -241,7 +241,7 @@ def vorlageantragZurueckweisen (v : Beschwerdewirkung254.Verzicht) (verzichtet :
 
 /-- § 264 Abs 4 und 5: ein wirksamer Verzicht macht den Antrag unzulässig, ein unwirksamer nicht.
     * @key 10003940/p264/abs4/litc -/
-theorem vorlageantrag_verzicht :
+theorem bao262_vorlageantrag_verzicht :
     vorlageantragZurueckweisen Beschwerdewirkung254.musterVerzicht true .ja .rechtzeitig = .unzulaessig ∧
     vorlageantragZurueckweisen { Beschwerdewirkung254.musterVerzicht with hoeheBekannt := false } true .ja
       .rechtzeitig = .keine ∧
@@ -267,17 +267,49 @@ def antragBesteht (eingebracht bveAufgehoben : Bool) : Bool := eingebracht && !b
 
 /-- § 264 Abs 7.
     * @key 10003940/p264/abs7 -/
-theorem antragBesteht_beispiele : antragBesteht true true = false ∧ antragBesteht true false = true ∧
+theorem bao262_antragBesteht_beispiele : antragBesteht true true = false ∧ antragBesteht true false = true ∧
     antragBesteht false false = false := by decide
 
 /-- § 264 Abs 1 und § 323c Abs 1 BAO: Ende der Vorlageantragsfrist ab Bekanntgabe der Vorentscheidung im
     Frühjahr 2020 (`none`: offen). -/
-def vorlageantragEnde323c (bekanntgabeBve : Tag) : Option Tag :=
-  Beschwerdewirkung254.monatsfrist323c bekanntgabeBve
+def vorlageantragEnde323c (anhaengig : Bool) (bekanntgabeBve : Tag) : Option Tag :=
+  Beschwerdewirkung254.monatsfrist323c anhaengig bekanntgabeBve
 
 /-- Bekanntgabe am 25. Februar 2020: ohne Unterbrechung 25. März; unterbrochen, ab 1. Mai neu bis 2. Juni. -/
-theorem vorlageantrag323c_beispiel : vorlageantragEnde323c (tagNr 2020 2 25) = some (tagNr 2020 6 2) := by
+theorem bao262_vorlageantrag323c_beispiel :
+    vorlageantragEnde323c true (tagNr 2020 2 25) = some (tagNr 2020 6 2) ∧
+    vorlageantragEnde323c false (tagNr 2020 2 25) = some (tagNr 2020 3 25) := by
   decide +kernel
+
+/-- Wo der Vorlageantrag eingebracht wird. -/
+inductive Einbringungsstelle264 where
+  /-- Bei der Abgabenbehörde, die den Bescheid erlassen hat. -/
+  | bescheidbehoerde
+  /-- Bei der neu zuständig gewordenen Abgabenbehörde. -/
+  | neuZustaendige
+  /-- Bei der im Bescheid angegebenen Behörde, wenn die Angabe fehlt oder falsch ist (§ 93 Abs 6). -/
+  | imBescheidAngegebene
+  | verwaltungsgericht
+  | anderswo
+  deriving DecidableEq, Repr
+
+/-- § 264 Abs 4 lit b mit § 249 Abs 1 und § 93 Abs 6 BAO: Ist der Vorlageantrag rechtzeitig eingebracht?
+    Auch beim Verwaltungsgericht (§ 249 Abs 1 Satz 3); an anderer Stelle ist das hier nicht geregelt.
+    * @key 10003940/p264/abs4/litb -/
+def vorlageantragEinbringung (ort : Einbringungsstelle264) (amTag fristende : Tag) : Wertung :=
+  if fristende < amTag then .nein
+  else match ort with
+    | .anderswo => .offen
+    | _ => .ja
+
+/-- § 264 Abs 4 lit b.
+    * @key 10003940/p264/abs4/litb -/
+theorem bao262_einbringung_beispiele :
+    vorlageantragEinbringung .verwaltungsgericht 100 100 = .ja ∧
+    vorlageantragEinbringung .bescheidbehoerde 101 100 = .nein ∧
+    vorlageantragEinbringung .imBescheidAngegebene 99 100 = .ja ∧
+    vorlageantragEinbringung .neuZustaendige 100 100 = .ja ∧
+    vorlageantragEinbringung .anderswo 99 100 = .offen := by decide
 
 /-! ## Vorlage und Akten (§§ 265 bis 267) -/
 
@@ -288,7 +320,7 @@ def vorzulegen (keineVorentscheidungZuErlassen vorlageantrag : Bool) : Bool :=
 
 /-- § 265 Abs 1.
     * @key 10003940/p265/abs1 -/
-theorem vorzulegen_beispiele : vorzulegen true false = true ∧ vorzulegen false true = true ∧
+theorem bao262_vorzulegen_beispiele : vorzulegen true false = true ∧ vorzulegen false true = true ∧
     vorzulegen false false = false := by decide
 
 /-- § 265 Abs 2 BAO: die Ablichtungen, die eine Vorlage jedenfalls umfassen muss. `vorentscheidung`,
@@ -373,7 +405,7 @@ def aufBehauptungenErkennbar (unterlassen aufgefordertMitNachfrist fristErfolglo
 
 /-- § 266 Abs 4.
     * @key 10003940/p266/abs4 -/
-theorem akten_folge_nur_nach_nachfrist :
+theorem bao262_akten_folge_nur_nach_nachfrist :
     aufBehauptungenErkennbar true true true = true ∧ aufBehauptungenErkennbar true false true = false ∧
     aufBehauptungenErkennbar true true false = false ∧ aufBehauptungenErkennbar false true true = false := by
   decide

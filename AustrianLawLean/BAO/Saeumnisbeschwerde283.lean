@@ -29,25 +29,41 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfrage am 26. Dezember 2026 (§ 284 Abs 1: 117 Treffer, § 292 Abs 1: 10, § 283 Abs 1: 2; jeweils nur die
-ersten zehn gelesen).
-* **VwGH Ra 2024/13/0034** (`ECLI:AT:VWGH:2024:RA2024130034.L01`): Die Sechsmonatsfrist läuft ab dem
-  Einlangen, auch wenn ein Antrag nach § 262 Abs 2 gestellt ist.
-* **VwGH Ra 2016/13/0046** (`ECLI:AT:VWGH:2018:RA2016130046.L01`): Gegen die unterlassene Vorlage nach
-  § 265 Abs 1 gibt es keine Säumnisbeschwerde.
-* **VwGH Ra 2021/13/0037** (`ECLI:AT:VWGH:2022:RA2021130037.L02`): Wird nach der Säumnisbeschwerde der
-  Bescheid erlassen, ist sie gegenstandslos; die Einstellung erfolgt auch, wenn die Behörde nicht mehr
-  zuständig war (`ECLI:AT:VWGH:2022:RA2021130037.L03`).
-* **VwGH Ra 2014/16/0033** (`ECLI:AT:VWGH:2015:RA2014160033.L02`): Lücke, Analogie zu § 261; die Einstellung
-  im Spruch schadet nicht.
-* **VwGH Ra 2019/13/0107** (`ECLI:AT:VWGH:2020:RA2019130107.L01`): Verfahrenshilfe nach § 292 nur im
-  Beschwerdeverfahren, nicht für die Revision.
-* **VwGH Ra 2024/13/0052** (`ECLI:AT:VWGH:2025:RA2024130052.L01`): Ein neuer Antrag auf Verfahrenshilfe
-  setzt eine wesentliche Änderung voraus.
+Abfrage am 26. Dezember 2026 beim VwGH, Rechtssätze, Norm ohne Absatzangabe: §283 18 Treffer, §284 175,
+§292 52. Nicht alle Treffer sind gelesen; angeführt sind die folgenden.
+* **VwGH Ra 2024/13/0034** (`ECLI:AT:VWGH:2024:RA2024130034.L01`, 3. September 2024): Die Sechsmonatsfrist läuft
+  ab dem Einlangen, auch wenn ein Antrag nach § 262 Abs 2 gestellt ist.
+* **VwGH Ra 2016/13/0046** (`ECLI:AT:VWGH:2017:RA2016130046.L01`, 31. Mai 2017): Gegen die unterlassene Vorlage
+  nach § 265 Abs 1 gibt es keine Säumnisbeschwerde.
+* **VwGH Ra 2021/13/0037** (`ECLI:AT:VWGH:2023:RA2021130037.L02`, 28. Juni 2023): Wird nach der Säumnisbeschwerde
+  der Bescheid erlassen, ist sie gegenstandslos; die Einstellung erfolgt auch, wenn die Behörde nicht mehr
+  zuständig war (`ECLI:AT:VWGH:2023:RA2021130037.L03`).
+* **VwGH Ra 2014/16/0033** (`ECLI:AT:VWGH:2014:RA2014160033.L02`, 16. Dezember 2014): Lücke, Analogie zu § 261;
+  die Einstellung im Spruch schadet nicht.
+* **VwGH Ra 2019/13/0107** (`ECLI:AT:VWGH:2021:RA2019130107.L01`, 12. Februar 2021): Verfahrenshilfe nach § 292
+  nur im Beschwerdeverfahren, nicht für die Revision.
+* **VwGH Ra 2024/13/0052** (`ECLI:AT:VWGH:2026:RA2024130052.L01`, 10. September 2026): Ein neuer Antrag auf
+  Verfahrenshilfe setzt eine wesentliche Änderung voraus.
+* **VfGH G 302/2019** (`ECLI:AT:VFGH:2020:G302.2019`, 26. Juni 2020): § 292 Abs 1 ist verfassungskonform
+  auszulegen; nicht aufgehoben.
+* **VfGH E 2851/2018** (`ECLI:AT:VFGH:2020:E2851.2018`, 26. Juni 2020): Wer Verfahrenshilfe allein mit der
+  Einfachheit der Rechtsfrage versagt, ohne auf die Fähigkeiten des Antragstellers einzugehen, verletzt das
+  Gleichheitsrecht.
 
 ## Spannungen
 
-Keine belegte Spannung. **Wortlautfragen:**
+### Verfahrenshilfe bei einfacher Rechtsfrage
+**Art:** Höchstgericht
+**Wortlaut:** § 292 Abs 1 BAO: „wenn zu entscheidende Rechtsfragen besondere Schwierigkeiten rechtlicher Art
+aufweisen,“
+**Rechtsprechung:** VfGH G 302/2019: »Damit schließt §292 Abs1 BAO die Gewährung von Verfahrenshilfe im
+Einzelfall nicht schon deshalb aus, weil objektiv keine komplexe, besonders schwierige Frage rechtlicher Art
+vorliegt.« Schwierigkeiten bei den Tatsachen und die Fähigkeiten der Person sind zu berücksichtigen.
+**Modell:** `BAO.Saeumnisbeschwerde283.verfahrenshilfe` verneint bei natürlichen Personen nur, wenn weder die
+Rechtsfrage noch die Tatsachen schwierig sind und die Person sich selbst vertreten kann; sonst, wenn die
+Rechtsfrage nicht sicher schwierig ist, bleibt es offen.
+
+**Wortlautfragen:**
 * § 292 Abs 3 (juristische Personen) wiederholt die Voraussetzung der besonderen rechtlichen
   Schwierigkeiten nicht; das Modell lässt offen, ob sie dort gilt.
 
@@ -55,18 +71,18 @@ Keine belegte Spannung. **Wortlautfragen:**
 
 * **Die Entscheidungsfrist des Gerichts beginnt bei Bescheidbeschwerden erst mit der Vorlage oder einer
   Vorlageerinnerung (`bao_entscheidungsfrist_beispiele`).**
+* **Eine einfache Rechtsfrage allein schließt Verfahrenshilfe nicht aus (`bao283_verfahrenshilfe_beispiele`).**
 * **Eine Säumnisbeschwerde hat erst Erfolg, wenn die Behörde überwiegend schuld ist
   (`bao_saeumnis_beispiele`).**
 * **Verfahrenshilfe verschiebt laufende Fristen: Sie beginnen mit der Zustellung von Bestellung und Bescheid
-  an den Vertreter neu (`fristneubeginn_beispiele`).**
+  an den Vertreter neu (`bao283_fristneubeginn_beispiele`).**
 
-**Annahmen:** Kenntnis, Behinderung, Verschulden, Schwierigkeit der Rechtsfragen, Mittellosigkeit,
-Aussichtslosigkeit und Mutwillen sind Eingaben. Die Fristen laufen nach `BAO.Fristen` (§§ 108 ff BAO);
+**Annahmen:** Kenntnis, Behinderung, Verschulden, Schwierigkeit der Rechtsfragen und der Tatsachen, die Fähigkeit
+zur Selbstvertretung, Mittellosigkeit und die Merkmale der Aussichtslosigkeit sind Eingaben. Die Fristen laufen nach `BAO.Fristen` (§§ 108 ff BAO);
 Zeiten vor VfGH und EuGH werden hier nicht gezählt (`gehemmt291` sagt nur, ob).
 
 ## Nicht modelliert
 
-@nicht-modelliert 10003940/p292/abs4: Begriff des wirtschaftlich Beteiligten, nur als Teil der Mittelprüfung.
 @nicht-modelliert 10003940/p292/abs9: Vorlage durch die Behörde, ohne eigene Rechtsfolge.
 @nicht-modelliert 10003940/p292/abs10/satz1: Entscheidung mit Beschluss, Form.
 @nicht-modelliert 10003940/p292/abs10/satz2: Benachrichtigung der Kammer.
@@ -79,7 +95,7 @@ Zeiten vor VfGH und EuGH werden hier nicht gezählt (`gehemmt291` sagt nur, ob).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 283 bis 286, 291, 292 BAO | `bao_massnahmen_beispiele`, `bao_saeumnis_beispiele`, `bao_entscheidungsfrist_beispiele`, `verfahrenshilfe_beispiele`, `fristneubeginn_beispiele`
+-- Modultabelle: §§ 283 bis 286, 291, 292 BAO | `bao_massnahmen_beispiele`, `bao_saeumnis_beispiele`, `bao_entscheidungsfrist_beispiele`, `bao283_verfahrenshilfe_beispiele`, `bao283_fristneubeginn_beispiele`
 
 namespace AustrianLawLean.BAO.Saeumnisbeschwerde283
 
@@ -195,7 +211,7 @@ inductive Sinngemaess where
     * @key 10003940/p283/abs7/liti
     * @key 10003940/p283/abs7/litj -/
 def giltBeiMassnahmen : Sinngemaess → Bool
-  | .sonstige | .p260a => false
+  | .sonstige => false
   | _ => true
 
 /-- § 284 Abs 7 BAO (bei der Säumnisbeschwerde nur § 260 Abs 1 lit a und § 265 Abs 6).
@@ -229,7 +245,8 @@ theorem bao_massnahmen_beispiele :
     behoerdeMussHerstellen true true = true ∧ behoerdeMussHerstellen true false = false ∧
     massnahmenBefugt true true = true ∧ massnahmenBefugt false true = false ∧
     giltBeiMassnahmen .p271 = true ∧ giltBeiSaeumnis .p271 = false ∧ giltBeiSaeumnis .p260a = true ∧
-    giltBeiSaeumnis .p260 = false ∧ giltBeiMassnahmen .sonstige = false ∧ giltBeiMassnahmen .p260a = false := by
+    giltBeiSaeumnis .p260 = false ∧ giltBeiMassnahmen .sonstige = false ∧ giltBeiMassnahmen .p260a = true ∧
+    giltBeiMassnahmen .p260 = true := by
   decide +kernel
 
 /-! ## Säumnisbeschwerde (§§ 284 bis 286) -/
@@ -244,11 +261,12 @@ def saeumnisZulaessig (k : Kalender) (parteiDesBescheides : Bool) (einlangenOder
   parteiDesBescheides && !bescheidBekanntgegeben &&
     decide (fristEnde k (.monate 6) einlangenOderVerpflichtung < am)
 
-/-- § 284 Abs 2 BAO: Das Gericht setzt eine Nachfrist von höchstens drei Monaten ab Einlangen, einmal
-    verlängerbar aus in der Sache gelegenen Gründen; `gesetztBis` ist das Ende der gesetzten Frist.
+/-- § 284 Abs 2 BAO: Ist die erste Nachfrist in Ordnung? Das Gericht setzt eine Nachfrist von höchstens drei
+    Monaten ab Einlangen; `gesetztBis` ist ihr Ende. Die einmalige Verlängerung aus in der Sache gelegenen
+    Gründen prüft `verlaengerungZulaessig`.
     * @key 10003940/p284/abs2/satz1
     * @key 10003940/p284/abs2/satz2 -/
-def nachfristZulaessig (k : Kalender) (einlangenSaeumnis : Datum) (gesetztBis : Tag) : Bool :=
+def ersteNachfristZulaessig (k : Kalender) (einlangenSaeumnis : Datum) (gesetztBis : Tag) : Bool :=
   decide (gesetztBis ≤ fristEnde k (.monate 3) einlangenSaeumnis)
 
 /-- § 284 Abs 2 Satz 2: Verlängerung nur einmal und nur mit nachgewiesenen Sachgründen.
@@ -339,8 +357,8 @@ theorem bao_saeumnis_beispiele :
     saeumnisZulaessig kalender2026 true ⟨2027, 3, 2⟩ (tagNr 2027 9 2) false = false ∧
     saeumnisZulaessig kalender2026 true ⟨2027, 3, 2⟩ (tagNr 2027 9 3) true = false ∧
     saeumnisZulaessig kalender2026 false ⟨2027, 3, 2⟩ (tagNr 2027 9 3) false = false ∧
-    nachfristZulaessig kalender2026 ⟨2027, 3, 2⟩ (tagNr 2027 6 2) = true ∧
-    nachfristZulaessig kalender2026 ⟨2027, 3, 2⟩ (tagNr 2027 6 3) = false ∧
+    ersteNachfristZulaessig kalender2026 ⟨2027, 3, 2⟩ (tagNr 2027 6 2) = true ∧
+    ersteNachfristZulaessig kalender2026 ⟨2027, 3, 2⟩ (tagNr 2027 6 3) = false ∧
     verlaengerungZulaessig false .ja = .ja ∧ verlaengerungZulaessig true .ja = .nein ∧
     saeumnisstand true true true = .einstellen ∧ saeumnisstand false false false = .behoerdeNochZustaendig ∧
     saeumnisstand false true false = .gerichtZustaendig ∧ saeumnisstand false false true = .gerichtZustaendig ∧
@@ -412,35 +430,56 @@ inductive Antragsteller where
   | juristischeOderVereinigung
   deriving DecidableEq, Repr
 
-/-- § 292 Abs 5 BAO: offenbar aussichtslos bei Unschlüssigkeit oder unbehebbarem Beweisnotstand, nicht aber
-    bei nicht ganz entfernter Erfolgsmöglichkeit; mutwillig, wenn die Unrichtigkeit bewusst ist oder sein muss.
+/-- § 292 Abs 5 BAO: offenbar aussichtslos oder mutwillig? Mutwillig, wenn die Unrichtigkeit bewusst ist oder
+    sein muss. Keine Aussichtslosigkeit bei nicht ganz entfernter Erfolgsmöglichkeit; aussichtslos
+    „insbesondere“ bei Unschlüssigkeit oder unbehebbarem Beweisnotstand, sonst offen.
     * @key 10003940/p292/abs5/satz1
     * @key 10003940/p292/abs5/satz2
     * @key 10003940/p292/abs5/satz3 -/
 def aussichtslosOderMutwillig (unschluessig beweisnotstand erfolgNichtGanzEntfernt unrichtigkeitBewusst : Bool) :
-    Bool :=
-  unrichtigkeitBewusst || (!erfolgNichtGanzEntfernt && (unschluessig || beweisnotstand))
+    Wertung :=
+  if unrichtigkeitBewusst then .ja
+  else if erfolgNichtGanzEntfernt then .nein
+  else if unschluessig || beweisnotstand then .ja
+  else .offen
 
-/-- § 292 Abs 1 bis 3 BAO: Ist (insoweit) Verfahrenshilfe zu bewilligen? `mittelFehlen`: bei natürlichen
-    Personen Gefährdung des notwendigen Unterhalts, bei juristischen auch der wirtschaftlich Beteiligten. Ob bei
-    juristischen Personen auch die besondere Schwierigkeit verlangt ist, sagt der Wortlaut nicht.
+/-- § 292 Abs 4 BAO: wirtschaftlich Beteiligter: Der Ausgang wirkt sich nicht ganz unerheblich auf die
+    Vermögenssphäre aus und eine Finanzierung ist zumutbar.
+    * @key 10003940/p292/abs4 -/
+def wirtschaftlichBeteiligt (nichtUnerheblich zumutbar : Wertung) : Wertung := nichtUnerheblich.und zumutbar
+
+/-- § 292 Abs 3 Z 1 BAO: Können weder die juristische Person noch die wirtschaftlich Beteiligten die Mittel
+    aufbringen? `selbstNicht`: sie selbst kann es nicht; `beteiligter`: es gibt einen wirtschaftlich Beteiligten
+    (`wirtschaftlichBeteiligt`); `beteiligteKoennen`: die Beteiligten können die Mittel aufbringen.
+    * @key 10003940/p292/abs3/z1 -/
+def mittelFehlenJuristisch (selbstNicht beteiligter beteiligteKoennen : Wertung) : Wertung :=
+  if selbstNicht = .nein then .nein
+  else if beteiligter = .nein || beteiligteKoennen = .nein then selbstNicht
+  else if beteiligter = .ja && beteiligteKoennen = .ja then .nein
+  else .offen
+
+/-- § 292 Abs 1 bis 3 BAO mit VfGH G 302/2019: Ist (insoweit) Verfahrenshilfe zu bewilligen?
+    `rechtlichSchwierig`, `tatsachenSchwierig` und `kannSichNichtSelbstVertreten` betreffen die besonderen
+    Schwierigkeiten; `mittelFehlen`: bei natürlichen Personen Gefährdung des notwendigen Unterhalts, bei
+    juristischen `mittelFehlenJuristisch`; `aussichtslos`: `aussichtslosOderMutwillig`. Eine einfache
+    Rechtsfrage allein führt nie zu `nein`. Ob bei juristischen Personen die besondere Schwierigkeit verlangt
+    ist, sagt der Wortlaut nicht.
     * @key 10003940/p292/abs1/satz1
     * @key 10003940/p292/abs1/z1
     * @key 10003940/p292/abs1/z2
     * @key 10003940/p292/abs2
     * @key 10003940/p292/abs3/satz1
-    * @key 10003940/p292/abs3/z1
     * @key 10003940/p292/abs3/z2 -/
-def verfahrenshilfe (a : Antragsteller) (antrag : Bool) (schwierig mittelFehlen : Wertung)
-    (aussichtslosMutwillig : Bool) : Wertung :=
-  if !antrag || aussichtslosMutwillig || mittelFehlen = .nein then .nein
+def verfahrenshilfe (a : Antragsteller) (antrag : Bool)
+    (rechtlichSchwierig tatsachenSchwierig kannSichNichtSelbstVertreten mittelFehlen aussichtslos : Wertung) :
+    Wertung :=
+  if !antrag || aussichtslos = .ja || mittelFehlen = .nein then .nein
+  else if rechtlichSchwierig = .ja && mittelFehlen = .ja && aussichtslos = .nein then .ja
   else match a with
     | .natuerlichePerson =>
-      if schwierig = .nein then .nein
-      else if schwierig = .ja && mittelFehlen = .ja then .ja
+      if rechtlichSchwierig = .nein && tatsachenSchwierig = .nein && kannSichNichtSelbstVertreten = .nein then .nein
       else .offen
-    | .juristischeOderVereinigung =>
-      if schwierig = .ja && mittelFehlen = .ja then .ja else .offen
+    | .juristischeOderVereinigung => .offen
 
 /-- § 292 Abs 6 BAO: Wo ist der Antrag einzubringen? -/
 inductive Stelle292 where
@@ -463,13 +502,23 @@ def einzubringenBei (massnahmenOderSaeumnis vorgelegt : Bool) : Stelle292 :=
 def falscheStelleRechtzeitig (massnahmen : Bool) (bei : Stelle292) (vorFristablauf : Bool) : Bool :=
   vorFristablauf && (if massnahmen then bei == .abgabenbehoerde else bei == .verwaltungsgericht)
 
-/-- § 292 Abs 7 BAO: frühester Antragstag: Erlassung des Bescheides, Kenntnis von der Maßnahme oder Ablauf der
-    Frist des § 284 Abs 1.
+/-- Ab welchem Ereignis der Antrag gestellt werden kann (§ 292 Abs 7). -/
+inductive Antragsanlass where
+  | bescheid
+  | massnahme
+  | saeumnis
+  deriving DecidableEq, Repr
+
+/-- § 292 Abs 7 BAO: nicht verfrüht? `ereignis`: Erlassung des Bescheides bzw. Kenntnis von der Maßnahme (ab
+    diesem Tag), bei Säumnis der letzte Tag der Frist des § 284 Abs 1 (erst nach ihrem Ablauf).
     * @key 10003940/p292/abs7/satz1
     * @key 10003940/p292/abs7/z1
     * @key 10003940/p292/abs7/z2
     * @key 10003940/p292/abs7/z3 -/
-def antragNichtVerfrueht (ereignis antrag : Tag) : Bool := ereignis ≤ antrag
+def antragNichtVerfrueht (anlass : Antragsanlass) (ereignis antrag : Tag) : Bool :=
+  match anlass with
+  | .saeumnis => decide (ereignis < antrag)
+  | _ => decide (ereignis ≤ antrag)
 
 /-- § 292 Abs 8 BAO: Inhalt des Antrags: Bescheid oder Amtshandlung, Gründe, Kammerwahl, Einkommens- und
     Vermögensverhältnisse.
@@ -502,34 +551,42 @@ def widerruf (voraussetzungenWeg falscheAngaben : Bool) : Bool := voraussetzunge
     * @key 10003940/p292/abs1/satz1
     * @key 10003940/p292/abs5/satz2
     * @key 10003940/p292/abs6/satz2 -/
-theorem verfahrenshilfe_beispiele :
-    verfahrenshilfe .natuerlichePerson true .ja .ja false = .ja ∧
-    verfahrenshilfe .natuerlichePerson true .nein .ja false = .nein ∧
-    verfahrenshilfe .natuerlichePerson true .ja .nein false = .nein ∧
-    verfahrenshilfe .natuerlichePerson false .ja .ja false = .nein ∧
-    verfahrenshilfe .natuerlichePerson true .ja .ja true = .nein ∧
-    verfahrenshilfe .natuerlichePerson true .offen .ja false = .offen ∧
-    verfahrenshilfe .juristischeOderVereinigung true .ja .ja false = .ja ∧
-    verfahrenshilfe .juristischeOderVereinigung true .nein .ja false = .offen ∧
-    aussichtslosOderMutwillig true false false false = true ∧
-    aussichtslosOderMutwillig true false true false = false ∧
-    aussichtslosOderMutwillig false true false false = true ∧
-    aussichtslosOderMutwillig false false false false = false ∧
-    aussichtslosOderMutwillig false false true true = true ∧
+theorem bao283_verfahrenshilfe_beispiele :
+    verfahrenshilfe .natuerlichePerson true .ja .nein .nein .ja .nein = .ja ∧
+    verfahrenshilfe .natuerlichePerson true .nein .nein .nein .ja .nein = .nein ∧
+    verfahrenshilfe .natuerlichePerson true .nein .ja .nein .ja .nein = .offen ∧
+    verfahrenshilfe .natuerlichePerson true .nein .nein .ja .ja .nein = .offen ∧
+    verfahrenshilfe .natuerlichePerson true .ja .nein .nein .nein .nein = .nein ∧
+    verfahrenshilfe .natuerlichePerson false .ja .ja .ja .ja .nein = .nein ∧
+    verfahrenshilfe .natuerlichePerson true .ja .ja .ja .ja .ja = .nein ∧
+    verfahrenshilfe .natuerlichePerson true .ja .nein .nein .ja .offen = .offen ∧
+    verfahrenshilfe .natuerlichePerson true .offen .nein .nein .ja .nein = .offen ∧
+    verfahrenshilfe .juristischeOderVereinigung true .ja .nein .nein .ja .nein = .ja ∧
+    verfahrenshilfe .juristischeOderVereinigung true .nein .nein .nein .ja .nein = .offen ∧
+    aussichtslosOderMutwillig true false false false = .ja ∧
+    aussichtslosOderMutwillig true false true false = .nein ∧
+    aussichtslosOderMutwillig false true false false = .ja ∧
+    aussichtslosOderMutwillig false false false false = .offen ∧
+    aussichtslosOderMutwillig false false true true = .ja ∧
+    wirtschaftlichBeteiligt .ja .nein = .nein ∧ wirtschaftlichBeteiligt .ja .ja = .ja ∧
+    mittelFehlenJuristisch .nein .nein .nein = .nein ∧ mittelFehlenJuristisch .ja .nein .offen = .ja ∧
+    mittelFehlenJuristisch .ja .ja .ja = .nein ∧ mittelFehlenJuristisch .ja .ja .nein = .ja ∧
+    mittelFehlenJuristisch .ja .offen .ja = .offen ∧ mittelFehlenJuristisch .offen .nein .ja = .offen ∧
     einzubringenBei false false = .abgabenbehoerde ∧ einzubringenBei false true = .verwaltungsgericht ∧
     einzubringenBei true false = .verwaltungsgericht ∧
     falscheStelleRechtzeitig false .verwaltungsgericht true = true ∧
     falscheStelleRechtzeitig false .verwaltungsgericht false = false ∧
     falscheStelleRechtzeitig true .abgabenbehoerde true = true ∧
-    falscheStelleRechtzeitig true .verwaltungsgericht true = false ∧ antragNichtVerfrueht 5 5 = true ∧
-    antragNichtVerfrueht 5 4 = false ∧ antragVollstaendig true true true true = true ∧
-    antragVollstaendig true true false true = false ∧ widerruf true false = true ∧
-    widerruf false true = true ∧ widerruf false false = false := by decide
+    falscheStelleRechtzeitig true .verwaltungsgericht true = false ∧
+    antragNichtVerfrueht .bescheid 5 5 = true ∧ antragNichtVerfrueht .massnahme 5 4 = false ∧
+    antragNichtVerfrueht .saeumnis 5 5 = false ∧ antragNichtVerfrueht .saeumnis 5 6 = true ∧
+    antragVollstaendig true true true true = true ∧ antragVollstaendig true true false true = false ∧
+    widerruf true false = true ∧ widerruf false true = true ∧ widerruf false false = false := by decide
 
 /-- § 292 Abs 12: Neubeginn.
     * @key 10003940/p292/abs12/z1
     * @key 10003940/p292/abs12/z2 -/
-theorem fristneubeginn_beispiele :
+theorem bao283_fristneubeginn_beispiele :
     fristNeubeginn true true 10 7 3 = some 10 ∧ fristNeubeginn true true 7 10 3 = some 10 ∧
     fristNeubeginn true false 10 7 3 = some 3 ∧ fristNeubeginn false true 10 7 3 = none := by decide
 

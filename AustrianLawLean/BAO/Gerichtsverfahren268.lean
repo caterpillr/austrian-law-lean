@@ -42,9 +42,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfrage am 26. Dezember 2026 ohne Absatzangabe (§§ 268, 269, 272, 273, 276, 277: keine Treffer). §§ 270 und
-271: je ein Justiz-Rechtssatz (RS0052386 zum alten Recht über Berufungssenate, nicht übernommen). Mit
-Absatzangabe und bei VwGH nicht abgefragt.
+Abfrage am 26. Dezember 2026 beim VwGH, Rechtssätze, Norm ohne Absatzangabe: §268 1 Treffer, §269 87,
+§270 71, §271 14, §272 6, §273 140, §276 314, §277 7. Nicht alle Treffer sind gelesen.
+* **VwGH Ra 2025/13/0107** (`ECLI:AT:VWGH:2026:RA2025130107.L04`, 11. September 2026): laut den Normangaben
+  des RIS auch zu § 272 Abs 4; der Text ist nicht gelesen, die Regel stützt sich allein auf den Gesetzestext.
 
 ## Spannungen
 
@@ -55,7 +56,9 @@ Keine belegte Spannung. **Wortlautfragen:**
 ## Befunde
 
 * **Die Frist des § 245 Abs 3 und die Bindung gelten für das Gericht nicht (`bao_gericht_ausnahmen`).**
-* **Der Vorsitzende stimmt zuletzt ab (`abstimmung_beispiele`).**
+* **Im Senatsverfahren erledigt der Berichterstatter zunächst nur die aufgezählten Schritte
+  (`bao268_berichterstatter_beispiele`); in der Sache entscheidet er nicht.**
+* **Der Vorsitzende stimmt zuletzt ab (`bao268_abstimmung_beispiele`).**
 * **Bei mehr als zwei Beträgen wird von oben zusammengezählt (`bao_betrag_beispiele`).**
 
 **Annahmen:** Ob ein Befangenheitsgrund, eine Wettbewerbsgefährdung, eine gleiche Rechtsfrage oder
@@ -74,7 +77,7 @@ Keine belegte Spannung. **Wortlautfragen:**
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 268 bis 273, 276, 277 BAO | `bao_gericht_ausnahmen`, `neue_tatsachen_bis_schluss`, `bao_aussetzung_beispiele`, `bao_senat_beispiele`, `abstimmung_beispiele`, `bao_betrag_beispiele`
+-- Modultabelle: §§ 268 bis 273, 276, 277 BAO | `bao_gericht_ausnahmen`, `bao268_neue_tatsachen_bis_schluss`, `bao_aussetzung_beispiele`, `bao_senat_beispiele`, `bao268_berichterstatter_beispiele`, `bao268_abstimmung_beispiele`, `bao_betrag_beispiele`
 
 namespace AustrianLawLean.BAO.Gerichtsverfahren268
 
@@ -85,27 +88,28 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-! ## Ablehnung (§ 268) -/
 
 /-- § 268 Abs 1 bis 3 BAO: Ist der Ablehnungsantrag begründet? Befangenheit nach § 76 Abs 1 (Abs 1) oder
-    eine Wettbewerbsgefährdung (Abs 2); beim Verwaltungsgericht einzubringen, die Gründe glaubhaft zu machen
-    (Abs 3).
+    eine Wettbewerbsgefährdung (Abs 2); die Gründe sind glaubhaft zu machen (Abs 3). Dass der Antrag beim
+    Verwaltungsgericht einzubringen ist, ist eine Ordnungsvorschrift ohne geregelte Folge (`offen`).
     * @key 10003940/p268/abs1
     * @key 10003940/p268/abs2
     * @key 10003940/p268/abs3/satz1
     * @key 10003940/p268/abs3/satz2 -/
 def ablehnung (beimGericht glaubhaft : Bool) (befangen gefaehrdung : Wertung) : Wertung :=
-  if !beimGericht || !glaubhaft then .nein
+  if !glaubhaft then .nein
   else match befangen, gefaehrdung with
-    | .ja, _ => .ja
-    | _, .ja => .ja
     | .nein, .nein => .nein
+    | .ja, _ => if beimGericht then .ja else .offen
+    | _, .ja => if beimGericht then .ja else .offen
     | _, _ => .offen
 
-/-- § 268: einer der beiden Gründe genügt; ohne Glaubhaftmachung oder an falscher Stelle keine Ablehnung.
+/-- § 268: einer der beiden Gründe genügt; ohne Glaubhaftmachung keine Ablehnung.
     * @key 10003940/p268/abs2
     * @key 10003940/p268/abs3/satz2 -/
 theorem bao_richterablehnung_beispiele :
     ablehnung true true .ja .nein = .ja ∧ ablehnung true true .nein .ja = .ja ∧
     ablehnung true true .nein .nein = .nein ∧ ablehnung true true .offen .nein = .offen ∧
-    ablehnung true false .ja .ja = .nein ∧ ablehnung false true .ja .ja = .nein := by decide
+    ablehnung true false .ja .ja = .nein ∧ ablehnung false true .ja .ja = .offen ∧
+    ablehnung false true .nein .nein = .nein ∧ ablehnung false true .nein .ja = .offen := by decide
 
 /-! ## Ermittlungen (§ 269) -/
 
@@ -168,7 +172,7 @@ def neuesBeachtlich (stelle : Stelle) (verhandlungGeschlossen : Bool) (eingang :
 /-- § 270 Abs 1: Vor dem Gericht nur bis zum Schluss der Verhandlung, vor der Behörde immer; Stichtag
     31. August 2022.
     * @key 10003940/p270/abs1/satz2 -/
-theorem neue_tatsachen_bis_schluss :
+theorem bao268_neue_tatsachen_bis_schluss :
     neuesBeachtlich .gericht false (tagNr 2026 3 2) = .ja ∧
     neuesBeachtlich .gericht true (tagNr 2026 3 2) = .nein ∧
     neuesBeachtlich .behoerde true (tagNr 2026 3 2) = .ja ∧
@@ -208,11 +212,13 @@ def aussetzungsForm (vorgelegt : Bool) : Aussetzungsform :=
 
 /-- § 271 Abs 2 und 3 BAO: Wird das ausgesetzte Verfahren fortgesetzt? Von Amts wegen nach rechtskräftiger
     Beendigung des Anlassverfahrens; ein Aussetzungsbescheid der Behörde verliert die Wirkung mit dem
-    Fortsetzungsantrag (für den Beschluss des Gerichts ist das nicht geregelt).
+    Fortsetzungsantrag. Für den Antrag gegen einen Beschluss des Gerichts ist nichts geregelt (`offen`).
     * @key 10003940/p271/abs2
     * @key 10003940/p271/abs3 -/
-def fortsetzung (anlassRechtskraeftig antragPartei bescheidDerBehoerde : Bool) : Bool :=
-  anlassRechtskraeftig || (antragPartei && bescheidDerBehoerde)
+def fortsetzung (anlassRechtskraeftig antragPartei bescheidDerBehoerde : Bool) : Wertung :=
+  if anlassRechtskraeftig || (antragPartei && bescheidDerBehoerde) then .ja
+  else if antragPartei then .offen
+  else .nein
 
 /-- § 271a BAO: Aussetzung wegen einer Streitbeilegungsbeschwerde nach § 8 EU-BStbG: verpflichtend auf
     Antrag des Abgabepflichtigen.
@@ -237,8 +243,8 @@ theorem bao_aussetzung_beispiele :
     aussetzung271 .nein .offen = .ausgeschlossen ∧ aussetzung271 .offen .nein = .offen ∧
     aussetzung271a .ja true = .verpflichtend ∧ aussetzung271a .ja false = .nichtGeregelt ∧
     aussetzung271a .offen true = .offen ∧ aussetzung271a .nein true = .nichtGeregelt ∧
-    fortsetzung false true true = true ∧ fortsetzung false true false = false ∧
-    fortsetzung true false false = true ∧ fortsetzung271a true false = false ∧
+    fortsetzung false true true = .ja ∧ fortsetzung false true false = .offen ∧
+    fortsetzung true false false = .ja ∧ fortsetzung false false true = .nein ∧ fortsetzung271a true false = false ∧
     fortsetzung271a true true = true ∧ fortsetzung271a false true = false ∧
     aussetzungsForm true = .beschlussDesGerichts ∧ aussetzungsForm false = .bescheidDerBehoerde := by decide
 
@@ -324,11 +330,32 @@ theorem bao_senat_beispiele :
     verlangenZulaessig .nein .ja = .ja ∧ verlangenZulaessig .nein .nein = .nein ∧
     verlangenZulaessig .ja .nein = .ja ∧ verlangenZulaessig .offen .nein = .offen := by decide
 
-/-- § 272 Abs 4 BAO: Im Senatsverfahren übt der Berichterstatter zunächst die Rechte nach § 269 aus und
-    erlässt zunächst die verfahrensleitenden Erledigungen.
+/-- Die Erledigungen, um die es in § 272 Abs 4 geht. -/
+inductive Erledigung272 where
+  /-- Die Rechte nach § 269 (Satz 1). -/
+  | rechte269
+  | maengelbehebung
+  | auftrag86a
+  | zurueckweisung
+  | zuruecknahmeerklaerung
+  | gegenstandslos
+  | aussetzung271
+  | beschluss300
+  | aufhebung278
+  | erkenntnis
+  | sonstige
+  deriving DecidableEq, Repr
+
+/-- § 272 Abs 4 BAO: Übt im Senatsverfahren der Berichterstatter die Erledigung zunächst aus? Satz 1: die
+    Rechte nach § 269; Satz 2 zählt Mängelbehebung, Aufträge nach § 86a, Zurückweisungen, Zurücknahme- und
+    Gegenstandsloserklärungen, die Aussetzung nach § 271 und die Beschlüsse nach § 300 Abs 1 lit b auf.
+    Aufhebung nach § 278 und Erkenntnis gehören nicht dazu; für andere Erledigungen bleibt es offen.
     * @key 10003940/p272/abs4/satz1
     * @key 10003940/p272/abs4/satz2 -/
-def zunaechstBerichterstatter (senatsverfahren sachentscheidung : Bool) : Bool := senatsverfahren && !sachentscheidung
+def zunaechstBerichterstatter (senatsverfahren : Bool) : Erledigung272 → Wertung
+  | .aufhebung278 | .erkenntnis => .nein
+  | .sonstige => if senatsverfahren then .offen else .nein
+  | _ => if senatsverfahren then .ja else .nein
 
 /-- § 272 Abs 5 BAO: Berichtigungen und Klaglosstellungen obliegen dem, der entschieden hat.
     * @key 10003940/p272/abs5 -/
@@ -336,9 +363,12 @@ def berichtigt (senatHatEntschieden : Bool) : Organ := if senatHatEntschieden th
 
 /-- § 272 Abs 4 und 5.
     * @key 10003940/p272/abs5 -/
-theorem berichterstatter_beispiele :
-    zunaechstBerichterstatter true false = true ∧ zunaechstBerichterstatter true true = false ∧
-    zunaechstBerichterstatter false false = false ∧ berichtigt true = .senat ∧
+theorem bao268_berichterstatter_beispiele :
+    zunaechstBerichterstatter true .rechte269 = .ja ∧ zunaechstBerichterstatter true .gegenstandslos = .ja ∧
+    zunaechstBerichterstatter true .aussetzung271 = .ja ∧ zunaechstBerichterstatter true .erkenntnis = .nein ∧
+    zunaechstBerichterstatter true .aufhebung278 = .nein ∧ zunaechstBerichterstatter true .sonstige = .offen ∧
+    zunaechstBerichterstatter false .gegenstandslos = .nein ∧ zunaechstBerichterstatter false .sonstige = .nein ∧
+    berichtigt true = .senat ∧
     berichtigt false = .einzelrichter := by decide
 
 /-- § 273 BAO: Schriftführer „kann“ beigezogen werden; alle Mitglieder müssen an Verhandlung, Beratung und
@@ -367,9 +397,11 @@ theorem bao_besetzung_beispiele :
 def beratungInOrdnung (oeffentlich verhandlungFandStatt imAnschluss : Bool) : Bool :=
   !oeffentlich && (!verhandlungFandStatt || imAnschluss)
 
-/-- § 276 Abs 2: Berechnung erst bei Ausfertigung nur mit einstimmigem Beschluss.
+/-- § 276 Abs 2: Berechnung erst bei Ausfertigung nur mit einstimmigem Beschluss. `none`: unmögliche Angaben
+    (keine Stimme oder mehr Stimmen dafür als abgegeben).
     * @key 10003940/p276/abs2 -/
-def berechnungSpaeter (dafuer stimmen : Nat) : Bool := dafuer == stimmen
+def berechnungSpaeter (dafuer stimmen : Nat) : Option Bool :=
+  if stimmen = 0 || stimmen < dafuer then none else some (dafuer == stimmen)
 
 /-- § 276 Abs 3: Umlaufweg nur, wenn kein anderes Mitglied widerspricht; technische Mittel kann der
     Vorsitzende veranlassen.
@@ -381,10 +413,11 @@ def umlaufZulaessig (widersprechende : Nat) : Bool := widersprechende == 0
     * @key 10003940/p276/abs1/satz2
     * @key 10003940/p276/abs2
     * @key 10003940/p276/abs3/satz2 -/
-theorem beratung_beispiele :
+theorem bao268_beratung_beispiele :
     beratungInOrdnung false true true = true ∧ beratungInOrdnung false true false = false ∧
     beratungInOrdnung true false false = false ∧ beratungInOrdnung false false false = true ∧
-    berechnungSpaeter 4 4 = true ∧ berechnungSpaeter 3 4 = false ∧ umlaufZulaessig 0 = true ∧
+    berechnungSpaeter 4 4 = some true ∧ berechnungSpaeter 3 4 = some false ∧
+    berechnungSpaeter 0 0 = none ∧ berechnungSpaeter 5 4 = none ∧ umlaufZulaessig 0 = true ∧
     umlaufZulaessig 1 = false := by decide
 
 /-- Rolle im Senat. -/
@@ -405,7 +438,7 @@ def rang (m : Mitglied) : Nat :=
     auch wenn er selbst Berichterstatter ist.
     * @key 10003940/p277/abs1/satz1
     * @key 10003940/p277/abs1/satz3 -/
-theorem abstimmung_beispiele :
+theorem bao268_abstimmung_beispiele :
     let b : Mitglied := ⟨26, true, false⟩
     let a : Mitglied := ⟨1, false, false⟩
     let c : Mitglied := ⟨3, false, false⟩
@@ -422,23 +455,29 @@ def darfVerweigern (_vorherUnterlegen : Bool) : Bool := false
 
 /-- § 277 Abs 1 Satz 6.
     * @key 10003940/p277/abs1/satz6 -/
-theorem keine_verweigerung : darfVerweigern true = darfVerweigern false ∧ darfVerweigern true = false := by
+theorem bao268_keine_verweigerung : darfVerweigern true = darfVerweigern false ∧ darfVerweigern true = false := by
   exact ⟨rfl, rfl⟩
 
 /-- § 277 Abs 2 Satz 1 und 2 BAO: Beschluss mit einfacher Mehrheit; bei Gleichheit entscheidet der
-    Vorsitzende.
+    Vorsitzende. `none`: keine Stimme abgegeben, was nach § 277 Abs 1 nicht vorkommt.
     * @key 10003940/p277/abs2/satz1
     * @key 10003940/p277/abs2/satz2 -/
-def beschlossen (ja nein : Nat) (vorsitzenderJa : Bool) : Bool :=
-  decide (nein < ja) || (ja == nein && vorsitzenderJa)
+def beschlossen (ja nein : Nat) (vorsitzenderJa : Bool) : Option Bool :=
+  if ja = 0 && nein = 0 then none
+  else some (decide (nein < ja) || (ja == nein && vorsitzenderJa))
 
 /-- § 277 Abs 2 Satz 3 BAO: die Meinungen als Liste (Betrag, Stimmen), absteigend nach dem Betrag
-    geordnet; die Regel gilt nur bei mehr als zwei Meinungen (sonst `none`: Abs 2 Satz 1 und 2); die Stimmen werden von oben dem nächstniedrigeren Betrag zugezählt, bis mehr als die Hälfte
-    erreicht ist (Lesart zur Gleichheit, siehe Kopf).
+    geordnet; die Regel gilt nur bei mehr als zwei Meinungen (sonst `none`: Abs 2 Satz 1 und 2); die Stimmen
+    werden von oben dem nächstniedrigeren Betrag zugezählt, bis mehr als die Hälfte erreicht ist (Lesart zur
+    Gleichheit, siehe Kopf). `none` auch bei nicht absteigender Liste.
     * @key 10003940/p277/abs2/satz3 -/
 def mehrheitsbetrag (meinungen : List (Nat × Nat)) : Option Nat :=
-  if meinungen.length ≤ 2 then none else gehe (meinungen.map Prod.snd).sum 0 meinungen
+  if meinungen.length ≤ 2 || !absteigend (meinungen.map Prod.fst) then none
+  else gehe (meinungen.map Prod.snd).sum 0 meinungen
 where
+  absteigend : List Nat → Bool
+    | a :: b :: rest => decide (b < a) && absteigend (b :: rest)
+    | _ => true
   gehe (gesamt : Nat) : Nat → List (Nat × Nat) → Option Nat
     | _, [] => none
     | bisher, (b, s) :: rest => if gesamt < 2 * (bisher + s) then some b else gehe gesamt (bisher + s) rest
@@ -451,8 +490,11 @@ theorem bao_betrag_beispiele :
     mehrheitsbetrag [(1000, 1), (800, 1), (500, 2)] = some 500 ∧
     mehrheitsbetrag [(1000, 1), (800, 2), (500, 1)] = some 800 ∧
     mehrheitsbetrag [(1000, 3), (800, 1), (500, 1)] = some 1000 ∧
-    mehrheitsbetrag [] = none ∧ mehrheitsbetrag [(1000, 2), (800, 2)] = none ∧ beschlossen 2 2 true = true ∧ beschlossen 2 2 false = false ∧
-    beschlossen 3 1 false = true ∧ beschlossen 1 3 true = false := by decide
+    mehrheitsbetrag [] = none ∧ mehrheitsbetrag [(1000, 2), (800, 2)] = none ∧
+    mehrheitsbetrag [(500, 1), (1000, 1), (800, 1)] = none ∧
+    mehrheitsbetrag [(1000, 1), (1000, 1), (800, 1)] = none ∧ beschlossen 2 2 true = some true ∧
+    beschlossen 2 2 false = some false ∧ beschlossen 3 1 false = some true ∧ beschlossen 1 3 true = some false ∧
+    beschlossen 0 0 true = none ∧ beschlossen 0 3 false = some false ∧ beschlossen 3 0 false = some true := by decide
 
 /-- § 277 Abs 4 BAO: Wird nicht vertagt, schließt die Verhandlung mit der Verkündung der Entscheidung oder
     des Vorbehalts der schriftlichen Ausfertigung; die Entscheidung muss immer auch zugestellt werden.

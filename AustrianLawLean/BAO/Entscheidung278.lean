@@ -34,17 +34,24 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfrage am 26. Dezember 2026 (§ 278 Abs 1: 34 Treffer; § 279 Abs 1: 189 Treffer; jeweils nur die ersten zehn
-gelesen; ‚Verböserung Beschwerde Bundesfinanzgericht‘: keine Treffer in den Rechtssätzen).
-* **VwGH Ra 2019/16/0136** (`ECLI:AT:VWGH:2020:RA2019160136.L01`) und **VwGH Ro 2023/13/0017**
-  (`ECLI:AT:VWGH:2024:RO2023130017.J05`): Das Gericht muss die unterlassenen Ermittlungen benennen und
-  Raschheit und Kosten beurteilen.
-* **VwGH Ra 2024/13/0065** (`ECLI:AT:VWGH:2025:RA2024130065.L01`): Das Gericht ist an die eigene
-  Rechtsanschauung nicht gebunden; die Behörde kann dagegen Revision erheben.
-* **VwGH Ra 2025/13/0107** (`ECLI:AT:VWGH:2025:RA2025130107.L02`): Auch das Bundesfinanzgericht hat von Amts
-  wegen zu ermitteln.
-* **VwGH Ra 2026/13/0092** (`ECLI:AT:VWGH:2026:RA2026130092.L07`): Entschieden wird über den
+Abfrage am 26. Dezember 2026 beim VwGH, Rechtssätze, Norm ohne Absatzangabe: §278 115 Treffer, §279 269. Nicht
+alle Treffer sind gelesen; angeführt sind die folgenden. ‚Verböserung Beschwerde Bundesfinanzgericht‘ ergab in
+den Rechtssätzen keinen Treffer.
+* **VwGH Ra 2019/16/0136** (`ECLI:AT:VWGH:2021:RA2019160136.L01`, 15. Oktober 2021): Das Gericht muss die
+  unterlassenen Ermittlungen benennen und Raschheit und Kosten beurteilen; **VwGH Ro 2023/13/0017**
+  (`ECLI:AT:VWGH:2023:RO2023130017.J05`, 19. Oktober 2023) verweist als Stammrechtssatz darauf.
+* **VwGH Ra 2024/13/0065** (`ECLI:AT:VWGH:2025:RA2024130065.L01`, 30. Juni 2025, Verweis auf den
+  Stammrechtssatz Ro 2023/13/0017.J04): Das Gericht ist an die eigene Rechtsanschauung nicht gebunden; die
+  Behörde kann dagegen Revision erheben.
+* **VwGH Ra 2025/13/0107** (`ECLI:AT:VWGH:2026:RA2025130107.L02`, 11. September 2026): Auch das
+  Bundesfinanzgericht hat von Amts wegen zu ermitteln.
+* **VwGH Ra 2026/13/0092** (`ECLI:AT:VWGH:2026:RA2026130092.L07`, 23. September 2026): Entschieden wird über den
   Erstbescheid »nach jeder Richtung«.
+* **VwGH Ra 2020/13/0012** (`ECLI:AT:VWGH:2023:RA2020130012.L02`, 2. Februar 2023): »Mit der Sache des
+  konkreten Verfahrens wird auch der Rahmen für die Abänderungsbefugnis im Rechtsmittelverfahren festgelegt«.
+* **VwGH Ra 2024/15/0034** (`ECLI:AT:VWGH:2025:RA2024150034.L01`, 21. Oktober 2025, zum Haftungsbescheid):
+  »Demnach dürfen vom Verwaltungsgericht zwar keine anderen Abgaben, keine anderen Zeiträume und auch kein höherer
+  Gesamtbetrag zu Grunde gelegt werden«.
 
 ## Spannungen
 
@@ -52,10 +59,11 @@ Keine belegte Spannung.
 
 ## Befunde
 
-* **Das Gericht darf schlechter stellen: es kann den Bescheid nach jeder Richtung abändern
-  (`verboeserung_moeglich`).** § 279 Abs 1 enthält keine Grenze zugunsten des Beschwerdeführers.
+* **Das Gericht darf im Rahmen derselben Sache schlechter stellen (`bao278_verboeserung_moeglich`).** § 279
+  Abs 1 enthält keine Grenze zugunsten des Beschwerdeführers; die Sache des Verfahrens begrenzt aber die
+  Änderung (VwGH Ra 2020/13/0012).
 * **Eine Aufhebung mit Zurückverweisung ist nur bei unterlassenen Ermittlungen und nur dann möglich, wenn
-  das Gericht nicht selbst rascher oder billiger klären kann (`aufhebung278_beispiele`).**
+  das Gericht nicht selbst rascher oder billiger klären kann (`bao278_aufhebung_beispiele`).**
 * **In zweistufigen Gemeindesachen gibt es weder Beschwerdevorentscheidung noch Vorlageantrag
   (`bao_gemeinde_beispiele`).**
 
@@ -72,7 +80,7 @@ werden kann, sind Eingaben.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 278 bis 282, 287, 288, 290 BAO | `verboeserung_moeglich`, `aufhebung278_beispiele`, `bao_inhalt_beispiele`, `bao_einheit_beispiele`, `bao_gemeinde_beispiele`, `vorabentscheidung_beispiele`
+-- Modultabelle: §§ 278 bis 282, 287, 288, 290 BAO | `bao278_verboeserung_moeglich`, `bao278_aufhebung_beispiele`, `bao_inhalt_beispiele`, `bao_einheit_beispiele`, `bao_gemeinde_beispiele`, `vorabentscheidung_beispiele`
 
 namespace AustrianLawLean.BAO.Entscheidung278
 
@@ -88,23 +96,25 @@ inductive Vorfrage where
   deriving DecidableEq, Repr
 
 /-- § 278 Abs 1 BAO: Ist die Aufhebung unter Zurückverweisung zulässig (Ermessen, „kann“)?
+    `andersOderUnterblieben`: bei Durchführung der Ermittlungen hätte ein anders lautender Bescheid erlassen
+    werden oder eine Bescheiderteilung unterbleiben können.
     * @key 10003940/p278/abs1/satz1
     * @key 10003940/p278/abs1/lita
     * @key 10003940/p278/abs1/litb
     * @key 10003940/p278/abs1/s1/satz1
     * @key 10003940/p278/abs1/s1/satz2 -/
 def aufhebungZulaessig278 (v : Vorfrage)
-    (ermittlungenUnterlassen andersHaetteLauten raschheit kostenersparnis : Wertung) : Wertung :=
+    (ermittlungenUnterlassen andersOderUnterblieben raschheit kostenersparnis : Wertung) : Wertung :=
   if v != .inDerSache then .nein
-  else if ermittlungenUnterlassen = .nein || andersHaetteLauten = .nein then .nein
+  else if ermittlungenUnterlassen = .nein || andersOderUnterblieben = .nein then .nein
   else if raschheit = .ja || kostenersparnis = .ja then .nein
-  else if ermittlungenUnterlassen = .ja && andersHaetteLauten = .ja && raschheit = .nein && kostenersparnis = .nein
+  else if ermittlungenUnterlassen = .ja && andersOderUnterblieben = .ja && raschheit = .nein && kostenersparnis = .nein
     then .ja
   else .offen
 
 /-- § 278 Abs 1: jede Voraussetzung wird gebraucht.
     * @key 10003940/p278/abs1/s1/satz2 -/
-theorem aufhebung278_beispiele :
+theorem bao278_aufhebung_beispiele :
     aufhebungZulaessig278 .inDerSache .ja .ja .nein .nein = .ja ∧
     aufhebungZulaessig278 .zurueckzuweisen .ja .ja .nein .nein = .nein ∧
     aufhebungZulaessig278 .zurueckgenommenOderGegenstandslos .ja .ja .nein .nein = .nein ∧
@@ -161,9 +171,10 @@ def erkenntnisMoeglich : Spruch → Bool
   | .aufhebenUndZurueckverweisen => false
   | _ => true
 
-/-- § 279 Abs 1: Verböserung möglich, Zurückverweisung nicht durch Erkenntnis.
+/-- § 279 Abs 1: Verböserung möglich (innerhalb der Sache des Verfahrens), Zurückverweisung nicht durch
+    Erkenntnis.
     * @key 10003940/p279/abs1/satz2 -/
-theorem verboeserung_moeglich :
+theorem bao278_verboeserung_moeglich :
     erkenntnisMoeglich .abaendernZuLasten = true ∧ erkenntnisMoeglich .abaendernZugunsten = true ∧
     erkenntnisMoeglich .aufheben = true ∧ erkenntnisMoeglich .abweisen = true ∧
     erkenntnisMoeglich .aufhebenUndZurueckverweisen = false := by decide
@@ -270,7 +281,7 @@ def herstellungspflicht (entscheidungErgangen rechtszustandEntspricht : Bool) : 
 /-- §§ 281a und 282.
     * @key 10003940/p281a/t1
     * @key 10003940/p282/t1 -/
-theorem verstaendigung_und_herstellung :
+theorem bao278_verstaendigung_und_herstellung :
     verstaendigen281a true false = true ∧ verstaendigen281a false true = true ∧
     verstaendigen281a false false = false ∧ herstellungspflicht true false = true ∧
     herstellungspflicht true true = false ∧ herstellungspflicht false false = false := by
@@ -295,7 +306,7 @@ def sinngemaess287 (v : Nebenvorschrift) : Bool := v != .sonstige
 
 /-- § 287 Abs 2.
     * @key 10003940/p287/abs2/satz1 -/
-theorem nebenansprueche_beispiele :
+theorem bao278_nebenansprueche_beispiele :
     sinngemaess287 .berichtigung293 = true ∧ sinngemaess287 .wiederaufnahme303 = true ∧
     sinngemaess287 .antragsfrist304 = true ∧ sinngemaess287 .neuerSachbescheid307 = true ∧
     sinngemaess287 .sonstige = false := by decide
@@ -361,7 +372,7 @@ def zurueckzuziehen (nochErforderlich : Bool) : Bool := !nochErforderlich
 /-- § 290.
     * @key 10003940/p290/abs2
     * @key 10003940/p290/abs3/satz1 -/
-theorem vorabentscheidung_beispiele :
+theorem bao278_vorabentscheidung_beispiele :
     darfVorgenommenWerden false true true = true ∧
     darfVorgenommenWerden true false false = true ∧ darfVorgenommenWerden true true false = false ∧
     darfVorgenommenWerden true false true = false ∧ zurueckzuziehen false = true ∧

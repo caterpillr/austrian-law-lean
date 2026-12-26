@@ -30,10 +30,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfrage am 26. Dezember 2026 (§ 274 Abs 1: 32 Treffer, nur die ersten zehn gelesen).
-* **VwGH 2003/15/0126** (`ECLI:AT:VWGH:2007:2003150126.X01`, altes Recht): »Die Unterlassung der Ladung des
-  steuerlichen Vertreters ist ein Verfahrensmangel«. Gelesen, nicht als eigene Regel umgesetzt.
-* **VwGH Ra 2025/13/0047** (`ECLI:AT:VWGH:2025:RA2025130047.L05`) und **VwGH Ra 2025/16/0010**
+Abfrage am 26. Dezember 2026 beim VwGH, Rechtssätze, Norm ohne Absatzangabe (`BAO §274`: 72 Treffer,
+`BAO §275`: 175 Treffer); nicht alle Treffer sind gelesen.
+* **VwGH 2003/15/0126** (`ECLI:AT:VWGH:2006:2003150126.X01`, 6. Juli 2006, altes Recht): »Die Unterlassung der
+  Vorladung eines Bevollmächtigten einer Partei zur Berufungsverhandlung wäre etwa gleich dem Unterbleiben einer
+  gesetzmäßig beantragten Berufungsverhandlung als Verfahrensmangel zu qualifizieren.« Gelesen, nicht als eigene
+  Regel umgesetzt.
+* **VwGH Ra 2025/13/0047** (`ECLI:AT:VWGH:2026:RA2025130047.L05`) und **VwGH Ra 2025/16/0010**
   (`ECLI:AT:VWGH:2025:RA2025160010.L02`): Das Recht auf die Verhandlung setzt den rechtzeitigen Antrag voraus.
 * **VwGH Ra 2025/16/0010** (`ECLI:AT:VWGH:2025:RA2025160010.L03`): Aus § 274 Abs 1 Z 2 folgt kein Recht der
   Partei.
@@ -46,8 +49,9 @@ Keine belegte Spannung. **Wortlautfragen:**
 
 ## Befunde
 
-* **Ein Antrag im Vorlagebericht zählt erst seit 1. Jänner 2026 (`vorlagebericht_erst_seit_2026`).**
-* **Wer einen Antrag zurücknimmt, gibt der Gegenpartei zwei Wochen (`nachantrag_beispiele`).**
+* **Ein Antrag im Vorlagebericht zählt erst seit 1. Jänner 2026 (`bao274_vorlagebericht_erst_seit_2026`).**
+* **Nimmt die andere Seite ihren Antrag zurück, hat die Abgabenbehörde zwei Wochen, selbst einen zu stellen
+  (`bao274_nachantrag_beispiele`).** Ob auch andere Parteien das dürfen, sagt das Gesetz nicht.
 * **Auf Wunsch einer Partei ist die Öffentlichkeit auszuschließen (`bao_oeffentlichkeit_beispiele`).**
 
 **Annahmen:** Ob ein Antrag rechtzeitig und richtig gestellt ist, ob die Akten keine weitere Klärung
@@ -69,7 +73,7 @@ erwarten lassen und ob Art 6 EMRK oder Art 47 GRC entgegenstehen, sind Eingaben.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 274 und 275 BAO | `vorlagebericht_erst_seit_2026`, `nachantrag_beispiele`, `bao_absehen_verhandlung_beispiele`, `bao_oeffentlichkeit_beispiele`
+-- Modultabelle: §§ 274 und 275 BAO | `bao274_vorlagebericht_erst_seit_2026`, `bao274_nachantrag_beispiele`, `bao_absehen_verhandlung_beispiele`, `bao_oeffentlichkeit_beispiele`
 
 namespace AustrianLawLean.BAO.Verhandlung274
 
@@ -106,7 +110,7 @@ def antragZaehlt (k : Kalender) (a : Antragsstelle) (am : Tag) : Wertung :=
 
 /-- § 274 Abs 1 Z 1 lit e: Stichtag 1. Jänner 2026; vor März 2014 offen.
     * @key 10003940/p274/abs1/z1/lite -/
-theorem vorlagebericht_erst_seit_2026 :
+theorem bao274_vorlagebericht_erst_seit_2026 :
     antragZaehlt kalender2026 .vorlagebericht (tagNr 2026 1 1) = .ja ∧
     antragZaehlt kalender2026 .vorlagebericht (tagNr 2025 12 31) = .nein ∧
     antragZaehlt kalender2026 .beschwerde (tagNr 2025 12 31) = .ja ∧
@@ -115,7 +119,7 @@ theorem vorlagebericht_erst_seit_2026 :
 
 /-- § 274 Abs 1 Z 1 lit d und `spaeter`: Ersatzbescheid bekanntgegeben am 3. Februar 2027, Antrag bis 3. März.
     * @key 10003940/p274/abs1/z1/litd -/
-theorem ersatzbescheid_antrag_beispiele :
+theorem bao274_ersatzbescheid_antrag_beispiele :
     antragZaehlt kalender2026 (.nachErsatzbescheid ⟨2027, 2, 3⟩ (tagNr 2027 3 3)) (tagNr 2027 3 3) = .ja ∧
     antragZaehlt kalender2026 (.nachErsatzbescheid ⟨2027, 2, 3⟩ (tagNr 2027 3 4)) (tagNr 2027 3 4) = .nein ∧
     antragZaehlt kalender2026 .spaeter (tagNr 2027 3 4) = .nein := by decide
@@ -134,34 +138,38 @@ def pflicht (antrag : Wertung) (richterHaeltErforderlich senat vorsitzenderHaelt
 
 /-- § 274 Abs 1 und 2: die Auslöser; ohne Senat zählt der Vorsitzende nicht.
     * @key 10003940/p274/abs2/z1 -/
-theorem pflicht_274_beispiele :
+theorem bao274_pflicht_beispiele :
     pflicht .nein true false false false = .ja ∧ pflicht .nein false true true false = .ja ∧
     pflicht .nein false true false true = .ja ∧ pflicht .nein false false true true = .nein ∧
     pflicht .ja false false false false = .ja ∧ pflicht .offen false false false false = .offen := by decide
 
 /-- Lage nach der Zurücknahme eines Verhandlungsantrags. -/
 structure Nachantrag where
-  /-- Partei im Sinn des § 265 Abs 5 (Beschwerdeführer oder Abgabenbehörde). -/
-  parteiNachAbs5 : Bool
+  /-- Die Partei im Sinn des § 265 Abs 5, also die Abgabenbehörde; ob andere Parteien das Recht auch haben, sagt
+      der Text nicht. -/
+  istAbgabenbehoerde : Bool
   kenntnis : Datum
   antrag : Tag
   verzichtet : Bool
 
 /-- § 274 Abs 1 Schlussteil BAO: Ist der Antrag nach Zurücknahme des fremden Antrags wirksam? Erst seit
-    2026.
+    2026. Die Regel nennt die Partei im Sinn des § 265 Abs 5 (die Abgabenbehörde); für andere Parteien bleibt es
+    innerhalb der zwei Wochen offen.
     * @key 10003940/p274/abs1/s1 -/
 def nachantragWirksam (k : Kalender) (n : Nachantrag) : Wertung :=
   if n.antrag < tagNr 2026 1 1 then .nein
-  else if n.parteiNachAbs5 && !n.verzichtet && decide (n.antrag ≤ fristEnde k (.wochen 2) n.kenntnis) then .ja
-  else .nein
+  else if n.verzichtet || decide (fristEnde k (.wochen 2) n.kenntnis < n.antrag) then .nein
+  else if n.istAbgabenbehoerde then .ja
+  else .offen
 
 /-- § 274 Abs 1 Schlussteil: zwei Wochen ab Kenntnis am 2. Februar 2027: bis 16. Februar.
     * @key 10003940/p274/abs1/s1 -/
-theorem nachantrag_beispiele :
+theorem bao274_nachantrag_beispiele :
     nachantragWirksam kalender2026 ⟨true, ⟨2027, 2, 2⟩, tagNr 2027 2 16, false⟩ = .ja ∧
     nachantragWirksam kalender2026 ⟨true, ⟨2027, 2, 2⟩, tagNr 2027 2 17, false⟩ = .nein ∧
     nachantragWirksam kalender2026 ⟨true, ⟨2027, 2, 2⟩, tagNr 2027 2 16, true⟩ = .nein ∧
-    nachantragWirksam kalender2026 ⟨false, ⟨2027, 2, 2⟩, tagNr 2027 2 16, false⟩ = .nein ∧
+    nachantragWirksam kalender2026 ⟨false, ⟨2027, 2, 2⟩, tagNr 2027 2 16, false⟩ = .offen ∧
+    nachantragWirksam kalender2026 ⟨false, ⟨2027, 2, 2⟩, tagNr 2027 2 17, false⟩ = .nein ∧
     nachantragWirksam kalender2026 ⟨true, ⟨2025, 12, 2⟩, tagNr 2025 12 9, false⟩ = .nein ∧
     nachantragWirksam kalender2026 ⟨true, ⟨2025, 12, 22⟩, tagNr 2026 1 1, false⟩ = .ja ∧
     nachantragWirksam kalender2026 ⟨true, ⟨2025, 12, 22⟩, tagNr 2025 12 31, false⟩ = .nein := by decide
@@ -210,7 +218,7 @@ def darfAbsehen3 (g : Erledigungsgrund) : Bool := g != .sonstiges
 
 /-- § 274 Abs 3.
     * @key 10003940/p274/abs3/satz1 -/
-theorem absehen3_beispiele :
+theorem bao274_absehen3_beispiele :
     darfAbsehen3 .zurueckweisung260 = true ∧ darfAbsehen3 .zurueckgenommenOderGegenstandslos = true ∧
     darfAbsehen3 .aufhebung278 = true ∧ darfAbsehen3 .sonstiges = false := by decide
 

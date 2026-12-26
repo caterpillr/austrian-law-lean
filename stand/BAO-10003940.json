@@ -787,6 +787,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/BAO/Klaglosstellung289.lean",
         "AustrianLawLean/FinStrG/Beschwerdeverfahren.lean"
       ]
     },
@@ -4301,6 +4302,32 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/BAO/Saeumnisbeschwerde283.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "323c",
+      "dokumentnummer": "NOR40254854",
+      "hash": "sha256:c5488126b6e2f06a0da774e76bced35970c2b585f62466d8b07ad579cbd702c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Beschwerdewirkung254.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "302",
+      "dokumentnummer": "NOR40145133",
+      "hash": "sha256:36789e902c8f3e2c7fe09daa330370cf49324d7c79cac3c742b4c15d64b2b522",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Berichtigung293.lean"
       ]
     }
   ],

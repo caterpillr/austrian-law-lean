@@ -684,6 +684,7 @@ import AustrianLawLean.BAO.Geschaeftsbetrieb45
 import AustrianLawLean.BAO.Geschaeftsfuehrung42
 import AustrianLawLean.BAO.GewerbeUndBetriebsstaette28
 import AustrianLawLean.BAO.HaftungUndNachfolge12
+import AustrianLawLean.BAO.Klaglosstellung289
 import AustrianLawLean.BAO.Nachschau144
 import AustrianLawLean.BAO.Niederschrift87
 import AustrianLawLean.BAO.Offenlegung138
