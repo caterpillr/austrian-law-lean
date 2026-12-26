@@ -128,6 +128,9 @@ def wahlberechtigt (p : Person) (wahltag : Datum) : Bool :=
   p.staatsbuergerschaft && Datum.vollendetAmAnfang p.geburt wahltag 16 && !p.wahlrechtAusgeschlossen &&
     p.hauptwohnsitzKaernten
 
+/-- § 1 Abs 2: Der Stichtag liegt am 82. Tag vor dem Wahltag. -/
+def stichtagTageVorWahl : Nat := 82
+
 /-- § 39 Abs 1 (Wählbarkeit): Staatsbürgerschaft, Hauptwohnsitz und Ausschluss am Stichtag (§ 1 Abs 2), 18 am Tag der
 Wahl. Ist die Person vom Wahlrecht ausgeschlossen, ohne dass § 39 sie ausschließt, ist das Ergebnis `offen` (Art 95 Abs 2
 mit Art 26 Abs 4 B-VG). -/

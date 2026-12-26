@@ -90,7 +90,14 @@ und den vorangehenden Werktag (`Fristfunktion.rueckwaerts`) sowie die Zählweise
 
 ## Nicht modelliert
 
-* Übergangsrecht: § 11a gilt nur für Abrechnungsperioden, die nach dem 31. Dezember 1999 beginnen (Art. IX Z 10 BGBl. I Nr. 147/1999); `abrechnungRechtzeitig` rechnet unabhängig davon.
+* @nicht-modelliert 10011324/art9/z1: Inkrafttreten anderer Artikel und Ziffern der Novelle zum 1. Jänner 2000.
+* @nicht-modelliert 10011324/art9/z2: Inkrafttreten der Art VII und VIII (andere Gesetze).
+* @nicht-modelliert 10011324/art9/z3: Inkrafttreten im Übrigen am 1. September 1999; Z 3a bis 9 betreffen andere Gesetze.
+* @nicht-modelliert 10011324/art9/z11: Anwendung der übrigen Änderungen auch auf ältere Verträge: betrifft keine Funktion dieses Moduls
+  (für §§ 14 und 15 siehe `KlGG/Uebertragung.lean`).
+* Übergangsrecht: `abrechnungRechtzeitig` rechnet nur das Fristende; dass § 11a erst für Abrechnungsperioden ab 2000 gilt (Art. IX
+  Z 10 BGBl. I Nr. 147/1999), berücksichtigt `abrechnungNachPar11a`. Die Funktionen zu § 11a Abs 1 Satz 1 und 3 und Abs 3 haben
+  diese Schranke nicht.
 * @nicht-modelliert 10011324/p5/abs1: Höchstbetrag des Pachtzinses: „angemessener Betrag“ nach den Umständen des Falles (Lage, Bodenbeschaffenheit): Wertung ohne Zahl (RS0119536 liest die „Angemessenheit“ als „Zulässigkeit“).
 * @nicht-modelliert 10011324/p5/abs2: Änderung des Pachtzinses bei wesentlicher Änderung der Umstände: Wertung (RS0143712: „wesentliche Änderung der Sachlage“).
 * @nicht-modelliert 10011324/p5/abs3: Entscheidung des Bezirksgerichts im Streit über Angemessenheit oder Änderung: Verfahrensregel.
@@ -254,6 +261,19 @@ theorem rueckforderung_fristen_vergleich :
     @key 10011324/p11a/abs1/satz1 -/
 def abrechnungRechtzeitig (r : Fristende.Regel) (k : Fristende.Fristkalender) (jahr : Nat) (abgerechnetAm : Datum) : Wertung :=
   (r.ende k (Datum.toTag ⟨jahr + 1, 6, 30⟩)).rechtzeitig abgerechnetAm.toTag
+
+/-- Art IX Z 10 BGBl. I Nr. 147/1999 (`NOR12161797`): „§ 11a Kleingartengesetz gilt nur für Abrechnungsperioden, die nach dem 31. Dezember 1999
+    beginnen.“ Die Periode ist das Kalenderjahr (§ 11a Abs 1 Satz 1, **Lesart**). Für frühere Jahre gibt es `none`: Nach § 11a ist
+    dann nicht zu fragen, ob rechtzeitig abgerechnet wurde.
+    @key 10011324/art9/z10 -/
+def abrechnungNachPar11a (r : Fristende.Regel) (k : Fristende.Fristkalender) (jahr : Nat) (abgerechnetAm : Datum) : Option Wertung :=
+  if 2000 ≤ jahr then some (abrechnungRechtzeitig r k jahr abgerechnetAm) else none
+
+/-- **Beide Seiten des Übergangs:** Für 1999 ist § 11a nicht anzuwenden, für 2000 (Abrechnung bis Freitag, 29. Juni 2001) schon. -/
+theorem abrechnung_uebergang :
+    abrechnungNachPar11a .zivilrecht beispielKalender 1999 ⟨2000, 6, 29⟩ = none ∧
+    abrechnungNachPar11a .zivilrecht beispielKalender 2000 ⟨2001, 6, 29⟩ = some .ja := by
+  decide +kernel
 
 /-- **Der 30. Juni rückt am Wochenende** (§ 11a Abs 1 Satz 1): Abrechnung für 2028: bis Samstag, 30. Juni 2029 `ja`; am Sonntag, 1. Juli, und Montag, 2. Juli, ebenfalls (der Samstag und der Sonntag rücken das Ende
     nach Art 5 EuFrÜb); am 3. Juli `nein`. Unter § 903 Satz 3 ABGB allein (Samstag kein freier Tag) bleibt das Ende am Samstag: am 1. Juli `nein`. -/

@@ -1,0 +1,37 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000300",
+  "indizes": [
+    "10 Organisation der Gemeindeverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ STROG",
+      "gesetzesnummer": "20000300",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LNO40015647",
+      "hash": "sha256:ee43400194105694545e1e5173a29556b30aad44519faa7026952d2f22ab0d5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeGRWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ STROG",
+      "gesetzesnummer": "20000300",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LNO40002502",
+      "hash": "sha256:11b3831ffb2b338c89569871df2674caf6fbd505ed040e559595b1caf9b2fb46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeGRWO/Wahlrecht.lean"
+      ]
+    }
+  ]
+}

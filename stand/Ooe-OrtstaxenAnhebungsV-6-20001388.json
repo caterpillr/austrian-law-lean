@@ -1,0 +1,23 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20001388",
+  "indizes": [
+    "83 Tourismus"
+  ],
+  "normen": [
+    {
+      "kurz": "6. Oö. Ortstaxen-Anhebungsverordnung",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20001388",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40026868",
+      "hash": "sha256:be9fb5c01f72d0d52546435f8c77573828056f158275e887f9fec37c664d49cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Ferienwohnungen.lean"
+      ]
+    }
+  ]
+}

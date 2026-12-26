@@ -34,7 +34,7 @@ Nur die genannten Regeln sind modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 33 VersVG | `anzeige_frist`, `leistungsfreiheit_beispiele`
+-- Modultabelle: § 33 VersVG | `versicherungsfall_unverzueglich`, `leistungsfreiheit_beispiele`
 
 namespace AustrianLawLean.VersVG.Anzeige
 
@@ -49,7 +49,7 @@ def anzeigeFrist : Meldefrist := .unverzueglich
     @key p33/abs2 -/
 def berufungAusgeschlossen (andersRechtzeitigBekannt : Bool) : Bool := andersRechtzeitigBekannt
 
-theorem anzeige_frist : anzeigeFrist = .unverzueglich := by decide
+theorem versicherungsfall_unverzueglich : anzeigeFrist = .unverzueglich := by decide
 
 theorem leistungsfreiheit_beispiele :
     berufungAusgeschlossen true = true ∧ berufungAusgeschlossen false = false := by decide

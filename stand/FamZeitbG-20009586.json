@@ -27,7 +27,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/FamZeitbG/Anspruch.lean"
+        "AustrianLawLean/FamZeitbG/Anspruch.lean",
+        "AustrianLawLean/FamZeitbG/Personenkreis.lean"
+      ],
+      "historisch": [
+        "NOR40184771",
+        "NOR40213400"
       ]
     },
     {
@@ -40,13 +45,15 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "historisch": [
+        "NOR40184772",
         "NOR40247544",
         "NOR40255880"
       ],
       "notiz": "Altfassungen NOR40247544 (22,60 Euro) und NOR40255880 (47,82 Euro) in FamZeitbG/Hoehe.lean zum Vergleich zitiert.",
       "dateien": [
         "AustrianLawLean/FamZeitbG/Anspruch.lean",
-        "AustrianLawLean/FamZeitbG/Hoehe.lean"
+        "AustrianLawLean/FamZeitbG/Hoehe.lean",
+        "AustrianLawLean/FamZeitbG/Personenkreis.lean"
       ]
     },
     {
@@ -105,7 +112,8 @@
       "notiz": "Altfassung NOR40269661 (Aussetzung 2026 und 2027) in FamZeitbG/Hoehe.lean zum Vergleich zitiert.",
       "dateien": [
         "AustrianLawLean/FamZeitbG/Anspruch.lean",
-        "AustrianLawLean/FamZeitbG/Hoehe.lean"
+        "AustrianLawLean/FamZeitbG/Hoehe.lean",
+        "AustrianLawLean/FamZeitbG/Personenkreis.lean"
       ]
     }
   ],
@@ -115,8 +123,9 @@
       "norm": "FamZeitbG §2",
       "gericht": "Justiz",
       "dateien": [
+        "AustrianLawLean/Faelle/Papamonat.lean",
         "AustrianLawLean/FamZeitbG/Anspruch.lean",
-        "AustrianLawLean/Faelle/Papamonat.lean"
+        "AustrianLawLean/FamZeitbG/Personenkreis.lean"
       ]
     },
     {

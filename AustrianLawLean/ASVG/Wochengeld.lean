@@ -82,8 +82,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Kalenderjahr 2026, BGBl. II Nr. 263/2025 (ausgegeben am 28. November 2025), Artikel 1 § 2: „Für das
   Kalenderjahr 2026 werden die festen Beträge nach dem ASVG auf Grund des § 108 Abs. 6 ASVG wie folgt
   festgestellt:“, Z 34: „im § 162 Abs. 3b Z 1 statt 11,87 € mit 12,19 €“. Der Betrag gilt, wie jeder
-  feste Betrag des § 108 Abs 6, bis zur nächsten Kundmachung; für 2027 steht im Gesetzestext des RIS (Stand
-  6. Dezember 2026) kein Betrag, und eine Kundmachung der festen Beträge für 2027 habe ich nicht gefunden. Eine Ausnahme von der jährlichen Vervielfachung für diesen Betrag (wie bei
+  feste Betrag des § 108 Abs 6, bis zur nächsten Kundmachung. Für 2027: **12,60 Euro**, BGBl. II Nr. 386/2026
+  (kundgemacht am 23. Dezember 2026, abgerufen am 26. Dezember 2026,
+  https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_386/BGBLA_2026_II_386.html),
+  Art 1 § 2 ersetzt in § 162 Abs 3b Z 1 ASVG den
+  Betrag von 12,19 Euro durch 12,60 Euro. Eine Ausnahme von der jährlichen Vervielfachung für diesen Betrag (wie bei
   § 5 Abs 2 oder der Rezeptgebühr nach § 810 Abs 3) gibt es nicht; § 810 ASVG nennt § 162 nicht.
 * **14, 17 und 21 Prozent** für Sonderzahlungen (Abs 4): Satzung der Österreichischen Gesundheitskasse,
   Neufassung, Amtliche Verlautbarung der österreichischen Sozialversicherung Nr. 68/2025 (Freigabe zur
@@ -220,8 +223,8 @@ Versicherten; andere Träger können andere Hundertsätze haben.
 * Abs 5 Z 3 (Teilversicherte nach § 8 Abs 1 Z 1 lit f) und die lit g, i, j des § 138 Abs 2;
   Beschäftigungsverbot nach § 13a Tabakgesetz; Arbeitslose Bezieherinnen von Leistungen nach AlVG (§ 41
   AlVG, das Wochengeld folgt dort anderen Regeln); die Anrechnung nach § 166 Abs 2 auf die Höchstdauer.
-* Wochengeld ab dem 1. Jänner 2027 (Betrag nach Abs 3b Z 1 nicht gefunden), Mehrfachversicherte,
-  Hundertsätze anderer Träger als der ÖGK.
+* Die Rechnung `wochengeld` verwendet den Betrag 2026 nach Abs 3b Z 1; der Betrag 2027 steht als
+  `selbstversichertTag2027` daneben. Mehrfachversicherte, Hundertsätze anderer Träger als der ÖGK.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -256,8 +259,8 @@ def wochengeldBeginn (g : Geburt) : Datum := ersterTagVerbot g
 def wochengeldEnde (g : Geburt) : Datum := endeSchutzfristNach g
 
 /-- Tage des Wochengeldes bis einschließlich 31. Dezember 2026. Der feste Betrag nach Abs 3b Z 1 tritt „ab
-    1. Jänner eines jeden Jahres“ neu fest; für Tage ab 2027 gilt der Betrag 2027, den das Modell nicht
-    kennt. -/
+    1. Jänner eines jeden Jahres“ neu fest; für Tage ab 2027 gilt der Betrag 2027
+    (`selbstversichertTag2027`). -/
 def tageBis2026 (g : Geburt) : Nat :=
   (min (Datum.toTag (wochengeldEnde g)) (Datum.toTag ⟨2026, 12, 31⟩) + 1) - Datum.toTag (wochengeldBeginn g)
 
@@ -370,6 +373,9 @@ theorem zuschlag_nie_niedriger (b : Beobachtung) (n : Nat) :
 /-- § 162 Abs 3b Z 1 für 2026 in Cent: 12,19 Euro täglich (Kundmachung BGBl. II Nr. 263/2025, Art 1 § 2
     Z 34: „im § 162 Abs. 3b Z 1 statt 11,87 € mit 12,19 €“). -/
 def selbstversichertTag2026 : Nat := 1219
+
+/-- § 162 Abs 3b Z 1 für 2027 in Cent: 12,60 Euro täglich (BGBl. II Nr. 386/2026, Art 1 § 2). -/
+def selbstversichertTag2027 : Nat := 1260
 
 /-- Wie die Versicherte versichert ist (Eingabe). -/
 inductive Art where

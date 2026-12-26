@@ -20,7 +20,7 @@ Nicht abgefragt; das Modul setzt den Wortlaut um.
 
 ## Befunde
 
-* **Befund:** Wer selbständig wird oder aufhört, zeigt das binnen einem Monat beim Finanzamt an (`anzeige_beispiele`).
+* **Befund:** Wer selbständig wird oder aufhört, zeigt das binnen einem Monat beim Finanzamt an (`anzeige_selbstaendig_beispiele`).
 
 ## Nicht modelliert
 
@@ -36,7 +36,7 @@ Nur die genannte Frist ist modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 120 Abs 2, 121 BAO | `anzeige_beispiele`
+-- Modultabelle: §§ 120 Abs 2, 121 BAO | `anzeige_selbstaendig_beispiele`
 
 namespace AustrianLawLean.BAO.Anzeigen
 
@@ -48,7 +48,7 @@ open AustrianLawLean.Grundlagen (Meldefrist)
 def anzeigeFrist (begruendet aufgibt : Bool) : Option Meldefrist :=
   if begruendet || aufgibt then some (.monate 1) else none
 
-theorem anzeige_beispiele :
+theorem anzeige_selbstaendig_beispiele :
     anzeigeFrist true false = some (.monate 1) ∧ anzeigeFrist false true = some (.monate 1) ∧ anzeigeFrist false false = none := by
   decide
 

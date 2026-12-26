@@ -73,7 +73,7 @@ Zur Rundung der Berechnungsgrundlage oder des Ruhegenusses auf den Cent und zur 
 * **Der Ruhegenuss hat eine Untergrenze (`ruhegenuss_mindestens_40_prozent`):** nie weniger als 40 % der Berechnungsgrundlage, auch wenn Kürzung und kurze Dienstzeit weniger ergäben.
 * **Die Neufassung 2027 trifft den Teil zwischen 100 % und 150 % der Höchstbeitragsgrundlage (`fassung2027_nie_weniger`, `bis_hbgl_kein_unterschied`):** Beim Monatsbezug ändert sich bis zur Höchstbeitragsgrundlage nichts; darüber zahlt man ab 2027 nie weniger. Bei einer
   Leistung von 9 000 Euro (HBGL 6 930 Euro) steigt der Beitrag von 297,00 auf 435,69 Euro (`sicherungsbeitrag_beispiele`). **Bei der Sonderzahlung wirkt die Neufassung schon früher:** Die Schwellen sind halbiert (75 % statt 50 % bis 2026, ab 2027 50 %), eine
-  Sonderzahlung von 5 000 Euro (unter der Höchstbeitragsgrundlage) zahlt ab 2027 267,85 statt 165,00 Euro (`sonderzahlung_neufassung_frueher`). Die Höchstbeitragsgrundlage für 2027 steht noch nicht fest (§ 108 Abs 3 ASVG: Aufwertungszahl 2027 nicht kundgemacht); die Beispiele rechnen mit dem Wert 2026.
+  Sonderzahlung von 5 000 Euro (unter der Höchstbeitragsgrundlage) zahlt ab 2027 267,85 statt 165,00 Euro (`sonderzahlung_neufassung_frueher`). Die Höchstbeitragsgrundlage für 2027 ist seit BGBl. II Nr. 386/2026 kundgemacht (247 Euro je Tag); die Beispiele rechnen noch mit dem Wert 2026.
 * **Wer nach 2004 aufgenommen oder nach 1975 geboren ist, fällt nicht unter das PG (`altersvorsorge_beispiele`):** Für diese gelten ASVG und APG (Pensionskonto); das Modul `APG.Pensionskonto` ist der Anschluss.
 
 **Lesarten und Rundung:**

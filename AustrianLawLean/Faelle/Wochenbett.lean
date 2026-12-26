@@ -87,7 +87,8 @@ ASVG §§ 120 (`NOR40264344`), 162 (`NOR40262585`), 163 (`NOR40262586`), 165 (`N
   dem Vater: Fall 1.1), Karenzmeldung, Karenzteilung, Kündigungsschutz bei Karenz (§ 15 Abs 4 MSchG).
 * Das Wahlrecht der Entlassenen und die Mitteilungsobliegenheit (OGH RS0101984); ob Ninas Zuspätkommen
   überhaupt ein Entlassungsgrund nach § 12 Abs 2 Z 1 ist (hier nur: ohne Zustimmung nie wirksam).
-* Das Wochengeld ab 2027 (Betrag nach § 162 Abs 3b Z 1 für 2027 nicht gefunden).
+* Das Wochengeld ab 2027 (den Betrag nach § 162 Abs 3b für 2027, 12,60 Euro je Tag, nennt BGBl. II Nr. 386/2026; der Fall
+  rechnet nicht mit 2027).
 
 Keine Rechtsauskunft. Siehe README.
 -/
