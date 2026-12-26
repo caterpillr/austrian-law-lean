@@ -62,7 +62,7 @@ Rechtssätze) und VwGH (keine).
 ## Befunde
 
 * `erscheinen_vor_stichtag`: Unterschreiben kann man schon vor dem Stichtag; die Gemeinde bestätigt erst ab dem
-  Stichtag (VfGH WI9/2022).
+  Stichtag (VfGH WI9/2022 zur Fassung vor 2024; die Übertragung auf den geltenden Text ist eine **Anwendung**).
 * `doppelt_zaehlt_nie_mehr`: Zwei Erklärungen derselben Person zählen nur einmal (§ 7 Abs 5).
 
 ## Spannungen
@@ -71,7 +71,7 @@ Rechtssätze) und VwGH (keine).
 
 * § 8 Abs 4 lässt für den neuen Wahlvorschlag die Unterstützung der Personen zu, die den ursprünglichen unterstützt
   haben. § 7 Abs 5 erlaubt je Person und Wahl nur eine Bestätigung. Ob für die neue Unterstützung eine neue Bestätigung
-  ausgestellt werden darf oder die alte Erklärung weiter zählt, sagt der Text nicht (`altunterstuetzerNeueBestaetigung`).
+  ausgestellt werden darf oder die alte Erklärung weiter zählt, sagt der Text nicht; das Modell rechnet es nicht.
 
 ## Nicht modelliert
 
@@ -120,10 +120,11 @@ def bestaetigung (stichtag heute : Datum) (u : Inland) : Option Bool :=
 
 /-- Darf die Person am Tag `tag` erscheinen und unterschreiben? Ab der Ausschreibung (VfGH WI9/2022: der Zeitpunkt ist
     nicht vorgeschrieben, auch vor dem Stichtag); vor der Ausschreibung ist `offen`, der Rechtssatz spricht nur vom
-    Zeitraum ab der Ausschreibung. -/
+    Zeitraum ab der Ausschreibung. Über die Rechtzeitigkeit für den Wahlvorschlag (§ 7 Abs 1) sagt das nichts. -/
 def unterschreibenAm (ausschreibung tag : Datum) : Wertung := if ausschreibung.le tag then .ja else .offen
 
-/-- **Rechtsprechungssatz (VfGH WI9/2022, ECLI:AT:VFGH:2022:WI9.2022):** Zwischen Ausschreibung und Stichtag kann man
+/-- **Rechtsprechungssatz (VfGH WI9/2022, ECLI:AT:VFGH:2022:WI9.2022, zur Fassung vor 2024; hier auf den geltenden Text
+    angewandt):** Zwischen Ausschreibung und Stichtag kann man
     unterschreiben, die Gemeinde bestätigt aber noch nicht. -/
 theorem erscheinen_vor_stichtag (a s t : Datum) (u : Inland) (h : a.le t = true) (h2 : s.le t = false)
     (h3 : t.lt ⟨2024, 1, 1⟩ = false) : unterschreibenAm a t = .ja ∧ bestaetigung s t u = some false := by
@@ -147,15 +148,22 @@ example : bestaetigung ⟨2028, 2, 22⟩ ⟨2028, 2, 22⟩ musterInland = some t
 
 /-! ## Zählung der Erklärungen (§ 7 Abs 5) -/
 
-/-- § 7 Abs 5 Satz 1: Zahl der Personen, für die eine Bestätigung besteht; die Liste nennt je Erklärung die Person. -/
-def gezaehlt (personen : List Nat) : Nat := personen.eraseDups.length
+/-- § 7 Abs 5 Satz 1: die Personen der Erklärungen, jede einmal. -/
+def einmal : List Nat → List Nat
+  | [] => []
+  | p :: rest => if p ∈ rest then einmal rest else p :: einmal rest
 
-/-- Befund: Eine zweite Erklärung derselben Person erhöht die Zahl nicht. -/
-theorem doppelt_zaehlt_nie_mehr (p : Nat) : gezaehlt [p, p] = 1 := by
-  simp [gezaehlt, List.eraseDups_cons]
+/-- § 7 Abs 5 Satz 1: Zahl der Personen, für die eine Bestätigung besteht; die Liste nennt je Erklärung die Person. -/
+def gezaehlt (personen : List Nat) : Nat := (einmal personen).length
+
+/-- **Satz (§ 7 Abs 5):** Eine weitere Erklärung einer schon genannten Person erhöht die Zahl nicht. -/
+theorem doppelt_zaehlt_nie_mehr (p : Nat) (l : List Nat) (h : p ∈ l) : gezaehlt (p :: l) = gezaehlt l := by
+  simp [gezaehlt, einmal, h]
 
 example : gezaehlt [] = 0 ∧ gezaehlt [1, 2, 3] = 3 ∧ gezaehlt [1, 2, 1, 2] = 2 := by
-  decide +kernel
+  decide
+
+example : gezaehlt (1 :: [2, 1]) = gezaehlt [2, 1] := doppelt_zaehlt_nie_mehr 1 [2, 1] (by decide)
 
 /-! ## Unterstützung aus dem Ausland (§ 7 Abs 3, 4 und 6) -/
 
@@ -224,9 +232,15 @@ def vertretung : List Bool → Option Nat
   | false :: _ => some 0
   | true :: rest => (vertretung rest).map (· + 1)
 
-/-- **Satz (§ 8 Abs 2):** Der erste nicht gehinderte Stellvertreter tritt ein, wenn der Vertreter gehindert ist. -/
-theorem naechster_stellvertreter (rest : List Bool) : vertretung (true :: false :: rest) = some 1 := by
-  simp [vertretung]
+/-- **Satz (§ 8 Abs 2):** Sind der Vertreter und die nächsten gehindert, tritt der erste nicht gehinderte in der
+    Reihenfolge ein. -/
+theorem naechster_stellvertreter (n : Nat) (rest : List Bool) :
+    vertretung (List.replicate n true ++ false :: rest) = some n := by
+  induction n with
+  | zero => simp [vertretung]
+  | succ n ih => simp [List.replicate_succ, vertretung, ih]
+
+example : vertretung (List.replicate 2 true ++ false :: []) = some 2 := naechster_stellvertreter 2 []
 
 example : vertretung [false, false] = some 0 ∧ vertretung [true, true, false] = some 2 ∧ vertretung [true, true] = none := by
   decide
@@ -242,24 +256,23 @@ example : verschiebenWegenTodes 37 1020 = none ∧ verschiebenWegenTodes 37 1021
     verschiebenWegenTodes 36 0 = some true ∧ verschiebenWegenTodes 38 1439 = none := by
   decide
 
-/-- § 8 Abs 4: Kann ein neuer Vorschlag vorgelegt werden? Nur der Vertreter des früheren Vorschlags oder ein Stellvertreter,
-    mit mindestens 6 000 Unterstützungen. Ob er sonst dem Gesetz entspricht, ist damit nicht gesagt. -/
-def neuerVorschlagZulaessig (vertreterDesFrueheren : Bool) (unterstuetzungen : Nat) : Bool :=
+/-- § 8 Abs 4: Sind Befugnis und Zahl für einen neuen Vorschlag erfüllt? Nur der Vertreter des früheren Vorschlags oder
+    ein Stellvertreter, mit mindestens 6 000 Unterstützungen. Ob der Vorschlag sonst dem Gesetz entspricht, ist damit
+    nicht gesagt. -/
+def neuerVorschlagBefugnisUndZahl (vertreterDesFrueheren : Bool) (unterstuetzungen : Nat) : Bool :=
   vertreterDesFrueheren && decide (6000 ≤ unterstuetzungen)
 
-/-- Ob für die Unterstützung eines neuen Vorschlags durch eine Person, die schon den früheren unterstützt hat, eine neue
-    Bestätigung ausgestellt werden darf (§ 7 Abs 5 gegen § 8 Abs 4): offen, siehe Kopf. -/
-def altunterstuetzerNeueBestaetigung : Wertung := .offen
-
-/-- § 8 Abs 5: Kann der Vertreter nach Verzicht oder Verlust der Wählbarkeit ergänzen? Spätestens am 34. Tag vor dem
-    Wahltag, mit mindestens 6 000 Unterstützungen. -/
-def ergaenzungZulaessig (vertreter : Bool) (tageVorWahltag unterstuetzungen : Nat) : Bool :=
+/-- § 8 Abs 5: Sind Person, Frist und Zahl der Ergänzung nach Verzicht oder Verlust der Wählbarkeit erfüllt?
+    Spätestens am 34. Tag vor dem Wahltag, mit mindestens 6 000 Unterstützungen; die Angaben nach § 7 Abs 7 Z 1 und 2
+    und die Bestätigungen nach Abs 8 sind nicht geprüft. -/
+def ergaenzungPersonFristZahl (vertreter : Bool) (tageVorWahltag unterstuetzungen : Nat) : Bool :=
   vertreter && decide (34 ≤ tageVorWahltag) && decide (6000 ≤ unterstuetzungen)
 
-example : neuerVorschlagZulaessig true 6000 = true ∧ neuerVorschlagZulaessig true 5999 = false ∧
-    neuerVorschlagZulaessig false 9000 = false ∧ ergaenzungZulaessig true 34 6000 = true ∧
-    ergaenzungZulaessig true 33 6000 = false ∧ ergaenzungZulaessig true 34 5999 = false ∧
-    ergaenzungZulaessig false 40 9000 = false ∧ eigeneBestaetigungNoetig true = false := by
+example : neuerVorschlagBefugnisUndZahl true 6000 = true ∧ neuerVorschlagBefugnisUndZahl true 5999 = false ∧
+    neuerVorschlagBefugnisUndZahl false 9000 = false ∧ ergaenzungPersonFristZahl true 34 6000 = true ∧
+    ergaenzungPersonFristZahl true 33 6000 = false ∧ ergaenzungPersonFristZahl true 34 5999 = false ∧
+    ergaenzungPersonFristZahl false 40 9000 = false ∧ eigeneBestaetigungNoetig true = false ∧
+    eigeneBestaetigungNoetig false = true := by
   decide
 
 end AustrianLawLean.BPraesWG.Unterstuetzung

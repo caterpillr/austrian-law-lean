@@ -52,7 +52,7 @@ vor dem jeweiligen Tag nicht (`none`).
   Strafbemessung nach dem VStG.
 -/
 
--- Modultabelle: §§ 10a, 10b, 11 Abs 7 und 8 BPräsWG (Ausweisen, Ausgabe, Ersatzstimmzettel, Kuverts, Stimmzettelvergehen) | `wahlkarte_ohne_stimmzettel_neu`
+-- Modultabelle: §§ 10a, 10b, 11 Abs 7 und 8 BPräsWG (Ausweisen, Ausgabe, Ersatzstimmzettel, Kuverts, Stimmzettelvergehen) | `wahlkartenwaehler_ohne_urkunde_nie_ja`
 
 namespace AustrianLawLean.BPraesWG.Stimmabgabe
 
@@ -85,6 +85,14 @@ theorem bekannt_ohne_urkunde : ausgewiesen ⟨false, true, false, false⟩ = .ja
     ausgewiesen ⟨false, false, false, false⟩ = .nein ∧ ausgewiesen ⟨false, true, false, true⟩ = .offen := by
   decide
 
+/-- **Satz (§ 70 Abs 1 NRWO):** Ein Wahlkartenwähler ohne Urkunde ist im Modell nie sicher ausgewiesen. -/
+theorem wahlkartenwaehler_ohne_urkunde_nie_ja (a : Ausweis) (h1 : a.urkunde = false) (h2 : a.wahlkarte = true) :
+    ausgewiesen a ≠ .ja := by
+  cases a with
+  | mk u b e w => cases b <;> cases e <;> simp_all [ausgewiesen]
+
+example : ausgewiesen ⟨false, true, false, true⟩ ≠ .ja := wahlkartenwaehler_ohne_urkunde_nie_ja _ rfl rfl
+
 /-- Mit Urkunde zugelassen; mit Einspruch entscheidet nicht dieses Modell (§ 71 NRWO). -/
 example : ausgewiesen ⟨true, false, false, false⟩ = .ja ∧ ausgewiesen ⟨true, false, true, true⟩ = .offen := by
   decide
@@ -104,7 +112,7 @@ def ausgabe (tag : Datum) (wahlkarte hatStimmzettel hatKuvert : Bool) : Option A
   else if !wahlkarte then some ⟨true, true⟩
   else some ⟨!hatStimmzettel, !hatKuvert⟩
 
-/-- **Satz (§ 10a Abs 2):** Hat der Wahlkartenwähler den Stimmzettel nicht mehr, so ist ein neuer auszufolgen. -/
+/-- Ausgewiesen (§ 10a Abs 2): Hat der Wahlkartenwähler den Stimmzettel nicht mehr, so ist ein neuer auszufolgen. -/
 theorem wahlkarte_ohne_stimmzettel_neu (k : Bool) : (ausgabe ⟨2028, 4, 23⟩ true false k).map (·.neuerStimmzettel) = some true := by
   cases k <;> decide
 
@@ -189,7 +197,8 @@ inductive Tat where
   | kennzeichnen
   deriving DecidableEq
 
-/-- Höchstmaß: Geldstrafe in Cent, Ersatzfreiheitsstrafe in Tagen; Verfall der Stimmzettel ist möglich (`verfall`). -/
+/-- Höchstmaß: Geldstrafe in Cent, Ersatzfreiheitsstrafe in Tagen; `verfall`: Abs 7 Satz 2 erlaubt den Verfall
+    unbefugt hergestellter oder ähnlicher Stimmzettel (nicht jedes vertriebenen). -/
 structure Rahmen where
   geldCent : Nat
   ersatzTage : Nat
