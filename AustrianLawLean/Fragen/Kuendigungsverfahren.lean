@@ -33,13 +33,14 @@ theorem frage_betriebsrat_ohne_widerspruch :
 open AustrianLawLean.ArbVG.Kuendigungsverfahren AustrianLawLean.AVG.Fristen AustrianLawLean.ArbVG.Kuendigungsanfechtung in
 /-- **Frage:** Mir wurde am Freitag, dem 18. Dezember 2026, gekündigt; der Betriebsrat hat nicht widersprochen. Reicht meine Klage am Montag, dem 4. Jänner 2027?
     **Antwort:** Ja. Zwei Wochen nach Zugang sind rechnerisch der Freitag, 1. Jänner 2027 (Feiertag); danach folgen Samstag und Sonntag, das Fristende ist Montag, der 4. Jänner 2027 (§ 33 Abs 2 AVG). Am 5. Jänner wäre es zu spät. Wer am 19. oder am 21. Dezember 2026
-    gekündigt wird, hat dasselbe Fristende (Satz `anfechtung_zugang_mono`: ein späterer Zugang gibt nie ein früheres Ende; dass es nicht immer ein späteres ist, zeigt das Beispiel dort). Der Postlauf (§ 33 Abs 3 AVG) ist im Modell nicht berücksichtigt: Es zählt der Tag des Einlangens bei Gericht. -/
+    gekündigt wird, hat dasselbe Fristende (Satz `anfechtung_zugang_mono`: ein späterer Zugang gibt nie ein früheres Ende; dass es nicht immer ein späteres ist, zeigt das Beispiel dort). Es genügt, die Klage am letzten Tag zur Post zu geben (§ 33 Abs 3 AVG, RS0052030). -/
 theorem frage_klage_nach_jahreswechsel :
     anfechtungsfrist kalender2026 .betriebsratBesteht .arbeitnehmer .keineStellungnahme false ⟨2026, 12, 18⟩ ⟨2026, 12, 18⟩ = .bis ⟨2027, 1, 4⟩ ∧
     anfechtungsfrist kalender2026 .betriebsratBesteht .arbeitnehmer .keineStellungnahme false ⟨2026, 12, 19⟩ ⟨2026, 12, 19⟩ = .bis ⟨2027, 1, 4⟩ ∧
     anfechtungsfrist kalender2026 .betriebsratBesteht .arbeitnehmer .keineStellungnahme false ⟨2026, 12, 21⟩ ⟨2026, 12, 21⟩ = .bis ⟨2027, 1, 4⟩ ∧
     rechtzeitigAm (.bis ⟨2027, 1, 4⟩) ⟨2027, 1, 4⟩ = .innerhalbDerFrist ∧
-    rechtzeitigAm (.bis ⟨2027, 1, 4⟩) ⟨2027, 1, 5⟩ = .nachFristende := by
+    rechtzeitigAm (.bis ⟨2027, 1, 4⟩) ⟨2027, 1, 5⟩ = .nachFristende ∧
+    anfechtungRechtzeitig (.bis ⟨2027, 1, 4⟩) ⟨2027, 1, 8⟩ (some ⟨2027, 1, 4⟩) = .innerhalbDerFrist := by
   decide +kernel
 
 end AustrianLawLean.Fragen.Kuendigungsverfahren

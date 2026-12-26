@@ -255,6 +255,9 @@ Seit dem Bilanzstichtag 31. Oktober 2022 gilt wieder die übliche Frist.
   innerhalb der Frist ankommen, außer das Gesetz lässt das Absenden genügen, wie beim Rücktritt.
 * Bei Klagen, die eine Frist wahren sollen (etwa Verjährung, Scheidung, Mietzins, Besitzstörung), zählt der Postweg mit: Die Klage muss
   innerhalb der Frist bei Gericht sein. Aufgeben genügt nicht.
+* Anders bei der Anfechtung einer Kündigung oder Entlassung beim Arbeits- und Sozialgericht: Es genügt, die Klage am letzten Tag zur
+  Post zu geben ([§ 169 ArbVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12112274/NOR12112274.html)). Für die Anfechtung einer
+  Betriebsratswahl nehmen wir das ebenso an.
 * Liegt ein Schriftstück zur Abholung beim Postamt, gilt es mit dem ersten Tag der Abholfrist als zugestellt. Waren Sie abwesend und konnten
   nicht rechtzeitig davon erfahren, gilt es später als zugestellt
   ([§ 17 ZustG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40096031/NOR40096031.html)).

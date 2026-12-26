@@ -16,6 +16,19 @@
       "dateien": [
         "AustrianLawLean/ArbVG/Wahlrecht.lean"
       ]
+    },
+    {
+      "kurz": "BRWO 1974",
+      "gesetzesnummer": "10008330",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40234304",
+      "hash": "sha256:84374d7903c6f43dc1ced602adde6570c5752ee24503a0ff4506a880ebe6fb99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Wahlverfahren51.lean"
+      ]
     }
   ]
 }
