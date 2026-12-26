@@ -7,8 +7,10 @@ import AustrianLawLean.ArbVG.Kuendigungsanfechtung
 /-!
 # Kündigung mit und ohne Betriebsrat: Verständigung, Wochenfrist, Anfechtungsfrist, Entlassung (§§ 105, 106, 107 ArbVG)
 
-Fassung: RIS, geltende Fassung am 10. Dezember 2026. Arbeitsverfassungsgesetz (ArbVG), Gesetzesnummer 10008329: § 105 (`NOR40245727`, ab 1. Juli 2022),
-§ 106 (`NOR12097081`), § 107 (`NOR40123098`), § 169 (`NOR12112274`), § 170 (`NOR40222272`); AVG § 32 (`NOR12063019`), § 33 (`NOR40254631`). Dieses Modul ergänzt `ArbVG.Kuendigungsanfechtung` (Sozialwidrigkeit und Motiv, Tage ab Zugang) um die
+Fassung: RIS, geltende Fassung am 10. Dezember 2026. Arbeitsverfassungsgesetz (ArbVG), Gesetzesnummer `10008329`: § 105 (`NOR40245727`, ab 1. Juli 2022),
+§ 106 (`NOR12097081`), § 107 (`NOR40123098`), § 169 (`NOR12112274`), § 170 (`NOR40222272`).
+
+Dazu AVG § 32 (`NOR12063019`), § 33 (`NOR40254631`). Dieses Modul ergänzt `ArbVG.Kuendigungsanfechtung` (Sozialwidrigkeit und Motiv, Tage ab Zugang) um die
 Frage, ob es einen Betriebsrat gibt, welche Pflichten die Kündigung auslöst, und rechnet die Fristen mit Kalenderdaten.
 
 Zitate:
@@ -90,11 +92,11 @@ Kündigungsschutzgesetze) bleiben offen (siehe `ArbVG.Kuendigungsanfechtung`).
 
 ## Nicht modelliert
 
-* Kündigungsfristen und -termine selbst (nicht im ArbVG), Inhalt der Stellungnahme (RS0101805) und der Verständigung (RS0051581, RS0051605, RS0051615), Anfechtungsgründe und ihr Erfolg
-  (`ArbVG.Kuendigungsanfechtung`), Entlassungsanfechtung nach § 106 Abs 2 im Einzelnen, Wirkung der Klage bei unzuständigem Gericht (§ 105 Abs 4a), Kündigung von Betriebsratsmitgliedern
-  (`ArbVG.Betriebsratsschutz`), Kündigung während des Verfahrens, Arbeitnehmer ohne Betriebsrat in Betrieben unter fünf Arbeitnehmern (andere Rechtsgrundlagen),
-  die Pflicht zur Beratung auf Verlangen des Betriebsrats innerhalb der Frist (§ 105 Abs 2 Satz 1), die Pflicht, den Betriebsrat vom Ausspruch der Kündigung zu verständigen (§ 105 Abs 4 Satz 1; im Modell
-  ist nur der Tag dieser Verständigung ein Eingabewert der Frist), die Klagsrücknahme des Betriebsrats (Abs 4 Satz 5) und der Vergleich sozialer Gesichtspunkte (Abs 3c, Abs 4 Satz 4).
+* Kündigungsfristen und -termine selbst (nicht im ArbVG), Inhalt der Stellungnahme (RS0101805) und der Verständigung (RS0051581, RS0051605, RS0051615),
+  Anfechtungsgründe und ihr Erfolg (`ArbVG.Kuendigungsanfechtung`), Kündigung von Betriebsratsmitgliedern (`ArbVG.Betriebsratsschutz`), Kündigung während
+  des Verfahrens, Arbeitnehmer ohne Betriebsrat in Betrieben unter fünf Arbeitnehmern (andere Rechtsgrundlagen).
+* Beratung (§ 105 Abs 2 Satz 1), Verständigung vom Ausspruch, Klagsrücknahme, unzuständiges Gericht und Entlassungsanfechtung stehen in
+  `ArbVG.Kuendigungsschutz105`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -138,7 +140,8 @@ structure PflichtenKuendigung where
   deriving DecidableEq, Repr
 
 /-- **Welche Pflichten hat der Betriebsinhaber bei einer Kündigung (§ 105 Abs 1 und 2 ArbVG)?** Mit Betriebsrat: verständigen und eine Woche (7 Tage) warten; sonst kein Vorverfahren
-(RS0051100); `offen`: nicht entschieden. -/
+(RS0051100); `offen`: nicht entschieden.
+@key p105/abs1 -/
 def pflichtenBeiKuendigung : BrLage → PflichtenKuendigung
   | .betriebsratBesteht => { verstaendigung := ja, wartefristTage := some 7 }
   | .keinBetriebsratAberZuErrichten => { verstaendigung := nein, wartefristTage := none }
@@ -170,7 +173,8 @@ def wochenfristEnde (k : AVG.Fristen.Kalender) (beginn : Datum) : Datum := Datum
 
 /-- **Wurde die Kündigung wirksam ausgesprochen (§ 105 Abs 2 Satz 2 ArbVG)?** Besteht ein Betriebsrat: Nach der Verständigung läuft eine Woche (Fristende nach §§ 32, 33 AVG); eine Kündigung am letzten Tag der Frist oder
 früher ist rechtsunwirksam, außer der Betriebsrat hat schon (rechtzeitig) Stellung genommen (`stellungnahmeAbgegeben`: eine rechtzeitige und eindeutige Stellungnahme; eine verspätete oder unklare zählt nicht,
-RS0132155, RS0101805). Ohne Verständigung `unwirksamOhneVerstaendigung` (Lesart); ist die Verständigung zweifelhaft, `offen`. Ohne Betriebsrat entfällt das Vorverfahren. -/
+RS0132155, RS0101805). Ohne Verständigung `unwirksamOhneVerstaendigung` (Lesart); ist die Verständigung zweifelhaft, `offen`. Ohne Betriebsrat entfällt das Vorverfahren.
+@key p105/abs2/satz2 -/
 def kuendigungAusgesprochen (k : AVG.Fristen.Kalender) (lage : BrLage) (verstaendigt : Verstaendigung) (stellungnahmeAbgegeben : Bool) (tag : Datum) :
     AusspruchErgebnis :=
   match lage with
@@ -230,7 +234,13 @@ theorem anfechtungsfristAb_nach_hemmung (k : AVG.Fristen.Kalender) (b : Datum) (
 Verständigung vom Ausspruch; ohne Verlangen hat er kein Anfechtungsrecht. Der Arbeitnehmer ficht nach Widerspruch zwei Wochen nach Ablauf der Betriebsratsfrist selbst an, aber nur, wenn er den Betriebsrat zur
 Anfechtung verlangt hat (Satz 3, RS0133000); ohne Widerspruch zwei Wochen nach Zugang. Ohne Betriebsrat mit Errichtungspflicht: Arbeitnehmer zwei Wochen nach Zugang. `verlangtVonBetriebsrat`: Der Arbeitnehmer
 hat verlangt, dass der Betriebsrat anficht. Ob der Betriebsrat dem Verlangen nachkommt (dann ficht der Betriebsrat an, nicht der Arbeitnehmer), ist nicht modelliert. Die Hemmung im Frühjahr 2020
-(§ 170 Abs 2) ist eingerechnet (`coronaFristEnde`). -/
+(§ 170 Abs 2) ist eingerechnet (`coronaFristEnde`).
+@key p105/abs4/satz2
+@key p105/abs4/satz3
+@key p105/abs4/satz6
+@key p107/t1/satz1
+Den Ausschluss des Sozialvergleichs ohne Widerspruch (§ 105 Abs 4 Satz 4) rechnet `Kuendigungsanfechtung.Kuendigung.betriebW`, § 106 Abs 2 Satz 3 mit den
+Absätzen 4 bis 7 `Kuendigungsschutz105.entlassungRechtsunwirksam`. -/
 def anfechtungsfrist (k : AVG.Fristen.Kalender) (lage : BrLage) (wer : Anfechtender) (br : BrStellung) (verlangtVonBetriebsrat : Bool)
     (verstaendigungVomAusspruch zugang : Datum) : AnfechtungsFrist :=
   match lage with

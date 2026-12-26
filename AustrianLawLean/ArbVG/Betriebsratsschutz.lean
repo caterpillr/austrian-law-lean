@@ -5,7 +5,7 @@ import AustrianLawLean.AVG.Fristen
 /-!
 # Kündigungs- und Entlassungsschutz der Betriebsratsmitglieder (§§ 120, 121, 122 ArbVG)
 
-Fassung: RIS, geltende Fassung am 10. Dezember 2026. Arbeitsverfassungsgesetz (ArbVG), Gesetzesnummer 10008329: § 120 (`NOR12097095`), § 121 (`NOR12097096`),
+Fassung: RIS, geltende Fassung am 10. Dezember 2026. Arbeitsverfassungsgesetz (ArbVG), Gesetzesnummer `10008329`: § 120 (`NOR12097095`), § 121 (`NOR12097096`),
 § 122 (`NOR12097097`), § 169 (`NOR12112274`); § 115 Abs 3 (`NOR40123101`) wird nur über § 120 Abs 1 Satz 2 berührt.
 
 Zitate:
@@ -80,9 +80,10 @@ stehen als `Wertung` ohne Voreinstellung; `offen` bleibt `offen`.
 
 ## Nicht modelliert
 
-* Beginn des Schutzes bei Ersatzmitgliedern, Wahlvorständen und Wahlwerbern (§ 120 Abs 4 Z 2), Fortführung der Geschäfte (Z 3), Verfahren, Partei und Frist der Klage (§ 120 Abs 2),
-  Interessenabwägung des Gerichts, Beweislast (RS0051325), Lösungserklärung nach dem Zustimmungsurteil (RS0102999), Folgen einer Zustimmung ohne spätere Lösung, Beschränkungs- und
-  Benachteiligungsverbot (§ 115 Abs 3), Verhältnis zu den Kündigungsfristen und -terminen.
+* Verfahren, Partei und Frist der Klage (§ 120 Abs 2), Interessenabwägung des Gerichts, Beweislast (RS0051325), Lösungserklärung nach dem
+  Zustimmungsurteil (RS0102999), Folgen einer Zustimmung ohne spätere Lösung, Verhältnis zu den Kündigungsfristen und -terminen.
+* Schutz bei Wahl und Geschäftsweiterführung (§ 120 Abs 4 Z 2 und 3) und das Beschränkungsverbot (§ 115 Abs 3) stehen in
+  `ArbVG.Betriebsratsmandat115`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -120,13 +121,15 @@ inductive BrSchutzende where
   | offen
   deriving DecidableEq, Repr
 
-/-- **Ende des Schutzes eines Betriebsratsmitglieds (§ 120 Abs 3 ArbVG):** drei Monate nach dem Erlöschen der Mitgliedschaft, bei dauernder Einstellung des Betriebes mit Ablauf der Tätigkeitsdauer. -/
+/-- **Ende des Schutzes eines Betriebsratsmitglieds (§ 120 Abs 3 ArbVG):** drei Monate nach dem Erlöschen der Mitgliedschaft, bei dauernder Einstellung des Betriebes mit Ablauf der Tätigkeitsdauer.
+@key p120/abs3 -/
 def brMandatsschutz (k : AVG.Fristen.Kalender) (m : BrMandat) : BrSchutzende :=
   match m.erloschenAm with
   | none => .laufend
   | some e => .bis (if m.betriebDauerndEingestellt then m.ablaufTaetigkeitsdauer else Datum.ofTag (AVG.Fristen.fristEndeMonate k e 3))
 
-/-- Besteht der Schutz am Tag `tag`? Ab der Annahme der Wahl bis zum Ende. -/
+/-- Besteht der Schutz am Tag `tag`? Ab der Annahme der Wahl bis zum Ende.
+@key p120/abs3 -/
 def brSchutzAm (k : AVG.Fristen.Kalender) (m : BrMandat) (tag : Datum) : Bool :=
   m.annahmeDerWahl.le tag &&
     match brMandatsschutz k m with
@@ -136,7 +139,8 @@ def brSchutzAm (k : AVG.Fristen.Kalender) (m : BrMandat) (tag : Datum) : Bool :=
 
 /-- **Ende des Schutzes eines Ersatzmitglieds (§ 120 Abs 4 Z 1 ArbVG):** mindestens zwei Wochen (14 Tage) ununterbrochen vertreten; drei Monate nach Beendigung der Vertretung, wenn der Betriebsinhaber
 ohne unnötigen Aufschub von Beginn und Ende in Kenntnis gesetzt wurde (Wertung). `keinSchutz` heißt nur: kein Schutz nach Z 1; andere Schutzgründe (etwa Z 2 und 3 oder ein nachgerücktes Ersatzmitglied, das
-Mitglied geworden ist, dann nach Abs 1 und 3) sind nicht erfasst. -/
+Mitglied geworden ist, dann nach Abs 1 und 3) sind nicht erfasst.
+@key p120/abs4/z1 -/
 def ersatzmitgliedSchutzende (k : AVG.Fristen.Kalender) (vertretungsTage : Nat) (endeDerVertretung : Datum) (betriebsinhaberInformiert : Wertung) : BrSchutzende :=
   if vertretungsTage < 14 then .keinSchutz
   else match betriebsinhaberInformiert with
@@ -190,11 +194,16 @@ def nachtraeglichMoeglich : BrEntlassungsgrund → Bool
   | .taetlichkeitOderEhrverletzung => true
   | _ => false
 
-/-- **Wirkung einer Kündigung (§ 120 Abs 1):** Ein geschütztes Mitglied darf nur nach vorheriger Zustimmung des Gerichts gekündigt werden, sonst rechtsunwirksam. -/
+/-- **Wirkung einer Kündigung (§ 120 Abs 1):** Ein geschütztes Mitglied darf nur nach vorheriger Zustimmung des Gerichts gekündigt werden, sonst rechtsunwirksam.
+@key p120/abs1/satz1
+@nicht-modelliert p120/abs1/satz2: Auftrag an das Gericht, den Schutz des § 115 Abs 3 wahrzunehmen, ohne eigenes Tatbestandsmerkmal; die Klausel des Satzes 3 ist in `voraussetzung121` und `voraussetzung122` gerechnet. -/
 def kuendigungWirkung120 (geschuetzt : Bool) (z : Zustimmung120) : Wirkung120 :=
   if !geschuetzt || z == .vorher then .nichtWegenSchutzUnwirksam else .rechtsunwirksam
 
-/-- **Wirkung einer Entlassung (§ 120 Abs 1, § 122 Abs 3):** vorherige Zustimmung genügt; nachträgliche nur bei Z 2 und Z 5 und nur, wenn erteilt. -/
+/-- **Wirkung einer Entlassung (§ 120 Abs 1, § 122 Abs 3):** vorherige Zustimmung genügt; nachträgliche nur bei Z 2 und Z 5 und nur, wenn erteilt.
+@key p120/abs1/satz1
+@key p122/abs3/satz1
+@key p122/abs3/satz2 -/
 def entlassungWirkung120 (geschuetzt : Bool) (grund : BrEntlassungsgrund) (z : Zustimmung120) : Wirkung120 :=
   if !geschuetzt || z == .vorher || (z == .nachtraeglichErteilt && nachtraeglichMoeglich grund) then .nichtWegenSchutzUnwirksam else .rechtsunwirksam
 
@@ -233,7 +242,12 @@ structure Kuendigung121 where
   /-- Mandatsschutzklausel (§ 120 Abs 1 Satz 3): in Ausübung des Mandats gesetzt und entschuldbar (RS0106956). -/
   mandatsklausel : Wertung
 
-/-- **Voraussetzung der gerichtlichen Zustimmung zur Kündigung (§ 121 ArbVG, taxativ nach RS0110651):** Z 1, Z 2 oder Z 3; Z 3 nicht bei der Mandatsschutzklausel. -/
+/-- **Voraussetzung der gerichtlichen Zustimmung zur Kündigung (§ 121 ArbVG, taxativ nach RS0110651):** Z 1, Z 2 oder Z 3; Z 3 nicht bei der Mandatsschutzklausel.
+@key p120/abs1/satz3
+@key p121/t1/satz1
+@key p121/z1
+@key p121/z2
+@key p121/z3 -/
 def voraussetzung121 (k : Kuendigung121) : GerichtsVoraussetzung :=
   voraussetzungAus
     (oder (und k.einstellungOderEinschraenkung k.nachweisKeineWeiterbeschaeftigung)
@@ -256,7 +270,14 @@ structure Entlassung122 where
   weiterbeschaeftigungZumutbar : Wertung
 
 /-- **Voraussetzung der gerichtlichen Zustimmung zur Entlassung (§ 122 Abs 1 und 2 ArbVG):** ein Grund der Z 1 bis 5 (mit Mandatsschutzklausel bei Z 3 erster Satzteil, Z 4 erster Satzteil und Z 5), und die
-Weiterbeschäftigung ist nicht zumutbar (Abs 2). -/
+Weiterbeschäftigung ist nicht zumutbar (Abs 2).
+@key p122/abs1/satz1
+@key p122/abs1/z1
+@key p122/abs1/z2
+@key p122/abs1/z3
+@key p122/abs1/z4
+@key p122/abs1/z5
+@key p122/abs2 -/
 def voraussetzung122 (e : Entlassung122) : GerichtsVoraussetzung :=
   voraussetzungAus
     (und

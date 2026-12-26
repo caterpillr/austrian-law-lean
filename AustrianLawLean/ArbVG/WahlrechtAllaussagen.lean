@@ -256,18 +256,18 @@ theorem wahlbar_ausgeschlossen (k : Kandidat)
     (h : k.angehoerigerDesBetriebsinhabers = true ∨ k.angehoerigerEinesOrganmitglieds = true ∨ k.heimarbeiter = true) : wahlbar k = nein := by
   rcases h with h | h | h <;> simp [wahlbar, h, ofBool, und]
 
-/-- **Satz (§ 53 Abs 1, Arbeitnehmereigenschaft; im Review ergänzt):** Wer nicht Arbeitnehmer ist, ist nicht wählbar, gleich was sonst zutrifft. -/
-theorem wahlbar_kein_arbeitnehmer (k : Kandidat) (h : k.arbeitnehmer = nein) : wahlbar k = nein := by
+/-- **Satz (§ 53 Abs 1, Arbeitnehmereigenschaft; im Review ergänzt):** Wer weder Arbeitnehmer noch Funktionär nach Abs 4 ist, ist nicht wählbar, gleich was sonst zutrifft. -/
+theorem wahlbar_kein_arbeitnehmer (k : Kandidat) (h : k.arbeitnehmer = nein) (hf : k.funktionaerNachAbs4 = nein) : wahlbar k = nein := by
   unfold wahlbar
-  rw [h]
+  rw [h, hf]
   cases (18 ≤ k.alterAmTagDerAusschreibung && !k.angehoerigerDesBetriebsinhabers && !k.angehoerigerEinesOrganmitglieds && !k.heimarbeiter) <;>
-    simp [ofBool, und]
+    simp [ofBool, und, oder]
 
-/-- **Satz (§ 53 Abs 1, offene Arbeitnehmereigenschaft; im Review ergänzt):** Ist die Arbeitnehmereigenschaft offen, ist die Wählbarkeit nie `ja`
-(sie ist `nein`, wenn ein Ausschlussgrund feststeht, sonst `offen`). -/
-theorem wahlbar_arbeitnehmer_offen_nie_ja (k : Kandidat) (h : k.arbeitnehmer = offen) : wahlbar k ≠ ja := by
+/-- **Satz (§ 53 Abs 1, offene Arbeitnehmereigenschaft; im Review ergänzt):** Ist die Arbeitnehmereigenschaft offen und die Person kein Funktionär nach Abs 4, ist die
+Wählbarkeit nie `ja` (sie ist `nein`, wenn ein Ausschlussgrund feststeht, sonst `offen`). -/
+theorem wahlbar_arbeitnehmer_offen_nie_ja (k : Kandidat) (h : k.arbeitnehmer = offen) (hf : k.funktionaerNachAbs4 = nein) : wahlbar k ≠ ja := by
   unfold wahlbar
-  rw [h]
+  rw [h, hf]
   cases (18 ≤ k.alterAmTagDerAusschreibung && !k.angehoerigerDesBetriebsinhabers && !k.angehoerigerEinesOrganmitglieds && !k.heimarbeiter) <;>
     cases sechsMonateBeschaeftigt k <;> cases k.neuerrichtetOderSaisonbetrieb <;> simp [ofBool, und, oder]
 

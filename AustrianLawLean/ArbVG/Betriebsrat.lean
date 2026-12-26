@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Betriebsrat: Wann gibt es einen, wie viele Mitglieder, wer wird freigestellt (§§ 33, 36, 40, 49, 50, 117, 123 ArbVG)
 
-Fassung: RIS, geltende Fassung am 10. Dezember 2026. Arbeitsverfassungsgesetz (ArbVG), Gesetzesnummer 10008329:
+Fassung: RIS, geltende Fassung am 10. Dezember 2026. Arbeitsverfassungsgesetz (ArbVG), Gesetzesnummer `10008329`:
 § 33 (`NOR40047754`), § 36 (`NOR12097004`), § 40 (`NOR40091855`), § 49 (`NOR40229114`), § 50 (`NOR40123089`),
 § 117 (`NOR40123102`), § 123 (`NOR40123103`).
 
@@ -106,12 +106,11 @@ Wortlaut an. Ob die Zählung bei 6 000 oder erst bei 6 001 beginnt, sagt der Wor
 
 ## Nicht modelliert
 
-* Zentralbetriebsrat, Konzernvertretung, Betriebsausschuss, Rechnungsprüfer (§ 40 Abs 4 und weitere Absätze), Gruppenzugehörigkeit nach
-  § 41 Abs 3 (die Gruppe wird als Sachverhalt angegeben), Geltungsbereich (§ 33 Abs 2: Land- und Forstwirtschaft, Behörden, private
+* Gruppenzugehörigkeit nach § 41 Abs 3 (die Gruppe wird als Sachverhalt angegeben), Geltungsbereich (§ 33 Abs 2: Land- und Forstwirtschaft, Behörden, private
   Haushalte u. a.) und die übrigen Ausnahmen des § 36 Abs 2, soweit sie in der Wertung `arbeitnehmer` stecken.
-* Freistellung auf Antrag: der Antrag selbst, § 117 Abs 3 bis 6 (Zentralbetriebsrat, Konzern), Entgeltfortzahlung (RS0051375).
-* Geschlechterverhältnis im Betriebsrat (§ 50 Abs 3) und das Zahlenverhältnis nach § 50 Abs 1 bei einem Betrieb ohne Gruppen mit
-  weniger als fünf Arbeitnehmern (kein Betriebsrat).
+* Freistellung auf Antrag: der Antrag selbst und die Entgeltfortzahlung (RS0051375). § 117 Abs 3 bis 6 steht in `ArbVG.Betriebsratsmandat115`, die
+  zu bildenden Organe und die Beschlüsse in `ArbVG.OrganBildung40`.
+* Das Zahlenverhältnis nach § 50 Abs 1 bei einem Betrieb ohne Gruppen mit weniger als fünf Arbeitnehmern (kein Betriebsrat).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -160,15 +159,18 @@ def gewoehnlicherArbeitnehmer (gruppe : BrGruppe) : BrPerson :=
     arbeitnehmer := ja, dauernd := ja }
 
 /-- Zählt die Person für die Schwelle des § 40 Abs 1? Stimmberechtigt (ab 16 Jahren, § 49 Abs 1), kein Heimarbeiter, kein
-ausgeschlossener Familienangehöriger, Arbeitnehmer und dauernd beschäftigt. -/
+ausgeschlossener Familienangehöriger, Arbeitnehmer und dauernd beschäftigt.
+@key p40/abs1/satz2 -/
 def zaehltFuerBetriebsrat (p : BrPerson) : Wertung :=
   und (ofBool (16 ≤ p.alter && !p.heimarbeiter && !p.ausgeschlossenerFamilienangehoeriger)) (und p.arbeitnehmer p.dauernd)
 
-/-- Ist die Person jugendlich im Sinn des § 123 Abs 3 (unter 18 Jahren, als Lehrling unter 21 Jahren)? -/
+/-- Ist die Person jugendlich im Sinn des § 123 Abs 3 (unter 18 Jahren, als Lehrling unter 21 Jahren)?
+@key p123/abs3 -/
 def jugendlich (p : BrPerson) : Bool := p.alter < 18 || (p.lehrling && p.alter < 21)
 
 /-- Zählt die Person für die Schwelle des § 123 Abs 1 (jugendliche Arbeitnehmer; Heimarbeiter und ausgeschlossene Familienangehörige
-bleiben nach § 40 Abs 1 zweiter Satz sinngemäß außer Betracht)? -/
+bleiben nach § 40 Abs 1 zweiter Satz sinngemäß außer Betracht)?
+@key p123/abs1/s1 -/
 def zaehltFuerJugendvertretung (p : BrPerson) : Wertung :=
   und (ofBool (jugendlich p && !p.heimarbeiter && !p.ausgeschlossenerFamilienangehoeriger)) (und p.arbeitnehmer p.dauernd)
 
@@ -188,11 +190,14 @@ def brSchwelleErreicht (z : BrZaehlung) (k : Nat) : Wertung :=
   if k ≤ z.sicher then ja else if k ≤ z.moeglich then offen else nein
 
 /-- **Hauptentscheidung (§ 40 Abs 1):** Sind im Betrieb Organe der Arbeitnehmerschaft (Betriebsrat) zu bilden? Dauernd mindestens
-fünf stimmberechtigte Arbeitnehmer, ohne Heimarbeiter und ausgeschlossene Familienangehörige. -/
+fünf stimmberechtigte Arbeitnehmer, ohne Heimarbeiter und ausgeschlossene Familienangehörige.
+@key p40/abs1/satz1 -/
 def organeZuBilden (ps : List BrPerson) : Wertung :=
   brSchwelleErreicht (brZaehlung zaehltFuerBetriebsrat ps) 5
 
-/-- Sind Organe der Jugendvertretung zu bilden (§ 123 Abs 1: dauernd mindestens fünf jugendliche Arbeitnehmer)? -/
+/-- Sind Organe der Jugendvertretung zu bilden (§ 123 Abs 1: dauernd mindestens fünf jugendliche Arbeitnehmer)?
+@key p40/abs5
+@key p123/abs1/satz1 -/
 def jugendvertretungZuBilden (ps : List BrPerson) : Wertung :=
   brSchwelleErreicht (brZaehlung zaehltFuerJugendvertretung ps) 5
 
@@ -227,7 +232,11 @@ def brOrganisation (ps : List BrPerson) (gemeinsamBeschlossen : Wertung) : BrOrg
 
 /-- **Mitgliederzahl des Betriebsrats (§ 50 Abs 1 ArbVG)** nach der Zahl der Arbeitnehmer (Betrieb oder Gruppe) am Stichtag; 0 heißt:
 weniger als fünf Arbeitnehmer, kein Betriebsrat. Fünf bis neun: 1; zehn bis neunzehn: 2; zwanzig bis fünfzig: 3; einundfünfzig bis
-hundert: 4; über hundert je weitere hundert (bis tausend) ein weiteres, über tausend je weitere vierhundert, Bruchteile voll. -/
+hundert: 4; über hundert je weitere hundert (bis tausend) ein weiteres, über tausend je weitere vierhundert, Bruchteile voll.
+@key p50/abs1/satz1
+@key p50/abs1/satz2
+@key p50/abs1/satz3
+@nicht-modelliert p50/abs3: Soll-Bestimmung zur Vertretung der Geschlechter ohne Rechtsfolge (§ 50 Abs 3). -/
 def mitgliederzahl (n : Nat) : Nat :=
   if n < 5 then 0
   else if n < 10 then 1
@@ -243,15 +252,18 @@ structure BrStand where
   spaeter : Nat
   deriving DecidableEq, Repr
 
-/-- Mitgliederzahl nach dem Stichtag (§ 50 Abs 2): die spätere Zahl bleibt ohne Einfluss. -/
+/-- Mitgliederzahl nach dem Stichtag (§ 50 Abs 2): die spätere Zahl bleibt ohne Einfluss.
+@key p50/abs2/satz1
+@key p50/abs2/satz2 -/
 def mitgliederzahlNachStand (s : BrStand) : Nat := mitgliederzahl s.amStichtag
 
 /-- **Freistellung (§ 117 Abs 1 ArbVG), Untergrenze nach dem Wortlaut:** mehr als 150: 1; mehr als 700: 2; mehr als 3 000: 3; für
-je volle weitere dreitausend ab 3 000 je ein weiteres Mitglied. Bruchteile regelt das Gesetz hier nicht. -/
+je volle weitere dreitausend ab 3 000 je ein weiteres Mitglied. Bruchteile regelt das Gesetz hier nicht. Antrag und Entgelt: `Betriebsratsmandat115.freistellungAufAntrag`. -/
 def freistellungMindestens (n : Nat) : Nat :=
   if n ≤ 150 then 0 else if n ≤ 700 then 1 else if n ≤ 3000 then 2 else 3 + (n - 3000) / 3000
 
-/-- **Freistellung bei getrennten Betriebsräten (§ 117 Abs 2):** die Zahlen gelten je Gruppe. -/
+/-- **Freistellung bei getrennten Betriebsräten (§ 117 Abs 2):** die Zahlen gelten je Gruppe.
+@key p117/abs2 -/
 def freistellungGetrennt (arbeiter angestellte : Nat) : Nat := freistellungMindestens arbeiter + freistellungMindestens angestellte
 
 /-- Fünf gewöhnliche Arbeitnehmer (Beispiel). -/

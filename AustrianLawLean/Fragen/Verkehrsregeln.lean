@@ -48,7 +48,7 @@ theorem frage_verkehr_umkehren :
 open StVO.Fahrmanoever in
 /-- **Frage:** Ist es strafbar, andere mit der Lichthupe vor einer Radarkontrolle zu warnen? **Antwort:** Nein, nach der österreichischen Straßenverkehrsordnung nicht, solange Sie niemanden blenden. Das hat der Verwaltungsgerichtshof 2006 entschieden. Unnötiges Hupen ist dagegen verboten. Das Kraftfahrgesetz hat eigene Regeln für die Lichthupe, die hier nicht geprüft sind. -/
 theorem frage_verkehr_lichthupe :
-    warnzeichenVerboten .blinkzeichen nein false nein = nein ∧ warnzeichenVerboten .blinkzeichen nein false ja = ja ∧ warnzeichenVerboten .hupe nein false nein = ja := by decide
+    warnzeichenVerboten .blinkzeichen nein none nein = nein ∧ warnzeichenVerboten .blinkzeichen nein none ja = ja ∧ warnzeichenVerboten .hupe nein none nein = ja := by decide
 
 open StVO.Vorrangverzicht in
 /-- **Frage:** Ein Auto mit Vorrang bleibt vor der Kreuzung stehen. Dürfen Sie fahren? **Antwort:** Ja, denn wer stehen bleibt, verzichtet in Österreich auf den Vorrang, egal warum er hält. Er muss aber noch stehen, wenn Sie ihn sehen; langsamer werden genügt nicht. Der Verzicht gilt nur für dieses eine Auto. Kommt noch jemand mit Vorrang, müssen Sie weiter warten. Für eine Straßenbahn in der Haltestelle gilt das nicht. -/
