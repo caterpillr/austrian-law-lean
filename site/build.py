@@ -2020,6 +2020,7 @@ FRAGEN_GRUPPE = {
     "ZivildienstBezuege": 7,  # AustrianLawLean/Fragen/ZivildienstBezuege.lean
     "FamilienzeitbonusPersonen": 1,  # AustrianLawLean/Fragen/FamilienzeitbonusPersonen.lean
     "SteuererklaerungUndBetriebspruefung": 5,  # AustrianLawLean/Fragen/SteuererklaerungUndBetriebspruefung.lean
+    "TendenzbetriebUndSchlichtung": 2,
 }
 
 
