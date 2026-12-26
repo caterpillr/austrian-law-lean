@@ -1827,6 +1827,7 @@ FRAGEN_GRUPPE = {
     "LandesVolksbegehren": 7,  # AustrianLawLean/Fragen/LandesVolksbegehren.lean (Kärnten, Salzburg, Wien)
     "VolksrechteLaender": 7,  # AustrianLawLean/Fragen/VolksrechteLaender.lean (Kärnten, Salzburg, Wien)
     "LandesOeffnungszeiten": 2,  # AustrianLawLean/Fragen/LandesOeffnungszeiten.lean (Landesrecht: Öffnungszeiten)
+    "BergsportSalzburg": 2,  # AustrianLawLean/Fragen/BergsportSalzburg.lean
     "Bergfuehrer": 2, "BergwanderSchulen": 2, "Ortsbild": 2, "OrtsbildVerfahren": 2, "Rettungsdienst3": 2, "RettungsdienstVertiefung": 2, "Rettungsdienst4": 2, "Krankenanstalten": 1, "KrankenanstaltenPatienten": 1, "KrankenanstaltenOoe": 1, "SchischulenPflichten": 2,  # Landesrecht: Bergführer, Ortsbildschutz, Rettungsdienst; Spital wie KAKuG
     "OoeKinderbetreuung": 2,  # AustrianLawLean/Fragen/OoeKinderbetreuung.lean
     "Kinderbetreuung": 2,  # AustrianLawLean/Fragen/Kinderbetreuung.lean (Besuchspflicht Salzburg, Steiermark, Burgenland)
@@ -1872,6 +1873,7 @@ FRAGEN_GRUPPE = {
     "GemeindeBediensteteTirol": 2,  # AustrianLawLean/Fragen/GemeindeBediensteteTirol.lean
     "TirGemeindedienst": 2,  # AustrianLawLean/Fragen/TirGemeindedienst.lean
     "Todeserklaerung": 1,  # AustrianLawLean/Fragen/Todeserklaerung.lean
+    "Gemeindevorstand": 7,  # AustrianLawLean/Fragen/Gemeindevorstand.lean
     "GemeindeSitzung": 7, "Gemeindehaushalt": 7,  # AustrianLawLean/Fragen/GemeindeSitzung.lean (Landesrecht: Gemeindeorgane)
     "GemeindeVolksrechte": 7,  # AustrianLawLean/Fragen/GemeindeVolksrechte.lean (Landesrecht: Gemeindeorgane)
     "Verschollenheitsfristen": 1,  # AustrianLawLean/Fragen/Verschollenheitsfristen.lean

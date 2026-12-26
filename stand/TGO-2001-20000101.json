@@ -67,7 +67,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/TirGO/Gemeinderat.lean"
+        "AustrianLawLean/TirGO/Gemeinderat.lean",
+        "AustrianLawLean/TirGO/Vorstand.lean"
       ]
     },
     {
@@ -95,7 +96,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/TirGO/Sitzung.lean"
+        "AustrianLawLean/TirGO/Sitzung.lean",
+        "AustrianLawLean/TirGO/Vorstand.lean"
       ]
     },
     {
@@ -154,6 +156,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/TirGO/Vorstand.lean",
         "AustrianLawLean/TirGWO/Wahlrecht.lean"
       ]
     },
@@ -256,6 +259,40 @@
       "land": "Tirol",
       "dateien": [
         "AustrianLawLean/TirGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LTI40040211",
+      "dateien": [
+        "AustrianLawLean/TirGO/Vorstand.lean"
+      ],
+      "hash": "sha256:f2814cf7c678ab98827221dd8c59cf10e424890c3887cf2a4ddb3f740fdec69a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "historisch": [
+        "LTI40016988"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LTI40042516",
+      "dateien": [
+        "AustrianLawLean/TirGO/Vorstand.lean"
+      ],
+      "hash": "sha256:e2c283984cf8fbba91487c0e51934feecf24dac71a2ef170691f06aec41884ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "historisch": [
+        "LTI40016990"
       ]
     }
   ]

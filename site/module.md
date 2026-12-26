@@ -753,6 +753,7 @@
 | [`BgldGO/Haushalt.lean`](AustrianLawLean/BgldGO/Haushalt.lean) | §§ 68, 70, 72, 74, 75 und 87 Bgld. GemO (Burgenland) | `nie_fuer_projekt`, `weiteres_darlehen_in_fuenf_jahren`, `verkauf_bis_fuenf_prozent_frei` |
 | [`BgldGO/Sitzung.lean`](AustrianLawLean/BgldGO/Sitzung.lean) | §§ 36 Abs 2, 38, 45 Abs 4 und 5 Bgld GemO | `neue_frist_weiter`, `eine_gegenstimme_reicht` |
 | [`BgldGO/Volksrechte.lean`](AustrianLawLean/BgldGO/Volksrechte.lean) | §§ 52 bis 54, 56 Bgld GemO | `quorum_vierzig` |
+| [`BgldGO/Vorstand.lean`](AustrianLawLean/BgldGO/Vorstand.lean) | §§ 17 Abs 1, 26, 41 Abs 1 und 2 BgldGO 2003 | `bgld_absetzung_braucht_beteiligung`, `bgld_absetzung_grenzen_beispiel`, `bgld_vorstand_groesse`, `bgld_misstrauen_vorstandsmitglied_offen` |
 | [`BgldGWO/Wahlrecht.lean`](AustrianLawLean/BgldGWO/Wahlrecht.lean) | §§ 16 bis 19a GWO Bgld (Wahlrecht, Wohnsitz, Ausschluss, Wählbarkeit) | `wohnsitz_mittelpunkt`, `hauptwohnsitz_und_ausschlussgrund`, `ausschluss_grenzen` |
 | [`BgldGWO/Wahlvorschlag.lean`](AustrianLawLean/BgldGWO/Wahlvorschlag.lean) | §§ 3, 31, 106 GWO Bgld (Stichtag, Frist 58 Tage mit Verschiebung, Unterschriften) | `bgld_frist_karfreitag`, `fristEnde_nie_frueher`, `bgld_stichtag_grenzen` |
 | [`BgldJagdG/Grund.lean`](AustrianLawLean/BgldJagdG/Grund.lean) | § 20 Burgenländisches Jagdgesetz 2017: Ruhen der Jagd auf Hausgärten und auf Antrag für fest eingefriedete Grundstücke | `bgld_weidezaun_kein_antrag` |
@@ -2539,6 +2540,7 @@
 | [`KtnAGO/Gemeinderat.lean`](AustrianLawLean/KtnAGO/Gemeinderat.lean) | §§ 35 Abs 2, 37 Abs 1 und 2, 39 Abs 1 und 2 K-AGO (Kärnten) | `ktn_vorlauf_woche`, `ktn_zweite_sitzung_leichter`, `ktn_beschluss_gleichstand_abgelehnt` |
 | [`KtnAGO/Sitzung.lean`](AustrianLawLean/KtnAGO/Sitzung.lean) | §§ 35 Abs 1 und 5, 40, 42, 45 Abs 4 und 5 K-AGO | `finanzantrag_nie_dringlich` |
 | [`KtnAGO/Volksrechte.lean`](AustrianLawLean/KtnAGO/Volksrechte.lean) | §§ 51 bis 57, 59 bis 61a K-AGO | `volksentscheid_nie_beides`, `fuenf_prozent_gemeinsam` |
+| [`KtnAGO/Vorstand.lean`](AustrianLawLean/KtnAGO/Vorstand.lean) | §§ 22, 24 Abs 8, 37 bis 39, 66, 67 K-AGO | `ktn_vorstand_35_sieben`, `ktn_abwahl_zaehlt_alle_parteimitglieder`, `ktn_absetzung_beschluss_beispiel` |
 | [`KtnBiWG/Bienenstand.lean`](AustrianLawLean/KtnBiWG/Bienenstand.lean) | §§ 4, 19 K-BiWG | `ktn_reduktion_mit_hindernis`, `ktn_hoehe_ohne_hindernis` |
 | [`KtnBiWG/Strafen.lean`](AustrianLawLean/KtnBiWG/Strafen.lean) | §§ 11, 17, 19 K-BiWG, VwGH Ra 2024/07/0145 | `ktn_strafrahmen`, `ktn_bastardisierung_straffrei` |
 | [`KtnBiWG/Wanderung.lean`](AustrianLawLean/KtnBiWG/Wanderung.lean) | §§ 5, 7, 8, 9 K-BiWG | `ktn_anzeige_zwei_wochen`, `ktn_heimatgemeinde_frei` |
@@ -2898,6 +2900,7 @@
 | [`NOeGO/Haushalt.lean`](AustrianLawLean/NOeGO/Haushalt.lean) | §§ 73, 79, 83, 84 und 90 NÖ GO (Niederösterreich) | `bis_zehn_prozent_sicher`, `ueber_zehn_immer`, `verkauf_unter_wert_nicht_befreit` |
 | [`NOeGO/Sitzung.lean`](AustrianLawLean/NOeGO/Sitzung.lean) | §§ 45 Abs 2, 46, 50, 52, 53 NÖ GdO 1973 | `frist_getrennt`, `mitwirkung_ohne_folge` |
 | [`NOeGO/Volksrechte.lean`](AustrianLawLean/NOeGO/Volksrechte.lean) | §§ 16, 16a, 16b, 63 bis 66 NÖ GemO | `anordnungspflicht_beharren_offen` |
+| [`NOeGO/Vorstand.lean`](AustrianLawLean/NOeGO/Vorstand.lean) | §§ 24 Abs 1, 111 Abs 3, 112 NÖ GO | `noe_mindestzahl_nie_ueber_drittel`, `noe_mindestzahl_grenzen`, `noe_misstrauen_mehr_als_zwei_drittel_der_abstimmenden` |
 | [`NOeGRWO/Wahlrecht.lean`](AustrianLawLean/NOeGRWO/Wahlrecht.lean) | §§ 17, 20 NÖ GRWO, §§ 20, 26 NÖ GO, §§ 20, 40 STROG (Gemeindewahl NÖ) | `noe_buergermeister_vom_gemeinderat`, `noe_eu_buerger_waehlen` |
 | [`NoeGVG/Genehmigung.lean`](AustrianLawLean/NoeGVG/Genehmigung.lean) | §§ 4, 5, 6 NÖ GVG 2007 | `ergebnis`, `eigentum_grenze_3000`, `abs1_traegt`, `abs1_traegt_gewerblich`, `versagen_ohne_abs1` |
 | [`NoeGVG/Verfahren.lean`](AustrianLawLean/NoeGVG/Verfahren.lean) | §§ 10 bis 40 NÖ GVG (Fristen, Interessenten, Ausländer, Versteigerung, Strafen) | `strafe_schliesst_aus`, `schweigen_laesst_zu` |
@@ -2993,6 +2996,7 @@
 | [`OoeGO/Haushalt.lean`](AustrianLawLean/OoeGO/Haushalt.lean) | §§ 79, 83, 84, 85, 92, 93 und 106 Oö. GemO (Oberösterreich) | `kassenkredit_nie_ueber_drittel`, `darlehen_bis_drittel_frei`, `ooego_schweigen_genehmigt` |
 | [`OoeGO/Sitzung.lean`](AustrianLawLean/OoeGO/Sitzung.lean) | §§ 31, 45 Abs 2, 46 Abs 2 bis 4, 54 Abs 3, 64 OÖ GemO | `misstrauen_zwei_drittel` |
 | [`OoeGO/Volksrechte.lean`](AustrianLawLean/OoeGO/Volksrechte.lean) | §§ 38, 38a Abs 3, 38b Oö. GemO | `mindestzahl_monoton`, `initiative_ueber_befragung` |
+| [`OoeGO/Vorstand.lean`](AustrianLawLean/OoeGO/Vorstand.lean) | §§ 24, 31, 31a Oö. GemO | `ooe_direkt_gewaehlt_braucht_volksabstimmung`, `ooe_volksabstimmungstag_beispiel` |
 | [`OoeGVG/Genehmigung.lean`](AustrianLawLean/OoeGVG/Genehmigung.lean) | §§ 1, 2, 4, 6, 7 Oö. GVG 1994 | `ergebnis`, `freigebiet_frei`, `untersagung_geht_vor`, `freizeitErgebnis` |
 | [`OoeGVG/Verfahren.lean`](AustrianLawLean/OoeGVG/Verfahren.lean) | §§ 7 bis 36 Oö. GVG (Freizeitwohnsitze, Fristen, Versteigerung, Strafen) | `nahe_angehoerige_nur_nach_zehn_jahren`, `ooegvg_schweigen_gilt_als_genehmigung` |
 | [`OoeHHG/Hundehaltung.lean`](AustrianLawLean/OoeHHG/Hundehaltung.lean) | §§ 2, 3, 4, 6, 9 Oö. Hundehaltegesetz 2024 | `ooe_hund_leine_oder_maulkorb`, `ooe_alte_spezialrasse`, `ooe_grosser_hund_ohne_pruefung` |
@@ -3202,8 +3206,12 @@
 | [`RUG/Religionsunterricht.lean`](AustrianLawLean/RUG/Religionsunterricht.lean) | § 1 Religionsunterrichtsgesetz: Pflichtgegenstand für Angehörige anerkannter Kirchen, Freigegenstand an Berufsschulen, Abmeldung durch die Eltern bis zur Vollendung des 14. Lebensjahres, danach durch den Schüler, der Tag des 14. Geburtstags bleibt offen; Anschluss an § 2 Abs 2 RelKEG | `abmelder_am_geburtstag_offen`, `teilnahme_ausgaenge`, `unwirksame_abmeldung_bleibt_pflicht`, `abmeldung_beginn_offen_nie_abgemeldet`, `ohne_schriftform_pflicht`, `ohne_zustimmung_pflicht`, `mit_zustimmung_abgemeldet` |
 | [`Rundfunkabgabe.lean`](AustrianLawLean/Rundfunkabgabe.lean) | Landesabgaben zum ORF-Beitrag nach Bundesland (Burgenland; sonst `none`) | `nur_burgenland`, `burgenland_gesamt` |
 | [`SbgBauPolG/Querschnitt.lean`](AustrianLawLean/SbgBauPolG/Querschnitt.lean) | § 2 Sbg. BauPolG 1997 | `gartenhaus_frei_nur_wenn`, `pv_schutzgebiet_freistehend`, `einfriedung_randfaelle` |
+| [`SbgBSFG/Ausbildung.lean`](AustrianLawLean/SbgBSFG/Ausbildung.lean) | §§ 8 bis 10 Salzburger Bergsportführergesetz | `lehrgang_alter_grenze`, `pruefung_praxis_offen`, `canyoning_praxis_grenze`, `kommission_genau` |
 | [`SbgBSFG/Befugnis.lean`](AustrianLawLean/SbgBSFG/Befugnis.lean) | §§ 12, 14, 15, 30, 32 Salzburger Bergsportführergesetz | `fiktion_ohne_bescheid`, `entzug_fortbildung_grenze`, `sbg_strafe_hoechstens`, `altbewilligung_fortbildung_grenze` |
 | [`SbgBSFG/Bergfuehrer.lean`](AustrianLawLean/SbgBSFG/Bergfuehrer.lean) | § 13 Abs 1, 3 Salzburger Bergsportführergesetz | `sbg_fehlt_merkmal_allgemein`, `sbg_abs3_ausschluss_allgemein`, `bewilligung_ja_nur_wenn`, `verurteilt_ohne_tilgung_nicht_verlaesslich` |
+| [`SbgBSFG/Pflichten.lean`](AustrianLawLean/SbgBSFG/Pflichten.lean) | §§ 7 und 12 Salzburger Bergsportführergesetz | `hilfe_grenze`, `ablehnung_grenze`, `alleinlassen_nur_zur_hilfe`, `fortbildung_ausgaenge` |
+| [`SbgBSFG/Umfang.lean`](AustrianLawLean/SbgBSFG/Umfang.lean) | §§ 1 bis 6 Salzburger Bergsportführergesetz | `verein_entgelt_grenze`, `bergfuehrer_nicht_canyoning`, `schitour_eintaegig_ausnahme`, `alpin_gletscher` |
+| [`SbgBSFG/Verband.lean`](AustrianLawLean/SbgBSFG/Verband.lean) | §§ 16 bis 18, 21 bis 23, 26, 27 und 29 Salzburger Bergsportführergesetz | `freiwillig_nur_bei_genannten_gruenden`, `beitrag_untergrenze`, `vollversammlung_nach_halber_stunde`, `vorstand_drei`, `disziplinar_hoechstens`, `entziehungsantrag_grenzen` |
 | [`SbgCampG/Ausserhalb.lean`](AustrianLawLean/SbgCampG/Ausserhalb.lean) | Campieren außerhalb von Campingplätzen: Untersagung und Verordnung (§ 13 S.CampG) | `sbg_nur_gemeinde`, `sbg_zustimmung_egal` |
 | [`SbgCampG/Begriff.lean`](AustrianLawLean/SbgCampG/Begriff.lean) | §§ 2 Z 2, 7 Abs 2, 12, 16 S.CampG, VwGH Ro 2020/06/0006 | `woche_grenze`, `gaeste_grenze`, `sechs_grenze`, `mobilheim_ab_erstem`, `stellplaetze_je_fassung`, `erlischt_grenze`, `erlischt_wochenende`, `leerstand_grenze`, `erlischt_verwirklicht_nie`, `beseitigung_hoechstens_fuenf` |
 | [`SbgCampG/Stellplatz.lean`](AustrianLawLean/SbgCampG/Stellplatz.lean) | §§ 5 Abs 2 Z 4, 7b Abs 3, 7c S.CampG | `mobil_grenze`, `mobil_zehn`, `zelt_flaeche_grenze`, `mobil_flaeche_grenze`, `bauart_genuegt`, `bauart_fehlt_eine` |
@@ -3216,6 +3224,7 @@
 | [`SbgGO/Gemeinderat.lean`](AustrianLawLean/SbgGO/Gemeinderat.lean) | §§ 30 Abs 1, 3 und 4, 31 Abs 1 bis 3, 35 Abs 1 SbgGO (Salzburg) | `sbg_vorlauf_woche`, `beschlussfaehig_neuerlich_ohne_zahl`, `beschluss_stichentscheid`, `gleichstand_ohne_vorsitz_abgelehnt` |
 | [`SbgGO/Sitzung.lean`](AustrianLawLean/SbgGO/Sitzung.lean) | §§ 30 Abs 1, 5a, 7, 8, 32 Sbg GdO 2019 | `deckung_noetig` |
 | [`SbgGO/Volksrechte.lean`](AustrianLawLean/SbgGO/Volksrechte.lean) | §§ 11 bis 16 Sbg GdO | `nachfrist_unterschied` |
+| [`SbgGO/Vorstand.lean`](AustrianLawLean/SbgGO/Vorstand.lean) | §§ 39 Abs 1 und 2, 41 Abs 2, 50 SbgGO 2019 | `sbg_nicht_bestaetigt_loest_vertretung_auf`, `sbg_beschluss_braucht_zwei_drittel_aller`, `sbg_vorstehung_ohne_anspruch` |
 | [`SbgGVBG/Dienstverhaeltnis.lean`](AustrianLawLean/SbgGVBG/Dienstverhaeltnis.lean) | §§ 10a, 11 Abs 1 und 2, 116 Abs 1, 117 Gem-VBG (Salzburg) | `sbg_frist_monoton`, `sbg_begruendung_grenze`, `sbg_probezeit_grenze`, `sbg_befristung_grenze` |
 | [`SbgGVBG/Ende.lean`](AustrianLawLean/SbgGVBG/Ende.lean) | §§ 47, 117, 120 Gem-VBG (Salzburg) | `sbg_abfertigung_beginn_ab_2003`, `sbg_abfertigung_monoton`, `sbg_austritt_entschaedigung` |
 | [`SbgGVBG/Entgeltfortzahlung.lean`](AustrianLawLean/SbgGVBG/Entgeltfortzahlung.lean) | § 113 Abs 1, 2, 3, 5, 7, 9 Gem-VBG (Salzburg) | `sbg_fortzahlung_grenzen`, `sbg_ende_nie_vor_365`, `sbg_kette_bricht` |
@@ -3544,6 +3553,7 @@
 | [`StmkGO/Gemeinderat.lean`](AustrianLawLean/StmkGO/Gemeinderat.lean) | §§ 51 Abs 2 bis 4, 56 Abs 1 bis 3, 57 Abs 1, 5, 6 StmkGO (Steiermark) | `stmk_vorlauf_woche`, `stmk_vorlauf_geheilt`, `beschlussfaehig_aufgerundet_beispiel`, `beschlussfaehig_istStand_beispiel`, `stmk_beschluss_gleichstand_abgelehnt` |
 | [`StmkGO/Haushalt.lean`](AustrianLawLean/StmkGO/Haushalt.lean) | §§ 77, 78, 80, 82, 89 und 90 Stmk. GemO (Steiermark) | `gewaehrung_nie_frei`, `zweites_viertel_rest`, `ueber_sechstel_nie_ab_2027` |
 | [`StmkGO/Sitzung.lean`](AustrianLawLean/StmkGO/Sitzung.lean) | §§ 51 Abs 4 und 5, 54 Abs 2 bis 4, 58 Abs 1 bis 5, 60 Abs 3 und 6 Stmk GemO | `lebensgemeinschaft_beendet_offen` |
+| [`StmkGO/Vorstand.lean`](AustrianLawLean/StmkGO/Vorstand.lean) | §§ 17 Abs 2 und 3, 18, 36 StmkGO | `stmk_misstrauen_offen_beispiel`, `stmk_aufloesung_streng`, `stmk_vorstand_grenzen` |
 | [`StmkGVBG/Dienstverhaeltnis.lean`](AustrianLawLean/StmkGVBG/Dienstverhaeltnis.lean) | §§ 8 Abs 4, 35 Abs 1, 36 Abs 1 GVBG (Steiermark) | `stmk_frist_monoton`, `stmk_begruendung_grenze`, `stmk_befristung_grenze` |
 | [`StmkGVBG/Ende.lean`](AustrianLawLean/StmkGVBG/Ende.lean) | §§ 27, 36 Abs 2, 38 GVBG (Steiermark) | `stmk_abfertigung_monoton`, `stmk_abfertigung_uebernahme`, `stmk_zwei_jahre_grenze` |
 | [`StmkGVBG/Entgeltfortzahlung.lean`](AustrianLawLean/StmkGVBG/Entgeltfortzahlung.lean) | § 24 Abs 1, 2, 4, 6, 8, 9 GVBG (Steiermark) | `stmk_bezuege_deckel`, `stmk_verlaengerung_grenzen`, `stmk_verspaetet_ende_nach_ablauf` |
@@ -3898,6 +3908,7 @@
 | [`TirGO/Gemeinderat.lean`](AustrianLawLean/TirGO/Gemeinderat.lean) | §§ 34 Abs 1 und 2, 44, 45 Abs 2 TirGO (Tirol) | `rechtzeitig_ab_fuenf_werktagen`, `rechtzeitig_unter_fuenf_werktagen`, `beschlussfaehig_haelfte_reicht_nicht`, `tir_beschluss_gleichstand_abgelehnt` |
 | [`TirGO/Sitzung.lean`](AustrianLawLean/TirGO/Sitzung.lean) | §§ 29, 34 Abs 1, 35, 36 Abs 3, 46 Abs 4 TGO | `vorstand_hälfte_befangen` |
 | [`TirGO/Volksrechte.lean`](AustrianLawLean/TirGO/Volksrechte.lean) | §§ 61 bis 63, 65 bis 67 TGO | `einzelentscheidung_seit_november_2026` |
+| [`TirGO/Vorstand.lean`](AustrianLawLean/TirGO/Vorstand.lean) | §§ 23 Abs 3 und 4, 25 Abs 2 lit c, 27 Abs 2, 35 Abs 3, 45 Abs 2 TirGO 2001 | `tir_weigerung_erst_beim_dritten_mal`, `tir_aufloesung_braucht_anwesenheit`, `tir_stellvertreter_grenzen` |
 | [`TirGSDG/Bestattung.lean`](AustrianLawLean/TirGSDG/Bestattung.lean) | §§ 32, 33 Abs 5, 41a Tiroler Gemeindesanitätsdienstgesetz (Beisetzung, Urne außerhalb des Friedhofs) | `beerdigung_in_der_regel`, `sechste_urne_braucht_ausnahme` |
 | [`TirGVBG/Arbeitszeit.lean`](AustrianLawLean/TirGVBG/Arbeitszeit.lean) | §§ 22 Abs 2, 23, 24, 25, 26, 27 Abs 1 bis 3, 28 Abs 1 und 4 G-VBG 2012 (Tirol) | `ausgleich_haelt_zwei_wochen`, `tagesdienstzeit_ueber13_braucht_grund` |
 | [`TirGVBG/Ausscheiden.lean`](AustrianLawLean/TirGVBG/Ausscheiden.lean) | §§ 69 Abs 1 und 2, 96 Abs 4, 97, 97a G-VBG 2012 (Tirol) | `ersatz_faellt`, `verbot_nur_ueber_schwelle`, `verjaehrung_bis_ende` |
