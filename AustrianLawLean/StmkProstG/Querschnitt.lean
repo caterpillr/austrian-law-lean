@@ -70,8 +70,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * § 15 Abs 1 Z 9 bis 12 im Einzelnen (der Versuch nach Abs 3, die Verlässlichkeit nach § 6 Z 3, § 8 Abs 2, § 11 und § 16 Abs 3, 4 und
   § 16b stehen in `StmkProstG.Verfahren`).
-* § 3 Abs 2 bis 5, § 4 Abs 5 Z 7, § 5 Abs 4, § 6 Z 1 und 2, § 7 Z 2 bis 6, § 10 Abs 1 und § 13 Abs 2 rechnet `StmkProstG.Betrieb`.
-  Nicht modelliert: § 4 Abs 4 und 5 im Übrigen (Antrag, Unterlagen), § 5 Abs 1 bis 3 (mündliche Verhandlung, Stellungnahme,
+* § 3 Abs 2, 3 und 4 Z 1 und 3, § 4 Abs 5 Z 7, § 5 Abs 4, § 6 Z 1 und 2, § 7 Z 2 bis 6, § 10 Abs 1 und § 13 Abs 2 rechnet `StmkProstG.Betrieb`.
+  Nicht modelliert: § 3 Abs 4 Z 2 (Kennzeichnung und Beleuchtung) und Abs 5 außer über § 10 Abs 1, § 4 Abs 4 und 5 im Übrigen (Antrag, Unterlagen), § 5 Abs 1 bis 3 (mündliche Verhandlung, Stellungnahme,
   Befristung), § 9 (verantwortliche Vertretung im Einzelnen), § 10 Abs 3 bis 5 (Zutritt, Auskunft), § 13 Abs 1 (Verordnung über den
   Betrieb), § 15 Abs 1 (Einzelne Tatbestände mit Strafrahmen; im Modell nur die Höchst- und Mindestbeträge der Ziffern 1 bis 12).
 * § 11a Abs 5 und 6 (Bestätigung des Eintritts der Genehmigung, Anwendung der §§ 68 bis 70 AVG) und die Einzelheiten der elektronischen Zustellung nach Abs 2; § 9 Abs 2 (persönliche Voraussetzungen der Vertreterin oder des Vertreters).
