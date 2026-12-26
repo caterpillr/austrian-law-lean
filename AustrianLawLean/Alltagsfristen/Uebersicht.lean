@@ -307,8 +307,9 @@ def frei : Zeile → Frei
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
-/-- Verwaltung: die Funktionen verwenden die Dauer der Tabelle. -/
-theorem wirkt_verwaltung (k : AVG.Fristen.Kalender) (b : Tag) (z : Tag) :
+/-- Verwaltung: die Funktionen verwenden die Dauer der Tabelle (außer im Frühjahr 2020, § 2 Abs 2 COVID-19-VwBG). -/
+theorem wirkt_verwaltung (k : AVG.Fristen.Kalender) (b : Tag) (z : Tag)
+    (h : VStG.Strafverfahren.imFruehjahr2020 b = false) :
     VwGVG.Beschwerde.beschwerdefristEnde k .bescheid b = AVG.Fristen.fristEndeWochen k b (dauer .bescheidbeschwerde).zahl ∧
     VStG.Strafverfahren.einspruchRechtzeitig k b z =
       decide (z ≤ AVG.Fristen.fristEndeWochen k b (dauer .einspruchStrafverfuegung).zahl) ∧
@@ -316,9 +317,10 @@ theorem wirkt_verwaltung (k : AVG.Fristen.Kalender) (b : Tag) (z : Tag) :
     VStG.Strafverfahren.organZahlungsfristEnde k b = AVG.Fristen.fristEndeWochen k b (dauer .organmandat).zahl ∧
     AVG.Erlassung.vorstellungsfristEnde k b = AVG.Fristen.fristEndeWochen k b (dauer .vorstellung).zahl ∧
     VwGVG.Vorverfahren.vorlageantragFristEnde k b = AVG.Fristen.fristEndeWochen k b (dauer .vorlageantrag).zahl := by
-  refine ⟨rfl, rfl, ?_, rfl, rfl, rfl⟩
-  simp only [VStG.Strafverfahren.anonymStatus, dauer, Dauer.zahl]
-  split <;> simp_all
+  refine ⟨rfl, rfl, ?_, ?_, rfl, rfl⟩
+  · simp only [VStG.Strafverfahren.anonymStatus, h, dauer, Dauer.zahl]
+    split <;> simp_all
+  · simp [VStG.Strafverfahren.organZahlungsfristEnde, h, dauer, Dauer.zahl]
 
 /-- Finanzamt: ein Monat (`BAO.monatsfristEnde`, Vorlageantrag ebenso). -/
 theorem wirkt_finanzamt (k : AVG.Fristen.Kalender) (b : Tag) :

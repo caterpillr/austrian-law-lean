@@ -6,7 +6,8 @@ import AustrianLawLean.VStG.Verjaehrung
 # Strafbemessung, Strafverfügung, Einspruch, Organstrafverfügung, Anonymverfügung (§§ 19, 47, 49, 49a, 50 VStG)
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026. VStG § 19 (`NOR40147706`), § 47 (`NOR40280808`),
-§ 49 (`NOR40205647`), § 49a (`NOR40280810`), § 50 (`NOR40280811`). § 31 und § 32 stehen in
+§ 49 (`NOR40205647`), § 49a (`NOR40280810`), § 50 (`NOR40280811`). COVID-19-VwBG (Gesetzesnummer `20011086`)
+§ 2 Abs 2 (`NOR40222503`) für die Zahlungsfristen im Frühjahr 2020. § 31 und § 32 stehen in
 `VStG/Verjaehrung.lean`.
 
 Zitate:
@@ -71,6 +72,12 @@ Zitate:
   Frist beginnt mit Ablauf des Tages, an dem das Organ die Zahlungsaufforderung dem Beanstandeten übergeben
   oder am Tatort hinterlassen hat.“
 
+* **§ 2 Abs 2 COVID-19-VwBG:** „Die Frist für die Zahlung des Strafbetrages beträgt 1. bei in der Zeit vom 22. März
+  bis zum Ablauf des 30. April 2020 ausgefertigten Anonymverfügungen, abweichend von § 49a Abs. 6 VStG, sechs Wochen
+  und 2. bei Organstrafverfügungen, wenn ein Beleg gemäß § 50 Abs. 2 VStG verwendet und dieser in der Zeit vom
+  22. März bis zum Ablauf des 30. April 2020 am Tatort hinterlassen oder dem Beanstandeten übergeben wird, abweichend
+  von § 50 Abs. 6 VStG, vier Wochen.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -122,6 +129,9 @@ Abfrage: `ris.py judikatur "VwGVG §7" --gericht Vwgh` und `ris.py judikatur "Zu
   Rechtfertigung und Aufforderung (§ 40), Straferkenntnis und ordentliches Verfahren (§§ 44a, 45, 51),
   Vollstreckung (§ 54b), Kumulation (§ 22), Zahlungsaufforderung am Tatort nach § 50 Abs 2, Datenschutz-
   und Löschregeln der Anonymverfügung (§ 49a Abs 8), Rückzahlung bei höherem Betrag (Abs 10).
+* Frühjahr 2020: Anonymverfügungen und Organstrafverfügungen, die vor dem 22. März 2020 ausgefertigt oder übergeben
+  wurden und deren Frist in die Zeit bis 30. April 2020 reicht (ob § 1 COVID-19-VwBG sie unterbrach, ist nicht
+  beurteilt), sowie die Unterbrechung anhängiger Verfahren nach § 1 (also auch die Einspruchsfrist).
 * Die zwei Wochen zur Zurückziehung des Einspruchs (Abs 2) sind im Modell der Eingabewert „zurückgezogen“.
 * Beschwerde gegen das Straferkenntnis im Einzelnen (siehe `VwGVG/Beschwerde.lean`).
 
@@ -292,12 +302,18 @@ inductive AnonymStatus where
   | gegenstandslos
   deriving DecidableEq, Repr
 
+/-- Liegt der Tag zwischen dem 22. März und dem 30. April 2020 (§ 2 Abs 2 COVID-19-VwBG)? -/
+def imFruehjahr2020 (t : Tag) : Bool := decide (tagNr 2020 3 22 ≤ t ∧ t ≤ tagNr 2020 4 30)
+
 /-- § 49a Abs 6 VStG: Die Anonymverfügung wird gegenstandslos, wenn der Strafbetrag nicht binnen vier
     Wochen nach Ausfertigung gezahlt wird; die Zahlung gilt als rechtzeitig, wenn der Betrag dem
-    Konto fristgerecht gutgeschrieben wird. `gutschrift` ist der Tag der Gutschrift, falls gezahlt. -/
+    Konto fristgerecht gutgeschrieben wird. `gutschrift` ist der Tag der Gutschrift, falls gezahlt. Für Ausfertigungen vom
+    22. März bis 30. April 2020 sechs Wochen (§ 2 Abs 2 Z 1 COVID-19-VwBG). -/
 def anonymStatus (k : Kalender) (ausfertigung : Tag) (gutschrift : Option Tag) : AnonymStatus :=
   match gutschrift with
-  | some g => if g ≤ fristEndeWochen k ausfertigung 4 then .bezahlt else .gegenstandslos
+  | some g =>
+    if g ≤ fristEndeWochen k ausfertigung (if imFruehjahr2020 ausfertigung then 6 else 4) then .bezahlt
+    else .gegenstandslos
   | none => .gegenstandslos
 
 /-- § 49a Abs 7 und Abs 9 Satz 2 VStG: Die Behörde unterlässt die Verfolgung, wenn gezahlt wurde oder
@@ -323,7 +339,19 @@ theorem anonymverfuegung_beispiele :
 
 /-- § 50 Abs 6 VStG: Letzter Tag der Zahlungsfrist von zwei Wochen; sie beginnt mit Ablauf des Tages der
     Übergabe oder des Hinterlassens am Tatort, endet also zwei Wochen später (§ 32 Abs 2 AVG). -/
-def organZahlungsfristEnde (k : Kalender) (uebergabe : Tag) : Tag := fristEndeWochen k uebergabe 2
+def organZahlungsfristEnde (k : Kalender) (uebergabe : Tag) : Tag :=
+  fristEndeWochen k uebergabe (if imFruehjahr2020 uebergabe then 4 else 2)
+
+/-- Beispiele Frühjahr 2020, beidseitig: Ausfertigung am 30. April 2020 sechs Wochen (Zahlung am 10. Juni 2020 gilt), am
+    1. Mai vier Wochen (Zahlung am 2. Juni ist zu spät); Organstrafverfügung vom 1. April: vier Wochen (29. April), vom
+    21. März und 1. Mai: zwei Wochen. -/
+theorem fruehjahr2020_zahlungsfrist :
+    anonymStatus kalender2026 (tagNr 2020 4 30) (some (tagNr 2020 6 10)) = .bezahlt ∧
+    anonymStatus kalender2026 (tagNr 2020 5 1) (some (tagNr 2020 6 2)) = .gegenstandslos ∧
+    organZahlungsfristEnde kalender2026 (tagNr 2020 4 1) = tagNr 2020 4 29 ∧
+    organZahlungsfristEnde kalender2026 (tagNr 2020 5 1) = tagNr 2020 5 15 ∧
+    imFruehjahr2020 (tagNr 2020 3 21) = false ∧ imFruehjahr2020 (tagNr 2020 3 22) = true := by
+  decide
 
 /-! ## Einspruch gegen die Strafverfügung (§ 49) -/
 

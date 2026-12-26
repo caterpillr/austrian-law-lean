@@ -118,6 +118,9 @@ nach Abs 2 und 3 wird als Zahl von Tagen eingegeben.
 * Dauerdelikte, Tatzeit bei Unterlassung, Unterbrechung durch „taugliche“ Verfolgungshandlung (eine
   Verfolgungshandlung wirkt nur, wenn sie die Tat ausreichend konkretisiert, § 44a VStG; hier Eingabe),
   Sonderfristen in anderen Gesetzen, Verjährung von Ersatzfreiheitsstrafen.
+* Frühjahr 2020: § 2 Abs 1 Z 3 COVID-19-VwBG (`NOR40222503`) rechnet die Zeit vom 22. März bis 30. April 2020 nicht
+  in Verjährungsfristen ein. Die Jahresfrist des § 31 Abs 1 rechnet dieses Modul ohne diese Zeit nicht; für die
+  Fristen der Abs 2 und 3 sind nicht einzurechnende Tage Eingabe.
 * Wann ein Verfahren „geführt wird“ (Abs 2 Z 2) oder die Strafvollstreckung unzulässig ist
   (Abs 3 Z 2): Eingabe als Tage.
 

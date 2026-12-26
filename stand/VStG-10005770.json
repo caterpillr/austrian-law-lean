@@ -77,8 +77,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/VStG/Strafverfahren.lean",
-        "AustrianLawLean/Faelle/Strafverfuegung.lean"
+        "AustrianLawLean/Faelle/Strafverfuegung.lean",
+        "AustrianLawLean/VStG/Strafverfahren.lean"
       ]
     },
     {
@@ -91,8 +91,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/VStG/Strafverfahren.lean",
         "AustrianLawLean/Faelle/Strafverfuegung.lean",
+        "AustrianLawLean/VStG/Strafverfahren.lean",
         "site/gerichte.md"
       ]
     },
@@ -120,8 +120,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/VStG/Strafverfahren.lean",
-        "AustrianLawLean/Faelle/Strafverfuegung.lean"
+        "AustrianLawLean/Faelle/Strafverfuegung.lean",
+        "AustrianLawLean/VStG/Strafverfahren.lean"
       ]
     },
     {
@@ -368,6 +368,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/VStG/TilgungAnsprueche55.lean",
         "AustrianLawLean/WrFischG/Aufsicht.lean"
       ]
     },
@@ -394,7 +395,411 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/StLSG/Tatbestaende.lean"
+        "AustrianLawLean/StLSG/Tatbestaende.lean",
+        "AustrianLawLean/VStG/TilgungAnsprueche55.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "44a",
+      "dokumentnummer": "NOR12063130",
+      "hash": "sha256:37bc84dcaa7ddc5bcf656dc1adb094f1aad450bd043d8cb41c5a4f480216faba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/SpruchEinstellung44a.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "44b",
+      "dokumentnummer": "NOR40205670",
+      "hash": "sha256:9651520e711bf9b52b52a860b9e4725a2ddbc42073517b96013ab6feaeaaa842",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/SpruchEinstellung44a.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40147732",
+      "hash": "sha256:be316b55aad66894185c1203337fb8076d1669703ba34df7cbca3f64ec546d28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/SpruchEinstellung44a.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40205645",
+      "hash": "sha256:1aaf2f87d4ff90cd0a3416193da12f9ae3bdc4ac0fa541cf9d2858a67672b862",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/SpruchEinstellung44a.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40280809",
+      "hash": "sha256:b50179f5fcb9d0581e48fa6cd9ca982b9beb352fde28884e1032be9a67f21b33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/SpruchEinstellung44a.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40147735",
+      "hash": "sha256:3d905eb7c98d7cbfb230c9257ae105e1486d6a0b40f96c158bb49a0047318124",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/AbaenderungVonAmtsWegen52.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "52a",
+      "dokumentnummer": "NOR40205650",
+      "hash": "sha256:ed553360305323fbc10a2c28f42756fc093886fd6dcbd889b0dca5a08c1488da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/AbaenderungVonAmtsWegen52.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40147737",
+      "hash": "sha256:e6a57347049de048128c7f7851e6148161a37404eec2254e71037c1081e903d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/VollzugFreiheitsstrafen53.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "53a",
+      "dokumentnummer": "NOR40147738",
+      "hash": "sha256:7306bec74973ddcb520a3f8c292a876f9fc0f9c09a28cb3949a1df18a23b9f6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/VollzugFreiheitsstrafen53.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "53b",
+      "dokumentnummer": "NOR40205651",
+      "hash": "sha256:54097bc3de582c811cc277cc6eef63ee4e1fbc370ebe15212be0d17e453a7c12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/VollzugFreiheitsstrafen53.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "53c",
+      "dokumentnummer": "NOR40205671",
+      "hash": "sha256:1978b64f201f8e18e67a457f79b9370a895b64e0ddecd61f528a39788f8644e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/VollzugFreiheitsstrafen53.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "53d",
+      "dokumentnummer": "NOR40205653",
+      "hash": "sha256:7c10e779a6598a8b6dcec2cf3f1cc2ac411e7857e141d6ab53057b6b170b28c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/VollzugFreiheitsstrafen53.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "53e",
+      "dokumentnummer": "NOR40205654",
+      "hash": "sha256:3e980c98e2b1cdeda28a71690082c0ff77d9a3d5f82a732981e87f2820d5c016",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/VollzugFreiheitsstrafen53.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40205655",
+      "hash": "sha256:d6297e2f3bb931185e01a06d27f75bd844cad79244edaa1dfed158515ee3c424",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/VollzugFreiheitsstrafen53.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "54a",
+      "dokumentnummer": "NOR40205656",
+      "hash": "sha256:90c48f13d4bb96a711f538a258daee5b8ff96c64c0cbd6f41602cbe418b56a0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/VollzugFreiheitsstrafen53.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "54d",
+      "dokumentnummer": "NOR40205658",
+      "hash": "sha256:50dd2054a455c72aafdc59595e51d183a0db1449f8f679173dc344aaedef542c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/VollzugFreiheitsstrafen53.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "54b",
+      "dokumentnummer": "NOR40280812",
+      "hash": "sha256:4352395265ff785b1826a31213e5fc086c9dd67c1d6360e65724d06d6eab80a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/GeldstrafenKosten54b.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40205672",
+      "hash": "sha256:b846dc90280ce62119d072e90d5914308aab0193c2126388f67aa040b7a59c56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/GeldstrafenKosten54b.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40147746",
+      "hash": "sha256:4de32ab13c1ace6c9d4c50df3c9e146a62d491277fa24dfb99f100ef1edba153",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/GeldstrafenKosten54b.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40147742",
+      "hash": "sha256:e157a1f51690a4ef30ec8770296176a221ca81ff068d481cb79ec7c94b50d43b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/TilgungAnsprueche55.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40206170",
+      "hash": "sha256:c5f752ae77f4b7bf87e4998254120e3c581a6bc464d6893f0c66724d6d844ee4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/TilgungAnsprueche55.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40261212",
+      "hash": "sha256:1487f4599d21ac2a023d444b9964c577c4a4c3159bbeb18909c211ad0ca401a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/TilgungAnsprueche55.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR40280813",
+      "hash": "sha256:34053b8138f47b34a669e0abdf982a22e7b6eecf6a02408869a559bcb59471c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/TilgungAnsprueche55.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR40206172",
+      "hash": "sha256:410902e335f712680a34861e614aac5b78d92092a6835ca561b74243e464e2b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/TilgungAnsprueche55.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "Art.",
+      "nummer": "5",
+      "dokumentnummer": "NOR40096295",
+      "hash": "sha256:67f93430b60997aa1258229cdce58464836edcd2cbee6616e27f7f49cb840047",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/TilgungAnsprueche55.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR12063164",
+      "hash": "sha256:c08ff2e1a6b30558dbc9d7443f415c2bc71a21e6a80b3ccb5e885695068acad9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/Jugendliche58.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40205660",
+      "hash": "sha256:9034b5392acaaac686194e4f1f8c52f3822c54f4e54b080c29a06f1ab0723696",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/Jugendliche58.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR12063166",
+      "hash": "sha256:8519c610d2a44f4160586b447095f8d190d93c9ec254f07a80a758aff28c829a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/Jugendliche58.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR12063167",
+      "hash": "sha256:bb46a3d3eabec56ddde63917080890b3876511f74a3e0a66ca4d61bc076e3d51",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/Jugendliche58.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR12063168",
+      "hash": "sha256:d2cf23d4ce56c735f295b1087e931a1c4e64e2f3da5ff2556c21a0abd7bee354",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/Jugendliche58.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR12063169",
+      "hash": "sha256:a0314a7ebf6a3fdd2b05bf647f5d6d7bffd44c4f68e0383ff25d3e61f252997d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/Jugendliche58.lean"
       ]
     }
   ],
