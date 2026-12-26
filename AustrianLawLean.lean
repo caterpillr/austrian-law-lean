@@ -2310,6 +2310,7 @@ import AustrianLawLean.Fragen.Verschollenheitsfristen
 import AustrianLawLean.Fragen.VersicherungBeendigung
 import AustrianLawLean.Fragen.VersicherungFeuer
 import AustrianLawLean.Fragen.VersicherungHaftpflichtRechtsschutz
+import AustrianLawLean.Fragen.VersicherungLebenKranken
 import AustrianLawLean.Fragen.VersicherungPraemie
 import AustrianLawLean.Fragen.VersicherungReise
 import AustrianLawLean.Fragen.VersicherungSchaden
@@ -5189,6 +5190,7 @@ import AustrianLawLean.VersVG.Anzeige
 import AustrianLawLean.VersVG.Anzeigepflicht
 import AustrianLawLean.VersVG.Beendigung
 import AustrianLawLean.VersVG.BeendigungAllaussagen
+import AustrianLawLean.VersVG.Bezugsrecht
 import AustrianLawLean.VersVG.Dauer
 import AustrianLawLean.VersVG.Doppelversicherung
 import AustrianLawLean.VersVG.Faelligkeit
@@ -5203,13 +5205,18 @@ import AustrianLawLean.VersVG.HaftpflichtMeldung
 import AustrianLawLean.VersVG.Hagel
 import AustrianLawLean.VersVG.Hypothek
 import AustrianLawLean.VersVG.Interessewegfall
+import AustrianLawLean.VersVG.Kranken
+import AustrianLawLean.VersVG.KrankenAnpassung
+import AustrianLawLean.VersVG.Leben
 import AustrianLawLean.VersVG.Obliegenheit
 import AustrianLawLean.VersVG.Praemie
 import AustrianLawLean.VersVG.Praemienverzug
 import AustrianLawLean.VersVG.Rechtsschutz
 import AustrianLawLean.VersVG.Regress
 import AustrianLawLean.VersVG.Rettung
+import AustrianLawLean.VersVG.Rueckkauf
 import AustrianLawLean.VersVG.RuecktrittAlt
+import AustrianLawLean.VersVG.RuecktrittLeben
 import AustrianLawLean.VersVG.Schadensfeststellung
 import AustrianLawLean.VersVG.Schiff
 import AustrianLawLean.VersVG.Tier
