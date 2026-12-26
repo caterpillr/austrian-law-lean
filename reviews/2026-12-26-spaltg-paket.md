@@ -71,3 +71,16 @@ Mutationen (`tools/mutiere.py -j 1`). Nach dem ersten Lauf wurden Funktionen und
 | `Eintragung.lean` | 53 / 53 | nach dem Review 10 / 10 |
 | `Glaeubiger.lean` | 55 / 54 | 23 / 23 |
 | `Aufnahme.lean` | 72 / 72 | nach dem Review 4 / 4 |
+
+Nach dem Review von #1417 (nur die geänderten Funktionen):
+
+| Datei | gültig / getötet | überlebt |
+|---|---|---|
+| `SpaltG/Aufnahme.lean` | 18 / 17 | gleichwertig: zwei Glieder eines ‚oder‘ vertauscht |
+| `SpaltG/Barabfindung.lean` | 52 / 51 | Verfahrensende am Tag der Bekanntmachung; Beispiel danach ergänzt |
+| `SpaltG/Eintragung.lean` | 11 / 11 | – |
+| `SpaltG/Glaeubiger.lean` | 37 / 36 | gleichwertig: zwei Glieder eines ‚und‘ vertauscht |
+| `SpaltG/Spaltungsplan.lean` | 15 / 15 | – |
+| `SpaltG/Vorbereitung.lean` | 41 / 41 | – |
+| `GmbHG/Verschmelzung96.lean` | 2 / 2 | – |
+| `UmgrStG/Gesellschaftsrecht.lean` | 7 / 6 | gleichwertig: Karfreitag im Kalender, den `Regel.keine` nicht verwendet |
