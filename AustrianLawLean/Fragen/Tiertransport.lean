@@ -24,8 +24,8 @@ theorem frage_kalb_alm :
       exportAltersbedingung ⟨2026, 6, 1⟩ 10 true .ja = .nein := by
   decide
 
-/-- **Frage:** Ein zwei Wochen altes Lamm soll zur Bestandsergänzung einmalig direkt in einen Betrieb in einem anderen Bundesland, die ganze
-    Fahrt ist 120 km, davon 90 km im anderen Land. Ist das erlaubt? **Antwort:** Offen. Das Tiertransportgesetz nennt „außerhalb des eigenen
+/-- **Frage:** Ein zwei Wochen altes Lamm soll zur Bestandsergänzung einmalig direkt in einen Betrieb in einem anderen Bundesland gebracht
+    werden; die ganze Fahrt ist 120 km lang, davon 90 km im anderen Land. Ist das erlaubt? **Antwort:** Offen. Das Tiertransportgesetz nennt „außerhalb des eigenen
     Bundeslandes bis höchstens 100 km“ und sagt nicht, ob die ganze Fahrt oder nur der Teil außerhalb zählt (§ 20a Abs 2 TTG). Daneben gilt
     EU-Recht: Ferkel unter drei Wochen, Lämmer unter einer Woche und Kälber unter zehn Tagen dürfen nur weniger als 100 km gefahren werden;
     ein zwei Wochen altes Ferkel dürfte also diese 120 km jedenfalls nicht fahren (Verordnung (EG) Nr. 1/2005, Anhang I). -/
@@ -45,7 +45,7 @@ theorem frage_lamm_ruhezeit :
 /-- **Frage:** Kann ein Lkw-Fahrer, der kein eigenes Transportunternehmen führt, wegen eines zu kleinen Laderaums bestraft werden? **Antwort:**
     Ja. Wer zum Transport ein Fahrzeug benützt, das den Anforderungen nicht entspricht, begeht eine Verwaltungsübertretung (§ 21 Abs 1 Z 4
     TTG), und nach dem Verwaltungsgerichtshof erfasst das auch den Lenker (VwGH Ra 2020/02/0268). Fehlen Bodenfläche und Standhöhe zugleich,
-    ist das eine Übertretung, nicht zwei. Ob er an seinem Fehlverhalten kein Verschulden hat, ist damit noch nicht beantwortet. -/
+    ist das eine Übertretung, nicht zwei. Ob ihn ein Verschulden trifft, ist damit noch nicht beantwortet. -/
 theorem frage_lenker_laderaum :
     Tatbestaende.verwaltungsuebertretung 4 .sonstige true .nein = some .ja ∧ Tatbestaende.uebertretungenZ4 2 = 1 ∧
       strafklasse 4 = some .bis3500 := by
@@ -76,7 +76,7 @@ theorem frage_retrospektivdaten :
       Pflichten.gesperrt ⟨2026, 3, 2⟩ (some ⟨2026, 4, 3⟩) ⟨2026, 4, 3⟩ = some .nein := by
   decide +kernel
 
-/-- **Frage:** Ein Züchter verkauft einen Hund, der im Flugzeug ohne Begleitung befördert wird und ist bei der Landung verletzt; der Empfänger ist nicht erreichbar. Muss
+/-- **Frage:** Ein verkaufter Hund fliegt ohne Begleitung zum Käufer und ist bei der Ankunft am Bestimmungsflugplatz verletzt; der Empfänger ist nicht erreichbar. Muss
     sich das Transportunternehmen um einen Tierarzt kümmern? **Antwort:** Ja. Unbegleitet sorgt am Bestimmungsflugplatz der Empfänger dafür, ist
     er nicht erreichbar, das Transportunternehmen; begleitete Tiere führt die Begleitperson unverzüglich vor (§ 16 Abs 6 TTG). Für die Bahn
     gilt das sinngemäß (§ 17). -/
