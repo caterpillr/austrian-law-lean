@@ -199,17 +199,21 @@ assert grenze("tirol", "gewoehnlich") is None
 w1a, w2a = zahl(r"hoechstbetrag \.bis2026 1 false = (\d+)"), zahl(r"hoechstbetrag \.bis2026 2 false = (\d+)")
 w1n, w2n = zahl(r"hoechstbetrag \.ab2027 1 false = (\d+)"), zahl(r"hoechstbetrag \.ab2027 2 false = (\d+)")
 wl = zahl(r"hoechstbetrag \.ab2027 1 true = (\d+)")
+# Salzburg und Vorarlberg: keine Befreiung aus einem Landesgesetz (leere Liste im Modul); die Zelle stützt sich auf § 17 Abs 3 Z 2 FAG 2024.
+for leer in ("salzburg", "vorarlberg"):
+    assert f"befreiungen .{leer} = []" in MODUL, leer
+FAG_ASSISTENZ = "Assistenzhunde"
 HUND: dict[str, tuple[str, str, str]] = {
     "Burgenland": (f"mindestens {d(bgl[0])} Euro, keine Obergrenze", f"{d(bgn[0])} bis {d(bgn[1])} Euro", befreit("befreiungen .burgenland")),
     "Kärnten": ("im Landesgesetz keine Grenze", f"höchstens {e(kn[1])} Euro", befreit("befreiungen .kaernten")),
     "Niederösterreich": ("mindestens das Doppelte der Abgabe für Berufshunde; Listen- und auffällige Hunde mindestens das Zehnfache", f"höchstens {d(nn[1])} Euro",
                          befreit("befreiungen .niederoesterreich")),
     "Oberösterreich": ("im Landesgesetz keine Grenze", f"höchstens {e(on[1])} Euro", befreit("befreiungen .oberoesterreich")),
-    "Salzburg": (KEIN, KEIN, befreit("befreiungen .salzburg")),
+    "Salzburg": (KEIN, KEIN, FAG_ASSISTENZ),
     "Steiermark": (f"{e(stg[0])} bis {e(stg[1])} Euro; doppelt, wenn ein verlangter Hundekundenachweis fehlt", f"höchstens {e(stn[1])} Euro",
                    befreit("befreiungen .steiermark")),
     "Tirol": ("im Landesgesetz nicht geregelt", f"höchstens {e(tn[1])} Euro", befreit("befreiungen .tirol")),
-    "Vorarlberg": (KEIN, KEIN, befreit("befreiungen .vorarlberg")),
+    "Vorarlberg": (KEIN, KEIN, FAG_ASSISTENZ),
     "Wien": ("Höhe legt die Stadt fest", f"höchstens {d(w1a)} Euro, weitere je {e(w2a)} Euro; ab 2027 {e(w1n)} und {e(w2n)}, Listenhunde {e(wl)} Euro",
              befreit("HAG.Hundeabgabe.befreiungenVerordnung")),
 }

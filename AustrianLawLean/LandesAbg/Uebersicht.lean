@@ -185,7 +185,8 @@ theorem hund_wien :
   repeat' apply And.intro
   all_goals decide
 
-/-- Die Befreiungsgründe der Landesgesetze (Wien: die Verordnung der Stadt, `HAG.Hundeabgabe.befreiungenVerordnung`). -/
+/-- Die Befreiungsgründe der Landesgesetze (Wien: die Verordnung der Stadt, `HAG.Hundeabgabe.befreiungenVerordnung`). Salzburg und Vorarlberg haben keine, weil kein
+Landesgesetz gefunden wurde; die Seite nennt dort die Assistenzhunde nach § 17 Abs 3 Z 2 FAG 2024 (Lesart wie in Tirol). -/
 theorem hund_befreiungen :
     befreiungen .burgenland = [.blindenOderHilflose, .diensthundBund, .therapie] ∧
     befreiungen .kaernten = [.assistenz, .diensthundBund] ∧
@@ -193,7 +194,7 @@ theorem hund_befreiungen :
     befreiungen .oberoesterreich = [.diensthundOeffentlich, .assistenz, .bewachungsunternehmen, .tierheim] ∧
     befreiungen .steiermark = [.diensthundOeffentlich, .forstJagdschutz, .blindenOderHilflose, .assistenz, .therapie, .bewachungsunternehmen, .tierheim] ∧
     befreiungen .tirol = [.assistenz] ∧
-    befreiungen .salzburg = [.assistenz] ∧ befreiungen .vorarlberg = [.assistenz] ∧
+    befreiungen .salzburg = [] ∧ befreiungen .vorarlberg = [] ∧
     HAG.Hundeabgabe.befreiungenVerordnung = [.blindenOderHilflose, .assistenz, .therapie, .rettungshund, .tierheimUebernahme, .tierschutzverein, .tierhaendler,
       .verwaltung, .voelkerrecht] := by
   repeat' apply And.intro

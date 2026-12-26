@@ -187,7 +187,9 @@ Vorschlag: diese Werte aus dem Modul lesen.
 
 ## Erledigung
 
-Stand 26. 12. 2026. Jeder Befund wurde am Wortlaut nachgelesen. **Geschrieben, noch nicht gebaut**: Lean-Bau, `--wfail`, Schnappschüsse und Mutation stehen aus.
+Stand 26. 12. 2026. Jeder Befund wurde am Wortlaut nachgelesen. Die drei geänderten Module bauen mit `--wfail`. Keines steht auf einer Prüfungsseite, Schnappschüsse sind nicht betroffen.
+
+Mutation (`ooeOrtstaxe`, `bgldPauschale`, `bgldMobilie`, `vbgPauschale`): 13 gültige Mutanten, 12 getötet, 1 Überlebender ohne Unterschied im Verhalten (`bgldMobilie` mit Fläche 1 statt 0: beide liegen bis 100 m² und geben denselben Betrag).
 
 | Befund | Erledigung |
 |---|---|
@@ -201,7 +203,7 @@ Stand 26. 12. 2026. Jeder Befund wurde am Wortlaut nachgelesen. **Geschrieben, n
 | B9 | Halbierung steht in der Salzburger Zelle. |
 | B10, B23 | Eigene Tabelle zur Pauschale mit ‚wer zahlt‘; Satz zum Zahlen und zu Ausnahmen; kürzere Zellen. |
 | B11 | Indexierung trifft zu (`bgldPauschale` nur für 2026). Mobilheime und Boote: **nicht** 350 Euro. § 22 Abs 4 verweist auf ‚Abs. 3 Z 2‘, das sind in der heutigen Zählung 150 Euro (`bgld_mobilie`). |
-| B12 bis B14 | Einschränkung in die Zelle; Salzburg und Vorarlberg nennen Assistenzhunde. |
+| B12 bis B14 | Einschränkung in die Zelle; Salzburg und Vorarlberg nennen Assistenzhunde (nach § 17 Abs 3 Z 2 FAG 2024, nicht aus dem Hundemodul: dort ist die Liste leer, weil kein Landesgesetz gefunden wurde). |
 | B15 | Satz mit Links auf Kanal, Wasser und Ausgleichsabgaben. |
 | B16, B17 | 30 m und ‚mal Beitragssatz‘; Kurabgabe und Salzburger Kurbezirke. |
 | B18 | Werte werden aus dem Modul gelesen; die drei Proben werden erkannt. |
@@ -211,4 +213,4 @@ Stand 26. 12. 2026. Jeder Befund wurde am Wortlaut nachgelesen. **Geschrieben, n
 
 Nachgeholt, was beim Review nicht geprüft war: Salzburg Gehsteigbeitrag § 6 (LSB40002239), eine Tiroler Verbandsverordnung (Seefeld), LVwG OÖ 451403/7 und VwGH Ra 2021/13/0111; die Aussage zu letzterem war zu weit und ist im Modulkopf neu gefasst.
 
-Offen: Bau und Mutation; heutige Vorarlberger Beträge; weitere Tiroler und oberösterreichische Anhebungsverordnungen.
+Offen: heutige Vorarlberger Beträge; weitere Tiroler und oberösterreichische Anhebungsverordnungen.
