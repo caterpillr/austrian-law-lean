@@ -9,7 +9,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 26. Dezember 2026 (Gesetzesnummer 10000568): § 41a (`LOO40025679`, seit 1. Jänner 2024),
 § 42 (`LOO40025680`, seit 1. Jänner 2024), § 75 (`LOO40017087`, seit 30. Dezember 2015), § 76 (`LOO40017088`, seit 30. Dezember 2015),
-§ 77 (`LOO40017089`, seit 30. Dezember 2015), § 89 (`LOO40012380`, seit 1. Juli 2012). Quelle: Rechtsinformationssystem des Bundes (RIS),
+§ 77 (`LOO40017089`, seit 30. Dezember 2015), § 88 (`LOO40020833`, seit 24. Dezember 2019), § 89 (`LOO40012380`, seit 1. Juli 2012). Quelle: Rechtsinformationssystem des Bundes (RIS),
 CC BY 4.0.
 
 * **§ 41a Abs 9 Satz 1 bis 3:** „Die Arzneimittelkommission ist beschlussfähig, wenn die oder der Vorsitzende oder ein für diese Person
