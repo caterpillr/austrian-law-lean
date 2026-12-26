@@ -28,6 +28,10 @@ Abläufe und Zusammenhänge als Bild. Die Diagramme zeigen, was das Modell rechn
     <b>Wasser nutzen</b>
     <span>Brauche ich eine wasserrechtliche Bewilligung für Bach, Teich oder Brunnen? Entscheidungsbaum zu den §§ 8 bis 10 WRG.</span>
   </a>
+  <a class="entry-card" href="diagramme/wasserrechtsbehoerde.html">
+    <b>Wasserrechtsbehörde</b>
+    <span>Welche Behörde entscheidet über mein Wasserprojekt: Bezirkshauptmannschaft, Landeshauptmann oder Minister? Entscheidungsbaum zu den §§ 98 bis 100 WRG.</span>
+  </a>
   <a class="entry-card" href="diagramme/bauen-am-wasser.html">
     <b>Bauen am Wasser</b>
     <span>Brauche ich für Steg, Zaun, Ufersicherung oder Drainage eine wasserrechtliche Bewilligung? Entscheidungsbaum zu den §§ 38, 40 und 41 WRG.</span>
