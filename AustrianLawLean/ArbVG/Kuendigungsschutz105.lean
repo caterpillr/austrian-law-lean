@@ -27,7 +27,7 @@ Suche »ArbVG §105 Abs3b« (Gericht Justiz, Normsuche): 1 Treffer, RS0132898 (E
 
 Entscheidungstextsuche nach ‚105 Abs 3b‘ (Justiz): 13 Treffer, davon zwei Entscheidungen des OLG Linz gelesen (Gericht zweiter Instanz, keine Rechtssätze):
 
-* OLG Linz 11 Ra 46/25a, 23. 2. 2026 (ECLI:AT:OLG0459:2026:0110RA00046.25A.0223.000): Bei Einstellung vor dem 1. 7. 2017 komme die Änderung
+* OLG Linz 11 Ra 46/25a, 23. 2. 2026 (ECLI:AT:OLG0459:2026:0110RA00046.25A.0223.000): Bei Einstellung vor dem 1. 7. 2017 komme die
   »durch BGBl I 2017/37 bewirkte Änderung des letzten Satzes von § 105 Abs 3b ArbVG vorliegend nicht zum Tragen«.
 * OLG Linz 11 Ra 27/25g, 23. 7. 2025 (ECLI:AT:OLG0459:2025:0110RA00027.25G.0723.000), Einstellung 2018, als zusätzliche Begründung: Es finde
   »eine besondere Berücksichtigung von zu erwartenden Schwierigkeiten bei der Wiedereingliederung aufgrund des höheren Lebensalters des Klägers nach § 105 Abs 3b Satz 1 und 2 ArbVG nicht statt«.

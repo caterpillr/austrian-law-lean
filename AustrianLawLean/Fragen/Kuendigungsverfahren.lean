@@ -59,7 +59,7 @@ theorem frage_entlassung_mit_zustimmung :
 open AustrianLawLean.ArbVG.Kuendigungsschutz105 AustrianLawLean.ArbVG.Kuendigungsverfahren AustrianLawLean.AVG.Fristen
   AustrianLawLean.ArbVG.Kuendigungsanfechtung AustrianLawLean.Grundlagen.Wertung.Wertung in
 /-- **Frage:** Ich bin 57 und seit 20 Jahren in der Firma. Man will mich kündigen, weil ich altersbedingt langsamer arbeite. Schützt mich mein Alter?
-    **Antwort:** Nicht unbedingt. Anfechten können Sie nur, wenn der Betriebsrat der Kündigung nicht zugestimmt hat, und die Frist ist kurz, meist zwei Wochen ab Zugang. Bei der Anfechtung darf sich der Arbeitgeber auf Ihr Tempo nur stützen, wenn die Interessen des Betriebs erheblich leiden. Wurden Sie erst mit 50 oder später und nach dem 30. Juni 2017 eingestellt, ist offen, ob diese Hürde gilt. -/
+    **Antwort:** Nicht unbedingt. Anfechten können Sie nur, wenn der Betriebsrat der Kündigung nicht zugestimmt hat, und nur binnen zwei Wochen ab Zugang; hat er widersprochen, kann die Frist später enden. Bei der Anfechtung darf sich der Arbeitgeber auf Ihr Tempo nur stützen, wenn die Interessen des Betriebs erheblich leiden. Wurden Sie erst mit 50 oder später und nach dem 30. Juni 2017 eingestellt, ist offen, ob diese Hürde gilt. -/
 theorem frage_kuendigung_im_alter :
     sozial { monateImBetrieb := 240, brStellung := .zustimmung, wesentlicheInteressenBeeintraechtigt := .ja } = .ausgeschlossenDurchZustimmung ∧
     anfechtungsfrist kalender2026 .betriebsratBesteht .arbeitnehmer .keineStellungnahme false ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = .bis ⟨2026, 3, 16⟩ ∧

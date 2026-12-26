@@ -38,7 +38,7 @@ Suche »ArbVG §115 Abs4« (Normsuche, Gericht Justiz): 5 Treffer, davon zwei Re
 
 * **Weisungen (`arbvg_mandat_beispiele`):** Bei Ausübung der Tätigkeit bindet keine Weisung, außerhalb schon nach Arbeitsvertrag.
 * **Freistellung (`arbvg_freistellung_beispiele`):** Bei getrennten Betriebsräten zählt jede Gruppe für sich. Zentralbetriebsrat und Konzernvertretung kommen erst zum Zug, wenn die Stufe darunter keine Freistellung hergibt.
-* **Verschwiegenheit (`arbvg_verschwiegenheit_beispiele`):** Überwiegt der Nachteil für die Belegschaft, schweigt die Pflicht.
+* **Verschwiegenheit (`arbvg_verschwiegenheit_beispiele`):** Überwiegt der Nachteil für die Belegschaft, besteht die Pflicht nicht.
 * **Wahlschutz (`arbvg_wahlschutz_beispiele`):** Wer auf keinem Wahlvorschlag steht, ist nur bis zum Ende der Einreichungsfrist geschützt.
 
 **Annahmen:** Wird die Kandidatur schon vor der Bestellung des Wahlvorstands offenkundig, beginnt der Schutz mit der Bestellung. „Mehr als 400“ in § 117 Abs 3
