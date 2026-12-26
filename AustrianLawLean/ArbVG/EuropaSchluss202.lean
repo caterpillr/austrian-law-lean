@@ -1,0 +1,394 @@
+import AustrianLawLean.ArbVG.EuropaRat194
+import AustrianLawLean.ArbVG.EuropaVereinbarung189
+
+/-!
+# Europäischer Betriebsrat: Tendenz, Strukturänderung, Verschwiegenheit, Altvereinbarungen, Strafen (§§ 202 bis 207 ArbVG)
+
+Fassung: RIS, geltende Fassung vom 26. Dezember 2026, CC BY 4.0, ArbVG (Gesetzesnummer `10008329`): § 202 (`NOR40123124`), § 203 (`NOR40123125`), § 203a (`NOR40123131`), § 204 (`NOR40123127`), § 205 (`NOR40123128`), § 206 (`NOR40123129`), § 207 (`NOR40123130`).
+
+Zitate:
+* **§ 202 ArbVG:**
+  * § 202 Abs 1: „Auf Unternehmen, die unmittelbar den in § 132 Abs. 2 genannten Zwecken dienen, sind die §§ 199 und 200 insoweit nicht anzuwenden, als es sich um Angelegenheiten handelt, die die politische Richtung dieser Unternehmen beeinflussen.“
+  * § 202 Abs 2 Satz 1: „Die §§ 199 und 200 sind auf Unternehmen im Sinne des Abs. 1 aber jedenfalls anzuwenden, soweit sich die Unterrichtung auf grundlegende Änderungen der Organisation, auf die Einführung neuer Arbeits- und Fertigungsverfahren oder auf Massenentlassungen bezieht.“
+  * § 202 Abs 2 Satz 2: „§ 199 Abs. 2 ist auf Unternehmen im Sinne des Abs. 1 jedenfalls anzuwenden, soweit sich die Unterrichtung auf die Struktur des Unternehmens sowie seine wirtschaftliche und finanzielle Situation bezieht.“
+* **§ 203 ArbVG:**
+  * § 203 Abs 1: „Unbeschadet des § 204 haben die Mitglieder des Europäischen Betriebsrates die Arbeitnehmervertreter der Betriebe bzw. Unternehmen oder, in Ermangelung solcher Vertreter, die Belegschaft insgesamt über Inhalt und Ergebnisse der gemäß den Bestimmungen dieses Hauptstückes durchgeführten Unterrichtung und Anhörung zu informieren.“
+  * § 203 Abs 2 Satz 1: „Die zur Erfüllung seiner Aufgaben gemäß Abs. 1 erforderlichen Mittel sind dem Europäischen Betriebsrat von der zentralen Leitung zur Verfügung zu stellen.“
+  * § 203 Abs 2 Satz 2: „Dem Europäischen Betriebsrat ist nach Unterrichtung der örtlichen Betriebs- bzw. Unternehmensleitung Zutritt zu den Betrieben bzw. Unternehmen zu gewähren.“
+* **§ 203a ArbVG:**
+  * § 203a Abs 1 Satz 1: „Im Fall wesentlicher Änderungen der Struktur des Unternehmens bzw. der Unternehmensgruppe hat die zentrale Leitung von sich aus oder auf schriftlichen Antrag von mindestens 100 Arbeitnehmern oder ihrer Vertreter in mindestens zwei Betrieben oder Unternehmen in mindestens zwei verschiedenen Mitgliedstaaten Verhandlungen zum Abschluss einer Vereinbarung gemäß § 187 aufzunehmen, sofern entsprechende Bestimmungen in den geltenden Vereinbarungen fehlen oder Widersprüche zwischen zwei oder mehreren geltenden Vereinbarungen bestehen.“
+  * § 203a Abs 1 Satz 2: „Für die Errichtung und Zusammensetzung des besonderen Verhandlungsgremiums gelten die §§ 177 und 178, wobei dem besonderen Verhandlungsgremium zusätzlich mindestens drei Mitglieder jedes bestehenden Europäischen Betriebsrates angehören müssen.“
+  * § 203a Abs 1 Satz 3: „Im Übrigen gelten für die Verhandlungen die Bestimmungen des 2. Hauptstückes.“
+  * § 203a Abs 2: „Als wesentliche Änderungen gelten insbesondere der Erwerb, die Stilllegung, Einschränkung oder Verlegung von Unternehmen oder Betrieben sowie der Zusammenschluss mit anderen Unternehmensgruppen, Unternehmen oder Betrieben, sofern diese erheblichen Einfluss auf die Gesamtstruktur des Unternehmens bzw. der Unternehmensgruppe haben, sowie erhebliche Änderungen der Zahl der im Unternehmen bzw. in der Unternehmensgruppe Beschäftigten.“
+  * § 203a Abs 3: „Während der Dauer der Verhandlungen erfolgt die Wahrnehmung der Aufgaben durch den bestehenden Europäischen Betriebsrat bzw. die bestehenden Europäischen Betriebsräte entsprechend der in den Unternehmen bzw. in den Unternehmensgruppen geltenden Vereinbarungen.“
+  * § 203a Abs 4 Satz 1: „Wenn innerhalb des für die Verhandlungen vorgesehenen Zeitraumes (§ 191 Abs. 1 Z 3) keine Vereinbarung zustande gekommen ist, finden die Bestimmungen des 3. Hauptstückes mit der Maßgabe Anwendung, dass sich der Umfang der Beteiligungsrechte der Arbeitnehmer nach der Struktur des Unternehmens bzw. der Unternehmensgruppe im Zeitpunkt des Scheiterns der Verhandlungen bestimmt.“
+  * § 203a Abs 4 Satz 2: „Soweit in einer bisher geltenden Vereinbarung eine im Vergleich zu den Bestimmungen des 3. Hauptstückes günstigere Regelung bestanden hat, bestimmt sich der Umfang der Beteiligungsrechte der Arbeitnehmer nach dieser Vereinbarung.“
+* **§ 204 ArbVG:**
+  * § 204 Abs 1: „Auf die Mitglieder des besonderen Verhandlungsgremiums und des Europäischen Betriebsrates und auf die sie unterstützenden Sachverständigen sowie auf die Arbeitnehmervertreter, die bei einem Unterrichtungs- und Anhörungsverfahren gemäß § 190 mitwirken, ist § 115 Abs. 4 mit der Maßgabe anzuwenden, daß die sich aus dieser Bestimmung ergebende Verpflichtung auch nach dem Ablauf des Mandates weiterbesteht.“
+  * § 204 Abs 2: „Die Verpflichtung gemäß Abs. 1 gilt nicht gegenüber den örtlichen Arbeitnehmervertretern, wenn diese auf Grund einer Vereinbarung (§§ 189, 190) oder nach § 203 über den Inhalt der Unterrichtungen und die Ergebnisse der Anhörungen zu unterrichten sind.“
+* **§ 205 ArbVG:**
+  * § 205 Abs 1: „Hinsichtlich der persönlichen Rechte und Pflichten der österreichischen Mitglieder des besonderen Verhandlungsgremiums und des Europäischen Betriebsrates, der Arbeitnehmervertreter, die an einem Unterrichtungs- und Anhörungsverfahren gemäß § 190 mitwirken, sowie des Sprechers gemäß § 177 Abs. 1 sind die Bestimmungen der §§ 115 Abs. 1 erster Satz, Abs. 2 erster Satz und 3, 116 sowie 120 bis 122 anzuwenden.“
+  * § 205 Abs 2: „Unbeschadet des § 118 hat jedes österreichische Mitglied des besonderen Verhandlungsgremiums sowie des Europäischen Betriebsrates Anspruch auf Freistellung von der Arbeitsleistung zur Teilnahme an den für die Wahrnehmung seiner Vertretungsaufgaben in einem internationalen Umfeld erforderlichen Schulungs- und Bildungsveranstaltungen unter Fortzahlung des Entgeltes.“
+* **§ 206 ArbVG:**
+  * § 206 Abs 1: „Die Bestimmungen des V. Teiles gelten nicht für Unternehmen bzw. Unternehmensgruppen, in denen vor dem 22. September 1996 eine für alle im Unternehmen bzw. in der Unternehmensgruppe in den Mitgliedstaaten beschäftigten Arbeitnehmer geltende Vereinbarung abgeschlossen wurde, die eine länderübergreifende Unterrichtung und Anhörung der Arbeitnehmer vorsieht.“
+  * § 206 Abs 2 Satz 1: „Die zentrale Leitung ist verpflichtet, den Abschluß sowie den vollen Wortlaut der Vereinbarung allen im Unternehmen bzw. in der Unternehmensgruppe bestehenden Arbeitnehmervertretungen bis spätestens drei Monate nach dem in Abs. 1 genannten Zeitpunkt zur Kenntnis zu bringen.“
+  * § 206 Abs 2 Satz 2: „Die örtlichen Unternehmensleitungen sind verpflichtet, die Vereinbarung binnen drei Tagen nach diesem Zeitpunkt im Betrieb in einem für alle Arbeitnehmer zugänglichen Raum aufzulegen oder in sonst geeigneter Form kundzumachen.“
+  * § 206 Abs 3 Satz 1: „Wenn eine Vereinbarung gemäß Abs. 1 nicht für alle im Unternehmen bzw. in der Unternehmensgruppe in den Mitgliedstaaten beschäftigten Arbeitnehmer gilt, können die Parteien deren Einbeziehung innerhalb einer Frist von sechs Monaten gerechnet ab dem in Abs. 1 genannten Stichtag nachholen.“
+  * § 206 Abs 3 Satz 2: „Für die Einbeziehung ist die Zustimmung der Mehrheit der Vertreter der betroffenen Arbeitnehmer erforderlich.“
+  * § 206 Abs 4: „Vereinbarungen gemäß Abs. 1, die unter Beteiligung von Arbeitnehmervertretern aus Drittstaaten abgeschlossen wurden, sind gültig.“
+  * § 206 Abs 5 Satz 1: „Wenn eine Vereinbarung gemäß Abs. 1 befristet abgeschlossen wurde, können die Parteien nach Fristablauf ihre weitere Anwendbarkeit beschließen.“
+  * § 206 Abs 5 Satz 2: „Andernfalls finden die Bestimmungen des V. Teiles Anwendung.“
+  * § 206 Abs 6: „Auf die Arbeitnehmervertreter, die an einem Unterrichtungs- und Anhörungsverfahren gemäß Abs. 1 mitwirken, ist § 205 anzuwenden.“
+  * § 206 Abs 7 Satz 1: „Die Bestimmungen des V. Teiles gelten nicht für Unternehmen bzw. Unternehmensgruppen,“
+  * § 206 Abs 7 Z 1: „die erst im Zeitpunkt des Inkrafttretens des § 171 Abs. 2 in der Fassung dieses Bundesgesetzes in den Geltungsbereich des V. Teiles fallen, und“
+  * § 206 Abs 7 Z 2: „in denen vor dem 15. Dezember 1999 eine für alle im Unternehmen bzw. in der Unternehmensgruppe in den Mitgliedstaaten beschäftigten Arbeitnehmer geltende Vereinbarung abgeschlossen wurde, die eine länderübergreifende Unterrichtung und Anhörung der Arbeitnehmer vorsieht.“
+  * § 206 Abs 8: „Auf Vereinbarungen gemäß Abs. 7 sind die Abs. 2 bis 6 anzuwenden, wobei an die Stelle des in Abs. 1 genannten Stichtages der in Abs. 7 genannte Stichtag tritt.“
+  * § 206 Abs 9 Satz 1: „Die Bestimmungen des V. Teiles mit Ausnahme der §§ 173 Abs. 2 bis 5 und 203a gelten nicht für Unternehmen bzw. Unternehmensgruppen,“
+  * § 206 Abs 9 Z 1: „in denen eine Vereinbarung gemäß den Abs. 1 oder 7 abgeschlossen wurde, oder“
+  * § 206 Abs 9 Z 2: „in denen zwischen dem 5. Juni 2009 und dem 5. Juni 2011 eine Vereinbarung abgeschlossen oder überarbeitet wurde, die eine länderübergreifende Unterrichtung und Anhörung der Arbeitnehmer vorsieht; auf solche Vereinbarungen sind auch nach dem 5. Juni 2011 die Bestimmungen des V. Hauptstückes in der am 5. Juni 2011 geltenden Fassung anzuwenden.“
+* **§ 207 ArbVG:**
+  * § 207 Abs 1: „Wer den Bestimmungen der §§ 174, 177 Abs. 2 und 3, 181 Abs. 1 und 4, 190 Abs. 2, 204 Abs. 1 und 206 Abs. 2 zuwiderhandelt, begeht, sofern die Tat nicht den Tatbestand einer in die Zuständigkeit der Gerichte fallenden strafbaren Handlung bildet oder nach anderen Verwaltungsstrafbestimmungen mit strengerer Strafe bedroht ist, eine Verwaltungsübertretung und ist von der Bezirksverwaltungsbehörde mit einer Geldstrafe von bis zu 20 000 Euro, im Wiederholungsfall von bis zu 40 000 Euro zu bestrafen.“
+  * § 207 Abs 2 Satz 1: „Verwaltungsübertretungen nach Abs. 1 sind nur zu verfolgen und zu bestrafen, wenn im Falle“
+  * § 207 Abs 2 Z 1: „der §§ 174 Abs. 1 Z 1 und Abs. 2, 181 Abs. 1 und 206 Abs. 2 die im Unternehmen bzw. in der Unternehmensgruppe bestehenden Arbeitnehmervertretungen,“
+  * § 207 Abs 2 Z 2: „des § 177 Abs. 2 und 3 die gemäß § 177 Abs. 1 zur Antragstellung berechtigten Arbeitnehmer bzw. Arbeitnehmervertreter,“
+  * § 207 Abs 2 Z 3: „der §§ 174 Abs. 1 Z 2 und 181 Abs. 4 das besondere Verhandlungsgremium,“
+  * § 207 Abs 2 Z 4: „des § 190 Abs. 2 die nach der Vereinbarung gemäß § 190 Abs. 1 zuständige Arbeitnehmervertretung,“
+  * § 207 Abs 2 Z 5: „des § 204 Abs. 1 die zentrale Leitung binnen sechs Wochen ab Kenntnis von der Übertretung und der Person des Täters bei der zuständigen Bezirksverwaltungsbehörde einen Strafantrag stellt (Privatankläger).“
+  * § 207 Abs 3: „Auf das Strafverfahren ist § 56 Abs. 2 bis 4 des Verwaltungsstrafgesetzes 1991, BGBl. Nr. 52, anzuwenden.“
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+Die Themen kommen aus `ArbVG.EuropaRat194`, Antrag und Sitze aus `ArbVG.Verhandlungsgremium177`, die
+Dreijahresfrist aus `ArbVG.EuropaVereinbarung189`. Fristen nach § 169 ArbVG mit §§ 32 und 33 AVG; beim
+Strafantrag wird die Zeit des Postlaufs nicht eingerechnet (§ 33 Abs. 3 AVG). Die historischen Fristen des
+§ 206 (1996 und 1999) sind ohne Verschiebung auf Werktage gerechnet.
+
+## Rechtsprechung
+
+Abfragen des RIS (Justiz, je Norm ‚ArbVG §202‘ bis ‚ArbVG §207‘) vom 26. Dezember 2026: 0 Treffer. VwGH und
+VfGH nicht je Norm abgefragt.
+
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* § 206 Abs. 1 sagt, der V. Teil gilt nicht; § 206 Abs. 9 nimmt für dieselben Vereinbarungen § 173 Abs. 2 bis 5
+  und § 203a aus. Das Modell folgt Abs. 9.
+* § 206 Abs. 9 Z 2 nennt die „Bestimmungen des V. Hauptstückes“ in der Fassung vom 5. Juni 2011. Welche
+  Bestimmungen gemeint sind, prüft das Modell nicht.
+* § 206 Abs. 9 Z 2: ob die Tage 5. Juni 2009 und 5. Juni 2011 selbst zum Zeitraum zählen, ist offen.
+* § 207 Abs. 3 verweist auf § 56 Abs. 2 bis 4 VStG; § 56 Abs. 4 VStG ist aufgehoben.
+
+## Befunde
+
+* Alle Verwaltungsübertretungen des § 207 Abs. 1 haben in Abs. 2 einen Antragsberechtigten; jede wird nur auf
+  dessen Strafantrag binnen sechs Wochen verfolgt (`arbvg_207_vollstaendig`).
+* Geldstrafe bis 20 000 Euro, im Wiederholungsfall bis 40 000 Euro.
+* Die Verschwiegenheit gilt auch nach Ende des Mandats, aber nicht gegenüber örtlichen Vertretern, die zu
+  unterrichten sind (§ 204).
+
+## Annahmen
+
+* Ob eine Angelegenheit die politische Richtung eines Tendenzbetriebs beeinflusst, und ob eine
+  Strukturänderung erheblich ist, sind Wertungen.
+* „Binnen sechs Wochen“: Kenntnis von Übertretung und Täter ist der Beginn; maßgeblich ist der Tag der
+  Aufgabe zur Post.
+
+## Nicht modelliert
+
+* @nicht-modelliert p203/abs2/satz1: Bereitstellung erforderlicher Mittel; reine Wertung.
+* @nicht-modelliert p203a/abs1/satz3: Verweis auf das 2. Hauptstück.
+* @nicht-modelliert p203a/abs3: Fortführung durch die bestehenden Betriebsräte nach ihren Vereinbarungen.
+* @nicht-modelliert p206/abs4: Gültigkeit mit Drittstaatsvertretern ohne weitere Voraussetzung.
+* @nicht-modelliert p207/abs3: Verfahrensverweis auf § 56 VStG; das Strafverfahren ist nicht modelliert.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 202 bis 207 ArbVG | `arbvg_tendenz_matrix`, `arbvg_206_stichtage`, `arbvg_207_vollstaendig`
+
+namespace AustrianLawLean.ArbVG.EuropaSchluss202
+
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.AVG.Fristen hiding Datum
+open AustrianLawLean.ArbVG.Verhandlungsgremium177
+open AustrianLawLean.ArbVG.EuropaVereinbarung189
+open AustrianLawLean.ArbVG.EuropaRat194
+
+/-! ## § 202: Tendenzunternehmen -/
+
+/-- Sind die §§ 199 und 200 anzuwenden? Bei Tendenzunternehmen nicht, soweit die Angelegenheit die politische
+Richtung beeinflusst; jedenfalls aber bei grundlegenden Änderungen der Organisation, neuen Arbeits- und
+Fertigungsverfahren und Massenentlassungen. § 199 Abs. 2 (`unterrichtung199`) ist jedenfalls anzuwenden, soweit
+es um Struktur und wirtschaftliche und finanzielle Situation geht.
+@key p202/abs1 @key p202/abs2/satz1 @key p202/abs2/satz2 -/
+def arbvgTendenzAnwendbar (tendenz unterrichtung199 : Bool) (thema : Thema) (beeinflusstRichtung : Wertung) :
+    Wertung :=
+  if !tendenz then ja
+  else if thema == .organisation || thema == .arbeitsverfahren || thema == .massenentlassungen then ja
+  else if unterrichtung199 && (thema == .struktur || thema == .wirtschaftUndFinanzen) then ja
+  else nicht beeinflusstRichtung
+
+/-! ## § 203: Unterrichtung der örtlichen Vertreter -/
+
+/-- Wen die Mitglieder informieren: die Arbeitnehmervertreter, ohne solche die Belegschaft. -/
+inductive Adressat where
+  | vertreter | belegschaft
+  deriving DecidableEq, Repr
+
+/-- @key p203/abs1 -/
+def arbvgAdressat203 (vertreterVorhanden : Bool) : Adressat :=
+  if vertreterVorhanden then .vertreter else .belegschaft
+
+/-- Ist Zutritt zu gewähren? Nach Unterrichtung der örtlichen Leitung.
+@key p203/abs2/satz2 -/
+def arbvgZutritt203 (leitungUnterrichtet : Bool) : Bool := leitungUnterrichtet
+
+/-! ## § 203a: Wesentliche Strukturänderungen -/
+
+/-- Liegt eine wesentliche Änderung vor? Erwerb, Stilllegung, Einschränkung, Verlegung oder Zusammenschluss mit
+erheblichem Einfluss auf die Gesamtstruktur, erhebliche Änderungen der Beschäftigtenzahl oder sonst
+(„insbesondere“).
+@key p203a/abs2 -/
+def arbvgWesentlich (genannterVorgang : Bool) (erheblicherEinfluss zahlErheblich sonst : Wertung) : Wertung :=
+  oder (und (ofBool genannterVorgang) erheblicherEinfluss) (oder zahlErheblich sonst)
+
+/-- Sind neue Verhandlungen aufzunehmen, von sich aus oder auf Antrag? Bei wesentlicher Änderung, wenn
+Bestimmungen fehlen oder Vereinbarungen einander widersprechen.
+@key p203a/abs1/satz1 -/
+def arbvgNeuverhandlung (wesentlich : Wertung) (bestimmungFehlt widerspruch : Bool) : Wertung :=
+  und wesentlich (ofBool (bestimmungFehlt || widerspruch))
+
+/-- Mindestgröße des Gremiums: Sitze nach § 178 und zusätzlich drei Mitglieder jedes bestehenden Europäischen
+Betriebsrats.
+@key p203a/abs1/satz2 -/
+def arbvgMindestgroesse203a (jeStaat : List Nat) (bestehendeBetriebsraete : Nat) : Nat :=
+  arbvgSitzeAlle jeStaat + 3 * bestehendeBetriebsraete
+
+/-- Bestimmt die bisherige Vereinbarung die Beteiligungsrechte? Nur ohne neue Vereinbarung innerhalb der Frist
+des § 191 Abs. 1 Z 3 und soweit sie günstiger ist als das 3. Hauptstück; sonst gilt dieses.
+@key p203a/abs4/satz1 @key p203a/abs4/satz2 -/
+def arbvgAlteRegelungGilt (fristOhneVereinbarung : Bool) (altGuenstiger : Wertung) : Wertung :=
+  und (ofBool fristOhneVereinbarung) altGuenstiger
+
+/-! ## §§ 204 und 205: Verschwiegenheit und Rechte -/
+
+/-- Personen, die in diesem Verfahren mitwirken. -/
+inductive Rolle where
+  | gremiumMitglied | betriebsratMitglied | sachverstaendiger | verfahrensVertreter | sprecher
+  | altverfahrenVertreter | sonstige
+  deriving DecidableEq, Repr
+
+/-- Besteht die Verschwiegenheit (§ 115 Abs. 4) gegenüber dem Gesprächspartner? Für Mitglieder, Sachverständige
+und Vertreter im Verfahren nach § 190, auch nach Ende des Mandats; nicht gegenüber örtlichen Vertretern, die zu
+unterrichten sind.
+@key p204/abs1 @key p204/abs2 -/
+def arbvgVerschwiegenheit (rolle : Rolle) (gegenueberOertlichenVertretern zuUnterrichten : Bool) : Bool :=
+  (rolle == .gremiumMitglied || rolle == .betriebsratMitglied || rolle == .sachverstaendiger
+      || rolle == .verfahrensVertreter)
+    && !(gegenueberOertlichenVertretern && zuUnterrichten)
+
+/-- Gelten die persönlichen Rechte und Pflichten (§§ 115, 116, 120 bis 122)? Für österreichische Mitglieder und
+Vertreter und den Sprecher; auch für Vertreter in Verfahren nach einer Altvereinbarung.
+@key p205/abs1 @key p206/abs6 -/
+def arbvgRechte205 (rolle : Rolle) (oesterreichisch : Bool) : Bool :=
+  match rolle with
+  | .gremiumMitglied | .betriebsratMitglied => oesterreichisch
+  | .verfahrensVertreter | .sprecher | .altverfahrenVertreter => true
+  | .sachverstaendiger | .sonstige => false
+
+/-- Anspruch auf Freistellung für Schulungen unter Entgeltfortzahlung: nur österreichische Mitglieder des
+Gremiums und des Europäischen Betriebsrats.
+@key p205/abs2 -/
+def arbvgSchulung205 (rolle : Rolle) (oesterreichisch : Bool) : Bool :=
+  oesterreichisch && (rolle == .gremiumMitglied || rolle == .betriebsratMitglied)
+
+/-! ## § 206: Altvereinbarungen -/
+
+/-- Stichtag: 22. September 1996, für erst durch die Ausweitung 1999 Erfasste der 15. Dezember 1999.
+@key p206/abs1 @key p206/abs7/satz1 @key p206/abs7/z1 @key p206/abs7/z2 @key p206/abs8 -/
+def arbvgStichtag (erst1999Erfasst : Bool) : Datum := if erst1999Erfasst then ⟨1999, 12, 15⟩ else ⟨1996, 9, 22⟩
+
+/-- Schließt eine Vereinbarung den V. Teil aus? Vor dem Stichtag, für alle Arbeitnehmer in den Mitgliedstaaten
+und mit länderübergreifender Unterrichtung und Anhörung.
+@key p206/abs1 @key p206/abs7/z2 -/
+def arbvgAltvereinbarung (erst1999Erfasst : Bool) (abschluss : Datum) (fuerAlle laenderuebergreifend : Bool) :
+    Bool :=
+  Datum.lt abschluss (arbvgStichtag erst1999Erfasst) && fuerAlle && laenderuebergreifend
+
+/-- Bis wann waren Abschluss und Wortlaut den Vertretungen mitzuteilen? Drei Monate nach dem Stichtag.
+@key p206/abs2/satz1 @key p206/abs8 -/
+def arbvgMitteilenBis (erst1999Erfasst : Bool) : Datum := Datum.plusMonate (arbvgStichtag erst1999Erfasst) 3
+
+/-- Bis wann war die Vereinbarung aufzulegen? Drei Tage nach dem Stichtag.
+@key p206/abs2/satz2 -/
+def arbvgAuflegenBis (erst1999Erfasst : Bool) : Datum :=
+  (arbvgStichtag erst1999Erfasst).folgetag.folgetag.folgetag
+
+/-- Konnten fehlende Arbeitnehmer nachträglich einbezogen werden? Binnen sechs Monaten ab dem Stichtag mit der
+Mehrheit der Vertreter der Betroffenen.
+@key p206/abs3/satz1 @key p206/abs3/satz2 -/
+def arbvgEinbeziehung (erst1999Erfasst : Bool) (tag : Datum) (vertreter zustimmend : Nat) : Bool :=
+  Datum.le tag (Datum.plusMonate (arbvgStichtag erst1999Erfasst) 6) && decide (vertreter < 2 * zustimmend)
+
+/-- Gilt der V. Teil, nachdem eine befristete Altvereinbarung ausgelaufen ist? Ja, außer die Parteien haben ihre
+weitere Anwendbarkeit beschlossen.
+@key p206/abs5/satz1 @key p206/abs5/satz2 -/
+def arbvgNachFristablauf (weitereAnwendungBeschlossen : Bool) : Bool := !weitereAnwendungBeschlossen
+
+/-- Gilt eine Bestimmung des V. Teiles für ein Unternehmen mit älterer Vereinbarung? § 173 Abs. 2 bis 5 und
+§ 203a (`ausgenommen`) immer. Sonst nicht bei einer Vereinbarung nach Abs. 1 oder 7, und nicht, wenn zwischen dem
+5. Juni 2009 und dem 5. Juni 2011 abgeschlossen oder überarbeitet wurde (die Randtage `offen`).
+@key p206/abs9/satz1 @key p206/abs9/z1 @key p206/abs9/z2 -/
+def arbvgTeilVGilt (ausgenommen altNachAbs1Oder7 : Bool) (ueberarbeitetAm : Option Datum) : Wertung :=
+  if ausgenommen then ja
+  else if altNachAbs1Oder7 then nein
+  else match ueberarbeitetAm with
+    | none => ja
+    | some d =>
+      if Datum.lt d ⟨2009, 6, 5⟩ || Datum.lt ⟨2011, 6, 5⟩ d then ja
+      else if d = ⟨2009, 6, 5⟩ ∨ d = ⟨2011, 6, 5⟩ then offen
+      else nein
+
+/-! ## § 207: Strafbestimmungen -/
+
+/-- Die Übertretungen des § 207 Abs. 1, nach Antragsberechtigten getrennt. -/
+inductive Uebertretung where
+  | p174abs1z1 | p174abs1z2 | p174abs2 | p177abs2 | p177abs3 | p181abs1 | p181abs4 | p190abs2 | p204abs1
+  | p206abs2
+  deriving DecidableEq, Repr
+
+/-- Wer den Strafantrag stellen kann. -/
+inductive Klaeger where
+  | arbeitnehmervertretungen | antragsberechtigte | gremium | vertretungNachVereinbarung | zentraleLeitung
+  deriving DecidableEq, Repr
+
+/-- Wer ist antragsberechtigt?
+@key p207/abs2/satz1 @key p207/abs2/z1 @key p207/abs2/z2 @key p207/abs2/z3 @key p207/abs2/z4
+@key p207/abs2/z5 -/
+def arbvgBerechtigt : Uebertretung → Option Klaeger
+  | .p174abs1z1 | .p174abs2 | .p181abs1 | .p206abs2 => some .arbeitnehmervertretungen
+  | .p177abs2 | .p177abs3 => some .antragsberechtigte
+  | .p174abs1z2 | .p181abs4 => some .gremium
+  | .p190abs2 => some .vertretungNachVereinbarung
+  | .p204abs1 => some .zentraleLeitung
+
+/-- Höchststrafe in Euro. `none`: keine Verwaltungsübertretung nach § 207, weil die Tat in die Zuständigkeit der
+Gerichte fällt oder anderswo strenger bedroht ist.
+@key p207/abs1 -/
+def arbvgHoechststrafe (gerichtlich strengerBedroht wiederholung : Bool) : Option Nat :=
+  if gerichtlich || strengerBedroht then none else some (if wiederholung then 40000 else 20000)
+
+/-- Letzter Tag für den Strafantrag: sechs Wochen ab Kenntnis von Übertretung und Täter.
+@key p207/abs2/z5 -/
+def arbvgAntragsfrist (k : Kalender) (kenntnis : Datum) : Tag := fristEndeWochen k kenntnis.toTag 6
+
+/-- Ist die Tat zu verfolgen? Antrag der berechtigten Stelle, spätestens am letzten Tag zur Post gegeben.
+@key p207/abs1 @key p207/abs2/satz1 @key p207/abs2/z5 -/
+def arbvgVerfolgbar207 (k : Kalender) (tat : Uebertretung) (antragsteller : Klaeger) (kenntnis aufgabe : Datum) :
+    Bool :=
+  arbvgBerechtigt tat == some antragsteller
+    && rechtzeitigMitPostlauf (arbvgAntragsfrist k kenntnis) aufgabe.toTag
+
+/-! ## Sätze -/
+
+/-- Grundlegende Änderungen, neue Verfahren und Massenentlassungen immer; Struktur und Finanzen für § 199 Abs. 2;
+sonst nur ohne Einfluss auf die politische Richtung. -/
+theorem arbvg_tendenz_matrix :
+    arbvgTendenzAnwendbar false false .investitionen ja = ja ∧
+    arbvgTendenzAnwendbar true false .organisation ja = ja ∧
+    arbvgTendenzAnwendbar true false .arbeitsverfahren ja = ja ∧
+    arbvgTendenzAnwendbar true false .massenentlassungen ja = ja ∧
+    arbvgTendenzAnwendbar true true .struktur ja = ja ∧
+    arbvgTendenzAnwendbar true true .wirtschaftUndFinanzen ja = ja ∧
+    arbvgTendenzAnwendbar true false .struktur ja = nein ∧
+    arbvgTendenzAnwendbar true true .investitionen ja = nein ∧
+    arbvgTendenzAnwendbar true true .investitionen nein = ja ∧
+    arbvgTendenzAnwendbar true true .investitionen offen = offen := by decide
+
+/-- Vertreter vor Belegschaft, Zutritt nur nach Unterrichtung der örtlichen Leitung. -/
+theorem arbvg_203_oertliche :
+    arbvgAdressat203 true = .vertreter ∧ arbvgAdressat203 false = .belegschaft ∧
+    arbvgZutritt203 true = true ∧ arbvgZutritt203 false = false := by decide
+
+/-- Ein genannter Vorgang braucht erheblichen Einfluss; verhandelt wird nur bei fehlender oder widersprüchlicher
+Regelung; das Gremium hat je bestehendem Betriebsrat drei Mitglieder mehr. -/
+theorem arbvg_203a_aenderung :
+    arbvgWesentlich true ja nein nein = ja ∧ arbvgWesentlich true nein nein nein = nein ∧
+    arbvgWesentlich false ja nein nein = nein ∧ arbvgWesentlich false nein ja nein = ja ∧
+    arbvgWesentlich false nein nein ja = ja ∧
+    arbvgNeuverhandlung ja true false = ja ∧ arbvgNeuverhandlung ja false true = ja ∧
+    arbvgNeuverhandlung ja false false = nein ∧ arbvgNeuverhandlung nein true true = nein ∧
+    arbvgMindestgroesse203a [500, 500] 2 = 16 ∧ arbvgMindestgroesse203a [500, 500] 0 = 10 ∧
+    arbvgAlteRegelungGilt true ja = ja ∧ arbvgAlteRegelungGilt false ja = nein ∧
+    arbvgAlteRegelungGilt true offen = offen := by decide
+
+/-- Verschwiegen bleiben Mitglieder, Sachverständige und Verfahrensvertreter, außer gegenüber den zu
+unterrichtenden örtlichen Vertretern. -/
+theorem arbvg_204_schweigen :
+    arbvgVerschwiegenheit .gremiumMitglied false true = true ∧
+    arbvgVerschwiegenheit .betriebsratMitglied true false = true ∧
+    arbvgVerschwiegenheit .betriebsratMitglied true true = false ∧
+    arbvgVerschwiegenheit .sachverstaendiger false false = true ∧
+    arbvgVerschwiegenheit .verfahrensVertreter false false = true ∧
+    arbvgVerschwiegenheit .sonstige false false = false ∧ arbvgVerschwiegenheit .sprecher false false = false := by
+  decide
+
+/-- Rechte für österreichische Mitglieder, Verfahrensvertreter und den Sprecher; Schulung nur für Mitglieder. -/
+theorem arbvg_205_rechte :
+    arbvgRechte205 .gremiumMitglied true = true ∧ arbvgRechte205 .betriebsratMitglied false = false ∧
+    arbvgRechte205 .sprecher false = true ∧ arbvgRechte205 .verfahrensVertreter false = true ∧
+    arbvgRechte205 .altverfahrenVertreter false = true ∧ arbvgRechte205 .sachverstaendiger true = false ∧
+    arbvgRechte205 .sonstige true = false ∧
+    arbvgSchulung205 .gremiumMitglied true = true ∧ arbvgSchulung205 .betriebsratMitglied true = true ∧
+    arbvgSchulung205 .betriebsratMitglied false = false ∧ arbvgSchulung205 .sprecher true = false := by decide
+
+/-- Vor dem 22. September 1996 (bzw. 15. Dezember 1999), für alle und länderübergreifend; die Fristen laufen ab
+dem Stichtag. -/
+theorem arbvg_206_stichtage :
+    arbvgAltvereinbarung false ⟨1996, 9, 21⟩ true true = true ∧
+    arbvgAltvereinbarung false ⟨1996, 9, 22⟩ true true = false ∧
+    arbvgAltvereinbarung true ⟨1999, 12, 14⟩ true true = true ∧
+    arbvgAltvereinbarung true ⟨1999, 12, 15⟩ true true = false ∧
+    arbvgAltvereinbarung false ⟨1996, 1, 1⟩ false true = false ∧
+    arbvgAltvereinbarung false ⟨1996, 1, 1⟩ true false = false ∧
+    arbvgMitteilenBis false = ⟨1996, 12, 22⟩ ∧ arbvgAuflegenBis false = ⟨1996, 9, 25⟩ ∧
+    arbvgMitteilenBis true = ⟨2000, 3, 15⟩ ∧
+    arbvgEinbeziehung false ⟨1997, 3, 22⟩ 10 6 = true ∧ arbvgEinbeziehung false ⟨1997, 3, 23⟩ 10 6 = false ∧
+    arbvgEinbeziehung false ⟨1997, 3, 22⟩ 10 5 = false ∧
+    arbvgNachFristablauf false = true ∧ arbvgNachFristablauf true = false := by decide
+
+/-- Die Ausnahmen des Abs. 9 mit ihren Randtagen. -/
+theorem arbvg_206_abs9 :
+    arbvgTeilVGilt true true none = ja ∧ arbvgTeilVGilt false true none = nein ∧
+    arbvgTeilVGilt false false none = ja ∧
+    arbvgTeilVGilt false false (some ⟨2009, 6, 4⟩) = ja ∧ arbvgTeilVGilt false false (some ⟨2009, 6, 5⟩) = offen ∧
+    arbvgTeilVGilt false false (some ⟨2009, 6, 6⟩) = nein ∧ arbvgTeilVGilt false false (some ⟨2011, 6, 4⟩) = nein ∧
+    arbvgTeilVGilt false false (some ⟨2011, 6, 5⟩) = offen ∧ arbvgTeilVGilt false false (some ⟨2011, 6, 6⟩) = ja := by
+  decide
+
+/-- Zu jeder Übertretung gibt es eine antragsberechtigte Stelle. -/
+theorem arbvg_207_vollstaendig (tat : Uebertretung) : (arbvgBerechtigt tat).isSome = true := by
+  cases tat <;> rfl
+
+/-- Die Zuordnung der Antragsberechtigten und die Höchstbeträge. -/
+theorem arbvg_207_berechtigte :
+    arbvgBerechtigt .p174abs1z1 = some .arbeitnehmervertretungen ∧
+    arbvgBerechtigt .p174abs2 = some .arbeitnehmervertretungen ∧
+    arbvgBerechtigt .p181abs1 = some .arbeitnehmervertretungen ∧
+    arbvgBerechtigt .p206abs2 = some .arbeitnehmervertretungen ∧
+    arbvgBerechtigt .p177abs2 = some .antragsberechtigte ∧ arbvgBerechtigt .p177abs3 = some .antragsberechtigte ∧
+    arbvgBerechtigt .p174abs1z2 = some .gremium ∧ arbvgBerechtigt .p181abs4 = some .gremium ∧
+    arbvgBerechtigt .p190abs2 = some .vertretungNachVereinbarung ∧
+    arbvgBerechtigt .p204abs1 = some .zentraleLeitung ∧
+    arbvgHoechststrafe false false false = some 20000 ∧ arbvgHoechststrafe false false true = some 40000 ∧
+    arbvgHoechststrafe true false false = none ∧ arbvgHoechststrafe false true false = none := by decide
+
+/-- Kenntnis am 1. Juni 2026 (Montag): der Antrag kann bis 13. Juli zur Post; nur die berechtigte Stelle. -/
+theorem arbvg_207_frist :
+    arbvgVerfolgbar207 kalender2026 .p204abs1 .zentraleLeitung ⟨2026, 6, 1⟩ ⟨2026, 7, 13⟩ = true ∧
+    arbvgVerfolgbar207 kalender2026 .p204abs1 .zentraleLeitung ⟨2026, 6, 1⟩ ⟨2026, 7, 14⟩ = false ∧
+    arbvgVerfolgbar207 kalender2026 .p204abs1 .gremium ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ = false := by decide +kernel
+
+end AustrianLawLean.ArbVG.EuropaSchluss202

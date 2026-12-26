@@ -493,6 +493,11 @@ import AustrianLawLean.ArbVG.BetriebsratAllaussagen
 import AustrianLawLean.ArbVG.Betriebsratsschutz
 import AustrianLawLean.ArbVG.BetriebsratsschutzAllaussagen
 import AustrianLawLean.ArbVG.Betriebsvereinbarung
+import AustrianLawLean.ArbVG.EuropaGruppe176
+import AustrianLawLean.ArbVG.EuropaRat194
+import AustrianLawLean.ArbVG.EuropaSchluss202
+import AustrianLawLean.ArbVG.EuropaVereinbarung189
+import AustrianLawLean.ArbVG.GremiumEnde183
 import AustrianLawLean.ArbVG.KollektivvertragBegriff1
 import AustrianLawLean.ArbVG.KollektivvertragKundmachung14
 import AustrianLawLean.ArbVG.Kollektivvertragsangehoerigkeit8
@@ -502,6 +507,7 @@ import AustrianLawLean.ArbVG.Kuendigungsverfahren
 import AustrianLawLean.ArbVG.KuendigungsverfahrenAllaussagen
 import AustrianLawLean.ArbVG.Mitwirkung
 import AustrianLawLean.ArbVG.SatzungMindestlohntarif18
+import AustrianLawLean.ArbVG.Verhandlungsgremium177
 import AustrianLawLean.ArbVG.Wahlrecht
 import AustrianLawLean.ArbVG.WahlrechtAllaussagen
 import AustrianLawLean.ARG.Feiertage
@@ -1887,6 +1893,7 @@ import AustrianLawLean.Fragen.ErbeUndStiften
 import AustrianLawLean.Fragen.Erdgasabgabe
 import AustrianLawLean.Fragen.ErstattungGesamt
 import AustrianLawLean.Fragen.Erwachsenenschutz
+import AustrianLawLean.Fragen.EuropaeischerBetriebsrat
 import AustrianLawLean.Fragen.Europawahl
 import AustrianLawLean.Fragen.EuropawahlAblauf
 import AustrianLawLean.Fragen.EuropawahlWahltag
