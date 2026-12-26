@@ -82,7 +82,7 @@ theorem lena_bewilligung :
 theorem paul_pumpe :
     AustrianLawLean.WRG.Benutzung.beurteile .oeffentlich
       { gewoehnlich := true, ohneBesondereVorrichtungen := false, gleicheBenutzungDurchAndereMoeglich := true, nichtGefaehrdetLaufBeschaffenheitUfer := true,
-        keinRechtVerletzt := true, oeffentlichesInteresseNichtBeeintraechtigt := true, keinSchaden := true } false = .bewilligungspflichtig ∧
+        keinRechtVerletzt := true, oeffentlichesInteresseNichtBeeintraechtigt := true, keinSchaden := true } false false = .bewilligungspflichtig ∧
     AustrianLawLean.WRG.Strafen.strafrahmen .ohneBewilligungTagwasser false = ⟨1453000, some 4⟩ ∧
     AustrianLawLean.WRG.Strafen.strafrahmen .ohneBewilligungTagwasser true = ⟨3634000, some 6⟩ := by
   decide

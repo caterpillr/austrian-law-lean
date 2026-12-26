@@ -19,11 +19,11 @@ open AustrianLawLean.WRG.Benutzung in
 /-- **Frage:** Ich will mit einer Motorpumpe Wasser aus einem Bach holen, der ein öffentliches Gewässer ist. Das Pumpen ist gewöhnlich, stört niemanden und
     schadet nicht. Brauche ich eine Bewilligung? **Antwort:** Ja, Gemeingebrauch ist nur die Benutzung „ohne besondere Vorrichtungen“; eine Pumpanlage ist eine
     solche Vorrichtung und deshalb bewilligungspflichtig (§ 8 Abs 1, § 9 Abs 1 WRG). Ohne Pumpe, etwa beim Baden, wäre es Gemeingebrauch. -/
-theorem frage_pumpe_am_bach :
+theorem frage_pumpe_am_bach (einflussMoeglich anlage : Bool) :
     beurteile .oeffentlich
       { gewoehnlich := true, ohneBesondereVorrichtungen := false, gleicheBenutzungDurchAndereMoeglich := true, nichtGefaehrdetLaufBeschaffenheitUfer := true,
-        keinRechtVerletzt := true, oeffentlichesInteresseNichtBeeintraechtigt := true, keinSchaden := true } false = .bewilligungspflichtig := by
-  decide
+        keinRechtVerletzt := true, oeffentlichesInteresseNichtBeeintraechtigt := true, keinSchaden := true } einflussMoeglich anlage = .bewilligungspflichtig := by
+  cases einflussMoeglich <;> cases anlage <;> decide
 
 /-! ## Wald -/
 
