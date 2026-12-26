@@ -749,6 +749,630 @@
       "dateien": [
         "AustrianLawLean/WRG/Einwirkungen32.lean"
       ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40050962",
+      "hash": "sha256:da673643f3e0f36632d3172be70b1fdb71a9d1437033520989383585db44e8b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Zwangsrechte60.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40044145",
+      "hash": "sha256:608dcac8ac2ac1e40210a8a9cffb5f98969d68412214620a12974e6993ebc249",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Zwangsrechte60.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR12141189",
+      "hash": "sha256:128c1f7607c49e99d9d8743ca6ed48690464d8b68ea61e9dfbd0a2a53f2e3ee4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Zwangsrechte60.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40011106",
+      "hash": "sha256:e0fa6ac4572abc5588d27237c91b8ca2ebd6efacc3fe74a77378033850a2ff23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Zwangsrechte60.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR12141191",
+      "hash": "sha256:caa52da4bcc31323d3dbaa1d5182f649e568980f7b9e5ba75fb9427e10dcc08b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Zwangsrechte60.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR12141192",
+      "hash": "sha256:741a6fd7a57f64aa3e04bfd9b360814af4923d85ceae9a235332f0ee33af1112",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Zwangsrechte60.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR12141193",
+      "hash": "sha256:64486c5a282db2e1c94d2f051f6e9a1d3dd5dbebfdf17f72d8ef2c4f9a23f678",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Zwangsrechte60.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR12141194",
+      "hash": "sha256:b40076c9bc55044d894bff2f5e5c6d6edcd0a757e7415dfb1b7a637e186d8da4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Zwangsrechte60.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR12141195",
+      "hash": "sha256:510e3f64c85eb922e18d788a8b19abda3b6e6a4b53c7937aa28ff7b7988fe4b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Zwangsrechte60.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR12141196",
+      "hash": "sha256:9f92cd60d6feee2d73cf0813d549fc1f424038d2796a1687bd063aceb40d7329",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/ErloeschenBetreten70.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR12141197",
+      "hash": "sha256:3237fcdc23a997e29f41df0dd5f08e8147345aaf257a03d9010ff7486d44d937",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/ErloeschenBetreten70.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR40044144",
+      "hash": "sha256:833e79a7df32b4c4c61965182d715ac5aed2dd3123b7c06110efc9bcb7403c9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/ErloeschenBetreten70.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR40050963",
+      "hash": "sha256:d2f3eecffd9dd4292334e1092c2bc327c59563264ed307cf35b787a96917e95f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wassergenossenschaft73.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "NOR40151469",
+      "hash": "sha256:4ee8fb4cbd1dfdc52aad151bfb9d7f0adc7dcb3203c97d349fb172793134b3b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wassergenossenschaft73.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "NOR12143781",
+      "hash": "sha256:717e3fd908ef9117ed63098f50ca514ce6ccd255112d4403f1c97f38b7aa192a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wassergenossenschaft73.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR40023258",
+      "hash": "sha256:067185e7409077d704263cd68e3df66ff726efb421abd4b833ca15a8ebabd1c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wassergenossenschaft73.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR12143782",
+      "hash": "sha256:c462eaf860415244440da1d64224230112ffc364d45b81a19dc311920ffb3f47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wassergenossenschaft73.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR12143783",
+      "hash": "sha256:0fe6cbd7b2fcaa54ce4ebe19a46485a01ea1885303e772ab5028f4f6a4c007c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wassergenossenschaft73.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "78a",
+      "dokumentnummer": "NOR12143784",
+      "hash": "sha256:ab9aa85de4303eebcf049a7c5c0dbb4e10b5f8e021e315805dfa198df32640ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wassergenossenschaft73.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR12143785",
+      "hash": "sha256:fbbb5acbaa67d18e22a30821cacf64a357f080e435c7dfe413abc7b8c9f86f85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wassergenossenschaft73.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR12143786",
+      "hash": "sha256:3fe82fb98393d4b03c6e6999efea19ff21db5a86d758ba2b755a399fc04417f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Mitgliedschaft80.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40023259",
+      "hash": "sha256:4bc755ac08e05efdfc5a5975fd1d03ddbc35adb737830e5156014b070730f9a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Mitgliedschaft80.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR12143787",
+      "hash": "sha256:8e062a41bd51412abd1efb006c6bb867d90a1d0b942bb6a851ae3afcc6d89b4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Mitgliedschaft80.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR12143788",
+      "hash": "sha256:20a9c36af984ede3fbe5399d9b25a0bce7be5ffbacbc42f06806c5110c02b5ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Mitgliedschaft80.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR12141127",
+      "hash": "sha256:603d394a39fb2821aa52d0e2983fb6dc5e84c0bcd96e184617e7257c901f5b36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Mitgliedschaft80.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR12143789",
+      "hash": "sha256:8dbbf5bc513634255ca8c1f4d07899b97fe64be18ed6fad209cadebca4284abe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Mitgliedschaft80.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR12143790",
+      "hash": "sha256:154475a550290a69ef2b9bdf1dc5e91d28ea5262407214caaab76b48170da437",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Mitgliedschaft80.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR40050964",
+      "hash": "sha256:4db3be647f30ec6f3c383a4e3f1ef5a28d5540c5c9884eb1804218cd80af9ab1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wasserverband87.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "NOR40151470",
+      "hash": "sha256:6f38b9340334ac32720dcad20003dc40e064b592c8cf59c88210f428c1277a99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wasserverband87.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "88a",
+      "dokumentnummer": "NOR12143793",
+      "hash": "sha256:ea6fa4f53e4b40e5c98a634fcf4190a96ff9819faf204706f4417a6a7a5642f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wasserverband87.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "88b",
+      "dokumentnummer": "NOR12143794",
+      "hash": "sha256:a6b16aa5095d96dbbb7a4260b034b6310fe6005d04e59e934cd3401678dd596a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wasserverband87.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "88c",
+      "dokumentnummer": "NOR12143795",
+      "hash": "sha256:0831a926ce80be277db60505957f0557a78c383f68f9d469a5e2ec8aac98c7fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wasserverband87.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "88d",
+      "dokumentnummer": "NOR12143796",
+      "hash": "sha256:17ec7eb780a04e1fe3db2eaaa88e17a1921736f896adfc186af5ceafa77be1e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wasserverband87.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "88e",
+      "dokumentnummer": "NOR12143797",
+      "hash": "sha256:0a81cece5ccf7a2fe6e0c453f5e77613b4aa26a28816940288cf4a27c8d4dc7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wasserverband87.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "88f",
+      "dokumentnummer": "NOR12143798",
+      "hash": "sha256:dc404e334e3cf0c86975364219428e04fd2391bb77096a2637dccab8a00e6433",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wasserverband87.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "88g",
+      "dokumentnummer": "NOR12143799",
+      "hash": "sha256:624a8552449d5f045400318f62accf83c131cc77e1ec33ad6390888777a1fb4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wasserverband87.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "NOR12143800",
+      "hash": "sha256:b6de81b58087f6b0b69b5ef857b7b110f33c8875c68dccc4dcf83ad3a033e2ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wasserverband87.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR12143801",
+      "hash": "sha256:101dd207a3e2eff2b87bc3515f6fbac4926735f64c1a6590c7bcb9b3def8de16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wasserverband87.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR12143802",
+      "hash": "sha256:d8dbd4685c1c7c1455d7cee29f9cfc01a6c2bce8abcc276d5be24cc63071fbd7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wasserverband87.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR12143803",
+      "hash": "sha256:8259bb49bc22175e30e4c39eb674eeb51444c2b825948b73724c0e24dfba88b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wasserverband87.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR12143804",
+      "hash": "sha256:fed7170ece7857f0ff4cec9435026d0281f4be702974520f25fb66c1069d66e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wasserverband87.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR40151471",
+      "hash": "sha256:4083e3b509c2d3e109c40ad320672c11c15457ee1dee00958e773ba58016ada8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wasserverband87.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR12143806",
+      "hash": "sha256:5573fe07bf93227dea52044838750497da65ed916872c879ad41a153d53ea5ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wasserverband87.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "95a",
+      "dokumentnummer": "NOR12143807",
+      "hash": "sha256:12fb893ea063c8b1a08eee8647ccc130533b2caa5169a9f5384613d9802f48ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wasserverband87.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "95b",
+      "dokumentnummer": "NOR12143808",
+      "hash": "sha256:2f116dab72dfd07987a01649bee0973ed6966687f6ba09d4e62b4d86ac20808c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wasserverband87.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "95c",
+      "dokumentnummer": "NOR12143809",
+      "hash": "sha256:43b06926072c31fd7f3ecc72802abe5aff51e01c511d4c9a73fa4b1d10551a00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wasserverband87.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR12143810",
+      "hash": "sha256:d604c76436a708e8f7c02197e57747d0f316c6c33414f2e14109f61670a3bde3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wasserverband87.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR40151472",
+      "hash": "sha256:59d80baebd0a9cd4341ee093c8e92ea700165b7ed2b2bc9dd818025636e5ca62",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wasserverband87.lean"
+      ]
     }
   ],
   "judikatur": [
