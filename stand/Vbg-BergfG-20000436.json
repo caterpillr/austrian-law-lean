@@ -32,7 +32,8 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/VbgBergfG/Befugnis.lean",
-        "AustrianLawLean/VbgBergfG/Bergfuehrer.lean"
+        "AustrianLawLean/VbgBergfG/Bergfuehrer.lean",
+        "AustrianLawLean/VbgBergfG/Schulen.lean"
       ]
     },
     {
@@ -130,7 +131,113 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/VbgBergfG/Befugnis.lean"
+        "AustrianLawLean/VbgBergfG/Befugnis.lean",
+        "AustrianLawLean/VbgBergfG/Wanderfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LVB40011841",
+      "hash": "sha256:ebf68c72906f4c216a5f9d6ecac80f0149d9fdddb916e0abc1c21730cd281d3f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Wanderfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LVB40039724",
+      "hash": "sha256:c402b72678b90c4c637148e5bd0f1cabf7e744e8e5309ac6f853257251e99af1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Wanderfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LVB40011845",
+      "hash": "sha256:2813dc6b6054d695bf095c37bcb6b1e9276ac88e427dfbf8e5ae72b312cd55fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Wanderfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LVB40039725",
+      "hash": "sha256:ed4d2d9b5da39d1036cecb5ec390ea310a10a68ae3cd53a97951cc8c9cd426d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Schulen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LVB40039726",
+      "hash": "sha256:6596fe0ea950d6b07cd7ed499ceea1c4f4a12cde46da3b732e787341ff22f782",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Wanderfuehrer.lean",
+        "AustrianLawLean/VbgBergfG/Schulen.lean"
+      ],
+      "historisch": [
+        "LVB40006146"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LVB40039727",
+      "hash": "sha256:47009ebcf4af703f060edce03cf82da90db5db72233d21d2ede005527fd1627d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Schulen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LVB40039730",
+      "hash": "sha256:2d9cae2b779abec69448a2a5a3fe7c9a91127321160289040ecf9815c025dd97",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Schulen.lean"
+      ],
+      "historisch": [
+        "LVB40011852"
       ]
     }
   ]

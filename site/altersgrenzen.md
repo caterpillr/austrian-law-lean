@@ -7,7 +7,7 @@ Geburt bis zur Pension. Das Alter allein genügt oft nicht: Wer etwas darf, muss
 <b>Inoffiziell, keine Rechtsauskunft.</b> Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
 </div>
 
-**Nach Alter:** [Bis 13 (19)](#bis-13-jahre) · [14 (22)](#14-jahre) · [15 bis 17 (34)](#15-bis-17-jahre) · [18 (33)](#18-jahre) · [19 bis 28 (21)](#19-bis-28-jahre) · [Ab 30 (17)](#ab-30-jahren)
+**Nach Alter:** [Bis 13 (19)](#bis-13-jahre) · [14 (22)](#14-jahre) · [15 bis 17 (35)](#15-bis-17-jahre) · [18 (34)](#18-jahre) · [19 bis 28 (21)](#19-bis-28-jahre) · [Ab 30 (17)](#ab-30-jahren)
 
 **Weiter unten:** [Außerdem wissen](#was-sie-auerdem-wissen-sollten) · [Feuerwehr, Jagd, Fischerei](#feuerwehr-jagd-und-fischerei) · [„Mit 18“](#was-heit-mit-18) · [Pensionsalter der Frauen](#regelpensionsalter-der-frauen) · [Alkohol und Tabak](#jugendschutz-alkohol-und-tabak)
 
@@ -102,6 +102,7 @@ Mit 14 sind Sie mündig minderjährig: Vieles entscheiden Sie nun selbst, und Si
 | 17 | Wählen und Staat | Die Wehrpflicht beginnt für österreichische Männer. | am Geburtstag | [§ 10 Wehrgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218180/NOR40218180.html) · [Modell](AustrianLawLean/WG/Wehrpflicht.lean) |
 | 17 | Freizeit | Privatpilotenschein (PPL oder LAPL) und Ultraleichtschein. | am Geburtstag | [Pilotenverordnung (EU)](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1178-20260430) und [§ 3 ZLPV](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40180637/NOR40180637.html) · [Modell](AustrianLawLean/ZLPV/Mindestalter.lean) |
 | 17 | Arbeit | Freiwilliges Sozialjahr frühestens ab 17 und nur ohne einschlägige Berufsausbildung, einmal im Leben. Jünger geht es bei besonderer Eignung. | am Geburtstag | [§ 7 Freiwilligengesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254763/NOR40254763.html) · [Modell](AustrianLawLean/FreiwG/Sozialjahr.lean) |
+| 17 | Arbeit | Als Assistenzkraft in der Tiroler Kinderbetreuung dürfen Sie ab 17 arbeiten, wenn Sie in einschlägiger Ausbildung sind oder sie abgeschlossen haben (sonst ab 18). | am Geburtstag | [§ 29 Tiroler Kinderbildungs- und Kinderbetreuungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40051532/LTI40051532.html) · [Modell](AustrianLawLean/TKBG/Personal.lean) |
 
 ## 18 Jahre
 
@@ -125,6 +126,7 @@ Mit 18 sind Sie volljährig; viele Gesetze knüpfen daran an.
 | 18 | Arbeit | In den Betriebsrat können Sie frühestens ab 18 gewählt werden, meist erst nach sechs Monaten im Betrieb oder Unternehmen. | am Tag der Ausschreibung | [§ 53 Arbeitsverfassungsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40123091/NOR40123091.html) · [Modell](AustrianLawLean/ArbVG/Wahlrecht.lean) |
 | 18 | Arbeit | Sie können selbst ein Gewerbe anmelden (voll geschäftsfähig). | am Geburtstag | [§ 8 Gewerbeordnung](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40032551/NOR40032551.html) · [Modell](AustrianLawLean/GewO/Voraussetzungen8.lean) |
 | 18 | Arbeit | Frühestens Ernennung zur Beamtin oder zum Beamten im Bundesdienst. | am Geburtstag | [§ 4 Beamten-Dienstrechtsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40185488/NOR40185488.html) · [Modell](AustrianLawLean/BDG/Ernennung.lean) |
+| 18 | Arbeit | Als Wanderführerin oder Wanderführer in Vorarlberg Bergwanderungen führen (außerdem Ausbildung und Anzeige beim Bergführerverband). | am Geburtstag | [§ 23 Vorarlberger Bergführergesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40039724/LVB40039724.html) · [Modell](AustrianLawLean/VbgBergfG/Wanderfuehrer.lean) |
 | 18 | Gesundheit und Körper | Sie dürfen als lebende Person ein Organ spenden. | am Geburtstag | [§ 8 Organtransplantationsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40144657/NOR40144657.html) · [Modell](AustrianLawLean/OTPG/Lebendspende.lean) |
 | 18 | Gesundheit und Körper | Sie können eine Sterbeverfügung errichten (bei schwerer Krankheit und weiteren Voraussetzungen). | am Geburtstag | [§ 6 Sterbeverfügungsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279540/NOR40279540.html) · [Modell](AustrianLawLean/StVfG/Errichtung.lean) |
 | 18 | Gesundheit und Körper | Samen oder Eizellen für eine andere Person spenden; Eizellen nur vor dem 30. Geburtstag. | am Geburtstag | [§ 2b](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168513/NOR40168513.html) und [§ 13 Fortpflanzungsmedizingesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204956/NOR40204956.html) · [Modell](AustrianLawLean/FMedG/Spende.lean) |
