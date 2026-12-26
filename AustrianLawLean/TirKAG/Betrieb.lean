@@ -1,0 +1,327 @@
+import AustrianLawLean.Krankenanstalten.Anstaltsart
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Tiroler Krankenanstaltengesetz: Änderungen, Haftpflichtversicherung, Sperre, Zurücknahme, Auflassung, Strafen (§§ 5, 6a, 8, 9, 28, 59, 64 Tir KAG)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, geltende Fassung am 26. Dezember 2026 (Gesetzesnummer 20000190): § 5 (`LTI40051391`, seit 7. September 2024), § 6a
+(`LTI40031163`, seit 20. April 2011), § 8 (`LTI40043585`), § 9 (`LTI40040423`, seit 17. Jänner 2018), § 28 (`LTI40043604`), § 59
+(`LTI40043632`), § 64 (`LTI40052273`, seit 10. Mai 2025). Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+* **§ 5 Abs 4:** „Die Landesregierung hat das angezeigte Vorhaben binnen sechs Wochen nach dem Einlangen der Anzeige zu untersagen“
+* **§ 6a Abs 2:** „Die Mindestversicherungssumme hat für jeden Versicherungsfall 2.000.000,– Euro zu betragen. Die
+  Haftungshöchstgrenze darf pro einjähriger Versicherungsperiode das Fünffache der Mindestversicherungssumme nicht unterschreiten.
+  Der Ausschluss oder eine zeitliche Begrenzung der Nachhaftung des Versicherers ist nicht zulässig.“
+* **§ 8 Abs 2:** „Die Sperre ist ohne vorhergehende Androhung anzuordnen, wenn eine unmittelbare Gefahr für das Leben oder die
+  Gesundheit von Menschen oder für die Sicherheit von Sachen besteht.“
+* **§ 59 lit f:** „Private Krankenanstalten haben eine freiwillige Betriebsunterbrechung einen Monat und ihre Auflassung drei Monate
+  vorher der Landesregierung anzuzeigen.“
+* **§ 64 Abs 1:** „ist von der Bezirksverwaltungsbehörde mit einer Geldstrafe bis zu 21.800 Euro zu bestrafen.“
+* **§ 64 Abs 2:** „ist von der Bezirksverwaltungsbehörde mit einer Geldstrafe bis zu 3.630 Euro zu bestrafen.“
+
+## Geltungsbeginn
+
+§ 5, § 8, § 28 und § 59 rechnen ab dem 1. Jänner 2020, § 6a seit dem 20. April 2011, § 9 seit dem 17. Jänner 2018, § 64 ab dem
+1. Jänner 2020; davor `offen` bzw. `none`. § 64 Abs 2 enthielt bis 9. Mai 2025 (`LTI40043637`) eine weitere Übertretung (lit e:
+‚gegen die genehmigte Anstaltsordnung gröblich verstößt‘), die seit 10. Mai 2025 fehlt. § 5 hatte vor dem 7. September 2024 eine
+andere Fassung, die nicht gelesen ist; die Fristregel des Abs 4 rechnet darum erst ab diesem Tag.
+
+## Rechtsprechung
+
+Abgefragt am 26. Dezember 2026 (Suche in den Entscheidungstexten) ‚Tiroler Krankenanstaltengesetz § 64 Geldstrafe‘ (LVwG, 1 Treffer:
+Anstaltsordnung und §§ 10, 16, nicht zu den hier modellierten Regeln). Ein Stand der Suche, kein Beweis, dass es keine gibt.
+
+## Befunde
+
+* **Anstaltsordnung:** Seit 10. Mai 2025 ist der grobe Verstoß gegen die genehmigte Anstaltsordnung keine Übertretung des § 64 mehr
+  (`anstaltsordnung_seit_2025_kein_tatbestand`).
+* **Fünffache Jahresgrenze:** Aus Abs 2 folgt eine Mindestjahresgrenze von 10 Millionen Euro bei der Mindestsumme je Fall
+  (`jahresgrenze_bei_mindestsumme`).
+
+**Annahmen (Lesarten):** (1) Die sechs Wochen des § 5 Abs 4 sind 42 Tage nach dem Einlangen; eine Verschiebung wegen eines freien
+Tages wird nicht gerechnet (`untersagbarBis`). (2) ‚Vorher‘ in § 59 lit f: Die Anzeige liegt spätestens einen bzw. drei Monate vor dem
+Beginn der Unterbrechung bzw. der Auflassung (gleicher Tag des Monats genügt, § 902 Abs 2 ABGB analog).
+
+## Nicht modelliert
+
+Errichtungs- und Betriebsbewilligungen und ihre Voraussetzungen (§§ 3 bis 4c, die Bedarfsprüfung), Verpachtung (§ 6), Sperre nach
+§ 8 Abs 3, das Verwaltungsstrafverfahren (Verschulden, VStG §§ 16, 19, 31).
+
+@nicht-modelliert 20000190/p5/abs1: Bewilligungspflicht wesentlicher Änderungen; der Begriff ist Eingabe.
+@nicht-modelliert 20000190/p5/abs2: Fälle der wesentlichen Änderung, auslegungsbedürftig (‚größeren Umfangs‘).
+@nicht-modelliert 20000190/p5/abs3: Verweis auf das Bewilligungsverfahren.
+@nicht-modelliert 20000190/p5/abs5: Anzeige von Betreuungsplätzen.
+@nicht-modelliert 20000190/p6a/abs3: Direktklage gegen den Versicherer (Anspruchsnorm ohne Zahl).
+@nicht-modelliert 20000190/p6a/abs4: Meldepflicht der Versicherer.
+@nicht-modelliert 20000190/p8/abs3: Vorkehrungen für die Patienten.
+@nicht-modelliert 20000190/p9/abs4: Zurücknahme bei Widerspruch zum Krankenanstaltenplan.
+@nicht-modelliert 20000190/p9/abs5: angemessene Frist zum Wirksamwerden.
+@nicht-modelliert 20000190/p28/abs1: Pflicht zum ununterbrochenen Betrieb, ohne Zahl und Ausnahme.
+@nicht-modelliert 20000190/p64/abs3: Ausfertigung an die Landesregierung.
+-/
+
+-- Modultabelle: §§ 5, 6a, 8, 9, 28, 59 und 64 Tir KAG (Änderung, Versicherung, Sperre, Zurücknahme, Auflassung, Strafen) | `jahresgrenze_bei_mindestsumme`, `anstaltsordnung_seit_2025_kein_tatbestand`
+
+namespace AustrianLawLean.TirKAG.Betrieb
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Krankenanstalten
+
+/-- Ab diesem Tag rechnen die Funktionen ohne eigenes Datum. -/
+def stichtagAb : Datum := ⟨2020, 1, 1⟩
+
+/-! ## Anzeige räumlicher Änderungen (§ 5 Abs 4) -/
+
+/-- § 5 Abs 4: letzter Tag, an dem die Landesregierung das angezeigte Vorhaben untersagen kann (sechs Wochen nach Einlangen). `none`:
+Einlangen vor dem 7. September 2024.
+@key 20000190/p5/abs4 -/
+def untersagbarBis (einlangen : Datum) : Option Datum :=
+  if Datum.lt einlangen ⟨2024, 9, 7⟩ then none else some (Datum.plusTage einlangen 42)
+
+theorem untersagbar_grenze :
+    untersagbarBis ⟨2026, 3, 2⟩ = some ⟨2026, 4, 13⟩ ∧ untersagbarBis ⟨2024, 9, 6⟩ = none ∧
+      untersagbarBis ⟨2024, 9, 7⟩ = some ⟨2024, 10, 19⟩ := by
+  decide +kernel
+
+/-! ## Haftpflichtversicherung (§ 6a) -/
+
+/-- § 6a Abs 1: Ob eine Versicherungspflicht besteht. `oeffentlicherTraeger`: betrieben von einer Gebietskörperschaft, sonstigen
+Körperschaft öffentlichen Rechts oder einer juristischen Person in deren Eigentum.
+@key 20000190/p6a/abs1 -/
+def versicherungspflicht (stichtag : Datum) (oeffentlicherTraeger : Bool) : Wertung :=
+  if Datum.lt stichtag ⟨2011, 4, 20⟩ then .offen else .ofBool (!oeffentlicherTraeger)
+
+/-- § 6a Abs 2: Ob ein Vertrag genügt: je Fall mindestens 2 000 000 Euro, je Jahr mindestens das Fünffache dieser Mindestsumme, die
+Nachhaftung weder ausgeschlossen noch zeitlich begrenzt. Beträge in Euro. `none`: vor dem 20. April 2011.
+@key 20000190/p6a/abs2 -/
+def versicherungGenuegt (stichtag : Datum) (jeFall jeJahr : Nat) (nachhaftungBeschraenkt : Bool) : Option Bool :=
+  if Datum.lt stichtag ⟨2011, 4, 20⟩ then none
+  else some (decide (2000000 ≤ jeFall) && decide (10000000 ≤ jeJahr) && !nachhaftungBeschraenkt)
+
+/-- Bei der Mindestsumme je Fall genügt genau die Jahresgrenze von 10 Millionen Euro. -/
+theorem jahresgrenze_bei_mindestsumme (jeJahr : Nat) :
+    versicherungGenuegt ⟨2026, 1, 7⟩ 2000000 jeJahr false = some (decide (10000000 ≤ jeJahr)) := by
+  have h : Datum.lt ⟨2026, 1, 7⟩ ⟨2011, 4, 20⟩ = false := by decide +kernel
+  simp [versicherungGenuegt, h]
+
+theorem versicherung_faelle :
+    versicherungspflicht ⟨2026, 1, 7⟩ false = .ja ∧ versicherungspflicht ⟨2026, 1, 7⟩ true = .nein ∧
+      versicherungspflicht ⟨2011, 4, 19⟩ false = .offen ∧ versicherungGenuegt ⟨2026, 1, 7⟩ 2000000 10000000 false = some true ∧
+      versicherungGenuegt ⟨2026, 1, 7⟩ 1999999 10000000 false = some false ∧
+      versicherungGenuegt ⟨2026, 1, 7⟩ 2000000 9999999 false = some false ∧
+      versicherungGenuegt ⟨2026, 1, 7⟩ 2000000 10000000 true = some false ∧ versicherungGenuegt ⟨2011, 4, 19⟩ 5000000 50000000 false = none := by
+  decide +kernel
+
+example : versicherungGenuegt ⟨2026, 1, 7⟩ 2000000 10000000 false = some true := by
+  rw [jahresgrenze_bei_mindestsumme]; decide
+
+/-! ## Sperre (§ 8) -/
+
+/-- Grund der Sperre nach § 8 Abs 1 (lit a bis c). -/
+inductive Sperrgrund where
+  | ohneBetriebsbewilligung
+  | voraussetzungenFehlen
+  | betriebsvorschriftenVerletzt
+  | keiner
+  deriving DecidableEq, Repr
+
+/-- Ergebnis der Prüfung nach § 8 Abs 1 und 2. -/
+inductive Sperre where
+  | sofortOhneAndrohung
+  | nachAndrohungMitFrist
+  | keinGrund
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 8 Abs 1 und 2: Ohne Betriebsbewilligung (lit a) ist die Sperre anzuordnen; für lit a sagt Abs 2 nichts von einer Androhung.
+Bei lit b und c ist die Sperre vorher anzudrohen, außer bei unmittelbarer Gefahr. Hat ein Grund nach lit b oder c zugleich
+unmittelbare Gefahr, wird sofort gesperrt.
+@key 20000190/p8/abs1
+@key 20000190/p8/abs2 -/
+def sperre (stichtag : Datum) (grund : Sperrgrund) (unmittelbareGefahr : Wertung) : Sperre :=
+  if Datum.lt stichtag stichtagAb then .offen
+  else match grund with
+    | .keiner => .keinGrund
+    | .ohneBetriebsbewilligung => .sofortOhneAndrohung
+    | _ => match unmittelbareGefahr with
+      | .ja => .sofortOhneAndrohung
+      | .nein => .nachAndrohungMitFrist
+      | .offen => .offen
+
+/-- § 8 Abs 4: Die Sperre ist aufzuheben, wenn die Gründe weggefallen sind.
+@key 20000190/p8/abs4 -/
+def sperreAufzuheben (stichtag : Datum) (gruendeWeggefallen : Bool) : Wertung :=
+  if Datum.lt stichtag stichtagAb then .offen else .ofBool gruendeWeggefallen
+
+theorem sperre_faelle :
+    sperre ⟨2026, 1, 7⟩ .ohneBetriebsbewilligung .nein = .sofortOhneAndrohung ∧
+      sperre ⟨2026, 1, 7⟩ .voraussetzungenFehlen .ja = .sofortOhneAndrohung ∧
+      sperre ⟨2026, 1, 7⟩ .voraussetzungenFehlen .nein = .nachAndrohungMitFrist ∧
+      sperre ⟨2026, 1, 7⟩ .betriebsvorschriftenVerletzt .offen = .offen ∧ sperre ⟨2026, 1, 7⟩ .keiner .ja = .keinGrund ∧
+      sperre ⟨2019, 1, 7⟩ .ohneBetriebsbewilligung .ja = .offen ∧ sperreAufzuheben ⟨2026, 1, 7⟩ true = .ja ∧
+      sperreAufzuheben ⟨2026, 1, 7⟩ false = .nein ∧ sperreAufzuheben ⟨2019, 1, 7⟩ true = .offen := by
+  decide +kernel
+
+/-! ## Zurücknahme der Betriebsbewilligung (§ 9 Abs 2 und 3) -/
+
+/-- Ergebnis: muss zurückgenommen (oder abgeändert), kann zurückgenommen werden, § 9 Abs 2 und 3 geben keinen Grund, offen. -/
+inductive Ruecknahme where
+  | muss
+  | kann
+  | keinGrund
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Sachverhalt für § 9 Abs 2 und 3. -/
+structure Bewilligungslage where
+  /-- lit a: eine vorgeschriebene Voraussetzung ist weggefallen. -/
+  voraussetzungWeggefallen : Bool
+  /-- lit b: ein ursprünglich bestandener, fortdauernder Mangel ist nachträglich hervorgekommen und nicht binnen der Frist behoben. -/
+  mangelNichtBehoben : Bool
+  /-- lit c: Betrieb vorschriftswidrig unterbrochen oder Anstalt aufgelassen. -/
+  unterbrochenOderAufgelassen : Bool
+  /-- Abs 3: sonstige schwerwiegende Mängel, trotz Aufforderung nicht fristgerecht behoben. -/
+  schwererMangelNichtBehoben : Bool
+  /-- Abs 3: wiederholte Bestrafung wegen § 21 (unsachliche oder unwahre Information). -/
+  wiederholtBestraft21 : Bool
+
+/-- § 9 Abs 2 (muss) und Abs 3 (kann). `none`-artig `offen`: vor dem 17. Jänner 2018.
+@key 20000190/p9/abs2
+@key 20000190/p9/abs3 -/
+def ruecknahme (stichtag : Datum) (l : Bewilligungslage) : Ruecknahme :=
+  if Datum.lt stichtag ⟨2018, 1, 17⟩ then .offen
+  else if l.voraussetzungWeggefallen || l.mangelNichtBehoben || l.unterbrochenOderAufgelassen then .muss
+  else if l.schwererMangelNichtBehoben || l.wiederholtBestraft21 then .kann
+  else .keinGrund
+
+theorem ruecknahme_faelle :
+    ruecknahme ⟨2026, 1, 7⟩ ⟨true, false, false, false, false⟩ = .muss ∧ ruecknahme ⟨2026, 1, 7⟩ ⟨false, true, false, false, false⟩ = .muss ∧
+      ruecknahme ⟨2026, 1, 7⟩ ⟨false, false, true, false, false⟩ = .muss ∧ ruecknahme ⟨2026, 1, 7⟩ ⟨false, false, false, true, false⟩ = .kann ∧
+      ruecknahme ⟨2026, 1, 7⟩ ⟨false, false, false, false, true⟩ = .kann ∧ ruecknahme ⟨2026, 1, 7⟩ ⟨false, false, false, false, false⟩ = .keinGrund ∧
+      ruecknahme ⟨2018, 1, 16⟩ ⟨true, true, true, true, true⟩ = .offen := by
+  decide +kernel
+
+/-- § 9 Abs 1: Die Errichtungsbewilligung ist abzuändern oder zurückzunehmen, wenn eine Voraussetzung weggefallen ist oder ein
+ursprünglich bestandener, fortdauernder Mangel hervorkommt.
+@key 20000190/p9/abs1 -/
+def errichtungZurueckzunehmen (stichtag : Datum) (voraussetzungWeggefallen urspruenglicherMangel : Bool) : Wertung :=
+  if Datum.lt stichtag ⟨2018, 1, 17⟩ then .offen else .ofBool (voraussetzungWeggefallen || urspruenglicherMangel)
+
+theorem errichtung_faelle :
+    errichtungZurueckzunehmen ⟨2026, 1, 7⟩ true false = .ja ∧ errichtungZurueckzunehmen ⟨2026, 1, 7⟩ false true = .ja ∧
+      errichtungZurueckzunehmen ⟨2026, 1, 7⟩ false false = .nein ∧ errichtungZurueckzunehmen ⟨2018, 1, 16⟩ true true = .offen := by
+  decide +kernel
+
+/-! ## Unterbrechung und Auflassung (§§ 28, 59 lit f) -/
+
+/-- Art des Vorgangs. -/
+inductive Vorgang where
+  | unterbrechung
+  | auflassung
+  /-- Verzicht auf das Öffentlichkeitsrecht. -/
+  | verzichtOeffentlichkeitsrecht
+  deriving DecidableEq, Repr
+
+/-- § 28 Abs 2: Ob eine öffentliche Anstalt für den Vorgang die Genehmigung der Landesregierung braucht. `wirtschaftsaufsicht`: die
+Anstalt unterliegt der Wirtschaftsaufsicht nach § 17. `offen`, wo Abs 2 nichts sagt (private Anstalten: nur § 59 lit f).
+@key 20000190/p28/abs2 -/
+def genehmigungNoetig (stichtag : Datum) (art : Anstaltsart) (v : Vorgang) (wirtschaftsaufsicht : Bool) : Wertung :=
+  if Datum.lt stichtag stichtagAb || art != .oeffentlich then .offen
+  else match v with
+    | .verzichtOeffentlichkeitsrecht => .ja
+    | _ => if wirtschaftsaufsicht then .ja else .offen
+
+/-- § 28 Abs 2 Satz 2: Die Genehmigung ist zu erteilen, wenn die Sicherstellung der Krankenhausbehandlung nicht gefährdet wird.
+@key 20000190/p28/abs2/satz2 -/
+def genehmigungZuErteilen (stichtag : Datum) (versorgungGefaehrdet : Wertung) : Wertung :=
+  if Datum.lt stichtag stichtagAb then .offen
+  else match versorgungGefaehrdet with
+    | .nein => .ja
+    | _ => .offen
+
+theorem genehmigung_faelle :
+    genehmigungNoetig ⟨2026, 1, 7⟩ .oeffentlich .verzichtOeffentlichkeitsrecht false = .ja ∧
+      genehmigungNoetig ⟨2026, 1, 7⟩ .oeffentlich .auflassung true = .ja ∧
+      genehmigungNoetig ⟨2026, 1, 7⟩ .oeffentlich .auflassung false = .offen ∧
+      genehmigungNoetig ⟨2026, 1, 7⟩ .privat .auflassung true = .offen ∧
+      genehmigungZuErteilen ⟨2026, 1, 7⟩ .nein = .ja ∧ genehmigungZuErteilen ⟨2026, 1, 7⟩ .ja = .offen ∧
+      genehmigungZuErteilen ⟨2019, 1, 7⟩ .nein = .offen := by
+  decide +kernel
+
+/-- § 59 lit f: Ob eine private Anstalt rechtzeitig angezeigt hat: die Unterbrechung einen, die Auflassung drei Monate vorher. `offen`
+für Vorgänge, die lit f nicht nennt, und vor dem 1. Jänner 2020.
+@key 20000190/p59/litf -/
+def anzeigeRechtzeitig (v : Vorgang) (anzeige beginn : Datum) : Wertung :=
+  if Datum.lt anzeige stichtagAb then .offen
+  else match v with
+    | .unterbrechung => .ofBool (Datum.le (Datum.plusMonate anzeige 1) beginn)
+    | .auflassung => .ofBool (Datum.le (Datum.plusMonate anzeige 3) beginn)
+    | .verzichtOeffentlichkeitsrecht => .offen
+
+theorem anzeige_privat_grenze :
+    anzeigeRechtzeitig .unterbrechung ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = .ja ∧
+      anzeigeRechtzeitig .unterbrechung ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ = .nein ∧
+      anzeigeRechtzeitig .auflassung ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = .ja ∧
+      anzeigeRechtzeitig .auflassung ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ = .nein ∧
+      anzeigeRechtzeitig .verzichtOeffentlichkeitsrecht ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ = .offen ∧
+      anzeigeRechtzeitig .auflassung ⟨2019, 3, 2⟩ ⟨2027, 3, 2⟩ = .offen := by
+  decide +kernel
+
+/-! ## Strafen (§ 64) -/
+
+/-- Die Übertretungen des § 64. Die Fälle mit Abs 2 werden zu Abs 1 lit e, wenn sie wiederholt oder gefährdend begangen werden. -/
+inductive Tat where
+  /-- Abs 1 lit a: ohne Bewilligung errichten oder betreiben. -/
+  | ohneBewilligung
+  /-- Abs 1 lit b: bewilligungspflichtige Änderung ohne Bewilligung. -/
+  | aenderungOhneBewilligung
+  /-- Abs 1 lit c: Verpachtung oder Übertragung ohne Bewilligung. -/
+  | verpachtungOhneBewilligung
+  /-- Abs 1 lit d: biomedizinische Forschung ohne Befassung der Ethikkommission. -/
+  | forschungOhneEthikkommission
+  /-- Abs 2: Änderung nicht rechtzeitig angezeigt, Bezeichnung ohne Bewilligung geändert, Anstaltsordnung entgegen § 10 Abs 4
+  geändert, Pflichten nach § 9b Abs 6 oder § 10 Abs 5, § 15, § 28 oder § 38 Abs 5 verletzt, Verbot nach § 21. -/
+  | abs2Pflichtverletzung
+  /-- Abs 2: Verstoß gegen die Verschwiegenheit nach § 14. -/
+  | verschwiegenheit
+  /-- Abs 2: wiederholter Verstoß gegen § 17 Abs 2 lit a oder die Buchführungsvorschriften nach Abs 3. -/
+  | buchfuehrungWiederholt
+  /-- grober Verstoß gegen die genehmigte Anstaltsordnung (Abs 2 lit e in der Fassung bis 9. Mai 2025). -/
+  | anstaltsordnungGrob
+  deriving DecidableEq, Repr
+
+/-- Ob die Tat in Abs 2 steht. `none`: in der Fassung am `tatzeit` kein Tatbestand. -/
+def istAbs2 (tatzeit : Datum) : Tat → Option Bool
+  | .ohneBewilligung | .aenderungOhneBewilligung | .verpachtungOhneBewilligung | .forschungOhneEthikkommission => some false
+  | .anstaltsordnungGrob => if Datum.lt tatzeit ⟨2025, 5, 10⟩ then some true else none
+  | _ => some true
+
+/-- § 64 Abs 1 und 2: Höchststrafe in Euro. `qualifiziert`: wiederholt oder mit erheblicher Gefährdung oder Schädigung begangen (Abs 1
+lit e, nur für Abs-2-Taten). `none`: kein Tatbestand (oder Tatzeit vor dem 1. Jänner 2020).
+@key 20000190/p64/abs1
+@key 20000190/p64/abs2 -/
+def hoechststrafe (tatzeit : Datum) (tat : Tat) (qualifiziert : Bool) : Option Nat :=
+  if Datum.lt tatzeit stichtagAb then none
+  else match istAbs2 tatzeit tat with
+    | none => none
+    | some false => some 21800
+    | some true => if qualifiziert then some 21800 else some 3630
+
+theorem anstaltsordnung_seit_2025_kein_tatbestand (t : Datum) (q : Bool) (h : Datum.lt t ⟨2025, 5, 10⟩ = false) :
+    hoechststrafe t .anstaltsordnungGrob q = none := by
+  simp [hoechststrafe, istAbs2, h]
+
+theorem strafe_faelle_tir :
+    hoechststrafe ⟨2026, 1, 7⟩ .ohneBewilligung false = some 21800 ∧ hoechststrafe ⟨2026, 1, 7⟩ .verschwiegenheit false = some 3630 ∧
+      hoechststrafe ⟨2026, 1, 7⟩ .verschwiegenheit true = some 21800 ∧ hoechststrafe ⟨2025, 5, 9⟩ .anstaltsordnungGrob false = some 3630 ∧
+      hoechststrafe ⟨2025, 5, 10⟩ .anstaltsordnungGrob false = none ∧ hoechststrafe ⟨2019, 1, 7⟩ .ohneBewilligung false = none := by
+  decide +kernel
+
+example : hoechststrafe ⟨2025, 6, 1⟩ .anstaltsordnungGrob true = none :=
+  anstaltsordnung_seit_2025_kein_tatbestand _ _ (by decide +kernel)
+
+end AustrianLawLean.TirKAG.Betrieb
