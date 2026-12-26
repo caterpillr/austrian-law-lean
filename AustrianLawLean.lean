@@ -816,7 +816,12 @@ import AustrianLawLean.BPraesWG.Verfahren
 import AustrianLawLean.BPraesWG.Wahlkarte
 import AustrianLawLean.BPraesWG.Wahlvorschlag
 import AustrianLawLean.BRPG.AnerkennungAllaussagen
+import AustrianLawLean.BRPG.Gebuehren
+import AustrianLawLean.BRPG.Kommission
+import AustrianLawLean.BRPG.Lehrgang
 import AustrianLawLean.BRPG.Pruefung
+import AustrianLawLean.BRPG.Uebergang
+import AustrianLawLean.BRPG.Widerspruch
 import AustrianLawLean.BRPG.WiederholungAllaussagen
 import AustrianLawLean.BRPG.Zugang
 import AustrianLawLean.BSchEG.Anspruch
@@ -1741,6 +1746,7 @@ import AustrianLawLean.Fragen.Bemessung
 import AustrianLawLean.Fragen.Bergfuehrer
 import AustrianLawLean.Fragen.Berufsreifepruefung
 import AustrianLawLean.Fragen.BerufsreifepruefungAnerkennung
+import AustrianLawLean.Fragen.BerufsreifepruefungLehrgang
 import AustrianLawLean.Fragen.Bestattung
 import AustrianLawLean.Fragen.BestattungGrabStmkKtn
 import AustrianLawLean.Fragen.BestattungGrabStrafen
@@ -1841,6 +1847,7 @@ import AustrianLawLean.Fragen.Freiwilligendienst
 import AustrianLawLean.Fragen.Freiwilligenorganisation
 import AustrianLawLean.Fragen.Fremdenpolizei
 import AustrianLawLean.Fragen.FsvgBeitragAllaussagen
+import AustrianLawLean.Fragen.FSVGPensionsfonds
 import AustrianLawLean.Fragen.FuehrerscheinKlassen
 import AustrianLawLean.Fragen.FundUndVerjaehrung
 import AustrianLawLean.Fragen.Garagen
@@ -2161,6 +2168,7 @@ import AustrianLawLean.Fragen.Tierversuche
 import AustrianLawLean.Fragen.Tilgung
 import AustrianLawLean.Fragen.TimesharingDokument
 import AustrianLawLean.Fragen.TirGemeindedienst
+import AustrianLawLean.Fragen.TirMindestsicherungVerfahren
 import AustrianLawLean.Fragen.Todeserklaerung
 import AustrianLawLean.Fragen.Tourismusabgaben
 import AustrianLawLean.Fragen.Umgruendung
@@ -2270,7 +2278,9 @@ import AustrianLawLean.FSGGV.Zucker
 import AustrianLawLean.FSGPV.Pruefungsfahrzeug
 import AustrianLawLean.FSVG.Beitrag
 import AustrianLawLean.FSVG.BeitragAllaussagen
+import AustrianLawLean.FSVG.Einbeziehung
 import AustrianLawLean.FSVG.Einkauf
+import AustrianLawLean.FSVG.Pensionsfonds
 import AustrianLawLean.FSVG.Pflichtversicherung
 import AustrianLawLean.GBG.AbschreibungZustaendigkeit
 import AustrianLawLean.GBG.Anmerkung
@@ -4484,9 +4494,12 @@ import AustrianLawLean.TKJHG.Strafen
 import AustrianLawLean.TMSG.Anspruch
 import AustrianLawLean.TMSG.Bemessung
 import AustrianLawLean.TMSG.Ersatz
+import AustrianLawLean.TMSG.Kostentragung
 import AustrianLawLean.TMSG.Kuerzung
 import AustrianLawLean.TMSG.Leistungen
 import AustrianLawLean.TMSG.Mittel
+import AustrianLawLean.TMSG.Sonstige
+import AustrianLawLean.TMSG.Verfahren
 import AustrianLawLean.TNG.Abgrenzung
 import AustrianLawLean.TNG.Begriffe
 import AustrianLawLean.TNG.Drittstaat

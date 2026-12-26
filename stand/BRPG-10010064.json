@@ -47,11 +47,16 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/BRPG/Zugang.lean",
+        "AustrianLawLean/BRPG/Kommission.lean",
         "AustrianLawLean/BRPG/Pruefung.lean",
-        "AustrianLawLean/Fragen/Berufsreifepruefung.lean"
+        "AustrianLawLean/BRPG/Zugang.lean",
+        "AustrianLawLean/Fragen/Berufsreifepruefung.lean",
+        "AustrianLawLean/Fragen/BerufsreifepruefungLehrgang.lean"
       ],
-      "notiz": "nur Abs 3 und 3a modelliert"
+      "notiz": "nur Abs 3 und 3a modelliert",
+      "historisch": [
+        "NOR40009435"
+      ]
     },
     {
       "kurz": "BRPG",
@@ -63,9 +68,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/BRPG/Kommission.lean",
         "AustrianLawLean/BRPG/Pruefung.lean"
       ],
-      "notiz": "nur Abs 1a modelliert"
+      "notiz": "nur Abs 1a modelliert",
+      "historisch": [
+        "NOR40100904"
+      ]
     },
     {
       "kurz": "BRPG",
@@ -77,7 +86,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/BRPG/Kommission.lean",
         "AustrianLawLean/BRPG/Pruefung.lean",
+        "AustrianLawLean/BRPG/Uebergang.lean",
         "AustrianLawLean/BRPG/WiederholungAllaussagen.lean",
         "AustrianLawLean/Fragen/Berufsreifepruefung.lean"
       ],
@@ -128,9 +139,128 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/BRPG/Pruefung.lean"
+        "AustrianLawLean/BRPG/Pruefung.lean",
+        "AustrianLawLean/BRPG/Uebergang.lean"
       ],
       "notiz": "Abs 11 und 13 zitiert (Inkrafttreten, Übergangsrecht zu § 7 Abs 4)"
+    },
+    {
+      "kurz": "BRPG",
+      "gesetzesnummer": "10010064",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40197021",
+      "hash": "sha256:37492cbda90080e53719d18495822a6e9b626e37caa833bc28113bb0a2b2fee0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BRPG/Kommission.lean"
+      ],
+      "historisch": [
+        "NOR12127301"
+      ]
+    },
+    {
+      "kurz": "BRPG",
+      "gesetzesnummer": "10010064",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40197023",
+      "hash": "sha256:58541cb8a36380932c9d57deb9d9079c252d75c99bceed3c7cd14a266f83fff3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BRPG/Lehrgang.lean"
+      ],
+      "historisch": [
+        "NOR40100906",
+        "NOR40119273",
+        "NOR40128628",
+        "NOR40136201"
+      ]
+    },
+    {
+      "kurz": "BRPG",
+      "gesetzesnummer": "10010064",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "NOR40275530",
+      "hash": "sha256:5187ccb08ac083f49bac853c18803a7d7b41510a97a691daaf6d3e7e23fa3627",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BRPG/Lehrgang.lean",
+        "AustrianLawLean/BRPG/Uebergang.lean",
+        "AustrianLawLean/Fragen/BerufsreifepruefungLehrgang.lean"
+      ],
+      "historisch": [
+        "NOR40100907",
+        "NOR40173184",
+        "NOR40192073",
+        "NOR40197024"
+      ]
+    },
+    {
+      "kurz": "BRPG",
+      "gesetzesnummer": "10010064",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40192075",
+      "hash": "sha256:807882e04aa13690785fbba9273f6cc65239bf687b91260d26d1868fe46f6bd7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BRPG/Widerspruch.lean",
+        "AustrianLawLean/Fragen/BerufsreifepruefungLehrgang.lean"
+      ],
+      "historisch": [
+        "NOR40009439",
+        "NOR40150795"
+      ]
+    },
+    {
+      "kurz": "BRPG",
+      "gesetzesnummer": "10010064",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40197025",
+      "hash": "sha256:d2c9fb477d30d2a9a4e127e7175ef7ad550b43927da3e42e7609e728d3ec17f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BRPG/Gebuehren.lean",
+        "AustrianLawLean/Fragen/BerufsreifepruefungLehrgang.lean"
+      ],
+      "historisch": [
+        "NOR40100910",
+        "NOR40128631"
+      ]
+    },
+    {
+      "kurz": "BRPG",
+      "gesetzesnummer": "10010064",
+      "art": "§",
+      "nummer": "11b",
+      "dokumentnummer": "NOR40100911",
+      "hash": "sha256:143f691473666a18f8e604ba0be2c52a14a3e14d148aaf243e72f3634f535a02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BRPG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BRPG",
+      "gesetzesnummer": "10010064",
+      "art": "§",
+      "nummer": "11c",
+      "dokumentnummer": "NOR40128633",
+      "hash": "sha256:af2fc73481992fcac7f5f74d0e03fac3182aee8ce2e252a5f2b8de3b1de5e56f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BRPG/Uebergang.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -181,6 +311,14 @@
       "gericht": "Bvwg",
       "dateien": [
         "AustrianLawLean/BRPG/AnerkennungAllaussagen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BRPG §10",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/BRPG/Widerspruch.lean"
       ]
     }
   ]

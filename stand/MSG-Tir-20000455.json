@@ -325,6 +325,286 @@
       "dateien": [
         "AustrianLawLean/TMSG/Ersatz.lean"
       ]
+    },
+    {
+      "kurz": "MSG Tir",
+      "gesetzesnummer": "20000455",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40054546",
+      "hash": "sha256:6b42ed652bdda8868e74cfcf1b4cfa1e2f9b0231e5fc667cfb7e7c1ac34cd308",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TMSG/Sonstige.lean"
+      ]
+    },
+    {
+      "kurz": "MSG Tir",
+      "gesetzesnummer": "20000455",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40030310",
+      "hash": "sha256:68c85986210af899227f06b9c4f4c022346125eab0e5e9f843c62db810068742",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TMSG/Sonstige.lean"
+      ]
+    },
+    {
+      "kurz": "MSG Tir",
+      "gesetzesnummer": "20000455",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LTI40039449",
+      "hash": "sha256:bdc8ff522483cb65dc08f61b43466a5e2f90f7e4394b9351b79d672600675613",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TMSG/Sonstige.lean"
+      ]
+    },
+    {
+      "kurz": "MSG Tir",
+      "gesetzesnummer": "20000455",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LTI40054547",
+      "hash": "sha256:09ee1483f47c4369031719a1a4fd34a33cf20b0ab5d920f65a86217bb6660386",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TMSG/Sonstige.lean"
+      ]
+    },
+    {
+      "kurz": "MSG Tir",
+      "gesetzesnummer": "20000455",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LTI40030314",
+      "hash": "sha256:9d181868eb23760fcea88466ef89bae5ae5cccdf4a2d91f287a7d8e3f968f2d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TMSG/Sonstige.lean"
+      ]
+    },
+    {
+      "kurz": "MSG Tir",
+      "gesetzesnummer": "20000455",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LTI40052080",
+      "hash": "sha256:4791da9500a2b25eead45bbdb84a18f472d2dbfff9512b9d26d52f862cae14f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TMSG/Sonstige.lean"
+      ]
+    },
+    {
+      "kurz": "MSG Tir",
+      "gesetzesnummer": "20000455",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LTI40030326",
+      "hash": "sha256:0277c02df396a679ac877baeeb0e86b7abc8b5f1ae64ce85b83469d7c465d885",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TMSG/Sonstige.lean"
+      ]
+    },
+    {
+      "kurz": "MSG Tir",
+      "gesetzesnummer": "20000455",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LTI40054556",
+      "hash": "sha256:9b1171ea83ee022979c4c1f3370745ab46824a3e33ec42b5df52294135c22be7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TMSG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "MSG Tir",
+      "gesetzesnummer": "20000455",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LTI40039855",
+      "hash": "sha256:a00a5b25b36331b21264ecc8ea1462a543d0ac5e369e5db85691ea0c6812c405",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TMSG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "MSG Tir",
+      "gesetzesnummer": "20000455",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "29a",
+      "dokumentnummer": "LTI40054557",
+      "hash": "sha256:0de9654ed4a1a49504549b46c6e3fe490d0d3e0fdafd3af74201b0b41de39222",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TMSG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "MSG Tir",
+      "gesetzesnummer": "20000455",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LTI40039856",
+      "hash": "sha256:7576ade75bb8fd80fd8e1b3450d22b2003dff3b4916cd0066fc8c580012ff841",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TMSG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "MSG Tir",
+      "gesetzesnummer": "20000455",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LTI40034960",
+      "hash": "sha256:b993b96d0f5c1fa8e0db2623053b28d75ede7fa41f193988fae567efa098a147",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TMSG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "MSG Tir",
+      "gesetzesnummer": "20000455",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LTI40030334",
+      "hash": "sha256:a563162c8041479cf4c24947fb267e4f5f0fcc268e779c32bd351d2917332e6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TMSG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "MSG Tir",
+      "gesetzesnummer": "20000455",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LTI40053843",
+      "hash": "sha256:9e0a0eb5eaff1bb38c557a9b1ecc745f957fd5ea7aa3e966c58327fc7cee61ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TMSG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "MSG Tir",
+      "gesetzesnummer": "20000455",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LTI40047023",
+      "hash": "sha256:1e28ee305e683adef1319631f13572376db4ef1b564e1ddb016c2aa4c53bf785",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TMSG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "MSG Tir",
+      "gesetzesnummer": "20000455",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LTI40054555",
+      "hash": "sha256:438df0949e1b5ab83d3aeea4591d5956385405322ba665c8fec44df77269eef0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TMSG/Kostentragung.lean"
+      ]
+    },
+    {
+      "kurz": "MSG Tir",
+      "gesetzesnummer": "20000455",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LTI40049853",
+      "hash": "sha256:86af3d8d141dc090a1ec01db2bd98b4ab4f2234b82837f27d39c0f0024e06aea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TMSG/Kostentragung.lean"
+      ]
+    },
+    {
+      "kurz": "MSG Tir",
+      "gesetzesnummer": "20000455",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LTI40039858",
+      "hash": "sha256:dbad7dbc773cd00c10439aa70a4052ef8ace849fa0ee283239f0e1fa57e79b70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TMSG/Kostentragung.lean"
+      ]
+    },
+    {
+      "kurz": "MSG Tir",
+      "gesetzesnummer": "20000455",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LTI40054559",
+      "hash": "sha256:5852bdc7951836e0163650e35c09d56aab11afe78fb6f4705bfcbc31718bf781",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TMSG/Kostentragung.lean"
+      ]
+    },
+    {
+      "kurz": "MSG Tir",
+      "gesetzesnummer": "20000455",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LTI40050171",
+      "hash": "sha256:89f8bf6320610845b94f19dd61b04f29f9a615f6e4d256c5da2fdcc8a4d4c0c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TMSG/Kostentragung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -382,6 +662,62 @@
       "gericht": "Lvwg",
       "dateien": [
         "AustrianLawLean/TMSG/Mittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MSG Tir §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TMSG/Sonstige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MSG Tir §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TMSG/Sonstige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MSG Tir §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TMSG/Sonstige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MSG Tir §17",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TMSG/Sonstige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MSG Tir §24",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TMSG/Sonstige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MSG Tir §30",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TMSG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MSG Tir §32",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TMSG/Verfahren.lean"
       ]
     }
   ]
