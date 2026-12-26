@@ -1,5 +1,6 @@
 import AustrianLawLean.BAO.Fristen
 import AustrianLawLean.BAO.Zahlungsfolgen
+import AustrianLawLean.BAO.Coronarecht323c
 import AustrianLawLean.Grundlagen.Datum
 
 /-!
@@ -55,25 +56,15 @@ ebenfalls abgefragt, ohne Rechtssatz zur Fassung seit 2022.
 
 ## Nicht modelliert
 
+Die übrigen Pandemie-Regeln des § 323c (Fristen, Gutschriften, Stundungen, Anspruchszinsen) rechnet
+`BAO.Coronarecht323c`; von dort kommt auch die Datumstabelle der Stundungszinsen.
+
 * § 205a Abs 2 (Inhalt des Antrags) ist nur als Vollständigkeit geprüft (`antragVollstaendig`), ob eine Angabe inhaltlich genügt, beurteilt
   die Behörde.
 * Die Verbuchung der Zinsen und ihr Ausweis; die Festsetzung mit Bescheid.
 * § 205c Abs 3 Satz 3: Die Einbringung über FinanzOnline und die drei Angaben sind Eingaben.
 
-@nicht-modelliert 10003940/p323c/abs11-12: Stundungen und Ratenzahlungen von März 2020 bis Jänner 2022 sind abgelaufene Übergangsregeln.
 @nicht-modelliert 10003940/p212b/z1/satz3: Aufhebungsvermerk zu Z 2.
-@nicht-modelliert 10003940/p323c/abs1: Unterbrechung von Fristen im Frühjahr 2020, abgelaufene Übergangsregel.
-@nicht-modelliert 10003940/p323c/abs4: COVID-19-Sonderregel außerhalb von Zinsen und Zuschlägen.
-@nicht-modelliert 10003940/p323c/abs6: Abgelaufene COVID-19-Sonderregel.
-@nicht-modelliert 10003940/p323c/abs7: Abgelaufene COVID-19-Sonderregel.
-@nicht-modelliert 10003940/p323c/abs8: Abgelaufene COVID-19-Sonderregel.
-@nicht-modelliert 10003940/p323c/abs9: Abgelaufene COVID-19-Sonderregel.
-@nicht-modelliert 10003940/p323c/abs10: Abgelaufene COVID-19-Sonderregel.
-@nicht-modelliert 10003940/p323c/abs11a: Abgelaufene Stundungsregel.
-@nicht-modelliert 10003940/p323c/abs11b: Abgelaufene Stundungsregel.
-@nicht-modelliert 10003940/p323c/abs11c: Abgelaufene Stundungsregel.
-@nicht-modelliert 10003940/p323c/abs14: Anspruchs- und Stundungszinsen für 2019 und 2020 sind abgeschlossen; die Stundungszinsen dieser Zeit
-rechnet `stundungsSatzBp` (Abs 13).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -193,7 +184,8 @@ theorem zinsenAus_ab_grenze (g : Nat) (o : Option Nat) (c : Nat) (h : zinsenAus 
     · cases h
     · cases h; omega
 
-/-- Der Beginn der Verzinsung: die Entrichtung, frühestens der 1. Jänner 2012 (§ 323 Abs 29). -/
+/-- Der Beginn der Verzinsung: die Entrichtung, frühestens der 1. Jänner 2012 (§ 323 Abs 29).
+    @key 10003940/p323/abs29 -/
 def beginn205a (entrichtet : Datum) : Datum :=
   if entrichtet.lt ⟨2012, 1, 1⟩ then ⟨2012, 1, 1⟩ else entrichtet
 
@@ -294,7 +286,8 @@ def ustZeitraum (f : UstFall) (anker ende : Datum) : Nat := tage (ustBeginn f an
     Gutschriften nach Abs 1 Z 1 lit a und b und Abs 2 Z 1 lit a: auf alle damals offenen Verfahren, und neue Fälle erfasst schon das
     Inkrafttreten (`vorInkrafttretenAbgeschlossen`: Das Verfahren war am 20. Juli 2022 schon erledigt). Nachforderungen: Fälligkeit nach
     dem Inkrafttreten (`bezugstag`) bzw. Jahresbescheide ab 2022 (`jahr`); Jahresgutschriften, soweit nicht rechtskräftig. Abs 2 gilt in
-    der Fassung BGBl. I Nr. 113/2024; deren Übergang ist dort nicht anders geregelt. -/
+    der Fassung BGBl. I Nr. 113/2024; deren Übergang ist dort nicht anders geregelt.
+    @key 10003940/p323/abs75/satz1, 10003940/p323/abs75/satz2, 10003940/p323/abs75/satz3, 10003940/p323/abs75/satz4 -/
 def ustAnwendbar (f : UstFall) (vorInkrafttretenAbgeschlossen : Bool) (bezugstag : Datum) (jahr : Nat)
     (rechtskraeftigBeiInkrafttreten : Bool) : Bool :=
   match f with
@@ -375,12 +368,14 @@ theorem bao_ustzinsen_ab_91_tag (anker ende : Datum) (f : UstFall) (hf : f ≠ .
     @key 10003940/p212/abs2/s1/satz1 -/
 def stundungsSatzBp (tag : Datum) (basisBp : Int) : Option Nat :=
   if tag.lt ⟨2012, 6, 1⟩ then none
-  else if (Datum.le ⟨2020, 3, 15⟩ tag && Datum.le tag ⟨2021, 6, 30⟩) ||
-          (Datum.le ⟨2021, 11, 22⟩ tag && Datum.le tag ⟨2022, 1, 31⟩) then some 0
   else
-    let auf : Int := if (Datum.le ⟨2021, 7, 1⟩ tag && Datum.le tag ⟨2021, 11, 21⟩) ||
-                        (Datum.le ⟨2022, 2, 1⟩ tag && Datum.le tag ⟨2024, 6, 30⟩) then 200 else 450
-    if basisBp + auf < 0 then none else some (basisBp + auf).toNat
+    let auf : Option Int := match Coronarecht323c.stundungszins tag false with
+      | .keine => none
+      | .ueberBasis bp => some bp
+      | .allgemein => some 450
+    match auf with
+    | none => some 0
+    | some a => if basisBp + a < 0 then none else some (basisBp + a).toNat
 
 /-- Die Summe über die Zinstage: für jeden Tag der Tageszinssatz (in Hundertstel eines Promille, wie in `zinsCent`); `none`, sobald ein
     Tag keinen Satz hat. -/
