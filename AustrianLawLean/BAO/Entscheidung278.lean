@@ -80,7 +80,7 @@ werden kann, sind Eingaben.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 278 bis 282, 287, 288, 290 BAO | `bao278_verboeserung_moeglich`, `bao278_aufhebung_beispiele`, `bao_inhalt_beispiele`, `bao_einheit_beispiele`, `bao_gemeinde_beispiele`, `vorabentscheidung_beispiele`
+-- Modultabelle: §§ 278 bis 282, 287, 288, 290 BAO | `bao278_verboeserung_moeglich`, `bao278_aufhebung_beispiele`, `bao_inhalt_beispiele`, `bao_einheit_beispiele`, `bao_gemeinde_beispiele`, `bao278_vorabentscheidung_beispiele`
 
 namespace AustrianLawLean.BAO.Entscheidung278
 
