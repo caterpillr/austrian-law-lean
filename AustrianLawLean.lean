@@ -784,6 +784,7 @@ import AustrianLawLean.BgldStrG.Enteignung
 import AustrianLawLean.BgldVergRSG.Nachpruefung
 import AustrianLawLean.BgldWFG.Grundsaetze
 import AustrianLawLean.BgldWFG.Rueckforderung
+import AustrianLawLean.BglGVG.Auslaender
 import AustrianLawLean.BglGVG.Genehmigung
 import AustrianLawLean.BglGVG.Verfahren
 import AustrianLawLean.BierStG.SchaumweinWein
@@ -1920,6 +1921,7 @@ import AustrianLawLean.Fragen.Grundsteuer
 import AustrianLawLean.Fragen.Grundstuecksteilung
 import AustrianLawLean.Fragen.Grundverkehr
 import AustrianLawLean.Fragen.Grundverkehr4
+import AustrianLawLean.Fragen.GrundverkehrAuslaender
 import AustrianLawLean.Fragen.GrundverkehrDrei
 import AustrianLawLean.Fragen.GrundverkehrVerfahren
 import AustrianLawLean.Fragen.Haftentschaedigung
@@ -3054,6 +3056,7 @@ import AustrianLawLean.KfzStG.SteuersatzAllaussagen
 import AustrianLawLean.KGEG.Anspruch
 import AustrianLawLean.KGEG.Hoehe
 import AustrianLawLean.KGG.Konsulargebuehren
+import AustrianLawLean.KGVG.Auslaender
 import AustrianLawLean.KGVG.Genehmigung
 import AustrianLawLean.KGVG.Verfahren
 import AustrianLawLean.KHVG.Direktanspruch
@@ -3509,6 +3512,7 @@ import AustrianLawLean.NOeGO.Sitzung
 import AustrianLawLean.NOeGO.Volksrechte
 import AustrianLawLean.NOeGO.Vorstand
 import AustrianLawLean.NOeGRWO.Wahlrecht
+import AustrianLawLean.NoeGVG.Auslaender
 import AustrianLawLean.NoeGVG.Genehmigung
 import AustrianLawLean.NoeGVG.Verfahren
 import AustrianLawLean.NOeHHG.Fuehren
@@ -3605,6 +3609,7 @@ import AustrianLawLean.OoeGO.Haushalt
 import AustrianLawLean.OoeGO.Sitzung
 import AustrianLawLean.OoeGO.Volksrechte
 import AustrianLawLean.OoeGO.Vorstand
+import AustrianLawLean.OoeGVG.Auslaender
 import AustrianLawLean.OoeGVG.Genehmigung
 import AustrianLawLean.OoeGVG.Verfahren
 import AustrianLawLean.OoeHHG.Hundehaltung

@@ -811,3 +811,4 @@ im Modell, keine Rechtsauskunft.
 - **Wohnbauförderung in Tirol, Kärnten und Vorarlberg.** In Tirol brauchen volljährige, entscheidungsfähige Unionsbürger für eine Wohnbeihilfe keine fünf Jahre Hauptwohnsitz. In Kärnten müssen Sie die alte Wohnung aufgeben, außer bei einer Dienstnehmerwohnung oder mit Zustimmung des Landes. Das Vorarlberger Gesetz verweist auf einen Absatz, den es nicht mehr gibt.
 - **Bergwanderführer bei Schnee in Kärnten.** Gebahnte und markierte Wege dürfen sie nur bei Lawinenwarnstufe höchstens 2 und begrenztem Gefälle verlassen. Seit 23. Dezember 2025 sind es höchstens 30 Grad, vorher waren es 25 %.
 - **Bergschulen in Vorarlberg.** Seit 2020 endet die Bewilligung nicht mehr schon damit, dass die Konzession ruht.
+- **Wohnung mieten als Ausländer.** In Kärnten braucht eine Wohnungsmiete erst dann eine Genehmigung, wenn sie länger als drei Jahre dauert; in Niederösterreich braucht ein gewöhnlicher Mietvertrag keine.

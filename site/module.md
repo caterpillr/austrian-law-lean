@@ -789,6 +789,7 @@
 | [`BgldVergRSG/Nachpruefung.lean`](AustrianLawLean/BgldVergRSG/Nachpruefung.lean) | § 4 Abs 1 bis 3 und § 20 Abs 1 Bgld. VergRSG: Nachprüfungsfristen, Kenntnis-Beginn, Entscheidungsfrist sechs Wochen | `bgld_kenntnis_offen` |
 | [`BgldWFG/Grundsaetze.lean`](AustrianLawLean/BgldWFG/Grundsaetze.lean) | § 4 Abs 1 Z 1, 5, 6 Bgld. WFG 2018 | `eigenmittel_grenze`, `darlehen_grenze` |
 | [`BgldWFG/Rueckforderung.lean`](AustrianLawLean/BgldWFG/Rueckforderung.lean) | §§ 6, 17 Abs 5 und 6, 19, 24 Abs 4 Bgld. WFG 2018 | `ohne_mahnung_kein_grund`, `altrecht_1954_ungeregelt`, `tilgung_gesperrt_in_kuendigungsfrist` |
+| [`BglGVG/Auslaender.lean`](AustrianLawLean/BglGVG/Auslaender.lean) | §§ 2, 3, 11, 12 Bgld. GVG (Ausländer, Gleichstellung, Genehmigung) | `gleichgestellte_frei`, `zehn_jahre` |
 | [`BglGVG/Genehmigung.lean`](AustrianLawLean/BglGVG/Genehmigung.lean) | §§ 4, 5 Bgld. GVG 2007 | `ergebnis`, `versagen_wenn_keine_voraussetzung`, `untersagen_geht_vor` |
 | [`BglGVG/Verfahren.lean`](AustrianLawLean/BglGVG/Verfahren.lean) | §§ 6 bis 34 Bgld. GVG 2007 (Fristen, Zwangsversteigerung, Strafen) | `interessenten_nur_bei_eintritt`, `versagung_nach_vier_monaten_unzulaessig` |
 | [`BierStG/SchaumweinWein.lean`](AustrianLawLean/BierStG/SchaumweinWein.lean) | §§ 44, 47 bis 49, 53 BierStG 2022 (Teil 3: Abgrenzung Schaumwein, Wein, Zwischenerzeugnis, Satz 0 Euro, kleine Weinerzeuger) | `wein_17_prozent_angereichert_zwischenerzeugnis`, `grenzen`, `genau_eine_klasse`, `keine_luecke`, `schaumwein_wein_keine_steuer`, `grenze_1000_hl`, `kleiner_erzeuger_stets_durch_anzeige` |
@@ -2460,6 +2461,7 @@
 | [`KGEG/Anspruch.lean`](AustrianLawLean/KGEG/Anspruch.lean) | §§ 1, 2 KGEG | `ausland_feststehend`, `ausschluss_ja_ausgeschlossen`, `ausschluss_offen_offen` |
 | [`KGEG/Hoehe.lean`](AustrianLawLean/KGEG/Hoehe.lean) | § 4 Abs 1, § 5 KGEG | `stufen_grenzen`, `monatsbetrag_monoton`, `uebergang_grenzen` |
 | [`KGG/Konsulargebuehren.lean`](AustrianLawLean/KGG/Konsulargebuehren.lean) | KGG 1992 und Konsulargebührentarif (Tarifposten 1 bis 7 und 9, Befreiungen nach § 2, Zuschlag von 50 Prozent außerhalb der Dienstzeit), keine Rechtsprechung | `gebuehr_beispiele`, `gebuehr_grenzfaelle`, `zuschlag_exakt`, `asyl_visum_nicht_befreit`, `express_kind_nicht_geburtsbefreit`, `passgebuehr_wie_gebG`, `grundbetrag_durch_100_teilbar` |
+| [`KGVG/Auslaender.lean`](AustrianLawLean/KGVG/Auslaender.lean) | §§ 6, 7, 13, 15 K-GVG (Ausländer, Ausnahmen, Genehmigungsgründe) | `arrondierung`, `widmung_offen` |
 | [`KGVG/Genehmigung.lean`](AustrianLawLean/KGVG/Genehmigung.lean) | §§ 2, 3, 8, 10 K-GVG 2002 | `ergebnis`, `spekulation_versagt`, `ausnahmeFestgestellt` |
 | [`KGVG/Verfahren.lean`](AustrianLawLean/KGVG/Verfahren.lean) | §§ 9 bis 37 K-GVG (Fristen, Preisgrenze, Versteigerung, Strafen) | `preisgrenze_hoechstens_zehn_prozent`, `kgvg_schweigen_gilt_als_genehmigung` |
 | [`KHVG/Direktanspruch.lean`](AustrianLawLean/KHVG/Direktanspruch.lean) | § 59 KFG, §§ 24, 26, 27, 29 KHVG, OGH RS0121052, RS0130396, RS0134597 | `leistungsfreiheit_aendert_nichts`, `zahlung_hoechstens_summe_und_schaden`, `schaden_in_nachfrist_gedeckt`, `ohne_anzeige_bleibt_deckung`, `regress_hoechstens_deckel`, `verjaehrung_hoechstens_zehn_jahre`, `verjaehrung_samstag_am_montag`, `anzeige_freie_tage`, `verjaehrung_covid_offen` |
@@ -2909,6 +2911,7 @@
 | [`NOeGO/Volksrechte.lean`](AustrianLawLean/NOeGO/Volksrechte.lean) | §§ 16, 16a, 16b, 63 bis 66 NÖ GemO | `anordnungspflicht_beharren_offen` |
 | [`NOeGO/Vorstand.lean`](AustrianLawLean/NOeGO/Vorstand.lean) | §§ 24 Abs 1, 111 Abs 3, 112 NÖ GO | `noe_mindestzahl_nie_ueber_drittel`, `noe_mindestzahl_grenzen`, `noe_misstrauen_mehr_als_zwei_drittel_der_abstimmenden` |
 | [`NOeGRWO/Wahlrecht.lean`](AustrianLawLean/NOeGRWO/Wahlrecht.lean) | §§ 17, 20 NÖ GRWO, §§ 20, 26 NÖ GO, §§ 20, 40 STROG (Gemeindewahl NÖ) | `noe_buergermeister_vom_gemeinderat`, `noe_eu_buerger_waehlen` |
+| [`NoeGVG/Auslaender.lean`](AustrianLawLean/NoeGVG/Auslaender.lean) | §§ 3 Z 6, 15, 17, 19 NÖ GVG (Ausländer, Gleichstellung, Genehmigung) | `ohne_interesse_und_wohnsitz_nie` |
 | [`NoeGVG/Genehmigung.lean`](AustrianLawLean/NoeGVG/Genehmigung.lean) | §§ 4, 5, 6 NÖ GVG 2007 | `ergebnis`, `eigentum_grenze_3000`, `abs1_traegt`, `abs1_traegt_gewerblich`, `versagen_ohne_abs1` |
 | [`NoeGVG/Verfahren.lean`](AustrianLawLean/NoeGVG/Verfahren.lean) | §§ 10 bis 40 NÖ GVG (Fristen, Interessenten, Ausländer, Versteigerung, Strafen) | `strafe_schliesst_aus`, `schweigen_laesst_zu` |
 | [`NOeHHG/Fuehren.lean`](AustrianLawLean/NOeHHG/Fuehren.lean) | §§ 4, 8, 10 NÖ Hundehaltegesetz | `listenhund_braucht_beides`, `maulkorb_und_leine_genuegen`, `verfall_nur_bei_hoechststrafe_10000`, `listenhund_verstoss_hoeher_bestraft` |
@@ -3004,6 +3007,7 @@
 | [`OoeGO/Sitzung.lean`](AustrianLawLean/OoeGO/Sitzung.lean) | §§ 31, 45 Abs 2, 46 Abs 2 bis 4, 54 Abs 3, 64 OÖ GemO | `misstrauen_zwei_drittel` |
 | [`OoeGO/Volksrechte.lean`](AustrianLawLean/OoeGO/Volksrechte.lean) | §§ 38, 38a Abs 3, 38b Oö. GemO | `mindestzahl_monoton`, `initiative_ueber_befragung` |
 | [`OoeGO/Vorstand.lean`](AustrianLawLean/OoeGO/Vorstand.lean) | §§ 24, 31, 31a Oö. GemO | `ooe_direkt_gewaehlt_braucht_volksabstimmung`, `ooe_volksabstimmungstag_beispiel` |
+| [`OoeGVG/Auslaender.lean`](AustrianLawLean/OoeGVG/Auslaender.lean) | §§ 2 Abs 4, 8, 9 Oö. GVG (Ausländer, EU/EWR, Genehmigungspflicht) | `eu_immer_ausgenommen`, `halbe_organe_genuegen` |
 | [`OoeGVG/Genehmigung.lean`](AustrianLawLean/OoeGVG/Genehmigung.lean) | §§ 1, 2, 4, 6, 7 Oö. GVG 1994 | `ergebnis`, `freigebiet_frei`, `untersagung_geht_vor`, `freizeitErgebnis` |
 | [`OoeGVG/Verfahren.lean`](AustrianLawLean/OoeGVG/Verfahren.lean) | §§ 7 bis 36 Oö. GVG (Freizeitwohnsitze, Fristen, Versteigerung, Strafen) | `nahe_angehoerige_nur_nach_zehn_jahren`, `ooegvg_schweigen_gilt_als_genehmigung` |
 | [`OoeHHG/Hundehaltung.lean`](AustrianLawLean/OoeHHG/Hundehaltung.lean) | §§ 2, 3, 4, 6, 9 Oö. Hundehaltegesetz 2024 | `ooe_hund_leine_oder_maulkorb`, `ooe_alte_spezialrasse`, `ooe_grosser_hund_ohne_pruefung` |
