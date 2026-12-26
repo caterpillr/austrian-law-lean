@@ -358,7 +358,7 @@ theorem rechtzeitigAm_grenzen :
     rechtzeitigAm .keinAnfechtungsrecht ⟨2026, 3, 16⟩ = .keinAnfechtungsrecht ∧ rechtzeitigAm .offen ⟨2026, 3, 16⟩ = .offen := by
   decide
 
-/-- Freie Tage 2020 für die Beispiele (Feiertage, Karfreitag); nicht gegen das Feiertagsruhegesetz geprüft. -/
+/-- Freie Tage von April bis Juni 2020 für die Beispiele (Feiertage, Karfreitag). -/
 def beispielKalender2020 : AVG.Fristen.Kalender where
   keineFeiertage := [AVG.Fristen.tagNr 2020 4 10]
   freieTage := [AVG.Fristen.tagNr 2020 4 10, AVG.Fristen.tagNr 2020 4 13, AVG.Fristen.tagNr 2020 5 1, AVG.Fristen.tagNr 2020 5 21, AVG.Fristen.tagNr 2020 6 1,
