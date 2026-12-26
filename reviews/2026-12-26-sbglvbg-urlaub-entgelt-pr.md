@@ -66,6 +66,6 @@ Vorschlag: Alterseingabe als `Wertung` (15 Jahre alt: `.offen`) oder beide Lesar
 | 2.1 | `familienfallErfuellt` gibt eine `Wertung` und rechnet die Sechsmonatsfrist mit Kalender; Beispiel 14. 7. 2025 `offen`; Lesart im Kopf. |
 | 2.2 | `kindAlterPasst` nimmt vollendete Jahre; mit 15 `offen`, `pflegeRest` dann `none`, wenn es darauf ankommt (`kind_fuenfzehn_offen`, Issue #275). |
 | 4.1 | Drei Sätze als ausgewiesen gekennzeichnet; Befund und Modultabelle nennen andere Sätze. |
-| 4.2 | Lesart ‚Verständigung drei Monate vor Ablauf‘ im Kopf. |
+| 4.2 | `endeNachEinemJahr` zählt vom Ablauf zurück und von der Verständigung vorwärts; wo das Ergebnis davon abhängt, `none`. Beispiel zum 30. 11. |
 | 4.3 | Docstring von `rechtzeitigGeltend` ergänzt. |
 | 4.4 | `stufe` zieht die Grenze bei Unfall und § 21 LB-GG beim Dienstantritt; Lesart im Kopf. |

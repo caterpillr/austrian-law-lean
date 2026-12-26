@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.DatumZurueck
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
@@ -69,8 +70,9 @@ Landes-Vertragsbedienstetengesetz UND Dienstverhinderung‘: nur 9 ObA 86/18i.
 * **Vierzehn Tage.** ‚Frühestens 14 Tage nach Dienstantritt‘ heißt: ab dem Tag des Dienstantritts plus 14.
 * **Dienstdauer.** Fünf und zehn Jahre sind 60 und 120 volle Monate beim Eintritt der Verhinderung; wird die Stufe während der
   Verhinderung erreicht, sagt der Text nichts, das Modell rechnet den Stand beim Eintritt.
-* **Verständigung drei Monate vor Ablauf.** ‚Spätestens drei Monate vor Ablauf‘ rechnet das Modell vorwärts: Verständigung plus
-  drei Monate, am Monatsende geklemmt, höchstens der Tag des Ablaufs (30. 11. ist zum 28. 2. noch rechtzeitig).
+* **Rechtzeitige Verständigung.** ‚Spätestens drei Monate vor Ablauf‘ lässt sich vom Ablauf zurück oder von der Verständigung
+  vorwärts zählen; beides wird gerechnet, und wo das Ergebnis davon abhängt, ist es `none` (Ablauf 28. 2., Verständigung
+  30. 11., Dienst wieder angetreten).
 * **Beginn vor dem Dienstantritt.** ‚Nach Antritt des Dienstes‘: Eine vorher begonnene Verhinderung, die in den Dienst
   hineinreicht, beantwortet das Modell nicht.
 * **Krankheit vor dem 14. Tag.** Dauert sie darüber hinaus, ist offen, ob der Anspruch ab dem 14. Tag entsteht (`none`).
@@ -201,17 +203,20 @@ def ergaenzungMutterschutz (volleBezuege barleistung : Nat) : Nat :=
   min (volleBezuege - barleistung) (volleBezuege * 49 / 100)
 
 /-- § 60 Abs 9: Ende des Dienstverhältnisses, wenn die Verhinderung ein Jahr gedauert hat (`fristablauf`). `verstaendigt` ist der
-Tag der nachweislichen Verständigung; der Wiederantritt zählt nach dem Text nur bei verspäteter Verständigung. `none`: kein Ende. -/
+Tag der nachweislichen Verständigung; der Wiederantritt zählt nach dem Text nur bei verspäteter Verständigung. `some none`:
+kein Ende; `none`: außerhalb der gelesenen Fassungen oder je nach Zählweise der drei Monate verschieden. -/
 def endeNachEinemJahr (fristablauf : Datum) (verstaendigt : Option Datum) (fortsetzungVereinbart wiederangetreten : Bool) :
     Option (Option Datum) :=
   if Datum.lt fristablauf ⟨2000, 1, 1⟩ || Datum.lt ⟨2027, 6, 30⟩ fristablauf then none
-  else some <|
-    if fortsetzungVereinbart then none
-    else match verstaendigt with
-      | none => none
-      | some v =>
-        if Datum.le (Datum.plusMonate v 3) fristablauf then some fristablauf
-        else if wiederangetreten then none else some (Datum.plusMonate v 3)
+  else if fortsetzungVereinbart then some none
+  else match verstaendigt with
+    | none => some none
+    | some v =>
+      let spaet := if wiederangetreten then none else some (Datum.plusMonate v 3)
+      if Datum.le v (AustrianLawLean.Grundlagen.DatumZurueck.monateZurueck fristablauf 3) then some (some fristablauf)
+      else if Datum.le (Datum.plusMonate v 3) fristablauf then
+        if spaet = some fristablauf then some spaet else none
+      else some spaet
 
 /-- § 8a BEinstG zu § 60 Abs 9 (OGH 9 ObA 86/18i): Bei begünstigten Behinderten endet das Verhältnis frühestens drei Monate nach
 Einlangen der Verständigung des Behindertenausschusses, aber nur, wenn die Begünstigung schon wirksam war, als spätestens zu
@@ -307,7 +312,13 @@ theorem ende_nach_jahr_beispiel :
     endeNachEinemJahr ⟨2025, 9, 6⟩ (some ⟨2025, 7, 1⟩) false true = some none ∧
     endeNachEinemJahr ⟨2025, 9, 6⟩ none false false = some none ∧
     endeNachEinemJahr ⟨2025, 9, 6⟩ (some ⟨2025, 5, 23⟩) true false = some none := by
-  decide
+  decide +kernel
+
+example :
+    endeNachEinemJahr ⟨2026, 2, 28⟩ (some ⟨2025, 11, 28⟩) false true = some (some ⟨2026, 2, 28⟩) ∧
+    endeNachEinemJahr ⟨2026, 2, 28⟩ (some ⟨2025, 11, 30⟩) false false = some (some ⟨2026, 2, 28⟩) ∧
+    endeNachEinemJahr ⟨2026, 2, 28⟩ (some ⟨2025, 11, 30⟩) false true = none := by
+  decide +kernel
 
 /-- OGH 9 ObA 86/18i: Antrag am 3. 8. 2017, Fristablauf 6. 9. 2017: Die Begünstigung kam zu spät, die unterlassene Verständigung
 des Ausschusses schiebt das Ende nicht hinaus. War sie früher wirksam, endet das Verhältnis ohne Verständigung nicht. -/
