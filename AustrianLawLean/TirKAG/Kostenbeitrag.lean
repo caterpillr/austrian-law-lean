@@ -36,6 +36,11 @@ dort `nein` ein).
 
 Erfasst sind nur Pflegetage des Jahres 2026 (LGBl. Nr. 92/2025, in Kraft seit 1. Jänner 2026).
 
+**Voraussetzung (ausgewiesene Annahme):** Die Krankenanstalt ist öffentlich oder eine gemeinnützige private. § 41a steht im
+Abschnitt über öffentliche Anstalten. Für private sagt § 59 lit h (`LTI40043632`): „Auf gemeinnützige private Krankenanstalten sind
+überdies die §§ 31b Abs. 4, 40, 40a, 41, 41a, 41b, 42 Abs. 2 und 3 und 43 anzuwenden.“ Andere private Anstalten nennt er dabei nicht;
+über sie sagt das Modell nichts.
+
 ## Rechtsprechung
 
 Keine Entscheidung zu § 41a gefunden, die hier zitiert wird (RIS am 23. Dezember 2026). Gesucht mit ‚Kostenbeitrag

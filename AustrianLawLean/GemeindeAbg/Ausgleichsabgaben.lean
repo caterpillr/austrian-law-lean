@@ -1,4 +1,5 @@
 import AustrianLawLean.GemeindeAbg.Kanal
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Ausgleichsabgaben für Stellplätze, Spielplätze und Bäume (Landesrecht, Gemeindeabgaben)
@@ -11,7 +12,7 @@ Die Bauordnungen (`WrBO`, `NOeBO`, `SbgBauPolG`, `TBO`, `VbgBauG`) regeln, wie v
 
 | Land | Gesetz | RIS-Dokumente der gelesenen Bestimmungen |
 |---|---|---|
-| Wien | Garagengesetz 2008 §§ 48, 50, 50a, 54 und Verordnung (Einheitssatz); Baumschutzgesetz §§ 6, 9 | `LWI40016501`, `LWI40016502`, `LWI40016507`, `LWI40016505`, `LWI40016635`; `LWI40016881`, `LWI40016883` |
+| Wien | Garagengesetz 2008 §§ 48, 50, 50a, 54 und Verordnung (Einheitssatz); Baumschutzgesetz §§ 6, 9 | `LWI40016501`, `LWI40016502`, `LWI40016507`, `LWI40016505` (bis 13. 12. 2023 § 54 `LWI40001324`), `LWI40016635`; `LWI40016881`, `LWI40016883` |
 | Niederösterreich | Bauordnung 2014 §§ 41, 42 | `LNO40085496`, `LNO40083196` |
 | Salzburg | Bautechnikgesetz 2015 §§ 50, 51 | `LSB40018164`, `LSB40018165` |
 | Vorarlberg | Baugesetz §§ 11, 13 | `LVB40009310`, `LVB40009312` |
@@ -21,7 +22,7 @@ Die Bauordnungen (`WrBO`, `NOeBO`, `SbgBauPolG`, `TBO`, `VbgBauG`) regeln, wie v
 Zitate (Wortlaut RIS):
 * **Wien, Garagengesetz §§ 50, 50a, 54 (`LWI40016502`, `LWI40016507`, `LWI40016505`):** „bei Wohngebäuden: für je 100 m² Wohnnutzfläche ist ein Stellplatz zu schaffen.“ „Bei Anwendung der Abs. 1 und 2 ist ein Stellplatz jeweils nur für die volle Verhältniszahl zu berechnen.“ (§ 50 Abs 3).
   „Der Umfang der Stellplatzverpflichtung ergibt sich aus folgenden Prozentsätzen der nach § 50 Abs. 1 zu schaffenden Stellplätze: Zone 1: 70 vH Zone 2: 80 vH Zone 3: 100 vH“ (§ 50a Abs 2). § 48 Abs 2: Der Bebauungsplan kann den Umfang „auf bis zu 10 % verringern oder auf bis zu 110% erhöhen“.
-  „Die Ausgleichsabgabe ergibt sich aus dem Produkt des Einheitssatzes und jener Zahl, um die nach den Feststellungen des Bewilligungsbescheides (§ 52 Abs. 1) die Zahl der vorgesehenen Stellplätze hinter der gesetzlich geforderten Anzahl zurückbleibt. Der Einheitssatz wird nach den durchschnittlichen Kosten des Grunderwerbes und der Errichtung eines Stellplatzes durch Verordnung der Wiener Landesregierung festgesetzt; er beträgt je Stellplatz höchstens 25.000,–- Euro.“ Verordnung (`LWI40016635`, Durchführung des Wiener Garagengesetzes 2008 § 1): „Der Einheitssatz der Ausgleichsabgabe beträgt je Stellplatz 16.320 Euro.“
+  „Die Ausgleichsabgabe ergibt sich aus dem Produkt des Einheitssatzes und jener Zahl, um die nach den Feststellungen des Bewilligungsbescheides (§ 52 Abs. 1) die Zahl der vorgesehenen Stellplätze hinter der gesetzlich geforderten Anzahl zurückbleibt. Der Einheitssatz wird nach den durchschnittlichen Kosten des Grunderwerbes und der Errichtung eines Stellplatzes durch Verordnung der Wiener Landesregierung festgesetzt; er beträgt je Stellplatz höchstens 25.000,–- Euro.“ (seit 14. Dezember 2023; davor, `LWI40001324`, höchstens 18.000 Euro) Verordnung (`LWI40016635`, Durchführung des Wiener Garagengesetzes 2008 § 1): „Der Einheitssatz der Ausgleichsabgabe beträgt je Stellplatz 16.320 Euro.“
 * **Wien, Baumschutzgesetz §§ 6, 9 (`LWI40016881`, `LWI40016883`):** „pro angefangenen 15 cm Stammumfang des zu entfernenden Baumes, gemessen in 1 m Höhe vom Beginn der Wurzelverzweigung, ein mittel- bis großkroniger Ersatzbaum mittlerer Baumschulenqualität (16 bis 18 cm Stammumfang) zu pflanzen“ (§ 6 Abs 2); „Die Ausgleichsabgabe ergibt sich aus dem Produkt des Einheitssatzes und jener Zahl der Bäume, um die nach den bescheidmäßigen Feststellungen gemäß § 6 Abs. 5 die Zahl der Ersatzpflanzungen (Umpflanzungen) hinter der gesetzlich geforderten Zahl zurückbleibt. Der Einheitssatz beträgt 5.000 Euro.“ (§ 9 Abs 3; Valorisierung nach VPI 2020 ab Schwellenwert 3 % nach Abs 3a, 3b).
 * **Niederösterreich, §§ 41, 42 (`LNO40085496`, `LNO40083196`):** „Die Höhe der Stellplatz-Ausgleichsabgabe für Kraftfahrzeuge ist vom Gemeinderat mit einer Verordnung tarifmäßig auf Grund der durchschnittlichen Grundbeschaffungs- und Baukosten für einen Abstellplatz von 30 m 2 Nutzfläche festzusetzen.“ Für Fahrräder: Abstellplatz von 3 m². „Die Spielplatz-Ausgleichsabgabe ergibt sich aus dem Produkt aus der Fläche des nichtöffentlichen Spielplatzes in Quadratmetern, der nach § 66 Abs. 2 zu errichten wäre, und des durch Verordnung des Gemeinderates zu bestimmenden Richtwertes.“
 * **Salzburg, §§ 50, 51 (`LSB40018164`, `LSB40018165`):** „Die Höhe der Ausgleichsabgabe je Stellplatz ist von der Gemeindevertretung […] nach den ortsüblichen durchschnittlichen Grundbeschaffungskosten im Bauland und auf der Grundlage von 200 € Errichtungskosten je Quadratmeter festzusetzen. Dabei ist ein Flächenbedarf von 25 m² je Stellplatz zugrunde zu legen. Die Ausgleichsabgabe je Stellplatz darf 20.000 € nicht überschreiten.“ Spielplatz: „Die Höhe der Ausgleichsabgabe ergibt sich durch Multiplikation der Fläche gemäß § 36 Abs 3 mit dem Richtwert.“
@@ -38,7 +39,7 @@ Zitate (Wortlaut RIS):
 
 * **Burgenland, Kärnten, Steiermark, Oberösterreich: keine Ausgleichsabgabe für Stellplätze oder Spielplätze gefunden.** Die Volltextsuche im Burgenländischen Baugesetz 1997, in der Kärntner Bauordnung 1996 und im Steiermärkischen Baugesetz nach „Ausgleichsabgabe“, „Stellplatzabgabe“, „Aufschließungsabgabe“ ergab keinen Treffer; für Oberösterreich ergab die Volltextsuche im gesamten konsolidierten Landesrecht (7. 12. 2026) nach „Ausgleichsabgabe“, „Stellplatzabgabe“ und „Spielplatzabgabe“ 0 Treffer. Das heißt: **nicht gefunden, nicht „gibt es nicht“** (andere Gesetze, etwa Garagen- oder Raumordnungsgesetze, sind für die ersten drei Länder nicht durchsucht).
 * **Steiermark: Das Baumschutzgesetz 1989 kennt eine Ausgleichszahlung** (§ 2a Abs 3 und 4, `LST40027989`): Kann die Ersatzpflanzung nicht erfüllt werden, ist im Bescheid eine Ausgleichszahlung vorzuschreiben, die sich „an den jeweiligen durchschnittlichen Anschaffungs- und Pflanzungskosten für einen Baum“ orientiert und der Gemeinde zufließt. Der Wortlaut nennt keine Zahl; nicht modelliert.
-* **Wien: Stellplatzverpflichtung abgerundet nach § 50 Abs 3, danach der Zonenprozentsatz** (70, 80 oder 100 vH). Wie ein Bruchteil der Prozentrechnung zu runden ist, steht nicht im Wortlaut; eine Rundungsregel wurde in Rechtsprechung (LVwG, VwGH, Stichwortsuchen am 23. 12. 2026) nicht gefunden, die Materialien sind nicht gelesen. Dann gibt `wienStellplaetze` keine Antwort (`wien_stellplaetze`). Der Einheitssatz 16.320 Euro liegt unter dem Gesetzesmaximum von 25.000 Euro (`wien_einheitssatz`).
+* **Wien: Stellplatzverpflichtung abgerundet nach § 50 Abs 3, danach der Zonenprozentsatz** (70, 80 oder 100 vH). Wie ein Bruchteil der Prozentrechnung zu runden ist, steht nicht im Wortlaut; eine Rundungsregel wurde in Rechtsprechung (LVwG, VwGH, Stichwortsuchen am 23. 12. 2026) nicht gefunden, die Materialien sind nicht gelesen. Dann gibt `wienStellplaetze` keine Antwort (`wien_stellplaetze`). Der Einheitssatz 16.320 Euro liegt unter dem Gesetzesmaximum von 25.000 Euro seit 14. Dezember 2023, davor 18.000 Euro (`wien_einheitssatz`, `wienHoechstsatz`).
 * **Wien, Baumschutz: Der Betrag von 5.000 Euro je Baum wird nach VPI 2020 valorisiert** (§ 9 Abs 3a und 3b: ab 3 vH Änderung seit 1. 1. 2025, Stichtag 30. Juni, Anpassung zum folgenden 1. Jänner); der Betrag des Jahres 2026 steht nicht im Gesetzestext, eine Kundmachung wurde nicht gefunden (`wienBaumAusgleich` nimmt den Einheitssatz als Eingabe, `wienBaumEinheitssatzWortlaut` ist der Wortlaut).
 * **Salzburg: Die Grundlage der Stellplatzabgabe ist 25 m² mal (Grundpreis plus 200 Euro), höchstens 20.000 Euro je Stellplatz** (`sbg_stellplatz`). Das Landesgesetz nennt den Satz als Grundlage der Festsetzung, nur die 20.000 Euro sind eine ausdrückliche Grenze (hier geprüft).
 * **Niederösterreich: Tarif nach Kosten für 30 m² (Auto) oder 3 m² (Fahrrad), keine Zahlengrenze im Wortlaut** (`noe_stellplatz`). Die Spielplatzabgabe ist Fläche mal Richtwert.
@@ -80,9 +81,16 @@ def fehlend (gefordert vorgesehen : Nat) : Nat := gefordert - vorgesehen
 def wienStellplaetze (wohnNutzM2 zonenProzent : Nat) : Option Nat :=
   if wohnNutzM2 / 100 * zonenProzent % 100 = 0 then some (wohnNutzM2 / 100 * zonenProzent / 100) else none
 
-/-- Wien, § 54: Ausgleichsabgabe in Cent aus Einheitssatz und der Zahl der fehlenden Stellplätze; der Einheitssatz darf höchstens 25.000 Euro je Stellplatz betragen. -/
-def wienAusgleich (einheitssatz gefordert vorgesehen : Nat) : Ergebnis :=
-  if 2500000 < einheitssatz then .satzUnzulaessig else .betrag (fehlend gefordert vorgesehen * einheitssatz)
+/-- Wien, § 54: höchster Einheitssatz je Stellplatz in Cent am `stichtag`: 18.000 Euro von 1. Jänner 2014 (Beginn der Fassungen im
+RIS, `LWI40001324`) bis 13. Dezember 2023, 25.000 Euro ab 14. Dezember 2023 (`LWI40016505`). Davor: `none`. -/
+def wienHoechstsatz (stichtag : AustrianLawLean.Grundlagen.Datum) : Option Nat :=
+  if stichtag.lt ⟨2014, 1, 1⟩ then none else some (if stichtag.lt ⟨2023, 12, 14⟩ then 1800000 else 2500000)
+
+/-- Wien, § 54: Ausgleichsabgabe in Cent aus Einheitssatz und der Zahl der fehlenden Stellplätze; der Einheitssatz darf je
+Stellplatz höchstens `wienHoechstsatz` betragen. `none` vor dem 1. Jänner 2014. -/
+def wienAusgleich (stichtag : AustrianLawLean.Grundlagen.Datum) (einheitssatz gefordert vorgesehen : Nat) : Option Ergebnis :=
+  (wienHoechstsatz stichtag).map fun hoechst =>
+    if hoechst < einheitssatz then .satzUnzulaessig else .betrag (fehlend gefordert vorgesehen * einheitssatz)
 
 /-- Wien, Verordnung zum Garagengesetz § 1: Einheitssatz 16.320 Euro je Stellplatz (Stand RIS 7. 12. 2026). -/
 def wienEinheitssatz : Nat := 1632000
@@ -142,15 +150,17 @@ def tirolSpielplatz (wohnungen : Nat) (angepasst : Bool) : Nat :=
   else if wohnungen ≤ 50 then (if angepasst then 1837600 else 1500000)
   else (if angepasst then 3062600 else 2500000)
 
-/-- Die Stellplatzabgabe je Land (Beispieleingabe: `satz` je Stellplatz in Cent, `zahl` fehlende Stellplätze). Burgenland, Kärnten, Steiermark, Oberösterreich: kein Landesgesetz gefunden; Wien rechnet mit dem Einheitssatz der Verordnung. -/
-def stellplatzAbgabe (l : Land) (satz zahl : Nat) : Ergebnis :=
+/-- Die Stellplatzabgabe je Land (Beispieleingabe: `satz` je Stellplatz in Cent, `zahl` fehlende Stellplätze). Burgenland, Kärnten,
+Steiermark, Oberösterreich: kein Landesgesetz gefunden. Der `stichtag` wirkt nur in Wien (`wienAusgleich`, vor 2014 `none`); die
+anderen Länder rechnen die gelesene Fassung. -/
+def stellplatzAbgabe (l : Land) (stichtag : AustrianLawLean.Grundlagen.Datum) (satz zahl : Nat) : Option Ergebnis :=
   match l with
-  | .wien => wienAusgleich satz zahl 0
-  | .niederoesterreich => .betrag (noeStellplatz zahl satz)
-  | .salzburg => sbgStellplatz satz zahl
-  | .vorarlberg => .betrag (satz * zahl)
-  | .tirol => .betrag (tirolStellplatz satz false zahl)
-  | .burgenland | .kaernten | .steiermark | .oberoesterreich => .keinLandesgesetzGefunden
+  | .wien => wienAusgleich stichtag satz zahl 0
+  | .niederoesterreich => some (.betrag (noeStellplatz zahl satz))
+  | .salzburg => some (sbgStellplatz satz zahl)
+  | .vorarlberg => some (.betrag (satz * zahl))
+  | .tirol => some (.betrag (tirolStellplatz satz false zahl))
+  | .burgenland | .kaernten | .steiermark | .oberoesterreich => some .keinLandesgesetzGefunden
 
 /-! ## Beispiele und Grenzfälle -/
 
@@ -159,16 +169,26 @@ theorem wien_stellplaetze :
     wienStellplaetze 450 70 = none ∧ wienStellplaetze 450 80 = none ∧ wienStellplaetze 450 100 = some 4 ∧ wienStellplaetze 1000 70 = some 7 ∧
     wienStellplaetze 99 100 = some 0 ∧ wienStellplaetze 100 100 = some 1 := by decide
 
-/-- Wien: Bei Einheitssatz 16.320 Euro und zwei fehlenden Stellplätzen (4 gefordert, 2 vorgesehen) 32.640 Euro; der Einheitssatz darf 25.000 Euro nicht überschreiten (Grenze zulässig, ein Cent mehr nicht); sind alle Stellplätze vorgesehen, ist die Abgabe null. -/
+/-- Wien: Bei Einheitssatz 16.320 Euro und zwei fehlenden Stellplätzen (4 gefordert, 2 vorgesehen) 32.640 Euro; der Einheitssatz darf
+seit 14. Dezember 2023 25.000 Euro nicht überschreiten, davor 18.000 Euro (Grenze zulässig, ein Cent mehr nicht); sind alle
+Stellplätze vorgesehen, ist die Abgabe null. Vor 2014 keine Antwort. -/
 theorem wien_einheitssatz :
-    wienAusgleich wienEinheitssatz 4 2 = .betrag 3264000 ∧ wienAusgleich 2500000 3 2 = .betrag 2500000 ∧
-    wienAusgleich 2500001 3 2 = .satzUnzulaessig ∧ wienAusgleich wienEinheitssatz 3 3 = .betrag 0 ∧ wienAusgleich wienEinheitssatz 3 5 = .betrag 0 := by decide
+    wienAusgleich ⟨2026, 1, 1⟩ wienEinheitssatz 4 2 = some (.betrag 3264000) ∧
+    wienAusgleich ⟨2023, 12, 14⟩ 2500000 3 2 = some (.betrag 2500000) ∧
+    wienAusgleich ⟨2023, 12, 14⟩ 2500001 3 2 = some .satzUnzulaessig ∧
+    wienAusgleich ⟨2023, 12, 13⟩ 1800000 3 2 = some (.betrag 1800000) ∧
+    wienAusgleich ⟨2023, 12, 13⟩ 1800001 3 2 = some .satzUnzulaessig ∧
+    wienAusgleich ⟨2014, 1, 1⟩ 100 1 0 = some (.betrag 100) ∧
+    wienAusgleich ⟨2013, 12, 31⟩ 100 1 0 = none ∧
+    wienAusgleich ⟨2026, 1, 1⟩ wienEinheitssatz 3 3 = some (.betrag 0) ∧
+    wienAusgleich ⟨2026, 1, 1⟩ wienEinheitssatz 3 5 = some (.betrag 0) := by decide
 
-/-- Wien: Mehr vorgesehene Stellplätze verringern die Abgabe nie (Monotonie, für alle Zahlen und Sätze unter der Grenze). -/
-theorem wien_ausgleich_monoton (satz g : Nat) {v v' : Nat} (h : v ≤ v') (hs : satz ≤ 2500000) :
-    ∃ a b, wienAusgleich satz g v = .betrag a ∧ wienAusgleich satz g v' = .betrag b ∧ b ≤ a := by
-  have hs' : ¬ 2500000 < satz := by omega
-  refine ⟨fehlend g v * satz, fehlend g v' * satz, by simp [wienAusgleich, hs'], by simp [wienAusgleich, hs'], ?_⟩
+/-- Wien: Mehr vorgesehene Stellplätze verringern die Abgabe nie (Monotonie, für alle Zahlen und Sätze bis zur Grenze am Stichtag). -/
+theorem wien_ausgleich_monoton (stichtag : AustrianLawLean.Grundlagen.Datum) (satz g h' : Nat) {v v' : Nat} (h : v ≤ v')
+    (hh : wienHoechstsatz stichtag = some h') (hs : satz ≤ h') :
+    ∃ a b, wienAusgleich stichtag satz g v = some (.betrag a) ∧ wienAusgleich stichtag satz g v' = some (.betrag b) ∧ b ≤ a := by
+  have hs' : ¬ h' < satz := by omega
+  refine ⟨fehlend g v * satz, fehlend g v' * satz, by simp [wienAusgleich, hh, hs'], by simp [wienAusgleich, hh, hs'], ?_⟩
   exact Nat.mul_le_mul_right _ (by unfold fehlend; omega)
 
 /-- Wien, Baumschutz: ein Ersatzbaum je angefangene 15 cm Stammumfang; 5.000 Euro (Wortlaut) je fehlendem Baum. Ein Baum mit 80 cm Umfang braucht 6 Ersatzbäume (80 durch 15 aufgerundet); 4 gepflanzt: 10.000 Euro; bei einem valorisierten Einheitssatz von 5.150 Euro 10.300 Euro. -/
@@ -219,19 +239,28 @@ theorem tirol_angepasst_nicht_niedriger (w : Nat) : tirolSpielplatz w false ≤ 
 
 /-- Die Stellplatzabgabe je Land: Burgenland, Kärnten, Steiermark und Oberösterreich nicht gefunden (nicht „gibt es nicht“). -/
 theorem stellplatz_laender :
-    stellplatzAbgabe .burgenland 100 2 = .keinLandesgesetzGefunden ∧ stellplatzAbgabe .kaernten 100 2 = .keinLandesgesetzGefunden ∧
-    stellplatzAbgabe .steiermark 100 2 = .keinLandesgesetzGefunden ∧ stellplatzAbgabe .oberoesterreich 100 2 = .keinLandesgesetzGefunden ∧
-    stellplatzAbgabe .niederoesterreich 100 2 = .betrag 200 ∧ stellplatzAbgabe .salzburg 2000001 1 = .satzUnzulaessig := by decide
+    stellplatzAbgabe .burgenland ⟨2026, 1, 1⟩ 100 2 = some .keinLandesgesetzGefunden ∧
+    stellplatzAbgabe .kaernten ⟨2026, 1, 1⟩ 100 2 = some .keinLandesgesetzGefunden ∧
+    stellplatzAbgabe .steiermark ⟨2026, 1, 1⟩ 100 2 = some .keinLandesgesetzGefunden ∧
+    stellplatzAbgabe .oberoesterreich ⟨2026, 1, 1⟩ 100 2 = some .keinLandesgesetzGefunden ∧
+    stellplatzAbgabe .niederoesterreich ⟨2026, 1, 1⟩ 100 2 = some (.betrag 200) ∧
+    stellplatzAbgabe .salzburg ⟨2026, 1, 1⟩ 2000001 1 = some .satzUnzulaessig := by decide
 
 /-! ## Nicht leer, ausgewiesen -/
 
 /-- Nicht leer: In Wien, Niederösterreich, Salzburg, Vorarlberg und Tirol gibt es eine zulässige Stellplatzabgabe mit Betrag (Zahlenbeispiel, Definitionssatz, ausgewiesen). -/
 theorem laender_betrag :
-    stellplatzAbgabe .wien wienEinheitssatz 2 = .betrag 3264000 ∧ stellplatzAbgabe .niederoesterreich 100 2 = .betrag 200 ∧
-    stellplatzAbgabe .salzburg 800000 1 = .betrag 800000 ∧ stellplatzAbgabe .vorarlberg 111000 1 = .betrag 111000 ∧
-    stellplatzAbgabe .tirol 60000 1 = .betrag 1200000 := by decide
+    stellplatzAbgabe .wien ⟨2026, 1, 1⟩ wienEinheitssatz 2 = some (.betrag 3264000) ∧
+    stellplatzAbgabe .niederoesterreich ⟨2026, 1, 1⟩ 100 2 = some (.betrag 200) ∧
+    stellplatzAbgabe .salzburg ⟨2026, 1, 1⟩ 800000 1 = some (.betrag 800000) ∧
+    stellplatzAbgabe .vorarlberg ⟨2026, 1, 1⟩ 111000 1 = some (.betrag 111000) ∧
+    stellplatzAbgabe .tirol ⟨2026, 1, 1⟩ 60000 1 = some (.betrag 1200000) := by decide
 
 /-- Wien: 99 m² ergeben auch in Zone 1 null, 10 000 m² in Zone 3 hundert. -/
 example : wienStellplaetze 99 70 = some 0 ∧ wienStellplaetze 10000 100 = some 100 := by decide
+
+-- Stellplatzabgabe je Land: Niederösterreich und Vorarlberg rechnen Zahl mal Satz.
+example : stellplatzAbgabe .niederoesterreich ⟨2026, 1, 1⟩ 1500 3 = some (.betrag 4500) ∧
+    stellplatzAbgabe .vorarlberg ⟨2026, 1, 1⟩ 100 3 = some (.betrag 300) := by decide
 
 end AustrianLawLean.GemeindeAbg.Ausgleichsabgaben
