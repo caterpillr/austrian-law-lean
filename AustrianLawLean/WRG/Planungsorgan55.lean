@@ -75,6 +75,15 @@ Abgefragt am 26. 12. 2026. Justiz: `WRG §55`, `WRG §55a`, `WRG §55b`, je 0 Tr
 
 ## Spannungen
 
+### Eine negative Stellungnahme des Planungsorgans führt nur dann zur Versagung, wenn sie fehlende Voraussetzungen dartut
+**Art:** Ergänzung
+
+**Wortlaut:** § 55 Abs 5 Satz 1 WRG „Das wasserwirtschaftliche Planungsorgan ist in allen Verfahren nach diesem Bundesgesetz sowie nach dem Mineralrohstoffgesetz, dem Eisenbahnrecht, dem Schiffahrtsrecht, dem Gewerberecht, dem Rohrleitungsrecht, dem Forstrecht und dem Abfallrecht des Bundes, durch die wasserwirtschaftliche Interessen berührt werden, zu hören.“ (`NOR40152038`)
+
+**Rechtsprechung:** VwGH 2006/07/0032, 6. 7. 2006 (`ECLI:AT:VWGH:2006:2006070032.X05`, ebenso 2007/07/0095): »Eine negative Stellungnahme des wasserwirtschaftlichen Planungsorgans kann nur dann zur Versagung der Bewilligung oder zur Abweisung des Wiederverleihungsantrages führen, wenn darin dargetan wird, dass die Voraussetzungen für die Genehmigung des Vorhabens bzw. die Wiederverleihungsvoraussetzungen nicht erfüllt sind, insbesondere, dass die Verwirklichung des Vorhabens öffentliche Interessen im Sinne des § 105 WRG 1959 beeinträchtigen würde.«
+
+**Modell:** Das Modell rechnet nur, ob das Organ zu hören ist und ob es Partei ist, nicht das Gewicht seiner Stellungnahme. Für Antragsteller heißt das: Ein bloßes Nein des Organs genügt nicht.
+
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Fehlende Anzeige nach § 55 Abs 4:** Der Satz gebietet die Anzeige vor Befassung der Behörde, nennt aber keine Folge (weder Zurückweisung noch Verlust von Rechten); das Modell gibt die Verletzung der Pflicht aus und lässt die Folge offen (`versaeumt_folge_nicht_geregelt`).
@@ -83,6 +92,7 @@ Abgefragt am 26. 12. 2026. Justiz: `WRG §55`, `WRG §55a`, `WRG §55b`, je 0 Tr
 ## Annahmen
 
 * Die Daten sind Kalendertage; die Anzeige ist am Tag ihres Einlangens beim Planungsorgan erstattet. Die Form der Anzeige (‚unter Darlegung der Grundzüge‘) prüft das Modell nicht.
+* Die Anhörung nach Abs 5 Satz 1 wird ab dem 22. Dezember 2003 gerechnet (die im RIS zu diesem Tag gelesene Fassung sagt ‚zu hören‘, die zum 1. Jänner 1999 ‚in Kenntnis zu setzen‘); davor keine Antwort.
 * Die Parteistellung nach Abs 5 wird für Bescheide ab dem 1. Jänner 2014 gerechnet (seit dann gilt die Fassung `NOR40152038`); davor keine Antwort.
 * Ob ein Verfahren ‚wasserrechtliche Bestimmungen mitanwendet‘ und ob wasserwirtschaftliche Interessen berührt sind, sind Eingaben.
 
@@ -197,16 +207,18 @@ inductive Anhoerung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 55 Abs 5 Satz 1 WRG: Ist das Planungsorgan zu hören? In allen Verfahren nach dem WRG und den aufgezählten Gesetzen, durch die wasserwirtschaftliche Interessen berührt werden.
+/-- § 55 Abs 5 Satz 1 WRG: Ist das Planungsorgan zu hören? In allen Verfahren nach dem WRG und den aufgezählten Gesetzen, durch die wasserwirtschaftliche Interessen berührt werden. `tag`: Tag des
+    Verfahrens. Vor dem 22. Dezember 2003 (Stichtag der im RIS gelesenen Fassung) keine Antwort; die Fassung von 1999 verlangte nur, das Organ in Kenntnis zu setzen.
     @key p55/abs5/satz1 -/
-def anhoerung (g : Gesetz) (interessenBeruehrt : Wertung) : Anhoerung :=
-  match g with
-  | .anderes => .nichtNachSatz1
-  | _ =>
-      match interessenBeruehrt with
-      | .ja => .angeordnet
-      | .nein => .nichtNachSatz1
-      | .offen => .offen
+def anhoerung (tag : Datum) (g : Gesetz) (interessenBeruehrt : Wertung) : Option Anhoerung :=
+  if Datum.lt tag ⟨2003, 12, 22⟩ then none
+  else some (match g with
+    | .anderes => .nichtNachSatz1
+    | _ =>
+        match interessenBeruehrt with
+        | .ja => .angeordnet
+        | .nein => .nichtNachSatz1
+        | .offen => .offen)
 
 /-- Antwort zu Parteistellung, Beschwerde an das Verwaltungsgericht und Revision nach § 55 Abs 5 Satz 2 und 3. -/
 inductive Parteistellung where
@@ -251,10 +263,11 @@ theorem versaeumt_folge_nicht_geregelt :
     anzeige true (some ⟨2026, 3, 3⟩) (some ⟨2026, 3, 2⟩) = .versaeumtFolgeNichtGeregelt ∧ anzeige true none (some ⟨2026, 3, 2⟩) = .versaeumtFolgeNichtGeregelt := by
   decide
 
-/-- Gehört wird das Planungsorgan in den aufgezählten Verfahren, wenn wasserwirtschaftliche Interessen berührt sind. -/
+/-- Gehört wird das Planungsorgan in den aufgezählten Verfahren, wenn wasserwirtschaftliche Interessen berührt sind; vor dem 22. Dezember 2003 keine Antwort. -/
 theorem wrg_anhoerung_beispiele :
-    anhoerung .wrg .ja = .angeordnet ∧ anhoerung .aufgezaehlt .ja = .angeordnet ∧ anhoerung .aufgezaehlt .nein = .nichtNachSatz1 ∧
-    anhoerung .aufgezaehlt .offen = .offen ∧ anhoerung .anderes .ja = .nichtNachSatz1 := by
+    anhoerung ⟨2026, 3, 1⟩ .wrg .ja = some .angeordnet ∧ anhoerung ⟨2026, 3, 1⟩ .aufgezaehlt .ja = some .angeordnet ∧ anhoerung ⟨2026, 3, 1⟩ .aufgezaehlt .nein = some .nichtNachSatz1 ∧
+    anhoerung ⟨2026, 3, 1⟩ .aufgezaehlt .offen = some .offen ∧ anhoerung ⟨2026, 3, 1⟩ .anderes .ja = some .nichtNachSatz1 ∧
+    anhoerung ⟨2003, 12, 22⟩ .wrg .ja = some .angeordnet ∧ anhoerung ⟨2003, 12, 21⟩ .wrg .ja = none := by
   decide
 
 /-- Der Landeshauptmann als Behörde schließt die Parteistellung aus, auch in WRG-Verfahren. -/

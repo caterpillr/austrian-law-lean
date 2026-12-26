@@ -63,6 +63,7 @@ Abgefragt am 26. 12. 2026. Justiz: `WRG §55g` und `WRG §55p` je 0 Treffer. VwG
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚unbeschadet bestehender Rechte‘ (§ 55g Abs 1 Z 1):** Ob ein Regionalprogramm die Wiederverleihung eines bestehenden Rechts berühren kann, sagt der Text nicht; das Modell rechnet dazu nichts.
+* **‚höchstens zehn Jahre‘ (§ 55g Abs 1 Z 2):** Ob der zehnte Jahrestag noch darunter fällt, ist eine Zählweise; das Modell zählt ihn mit.
 * **‚Abs. 1und 2‘ (§ 55g Abs 1 Z 3):** Das Leerzeichen fehlt schon im BGBl I 2003/82; ohne Folge für den Inhalt.
 
 ## Annahmen
@@ -83,7 +84,6 @@ Abgefragt am 26. 12. 2026. Justiz: `WRG §55g` und `WRG §55p` je 0 Treffer. VwG
 
 * @nicht-modelliert p55p/abs1/satz1: Ziel, Inhalt und Antragsverfahren des Nitrat-Aktionsprogramms: Verordnungsauftrag
 * @nicht-modelliert p55p/abs1/satz2: Ziel, Inhalt und Antragsverfahren des Nitrat-Aktionsprogramms: Verordnungsauftrag
-* @nicht-modelliert p55p/abs1/satz4: Ziel, Inhalt und Antragsverfahren des Nitrat-Aktionsprogramms: Verordnungsauftrag
 * @nicht-modelliert p55p/abs2/satz2: Ziel, Inhalt und Antragsverfahren des Nitrat-Aktionsprogramms: Verordnungsauftrag
 * @nicht-modelliert p55p/abs2/satz3: Ziel, Inhalt und Antragsverfahren des Nitrat-Aktionsprogramms: Verordnungsauftrag
 * @nicht-modelliert p55g/abs1/z1/satz2: Inhalt der Programme (Aufzählung), Auftrag an die Behörde; keine Rechtsfolge für Einzelne ohne die Verordnung
@@ -92,7 +92,6 @@ Abgefragt am 26. 12. 2026. Justiz: `WRG §55g` und `WRG §55p` je 0 Treffer. VwG
 * @nicht-modelliert p55g/abs1/z1/litc: Inhalt der Programme (Aufzählung), Auftrag an die Behörde; keine Rechtsfolge für Einzelne ohne die Verordnung
 * @nicht-modelliert p55g/abs1/z1/litd: Inhalt der Programme (Aufzählung), Auftrag an die Behörde; keine Rechtsfolge für Einzelne ohne die Verordnung
 * @nicht-modelliert p55g/abs1/z1/lite: Inhalt der Programme (Aufzählung), Auftrag an die Behörde; keine Rechtsfolge für Einzelne ohne die Verordnung
-* @nicht-modelliert p55g/abs3/satz4: Inhalt der Programme (Aufzählung), Auftrag an die Behörde; keine Rechtsfolge für Einzelne ohne die Verordnung
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -149,13 +148,14 @@ inductive Frist where
   | nichtNachZ2
   deriving DecidableEq, Repr
 
-/-- § 55g Abs 1 Z 2 WRG: Fristen zur Anpassung an den Stand der Technik für bestehende Anlagen, die schon einmal angepasst haben; höchstens zehn Jahre.
+/-- § 55g Abs 1 Z 2 WRG: Fristen zur Anpassung an den Stand der Technik für bestehende Anlagen, die schon einmal angepasst haben; höchstens zehn Jahre. Lesart: Ein Ende am zehnten Jahrestag des Beginns zählt noch als zehn Jahre. Liegt das Ende vor dem Beginn, keine Antwort.
     @key p55g/abs1/z2/satz1
     @key p55g/abs1/z2/satz2 -/
-def uebergangsfrist (bestehendeAnlage schonEinmalAngepasst : Bool) (beginn ende : Datum) : Frist :=
-  if !(bestehendeAnlage && schonEinmalAngepasst) then .nichtNachZ2
-  else if Datum.le ende (beginn.plusJahre 10) then .zulaessig
-  else .zuLang
+def uebergangsfrist (bestehendeAnlage schonEinmalAngepasst : Bool) (beginn ende : Datum) : Option Frist :=
+  if Datum.lt ende beginn then none
+  else some (if !(bestehendeAnlage && schonEinmalAngepasst) then .nichtNachZ2
+    else if Datum.le ende (beginn.plusJahre 10) then .zulaessig
+    else .zuLang)
 
 /-- Ergebnis der Prüfung nach § 55g Abs 3 Satz 1 und 2. -/
 inductive Bescheidergebnis where
@@ -203,6 +203,36 @@ def beschwerde55g (partei : Parteistellung) (widerspruchProgramm : Wertung) (nac
   | .nein => .nichtWegenWiderspruchs
   | .offen => .offen
 
+/-- § 55g Abs 3 Satz 4 WRG: Kann das Planungsorgan gegen das Erkenntnis eines Verwaltungsgerichts Revision an den Verwaltungsgerichtshof erheben? Nur im Rahmen seiner Parteistellung.
+    @key p55g/abs3/satz4 -/
+def revision55g (partei : Parteistellung) (erkenntnisEinesVerwaltungsgerichts : Bool) : Wertung :=
+  if !erkenntnisEinesVerwaltungsgerichts then .nein
+  else match partei with
+    | .parteiBeschwerdeRevision => .ja
+    | .nichtNachAbs5 => .nein
+    | .offen => .offen
+
+/-- Ob ein Betrieb ein Aktionsprogramm nach § 55p einhält. -/
+inductive Einhaltung where
+  | eingehalten
+  | verletzt
+  /-- Das Programm verlangt das nicht. -/
+  | nichtGeregelt
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 55p Abs 1 Satz 4 WRG: Die Programme sind allgemein im öffentlichen Interesse einzuhalten. `vomProgrammVerlangt`: Verlangt ein Programm (Verordnung) die Maßnahme? `befolgt`: Wird sie befolgt?
+    @key p55p/abs1/satz4 -/
+def programmEinhaltung55p (vomProgrammVerlangt befolgt : Wertung) : Einhaltung :=
+  match vomProgrammVerlangt with
+  | .nein => .nichtGeregelt
+  | .offen => .offen
+  | .ja =>
+      match befolgt with
+      | .ja => .eingehalten
+      | .nein => .verletzt
+      | .offen => .offen
+
 /-- Ergebnis zur Stickstoffmenge nach § 55p. -/
 inductive Stickstoff where
   /-- Höchstens 170 Kilogramm; andere Regeln (etwa §§ 32, 34, 33f) sind damit nicht geprüft. -/
@@ -235,10 +265,21 @@ theorem wrg_programmpflicht :
     programmpflicht .ja .nein = .zuErlassen ∧ programmpflicht .nein .ja = .zuErlassen ∧ programmpflicht .nein .nein = .nichtNachAbs1 ∧
     programmpflicht .nein .offen = .offen := by decide
 
-/-- Zehn Jahre sind noch zulässig, ein Tag mehr ist zu lang. -/
+/-- Zehn Jahre sind noch zulässig, ein Tag mehr ist zu lang; ein Ende vor dem Beginn gibt keine Antwort. -/
 theorem wrg_uebergangsfrist_grenze :
-    uebergangsfrist true true ⟨2027, 1, 1⟩ ⟨2037, 1, 1⟩ = .zulaessig ∧ uebergangsfrist true true ⟨2027, 1, 1⟩ ⟨2037, 1, 2⟩ = .zuLang ∧
-    uebergangsfrist true false ⟨2027, 1, 1⟩ ⟨2040, 1, 1⟩ = .nichtNachZ2 ∧ uebergangsfrist false true ⟨2027, 1, 1⟩ ⟨2040, 1, 1⟩ = .nichtNachZ2 := by decide
+    uebergangsfrist true true ⟨2027, 1, 1⟩ ⟨2037, 1, 1⟩ = some .zulaessig ∧ uebergangsfrist true true ⟨2027, 1, 1⟩ ⟨2037, 1, 2⟩ = some .zuLang ∧
+    uebergangsfrist true false ⟨2027, 1, 1⟩ ⟨2040, 1, 1⟩ = some .nichtNachZ2 ∧ uebergangsfrist false true ⟨2027, 1, 1⟩ ⟨2040, 1, 1⟩ = some .nichtNachZ2 ∧
+    uebergangsfrist true true ⟨2027, 1, 1⟩ ⟨2026, 12, 31⟩ = none ∧ uebergangsfrist true true ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ = some .zulaessig := by decide
+
+/-- Revision nur als Partei und nur gegen ein Erkenntnis eines Verwaltungsgerichts. -/
+theorem wrg_revision55g :
+    revision55g .parteiBeschwerdeRevision true = .ja ∧ revision55g .parteiBeschwerdeRevision false = .nein ∧ revision55g .nichtNachAbs5 true = .nein ∧
+    revision55g .offen true = .offen ∧ revision55g .offen false = .nein := by decide
+
+/-- Was ein Programm verlangt, ist zu befolgen; was es nicht verlangt, regelt es nicht. -/
+theorem wrg_programm55p_einhalten :
+    programmEinhaltung55p .ja .ja = .eingehalten ∧ programmEinhaltung55p .ja .nein = .verletzt ∧ programmEinhaltung55p .nein .nein = .nichtGeregelt ∧
+    programmEinhaltung55p .offen .ja = .offen ∧ programmEinhaltung55p .ja .offen = .offen := by decide
 
 /-- Ohne Überwiegen ist ein Vorhaben gegen das Regionalprogramm unzulässig; mit Überwiegen steht § 55g nicht entgegen. -/
 theorem bewilligung55g_ueberwiegen_noetig :

@@ -1,5 +1,5 @@
 import AustrianLawLean.WRG.Planungszyklus55c
-import AustrianLawLean.WRG.Anlagen
+import AustrianLawLean.WRG.BautenAmWasser38
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
@@ -142,7 +142,7 @@ Abgefragt am 26. 12. 2026. Justiz: `WRG §55j` bis `WRG §55n`, je 0 Treffer. Vw
 ## Annahmen
 
 * Die Stellungnahmefrist läuft sechs Monate ab dem Veröffentlichungstag (gleiche Zahl im sechsten Folgemonat, sonst Monatsletzter). Rückt das Ende an einem freien Tag, gilt § 33 Abs 2 AVG als eine Lesart; die andere lässt es stehen.
-* Die Fassungen: § 55m seit 31. März 2011 (davor keine Antwort). Der Zeitraum vom 22. März bis 30. April 2020: Das Verwaltungsrechtliche COVID-19-Begleitgesetz unterbrach Fristen ‚in anhängigen behördlichen Verfahren‘ (§ 1 Abs 1) und hemmte Fristen für verfahrenseinleitende Anträge, Entscheidungs- und Verjährungsfristen (§ 2 Abs 1); eine Stellungnahme im Verordnungsverfahren nennt es nicht. Weil das Modell das nicht entschieden annimmt, gibt es dort nach dem rechnerischen Ende `offen`.
+* Die Fassungen: § 55m seit 31. März 2011 (davor keine Antwort). § 55n seit 1. Juli 2004 (§ 145a Abs 6 Satz 1), davor keine Antwort zu Beteiligung und Umweltbericht; für Programme nach §§ 33d, 33f und 54 gelten § 55n Abs 1 bis 5 sinngemäß (Satz 2). Der Zeitraum vom 22. März bis 30. April 2020: Das Verwaltungsrechtliche COVID-19-Begleitgesetz unterbrach Fristen ‚in anhängigen behördlichen Verfahren‘ (§ 1 Abs 1) und hemmte Fristen für verfahrenseinleitende Anträge, Entscheidungs- und Verjährungsfristen (§ 2 Abs 1); eine Stellungnahme im Verordnungsverfahren nennt es nicht. Weil das Modell das nicht entschieden annimmt, gibt es dort nach dem rechnerischen Ende `offen`.
 * Die Wertungen ‚signifikant‘, ‚besondere‘ Siedlungs- oder Nutzungsdichte und ‚Häufigkeit oder Intensität‘ sind Eingaben. Die Legaldefinition des § 55j Abs 2 wird als abschließend gelesen.
 * Die Szenarien sind Modelle über Jährlichkeiten; das Modell sagt nicht, wo ein Grundstück liegt.
 
@@ -177,7 +177,6 @@ Abgefragt am 26. 12. 2026. Justiz: `WRG §55j` bis `WRG §55n`, je 0 Treffer. Vw
 * @nicht-modelliert p55m/abs1/satz3: Veröffentlichung und Verfahrensauftrag an die Behörde; der Anspruch auf Hintergrunddokumente hängt nur am Antrag
 * @nicht-modelliert p55m/abs1a: Veröffentlichung und Verfahrensauftrag an die Behörde; der Anspruch auf Hintergrunddokumente hängt nur am Antrag
 * @nicht-modelliert p55m/abs2/satz2: Veröffentlichung und Verfahrensauftrag an die Behörde; der Anspruch auf Hintergrunddokumente hängt nur am Antrag
-* @nicht-modelliert p55m/abs3: Veröffentlichung und Verfahrensauftrag an die Behörde; der Anspruch auf Hintergrunddokumente hängt nur am Antrag
 * @nicht-modelliert p55m/abs4/satz1: Veröffentlichung und Verfahrensauftrag an die Behörde; der Anspruch auf Hintergrunddokumente hängt nur am Antrag
 * @nicht-modelliert p55m/abs4/z1: Veröffentlichung und Verfahrensauftrag an die Behörde; der Anspruch auf Hintergrunddokumente hängt nur am Antrag
 * @nicht-modelliert p55m/abs4/z2: Veröffentlichung und Verfahrensauftrag an die Behörde; der Anspruch auf Hintergrunddokumente hängt nur am Antrag
@@ -341,11 +340,13 @@ def imFruehjahr2020 (veroeffentlichung ende : Datum) : Bool :=
 
 /-- § 55m Abs 2 Satz 1 WRG: Ist die Stellungnahme innerhalb der sechs Monate ab Veröffentlichung? Schriftlich. `einlangen` ist der Tag des Einlangens, `aufgegeben` der Tag
     der Postaufgabe (oder `none`). Die Antwort ist `offen`, wo ein Ende an einem freien Tag, die Postaufgabe oder der Frühjahrszeitraum 2020 den Ausschlag gäbe. Gilt nach
-    Abs 1b auch für die Hochwasserrisikomanagementpläne. Vor dem 31. März 2011 keine Antwort.
+    Abs 1b auch für die Hochwasserrisikomanagementpläne. Vor dem 31. März 2011, bei Einlangen vor der Veröffentlichung oder Postaufgabe nach dem Einlangen keine Antwort.
     @key p55m/abs1b
     @key p55m/abs2/satz1 -/
 def stellungnahme (veroeffentlichung einlangen : Datum) (aufgegeben : Option Datum) (schriftlich : Bool) : Option Wertung :=
   if Datum.lt veroeffentlichung ⟨2011, 3, 31⟩ then none
+  else if Datum.lt einlangen veroeffentlichung then none
+  else if (aufgegeben.map (fun a => Datum.lt einlangen a)).getD false then none
   else if !schriftlich then some .nein
   else
     let ende := veroeffentlichung.plusMonate 6
@@ -358,12 +359,19 @@ def stellungnahme (veroeffentlichung einlangen : Datum) (aufgegeben : Option Dat
             | some a => if Datum.le a (fristendeAvg33 ende) then .offen else .nein
             | none => .nein)
 
+/-- § 55m Abs 3 WRG: Ist Zugang zu Hintergrunddokumenten zu gewähren? Auf Antrag, zu jenen, die als Grundlage für den Entwurf des Nationalen Gewässerbewirtschaftungsplans herangezogen wurden.
+    @key p55m/abs3 -/
+def zugangHintergrund55m (antrag : Bool) (grundlageDesEntwurfs : Wertung) : Wertung :=
+  if antrag then grundlageDesEntwurfs else .nein
+
 /-- § 55n Abs 3 Satz 1 WRG: Dauert das Beteiligungsverfahren zu einem anderen wasserwirtschaftlichen Plan mindestens sechs Wochen? Bei 41 Tagen Abstand hängt es an der Zählweise.
+    § 55n gilt seit 1. Juli 2004 (§ 145a Abs 6 Satz 1); für Programme nach §§ 33d, 33f und 54 ist er sinngemäß anzuwenden (Satz 2). Davor keine Antwort.
     @key p55n/abs3/satz1 -/
-def sechsWochenBeteiligung (beginn ende : Datum) : Wertung :=
-  if beginn.toTag + 42 ≤ ende.toTag then .ja
-  else if ende.toTag < beginn.toTag + 41 then .nein
-  else .offen
+def sechsWochenBeteiligung (beginn ende : Datum) : Option Wertung :=
+  if Datum.lt beginn ⟨2004, 7, 1⟩ then none
+  else some (if beginn.toTag + 42 ≤ ende.toTag then .ja
+    else if ende.toTag < beginn.toTag + 41 then .nein
+    else .offen)
 
 /-- Ob ein Umweltbericht auszuarbeiten oder anzuschließen ist. -/
 inductive Umweltbericht where
@@ -374,20 +382,22 @@ inductive Umweltbericht where
   deriving DecidableEq, Repr
 
 /-- §§ 55m Abs 5 und 55n Abs 1 WRG: Den Entwürfen des Nationalen Gewässerbewirtschaftungsplans ist ein Umweltbericht anzuschließen, soweit der Plan die Angaben nicht enthält;
-    bei anderen wasserwirtschaftlichen Plänen ist er bei voraussichtlich erheblichen Umweltauswirkungen auszuarbeiten.
+    bei anderen wasserwirtschaftlichen Plänen ist er bei voraussichtlich erheblichen Umweltauswirkungen auszuarbeiten; das gilt sinngemäß für Programme nach §§ 33d, 33f und 54 (§ 145a Abs 6 Satz 2).
+    `tag`: Tag der Planerstellung; vor dem 1. Juli 2004 (§ 145a Abs 6 Satz 1) keine Antwort.
     @key p55m/abs5/satz1
     @key p55n/abs1/satz1 -/
-def umweltbericht (nationalerPlan : Bool) (planEnthaeltAngaben erheblicheAuswirkungen : Wertung) : Umweltbericht :=
-  if nationalerPlan then
-    match planEnthaeltAngaben with
-    | .ja => .imPlanEnthalten
-    | .nein => .noetig
-    | .offen => .offen
-  else
-    match erheblicheAuswirkungen with
-    | .ja => .noetig
-    | .nein => .nichtNachDiesenBestimmungen
-    | .offen => .offen
+def umweltbericht (tag : Datum) (nationalerPlan : Bool) (planEnthaeltAngaben erheblicheAuswirkungen : Wertung) : Option Umweltbericht :=
+  if Datum.lt tag ⟨2004, 7, 1⟩ then none
+  else some (if nationalerPlan then
+      match planEnthaeltAngaben with
+      | .ja => .imPlanEnthalten
+      | .nein => .noetig
+      | .offen => .offen
+    else
+      match erheblicheAuswirkungen with
+      | .ja => .noetig
+      | .nein => .nichtNachDiesenBestimmungen
+      | .offen => .offen)
 
 /-- Ein Risikogebiet braucht eine Nutzung nach Z 1 und die Folgen nach Z 2. -/
 theorem risikogebiet_braucht_beides :
@@ -400,7 +410,7 @@ theorem risikogebiet_braucht_beides :
 /-- Die Stufe mit 30 Jahren hat dieselbe Jährlichkeit wie das Hochwasserabflussgebiet des § 38 Abs 3. -/
 theorem wrg_hochwasser_hoch_ist_hqdreissig :
     intervallPasst .hoch 30 false = true ∧ intervallPasst .hoch 31 false = false ∧
-    AustrianLawLean.WRG.Anlagen.imHochwasserabflussgebiet 30 = true ∧ AustrianLawLean.WRG.Anlagen.imHochwasserabflussgebiet 31 = false := by
+    AustrianLawLean.WRG.BautenAmWasser38.imHochwasserabflussgebiet 30 = true ∧ AustrianLawLean.WRG.BautenAmWasser38.imHochwasserabflussgebiet 31 = false := by
   decide
 
 /-- Mittel heißt mindestens 100 Jahre, niedrig 300 Jahre oder ein Extremereignis. -/
@@ -447,16 +457,31 @@ theorem wrg_stellungnahme_2020 :
     stellungnahme ⟨2019, 9, 22⟩ ⟨2020, 4, 10⟩ none true = some .offen ∧ stellungnahme ⟨2019, 9, 21⟩ ⟨2020, 4, 10⟩ none true = some .nein := by
   decide
 
-/-- Sechs Wochen: 42 Tage Abstand genügen, 40 nicht, bei 41 offen. -/
+/-- Sechs Wochen: 42 Tage Abstand genügen, 40 nicht, bei 41 offen; vor dem 1. Juli 2004 keine Antwort. -/
 theorem wrg_sechs_wochen :
-    sechsWochenBeteiligung ⟨2027, 1, 1⟩ ⟨2027, 2, 12⟩ = .ja ∧ sechsWochenBeteiligung ⟨2027, 1, 1⟩ ⟨2027, 2, 11⟩ = .offen ∧
-    sechsWochenBeteiligung ⟨2027, 1, 1⟩ ⟨2027, 2, 10⟩ = .nein := by
+    sechsWochenBeteiligung ⟨2027, 1, 1⟩ ⟨2027, 2, 12⟩ = some .ja ∧ sechsWochenBeteiligung ⟨2027, 1, 1⟩ ⟨2027, 2, 11⟩ = some .offen ∧
+    sechsWochenBeteiligung ⟨2027, 1, 1⟩ ⟨2027, 2, 10⟩ = some .nein ∧ sechsWochenBeteiligung ⟨2004, 7, 1⟩ ⟨2004, 8, 12⟩ = some .ja ∧
+    sechsWochenBeteiligung ⟨2004, 6, 30⟩ ⟨2004, 9, 1⟩ = none := by
   decide
 
-/-- Umweltbericht beim Nationalen Plan, soweit nicht im Plan; sonst nur bei erheblichen Auswirkungen. -/
+/-- Umweltbericht beim Nationalen Plan, soweit nicht im Plan; sonst nur bei erheblichen Auswirkungen; vor dem 1. Juli 2004 keine Antwort. -/
 theorem wrg_umweltbericht_beispiele :
-    umweltbericht true .nein .nein = .noetig ∧ umweltbericht true .ja .ja = .imPlanEnthalten ∧ umweltbericht false .nein .ja = .noetig ∧
-    umweltbericht false .nein .nein = .nichtNachDiesenBestimmungen ∧ umweltbericht false .ja .offen = .offen := by
+    umweltbericht ⟨2026, 1, 1⟩ true .nein .nein = some .noetig ∧ umweltbericht ⟨2026, 1, 1⟩ true .ja .ja = some .imPlanEnthalten ∧
+    umweltbericht ⟨2026, 1, 1⟩ false .nein .ja = some .noetig ∧ umweltbericht ⟨2026, 1, 1⟩ false .nein .nein = some .nichtNachDiesenBestimmungen ∧
+    umweltbericht ⟨2026, 1, 1⟩ false .ja .offen = some .offen ∧ umweltbericht ⟨2004, 7, 1⟩ true .nein .nein = some .noetig ∧
+    umweltbericht ⟨2004, 6, 30⟩ true .nein .nein = none := by
+  decide
+
+/-- Zugang zu den Hintergrunddokumenten nur auf Antrag und nur zu den herangezogenen. -/
+theorem wrg_zugang_hintergrund55m :
+    zugangHintergrund55m true .ja = .ja ∧ zugangHintergrund55m false .ja = .nein ∧ zugangHintergrund55m true .nein = .nein ∧ zugangHintergrund55m true .offen = .offen := by
+  decide
+
+/-- Ein Einlangen vor der Veröffentlichung oder eine Postaufgabe nach dem Einlangen gibt es nicht. -/
+theorem wrg_stellungnahme_unmoeglich :
+    stellungnahme ⟨2027, 1, 15⟩ ⟨2026, 1, 1⟩ none true = none ∧ stellungnahme ⟨2027, 1, 15⟩ ⟨2027, 1, 14⟩ none true = none ∧
+    stellungnahme ⟨2027, 1, 15⟩ ⟨2027, 1, 15⟩ none true = some .ja ∧ stellungnahme ⟨2027, 1, 15⟩ ⟨2027, 3, 1⟩ (some ⟨2027, 3, 2⟩) true = none ∧
+    stellungnahme ⟨2027, 1, 15⟩ ⟨2027, 3, 1⟩ (some ⟨2027, 3, 1⟩) true = some .ja := by
   decide
 
 /-- § 55m Abs 4: Bei Beginn am 22. Dezember 2009 liegen die Klammerdaten von Z 1 und Z 2 nicht bei drei und zwei Jahren davor. -/

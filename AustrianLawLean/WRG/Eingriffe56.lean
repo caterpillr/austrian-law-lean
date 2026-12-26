@@ -1,5 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
-import AustrianLawLean.WRG.Anlagen
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # §§ 56 bis 59i WRG: Pumpversuche, gewässerkundliche Daten und Verzeichnisse
@@ -221,7 +221,7 @@ Abgefragt am 26. 12. 2026. Justiz: `WRG §56` 2 Treffer, `WRG §57` bis `WRG §5
 * **§ 56 (Strafe), VwGH 2008/07/0180** (30. 9. 2010, `ECLI:AT:VWGH:2010:2008070180.X01`): »Als strafbarer Täter iSd § 137 Abs. 1 Z 16 WRG 1959 kommt jede Person in Betracht, die einen nach § 56 bewilligungspflichtigen vorübergehenden Eingriff in den Wasserhaushalt vornimmt oder durch andere Personen vornehmen lässt« Strafen: `WRG.Strafen`.
 * **§ 56 (Strafe), VwGH 92/07/0187** (29. 6. 1995, `ECLI:AT:VWGH:1995:1992070187.X01`): »kann ein Verstoß gegen eine Bewilligungspflicht vorsehende Verwaltungsvorschriften wie vorliegendenfalls jener des § 56 WRG verwaltungsstrafrechtlich nicht mehr dem Auftraggeber, sondern nur noch dem beauftragten Unternehmen zugerechnet werden.« Zur Zurechnung im Strafrecht; nicht modelliert.
 * **§ 56 (Verfahren), VwGH 89/07/0020** (12. 12. 1989) und VwGH 94/07/0112 Rechtssatz X01: zu Verhandlung und Einwendungen, nicht modelliert.
-* **§ 58 Abs 2, VwGH 1654/67** (27. 9. 1968, `ECLI:AT:VWGH:1968:1967001654.X09`): »Auf Grund der Bestimmung des § 58 Abs 2 WRG 1959 kann nur die Duldung amtlicher Maßnahmen der Gewässerkunde vorgeschrieben werden« Eingabe `amtlich`; zur heutigen Fassung (seit 1. Oktober 1997) nicht geprüft, der Wortlaut ‚zur Förderung Gewässerkunde‘ nennt keine Amtlichkeit.
+* **§ 58 Abs 2, VwGH 1654/67** (27. 9. 1968, `ECLI:AT:VWGH:1968:1967001654.X09`): »Auf Grund der Bestimmung des § 58 Abs 2 WRG 1959 kann nur die Duldung amtlicher Maßnahmen der Gewässerkunde vorgeschrieben werden« Eingabe `amtlicheMassnahme` (bei nicht amtlicher Maßnahme `offen`); zur heutigen Fassung (seit 1. Oktober 1997) nicht geprüft, der Wortlaut ‚zur Förderung Gewässerkunde‘ nennt keine Amtlichkeit.
 * **§ 58 Abs 2, VwGH 1654/67** (27. 9. 1968, `ECLI:AT:VWGH:1968:1967001654.X10`): »Eine Person die lediglich ihr Grundwasser nach Maßgabe des § 10 Abs 1 WRG 1959 benützt ist kein Wasserberechtigter im Sinne des § 58 Abs 2 legcit.« Eingabe `wasserberechtigt`.
 
 ## Spannungen
@@ -230,27 +230,26 @@ Abgefragt am 26. 12. 2026. Justiz: `WRG §56` 2 Treffer, `WRG §57` bis `WRG §5
 
 * **§ 59e Abs 2 Z 4:** Die geltende Fassung im RIS beginnt mit ‚Der den Zeitraum‘; BGBl I 2003/82 hat an derselben Stelle ‚für den Zeitraum‘ (damals lit d; BGBl I 2006/123 änderte nur die Gliederung). Eine Abweichung des RIS-Textes, nicht des BGBl. Ohne Rechtsfolge für Einzelne.
 * **§ 57:** Die Anzeigepflicht nennt weder eine Frist noch eine Untersagung.
+* **§ 58 Abs 2, Amtlichkeit:** Der Wortlaut nennt sie nicht, VwGH 1654/67 (zu einer früheren Fassung) verlangt sie; das Modell gibt ohne amtliche Maßnahme `offen`.
 
 ## Annahmen
 
 * Ob etwas ein Versuch ist, ob eine Beeinträchtigung oder Verletzung zu befürchten ist, ob etwas zumutbar, erforderlich oder begründet ist, sind Wertungen.
 * § 59a Abs 5 Schlussteil (Formblatt): ob die Übermittlung des Formblatts zur Voraussetzung der Datenpflicht gehört, sagt der Text nicht; fehlt es, gibt das Modell `offen`.
+* § 72 Abs 2 sinngemäß (§ 58 Abs 3): Ob die Frist eine materielle oder eine verfahrensrechtliche ist, ist nicht geklärt; das Ende an einem Samstag, Sonntag oder Feiertag wird nach Art 5 EuFrÜb und nach § 33 Abs 2 AVG gerechnet, bei Abweichung `offen`. Hilft nur die Aufgabe zur Post oder berührt der Lauf die Zeit vom 22. März bis 30. April 2020, ebenfalls `offen`. Vor dem 1. Jänner 2000 ist das Ergebnis `offen`.
 * § 59 Abs 4 Satz 1: Der Zugang zu den Daten steht jedermann nach Maßgabe des UIG und des Datenschutzgesetzes frei; diese Maßstäbe rechnet das Modul nicht.
 
 ## Befunde
 
-* **Befund in Alltagssprache (`karte_begruendet_nichts`):** Ob ein Grundstück im Hochwasserabflussgebiet liegt, hängt am 30-jährlichen Hochwasser, nicht an der Darstellung im Wasserinformationssystem.
+* **Befund in Alltagssprache (`wrg_ersatz58_frist`):** Entstehen Ihnen durch Messungen auf Ihrem Grund besondere Kosten oder Nachteile, müssen Sie den Ersatz binnen drei Monaten ab Kenntnis bei der Wasserrechtsbehörde verlangen, sonst ist er verloren.
 * **Befund in Alltagssprache (`wrg_pumpversuch_nur_bei_befuerchtung`):** Ein Pumpversuch braucht nur dann eine Bewilligung, wenn öffentliche Interessen oder bestehende Rechte in Gefahr sein könnten.
 
 ## Nicht modelliert
 
 * Die Inhaltslisten und Aufträge zum Wasserinformationssystem, zum Register, zum Schutzgebietsverzeichnis und zur Überwachung.
 
-* @nicht-modelliert p57/abs2: Einschränkung der Aufstellung staatlicher Einrichtungen bzw. Auftrag an die Behörde
-* @nicht-modelliert p57/abs4/satz1: Einschränkung der Aufstellung staatlicher Einrichtungen bzw. Auftrag an die Behörde
-* @nicht-modelliert p57/abs4/satz2: Einschränkung der Aufstellung staatlicher Einrichtungen bzw. Auftrag an die Behörde
-* @nicht-modelliert p58/abs1/satz2: Verweis oder Organisation ohne eigene Folge
-* @nicht-modelliert p58/abs4/satz1: Verweis oder Organisation ohne eigene Folge
+* @nicht-modelliert p57/abs2: Zwangsrechte für gewässerkundliche Einrichtungen: Ob eines eingeräumt wird, entscheidet sich nach den Voraussetzungen des achten Abschnitts (§§ 60 ff, anderes Paket)
+* @nicht-modelliert p57/abs4/satz2: Verordnungsermächtigung für nähere Vorschriften; die Verordnung ist nicht gelesen
 * @nicht-modelliert p59/abs1/satz1: Organisation und Inhalt des Wasserinformationssystems Austria
 * @nicht-modelliert p59/abs1/satz2: Organisation und Inhalt des Wasserinformationssystems Austria
 * @nicht-modelliert p59/abs1/satz3: Organisation und Inhalt des Wasserinformationssystems Austria
@@ -269,8 +268,8 @@ Abgefragt am 26. 12. 2026. Justiz: `WRG §56` 2 Treffer, `WRG §57` bis `WRG §5
 * @nicht-modelliert p59/abs3/s1/satz1: Organisation und Inhalt des Wasserinformationssystems Austria
 * @nicht-modelliert p59/abs3/s1/satz2: Organisation und Inhalt des Wasserinformationssystems Austria
 * @nicht-modelliert p59/abs3/s1/satz3: Organisation und Inhalt des Wasserinformationssystems Austria
-* @nicht-modelliert p59/abs4/satz1: Organisation und Inhalt des Wasserinformationssystems Austria
-* @nicht-modelliert p59/abs4/satz3: Organisation und Inhalt des Wasserinformationssystems Austria
+* @nicht-modelliert p59/abs4/satz1: Zugangsrecht für jedermann ‚nach Maßgabe‘ des Umweltinformationsgesetzes und des Datenschutzgesetzes; ob Zugang zu gewähren ist, ergibt sich aus diesen Gesetzen, die nicht gelesen sind
+* @nicht-modelliert p59/abs4/satz3: Verbot, schutzwürdige Interessen Betroffener zu verletzen; welche Interessen schutzwürdig und wann sie verletzt sind, ergibt sich aus dem Datenschutzrecht, das nicht gelesen ist
 * @nicht-modelliert p59/abs5/satz1: Organisation und Inhalt des Wasserinformationssystems Austria
 * @nicht-modelliert p59/abs5/satz2: Organisation und Inhalt des Wasserinformationssystems Austria
 * @nicht-modelliert p59/abs6: Organisation und Inhalt des Wasserinformationssystems Austria
@@ -317,7 +316,8 @@ Abgefragt am 26. 12. 2026. Justiz: `WRG §56` 2 Treffer, `WRG §57` bis `WRG §5
 * @nicht-modelliert p59c/abs3/z1: Überwachungsprogramm: Auftrag an die Behörden
 * @nicht-modelliert p59c/abs3/z2: Überwachungsprogramm: Auftrag an die Behörden
 * @nicht-modelliert p59c/abs4: Überwachungsprogramm: Auftrag an die Behörden
-* @nicht-modelliert p56/abs2: Verweis auf die sinngemäße Anwendung der Zwangsrechte (§§ 60 ff, Paket 5)
+* @nicht-modelliert p56/abs2: Sinngemäße Anwendung aller Bestimmungen über Wasserbenutzungsanlagen einschließlich der Zwangsrechte (§§ 60 ff): ein offener Verweis auf andere Bestimmungen, deren Voraussetzungen dort gerechnet werden
+* @nicht-modelliert p59/abs4/satz2: Verneint nur eine Wirkung der Darstellung (‚weder Pflichten noch Rechte‘); die Bewilligungspflicht am Wasser rechnet `WRG.BautenAmWasser38`
 * @nicht-modelliert p59d/abs1/satz1: Inhalt der Überwachungsprogramme
 * @nicht-modelliert p59d/abs1/satz2: Inhalt der Überwachungsprogramme
 * @nicht-modelliert p59d/abs2/satz1: Inhalt der Überwachungsprogramme
@@ -414,11 +414,13 @@ Abgefragt am 26. 12. 2026. Justiz: `WRG §56` 2 Treffer, `WRG §57` bis `WRG §5
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 56 bis 59i WRG: Pumpversuch, Messeinrichtungen, Pflichten der Wasserberechtigten, Datenpflichten, Schutzgebiete, VwGH 94/07/0112, 2002/07/0169 | `wrg_pumpversuch_nur_bei_befuerchtung`, `wrg_anzeige57`, `karte_begruendet_nichts`, `wrg_schutzgebiet_grenzen`
+-- Modultabelle: §§ 56 bis 59i WRG: Pumpversuch, Messeinrichtungen, Pflichten der Wasserberechtigten, Datenpflichten, Schutzgebiete, VwGH 94/07/0112, 2002/07/0169 | `wrg_pumpversuch_nur_bei_befuerchtung`, `wrg_anzeige57`, `wrg_ersatz58_frist`, `wrg_schutzgebiet_grenzen`
 
 namespace AustrianLawLean.WRG.Eingriffe56
 
+open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigAvgOderArt5)
 
 /-- Ergebnis zur Bewilligung nach § 56. -/
 inductive Bewilligung56 where
@@ -469,19 +471,85 @@ def anzeige57 (vorhaben : Bool) (gewaesserkundlich braucht38 : Wertung) : Anzeig
 def mitwirkung58 (wasserberechtigt : Wertung) (verlangenDesLandeshauptmanns : Bool) (zumutbar : Wertung) : Wertung :=
   if !verlangenDesLandeshauptmanns then .nein else wasserberechtigt.und zumutbar
 
-/-- § 58 Abs 2 WRG: Darf der Bescheid zum Dulden und Unterstützen verpflichten? Gegenüber Wasserberechtigten; nach VwGH 1654/67 nur für amtliche Maßnahmen.
+/-- § 58 Abs 2 WRG: Darf der Bescheid zum Dulden und Unterstützen verpflichten? Gegenüber Wasserberechtigten, für Maßnahmen ‚zur Förderung Gewässerkunde‘ ‚auf ihren Grundstücken und Anlagen‘.
+    Nach VwGH 1654/67 nur für amtliche Maßnahmen; der Wortlaut nennt das nicht, bei nicht amtlicher Maßnahme ist das Ergebnis `offen`.
     @key p58/abs2 -/
-def duldungBescheid (wasserberechtigt amtlicheMassnahme : Wertung) : Wertung := wasserberechtigt.und amtlicheMassnahme
+def duldungBescheid (wasserberechtigt dientGewaesserkunde aufEigenemGrundOderAnlage amtlicheMassnahme : Wertung) : Wertung :=
+  wasserberechtigt.und (dientGewaesserkunde.und (aufEigenemGrundOderAnlage.und (amtlicheMassnahme.oder .offen)))
 
 /-- § 58 Abs 3 WRG: Soweit aus Verfügungen nach Abs 2 besondere Aufwendungen oder Nachteile erwachsen, gilt § 72 Abs 2 sinngemäß.
     @key p58/abs3 -/
 def ersatzNach72Abs2 (ausVerfuegungNachAbs2 : Bool) (besondereAufwendungenOderNachteile : Wertung) : Wertung :=
   if ausVerfuegungNachAbs2 then besondereAufwendungenOderNachteile else .nein
 
-/-- § 58 Abs 4 Satz 2 WRG: Schließt Abs 4 die Veröffentlichung oder Verwendung des Materials durch Dritte aus? Nur bei geltend gemachten begründeten Einwendungen. `ja` = nach Abs 4 erlaubt.
+/-- § 58 Abs 3 mit § 72 Abs 2 WRG: Ist der Ersatzanspruch rechtzeitig bei der Wasserrechtsbehörde geltend gemacht? Binnen drei Monaten nach dem Tag der Kenntnis vom Schaden, ‚bei sonstigem Verluste‘.
+    `einlangen`: Tag des Einlangens, `aufgegeben`: Tag der Aufgabe zur Post. `offen`, wo die beiden Lesarten zum freien Tag auseinandergehen, nur der Postlauf hilft, der Lauf das Frühjahr 2020 berührt oder
+    die Kenntnis vor 2000 liegt. Bei Einlangen vor der Kenntnis oder Aufgabe nach dem Einlangen keine Antwort.
+    Dieselbe Frist nach § 72 Abs 2 rechnet das Paket zu §§ 70 bis 72; beide sind später zusammenzuführen.
+    @key p58/abs3 -/
+def ersatzFrist58 (kenntnis einlangen : Datum) (aufgegeben : Option Datum) : Option Wertung :=
+  if Datum.lt einlangen kenntnis then none
+  else if (aufgegeben.map (fun a => Datum.lt einlangen a)).getD false then none
+  else if Datum.lt kenntnis ⟨2000, 1, 1⟩ then some .offen
+  else
+    let ende := kenntnis.plusMonate 3
+    some (match rechtzeitigAvgOderArt5 ende einlangen with
+      | .ja => .ja
+      | .offen => .offen
+      | .nein =>
+          if Datum.le kenntnis ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende then .offen
+          else if (aufgegeben.map (fun a => decide (rechtzeitigAvgOderArt5 ende a ≠ .nein))).getD false then .offen
+          else .nein)
+
+/-- § 58 Abs 1 Satz 2 WRG: Muss ein Wasserberechtigter Hochwassernachrichten erstatten oder weitergeben? Nur, wenn ihm die Verpflichtung auferlegt wurde.
+    @key p58/abs1/satz2 -/
+def hochwasserMeldepflicht58 (wasserberechtigt : Wertung) (auferlegt : Bool) : Wertung :=
+  if auferlegt then wasserberechtigt else .nein
+
+/-- § 58 Abs 4 Satz 1 WRG: Müssen Wasserberechtigte Einsicht geben? Den behördlichen Organen, in vorhandenes gewässerkundliches Material.
+    @key p58/abs4/satz1 -/
+def einsichtPflicht58 (wasserberechtigt : Wertung) (behoerdlichesOrgan materialVorhanden : Bool) : Wertung :=
+  if behoerdlichesOrgan && materialVorhanden then wasserberechtigt else .nein
+
+/-- Ergebnis zur Veröffentlichung oder Verwendung des Materials durch Dritte. -/
+inductive Veroeffentlichung58 where
+  /-- § 58 Abs 4 Satz 2 steht nicht entgegen; andere Schranken, etwa Datenschutz, sind nicht geprüft. -/
+  | keinHindernisNachAbs4
+  | unzulaessig
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 58 Abs 4 Satz 2 WRG: Das Material darf nur veröffentlicht oder von Dritten verwendet werden, wenn die Wasserberechtigten keine begründeten Einwendungen geltend machen.
     @key p58/abs4/satz2 -/
-def veroeffentlichung58 (einwendungErhoben : Bool) (begruendet : Wertung) : Wertung :=
-  if einwendungErhoben then begruendet.nicht else .ja
+def veroeffentlichung58 (einwendungErhoben : Bool) (begruendet : Wertung) : Veroeffentlichung58 :=
+  if einwendungErhoben then
+    match begruendet with
+    | .ja => .unzulaessig
+    | .nein => .keinHindernisNachAbs4
+    | .offen => .offen
+  else .keinHindernisNachAbs4
+
+/-- Ergebnis zur Verwendung gewässerkundlicher Einrichtungen nach § 57 Abs 4 Satz 1. -/
+inductive Pflicht57 where
+  | erfuellt
+  | verletzt
+  /-- Keine gewässerkundliche Einrichtung: Satz 1 gilt nicht. -/
+  | nichtErfasst
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 57 Abs 4 Satz 1 WRG: Aufstellung, Ausstattung, Wartung und Verwendung gewässerkundlicher Einrichtungen, Beobachtung, Bearbeitung und Mitteilung der Ergebnisse müssen neben dem eigenen Zweck
+    eine allgemeine Auswertungsmöglichkeit und Vergleichbarkeit geben.
+    @key p57/abs4/satz1 -/
+def vergleichbarkeit57 (gewaesserkundlich auswertbar vergleichbar : Wertung) : Pflicht57 :=
+  match gewaesserkundlich with
+  | .nein => .nichtErfasst
+  | .offen => .offen
+  | .ja =>
+      match auswertbar.und vergleichbar with
+      | .ja => .erfuellt
+      | .nein => .verletzt
+      | .offen => .offen
 
 /-- § 59i Abs 3 WRG: Wer gewässerkundliche Einrichtungen verwendet, hat die Daten auf Verlangen dem Landeshauptmann bekanntzugeben.
     @key p59i/abs3 -/
@@ -518,18 +586,6 @@ def einspeisepflicht (verordnungVerlangt : Wertung) (stammdatenUebertragen vomMi
 def imVerzeichnisZ1 (fuerMenschlichenGebrauch : Bool) (literJeTag personen : Nat) (kuenftigBestimmt : Wertung) (schutzgebiet34oder35 : Bool) : Wertung :=
   if schutzgebiet34oder35 || (fuerMenschlichenGebrauch && (10000 < literJeTag || 50 < personen)) then .ja else kuenftigBestimmt
 
-/-- § 59 Abs 4 Satz 2 WRG: Durch die Darstellung im Wasserinformationssystem werden weder Pflichten noch Rechte begründet; ob ein Ort im Hochwasserabflussgebiet liegt,
-    hängt am Hochwasser (§ 38 Abs 3), nicht an der Darstellung.
-    @key p59/abs4/satz2 -/
-def abflussgebiet38 (_imWisaDargestellt : Bool) (kleinsteUeberfluteteJaehrlichkeit : Nat) : Bool :=
-  AustrianLawLean.WRG.Anlagen.imHochwasserabflussgebiet kleinsteUeberfluteteJaehrlichkeit
-
-/-- Die Darstellung ändert nichts: auch ein nicht eingezeichneter Ort kann im Abflussgebiet liegen. -/
-theorem karte_begruendet_nichts (j : Nat) : abflussgebiet38 true j = abflussgebiet38 false j := rfl
-
-/-- Beispiele: beim 20-jährlichen Hochwasser überflutet, auch ohne Darstellung im Gebiet; erst beim 100-jährlichen nicht. -/
-theorem wrg_abflussgebiet_beispiele : abflussgebiet38 false 20 = true ∧ abflussgebiet38 true 100 = false := by decide
-
 /-- Ein Versuch braucht eine Bewilligung nur bei Befürchtung. -/
 theorem wrg_pumpversuch_nur_bei_befuerchtung :
     bewilligung56 .ja .ja .nein = .noetig ∧ bewilligung56 .ja .nein .ja = .noetig ∧ bewilligung56 .ja .nein .nein = .nichtNoetig ∧
@@ -546,14 +602,49 @@ theorem wrg_anzeige57 :
 /-- Ohne Verlangen keine Mitwirkungspflicht, nicht zumutbar auch keine. -/
 theorem wrg_mitwirkung58 :
     mitwirkung58 .ja true .ja = .ja ∧ mitwirkung58 .ja false .ja = .nein ∧ mitwirkung58 .ja true .nein = .nein ∧ mitwirkung58 .nein true .ja = .nein ∧
-    mitwirkung58 .ja true .offen = .offen ∧ duldungBescheid .ja .ja = .ja ∧ duldungBescheid .ja .nein = .nein ∧ duldungBescheid .nein .ja = .nein ∧
-    ersatzNach72Abs2 true .ja = .ja ∧ ersatzNach72Abs2 false .ja = .nein := by
+    mitwirkung58 .ja true .offen = .offen ∧ ersatzNach72Abs2 true .ja = .ja ∧ ersatzNach72Abs2 false .ja = .nein := by
   decide
 
-/-- Veröffentlicht werden darf nur ohne begründete Einwendungen. -/
-theorem wrg_veroeffentlichung58 :
-    veroeffentlichung58 false .offen = .ja ∧ veroeffentlichung58 true .ja = .nein ∧ veroeffentlichung58 true .nein = .ja ∧ veroeffentlichung58 true .offen = .offen := by
+/-- Dulden nur zur Gewässerkunde auf eigenem Grund; bei nicht amtlicher Maßnahme offen. -/
+theorem wrg_duldung58_gewaesserkunde :
+    duldungBescheid .ja .ja .ja .ja = .ja ∧ duldungBescheid .ja .nein .ja .ja = .nein ∧ duldungBescheid .ja .ja .nein .ja = .nein ∧
+    duldungBescheid .nein .ja .ja .ja = .nein ∧ duldungBescheid .ja .ja .ja .nein = .offen ∧ duldungBescheid .ja .ja .ja .offen = .offen := by
   decide
+
+/-- Meldepflicht nur, wenn auferlegt; Einsicht nur für behördliche Organe in vorhandenes Material. -/
+theorem wrg_meldung_und_einsicht58 :
+    hochwasserMeldepflicht58 .ja true = .ja ∧ hochwasserMeldepflicht58 .ja false = .nein ∧ hochwasserMeldepflicht58 .nein true = .nein ∧
+    einsichtPflicht58 .ja true true = .ja ∧ einsichtPflicht58 .ja false true = .nein ∧ einsichtPflicht58 .ja true false = .nein ∧ einsichtPflicht58 .nein true true = .nein := by
+  decide
+
+/-- Gewässerkundliche Einrichtungen müssen auswertbare und vergleichbare Ergebnisse liefern. -/
+theorem wrg_vergleichbarkeit57 :
+    vergleichbarkeit57 .ja .ja .ja = .erfuellt ∧ vergleichbarkeit57 .ja .ja .nein = .verletzt ∧ vergleichbarkeit57 .ja .nein .ja = .verletzt ∧
+    vergleichbarkeit57 .ja .ja .offen = .offen ∧ vergleichbarkeit57 .nein .nein .nein = .nichtErfasst ∧ vergleichbarkeit57 .offen .ja .ja = .offen := by
+  decide
+
+/-- Veröffentlicht werden darf nach Abs 4 nur ohne begründete Einwendungen. -/
+theorem wrg_veroeffentlichung58 :
+    veroeffentlichung58 false .offen = .keinHindernisNachAbs4 ∧ veroeffentlichung58 true .ja = .unzulaessig ∧ veroeffentlichung58 true .nein = .keinHindernisNachAbs4 ∧
+    veroeffentlichung58 true .offen = .offen := by
+  decide
+
+/-- Drei Monate ab Kenntnis (Kenntnis 10. Februar 2026): 11. Mai 2026 (Montag) noch rechtzeitig, 12. Mai nicht; Postaufgabe vor dem Ende macht es offen. -/
+theorem wrg_ersatz58_frist :
+    ersatzFrist58 ⟨2026, 2, 10⟩ ⟨2026, 5, 11⟩ none = some .ja ∧ ersatzFrist58 ⟨2026, 2, 10⟩ ⟨2026, 5, 12⟩ none = some .nein ∧
+    ersatzFrist58 ⟨2026, 2, 10⟩ ⟨2026, 5, 13⟩ (some ⟨2026, 5, 11⟩) = some .offen ∧ ersatzFrist58 ⟨2026, 2, 10⟩ ⟨2026, 5, 13⟩ (some ⟨2026, 5, 12⟩) = some .nein ∧
+    ersatzFrist58 ⟨2026, 2, 10⟩ ⟨2026, 2, 10⟩ none = some .ja ∧ ersatzFrist58 ⟨2026, 2, 10⟩ ⟨2026, 2, 9⟩ none = none ∧
+    ersatzFrist58 ⟨2026, 2, 10⟩ ⟨2026, 5, 12⟩ (some ⟨2026, 5, 13⟩) = none ∧ ersatzFrist58 ⟨1999, 12, 31⟩ ⟨2000, 1, 5⟩ none = some .offen ∧
+    ersatzFrist58 ⟨2000, 1, 1⟩ ⟨2000, 1, 5⟩ none = some .ja ∧ ersatzFrist58 ⟨2026, 2, 10⟩ ⟨2026, 5, 11⟩ (some ⟨2026, 5, 11⟩) = some .ja ∧
+    ersatzFrist58 ⟨2026, 9, 24⟩ ⟨2026, 12, 28⟩ none = some .offen := by
+  decide +kernel
+
+/-- Kenntnis vor dem 30. April 2020 mit Ende nach dem 21. März 2020: nach dem Ende offen. -/
+theorem wrg_ersatz58_frist_2020 :
+    ersatzFrist58 ⟨2020, 1, 10⟩ ⟨2020, 6, 1⟩ none = some .offen ∧ ersatzFrist58 ⟨2020, 4, 30⟩ ⟨2020, 9, 1⟩ none = some .offen ∧
+    ersatzFrist58 ⟨2020, 5, 1⟩ ⟨2020, 9, 1⟩ none = some .nein ∧ ersatzFrist58 ⟨2019, 12, 22⟩ ⟨2020, 4, 1⟩ none = some .offen ∧
+    ersatzFrist58 ⟨2019, 12, 20⟩ ⟨2020, 4, 1⟩ none = some .nein ∧ ersatzFrist58 ⟨2019, 12, 21⟩ ⟨2020, 4, 1⟩ none = some .nein := by
+  decide +kernel
 
 /-- Die Datenpflichten hängen an Ersuchen oder Verlangen; EU-Berichtsdaten sind jedenfalls zu liefern. -/
 theorem wrg_datenpflichten :

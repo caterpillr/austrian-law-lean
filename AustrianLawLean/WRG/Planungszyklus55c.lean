@@ -139,10 +139,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 26. 12. 2026. Justiz: `WRG §55c` bis `WRG §55f`, `WRG §55h`, `WRG §55i`, `WRG §55o`, je 0 Treffer. VwGH: `WRG 1959 §55c` (5 Treffer), `WRG 1959 §55f` (1), `WRG 1959 §55` (22, siehe `WRG.Planungsorgan55`). VfGH nicht abgefragt.
 
 * **§ 55c Abs 4 Z 4, VwGH 2009/07/0038** (28. 1. 2010, `ECLI:AT:VWGH:2010:2009070038.X02`): »In § 55c Abs. 4 Z. 4 WRG 1959 ist - richtlinienkonform - normiert, dass die Veröffentlichung des ersten Nationalen Gewässerbewirtschaftungsplanes spätestens bis zum 22. Dezember 2009 zu erfolgen hat.« Der erste Planungszeitraum beginnt also 2009 (Annahme des Modells für die Folgezeiträume: am 22. Dezember).
-* **§ 55c Abs 2, VwGH Ro 2014/07/0102** (22. 12. 2016, `ECLI:AT:VWGH:2016:RO2014070102.J01`): »Der Nationale Gewässerbewirtschaftungsplan (NGP) besteht aus deskriptiven (§ 55c Abs. 2 Z. 1, 2 und 5 WRG 1959) und normativen (§ 55c Abs. 2 Z. 3 und 4 WRG 1959) Teilen. An die deskriptiven Teile knüpfen sich unmittelbar keine rechtlichen Folgen.« Zum Inhalt des Plans; das Modell rechnet den Inhalt nicht nach.
+* **§ 55c Abs 2, VwGH Ro 2014/07/0102** (22. 12. 2016, `ECLI:AT:VWGH:2016:RO2014070102.J01`): »Der Nationale Gewässerbewirtschaftungsplan (NGP) besteht aus deskriptiven (§ 55c Abs. 2 Z. 1, 2 und 5 WRG 1959) und normativen (§ 55c Abs. 2 Z. 3 und 4 WRG 1959) Teilen. An die deskriptiven Teile knüpfen sich unmittelbar keine rechtlichen Folgen. Sie sind jedoch für die Sachverhaltsfeststellung im wasserrechtlichen Bewilligungsverfahren von Bedeutung.« Zum Inhalt des Plans; das Modell rechnet den Inhalt nicht nach.
 * **§§ 55c, 55f, VwGH Ro 2020/07/0004** (6. 5. 2024, `ECLI:AT:VWGH:2024:RO2020070004.J08`): »Ausgehend davon ist dann zu beurteilen, ob das beantragte Vorhaben in einem Widerspruch zu diesen Maßnahmen steht, etwa indem es solche be- oder verhindert bzw. deren Wirkungen mindert, insbesondere verzögert.« Zum Verbesserungsgebot bei Vorhaben (§ 104a, nicht Teil dieses Pakets).
 * **§ 55c Abs 1, VwGH Ro 2020/07/0004** (6. 5. 2024, `ECLI:AT:VWGH:2024:RO2020070004.J03`): »Die gesetzlich normierten Umweltziele (für Oberflächengewässer insb. § 30a WRG 1959) sind überdies ganz allgemein als im öffentlichen Interesse gelegen anzusehen, sodass sie im Bewilligungsverfahren gemäß § 105 WRG 1959 zu berücksichtigen sind« Zur Anerkennung im öffentlichen Interesse (Abs 1 Satz 1), gerechnet wird sie nicht.
-* **§ 55c Abs 1, VwGH Ro 2015/07/0044** (27. 4. 2017): als Treffer genannt, Rechtssatz ohne Text geholt; nicht eingeordnet.
+* **§ 55c Abs 2, VwGH Ro 2015/07/0044** (27. 4. 2017): derselbe Rechtssatz wie VwGH Ro 2014/07/0102 (oben).
 
 ## Spannungen
 
@@ -199,21 +199,21 @@ Abgefragt am 26. 12. 2026. Justiz: `WRG §55c` bis `WRG §55f`, `WRG §55h`, `WR
 * @nicht-modelliert p55f/abs8/z2: Aufstellung, Inhalt, Umsetzung und Überprüfung der Maßnahmenprogramme: Auftrag an Behörden ohne Rechtsfolge für Einzelne
 * @nicht-modelliert p55f/abs8/s1/satz1: Aufstellung, Inhalt, Umsetzung und Überprüfung der Maßnahmenprogramme: Auftrag an Behörden ohne Rechtsfolge für Einzelne
 * @nicht-modelliert p55f/abs8/s1/satz2: Aufstellung, Inhalt, Umsetzung und Überprüfung der Maßnahmenprogramme: Auftrag an Behörden ohne Rechtsfolge für Einzelne
-* @nicht-modelliert p55h/abs1/satz1: Öffentliche Beteiligung und Planentwürfe: Verfahrensauftrag an die Behörde; die Stellungnahme ist bei § 55m modelliert
-* @nicht-modelliert p55h/abs1/z1: Öffentliche Beteiligung und Planentwürfe: Verfahrensauftrag an die Behörde; die Stellungnahme ist bei § 55m modelliert
-* @nicht-modelliert p55h/abs1/z2/satz1: Öffentliche Beteiligung und Planentwürfe: Verfahrensauftrag an die Behörde; die Stellungnahme ist bei § 55m modelliert
-* @nicht-modelliert p55h/abs1/z2/satz2: Öffentliche Beteiligung und Planentwürfe: Verfahrensauftrag an die Behörde; die Stellungnahme ist bei § 55m modelliert
-* @nicht-modelliert p55h/abs1/z2/lita: Öffentliche Beteiligung und Planentwürfe: Verfahrensauftrag an die Behörde; die Stellungnahme ist bei § 55m modelliert
-* @nicht-modelliert p55h/abs1/z2/litb: Öffentliche Beteiligung und Planentwürfe: Verfahrensauftrag an die Behörde; die Stellungnahme ist bei § 55m modelliert
-* @nicht-modelliert p55h/abs1/z2/litc: Öffentliche Beteiligung und Planentwürfe: Verfahrensauftrag an die Behörde; die Stellungnahme ist bei § 55m modelliert
-* @nicht-modelliert p55h/abs1/z2/s1: Öffentliche Beteiligung und Planentwürfe: Verfahrensauftrag an die Behörde; die Stellungnahme ist bei § 55m modelliert
-* @nicht-modelliert p55h/abs1/s1: Öffentliche Beteiligung und Planentwürfe: Verfahrensauftrag an die Behörde; die Stellungnahme ist bei § 55m modelliert
-* @nicht-modelliert p55h/abs2/satz1: Öffentliche Beteiligung und Planentwürfe: Verfahrensauftrag an die Behörde; die Stellungnahme ist bei § 55m modelliert
-* @nicht-modelliert p55h/abs2/satz2: Öffentliche Beteiligung und Planentwürfe: Verfahrensauftrag an die Behörde; die Stellungnahme ist bei § 55m modelliert
-* @nicht-modelliert p55h/abs2/lita: Öffentliche Beteiligung und Planentwürfe: Verfahrensauftrag an die Behörde; die Stellungnahme ist bei § 55m modelliert
-* @nicht-modelliert p55h/abs2/litb: Öffentliche Beteiligung und Planentwürfe: Verfahrensauftrag an die Behörde; die Stellungnahme ist bei § 55m modelliert
-* @nicht-modelliert p55h/abs2/litc: Öffentliche Beteiligung und Planentwürfe: Verfahrensauftrag an die Behörde; die Stellungnahme ist bei § 55m modelliert
-* @nicht-modelliert p55h/abs2/lite: Öffentliche Beteiligung und Planentwürfe: Verfahrensauftrag an die Behörde; die Stellungnahme ist bei § 55m modelliert
+* @nicht-modelliert p55h/abs1/satz1: Ist-Bestandsanalyse und Maßnahmenprogramme: Arbeits- und Verfahrensaufträge an Ministerium und Landeshauptmann, keine Rechtsfolge für Einzelne
+* @nicht-modelliert p55h/abs1/z1: Ist-Bestandsanalyse und Maßnahmenprogramme: Arbeits- und Verfahrensaufträge an Ministerium und Landeshauptmann, keine Rechtsfolge für Einzelne
+* @nicht-modelliert p55h/abs1/z2/satz1: Ist-Bestandsanalyse und Maßnahmenprogramme: Arbeits- und Verfahrensaufträge an Ministerium und Landeshauptmann, keine Rechtsfolge für Einzelne
+* @nicht-modelliert p55h/abs1/z2/satz2: Ist-Bestandsanalyse und Maßnahmenprogramme: Arbeits- und Verfahrensaufträge an Ministerium und Landeshauptmann, keine Rechtsfolge für Einzelne
+* @nicht-modelliert p55h/abs1/z2/lita: Ist-Bestandsanalyse und Maßnahmenprogramme: Arbeits- und Verfahrensaufträge an Ministerium und Landeshauptmann, keine Rechtsfolge für Einzelne
+* @nicht-modelliert p55h/abs1/z2/litb: Ist-Bestandsanalyse und Maßnahmenprogramme: Arbeits- und Verfahrensaufträge an Ministerium und Landeshauptmann, keine Rechtsfolge für Einzelne
+* @nicht-modelliert p55h/abs1/z2/litc: Ist-Bestandsanalyse und Maßnahmenprogramme: Arbeits- und Verfahrensaufträge an Ministerium und Landeshauptmann, keine Rechtsfolge für Einzelne
+* @nicht-modelliert p55h/abs1/z2/s1: Ist-Bestandsanalyse und Maßnahmenprogramme: Arbeits- und Verfahrensaufträge an Ministerium und Landeshauptmann, keine Rechtsfolge für Einzelne
+* @nicht-modelliert p55h/abs1/s1: Ist-Bestandsanalyse und Maßnahmenprogramme: Arbeits- und Verfahrensaufträge an Ministerium und Landeshauptmann, keine Rechtsfolge für Einzelne
+* @nicht-modelliert p55h/abs2/satz1: Ist-Bestandsanalyse und Maßnahmenprogramme: Arbeits- und Verfahrensaufträge an Ministerium und Landeshauptmann, keine Rechtsfolge für Einzelne
+* @nicht-modelliert p55h/abs2/satz2: Ist-Bestandsanalyse und Maßnahmenprogramme: Arbeits- und Verfahrensaufträge an Ministerium und Landeshauptmann, keine Rechtsfolge für Einzelne
+* @nicht-modelliert p55h/abs2/lita: Ist-Bestandsanalyse und Maßnahmenprogramme: Arbeits- und Verfahrensaufträge an Ministerium und Landeshauptmann, keine Rechtsfolge für Einzelne
+* @nicht-modelliert p55h/abs2/litb: Ist-Bestandsanalyse und Maßnahmenprogramme: Arbeits- und Verfahrensaufträge an Ministerium und Landeshauptmann, keine Rechtsfolge für Einzelne
+* @nicht-modelliert p55h/abs2/litc: Ist-Bestandsanalyse und Maßnahmenprogramme: Arbeits- und Verfahrensaufträge an Ministerium und Landeshauptmann, keine Rechtsfolge für Einzelne
+* @nicht-modelliert p55h/abs2/lite: Ist-Bestandsanalyse und Maßnahmenprogramme: Arbeits- und Verfahrensaufträge an Ministerium und Landeshauptmann, keine Rechtsfolge für Einzelne
 * @nicht-modelliert p55i/abs1: Vorläufige Bewertung des Hochwasserrisikos: Auftrag und Inhaltsliste an das Ministerium
 * @nicht-modelliert p55i/abs2/satz1: Vorläufige Bewertung des Hochwasserrisikos: Auftrag und Inhaltsliste an das Ministerium
 * @nicht-modelliert p55i/abs2/satz2: Vorläufige Bewertung des Hochwasserrisikos: Auftrag und Inhaltsliste an das Ministerium
@@ -265,10 +265,10 @@ Abgefragt am 26. 12. 2026. Justiz: `WRG §55c` bis `WRG §55f`, `WRG §55h`, `WR
 * @nicht-modelliert p55e/abs3/satz1: Inhalt der Maßnahmenprogramme (Aufzählung der Maßnahmen), Auftrag an die Behörde
 * @nicht-modelliert p55e/abs3/satz2: Inhalt der Maßnahmenprogramme (Aufzählung der Maßnahmen), Auftrag an die Behörde
 * @nicht-modelliert p55e/abs3/satz3: Inhalt der Maßnahmenprogramme (Aufzählung der Maßnahmen), Auftrag an die Behörde
-* @nicht-modelliert p55e/abs4/satz1: Inhalt der Maßnahmenprogramme (Aufzählung der Maßnahmen), Auftrag an die Behörde
-* @nicht-modelliert p55e/abs4/z1: Inhalt der Maßnahmenprogramme (Aufzählung der Maßnahmen), Auftrag an die Behörde
-* @nicht-modelliert p55e/abs4/z2/satz1: Inhalt der Maßnahmenprogramme (Aufzählung der Maßnahmen), Auftrag an die Behörde
-* @nicht-modelliert p55e/abs4/z2/satz2: Inhalt der Maßnahmenprogramme (Aufzählung der Maßnahmen), Auftrag an die Behörde
+* @nicht-modelliert p55e/abs4/satz1: Vorhaben, die die Vorgaben des Maßnahmenprogramms erfassen, brauchen eine Bewilligung oder Genehmigung nach §§ 9, 10, 32; welche Vorhaben erfasst sind, sagt erst das Programm, die Bewilligung rechnen die Module zu diesen Paragrafen
+* @nicht-modelliert p55e/abs4/z1: Vorhaben, die die Vorgaben des Maßnahmenprogramms erfassen, brauchen eine Bewilligung oder Genehmigung nach §§ 9, 10, 32; welche Vorhaben erfasst sind, sagt erst das Programm, die Bewilligung rechnen die Module zu diesen Paragrafen
+* @nicht-modelliert p55e/abs4/z2/satz1: Vorhaben, die die Vorgaben des Maßnahmenprogramms erfassen, brauchen eine Bewilligung oder Genehmigung nach §§ 9, 10, 32; welche Vorhaben erfasst sind, sagt erst das Programm, die Bewilligung rechnen die Module zu diesen Paragrafen
+* @nicht-modelliert p55e/abs4/z2/satz2: Vorhaben, die die Vorgaben des Maßnahmenprogramms erfassen, brauchen eine Bewilligung oder Genehmigung nach §§ 9, 10, 32; welche Vorhaben erfasst sind, sagt erst das Programm, die Bewilligung rechnen die Module zu diesen Paragrafen
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -169,3 +169,34 @@ Vorschlag: Stichtag oder ausgewiesene Annahme „geltende Fassung“.
 * Rechtsprechung zum Verhältnis von § 55m zu §§ 32, 33 AVG nicht gesucht.
 * COVID-Gesetze, BGBl-Fassungen (I 2003/82, 2011/14) und NAPV nicht nachgelesen.
 * Vorfassungen nur für § 55 (1998, 2013) verglichen.
+
+## Erledigung
+
+Stand 26. Dezember 2026. Alle 15 Befunde wurden am Normtext geprüft; alle tragen und sind umgesetzt.
+
+| Befund | Erledigung |
+| --- | --- |
+| K1-1 | Antwort und Befundpunkt neu; `frage_karte_verlassen` rechnet `WRG.BautenAmWasser38.bewilligung38` im Abflussgebiet, mit Regionalprogramm außerhalb und für eine Brücke außerhalb. |
+| K1-2 | ‚Stickstoff‘, ‚auf landwirtschaftlichen Nutzflächen ohne Gründeckung‘. |
+| K1-3 | `duldungBescheid` mit Gewässerkunde und eigenem Grund oder Anlage; nicht amtlich ergibt `offen`. Beispiel `wrg_duldung58_gewaesserkunde` (Maßnahme ohne Gewässerkunde: nein, früher ja). |
+| K2-1 | `abflussgebiet38` und beide Sätze gestrichen, § 59 Abs 4 Satz 2 als nicht modelliert mit Grund. |
+| K2-2 | Ergebnistyp `keinHindernisNachAbs4` / `unzulaessig` / `offen`. |
+| K3-1 | `ersatzFrist58`: drei Monate ab Kenntnis, Art 5 EuFrÜb und § 33 Abs 2 AVG, Postlauf und Frühjahr 2020 `offen`, unmögliche Daten ohne Antwort, Kenntnis vor 2000 `offen`. Befundpunkt ergänzt. Gleiche Frist im Paket zu §§ 70 bis 72: später zusammenführen. |
+| K3-2 | Gerechnet: Revision (`revision55g`), Zugang zu Hintergrunddokumenten (`zugangHintergrund55m`), Vergleichbarkeit (`vergleichbarkeit57`), Einhaltung der Programme (`programmEinhaltung55p`), Meldepflicht (`hochwasserMeldepflicht58`), Einsicht in Material (`einsichtPflicht58`). Sonst neue Gründe (§§ 55e Abs 4, 55h, 56 Abs 2, 57 Abs 2 und 4 Satz 2, 59 Abs 4 Satz 1 und 3). |
+| K3-3 | `stellungnahme` und `uebergangsfrist` geben für unmögliche Datumsfolgen `none`. |
+| K3-4 | `anhoerung` ab dem 22. Dezember 2003 (im RIS zu diesem Tag ‚zu hören‘; 1999 ‚in Kenntnis zu setzen‘). `sechsWochenBeteiligung` und `umweltbericht` ab dem 1. Juli 2004; § 145a Abs 6 Satz 2 im Text genannt. |
+| K4-1 | Befundpunkte neu, ohne Lean-Namen. |
+| K4-2 | Zitat ergänzt. |
+| K4-3 | Ro 2015/07/0044 abgerufen: derselbe Rechtssatz. |
+| K4-4 | Als Spannung (Ergänzung) in `WRG.Planungsorgan55` aufgenommen. |
+| K4-5 | Frage und Antwort mit ‚landwirtschaftlichen Nutzflächen‘. |
+| K4-6 | Zählweise als Lesart genannt. |
+
+Zusätze aus dem Auftrag: Import und Sätze auf `WRG.BautenAmWasser38` umgestellt; alle fünf Antworten ohne Paragrafen. `site/suche.json` hat keine Einträge je Fragenseite und blieb unverändert. Keine Zeile in `CORRECTIONS.md`: alle geänderten Module sind noch nicht veröffentlicht.
+
+Geänderte Signaturen: `anhoerung`, `sechsWochenBeteiligung`, `umweltbericht`, `uebergangsfrist` (jeweils mit `Option`; `anhoerung` und `umweltbericht` mit Tag), `duldungBescheid` (vier Eingaben), `veroeffentlichung58` (eigener Ergebnistyp).
+
+Mutation der geänderten und neuen Definitionen (nach Ergänzung von drei Proben ohne Überlebende): `Eingriffe56` 57 gültige, davon zuerst 3 überlebt, alle in `ersatzFrist58`, nach den Proben 36 von 36 in dieser Funktion getötet; `Hochwasserkarten55j` 58 von 58; `Regionalprogramm55g` 21 von 21; `Planungsorgan55` 9 von 9.
+
+Offen: Ob die Frist des § 72 Abs 2 eine materielle oder verfahrensrechtliche ist; Folge der fehlenden Anzeige nach § 55 Abs 4; `verify/zitate_gate.py` meldet drei Zitate in `WRG.Grundwasser33f` (Paket 3, wird dort behoben). Nicht geprüft: Vollbau und Gate.
+
