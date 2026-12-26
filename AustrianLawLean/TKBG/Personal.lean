@@ -84,7 +84,7 @@ nicht für jene leitenden pädagogischen Fachkräfte, die diese Tätigkeit am 31
 
 ## Geltungsbeginn
 
-Gerechnet wird nur ab dem 1. September 2022 (§§ 32, 33; davor nicht gelesen) und für den Personaleinsatz ab dem 10. Juli
+Gerechnet wird nur ab dem 1. September 2022 (§§ 32, 33; § 32 davor nicht gelesen) und für den Personaleinsatz ab dem 10. Juli
 2024 (§ 29). Die Funktionen mit `Option`-Ergebnis und Stichtag geben früher `none`; die reinen Rechenhilfen (etwa
 `abwesenheitZuMelden`, `alterZulaessig`, Erste Hilfe) prüfen keinen Tag. Der Stichtag ist bei § 29 und § 29a der Tag, an dem die Frage gestellt wird; bei
 § 32a der Tag der Aufnahme der Tätigkeit (*Lesart*: die Pflicht entsteht mit der Aufnahme, spätere Änderungen sind nicht
@@ -107,7 +107,7 @@ VwGH und VfGH): keine Entscheidung zu §§ 29 bis 33 gefunden.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt): § 29 Abs 9 begrenzt die Alleinvertretung durch die
 Assistenzkraft auf fünf Tage, Abs 11 Satz 3 lässt sie als Vertretung ohne Tagesgrenze zu, wenn keine Fachkraft zur Verfügung
-steht. § 32 Abs 1 lit b: Ob der Nachsatz zur zweiten Fachkraft auch für Z 1 gilt, sagt die Gliederung nicht sicher. Weiter: § 33 Abs 1 lit c in der Fassung ab 1. September 2026
+steht. § 32 Abs 1 lit d Z 2: Ob ‚entsprechend qualifizierter Bewerber‘ auch Personen nach Z 1 meint, bleibt offen. § 32 Abs 1 lit b: Ob der Nachsatz zur zweiten Fachkraft auch für Z 1 gilt, sagt die Gliederung nicht sicher. Weiter: § 33 Abs 1 lit c in der Fassung ab 1. September 2026
 verlangt den Lehrgang von jeder Leitung, § 49 Abs 15 befreit langjährige Leitungen nur von ‚§ 33 Abs. 2‘ in der Fassung LGBl.
 Nr. 88/2016. Das Modell gibt für sie `offen`.
 
@@ -280,9 +280,13 @@ structure Ersatz where
   erfordernisAB : Bool
   /-- Erfüllt § 31 Abs 1 lit c. -/
   erfordernisC : Bool
+  /-- lit d Z 2: Auch eine Person mit § 31 Abs 1 lit c (Z 1) steht nachweislich nicht zur Verfügung. -/
+  personNachZ1Fehlt : Bool
 
 /-- § 32 Abs 1 und 2: Darf eine Ersatzperson befristet verwendet werden? Stets nur, wenn qualifizierte Bewerber
-nachweislich fehlen und das Dienstverhältnis kündbar ohne Anspruch auf Unkündbarkeit ist. `none`: vor dem 1. September 2022. -/
+nachweislich fehlen und das Dienstverhältnis kündbar ohne Anspruch auf Unkündbarkeit ist. Lit d Z 2 wiederholt: „wenn ein entsprechend
+qualifizierter Bewerber nachweislich nicht zur Verfügung steht“; ob damit auch Personen nach Z 1 gemeint sind, sagt der Satz nicht:
+Steht so jemand zur Verfügung, ist die Antwort `offen`. `none`: vor dem 1. September 2022. -/
 def ersatzZulaessig (stichtag : Datum) (bewerberFehlen kuendbar : Bool) (f : Funktion) (e : Ersatz) : Option Wertung :=
   if Datum.lt stichtag fachkraftBeginn then none
   else if !(bewerberFehlen && kuendbar) then some .nein
@@ -293,7 +297,10 @@ def ersatzZulaessig (stichtag : Datum) (bewerberFehlen kuendbar : Bool) (f : Fun
       Wertung.oder (Wertung.und e.hinreichendeErfahrung (if e.andereFachkraftLitC then .ja else .offen))
         (Wertung.und (Wertung.ofBool e.schule) (Wertung.ofBool e.andereFachkraftLitC))
     | .integrationKrippeOderKindergarten => Wertung.ofBool e.erfordernisAB
-    | .integrationHort => Wertung.ofBool (e.erfordernisC || e.erfordernisAB)
+    | .integrationHort =>
+      if e.erfordernisC then .ja
+      else if e.erfordernisAB then (if e.personNachZ1Fehlt then .ja else .offen)
+      else .nein
 
 /-! ## Qualifizierungslehrgang (§ 32a, § 49 Abs 14) -/
 
@@ -344,6 +351,9 @@ inductive LeitungErgebnis where
   deriving DecidableEq, Repr
 
 /-- § 33 Abs 1 bis 3 (mit § 49 Abs 15). `aufnahme`: Aufnahme der Tätigkeit als Leitung; `stichtag`: Tag der Frage.
+Den Lehrgang verlangt § 33 erst seit dem 1. September 2016 (`LTI40038814`; davor `LTI40029298`). Bei einer Aufnahme davor sagt das
+Gesetz nicht, ob die fünf Jahre schon ab der Aufnahme liefen; auch ab dem 1. September 2016 gerechnet waren sie am 1. September
+2021 um. Die Antwort `nachholfristAbgelaufen` gilt also nach beiden Lesarten, `bis` nennt die Rechnung ab der Aufnahme.
 `none`: Stichtag vor dem 1. September 2022. -/
 def leitung (stichtag aufnahme : Datum) (l : Leitung) : Option LeitungErgebnis :=
   if Datum.lt stichtag fachkraftBeginn then none
@@ -450,15 +460,18 @@ theorem ersatz_nur_ohne_bewerber (t : Datum) (ht : Datum.lt t fachkraftBeginn = 
 
 /-- Die vier Fälle des § 32 Abs 1, je an der Grenze. -/
 theorem ersatz_faelle :
-    ersatzZulaessig fachkraftBeginn true true .krippeOderKindergarten ⟨12, .nein, false, false, false, false⟩ = some .ja ∧
-      ersatzZulaessig fachkraftBeginn true true .krippeOderKindergarten ⟨11, .ja, true, true, true, true⟩ = some .nein ∧
-      ersatzZulaessig fachkraftBeginn true true .hort ⟨0, .offen, false, true, false, false⟩ = some .offen ∧
-      ersatzZulaessig fachkraftBeginn true true .hort ⟨0, .offen, true, true, false, false⟩ = some .ja ∧
-      ersatzZulaessig fachkraftBeginn true true .hort ⟨0, .ja, true, false, false, false⟩ = some .offen ∧
-      ersatzZulaessig fachkraftBeginn true true .hort ⟨0, .nein, true, false, false, false⟩ = some .nein ∧
-      ersatzZulaessig fachkraftBeginn true true .integrationKrippeOderKindergarten ⟨0, .nein, false, false, false, true⟩ = some .nein ∧
-      ersatzZulaessig fachkraftBeginn true true .integrationHort ⟨0, .nein, false, false, false, true⟩ = some .ja ∧
-      ersatzZulaessig ⟨2022, 8, 31⟩ true true .integrationHort ⟨0, .nein, false, false, false, true⟩ = none := by
+    ersatzZulaessig fachkraftBeginn true true .krippeOderKindergarten ⟨12, .nein, false, false, false, false, false⟩ = some .ja ∧
+      ersatzZulaessig fachkraftBeginn true true .krippeOderKindergarten ⟨11, .ja, true, true, true, true, false⟩ = some .nein ∧
+      ersatzZulaessig fachkraftBeginn true true .hort ⟨0, .offen, false, true, false, false, false⟩ = some .offen ∧
+      ersatzZulaessig fachkraftBeginn true true .hort ⟨0, .offen, true, true, false, false, false⟩ = some .ja ∧
+      ersatzZulaessig fachkraftBeginn true true .hort ⟨0, .ja, true, false, false, false, false⟩ = some .offen ∧
+      ersatzZulaessig fachkraftBeginn true true .hort ⟨0, .nein, true, false, false, false, false⟩ = some .nein ∧
+      ersatzZulaessig fachkraftBeginn true true .integrationKrippeOderKindergarten ⟨0, .nein, false, false, false, true, false⟩ = some .nein ∧
+      ersatzZulaessig fachkraftBeginn true true .integrationHort ⟨0, .nein, false, false, false, true, false⟩ = some .ja ∧
+      ersatzZulaessig fachkraftBeginn true true .integrationHort ⟨0, .nein, false, false, true, false, true⟩ = some .ja ∧
+      ersatzZulaessig fachkraftBeginn true true .integrationHort ⟨0, .nein, false, false, true, false, false⟩ = some .offen ∧
+      ersatzZulaessig fachkraftBeginn true true .integrationHort ⟨0, .ja, true, true, false, false, true⟩ = some .nein ∧
+      ersatzZulaessig ⟨2022, 8, 31⟩ true true .integrationHort ⟨0, .nein, false, false, false, true, false⟩ = none := by
   decide
 
 /-- **§ 32a, Wechsel 2024:** Wer ein Anstellungserfordernis nur einer anderen Form erfüllt, ist bei Aufnahme ab dem 16.
@@ -490,7 +503,8 @@ theorem leitung_nachholen :
 theorem leitung_frist_abgelaufen :
     leitung ⟨2024, 9, 1⟩ ⟨2019, 9, 1⟩ ⟨true, 100, false, false, false⟩ = some (.mitNachholfrist ⟨2024, 9, 1⟩) ∧
       leitung ⟨2024, 9, 2⟩ ⟨2019, 9, 1⟩ ⟨true, 100, false, false, false⟩ = some .offen ∧
-      leitung ⟨2026, 9, 1⟩ ⟨2019, 9, 1⟩ ⟨true, 100, false, false, false⟩ = some (.nachholfristAbgelaufen ⟨2024, 9, 1⟩) := by
+      leitung ⟨2026, 9, 1⟩ ⟨2019, 9, 1⟩ ⟨true, 100, false, false, false⟩ = some (.nachholfristAbgelaufen ⟨2024, 9, 1⟩) ∧
+      leitung ⟨2022, 9, 1⟩ ⟨2010, 9, 1⟩ ⟨true, 100, false, false, false⟩ = some (.nachholfristAbgelaufen ⟨2015, 9, 1⟩) := by
   decide
 
 /-- **§ 49 Abs 15 und der neue Abs 1 lit c:** Bis 31. August 2026 darf die langjährige Leitung ohne Lehrgang leiten; danach ist

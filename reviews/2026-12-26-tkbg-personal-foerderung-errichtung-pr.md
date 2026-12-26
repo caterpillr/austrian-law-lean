@@ -21,3 +21,10 @@ Fristen, Strafen und Zitate: ohne Befund.
 
 A und B in `alleinvertretungZulaessig` behoben, Beispiele in `alleinvertretung_faelle`. C bis G in Fragen, Köpfen und
 Docstrings berichtigt.
+
+## Schlussprüfung (weiterer KI-Agent, Claude, gegen den Wortlaut)
+
+* Klasse 2: § 32 Abs 1 lit d Z 2 nennt eine eigene Bedingung („wenn ein entsprechend qualifizierter Bewerber nachweislich nicht zur
+  Verfügung steht“); `ersatzZulaessig` sagte ohne sie `ja`. Jetzt Eingabe `personNachZ1Fehlt`, sonst `offen`.
+* Klasse 4: § 33 Abs 2 verlangt den Lehrgang erst seit dem 1. September 2016. Bei früherer Aufnahme bleibt die Antwort „Frist
+  abgelaufen“ nach beiden Lesarten richtig; der Docstring von `leitung` nennt die Annahme zum Datum.
