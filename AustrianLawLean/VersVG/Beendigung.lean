@@ -57,8 +57,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* Abfrage `ris.py judikatur "VersVG §5c" --gericht Justiz`: keine Treffer (die Fassung gilt erst seit
-  1. Oktober 2026).
+* **OGH 7 Ob 83/26w** (`ECLI:AT:OGH0002:2026:0070OB00083.26W.0917.000`, 17. September 2026, Lebensversicherung; Suche in den Entscheidungstexten, 26. Dezember 2026)
+  zu § 5c Abs 5: Die Monatsfrist ist »dahin auszulegen, dass sie jedenfalls nicht vor der in Abs 1 leg cit genannten Rücktrittsfrist von 30 Tagen enden kann«
+  (`erloschenTag`, `leben_februar_dreissig_tage`). Sie läuft auch, wenn die Versicherungsbedingungen noch fehlen, und Schein und Belehrung müssen nicht
+  gemeinsam zugehen; auch eine Belehrung erst nach dem Vertragsabschluss setzt sie in Gang. Die Abfrage nach der Norm (‚VersVG §5c‘) hatte am 4. Dezember 2026 nichts ergeben.
 * Abfrage `ris.py judikatur "VersVG §8" --gericht Justiz` (34 Treffer, die ersten zehn gesichtet):
   **RS0130859** (OGH): »Das Unterbleiben der Zurückweisung eines während des noch aufrechten
   Versicherungsverhältnisses erklärten „Widerrufs“ einer zuvor wirksam erfolgten Kündigung, ist als
@@ -79,7 +81,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Informationen nach § 5c Abs 2 nicht vollständig sind (und die Belehrung nicht fehlerhaft ist), beginnt
   die Rücktrittsfrist nicht; nur das Erlöschen nach Abs 5 begrenzt sie, und das erst mit Zugang des
   Versicherungsscheins samt (ordnungsgemäßer) Belehrung.
-* **Lebensversicherung 30, sonst 14 Tage** (`rucktritt_14_oder_30_tage`).
+* **Lebensversicherung 30, sonst 14 Tage** (`rucktritt_14_oder_30_tage`). Auch wenn Schein und Belehrung im Februar kommen, bleiben bei der
+  Lebensversicherung volle 30 Tage, obwohl der Monat nach Abs 5 kürzer ist (`leben_februar_dreissig_tage`).
 * **Kündigungsfrist nur gleich und 1 bis 3 Monate** (`kuendigungsfrist_unsymmetrisch_unzulaessig`).
 * **Verbraucher können nach drei Jahren, aber nicht davor kündigen**: gezeigt an vier Terminen eines
   Vertrags auf 5 Jahre ab dem 1. März 2026 (`verbraucher_nicht_vor_drei_jahren`), kein allgemeiner Satz.
@@ -96,7 +99,7 @@ nicht geprüft). Endet eine vorwärts laufende Frist, bis zu der der Versicherun
 (Abs 1, Abs 5, § 96 Abs 2 Satz 1), an einem Samstag, Sonntag oder Feiertag, genügt der nächste Werktag
 (§ 903 Satz 3 ABGB; der Samstag nach Art 5 EuFrÜb; `Grundlagen.Fristende`, `Regel.zivilrecht`); dass das für
 diese Fristen des VersVG gilt, ist eine Anwendung der allgemeinen Regel, keine Entscheidung zum VersVG (Abfragen
-‚VersVG §5c‘ 0 Treffer, ‚VersVG §96‘ 2 Treffer, keiner zum Fristende). Am Karfreitag bleibt das Ende offen (Issue #832).
+‚VersVG §5c‘ und ‚VersVG §96‘, kein Treffer zum Fristende). Am Karfreitag bleibt das Ende offen (Issue #832).
 Die Zurückrechnung vom Kündigungstermin (§ 8 Abs 3) ist keine vorwärts laufende Frist: Art 5 EuFrÜb gilt dort nicht, ob § 903 Satz 3 spiegelbildlich
 anzuwenden ist, ist offen (OGH 10 ObS 90/20p, siehe `Grundlagen.Fristende`). Das Modell rechnet beide Enden (`Fristfunktion.rueckwaerts`): bis zum
 vorangehenden Werktag `ja`, nach dem rechnerisch letzten Tag `nein`, dazwischen `offen`. Eine Entscheidung zu § 8 Abs 3, die eine Lesart trägt, wurde
@@ -196,13 +199,18 @@ def beginn (r : Ruecktritt) : Option Tag :=
     `Regel.zivilrecht`; Annahme 1). -/
 def fristEnde (k : Fristkalender) (rechnerisch : Tag) : Ende := Regel.zivilrecht.ende k rechnerisch
 
+/-- § 5c Abs 5: der rechnerisch letzte Tag vor dem Erlöschen, wenn Schein samt Belehrung am Tag `z` zugingen: ein Monat, aber nie weniger als
+    die Rücktrittsfrist nach Abs 1 (OGH 7 Ob 83/26w). Das wirkt nur bei der Lebensversicherung, wenn der Monat kürzer als 30 Tage ist (Zugang Ende
+    Jänner oder im Februar). -/
+def erloschenTag (r : Ruecktritt) (z : Datum) : Tag := max (plusMonate z 1).toTag (z.toTag + fristTage r.lebensversicherung)
+
 /-- § 5c Abs 5: Das Recht ist spätestens einen Monat nach Zugang des Versicherungsscheins samt
-    Belehrung erloschen, wenn die Erklärung erst später abgesendet wurde. `offen` nur, wenn das Ende am
+    Belehrung erloschen (`erloschenTag`), wenn die Erklärung erst später abgesendet wurde. `offen` nur, wenn das Ende am
     Karfreitag liegt und es darauf ankommt. -/
 def erloschen (r : Ruecktritt) (k : Fristkalender := argKalender) : Wertung :=
   match r.scheinMitBelehrung with
   | none => .nein
-  | some z => ((fristEnde k (plusMonate z 1).toTag).rechtzeitig r.abgesendet.toTag).nicht
+  | some z => ((fristEnde k (erloschenTag r z)).rechtzeitig r.abgesendet.toTag).nicht
 
 /-- § 5c Abs 1, 2 und 4 ohne das Erlöschen nach Abs 5: die Frist von 14 bzw. 30 Tagen. -/
 def statusNachFrist (r : Ruecktritt) (k : Fristkalender) : Status :=
@@ -363,6 +371,18 @@ theorem erloschen_wochenende :
     erloschen { r with scheinMitBelehrung := some ⟨2027, 2, 7⟩, abgesendet := ⟨2027, 3, 9⟩ } = .ja := by
   decide +kernel
 
+/-- **Lebensversicherung im Februar** (§ 5c Abs 5, OGH 7 Ob 83/26w): Schein und Belehrung kommen am 3. Februar 2026, andere Informationen fehlen. Der
+    Monat endet am 3. März, die 30 Tage am 5. März: Bis dahin ist der Rücktritt möglich, am 6. März nicht mehr. Bei anderen Versicherungen (14 Tage)
+    bleibt es beim 3. März. Im März ist der Monat länger als 30 Tage und zählt allein. -/
+theorem leben_februar_dreissig_tage :
+    let r : Ruecktritt :=
+      { lebensversicherung := true, grossrisiko := false, fernabsatzVerbraucher := false, zustandegekommen := ⟨2026, 1, 20⟩, scheinMitBelehrung := some ⟨2026, 2, 3⟩, abgesendet := ⟨2026, 3, 5⟩ }
+    status r = .fristLaeuftNicht ∧ status { r with abgesendet := ⟨2026, 3, 6⟩ } = .verfristet ∧
+    erloschen { r with lebensversicherung := false, abgesendet := ⟨2026, 3, 3⟩ } = .nein ∧
+    erloschen { r with lebensversicherung := false, abgesendet := ⟨2026, 3, 4⟩ } = .ja ∧
+    erloschen { r with scheinMitBelehrung := some ⟨2026, 3, 3⟩, abgesendet := ⟨2026, 4, 3⟩ } = .nein := by
+  decide +kernel
+
 /-- Beispiele zu § 8: Verlängerung um ein Jahr ja, um zwei Jahre nein; Kündigungsfrist 2 und 2
     Monate ja, 1 und 3 Monate nein; Verzicht 24 Monate ja, 25 nein. -/
 example :
@@ -484,7 +504,7 @@ theorem erloschen_monoton (r : Ruecktritt) (k : Fristkalender) :
   cases r.scheinMitBelehrung with
   | none => exact Wertung.verfeinert_refl _
   | some z =>
-    have := Grundlagen.Fristende.rechtzeitig_monoton (Regel.zivilrecht) k (plusMonate z 1).toTag r.abgesendet.toTag a a' h
+    have := Grundlagen.Fristende.rechtzeitig_monoton (Regel.zivilrecht) k (erloschenTag r z) r.abgesendet.toTag a a' h
     dsimp only at this
     rcases this with h1 | h1
     · left; simp only [fristEnde]; rw [h1]; rfl
@@ -541,12 +561,12 @@ theorem status_entschieden (r : Ruecktritt) (k : Fristkalender) (w : Wertung) (h
     cases r.scheinMitBelehrung with
     | none => simp
     | some z =>
-      have := rechtzeitig_entschieden (Regel.zivilrecht) k w hw (plusMonate z 1).toTag r.abgesendet.toTag
+      have := rechtzeitig_entschieden (Regel.zivilrecht) k w hw (erloschenTag r z) r.abgesendet.toTag
       simp only [fristEnde]
       intro h
       apply this
       revert h
-      cases (Regel.zivilrecht.ende { k with karfreitagNotifiziert := w } (plusMonate z 1).toTag).rechtzeitig r.abgesendet.toTag <;>
+      cases (Regel.zivilrecht.ende { k with karfreitagNotifiziert := w } (erloschenTag r z)).rechtzeitig r.abgesendet.toTag <;>
         simp [Wertung.nicht]
   have hs : statusNachFrist r { k with karfreitagNotifiziert := w } ≠ .offen := by
     unfold statusNachFrist
@@ -642,10 +662,10 @@ theorem status_exakt (r : Ruecktritt) (k : Fristkalender) :
       | some z =>
         rw [hz] at he
         simp only [fristEnde] at he ⊢
-        have ho : (Regel.zivilrecht.ende { k with karfreitagNotifiziert := .offen } (plusMonate z 1).toTag).rechtzeitig
+        have ho : (Regel.zivilrecht.ende { k with karfreitagNotifiziert := .offen } (erloschenTag r z)).rechtzeitig
             r.abgesendet.toTag = .offen := by
           revert he
-          cases (Regel.zivilrecht.ende { k with karfreitagNotifiziert := .offen } (plusMonate z 1).toTag).rechtzeitig
+          cases (Regel.zivilrecht.ende { k with karfreitagNotifiziert := .offen } (erloschenTag r z)).rechtzeitig
             r.abgesendet.toTag <;> simp [Wertung.nicht]
         have := rechtzeitig_offen_entschieden _ _ _ _ ho
         rw [this.1, this.2]

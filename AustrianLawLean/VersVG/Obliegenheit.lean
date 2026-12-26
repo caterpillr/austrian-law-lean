@@ -92,6 +92,15 @@ Schloss: **Analogie**).
 
 **Modell:** Das Modell folgt der Rechtsprechung: `Verletzung.kenntnisErstNachFall = true` nimmt den Kündigungszwang aus (`folge`), auch für andere Obliegenheiten als die im Rechtssatz genannte Fahrerlaubnis (so 7 Ob 33/09t, dort eine Sicherheitsvorschrift). Nach dem reinen Wortlaut wäre ohne Kündigung binnen eines Monats nie Leistungsfreiheit gegeben (`folgeWortlaut`, ignoriert `kenntnisErstNachFall`). Der Unterschied am Beispiel: `folge_wortlaut_ne_rechtsprechung`.
 
+### Ohne Prämie im Tarif für das höhere Risiko ist der Versicherer ganz leistungsfrei
+**Art:** Materialien
+
+**Wortlaut:** § 6 Abs 1a Satz 1 VersVG: Leistungsfreiheit „nur in dem Verhältnis […], in dem die vereinbarte hinter der für das höhere Risiko tarifmäßig vorgesehenen Prämie zurückbleibt“ (`NOR40138451`). Was gilt, wenn der Tarif keine solche Prämie vorsieht, steht dort nicht.
+
+**Materialien:** 1553 BlgNR XVIII. GP zu § 6: Würde der Versicherer das höhere Risiko auch gegen mehr Prämie nicht versichern oder sieht der Tarif dafür keine bestimmte Prämie vor, ist Abs 1a Satz 1 unanwendbar; dann tritt bei Verschulden die vereinbarte Leistungsfreiheit in voller Höhe ein. Eine Entscheidung dazu wurde nicht gefunden (Suche in den Entscheidungstexten, 26. Dezember 2026).
+
+**Modell:** Es folgt den Materialien (`Zweck.tarifpraemieBestimmt = false`, `ohne_tarifpraemie_volle_leistungsfreiheit`). Dient die Obliegenheit auch der Gefahrminderung, bleibt der Beweis nach Abs 2 möglich, dass die Verletzung nichts bewirkt hat.
+
 ## Befunde
 
 * **Unverschuldet: nie Leistungsfreiheit vor dem Versicherungsfall** (`unverschuldet_nie_leistungsfrei`).
@@ -104,7 +113,7 @@ Schloss: **Analogie**).
   (`ohne_kuendigung_keine_leistungsfreiheit`, `kenntnis_nach_fall_kein_kuendigungszwang`; Ausnahme nach
   RS0080523 und 7 Ob 33/09t, siehe Rechtsprechung unten).
 * **Äquivalenz:** Die anteilige Leistung wächst mit der vereinbarten Prämie
-  (`anteilsleistung_monoton`), übersteigt die Entschädigung nie (`anteilsleistung_le`) und ist bei gleicher Prämie die volle (`anteilsleistung_voll`).
+  (`anteilsleistung_monoton`), übersteigt die Entschädigung nie (`anteilsleistung_le`) und ist bei gleicher Prämie die volle (`anteilsleistung_voll`). Kennt der Tarif für das höhere Risiko keine Prämie, gibt es keine Teilung und der Versicherer zahlt nichts (`ohne_tarifpraemie_volle_leistungsfreiheit`).
 * **Rücktrittsklauseln sind unwirksam** (`ruecktrittsklausel_unwirksam`).
 
 **Annahmen:** (1) Das Verschulden (Grad) ist Parameter; das Modell bewertet es nicht. (2) Ob eine
@@ -177,6 +186,8 @@ structure Zweck where
   gefahrminderung : Bool := false
   /-- § 6 Abs 1a Satz 2: bloße Meldung oder Anzeige ohne Einfluss auf die Risikobeurteilung. -/
   bloesseMeldung : Bool := false
+  /-- Für das höhere Risiko sieht der Tarif eine bestimmte Prämie vor. Sonst passt § 6 Abs 1a Satz 1 nicht (siehe `## Spannungen`). -/
+  tarifpraemieBestimmt : Bool := true
   deriving DecidableEq, Repr
 
 /-- Die verletzte Obliegenheit mit den Umständen der Verletzung. -/
@@ -250,7 +261,7 @@ def darfKuendigen (v : Verletzung) (heute : Datum) (k : Fristkalender := argKale
 def folgeNachKuendigung (v : Verletzung) : Folge :=
   if v.zweck.bloesseMeldung && decide (v.verschulden ≠ .vorsatz) then .keineLeistungsfreiheit
   else if v.zweck.gefahrminderung && !v.einfluss then .keineLeistungsfreiheit
-  else if v.zweck.aequivalenz then .anteilig
+  else if v.zweck.aequivalenz && v.zweck.tarifpraemieBestimmt then .anteilig
   else if v.zweck.gefahrminderung then .soweitKausal
   else .leistungsfrei
 
@@ -300,10 +311,10 @@ theorem folge_wortlaut_ne_rechtsprechung :
 /-- § 6 Abs 1a Satz 1: Leistung des Versicherers bei Verletzung einer Äquivalenzobliegenheit, in Cent.
     Leistungsfreiheit tritt nur im Verhältnis ein, in dem die vereinbarte hinter der tarifmäßigen
     Prämie zurückbleibt; der Versicherer zahlt also `entschaedigung * vereinbart / tarif`, nie mehr als
-    die Entschädigung. Rundung nach unten (das Gesetz sagt dazu nichts). Bei Tarifprämie 0 ist keine
-    Kürzung bestimmt. -/
+    die Entschädigung. Rundung nach unten (das Gesetz sagt dazu nichts). `tarif = 0` heißt: Der Tarif sieht für das höhere Risiko keine
+    Prämie vor; dann bleibt es bei der vollen Leistungsfreiheit, also 0. -/
 def anteilsleistung (vereinbart tarif entschaedigung : Nat) : Nat :=
-  if tarif = 0 then entschaedigung else min entschaedigung (entschaedigung * vereinbart / tarif)
+  if tarif = 0 then 0 else min entschaedigung (entschaedigung * vereinbart / tarif)
 
 /-- § 6 Abs 4 VersVG: Eine Vereinbarung, die dem Versicherer bei Verletzung einer Obliegenheit den
     Rücktritt erlaubt, ist unwirksam. -/
@@ -453,18 +464,26 @@ theorem anteilsleistung_monoton (v1 v2 tarif e : Nat) (h : v1 ≤ v2) :
 theorem anteilsleistung_le (v tarif e : Nat) : anteilsleistung v tarif e ≤ e := by
   unfold anteilsleistung
   split
-  · exact Nat.le_refl _
+  · exact Nat.zero_le _
   · exact Nat.min_le_left _ _
 
 /-- Befund: Entspricht die vereinbarte Prämie der Tarifprämie, zahlt der Versicherer die volle
     Entschädigung. -/
-theorem anteilsleistung_voll (tarif e : Nat) : anteilsleistung tarif tarif e = e := by
+theorem anteilsleistung_voll (tarif e : Nat) (h : 0 < tarif) : anteilsleistung tarif tarif e = e := by
   unfold anteilsleistung
-  split
-  · rfl
-  · rename_i h
-    rw [Nat.mul_div_cancel e (Nat.pos_of_ne_zero h)]
-    exact Nat.min_self e
+  rw [ite_eq_right (Nat.ne_of_gt h), Nat.mul_div_cancel e h]
+  exact Nat.min_self e
+
+/-- **Ohne Prämie im Tarif keine Teilung** (§ 6 Abs 1a Satz 1, 1553 BlgNR XVIII. GP): Fährt jemand mit dem Privatauto Rennen und bietet der Versicherer
+    dafür gar keine Prämie an, zahlt er nichts; gäbe es eine Prämie, zahlte er anteilig. Bei unverschuldeter Verletzung zahlt er immer. -/
+theorem ohne_tarifpraemie_volle_leistungsfreiheit :
+    let v : Verletzung := { zeitpunkt := .vorVersicherungsfall, verschulden := .leichteFahrlaessigkeit, kenntnisErstNachFall := true, zweck := { aequivalenz := true } }
+    folge v = .anteilig ∧ folge { v with zweck := { v.zweck with tarifpraemieBestimmt := false } } = .leistungsfrei ∧
+    folge { v with verschulden := .unverschuldet, zweck := { v.zweck with tarifpraemieBestimmt := false } } = .keineLeistungsfreiheit ∧
+    folge { v with zweck := { aequivalenz := true, gefahrminderung := true, tarifpraemieBestimmt := false } } = .soweitKausal ∧
+    folge { v with einfluss := false, zweck := { aequivalenz := true, gefahrminderung := true, tarifpraemieBestimmt := false } } = .keineLeistungsfreiheit ∧
+    anteilsleistung 600 0 1000000 = 0 := by
+  decide +kernel
 
 /-- Beispiel: Vereinbart 600, Tarif 800, Schaden 10 000 Euro: 7 500 Euro. -/
 example : anteilsleistung 600 800 1000000 = 750000 := by decide
