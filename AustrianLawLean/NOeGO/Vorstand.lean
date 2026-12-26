@@ -7,7 +7,9 @@ import AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Niederösterreich, NÖ Gemeindeordnung 1973, Gesetzesnummer 20000105, Fassung vom 26. Dezember 2026:
-§ 24 (`LNO40085195`), § 111 (`LNO40085293`), § 112 (`LNO40085294`), alle seit 27. Jänner 2026. Quelle aller Zitate:
+§ 19 (`LNO40001688`, seit 1. Jänner 2015), § 24 (`LNO40085195`), § 111 (`LNO40085293`), § 112 (`LNO40085294`), §§ 24, 111, 112 seit 27. Jänner 2026. Quelle aller Zitate:
+* **§ 19 Abs 1:** „Der Gemeinderat besteht in Gemeinden mit einer Einwohnerzahl bis 500 aus 13 Mitgliedern, von 501 bis 1.000 aus 15
+  Mitgliedern“ (und so fort bis „von mehr als 30.000 aus 45 Mitgliedern.“).
 Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Zitate:
@@ -32,12 +34,17 @@ Zitate:
 Die drei Paragraphen gelten seit 27. Jänner 2026 in dieser Fassung; die Funktionen geben davor `none`. Die Fassungen davor
 (`LNO40001693`, `LNO40024318`, `LNO40056419`, gelesen am 26. Dezember 2026) hatten dieselbe Staffel des Vorstandes, verlangten für
 den Antrag die Schriftform und für das Abberufungsschreiben mehr als die Hälfte der „Gemeinderatsmitglieder der betreffenden
-Wahlpartei“ (nun „bestehenden“); der Wortlaut zur Zwei-Drittel-Mehrheit ist gleich. § 126 enthält zu §§ 24, 111 und 112 in der
-geltenden Fassung keine eigene Übergangsregel (gelesen).
+Wahlpartei“ (nun „bestehenden“); der Wortlaut zur Zwei-Drittel-Mehrheit ist gleich. § 126 enthält eine ältere Übergangsregel zu § 111 Abs 2 und 3
+(LGBl. Nr. 55/2017, ab der folgenden Funktionsperiode), die für die Stichtage des Modells ohne Wirkung ist; zur geltenden Fassung
+der §§ 24, 111 und 112 wurde dort keine gefunden. Die Staffeln `mindestzahl` und `gemeinderatsgroesse` haben keinen Stichtag; die
+Prüfungen mit Stichtag geben davor `none`.
 
 ## Lesarten
 
-* **„aber jedenfalls“.** Die Mindestzahl gilt auch dort, wo sie über dem dritten Teil der Gemeinderäte liegt.
+* **„aber jedenfalls“.** Die Mindestzahl gilt auch dort, wo sie über dem dritten Teil der Gemeinderäte liegt. Bei den
+  Ratsgrößen des § 19 kommt das nicht vor (`noe_mindestzahl_nie_ueber_drittel`), nur bei einem kleineren Rat.
+* **Verfahren beim Misstrauen.** Unterschriftlicher Antrag, kein Dringlichkeitsantrag und die ordnungsgemäße Sitzung sind
+  Annahmen; die geheime Abstimmung mit Stimmzettel ist Eingabe.
 * **„aller Mitglieder des Gemeinderates“.** Die Zahl ist die Gesamtzahl der Mitglieder; der Bürgermeister gehört dazu, darf aber
   nicht mitstimmen (Abs 3).
 * **‚Binnen vier Wochen einberufen‘.** 28 Tage ab dem Einlangen; fällt der letzte Tag auf einen freien Tag, ordnet der Text keine
@@ -51,22 +58,19 @@ Mitglieder) und VwGH 2002/08/0020 (Sozialversicherung).
 
 ## Befunde
 
-* **Der Bürgermeister gehört nicht zum Gemeindevorstand (`noe_vorstand_ohne_buergermeister_beispiel`).** § 24 Abs 1 nennt nur
-  Vizebürgermeister und geschäftsführende Gemeinderäte.
-* **Die Mindestzahl schlägt das Drittel (`noe_mindestzahl_ueber_drittel_beispiel`).** Bei 9 Gemeinderäten und über 1.000
-  Einwohnern sind 5 Vorstandsmitglieder zulässig, obwohl 5 mehr als der dritte Teil ist.
+* **Bei den gesetzlichen Ratsgrößen liegt die Mindestzahl nie über dem Drittel (`noe_mindestzahl_nie_ueber_drittel`).**
 * **Misstrauen braucht mehr als zwei Drittel der Stimmenden (`noe_misstrauen_mehr_als_zwei_drittel_der_abstimmenden`).**
   Bezugsgröße sind alle Mitglieder, der Bürgermeister stimmt aber nicht mit.
 
 ## Nicht modelliert
 
-* Die Sitzaufteilung auf die Wahlparteien und die Wahl (§§ 98 bis 107), der Beginn und das Ende der Funktionsperiode (§ 24 Abs 2
+* Die Sitzaufteilung auf die Wahlparteien und die Wahl (§§ 98 bis 107), die Neuwahl binnen zwei Wochen (§ 115), der Beginn und das Ende der Funktionsperiode (§ 24 Abs 2
   und 3), der Amtsverzicht (§ 111 Abs 1) und die Kundmachung (§ 111 Abs 4, § 112 Abs 4).
 * Der Verlust des Amtes durch Verlust der Wählbarkeit oder nach § 13 Bundes-Gemeindeaufsichtsgesetz (§ 111 Abs 2 und 3 lit a, b, d).
 
 -/
 
--- Modultabelle: §§ 24 Abs 1, 111 Abs 3, 112 NÖ GO | `noe_vorstand_ohne_buergermeister_beispiel`, `noe_mindestzahl_ueber_drittel_beispiel`, `noe_misstrauen_mehr_als_zwei_drittel_der_abstimmenden`
+-- Modultabelle: §§ 24 Abs 1, 111 Abs 3, 112 NÖ GO | `noe_mindestzahl_nie_ueber_drittel`, `noe_mindestzahl_grenzen`, `noe_misstrauen_mehr_als_zwei_drittel_der_abstimmenden`
 
 namespace AustrianLawLean.NOeGO.Vorstand
 
@@ -83,6 +87,12 @@ def mindestzahl (einwohner : Nat) : Nat :=
   if einwohner ≤ 1000 then 4 else if einwohner ≤ 5000 then 5 else if einwohner ≤ 7000 then 6
   else if einwohner ≤ 10000 then 7 else if einwohner ≤ 20000 then 8 else 9
 
+/-- § 19 Abs 1: Zahl der Gemeinderatsmitglieder nach der Einwohnerzahl. -/
+def gemeinderatsgroesse (e : Nat) : Nat :=
+  if e ≤ 500 then 13 else if e ≤ 1000 then 15 else if e ≤ 2000 then 19 else if e ≤ 3000 then 21 else if e ≤ 4000 then 23
+  else if e ≤ 5000 then 25 else if e ≤ 7000 then 29 else if e ≤ 10000 then 33 else if e ≤ 20000 then 37
+  else if e ≤ 30000 then 41 else 45
+
 /-- § 24 Abs 1: Höchstens der dritte Teil der Gemeinderäte, aber jedenfalls die Mindestzahl (*Lesart*, siehe Kopf). -/
 def vorstandZulaessig (stichtag : Datum) (mitglieder einwohner gemeinderaete : Nat) : Option Bool :=
   seit beginn stichtag
@@ -95,9 +105,9 @@ def hoechstzahlVizebuergermeister (stichtag : Datum) (einwohner : Nat) : Option 
 /-- § 112 Abs 3: Der Antrag braucht mindestens zwei Drittel aller Mitglieder des Gemeinderates; `ja` sind die Zustimmungen.
 Zustimmen kann höchstens ein Mitglied weniger als die Gesamtzahl, weil der Bürgermeister nicht mitstimmt: mehr Zustimmungen sind
 eine unmögliche Eingabe und bleiben `offen`. -/
-def misstrauen (stichtag : Datum) (ja mitglieder : Nat) : Option Wertung :=
+def misstrauen (stichtag : Datum) (ja mitglieder : Nat) (geheim : Bool) : Option Wertung :=
   seit beginn stichtag
-    (if mitglieder ≤ ja then .offen else pruefeZahl ja mitglieder (mindestensZweiDrittel ja mitglieder))
+    (if mitglieder ≤ ja then .offen else pruefeZahl ja mitglieder (geheim && mindestensZweiDrittel ja mitglieder))
 
 /-- § 112 Abs 3: Der Vizebürgermeister beruft die Sitzung binnen vier Wochen nach Einlangen ein. -/
 def einberufungRechtzeitig (einlangen einberufen : Datum) : Option Wertung :=
@@ -122,18 +132,23 @@ theorem noe_mindestzahl_schranken (e : Nat) : 4 ≤ mindestzahl e ∧ mindestzah
   repeat' split
   all_goals omega
 
-/-- Bei 9 Gemeinderäten und 1.001 Einwohnern sind genau 5 Mitglieder zulässig, mehr als der dritte Teil. -/
-theorem noe_mindestzahl_ueber_drittel_beispiel :
-    vorstandZulaessig ⟨2026, 3, 1⟩ 5 1001 9 = some true ∧ vorstandZulaessig ⟨2026, 3, 1⟩ 4 1001 9 = some false ∧
+/-- Für jede Einwohnerzahl bleibt die Mindestzahl des § 24 im dritten Teil der Ratsgröße des § 19. -/
+theorem noe_mindestzahl_nie_ueber_drittel (e : Nat) : 3 * mindestzahl e ≤ gemeinderatsgroesse e := by
+  unfold mindestzahl gemeinderatsgroesse
+  repeat' split
+  all_goals omega
+
+/-- Nur bei einem kleineren Rat als nach § 19 schlägt die Mindestzahl das Drittel (*Lesart*). -/
+example : vorstandZulaessig ⟨2026, 3, 1⟩ 5 1001 9 = some true ∧ vorstandZulaessig ⟨2026, 3, 1⟩ 4 1001 9 = some false ∧
     vorstandZulaessig ⟨2026, 3, 1⟩ 6 1001 9 = some false := by decide +kernel
 
 /-- Über der Mindestzahl zählt das Drittel: bei 21 Gemeinderäten sind 7 Mitglieder zulässig, 8 nicht. -/
 example : vorstandZulaessig ⟨2026, 3, 1⟩ 7 3000 21 = some true ∧ vorstandZulaessig ⟨2026, 3, 1⟩ 8 3000 21 = some false := by
   decide +kernel
 
-/-- Befund-Beispiel: der Vorstand einer Gemeinde bis 1.000 Einwohner hat 4 Mitglieder, ohne den Bürgermeister. -/
-theorem noe_vorstand_ohne_buergermeister_beispiel :
-    vorstandZulaessig ⟨2026, 3, 1⟩ 4 800 13 = some true := by decide +kernel
+/-- Bis 500 Einwohner: 13 Gemeinderäte, 4 Vorstandsmitglieder. -/
+example : gemeinderatsgroesse 500 = 13 ∧ gemeinderatsgroesse 501 = 15 ∧ gemeinderatsgroesse 30001 = 45 ∧
+    vorstandZulaessig ⟨2026, 3, 1⟩ 4 500 13 = some true := by decide +kernel
 
 /-- Zweiter Vizebürgermeister erst über 2.000, dritter erst über 10.000 Einwohnern. -/
 example : hoechstzahlVizebuergermeister ⟨2026, 3, 1⟩ 2000 = some 1 ∧ hoechstzahlVizebuergermeister ⟨2026, 3, 1⟩ 2001 = some 2 ∧
@@ -143,12 +158,12 @@ example : hoechstzahlVizebuergermeister ⟨2026, 3, 1⟩ 2000 = some 1 ∧ hoech
 /-! ## Misstrauen und Abberufung -/
 
 /-- Beispiel: 19 Mitglieder, 13 Zustimmungen reichen, 12 nicht; 19 Zustimmungen sind unmöglich. -/
-example : misstrauen ⟨2026, 3, 1⟩ 13 19 = some .ja ∧ misstrauen ⟨2026, 3, 1⟩ 12 19 = some .nein ∧
-    misstrauen ⟨2026, 3, 1⟩ 19 19 = some .offen := by decide +kernel
+example : misstrauen ⟨2026, 3, 1⟩ 13 19 true = some .ja ∧ misstrauen ⟨2026, 3, 1⟩ 12 19 true = some .nein ∧
+    misstrauen ⟨2026, 3, 1⟩ 13 19 false = some .nein ∧ misstrauen ⟨2026, 3, 1⟩ 19 19 true = some .offen := by decide +kernel
 
 /-- Ein angenommener Antrag hat für jede Größe die Zustimmung von mehr als zwei Dritteln der Abstimmenden (ohne den
 Bürgermeister). -/
-theorem noe_misstrauen_mehr_als_zwei_drittel_der_abstimmenden (ja m : Nat) (h : misstrauen ⟨2026, 3, 1⟩ ja m = some .ja) :
+theorem noe_misstrauen_mehr_als_zwei_drittel_der_abstimmenden (ja m : Nat) (g : Bool) (h : misstrauen ⟨2026, 3, 1⟩ ja m g = some .ja) :
     2 * (m - 1) < 3 * ja := by
   have hb : beginn.le ⟨2026, 3, 1⟩ = true := by decide +kernel
   simp only [misstrauen, seit, hb, ite_true, Option.some.injEq] at h
@@ -156,6 +171,8 @@ theorem noe_misstrauen_mehr_als_zwei_drittel_der_abstimmenden (ja m : Nat) (h : 
   · cases h
   · rw [pruefeZahl_ja] at h
     obtain ⟨hm, _, hz⟩ := h
+    rw [Bool.and_eq_true] at hz
+    replace hz := hz.2
     simp only [mindestensZweiDrittel, decide_eq_true_eq] at hz
     omega
 
@@ -168,7 +185,7 @@ example : abberufungsschreiben ⟨2026, 3, 1⟩ 4 6 = some .ja ∧ abberufungssc
   decide +kernel
 
 /-- Vor dem 27. Jänner 2026 sagt das Modell nichts. -/
-example : misstrauen ⟨2026, 1, 26⟩ 19 19 = none ∧ vorstandZulaessig ⟨2026, 1, 26⟩ 4 800 13 = none ∧
+example : misstrauen ⟨2026, 1, 26⟩ 19 19 true = none ∧ vorstandZulaessig ⟨2026, 1, 26⟩ 4 800 13 = none ∧
     abberufungsschreiben ⟨2026, 1, 26⟩ 4 6 = none ∧ hoechstzahlVizebuergermeister ⟨2026, 1, 26⟩ 3000 = none := by
   decide +kernel
 

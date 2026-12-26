@@ -7,7 +7,11 @@ import AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Salzburg, Salzburger Gemeindeordnung 2019, Gesetzesnummer 20001240, Fassung vom 26. Dezember 2026:
-§ 39 (`LSB40023454`), § 41 (`LSB40023456`), § 50 (`LSB40023465`), alle seit 1. Jänner 2020. Quelle aller Zitate:
+§ 31 (`LSB40023446`), § 39 (`LSB40023454`), § 41 (`LSB40023456`), § 50 (`LSB40023465`), alle seit 1. Jänner 2020. Quelle aller Zitate:
+* **§ 31 Abs 1:** „Unbesetzte Mandate, die nicht gemäß den §§ 85 und 86 der Salzburger Gemeindewahlordnung 1998 besetzt werden
+  können, sowie Mandate solcher Mitglieder, die den Sitzungen der Gemeindevertretung ununterbrochen durch mehr als drei Monate
+  ferngeblieben sind, bleiben bei der Berechnung der erforderlichen Zahl der anwesenden Mitglieder der Gemeindevertretung außer
+  Betracht.“
 Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Zitate:
@@ -35,16 +39,19 @@ Zitate:
 
 ## Geltungsbeginn
 
-Die Gemeindeordnung 2019 gilt in allen modellierten Bestimmungen seit 1. Jänner 2020 unverändert; davor geben die Funktionen
+Die Gemeindeordnung 2019 gilt in allen modellierten Bestimmungen seit 1. Jänner 2020 unverändert; die Staffeln (`grundzahl`, `vorstehung`, `vizebuergermeister`) haben keinen Stichtag, die Prüfungen mit Stichtag geben davor
 `none` (die Vorgänger, die Gemeindeordnung 1994, ist nicht gelesen).
 
 ## Lesarten
 
+* **Anwesenheitsbasis.** Die Ausnahme des § 31 Abs 1 für unbesetzte und lange abwesende Mandate wendet das Modell auch auf die
+  zwei Drittel Anwesenheit an (Eingabe `basis`); die zwei Drittel Zustimmung rechnen von allen Mitgliedern (§ 50 Abs 2).
+  Die schriftliche Form des Antrags ist Annahme.
 * **Die Woche.** „ein Zeitraum von wenigstens einer Woche“ zwischen Einbringung und Beschluss: bei genau sieben Tagen Abstand ist
   offen, ob der Zeitraum reicht (nur sechs volle Tage liegen dazwischen); ab acht Tagen ja, bis sechs nein.
 * **Die Bürgerabstimmung.** Das Ja bestätigt den Ausspruch. „erforderliche Mehrheit“ ist nach § 12 Abs 3 die unbedingte Mehrheit:
-  Überwiegt Nein, gilt er als nicht bestätigt; bei Stimmengleichheit ist die Folge `offen`, weil § 50 Abs 3 dann nicht sagt,
-  ob der Ausspruch bestätigt ist oder nicht.
+  Überwiegt Nein, gilt er als nicht bestätigt. Bei Stimmengleichheit ist die Folge `offen`: Man kann lesen, dass er dann „nicht
+  die erforderliche Mehrheit“ findet (Auflösung), oder nach § 12 Abs 3, dass nur eine Nein-Mehrheit den Beschluss hindert.
 
 ## Rechtsprechung
 
@@ -94,11 +101,12 @@ def vorstehung (vertretung : Nat) (bgmFraktionMitAnspruch : Bool) : Option Nat :
 /-- § 39 Abs 3: Zahl der Vizebürgermeisterinnen und Vizebürgermeister (ein oder zwei). -/
 def vizebuergermeister (einwohner : Nat) : Nat := if 5000 < einwohner then 2 else 1
 
-/-- § 50 Abs 2 Satz 1: Antrag von mindestens einem Viertel und Anwesenheit von mindestens zwei Dritteln der Mitglieder. -/
-def antragUndAnwesenheit (stichtag : Datum) (antragsteller anwesend mitglieder : Nat) : Option Wertung :=
+/-- § 50 Abs 2 Satz 1: Antrag von mindestens einem Viertel und Anwesenheit von mindestens zwei Dritteln der Mitglieder; basis ist die Zahl
+der Mitglieder nach Abzug nach § 31 Abs 1 (*Lesart*). -/
+def antragUndAnwesenheit (stichtag : Datum) (antragsteller anwesend basis mitglieder : Nat) : Option Wertung :=
   seit beginn stichtag (Wertung.und
     (pruefeZahl antragsteller mitglieder (mindestensEinTeil 4 antragsteller mitglieder))
-    (pruefeZahl anwesend mitglieder (mindestensZweiDrittel anwesend mitglieder)))
+    (if mitglieder < basis then .offen else pruefeZahl anwesend basis (mindestensZweiDrittel anwesend basis)))
 
 /-- § 50 Abs 2 Satz 2: Zwischen Einbringung und Beschluss liegt wenigstens eine Woche (*Lesart* bei genau sieben Tagen). -/
 def abstandGewahrt (einbringung beschluss : Datum) : Option Wertung :=
@@ -125,7 +133,7 @@ inductive Folge where
   | buergermeisterinScheidetAus
   /-- Nicht bestätigt: die Gemeindevertretung gilt als aufgelöst, das Amt bleibt. -/
   | vertretungAufgeloest
-  /-- Stimmengleichheit oder unmögliche Zahlen. -/
+  /-- Stimmengleichheit. -/
   | offen
   deriving DecidableEq, Repr
 
@@ -152,8 +160,9 @@ example : vizebuergermeister 5000 = 1 ∧ vizebuergermeister 5001 = 2 := by deci
 /-! ## Misstrauen -/
 
 /-- Bei 21 Mitgliedern: 6 Antragsteller und 14 Anwesende reichen, 5 oder 13 nicht. -/
-example : antragUndAnwesenheit ⟨2026, 3, 1⟩ 6 14 21 = some .ja ∧ antragUndAnwesenheit ⟨2026, 3, 1⟩ 5 14 21 = some .nein ∧
-    antragUndAnwesenheit ⟨2026, 3, 1⟩ 6 13 21 = some .nein := by decide +kernel
+example : antragUndAnwesenheit ⟨2026, 3, 1⟩ 6 14 21 21 = some .ja ∧ antragUndAnwesenheit ⟨2026, 3, 1⟩ 5 14 21 21 = some .nein ∧
+    antragUndAnwesenheit ⟨2026, 3, 1⟩ 6 13 21 21 = some .nein ∧ antragUndAnwesenheit ⟨2026, 3, 1⟩ 6 12 18 21 = some .ja ∧
+    antragUndAnwesenheit ⟨2026, 3, 1⟩ 6 11 18 21 = some .nein := by decide +kernel
 
 /-- Bei 21 Mitgliedern und nur 14 Anwesenden muss jeder Anwesende zustimmen: 13 reichen nicht. -/
 theorem sbg_beschluss_braucht_zwei_drittel_aller :

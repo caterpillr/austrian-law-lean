@@ -15,20 +15,21 @@ Stichtage. Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.Fragen.Gemeindevorstand
 
-/-- **Frage:** Darf der Vorstand einer niederösterreichischen Gemeinde mit 1.500 Einwohnern und 13 Gemeinderäten aus fünf Mitgliedern bestehen, obwohl das mehr als ein Drittel ist?
-**Antwort:** Ja, die Mindestzahl gilt jedenfalls (§ 24 Abs 1 NÖ GO 1973, Stand 2026). -/
-theorem frage_noe_fuenf_bei_dreizehn :
-    AustrianLawLean.NOeGO.Vorstand.vorstandZulaessig ⟨2026, 6, 1⟩ 5 1500 13 = some true := by decide +kernel
+/-- **Frage:** Darf der Vorstand einer niederösterreichischen Gemeinde mit 1.500 Einwohnern und 19 Gemeinderäten sieben Mitglieder haben?
+**Antwort:** Nein, höchstens ein Drittel der Gemeinderäte, also sechs (§ 24 Abs 1 NÖ GO 1973, Stand 2026). -/
+theorem frage_noe_sieben_bei_neunzehn :
+    AustrianLawLean.NOeGO.Vorstand.vorstandZulaessig ⟨2026, 6, 1⟩ 7 1500 19 = some false := by decide +kernel
 
 /-- **Frage:** In Niederösterreich stimmen 12 von 19 Gemeinderäten für das Misstrauen gegen den Bürgermeister. Verliert er das Amt?
-**Antwort:** Nein, es braucht zwei Drittel aller Mitglieder, also 13 (§ 112 Abs 3 NÖ GO 1973). -/
+**Antwort:** Nein, auch bei geheimer Abstimmung braucht es zwei Drittel aller Mitglieder, also 13 (§ 112 Abs 3 NÖ GO 1973). -/
 theorem frage_noe_zwoelf_von_neunzehn :
-    AustrianLawLean.NOeGO.Vorstand.misstrauen ⟨2026, 6, 1⟩ 12 19 = some .nein := by decide +kernel
+    AustrianLawLean.NOeGO.Vorstand.misstrauen ⟨2026, 6, 1⟩ 12 19 true = some .nein := by decide +kernel
 
 /-- **Frage:** Der oberösterreichische Gemeinderat hat dem direkt gewählten Bürgermeister das Misstrauen mit 20 von 30 Stimmen ausgesprochen. Ist er damit abberufen?
-**Antwort:** Offen, solange die Volksabstimmung aussteht (§§ 31 Abs 1 und 31a Oö. GemO 1990). -/
+**Antwort:** Nein, noch nicht: Die Volksabstimmung muss den Ausspruch bestätigen (§§ 31 Abs 1 und 31a Oö. GemO 1990). -/
 theorem frage_ooe_ohne_volksabstimmung :
-    AustrianLawLean.OoeGO.Vorstand.abberufen .ja .ja true .offen = .offen := by decide
+    AustrianLawLean.OoeGO.Vorstand.beschlussGefasst ⟨2026, 9, 1⟩ 20 30 true = some .ja ∧
+    AustrianLawLean.OoeGO.Vorstand.abberufen .ja .ja true none = .nein := by decide +kernel
 
 /-- **Frage:** Ein Gemeinderat in Oberösterreich beschließt am 3. August 2026 das Misstrauen gegen den direkt gewählten Bürgermeister. Kann die Volksabstimmung schon am 13. September sein?
 **Antwort:** Nein, frühestens sechs Wochen nach dem Beschluss (§ 31 Abs 4 Oö. GemO 1990); der 20. September wäre zulässig. -/
@@ -48,7 +49,7 @@ theorem frage_sbg_vorstehung_sechs :
 /-- **Frage:** Im steirischen Gemeinderat mit 15 Mitgliedern sind 12 anwesend und 8 stimmen für das Misstrauen. Ist es ausgesprochen?
 **Antwort:** Offen, § 36 Abs 2 sagt nicht, wovon die Zweidrittelmehrheit zu rechnen ist. -/
 theorem frage_stmk_acht_von_zwoelf :
-    AustrianLawLean.StmkGO.Vorstand.misstrauen ⟨2026, 6, 1⟩ 8 12 15 true = some .offen := by decide +kernel
+    AustrianLawLean.StmkGO.Vorstand.misstrauen ⟨2026, 6, 1⟩ 8 12 15 true false = some .offen := by decide +kernel
 
 /-- **Frage:** Hat der Gemeindevorstand einer steirischen Gemeinde mit 5.000 Einwohnern fünf Mitglieder?
 **Antwort:** Ja, Bürgermeister, zwei Vizebürgermeister, Gemeindekassier und ein weiteres Mitglied (§ 18 Abs 1 StGO 1967). -/
@@ -60,10 +61,10 @@ theorem frage_stmk_fuenftausend :
 theorem frage_tirol_zwei_stellvertreter :
     AustrianLawLean.TirGO.Vorstand.stellvertreterZulaessig ⟨2026, 6, 1⟩ 2 800 .ja = some .nein := by decide +kernel
 
-/-- **Frage:** Ein Tiroler Gemeinderat mit 17 Mitgliedern hat 11 Anwesende, die mit 7 zu 3 für die Selbstauflösung stimmen. Ist sie beschlossen?
-**Antwort:** Ja, mehr als die Hälfte ist anwesend und zwei Drittel der abgegebenen Stimmen sind erreicht (§ 27 Abs 2 TGO 2001). -/
+/-- **Frage:** Ein Tiroler Gemeinderat mit 17 Mitgliedern hat 11 Anwesende, die mit 8 zu 3 für die Selbstauflösung stimmen, die in der Einladung stand. Ist sie beschlossen?
+**Antwort:** Ja, mehr als die Hälfte ist anwesend und zwei Drittel sind erreicht (§§ 27 Abs 2, 35 Abs 3, 45 Abs 3 TGO 2001). -/
 theorem frage_tirol_selbstaufloesung :
-    AustrianLawLean.TirGO.Vorstand.selbstaufloesung ⟨2026, 6, 1⟩ 11 17 7 3 = some .ja := by decide +kernel
+    AustrianLawLean.TirGO.Vorstand.selbstaufloesung ⟨2026, 6, 1⟩ 11 17 8 3 true = some .ja := by decide +kernel
 
 /-- **Frage:** Im Burgenland nehmen 399 von 1.000 Wahlberechtigten an der Abstimmung über die Absetzung des Bürgermeisters teil, alle stimmen mit Ja. Ist er abgesetzt?
 **Antwort:** Nein, es braucht mindestens 40 % Teilnahme (§ 26 Abs 2 Bgld. GemO 2003). -/
@@ -75,15 +76,14 @@ theorem frage_bgld_beteiligung :
 theorem frage_bgld_vier_von_fuenfzehn :
     AustrianLawLean.BgldGO.Vorstand.antragUnterfertigt ⟨2026, 6, 1⟩ 4 15 = some .ja := by decide +kernel
 
-/-- **Frage:** Kann der Gemeinderat in Kärnten den Bürgermeister selbst abwählen?
-**Antwort:** Nein, abgesetzt wird er durch Volksentscheid; der Gemeinderat kann ihn nur einleiten, etwa mit 15 von 19 Anwesenden und 10 zu 5 Stimmen (§ 66 K-AGO). -/
+/-- **Frage:** Kann der Kärntner Gemeinderat mit 19 Mitgliedern bei 15 Anwesenden mit 10 zu 5 Stimmen den Volksentscheid über die Absetzung des Bürgermeisters einleiten?
+**Antwort:** Ja, drei Viertel sind anwesend und zwei Drittel erreicht (§ 66 Abs 2 K-AGO). -/
 theorem frage_ktn_absetzung_einleiten :
-    AustrianLawLean.KtnAGO.Vorstand.absetzungEingeleitet ⟨2026, 6, 1⟩ 15 19 10 5 = some .ja ∧
-    AustrianLawLean.KtnAGO.Vorstand.amtEndet ⟨2026, 6, 1⟩ 500 1000 = some .nein := by decide +kernel
+    AustrianLawLean.KtnAGO.Vorstand.absetzungEingeleitet ⟨2026, 6, 1⟩ 15 19 10 5 = some .ja := by decide +kernel
 
-/-- **Frage:** Die Kärntner Gemeinderatspartei hat sieben Mitglieder, drei stimmen ab und alle wollen den Stadtrat abwählen. Reicht das?
+/-- **Frage:** Die Kärntner Gemeinderatspartei hat sieben Mitglieder, drei stimmen ab und alle wollen den Stadtrat abwählen. Reicht das bei beschlussfähigem Gemeinderat?
 **Antwort:** Nein, es braucht mehr als die Hälfte aller Mitglieder der Partei, also vier (§ 67 Abs 4 lit a K-AGO). -/
 theorem frage_ktn_drei_von_sieben :
-    AustrianLawLean.KtnAGO.Vorstand.abwahlDurchPartei ⟨2026, 6, 1⟩ 3 7 true = some .nein := by decide +kernel
+    AustrianLawLean.KtnAGO.Vorstand.abwahlDurchPartei ⟨2026, 6, 1⟩ 3 7 19 23 true false = some .nein := by decide +kernel
 
 end AustrianLawLean.Fragen.Gemeindevorstand

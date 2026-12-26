@@ -31,13 +31,18 @@ Zitate:
 
 ## Geltungsbeginn
 
-Die Funktionen geben vor dem Beginn der modellierten Fassung (`beginn31`, `beginn31a`, `beginn24`) `none`. Die Fassung des § 31 vor
+Die Staffel `vorstandsgroesse` und `abberufen` haben keinen Stichtag. Die Prüfungen mit Stichtag geben vor dem Beginn der modellierten Fassung (`beginn31`, `beginn31a`, `beginn24`) `none`. Die Fassung des § 31 vor
 dem 1. Juli 2025 (`LOO40019328`) hatte dieselben Quoren und Fristen (nur die Kundmachung der Volksabstimmung lief über die
 Amtstafel); § 31a vor dem 31. Juli 2026 (`LOO40019329`) ließ für die Überprüfung eines Einspruchs drei Tage statt nun eine Woche
 (gelesen am 26. Dezember 2026). § 24 Abs 1a ist in der geltenden Fassung seit 2008.
 
 ## Lesarten
 
+* **Vizebürgermeister und Gesamtzahl.** Ein Bürgermeister, der in die Gesamtzahl einzurechnen ist, belegt einen Platz; die
+  Vizebürgermeister passen in die übrigen (Abs 1 und 1a).
+* **Ausstehende Volksabstimmung.** Sie ist eine Tatsache (`none`): Bis dahin ist der Bürgermeister nicht abberufen.
+* **Sitzung binnen acht Wochen.** § 31 Abs 3 spricht von der Sitzung, die „anzuberaumen ist“; das Modell prüft den Tag, für
+  den sie angesetzt wird. Schriftform, Begründung und die Unzulässigkeit als Dringlichkeitsantrag sind Annahmen.
 * **Berechtigte.** „Stimmberechtigt“ sind nach Abs 3 die Antragsberechtigten; das Mitglied, auf das sich der Antrag bezieht, zählt
   nicht dazu (Abs 2 Satz 3 und 4). Die Eingabe berechtigte ist diese Zahl.
 * **Acht Wochen.** 56 Tage ab der Einbringung des Antrages; § 31 Abs 3 nennt den Beginn nicht.
@@ -59,7 +64,7 @@ Stellung von Gemeindeorganen (98/14/0083, 2009/12/0188), nicht zur Zusammensetzu
 
 ## Nicht modelliert
 
-* Die Wahlen (§§ 25 bis 29), die Nachbesetzung (§ 32), die Vertretung, die Aufsicht durch die Landesregierung und die Durchführung
+* Die Wahlen (§§ 25 bis 29), die Nachbesetzung (§ 32), die Kundmachung der Volksabstimmung binnen vier Wochen (§ 31 Abs 4), der Grund des Einspruchs, die Vertretung, die Aufsicht durch die Landesregierung und die Durchführung
   der Volksabstimmung im Einzelnen (§ 31a Abs 2 bis 4 und 6).
 * Verzicht und Verlust des Mandats nach § 30.
 
@@ -91,18 +96,22 @@ def vorstandsgroesse : Nat → Option Nat
   | 37 => some 9
   | _ => none
 
-/-- § 24 Abs 2: Zahl der Vizebürgermeister: ein bis drei, bei 31 oder 37 Gemeinderatsmitgliedern mindestens zwei. -/
-def vizebuergermeisterZulaessig (stichtag : Datum) (vize gemeinderaete : Nat) : Option Bool :=
+/-- § 24 Abs 2: Zahl der Vizebürgermeister: ein bis drei, bei 31 oder 37 Gemeinderatsmitgliedern mindestens zwei, und zusammen mit einem
+einzurechnenden Bürgermeister nicht mehr als die Gesamtzahl (`some none`, wenn die Staffel die Ratsgröße nicht nennt). -/
+def vizebuergermeisterZulaessig (stichtag : Datum) (vize gemeinderaete : Nat) (bgmEingerechnet : Bool) :
+    Option (Option Bool) :=
   seit beginn24 stichtag
-    (decide (1 ≤ vize) && decide (vize ≤ 3) && decide (gemeinderaete = 31 ∨ gemeinderaete = 37 → 2 ≤ vize))
+    ((vorstandsgroesse gemeinderaete).map fun g =>
+      decide (1 ≤ vize) && decide (vize ≤ 3) && decide (vize + (if bgmEingerechnet then 1 else 0) ≤ g) &&
+        decide (gemeinderaete = 31 ∨ gemeinderaete = 37 → 2 ≤ vize))
 
 /-- § 31 Abs 2: Der Antrag ist gültig, wenn mindestens zwei Drittel der Antragsberechtigten unterschrieben haben. -/
 def antragGueltig (stichtag : Datum) (unterschriften berechtigte : Nat) : Option Wertung :=
   seit beginn31 stichtag (pruefeZahl unterschriften berechtigte (mindestensZweiDrittel unterschriften berechtigte))
 
 /-- § 31 Abs 3: Der Beschluss braucht die Zustimmung von mindestens zwei Dritteln der Stimmberechtigten. -/
-def beschlussGefasst (stichtag : Datum) (ja berechtigte : Nat) : Option Wertung :=
-  seit beginn31 stichtag (pruefeZahl ja berechtigte (mindestensZweiDrittel ja berechtigte))
+def beschlussGefasst (stichtag : Datum) (ja berechtigte : Nat) (geheim : Bool) : Option Wertung :=
+  seit beginn31 stichtag (pruefeZahl ja berechtigte (geheim && mindestensZweiDrittel ja berechtigte))
 
 /-- § 31 Abs 3 Satz 1: Die Sitzung ist binnen acht Wochen ab Einbringung anzuberaumen. -/
 def sitzungRechtzeitig (einbringung anberaumt : Datum) : Option Wertung :=
@@ -120,9 +129,9 @@ def volksabstimmungBestaetigt (stichtag : Datum) (ja gueltige : Nat) : Option We
   seit beginn31a stichtag (pruefeZahl ja gueltige (mehrAlsHaelfte ja gueltige))
 
 /-- § 31 Abs 1 bis 3 und § 31a: Ist das Mitglied abberufen? Antrag und Beschluss brauchen je zwei Drittel; beim direkt
-gewählten Bürgermeister braucht es zusätzlich die Volksabstimmung (`volk`, `.offen`, solange sie nicht stattgefunden hat). -/
-def abberufen (antrag beschluss : Wertung) (direktGewaehlterBgm : Bool) (volk : Wertung) : Wertung :=
-  Wertung.und (Wertung.und antrag beschluss) (if direktGewaehlterBgm then volk else .ja)
+gewählten Bürgermeister braucht es zusätzlich die Volksabstimmung (`volk`, `none`, solange sie nicht stattgefunden hat). -/
+def abberufen (antrag beschluss : Wertung) (direktGewaehlterBgm : Bool) (volk : Option Wertung) : Wertung :=
+  Wertung.und (Wertung.und antrag beschluss) (if direktGewaehlterBgm then volk.getD .nein else .ja)
 
 /-- § 31a Abs 5: Ein Einspruch braucht mindestens 1 % der Stimmberechtigten, eine Begründung und muss binnen drei Tagen nach
 Kundmachung erhoben werden. -/
@@ -142,27 +151,35 @@ theorem ooe_vorstandsgroesse :
     vorstandsgroesse 15 = none := by decide
 
 /-- Zwei Vizebürgermeister sind erst ab 31 Gemeinderäten Pflicht. -/
-example : vizebuergermeisterZulaessig ⟨2026, 9, 1⟩ 1 25 = some true ∧ vizebuergermeisterZulaessig ⟨2026, 9, 1⟩ 1 31 = some false ∧
-    vizebuergermeisterZulaessig ⟨2026, 9, 1⟩ 2 37 = some true ∧ vizebuergermeisterZulaessig ⟨2026, 9, 1⟩ 4 37 = some false ∧
-    vizebuergermeisterZulaessig ⟨2026, 9, 1⟩ 0 9 = some false := by decide +kernel
+example : vizebuergermeisterZulaessig ⟨2026, 9, 1⟩ 1 25 true = some (some true) ∧
+    vizebuergermeisterZulaessig ⟨2026, 9, 1⟩ 1 31 true = some (some false) ∧
+    vizebuergermeisterZulaessig ⟨2026, 9, 1⟩ 2 37 true = some (some true) ∧
+    vizebuergermeisterZulaessig ⟨2026, 9, 1⟩ 4 37 true = some (some false) ∧
+    vizebuergermeisterZulaessig ⟨2026, 9, 1⟩ 0 9 true = some (some false) ∧
+    vizebuergermeisterZulaessig ⟨2026, 9, 1⟩ 3 9 true = some (some false) ∧
+    vizebuergermeisterZulaessig ⟨2026, 9, 1⟩ 3 9 false = some (some true) ∧
+    vizebuergermeisterZulaessig ⟨2026, 9, 1⟩ 2 9 true = some (some true) ∧
+    vizebuergermeisterZulaessig ⟨2026, 9, 1⟩ 1 15 true = some none := by decide +kernel
 
 /-! ## Abberufung -/
 
 /-- Bei 30 Antragsberechtigten brauchen Antrag und Beschluss je 20 Stimmen. -/
 theorem ooe_abberufung_doppelte_zweidrittelschwelle :
     antragGueltig ⟨2026, 9, 1⟩ 20 30 = some .ja ∧ antragGueltig ⟨2026, 9, 1⟩ 19 30 = some .nein ∧
-    beschlussGefasst ⟨2026, 9, 1⟩ 20 30 = some .ja ∧ beschlussGefasst ⟨2026, 9, 1⟩ 19 30 = some .nein := by decide +kernel
+    beschlussGefasst ⟨2026, 9, 1⟩ 20 30 true = some .ja ∧ beschlussGefasst ⟨2026, 9, 1⟩ 19 30 true = some .nein ∧
+    beschlussGefasst ⟨2026, 9, 1⟩ 20 30 false = some .nein := by decide +kernel
 
 /-- Ohne die Volksabstimmung steht die Abberufung eines direkt gewählten Bürgermeisters nie fest. -/
-theorem ooe_direkt_gewaehlt_braucht_volksabstimmung (a b : Wertung) : abberufen a b true .offen ≠ .ja := by
+theorem ooe_direkt_gewaehlt_braucht_volksabstimmung (a b : Wertung) : abberufen a b true none ≠ .ja := by
   cases a <;> cases b <;> decide
 
-/-- Ein verneinter Antrag oder Beschluss beendet die Sache, auch wenn die Volksabstimmung offen ist. -/
-example : abberufen .nein .offen true .offen = .nein ∧ abberufen .ja .ja true .nein = .nein ∧
-    abberufen .ja .ja true .ja = .ja ∧ abberufen .ja .ja false .offen = .ja := by decide
+/-- Vor der Volksabstimmung ist der direkt gewählte Bürgermeister nicht abberufen. -/
+example : abberufen .ja .ja true none = .nein ∧ abberufen .ja .ja true (some .nein) = .nein ∧
+    abberufen .ja .ja true (some .ja) = .ja ∧ abberufen .ja .ja false none = .ja ∧
+    abberufen .ja .ja true (some .offen) = .offen := by decide
 
 /-- Unmögliche Zahlen bleiben offen. -/
-example : antragGueltig ⟨2026, 9, 1⟩ 31 30 = some .offen ∧ beschlussGefasst ⟨2026, 9, 1⟩ 0 0 = some .offen ∧
+example : antragGueltig ⟨2026, 9, 1⟩ 31 30 = some .offen ∧ beschlussGefasst ⟨2026, 9, 1⟩ 0 0 true = some .offen ∧
     volksabstimmungBestaetigt ⟨2026, 9, 1⟩ 11 10 = some .offen := by decide +kernel
 
 /-- Gleichstand in der Volksabstimmung bestätigt nicht. -/
@@ -191,6 +208,6 @@ example : einspruchGueltig ⟨2026, 9, 21⟩ ⟨2026, 9, 24⟩ 20 2000 true = so
 
 /-- Vor dem Beginn der Fassungen sagt das Modell nichts. -/
 example : antragGueltig ⟨2025, 6, 30⟩ 20 30 = none ∧ volksabstimmungBestaetigt ⟨2026, 7, 30⟩ 2 3 = none ∧
-    vizebuergermeisterZulaessig ⟨2007, 12, 31⟩ 1 9 = none := by decide +kernel
+    vizebuergermeisterZulaessig ⟨2007, 12, 31⟩ 1 9 true = none := by decide +kernel
 
 end AustrianLawLean.OoeGO.Vorstand
