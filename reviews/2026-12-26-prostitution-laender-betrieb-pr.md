@@ -71,3 +71,4 @@ Alle Aussagen der vier Module noch einmal gegen den Gesetzestext gelesen. Kein F
 * `WrProstG.Betrieb.darfBetreiben` kennt jetzt auch § 11 Abs 2 (Auftrag nicht fristgerecht erfüllt: weitere Verwendung unzulässig, `nein`).
 * `OoeProstG.Betrieb.herkunftsBescheinigungNoetig`: ‚auch‘ gestrichen; § 7 Abs 2 Z 2 sagt nicht, ob die Bescheinigung des Herkunftsstaats
   zusätzlich zur österreichischen beizubringen ist.
+* `StmkProstG.Betrieb`, Spannung zu § 7 Z 3: Der Text sagt jetzt, dass VwGH 2003/09/0143 die Lesart voraussetzt und nicht eigens entscheidet.

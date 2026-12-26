@@ -66,7 +66,8 @@ Interessen nicht verletzt werden (lit b), mit „oder“ (LST40004763). Wörtlic
 **Rechtsprechung:** VwGH 2003/09/0143, 4. 9. 2006: »eine Belästigung der Nachbarschaft oder eine Verletzung des örtlichen
 Gemeinschaftslebens zu erwarten sei und daher der Versagungsgrund«.
 
-**Modell:** folgt dem VwGH, beide Erwartungen müssen zutreffen (`lageZulaessig`); `lage_wortlaut_und_vwgh` zeigt den Unterschied.
+**Modell:** folgt dem Verständnis des VwGH, beide Erwartungen müssen zutreffen (`lageZulaessig`); `lage_wortlaut_und_vwgh` zeigt den
+Unterschied. Der Rechtssatz betrifft die Begründungspflicht der Behörde und setzt dieses Verständnis voraus, er entscheidet die Frage nicht eigens.
 
 ## Nicht modelliert
 
