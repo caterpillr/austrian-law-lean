@@ -93,14 +93,14 @@ spätere Schuljahre altes Recht gälte, enthält § 26 für die modellierten Bes
 * § 3 Abs 3 (Nachweise) und die Hinzurechnung nach § 4 Abs 2 Satz 2 und 3 über die Wahl des Jahres hinaus.
 * Der Abzug der nach § 4 Abs 4 und § 23a außer Betracht bleibenden Beträge in `einkommen` (Eingabe: vermindertes `estg`).
 * § 23b (Schulversuche).
-* Wie geschätzt wird (§ 184 BAO) und wie nach § 3 Abs 5 Satz 2 auf ein Kalenderjahr umgerechnet wird.
+* Wie geschätzt wird (§ 184 BAO: eigenes Modul `BAO/Schaetzung184.lean`, hier nicht angeschlossen) und wie nach § 3 Abs 5 Satz 2 auf ein Kalenderjahr umgerechnet wird.
 
 * @nicht-modelliert 10009531/art2p3/abs1: Maßgebliche Umstände; Familienstand und Familiengröße gehen in `SchBG/Hoehe.lean` ein.
 * @nicht-modelliert 10009531/art2p3/abs2: Zeitpunkt der Antragstellung: Die Eingaben gelten für diesen Zeitpunkt.
 * @nicht-modelliert 10009531/art2p3/abs3: Nachweise und Erklärungen, ohne eigene Rechtsfolge im Modell.
 * @nicht-modelliert 10009531/art2p3/abs5/satz2: Umrechnung der Einkünfte auf ein Kalenderjahr bei der Schätzung.
 * @nicht-modelliert 10009531/art2p3/abs6: Steht in `SchBG/Anspruch.lean`.
-* @nicht-modelliert 10009531/art2p4/abs3/satz2: Verweis auf § 184 BAO für das Wie der Schätzung.
+* @nicht-modelliert 10009531/art2p4/abs3/satz2: Verweis auf § 184 BAO für das Wie der Schätzung (dort modelliert, hier nicht angeschlossen).
 * @nicht-modelliert 10009531/art2p4/abs4/z2/satz2: Anmerkung des RIS mit den Jahresbeträgen; sie stehen in `hoechstbetragEuro`.
 
 Keine Rechtsauskunft. Siehe README.
