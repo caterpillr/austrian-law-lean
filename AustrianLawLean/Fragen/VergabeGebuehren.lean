@@ -40,7 +40,7 @@ theorem frage_sbg_zurueckziehen :
 
 /-- **Frage:** In Salzburg hat der Auftraggeber während des Verfahrens nachgegeben, aber mein Nachprüfungsantrag war
 offenkundig unzulässig. Bekomme ich die Gebühr trotzdem ersetzt?
-**Antwort:** Nicht ohne Weiteres. Das Gericht muss prüfen, ob die Gebühr zur zweckentsprechenden Rechtsverfolgung notwendig war
+**Antwort:** Nein, nicht ohne Weiteres. Das Gericht muss prüfen, ob die Gebühr zur zweckentsprechenden Rechtsverfolgung notwendig war
 (VwGH Ro 2021/04/0036), obwohl der Wortlaut nur die Klaglosstellung verlangt. Steht fest, dass sie es nicht war, gibt es keinen
 Ersatz. -/
 theorem frage_sbg_klaglos_unzulaessig :
