@@ -11,7 +11,7 @@ Zwei Versicherungen für denselben Schaden sind häufig: die eigene Reiseversich
 * **Unter sich** gleichen die Versicherer aus, im Verhältnis dieser Beträge.
 * **Melden:** Wer dasselbe zweimal versichert, muss es beiden Versicherern unverzüglich sagen. Vergisst man es, darf der Vertrag dafür seit 1995 nicht mehr den Schutz streichen.
 * **Loswerden:** Wer ohne es zu wissen doppelt versichert ist, kann den jüngeren Vertrag beenden oder verkleinern lassen, aber erst zum Ende der Versicherungsperiode. Man muss es unverzüglich verlangen.
-* **Betrug:** Wer doppelt abschließt, um doppelt zu kassieren, hat gar keinen Schutz.
+* **Betrug:** Ein Vertrag, den man abschließt, um doppelt zu kassieren, ist nichtig.
 
 ## Rechtsprechung
 

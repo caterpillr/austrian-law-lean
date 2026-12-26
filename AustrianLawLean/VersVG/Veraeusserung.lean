@@ -291,11 +291,11 @@ theorem versvg_verkauf_ende :
     endeErwerber .sofort ⟨2026, 11, 2⟩ ⟨2027, 3, 31⟩ = some ⟨2026, 11, 2⟩ ∧ endeErwerber .periodenende ⟨2026, 11, 2⟩ ⟨2027, 3, 31⟩ = some ⟨2027, 3, 31⟩ ∧
     endeErwerber .andererTag ⟨2026, 11, 2⟩ ⟨2027, 3, 31⟩ = none := by decide
 
-/-- **Kündigung des Versicherers:** binnen eines Monats ab Kenntnis (1. November 2026 ist ein Feiertag), der Vertrag läuft dann noch einen Monat. -/
+/-- **Kündigung des Versicherers:** binnen eines Monats ab Kenntnis (1. November 2026 ist ein Feiertag), der Vertrag läuft dann noch einen Monat. Vor dem Übergang geht es nicht, am Tag des Übergangs schon. -/
 theorem versvg_verkauf_versicherer :
     versichererKuendigt ⟨2026, 9, 7⟩ ⟨2026, 10, 1⟩ ⟨2026, 11, 2⟩ = (.ja, ⟨2026, 12, 2⟩) ∧ versichererKuendigt ⟨2026, 9, 7⟩ ⟨2026, 10, 1⟩ ⟨2026, 11, 3⟩ = (.nein, ⟨2026, 12, 3⟩) ∧
     versichererKuendigt ⟨2026, 9, 7⟩ ⟨2026, 8, 3⟩ ⟨2026, 10, 7⟩ = (.ja, ⟨2026, 11, 7⟩) ∧ versichererKuendigt ⟨2026, 9, 7⟩ ⟨2026, 8, 3⟩ ⟨2026, 10, 8⟩ = (.nein, ⟨2026, 11, 8⟩) ∧
-    versichererKuendigt ⟨2026, 9, 7⟩ ⟨2026, 8, 3⟩ ⟨2026, 9, 4⟩ = (.nein, ⟨2026, 10, 4⟩) := by decide +kernel
+    versichererKuendigt ⟨2026, 9, 7⟩ ⟨2026, 8, 3⟩ ⟨2026, 9, 4⟩ = (.nein, ⟨2026, 10, 4⟩) ∧ versichererKuendigt ⟨2026, 9, 7⟩ ⟨2026, 8, 3⟩ ⟨2026, 9, 7⟩ = (.ja, ⟨2026, 10, 7⟩) := by decide +kernel
 
 /-- **Mehrere Käufer:** Zusammen brauchen sie mehr als die Hälfte und kündigen gemeinsam. Rührt sich der Versicherer nicht, genügt einer. -/
 theorem versvg_verkauf_mehrere :
