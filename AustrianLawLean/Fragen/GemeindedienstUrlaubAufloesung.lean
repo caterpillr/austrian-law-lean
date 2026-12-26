@@ -23,11 +23,12 @@ theorem frage_stmk_ausland_krank :
     StmkGVBG.Verbrauch.freieStunden 2027
       { StmkGVBG.Verbrauch.beispielKrank with imAusland := true } = some 0 := by decide
 
-/-- **Frage:** Eine Vertragsbedienstete einer steirischen Gemeinde fängt neu an und hat 200 Stunden Jahresurlaub. Darf sie im
-ersten Monat 24 Stunden (drei Tage) verbrauchen?
+/-- **Frage:** Eine Vertragsbedienstete einer steirischen Gemeinde beginnt am 1. März 2027 und hat 200 Stunden Jahresurlaub.
+Darf sie bis Ende März 24 Stunden (drei Tage) verbrauchen?
 **Antwort:** Nein. In den ersten sechs Monaten ist höchstens ein Zwölftel je begonnenem Monat zulässig, im ersten Monat also
 rund 16,7 Stunden (§ 26e Abs 2 GVBG). -/
-theorem frage_stmk_urlaub_erster_monat : StmkGVBG.Verbrauch.verbrauchInProbezeit 2027 200 1 24 = some false := by decide
+theorem frage_stmk_urlaub_erster_monat :
+    StmkGVBG.Verbrauch.verbrauchAmAnfang ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ 200 24 = some false := by decide +kernel
 
 /-- **Frage:** Eine steirische Gemeinde entlässt einen Vertragsbediensteten, ohne dass ein Entlassungsgrund vorliegt, der
 angeführte Grund würde aber eine Kündigung tragen. Ist die Erklärung damit wirkungslos?
