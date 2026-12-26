@@ -43,14 +43,15 @@ Einzelentscheidungen, nicht verwertet).
 * **VwGH Ro 2022/01/0010** (20. 3. 2025, ECLI:AT:VWGH:2025:RO2022010010.J04): Für die Eintragung eines akademischen Grades in öffentliche
   Urkunden nach dem UG kommt es auf einen in Österreich gesetzlich festgelegten Grad an; der Rechtssatz nennt § 6 Abs 2 FHG als eine solche
   Regelung. Er legt § 6 nicht weiter aus und wird hier nicht modelliert.
-* **VwGH 2013/10/0140** (22. 10. 2013, ECLI:AT:VWGH:2013:2013100140.X01, `FHStG` früherer Fassung): zur Anrechnung beim Doktoratsstudium nach
-  § 6 Abs 4 und dem UG; die Aussage hängt am Zulassungsrecht der Universität und ist nicht modelliert.
+* **VwGH 2013/10/0140** (22. 10. 2013, ECLI:AT:VWGH:2013:2013100140.X01, `FHStG` früherer Fassung): zur Zulassung zum Doktoratsstudium nach
+  § 64 Abs 4 UG: Die fachlich in Frage kommenden Fachhochschul-Master- und Diplomstudiengänge gehören zur ersten Gruppe der Studien, für die
+  keine Gleichwertigkeit festzustellen ist. Das hängt am Zulassungsrecht der Universität und ist nicht modelliert.
 
 ## Befunde
 
 * **Zum Doktorat aus dem Bachelor sagt Abs 4 nichts:** Er nennt nur Master- und Diplomstudiengänge; das Modell gibt für den
   Bachelor `none`.
-* **Verlängerung nur bei kürzerem Studium (`verlaengerung_grenze`):** Gleich lange oder längere Studien werden nicht verlängert.
+* **Verlängerung nur bei kürzerem Studium (`fhg_verlaengerung_grenze`):** Gleich lange oder längere Studien werden nicht verlängert.
 * **Die Taxe verfällt** bei Abweisung oder Zurückziehung; für den stattgegebenen Antrag sagt Abs 8 nichts (`taxeVerfallen` ist dort `none`).
 
 ## Nicht modelliert
@@ -58,6 +59,9 @@ Einzelentscheidungen, nicht verwertet).
 * Die Festsetzung der Grade durch die Akkreditierungsagentur (Abs 2 Sätze 3 und 4), die Übersetzung der Urkunde (Abs 3), die Verordnung nach
   Abs 5, der Gesamtumfang der Doktoratsfächer, das Verfahren und die Beschwerde (§ 10 Abs 6 in `FHG.Kollegium`).
 
+* @nicht-modelliert p6/abs2/satz3: Zuständigkeit der Agentur für die Festsetzung der zulässigen Grade, mit Genehmigung; keine
+  Voraussetzung, die die Person erfüllt.
+* @nicht-modelliert p6/abs2/satz4: Die Agentur legt den Grad im Akkreditierungsbescheid fest; der Inhalt steht im Bescheid.
 * @nicht-modelliert p6/abs1: Verleihung durch die Leitung des Kollegiums nach Abschluss, ohne weitere Voraussetzung.
 * @nicht-modelliert p6/abs3: Übersetzung der Urkunde, Formvorschrift.
 * @nicht-modelliert p6/abs5: Verordnung zu den Doktoratsstudien.
@@ -65,7 +69,7 @@ Einzelentscheidungen, nicht verwertet).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 6 FHG: Grade, Doktoratszugang, Nostrifizierung, Taxe 150 Euro | `verlaengerung_grenze`, `antrag_zulaessig_gdw`
+-- Modultabelle: § 6 FHG: Grade, Doktoratszugang, Nostrifizierung, Taxe 150 Euro | `fhg_verlaengerung_grenze`, `antrag_zulaessig_gdw`
 
 namespace AustrianLawLean.FHG.Grade
 
@@ -124,13 +128,13 @@ theorem doktorat_nur_master : doktorat .master = some true ∧ doktorat .diplom 
 def verlaengerungSemester (fachhochschule universitaet : Nat) : Nat := universitaet - fachhochschule
 
 /-- Die Verlängerung ist die Differenz bei kürzerem Studium und null sonst. -/
-theorem verlaengerung_grenze (f u : Nat) :
+theorem fhg_verlaengerung_grenze (f u : Nat) :
     (f < u → verlaengerungSemester f u + f = u ∧ 0 < verlaengerungSemester f u) ∧ (u ≤ f → verlaengerungSemester f u = 0) := by
   unfold verlaengerungSemester
   omega
 
 example : verlaengerungSemester 4 4 = 0 ∧ verlaengerungSemester 3 4 = 1 ∧ verlaengerungSemester 5 4 = 0 := by decide
-example : verlaengerungSemester 3 4 + 3 = 4 := ((verlaengerung_grenze 3 4).1 (by decide)).1
+example : verlaengerungSemester 3 4 + 3 = 4 := ((fhg_verlaengerung_grenze 3 4).1 (by decide)).1
 
 /-- § 6 Abs 7 FHG: Darf der Antrag gestellt werden? Die Erforderlichkeit muss nachgewiesen sein; ein anderes Kollegium darf denselben Antrag
     weder gleichzeitig noch nach Zurückziehung erhalten haben. Geprüft ist nur Abs 7; dass die Einrichtung den entsprechenden Studiengang durchführt

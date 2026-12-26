@@ -59,7 +59,7 @@ G107/2013, VwGH 2006/11/0153 und Ra 2024/11/0033); in den gesichteten Treffern s
   Offenhaltezeit zählt.
 -/
 
--- Modultabelle: § 4 Abs 3 ÖZG (Gerüst für die Wochengrenze der Landesverordnungen) | `urteil_nein_iff`, `wochenUrteil_cons_nie_ja`
+-- Modultabelle: § 4 Abs 3 ÖZG (Gerüst für die Wochengrenze der Landesverordnungen) | `urteil_nein_iff`, `wochenUrteil_cons_nie_ja`, `heiligabend_lesarten_verschieden`
 
 namespace AustrianLawLean.OeZG.Wochengrenze
 
@@ -109,6 +109,12 @@ def gesetzlich (ware : Ware) (o : Oeffnung) : Nat :=
   | art =>
       OeZG.Offenhaltezeiten.anrechenbar OeZG.Offenhaltezeiten.keine
         { betrieb := OeZG.Geltung.blumenladen, ware := ware } art o.von o.bis
+
+/-- Die Gegenlesart zu Lesart 3: Am 24. und 31. Dezember zählt nichts jedenfalls. -/
+def gesetzlichGegenlesart (ware : Ware) (o : Oeffnung) : Nat :=
+  match OeZG.Offenhaltezeiten.tagesart o.tag with
+  | .heiligabend | .silvester => 0
+  | _ => gesetzlich ware o
 
 /-- Die drei Ausgänge aus der unteren Summe, der oberen Summe und der Grenze (alle in Minuten). -/
 def urteil (sicher hoechstens grenze : Nat) : Wertung :=
@@ -176,8 +182,22 @@ example : gesetzlich .allgemein ⟨⟨2026, 12, 21⟩, 6 * 60, 21 * 60⟩ = 900
     ∧ gesetzlich .allgemein ⟨⟨2026, 12, 21⟩, 5 * 60, 21 * 60⟩ = 900
     ∧ gesetzlich .baeckerei ⟨⟨2026, 12, 21⟩, 5 * 60, 21 * 60⟩ = 930 := by decide +kernel
 
-/-- Am 24. Dezember zählt nach Lesart 3 die Zeit von 6 bis 14 Uhr; nach der Gegenlesart wäre die untere Summe 0. -/
-example : gesetzlich .allgemein ⟨⟨2026, 12, 24⟩, 6 * 60, 14 * 60⟩ = 480 := by decide +kernel
+/-- Die Woche vom 19. bis 24. Dezember 2022: Montag bis Freitag 6 bis 19 Uhr (65 Stunden), Samstag, der 24., 6 bis 14 Uhr. -/
+def heiligabendWoche : List Oeffnung :=
+  [ ⟨⟨2022, 12, 19⟩, 360, 1140⟩, ⟨⟨2022, 12, 20⟩, 360, 1140⟩, ⟨⟨2022, 12, 21⟩, 360, 1140⟩, ⟨⟨2022, 12, 22⟩, 360, 1140⟩,
+    ⟨⟨2022, 12, 23⟩, 360, 1140⟩, ⟨⟨2022, 12, 24⟩, 360, 840⟩ ]
+
+/-- **Die Lesart zum 24. Dezember entscheidet:** Die Woche hat 73 Stunden und kommt erst durch den 24. über die 72. Zählt er
+    jedenfalls (Lesart 3), ist es `nein`; zählt er nur in die obere Summe (Gegenlesart), `offen`. -/
+theorem heiligabend_lesarten_verschieden :
+    wochenUrteil (fun _ => true) (gesetzlich .allgemein) (72 * 60) heiligabendWoche = .nein
+      ∧ wochenUrteil (fun _ => true) (gesetzlichGegenlesart .allgemein) (72 * 60) heiligabendWoche = .offen
+      ∧ summe dauer heiligabendWoche = 73 * 60 := by
+  decide +kernel
+
+/-- Silvester entsprechend: Am 31. Dezember 2022 zählt nach Lesart 3 die Zeit von 6 bis 17 Uhr, nach der Gegenlesart nichts. -/
+example : gesetzlich .allgemein ⟨⟨2022, 12, 31⟩, 6 * 60, 18 * 60⟩ = 660
+    ∧ gesetzlichGegenlesart .allgemein ⟨⟨2022, 12, 31⟩, 6 * 60, 18 * 60⟩ = 0 := by decide +kernel
 
 /-- Beispiel: Überschneidung, Ende vor Beginn und zwei Wochen sind keine mögliche Woche. -/
 example : gueltig [⟨⟨2026, 12, 21⟩, 360, 720⟩, ⟨⟨2026, 12, 21⟩, 700, 800⟩] = false

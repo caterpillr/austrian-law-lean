@@ -42,6 +42,10 @@ Die Funktionen rechnen ab dem 1. Jänner 2015 (ältester im RIS erfasster Stand 
 2. **Grenze:** 75 Stunden für Süßwaren (Abs 5), sonst 72 Stunden (§ 4 Abs 3 ÖZG).
 3. **§ 4 Z 1:** ‚während der dort genannten Zeiträume‘ sind die Samstagszeiten nach 18.00 Uhr des § 3 Abs 1
    (`NOeOeffnV.samstagP3Erlaubt`, ab dem 30. Dezember 2023).
+4. **Außerhalb der genannten Zeiten** (Werktage, Samstage bis 18.00 Uhr) sagt § 4 nichts: `offen`. Angenommen ist eine
+   Verkaufstätigkeit oder eine damit zusammenhängende Tätigkeit zur Betreuung der Kundschaft.
+5. **Christkönigsfest (Gloggnitz):** der letzte Sonntag vor dem ersten Adventsonntag, also der Sonntag vom 20. bis
+   26. November (katholischer Kalender; die Verordnung nennt nur das Fest).
 
 ## Rechtsprechung
 
@@ -130,8 +134,8 @@ inductive Fall where
   | ortParagraph3 (lage : NOeOeffnV.Lage)
   /-- Z 2: ortsansässige Verkaufsstelle bei einem Markt. `inListe`: die Katastralgemeinde ist aufgezählt, ohne Sonderbedingung (Gloggnitz und Melk haben eigene Fälle). -/
   | markt (inListe ortsansaessig marktWaren waehrendMarkt : Bool)
-  /-- Z 2, Gloggnitz: „nur während des Jahrmarktes am Sonntag des Christkönigsfestes“. -/
-  | gloggnitz (ortsansaessig marktWaren waehrendMarkt christkoenigSonntag : Bool)
+  /-- Z 2, Gloggnitz: „nur während des Jahrmarktes am Sonntag des Christkönigsfestes“; den Tag rechnet `christkoenigSonntag`. -/
+  | gloggnitz (ortsansaessig marktWaren waehrendMarkt : Bool)
   /-- Z 2, Melk: „wenn der 13. Oktober (Markttag) auf einen Tag der Arbeitsruhe fällt“. -/
   | melk (ortsansaessig marktWaren waehrendMarkt : Bool)
   /-- Z 3: Lebensmittel und Erfrischungen während Landesausstellung, Kirchweihfest oder aufgezählter Veranstaltung. -/
@@ -144,11 +148,14 @@ inductive Fall where
 /-- Sonntag oder gesetzlicher Feiertag. -/
 def sonnOderFeiertag (d : Datum) : Bool := d.wochentag == 6 || ARG.Feiertage.istFeiertag d
 
+/-- Der Sonntag des Christkönigsfestes (Lesart 5). -/
+def christkoenigSonntag (d : Datum) : Bool := d.wochentag == 6 && d.monat == 11 && decide (20 ≤ d.tag ∧ d.tag ≤ 26)
+
 /-- Die Voraussetzungen der Z 1 bis 5 an diesem Tag und zu dieser Uhrzeit. -/
 def fallErfuellt (d : Datum) (t : Uhrzeit) : Fall → Bool
   | .ortParagraph3 l => d.wochentag == 5 && NOeOeffnV.samstagP3Erlaubt l d t
   | .markt inListe orts waren laeuft => sonnOderFeiertag d && inListe && orts && waren && laeuft
-  | .gloggnitz orts waren laeuft christkoenig => d.wochentag == 6 && orts && waren && laeuft && christkoenig
+  | .gloggnitz orts waren laeuft => christkoenigSonntag d && orts && waren && laeuft
   | .melk orts waren laeuft => sonnOderFeiertag d && d.monat == 10 && d.tag == 13 && orts && waren && laeuft
   | .anlass lm laeuft => sonnOderFeiertag d && lm && laeuft && Uhrzeit.zwischen (Uhrzeit.um 9 0) (Uhrzeit.um 17 0) t
   | .kirchschlag lm spiele =>
@@ -157,11 +164,16 @@ def fallErfuellt (d : Datum) (t : Uhrzeit) : Fall → Bool
       sonnOderFeiertag d && lm && decide (415 ≤ d.monat * 100 + d.tag ∧ d.monat * 100 + d.tag ≤ 1115)
         && Uhrzeit.zwischen (Uhrzeit.um 9 0) (Uhrzeit.um 17 0) t
 
-/-- § 4: Lässt die Verordnung die Beschäftigung zu? `nein` heißt: nicht nach § 4 (andere Ausnahmen des
-    Arbeitsruhegesetzes bleiben ungeprüft); `offen` vor 2015 und für Z 1 vor dem 30. Dezember 2023, weil die frühere
-    Fassung des § 3 nicht gelesen ist. -/
+/-- Die Zeiten, die § 4 nennt: Samstag nach 18.00 Uhr, Sonntag, Feiertag. -/
+def inPara4Zeit (d : Datum) (t : Uhrzeit) : Bool :=
+  sonnOderFeiertag d || (d.wochentag == 5 && Uhrzeit.zwischen (Uhrzeit.um 18 1) (Uhrzeit.um 23 59) t)
+
+/-- § 4: Lässt die Verordnung die Beschäftigung zu? `nein` heißt: in den Zeiten des § 4, aber kein Fall der Z 1 bis 5 oder
+    jugendlich (andere Ausnahmen des Arbeitsruhegesetzes bleiben ungeprüft). `offen` außerhalb dieser Zeiten (§ 4 sagt dort
+    nichts), vor 2015 und für Z 1 vor dem 30. Dezember 2023, weil die frühere Fassung des § 3 nicht gelesen ist. -/
 def nachPara4Zugelassen (jugendlich : Bool) (d : Datum) (t : Uhrzeit) (f : Fall) : Wertung :=
-  if !(giltAb d) || ((match f with | .ortParagraph3 _ => true | _ => false) && !(NOeOeffnV.giltP3 d)) then .offen
+  if !(giltAb d) || !(inPara4Zeit d t) || ((match f with | .ortParagraph3 _ => true | _ => false) && !(NOeOeffnV.giltP3 d))
+    then .offen
   else if !jugendlich && fallErfuellt d t f then .ja else .nein
 
 /-! ## Strafen (§ 6) -/
@@ -226,19 +238,20 @@ example : nachPara4Zugelassen false ⟨2026, 12, 20⟩ (Uhrzeit.um 13 0) (.kirch
     ∧ nachPara4Zugelassen true ⟨2026, 12, 20⟩ (Uhrzeit.um 11 0) (.kirchschlag true true) = .nein := by
   decide +kernel
 
-/-- Z 2, Melk: Der 13. Oktober 2024 ist ein Sonntag (`ja`), der 13. Oktober 2026 ein Dienstag (`nein`). Rosenau
+/-- Z 2, Melk: Der 13. Oktober 2024 ist ein Sonntag (`ja`), der 13. Oktober 2026 ein Dienstag (kein Tag des § 4: `offen`). Rosenau
     Schloß: 15. November 2026 ist ein Sonntag und noch erfasst, der 22. November nicht mehr. -/
 example : nachPara4Zugelassen false ⟨2024, 10, 13⟩ (Uhrzeit.um 10 0) (.melk true true true) = .ja
-    ∧ nachPara4Zugelassen false ⟨2026, 10, 13⟩ (Uhrzeit.um 10 0) (.melk true true true) = .nein
+    ∧ nachPara4Zugelassen false ⟨2026, 10, 13⟩ (Uhrzeit.um 10 0) (.melk true true true) = .offen
     ∧ nachPara4Zugelassen false ⟨2026, 11, 15⟩ (Uhrzeit.um 10 0) (.rosenauSchloss true) = .ja
     ∧ nachPara4Zugelassen false ⟨2026, 11, 22⟩ (Uhrzeit.um 10 0) (.rosenauSchloss true) = .nein := by
   decide +kernel
 
-/-- Märkte, Gloggnitz und Anlässe: ohne Listeneintrag, ohne Christkönigsfest oder außerhalb 9 bis 17 Uhr `nein`. -/
+/-- Märkte, Gloggnitz und Anlässe: ohne Listeneintrag, nicht am Christkönigssonntag oder außerhalb 9 bis 17 Uhr `nein`. -/
 example : nachPara4Zugelassen false ⟨2026, 12, 8⟩ (Uhrzeit.um 8 0) (.markt true true true true) = .ja
     ∧ nachPara4Zugelassen false ⟨2026, 12, 8⟩ (Uhrzeit.um 8 0) (.markt false true true true) = .nein
-    ∧ nachPara4Zugelassen false ⟨2026, 11, 22⟩ (Uhrzeit.um 11 0) (.gloggnitz true true true true) = .ja
-    ∧ nachPara4Zugelassen false ⟨2026, 11, 22⟩ (Uhrzeit.um 11 0) (.gloggnitz true true true false) = .nein
+    ∧ nachPara4Zugelassen false ⟨2026, 11, 22⟩ (Uhrzeit.um 11 0) (.gloggnitz true true true) = .ja
+    ∧ nachPara4Zugelassen false ⟨2026, 11, 15⟩ (Uhrzeit.um 11 0) (.gloggnitz true true true) = .nein
+    ∧ nachPara4Zugelassen false ⟨2026, 11, 29⟩ (Uhrzeit.um 11 0) (.gloggnitz true true true) = .nein
     ∧ nachPara4Zugelassen false ⟨2026, 12, 20⟩ (Uhrzeit.um 9 0) (.anlass true true) = .ja
     ∧ nachPara4Zugelassen false ⟨2026, 12, 20⟩ (Uhrzeit.um 17 1) (.anlass true true) = .nein := by
   decide +kernel
@@ -253,6 +266,48 @@ example : nachPara4Zugelassen false ⟨2026, 12, 19⟩ (Uhrzeit.um 19 30)
 /-- Z 1 vor dem 30. Dezember 2023: `offen`. -/
 example : nachPara4Zugelassen false ⟨2022, 6, 18⟩ (Uhrzeit.um 19 0)
     (.ortParagraph3 { NOeOeffnV.beispielLaden with ort := .campingplatz }) = .offen := by decide +kernel
+
+/-- **Schweigen:** An Werktagen und am Samstag bis 18.00 Uhr sagt § 4 nichts, um 18.01 Uhr beginnt seine Regel. -/
+example : nachPara4Zugelassen false ⟨2026, 12, 19⟩ (Uhrzeit.um 10 0)
+      (.ortParagraph3 { NOeOeffnV.beispielLaden with ort := .campingplatz }) = .offen
+    ∧ nachPara4Zugelassen false ⟨2026, 12, 19⟩ (Uhrzeit.um 18 0) (.anlass true true) = .offen
+    ∧ nachPara4Zugelassen false ⟨2026, 12, 19⟩ (Uhrzeit.um 18 1) (.anlass true true) = .nein
+    ∧ nachPara4Zugelassen true ⟨2026, 10, 13⟩ (Uhrzeit.um 10 0) (.melk true true true) = .offen
+    ∧ inPara4Zeit ⟨2026, 12, 8⟩ (Uhrzeit.um 8 0) = true := by decide +kernel
+
+/-- Christkönigssonntag: 20. und 26. November ja, 19. und 27. November, ein Montag und ein Sonntag im Oktober nein. -/
+example : christkoenigSonntag ⟨2022, 11, 20⟩ = true ∧ christkoenigSonntag ⟨2023, 11, 26⟩ = true
+    ∧ christkoenigSonntag ⟨2023, 11, 19⟩ = false ∧ christkoenigSonntag ⟨2022, 11, 27⟩ = false
+    ∧ christkoenigSonntag ⟨2026, 11, 23⟩ = false ∧ christkoenigSonntag ⟨2026, 10, 25⟩ = false := by decide +kernel
+
+/-- Melk braucht jede Voraussetzung: den 13. Oktober, einen freien Tag, Ortsansässigkeit, Marktwaren und den laufenden Markt. -/
+example : fallErfuellt ⟨2024, 10, 13⟩ (Uhrzeit.um 10 0) (.melk true true true) = true
+    ∧ fallErfuellt ⟨2026, 10, 11⟩ (Uhrzeit.um 10 0) (.melk true true true) = false
+    ∧ fallErfuellt ⟨2026, 12, 13⟩ (Uhrzeit.um 10 0) (.melk true true true) = false
+    ∧ fallErfuellt ⟨2026, 10, 13⟩ (Uhrzeit.um 10 0) (.melk true true true) = false
+    ∧ fallErfuellt ⟨2024, 10, 13⟩ (Uhrzeit.um 10 0) (.melk false true true) = false
+    ∧ fallErfuellt ⟨2024, 10, 13⟩ (Uhrzeit.um 10 0) (.melk true false true) = false
+    ∧ fallErfuellt ⟨2024, 10, 13⟩ (Uhrzeit.um 10 0) (.melk true true false) = false := by decide +kernel
+
+/-- Die Uhrzeitgrenzen der Z 3 und 4: 9 bis 17 Uhr und 10 bis 13 Uhr, beide Enden eingeschlossen. -/
+example : fallErfuellt ⟨2026, 12, 20⟩ (Uhrzeit.um 9 0) (.anlass true true) = true
+    ∧ fallErfuellt ⟨2026, 12, 20⟩ (Uhrzeit.um 8 59) (.anlass true true) = false
+    ∧ fallErfuellt ⟨2026, 12, 20⟩ (Uhrzeit.um 17 0) (.anlass true true) = true
+    ∧ fallErfuellt ⟨2026, 12, 20⟩ (Uhrzeit.um 17 1) (.anlass true true) = false
+    ∧ fallErfuellt ⟨2026, 12, 20⟩ (Uhrzeit.um 10 0) (.kirchschlag true true) = true
+    ∧ fallErfuellt ⟨2026, 12, 20⟩ (Uhrzeit.um 9 59) (.kirchschlag true true) = false := by decide +kernel
+
+/-- Rosenau Schloß, Z 5: 15. April bis 15. November, 9 bis 17 Uhr; auch vor dem 30. Dezember 2023 gerechnet. -/
+example : nachPara4Zugelassen false ⟨2018, 4, 15⟩ (Uhrzeit.um 9 0) (.rosenauSchloss true) = .ja
+    ∧ nachPara4Zugelassen false ⟨2018, 4, 15⟩ (Uhrzeit.um 8 59) (.rosenauSchloss true) = .nein
+    ∧ nachPara4Zugelassen false ⟨2018, 4, 15⟩ (Uhrzeit.um 17 0) (.rosenauSchloss true) = .ja
+    ∧ nachPara4Zugelassen false ⟨2018, 4, 15⟩ (Uhrzeit.um 17 1) (.rosenauSchloss true) = .nein
+    ∧ nachPara4Zugelassen false ⟨2019, 4, 14⟩ (Uhrzeit.um 10 0) (.rosenauSchloss true) = .nein
+    ∧ nachPara4Zugelassen false ⟨2025, 11, 16⟩ (Uhrzeit.um 10 0) (.rosenauSchloss true) = .nein := by decide +kernel
+
+/-- Der Samstag gehört bis 23.59 Uhr dazu. -/
+example : inPara4Zeit ⟨2026, 12, 19⟩ (Uhrzeit.um 23 59) = true ∧ inPara4Zeit ⟨2026, 12, 19⟩ (Uhrzeit.um 18 0) = false := by
+  decide +kernel
 
 /-- § 6: Offenhalten wird nach der GewO bestraft, die Beschäftigung nach § 27 ARG. -/
 example : strafnorm ⟨2026, 12, 20⟩ .offenhalten = some .gewO

@@ -47,6 +47,9 @@ Die Verordnung gilt seit 1. Jänner 2008 (§ 11); für frühere Tage gibt das Mo
 3. **§ 10:** ‚während der Wochenend- und Feiertagsruhe‘ und ‚bis zum jeweils festgesetzten Ladenschluss‘ sind Eingaben
    (`inRuhe`, `ladenschluss` in Minuten ab 0 Uhr). Abs 2 nennt keine Uhrzeit. Die Zahlengrenze des Abs 3 bezieht sich
    nur auf die Tätigkeiten nach Abs 1.
+   Abs 2 lässt Zusammenhangsarbeiten ‚nur … soweit‘ zu, als sie nicht vor oder nach der Ruhe möglich sind. Das Modell liest den Satz
+   als Erlaubnis in diesem Umfang (`ja`), nicht nur als Grenze; Gegenlesart: erfüllt wäre die Bedingung dann nur `offen`
+   (Beispiel zu Abs 2 unten).
 4. **Jugendliche:** Abs 1 nimmt sie aus. Ob Abs 2 für sie anders wirkt, sagt der Text nicht (`offen`).
 
 ## Rechtsprechung

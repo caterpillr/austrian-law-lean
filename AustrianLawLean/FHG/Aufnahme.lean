@@ -32,13 +32,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Fristende der Einsicht (`einsicht`):** Drei Monate ab Bekanntgabe enden am Tag mit derselben Zahl drei Monate später (§ 902 Abs 2 ABGB).
   Ob sich ein Ende an einem freien Tag verschiebt (§ 903 ABGB oder § 33 Abs 2 AVG), sagt das Gesetz nicht, auch nicht, ob das
   Aufnahmeverfahren ein behördliches Verfahren nach dem AVG ist. (Für die Nostrifizierung zieht das Bundesverwaltungsgericht das AVG heran:
-  27. 4. 2026, W128 2318001-2, ECLI:AT:BVWG:2026:W128.2318001.2.00.) Zwischen dem rechnerischen und dem verschobenen Ende ist das Ergebnis `offen`.
+  27. 4. 2026, W128 2318001-2, ECLI:AT:BVWG:2026:W128.2318001.2.00.) Nach OGH 4 Ob 93/19h (13. 6. 2019,
+  ECLI:AT:OGH0002:2019:0040OB00093.19H.0613.000, RS0132735) ist das Ausbildungsverhältnis privatrechtlich; das spricht gegen § 33 AVG und
+  für § 903 ABGB. Die Entscheidung betrifft aber eine Beschwerde im Studium, nicht das Aufnahmeverfahren, bei dem es den
+  Ausbildungsvertrag noch nicht gibt. Deshalb bleibt es zwischen dem rechnerischen und dem verschobenen Ende bei `offen`.
 * **Aliquote Aufteilung (`aliquot`):** Das Modell liest sie als Verhältnis zur Zahl der Bewerbungen je Gruppe. Die Rundung regelt der Text
   nicht: Ganze Zahlen zwischen Ab- und Aufrunden sind `offen`.
 
 ## Rechtsprechung
 
 Abgefragt am 26. 12. 2026: `ris.py judikatur "FHG §11"` und `"FHStG §11"` bei VwGH und VfGH: jeweils 0 Treffer. `"FHG §13a"` ebenso: 0 Treffer.
+Zum Rechtsverhältnis siehe OGH 4 Ob 93/19h in der Lesart oben.
 
 ## Befunde
 
@@ -51,6 +55,11 @@ Abgefragt am 26. 12. 2026: `ris.py judikatur "FHG §11"` und `"FHStG §11"` bei 
 * Die leistungsbezogenen Kriterien und die Gespräche (Abs 1 Satz 2, 3), die Dokumentation der Bewertungen (Abs 1 letzter Satz), Abs 5
   (Anwendung auf Studiengänge nach § 2 Abs 2a), § 13a Z 1 und 2 außer als Pflichten.
 
+* @nicht-modelliert p11/abs1/satz2: Pflicht, leistungsbezogene Kriterien festzulegen; ihr Inhalt richtet sich nach den
+  Ausbildungserfordernissen und steht nicht im Gesetz.
+* @nicht-modelliert p11/abs1/satz3: Aufnahmegespräche ‚nach Maßgabe organisatorischer Möglichkeiten‘, ohne genannte Rechtsfolge.
+* @nicht-modelliert p11/abs1/satz6: Pflicht zur nachvollziehbaren Dokumentation, ohne genannte Rechtsfolge.
+
 * @nicht-modelliert p11/abs5: Anwendung des Abs 1 auch auf Studiengänge nach § 2 Abs 2a, ohne eigene Regel.
 * @nicht-modelliert p13a/t1: Allgemeine Pflicht zur ordnungsgemäßen Durchführung, ohne Maß.
 * @nicht-modelliert p13a/z2: Maßnahmen zur eigenständigen Leistung „vorzusehen“, ohne genannte Rechtsfolge.
@@ -58,7 +67,7 @@ Abgefragt am 26. 12. 2026: `ris.py judikatur "FHG §11"` und `"FHStG §11"` bei 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 11, 13a FHG: Aufnahmeverfahren (Pflicht, keine Gebühr, Einsicht drei Monate, aliquote Gruppen), Online-Prüfung | `einsicht_grenze`, `aliquot_beispiele`, `abbruch_ohne_verschulden`
+-- Modultabelle: §§ 11, 13a FHG: Aufnahmeverfahren (Pflicht, keine Gebühr, Einsicht drei Monate, aliquote Gruppen), Online-Prüfung | `fhg_einsicht_grenze`, `fhg_aliquot_beispiele`, `abbruch_ohne_verschulden`
 
 namespace AustrianLawLean.FHG.Aufnahme
 
@@ -79,14 +88,18 @@ def verfahrenPflicht (bewerbungen plaetze : Nat) : Wertung := if plaetze < bewer
 
 example : verfahrenPflicht 31 30 = .ja ∧ verfahrenPflicht 30 30 = .offen ∧ verfahrenPflicht 5 30 = .offen := by decide
 
-/-- § 11 Abs 1 Satz 4 FHG: Ist die Pflicht zu Bewerbungsgruppen nach Vorbildung erfüllt, soweit es auf die Gruppe mit einschlägiger
-    beruflicher Qualifikation ankommt? Die Pflicht trifft Bachelorstudiengänge; sonst ist nichts angeordnet (`offen`).
+/-- § 11 Abs 1 Satz 4 FHG: Ist die Einteilung der Bewerbungsgruppen erfüllt? `gruppen` ist die Zahl der Gruppen mit unterschiedlicher
+    Vorbildung, `mitQualifikation` die Zahl darunter mit einschlägiger beruflicher Qualifikation. Eine Einteilung braucht mindestens
+    zwei Gruppen (**Lesart**: ‚Einteilung‘ mit ‚unterschiedlicher Vorbildung‘), davon mindestens eine mit Qualifikation. Die Pflicht
+    trifft Bachelorstudiengänge; sonst ist nichts angeordnet (`offen`), ebenso bei unmöglichen Zahlen.
 
     @key p11/abs1/satz4 -/
-def gruppenErfuellt (bachelor : Bool) (gruppenMitBeruflicherQualifikation : Nat) : Wertung :=
-  if !bachelor then .offen else if decide (1 ≤ gruppenMitBeruflicherQualifikation) then .ja else .nein
+def gruppenErfuellt (bachelor : Bool) (gruppen mitQualifikation : Nat) : Wertung :=
+  if !bachelor || decide (gruppen < mitQualifikation) then .offen
+  else if decide (2 ≤ gruppen) && decide (1 ≤ mitQualifikation) then .ja else .nein
 
-example : gruppenErfuellt true 0 = .nein ∧ gruppenErfuellt true 1 = .ja ∧ gruppenErfuellt false 0 = .offen := by decide
+example : gruppenErfuellt true 2 0 = .nein ∧ gruppenErfuellt true 2 1 = .ja ∧ gruppenErfuellt true 1 1 = .nein ∧
+    gruppenErfuellt true 1 2 = .offen ∧ gruppenErfuellt false 2 0 = .offen := by decide
 
 /-- § 11 Abs 1 Satz 5 FHG: Ist `zugeteilt` die aliquote Zahl der Plätze einer Gruppe mit `gruppe` von `gesamt` Bewerbungen? `none` ohne
     Bewerbungen oder bei unmöglicher Gruppe.
@@ -103,7 +116,7 @@ def aliquot (plaetze gruppe gesamt zugeteilt : Nat) : Option Wertung :=
       else .nein
 
 /-- Geht die Rechnung auf, gilt genau eine Zahl; sonst Ab- oder Aufrunden. -/
-theorem aliquot_beispiele :
+theorem fhg_aliquot_beispiele :
     aliquot 30 20 60 10 = some .ja ∧ aliquot 30 20 60 11 = some .nein ∧ aliquot 30 20 60 9 = some .nein ∧
     aliquot 30 10 70 4 = some .offen ∧ aliquot 30 10 70 5 = some .offen ∧ aliquot 30 10 70 6 = some .nein ∧
     aliquot 30 10 70 3 = some .nein ∧ aliquot 30 70 60 1 = none ∧ aliquot 30 0 0 0 = none := by decide
@@ -134,7 +147,7 @@ def einsicht (persoenlicheEignung : Bool) (bekanntgabe verlangt : Datum) : Optio
       else .nein
 
 /-- Die Frist beidseitig: Bekanntgabe am 15. März 2026, Ende 15. Juni 2026 (Montag); Bekanntgabe am 14. März 2026, Ende am Sonntag 14. Juni. -/
-theorem einsicht_grenze :
+theorem fhg_einsicht_grenze :
     einsicht false ⟨2026, 3, 15⟩ ⟨2026, 6, 15⟩ = some .ja ∧ einsicht false ⟨2026, 3, 15⟩ ⟨2026, 6, 16⟩ = some .nein ∧
     einsicht false ⟨2026, 3, 14⟩ ⟨2026, 6, 14⟩ = some .ja ∧ einsicht false ⟨2026, 3, 14⟩ ⟨2026, 6, 15⟩ = some .offen ∧
     einsicht false ⟨2026, 3, 14⟩ ⟨2026, 6, 16⟩ = some .nein ∧ einsicht false ⟨2026, 3, 15⟩ ⟨2026, 3, 14⟩ = none ∧
@@ -160,11 +173,14 @@ theorem abbruch_ohne_verschulden :
     nichtAnrechnen true false ⟨2026, 1, 1⟩ = some true ∧ nichtAnrechnen false false ⟨2026, 1, 1⟩ = none ∧
     nichtAnrechnen true true ⟨2026, 1, 1⟩ = none ∧ nichtAnrechnen true false ⟨2021, 9, 30⟩ = none := by decide
 
-/-- § 13a Z 1 FHG: Sind die Gerätestandards rechtzeitig bekanntgegeben (vor dem Beginn des Semesters)?
+/-- § 13a Z 1 FHG: Sind die Gerätestandards rechtzeitig bekanntgegeben (vor dem Beginn des Semesters)? `none` für ein Semester, das
+    vor dem 1. Oktober 2021 begann.
 
     @key p13a/z1 -/
-def standardsRechtzeitig (bekanntgabe semesterbeginn : Datum) : Bool := bekanntgabe.lt semesterbeginn
+def standardsRechtzeitig (bekanntgabe semesterbeginn : Datum) : Option Bool :=
+  if semesterbeginn.lt abOktober2021 then none else some (bekanntgabe.lt semesterbeginn)
 
-example : standardsRechtzeitig ⟨2026, 9, 30⟩ ⟨2026, 10, 1⟩ = true ∧ standardsRechtzeitig ⟨2026, 10, 1⟩ ⟨2026, 10, 1⟩ = false := by decide
+example : standardsRechtzeitig ⟨2026, 9, 30⟩ ⟨2026, 10, 1⟩ = some true ∧ standardsRechtzeitig ⟨2026, 10, 1⟩ ⟨2026, 10, 1⟩ = some false ∧
+    standardsRechtzeitig ⟨2021, 9, 1⟩ ⟨2021, 10, 1⟩ = some true ∧ standardsRechtzeitig ⟨2021, 9, 1⟩ ⟨2021, 9, 30⟩ = none := by decide
 
 end AustrianLawLean.FHG.Aufnahme

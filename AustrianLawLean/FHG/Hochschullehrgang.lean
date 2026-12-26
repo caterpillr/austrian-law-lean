@@ -35,6 +35,12 @@ Die modellierte Fassung gilt seit 1. Juli 2024. Davor `none`. Für Teilnehmende 
 Vorfassung weiter (aufgenommen bis 30. September 2023 bzw. 30. September 2024): Die Funktionen sagen nur, was für eine Zulassung nach
 der geltenden Fassung gilt.
 
+**Übergangszeit 1. Juli bis 30. September 2024 (§ 27 Abs 20):** Nur die Zulassung nach dem letzten Satz des früheren § 9 Abs 7
+(`NOR40237276`) blieb möglich, also der Executive Master of Business Administration (EMBA) mit einer im Curriculum festgelegten
+‚einschlägigen beruflichen Qualifikation‘ und nachgewiesener Vergleichbarkeit. Curriculum und Qualifikation sind keine Eingaben; für
+einen EMBA-Lehrgang ist in dieser Zeit deshalb alles, was die neue Fassung nicht schon bejaht, `offen`. Für MBA und andere Lehrgänge
+gibt es keine Übergangsregel.
+
 ## Lesart
 
 * **Wozu die Berufserfahrung gehört (`zulassungMaster`):** Nach dem Satzbau kann „und eine mehrjährige einschlägige Berufserfahrung“ zu allen
@@ -62,6 +68,11 @@ Abgefragt am 26. 12. 2026: `ris.py judikatur "FHG §9"` bei VwGH und VfGH: 0 Tre
   ‚unter Berücksichtigung‘ der Kosten ohne Zahl), Ergänzungsprüfungen, die Wortlaute der Grade (Abs 8, Katalog), die Urkunden (Abs 10).
 
 * @nicht-modelliert p9/abs1: Berechtigung und Qualitätssicherung ohne Maß.
+* @nicht-modelliert p9/abs2/satz1: Befugnis, solche Studien einzurichten, ohne Voraussetzung; die zwei Arten führt `Art`.
+* @nicht-modelliert p9/abs7/satz2: Weitere Voraussetzungen setzt das Curriculum fest; ihr Inhalt steht nicht im Gesetz.
+* @nicht-modelliert p9/abs7/satz3: Ergänzungsprüfungen ‚können‘ vorgeschrieben werden, Ermessen ohne Maß.
+* @nicht-modelliert p9/abs7/satz4: Das Kollegium ‚kann‘ festlegen, welche Ergänzungsprüfungen Voraussetzung sind.
+* @nicht-modelliert p9/abs7a/satz2: Weitere Voraussetzungen setzt das Curriculum fest; ihr Inhalt steht nicht im Gesetz.
 * @nicht-modelliert p9/abs3: Gemeinsame Studienprogramme, ‚können‘.
 * @nicht-modelliert p9/abs5: Beitrag unter Berücksichtigung der Kosten, keine Zahl.
 * @nicht-modelliert p9/abs8: Wortlaute der Grade; die Vergleichbarkeitsbedingung für MBA, EMBA und LL.M. (Z 3 bis 5) ist nicht modelliert.
@@ -71,7 +82,7 @@ Abgefragt am 26. 12. 2026: `ris.py judikatur "FHG §9"` bei VwGH und VfGH: 0 Tre
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 9 FHG: Hochschullehrgänge (180 und 120 ECTS, Zulassung, Akademische Bezeichnung ab 60 ECTS) | `ects_grenze`, `bachelor_ohne_erfahrung_offen`, `bezeichnung_grenze`
+-- Modultabelle: § 9 FHG: Hochschullehrgänge (180 und 120 ECTS, Zulassung, Akademische Bezeichnung ab 60 ECTS) | `ects_grenze`, `bachelor_ohne_erfahrung_offen`, `uebergang_nur_emba`, `bezeichnung_grenze`
 
 namespace AustrianLawLean.FHG.Hochschullehrgang
 
@@ -89,9 +100,9 @@ inductive Art where
 
 /-- § 9 Abs 2 FHG: Passt der Arbeitsaufwand in ECTS? Bachelor genau 180, Master genau 120, weniger nur in Ausnahmefällen (`ausnahmefall`) und bei
     Vergleichbarkeit mit ausländischen Studien (`vergleichbar`), beides Wertungen. `mbaNach7a`: Zulassung nach Abs 7a, für die die Ausnahme
-    nicht gilt. `none` vor 1. Juli 2024.
+    nicht gilt (Abs 7a Satz 3). `none` vor 1. Juli 2024.
 
-    @key p9/abs2/satz2-3 -/
+    @key p9/abs2/satz2-3 @key p9/abs7a/satz3 -/
 def ects (a : Art) (punkte : Nat) (ausnahmefall vergleichbar : Wertung) (mbaNach7a : Bool) (stichtag : Datum) : Option Wertung :=
   if stichtag.lt abJuli2024 then none
   else some <| match a with
@@ -118,7 +129,7 @@ def zulassungBachelorProfessional (qualifikation erfahrung : Wertung) (stichtag 
 
 /-- § 9 Abs 6 Z 1 FHG: Zulassung zum Lehrgang mit Bachelorabschluss: Voraussetzungen des Curriculums und mehrjährige Berufserfahrung.
 
-    @key p9/abs6/z1 -/
+    @key p9/abs6/satz1 @key p9/abs6/z1 -/
 def zulassungBachelor (curriculum erfahrung : Wertung) (stichtag : Datum) : Option Wertung :=
   if stichtag.lt abJuli2024 then none else some (curriculum.und erfahrung)
 
@@ -137,37 +148,68 @@ inductive Abschluss where
 /-- § 27 Abs 20 FHG: Zulassungen nach der früheren Fassung des § 9 Abs 7 letzter Satz waren bis längstens 30. September 2024 möglich. -/
 def altZulassungBis : Datum := ⟨2024, 9, 30⟩
 
-/-- § 9 Abs 7 FHG: Zulassung zum Lehrgang mit Masterabschluss (ohne die weiteren Voraussetzungen des Curriculums). Ob die Berufserfahrung
-    auch die ersten beiden Wege verlangt, ist eine offene **Lesart**. Ohne Studienabschluss ist das Ergebnis `nein`, außer der Lehrgang
-    verleiht MBA oder EMBA (`mba`: Abs 7a, `mbaNurErfahrung`) und die Berufserfahrung fehlt nicht schon, oder der Stichtag liegt noch in der
-    Übergangszeit des § 27 Abs 20: dann `offen`. Fehlt außerhalb der Übergangszeit beides, Studium und Erfahrung, ist es `nein`.
+/-- Der Grad, den der Lehrgang mit Masterabschluss verleiht, soweit die Zulassung davon abhängt (§ 9 Abs 7a und § 27 Abs 20). -/
+inductive Lehrgang where
+  /-- Jeder andere Grad. -/
+  | sonstiger
+  /-- „Master of Business Administration“. -/
+  | mba
+  /-- „Executive Master of Business Administration“. -/
+  | emba
+  deriving DecidableEq, Repr
+
+/-- § 9 Abs 7 FHG: Zulassung nach der geltenden Fassung allein, ohne die Übergangszeit und ohne die weiteren Voraussetzungen des
+    Curriculums. Ob die Berufserfahrung auch die ersten beiden Wege verlangt, ist eine offene **Lesart**. Ohne ausreichenden
+    Studienabschluss ist das Ergebnis `nein`, außer der Lehrgang verleiht MBA oder EMBA (Abs 7a, `mbaNurErfahrung`) und die
+    Berufserfahrung fehlt nicht schon: dann `offen`. -/
+def zulassungMasterNeu (a : Abschluss) (l : Lehrgang) (erfahrung : Wertung) : Wertung :=
+  let ohneStudium : Wertung := if l != .sonstiger && erfahrung != .nein then .offen else .nein
+  match a with
+  | .keiner => ohneStudium
+  | .curriculumStudium p => if decide (p < 180) then ohneStudium else erfahrung
+  | .fhBachelorFacheinschlaegig | .anderesStudium =>
+    match erfahrung with
+    | .ja => .ja
+    | _ => .offen
+
+/-- § 9 Abs 7 und § 27 Abs 20 FHG: Zulassung zum Lehrgang mit Masterabschluss am Stichtag. In der Übergangszeit bis 30. September 2024
+    kommt für den EMBA der frühere Weg über die berufliche Qualifikation hinzu; was die geltende Fassung nicht bejaht, ist dann `offen`.
+    `none` vor 1. Juli 2024.
 
     @key p9/abs7/satz1 @key p27/abs20 -/
-def zulassungMaster (a : Abschluss) (mba : Bool) (erfahrung : Wertung) (stichtag : Datum) : Option Wertung :=
+def zulassungMaster (a : Abschluss) (l : Lehrgang) (erfahrung : Wertung) (stichtag : Datum) : Option Wertung :=
   if stichtag.lt abJuli2024 then none
-  else some <| match a with
-    | .keiner => if stichtag.le altZulassungBis || (mba && erfahrung != .nein) then .offen else .nein
-    | .curriculumStudium p =>
-      if decide (p < 180) then (if stichtag.le altZulassungBis || (mba && erfahrung != .nein) then .offen else .nein) else erfahrung
-    | .fhBachelorFacheinschlaegig | .anderesStudium =>
-      match erfahrung with
-      | .ja => .ja
-      | _ => .offen
+  else some <|
+    if l == .emba && stichtag.le altZulassungBis && zulassungMasterNeu a l erfahrung != .ja then .offen
+    else zulassungMasterNeu a l erfahrung
 
 /-- Ohne Erfahrung bleibt der Bachelor-Weg offen, der Curriculum-Weg ist ausgeschlossen. -/
 theorem bachelor_ohne_erfahrung_offen :
-    zulassungMaster .fhBachelorFacheinschlaegig false .nein ⟨2026, 1, 1⟩ = some .offen ∧
-    zulassungMaster .anderesStudium false .nein ⟨2026, 1, 1⟩ = some .offen ∧
-    zulassungMaster (.curriculumStudium 180) false .nein ⟨2026, 1, 1⟩ = some .nein ∧
-    zulassungMaster (.curriculumStudium 180) false .ja ⟨2026, 1, 1⟩ = some .ja ∧
-    zulassungMaster (.curriculumStudium 179) false .ja ⟨2026, 1, 1⟩ = some .nein ∧
-    zulassungMaster .fhBachelorFacheinschlaegig false .ja ⟨2026, 1, 1⟩ = some .ja ∧
-    zulassungMaster .keiner false .ja ⟨2026, 1, 1⟩ = some .nein ∧
-    zulassungMaster .keiner true .ja ⟨2026, 1, 1⟩ = some .offen ∧
-    zulassungMaster .keiner true .nein ⟨2026, 1, 1⟩ = some .nein ∧
-    zulassungMaster (.curriculumStudium 179) true .nein ⟨2026, 1, 1⟩ = some .nein ∧
-    zulassungMaster .keiner false .ja ⟨2024, 9, 30⟩ = some .offen ∧
-    zulassungMaster .keiner false .ja ⟨2024, 10, 1⟩ = some .nein := by decide
+    zulassungMaster .fhBachelorFacheinschlaegig .sonstiger .nein ⟨2026, 1, 1⟩ = some .offen ∧
+    zulassungMaster .anderesStudium .sonstiger .nein ⟨2026, 1, 1⟩ = some .offen ∧
+    zulassungMaster (.curriculumStudium 180) .sonstiger .nein ⟨2026, 1, 1⟩ = some .nein ∧
+    zulassungMaster (.curriculumStudium 180) .sonstiger .ja ⟨2026, 1, 1⟩ = some .ja ∧
+    zulassungMaster (.curriculumStudium 179) .sonstiger .ja ⟨2026, 1, 1⟩ = some .nein ∧
+    zulassungMaster .fhBachelorFacheinschlaegig .sonstiger .ja ⟨2026, 1, 1⟩ = some .ja ∧
+    zulassungMaster .keiner .sonstiger .ja ⟨2026, 1, 1⟩ = some .nein ∧
+    zulassungMaster .keiner .mba .ja ⟨2026, 1, 1⟩ = some .offen ∧
+    zulassungMaster .keiner .emba .ja ⟨2026, 1, 1⟩ = some .offen ∧
+    zulassungMaster .keiner .mba .nein ⟨2026, 1, 1⟩ = some .nein ∧
+    zulassungMaster (.curriculumStudium 179) .emba .nein ⟨2026, 1, 1⟩ = some .nein ∧
+    zulassungMaster .keiner .sonstiger .offen ⟨2026, 1, 1⟩ = some .nein := by decide
+
+/-- Die Übergangszeit öffnet nur den EMBA: am 30. September 2024 noch `offen`, am 1. Oktober nicht mehr; MBA und andere Lehrgänge
+    richten sich schon am 1. Juli 2024 nach der neuen Fassung. -/
+theorem uebergang_nur_emba :
+    zulassungMaster .keiner .emba .nein ⟨2024, 6, 30⟩ = none ∧
+    zulassungMaster .keiner .emba .nein ⟨2024, 7, 1⟩ = some .offen ∧
+    zulassungMaster .keiner .emba .nein ⟨2024, 9, 30⟩ = some .offen ∧
+    zulassungMaster .keiner .emba .nein ⟨2024, 10, 1⟩ = some .nein ∧
+    zulassungMaster (.curriculumStudium 180) .emba .nein ⟨2024, 9, 30⟩ = some .offen ∧
+    zulassungMaster (.curriculumStudium 180) .emba .ja ⟨2024, 9, 30⟩ = some .ja ∧
+    zulassungMaster .keiner .mba .nein ⟨2024, 9, 30⟩ = some .nein ∧
+    zulassungMaster .keiner .sonstiger .ja ⟨2024, 9, 30⟩ = some .nein ∧
+    zulassungMaster (.curriculumStudium 179) .sonstiger .ja ⟨2024, 7, 1⟩ = some .nein := by decide
 
 /-- § 9 Abs 7a FHG: Reicht für einen MBA- oder EMBA-Lehrgang die Berufserfahrung allein, ohne Studium? Nur wenn das Curriculum das vorsieht und
     die Vergleichbarkeit nachgewiesen ist; sonst bleibt es bei Abs 7 (`nein`).

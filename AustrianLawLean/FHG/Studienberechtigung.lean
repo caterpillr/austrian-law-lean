@@ -55,6 +55,10 @@ Familienbeihilfe und dem Zugang (§ 4 früherer Gliederung), keiner zur Studienb
   die Vollständigkeit der Ansuchen (Abs 4; Formvorschrift ohne genannte Rechtsfolge).
 * Die sinngemäße Anwendung der §§ 13 Abs 2, 17 Abs 3 und 4 und 21 (Abs 13 Satz 3).
 
+* @nicht-modelliert p5/abs13/satz3: Verweist auf abweichende Prüfungsmethode, Zeugnisse und Beschwerde. Die Zeugnisfrist und die
+  Beschwerdefrist rechnet `FHG.Pruefungen` für Studierende; wie sie ‚sinngemäß‘ auf Prüfungskandidatinnen und -kandidaten ohne
+  Studiengang passen (etwa welche Stelle statt der Studiengangsleitung), sagt das Gesetz nicht.
+
 * @nicht-modelliert p5/abs1: Die Wirkung (Universitätsreife nach Maßgabe der Satzung) folgt der Prüfung; keine eigene Regel.
 * @nicht-modelliert p5/abs2: Angebot nur bei eingerichtetem Studium: Eingabe `studiumEingerichtet` in `zulassung`.
 * @nicht-modelliert p5/abs4: Inhalt des Ansuchens, Formvorschrift ohne genannte Rechtsfolge.
@@ -167,14 +171,15 @@ example : antritt 0 = .regulaer ∧ antritt 1 = .regulaer ∧ antritt 2 = .kommi
 example : antritt 3 = .erloschen := (antritt_erloschen_gdw 3).2 (by decide)
 
 /-- § 5 Abs 13 FHG: „bestanden“, wenn keine Prüfung „nicht bestanden“ ist. `vollstaendig`: Alle fünf Prüfungen sind abgelegt, anerkannt
-    oder durch Befreiung erledigt (Abs 5, 9, 10). Vorher gibt es keine Gesamtbeurteilung (`none`); `pruefungen` sind die beurteilten.
+    oder durch Befreiung erledigt (Abs 5, 9, 10). Vorher gibt es keine Gesamtbeurteilung (`none`); `pruefungen` sind die beurteilten,
+    jede „bestanden“ (`true`) oder „nicht bestanden“ (`false`, Satz 1). Mehr als fünf Prüfungen gibt es nicht (`none`, Abs 5).
 
-    @key p5/abs13/satz2 -/
+    @key p5/abs13/satz1-2 -/
 def gesamtbeurteilung (vollstaendig : Bool) (pruefungen : List Bool) : Option Bool :=
-  if !vollstaendig || pruefungen.isEmpty then none else some (pruefungen.all id)
+  if !vollstaendig || pruefungen.isEmpty || decide (5 < pruefungen.length) then none else some (pruefungen.all id)
 
 /-- Eine einzige nicht bestandene Prüfung macht die Gesamtbeurteilung „nicht bestanden“. -/
-theorem eine_negativ_reicht (l : List Bool) (h : false ∈ l) : gesamtbeurteilung true l = some false := by
+theorem eine_negativ_reicht (l : List Bool) (h : false ∈ l) (hl : l.length ≤ 5) : gesamtbeurteilung true l = some false := by
   cases l with
   | nil => cases h
   | cons a t =>
@@ -182,11 +187,12 @@ theorem eine_negativ_reicht (l : List Bool) (h : false ∈ l) : gesamtbeurteilun
       cases hb : (a :: t).all id with
       | false => rfl
       | true => exact absurd (List.all_eq_true.1 hb false h) (by decide)
-    simp only [gesamtbeurteilung, List.isEmpty_cons, this]
+    have h5 : ¬ 5 < (a :: t).length := by omega
+    simp only [gesamtbeurteilung, List.isEmpty_cons, this, h5]
     rfl
 
-example : gesamtbeurteilung true [true, true, false, true, true] = some false := eine_negativ_reicht _ (by decide)
+example : gesamtbeurteilung true [true, true, false, true, true] = some false := eine_negativ_reicht _ (by decide) (by decide)
 example : gesamtbeurteilung true [true, true, true, true, true] = some true ∧ gesamtbeurteilung true [] = none ∧
-    gesamtbeurteilung false [true] = none := by decide
+    gesamtbeurteilung false [true] = none ∧ gesamtbeurteilung true [true, true, true, true, true, true] = none := by decide
 
 end AustrianLawLean.FHG.Studienberechtigung

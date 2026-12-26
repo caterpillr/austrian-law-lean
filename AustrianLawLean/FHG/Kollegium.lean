@@ -45,12 +45,31 @@ vom 27. 3. 2014, ECLI:AT:VWGH:2014:RO2014100034.J01, zur Parteistellung nach § 
 verwertet) und VfGH (0).
 Bei Bvwg 3 Treffer unter `"FHG §10"`, zu Nostrifizierung und § 10 Abs 4 Z 4 (W128 2318001-2, W227 2291800-2, W129 2312499-1; nicht verwertet).
 
+* **OGH 13. 6. 2019, 4 Ob 93/19h** (`ECLI:AT:OGH0002:2019:0040OB00093.19H.0613.000`, Volltext gelesen): Parteien und Vorinstanzen
+  gingen davon aus, und der OGH nannte das zutreffend, dass die Entscheidung des Fachhochschulkollegiums über eine Beschwerde in Studien-,
+  insbesondere Prüfungsangelegenheiten ein privatrechtliches Streitentscheidungsverfahren aufgrund des Ausbildungsvertrags ist und den
+  Rechtsschutz die ordentlichen Gerichte gewähren (RIS-Rechtssatz RS0132735: »den gebotenen Rechtsschutz gewährleisten bei
+  Streitigkeiten aus dem privatrechtlichen Ausbildungsverhältnis die ordentlichen Gerichte«). Es war nicht strittig und ist kein
+  eigens begründeter Rechtssatz (`gericht_nach_kollegium`). Die Entscheidung verweist auf VfGH B 572/2013 und OGH 9 Ob 1/14h (beide
+  hier nicht gelesen).
+
 ## Befunde
 
 * **Studierende und Aufnahmewerbende gehen zum Kollegium (`studiengangsleitung_zum_kollegium`),** außer bei gemeinsam eingerichteten Studien
   mit Universität oder Pädagogischer Hochschule (§ 3b Abs 6: in studienrechtlichen Angelegenheiten Bundesverwaltungsgericht).
+* **Nach dem Kollegium bleibt Studierenden der Weg zum ordentlichen Gericht (`gericht_nach_kollegium`),** so die Rechtsprechung; das
+  Gesetz selbst sagt das nicht.
 
 ## Nicht modelliert
+
+* @nicht-modelliert p10/abs1/satz1: Pflicht, ein Kollegium einzurichten, ohne Voraussetzung und ohne Rechtsfolge.
+* @nicht-modelliert p10/abs2/satz2: Die Personengruppen wählen ihre Vertretungen; Wahlordnung in der Satzung, keine Zahl und keine Frist.
+* @nicht-modelliert p10/abs2/satz3: Entsendung der Studierenden nach § 32 Abs 1 HSG 2014, dort geregelt.
+* @nicht-modelliert p10/abs2/satz5: Gendergerechte Repräsentanz ‚nach Möglichkeit‘, kein Maß und keine Rechtsfolge.
+* @nicht-modelliert p10/abs3/z1/satz6: Führung eines von zwei Titeln, ohne Voraussetzung außer dem Amt selbst.
+* @nicht-modelliert p10/abs3/z5: Antragstellung zum Budget, Aufgabe ohne Voraussetzung.
+* @nicht-modelliert p10/abs3/z7: Koordination des Lehrbetriebs, Aufgabe ohne Voraussetzung.
+* @nicht-modelliert p10/abs3/z8: Qualitätssicherung und Evaluierung, Aufgabe ohne Voraussetzung.
 
 * @nicht-modelliert p3b/abs1: Vereinbarung der Einrichtungen, ohne Rechtsfolge im Modell.
 * @nicht-modelliert p3b/abs2: Zuordnung der Fächer im Curriculum.
@@ -92,7 +111,7 @@ Bei Bvwg 3 Treffer unter `"FHG §10"`, zu Nostrifizierung und § 10 Abs 4 Z 4 (W
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 10, 27 Abs 24 FHG: Kollegium (18 Mitglieder), Wahl der Leitung, Wiederbestellung, Beschwerdewege, Titel nur mit FH | `vorschlag_beispiele`, `studiengangsleitung_zum_kollegium`
+-- Modultabelle: §§ 10, 27 Abs 24 FHG: Kollegium (18 Mitglieder), Wahl der Leitung, Wiederbestellung, Beschwerdewege, Titel nur mit FH | `kollegium_vorschlag_beispiele`, `studiengangsleitung_zum_kollegium`, `gericht_nach_kollegium`
 
 namespace AustrianLawLean.FHG.Kollegium
 
@@ -143,7 +162,7 @@ def vorschlag (hauptberuflich : List Bool) (zustimmungZuZwei : Bool) : Bool :=
   (hauptberuflich.length == 3 || (hauptberuflich.length == 2 && zustimmungZuZwei)) && hauptberuflich.all id
 
 /-- Drei ja, zwei nur mit Zustimmung, eins und vier nie, nebenberuflich nie. -/
-theorem vorschlag_beispiele :
+theorem kollegium_vorschlag_beispiele :
     vorschlag [true, true, true] false = true ∧ vorschlag [true, true] true = true ∧ vorschlag [true, true] false = false ∧
     vorschlag [true] true = false ∧ vorschlag [true, true, true, true] true = false ∧ vorschlag [true, true, false] false = false := by
   decide
@@ -152,12 +171,14 @@ theorem vorschlag_beispiele :
 def zweiDrittel (ja n : Nat) : Bool := decide (0 < n) && decide (2 * n ≤ 3 * ja)
 
 /-- § 10 Abs 3 Z 1 Satz 4 FHG: Bestellung ohne Wahl. Voraussetzungen: Interesse bekanntgegeben, Zweidrittelmehrheit des Kollegiums
-    (`jaStimmen`, `abgegeben`, `mitglieder`; offene Bezugsgröße) und Zustimmung des Erhalters. `none` vor dem 2. Juli 2026 oder bei
-    unmöglichen Stimmzahlen.
+    (`jaStimmen`, `abgegeben`, `mitglieder`; offene Bezugsgröße) und Zustimmung des Erhalters. Wiederholte Wiederbestellungen sind
+    zulässig (Satz 5): die Zahl früherer Perioden ist deshalb keine Eingabe. `none` vor dem 2. Juli 2026 oder bei unmöglichen Zahlen
+    (mehr Ja als abgegebene Stimmen, mehr Stimmen als Mitglieder, keine oder mehr als 18 Mitglieder nach Abs 2).
 
-    @key p10/abs3/z1/satz4 -/
+    @key p10/abs3/z1/satz4-5 -/
 def wiederbestellung (interesse erhalterStimmtZu : Bool) (jaStimmen abgegeben mitglieder : Nat) (stichtag : Datum) : Option Wertung :=
-  if stichtag.lt abJuli2026 || decide (abgegeben < jaStimmen) || decide (mitglieder < abgegeben) then none
+  if stichtag.lt abJuli2026 || decide (abgegeben < jaStimmen) || decide (mitglieder < abgegeben) || mitglieder == 0
+      || decide (18 < mitglieder) then none
   else some <|
     if !interesse || !erhalterStimmtZu then .nein
     else match zweiDrittel jaStimmen abgegeben, zweiDrittel jaStimmen mitglieder with
@@ -166,23 +187,49 @@ def wiederbestellung (interesse erhalterStimmtZu : Bool) (jaStimmen abgegeben mi
       | _, _ => .offen
 
 /-- Zwölf von 18 ist zwei Drittel nach beiden Rechnungen, elf nach keiner, zehn von 15 abgegebenen nur nach der ersten. -/
-theorem wiederbestellung_beispiele :
+theorem kollegium_wiederbestellung_beispiele :
     wiederbestellung true true 12 18 18 ⟨2026, 8, 1⟩ = some .ja ∧ wiederbestellung true true 11 18 18 ⟨2026, 8, 1⟩ = some .nein ∧
     wiederbestellung true true 10 15 18 ⟨2026, 8, 1⟩ = some .offen ∧ wiederbestellung true false 18 18 18 ⟨2026, 8, 1⟩ = some .nein ∧
     wiederbestellung false true 18 18 18 ⟨2026, 8, 1⟩ = some .nein ∧ wiederbestellung true true 19 18 18 ⟨2026, 8, 1⟩ = none ∧
-    wiederbestellung true true 12 18 18 ⟨2026, 7, 1⟩ = none := by decide
+    wiederbestellung true true 12 18 18 ⟨2026, 7, 1⟩ = none ∧ wiederbestellung true true 12 19 19 ⟨2026, 8, 1⟩ = none ∧
+    wiederbestellung false true 0 0 0 ⟨2026, 8, 1⟩ = none := by decide
 
-/-- § 10 Abs 3 FHG: Braucht die Aufgabe mit Ziffer `z` das Einvernehmen mit dem Erhalter? -/
-def einvernehmen (z : Nat) : Bool := z == 3 || z == 4 || z == 6 || z == 9 || z == 10
+/-- § 10 Abs 3 FHG: Braucht die Aufgabe mit Ziffer `z` das Einvernehmen mit dem Erhalter? Die Aufgaben haben die Ziffern 1 bis 11;
+    für eine andere Zahl ist das Ergebnis `none`.
+
+    @key p10/abs3/satz1 -/
+def einvernehmen (z : Nat) : Option Bool :=
+  if z == 0 || decide (11 < z) then none else some (z == 3 || z == 4 || z == 6 || z == 9 || z == 10)
 
 /-- Genau die fünf Ziffern (entfaltet die Definition).
 
     @key p10/abs3/z3 @key p10/abs3/z4 @key p10/abs3/z6 @key p10/abs3/z9 @key p10/abs3/z10 -/
-theorem einvernehmen_gdw (z : Nat) : einvernehmen z = true ↔ z = 3 ∨ z = 4 ∨ z = 6 ∨ z = 9 ∨ z = 10 := by
-  simp only [einvernehmen, Bool.or_eq_true, beq_iff_eq]
-  omega
+theorem einvernehmen_gdw (z : Nat) : einvernehmen z = some true ↔ z = 3 ∨ z = 4 ∨ z = 6 ∨ z = 9 ∨ z = 10 := by
+  unfold einvernehmen
+  split
+  · rename_i h
+    simp only [Bool.or_eq_true, beq_iff_eq, decide_eq_true_eq] at h
+    constructor
+    · intro x; cases x
+    · omega
+  · rename_i h
+    simp only [Option.some.injEq, Bool.or_eq_true, beq_iff_eq]
+    omega
 
-example : einvernehmen 7 = false ∧ einvernehmen 10 = true := by decide
+example : einvernehmen 7 = some false ∧ einvernehmen 10 = some true ∧ einvernehmen 11 = some false ∧ einvernehmen 1 = some false ∧
+    einvernehmen 0 = none ∧ einvernehmen 12 = none := by decide
+
+/-- § 10 Abs 3 Z 2 FHG: Gehört ein Antrag auf Abberufung der Leitung oder Stellvertretung (oder die Stellungnahme zu einer Absicht des
+    Erhalters) zu den Aufgaben? Der Fall: die Organe haben ihre Aufgaben gröblich verletzt oder vernachlässigt, oder sie sind nicht
+    mehr in der Lage, sie zu erfüllen. Beides sind Wertungen. `none` vor dem 2. Juli 2026.
+
+    @key p10/abs3/z2 -/
+def abberufungsFall (gröblichVerletzt nichtMehrInDerLage : Wertung) (stichtag : Datum) : Option Wertung :=
+  if stichtag.lt abJuli2026 then none else some (gröblichVerletzt.oder nichtMehrInDerLage)
+
+example : abberufungsFall .ja .nein ⟨2026, 8, 1⟩ = some .ja ∧ abberufungsFall .nein .ja ⟨2026, 8, 1⟩ = some .ja ∧
+    abberufungsFall .nein .nein ⟨2026, 8, 1⟩ = some .nein ∧ abberufungsFall .offen .nein ⟨2026, 8, 1⟩ = some .offen ∧
+    abberufungsFall .ja .nein ⟨2026, 7, 1⟩ = none := by decide
 
 /-- Wer entschieden hat. -/
 inductive Organ where
@@ -202,13 +249,15 @@ inductive Person where
 inductive Instanz where
   | bundesverwaltungsgericht
   | kollegium
+  | ordentlicheGerichte
   deriving DecidableEq, Repr
 
 /-- § 10 Abs 6 und § 3b Abs 6 FHG: Wohin geht die Beschwerde? Bei einem gemeinsam eingerichteten Studium mit einer Universität oder
     Pädagogischen Hochschule (`gemeinsamMitUniOderPh`) ist in studienrechtlichen Angelegenheiten (`studienrechtlich`) die Beschwerde an
     das Bundesverwaltungsgericht zulässig; über andere Entscheidungen dort sagt § 3b Abs 6 nichts (`none`). Sonst: andere Personen gegen die Studiengangsleitung nennt der Text nicht (`none`).
+    Die Entscheidung über die Beschwerde trifft nach Abs 3 Z 11 das Kollegium.
 
-    @key p10/abs6 @key p3b/abs6 -/
+    @key p10/abs6 @key p10/abs3/z11 @key p3b/abs6 -/
 def beschwerde (gemeinsamMitUniOderPh studienrechtlich : Bool) : Organ → Person → Option Instanz
   | .kollegiumsleitungGrade, _ => some .bundesverwaltungsgericht
   | .studiengangsleitung, p =>
@@ -227,7 +276,21 @@ theorem studiengangsleitung_zum_kollegium :
     beschwerde false true .kollegiumsleitungGrade .studierende = some .bundesverwaltungsgericht := by
   decide
 
-/-- § 10 Abs 8 Satz 2 FHG: Die gestattete Bezeichnung des Universitätswesens nur mit „FH“, „(FH)“ oder „Fachhochschul-“.
+/-- Wohin kann man sich nach der Entscheidung des Kollegiums über die Beschwerde wenden? Nach der Rechtsprechung (OGH 4 Ob 93/19h,
+    `ECLI:AT:OGH0002:2019:0040OB00093.19H.0613.000`, RS0132735; dort unstrittig vorausgesetzt) haben Studierende den Rechtsschutz vor den
+    ordentlichen Gerichten, weil das Verhältnis privatrechtlich ist. Die Entscheidung betrifft Studierende mit Ausbildungsvertrag;
+    für Aufnahmewerbende, für gemeinsam eingerichtete Studien und für andere Personen ist das Ergebnis `none`. Ein Stichtag fehlt: die
+    Aussage ist Rechtsprechung, kein datierter Gesetzestext. -/
+def gerichtNachKollegium (gemeinsamMitUniOderPh : Bool) (p : Person) : Option Instanz :=
+  if !gemeinsamMitUniOderPh && p == .studierende then some .ordentlicheGerichte else none
+
+/-- **Rechtsprechung** (OGH 4 Ob 93/19h): Studierende, nicht Aufnahmewerbende. -/
+theorem gericht_nach_kollegium :
+    gerichtNachKollegium false .studierende = some .ordentlicheGerichte ∧ gerichtNachKollegium false .aufnahmewerber = none ∧
+    gerichtNachKollegium false .sonstige = none ∧ gerichtNachKollegium true .studierende = none := by decide
+
+/-- § 10 Abs 8 Satz 2 FHG: Die gestattete Bezeichnung des Universitätswesens nur mit „FH“, „(FH)“ oder „Fachhochschul-“. `gestattetImEinvernehmen`:
+    Der Erhalter hat sie im Einvernehmen mit dem Kollegium und nach den Richtlinien der Satzung gestattet (Satz 1).
 
     @key p10/abs8 -/
 def universitaetsbezeichnungZulaessig (gestattetImEinvernehmen mitZusatz : Bool) : Bool := gestattetImEinvernehmen && mitZusatz

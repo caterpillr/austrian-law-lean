@@ -26,7 +26,7 @@ Abgefragt am 26. 12. 2026: `ris.py judikatur "FHG §16"` und `"FHStG §16"` bei 
 
 ## Befunde
 
-* **Ohne alle Teile ist die Gesamtprüfung nicht vollständig (`vollstaendig_beispiele`).**
+* **Ohne alle Teile ist die Gesamtprüfung nicht vollständig (`gesamtpruefung_vollstaendig_beispiele`).**
 
 ## Nicht modelliert
 
@@ -40,7 +40,7 @@ Abgefragt am 26. 12. 2026: `ris.py judikatur "FHG §16"` und `"FHStG §16"` bei 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 16 FHG: Prüfungsteile der Bachelor- und Master-Gesamtprüfung | `vollstaendig_beispiele`
+-- Modultabelle: § 16 FHG: Prüfungsteile der Bachelor- und Master-Gesamtprüfung | `gesamtpruefung_vollstaendig_beispiele`
 
 namespace AustrianLawLean.FHG.Gesamtpruefung
 
@@ -82,7 +82,7 @@ theorem teile_zahl :
 def vollstaendig (s : Studium) (abgelegt : List Teil) (stichtag : Datum) : Option Bool :=
   (teile s stichtag).map fun t => t.all (fun x => abgelegt.contains x)
 
-theorem vollstaendig_beispiele :
+theorem gesamtpruefung_vollstaendig_beispiele :
     vollstaendig .bachelor [.gespraechBachelorarbeiten, .querverbindungen] ⟨2026, 1, 1⟩ = some true ∧
     vollstaendig .bachelor [.gespraechBachelorarbeiten] ⟨2026, 1, 1⟩ = some false ∧
     vollstaendig .master [.praesentationMasterarbeit, .gespraechThema] ⟨2026, 1, 1⟩ = some false ∧

@@ -6,7 +6,9 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, Fachhochschulgesetz (Gesetzesnummer `10009895`), gelesen am 26. Dezember 2026: § 7 (`NOR40225384`, gilt seit 1. Jänner 2021),
 § 8 (`NOR40278444`, gilt seit 2. Juli 2026), § 27 (`NOR40278449`). Frühere Fassungen: § 7 am 31. Dezember 2020 (`NOR40129968`) kannte den Ruhestand nicht;
-§ 8 am 1. Juli 2026 (`NOR40261605`) verlangte andere Nachweise (Abs 3, 6 und 7) und lautete in Abs 4 anders (‚facheinschlägig‘).
+§ 8 am 1. Juli 2026 (`NOR40261605`) verlangte andere Nachweise (Abs 3, 6 und 7) und lautete in Abs 4 anders: Er verlangte keine
+‚facheinschlägige‘ Ausweisung, aber zusätzlich eine beauftragte Auskunftsperson gegenüber der Agentur und den gleichqualifizierten
+Ersatz beim Ausscheiden einer Person.
 
 * **§ 7 Abs 2 FHG:** „Nebenberuflich tätige Personen sind Personen, die 1. ausschließlich in der Lehre tätig sind und 2. nicht mehr als sechs
   Semesterwochenstunden lehren und 3. bei Erteilung des Lehrauftrages für das Semester nachweislich einer anderen voll
@@ -58,13 +60,14 @@ selbst sagt er nichts) und VfGH (0); `"FHG §7"` bei VwGH und VfGH: 0 Treffer.
 ## Nicht modelliert
 
 * @nicht-modelliert p8/abs5: Nachweispflicht genau bei reglementiertem Beruf, ohne eigene Rechnung.
-* § 7 Abs 1, 4 und 5 (Zusammensetzung, ArbVG, Aufenthalt und Beschäftigung). § 8 Abs 2 Z 1, 2 und 4 sowie Abs 3 als Inhalt der Nachweise,
+* § 7 Abs 1, 4 und 5 (Zusammensetzung, ArbVG, Aufenthalt und Beschäftigung). § 8 Abs 3 als Inhalt der Nachweise,
   Abs 6 als Vollständigkeit; § 8a (Verlängerung: Nachweisliste) und § 23 HS-QSG.
 
 * @nicht-modelliert p7/abs1: Zusammensetzung des Personals, ohne Rechtsfolge.
 * @nicht-modelliert p7/abs4: Informationsrecht nach dem ArbVG, Verweis.
 * @nicht-modelliert p7/abs5: Gleichstellung bei Aufenthalt und Ausländerbeschäftigung, Verweis.
 * @nicht-modelliert p8/abs1: Zuständigkeit der Agentur.
+* @nicht-modelliert p8/abs4/satz3: Die verantwortlichen Personen sind im Antrag zu nennen; Inhalt des Antrags ohne genannte Rechtsfolge.
 * @nicht-modelliert p8/abs3: Voraussetzungen je Ziffer als Inhalt der Nachweise; welche Ziffern zu belegen sind, rechnet `nachweiseAbs3`.
 * @nicht-modelliert p8/abs6: Antrag enthält die Nachweise, Vollständigkeit.
 * @nicht-modelliert p8/abs8: Namensrecht akkreditierter Fachhochschulen, ohne weitere Voraussetzung.
@@ -72,7 +75,7 @@ selbst sagt er nichts) und VfGH (0); `"FHG §7"` bei VwGH und VfGH: 0 Treffer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 7, 8, 27 Abs 16 FHG: nebenberufliches Lehrpersonal, Akkreditierung (zwei plus zwei Studiengänge, Entwicklungsteam) | `nebenberuflich_grenze`, `team_doppelt_offen`, `studiengaenge_gdw`
+-- Modultabelle: §§ 7, 8, 27 Abs 16 FHG: nebenberufliches Lehrpersonal, Akkreditierung (zwei plus zwei Studiengänge, Entwicklungsteam) | `nebenberuflich_grenze`, `team_doppelt_offen`, `studiengaenge_gdw`, `voraussetzung_fehlt_nein`
 
 namespace AustrianLawLean.FHG.Akkreditierung
 
@@ -128,6 +131,28 @@ theorem studiengaenge_gdw (b m : Nat) (a : Bool) :
 example : studiengaenge 2 2 true none ⟨2026, 8, 1⟩ = some .ja := (studiengaenge_gdw 2 2 true).2 (by decide)
 example : studiengaenge 2 1 true none ⟨2026, 8, 1⟩ = some .nein ∧ studiengaenge 1 1 true (some ⟨2021, 1, 1⟩) ⟨2026, 8, 1⟩ = some .offen ∧
     studiengaenge 1 1 true (some ⟨2021, 1, 2⟩) ⟨2026, 8, 1⟩ = some .nein ∧ studiengaenge 2 2 true none ⟨2026, 7, 1⟩ = none := by decide
+
+/-- § 8 Abs 2 FHG: Sind die vier Voraussetzungen des Absatzes erfüllt? Vorlage eines Entwicklungsplans (Z 1) und eines Satzungsentwurfes
+    (Z 2), die Studiengangszahl (Z 3, `studiengaenge`) und die Prüfbereiche nach § 23 HS-QSG (Z 4). Die Voraussetzungen sind notwendig:
+    Fehlt eine, ist das Ergebnis `nein`; sind alle erfüllt, heißt `ja` nur ‚Voraussetzungen des Abs 2 erfüllt‘, nicht ‚akkreditiert‘.
+    `none` vor dem 2. Juli 2026.
+
+    @key p8/abs2/satz1 @key p8/abs2/z1 @key p8/abs2/z2 @key p8/abs2/z4 -/
+def voraussetzungenAbs2 (entwicklungsplan satzungsentwurf : Bool) (studiengangsZahl : Option Wertung) (pruefbereiche : Wertung)
+    (stichtag : Datum) : Option Wertung :=
+  if stichtag.lt abJuli2026 then none
+  else studiengangsZahl.map fun z =>
+    Wertung.und (if entwicklungsplan && satzungsentwurf then .ja else .nein) (Wertung.und z pruefbereiche)
+
+/-- Ein fehlender Entwicklungsplan oder Satzungsentwurf oder zu wenige Studiengänge schließen die Erfüllung aus. -/
+theorem voraussetzung_fehlt_nein :
+    voraussetzungenAbs2 true true (some .ja) .ja ⟨2026, 8, 1⟩ = some .ja ∧
+    voraussetzungenAbs2 false true (some .ja) .ja ⟨2026, 8, 1⟩ = some .nein ∧
+    voraussetzungenAbs2 true false (some .ja) .ja ⟨2026, 8, 1⟩ = some .nein ∧
+    voraussetzungenAbs2 true true (some .nein) .ja ⟨2026, 8, 1⟩ = some .nein ∧
+    voraussetzungenAbs2 true true (some .ja) .offen ⟨2026, 8, 1⟩ = some .offen ∧
+    voraussetzungenAbs2 true true none .ja ⟨2026, 8, 1⟩ = none ∧
+    voraussetzungenAbs2 true true (some .ja) .ja ⟨2026, 7, 1⟩ = none := by decide
 
 /-- Eine Person des Entwicklungsteams: wissenschaftlich (Habilitation oder gleichwertig, facheinschlägig) und berufspraktisch ausgewiesen. -/
 structure Person where

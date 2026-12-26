@@ -41,9 +41,9 @@ das Modell `offen` bzw. `none`.
 
 ## Lesarten
 
-1. **Gesamtoffenhaltezeit (§ 2 Abs 4):** Sicher zählen nur die Zeiten „gemäß Abs. 1 und 2“ des ÖZG; ob die Zeiten nach
-   § 2 Abs 3 und den §§ 3, 4 dazuzählen, lässt der Text offen. Das Ergebnis ist dann `offen`
-   (`OeZG.Wochengrenze`).
+1. **Gesamtoffenhaltezeit (§ 2 Abs 4):** Wir lesen vorsichtig: Sicher zählen nur die Zeiten „gemäß Abs. 1 und 2“ des ÖZG; bei
+   den Zeiten nach § 2 Abs 3 und den §§ 3, 4 ist das Ergebnis `offen` (`OeZG.Wochengrenze`). Für die Zählung spricht, dass § 2 Abs 4
+   im selben Paragraphen nach den Samstagszeiten bis 20 Uhr steht und die Grenze ohne Verweis auf das ÖZG nennt.
 2. **Publikumsmesse, Abs 2:** ‚Vielzahl von Ausstellern‘ und ‚umfassendes Angebot‘ sind zusammen eine Wertung, ebenso
    ‚im Allgemeinen regelmäßig wiederkehrend‘. Die Dauer ‚höchstens zehn aufeinander folgenden Tagen‘ setzt voraus,
    dass die Tage aufeinander folgen (Eingabe `tageAufeinander`).
@@ -124,7 +124,8 @@ def tat (b : Bool) : Wertung := if b then .ja else .nein
 
 /-- § 4 Abs 2: die Publikumsmesse, ohne Abs 4. -/
 def publikumsmesse (v : Veranstaltung) : Wertung :=
-  Wertung.und v.regelmaessig
+  if v.malImJahr == 0 then .offen
+  else Wertung.und v.regelmaessig
     (Wertung.und (tat (decide (v.malImJahr ≤ 2 ∧ 3 ≤ v.dauerTage ∧ v.dauerTage ≤ 10)))
       (Wertung.und (tat v.tageAufeinander) (Wertung.und v.breitesAngebot (tat v.vertriebAnAlle))))
 
@@ -140,9 +141,11 @@ def messeaehnlichB (v : Veranstaltung) : Wertung :=
 def messeaehnlich (v : Veranstaltung) : Wertung :=
   if messeaehnlichA v = messeaehnlichB v then messeaehnlichA v else .offen
 
-/-- § 4 Abs 2 bis 4: Ist die Veranstaltung eine Publikumsmesse oder messeähnlich im Sinn des Abs 1 Z 4? -/
+/-- § 4 Abs 2 bis 4: Ist die Veranstaltung eine Publikumsmesse oder messeähnlich im Sinn des Abs 1 Z 4? Eine Veranstaltung, die
+    keinmal im Jahr oder null Tage stattfindet, gibt es nicht (`offen`). -/
 def messeImSinnDesAbs1 (v : Veranstaltung) : Wertung :=
-  Wertung.und (Wertung.oder (publikumsmesse v) (messeaehnlich v))
+  if v.malImJahr == 0 || v.dauerTage == 0 then .offen
+  else Wertung.und (Wertung.oder (publikumsmesse v) (messeaehnlich v))
     (Wertung.und v.nichtSelbstOrganisierbar (tat v.ausserhalbBetrieb))
 
 /-- § 4 Abs 1 Z 4 mit Abs 2 bis 4: Erlaubt die Z 4 bei dieser Veranstaltung das Offenhalten am Samstag während der
@@ -206,13 +209,17 @@ def beispielMesse : Veranstaltung :=
     vertriebAnAlle := true, einmalOderUnregelmaessig := false, leistungsschau := false, informationUeberwiegt := .offen,
     nichtSelbstOrganisierbar := .ja, ausserhalbBetrieb := true }
 
-/-- **Dauer:** drei und zehn Tage genügen, zwei und elf nicht; dreimal im Jahr auch nicht. -/
+/-- **Dauer:** drei und zehn Tage genügen, zwei und elf nicht; zweimal im Jahr genügt, dreimal nicht. -/
 example : messeImSinnDesAbs1 beispielMesse = .ja
     ∧ publikumsmesse { beispielMesse with dauerTage := 3 } = .ja
     ∧ publikumsmesse { beispielMesse with dauerTage := 10 } = .ja
     ∧ publikumsmesse { beispielMesse with dauerTage := 2 } = .nein
     ∧ publikumsmesse { beispielMesse with dauerTage := 11 } = .nein
+    ∧ publikumsmesse { beispielMesse with malImJahr := 2 } = .ja
     ∧ publikumsmesse { beispielMesse with malImJahr := 3 } = .nein
+    ∧ publikumsmesse { beispielMesse with malImJahr := 0 } = .offen
+    ∧ messeImSinnDesAbs1 { beispielMesse with malImJahr := 0 } = .offen
+    ∧ messeImSinnDesAbs1 { beispielMesse with dauerTage := 0, einmalOderUnregelmaessig := true, informationUeberwiegt := .ja } = .offen
     ∧ publikumsmesse { beispielMesse with vertriebAnAlle := false } = .nein := by decide
 
 /-- **Abs 4 ist notwendig:** In der eigenen Betriebsstätte oder selbst organisierbar ist sie keine Messe. -/
