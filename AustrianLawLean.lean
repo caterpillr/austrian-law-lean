@@ -2097,6 +2097,7 @@ import AustrianLawLean.Fragen.SozialhilfeLaender
 import AustrianLawLean.Fragen.SozialhilfeLaender3
 import AustrianLawLean.Fragen.SozialhilfeOberoesterreich
 import AustrianLawLean.Fragen.Sozialversicherung
+import AustrianLawLean.Fragen.Spaltung
 import AustrianLawLean.Fragen.Staatsbuergerschaft
 import AustrianLawLean.Fragen.StartUpBeteiligung
 import AustrianLawLean.Fragen.Sterbeverfuegung
@@ -3817,6 +3818,13 @@ import AustrianLawLean.SMG.Verwaltungsstrafen
 import AustrianLawLean.SOHAG.Anrechnung
 import AustrianLawLean.SOHAG.Richtsaetze
 import AustrianLawLean.Sozialhilfe
+import AustrianLawLean.SpaltG.Aufnahme
+import AustrianLawLean.SpaltG.Barabfindung
+import AustrianLawLean.SpaltG.Beschluss
+import AustrianLawLean.SpaltG.Eintragung
+import AustrianLawLean.SpaltG.Glaeubiger
+import AustrianLawLean.SpaltG.Spaltungsplan
+import AustrianLawLean.SpaltG.Vorbereitung
 import AustrianLawLean.SPG.Betretungsverbot
 import AustrianLawLean.SPG.Normverdeutlichung
 import AustrianLawLean.StabAbgG.Abgabe
