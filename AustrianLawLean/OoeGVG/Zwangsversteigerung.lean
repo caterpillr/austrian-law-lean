@@ -28,15 +28,24 @@ Abgefragt am 26. Dezember 2026 (Justiz, Suchworte ‚Grundverkehr UND erneute Ve
 
 * **Ohne Bieter fällt der erste Zuschlag nicht weg (`ohne_bieter_erster_zuschlag`):** Treten im neuen Termin keine
   zugelassenen Bieter auf oder gibt es kein gültiges Anbot, wird der Zuschlag an die erste meistbietende Person wirksam,
-  wenn diese ihren Antrag rechtzeitig gestellt hatte. Das gilt auch dann, wenn die Behörde ihren Erwerb versagt hatte.
+  wenn diese ihren Antrag rechtzeitig gestellt hatte.
 
 **Lesart:** Hatte die erste meistbietende Person die Frist des § 20 Abs 1 versäumt und kommt niemand zum neuen Termin,
 sagt Abs 5 nach dem Wortlaut auch dann ‚für wirksam erklären‘; Abs 6 verweist für diesen Fall auf die Wiederversteigerung
 der Exekutionsordnung. Das Modell sagt dann `offen`.
 
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* § 21 Abs 5 nimmt den Fall nicht aus, dass die Behörde den Erwerb der ersten meistbietenden Person versagt hatte, während
+  nach § 20 Abs 1 der Zuschlag erst bei Vorliegen der Eintragungsvoraussetzung nach § 16 Abs 1 wirksam wird. Das Modell
+  fragt nicht nach einer Versagung und gibt die Anordnung des Abs 5 wieder.
+
 ## Nicht modelliert
 
 * Die Wiederversteigerung nach der Exekutionsordnung und das geringste Gebot nach § 151 Abs 1 EO.
+* Die freiwillige Feilbietung, auf die § 23 die §§ 19 bis 22 erstreckt.
 
 Keine Rechtsauskunft. Siehe README.
 -/

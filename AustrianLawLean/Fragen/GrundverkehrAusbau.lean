@@ -25,15 +25,16 @@ open AustrianLawLean.OoeGVG.Erwerber in
 /-- **Frage:** Sie kaufen in Oberösterreich 6.000 Quadratmeter Wiese und wollen sie nicht selbst bewirtschaften. Wird
     das bekannt gemacht, damit andere mitbieten können?
     **Antwort:** Ja, ab mehr als 5.000 Quadratmetern, wenn keine Ausnahme greift. Für nahe Angehörige gilt das
-    nicht. -/
-theorem ooe_bekanntmachung : bekanntmachungNoetig ⟨2026, 6, 1⟩ ⟨6000, false, false, false⟩ .nein = some .ja
-    ∧ bekanntmachungNoetig ⟨2026, 6, 1⟩ ⟨6000, true, false, false⟩ .nein = some .nein := by decide
+    nicht. Die Behörde darf außerdem absehen, wenn sie den Kauf ohnehin versagen oder aus überwiegendem Interesse
+    genehmigen wird. -/
+theorem ooe_bekanntmachung : bekanntmachungNoetig ⟨2026, 6, 1⟩ ⟨6000, false, false, false⟩ .nein .nein = some .ja
+    ∧ bekanntmachungNoetig ⟨2026, 6, 1⟩ ⟨6000, true, false, false⟩ .nein .nein = some .nein := by decide
 
 open AustrianLawLean.OoeGVG.Erwerber in
-/-- **Frage:** Sie übernehmen in Oberösterreich 40 Prozent an einer Gesellschaft, der ein Acker gehört, und erlangen
-    damit nicht die Mehrheit. Brauchen Sie dafür eine Genehmigung der Grundverkehrsbehörde?
+/-- **Frage:** Sie sind Österreicherin oder Österreicher und übernehmen in Oberösterreich 40 Prozent an einer GmbH, der
+    ein Acker gehört, ohne damit die Mehrheit zu erlangen. Brauchen Sie dafür eine Genehmigung der Grundverkehrsbehörde?
     **Antwort:** Nein, nach § 4 Abs 8 kommt es darauf an, ob Sie die Anteilsmehrheit erlangen. -/
-theorem ooe_minderheit : anteilsgenehmigung ⟨2026, 6, 1⟩ ⟨true, false, 30000, 1, 1⟩ .ja = some .nein := by decide
+theorem ooe_minderheit : anteilsgenehmigung ⟨2026, 6, 1⟩ ⟨.gmbh, true, false, 30000, 1, 1⟩ .ja .nein = some .nein := by decide
 
 /-! ## Burgenland -/
 
@@ -42,10 +43,11 @@ open AustrianLawLean.BglGVG.Erwerber in
     eine Genehmigung?
     **Antwort:** Ja, im Burgenland nennt das Gesetz keine Mindestbeteiligung. Ausnahmen, etwa unter Angehörigen,
     bleiben möglich. -/
-theorem bgld_anteil : anteilGenehmigungspflichtig ⟨2026, 6, 1⟩ true false = some true := by decide
+theorem bgld_anteil : anteilGenehmigungspflichtig ⟨2026, 6, 1⟩ .gmbh true false = some true := by decide
 
 open AustrianLawLean.BglGVG.Erwerber in
-/-- **Frage:** Sie erben nicht, kaufen aber im Burgenland einen Acker von Ihrem Bruder. Sind Sie als Angehöriger
+/-- **Frage:** Sie kaufen im Burgenland einen Acker von Ihrem Bruder, der eigene Kinder hat, sind also nicht sein
+    unmittelbarer gesetzlicher Erbe. Sind Sie als Angehöriger
     sicher von der Genehmigung befreit?
     **Antwort:** Offen. Der Satzbau lässt zu, dass die Befreiung nur gilt, wenn jemand auch unmittelbar gesetzlicher
     Erbe ist. Fragen Sie bei der Behörde nach. -/
@@ -65,7 +67,7 @@ open AustrianLawLean.NoeGVG.Erwerber in
     landwirtschaftliche Ausbildung, und führen noch keinen Betrieb. Zählen Sie als Landwirt?
     **Antwort:** Nein, in Niederösterreich braucht es Ausbildung und praktische Tätigkeit. -/
 theorem noe_ohne_ausbildung :
-    landwirt ⟨2026, 6, 1⟩ .nein .nein .ja .nein .ja = some .nein := by decide
+    landwirt ⟨2026, 6, 1⟩ true .nein .nein .ja .nein .ja = some .nein := by decide
 
 open AustrianLawLean.NoeGVG.Erwerber in
 /-- **Frage:** Sie nutzen in Niederösterreich ein Feld schon, bevor die Genehmigung da ist, und schaden damit den
@@ -89,8 +91,8 @@ theorem ktn_cousine : angehoerig ⟨2026, 6, 1⟩ (.seitenlinie 4) = some true
     ∧ angehoerig ⟨2026, 6, 1⟩ .lebensgefaehrte = some false := by decide
 
 open AustrianLawLean.KGVG.Zwangsversteigerung in
-/-- **Frage:** Sie waren in Kärnten bei einer Zwangsversteigerung die meistbietende Person und niemand bewirbt sich
-    für den zweiten Termin. Wird Ihr Zuschlag wirksam?
+/-- **Frage:** Sie waren in Kärnten bei einer Zwangsversteigerung die meistbietende Person, haben Ihren Antrag
+    rechtzeitig gestellt, und niemand bewirbt sich für den zweiten Termin. Wird Ihr Zuschlag wirksam?
     **Antwort:** Ja, das Gericht hat ihn für wirksam zu erklären. -/
 theorem ktn_zweiter_termin : neutermin ⟨2026, 6, 1⟩ false false false false = some .zuschlagErstenWirksam := by decide
 

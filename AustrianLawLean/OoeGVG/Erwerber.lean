@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 Fassung: RIS, Oö. Grundverkehrsgesetz 1994, Gesetzesnummer 10000413, abgefragt am 26. Dezember 2026. Dokumentnummern:
 § 4 (`LOO40018977`, ab 28. Juli 2018 bis 31. Dezember 2026; `LOO40027112`, ab 1. Jänner 2027, LGBl. Nr. 62/2026), § 5
-(`LOO40025106`, ab 19. Juli 2024), § 2 (`LOO40022310`, ab 1. Juli 2021), § 36 (`LOO40003944`).
+(`LOO40025106`, ab 19. Juli 2024), § 1 (`LOO40018975`), § 2 (`LOO40022310`, ab 1. Juli 2021), § 36 (`LOO40003944`).
 
 Zitate (wörtlich, RIS):
 * **§ 4 Abs 3:** „Eine ordnungsgemäße Bewirtschaftung im Sinn des Abs. 2 ist jedenfalls dann anzunehmen, wenn der (die)
@@ -29,7 +29,9 @@ Zitate (wörtlich, RIS):
   Gebiet der Land- und Forstwirtschaft tätig ist oder tätig werden soll oder 2. die Gesellschaft, Personengemeinschaft
   oder Genossenschaft überwiegend nicht auf dem Gebiet der Land- und Forstwirtschaft tätig ist oder tätig werden soll,
   ihre land- und forstwirtschaftlichen Immobilien aber zusammen eine Fläche von mindestens 2 ha aufweisen und deren
-  Verkehrswert mindestens 15 % des Gesellschafts-, Personengemeinschafts- oder Genossenschaftsvermögens ausmacht.“
+  Verkehrswert mindestens 15 % des Gesellschafts-, Personengemeinschafts- oder Genossenschaftsvermögens ausmacht. Abs. 1 bis 7 und § 5 gelten sinngemäß.“
+* **§ 1 Abs 2 Z 6:** „der Erwerb von Gesellschaftsanteilen an Gesellschaften mit beschränkter Haftung, eingetragenen
+  Personengesellschaften, anderen rechtsfähigen Personengemeinschaften oder von Genossenschaftsanteilen“
 * **§ 5 Abs 1 Satz 1 (Auszug):** „Rechtserwerbe nach § 4 Abs. 1 an Flächen mit einem Gesamtausmaß von mehr als 5.000 m²
   durch einen Rechtserwerber (eine Rechtserwerberin), der (die) nicht glaubhaft macht, dass er (sie) diese selbst
   ordnungsgemäß bewirtschaften wird, sind vom (von der) Vorsitzenden der Behörde unverzüglich dem Landwirtschaftlichen
@@ -76,17 +78,19 @@ Rechtserwerbe aus, deren Titel vor dem 1. Dezember 1994 entstanden ist.
   Bewirtschaftung oder die Praxis jedenfalls gegeben ist. Fehlen sie, sagt das Modell `offen`, nie `nein`.
 * **Das Anbot des Siedlungsfonds zählt nur in der Frist (`verspaetetes_anbot_zaehlt_nicht`).**
 
-**Lesarten:** (1) Für die Person nach § 5 Abs 3 Z 1 nennt der Text weder ein Kaufanbot noch eine Frist; das Modell prüft
-nur die drei Voraussetzungen. (2) Die Bekanntmachungsfrist von einem Monat rechnet das Modell ab dem Tag der
-Bekanntmachung bis zum Tag gleicher Zahl im Folgemonat (§ 902 ABGB sinngemäß) und mit den Verschiebungen aus
+**Lesarten:** (1) Für die Person nach § 5 Abs 3 Z 1 nennt die Ziffer weder ein Kaufanbot noch eine Frist; der Hinweis auf
+das Kaufanbot nach Abs 3 (Abs 1) und der Schlusssatz über verspätete Anbote sprechen für die Gegenlesart. Ohne ein
+rechtzeitiges Anbot dieser Person sagt das Modell deshalb `offen`. (2) Die Bekanntmachungsfrist von einem Monat rechnet das Modell ab dem Tag der
+Bekanntmachung bis zum Tag gleicher Zahl im Folgemonat (§ 32 Abs 2 AVG, nach § 31 Abs 1 Oö. GVG anzuwenden) und mit den Verschiebungen aus
 `Grundlagen.GrundverkehrFrist.antragsfrist`; ob ein Kaufanbot ein Antrag bei der Behörde ist, sagt der Text nicht.
 (3) Die 5.000 m² sind das Gesamtausmaß der Flächen, die derselbe Erwerber in diesem Rechtsgeschäft erwirbt; ob frühere
 Erwerbe zusammenzurechnen sind, sagt der Text nicht.
 
 ## Nicht modelliert
 
-* § 5 Abs 1 Satz 2 (Inhalt der Mitteilung) und Abs 2 Satz 2 (nachträgliche Bekanntmachung): Abs 2 ist eine Befugnis, keine
-  Pflicht.
+* § 5 Abs 1 Satz 2 (Inhalt der Mitteilung). Ob der Vorsitzende nach Abs 2 Satz 1 absieht, ist Ermessen.
+* § 1 Abs 3 (Erwerbe, die ganz ausgenommen sind): wird als nicht vorliegend vorausgesetzt.
+* Welche Ausnahmen bei Anteilen sinngemäß passen (§ 4 Abs 8 letzter Satz): Eingabe.
 * § 4 Abs 4a (welche natürliche Person die Voraussetzungen erfüllen muss) und die Verordnung nach § 4 Abs 7.
 * § 2 Abs 5 bis 8 (Wohnsitz, Angehörige, Lebensgefährten) im Einzelnen: die Angehörigeneigenschaft ist Eingabe.
 
@@ -149,9 +153,10 @@ example : bewirtschaftungJedenfalls ⟨2026, 5, 1⟩ .nein false false 0 0 ≠ s
 
 /-- § 4 Abs 6 Z 5 in der Fassung ab 1. Jänner 2027: Ist der neue Untersagungsgrund erfüllt? `agrar` ist die Wertung, ob
     ohne stichhaltigen Grund eine erheblich nachteilige Agrarstruktur entsteht. Bei Abschluss vor 2027 und Entscheidung
-    ab 2027 ist das anwendbare Recht nicht gelesen. `none` vor dem 28. Juli 2018. -/
+    ab 2027 ist das anwendbare Recht nicht gelesen. `none` vor dem 28. Juli 2018 und für eine Entscheidung vor dem
+    Abschluss. -/
 def agrarstrukturGrund (abschluss entscheidung : Datum) (agrar : Wertung) : Option Wertung :=
-  if Datum.lt abschluss paragraph4Ab then none
+  if Datum.lt abschluss paragraph4Ab || Datum.lt entscheidung abschluss then none
   else if Datum.le agrarstrukturAb abschluss then some agrar
   else if Datum.lt entscheidung agrarstrukturAb then some .nein
   else match agrar with
@@ -160,13 +165,14 @@ def agrarstrukturGrund (abschluss entscheidung : Datum) (agrar : Wertung) : Opti
 
 /-- Wird 2026 abgeschlossen und entschieden, gibt es den neuen Grund nicht. -/
 theorem vor_2027_kein_agrarstrukturgrund (a e : Datum) (w : Wertung) (h1 : Datum.lt a paragraph4Ab = false)
-    (h2 : Datum.le agrarstrukturAb a = false) (h3 : Datum.lt e agrarstrukturAb = true) :
+    (h2 : Datum.le agrarstrukturAb a = false) (h3 : Datum.lt e agrarstrukturAb = true) (h4 : Datum.lt e a = false) :
     agrarstrukturGrund a e w = some .nein := by
   unfold agrarstrukturGrund
-  simp [h1, h2, h3]
+  simp [h1, h2, h3, h4]
 
 example : agrarstrukturGrund ⟨2026, 3, 1⟩ ⟨2026, 9, 1⟩ .ja = some .nein :=
-  vor_2027_kein_agrarstrukturgrund _ _ _ (by decide) (by decide) (by decide)
+  vor_2027_kein_agrarstrukturgrund _ _ _ (by decide) (by decide) (by decide) (by decide)
+example : agrarstrukturGrund ⟨2027, 3, 1⟩ ⟨2026, 1, 1⟩ .ja = none := by decide
 example : agrarstrukturGrund ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ .ja = some .ja := by decide
 example : agrarstrukturGrund ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ .ja = some .offen := by decide
 example : agrarstrukturGrund ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ .nein = some .nein := by decide
@@ -175,8 +181,19 @@ example : agrarstrukturGrund ⟨2018, 7, 27⟩ ⟨2027, 3, 1⟩ .ja = none := by
 
 /-! ## § 4 Abs 8: Erwerb von Gesellschafts- oder Genossenschaftsanteilen -/
 
+/-- Rechtsform nach § 1 Abs 2 Z 6. -/
+inductive Rechtsform where
+  | gmbh
+  | eingetragenePersonengesellschaft
+  | anderePersonengemeinschaft
+  | genossenschaft
+  /-- Aktiengesellschaft und alle anderen, die Z 6 nicht nennt. -/
+  | sonstige
+  deriving DecidableEq, Repr
+
 /-- Tatsachen für § 4 Abs 8. -/
 structure Anteil where
+  form : Rechtsform
   /-- Die Gesellschaft hat solche Grundstücke im Eigentum oder einen Anspruch auf deren Übertragung. -/
   grundOderAnspruch : Bool
   /-- Mit dem Erwerb wird die Anteilsmehrheit erlangt oder erworben. -/
@@ -193,41 +210,49 @@ structure Anteil where
 def schwellenZ2 (a : Anteil) : Bool :=
   decide (20000 ≤ a.flaecheM2) && decide (15 * a.vermoegenCent ≤ 100 * a.wertImmobilienCent)
 
-/-- § 4 Abs 8: Bedarf der Anteilserwerb der Genehmigung? `landwirtschaftlich` sagt, ob die Gesellschaft überwiegend auf
-    dem Gebiet der Land- und Forstwirtschaft tätig ist oder werden soll. `none` vor dem 28. Juli 2018. -/
-def anteilsgenehmigung (stichtag : Datum) (a : Anteil) (landwirtschaftlich : Wertung) : Option Wertung :=
+/-- § 4 Abs 8 mit § 1 Abs 2 Z 6: Bedarf der Anteilserwerb nach § 4 der Genehmigung? `landwirtschaftlich` sagt, ob die
+    Gesellschaft überwiegend auf dem Gebiet der Land- und Forstwirtschaft tätig ist oder werden soll; `ausnahme`, ob eine
+    der nach dem letzten Satz sinngemäß geltenden Ausnahmen (§ 4 Abs 1, § 5) greift. Ausländer brauchen daneben eine
+    Genehmigung nach § 8 Abs 3a; `some .nein` sagt darüber nichts. `none` vor dem 28. Juli 2018. -/
+def anteilsgenehmigung (stichtag : Datum) (a : Anteil) (landwirtschaftlich ausnahme : Wertung) : Option Wertung :=
   if Datum.lt stichtag paragraph4Ab then none
-  else some (Wertung.und (Wertung.ofBool (a.grundOderAnspruch && a.mehrheit))
-    (if schwellenZ2 a then .ja else landwirtschaftlich))
+  else some (Wertung.und (Wertung.ofBool (a.form != .sonstige && a.grundOderAnspruch && a.mehrheit))
+    (Wertung.und (Wertung.nicht ausnahme) (if schwellenZ2 a then .ja else landwirtschaftlich)))
 
-/-- Mit 2 ha und 15 % ist der Anteilsmehrheitserwerb genehmigungspflichtig, ob die Gesellschaft Landwirtschaft betreibt
-    oder nicht. -/
+/-- Mit 2 ha und 15 % ist der Anteilsmehrheitserwerb ohne Ausnahme genehmigungspflichtig, ob die Gesellschaft
+    Landwirtschaft betreibt oder nicht. -/
 theorem anteil_zwei_hektar_fuenfzehn_prozent (stichtag : Datum) (a : Anteil) (l : Wertung)
-    (ht : Datum.lt stichtag paragraph4Ab = false) (hg : a.grundOderAnspruch = true) (hm : a.mehrheit = true)
-    (h : schwellenZ2 a = true) : anteilsgenehmigung stichtag a l = some .ja := by
+    (ht : Datum.lt stichtag paragraph4Ab = false) (hf : a.form ≠ .sonstige) (hg : a.grundOderAnspruch = true)
+    (hm : a.mehrheit = true) (h : schwellenZ2 a = true) : anteilsgenehmigung stichtag a l .nein = some .ja := by
   unfold anteilsgenehmigung
-  cases l <;> simp [ht, hg, hm, h] <;> rfl
+  have hf' : (a.form != .sonstige) = true := by simpa using hf
+  cases l <;> simp [ht, hf', hg, hm, h] <;> rfl
 
 /-- Ohne Anteilsmehrheit ist der Anteilserwerb nach § 4 Abs 8 nicht genehmigungspflichtig. -/
-theorem ohne_mehrheit_frei (stichtag : Datum) (a : Anteil) (l : Wertung) (ht : Datum.lt stichtag paragraph4Ab = false)
-    (hm : a.mehrheit = false) : anteilsgenehmigung stichtag a l = some .nein := by
+theorem ohne_mehrheit_frei (stichtag : Datum) (a : Anteil) (l x : Wertung) (ht : Datum.lt stichtag paragraph4Ab = false)
+    (hm : a.mehrheit = false) : anteilsgenehmigung stichtag a l x = some .nein := by
   unfold anteilsgenehmigung
   simp [ht, hm]
-  cases l <;> cases hs : schwellenZ2 a <;> rfl
+  cases l <;> cases x <;> cases hs : schwellenZ2 a <;> rfl
 
-/-- Muster: 2 ha, 15 % des Vermögens, Mehrheit. -/
-def musterAnteil : Anteil := ⟨true, true, 20000, 15000000, 100000000⟩
+/-- Muster: GmbH, 2 ha, 15 % des Vermögens, Mehrheit. -/
+def musterAnteil : Anteil := ⟨.gmbh, true, true, 20000, 15000000, 100000000⟩
 
-example : anteilsgenehmigung ⟨2026, 6, 1⟩ musterAnteil .nein = some .ja :=
-  anteil_zwei_hektar_fuenfzehn_prozent _ _ _ (by decide) rfl rfl (by decide)
-example : anteilsgenehmigung ⟨2026, 6, 1⟩ { musterAnteil with flaecheM2 := 19999 } .nein = some .nein := by decide
-example : anteilsgenehmigung ⟨2026, 6, 1⟩ { musterAnteil with wertImmobilienCent := 14999999 } .nein = some .nein := by decide
-example : anteilsgenehmigung ⟨2026, 6, 1⟩ { musterAnteil with flaecheM2 := 500 } .ja = some .ja := by decide
-example : anteilsgenehmigung ⟨2026, 6, 1⟩ { musterAnteil with flaecheM2 := 500 } .offen = some .offen := by decide
-example : anteilsgenehmigung ⟨2026, 6, 1⟩ { musterAnteil with mehrheit := false } .ja = some .nein :=
-  ohne_mehrheit_frei _ _ _ (by decide) rfl
-example : anteilsgenehmigung ⟨2026, 6, 1⟩ { musterAnteil with grundOderAnspruch := false } .ja = some .nein := by decide
-example : anteilsgenehmigung ⟨2018, 7, 27⟩ musterAnteil .ja = none := by decide
+example : anteilsgenehmigung ⟨2026, 6, 1⟩ musterAnteil .nein .nein = some .ja :=
+  anteil_zwei_hektar_fuenfzehn_prozent _ _ _ (by decide) (by decide) rfl rfl (by decide)
+example : anteilsgenehmigung ⟨2026, 6, 1⟩ musterAnteil .nein .ja = some .nein := by decide
+example : anteilsgenehmigung ⟨2026, 6, 1⟩ musterAnteil .nein .offen = some .offen := by decide
+example : anteilsgenehmigung ⟨2026, 6, 1⟩ { musterAnteil with form := .sonstige } .ja .nein = some .nein := by decide
+example : anteilsgenehmigung ⟨2026, 6, 1⟩ { musterAnteil with flaecheM2 := 19999 } .nein .nein = some .nein := by decide
+example : anteilsgenehmigung ⟨2026, 6, 1⟩ { musterAnteil with wertImmobilienCent := 14999999 } .nein .nein =
+    some .nein := by decide
+example : anteilsgenehmigung ⟨2026, 6, 1⟩ { musterAnteil with flaecheM2 := 500 } .ja .nein = some .ja := by decide
+example : anteilsgenehmigung ⟨2026, 6, 1⟩ { musterAnteil with flaecheM2 := 500 } .offen .nein = some .offen := by decide
+example : anteilsgenehmigung ⟨2026, 6, 1⟩ { musterAnteil with mehrheit := false } .ja .nein = some .nein :=
+  ohne_mehrheit_frei _ _ _ _ (by decide) rfl
+example : anteilsgenehmigung ⟨2026, 6, 1⟩ { musterAnteil with grundOderAnspruch := false } .ja .nein = some .nein := by
+  decide
+example : anteilsgenehmigung ⟨2018, 7, 27⟩ musterAnteil .ja .nein = none := by decide
 
 /-! ## § 5: Erwerb durch Nicht-Selbstbewirtschafter -/
 
@@ -244,28 +269,33 @@ structure Erwerb5 where
   zwangsversteigerung : Bool
   deriving Repr
 
-/-- § 5 Abs 1 und 5: Ist der Erwerb mitzuteilen und bekannt zu machen? `selbst` ist die Wertung, ob die erwerbende Person
-    die Selbstbewirtschaftung glaubhaft macht. `none` vor dem 19. Juli 2024. -/
-def bekanntmachungNoetig (stichtag : Datum) (e : Erwerb5) (selbst : Wertung) : Option Wertung :=
+/-- § 5 Abs 1, 2 und 5: Ist der Erwerb mitzuteilen und bekannt zu machen? `selbst` ist die Wertung, ob die erwerbende
+    Person die Selbstbewirtschaftung glaubhaft macht; `abs2Fall`, ob eine Versagung nach § 4 Abs 6 oder eine Genehmigung
+    nach § 4 Abs 5 anzunehmen ist. Dann ‚kann‘ der Vorsitzende absehen (Abs 2 Satz 1), und das Modell sagt nicht mehr
+    `ja`, sondern `offen`; kommt die Behörde später zu einem anderen Ergebnis, ist die Bekanntmachung nachzuholen
+    (Satz 2, mit `abs2Fall := .nein` erneut zu fragen). `none` vor dem 19. Juli 2024. -/
+def bekanntmachungNoetig (stichtag : Datum) (e : Erwerb5) (selbst abs2Fall : Wertung) : Option Wertung :=
   if Datum.lt stichtag paragraph5Ab then none
   else if e.naheAngehoerige || e.zehnJahreRechteDritter || e.zwangsversteigerung || decide (e.flaecheM2 ≤ 5000) then
     some .nein
-  else some (Wertung.nicht selbst)
+  else some (Wertung.und (Wertung.nicht selbst) (if abs2Fall = .nein then .ja else .offen))
 
 /-- Bis 5.000 m² ist nichts bekannt zu machen. -/
-theorem bis_5000_keine_bekanntmachung (stichtag : Datum) (e : Erwerb5) (s : Wertung)
-    (ht : Datum.lt stichtag paragraph5Ab = false) (h : e.flaecheM2 ≤ 5000) : bekanntmachungNoetig stichtag e s = some .nein := by
+theorem bis_5000_keine_bekanntmachung (stichtag : Datum) (e : Erwerb5) (s x : Wertung)
+    (ht : Datum.lt stichtag paragraph5Ab = false) (h : e.flaecheM2 ≤ 5000) :
+    bekanntmachungNoetig stichtag e s x = some .nein := by
   unfold bekanntmachungNoetig
   simp [ht, h]
 
-example : bekanntmachungNoetig ⟨2026, 6, 1⟩ ⟨5000, false, false, false⟩ .nein = some .nein :=
-  bis_5000_keine_bekanntmachung _ _ _ (by decide) (by decide)
-example : bekanntmachungNoetig ⟨2026, 6, 1⟩ ⟨5001, false, false, false⟩ .nein = some .ja := by decide
-example : bekanntmachungNoetig ⟨2026, 6, 1⟩ ⟨5001, false, false, false⟩ .ja = some .nein := by decide
-example : bekanntmachungNoetig ⟨2026, 6, 1⟩ ⟨5001, true, false, false⟩ .nein = some .nein := by decide
-example : bekanntmachungNoetig ⟨2026, 6, 1⟩ ⟨5001, false, true, false⟩ .nein = some .nein := by decide
-example : bekanntmachungNoetig ⟨2026, 6, 1⟩ ⟨5001, false, false, true⟩ .nein = some .nein := by decide
-example : bekanntmachungNoetig ⟨2024, 7, 18⟩ ⟨5001, false, false, false⟩ .nein = none := by decide
+example : bekanntmachungNoetig ⟨2026, 6, 1⟩ ⟨5000, false, false, false⟩ .nein .nein = some .nein :=
+  bis_5000_keine_bekanntmachung _ _ _ _ (by decide) (by decide)
+example : bekanntmachungNoetig ⟨2026, 6, 1⟩ ⟨5001, false, false, false⟩ .nein .nein = some .ja := by decide
+example : bekanntmachungNoetig ⟨2026, 6, 1⟩ ⟨5001, false, false, false⟩ .nein .ja = some .offen := by decide
+example : bekanntmachungNoetig ⟨2026, 6, 1⟩ ⟨5001, false, false, false⟩ .ja .nein = some .nein := by decide
+example : bekanntmachungNoetig ⟨2026, 6, 1⟩ ⟨5001, true, false, false⟩ .nein .nein = some .nein := by decide
+example : bekanntmachungNoetig ⟨2026, 6, 1⟩ ⟨5001, false, true, false⟩ .nein .nein = some .nein := by decide
+example : bekanntmachungNoetig ⟨2026, 6, 1⟩ ⟨5001, false, false, true⟩ .nein .nein = some .nein := by decide
+example : bekanntmachungNoetig ⟨2024, 7, 18⟩ ⟨5001, false, false, false⟩ .nein .nein = none := by decide
 
 /-- Ende der Bekanntmachungsfrist von einem Monat (§ 5 Abs 1 Satz 3), rechnerisch. -/
 def fristEnde (bekanntmachung : Datum) : Datum := Datum.plusMonate bekanntmachung 1
@@ -278,13 +308,18 @@ structure Anbot where
   preisCent : Nat
   /-- Tag der Vorlage bei der Behörde. -/
   eingang : Datum
+  /-- § 5 Abs 4: mindestens bis einen Monat nach Rechtskraft verbindlich (`bindungGenuegt`). -/
+  bindungGenuegend : Bool
+  /-- § 5 Abs 3 Z 2: vorgelegt in Erfüllung der Aufgaben des Siedlungsfonds nach § 16 Abs 1 lit a Oö. LSG 1970. -/
+  inAufgabenerfuellung : Wertung
   deriving Repr
 
-/-- § 5 Abs 3 Z 2: taugt das Anbot zur Untersagung? Für alle Flächen, mindestens zum ortsüblichen Preis, in der Frist
-    vorgelegt. -/
+/-- § 5 Abs 3 Z 2 und Abs 4: taugt das Anbot zur Untersagung? In Erfüllung der Aufgaben, für alle Flächen, mindestens zum
+    ortsüblichen Preis, lange genug verbindlich und in der Frist vorgelegt. -/
 def anbotTaugt (bekanntmachung : Datum) (ortsueblichCent : Nat) (a : Anbot) : Wertung :=
-  Wertung.und (Wertung.ofBool (a.alleFlaechen && decide (ortsueblichCent ≤ a.preisCent)))
-    (GrundverkehrFrist.antragsfrist bekanntmachung (fristEnde bekanntmachung) a.eingang)
+  Wertung.und a.inAufgabenerfuellung
+    (Wertung.und (Wertung.ofBool (a.alleFlaechen && decide (ortsueblichCent ≤ a.preisCent) && a.bindungGenuegend))
+      (GrundverkehrFrist.antragsfrist bekanntmachung (fristEnde bekanntmachung) a.eingang))
 
 /-- § 5 Abs 3 Z 1: Person, die die Fläche zur Aufstockung braucht. -/
 def aufstockerTaugt (selbstGlaubhaft benoetigtAufstockung erwerbsfaehig : Wertung) : Wertung :=
@@ -292,51 +327,64 @@ def aufstockerTaugt (selbstGlaubhaft benoetigtAufstockung erwerbsfaehig : Wertun
 
 /-- § 5 Abs 3: Ist der Erwerb (nach Abs 1) zu untersagen? `abs2Fall` sagt, ob über ihn schon nach Abs 2 Satz 1 zu
     entscheiden ist (Versagung nach § 4 Abs 6 oder Genehmigung nach § 4 Abs 5 anzunehmen): Dann gilt Abs 3 nicht.
-    `anbot := none` heißt: kein Anbot des Fonds. `none` vor dem 19. Juli 2024. -/
-def untersagenAbs3 (stichtag : Datum) (abs2Fall : Wertung) (aufstocker : Wertung) (bekanntmachung : Datum)
-    (ortsueblichCent : Nat) (anbot : Option Anbot) : Option Wertung :=
+    `aufstockerAnbot`: die Person nach Z 1 hat selbst rechtzeitig ein Kaufanbot gelegt. Z 1 verlangt keines, der Hinweis
+    in Abs 1 und der Schlusssatz des Abs 3 lassen aber auch die Gegenlesart zu: ohne Anbot `offen`. `anbot := none` heißt:
+    kein Anbot des Fonds. `none` vor dem 19. Juli 2024. -/
+def untersagenAbs3 (stichtag : Datum) (abs2Fall : Wertung) (aufstocker : Wertung) (aufstockerAnbot : Bool)
+    (bekanntmachung : Datum) (ortsueblichCent : Nat) (anbot : Option Anbot) : Option Wertung :=
   if Datum.lt stichtag paragraph5Ab then none
   else
+    let z1 := if aufstockerAnbot then aufstocker else Wertung.und aufstocker .offen
     let fonds := match anbot with
       | none => Wertung.nein
       | some a => anbotTaugt bekanntmachung ortsueblichCent a
-    some (Wertung.und (Wertung.nicht abs2Fall) (Wertung.oder aufstocker fonds))
+    some (Wertung.und (Wertung.nicht abs2Fall) (Wertung.oder z1 fonds))
 
 /-- Ein Anbot nach Fristende zählt nicht: Ohne Person zur Aufstockung wird dann nicht nach Abs 3 untersagt. -/
-theorem verspaetetes_anbot_zaehlt_nicht (stichtag bek : Datum) (abs2 : Wertung) (p : Nat) (a : Anbot)
+theorem verspaetetes_anbot_zaehlt_nicht (stichtag bek : Datum) (abs2 : Wertung) (n : Bool) (p : Nat) (a : Anbot)
     (ht : Datum.lt stichtag paragraph5Ab = false)
     (h : GrundverkehrFrist.antragsfrist bek (fristEnde bek) a.eingang = .nein) :
-    untersagenAbs3 stichtag abs2 .nein bek p (some a) = some .nein := by
+    untersagenAbs3 stichtag abs2 .nein n bek p (some a) = some .nein := by
   have hz : anbotTaugt bek p a = .nein := by
     unfold anbotTaugt
     rw [h]
-    cases Wertung.ofBool (a.alleFlaechen && decide (p ≤ a.preisCent)) <;> rfl
+    cases a.inAufgabenerfuellung <;>
+      cases Wertung.ofBool (a.alleFlaechen && decide (p ≤ a.preisCent) && a.bindungGenuegend) <;> rfl
   unfold untersagenAbs3
   simp only [ht, hz, Bool.false_eq_true, ite_false]
-  cases abs2 <;> rfl
+  cases abs2 <;> cases n <;> rfl
 
 /-- § 5 Abs 4: Das Anbot muss mindestens bis einen Monat nach Rechtskraft verbindlich sein. -/
 def bindungGenuegt (verbindlichBis rechtskraft : Datum) : Bool :=
   Datum.le (Datum.plusMonate rechtskraft 1) verbindlichBis
 
-/-- Muster: Fonds bietet für alle Flächen den ortsüblichen Preis. -/
-def musterAnbot (eingang : Datum) : Anbot := ⟨true, 30000000, eingang⟩
+/-- Muster: Fonds bietet in Erfüllung seiner Aufgaben für alle Flächen, lange genug verbindlich. -/
+def musterAnbot (eingang : Datum) : Anbot := ⟨true, 30000000, eingang, true, .ja⟩
 
 /-- Die Bekanntmachung am 2. März 2026 läuft rechnerisch am 2. April 2026 ab. -/
 example : fristEnde ⟨2026, 3, 2⟩ = ⟨2026, 4, 2⟩ := by decide
 example : anbotTaugt ⟨2026, 3, 2⟩ 30000000 (musterAnbot ⟨2026, 4, 2⟩) = .ja := by decide +kernel
 example : anbotTaugt ⟨2026, 3, 2⟩ 30000000 (musterAnbot ⟨2026, 5, 4⟩) = .nein := by decide +kernel
-example : untersagenAbs3 ⟨2026, 3, 2⟩ .nein .nein ⟨2026, 3, 2⟩ 30000000 (some (musterAnbot ⟨2026, 5, 4⟩)) = some .nein :=
-  verspaetetes_anbot_zaehlt_nicht _ _ _ _ _ (by decide) (by decide +kernel)
-example : untersagenAbs3 ⟨2026, 3, 2⟩ .nein .nein ⟨2026, 3, 2⟩ 30000000 (some (musterAnbot ⟨2026, 4, 1⟩)) = some .ja := by
+example : anbotTaugt ⟨2026, 3, 2⟩ 30000000 { musterAnbot ⟨2026, 4, 1⟩ with bindungGenuegend := false } = .nein := by
   decide +kernel
-example : untersagenAbs3 ⟨2026, 3, 2⟩ .nein .nein ⟨2026, 3, 2⟩ 30000001 (some (musterAnbot ⟨2026, 4, 1⟩)) = some .nein := by
+example : anbotTaugt ⟨2026, 3, 2⟩ 30000000 { musterAnbot ⟨2026, 4, 1⟩ with inAufgabenerfuellung := .offen } = .offen := by
   decide +kernel
-example : untersagenAbs3 ⟨2026, 3, 2⟩ .nein (aufstockerTaugt .ja .ja .ja) ⟨2026, 3, 2⟩ 1 none = some .ja := by decide
-example : untersagenAbs3 ⟨2026, 3, 2⟩ .nein (aufstockerTaugt .ja .ja .nein) ⟨2026, 3, 2⟩ 1 none = some .nein := by decide
-example : untersagenAbs3 ⟨2026, 3, 2⟩ .ja (aufstockerTaugt .ja .ja .ja) ⟨2026, 3, 2⟩ 1 none = some .nein := by decide
-example : untersagenAbs3 ⟨2026, 3, 2⟩ .offen (aufstockerTaugt .ja .ja .ja) ⟨2026, 3, 2⟩ 1 none = some .offen := by decide
-example : untersagenAbs3 ⟨2024, 7, 18⟩ .nein .ja ⟨2024, 7, 18⟩ 1 none = none := by decide
+example : untersagenAbs3 ⟨2026, 3, 2⟩ .nein .nein false ⟨2026, 3, 2⟩ 30000000 (some (musterAnbot ⟨2026, 5, 4⟩)) =
+    some .nein := verspaetetes_anbot_zaehlt_nicht _ _ _ _ _ _ (by decide) (by decide +kernel)
+example : untersagenAbs3 ⟨2026, 3, 2⟩ .nein .nein false ⟨2026, 3, 2⟩ 30000000 (some (musterAnbot ⟨2026, 4, 1⟩)) =
+    some .ja := by decide +kernel
+example : untersagenAbs3 ⟨2026, 3, 2⟩ .nein .nein false ⟨2026, 3, 2⟩ 30000001 (some (musterAnbot ⟨2026, 4, 1⟩)) =
+    some .nein := by decide +kernel
+example : untersagenAbs3 ⟨2026, 3, 2⟩ .nein (aufstockerTaugt .ja .ja .ja) true ⟨2026, 3, 2⟩ 1 none = some .ja := by decide
+/-- Die beiden Lesarten zu Z 1: ohne eigenes Anbot `offen`, mit Anbot `ja`. -/
+example : untersagenAbs3 ⟨2026, 3, 2⟩ .nein (aufstockerTaugt .ja .ja .ja) false ⟨2026, 3, 2⟩ 1 none = some .offen := by
+  decide
+example : untersagenAbs3 ⟨2026, 3, 2⟩ .nein (aufstockerTaugt .ja .ja .nein) true ⟨2026, 3, 2⟩ 1 none = some .nein := by
+  decide
+example : untersagenAbs3 ⟨2026, 3, 2⟩ .ja (aufstockerTaugt .ja .ja .ja) true ⟨2026, 3, 2⟩ 1 none = some .nein := by decide
+example : untersagenAbs3 ⟨2026, 3, 2⟩ .offen (aufstockerTaugt .ja .ja .ja) true ⟨2026, 3, 2⟩ 1 none = some .offen := by
+  decide
+example : untersagenAbs3 ⟨2024, 7, 18⟩ .nein .ja true ⟨2024, 7, 18⟩ 1 none = none := by decide
 example : bindungGenuegt ⟨2026, 10, 1⟩ ⟨2026, 9, 1⟩ = true := by decide
 example : bindungGenuegt ⟨2026, 9, 30⟩ ⟨2026, 9, 1⟩ = false := by decide
 

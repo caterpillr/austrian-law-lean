@@ -19,7 +19,9 @@ Zitate (wörtlich, RIS):
   Z 1, 2 oder 3 entsprechen.
 * **§ 3 Abs 2 (Auszug):** „Keine land- oder forstwirtschaftlichen Grundstücke sind jedenfalls: a) Baugrundstücke, und zwar 1.
   alle bebauten oder in einem Flächenwidmungsplan als zur Bebauung bestimmten Grundstücke, sofern nicht ein Fall nach
-  Abs. 1 lit. b vorliegt“; lit b: Grundstücke im Eisenbahnbuch.
+  Abs. 1 lit. b vorliegt“, „und 2. alle tatsächlich mit Gebäuden, die für Wohnzwecke geeignet sind, bebauten Grundstücke
+  außerhalb des in einem Flächenwidmungsplan ausgewiesenen Baulandes, soweit es sich nicht um land- oder
+  forstwirtschaftliche Grundstücke (Abs. 1) handelt“; lit b: Grundstücke im Eisenbahnbuch.
 * **§ 5 Abs 2:** „Die Nutzung als Freizeitwohnsitz ist jedenfalls auch dann anzunehmen, wenn ein Wohnsitz im Sinne des § 4
   nicht vorliegt oder wenn keine unbedingte Notwendigkeit an einer Wohnnutzung besteht.“
 * **§ 5 Abs 3:** „Die Begründung eines Freizeitwohnsitzes liegt jedenfalls nicht vor bei der Wohnsitznahme in
@@ -41,9 +43,23 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 26. Dezember 2026 (`ris.py judikatur`, Suchworte ‚Kärntner Grundverkehrsgesetz UND Landwirt‘: Justiz 0; VwGH 1
-Treffer zum früheren Recht, 1196/73 vom 22. November 1974; LVwG 36 Treffer, darunter KLVwG-S3-1707/8/2024 vom 24. Februar
-2025, nicht gelesen). Die Wertungen bleiben Eingaben.
+Abgefragt am 26. Dezember 2026 (`ris.py judikatur`, VwGH, Norm ‚GVG Krnt 2002 §3‘: 1 Rechtssatz; ‚GVG Krnt 2002 §10‘: 9
+Rechtssätze).
+
+* VwGH 14. November 2016, Ra 2016/11/0124 (ECLI:AT:VWGH:2016:RA2016110124.L01): Für § 3 Abs 1 kommt es auf die Widmung im
+  Flächenwidmungsplan an, nicht auf eine abweichende tatsächliche Nutzung (`Grundstueck.widmung`).
+
+Zu § 10 Abs 2 lit b und l und zu Abs 4 ist darunter kein Rechtssatz; VwGH Ra 2025/11/0108 (24. März 2026) betrifft Abs 1
+und Abs 2 lit e und ist hier nicht abgebildet.
+
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* § 3 Abs 2 lit a Z 1 nimmt ‚alle bebauten‘ Grundstücke außer den Fällen der lit b aus; Z 2 nimmt mit Wohngebäuden bebaute
+  Grundstücke außerhalb des Baulandes nur aus, soweit sie nicht nach Abs 1 land- oder forstwirtschaftlich sind. Liest man
+  Z 1 wörtlich, bleibt für diese Ausnahme kein Raum. `landForstGrundstueck` sagt für bebaute Grundstücke, die Abs 1
+  erfüllen, `offen`.
 
 ## Geltungsbeginn
 
@@ -51,16 +67,16 @@ Treffer zum früheren Recht, 1196/73 vom 22. November 1974; LVwG 36 Treffer, dar
 
 ## Befunde
 
-* **Ein Teil genügt, anders als in Niederösterreich (`ktn_eines_von_beiden`):** Praktische Tätigkeit oder fachliche
-  Ausbildung reicht für den künftigen Landwirt, und vom Betrieb muss er nur ‚zu einem Teil‘ leben.
-* **Cousins sind Angehörige, Lebensgefährten nicht (`cousin_angehoerig`):** § 5a nennt den vierten Grad der Seitenlinie,
+* **Ein Teil genügt, anders als in Niederösterreich (`ktn_eines_von_beiden`,
+  `ktn_ausbildung_oder_teil`):** Praktische Tätigkeit oder fachliche Ausbildung reicht für den künftigen Landwirt, und
+  vom Betrieb muss er nur ‚zu einem Teil‘ leben.
+* **Cousins sind Angehörige, Lebensgefährten nicht (`cousin_angehoerig`, `lebensgefaehrte_nicht`):** § 5a nennt den vierten Grad der Seitenlinie,
   nicht aber Lebensgefährten.
 * **Gastgewerbe ist nie Freizeitwohnsitz (`gastgewerbe_nie`).**
 
 ## Nicht modelliert
 
-* § 4 (Wohnsitz) ist Eingabe; § 3 Abs 2 lit a Z 2 (Wohngebäude außerhalb des Baulandes) gilt nur über die Eingabe
-  `wohngebaeudeAusserhalb`.
+* § 4 (Wohnsitz) ist Eingabe.
 * § 10 Abs 2 lit a, c, d, f bis k (Wertungen in `KGVG.Genehmigung`), die Preisgrenze der lit l (`KGVG.Verfahren`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -111,8 +127,6 @@ structure Grundstueck where
   bebaut : Bool
   /-- Wird zusammen mit einem Grundstück nach lit a oder b Gegenstand des Rechtsgeschäfts (lit c). -/
   zusammenMitAoderB : Bool
-  /-- Mit Wohngebäude außerhalb des Baulandes und nicht schon nach Abs 1 land- oder forstwirtschaftlich (Abs 2 lit a Z 2). -/
-  wohngebaeudeAusserhalb : Bool
   /-- Im Eisenbahnbuch (Abs 2 lit b). -/
   eisenbahnbuch : Bool
   deriving Repr
@@ -123,43 +137,53 @@ def nutzungsmerkmal (g : Grundstueck) : Bool := g.betriebszugehoerig || g.genutz
 /-- § 3 Abs 1 lit b: Dorfgebiet mit land- oder forstwirtschaftlichen Gebäuden. -/
 def litB (g : Grundstueck) : Bool := g.widmung == .dorfgebiet && g.hofgebaeude
 
-/-- § 3 Abs 2: jedenfalls kein land- oder forstwirtschaftliches Grundstück. -/
+/-- § 3 Abs 2: jedenfalls kein land- oder forstwirtschaftliches Grundstück, soweit zweifelsfrei: Eisenbahnbuch, zur
+    Bebauung gewidmet oder Dorfgebiet ohne Hofgebäude. Abs 2 lit a Z 2 (Wohngebäude außerhalb des Baulandes) nimmt nichts
+    weg, was nicht schon Z 1 erfasst. -/
 def ausgeschlossen (g : Grundstueck) : Bool :=
-  g.eisenbahnbuch || ((g.bebaut || g.widmung == .bauland || g.widmung == .dorfgebiet) && !litB g)
-  || g.wohngebaeudeAusserhalb
+  g.eisenbahnbuch || ((g.widmung == .bauland || g.widmung == .dorfgebiet) && !litB g)
 
-/-- § 3: land- oder forstwirtschaftliches Grundstück. `none` vor dem 1. Jänner 2022. -/
-def landForstGrundstueck (stichtag : Datum) (g : Grundstueck) : Option Bool :=
+/-- § 3 Abs 1 lit a, b und c. -/
+def absEins (g : Grundstueck) : Bool :=
+  (g.widmung == .landForst && nutzungsmerkmal g) || litB g || (g.zusammenMitAoderB && nutzungsmerkmal g)
+
+/-- § 3: land- oder forstwirtschaftliches Grundstück. Ein bebautes Grundstück, das Abs 1 erfüllt und kein Fall der lit b
+    ist, bleibt `offen`: Abs 2 lit a Z 1 nimmt ‚alle bebauten‘ aus, Z 2 setzt dagegen voraus, dass ein bebautes Grundstück
+    nach Abs 1 land- oder forstwirtschaftlich sein kann. `none` vor dem 1. Jänner 2022. -/
+def landForstGrundstueck (stichtag : Datum) (g : Grundstueck) : Option Wertung :=
   if Datum.lt stichtag paragraph3Ab then none
-  else some (!ausgeschlossen g &&
-    ((g.widmung == .landForst && nutzungsmerkmal g) || litB g || (g.zusammenMitAoderB && nutzungsmerkmal g)))
+  else some (if ausgeschlossen g || !absEins g then .nein else if g.bebaut && !litB g then .offen else .ja)
 
-/-- Ein bebautes Grundstück ohne Dorfgebiet mit Hofgebäuden ist nie land- oder forstwirtschaftlich. -/
-theorem bebaut_nicht_land (stichtag : Datum) (g : Grundstueck) (ht : Datum.lt stichtag paragraph3Ab = false)
-    (hb : g.bebaut = true) (hl : litB g = false) : landForstGrundstueck stichtag g = some false := by
-  unfold landForstGrundstueck ausgeschlossen
-  simp [ht, hb, hl]
+/-- Ein bebautes Grundstück außerhalb der lit b ist im Modell nie ohne Weiteres land- oder forstwirtschaftlich. -/
+theorem bebaut_nie_ja (stichtag : Datum) (g : Grundstueck) (hb : g.bebaut = true) (hl : litB g = false) :
+    landForstGrundstueck stichtag g ≠ some .ja := by
+  unfold landForstGrundstueck
+  split
+  · simp
+  · simp only [hb, hl]
+    cases ausgeschlossen g || !absEins g <;> simp
 
 /-- Muster: ein genutzter Acker. -/
 def musterAcker : Grundstueck :=
-  ⟨.landForst, false, true, false, false, false, false, false, false⟩
+  ⟨.landForst, false, true, false, false, false, false, false⟩
 
-example : landForstGrundstueck ⟨2026, 1, 1⟩ musterAcker = some true := by decide
-example : landForstGrundstueck ⟨2026, 1, 1⟩ { musterAcker with genutzt := false } = some false := by decide
-example : landForstGrundstueck ⟨2026, 1, 1⟩ { musterAcker with genutzt := false, nutzbarGewesen := true } = some true := by
-  decide
 /-- Muster: eine bebaute Hofstelle im Dorfgebiet, betriebszugehörig. -/
 def musterHofstelle : Grundstueck :=
-  ⟨.dorfgebiet, true, false, false, true, true, false, false, false⟩
+  ⟨.dorfgebiet, true, false, false, true, true, false, false⟩
 
-example : landForstGrundstueck ⟨2026, 1, 1⟩ musterHofstelle = some true := by decide
-example : landForstGrundstueck ⟨2026, 1, 1⟩ { musterAcker with bebaut := true } = some false :=
-  bebaut_nicht_land _ _ (by decide) rfl (by decide)
-example : landForstGrundstueck ⟨2026, 1, 1⟩ { musterAcker with widmung := .sonstige } = some false := by decide
+example : landForstGrundstueck ⟨2026, 1, 1⟩ musterHofstelle = some .ja := by decide
+example : landForstGrundstueck ⟨2026, 1, 1⟩ musterAcker = some .ja := by decide
+example : landForstGrundstueck ⟨2026, 1, 1⟩ { musterAcker with genutzt := false } = some .nein := by decide
+example : landForstGrundstueck ⟨2026, 1, 1⟩ { musterAcker with genutzt := false, nutzbarGewesen := true } = some .ja := by
+  decide
+example : landForstGrundstueck ⟨2026, 1, 1⟩ { musterAcker with bebaut := true } = some .offen := by decide
+example : landForstGrundstueck ⟨2026, 1, 1⟩ { musterAcker with bebaut := true } ≠ some .ja :=
+  bebaut_nie_ja _ _ rfl (by decide)
+example : landForstGrundstueck ⟨2026, 1, 1⟩ { musterAcker with widmung := .bauland } = some .nein := by decide
+example : landForstGrundstueck ⟨2026, 1, 1⟩ { musterAcker with widmung := .sonstige } = some .nein := by decide
 example : landForstGrundstueck ⟨2026, 1, 1⟩ { musterAcker with widmung := .sonstige, zusammenMitAoderB := true } =
-    some true := by decide
-example : landForstGrundstueck ⟨2026, 1, 1⟩ { musterAcker with eisenbahnbuch := true } = some false := by decide
-example : landForstGrundstueck ⟨2026, 1, 1⟩ { musterAcker with wohngebaeudeAusserhalb := true } = some false := by decide
+    some .ja := by decide
+example : landForstGrundstueck ⟨2026, 1, 1⟩ { musterAcker with eisenbahnbuch := true } = some .nein := by decide
 example : landForstGrundstueck ⟨2021, 12, 31⟩ musterAcker = none := by decide
 
 /-! ## § 5: Freizeitwohnsitz -/
@@ -234,6 +258,14 @@ example : angehoerig ⟨2026, 1, 1⟩ .lebensgefaehrte = some false := by decide
 example : angehoerig ⟨2026, 1, 1⟩ .eingetragenerPartner = some true := by decide
 example : angehoerig ⟨2012, 8, 31⟩ .ehegatte = none := by decide
 
+/-- Lebensgefährten sind keine Angehörigen. -/
+theorem lebensgefaehrte_nicht (stichtag : Datum) (ht : Datum.lt stichtag paragraph10Ab = false) :
+    angehoerig stichtag .lebensgefaehrte = some false := by
+  unfold angehoerig
+  simp [ht]
+
+example : angehoerig ⟨2026, 1, 1⟩ .lebensgefaehrte = some false := lebensgefaehrte_nicht _ (by decide)
+
 /-! ## § 10 Abs 4: Landwirt -/
 
 /-- § 10 Abs 4: Landwirt, wenn er bewirtschaftet und zur Gänze, vorwiegend oder doch zu einem Teil davon lebt, oder nach
@@ -248,8 +280,8 @@ def landwirt (stichtag : Datum) (bewirtschaftet zumTeil will taetigkeit ausbildu
 theorem ktn_eines_von_beiden (stichtag : Datum) (e : Wertung) (ht : Datum.lt stichtag NoeGVG.Erwerber.novelle2019 = false)
     (hk : Datum.lt stichtag paragraph10Ab = false) :
     landwirt stichtag .nein e .ja .ja .nein = some .ja ∧
-      NoeGVG.Erwerber.landwirt stichtag .nein e .ja .nein .ja = some .nein := by
-  refine ⟨?_, NoeGVG.Erwerber.noe_verlangt_beides stichtag e .ja .ja ht⟩
+      NoeGVG.Erwerber.landwirt stichtag true .nein e .ja .nein .ja = some .nein := by
+  refine ⟨?_, NoeGVG.Erwerber.noe_verlangt_ausbildung stichtag true e .ja .ja ht⟩
   unfold landwirt
   simp [hk]
   cases e <;> rfl
@@ -261,6 +293,15 @@ example : landwirt ⟨2026, 1, 1⟩ .nein .nein .ja .nein .nein = some .nein := 
 example : landwirt ⟨2012, 8, 31⟩ .ja .ja .ja .ja .ja = none := by decide
 
 /-! ## § 10 Abs 2 lit b und l: Versagung zugunsten eines Nachbarbetriebs -/
+
+/-- Fachliche Ausbildung genügt ohne praktische Tätigkeit, und ein Teil des Lebensunterhalts genügt. -/
+theorem ktn_ausbildung_oder_teil (stichtag : Datum) (hk : Datum.lt stichtag paragraph10Ab = false) :
+    landwirt stichtag .nein .nein .ja .nein .ja = some .ja ∧ landwirt stichtag .ja .ja .nein .nein .nein = some .ja := by
+  unfold landwirt
+  simp [hk]
+  decide
+
+example : landwirt ⟨2026, 1, 1⟩ .nein .nein .ja .nein .ja = some .ja := (ktn_ausbildung_oder_teil _ (by decide)).1
 
 /-- § 10 Abs 2 lit l: Versagungsgrund, wenn das Grundstück zur Stärkung eines bedürftigen Betriebs notwendig und geeignet ist,
     dessen Inhaber den gebotenen Preis oder Pachtzins anbieten und leisten können, und das dem Interesse besser entspricht

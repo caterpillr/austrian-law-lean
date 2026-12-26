@@ -30,8 +30,8 @@ Abgefragt am 26. Dezember 2026 (Justiz, Suchworte ‚Grundverkehr UND erneute Ve
 
 * § 25 Abs 6 Satz 2 sagt für den Fall ohne Bewerber, das Gericht habe den neuen Versteigerungstermin ‚anzuberaumen‘,
   obwohl er nach Abs 2 schon bekannt gemacht ist und Abs 7 für denselben Fall den ersten Zuschlag wirksam erklärt. Das
-  Burgenland ordnet an derselben Stelle an, den Termin ‚abzuberaumen‘ (§ 22 Abs 5 Bgld. GVG). Das Modell sagt zum Termin
-  `offen` und folgt für den Zuschlag Abs 7.
+  Burgenland ordnet an derselben Stelle an, den Termin ‚abzuberaumen‘ (§ 22 Abs 5 Bgld. GVG). Zum Termin sagt das Modell nichts;
+  für den Zuschlag folgt es Abs 7.
 
 ## Geltungsbeginn
 
@@ -40,7 +40,7 @@ Abgefragt am 26. Dezember 2026 (Justiz, Suchworte ‚Grundverkehr UND erneute Ve
 ## Befunde
 
 * **Ohne Bewerber wird der erste Zuschlag wirksam (`ohne_bewerber_erster_zuschlag`):** Abs 7 nennt den Fall des Abs 6
-  ausdrücklich.
+  ausdrücklich. Vorausgesetzt ist, dass die erste meistbietende Person ihren Antrag rechtzeitig gestellt hatte.
 
 **Lesart:** Hatte die erste meistbietende Person die Frist des § 24 Abs 1 versäumt und kommt niemand, sagt das Modell
 `offen` (Abs 7 gegen Abs 8).
@@ -71,7 +71,8 @@ def neutermin (stichtag : Datum) (bewerber bieter gueltigesAnbot ersterVersaeumt
   else if ersterVersaeumt then some .offen
   else some .zuschlagErstenWirksam
 
-/-- Ohne Bewerber wird der erste Zuschlag wirksam. -/
+/-- Ohne Bewerber wird der erste Zuschlag wirksam, wenn die erste meistbietende Person ihren Antrag rechtzeitig gestellt
+    hatte. -/
 theorem ohne_bewerber_erster_zuschlag (stichtag : Datum) (b g : Bool) (ht : Datum.lt stichtag paragraph25Ab = false) :
     neutermin stichtag false b g false = some .zuschlagErstenWirksam := by
   unfold neutermin

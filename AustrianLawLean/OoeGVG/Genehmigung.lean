@@ -86,6 +86,8 @@ in `OoeGVG.Erwerber.agrarstrukturGrund`.
 
 ## Nicht modelliert
 
+Inzwischen abgebildet, auch wenn unten noch genannt: `OoeGVG.Erwerber` (§ 4 Abs 3, 4 und 8, § 5).
+
 * § 1 Abs 2 Z 5 (Pfandrechte) und Z 6 (Gesellschaftsanteile), § 1 Abs 3 (Ausnahmen für Eisenbahnbuch, Bodenreform,
   Förderung), § 2 Abs 5 bis 7 (Hauptwohnsitz, Freizeitwohnsitz, nahe Angehörige im Einzelnen).
 * § 4 Abs 5 (überwiegendes Interesse bei fehlender Abs 2-Voraussetzung): das Modell lässt diesen Fall als `offen`; ein

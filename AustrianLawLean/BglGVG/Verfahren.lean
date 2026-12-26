@@ -53,6 +53,8 @@ prüfen nur deren Datum und setzen voraus, dass das Rechtsgeschäft seit dem 6. 
 
 ## Nicht modelliert
 
+Inzwischen abgebildet, auch wenn unten noch genannt: `BglGVG.Zwangsversteigerung` (§ 22 Abs 5 bis 7).
+
 * § 13 (Auflagen), § 15 (Rechtsnachfolge), § 17 (Beilagen zum Grundbuchsgesuch), § 20 (Verständigungen), § 24 (Feilbietung),
   §§ 25 bis 27, 29 bis 31 (Behörden, Kommissionen, Abgaben), §§ 11 und 12 (ausländische Staatsangehörige).
 * § 22 Abs 3 und 5 bis 7 (geringstes Gebot, Ausfall des neuen Termins, Wiederversteigerung), § 32 Abs 4 und 5 (Tat außerhalb

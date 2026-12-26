@@ -7,7 +7,7 @@ import AustrianLawLean.BglGVG.Verfahren
 # NÖ Grundverkehrsgesetz 2007: Landwirt, Interessent, Angehörige, Kaution, Nutzungsverbot (§§ 3, 5, 6, 36, 38)
 
 Fassung: RIS, Gesetzesnummer 20001061, abgefragt am 26. Dezember 2026. Dokumentnummern: § 3 (`LNO40041027`, ab 7. Mai
-2019), § 5 (`LNO40041029`, ab 7. Mai 2019), § 36 (`LNO40012366`, ab 1. Jänner 2015), § 38 (`LNO40041062`, ab 7. Mai 2019).
+2019), § 33 (`LNO40012363`), § 5 (`LNO40041029`, ab 7. Mai 2019), § 36 (`LNO40012366`, ab 1. Jänner 2015), § 38 (`LNO40041062`, ab 7. Mai 2019).
 
 Zitate (wörtlich, RIS):
 * **§ 3 Z 2 (Auszug):** „Landwirte oder Landwirtinnen (im Voll-, Zu- oder Nebenerwerb): a) wer einen land- und
@@ -42,23 +42,32 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 26. Dezember 2026 (`ris.py judikatur`, Suchworte ‚Grundverkehrsgesetz UND Interessent UND Landwirt UND
-Niederösterreich‘: Justiz und VwGH 0, LVwG 122 Treffer, darunter LVwG Niederösterreich 4. November 2025,
-ECLI:AT:LVWGNI:2025:LVwG.AV.1137.004.2018, und 20. Mai 2025, ECLI:AT:LVWGNI:2025:LVwG.AV.2034.008.2023, nicht gelesen;
-Suchworte mit ‚Förderungsfonds‘: VwGH 0). Wann ein Teil des Lebensunterhalts ‚erheblich‘ ist, bleibt Eingabe.
+Abgefragt am 26. Dezember 2026 (`ris.py judikatur`, VwGH, Norm ‚NÖ GVG 2007 §3‘: 99 Rechtssätze, die ersten zehn
+angesehen; die übrigen nicht gelesen).
+
+* VwGH 23. September 2026, Ra 2026/11/0010 (ECLI:AT:VWGH:2026:RA2026110010.L01): Juristische Personen und eine
+  Kommanditgesellschaft können nicht Landwirte im Sinn des NÖ GVG 2007 sein (`juristische_person_kein_landwirt`). L02:
+  Ein Ausschluss juristischer Personen vom Erwerb folgt daraus nicht.
+* VwGH 23. September 2026, Ro 2025/11/0011: Interessent ist man im Verfahren nach ordnungsgemäßer Anmeldung in der
+  Anmeldefrist (`ohne_anmeldung_kein_interessent`).
+
+Wann ein Teil des Lebensunterhalts ‚erheblich‘ ist, bleibt Eingabe; dazu gibt es Rechtsprechung, die hier nicht
+eingearbeitet ist.
 
 ## Geltungsbeginn
 
-`none` vor der jeweiligen Fassung. Nach § 39 Abs 3 gilt für Rechtsgeschäfte, die vor der Kundmachung der Novelle LGBl.
+`stichtag` ist bei den §§ 3, 5 und 6 der Tag des Vertragsabschlusses (§ 39 Abs 3). `none` vor der jeweiligen Fassung. Nach § 39 Abs 3 gilt für Rechtsgeschäfte, die vor der Kundmachung der Novelle LGBl.
 Nr. 38/2019 abgeschlossen wurden, die frühere Fassung; die Fassung vom 7. Mai 2019 ist ab dann abgebildet.
 
 ## Befunde
 
-* **Niederösterreich und Kärnten messen den Landwirt verschieden (`noe_verlangt_beides`):** § 3 Z 2 lit b verlangt
+* **Niederösterreich und Kärnten messen den Landwirt verschieden (`noe_verlangt_ausbildung`,
+  `noe_verlangt_taetigkeit`):** § 3 Z 2 lit b verlangt
   Ausbildung und praktische Tätigkeit; das Kärntner Gesetz lässt eines von beiden genügen (`KGVG.Erwerber`).
 * **Die Kaution darf in Niederösterreich höher sein (`noe_kaution_hoechstens_bgld`):** 20 % oder 75 000 Euro, im
   Burgenland 15 % oder 72 700 Euro.
-* **Das Nutzungsverbot hängt nicht an der Strafe (`nutzungsverbot_bei_verletzung`).**
+* **Verletzte Interessen führen zum Nutzungsverbot (`nutzungsverbot_bei_verletzung`);** nach dem Text ungeachtet einer
+  Verwaltungsübertretung.
 
 ## Nicht modelliert
 
@@ -69,7 +78,7 @@ Nr. 38/2019 abgeschlossen wurden, die frühere Fassung; die Fassung vom 7. Mai 2
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 5, 36, 38 NÖ GVG 2007 | `noe_verlangt_beides`, `noe_kaution_hoechstens_bgld`
+-- Modultabelle: §§ 3, 5, 36, 38 NÖ GVG 2007 | `noe_verlangt_ausbildung`, `noe_kaution_hoechstens_bgld`
 
 namespace AustrianLawLean.NoeGVG.Erwerber
 
@@ -86,26 +95,46 @@ def paragraph36Ab : Datum := ⟨2015, 1, 1⟩
 
 /-- § 3 Z 2: Landwirt, entweder weil er bewirtschaftet und zu einem erheblichen Teil davon lebt (lit a), oder weil er das
     nach dem Erwerb will, mit ausreichenden Gründen (`absichtBelegt`) und Fähigkeiten aus Ausbildung und praktischer
-    Tätigkeit (lit b). -/
-def landwirt (stichtag : Datum) (bewirtschaftet erheblicherTeil absichtBelegt ausbildung taetigkeit : Wertung) :
-    Option Wertung :=
+    Tätigkeit (lit b). Juristische Personen und eine KG sind nie Landwirte (VwGH Ra 2026/11/0010, L01).
+    `stichtag`: Tag des Vertragsabschlusses (§ 39 Abs 3). -/
+def landwirt (stichtag : Datum) (natuerlichePerson : Bool)
+    (bewirtschaftet erheblicherTeil absichtBelegt ausbildung taetigkeit : Wertung) : Option Wertung :=
   if Datum.lt stichtag novelle2019 then none
-  else some (Wertung.oder (Wertung.und bewirtschaftet erheblicherTeil)
-    (Wertung.und absichtBelegt (Wertung.und ausbildung taetigkeit)))
+  else some (Wertung.und (Wertung.ofBool natuerlichePerson)
+    (Wertung.oder (Wertung.und bewirtschaftet erheblicherTeil)
+      (Wertung.und absichtBelegt (Wertung.und ausbildung taetigkeit))))
 
 /-- Wer noch keinen Betrieb führt und keine Ausbildung hat, ist auch mit praktischer Tätigkeit kein Landwirt. -/
-theorem noe_verlangt_beides (stichtag : Datum) (e a t : Wertung) (ht : Datum.lt stichtag novelle2019 = false) :
-    landwirt stichtag .nein e a .nein t = some .nein := by
+theorem noe_verlangt_ausbildung (stichtag : Datum) (n : Bool) (e a t : Wertung)
+    (ht : Datum.lt stichtag novelle2019 = false) : landwirt stichtag n .nein e a .nein t = some .nein := by
   unfold landwirt
   simp [ht]
-  cases e <;> cases a <;> cases t <;> rfl
+  cases n <;> cases e <;> cases a <;> cases t <;> rfl
 
-example : landwirt ⟨2026, 1, 1⟩ .ja .ja .nein .nein .nein = some .ja := by decide
-example : landwirt ⟨2026, 1, 1⟩ .nein .nein .ja .ja .ja = some .ja := by decide
-example : landwirt ⟨2026, 1, 1⟩ .nein .nein .ja .nein .ja = some .nein :=
-  noe_verlangt_beides _ _ _ _ (by decide)
-example : landwirt ⟨2026, 1, 1⟩ .ja .offen .nein .nein .nein = some .offen := by decide
-example : landwirt ⟨2019, 5, 6⟩ .ja .ja .ja .ja .ja = none := by decide
+/-- Ebenso ohne praktische Tätigkeit, auch mit Ausbildung. -/
+theorem noe_verlangt_taetigkeit (stichtag : Datum) (n : Bool) (e a b : Wertung)
+    (ht : Datum.lt stichtag novelle2019 = false) : landwirt stichtag n .nein e a b .nein = some .nein := by
+  unfold landwirt
+  simp [ht]
+  cases n <;> cases e <;> cases a <;> cases b <;> rfl
+
+/-- Eine juristische Person oder KG ist kein Landwirt, was immer sie bewirtschaftet. -/
+theorem juristische_person_kein_landwirt (stichtag : Datum) (w e a b t : Wertung)
+    (ht : Datum.lt stichtag novelle2019 = false) : landwirt stichtag false w e a b t = some .nein := by
+  unfold landwirt
+  simp [ht]
+  cases w <;> cases e <;> cases a <;> cases b <;> cases t <;> rfl
+
+example : landwirt ⟨2026, 1, 1⟩ true .ja .ja .nein .nein .nein = some .ja := by decide
+example : landwirt ⟨2026, 1, 1⟩ true .nein .nein .ja .ja .ja = some .ja := by decide
+example : landwirt ⟨2026, 1, 1⟩ true .nein .nein .ja .nein .ja = some .nein :=
+  noe_verlangt_ausbildung _ _ _ _ _ (by decide)
+example : landwirt ⟨2026, 1, 1⟩ true .nein .nein .ja .ja .nein = some .nein :=
+  noe_verlangt_taetigkeit _ _ _ _ _ (by decide)
+example : landwirt ⟨2026, 1, 1⟩ false .ja .ja .ja .ja .ja = some .nein :=
+  juristische_person_kein_landwirt _ _ _ _ _ _ (by decide)
+example : landwirt ⟨2026, 1, 1⟩ true .ja .offen .nein .nein .nein = some .offen := by decide
+example : landwirt ⟨2019, 5, 6⟩ true .ja .ja .ja .ja .ja = none := by decide
 
 /-- Wer als Interessent auftritt (§ 3 Z 4). -/
 inductive Interessentart where
@@ -115,50 +144,69 @@ inductive Interessentart where
   | foerderungsfonds
   deriving DecidableEq, Repr
 
-/-- § 3 Z 4: Interessent. `anbotAlle`: verbindliches Anbot über alle vertragsgegenständlichen Grundstücke;
-    `zahlt`: in der Lage, Verkehrswert oder Pachtzins und die üblichen Bedingungen zu erfüllen; `istLandwirt` (lit a, b)
-    ist die Antwort von `landwirt`; `weitergabe` (lit c): Verpflichtung, innerhalb von fünf Jahren an Landwirte
-    weiterzugeben. -/
-def interessent (stichtag : Datum) (art : Interessentart) (istLandwirt anbotAlle zahlt : Wertung) (weitergabe : Bool) :
-    Option Wertung :=
+/-- § 3 Z 4 mit § 11 Abs 6: Interessent. `angemeldet`: ordnungsgemäß in der Anmeldefrist angemeldet (§ 11; VwGH
+    Ro 2025/11/0011; die Frist rechnet `NoeGVG.Verfahren.anmeldungRechtzeitig`); `anbotAlle`: verbindliches Anbot über
+    alle vertragsgegenständlichen Grundstücke; `zahlt`: in der Lage, Verkehrswert oder Pachtzins und die üblichen
+    Bedingungen zu erfüllen; `istLandwirt` (lit a, b) ist die Antwort von `landwirt`; `weitergabe` (lit c):
+    Verpflichtung, innerhalb von fünf Jahren an Landwirte weiterzugeben. -/
+def interessent (stichtag : Datum) (art : Interessentart) (angemeldet istLandwirt anbotAlle zahlt : Wertung)
+    (weitergabe : Bool) : Option Wertung :=
   if Datum.lt stichtag novelle2019 then none
-  else some (Wertung.und (Wertung.und anbotAlle zahlt)
+  else some (Wertung.und angemeldet (Wertung.und (Wertung.und anbotAlle zahlt)
     (match art with
       | .landwirte => istLandwirt
-      | .foerderungsfonds => Wertung.ofBool weitergabe))
+      | .foerderungsfonds => Wertung.ofBool weitergabe)))
 
 /-- Ohne Anbot über alle Grundstücke ist niemand Interessent. -/
-theorem ohne_anbot_kein_interessent (stichtag : Datum) (art : Interessentart) (l z : Wertung) (w : Bool)
-    (ht : Datum.lt stichtag novelle2019 = false) : interessent stichtag art l .nein z w = some .nein := by
+theorem ohne_anbot_kein_interessent (stichtag : Datum) (art : Interessentart) (m l z : Wertung) (w : Bool)
+    (ht : Datum.lt stichtag novelle2019 = false) : interessent stichtag art m l .nein z w = some .nein := by
   unfold interessent
   simp [ht]
-  cases art <;> cases l <;> cases z <;> cases w <;> rfl
+  cases art <;> cases m <;> cases l <;> cases z <;> cases w <;> rfl
 
-example : interessent ⟨2026, 1, 1⟩ .landwirte .ja .ja .ja false = some .ja := by decide
-example : interessent ⟨2026, 1, 1⟩ .landwirte .nein .ja .ja true = some .nein := by decide
-example : interessent ⟨2026, 1, 1⟩ .foerderungsfonds .nein .ja .ja true = some .ja := by decide
-example : interessent ⟨2026, 1, 1⟩ .foerderungsfonds .ja .ja .ja false = some .nein := by decide
-example : interessent ⟨2026, 1, 1⟩ .landwirte .ja .nein .ja false = some .nein :=
-  ohne_anbot_kein_interessent _ _ _ _ _ (by decide)
-example : interessent ⟨2019, 5, 6⟩ .landwirte .ja .ja .ja false = none := by decide
+/-- Wer sich nicht ordnungsgemäß angemeldet hat, ist im Verfahren kein Interessent. -/
+theorem ohne_anmeldung_kein_interessent (stichtag : Datum) (art : Interessentart) (l a z : Wertung) (w : Bool)
+    (ht : Datum.lt stichtag novelle2019 = false) : interessent stichtag art .nein l a z w = some .nein := by
+  unfold interessent
+  simp [ht]
+  cases art <;> cases l <;> cases a <;> cases z <;> cases w <;> rfl
+
+example : interessent ⟨2026, 1, 1⟩ .landwirte .ja .ja .ja .ja false = some .ja := by decide
+example : interessent ⟨2026, 1, 1⟩ .landwirte .ja .nein .ja .ja true = some .nein := by decide
+example : interessent ⟨2026, 1, 1⟩ .foerderungsfonds .ja .nein .ja .ja true = some .ja := by decide
+example : interessent ⟨2026, 1, 1⟩ .foerderungsfonds .ja .ja .ja .ja false = some .nein := by decide
+example : interessent ⟨2026, 1, 1⟩ .landwirte .ja .ja .nein .ja false = some .nein :=
+  ohne_anbot_kein_interessent _ _ _ _ _ _ (by decide)
+example : interessent ⟨2026, 1, 1⟩ .landwirte .nein .ja .ja .ja false = some .nein :=
+  ohne_anmeldung_kein_interessent _ _ _ _ _ _ (by decide)
+example : interessent ⟨2019, 5, 6⟩ .landwirte .ja .ja .ja .ja false = none := by decide
 
 /-- § 6 Abs 2 Z 1 (`LNO40041030`): Versagungsgrund, wenn die erwerbende Person kein Landwirt ist und zumindest ein
-    Interessent vorhanden ist. `none` vor dem 7. Mai 2019. -/
-def versagungZ1 (stichtag : Datum) (erwerberIstLandwirt interessentVorhanden : Wertung) : Option Wertung :=
+    Interessent vorhanden ist. `zulassungZurVersteigerung`: Es geht um die Zulassung nach § 31 Abs 2; dafür gilt Z 1 nicht
+    (§ 33 Satz 2, `LNO40012363`). `none` vor dem 7. Mai 2019. -/
+def versagungZ1 (stichtag : Datum) (zulassungZurVersteigerung : Bool)
+    (erwerberIstLandwirt interessentVorhanden : Wertung) : Option Wertung :=
   if Datum.lt stichtag novelle2019 then none
+  else if zulassungZurVersteigerung then some .nein
   else some (Wertung.und (Wertung.nicht erwerberIstLandwirt) interessentVorhanden)
 
 /-- Ohne Interessenten kommt Z 1 nicht in Betracht. -/
-theorem ohne_interessent_kein_z1 (stichtag : Datum) (l : Wertung) (ht : Datum.lt stichtag novelle2019 = false) :
-    versagungZ1 stichtag l .nein = some .nein := by
+theorem ohne_interessent_kein_z1 (stichtag : Datum) (v : Bool) (l : Wertung)
+    (ht : Datum.lt stichtag novelle2019 = false) : versagungZ1 stichtag v l .nein = some .nein := by
+  unfold versagungZ1
+  cases v <;> cases l <;> simp [ht] <;> rfl
+
+/-- Bei der Zulassung zur erneuten Versteigerung gilt der Vorrang der Interessenten nicht. -/
+theorem zulassung_ohne_z1 (stichtag : Datum) (l i : Wertung) (ht : Datum.lt stichtag novelle2019 = false) :
+    versagungZ1 stichtag true l i = some .nein := by
   unfold versagungZ1
   simp [ht]
-  cases l <;> rfl
 
-example : versagungZ1 ⟨2026, 1, 1⟩ .nein .ja = some .ja := by decide
-example : versagungZ1 ⟨2026, 1, 1⟩ .ja .ja = some .nein := by decide
-example : versagungZ1 ⟨2026, 1, 1⟩ .nein .nein = some .nein := ohne_interessent_kein_z1 _ _ (by decide)
-example : versagungZ1 ⟨2019, 5, 6⟩ .nein .ja = none := by decide
+example : versagungZ1 ⟨2026, 1, 1⟩ false .nein .ja = some .ja := by decide
+example : versagungZ1 ⟨2026, 1, 1⟩ false .ja .ja = some .nein := by decide
+example : versagungZ1 ⟨2026, 1, 1⟩ false .nein .nein = some .nein := ohne_interessent_kein_z1 _ _ _ (by decide)
+example : versagungZ1 ⟨2026, 1, 1⟩ true .nein .ja = some .nein := zulassung_ohne_z1 _ _ _ (by decide)
+example : versagungZ1 ⟨2019, 5, 6⟩ false .nein .ja = none := by decide
 
 /-! ## § 5 Abs 1 Z 5 und 6: Angehörige und Aufteilung -/
 
@@ -173,7 +221,8 @@ inductive Verwandtschaft where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 5 Abs 1 Z 5: genehmigungsfrei wegen des Verhältnisses, ohne Erbenstellung. -/
+/-- § 5 Abs 1 Z 5: nach § 4 genehmigungsfrei allein wegen des Verhältnisses (auf eine Stellung als Erbe kommt es nicht
+    an). Sagt nichts über die Genehmigung für ausländische Personen (§§ 17, 18). `stichtag`: Vertragsabschluss. -/
 def angehoerigenAusnahme (stichtag : Datum) (v : Verwandtschaft) : Option Bool :=
   if Datum.lt stichtag novelle2019 then none else some (v != .sonstige)
 
@@ -182,12 +231,14 @@ example : angehoerigenAusnahme ⟨2026, 1, 1⟩ .sonstige = some false := by dec
 example : angehoerigenAusnahme ⟨2019, 5, 6⟩ .naheAngehoerige = none := by decide
 
 /-- § 5 Abs 1 Z 6: Aufteilung innerhalb von zwei Jahren nach Rechtskraft. Maßgeblich ist der Tag des Abschlusses. Fällt das
-    Ende des Zeitraums auf einen freien Tag, ist offen, ob er sich verschiebt. `none` bei Abschluss vor dem 7. Mai 2019. -/
+    Ende des Zeitraums auf einen freien Tag, ist offen, ob er sich verschiebt. Bei Abschluss vor der Rechtskraft ist offen,
+    ob die Vereinbarung erfasst ist (der Text sagt ‚nach‘). `none` bei Abschluss vor dem 7. Mai 2019. -/
 def scheidungsfrist (rechtskraft abschluss : Datum) : Option Wertung :=
   if Datum.lt abschluss novelle2019 then none
   else
     let ende := Datum.plusJahre rechtskraft 2
-    some (if Datum.le abschluss ende then .ja
+    some (if Datum.lt abschluss rechtskraft then .offen
+      else if Datum.le abschluss ende then .ja
       else if rechtskraft.jahr < 2000 then .nein
       else if abschluss.toTag ≤ Fristende.werktagAvg ende.toTag then .offen
       else .nein)
@@ -195,6 +246,7 @@ def scheidungsfrist (rechtskraft abschluss : Datum) : Option Wertung :=
 example : scheidungsfrist ⟨2024, 3, 4⟩ ⟨2026, 3, 4⟩ = some .ja := by decide +kernel
 example : scheidungsfrist ⟨2024, 3, 4⟩ ⟨2026, 3, 5⟩ = some .nein := by decide +kernel
 example : scheidungsfrist ⟨2024, 3, 7⟩ ⟨2026, 3, 9⟩ = some .offen := by decide +kernel
+example : scheidungsfrist ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = some .offen := by decide +kernel
 example : scheidungsfrist ⟨2024, 2, 29⟩ ⟨2026, 2, 28⟩ = some .ja := by decide +kernel
 example : scheidungsfrist ⟨2017, 6, 1⟩ ⟨2019, 5, 6⟩ = none := by decide +kernel
 
@@ -223,17 +275,21 @@ example : kautionHoechstCent ⟨2014, 12, 31⟩ none = none := by decide
 example : ∃ k, kautionHoechstCent ⟨2026, 1, 1⟩ none = some k ∧ BglGVG.Verfahren.kautionHoechstCent none ≤ k :=
   noe_kaution_hoechstens_bgld _ _ (by decide)
 
-/-- § 36 Abs 6: Verfällt die Kaution? Erfüllt oder aufgehoben: nein. Sonst hängt es an Vorsatz oder grober
-    Fahrlässigkeit. -/
-def kautionVerfaellt (stichtag : Datum) (erfuellt aufgehoben : Bool) (vorsatzOderGrob : Wertung) : Option Wertung :=
+/-- § 36 Abs 6: Verfällt die Kaution? Aufgehoben oder fristgerecht erfüllt: nein. Verspätet erfüllt: offen (der Text
+    sagt nicht, ob die spätere Erfüllung die Kaution frei macht). Sonst hängt es an Vorsatz oder grober Fahrlässigkeit. -/
+def kautionVerfaellt (stichtag : Datum) (erfuellt verspaetet aufgehoben : Bool) (vorsatzOderGrob : Wertung) :
+    Option Wertung :=
   if Datum.lt stichtag paragraph36Ab then none
-  else some (if erfuellt || aufgehoben then .nein else vorsatzOderGrob)
+  else some (if aufgehoben then .nein
+    else if erfuellt then (if verspaetet then Wertung.und vorsatzOderGrob .offen else .nein)
+    else vorsatzOderGrob)
 
-example : kautionVerfaellt ⟨2026, 1, 1⟩ true false .ja = some .nein := by decide
-example : kautionVerfaellt ⟨2026, 1, 1⟩ false true .ja = some .nein := by decide
-example : kautionVerfaellt ⟨2026, 1, 1⟩ false false .ja = some .ja := by decide
-example : kautionVerfaellt ⟨2026, 1, 1⟩ false false .offen = some .offen := by decide
-example : kautionVerfaellt ⟨2014, 12, 31⟩ false false .ja = none := by decide
+example : kautionVerfaellt ⟨2026, 1, 1⟩ true false false .ja = some .nein := by decide
+example : kautionVerfaellt ⟨2026, 1, 1⟩ true true false .ja = some .offen := by decide
+example : kautionVerfaellt ⟨2026, 1, 1⟩ false false true .ja = some .nein := by decide
+example : kautionVerfaellt ⟨2026, 1, 1⟩ false false false .ja = some .ja := by decide
+example : kautionVerfaellt ⟨2026, 1, 1⟩ false false false .offen = some .offen := by decide
+example : kautionVerfaellt ⟨2014, 12, 31⟩ false false false .ja = none := by decide
 
 /-! ## § 38 Abs 5: Nutzungsverbot -/
 

@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.GrundverkehrNeutermin
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Bgld. Grundverkehrsgesetz 2007: Ausgang der erneuten Versteigerung (§ 22 Abs 5 bis 7)
@@ -31,7 +32,7 @@ Abgefragt am 26. Dezember 2026 (Justiz, Suchworte ‚Grundverkehr UND erneute Ve
 
 ## Befunde
 
-* **Nur im Burgenland braucht der erste Zuschlag einen Antrag (`ohne_bieter_nur_auf_antrag`):** Kommt niemand, wird der
+* **Unter den vier verglichenen Ländern braucht der erste Zuschlag nur im Burgenland einen Antrag (`ohne_bieter_nur_auf_antrag`):** Kommt niemand, wird der
   Zuschlag an die erste meistbietende Person im Modell nur auf deren Antrag wirksam (Abs 6); Oberösterreich,
   Niederösterreich und Kärnten nennen keinen Antrag.
 * **Ohne Antrag in vier Wochen fällt der neue Termin weg (`ohne_antrag_termin_abberaumt`).**
@@ -42,6 +43,7 @@ Abgefragt am 26. Dezember 2026 (Justiz, Suchworte ‚Grundverkehr UND erneute Ve
 ## Nicht modelliert
 
 * Die Wiederversteigerung nach der Exekutionsordnung und das geringste Gebot nach § 151 Abs 1 EO.
+* Die freiwillige Feilbietung, auf die § 24 die §§ 20 bis 23 erstreckt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -52,14 +54,17 @@ namespace AustrianLawLean.BglGVG.Zwangsversteigerung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.GrundverkehrNeutermin
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Beginn der Fassung des § 22. -/
 def paragraph22Ab : Datum := ⟨2007, 4, 6⟩
 
 /-- § 22 Abs 5: Ist der neue Versteigerungstermin abzuberaumen, weil in vier Wochen nichts eingebracht wurde?
-    `eingebracht`: mindestens ein Antrag oder eine Erklärung. -/
-def terminAbzuberaumen (stichtag : Datum) (eingebracht : Bool) : Option Bool :=
-  if Datum.lt stichtag paragraph22Ab then none else some (!eingebracht)
+    `eingebracht`: mindestens ein Antrag oder eine Erklärung; `ersterVersaeumt` wie bei `neutermin`: Dann gilt die
+    Exekutionsordnung über die Wiederversteigerung (Abs 7), und das Modell sagt `offen`. -/
+def terminAbzuberaumen (stichtag : Datum) (eingebracht ersterVersaeumt : Bool) : Option Wertung :=
+  if Datum.lt stichtag paragraph22Ab then none
+  else some (if eingebracht then .nein else if ersterVersaeumt then .offen else .ja)
 
 /-- § 22 Abs 6 und 7. `eingebracht`: es gab fristgerecht Anträge oder Erklärungen; `bieter`, `gueltigesAnbot`: ein
     Bieter tritt auf, ein gültiges Anbot liegt vor; `ersterVersaeumt`: die erste meistbietende Person hat die Frist
@@ -78,13 +83,14 @@ theorem ohne_bieter_nur_auf_antrag (stichtag : Datum) (e g : Bool) (ht : Datum.l
 
 /-- Ohne Antrag und Erklärung in den vier Wochen ist der Termin abzuberaumen. -/
 theorem ohne_antrag_termin_abberaumt (stichtag : Datum) (ht : Datum.lt stichtag paragraph22Ab = false) :
-    terminAbzuberaumen stichtag false = some true := by
+    terminAbzuberaumen stichtag false false = some .ja := by
   unfold terminAbzuberaumen
   simp [ht]
 
-example : terminAbzuberaumen ⟨2026, 6, 1⟩ false = some true := ohne_antrag_termin_abberaumt _ (by decide)
-example : terminAbzuberaumen ⟨2026, 6, 1⟩ true = some false := by decide
-example : terminAbzuberaumen ⟨2007, 4, 5⟩ false = none := by decide
+example : terminAbzuberaumen ⟨2026, 6, 1⟩ false false = some .ja := ohne_antrag_termin_abberaumt _ (by decide)
+example : terminAbzuberaumen ⟨2026, 6, 1⟩ false true = some .offen := by decide
+example : terminAbzuberaumen ⟨2026, 6, 1⟩ true false = some .nein := by decide
+example : terminAbzuberaumen ⟨2007, 4, 5⟩ false false = none := by decide
 example : neutermin ⟨2026, 6, 1⟩ true false false false = some .zuschlagErstenNurAufAntrag :=
   ohne_bieter_nur_auf_antrag _ _ _ (by decide)
 example : neutermin ⟨2026, 6, 1⟩ false true true false = some .zuschlagErstenNurAufAntrag := by decide
