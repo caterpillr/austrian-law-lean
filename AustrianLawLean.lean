@@ -1555,10 +1555,17 @@ import AustrianLawLean.FamZeitbG.Personenkreis
 import AustrianLawLean.FeiertagsruheG.Feiertage
 import AustrianLawLean.FeiertagsruheG.Vergleich
 import AustrianLawLean.FHG.Abschluss
+import AustrianLawLean.FHG.Akkreditierung
 import AustrianLawLean.FHG.Anerkennung
 import AustrianLawLean.FHG.Antritte
+import AustrianLawLean.FHG.Aufnahme
 import AustrianLawLean.FHG.Beitrag
+import AustrianLawLean.FHG.Gesamtpruefung
+import AustrianLawLean.FHG.Grade
+import AustrianLawLean.FHG.Hochschullehrgang
+import AustrianLawLean.FHG.Kollegium
 import AustrianLawLean.FHG.Pruefungen
+import AustrianLawLean.FHG.Studienberechtigung
 import AustrianLawLean.FHG.Studium
 import AustrianLawLean.FHG.Zugang
 import AustrianLawLean.FinStrG.Abstimmung
@@ -1819,6 +1826,7 @@ import AustrianLawLean.Fragen.Feiertage
 import AustrianLawLean.Fragen.Feuerwehr
 import AustrianLawLean.Fragen.FeuerwehrLaender
 import AustrianLawLean.Fragen.FeuerwehrVertiefung
+import AustrianLawLean.Fragen.FHGOrganisation
 import AustrianLawLean.Fragen.Finanzstrafrecht
 import AustrianLawLean.Fragen.FinanzstrafrechtAllgemein
 import AustrianLawLean.Fragen.FinanzstrafrechtBeweise
