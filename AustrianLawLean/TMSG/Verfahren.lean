@@ -227,7 +227,8 @@ inductive Selbstantrag where
   deriving DecidableEq, Repr
 
 /-- § 29 Abs 4 und 5: Volljährige beantragen in ihrem Namen; mündige Minderjährige dürfen das abweichend von den Vertretungsregeln, wenn
-    sie nicht mit einem Erziehungsberechtigten im Haushalt leben und die Obsorge nicht beim Kinder- und Jugendhilfeträger liegt. -/
+    sie nicht mit einem Erziehungsberechtigten im Haushalt leben und die Obsorge nicht beim Kinder- und Jugendhilfeträger liegt.
+    **Annahme:** Die Person ist entscheidungsfähig; eine Erwachsenenvertretung (Abs 4 Satz 2) ist nicht modelliert. -/
 def selbstantrag (stichtag geburtsdatum : Datum) (imHaushaltErziehungsberechtigter obsorgeKJHT : Bool) : Option Selbstantrag :=
   if !ab juli2017 stichtag then none
   else some (if Datum.vollendetAmAnfang geburtsdatum stichtag 18 then .jaImEigenenNamen

@@ -261,6 +261,18 @@
       "dateien": [
         "AustrianLawLean/BRPG/Uebergang.lean"
       ]
+    },
+    {
+      "kurz": "BRPG",
+      "gesetzesnummer": "10010064",
+      "art": "§",
+      "nummer": "11d",
+      "dokumentnummer": "NOR40221380",
+      "dateien": [
+        "AustrianLawLean/BRPG/Kommission.lean"
+      ],
+      "ausser_kraft": "2026-02-18",
+      "notiz": "nur Verordnungsermächtigung für das Schuljahr 2019/2020; außer Kraft durch BGBl. I Nr. 2/2026 (§ 12 Abs 17); die Verordnung ist nicht gelesen"
     }
   ],
   "judikatur": [

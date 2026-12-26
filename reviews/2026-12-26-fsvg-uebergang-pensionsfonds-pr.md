@@ -94,3 +94,8 @@ zählten nicht für die Wartezeit. Ob sie aus anderem Grund zählen, sagt Abs 3 
 | 4.2 | `praemien_nie_erstattet` als Entfaltung ausgewiesen, aus Modultabelle und Befunden entfernt. |
 | 4.3 | `bu` hat einen Stichtag und gibt vor dem 1. Februar 2014 `none`. |
 | 4.4 | Schillingbeträge ohne Beleg gestrichen. |
+
+## Schlussdurchsicht
+
+* `frage_kuendigung`: Die Antwort nennt jetzt, dass § 18 im Übergangsrecht steht und offen ist, ob er für jede spätere Einbeziehung gilt;
+  das Beispiel betrifft die Unfallversicherung einer Ärztin, weil § 2 selbst keine Krankenversicherung begründet.

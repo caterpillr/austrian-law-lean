@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.BRPG.Kommission
 import AustrianLawLean.BRPG.Pruefung
 
 /-!
@@ -63,6 +64,8 @@ Abfrage am 26. Dezember 2026 (`BRPG 1997` §§ 11b, 11c): 0 Rechtssätze.
 
 * Die früheren Rechtslagen selbst (die vor dem 1. September 2008 und der § 3 Abs 1a der Fassung vor 2011).
 * Die übrigen Inkrafttretensvorschriften des § 12 (Datumsangaben ohne Rechtsfolge für den Prüfungskandidaten).
+* Die Verordnung nach § 11d für das Schuljahr 2019/2020, die auch von § 8a abweichen konnte: Die Wiederholung einer
+  Abschlussprüfung eines Lehrgangs in dieser Zeit ist `offen` (`BRPG.Kommission.schuljahr2019`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -199,7 +202,8 @@ def wiederholung (lehrgang : Bool) (fehlversuche : Nat) (vorher neu : Datum) : W
   match regelung vorher with
   | none => .offen
   | some r =>
-    if Datum.lt vorher ⟨2015, 9, 1⟩ = true ∧ Datum.le ⟨2015, 9, 1⟩ neu = true then
+    if lehrgang && (Kommission.schuljahr2019 vorher || Kommission.schuljahr2019 neu) then .offen
+    else if Datum.lt vorher ⟨2015, 9, 1⟩ = true ∧ Datum.le ⟨2015, 9, 1⟩ neu = true then
       if nachRegel r fehlversuche vorher neu = nachRegel ⟨2, 3⟩ fehlversuche vorher neu then
         .ofBool (nachRegel r fehlversuche vorher neu)
       else .offen
@@ -215,7 +219,12 @@ theorem alte_antritte_hoechstens_zwei (l : Bool) (f : Nat) (v n : Datum) (h2 : 2
     (hr : Datum.lt v ⟨2008, 9, 1⟩ = false) : wiederholung l f v n = .nein := by
   have hle : Datum.le ⟨2015, 9, 1⟩ n = false := Datum.le_eq_false_of_lt _ _ hn
   have h : decide (f ≤ 2) = false := by simp; omega
-  simp [wiederholung, regelung, nachRegel, hv, hr, hle, h]
+  have hs (d : Datum) (hd : Datum.lt d ⟨2015, 9, 1⟩ = true) : Kommission.schuljahr2019 d = false := by
+    simp only [Kommission.schuljahr2019, Datum.le, Datum.lt, Bool.and_eq_false_iff, Bool.or_eq_true, Bool.and_eq_true,
+      decide_eq_true_eq, beq_iff_eq] at hd ⊢
+    simp
+    omega
+  simp [wiederholung, regelung, nachRegel, hv, hr, hle, h, hs v hv, hs n hn]
 
 theorem wiederholung_alt_neu :
     wiederholung false 1 ⟨2027, 1, 15⟩ ⟨2027, 3, 15⟩ = .nein ∧ wiederholung false 1 ⟨2027, 1, 15⟩ ⟨2027, 3, 16⟩ = .ja ∧
@@ -226,7 +235,8 @@ theorem wiederholung_alt_neu :
     wiederholung false 10 ⟨2015, 8, 31⟩ ⟨2016, 1, 1⟩ = .nein ∧ wiederholung false 1 ⟨2015, 8, 31⟩ ⟨2015, 9, 1⟩ = .nein ∧
     wiederholung false 1 ⟨2015, 8, 31⟩ ⟨2015, 11, 15⟩ = .offen ∧ wiederholung false 1 ⟨2008, 8, 31⟩ ⟨2016, 1, 1⟩ = .offen ∧
     wiederholung true 1 ⟨2016, 1, 15⟩ ⟨2016, 3, 16⟩ = .offen ∧ wiederholung true 1 ⟨2016, 1, 15⟩ ⟨2016, 4, 16⟩ = .ja ∧
-    wiederholung false 1 ⟨2016, 1, 15⟩ ⟨2016, 3, 16⟩ = .ja ∧ wiederholung true 1 ⟨2017, 4, 2⟩ ⟨2017, 6, 3⟩ = .ja := by
+    wiederholung false 1 ⟨2016, 1, 15⟩ ⟨2016, 3, 16⟩ = .ja ∧ wiederholung true 1 ⟨2017, 4, 2⟩ ⟨2017, 6, 3⟩ = .ja ∧
+    wiederholung true 1 ⟨2020, 1, 15⟩ ⟨2020, 3, 1⟩ = .offen ∧ wiederholung false 1 ⟨2020, 1, 15⟩ ⟨2020, 3, 1⟩ = .nein := by
   decide
 
 /-- Nach geltendem Recht stimmt die Wartezeit mit `BRPG.Pruefung.wiederholungZulaessig` überein. -/

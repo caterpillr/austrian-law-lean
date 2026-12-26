@@ -57,13 +57,16 @@ theorem frage_eigenpension :
     FSVG, `praemien_nie_erstattet`; die Bestimmung steht im Übergangsrecht). -/
 theorem frage_praemien : ∀ bezahlt, praemienErstattung true bezahlt = some 0 := praemien_nie_erstattet
 
-/-- **Frage:** Ich wurde am 15. Februar 2026 in die Krankenversicherung nach dem FSVG einbezogen und war da schon privat
-    krankenversichert. Kann ich den privaten Vertrag noch am 17. August 2026 kündigen?
-    **Antwort:** Ja, im Modell nach der Regel des Zivilrechts: Der 15. August 2026 ist ein Samstag und Feiertag, die sechs
+/-- **Frage:** Angenommen, § 18 gilt für mich: Ich wurde am 15. Februar 2026 als freiberufliche Ärztin in die
+    Unfallversicherung einbezogen und hatte da schon eine private Unfallversicherung, die auch Arbeitsunfälle deckt. Kann ich sie noch am
+    17. August 2026 kündigen?
+    **Antwort:** Ja, unter dieser Annahme (§ 18 steht im Übergangsrecht; ob er für jede spätere Einbeziehung gilt, ist offen) und nach
+    der Regel des Zivilrechts: Der 15. August 2026 ist ein Samstag und Feiertag, die sechs
     Monate laufen erst am Montag, 17. August, ab (§ 18 Abs 1 FSVG, § 903 Satz 3 ABGB, Art 5 des Europäischen
-    Fristenübereinkommens). Wer nur in die Pensionsversicherung einbezogen ist, hat dieses Kündigungsrecht nicht. -/
+    Fristenübereinkommens). Eine private Krankenversicherung kann sie nicht nach § 18 kündigen,
+    weil sie nicht in die Krankenversicherung einbezogen wurde. -/
 theorem frage_kuendigung :
-    kuendigungsrecht ⟨true, false, true, false⟩ .kv = true ∧ kuendigungsrecht ⟨false, false, true, true⟩ .kv = false ∧
+    kuendigungsrecht ⟨false, true, true, true⟩ .uv = true ∧ kuendigungsrecht ⟨false, true, true, true⟩ .kv = false ∧
     kuendigungRechtzeitig kalender2026 Regel.zivilrecht ⟨2026, 2, 15⟩ ⟨2026, 8, 17⟩ = .ja := by
   decide +kernel
 

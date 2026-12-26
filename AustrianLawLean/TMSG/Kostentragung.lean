@@ -220,7 +220,8 @@ inductive Ergebnis where
     Vorsitzende (oder sein Stellvertreter) dafür gestimmt hat. -/
 def abstimmung (stichtag : Datum) (alleEingeladen vorsitz : Bool) (anwesend ja_ : Nat) (vorsitzDafuer : Bool) : Option Ergebnis :=
   if !Datum.le ⟨2024, 1, 1⟩ stichtag then none
-  else some (if beiratsmitglieder < anwesend || anwesend < ja_ || (vorsitzDafuer && (ja_ == 0 || !vorsitz)) then .unmoeglich
+  else some (if beiratsmitglieder < anwesend || anwesend < ja_ || (vorsitzDafuer && (ja_ == 0 || !vorsitz)) ||
+      (vorsitz && !vorsitzDafuer && ja_ == anwesend) then .unmoeglich
     else if !(alleEingeladen && vorsitz && decide (beiratsmitglieder ≤ 2 * anwesend)) then .nichtBeschlussfaehig
     else if anwesend < 2 * ja_ then .angenommen
     else if 2 * ja_ = anwesend ∧ vorsitzDafuer then .angenommen else .abgelehnt)
@@ -361,6 +362,7 @@ example : widerrufPflicht ⟨2027, 1, 1⟩ true 3 = some ja ∧ widerrufPflicht 
     widerrufPflicht ⟨2027, 1, 1⟩ false 3 = some offen ∧ beschlussfaehig ⟨2027, 1, 1⟩ true true 16 = none ∧
     abstimmung ⟨2027, 1, 1⟩ true true 0 0 true = some .unmoeglich ∧
     abstimmung ⟨2027, 1, 1⟩ true true 16 9 true = some .unmoeglich ∧
+    abstimmung ⟨2027, 1, 1⟩ true true 8 8 false = some .unmoeglich ∧ abstimmung ⟨2027, 1, 1⟩ true true 8 7 false = some .angenommen ∧
     abstimmung ⟨2027, 1, 1⟩ true true 1 1 true = some .nichtBeschlussfaehig ∧
     abstimmung ⟨2027, 1, 1⟩ true true 7 7 true = some .nichtBeschlussfaehig ∧
     abstimmung ⟨2027, 1, 1⟩ false true 15 15 true = some .nichtBeschlussfaehig ∧

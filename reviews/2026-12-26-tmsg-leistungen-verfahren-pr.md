@@ -72,3 +72,8 @@ Nachgeprüft bei der Erledigung: die im Kopf der Module genannten VwGH-Rechtssä
 Ro 2014/10/0004, 2011/10/0201, Ro 2016/10/0041, 2011/10/0147, Ra 2021/10/0170) wurden im RIS am 26. Dezember 2026 gelesen; sie tragen
 die Wiedergabe. Die Entscheidung des LVwG Tirol LVwG-2026/23/0385-6 ist im RIS vorhanden, aber wie im Modul angegeben nicht
 ausgewertet.
+
+## Schlussdurchsicht
+
+* `abstimmung`: Stimmen alle Anwesenden dafür, der Vorsitzende aber nicht, ist die Eingabe `unmoeglich` (vorher `angenommen`).
+* `selbstantrag` nennt die Annahme der Entscheidungsfähigkeit; `frage_entscheidung` spricht vom Einlangen des Antrags.

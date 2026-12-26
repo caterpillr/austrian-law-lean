@@ -43,6 +43,11 @@ seit 1. September 2018 (§ 12 Abs 14 Z 2, `NOR40197021`). `uebertragbar` nimmt d
 `wechselZulaessig` den Tag des Wunsches. Bis 31. März 2017 legte der Vorsitzende alle Prüfungstermine fest (§ 6 Abs 1
 alt, `NOR40100904`; `terminOrgan`). Die übrigen Regeln sind nach der geltenden Fassung modelliert.
 
+**Schuljahr 2019/2020:** § 11d (`NOR40221380`, BGBl. I Nr. 13/2020, außer Kraft seit BGBl. I Nr. 2/2026) erlaubte dem Bundesminister, für dieses
+Schuljahr durch Verordnung Ausnahmen von den §§ 5, 6 und 8a zu regeln (Kommissionen, Termine, Prüfungsvorgang). Die
+Verordnung ist nicht gelesen: `terminOrgan` gibt für diese Zeit nichts an (`schuljahr2019`); `uebertragbar` und
+`vorsitz` berücksichtigen sie nicht.
+
 ## Rechtsprechung
 
 Abfrage am 26. Dezember 2026 (`BRPG 1997` §§ 4 bis 7): keine Höchstgerichtsentscheidung. **BVwG W111 2311459-2**
@@ -213,6 +218,11 @@ theorem uebertragbar_grenzen :
 
 /-! ## Wer die Termine der Klausurarbeiten festlegt (§ 6 Abs 1) -/
 
+/-- § 11d (außer Kraft): Liegt der Tag im Schuljahr 2019/2020, für das eine Verordnung von den §§ 5, 6 und 8a abweichen
+    konnte? Vom 2. September 2019 bis 13. September 2020: der früheste Beginn dieses und der späteste Beginn des nächsten
+    Schuljahres (erster bzw. zweiter Montag im September, je nach Bundesland). -/
+def schuljahr2019 (tag : Datum) : Bool := Datum.le ⟨2019, 9, 2⟩ tag && Datum.lt tag ⟨2020, 9, 14⟩
+
 inductive Terminorgan where
   | bundesminister
   | vorsitzender
@@ -223,7 +233,7 @@ inductive Terminorgan where
     ‚übrigen Teilprüfungen‘, für die der Vorsitzende festlegt. Mündliche Prüfungen regelt der Satz nicht. Von 1. September 2008 bis 31. März 2017 legte der
     Vorsitzende alle Termine fest (`NOR40100904`); davor keine Angabe. -/
 def terminOrgan (stichtag : Datum) (t : Teilpruefung) (genannteSprache : Bool) : Option Terminorgan :=
-  if Datum.lt stichtag ⟨2008, 9, 1⟩ then none
+  if Datum.lt stichtag ⟨2008, 9, 1⟩ || schuljahr2019 stichtag then none
   else if Datum.lt stichtag ⟨2017, 4, 1⟩ then some .vorsitzender
   else match t with
   | .deutsch | .mathematik => some .bundesminister
@@ -237,7 +247,9 @@ example : terminOrgan ⟨2027, 1, 15⟩ .deutsch false = some .bundesminister �
     terminOrgan ⟨2027, 1, 15⟩ .fachbereich false = some .vorsitzender ∧
     terminOrgan ⟨2017, 3, 31⟩ .deutsch false = some .vorsitzender ∧
     terminOrgan ⟨2017, 4, 1⟩ .deutsch false = some .bundesminister ∧
-    terminOrgan ⟨2008, 8, 31⟩ .deutsch false = none := by decide
+    terminOrgan ⟨2008, 8, 31⟩ .deutsch false = none ∧
+    terminOrgan ⟨2019, 9, 1⟩ .deutsch false = some .bundesminister ∧ terminOrgan ⟨2019, 9, 2⟩ .deutsch false = none ∧
+    terminOrgan ⟨2020, 9, 13⟩ .deutsch false = none ∧ terminOrgan ⟨2020, 9, 14⟩ .deutsch false = some .bundesminister := by decide
 
 /-! ## Rücktritt und Beurteilung (§ 7 Abs 2 und 3) -/
 

@@ -98,3 +98,10 @@ sich die Module stützen: W227 2221233-2 (Fristende 20. Juni und 10. Juli 2018, 
 Belehrung 14. September, Widerspruch 15. September), W111 2311459-2 (Ablehnung der Zulassung, Rechtsweg) und
 W111 2294156-2 (Widerspruch gegen die Abschlussprüfung eines Lehrgangs unzulässig). Alle tragen die Aussagen der Module.
 Bei W227 2237340-1 steht ‚frist- und formgerecht‘ nur im Verfahrensgang; das Modul sagt das jetzt so.
+
+## Schlussdurchsicht
+
+* § 11d BRPG (`NOR40221380`, inzwischen außer Kraft) war nicht berücksichtigt: Für das Schuljahr 2019/2020 konnte eine Verordnung von den
+  §§ 5, 6 und 8a abweichen. Die Verordnung ist nicht gelesen. `terminOrgan`, `vorschlagRechtzeitig`, `betrauungBis`, `termineBis` und die
+  Wiederholung im Lehrgang geben für diese Zeit jetzt `none` bzw. `offen`.
+* Der Befund zum 24. Dezember auf der Seite „Befunde“ nennt jetzt die Annahme (§ 74 SchUG).

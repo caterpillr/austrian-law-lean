@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.BRPG.Kommission
 import AustrianLawLean.BRPG.Pruefung
 
 /-!
@@ -47,7 +48,8 @@ Die Voraussetzungen der Anerkennung haben sich geändert (RIS, Fassungen des § 
 * ab 15. Februar 2012 (`NOR40136201`): das Studium muss auch zum Unterricht an einer höheren Schule befähigen.
 `geeignet` nimmt den Tag der Entscheidung als `stichtag`; vor dem 1. September 2008 gibt das Modell nichts an (`offen`).
 § 8a: Die drei Monate und zweimal vier Wochen stehen seit 1. September 2008 (`NOR40100907`) gleich; bis
-31. Dezember 2018 hieß die Behörde Landesschulrat (`NOR40192073`).
+31. Dezember 2018 hieß die Behörde Landesschulrat (`NOR40192073`). Für das Schuljahr 2019/2020 konnte eine Verordnung von § 8a
+abweichen (§ 11d, siehe `BRPG.Kommission.schuljahr2019`); dort geben die Fristfunktionen nichts an.
 
 ## Rechtsprechung
 
@@ -287,7 +289,7 @@ def dreiMonateFrueher (d : Datum) : Datum := Datum.plusMonate ⟨d.jahr - 1, d.m
 /-- § 8a Abs 1 Satz 2: Wurde der Vorsitz rechtzeitig vorgeschlagen? `ja` nur, wenn beide Zählweisen auch beim
     vorangehenden Werktag eingehalten sind, `nein` nur, wenn keine auch beim folgenden Werktag eingehalten ist. -/
 def vorschlagRechtzeitig (termin vorschlag : Datum) : Wertung :=
-  if Datum.lt termin ⟨2008, 9, 1⟩ then .offen else
+  if Datum.lt termin ⟨2008, 9, 1⟩ || Kommission.schuljahr2019 termin || Kommission.schuljahr2019 vorschlag then .offen else
   let rueck := Datum.toTag (dreiMonateFrueher termin)
   let frueh := vorangehenderWerktag argKalender rueck
   let spaet := Regel.art5.verschiebe argKalender false rueck
@@ -296,14 +298,15 @@ def vorschlagRechtzeitig (termin vorschlag : Datum) : Wertung :=
   else .offen
 
 /-- **Sicher zu spät** ist ein Vorschlag, der weniger als drei Monate vor dem Termin liegt und auch nach dem verschobenen
-    rückgerechneten Tag. -/
+    rückgerechneten Tag (außerhalb des Schuljahres 2019/2020). -/
 theorem vorschlag_zu_spaet (t v : Datum)
     (h1 : Regel.art5.verschiebe argKalender false (Datum.toTag (dreiMonateFrueher t)) < Datum.toTag v)
     (h2 : Datum.le (Datum.plusMonate v 3) t = false)
     (h3 : ¬ Datum.toTag v ≤ vorangehenderWerktag argKalender (Datum.toTag (dreiMonateFrueher t)))
-    (h0 : Datum.lt t ⟨2008, 9, 1⟩ = false) :
+    (h0 : Datum.lt t ⟨2008, 9, 1⟩ = false) (h4 : Kommission.schuljahr2019 t = false)
+    (h5 : Kommission.schuljahr2019 v = false) :
     vorschlagRechtzeitig t v = .nein := by
-  simp only [vorschlagRechtzeitig, h0, Bool.false_eq_true, ↓reduceIte]
+  simp only [vorschlagRechtzeitig, h0, h4, h5, Bool.or_false, Bool.false_eq_true, ↓reduceIte]
   rw [ite_eq_right (fun h => h3 h.1), ite_eq_left ⟨h1, h2⟩]
 
 /-- Termin Montag, 14. Juni 2027: rückgerechnet Sonntag, 14. März; bis Freitag, 12. März, sicher rechtzeitig, ab
@@ -314,18 +317,19 @@ theorem vorschlag_grenzen :
     vorschlagRechtzeitig ⟨2027, 6, 14⟩ ⟨2027, 3, 16⟩ = .nein ∧
     vorschlagRechtzeitig ⟨2027, 5, 31⟩ ⟨2027, 2, 26⟩ = .ja ∧
     vorschlagRechtzeitig ⟨2027, 5, 31⟩ ⟨2027, 3, 1⟩ = .offen ∧
-    vorschlagRechtzeitig ⟨2027, 5, 31⟩ ⟨2027, 3, 2⟩ = .nein := by decide +kernel
+    vorschlagRechtzeitig ⟨2027, 5, 31⟩ ⟨2027, 3, 2⟩ = .nein ∧
+    vorschlagRechtzeitig ⟨2020, 6, 15⟩ ⟨2020, 6, 1⟩ = .offen ∧ vorschlagRechtzeitig ⟨2020, 10, 15⟩ ⟨2020, 9, 1⟩ = .offen := by decide +kernel
 
 /-- § 8a Abs 1 Satz 3: letzter Tag, an dem die Bildungsdirektion den Vorsitz betraut (28 Tage nach Einlangen, § 33
     Abs 2 AVG). -/
 def betrauungBis (einlangen : Datum) : Option Tag :=
-  if Datum.lt einlangen ⟨2008, 9, 1⟩ then none
+  if Datum.lt einlangen ⟨2008, 9, 1⟩ || Kommission.schuljahr2019 einlangen then none
   else some (Regel.avg33.verschiebe argKalender true (Datum.toTag einlangen + 28))
 
 /-- § 8a Abs 3: letzter Tag für die Festlegung der Prüfungstermine (28 Tage nach der Bestellung; ob ein Ende am freien
     Tag rückt, ist nicht geregelt). -/
 def termineBis (bestellung : Datum) : Option Ende :=
-  if Datum.lt bestellung ⟨2008, 9, 1⟩ then none
+  if Datum.lt bestellung ⟨2008, 9, 1⟩ || Kommission.schuljahr2019 bestellung then none
   else some (Ende.aus (Datum.toTag bestellung + 28) (Regel.art5.verschiebe argKalender false (Datum.toTag bestellung + 28)))
 
 /-- Einlangen am 26. November 2026: der 28. Tag ist der 24. Dezember (§ 33 Abs 2 AVG frei), also Montag, 28. Dezember.
@@ -335,7 +339,8 @@ theorem vier_wochen_grenzen :
     betrauungBis ⟨2027, 3, 1⟩ = some (Datum.toTag ⟨2027, 3, 30⟩) ∧
     betrauungBis ⟨2008, 8, 31⟩ = none ∧
     termineBis ⟨2026, 11, 27⟩ = some (.offen (Datum.toTag ⟨2026, 12, 25⟩) (Datum.toTag ⟨2026, 12, 28⟩)) ∧
-    termineBis ⟨2027, 3, 2⟩ = some (.am (Datum.toTag ⟨2027, 3, 30⟩)) ∧ termineBis ⟨2008, 8, 31⟩ = none := by
+    termineBis ⟨2027, 3, 2⟩ = some (.am (Datum.toTag ⟨2027, 3, 30⟩)) ∧ termineBis ⟨2008, 8, 31⟩ = none ∧
+    betrauungBis ⟨2020, 3, 16⟩ = none ∧ termineBis ⟨2020, 3, 16⟩ = none := by
   decide +kernel
 
 end AustrianLawLean.BRPG.Lehrgang

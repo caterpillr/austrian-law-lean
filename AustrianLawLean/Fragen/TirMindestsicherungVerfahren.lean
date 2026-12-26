@@ -51,7 +51,7 @@ theorem frage_gemeinde :
   decide
 
 open AustrianLawLean.TMSG.Verfahren in
-/-- **Frage:** Ich habe in Tirol am 30. November 2026 einen Antrag auf Grundleistungen der Mindestsicherung gestellt. Endet die
+/-- **Frage:** Mein Antrag auf Grundleistungen der Tiroler Mindestsicherung ist am 30. November 2026 eingelangt. Endet die
     Höchstfrist von drei Monaten noch im Februar 2027?
     **Antwort:** Nein. Die Behörde muss ohne unnötigen Aufschub entscheiden; die drei Monate laufen rechnerisch bis Sonntag, 28.
     Februar 2027, daher ist Montag, 1. März 2027 der letzte Tag (§ 30 Abs 1; §§ 32, 33 AVG). Diese Höchstfrist gilt nicht für die
