@@ -3,7 +3,7 @@ import AustrianLawLean.BAO.Fristen
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Begleitende Kontrolle und Verlegung der Kontrolle bei Übertragung (§§ 153a bis 153l BAO)
+# Begleitende Kontrolle und Begleitung einer Unternehmensübertragung (§§ 153a bis 153l BAO)
 
 Fassung: RIS, geltende Fassung vom 26. Dezember 2026, CC BY 4.0, BAO (Gesetzesnummer `10003940`): § 153a
 (`NOR40217478`), § 153b (`NOR40246297`) seit 20. Juli 2022, § 153c (`NOR40217480`), § 153d (`NOR40217481`), § 153e
@@ -12,7 +12,18 @@ Fassung: RIS, geltende Fassung vom 26. Dezember 2026, CC BY 4.0, BAO (Gesetzesnu
 1. September 2025. Vorfassung (historisch): § 153b (`NOR40217479`), mit denselben Bedingungen und derselben
 Umsatzgrenze; sie unterscheidet sich nur in Abs 3 (§ 323 Abs 63 BAO).
 
+Übergangsrecht (§ 323 Abs 55 BAO, `NOR40279883`): § 148 Abs 3a und die §§ 153a bis 153g gelten ab 1. Jänner 2019; für Teilnehmer des
+Pilotprojekts ‚Horizontal Monitoring‘ am 31. Dezember 2018 entfällt die Voraussetzung des § 153b Abs 4 Z 3, wenn der
+Antrag bis 30. Juni 2019 (bei Privatstiftungen bis 31. Dezember 2019) gestellt wurde. Der Antrag vor 2019 ist nicht
+erfasst.
+
+Materialien: ErlRV 190 BlgNR 26. GP zu § 153b Abs 4 Z 3 (Umsatzerlöse ‚der letzten beiden vollendeten
+Wirtschaftsjahre‘; die Grenze von 40 Millionen Euro knüpft an die Größenklasse des § 221 Abs 2 UGB an). Ob jedes Jahr
+für sich oder beide zusammen, sagen sie nicht.
+
 Zitate:
+* **§ 323 Abs 55 Z 2 Satz 1 BAO:** „Für Unternehmer, die am 31. Dezember 2018 am Pilotprojekt „Horizontal Monitoring“ teilgenommen und bis zum 30. Juni 2019 einen Antrag gemäß § 153b gestellt haben, ist das Pilotprojekt so lange fortzusetzen, bis die lückenlose Überführung in die begleitende Kontrolle gewährleistet ist, falls im Zeitpunkt der Antragstellung alle Voraussetzungen der §§ 153a bis 153g vorliegen; das Erfüllen der Voraussetzung des § 153b Abs. 4 Z 3 ist nicht erforderlich.“
+* **§ 323 Abs 55 Z 2 Satz 2 BAO:** „Das gilt für Privatstiftungen im Sinn des § 153b Abs. 1 Z 2 sinngemäß, wenn mindestens eine antragstellende Privatstiftung die Voraussetzung des § 153b Abs. 2 erster Satz erfüllt und der Antrag gemäß § 153b bis zum 31. Dezember 2019 gestellt worden ist.“
 * **§ 153a Satz 1 BAO:** „Anstelle einer Außenprüfung gemäß § 147 Abs. 1 ist auf Antrag eine begleitende Kontrolle durchzuführen.“
 * **§ 153a Satz 2 BAO:** „Die begleitende Kontrolle kann einen einzelnen Unternehmer oder einen Kontrollverbund umfassen.“
 * **§ 153a Satz 3 BAO:** „Während der begleitenden Kontrolle besteht eine erhöhte Offenlegungspflicht nach Maßgabe des § 153f Abs. 1 und ein laufender Kontakt zwischen den Unternehmern und den Organen des Finanzamtes für Großbetriebe nach Maßgabe des § 153f Abs. 4.“
@@ -134,20 +145,28 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfrage am 26. Dezember 2026: `ris.py judikatur "BAO §153b" --gericht Vwgh`: 0 Treffer. §§ 153a und 153c bis 153l nicht
 abgefragt.
 
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* § 153b Abs 4 Z 3: ‚in den beiden Wirtschaftsjahren vor der Antragstellung Umsatzerlöse … von mehr als 40 Millionen Euro‘
+  kann jedes Jahr für sich oder beide zusammen meinen. Näher liegt ‚jedes für sich‘ (die Größenklassen des § 221 UGB
+  zählen je Stichtag); ausgesprochen ist es weder im Text noch in den Materialien. Das Modell gibt offen.
+
 ## Befunde
 
-* **Begleitende Kontrolle gibt es für Unternehmer oder Privatstiftungen mit Abgabepflichtigen im Inland, keiner
-  einschlägigen Strafe, Umsatz über 40 Millionen Euro in beiden Vorjahren (oder Bank oder Versicherung) und Gutachten
-  (`bao_antrag153b_grenzfaelle`).**
-* **Die 40 Millionen lassen sich auf zwei Arten lesen: jedes Jahr für sich oder beide Jahre zusammen; das Modell sagt dann
-  offen (`bao_umsatz153b_grenzfaelle`).**
-* **Bei der Übertragung an Angehörige prüft das Finanzamt die letzten drei Jahre und begleitet bis zur letzten Erklärung für
-  das Jahr des Abschlusses (`bao_pruefungsjahre153j_grenzfaelle`).**
+* **Antragen können Unternehmer oder Privatstiftungen mit Sitz, Geschäftsleitung, Wohnsitz oder Betriebsstätte im
+  Inland, ohne einschlägige Strafe, mit Gutachten und mit Bank, Versicherung oder mehr als 40 Millionen Euro Umsatz; es
+  braucht noch die Zuverlässigkeit und den Bescheid (`bao_antrag153b_grenzfaelle`).**
+* **Ob die 40 Millionen in jedem der beiden Jahre oder zusammen erreicht sein müssen, ist offen
+  (`bao_umsatz153b_grenzfaelle`).**
+* **Bei der Übertragung an Angehörige prüft das Finanzamt die letzten drei Jahre mit Erklärung und begleitet bis zur
+  letzten Erklärung für das Jahr des Abschlusses (`bao_pruefungsjahre153j_grenzfaelle`).**
 
 ## Annahmen
 
 * Die Fünfjahresfrist der Strafe wird vom Antragstag zurückgerechnet, die Siebenjahresfrist vom Antragstag zur Tatzeit;
-  am ersten Tag selbst sagt das Modell offen.
+  am ersten Tag selbst und am Antragstag sagt das Modell offen. Rechtskraft oder Tat nach dem Antrag liegen nicht ‚vor
+  der Antragstellung‘.
 * Ob die Zuverlässigkeit gegeben ist, ob eine Offenlegungspflicht ein ernstliches Risiko betrifft und ob der Vorschlag
   des Gutachtens plausibel ist, sind Wertungen.
 
@@ -173,9 +192,9 @@ abgefragt.
 
 @nicht-modelliert p153f/abs3/satz1, p153f/abs3/satz2, p153f/abs3/satz3, p153f/abs4/satz2, p153f/abs5/satz1, p153f/abs5/satz2, p153f/abs5/satz3: Auftrag zur Kontrolle, Niederschriften und laufende Gutachtenspflichten.
 
-@nicht-modelliert p153g/abs1/z1, p153g/abs1/z2, p153g/abs1/s1, p153g/abs2/satz1, p153g/abs2/z1, p153g/abs2/z2, p153g/abs2/s1, p153g/abs3/z1, p153g/abs3/z2, p153g/abs3/s1, p153g/abs4: Mit welchem veranlagten oder abgelaufenen Jahr der Bescheid endet (je Fall ein bloßes Datum aus dem Akt), Teilantrag eines Unternehmers und gemeinsames Vorgehen der Gruppe.
+@nicht-modelliert p153g/abs1/z1, p153g/abs1/z2, p153g/abs1/s1, p153g/abs2/z1, p153g/abs2/z2, p153g/abs2/s1, p153g/abs3/z1, p153g/abs3/z2, p153g/abs3/s1: Mit welchem veranlagten oder abgelaufenen Jahr der Bescheid endet (je Fall ein bloßes Datum aus dem Akt).
 
-@nicht-modelliert p153h/abs2, p153h/abs3/satz2: Verweis auf die Offenlegung nach § 153k und sinngemäße Anwendung des § 148 Abs 3a auf die Mitunternehmerschaft.
+@nicht-modelliert p153h/abs2: Verweis auf die Offenlegung nach § 153k und auf den laufenden Kontakt.
 
 @nicht-modelliert p153j/abs1/satz1, p153j/abs1/satz2, p153j/abs2/satz1, p153j/abs2/z2, p153j/abs2/z3, p153j/abs2/z4: Pflichten des Amtes und bloße Sollfristen (‚tunlichst‘) der Prüfung.
 
@@ -199,9 +218,12 @@ open AustrianLawLean.Grundlagen.Wertung
 
 /-! ## Antrag und Voraussetzungen (§§ 153a, 153b) -/
 
-/-- § 153a: Die begleitende Kontrolle tritt auf Antrag an die Stelle der Außenprüfung, soweit § 153b erfüllt ist.
+/-- § 153a mit § 148 Abs 3a und § 153d Abs 1: Tritt die begleitende Kontrolle für das Veranlagungs- oder Kalenderjahr
+    `jahr` an die Stelle der Außenprüfung? Erst mit dem Bescheid und ab dem Jahr, in dem sie beginnt; Antrag und
+    erfüllte Voraussetzungen genügen nicht.
     @key p153a/t1/satz1 -/
-def bao_statt_aussenpruefung (antrag voraussetzungen153b : Bool) : Bool := antrag && voraussetzungen153b
+def bao_statt_aussenpruefung (bescheidNach153d : Bool) (beginnJahr jahr : Nat) : Bool :=
+  bescheidNach153d && decide (beginnJahr ≤ jahr)
 
 /-- 40 Millionen Euro in Cent. -/
 def bao_schwelle153b : Nat := 4000000000
@@ -228,11 +250,13 @@ structure Strafe153b where
   begangen : Datum
   deriving Repr
 
-/-- Liegt der Tag innerhalb der letzten `jahre` vor dem Antrag? Am ersten Tag selbst offen. -/
+/-- Liegt der Tag innerhalb der letzten `jahre` vor dem Antrag? Am ersten Tag und am Antragstag offen; nach dem Antrag
+    nein. -/
 def bao_innerhalb (antrag : Datum) (jahre : Nat) (tag : Datum) : Wertung :=
   let grenze := tagNr (antrag.jahr - jahre) antrag.monat antrag.tag
   let d := tagNr tag.jahr tag.monat tag.tag
-  if d < grenze then .nein else if d == grenze then .offen else .ja
+  let a := tagNr antrag.jahr antrag.monat antrag.tag
+  if d < grenze || a < d then .nein else if d == grenze || d == a then .offen else .ja
 
 /-- § 153b Abs 4 Z 2: Schließt die Strafe aus? Rechtskraft in den letzten fünf Jahren wegen einer Tat aus den letzten
     sieben Jahren.
@@ -245,7 +269,10 @@ theorem bao_strafe153b_grenzfaelle :
     bao_strafeSchliesstAus ⟨2027, 3, 1⟩ { rechtskraft := ⟨2022, 3, 2⟩, begangen := ⟨2020, 3, 2⟩ } = .ja ∧
     bao_strafeSchliesstAus ⟨2027, 3, 1⟩ { rechtskraft := ⟨2022, 3, 1⟩, begangen := ⟨2025, 1, 1⟩ } = .offen ∧
     bao_strafeSchliesstAus ⟨2027, 3, 1⟩ { rechtskraft := ⟨2022, 2, 28⟩, begangen := ⟨2025, 1, 1⟩ } = .nein ∧
-    bao_strafeSchliesstAus ⟨2027, 3, 1⟩ { rechtskraft := ⟨2025, 1, 1⟩, begangen := ⟨2020, 2, 29⟩ } = .nein := by
+    bao_strafeSchliesstAus ⟨2027, 3, 1⟩ { rechtskraft := ⟨2025, 1, 1⟩, begangen := ⟨2020, 2, 29⟩ } = .nein ∧
+    bao_strafeSchliesstAus ⟨2027, 3, 1⟩ { rechtskraft := ⟨2027, 3, 2⟩, begangen := ⟨2025, 1, 1⟩ } = .nein ∧
+    bao_strafeSchliesstAus ⟨2027, 3, 1⟩ { rechtskraft := ⟨2027, 3, 1⟩, begangen := ⟨2025, 1, 1⟩ } = .offen ∧
+    bao_strafeSchliesstAus ⟨2027, 3, 1⟩ { rechtskraft := ⟨2025, 1, 1⟩, begangen := ⟨2027, 3, 2⟩ } = .nein := by
   decide
 
 /-- Ein im Antrag angeführter Unternehmer (oder die antragstellende Privatstiftung). -/
@@ -268,6 +295,14 @@ structure Unternehmer153b where
   imGutachten : Bool
   deriving Repr
 
+/-- Teilnahme am Pilotprojekt ‚Horizontal Monitoring‘ am 31. Dezember 2018 (§ 323 Abs 55 Z 2). -/
+inductive Pilot153b where
+  | keine
+  | unternehmer
+  /-- Privatstiftungen; `eineErfuelltAbs2`: Mindestens eine antragstellende erfüllt § 153b Abs 2 erster Satz. -/
+  | privatstiftungen (eineErfuelltAbs2 : Bool)
+  deriving DecidableEq, Repr
+
 /-- Ein Antrag auf begleitende Kontrolle. -/
 structure Antrag153b where
   /-- Antragsteller ist Unternehmer nach §§ 1 bis 3 UGB. -/
@@ -280,6 +315,14 @@ structure Antrag153b where
   tag : Datum
   /-- Alle angeführten Unternehmer. -/
   verbund : List Unternehmer153b
+  /-- Ein Unternehmer des Verbunds ist Gruppenträger oder Gruppenmitglied nach § 9 KStG. -/
+  gruppenbezug : Bool
+  /-- Der Antrag umfasst alle inländischen Mitglieder und den Gruppenträger. -/
+  alleGruppenmitglieder : Bool
+  /-- Die antragstellende Privatstiftung ist vom Gutachten über ein Steuerkontrollsystem erfasst. -/
+  privatstiftungImGutachten : Bool
+  /-- Teilnahme am Pilotprojekt. -/
+  pilot : Pilot153b
   deriving Repr
 
 /-- § 153b Abs 4 Z 1, 2 und 4: Was jeder angeführte Unternehmer erfüllen muss. -/
@@ -291,7 +334,20 @@ def bao_jeder153b (tag : Datum) (u : Unternehmer153b) : Wertung :=
 def bao_einer153b (u : Unternehmer153b) : Wertung :=
   Wertung.oder (Wertung.ofBool (u.kreditinstitut || u.versicherung)) (bao_umsatz153b u.umsatzVorjahr u.umsatzVorvorjahr)
 
-/-- § 153b Abs 1 und 4: Sind die Voraussetzungen erfüllt?
+/-- § 153b Abs 2 Satz 2: Gehört ein Unternehmer des Verbunds zu einer Gruppe nach § 9 KStG, muss der Antrag alle
+    inländischen Mitglieder und den Gruppenträger umfassen.
+    @key p153b/abs2/satz2 -/
+def bao_gruppeVollstaendig153b (inGruppe alleInlaendischenUndTraeger : Bool) : Bool :=
+  !inGruppe || alleInlaendischenUndTraeger
+
+/-- § 323 Abs 55 Z 2: Entfällt die Voraussetzung des § 153b Abs 4 Z 3 für Teilnehmer des Pilotprojekts? Unternehmer mit
+    Antrag bis 30. Juni 2019, Privatstiftungen bis 31. Dezember 2019. -/
+def bao_pilotOhneZ3 (tag : Datum) : Pilot153b → Bool
+  | .keine => false
+  | .unternehmer => decide (tagNr tag.jahr tag.monat tag.tag ≤ tagNr 2019 6 30)
+  | .privatstiftungen eine => eine && decide (tagNr tag.jahr tag.monat tag.tag ≤ tagNr 2019 12 31)
+
+/-- § 153b Abs 1, 2 und 4: Sind die Voraussetzungen erfüllt? Anträge vor 2019 sind nicht erfasst (offen).
     @key p153b/abs1/satz1
     @key p153b/abs1/z1
     @key p153b/abs1/z2
@@ -303,10 +359,14 @@ def bao_einer153b (u : Unternehmer153b) : Wertung :=
     @key p153b/abs4/z3/strich3
     @key p153b/abs4/z4 -/
 def bao_voraussetzungen153b (a : Antrag153b) : Wertung :=
-  if !((a.unternehmerUgb || a.privatstiftungMehrheit) && a.inland) then .nein
+  if tagNr a.tag.jahr a.tag.monat a.tag.tag < tagNr 2019 1 1 then .offen
+  else if !((a.unternehmerUgb || a.privatstiftungMehrheit) && a.inland) then .nein
+  else if !bao_gruppeVollstaendig153b a.gruppenbezug a.alleGruppenmitglieder then .nein
+  else if !a.unternehmerUgb && !a.privatstiftungImGutachten then .nein
   else
     Wertung.und (a.verbund.foldl (fun w u => Wertung.und w (bao_jeder153b a.tag u)) .ja)
-      (a.verbund.foldl (fun w u => Wertung.oder w (bao_einer153b u)) .nein)
+      (Wertung.oder (Wertung.ofBool (bao_pilotOhneZ3 a.tag a.pilot))
+        (a.verbund.foldl (fun w u => Wertung.oder w (bao_einer153b u)) .nein))
 
 /-- Muster: großer Unternehmer im Inland. -/
 def bao_unternehmerMuster : Unternehmer153b :=
@@ -316,7 +376,8 @@ def bao_unternehmerMuster : Unternehmer153b :=
 /-- Muster: sein Antrag. -/
 def bao_antragMuster : Antrag153b :=
   { unternehmerUgb := true, privatstiftungMehrheit := false, inland := true, tag := ⟨2027, 3, 1⟩,
-    verbund := [bao_unternehmerMuster] }
+    verbund := [bao_unternehmerMuster], gruppenbezug := false, alleGruppenmitglieder := false,
+    privatstiftungImGutachten := false, pilot := .keine }
 
 /-- Ein kleiner Unternehmer, der selbst die Schwelle nicht erreicht. -/
 def bao_kleinMuster : Unternehmer153b := { bao_unternehmerMuster with umsatzVorjahr := 0, umsatzVorvorjahr := 0 }
@@ -326,7 +387,22 @@ theorem bao_antrag153b_grenzfaelle :
     bao_kleinMuster.umsatzVorjahr = 0 ∧ bao_kleinMuster.umsatzVorvorjahr = 0 ∧
     bao_voraussetzungen153b bao_antragMuster = .ja ∧
     bao_voraussetzungen153b { bao_antragMuster with unternehmerUgb := false } = .nein ∧
-    bao_voraussetzungen153b { bao_antragMuster with unternehmerUgb := false, privatstiftungMehrheit := true } = .ja ∧
+    bao_voraussetzungen153b { bao_antragMuster with
+      unternehmerUgb := false, privatstiftungMehrheit := true, privatstiftungImGutachten := true } = .ja ∧
+    bao_voraussetzungen153b { bao_antragMuster with unternehmerUgb := false, privatstiftungMehrheit := true } = .nein ∧
+    bao_voraussetzungen153b { bao_antragMuster with gruppenbezug := true } = .nein ∧
+    bao_voraussetzungen153b { bao_antragMuster with gruppenbezug := true, alleGruppenmitglieder := true } = .ja ∧
+    bao_voraussetzungen153b { bao_antragMuster with tag := ⟨2018, 12, 31⟩ } = .offen ∧
+    bao_voraussetzungen153b { bao_antragMuster with
+      tag := ⟨2019, 6, 30⟩, verbund := [bao_kleinMuster], pilot := .unternehmer } = .ja ∧
+    bao_voraussetzungen153b { bao_antragMuster with
+      tag := ⟨2019, 7, 1⟩, verbund := [bao_kleinMuster], pilot := .unternehmer } = .nein ∧
+    bao_voraussetzungen153b { bao_antragMuster with
+      tag := ⟨2019, 12, 31⟩, verbund := [bao_kleinMuster], pilot := .privatstiftungen true } = .ja ∧
+    bao_voraussetzungen153b { bao_antragMuster with
+      tag := ⟨2020, 1, 1⟩, verbund := [bao_kleinMuster], pilot := .privatstiftungen true } = .nein ∧
+    bao_voraussetzungen153b { bao_antragMuster with
+      tag := ⟨2019, 12, 31⟩, verbund := [bao_kleinMuster], pilot := .privatstiftungen false } = .nein ∧
     bao_voraussetzungen153b { bao_antragMuster with inland := false } = .nein ∧
     bao_voraussetzungen153b { bao_antragMuster with
       verbund := [{ bao_unternehmerMuster with fuehrtBuecher := false }] } = .nein ∧
@@ -345,12 +421,6 @@ theorem bao_antrag153b_grenzfaelle :
       [{ bao_unternehmerMuster with strafen := [{ rechtskraft := ⟨2025, 1, 1⟩, begangen := ⟨2024, 1, 1⟩ }] }] }
       = .nein := by decide
 
-/-- § 153b Abs 2 Satz 2: Gehört ein Unternehmer des Verbunds zu einer Gruppe nach § 9 KStG, muss der Antrag alle
-    inländischen Mitglieder und den Gruppenträger umfassen.
-    @key p153b/abs2/satz2 -/
-def bao_gruppeVollstaendig153b (inGruppe alleInlaendischenUndTraeger : Bool) : Bool :=
-  !inGruppe || alleInlaendischenUndTraeger
-
 /-- § 153b Abs 3: Zeitpunkt des Antrags ist die letzte Bestätigung über FinanzOnline; ohne alle Bestätigungen gibt es
     keinen.
     @key p153b/abs3/satz2
@@ -363,8 +433,8 @@ theorem bao_antragszeit_beispiele :
     bao_antragszeitpunkt [some 5, some 9, some 7] = some 9 ∧ bao_antragszeitpunkt [some 5, none] = none ∧
     bao_gruppeVollstaendig153b true true = true ∧ bao_gruppeVollstaendig153b true false = false ∧
     bao_gruppeVollstaendig153b false false = true ∧
-    bao_statt_aussenpruefung true true = true ∧ bao_statt_aussenpruefung false true = false ∧
-    bao_statt_aussenpruefung true false = false := by decide
+    bao_statt_aussenpruefung true 2028 2028 = true ∧ bao_statt_aussenpruefung true 2028 2027 = false ∧
+    bao_statt_aussenpruefung false 2028 2029 = false := by decide
 
 /-- § 153b Abs 5: Verbunden bei direkter oder indirekter Beteiligung von mehr als 50 % an Kapital und Stimmrechten oder
     bescheidmäßig festgestellter finanzieller Verbindung nach § 9 Abs 4 KStG.
@@ -372,25 +442,31 @@ theorem bao_antragszeit_beispiele :
 def bao_verbunden (kapitalUeberFuenfzig stimmenUeberFuenfzig kstgFestgestellt : Bool) : Bool :=
   (kapitalUeberFuenfzig && stimmenUeberFuenfzig) || kstgFestgestellt
 
-/-- § 153b Abs 7: Ist das Gutachten noch verwendbar? Spätestens nach drei Jahren zu erneuern, mit qualifizierter
-    Signatur oder Siegel. Verglichen werden Tage: `alterInTagen` seit dem Gutachten, `dreiJahre` Tage der drei Jahre.
+/-- § 153b Abs 7 und § 153f Abs 5: Ist das Gutachten noch verwendbar? Spätestens nach drei Jahren zu erneuern, bei
+    wesentlichen Veränderungen des Steuerkontrollsystems schon früher, mit qualifizierter Signatur oder Siegel. Ob es
+    auch plausibel ist, prüft das Finanzamt (nicht gerechnet).
     @key p153b/abs7/satz2 -/
-def bao_gutachtenAktuell (erstellt heute : Datum) (qualifiziert : Bool) : Bool :=
-  decide (tagNr heute.jahr heute.monat heute.tag ≤ tagNr (erstellt.jahr + 3) erstellt.monat erstellt.tag) && qualifiziert
+def bao_gutachtenAktuell (erstellt heute : Datum) (qualifiziert wesentlicheAenderung : Bool) : Bool :=
+  decide (tagNr heute.jahr heute.monat heute.tag ≤ tagNr (erstellt.jahr + 3) erstellt.monat erstellt.tag) &&
+    qualifiziert && !wesentlicheAenderung
 
 set_option maxRecDepth 100000 in
 theorem bao_verbunden_beispiele :
     bao_verbunden true true false = true ∧ bao_verbunden true false false = false ∧
     bao_verbunden false true false = false ∧ bao_verbunden false false true = true ∧
-    bao_gutachtenAktuell ⟨2025, 3, 1⟩ ⟨2028, 3, 1⟩ true = true ∧
-    bao_gutachtenAktuell ⟨2025, 3, 1⟩ ⟨2028, 3, 2⟩ true = false ∧
-    bao_gutachtenAktuell ⟨2025, 3, 1⟩ ⟨2026, 1, 1⟩ false = false := by decide
+    bao_gutachtenAktuell ⟨2025, 3, 1⟩ ⟨2028, 3, 1⟩ true false = true ∧
+    bao_gutachtenAktuell ⟨2025, 3, 1⟩ ⟨2028, 3, 2⟩ true false = false ∧
+    bao_gutachtenAktuell ⟨2025, 3, 1⟩ ⟨2026, 1, 1⟩ false false = false ∧
+    bao_gutachtenAktuell ⟨2025, 3, 1⟩ ⟨2026, 1, 1⟩ true true = false := by decide
 
 /-! ## Außenprüfung davor, Bescheid, Wirkungen (§§ 153c bis 153f) -/
 
-/-- § 153c: Ist vor dem Bescheid eine Außenprüfung nötig? Nur wenn innerhalb der letzten fünf Jahre keine erfolgt ist.
+/-- § 153c Abs 1 Satz 2: Ist vor dem Bescheid eine Außenprüfung durchzuführen? Wenn die Voraussetzungen des § 153b
+    vorliegen und nicht schon eine Außenprüfung für die letzten fünf Jahre vor der Antragstellung stattgefunden hat.
+    Maßgebend ist, für welche Jahre geprüft wurde, nicht wann; ist nur ein Teil geprüft, ist die Wertung offen.
     @key p153c/abs1/satz2 -/
-def bao_vorherigePruefung (letzteInnerhalbVonFuenf : Bool) : Bool := !letzteInnerhalbVonFuenf
+def bao_vorherigePruefung (voraussetzungen fuerLetzteFuenfJahreGeprueft : Wertung) : Wertung :=
+  Wertung.und voraussetzungen (Wertung.nicht fuerLetzteFuenfJahreGeprueft)
 
 /-- §§ 153c und 153d: Bescheid über die begleitende Kontrolle bei erfüllten Voraussetzungen und Zuverlässigkeit.
     @key p153c/abs2/satz1
@@ -403,13 +479,16 @@ def bao_bescheid153c (voraussetzungen zuverlaessig : Wertung) : Wertung := Wertu
 def bao_beginn153d (bescheidJahr : Nat) : Nat := bescheidJahr + 1
 
 theorem bao_bescheid153d_beispiele :
-    bao_vorherigePruefung true = false ∧ bao_vorherigePruefung false = true ∧
+    bao_vorherigePruefung .ja .ja = .nein ∧ bao_vorherigePruefung .ja .nein = .ja ∧
+    bao_vorherigePruefung .ja .offen = .offen ∧ bao_vorherigePruefung .nein .nein = .nein ∧
     bao_bescheid153c .ja .ja = .ja ∧ bao_bescheid153c .ja .offen = .offen ∧ bao_bescheid153c .nein .ja = .nein ∧
     bao_beginn153d 2027 = 2028 := by decide
 
-/-- § 153e: Die Lohnsteuerprüfung nach § 86 EStG ist nicht umfasst.
+/-- § 153e Abs 1: Umfasst sind die Pflichten in der Zuständigkeit des Finanzamtes für Großbetriebe, nicht die von der
+    Lohnsteuerprüfung nach § 86 EStG erfassten.
     @key p153e/abs1 -/
-def bao_umfasst153e (lohnsteuerpruefung : Bool) : Bool := !lohnsteuerpruefung
+def bao_umfasst153e (zustaendigFuerGrossbetriebe lohnsteuerpruefung : Bool) : Bool :=
+  zustaendigFuerGrossbetriebe && !lohnsteuerpruefung
 
 /-- § 153f Abs 1 und 2: Offenlegen ab Rechtskraft, was ein ernstliches Risiko betrifft und nicht unwesentliche
     Auswirkungen haben kann.
@@ -421,14 +500,14 @@ def bao_offenlegen153f (rechtskraeftig : Bool) (ernstlichesRisiko nichtUnwesentl
     @key p153f/abs4/satz1 -/
 def bao_besprechungenGenug (anzahl : Nat) : Bool := decide (4 ≤ anzahl)
 
-/-- § 153f: Der Prüfungsauftrag im Kontrolljahr braucht Zustimmung oder einen Grund der Z 1 bis 7 (verweist auf
+/-- § 153f Abs 2: Ab Rechtskraft darf eine Außenprüfung nur nach § 148 Abs 3a erfolgen (verweist auf
     `Aussenpruefung147.bao_auftragKontrolljahr`).
     @key p153f/abs2 -/
 def bao_auftrag153f (zustimmung : Bool) (grund : Option Aussenpruefung147.GrundAbs3a) : Bool :=
-  Aussenpruefung147.bao_auftragKontrolljahr zustimmung grund
+  Aussenpruefung147.bao_auftragKontrolljahr .aussenpruefung zustimmung grund == some true
 
 theorem bao_wirkungen153f_beispiele :
-    bao_umfasst153e false = true ∧ bao_umfasst153e true = false ∧
+    bao_umfasst153e true false = true ∧ bao_umfasst153e true true = false ∧ bao_umfasst153e false false = false ∧
     bao_offenlegen153f true .ja .ja = .ja ∧ bao_offenlegen153f false .ja .ja = .nein ∧
     bao_offenlegen153f true .nein .ja = .nein ∧ bao_offenlegen153f true .ja .offen = .offen ∧
     bao_besprechungenGenug 4 = true ∧ bao_besprechungenGenug 3 = false ∧
@@ -436,30 +515,53 @@ theorem bao_wirkungen153f_beispiele :
 
 /-! ## Ende (§ 153g) -/
 
+/-- Wer die Beendigung beantragt. -/
+inductive Antrag153g where
+  | keiner
+  /-- Ein einzelner Unternehmer; `inGruppe`: Er ist Gruppenträger oder inländisches Gruppenmitglied. -/
+  | einzelner (inGruppe : Bool)
+  /-- Alle Gruppenmitglieder samt Gruppenträger gemeinsam, aber nicht der ganze Verbund. -/
+  | gruppeGemeinsam
+  /-- Sämtliche Unternehmer des Kontrollverbunds. -/
+  | alle
+  deriving DecidableEq, Repr
+
 /-- Wie die Kontrolle endet. -/
 inductive Ende153g where
   /-- Dauert an. -/
   | dauertAn
-  /-- Endet mit dem letzten veranlagten Jahr. -/
+  /-- Endet für alle mit dem letzten veranlagten Jahr. -/
   | aufAntrag
+  /-- Der Bescheid ist für die Antragsteller abzuändern. -/
+  | fuerAntragstellerAbzuaendern
   /-- Kann von Amts wegen widerrufen werden (Ermessen). -/
   | widerrufMoeglich
   deriving DecidableEq, Repr
 
-/-- § 153g: Antrag aller (in der Gruppe nur gemeinsam) beendet; sonst kann von Amts wegen widerrufen werden, wenn die
+/-- § 153g: Der Antrag aller beendet; der Antrag eines einzelnen Unternehmers ändert den Bescheid insoweit ab, bei
+    Gruppenmitgliedern nur gemeinsam (Abs 4). Ohne wirksamen Antrag kann von Amts wegen widerrufen werden, wenn die
     Voraussetzungen wegfallen, Pflichten verletzt sind oder das Gutachten nicht plausibel ist.
     @key p153g/abs1/satz1
-    @key p153g/abs3/satz1 -/
-def bao_ende153g (antragAller : Bool) (voraussetzungenWeg pflichtverletzung gutachtenUnplausibel : Bool) : Ende153g :=
-  if antragAller then .aufAntrag
-  else if voraussetzungenWeg || pflichtverletzung || gutachtenUnplausibel then .widerrufMoeglich
-  else .dauertAn
+    @key p153g/abs2/satz1
+    @key p153g/abs3/satz1
+    @key p153g/abs4 -/
+def bao_ende153g (antrag : Antrag153g) (voraussetzungenWeg pflichtverletzung gutachtenUnplausibel : Bool) : Ende153g :=
+  match antrag with
+  | .alle => .aufAntrag
+  | .gruppeGemeinsam | .einzelner false => .fuerAntragstellerAbzuaendern
+  | .keiner | .einzelner true =>
+    if voraussetzungenWeg || pflichtverletzung || gutachtenUnplausibel then .widerrufMoeglich else .dauertAn
 
 theorem bao_beendigung153g_beispiele :
-    bao_ende153g true false false false = .aufAntrag ∧ bao_ende153g true true true true = .aufAntrag ∧
-    bao_ende153g false true false false = .widerrufMoeglich ∧ bao_ende153g false false true false = .widerrufMoeglich ∧
-    bao_ende153g false false false true = .widerrufMoeglich ∧ bao_ende153g false false false false = .dauertAn := by
-  decide
+    bao_ende153g .alle false false false = .aufAntrag ∧ bao_ende153g .alle true true true = .aufAntrag ∧
+    bao_ende153g (.einzelner false) false false false = .fuerAntragstellerAbzuaendern ∧
+    bao_ende153g .gruppeGemeinsam false false false = .fuerAntragstellerAbzuaendern ∧
+    bao_ende153g (.einzelner true) false false false = .dauertAn ∧
+    bao_ende153g (.einzelner true) false true false = .widerrufMoeglich ∧
+    bao_ende153g .keiner true false false = .widerrufMoeglich ∧
+    bao_ende153g .keiner false true false = .widerrufMoeglich ∧
+    bao_ende153g .keiner false false true = .widerrufMoeglich ∧
+    bao_ende153g .keiner false false false = .dauertAn := by decide
 
 /-! ## Übertragung an Angehörige (§§ 153h bis 153l) -/
 
@@ -485,15 +587,18 @@ theorem bao_uebertragung153h_grenzfaelle :
     @key p153i/abs3/satz2 -/
 def bao_antragForm153i (formGewahrt erklaerungUnterfertigt : Bool) : Bool := formGewahrt && erklaerungUnterfertigt
 
-/-- § 153j Abs 1: Geprüft werden die letzten drei Jahre vor dem Antrag, für die eine Erklärung eingereicht ist, außer
-    sie wurden schon geprüft.
+/-- § 153j Abs 2 Z 1: Geprüft werden die letzten drei Jahre vor dem Antrag, für die schon eine Abgabenerklärung abgegeben
+    worden ist, davon die schon geprüften nicht. Gesucht wird unter den zwanzig Jahren vor dem Antrag.
     @key p153j/abs2/z1 -/
 def bao_pruefungsjahre153j (mitErklaerung geprueft : Nat → Bool) (antragsjahr : Nat) : List Nat :=
-  [antragsjahr - 3, antragsjahr - 2, antragsjahr - 1].filter (fun j => mitErklaerung j && !geprueft j)
+  let letzte := (((List.range 20).map (fun i => antragsjahr - 1 - i)).filter mitErklaerung).take 3
+  (letzte.filter (fun j => !geprueft j)).reverse
 
 theorem bao_pruefungsjahre153j_grenzfaelle :
     bao_pruefungsjahre153j (fun _ => true) (fun _ => false) 2028 = [2025, 2026, 2027] ∧
-    bao_pruefungsjahre153j (fun j => j != 2027) (fun j => j == 2025) 2028 = [2026] ∧
+    bao_pruefungsjahre153j (fun j => j != 2027) (fun _ => false) 2028 = [2024, 2025, 2026] ∧
+    bao_pruefungsjahre153j (fun j => j != 2027) (fun j => j == 2025) 2028 = [2024, 2026] ∧
+    bao_pruefungsjahre153j (fun _ => false) (fun _ => false) 2028 = [] ∧
     bao_antragForm153i true true = true ∧ bao_antragForm153i true false = false ∧
     bao_antragForm153i false true = false := by decide
 
@@ -502,7 +607,7 @@ inductive Erledigung153j where
   | abweisungsbescheid | erledigt | offenesVerfahren
   deriving DecidableEq, Repr
 
-/-- Wie die Verlegung endet. -/
+/-- Wie die Begleitung der Unternehmensübertragung endet. -/
 inductive Ende153l where
   | dauertAn | mitLetzterErklaerung | aufAntragUebernehmer | vonAmtsWegenMoeglich
   deriving DecidableEq, Repr
@@ -541,6 +646,22 @@ theorem bao_ausnahme153h_beispiele :
     bao_vonPruefungAusgenommen153h .aufAntragUebernehmer true = false ∧
     bao_vonPruefungAusgenommen153h .vonAmtsWegenMoeglich true = false ∧
     bao_vonPruefungAusgenommen153h .dauertAn true = false := by decide
+
+/-- § 153h Abs 3 Satz 2: Für die Mitunternehmerschaft gilt § 148 Abs 3a sinngemäß: Nach Beendigung der Begleitung darf
+    für die umfassten Zeiträume ein Prüfungsauftrag nur nach Abs 3a erteilt werden. `none`: Die Vorschrift greift nicht.
+    @key p153h/abs3/satz2 -/
+def bao_auftragMitunternehmerschaft153h (ende : Ende153l) (zeitraumUmfasst zustimmung : Bool)
+    (grund : Option Aussenpruefung147.GrundAbs3a) : Option Bool :=
+  if ende == .mitLetzterErklaerung && zeitraumUmfasst then
+    Aussenpruefung147.bao_auftragKontrolljahr .aussenpruefung zustimmung grund
+  else none
+
+theorem bao_mitunternehmerschaft153h_beispiele :
+    bao_auftragMitunternehmerschaft153h .mitLetzterErklaerung true false none = some false ∧
+    bao_auftragMitunternehmerschaft153h .mitLetzterErklaerung true true none = some true ∧
+    bao_auftragMitunternehmerschaft153h .mitLetzterErklaerung true false (some .selbstanzeige) = some true ∧
+    bao_auftragMitunternehmerschaft153h .mitLetzterErklaerung false false none = none ∧
+    bao_auftragMitunternehmerschaft153h .aufAntragUebernehmer true false none = none := by decide
 
 /-- § 153i Abs 1: Kann der Antrag gestellt werden? Das Finanzamt Österreich muss für Antragsteller und alle Erwerber
     (und gegebenenfalls die Mitunternehmerschaft) zuständig sein.

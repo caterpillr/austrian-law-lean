@@ -664,6 +664,7 @@
       "hash_stand": "2026-12-20",
       "dateien": [
         "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean",
+        "AustrianLawLean/BAO/BegleitendeKontrolle153a.lean",
         "AustrianLawLean/BAO/Gemeinnuetzigkeit34.lean"
       ]
     },
@@ -2068,6 +2069,9 @@
         "AustrianLawLean/BAO/Erklaerung133.lean"
       ],
       "historisch": [
+        "NOR12043908",
+        "NOR40047409",
+        "NOR40104658",
         "NOR40254849"
       ]
     },

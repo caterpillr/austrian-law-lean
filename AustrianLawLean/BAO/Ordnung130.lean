@@ -22,7 +22,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Nicht abgefragt.
+VwGH-Rechtssätze, Suche am 26. Dezember 2026 nach der Norm (§ 131 BAO: 120 Treffer, § 132 BAO: 32 Treffer, je die ersten zehn gesehen;
+Entscheidungstexte nicht durchsucht). Zu § 132b nicht gesucht.
+
+* **Lieferscheine** (VwGH 2000/14/0113, `ECLI:AT:VWGH:2003:2000140113.X05`): »Lieferscheine (bzw entsprechende Durchschriften) gehören zu
+  den von der Aufbewahrungspflicht iSd § 132 Abs 1 BAO umfassten Unterlagen.«
+* **Grundaufzeichnungen** (VwGH Ra 2019/13/0118, `ECLI:AT:VWGH:2021:RA2019130118.L01`): »Schon die Nichtaufbewahrung dieser
+  Abrechnungsbelege ("Grundaufzeichnungen") begründet damit die Schätzungsberechtigung.« Die Schätzung selbst (§ 184) ist hier nicht
+  modelliert.
 
 ## Annahmen
 

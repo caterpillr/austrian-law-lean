@@ -44,6 +44,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfrage am 26. Dezember 2026: `ris.py judikatur "BAO §144" --gericht Vwgh` (11 Treffer, zehn gelesen; nur Rechtssätze).
 §§ 145 bis 146b und 154 bis 157 nicht abgefragt.
+(`Akt144` rechnet nur § 144.)
 * **VwGH 2008/13/0243** (ECLI:AT:VWGH:2012:2008130243.X01): »Eine Nachschau nach § 144 BAO dient eher nur der äußeren Kontrolle«.
 * **VwGH Ra 2016/15/0030** (ECLI:AT:VWGH:2018:RA2016150030.L02): »Zu den abgabenrechtlichen Pflichten, die mittels Zwangsstrafe erzwungen werden dürfen, gehört auch die Duldung einer Nachschau iSd § 144 BAO«.
 * **VwGH 85/14/0007** (ECLI:AT:VWGH:1986:1985140007.X03): »Er ist aber ohne Beschlagnahme nicht verpflichtet, die Gewahrsame darüber aufzugeben.« — Die Befugnis des § 144 Abs 2 reicht nicht zur Mitnahme (`Akt144.unterlagenMitnehmen`).
@@ -59,7 +60,7 @@ Abfrage am 26. Dezember 2026: `ris.py judikatur "BAO §144" --gericht Vwgh` (11 
 
 ## Annahmen
 
-* Die Zweiwochenfrist des § 156 Abs 3 läuft ab der Anordnung der Verwahrung; wovon an sie rechnet, sagt der Text nicht.
+* Der Tag, ab dem die Zweiwochenfrist des § 156 Abs 3 läuft, ist Eingabe; der Text nennt ihn nicht.
 * Die Frage der Hausdurchsuchung (FinStrG, Hausrechtsgesetz) ist nicht Gegenstand; ‚nicht in § 144‘ heißt nicht
   ‚unzulässig‘.
 * ‚Grund zur Annahme‘, ‚auf andere Weise nicht feststellbar‘, ‚Vermutung‘, ‚Unzuverlässigkeit‘, ‚unverhältnismäßige Kosten‘
@@ -119,16 +120,24 @@ theorem bao_befugnis144_grenzfaelle :
     bao_erlaubt144 .einsichtNehmen = true ∧ bao_erlaubt144 .durchsuchen = false ∧
     bao_erlaubt144 .unterlagenMitnehmen = false := by decide
 
-/-- § 145: Nachschau für Verbrauchsteuern und Ein- und Ausgangsabgaben bei Vermutung nicht versteuerter Gegenstände
-    oder wo die Gegenstände unter amtlicher Aufsicht stehen.
+/-- § 145: Nachschau bei vermuteten unversteuerten Gegenständen (für Zwecke der Verbrauchsteuern sowie der Eingangs- und
+    Ausgangsabgaben) oder wo Gegenstände unter amtlicher Aufsicht stehen. Abs 1 sagt ‚auch dann‘: Die Vermutung genügt,
+    ihr Fehlen schließt nichts aus. `none`: § 145 sagt zu diesem Fall nichts (§ 144 bleibt).
     @key p145/abs1
     @key p145/abs2 -/
-def bao_nachschau145 (unterAmtlicherAufsicht : Bool) (vermutungUnversteuert : Wertung) : Wertung :=
-  if unterAmtlicherAufsicht then .ja else vermutungUnversteuert
+def bao_nachschau145 (zweckVerbrauchOderEinAusgang unterAmtlicherAufsicht : Bool) (vermutungUnversteuert : Wertung) :
+    Option Wertung :=
+  if unterAmtlicherAufsicht then some .ja
+  else if !zweckVerbrauchOderEinAusgang then none
+  else match vermutungUnversteuert with
+    | .ja => some .ja
+    | .offen => some .offen
+    | .nein => none
 
 theorem bao_nachschau145_beispiele :
-    bao_nachschau145 true .nein = .ja ∧ bao_nachschau145 false .ja = .ja ∧ bao_nachschau145 false .nein = .nein ∧
-    bao_nachschau145 false .offen = .offen := by decide
+    bao_nachschau145 false true .nein = some .ja ∧ bao_nachschau145 true false .ja = some .ja ∧
+    bao_nachschau145 true false .nein = none ∧ bao_nachschau145 true false .offen = some .offen ∧
+    bao_nachschau145 false false .ja = none := by decide
 
 /-- Pflichten bei der Nachschau (§ 146). -/
 inductive Pflicht146 where
@@ -177,17 +186,28 @@ structure Kontrolle146b where
   zuwiderhandlungAnzunehmen : Wertung
   /-- Die Person ist anwesend. -/
   anwesend : Bool
-  /-- Sie wurde von der Feststellung in Kenntnis gesetzt. -/
-  informiert : Bool
   deriving Repr
 
 /-- § 146b Abs 1: Darf die Identität festgestellt werden? Nur Bundesorgane in der Aufsicht, bei Verdacht gegen die Person;
-    Abs 2 Satz 1 und 3: in ihrer Anwesenheit und mit Information.
+    Abs 2 Satz 1: in ihrer Anwesenheit.
     @key p146b/abs1
-    @key p146b/abs2/satz1
-    @key p146b/abs2/satz3 -/
+    @key p146b/abs2/satz1 -/
 def bao_identitaetsfeststellung (k : Kontrolle146b) : Wertung :=
-  if k.bundesorgan && k.inAufsicht && k.anwesend && k.informiert then k.zuwiderhandlungAnzunehmen else .nein
+  if k.bundesorgan && k.inAufsicht && k.anwesend then k.zuwiderhandlungAnzunehmen else .nein
+
+/-- Was die Organe bei der Identitätsfeststellung zu tun haben. -/
+inductive Organpflicht146b where
+  | namenErfassen | geburtsdatumErfassen | wohnanschriftErfassen | inKenntnisSetzen | verlaesslichVorgehen
+  deriving DecidableEq, Repr
+
+/-- § 146b Abs 2: Die Pflichten der Organe, wenn die Feststellung zulässig ist. Die Information ist eine Pflicht der
+    Organe; der Text knüpft an ihr Unterbleiben keine Rechtsfolge. `none`: Zulässigkeit offen.
+    @key p146b/abs2/satz3 -/
+def bao_pflichtenOrgane146b (k : Kontrolle146b) : Option (List Organpflicht146b) :=
+  match bao_identitaetsfeststellung k with
+  | .ja => some [.namenErfassen, .geburtsdatumErfassen, .wohnanschriftErfassen, .inKenntnisSetzen, .verlaesslichVorgehen]
+  | .nein => some []
+  | .offen => none
 
 /-- § 146b Abs 2 Satz 4: Der Betroffene muss mitwirken und die Durchsetzung dulden, wenn die Feststellung zulässig ist.
     @key p146b/abs2/satz4 -/
@@ -195,16 +215,18 @@ def bao_mitwirkung146b (k : Kontrolle146b) : Wertung := bao_identitaetsfeststell
 
 /-- Muster: Bundesorgan in der Aufsicht, anwesende und informierte Person. -/
 def bao_kontrolleMuster : Kontrolle146b :=
-  { bundesorgan := true, inAufsicht := true, zuwiderhandlungAnzunehmen := .ja, anwesend := true, informiert := true }
+  { bundesorgan := true, inAufsicht := true, zuwiderhandlungAnzunehmen := .ja, anwesend := true }
 
 theorem bao_identitaet146b_beispiele :
     bao_identitaetsfeststellung bao_kontrolleMuster = .ja ∧
     bao_identitaetsfeststellung { bao_kontrolleMuster with bundesorgan := false } = .nein ∧
     bao_identitaetsfeststellung { bao_kontrolleMuster with inAufsicht := false } = .nein ∧
     bao_identitaetsfeststellung { bao_kontrolleMuster with anwesend := false } = .nein ∧
-    bao_identitaetsfeststellung { bao_kontrolleMuster with informiert := false } = .nein ∧
     bao_identitaetsfeststellung { bao_kontrolleMuster with zuwiderhandlungAnzunehmen := .nein } = .nein ∧
-    bao_mitwirkung146b { bao_kontrolleMuster with zuwiderhandlungAnzunehmen := .offen } = .offen := by decide
+    bao_mitwirkung146b { bao_kontrolleMuster with zuwiderhandlungAnzunehmen := .offen } = .offen ∧
+    (bao_pflichtenOrgane146b bao_kontrolleMuster).map List.length = some 5 ∧
+    bao_pflichtenOrgane146b { bao_kontrolleMuster with anwesend := false } = some [] ∧
+    bao_pflichtenOrgane146b { bao_kontrolleMuster with zuwiderhandlungAnzunehmen := .offen } = none := by decide
 
 /-! ## Besondere Überwachung (§§ 154 bis 156) -/
 
@@ -269,13 +291,15 @@ inductive Sicherung156 where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 156 Abs 1 und 2: Die Behörde kann Verwahrung anordnen (Ermessen); mit Gewahrsame durch Bescheid; bei
-    unverhältnismäßigen Kosten Verfügungsverbot an den Gewahrsamen.
+/-- § 156 Abs 1 und 2: Bei verbrauchsteuerpflichtigen Gegenständen ungeklärter Herkunft oder Erwerbs kann die Behörde
+    Verwahrung anordnen (Ermessen); mit Gewahrsame durch Bescheid; bei unverhältnismäßigen Kosten Verfügungsverbot an den
+    Gewahrsamen.
     @key p156/abs1/satz1
     @key p156/abs1/satz2
     @key p156/abs2 -/
-def bao_sicherung156 (herkunftUngeklaert gewahrsam : Bool) (kostenUnverhaeltnismaessig : Wertung) : Sicherung156 :=
-  if !herkunftUngeklaert then .keine
+def bao_sicherung156 (verbrauchsteuerpflichtig herkunftOderErwerbUngeklaert gewahrsam : Bool)
+    (kostenUnverhaeltnismaessig : Wertung) : Sicherung156 :=
+  if !(verbrauchsteuerpflichtig && herkunftOderErwerbUngeklaert) then .keine
   else if !gewahrsam then .verwahrung
   else match kostenUnverhaeltnismaessig with
     | .ja => .verfuegungsverbot
@@ -283,21 +307,23 @@ def bao_sicherung156 (herkunftUngeklaert gewahrsam : Bool) (kostenUnverhaeltnism
     | .offen => .offen
 
 theorem bao_sicherung156_beispiele :
-    bao_sicherung156 false true .nein = .keine ∧ bao_sicherung156 true false .ja = .verwahrung ∧
-    bao_sicherung156 true true .nein = .verwahrungsbescheid ∧ bao_sicherung156 true true .ja = .verfuegungsverbot ∧
-    bao_sicherung156 true true .offen = .offen := by decide
+    bao_sicherung156 true false true .nein = .keine ∧ bao_sicherung156 false true true .nein = .keine ∧
+    bao_sicherung156 true true false .ja = .verwahrung ∧ bao_sicherung156 true true true .nein = .verwahrungsbescheid ∧
+    bao_sicherung156 true true true .ja = .verfuegungsverbot ∧ bao_sicherung156 true true true .offen = .offen := by
+  decide
 
-/-- § 156 Abs 3: Sind die Maßnahmen aufzuheben? Nach Nachweis der Entrichtung, oder wenn nicht binnen zwei Wochen ab
-    Anordnung die Beschlagnahme angeordnet wird.
+/-- § 156 Abs 3: Sind die Maßnahmen aufzuheben? Nach Nachweis der Entrichtung, oder wenn nicht binnen zwei Wochen die
+    Beschlagnahme angeordnet wird. `fristbeginn` ist der Tag, ab dem die zwei Wochen laufen; der Text nennt ihn nicht, er
+    ist Eingabe.
     @key p156/abs3 -/
-def bao_aufhebung156 (k : Kalender) (angeordnet : Datum) (entrichtungNachgewiesen : Bool)
+def bao_aufhebung156 (k : Kalender) (fristbeginn : Datum) (entrichtungNachgewiesen : Bool)
     (beschlagnahme : Option Tag) (stichtag : Tag) : Bool :=
   entrichtungNachgewiesen ||
     (match beschlagnahme with
-     | some t => decide (fristEnde k (.wochen 2) angeordnet < t)
-     | none => decide (fristEnde k (.wochen 2) angeordnet < stichtag))
+     | some t => decide (fristEnde k (.wochen 2) fristbeginn < t)
+     | none => decide (fristEnde k (.wochen 2) fristbeginn < stichtag))
 
-/-- Anordnung Montag 1. März 2027: zwei Wochen enden Montag 15. März. Beschlagnahme am 15. März hält, am 16. März zu spät. -/
+/-- Fristbeginn Montag 1. März 2027: zwei Wochen enden Montag 15. März. Beschlagnahme am 15. März hält, am 16. März zu spät. -/
 theorem bao_verwahrung156_grenzfaelle :
     bao_aufhebung156 kalender2026 ⟨2027, 3, 1⟩ false (some (tagNr 2027 3 15)) (tagNr 2027 4 1) = false ∧
     bao_aufhebung156 kalender2026 ⟨2027, 3, 1⟩ false (some (tagNr 2027 3 16)) (tagNr 2027 4 1) = true ∧

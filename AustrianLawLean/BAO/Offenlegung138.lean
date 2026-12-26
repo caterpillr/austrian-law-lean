@@ -1,3 +1,5 @@
+import AustrianLawLean.BAO.HaftungUndNachfolge12
+import AustrianLawLean.BAO.Vertretung80
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -32,6 +34,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfragen am 26. Dezember 2026, jeweils `ris.py judikatur "BAO §…" --gericht Vwgh`, nur Rechtssätze: § 138 (122 Treffer,
 zehn gelesen), § 139 (5 Treffer, alle gelesen), § 141 (2, alle), § 143 (41, zehn). Entscheidungstexte und andere Gerichte
 nicht durchsucht.
+* **VwGH Ra 2019/13/0122** (ECLI:AT:VWGH:2020:RA2019130122.L03): »Eine Auskunftsperson kann sowohl in eigener Sache als auch über nicht ihre Abgabepflicht betreffende Umstände befragt werden«.
 * **VwGH 2012/15/0041** (ECLI:AT:VWGH:2015:2012150041.X01): »Eine bloße Glaubhaftmachung dieser Voraussetzungen gemäß § 138 Abs. 1 BAO reicht daher für die Abzugsfähigkeit der Aufwendungen (Ausgaben) nicht aus« — verlangt eine Abgabenvorschrift Nachweis (hier § 20 Abs 1 Z 3 EStG), gilt das Beweismaß der Glaubhaftmachung nicht (`bao_beweismass`, Eingabe `nachweisVorgeschrieben`).
 * **VwGH Ra 2024/15/0065** (ECLI:AT:VWGH:2026:RA2024150065.L01): »Durch das bloße "Anbieten" der Einschau in ein umfassendes Dokumentenmanagementsystem wird der Aufforderung zur Vorlage von Belegen und damit der Nachweispflicht nicht nachgekommen«.
 * **VwGH 82/13/0106** (ECLI:AT:VWGH:1983:1982130106.X01): »dann ist die weitere Verletzung der Pflicht zur Erstattung einer Anzeige nach § 139 BAO nur mehr eine straflose Nachtat« — nach vorsätzlicher Hinterziehung durch die Erklärung (§ 33 Abs 1 FinStrG); das Modell rechnet nur die Anzeigepflicht, keine Strafbarkeit.
@@ -43,7 +46,8 @@ nicht durchsucht.
 
 * **Wer nachträglich vor Ablauf der Verjährung erkennt, dass er der Offenlegungspflicht nicht entsprochen hat und dass
   Abgaben verkürzt wurden oder werden können, muss unverzüglich anzeigen (`bao_anzeige139_grenzfaelle`).** Das gilt auch
-  für Abfuhrpflichtige und Zahler gegen Verrechnung (§ 140).
+  für Abfuhrpflichtige und Zahler gegen Verrechnung (§ 140), für Vertreter und Vermögensverwalter (§ 80) und für
+  Gesamtrechtsnachfolger (§ 19).
 * **Verlangt die Behörde Beweis, genügt Glaubhaftmachung nur, wenn der Beweis nicht zumutbar ist (`bao_beweismass_grenzfaelle`).**
 
 ## Annahmen
@@ -51,6 +55,9 @@ nicht durchsucht.
 * Die Verjährungsfrist wird nicht hier gerechnet; ihr letzter Tag ist Eingabe (siehe `BAO.Verjaehrung`). Erkannt ‚vor
   dem Ablauf‘ heißt an diesem Tag oder davor.
 * Die Anzeige nach § 139 ist keine Selbstanzeige nach § 29 FinStrG; deren Voraussetzungen rechnet `FinStrG.Selbstanzeige`.
+* Vertreter und Vermögensverwalter haben die Pflichten der Vertretenen (§ 80 Abs 1 und 2, `BAO.Vertretung80`), beim
+  Gesamtrechtsnachfolger gehen sie über (§ 19, `BAO.HaftungUndNachfolge12`). Für andere Personen sagen die §§ 139 bis
+  141 nichts Ausschließendes; das Modell gibt offen.
 * Ob Unterlagen ‚von Bedeutung‘ oder ein Beweis ‚zumutbar‘ ist, ist eine Wertung.
 
 ## Nicht modelliert
@@ -120,15 +127,22 @@ inductive Person139 where
   | abfuhrpflichtiger
   /-- Zur Zahlung gegen Verrechnung mit der Abgabenbehörde verpflichtet. -/
   | verrechnungszahler
+  /-- Vertreter oder Vermögensverwalter (§ 80), mit Angabe, wen er vertritt. -/
+  | vertreter (fuer : Vertretung80.Vertretener)
+  /-- Nachfolger nach § 19, mit Angabe des Vorgangs. -/
+  | nachfolger (vorgang : HaftungUndNachfolge12.Nachfolgevorgang)
   /-- Niemand von diesen. -/
   | sonstiger
   deriving DecidableEq, Repr
 
-/-- § 140: Gelten die §§ 119 und 139?
+/-- § 140 (mit §§ 19 und 80): Treffen die Pflichten der §§ 119 und 139 die Person? Offen, wo keine dieser Vorschriften
+    sie nennt.
     @key p140/t1 -/
-def bao_offenlegungGilt : Person139 → Bool
-  | .sonstiger => false
-  | _ => true
+def bao_offenlegungGilt : Person139 → Wertung
+  | .abgabepflichtiger | .abfuhrpflichtiger | .verrechnungszahler => .ja
+  | .vertreter fuer => if Vertretung80.pflichttraeger fuer == .nichtGeregelt then .offen else .ja
+  | .nachfolger v => if (HaftungUndNachfolge12.bao_uebergang19 v).isSome then .ja else .offen
+  | .sonstiger => .offen
 
 /-- Was die Anzeigepflicht auslöst. -/
 structure Erkenntnis139 where
@@ -149,10 +163,11 @@ structure Erkenntnis139 where
 /-- § 139: Ist unverzüglich Anzeige zu erstatten? Erkennen nach der Erklärung vor Ablauf der Verjährung.
     @key p139/t1 -/
 def bao_anzeigepflicht139 (e : Erkenntnis139) : Wertung :=
-  if bao_offenlegungGilt e.wer && e.nichtEntsprochen && (e.verkuerzt || e.kannVerkuerzen) then
-    match e.verjaehrungsEnde with
-    | none => .offen
-    | some v => Wertung.ofBool (decide (e.erkannt ≤ v))
+  if e.nichtEntsprochen && (e.verkuerzt || e.kannVerkuerzen) then
+    Wertung.und (bao_offenlegungGilt e.wer)
+      (match e.verjaehrungsEnde with
+       | none => .offen
+       | some v => Wertung.ofBool (decide (e.erkannt ≤ v)))
   else .nein
 
 /-- Muster: Abgabepflichtiger, Verkürzung möglich, Verjährung bis Tag 100. -/
@@ -170,7 +185,13 @@ theorem bao_anzeige139_grenzfaelle :
     bao_anzeigepflicht139 { bao_erkenntnisMuster with kannVerkuerzen := false, verkuerzt := true } = .ja ∧
     bao_anzeigepflicht139 { bao_erkenntnisMuster with wer := .abfuhrpflichtiger } = .ja ∧
     bao_anzeigepflicht139 { bao_erkenntnisMuster with wer := .verrechnungszahler } = .ja ∧
-    bao_anzeigepflicht139 { bao_erkenntnisMuster with wer := .sonstiger } = .nein := by decide
+    bao_anzeigepflicht139 { bao_erkenntnisMuster with wer := .sonstiger } = .offen ∧
+    bao_anzeigepflicht139 { bao_erkenntnisMuster with wer := .vertreter .juristischePerson } = .ja ∧
+    bao_anzeigepflicht139 { bao_erkenntnisMuster with wer := .vertreter .verwaltetesVermoegen } = .ja ∧
+    bao_anzeigepflicht139 { bao_erkenntnisMuster with wer := .vertreter .sonst } = .offen ∧
+    bao_anzeigepflicht139 { bao_erkenntnisMuster with wer := .nachfolger .gesamtrechtsnachfolge } = .ja ∧
+    bao_anzeigepflicht139 { bao_erkenntnisMuster with wer := .nachfolger .einzelrechtsnachfolge } = .offen ∧
+    bao_anzeigepflicht139 { bao_erkenntnisMuster with wer := .sonstiger, erkannt := 101 } = .nein := by decide
 
 /-! ## Hilfeleistung bei Amtshandlungen (§§ 141, 142) -/
 
@@ -182,15 +203,21 @@ inductive Person141 where
   | haftungspflichtigerMitAbfuhr
   /-- Zur Zahlung gegen Verrechnung verpflichtet. -/
   | verrechnungszahler
+  /-- Vertreter oder Vermögensverwalter (§ 80). -/
+  | vertreter (fuer : Vertretung80.Vertretener)
+  /-- Nachfolger nach § 19. -/
+  | nachfolger (vorgang : HaftungUndNachfolge12.Nachfolgevorgang)
   /-- Sonstige Person. -/
   | sonstiger
   deriving DecidableEq, Repr
 
-/-- § 141 Abs 1 und 2: Treffen die Pflichten die Person?
+/-- § 141 Abs 1 und 2 (mit §§ 19 und 80): Treffen die Pflichten die Person?
     @key p141/abs2 -/
-def bao_mitwirkt141 : Person141 → Bool
-  | .sonstiger => false
-  | _ => true
+def bao_mitwirkt141 : Person141 → Wertung
+  | .abgabepflichtiger | .haftungspflichtigerMitAbfuhr | .verrechnungszahler => .ja
+  | .vertreter fuer => if Vertretung80.pflichttraeger fuer == .nichtGeregelt then .offen else .ja
+  | .nachfolger v => if (HaftungUndNachfolge12.bao_uebergang19 v).isSome then .ja else .offen
+  | .sonstiger => .offen
 
 /-- Welche Räume. -/
 inductive Raum where
@@ -203,7 +230,7 @@ inductive Raum where
     Arbeitszeit, für die Durchführung der Amtshandlung; `none`: § 141 sagt dazu nichts.
     @key p141/abs1/satz2 -/
 def bao_betretenDulden (p : Person141) (r : Raum) (inUeblicherZeit fuerDieAmtshandlung : Bool) : Option Bool :=
-  if !bao_mitwirkt141 p || r == .anderer then none
+  if bao_mitwirkt141 p != .ja || r == .anderer then none
   else some (inUeblicherZeit && fuerDieAmtshandlung)
 
 /-- Pflichten nach § 141 Abs 1. -/
@@ -214,8 +241,9 @@ inductive Mitwirkung where
 /-- § 141 Abs 1: Was eine mitwirkungspflichtige Person zu leisten hat (Raum und Hilfsmittel unentgeltlich).
     @key p141/abs1/satz1
     @key p141/abs1/satz2 -/
-def bao_pflichten141 (p : Person141) : List Mitwirkung :=
-  if bao_mitwirkt141 p then [.amtshandlungErmoeglichen, .auskunftErteilen, .raumStellen, .hilfsmittelStellen] else []
+def bao_pflichten141 (p : Person141) : Option (List Mitwirkung) :=
+  if bao_mitwirkt141 p == .ja then some [.amtshandlungErmoeglichen, .auskunftErteilen, .raumStellen, .hilfsmittelStellen]
+  else none
 
 theorem bao_betreten141_beispiele :
     bao_betretenDulden .abgabepflichtiger .geschaeftsraum true true = some true ∧
@@ -224,7 +252,11 @@ theorem bao_betreten141_beispiele :
     bao_betretenDulden .haftungspflichtigerMitAbfuhr .grundstueck true true = some true ∧
     bao_betretenDulden .abgabepflichtiger .anderer true true = none ∧
     bao_betretenDulden .sonstiger .geschaeftsraum true true = none ∧
-    bao_pflichten141 .sonstiger = [] ∧ (bao_pflichten141 .abgabepflichtiger).length = 4 := by decide
+    bao_betretenDulden (.vertreter .juristischePerson) .geschaeftsraum true true = some true ∧
+    bao_betretenDulden (.nachfolger .gesamtrechtsnachfolge) .geschaeftsraum true true = some true ∧
+    bao_betretenDulden (.vertreter .sonst) .geschaeftsraum true true = none ∧
+    bao_pflichten141 .sonstiger = none ∧ (bao_pflichten141 .abgabepflichtiger).map List.length = some 4 ∧
+    bao_mitwirkt141 (.nachfolger .einzelrechtsnachfolge) = .offen := by decide
 
 /-- Pflichten der Betriebe unter amtlicher Aufsicht (§ 142). -/
 inductive Aufsichtspflicht where

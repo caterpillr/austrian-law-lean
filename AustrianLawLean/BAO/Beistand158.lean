@@ -53,6 +53,7 @@ Zitate:
 * **§ 158 Abs 4g Z 3 BAO:** „Beurteilung von Vorfragen;“
 * **§ 158 Abs 4g Z 4 BAO:** „Einhebung, Sicherung und Einbringung von Abgaben und von nach dem FinStrG festgesetzten Geldstrafen, Wertersätzen, Kosten des Strafverfahrens sowie Zwangs- und Ordnungsstrafen;“
 * **§ 158 Abs 4g Z 5 BAO:** „Vorbereitung der Geltendmachung einer Haftung.“
+* **§ 158 Abs 4h Satz 1 BAO** (`NOR40279882`, ab 1. Jänner 2027): „Der Bundesminister für Justiz ist verpflichtet, spätestens am ersten Werktag nach der Grundbuchseintragung dem Bundesminister für Finanzen zum Zweck der Erhebung von Abgaben einschließlich des automationsunterstützten Risikomanagements über eine elektronische Schnittstelle Änderungen von Grundbuchseintragungen im Sinn des § 80 Abs. 5 Z 1 BewG 1955 oder von Pfandrechten, vorbehaltenen Pfandrechten oder Wohnungseigentum in strukturierter Form mitzuteilen.“
 * **§ 158 Abs 5 BAO:** „Die Vorschriften zum Schutz des Brief-, Post- und Fernmeldegeheimnisses bleiben unberührt.“
 * **§ 159 Satz 1 BAO:** „§ 158 Abs. 1 gilt auch für Ersuchschreiben an Notare, soweit sich das Ersuchen auf die Tätigkeit der Notare im Rahmen ihres gesetzlichen Wirkungskreises als Gerichtskommissäre oder auf Notariatsakte mit Ausnahme der noch nicht kundgemachten letztwilligen Anordnungen bezieht.“
 * **§ 159 Satz 2 BAO:** „Die Beantwortung solcher Ersuchschreiben darf nicht mit dem Hinweis auf gesetzliche Verpflichtungen zur Verschwiegenheit abgelehnt werden.“
@@ -66,10 +67,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfragen am 26. Dezember 2026, jeweils `ris.py judikatur "BAO §…" --gericht Vwgh`, nur Rechtssätze, die ersten zehn
-gelesen: § 158 (2 Treffer, beide ohne Bezug zu den Regeln hier), § 160 (15 Treffer). Entscheidungstexte und andere Gerichte nicht durchsucht.
+Abfragen am 26. Dezember 2026, jeweils `ris.py judikatur "BAO §…" --gericht …`, nur Rechtssätze: § 158 VwGH (2 Treffer,
+beide ohne Bezug zu den Regeln hier), § 160 VwGH (15 Treffer, zehn gelesen) und OGH/OLG/LG (11 Treffer, ausgewählte
+gelesen). § 159 nicht abgefragt, Entscheidungstexte nicht durchsucht.
 * **VwGH 89/16/0211** (ECLI:AT:VWGH:1990:1989160211.X02): »kein Bescheid, sondern eine bloße, der Rechtskraft nicht fähige Mitteilung an das Grundbuchsgericht« (zur Unbedenklichkeitsbescheinigung).
 * **VwGH 93/16/0031** (ECLI:AT:VWGH:1995:1993160031.X01): »Stellt die Abgabenbehörde zunächst eine Unbedenklichkeitsbescheinigung aus, so ist sie dennoch berechtigt, nachträglich Grunderwerbsteuer vorzuschreiben«.
+* **OGH RS0122483** (6 Ob 146/06y, ECLI:AT:OGH0002:2007:RS0122483): »Die Löschung der in ihrem Heimatstaat rechtlich nicht mehr bestehenden ausländischen Gesellschaft setzt nicht das Vorliegen der Unbedenklichkeitsbescheinigung nach §160 Abs 3 BAO voraus.«
+* **OGH RS0130134** (6 Ob 230/14p, ECLI:AT:OGH0002:2015:RS0130134): »diesem Antrag ist zwingend eine Unbedenklichkeitsbescheinigung des zuständigen Finanzamtes beizulegen« (Löschung der Privatstiftung).
+* **OGH RS0119024** (5 Ob 281/03i, ECLI:AT:OGH0002:2004:RS0119024): »Bei Identität des Rechtsträgers kommt ein Erwerbsvorgang nicht zustande.« — ob ein Erwerb zugrunde liegt, ist Eingabe.
+* **OGH RS0004542** (ECLI:AT:OGH0002:1977:RS0004542): »Dem Antrag auf Einverleibung des Eigentumsrechtes an einer Liegenschaft nach §350 EO kann nur dann stattgegeben werden, wenn eine Unbedenklichkeitsbescheinigung des Finanzamtes vorgelegt wird.«
 
 ## Befunde
 
@@ -81,13 +87,15 @@ gelesen: § 158 (2 Treffer, beide ohne Bezug zu den Regeln hier), § 160 (15 Tre
 
 ## Annahmen
 
+* Welche Gesellschaft der § 160 Abs 3 nennt, folgt der Rechtsform; für die Europäische Gesellschaft, die der Text nicht
+  nennt, sagt das Modell nichts. Die Flexible Kapitalgesellschaft gibt es erst ab 2024; davor ist die Frage nicht
+  gestellt.
 * ‚Werktag‘ im Abs 4h kann den Samstag einschließen oder nicht; führen die Lesarten zu Verschiedenem, sagt das Modell
   offen.
 
 ## Nicht modelliert
 
-* Protokollierung von Abfragen: § 158 selbst nennt keine. Die übrigen Übermittlungen der Abs 4a bis 4g sind als Pflichten
-  der jeweiligen Stelle nur mit ihrem Empfänger erfasst, nicht mit Inhalt und Takt.
+* Protokollierung von Abfragen: § 158 selbst nennt keine. Die Übermittlungen der Abs 4a bis 4f sind nicht erfasst.
 
 @nicht-modelliert p160/abs1/satz3: Nur die Anmerkung, dass Abs 2 aufgehoben ist.
 
@@ -97,7 +105,7 @@ gelesen: § 158 (2 Treffer, beide ohne Bezug zu den Regeln hier), § 160 (15 Tre
 
 @nicht-modelliert p158/abs5: Vorbehalt des Brief-, Post- und Fernmeldegeheimnisses.
 
-@nicht-modelliert p158/abs4a, p158/abs4b, p158/abs4c, p158/abs4d, p158/abs4e, p158/abs4f, p158/abs4g: Übermittlungs- und Einsichtsvorschriften zwischen Behörden; kein Anspruch und keine Frist für Personen.
+@nicht-modelliert p158/abs4a, p158/abs4b, p158/abs4c, p158/abs4d, p158/abs4e, p158/abs4f: Übermittlungspflichten anderer Stellen an das Finanzministerium und Ermächtigungen zur Übermittlung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -111,13 +119,15 @@ open AustrianLawLean.Grundlagen.Wertung
 
 /-! ## Ersuchschreiben (§§ 158, 159) -/
 
-/-- § 158 Abs 1 und 2: Darf die Antwort mit Hinweis auf eine Verschwiegenheit abgelehnt werden? Nur wenn die
-    Verpflichtung gegenüber Abgabenbehörden ausdrücklich auferlegt ist.
+/-- § 158 Abs 2: Darf die Antwort mit Hinweis auf eine gesetzliche Verschwiegenheit abgelehnt werden? Nur dann, wenn die
+    Verpflichtung gegenüber Abgabenbehörden ausdrücklich auferlegt ist. Das ist eine notwendige Bedingung: Ohne sie nein,
+    mit ihr sagt der Satz nicht, dass die Ablehnung schon begründet ist (offen).
     @key p158/abs1/satz1
     @key p158/abs2 -/
-def bao_ablehnung158 (ausdruecklichGegenueberAbgabenbehoerden : Bool) : Bool := ausdruecklichGegenueberAbgabenbehoerden
+def bao_ablehnung158 (ausdruecklichGegenueberAbgabenbehoerden : Bool) : Wertung :=
+  if ausdruecklichGegenueberAbgabenbehoerden then .offen else .nein
 
-theorem bao_ablehnung158_beispiele : bao_ablehnung158 true = true ∧ bao_ablehnung158 false = false := by decide
+theorem bao_ablehnung158_beispiele : bao_ablehnung158 true = .offen ∧ bao_ablehnung158 false = .nein := by decide
 
 /-- Art des Ersuchens an einen Notar. -/
 inductive NotarSache where
@@ -150,7 +160,8 @@ inductive Register where
   deriving DecidableEq, Repr
 
 /-- § 158 Abs 4: Dürfen Abgabenbehörden für Zwecke der Abgabenerhebung automationsunterstützt Einsicht nehmen? Die
-    Transparenzdatenbank nur im Rahmen der Transparenzportalabfrage.
+    Transparenzdatenbank nur im Rahmen der Transparenzportalabfrage. `none`: Abs 4 gibt diese Einsicht nicht; andere
+    Vorschriften bleiben offen.
     @key p158/abs4/satz1
     @key p158/abs4/z1
     @key p158/abs4/z2
@@ -162,17 +173,46 @@ inductive Register where
     @key p158/abs4/z7
     @key p158/abs4/z8
     @key p158/abs4/z9 -/
-def bao_einsicht158 (abgabenerhebung : Bool) (r : Register) (transparenzportalabfrage : Bool) : Bool :=
-  abgabenerhebung && r != .anderes && (r != .transparenzdatenbank || transparenzportalabfrage)
+def bao_einsicht158 (abgabenerhebung : Bool) (r : Register) (transparenzportalabfrage : Bool) : Option Bool :=
+  if abgabenerhebung && r != .anderes && (r != .transparenzdatenbank || transparenzportalabfrage) then some true
+  else none
 
 theorem bao_register158_beispiele :
-    bao_einsicht158 true .grundbuch false = true ∧ bao_einsicht158 true .firmenbuch false = true ∧
-    bao_einsicht158 true .melderegister false = true ∧ bao_einsicht158 true .gisa false = true ∧
-    bao_einsicht158 true .vereinsregister false = true ∧ bao_einsicht158 true .zulassungsregister false = true ∧
-    bao_einsicht158 true .kfzGenehmigung false = true ∧ bao_einsicht158 true .unternehmensregister false = true ∧
-    bao_einsicht158 true .transparenzdatenbank false = false ∧
-    bao_einsicht158 true .transparenzdatenbank true = true ∧ bao_einsicht158 false .grundbuch false = false ∧
-    bao_einsicht158 true .anderes false = false := by decide
+    bao_einsicht158 true .grundbuch false = some true ∧ bao_einsicht158 true .firmenbuch false = some true ∧
+    bao_einsicht158 true .melderegister false = some true ∧ bao_einsicht158 true .gisa false = some true ∧
+    bao_einsicht158 true .vereinsregister false = some true ∧
+    bao_einsicht158 true .zulassungsregister false = some true ∧
+    bao_einsicht158 true .kfzGenehmigung false = some true ∧
+    bao_einsicht158 true .unternehmensregister false = some true ∧
+    bao_einsicht158 true .transparenzdatenbank false = none ∧
+    bao_einsicht158 true .transparenzdatenbank true = some true ∧ bao_einsicht158 false .grundbuch false = none ∧
+    bao_einsicht158 true .anderes false = none := by decide
+
+/-- Zwecke der Einsicht in Daten der Finanzstrafbehörden (§ 158 Abs 4g Z 1 bis 5). -/
+inductive Zweck4g where
+  | buchungen | nachschauUndAussenpruefung99 | vorfragen | einhebungSicherungEinbringung | haftung
+  /-- Ein anderer. -/
+  | anderer
+  deriving DecidableEq, Repr
+
+/-- § 158 Abs 4g: Dürfen Abgabenbehörden des Bundes die Daten der Finanzstrafbehörden einsehen und verarbeiten?
+    `none`: Abs 4g gibt diese Einsicht nicht.
+    @key p158/abs4g/satz1
+    @key p158/abs4g/z1
+    @key p158/abs4g/z2
+    @key p158/abs4g/z3
+    @key p158/abs4g/z4
+    @key p158/abs4g/z5 -/
+def bao_einsichtFinanzstrafdaten (bundesbehoerde : Bool) (zweck : Zweck4g) : Option Bool :=
+  if bundesbehoerde && zweck != .anderer then some true else none
+
+theorem bao_finanzstrafdaten_beispiele :
+    bao_einsichtFinanzstrafdaten true .buchungen = some true ∧
+    bao_einsichtFinanzstrafdaten true .nachschauUndAussenpruefung99 = some true ∧
+    bao_einsichtFinanzstrafdaten true .vorfragen = some true ∧
+    bao_einsichtFinanzstrafdaten true .einhebungSicherungEinbringung = some true ∧
+    bao_einsichtFinanzstrafdaten true .haftung = some true ∧ bao_einsichtFinanzstrafdaten true .anderer = none ∧
+    bao_einsichtFinanzstrafdaten false .buchungen = none := by decide
 
 /-! ## Abs 4h: Meldung der Grundbuchseintragung ab 2027 -/
 
@@ -183,11 +223,20 @@ def bao_ab2027 : Tag := tagNr 2027 1 1
 def bao_naechsterWerktag (k : Kalender) (werktag : Kalender → Tag → Bool) (eintragung : Tag) : Tag :=
   ((List.range 20).map (fun i => eintragung + 1 + i) |>.find? (werktag k)).getD (eintragung + 21)
 
-/-- § 158 Abs 4h: Wurde rechtzeitig übermittelt? Spätestens am ersten Werktag nach der Grundbuchseintragung; vor
-    2027 gibt es die Pflicht nicht. Die Lesarten ‚Werktag ist auch Samstag‘ und ‚nur Montag bis Freitag‘ werden
+/-- Art der Änderung im Grundbuch (§ 158 Abs 4h). -/
+inductive Aenderung4h where
+  /-- Änderung von Grundbuchseintragungen im Sinn des § 80 Abs 5 Z 1 BewG 1955. -/
+  | eintragungBewG
+  | pfandrecht | vorbehaltenesPfandrecht | wohnungseigentum
+  /-- Eine andere Änderung. -/
+  | sonstige
+  deriving DecidableEq, Repr
+
+/-- § 158 Abs 4h Satz 1: Wurde rechtzeitig übermittelt? Spätestens am ersten Werktag nach der Grundbuchseintragung.
+    `none`: keine Pflicht nach Satz 1 (vor 2027 oder andere Änderung; weitere kann eine Verordnung vorsehen). Die Lesarten ‚Werktag ist auch Samstag‘ und ‚nur Montag bis Freitag‘ werden
     verglichen. -/
-def bao_meldung158_4h (k : Kalender) (eintragung uebermittelt : Tag) : Option Wertung :=
-  if eintragung < bao_ab2027 then none
+def bao_meldung158_4h (k : Kalender) (aenderung : Aenderung4h) (eintragung uebermittelt : Tag) : Option Wertung :=
+  if eintragung < bao_ab2027 || aenderung == .sonstige then none
   else
     let sa := decide (uebermittelt ≤ bao_naechsterWerktag k werktagMoSa eintragung)
     let fr := decide (uebermittelt ≤ bao_naechsterWerktag k werktagMoFr eintragung)
@@ -195,13 +244,17 @@ def bao_meldung158_4h (k : Kalender) (eintragung uebermittelt : Tag) : Option We
 
 /-- Eintragung Freitag, 8. Jänner 2027: Samstag, 9. Jänner, oder Montag, 11. Jänner. -/
 theorem bao_meldung158_grenzfaelle :
-    bao_meldung158_4h kalender2026 (tagNr 2027 1 8) (tagNr 2027 1 9) = some .ja ∧
-    bao_meldung158_4h kalender2026 (tagNr 2027 1 8) (tagNr 2027 1 11) = some .offen ∧
-    bao_meldung158_4h kalender2026 (tagNr 2027 1 8) (tagNr 2027 1 12) = some .nein ∧
-    bao_meldung158_4h kalender2026 (tagNr 2027 1 11) (tagNr 2027 1 12) = some .ja ∧
-    bao_meldung158_4h kalender2026 (tagNr 2026 12 30) (tagNr 2027 1 8) = none ∧
-    bao_meldung158_4h kalender2026 (tagNr 2026 12 31) (tagNr 2027 1 8) = none ∧
-    bao_meldung158_4h kalender2026 (tagNr 2027 1 1) (tagNr 2027 1 2) = some .ja := by decide
+    bao_meldung158_4h kalender2026 .pfandrecht (tagNr 2027 1 8) (tagNr 2027 1 9) = some .ja ∧
+    bao_meldung158_4h kalender2026 .pfandrecht (tagNr 2027 1 8) (tagNr 2027 1 11) = some .offen ∧
+    bao_meldung158_4h kalender2026 .pfandrecht (tagNr 2027 1 8) (tagNr 2027 1 12) = some .nein ∧
+    bao_meldung158_4h kalender2026 .pfandrecht (tagNr 2027 1 11) (tagNr 2027 1 12) = some .ja ∧
+    bao_meldung158_4h kalender2026 .pfandrecht (tagNr 2026 12 30) (tagNr 2027 1 8) = none ∧
+    bao_meldung158_4h kalender2026 .pfandrecht (tagNr 2026 12 31) (tagNr 2027 1 8) = none ∧
+    bao_meldung158_4h kalender2026 .pfandrecht (tagNr 2027 1 1) (tagNr 2027 1 2) = some .ja ∧
+    bao_meldung158_4h kalender2026 .eintragungBewG (tagNr 2027 1 11) (tagNr 2027 1 12) = some .ja ∧
+    bao_meldung158_4h kalender2026 .wohnungseigentum (tagNr 2027 1 11) (tagNr 2027 1 14) = some .nein ∧
+    bao_meldung158_4h kalender2026 .vorbehaltenesPfandrecht (tagNr 2027 1 11) (tagNr 2027 1 14) = some .nein ∧
+    bao_meldung158_4h kalender2026 .sonstige (tagNr 2027 1 11) (tagNr 2027 1 14) = none := by decide
 
 /-! ## Unbedenklichkeit (§ 160) -/
 
@@ -237,6 +290,10 @@ theorem bao_grundbuch160_grenzfaelle :
 /-- Rechtsträger, der gelöscht werden soll. -/
 inductive Rechtstraeger where
   | ag | gmbh | flexco | genossenschaft | privatstiftung
+  /-- Europäische Gesellschaft oder Genossenschaft: in Abs 3 nicht genannt. -/
+  | europaeisch
+  /-- Ausländische Gesellschaft, die in ihrem Heimatstaat rechtlich nicht mehr besteht (OGH RS0122483). -/
+  | auslaendischErloschen
   /-- Etwa OG, KG oder Einzelunternehmer. -/
   | anderer
   deriving DecidableEq, Repr
@@ -244,18 +301,28 @@ inductive Rechtstraeger where
 /-- Ab diesem Tag steht die Flexible Kapitalgesellschaft in Abs 3 (§ 323 Abs 81). -/
 def bao_flexcoAb : Tag := tagNr 2024 1 1
 
-/-- § 160 Abs 3: Darf im Firmenbuch gelöscht werden?
+/-- § 160 Abs 3: Sperrt die fehlende Bescheinigung des Finanzamtes die Löschung im Firmenbuch? `some false` heißt nur:
+    Abs 3 hindert nicht. `none`: Frage nicht geregelt (Europäische Gesellschaft) oder unmöglich (Flexible
+    Kapitalgesellschaft vor 2024).
     @key p160/abs3 -/
-def bao_loeschung160 (tag : Tag) (r : Rechtstraeger) (bescheinigungKst : Bool) : Bool :=
-  r == .anderer || (r == .flexco && decide (tag < bao_flexcoAb)) || bescheinigungKst
+def bao_loeschungGesperrt160 (tag : Tag) (r : Rechtstraeger) (bescheinigungKst : Bool) : Option Bool :=
+  match r with
+  | .ag | .gmbh | .genossenschaft | .privatstiftung => some (!bescheinigungKst)
+  | .flexco => if tag < bao_flexcoAb then none else some (!bescheinigungKst)
+  | .anderer | .auslaendischErloschen => some false
+  | .europaeisch => none
 
 theorem bao_firmenbuch160_grenzfaelle :
-    bao_loeschung160 (tagNr 2027 1 1) .ag false = false ∧ bao_loeschung160 (tagNr 2027 1 1) .gmbh false = false ∧
-    bao_loeschung160 (tagNr 2024 1 1) .flexco false = false ∧ bao_loeschung160 (tagNr 2023 12 31) .flexco false = true ∧
-    bao_loeschung160 (tagNr 2027 1 1) .genossenschaft false = false ∧
-    bao_loeschung160 (tagNr 2027 1 1) .privatstiftung false = false ∧
-    bao_loeschung160 (tagNr 2027 1 1) .gmbh true = true ∧ bao_loeschung160 (tagNr 2027 1 1) .anderer false = true := by
-  decide
+    bao_loeschungGesperrt160 (tagNr 2027 1 1) .ag false = some true ∧
+    bao_loeschungGesperrt160 (tagNr 2027 1 1) .gmbh false = some true ∧
+    bao_loeschungGesperrt160 (tagNr 2024 1 1) .flexco false = some true ∧
+    bao_loeschungGesperrt160 (tagNr 2023 12 31) .flexco false = none ∧
+    bao_loeschungGesperrt160 (tagNr 2027 1 1) .genossenschaft false = some true ∧
+    bao_loeschungGesperrt160 (tagNr 2027 1 1) .privatstiftung false = some true ∧
+    bao_loeschungGesperrt160 (tagNr 2027 1 1) .gmbh true = some false ∧
+    bao_loeschungGesperrt160 (tagNr 2027 1 1) .anderer false = some false ∧
+    bao_loeschungGesperrt160 (tagNr 2027 1 1) .auslaendischErloschen false = some false ∧
+    bao_loeschungGesperrt160 (tagNr 2027 1 1) .europaeisch false = none := by decide
 
 /-- Wie das Finanzamt bei der Bescheinigung steht. -/
 inductive Erteilung where

@@ -39,17 +39,20 @@ Zitate:
 * **§ 150 Satz 2 BAO:** „Die Abgabenbehörde hat dem Abgabepflichtigen eine Abschrift des Prüfungsberichtes zu übermitteln.“
 * **§ 151 BAO:** „Die §§ 148 bis 150 gelten nicht für Prüfungen der nach den Verbrauchsteuervorschriften zu führenden Aufzeichnungen.“
 * **§ 153 BAO:** „In Abgabenvorschriften geregelte Befugnisse zu besonderen Prüfungsmaßnahmen bleiben unberührt.“
+* **§ 99 Abs 2 FinStrG** (`NOR40278433`): „Die einschränkenden Bestimmungen des § 148 Abs. 3 und 5 BAO gelten für Prüfungen gemäß diesem Absatz nicht.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfragen am 26. Dezember 2026, jeweils `ris.py judikatur "BAO §…" --gericht Vwgh`, nur Rechtssätze, die ersten zehn
-gelesen: § 147 (72 Treffer), § 148 (45), § 149 (20), § 150 (45). Entscheidungstexte und andere Gerichte nicht durchsucht.
+Abfragen am 26. Dezember 2026, jeweils `ris.py judikatur "BAO §…" --gericht Vwgh`, nur Rechtssätze: § 147 (72 Treffer),
+§ 149 (20) und § 150 (45), je die ersten zehn gelesen; § 148 (45 Treffer, abgerufen, ausgewählte gelesen). § 151 nicht
+abgefragt. Entscheidungstexte und andere Gerichte nicht durchsucht.
 * **VwGH 2007/15/0140** (ECLI:AT:VWGH:2011:2007150140.X04): »Auch eine nach § 99 Abs. 2 FinStrG durchgeführte Prüfung hat in dieser Norm nur ihren Veranlassungsgrund, nicht aber ihre verfahrensrechtliche Grundlage, welche sie unverändert in den Bestimmungen der §§ 147 ff BAO findet«.
 * **VwGH Ro 2019/13/0014** (ECLI:AT:VWGH:2019:RO2019130014.J00): »Ein Prüfungsauftrag nach § 148 BAO ist ein Bescheid«.
 * **VwGH Ra 2023/13/0159** (ECLI:AT:VWGH:2024:RA2023130159.L01): »Die Verletzung des Verbotes der wiederholten Prüfung des gleichen Zeitraumes ist an sich sanktionslos und lediglich bei der Ermessenprüfung, ob tatsächlich eine Wiederaufnahme des Verfahrens vorgenommen werden soll, berücksichtigbar«.
 * **VwGH Ra 2018/13/0006** (ECLI:AT:VWGH:2019:RA2018130006.L04): »Dass ein Verstoß gegen das Mehrfachprüfungsverbot kein Beweisverwertungsverbot begründet, entspricht der Rechtsprechung des Verwaltungsgerichtshofes«.
+* **VwGH Ra 2025/15/0111** (ECLI:AT:VWGH:2026:RA2025150111.L01), ebenso Ra 2025/15/0041: »Die Anordnung, daß das Prüfungsorgan den Auftrag der Abgabebehörde auf Vornahme der Prüfung vorzuweisen hat, stellt eine das Prüfungsverfahren regelnde Ordnungsvorschrift dar« — deren Verletzung macht die Ergebnisse nicht unverwertbar; das Modell sagt darum nur, ob beim Beginn ordnungsgemäß vorgegangen wurde.
 * **VwGH Ra 2019/16/0205** (ECLI:AT:VWGH:2020:RA2019160205.L03): »Die Ankündigung einer Außenprüfung iSd § 148 Abs. 5 BAO stellt eine "Anmeldung" einer in § 29 Abs. 6 FinStrG genannten Maßnahme dar« — Folgen für die Selbstanzeige (§ 29 Abs 6 FinStrG) rechnet `FinStrG.Selbstanzeige`.
 * **VwGH 2001/13/0229** (ECLI:AT:VWGH:2004:2001130229.X01): »stellt keinen Selbstzweck dar, sondern dient der Wahrung des Parteiengehörs.« (zur Schlussbesprechung)
 * **VwGH 2008/13/0105** (ECLI:AT:VWGH:2011:2008130105.X02): »Es bildet keinen Verfahrensmangel, wenn dem Abgabepflichtigen bei Unterlassen der Schlussbesprechung auf andere Weise die erforderlichen Auskünfte über die Feststellungen des Prüfers, damit über die Ergebnisse der Prüfung gegeben werden«.
@@ -59,6 +62,8 @@ gelesen: § 147 (72 Treffer), § 148 (45), § 149 (20), § 150 (45). Entscheidun
 * **Ein Zeitraum, der schon geprüft ist, darf nur mit Zustimmung oder aus den Gründen der lit a bis e neu geprüft werden
   (`bao_wiederholung_grenzfaelle`); für Jahre in der begleitenden Kontrolle gelten die Gründe der Z 1 bis 7
   (`bao_kontrolljahr_grenzfaelle`).**
+* **Für die Prüfung im Auftrag der Finanzstrafbehörde gelten weder das Wiederholungsverbot noch die Ankündigung
+  (`bao_auftrag_zusammen_beispiele`, `bao_ankuendigung_grenzfaelle`).**
 * **Ein Verstoß macht die Ergebnisse nach der Rechtsprechung nicht unverwertbar (VwGH Ra 2018/13/0006); das Modell sagt
   darum nur, ob der Auftrag erteilt werden darf.**
 * **Die Ankündigung soll ‚tunlichst eine Woche vorher‘ erfolgen und darf unterbleiben, wenn sie den Zweck vereitelt
@@ -68,8 +73,12 @@ gelesen: § 147 (72 Treffer), § 148 (45), § 149 (20), § 150 (45). Entscheidun
 
 * Die Woche des § 148 Abs 5 ist ein Mindestabstand von sieben Kalendertagen; eine Verschiebung wegen freier Tage sieht
   der Text nicht vor. Weil er nur ‚tunlichst‘ sagt, ist ein kürzerer Abstand kein Verstoß, sondern ‚kürzer‘.
-* Ob ein Zeitraum schon geprüft ist, welche Abgabenarten ein Auftrag umfasst und ob eine Prüfung eine nach § 147 Abs 2 oder
-  § 151 ist, sind Eingaben.
+* Ob ein Zeitraum schon geprüft ist, welche Abgabenarten ein Auftrag umfasst und ob eine Prüfung eine nach § 147 Abs 2,
+  § 151 oder § 99 Abs 2 FinStrG ist, sind Eingaben.
+* Bei Verbrauchsteuerprüfungen (§ 151) gelten die §§ 148 bis 150 nicht; die Funktionen geben dann ‚nicht anwendbar‘
+  (`none` oder einen eigenen Ausgang), weder ja noch nein.
+* Für Prüfungen nach § 99 Abs 2 FinStrG gelten § 148 Abs 3 und 5 nicht (ebenso `FinStrG.Auskunft`), die übrigen
+  Bestimmungen der §§ 147 bis 150 schon (VwGH 2007/15/0140).
 * Treffen für ein Jahr sowohl die frühere Prüfung als auch ein Bescheid nach § 153d zu, müssen beide Regeln erfüllt sein.
 
 ## Nicht modelliert
@@ -112,95 +121,125 @@ inductive Pruefungsart where
   | zahlungsfaehigkeit
   /-- Aufzeichnungen nach den Verbrauchsteuervorschriften (§ 151). -/
   | verbrauchsteuer
+  /-- Prüfung nach § 99 Abs 2 FinStrG für die Finanzstrafbehörde. -/
+  | finanzstrafpruefung
   deriving DecidableEq, Repr
 
-/-- § 147 Abs 2: Bei Prüfungen nur der Zahlungsfähigkeit gelten § 148 Abs 3 und die §§ 149 und 150 nicht.
+/-- § 147 Abs 2, § 151 und § 99 Abs 2 FinStrG: Gilt § 148 Abs 3 (Wiederholungsverbot)? Nicht bei reinen Prüfungen der
+    Zahlungsfähigkeit, nicht für Verbrauchsteueraufzeichnungen, nicht für die Finanzstrafprüfung.
     @key p147/abs2 -/
-def bao_wiederholungsregelGilt (a : Pruefungsart) : Bool := a != .zahlungsfaehigkeit
+def bao_wiederholungsregelGilt (a : Pruefungsart) : Bool := a == .aussenpruefung
 
 /-- § 151 und § 147 Abs 2: Gelten die §§ 149 und 150 (Schlussbesprechung, Bericht)?
     @key p151/t1 -/
-def bao_abschlussregelnGelten (a : Pruefungsart) : Bool := a == .aussenpruefung
+def bao_abschlussregelnGelten (a : Pruefungsart) : Bool := a == .aussenpruefung || a == .finanzstrafpruefung
 
 theorem bao_ausnahmen147_beispiele :
     bao_wiederholungsregelGilt .zahlungsfaehigkeit = false ∧ bao_wiederholungsregelGilt .aussenpruefung = true ∧
-    bao_wiederholungsregelGilt .verbrauchsteuer = true ∧
-    bao_abschlussregelnGelten .aussenpruefung = true ∧ bao_abschlussregelnGelten .zahlungsfaehigkeit = false ∧
-    bao_abschlussregelnGelten .verbrauchsteuer = false := by decide
+    bao_wiederholungsregelGilt .verbrauchsteuer = false ∧ bao_wiederholungsregelGilt .finanzstrafpruefung = false ∧
+    bao_abschlussregelnGelten .aussenpruefung = true ∧ bao_abschlussregelnGelten .finanzstrafpruefung = true ∧
+    bao_abschlussregelnGelten .zahlungsfaehigkeit = false ∧ bao_abschlussregelnGelten .verbrauchsteuer = false := by
+  decide
 
 /-! ## Prüfungsauftrag (§ 148 Abs 1, 2, 4) -/
 
 /-- § 148 Abs 2: Ist der Auftrag vollständig? Gegenstand immer, Abgabenarten und Zeiträume außer bei Prüfungen nach
-    § 147 Abs 2.
+    § 147 Abs 2. `none`: § 148 gilt nicht (§ 151).
     @key p148/abs2/satz1
-    @key p148/abs2/satz2 -/
-def bao_auftragVollstaendig (a : Pruefungsart) (gegenstand abgabenartenUndZeitraeume : Bool) : Bool :=
-  gegenstand && (a == .zahlungsfaehigkeit || abgabenartenUndZeitraeume)
+    @key p148/abs2/satz2
+    @key p151/t1 -/
+def bao_auftragVollstaendig (a : Pruefungsart) (gegenstand abgabenartenUndZeitraeume : Bool) : Option Bool :=
+  if a == .verbrauchsteuer then none
+  else some (gegenstand && (a == .zahlungsfaehigkeit || abgabenartenUndZeitraeume))
 
-/-- § 148 Abs 1: Bei Beginn ausweisen und den Auftrag vorweisen.
+/-- § 148 Abs 1: Bei Beginn ausweisen und den Auftrag vorweisen. `none`: § 148 gilt nicht (§ 151).
     @key p148/abs1 -/
-def bao_beginnOrdnungsgemaess (ausgewiesen auftragVorgewiesen : Bool) : Bool := ausgewiesen && auftragVorgewiesen
+def bao_beginnOrdnungsgemaess (a : Pruefungsart) (ausgewiesen auftragVorgewiesen : Bool) : Option Bool :=
+  if a == .verbrauchsteuer then none else some (ausgewiesen && auftragVorgewiesen)
 
-/-- § 148 Abs 4: Kein abgesondertes Rechtsmittel gegen den Prüfungsauftrag (VwGH Ro 2019/13/0014: § 299 ist kein
-    Rechtsmittel in diesem Sinn und bleibt offen).
+/-- § 148 Abs 4: Ist gegen den Prüfungsauftrag ein abgesondertes Rechtsmittel zulässig? Nein, soweit § 148 gilt
+    (VwGH Ro 2019/13/0014: der Auftrag ist ein Bescheid; ein Antrag nach § 299 ist kein Rechtsmittel in diesem Sinn und
+    bleibt außer Betracht). `none`: § 148 gilt nicht (§ 151).
     @key p148/abs4 -/
-def bao_abgesondertesRechtsmittel148 (istRechtsmittelImSinnDesAbs4 : Bool) : Option Bool :=
-  if istRechtsmittelImSinnDesAbs4 then some false else none
+def bao_abgesondertesRechtsmittel148 (a : Pruefungsart) : Option Bool :=
+  if a == .verbrauchsteuer then none else some false
 
 theorem bao_auftrag148_beispiele :
-    bao_auftragVollstaendig .aussenpruefung true true = true ∧
-    bao_auftragVollstaendig .aussenpruefung true false = false ∧
-    bao_auftragVollstaendig .zahlungsfaehigkeit true false = true ∧
-    bao_auftragVollstaendig .zahlungsfaehigkeit false false = false ∧
-    bao_beginnOrdnungsgemaess true true = true ∧ bao_beginnOrdnungsgemaess true false = false ∧
-    bao_beginnOrdnungsgemaess false true = false ∧
-    bao_abgesondertesRechtsmittel148 true = some false ∧ bao_abgesondertesRechtsmittel148 false = none := by decide
+    bao_auftragVollstaendig .aussenpruefung true true = some true ∧
+    bao_auftragVollstaendig .aussenpruefung true false = some false ∧
+    bao_auftragVollstaendig .zahlungsfaehigkeit true false = some true ∧
+    bao_auftragVollstaendig .zahlungsfaehigkeit false false = some false ∧
+    bao_auftragVollstaendig .finanzstrafpruefung true false = some false ∧
+    bao_auftragVollstaendig .verbrauchsteuer true true = none ∧
+    bao_beginnOrdnungsgemaess .aussenpruefung true true = some true ∧
+    bao_beginnOrdnungsgemaess .aussenpruefung true false = some false ∧
+    bao_beginnOrdnungsgemaess .finanzstrafpruefung false true = some false ∧
+    bao_beginnOrdnungsgemaess .verbrauchsteuer true true = none ∧
+    bao_abgesondertesRechtsmittel148 .aussenpruefung = some false ∧
+    bao_abgesondertesRechtsmittel148 .verbrauchsteuer = none := by decide
 
 /-! ## Wiederholungsverbot (§ 148 Abs 3 und 3a) -/
 
 /-- Gründe nach Abs 3 lit a bis e. -/
 inductive GrundAbs3 where
-  | neueAbgabenart | wiederaufnahmeVoraussetzungen | veranlassungVerwaltungsgericht | nachZurueckverweisung
+  | neueAbgabenart | wiederaufnahmeVoraussetzungen
+  /-- Veranlassung des Verwaltungsgerichts; die lit c erlaubt nur die Prüfung der Beschwerdebegründung oder neuer
+      Tatsachen und Beweise. -/
+  | veranlassungVerwaltungsgericht (nurBegruendungOderNeueTatsachen : Bool)
+  | nachZurueckverweisung
   | amtshilfeOderEuZusammenarbeit
   deriving DecidableEq, Repr
 
 /-- § 148 Abs 3: Darf für einen bereits geprüften Zeitraum ein neuer Auftrag erteilt werden? Mit Zustimmung, sonst nur
-    aus lit a bis e; lit e erst für Aufträge ab 1. Jänner 2023. Die lit c ist außerdem auf die Begründung der Beschwerde
-    oder neue Tatsachen beschränkt.
+    aus lit a bis e; die lit c nur für die Begründung der Beschwerde oder neue Tatsachen, lit e erst für Aufträge ab
+    1. Jänner 2023. `none`: Abs 3 gilt für diese Prüfung nicht (§§ 147 Abs 2 und 151, § 99 Abs 2 FinStrG).
     @key p148/abs3/satz1
     @key p148/abs3/lita
     @key p148/abs3/litb
     @key p148/abs3/litc
     @key p148/abs3/litd
     @key p148/abs3/lite -/
-def bao_neuerlicherAuftrag (auftragTag : Tag) (zustimmung : Bool) (grund : Option GrundAbs3) : Bool :=
-  zustimmung ||
+def bao_neuerlicherAuftrag (a : Pruefungsart) (auftragTag : Tag) (zustimmung : Bool) (grund : Option GrundAbs3) :
+    Option Bool :=
+  if !bao_wiederholungsregelGilt a then none
+  else some (zustimmung ||
     (match grund with
      | none => false
      | some .amtshilfeOderEuZusammenarbeit => decide (bao_litEAb ≤ auftragTag)
-     | some _ => true)
+     | some (.veranlassungVerwaltungsgericht nur) => nur
+     | some _ => true))
 
 /-- Muster: Auftrag am 1. Jänner 2027 ohne Zustimmung. -/
 theorem bao_wiederholung_grenzfaelle :
-    bao_neuerlicherAuftrag (tagNr 2027 1 1) false none = false ∧
-    bao_neuerlicherAuftrag (tagNr 2027 1 1) true none = true ∧
-    bao_neuerlicherAuftrag (tagNr 2027 1 1) false (some .neueAbgabenart) = true ∧
-    bao_neuerlicherAuftrag (tagNr 2027 1 1) false (some .wiederaufnahmeVoraussetzungen) = true ∧
-    bao_neuerlicherAuftrag (tagNr 2027 1 1) false (some .veranlassungVerwaltungsgericht) = true ∧
-    bao_neuerlicherAuftrag (tagNr 2027 1 1) false (some .nachZurueckverweisung) = true ∧
-    bao_neuerlicherAuftrag (tagNr 2023 1 1) false (some .amtshilfeOderEuZusammenarbeit) = true ∧
-    bao_neuerlicherAuftrag (tagNr 2022 12 31) false (some .amtshilfeOderEuZusammenarbeit) = false ∧
-    bao_neuerlicherAuftrag (tagNr 2022 12 31) false (some .neueAbgabenart) = true := by decide
+    bao_neuerlicherAuftrag .aussenpruefung (tagNr 2027 1 1) false none = some false ∧
+    bao_neuerlicherAuftrag .aussenpruefung (tagNr 2027 1 1) true none = some true ∧
+    bao_neuerlicherAuftrag .aussenpruefung (tagNr 2027 1 1) false (some .neueAbgabenart) = some true ∧
+    bao_neuerlicherAuftrag .aussenpruefung (tagNr 2027 1 1) false (some .wiederaufnahmeVoraussetzungen) = some true ∧
+    bao_neuerlicherAuftrag .aussenpruefung (tagNr 2027 1 1) false (some (.veranlassungVerwaltungsgericht true)) =
+      some true ∧
+    bao_neuerlicherAuftrag .aussenpruefung (tagNr 2027 1 1) false (some (.veranlassungVerwaltungsgericht false)) =
+      some false ∧
+    bao_neuerlicherAuftrag .aussenpruefung (tagNr 2027 1 1) false (some .nachZurueckverweisung) = some true ∧
+    bao_neuerlicherAuftrag .aussenpruefung (tagNr 2023 1 1) false (some .amtshilfeOderEuZusammenarbeit) = some true ∧
+    bao_neuerlicherAuftrag .aussenpruefung (tagNr 2022 12 31) false (some .amtshilfeOderEuZusammenarbeit) =
+      some false ∧
+    bao_neuerlicherAuftrag .aussenpruefung (tagNr 2022 12 31) false (some .neueAbgabenart) = some true ∧
+    bao_neuerlicherAuftrag .verbrauchsteuer (tagNr 2027 1 1) false none = none ∧
+    bao_neuerlicherAuftrag .finanzstrafpruefung (tagNr 2027 1 1) false none = none := by decide
 
 /-- Gründe nach Abs 3a Z 1 bis 7. -/
 inductive GrundAbs3a where
   | nichtVomKontrollauftragUmfasst | amtshilfeOderEuZusammenarbeit | gegenberichtigungVerrechnungspreise
-  | ueberpruefungVonNachrichten | veranlassungVerwaltungsgericht | nachZurueckverweisung | finstrg99Abs2
+  | ueberpruefungVonNachrichten
+  /-- Z 5 mit lit c: nur für die Beschwerdebegründung oder neue Tatsachen. -/
+  | veranlassungVerwaltungsgericht (nurBegruendungOderNeueTatsachen : Bool)
+  | nachZurueckverweisung | finstrg99Abs2
   | selbstanzeige
   deriving DecidableEq, Repr
 
 /-- § 148 Abs 3a: Für Jahre mit Bescheid nach § 153d nur mit Zustimmung oder aus Z 1 bis 7 (Z 5 sind die lit c und d
-    des Abs 3).
+    des Abs 3, die lit c mit ihrer Beschränkung). Eine Prüfung nach § 99 Abs 2 FinStrG fällt unter Z 6. `none`: § 148
+    gilt nicht (§ 151).
     @key p148/abs3a/satz1
     @key p148/abs3a/z1
     @key p148/abs3a/z2
@@ -209,30 +248,44 @@ inductive GrundAbs3a where
     @key p148/abs3a/z5
     @key p148/abs3a/z6
     @key p148/abs3a/z7 -/
-def bao_auftragKontrolljahr (zustimmung : Bool) (grund : Option GrundAbs3a) : Bool :=
-  zustimmung || grund.isSome
+def bao_auftragKontrolljahr (a : Pruefungsart) (zustimmung : Bool) (grund : Option GrundAbs3a) : Option Bool :=
+  if a == .verbrauchsteuer then none
+  else some (zustimmung || a == .finanzstrafpruefung ||
+    (match grund with
+     | none => false
+     | some (.veranlassungVerwaltungsgericht nur) => nur
+     | some _ => true))
 
 theorem bao_kontrolljahr_grenzfaelle :
-    bao_auftragKontrolljahr false none = false ∧ bao_auftragKontrolljahr true none = true ∧
-    bao_auftragKontrolljahr false (some .selbstanzeige) = true ∧
-    bao_auftragKontrolljahr false (some .finstrg99Abs2) = true := by decide
+    bao_auftragKontrolljahr .aussenpruefung false none = some false ∧
+    bao_auftragKontrolljahr .aussenpruefung true none = some true ∧
+    bao_auftragKontrolljahr .aussenpruefung false (some .selbstanzeige) = some true ∧
+    bao_auftragKontrolljahr .aussenpruefung false (some .finstrg99Abs2) = some true ∧
+    bao_auftragKontrolljahr .aussenpruefung false (some (.veranlassungVerwaltungsgericht false)) = some false ∧
+    bao_auftragKontrolljahr .aussenpruefung false (some (.veranlassungVerwaltungsgericht true)) = some true ∧
+    bao_auftragKontrolljahr .finanzstrafpruefung false none = some true ∧
+    bao_auftragKontrolljahr .verbrauchsteuer true none = none := by decide
 
 /-- Alle Voraussetzungen zusammen: Die frühere Prüfung und das Jahr in der begleitenden Kontrolle werden je für sich
-    geprüft. -/
+    geprüft. `none`: § 148 gilt nicht (§ 151). -/
 def bao_auftragZulaessig (art : Pruefungsart) (auftragTag : Tag) (zustimmung zeitraumGeprueft kontrolljahr : Bool)
-    (grund3 : Option GrundAbs3) (grund3a : Option GrundAbs3a) : Bool :=
-  (!zeitraumGeprueft || !bao_wiederholungsregelGilt art || bao_neuerlicherAuftrag auftragTag zustimmung grund3) &&
-    (!kontrolljahr || bao_auftragKontrolljahr zustimmung grund3a)
+    (grund3 : Option GrundAbs3) (grund3a : Option GrundAbs3a) : Option Bool :=
+  if art == .verbrauchsteuer then none
+  else some
+    ((!zeitraumGeprueft || bao_neuerlicherAuftrag art auftragTag zustimmung grund3 != some false) &&
+      (!kontrolljahr || bao_auftragKontrolljahr art zustimmung grund3a == some true))
 
 theorem bao_auftrag_zusammen_beispiele :
-    bao_auftragZulaessig .aussenpruefung (tagNr 2027 1 1) false false false none none = true ∧
-    bao_auftragZulaessig .aussenpruefung (tagNr 2027 1 1) false true false none none = false ∧
-    bao_auftragZulaessig .zahlungsfaehigkeit (tagNr 2027 1 1) false true false none none = true ∧
-    bao_auftragZulaessig .verbrauchsteuer (tagNr 2027 1 1) false true false none none = false ∧
-    bao_auftragZulaessig .aussenpruefung (tagNr 2027 1 1) false false true none none = false ∧
-    bao_auftragZulaessig .aussenpruefung (tagNr 2027 1 1) false true true (some .neueAbgabenart) none = false ∧
+    bao_auftragZulaessig .aussenpruefung (tagNr 2027 1 1) false false false none none = some true ∧
+    bao_auftragZulaessig .aussenpruefung (tagNr 2027 1 1) false true false none none = some false ∧
+    bao_auftragZulaessig .zahlungsfaehigkeit (tagNr 2027 1 1) false true false none none = some true ∧
+    bao_auftragZulaessig .finanzstrafpruefung (tagNr 2027 1 1) false true false none none = some true ∧
+    bao_auftragZulaessig .finanzstrafpruefung (tagNr 2027 1 1) false true true none none = some true ∧
+    bao_auftragZulaessig .verbrauchsteuer (tagNr 2027 1 1) false true false none none = none ∧
+    bao_auftragZulaessig .aussenpruefung (tagNr 2027 1 1) false false true none none = some false ∧
+    bao_auftragZulaessig .aussenpruefung (tagNr 2027 1 1) false true true (some .neueAbgabenart) none = some false ∧
     bao_auftragZulaessig .aussenpruefung (tagNr 2027 1 1) false true true (some .neueAbgabenart)
-      (some .selbstanzeige) = true := by decide
+      (some .selbstanzeige) = some true := by decide
 
 /-! ## Ankündigung (§ 148 Abs 5) -/
 
@@ -246,20 +299,29 @@ inductive Ankuendigung where
   | kuerzer
   /-- Ob der Zweck vereitelt würde, ist offen, und die Woche wurde nicht gewahrt. -/
   | offen
+  /-- § 148 Abs 5 gilt für diese Prüfung nicht (§ 151, § 99 Abs 2 FinStrG). -/
+  | nichtAnwendbar
   deriving DecidableEq, Repr
 
 /-- § 148 Abs 5: Stand der Ankündigung.
     @key p148/abs5 -/
-def bao_ankuendigung (angekuendigt : Option Tag) (beginn : Tag) (zweckVereitelt : Wertung) : Ankuendigung :=
-  if zweckVereitelt == .ja then .entbehrlich
-  else if angekuendigt.any (fun a => decide (a + 7 ≤ beginn)) then .eineWocheVorher
+def bao_ankuendigung (a : Pruefungsart) (angekuendigt : Option Tag) (beginn : Tag) (zweckVereitelt : Wertung) :
+    Ankuendigung :=
+  if a == .verbrauchsteuer || a == .finanzstrafpruefung then .nichtAnwendbar
+  else if zweckVereitelt == .ja then .entbehrlich
+  else if angekuendigt.any (fun t => decide (t + 7 ≤ beginn)) then .eineWocheVorher
   else if zweckVereitelt == .nein then .kuerzer else .offen
 
 theorem bao_ankuendigung_grenzfaelle :
-    bao_ankuendigung (some 100) 107 .nein = .eineWocheVorher ∧ bao_ankuendigung (some 101) 107 .nein = .kuerzer ∧
-    bao_ankuendigung none 107 .nein = .kuerzer ∧ bao_ankuendigung none 107 .ja = .entbehrlich ∧
-    bao_ankuendigung (some 101) 107 .offen = .offen ∧ bao_ankuendigung (some 100) 107 .offen = .eineWocheVorher := by
-  decide
+    bao_ankuendigung .aussenpruefung (some 100) 107 .nein = .eineWocheVorher ∧
+    bao_ankuendigung .aussenpruefung (some 101) 107 .nein = .kuerzer ∧
+    bao_ankuendigung .aussenpruefung none 107 .nein = .kuerzer ∧
+    bao_ankuendigung .aussenpruefung none 107 .ja = .entbehrlich ∧
+    bao_ankuendigung .aussenpruefung (some 101) 107 .offen = .offen ∧
+    bao_ankuendigung .aussenpruefung (some 100) 107 .offen = .eineWocheVorher ∧
+    bao_ankuendigung .zahlungsfaehigkeit none 107 .nein = .kuerzer ∧
+    bao_ankuendigung .finanzstrafpruefung none 107 .nein = .nichtAnwendbar ∧
+    bao_ankuendigung .verbrauchsteuer (some 100) 107 .nein = .nichtAnwendbar := by decide
 
 /-! ## Schlussbesprechung und Bericht (§§ 149, 150) -/
 
@@ -320,11 +382,14 @@ theorem bao_ladung149_beispiele :
     bao_ladung149 true false false false .ja = .nein ∧ bao_ladung149 true false false true .offen = .offen := by decide
 
 /-- § 150: Über das Ergebnis ist schriftlich zu berichten und eine Abschrift zu übermitteln.
+    `none`: § 150 gilt nicht (§ 147 Abs 2, § 151).
     @key p150/t1/satz1
     @key p150/t1/satz2 -/
-def bao_berichtUndAbschrift (a : Pruefungsart) : Bool := bao_abschlussregelnGelten a
+def bao_berichtUndAbschrift (a : Pruefungsart) : Option Bool :=
+  if bao_abschlussregelnGelten a then some true else none
 
 theorem bao_bericht150_beispiele :
-    bao_berichtUndAbschrift .aussenpruefung = true ∧ bao_berichtUndAbschrift .zahlungsfaehigkeit = false := by decide
+    bao_berichtUndAbschrift .aussenpruefung = some true ∧ bao_berichtUndAbschrift .finanzstrafpruefung = some true ∧
+    bao_berichtUndAbschrift .zahlungsfaehigkeit = none ∧ bao_berichtUndAbschrift .verbrauchsteuer = none := by decide
 
 end AustrianLawLean.BAO.Aussenpruefung147

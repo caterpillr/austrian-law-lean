@@ -193,3 +193,55 @@ Eigene Suche: VwGH zu § 153b und § 134a, VfGH zu §§ 134a, 153b, 158: keine T
 
 ## Nicht geprüft
 Kein Bau, keine Mutation (die 30 überlebenden Mutanten nur nach Beschreibung: Vertauschen bei `Wertung.und/oder` ist gleichwertig; die übrigen nicht nachgerechnet). Keine Gesetzesmaterialien. Volltexte der Erkenntnisse nicht gelesen. BFG, LVwG nicht durchsucht. VwGH zu §§ 131, 135 nur Trefferlisten. `site/build.py` nicht ausgeführt (Änderung: eine neue Gruppenzeile). Erstreckungsverordnungen zu den Erklärungsfristen nicht gesucht.
+
+## Erledigung
+
+Alle 33 Befunde wurden am Normtext geprüft und halten. Stand 26. Dezember 2026.
+
+### K1
+* **K1.1** § 151 wirkt auf alle Funktionen des § 148: Für Prüfungen nach den Verbrauchsteuervorschriften geben sie nichts aus
+  (`none` bzw. ‚nicht anwendbar‘).
+* **K1.2** Eigene Prüfungsart für § 99 Abs 2 FinStrG: § 148 Abs 3 und 5 gelten dort nicht; die Antwort nennt die Ausnahme.
+* **K1.3** § 153j sucht die letzten drei Jahre mit abgegebener Erklärung und zieht dann die geprüften ab.
+* **K1.4** § 153g kennt den Antrag eines einzelnen Unternehmers, mit und ohne Gruppe; der Bescheid ist insoweit abzuändern.
+* **K1.5** Eingabe ist, ob ‚für‘ die letzten fünf Jahre bereits geprüft wurde; dazu die Voraussetzungen.
+* **K1.6** Die Außenprüfung entfällt erst mit Bescheid und Beginn der begleitenden Kontrolle.
+* **K1.7** Vertreter und Vermögensverwalter (§ 80) und Gesamtrechtsnachfolger (§ 19) sind eigene Fälle aus den vorhandenen Modulen;
+  sonstige Personen sind `offen`.
+* **K1.8** Frage nur für Erklärungspflichtige: elektronisch bis 30. Juni, Papier nur bei Unzumutbarkeit, Arbeitnehmerveranlagung fünf Jahre.
+* **K1.9** Quotenregelungsverordnung (BGBl II 370/2023) gelesen, zitiert und modelliert: Abgabetermine, Anteile (betriebliche Feststellung
+  50 % bis 30. November, 100 % bis 31. Jänner), Nachfrist und Abberufung. Unter `stand/` ergänzt. Nicht modelliert: §§ 2, 3, 5 und 7.
+
+### K2
+* **K2.1** Eine Abweisung verkürzt die gesetzliche Frist nicht; ohne ausreichende Nachfrist gilt sie ‚frühestens‘ an diesem Tag.
+* **K2.2** Fristen erst ab Veranlagungsjahr 2009, Quote erst ab 2023; davor ‚nicht erfasst‘ (`none`).
+* **K2.3** § 145: Zweck ist Eingabe; ohne Vermutung folgt kein `nein`.
+* **K2.4** Die Verständigung nach § 146b ist eine Pflicht der Organe, kein Ausschlussgrund.
+* **K2.5** § 158 Abs 4: andere Register sind `none`; die Einsicht in Finanzstrafdaten (Abs 4g) ist modelliert.
+* **K2.6** § 158 Abs 4h nur für die dort genannten Änderungen.
+* **K2.7** Verurteilung oder Tat nach dem Antragstag zählt nicht als ‚in den fünf Jahren vor der Antragstellung‘; das Ergebnis ist offen.
+* **K2.8** § 153e nur in die Zuständigkeit des Finanzamtes für Großbetriebe.
+* **K2.9** Antwort nennt Eigentum und bloße Vormerkung getrennt.
+
+### K3
+* **K3.1** Der begründete Antrag ist Voraussetzung; bei teilweiser Verlängerung nur ‚frühestens‘.
+* **K3.2** Die fünf Funktionen rechnen jetzt selbst oder wurden entfernt (§ 135 Satz 2 steht als `@nicht-modelliert`).
+* **K3.3** § 156 nur für verbrauchsteuerpflichtige Gegenstände.
+* **K3.4** Gruppenpflicht und das Gutachten der Privatstiftung gehen in die Voraussetzungen ein.
+* **K3.5** Übergangsrecht § 323 Abs 55 (Pilotteilnehmer) modelliert.
+* **K3.6** Flexible Kapitalgesellschaft vor 2024 und unbedachte Rechtsformen ergeben kein `ja`; die Rechtsprechung des OGH steht im Modul.
+* **K3.7** Der Verweis auf § 148 Abs 3a ist modelliert.
+* **K3.8** Gelesen: VwGH zum begründeten Antrag und zu § 148, OGH zu § 160, je eine Suche zu §§ 131, 132, 135, 143. Alle übrigen
+  Lücken der Liste bleiben offen.
+
+### K4
+* **K4.1** bis **K4.3** `site/befunde.md` und die Antworten neu geschrieben.
+* **K4.4** Befund berichtigt, `## Spannungen` zu den 40 Millionen (Wortlautfrage).
+* **K4.5**, **K4.6** Text und Doc berichtigt; wesentliche Änderungen sind Eingabe.
+* **K4.7** Tabelle zur Steuererklärung in `site/fristen.md`, als eigene Tabelle unter ‚Behörde und Steuer‘, weil die Haupttabellen Zeile
+  für Zeile an `Alltagsfristen/Uebersicht.lean` hängen; der Seitentest prüft sie zeichengenau samt Daten.
+
+### Offene Fragen
+* § 153b Abs 4 Z 3: Die Erläuterungen (ErlRV 190 BlgNR 26. GP) sprechen von den ‚letzten beiden vollendeten Wirtschaftsjahren‘ und
+  knüpfen an § 221 Abs 2 UGB an, entscheiden aber nicht zwischen ‚je Jahr‘ und ‚zusammen‘. Bleibt `offen`.
+* § 156 Abs 3: Der Beginn der zwei Wochen ist jetzt Eingabe.
