@@ -148,10 +148,13 @@ inductive Rechtsgrundlage where
   | lbgg21
   deriving DecidableEq, Repr
 
+/-- § 2 Abs 1 Z 1 LB-GG: ab diesem Dienstbeginn gilt das LB-GG. -/
+def inkraftLbgg : Datum := ⟨2016, 1, 1⟩
+
 /-- § 41c L-VBG, § 2 Abs 1 und § 44 LB-GG: Rechtsgrundlage am Tag `tag`; `optionWirksamAb` ist der Tag, ab dem eine
 Optionserklärung wirkt. -/
 def rechtsgrundlage (dienstantritt : Datum) (optionWirksamAb : Option Datum) (tag : Datum) : Rechtsgrundlage :=
-  if Datum.le ⟨2016, 1, 1⟩ dienstantritt then .lbgg21
+  if Datum.le inkraftLbgg dienstantritt then .lbgg21
   else match optionWirksamAb with
     | some o => if Datum.le o tag then .lbgg21 else .lvbg60
     | none => .lvbg60
