@@ -47,7 +47,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §76“, „StVO §77
 
 * **Gehsteig vorhanden, aber unzumutbar:** § 76 Abs 1 sagt nicht, wohin man dann ausweicht. Das Modell behandelt ihn, als wäre er nicht da.
 * **„unmittelbar … und … überraschend“** (Abs 4 lit b): Beides muss zusammenkommen.
-* **Haltestelleninsel (Abs 6):** Das Modell liest den Absatz als Ausnahme von der Pflicht, den nahen Schutzweg zu benützen. Bis 30. September 2022 stand das ausdrücklich da („ungeachtet der Bestimmungen des Abs. 6“); eine Entscheidung zur neuen Fassung wurde nicht gefunden.
+* **Haltestelleninsel (Abs 6):** Das Modell liest den Absatz als Ausnahme von der Pflicht, den nahen Schutzweg zu benützen. Bis 30. September 2022 sagte der Text ausdrücklich, dass die Erlaubnis dieser Pflicht vorgeht; eine Entscheidung zur neuen Fassung wurde nicht gefunden.
 * **Grün blinkend** ist noch „grünes Licht“ im Sinn des Abs 3; es kündigt nur dessen Ende an (§ 38 Abs 6).
 
 ## Zeitlicher Bereich

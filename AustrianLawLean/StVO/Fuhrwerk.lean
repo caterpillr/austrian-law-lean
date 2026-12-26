@@ -157,6 +157,9 @@ def grenzwagen : Masse :=
 /-- Befund (Grenzen beidseitig): Gewöhnliche Wagen dürfen samt Deichsel 10 m lang, 2,20 m breit und 3,80 m hoch sein. Eine Fuhre mit losem Heu darf 3,50 m breit sein, solange sie nicht länger als 11 m ist. -/
 theorem masse_grenzen :
     masseErlaubt .anderes grenzwagen = true ∧
+    -- Ein einziges überschrittenes Maß genügt.
+    masseErlaubt .anderes { grenzwagen with deichsel := 301 } = false ∧ masseErlaubt .anderes { grenzwagen with ladungUeberHinterachse := 151 } = false ∧ masseErlaubt .anderes { grenzwagen with breite := 221 } = false ∧
+    masseErlaubt .anderes { grenzwagen with ladungBreite := 221 } = false ∧ masseErlaubt .anderes { grenzwagen with hoeheMitLadung := 381 } = false ∧
     laengeErlaubt .anderes { grenzwagen with deichsel := 301 } = false ∧ laengeErlaubt .langgutwagen { grenzwagen with laengeOhneDeichsel := 1000 } = true ∧ laengeErlaubt .theaterkulissenwagen { grenzwagen with laengeOhneDeichsel := 1001 } = false ∧
     ladungslaengeErlaubt .anderes { grenzwagen with ladungUeberHinterachse := 151 } = false ∧ ladungslaengeErlaubt .moebelwagen { grenzwagen with ladungLaenge := 1600, ladungUeberHinterachse := 900 } = true ∧
     ladungslaengeErlaubt .langgutwagen { grenzwagen with ladungLaenge := 1601 } = false ∧

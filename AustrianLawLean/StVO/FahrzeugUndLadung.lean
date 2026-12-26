@@ -94,18 +94,19 @@ inductive Verbot where
   | alkoholOderSuchtgift
   /-- § 58 Abs 1: jede andere Fahruntüchtigkeit. -/
   | sonstigeUntuechtigkeit
-  /-- Der Lenker ist fahrtüchtig. -/
+  /-- Er ist fahrtüchtig, hat aber Alkohol oder Suchtgift konsumiert: Die Grenzwerte in `StVO.Alkohol` und im Führerscheingesetz können das Lenken trotzdem verbieten. -/
+  | grenzwertePruefen
+  /-- Weder § 58 Abs 1 noch § 5 Abs 1 verbietet es. -/
   | keines
   /-- Hängt davon ab, ob er das Fahrzeug beherrschen und die Vorschriften befolgen kann. -/
   | offen
   deriving DecidableEq, Repr
 
 /-- § 58 Abs 1 Satz 1: Nach welcher Vorschrift ist das Lenken verboten? Lenken darf nur, wer das Fahrzeug beherrschen und die Vorschriften befolgen kann. Hat Alkohol oder Suchtgift mitgewirkt, gilt § 5 Abs 1 (VwGH Ra 2024/02/0237).
-    Die Promillegrenzen, ab denen man jedenfalls als beeinträchtigt gilt, stehen in `StVO.Alkohol`.
     * @key p58/abs1/satz1 -/
 def verbot (beherrscht befolgt : Wertung) (alkoholOderSuchtgift : Bool) : Verbot :=
   match und beherrscht befolgt with
-  | ja => .keines
+  | ja => if alkoholOderSuchtgift then .grenzwertePruefen else .keines
   | nein => if alkoholOderSuchtgift then .alkoholOderSuchtgift else .sonstigeUntuechtigkeit
   | Wertung.offen => .offen
 
@@ -126,7 +127,7 @@ def medikamentSchritt (gelesen warnung aufgeklaert zweifel : Bool) : MedikamentS
 
 /-- Befund: Wer zu müde ist, um das Fahrzeug zu beherrschen, darf auch ohne Alkohol nicht lenken. Hat Alkohol mitgewirkt, gilt die strengere Vorschrift. -/
 theorem fahrtuechtig_beispiele :
-    verbot ja ja true = .keines ∧ verbot nein ja false = .sonstigeUntuechtigkeit ∧ verbot ja nein false = .sonstigeUntuechtigkeit ∧ verbot nein ja true = .alkoholOderSuchtgift ∧ verbot Wertung.offen ja true = .offen ∧
+    verbot ja ja false = .keines ∧ verbot ja ja true = .grenzwertePruefen ∧ verbot nein ja false = .sonstigeUntuechtigkeit ∧ verbot ja nein false = .sonstigeUntuechtigkeit ∧ verbot nein ja true = .alkoholOderSuchtgift ∧ verbot Wertung.offen ja true = .offen ∧
     medikamentSchritt false false false false = .beipackzettelLesen ∧ medikamentSchritt true false false true = .keiner ∧ medikamentSchritt true true false false = .arztOderApothekerFragen ∧
     medikamentSchritt true true true true = .nichtLenken ∧ medikamentSchritt true true true false = .keiner := by
   decide

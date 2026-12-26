@@ -17,11 +17,13 @@ Fassung: RIS, Straßenverkehrsordnung 1960 (Gesetzesnummer `10011336`), geltende
 
 ## Rechtsprechung
 
-Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §65“, „StVO §66“, „StVO §68“, „StVO §69“ und nach ihren Absätzen; gelesen wurden je Gericht die meistzitierten und die neuesten Rechtssätze. Zu § 68a, der seit 1. Mai 2026 gilt, gab es keinen.
+Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §65“, „StVO §66“, „StVO §68“, „StVO §69“ und nach ihren Absätzen; gelesen wurden je Gericht die meistzitierten und die neuesten Rechtssätze. Zu § 68a, der seit 1. Mai 2026 gilt, gab es keinen. Zum fehlenden Helm wurde auch in den Entscheidungstexten gesucht („E-Bike“, „Helm“, „Mitverschulden“).
 
 * **OGH RS0075444** (`ECLI:AT:OGH0002:1959:RS0075444`): Die Pflicht zur Benützung des Radwegs setzt voraus, dass er in einem Zustand ist, »der eine gefahrlose Benützung gewährleistet«. Laut Beisatz zu 2 Ob 34/93 kommt es auch auf die Art des Rades an; nach 2 Ob 121/14d genügt es nicht, dass Entgegenkommende stärker blenden.
 * **OGH RS0131243** (`ECLI:AT:OGH0002:2017:RS0131243`): Den Radfahrstreifen für den Radverkehr gegen die Einbahn muss nicht benützen, wer in Fahrtrichtung der Einbahn fährt.
 * **OGH RS0131416** (`ECLI:AT:OGH0002:2017:RS0131416`): Die 10 km/h gelten sinngemäß auch, wenn man auf einer Radfahranlage zu einer Kreuzung kommt, die man nach deren Ende überqueren muss. Laut Beisatz zu 2 Ob 224/19h gilt das nicht, wenn man auf der Fahrbahn kommt.
+* **OGH 2 Ob 15/25g** (`ECLI:AT:OGH0002:2025:0020OB00015.25G.0325.000`): »Jedenfalls ab dem Jahr 2023 ist das Nichttragen eines Fahrradhelms beim E-Bike-Fahren als Sorglosigkeit in eigenen Angelegenheiten« zu werten. Gekürzt wird nur das Schmerzengeld, und nur für vermeidbare
+  Verletzungen. Die Entscheidung fasst auch 2 Ob 99/14v (sportliches Radfahren: Mitverschulden) und 2 Ob 8/20w (gewöhnliches Radfahren: keines) zusammen.
 * **OGH RS0027587** (`ECLI:AT:OGH0002:1972:RS0027587`): § 68 schützt auch die Radfahrer selbst.
 * **OGH 8 Ob 76/74** (Dokumentnummer `JJR_19740514_OGH0002_0080OB00076_7400000_001`): Wer am Schutzweg auf das Rad steigt, ist ab da Radfahrer und nicht mehr Fußgänger.
 * **OGH 8 Ob 61/87** (Dokumentnummern `JJR_19880412_OGH0002_0080OB00061_8700000_001` und `JJR_19880412_OGH0002_0080OB00061_8700000_002`), zu einer älteren Fassung: Die Regeln über das Mitführen von Personen sind ein Schutzgesetz. Der Lenker muss entkräften, dass der Unfall von der verbotenen Mitnahme kommt.
@@ -36,7 +38,9 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §65“, „StVO §66
 * **Ein Rad mit 1,71 m Nabenabstand** muss nicht auf den Radweg. Ob es darf, sagt das Gesetz nicht.
 * **Langsam nur, wenn Kraftfahrzeuge fahren** (`ueberfahrt_beispiele`): Sind keine in unmittelbarer Nähe, gelten die 10 km/h an der Radfahrerüberfahrt nicht.
 * **Sonnenschirm und Rucksack** (`gegenstaende_beispiele`, `roller_verbote_beispiele`): Am Rad kommt es darauf an, ob der Gegenstand behindert oder gefährdet. Am E-Scooter ist jede Tasche am Lenkgriff verboten.
-* **Kind ohne Helm: Der Schutz vor Kürzung ist weg** (`helm_mitverschulden`): Bis 30. April 2026 stand in § 68 Abs 6, dass ein fehlender Helm des Kindes kein Mitverschulden an den Unfallfolgen begründet. Dieser Satz fehlt in der Fassung ab 1. Mai 2026.
+* **Kind ohne Helm: Der Schutz vor Kürzung ist weg** (`helm_mitverschulden`): Bis 30. April 2026 schloss § 68 Abs 6 aus, dass ein fehlender Helm des Kindes als Mitverschulden zählt. Seit 1. Mai 2026 fehlt dieser Satz; nach den Materialien (ErläutRV 411 BlgNR 28. GP) ist
+  das beabsichtigt, die Kürzung beurteilen die Gerichte.
+* **E-Bike ohne Helm** (`helm_mitverschulden`): Erwachsene müssen keinen tragen. Bei einem Unfall bekommen sie dennoch weniger Schmerzengeld, wenn der Helm Verletzungen vermieden hätte; beim gewöhnlichen Radfahren nicht.
 * **Strengerer Alkoholwert am E-Scooter** (`roller_alkohol_beispiele`): Schon genau 0,5 Promille sind zu viel.
 
 ## Auslegung
@@ -44,7 +48,8 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §65“, „StVO §66
 * **Sonstige Radfahranlagen auf Vorrangstraßen, Schienenstraßen und gegen die Einbahn:** Ob die Ausnahme des § 68 Abs 2 Satz 3 auch für sie gilt oder nur für die Fahrbahn, lässt der Satzbau offen. Ergebnis `offen`.
 * **„Es sei denn“ in § 68 Abs 3a** bezieht das Modell auf beide Pflichten, die Geschwindigkeit und das überraschende Befahren.
 * **„unmittelbar vor … und … überraschend“** versteht das Modell wie bei Fußgängern am Schutzweg: Beides muss zusammenkommen.
-* **Mitverschulden ohne Helm seit 1. Mai 2026:** Das Gesetz schweigt. Ob und wann ein fehlender Helm die Ansprüche mindert, richtet sich nach § 1304 ABGB; das Modell lässt es `offen`. Für Unfälle vor dem 1. Oktober 2022 ist die damalige Fassung nicht geprüft.
+* **Mitverschulden ohne Helm:** Beim Kind seit 1. Mai 2026 und vor dem 1. April 2019 (Fassung nicht geprüft) `offen`. Für das gewöhnliche Radfahren Erwachsener übernimmt das Modell das Nein des OGH auch für heutige Unfälle; der OGH stellt auf das allgemeine Bewusstsein ab, das sich
+  ändern kann. E-Biker mit 12 und 13, die seit 1. Mai 2026 einen Helm tragen müssen, und ältere Jugendliche rechnet das Modell hier nicht.
 * **Helm bei Zwölf- und Dreizehnjährigen am E-Bike:** Sie müssen ihn tragen. Ob auch die Begleitperson dafür sorgen muss, ist `offen`: Abs 6 letzter Satz spricht vom „Kind“, Satz 1 von Personen unter 14, Satz 2 von Kindern unter 12.
 * **0,5 Promille oder 0,25 mg/l:** Das Modell sieht darin zwei Messarten. Widersprechen sie einander, ist das Ergebnis `offen`.
 * **Drei nebeneinander:** § 68 Abs 2 erlaubt das Fahren „neben einem anderen Radfahrer“. Das Modell lässt daher nur zwei zu, außer beim Training mit Rennrädern.
@@ -379,12 +384,35 @@ theorem helm_begleitung_beispiele :
     radInOrdnung ja ja = ja ∧ radInOrdnung nein ja = nein ∧ radInOrdnung ja nein = nein := by
   decide
 
-/-- § 68 Abs 6 letzter Satz in der bis 30. April 2026 geltenden Fassung: Schließt das Gesetz ein Mitverschulden aus, weil das Kind keinen Helm trug? Geprüft ist die Fassung ab 1. Oktober 2022; seit 1. Mai 2026 fehlt der Satz, und es bleibt `offen`. -/
-def helmloserUnfallOhneMitverschulden (unfalltag : Datum) : Wertung := if (⟨2022, 10, 1⟩ : Datum).le unfalltag && unfalltag.le ⟨2026, 4, 30⟩ then ja else offen
+/-- Wer ohne Helm am Kopf verletzt wurde. -/
+inductive OhneHelm where
+  /-- Kind unter 12, für das die Helmpflicht gilt. -/
+  | kind
+  | erwachsenerEBike
+  /-- Sportlich ambitioniert, etwa mit dem Rennrad im Training. -/
+  | erwachsenerSportlich
+  | erwachsenerGewoehnlich
+  deriving DecidableEq, Repr
 
-/-- Befund: Für einen Unfall am 30. April 2026 schließt das Gesetz die Kürzung aus, am Tag darauf nicht mehr. -/
+/-- § 68 Abs 6, § 1304 ABGB: Trägt der Verletzte ein Mitverschulden, weil er keinen Helm trug? Beim Kind schloss § 68 Abs 6 das bis 30. April 2026 aus (geprüft ab 1. April 2019); seither entscheiden die Gerichte. Erwachsene müssen keinen Helm tragen; der OGH
+    bejaht ein Mitverschulden trotzdem am E-Bike (jedenfalls ab 2023) und beim sportlichen Fahren (Unfall 2008), beim gewöhnlichen Fahren verneint er es (Unfall 2017). Frühere Unfälle bleiben `offen`. -/
+def helmMitverschulden (o : OhneHelm) (unfalltag : Datum) : Wertung :=
+  match o with
+  | .kind => if (⟨2019, 4, 1⟩ : Datum).le unfalltag && unfalltag.le ⟨2026, 4, 30⟩ then nein else offen
+  | .erwachsenerEBike => if (⟨2023, 1, 1⟩ : Datum).le unfalltag then ja else offen
+  | .erwachsenerSportlich => if (⟨2008, 1, 1⟩ : Datum).le unfalltag then ja else offen
+  | .erwachsenerGewoehnlich => nein
+
+/-- OGH 2 Ob 15/25g: Wie viel Schmerzengeld bleibt? Gekürzt wird nur der Teil für Folgen, die der Helm vermieden hätte (`vermeidbar`), um den Anteil des Mitverschuldens in Prozent. Alle Beträge in Cent; Bruchteile eines Cents bleiben beim Verletzten.
+    Anderer Schadenersatz wird wegen des Helms nicht gekürzt. -/
+def schmerzengeldOhneHelm (gesamt vermeidbar anteilProzent : Nat) : Nat := gesamt - min gesamt vermeidbar * min 100 anteilProzent / 100
+
+/-- Befund: Am E-Bike kostet der fehlende Helm Schmerzengeld, obwohl Erwachsene keinen tragen müssen. Im Fall des OGH blieben von 15 000 Euro 14 400. Beim Kind schloss das Gesetz die Kürzung bis 30. April 2026 aus, am Tag darauf nicht mehr. -/
 theorem helm_mitverschulden :
-    helmloserUnfallOhneMitverschulden ⟨2026, 4, 30⟩ = ja ∧ helmloserUnfallOhneMitverschulden ⟨2026, 5, 1⟩ = offen ∧ helmloserUnfallOhneMitverschulden ⟨2022, 10, 1⟩ = ja ∧ helmloserUnfallOhneMitverschulden ⟨2022, 9, 30⟩ = offen := by
+    helmMitverschulden .kind ⟨2026, 4, 30⟩ = nein ∧ helmMitverschulden .kind ⟨2026, 5, 1⟩ = offen ∧ helmMitverschulden .kind ⟨2019, 4, 1⟩ = nein ∧ helmMitverschulden .kind ⟨2019, 3, 31⟩ = offen ∧
+    helmMitverschulden .erwachsenerEBike ⟨2023, 1, 1⟩ = ja ∧ helmMitverschulden .erwachsenerEBike ⟨2022, 12, 31⟩ = offen ∧ helmMitverschulden .erwachsenerSportlich ⟨2008, 1, 1⟩ = ja ∧ helmMitverschulden .erwachsenerSportlich ⟨2007, 12, 31⟩ = offen ∧
+    helmMitverschulden .erwachsenerGewoehnlich ⟨2026, 12, 26⟩ = nein ∧
+    schmerzengeldOhneHelm 1500000 300000 20 = 1440000 ∧ schmerzengeldOhneHelm 1500000 0 20 = 1500000 ∧ schmerzengeldOhneHelm 1000 2000 50 = 500 ∧ schmerzengeldOhneHelm 1000 1000 200 = 0 ∧ schmerzengeldOhneHelm 1000 500 200 = 500 ∧ schmerzengeldOhneHelm 1000 3 50 = 999 := by
   decide
 
 /-! ## E-Scooter (§ 68a) -/

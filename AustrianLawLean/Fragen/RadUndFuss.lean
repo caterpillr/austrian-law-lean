@@ -40,6 +40,12 @@ theorem frage_rad_neben_kind :
     nebeneinanderRichtig { tempo30 with ort := .fahrbahn 50 } false 2 (nebenKind 8 40 false) true ja = nein := by decide
 
 open StVO.Radverkehr in
+/-- **Frage:** Sie sind erwachsen und wurden am E-Bike ohne Helm verletzt. Bekommen Sie deshalb weniger Schmerzengeld? **Antwort:** Ja, wenn der Helm Verletzungen vermieden hätte. Eine Helmpflicht haben Erwachsene in Österreich zwar nicht, doch der Oberste Gerichtshof sieht für Unfälle jedenfalls ab 2023 ein Mitverschulden. Gekürzt wird nur das Schmerzengeld für die vermeidbaren Verletzungen, nicht der übrige Schadenersatz. Beim gewöhnlichen Radfahren ohne Motor hat das Gericht eine Kürzung bisher abgelehnt, bei sportlichen Fahrern nicht. -/
+theorem frage_rad_ohne_helm :
+    helmMitverschulden .erwachsenerEBike ⟨2026, 12, 26⟩ = ja ∧ helmMitverschulden .erwachsenerGewoehnlich ⟨2026, 12, 26⟩ = nein ∧ helmMitverschulden .erwachsenerSportlich ⟨2026, 12, 26⟩ = ja ∧
+    schmerzengeldOhneHelm 1500000 300000 20 = 1440000 ∧ schmerzengeldOhneHelm 1500000 0 20 = 1500000 := by decide
+
+open StVO.Radverkehr in
 /-- **Frage:** Dürfen Sie Ihr Fahrrad auf dem Gehsteig abstellen? **Antwort:** Ja, wenn der Gehsteig breiter als 2,5 m ist. Das Rad muss in Österreich platzsparend und so stehen, dass es nicht umfällt und niemanden behindert. An Haltestellen dürfen Sie es nur bei einem Fahrradständer abstellen. -/
 theorem frage_rad_gehsteig_abstellen :
     abstellenRichtig (.gehsteig 251 false false) ja ja = ja ∧ abstellenRichtig (.gehsteig 250 false false) ja ja = nein ∧ abstellenRichtig (.gehsteig 300 false false) nein ja = nein ∧ abstellenRichtig (.gehsteig 300 false false) ja nein = nein ∧
@@ -58,9 +64,9 @@ theorem frage_zu_fuss_ampel_wird_rot :
     betretenErlaubt (.fussgaengerampel true) = true ∧ betretenErlaubt (.fussgaengerampel false) = false ∧ nachWechsel true false = .bisAufDieAndereSeite ∧ nachWechsel true true = .bisZurSchutzinsel := by decide
 
 open StVO.Verkehrszonen in
-/-- **Frage:** Dürfen Sie mit dem Auto durch eine Wohnstraße fahren, um abzukürzen? **Antwort:** Nein, das Durchfahren ist in Österreich verboten. Hineinfahren dürfen Sie nur, um dort zu- oder abzufahren. Mit dem Fahrrad dürfen Sie durchfahren. -/
+/-- **Frage:** Dürfen Sie mit dem Auto durch eine Wohnstraße fahren, um abzukürzen? **Antwort:** Nein, das Durchfahren ist in Österreich verboten. Hineinfahren dürfen Sie nur, um dort zu- oder abzufahren. Mit dem Fahrrad und dem E-Scooter dürfen Sie durchfahren. -/
 theorem frage_zone_wohnstrasse_abkuerzen :
-    darfBefahren .wohnstrasse .andere false false = nein ∧ darfBefahren .wohnstrasse .andere true false = ja ∧ darfBefahren .wohnstrasse .fahrrad false false = ja := by decide
+    darfBefahren .wohnstrasse .andere false false = nein ∧ darfBefahren .wohnstrasse .andere true false = ja ∧ darfBefahren .wohnstrasse .fahrrad false false = ja ∧ darfBefahren .wohnstrasse .eScooter false false = ja := by decide
 
 open StVO.FahrzeugUndLadung in
 /-- **Frage:** Im Beipackzettel Ihres Medikaments steht, dass es die Fahrtüchtigkeit einschränken kann. Dürfen Sie Auto fahren? **Antwort:** Nur, wenn Sie das vorher mit Arzt oder Apotheker geklärt haben und keine Zweifel bleiben. Den Beipackzettel müssen Sie nach der österreichischen Rechtsprechung lesen. Lenken dürfen Sie immer nur, wenn Sie das Fahrzeug beherrschen und die Vorschriften befolgen können. -/

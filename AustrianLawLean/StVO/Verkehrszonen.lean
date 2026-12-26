@@ -25,13 +25,13 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §67“, „StVO §76
 ## Befunde
 
 * **Rad in der Fußgängerzone** (`zonen_beispiele`): Ohne Erlaubnis in der Verordnung ist es verboten, in Wohnstraße, Schulstraße und Fahrradstraße dagegen ausdrücklich erlaubt.
-* **E-Scooter nicht überall klar** (`roller_in_zonen`): Für die Fußgängerzone nennt das Gesetz ihn neben dem Fahrrad, für Wohnstraße, Schulstraße und Fahrradstraße nur den Fahrradverkehr. Ob er dort durchfahren darf, bleibt `offen`.
+* **E-Scooter wie das Rad** (`roller_in_zonen`): Durch Wohnstraße, Fahrradstraße und Schulstraße darf man auch mit dem E-Scooter fahren, durch die Fußgängerzone nur, wenn die Verordnung es zulässt.
 * **Schutz der Fußgänger ist verschieden formuliert** (`ruecksicht_beispiele`): In Wohnstraße, Begegnungszone und Schulstraße darf man sie nicht behindern oder gefährden. Für die Fußgängerzone steht das nicht in § 76a.
 * **Spielen auf der Fahrbahn** (`fahrbahn_beispiele`) ist ausdrücklich nur in der Wohnstraße gestattet.
 
 ## Auslegung
 
-* **E-Scooter und „Fahrradverkehr“:** § 68a Abs 1 überträgt die Verhaltensvorschriften für Radfahrer. Ob damit auch die Ausnahme vom Fahrverbot gemeint ist, sagt das Gesetz nicht; § 76a Abs 2 Z 3 nennt beide nebeneinander. Das Modell lässt es offen.
+* **E-Scooter und „Fahrradverkehr“:** Für Wohnstraße, Fahrradstraße und Schulstraße nennt das Gesetz nur den Fahrradverkehr. Das Modell lässt dort auch den E-Scooter zu: Nach den Materialien (ErläutRV 411 BlgNR 28. GP, zu § 68a) darf er auf allen Fahrbahnen fahren, auf denen das Radfahren zulässig ist, ausdrücklich auch in Wohnstraßen.
 * **Schulstraße, „zum Zwecke des Zu- und Abfahrens“:** Ob diese Worte nur für Anrainer gelten oder auch für Müllabfuhr, Feuerwehr und die anderen Genannten, lässt der Satzbau offen. Fahren diese durch, ist das Ergebnis `offen`.
 * **Krankentransport in der Fahrradstraße:** § 67 verweist auf die Fahrzeuge des § 76a Abs 5. Das Modell verlangt daher auch dort, dass der Transport in dieser Straße beginnt oder endet.
 * **„gegebenenfalls“ bei Straßenbahn und Linienbus** (§ 76a Abs 5 lit a) bedeutet nach dem Modell: wenn dort eine Linie verkehrt.
@@ -129,18 +129,16 @@ def Fahrt.immerAusgenommen : Fahrt → Wertung
 def darfBefahren (z : Zone) (f : Fahrt) (zuUndAbfahren verordnungErlaubt : Bool) : Wertung :=
   match z with
   | .begegnungszone => ja
-  | .fahrradstrasse => if zuUndAbfahren || verordnungErlaubt || f == .fahrrad || f == .radGeschoben then ja else if f == .eScooter then offen else f.immerAusgenommen
+  | .fahrradstrasse => if zuUndAbfahren || verordnungErlaubt || f == .fahrrad || f == .eScooter || f == .radGeschoben then ja else f.immerAusgenommen
   | .fussgaengerzone => if verordnungErlaubt || f == .radGeschoben || f == .ladetaetigkeit true || f == .mitAusweis29b true then ja else f.immerAusgenommen
   | .wohnstrasse =>
     if zuUndAbfahren then ja else match f with
-      | .fahrrad | .radGeschoben | .strassendienst | .muellabfuhr => ja
-      | .eScooter => offen
+      | .fahrrad | .eScooter | .radGeschoben | .strassendienst | .muellabfuhr => ja
       | .sicherheitsdienst d | .strafvollzug d | .feuerwehr d => ofBool d
       | .linienverkehr | .dringendeReparatur _ | .krankentransport _ | .schuelertransport | .abschleppdienstOderPannenhilfe | .anrainer | .ladetaetigkeit _ | .mitAusweis29b _ | .andere => nein
   | .schulstrasse =>
     match f with
-      | .fahrrad | .radGeschoben => ja
-      | .eScooter => offen
+      | .fahrrad | .eScooter | .radGeschoben => ja
       | .krankentransport _ | .schuelertransport | .strassendienst | .muellabfuhr | .linienverkehr | .abschleppdienstOderPannenhilfe => if zuUndAbfahren then ja else offen
       | .sicherheitsdienst d | .feuerwehr d => if d then (if zuUndAbfahren then ja else offen) else nein
       | .anrainer => ofBool (zuUndAbfahren || verordnungErlaubt)
@@ -175,11 +173,11 @@ theorem ausgenommene_beispiele :
     darfBefahren .schulstrasse .linienverkehr true false = ja ∧ darfBefahren .schulstrasse .strassendienst true false = ja ∧ darfBefahren .schulstrasse (.sicherheitsdienst true) true false = ja ∧ darfBefahren .schulstrasse (.dringendeReparatur ja) true false = nein := by
   decide
 
-/-- Befund: Mit dem E-Scooter ist nur die Begegnungszone sicher erlaubt. In die Fußgängerzone darf er, wenn die Verordnung es zulässt, in Wohnstraße und Fahrradstraße jedenfalls zum Zu- und Abfahren. -/
+/-- Befund: Der E-Scooter darf dort fahren, wo das Rad fahren darf; in der Fußgängerzone nur, wenn die Verordnung es zulässt. -/
 theorem roller_in_zonen :
     darfBefahren .begegnungszone .eScooter false false = ja ∧ darfBefahren .fussgaengerzone .eScooter false false = nein ∧ darfBefahren .fussgaengerzone .eScooter false true = ja ∧
-    darfBefahren .wohnstrasse .eScooter false false = offen ∧ darfBefahren .wohnstrasse .eScooter true false = ja ∧ darfBefahren .fahrradstrasse .eScooter false false = offen ∧ darfBefahren .fahrradstrasse .eScooter true false = ja ∧
-    darfBefahren .schulstrasse .eScooter true false = offen := by
+    darfBefahren .wohnstrasse .eScooter false false = ja ∧ darfBefahren .wohnstrasse .eScooter true false = ja ∧ darfBefahren .fahrradstrasse .eScooter false false = ja ∧ darfBefahren .fahrradstrasse .eScooter true false = ja ∧
+    darfBefahren .schulstrasse .eScooter false false = ja := by
   decide
 
 /-! ## Tempo und Rücksicht -/
