@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Gesellschaftsrechtliche Voraussetzungen der Verschmelzung (Frist der Schlussbilanz, Beschluss, Mehrheit)
@@ -65,7 +66,7 @@ Gesellschafterbeschlüsse, nicht die Mehrheit).
 
 **Annahmen:** Zeiten sind ganze Tage. Der Stichtag „höchstens neun Monate vor der Anmeldung“ wird so gerechnet, dass die späteste Anmeldung auf den
 Tag fällt, der dem Stichtag im neunten folgenden Monat entspricht (fehlt der Tag, auf den letzten Tag des Monats; Lesart ohne Rechtsprechungsfund, in
-Anlehnung an § 902 Abs 2 ABGB; ohne Verschiebung, wenn das Fristende auf einen Samstag, Sonntag oder Feiertag fällt: ob § 903 ABGB hier greift, ist offen (Issue #146, teilweise: nach OGH RS0116194 gelten für rückzurechnende materiellrechtliche Fristen §§ 902 bis 904 ABGB, und die Verschiebung bei Rückrechnung ist im bürgerlichen Recht „strittig“ (OGH 1 Ob 9/03k); eine Entscheidung zu § 220 Abs 3 AktG fehlt), anders als bei der steuerlichen Frist des § 13 UmgrStG nach § 108 BAO). „Abgegebene Stimmen“ sind die Stimmen für und gegen den Beschluss (Enthaltungen zählen nicht; Lesart). Die Beträge der
+Anlehnung an § 902 Abs 2 ABGB; ohne Verschiebung, wenn das Fristende auf einen Samstag, Sonntag oder Feiertag fällt: ob § 903 ABGB hier greift, ist offen (Issue #146, teilweise: nach OGH RS0116194 gelten für rückzurechnende materiellrechtliche Fristen §§ 902 bis 904 ABGB, und die Verschiebung bei Rückrechnung ist im bürgerlichen Recht „strittig“ (OGH 1 Ob 9/03k); eine Entscheidung zu § 220 Abs 3 AktG fehlt), anders als bei der steuerlichen Frist des § 13 UmgrStG nach § 108 BAO). **Frühjahr 2020:** § 2 1. COVID-19-JuBG (`NOR40221458`) rechnet die Zeit vom 22. März bis 30. April 2020 nicht ein, wenn bei einem Gericht ein Antrag zu erheben oder eine Erklärung abzugeben ist (`Grundlagen.HemmungFruehjahr2020`). Die Anmeldung zum Firmenbuch ist ein solcher Antrag; die neun Monate sind aber als Höchstalter der Bilanz formuliert, und Rechtsprechung dazu fand sich nicht. In den zusätzlichen Tagen ist `fristGewahrt` deshalb `offen` (`beispiel_frist_2020`). „Abgegebene Stimmen“ sind die Stimmen für und gegen den Beschluss (Enthaltungen zählen nicht; Lesart). Die Beträge der
 Mehrheit sind Anzahl der Stimmen oder Nennbeträge, nicht Geld.
 
 ## Nicht modelliert
@@ -79,12 +80,13 @@ Mehrheit sind Anzahl der Stimmen oder Nennbeträge, nicht Geld.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 220, 221 AktG, §§ 96 bis 98 GmbHG, § 2 UmwG (Neun-Monats-Frist der Schlussbilanz, Beschlussmehrheiten), OGH RS0117286, RS0117285 | `neun_monate_ab_stichtag`, `behebbarer_mangel_wahrt_frist`, `schwerer_mangel_nie_gewahrt`, `ag_drei_viertel`, `satzung_verschaerft`, `ag_gegen_gmbh_mehrheit`
+-- Modultabelle: §§ 220, 221 AktG, §§ 96 bis 98 GmbHG, § 2 UmwG (Neun-Monats-Frist der Schlussbilanz, Beschlussmehrheiten), OGH RS0117286, RS0117285 | `neun_monate_ab_stichtag`, `beispiel_frist_2020`, `behebbarer_mangel_wahrt_frist`, `schwerer_mangel_nie_gewahrt`, `ag_drei_viertel`, `satzung_verschaerft`, `ag_gegen_gmbh_mehrheit`
 
 namespace AustrianLawLean.UmgrStG.Gesellschaftsrecht
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Datum
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Frist der Schlussbilanz (§ 220 Abs 3 AktG) -/
 
@@ -101,16 +103,28 @@ structure Anmeldung where
   schwerwiegenderMangel : Bool
 
 /-- § 220 Abs 3 AktG (mit OGH RS0117286): Der Stichtag der Schlussbilanz liegt höchstens neun Monate vor der Anmeldung, und die Anmeldung hat keinen
-    schwerwiegenden Mangel (nachreichbare Mängel schaden nicht). -/
-def fristGewahrt (stichtag : Datum) (a : Anmeldung) : Bool :=
-  le a.eingelangt (spaetesteAnmeldung stichtag) && !a.schwerwiegenderMangel
+    schwerwiegenden Mangel (nachreichbare Mängel schaden nicht). Reicht es nur, wenn die Tage vom 22. März bis 30. April 2020 nicht mitzählen
+    (§ 2 1. COVID-19-JuBG), ist das Ergebnis `offen`. -/
+def fristGewahrt (stichtag : Datum) (a : Anmeldung) : Wertung :=
+  if a.schwerwiegenderMangel then .nein
+  else if le a.eingelangt (spaetesteAnmeldung stichtag) then .ja
+  else if ((HemmungFruehjahr2020.endeMonate .keine (Fristende.argKalender .offen) stichtag spaetesteAnmeldung).rechtzeitig a.eingelangt.toTag) = .nein then .nein
+  else .offen
 
 /-- Befund: Mit der Neun-Monats-Frist: Anmeldung am spätesten Tag wahrt sie, einen Tag später nicht (Stichtag 31. Dezember 2025). -/
 theorem beispiel_frist :
     spaetesteAnmeldung ⟨2025, 12, 31⟩ = ⟨2026, 9, 30⟩ ∧
-    fristGewahrt ⟨2025, 12, 31⟩ ⟨⟨2026, 9, 30⟩, false⟩ = true ∧
-    fristGewahrt ⟨2025, 12, 31⟩ ⟨⟨2026, 10, 1⟩, false⟩ = false := by
-  decide
+    fristGewahrt ⟨2025, 12, 31⟩ ⟨⟨2026, 9, 30⟩, false⟩ = .ja ∧
+    fristGewahrt ⟨2025, 12, 31⟩ ⟨⟨2026, 10, 1⟩, false⟩ = .nein := by
+  decide +kernel
+
+/-- Befund (§ 2 1. COVID-19-JuBG): Stichtag 30. Juni 2019: Die Anmeldung wahrt die Frist bis 30. März 2020. In den 40 Tagen danach ist es `offen`,
+    ab 10. Mai 2020 zu spät. -/
+theorem beispiel_frist_2020 :
+    fristGewahrt ⟨2019, 6, 30⟩ ⟨⟨2020, 3, 30⟩, false⟩ = .ja ∧ fristGewahrt ⟨2019, 6, 30⟩ ⟨⟨2020, 3, 31⟩, false⟩ = .offen ∧
+    fristGewahrt ⟨2019, 6, 30⟩ ⟨⟨2020, 5, 9⟩, false⟩ = .offen ∧ fristGewahrt ⟨2019, 6, 30⟩ ⟨⟨2020, 5, 10⟩, false⟩ = .nein ∧
+    fristGewahrt ⟨2019, 6, 30⟩ ⟨⟨2020, 3, 31⟩, true⟩ = .nein := by
+  decide +kernel
 
 /-- Befund (§ 220 Abs 3 AktG, § 2 Abs 5 UmgrStG): Je später der Stichtag im Beispiel, desto später die späteste Anmeldung; der späteste Tag liegt
     im neunten Folgemonat und wird am Monatsende geklemmt (Stichtag 31. Mai 2026: 28. Februar 2027, kein 31.). -/
@@ -121,12 +135,12 @@ theorem neun_monate_ab_stichtag :
 
 /-- Befund (OGH RS0117286): Eine Anmeldung am letzten Tag mit behebbarem Mangel wahrt die Frist; mit schwerwiegendem Mangel nicht. -/
 theorem behebbarer_mangel_wahrt_frist :
-    fristGewahrt ⟨2025, 12, 31⟩ ⟨⟨2026, 9, 30⟩, false⟩ = true ∧
-    fristGewahrt ⟨2025, 12, 31⟩ ⟨⟨2026, 9, 30⟩, true⟩ = false := by
-  decide
+    fristGewahrt ⟨2025, 12, 31⟩ ⟨⟨2026, 9, 30⟩, false⟩ = .ja ∧
+    fristGewahrt ⟨2025, 12, 31⟩ ⟨⟨2026, 9, 30⟩, true⟩ = .nein := by
+  decide +kernel
 
 /-- Ein schwerwiegender Mangel verhindert die Fristwahrung immer (ausgewiesen: entfaltet `fristGewahrt`). -/
-theorem schwerer_mangel_nie_gewahrt (s : Datum) (e : Datum) : fristGewahrt s ⟨e, true⟩ = false := by
+theorem schwerer_mangel_nie_gewahrt (s : Datum) (e : Datum) : fristGewahrt s ⟨e, true⟩ = .nein := by
   simp [fristGewahrt]
 
 /-! ## Beschluss der Aktiengesellschaft (§ 221 AktG) -/
