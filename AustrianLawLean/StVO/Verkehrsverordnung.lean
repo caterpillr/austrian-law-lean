@@ -74,7 +74,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §43“, „§44“, 
 * @nicht-modelliert p44/abs2b/satz4: Angabe der Fundstelle auf der Hinweistafel.
 * @nicht-modelliert p44/abs3/satz3: Vermerk des Tages auf dem Anschlag.
 * @nicht-modelliert p44a/abs3/satz2: Wer die Tafeln anbringt, bestimmt die Behörde.
-* Welche Behörde zuständig ist (§§ 94 bis 94f), und ob eine Verordnung verfassungsgemäß ist.
+* Welche Behörde zuständig ist (§§ 94 bis 94f; siehe `StVO.Zustaendigkeit`), und ob eine Verordnung verfassungsgemäß ist.
 
 Keine Rechtsauskunft. Siehe README.
 -/
