@@ -17,9 +17,15 @@
         "AustrianLawLean/VersVG/Beendigung.lean",
         "AustrianLawLean/Fragen/VersicherungReise.lean",
         "AustrianLawLean/VersVG/BeendigungAllaussagen.lean",
-        "AustrianLawLean/Fragen/VersicherungBeendigung.lean"
+        "AustrianLawLean/Fragen/VersicherungBeendigung.lean",
+        "AustrianLawLean/Fragen/Versicherungsvertrag.lean"
       ],
-      "notiz": "in Kraft ab 1. Oktober 2026; Abs 1 bis 5 und 7 zitiert"
+      "notiz": "in Kraft ab 1. Oktober 2026; Abs 1 bis 5 und 7 zitiert",
+      "historisch": [
+        "NOR40138476",
+        "NOR40168842",
+        "NOR40200784"
+      ]
     },
     {
       "kurz": "VersVG",
@@ -64,8 +70,7 @@
       "dateien": [
         "AustrianLawLean/VersVG/Praemienverzug.lean",
         "AustrianLawLean/Faelle/UrlaubKreta.lean"
-      ],
-      "notiz": "§ 12 VersVG (Verjährung, Abs 3 Klagefrist des Versicherers) ist nicht modelliert: § 12 Abs 3 vom VfGH aufgehoben (G 176/2025, 28. 4. 2026, ECLI:AT:VFGH:2026:G176.2025, Rechtssatz JFR_20260428_25G00176_01), Aufhebung tritt mit Ablauf des 31. 5. 2027 in Kraft (BGBl. I Nr. 34/2026, Kundmachung vom 20. 5. 2026); Fassung ab 1. 6. 2027 NOR40277940 (Abs 1 und 2, Abs 3 entfällt), davor NOR40138454"
+      ]
     },
     {
       "kurz": "VersVG",
@@ -106,9 +111,15 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/VersVG/Beendigung.lean",
-        "AustrianLawLean/VersVG/Obliegenheit.lean"
+        "AustrianLawLean/VersVG/Obliegenheit.lean",
+        "AustrianLawLean/VersVG/Form.lean"
       ],
-      "notiz": "Abs 1 zitiert"
+      "notiz": "Abs 1 zitiert",
+      "historisch": [
+        "NOR12026430",
+        "NOR12037665",
+        "NOR40138455"
+      ]
     },
     {
       "kurz": "VersVG",
@@ -137,9 +148,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/ABGB/Versicherungsvertrag.lean"
+        "AustrianLawLean/ABGB/Versicherungsvertrag.lean",
+        "AustrianLawLean/VersVG/Abschluss.lean"
       ],
-      "notiz": "Abs 2 zitiert (Verweis aus ABGB § 1288)"
+      "notiz": "Abs 2 zitiert (Verweis aus ABGB § 1288)",
+      "historisch": [
+        "NOR12026415"
+      ]
     },
     {
       "kurz": "VersVG",
@@ -252,6 +267,358 @@
       "dateien": [
         "AustrianLawLean/UGB/SeeversicherungEndeVeraeusserung.lean"
       ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12026424",
+      "hash": "sha256:13b8f0c3a4e4990ecf38003f8604ff0cac028c69bb9edb8f022ada80d01a5ea2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Form.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "15b",
+      "dokumentnummer": "NOR12039848",
+      "hash": "sha256:791af52073181a9b66880a7612736c1afb647de1a7d4c12dfe5dd0eb27d7e24a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Form.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "187",
+      "dokumentnummer": "NOR12026626",
+      "hash": "sha256:03a670ee0e84fd5fef5424f4f939fe658e50a6635bdacb675f6c114be1b85dfe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Form.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "1b",
+      "dokumentnummer": "NOR40182078",
+      "hash": "sha256:18ca49665a2dd4cb9a9fbfe001beda1be6c5a5c6d3db3d89788e455d48bdecf2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Form.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40204671",
+      "hash": "sha256:9320ae5d7efcf97d0466aeda4c6ec74e6fc7f9212739d270bd26f0a9863ab6ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Form.lean"
+      ],
+      "historisch": [
+        "NOR40138475"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "NOR12037657",
+      "hash": "sha256:ba592241147996acda72ffd534e5979601910d98c3f3c2b2a28f6aa351c580a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Abschluss.lean",
+        "AustrianLawLean/Fragen/Versicherungsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "1d",
+      "dokumentnummer": "NOR40144624",
+      "hash": "sha256:3343bdb9520b1be72a06b80c0e09c7d7acb1e4292c58e7f3e49e24c9e89e8af2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Abschluss.lean",
+        "AustrianLawLean/Fragen/Versicherungsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12026414",
+      "hash": "sha256:2327a05f5e5ee3474a471509ed6df478ce44151a491dbb945ff04c570472fb85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Abschluss.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "1c",
+      "dokumentnummer": "NOR40168839",
+      "hash": "sha256:c07019e26f9324a03be2584ac86f75417655e89ee559de504d78122ef512a594",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Abschluss.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40138449",
+      "hash": "sha256:34cbeaae04dc31d4b87e297ac1a2bdda559ba2e5e7a83a97d0ab6175087d57bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Versicherungsschein.lean",
+        "AustrianLawLean/Fragen/Versicherungsvertrag.lean"
+      ],
+      "historisch": [
+        "NOR12026418"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40138448",
+      "hash": "sha256:40ff1ef2904af0796280f8011747f7ff992266efb2f0f0dd6ae3559d107edc21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Versicherungsschein.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40138447",
+      "hash": "sha256:9e85f7d2ba4118f99921fe8f04aef3e1de3375a7e4e2c3a23d38f1d1b9dbf1a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Versicherungsschein.lean"
+      ],
+      "historisch": [
+        "NOR12026416"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "5b",
+      "dokumentnummer": "NOR40204672",
+      "hash": "sha256:c659414c32baa24e9782bc55bc3907a64ac365b54267e7eb6ea0ba2facbb9988",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Versicherungsschein.lean",
+        "AustrianLawLean/Fragen/Versicherungsvertrag.lean"
+      ],
+      "historisch": [
+        "NOR12037659",
+        "NOR12039290",
+        "NOR40058544",
+        "NOR40138450",
+        "NOR40168841",
+        "NOR40200783"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12037662",
+      "hash": "sha256:f15a01fee0032f7aae29f03afb55b57bc12bd5de600ba2e8e4f1388bfad162b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Faelligkeit.lean",
+        "AustrianLawLean/Fragen/Versicherungsvertrag.lean"
+      ],
+      "historisch": [
+        "NOR12026425"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40138454",
+      "hash": "sha256:c892d499e7d8515d900eb1d2655a5904cade02e5f4172e0013c4e468e5775916",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Verjaehrung.lean",
+        "AustrianLawLean/Fragen/Versicherungsvertrag.lean"
+      ],
+      "historisch": [
+        "NOR12026426"
+      ],
+      "notiz": "Abs 3 vom VfGH aufgehoben (G 176/2025, 28. 4. 2026) mit Ablauf des 31. 5. 2027, BGBl. I Nr. 34/2026; ab 1. 6. 2027 NOR40277940 (Abs 1 und 2, Abs 3 entfällt)"
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40119966",
+      "hash": "sha256:bd5b61a9b9dd37a7a08d3a3955b2dd1f15da90b750ccd5e8ab503bc75dde1a52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Dauer.lean"
+      ],
+      "historisch": [
+        "NOR12026428"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12026421",
+      "hash": "sha256:a7ea2b2e57e83bdb598680111fe74882b32851cfa9e3bda0fdde25ffd2d88427",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Dauer.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12026423",
+      "hash": "sha256:5ad30a9820802708b30c904d0de6916e8018ed0d60bfa3da65f5548571c4dd71",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Dauer.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12026427",
+      "hash": "sha256:98452435be88ce5c4f9a5f3c8d4ea40e2c5b5e6cabcde120de5f1b80f1da39a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Dauer.lean",
+        "AustrianLawLean/Fragen/Versicherungsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12026429",
+      "hash": "sha256:3df475042e600e7878abc9ae779cd23b3aaa8478240a41c8895652afa629cedc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Dauer.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "11b",
+      "dokumentnummer": "NOR40200786",
+      "hash": "sha256:aa8784f9cba7b5f1cfe7f60a4cc2691d2e75eb3298705f1bd8a2cf713fe28377",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gesundheitsdaten.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "NOR40200785",
+      "hash": "sha256:1f73f4d5e524f0678daa81bbc68b6e92eab4fd6561baa6a60dd963b9d6dfae6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gesundheitsdaten.lean",
+        "AustrianLawLean/Fragen/Versicherungsvertrag.lean"
+      ],
+      "historisch": [
+        "NOR12037663",
+        "NOR12041198",
+        "NOR40138453"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "11d",
+      "dokumentnummer": "NOR40168843",
+      "hash": "sha256:368f6693552cba9ec79b83bb1b42a30c53f503b55d64fcff0c5cd7b2b14bb780",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gesundheitsdaten.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "11c",
+      "dokumentnummer": "NOR40200787",
+      "hash": "sha256:c47e9ff31d6e7eaf82582b33b6d114be61a72c62b5acc65a930b22b24b178e1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gesundheitsdaten.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -285,6 +652,206 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/KHVG/Direktanspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §1b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Form.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §5a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Form.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Form.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §15a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Form.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §15b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Form.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Abschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §1a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Abschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §1c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Abschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §1d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Abschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Abschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Versicherungsschein.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Versicherungsschein.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Versicherungsschein.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §5b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Versicherungsschein.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §11",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Faelligkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Verjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Dauer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Dauer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §13",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Dauer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §14",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Dauer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §15",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Dauer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §11a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gesundheitsdaten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §11b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gesundheitsdaten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §11c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gesundheitsdaten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §11d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gesundheitsdaten.lean"
       ]
     }
   ]

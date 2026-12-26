@@ -1,0 +1,58 @@
+{
+  "gesetzesnummer": "20005659",
+  "indizes": [],
+  "normen": [
+    {
+      "kurz": "EU-VStVG",
+      "gesetzesnummer": "20005659",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40095454",
+      "hash": "sha256:dc7b312142441485de6f0b40768a2113152185289bdc59ba965356814e8e6d75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/TatStrafe2.lean"
+      ]
+    },
+    {
+      "kurz": "EU-VStVG",
+      "gesetzesnummer": "20005659",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40148247",
+      "hash": "sha256:f02726968b168a6d161141246d4f338cda5f365424122420046f13cf4aca8a95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/TatStrafe2.lean"
+      ]
+    },
+    {
+      "kurz": "EU-VStVG",
+      "gesetzesnummer": "20005659",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40148248",
+      "hash": "sha256:468d1c6d002221b1392e88a6f2d61e2f6bb4ac30f936b1a553a231838a4b1a3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/TatStrafe2.lean"
+      ]
+    },
+    {
+      "kurz": "EU-VStVG",
+      "gesetzesnummer": "20005659",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40148253",
+      "hash": "sha256:a8b123891a98b7865fe9dee3b71845ba7bc18b676e6b26addf539e6606f81af6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/TatStrafe2.lean"
+      ]
+    }
+  ]
+}

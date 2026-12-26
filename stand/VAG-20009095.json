@@ -45,6 +45,20 @@
         "AustrianLawLean/VAG/Mindestkapital.lean"
       ],
       "notiz": "Bedeckung des Mindestkapitals, Komposit"
+    },
+    {
+      "kurz": "VAG",
+      "gesetzesnummer": "20009095",
+      "art": "§",
+      "nummer": "311",
+      "dokumentnummer": "NOR40169233",
+      "hash": "sha256:76beaa1bd02e2a52c19cb717ad0c1a8cc2ec886ab80ee6de81a426a99fbe5686",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Dauer.lean",
+        "AustrianLawLean/Fragen/Versicherungsvertrag.lean"
+      ]
     }
   ]
 }
