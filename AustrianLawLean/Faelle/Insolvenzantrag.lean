@@ -121,13 +121,13 @@ theorem kennzahlen_und_versammlung :
     (hier 150 000 Euro) bis 100 000 Euro; die Mitglieder eines Gesamtvertretungsorgans, die zugestimmt
     haben, nicht. -/
 theorem urg_haftung :
-    Reorganisation.haftung ⟨false, true, 11, none, false, false⟩ false false false 15000000 = 0 ∧
-    Reorganisation.haftung ⟨true, true, 11, some (3, abschluss), false, false⟩ false false false
-      15000000 = 10000000 ∧
-    Reorganisation.haftung ⟨true, true, 11, some (3, abschluss), true, false⟩ false false false
-      15000000 = 0 ∧
-    Reorganisation.haftung ⟨true, true, 11, some (3, abschluss), false, false⟩ true false false
-      15000000 = 0 := by
+    Reorganisation.haftung ⟨false, true, 11, none, false, false, false⟩ false false false 15000000 = some 0 ∧
+    Reorganisation.haftung ⟨true, true, 11, some (3, abschluss), false, false, false⟩ false false false
+      15000000 = some 10000000 ∧
+    Reorganisation.haftung ⟨true, true, 11, some (3, abschluss), true, false, false⟩ false false false
+      15000000 = some 0 ∧
+    Reorganisation.haftung ⟨true, true, 11, some (3, abschluss), false, false, false⟩ true false false
+      15000000 = some 0 := by
   decide
 
 /-- Die Gesellschaft am 1. April 2028: nach den URG-Kennzahlen in der Krise, nicht zahlungsunfähig, nicht

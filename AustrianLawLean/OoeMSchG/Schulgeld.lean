@@ -27,7 +27,8 @@ Lesarten (der Wortlaut entscheidet sie nicht):
   rechnet keinen Betrag.
 
 Nicht modelliert: Aufgaben und Lehrpersonen (§§ 3 und 4), Leitung und Organisation der Landesmusikschulen, Statut des O.ö. Landesmusikschulwerkes,
-Förderungsvereinbarungen mit Gemeinden (§ 11), Musikschulbeirat, Musikschulplan (§ 14).
+Musikschulbeirat, Musikschulplan (§ 14). Kostenmitwirkung und Förderung der Gemeinden (§§ 5, 8 bis 12) stehen in
+`OoeMSchG/Foerderung.lean`.
 
 ## Geltungsbeginn
 

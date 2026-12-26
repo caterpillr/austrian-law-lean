@@ -1,0 +1,23 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000244",
+  "indizes": [
+    "5500 Baumschutz, Landschaftsschutz, Naturschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir. VO NSG Vilsalpsee",
+      "gesetzesnummer": "20000244",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40008144",
+      "hash": "sha256:b9df70062462820e78ecee9d2cbebda55068bcb2752dc7ef25922e2f484c0e47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Beispiele.lean"
+      ],
+      "land": "Tirol"
+    }
+  ]
+}

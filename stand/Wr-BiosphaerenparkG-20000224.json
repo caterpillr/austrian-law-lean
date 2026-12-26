@@ -1,0 +1,23 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000224",
+  "indizes": [
+    "50/30 Landeskultur, Natur- und Landschaftsschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr. BiosphärenparkG",
+      "gesetzesnummer": "20000224",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40004201",
+      "hash": "sha256:c4261e29e0757f89a27c985c622b2b15e5d4bb69d7116f47d817dd4189b65718",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Wien"
+    }
+  ]
+}

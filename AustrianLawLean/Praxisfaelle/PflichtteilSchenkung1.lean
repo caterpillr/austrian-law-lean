@@ -71,15 +71,15 @@ def reinnachlassCent : Nat := 1473187
 /-- Geschenke an die zweite Tochter (160.199,38 Euro) und an den Enkel (180.370 Euro) zusammen, in Cent. -/
 def geschenkeCent : Nat := 16019938 + 18037000
 
-/-- Der Enkel war bei der Schenkung (2014) und beim Tod (2018) abstrakt pflichtteilsberechtigt; die Zeit zwischen Schenkung und Tod ist mit mindestens
-    37 Monaten angesetzt (Tod frühestens im Jänner 2018, genaues Datum anonymisiert). -/
+/-- Der Enkel war bei der Schenkung (2014) und beim Tod (2018) abstrakt pflichtteilsberechtigt; die Tage sind anonymisiert und mit dem
+    kleinstmöglichen Abstand angesetzt (Schenkung 31. 12. 2014, Tod 1. 1. 2018, also über zwei Jahre). -/
 def schenkungAnEnkel : SchenkungPflichtteil :=
   { empfaengerBeiSchenkungPflichtteilsberechtigt := true,
     empfaengerBeiTodPflichtteilsberechtigt := true,
     verlangenderDamalsBerechtigt782Abs2 := true,
     ausnahme784 := .keine,
     trotzAusnahmeVereinbart := false,
-    opfer := ⟨37, false⟩,
+    opfer := ⟨⟨2014, 12, 31⟩, ⟨2018, 1, 1⟩, false⟩,
     anrechnungErlassen785 := false }
 
 /-- Rechnung des Gerichts mit dem Modell: Pflichtteil der Tochter ein Viertel, Haftung des Enkels im Verhältnis seines Geschenks. -/
@@ -95,7 +95,7 @@ theorem enkel_wie_entschieden :
     rechnung.haftungGeschenknehmer789Cent = 3924085 := by
   decide
 
-/-- **Frage:** Wäre die Schenkung nach zwei Jahren verfristet gewesen, wenn der Beschenkte bei der Schenkung noch nicht pflichtteilsberechtigt war? **Antwort:** Ja, dann wäre sie nur nach § 782 ABGB innerhalb von 24 Monaten hinzuzurechnen und wäre nach mehr als zwei Jahren verfristet; das ist die Rechnung des Modells, die Aussage von RS0133335 ist die Gegenrichtung (unbefristet nur bei Berechtigung zu beiden Zeitpunkten). -/
+/-- **Frage:** Wäre die Schenkung nach zwei Jahren verfristet gewesen, wenn der Beschenkte bei der Schenkung noch nicht pflichtteilsberechtigt war? **Antwort:** Ja, dann wäre sie nur nach § 782 ABGB innerhalb der letzten zwei Jahre hinzuzurechnen und wäre nach mehr als zwei Jahren verfristet; das ist die Rechnung des Modells, die Aussage von RS0133335 ist die Gegenrichtung (unbefristet nur bei Berechtigung zu beiden Zeitpunkten). -/
 theorem enkel_gegenstueck :
     pruefeHinzurechnungPflichtteil
       { schenkungAnEnkel with empfaengerBeiSchenkungPflichtteilsberechtigt := false } false

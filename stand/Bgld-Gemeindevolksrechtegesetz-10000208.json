@@ -1,0 +1,51 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000208",
+  "indizes": [
+    "1000 Gemeindeordnung"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. Gemeindevolksrechtegesetz",
+      "gesetzesnummer": "10000208",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LBG12006119",
+      "hash": "sha256:87bf12252aa338d38d6a87874ffc797fdaf85979c208e3fa6d0c40fb03df89fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. Gemeindevolksrechtegesetz",
+      "gesetzesnummer": "10000208",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LBG12006120",
+      "hash": "sha256:7ca3f93905872ab2dda48c6b3c4ccae90203a7087c3b56fa07da5b35badde540",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. Gemeindevolksrechtegesetz",
+      "gesetzesnummer": "10000208",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "LBG12006125",
+      "hash": "sha256:30ea470385345c8c706008e144da700f4b4fbce2fb94dc7e466859e0156c7350",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Volksrechte.lean"
+      ]
+    }
+  ]
+}

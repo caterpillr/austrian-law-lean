@@ -1,0 +1,65 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000339",
+  "indizes": [
+    "61 Natur- und Tierschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "K-NBG 2019",
+      "gesetzesnummer": "20000339",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40012863",
+      "hash": "sha256:fed8e2154d8c9864769d9ca793391971bd9eec99fe02fe2d8282c87b258dac87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/HoheTauernKtn.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-NBG 2019",
+      "gesetzesnummer": "20000339",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40012865",
+      "hash": "sha256:5c832c32b0fd23a28ed383e8015e1cce6920aac354a25a246afa8ca548608a3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/HoheTauernKtn.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-NBG 2019",
+      "gesetzesnummer": "20000339",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LKT40019763",
+      "hash": "sha256:ca4c4f4661074d6245c24db510e2abaab2ceb5173a7f8159cb0f56c9ba923d9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/HoheTauernKtn.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-NBG 2019",
+      "gesetzesnummer": "20000339",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LKT40012881",
+      "hash": "sha256:cb1b0cb9b5bf214b67e4b83a6bfdb7f8f3a8390b1e3f11e4cbed1ed0c886208e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Kärnten"
+    }
+  ]
+}

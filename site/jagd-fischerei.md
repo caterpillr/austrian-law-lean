@@ -9,6 +9,8 @@ wissen sollten.
 
 ## Fischen
 
+In Nationalparks und Naturschutzgebieten können Jagd und Fischerei eingeschränkt sein ([Schutzgebiete](schutzgebiete.html)).
+
 Für alle gilt:
 
 * Sie brauchen die **Erlaubnis dessen, der dort fischen und Erlaubnisse vergeben darf** (oft der Pächter), meist als Lizenz oder

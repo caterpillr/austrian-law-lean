@@ -170,7 +170,8 @@
       "dateien": [
         "AustrianLawLean/LFG/Strafen.lean",
         "AustrianLawLean/LMSVG/Verfolgung.lean",
-        "AustrianLawLean/VbgFischG/Aufsicht.lean"
+        "AustrianLawLean/VbgFischG/Aufsicht.lean",
+        "AustrianLawLean/WrFischG/Fangregeln.lean"
       ],
       "notiz": "nur Abs 1 (Verfall) zitiert"
     },
@@ -525,7 +526,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/VStG/Festnahme34b.lean"
+        "AustrianLawLean/VStG/Festnahme34b.lean",
+        "AustrianLawLean/WrFischG/Befugnisse.lean"
       ]
     },
     {

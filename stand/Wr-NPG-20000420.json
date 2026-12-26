@@ -1,0 +1,24 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000420",
+  "indizes": [
+    "50 Landwirtschaft (L)",
+    "50/30 Landeskultur, Natur- und Landschaftsschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr. NPG",
+      "gesetzesnummer": "20000420",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40013528",
+      "hash": "sha256:20c3bfc5f25ab8a7f08ff49964c907ce57311cda390eeb55cc20b2e92b38aa17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/DonauAuen.lean"
+      ],
+      "land": "Wien"
+    }
+  ]
+}

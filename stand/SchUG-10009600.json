@@ -131,6 +131,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BRPG/Widerspruch.lean",
         "AustrianLawLean/SchUG/Widerspruch.lean"
       ]
     },
@@ -141,13 +142,17 @@
       "nummer": "71",
       "dokumentnummer": "NOR40256599",
       "dateien": [
+        "AustrianLawLean/BRPG/Widerspruch.lean",
         "AustrianLawLean/Faelle/ZweiFuenfer.lean",
         "AustrianLawLean/SchUG/Widerspruch.lean"
       ],
       "bekannt": [
         "NOR40282002"
       ],
-      "notiz": "NOR40282002 (ab 2027-09-01, BGBl. I Nr. 105/2026, § 82 Abs 31 Z 3): nur Abs 7a („erster Instanz“ zweimal und „wegen vorgetäuschter Leistungen“ entfallen), nicht modelliert; zitierte Absätze wörtlich gleich."
+      "notiz": "NOR40282002 (ab 2027-09-01, BGBl. I Nr. 105/2026, § 82 Abs 31 Z 3): nur Abs 7a („erster Instanz“ zweimal und „wegen vorgetäuschter Leistungen“ entfallen), nicht modelliert; zitierte Absätze wörtlich gleich.",
+      "historisch": [
+        "NOR40150926"
+      ]
     },
     {
       "kurz": "SchUG",
@@ -261,6 +266,19 @@
         "NOR40169436"
       ],
       "notiz": "nur zu BRPG § 7 Abs 4 zitiert (ErläutRV 682 XXV. GP), nicht modelliert"
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "NOR12124161",
+      "hash": "sha256:fa6e386ba0236a4a866e4ec4ded1f219cd81c9765cb445294a86efd57974b7d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BRPG/Widerspruch.lean"
+      ]
     }
   ],
   "judikatur": [

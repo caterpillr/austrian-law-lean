@@ -1,4 +1,5 @@
 import AustrianLawLean.ABGB.Erbrecht
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Hinzu- und Anrechnung von Schenkungen im Erbrecht (§§ 509, 551, 752–755, 758, 781–785, 787–791 ABGB)
@@ -198,6 +199,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.ABGB.Schenkungsanrechnung
 
 open ABGB.Erbrecht
+open AustrianLawLean.Grundlagen (Datum)
 
 /-! ## VPI-Aufwertung (§ 755 Abs 1, § 788 ABGB) -/
 
@@ -230,15 +232,15 @@ inductive SchenkungsAusnahme784 where
 
 /-- Zeitpunkt der Erbringung des Vermögensopfers für § 782 Abs 1 ABGB (OGH RS0133712, RS0133711,
     RS0135236).
-    Hinweis zur Fristmodellierung: „in den letzten beiden Jahren“ wird im Modell in vollen Monaten
-    als `monateSeitUebergang ≤ 24` abgebildet; bei 24 Monaten und einigen Tagen ist die
-    taggenaue Zweijahresfrist des § 782 Abs 1 ABGB bereits abgelaufen. -/
+    „in den letzten beiden Jahren“ vor dem Tod ist ein Zeitraum, gerechnet auf den Tag (bis zum Ablauf des
+    zweiten Jahrestags des Übergangs, § 902 Abs 2 ABGB); ein freier Tag verschiebt nichts. -/
 structure VermoegensopferLage where
-  /-- Volle Monate seit dem endgültigen, unwiderruflichen Übergang der Rechtszuständigkeit
-      (OGH RS0133712) — bzw. `0`, wenn noch gar kein Übergang stattfand.
-      Hinweis OGH RS0133711: Ein bloß vorbehaltenes *Fruchtgenussrecht* hindert seit dem
-      ErbRÄG 2015 das Vermögensopfer *nicht mehr* (die Monate zählen daher ganz normal!). -/
-  monateSeitUebergang : Nat
+  /-- Tag des endgültigen, unwiderruflichen Übergangs der Rechtszuständigkeit (OGH RS0133712). Ist noch nichts
+      übergegangen, gilt `vermoegensopferAufgeschoben`. Ein bloß vorbehaltenes *Fruchtgenussrecht* hindert seit dem
+      ErbRÄG 2015 das Vermögensopfer nicht mehr (OGH RS0133711). -/
+  uebergang : Datum
+  /-- Todestag des Geschenkgebers. -/
+  tod : Datum
   /-- OGH RS0135236 (`2Ob66/24f`, `2Ob115/25p`): Besteht ein alle Punkte umfassender, vom Stifter
       allein auszuübender Änderungsvorbehalt (oder kein endgültiger Übergang nach RS0133712)?
       Falls `true`, hat die 2-Jahres-Frist erst mit dem Tod begonnen. -/
@@ -275,7 +277,7 @@ structure SchenkungPflichtteil where
 inductive HinzurechnungsBefund where
   /-- § 784: Ausnahme (Einkünfte ohne Stammvermögen, gemeinnützig, sittliche Pflicht/Anstand). -/
   | ausgenommen784
-  /-- § 782 Abs 1: Schenkung an Nicht-Pflichtteilsberechtigten liegt mehr als 2 Jahre (> 24 Monate)
+  /-- § 782 Abs 1: Schenkung an Nicht-Pflichtteilsberechtigten liegt mehr als 2 Jahre
       nach Erbringung des Vermögensopfers zurück. -/
   | verfristetUeberZweiJahre782
   /-- § 782 Abs 2: Verlangender war im Schenkungszeitpunkt noch nicht erfasst (kein Kind bzw.
@@ -311,7 +313,7 @@ def pruefeHinzurechnungPflichtteil (s : SchenkungPflichtteil)
     -- § 782 ABGB (Nicht-Pflichtteilsberechtigter oder nur zu einem der beiden Zeitpunkte, RS0133335)
     if !s.verlangenderDamalsBerechtigt782Abs2 then
       .ausgeschlossen782Abs2
-    else if s.opfer.vermoegensopferAufgeschoben || s.opfer.monateSeitUebergang ≤ 24 then
+    else if s.opfer.vermoegensopferAufgeschoben || Datum.le s.opfer.tod (Datum.plusJahre s.opfer.uebergang 2) then
       .hinzuzurechnenFristgerecht782
     else
       .verfristetUeberZweiJahre782
@@ -610,18 +612,18 @@ def bewerteFruchtgenussFuerPflichtteil (f : FruchtgenussUeberlassung) :
 
 /-- Hauptsatz 1 (§ 783 Abs 1 ABGB, OGH RS0133335):
     Für eine reguläre Schenkung (ohne §-784-Ausnahme) an ein Kind (Sohn 1) spielt die Zeitdauer
-    `monate` bis zum Tod für die Hinzurechnungspflicht zugunsten eines anderen Kindes (Sohn 2)
-    **überhaupt keine Rolle** — sie ist für *jedes* beliebige `monate : Nat` (1 Jahr, 5 Jahre,
+    bis zum Tod für die Hinzurechnungspflicht zugunsten eines anderen Kindes (Sohn 2)
+    **überhaupt keine Rolle** — sie ist für *jeden* Übergangstag und Todestag (1 Jahr, 5 Jahre,
     30 Jahre, …) unbefristet hinzuzurechnen, selbst wenn die Mutter Sohn 1 die Anrechnung nach
     § 785 ABGB erlassen hat! -/
-theorem kind_schenkung_immer_unbefristet (monate : Nat) (aufgeschoben erlassen785 : Bool) :
+theorem kind_schenkung_immer_unbefristet (uebergang tod : Datum) (aufgeschoben erlassen785 : Bool) :
     let s : SchenkungPflichtteil :=
       { empfaengerBeiSchenkungPflichtteilsberechtigt := true,
         empfaengerBeiTodPflichtteilsberechtigt := true,
         verlangenderDamalsBerechtigt782Abs2 := true,
         ausnahme784 := .keine,
         trotzAusnahmeVereinbart := false,
-        opfer := ⟨monate, aufgeschoben⟩,
+        opfer := ⟨uebergang, tod, aufgeschoben⟩,
         anrechnungErlassen785 := erlassen785 }
     pruefeHinzurechnungPflichtteil s false = .hinzuzurechnenUnbefristet783 := by
   simp [pruefeHinzurechnungPflichtteil]
@@ -630,19 +632,19 @@ theorem kind_schenkung_immer_unbefristet (monate : Nat) (aufgeschoben erlassen78
     `ECLI:AT:OGH0002:2020:RS0133335`):
     War der Beschenkte im Zeitpunkt der Schenkung noch *nicht* pflichtteilsberechtigt (typisches
     Anwendungsbeispiel: ein erst später geheirateter Ehepartner), gilt § 783 Abs 1 nicht — liegt
-    das Vermögensopfer mehr als 24 Monate zurück, ist die Schenkung nach § 782 Abs 1 verfristet. -/
-theorem unbefristet_nur_bei_beiden_zeitpunkten_rs0133335 (monate : Nat) (hm : 24 < monate) :
+    das Vermögensopfer mehr als zwei Jahre vor dem Tod zurück, ist die Schenkung nach § 782 Abs 1 verfristet. -/
+theorem unbefristet_nur_bei_beiden_zeitpunkten_rs0133335 (uebergang tod : Datum)
+    (h : Datum.le tod (Datum.plusJahre uebergang 2) = false) :
     let s : SchenkungPflichtteil :=
       { empfaengerBeiSchenkungPflichtteilsberechtigt := false,
         empfaengerBeiTodPflichtteilsberechtigt := true,
         verlangenderDamalsBerechtigt782Abs2 := true,
         ausnahme784 := .keine,
         trotzAusnahmeVereinbart := false,
-        opfer := ⟨monate, false⟩,
+        opfer := ⟨uebergang, tod, false⟩,
         anrechnungErlassen785 := false }
     pruefeHinzurechnungPflichtteil s false = .verfristetUeberZweiJahre782 := by
-  have hnle : ¬ (monate ≤ 24) := by omega
-  simp [pruefeHinzurechnungPflichtteil, hnle]
+  simp [pruefeHinzurechnungPflichtteil, h]
 
 /-- Rechtsprechungssatz (OGH RS0133711, `2Ob119/20v; …; 2Ob210/23f`,
     `ECLI:AT:OGH0002:2021:RS0133711` und OGH RS0135236, `2Ob66/24f; 2Ob115/25p`,
@@ -660,12 +662,14 @@ theorem fruchtgenuss_vs_aenderungsvorbehalt_782 :
         verlangenderDamalsBerechtigt782Abs2 := true,
         ausnahme784 := .keine,
         trotzAusnahmeVereinbart := false,
-        opfer := ⟨36, false⟩,
+        opfer := ⟨⟨2024, 3, 13⟩, ⟨2027, 3, 13⟩, false⟩,
         anrechnungErlassen785 := false }
     pruefeHinzurechnungPflichtteil basis false = .verfristetUeberZweiJahre782 ∧
-    pruefeHinzurechnungPflichtteil { basis with opfer := ⟨24, false⟩ } false =
+    pruefeHinzurechnungPflichtteil { basis with opfer := ⟨⟨2025, 3, 13⟩, ⟨2027, 3, 13⟩, false⟩ } false =
       .hinzuzurechnenFristgerecht782 ∧
-    pruefeHinzurechnungPflichtteil { basis with opfer := ⟨120, true⟩ } false =
+    pruefeHinzurechnungPflichtteil { basis with opfer := ⟨⟨2025, 3, 13⟩, ⟨2027, 3, 15⟩, false⟩ } false =
+      .verfristetUeberZweiJahre782 ∧
+    pruefeHinzurechnungPflichtteil { basis with opfer := ⟨⟨2017, 3, 13⟩, ⟨2027, 3, 13⟩, true⟩ } false =
       .hinzuzurechnenFristgerecht782 := by
   decide
 

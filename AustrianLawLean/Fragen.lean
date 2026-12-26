@@ -961,20 +961,20 @@ theorem erbrecht_enkel_bei_erbunwuerdigkeit :
     unbegrenzt (VPI-aufgewertet nach § 788) berücksichtigt. Bei einem 400 000-€-Haus steigt der
     Pflichtteil von Sohn 2 von 100 000 € auf 125 000 € (bei gesetzlicher Erbfolge erhält Sohn 2
     250 000 €, Sohn 1 150 000 €). -/
-theorem erbrecht_schenkung_an_sohn_unbefristet (nJahre : Nat) :
+theorem erbrecht_schenkung_an_sohn_unbefristet (uebergang tod : AustrianLawLean.Grundlagen.Datum) :
     let s : ABGB.Schenkungsanrechnung.SchenkungPflichtteil :=
       { empfaengerBeiSchenkungPflichtteilsberechtigt := true,
         empfaengerBeiTodPflichtteilsberechtigt := true,
         verlangenderDamalsBerechtigt782Abs2 := true,
         ausnahme784 := .keine, trotzAusnahmeVereinbart := false,
-        opfer := ⟨12 * nJahre, false⟩, anrechnungErlassen785 := false }
+        opfer := ⟨uebergang, tod, false⟩, anrechnungErlassen785 := false }
     ABGB.Schenkungsanrechnung.pruefeHinzurechnungPflichtteil s false =
       .hinzuzurechnenUnbefristet783 ∧
     (ABGB.Schenkungsanrechnung.rechnePflichtteilMitSchenkung 40000000 0 10000000 0
       ABGB.Erbrecht.Quote.viertel).geldpflichtteilCent = 12500000 ∧
     (ABGB.Schenkungsanrechnung.rechneGesetzlichZweiKinder 40000000 10000000 true).auszahlungKind2Cent
       = 25000000 :=
-  ⟨ABGB.Schenkungsanrechnung.kind_schenkung_immer_unbefristet (12 * nJahre) false false,
+  ⟨ABGB.Schenkungsanrechnung.kind_schenkung_immer_unbefristet uebergang tod false false,
    by decide, by decide⟩
 
 /-- **Frage:** Wann gilt die 2-Jahres-Frist bei Schenkungen vor dem Tod — und verhindert ein
@@ -990,12 +990,14 @@ theorem erbrecht_schenkung_dritte_zwei_jahre_fruchtgenuss :
         empfaengerBeiTodPflichtteilsberechtigt := false,
         verlangenderDamalsBerechtigt782Abs2 := true,
         ausnahme784 := .keine, trotzAusnahmeVereinbart := false,
-        opfer := ⟨36, false⟩, anrechnungErlassen785 := false }
+        opfer := ⟨⟨2024, 3, 13⟩, ⟨2027, 3, 13⟩, false⟩, anrechnungErlassen785 := false }
     ABGB.Schenkungsanrechnung.pruefeHinzurechnungPflichtteil basis false =
       .verfristetUeberZweiJahre782 ∧
-    ABGB.Schenkungsanrechnung.pruefeHinzurechnungPflichtteil { basis with opfer := ⟨24, false⟩ } false =
+    ABGB.Schenkungsanrechnung.pruefeHinzurechnungPflichtteil { basis with opfer := ⟨⟨2025, 3, 13⟩, ⟨2027, 3, 13⟩, false⟩ } false =
       .hinzuzurechnenFristgerecht782 ∧
-    ABGB.Schenkungsanrechnung.pruefeHinzurechnungPflichtteil { basis with opfer := ⟨120, true⟩ } false =
+    ABGB.Schenkungsanrechnung.pruefeHinzurechnungPflichtteil { basis with opfer := ⟨⟨2025, 3, 13⟩, ⟨2027, 3, 15⟩, false⟩ } false =
+      .verfristetUeberZweiJahre782 ∧
+    ABGB.Schenkungsanrechnung.pruefeHinzurechnungPflichtteil { basis with opfer := ⟨⟨2017, 3, 13⟩, ⟨2027, 3, 13⟩, true⟩ } false =
       .hinzuzurechnenFristgerecht782 :=
   ABGB.Schenkungsanrechnung.fruchtgenuss_vs_aenderungsvorbehalt_782
 
