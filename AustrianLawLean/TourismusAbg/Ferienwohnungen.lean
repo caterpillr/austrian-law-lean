@@ -148,7 +148,7 @@ theorem sbg_beispiel :
     sbgRahmen 40 350 50 = (40000, 80000) ∧ sbgRahmen 131 350 50 = (76000, 152000) ∧ sbgWohnwagenRahmen 350 50 = (26000, 52000) := by decide
 
 /-- Die Flächenstufen, beide Seiten jeder Grenze. -/
-theorem sbg_stufen :
+theorem sbg_faktor_stufen :
     sbgFaktor 40 = 200 ∧ sbgFaktor 41 = 260 ∧ sbgFaktor 70 = 260 ∧ sbgFaktor 71 = 300 ∧ sbgFaktor 100 = 300 ∧ sbgFaktor 101 = 360 ∧
       sbgFaktor 130 = 360 ∧ sbgFaktor 131 = 380 := by decide
 

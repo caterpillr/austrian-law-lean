@@ -9,7 +9,7 @@ bei Tirol, Steiermark, Salzburg und Vorarlberg gleich (gleiche Dokumente, gleich
 wechselt zum 1. 1. 2027 das Gesetz** (K-ZWAG außer Kraft, Kärntner Zweitwohnungsabgabegesetz 2027, LGBl. Nr. 40/2026),
 und die Salzburger Höchstbeträge ändern sich durch eine Verordnung (LGBl. Nr. 114/2026). Beides ist als `Fassung` modelliert.
 
-Rechtsgrundlage der Gemeinden: § 16 Abs 1 Z 4 und Z 4a FAG 2024 (Zweitwohnsitzabgaben und Abgaben auf Wohnungsleerstände
+Einordnung als Gemeindeabgaben: § 16 Abs 1 Z 4 und Z 4a FAG 2024 (Zweitwohnsitzabgaben und Abgaben auf Wohnungsleerstände
 als ausschließliche Gemeindeabgaben, `NOR40261443`), § 8 Abs 5 F-VG 1948: Das **Höchstausmaß** muss im Landesgesetz stehen.
 Deshalb liegt der Rahmen im Landesgesetz oder (wo das Gesetz es zulässt) in einer Verordnung der Landesregierung; den
 Satz setzt der Gemeinderat durch Verordnung fest. Das Modell gibt daher den **Rahmen** an und prüft einen Satz der
@@ -85,7 +85,7 @@ Zitate (Wortlaut RIS):
   und die Beitragsgruppenordnung, im Burgenland das Grundverkehrsgesetz, die Grundverkehrsverordnung und das Tourismusgesetz 2021, in Niederösterreich und Wien kein Treffer.
   Diese Suche übersah die Freizeitwohnungspauschale des Oö. Tourismusgesetzes 2018 (§§ 54 bis 57) und den Tourismusbeitrag für Ferienwohnungen im Burgenland (§ 22):
   beide modelliert `AustrianLawLean/TourismusAbg/Ferienwohnungen.lean` (26. 12. 2026). Die Funktionen dieses Moduls antworten für diese Länder weiterhin `nichtGefunden`, weil sie nur Zweitwohnsitz- und Leerstandsabgaben rechnen.
-  Das heißt: **nicht gefunden, nicht „gibt es nicht“**. Die Gemeinden können sich unmittelbar auf § 16 Abs 1 Z 4 FAG 2024 stützen; ob eine Landesabgabe
+  Das heißt: **nicht gefunden, nicht „gibt es nicht“**. § 16 Abs 1 Z 4 FAG 2024 ordnet Zweitwohnsitzabgaben nur als Gemeindeabgaben ein; das freie Beschlussrecht der Gemeinden in § 17 Abs 3 nennt sie nicht (Lesart: ohne Landesgesetz kann die Gemeinde sie nicht selbst beschließen). Ob eine Landesabgabe
   der Länder oder Gemeindeverordnungen bestehen, ist nicht geprüft (`Ergebnis.nichtGefunden`).
 * **Tirol: Grundbetrag und geltender Wert.** Das Gesetz nennt Höchstbeträge von 280 bis 2.530 Euro; die Verordnung der Landesregierung LGBl. Nr. 85/2025
   setzt sie ab 1. 1. 2026 auf 309 bis 2.788 Euro. Die Mindestbeträge bleiben (115 bis 1.060 Euro). Eine Verordnung für 2027 ist im RIS am 7. 12. 2026 nicht kundgemacht;
