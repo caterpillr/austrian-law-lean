@@ -47,6 +47,10 @@ dem verschobenen Tag ist das Ergebnis `offen` (`untersagungRechtzeitig`). (2) �
 einen bzw. drei Monate vor dem Beginn (gleicher Tag des Monats genügt, § 902 Abs 2 ABGB analog); ob ein freier letzter Anzeigetag
 auf den nächsten Werktag rückt, bleibt `offen`.
 
+**Krisenverordnungen (§ 64c, seit 18. April 2020):** Die Landesregierung kann in einer Krisensituation durch Verordnung für höchstens
+sechs Monate Ausnahmen unter anderem von den §§ 5, 6a, 8, 9 und 38 vorsehen. Solche Verordnungen sind nicht gelesen; die Funktionen
+setzen voraus, dass keine gilt.
+
 ## Nicht modelliert
 
 Errichtungs- und Betriebsbewilligungen und ihre Voraussetzungen (§§ 3 bis 4c, die Bedarfsprüfung), Verpachtung (§ 6), Sperre nach
