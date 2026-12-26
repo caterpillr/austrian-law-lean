@@ -20,7 +20,7 @@ Keine Rechtsauskunft. Siehe README.
 
 VwGH-Rechtssätze, RIS-Normsuche vom 24. 12. 2026: `LStG Krnt 2017` § 50, § 53, § 54 und § 56, je 0 Treffer; ebenso `K-StrG 2017` §§ 50 und 56. OGH, VfGH und Entscheidungstexte nicht abgefragt. Für § 52 ebenfalls 0 Treffer.
 Im Entscheidungstext (keine Rechtssatzsuche) VwGH Ra 2026/06/0065, ECLI:AT:VWGH:2026:RA2026060065.L00, findet ein Auftrag zur Beseitigung eines teilweise auf
-Straßengrund stehenden Bauzauns sowohl in § 49 als auch in § 56 K-StrG 2017 Deckung; § 56 Abs 3 ist hier nicht modelliert.
+Straßengrund stehenden Bauzauns sowohl in § 49 als auch in § 56 K-StrG 2017 Deckung; § 56 Abs 3 steht in `KtnStrG/Benuetzung.lean`.
 
 ## Geltungsbeginn
 
@@ -41,11 +41,10 @@ ohne frühere Fassung), für § 56 vor dem 1. 7. 2023 (frühere Fassung ab 10. 3
 
 * @nicht-modelliert 20000303/p50/t1/satz1: Gestaltungsgebot (nicht gefährdend, nicht störend), in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * @nicht-modelliert 20000303/p54/abs2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000303/p56/abs1: Ableitungsverbot und Schneeentfernung, in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * @nicht-modelliert 20000303/p56/abs2a: Behinderungsverbot; die Strafe dafür steht in `KtnStrG/Strafen.lean` (§ 72 Abs 1 lit b)
-* @nicht-modelliert 20000303/p56/abs3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit): Beseitigungsauftrag auf Antrag der Straßenverwaltung
-* § 50 Satz 1 (Ausführung, die die Straße nicht gefährdet und das Straßenbild nicht stört), § 51 (Bäume, Sträucher und Hecken), § 55 (Benützung von Straßengut).
-* § 54 Abs 2 (Abstand bei Materiallagerung als Wertung der Beeinträchtigung), § 56 Abs 2a (Behinderung des Gemeingebrauchs; nur Tatsache der Tat) und Abs 3 (Beseitigung).
+* § 50 Satz 1 (Ausführung, die die Straße nicht gefährdet und das Straßenbild nicht stört).
+* § 54 Abs 2 (Abstand bei Materiallagerung als Wertung der Beeinträchtigung), § 56 Abs 2a (Behinderung des Gemeingebrauchs; nur Tatsache der Tat).
+* § 51 (Pflanzungen) steht in `KtnStrG/Pflichten.lean`, § 55 sowie § 56 Abs 1 und 3 in `KtnStrG/Benuetzung.lean`.
 -/
 
 -- Modultabelle: §§ 50, 52, 53, 54, 56 Kärntner Straßengesetz 2017 (Stacheldraht, Weiden, Pflügen, Zustimmung zu Arbeiten, Lagerplatz) | `stacheldraht_niedrig_unzulaessig`, `ausserhalb_vier_meter_nicht_erfasst`, `lagerausnahme_beides`
