@@ -208,4 +208,10 @@ example : laerm ⟨2026, 1, 2⟩ .ja .ja .ja = some .ja ∧ laerm ⟨2026, 1, 2�
     laerm ⟨2013, 12, 31⟩ .ja .ja .ja = none ∧ anstandsverletzung ⟨2026, 1, 2⟩ true .offen = some .offen ∧
     anstandsverletzung ⟨2026, 1, 2⟩ false .ja = some .nein := by decide +kernel
 
+/-- § 4 Abs 1: Die Gemeinde kann durch Verordnung Geräte zeitlich und örtlich beschränken. -/
+def gemeindeDarfLaermBeschraenken : Bool := true
+
+/-- § 1a Abs 4: Die Gemeinde kann durch Verordnung weiteres Betteln an bestimmten öffentlichen Orten untersagen. -/
+def gemeindeDarfBettelnBeschraenken : Bool := true
+
 end AustrianLawLean.OoePolStG.Tatbestaende
