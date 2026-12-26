@@ -100,3 +100,38 @@ Zum Urteil über die `@nicht-modelliert`-Zeilen: § 31 Abs 2 Satz 3, Abs 3a und 
 * GewO § 356b selbst, die Indirekteinleiterverordnung, EuGH.
 * Die ‚nichts gefunden‘-Vermerke nur für §§ 31, 32 stichprobenweise; nicht jeder Rechtssatz im Kopf einzeln auf seine Einordnung gelesen (Wortlaut und ECLI prüft `zitate.py`).
 * Die Abrufgrenze von 15 habe ich überschritten: 6 Suchabfragen und, mit Dokumentabrufen, rund 25 Rechtsprechungsabrufe.
+
+## Erledigung
+
+26. 12. 2026, Nachbearbeitung durch einen KI-Agenten der Maintainer. Alle 18 Befunde am Normtext geprüft, alle tragen. An veröffentlichten Ergebnissen wurde nichts geändert (die Module des Pakets sind noch nicht auf main), daher keine Zeile in `CORRECTIONS.md`.
+
+| Befund | Erledigung |
+| --- | --- |
+| K1-1 | Der Baum fragt in beiden Zweigen (vor und ab 1. Juli 1990), ob das Grundstück erst später erworben wurde, dann nach Kenntnis oder Kennenmüssen und ab 1990 nach den Voraussetzungen beim Vorgänger; Ausgänge wie `eigentuemerHaftung` für Rechtsnachfolger. Beispiel `wrg_baum_erben`, `wrg_baum_wie_modell` umfasst die neuen Angaben. ‚Eigentümerin‘ ist durch neutrale Formulierungen ersetzt, DOT und SVG neu erzeugt. |
+| K1-2 | lit c: `v.oder beeintraechtigung` (Versickern ohne Grundwasserverunreinigung, aber Beeinträchtigung: erforderlich). lit e nennt „erheblich“ als eigene Schwelle: unerhebliche Änderung mit Beeinträchtigung ist offen (Wortlautfrage). lit a, b, d geben schon die Beeinträchtigung zurück; lit f ist `duengerErgebnis` mit dem Ergebnis ‚nicht von lit f erfasst‘. |
+| K2-1 | Antwort neu (eigene Anlage, eigenes Versäumnis, sonst Ersatzhaftung, späterer Erwerb), der Satz rechnet auch die eigene Verpflichtung. Ro 2014/07/0025 selbst geladen und im Kopf wörtlich zitiert. |
+| K2-2 | `bewilligungAufrecht` heißt `befristungNochNichtAbgelaufen`; vor dem Anzeigetag offen; Erlöschen ist ausdrücklich nicht geprüft. |
+| K2-3 | Befundtext berichtigt, Bewilligung zur Grundwasserentnahme genannt. |
+| K2-4 | `nachweisRechtzeitig` rechnet mit `Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung` (freier Tag: offen), Fassungstag `stand32b`. |
+| K2-5 | `ausnahmeGeringeMenge` nimmt den Zweck: wissenschaftlich alle drei Bedingungen, sonst beide Lesarten zum Mindestmaß, bei Abweichung offen. |
+| K2-6 | Ergebnis `Klaerschlamm.verboten` / `nachAbs4NichtGeregelt`. |
+| K2-7 | Ergebnis `Deckung30f` mit `nachParagraf30fNichtGedeckt`. |
+| K2-8 | Nach dem 22. Dezember 2027 ist die Verlängerung ausgeschlossen; § 30e nennt keine weitere Ausnahme wegen natürlicher Gegebenheiten (Abs 2 betrifft weniger strenge Ziele). Grenztest 22./23. Dezember. |
+| K3-1 | Zwei Spannungen: OGH 1 Ob 65/08b (Höchstgericht) und VwGH 2013/07/0164 zum AWG (Analogie), beide selbst geladen und wörtlich zitiert. |
+| K3-2 | Keine Änderung (Review: offen ist vertretbar). |
+| K3-3 | `auftragMoeglich` rechnet Wasserberechtigten und Notwendigkeit; `zaehltNach30d` hat einen Tag. |
+| K3-4 | `duengung` entfernt: Es war nur eine Umbenennung von `duengerErgebnis`; im Kopf steht, dass dessen Verneinung Abs 1 und lit c nicht berührt. |
+| K3-5 | Satz zum Tankfahrzeugunfall unter dem Bild; jeder Frageknoten verlinkt auf seine Deklaration; ‚Unterlassung‘ ergänzt. |
+| K4-1 | Startknoten und erste Zeile der Seite: Austritt stoppen, 122 oder 133; ‚eilt es‘ als Erklärung. |
+| K4-2 | Antwort nennt die Grenzwerte (Emissionsbegrenzungen). |
+| K4-3 | ‚wasserrechtlich besonders geschützt‘; Sucheintrag für das Diagramm; Paketbericht berichtigt. |
+
+Übergangsrecht §§ 142 bis 145b: siehe Paketbericht, nichts davon gerechnet.
+
+Geänderte Signaturen (alle in diesem Paket): `ausnahmeGeringeMenge` (+ Zweck), `klaerschlammEinleitungVerboten` (`Option Klaerschlamm`), `nachweisRechtzeitig` (`Option Wertung`), `auftragMoeglich` (+ Wasserberechtigter), `verschlechterungGedeckt` (`Option Deckung30f`), `befristungNochNichtAbgelaufen` (vorher `bewilligungAufrecht`), `zaehltNach30d` (+ Tag, `Option`), `duengung` entfällt, `DiagrammOelunfall31.Fall` (+ drei Angaben).
+
+Offen: VfGH und LVwG für §§ 32 bis 33 nicht abgefragt; die Indirekteinleiterverordnung und GewO § 356b nicht ausgewertet; Entscheidungen nur für die genannten drei Fälle nachgeladen.
+
+Mutation (`mutiere.py -j 1`, nur geänderte und neue Definitionen, der Diagramm-Modul ganz): `Einwirkungen32` 32 gültig, 31 getötet, 1 überlebt (Fassungstag von `nachweisRechtzeitig`; Test ergänzt, Nachlauf 6/6 getötet); `Zielausnahmen30b` 25/25; `Erdwaerme31c` 22/22; `Gewaesserziele30` 6/6; `DiagrammOelunfall31` 65 gültig, 59 getötet, 6 überlebt. Die sechs sind gleichwertig: zwei verschieben den Beispieltag innerhalb der Zeit vor dem 1. Juli 1990, vier ändern Angaben in `erbfall`, die für einen Erbfall ohne Bedeutung sind.
+
+Nicht gelaufen (laut Auftrag): Gate, Vollbau, Negativkontrollen.

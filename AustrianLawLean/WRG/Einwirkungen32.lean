@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.WRG.Anlagen
 
@@ -73,16 +74,25 @@ Abgefragt am 26. 12. 2026: Justiz `WRG §32` (16 Treffer, zehn gelesen); VwGH `W
 * **§ 32b, VwGH 2005/07/0031** (23. 1. 2008, `ECLI:AT:VWGH:2008:2005070031.X01`): Die Zustimmung des Kanalisationsunternehmens ist ein privatrechtlicher Akt und kann auch schlüssig erteilt werden. Die Zustimmung ist eine Eingabe.
 * **§ 32b Abs 5, VwGH Ra 2021/07/0090** (21. 6. 2022, `ECLI:AT:VWGH:2022:RA2021070090.L02`): Zur Bewilligungspflicht nach der Indirekteinleiterverordnung; die Verordnung ist nicht ausgewertet.
 
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* **§ 32 Abs 2 lit e: braucht eine unerhebliche Änderung einer bewilligten Einwirkung eine Bewilligung?** Abs 1 verlangt sie für jede Beeinträchtigung, lit e nennt nur die erhebliche Änderung, und Abs 2 zählt nur beispielhaft auf („insbesondere“). Bei unerheblicher Änderung mit Beeinträchtigung gibt das Modell offen aus.
+* **§ 32a Abs 1 lit b Satz 2: gilt das Mindestmaß auch ohne wissenschaftlichen Zweck?** Siehe Annahmen.
+
 ## Annahmen
 
 * § 32 Abs 1 Satz 2 verweist auf „(Abs. 8)“; seit dem BGBl. I Nr. 14/2011 heißt der frühere Abs 8 aber Abs 7. Das Modell liest Abs 7 (mutmaßlicher Verweisfehler, siehe die Seite „Fehler“).
 * „Bis zum Beweis des Gegenteils“: Geringfügigkeit, Gemeingebrauch oder ordnungsgemäße Bodennutzung verneinen die Beeinträchtigung nur, solange das Gegenteil nicht bewiesen ist (eigene Eingabe).
-* § 32 Abs 2 lit f wird mit `WRG.Anlagen.duengerErgebnis` gerechnet; die unionsrechtlich begründeten Verbotsverordnungen nach § 32a sind nicht ausgewertet: ob ein Stoff verboten ist, ist Eingabe.
-* Beim Nachweis nach § 32b Abs 3 gilt der zweite Jahrestag des letzten Nachweises als spätester Tag; ein Aufschub, wenn dieser Tag auf ein Wochenende oder einen Feiertag fällt, ist offen.
+* § 32 Abs 2 lit f rechnet `WRG.Anlagen.duengerErgebnis`; dessen Ergebnis ‚nicht von lit f erfasst‘ sagt nichts über Abs 1 und lit c. Die unionsrechtlich begründeten Verbotsverordnungen nach § 32a sind nicht ausgewertet: ob ein Stoff verboten ist, ist Eingabe.
+* Beim Nachweis nach § 32b Abs 3 gilt der zweite Jahrestag des letzten Nachweises als spätester Tag. Fällt er auf ein Wochenende oder einen Feiertag, ist ein Nachweis bis zum nächsten Werktag offen.
+* § 32a Abs 1 lit b Satz 2 spricht von den Mengen „zu diesen Zwecken“. Für wissenschaftliche Zwecke müssen die Mengen auf das Mindestmaß beschränkt sein. Für andere Zwecke rechnet das Modell beide Lesarten (Mindestmaß gilt oder gilt nicht) und entscheidet nur, wenn sie übereinstimmen.
 
 ## Befunde
 
 * **Versickern immer bewilligungspflichtig (`wrg_versickern_ohne_geringfuegigkeit`):** Wird das Grundwasser durch Versickern verunreinigt, braucht es die Bewilligung auch, wenn die Einwirkung sonst geringfügig wäre.
+* **Beispiele sind nicht alles (`wrg_versickern_ohne_geringfuegigkeit`):** Auch wenn kein Fall der Liste zutrifft, braucht jede Beeinträchtigung der Wasserbeschaffenheit eine Bewilligung.
 * **Klärschlamm in Flüsse und Seen ist ohne Ausnahme verboten (`wrg_klaerschlamm_verboten`).**
 * **Indirekteinleiter brauchen die Zustimmung, aber grundsätzlich keine Wasserrechtsbewilligung (`wrg_indirekteinleiter_faelle`).**
 
@@ -171,7 +181,8 @@ inductive Massnahme where
   /-- lit e: erhebliche Änderung einer bewilligten Einwirkung. -/
   | aenderungBewilligter (erheblich : Wertung)
 
-/-- § 32 Abs 2 lit a bis e WRG mit Abs 1. lit c gilt ohne Geringfügigkeitsprüfung (VwGH 98/07/0091); lit a, b und d nur, wenn die Beschaffenheit beeinträchtigt wird.
+/-- § 32 Abs 2 lit a bis e WRG mit Abs 1. Die Liste ist beispielhaft („insbesondere“): Trifft lit c nicht zu, bleibt Abs 1 (Beeinträchtigung). lit c gilt ohne Geringfügigkeitsprüfung (VwGH 98/07/0091). Bei lit e ist eine
+    unerhebliche Änderung mit Beeinträchtigung offen.
     @key p32/abs2/lita
     @key p32/abs2/litb
     @key p32/abs2/litc
@@ -181,8 +192,8 @@ def bewilligungNach32 (tag : Datum) (m : Massnahme) (beeintraechtigung : Wertung
   if Datum.lt tag stand then none
   else some (ausWertung (match m with
     | .einbringung | .strahlungOderTemperatur | .verrieselungAbwasser => beeintraechtigung
-    | .versickern v => v
-    | .aenderungBewilligter e => e))
+    | .versickern v => v.oder beeintraechtigung
+    | .aenderungBewilligter e => e.oder (beeintraechtigung.und .offen)))
 
 /-- § 32 Abs 3 und 4 WRG: Anlagen zur Reinigung öffentlicher Gewässer oder Verwertung fremder Abwässer ohne bestimmte Einwirkung und künstliche Grundwasseranreicherung.
     @key p32/abs3
@@ -191,23 +202,20 @@ def bewilligungNachAbs3und4 (tag : Datum) (reinigungsOderVerwertungsanlageOhneEi
   if Datum.lt tag stand then none
   else some (ausWertung (Wertung.ofBool (reinigungsOderVerwertungsanlageOhneEinwirkung || grundwasseranreicherungOeffentlich)))
 
-/-- § 32 Abs 2 lit f WRG, mit der Schwelle aus `WRG.Anlagen`. -/
-def duengung (f : AustrianLawLean.WRG.Anlagen.Flaeche) (duengerKgN wirtschaftsduengerKgN : Nat) : Bewilligung :=
-  match AustrianLawLean.WRG.Anlagen.duengerErgebnis f duengerKgN wirtschaftsduengerKgN with
-  | .bewilligungspflichtigLitF => .erforderlich
-  | .nichtVonLitFErfasst => .nachDiesenNichtErforderlich
-
 /-- § 32a Abs 1 lit a: Haushaltsabwässer aus Einzelobjekten in Streulage außerhalb von Schutz- und Schongebieten.
     @key p32a/abs1/lita -/
 def ausnahmeHaushalt (haushaltsabwasserEinzelobjektStreulage ausserhalbSchutzgebiet : Wertung) : Wertung :=
   haushaltsabwasserEinzelobjektStreulage.und ausserhalbSchutzgebiet
 
-/-- § 32a Abs 1 lit b: so geringe Menge und Konzentration, dass jede Gefahr ausgeschlossen ist, auf das Mindestmaß beschränkt und ohne Gefährdung der Umweltziele (alles).
+/-- § 32a Abs 1 lit b: so geringe Menge und Konzentration, dass jede Gefahr ausgeschlossen ist, und ohne Gefährdung der Umweltziele; bei wissenschaftlichem Zweck zusätzlich auf das unbedingt erforderliche Mindestmaß beschränkt.
+    Ohne wissenschaftlichen Zweck (oder unbekannt) werden beide Lesarten zum Mindestmaß gerechnet und nur bei Übereinstimmung entschieden.
     @key p32a/abs1/litb/satz1
     @key p32a/abs1/litb/satz2
     @key p32a/abs1/litb/satz3 -/
-def ausnahmeGeringeMenge (jedeGefahrAusgeschlossen aufMindestmassBeschraenkt umweltzieleNichtGefaehrdet : Wertung) : Wertung :=
-  jedeGefahrAusgeschlossen.und (aufMindestmassBeschraenkt.und umweltzieleNichtGefaehrdet)
+def ausnahmeGeringeMenge (wissenschaftlicherZweck jedeGefahrAusgeschlossen aufMindestmassBeschraenkt umweltzieleNichtGefaehrdet : Wertung) : Wertung :=
+  let mitMindestmass := jedeGefahrAusgeschlossen.und (aufMindestmassBeschraenkt.und umweltzieleNichtGefaehrdet)
+  let ohneMindestmass := jedeGefahrAusgeschlossen.und umweltzieleNichtGefaehrdet
+  if wissenschaftlicherZweck = .ja ∨ mitMindestmass = ohneMindestmass then mitMindestmass else .offen
 
 /-- § 32a Abs 1 Satz 2: Gilt ein Verbot nach einer Verordnung? Nicht für die beiden Ausnahmen. -/
 def verbotGilt (tag : Datum) (verboten haushaltsAusnahme geringeMengeAusnahme : Wertung) : Option Wertung :=
@@ -230,10 +238,18 @@ def bewilligungMoeglichWiedereinleitung (tag : Datum) (art : Wiedereinleitung) (
   if Datum.lt tag stand then none
   else some (dieselbeSchicht.und (wasserwirtschaftLaesstZu.und (match art with | .grubenwasser => bergbautechnischNotwendig | .geothermie | .bauwasser => .ja)))
 
+/-- Ergebnis nach § 32a Abs 4. -/
+inductive Klaerschlamm where
+  /-- Verboten, ohne Ausnahme. -/
+  | verboten
+  /-- Abs 4 sagt dazu nichts; die übrigen Bestimmungen bleiben unberührt (Abs 5). -/
+  | nachAbs4NichtGeregelt
+  deriving DecidableEq, Repr
+
 /-- § 32a Abs 4 WRG: Klärschlamm in Oberflächengewässer ist verboten, ohne Ausnahme.
     @key p32a/abs4 -/
-def klaerschlammEinleitungVerboten (tag : Datum) (inOberflaechengewaesser : Bool) : Option Bool :=
-  if Datum.lt tag stand then none else some inOberflaechengewaesser
+def klaerschlammEinleitungVerboten (tag : Datum) (inOberflaechengewaesser : Bool) : Option Klaerschlamm :=
+  if Datum.lt tag stand then none else some (if inOberflaechengewaesser then .verboten else .nachAbs4NichtGeregelt)
 
 /-- Die Pflichten eines Indirekteinleiters. -/
 structure Indirekteinleiter where
@@ -252,36 +268,39 @@ def indirekteinleiter (tag : Datum) (mehrAlsGeringfuegigAbweichend vonVerordnung
   if Datum.lt tag stand32b then none
   else some { zustimmungNoetig := .ja, mitteilungVorBeginnNoetig := mehrAlsGeringfuegigAbweichend, wasserrechtsbewilligung := ausWertung vonVerordnungErfasst }
 
-/-- § 32b Abs 3 Satz 1 WRG: Ist der neue Nachweis am Tag `naechster` rechtzeitig (längstens zwei Jahre nach `letzter`)?
+/-- § 32b Abs 3 Satz 1 WRG: Ist der neue Nachweis am Tag `naechster` rechtzeitig (längstens zwei Jahre nach `letzter`)? Ein Ende an einem freien Tag macht den Nachweis bis zum nächsten Werktag offen.
     @key p32b/abs3/satz1 -/
-def nachweisRechtzeitig (letzter naechster : Datum) : Wertung :=
-  if Datum.le naechster (letzter.plusJahre 2) then .ja else .nein
+def nachweisRechtzeitig (letzter naechster : Datum) : Option Wertung :=
+  if Datum.lt naechster stand32b then none
+  else some (AustrianLawLean.Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (letzter.plusJahre 2) naechster)
 
-/-- § 33 Abs 3 WRG: Die Behörde kann, soweit notwendig, die verantwortliche Person und Untersuchungen auftragen (Ermessen).
+/-- § 33 Abs 3 WRG: Die Behörde kann dem Wasserberechtigten, soweit notwendig, die verantwortliche Person und Untersuchungen auftragen (Ermessen).
     @key p33/abs3 -/
-def auftragMoeglich (tag : Datum) (notwendig : Wertung) : Option Wertung :=
-  if Datum.lt tag stand33 then none else some notwendig
+def auftragMoeglich (tag : Datum) (wasserberechtigt notwendig : Wertung) : Option Wertung :=
+  if Datum.lt tag stand33 then none else some (wasserberechtigt.und notwendig)
 
 /-- Versickern mit Grundwasserverunreinigung braucht die Bewilligung auch bei geringfügiger Einwirkung; bei anderen Maßnahmen verneint die Geringfügigkeit, solange das Gegenteil nicht bewiesen ist. -/
 theorem wrg_versickern_ohne_geringfuegigkeit :
     beeintraechtigt .ja .ja .nein = .nein ∧ beeintraechtigt .ja .ja .ja = .ja ∧ beeintraechtigt .ja .nein .nein = .ja ∧ beeintraechtigt .nein .nein .nein = .nein ∧
     beeintraechtigt .ja .offen .nein = .offen ∧ bewilligungNach32 stand (.versickern .ja) (beeintraechtigt .ja .ja .nein) = some .erforderlich ∧
     bewilligungNach32 stand .einbringung (beeintraechtigt .ja .ja .nein) = some .nachDiesenNichtErforderlich ∧
-    bewilligungNach32 stand (.aenderungBewilligter .nein) .ja = some .nachDiesenNichtErforderlich ∧ bewilligungNach32 stand (.aenderungBewilligter .ja) .nein = some .erforderlich ∧
+    bewilligungNach32 stand (.aenderungBewilligter .nein) .ja = some .offen ∧ bewilligungNach32 stand (.aenderungBewilligter .nein) .nein = some .nachDiesenNichtErforderlich ∧
+    bewilligungNach32 stand (.aenderungBewilligter .ja) .nein = some .erforderlich ∧ bewilligungNach32 stand (.aenderungBewilligter .offen) .nein = some .offen ∧
+    bewilligungNach32 stand (.versickern .nein) .ja = some .erforderlich ∧ bewilligungNach32 stand (.versickern .nein) .nein = some .nachDiesenNichtErforderlich ∧
     bewilligungNach32 ⟨2011, 3, 30⟩ .einbringung .ja = none ∧ bodennutzungOrdnungsgemaess .ja .ja = .ja ∧ bodennutzungOrdnungsgemaess .ja .nein = .nein := by decide
 
-/-- § 32 Abs 3, 4 und Düngung an den Schwellen. -/
+/-- § 32 Abs 3 und 4. -/
 theorem wrg_weitere_tatbestaende :
     bewilligungNachAbs3und4 stand true false = some .erforderlich ∧ bewilligungNachAbs3und4 stand false true = some .erforderlich ∧
-    bewilligungNachAbs3und4 stand false false = some .nachDiesenNichtErforderlich ∧ duengung .ohneGruendeckung 175 0 = .nachDiesenNichtErforderlich ∧
-    duengung .ohneGruendeckung 175 1 = .erforderlich ∧ duengung .mitGruendeckung 210 0 = .nachDiesenNichtErforderlich ∧ duengung .mitGruendeckung 211 0 = .erforderlich ∧
-    duengung .gartenbau 999 0 = .nachDiesenNichtErforderlich := by decide
+    bewilligungNachAbs3und4 stand false false = some .nachDiesenNichtErforderlich := by decide
 
 /-- Die Ausnahmen vom Verbot: lit a braucht beide, lit b alle drei Voraussetzungen; Klärschlamm in Oberflächengewässer hat keine Ausnahme. -/
 theorem wrg_klaerschlamm_verboten :
-    klaerschlammEinleitungVerboten stand true = some true ∧ klaerschlammEinleitungVerboten stand false = some false ∧ klaerschlammEinleitungVerboten ⟨2011, 3, 30⟩ true = none ∧
-    ausnahmeHaushalt .ja .ja = .ja ∧ ausnahmeHaushalt .ja .nein = .nein ∧ ausnahmeGeringeMenge .ja .ja .ja = .ja ∧ ausnahmeGeringeMenge .ja .nein .ja = .nein ∧
-    ausnahmeGeringeMenge .ja .ja .nein = .nein ∧ ausnahmeGeringeMenge .nein .ja .ja = .nein ∧ verbotGilt stand .ja .nein .nein = some .ja ∧
+    klaerschlammEinleitungVerboten stand true = some .verboten ∧ klaerschlammEinleitungVerboten stand false = some .nachAbs4NichtGeregelt ∧ klaerschlammEinleitungVerboten ⟨2011, 3, 30⟩ true = none ∧
+    ausnahmeHaushalt .ja .ja = .ja ∧ ausnahmeHaushalt .ja .nein = .nein ∧ ausnahmeGeringeMenge .ja .ja .ja .ja = .ja ∧ ausnahmeGeringeMenge .ja .ja .nein .ja = .nein ∧
+    ausnahmeGeringeMenge .nein .ja .nein .ja = .offen ∧ ausnahmeGeringeMenge .offen .ja .nein .ja = .offen ∧ ausnahmeGeringeMenge .nein .ja .ja .ja = .ja ∧
+    ausnahmeGeringeMenge .nein .nein .nein .ja = .nein ∧ ausnahmeGeringeMenge .nein .ja .nein .nein = .nein ∧
+    ausnahmeGeringeMenge .ja .ja .ja .nein = .nein ∧ ausnahmeGeringeMenge .ja .nein .ja .ja = .nein ∧ verbotGilt stand .ja .nein .nein = some .ja ∧
     verbotGilt stand .ja .ja .nein = some .nein ∧ verbotGilt stand .nein .nein .nein = some .nein := by decide
 
 /-- § 32a Abs 3: bei Grubenwasser braucht es zusätzlich die bergbautechnische Notwendigkeit. -/
@@ -290,18 +309,21 @@ theorem wrg_wiedereinleitung_faelle :
     bewilligungMoeglichWiedereinleitung stand .grubenwasser .ja .ja .ja = some .ja ∧ bewilligungMoeglichWiedereinleitung stand .bauwasser .nein .ja .ja = some .nein ∧
     bewilligungMoeglichWiedereinleitung stand .bauwasser .ja .nein .ja = some .nein ∧ bewilligungMoeglichWiedereinleitung ⟨2011, 3, 30⟩ .bauwasser .ja .ja .ja = none := by decide
 
-/-- Indirekteinleiter: Zustimmung immer, Mitteilung nur bei mehr als geringfügiger Abweichung, Bewilligung nur nach der Verordnung; Nachweis spätestens am zweiten Jahrestag. -/
+/-- Indirekteinleiter: Zustimmung immer, Mitteilung nur bei mehr als geringfügiger Abweichung, Bewilligung nur nach der Verordnung; Nachweis spätestens am zweiten Jahrestag, an einem freien Tag bis zum nächsten Werktag offen. -/
 theorem wrg_indirekteinleiter_faelle :
     indirekteinleiter stand32b .ja .nein = some ⟨.ja, .ja, .nachDiesenNichtErforderlich⟩ ∧ indirekteinleiter stand32b .nein .nein = some ⟨.ja, .nein, .nachDiesenNichtErforderlich⟩ ∧
     indirekteinleiter stand32b .ja .ja = some ⟨.ja, .ja, .erforderlich⟩ ∧ indirekteinleiter ⟨2013, 6, 18⟩ .ja .ja = none ∧
-    nachweisRechtzeitig ⟨2024, 5, 6⟩ ⟨2026, 5, 6⟩ = .ja ∧ nachweisRechtzeitig ⟨2024, 5, 6⟩ ⟨2026, 5, 7⟩ = .nein ∧ auftragMoeglich stand33 .ja = some .ja ∧
-    auftragMoeglich stand33 .nein = some .nein ∧ auftragMoeglich ⟨2012, 12, 22⟩ .ja = none := by decide
+    nachweisRechtzeitig ⟨2024, 5, 6⟩ ⟨2026, 5, 6⟩ = some .ja ∧ nachweisRechtzeitig ⟨2024, 5, 6⟩ ⟨2026, 5, 7⟩ = some .nein ∧
+    nachweisRechtzeitig ⟨2024, 12, 5⟩ ⟨2026, 12, 5⟩ = some .ja ∧ nachweisRechtzeitig ⟨2024, 12, 5⟩ ⟨2026, 12, 7⟩ = some .offen ∧ nachweisRechtzeitig ⟨2024, 12, 5⟩ ⟨2026, 12, 9⟩ = some .nein ∧
+    nachweisRechtzeitig ⟨2011, 1, 3⟩ ⟨2013, 1, 3⟩ = none ∧ nachweisRechtzeitig ⟨2011, 6, 19⟩ ⟨2013, 6, 19⟩ = some .ja ∧ auftragMoeglich stand33 .ja .ja = some .ja ∧
+    auftragMoeglich stand33 .ja .nein = some .nein ∧ auftragMoeglich stand33 .nein .ja = some .nein ∧ auftragMoeglich stand33 .offen .ja = some .offen ∧
+    auftragMoeglich ⟨2012, 12, 22⟩ .ja .ja = none := by decide +kernel
 
 /-- Die Fassungstage der §§ 32, 32b und 33: am Tag selbst eine Antwort, am Vortag keine. -/
 theorem wrg_einwirkungen_fassungstage :
     bewilligungNach32 ⟨2011, 3, 31⟩ .einbringung .ja = some .erforderlich ∧ bewilligungNach32 ⟨2011, 3, 30⟩ .einbringung .ja = none ∧
     bewilligungNachAbs3und4 ⟨2011, 3, 30⟩ true false = none ∧ verbotGilt ⟨2011, 3, 30⟩ .ja .nein .nein = none ∧
     indirekteinleiter ⟨2013, 6, 19⟩ .nein .nein ≠ none ∧ indirekteinleiter ⟨2013, 6, 18⟩ .nein .nein = none ∧
-    auftragMoeglich ⟨2012, 12, 23⟩ .ja = some .ja ∧ auftragMoeglich ⟨2012, 12, 22⟩ .ja = none := by decide
+    auftragMoeglich ⟨2012, 12, 23⟩ .ja .ja = some .ja ∧ auftragMoeglich ⟨2012, 12, 22⟩ .ja .ja = none := by decide
 
 end AustrianLawLean.WRG.Einwirkungen32

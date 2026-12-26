@@ -220,12 +220,14 @@ inductive Schutzgebiet where
     @key p30d/abs1/z3
     @key p30d/abs1/z4
     @key p30d/abs1/z5 -/
-def zaehltNach30d : Schutzgebiet → Wertung
-  | .wasserentnahme => .ja
-  | .naehrstoffsensibel => .ja
-  | .aquatischeArten => .ja
-  | .badegewaesser => .ja
-  | .naturschutzgebiet w => w
+def zaehltNach30d (tag : Datum) (g : Schutzgebiet) : Option Wertung :=
+  if Datum.lt tag stand then none
+  else some (match g with
+    | .wasserentnahme => .ja
+    | .naehrstoffsensibel => .ja
+    | .aquatischeArten => .ja
+    | .badegewaesser => .ja
+    | .naturschutzgebiet w => w)
 
 /-- § 30a Abs 1: Ist der chemische oder der (maßgebende) ökologische Wert schlechter als gut, ist der Zielzustand nicht erreicht, was auch der andere Wert sagt. -/
 theorem wrg_ein_schlechter_wert_genuegt (w : Wertung) :
@@ -255,8 +257,9 @@ theorem wrg_verunreinigung_und_verschmutzung :
 
 /-- § 30d Abs 1 Z 5: Ein Naturschutzgebiet zählt nur, wenn der Wasserzustand ein wichtiger Faktor ist; die übrigen Gebiete zählen ohne Zusatz. -/
 theorem wrg_naturschutzgebiet_nur_wenn_wasser_wichtig :
-    zaehltNach30d (.naturschutzgebiet .nein) = .nein ∧ zaehltNach30d (.naturschutzgebiet .offen) = .offen ∧
-    zaehltNach30d .badegewaesser = .ja ∧ zaehltNach30d .wasserentnahme = .ja ∧ zaehltNach30d .naehrstoffsensibel = .ja ∧ zaehltNach30d .aquatischeArten = .ja := by decide
+    zaehltNach30d stand (.naturschutzgebiet .nein) = some .nein ∧ zaehltNach30d stand (.naturschutzgebiet .offen) = some .offen ∧
+    zaehltNach30d stand .badegewaesser = some .ja ∧ zaehltNach30d stand .wasserentnahme = some .ja ∧ zaehltNach30d stand .naehrstoffsensibel = some .ja ∧ zaehltNach30d stand .aquatischeArten = some .ja ∧
+    zaehltNach30d ⟨2011, 3, 30⟩ .badegewaesser = none := by decide
 
 /-- Die Fassung gilt ab dem 31. März 2011, am Tag davor gibt es keine Antwort. -/
 theorem wrg_ziel_fassungstag :

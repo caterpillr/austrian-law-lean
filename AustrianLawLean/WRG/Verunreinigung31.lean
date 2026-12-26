@@ -42,6 +42,7 @@ Abgefragt am 26. 12. 2026: Justiz `WRG §31` (59 Treffer, zehn gelesen) und mit 
 * **§ 31 Abs 1, OGH RS0108332** (`ECLI:AT:OGH0002:1997:RS0108332`): »Als Anlagenbetreiber ist derjenige anzusehen, der die wirtschaftliche Verfügungsmacht über die Anlage hat und auf dessen Rechnung sie betrieben wird« Zum Verpflichteten.
 * **§ 31, OGH RS0027568** (`ECLI:AT:OGH0002:1982:RS0027568`): »Jedermann ist normativ zur Gewässerreinhaltung verpflichtet.« Haftung bei Verschulden; Schadenersatz ist nicht gerechnet.
 * **§ 31, OGH RS0115966** (`ECLI:AT:OGH0002:2001:RS0115966`): »Eine Haftung nach dem Wasserrechtsgesetz setzt der Eintritt einer verbotenen Gewässerverunreinigung nicht voraus.« Die Gefahr genügt, wie im Modell.
+* **§ 31 Abs 1 und 4, VwGH Ro 2014/07/0025** (28. 5. 2015, `ECLI:AT:VWGH:2015:RO2014070025.J00`, vermietete Ölfeuerung): »Als Anlagenbetreiber ist derjenige anzusehen, der die wirtschaftliche Verfügungsgewalt über die Anlage hat und auf dessen Rechnung sie betrieben wird« und »Der Grundeigentümer kann jedoch, wenn er nicht selbst der Verpflichtete im Sinne des § 31 Abs. 1 WRG 1959 ist«. Wer die Anlage selbst betreibt oder selbst etwas unterlässt, ist Verpflichteter und nicht nur subsidiär Haftender; das ist eine Eingabe.
 * **§ 31 Abs 3, VwGH 2009/07/0110** (26. 1. 2011, `ECLI:AT:VWGH:2011:2009070110.X01`): »§ 31 Abs 3 erster Satz WRG 1959 sieht zwei Instrumente zur Vermeidung einer Gewässerverunreinigung vor, nämlich einerseits die Erlassung eines Bescheids und andererseits - bei Gefahr im Verzug - die Ausübung unmittelbarer behördlicher Befehls- und Zwangsgewalt« Entspricht `eingreifen`. Welche Alternative zu wählen ist, hängt von den Umständen ab (VwGH 2002/07/0011, `ECLI:AT:VWGH:2005:2002070011.X02`).
 * **§ 31 Abs 3, VwGH 2004/07/0053** (22. 4. 2004, `ECLI:AT:VWGH:2004:2004070053.X01`): »Liegt keine Gefahr im Verzug vor, hat die Behörde die erforderlichen Maßnahmen mit Bescheid aufzutragen« Entspricht `eingreifen`.
 * **§ 31 Abs 3 Satz 2, VwGH 95/07/0107** (21. 9. 1995, `ECLI:AT:VWGH:1995:1995070107.X02`): »Angelegenheiten des Wasserrechtsgesetzes zählen nicht zum eigenen Wirkungsbereich einer Gemeinde« Zum Rechtsschutz gegen die Anordnung des Bürgermeisters, nicht gerechnet.
@@ -57,10 +58,31 @@ Abgefragt am 26. 12. 2026: Justiz `WRG §31` (59 Treffer, zehn gelesen) und mit 
 
 ## Spannungen
 
+### Kenntnis allein macht den Nachfolger nach dem OGH nicht stets haftbar
+**Art:** Höchstgericht
+
+**Stellen:** § 31 Abs 4 Satz 2 WRG, OGH 1 Ob 65/08b
+
+**Wortlaut:** § 31 Abs 4 Satz 2 „Dies gilt auch für Rechtsnachfolger des Liegenschaftseigentümers, wenn sie von den Anlagen oder Maßnahmen, von denen die Gefahr ausgeht, Kenntnis hatten oder bei gehöriger Aufmerksamkeit Kenntnis haben mußten.“ (`NOR40036028`)
+
+**Rechtsprechung:** OGH 1 Ob 65/08b, 6. 5. 2008 (`ECLI:AT:OGH0002:2008:0010OB00065.08B.0506.000`): »ist die Bestimmung des § 31 Abs 4 letzter Satz WRG, die die Haftung des Rechtsnachfolgers des Liegenschaftseigentümers regelt, höchst unklar.« Unklar sei auch, ob der Rechtsvorgänger haftbar gewesen sein müsse und auf welchen Zeitpunkt sich die Kenntnis bezieht. Aus dem Gesetzeszweck ergebe sich »gerade nicht, dass ein Rechtsnachfolger im Liegenschaftseigentum stets und schon allein deshalb für die Kosten notwendiger behördlicher Sanierungsmaßnahmen haften soll, weil er - zu welchem Zeitpunkt auch immer - von den gefährlichen Maßnahmen oder Anlagen Kenntnis gehabt hat.«
+
+**Modell:** Bei Kenntnis gibt `WRG.Verunreinigung31.eigentuemerHaftung` nur dann ‚kann‘ aus, wenn auch beim Vorgänger die Voraussetzungen des Satzes 1 vorlagen; sonst offen. Ein Kann ist Ermessen.
+
+### Der VwGH hält die Nachfolgerhaftung beim AWG für unbeschränkt, auch bei Altlasten
+**Art:** Analogie
+
+**Stellen:** § 31 Abs 4 Satz 2 und Abs 6 WRG, VwGH 2013/07/0164
+
+**Wortlaut:** § 31 Abs 6 Satz 1 „Abs. 4 ist auf Anlagen Maßnahmen oder Unterlassungen, die vor dem 1. Juli 1990 entstanden sind oder gesetzt wurden, mit der Maßgabe anzuwenden, daß der Liegenschaftseigentümer nur zu Leistungen nach Abs. 3 herangezogen werden kann, wenn er die Anlagen, Maßnahmen oder Unterlassungen, welche die Gewässerverunreinigung verursachen, auf eigenem Boden ausdrücklich gestattet und daraus in Form einer Vergütung für die Inanspruchnahme seines Eigentums einen Vorteil gezogen hat.“ (`NOR40036028`)
+
+**Rechtsprechung:** VwGH 2013/07/0164, 20. 2. 2014 (`ECLI:AT:VWGH:2014:2013070164.X00`), zu § 74 AWG 2002: »Hingegen ist es keine Voraussetzung für die Haftung des Rechtsnachfolgers, dass er einen Vorteil im Sinne des Abs. 3 erlangt hat. Seine Haftung ist auch nicht beschränkt.« Zum Wasserrecht: »Die §§ 31 Abs. 4 und 138 Abs. 4 WRG 1959 weisen in Bezug auf die subsidiäre Liegenschaftseigentümerhaftung eine dem § 74 AWG 2002 vergleichbare gesetzliche Regelung auf.«
+
+**Modell:** Für Nachfolger in Altfällen mit Kenntnis bleibt `WRG.Verunreinigung31.eigentuemerHaftung` offen, ohne Kenntnis haftet die Person nicht.
+
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **§ 31 Abs 4 Satz 1: muss auch nach einer Zustimmung die Abwehr unterlassen sein?** „zugestimmt oder sie freiwillig geduldet und ihm zumutbare Abwehrmaßnahmen unterlassen hat“ lässt sich lesen als Zustimmung oder (Duldung und Unterlassen) oder als (Zustimmung oder Duldung) und Unterlassen. Das Modell rechnet beide und gibt offen aus, wenn sie auseinandergehen (Zustimmung ohne unterlassene Abwehr).
-* **§ 31 Abs 4 Satz 2: braucht der Rechtsnachfolger auch die Voraussetzungen des Vorgängers?** „Dies gilt auch für Rechtsnachfolger“ nennt für sie die Kenntnis. Der VwGH spricht von unterschiedlichen Voraussetzungen (2013/07/0164, zum AWG, mit Hinweis auf § 31 Abs 4 WRG). Fehlen die Voraussetzungen beim Vorgänger, gibt das Modell offen aus.
 
 ## Annahmen
 

@@ -173,7 +173,10 @@ def einstufungZulaessig (tag : Datum) (auswirkungen tauglichesMittel : Wertung) 
 def istErheblichVeraendert (physischWesentlichVeraendert : Wertung) (eingestuft : Bool) : Wertung :=
   physischWesentlichVeraendert.und (Wertung.ofBool eingestuft)
 
-/-- § 30e Abs 1 und 5 WRG: Darf die Frist verlängert werden? Zustand nicht weiter verschlechtert (Z 1), ein Grund nach Z 2 (lit a, b oder c) und keine dauerhafte Gefährdung anderer
+/-- Der späteste Tag, bis zu dem § 30e Abs 1 eine Verlängerung kennt: „bis zum 22. Dezember 2027“. -/
+def hoechstfrist30e : Datum := ⟨2027, 12, 22⟩
+
+/-- § 30e Abs 1 und 5 WRG: Darf die Frist verlängert werden? Nach dem 22. Dezember 2027 gibt es nach Abs 1 keine Verlängerung mehr, auch nicht wegen natürlicher Gegebenheiten. Zustand nicht weiter verschlechtert (Z 1), ein Grund nach Z 2 (lit a, b oder c) und keine dauerhafte Gefährdung anderer
     Wasserkörper (Abs 5).
     @key p30e/abs1/satz1
     @key p30e/abs1/z1
@@ -184,6 +187,7 @@ def istErheblichVeraendert (physischWesentlichVeraendert : Wertung) (eingestuft 
     @key p30e/abs5 -/
 def verlaengerungZulaessig (tag : Datum) (nichtWeiterVerschlechtert nurInSchritten unverhaeltnismaessigTeuer naturgegeben andereDauerhaftGefaehrdet : Wertung) : Option Zulaessig :=
   if Datum.lt tag stand30e then none
+  else if Datum.lt hoechstfrist30e tag then some .ausgeschlossen
   else some (ofWertung (nichtWeiterVerschlechtert.und ((nurInSchritten.oder (unverhaeltnismaessigTeuer.oder naturgegeben)).und andereDauerhaftGefaehrdet.nicht)))
 
 /-- Die im Plan festgelegte Verlängerung nach § 30e Abs 1. -/
@@ -245,19 +249,33 @@ inductive Ereignis where
 def bedingungen (vorkehrungenGetroffen imPlanFestgehalten massnahmenImProgramm : Wertung) : Wertung :=
   vorkehrungenGetroffen.und (imPlanFestgehalten.und massnahmenImProgramm)
 
+/-- Ergebnis nach § 30f Abs 1: nur, ob diese Bestimmung die Verschlechterung deckt. §§ 30a und 30c gelten „unbeschadet § 104a“, der auf anderem Weg Verschlechterungen zulassen kann. -/
+inductive Deckung30f where
+  /-- Kein Verstoß gegen die Ziele nach § 30f. -/
+  | gedeckt
+  | nachParagraf30fNichtGedeckt
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Die Wertung als Deckung nach § 30f. -/
+def deckungAus : Wertung → Deckung30f
+  | .ja => .gedeckt
+  | .nein => .nachParagraf30fNichtGedeckt
+  | .offen => .offen
+
 /-- § 30f Abs 1 WRG: Verstößt die Verschlechterung nicht gegen die Ziele? Sie muss vorübergehend sein. Bei einem Unfall braucht es alle Bedingungen; bei einem Naturereignis werden beide
     Lesarten gerechnet (Bedingungen nur für Unfälle, oder wie in der Richtlinie für beide) und nur bei Übereinstimmung entschieden.
     @key p30f/abs1/satz1
     @key p30f/abs1/lita
     @key p30f/abs1/litb/satz1 -/
-def verschlechterungGedeckt (tag : Datum) (voruebergehend : Wertung) (e : Ereignis) (b : Wertung) : Option Zulaessig :=
+def verschlechterungGedeckt (tag : Datum) (voruebergehend : Wertung) (e : Ereignis) (b : Wertung) : Option Deckung30f :=
   if Datum.lt tag stand2003 then none
   else some (match e with
-    | .sonstiges => .ausgeschlossen
-    | .unfall u => ofWertung (voruebergehend.und (u.und b))
+    | .sonstiges => .nachParagraf30fNichtGedeckt
+    | .unfall u => deckungAus (voruebergehend.und (u.und b))
     | .naturOderHoehereGewalt a u =>
-        let nurUnfall := ofWertung (voruebergehend.und (a.oder u))
-        let auchNatur := ofWertung (voruebergehend.und ((a.oder u).und b))
+        let nurUnfall := deckungAus (voruebergehend.und (a.oder u))
+        let auchNatur := deckungAus (voruebergehend.und ((a.oder u).und b))
         if nurUnfall = auchNatur then nurUnfall else .offen)
 
 /-- Welche Emissionsbegrenzung nach § 30g festzulegen ist. -/
@@ -294,7 +312,9 @@ theorem wrg_verlaengerung_braucht_alle :
     verlaengerungZulaessig stand30e .ja .ja .nein .nein .nein = some .zulaessig ∧ verlaengerungZulaessig stand30e .ja .nein .ja .nein .nein = some .zulaessig ∧
     verlaengerungZulaessig stand30e .ja .nein .nein .ja .nein = some .zulaessig ∧ verlaengerungZulaessig stand30e .ja .nein .nein .nein .nein = some .ausgeschlossen ∧
     verlaengerungZulaessig stand30e .nein .ja .ja .ja .nein = some .ausgeschlossen ∧ verlaengerungZulaessig stand30e .ja .ja .ja .ja .ja = some .ausgeschlossen ∧
-    verlaengerungZulaessig ⟨2013, 6, 18⟩ .ja .ja .ja .ja .nein = none := by decide
+    verlaengerungZulaessig ⟨2013, 6, 18⟩ .ja .ja .ja .ja .nein = none ∧
+    verlaengerungZulaessig ⟨2027, 12, 22⟩ .ja .ja .nein .nein .nein = some .zulaessig ∧ verlaengerungZulaessig ⟨2027, 12, 23⟩ .ja .ja .nein .nein .nein = some .ausgeschlossen ∧
+    verlaengerungZulaessig ⟨2030, 1, 1⟩ .ja .nein .nein .ja .nein = some .ausgeschlossen := by decide
 
 /-- § 30e Abs 2: ohne die Voraussetzungen des Abs 1, ohne Unmöglichkeit bis 2027 oder aus anderer Ursache ausgeschlossen; bei menschlicher Tätigkeit entscheidet die Alternativenprüfung, bei nur
     natürlichen Gegebenheiten bleibt der Fall mit besserem Mittel offen. -/
@@ -311,22 +331,22 @@ theorem wrg_wenigerStreng_ursachen :
 
 /-- § 30f Abs 1 lit b: Unfall nur mit allen Bedingungen, unvorhersehbar und vorübergehend. -/
 theorem wrg_unfall_braucht_alle_bedingungen :
-    verschlechterungGedeckt stand2003 .ja (.unfall .ja) (bedingungen .ja .ja .ja) = some .zulaessig ∧
-    verschlechterungGedeckt stand2003 .ja (.unfall .ja) (bedingungen .ja .nein .ja) = some .ausgeschlossen ∧
-    verschlechterungGedeckt stand2003 .ja (.unfall .ja) (bedingungen .nein .ja .ja) = some .ausgeschlossen ∧
-    verschlechterungGedeckt stand2003 .ja (.unfall .ja) (bedingungen .ja .ja .nein) = some .ausgeschlossen ∧
-    verschlechterungGedeckt stand2003 .ja (.unfall .nein) (bedingungen .ja .ja .ja) = some .ausgeschlossen ∧
-    verschlechterungGedeckt stand2003 .nein (.unfall .ja) (bedingungen .ja .ja .ja) = some .ausgeschlossen ∧
-    verschlechterungGedeckt stand2003 .ja .sonstiges (bedingungen .ja .ja .ja) = some .ausgeschlossen ∧
+    verschlechterungGedeckt stand2003 .ja (.unfall .ja) (bedingungen .ja .ja .ja) = some .gedeckt ∧
+    verschlechterungGedeckt stand2003 .ja (.unfall .ja) (bedingungen .ja .nein .ja) = some .nachParagraf30fNichtGedeckt ∧
+    verschlechterungGedeckt stand2003 .ja (.unfall .ja) (bedingungen .nein .ja .ja) = some .nachParagraf30fNichtGedeckt ∧
+    verschlechterungGedeckt stand2003 .ja (.unfall .ja) (bedingungen .ja .ja .nein) = some .nachParagraf30fNichtGedeckt ∧
+    verschlechterungGedeckt stand2003 .ja (.unfall .nein) (bedingungen .ja .ja .ja) = some .nachParagraf30fNichtGedeckt ∧
+    verschlechterungGedeckt stand2003 .nein (.unfall .ja) (bedingungen .ja .ja .ja) = some .nachParagraf30fNichtGedeckt ∧
+    verschlechterungGedeckt stand2003 .ja .sonstiges (bedingungen .ja .ja .ja) = some .nachParagraf30fNichtGedeckt ∧
     verschlechterungGedeckt ⟨2003, 12, 21⟩ .ja (.unfall .ja) .ja = none := by decide
 
 /-- § 30f Abs 1 lit a: bei einem Naturereignis entscheiden die Bedingungen nur, wenn beide Lesarten dasselbe sagen: erfüllt zulässig, nicht erfüllt offen; ohne Außergewöhnlichkeit oder
-    Unvorhersehbarkeit ausgeschlossen (eines der beiden Merkmale genügt). -/
+    Unvorhersehbarkeit nicht gedeckt (eines der beiden Merkmale genügt). -/
 theorem wrg_naturereignis_ohne_bedingungen_offen :
-    verschlechterungGedeckt stand2003 .ja (.naturOderHoehereGewalt .ja .nein) (bedingungen .ja .ja .ja) = some .zulaessig ∧
-    verschlechterungGedeckt stand2003 .ja (.naturOderHoehereGewalt .nein .ja) (bedingungen .ja .ja .ja) = some .zulaessig ∧
+    verschlechterungGedeckt stand2003 .ja (.naturOderHoehereGewalt .ja .nein) (bedingungen .ja .ja .ja) = some .gedeckt ∧
+    verschlechterungGedeckt stand2003 .ja (.naturOderHoehereGewalt .nein .ja) (bedingungen .ja .ja .ja) = some .gedeckt ∧
     verschlechterungGedeckt stand2003 .ja (.naturOderHoehereGewalt .ja .nein) (bedingungen .nein .nein .nein) = some .offen ∧
-    verschlechterungGedeckt stand2003 .ja (.naturOderHoehereGewalt .nein .nein) (bedingungen .ja .ja .ja) = some .ausgeschlossen := by decide
+    verschlechterungGedeckt stand2003 .ja (.naturOderHoehereGewalt .nein .nein) (bedingungen .ja .ja .ja) = some .nachParagraf30fNichtGedeckt := by decide
 
 /-- § 30b: Einstufen nur mit negativen Auswirkungen und ohne taugliches anderes Mittel. -/
 theorem wrg_einstufung_beide_voraussetzungen :

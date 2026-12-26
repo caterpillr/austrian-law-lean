@@ -133,13 +133,15 @@ def waermeanlage (tag : Datum) (a : Anlage) (geschuetztesGebiet geschlosseneSied
       | _, .ja => .anzeigeverfahren
       | _, _ => .offen)
 
-/-- § 31c Abs 5 Schlussteil Satz 2 WRG: ist die durch Anzeige erlangte Bewilligung noch aufrecht? 25 Jahre ab Einbringung der Anzeige; der 25. Jahrestag selbst ist offen. Anzeigen
+/-- § 31c Abs 5 Schlussteil Satz 2 WRG: Ist die Befristung der durch Anzeige erlangten Bewilligung noch nicht abgelaufen? ‚ja‘ heißt nicht, dass die Bewilligung noch besteht: Sie kann vorher erlöschen (§ 27), was
+    hier nicht geprüft ist. Vor dem Anzeigetag offen. 25 Jahre ab Einbringung der Anzeige; der 25. Jahrestag selbst ist offen. Anzeigen
     zwischen 27. Juli 2006 und 30. März 2011 (alte Fassung): 25 Jahre nur für Tiefsonden; vom 31. März 2011 bis 18. Juni 2013: Anzeigeverfahren für lit a, b und c, 25 Jahre nur für
     Tiefsonden; vor dem 27. Juli 2006 gab es kein Anzeigeverfahren; für andere Anlagen als Tiefsonden aus den alten Fassungen offen.
     @key p31c/abs5/s1/satz2 -/
-def bewilligungAufrecht (anzeigeTag heute : Datum) (tiefsonde : Bool) : Wertung :=
+def befristungNochNichtAbgelaufen (anzeigeTag heute : Datum) (tiefsonde : Bool) : Wertung :=
   if Datum.lt anzeigeTag ⟨2006, 7, 27⟩ then .offen
   else if !tiefsonde && Datum.lt anzeigeTag stand then .offen
+  else if Datum.lt heute anzeigeTag then .offen
   else
     let ende := anzeigeTag.plusJahre 25
     if Datum.lt heute ende then .ja else if heute = ende then .offen else .nein
@@ -153,11 +155,12 @@ theorem wrg_erdwaerme_faelle :
     waermeanlage stand .waermenutzungGewaesser .nein .nein .nein .ja = some .offen ∧ waermeanlage stand .waermenutzungGewaesser .ja .nein .nein .ja = some .anzeigeverfahren ∧
     waermeanlage ⟨2013, 6, 18⟩ .waermenutzungGewaesser .nein .nein .nein .nein = none := by decide
 
-/-- Befristung: am Vortag des 25. Jahrestags aufrecht, am Jahrestag offen, danach nicht; ältere Anzeigen ohne Tiefsonde offen. -/
+/-- Befristung: am Vortag des 25. Jahrestags nicht abgelaufen, am Jahrestag offen, danach abgelaufen; vor dem Anzeigetag und bei älteren Anzeigen ohne Tiefsonde offen. -/
 theorem wrg_befristung_grenzen :
-    bewilligungAufrecht ⟨2015, 5, 4⟩ ⟨2040, 5, 3⟩ false = .ja ∧ bewilligungAufrecht ⟨2015, 5, 4⟩ ⟨2040, 5, 4⟩ false = .offen ∧ bewilligungAufrecht ⟨2015, 5, 4⟩ ⟨2040, 5, 5⟩ false = .nein ∧
-    bewilligungAufrecht ⟨2007, 1, 2⟩ ⟨2032, 1, 3⟩ true = .nein ∧ bewilligungAufrecht ⟨2007, 1, 2⟩ ⟨2030, 1, 1⟩ true = .ja ∧ bewilligungAufrecht ⟨2007, 1, 2⟩ ⟨2030, 1, 1⟩ false = .offen ∧
-    bewilligungAufrecht ⟨2005, 1, 2⟩ ⟨2030, 1, 1⟩ true = .offen := by decide
+    befristungNochNichtAbgelaufen ⟨2015, 5, 4⟩ ⟨2040, 5, 3⟩ false = .ja ∧ befristungNochNichtAbgelaufen ⟨2015, 5, 4⟩ ⟨2040, 5, 4⟩ false = .offen ∧ befristungNochNichtAbgelaufen ⟨2015, 5, 4⟩ ⟨2040, 5, 5⟩ false = .nein ∧
+    befristungNochNichtAbgelaufen ⟨2007, 1, 2⟩ ⟨2032, 1, 3⟩ true = .nein ∧ befristungNochNichtAbgelaufen ⟨2007, 1, 2⟩ ⟨2030, 1, 1⟩ true = .ja ∧ befristungNochNichtAbgelaufen ⟨2007, 1, 2⟩ ⟨2030, 1, 1⟩ false = .offen ∧
+    befristungNochNichtAbgelaufen ⟨2005, 1, 2⟩ ⟨2030, 1, 1⟩ true = .offen ∧ befristungNochNichtAbgelaufen ⟨2015, 5, 4⟩ ⟨2015, 5, 3⟩ false = .offen ∧
+    befristungNochNichtAbgelaufen ⟨2015, 5, 4⟩ ⟨2015, 5, 4⟩ false = .ja := by decide
 
 /-- § 31c Abs 1 und 2: besondere Vorrichtungen nötig; der Wegfall braucht Genehmigungspflicht oder MinroG und die Lage außerhalb geschützter Gebiete. -/
 theorem wrg_sand_kies_entfall :
@@ -167,7 +170,7 @@ theorem wrg_sand_kies_entfall :
 /-- Fassungstag und die Grenztage der früheren Fassungen (27. Juli 2006, 19. Juni 2013). -/
 theorem wrg_erdwaerme_stichtage :
     sandUndKies ⟨2013, 6, 19⟩ true false .ja = some .bewilligung ∧ sandUndKies ⟨2013, 6, 18⟩ true false .ja = none ∧
-    bewilligungAufrecht ⟨2006, 7, 27⟩ ⟨2010, 1, 1⟩ true = .ja ∧ bewilligungAufrecht ⟨2006, 7, 26⟩ ⟨2010, 1, 1⟩ true = .offen ∧
-    bewilligungAufrecht ⟨2013, 6, 19⟩ ⟨2020, 1, 1⟩ false = .ja ∧ bewilligungAufrecht ⟨2013, 6, 18⟩ ⟨2020, 1, 1⟩ false = .offen := by decide
+    befristungNochNichtAbgelaufen ⟨2006, 7, 27⟩ ⟨2010, 1, 1⟩ true = .ja ∧ befristungNochNichtAbgelaufen ⟨2006, 7, 26⟩ ⟨2010, 1, 1⟩ true = .offen ∧
+    befristungNochNichtAbgelaufen ⟨2013, 6, 19⟩ ⟨2020, 1, 1⟩ false = .ja ∧ befristungNochNichtAbgelaufen ⟨2013, 6, 18⟩ ⟨2020, 1, 1⟩ false = .offen := by decide
 
 end AustrianLawLean.WRG.Erdwaerme31c
