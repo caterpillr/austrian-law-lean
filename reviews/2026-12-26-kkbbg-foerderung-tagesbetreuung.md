@@ -138,4 +138,6 @@ Jeder Fund wurde gegen den Gesetzestext geprüft; alle treffen zu.
 | 3.4 Fristen | zivilrechtliche Voreinstellung (`Fristfunktion.zivilrecht`) in `antragRechtzeitig` und `hortAntragRechtzeitig`. |
 | 3.5 Überschrift, zwei Jahre | Überschrift „Entscheidungsfrist“; `entzugWegenUntaetigkeit` rechnet mit Daten nach dem Jahrestag. |
 
+Zur Fundstelle: `LKT40021380` ist Anlage 1 zum K-KBBG (nicht § 59, `LKT40015292`); im Kopf von `Personal.lean` berichtigt.
+
 Das Prüfblatt wurde zu § 13 und §§ 51b, 51c ergänzt.

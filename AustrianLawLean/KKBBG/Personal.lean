@@ -16,7 +16,7 @@ unberücksichtigt.“
 „Das pädagogische Personal ist verpflichtet, regelmäßig, zumindest jedoch 24 Stunden pro Jahr bei Vollzeitbeschäftigung oder
 in einem der jeweiligen Teilzeitbeschäftigung entsprechenden aliquoten Ausmaß, an Fortbildungsveranstaltungen teilzunehmen.“
 
-LGBl. Nr. 13/2023, Art. II Abs. 6 (in § 59 K-KBBG, `LKT40021380`): „Abweichend von § 11 Abs. 2 lit. a und c K-KBBG erfolgt
+LGBl. Nr. 13/2023, Art. II Abs. 6 (Anlage 1 zum K-KBBG, `LKT40021380`): „Abweichend von § 11 Abs. 2 lit. a und c K-KBBG erfolgt
 die Bildung, Erziehung und Betreuung von Kindern in Gruppen in den Kindergartenjahren 2023/24 bis 2027/28 durch eine
 pädagogische Fachkraft für höchstens zwölf Kinder und in den Kindergartenjahren 2028/29 und 2029/30 durch eine pädagogische
 Fachkraft für höchstens elf Kinder.“

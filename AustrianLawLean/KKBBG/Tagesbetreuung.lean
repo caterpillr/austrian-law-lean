@@ -210,7 +210,7 @@ def beginnEignung : Datum := ⟨2024, 9, 1⟩
 vor dem 1. September 2024.
 
 `altausbildung`: die Ausbildung zur Tagesmutter war beim Inkrafttreten des LGBl. Nr. 63/2019 schon abgeschlossen
-(Art. II Abs. 6); `praxisMonate` sind die Monate praktischer Tätigkeit zu diesem Zeitpunkt. Bei drei Monaten entfällt der
+(Art. II Abs. 6 in Anlage 1 zum K-KBBG, `LKT40021380`); `praxisMonate` sind die Monate praktischer Tätigkeit zu diesem Zeitpunkt. Bei drei Monaten entfällt der
 Nachweis des Praktikums, sonst ist er binnen zehn Jahren zu erbringen. Die Frist endet 2029 an einem nicht gerechneten Tag:
 ohne Praktikum gibt das Modell bis Ende 2028 `ja` (die Frist läuft noch), 2029 `offen`, ab 2030 den `ersatz`. Ob eine alte
 Ausbildung mit weniger als 320 Einheiten genügt, ist `offen`. Die ältere Übergangsregel des § 59 Abs 9 für Tagesmütter von
