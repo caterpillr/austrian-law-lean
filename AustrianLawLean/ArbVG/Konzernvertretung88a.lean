@@ -306,6 +306,21 @@ theorem arbvg_kvEnde_fruehjahr2020 :
     kvTaetigkeitsEnde ⟨2017, 1, 1⟩ = .regulaer ⟨2022, 1, 1⟩ ∧ kvTaetigkeitsEnde ⟨2024, 2, 29⟩ = .regulaer ⟨2029, 2, 28⟩ := by
   decide +kernel
 
+/-- **Satz (§ 88b Abs 7):** Läuft die Tätigkeit am 31. Mai 2027 ab, ist der letzte Tag der 28. Februar 2027. -/
+theorem arbvg_kvVorbereitung_beispiel :
+    kvVorbereitungSpaetestens ⟨2027, 5, 31⟩ = ⟨2027, 2, 28⟩ := by decide +kernel
+
+/-- **Satz (§ 88b Abs 5 Z 5 mit § 169):** Konstituiert am 10. April 2026: letzter Tag der Klage ist Montag, 11. Mai 2026 (der 10. ist
+    Sonntag). -/
+theorem arbvg_kvKlage_frist :
+    kvKlageEnde kalender2026 ⟨2026, 4, 10⟩ = tagNr 2026 5 11 := by decide +kernel
+
+/-- **Satz (§ 88a Abs 1, 7 und § 88b Abs 3):** Zwei von vier Zentralbetriebsräten sind keine zwei Drittel; neue Delegierte kommen zu
+    den bisherigen; zwei von zehn Delegierten sind kein Viertel. -/
+theorem arbvg_kvSchwellen_weitere :
+    kvZustimmungReicht [⟨400, true⟩, ⟨400, true⟩, ⟨50, false⟩, ⟨50, false⟩] 900 = false ∧
+    kvNachAenderung .neuesUnternehmen 501 2 = 5 ∧ kvEinberufenPflicht false 2 10 = false := by decide
+
 /-- **Satz (§ 88b Abs 2):** Alle Delegierten anwesend und alle Stimmen für eine Person sind möglich. -/
 theorem arbvg_kvVorsitz_alle_stimmen :
     kvVorsitzGewaehlt 10 10 6 10 = some true ∧ kvVorsitzGewaehlt 10 5 5 5 = some true := by decide
