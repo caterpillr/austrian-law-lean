@@ -156,6 +156,107 @@
       "dateien": [
         "AustrianLawLean/TirGWO/Wahlrecht.lean"
       ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "LTI40056179",
+      "hash": "sha256:4d83ec2c007cb96ccdd82fd265cadf8c7d17b7b3e507c538df8b1a7ff8f53346",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirGO/Volksrechte.lean"
+      ],
+      "historisch": [
+        "LTI40017026"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "LTI40049776",
+      "hash": "sha256:edb9812b59101ad660b5ea86d0467e702d17548a4773de72ed33270cef2c16f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "LTI40049777",
+      "hash": "sha256:5875c2a640d97f1a9a8ec268ace2918806348c1d46f71cefcd49ee4faf27cd59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "LTI40049778",
+      "hash": "sha256:9b193041709ba655cc64cb764f8325429acb49427c6bc764ae53c1d763a7daec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "LTI40049779",
+      "hash": "sha256:a5117e2dbff68aabbf6daa95620cc934bc17b8e34ee335be9f038d50e1408c05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "LTI40046610",
+      "hash": "sha256:1497002772cc36d0a97d340bf2ac870fc61fa01c87addbb3bc98508a45aa6891",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LTI40036463",
+      "hash": "sha256:aaf123f387d2060d60b0773967f6362a5763f799151eca0dd62afa2cede0c78d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirGO/Volksrechte.lean"
+      ]
     }
   ]
 }
