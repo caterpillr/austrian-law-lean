@@ -41,12 +41,12 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 61 bis 63 (Justiz), dazu Suche in
 * **OGH RS0114950** (`ECLI:AT:OGH0002:2001:RS0114950`): Vor einem Reh oder Hirsch auszuweichen ist »grundsätzlich« Rettung. Vor Hasen, Mardern oder Füchsen »in der Regel« nicht.
 * **OGH RS0080436** (`ECLI:AT:OGH0002:1989:RS0080436`): Ersetzt wird jeder Nachteil, den die Rettung nach sich zieht. Erspartes wird abgezogen.
 * **OGH RS0080451** (`ECLI:AT:OGH0002:1972:RS0080451`): Muss der Versicherer den Schaden selbst nicht zahlen, zahlt er auch die Rettungskosten nicht.
-* **OGH 7 Ob 195/22k** (`ECLI:AT:OGH0002:2023:0070OB00195.22K.0322.000`): § 63 darf der Vertrag ändern. Die Kosten sind »grundsätzlich mit der Versicherungssumme begrenzt«; gewöhnliche Erhaltungskosten zählen nicht.
+* **OGH 7 Ob 195/22k** (`ECLI:AT:OGH0002:2023:0070OB00195.22K.0322.000`): § 63 darf der Vertrag ändern. Die Kosten sind »grundsätzlich mit der Versicherungssumme begrenzt«; »In der Regel nicht« zählen Kosten der Erhaltung, wenn sie nicht der Abwehr eines unmittelbar drohenden Schadens dienen.
 
 ## Befunde
 
 * **Ganz oder gar nicht** (`versvg_rettung_selbst_verursacht`): Bei grober Fahrlässigkeit entfällt bei § 61 die ganze Leistung. Beim Schadenmindern (§ 62) bleibt der Teil, der ohnehin entstanden wäre.
-* **Absicht wiegt hier schwerer als im Vertrag** (`versvg_rettung_folge`): Bei vertraglichen Pflichten nach dem Schaden kann man auch bei Absicht meist noch beweisen, dass der Verstoß nichts geändert hat (§ 6 Abs 3). § 62 Abs 2 gibt diesen Beweis nur bei grober Fahrlässigkeit.
+* **Absicht wiegt hier schwerer als im Vertrag** (`versvg_rettung_folge`): Bei vertraglichen Pflichten nach dem Schaden kann man auch bei Absicht meist noch beweisen, dass der Verstoß nichts geändert hat; nicht aber, wer die Leistung oder die Aufklärung beeinflussen wollte (§ 6 Abs 3). § 62 Abs 2 gibt diesen Beweis nur bei grober Fahrlässigkeit.
 * **Auf Weisung auch über die Summe** (`versvg_rettung_kosten`): Hat der Versicherer die Rettung angeordnet, zahlt er sie, auch wenn mit dem Schaden zusammen mehr herauskommt als die Versicherungssumme.
 * **Zu niedrig versichert heißt auch: weniger Rettungskosten** (`versvg_rettung_kosten`).
 
@@ -54,6 +54,8 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 61 bis 63 (Justiz), dazu Suche in
 
 * **Widersprüchliche Weisungen mehrerer Versicherer:** Dann genügt pflichtgemäßes eigenes Ermessen (§ 62 Abs 1 Satz 2).
 * **Weisungen einholen** muss man nur, wenn die Umstände es erlauben.
+* **Weisung befolgt, aber nicht mehr:** Ob man daneben noch andere zumutbare Maßnahmen treffen musste, sagt § 62 nicht ausdrücklich: `offen`.
+* **Ausweichen vor einem kleinen Tier** ist »in der Regel« nicht geboten. Ausnahmen sind möglich, darum `offen`.
 * **Rettungskosten auf Weisung** werden im Modell immer als geboten angesehen; der Kunde muss folgen (Folgerung).
 * **Erstes Risiko:** § 63 Abs 2 verweist auf die Kürzung nach § 56; ist diese ausgeschlossen, wird auch hier nicht gekürzt (Folgerung).
 * **Beträge** in Cent, abgerundet.
@@ -75,7 +77,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.VersVG.Rettung
 
-open AustrianLawLean.VersVG.Anzeigepflicht (Leistung)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.VersVG.Anzeigepflicht (Leistung gemeinsam)
 open AustrianLawLean.VersVG.Obliegenheit (Verschulden herbeifuehrung)
 open AustrianLawLean.VersVG.Versicherungswert (anteilig)
 
@@ -130,27 +133,30 @@ structure Lage where
   weisung : Weisung
   deriving DecidableEq, Repr
 
-/-- **§ 62 Abs 1:** Hat der Kunde seine Pflicht verletzt? Wer eine Weisung befolgt, muss nichts anderes tun.
+/-- **§ 62 Abs 1:** Hat der Kunde seine Pflicht verletzt? Hat er eine Weisung befolgt, aber eine weitere zumutbare Maßnahme unterlassen: `offen`.
 
 * @key p62/abs1/satz1
 * @key p62/abs1/satz2 -/
-def verletzt (l : Lage) : Bool :=
+def verletzt (l : Lage) : Wertung :=
+  let unterlassen := l.massnahmeMoeglich && !l.getroffen
   match l.weisung with
-  | .befolgt => false
-  | .missachtet => true
-  | .nichtGefragt => true
-  | .keine | .widerspruch => l.massnahmeMoeglich && !l.getroffen
+  | .befolgt => if unterlassen then .offen else .nein
+  | .missachtet | .nichtGefragt => .ja
+  | .keine | .widerspruch => Wertung.ofBool unterlassen
 
 /-- **§ 62 Abs 2:** Was zahlt der Versicherer noch? `groesser`: Der Schaden wurde dadurch größer, oder das Gegenteil ist nicht bewiesen.
 
 * @key p62/abs2/satz1
 * @key p62/abs2/satz2 -/
 def leistung (l : Lage) (v : Verschulden) (groesser : Bool) : Leistung :=
-  if !verletzt l then .voll
-  else match v with
+  let folge : Leistung := match v with
     | .vorsatz => .nichts
     | .groberFahrlaessigkeit => if groesser then .soweit else .voll
     | _ => .voll
+  match verletzt l with
+  | .nein => .voll
+  | .ja => folge
+  | .offen => gemeinsam .voll folge
 
 /-! ## Rettungskosten -/
 
@@ -159,26 +165,30 @@ structure Aufwand where
   /-- Kosten und Nachteile durch die Rettung, abzüglich des Ersparten. -/
   betrag : Nat
   /-- Der Kunde durfte sie den Umständen nach für geboten halten. -/
-  geboten : Bool
+  geboten : Wertung
   /-- Vom Versicherer angeordnet. -/
   aufWeisung : Bool
   deriving DecidableEq, Repr
 
-/-- **§ 63:** Was der Versicherer von den Rettungskosten ersetzt, neben der übrigen `entschaedigung`. `gedeckt`: Er muss für diesen Schaden an sich zahlen. `wert`: Versicherungswert oder Taxe; bei erstem Risiko die Summe selbst. Auf Verlangen muss er den Betrag vorschießen.
+/-- **§ 63:** Was der Versicherer von den Rettungskosten ersetzt, neben der übrigen `entschaedigung`. `gedeckt`: Er muss für diesen Schaden an sich zahlen. `wert`: Versicherungswert oder Taxe; bei erstem Risiko die Summe selbst. Auf Verlangen muss er den Betrag vorschießen. `none`: Es ist offen, ob der Kunde die Kosten für geboten halten durfte.
 
 * @key p63/abs1/satz1
 * @key p63/abs1/satz2
 * @key p63/abs1/satz3
 * @key p63/abs2/satz1 -/
-def ersatz (a : Aufwand) (gedeckt : Bool) (summe wert entschaedigung : Nat) : Nat :=
-  if !gedeckt then 0
+def ersatz (a : Aufwand) (gedeckt : Bool) (summe wert entschaedigung : Nat) : Option Nat :=
+  if !gedeckt then some 0
   else
     let betrag := anteilig a.betrag summe wert
-    if a.aufWeisung then betrag
-    else if a.geboten then min betrag (summe - entschaedigung) else 0
+    if a.aufWeisung then some betrag
+    else match a.geboten with
+      | .ja => some (min betrag (summe - entschaedigung))
+      | .nein => some 0
+      | .offen => none
 
-/-- **OGH RS0114950:** Durfte der Lenker das Ausweichen vor einem Tier für geboten halten? Nur, wenn der Zusammenstoß unmittelbar bevorstand; bei Rehen und Hirschen grundsätzlich ja, bei kleinen Tieren in der Regel nicht. -/
-def ausweichenGeboten (unmittelbar grossesTier : Bool) : Bool := unmittelbar && grossesTier
+/-- **OGH RS0114949, RS0114950:** Durfte der Lenker das Ausweichen vor einem Tier für geboten halten? `drohteOderDurfteAnnehmen`: Der Zusammenstoß stand unmittelbar bevor, oder er durfte das ohne grobe Fahrlässigkeit annehmen; beweisen muss es der Kunde. Bei Rehen und Hirschen ist es dann grundsätzlich so, bei kleinen Tieren in der Regel nicht (`offen`). -/
+def ausweichenGeboten (drohteOderDurfteAnnehmen grossesTier : Bool) : Wertung :=
+  if !drohteOderDurfteAnnehmen then .nein else if grossesTier then .ja else .offen
 
 /-! ## Sätze -/
 
@@ -194,30 +204,33 @@ theorem versvg_rettung_wer :
     freiNach61 false .bevollmaechtigter .groberFahrlaessigkeit = some true ∧ freiNach61 false .bevollmaechtigter .leichteFahrlaessigkeit = some false := by
   decide
 
-/-- **Pflicht:** Tun, was möglich ist, und Weisungen einholen und befolgen. Wer niemanden erreicht oder Gegensätzliches hört, handelt nach eigenem Ermessen. -/
+/-- **Pflicht:** Tun, was möglich ist, und Weisungen einholen und befolgen. Wer niemanden erreicht oder Gegensätzliches hört, handelt nach eigenem Ermessen. Ob nach einer befolgten Weisung noch mehr nötig war, ist offen. -/
 theorem versvg_rettung_pflicht :
-    verletzt ⟨true, false, .keine⟩ = true ∧ verletzt ⟨true, true, .keine⟩ = false ∧ verletzt ⟨false, false, .keine⟩ = false ∧
-    verletzt ⟨true, true, .missachtet⟩ = true ∧ verletzt ⟨true, true, .nichtGefragt⟩ = true ∧ verletzt ⟨true, false, .befolgt⟩ = false ∧
-    verletzt ⟨true, true, .widerspruch⟩ = false ∧ verletzt ⟨true, false, .widerspruch⟩ = true := by decide
+    verletzt ⟨true, false, .keine⟩ = .ja ∧ verletzt ⟨true, true, .keine⟩ = .nein ∧ verletzt ⟨false, false, .keine⟩ = .nein ∧
+    verletzt ⟨true, true, .missachtet⟩ = .ja ∧ verletzt ⟨true, true, .nichtGefragt⟩ = .ja ∧ verletzt ⟨true, false, .befolgt⟩ = .offen ∧
+    verletzt ⟨true, true, .befolgt⟩ = .nein ∧ verletzt ⟨false, false, .befolgt⟩ = .nein ∧
+    verletzt ⟨true, true, .widerspruch⟩ = .nein ∧ verletzt ⟨true, false, .widerspruch⟩ = .ja := by decide
 
 /-- **Folge:** Absicht kostet alles, auch wenn sie nichts geändert hat. Bei grober Fahrlässigkeit bleibt, was ohnehin entstanden wäre. Leichte Fahrlässigkeit schadet nicht. -/
 theorem versvg_rettung_folge :
     let l : Lage := ⟨true, false, .keine⟩
     leistung l .vorsatz false = .nichts ∧ leistung l .vorsatz true = .nichts ∧ leistung l .groberFahrlaessigkeit true = .soweit ∧
     leistung l .groberFahrlaessigkeit false = .voll ∧ leistung l .leichteFahrlaessigkeit true = .voll ∧ leistung l .unverschuldet true = .voll ∧
-    leistung { l with getroffen := true } .vorsatz true = .voll := by decide
+    leistung { l with getroffen := true } .vorsatz true = .voll ∧ leistung { l with weisung := .befolgt } .vorsatz true = .offen ∧
+    leistung { l with weisung := .befolgt } .leichteFahrlaessigkeit true = .voll := by decide
 
 /-- **Kosten:** 2.000 Euro Rettung bei 9.000 Euro Schaden und 10.000 Euro Summe: ersetzt werden 1.000, auf Weisung alles. Bei halber Deckung gibt es auch hier nur die Hälfte, und nichts, wenn der Schaden nicht versichert ist. -/
 theorem versvg_rettung_kosten :
-    let a : Aufwand := ⟨200000, true, false⟩
-    ersatz a true 1000000 1000000 900000 = 100000 ∧ ersatz { a with aufWeisung := true } true 1000000 1000000 900000 = 200000 ∧
-    ersatz a true 1000000 1000000 0 = 200000 ∧ ersatz { a with geboten := false } true 1000000 1000000 0 = 0 ∧
-    ersatz { a with geboten := false, aufWeisung := true } true 1000000 1000000 0 = 200000 ∧ ersatz a true 1000000 2000000 0 = 100000 ∧
-    ersatz { a with aufWeisung := true } true 1000000 2000000 950000 = 100000 ∧ ersatz { a with aufWeisung := true } false 1000000 1000000 0 = 0 := by
+    let a : Aufwand := ⟨200000, .ja, false⟩
+    ersatz a true 1000000 1000000 900000 = some 100000 ∧ ersatz { a with aufWeisung := true } true 1000000 1000000 900000 = some 200000 ∧
+    ersatz a true 1000000 1000000 0 = some 200000 ∧ ersatz { a with geboten := .nein } true 1000000 1000000 0 = some 0 ∧
+    ersatz { a with geboten := .nein, aufWeisung := true } true 1000000 1000000 0 = some 200000 ∧ ersatz a true 1000000 2000000 0 = some 100000 ∧
+    ersatz { a with aufWeisung := true } true 1000000 2000000 950000 = some 100000 ∧ ersatz { a with aufWeisung := true } false 1000000 1000000 0 = some 0 ∧
+    ersatz { a with geboten := .offen } true 1000000 1000000 0 = none ∧ ersatz { a with geboten := .offen } false 1000000 1000000 0 = some 0 := by
   decide
 
-/-- **Wild:** Ausweichen vor dem Reh ist Rettung, vor dem Hasen in der Regel nicht. -/
+/-- **Wild:** Ausweichen vor dem Reh ist Rettung, wenn der Zusammenstoß drohte oder man das annehmen durfte. Vor dem Hasen ist es das in der Regel nicht; das Modell lässt es offen. -/
 theorem versvg_rettung_wild :
-    ausweichenGeboten true true = true ∧ ausweichenGeboten true false = false ∧ ausweichenGeboten false true = false := by decide
+    ausweichenGeboten true true = .ja ∧ ausweichenGeboten true false = .offen ∧ ausweichenGeboten false true = .nein ∧ ausweichenGeboten false false = .nein := by decide
 
 end AustrianLawLean.VersVG.Rettung

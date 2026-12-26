@@ -106,13 +106,23 @@ def praemieBis (vertrag : Datum) : Fehlt → Praemienanspruch
     if Datum.lt vertrag ⟨1995, 1, 1⟩ then .bis periodenende
     else if Datum.lt weg kenntnis then .zwischen weg kenntnis else .bis weg
 
-/-- **§ 68 Abs 4:** Wann muss der Versicherer zu viel bezahlte Prämie zurückzahlen? Ist Krieg, erst wenn er vorbei ist.
+/-- Ob Krieg ist. -/
+inductive Krieg where
+  /-- Kein Krieg. -/
+  | keiner
+  /-- Er dauert noch an. -/
+  | laeuft
+  /-- Er war am Tag `d` zu Ende. -/
+  | beendet (d : Datum)
+  deriving DecidableEq, Repr
+
+/-- **§ 68 Abs 4:** Ab wann muss der Versicherer zu viel bezahlte Prämie zurückzahlen? Ist Krieg, erst wenn er vorbei ist. `none`: Der Krieg dauert an, der Tag steht noch nicht fest.
 
 * @key p68/abs4/satz1 -/
-def rueckzahlungAb (endeDerPraemie : Datum) (kriegsende : Option Datum) : Datum :=
-  match kriegsende with
-  | some k => if Datum.lt endeDerPraemie k then k else endeDerPraemie
-  | none => endeDerPraemie
+def rueckzahlungAb (endeDerPraemie : Datum) : Krieg → Option Datum
+  | .keiner => some endeDerPraemie
+  | .laeuft => none
+  | .beendet k => some (if Datum.lt endeDerPraemie k then k else endeDerPraemie)
 
 /-- Regeln, die § 68a nennt. -/
 inductive Regel where
@@ -157,8 +167,8 @@ theorem versvg_interesse_praemie :
 
 /-- **Rückzahlung:** Im Krieg erst danach, sonst gleich. -/
 theorem versvg_interesse_rueckzahlung :
-    rueckzahlungAb ⟨2026, 6, 22⟩ none = ⟨2026, 6, 22⟩ ∧ rueckzahlungAb ⟨2026, 6, 22⟩ (some ⟨2028, 1, 1⟩) = ⟨2028, 1, 1⟩ ∧
-    rueckzahlungAb ⟨2026, 6, 22⟩ (some ⟨2026, 1, 1⟩) = ⟨2026, 6, 22⟩ := by decide
+    rueckzahlungAb ⟨2026, 6, 22⟩ .keiner = some ⟨2026, 6, 22⟩ ∧ rueckzahlungAb ⟨2026, 6, 22⟩ (.beendet ⟨2028, 1, 1⟩) = some ⟨2028, 1, 1⟩ ∧
+    rueckzahlungAb ⟨2026, 6, 22⟩ (.beendet ⟨2026, 1, 1⟩) = some ⟨2026, 6, 22⟩ ∧ rueckzahlungAb ⟨2026, 6, 22⟩ .laeuft = none := by decide
 
 /-- **Zwingend:** Schlechtere Klauseln gelten bei diesen Regeln nicht, bessere schon. Für die Meldung einer zweiten Versicherung gilt das erst seit 1995, für § 61 oder § 63 gar nicht. -/
 theorem versvg_interesse_zwingend :

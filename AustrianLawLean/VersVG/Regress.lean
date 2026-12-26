@@ -46,6 +46,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu § 67 (Justiz), dazu Suche in den Ents
 
 * **Ansprüche und Schaden** betreffen nur Schäden der Art, die versichert ist; anderes geht nie über (RS0081226).
 * **Verzicht:** Gab der Kunde die Forderung nach dem Schaden auf, zieht das Modell ab, was der Versicherer dafür bekommen hätte. Bei einem Ausschluss vor dem Schaden, der über das Übliche hinausgeht, gibt es kein Ergebnis.
+* **Mitversicherte:** Das Modell schließt den Rückgriff gegen sie immer aus. RS0081376 sagt nur, dass sie keine Dritten sind; ob das auch gilt, wenn der Schaden gar nicht ihr eigenes versichertes Interesse betrifft, ist dort nicht entschieden.
 * **Kenntnis und Zahlung am selben Tag:** `offen`.
 * **Beträge** in Cent.
 
@@ -89,7 +90,7 @@ inductive Schuldiger where
   | fremder
   /-- Ein Familienangehöriger oder Lebensgefährte, der beim Schaden im selben Haushalt lebte. -/
   | familieImHaushalt (absicht : Bool)
-  /-- Jemand, der in diesem Vertrag mitversichert ist. -/
+  /-- Jemand, der in diesem Vertrag mitversichert ist, und zwar mit dem Interesse, das der Schaden betrifft. -/
   | mitversichert
   /-- Eine GmbH, deren Geschäftsführer und Mitgesellschafter der Kunde ist. -/
   | eigeneGmbH

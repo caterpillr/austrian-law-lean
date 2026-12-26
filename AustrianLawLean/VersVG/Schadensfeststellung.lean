@@ -53,6 +53,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 64 bis 66 (Justiz), dazu Suche in
 
 * **Nichtige Klausel:** Dann gibt es kein bindendes Ergebnis, und es entscheidet das Gericht (Folgerung aus § 64 Abs 4).
 * **Klage:** Ohne Klausel oder ohne Verlangen nach dem Verfahren steht es einer Klage nicht im Weg (Folgerung aus RS0080471).
+* **Kosten über die Versicherungssumme hinaus:** § 66 sagt nicht, ob sie zu ersetzen sind. § 50 begrenzt die Haftung mit der Summe; eine Ausnahme steht nur in § 63 für Rettungskosten auf Weisung. Übersteigen Kosten und Entschädigung zusammen die Summe, gibt es kein Ergebnis.
 * **Beträge** in Cent, abgerundet.
 
 ## Zeitlicher Bereich
@@ -61,6 +62,7 @@ Die Regel zur Auswahl gilt für Verträge ab 1995 (§ 191b Abs 2 Z 1). Für ält
 
 ## Nicht modelliert
 
+* @nicht-modelliert p65/t1/satz1: Der Kunde darf sich bei den Verhandlungen über den Schaden immer vertreten lassen; eine Klausel, die das verbietet, hilft dem Versicherer nie. Daran gibt es nichts zu rechnen.
 * @nicht-modelliert p64/abs3/satz3: Der Beschluss, mit dem das Gericht Sachverständige bestellt, kann nicht angefochten werden.
 * Was „offenbar“ und „erheblich“ heißt; die Funktionen fragen danach.
 * Die Ärztekommission der Unfallversicherung (§ 184) und die Rechtsschutzversicherung (§ 158l).
@@ -68,7 +70,7 @@ Die Regel zur Auswahl gilt für Verträge ab 1995 (§ 191b Abs 2 Z 1). Für ält
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 64 bis 66 VersVG (Sachverständigenverfahren, Vertretung, Kosten der Schadensfeststellung), OGH RS0080431, RS0119159, RS0080471, RS0114217 | `versvg_feststellung_auswahl`, `versvg_feststellung_bindet`, `versvg_feststellung_klage`, `versvg_feststellung_gericht`, `versvg_feststellung_kosten`
+-- Modultabelle: §§ 64, 66 VersVG (Sachverständigenverfahren, Kosten der Schadensfeststellung), OGH RS0080431, RS0119159, RS0080471, RS0114217 | `versvg_feststellung_auswahl`, `versvg_feststellung_bindet`, `versvg_feststellung_klage`, `versvg_feststellung_gericht`, `versvg_feststellung_kosten`
 
 namespace AustrianLawLean.VersVG.Schadensfeststellung
 
@@ -162,13 +164,13 @@ def entscheidet (klausel : Wertung) (e : Ergebnis) : Entscheidet :=
   | .nein => .gericht
   | .offen => if r = .gericht then .gericht else .offen
 
-/-- **OGH RS0080471, RS0080481:** Kann der Kunde schon auf Zahlung klagen? `verlangt`: Eine Seite verlangt das Verfahren; `abgelehnt`: Der Versicherer will dem Grunde nach nicht zahlen. -/
-def zahlungsklageMoeglich (verlangt abgelehnt : Bool) (e : Entscheidet) : Wertung :=
-  if !verlangt || abgelehnt then .ja
+/-- **OGH RS0080471, RS0080481:** Steht das Verfahren der Sachverständigen einer Klage auf Zahlung noch entgegen? `verlangt`: Eine Seite verlangt das Verfahren; `abgelehnt`: Der Versicherer will dem Grunde nach nicht zahlen. Ob die Forderung sonst fällig oder verjährt ist, prüft die Funktion nicht. -/
+def verfahrenSperrtKlage (verlangt abgelehnt : Bool) (e : Entscheidet) : Wertung :=
+  if !verlangt || abgelehnt then .nein
   else match e with
-    | .warten => .nein
+    | .warten => .ja
     | .offen => .offen
-    | _ => .ja
+    | _ => .nein
 
 /-- **§ 64 Abs 3:** Soll das Gericht die Sachverständigen bestellen: Welches Bezirksgericht? Das am Ort des Schadens, außer beide haben ausdrücklich ein anderes vereinbart. Gerichte als Nummern.
 
@@ -177,12 +179,7 @@ def zahlungsklageMoeglich (verlangt abgelehnt : Bool) (e : Entscheidet) : Wertun
 def bezirksgericht (amSchadensort : Nat) (vereinbart : Option Nat) (ausdruecklich : Bool) : Nat :=
   if ausdruecklich then vereinbart.getD amSchadensort else amSchadensort
 
-/-! ## Vertretung und Kosten -/
-
-/-- **§ 65:** Kann sich der Versicherer auf eine Klausel berufen, nach der sich der Kunde bei den Verhandlungen über den Schaden nicht vertreten lassen darf? Nie.
-
-* @key p65/t1/satz1 -/
-def vertretungsverbotGilt : Bool := false
+/-! ## Kosten -/
 
 /-- Kosten des Kunden bei der Feststellung des Schadens. -/
 inductive Kosten where
@@ -192,16 +189,19 @@ inductive Kosten where
   | beistand (vertraglichNoetig : Bool)
   deriving DecidableEq, Repr
 
-/-- **§ 66:** Was der Versicherer davon ersetzt. `gedeckt`: Er muss für den Schaden an sich zahlen. Bei zu niedriger Summe anteilig.
+/-- **§ 66:** Was der Versicherer davon ersetzt. `gedeckt`: Er muss für den Schaden an sich zahlen. Bei zu niedriger Summe anteilig. `entschaedigung`: was er sonst für den Schaden zahlt. `none`: Beides zusammen übersteigt die Summe; nicht geklärt.
 
 * @key p66/abs1/satz1
 * @key p66/abs2/satz1
 * @key p66/abs3/satz1 -/
-def ersatz (k : Kosten) (gedeckt : Bool) (betrag summe wert : Nat) : Nat :=
+def ersatz (k : Kosten) (gedeckt : Bool) (betrag summe wert entschaedigung : Nat) : Option Nat :=
   let noetig := match k with
     | .ermittlung g => g
     | .beistand v => v
-  if gedeckt && noetig then anteilig betrag summe wert else 0
+  if !(gedeckt && noetig) then some 0
+  else
+    let kosten := anteilig betrag summe wert
+    if kosten + entschaedigung ≤ summe then some kosten else none
 
 /-! ## Sätze -/
 
@@ -224,19 +224,19 @@ theorem versvg_feststellung_bindet :
 
 /-- **Klage auf Zahlung:** Verlangt der Versicherer das Verfahren, muss man es abwarten, außer er lehnt überhaupt ab. -/
 theorem versvg_feststellung_klage :
-    zahlungsklageMoeglich true false .warten = .nein ∧ zahlungsklageMoeglich true true .warten = .ja ∧ zahlungsklageMoeglich false false .warten = .ja ∧
-    zahlungsklageMoeglich true false .sachverstaendige = .ja ∧ zahlungsklageMoeglich true false .gericht = .ja ∧
-    zahlungsklageMoeglich true false .offen = .offen := by decide
+    verfahrenSperrtKlage true false .warten = .ja ∧ verfahrenSperrtKlage true true .warten = .nein ∧ verfahrenSperrtKlage false false .warten = .nein ∧
+    verfahrenSperrtKlage true false .sachverstaendige = .nein ∧ verfahrenSperrtKlage true false .gericht = .nein ∧
+    verfahrenSperrtKlage true false .offen = .offen := by decide
 
 /-- **Gericht für die Bestellung:** am Ort des Schadens, außer ein anderes ist ausdrücklich vereinbart. -/
 theorem versvg_feststellung_gericht :
     bezirksgericht 1 none true = 1 ∧ bezirksgericht 1 (some 2) true = 2 ∧ bezirksgericht 1 (some 2) false = 1 := by decide
 
-/-- **Kosten:** 800 Euro für das Öffnen der Wand zahlt der Versicherer, bei halber Deckung 400. Den eigenen Anwalt zahlt man selbst, außer der Vertrag verlangt ihn. -/
+/-- **Kosten:** 800 Euro für das Öffnen der Wand zahlt der Versicherer, bei halber Deckung 400. Den eigenen Anwalt zahlt man selbst, außer der Vertrag verlangt ihn. Ist die Summe mit dem Schaden schon ausgeschöpft, ist der Ersatz ungeklärt. -/
 theorem versvg_feststellung_kosten :
-    ersatz (.ermittlung true) true 80000 1000000 1000000 = 80000 ∧ ersatz (.ermittlung true) true 80000 500000 1000000 = 40000 ∧
-    ersatz (.ermittlung false) true 80000 1000000 1000000 = 0 ∧ ersatz (.ermittlung true) false 80000 1000000 1000000 = 0 ∧
-    ersatz (.beistand false) true 80000 1000000 1000000 = 0 ∧ ersatz (.beistand true) true 80000 1000000 1000000 = 80000 ∧
-    vertretungsverbotGilt = false := by decide
+    ersatz (.ermittlung true) true 80000 1000000 1000000 500000 = some 80000 ∧ ersatz (.ermittlung true) true 80000 500000 1000000 0 = some 40000 ∧
+    ersatz (.ermittlung false) true 80000 1000000 1000000 0 = some 0 ∧ ersatz (.ermittlung true) false 80000 1000000 1000000 0 = some 0 ∧
+    ersatz (.beistand false) true 80000 1000000 1000000 0 = some 0 ∧ ersatz (.beistand true) true 80000 1000000 1000000 0 = some 80000 ∧
+    ersatz (.ermittlung true) true 80000 1000000 1000000 920000 = some 80000 ∧ ersatz (.ermittlung true) true 80000 1000000 1000000 920001 = none := by decide
 
 end AustrianLawLean.VersVG.Schadensfeststellung

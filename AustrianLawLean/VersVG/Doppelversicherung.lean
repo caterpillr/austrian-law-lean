@@ -30,7 +30,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 58 bis 60 (Justiz), dazu Suche in
 
 *Ausgleich unter den Versicherern*
 
-* **OGH RS0116371** (`ECLI:AT:OGH0002:2002:RS0116371`): Er entsteht schon mit dem Versicherungsfall. Wer da dem Kunden nichts mehr schuldete, zahlt auch dem anderen Versicherer nichts.
+* **OGH RS0116371** (`ECLI:AT:OGH0002:2002:RS0116371`): Er entsteht schon mit dem Versicherungsfall. Wer da dem Kunden nichts mehr schuldete, zahlt auch dem anderen Versicherer nichts. Wird ein Versicherer erst danach frei, bleibt er dem anderen verpflichtet (Folgerung).
 * **OGH RS0128208** (`ECLI:AT:OGH0002:2012:RS0128208`): Zahlt ein Versicherer, obwohl der Kunde schon alles bekommen hat, muss er es sich vom Kunden holen.
 * **OGH RS0116373** (`ECLI:AT:OGH0002:2002:RS0116373`): § 59 Abs 2 geht dem § 67 vor.
 
@@ -61,7 +61,9 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 58 bis 60 (Justiz), dazu Suche in
 
 ## Auslegung
 
-* **Ausgleich:** im Verhältnis dessen, was jeder allein zahlen müsste. Beträge in Cent, abgerundet.
+* **Ausgleich:** im Verhältnis dessen, was jeder beim Versicherungsfall allein hätte zahlen müssen. Gerechnet wird, als verlangte der Kunde alles. Beträge in Cent, abgerundet.
+* **Mehr als die Summe oder den Schaden** schuldet kein Versicherer; höhere Eingaben kürzt das Modell darauf (§§ 50, 59 Abs 1).
+* **Reihenfolge:** Es zählt, was der Kunde vor der Zahlung schon von anderen bekommen hat. Nur was seinen Schaden noch deckt, wird ausgeglichen.
 * **„unverzüglich“** und **Betrugsabsicht** sind Fragen des Einzelfalls; die Funktionen nehmen das Ergebnis.
 * **Welcher Vertrag der jüngere ist,** entscheidet der Abschluss.
 
@@ -77,7 +79,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 58 bis 60 (Justiz), dazu Suche in
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 58 bis 60 VersVG (Doppelversicherung: Meldung, Haftung, Ausgleich, Beseitigung), OGH RS0116370, RS0127801, RS0116371, 7 Ob 54/23a | `versvg_doppel_melden`, `versvg_doppel_kunde`, `versvg_doppel_genug`, `versvg_doppel_ausgleich`, `versvg_doppel_betrug`, `versvg_doppel_beseitigen`
+-- Modultabelle: §§ 58 bis 60 VersVG (Doppelversicherung: Meldung, Haftung, Ausgleich, Beseitigung), OGH RS0116370, RS0127801, RS0116371, 7 Ob 54/23a | `versvg_doppel_melden`, `versvg_doppel_kunde`, `versvg_doppel_genug`, `versvg_doppel_ausgleich`, `versvg_doppel_ueberzahlt`, `versvg_doppel_betrug`, `versvg_doppel_beseitigen`
 
 namespace AustrianLawLean.VersVG.Doppelversicherung
 
@@ -104,7 +106,9 @@ def schutzWeg (tag : Datum) (gemeldet klausel frei : Bool) : Option Wertung :=
 structure Vertrag where
   /-- Versicherungssumme in Cent. -/
   summe : Nat
-  /-- Betrag in Cent, den dieser Versicherer allein zahlen müsste, nach allen Kürzungen. 0, wenn er beim Versicherungsfall schon frei war. -/
+  /-- Betrag in Cent, den dieser Versicherer beim Versicherungsfall allein hätte zahlen müssen, nach allen Kürzungen. 0, wenn er da schon frei oder der Vertrag beendet war. Das zählt unter den Versicherern. -/
+  beimSchaden : Nat
+  /-- Betrag in Cent, den er dem Kunden jetzt noch allein schuldet. Weniger als `beimSchaden`, wenn er erst danach ganz oder teilweise frei wurde. -/
   schuldet : Nat
   /-- Geschlossen, um sich durch die Doppelversicherung rechtswidrig zu bereichern. -/
   betrug : Bool
@@ -115,32 +119,42 @@ structure Vertrag where
 * @key p59/abs3/satz1 -/
 def gueltige (l : List Vertrag) : List Vertrag := l.filter (!·.betrug)
 
-/-- Was alle zusammen allein zahlen müssten. -/
-def zusammen (l : List Vertrag) : Nat := (l.map (·.schuldet)).sum
+/-- **§§ 50, 59 Abs 2:** Anteil, der unter den Versicherern zählt: höchstens die Summe und der Schaden. -/
+def innen (schaden : Nat) (v : Vertrag) : Nat := min v.beimSchaden (min v.summe schaden)
+
+/-- **§§ 50, 59 Abs 1:** Was der Kunde von diesem Versicherer allein verlangen kann. -/
+def aussen (schaden : Nat) (v : Vertrag) : Nat := min v.schuldet (innen schaden v)
+
+/-- Was alle zusammen beim Versicherungsfall allein hätten zahlen müssen. -/
+def zusammen (schaden : Nat) (l : List Vertrag) : Nat := (l.map (innen schaden)).sum
 
 /-- **§ 59 Abs 1:** Liegt eine Doppelversicherung vor? Mehrere Versicherer decken denselben Schaden, und die Summen übersteigen den Wert oder die einzelnen Zahlungen den Schaden. -/
 def doppelt (wert schaden : Nat) (l : List Vertrag) : Bool :=
-  decide (2 ≤ l.length) && (decide (wert < (l.map (·.summe)).sum) || decide (schaden < zusammen l))
+  decide (2 ≤ l.length) && (decide (wert < (l.map (·.summe)).sum) || decide (schaden < zusammen schaden l))
 
 /-- **§ 59 Abs 1:** Was der Kunde von allen zusammen verlangen kann: nie mehr als den Schaden.
 
 * @key p59/abs1/satz1 -/
-def kundeBekommt (schaden : Nat) (l : List Vertrag) : Nat := min schaden (zusammen (gueltige l))
+def kundeBekommt (schaden : Nat) (l : List Vertrag) : Nat := min schaden ((gueltige l).map (aussen schaden)).sum
 
-/-- **§ 59 Abs 2 Satz 1:** Was ein Versicherer mit dem Vertrag `v` am Ende selbst trägt.
+/-- **§ 59 Abs 2 Satz 1 mit OGH RS0116371:** Was ein Versicherer mit dem Vertrag `v` aus der Liste am Ende selbst trägt. Es zählt der Versicherungsfall, nicht, ob er dem Kunden später frei wurde.
 
 * @key p59/abs2/satz1 -/
 def traegt (schaden : Nat) (l : List Vertrag) (v : Vertrag) : Nat :=
-  if v.betrug then 0 else kundeBekommt schaden l * v.schuldet / zusammen (gueltige l)
+  if v.betrug then 0 else min schaden (zusammen schaden (gueltige l)) * innen schaden v / zusammen schaden (gueltige l)
 
-/-- **§ 59 Abs 2:** Was ein Versicherer, der `gezahlt` hat, von den anderen zurückbekommt. `erlaubt`: Für ihn gilt österreichisches Recht, oder sein eigenes Recht würde ihn umgekehrt auch zum Ausgleich verpflichten.
+/-- **§ 59 Abs 2 mit OGH RS0128208:** Was ein Versicherer, der `gezahlt` hat, von den anderen zurückbekommt. `vorher`: was der Kunde davor schon von anderen Versicherern bekommen hat; was darüber hinaus den Schaden übersteigt, zählt nicht. `erlaubt`: Für ihn gilt österreichisches Recht, oder sein eigenes Recht würde ihn umgekehrt auch zum Ausgleich verpflichten.
 
 * @key p59/abs2/satz2 -/
-def ausgleich (schaden : Nat) (l : List Vertrag) (v : Vertrag) (gezahlt : Nat) (erlaubt : Bool) : Nat :=
-  if erlaubt then min gezahlt (min v.schuldet schaden) - traegt schaden l v else 0
+def ausgleich (schaden : Nat) (l : List Vertrag) (v : Vertrag) (gezahlt vorher : Nat) (erlaubt : Bool) : Nat :=
+  if erlaubt && !v.betrug then min gezahlt (min (aussen schaden v) (schaden - vorher)) - traegt schaden l v else 0
 
-/-- **§ 59 Abs 3 alt:** Behält der Versicherer aus einem nichtigen Vertrag die Prämie bis zum Ende der Periode, in der er vom Betrug erfuhr? Nur in Verträgen vor 1995 und wenn er es nicht schon beim Abschluss wusste. -/
-def praemieBleibt (vertrag : Datum) (schonBeimAbschluss : Bool) : Bool := Datum.lt vertrag ⟨1995, 1, 1⟩ && !schonBeimAbschluss
+/-- **OGH RS0128208:** Was sich ein Versicherer vom Kunden zurückholen kann, weil dessen Schaden schon gedeckt war. -/
+def vomKunden (schaden gezahlt vorher : Nat) : Nat := gezahlt - (schaden - vorher)
+
+/-- **§ 59 Abs 3 alt:** Behält der Versicherer aus einem nichtigen Vertrag die Prämie bis zum Ende der Periode, in der er vom Betrug erfuhr? Nur in Verträgen vor 1995 und wenn er es nicht schon beim Abschluss wusste. `none`: Der Vertrag wurde nicht in Betrugsabsicht geschlossen und ist darum nicht nach § 59 Abs 3 nichtig. -/
+def praemieBleibt (betrug : Bool) (vertrag : Datum) (schonBeimAbschluss : Bool) : Option Bool :=
+  if betrug then some (Datum.lt vertrag ⟨1995, 1, 1⟩ && !schonBeimAbschluss) else none
 
 /-! ## Loswerden -/
 
@@ -188,10 +202,10 @@ def restsumme (wert aeltere juengere : Nat) : Nat := min juengere (wert - aelter
 /-! ## Sätze -/
 
 /-- Beispiel: Die Kreditkarte zahlt für eine Rückholung höchstens 6.000 Euro, der Klub 12.000 Euro; die Rückholung kostet 9.000 Euro. -/
-def karte : Vertrag := ⟨600000, 600000, false⟩
+def karte : Vertrag := ⟨600000, 600000, 600000, false⟩
 
 /-- Der Vertrag des Klubs im Beispiel. -/
-def klub : Vertrag := ⟨1200000, 900000, false⟩
+def klub : Vertrag := ⟨1200000, 900000, 900000, false⟩
 
 /-- **Melden:** Name und Summe des anderen Versicherers gehören dazu. Vergisst man es, bleibt der Schutz, auch gegen den Vertrag. -/
 theorem versvg_doppel_melden :
@@ -201,9 +215,10 @@ theorem versvg_doppel_melden :
     schutzWeg ⟨2026, 11, 2⟩ true true true = some .nein ∧ schutzWeg ⟨1995, 1, 1⟩ false true false = some .nein ∧
     schutzWeg ⟨1994, 12, 31⟩ false true false = none := by decide
 
-/-- **Den Schaden gibt es einmal:** 9.000 Euro, nicht 15.000. Reichen beide zusammen nicht, bekommt man, was da ist. -/
+/-- **Den Schaden gibt es einmal:** 9.000 Euro, nicht 15.000. Reichen beide zusammen nicht, bekommt man, was da ist. Mehr als seine Summe zahlt keiner. -/
 theorem versvg_doppel_kunde :
-    kundeBekommt 900000 [karte, klub] = 900000 ∧ kundeBekommt 2000000 [karte, { klub with schuldet := 1200000 }] = 1800000 ∧
+    kundeBekommt 900000 [karte, klub] = 900000 ∧ kundeBekommt 2000000 [karte, { klub with beimSchaden := 1200000, schuldet := 1200000 }] = 1800000 ∧
+    kundeBekommt 2000000 [{ karte with beimSchaden := 700000, schuldet := 700000 }] = 600000 ∧ kundeBekommt 900000 [{ klub with schuldet := 0 }, karte] = 600000 ∧
     doppelt 900000 900000 [karte, klub] = true ∧ doppelt 900000 900000 [klub] = false ∧
     doppelt 1800000 1500000 [karte, klub] = false ∧ doppelt 1799999 1500000 [karte, klub] = true ∧ doppelt 1800000 1499999 [karte, klub] = true := by
   decide
@@ -222,20 +237,34 @@ theorem versvg_doppel_genug (s a b w : Nat) (ha : a < w) (hb : b < w) (h : w ≤
   have := Nat.lt_of_mul_lt_mul_left h6
   omega
 
-/-- **Ausgleich:** Von 9.000 Euro trägt die Kreditkarte 3.600 und der Klub 5.400. Hat der Klub alles gezahlt, bekommt er 3.600 zurück, wenn auch sein eigenes Recht einen Ausgleich kennt. -/
+/-- **Ausgleich:** Von 9.000 Euro trägt die Kreditkarte 3.600 und der Klub 5.400. Hat der Klub alles gezahlt, bekommt er 3.600 zurück, wenn auch sein eigenes Recht einen Ausgleich kennt. Wurde die Karte erst nach dem Schaden dem Kunden gegenüber frei, muss sie dem Klub trotzdem zahlen; war sie es schon davor, nicht. -/
 theorem versvg_doppel_ausgleich :
     traegt 900000 [karte, klub] karte = 360000 ∧ traegt 900000 [karte, klub] klub = 540000 ∧
-    ausgleich 900000 [karte, klub] klub 900000 true = 360000 ∧ ausgleich 900000 [karte, klub] klub 900000 false = 0 ∧
-    ausgleich 900000 [karte, klub] karte 600000 true = 240000 ∧ ausgleich 900000 [karte, klub] klub 1200000 true = 360000 ∧
-    ausgleich 700000 [karte, klub] klub 900000 true = 280000 ∧ traegt 900000 [{ karte with schuldet := 0 }, klub] klub = 900000 := by
-  decide
+    ausgleich 900000 [karte, klub] klub 900000 0 true = 360000 ∧ ausgleich 900000 [karte, klub] klub 900000 0 false = 0 ∧
+    ausgleich 900000 [karte, klub] karte 600000 0 true = 240000 ∧
+    ausgleich 600000 [karte, klub] klub 600000 0 true = 300000 ∧
+    ausgleich 900000 [{ karte with schuldet := 0 }, klub] klub 900000 0 true = 360000 ∧
+    ausgleich 900000 [{ karte with beimSchaden := 0, schuldet := 0 }, klub] klub 900000 0 true = 0 ∧
+    traegt 900000 [{ karte with beimSchaden := 0, schuldet := 0 }, klub] klub = 900000 ∧
+    traegt 900000 [{ karte with schuldet := 0 }, klub] { karte with schuldet := 0 } = 360000 ∧
+    traegt 900000 [{ karte with schuldet := 0 }, karte] karte = 450000 ∧
+    ausgleich 900000 [{ karte with schuldet := 0 }, klub] { karte with schuldet := 0 } 600000 0 true = 0 := by decide
+
+/-- **Zu viel gezahlt:** Hat der Klub den ganzen Schaden gezahlt und zahlt die Karte danach noch 6.000 Euro, bekommt sie vom Klub nichts, sondern muss das Geld vom Kunden zurückholen. Hat die Karte zuerst 3.000 gezahlt, werden nur mehr 6.000 des Klubs ausgeglichen. -/
+theorem versvg_doppel_ueberzahlt :
+    ausgleich 900000 [karte, klub] karte 600000 900000 true = 0 ∧ vomKunden 900000 600000 900000 = 600000 ∧
+    ausgleich 900000 [karte, klub] klub 1200000 0 true = 360000 ∧ vomKunden 900000 1200000 0 = 300000 ∧
+    ausgleich 900000 [karte, klub] klub 900000 300000 true = 60000 ∧ vomKunden 900000 900000 300000 = 300000 ∧
+    vomKunden 900000 900000 0 = 0 := by decide
 
 /-- **Betrug:** Nur der Vertrag, der in dieser Absicht geschlossen wurde, ist nichtig. Vor 1995 behielt der Versicherer die Prämie, wenn er nichts wusste. -/
 theorem versvg_doppel_betrug :
     kundeBekommt 900000 [karte, { klub with betrug := true }] = 600000 ∧ kundeBekommt 900000 [{ karte with betrug := true }, { klub with betrug := true }] = 0 ∧
     traegt 900000 [karte, { klub with betrug := true }] { klub with betrug := true } = 0 ∧
     traegt 900000 [karte, { klub with betrug := true }] karte = 600000 ∧
-    praemieBleibt ⟨1994, 12, 31⟩ false = true ∧ praemieBleibt ⟨1995, 1, 1⟩ false = false ∧ praemieBleibt ⟨1994, 12, 31⟩ true = false := by decide
+    ausgleich 900000 [karte, { klub with betrug := true }] { klub with betrug := true } 900000 0 true = 0 ∧
+    praemieBleibt true ⟨1994, 12, 31⟩ false = some true ∧ praemieBleibt true ⟨1995, 1, 1⟩ false = some false ∧
+    praemieBleibt true ⟨1994, 12, 31⟩ true = some false ∧ praemieBleibt false ⟨1994, 12, 31⟩ false = none := by decide
 
 /-- **Loswerden:** Wer nichts wusste, kann den jüngeren Vertrag zum Ende der Periode loswerden, wenn er sich gleich rührt. Wer es wusste, kann das nach § 60 nicht. -/
 theorem versvg_doppel_beseitigen :

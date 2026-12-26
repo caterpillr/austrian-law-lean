@@ -24,18 +24,18 @@ theorem frage_zu_niedrig_versichert :
     entschaedigung ⟨6000000, 10000000, none, true, .teilSache, 1000000⟩ = some 1000000 := by decide
 
 open VersVG.Doppelversicherung in
-/-- **Frage:** Ihre Rückholung aus dem Urlaub kostet 9.000 Euro. Sie sind über die Kreditkarte bis 6.000 Euro und über einen Klub bis 12.000 Euro versichert. Bekommen Sie von beiden Geld? **Antwort:** Sie bekommen Ihre 9.000 Euro, aber nicht mehr. Sie können alles vom Klub verlangen; die Versicherer teilen sich die Kosten dann untereinander.
+/-- **Frage:** Ihre Rückholung aus dem Urlaub kostet 9.000 Euro. Sie sind über die Kreditkarte bis 6.000 Euro und über einen Klub bis 12.000 Euro versichert. Bekommen Sie von beiden Geld? **Antwort:** Ja, aber zusammen nur 9.000 Euro. Sie können alles vom Klub verlangen, außer sein Vertrag zahlt nur nachrangig; die Versicherer teilen sich die Kosten dann untereinander.
     Melden Sie beiden, dass es den anderen gibt. Vergessen Sie das, verlieren Sie den Schutz in der Regel trotzdem nicht. -/
 theorem frage_doppelt_versichert :
     kundeBekommt 900000 [karte, klub] = 900000 ∧ klub.schuldet = 900000 ∧ traegt 900000 [karte, klub] karte = 360000 ∧
     traegt 900000 [karte, klub] klub = 540000 ∧ schutzWeg ⟨2026, 11, 2⟩ false true false = some .nein := by decide
 
 open VersVG.Rettung in
-/-- **Frage:** Sie weichen einem Reh aus und fahren in den Zaun. Ihre Teilkasko deckt nur Zusammenstöße mit Tieren. Zahlt sie? **Antwort:** Ja, wenn der Zusammenstoß unmittelbar bevorstand. Dann ist der Schaden am Auto der Preis dafür, dass Sie den Unfall mit dem Reh vermieden haben. Bei einem Hasen gilt das in der Regel nicht. -/
+/-- **Frage:** Sie weichen einem Reh aus und fahren in den Zaun. Ihre Teilkasko deckt nur Zusammenstöße mit Tieren. Zahlt sie? **Antwort:** Meistens ja, wenn der Zusammenstoß unmittelbar bevorstand oder Sie das annehmen durften. Das müssen Sie beweisen. Ersetzt werden dann die Kosten der Rettung, hier also der Schaden am Auto durch den Zaun. Bei einem Hasen gilt das in der Regel nicht. -/
 theorem frage_reh_ausgewichen :
-    ersatz ⟨300000, ausweichenGeboten true true, false⟩ true 2000000 2000000 0 = 300000 ∧
-    ersatz ⟨300000, ausweichenGeboten true false, false⟩ true 2000000 2000000 0 = 0 ∧
-    ersatz ⟨300000, ausweichenGeboten false true, false⟩ true 2000000 2000000 0 = 0 := by decide
+    ersatz ⟨300000, ausweichenGeboten true true, false⟩ true 2000000 2000000 0 = some 300000 ∧
+    ersatz ⟨300000, ausweichenGeboten true false, false⟩ true 2000000 2000000 0 = none ∧
+    ersatz ⟨300000, ausweichenGeboten false true, false⟩ true 2000000 2000000 0 = some 0 := by decide
 
 open VersVG.Rettung in
 /-- **Frage:** Ihr Sohn hat den Herd eingeschaltet und ist weggegangen, die Küche ist ausgebrannt. Zahlt die Haushaltsversicherung, auch wenn das grob fahrlässig war? **Antwort:** In der Regel ja, denn sein Fehler zählt nicht als Ihrer. Haben Sie selbst den Herd grob fahrlässig angelassen, zahlt sie nach dem Gesetz nichts; viele Verträge sind hier aber großzügiger. Anders kann es sein, wenn Ihr Sohn für Sie den ganzen Vertrag abwickelt. -/
@@ -58,12 +58,12 @@ theorem frage_kasko_lebensgefaehrte :
     rueckgriff .schaden false .fremder = .ja ∧ 500000 - uebergang 1000000 900000 500000 = 100000 := by decide
 
 open VersVG.Interessewegfall in
-/-- **Frage:** Sie haben Ihr Auto im März verschrotten lassen und das der Kaskoversicherung erst im Juni gesagt. Müssen Sie die Prämie bis Juni zahlen? **Antwort:** Ja, bis zu dem Tag, an dem der Versicherer davon erfährt. Melden Sie so etwas daher gleich. Was Sie für die Zeit danach schon bezahlt haben, bekommen Sie zurück. -/
+/-- **Frage:** Sie haben Ihr Auto im März verschrotten lassen und das der Kaskoversicherung erst im Juni gesagt. Müssen Sie die Prämie bis Juni zahlen? **Antwort:** Ja, bis zu dem Tag, an dem der Versicherer davon erfährt. Melden Sie so etwas daher gleich. Ob Sie von einer schon bezahlten Prämie etwas zurückbekommen, hängt vom Tarif für kurze Laufzeiten ab. -/
 theorem frage_auto_verschrottet :
-    praemieBis ⟨2020, 1, 1⟩ (.spaeter ⟨2026, 3, 10⟩ ⟨2026, 6, 22⟩) = .bis ⟨2026, 6, 22⟩ ∧ rueckzahlungAb ⟨2026, 6, 22⟩ none = ⟨2026, 6, 22⟩ := by decide
+    praemieBis ⟨2020, 1, 1⟩ (.spaeter ⟨2026, 3, 10⟩ ⟨2026, 6, 22⟩) = .bis ⟨2026, 6, 22⟩ ∧ rueckzahlungAb ⟨2026, 6, 22⟩ .keiner = some ⟨2026, 6, 22⟩ := by decide
 
 open VersVG.Veraeusserung in
-/-- **Frage:** Sie haben ein Haus gekauft und wollen die Gebäudeversicherung des Verkäufers nicht behalten. Wie lange können Sie kündigen? **Antwort:** Bis einen Monat, nachdem Ihnen der Grundbuchsbeschluss zugestellt wurde. Haben Sie erst später von der Versicherung erfahren, läuft der Monat ab diesem Tag; das müssen Sie beweisen. Kündigen Sie nicht schon vor der Eintragung, das gilt nicht. Die Prämie bis zur Kündigung schuldet der Verkäufer. -/
+/-- **Frage:** Sie haben ein Haus gekauft und wollen die Gebäudeversicherung des Verkäufers nicht behalten. Wie lange können Sie kündigen? **Antwort:** Bis einen Monat, nachdem Ihnen der Grundbuchsbeschluss zugestellt wurde. Haben Sie erst später von der Versicherung erfahren, läuft der Monat ab diesem Tag; das müssen Sie beweisen. Kündigen Sie nicht, bevor Ihr Grundbuchsgesuch bei Gericht ist, das gilt nicht. Die Prämie bis zur Kündigung schuldet der Verkäufer. -/
 theorem frage_haus_gekauft_kuendigen :
     erwerberRechtzeitig hauskauf ⟨2026, 11, 16⟩ = .ja ∧ erwerberRechtzeitig hauskauf ⟨2026, 11, 17⟩ = .nein ∧ erwerberRechtzeitig hauskauf ⟨2026, 9, 6⟩ = .nein ∧
     erwerberRechtzeitig { hauskauf with kenntnis := some ⟨2026, 11, 20⟩ } ⟨2026, 12, 18⟩ = .ja ∧
@@ -76,7 +76,7 @@ theorem frage_hauskauf_nicht_gemeldet :
     leistung { vergessen with grund := .absicht, kenntnis := some ⟨2026, 9, 14⟩ } = some .voll := by decide +kernel
 
 open VersVG.FremdeRechnung in
-/-- **Frage:** Ihr Verein hat Sie versichert, und Sie hatten einen Schaden. Können Sie selbst gegen die Versicherung klagen? **Antwort:** Nur, wenn der Verein zustimmt, wenn Sie die Polizze haben oder wenn der Verein nach einer Ablehnung aufgibt. Sonst muss der Verein das Geld holen. Er muss es Ihnen weitergeben und darf nur abziehen, was Sie ihm wegen der versicherten Sache schulden. Der Vertrag kann es anders regeln. -/
+/-- **Frage:** Ihr Verein hat Sie versichert, und Sie hatten einen Schaden. Können Sie selbst gegen die Versicherung klagen? **Antwort:** Ja, aber nur, wenn der Verein zustimmt, wenn Sie die Polizze haben oder wenn der Verein nach einer Ablehnung aufgibt. Sonst muss der Verein das Geld holen. Er muss es Ihnen weitergeben und darf nur abziehen, was Sie ihm wegen der versicherten Sache schulden. Der Vertrag kann es anders regeln. -/
 theorem frage_ueber_verein_versichert :
     let l : Lage := ⟨true, true, false, false, false⟩
     kannKlagen l .versicherter = false ∧ kannKlagen { l with zustimmung := true } .versicherter = true ∧
