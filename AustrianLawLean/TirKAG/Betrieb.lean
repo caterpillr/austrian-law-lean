@@ -1,5 +1,6 @@
 import AustrianLawLean.Krankenanstalten.Anstaltsart
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.SKAG.Gebuehren
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -41,9 +42,10 @@ Anstaltsordnung und §§ 10, 16, nicht zu den hier modellierten Regeln). Ein Sta
 * **Fünffache Jahresgrenze:** Aus Abs 2 folgt eine Mindestjahresgrenze von 10 Millionen Euro bei der Mindestsumme je Fall
   (`jahresgrenze_bei_mindestsumme`).
 
-**Annahmen (Lesarten):** (1) Die sechs Wochen des § 5 Abs 4 sind 42 Tage nach dem Einlangen; eine Verschiebung wegen eines freien
-Tages wird nicht gerechnet (`untersagbarBis`). (2) ‚Vorher‘ in § 59 lit f: Die Anzeige liegt spätestens einen bzw. drei Monate vor dem
-Beginn der Unterbrechung bzw. der Auflassung (gleicher Tag des Monats genügt, § 902 Abs 2 ABGB analog).
+**Annahmen (Lesarten):** (1) Die sechs Wochen des § 5 Abs 4 sind 42 Tage nach dem Einlangen; zwischen einem freien 42. Tag und
+dem verschobenen Tag ist das Ergebnis `offen` (`untersagungRechtzeitig`). (2) ‚Vorher‘ in § 59 lit f: Die Anzeige liegt spätestens
+einen bzw. drei Monate vor dem Beginn (gleicher Tag des Monats genügt, § 902 Abs 2 ABGB analog); ob ein freier letzter Anzeigetag
+auf den nächsten Werktag rückt, bleibt `offen`.
 
 ## Nicht modelliert
 
@@ -70,21 +72,26 @@ namespace AustrianLawLean.TirKAG.Betrieb
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Krankenanstalten
+open AustrianLawLean.Grundlagen.Fristende
+open AustrianLawLean.SKAG.Gebuehren (handlungRechtzeitig)
 
 /-- Ab diesem Tag rechnen die Funktionen ohne eigenes Datum. -/
 def stichtagAb : Datum := ⟨2020, 1, 1⟩
 
 /-! ## Anzeige räumlicher Änderungen (§ 5 Abs 4) -/
 
-/-- § 5 Abs 4: letzter Tag, an dem die Landesregierung das angezeigte Vorhaben untersagen kann (sechs Wochen nach Einlangen). `none`:
-Einlangen vor dem 7. September 2024.
+/-- § 5 Abs 4: Ob die Untersagung am Tag `tag` noch binnen sechs Wochen (42 Tage) nach dem Einlangen der Anzeige liegt. Fällt der
+42. Tag auf einen freien Tag, ist die Zeit bis zum verschobenen Tag `offen` (§ 5 ordnet keine Regel an). `offen` auch bei Einlangen vor
+dem 7. September 2024.
 @key 20000190/p5/abs4 -/
-def untersagbarBis (einlangen : Datum) : Option Datum :=
-  if Datum.lt einlangen ⟨2024, 9, 7⟩ then none else some (Datum.plusTage einlangen 42)
+def untersagungRechtzeitig (einlangen tag : Datum) (k : Fristkalender) : Wertung :=
+  if Datum.lt einlangen ⟨2024, 9, 7⟩ then .offen else handlungRechtzeitig (Datum.plusTage einlangen 42) tag none k
 
-theorem untersagbar_grenze :
-    untersagbarBis ⟨2026, 3, 2⟩ = some ⟨2026, 4, 13⟩ ∧ untersagbarBis ⟨2024, 9, 6⟩ = none ∧
-      untersagbarBis ⟨2024, 9, 7⟩ = some ⟨2024, 10, 19⟩ := by
+theorem untersagung_grenze :
+    untersagungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ kalender2026 = .ja ∧
+      untersagungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ kalender2026 = .nein ∧
+      untersagungRechtzeitig ⟨2026, 2, 28⟩ ⟨2026, 4, 13⟩ kalender2026 = .offen ∧
+      untersagungRechtzeitig ⟨2024, 9, 6⟩ ⟨2024, 9, 9⟩ kalender2026 = .offen := by
   decide +kernel
 
 /-! ## Haftpflichtversicherung (§ 6a) -/
@@ -254,21 +261,29 @@ theorem genehmigung_faelle :
 
 /-- § 59 lit f: Ob eine private Anstalt rechtzeitig angezeigt hat: die Unterbrechung einen, die Auflassung drei Monate vorher. `offen`
 für Vorgänge, die lit f nicht nennt, und vor dem 1. Jänner 2020.
+Liegt die Anzeige nur dann rechtzeitig, wenn ein vorausgehender freier Tag als letzter Anzeigetag auf den nächsten
+Werktag verschoben wird, ist das Ergebnis `offen` (Rückwärtsfrist, keine Regel im Gesetz).
 @key 20000190/p59/litf -/
-def anzeigeRechtzeitig (v : Vorgang) (anzeige beginn : Datum) : Wertung :=
+def anzeigeRechtzeitig (v : Vorgang) (anzeige beginn : Datum) (k : Fristkalender) : Wertung :=
+  let pruefe (n : Nat) : Wertung :=
+    if Datum.le (Datum.plusMonate anzeige n) beginn then .ja
+    else if [1, 2, 3, 4, 5].any (fun d =>
+        let frueher := Datum.ofTag (anzeige.toTag - d)
+        Datum.le (Datum.plusMonate frueher n) beginn && handlungRechtzeitig frueher anzeige none k == .offen) then .offen
+    else .nein
   if Datum.lt anzeige stichtagAb then .offen
   else match v with
-    | .unterbrechung => .ofBool (Datum.le (Datum.plusMonate anzeige 1) beginn)
-    | .auflassung => .ofBool (Datum.le (Datum.plusMonate anzeige 3) beginn)
+    | .unterbrechung => pruefe 1
+    | .auflassung => pruefe 3
     | .verzichtOeffentlichkeitsrecht => .offen
 
 theorem anzeige_privat_grenze :
-    anzeigeRechtzeitig .unterbrechung ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = .ja ∧
-      anzeigeRechtzeitig .unterbrechung ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ = .nein ∧
-      anzeigeRechtzeitig .auflassung ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = .ja ∧
-      anzeigeRechtzeitig .auflassung ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ = .nein ∧
-      anzeigeRechtzeitig .verzichtOeffentlichkeitsrecht ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ = .offen ∧
-      anzeigeRechtzeitig .auflassung ⟨2019, 3, 2⟩ ⟨2027, 3, 2⟩ = .offen := by
+    anzeigeRechtzeitig .unterbrechung ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ kalender2026 = .ja ∧
+      anzeigeRechtzeitig .unterbrechung ⟨2026, 3, 3⟩ ⟨2026, 4, 2⟩ kalender2026 = .nein ∧
+      anzeigeRechtzeitig .auflassung ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ kalender2026 = .ja ∧
+      anzeigeRechtzeitig .auflassung ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ kalender2026 = .offen ∧
+      anzeigeRechtzeitig .auflassung ⟨2026, 3, 3⟩ ⟨2026, 6, 2⟩ kalender2026 = .nein ∧
+      anzeigeRechtzeitig .verzichtOeffentlichkeitsrecht ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ kalender2026 = .offen := by
   decide +kernel
 
 /-! ## Strafen (§ 64) -/
