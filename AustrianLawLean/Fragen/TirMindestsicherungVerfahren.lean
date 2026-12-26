@@ -15,7 +15,8 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 open AustrianLawLean.TMSG.Sonstige in
 /-- **Frage:** Zahlt die Tiroler Mindestsicherung das ganze Begräbnis meiner Mutter, wenn sie 2 000 Euro hinterlassen hat?
-    **Antwort:** Offen. Übernommen werden höchstens die Kosten eines einfachen Begräbnisses, soweit der Nachlass sie nicht deckt. Ob
+    **Antwort:** Nein, nicht das ganze, und wie viel, lässt der Text offen. Übernommen werden höchstens die Kosten eines einfachen
+    Begräbnisses, soweit der Nachlass sie nicht deckt. Ob
     die 2 000 Euro zuerst von der tatsächlichen Rechnung oder vom Betrag des einfachen Begräbnisses abgezogen werden, lässt der Text
     offen (Annahme im Beispiel: Rechnung 5 000, einfaches Begräbnis 4 000 Euro: zwischen 2 000 und 3 000 Euro). -/
 theorem frage_begraebnis :
@@ -32,24 +33,26 @@ theorem frage_selbstbehalt : selbstbehalt ⟨2027, 1, 1⟩ true ja = some ja := 
 
 open AustrianLawLean.TMSG.Sonstige in
 /-- **Frage:** Bekommt mein Arbeitgeber in Tirol dauerhaft einen Zuschuss zu meinen Lohnkosten?
-    **Antwort:** Nein. Höchstens zwölf Monate, 20 Prozent der Lohnkosten und nicht mehr als 75 Prozent des Ausgangsbetrags (§ 11 Abs 1;
+    **Antwort:** Nein. Die Hilfe zur Arbeit gibt es nur für arbeitsfähige und arbeitswillige Bezieher einer Grundleistung vor dem
+    Regelpensionsalter (§ 11 Abs 2), und höchstens zwölf Monate, 20 Prozent der Lohnkosten und nicht mehr als 75 Prozent des Ausgangsbetrags (§ 11 Abs 1;
     Beispiel: 2 000 Euro Lohnkosten, 1 000 Euro Ausgangsbetrag angenommen: 400 Euro). -/
 theorem frage_lohnzuschuss :
     lohnzuschuss ⟨2027, 1, 1⟩ 200000 100000 12 = some 40000 ∧ lohnzuschuss ⟨2027, 1, 1⟩ 200000 100000 13 = some 0 := by
   decide
 
 open AustrianLawLean.TMSG.Verfahren in
-/-- **Frage:** Ich habe den Antrag auf Mindestsicherung bei der Gemeinde abgegeben. Zählt der Tag bei der Gemeinde?
-    **Antwort:** Ja. Ein Antrag bei der Gemeinde des Hauptwohnsitzes oder Aufenthalts gilt als ursprünglich richtig eingebracht
+/-- **Frage:** Ich habe den Antrag auf Mindestsicherung bei der Gemeinde meines Hauptwohnsitzes abgegeben. Zählt der Tag bei der Gemeinde?
+    **Antwort:** Ja. Ein Antrag bei der Gemeinde des Hauptwohnsitzes (ohne Hauptwohnsitz: des Aufenthalts) gilt als ursprünglich richtig
+    eingebracht
     (§ 29 Abs 2). -/
 theorem frage_gemeinde :
     einbringungstag ⟨2027, 1, 4⟩ (some ⟨2027, 1, 4⟩) ⟨2027, 1, 20⟩ = some ⟨2027, 1, 4⟩ := by
   decide
 
 open AustrianLawLean.TMSG.Verfahren in
-/-- **Frage:** Ich habe am 30. November 2026 einen Antrag auf Grundleistungen gestellt. Muss die Behörde noch im Februar 2027
-    entscheiden?
-    **Antwort:** Nein. Die drei Monate laufen bis Sonntag, 28. Februar 2027, und verschieben sich auf Montag, 1. März 2027 (§ 30 Abs 1;
+/-- **Frage:** Ich habe am 30. November 2026 einen Antrag auf Grundleistungen gestellt. Endet die Höchstfrist von drei Monaten noch im
+    Februar 2027?
+    **Antwort:** Nein. Die Behörde muss ohne unnötigen Aufschub entscheiden; die Höchstfrist von drei Monaten laufen bis Sonntag, 28. Februar 2027, und verschieben sich auf Montag, 1. März 2027 (§ 30 Abs 1;
     §§ 32, 33 AVG). -/
 theorem frage_entscheidung :
     entscheidungEnde ⟨2026, 11, 30⟩ .grundleistung = some (.am (AustrianLawLean.Grundlagen.Datum.toTag ⟨2027, 3, 1⟩)) := by
@@ -62,7 +65,7 @@ theorem frage_verzicht : verzichtWirksam ⟨2027, 1, 1⟩ = some false := by
   decide
 
 open AustrianLawLean.TMSG.Verfahren in
-/-- **Frage:** Ich bin 16, wohne nicht bei meinen Eltern und bin nicht in der Obsorge der Kinder- und Jugendhilfe. Kann ich selbst
+/-- **Frage:** Ich bin 16, lebe mit keinem Erziehungsberechtigten im gemeinsamen Haushalt und bin nicht in der Obsorge der Kinder- und Jugendhilfe. Kann ich selbst
     Mindestsicherung beantragen?
     **Antwort:** Ja. Mündige Minderjährige dürfen das in diesem Fall im eigenen Namen (§ 29 Abs 5). -/
 theorem frage_selbstantrag :
