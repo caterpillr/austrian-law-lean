@@ -81,3 +81,7 @@ also gleichwertig. Für Definitionen ohne gültigen Mutanten (`seBrKosten`, `seG
   je Norm abgefragt. Schlichtungsstellen und Bundeseinigungsamt nicht abgefragt.
 * **Nicht geprüft:** österreichisches SE-Gesetz; §§ 244 ff (Paket 7); §§ 250, 251 (nur als Verweis); Gate und Vollbau.
 * Veröffentlichte Ergebnisse und Signaturen bestehender Module: keine Änderung.
+
+## Gate
+
+Volles Gate am 26. Dezember 2026 auf `97e8a5a62`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
