@@ -161,3 +161,7 @@ LVwG-AV-555/001-2015). Die weiteren Treffer wurden nicht gelesen. Zahlen im Prü
 | 3 | Zahlungsverzug und Antrag als Annahmen; Teilnahmeerklärung als Eingabe; Betreten getrennt (`betretenErlaubt`); heimische Arten `none`; § 51 und § 52 Lesarten; Fragetext zur Stimme; Docstring Schonzeit; § 61 Abs 8 Satz 1 unter „Nicht modelliert“. § 42 Abs 1 Wasserproben bleiben unmodelliert (Pflicht „nach Möglichkeit“). |
 | 4 | Docstrings und Befundtitel berichtigt. |
 | Prüfblatt, Rechtsprechung | Zeilen zu § 1, § 48, § 57b und Trefferzahlen nachgezogen. |
+
+Nach dem Review durch das Gate veranlasst und vom Prüfer nicht gelesen: Stichtag in allen Fragenfunktionen, `none` für
+Tage vor 2000 bei Tageszahlen, `assistenzZulaessig` (§ 27a Abs 2), `ausweisZurueckstellen` (§ 57a Abs 9) und die Zuordnung
+von § 27a Abs 3 und § 61 Abs 1 bis 4 als nicht modelliert.

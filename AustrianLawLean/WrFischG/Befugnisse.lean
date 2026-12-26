@@ -60,12 +60,16 @@ Treffer, VfGH zwei, LVwG fünf. Nur LVwG-AV-555/001-2015 führt das Wiener Fisch
 * @nicht-modelliert 20000446/p57a/abs4: Dienstausweis nach Muster.
 * @nicht-modelliert 20000446/p57a/abs5: Dienstabzeichen nach Muster.
 * @nicht-modelliert 20000446/p57a/abs6: Vormerkungen und Meldepflicht.
+* @nicht-modelliert 20000446/p61/abs1: Zuständigkeit des Magistrats.
+* @nicht-modelliert 20000446/p61/abs2: Aufsichtsbehörde und Verordnungsermächtigung.
+* @nicht-modelliert 20000446/p61/abs3: Anhörung und Beiziehung des Fischereiausschusses im Verfahren.
+* @nicht-modelliert 20000446/p61/abs4: Zuständigkeit des Verwaltungsgerichts Wien.
 * @nicht-modelliert 20000446/p58/abs1: Tragen des Abzeichens, Vorweisen, Beamtenschutz.
 * @nicht-modelliert 20000446/p58/abs3: Übergabe und Rückstellung beschlagnahmter Sachen.
 * § 61 Abs 8 Satz 1 (Beschwerderecht der Umweltorganisationen).
 * @nicht-modelliert 20000446/p61/abs7: Beschwerde gegen Bescheide bis zu einem Jahr vor dem Inkrafttreten (Übergang).
 * @nicht-modelliert 20000446/p61/abs10: Beschwerde gegen Bescheide vom 20. Dezember 2017 bis 30. April 2020 (Übergang).
-* § 57b (Ausschussmitglieder als Aufseher), § 58 Abs 2 lit g (Abstellen von Tierquälereien), § 61 Abs 1 bis 4 (Zuständigkeit),
+* § 57b (Ausschussmitglieder als Aufseher), § 58 Abs 2 lit g (Abstellen von Tierquälereien),
   §§ 62, 63, 66 bis 68.
 
 Keine Rechtsauskunft. Siehe README.
@@ -108,6 +112,17 @@ def erlischt (tag : Datum) (rechtskraeftig : Bool) (v : Verurteilung) (bedingtNa
     @key p57a/abs8 -/
 def widerrufBestaetigung (nachtraeglicherUmstand haetteAusgeschlossen : Wertung) : Wertung :=
   und nachtraeglicherUmstand haetteAusgeschlossen
+
+/-- § 57a Abs 9: Sind Dienstausweis und Dienstabzeichen dem Magistrat zurückzustellen? Nach Erlöschen der Funktion ja; wird
+    nur für einen von mehreren Aufsichtsbereichen abberufen, ist bloß der Ausweis zu ändern.
+    @key p57a/abs9 -/
+def ausweisZurueckstellen (tag : Datum) (funktionErloschen nurEinBereichVonMehreren : Bool) : Option Bool :=
+  if Datum.lt tag stand57a then none else some (funktionErloschen && !nurEinBereichVonMehreren)
+
+example : ausweisZurueckstellen ⟨2026, 5, 1⟩ true false = some true ∧
+    ausweisZurueckstellen ⟨2026, 5, 1⟩ true true = some false ∧
+    ausweisZurueckstellen ⟨2026, 5, 1⟩ false false = some false ∧
+    ausweisZurueckstellen ⟨2013, 5, 1⟩ true false = none := by decide
 
 /-- § 57a Abs 10: Der Ausübungsberechtigte muss die Bestellung widerrufen, wenn der Aufseher seinen Aufgaben wiederholt nicht
     nachkommt; er kann sie auch sonst widerrufen (kein Grund nötig).
