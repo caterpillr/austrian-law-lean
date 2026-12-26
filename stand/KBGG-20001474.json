@@ -832,6 +832,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/EKPG/Geltung.lean",
         "AustrianLawLean/KBGG/InkrafttretenUebergangValorisierung.lean"
       ]
     }
