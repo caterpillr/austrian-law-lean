@@ -1,4 +1,4 @@
-# Dokumentenprüfungen
+# Verträge und Statuten prüfen
 
 Mietvertrag, Arbeitsvertrag oder Vereinsstatuten: Fehlt etwas Vorgeschriebenes, widerspricht eine Klausel zwingendem Recht?
 [Wie eine Prüfung funktioniert](#wie-eine-prufung-funktioniert), steht unter der Liste.
