@@ -36,8 +36,15 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Entscheidung geht davon aus, dass nach Ablauf der befristeten Bewilligung geänderte sachliche Voraussetzungen die neue
   Bewilligung hindern, und hält § 7 lit b nicht für verfassungswidrig. Für § 7 lit h ist die neue Prüfung eine **Anwendung**
   (§ 11 Satz 3 nimmt nur die Änderung aus).
-* LVwG Kärnten (vormals KUVS), 10. 4. 2014, KUVS-2199-2200/8/2013 (Rechtssatz): Ein Zeitungsinserat mit einem Angebot ist eine
-  verbotene Anbahnung nach § 3 Abs 2 lit a.
+* LVwG Kärnten (vormals KUVS), 10. 4. 2014, KUVS-2199-2200/8/2013 (Rechtssatz): Das Zeitungsinserat »Hast du schon einmal« ist
+  als Angebot eine verbotene Anbahnung nach § 3 Abs 2 lit a; anbahnen ist jede erkennbare Absicht, sich gegen Entgelt fremden
+  Personen hinzugeben.
+* Weitere Rechtssätze zur Abgrenzung (Einordnung der Wertungen `anbahnung`, `aufdringlich`, `stoerend`; **Anwendung**):
+  KLVwG-2746/2/2015 (30. 3. 2016: die Angabe »Tantra-Ritual-Massage« auf der Homepage allein ist keine Anbahnung),
+  KLVwG-2439-2441/4/2014 (9. 12. 2014: eine solche Massage mit der Hand bis zum Samenerguss ist Anbahnung), KLVwG-312/4/2015
+  (31. 3. 2016: ein Werbeanhänger mit fast nackter Frau stört; die Inhaberin haftet nicht, wenn sie ihn weder bestellt noch
+  aufgestellt hat), KLVwG-509/6/2015 (2. 6. 2015: ein Flyer mit Frauensilhouette stört nicht), KLVwG-2870/5/2014
+  (2. 12. 2014: eine Werbeplane mit Text und Frau in halterlosen Strümpfen stört).
 * VfGH, VwGH, Justiz und LVwG: Suche ‚Kärntner Prostitutionsgesetz‘ und nach den Normen §§ 7, 8, 9 (Suchstand 26. 12. 2026); zu § 8,
   § 9 Satz 2 und § 16 Abs 3 kein Rechtssatz.
 
@@ -60,6 +67,7 @@ Die Übergangsbestimmungen der Novellen stehen in `KtnProstG.Verfahren`.
 * § 3 Abs 2 lit b und c (siehe auch `KtnProstG.Querschnitt`), lit e (Zuhälter), § 4 Abs 3 und 4 (Antragsinhalt).
 * § 6 Abs 3 (siehe `KtnProstG.Querschnitt.verlaesslichkeitAusgeschlossen`).
 * § 8 Abs 2 lit a bis c, e bis h, § 8 Abs 3 und 5, § 10 Abs 1 Satz 3 bis 5, § 12, § 13, § 14, § 15.
+* § 8 Abs 2 lit d Z 1 (Meldung einen Tag vor Beginn der Ausübung) steht in `KtnProstG.Querschnitt` (`meldung_ein_tag_grenze`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -87,8 +95,11 @@ def ausweisVerbot (stichtag : Datum) (gueltigerAusweis : Bool) : Option Bool :=
 example : ausweisVerbot ⟨2026, 1, 1⟩ false = some true ∧ ausweisVerbot ⟨2026, 1, 1⟩ true = some false ∧
     ausweisVerbot ⟨2012, 11, 9⟩ true = none := by decide
 
-/-- § 3 Abs 2 lit d und f: eine Werbung für ein Bordell oder ein Angebot mit Unsafe-Sex-Praktiken. -/
+/-- § 3 Abs 2 lit a, d und f: eine Werbung oder ein Angebot, das Prostitution betrifft. Die Angaben zu lit d betreffen nur
+Werbung für Bordelle und deren Kennzeichnung oder Beleuchtung. -/
 structure Werbung where
+  /-- lit a: Anbahnung der Prostitution außerhalb bewilligter Bordelle, etwa ein Inserat mit einem Angebot (Wertung). -/
+  anbahnung : Wertung
   /-- lit d: aufdringliche Kennzeichnung oder Beleuchtung (Wertung). -/
   aufdringlich : Wertung
   /-- lit d: in der Öffentlichkeit das sittliche Empfinden störend (Wertung). -/
@@ -99,23 +110,26 @@ structure Werbung where
   /-- lit f: Bewerben sexueller Handlungen, die geeignet sind, Krankheiten zu übertragen. -/
   unsafeSex : Bool
 
-/-- § 3 Abs 2 lit d und f: Ist die Werbung verboten? Ein Ort mit Kindern oder Unsafe-Sex-Angebote genügen ohne weitere Wertung. -/
+/-- § 3 Abs 2 lit a, d und f: Ist die Werbung verboten? Die verbotene Anbahnung, ein Ort mit Kindern oder Unsafe-Sex-Angebote
+genügen je für sich. -/
 def werbungVerboten (stichtag : Datum) (w : Werbung) : Option Wertung :=
   if ab2012 stichtag then
-    some (Wertung.oder (Wertung.ofBool (w.ortMitKindern || w.unsafeSex)) (Wertung.oder w.aufdringlich w.stoerend))
+    some (Wertung.oder w.anbahnung
+      (Wertung.oder (Wertung.ofBool (w.ortMitKindern || w.unsafeSex)) (Wertung.oder w.aufdringlich w.stoerend)))
   else none
 
 /-- Bordellwerbung an einem Ort mit Kindern (etwa ein Plakat vor einer Schule) ist verboten, auch wenn es weder aufdringlich noch störend ist. -/
 theorem werbung_bei_kindern (w : Werbung) (h : w.ortMitKindern = true) :
     werbungVerboten ⟨2026, 1, 1⟩ w = some .ja := by
   have : ab2012 ⟨2026, 1, 1⟩ = true := by decide
-  simp [werbungVerboten, this, h]
-  rfl
+  cases ha : w.anbahnung <;> simp [werbungVerboten, this, h, ha] <;> rfl
 
-example : werbungVerboten ⟨2026, 1, 1⟩ ⟨.nein, .nein, false, false⟩ = some .nein ∧
-    werbungVerboten ⟨2026, 1, 1⟩ ⟨.offen, .nein, false, false⟩ = some .offen ∧
-    werbungVerboten ⟨2026, 1, 1⟩ ⟨.nein, .nein, true, false⟩ = some .ja ∧
-    werbungVerboten ⟨2026, 1, 1⟩ ⟨.nein, .nein, false, true⟩ = some .ja := by decide
+example : werbungVerboten ⟨2026, 1, 1⟩ ⟨.nein, .nein, .nein, false, false⟩ = some .nein ∧
+    werbungVerboten ⟨2026, 1, 1⟩ ⟨.ja, .nein, .nein, false, false⟩ = some .ja ∧
+    werbungVerboten ⟨2026, 1, 1⟩ ⟨.nein, .offen, .nein, false, false⟩ = some .offen ∧
+    werbungVerboten ⟨2026, 1, 1⟩ ⟨.nein, .nein, .ja, false, false⟩ = some .ja ∧
+    werbungVerboten ⟨2026, 1, 1⟩ ⟨.nein, .nein, .nein, true, false⟩ = some .ja ∧
+    werbungVerboten ⟨2026, 1, 1⟩ ⟨.nein, .nein, .nein, false, true⟩ = some .ja := by decide
 
 /-! ## Persönliche Voraussetzungen (§ 6 Abs 1 und 2, Abs 4 und 5) -/
 

@@ -38,19 +38,19 @@ Zitate (wörtlich, Auszüge in „…“):
 
 ## Geltungsbeginn
 
-`wohnungNutzflaecheGenuegt`, `aufgabePflicht`, `aufgabeRechtzeitig` und `anpassung` antworten ab dem 1. Jänner 2025 (Fassung des
+`wohnungNutzflaecheGenuegt`, `bedarfNachgewiesen`, `aufgabePflicht`, `aufgabeRechtzeitig` und `anpassung` antworten ab dem 1. Jänner 2025 (Fassung des
 § 5), `zweiteWohnungFuer` und `vermietungVoraussetzungen` ab dem 1. Jänner 2018 (§§ 14 und 33), `antragEingebracht` und `ablehnungWegenFalscherAngaben` ab dem
-1. Jänner 2025 (§ 42). `vermietungVoraussetzungen`, `aufgabePflicht`, `aufgabeRechtzeitig` und `zweiteWohnungFuer` antworten außerdem nur
+1. Jänner 2025 (§ 42). `vermietungVoraussetzungen`, `bedarfNachgewiesen`, `aufgabePflicht`, `aufgabeRechtzeitig` und `zweiteWohnungFuer` antworten außerdem nur
 für Förderungen, die nach dem 1. Jänner 2018 beantragt wurden (§ 50 Abs 6: Für frühere Vorhaben gilt das frühere Recht). Vorher `none`; die früheren Fassungen sind nicht modelliert.
 Nicht geprüft ist § 50 Abs 7: Im III. Abschnitt (mehrgeschoßiger Wohnbau) entscheidet statt des Antragstags das Wohnbauprogramm (ab 2018 dieses
 Gesetz, siehe `KtnWBFG.Kuendigung`); die Funktionen setzen ein Vorhaben voraus, für das der Antragstag zählt.
 
 ## Rechtsprechung
 
-Abgefragt am 26. 12. 2026: `ris.py judikatur` zu „K-WBFG 2017 §5“ und „K-WBFG 2017 §33“ (VwGH) und in den Entscheidungstexten
-mit den Suchworten Wohnbauförderung Kärnten Vermietung geförderte Wohnung und Wohnbauförderung Kärnten begünstigte Person
-nahestehend (VwGH, VfGH, ordentliche Gerichte): kein Treffer zu diesen Bestimmungen (VfGH G 34/2017 betrifft das
-Mietrechtsgesetz).
+Abgefragt am 26. 12. 2026 mit `ris.py judikatur`: die Normen ‚K-WBFG 2017 §5‘ und ‚§33‘ (VwGH) und ‚§33‘ (LVwG) sowie
+Volltextsuchen (VwGH, VfGH, ordentliche Gerichte) ohne Treffer zu diesen Bestimmungen (VfGH G 34/2017 betrifft das
+Mietrechtsgesetz); die Volltextsuche ‚Wohnbauförderungsgesetz‘ (LVwG 48, VwGH 30 Treffer) ergab nach den Normangaben keine
+Entscheidung zu diesen Bestimmungen.
 
 ## Befunde
 
@@ -78,7 +78,21 @@ Mietrechtsgesetz).
 
 * § 5 Z 1 lit b und e bis g (Gruppenwohnbau, Wohnheim, Doppelhäuser, Reihenhäuser), Z 2 (Wohnhaus, 150 m²), Z 3 bis 13, 15 bis
   20 und 23 bis 25 (Begriffe); Z 14 nur die Personen der Aufzählung.
-* § 5 Z 21 lit a bis c, e und f, Z 22 die Beträge selbst: `KtnWBFG.Foerderungswerber`.
+* § 5 Z 21 lit a, c, e und f, Z 22 die Beträge selbst: `KtnWBFG.Foerderungswerber`.
+* Langfristig Aufenthaltsberechtigte (Art 11 der Richtlinie 2003/109/EG, EuGH C-94/20): § 5 Z 16 lit c stellt nach dem Recht der
+  Europäischen Union gleich; wie weit das reicht, ist nicht geprüft.
+* @nicht-modelliert 20000312/p5/z1/satz1: Einleitung der Begriffe zum Wohnraum.
+* @nicht-modelliert 20000312/p5/z1/lita: Eigenheim, Gebäudebegriff; daran hängen nur nicht modellierte Förderarten.
+* @nicht-modelliert 20000312/p5/z1/litb: Gruppenwohnbau, Gebäudebegriff; daran hängen nur nicht modellierte Förderarten.
+* @nicht-modelliert 20000312/p5/z1/litc: mehrgeschossiger Wohnbau, Gebäudebegriff; daran hängen nur nicht modellierte Förderarten.
+* @nicht-modelliert 20000312/p5/z1/lite: Wohnheim, Gebäudebegriff; daran hängen nur nicht modellierte Förderarten.
+* @nicht-modelliert 20000312/p5/z1/litf: Doppelhäuser, Gebäudebegriff; daran hängen nur nicht modellierte Förderarten.
+* @nicht-modelliert 20000312/p5/z1/litg: Reihenhäuser, Gebäudebegriff; daran hängen nur nicht modellierte Förderarten.
+* @nicht-modelliert 20000312/p5/z21/satz1: Einleitung der begünstigten Person; die Merkmale stehen in den Literae.
+* @nicht-modelliert 20000312/p5/z21/lita: Volljährigkeit mit Ausnahme (Ermessen); in `Foerderungswerber` als Wertung.
+* @nicht-modelliert 20000312/p5/z21/litc: Nutzung als Hauptwohnsitz; in `Foerderungswerber` als Wertung, die Ausnahme für Wohnheime nicht getrennt.
+* @nicht-modelliert 20000312/p5/z21/lite: Einkommensgrenze; in `Foerderungswerber` gerechnet.
+* @nicht-modelliert 20000312/p5/z21/litf: Staatsbürgerschaft oder Gleichstellung; in `Foerderungswerber` als Tatsache.
 * § 14 Abs 1 (Fördergegenstand) und Abs 3 (Eigentum): Eingaben in anderen Modulen.
 * @nicht-modelliert 20000312/p5/t1: Einleitungssatz ‚Im Sinne dieses Gesetzes gelten‘.
 * @nicht-modelliert 20000312/p5/z2: Wohnhaus, Begriff ohne hier gerechnete Folge.
@@ -159,6 +173,33 @@ def nahestehend : Beziehung → Bool
   | .sonstige => false
   | _ => true
 
+/-! ## Bedarf am geförderten Wohnraum (§ 5 Z 21 lit b) -/
+
+/-- § 5 Z 21 lit b: Ist der Bedarf am geförderten Wohnraum nachgewiesen? Jeder der vier genannten Fälle genügt (lit aa bis dd):
+    geänderte Familienverhältnisse oder gesundheitliche Gründe (Wertung), berufsbedingter Ortswechsel, wesentliche Änderung der
+    finanziellen Verhältnisse (Wertung), Wechsel von einer nicht geförderten in eine geförderte Wohnung. Ohne einen davon ist das
+    Ergebnis `offen`, weil die Aufzählung mit „insbesondere“ eingeleitet ist. `none` vor dem 1. Jänner 2025 und für Förderungen, die
+    nicht nach dem 1. Jänner 2018 beantragt wurden.
+    @key p5/z21/litb -/
+def bedarfNachgewiesen (familieOderGesundheit : Wertung) (ortswechsel : Bool) (finanzAenderung : Wertung)
+    (wechselAusNichtGefoerdert : Bool) (foerderungBeantragt stichtag : Datum) : Option Wertung :=
+  if Datum.lt stichtag fassung5Ab || Datum.le foerderungBeantragt fassung2018 then none
+  else some <|
+    Wertung.oder
+      (Wertung.oder familieOderGesundheit
+        (Wertung.oder (Wertung.ofBool ortswechsel) (Wertung.oder finanzAenderung (Wertung.ofBool wechselAusNichtGefoerdert))))
+      .offen
+
+theorem bedarf_faelle :
+    bedarfNachgewiesen .ja false .nein false ⟨2018, 1, 2⟩ ⟨2025, 6, 1⟩ = some .ja ∧
+    bedarfNachgewiesen .nein true .nein false ⟨2018, 1, 2⟩ ⟨2025, 6, 1⟩ = some .ja ∧
+    bedarfNachgewiesen .nein false .ja false ⟨2018, 1, 2⟩ ⟨2025, 6, 1⟩ = some .ja ∧
+    bedarfNachgewiesen .nein false .nein true ⟨2018, 1, 2⟩ ⟨2025, 6, 1⟩ = some .ja ∧
+    bedarfNachgewiesen .nein false .nein false ⟨2018, 1, 2⟩ ⟨2025, 6, 1⟩ = some .offen ∧
+    bedarfNachgewiesen .ja true .ja true ⟨2018, 1, 1⟩ ⟨2025, 6, 1⟩ = none ∧
+    bedarfNachgewiesen .ja true .ja true ⟨2018, 1, 2⟩ ⟨2024, 12, 31⟩ = none ∧
+    bedarfNachgewiesen .ja false .nein false ⟨2018, 1, 2⟩ ⟨2025, 1, 1⟩ = some .ja := by decide +kernel
+
 /-! ## Die bisherige Wohnung (§ 5 Z 21 lit d) -/
 
 /-- § 5 Z 21 lit d: Muss die bisherige Wohnung aufgegeben werden? `zustimmungLand` ist die Zustimmung zur Ausnahme,
@@ -223,7 +264,7 @@ structure Vermietung where
   antragBegruendet : Bool
   mieter : Beziehung
   grund : Abwesenheitsgrund
-  /-- Zeitraum, für den die Wohnung nicht benützt werden kann, in Monaten. -/
+  /-- Zeitraum, für den die Wohnung nicht benützt werden kann, in Monaten; angefangene Monate zählen voll. -/
   dauerMonate : Nat
   /-- Weder der Eigentümer noch seine Haushaltsangehörigen können die Wohnung benützen. -/
   niemandImHaushaltKannBenuetzen : Bool

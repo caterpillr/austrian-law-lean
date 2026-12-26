@@ -39,9 +39,9 @@ früheren Fassungen sind nicht modelliert.
 
 ## Rechtsprechung
 
-Abgefragt am 26. 12. 2026: `ris.py judikatur` zu „TWFG 1991 §17a“ und „TWFG 1991 §18“ (VwGH, Rechtssätze) und in den
-Entscheidungstexten mit den Suchworten Wohnbauförderung Tirol Gleichstellung Beihilfe und Wohnbauförderungsgesetz Tirol
-Wohnbeihilfe Hauptwohnsitz (VwGH, VfGH, ordentliche Gerichte): kein Treffer.
+Abgefragt am 26. 12. 2026 mit `ris.py judikatur`: die Normen ‚TWFG 1991 §17‘, ‚§17a‘ und ‚§18‘ (LVwG; §17 auch VwGH) ohne
+Treffer; die Volltextsuche ‚Wohnbauförderungsgesetz‘ (LVwG 48, VwGH 30 Treffer) ergab nach den Normangaben keine Entscheidung zu
+diesen Bestimmungen.
 
 ## Befunde
 
@@ -68,6 +68,8 @@ Wohnbeihilfe Hauptwohnsitz (VwGH, VfGH, ordentliche Gerichte): kein Treffer.
 
 * § 17 Abs 1 und 2 (Förderungswerber um Kredite): siehe `TirWFG.Foerderungswerber`.
 * § 17a Abs 2 (Gleichstellung von Gesellschaften) und Abs 4 (Nachweislast).
+* Langfristig Aufenthaltsberechtigte (Art 11 der Richtlinie 2003/109/EG, EuGH C-94/20): Ob § 17a Abs 3 sie gleichstellt, ist
+  nicht entschieden (Eingabe `sonstigeVerpflichtung`); zur Beihilfe siehe `TirWFG.Beihilfe.persoenlich`.
 * § 2 Abs 1 bis 11 und 13 bis 22 (Begriffe), soweit nicht anderswo als Eingabe geführt.
 * @nicht-modelliert 20000205/p17/abs1: Eigentum und Baurecht für den Förderungskredit; Gegenstand von `Foerderungswerber`.
 * @nicht-modelliert 20000205/p17/abs2: Kreis der Kreditwerber; Gegenstand von `Foerderungswerber`.
@@ -218,10 +220,10 @@ def bauvereinigungAusgeschlossen (b : Bauvereinigung) (errichtung : Bool) (stich
   else some (b.offeneMaengel || (b.verwaltungsvereinigung && errichtung) || b.gemeinnuetzigkeitEntzogen)
 
 /-- § 2 Abs 12 (angenommen, die übergebenen Personen bilden eine Familie): Jungfamilie, wenn im Zeitpunkt der Einbringung kein Mitglied das 35. Lebensjahr vollendet hat. `none` vor dem
-    1. September 2024 und ohne Mitglieder.
+    1. September 2024, ohne Mitglieder und wenn ein Mitglied erst nach der Einbringung geboren ist.
     @key p2/abs12 -/
 def jungfamilie (geburten : List Datum) (einbringung : Datum) : Option Bool :=
-  if Datum.lt einbringung fassungAb || geburten.isEmpty then none
+  if Datum.lt einbringung fassungAb || geburten.isEmpty || geburten.any (fun g => Datum.lt einbringung g) then none
   else some (geburten.all fun g => !vollendetAmAnfang g einbringung 35)
 
 /-! ## Beispiele -/
@@ -250,7 +252,7 @@ theorem ewr_ohne_wartefrist :
     ∀ (heute : Datum) (a : Beihilfe.Antrag), a.staatsbuerger = true → a.volljaehrigEntscheidungsfaehig = true →
       Beihilfe.persoenlich heute a = .ja := by
   refine ⟨by decide +kernel, fun heute a h1 h2 => ?_⟩
-  simp [Beihilfe.persoenlich, h1, h2, Wertung.und, Wertung.ofBool]
+  cases h : a.langfristigAufenthaltsberechtigt <;> simp [Beihilfe.persoenlich, h1, h2, h] <;> rfl
 
 /-- Absteigende Verwandte ohne Unterhalt: mit 20 gleichgestellt, mit 21 nur noch nach Abs 3 (offen); mit Unterhalt auch mit 21. -/
 theorem nachkomme_bis_21 :
@@ -294,7 +296,8 @@ theorem bauvereinigung_ausschluss :
 theorem jungfamilie_grenze :
     jungfamilie [⟨1990, 3, 2⟩, ⟨2015, 1, 1⟩] tag2025 = some true ∧
     jungfamilie [⟨1990, 3, 1⟩, ⟨2015, 1, 1⟩] tag2025 = some false ∧
-    jungfamilie [] tag2025 = none := by decide +kernel
+    jungfamilie [] tag2025 = none ∧ jungfamilie [⟨2025, 3, 2⟩] tag2025 = none ∧
+    jungfamilie [tag2025] tag2025 = some true ∧ jungfamilie [⟨2000, 1, 1⟩] fassungAb = some true := by decide +kernel
 
 /-- Vor dem 1. September 2024 antwortet das Modell nicht. -/
 theorem vor_fassung :

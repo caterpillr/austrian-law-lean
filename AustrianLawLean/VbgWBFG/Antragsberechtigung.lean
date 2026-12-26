@@ -27,27 +27,30 @@ Zitate (wörtlich, Auszüge in „…“):
 * **§ 20 Abs 1:** „Über Förderungen kann – ausgenommen zur Sicherung des Förderungszweckes – weder durch Abtretung, Anweisung oder
   Verpfändung noch auf eine andere Weise verfügt werden; davon ausgenommen ist die Abtretung zur Sicherung von Ansprüchen durch die
   in Vorleistung getretene Sozialhilfebehörde.“
+* **§ 20 Abs 1 Satz 2:** „Förderungen können von Dritten nicht in Exekution gezogen werden.“
 * **§ 20 Abs 2:** „Rechtsgeschäfte zur Übertragung des Eigentums an gefördertem Wohnraum bedürfen der schriftlichen Zustimmung der
   Landesregierung, solange Kredite zur Förderung von Neubauten nicht zurückgezahlt sind.“
 
 ## Geltungsbeginn
 
 `inAbs2Genannt` und `ersterwerb` antworten ab dem 11. April 2015 (Fassung des § 3), `wohnbeihilfeVoraussetzungen` ab dem
-1. Jänner 2018 (Fassung des § 15), `verfuegungNichtVerboten`, `exekutionZulaessig` und `zustimmungNoetig` ab dem 1. April 2021
-(Fassung des § 20); vorher `none`. Die Funktionen zu § 20 geben auch für Förderungen, die vor dem 1. Jänner 1989
+1. Jänner 2018 (Fassung des § 15), `verfuegungNichtVerboten` und `zustimmungNoetig` ab dem 1. April 2021
+(Fassung des § 20); vorher `none`, ebenso für einen Stichtag vor der Gewährung. Die Funktionen zu § 20 geben auch für Förderungen, die vor dem 1. Jänner 1989
 gewährt wurden, `none` (§ 25 Abs 4: für sie gilt das bisherige Recht). Die früheren Fassungen sind nicht modelliert (§ 3 kannte damals etwa Darlehen statt Krediten).
 
 ## Rechtsprechung
 
-Abgefragt am 26. 12. 2026: `ris.py judikatur` zu „Vlbg WBFG §15“ (VwGH) und in den Entscheidungstexten mit den Suchworten
-Wohnbaufoerderung Vorarlberg Wohnbeihilfe (VwGH, VfGH, ordentliche Gerichte): kein Treffer.
+Abgefragt am 26. 12. 2026 mit `ris.py judikatur`: die Norm ‚Vlbg WBFG §15‘ (LVwG) ohne Treffer; die Volltextsuche
+‚Wohnbauförderungsgesetz‘ (LVwG 48, VwGH 30 Treffer) ergab nach den Normangaben keine Entscheidung zu den geltenden
+Bestimmungen.
 
 ## Befunde
 
 * **§ 18 Abs 3 lit a verweist auf § 19 Abs 7, den es nicht mehr gibt.** § 19 hat in der geltenden Fassung fünf Absätze. Die
   Fassung des § 19 von 2015 (`LVB40005010`) hatte noch einen Abs 7 (Pflichten der Gemeinden bei der Vergabe geförderter
   Wohnungen), die Fassung seit 2018 (`LVB40033017`) nicht mehr. Dort steht auch kein Erfordernis der Staatsbürgerschaft. Die
-  frühere Pflicht steht jetzt in § 19b Abs 1. Das Modell führt den Verweis nicht als Voraussetzung.
+  frühere Pflicht steht jetzt in § 19b Abs 1. Art. XI LGBl. Nr. 78/2017 hat § 19 Abs 7 aufgehoben und § 18 Abs 3 nicht angepasst.
+  Das Modell führt den Verweis nicht als Voraussetzung.
 * **Eine Gemeinde wird für ein Wohnheim nur bei der Errichtung genannt, nicht beim Ersterwerb** (`gemeinde_wohnheim`), anders
   als gemeinnützige Bauvereinigungen.
 * **Nach Ablauf der drei Jahre ist der Ersterwerb noch nicht endgültig verloren** (`ersterwerb_haertefall`): § 18 Abs 3 lit b und
@@ -71,9 +74,12 @@ Wohnbaufoerderung Vorarlberg Wohnbeihilfe (VwGH, VfGH, ordentliche Gerichte): ke
 ## Nicht modelliert
 
 * § 3 Abs 2 lit a Z 5 im Einzelnen (Erweiterung, baulich nicht abgeschlossen) außer als Gegenstand `erweiterung`.
+* Langfristig Aufenthaltsberechtigte (Art 11 der Richtlinie 2003/109/EG, EuGH C-94/20): § 15 verweist auf die Gleichstellung nach
+  dem Unionsrecht; wie weit sie reicht, ist Eingabe `staatsbuergerOderGleich`.
 * § 16 (Höhe der Wohnbeihilfe): `VbgWBFG.Foerderungswerber.wohnbeihilfeHoehe`.
 * Ob jemand unzumutbar belastet ist (Verordnung nach § 18 Abs 1 lit j): eine Wertung.
 * § 18 Abs 1 und 2 (Richtlinien), Abs 3 lit c bis e (weitere Ausnahmen).
+* @nicht-modelliert 20000363/p20/abs1/satz2: Schutz vor der Exekution Dritter; die Rechtsfolge steht wörtlich oben, zu rechnen ist nichts.
 * @nicht-modelliert 20000363/p25/t1: Überschrift des Schlussabschnitts.
 * @nicht-modelliert 20000363/p25/abs7: Inkrafttreten der Novelle LGBl. Nr. 9/2006.
 * @nicht-modelliert 20000363/p25/abs8: Kundmachungsvorbehalt zu § 19a Abs 4.
@@ -209,24 +215,21 @@ inductive Verfuegung where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 20 Abs 1 Satz 1: Darf über die Förderung so verfügt werden? `none` vor dem 1. April 2021.
+/-- § 20 Abs 1 Satz 1: Darf über die Förderung so verfügt werden? `none` vor dem 1. April 2021 und für einen Stichtag vor der
+    Gewährung.
     @key p20/abs1/satz1 -/
 def verfuegungNichtVerboten (v : Verfuegung) (gewaehrt stichtag : Datum) : Option Bool :=
-  if Datum.lt stichtag ⟨2021, 4, 1⟩ || Datum.lt gewaehrt inkrafttreten then none
+  if Datum.lt stichtag ⟨2021, 4, 1⟩ || Datum.lt gewaehrt inkrafttreten || Datum.lt stichtag gewaehrt then none
   else some (match v with
     | .sonstige => false
     | _ => true)
 
-/-- § 20 Abs 1 Satz 2: „Förderungen können von Dritten nicht in Exekution gezogen werden.“ `none` vor dem 1. April 2021.
-    @key p20/abs1/satz2 -/
-def exekutionZulaessig (gewaehrt stichtag : Datum) : Option Bool :=
-  if Datum.lt stichtag ⟨2021, 4, 1⟩ || Datum.lt gewaehrt inkrafttreten then none else some false
-
 /-- § 20 Abs 2: Bedarf die Eigentumsübertragung der schriftlichen Zustimmung der Landesregierung? `ja`, solange ein Neubaukredit
-    offen ist, sonst `offen` (andere Bestimmungen, §§ 7 und 14). `none` vor dem 1. April 2021.
+    offen ist, sonst `offen` (andere Bestimmungen, §§ 7 und 14). `none` vor dem 1. April 2021 und für einen Stichtag vor der
+    Gewährung.
     @key p20/abs2 -/
 def zustimmungNoetig (neubaukreditOffen : Bool) (gewaehrt stichtag : Datum) : Option Wertung :=
-  if Datum.lt stichtag ⟨2021, 4, 1⟩ || Datum.lt gewaehrt inkrafttreten then none
+  if Datum.lt stichtag ⟨2021, 4, 1⟩ || Datum.lt gewaehrt inkrafttreten || Datum.lt stichtag gewaehrt then none
   else some (if neubaukreditOffen then .ja else .offen)
 
 /-! ## Beispiele -/
@@ -273,13 +276,27 @@ theorem wohnbeihilfe_beispiele :
     wohnbeihilfeVoraussetzungen true true .offen true .offen ⟨2025, 1, 1⟩ = some .offen ∧
     wohnbeihilfeVoraussetzungen true true .ja true .offen ⟨2017, 12, 31⟩ = none := by decide +kernel
 
-theorem verfuegung_beispiele :
+theorem vbg_verfuegung_beispiele :
     verfuegungNichtVerboten .sonstige ⟨2020, 1, 1⟩ ⟨2025, 1, 1⟩ = some false ∧
     verfuegungNichtVerboten .abtretungAnSozialhilfebehoerde ⟨2020, 1, 1⟩ ⟨2025, 1, 1⟩ = some true ∧
     verfuegungNichtVerboten .zurSicherungDesFoerderungszwecks ⟨2020, 1, 1⟩ ⟨2025, 1, 1⟩ = some true ∧
-    exekutionZulaessig ⟨1989, 1, 1⟩ ⟨2025, 1, 1⟩ = some false ∧ exekutionZulaessig ⟨1988, 12, 31⟩ ⟨2025, 1, 1⟩ = none ∧
-    exekutionZulaessig ⟨2020, 1, 1⟩ ⟨2021, 3, 31⟩ = none ∧
+    verfuegungNichtVerboten .sonstige ⟨1988, 12, 31⟩ ⟨2025, 1, 1⟩ = none ∧
+    verfuegungNichtVerboten .sonstige ⟨2020, 1, 1⟩ ⟨2021, 3, 31⟩ = none ∧
+    verfuegungNichtVerboten .sonstige ⟨2025, 1, 2⟩ ⟨2025, 1, 1⟩ = none ∧
+    zustimmungNoetig true ⟨2025, 1, 2⟩ ⟨2025, 1, 1⟩ = none ∧
     zustimmungNoetig true ⟨2020, 1, 1⟩ ⟨2025, 1, 1⟩ = some .ja ∧
     zustimmungNoetig false ⟨2020, 1, 1⟩ ⟨2025, 1, 1⟩ = some .offen := by decide +kernel
+
+/-- Die Grenzen der §§ 20 und 25: Stichtag 1. April 2021, Gewährung am 1. Jänner 1989 und Stichtag am Tag der Gewährung zählen
+schon; die Tage davor nicht. -/
+theorem vbg_verfuegung_grenzen :
+    verfuegungNichtVerboten .sonstige ⟨2020, 1, 1⟩ ⟨2021, 4, 1⟩ = some false ∧
+    verfuegungNichtVerboten .sonstige ⟨1989, 1, 1⟩ ⟨2025, 1, 1⟩ = some false ∧
+    verfuegungNichtVerboten .sonstige ⟨2025, 1, 1⟩ ⟨2025, 1, 1⟩ = some false ∧
+    zustimmungNoetig true ⟨2020, 1, 1⟩ ⟨2021, 4, 1⟩ = some .ja ∧
+    zustimmungNoetig true ⟨2020, 1, 1⟩ ⟨2021, 3, 31⟩ = none ∧
+    zustimmungNoetig true ⟨1989, 1, 1⟩ ⟨2025, 1, 1⟩ = some .ja ∧
+    zustimmungNoetig true ⟨1988, 12, 31⟩ ⟨2025, 1, 1⟩ = none ∧
+    zustimmungNoetig true ⟨2025, 1, 1⟩ ⟨2025, 1, 1⟩ = some .ja := by decide +kernel
 
 end AustrianLawLean.VbgWBFG.Antragsberechtigung

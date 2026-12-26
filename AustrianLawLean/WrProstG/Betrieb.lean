@@ -14,6 +14,10 @@ Meldung gemäß Abs. 1 zu erstatten.“
 die Bedingungen des Abs. 1 erfüllen, ist nur in den Räumen derjenigen Person zulässig, welche die Dienstleistung einer die
 Prostitution ausübenden Person in Anspruch nimmt.“
 
+§ 17 Abs 2 lit d und f erfassen den Betrieb „entgegen Bestimmungen einer gemäß § 6 Abs. 3 erlassenen Verordnung“ und „in der
+geänderten Form vor der rechtskräftigen bescheidmäßigen Kenntnisnahme der erfolgten Änderungen durch die Behörde gemäß § 7
+Abs. 3a“.
+
 § 7 Abs 3 WPG 2011: „Mit dem Betrieb des Prostitutionslokals darf erst ab der rechtskräftigen Kenntnisnahme der Anzeige begonnen
 werden.“
 
@@ -40,6 +44,11 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   von § 17 Abs 2 lit c zu Abs 1 lit b betrifft die frühere Fassung, in der lit c den Betrieb entgegen der Verordnung über die
   Sicherheitsvorkehrungen erfasste (heute lit d; lit c ist jetzt der Betrieb nach angezeigter Stilllegung) und § 12 Abs 1 über
   § 9 Abs 5 auf diese Vorkehrungen verwies. Ob er auf die geltende Fassung übertragbar ist, entscheidet das Modell nicht.
+* LVwG Wien, 15. 7. 2025, VGW-001/101/911/2025 (Rechtssätze zu § 2 Abs 6): Verstöße gegen das Gesetz treffen nicht nur den
+  eigentlichen Betreiber; wer als Hauptmieter faktisch über das Lokal verfügt, ist verantwortlich. Die Entscheidung wendet
+  § 17 Abs 2 lit a auf eine solche Person als Betreiber an, im Einklang mit VwGH Ro 2015/03/0036.
+* LVwG Wien, VGW-122/043/15975/2022 und VGW-122/008/9866/2019 (Rechtssätze zur Schließung nach § 14): Der Auftrag kann sich
+  an die Eigentümerin richten, und geschlossen werden kann nur das ganze Lokal. Die Schließung ist hier Eingabe.
 * VwGH, VfGH, Justiz und LVwG: Suche ‚Wiener Prostitutionsgesetz‘ und nach den Normen §§ 5 bis 8, 14 bis 16 (Suchstand 26. 12. 2026).
   Zu § 8 und § 16 kein Rechtssatz.
 
@@ -69,7 +78,7 @@ widerspräche dem zweiten Halbsatz. Das Modell gibt für ein Lokal, dessen Betri
 * § 5 Abs 1 bis 4 (Inhalt der Meldung, Beratung, Weitergabe) und Abs 6 (Löschung bei Beendigung).
 * § 7 Abs 1 (Beilagen der Anzeige), Abs 2 lit a und g, Abs 3 Satz 1 und 2, Abs 4 bis 6 und § 7 Abs 3a (siehe `WrProstG.Querschnitt`).
 * § 8 Abs 2 (juristische Personen und Personengesellschaften).
-* § 8 Abs 4 Satz 2 und Abs 5 (Bestellung für mehrere Lokale derselben Person, Anordnungsbefugnis).
+* § 8 Abs 4 Satz 2 (Bestellung für mehrere Lokale derselben Person).
 * § 11 Abs 1 (Erteilung von Aufträgen), § 13 (Untersagung), § 15 Abs 1, 2, 4 bis 6 (Zutritt, Zwang), § 17 Abs 9 bis 12, § 18.
 
 Keine Rechtsauskunft. Siehe README.
@@ -134,22 +143,22 @@ def beispielLokal : Lokalbedingungen :=
   { eigenerZugang := true, keinBahnhof := true, einrichtungen := .ja, jugendUndAnrainer := .ja }
 
 /-- § 6 Abs 1 und 2 (mit § 4 Abs 2): Ist die Ausübung in einem Gebäude zulässig? In einem geeigneten Lokal ja (soweit die übrigen
-Regeln nicht entgegenstehen, etwa §§ 4, 7 und 13, die hier nicht geprüft werden); in einem ungeeigneten Gebäude nur in den Räumen der
+Regeln nicht entgegenstehen, etwa §§ 4, 7 und 13, die diese Funktion nicht prüft; daher der Name); in einem ungeeigneten Gebäude nur in den Räumen der
 Person, die die Dienstleistung in Anspruch nimmt. `raeumeDesKunden` ist die Tatsache, ob die Ausübung dort stattfindet.
 `none`: Stichtag vor dem 1. Juni 2023. -/
-def ausuebungImGebaeude (stichtag : Datum) (l : Lokalbedingungen) (raeumeDesKunden : Bool) : Option Wertung :=
+def ausuebungNach6 (stichtag : Datum) (l : Lokalbedingungen) (raeumeDesKunden : Bool) : Option Wertung :=
   if ab2023 stichtag then some (Wertung.oder (Wertung.ofBool raeumeDesKunden) (lokalGeeignet l)) else none
 
 /-- § 6 Abs 2: Erfüllt das Gebäude die Bedingungen nicht, ist die Ausübung genau in den Räumen des Kunden zulässig. -/
 theorem ausuebung_nur_beim_kunden (stichtag : Datum) (l : Lokalbedingungen) (r : Bool) (h : lokalGeeignet l = .nein)
-    (hs : ab2023 stichtag = true) : ausuebungImGebaeude stichtag l r = some (Wertung.ofBool r) := by
-  cases r <;> simp [ausuebungImGebaeude, hs, h] <;> rfl
+    (hs : ab2023 stichtag = true) : ausuebungNach6 stichtag l r = some (Wertung.ofBool r) := by
+  cases r <;> simp [ausuebungNach6, hs, h] <;> rfl
 
-example : ausuebungImGebaeude ⟨2026, 1, 1⟩ { beispielLokal with keinBahnhof := false } false = some .nein ∧
-    ausuebungImGebaeude ⟨2026, 1, 1⟩ { beispielLokal with keinBahnhof := false } true = some .ja ∧
-    ausuebungImGebaeude ⟨2026, 1, 1⟩ beispielLokal false = some .ja ∧
-    ausuebungImGebaeude ⟨2026, 1, 1⟩ { beispielLokal with einrichtungen := .offen } false = some .offen ∧
-    ausuebungImGebaeude ⟨2023, 5, 31⟩ beispielLokal true = none := by decide
+example : ausuebungNach6 ⟨2026, 1, 1⟩ { beispielLokal with keinBahnhof := false } false = some .nein ∧
+    ausuebungNach6 ⟨2026, 1, 1⟩ { beispielLokal with keinBahnhof := false } true = some .ja ∧
+    ausuebungNach6 ⟨2026, 1, 1⟩ beispielLokal false = some .ja ∧
+    ausuebungNach6 ⟨2026, 1, 1⟩ { beispielLokal with einrichtungen := .offen } false = some .offen ∧
+    ausuebungNach6 ⟨2023, 5, 31⟩ beispielLokal true = none := by decide
 
 /-! ## Betrieb eines Lokals (§ 7) -/
 
@@ -170,12 +179,17 @@ structure Betriebslage where
   /-- § 11 Abs 2: Ein Auftrag nach § 11 Abs 1 (Einrichtungen und Vorkehrungen) wurde nicht fristgerecht erfüllt; ab dann ist die
   weitere Verwendung zur Ausübung der Prostitution unzulässig. -/
   auftragNichtErfuellt : Bool
+  /-- § 7 Abs 3a und § 17 Abs 2 lit f: Das Lokal wird in einer geänderten Form betrieben, deren Änderung die Behörde noch nicht
+  rechtskräftig zur Kenntnis genommen hat. Der unveränderte, schon zur Kenntnis genommene Betrieb ist davon nicht erfasst. -/
+  geaendertOhneKenntnisnahme : Bool
+  /-- § 17 Abs 2 lit d: Der Betrieb verstößt gegen eine Verordnung nach § 6 Abs 3 (deren Inhalt ist nicht modelliert). -/
+  verordnungsverstoss : Wertung
 
 /-- Eine Lage, in der betrieben werden darf. -/
 def beispielBetriebslage : Betriebslage :=
   { kenntnisnahmeRechtskraeftig := true, stilllegungOhneNeueKenntnisnahme := false,
     wechselOhneNeueKenntnisnahme := false, untersagt := false, geschlossen := false,
-    auftragNichtErfuellt := false }
+    auftragNichtErfuellt := false, geaendertOhneKenntnisnahme := false, verordnungsverstoss := .nein }
 
 /-- § 7 Abs 3b letzter Satz: Ist die Kenntnisnahme erloschen, weil das Lokal mehr als ein Jahr nicht betrieben wurde?
 `letzterBetrieb` ist der letzte Betriebstag (bei einem noch nie begonnenen Lokal ist die Frage nicht geregelt). Das Jahr wird als
@@ -190,14 +204,15 @@ theorem kenntnisnahme_jahr_grenze :
     kenntnisnahmeErloschen ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ = some .nein ∧
     kenntnisnahmeErloschen ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ = some .ja := by decide +kernel
 
-/-- § 7 Abs 3, 3b, 3c und § 13 Abs 6: Darf das Lokal betrieben werden? `erloschen` ist das Ergebnis von `kenntnisnahmeErloschen`
-(Abs 3b letzter Satz). Die vollstreckbare Untersagung, die Schließung und die fehlende Kenntnisnahme ergeben `nein`; sonst folgt das
-Ergebnis dem Erlöschen. Ein nicht fristgerecht erfüllter
-Auftrag (§ 11 Abs 2) ergibt ebenfalls `nein`. Die Voraussetzungen einer Untersagung oder Schließung sind nicht geprüft. -/
+/-- § 7 Abs 3, 3a, 3b, 3c, § 11 Abs 2, § 13 Abs 6 und § 17 Abs 2: Darf das Lokal in dieser Form betrieben werden? `erloschen` ist
+das Ergebnis von `kenntnisnahmeErloschen` (Abs 3b letzter Satz). Vollstreckbare Untersagung, Schließung, fehlende Kenntnisnahme,
+nicht fristgerecht erfüllter Auftrag und Betrieb in noch nicht zur Kenntnis genommener geänderter Form ergeben `nein`; sonst
+müssen die Kenntnisnahme fortbestehen und die Verordnung nach § 6 Abs 3 eingehalten sein. Die Voraussetzungen einer Untersagung
+oder Schließung sind nicht geprüft. -/
 def darfBetreiben (b : Betriebslage) (erloschen : Wertung) : Wertung :=
   if !b.kenntnisnahmeRechtskraeftig || b.stilllegungOhneNeueKenntnisnahme || b.wechselOhneNeueKenntnisnahme || b.untersagt
-      || b.geschlossen || b.auftragNichtErfuellt then .nein
-  else Wertung.nicht erloschen
+      || b.geschlossen || b.auftragNichtErfuellt || b.geaendertOhneKenntnisnahme then .nein
+  else Wertung.und (Wertung.nicht erloschen) (Wertung.nicht b.verordnungsverstoss)
 
 /-- Ohne rechtskräftige Kenntnisnahme wird nie betrieben, gleich was sonst gilt. -/
 theorem ohne_kenntnisnahme_kein_betrieb (b : Betriebslage) (e : Wertung) (h : b.kenntnisnahmeRechtskraeftig = false) :
@@ -211,7 +226,10 @@ example : darfBetreiben beispielBetriebslage .nein = .ja ∧ darfBetreiben beisp
     darfBetreiben { beispielBetriebslage with untersagt := true } .nein = .nein ∧
     darfBetreiben { beispielBetriebslage with geschlossen := true } .nein = .nein ∧
     darfBetreiben { beispielBetriebslage with auftragNichtErfuellt := true } .nein = .nein ∧
-    darfBetreiben { beispielBetriebslage with kenntnisnahmeRechtskraeftig := false } .nein = .nein := by decide
+    darfBetreiben { beispielBetriebslage with kenntnisnahmeRechtskraeftig := false } .nein = .nein ∧
+    darfBetreiben { beispielBetriebslage with geaendertOhneKenntnisnahme := true } .nein = .nein ∧
+    darfBetreiben { beispielBetriebslage with verordnungsverstoss := .ja } .nein = .nein ∧
+    darfBetreiben { beispielBetriebslage with verordnungsverstoss := .offen } .nein = .offen := by decide
 
 /-- § 7 Abs 2 lit b: Ist eine Stilllegung anzuzeigen („mehr als drei Monate andauernde“, beabsichtigt oder schon erfolgt)?
 Eingaben: erster und letzter Tag der Stilllegung. Verglichen wird der letzte Tag mit dem Tag, der nach `Datum.plusMonate` drei Monate
@@ -281,7 +299,7 @@ structure NatuerlichePerson where
   /-- § 8 Abs 3 Satz 1: die Zuverlässigkeit nach dem übrigen bisherigen Verhalten (Wertung). -/
   zuverlaessig : Wertung
 
-/-- § 8 Abs 1 und 3: Kann die Bewilligung erteilt werden? Ein fehlendes Merkmal ergibt `nein`. Steht ein Fall des Abs 3 fest, `nein`;
+/-- § 8 Abs 1 und 3: Erfüllt die Person die persönlichen Voraussetzungen? Ein fehlendes Merkmal ergibt `nein`. Steht ein Fall des Abs 3 fest, `nein`;
 sonst entscheidet die Wertung zur Zuverlässigkeit nach Satz 1, bei einem einzelnen Verstoß mit noch offenen Erschwernisgründen
 höchstens `offen`. -/
 def natuerlicheGeeignet (p : NatuerlichePerson) : Wertung :=
@@ -305,13 +323,23 @@ example : natuerlicheGeeignet beispielPerson = .ja ∧
       vorbelastung := { beispielUnbelastet with bestraft := 1, erschwernis := .offen } } = .offen := by
   decide
 
-/-- § 8 Abs 4 Satz 1: Nur juristische Personen oder Personengesellschaften können eine betriebliche Geschäftsführerin oder einen
-Geschäftsführer bestellen; Satz 3: dieselbe Person darf nicht von verschiedenen Rechtsträgern bestellt werden. -/
-def bestellungZulaessig (juristischeOderGesellschaft schonVonAndererBestellt : Bool) : Bool :=
-  juristischeOderGesellschaft && !schonVonAndererBestellt
+/-- § 8 Abs 2 lit c, Abs 4 Satz 1 und 3, Abs 5: Kann diese Person als betriebliche Geschäftsführerin oder Geschäftsführer
+bestellt werden? Nur juristische Personen und Personengesellschaften bestellen, und nicht dieselbe Person wie ein anderer
+Rechtsträger. Die Person muss die Voraussetzungen des Abs 1 erfüllen (`natuerlicheGeeignet`), der Bestellung und der
+Anordnungsbefugnis nachweislich zugestimmt haben (`zugestimmt`), sich im Betrieb entsprechend betätigen können und eine
+selbstverantwortliche Anordnungsbefugnis besitzen (beides Wertungen). -/
+def bestellungZulaessig (juristischeOderGesellschaft schonVonAndererBestellt : Bool) (person : NatuerlichePerson)
+    (zugestimmt : Bool) (kannSichBetaetigen anordnungsbefugnis : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool (juristischeOderGesellschaft && !schonVonAndererBestellt && zugestimmt))
+    (Wertung.und (natuerlicheGeeignet person) (Wertung.und kannSichBetaetigen anordnungsbefugnis))
 
-example : bestellungZulaessig true false = true ∧ bestellungZulaessig false false = false ∧
-    bestellungZulaessig true true = false := by decide
+example : bestellungZulaessig true false beispielPerson true .ja .ja = .ja ∧
+    bestellungZulaessig false false beispielPerson true .ja .ja = .nein ∧
+    bestellungZulaessig true true beispielPerson true .ja .ja = .nein ∧
+    bestellungZulaessig true false beispielPerson false .ja .ja = .nein ∧
+    bestellungZulaessig true false { beispielPerson with eigenberechtigt := false } true .ja .ja = .nein ∧
+    bestellungZulaessig true false beispielPerson true .nein .ja = .nein ∧
+    bestellungZulaessig true false beispielPerson true .ja .offen = .offen := by decide
 
 /-! ## Kontaktverbot für Freier (§ 16) -/
 

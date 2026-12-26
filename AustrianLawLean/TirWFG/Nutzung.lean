@@ -35,7 +35,8 @@ Förderungen nach den früheren Gesetzen. Den früheren Nachlass (§ 45 Abs 10) 
 
 ## Rechtsprechung
 
-Abgefragt am 26. 12. 2026: `ris.py judikatur` zu „TWFG 1991 §18“ (VwGH, Rechtssätze): kein Treffer.
+Abgefragt am 26. 12. 2026 mit `ris.py judikatur`: die Norm ‚TWFG 1991 §18‘ (VwGH und LVwG) ohne Treffer; die Volltextsuche
+‚Wohnbauförderungsgesetz‘ (LVwG 48, VwGH 30 Treffer) ergab nach den Normangaben keine Entscheidung zu § 18.
 
 ## Befunde
 

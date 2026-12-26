@@ -18,42 +18,29 @@ open AustrianLawLean.Grundlagen (Datum)
 /-! ## Tirol -/
 
 open AustrianLawLean.TirWFG.Gleichstellung in
-/-- **Frage:** Ich bin Unionsbürger, 30 Jahre alt, und wohne erst seit Kurzem in Tirol. Muss ich für eine Wohnbeihilfe nach dem
-    Tiroler Wohnbauförderungsgesetz erst fünf Jahre hier gewohnt haben?
-    **Antwort:** Nein: § 17a Abs 1 TWFG 1991 stellt volljährige, entscheidungsfähige Unionsbürger den Österreichern gleich, und die
-    fünf Jahre in § 17 Abs 4 gelten nur für „andere“ Personen (Stand März 2025; Lesart: Die Gleichstellung wirkt auch bei den
-    Beihilfen). Das ist eine Voraussetzung, noch keine Zusage. -/
+/-- **Frage:** Sie sind Unionsbürger, volljährig, und wohnen erst seit Kurzem in Tirol. Müssen Sie für eine Wohnbeihilfe in Tirol erst fünf Jahre dort gewohnt haben?
+    **Antwort:** Nein. In Tirol sind volljährige, entscheidungsfähige Unionsbürger den Österreichern gleichgestellt. Die fünf Jahre gelten nur für andere Personen. Ob Sie die Wohnbeihilfe bekommen, hängt noch von den übrigen Voraussetzungen ab. -/
 theorem frage_tirol_unionsbuerger :
     musterEwr.gleichgestellt ⟨2025, 3, 1⟩ = some .ja := by
   decide +kernel
 
 open AustrianLawLean.TirWFG.Gleichstellung in
-/-- **Frage:** Ich bin Kind eines Unionsbürgers, 21 Jahre alt und bekomme von meinen Eltern keinen Unterhalt. Bin ich in Tirol
-    weiterhin den Österreichern gleichgestellt?
-    **Antwort:** Offen. Als Angehöriger nach § 17a Abs 1 lit b endet die Gleichstellung ohne Unterhalt mit dem 21. Geburtstag.
-    Es bleiben andere Gründe, etwa Unionsrecht oder ein Staatsvertrag nach Abs 3 (und lit a, wenn Sie selbst EU-, EWR- oder
-    Schweizer Bürger sind). -/
+/-- **Frage:** Sie sind 21, Kind eines Unionsbürgers und bekommen von Ihren Eltern keinen Unterhalt. Sind Sie in Tirol noch als Angehöriger den Österreichern gleichgestellt?
+    **Antwort:** Offen. Ohne Unterhalt endet die Gleichstellung als Angehöriger in Tirol mit dem 21. Geburtstag. Es bleiben andere Gründe, etwa Ihre eigene EU-Staatsbürgerschaft oder ein Staatsvertrag. -/
 theorem frage_tirol_kind_21 :
     musterKind21.gleichgestellt ⟨2025, 3, 1⟩ = some .offen := by
   decide +kernel
 
 open AustrianLawLean.TirWFG.Nutzung in
-/-- **Frage:** Ich habe in Tirol am 1. September 2025 meine geförderte Wohnung bezogen. Meine alte Wohnung brauche ich aus
-    keinem der genannten Gründe. Reicht es, sie bis 2. März 2026 aufzugeben?
-    **Antwort:** Ja. Die sechs Monate nach § 18 Abs 3 enden rechnerisch am Sonntag, dem 1. März 2026, und rücken auf Montag
-    (Lesart: die Fristregel des § 903 ABGB). Am 3. März wäre es zu spät. Eine Ausnahme kann das Land zulassen (die Gründe im
-    Gesetz sind nur Beispiele). -/
+/-- **Frage:** Sie haben in Tirol am 1. September 2025 Ihre geförderte Wohnung bezogen und brauchen die alte aus keinem Ausnahmegrund. Genügt es, sie am 2. März 2026 aufzugeben?
+    **Antwort:** Ja. In Tirol haben Sie dafür sechs Monate. Sie enden rechnerisch an einem Sonntag, daher reicht der folgende Montag. Am 3. März wäre es zu spät. -/
 theorem frage_tirol_alte_wohnung :
     aufgabeRechtzeitig ⟨2025, 9, 1⟩ ⟨2026, 3, 2⟩ = some .ja ∧ aufgabeRechtzeitig ⟨2025, 9, 1⟩ ⟨2026, 3, 3⟩ = some .nein := by
   decide +kernel
 
 open AustrianLawLean.TirWFG.Nutzung in
-/-- **Frage:** Darf ich meine geförderte Wohnung in Tirol an eine begünstigte Person vermieten, die nicht Österreicherin ist?
-    **Antwort:** Offen. Die Mieterin oder der Mieter braucht keine Staatsbürgerschaft, es genügt, begünstigt zu sein (§ 18 Abs 5
-    TWFG 1991). Ob Sie überhaupt vermieten dürfen, hängt aber an weiteren Regeln: Nutzen weder Sie noch Ihnen nahestehende Personen
-    eine für Ihre eigene Nutzung bestimmte Wohnung, ist der Förderungskredit zu kündigen, außer bei vorübergehender Abwesenheit aus
-    wichtigem Grund (§ 23 Abs 2 lit a); auch die Zusicherung kann Grenzen setzen. An eine Privatperson verkaufen dürfen Sie nur, wenn
-    sie begünstigt und österreichisch oder gleichgestellt ist. -/
+/-- **Frage:** Dürfen Sie Ihre geförderte Wohnung in Tirol an eine begünstigte Person vermieten, die nicht Österreicherin ist?
+    **Antwort:** Offen. Eine Staatsbürgerschaft braucht die Mieterin in Tirol nicht, sie muss nur begünstigt sein. Ob Sie vermieten dürfen, hängt aber von weiteren Regeln und Ihrer Zusicherung ab. Nutzen weder Sie noch Ihnen nahestehende Personen die Wohnung selbst, ist der Förderungskredit zu kündigen, außer bei vorübergehender Abwesenheit aus wichtigem Grund. -/
 theorem frage_tirol_vermieten :
     mieterImKreis .wohnung (.person .ja) false ⟨2025, 3, 1⟩ = some .ja ∧
     erwerberImKreis .wohnung (.person .ja .nein) ⟨2025, 3, 1⟩ = some .nein := by
@@ -62,27 +49,22 @@ theorem frage_tirol_vermieten :
 /-! ## Vorarlberg -/
 
 open AustrianLawLean.VbgWBFG.Antragsberechtigung in
-/-- **Frage:** Fördert Vorarlberg eine Gemeinde, die ein neues Wohnheim vom Bauträger kauft?
-    **Antwort:** Offen. Vorgesehen ist dieser Fall nicht, ein ausdrückliches Verbot steht aber nicht im Gesetz. § 3 Abs 2 lit b nennt für Gemeinden beim Wohnheim nur die
-    Errichtung; der Ersterwerb ist nur bei Mietwohnungen genannt. Ausnahmen im Einzelfall sind möglich (§ 18 Abs 4). -/
+/-- **Frage:** Ihre Gemeinde in Vorarlberg will ein neues Wohnheim vom Bauträger kaufen. Wird dieser Kauf gefördert?
+    **Antwort:** Offen. Für Gemeinden in Vorarlberg nennt das Gesetz beim Wohnheim nur die Errichtung, nicht den Ersterwerb. Ausdrücklich verboten ist die Förderung damit aber nicht. Das Land kann im Einzelfall Ausnahmen zulassen. -/
 theorem frage_vbg_gemeinde_wohnheim :
     inAbs2Genannt .gemeinde .wohnheim .ersterwerb ⟨2025, 3, 1⟩ = some false := by
   decide +kernel
 
 open AustrianLawLean.VbgWBFG.Antragsberechtigung in
-/-- **Frage:** Die Fertigstellung des Hauses wurde der Baubehörde am 4. April 2022 gemeldet. Ich kaufe die Wohnung vom
-    Errichter erst 2026. Ist mein Kauf in Vorarlberg noch ein Ersterwerb?
-    **Antwort:** Offen. Die drei Jahre nach § 3 Abs 3 sind abgelaufen (angenommen, das Haus hat erst nach 2001 die Benützungsbewilligung erhalten), aber die Richtlinien oder das Land im Einzelfall können
-    in Härtefällen eine Ausnahme zulassen (§ 18 Abs 3 lit b und Abs 4). -/
+/-- **Frage:** Sie kaufen 2026 in Vorarlberg vom Errichter eine Wohnung, deren Fertigstellung am 4. April 2022 gemeldet wurde. Gilt Ihr Kauf noch als Ersterwerb?
+    **Antwort:** Offen. Die Frist von drei Jahren ist abgelaufen. In Härtefällen kann in Vorarlberg aber eine Ausnahme zugelassen werden. Das gilt für Häuser, deren Benützung ab 2002 bewilligt wurde. -/
 theorem frage_vbg_ersterwerb_spaet :
     ersterwerb true true false ⟨2022, 4, 4⟩ ⟨2026, 1, 1⟩ = some .offen := by
   decide +kernel
 
 open AustrianLawLean.VbgWBFG.Antragsberechtigung in
-/-- **Frage:** Darf ich mein gefördertes Haus in Vorarlberg verkaufen, ohne das Land zu fragen, obwohl der Neubaukredit noch
-    nicht zurückgezahlt ist?
-    **Antwort:** Nein. Solange Neubaukredite nicht zurückgezahlt sind, braucht die Eigentumsübertragung die schriftliche
-    Zustimmung der Landesregierung (§ 20 Abs 2, Stand seit 1. April 2021; angenommen, die Förderung wurde ab 1989 gewährt). -/
+/-- **Frage:** Ihr Neubaukredit ist noch nicht zurückgezahlt. Dürfen Sie Ihr gefördertes Haus in Vorarlberg verkaufen, ohne das Land zu fragen?
+    **Antwort:** Nein. In Vorarlberg brauchen Sie dafür die schriftliche Zustimmung der Landesregierung. Das gilt für Förderungen ab 1989. -/
 theorem frage_vbg_verkauf :
     zustimmungNoetig true ⟨2020, 1, 1⟩ ⟨2025, 3, 1⟩ = some .ja := by
   decide +kernel
@@ -90,29 +72,22 @@ theorem frage_vbg_verkauf :
 /-! ## Kärnten -/
 
 open AustrianLawLean.KtnWBFG.Nutzung in
-/-- **Frage:** Ich muss aus zwingenden beruflichen Gründen für drei Jahre weg und möchte meine geförderte Wohnung in Kärnten
-    befristet an eine begünstigte Person vermieten. Die Förderung habe ich nach dem 1. Jänner 2018 beantragt. Sind die
-    Voraussetzungen erfüllt?
-    **Antwort:** Ja, wenn der Antrag begründet ist, die Person Ihnen nicht nahesteht, niemand aus Ihrem Haushalt die Wohnung
-    nutzen kann und das Entgelt den Kategoriemietzins A nicht übersteigt. Ob das Land genehmigt, ist sein Ermessen („kann“,
-    § 33). Laufende Zuschüsse können davon betroffen sein (hier nicht geprüft). -/
+/-- **Frage:** Sie müssen aus zwingenden beruflichen Gründen drei Jahre weg. Erfüllen Sie in Kärnten die Voraussetzungen, Ihre geförderte Wohnung befristet an eine begünstigte Person zu vermieten?
+    **Antwort:** Ja, wenn der Antrag begründet ist, niemand aus Ihrem Haushalt die Wohnung nutzen kann und die Person Ihnen nicht nahesteht. Das Entgelt darf den Kategoriemietzins A nicht übersteigen. Ob Kärnten genehmigt, bleibt Ermessen. Das gilt für Förderungen, die nach dem 1. Jänner 2018 beantragt wurden. -/
 theorem frage_ktn_vermieten :
     vermietungVoraussetzungen musterVermietung ⟨2018, 1, 2⟩ ⟨2025, 3, 1⟩ = some .ja := by
   decide +kernel
 
 open AustrianLawLean.KtnWBFG.Nutzung in
-/-- **Frage:** Ich habe in Kärnten 2025 eine geförderte Wohnung bezogen (Förderung 2023 beantragt). Meine volljährige Tochter wohnt in der alten Wohnung. Darf
-    ich sie ohne Weiteres behalten?
-    **Antwort:** Nein. Anders als bei einer Dienstnehmerwohnung braucht jede Ausnahme die Zustimmung des Landes (§ 5 Z 21 lit d
-    K-WBFG 2017); ohne sie bleibt die Pflicht zur Aufgabe binnen einem halben Jahr. -/
+/-- **Frage:** Sie haben 2025 in Kärnten eine geförderte Wohnung bezogen, und Ihre volljährige Tochter wohnt in der alten. Dürfen Sie die alte Wohnung ohne Weiteres behalten?
+    **Antwort:** Nein. In Kärnten gilt die Ausnahme nur bei einer Dienstnehmerwohnung von selbst. Jede andere Ausnahme braucht die Zustimmung des Landes. -/
 theorem frage_ktn_alte_wohnung :
     aufgabePflicht false false .nein true ⟨2023, 1, 1⟩ ⟨2025, 6, 1⟩ = some .ja := by
   decide +kernel
 
 open AustrianLawLean.KtnWBFG.Nutzung in
-/-- **Frage:** Kann ich in Kärnten die zweite geförderte Wohnung (Förderung 2023 beantragt) für meine Ehefrau nehmen?
-    **Antwort:** Nein, jedenfalls nicht bei der Förderung der Errichtung von Eigentum. § 14 Abs 2 erlaubt für die zweite Wohnung eine nahestehende begünstigte Person, aber ausdrücklich nicht
-    Ehegatten, eingetragene Partner oder Lebensgefährten. -/
+/-- **Frage:** Sie haben 2023 in Kärnten eine Förderung für Wohnungseigentum beantragt. Können Sie die zweite geförderte Wohnung für Ihre Ehefrau nehmen?
+    **Antwort:** Nein. In Kärnten darf eine zweite Wohnung einer nahestehenden Person dienen, aber nicht dem Ehegatten, dem eingetragenen Partner oder dem Lebensgefährten. -/
 theorem frage_ktn_zweite_wohnung :
     zweiteWohnungFuer .ehegatte ⟨2023, 1, 1⟩ ⟨2025, 3, 1⟩ = some false := by
   decide +kernel
