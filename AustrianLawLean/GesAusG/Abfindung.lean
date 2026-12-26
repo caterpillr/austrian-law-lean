@@ -39,7 +39,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 1 bis 11 GesAusG (Justiz, VwGH, V
 
 **Wortlaut:** § 6 Abs 1 GesAusG schließt nur aus, dass „Die Anfechtung des Beschlusses“ auf die Abfindung gestützt wird (`NOR40078150`). § 5 Abs 2 nennt Anfechtung und Nichtigkeit nebeneinander.
 
-**Rechtsprechung:** OGH 6 Ob 210/12v, 31. Jänner 2013 (Beisatz T3 zu RS0124449): Der Ausschluss bezieht sich »nicht nur auf Anfechtungsklagen im engeren Sinn, sondern auch auf Nichtigkeitsklagen«.
+**Rechtsprechung:** OGH 6 Ob 210/12v, 31. Jänner 2013: Der Ausschluss bezieht sich »nicht nur auf Anfechtungsklagen im engeren Sinn, sondern auch auf Nichtigkeitsklagen« (Beisatz T3 zum Rechtssatz RS0124449).
 
 **Modell:** `klageMoeglich` fragt nach der Sicht. Den Unterschied zeigt `gesausg_nichtigkeit`.
 
