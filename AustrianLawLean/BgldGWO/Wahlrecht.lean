@@ -1,4 +1,5 @@
 import AustrianLawLean.GemeindeWahl.Gemeinsam
+import AustrianLawLean.Wahlen.Waehler
 
 /-!
 # Burgenländische Gemeindewahlordnung 1992: Wahlrecht, Wohnsitz, Ausschluss und Wählbarkeit (§§ 16 bis 19a GWO Bgld)
@@ -56,6 +57,8 @@ Zitate:
   nicht bedingt nachgesehenen sechs Monate übersteigenden Freiheitsstrafe verurteilt wurde, 2. zu einer bedingt nachgesehenen ein
   Jahr übersteigenden Freiheitsstrafe verurteilt wurde oder 3. zu einer sechs Monate übersteigenden Freiheitsstrafe verurteilt
   wurde, sofern diese Verurteilung auch oder ausschließlich wegen §§ 304 bis 307b StGB erfolgt ist.“
+* **§ 1 Abs 3 GWO Bgld (`LBG40028842`):** „Der Bürgermeister wird außer in den Fällen der Abs. 4 und 5 von der Gesamtheit der Wahlberechtigten der Gemeinde auf Grund des gleichen, unmittelbaren, geheimen und persönlichen Mehrheitswahlrechtes gewählt.“
+* **§ 3 Abs 2 Z 1 GWO Bgld (`LBG40018466`):** „Der Wahltag für die allgemeinen Gemeinderatswahlen darf nicht mehr als vier Wochen vor oder nach dem Ablauf von fünf Jahren nach den letzten allgemeinen Gemeinderatswahlen liegen“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -64,7 +67,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Am 22. Dezember 2026 im RIS mit der Normbezeichnung ‚GdWO Bgld‘ abgefragt (sie erfasst auch ‚GdWO Bgld 1992‘ und die Vorgänger):
 beim VfGH 21 Rechtssätze und 25 Entscheidungstexte, beim VwGH zwei Rechtssätze und zwei Entscheidungstexte. Die Suche nach
 ‚GWO Bgld‘ gab nichts. Gelesen sind die Erwägungen von B 2515/97, B 123/08, B 1904/07, B 2003/07 und WII-2/97, B 124/08 und
-VwGH 2002/01/0490 (Zurückweisung wegen Unzuständigkeit, in der Sache ohne Aussage); von B 2516/97 und G 287/97 nur Leitsatz und
+VwGH 2002/01/0490 (Zurückweisung wegen Unzuständigkeit, in der Sache ohne Aussage). Zur gleichlautenden Regel des
+§ 24 Abs 3 LTWO verlangt VfGH 17. 6. 2025, W IV 1/2025 (ECLI:AT:VFGH:2025:WIV1.2025), ebenfalls zwei Kriterien (nur familiäre
+Anknüpfung genügt nicht); von B 2516/97 und G 287/97 nur Leitsatz und
 Spruch. Die übrigen Treffer sind **nicht** gelesen. Zum Wohnsitz:
 
 * VfGH 1. 3. 1999, B 2515/97 (ECLI:AT:VFGH:1999:B2515.1997), zu einer früheren Fassung des § 17: Der Beschwerdeführer hielt die
@@ -303,5 +308,16 @@ example : wahlberechtigt beispielWaehlbar ⟨2025, 2, 18⟩ = .offen ∧ wahlber
 example : wahlberechtigt { beispielWaehlbar with geburtstag := ⟨2011, 3, 14⟩ } ⟨2027, 3, 14⟩ = .ja ∧
     wahlberechtigt { beispielWaehlbar with geburtstag := ⟨2011, 3, 15⟩ } ⟨2027, 3, 14⟩ = .offen ∧
     wahlberechtigt { beispielWaehlbar with geburtstag := ⟨2011, 3, 16⟩ } ⟨2027, 3, 14⟩ = .nein := by decide
+
+/-! ## Wahlperiode und Wahl des Bürgermeisters -/
+
+/-- § 3 Abs 2 Z 1: Wahlabstand. -/
+def wahlperiodeJahre : Nat := 5
+
+/-- § 1 Abs 3 (mit Ausnahmen). -/
+def buergermeisterWahl : AustrianLawLean.Wahlen.Wahlorgan := .volk
+
+/-- **Satz (Periode und Bürgermeister).** -/
+theorem bgld_periode_buergermeister : wahlperiodeJahre = 5 ∧ buergermeisterWahl = .volk := ⟨rfl, rfl⟩
 
 end AustrianLawLean.BgldGWO.Wahlrecht

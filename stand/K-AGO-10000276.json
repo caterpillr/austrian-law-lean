@@ -98,6 +98,34 @@
       "historisch": [
         "LKT40010157"
       ]
+    },
+    {
+      "kurz": "K-AGO",
+      "gesetzesnummer": "10000276",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LKT40015002",
+      "hash": "sha256:b62c8876c69457cb5186252d80a196773a3d1c274128bcf4739eeeab8d745071",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnGBWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "gesetzesnummer": "10000276",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LKT40015004",
+      "hash": "sha256:776527b1168f7970c8e81b8db95f36f19b5ce57c279739d935637f244a73cccf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnGBWO/Wahlrecht.lean"
+      ]
     }
   ]
 }

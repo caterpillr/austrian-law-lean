@@ -161,6 +161,27 @@ def behinderungszuschlagCent : Nat := 18920
     Kalenderjahr: 6 bis 15) in Cent. -/
 def augustzuschlagCent : Nat := 12140
 
+/-- § 55 Abs 68 mit § 16 Abs 1 FLAG: In den Kalenderjahren 2026 bis 2028 werden die Beträge des § 8 nicht angepasst. -/
+def ausgesetzt (jahr : Nat) : Bool := decide (2026 ≤ jahr) && decide (jahr ≤ 2028)
+
+/-- Grundbetrag (`grundbetragCent`) im Jahr `jahr`; `none`, wo das Modell keinen Betrag kennt (außerhalb 2026 bis 2028). -/
+def grundbetragImJahrCent (jahr alter : Nat) : Option Nat :=
+  if ausgesetzt jahr then some (grundbetragCent alter) else none
+
+/-- Zuschlag bei erheblicher Behinderung (`behinderungszuschlagCent`) im Jahr `jahr`, sonst `none`. -/
+def behinderungszuschlagImJahrCent (jahr : Nat) : Option Nat :=
+  if ausgesetzt jahr then some behinderungszuschlagCent else none
+
+/-- Augustzuschlag (`augustzuschlagCent`) im Jahr `jahr`, sonst `none`. -/
+def augustzuschlagImJahrCent (jahr : Nat) : Option Nat :=
+  if ausgesetzt jahr then some augustzuschlagCent else none
+
+/-- **Satz (Aussetzung 2026 bis 2028):** In diesen Jahren gelten dieselben Beträge; davor und danach sagt das Modell nichts. -/
+theorem betraege_im_jahr :
+    grundbetragImJahrCent 2025 8 = none ∧ grundbetragImJahrCent 2026 8 = some 14800 ∧ grundbetragImJahrCent 2028 8 = some 14800 ∧
+    grundbetragImJahrCent 2029 8 = none ∧ behinderungszuschlagImJahrCent 2027 = some 18920 ∧ behinderungszuschlagImJahrCent 2029 = none ∧
+    augustzuschlagImJahrCent 2027 = some 12140 ∧ augustzuschlagImJahrCent 2025 = none := by decide
+
 /-- Ein Kind, für das Familienbeihilfe gewährt wird. -/
 structure Kind where
   /-- Vollendete Lebensjahre. Das Feld nennt keinen Stichtag; für den Betrag (`grundbetragCent`) zählt das Lebensalter am letzten

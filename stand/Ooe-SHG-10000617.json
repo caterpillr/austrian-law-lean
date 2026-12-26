@@ -17,6 +17,9 @@
       "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/OoeSHG/Anspruch.lean"
+      ],
+      "historisch": [
+        "LOO12009139"
       ]
     },
     {
@@ -63,6 +66,201 @@
         "AustrianLawLean/OoeSHG/Anspruch.lean"
       ],
       "notiz": "nur Verweis (einmalige Hilfe), Wortlaut im Kopf zitiert"
+    },
+    {
+      "kurz": "Oö. SHG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LOO40021453",
+      "hash": "sha256:9aff01d17130d41c3a7ef384165b9d1fcda4b2072ed1ae083a3744cd4c90b3e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Leistung.lean"
+      ],
+      "historisch": [
+        "LOO40018736"
+      ]
+    },
+    {
+      "kurz": "Oö. SHG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LOO40025460",
+      "hash": "sha256:dc2e88b787cdff1a15edb902099888e00df45c15f9c89b370c782ebe1285225a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Leistung.lean"
+      ],
+      "historisch": [
+        "LOO40018738"
+      ]
+    },
+    {
+      "kurz": "Oö. SHG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LOO40006690",
+      "hash": "sha256:3d681ae5589be48e0a97ab2fe062550d020fc827e6df3f6a6030dd6d5c1d143c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Rueckerstattung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SHG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LOO40018739",
+      "hash": "sha256:228bf542d7bf9402858e01cbb67b120b4f486711da1edb52ea0f3781623b3808",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Rueckerstattung.lean"
+      ],
+      "historisch": [
+        "LOO40011510"
+      ]
+    },
+    {
+      "kurz": "Oö. SHG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LOO40018742",
+      "hash": "sha256:c6523e04f6b2122eeac8dbb1780b2c6600301e16352843cccd8bcedfd9466015",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Ersatz.lean"
+      ],
+      "historisch": [
+        "LOO40011516"
+      ]
+    },
+    {
+      "kurz": "Oö. SHG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LOO40018743",
+      "hash": "sha256:9a18a3996c852a6ea825128a1481f8874f95896f1d1e701b72b4d668f9521c9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Ersatz.lean"
+      ],
+      "historisch": [
+        "LOO40011517"
+      ]
+    },
+    {
+      "kurz": "Oö. SHG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LOO40018744",
+      "hash": "sha256:44acb578381f642c7c4c2ed44f406f882a241b75fd06b2f6efa65e8b73976a63",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Ersatz.lean"
+      ],
+      "historisch": [
+        "LOO40011518"
+      ]
+    },
+    {
+      "kurz": "Oö. SHG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LOO40018745",
+      "hash": "sha256:8b6d5b4eac5edeafdf11f9926fd7650ded4e3d743f405e181d16580e1c9e3f29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Ersatz.lean"
+      ],
+      "historisch": [
+        "LOO40011519"
+      ]
+    },
+    {
+      "kurz": "Oö. SHG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "LOO40018746",
+      "hash": "sha256:6af638826525e11a3ea3a0490307708f96b39d73d3f67b7bbaca3d8834fed016",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Ersatz.lean"
+      ],
+      "historisch": [
+        "LOO40012392"
+      ]
+    },
+    {
+      "kurz": "Oö. SHG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LOO40018748",
+      "hash": "sha256:29e8fc491c71cf61a03b75332f8e5d2479771d9142b90bd638235b3510fba4c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Verjaehrung.lean"
+      ],
+      "historisch": [
+        "LOO12009184"
+      ]
+    },
+    {
+      "kurz": "Oö. SHG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LOO40018749",
+      "hash": "sha256:db3a053fe43638714116cb047df03aa1e981f7fe45e399f9d63d7447092cd546",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Ersatz.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SHG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000617",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "LOO40011522",
+      "hash": "sha256:09a8f4b1b6a61cbb72a6790ff0aa728b71d748bbbb07094d8c08aaabc3ea2f22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Leistung.lean"
+      ]
     }
   ]
 }

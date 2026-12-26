@@ -29,6 +29,7 @@
         "AustrianLawLean/SbgStrG/Enteignung.lean",
         "AustrianLawLean/StEG/Verfahren.lean",
         "AustrianLawLean/UGB/JahresabschlussPandemie.lean",
+        "AustrianLawLean/HGG/Gesundheit.lean",
         "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean"
       ],
       "notiz": "Fortlaufhemmung 22. 3. bis 30. 4. 2020; Gesetz am 30. 6. 2023 außer Kraft"

@@ -141,6 +141,20 @@
       ],
       "land": "Steiermark",
       "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 23. 12. 2017)"
+    },
+    {
+      "kurz": "Stmk. L-VG 2010",
+      "gesetzesnummer": "20000229",
+      "land": "Steiermark",
+      "art": "Art.",
+      "nummer": "3",
+      "dokumentnummer": "LST40003755",
+      "hash": "sha256:ae234b75ddb9a2299bf29d98c7ded2b25ccd18ae0a7a62102b2902915ef4e7db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StmkLTWO/Wahlrecht.lean"
+      ]
     }
   ]
 }

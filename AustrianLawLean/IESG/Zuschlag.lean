@@ -69,7 +69,7 @@ Keine aus Rechtsprechung oder Materialien belegt. Zur Bezugsgröße des Zuschlag
   (für das laufende Entgelt; Sonderzahlungen sind nicht modelliert; `zuschlag2026_hoechstens_erreicht`: die Schranke wird erreicht).
   Beim Wechsel 2027 sinkt er bei gleicher Beitragsgrundlage nie und steigt höchstens auf das Doppelte plus einen Cent (der Cent folgt aus der
   Abrundung, Annahme 2); das gilt für den Satz allein: Über der Höchstbeitragsgrundlage 2026 steigt auch die Beitragsgrundlage, weil die
-  Höchstbeitragsgrundlage 2027 höher ist (nicht kundgemacht, Parameter); dort ist die Schranke nicht bewiesen, ob sie hält, hängt an der
+  Höchstbeitragsgrundlage 2027 höher ist (Parameter; seit BGBl. II Nr. 386/2026 247 Euro je Tag); dort ist die Schranke nicht bewiesen, ob sie hält, hängt an der
   Höchstbeitragsgrundlage 2027. Das Doppelte plus einen Cent erreicht der Zuschlag nur bei sehr kleinen Beitragsgrundlagen; ab 60 Euro steigt er
   höchstens auf das Doppelte (`wechsel_2027_ab_60`). Mehr laufendes Entgelt führt zu keinem niedrigeren Zuschlag (`zuschlag2026_laufend_monoton`,
   `zuschlag_laufend_monoton`).
@@ -144,7 +144,7 @@ def zuschlag2026 (abs6 lehrling ab63 : Bool) (laufend : Nat) : Nat :=
   else zuschlag (AMPFG.Arbeitslosenversicherung.bgl ASVG.Beitragsgrundlage.hbgTag2026 laufend) satz2026
 
 /-- Der Zuschlag eines Monats ab 1. Jänner 2027 in Cent (Satz 0,185 vH) aus dem laufenden Entgelt und der täglichen
-    Höchstbeitragsgrundlage `hbgTag` des Jahres (nicht kundgemacht, Parameter). -/
+    Höchstbeitragsgrundlage `hbgTag` des Jahres (Parameter; seit BGBl. II Nr. 386/2026 für 2027 247 Euro). -/
 def zuschlag2027 (hbgTag : Nat) (abs6 lehrling : Bool) (laufend : Nat) : Nat :=
   if frei2027 abs6 lehrling then 0
   else zuschlag (AMPFG.Arbeitslosenversicherung.bgl hbgTag laufend) satz2027
@@ -257,8 +257,8 @@ theorem zuschlag2026_hoechstens_erreicht :
   decide
 
 /-- Befund (für jede Höchstbeitragsgrundlage `hbgTag`): Auch ab 2027 liegt der Zuschlag eines Monats höchstens bei
-    30 mal `hbgTag` mal 0,185 vH (abgerundet); `hbgTag` ist Parameter, weil die Höchstbeitragsgrundlage 2027 nicht
-    kundgemacht ist. -/
+    30 mal `hbgTag` mal 0,185 vH (abgerundet); `hbgTag` ist Parameter (kundgemacht für 2027 seit BGBl. II Nr. 386/2026:
+    247 Euro). -/
 theorem zuschlag2027_hoechstens (hbgTag : Nat) (a l : Bool) (laufend : Nat) :
     zuschlag2027 hbgTag a l laufend ≤ zuschlag (hbgTag * 30) satz2027 := by
   unfold zuschlag2027

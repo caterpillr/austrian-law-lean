@@ -132,6 +132,20 @@
         "AustrianLawLean/StmkGWO/Wahlrecht.lean",
         "AustrianLawLean/StmkGWO/Wahlvorschlag.lean"
       ]
+    },
+    {
+      "kurz": "Stmk. GWO 2009",
+      "gesetzesnummer": "20000769",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LST40031839",
+      "hash": "sha256:9c09dd421f0a3045d7c672b87a37b754c18049b8496dc66cdba5a4a6d8c9a075",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/Wahlen/Wahlkarte.lean"
+      ]
     }
   ]
 }
