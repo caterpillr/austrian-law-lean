@@ -261,6 +261,9 @@ im Modell, keine Rechtsauskunft.
 
 ## 6. Strafe und Verwaltung
 
+- **Festnahme wegen einer Verwaltungsübertretung: nur auf frischer Tat und höchstens 24 Stunden.** Dazu braucht es in Österreich einen von drei Gründen: Sie sind unbekannt und Ihre Identität ist nicht feststellbar, es besteht Fluchtverdacht, oder Sie machen trotz Abmahnung weiter. Andere Gesetze können eigene Fälle vorsehen.
+- **Vorläufige Sicherheit bei Verwaltungsstrafen: nach zwölf Monaten frei.** Haben Sie in Österreich eine Sicherheit erlegt und wird sie nicht rechtzeitig für verfallen erklärt, bekommen Sie sie zurück. Ein verspäteter oder wieder aufgehobener Verfall ändert daran nichts.
+- **Vorläufige Sicherheit durch die Polizei: Das Gesetz lässt zwei Lesarten.** Es verweist auf „§ 35 Z 1 und 2“. Ob beide Festnahmegründe vorliegen müssen oder einer genügt, ist offen.
 - **Notwehr, Einbruch und Jugendstrafrecht.** Die Ehre ist kein notwehrfähiges Rechtsgut (§ 3 Abs 1 StGB; `ehre_nicht_notwehrfaehig`).
   Bei Notwehrüberschreitung aus Furcht oder Schrecken (§ 3 Abs 2, OGH RS0089266) bleibt eine
   Sachbeschädigung mangels Fahrlässigkeitstatbestand zwingend straflos (`asthenischer_exzess_ohne_fahrlaessigkeitsdelikt_straflos`); bei leichter fahrlässiger
