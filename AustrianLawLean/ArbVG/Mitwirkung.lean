@@ -5,7 +5,7 @@ import AustrianLawLean.AVG.Fristen
 /-!
 # Mitwirkung des Betriebsrats: Beratung, Einstellung, Versetzung, Wirtschaft, Betriebsänderung (§§ 91, 92, 98, 99, 101, 108, 109 ArbVG)
 
-Fassung: RIS, geltende Fassung am 10. Dezember 2026. Arbeitsverfassungsgesetz (ArbVG), Gesetzesnummer 10008329: § 91 (`NOR12097063`),
+Fassung: RIS, geltende Fassung am 10. Dezember 2026. Arbeitsverfassungsgesetz (ArbVG), Gesetzesnummer `10008329`: § 91 (`NOR12097063`),
 § 92 (`NOR12097064`), § 98 (`NOR12097071`), § 99 (`NOR40143021`), § 101 (`NOR12097075`), § 108 (`NOR40275623`, ab 19. Februar 2026),
 § 109 (`NOR40123100`), § 169 (`NOR12112274`).
 
@@ -107,10 +107,9 @@ angewandt, auch auf die Verlegung.
 
 ## Nicht modelliert
 
-* Allgemeine Auskunft (§ 91), personelles Informationsrecht (§ 98): Generalklauseln ohne Schwelle, deren Anwendung eine Wertung ist; Einzelheiten zu
-  § 99 Abs 1, 2 und 5, Überlassene Arbeitskräfte, die Entscheidung des Gerichts über die Ersetzung der Zustimmung (§ 101; RS0051231: Interessenabwägung),
-  Verständigung des Betriebsrats bei Kündigung (siehe `ArbVG.Kuendigungsverfahren`), Konzernabschluss (§ 108 Abs 4), Sozialplan und Schlichtungsstelle
-  (§ 109 Abs 3 Satz 3), Rechte der Interessenvertretungen (§ 92 Abs 2).
+* Die Generalklauseln als Wertungen (Interessen der Arbeitnehmer, Ausmaß, Auswirkungen) und die Interessenabwägung des Gerichts nach § 101 (RS0051231).
+* Verständigung des Betriebsrats bei Kündigung (siehe `ArbVG.Kuendigungsverfahren`). Auskunft, Konzern- und Umstellungsinformation, § 99 Abs 1, 2 und 5,
+  Konzernabschluss, Zusatzabgeltung und die Rechte zu §§ 92 und 98 stehen in `ArbVG.Informationsrechte91`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -153,7 +152,10 @@ structure MwEinstellung where
   /-- Die Entscheidung über die Einstellung könnte bei einer Beratung vorher nicht rechtzeitig erfolgen (Wertung). -/
   entscheidungNichtRechtzeitig : Wertung
 
-/-- **Besondere Beratung bei der Einstellung (§ 99 Abs 3 ArbVG).** -/
+/-- **Besondere Beratung bei der Einstellung (§ 99 Abs 3 ArbVG).**
+@key p99/abs3/satz1
+@key p99/abs3/satz2
+@key p99/abs3/satz3 -/
 def beratungBeiEinstellung (e : MwEinstellung) : BeratungsZeitpunkt :=
   if e.besondereBeratungVerlangt || !e.allgemeineInformationErfolgt then
     match e.entscheidungNichtRechtzeitig with
@@ -169,7 +171,8 @@ structure Pflichten99 where
   mitteilungNachEinstellung : Bool
   deriving DecidableEq, Repr
 
-/-- Pflichten bei einer Einstellung (§ 99 Abs 3 und 4). -/
+/-- Pflichten bei einer Einstellung (§ 99 Abs 3 und 4).
+@key p99/abs4/satz1 -/
 def pflichten99 (e : MwEinstellung) : Pflichten99 := { beratung := beratungBeiEinstellung e, mitteilungNachEinstellung := true }
 
 /-- Versetzung (§ 101 ArbVG). -/
@@ -256,7 +259,16 @@ structure AenderungVorhaben where
 
 /-- **Liegt eine Betriebsänderung vor (§ 109 Abs 1 ArbVG)?** Nicht bei bloßer Insolvenz oder bei Kündigung mit Angebot neuer Arbeitsverhältnisse (RS0051190); die Verlegung ist
 eine (Wortlaut Z 2: des ganzen Betriebes oder von Betriebsteilen; RS0113898 betrifft die Verlegung des ganzen Betriebes); sonst entscheidet das Ausmaß (Wertung). **Lesart:** Der Ausschluss durch
-`alleGekuendigtMitNeuemAngebot` gilt hier für jede Art, auch für die Verlegung; RS0051190 sagt es allgemein, ohne die Arten zu nennen. -/
+`alleGekuendigtMitNeuemAngebot` gilt hier für jede Art, auch für die Verlegung; RS0051190 sagt es allgemein, ohne die Arten zu nennen.
+@key p109/abs1/satz2
+@key p109/abs1/z1
+@key p109/abs1/z1a
+@key p109/abs1/z2
+@key p109/abs1/z3
+@key p109/abs1/z4
+@key p109/abs1/z5
+@key p109/abs1/z6
+@key p109/abs1/z7 -/
 def betriebsaenderung (v : AenderungVorhaben) : Wertung :=
   if v.nurDrohendeInsolvenz || v.alleGekuendigtMitNeuemAngebot then nein
   else match v.art with
@@ -270,7 +282,8 @@ def abs3Erfasst : Aenderungsart → Wertung
   | _ => ja
 
 /-- **Betriebsvereinbarung über Folgen einer Betriebsänderung möglich (§ 109 Abs 3 ArbVG)?** Betriebsänderung der Z 1 bis 6, wesentliche Nachteile für alle oder erhebliche
-Teile der Arbeitnehmerschaft und dauernd mindestens 20 Arbeitnehmer. -/
+Teile der Arbeitnehmerschaft und dauernd mindestens 20 Arbeitnehmer.
+@key p109/abs3/satz1 -/
 def betriebsvereinbarung109Moeglich (v : AenderungVorhaben) (wesentlicheNachteile : Wertung) (dauernd : Nat) : Wertung :=
   und (ofBool (20 ≤ dauernd)) (und (abs3Erfasst v.art) (und wesentlicheNachteile (betriebsaenderung v)))
 
@@ -280,7 +293,8 @@ structure Pflichten109 where
   beratung : Wertung
   deriving DecidableEq, Repr
 
-/-- **Pflichten bei einer geplanten Betriebsänderung (§ 109 Abs 1 ArbVG).** -/
+/-- **Pflichten bei einer geplanten Betriebsänderung (§ 109 Abs 1 ArbVG).**
+@key p109/abs1/satz1 -/
 def pflichten109 (v : AenderungVorhaben) (geplant beratungVerlangt : Bool) : Pflichten109 :=
   { information := und (ofBool geplant) (betriebsaenderung v), beratung := und (und (ofBool geplant) (betriebsaenderung v)) (ofBool beratungVerlangt) }
 

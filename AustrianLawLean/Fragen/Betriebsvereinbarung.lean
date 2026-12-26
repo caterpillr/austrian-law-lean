@@ -1,4 +1,5 @@
 import AustrianLawLean.ArbVG.Betriebsvereinbarung
+import AustrianLawLean.ArbVG.Betriebsvereinbarung97
 
 /-!
 # Fragen: Betriebsvereinbarung
@@ -48,6 +49,19 @@ open AustrianLawLean.ArbVG.Betriebsvereinbarung AustrianLawLean.Grundlagen.Wertu
 theorem frage_kontrolle_zustimmung :
     zustimmungsbedarf (.kontrollsystem ja) = .nichtErsetzbar ∧ zustimmungsbedarf (.kontrollsystem nein) = .nichtNachDiesenParagraphen ∧
     zustimmungsbedarf (.kontrollsystem offen) = .offen := by
+  decide
+
+open AustrianLawLean.ArbVG.Betriebsvereinbarung97 AustrianLawLean.ArbVG.Mitwirkung AustrianLawLean.Grundlagen.Wertung.Wertung in
+/-- **Frage:** In unserem Betrieb arbeiten 30 Leute, und ein ganzer Standort wird geschlossen. Können wir als Betriebsrat einen Sozialplan durchsetzen?
+    **Antwort:** Ja, wenn die Schließung für alle oder einen erheblichen Teil der Belegschaft wesentliche Nachteile bringt. Einigen Sie sich mit dem Arbeitgeber nicht, können Sie die Schlichtungsstelle anrufen. Sie entscheidet aber nur, soweit die Sache nicht schon im Kollektivvertrag geregelt ist. In Betrieben mit weniger als 20 dauernd Beschäftigten gibt es diesen Anspruch nicht. -/
+theorem frage_sozialplan :
+    betriebsvereinbarung109Moeglich
+      { art := .einschraenkungOderStilllegung, ausmass := ja, nurDrohendeInsolvenz := false,
+        alleGekuendigtMitNeuemAngebot := false } ja 30 = ja ∧
+    betriebsvereinbarung109Moeglich
+      { art := .einschraenkungOderStilllegung, ausmass := ja, nurDrohendeInsolvenz := false,
+        alleGekuendigtMitNeuemAngebot := false } ja 19 = nein ∧
+    schlichtungsstelleEntscheidet true false true nein = ja ∧ schlichtungsstelleEntscheidet true false true ja = nein := by
   decide
 
 end AustrianLawLean.Fragen.Betriebsvereinbarung

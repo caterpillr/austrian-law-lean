@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 /-!
 # Kündigungsanfechtung im Betrieb mit Betriebsrat (§§ 105, 107 ArbVG)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026. Arbeitsverfassungsgesetz (ArbVG) § 105
+Fassung: RIS, geltende Fassung am 4. Dezember 2026. Arbeitsverfassungsgesetz (ArbVG), Gesetzesnummer `10008329`: § 105
 (`NOR40245727`), § 107 (`NOR40123098`).
 
 Zitate:
@@ -163,12 +163,9 @@ Verständigung vom Ausspruch (`verstaendigung`) informiert; der Normalfall ist T
 * Die Hemmung der Anfechtungsfristen vom 16. März bis 30. April 2020 (§ 170 Abs 2): Die Tage ab Zugang dieses Moduls rechnen sie nicht; die Fristen mit
   Kalenderdaten in `ArbVG.Kuendigungsverfahren` rechnen sie. Die Tageszahlen dieses Moduls gelten nur ohne Hemmung und ohne die Verschiebung nach § 33 Abs 2
   AVG (freier letzter Tag).
-* Entlassungsanfechtung (§ 106, auch in § 107 für Betriebe ohne Betriebsrat), Anfechtung bei einem Ausbleiben der Klage des Betriebsrats auf
-  Verlangen des Arbeitnehmers im Einzelnen, Klagsrücknahme durch den Betriebsrat (Abs 4 Satz 5),
-  Wirkung der Klage bei einem unzuständigen Gericht (Abs 4a), Rechtsfolgen und Fortsetzung des
-  Arbeitsverhältnisses nach Abs 7 sowie die Kündigungsfrist selbst (nicht vom ArbVG geregelt).
-* Ältere Arbeitnehmer und Nachtschwerarbeiter (Abs 3a, 3b) und der Sozialvergleich selbst (ein
-  Parameter). Ob eine Stellungnahme „Stellung genommen“ im Sinn von Abs 2 Satz 2 ist, die weder
+* Rechtsfolgen und Fortsetzung des Arbeitsverhältnisses nach Abs 7, die Kündigungsfrist selbst (nicht vom ArbVG geregelt).
+* Entlassung (§ 106), Klagsrücknahme (Abs 4 Satz 5), unzuständiges Gericht (Abs 4a) und Abs 3a und 3b stehen in `ArbVG.Kuendigungsschutz105`; der
+  Sozialvergleich selbst ist ein Parameter. Ob eine Stellungnahme „Stellung genommen“ im Sinn von Abs 2 Satz 2 ist, die weder
   zustimmt noch widerspricht: Für `keineStellungnahme` gilt RS0109390; dass sie zugleich die Sperre
   des Abs 2 Satz 2 beendet, folgt aus dem Wortlaut („eine Stellungnahme bereits abgegeben“) und ist
   nicht durch einen Rechtssatz belegt.
@@ -304,7 +301,14 @@ def sozialBeiBeeintraechtigung (k : Kuendigung) : Sozial :=
     sozialer Gesichtspunkte größere Härte, rechtfertigen betriebliche Erfordernisse nicht (Abs 3c;
     hier nach dem Wortlaut so ausgelegt, dass die Härte die Rechtfertigung nach lit b beseitigt).
     Die Wartezeit und die Zustimmung des Betriebsrats gehen vor (feststehend schlägt offen); ist erst dann
-    `wesentlicheInteressenBeeintraechtigt` offen, ist das Ergebnis `wesentlicheInteressenOffen`. -/
+    `wesentlicheInteressenBeeintraechtigt` offen, ist das Ergebnis `wesentlicheInteressenOffen`.
+@key p105/abs3/z2/satz1
+@key p105/abs3/z2/satz2
+@key p105/abs3/z2/lita
+@key p105/abs3/z2/litb
+@key p105/abs3/z2/s1
+@key p105/abs3c
+@key p105/abs6 -/
 def sozial (k : Kuendigung) : Sozial :=
   if k.monateImBetrieb < 6 then .wartezeitNichtErfuellt
   else if k.brStellung = .zustimmung then .ausgeschlossenDurchZustimmung
@@ -315,7 +319,22 @@ def sozial (k : Kuendigung) : Sozial :=
 
 /-- § 105 Abs 3 Z 1 und Abs 5 als Wertung: Ein verpöntes Motiv führt zum Erfolg, wenn es glaubhaft gemacht ist (Parameter `motiv`)
     und nicht ein anderes Motiv wahrscheinlicher ist (Wertung `anderesMotivWahrscheinlicher`): ohne Motiv `nein`, mit Motiv
-    die Verneinung von `anderesMotivWahrscheinlicher`. -/
+    die Verneinung von `anderesMotivWahrscheinlicher`.
+@key p105/abs3/satz1
+@key p105/abs3/z1/satz1
+@key p105/abs3/z1/lita
+@key p105/abs3/z1/litb
+@key p105/abs3/z1/litc
+@key p105/abs3/z1/litd
+@key p105/abs3/z1/lite
+@key p105/abs3/z1/litf
+@key p105/abs3/z1/litg
+@key p105/abs3/z1/lith
+@key p105/abs3/z1/liti
+@key p105/abs3/z1/litj
+@key p105/abs3/z1/s1
+@key p105/abs5/satz1
+@key p105/abs5/satz2 -/
 def motivErfolgreich (k : Kuendigung) : Grundlagen.Wertung.Wertung :=
   match k.motiv with
   | none => .nein
@@ -359,7 +378,8 @@ def sozialAusgang (k : Kuendigung) : Ausgang :=
 
 /-- § 105 Abs 3 und 7: Ausgang der Anfechtungsklage. Ein glaubhaft gemachtes verpöntes Motiv geht vor (Abs 3 Z 1, Abs 5), wenn
     feststeht, dass kein anderes Motiv wahrscheinlicher ist (`motivErfolgreich = ja`); ist das offen, ist der Ausgang `motivOffen`;
-    sonst gilt `sozialAusgang`. -/
+    sonst gilt `sozialAusgang`.
+@key p105/abs7 -/
 def ausgang (k : Kuendigung) : Ausgang :=
   match k.motiv with
   | none => sozialAusgang k

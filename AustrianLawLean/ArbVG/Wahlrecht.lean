@@ -5,8 +5,10 @@ import AustrianLawLean.ArbVG.Betriebsrat
 /-!
 # Betriebsratswahl und Tätigkeitsdauer: Wahlrecht, Wahlvorschläge, Ende (§§ 52, 53, 55, 61, 62 ArbVG)
 
-Fassung: RIS, geltende Fassung am 10. Dezember 2026 (BRWO 1974: 16. Dezember 2026). Arbeitsverfassungsgesetz (ArbVG), Gesetzesnummer 10008329: § 52 (`NOR40229115`),
-§ 53 (`NOR40123091`), § 55 (`NOR40123092`), § 61 (`NOR40188837`), § 62 (`NOR12097030`); Betriebsrats-Wahlordnung 1974 (BRWO 1974), Gesetzesnummer 10008330: § 20 (`NOR40234303`).
+Fassung: RIS, geltende Fassung am 10. Dezember 2026 (BRWO 1974: 16. Dezember 2026). Arbeitsverfassungsgesetz (ArbVG), Gesetzesnummer `10008329`: § 52 (`NOR40229115`),
+§ 53 (`NOR40123091`), § 55 (`NOR40123092`), § 61 (`NOR40188837`), § 62 (`NOR12097030`).
+
+Dazu die Betriebsrats-Wahlordnung 1974 (BRWO 1974), Gesetzesnummer 10008330: § 20 (`NOR40234303`).
 
 Zitate:
 * **§ 52 Abs 1 ArbVG:** „Wahlberechtigt sind alle Arbeitnehmer ohne Unterschied der Staatsbürgerschaft, die am Tage der
@@ -100,9 +102,9 @@ seit sechs Monaten erfüllt, am 14. Juli noch nicht (Annahme; § 169 ArbVG verwe
 ## Nicht modelliert
 
 * Nicht in diesem Modul: Wahlverfahren (§§ 54, 56 bis 58, `ArbVG.Wahlverfahren51`), Anfechtung und Nichtigkeit (§§ 59, 60,
-  `ArbVG.Wahlanfechtung59`), Mitgliedschaft und Ersatzmitglieder (§§ 64, 65, `ArbVG.Fortdauer62b`). Nicht modelliert: Gruppenzugehörigkeit bei getrennten Betriebsräten (§ 52 Abs 2, § 53 Abs 2), Fortführung nach gerichtlicher Ungültigkeitserklärung (§ 61 Abs 2 bis 3),
-  Zusammensetzung nach § 53 Abs 4 (Vertreter der Berufsvereinigung), Beginn und
-  Ende der Tätigkeitsdauer als Datum (§ 61 Abs 1: Zählung des Tages der Konstituierung).
+  `ArbVG.Wahlanfechtung59`), Mitgliedschaft und Ersatzmitglieder (§§ 64, 65, `ArbVG.Fortdauer62b`).
+* Gruppenzugehörigkeit bei getrennten Betriebsräten (§ 52 Abs 2), Zusammensetzung nach § 53 Abs 4, Wahlvorstand und Beginn und Weiterführung der
+  Tätigkeit stehen in `ArbVG.Wahlvorbereitung55`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -124,7 +126,8 @@ structure Waehler where
   arbeitnehmer : Wertung
   deriving DecidableEq, Repr
 
-/-- **Aktives Wahlrecht (§ 52 Abs 1 ArbVG):** Arbeitnehmer mit vollendetem 16. Lebensjahr, die am Stichtag und am Wahltag beschäftigt sind. -/
+/-- **Aktives Wahlrecht (§ 52 Abs 1 ArbVG):** Arbeitnehmer mit vollendetem 16. Lebensjahr, die am Stichtag und am Wahltag beschäftigt sind.
+@key p52/abs1 -/
 def aktivWahlberechtigt (w : Waehler) : Wertung :=
   und (ofBool (16 ≤ w.alterAmStichtag && w.beschaeftigtAmStichtag && w.beschaeftigtAmWahltag)) w.arbeitnehmer
 
@@ -152,7 +155,17 @@ Tag des Beginns entspricht; fehlt er im Zielmonat, der letzte Tag des Monats). -
 def sechsMonateBeschaeftigt (k : Kandidat) : Bool := (k.beschaeftigtSeit.plusMonate 6).le k.ausschreibung
 
 /-- **Passives Wahlrecht (§ 53 Abs 1, 3 und 5 ArbVG):** mindestens 18 Jahre am Tag der Ausschreibung, kein Ausschlussgrund nach Abs 3, Arbeitnehmer,
-und seit sechs Monaten beschäftigt oder in einem neuerrichteten oder Saisonbetrieb. -/
+und seit sechs Monaten beschäftigt oder in einem neuerrichteten oder Saisonbetrieb.
+Die Arbeitnehmergruppe ist kein Kriterium (Abs 2).
+@key p53/abs1/satz1
+@key p53/abs1/z1
+@key p53/abs1/z2
+@key p53/abs2
+@key p53/abs3/satz1
+@key p53/abs3/z1
+@key p53/abs3/z2
+@key p53/abs3/z3
+@key p53/abs5 -/
 def wahlbar (k : Kandidat) : Wertung :=
   und (ofBool (18 ≤ k.alterAmTagDerAusschreibung && !k.angehoerigerDesBetriebsinhabers && !k.angehoerigerEinesOrganmitglieds && !k.heimarbeiter))
     (und k.arbeitnehmer (oder (ofBool (sechsMonateBeschaeftigt k)) k.neuerrichtetOderSaisonbetrieb))
@@ -161,7 +174,9 @@ def wahlbar (k : Kandidat) : Wertung :=
     Unter 5 Arbeitnehmern kein Betriebsrat (`none`); bis 100 Arbeitnehmer doppelt so viele wie Betriebsratsmitglieder;
     ab 101 für je weitere 100 (ab 1001 für je weitere 400) je eine weitere Unterschrift, Bruchteile von 100 und 400 für voll
     gerechnet (§ 20 Abs 2 Satz 3 BRWO 1974). Lesart: Die weiteren Unterschriften kommen zu den 8 Unterschriften bei 100 Arbeitnehmern
-    hinzu (der Wortlaut sagt das nicht ausdrücklich; so rechnet auch die Praxis, z. B. 9 Unterschriften bei 101 bis 200 Arbeitnehmern). -/
+    hinzu (der Wortlaut sagt das nicht ausdrücklich; so rechnet auch die Praxis, z. B. 9 Unterschriften bei 101 bis 200 Arbeitnehmern).
+@key p55/abs4/satz2
+@key p55/abs4/satz3 -/
 def unterschriftenNoetig (arbeitnehmer : Nat) : Option Nat :=
   if arbeitnehmer < 5 then none
   else if arbeitnehmer < 101 then some (2 * mitgliederzahl arbeitnehmer)
@@ -170,7 +185,9 @@ def unterschriftenNoetig (arbeitnehmer : Nat) : Option Nat :=
 
 /-- **Gültig eingebracht (§ 55 Abs 4 ArbVG, § 20 Abs 2 BRWO 1974):** Unterschriften anderer wahlberechtigter Arbeitnehmer plus
     Wahlwerber-Unterschriften, diese nur bis zur (abgerundeten) Hälfte der nötigen Zahl. `none` heißt: unter 5 Arbeitnehmern
-    (kein Betriebsrat). -/
+    (kein Betriebsrat).
+@key p55/abs4/satz4
+@key p55/abs4/satz5 -/
 def wahlvorschlagGueltig (arbeitnehmer unterstuetzer wahlwerberUnterschriften : Nat) : Option Bool :=
   match unterschriftenNoetig arbeitnehmer with
   | none => none
@@ -189,7 +206,15 @@ structure Beendigungsgruende where
   gleichstellungBeendet : Wertung
   nachAbweisungDerAnfechtung : Wertung
 
-/-- Beendet ein Grund des § 62 die Tätigkeitsdauer? `ja`, wenn einer zutrifft; `nein`, wenn alle verneint sind; sonst `offen`. -/
+/-- Beendet ein Grund des § 62 die Tätigkeitsdauer? `ja`, wenn einer zutrifft; `nein`, wenn alle verneint sind; sonst `offen`.
+@key p62/t1/satz1
+@key p62/z1
+@key p62/z2
+@key p62/z3
+@key p62/z4
+@key p62/z5
+@key p62/z6
+@key p62/z7 -/
 def endetVorzeitig (g : Beendigungsgruende) : Wertung :=
   oder g.betriebEingestellt (oder g.funktionsunfaehig (oder g.enthoben (oder g.ruecktritt
     (oder g.wahlFuerUngueltig (oder g.gleichstellungBeendet g.nachAbweisungDerAnfechtung)))))
