@@ -46,7 +46,7 @@ Abgefragt: `ris.py judikatur "URG §22"`, Gericht `Justiz`.
   der Rechtswidrigkeit seines Verhaltens noch von einem Verschulden ab, sie ist eine reine
   Erfolgshaftung. Dem Organ steht aber der Beweis der fehlenden Kausalität offen.« Das Modell hat
   deshalb kein Verschuldensfeld und den Parameter `kausalitaetGegenbeweis`; wann der Beweis gelingt, steht in `URG.Haftung.entlastet`.
-* **OGH RS0113731** (ECLI:AT:OGH0002:2000:RS0113731, 6 Ob 162/00t): § 1 URG »hat nach der Erläuterung der Regierungsvorlage keinen Schutzgesetzcharakter«. Aus § 1 allein können Gläubiger also keinen Schadenersatz ableiten.
+* **OGH RS0113731** (ECLI:AT:OGH0002:2000:RS0113731, 6 Ob 162/00t): § 1 URG »hat nach der Erläuterung der Regierungsvorlage keinen Schutzgesetzcharakter«. Das steht dort nur nebenbei, im Verfahren ging es um die Offenlegung im Firmenbuch. Unsere Folgerung: Aus § 1 allein können Gläubiger keinen Schadenersatz ableiten.
 
 ## Befunde
 
@@ -54,9 +54,8 @@ Abgefragt: `ris.py judikatur "URG §22"`, Gericht `Justiz`.
   als 100 000 Euro und nie für mehr als die durch die Masse nicht gedeckten Verbindlichkeiten.
 * **Wer im Gesamtvertretungsorgan zustimmt, haftet nicht (`gesamtvertretung_nur_ablehnende`):** Bei
   Gesamtvertretung haftet nur, wer die Einleitung eines Reorganisationsverfahrens abgelehnt hat.
-  Bei Einzelvertretung schränkt Abs 3 nicht ein. Das Modell wendet Abs 3 nach seinem Wortlaut („Die
-  Haftung“) auch auf Z 2 an, obwohl die Ablehnung eines Reorganisationsverfahrens dort inhaltlich
-  kaum eine Rolle spielt.
+  Bei Einzelvertretung schränkt Abs 3 nicht ein.
+* **Fehlt nur der Jahresabschluss, ist das offen (`gesamtvertretung_abschluss_offen`):** Siehe ‚Auslegung‘.
 * **Mehr Eigenkapital hilft nie nicht (`quote_monoton`):** Steigt das Eigenkapital bei gleichem
   Gesamtkapital, kann die Eigenmittelquote nicht erst unter 8 % rutschen.
 * **Zwei Jahre vor dem Antrag (`bericht_im_fenster`):** Ein Prüferbericht, der 24 Monate vor dem
@@ -72,11 +71,12 @@ Ist die Nettoschuld nicht positiv, ist die Dauer nicht über 15 Jahre.
 
 ## Auslegung
 
+* **§ 22 Abs 3 bei fehlendem Jahresabschluss (Z 2):** Nach dem Wortlaut („Die Haftung“) haftet auch hier nur, wer das Verfahren abgelehnt hat. Der Zweck passt nicht, weil die Ablehnung mit dem fehlenden Abschluss nichts zu tun hat. Hat das Mitglied nicht abgelehnt, sagt `haftung` deshalb nichts (`none`), wie `URG.Haftung.befreit` beim selben Zweifel zu § 25.
 * **Geltung (§ 30 Abs 4):** §§ 23 und 24 gelten in dieser Fassung für Geschäftsjahre, die nach dem 31. Dezember 2015 beginnen. Davor zählten auch unversteuerte Rücklagen zum Eigenkapital. Das Modell rechnet nur die geltende Fassung.
 
 ## Nicht modelliert
 
-* Wann Reorganisationsbedarf wirklich besteht; die Kennzahlen begründen nur die Vermutung (`URG.Verfahren.bedarfNachKennzahlen`). Ob das Verfahren rechtzeitig beantragt wurde, ist Eingabe.
+* @nicht-modelliert p1/abs3: Wann Reorganisationsbedarf wirklich besteht, etwa bei einer absehbaren Verschlechterung der Eigenmittelquote; die Kennzahlen begründen nur die Vermutung (`URG.Verfahren.bedarfNachKennzahlen`). Ob das Verfahren rechtzeitig beantragt wurde, ist Eingabe.
 * Das Verfahren steht in `URG.Verfahren`, seine Wirkungen in `URG.Wirkungen`, die Personengesellschaft, der Aufsichtsrat, das Gutachten und die Geltendmachung in `URG.Haftung`.
 * Die Prüfpflicht (§ 268 UGB), die Abgrenzung der Bilanzposten (§§ 224, 225 UGB) und die Verjährung.
 * @nicht-modelliert p29/t1: Verweise auf andere Gesetze meinen deren jeweils geltende Fassung.
@@ -90,7 +90,7 @@ Ist die Nettoschuld nicht positiv, ist die Dauer nicht über 15 Jahre.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 22, 23, 24 URG, OGH RS0120442 | `quote_monoton`, `haftung_gedeckelt`, `gesamtvertretung_nur_ablehnende`, `bericht_im_fenster`
+-- Modultabelle: §§ 1, 22, 23, 24 URG, OGH RS0120442 | `quote_monoton`, `haftung_gedeckelt`, `gesamtvertretung_nur_ablehnende`, `gesamtvertretung_abschluss_offen`, `haftung_ausgenommen`, `bericht_im_fenster`
 
 namespace AustrianLawLean.URG.Reorganisation
 
@@ -213,6 +213,8 @@ structure Lage where
       rechtzeitig aufgestellt oder der Abschlussprüfer nicht unverzüglich beauftragt (die Frist prüft
       der Aufrufer). -/
   abschlussVersaeumt : Bool
+  /-- Das Unternehmen ist nach § 2 vom URG ausgenommen, etwa eine Bank oder Leasinggesellschaft (`URG.Verfahren.ausgenommen`). Dann gibt es auch die Haftung nicht. -/
+  ausgenommen : Bool
   deriving Repr
 
 /-- § 22 Abs 1 Z 1: Es gibt einen Prüferbericht, der höchstens 24 Monate vor dem Antrag (und nicht
@@ -224,12 +226,12 @@ def berichtImFenster (l : Lage) : Bool :=
       decide (m ≤ l.antragMonat) && decide (l.antragMonat ≤ m + 24) &&
         vermutungReorganisationsbedarf k
 
-/-- § 22 Abs 1: Haftungsgrund für das Organ: prüfpflichtige Gesellschaft mit Unternehmen, eröffnetes
+/-- § 22 Abs 1: Haftungsgrund für das Organ: nicht nach § 2 ausgenommene, prüfpflichtige Gesellschaft mit Unternehmen, eröffnetes
     Insolvenzverfahren und (Z 1) ein Prüferbericht im Zeitfenster ohne rechtzeitige Reorganisation oder
     (Z 2) ein versäumter Jahresabschluss.
     * @key p22/abs1 -/
 def haftungsgrund (l : Lage) : Bool :=
-  l.pruefpflichtigMitUnternehmen && l.insolvenzEroeffnet &&
+  !l.ausgenommen && l.pruefpflichtigMitUnternehmen && l.insolvenzEroeffnet &&
     ((berichtImFenster l && !l.reorganisationBetrieben) || l.abschlussVersaeumt)
 
 /-- § 22 Abs 3: Bei Gesamtvertretung haftet nur, wer die Einleitung eines Reorganisationsverfahrens
@@ -239,39 +241,47 @@ def haftetPerson (gesamtvertretung abgelehnt : Bool) : Bool := !gesamtvertretung
 
 /-- § 22 Abs 1 mit OGH RS0120442: Haftungsbetrag eines Organmitglieds in Cent: höchstens 100 000
     Euro und höchstens die ungedeckten Verbindlichkeiten. `kausalitaetGegenbeweis`: Das Organ beweist,
-    dass sein Verhalten nicht ursächlich war (RS0120442). -/
+    dass sein Verhalten nicht ursächlich war (RS0120442). `none`: offen, weil ein Jahresabschluss fehlte (Z 2) und das
+    Mitglied eines Gesamtvertretungsorgans das Verfahren nicht abgelehnt hat (siehe ‚Auslegung‘). -/
 def haftung (l : Lage) (gesamtvertretung abgelehnt kausalitaetGegenbeweis : Bool)
-    (ungedeckt : Nat) : Nat :=
-  if haftungsgrund l && haftetPerson gesamtvertretung abgelehnt && !kausalitaetGegenbeweis
-  then min ungedeckt hoechstbetragCent else 0
+    (ungedeckt : Nat) : Option Nat :=
+  if !haftungsgrund l || kausalitaetGegenbeweis then some 0
+  else if haftetPerson gesamtvertretung abgelehnt then some (min ungedeckt hoechstbetragCent)
+  else if l.abschlussVersaeumt then none else some 0
 
 /-- Befund (§ 22 Abs 1): Kein Organmitglied haftet für mehr als 100 000 Euro und nie für mehr als die
     durch die Insolvenzmasse nicht gedeckten Verbindlichkeiten. -/
-theorem haftung_gedeckelt (l : Lage) (g a b : Bool) (u : Nat) :
-    haftung l g a b u ≤ hoechstbetragCent ∧ haftung l g a b u ≤ u := by
-  unfold haftung
-  split <;> simp [hoechstbetragCent] <;> omega
+theorem haftung_gedeckelt (l : Lage) (g a b : Bool) (u n : Nat) (h : haftung l g a b u = some n) :
+    n ≤ hoechstbetragCent ∧ n ≤ u := by
+  unfold haftung at h
+  split at h
+  · simp_all [← Option.some.inj h]
+  · split at h
+    · have := Option.some.inj h; omega
+    · split at h
+      · cases h
+      · have := Option.some.inj h; omega
 
 /-- Befund (§ 22 Abs 3): Bei Gesamtvertretung haftet ein Mitglied, das die Einleitung des
     Reorganisationsverfahrens nicht abgelehnt hat, nicht. Bei Einzelvertretung schränkt Abs 3 die
     Haftung nicht ein (`haftetPerson false a = true`); ob das Mitglied haftet, hängt dann allein vom
-    Haftungsgrund und vom Kausalitätsgegenbeweis ab (siehe `beispiele_haftung`). Das Modell wendet
-    Abs 3 wörtlich auf die Haftung insgesamt an, also auch bei Z 2 (versäumter Jahresabschluss). -/
-theorem gesamtvertretung_nur_ablehnende (l : Lage) (b : Bool) (u : Nat) :
-    haftung l true false b u = 0 ∧ (∀ a : Bool, haftetPerson false a = true) ∧
+    Haftungsgrund und vom Kausalitätsgegenbeweis ab (siehe `beispiele_haftung`). Vorausgesetzt ist, dass kein
+    Jahresabschluss versäumt wurde (Z 2, dazu `gesamtvertretung_abschluss_offen`). -/
+theorem gesamtvertretung_nur_ablehnende (l : Lage) (b : Bool) (u : Nat) (hz : l.abschlussVersaeumt = false) :
+    haftung l true false b u = some 0 ∧ (∀ a : Bool, haftetPerson false a = true) ∧
     haftetPerson true true = true := by
   refine ⟨?_, ?_, rfl⟩
-  · simp [haftung, haftetPerson]
+  · simp [haftung, haftetPerson, hz]
   · intro a; simp [haftetPerson]
 
 /-- Befund (§ 22 Abs 1 Z 1): Ein Prüferbericht zählt, wenn er höchstens 24 Monate vor dem Antrag
     erstattet wurde, nicht aber bei 25 Monaten oder wenn er erst nach dem Antrag kommt. -/
 theorem bericht_im_fenster :
-    berichtImFenster ⟨true, true, 30, some (6, krise), false, false⟩ = true ∧
-    berichtImFenster ⟨true, true, 31, some (6, krise), false, false⟩ = false ∧
-    berichtImFenster ⟨true, true, 30, some (31, krise), false, false⟩ = false ∧
-    berichtImFenster ⟨true, true, 30, some (6, gesund), false, false⟩ = false ∧
-    berichtImFenster ⟨true, true, 30, none, false, false⟩ = false := by
+    berichtImFenster ⟨true, true, 30, some (6, krise), false, false, false⟩ = true ∧
+    berichtImFenster ⟨true, true, 31, some (6, krise), false, false, false⟩ = false ∧
+    berichtImFenster ⟨true, true, 30, some (31, krise), false, false, false⟩ = false ∧
+    berichtImFenster ⟨true, true, 30, some (6, gesund), false, false, false⟩ = false ∧
+    berichtImFenster ⟨true, true, 30, none, false, false, false⟩ = false := by
   decide
 
 /-- Beispiele für die Haftung: Prüferbericht im Fenster und kein Reorganisationsverfahren führt zur
@@ -279,14 +289,27 @@ theorem bericht_im_fenster :
     Reorganisation betrieben hat, haftet nicht; ein versäumter Jahresabschluss genügt (Z 2); ohne
     Prüfpflicht gibt es keine Haftung; der Gegenbeweis der fehlenden Kausalität entlastet. -/
 theorem beispiele_haftung :
-    haftung ⟨true, true, 30, some (6, krise), false, false⟩ false false false 25000000 = 10000000 ∧
-    haftung ⟨true, true, 30, some (6, krise), false, false⟩ false false false 4000000 = 4000000 ∧
-    haftung ⟨true, true, 30, some (6, krise), true, false⟩ false false false 25000000 = 0 ∧
-    haftung ⟨true, true, 30, none, false, true⟩ false false false 25000000 = 10000000 ∧
-    haftung ⟨false, true, 30, some (6, krise), false, false⟩ false false false 25000000 = 0 ∧
-    haftung ⟨true, true, 30, some (6, krise), false, false⟩ false false true 25000000 = 0 ∧
-    haftung ⟨true, true, 30, some (6, krise), false, false⟩ true true false 25000000 = 10000000 ∧
-    haftung ⟨true, true, 30, some (6, krise), false, false⟩ true false false 25000000 = 0 := by
+    haftung ⟨true, true, 30, some (6, krise), false, false, false⟩ false false false 25000000 = some 10000000 ∧
+    haftung ⟨true, true, 30, some (6, krise), false, false, false⟩ false false false 4000000 = some 4000000 ∧
+    haftung ⟨true, true, 30, some (6, krise), true, false, false⟩ false false false 25000000 = some 0 ∧
+    haftung ⟨true, true, 30, none, false, true, false⟩ false false false 25000000 = some 10000000 ∧
+    haftung ⟨false, true, 30, some (6, krise), false, false, false⟩ false false false 25000000 = some 0 ∧
+    haftung ⟨true, true, 30, some (6, krise), false, false, false⟩ false false true 25000000 = some 0 ∧
+    haftung ⟨true, true, 30, some (6, krise), false, false, false⟩ true true false 25000000 = some 10000000 ∧
+    haftung ⟨true, true, 30, some (6, krise), false, false, false⟩ true false false 25000000 = some 0 := by
   decide
+
+/-- § 22 Abs 3 bei Z 2: Es fehlte nur der Jahresabschluss, und das Mitglied eines Gesamtvertretungsorgans hat das Verfahren nicht
+    abgelehnt: offen, auch wenn daneben der Prüfer gewarnt hat. Hat es abgelehnt, haftet es. -/
+theorem gesamtvertretung_abschluss_offen :
+    haftung ⟨true, true, 30, none, false, true, false⟩ true false false 25000000 = none ∧
+    haftung ⟨true, true, 30, none, false, true, false⟩ true true false 25000000 = some 10000000 ∧
+    haftung ⟨true, true, 30, none, false, true, false⟩ true false true 25000000 = some 0 ∧
+    haftung ⟨true, true, 30, some (6, krise), false, true, false⟩ true false false 25000000 = none := by
+  decide
+
+/-- Befund (§ 2): Für ausgenommene Unternehmen, etwa Banken und Leasinggesellschaften, gibt es die Haftung nach § 22 nie. -/
+theorem haftung_ausgenommen (l : Lage) (g a b : Bool) (u : Nat) (h : l.ausgenommen = true) : haftung l g a b u = some 0 := by
+  simp [haftung, haftungsgrund, h]
 
 end AustrianLawLean.URG.Reorganisation

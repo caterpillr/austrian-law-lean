@@ -1,4 +1,4 @@
-import AustrianLawLean.URG.Reorganisation
+import AustrianLawLean.URG.Verfahren
 import AustrianLawLean.Grundlagen.DatumZurueck
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.ZPO.Prozessfaehigkeit
@@ -15,6 +15,7 @@ Warnt der Abschlussprüfer vor schlechten Kennzahlen, soll die Geschäftsführun
 * **Der nächste Abschluss schützt,** wenn der Prüfer nicht mehr warnt.
 * **Der Gegenbeweis schützt:** Die Firma wurde aus anderen Gründen insolvent.
 * **Klagen kann nur der Insolvenzverwalter.**
+* **Banken, Versicherungen und Leasinggesellschaften sind ausgenommen** (§ 2): Für ihre Organe gibt es diese Haftung nicht. Alle Funktionen unten setzen voraus, dass das Gesetz gilt; `wessenOrgan` und `haftetStattdessen` fragen danach.
 
 ## Rechtsprechung
 
@@ -60,7 +61,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 1 bis 31 URG (Justiz, VwGH, VfGH)
 
 ## Zeitlicher Bereich
 
-Fassung ab 1. August 2010 (§§ 22, 28; davor war vom Konkurs und Ausgleich die Rede, `NOR40070519`, `NOR12039454`). Die 100 000 Euro stehen seit 1. Jänner 2002 in § 22 (`NOR40022160`) und seit 1. Jänner 2004 in § 25; davor eine Million Schilling (`NOR12039448`, `NOR12039451`). `inZweiJahren` gibt für Anträge vor dem 1. August 2010 kein Ergebnis, die übrigen Funktionen haben kein Datum. Auf ältere Fälle sind sie nicht anzuwenden, vor allem nicht `zusammen` mit seinen 100 000 Euro.
+Fassung ab 1. August 2010 (§§ 22, 28; davor war vom Konkurs und Ausgleich die Rede, `NOR40070519`, `NOR12039454`). Die 100 000 Euro stehen seit 1. Jänner 2002 in § 22 (`NOR40022160`) und seit 1. Jänner 2004 in § 25; davor eine Million Schilling (`NOR12039448`, `NOR12039451`). `inZweiJahren` gibt für Anträge vor dem 1. August 2010 kein Ergebnis, die übrigen Funktionen haben kein Datum. Auf ältere Fälle sind sie nicht anzuwenden, vor allem nicht `zusammen` mit seinen 100 000 Euro. Die Grenze von 100 000 Euro in § 22 gilt für Verhalten der Mitglieder des Organs nach dem 31. Dezember 2001 (Art. 96 Z 28 BGBl. I Nr. 98/2001, `NOR40022161`).
 
 ## Nicht modelliert
 
@@ -70,7 +71,7 @@ Fassung ab 1. August 2010 (§§ 22, 28; davor war vom Konkurs und Ausgleich die 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 22, 25 bis 28 URG (Haftung der Organe: Zweijahresfrist, Personengesellschaft, Aufsichtsrat und Gesellschafter, Gutachten, Gegenbeweis, Geltendmachung), OGH RS0120441 | `urg_zwei_jahre`, `urg_wessen_organ`, `urg_befreit`, `urg_ablehnende`, `urg_gesamtumfang`, `urg_gutachten`, `urg_weiterer_abschluss`, `urg_gegenbeweis`, `urg_haftung_bleibt`, `urg_geltendmachung`
+-- Modultabelle: §§ 22, 25 bis 28 URG (Haftung der Organe: Zweijahresfrist, Personengesellschaft, Aufsichtsrat und Gesellschafter, Gutachten, Gegenbeweis, Geltendmachung), OGH RS0120441 | `urg_zwei_jahre`, `urg_wessen_organ`, `urg_ausgenommen_haftung`, `urg_befreit`, `urg_ablehnende`, `urg_gesamtumfang`, `urg_gutachten`, `urg_weiterer_abschluss`, `urg_gegenbeweis`, `urg_haftung_bleibt`, `urg_geltendmachung`
 
 namespace AustrianLawLean.URG.Haftung
 
@@ -123,20 +124,26 @@ inductive Betroffen where
   | organDesKomplementaers
   /-- Niemand nach § 22. -/
   | niemand
+  /-- Hängt davon ab, ob das Unternehmen nach § 2 ausgenommen ist. -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- **§ 22 Abs 1, 2:** Wessen Organ kann haften? `none`: eine Personengesellschaft ohne persönlich haftenden Gesellschafter oder ohne einen, der vertreten darf.
+/-- **§ 22 Abs 1, 2:** Wessen Organ kann haften? `ausgenommen`: Ist das Unternehmen nach § 2 ausgenommen (`URG.Verfahren.ausgenommen`)? Dann niemand. `none`: eine Personengesellschaft ohne persönlich haftenden Gesellschafter oder ohne einen, der vertreten darf.
     * @key p22/abs1
     * @key p22/abs2/satz1
     * @key p22/abs2/satz2 -/
-def wessenOrgan (pruefpflichtig betreibtUnternehmen : Bool) (r : Rechtstraeger) : Option Betroffen :=
-  match r with
+def wessenOrgan (ausgenommen : Wertung) (pruefpflichtig betreibtUnternehmen : Bool) (r : Rechtstraeger) : Option Betroffen :=
+  let nachParagraph22 : Option Betroffen := match r with
   | .personengesellschaft ks =>
     if !ks.any (·.vertritt) then none
     else if ks.any fun k => k.vertritt && k.mensch then some .niemand
     else some (if pruefpflichtig && betreibtUnternehmen then .organDesKomplementaers else .niemand)
   | .juristischePerson => some (if pruefpflichtig && betreibtUnternehmen then .eigenesOrgan else .niemand)
   | .andere => some .niemand
+  nachParagraph22.map fun b => match ausgenommen with
+    | .ja => .niemand
+    | .nein => b
+    | .offen => if b = .niemand then .niemand else .offen
 
 /-! ## Aufsichtsrat und Gesellschafter (§ 25) -/
 
@@ -171,11 +178,11 @@ inductive Stimme where
   | weisung
   deriving DecidableEq, Repr
 
-/-- **§ 25 Satz 2:** Haftet diese Person anstelle der Geschäftsführung? Nur wenn die Geschäftsführung nach Satz 1 befreit ist.
+/-- **§ 25 Satz 2:** Haftet diese Person anstelle der Geschäftsführung? Nur wenn die Geschäftsführung nach Satz 1 befreit ist und sonst nach § 22 Abs 1 haften würde (`haftungNach22`): Das Gesetz gilt (§ 2), die Gesellschaft ist prüfpflichtig und insolvent, der Prüfer hatte in den zwei Jahren davor gewarnt oder der Abschluss fehlte, und weder Gutachten noch Gegenbeweis helfen (§§ 26, 27).
     * @key p25/t1/satz2 -/
-def haftetStattdessen (geschaeftsfuehrungBefreit : Wertung) : Stimme → Wertung
+def haftetStattdessen (haftungNach22 geschaeftsfuehrungBefreit : Wertung) : Stimme → Wertung
   | .dafuer | .enthalten => .nein
-  | .dagegen | .weisung => geschaeftsfuehrungBefreit
+  | .dagegen | .weisung => haftungNach22.und geschaeftsfuehrungBefreit
 
 /-- **§ 25 Satz 2 mit § 22 Abs 1:** Wie viel die Ablehnenden zusammen höchstens zahlen, in Cent: nicht mehr als die ungedeckten Schulden, nicht mehr als 100 000 Euro je Mitglied der Geschäftsführung und nicht mehr als 100 000 Euro je Ablehnendem.
     * @key p25/t1/satz2 -/
@@ -303,10 +310,17 @@ theorem urg_zwei_jahre :
 
 /-- **§ 22 Abs 2:** Bei der GmbH & Co KG haften die Geschäftsführer der GmbH. Vertritt auch ein Mensch, der persönlich haftet, haftet nach § 22 niemand. -/
 theorem urg_wessen_organ :
-    let w := wessenOrgan true true
+    let w := wessenOrgan .nein true true
     w .juristischePerson = some .eigenesOrgan ∧ w (.personengesellschaft [⟨false, true⟩]) = some .organDesKomplementaers ∧ w (.personengesellschaft [⟨false, true⟩, ⟨true, true⟩]) = some .niemand ∧
     w (.personengesellschaft [⟨false, true⟩, ⟨true, false⟩]) = some .organDesKomplementaers ∧ w (.personengesellschaft []) = none ∧ w (.personengesellschaft [⟨true, false⟩]) = none ∧ w .andere = some .niemand ∧
-    wessenOrgan false true .juristischePerson = some .niemand ∧ wessenOrgan true false .juristischePerson = some .niemand ∧ wessenOrgan false true (.personengesellschaft [⟨false, true⟩]) = some .niemand ∧ wessenOrgan true false (.personengesellschaft [⟨false, true⟩]) = some .niemand := by
+    wessenOrgan .nein false true .juristischePerson = some .niemand ∧ wessenOrgan .nein true false .juristischePerson = some .niemand ∧ wessenOrgan .nein false true (.personengesellschaft [⟨false, true⟩]) = some .niemand ∧ wessenOrgan .nein true false (.personengesellschaft [⟨false, true⟩]) = some .niemand := by
+  decide
+
+/-- **§ 2 mit § 22:** Für die Geschäftsführer einer Leasing-GmbH gibt es diese Haftung nicht. Ist nicht geklärt, ob das Unternehmen ausgenommen ist, bleibt es offen. -/
+theorem urg_ausgenommen_haftung :
+    (Verfahren.ausgenommen .finanzinstitut ⟨2026, 12, 26⟩).map (wessenOrgan · true true .juristischePerson) = some (some .niemand) ∧
+    (Verfahren.ausgenommen .anderes ⟨2026, 12, 26⟩).map (wessenOrgan · true true .juristischePerson) = some (some .eigenesOrgan) ∧
+    wessenOrgan .offen true true .juristischePerson = some .offen ∧ wessenOrgan .offen false true .juristischePerson = some .niemand ∧ wessenOrgan .ja true true (.personengesellschaft []) = none := by
   decide
 
 /-- **§ 25 Satz 1:** Der Vorschlag allein genügt nicht: Die Zustimmung muss nötig gewesen und verweigert worden sein. Eine wirksame Weisung befreit immer. -/
@@ -316,11 +330,11 @@ theorem urg_befreit :
     befreit .abschluss ⟨true, some false, false⟩ = .offen ∧ befreit .abschluss ⟨true, some true, false⟩ = .nein := by
   decide
 
-/-- **§ 25 Satz 2:** Es haften nur Neinstimmen und wer die Weisung erteilt hat, und nur, wenn die Geschäftsführung befreit ist. -/
+/-- **§ 25 Satz 2:** Es haften nur Neinstimmen und wer die Weisung erteilt hat, und nur, wenn die Geschäftsführung befreit ist und sonst haften würde. -/
 theorem urg_ablehnende :
-    haftetStattdessen .ja .dagegen = .ja ∧ haftetStattdessen .ja .weisung = .ja ∧ haftetStattdessen .nein .dagegen = .nein ∧ haftetStattdessen .offen .dagegen = .offen ∧
-    (∀ b, haftetStattdessen b .enthalten = .nein ∧ haftetStattdessen b .dafuer = .nein) := by
-  refine ⟨by decide, by decide, by decide, by decide, fun _ => ⟨rfl, rfl⟩⟩
+    haftetStattdessen .ja .ja .dagegen = .ja ∧ haftetStattdessen .ja .ja .weisung = .ja ∧ haftetStattdessen .ja .nein .dagegen = .nein ∧ haftetStattdessen .ja .offen .dagegen = .offen ∧ haftetStattdessen .nein .ja .dagegen = .nein ∧
+    (∀ h b, haftetStattdessen h b .enthalten = .nein ∧ haftetStattdessen h b .dafuer = .nein) := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide, fun _ _ => ⟨rfl, rfl⟩⟩
 
 /-- **§ 25 Satz 2:** Stimmen mindestens so viele dagegen, wie es Geschäftsführer gibt, ändert jede weitere Neinstimme nichts am Gesamtbetrag. Bei zwei Geschäftsführern und einer Million Euro ungedeckter Schulden sind es zusammen 200 000 Euro, ob zwei oder fünf dagegen waren. -/
 theorem urg_gesamtumfang :

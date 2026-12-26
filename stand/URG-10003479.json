@@ -430,6 +430,34 @@
       "historisch": [
         "NOR12039458"
       ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "Art.",
+      "nummer": "6",
+      "dokumentnummer": "NOR40045691",
+      "hash": "sha256:a5e1eb9a0155ecec4a866f6d041adb715303e89bba979204fae3aaea092092a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Wirkungen.lean"
+      ],
+      "notiz": "Übergangsbestimmung"
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "Art.",
+      "nummer": "96",
+      "dokumentnummer": "NOR40022161",
+      "hash": "sha256:8f8dfbac7b29c5b3023f93655ce8d0e580202e05ca62a3fcfb4d142902d61e65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Haftung.lean"
+      ],
+      "notiz": "Übergangsbestimmung"
     }
   ],
   "judikatur": [
