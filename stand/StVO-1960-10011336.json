@@ -413,6 +413,9 @@
       "historisch": [
         "NOR40175093",
         "NOR40065127"
+      ],
+      "bekannt": [
+        "NOR40280100"
       ]
     },
     {
@@ -1457,6 +1460,9 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/StVO/Beschlagnahme.lean"
+      ],
+      "bekannt": [
+        "NOR40277236"
       ]
     },
     {

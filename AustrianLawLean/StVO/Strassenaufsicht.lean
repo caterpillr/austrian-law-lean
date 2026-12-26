@@ -33,7 +33,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 96 bis 98 StVO, die meis
 ## Auslegung
 
 * **„§ 99 Abs. 1 bis 2“** in § 96 Abs 7 ist als Abs 1, 1a, 1b und 2 gelesen.
-* **„innerhalb der letzten fünf Jahre bestraft“:** gezählt ab dem Tag der Bestrafung, den der Aufrufer wählt.
+* **„innerhalb der letzten fünf Jahre“** bestraft: gezählt ab dem Tag der Bestrafung, den der Aufrufer wählt.
 
 ## Zeitlicher Bereich
 

@@ -30,7 +30,7 @@ Gesucht in der Judikatur des VfGH nach „StVO §98a“ (ein Treffer) und des OG
 
 ## Auslegung
 
-* **Anderes Delikt nur auf dem Beweisfoto:** § 98g sagt nur „ermittelte Daten“. Die Erläuterungen (1356 BlgNR 25. GP) sprechen vom „Beweisfoto der Überwachungen“. Daten ohne Verstoß sind zu löschen oder dürfen gar nicht entstehen. Das Modell verlangt deshalb einen festgestellten Verstoß.
+* **Anderes Delikt nur auf dem Beweisfoto:** § 98g sagt nur „ermittelte Daten“. Die Erläuterungen (1356 BlgNR 25. GP) sprechen vom Beweisfoto. Daten ohne Verstoß sind zu löschen oder dürfen gar nicht entstehen. Das Modell verlangt deshalb einen festgestellten Verstoß.
 * **Verkehrsbeobachtung** (§ 98f) ist keine Überwachung von Übertretungen; die Bilder dürfen nicht gespeichert werden.
 * **Ein Jahr Löschfrist** (§ 98h Abs 2): Am letzten Tag selbst ist noch nicht zu löschen; „nach Ablauf“ ist als „ab dem Folgetag“ gelesen.
 
