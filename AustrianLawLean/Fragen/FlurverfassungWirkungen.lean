@@ -73,14 +73,16 @@ open AustrianLawLean.KtnFLG.Wirkungen in
 theorem frage_ktn_gericht : strafe ⟨2026, 12, 26⟩ .zeichen true = some .gerichtlich := by decide
 
 open AustrianLawLean.BgldFLG.Wirkungen in
-/-- **Frage:** Und im Burgenland?
-    **Antwort:** Ja, dort bleibt die Verwaltungsstrafe von bis zu 2 200 Euro oder sechs Wochen Arrest möglich. -/
+/-- **Frage:** Im Burgenland beschädigt jemand absichtlich Vermessungszeichen, und die Tat ist gerichtlich strafbar. Kommt noch
+    eine Verwaltungsstrafe nach dem Flurverfassungsgesetz dazu?
+    **Antwort:** Ja, nach diesem Gesetz bleibt die Verwaltungsstrafe von bis zu 2 200 Euro oder sechs Wochen Arrest möglich. Das
+    Verbot der Doppelbestrafung (Art 4 des 7. Zusatzprotokolls zur EMRK) ist dabei nicht geprüft. -/
 theorem frage_bgld_gericht : strafe ⟨2026, 12, 26⟩ .zeichen true = some (.uebertretung ⟨220000, 42⟩) := by decide
 
 open AustrianLawLean.OoeFLG.Wirkungen in
 /-- **Frage:** Jemand versetzt in Oberösterreich einen Grenzstein des laufenden Verfahrens, ohne dass die Tat vor ein
-    Gericht gehört. Wie hoch kann die Geldstrafe werden?
-    **Antwort:** Bis zu 1 000 Euro. -/
+    Gericht gehört. Kann die Geldstrafe mehr als 1 000 Euro betragen?
+    **Antwort:** Nein. Der Rahmen reicht bis 1 000 Euro. -/
 theorem frage_ooe_strafe : strafe ⟨2026, 12, 26⟩ .markierung false = some (.uebertretung 100000) := by decide
 
 end AustrianLawLean.Fragen.FlurverfassungWirkungen

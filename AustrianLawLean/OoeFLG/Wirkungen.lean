@@ -80,7 +80,7 @@ Treffer, § 68 nicht abgefragt).
   vor dem 1. Jänner 2014 (etwa der Schillingbetrag vom 1. September bis 31. Dezember 2001).
 -/
 
--- Modultabelle: §§ 4 bis 6, 23 Abs 4, 24, 36 bis 38, 42 Abs 3 und 4, 68 Abs 3, 105 Oö. FLG (Vorbehalte, Verkauf, Absonderung, Teilung) | `veraeusserung_grenze`, `ooe_strafrahmen`, `ohne_schmaelerung_nie_versagen`, `spezialteilung_grenze`, `regulierung_grenze`
+-- Modultabelle: §§ 4 bis 6, 23 Abs 4, 24, 36 bis 38, 42 Abs 3 und 4, 68 Abs 3, 105 Oö. FLG (Vorbehalte, Verkauf, Absonderung, Teilung) | `veraeusserung_grenze`, `ooe_strafrahmen`, `spezialteilung_grenze`, `regulierung_grenze`
 
 namespace AustrianLawLean.OoeFLG.Wirkungen
 
@@ -130,7 +130,8 @@ structure Lage where
   /-- Der Zusammenlegungsplan ist rechtskräftig. -/
   planRechtskraeftig : Bool
 
-/-- § 6 Abs 1 Oö. FLG: Ist das Vorhaben nur mit Bewilligung der Agrarbehörde zulässig? `none` vor dem 1. September 2001. -/
+/-- § 6 Abs 1 Oö. FLG: Ist das Vorhaben nur mit Bewilligung der Agrarbehörde zulässig? *Annahme*: Das Vorhaben fällt nicht unter
+die Ausnahme für Bergbauberechtigungen (§ 6 Abs 1 letzter Satz, nicht modelliert). `none` vor dem 1. September 2001. -/
 def bewilligungNoetig (stichtag : Datum) (l : Lage) (v : Vorhaben) : Option Bool :=
   if !gilt ⟨2001, 9, 1⟩ stichtag then none
   else some (l.angeordnet && l.einbezogenLandwirtschaftlich && !l.planRechtskraeftig && v != .sonstiges)
@@ -257,11 +258,11 @@ theorem veraeusserung_grenze :
     genehmigungNoetig ⟨2026, 12, 26⟩ .belastung 1 = some true ∧
     genehmigungNoetig ⟨2001, 8, 31⟩ .veraeusserung 1 = none := by decide
 
-/-- Ohne Schmälerung der Nutzungen darf die Genehmigung nie versagt werden, gleich ob die Organe zustimmen. -/
+/-- Ohne Schmälerung der Nutzungen darf die Genehmigung nie versagt werden, gleich ob die Organe zustimmen. Ausgewiesen: entfaltet im Wesentlichen nur die Definition. -/
 theorem ohne_schmaelerung_nie_versagen (z : Bool) : versagenErlaubt .nein z = .nein := by
   cases z <;> rfl
 
-/-- Die Zustimmung der Organe schließt die Versagung aus (für jede Wertung). -/
+/-- Die Zustimmung der Organe schließt die Versagung aus (für jede Wertung). Ausgewiesen: entfaltet im Wesentlichen nur die Definition. -/
 theorem zustimmung_schliesst_versagung_aus (w : Wertung) : versagenErlaubt w true = .nein := rfl
 
 example : versagenErlaubt .ja false = .ja ∧ versagenErlaubt .offen false = .offen := by decide
@@ -310,7 +311,7 @@ theorem belastung_jede_groesse (s : Datum) (f : Nat) (h : gilt ⟨2001, 9, 1⟩ 
     genehmigungNoetig s .belastung f = some true := by
   simp [genehmigungNoetig, h]
 
-/-- Alle drei Tatbestände haben denselben Rahmen. -/
+/-- Alle drei Tatbestände haben denselben Rahmen. Ausgewiesen: entfaltet im Wesentlichen nur die Definition. -/
 theorem ooe_rahmen_gleich (s : Datum) (t u : Tatbestand) (g : Bool) : strafe s t g = strafe s u g := rfl
 
 /-- Höchstens 1000 Euro; gerichtlich strafbar heißt keine Verwaltungsübertretung; vor 2014 keine Antwort. -/

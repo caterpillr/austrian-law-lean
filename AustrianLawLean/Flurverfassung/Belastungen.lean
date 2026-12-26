@@ -26,7 +26,8 @@ Die Fassungsdaten (RIS „ab“) stehen in den Ländermodulen; die Funktionen hi
   oder Verjährung gründet, ist eine Tatsache des Falls (`titel480`). Eine Last ohne einen solchen Titel fällt nicht unter den Satz über das
   Erlöschen und zählt zu den ‚anderen‘ Belastungen, die aufrecht bleiben.
 * **Ausdrückliche Aufrechterhaltung:** `schicksal` sagt, was die Behörde zu tun hat. Ob die Dienstbarkeit nach dem Plan noch besteht, sagt
-  `bestehtNachPlan`: Eine nicht ausdrücklich aufrechterhaltene erlischt, auch wenn sie notwendig gewesen wäre (VwGH 89/07/0072).
+  `bestehtNachPlan`: Eine nicht ausdrücklich aufrechterhaltene erlischt, auch wenn sie notwendig gewesen wäre (VwGH 89/07/0072 zum
+  oberösterreichischen Recht; für Kärnten und Burgenland *Analogie*).
 * **Ausgedinge (Lesart):** „erlöschen mit Ausnahme der Ausgedinge“: ein Ausgedinge erlischt nach diesem Satz nicht. Es fällt damit unter
   die „anderen“ (sonstigen) Belastungen, die aufrecht bleiben.
 * **Aufrechterhaltung aus öffentlichem Interesse oder wirtschaftlichen Gründen:** Die Agrarbehörde muss sie dann ausdrücklich aufrechterhalten
@@ -34,8 +35,8 @@ Die Fassungsdaten (RIS „ab“) stehen in den Ländermodulen; die Funktionen hi
 
 ## Befunde
 
-* **Ausgedinge bleiben (`ausgedinge_bleibt`):** Ein Ausgedinge erlischt nie, gleich wie die Notwendigkeit beurteilt wird.
-* **Geldabfindung nur mit unbestrittenen Rechten und Zustimmung (`auszahlung_direkt_gdw`):** Fehlt eines von beiden, ist beim Bezirksgericht zu erlegen.
+* **Ausgedinge bleiben (ausgewiesen, `ausgedinge_bleibt`):** Ein Ausgedinge erlischt nie, gleich wie die Notwendigkeit beurteilt wird.
+* **Geldabfindung nur mit unbestrittenen Rechten und Zustimmung (ausgewiesen, `auszahlung_direkt_gdw`):** Fehlt eines von beiden, ist beim Bezirksgericht zu erlegen.
 
 ## Nicht modelliert
 
@@ -88,7 +89,7 @@ def schicksal (art : Lastart) (titel480 : Bool) (notwendig : Wertung) : Schicksa
       | .offen => .offen
     else .bleibt
 
-/-- Ein Ausgedinge bleibt, gleich wie Titel und Notwendigkeit sind. -/
+/-- Ein Ausgedinge bleibt, gleich wie Titel und Notwendigkeit sind. Ausgewiesen: entfaltet im Wesentlichen nur die Definition. -/
 theorem ausgedinge_bleibt (t : Bool) (w : Wertung) : schicksal .ausgedinge t w = .bleibt := rfl
 
 /-- Ohne Pflicht zur Aufrechterhaltung erlischt eine Last genau dann, wenn sie eine Dienstbarkeit oder Reallast auf einem Titel des § 480 ABGB beruht und nicht notwendig ist. -/
@@ -110,7 +111,7 @@ def bestehtNachPlan (art : Lastart) (titel480 ausdruecklich : Bool) : Bool :=
   | .dienstbarkeitOderReallast => !titel480 || ausdruecklich
 
 /-- **Rechtsprechungssatz** (VwGH 89/07/0072, 5. 12. 1989): Eine ersessene, nicht ausdrücklich aufrechterhaltene Dienstbarkeit erlischt. Die
-Notwendigkeit geht in das Ergebnis nicht ein. -/
+Notwendigkeit geht in das Ergebnis nicht ein. Die Entscheidung erging zum Oö. Recht; für Kärnten und Burgenland *Analogie*. -/
 theorem ohne_ausdrueckliche_aufrechterhaltung_erloschen :
     bestehtNachPlan .dienstbarkeitOderReallast true false = false ∧ bestehtNachPlan .dienstbarkeitOderReallast true true = true ∧
     bestehtNachPlan .dienstbarkeitOderReallast false false = true ∧ bestehtNachPlan .ausgedinge true false = true := by decide
@@ -128,7 +129,7 @@ ersichtlichen Rechte dritter Personen sind unbestritten. `zustimmung`: die Buchb
 def auszahlung (unbestritten zustimmung : Bool) : Auszahlung :=
   if unbestritten && zustimmung then .direkt else .gerichtserlag
 
-/-- Direkt ausgezahlt wird genau bei unbestrittenen Rechten und Zustimmung. -/
+/-- Direkt ausgezahlt wird genau bei unbestrittenen Rechten und Zustimmung. Ausgewiesen: entfaltet im Wesentlichen nur die Definition. -/
 theorem auszahlung_direkt_gdw (u z : Bool) : auszahlung u z = .direkt ↔ u = true ∧ z = true := by
   cases u <;> cases z <;> decide
 

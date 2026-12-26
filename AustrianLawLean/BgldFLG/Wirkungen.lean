@@ -45,7 +45,8 @@ Fassungen).
 * **Frist des § 57 Abs 1:** 6 Wochen sind 42 Tage ab der Anzeige. Die Erklärung geht an den Verkäufer (Vorkaufsrecht), das Modell rechnet
   das Ende nach dem Zivilrecht (`Fristende.Regel.zivilrecht`). Eine Verlängerung durch die Agrarbehörde ist eine Eingabe.
 * **Zweidrittel (§ 62):** Abs 1 nennt Anteile. Abs 2 sagt nur „mit Zweidrittelmehrheit“, ohne Bezug; das Modell rechnet nach Köpfen und nach
-  Anteilen und gibt `offen`, wo beide verschieden ausgehen.
+  Anteilen und gibt `offen`, wo beide verschieden ausgehen. Für die Lesart nach Anteilen spricht, dass das Gesetz an anderer Stelle
+  (Beschlüsse der Vollversammlung) ausdrücklich nach Anteilen rechnet; entschieden ist das damit nicht.
 * **Gerichtliche Ahndung (§ 106 Abs 1):** „unbeschadet einer allfälligen strafgerichtlichen Ahndung“: die Verwaltungsstrafe bleibt neben der
   gerichtlichen (anders als § 117 K-FLG). Das gilt nur für Abs 1.
 
@@ -61,12 +62,24 @@ Abgefragt am 26. Dezember 2026 (`ris.py judikatur "FlVfLG Bgld 1970 §…" --ger
   Übertragungsvorgang mit feststehenden Vertragspartnern; das Modell setzt ein solches Geschäft voraus.
 * VwGH 2002/07/0116 zu § 28: Herrschendes und dienendes Grundstück müssen nicht beide einbezogen sein.
 
+## Spannungen
+
+### Beim Vorkauf der Agrargemeinschaft genügt die bloße Erklärung nicht
+**Art:** Ergänzung
+
+**Wortlaut:** § 57 Abs 1 Bgld. FLG: „Erklärt die Agrargemeinschaft nicht innerhalb von 6 Wochen vom Tage der Anzeige der beabsichtigten Übertragung an gerechnet,
+das Anteilsrecht selbst erwerben zu wollen, kann die Übertragung durchgeführt werden.“ (`LBG40022312`)
+
+**Rechtsprechung:** VwGH 2009/07/0040, 16. 12. 2010, ECLI:AT:VWGH:2010:2009070040.X01 (zur damaligen Fassung): »erfordert nicht nur die fristgerechte Erklärung des Berechtigten, das Vorkaufsrecht auszuüben, sondern zumindest auch ein fristgerechtes, konkretes und reales Zahlungsangebot«
+
+**Modell:** folgt dem Gericht (`vorkaufAusgeuebt`); `erklaerung_ohne_angebot_genuegt_nicht` zeigt den Unterschied an einem Beispiel.
+
 ## Befunde
 
 * **Niedrigere Schwelle als in Kärnten und Oberösterreich (`bgld_schwelle_grenze`):** Im Burgenland braucht schon eine Veräußerung von 1001 m²
   die Genehmigung; bis einschließlich 1000 m² nicht.
 * **Erklärung allein reicht beim Vorkauf nicht (`erklaerung_ohne_angebot_genuegt_nicht`):** Die Agrargemeinschaft muss auch fristgerecht zahlen wollen.
-* **Keine Subsidiarität (`bgld_gericht_bleibt_uebertretung`):** Eine gerichtlich strafbare Tat nach § 106 Abs 1 bleibt Verwaltungsübertretung; nach Abs 2 nicht.
+* **Keine Subsidiarität (ausgewiesen, `bgld_gericht_bleibt_uebertretung`):** Eine gerichtlich strafbare Tat nach § 106 Abs 1 bleibt Verwaltungsübertretung; nach Abs 2 nicht.
 * **Sitzungsstörung (`stoerung_niedriger_rahmen`):** Für Störungen und verletzte Mitgliederpflichten gilt der Rahmen von 73 Euro
   oder zwei Wochen.
 
@@ -81,7 +94,7 @@ Abgefragt am 26. Dezember 2026 (`ris.py judikatur "FlVfLG Bgld 1970 §…" --ger
   `VStG.Verjaehrung`) und Versuch.
 -/
 
--- Modultabelle: §§ 4 bis 6, 27 Abs 4, 28, 55 bis 57, 62, 98 Abs 3, 105 Abs 2, 106 Bgld. FLG (Vorbehalte, Verkauf, Anteile, Teilung, Fristen, Strafen) | `bgld_schwelle_grenze`, `zweidrittel_grenze`, `vorkauf_frist_grenze`, `erklaerung_ohne_angebot_genuegt_nicht`, `bgld_gericht_bleibt_uebertretung`, `stoerung_niedriger_rahmen`
+-- Modultabelle: §§ 4 bis 6, 27 Abs 4, 28, 55 bis 57, 62, 98 Abs 3, 105 Abs 2, 106 Bgld. FLG (Vorbehalte, Verkauf, Anteile, Teilung, Fristen, Strafen) | `bgld_schwelle_grenze`, `zweidrittel_grenze`, `vorkauf_frist_grenze`, `erklaerung_ohne_angebot_genuegt_nicht`, `stoerung_niedriger_rahmen`
 
 namespace AustrianLawLean.BgldFLG.Wirkungen
 
@@ -227,9 +240,10 @@ def vorkaufAusgeuebt (anzeige erklaerung : Datum) (angebot verlaengertBis : Opti
     | some a => e.und ((vorkaufRechtzeitig anzeige a verlaengertBis).getD .offen))
 
 /-- § 57 Abs 2 Bgld. FLG: Mit der Begründung des Erwerbs durch die Agrargemeinschaft darf nur versagt werden, wenn ihr Übernahmepreis
-mindestens so hoch ist wie das Gebot des Dritten. Beträge in Cent. `false` heißt: Diese Begründung trägt die Versagung nicht. -/
-def versagungWegenErwerbPreis (stichtag : Datum) (preisAgCent gebotDritterCent : Nat) : Option Bool :=
-  if gilt ⟨2021, 1, 1⟩ stichtag then some (decide (gebotDritterCent ≤ preisAgCent)) else none
+mindestens so hoch ist wie das Gebot des Dritten. Beträge in Cent. Die Bedingung ist nur notwendig: `nein` heißt, diese Begründung
+trägt die Versagung nicht; ist sie erfüllt, bleibt es `offen`, ob versagt werden darf. -/
+def versagungWegenErwerbPreis (stichtag : Datum) (preisAgCent gebotDritterCent : Nat) : Option Wertung :=
+  if gilt ⟨2021, 1, 1⟩ stichtag then some (if gebotDritterCent ≤ preisAgCent then .offen else .nein) else none
 
 /-! ## § 62: Teilung auf Antrag -/
 
@@ -361,8 +375,8 @@ example : zuGenehmigen ⟨2026, 12, 26⟩ .mitglied false false false = some tru
 example : anzeigepflicht ⟨2026, 12, 26⟩ .mitglied false = some true ∧ anzeigepflicht ⟨2026, 12, 26⟩ .mitglied true = some false ∧
     anzeigepflicht ⟨2026, 12, 26⟩ .andere false = some false ∧ anzeigepflicht ⟨2020, 12, 31⟩ .mitglied false = none := by decide
 
-example : versagungWegenErwerbPreis ⟨2026, 12, 26⟩ 500000 500000 = some true ∧
-    versagungWegenErwerbPreis ⟨2026, 12, 26⟩ 499999 500000 = some false := by decide
+example : versagungWegenErwerbPreis ⟨2026, 12, 26⟩ 500000 500000 = some .offen ∧
+    versagungWegenErwerbPreis ⟨2026, 12, 26⟩ 499999 500000 = some .nein := by decide
 
 /-- Sechs Wochen ab dem 13. November 2026 sind der 25. Dezember (Feiertag); die Erklärung ist bis Montag, den 28. Dezember, rechtzeitig. -/
 theorem vorkauf_frist_grenze :
@@ -387,7 +401,7 @@ example : ruecktrittRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 2, 2⟩ = some .ja ∧
     kostenantragRechtzeitig ⟨2026, 12, 11⟩ ⟨2026, 12, 28⟩ = some true ∧
     kostenantragRechtzeitig ⟨2026, 12, 11⟩ ⟨2026, 12, 29⟩ = some false := by decide +kernel
 
-/-- Eine gerichtlich strafbare Tat nach Abs 1 bleibt Verwaltungsübertretung, mit demselben Rahmen. -/
+/-- Eine gerichtlich strafbare Tat nach Abs 1 bleibt Verwaltungsübertretung, mit demselben Rahmen. Ausgewiesen: entfaltet im Wesentlichen nur die Definition. -/
 theorem bgld_gericht_bleibt_uebertretung (s : Datum) (g : Bool) :
     strafe s .zeichen g = strafe s .zeichen false ∧ strafe s .anordnung g = strafe s .anordnung false ∧
     strafe s .organbehinderung g = strafe s .organbehinderung false := ⟨rfl, rfl, rfl⟩

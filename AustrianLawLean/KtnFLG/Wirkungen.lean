@@ -102,7 +102,7 @@ def einbeziehung (stichtag : Datum) (antrag nachPlanRechtskraft : Bool) (erforde
   else some (if antrag && nachPlanRechtskraft then .nein else erforderlich)
 
 /-- § 5 Abs 1 K-FLG: Macht ein Umstand die gesetzmäßige Zusammenlegung unmöglich, hat die Agrarbehörde das Verfahren mit Verordnung
-einzustellen. `true` heißt: Sie muss. `none` vor dem 8. August 1979. -/
+einzustellen. `ja` heißt: Sie muss. `none` vor dem 8. August 1979. -/
 def einstellungPflicht (stichtag : Datum) (unmoeglich : Wertung) : Option Wertung :=
   if gilt ⟨1979, 8, 8⟩ stichtag then some unmoeglich else none
 
@@ -395,7 +395,7 @@ theorem ktn_gericht_verdraengt (s : Datum) (t : Tatbestand) (h : gilt ⟨2020, 1
     strafe s t true = some .gerichtlich := by
   simp [strafe, h]
 
-/-- Der Rahmen hängt nicht am Tatbestand: Alle neun werden gleich behandelt. -/
+/-- Der Rahmen hängt nicht am Tatbestand: Alle neun werden gleich behandelt. Ausgewiesen: entfaltet im Wesentlichen nur die Definition. -/
 theorem ktn_rahmen_gleich (s : Datum) (t u : Tatbestand) (g : Bool) : strafe s t g = strafe s u g := rfl
 
 example : strafe ⟨2026, 12, 26⟩ .stoerung false = some (.uebertretung ⟨220000, 42⟩) ∧
