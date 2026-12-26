@@ -49,6 +49,14 @@ Abfrage im RIS (Justiz, Normen ‚KlGG §6‘, ‚KlGG §7‘, ‚KlGG §12‘, 
   Grundstückes betrifft«.
 * **RS0063738** (OGH 8 Ob 67/69, ECLI:AT:OGH0002:1969:RS0063738, zu § 7 Abs 1): Die klagende Partei hat »das Vorliegen des
   Kündigungsgrundes und nicht die beklagte Partei dessen Mangel zu behaupten und nachzuweisen«.
+* **RS0038560** (OGH 5 Ob 133/62, ECLI:AT:OGH0002:1962:RS0038560, zu § 6 Abs 2): »Die vorläufige Aufkündigung von
+  Generalpachtverträgen im Sinne des § 1114 ABGB ist an die Kündigungsgründe des § 6 Abs 2 KlGG gebunden.«
+* **OGH 5 Ob 133/62** (27. September 1962, SZ 35/101, ECLI:AT:OGH0002:1962:0050OB00133.62.0927.000; Entscheidungstext am
+  26. Dezember 2026 gelesen): Ein Vertrag auf zwanzig Jahre, der sich um fünf Jahre verlängert, wenn er nicht sechs Monate vor
+  Ablauf gekündigt wird, kann nicht wegen Zeitablaufs gekündigt werden. Unter »Pachtverträgen auf bestimmte Zeit« versteht das
+  Gesetz nach der Entscheidung nur solche mit unbedingtem Endtermin, »weil ausdrücklich auf § 569 ZPO. hingewiesen wird«.
+  Deshalb heißt die Eingabe `unbedingterEndtermin` (`KlGG.Kuendigung.grundZulaessig`). Beim Unterpachtvertrag macht § 12 Abs 2
+  Satz 1 keinen Unterschied („gleichgültig, ob er auf unbestimmte oder bestimmte Zeit abgeschlossen ist“).
 * **RS0020790** (OGH 4 Ob 513/79 u. a., ECLI:AT:OGH0002:1979:RS0020790, zu § 569 ZPO): Die Vermutung der Erneuerung ist durch eine
   unverzügliche, eindeutige Ablehnung widerlegt (Eingabe `ablehnungErklaert`).
 
@@ -87,6 +95,9 @@ ist oder doch die beabsichtigte Bebauung nur einen Teil des aufgekündigten Grun
 
 ## Nicht modelliert
 
+* § 563 Abs 1 ZPO (`NOR40105063`): Die Aufkündigung ist vor Beginn der Kündigungsfrist bei Gericht anzubringen, „Nach
+  Fristbeginn angebrachte Aufkündigungen sind von Amts wegen durch Beschluss zurückzuweisen.“ Das Modell kennt nur den Tag des
+  Zugangs. Ob Abs 1 für die Fristen des KlGG gilt (er verweist auf § 560 Abs 1 Z 1 und 2 ZPO), ist nicht geprüft.
 * Die Kündigung durch den Pächter (Form, Frist) und der Fall, dass gegen die Aufkündigung keine Einwendungen erhoben werden (dann
   kommt es auf den Grund nicht an): Die Kündigungsfunktionen setzen Einwendungen voraus.
 * @nicht-modelliert 10011324/p6/abs5: Befugnis des Verpächters, die Kündigung auf Teile zu beschränken; keine eigene Voraussetzung.
@@ -112,7 +123,7 @@ open AustrianLawLean.KlGG.Einzelpacht (Bestimmung)
 
 /-- Termin und Zustellung einer gerichtlichen Kündigung. Ein Tag, der kein Termin des KlGG ist, wirkt nie (`terminZulaessig`;
     RS0075143). Ist zum zulässigen Termin verspätet zugestellt und die Verspätung nicht gerügt, so wirkt die Aufkündigung nach § 563
-    Abs 2 ZPO (`ZPO.Aufkuendigung560.wirksamFuerGenanntenTermin563`) für den genannten Termin. Ob das auch für die Fristen des KlGG
+    Abs 2 ZPO für den genannten Termin (wie `ZPO.Aufkuendigung560.wirksamFuerGenanntenTermin563`, hier nicht aufgerufen). Ob das auch für die Fristen des KlGG
     gilt, ist nicht entschieden (§ 563 Abs 2 verweist auf die Fristen des § 560 Abs 1 Z 1 und 2): `offen` (**Lesart**). Mit Rüge
     entscheidet die Frist des KlGG.
     * Keine Stelle des Gesetzes; Baustein. -/
@@ -124,14 +135,14 @@ def rechtzeitig (terminZulaessig : Bool) (frist : Wertung) (verspaetungGeruegt :
     | .nein | .offen => .offen
 
 /-- Ist die gerichtliche Kündigung eines Generalpachtvertrags durch den Verpächter wirksam, wenn Einwendungen erhoben werden?
-    Gerichtliche Form (§ 7 Abs 1), bei befristetem Vertrag ein zulässiger Grund (§ 6 Abs 3), Termin und Frist (§ 6 Abs 1,
+    Gerichtliche Form (§ 7 Abs 1), ein zulässiger Grund (§ 6 Abs 2 oder, nur bei unbedingtem Endtermin, Abs 3), Termin und Frist (§ 6 Abs 1,
     `rechtzeitig`) und das Vorliegen des Grundes (Wertung des Gerichts). `grundVorliegt` meint einen angeführten (§ 7 Abs 1 Satz 2)
     und nachgewiesenen Grund; die Aufhebung nach Zahlung (§ 7 Abs 5, `Kuendigung.aufhebungNachAbs5Abs6`) ist nicht geprüft. `nein`
     wegen gerügter Verspätung heißt nur: nicht zum genannten Termin (§ 563 Abs 2 Satz 2 ZPO).
     @key 10011324/p7/abs1/satz1 -/
-def generalpachtKuendigungW (k : Fristende.Fristkalender) (gerichtlich dringlichkeitBestaetigt befristet : Bool)
+def generalpachtKuendigungW (k : Fristende.Fristkalender) (gerichtlich dringlichkeitBestaetigt unbedingterEndtermin : Bool)
     (g : GeneralpachtGrund) (zugang termin : Datum) (verspaetungGeruegt : Bool) (grundVorliegt : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool gerichtlich) (Wertung.und (Wertung.ofBool (grundZulaessig befristet g))
+  Wertung.und (Wertung.ofBool gerichtlich) (Wertung.und (Wertung.ofBool (grundZulaessig unbedingterEndtermin g))
     (Wertung.und (rechtzeitig (istGeneralpachtTermin dringlichkeitBestaetigt termin)
       (generalpachtTerminW k dringlichkeitBestaetigt zugang termin) verspaetungGeruegt) grundVorliegt))
 
@@ -159,8 +170,9 @@ example : unterpachtKuendigungW Kuendigung.beispielKalender false ⟨2026, 12, 1
   (brief_kuendigt_nicht _ true false true .a _ _ _).2
 
 /-- Gerichtlich, rechtzeitig und mit Grund: wirksam. Verspätet zugestellt: mit Rüge nicht, ohne Rüge offen; ein Tag, der kein
-    Termin ist, auch ohne Rüge nicht. Ein befristeter Generalpachtvertrag kann nicht wegen Eigenbedarfs (lit a) gekündigt
-    werden. Ein offener Grund bleibt offen. -/
+    Termin ist, auch ohne Rüge nicht. Ein Generalpachtvertrag mit unbedingtem Endtermin kann vor dessen Ablauf nicht wegen
+    Eigenbedarfs (lit a oder c) gekündigt werden, ein Vertrag, der sich mangels Kündigung verlängert, schon. Ein offener Grund
+    bleibt offen. -/
 theorem klgg_kuendigung_beispiele :
     unterpachtKuendigungW Kuendigung.beispielKalender true ⟨2026, 12, 1⟩ ⟨2027, 3, 31⟩ true .ja = .ja ∧
     unterpachtKuendigungW Kuendigung.beispielKalender true ⟨2027, 1, 4⟩ ⟨2027, 3, 31⟩ true .ja = .nein ∧
@@ -168,7 +180,10 @@ theorem klgg_kuendigung_beispiele :
     unterpachtKuendigungW Kuendigung.beispielKalender true ⟨2026, 12, 1⟩ ⟨2027, 5, 31⟩ false .ja = .nein ∧
     unterpachtKuendigungW Kuendigung.beispielKalender true ⟨2026, 12, 1⟩ ⟨2027, 3, 31⟩ true .offen = .offen ∧
     generalpachtKuendigungW Kuendigung.beispielKalender true false false .a ⟨2027, 6, 1⟩ ⟨2027, 12, 31⟩ true .ja = .ja ∧
-    generalpachtKuendigungW Kuendigung.beispielKalender true false true .a ⟨2027, 6, 1⟩ ⟨2027, 12, 31⟩ true .ja = .nein := by
+    generalpachtKuendigungW Kuendigung.beispielKalender true false true .a ⟨2027, 6, 1⟩ ⟨2027, 12, 31⟩ true .ja = .nein ∧
+    generalpachtKuendigungW Kuendigung.beispielKalender true false false .c ⟨2027, 6, 1⟩ ⟨2027, 12, 31⟩ true .ja = .ja ∧
+    generalpachtKuendigungW Kuendigung.beispielKalender true false true .c ⟨2027, 6, 1⟩ ⟨2027, 12, 31⟩ true .ja = .nein ∧
+    generalpachtKuendigungW Kuendigung.beispielKalender true false true .d ⟨2027, 6, 1⟩ ⟨2027, 12, 31⟩ true .ja = .ja := by
   decide +kernel
 
 /-! ## Angeführte Gründe und Beweislast (§ 7 Abs 1 Satz 2 und 3) -/
@@ -209,10 +224,10 @@ theorem klgg_nachweis_beispiele :
 
 /-- § 6 Abs 4: Ist die Vereinbarung nichtig? `gruende` sind die vereinbarten Gründe aus lit a bis f; `darueberHinaus` heißt, sie
     nennt einen weiteren Grund, senkt eine Schwelle (etwa Kündigung schon nach einem Monat Rückstand), kürzt eine Frist oder
-    lässt andere Termine zu.
+    lässt andere Termine zu. `unbedingterEndtermin` wie bei `KlGG.Kuendigung.grundZulaessig`.
     @key 10011324/p6/abs4 -/
-def generalpachtKlauselNichtig (befristet unbeschraenkt darueberHinaus : Bool) (gruende : List GeneralpachtGrund) : Bool :=
-  unbeschraenkt || darueberHinaus || gruende.any (fun g => !grundZulaessig befristet g)
+def generalpachtKlauselNichtig (unbedingterEndtermin unbeschraenkt darueberHinaus : Bool) (gruende : List GeneralpachtGrund) : Bool :=
+  unbeschraenkt || darueberHinaus || gruende.any (fun g => !grundZulaessig unbedingterEndtermin g)
 
 /-- § 12 Abs 5 mit § 6 Abs 4: beim Unterpachtvertrag. § 12 Abs 2 zählt die Gründe nur beispielhaft auf („insbesondere“); ein
     weiterer vereinbarter Grund macht die Klausel nichtig, wenn er nicht wichtig ist (**Lesart** von „sinngemäß“).
@@ -226,10 +241,12 @@ def unterpachtKlauselNichtig (unbeschraenkt : Bool) (weitererGrund : Option Wert
     | none => .nein
     | some wichtig => wichtig.nicht
 
-/-- Unbeschränkt ist immer nichtig; lit a ist beim befristeten Vertrag zu weit, beim unbefristeten nicht. -/
+/-- Unbeschränkt ist immer nichtig; lit a und c sind beim Vertrag mit unbedingtem Endtermin zu weit, sonst (auch bei
+    bedingtem Endtermin) nicht. -/
 theorem klgg_klausel_beispiele :
     generalpachtKlauselNichtig false true false [] = true ∧ generalpachtKlauselNichtig false false false [.a, .d] = false ∧
-    generalpachtKlauselNichtig true false false [.a] = true ∧ generalpachtKlauselNichtig false false true [.d] = true ∧
+    generalpachtKlauselNichtig true false false [.a] = true ∧ generalpachtKlauselNichtig true false false [.c] = true ∧
+    generalpachtKlauselNichtig false false false [.c] = false ∧ generalpachtKlauselNichtig false false true [.d] = true ∧
     unterpachtKlauselNichtig true none = .ja ∧ unterpachtKlauselNichtig false none = .nein ∧
     unterpachtKlauselNichtig false (some .ja) = .nein ∧ unterpachtKlauselNichtig false (some .nein) = .ja ∧
     unterpachtKlauselNichtig false (some .offen) = .offen := by
@@ -302,7 +319,8 @@ example : verhaltenZurechenbar .b false true .nein = .nein := (besuch_nur_b_und_
 
 /-- § 6 Abs 6: Gilt der befristete Generalpachtvertrag als auf unbestimmte Zeit verlängert? `erlischtDurchZeitablauf`: befristet,
     ohne dass es einer Aufkündigung bedarf (sonst `none`). Die Voraussetzungen des § 569 ZPO: fortgesetzter Gebrauch, der
-    Verpächter lässt es dabei bewenden, keine Klage in der Frist (`ZPO.Bestandverfahren568.erneuerungsfristEnde569`); eine
+    Verpächter lässt es dabei bewenden, keine Klage in der Frist (Eingabe `keineKlageInDerFrist`; das Fristende rechnet
+    `ZPO.Bestandverfahren568.erneuerungsfristEnde569`, hier nicht aufgerufen); eine
     deutliche, unverzügliche Ablehnung widerlegt die Vermutung (RS0020790).
     @key 10011324/p6/abs6 -/
 def generalpachtVerlaengert (erlischtDurchZeitablauf gebrauchFortgesetzt bewendenlassen : Bool)

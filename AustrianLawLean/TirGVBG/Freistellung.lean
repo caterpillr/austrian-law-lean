@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -49,6 +50,20 @@ und Tirol) von Justiz, VwGH, VfGH und LVwG. Keine der gefundenen Entscheidungen 
 
 ## Persönlicher Geltungsbereich
 
+**Geltungsbereich (§ 1 G-VBG, `LTI40045780`, am 26. Dezember 2026 gelesen):** Abs 1: „Dieses Gesetz gilt, soweit im Abs. 2
+nichts anderes bestimmt ist, für alle Bediensteten, die in einem privatrechtlichen Dienstverhältnis zu einer Gemeinde, mit
+Ausnahme der Stadt Innsbruck, oder zu einem Gemeindeverband stehen (Vertragsbedienstete).“ Abs 2 nimmt aus: lit a Lehrer an
+Gemeindemusikschulen, b Personen mit besonderen Dienstordnungen der Gemeinden und Gemeindeverbände aus der Zeit vor dem
+1. Oktober 1998, c Personen, für die das Theaterarbeitsgesetz, e das Gehaltskassengesetz 1959 oder 2002, f das
+Hausbesorgergesetz, i das Gutsangestelltengesetz gilt, j Personen, für die das Bauarbeiter-Urlaubs- und Abfertigungsgesetz
+gilt, d Konsiliarärzte, g Personen in Ausbildung zu einem nichtärztlichen Gesundheits- oder Sozialbetreuungsberuf, h
+Lehrlinge, Praktikanten und Ferialarbeitskräfte. Abs 3: Für Waldaufseher und Forstarbeiter gilt der Kollektivvertrag; werden
+sie vom selben Dienstgeber zusätzlich mindestens zur Hälfte der Vollbeschäftigung anders verwendet, gilt dieses Gesetz. Abs 4:
+„Dieses Gesetz gilt nicht für Personen, für deren Dienstverhältnis das Landarbeitsgesetz 2021 gilt, sowie für Personen, die
+in land- und forstwirtschaftlichen Betrieben einer Gemeinde oder eines Gemeindeverbandes beschäftigt sind; für letztere gelten
+die Bestimmungen des Landarbeitsgesetzes 2021 mit Ausnahme der Abschnitte 13, 14, 17 bis 21, 23 und 24 sinngemäß.“ Die
+Funktionen prüfen den Geltungsbereich nicht: Er ist vorausgesetzt.
+
 Für pädagogische Fachkräfte, Assistenzkräfte, Schulassistenzkräfte und Freizeitpädagogen tritt bei § 89 an die Stelle des
 Kalenderjahres das Kinderbetreuungsjahr (§ 104 Abs 5, § 111) bzw. für Schulassistenz und Freizeitpädagogen das Schuljahr
 (§§ 113, 114). Die Wochenzahl bleibt gleich; `verbraucht` in `pflegeRestStunden` ist auf dieses Jahr zu beziehen.
@@ -68,10 +83,29 @@ das Übergangsrecht sind nicht modelliert.
 
 ## Nicht modelliert
 
-* § 88 Abs 3 (Meldefrist vor dem Antritt), Abs 4 (vorzeitiges Ende bei Aufhebung des Haushalts), Abs 5 (Mindestbetrag Familienzeitbonus) und Abs 6.
+* § 88 Abs 3 im Übrigen (Glaubhaftmachen; bei Annahme an Kindes Statt der Tag der Annahme), Abs 4 (vorzeitiges Ende bei Aufhebung des Haushalts), Abs 5 (Mindestbetrag Familienzeitbonus) und Abs 6.
 * § 89 Abs 2 (nahe Angehörige: Eingabe `naheAngehoerige` als Tatsache in `Grund`), Abs 7 (Anrechnung der Urlaubsunterbrechung).
 * § 89a Abs 4, 5 und 7, § 90 Abs 2 (Unterbringung in der Krankenanstalt, gleiche Folge wie Abs 1).
 * § 92 Abs 2, 3, 5, 6 und 7; die Glaubhaftmachung; die Fristen von fünf und zehn Arbeitstagen (Arbeitstage des Dienstplans).
+* @nicht-modelliert 20000488/p88/abs1/satz2: Ersatzfristen, wenn keine Mutterschutzvorschrift für die Mutter gilt (Eingabe `imSchutzzeitraum`).
+* @nicht-modelliert 20000488/p88/abs2/satz2: Beginn der Freistellung bei Annahme.
+* @nicht-modelliert 20000488/p88/abs4: Vorzeitiges Ende bei Aufhebung des gemeinsamen Haushalts.
+* @nicht-modelliert 20000488/p88/abs5/satz2: Kinderzulage bei der Vergleichsrechnung zum Familienzeitbonus.
+* @nicht-modelliert 20000488/p88/abs6: Anrechnung auf die Dienstzeit.
+* @nicht-modelliert 20000488/p89/abs2: Kreis der nahen Angehörigen (Tatsache in `Grund`).
+* @nicht-modelliert 20000488/p89/abs7: Anrechnung der Urlaubsunterbrechung.
+* @nicht-modelliert 20000488/p89a/abs4: Pflegefreistellung neben der Begleitung.
+* @nicht-modelliert 20000488/p89a/abs5: Meldung der Bewilligung.
+* @nicht-modelliert 20000488/p89a/abs6/satz3-5: Rückzahlung, Anrechnung, Arbeitsplatz.
+* @nicht-modelliert 20000488/p89a/abs7: Vorzeitiges Ende.
+* @nicht-modelliert 20000488/p90/abs2: Unterbringung in einer Krankenanstalt, gleiche Folge wie Abs 1.
+* @nicht-modelliert 20000488/p90/abs3: Einordnung als Verhinderung durch Krankheit.
+* @nicht-modelliert 20000488/p92/abs1/s1/satz1-4: Angehörige, Zulässigkeit der Maßnahmen.
+* @nicht-modelliert 20000488/p92/abs2: Glaubhaftmachung.
+* @nicht-modelliert 20000488/p92/abs3: Fristen der Gewährung in Arbeitstagen.
+* @nicht-modelliert 20000488/p92/abs5: Kürzung des Entgelts.
+* @nicht-modelliert 20000488/p92/abs6: Entfall des Entgelts.
+* @nicht-modelliert 20000488/p92/abs7: Anwendung auf die vom Gesetz sonst ausgenommenen Bediensteten.
 -/
 
 -- Modultabelle: §§ 88, 89, 89a, 90, 92 G-VBG 2012 (Tirol) | `pflege_wochen`, `zweite_woche_grenze`, `rehab_vier_wochen`
@@ -92,14 +126,26 @@ inductive Anlass88 where
   | annahme (geburtstag uebernahme : Datum) (haushalt : Bool)
   deriving DecidableEq, Repr
 
-/-- § 88 Abs 1 und 2: Höchstausmaß der Freistellung in Tagen (0: keine). `none` vor dem 1. August 2022. -/
+/-- § 88 Abs 1 und 2: Höchstausmaß der Freistellung in Tagen (0: keine). `none` vor dem 1. August 2022 und bei einer Übernahme
+vor der Geburt des Kindes (unmöglich).
+    @key 20000488/p88/abs1/satz1, 20000488/p88/abs2/satz1 -/
 def kinderFreistellungTage (stichtag : Datum) (a : Anlass88) : Option Nat :=
   if Datum.lt stichtag ⟨2022, 8, 1⟩ then none
-  else some (match a with
-    | .geburt h z => if h && z then 31 else 0
-    | .annahme g u h => if h && Datum.lt u (Datum.plusJahre g 2) then 31 else 0)
+  else match a with
+    | .geburt h z => some (if h && z then 31 else 0)
+    | .annahme g u h => if Datum.lt u g then none else some (if h && Datum.lt u (Datum.plusJahre g 2) then 31 else 0)
 
-/-- § 88 Abs 5: Bezüge während der Freistellung, um 20 vom Hundert gekürzt, in Cent mal 100 (ohne Rundung). -/
+/-- § 88 Abs 3 für die Geburt: Ist der Beginn spätestens eine Woche vor dem beabsichtigten Antritt bekannt gegeben? Die Frist ist
+zurückgerechnet (`Fristfunktion.rueckwaerts`): Fällt der Tag auf einen freien Tag, ist es dazwischen `offen`. `none` vor dem
+1. August 2022.
+    @key 20000488/p88/abs3 -/
+def meldungGeburt (antritt meldung : Datum) : Option Wertung :=
+  if Datum.lt antritt ⟨2022, 8, 1⟩ then none
+  else some ((Fristende.Fristfunktion.rueckwaerts.ende (Fristende.argKalender .offen) (antritt.toTag - 7)).rechtzeitig meldung.toTag)
+
+/-- § 88 Abs 5: Bezüge während der Freistellung, um 20 vom Hundert gekürzt, in Cent mal 100 (ohne Rundung). Den Mindestbetrag
+(die gekürzten Nettobezüge dürfen den Familienzeitbonus nicht unterschreiten) rechnet die Funktion nicht.
+    @key 20000488/p88/abs5/satz1 -/
 def bezuegeHundertstel (bezuegeCent : Nat) : Nat := bezuegeCent * 80
 
 /-! ## § 89: Pflegefreistellung -/
@@ -123,33 +169,39 @@ inductive Grund where
 def unterZwoelf (geburt tag : Datum) : Bool := Datum.lt tag (Datum.plusJahre geburt 12)
 
 /-- § 89 Abs 3 und 4: Wochen (Dienstzeit) der Pflegefreistellung im Kalenderjahr für diesen Grund: 0, 1 oder 2.
-`none` vor dem 1. Jänner 2026. -/
+`none` vor dem 1. Jänner 2026 und für ein am Stichtag noch nicht geborenes Kind.
+    @key 20000488/p89/abs1, 20000488/p89/abs3, 20000488/p89/abs4 -/
 def pflegeWochen (stichtag : Datum) (g : Grund) : Option Nat :=
   if Datum.lt stichtag ⟨2026, 1, 1⟩ then none
-  else some (match g with
-    | .pflegeAngehoerige => 1
-    | .betreuungsausfall => 1
-    | .spitalsbegleitung geb => if unterZwoelf geb stichtag then 1 else 0
-    | .kindPflege geb fbh => if unterZwoelf geb stichtag || fbh then 2 else 1)
+  else match g with
+    | .pflegeAngehoerige => some 1
+    | .betreuungsausfall => some 1
+    | .spitalsbegleitung geb => if Datum.lt stichtag geb then none else some (if unterZwoelf geb stichtag then 1 else 0)
+    | .kindPflege geb fbh => if Datum.lt stichtag geb then none else some (if unterZwoelf geb stichtag || fbh then 2 else 1)
 
 /-- § 89 Abs 3 und 4: Höchstausmaß in Stunden bei `wochenStunden` dienstplanmäßigen Stunden je Woche, abzüglich der schon
-`verbraucht` Stunden. -/
+`verbraucht` Stunden.
+    @key 20000488/p89/abs3 -/
 def pflegeRestStunden (wochen wochenStunden verbraucht : Nat) : Nat := wochen * wochenStunden - verbraucht
 
 /-- § 89 Abs 5: Bereits verbrauchte Stunden nach Änderung des Beschäftigungsausmaßes von `alt` auf `neu` Wochenstunden,
-auf volle Stunden aufgerundet (`alt` > 0). -/
-def umgerechnet (verbraucht alt neu : Nat) : Nat := (verbraucht * neu + (alt - 1)) / alt
+auf volle Stunden aufgerundet. `none`, wenn vorher keine Wochenstunden bestanden (unmöglich).
+    @key 20000488/p89/abs5 -/
+def umgerechnet (verbraucht alt neu : Nat) : Option Nat := if alt = 0 then none else some ((verbraucht * neu + (alt - 1)) / alt)
 
 /-- § 89 Abs 6: Urlaub ohne vorherige Vereinbarung, wenn die Pflegefreistellung erschöpft ist und der Zweck ein in Abs 4
-genannter ist. -/
+genannter ist.
+    @key 20000488/p89/abs6 -/
 def urlaubOhneVereinbarung (erschoepft zweckAbs4 : Bool) : Bool := erschoepft && zweckAbs4
 
 /-! ## § 89a: Begleitung beim Rehabilitationsaufenthalt -/
 
 /-- § 89a Abs 1: Anspruch dem Grunde nach (Freistellung unter Entfall der Bezüge). `geburt`: Kind; `bewilligt`:
-stationärer Aufenthalt bewilligt; `notwendig`: notwendige Begleitung. `none` vor dem 1. August 2024. -/
+stationärer Aufenthalt bewilligt; `notwendig`: notwendige Begleitung. `none` vor dem 1. August 2024 und für ein am Stichtag
+noch nicht geborenes Kind.
+    @key 20000488/p89a/abs1 -/
 def rehaAnspruch (stichtag geburt : Datum) (notwendig bewilligt : Bool) : Option Bool :=
-  if Datum.lt stichtag ⟨2024, 8, 1⟩ then none
+  if Datum.lt stichtag ⟨2024, 8, 1⟩ || Datum.lt stichtag geburt then none
   else some (notwendig && bewilligt && Datum.lt stichtag (Datum.plusJahre geburt 14))
 
 /-- § 89a Abs 2 und 3: Ist diese Inanspruchnahme zulässig? Alle Dauern in Tagen. `eigene`: eigene schon bezogene Tage je
@@ -160,19 +212,23 @@ Inanspruchnahme davor oder danach und dauert mindestens eine Woche.
 `rehaAnspruch`.
 Ob die vier Wochen „pro Kind und Kalenderjahr“ für jede Person oder für beide zusammen gelten, lässt der Text bei
 Inanspruchnahme nacheinander offen: Überschreiten erst beide zusammen 28 Tage, ist das Ergebnis `offen`. Bei
-Gleichzeitigkeit sagt Abs 3 „insgesamt höchstens vier Wochen“. -/
-def rehaZulaessig (eigene andere beantragt : Nat) (gleichzeitig therapeutisch : Bool) : Wertung :=
-  if gleichzeitig then Wertung.ofBool (therapeutisch && decide (eigene + andere + beantragt ≤ 28))
-  else if 28 < eigene + beantragt ∨ (andere ≠ 0 ∧ beantragt < 7) then .nein
-  else if eigene + andere + beantragt ≤ 28 then .ja else .offen
+Gleichzeitigkeit sagt Abs 3 „insgesamt höchstens vier Wochen“. `none`, wenn gar kein Tag beantragt wird.
+    @key 20000488/p89a/abs2, 20000488/p89a/abs3 -/
+def rehaZulaessig (eigene andere beantragt : Nat) (gleichzeitig therapeutisch : Bool) : Option Wertung :=
+  if beantragt = 0 then none
+  else some (if gleichzeitig then Wertung.ofBool (therapeutisch && decide (eigene + andere + beantragt ≤ 28))
+    else if 28 < eigene + beantragt ∨ (andere ≠ 0 ∧ beantragt < 7) then .nein
+    else if eigene + andere + beantragt ≤ 28 then .ja else .offen)
 
-/-- § 89a Abs 6 (nicht § 92 Abs 6, dort entfällt bei einem ganzen Kalendermonat das ganze Monatsentgelt): je Kalendertag ein Dreißigstel des Monatsentgelts samt Kinderzulage; in Dreißigstel-Cent. -/
+/-- § 89a Abs 6 (nicht § 92 Abs 6, dort entfällt bei einem ganzen Kalendermonat das ganze Monatsentgelt): je Kalendertag ein Dreißigstel des Monatsentgelts samt Kinderzulage; in Dreißigstel-Cent.
+    @key 20000488/p89a/abs6/satz1-2 -/
 def abzugDreissigstel (monatsCent tage : Nat) : Nat := monatsCent * tage
 
 /-! ## § 90: Kuraufenthalt -/
 
 /-- § 90 Abs 1: Dienstbefreiung für eine Kur: Träger oder Beitrag, anerkannte Kurart unter ärztlicher Überwachung, und keine
-zwingenden dienstlichen Gründe (Wertung). -/
+zwingenden dienstlichen Gründe (Wertung).
+    @key 20000488/p90/abs1 -/
 def kurFrei (stichtag : Datum) (kostenOderBeitrag anerkannteKur ueberwacht : Bool) (zwingendeGruende : Wertung) : Option Wertung :=
   if Datum.lt stichtag ⟨2026, 1, 1⟩ then none
   else some (Wertung.und (Wertung.ofBool (kostenOderBeitrag && anerkannteKur && ueberwacht)) (Wertung.nicht zwingendeGruende))
@@ -189,7 +245,9 @@ inductive Hospiz where
   | schwerstkrankesKind (ausgeschoepft : Bool) (weitere : Nat) (neueTherapie : Bool)
   deriving DecidableEq, Repr
 
-/-- § 92 Abs 1 und 4: Höchstmonate der ersten Maßnahme (0: keine Gewährung mehr). `none` vor dem 1. September 2026. -/
+/-- § 92 Abs 1 und 4: Höchstmonate der ersten Maßnahme (0: keine Gewährung mehr). `none` vor dem 1. September 2026.
+    @key 20000488/p92/abs1/satz1, 20000488/p92/abs1/lita, 20000488/p92/abs1/litb, 20000488/p92/abs1/litc
+    @key 20000488/p92/abs4/satz1-2, 20000488/p92/abs4/satz4 -/
 def hospizErst (stichtag : Datum) (h : Hospiz) : Option Nat :=
   if Datum.lt stichtag ⟨2026, 9, 1⟩ then none
   else some (match h with
@@ -197,7 +255,8 @@ def hospizErst (stichtag : Datum) (h : Hospiz) : Option Nat :=
     | .schwerstkrankesKind false _ _ => 5
     | .schwerstkrankesKind true n t => if n < 2 ∧ t then 9 else 0)
 
-/-- § 92 Abs 1 und 4: Gesamtdauer mit Verlängerung in Monaten (0: keine Gewährung mehr). -/
+/-- § 92 Abs 1 und 4: Gesamtdauer mit Verlängerung in Monaten (0: keine Gewährung mehr).
+    @key 20000488/p92/abs1/s1/satz5, 20000488/p92/abs4/satz3 -/
 def hospizGesamt (stichtag : Datum) (h : Hospiz) : Option Nat :=
   if Datum.lt stichtag ⟨2026, 9, 1⟩ then none
   else some (match h with
@@ -211,11 +270,13 @@ def hospizGesamt (stichtag : Datum) (h : Hospiz) : Option Nat :=
 nur für die Pflege eines kranken Kindes unter zwölf oder mit erhöhter Familienbeihilfe. -/
 theorem pflege_wochen (geb tag : Datum) (fbh : Bool) (h : Datum.lt tag ⟨2026, 1, 1⟩ = false) :
     pflegeWochen tag .pflegeAngehoerige = some 1 ∧ pflegeWochen tag .betreuungsausfall = some 1 ∧
-      pflegeWochen tag (.kindPflege geb fbh) = some (if unterZwoelf geb tag || fbh then 2 else 1) := by
-  simp [pflegeWochen, h]
+      (Datum.lt tag geb = false →
+        pflegeWochen tag (.kindPflege geb fbh) = some (if unterZwoelf geb tag || fbh then 2 else 1)) := by
+  refine ⟨by simp [pflegeWochen, h], by simp [pflegeWochen, h], fun hg => ?_⟩
+  simp [pflegeWochen, h, hg]
 
 example : pflegeWochen ⟨2026, 5, 4⟩ (.kindPflege ⟨2020, 1, 1⟩ false) = some 2 := by
-  have h := (pflege_wochen ⟨2020, 1, 1⟩ ⟨2026, 5, 4⟩ false (by decide)).2.2
+  have h := (pflege_wochen ⟨2020, 1, 1⟩ ⟨2026, 5, 4⟩ false (by decide)).2.2 (by decide)
   rw [h]; decide
 
 /-- Die zweite Woche endet am zwölften Geburtstag; die erhöhte Familienbeihilfe hält sie offen. -/
@@ -226,19 +287,33 @@ theorem zweite_woche_grenze :
       pflegeWochen ⟨2026, 6, 15⟩ (.spitalsbegleitung ⟨2014, 6, 15⟩) = some 0 ∧
       pflegeWochen ⟨2025, 12, 31⟩ .pflegeAngehoerige = none := by decide
 
-example : pflegeRestStunden 2 40 30 = 50 ∧ pflegeRestStunden 1 20 25 = 0 ∧ umgerechnet 8 40 20 = 4 ∧ umgerechnet 7 40 20 = 4 ∧
-    umgerechnet 8 20 30 = 12 := by decide
+example : pflegeRestStunden 2 40 30 = 50 ∧ pflegeRestStunden 1 20 25 = 0 ∧ umgerechnet 8 40 20 = some 4 ∧
+    umgerechnet 7 40 20 = some 4 ∧ umgerechnet 8 20 30 = some 12 ∧ umgerechnet 8 0 30 = none := by decide
+
+example : pflegeWochen ⟨2026, 6, 14⟩ (.kindPflege ⟨2026, 6, 15⟩ false) = none ∧
+    pflegeWochen ⟨2026, 6, 15⟩ (.kindPflege ⟨2026, 6, 15⟩ false) = some 2 ∧
+    pflegeWochen ⟨2026, 6, 14⟩ (.spitalsbegleitung ⟨2026, 6, 15⟩) = none ∧
+    rehaAnspruch ⟨2026, 6, 14⟩ ⟨2026, 6, 15⟩ true true = none ∧ rehaAnspruch ⟨2026, 6, 15⟩ ⟨2026, 6, 15⟩ true true = some true ∧
+    rehaZulaessig 0 0 0 false false = none ∧
+    kinderFreistellungTage ⟨2026, 6, 15⟩ (.annahme ⟨2026, 6, 15⟩ ⟨2026, 6, 14⟩ true) = none ∧
+    kinderFreistellungTage ⟨2026, 6, 15⟩ (.annahme ⟨2026, 6, 15⟩ ⟨2026, 6, 15⟩ true) = some 31 := by decide
+
+-- § 88 Abs 3: Antritt Montag, 15. Juni 2026: eine Woche vorher ist Montag, 8. Juni. Antritt Sonntag, 14. Juni: der 7. Juni ist ein
+-- Sonntag, der vorangehende Werktag der Samstag, 6. Juni (offen dazwischen).
+example : meldungGeburt ⟨2026, 6, 15⟩ ⟨2026, 6, 8⟩ = some .ja ∧ meldungGeburt ⟨2026, 6, 15⟩ ⟨2026, 6, 9⟩ = some .nein ∧
+    meldungGeburt ⟨2026, 6, 14⟩ ⟨2026, 6, 7⟩ = some .offen ∧ meldungGeburt ⟨2026, 6, 14⟩ ⟨2026, 6, 6⟩ = some .ja ∧
+    meldungGeburt ⟨2022, 7, 31⟩ ⟨2022, 7, 1⟩ = none := by decide +kernel
 
 example : urlaubOhneVereinbarung true true = true ∧ urlaubOhneVereinbarung true false = false := by decide
 
 /-- Vier Wochen je Person, gleichzeitig nur therapeutisch und zusammen; im Anschluss an die andere Person mindestens eine. -/
 theorem rehab_vier_wochen :
-    rehaZulaessig 0 0 28 false false = .ja ∧ rehaZulaessig 0 0 29 false false = .nein ∧
-      rehaZulaessig 14 0 14 false false = .ja ∧ rehaZulaessig 14 0 15 false false = .nein ∧
-      rehaZulaessig 0 28 28 false false = .offen ∧ rehaZulaessig 0 7 7 false false = .ja ∧
-      rehaZulaessig 0 7 6 false false = .nein ∧ rehaZulaessig 0 0 6 false false = .ja ∧
-      rehaZulaessig 0 14 14 true true = .ja ∧ rehaZulaessig 0 14 15 true true = .nein ∧
-      rehaZulaessig 0 0 14 true false = .nein := by decide
+    rehaZulaessig 0 0 28 false false = some .ja ∧ rehaZulaessig 0 0 29 false false = some .nein ∧
+      rehaZulaessig 14 0 14 false false = some .ja ∧ rehaZulaessig 14 0 15 false false = some .nein ∧
+      rehaZulaessig 0 28 28 false false = some .offen ∧ rehaZulaessig 0 7 7 false false = some .ja ∧
+      rehaZulaessig 0 7 6 false false = some .nein ∧ rehaZulaessig 0 0 6 false false = some .ja ∧
+      rehaZulaessig 0 14 14 true true = some .ja ∧ rehaZulaessig 0 14 15 true true = some .nein ∧
+      rehaZulaessig 0 0 14 true false = some .nein := by decide
 
 example : rehaAnspruch ⟨2026, 6, 14⟩ ⟨2012, 6, 15⟩ true true = some true ∧
     rehaAnspruch ⟨2026, 6, 15⟩ ⟨2012, 6, 15⟩ true true = some false ∧
@@ -268,5 +343,12 @@ theorem hospiz_grenzen :
 /-- § 89 Abs 1 lit d: Die erste Woche bei Spitalsbegleitung gibt es nur für ein Kind unter zwölf. -/
 example : pflegeWochen ⟨2026, 6, 14⟩ (.spitalsbegleitung ⟨2014, 6, 15⟩) = some 1 ∧
     pflegeWochen ⟨2026, 6, 15⟩ (.spitalsbegleitung ⟨2014, 6, 15⟩) = some 0 := by decide
+
+-- Ränder der Geltungsbeginne, der Geburt und der 28 Tage.
+example : kinderFreistellungTage ⟨2022, 8, 1⟩ (.geburt true true) = some 31 ∧
+    meldungGeburt ⟨2022, 8, 1⟩ ⟨2022, 7, 1⟩ = some .ja ∧
+    pflegeWochen ⟨2026, 6, 15⟩ (.spitalsbegleitung ⟨2026, 6, 15⟩) = some 1 ∧ umgerechnet 1 3 1 = some 1 ∧
+    rehaAnspruch ⟨2024, 8, 1⟩ ⟨2020, 1, 1⟩ true true = some true ∧
+    rehaZulaessig 10 8 11 false false = some .offen := by decide +kernel
 
 end AustrianLawLean.TirGVBG.Freistellung

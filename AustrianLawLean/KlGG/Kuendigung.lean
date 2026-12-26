@@ -375,10 +375,12 @@ inductive GeneralpachtGrund where
   deriving DecidableEq, Repr
 
 /-- § 6 Abs 2 und 3: Ein Grund ist zulässig; bei unbestimmter Zeit jeder der sechs, bei bestimmter Zeit nur lit b, d, e und f
-    („vor Ablauf der Vertragsdauer“).
+    („vor Ablauf der Vertragsdauer“). Auf bestimmte Zeit meint nur einen Vertrag mit unbedingtem Endtermin, der ohne Kündigung
+    ausläuft (`unbedingterEndtermin`). Verlängert sich der Vertrag, wenn nicht gekündigt wird (bedingter Endtermin), gelten die
+    Gründe wie bei unbestimmter Zeit (OGH 5 Ob 133/62, RS0038560).
     @key 10011324/p6/abs3 -/
-def grundZulaessig (befristet : Bool) (g : GeneralpachtGrund) : Bool :=
-  if befristet then
+def grundZulaessig (unbedingterEndtermin : Bool) (g : GeneralpachtGrund) : Bool :=
+  if unbedingterEndtermin then
     match g with
     | .b | .d | .e | .f => true
     | .a | .c => false
@@ -392,7 +394,7 @@ def entschaedigungZugUmZug (g : GeneralpachtGrund) : Bool :=
   | .a | .b | .c | .f => true
   | .d | .e => false
 
-/-- *Ausgewiesen* (entfaltet nur die Definition `grundZulaessig`): § 6 Abs 3: Bei bestimmter Zeit sind die zulässigen Gründe eine Teilmenge der Gründe bei unbestimmter Zeit. -/
+/-- *Ausgewiesen* (entfaltet nur die Definition `grundZulaessig`): § 6 Abs 3: Bei unbedingtem Endtermin sind die zulässigen Gründe eine Teilmenge der Gründe bei unbestimmter Zeit. -/
 theorem befristet_teilmenge (g : GeneralpachtGrund) (_h : grundZulaessig true g = true) : grundZulaessig false g = true := by
   simp [grundZulaessig]
 

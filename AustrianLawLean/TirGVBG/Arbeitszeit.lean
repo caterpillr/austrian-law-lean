@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.MaterielleFrist
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -48,11 +49,35 @@ und Tirol) von Justiz, VwGH, VfGH und LVwG. Keine der gefundenen Entscheidungen 
 
 ## Persönlicher Geltungsbereich
 
+**Geltungsbereich (§ 1 G-VBG, `LTI40045780`, am 26. Dezember 2026 gelesen):** Abs 1: „Dieses Gesetz gilt, soweit im Abs. 2
+nichts anderes bestimmt ist, für alle Bediensteten, die in einem privatrechtlichen Dienstverhältnis zu einer Gemeinde, mit
+Ausnahme der Stadt Innsbruck, oder zu einem Gemeindeverband stehen (Vertragsbedienstete).“ Abs 2 nimmt aus: lit a Lehrer an
+Gemeindemusikschulen, b Personen mit besonderen Dienstordnungen der Gemeinden und Gemeindeverbände aus der Zeit vor dem
+1. Oktober 1998, c Personen, für die das Theaterarbeitsgesetz, e das Gehaltskassengesetz 1959 oder 2002, f das
+Hausbesorgergesetz, i das Gutsangestelltengesetz gilt, j Personen, für die das Bauarbeiter-Urlaubs- und Abfertigungsgesetz
+gilt, d Konsiliarärzte, g Personen in Ausbildung zu einem nichtärztlichen Gesundheits- oder Sozialbetreuungsberuf, h
+Lehrlinge, Praktikanten und Ferialarbeitskräfte. Abs 3: Für Waldaufseher und Forstarbeiter gilt der Kollektivvertrag; werden
+sie vom selben Dienstgeber zusätzlich mindestens zur Hälfte der Vollbeschäftigung anders verwendet, gilt dieses Gesetz. Abs 4:
+„Dieses Gesetz gilt nicht für Personen, für deren Dienstverhältnis das Landarbeitsgesetz 2021 gilt, sowie für Personen, die
+in land- und forstwirtschaftlichen Betrieben einer Gemeinde oder eines Gemeindeverbandes beschäftigt sind; für letztere gelten
+die Bestimmungen des Landarbeitsgesetzes 2021 mit Ausnahme der Abschnitte 13, 14, 17 bis 21, 23 und 24 sinngemäß.“ Die
+Funktionen prüfen den Geltungsbereich nicht: Er ist vorausgesetzt.
+
 Die Funktionen zu §§ 23 bis 26 und 27 Abs 1 und 2 nehmen den Personenkreis und geben für die nach § 28 Abs 1 und 4
 Ausgenommenen `none`. Dienstzeit meint die Zeit ohne Ruhepausen (§ 21); Tageswerte beziehen sich auf den Zeitraum von
 24 Stunden. `tagesdienstzeit` prüft nur § 23, nicht die Grenze für Nachtarbeit (§ 27). Vorausgesetzt ist, dass die §§ 23 bis 27 nicht nach § 28 Abs 2 zurücktreten (spezifische Tätigkeiten wie Feuerwehr- oder
 Winterdienst, deren Besonderheiten „zwingend entgegenstehen“). Für pädagogische Fachkräfte beträgt die Wochendienstzeit
 ebenfalls 40 Stunden, mit eigener Aufteilung (§ 103, nicht modelliert).
+
+## Lesarten
+
+* **Land- und forstwirtschaftliche Betriebe:** § 23 Abs 2 lit c erlaubt die Verlängerung bei einem Arbeitsanfall „in land- und
+  forstwirtschaftlichen Betrieben der Gemeinde bzw. des Gemeindeverbandes“. § 1 Abs 4 nimmt die dort Beschäftigten vom Gesetz aus.
+  Nach dem Wortlaut beider Bestimmungen kann lit c daher keine Person treffen, für die das Gesetz gilt. Das Modell rechnet lit c,
+  wie er dasteht (`Abweichung.landwirtschaft`).
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt): die eben genannte Reibung zwischen § 1 Abs 4 und § 23
+Abs 2 lit c.
 
 ## Geltungsbeginn
 
@@ -69,6 +94,26 @@ nicht); `normaldienstplan` gibt davor `none`.
   Tagesdienstzeit sagt § 23 nichts (Ergebnis `none`); § 28 Abs 3 verlangt stattdessen größtmöglichen Gesundheitsschutz (Wertung, nicht gerechnet).
 
 ## Nicht modelliert
+* @nicht-modelliert 20000488/p22/abs1: Pflicht, die Dienststunden einzuhalten.
+* @nicht-modelliert 20000488/p22/abs2/satz2: Dienstplan nach dienstlichen Erfordernissen und Interessen.
+* @nicht-modelliert 20000488/p22/abs2/satz4: Dienstfreiheit an Sonn-, Feier- und Samstagen, soweit keine Interessen entgegenstehen.
+* @nicht-modelliert 20000488/p22/abs3: Gleitzeit.
+* @nicht-modelliert 20000488/p22/abs4: Schicht- und Wechseldienst.
+* @nicht-modelliert 20000488/p22/abs5: Ersatzruhe bei Sonn- und Feiertagsdienst.
+* @nicht-modelliert 20000488/p22/abs6: Verlängerter Dienstplan.
+* @nicht-modelliert 20000488/p22/abs7: Dienstplan der Ärzte.
+* @nicht-modelliert 20000488/p23/abs2/z1: Beispiel zu lit b (Heime), in der Wertung `notwendig` enthalten.
+* @nicht-modelliert 20000488/p23/abs2/z2: Beispiel zu lit b (Forschung), in der Wertung `notwendig` enthalten.
+* @nicht-modelliert 20000488/p23/abs2/z3/satz1: Beispiel zu lit b (Land- und Forstwirtschaft), in der Wertung `notwendig` enthalten.
+* @nicht-modelliert 20000488/p23/abs4/satz2: Keine Nachteile bei Weigerung.
+* @nicht-modelliert 20000488/p23/abs4/satz3: Liste der Bereiten.
+* @nicht-modelliert 20000488/p24/t1/satz3: Ruhezeit statt Pause in Pflegeheimen.
+* @nicht-modelliert 20000488/p26/abs1/satz2: Lage der Wochenruhe (Sonntag).
+* @nicht-modelliert 20000488/p27/abs2/satz2: Festlegung der Nachtschwerarbeit durch Verordnung.
+* @nicht-modelliert 20000488/p27/abs3/satz2: Kostentragung.
+* @nicht-modelliert 20000488/p27/abs4: Wechsel auf einen Tagesarbeitsplatz.
+* @nicht-modelliert 20000488/p28/abs2: Zurücktreten bei spezifischen Tätigkeiten.
+* @nicht-modelliert 20000488/p28/abs3: Größtmöglicher Gesundheitsschutz.
 
 * Teilzeit beim Normaldienstplan (§§ 32 ff).
 * § 22 Abs 1, 3, 4, 5 (Gleitzeit, Schichtdienst, Ersatzruhe), Abs 6 (verlängerter Dienstplan), Abs 7 (Ärzte: Monatsdienstzeit).
@@ -97,7 +142,8 @@ inductive Personenkreis where
   | kaAzg
   deriving DecidableEq, Repr
 
-/-- § 28 Abs 1 und 4: Gelten die Höchstgrenzen und Ruhezeiten? -/
+/-- § 28 Abs 1 und 4: Gelten die Höchstgrenzen und Ruhezeiten?
+    @key 20000488/p28/abs1, 20000488/p28/abs4 -/
 def grenzenGelten : Personenkreis → Bool
   | .allgemein => true
   | .vorgesetztFix => false
@@ -116,9 +162,12 @@ inductive Abweichung where
   deriving DecidableEq, Repr
 
 /-- § 23 Abs 1, 2 und 5: Darf an diesem Tag `minuten` Minuten gearbeitet werden? `notfall`: außergewöhnliche Ereignisse, die
-eine Abweichung gebieten (Abs 5). Bis 780 Minuten ja. Für die ausgenommenen Personenkreise sagt § 23 nichts (`none`). -/
+eine Abweichung gebieten (Abs 5). Bis 780 Minuten ja. Für die ausgenommenen Personenkreise sagt § 23 nichts (`none`), und
+`none` auch für mehr als 24 Stunden (unmöglich).
+    @key 20000488/p23/abs1, 20000488/p23/abs2/satz1, 20000488/p23/abs2/lita, 20000488/p23/abs2/litb, 20000488/p23/abs5
+    @key 20000488/p23/abs2/z3/litc -/
 def tagesdienstzeit (kreis : Personenkreis) (minuten : Nat) (a : Abweichung) (notfall : Wertung) : Option Wertung :=
-  if !grenzenGelten kreis then none
+  if !grenzenGelten kreis || decide (1440 < minuten) then none
   else if minuten ≤ 780 then some .ja
   else some (Wertung.oder notfall (match a with
     | .keine => .nein
@@ -128,13 +177,17 @@ def tagesdienstzeit (kreis : Personenkreis) (minuten : Nat) (a : Abweichung) (no
 
 /-- § 23 Abs 3 und 4: `summe` Dienstminuten in `wochen` anzurechnenden Wochen des 17-Wochen-Zeitraums; Zeiten der
 Dienstbefreiung oder gerechtfertigten Abwesenheit sind in beiden Zahlen schon herausgenommen (**Lesart**: außer Betracht
-bleiben Stunden und Zeitraum). Darüber nur mit Zustimmung. -/
+bleiben Stunden und Zeitraum). Darüber nur mit Zustimmung. `none` bei unmöglichen Angaben (keine Woche, mehr als 17 Wochen oder
+mehr Minuten, als die Wochen haben).
+    @key 20000488/p23/abs3, 20000488/p23/abs4/satz1 -/
 def wochendienstzeit (kreis : Personenkreis) (summe wochen : Nat) (zustimmung : Bool) : Option Bool :=
-  if !grenzenGelten kreis then none else some (decide (summe ≤ 2880 * wochen) || zustimmung)
+  if !grenzenGelten kreis || wochen == 0 || decide (17 < wochen) || decide (10080 * wochen < summe) then none
+  else some (decide (summe ≤ 2880 * wochen) || zustimmung)
 
 /-- § 22 Abs 2: Normaldienstplan, 17 Wochen mit ihren Dienstminuten; der Durchschnitt muss genau 40 Stunden sein.
 **Annahme**: vollbeschäftigt (Teilzeit nach §§ 32 ff ist nicht erfasst).
-`none` vor dem 1. Jänner 2025 oder wenn die Liste nicht 17 Wochen hat. -/
+`none` vor dem 1. Jänner 2025 oder wenn die Liste nicht 17 Wochen hat.
+    @key 20000488/p22/abs2/satz1, 20000488/p22/abs2/satz3 -/
 def normaldienstplan (stichtag : Datum) (wochen : List Nat) : Option Bool :=
   if Datum.lt stichtag ⟨2025, 1, 1⟩ then none
   else if wochen.length = 17 then some (wochen.sum == 17 * 2400) else none
@@ -142,7 +195,8 @@ def normaldienstplan (stichtag : Datum) (wochen : List Nat) : Option Bool :=
 /-- § 24: Genügen die Pausen (Liste der Pausen in Minuten)? `interesse`: im Interesse der Bediensteten gelegen oder
 dienstlich notwendig, nur für die geteilte Pause. Bis 360 Minuten ist keine Pause vorgeschrieben.
 `nein` meint die Grundregel der Sätze 1 und 2; in Pflegeheimen kann statt der Pause eine Ruhezeit verlängert werden (Satz 3,
-nicht modelliert). -/
+nicht modelliert).
+    @key 20000488/p24/t1/satz1-2 -/
 def pausenGenuegen (kreis : Personenkreis) (dauer : Nat) (pausen : List Nat) (interesse : Wertung) : Option Wertung :=
   if !grenzenGelten kreis then none
   else some (if dauer ≤ 360 then .ja
@@ -151,40 +205,49 @@ def pausenGenuegen (kreis : Personenkreis) (dauer : Nat) (pausen : List Nat) (in
         || decide (3 ≤ (pausen.filter (fun p => decide (10 ≤ p))).length) then interesse
     else .nein)
 
-/-- § 25: tägliche Ruhezeit von mindestens elf Stunden. -/
+/-- § 25: tägliche Ruhezeit von mindestens elf Stunden.
+    @key 20000488/p25/t1 -/
 def taeglicheRuheGenuegt (kreis : Personenkreis) (minuten : Nat) : Option Bool :=
   if !grenzenGelten kreis then none else some (decide (660 ≤ minuten))
 
 /-- § 26 Abs 2: Mindestruhezeit der folgenden Kalenderwoche, wenn die Wochenruhe dieser Woche `diese` Minuten betrug
-(35 Stunden sind 2100 Minuten). -/
+(35 Stunden sind 2100 Minuten). `none` auch für mehr als eine Woche (unmöglich).
+    @key 20000488/p26/abs1/satz1, 20000488/p26/abs2 -/
 def ruheFolgewoche (kreis : Personenkreis) (diese : Nat) : Option Nat :=
-  if !grenzenGelten kreis then none else some (2100 + (2100 - diese))
+  if !grenzenGelten kreis || decide (10080 < diese) then none else some (2100 + (2100 - diese))
 
 /-- § 27 Abs 1: Nachtarbeit, wenn regelmäßig mindestens drei Stunden zwischen 22 und 6 Uhr gearbeitet wird.
-`regelmaessig` ist eine Wertung. -/
+`regelmaessig` ist eine Wertung.
+    @key 20000488/p27/abs1 -/
 def nachtarbeit (regelmaessig : Wertung) (minutenNachts : Nat) : Wertung :=
   if minutenNachts < 180 then .nein else regelmaessig
 
 /-- § 27 Abs 1 und 2: Höchstdauer für Nachtarbeiter. Ohne Nachtschwerarbeit zählt der Durchschnitt: `minuten14` sind die
 Dienstminuten in 14 Kalendertagen. Bei Nachtschwerarbeit gilt zusätzlich jeder 24-Stunden-Zeitraum mit Nachtarbeit
-(`hoechsterTag`). -/
+(`hoechsterTag`). `none` auch bei unmöglichen Angaben (ein Tag über 24 Stunden, länger als die 14 Tage zusammen, oder 14 Tage
+über 336 Stunden).
+    @key 20000488/p27/abs1, 20000488/p27/abs2/satz1 -/
 def nachtdienstzeit (kreis : Personenkreis) (schwer : Bool) (minuten14 hoechsterTag : Nat) : Option Bool :=
-  if !grenzenGelten kreis then none
+  if !grenzenGelten kreis || decide (1440 < hoechsterTag) || decide (minuten14 < hoechsterTag) || decide (14 * 1440 < minuten14)
+    then none
   else some (decide (minuten14 ≤ 14 * 480) && (!schwer || decide (hoechsterTag ≤ 480)))
 
 /-- § 27 Abs 3: Wenn die Vertragsbediensteten die Untersuchungen verlangen, liegt die nächste höchstens drei Jahre nach der
-letzten. -/
-def untersuchungRechtzeitig (letzte naechste : Datum) : Bool := Datum.le naechste (Datum.plusJahre letzte 3)
+letzten. Fällt das Ende auf einen freien Tag, ist bis zum nächsten Werktag `offen` (ob es rückt, sagt das Gesetz nicht).
+    @key 20000488/p27/abs3/satz1 -/
+def untersuchungRechtzeitig (letzte naechste : Datum) : Wertung :=
+  MaterielleFrist.inFristVerschiebungOffen (Fristende.argKalender .offen) (Datum.plusJahre letzte 3) naechste
 
 /-! ## Sätze -/
 
 /-- Mehr als 13 Stunden sind ohne Abweichungsgrund und ohne Notfall nicht zulässig. -/
-theorem tagesdienstzeit_ueber13_braucht_grund (m : Nat) (h : 780 < m) :
+theorem tagesdienstzeit_ueber13_braucht_grund (m : Nat) (h : 780 < m) (h24 : m ≤ 1440) :
     tagesdienstzeit .allgemein m .keine .nein = some .nein := by
   have h1 : ¬ m ≤ 780 := by omega
-  simp [tagesdienstzeit, grenzenGelten, h1, Wertung.oder]
+  have h2 : ¬ 1440 < m := by omega
+  simp [tagesdienstzeit, grenzenGelten, h1, h2, Wertung.oder]
 
-example : tagesdienstzeit .allgemein 781 .keine .nein = some .nein := tagesdienstzeit_ueber13_braucht_grund 781 (by decide)
+example : tagesdienstzeit .allgemein 781 .keine .nein = some .nein := tagesdienstzeit_ueber13_braucht_grund 781 (by decide) (by decide)
 
 /-- Die Höchstgrenze ist scharf: 13 Stunden sind zulässig, eine Minute mehr nicht; außerhalb des Dienstorts doch. -/
 theorem tagesdienstzeit_grenze :
@@ -242,9 +305,22 @@ example : nachtdienstzeit .allgemein false 6720 600 = some true ∧ nachtdienstz
     nachtdienstzeit .allgemein true 6720 480 = some true ∧ nachtdienstzeit .allgemein true 6720 481 = some false ∧
     nachtdienstzeit .allgemein true 10920 480 = some false ∧ nachtdienstzeit .vorgesetztFix true 10920 780 = none := by decide
 
-example : untersuchungRechtzeitig ⟨2026, 3, 1⟩ ⟨2029, 3, 1⟩ = true ∧ untersuchungRechtzeitig ⟨2026, 3, 1⟩ ⟨2029, 3, 2⟩ = false := by
-  decide
+-- 1. März 2029 ist ein Donnerstag; 3. März 2029 ein Samstag (Ende am freien Tag: offen bis Montag, 5. März).
+example : untersuchungRechtzeitig ⟨2026, 3, 1⟩ ⟨2029, 3, 1⟩ = .ja ∧ untersuchungRechtzeitig ⟨2026, 3, 1⟩ ⟨2029, 3, 2⟩ = .nein ∧
+    untersuchungRechtzeitig ⟨2026, 3, 3⟩ ⟨2029, 3, 5⟩ = .offen ∧ untersuchungRechtzeitig ⟨2026, 3, 3⟩ ⟨2029, 3, 6⟩ = .nein := by
+  decide +kernel
+
+example : tagesdienstzeit .allgemein 1441 .keine .nein = none ∧ tagesdienstzeit .allgemein 1440 .auswaerts .nein = some .ja ∧
+    wochendienstzeit .allgemein 0 0 false = none ∧ wochendienstzeit .allgemein 2880 18 false = none ∧
+    wochendienstzeit .allgemein 10081 1 true = none ∧ ruheFolgewoche .allgemein 10081 = none ∧
+    nachtdienstzeit .allgemein false 6720 1441 = none ∧ nachtdienstzeit .allgemein false 400 480 = none ∧
+    nachtdienstzeit .allgemein false 20161 480 = none := by decide
 
 example : geltung ⟨2012, 1, 1⟩ = true ∧ geltung ⟨2011, 12, 31⟩ = false := by decide
+
+-- Ränder der möglichen Angaben: genau eine Woche, genau ein Tag, genau 14 Tage.
+example : wochendienstzeit .allgemein 10080 1 true = some true ∧ ruheFolgewoche .allgemein 10080 = some 2100 ∧
+    nachtdienstzeit .allgemein false 1440 1440 = some true ∧ nachtdienstzeit .allgemein false 480 480 = some true ∧
+    nachtdienstzeit .allgemein false 20160 480 = some false := by decide
 
 end AustrianLawLean.TirGVBG.Arbeitszeit

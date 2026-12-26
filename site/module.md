@@ -3787,7 +3787,7 @@
 | [`TirGVBG/Ende.lean`](AustrianLawLean/TirGVBG/Ende.lean) | §§ 81, 93 Abs 3, 94 Abs 2 lit g bis i, 95 Abs 2, 151 G-VBG 2012 (Tirol) | `tir_vielfaches_grenzen`, `tir_austritt_grenze`, `tir_abfertigung_ausschluss` |
 | [`TirGVBG/Entgeltfortzahlung.lean`](AustrianLawLean/TirGVBG/Entgeltfortzahlung.lean) | §§ 70, 71 G-VBG 2012 (Tirol) | `tir_dauer_grenzen`, `tir_bezug_grenzen`, `tir_jahr_ende` |
 | [`TirGVBG/Freistellung.lean`](AustrianLawLean/TirGVBG/Freistellung.lean) | §§ 88, 89, 89a, 90, 92 G-VBG 2012 (Tirol) | `pflege_wochen`, `zweite_woche_grenze`, `rehab_vier_wochen` |
-| [`TirGVBG/Karenz.lean`](AustrianLawLean/TirGVBG/Karenz.lean) | §§ 83 Abs 3 und 4, 84 Abs 1 und 4, 85 Abs 1 und 5, 86 Abs 2 bis 4, 87 Abs 1 G-VBG 2012 (Tirol) | `ende_am_monatsende`, `bildungsteilzeit_grenze`, `anrechnung_hoechstens_dauer` |
+| [`TirGVBG/Karenz.lean`](AustrianLawLean/TirGVBG/Karenz.lean) | §§ 83 Abs 3 und 4, 84 Abs 1 und 4, 85 Abs 1 und 5, 86 Abs 2 bis 4, 87 Abs 1 und 2 G-VBG 2012 (Tirol) | `ende_am_monatsende`, `bildungsteilzeit_grenze`, `anrechnung_hoechstens_dauer` |
 | [`TirGVBG/Urlaub.lean`](AustrianLawLean/TirGVBG/Urlaub.lean) | §§ 74, 75, 76 Abs 2, 78, 79, 150 G-VBG 2012 (Tirol) | `tir_urlaub_grenze`, `tir_eintritt_grenze`, `tir_verfall_grenze` |
 | [`TirGWO/Wahlrecht.lean`](AustrianLawLean/TirGWO/Wahlrecht.lean) | §§ 7, 8 TGWO, §§ 5, 6 IWO, § 27 TGO (Gemeindewahl Tirol und Innsbruck) | `tir_kurz_voruebergehend_nicht`, `tir_innsbruck_gleich` |
 | [`TirHPG/Anwendungsbereich.lean`](AustrianLawLean/TirHPG/Anwendungsbereich.lean) | § 2 Abs 1 und 2 THPG (Landesrecht Tirol) | `thpg_heim_grenze_drei`, `heim_nie_bei_drei`, `thpg_ausnahme_nein`, `thpg_schweigen_beispiele` |

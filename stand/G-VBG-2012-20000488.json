@@ -10,6 +10,24 @@
       "gesetzesnummer": "20000488",
       "land": "Tirol",
       "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40045780",
+      "hash": "sha256:a403d680ea7a8c4c92bf6fb30d8280fc941a8afc60a7ffc7b030c74e62e2233f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Arbeitszeit.lean",
+        "AustrianLawLean/TirGVBG/Ausscheiden.lean",
+        "AustrianLawLean/TirGVBG/Freistellung.lean",
+        "AustrianLawLean/TirGVBG/Karenz.lean"
+      ],
+      "notiz": "Geltungsbereich"
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
       "nummer": "6",
       "dokumentnummer": "LTI40051640",
       "hash": "sha256:6d87d11aed5a48048b40a18241d0076cf80184e7e262f72231799a59a0189b3b",

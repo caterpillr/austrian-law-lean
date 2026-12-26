@@ -58,8 +58,9 @@ antworten danach; die Strafrahmen nach der Ziffer stehen in `TTG.Transport` (`st
 
 ## Befunde
 
-* **Ein Verbot nach § 20a macht nur den Transportunternehmer nach Z 29 strafbar (`z29_nur_unternehmer`):** Wer nur Organisator oder
-  Lenker ohne Unternehmereigenschaft ist, erfüllt Z 29 nach dem Wortlaut nicht. Andere Ziffern (etwa Z 3 bei nicht transportfähigen
+* **Ein Verbot nach § 20a erfüllt Z 29 als unmittelbarer Täter nur der Transportunternehmer (`z29_nur_unternehmer`):** Wer nur
+  Organisator oder Lenker ohne Unternehmereigenschaft ist, erfüllt Z 29 nach dem Wortlaut nicht als unmittelbarer Täter. Anstiftung,
+  Beihilfe und die Verantwortung für juristische Personen sind nicht modelliert. Andere Ziffern (etwa Z 3 bei nicht transportfähigen
   Tieren) können andere Personen treffen.
 * **Nach § 4 Abs 4 wirkt der öffentliche Sicherheitsdienst an neun Ziffern mit (bei Z 8 und 14 nur am ersten Halbsatz), und nur bei Straßentransporten (`polizei_nur_strasse`).** Die
   Hilfeleistung auf Ersuchen der Behörde nach Abs 5 ist davon nicht erfasst.
@@ -67,6 +68,11 @@ antworten danach; die Strafrahmen nach der Ziffer stehen in `TTG.Transport` (`st
 
 ## Nicht modelliert
 
+* **Anstiftung und Beihilfe (§ 7 VStG, `NOR12063089`):** Wer vorsätzlich veranlasst, dass ein anderer eine Übertretung begeht,
+  oder ihm das erleichtert, unterliegt der darauf gesetzten Strafe. `kommtAlsTaeter` und `z29Erfuellt` rechnen nur den
+  unmittelbaren Täter; ihr `false` ist keine Entwarnung für Anstifter und Gehilfen.
+* **Juristische Personen (§ 9 VStG, `NOR40095483`):** Wer zur Vertretung nach außen berufen ist oder als verantwortlicher
+  Beauftragter bestellt wurde, ist verantwortlich. Das Modell bildet diese Personen nicht als eigene Rolle ab.
 * Die Verwirklichung der einzelnen Tatbestände nach der Verordnung (EG) Nr. 1/2005 (Z 1 bis 7, 8 bis 21, 23 bis 25): Ob jemand
   zuwidergehandelt hat, ist Eingabe.
 * Die Strafbemessung, die Verjährung und das Verfahren (VStG) außer § 50 in der Maßgabe des § 21 Abs 4.
@@ -123,8 +129,8 @@ def genannteRollen (z : Nat) : Option (List Rolle) :=
   else if z = 28 then some [.eisenbahnunternehmer, .transportunternehmer, .begleitperson]
   else none
 
-/-- Kann diese Rolle nach dem Wortlaut der Ziffer Täter sein? `none` für Zahlen außerhalb von 1 bis 29. Die Beteiligung selbst (bei „Wer“)
-    ist nicht geprüft. -/
+/-- Kann diese Rolle nach dem Wortlaut der Ziffer unmittelbarer Täter sein? `none` für Zahlen außerhalb von 1 bis 29. Die
+    Beteiligung selbst (bei „Wer“) sowie Anstiftung und Beihilfe (§ 7 VStG) sind nicht geprüft. -/
 def kommtAlsTaeter (z : Nat) (r : Rolle) : Option Bool :=
   if z < 1 ∨ 29 < z then none
   else some (match genannteRollen z with
@@ -132,7 +138,8 @@ def kommtAlsTaeter (z : Nat) (r : Rolle) : Option Bool :=
     | some l => l.contains r)
 
 /-- Ist eine Tat der Ziffer `z` eine Verwaltungsübertretung? `tat` ist die Verwirklichung des Tatbestands (Eingabe), `gerichtlich` die
-    Wertung, ob sie eine gerichtlich strafbare Handlung bildet (Subsidiarität). `none` außerhalb der Ziffern 1 bis 29. -/
+    Wertung, ob sie eine gerichtlich strafbare Handlung bildet (Subsidiarität). `none` außerhalb der Ziffern 1 bis 29. Die
+    Funktion prüft keinen Stichtag (Geltungsbeginn der Ziffern siehe Kopf und `TTG.Transport`). -/
 def verwaltungsuebertretung (z : Nat) (r : Rolle) (tat : Bool) (gerichtlich : Wertung) : Option Wertung :=
   (kommtAlsTaeter z r).map fun t =>
     if t && tat then Wertung.nicht gerichtlich else .nein
@@ -147,7 +154,7 @@ def z29Erfuellt (stichtag : Datum) (r : Rolle) (befoerdert verbot20 verbot20a : 
     verweigern) zur Pflicht nach § 5 Abs 2 (`ja`); das bloße Nichtbefolgen einer Anordnung der Kontrollorgane ist damit nicht gemeint. Z 22 nennt seit 1. September 2022 auch
     § 5 Abs 6, zählt aber nur vier Handlungen auf (nicht dulden, nicht unterstützen, Einsicht oder Auskunft verweigern); ob die bloß versäumte
     Datenfrist des Abs 6 eine davon ist, ist `offen`. `none` vor dem 1. August 2007.
-    @key 20005398/p5/abs2 -/
+    @key 20005398/p21/abs1 -/
 def z22Erfuellt (stichtag : Datum) (verletztAbs2 verletztAbs6 : Bool) : Option Wertung :=
   if Datum.lt stichtag inKraft2007 then none
   else some (if verletztAbs2 then .ja else if Datum.le fassung2022 stichtag && verletztAbs6 then .offen else .nein)

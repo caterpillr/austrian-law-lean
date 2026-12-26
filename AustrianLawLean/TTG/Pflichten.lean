@@ -1,6 +1,7 @@
 import AustrianLawLean.TTG.Transport
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.DatumZurueck
+import AustrianLawLean.Grundlagen.FristendeWerktag
 
 /-!
 # Tiertransportgesetz 2007: Zulassung, Kontrollfolgen, Seuchenschutz, Flug- und Bahntransporte
@@ -59,7 +60,9 @@ Das Gesetz gilt seit 1. August 2007 (§ 24 Abs 1). §§ 10, 11, 12, 15, 16, 17 u
   verschobenen Ende ist die Sperre `offen`. Sie besteht nach dem Ende der Frist, bis die Daten vorliegen.
 * **Frühjahr 2020:** § 2 Abs 1 Z 1 COVID-19-VwBG (BGBl. I Nr. 16/2020, `NOR40222503`) rechnet die Zeit vom 22. März bis 30. April 2020 nicht in
   Fristen für verfahrenseinleitende Anträge ein. Ob die Meldung nach § 10 Abs 2 ein solcher Antrag ist und wie das bei einer rückwärts
-  gerechneten Frist wirkt, ist nicht geklärt: Berührt das Meldefenster diese Zeit, ist eine Meldung nach dem Dreimonatstag `offen`.
+  gerechneten Frist wirkt, ist nicht geklärt: Berührt das Meldefenster diese Zeit, ist eine Meldung nach dem Dreimonatstag `offen`,
+  solange sie höchstens 40 Tage (so lang ist die ausgenommene Zeit) danach liegt, an einem freien Tag auf den nächsten Werktag
+  gerückt. Später reicht auch die volle Nichteinrechnung nicht: `nein`.
 * **„wiederholt oder ernsthaft“:** zwei Wertungen; eine genügt.
 
 ## Rechtsprechung
@@ -85,6 +88,7 @@ Das Gesetz gilt seit 1. August 2007 (§ 24 Abs 1). §§ 10, 11, 12, 15, 16, 17 u
 * § 16 Abs 1 bis 5 und 8 (Räumlichkeiten, Entladen, Zollabfertigung, Versorgung): Sachpflichten ohne Zahl.
 * § 15 Abs 2 und 4 (Verordnungsermächtigung, Vorbehalt).
 * @nicht-modelliert 20005398/p5/abs1: Kontrollrecht der Behörde und der Organe, ohne Zahl oder Frist.
+* @nicht-modelliert 20005398/p5/abs2: Duldungs- und Mitwirkungspflicht bei Kontrollen; die Strafe nach § 21 Abs 1 Z 22 rechnet `TTG.Tatbestaende.z22Erfuellt`.
 * @nicht-modelliert 20005398/p5/abs3: Sofortmaßnahmen nach Art. 23 der Verordnung (EG) Nr. 1/2005 binnen angemessener Frist: Ermessen und Unionsrecht.
 * @nicht-modelliert 20005398/p5/abs4: Vorschreibung der Kosten mit Bescheid: Verfahren.
 * @nicht-modelliert 20005398/p10/abs1: Erteilung bei Vorliegen der Voraussetzungen des Anhangs III der Verordnung (EG) Nr. 1/2005 (Unionsrecht) und Zulassungsnummern.
@@ -153,7 +157,8 @@ def gesperrt (abschluss : Datum) (vorlage : Option Datum) (heute : Datum) : Opti
 
 /-- Ist die Meldung am Tag `meldung` früh und spät genug („spätestens drei Monate und längstens sechs Monate vor Ablauf“)? `offen` an den
     Grenztagen, wenn die zurückgerechnete Grenze auf einen freien Tag fällt, und bei einer Meldung nach dem Dreimonatstag, wenn das
-    Fenster die Zeit vom 22. März bis 30. April 2020 berührt (§ 2 Abs 1 Z 1 COVID-19-VwBG). Der Ablauf ist der Tag, an dem die Zulassung endet.
+    Fenster die Zeit vom 22. März bis 30. April 2020 berührt (§ 2 Abs 1 Z 1 COVID-19-VwBG), höchstens 40 Tage nach dem Dreimonatstag.
+    Der Ablauf ist der Tag, an dem die Zulassung endet. Die Funktion prüft keinen Geltungsbeginn (den prüft `verlaengerung`).
     @key 20005398/p10/abs2 -/
 def meldefenster (ablauf meldung : Datum) : Wertung :=
   if ablauf.jahr < 2000 then .offen else
@@ -167,7 +172,8 @@ def meldefenster (ablauf meldung : Datum) : Wertung :=
     if e.spaet ≤ meldung.toTag then Wertung.ja else if meldung.toTag < e.frueh then .nein else .offen
   let drei := DatumZurueck.monateZurueck ablauf 3
   let sechs := DatumZurueck.monateZurueck ablauf 6
-  if Datum.le ⟨2020, 3, 22⟩ drei && Datum.le sechs ⟨2020, 4, 30⟩ && Datum.lt drei meldung && Datum.le meldung ablauf then .offen else
+  if Datum.le ⟨2020, 3, 22⟩ drei && Datum.le sechs ⟨2020, 4, 30⟩ && Datum.lt drei meldung &&
+      Datum.le meldung (Datum.ofTag (werktagAvg (Datum.plusTage drei 40).toTag)) then .offen else
   Wertung.und (einig (spaetGenug drei) (spaetGenug (anders drei))) (einig (nichtZuFrueh sechs) (nichtZuFrueh (anders sechs)))
 
 /-- § 10 Abs 2 (auch § 11 Abs 1): Ist die Verlängerung um fünf Jahre zu erteilen? Die Voraussetzungen müssen weiterhin vorliegen
@@ -238,6 +244,7 @@ def untersuchungNoetig (k : Klasse) (m : Mittel) : Bool :=
 
 /-- § 15 Abs 1 Z 1 und 2: Verletzen die Umstände eine der beiden Bedingungen? `mitAnderen`: mehrere Tiere im selben Transportmittel;
     `gleicherStatus`: derselbe Gesundheitsstatus nach den bundeseinheitlichen Programmen; `direktSchlachthof`: die Ausnahme der Z 2.
+    @key 20005398/p15/abs1/satz1
     @key 20005398/p15/abs1/z1
     @key 20005398/p15/abs1/z2 -/
 def seuchenbedingungVerletzt (verdacht mitAnderen gleicherStatus direktSchlachthof : Bool) : Bool :=
@@ -361,6 +368,16 @@ example : meldefenster ⟨2020, 7, 1⟩ ⟨2020, 4, 1⟩ = .ja ∧ meldefenster 
     meldefenster ⟨2020, 6, 20⟩ ⟨2020, 4, 15⟩ = .nein ∧ meldefenster ⟨2020, 7, 1⟩ ⟨2019, 12, 2⟩ = .nein ∧
     meldefenster ⟨2020, 7, 1⟩ ⟨2020, 7, 2⟩ = .nein ∧ meldefenster ⟨2020, 6, 22⟩ ⟨2020, 3, 23⟩ = .offen ∧
     meldefenster ⟨2020, 10, 30⟩ ⟨2020, 7, 31⟩ = .offen ∧ meldefenster ⟨2020, 11, 2⟩ ⟨2020, 8, 3⟩ = .nein := by decide +kernel
+-- Dreimonatstag 1. April 2020: 40 Tage danach ist Montag, 11. Mai. Bis dahin offen, danach (auch am 30. Juni) zu spät.
+example : meldefenster ⟨2020, 7, 1⟩ ⟨2020, 5, 11⟩ = .offen ∧ meldefenster ⟨2020, 7, 1⟩ ⟨2020, 5, 12⟩ = .nein ∧
+    meldefenster ⟨2020, 7, 1⟩ ⟨2020, 6, 30⟩ = .nein := by decide +kernel
+
+-- Ränder des Fensters 2020: Dreimonatstag 21. März (nicht berührt), Sechsmonatstag 1. Mai (nicht berührt), 40. Tag 12. Mai.
+example : meldefenster ⟨2020, 6, 21⟩ ⟨2020, 4, 15⟩ = .nein ∧ meldefenster ⟨2020, 11, 1⟩ ⟨2020, 8, 15⟩ = .nein ∧
+    meldefenster ⟨2020, 7, 2⟩ ⟨2020, 5, 12⟩ = .offen := by decide +kernel
+-- Vor 2000 nicht gerechnet. Sechsmonatstag Samstag, 3. April 2027: Meldung am Freitag davor ist offen.
+example : meldefenster ⟨1999, 12, 31⟩ ⟨1999, 8, 1⟩ = .offen ∧ meldefenster ⟨2000, 12, 31⟩ ⟨2000, 8, 1⟩ = .ja ∧
+    meldefenster ⟨2027, 10, 3⟩ ⟨2027, 4, 2⟩ = .offen := by decide +kernel
 
 example : verlaengerung ⟨2027, 9, 30⟩ ⟨2027, 5, 3⟩ .ja .nein = some .ja := by decide +kernel
 example : verlaengerung ⟨2027, 9, 30⟩ ⟨2027, 5, 3⟩ .ja .ja = some .nein := by decide +kernel
