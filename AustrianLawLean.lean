@@ -2163,6 +2163,7 @@ import AustrianLawLean.Fragen.Schadenersatz
 import AustrianLawLean.Fragen.Schenkung
 import AustrianLawLean.Fragen.Schifffahrt
 import AustrianLawLean.Fragen.Schischulen
+import AustrianLawLean.Fragen.SchischulenBegleiter
 import AustrianLawLean.Fragen.SchischulenBetrieb
 import AustrianLawLean.Fragen.SchischulenLaender
 import AustrianLawLean.Fragen.SchischulenPflichten
@@ -2187,6 +2188,7 @@ import AustrianLawLean.Fragen.SozialhilfeAnsprueche
 import AustrianLawLean.Fragen.SozialhilfeKaernten
 import AustrianLawLean.Fragen.SozialhilfeLaender
 import AustrianLawLean.Fragen.SozialhilfeLaender3
+import AustrianLawLean.Fragen.SozialhilfeNiederoesterreich
 import AustrianLawLean.Fragen.SozialhilfeOberoesterreich
 import AustrianLawLean.Fragen.Sozialversicherung
 import AustrianLawLean.Fragen.Spaltung
@@ -3245,9 +3247,12 @@ import AustrianLawLean.KtnSHG.Notlage
 import AustrianLawLean.KtnSHG.Sonderleistungen
 import AustrianLawLean.KtnSHG.Verfahren
 import AustrianLawLean.KtnSHG.Zuschlaege
+import AustrianLawLean.KtnSSchG.Aufsicht
+import AustrianLawLean.KtnSSchG.Ausbildung
 import AustrianLawLean.KtnSSchG.Befugnis
 import AustrianLawLean.KtnSSchG.Betrieb
 import AustrianLawLean.KtnSSchG.Erloeschen
+import AustrianLawLean.KtnSSchG.Gesellschaft
 import AustrianLawLean.KtnSSchG.Schischulbewilligung
 import AustrianLawLean.KtnSSchG.Strafen
 import AustrianLawLean.KtnStrG.Anrainer
@@ -3580,7 +3585,13 @@ import AustrianLawLean.NOeProstG.Verfahren
 import AustrianLawLean.NoeRDG.Beitrag
 import AustrianLawLean.NoeRDG.Rettungsdienst
 import AustrianLawLean.NOeSHAG.Ansprueche
+import AustrianLawLean.NOeSHAG.Berechtigung
+import AustrianLawLean.NOeSHAG.Deckel
+import AustrianLawLean.NOeSHAG.Einsatz
 import AustrianLawLean.NOeSHAG.Ersatz
+import AustrianLawLean.NOeSHAG.Kuerzung
+import AustrianLawLean.NOeSHAG.Leistungen
+import AustrianLawLean.NOeSHAG.Ruhen
 import AustrianLawLean.NOeStrG.Anrainer
 import AustrianLawLean.NOeStrG.Bauabstand
 import AustrianLawLean.NOeStrG.Enteignung
@@ -3911,7 +3922,9 @@ import AustrianLawLean.SbgSG.Pflichten
 import AustrianLawLean.SbgSG.Sammlung
 import AustrianLawLean.SbgSHG.Ansprueche
 import AustrianLawLean.SbgSHG.Ersatz
+import AustrianLawLean.SbgSSchG.Ausbildung
 import AustrianLawLean.SbgSSchG.Befugnis
+import AustrianLawLean.SbgSSchG.Begleiter
 import AustrianLawLean.SbgSSchG.Betrieb
 import AustrianLawLean.SbgSSchG.Erloeschen
 import AustrianLawLean.SbgSSchG.Schischulbewilligung
