@@ -84,10 +84,11 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * § 1 (Geltungsbereich), § 2 (Begriffe; Abs 2 Satz 2: die Einschränkungen für die Ausübung gelten auch für die Anbahnung, so auch
   die Funktion `WrProstG.ausuebungVerboten`) und § 3 (Behörden). § 2 Abs 8 (Wohngebiet über den Flächenwidmungsplan) ist Tatsache im Modell; die Flächenwidmung wird
   nicht hergeleitet.
-* § 16 (Kontaktverbot für Freier) außer dem Strafsatz des § 17 Abs 3 (Tatbestand ‚Freier nimmt Kontakt auf‘), § 18 (Kosten), § 19 (Daten) und § 20
+* § 16 (Kontaktverbot für Freier) rechnet `WrProstG.Betrieb`, ebenso § 5 Abs 5 und 7, § 6 Abs 1 und 2, § 7 Abs 3, 3b und 3c, § 8 Abs 1, 3 und
+  4, § 15 Abs 3, die Adressaten des § 17 Abs 2 und § 19 Abs 4. Nicht modelliert sind § 18 (Kosten), § 19 im Übrigen (Daten) und § 20
   (Inkrafttreten 2011 und Übergang; Abs 3: Anpassungsfrist für damals bestehende Lokale, abgelaufen).
-* § 5 (Meldeverfahren, Beratung, Löschung), § 6 und § 7 Abs 1 bis 3b (Lokalbewilligung, Kenntnisnahme,
-  Änderungsanzeigen samt Pläne und Ziviltechnikerbestätigung), § 8 (Betreiberprüfung), § 10 Abs 1
+* § 5 (Meldeverfahren, Beratung, Löschung) und § 7 Abs 1 und 2 (Anzeigen samt Pläne und Ziviltechnikerbestätigung, außer den oben
+  genannten), § 10 Abs 1
   (zeitliche und örtliche Beschränkungen), § 11 bis § 13 (Aufträge, Untersagung), § 15
   (Befugnisse), § 17 Abs 1, Abs 5 lit b und c, Abs 9 und 10 bis 12 außer den modellierten Höchstsätzen.
 * Die Wiederholungsregeln des VStG. Sofortschließung und Bescheidfrist (§ 14 Abs 1, 2 und 4), § 17 Abs 7, 8 und 9a:

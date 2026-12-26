@@ -84,14 +84,17 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Ausweispflicht selbst ist hier nicht geprüft.
 * § 1 (Geltungsbereich: die der Öffentlichkeit gegenüber in Erscheinung tretende Prostitution) und § 2 (Begriffe, Bordell: mehr als
   eine Person); das Modell setzt voraus, dass das Gesetz anwendbar ist.
-* § 6 Abs 1 und 1a (Staatsbürgerschaft, Sitz), § 6 Abs 3 lit b (bisheriges Verhalten als Wertung), § 6 Abs 4 und 5 (Geschäftsführer und verantwortliche
-  Personen), § 4 Abs 3 und 4 (Antragsinhalt, Belege), § 5 Abs 1 bis 3 (Erteilung, Befristung und Auflagen, Verständigung), § 7 lit d bis g
-  (Nachbarschaft, dörflicher Charakter, Gebäudenutzung, Hygiene; Wertungen), § 12 (Gemeinderatsverordnung), § 13 und § 14 (Überwachung, Bundespolizei), § 15 (Behörde), § 10, § 11 und § 17 Abs 1, 2 Satz 1 und Abs 4: `KtnProstG.Verfahren`; § 17 Abs 2 Satz 2 und 3, Abs 3 und 5 sind nicht modelliert.
+* § 3 Abs 1 lit b und Abs 2 lit d und f, § 6 Abs 1, 2, 4 und 5, § 8 Abs 1, 2 lit d und 4, § 9 Satz 2, § 11 (Art des Verfahrens)
+  und § 16 Abs 3: `KtnProstG.Betrieb`.
+* § 6 Abs 3 lit b (bisheriges Verhalten als Wertung), § 4 Abs 3 und 4 (Antragsinhalt, Belege), § 5 Abs 1 bis 3 (Erteilung,
+  Befristung und Auflagen, Verständigung), § 7 lit d bis g (Nachbarschaft, dörflicher Charakter, Gebäudenutzung, Hygiene;
+  Wertungen), § 12 (Gemeinderatsverordnung), § 13 und § 14 (Überwachung, Bundespolizei), § 15 (Behörde).
+* § 10, § 11 (Prüfung bei der Änderung) und § 17 Abs 1, 2 Satz 1 und Abs 4: `KtnProstG.Verfahren`; § 17 Abs 2 Satz 2 und 3,
+  Abs 3 und 5 sind nicht modelliert.
 * Die Übergangsbestimmungen der Novellen, soweit nicht oben als Altbewilligung geführt:
   Art II Abs 2 Satz 2 Buchstabe a (für Änderungen einer Altbewilligung gilt § 7 lit b in der früheren Fassung; deren Text ist nicht modelliert) und Abs 3 (die damals
   anhängigen Verfahren sind von § 5 Abs 4 ausgenommen).
-* § 9 Satz 2 (vorherige Anzeige der Unterbrechung und der beabsichtigten Wiederaufnahme).
-* § 16 Abs 1 lit b Z 1 bis 5 im Einzelnen sowie § 16 Abs 2 (Versuch) und Abs 3 (Auskunftsverweigerung).
+* § 16 Abs 1 lit b Z 1 bis 5 im Einzelnen sowie § 16 Abs 2 (Versuch).
 
 Keine Rechtsauskunft. Siehe README.
 -/

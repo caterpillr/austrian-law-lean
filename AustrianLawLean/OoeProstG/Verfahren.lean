@@ -71,8 +71,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * § 11 Abs 4 (Wirkung der Schließung: kein Betrieb trotz Bewilligung; Aufhebung bei Wegfall des Grundes), § 17 Abs 2 (der
   Versuch ist strafbar).
-* § 8 Abs 2 außer Z 5 lit b, § 9 (Vertretung), § 11 Abs 1 (Mängelauftrag, „angemessene Frist“) und Abs 3 Satz 1 (Sofortmaßnahmen),
-  § 12 (Peep-Shows), § 13 (Hausbesuche), § 19 Abs 2, 3 und 5 (Verordnungen, Anpassung binnen sechs Monaten nach Inkrafttreten der
+* § 8 Abs 2 außer Z 1 (`OoeProstG.Betrieb`) und Z 5 lit b, § 11 Abs 1 (Mängelauftrag, „angemessene Frist“) und Abs 3 Satz 1
+  (Sofortmaßnahmen), § 19 Abs 2, 3 und 5 (Verordnungen, Anpassung binnen sechs Monaten nach Inkrafttreten der
   Verordnung nach § 6 Abs 2, deren Datum hier nicht gelesen ist).
 
 Keine Rechtsauskunft. Siehe README.
