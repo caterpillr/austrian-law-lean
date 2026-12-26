@@ -20,6 +20,7 @@ import datetime as dt
 import json
 import re
 import sys
+from collections.abc import Iterable, Iterator
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -128,28 +129,54 @@ def dokument(id_: str) -> dict | None:
 _INDEX: dict[str, dict] | None = None
 
 
+def _gemeinsam(dokumente: list[dict]) -> dict:
+    """Ein Eintrag für alle Dokumente derselben ECLI: Angaben der Entscheidung (sonst des ersten Rechtssatzes), Texte aller."""
+    if len(dokumente) == 1:
+        return dokumente[0]
+    sortiert = sorted(dokumente, key=lambda e: (e.get("dokumenttyp") == "Rechtssatz", str(e.get("id", ""))))
+    return {**sortiert[0],
+            "id": " + ".join(str(e.get("id", "")) for e in sortiert),
+            "text": {f"{e.get('id', '')} {k}": v for e in sortiert for k, v in e["text"].items()}}
+
+
+def index_aus(eintraege: Iterable[dict]) -> dict[str, dict]:
+    """RS-Nummer, ECLI und Dokumentnummer -> Dokument, unabhängig von der Reihenfolge verschiedener Dokumente. Kommt eine
+    Dokumentnummer mehrfach vor, gilt der letzte Eintrag. Teilen sich mehrere Dokumente eine ECLI (beim VfGH Rechtssatz und
+    Entscheidung), stehen unter der ECLI die Texte aller."""
+    je_id: dict[str, dict] = {}
+    for e in eintraege:
+        if isinstance(e, dict) and e.get("text"):
+            je_id[str(e.get("id") or f"ohne {len(je_id)}")] = e
+    aus: dict[str, dict] = {}
+    je_ecli: dict[str, list[dict]] = {}
+    for _, e in sorted(je_id.items()):
+        for r in e.get("rs", []):
+            if e.get("dokumenttyp") == "Rechtssatz" or r not in aus:
+                aus[r] = e
+        # Ein Rechtssatz, dessen ECLI auf eine andere RS-Nummer zeigt (Fehler im RIS), belegt die ECLI nicht.
+        if e.get("ecli") and (e.get("dokumenttyp") != "Rechtssatz" or not e.get("rs")
+                              or e["ecli"].rsplit(":", 1)[-1] in e["rs"]):
+            je_ecli.setdefault(e["ecli"], []).append(e)
+        if e.get("id"):
+            aus[e["id"]] = e
+    aus.update((ecli, _gemeinsam(dokumente)) for ecli, dokumente in je_ecli.items())
+    return aus
+
+
+def dokumente_in(judikatur: Path) -> Iterator[dict]:
+    """Die lesbaren Dokumente eines Zwischenspeichers `…/judikatur`."""
+    for p in (judikatur / "dok").glob("*.json"):
+        try:
+            yield json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+
+
 def index() -> dict[str, dict]:
-    """RS-Nummer und ECLI -> gespeichertes Dokument (offline)."""
+    """RS-Nummer, ECLI und Dokumentnummer -> gespeichertes Dokument (offline), siehe `index_aus`."""
     global _INDEX
     if _INDEX is None:
-        _INDEX = {}
-        for v in reversed(verzeichnisse()):
-            for p in (v / "dok").glob("*.json"):
-                try:
-                    e = json.loads(p.read_text(encoding="utf-8"))
-                except (OSError, json.JSONDecodeError):
-                    continue
-                if not e.get("text"):
-                    continue
-                for r in e.get("rs", []):
-                    if e.get("dokumenttyp") == "Rechtssatz" or r not in _INDEX:
-                        _INDEX[r] = e
-                # Ein Rechtssatz, dessen ECLI auf eine andere RS-Nummer zeigt (Fehler im RIS), belegt die ECLI nicht.
-                if e.get("ecli") and (e.get("dokumenttyp") != "Rechtssatz" or not e.get("rs")
-                                      or e["ecli"].rsplit(":", 1)[-1] in e["rs"]):
-                    _INDEX[e["ecli"]] = e
-                if e.get("id"):
-                    _INDEX[e["id"]] = e
+        _INDEX = index_aus(e for v in reversed(verzeichnisse()) for e in dokumente_in(v))
     return _INDEX
 
 
