@@ -1,5 +1,5 @@
 import AustrianLawLean.BAO.Beschwerde
-import AustrianLawLean.FinStrG.CovidFristen
+import AustrianLawLean.BAO.Coronarecht323c
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -47,7 +47,7 @@ behördlichen Verfahren der Abgabenbehörden werden alle im ordentlichen Rechtsm
 Unterabschnitt A) vorgesehenen Fristen, deren fristauslösendes Ereignis in die Zeit nach dem 16. März 2020
 fällt, sowie Fristen, die bis zum 16. März noch nicht abgelaufen sind, bis zum Ablauf des 30. April 2020
 unterbrochen. Sie beginnen mit 1. Mai 2020 neu zu laufen.“ `unterbrochen323c` und `letzterTag323c` rechnen das
-für anhängige Verfahren vor der Abgabenbehörde. Eine Frist, deren letzter Tag der 16. März 2020 ist, bleibt
+für anhängige Verfahren vor der Abgabenbehörde; die Regel selbst rechnet `BAO.Coronarecht323c.unterbrochenTage`. Eine Frist, deren letzter Tag der 16. März 2020 ist, bleibt
 `offen`, ebenso ein neues Ende, das davon abhängt, ob der Neubeginn am 30. April oder am 1. Mai gerechnet wird.
 Als Kalender dient `FinStrG.CovidFristen.kalender2020`. Die Fassung vom Frühjahr 2020 erlaubte der Behörde,
 statt der Unterbrechung eine neue Frist zu setzen (Abs 2, seit 2020 aufgehoben); das ist nicht modelliert.
@@ -120,19 +120,17 @@ inductive Unterbrechung where
     Rechtsmittelverfahren sind unterbrochen, wenn das Ereignis nach dem 16. März 2020 (und spätestens am
     30. April) lag oder die Frist am 16. März noch nicht abgelaufen war. -/
 def unterbrochen323c (anhaengig : Bool) (ereignis ende : Tag) : Unterbrechung :=
-  if !anhaengig then .nein
-  else if tagNr 2020 4 30 < ereignis then .nein
-  else if tagNr 2020 3 16 < ereignis then .ja
-  else if tagNr 2020 3 16 < ende then .ja
-  else if ende = tagNr 2020 3 16 then .offen
-  else .nein
+  match Coronarecht323c.unterbrochenTage anhaengig ereignis ende with
+  | .unterbrochen => .ja
+  | .grenztag => .offen
+  | .nichtAnwendbar | .abgelaufen | .spaeter => .nein
 
 /-- § 323c Abs 1 Satz 2 BAO: Der letzte Tag der Frist: `rechne` rechnet ihn aus dem Auslösetag; war die Frist
-    unterbrochen, läuft sie neu. `none`, wenn offen ist, ob sie unterbrochen war, oder das neue Ende davon
-    abhängt, ob sie am 30. April oder am 1. Mai 2020 gerechnet wird. -/
+    unterbrochen, läuft sie neu (`Coronarecht323c.neuerLetzterTag`). `none`, wenn offen ist, ob sie unterbrochen
+    war, oder das neue Ende davon abhängt, ob sie am 30. April oder am 1. Mai 2020 gerechnet wird. -/
 def letzterTag323c (anhaengig : Bool) (rechne : Tag → Tag) (ereignis : Tag) : Option Tag :=
   match unterbrochen323c anhaengig ereignis (rechne ereignis) with
-  | .ja => if rechne (tagNr 2020 5 1) = rechne (tagNr 2020 4 30) then some (rechne (tagNr 2020 5 1)) else none
+  | .ja => Coronarecht323c.neuerLetzterTag rechne
   | .nein => some (rechne ereignis)
   | .offen => none
 

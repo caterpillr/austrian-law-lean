@@ -1821,6 +1821,7 @@ def sortier_schluessel(titel: str) -> tuple:
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "BetriebsratRechteUndAufsichtsrat": 2,  # AustrianLawLean/Fragen/BetriebsratRechteUndAufsichtsrat.lean (ArbVG §§ 89 bis 131)
+    "SteuerbescheidAufheben": 5,  # AustrianLawLean/Fragen/SteuerbescheidAufheben.lean (BAO §§ 297 bis 324)
     "SteuerbescheidUndBuecher": 5,  # AustrianLawLean/Fragen/SteuerbescheidUndBuecher.lean (wie Abgabenverfahren)
     "BPraesStimmabgabe": 7,
     "SchuelerbeihilfeEinkommen": 2,
@@ -1963,6 +1964,7 @@ FRAGEN_GRUPPE = {
     "VersicherungPraemie": 4,  # AustrianLawLean/Fragen/VersicherungPraemie.lean
     "VersicherungHaftpflichtRechtsschutz": 4,  # AustrianLawLean/Fragen/VersicherungHaftpflichtRechtsschutz.lean
     "VersicherungLebenKranken": 4,  # AustrianLawLean/Fragen/VersicherungLebenKranken.lean
+    "VersicherungUnfall": 4,  # AustrianLawLean/Fragen/VersicherungUnfall.lean
     "VersicherungSchaden": 4,  # AustrianLawLean/Fragen/VersicherungSchaden.lean
     "VersicherungTierTransport": 4,  # AustrianLawLean/Fragen/VersicherungTierTransport.lean
     "Versicherungsvertrag": 4,  # AustrianLawLean/Fragen/Versicherungsvertrag.lean

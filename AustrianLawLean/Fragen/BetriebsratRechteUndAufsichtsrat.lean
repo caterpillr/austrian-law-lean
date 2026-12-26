@@ -86,7 +86,7 @@ theorem frage_bildungsfreistellung :
 
 /-- **Frage:** Ich werde bei der Wahlausschreibung 22 sein und arbeite seit einem Jahr hier. Kann ich in den Jugendvertrauensrat
     gewählt werden?
-    **Antwort:** Ja, außer Sie sind eine nahe Angehörige des Betriebsinhabers oder der Geschäftsführung oder arbeiten in
+    **Antwort:** Ja, außer Sie gehören zur nahen Familie des Betriebsinhabers oder der Geschäftsführung oder arbeiten in
     Heimarbeit. Sie dürfen am Tag der Ausschreibung noch nicht 23 sein. Am Wahltag müssen Sie seit sechs Monaten im Betrieb sein. -/
 theorem frage_jugendvertrauensrat :
     Jugendvertretung124.waehlbarJvr ⟨22, 12, nein, false, false⟩ = ja ∧
