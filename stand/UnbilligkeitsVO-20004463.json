@@ -1,0 +1,47 @@
+{
+  "gesetzesnummer": "20004463",
+  "indizes": [
+    "32/01 Finanzverfahren, allgemeines Abgabenrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "UnbilligkeitsVO",
+      "gesetzesnummer": "20004463",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40072918",
+      "hash": "sha256:b177011675f8c8136fb5faf968d4221db0189d954b7d9758e9d32b5826f03141",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Nachsicht235.lean"
+      ]
+    },
+    {
+      "kurz": "UnbilligkeitsVO",
+      "gesetzesnummer": "20004463",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40072919",
+      "hash": "sha256:9319187fdef7b928bbacdfd426d11225c3637397d039b711014863e20c06463f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Nachsicht235.lean"
+      ]
+    },
+    {
+      "kurz": "UnbilligkeitsVO",
+      "gesetzesnummer": "20004463",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40216988",
+      "hash": "sha256:15b3dfe66af60f21281b240819f7bcb517cfa59ad28db6fcd79478b9cf787589",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Nachsicht235.lean"
+      ]
+    }
+  ]
+}
