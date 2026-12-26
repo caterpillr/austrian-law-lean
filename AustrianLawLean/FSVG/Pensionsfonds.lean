@@ -205,27 +205,35 @@ example : alterspension true 800 780 ⟨2026, 1, 1⟩ = some true :=
     Vollendung zählt schon), ist die Wartezeit 96 erworbene Beitragsmonate. Darunter gelten die Voraussetzungen des GSVG
     samt dessen Wartezeit (in `gsvg` enthalten); ab 600 Monaten Alter ist in `gsvg` die Wartezeit nicht mitgemeint. Ob die
     Wartezeit entfällt (§ 120 Abs 2 GSVG, etwa Folge eines Arbeitsunfalls oder einer Berufskrankheit), ist `entfaellt`
-    (**Lesart:** der Entfall gilt auch für die 96 Monate).
+    (**Lesart:** der Entfall gilt auch für die 96 Monate). `none` für Stichtage vor dem 1. Februar 2014 (dort galt das
+    Statut des Pensionsfonds).
     @key 10008423/p20d/z2 -/
-def bu (anwartschaft : Bool) (gsvg : Wertung) (alterMonate beitragsmonate : Nat) (entfaellt : Wertung := .offen) :
-    Wertung :=
-  if !anwartschaft then .nein
-  else if 600 ≤ alterMonate ∧ beitragsmonate < 96 then Wertung.und entfaellt gsvg
-  else gsvg
+def bu (anwartschaft : Bool) (gsvg : Wertung) (alterMonate beitragsmonate : Nat) (stichtag : Datum)
+    (entfaellt : Wertung := .offen) : Option Wertung :=
+  if Datum.lt stichtag leistungsbeginn then none
+  else some (
+    if !anwartschaft then .nein
+    else if 600 ≤ alterMonate ∧ beitragsmonate < 96 then Wertung.und entfaellt gsvg
+    else gsvg)
 
 /-- § 20d Z 2 lit b, beide Seiten der Grenzen: mit 50 Jahren (600 Monate) und 95 Beitragsmonaten ohne Entfall der
     Wartezeit nein, mit 96 ja; mit Entfall auch bei 0 Monaten ja; ist der Entfall offen, bleibt es offen; mit 599 Monaten
     Alter entscheiden allein die GSVG-Voraussetzungen. -/
 theorem bu_wartezeit_grenze :
-    bu true .ja 600 95 .nein = .nein ∧ bu true .ja 600 96 .nein = .ja ∧ bu true .ja 600 0 .ja = .ja ∧
-    bu true .ja 600 95 = .offen ∧ bu true .ja 599 0 .nein = .ja ∧ bu true .nein 599 200 = .nein ∧
-    bu false .ja 600 200 = .nein ∧ bu true .offen 600 96 = .offen := by decide
+    bu true .ja 600 95 ⟨2026, 1, 1⟩ .nein = some .nein ∧ bu true .ja 600 96 ⟨2026, 1, 1⟩ .nein = some .ja ∧
+    bu true .ja 600 0 ⟨2026, 1, 1⟩ .ja = some .ja ∧ bu true .ja 600 95 ⟨2026, 1, 1⟩ = some .offen ∧
+    bu true .ja 599 0 ⟨2026, 1, 1⟩ .nein = some .ja ∧ bu true .nein 599 200 ⟨2026, 1, 1⟩ = some .nein ∧
+    bu false .ja 600 200 ⟨2026, 1, 1⟩ = some .nein ∧ bu true .offen 600 96 ⟨2026, 1, 1⟩ = some .offen ∧
+    bu true .ja 600 96 ⟨2014, 2, 1⟩ = some .ja ∧ bu true .ja 600 96 ⟨2014, 1, 31⟩ = none := by decide
+
 
 /-- § 20d Z 2 lit b: Ohne Anwartschaft gibt es die Besondere Pensionsleistung in keinem Fall (für alle Eingaben). -/
-theorem bu_ohne_anwartschaft (g e : Wertung) (a m : Nat) : bu false g a m e = .nein := by
-  simp [bu]
+theorem bu_ohne_anwartschaft (g e : Wertung) (a m : Nat) (s : Datum) (h : Datum.lt s leistungsbeginn = false) :
+    bu false g a m s e = some .nein := by
+  simp [bu, h]
 
-example : bu false .ja 700 300 .ja = .nein := bu_ohne_anwartschaft .ja .ja 700 300
+example : bu false .ja 700 300 ⟨2026, 1, 1⟩ .ja = some .nein :=
+  bu_ohne_anwartschaft .ja .ja 700 300 _ (by decide)
 
 /-- § 20d Z 1 lit f: Die im Bescheid ausgewiesene Mindestpension bei Berufsunfähigkeit kommt nur in Betracht, wenn ein
     Anspruch auf die Berufsunfähigkeitspension besteht (`anspruch`, siehe `bu`) und die Berufsbefugnis als Ziviltechniker

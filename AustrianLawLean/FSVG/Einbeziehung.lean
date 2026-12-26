@@ -44,7 +44,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 § 4 in der geltenden Fassung seit 1. Jänner 1998 (§ 26); vorher nannte Abs 1 Z 1 „§ 2 Abs. 1 Z. 1 bis 3“
 (`NOR12098438`, gelesen in der Fassung vom 1. Juni 1997; eine frühere Fassung führt das RIS nicht). § 12 in der
-geltenden Fassung seit 1. Jänner 2002 (§ 28; vorher Schillingbeträge 13 450 und 9 415). § 17 Abs 1 lautet in allen
+geltenden Fassung seit 1. Jänner 2002 (§ 28; vorher Schillingbeträge, nicht gerechnet). § 17 Abs 1 lautet in allen
 gelesenen Fassungen ab 1979 gleich (`NOR40259172`, `NOR12098453`, `NOR40210493`, abgesehen vom Namen der Anstalt); § 18 ist seit 1979
 unverändert. § 25 gilt seit 1. August 1996, § 27 seit 1. Jänner 1998 bzw. 2000, § 33 seit 1. Jänner 2013.
 
@@ -66,8 +66,6 @@ VwGH, Justiz und VfGH, Abfragen `ris.py judikatur` zu `"FSVG §4"`, `"FSVG §12"
 
 ## Befunde
 
-* **Prämien verfallen (`praemien_nie_erstattet`):** Wer nach § 18 kündigt, bekommt im Voraus bezahlte Prämien für die
-  Zeit nach dem Erlöschen nach dem Wortlaut nicht zurück, gleich wie viel.
 * **Ziviltechniker mit Eigenpension 2013 bleiben ausgenommen (`eigenpension2013_schlaegt_offen`):** § 33 Abs 4 nimmt sie von
   der Pensionsversicherung aus, auch wenn die übrigen Voraussetzungen offen sind; an `FSVG.Pflichtversicherung.pv` allein
   ist das nicht abzulesen.
@@ -76,7 +74,9 @@ VwGH, Justiz und VfGH, Abfragen `ris.py judikatur` zu `"FSVG §4"`, `"FSVG §12"
 
 **Annahmen:** (1) Beträge in Cent, Rundung nicht geregelt: abgerundet (Lesart). (2) Der Aufwertungsfaktor nach § 47 GSVG
 ist eine Eingabe in Tausendstel. (3) Ob das 50. Lebensjahr vor dem 1. August 1996 vollendet war, ist eine Eingabe.
-(4) Kalender und Verschiebungsregel der Fristen sind Parameter; die Tageszählung beginnt 2000, für frühere
+(4) Die Beträge des § 12 gelten nur „Bei Anwendung des § 127c GSVG“; ob er
+anzuwenden ist, prüft das Modell nicht. (5) § 33 Abs 5 gilt für Versicherte, die nach § 2 Abs 1 Z 3 mit 1. Jänner 2013
+einbezogen wurden; `antragVorlaeufigRechtzeitig` setzt das voraus. (6) Kalender und Verschiebungsregel der Fristen sind Parameter; die Tageszählung beginnt 2000, für frühere
 Ereignisse geben die Fristfunktionen keine Antwort (`none` bzw. `offen`).
 
 ## Nicht modelliert
@@ -96,19 +96,21 @@ Ereignisse geben die Fristfunktionen keine Antwort (`none` bzw. `offen`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4, 12, 17, 18, 25, 27, 33 FSVG | `praemien_nie_erstattet`, `eigenpension2013_schlaegt_offen`, `bemessungHerabgesetzt_hoechstens_voll`
+-- Modultabelle: §§ 4, 12, 17, 18, 25, 27, 33 FSVG | `aufloesung_hoechstens_ruecklage`, `eigenpension2013_schlaegt_offen`, `bemessungHerabgesetzt_hoechstens_voll`
 
 namespace AustrianLawLean.FSVG.Einbeziehung
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (Fristkalender Fristfunktion Regel Ende kalender2026)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Fristfunktion Regel Ende kalender2026 fristendeAvg33)
 open AustrianLawLean.FSVG.Einkauf (Geschlecht)
 
 /-! ## § 12: Beitragsgrundlage für eingekaufte Zeiten -/
 
-/-- § 12 Abs 1: der Betrag (Cent) für Beitragszeiten nach § 20, vor der Aufwertung. `none` für Zeiten vor dem
-    1. Jänner 2002 (dort Schillingbeträge, nicht gerechnet).
+/-- § 12 Abs 1: der Betrag (Cent) für Beitragszeiten nach § 20, vor der Aufwertung. **Annahme:** § 127c GSVG ist
+    anzuwenden („Bei Anwendung des § 127c GSVG“; sonst gilt der Betrag nicht, und das Modell ist nicht zu fragen). `tag` ist
+    der Tag, an dem die Bestimmung angewendet wird, nicht die Lage der eingekauften Zeit; `none` für eine Anwendung vor dem
+    1. Jänner 2002 (Fassung mit Schillingbeträgen, nicht gerechnet).
     @key 10008423/p12/abs1 -/
 def bemessungsbetrag (g : Geschlecht) (tag : Datum) : Option Nat :=
   if Datum.lt tag ⟨2002, 1, 1⟩ then none
@@ -129,7 +131,7 @@ theorem aufgewertet_beispiele : aufgewertet 97745 1000 = 97745 ∧ aufgewertet 9
 
 /-- § 12 Abs 2: Wurden die Beiträge nach § 20 Abs 9 herabgesetzt, gilt nur der Teil des Betrags nach Abs 1, der dem
     Ausmaß des herabgesetzten Beitrags verhältnismäßig entspricht (Verhältnis zum vollen Monatsbetrag des § 20 Abs 5,
-    Lesart). `none`, wenn der Beitrag nicht im Rahmen des § 20 Abs 9 liegt (`Einkauf.haerteZulaessig`).
+    Lesart); auch hier ist vorausgesetzt, dass § 127c GSVG anzuwenden ist. `none`, wenn der Beitrag nicht im Rahmen des § 20 Abs 9 liegt (`Einkauf.haerteZulaessig`).
     @key 10008423/p12/abs2 -/
 def bemessungHerabgesetzt (g : Geschlecht) (abs1Cent beitragCent : Nat) : Option Nat :=
   if Einkauf.haerteZulaessig g beitragCent then some (abs1Cent * beitragCent / Einkauf.monatsbetrag g) else none
@@ -273,7 +275,8 @@ theorem kuendigung_feiertag_grenze :
 def praemienErstattung (nach18Gekuendigt : Bool) (_bezahltFuerDanachCent : Nat) : Option Nat :=
   if nach18Gekuendigt then some 0 else none
 
-/-- § 18 Abs 1 Satz 2: Nach einer Kündigung nach § 18 wird nichts erstattet, gleich wie viel im Voraus bezahlt wurde. -/
+/-- § 18 Abs 1 Satz 2: Nach einer Kündigung nach § 18 wird nichts erstattet, gleich wie viel im Voraus bezahlt wurde
+    (ausgewiesen: entfaltet nur die Definition). -/
 theorem praemien_nie_erstattet (a : Nat) : praemienErstattung true a = some 0 := rfl
 
 example : praemienErstattung true 1000000 = some 0 := praemien_nie_erstattet 1000000
@@ -397,44 +400,45 @@ def befreit16 : Befreiung16 → Bool
     @key 10008423/p33/abs4
     @key 10008423/p27/abs3 -/
 def pvMitUebergang (l : Pflichtversicherung.Lage) (eigenpension2013 : Bool) (alt : Befreiung16)
-    (befreit25Abs3 : Bool := false) : Pflichtversicherung.Pflicht :=
+    (befreit25Abs3 : Bool) : Pflichtversicherung.Pflicht :=
   if (l.gruppe == .ziviltechniker && eigenpension2013) || befreit16 alt || befreit25Abs3 then .nichtVersichert
   else Pflichtversicherung.pv l
 
 /-- § 33 Abs 4: Für Ziviltechniker mit Eigenpension 2013 ist das Ergebnis „nicht versichert“, gleich was die übrigen
     Angaben sind (auch bei offener Freiberuflichkeit). -/
 theorem eigenpension2013_schlaegt_offen (l : Pflichtversicherung.Lage) (h : l.gruppe = .ziviltechniker)
-    (alt : Befreiung16) : pvMitUebergang l true alt = .nichtVersichert := by
+    (alt : Befreiung16) (b : Bool) : pvMitUebergang l true alt b = .nichtVersichert := by
   simp [pvMitUebergang, h]
 
 /-- § 33 Abs 4: Bei Ärzten, Apothekern und Patentanwälten ändert die Eigenpension nichts. -/
 theorem eigenpension_nur_ziviltechniker (l : Pflichtversicherung.Lage) (h : l.gruppe ≠ .ziviltechniker) (e : Bool) :
-    pvMitUebergang l e .keine = Pflichtversicherung.pv l := by
+    pvMitUebergang l e .keine false = Pflichtversicherung.pv l := by
   have h' : (l.gruppe == .ziviltechniker) = false := by simp [h]
   simp [pvMitUebergang, h', befreit16]
 
 /-- § 27 Abs 3 mit § 16 Z 2 alt: Besteht die Weiterversicherung nicht mehr, gilt wieder § 2 mit § 5. -/
 theorem alt16_z2_endet_mit_weiterversicherung (l : Pflichtversicherung.Lage) :
-    pvMitUebergang l false (.weiterversicherung false) = Pflichtversicherung.pv l ∧
-    pvMitUebergang l false (.weiterversicherung true) = .nichtVersichert ∧
-    pvMitUebergang l false .alter = .nichtVersichert := by
+    pvMitUebergang l false (.weiterversicherung false) false = Pflichtversicherung.pv l ∧
+    pvMitUebergang l false (.weiterversicherung true) false = .nichtVersichert ∧
+    pvMitUebergang l false .alter false = .nichtVersichert := by
   simp [pvMitUebergang, befreit16]
 
-example : pvMitUebergang { Pflichtversicherung.musterApotheker with gruppe := .ziviltechniker } true .keine =
-    .nichtVersichert := eigenpension2013_schlaegt_offen _ rfl _
-example : pvMitUebergang Pflichtversicherung.musterApotheker true .keine = .pflichtversichert := by decide
+example : pvMitUebergang { Pflichtversicherung.musterApotheker with gruppe := .ziviltechniker } true .keine false =
+    .nichtVersichert := eigenpension2013_schlaegt_offen _ rfl _ _
+example : pvMitUebergang Pflichtversicherung.musterApotheker true .keine false = .pflichtversichert := by decide
 example : pvMitUebergang Pflichtversicherung.musterApotheker false .keine true = .nichtVersichert := by decide
-example : pvMitUebergang { Pflichtversicherung.musterApotheker with gruppe := .ziviltechniker } false .keine =
+example : pvMitUebergang { Pflichtversicherung.musterApotheker with gruppe := .ziviltechniker } false .keine false =
     .pflichtversichert := by decide
 
 /-! ## § 33 Abs 5: vorläufige Beitragsgrundlage 2013 bis 2015 -/
 
 /-- § 33 Abs 5 Satz 3: Ist der Antrag, die vorläufige Beitragsgrundlage aus den Einkünften 2010 bis 2012 zu ermitteln,
-    rechtzeitig? Bis zum Ablauf des Beitragsjahres, spätestens aber bis zum Stichtag (§ 113 Abs 2 GSVG): das frühere der
-    beiden (Lesart); `none` für andere Jahre als 2013 bis 2015. Der 31. Dezember war in diesen Jahren ein Werktag. Der
-    Stichtag ist ein Monatserster und kann auf einen freien Tag fallen; ob er sich dann verschiebt, sagt der Text nicht:
-    bis zu vier Tage danach `offen` (längste Verschiebung über ein Wochenende mit Feiertag);
-    Stichtage vor 2000 `none` (Tageszählung).
+    rechtzeitig? **Annahme:** Die Person wurde nach § 2 Abs 1 Z 3 mit 1. Jänner 2013 einbezogen (nur für diese gilt Abs 5).
+    Bis zum Ablauf des Beitragsjahres, spätestens aber bis zum Stichtag (§ 113 Abs 2 GSVG): das frühere der beiden
+    (Lesart); `none` für andere Jahre als 2013 bis 2015. Der 31. Dezember war in diesen Jahren ein Werktag. Liegt der
+    Stichtag früher und ist er ein freier Tag, sagt der Text nicht, ob sich das Ende verschiebt: `offen` bis zum nach
+    § 33 Abs 2 AVG verschobenen Tag (Lesart); an einem Werktag endet die Frist am Stichtag. Stichtage vor 2000 `none`
+    (Tageszählung).
     @key 10008423/p33/abs5 -/
 def antragVorlaeufigRechtzeitig (beitragsjahr : Nat) (antrag : Datum) (stichtag : Option Datum) : Option Wertung :=
   if 2013 ≤ beitragsjahr ∧ beitragsjahr ≤ 2015 then
@@ -443,19 +447,21 @@ def antragVorlaeufigRechtzeitig (beitragsjahr : Nat) (antrag : Datum) (stichtag 
     | some s =>
       if Datum.lt s ⟨2000, 1, 1⟩ || Datum.lt antrag ⟨2000, 1, 1⟩ then none
       else if Datum.lt s jahresende then
-        if Datum.le antrag s then some .ja
-        else if antrag.toTag ≤ s.toTag + 4 then some .offen else some .nein
+        some ((Ende.aus s.toTag (fristendeAvg33 s).toTag).rechtzeitig antrag.toTag)
       else some (Wertung.ofBool (Datum.le antrag jahresende))
     | none => some (Wertung.ofBool (Datum.le antrag jahresende))
   else none
 
-/-- § 33 Abs 5, Grenzen: Jahresende, früherer Stichtag (1. Juni 2014 ist ein Sonntag), anderes Jahr. -/
+/-- § 33 Abs 5, Grenzen: Jahresende; Stichtag Sonntag, 1. Juni 2014 (am 2. Juni offen, am 3. verspätet); Stichtag
+    Montag, 1. Juni 2015 (am 2. Juni verspätet); anderes Jahr. -/
 theorem antrag_vorlaeufig_grenzen :
     antragVorlaeufigRechtzeitig 2013 ⟨2013, 12, 31⟩ none = some .ja ∧
     antragVorlaeufigRechtzeitig 2013 ⟨2014, 1, 1⟩ none = some .nein ∧
+    antragVorlaeufigRechtzeitig 2014 ⟨2014, 6, 1⟩ (some ⟨2014, 6, 1⟩) = some .ja ∧
+    antragVorlaeufigRechtzeitig 2014 ⟨2014, 6, 2⟩ (some ⟨2014, 6, 1⟩) = some .offen ∧
+    antragVorlaeufigRechtzeitig 2014 ⟨2014, 6, 3⟩ (some ⟨2014, 6, 1⟩) = some .nein ∧
     antragVorlaeufigRechtzeitig 2015 ⟨2015, 6, 1⟩ (some ⟨2015, 6, 1⟩) = some .ja ∧
-    antragVorlaeufigRechtzeitig 2015 ⟨2015, 6, 2⟩ (some ⟨2015, 6, 1⟩) = some .offen ∧
-    antragVorlaeufigRechtzeitig 2015 ⟨2015, 7, 1⟩ (some ⟨2015, 6, 1⟩) = some .nein ∧
+    antragVorlaeufigRechtzeitig 2015 ⟨2015, 6, 2⟩ (some ⟨2015, 6, 1⟩) = some .nein ∧
     antragVorlaeufigRechtzeitig 2016 ⟨2016, 1, 1⟩ none = none := by decide +kernel
 
 end AustrianLawLean.FSVG.Einbeziehung
