@@ -27,7 +27,8 @@ die Stätte „bis zur Beseitigung der Mängel nicht verwendet werden dürfen“
 strafbaren Handlung bildet oder nach anderen Verwaltungsstrafbestimmungen mit strengerer Strafe bedroht ist“; Abs 2: „mit
 Geldstrafe bis zu 7260 Euro“; Abs 3: „Der Versuch ist strafbar.“
 
-§ 33 Abs 9: Wer beim Inkrafttreten eine nun bewilligungspflichtige Veranstaltung durchführt, hat „binnen sechs Monaten ab dem
+§ 33 Abs 9: Wer beim Inkrafttreten eine nach dem Gesetz 1997 keiner Bewilligung bedürftige,
+nun bewilligungspflichtige Veranstaltung durchführt, hat „binnen sechs Monaten ab dem
 Zeitpunkt nach Abs. 1 um Bewilligung dieser Veranstaltung anzusuchen“.
 
 ## Geltungsbeginn
@@ -55,8 +56,9 @@ VwGH 13. 2. 2024, Ra 2024/02/0025 (`ECLI:AT:VWGH:2024:RA2024020025.L01`, `…L02
 * **Bloßes Gastgewerbe braucht keine eigene Stättengenehmigung,** solange die Veranstaltung nicht über den Rahmen hinausgeht
   (`ktn_genehmigung_beispiele`); ob auch eine sonstige Stätte, die nicht überwiegend Veranstaltungen dient, eine braucht,
   sagt das Gesetz nicht (`offen`).
-* **Gleichartiger Ersatz ist keine wesentliche Änderung,** solange keine nachteiligen Auswirkungen möglich sind
-  (`ersatz_nicht_wesentlich`); treffen beide zu, ist offen.
+* **Gleichartiger Ersatz ist keine wesentliche Änderung,** solange keine nachteiligen Auswirkungen möglich sind, keine anderen
+  Veranstaltungsarten hinzukommen und die Ausnahme nicht wegfällt
+  (`ersatz_nicht_wesentlich`); trifft zugleich ein Grund für ‚wesentlich‘ zu, ist offen.
 * **Tod, Untergang und Verzicht beenden die Veranstalterberechtigung,** nicht aber die Stättengenehmigung: diese endet nur
   durch Frist, Verzicht oder Entziehung (`staette_erlischt_nicht_mit_tod`).
 * **Der Versuch ist strafbar** (§ 30 Abs 3, `strafe_beispiele`), anders als in Niederösterreich und in der Steiermark, deren
@@ -77,7 +79,9 @@ VwGH 13. 2. 2024, Ra 2024/02/0025 (`ECLI:AT:VWGH:2024:RA2024020025.L01`, `…L02
 
 * § 5 Abs 3 und 4, § 11 (Prüfstellen), § 12 Abs 1, 1c, 5 und 6 (Prüfinhalte, Bescheinigung, befugte Prüfer).
 * § 14, § 19, § 21, § 23 bis § 29 (Parteien, Zuständigkeiten, Anordnungen bei der Überwachung, Organbefugnisse, Register).
-* § 30 Abs 1 lit f bis n im Einzelnen (nur als `uebrige`).
+* § 30 Abs 1 lit a bis n im Einzelnen (der Tatbestand ist eine Eingabe); § 21 Abs 3a (weniger Sicherheitsorgane als bewilligt sind
+  kein Verstoß nach lit a oder h) und § 33 Abs 9 Satz 2 (Weiterführen während des Verfahrens).
+* § 20 Abs 5 (freie Veranstaltungen) und § 33 Abs 7 letzter Satz.
 * § 33 Abs 2 bis 5, 8 und 10 (Außerkrafttreten, Spielapparate im Einzelnen, Verfahren).
 
 Keine Rechtsauskunft. Siehe README.
@@ -93,7 +97,6 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-- Liegt `tag` am oder nach dem Inkrafttreten? -/
 def gilt (inKraft tag : Datum) : Bool := Datum.le inKraft tag
 
-def inKraft2011 : Datum := ⟨2011, 4, 1⟩
 def inKraft2014 : Datum := ⟨2014, 1, 1⟩
 def inKraft2017 : Datum := ⟨2017, 11, 1⟩
 def inKraft2018 : Datum := ⟨2018, 12, 1⟩
@@ -104,8 +107,10 @@ def inKraft2026 : Datum := ⟨2026, 3, 11⟩
 
 /-- Die Stätte und die Veranstaltung. -/
 structure Staette9 where
-  /-- ausschließlich oder überwiegend für Veranstaltungszwecke bestimmt, oder eine Veranstaltungseinrichtung. -/
-  veranstaltungszweckOderEinrichtung : Bool
+  /-- Stätte ausschließlich oder überwiegend für Veranstaltungszwecke bestimmt. -/
+  veranstaltungszweck : Bool
+  /-- eine Veranstaltungseinrichtung (keine Stätte): lit b, c und d nennen nur Stätten. -/
+  einrichtung : Bool
   /-- lit a: baubehördlich bewilligt und der bewilligte Verwendungszweck umfasst die Veranstaltungen. -/
   baubewilligtFuerZweck : Bool
   /-- lit b: Räumlichkeit eines gewerberechtlich bewilligten Gastgewerbebetriebs oder sonstige nach Bauweise und Ausstattung
@@ -120,25 +125,27 @@ structure Staette9 where
 
 /-- § 9 Abs 3 lit a bis d: ist die Stätte ausgenommen? -/
 def ausgenommen (s : Staette9) : Bool :=
-  s.baubewilligtFuerZweck || (s.gastgewerbeOderGeeignet && s.imRahmen) || s.frueherBewilligtUnveraendert || s.tanzschulstaette
+  s.baubewilligtFuerZweck
+    || (!s.einrichtung && (s.frueherBewilligtUnveraendert || (s.gastgewerbeOderGeeignet && s.imRahmen) || s.tanzschulstaette))
 
 /-- § 9 Abs 1 und 3: braucht der Betrieb eine Veranstaltungsstättengenehmigung? `nein` bei einer Ausnahme, `ja` bei einer
 überwiegend Veranstaltungen dienenden Stätte oder Einrichtung, sonst `offen` (Abs 1 Satz 2 sagt nur ‚jedenfalls‘);
 `none` vor dem 1. Dezember 2018. -/
 def genehmigungNoetig (s : Staette9) (tag : Datum) : Option Wertung :=
   if gilt inKraft2018 tag then
-    some (if ausgenommen s then .nein else if s.veranstaltungszweckOderEinrichtung then .ja else .offen)
+    some (if ausgenommen s then .nein else if s.veranstaltungszweck || s.einrichtung then .ja else .offen)
   else none
 
-/-- § 9 Abs 3: Gastgewerberaum im Rahmen, Baubewilligung oder frühere Bewilligung nehmen aus; darüber hinaus braucht die
-Veranstaltungsstätte eine Genehmigung. -/
+/-- § 9 Abs 3: Gastgewerberaum im Rahmen, Baubewilligung oder frühere Bewilligung nehmen aus; eine Einrichtung im Gasthaus nicht;
+eine überwiegend Veranstaltungen dienende Stätte ohne Ausnahme braucht eine Genehmigung. -/
 theorem ktn_genehmigung_beispiele :
-    genehmigungNoetig ⟨true, false, true, true, false, false⟩ ⟨2026, 6, 1⟩ = some .nein ∧
-      genehmigungNoetig ⟨true, false, true, false, false, false⟩ ⟨2026, 6, 1⟩ = some .ja ∧
-      genehmigungNoetig ⟨true, true, false, false, false, false⟩ ⟨2026, 6, 1⟩ = some .nein ∧
-      genehmigungNoetig ⟨true, false, false, false, true, false⟩ ⟨2026, 6, 1⟩ = some .nein ∧
-      genehmigungNoetig ⟨false, false, false, false, false, false⟩ ⟨2026, 6, 1⟩ = some .offen ∧
-      genehmigungNoetig ⟨true, false, false, false, false, false⟩ ⟨2018, 11, 30⟩ = none := by
+    genehmigungNoetig ⟨true, false, false, true, true, false, false⟩ ⟨2026, 6, 1⟩ = some .nein ∧
+      genehmigungNoetig ⟨true, false, false, true, false, false, false⟩ ⟨2026, 6, 1⟩ = some .ja ∧
+      genehmigungNoetig ⟨false, true, false, true, true, false, false⟩ ⟨2026, 6, 1⟩ = some .ja ∧
+      genehmigungNoetig ⟨true, false, true, false, false, false, false⟩ ⟨2026, 6, 1⟩ = some .nein ∧
+      genehmigungNoetig ⟨true, false, false, false, false, true, false⟩ ⟨2026, 6, 1⟩ = some .nein ∧
+      genehmigungNoetig ⟨false, false, false, false, false, false, false⟩ ⟨2026, 6, 1⟩ = some .offen ∧
+      genehmigungNoetig ⟨true, false, false, false, false, false, false⟩ ⟨2018, 11, 30⟩ = none := by
   decide
 
 /-! ## § 10: Wesentliche Änderung -/
@@ -151,17 +158,21 @@ structure Aenderung where
   andereVeranstaltungsarten : Bool
   /-- Abs 3: Ersatz durch gleichartige oder verbesserte Anlagen oder Ausstattungen. -/
   gleichartigerErsatz : Bool
+  /-- Abs 2 Satz 2, nur bei ausgenommenen Stätten: die Voraussetzungen des § 9 Abs 3 treffen nicht mehr zu. -/
+  ausnahmeEntfaellt : Bool
 
 /-- § 10 Abs 2 und 3: wesentlich? -/
 def wesentlich (a : Aenderung) : Wertung :=
+  if a.ausnahmeEntfaellt then .ja else
   let dafuer := a.nachteiligMoeglich || a.andereVeranstaltungsarten
   if a.gleichartigerErsatz then (if dafuer then .offen else .nein)
   else (if dafuer then .ja else .offen)
 
 /-- § 10 Abs 3: Ein gleichartiger Ersatz ohne nachteilige Auswirkungen ist nicht wesentlich. -/
 theorem ersatz_nicht_wesentlich :
-    wesentlich ⟨false, false, true⟩ = .nein ∧ wesentlich ⟨true, false, false⟩ = .ja ∧ wesentlich ⟨false, true, false⟩ = .ja ∧
-      wesentlich ⟨true, false, true⟩ = .offen ∧ wesentlich ⟨false, false, false⟩ = .offen := by
+    wesentlich ⟨false, false, true, false⟩ = .nein ∧ wesentlich ⟨true, false, false, false⟩ = .ja ∧
+      wesentlich ⟨false, true, false, false⟩ = .ja ∧ wesentlich ⟨true, false, true, false⟩ = .offen ∧
+      wesentlich ⟨false, false, false, false⟩ = .offen ∧ wesentlich ⟨false, false, true, true⟩ = .ja := by
   decide
 
 /-- § 10 Abs 1 und 1a: braucht die wesentliche Änderung eine (neue) Genehmigung? Bei einer ausgenommenen Stätte entfällt sie,
@@ -187,39 +198,37 @@ theorem ausgenommene_mit_baubewilligung :
 def pruefpflichtRuht (angezeigt tatsaechlichNichtAusgeuebt : Bool) (tag : Datum) : Option Bool :=
   if gilt inKraft2022 tag then some (angezeigt && tatsaechlichNichtAusgeuebt) else none
 
-/-- § 12 Abs 1b: Eine ausgenommene Stätte ist regelmäßig zu prüfen, wenn nicht schon eine gleichartige Prüfung nach GewO oder
-Bauordnung erfolgt; `none` vor dem 1. Jänner 2022. -/
-def ausgenommeneZuPruefen (vergleichbarePruefungErfolgt : Bool) (tag : Datum) : Option Bool :=
-  if gilt inKraft2022 tag then some (!vergleichbarePruefungErfolgt) else none
+/-- § 12 Abs 1b: Die nach § 9 Abs 3 lit a, c oder d ausgenommene Stätte und die als Stätte genutzte Betriebsanlage (lit b) sind
+regelmäßig zu prüfen, wenn nicht schon eine gleichartige Prüfung nach GewO oder Bauordnung erfolgt. Eine sonstige Stätte nach
+lit b nennt Abs 1b nicht (`offen`). `none` vor dem 1. Jänner 2022. -/
+def ausgenommeneZuPruefen (litAOderCOderDOderBetriebsanlage vergleichbarePruefungErfolgt : Bool) (tag : Datum) : Option Wertung :=
+  if gilt inKraft2022 tag then
+    some (if litAOderCOderDOderBetriebsanlage then .ofBool (!vergleichbarePruefungErfolgt) else .offen)
+  else none
 
 theorem pruefpflicht_beispiele :
     pruefpflichtRuht true true ⟨2026, 6, 1⟩ = some true ∧ pruefpflichtRuht true false ⟨2026, 6, 1⟩ = some false ∧
-      pruefpflichtRuht false true ⟨2026, 6, 1⟩ = some false ∧ ausgenommeneZuPruefen true ⟨2026, 6, 1⟩ = some false ∧
-      ausgenommeneZuPruefen false ⟨2026, 6, 1⟩ = some true ∧ ausgenommeneZuPruefen false ⟨2021, 12, 31⟩ = none := by
+      pruefpflichtRuht false true ⟨2026, 6, 1⟩ = some false ∧ ausgenommeneZuPruefen true true ⟨2026, 6, 1⟩ = some .nein ∧
+      ausgenommeneZuPruefen true false ⟨2026, 6, 1⟩ = some .ja ∧ ausgenommeneZuPruefen false false ⟨2026, 6, 1⟩ = some .offen ∧
+      ausgenommeneZuPruefen true false ⟨2021, 12, 31⟩ = none := by
   decide
 
 /-! ## § 13 Abs 2: Zulassen durch den Verfügungsberechtigten -/
 
 /-- § 13 Abs 2: Wer nicht selbst veranstaltet, darf eine bewilligungspflichtige Veranstaltung nur zulassen, wenn eine
-aufrechte Bewilligung vorgewiesen wird; `none` vor dem 1. November 2017. Für freie Veranstaltungen sagt Abs 2 nichts. -/
+aufrechte Bewilligung vorgewiesen wird; die Bewilligung ist nur eine notwendige Bedingung (etwa nicht die Stättengenehmigung),
+also `nein` ohne sie und sonst `offen`. `none` vor dem 1. November 2017. -/
 def zulassenErlaubt (selbstVeranstalter bewilligungspflichtig bewilligungVorgewiesen : Bool) (tag : Datum) : Option Wertung :=
   if gilt inKraft2017 tag then
-    some (if selbstVeranstalter || !bewilligungspflichtig then .offen else .ofBool bewilligungVorgewiesen)
+    some (if !selbstVeranstalter && bewilligungspflichtig && !bewilligungVorgewiesen then .nein else .offen)
   else none
 
 theorem zulassen_beispiele :
-    zulassenErlaubt false true false ⟨2026, 6, 1⟩ = some .nein ∧ zulassenErlaubt false true true ⟨2026, 6, 1⟩ = some .ja ∧
+    zulassenErlaubt false true false ⟨2026, 6, 1⟩ = some .nein ∧ zulassenErlaubt false true true ⟨2026, 6, 1⟩ = some .offen ∧
       zulassenErlaubt true true false ⟨2026, 6, 1⟩ = some .offen ∧ zulassenErlaubt false false false ⟨2026, 6, 1⟩ = some .offen := by
   decide
 
 /-! ## § 17: Berechtigungsdauer, Erlöschen, Verzicht -/
-
-/-- Die Rechtsform des Veranstalters. -/
-inductive Traeger where
-  | natuerlich
-  | juristisch
-  | personengesellschaft
-  deriving DecidableEq, Repr
 
 /-- Ereignisse rund um die Veranstaltungsberechtigung (§ 17 Abs 2). -/
 structure Ereignisse where
@@ -228,13 +237,12 @@ structure Ereignisse where
   /-- wiederkehrende Veranstaltung: vorgesehene und beantragte Frist. -/
   fristVorgesehen : Bool
   fristAbgelaufen : Bool
-  traeger : Traeger
-  /-- Tod, Untergang bzw. Auflösung oder Liquidation. -/
+  /-- Tod, Untergang bzw. Auflösung oder Liquidation (lit c bis e, je nach Rechtsform). -/
   traegerEndet : Bool
   verzichtWirksam : Bool
   entzogen : Bool
 
-/-- § 17 Abs 2: Ist die Berechtigung zur Durchführung erloschen? Die Rechtsform wählt nur die Art des Endes (lit c bis e). -/
+/-- § 17 Abs 2: Ist die Berechtigung zur Durchführung erloschen? -/
 def veranstaltungErloschen (e : Ereignisse) (tag : Datum) : Option Bool :=
   if gilt inKraft2017 tag then
     some ((e.einzelveranstaltung && e.veranstaltungBeendet) || (!e.einzelveranstaltung && e.fristVorgesehen && e.fristAbgelaufen)
@@ -264,10 +272,10 @@ theorem staette_erlischt_nicht_mit_tod (e : StaettenEreignisse) (tag : Datum) (b
 /-- § 17 Abs 2 und 3: Der Tod der natürlichen Person beendet die Veranstaltungsberechtigung; eine nicht beantragte Frist
 beendet nichts. -/
 theorem erloeschen_beispiele :
-    veranstaltungErloschen ⟨true, true, false, false, .natuerlich, false, false, false⟩ ⟨2026, 6, 1⟩ = some true ∧
-      veranstaltungErloschen ⟨false, true, false, true, .natuerlich, false, false, false⟩ ⟨2026, 6, 1⟩ = some false ∧
-      veranstaltungErloschen ⟨false, false, false, false, .natuerlich, true, false, false⟩ ⟨2026, 6, 1⟩ = some true ∧
-      veranstaltungErloschen ⟨false, false, true, true, .juristisch, false, false, false⟩ ⟨2026, 6, 1⟩ = some true ∧
+    veranstaltungErloschen ⟨true, true, false, false, false, false, false⟩ ⟨2026, 6, 1⟩ = some true ∧
+      veranstaltungErloschen ⟨false, true, false, true, false, false, false⟩ ⟨2026, 6, 1⟩ = some false ∧
+      veranstaltungErloschen ⟨false, false, false, false, true, false, false⟩ ⟨2026, 6, 1⟩ = some true ∧
+      veranstaltungErloschen ⟨false, false, true, true, false, false, false⟩ ⟨2026, 6, 1⟩ = some true ∧
       staetteErloschen ⟨false, true, false, false, true⟩ ⟨2026, 6, 1⟩ = some false ∧
       staetteErloschen ⟨false, false, true, false, false⟩ ⟨2026, 6, 1⟩ = some true ∧
       staetteErloschen ⟨true, true, false, false, false⟩ ⟨2017, 10, 31⟩ = none := by
@@ -288,13 +296,15 @@ theorem verzicht_beispiele :
       verzichtWirksamAb ⟨2027, 3, 1⟩ (some ⟨2027, 2, 1⟩) = some ⟨2027, 3, 1⟩ := by
   decide
 
-/-! ## § 20 Abs 4 und 5 und § 22 Abs 2: Untersagung, Mängel, Sperre -/
+/-! ## § 20 Abs 4 und § 22 Abs 2: Untersagung, Mängel -/
 
-/-- § 20 Abs 4: Die Überwachungsbehörde ‚darf‘ eine bewilligungspflichtige Veranstaltung untersagen; `none` vor dem 1. Jänner 2014. -/
-def untersagungErlaubt (trotzVersagung ohneBewilligung entgegenVerbot ohneStaettengenehmigung : Bool) (tag : Datum) :
-    Option Bool :=
+/-- § 20 Abs 4: Die Überwachungsbehörde ‚darf‘ eine bewilligungspflichtige Veranstaltung untersagen. Für freie Veranstaltungen
+sagt Abs 4 nichts (`offen`; Abs 5 erlaubt die Untersagung bei Missständen, nicht modelliert). `none` vor dem 1. Jänner 2014. -/
+def untersagungErlaubt (bewilligungspflichtig trotzVersagung ohneBewilligung entgegenVerbot ohneStaettengenehmigung : Bool)
+    (tag : Datum) : Option Wertung :=
   if gilt inKraft2014 tag then
-    some (trotzVersagung || ohneBewilligung || entgegenVerbot || ohneStaettengenehmigung)
+    some (if bewilligungspflichtig then .ofBool (trotzVersagung || ohneBewilligung || entgegenVerbot || ohneStaettengenehmigung)
+      else .offen)
   else none
 
 /-- Was die Behörde bei festgestellten Mängeln anordnen muss (§ 22 Abs 2). -/
@@ -314,8 +324,9 @@ def maengelFolge (maengel gefaehrdet : Bool) (tag : Datum) : Option Folge :=
 theorem maengel_beispiele :
     maengelFolge false true ⟨2026, 6, 1⟩ = some .nichts ∧ maengelFolge true false ⟨2026, 6, 1⟩ = some .behebungsauftrag ∧
       maengelFolge true true ⟨2026, 6, 1⟩ = some .behebungsauftragUndSperre ∧
-      untersagungErlaubt false false false false ⟨2026, 6, 1⟩ = some false ∧
-      untersagungErlaubt false false false true ⟨2026, 6, 1⟩ = some true := by
+      untersagungErlaubt true false false false false ⟨2026, 6, 1⟩ = some .nein ∧
+      untersagungErlaubt true false false false true ⟨2026, 6, 1⟩ = some .ja ∧
+      untersagungErlaubt false false false false true ⟨2026, 6, 1⟩ = some .offen := by
   decide
 
 /-! ## § 30: Strafen -/
@@ -333,6 +344,7 @@ inductive Ergebnis where
 /-- Die Tat: Einer der Tatbestände der lit a bis n ist vollendet, oder nur versucht. -/
 structure Tat where
   vollendet : Bool
+  /-- vorsätzlich eine zur Ausführung führende Handlung unternommen (§ 8 Abs 1 VStG); fahrlässiges Beginnen ist kein Versuch. -/
   versucht : Bool
   /-- § 8 Abs 2 VStG: die Ausführung aus freien Stücken aufgegeben oder verhindert. -/
   freiwilligAufgegeben : Bool
@@ -366,18 +378,14 @@ nicht (Abs 3). -/
 def auflageAufrecht (spielapparat : Bool) (auchNach2010Zulaessig : Wertung) : Wertung :=
   Wertung.oder (.ofBool spielapparat) auchNach2010Zulaessig
 
-/-- § 33 Abs 7 letzter Satz: Geldspielapparate aus dem Gesetz 1997 durften längstens bis 31. Dezember 2014 betrieben werden. -/
-def geldspielapparatBetrieb (tag : Datum) : Option Bool :=
-  if gilt inKraft2011 tag then some (Datum.le tag ⟨2014, 12, 31⟩) else none
-
-/-- § 33 Abs 9: Wer 2011 eine nun bewilligungspflichtige Veranstaltung führte, hatte sechs Monate (bis 1. Oktober 2011, einem
+/-- § 33 Abs 9: Wer 2011 eine Veranstaltung führte, die nach dem Gesetz 1997 keiner Bewilligung bedurfte und nun eine braucht,
+hatte sechs Monate (bis 1. Oktober 2011, einem
 Samstag, daher verschoben auf den 3. Oktober) Zeit, um Bewilligung anzusuchen. -/
 def uebergangsAntragEnde : Datum := AustrianLawLean.Grundlagen.Fristende.fristendeAvg33 ⟨2011, 10, 1⟩
 
 theorem uebergang_beispiele :
-    uebergangsAntragEnde = ⟨2011, 10, 3⟩ ∧ geldspielapparatBetrieb ⟨2014, 12, 31⟩ = some true ∧
-      geldspielapparatBetrieb ⟨2015, 1, 1⟩ = some false ∧ geldspielapparatBetrieb ⟨2011, 3, 31⟩ = none ∧
-      auflageAufrecht false .nein = .nein ∧ auflageAufrecht false .offen = .offen ∧ auflageAufrecht true .nein = .ja := by
+    uebergangsAntragEnde = ⟨2011, 10, 3⟩ ∧ auflageAufrecht false .nein = .nein ∧ auflageAufrecht false .offen = .offen ∧
+      auflageAufrecht true .nein = .ja := by
   decide +kernel
 
 end AustrianLawLean.KtnVAG.Betrieb
