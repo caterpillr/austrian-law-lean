@@ -12,22 +12,22 @@ Stichtage. Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.Fragen.Gemeindehaushalt
 
-/-- **Frage:** Darf eine niederösterreichische Gemeinde 2026 bei 10 Millionen Euro Erträgen im Ergebnisvoranschlag Kassenkredite von 1,5 Millionen Euro aufnehmen, wenn der Gemeinderat keinen niedrigeren Satz beschlossen hat?
+/-- **Frage:** Darf eine niederösterreichische Gemeinde 2026 bei 10 Millionen Euro Erträgen im Ergebnisvoranschlag Kassenkredite von 1,5 Millionen Euro in Euro aufnehmen, wenn der Gemeinderat keinen niedrigeren Satz beschlossen hat?
 **Antwort:** Ja, für 2026 liegt die Grenze bei 16 % (§ 79 Abs 1a NÖ GO), nicht für Investitionen. -/
 theorem frage_noe_kassenkredit_2026 :
-    AustrianLawLean.NOeGO.Haushalt.kassenkreditZulaessig 150000000 1000000000 none false 2026 ⟨2026, 3, 1⟩ = some .ja := by
+    AustrianLawLean.NOeGO.Haushalt.kassenkreditZulaessig 150000000 1000000000 none false false 2026 ⟨2026, 3, 1⟩ = some .ja := by
   decide +kernel
 
 /-- **Frage:** Darf dieselbe Gemeinde 2027 wieder 1,5 Millionen Euro Kassenkredit aufnehmen?
 **Antwort:** Offen: § 79 Abs 1a NÖ GO nennt für 2027 16 %, nach § 126 Abs 6 tritt Abs 1a aber mit Ende 2026 außer Kraft; dann wären es 10 %. -/
 theorem frage_noe_kassenkredit_2027 :
-    AustrianLawLean.NOeGO.Haushalt.kassenkreditZulaessig 150000000 1000000000 none false 2027 ⟨2027, 3, 1⟩ = some .offen := by
+    AustrianLawLean.NOeGO.Haushalt.kassenkreditZulaessig 150000000 1000000000 none false false 2027 ⟨2027, 3, 1⟩ = some .offen := by
   decide +kernel
 
 /-- **Frage:** Eine niederösterreichische Gemeinde will ein Grundstück um 90 000 Euro verkaufen; das vor dem Beschluss eingeholte Gutachten nennt einen Verkehrswert von 100 000 Euro mit 15 % Schätztoleranz. Ist der Verkauf nach § 90 Abs 4 Z 1 NÖ GO genehmigungsfrei?
 **Antwort:** Nein, der Preis unterschreitet den ausgewiesenen Wert (OGH 5 Ob 20/20g); genehmigungsfrei kann er nur nach der Wertgrenze des Abs 2 sein. -/
 theorem frage_noe_verkauf_unter_wert :
-    AustrianLawLean.NOeGO.Haushalt.verkaufBefreit true 9000000 10000000 = false := by decide
+    AustrianLawLean.NOeGO.Haushalt.verkaufBefreit true 9000000 10000000 ⟨2026, 3, 1⟩ = some false := by decide +kernel
 
 /-- **Frage:** Braucht in Niederösterreich ein kleines Darlehen die Genehmigung, wenn die Gemeinde dieses Jahr schon Darlehen von mehr als 10 % der Erträge aufgenommen hat und keine Ausnahme greift?
 **Antwort:** Ja, dann braucht jede weitere Maßnahme die Genehmigung (§ 90 Abs 2 NÖ GO). -/
@@ -38,7 +38,7 @@ theorem frage_noe_kleines_darlehen_nach_zehn_prozent :
 /-- **Frage:** Gilt eine niederösterreichische Genehmigung als erteilt, wenn die Landesregierung auf den am 1. Februar 2027 eingelangten Antrag bis 4. Mai 2027 nicht entschieden hat und kein Parteiengehör gewahrt wurde?
 **Antwort:** Ja, nach drei Monaten gilt sie als erteilt (§ 90 Abs 7 NÖ GO). -/
 theorem frage_noe_fiktion :
-    AustrianLawLean.NOeGO.Haushalt.alsErteilt ⟨2027, 2, 1⟩ ⟨2027, 5, 4⟩ false false ⟨2027, 2, 1⟩ = some .ja := by
+    AustrianLawLean.NOeGO.Haushalt.alsErteilt ⟨2027, 2, 1⟩ ⟨2027, 5, 4⟩ false .keines ⟨2027, 2, 1⟩ = some .ja := by
   decide +kernel
 
 /-- **Frage:** Darf eine oberösterreichische Gemeinde mit 1,2 Millionen Euro Einzahlungen der laufenden Geschäftstätigkeit ohne Verordnung der Landesregierung 400 000 Euro Kassenkredit in Euro zu EURIBOR-Zins aufnehmen?
@@ -67,7 +67,7 @@ theorem frage_stmk_zweites_viertel :
 /-- **Frage:** Darf eine burgenländische Gemeinde bei 600 000 Euro veranschlagten Einzahlungen (ohne Investitionsprojekte) 150 000 Euro Kassenkredit aufnehmen?
 **Antwort:** Nein, höchstens ein Sechstel, also 100 000 Euro (§ 74 Abs 3 Bgld. GemO). -/
 theorem frage_bgld_kassenkredit :
-    AustrianLawLean.BgldGO.Haushalt.kassenkreditZulaessig 15000000 60000000 false ⟨2026, 1, 1⟩ = some false := by
+    AustrianLawLean.BgldGO.Haushalt.kassenkreditZulaessig 15000000 60000000 false false ⟨2026, 1, 1⟩ = some false := by
   decide +kernel
 
 /-- **Frage:** Eine burgenländische Gemeinde in der Haushaltskonsolidierung hat am 1. März 2026 ein Darlehen für laufende Ausgaben aufgenommen. Darf sie das nächste am 1. März 2031 aufnehmen?
