@@ -352,7 +352,8 @@ theorem ekeg_treuhandkredit :
 /-- **§ 8:** Mittelbar braucht es 33 Prozent. Mit 32 ist man nur erfasst, wenn man eine Firma kontrolliert, der ein Viertel gehört, oder mittelbar das Ganze kontrolliert. -/
 theorem ekeg_mittelbar :
     mittelbarErfasst .nein 33 .nein 0 100 = some .ja ∧ mittelbarErfasst .nein 32 .nein 32 100 = some .nein ∧ mittelbarErfasst .nein 20 .ja 25 100 = some .ja ∧ mittelbarErfasst .nein 20 .ja 24 100 = some .nein ∧
-    mittelbarErfasst .ja 0 .nein 0 100 = some .ja ∧ mittelbarErfasst .nein 101 .nein 0 100 = none ∧ mittelbarErfasst .nein 0 .ja 101 100 = none ∧ mittelbarErfasst .nein 100 .nein 0 100 = some .ja := by
+    mittelbarErfasst .ja 0 .nein 0 100 = some .ja ∧ mittelbarErfasst .nein 101 .nein 0 100 = none ∧ mittelbarErfasst .nein 0 .ja 101 100 = none ∧ mittelbarErfasst .nein 100 .nein 0 100 = some .ja ∧
+    mittelbarErfasst .nein 327 .nein 0 1000 = some .nein ∧ mittelbarErfasst .nein 330 .nein 0 1000 = some .ja := by
   decide
 
 /-- **§ 9 Abs 1 und 2:** Eine Schwesterfirma leiht auf Weisung der Mutter. Fehlt eine der Voraussetzungen, ist sie nicht erfasst. Hat die Mutter nur zugestimmt, liegt keine Weisung vor. -/

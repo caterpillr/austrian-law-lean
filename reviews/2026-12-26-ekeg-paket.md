@@ -37,3 +37,18 @@ Branch `ekeg-paket`. Kein Mensch hat die rechtliche Richtigkeit geprüft. Bisher
 Rechtssätze nach Norm zu §§ 1 bis 19 (Justiz, VwGH, VfGH), abgefragt am 26. Dezember 2026: 12 der Justiz, einer des VwGH. Materialien: 124 BlgNR XXII. GP, S. 15 bis 21 (gescannt, von einem KI-Agenten als Bild gelesen).
 
 Neu aus dem RIS geholt: das ganze Gesetz samt alten Fassungen. Der `.ris-cache` muss vor dem Gate kopiert werden.
+
+## Prüfungen
+
+* `lake build --wfail` für die drei Module in `EKEG/`, `Fragen.Gesellschafterdarlehen`, `Fragen.Insolvenz` und `Faelle.Insolvenzantrag`: Exit 0.
+* `tools/stellen.py --streng` (46 Absätze, 82 Sätze), `tools/hinweise.py`, `check_sources.sh --ohne-tests`, `hash_gate`, `kernlogik`, `test_ris`, `test_gesetze`, `test_rechtsprechung`: Exit 0. `zitate_gate` meldet nur `BVG/Gleichheit.lean`, das dieser Branch nicht ändert.
+
+Mutationen (`tools/mutiere.py -j 1`):
+
+| Datei | gültig | getötet | überlebt |
+|---|---|---|---|
+| `EKEG/Gesellschafter.lean` | 128 | 116 | 12 |
+| `EKEG/Sicherheiten.lean` | 55 | 54 | 1 |
+| `EKEG/Eigenkapitalersatz.lean`, zwei neue Funktionen | 6 | 6 | 0 |
+
+Ein Überlebender war echt: Für die 33 Prozent in `mittelbarErfasst` fehlte ein Beispiel knapp unter der Grenze (327 von 1000). Es ist ergänzt, die Funktion danach neu geprüft. Die anderen zwölf vertauschen nur die Reihenfolge eines ‚und‘ oder ‚oder‘; das Ergebnis bleibt gleich.
