@@ -20,6 +20,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 89 und 89a StVO, die mei
 * **VwGH 2009/02/0273** (Dokumentnummer `JWR_2009020273_20090911X02`): Auf dem Behindertenparkplatz kommt es »nur auf das unberechtigte Abstellen des Fahrzeuges« an.
 * **VwGH 2013/02/0091** (Dokumentnummer `JWR_2013020091_20140627X01`): Für die Kosten »gilt das Verursachungsprinzip und es kommt daher auf das Verschulden nicht an«.
 * **VwGH Ra 2024/02/0118** (`ECLI:AT:VWGH:2025:RA2024020118.L01`): Die Behörde trägt die Kosten, wenn beim Abstellen »nach allgemeiner menschlicher Erfahrung das Eintreten einer Verkehrsbeeinträchtigung nicht vorausgesehen werden kann«.
+* **VwGH 2009/02/0377** (Dokumentnummer `JWR_2009020377_20131015X01`): Wer sich darauf beruft, dass beim Abstellen noch kein Grund zum Abschleppen vorlag, muss das »durch geeignete Beweise« zeigen.
 * **OGH 1Ob6/97g** (Dokumentnummer `JJR_19970515_OGH0002_0010OB00006_97G0000_004`): Das Eigentum geht nur über, »wenn eine gültige, den Mindesterfordernissen des § 89a Abs 5 StVO genügende Übernahmsaufforderung erfolgte und die ab rechtmäßiger Zustellung zu rechnende Abholfrist ungenützt verstrichen ist«.
 * **OGH 2Ob162/72** (Dokumentnummer `JJR_19730118_OGH0002_0020OB00162_7200000_007`): Vor dem Aufstellen des Pannendreiecks bleibt dem Lenker »eine geringe Zeitspanne«, um zu prüfen, ob das Auto wieder anspringt.
 

@@ -23,6 +23,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 90 bis 93 StVO; gelesen 
 * **OGH 2Ob112/59** (`ECLI:AT:OGH0002:1959:RS0023277`): Die Grenze der Streupflicht liegt auch »an der Zumutbarkeit für den Streupflichtigen«.
 * **VwGH 2000/03/0312** (Dokumentnummer `JWR_2000030312_20010228X01`): Verschmutzt jemand die Straße gröblich, gilt § 99 Abs 4 lit g; gefährdet die Verschmutzung andere, gilt § 99 Abs 3 lit a.
 * **VwGH 2009/02/0206** (`ECLI:AT:VWGH:2013:2009020206.X01`): »Auch ein nicht strafbares Zuwiderhandeln (zB ohne Verschulden) verpflichtet nach Abs. 3 zur Kostentragung.«
+* **VwGH 2012/02/0216** (Dokumentnummer `JWR_2012020216_20121214X04`): Die Pflicht, eine Hecke zu schneiden, kann der Eigentümer nicht wie das Schneeräumen auf einen anderen übertragen. Eine solche Regelung ist »im § 91 StVO 1960 nicht vorgesehen«.
 * **OGH 2Ob1/71** (Dokumentnummer `JJR_19710121_OGH0002_0020OB00001_7100000_003`): § 91 Abs 1 enthält »keinen an den Besitzer bzw Grundeigentümer gerichteten Gesetzesbefehl«.
 * **OGH 2Ob250/69** (`ECLI:AT:OGH0002:1969:RS0027488`): Wer ohne Bewilligung nach § 90 baut, »verstößt gegen ein Schutzgesetz im Sinne des § 1311 ABGB«.
 

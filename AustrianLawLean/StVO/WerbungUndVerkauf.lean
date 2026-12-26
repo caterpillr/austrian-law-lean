@@ -16,6 +16,8 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 82 bis 85 StVO, die meis
 
 * **OGH 2Ob56/12t** (`ECLI:AT:OGH0002:2012:RS0127924`): Ein Wohnmobil ohne Kennzeichen, »ansonsten aber ordnungsgemäß auf einer Straße abgestellt«, begründet »für sich allein keine Besitzstörung«. Die fehlende Bewilligung ist Sache der Verwaltungsbehörde.
 * **VwGH Ra 2020/02/0223** (`ECLI:AT:VWGH:2022:RA2020020223.L01`): Die 60 cm Abstand zur Fahrbahn allein entscheiden nicht. »Demnach müssen die Behinderung des Fußgängerverkehrs und die Entfernung von weniger als 60 cm von der Fahrbahn kumulativ vorliegen.«
+* **VwGH Ra 2023/02/0116** (`ECLI:AT:VWGH:2023:RA2023020116.L02`): Für die Versagung genügt es, »wenn entweder die Sicherheit oder die Leichtigkeit oder die Flüssigkeit des Verkehrs wesentlich beeinträchtigt wird«.
+* **VwGH 97/02/0466** (Dokumentnummer `JWR_1997020466_19991126X02`): Der Schanigarten »gehört unmittelbar zum Betrieb dieses Cafes« und ist kein Gewerbe, das seinem Wesen nach auf der Straße ausgeübt wird. Er braucht daher eine Bewilligung.
 * **VwGH 2009/02/0233** (Dokumentnummer `JWR_2009020233_20091016X01`): Die Aufzählung in § 83 Abs 1 ist »nicht erschöpfend«. Auch die Ablenkung durch bewegte Werbung kann der Bewilligung entgegenstehen.
 * **VwGH Ra 2022/02/0208** (`ECLI:AT:VWGH:2023:RA2022020208.L02`): Eine Ausnahme vom Werbeverbot braucht einen der drei Gründe des § 84 Abs 3; außerdem darf keine Beeinträchtigung des Verkehrs zu erwarten sein.
 * **VwGH Ra 2024/02/0202** (`ECLI:AT:VWGH:2024:RA2024020202.L01`): »Es genügt demnach bereits die Möglichkeit einer solchen Beeinträchtigung.«
@@ -31,7 +33,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 82 bis 85 StVO, die meis
 
 ## Auslegung
 
-* **Das „oder“ in § 82 Abs 5:** Nach dem Wortlaut genügt es, dass entweder der Verkehr nicht wesentlich beeinträchtigt wird oder kein großer Lärm zu erwarten ist. § 83 Abs 1 sagt aber, dass eine wesentliche Beeinträchtigung des Verkehrs die Bewilligung ausschließt. Das Modell folgt § 83. Ist nur großer Lärm zu erwarten, ist das Ergebnis `offen`.
+* **Das „oder“ in § 82 Abs 5:** Nach dem Wortlaut genügt es, dass entweder der Verkehr nicht wesentlich beeinträchtigt wird oder kein großer Lärm zu erwarten ist. § 83 Abs 1 sagt aber, dass eine wesentliche Beeinträchtigung des Verkehrs die Bewilligung ausschließt. Das Modell folgt § 83 und VwGH Ra 2023/02/0116. Ist nur großer Lärm zu erwarten, ist das Ergebnis `offen`.
 * **§ 85 Abs 1** ist sprachlich mehrdeutig. Sicher verboten ist der Verkauf im Umherziehen, wenn der Verkehr stark ist oder laut geworben wird **und** das in der Nähe der genannten Orte geschieht. Trifft nur das eine oder das andere zu, ist das Ergebnis `offen`.
 * **Tankstellen und Werkstätten** (§ 84 Abs 1): Das Gesetz nennt hier keine Entfernung; die Ausnahme des Abs 3 bezieht sich nur auf Abs 2.
 

@@ -112,9 +112,7 @@ theorem stvo_stufen :
 /-- § 99a Abs 2 Satz 3: Gilt die vorläufige Beschlagnahme am Tag `heute` noch? Sie endet, sobald die Behörde den Bescheid erlässt, sonst zwei Wochen nach Einlangen der Anzeige.
     * @key p99a/abs2/satz3 -/
 def vorlaeufigAufrecht (anzeigeEingelangt : Datum) (bescheidAm : Option Datum) (heute : Datum) : Wertung :=
-  match bescheidAm with
-  | some b => if b.le heute then nein else Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (anzeigeEingelangt.plusTage 14) heute
-  | none => Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (anzeigeEingelangt.plusTage 14) heute
+  if bescheidAm.any (·.le heute) then nein else Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (anzeigeEingelangt.plusTage 14) heute
 
 /-- Befund: Langt die Anzeige am Montag, 2. November 2026 ein, muss der Bescheid bis Montag, 16. November da sein. Fällt der letzte Tag auf einen Samstag, ist bis Montag offen, ob die Beschlagnahme noch gilt. -/
 theorem stvo_erloeschen :
