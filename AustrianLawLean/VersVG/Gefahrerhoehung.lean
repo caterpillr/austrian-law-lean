@@ -7,7 +7,7 @@ Fassung: RIS, Versicherungsvertragsgesetz (Gesetzesnummer `10001979`), abgefragt
 
 Wer nach dem Abschluss das Risiko erhöht, verletzt den Vertrag. Beispiele: Aus dem Hobby wird ein Gewerbe, eine Garage wird zum Treibstofflager.
 
-* **Selbst erhöht:** Der Versicherer kann sofort kündigen. Passiert etwas, zahlt er nicht, wenn man die Gefahr erkennen musste und sie eine Rolle gespielt hat.
+* **Selbst erhöht:** Der Versicherer kann kündigen, sofort oder, wenn man nichts dafür kann, mit einem Monat Frist. Passiert etwas, zahlt er nicht, wenn man die Gefahr erkennen musste und sie eine Rolle gespielt hat.
 * **Ohne eigenes Zutun erhöht:** Man muss es unverzüglich melden. Der Versicherer kann mit einem Monat Frist kündigen.
 * **Nicht gemeldet:** Einen Monat lang bleibt der Schutz trotzdem. Danach zahlt der Versicherer nicht mehr.
 * **Kleine, kurze und übliche Änderungen** zählen nicht.
@@ -52,7 +52,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 23 bis 32, 34a (Justiz), dazu Suc
 * **Schweigen nützt höchstens einen Monat** (`versvg_gefahr_nicht_gemeldet`).
 * **Auch der Versicherer verliert durch Schweigen** (`versvg_gefahr_versicherer_schweigt`): Kündigt er einen Monat nach Kenntnis nicht, muss er für spätere Fälle zahlen, sogar bei verschuldeter Erhöhung.
 * **Gesetzesänderungen muss niemand melden** (`versvg_gefahr_gesetzesaenderung`). Dafür hat der Versicherer ein Jahr Zeit zu kündigen.
-* **Kleine Klauseln, große Folge** (`versvg_gefahr_klausel`): Im Zweifel gilt eine abweichende Klausel nicht.
+* **Kleine Klauseln, große Folge** (`versvg_gefahr_klausel`): Im Zweifel gilt eine abweichende Klausel nicht. In einigen Sparten sind die Klauseln frei, etwa beim Transport von Gütern (§§ 186, 187).
 
 ## Auslegung
 
@@ -222,6 +222,12 @@ def gekuendigt (f : Fall) (k : Fristkalender) : Wertung :=
   | some t, some z => if Datum.le z f.tag then nochKuendbar f.herkunft f.erhoehung t z k else .nein
   | _, _ => .nein
 
+/-- Unmögliche Eingabe: gekündigt, ohne von der Erhöhung zu wissen oder bevor der Versicherer davon wusste. -/
+def widerspruch (f : Fall) : Bool :=
+  match f.kuendigung with
+  | none => false
+  | some z => !(f.kenntnis.any fun t => Datum.le t z)
+
 /-- **§ 25 Abs 3, § 28 Abs 2:** Hat der Versicherer seine Kündigung versäumt? Er wusste Bescheid, die Frist war beim Versicherungsfall vorbei, und er hatte nicht gekündigt. -/
 def kuendigungVersaeumt (f : Fall) (k : Fristkalender) : Wertung :=
   match f.kenntnis with
@@ -237,12 +243,12 @@ def beendet (f : Fall) (k : Fristkalender) : Wertung :=
       else if f.herkunft = .selbstVerschuldet && z = f.tag then .offen else .nein
     lage.und (gekuendigt f k)
 
-/-- **§§ 25, 28:** Was der Versicherer zahlen muss. Versicherungsfall vor dem 6. April 1959: kein Ergebnis.
+/-- **§§ 25, 28:** Was der Versicherer zahlen muss. Versicherungsfall vor dem 6. April 1959 oder widersprüchliche Angaben zur Kündigung: kein Ergebnis.
 
 * @key p25/abs3/satz1
 * @key p28/abs2/satz2 -/
 def leistung (f : Fall) (k : Fristkalender := argKalender) : Option Leistung :=
-  if Datum.lt f.tag ⟨1959, 4, 6⟩ then none
+  if Datum.lt f.tag ⟨1959, 4, 6⟩ || widerspruch f then none
   else some (
     if Datum.lt f.tag f.erhoehung then .voll
     else
@@ -281,10 +287,10 @@ inductive Vergleich where
   | zweifelhaft
   deriving DecidableEq, Repr
 
-/-- **§ 34a mit OGH RS0130047:** Kann sich der Versicherer auf eine Klausel berufen, die von §§ 16 bis 30 oder § 34 Abs 2 abweicht?
+/-- **§ 34a mit OGH RS0130047:** Kann sich der Versicherer auf eine Klausel berufen, die von §§ 16 bis 30 oder § 34 Abs 2 abweicht? `frei`: Die Beschränkungen der Vertragsfreiheit gelten nicht: Transport von Gütern, Kredit, Kursverluste, laufende Versicherung (§ 187), Seeversicherung und Rückversicherung (§ 186). Andere Gesetze, etwa § 879 ABGB, prüft die Funktion nicht.
 
 * @key p34a/t1/satz1 -/
-def klauselHaelt (v : Vergleich) : Bool := v = .mindestensGleich
+def klauselHaelt (v : Vergleich) (frei : Bool) : Bool := frei || v = .mindestensGleich
 
 /-! ## Sätze -/
 
@@ -335,7 +341,7 @@ theorem versvg_gefahr_nicht_gemeldet :
     leistung { f with herkunft := .selbstUnverschuldet } = some .nichts := by
   decide +kernel
 
-/-- **Weiß der Versicherer Bescheid und kündigt nicht,** zahlt er für Fälle nach Ablauf des Monats alles. Hat er rechtzeitig gekündigt, zahlt er für Fälle nach dem Vertragsende nichts, auch wenn die Gefahr keine Rolle gespielt hat. -/
+/-- **Weiß der Versicherer Bescheid und kündigt nicht,** zahlt er für Fälle nach Ablauf des Monats alles. Hat er rechtzeitig gekündigt, zahlt er für Fälle nach dem Vertragsende nichts, auch wenn die Gefahr keine Rolle gespielt hat. Eine Kündigung, bevor er davon wusste, passt nicht zusammen: kein Ergebnis. -/
 theorem versvg_gefahr_versicherer_schweigt :
     let f : Fall := { beispiel with kenntnis := some ⟨2026, 9, 15⟩ }
     leistung f = some .voll ∧ leistung { f with tag := ⟨2026, 10, 15⟩ } = some .nichts ∧
@@ -347,7 +353,10 @@ theorem versvg_gefahr_versicherer_schweigt :
     leistung { f with herkunft := .fremd, kuendigung := some ⟨2026, 10, 12⟩ } = some .voll ∧
     leistung { f with herkunft := .fremd, kuendigung := some ⟨2026, 10, 12⟩, tag := ⟨2026, 11, 13⟩, einfluss := .keiner } = some .nichts ∧
     leistung { f with herkunft := .fremd, kuendigung := some ⟨2026, 10, 12⟩, tag := ⟨2026, 11, 12⟩, einfluss := .keiner } = some .voll ∧
-    leistung { f with kuendigung := some ⟨2026, 11, 30⟩ } = some .voll := by
+    leistung { f with kuendigung := some ⟨2026, 11, 30⟩ } = some .voll ∧
+    leistung { f with kenntnis := none, kuendigung := some ⟨2026, 10, 12⟩, einfluss := .keiner } = none ∧
+    leistung { f with kuendigung := some ⟨2026, 9, 14⟩, einfluss := .keiner } = none ∧
+    leistung { f with kuendigung := some ⟨2026, 9, 15⟩, einfluss := .keiner } = some .nichts := by
   decide +kernel
 
 /-- **Neue Gesetze muss man nicht melden,** und der Versicherer hat ein Jahr Zeit. Ob das Jahr mit dem Gesetz oder mit seiner Kenntnis beginnt, ist offen. -/
@@ -373,8 +382,9 @@ theorem versvg_gefahr_teil :
     kundeKuendigtRest true ⟨2026, 12, 31⟩ ⟨2026, 12, 31⟩ = true ∧ kundeKuendigtRest true ⟨2027, 1, 1⟩ ⟨2026, 12, 31⟩ = false ∧
     kundeKuendigtRest false ⟨2026, 12, 31⟩ ⟨2026, 12, 31⟩ = false := by decide
 
-/-- **Klauseln zum Nachteil des Kunden halten nicht,** auch nicht im Zweifel. -/
+/-- **Klauseln zum Nachteil des Kunden halten nicht,** auch nicht im Zweifel, außer in den freien Sparten, etwa beim Transport von Gütern. -/
 theorem versvg_gefahr_klausel :
-    klauselHaelt .mindestensGleich = true ∧ klauselHaelt .schlechter = false ∧ klauselHaelt .zweifelhaft = false := by decide
+    klauselHaelt .mindestensGleich false = true ∧ klauselHaelt .schlechter false = false ∧ klauselHaelt .zweifelhaft false = false ∧
+    klauselHaelt .schlechter true = true := by decide
 
 end AustrianLawLean.VersVG.Gefahrerhoehung

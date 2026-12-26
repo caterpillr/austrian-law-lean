@@ -37,7 +37,7 @@ open VersVG.Praemienverzug in
     waren ohne Ihre Schuld an der Zahlung verhindert oder es fehlt nur ein kleiner Rest von höchstens zehn Prozent der Jahresprämie
     und höchstens 60 Euro. Endet die Frist an einem Samstag, Sonntag oder Feiertag, haben Sie bis zum nächsten Werktag Zeit. -/
 theorem frage_zahlungsfrist_zehn_tage :
-    let m (tage : Nat) (zugang : AustrianLawLean.Grundlagen.Datum) : Fristbestimmung := ⟨⟨2026, 9, 1⟩, true, tage, true, true, zugang, none⟩
+    let m (tage : Nat) (zugang : AustrianLawLean.Grundlagen.Datum) : Fristbestimmung := ⟨⟨2026, 9, 1⟩, true, tage, true, .richtig, zugang, none⟩
     leistungsfreiFolge (m 10 ⟨2026, 10, 6⟩) ⟨2026, 10, 18⟩ ⟨false, false⟩ = some .nein ∧
     leistungsfreiFolge (m 14 ⟨2026, 10, 6⟩) ⟨2026, 10, 22⟩ ⟨false, false⟩ = some .ja ∧
     leistungsfreiFolge (m 14 ⟨2026, 10, 6⟩) ⟨2026, 10, 22⟩ ⟨true, false⟩ = some .nein ∧

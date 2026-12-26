@@ -30,7 +30,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 33, 34 (Justiz), dazu Suche in de
 * **OGH RS0080185** (`ECLI:AT:OGH0002:1964:RS0080185`): Der Versicherer darf verlangen, was »er für notwendig hält«, muss die Notwendigkeit aber beweisen. **OGH RS0080203** (`ECLI:AT:OGH0002:1978:RS0080203`): Es genügt, dass die Auskunft »abstrakt zur Aufklärung des Schadensereignisses geeignet ist«.
 * **OGH RS0080422** (`ECLI:AT:OGH0002:1976:RS0080422`): »Eine spätere Berichtigung unwahrer Angaben« hilft nicht mehr.
 * **OGH RS0080338** (`ECLI:AT:OGH0002:1978:RS0080338`): Kann der Kunde Belege oder Auskünfte nicht beschaffen, »haben die Erhebungen als abgeschlossen zu gelten«. Die Leistung wird dann fällig.
-* **OGH RS0111474** (`ECLI:AT:OGH0002:1998:RS0111474`): Haben beide den Wert der Sache vorab festgelegt, muss der Kunde ihn nicht nochmals belegen.
+* **OGH RS0111474** (`ECLI:AT:OGH0002:1998:RS0111474`): Haben beide den Wert der Sache vorab festgelegt, muss der Kunde ihn nicht nochmals belegen. Ficht der Versicherer diesen Wert an, »leben die beiden Obliegenheiten wieder voll auf«.
 * **OGH 7 Ob 3/23a** (`ECLI:AT:OGH0002:2023:0070OB00003.23A.0419.000`): Eine Klausel, die Belege ohne Rücksicht auf die Zumutbarkeit verlangt, ist unzulässig (§ 34a).
 
 ## Befunde

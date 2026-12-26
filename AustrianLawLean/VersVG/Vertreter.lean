@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Fassung: RIS, Versicherungsvertragsgesetz (Gesetzesnummer `10001979`), abgefragt am 26. Dezember 2026, CC BY 4.0. § 43 (`NOR40200788`), § 44 (`NOR40200789`), § 45 (`NOR40200790`), § 47 (`NOR40200791`), § 48 (`NOR40200792`). Frühere Fassungen: § 43 (`NOR12026462`, `NOR12037679`, `NOR40058545`, `NOR40118690`, `NOR40119967`, `NOR40138461`, `NOR40200813`), § 43a (`NOR12037680`), § 44 (`NOR12026463`, `NOR12037681`), § 45 (`NOR12026464`, `NOR40200814`), § 46 (`NOR12026465`), § 47 (`NOR12026466`, `NOR12037682`), § 48 (`NOR12026467`). § 43a und § 46 sind mit 30. September 2018 außer Kraft getreten.
 
 * **Agenten** und angestellte Verkäufer stehen auf der Seite des Versicherers. Was man ihnen sagt oder zahlt, hat der Versicherer bekommen.
-* **Makler** stehen auf der Seite des Kunden. Ihre Fehler und ihr Wissen gehen den Versicherer nichts an.
+* **Makler** stehen auf der Seite des Kunden. Ihre Fehler und ihr Wissen treffen den Versicherer in der Regel nicht.
 * **Pseudomakler** heißen Makler, sind aber vom Versicherer abhängig. Für ihre Fehler haftet der Versicherer.
 * **Zusagen:** Ein Agent, der nur vermittelt, nimmt Anträge entgegen, kann sie aber nicht annehmen und auch keine Prämie stunden.
 * **Klagen:** Den Versicherer kann man auch dort klagen, wo der Agent seinen Sitz hatte.
@@ -16,7 +16,7 @@ Fassung: RIS, Versicherungsvertragsgesetz (Gesetzesnummer `10001979`), abgefragt
 
 Abfrage am 26. Dezember 2026 nach Norm zu §§ 43 bis 48 (Justiz), dazu Suche in den Entscheidungstexten.
 
-* **OGH RS0080376** (`ECLI:AT:OGH0002:1975:RS0080376`): Die Regeln gelten auch für »Gelegenheitsvermittler«.
+* **OGH RS0080376** (`ECLI:AT:OGH0002:1975:RS0080376`) (Fassungen bis September 2018): Die Regeln gelten auch für »Gelegenheitsvermittler«.
 * **OGH RS0115097** (`ECLI:AT:OGH0002:2001:RS0115097`): Für Angestellte galten sie vor Oktober 2018 nur, wenn sie »nach außen wie ein Vertreter auftreten«.
 * **OGH RS0114041** (`ECLI:AT:OGH0002:2000:RS0114041`): Der Makler wird der Seite des Kunden zugerechnet, der Agent der des Versicherers.
 * **OGH RS0080420** (`ECLI:AT:OGH0002:1984:RS0080420`): Der Agent, der nur vermittelt, ist Erfüllungsgehilfe des Versicherers, »auch bezüglich vorvertraglicher Aufklärungspflichten«. **OGH RS0080382** (`ECLI:AT:OGH0002:1991:RS0080382`): Das gilt auch für einen Makler, der zugleich Agent ist. Tritt er aber als Vertreter des Kunden auf, wird sein Wissen dem Versicherer nicht zugerechnet (T2).
@@ -34,7 +34,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 43 bis 48 (Justiz), dazu Suche in
 
 ## Befunde
 
-* **Dem Agenten gezahlt ist dem Versicherer gezahlt** (`versvg_vertreter_geld`): Behält der Agent das Geld, trägt der Versicherer den Verlust. Umgekehrt hat der Kunde sein Geld erst, wenn es bei ihm ankommt.
+* **Dem Agenten gezahlt ist dem Versicherer gezahlt** (`versvg_vertreter_geld`): Behält der Agent das Geld, trägt der Versicherer den Verlust. Beim Makler gilt das nur, wenn ihm der Versicherer das Kassieren erlaubt hat. Umgekehrt hat der Kunde sein Geld erst, wenn es bei ihm ankommt.
 * **Derselbe Irrtum, zwei Ergebnisse** (`versvg_vertreter_haftung`): Berät ein Agent falsch, haftet der Versicherer. Berät ein unabhängiger Makler falsch, haftet nur der Makler.
 * **Der Pseudomakler ist kein Vertreter** (`versvg_vertreter_wer`): Der Versicherer haftet für seine Fehler, das Gesetz gibt dem Pseudomakler aber keine Vollmacht. Eine Kündigung in seinem Briefkasten ist daher noch nicht beim Versicherer.
 
@@ -61,6 +61,8 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 43 bis 48 (Justiz), dazu Suche in
 ## Auslegung
 
 * **§ 43, Angestellte:** Seit Oktober 2018 genügt es, dass der Angestellte Versicherungen vertreibt. Andere Angestellte, etwa im Schadensbüro, erfasst das Modell nicht.
+* **Nur gelegentlich vermittelt:** RS0080376 stammt aus der Zeit vor der Neufassung. § 43 spricht heute vom „selbständigen Versicherungsagenten“, 26 BlgNR XXVI. GP hält eine Regel für den Gelegenheitsagenten für entbehrlich. Ob er seit Oktober 2018 noch erfasst ist, klärt das Modell nicht; `Rolle.agent` setzt die Einordnung voraus.
+* **Geld beim Makler:** §§ 43 bis 45 regeln nur Versicherungsvertreter. Hat der Versicherer dem Makler das Kassieren erlaubt, ist nach § 1424 ABGB trotzdem gezahlt (**OGH RS0033510** (`ECLI:AT:OGH0002:1981:RS0033510`)). Ob eine Prämienrechnung des Versicherers dafür genügt, ist `offen`, ebenso die Zahlung an einen Pseudomakler.
 * **§ 44 Abs 2** nennt nur Agenten und Pseudomakler. Hat ein Angestellter eine Pflicht verletzt, die nur ihn selbst trifft, antwortet das Modell `offen`.
 * **Haftung vor Oktober 2018 für eigene Beratungspflichten des Agenten:** in der Lehre umstritten (26 BlgNR XXVI. GP), daher `offen`.
 * **Wissen ab Oktober 2018:** § 44 alt ist aufgehoben, es gelten die allgemeinen Regeln über Vertreter. Ob nun auch privates Wissen zählt, dessen Bedeutung dem Agenten nicht bewusst war, ist nicht entschieden (`offen`).
@@ -74,6 +76,7 @@ Handlungen von Vermittlern ab 1995 (§ 191b Abs 2 Z 3); davor kein Ergebnis. Gel
 ## Nicht modelliert
 
 * @nicht-modelliert p47/t1/satz3: Verweis auf § 10 KSchG. Der OGH wendet ihn auf den Umfang der Vollmacht nicht an (**OGH RS0124345** (`ECLI:AT:OGH0002:2008:RS0124345`)).
+* Zuständigkeit nach EU-Recht: Einen Versicherer mit Sitz in einem anderen Mitgliedstaat kann der Kunde nach Art 11 der Verordnung (EU) Nr. 1215/2012 (EuGVVO) auch am eigenen Wohnsitz klagen. Ob § 48 daneben noch gilt, ist hier nicht geprüft.
 * Was Agenten und Makler dem Kunden selbst schulden (§§ 137f bis 137h GewO 1994, § 28 MaklerG).
 * Getrennte Konten für Kundengelder (§ 43 Abs 5 alt, jetzt § 138 Abs 2 GewO 1994).
 
@@ -91,7 +94,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Mit wem der Kunde zu tun hat. -/
 inductive Rolle where
-  /-- Selbständiger Agent, ständig oder nur einmal vom Versicherer betraut. -/
+  /-- Selbständiger Agent, vom Versicherer mit dem Vermitteln oder Abschließen betraut. -/
   | agent
   /-- Tritt als Agent auf, und nach den Umständen billigt es der Versicherer. -/
   | anscheinsagent
@@ -225,17 +228,18 @@ inductive Richtung where
   | anKunden
   deriving DecidableEq, Repr
 
-/-- **§ 45 Abs 1 Z 4 und Abs 2:** Gilt der Betrag als gezahlt, wenn ihn der Vermittler am Tag `tag` bekommen hat? `mitRechnung`: Er hatte eine vom Versicherer unterzeichnete Prämienrechnung. `angekommen`: Er hat das Geld weitergegeben.
+/-- **§ 45 Abs 1 Z 4 und Abs 2:** Gilt der Betrag als gezahlt, wenn ihn der Vermittler am Tag `tag` bekommen hat? `mitRechnung`: Er hatte eine vom Versicherer unterzeichnete Prämienrechnung. `ermaechtigt`: Wem das Geld zusteht, der hat dem Vermittler erlaubt, es entgegenzunehmen (§ 1424 ABGB). `angekommen`: Er hat das Geld weitergegeben.
 
 * @key p45/abs1/z4
 * @key p45/abs2/satz1
 * @key p45/abs2/satz2 -/
-def giltAlsGezahlt (tag : Datum) (r : Rolle) (w : Richtung) (mitRechnung angekommen : Bool) : Option Wertung :=
+def giltAlsGezahlt (tag : Datum) (r : Rolle) (w : Richtung) (mitRechnung ermaechtigt angekommen : Bool) : Option Wertung :=
   if imBereich tag then
     some (if angekommen then .ja
       else match w, istVertreter tag r with
-        | _, false => .nein
-        | .anVersicherer, true => if mitRechnung || Datum.le ⟨2005, 1, 15⟩ tag then .ja else .nein
+        | _, false => if ermaechtigt then .ja
+          else if w = .anVersicherer && (mitRechnung || r ≠ .makler) then .offen else .nein
+        | .anVersicherer, true => if ermaechtigt || mitRechnung || Datum.le ⟨2005, 1, 15⟩ tag then .ja else .nein
         | .anKunden, true => if Datum.le ⟨2005, 1, 15⟩ tag then .nein else .offen)
   else none
 
@@ -315,18 +319,21 @@ theorem versvg_vertreter_bezirk :
     imBezirkBevollmaechtigt ⟨2018, 9, 30⟩ false false = some true ∧ imBezirkBevollmaechtigt ⟨2018, 10, 1⟩ true false = none ∧
     imBezirkBevollmaechtigt ⟨1994, 12, 31⟩ true false = none := by decide
 
-/-- **Dem Agenten gezahlt ist dem Versicherer gezahlt,** beim Makler nicht. Umgekehrt zählt erst, was beim Kunden ankommt. -/
+/-- **Dem Agenten gezahlt ist dem Versicherer gezahlt,** beim Makler nur mit Erlaubnis des Versicherers. Umgekehrt zählt erst, was beim Kunden ankommt. -/
 theorem versvg_vertreter_geld :
     let t : Datum := ⟨2026, 10, 1⟩
-    giltAlsGezahlt t .agent .anVersicherer false false = some .ja ∧ giltAlsGezahlt t .makler .anVersicherer false false = some .nein ∧
-    giltAlsGezahlt t .makler .anVersicherer false true = some .ja ∧ giltAlsGezahlt t .makler .anVersicherer true false = some .nein ∧
-    giltAlsGezahlt t .agent .anKunden false false = some .nein ∧ giltAlsGezahlt t .agent .anKunden false true = some .ja ∧
-    giltAlsGezahlt ⟨2005, 1, 15⟩ .agent .anVersicherer false false = some .ja ∧
-    giltAlsGezahlt ⟨2005, 1, 14⟩ .agent .anVersicherer false false = some .nein ∧
-    giltAlsGezahlt ⟨2005, 1, 14⟩ .agent .anVersicherer true false = some .ja ∧
-    giltAlsGezahlt ⟨2005, 1, 15⟩ .agent .anKunden false false = some .nein ∧
-    giltAlsGezahlt ⟨2005, 1, 14⟩ .agent .anKunden false false = some .offen ∧
-    giltAlsGezahlt ⟨1994, 12, 31⟩ .agent .anVersicherer true false = none := by decide
+    let g := giltAlsGezahlt
+    g t .agent .anVersicherer false false false = some .ja ∧ g t .makler .anVersicherer false false false = some .nein ∧
+    g t .makler .anVersicherer false true false = some .ja ∧ g t .makler .anVersicherer false false true = some .ja ∧
+    g t .makler .anVersicherer true false false = some .offen ∧ g t .pseudomakler .anVersicherer false false false = some .offen ∧
+    g t .makler .anKunden true false false = some .nein ∧ g t .makler .anKunden false true false = some .ja ∧
+    g t .pseudomakler .anKunden false false false = some .nein ∧
+    g t .agent .anKunden false false false = some .nein ∧ g t .agent .anKunden false true false = some .nein ∧
+    g t .agent .anKunden false false true = some .ja ∧
+    g ⟨2005, 1, 15⟩ .agent .anVersicherer false false false = some .ja ∧ g ⟨2005, 1, 14⟩ .agent .anVersicherer false false false = some .nein ∧
+    g ⟨2005, 1, 14⟩ .agent .anVersicherer true false false = some .ja ∧ g ⟨2005, 1, 14⟩ .agent .anVersicherer false true false = some .ja ∧
+    g ⟨2005, 1, 15⟩ .agent .anKunden false false false = some .nein ∧ g ⟨2005, 1, 14⟩ .agent .anKunden false false false = some .offen ∧
+    g ⟨1994, 12, 31⟩ .agent .anVersicherer true false false = none := by decide
 
 /-- **Was der Kunde dem Agenten sagt, weiß der Versicherer.** Was der Agent nur privat erfahren hat, zählt, wenn ihm die Bedeutung bewusst war. Das Wissen des Maklers zählt nicht. -/
 theorem versvg_vertreter_wissen :

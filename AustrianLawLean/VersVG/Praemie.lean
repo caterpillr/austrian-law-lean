@@ -7,7 +7,7 @@ Fassung: RIS, Versicherungsvertragsgesetz (Gesetzesnummer `10001979`), abgefragt
 
 * **Wann zahlen:** die erste Prämie sofort nach dem Abschluss, aber nur gegen die Polizze.
 * **Wann ist bezahlt:** Es genügt, die Überweisung rechtzeitig zu beauftragen, wenn das Geld dann ankommt. Bei Unternehmen muss es rechtzeitig da sein; den Schutz verlieren sie aber nicht, wenn sie rechtzeitig überwiesen haben.
-* **Vertrag endet früher:** Der Versicherer bekommt die Prämie nur für die Zeit bis dahin.
+* **Vertrag endet früher:** Der Versicherer bekommt die Prämie nur für die Zeit bis dahin, außer eine Sonderregel sagt anderes.
 * **Gebühren:** nur für Mehraufwand, den der Kunde verursacht hat. Eine Gebühr für Erlagscheine ist verboten.
 * **Risiko falsch eingeschätzt, ohne dass jemand schuld ist:** Der Versicherer kann mehr verlangen. Fällt ein Grund für einen Zuschlag weg, kann der Kunde weniger verlangen.
 
@@ -55,7 +55,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 35 bis 37 und 40 bis 42 (Justiz),
 
 ## Auslegung
 
-* **§ 40, „bis dahin verstrichene Vertragslaufzeit“:** Das Modell teilt nach Tagen und rundet auf Cent ab. Die Regel gilt nach den Materialien für jedes vorzeitige Ende, auch nach Rücktritt oder Anfechtung.
+* **§ 40, „bis dahin verstrichene Vertragslaufzeit“:** Das Modell teilt nach Tagen und rundet auf Cent ab. Die Regel gilt nach den Materialien für jedes vorzeitige Ende, auch nach Rücktritt oder Anfechtung. Sonderbestimmungen gehen vor, etwa § 68 beim Wegfall des versicherten Interesses; dann gibt es hier kein Ergebnis.
 * **§ 36, vor Februar 2013:** Das Gesetz schwieg. Nach der Rechtsprechung zählte schon damals der Auftrag an die Bank, ohne Unterschied zwischen Verbrauchern und Unternehmen.
 * **§ 35a, andere Zahler:** Ob der Versicherer das Geld von sonst jemandem nehmen muss, richtet sich nach dem ABGB; das Modell antwortet `offen`.
 * **§ 41 Abs 3:** Der Monat endet an einem Samstag, Sonntag oder Feiertag erst am nächsten Werktag (§ 903 ABGB).
@@ -166,11 +166,11 @@ def auszahlung (leistung forderung : Nat) (faellig selberVertrag : Bool) (e : Em
 
 /-! ## Ende vor der Zeit -/
 
-/-- **§ 40 Satz 1:** Prämie, die dem Versicherer bei einem vorzeitigen Ende bleibt: für die abgelaufenen Tage der Periode. Beträge in Cent, abgerundet. Verträge vor 1995: kein Ergebnis.
+/-- **§ 40 Satz 1:** Prämie, die dem Versicherer bei einem vorzeitigen Ende bleibt: für die abgelaufenen Tage der Periode. Beträge in Cent, abgerundet. `sonderregel`: Eine Sonderbestimmung sagt anderes, etwa § 68 Abs 1 bis 3. Dann und bei Verträgen vor 1995: kein Ergebnis.
 
 * @key p40/t1/satz1 -/
-def verdiente (vertrag : Datum) (praemie vergangeneTage periodentage : Nat) : Option Nat :=
-  if Datum.lt vertrag ⟨1995, 1, 1⟩ then none else some (praemie * min vergangeneTage periodentage / periodentage)
+def verdiente (vertrag : Datum) (sonderregel : Bool) (praemie vergangeneTage periodentage : Nat) : Option Nat :=
+  if sonderregel || Datum.lt vertrag ⟨1995, 1, 1⟩ then none else some (praemie * min vergangeneTage periodentage / periodentage)
 
 /-- Warum der Vertrag vorzeitig endet. -/
 inductive Endgrund where
@@ -256,10 +256,10 @@ def gebuehr (vertrag tag : Datum) (g : Gebuehr) : Option Wertung :=
     | .allgemein => .nein
     | .zahlungsart => if Datum.lt vertrag ⟨2009, 11, 1⟩ && Datum.lt tag ⟨2013, 1, 1⟩ then .offen else .nein)
 
-/-- **§ 42 mit OGH RS0080424:** Kann sich der Versicherer auf eine Klausel berufen, die von §§ 37 bis 41a abweicht? `rahmenvertrag`: laufende Versicherung nach § 187.
+/-- **§ 42 mit OGH RS0080424:** Kann sich der Versicherer auf eine Klausel berufen, die von §§ 37 bis 41a abweicht? `frei`: Die Beschränkungen gelten für diesen Vertrag nicht (`Gefahrerhoehung.klauselHaelt`).
 
 * @key p42/t1/satz1 -/
-def abweichungHaelt (v : Vergleich) (rahmenvertrag : Bool) : Bool := rahmenvertrag || klauselHaelt v
+def abweichungHaelt (v : Vergleich) (frei : Bool) : Bool := klauselHaelt v frei
 
 /-! ## Sätze -/
 
@@ -283,10 +283,10 @@ theorem versvg_praemie_abzug :
     auszahlung 500000 30000 true true .pfandglaeubiger = 500000 ∧ auszahlung 500000 30000 true false .berechtigterDritter = 500000 ∧
     auszahlung 500000 30000 false true .kunde = 500000 := by decide
 
-/-- **Endet der Vertrag nach 73 von 365 Tagen,** bleiben dem Versicherer von 500 Euro nur 100 Euro. Eine Vertragsstrafe kommt nur dazu, wenn der Grund beim Kunden liegt. -/
+/-- **Endet der Vertrag nach 73 von 365 Tagen,** bleiben dem Versicherer von 500 Euro nur 100 Euro. Gilt eine Sonderregel, etwa weil die versicherte Sache weg ist, gibt es hier kein Ergebnis. Eine Vertragsstrafe kommt nur dazu, wenn der Grund beim Kunden liegt. -/
 theorem versvg_praemie_anteil :
-    verdiente ⟨2024, 1, 1⟩ 50000 73 365 = some 10000 ∧ verdiente ⟨2024, 1, 1⟩ 50000 400 365 = some 50000 ∧
-    verdiente ⟨1995, 1, 1⟩ 50000 73 365 = some 10000 ∧ verdiente ⟨1994, 12, 31⟩ 50000 73 365 = none ∧
+    verdiente ⟨2024, 1, 1⟩ false 50000 73 365 = some 10000 ∧ verdiente ⟨2024, 1, 1⟩ false 50000 400 365 = some 50000 ∧
+    verdiente ⟨2024, 1, 1⟩ true 50000 73 365 = none ∧ verdiente ⟨1995, 1, 1⟩ false 50000 73 365 = some 10000 ∧ verdiente ⟨1994, 12, 31⟩ false 50000 73 365 = none ∧
     vertragsstrafe true true .beimKunden = true ∧ vertragsstrafe true true .gesetzlicheKuendigung = false ∧
     vertragsstrafe true true .beimVersicherer = false ∧ vertragsstrafe true false .beimKunden = false ∧
     vertragsstrafe false true .beimKunden = false := by decide
@@ -313,7 +313,7 @@ theorem versvg_praemie_gebuehr :
     gebuehr ⟨2009, 10, 31⟩ ⟨2013, 1, 1⟩ .zahlungsart = some .nein ∧ gebuehr ⟨1995, 1, 1⟩ ⟨2026, 1, 1⟩ .mehraufwand = some .ja ∧
     gebuehr ⟨1994, 12, 31⟩ ⟨2026, 1, 1⟩ .mehraufwand = none := by decide
 
-/-- **Klauseln, die den Kunden schlechter stellen, halten nicht,** außer in Rahmenverträgen über viele Risiken. -/
+/-- **Klauseln, die den Kunden schlechter stellen, halten nicht,** außer wo das Gesetz die Freiheit lässt, etwa beim Transport von Gütern oder in Rahmenverträgen über viele Risiken. -/
 theorem versvg_praemie_klausel :
     abweichungHaelt .schlechter false = false ∧ abweichungHaelt .mindestensGleich false = true ∧ abweichungHaelt .schlechter true = true := by
   decide
