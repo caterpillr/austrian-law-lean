@@ -33,9 +33,9 @@ theorem ooe_baubeginn_nach_frist :
     OoeAufzG.Verfahren.baubeginn ⟨2027, 1, 4⟩ ⟨2027, 3, 2⟩ false false = some .ja := by decide +kernel
 
 /-- **Frage:** Sie bauen in Oberösterreich einen handbetriebenen Aufzug nur für Güter mit 25 kg Tragkraft ein. Entfällt die
-    Anzeige?
-    **Antwort:** Nein. Ohne Anzeige geht das nur bis 20 kg (§ 6). Gehört der Aufzug zu einem Bauvorhaben am Gebäude, wird er
-    stattdessen in diesem Bauverfahren mitentschieden. -/
+    Anzeige? Er ist nicht Teil der Einreichunterlagen eines Bauvorhabens am Gebäude.
+    **Antwort:** Nein. Die Ausnahme für kleine Güteraufzüge reicht nur bis 20 kg (§ 6). Eine eigene Anzeige entfiele nur, wenn
+    der Aufzug in den Einreichunterlagen eines Gebäudebauvorhabens mitberücksichtigt wäre (§ 4 Abs 4). -/
 theorem ooe_gueteraufzug_25kg :
     OoeAufzG.Verfahren.verfahren ⟨2027, 1, 1⟩ true true 25 false = some .anzeige := by decide
 

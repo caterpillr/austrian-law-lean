@@ -37,6 +37,11 @@ Zitate (wörtlich):
    Aufzüge; für den Umbau eines Aufzugs ohne CE-Kennzeichnung verlangt Z 2 nichts (Lesart).
 5. **§ 26.** ‚Bestehend‘ ist, was vor dem 14. November 2023 errichtet war.
 
+6. **Eine Änderung je Aufruf.** `wesentlich` prüft die genannte Art der Änderung. Ein Umbau kann mehrere Ziffern berühren: Wer
+   etwa einen Schachtzugang entfallen lässt, erfüllt nicht die Erhöhung der Anzahl, kann aber die Lage ändern (Z 4), Schutzräume
+   verringern (Z 10) oder die Zugänglichkeit einschränken (Z 13); dafür sind diese Arten eigens einzugeben.
+7. **Anwendungsbereich** nach § 1 ist vorausgesetzt.
+
 ## Geltungsbeginn
 
 Gerechnet wird ab dem 14. November 2023 (LGBl. Nr. 28/2023). Die Fassung davor (§ 3 `LWI40000535`) kannte nur die Ziffern 1 bis
@@ -50,7 +55,8 @@ setzen voraus, dass das Verfahren später begonnen hat.
 
 Abfrage ‚AufzugsG Wr 2006‘ (Vwgh: 2 Treffer, Lvwg: 5 Treffer): VwGH 10. Dezember 2025, Ra 2022/05/0150 (ECLI:AT:VWGH:2025:RA2022050150.L03,
 Grundrechte im Strafverfahren), VwGH 17. Dezember 2015, Ra 2015/05/0080 (ECLI:AT:VWGH:2015:RA2015050080.L01, Maßnahmen zu § 22);
-keiner betrifft §§ 3, 5 bis 8, 21 oder 26. Die fünf Entscheidungen des Verwaltungsgerichts Wien betreffen §§ 13 und 22.
+keiner betrifft §§ 3, 5 bis 8, 21 oder 26. Die Entscheidungen des Verwaltungsgerichts Wien betreffen
+vor allem §§ 13 und 22; VGW-011/030/33336/2014 nennt auch §§ 1, 17 und 20.
 
 ## Spannungen
 
@@ -203,7 +209,7 @@ def abnahmeGutachten (stichtag : Datum) (a : Abnahme) : Option Bool :=
     && a.maengelfrei)
 
 /-- § 8: Zulässig ist der Betrieb mit der vollständig belegten Anzeige nach § 7 samt Abnahmegutachten. Eine Wartefrist kennt der
-    Text nicht. Vorher ist der Aufzug zu sperren (§ 13 Abs 3 Z 5). -/
+    Text nicht. Wird vorher betrieben, ist zu sperren (§ 13 Abs 3 Z 5; von der sofortigen Sperre kann nach Abs 3a abgesehen werden). -/
 def betriebZulaessig (stichtag : Datum) (anzeigeVollstaendig gutachtenAngeschlossen : Bool) : Option Bool :=
   if stichtag.lt fassungAb then none else some (anzeigeVollstaendig && gutachtenAngeschlossen)
 
@@ -238,19 +244,10 @@ def auflageEntfaellt (bestehend fernnotrufStandDerTechnik befreiungDurchUnterneh
     | .schluesselkaestchen t => t
     | .sonstige => false)
 
-/-- § 26 Abs 2 bis 4: die Anforderungen, die für bestehende Anlagen nicht gelten. -/
-inductive Novellenanforderung where
-  /-- § 9 Abs 16 Z 1 zweiter Satz: Treppenschrägaufzüge. -/
-  | p9abs16z1satz2
-  /-- § 12 Abs 3a Z 11: offene oder türlose Lastträger. -/
-  | p12abs3az11
-  /-- § 12 Abs 3b Z 9: Treppenschrägaufzüge. -/
-  | p12abs3bz9
-  deriving DecidableEq, Repr
-
-/-- § 26 Abs 2 bis 4: gilt die Anforderung für eine Anlage, die am Tag `errichtet` errichtet wurde? Die Frage, ob die Anlage
-    überhaupt zu der Art gehört, für die die Anforderung geschrieben ist, ist vorausgesetzt. -/
-def anforderungGilt (errichtet : Datum) (_ : Novellenanforderung) : Bool := !errichtet.lt fassungAb
+/-- § 26 Abs 2 bis 4: Die Anforderungen des § 9 Abs 16 Z 1 zweiter Satz, § 12 Abs 3a Z 11 und Abs 3b Z 9 gelten nur für
+    Anlagen, die nach dem Inkrafttreten der Novelle neu errichtet werden. Dass die Anlage zu der Art gehört, für die die jeweilige
+    Anforderung geschrieben ist, ist vorausgesetzt. -/
+def novellenanforderungGilt (errichtet : Datum) : Bool := !errichtet.lt fassungAb
 
 /-! ## Sätze -/
 
@@ -259,7 +256,7 @@ theorem foerderhoehe_senken_nicht_wesentlich (stichtag : Datum) (alt neu : Nat) 
     wesentlich stichtag (.foerderhoehe alt neu) = some false := by
   simp [wesentlich, h, erfuelltZiffer]; omega
 
-/-- § 3 Abs 4 Z 1: Genau über 10 vH Erhöhung wird die Änderung wesentlich, und jede größere Erhöhung bleibt es. -/
+/-- § 3 Abs 4 Z 1: Ist eine Erhöhung wesentlich, so ist es auch jede größere. -/
 theorem nennlast_monoton (stichtag : Datum) (a n m : Nat) (h : wesentlich stichtag (.nennlastOderMasse a n) = some true) (hm : n ≤ m) :
     wesentlich stichtag (.nennlastOderMasse a m) = some true := by
   simp [wesentlich, erfuelltZiffer] at h ⊢
@@ -326,7 +323,7 @@ example : auflageEntfaellt true true true .hinweistafeln = true := by decide
 example : auflageEntfaellt true true true (.schluesselkaestchen false) = false := by decide
 example : auflageEntfaellt true true true .sonstige = false := by decide
 example : auflageEntfaellt false true true .paralleleNotrufe = false := by decide
-example : anforderungGilt ⟨2023, 11, 13⟩ .p12abs3az11 = false := by decide
-example : anforderungGilt ⟨2023, 11, 14⟩ .p12abs3az11 = true := by decide
+example : novellenanforderungGilt ⟨2023, 11, 13⟩ = false := by decide
+example : novellenanforderungGilt ⟨2023, 11, 14⟩ = true := by decide
 
 end AustrianLawLean.WrAufzG.Verfahren

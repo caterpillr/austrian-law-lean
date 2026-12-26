@@ -33,6 +33,8 @@ Zitate (wörtlich):
    entscheidbar (`offen`).
 4. **§ 5 Abs 3** nennt eine notwendige Voraussetzung; `pruefzeugnisBereit` sagt nichts über die übrigen Pflichten.
 
+5. **Anwendungsbereich** nach § 1 ist vorausgesetzt.
+
 ## Geltungsbeginn
 
 Das Gesetz gilt seit 22. Dezember 2012 (§ 24 Abs 1); vor diesem Tag geben die Funktionen `none`. § 4, § 5, § 6 und § 15 sind
@@ -126,11 +128,12 @@ def pruefzeugnisBereit (tag : Datum) (erfordernisseErfuellt maengelfrei hinterle
   if tag.lt inKraft then none else some (erfordernisseErfuellt && maengelfrei && hinterlegt)
 
 /-- § 6 Abs 2: Wärter bestellt oder Betreuungsunternehmen beauftragt und spätestens vor der erstmaligen Inbetriebnahme im Buch
-    vermerkt. Ein Vermerk am Tag der Inbetriebnahme ist offen. -/
-def betreuungVermerkt (betreut : Bool) (vermerk inbetriebnahme : Datum) : Option Wertung :=
+    vermerkt (`vermerk` ist `none`, wenn nichts vermerkt ist). Ein Vermerk am Tag der Inbetriebnahme ist offen. -/
+def betreuungVermerkt (betreut : Bool) (vermerk : Option Datum) (inbetriebnahme : Datum) : Option Wertung :=
   if inbetriebnahme.lt inKraft then none
-  else some (if !betreut then .nein else if vermerk.lt inbetriebnahme then .ja else if inbetriebnahme.lt vermerk then .nein
-    else .offen)
+  else some (match vermerk with
+    | none => .nein
+    | some v => if !betreut then .nein else if v.lt inbetriebnahme then .ja else if inbetriebnahme.lt v then .nein else .offen)
 
 /-- § 15 Abs 1: Ein Betreuungsunternehmen kann schriftlich beauftragt werden, wenn die Anlage an ein Fernnotrufsystem
     angeschlossen ist und das Unternehmen die Voraussetzungen erfüllt. -/
@@ -153,11 +156,13 @@ def erfahrungMonate : Ausbildung → Nat
   | .htl => 36
 
 /-- § 16 Abs 1, 2, 4 und 5: die fachliche Befähigung (oder die Bestellung nach Bundes- oder anderem Landesrecht), der
-    schriftliche Antrag, die Verlässlichkeit und die wirtschaftliche Unabhängigkeit. -/
-def prueferQualifiziert (tag : Datum) (ausbildung : Ausbildung) (monate : Nat) (andereBestellung beantragt verlaesslich
-    abhaengig : Bool) : Option Bool :=
+    schriftliche Antrag, die Verlässlichkeit und die wirtschaftliche Unabhängigkeit. `zusammenhang`: die Erfahrung steht in
+    zeitlichem Zusammenhang mit der Ausbildung (lit b). -/
+def prueferQualifiziert (tag : Datum) (ausbildung : Ausbildung) (monate : Nat) (zusammenhang andereBestellung beantragt
+    verlaesslich abhaengig : Bool) : Option Bool :=
   if tag.lt prueferAb then none
-  else some ((decide (erfahrungMonate ausbildung ≤ monate) || andereBestellung) && beantragt && verlaesslich && !abhaengig)
+  else some ((decide (erfahrungMonate ausbildung ≤ monate) && zusammenhang || andereBestellung) && beantragt && verlaesslich
+    && !abhaengig)
 
 /-- § 16 Abs 13 lit a bis c: Gründe für den Widerruf. -/
 def widerruf (zuletztAusgeuebt tag : Datum) (wiederholtVerstossen voraussetzungFehlt nichtSachkundig : Bool) : Option Bool :=
@@ -212,7 +217,7 @@ theorem tir_wien_geschwindigkeit_senken (tag : Datum) (alt neu : Nat) (ht : tag.
   · simp [wesentlich, ht, genannteAenderung]; omega
   · simp [WrAufzG.Verfahren.wesentlich, hw, WrAufzG.Verfahren.erfuelltZiffer]; omega
 
-/-- § 16 Abs 2: Wer genug Erfahrung für die Fachschule hat, hat auch genug für die anderen Ausbildungen. -/
+/-- § 16 Abs 2: Wer die für die höhere technische Lehranstalt verlangte Erfahrung hat, hat auch genug für die anderen Ausbildungen. -/
 theorem htl_erfahrung_genuegt_immer (a : Ausbildung) (m : Nat) (h : erfahrungMonate .htl ≤ m) : erfahrungMonate a ≤ m := by
   cases a <;> simp [erfahrungMonate] at h ⊢ <;> omega
 
@@ -235,19 +240,21 @@ example : wesentlich ⟨2012, 12, 21⟩ (.genannt true) = none := by decide
 example : pruefzeugnisBereit ⟨2027, 1, 1⟩ true true true = some true := by decide
 example : pruefzeugnisBereit ⟨2027, 1, 1⟩ true true false = some false := by decide
 example : pruefzeugnisBereit ⟨2027, 1, 1⟩ false true true = some false := by decide
-example : betreuungVermerkt true ⟨2027, 2, 1⟩ ⟨2027, 2, 2⟩ = some .ja := by decide
-example : betreuungVermerkt true ⟨2027, 2, 2⟩ ⟨2027, 2, 2⟩ = some .offen := by decide
-example : betreuungVermerkt true ⟨2027, 2, 3⟩ ⟨2027, 2, 2⟩ = some .nein := by decide
-example : betreuungVermerkt false ⟨2027, 2, 1⟩ ⟨2027, 2, 2⟩ = some .nein := by decide
+example : betreuungVermerkt true (some ⟨2027, 2, 1⟩) ⟨2027, 2, 2⟩ = some .ja := by decide
+example : betreuungVermerkt true (some ⟨2027, 2, 2⟩) ⟨2027, 2, 2⟩ = some .offen := by decide
+example : betreuungVermerkt true (some ⟨2027, 2, 3⟩) ⟨2027, 2, 2⟩ = some .nein := by decide
+example : betreuungVermerkt false (some ⟨2027, 2, 1⟩) ⟨2027, 2, 2⟩ = some .nein := by decide
+example : betreuungVermerkt true none ⟨2027, 2, 2⟩ = some .nein := by decide
 example : betreuungsunternehmenZulaessig ⟨2027, 1, 1⟩ true true true = some true := by decide
 example : betreuungsunternehmenZulaessig ⟨2027, 1, 1⟩ true false true = some false := by decide
-example : prueferQualifiziert ⟨2027, 1, 1⟩ .masterOderDiplom 18 false true true false = some true := by decide
-example : prueferQualifiziert ⟨2027, 1, 1⟩ .masterOderDiplom 17 false true true false = some false := by decide
-example : prueferQualifiziert ⟨2027, 1, 1⟩ .bachelor 24 false true true false = some true := by decide
-example : prueferQualifiziert ⟨2027, 1, 1⟩ .htl 0 true true true false = some true := by decide
-example : prueferQualifiziert ⟨2027, 1, 1⟩ .htl 40 false false true false = some false := by decide
-example : prueferQualifiziert ⟨2027, 1, 1⟩ .htl 40 false true true true = some false := by decide
-example : prueferQualifiziert ⟨2019, 12, 31⟩ .htl 40 false true true false = none := by decide
+example : prueferQualifiziert ⟨2027, 1, 1⟩ .masterOderDiplom 18 true false true true false = some true := by decide
+example : prueferQualifiziert ⟨2027, 1, 1⟩ .masterOderDiplom 17 true false true true false = some false := by decide
+example : prueferQualifiziert ⟨2027, 1, 1⟩ .bachelor 24 true false true true false = some true := by decide
+example : prueferQualifiziert ⟨2027, 1, 1⟩ .htl 0 true true true true false = some true := by decide
+example : prueferQualifiziert ⟨2027, 1, 1⟩ .htl 40 true false false true false = some false := by decide
+example : prueferQualifiziert ⟨2027, 1, 1⟩ .htl 40 true false true true true = some false := by decide
+example : prueferQualifiziert ⟨2019, 12, 31⟩ .htl 40 true false true true false = none := by decide
+example : prueferQualifiziert ⟨2027, 1, 1⟩ .htl 40 false false true true false = some false := by decide
 example : widerruf ⟨2024, 5, 1⟩ ⟨2026, 5, 1⟩ false false false = some false := by decide +kernel
 example : widerruf ⟨2024, 5, 1⟩ ⟨2026, 5, 2⟩ false false false = some true := by decide +kernel
 example : widerruf ⟨2026, 5, 1⟩ ⟨2026, 5, 2⟩ false true false = some true := by decide +kernel

@@ -34,11 +34,19 @@ Zitate (wörtlich):
 2. **‚Darf begonnen werden‘.** Vor dem Ablauf der Frist heißt das ohne Feststellung der Behörde nein; nach dem Ablauf ohne
    Untersagung ja. Andere Rechtsvorschriften bleiben außer Betracht.
 3. **COVID-19.** Überschneidet die Frist den Zeitraum 22. März bis 30. April 2020 (Unterbrechung oder Verlängerung von Fristen
-   nach dem COVID-19-Verwaltungsrechtlichen Begleitgesetz), ist das Ergebnis nach dem rechnerischen Ende `offen`.
+   nach dem COVID-19-Verwaltungsrechtlichen Begleitgesetz), ist das Ergebnis nach dem rechnerischen Ende bis 31. Dezember 2020
+   `offen`; dass eine solche Frist bis dahin jedenfalls abgelaufen war, ist eine Annahme.
 4. **§ 4 Abs 2.** Die Änderung der Anzahl oder Lage der Halte- oder Ladestellen ist immer wesentlich, auch eine Verringerung. Ob
    eine andere Maßnahme die Sicherheit beeinflussen kann, ist eine Wertung.
 5. **§ 16 Abs 1.** ‚Nur zulässig, wenn‘ ist eine notwendige Bedingung: Fehlt die Erforderlichkeit, ist die Vorschreibung
    unzulässig; liegt sie vor, sagt das Modell nicht schon ‚zulässig‘.
+
+6. **Anwendungsbereich** nach § 1 ist vorausgesetzt (auch die Ausnahmen des § 1 Abs 2).
+7. **§ 4 Abs 2 Satz 2.** Eine Verordnung kann näher regeln, welche wesentlichen Änderungen jedenfalls anzuzeigen sind; sie ist
+   nicht gelesen, ein `nein` gilt nur für das Gesetz.
+8. **§ 7.** Die Regeln zur Benützung betreffen Aufzüge im Anzeigeweg; für im Bauverfahren mitentschiedene Aufzüge (§ 4 Abs 4,
+   § 5 Abs 3) gilt nach § 7 Abs 2 die Bauordnung. Ob § 7 Abs 4 die provisorische Benützung schon vor der vollständigen
+   Fertigstellungsanzeige erlaubt, ist offen.
 
 ## Geltungsbeginn
 
@@ -61,7 +69,8 @@ Keine bekannt.
 
 ## Befunde
 
-* Die Frist zur Untersagung und das Recht zu beginnen schließen einander aus: An keinem Tag ist beides sicher
+* Ohne Feststellung der Behörde schließen die Frist zur Untersagung und das Recht zu beginnen einander aus: An keinem Tag ist
+  beides sicher
   (`untersagung_und_baubeginn_nie_beide_sicher`).
 * Eine Änderung der Zahl der Haltestellen ist in Oberösterreich auch dann wesentlich, wenn Haltestellen wegfallen.
 
@@ -91,7 +100,7 @@ def inKraft : Datum := ⟨1999, 1, 1⟩
 inductive Weg where
   /-- § 6: weder Bewilligung noch Anzeige. -/
   | ohneVerfahren
-  /-- § 4 Abs 4 und § 5 Abs 3: Entscheidung zugleich mit dem Bauverfahren des Gebäudes. -/
+  /-- § 4 Abs 4 und § 5 Abs 3: in den Einreichunterlagen mitberücksichtigt; Entscheidung zugleich mit dem Bauverfahren. -/
   | imBauverfahren
   /-- § 4 Abs 1: eigene Anzeige. -/
   | anzeige
@@ -129,7 +138,7 @@ def covid (einlangen : Datum) : Bool :=
 /-- Ist eine Handlung am Tag `tag` noch innerhalb der Frist? `ja` bis zum rechnerischen Ende, `nein` nach dem verschobenen,
     dazwischen und im COVID-Fall danach `offen`. -/
 def inDerFrist (einlangen tag : Datum) : Wertung :=
-  if covid einlangen && (fristEnde einlangen).lt tag then .offen
+  if covid einlangen && (fristEnde einlangen).lt tag && !(⟨2020, 12, 31⟩ : Datum).lt tag then .offen
   else rechtzeitigMitOderOhneVerschiebung (fristEnde einlangen) tag
 
 /-- § 5 Abs 1 letzter Satz: Die Untersagung wahrt die Frist, wenn der Bescheid spätestens am letzten Tag nachweisbar abgefertigt
@@ -154,6 +163,8 @@ inductive Benuetzung where
   /-- § 7 Abs 1: endgültig erlaubt, weil die Frist ohne Untersagung abgelaufen ist oder die Behörde das Fehlen von Gründen
       festgestellt hat. -/
   | erlaubt
+  /-- Der Ablauf der Frist steht nicht fest, oder die provisorische Benützung vor der Anzeige ist nicht geklärt. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- § 7 Abs 1, 3 und 4. `einlangen` ist `none`, wenn die Fertigstellungsanzeige noch nicht vollständig belegt ist (dazu gehört
@@ -163,10 +174,11 @@ def benuetzung (einlangen : Option Datum) (tag : Datum) (untersagt feststellung 
   else some (
     if untersagt then .verboten
     else match einlangen with
-      | none => if befundMaengelfrei then .provisorisch else .verboten
+      | none => if befundMaengelfrei then .offen else .verboten
       | some e =>
         if feststellung || inDerFrist e tag == .nein then .erlaubt
-        else if befundMaengelfrei then .provisorisch else .verboten)
+        else if befundMaengelfrei then .provisorisch
+        else if inDerFrist e tag == .offen then .offen else .verboten)
 
 /-! ## Aufzugsprüfer (§ 13 Abs 1, 2 und 6) -/
 
@@ -186,7 +198,8 @@ def praxisMonate : Befaehigung → Nat
   | .studiumDreiJahre => 12
 
 /-- § 13 Abs 1, 2 und 4: die Befähigung und die verlangte Praxis; wirtschaftlich unabhängig von Bau- und
-    Instandhaltungsunternehmen. -/
+    Instandhaltungsunternehmen. Die Bestellung nach Bundes- oder anderem Landesrecht (§ 13 Abs 5) ist nicht eingerechnet, sie
+    gilt ohne weiteres als Bestellung. -/
 def pruefervoraussetzungen (b : Befaehigung) (praxis : Nat) (wirtschaftlichAbhaengig : Bool) : Bool :=
   decide (praxisMonate b ≤ praxis) && !wirtschaftlichAbhaengig
 
@@ -234,7 +247,7 @@ theorem untersagung_und_baubeginn_nie_beide_sicher (e t : Datum) (h : e.lt inKra
   intro hu
   rw [hu]; decide
 
-/-- § 7 Abs 4: Mit mängelfreiem Befund und ohne Untersagung ist der Aufzug nie verboten. -/
+/-- § 7 Abs 4: Mit mängelfreiem Befund und ohne Untersagung sagt das Modell nie ‚verboten‘. -/
 theorem befund_nie_verboten (e : Option Datum) (t : Datum) (f : Bool) (h : t.lt inKraft = false) :
     benuetzung e t false f true ≠ some .verboten := by
   unfold benuetzung
@@ -275,7 +288,7 @@ example : untersagungFristgerecht ⟨2027, 1, 9⟩ ⟨2027, 3, 9⟩ = some .nein
 example : untersagungFristgerecht ⟨2020, 2, 3⟩ ⟨2020, 4, 30⟩ = some .offen := by decide +kernel
 example : untersagungFristgerecht ⟨2020, 2, 3⟩ ⟨2020, 3, 30⟩ = some .ja := by decide +kernel
 
-example : benuetzung none ⟨2027, 1, 1⟩ false false true = some .provisorisch := by decide
+example : benuetzung none ⟨2027, 1, 1⟩ false false true = some .offen := by decide
 example : benuetzung none ⟨2027, 1, 1⟩ false false false = some .verboten := by decide
 example : benuetzung (some ⟨2027, 1, 4⟩) ⟨2027, 2, 1⟩ false false false = some .verboten := by decide +kernel
 example : benuetzung (some ⟨2027, 1, 4⟩) ⟨2027, 2, 1⟩ false false true = some .provisorisch := by decide +kernel
@@ -283,6 +296,9 @@ example : benuetzung (some ⟨2027, 1, 4⟩) ⟨2027, 3, 2⟩ false false false 
 example : benuetzung (some ⟨2027, 1, 4⟩) ⟨2027, 3, 2⟩ true false true = some .verboten := by decide +kernel
 example : benuetzung (some ⟨2027, 1, 4⟩) ⟨2027, 2, 1⟩ false true false = some .erlaubt := by decide +kernel
 
+example : benuetzung (some ⟨2027, 1, 9⟩) ⟨2027, 3, 8⟩ false false false = some .offen := by decide +kernel
+example : benuetzung (some ⟨2020, 2, 3⟩) ⟨2027, 1, 1⟩ false false false = some .erlaubt := by decide +kernel
+example : baubeginn ⟨2020, 2, 3⟩ ⟨2027, 1, 1⟩ false false = some .ja := by decide +kernel
 example : pruefervoraussetzungen .htl 36 false = true := by decide
 example : pruefervoraussetzungen .htl 35 false = false := by decide
 example : pruefervoraussetzungen .ziviltechniker 12 true = false := by decide
