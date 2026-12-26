@@ -1,6 +1,6 @@
 # Semantisches Review vom 26. Dezember 2026: Bergwanderführer, Schluchtenführer und Bergschulen (Kärnten, Vorarlberg), vor dem PR
 
-Reviewer: ein KI-Modell, unabhängig vom Autor. Geprüft nach `.agents/skills/semantische-pruefung/SKILL.md`, Commit `6712ea8a9`.
+Reviewer: ein KI-Modell, unabhängig vom Autor. Geprüft nach `.agents/skills/semantische-pruefung/SKILL.md`.
 
 ## Gegenstand
 
