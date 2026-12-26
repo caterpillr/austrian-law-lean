@@ -7,6 +7,94 @@
   "normen": [
     {
       "kurz": "SKAG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LSB40028704",
+      "hash": "sha256:335c963967a5fc13ec134c78b13ce51b7926333f509fc468953a756336040c72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SKAG/Betrieb.lean",
+        "AustrianLawLean/SKAG/Patient.lean"
+      ]
+    },
+    {
+      "kurz": "SKAG",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LSB40021757",
+      "hash": "sha256:ab2c75fdfbe7f19fb767f0379ee0d2007ac6db13803c741023233ceb81784e00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SKAG/Patient.lean"
+      ]
+    },
+    {
+      "kurz": "SKAG",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LSB40023176",
+      "hash": "sha256:72c99da175ddc16339f8de8e89bf6dc26d3a199310ff3e6ac0f766118dd3baf4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SKAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "SKAG",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "LSB40000991",
+      "hash": "sha256:62871d7bbb403a9f24822014cdef1bcf8f0454dda6ac3a6eed23d11f92bb1053",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SKAG/Patient.lean"
+      ]
+    },
+    {
+      "kurz": "SKAG",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LSB40023147",
+      "hash": "sha256:7dd8e34c9423617ef1a619a7a8e340e856a7c83e99682ac6bf0d44af64f21898",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SKAG/Patient.lean"
+      ],
+      "historisch": [
+        "LSB40012567"
+      ]
+    },
+    {
+      "kurz": "SKAG",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LSB40012044",
+      "hash": "sha256:e5854bc941510f083033c6019111d681fc9a77fca7aef09afd21b046d358c397",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SKAG/Patient.lean"
+      ]
+    },
+    {
+      "kurz": "SKAG",
       "gesetzesnummer": "20000045",
       "art": "§",
       "nummer": "62",
@@ -23,16 +111,82 @@
       "kurz": "SKAG",
       "gesetzesnummer": "20000045",
       "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "LSB40007054",
+      "hash": "sha256:6a3f7118c6018eddcba28a7bfbb0eb370b275d0f77a465a8d35fc5c971b55acc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SKAG/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "SKAG",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "LSB40007055",
+      "hash": "sha256:568d8f9ecacc2e870417bbc74fe103a0ed7ade1fbeb0a2c283a2fa0c6501b9d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SKAG/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "SKAG",
+      "gesetzesnummer": "20000045",
+      "art": "§",
       "nummer": "67",
       "dokumentnummer": "LSB40019645",
       "hash": "sha256:54cf3b01d791f37cda2467a88b8438935c4ceaaefdfad01ee866402a53c17669",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/Fragen/Krankenanstalten.lean"
+        "AustrianLawLean/Fragen/Krankenanstalten.lean",
+        "AustrianLawLean/SKAG/Gebuehren.lean"
       ],
       "notiz": "Hereinbringung, Bestreiten",
       "land": "Salzburg"
+    },
+    {
+      "kurz": "SKAG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "LSB40023179",
+      "hash": "sha256:f751f00642bf25354b3fc47ebdd69a5a720b2dec008ff7a9d493db7e80e7c5b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SKAG/Gebuehren.lean",
+        "AustrianLawLean/SKAG/Kostenbeitrag.lean",
+        "AustrianLawLean/SKAG/Patient.lean"
+      ],
+      "historisch": [
+        "LSB40001014",
+        "LSB40007059",
+        "LSB40007364",
+        "LSB40012568",
+        "LSB40014396"
+      ]
+    },
+    {
+      "kurz": "SKAG",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "LSB40002482",
+      "hash": "sha256:4821307d39918acf4e73717c4daa46ab9e67432dda8965fc5e3558e5262d5331",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SKAG/Betrieb.lean"
+      ]
     }
   ]
 }

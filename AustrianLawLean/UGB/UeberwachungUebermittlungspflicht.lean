@@ -257,9 +257,10 @@ def imRahmen (r : Rahmen) (betrag : Nat) : Bool := decide (r.untergrenze ≤ bet
 def grundrahmen (klasse : Klasse) : Rahmen :=
   if klasse == Klasse.kleinst then ⟨35000, 180000⟩ else ⟨70000, 360000⟩
 
-/-- § 283 Abs 1 Satz 2: Die Zwangsstrafe ist nach Ablauf der Offenlegungsfrist zu verhängen: Die Frist ist abgelaufen, wenn eine Einreichung am betrachteten Tag nicht mehr rechtzeitig wäre (`einreichungRechtzeitig`, neun Monate nach dem Stichtag).
+/-- § 283 Abs 1 Satz 2: Die Zwangsstrafe ist nach Ablauf der Offenlegungsfrist zu verhängen: Die Frist ist abgelaufen, wenn eine Einreichung am betrachteten Tag nicht mehr rechtzeitig wäre (`einreichungRechtzeitig`, neun Monate nach dem Stichtag, in der Pandemie länger). Am oder vor dem Bilanzstichtag läuft die Frist noch nicht ab: `nein`.
     @key 10001702/p283/abs1/satz2 -/
-def fristAbgelaufen (stichtag heute : Datum) : Wertung := Wertung.nicht (einreichungRechtzeitig stichtag heute)
+def fristAbgelaufen (stichtag heute : Datum) : Wertung :=
+  if Datum.le heute stichtag then .nein else Wertung.nicht (einreichungRechtzeitig stichtag heute)
 
 /-- Die Behandlung als Kleinstkapitalgesellschaft nach § 283 Abs 1 Satz 4 und 5: Eine Gesellschaft ist es, wenn die gesetzlichen Vertreter sie zuletzt plausibel so eingestuft haben und keine Hinweise auf ein Überschreiten der Schwellenwerte vorliegen; sonst nur über
     rechtzeitigen Einwand der Partei, wobei § 282 Abs 2 gilt (`zuUnrechtInAnspruch`, hier als `zuUnrechtNachPruefung`): die Behandlung gilt dann, wenn die Inanspruchnahme nicht zu Unrecht erfolgt ist.
@@ -412,6 +413,7 @@ theorem rahmen_beispiele :
     grundrahmen .klein = ⟨70000, 360000⟩ ∧ grundrahmen .kleinst = ⟨35000, 180000⟩ ∧ grundrahmen .mittel = ⟨70000, 360000⟩ ∧ grundrahmen .gross = ⟨70000, 360000⟩ ∧
     imRahmen ⟨70000, 360000⟩ 69999 = false ∧ imRahmen ⟨70000, 360000⟩ 70000 = true ∧ imRahmen ⟨70000, 360000⟩ 360000 = true ∧ imRahmen ⟨70000, 360000⟩ 360001 = false ∧
     fristAbgelaufen ⟨2025, 9, 30⟩ ⟨2026, 7, 1⟩ = .ja ∧ fristAbgelaufen ⟨2025, 9, 30⟩ ⟨2026, 6, 30⟩ = .nein ∧
+    fristAbgelaufen ⟨2025, 9, 30⟩ ⟨2025, 9, 30⟩ = .nein ∧ fristAbgelaufen ⟨2025, 9, 30⟩ ⟨2025, 1, 1⟩ = .nein ∧
     alsKleinstBehandelt true false false .offen = .ja ∧ alsKleinstBehandelt true true false .nein = .nein ∧ alsKleinstBehandelt true true true .nein = .ja ∧
     alsKleinstBehandelt false false true .ja = .nein ∧ alsKleinstBehandelt false false true .offen = .offen ∧ alsKleinstBehandelt false false false .nein = .nein ∧
     ereignisZaehlt .betriebspruefung = .nein ∧ ereignisZaehlt (.anderes .ja) = .ja ∧ ereignisZaehlt (.anderes .offen) = .offen ∧

@@ -45,7 +45,7 @@ open GemeindeAbg.Ausgleichsabgaben in
 /-- **Frage:** Darf Wien je fehlendem Stellplatz 30.000 Euro Ausgleichsabgabe verlangen?
     **Antwort:** Nein: Nach § 54 des Wiener Garagengesetzes 2008 beträgt der Einheitssatz je Stellplatz höchstens 25.000 Euro; die Verordnung setzt ihn auf 16.320 Euro fest. Bei zwei fehlenden Stellplätzen sind das 32.640 Euro. -/
 theorem frage_stellplatz_wien :
-    wienAusgleich 3000000 3 1 = .satzUnzulaessig ∧ wienAusgleich wienEinheitssatz 4 2 = .betrag 3264000 := by
+    wienAusgleich ⟨2026, 1, 1⟩ 3000000 3 1 = some .satzUnzulaessig ∧ wienAusgleich ⟨2026, 1, 1⟩ wienEinheitssatz 4 2 = some (.betrag 3264000) := by
   decide
 
 /-! ## Der Aufschließungsbeitrag in Oberösterreich -/

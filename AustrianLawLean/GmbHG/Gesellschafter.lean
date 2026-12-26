@@ -139,7 +139,7 @@ def schriftlichEinfach (gesamt ja : Nat) : Bool := decide (gesamt < 2 * ja)
 def schriftlichZulaessig (alleEinverstanden : Bool) : Bool := alleEinverstanden
 
 /-- § 35 Abs 1 Z 1: Der Jahresabschluss ist in den ersten acht Monaten des Geschäftsjahrs für das
-    abgelaufene zu beschließen. `monate`: Monate seit Beginn des neuen Geschäftsjahrs. -/
+    abgelaufene zu beschließen. `monate`: Monate seit Beginn des neuen Geschäftsjahrs. Ohne Datum und daher ohne die längere Frist der Pandemie (`UGB.JahresabschlussPandemie.versammlungRechtzeitig`). -/
 def jahresabschlussFristOk (monate : Nat) : Bool := decide (monate ≤ 8)
 
 /-- § 36 Abs 2: Die Versammlung ist ohne Verzug einzuberufen, wenn die Hälfte des Stammkapitals

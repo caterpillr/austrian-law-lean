@@ -10,7 +10,7 @@ import AustrianLawLean.SbgLBG.Grab
 import AustrianLawLean.SbgLBG.Bestimmung
 import AustrianLawLean.StmkLBG.Fristen
 import AustrianLawLean.StmkLBG.Angehoerige
-import AustrianLawLean.StmkLBG.Urne
+import AustrianLawLean.StmkLBG.Grab
 import AustrianLawLean.KtnBStG.Fristen
 import AustrianLawLean.KtnBStG.Bestimmung
 import AustrianLawLean.BgldLBG.Fristen
@@ -245,7 +245,9 @@ theorem urne_salzburg :
     SbgLBG.Bestimmung.urneBewilligungW .ja = .nein ∧ SbgLBG.Bestimmung.urneBewilligungW .nein = .offen := by decide
 
 theorem urne_steiermark :
-    StmkLBG.Urne.urneBewilligungW .ja .nein = .ja ∧ StmkLBG.Urne.ascheAusbringenZulaessig false = false := by decide
+    StmkLBG.Grab.urneAusserhalb ⟨2026, 12, 25⟩ .ja .ja .ja = some .zuErteilen ∧
+    StmkLBG.Grab.urneAusserhalb ⟨2026, 12, 25⟩ .ja .ja .nein = some .keinAnspruch ∧
+    StmkLBG.Grab.vergrabenVerstreuenZulaessig ⟨2026, 12, 25⟩ false = some .nein := by decide
 
 theorem urne_kaernten :
     KtnBStG.Bestimmung.ortStehtNichtEntgegen .sonst = false ∧

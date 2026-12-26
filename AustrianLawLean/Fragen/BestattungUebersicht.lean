@@ -2,6 +2,7 @@ import AustrianLawLean.KtnBStG.Bestimmung
 import AustrianLawLean.NOeBestG.Bestimmung
 import AustrianLawLean.VbgBestG.Bestimmung
 import AustrianLawLean.TirGSDG.Bestattung
+import AustrianLawLean.KtnBStG.Totenbeschau
 
 /-!
 # Fragen: Urne und Bestimmungsrecht in den Ländern
@@ -13,13 +14,14 @@ namespace AustrianLawLean.Fragen.BestattungUebersicht
 
 /-! ## Urne und Bestimmungsrecht -/
 
-open KtnBStG.Bestimmung in
-/-- **Frage:** Sie leben in Kärnten. Dürfen Sie die Urne Ihrer Mutter im Wohnzimmer aufbewahren?
-    **Antwort:** Nein, nicht einfach so. Asche darf nach § 17 K-BStG nur in einer Bestattungsanlage sein; eine eigene
-    Familienanlage braucht die Bewilligung des Bürgermeisters. Eine kleine Menge zum Gedenken ist möglich. -/
+open KtnBStG.Bestimmung KtnBStG.Totenbeschau in
+/-- **Frage:** Dürfen Sie in Kärnten die Urne Ihrer Mutter im Wohnzimmer aufbewahren?
+    **Antwort:** Nein, in Kärnten nicht einfach so. Die Asche darf nur in einer Bestattungsanlage sein, etwa in einer eigenen
+    Familienanlage mit Bewilligung des Bürgermeisters. Eine kleine Menge zum Gedenken können Sie bekommen, wenn sie beim Füllen
+    der Urne entnommen wird und Ihre Mutter sich nicht dagegen erklärt hat. -/
 theorem frage_urne_kaernten :
     ortStehtNichtEntgegen .sonst = false ∧ ortStehtNichtEntgegen .sonderbestattungsanlage = true ∧
-    teilascheZulaessig false true 10 2000 = true := by decide
+    entnahmeZulaessig ⟨2026, 3, 1⟩ false true true .ja 10 2000 false = some .ja := by decide
 
 open NOeBestG.Bestimmung in
 /-- **Frage:** Sie leben in Niederösterreich, Ihr Vater hat nichts verfügt. Er hatte eine Lebensgefährtin, Sie sind sein Kind.

@@ -1,4 +1,5 @@
 import AustrianLawLean.Krankenanstalten.Kostenbeitrag
+import AustrianLawLean.Krankenanstalten.Anstaltsart
 
 /-!
 # Steiermärkisches Krankenanstaltengesetz 2012: Kostenbeitrag je Verpflegstag (§ 74 StKAG)
@@ -22,6 +23,9 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026 (Gesetzesnummer 20000106): �
   (Pflegegebührenersätze) bzw. LKF-Gebühren und den Kostenbeitrag nach § 74 für diesen Tag.“
 * **§ 82 Abs 2:** Fremde Staatsangehörige, für die Abs 1a nicht gilt, zahlen statt der Gebühren ‚sowie
   Kostenbeiträge‘ die tatsächlichen Behandlungskosten, mit Ausnahmen (Eingabe `behandlungskostenStattBeitrag`).
+
+**Öffentlich oder privat:** § 74 steht bei den öffentlichen Anstalten; für gemeinnützige private gilt er nach § 105 Z 5
+(`LST40025308`), für private ohne Gemeinnützigkeit nennt § 105 ihn nicht. Dort gibt `betrag` `offen`.
 
 **Betrag:** Die 3,63 Euro sind der Ausgangsbetrag; § 74 Abs 3 valorisiert ihn jährlich. Für 2026 gilt die
 Verordnung LGBl. Nr. 122/2025 (§ 1: ‚beträgt 10,30 Euro pro Verpflegstag ab 1. Jänner 2026‘). Sie nennt kein
@@ -88,6 +92,7 @@ namespace AustrianLawLean.StKAG.Kostenbeitrag
 
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Krankenanstalten.Kostenbeitrag
+open AustrianLawLean.Krankenanstalten
 
 /-- Der kundgemachte Betrag je Verpflegstag in Cent nach Jahr (LGBl. Nr. 122/2025 für 2026).
 @key 20000106/p74/abs3 -/
@@ -102,6 +107,7 @@ def hoechstdauer : Nat := 28
 /-- Die Voraussetzungen nach § 74 Abs 1 Satz 1.
 @key 20000106/p74/abs1/satz1 -/
 structure Pflicht where
+  art : Anstaltsart
   sozialversichert : Bool
   allgemeineKlasse : Bool
   /-- Gebührenersätze zur Gänze durch einen Sozialversicherungsträger. -/
@@ -163,14 +169,19 @@ def verpflegstage (auf ab : Nat) (innerhalb24h : Bool) : Option Nat :=
 @nicht-modelliert 20000106/p74/abs5: weiterer Beitrag von 1,45 Euro, nicht Teil des Kostenbeitrags nach Abs 1.
 @nicht-modelliert 20000106/p74/abs6: weiterer Beitrag von 0,73 Euro, nicht Teil des Kostenbeitrags nach Abs 1. -/
 def betrag (jahr : Nat) (p : Pflicht) (a : Ausnahmen) (minderjaehrig : Bool) (tage vorher : Nat) : Beitrag :=
-  Krankenanstalten.Kostenbeitrag.betrag (satzCent jahr) hoechstdauer
+  let b := Krankenanstalten.Kostenbeitrag.betrag (satzCent jahr) hoechstdauer
     { tage := tage, vorher := vorher, pflichtig := p.pflichtig, minderjaehrig := minderjaehrig,
       befreit := a.befreit }
+  if p.art == .privat && b != .keinBetragErfasst then .offen else b
 
 /-- 2026 ergibt kein Aufruf mehr als 288,40 Euro. -/
 theorem stmk_hoechstens_2026 (p : Pflicht) (a : Ausnahmen) (m : Bool) (tage vorher c : Nat)
     (h : betrag 2026 p a m tage vorher = .cent c) : c ≤ 28840 := by
-  unfold betrag Krankenanstalten.Kostenbeitrag.betrag at h
+  unfold betrag at h
+  simp only at h
+  split at h
+  · cases h
+  unfold Krankenanstalten.Kostenbeitrag.betrag at h
   simp only [satzCent] at h
   split at h
   · cases h; omega
@@ -185,7 +196,7 @@ theorem stmk_hoechstens_2026 (p : Pflicht) (a : Ausnahmen) (m : Bool) (tage vorh
       omega
 
 /-- Musterfälle nur für die Beispiele. -/
-def musterPflicht : Pflicht := ⟨true, true, true, false, false⟩
+def musterPflicht : Pflicht := ⟨.oeffentlich, true, true, true, false, false⟩
 def musterAusnahmen : Ausnahmen := ⟨false, false, false, false, false, .nein⟩
 
 example : betrag 2026 musterPflicht musterAusnahmen false 40 0 = .cent 28840 := by decide
@@ -216,6 +227,9 @@ example : betrag 2026 musterPflicht { musterAusnahmen with mutterschaft := true 
 example : betrag 2026 musterPflicht { musterAusnahmen with organspende := true } false 3 0 = .cent 0 := by decide
 example : betrag 2026 musterPflicht { musterAusnahmen with einkommenBisRichtsatz := true } false 3 0 = .cent 0 := by
   decide
+example : betrag 2026 { musterPflicht with art := .privatGemeinnuetzig } musterAusnahmen false 3 0 = .cent 3090 := by decide
+example : betrag 2026 { musterPflicht with art := .privat } musterAusnahmen false 3 0 = .offen := by decide
+example : betrag 2027 { musterPflicht with art := .privat } musterAusnahmen false 3 0 = .keinBetragErfasst := by decide
 example : verpflegstage 10 11 true = some 1 := by decide
 example : verpflegstage 10 11 false = some 2 := by decide
 example : verpflegstage 10 10 true = some 1 := by decide

@@ -31,8 +31,41 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean",
+        "AustrianLawLean/Fragen/BestattungLaender.lean",
         "AustrianLawLean/StmkLBG/Angehoerige.lean",
-        "AustrianLawLean/Fragen/BestattungLaender.lean"
+        "AustrianLawLean/StmkLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000024",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LST40000217",
+      "hash": "sha256:169babcefecb3c7c9cecb4f3434e6dc8bc28e31b922ac2f54bb46fa78689be86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000024",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LST40000222",
+      "hash": "sha256:63671927762bc24824948e8de4d97be73b7e16cc1a70dff5b02928f0af2faf57",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Grab.lean",
+        "AustrianLawLean/StmkLBG/Strafen.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
       ]
     },
     {
@@ -46,9 +79,260 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/StmkLBG/Urne.lean"
+        "AustrianLawLean/StmkLBG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
       ],
       "notiz": "Abs 3 und 5: Urne außerhalb, Vergraben und Verstreuen"
+    },
+    {
+      "kurz": "StLBG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000024",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LST40000230",
+      "hash": "sha256:20e11a5ea60f95fb677ccc405c75bc2e2af75c48d6c4712e9502b74af1a46bee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000024",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LST40000231",
+      "hash": "sha256:6e522cc9d8cca6e138b7f07c8bc831946ed218f8fca2f94a6c23a32499f3a128",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Grab.lean",
+        "AustrianLawLean/StmkLBG/Totenbeschau.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000024",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LST40000233",
+      "hash": "sha256:e7584e4a410ff8292d14f5d73432f2524db97dab4cbc4be3b70cb7026eede03e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000024",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LST40014881",
+      "hash": "sha256:261a75ab336dc9a3b6960791caaf2a83a23f9e0c6cf188ee2ec74b1da17ab657",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000024",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LST40035727",
+      "hash": "sha256:4ff9a6d110ce92d0bca5daec5bb816c1f45130788f259d13df1cd910fe0f2588",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ],
+      "historisch": [
+        "LST40014883"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000024",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LST40000239",
+      "hash": "sha256:df10388117f78053cf43347fc58d65bd3b9ffa734c89b42d57f09ada8152e969",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000024",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LST40035729",
+      "hash": "sha256:45de23fa13e3ed18fd597fd501936cf41d7cca322359055dc717c8e91de58d10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ],
+      "historisch": [
+        "LST40000242"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000024",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LST40014884",
+      "hash": "sha256:bab4c1d04fcc958a2915d2464e3e8ef1a98609504d4cff16e2d939d5751ea771",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Strafen.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ],
+      "historisch": [
+        "LST40000244"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000024",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40024260",
+      "hash": "sha256:c97db3f28ae5ca73a5e60de3987db64f5227a4be82b501e0093712d682ced6b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Totenbeschau.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000024",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40022811",
+      "hash": "sha256:e1c6ce7c7aac5866796ac7e93b03851815be812aba90c45616917d895706d0c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Totenbeschau.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000024",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40000209",
+      "hash": "sha256:4fd24db5e61681e7ca10fbd9bef30abaac1453f10ef0b5186600050a7e7c0d7c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Totenbeschau.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000024",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LST40000210",
+      "hash": "sha256:08a7fad3fef1e71df746cfc38508b83a50791888555447a86642e64e5a8d7327",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Totenbeschau.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000024",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LST40014879",
+      "hash": "sha256:63657421223bfcd035bbf2cb75be061477410d445dd1dbf25a54ac752a29673e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Totenbeschau.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000024",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LST40000214",
+      "hash": "sha256:8a767ac03baf7df941d7b047cab1e887bbd1fa100173a44fbd806adb123f63f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Totenbeschau.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000024",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LST40000219",
+      "hash": "sha256:cf134f2d3ec78ddf61013f7405f57e834cc4f1688f185353fceba3ba624dfc67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Totenbeschau.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000024",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LST40000226",
+      "hash": "sha256:a3c26d483e192211531eba6b55b4af0ce6462d2c323343b5f6c3716b70b05e87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Totenbeschau.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ]
     }
   ]
 }
