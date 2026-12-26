@@ -75,3 +75,7 @@ Nicht verwendet: RS0051897 (Sozialvergleich), RS0116025 (Lohngleichheit). VwGH u
 
 * Kein Gate und kein Vollbau (Vorgabe des Auftrags); `verify/ApiIndex.lean` braucht den Vollbau und lief nicht.
 * EuGH C-62/99, C-440/00, C-349/01 nicht selbst geladen; C-440/00 nur über RS0121875.
+
+## Gate
+
+Volles Gate am 26. Dezember 2026 auf `f190cab24`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
