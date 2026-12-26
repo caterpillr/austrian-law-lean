@@ -15,7 +15,7 @@ Branch `arbvg-4`, 26. Dezember 2026. Kein Gate und kein Vollbau (Auftrag); einze
 | `ArbVG.EuropaGeltung171` | 171, 172 | Schwellen, Durchschnitt, zentrale Leitung, Reichweite, § 172 | – |
 | `Fragen.TendenzbetriebUndSchlichtung` | – | 8 Fragen | – |
 
-`stellen.py --streng`: 112/112 Absätze, 250/250 Sätze zugeordnet, 0 Fehler, 0 Warnungen. Die Gründe zu jedem `@nicht-modelliert` stehen beim Vermerk.
+`stellen.py --streng`: 0 Fehler (16 Warnungen aus `BAO`). Die Gründe zu jedem `@nicht-modelliert` stehen beim Vermerk.
 
 ## Geänderte veröffentlichte Ergebnisse
 
@@ -27,6 +27,12 @@ Geänderte Signaturen von Sätzen (Voraussetzung „Fristbeginn nicht vor dem 30
 `anfechtung_zugang_mono` (alle `ArbVG.KuendigungsverfahrenAllaussagen`), `Alltagsfristen.Uebersicht.wirkt_anfechtung`. Neu: `coronaFristEnde`, `anfechtungsfristAb`,
 `coronaFristEnde_nach_hemmung`, `anfechtungsfristAb_nach_hemmung`, `coronaFristEnde_grenzen`. `Kuendigungsanfechtung` rechnet die Hemmung nicht; das steht jetzt unter
 „Nicht modelliert“. `Wahlrecht` rechnet kein Ende der Tätigkeitsdauer, also kein Widerspruch zu § 170 Abs 1.
+
+Nach dem Review geändert: `arbvgBefristetesEnde` (Betriebsart und zwei Merkmale in `Befristung`), `arbvgNebenstaetteEigenerBetrieb` (Einwohnerzahl, `Option`),
+`arbvgSenderanlageIstBetrieb` (Eingaben), `arbvgHausBetriebsrat` und `arbvgKvFaehigkeitAlt` (neue Eingabe, `Option`), `arbvgZjvrSitze` (Los), `arbvgWahlvorstand`,
+`arbvgSchiedsspruchZulaessig` (je Streitteil), `arbvgVerfolgbar` (jetzt `arbvgAntragsErfordernisErfuellt` mit Aufgabetag), `arbvgAltaktGilt` (Wertungen),
+`arbvgErnennungOrdnungsgemaess` (jetzt `arbvgErnennungNachAnhoerung`). Entfernt: `arbvgCovidEnde`, `arbvgSchlichtungWirkung`, `arbvgEntscheidungNoetig`,
+`arbvgZustaendigkeiten`. Einzelheiten im Abschnitt ‚Erledigung‘ des Reviews.
 
 ## Wortvergleich (Stelle und tragende Worte)
 
@@ -66,6 +72,8 @@ Keine Spannung als eigener Eintrag; die offenen Wortlautfragen stehen je Kopf un
 `kernlogik.py`, `module_erzeugen.py --pruefen` grün. Gate: nicht gelaufen.
 
 ## Mutation
+
+Stand vor dem Review; die Nachprüfung der geänderten Funktionen steht im Abschnitt ‚Erledigung‘ des Reviews.
 
 `mutiere.py -j 1` über die sieben neuen Module und `Kuendigungsverfahren` (zweiter Lauf, nach Ergänzung der Grenzfälle):
 

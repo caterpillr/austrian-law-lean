@@ -170,3 +170,49 @@ Die Module geben die Fassung vom 26. 12. 2026 wieder; `coronaFristEnde` rechnet 
 - OLG-Rechtsprechung nicht gezielt gesucht; VwGH zu §§ 132, 133, 134, 144, 146, 158, 171 nicht eigens abgefragt.
 - § 24 ASGG, TAG, ORF-Gesetz, § 56 VStG und §§ 82, 88a, 88b ArbVG (Verweisziele) nicht gelesen.
 - § 264 ArbVG (Inkrafttreten, Verordnungsermächtigung Abs 34) nicht gelesen.
+
+## Erledigung
+
+26. Dezember 2026, Bericht eines KI-Agenten der Maintainer. Jeder Befund wurde am Normtext nachgeprüft; alle tragen. Paket 2 und 3 sind im Zweig mitgebaut.
+
+| Befund | Erledigung |
+|---|---|
+| K1-1 | `Befristung` hat die Betriebsart (Theater, ORF); ‚berufsüblich‘ gilt nur für das Theater. `arbvg_befristung_faelle` zeigt den Unterschied. |
+| K1-2 | `arbvgAntragsErfordernisErfuellt` nimmt den Aufgabetag (`AVG.Fristen.rechtzeitigMitPostlauf`); Wortlautfrage gestrichen. |
+| K1-3 | `arbvgZjvrSitze` rechnet über `ArbVG.Wahlverfahren51.arbvgVerteilung`; bei 100 zu 100 Stimmen und fünf Sitzen entscheidet das Los. |
+| K2-1 | Antwort zum Forschungsinstitut nennt die eingeschränkten Auskunfts- und Beratungsrechte; § 108 im Satz. |
+| K2-2 | Befunde-Punkt neu; Kirchenbetriebe ausgenommen. |
+| K2-3 | 8 ObA 260/94 als Begründung des Berufungsgerichts gekennzeichnet (Volltext gelesen). |
+| K2-4 | `arbvgCovidEnde` entfernt; nur `ArbVG.Fortdauer62b.arbvgEnde2020`. Die Schwelle ‚nach dem 31. Oktober 2020‘ gilt nach Wortlaut; Gegenlesart im Kopf. |
+| K2-5 | `arbvgAltaktGilt` hat Zulässigkeit nach dem Betriebsrätegesetz und spätere Beendigung als Wertungen. |
+| K2-6 | Ohne Zentralbetriebsrat ist der Wahlvorstand `offen`. |
+| K2-7 | Einwohnerzahl als Eingabe; Straßenbahn in großen Städten ohne Antwort. |
+| K2-8 | Umbenannt auf das Antragserfordernis; der Doc sagt, dass ‚ja‘ keine Bestrafung bedeutet. |
+| K2-9 | `@key` zu § 144 Abs 4 durch `@nicht-modelliert` ersetzt. |
+| K3-1 | Falsche `@key` entfernt oder zu `@nicht-modelliert`; Dienstordnungen rechnet `arbvgAltaktGilt`. Zu § 170 Abs 2 siehe unten. |
+| K3-2 | Konstanten entfernt; `arbvgSenderanlageIstBetrieb` rechnet, `arbvgErnennungNachAnhoerung` heißt nach dem Geprüften. |
+| K3-3 | Lesart zur Wochenfrist samt Gegenlesart im Kopf; Doc zur Bedeutung von `ja`. |
+| K3-4 | `beispielKalender2020` steht in `ArbVG.Kuendigungsverfahren`; Enden 4. und 22. Mai 2020. |
+| K3-5 | Eingaben ergänzt; sonst keine Antwort. |
+| K3-6 | Je Streitteil ein Wahrheitswert. |
+| K3-7 | ORF mit Zweck nach Abs 1: § 110 ist `offen`, unter Spannungen genannt. |
+| K4-1 | RS0131798 bei § 133 Abs 6 (Normfeld des RIS geprüft). |
+| K4-2 | Alle acht Antworten neu: ohne Paragrafen, mit den fehlenden Voraussetzungen. |
+| K4-3 | Beide Befunde-Punkte neu, ohne Lean-Namen. |
+| K4-4 | Zeile in CORRECTIONS.md ergänzt. |
+| K4-5 | ECLI-Vorsatz; § 107 im Befund. |
+| Frage 2 | Vermerk in `ArbVG.Kuendigungsanfechtung` ergänzt. |
+
+**Abweichungen.** `coronaFristEnde` trägt keinen `@key` für § 170 Abs 2: Ein Schlüssel nähme `ArbVG.Kuendigungsverfahren` samt §§ 105 bis 107 und AVG §§ 32, 33 in die
+Satzabdeckung auf (72 Fehler in `stellen.py --streng`). Die Stelle ist über den Vermerk in `ArbVG.Fortdauer62b` zugeordnet. `site/fristen.md` hat keinen Satz zu
+§ 170 und blieb unverändert. Im Kopf von `ArbVG.Fortdauer62b` ist der Text angeglichen; `Konzernvertretung88a`, `Jugendvertretung124` und `Zentralorgane76` passen
+dazu und blieben unverändert. `arbvg_schiedsspruch_unterwerfung` hieß auch in Paket 3 so und heißt hier `arbvg_einigungsamt_schiedsspruch`.
+
+**Verordnung nach § 272 Abs 33.** RIS BgblAuth, Suchworte ‚170 Arbeitsverfassungsgesetz‘: 31 Treffer; Titel ‚Arbeitsverfassungsgesetz‘ von 1. März bis 31. Dezember
+2020: 3 Treffer. Keine Verordnung zu § 170 Abs 2 gefunden. Rund 10 RIS-Abrufe, davon 1 Entscheidungstext.
+
+**Mutation** (`mutiere.py -j 1`, nur neue und geänderte Funktionen): 77 Mutanten, 72 gültig, 70 getötet, 2 überlebt. Die Überlebenden sind gleichwertig
+(Datumsvergleich bei gleichen Daten in `arbvgBefristetesEnde`; vertauschte Argumente der symmetrischen Verknüpfung in `anwendung`). `arbvgZjvrSitze` hat keinen
+gültigen Mutanten (reiner Aufruf; `arbvg_zjvr_wahl` prüft Ergebnisse mit und ohne Los).
+
+**Offen.** Kein Gate, kein Vollbau, keine Linkprüfung. Feiertage 2020 nicht gegen das Feiertagsruhegesetz geprüft.
