@@ -49,22 +49,24 @@ verbrauchen, nachdem sie ihn schriftlich aufgefordert hat. Darf sie das?
 theorem frage_sbg_anordnung :
     SbgGVBG.Verbrauch.anordnungZulaessig ⟨2027, 1, 1⟩ true true true .ja 120 40 40 true = some .nein := by decide
 
-/-- **Frage:** Eine Salzburger Gemeinde bezahlte eine Ausbildung für 6 000 Euro (über der gesetzlichen Schwelle, Ersatz vorher
-vereinbart). Die Bedienstete kündigt selbst nach zwei vollen Jahren seit dem Abschluss. Muss sie etwas ersetzen?
+/-- **Frage:** Eine Salzburger Gemeinde bezahlte eine Ausbildung für 6 000 Euro (über der gesetzlichen Schwelle; vorher war der
+volle Ersatz vereinbart). Die Bedienstete kündigt selbst, und das Dienstverhältnis endet genau 24 volle Monate nach dem Ende
+der Ausbildung. Muss sie etwas ersetzen?
 **Antwort:** Ja, die Hälfte, also 3 000 Euro (§ 114 Abs 5 Gem-VBG: je vollendetem Monat ein Achtundvierzigstel weniger). -/
 theorem frage_sbg_ausbildungskosten :
-    SbgGVBG.Aufloesung.ausbildungsErsatz ⟨2027, 1, 1⟩ true 600000 250000 24 .kuendigungBediensteter = some 300000 := by decide
+    SbgGVBG.Aufloesung.ausbildungsErsatz ⟨2027, 1, 1⟩ 600000 600000 250000 24 .kuendigungBediensteter = some 300000 := by
+  decide
 
 /-- **Frage:** Muss eine Salzburger Gemeinde, die erst am 50. Tag nach Bekanntwerden der Gründe kündigt, als verspätet gelten?
 **Antwort:** Offen. Binnen sechs Wochen ist die Kündigung jedenfalls rechtzeitig; dass eine spätere verspätet wäre, sagt § 116
 Abs 6 Gem-VBG nicht. -/
 theorem frage_sbg_spaete_kuendigung :
-    SbgGVBG.Aufloesung.rechtzeitigGekuendigt ⟨2027, 3, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 2, 20⟩ true = some .offen := by decide +kernel
+    SbgGVBG.Aufloesung.rechtzeitigGekuendigt ⟨2027, 2, 20⟩ ⟨2027, 1, 1⟩ ⟨2027, 2, 20⟩ true = some .offen := by decide +kernel
 
 /-- **Frage:** Ein Salzburger Gemeindebediensteter, für den das Gemeinde-Personalvertretungsgesetz gilt, bekommt am 4. Jänner
 2027 die Entlassung. Kann er sie am 12. April 2027 noch vor Gericht anfechten?
-**Antwort:** Nein, die Frist beträgt drei Monate ab Zugang (§ 119 Abs 6 Gem-VBG) und endet, weil der 4. April ein Sonntag und der
-5. April Ostermontag ist, am 6. April 2027. -/
+**Antwort:** Nein, die Frist beträgt drei Monate ab Zugang (§ 119 Abs 6 Gem-VBG). Weil der 4. April 2027 ein Sonntag ist, endet
+sie am Montag, 5. April 2027. -/
 theorem frage_sbg_anfechtung :
     SbgGVBG.Aufloesung.entlassungAnfechtbar (Grundlagen.Fristende.argKalender .nein) true ⟨2027, 1, 4⟩ ⟨2027, 4, 12⟩
       = some .nein := by decide +kernel

@@ -47,7 +47,7 @@ ununterbrochener Sonderurlaub von mehr als drei Monaten „bedarf der Zustimmung
 
 Die §§ 35 und 37 stehen in der seit dem 14. Oktober 2020 geltenden Fassung (§ 43 Abs 17 GVBG, LGBl. Nr. 90/2020, dort lit a
 des § 35 Abs 2 und § 37 Abs 5); die Funktionen dazu nehmen den Tag der Erklärung oder des Ereignisses als `stichtag` und geben
-davor `none`. § 30 gilt in dieser Fassung seit dem 1. März 2015. Die §§ 33 und 36 Abs 3 sind seit 1962 unverändert.
+davor `none`. Bei `urteilLoestAuf` zählt der Tag der Frage; `entlassungsFolge` hat kein Datum. § 30 gilt in dieser Fassung seit dem 1. März 2015. Die §§ 33 und 36 Abs 3 sind seit 1962 unverändert.
 
 ## Lesarten
 
@@ -56,6 +56,7 @@ davor `none`. § 30 gilt in dieser Fassung seit dem 1. März 2015. Die §§ 33 u
 * **Vorbehalt der Entlassung (lit a, c, e):** Kommt die Entlassung in Frage, trägt die Ziffer die Kündigung nicht.
 * **Entlassung als Kündigung (§ 33 Abs 3 Satz 2):** Ob die umgedeutete Kündigung die Form und Begründung des § 35 Abs 1 braucht,
   sagt der Satz nicht.
+* **Zehn Jahre (lit f):** `ununterbrocheneMonate` ist die Dauer beim Ausspruch der Kündigung („bereits … gedauert hat“).
 * **Sonderurlaub (Abs 2 und 4):** Abs 2 sagt „zu gewähren“, Abs 4 „darf nur gewährt werden“, wenn keine zwingenden
   Erfordernisse entgegenstehen; bei entgegenstehenden Erfordernissen gibt das Modell deshalb `offen`.
 
@@ -192,21 +193,23 @@ def austrittsgrund (stichtag : Datum) (dienstunfaehig gesundheitsschaden altersp
   if Datum.lt stichtag geltungsbeginn then none
   else some (if dienstunfaehig || gesundheitsschaden || alterspensionsanspruch then .ja else .offen)
 
-/-- § 30 Abs 2 und 4: noch zu gewährende Tage Sonderurlaub zur Pflege eines behinderten Kindes. `none` vor dem 1. März 2015
+/-- § 30 Abs 2 bis 4: auf Ansuchen noch zu gewährende Tage (höchstens fünf je Jahr und höchstens die dem Anlass angemessene
+Dauer `angemesseneTage`): Sonderurlaub zur Pflege eines behinderten Kindes. `none` vor dem 1. März 2015
 oder wenn zwingende dienstliche Erfordernisse entgegenstehen oder das offen ist (siehe Lesarten). Ohne gemeinsamen Haushalt
 oder erhöhte Familienbeihilfe 0. -/
-def sonderurlaubKind (stichtag : Datum) (gemeinsamerHaushalt erhoehteBeihilfe : Bool) (verbraucht : Nat)
-    (zwingendeErfordernisse : Wertung) : Option Nat :=
+def sonderurlaubKind (stichtag : Datum) (ansuchen gemeinsamerHaushalt erhoehteBeihilfe : Bool)
+    (verbraucht angemesseneTage : Nat) (zwingendeErfordernisse : Wertung) : Option Nat :=
   if Datum.lt stichtag ⟨2015, 3, 1⟩ then none
-  else if !(gemeinsamerHaushalt && erhoehteBeihilfe) then some 0
+  else if !(ansuchen && gemeinsamerHaushalt && erhoehteBeihilfe) then some 0
   else match zwingendeErfordernisse with
-    | .nein => some (5 - verbraucht)
+    | .nein => some (min angemesseneTage (5 - verbraucht))
     | _ => none
 
-/-- § 30 Abs 5: Braucht ein ununterbrochener Sonderurlaub die Zustimmung des Gemeinderates? `endeZulaessig` ist der letzte Tag
-der ersten drei Monate ab `beginn` (Monatsrechnung). -/
-def brauchtGemeinderat (beginn ende : Datum) : Bool :=
-  Datum.lt (Datum.vortag (Datum.plusMonate beginn 3)) ende
+/-- § 30 Abs 5: Braucht ein ununterbrochener Sonderurlaub vom `beginn` bis `ende` die Zustimmung des Gemeinderates (mehr als
+drei Monate, Monatsrechnung)? `none` vor dem 1. März 2015. -/
+def brauchtGemeinderat (beginn ende : Datum) : Option Bool :=
+  if Datum.lt beginn ⟨2015, 3, 1⟩ then none
+  else some (Datum.lt (Datum.vortag (Datum.plusMonate beginn 3)) ende)
 
 /-! ## Sätze -/
 
@@ -291,14 +294,20 @@ theorem stmk_austritt :
 
 /-- § 30 Abs 2 und 4: bis fünf Arbeitstage je Jahr; bei entgegenstehenden Erfordernissen offen. -/
 theorem stmk_sonderurlaub :
-    sonderurlaubKind ⟨2027, 1, 1⟩ true true 0 .nein = some 5 ∧ sonderurlaubKind ⟨2027, 1, 1⟩ true true 3 .nein = some 2 ∧
-    sonderurlaubKind ⟨2027, 1, 1⟩ false true 0 .nein = some 0 ∧ sonderurlaubKind ⟨2027, 1, 1⟩ true false 0 .nein = some 0 ∧
-    sonderurlaubKind ⟨2027, 1, 1⟩ true true 0 .ja = none ∧ sonderurlaubKind ⟨2015, 2, 28⟩ true true 0 .nein = none := by
+    sonderurlaubKind ⟨2027, 1, 1⟩ true true true 0 5 .nein = some 5 ∧
+    sonderurlaubKind ⟨2027, 1, 1⟩ true true true 3 5 .nein = some 2 ∧
+    sonderurlaubKind ⟨2027, 1, 1⟩ true true true 0 1 .nein = some 1 ∧
+    sonderurlaubKind ⟨2027, 1, 1⟩ false true true 0 5 .nein = some 0 ∧
+    sonderurlaubKind ⟨2027, 1, 1⟩ true false true 0 5 .nein = some 0 ∧
+    sonderurlaubKind ⟨2027, 1, 1⟩ true true false 0 5 .nein = some 0 ∧
+    sonderurlaubKind ⟨2027, 1, 1⟩ true true true 0 5 .ja = none ∧
+    sonderurlaubKind ⟨2015, 2, 28⟩ true true true 0 5 .nein = none := by
   decide
 
 /-- § 30 Abs 5: drei Monate ab dem 1. Jänner reichen bis 31. März; der 1. April braucht den Gemeinderat. -/
 theorem stmk_gemeinderat_grenze :
-    brauchtGemeinderat ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ = false ∧ brauchtGemeinderat ⟨2027, 1, 1⟩ ⟨2027, 4, 1⟩ = true := by
+    brauchtGemeinderat ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ = some false ∧
+    brauchtGemeinderat ⟨2027, 1, 1⟩ ⟨2027, 4, 1⟩ = some true ∧ brauchtGemeinderat ⟨2015, 2, 28⟩ ⟨2015, 3, 1⟩ = none := by
   decide
 
 end AustrianLawLean.StmkGVBG.Aufloesung
