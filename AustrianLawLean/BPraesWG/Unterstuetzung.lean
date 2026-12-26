@@ -181,7 +181,7 @@ structure Ausland where
   /-- die Vertretungsbehörde hat die eigenhändige Unterschrift bestätigt (Abs 6) -/
   vertretungBestaetigt : Bool
 
-/-- § 7 Abs 4 und 6: Gilt die Erklärung als Unterstützung? Fehlt eine Voraussetzung des Abs 4: `nein`. Fehlt nur die
+/-- § 7 Abs 4 und 6, nach geltendem Text: Gilt die Erklärung als Unterstützung? Fehlt eine Voraussetzung des Abs 4: `nein`. Fehlt nur die
     Bestätigung der Vertretungsbehörde, sagt der Text nicht, ob die Erklärung zählt (`offen`). -/
 def auslandZaehlt (u : Ausland) : Wertung :=
   if !(u.imAuslandWahlberechtigt && u.gemeindeBestaetigung && u.persoenlich && u.lichtbildausweis && u.unterschrieben) then
@@ -225,7 +225,7 @@ example : fehlendeZiffern ⟨true, true, true, 2⟩ = [] ∧ fehlendeZiffern ⟨
     Vorschlags nicht. -/
 def eigeneBestaetigungNoetig (istUnterstuetzer : Bool) : Bool := !istUnterstuetzer
 
-/-- § 8 Abs 2: Wer vertritt? `gehindert` nennt Vertreter und dann die Stellvertreter in der Reihenfolge ihrer
+/-- § 8 Abs 2, nach geltendem Text: Wer vertritt? `gehindert` nennt Vertreter und dann die Stellvertreter in der Reihenfolge ihrer
     Nominierung; `none`: alle gehindert (nicht geregelt). -/
 def vertretung : List Bool → Option Nat
   | [] => none
@@ -247,22 +247,26 @@ example : vertretung [false, false] = some 0 ∧ vertretung [true, true, false] 
 
 /-! ## Tod, Verzicht und Verlust der Wählbarkeit (§ 8 Abs 4 und 5) -/
 
-/-- § 8 Abs 4: Ist wegen Todes eines Wahlwerbers zu verschieben? Stirbt er nach dem 37. Tag vor dem Wahltag, 17 Uhr: ja.
-    Davor regelt Abs 4 nichts (`none`). Tage vor dem Wahltag, Uhrzeit in Minuten nach Mitternacht. -/
+/-- § 8 Abs 4, nach geltendem Text: Ist wegen Todes eines Wahlwerbers zu verschieben? Stirbt er nach dem 37. Tag vor dem
+    Wahltag, 17 Uhr: ja. Davor regelt Abs 4 nichts (`none`); ebenso bei einer Uhrzeit, die es nicht gibt. Tage vor dem
+    Wahltag, Uhrzeit in Minuten nach Mitternacht. -/
 def verschiebenWegenTodes (tageVorWahltag minute : Nat) : Option Bool :=
-  if tageVorWahltag < 37 ∨ (tageVorWahltag = 37 ∧ 1020 < minute) then some true else none
+  if minute < 1440 ∧ (tageVorWahltag < 37 ∨ (tageVorWahltag = 37 ∧ 1020 < minute)) then some true else none
 
 example : verschiebenWegenTodes 37 1020 = none ∧ verschiebenWegenTodes 37 1021 = some true ∧
-    verschiebenWegenTodes 36 0 = some true ∧ verschiebenWegenTodes 38 1439 = none := by
+    verschiebenWegenTodes 36 0 = some true ∧ verschiebenWegenTodes 38 1439 = none ∧
+    verschiebenWegenTodes 36 1440 = none := by
   decide
 
-/-- § 8 Abs 4: Sind Befugnis und Zahl für einen neuen Vorschlag erfüllt? Nur der Vertreter des früheren Vorschlags oder
+example : verschiebenWegenTodes 36 1439 = some true := by decide
+
+/-- § 8 Abs 4, nach geltendem Text: Sind Befugnis und Zahl für einen neuen Vorschlag erfüllt? Nur der Vertreter des früheren Vorschlags oder
     ein Stellvertreter, mit mindestens 6 000 Unterstützungen. Ob der Vorschlag sonst dem Gesetz entspricht, ist damit
     nicht gesagt. -/
 def neuerVorschlagBefugnisUndZahl (vertreterDesFrueheren : Bool) (unterstuetzungen : Nat) : Bool :=
   vertreterDesFrueheren && decide (6000 ≤ unterstuetzungen)
 
-/-- § 8 Abs 5: Sind Person, Frist und Zahl der Ergänzung nach Verzicht oder Verlust der Wählbarkeit erfüllt?
+/-- § 8 Abs 5, nach geltendem Text: Sind Person, Frist und Zahl der Ergänzung nach Verzicht oder Verlust der Wählbarkeit erfüllt?
     Spätestens am 34. Tag vor dem Wahltag, mit mindestens 6 000 Unterstützungen; die Angaben nach § 7 Abs 7 Z 1 und 2
     und die Bestätigungen nach Abs 8 sind nicht geprüft. -/
 def ergaenzungPersonFristZahl (vertreter : Bool) (tageVorWahltag unterstuetzungen : Nat) : Bool :=

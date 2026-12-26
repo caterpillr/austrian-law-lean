@@ -21,7 +21,7 @@ keinen Treffer.
 
 ## Geltungsbeginn
 
-Die Funktionen geben für Rechtsgeschäfte vor dem 1. Jänner 2022 `none`: Ab diesem Tag führt das RIS die geltende Fassung des
+Die Funktionen mit Stichtag geben für Rechtsgeschäfte vor dem 1. Jänner 2022 `none`: Ab diesem Tag führt das RIS die geltende Fassung des
 § 15; § 13 gilt seit 1. September 2012, §§ 6 und 7 seit 1. April 2004. Frühere Fassungen sind nicht modelliert.
 
 ## Lesarten
@@ -30,7 +30,13 @@ Die Funktionen geben für Rechtsgeschäfte vor dem 1. Jänner 2022 `none`: Ab di
 * Alle Funktionen setzen Rechtsgeschäfte unter Lebenden voraus (§ 13 Abs 1); Erbschaften sind nicht erfasst.
 * § 6 lit b („ihren satzungsmäßigen Sitz, ihre Hauptverwaltung oder ihre Hauptniederlassung nicht in Österreich haben“):
   Ob schon eines der drei im Ausland genügt oder alle drei dort liegen müssen, sagt der Text nicht eindeutig. Das Modell
-  entscheidet es nicht: Ob lit b zutrifft, ist Eingabe (`bindungInOesterreich`).
+  entscheidet es nicht: Ob lit b zutrifft, ist eine Wertung (`bindungInOesterreich`, `ja`, wenn lit b nicht zutrifft).
+  Lit b erfasst auch Vereine, Stiftungen und Fonds; lit d und e kommen daneben.
+* § 13 Abs 2 lit a: ‚land- oder forstwirtschaftliches Grundstück‘ steht vor beiden Halbsätzen (Agrarverfahren,
+  genannte Rechte). Die andere Gliederung lässt die genannten Rechte für jedes Grundstück frei; bei einem anderen
+  Grundstück ist das Ergebnis deshalb `offen`.
+* § 13 Abs 3 lit a spricht vom ‚Grundstückskauf‘, der Einleitungssatz vom ‚Rechtsgeschäft‘. Ob eine Schenkung oder
+  ein Tausch zur Arrondierung frei ist, entscheidet das Modell nicht (`offen`).
 * § 13 Abs 1 lit c meint den gewöhnlichen Bestandvertrag; gibt die Überlassung eine Stellung wie einem Eigentümer oder
   Dienstbarkeitsberechtigten, ist sie als `nutzungsrecht` (lit b) einzugeben, unabhängig von der Dauer.
 * § 15 Abs 1 lit e knüpft an den ‚Rechtserwerb‘, das Modell rechnet auch dort mit dem Vertragstag.
@@ -49,7 +55,7 @@ Die Funktionen geben für Rechtsgeschäfte vor dem 1. Jänner 2022 `none`: Ab di
 
 ## Nicht modelliert
 
-* § 13 Abs 2 lit a (Agrarverfahren, Dienstbarkeiten) nur als Eingabe; § 13 Abs 1 lit e bis g nur als Art.
+* § 13 Abs 2 lit a (Agrarverfahren, genannte Rechte) nur als Eingaben; § 13 Abs 1 lit e bis g nur als Art.
 * § 14 (Antrag und Fristen: `KGVG.Verfahren`), § 15 Abs 2, 4 und 5 (Verwendungszweck, Fristverlängerung).
 * Inhalt von EU-Recht und Staatsverträgen: Freiheit und Gleichstellung sind Eingaben (§ 7 Abs 2: Erklärung mit Nachweisen).
 * @nicht-modelliert p7/t1: Überschrift.
@@ -62,7 +68,7 @@ Die Funktionen geben für Rechtsgeschäfte vor dem 1. Jänner 2022 `none`: Ab di
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6, 7, 13, 15 K-GVG (Ausländer, Ausnahmen, Genehmigungsgründe) | `arrondierung`, `widmung_offen`
+-- Modultabelle: §§ 6, 7, 13, 15 K-GVG (Ausländer, Ausnahmen, Genehmigungsgründe) | `kgvg_sitz_im_ausland`, `arrondierung`, `widmung_offen`
 
 namespace AustrianLawLean.KGVG.Auslaender
 
@@ -74,30 +80,49 @@ def ab : Datum := ⟨2022, 1, 1⟩
 
 /-! ## Wer ist Ausländer (§§ 6 und 7) -/
 
-/-- § 6 lit a bis e; Anteile in Hundertstelprozent (5000 ist die Hälfte). -/
+/-- § 6 lit a bis e; Anteile in Hundertstelprozent (5000 ist die Hälfte). `bindungInOesterreich`: lit b trifft nicht zu
+(`ja`, wenn Sitz, Hauptverwaltung und Hauptniederlassung in Österreich liegen; `nein`, wenn keiner dort liegt; sonst
+siehe Lesarten). Sie gilt für juristische Personen und rechtsfähige Personengemeinschaften, also auch für Vereine,
+Stiftungen und Fonds. -/
 inductive Erwerber where
   | mensch (oesterreicher : Bool)
-  /-- lit b und c: juristische Person oder Personengemeinschaft. `bindungInOesterreich`: lit b trifft nicht zu
-  (sicher, wenn Sitz, Hauptverwaltung und Hauptniederlassung in Österreich liegen; sonst siehe Lesarten); `auslaendischeVerfuegungsmacht`: steht überwiegend in ausländischer Verfügungsmacht. -/
-  | gesellschaft (bindungInOesterreich : Bool) (auslaenderBeteiligung : Nat) (auslaendischeVerfuegungsmacht : Bool)
-  /-- lit d: Verein; Anteil der Ausländer an den ordentlichen, stimmberechtigten Mitgliedern. -/
-  | verein (auslaenderMitglieder : Nat)
-  /-- lit e: Stiftung oder Fonds; Anteil, der Ausländern zukommt. -/
-  | stiftung (auslaenderBeguenstigt : Nat)
+  /-- lit b und c: juristische Person oder Personengemeinschaft; `auslaendischeVerfuegungsmacht`: steht überwiegend in
+  ausländischer Verfügungsmacht. -/
+  | gesellschaft (bindungInOesterreich : Wertung) (auslaenderBeteiligung : Nat) (auslaendischeVerfuegungsmacht : Bool)
+  /-- lit b und d: Verein; Anteil der Ausländer an den ordentlichen, stimmberechtigten Mitgliedern. -/
+  | verein (bindungInOesterreich : Wertung) (auslaenderMitglieder : Nat)
+  /-- lit b und e: Stiftung oder Fonds; Anteil, der Ausländern zukommt. -/
+  | stiftung (bindungInOesterreich : Wertung) (auslaenderBeguenstigt : Nat)
   deriving DecidableEq, Repr
 
-/-- § 6: Ist der Erwerber Ausländer?
+/-- § 6: Ist der Erwerber Ausländer? Steht ein Tatbestand fest, ist das Ergebnis `ja`, auch wenn lit b offen ist.
     @key p6 -/
-def istAuslaender : Erwerber → Bool
-  | .mensch oe => !oe
-  | .gesellschaft bindung beteiligung macht => !bindung || decide (5000 < beteiligung) || macht
-  | .verein m => decide (5000 < m)
-  | .stiftung b => decide (5000 < b)
+def istAuslaender : Erwerber → Wertung
+  | .mensch oe => Wertung.ofBool (!oe)
+  | .gesellschaft bindung beteiligung macht =>
+    Wertung.oder (Wertung.nicht bindung) (Wertung.ofBool (decide (5000 < beteiligung) || macht))
+  | .verein bindung m => Wertung.oder (Wertung.nicht bindung) (Wertung.ofBool (decide (5000 < m)))
+  | .stiftung bindung b => Wertung.oder (Wertung.nicht bindung) (Wertung.ofBool (decide (5000 < b)))
 
-/-- § 6 lit c bis e: Genau die Hälfte macht noch nicht zum Ausländer. -/
-theorem haelfte_genuegt_nicht : istAuslaender (.gesellschaft true 5000 false) = false ∧ istAuslaender (.verein 5000) = false
-    ∧ istAuslaender (.stiftung 5000) = false ∧ istAuslaender (.gesellschaft true 5100 false) = true
-    ∧ istAuslaender (.gesellschaft true 0 true) = true ∧ istAuslaender (.gesellschaft false 0 false) = true := by decide
+/-- Sind die Anteile des Erwerbers möglich (höchstens 100 %)? -/
+def anteilMoeglich : Erwerber → Bool
+  | .mensch _ => true
+  | .gesellschaft _ a _ => decide (a ≤ 10000)
+  | .verein _ a => decide (a ≤ 10000)
+  | .stiftung _ a => decide (a ≤ 10000)
+
+/-- § 6 lit c bis e: Genau die Hälfte macht noch nicht zum Ausländer, etwas darüber schon. -/
+theorem kgvg_haelfte_genuegt_nicht : istAuslaender (.gesellschaft .ja 5000 false) = .nein
+    ∧ istAuslaender (.verein .ja 5000) = .nein ∧ istAuslaender (.stiftung .ja 5000) = .nein
+    ∧ istAuslaender (.gesellschaft .ja 5100 false) = .ja ∧ istAuslaender (.gesellschaft .ja 0 true) = .ja := by decide
+
+/-- § 6 lit b: Ein Verein, eine Stiftung oder eine Gesellschaft ohne Sitz, Verwaltung und Niederlassung in Österreich ist
+    Ausländer, auch ohne ein einziges ausländisches Mitglied (Verein mit Sitz in der Schweiz); ist lit b offen, bleibt es
+    offen.
+    @key p6/litb -/
+theorem kgvg_sitz_im_ausland : istAuslaender (.verein .nein 0) = .ja ∧ istAuslaender (.stiftung .nein 0) = .ja
+    ∧ istAuslaender (.gesellschaft .nein 0 false) = .ja ∧ istAuslaender (.verein .offen 0) = .offen
+    ∧ istAuslaender (.verein .offen 5100) = .ja := by decide
 
 /-- § 7 Abs 1 lit a bis e. -/
 inductive Freiheit where
@@ -151,9 +176,13 @@ inductive Art where
 
 /-- § 13 Abs 2 und 3: die Ausnahmen. -/
 structure Ausnahmen where
-  /-- lit a: Agrarverfahren oder ausschließlich Geh-, Fahr-, Leitungsrechte, Dienstbarkeiten an land- oder
-  forstwirtschaftlichem Grund. -/
-  agrarOderDienstbarkeit : Bool
+  /-- lit a: Das Geschäft bezieht sich auf ein land- oder forstwirtschaftliches Grundstück (§ 3). -/
+  landForstGrundstueck : Bool
+  /-- lit a: im Zuge eines Agrarverfahrens abgeschlossen oder genehmigt. -/
+  agrarverfahren : Bool
+  /-- lit a: betrifft ausschließlich Geh-, Fahr-, Bringungs- und Leitungsrechte, Feld-, Wald- und Weidedienstbarkeiten,
+  Forstnutzungsrechte (§ 477 ABGB) oder Gebäudedienstbarkeiten (§§ 475 f. ABGB). -/
+  nurGenannteRechte : Bool
   /-- lit b: §§ 13 und 15 Liegenschaftsteilungsgesetz. -/
   liegenschaftsteilung : Bool
   /-- lit c: zwischen Ehegatten, eingetragenen Partnern, Verwandten in gerader Linie und bis zum zweiten Grad der
@@ -166,8 +195,10 @@ structure Ausnahmen where
   erwirbt diesen Anteil in Hundertstelprozent; `none` sonst. -/
   gemeinsamMitInlaenderAnteil : Option Nat
   /-- Abs 3: Vergrößerung eines Ausländergrundstücks zur Arrondierung: genehmigungsfrei schon erworbene Fläche der letzten
-  zehn Jahre samt diesem Kauf in m², `none` ohne Arrondierungszweck. -/
+  zehn Jahre samt diesem Erwerb in m², `none` ohne Arrondierungszweck. -/
   arrondierungM2 : Option Nat
+  /-- Abs 3 lit a: Ist der Erwerb ein Kauf (und nicht etwa eine Schenkung oder ein Tausch)? -/
+  kauf : Bool
 
 /-- § 13 Abs 1 lit c: Ist diese Art an sich genehmigungsbedürftig? Bestand nur, wenn die Dauer drei Jahre übersteigt;
     bei unbestimmter Dauer sagt der Text das nicht (`offen`).
@@ -177,63 +208,120 @@ def artPflichtig : Art → Wertung
   | .bestand (some (m, t)) => if 36 < m || (m == 36 && 0 < t) then .ja else .nein
   | _ => .ja
 
+/-- § 13 Abs 2 lit a: Agrarverfahren oder genannte Rechte an einem land- oder forstwirtschaftlichen Grundstück (Lesart
+    siehe Kopf; genannte Rechte an anderem Grund: `offen`). -/
+def agrarausnahme (a : Ausnahmen) : Wertung :=
+  if a.landForstGrundstueck then Wertung.ofBool (a.agrarverfahren || a.nurGenannteRechte)
+  else if a.nurGenannteRechte then .offen else .nein
+
+/-- § 13 Abs 3: Arrondierung bis 500 m²; bei anderem Erwerb als Kauf `offen`. -/
+def arrondierungsausnahme (art : Art) (a : Ausnahmen) : Wertung :=
+  match art, a.arrondierungM2 with
+  | .eigentum, some m => if m ≤ 500 then (if a.kauf then .ja else .offen) else .nein
+  | _, _ => .nein
+
 /-- § 13 Abs 2 und 3: Ist das Geschäft ausgenommen?
     @key p13/abs2 -/
-def ausnahme (art : Art) (a : Ausnahmen) : Bool :=
-  a.agrarOderDienstbarkeit || a.liegenschaftsteilung || a.angehoerige
-  || (art == .eigentum && a.miteigentuemer)
-  || (art == .eigentum && (match a.gemeinsamMitInlaenderAnteil with | some p => decide (5000 ≤ p) | none => false))
-  || (art == .eigentum && (match a.arrondierungM2 with | some m => decide (m ≤ 500) | none => false))
+def ausnahme (art : Art) (a : Ausnahmen) : Wertung :=
+  Wertung.oder (agrarausnahme a)
+    (Wertung.oder
+      (Wertung.ofBool (a.liegenschaftsteilung || a.angehoerige
+        || (art == .eigentum && a.miteigentuemer)
+        || (art == .eigentum && (match a.gemeinsamMitInlaenderAnteil with | some p => decide (5000 ≤ p) | none => false))))
+      (arrondierungsausnahme art a))
 
-/-- § 13 Abs 3 lit b: 500 m² Grundstückskauf sind noch frei, 501 m² nicht, ein Baurecht gar nicht; beim gemeinsamen Erwerb
-    zählt ein Anteil ab 50 %.
+/-- Ein Erwerb ohne jede Ausnahme. -/
+def musterAusnahmen : Ausnahmen := ⟨false, false, false, false, false, false, none, none, true⟩
+
+/-- § 13 Abs 3 lit b: 500 m² Grundstückskauf sind noch frei, 501 m² nicht, ein Baurecht gar nicht; bei einer Schenkung
+    bleibt es offen. Beim gemeinsamen Erwerb zählt ein Anteil ab 50 %.
     @key p13/abs3 -/
-theorem arrondierung : ausnahme .eigentum ⟨false, false, false, false, none, some 500⟩ = true
-    ∧ ausnahme .eigentum ⟨false, false, false, false, none, some 501⟩ = false
-    ∧ ausnahme .baurecht ⟨false, false, false, false, none, some 500⟩ = false
-    ∧ ausnahme .eigentum ⟨false, false, false, false, some 5000, none⟩ = true
-    ∧ ausnahme .eigentum ⟨false, false, false, false, some 4999, none⟩ = false
-    ∧ ausnahme .baurecht ⟨false, false, false, false, some 5000, none⟩ = false
-    ∧ ausnahme .baurecht ⟨false, false, false, true, none, none⟩ = false := by decide
+theorem arrondierung : ausnahme .eigentum { musterAusnahmen with arrondierungM2 := some 500 } = .ja
+    ∧ ausnahme .eigentum { musterAusnahmen with arrondierungM2 := some 501 } = .nein
+    ∧ ausnahme .baurecht { musterAusnahmen with arrondierungM2 := some 500 } = .nein
+    ∧ ausnahme .eigentum { musterAusnahmen with arrondierungM2 := some 500, kauf := false } = .offen
+    ∧ ausnahme .eigentum { musterAusnahmen with arrondierungM2 := some 501, kauf := false } = .nein
+    ∧ ausnahme .eigentum { musterAusnahmen with gemeinsamMitInlaenderAnteil := some 5000 } = .ja
+    ∧ ausnahme .eigentum { musterAusnahmen with gemeinsamMitInlaenderAnteil := some 4999 } = .nein
+    ∧ ausnahme .baurecht { musterAusnahmen with gemeinsamMitInlaenderAnteil := some 5000 } = .nein
+    ∧ ausnahme .baurecht { musterAusnahmen with miteigentuemer := true } = .nein
+    ∧ ausnahme .eigentum { musterAusnahmen with miteigentuemer := true } = .ja := by decide
 
-/-- § 13 Abs 1: Braucht das Geschäft die Genehmigung der Bezirksverwaltungsbehörde? `none` vor dem Geltungsbeginn.
+/-- § 13 Abs 2 lit a: Die genannten Rechte befreien an land- oder forstwirtschaftlichem Grund; an anderem Grund ist es
+    nach der Gliederung offen, ein Agrarverfahren befreit nur an land- oder forstwirtschaftlichem.
+    @key p13/abs2 -/
+theorem agrarausnahme_grundstueck :
+    agrarausnahme { musterAusnahmen with landForstGrundstueck := true, nurGenannteRechte := true } = .ja
+    ∧ agrarausnahme { musterAusnahmen with landForstGrundstueck := true, agrarverfahren := true } = .ja
+    ∧ agrarausnahme { musterAusnahmen with nurGenannteRechte := true } = .offen
+    ∧ agrarausnahme { musterAusnahmen with agrarverfahren := true } = .nein
+    ∧ agrarausnahme musterAusnahmen = .nein := by decide
+
+/-- Sind alle Anteile möglich (höchstens 100 %)? -/
+def eingabeMoeglich (e : Erwerber) (a : Ausnahmen) : Bool :=
+  anteilMoeglich e && (match a.gemeinsamMitInlaenderAnteil with | some p => decide (p ≤ 10000) | none => true)
+
+/-- § 13 Abs 1: Braucht das Geschäft die Genehmigung der Bezirksverwaltungsbehörde? `none` vor dem Geltungsbeginn und
+    bei unmöglichen Anteilen (über 100 %).
     @key p13/abs1 -/
 def genehmigungNoetig (stichtag : Datum) (e : Erwerber) (g : Gleichstellung) (art : Art) (a : Ausnahmen) :
     Option Wertung :=
   if Datum.lt stichtag ab then none
-  else if !istAuslaender e || ausnahme art a then some .nein
-  else some (Wertung.und (artPflichtig art) (Wertung.nicht (gleichgestellt g)))
+  else if !eingabeMoeglich e a then none
+  else some (Wertung.und (istAuslaender e) (Wertung.und (Wertung.nicht (ausnahme art a))
+    (Wertung.und (artPflichtig art) (Wertung.nicht (gleichgestellt g)))))
 
-/-- Gleichgestellte, Inländer und Ausnahmen: nie eine Genehmigung. -/
-theorem frei_wenn (stichtag : Datum) (e : Erwerber) (g : Gleichstellung) (art : Art) (a : Ausnahmen)
-    (hs : Datum.lt stichtag ab = false) (h : istAuslaender e = false ∨ ausnahme art a = true ∨ gleichgestellt g = .ja) :
-    genehmigungNoetig stichtag e g art a = some .nein := by
-  unfold genehmigungNoetig
+/-- Gleichgestellte, Inländer und feststehende Ausnahmen: nie eine Genehmigung. -/
+theorem kgvg_frei_wenn (stichtag : Datum) (e : Erwerber) (g : Gleichstellung) (art : Art) (a : Ausnahmen)
+    (r : Wertung) (hr : genehmigungNoetig stichtag e g art a = some r)
+    (h : istAuslaender e = .nein ∨ ausnahme art a = .ja ∨ gleichgestellt g = .ja) : r = .nein := by
+  unfold genehmigungNoetig at hr
+  split at hr
+  · simp at hr
+  split at hr
+  · simp at hr
+  simp only [Option.some.injEq] at hr
+  subst hr
   rcases h with h | h | h
-  · simp [hs, h]
-  · simp [hs, h]
-  · simp only [hs, Bool.false_eq_true, ite_false, h]
-    split
-    · rfl
-    · unfold artPflichtig
-      split <;> (try split) <;> rfl
+  · rw [h]; rfl
+  · rw [h]; cases istAuslaender e <;> rfl
+  · rw [h]
+    cases istAuslaender e <;> cases ausnahme art a <;> cases artPflichtig art <;> rfl
 
-/-- Beispiel: Ein US-Bürger mietet drei Jahre (frei), einen Tag länger (pflichtig) oder auf unbestimmte Zeit (`offen`). -/
+/-- Beispiel: Ein US-Bürger mietet drei Jahre (frei), einen Tag länger (pflichtig) oder auf unbestimmte Zeit (`offen`);
+    Anteile über 100 % gibt es nicht. -/
 example : genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨false, none, false, .nein⟩ (.bestand (some (36, 0)))
-      ⟨false, false, false, false, none, none⟩ = some .nein
+      musterAusnahmen = some .nein
     ∧ genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨false, none, false, .nein⟩ (.bestand (some (36, 1)))
-      ⟨false, false, false, false, none, none⟩ = some .ja
+      musterAusnahmen = some .ja
     ∧ genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨false, none, false, .nein⟩ (.bestand none)
-      ⟨false, false, false, false, none, none⟩ = some .offen
-    ∧ genehmigungNoetig ⟨2021, 12, 31⟩ (.mensch false) ⟨false, none, false, .nein⟩ .eigentum
-      ⟨false, false, false, false, none, none⟩ = none
+      musterAusnahmen = some .offen
+    ∧ genehmigungNoetig ⟨2021, 12, 31⟩ (.mensch false) ⟨false, none, false, .nein⟩ .eigentum musterAusnahmen = none
     ∧ genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨true, some .arbeitnehmer, false, .nein⟩ .eigentum
-      ⟨false, false, false, false, none, none⟩ = some .nein := by decide +kernel
+      musterAusnahmen = some .nein
+    ∧ genehmigungNoetig ⟨2026, 3, 2⟩ (.verein .nein 0) ⟨false, none, false, .nein⟩ .eigentum musterAusnahmen = some .ja
+    ∧ genehmigungNoetig ⟨2026, 3, 2⟩ (.verein .ja 0) ⟨false, none, false, .nein⟩ .eigentum musterAusnahmen = some .nein
+    ∧ genehmigungNoetig ⟨2026, 3, 2⟩ (.verein .ja 10001) ⟨false, none, false, .nein⟩ .eigentum musterAusnahmen = none
+    ∧ genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨false, none, false, .nein⟩ .eigentum
+      { musterAusnahmen with gemeinsamMitInlaenderAnteil := some 10001 } = none := by decide +kernel
 
-/-- Beispiel zu `frei_wenn`. -/
-example : genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch true) ⟨false, none, false, .offen⟩ .eigentum
-    ⟨false, false, false, false, none, none⟩ = some .nein :=
-  frei_wenn _ _ _ _ _ (by decide +kernel) (Or.inl rfl)
+/-- Beispiel zu `kgvg_frei_wenn`. -/
+example : (Wertung.nein) = .nein :=
+  kgvg_frei_wenn ⟨2026, 3, 2⟩ (.mensch true) ⟨false, none, false, .offen⟩ .eigentum musterAusnahmen .nein
+    (by decide +kernel) (Or.inl rfl)
+
+/-- Grenzen: ein Hundertstelprozent über der Hälfte macht zum Ausländer; Anteile von 100 % gibt es, darüber nicht. -/
+example : istAuslaender (.gesellschaft .ja 5001 false) = .ja ∧ istAuslaender (.verein .ja 5001) = .ja
+    ∧ istAuslaender (.stiftung .ja 5001) = .ja
+    ∧ anteilMoeglich (.gesellschaft .ja 10000 false) = true ∧ anteilMoeglich (.gesellschaft .ja 10001 false) = false
+    ∧ anteilMoeglich (.verein .ja 10000) = true ∧ anteilMoeglich (.verein .ja 10001) = false
+    ∧ anteilMoeglich (.stiftung .ja 10000) = true ∧ anteilMoeglich (.stiftung .ja 10001) = false
+    ∧ eingabeMoeglich (.mensch false) { musterAusnahmen with gemeinsamMitInlaenderAnteil := some 10000 } = true
+    ∧ eingabeMoeglich (.mensch false) { musterAusnahmen with gemeinsamMitInlaenderAnteil := some 10001 } = false
+    ∧ ausnahme .eigentum { musterAusnahmen with liegenschaftsteilung := true } = .ja
+    ∧ ausnahme .eigentum { musterAusnahmen with angehoerige := true } = .ja
+    ∧ genehmigungNoetig ⟨2022, 1, 1⟩ (.mensch false) ⟨false, none, false, .nein⟩ .eigentum musterAusnahmen = some .ja := by
+  decide +kernel
 
 /-! ## Genehmigungsgründe (§ 15 Abs 1) -/
 
@@ -273,7 +361,8 @@ def freizeit (stichtag : Datum) (a : Antrag) : Wertung :=
   if a.freizeitMitSonderwidmung && fuenfJahre a.hauptwohnsitzSeit stichtag then a.bleibtImInland else .nein
 
 /-- § 15 Abs 1: Hat die Behörde zu genehmigen? Lesart 1: (a und b) oder c oder d oder e. Lesart 2: a und (b oder c oder
-    d oder e). Gehen sie verschieden aus: `offen`. `none` vor dem Geltungsbeginn.
+    d oder e). Gehen sie verschieden aus: `offen`. `nein` heißt: Aus Abs 1 folgt kein Anspruch auf Genehmigung. `none`
+    vor dem Geltungsbeginn.
     @key p15/abs1 -/
 def zuGenehmigen (stichtag : Datum) (a : Antrag) : Option Wertung :=
   if Datum.lt stichtag ab then none
@@ -304,7 +393,7 @@ def auflagenfristZulaessig (bebauungsfrist : Bool) (monate : Nat) : Bool :=
   decide (monate ≤ 120) && (!bebauungsfrist || decide (72 ≤ monate))
 
 /-- § 15 Abs 3: Höchstens zehn Jahre (120 Monate); die Bebauungsfrist mindestens sechs (72). -/
-theorem auflagenfrist_grenzen : auflagenfristZulaessig true 72 = true ∧ auflagenfristZulaessig true 71 = false
+theorem kgvg_auflagenfrist_grenzen : auflagenfristZulaessig true 72 = true ∧ auflagenfristZulaessig true 71 = false
     ∧ auflagenfristZulaessig true 120 = true ∧ auflagenfristZulaessig false 121 = false
     ∧ auflagenfristZulaessig false 24 = true := by decide
 

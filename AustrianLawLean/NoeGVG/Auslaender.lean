@@ -24,15 +24,16 @@ Zitate:
 
 ## Geltungsbeginn
 
-Die Funktionen geben für Verträge vor dem 7. Mai 2019 `none` (`Verfahren.novelle2019`, § 39 Abs 3: auf früher geschlossene
+Die Funktionen mit Stichtag geben für Verträge vor dem 7. Mai 2019 `none` (`Verfahren.novelle2019`, § 39 Abs 3: auf früher geschlossene
 Rechtsgeschäfte ist die frühere Fassung anzuwenden).
 
 ## Lesarten
 
 * „Überwiegend“ und „in der Mehrheit“ heißt mehr als die Hälfte.
 * Alle Funktionen setzen Rechtsgeschäfte unter Lebenden voraus (§ 17 Abs 1).
-* § 15 Z 2: Ohne die eidesstattliche Erklärung gegenüber dem Grundbuchsgericht (oder in der Vertragsurkunde) gilt die
-  Ausnahme nicht; das Modell verlangt beides, Freiheit und Erklärung.
+* § 3 Z 6 lit b erfasst auch Vereine, Stiftungen und Fonds mit Sitz im Ausland; lit d und e kommen daneben.
+* § 15 Z 2: Die Ausnahme verlangt die Ausübung der Freiheit, die Berufung darauf und die eidesstattliche Erklärung
+  gegenüber dem Grundbuchsgericht (oder in der Vertragsurkunde). Ob eine Freiheit ausgeübt wird, ist eine Wertung.
 * § 17 Abs 2: Ob derselbe wirtschaftliche Zweck erreicht wird, ist eine Wertung.
 
 ## Befunde
@@ -58,7 +59,7 @@ Rechtsgeschäfte ist die frühere Fassung anzuwenden).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3 Z 6, 15, 17, 19 NÖ GVG (Ausländer, Gleichstellung, Genehmigung) | `ohne_interesse_und_wohnsitz_nie`
+-- Modultabelle: §§ 3 Z 6, 15, 17, 19 NÖ GVG (Ausländer, Gleichstellung, Genehmigung) | `noegvg_sitz_im_ausland`, `ohne_interesse_und_wohnsitz_nie`
 
 namespace AustrianLawLean.NoeGVG.Auslaender
 
@@ -75,10 +76,11 @@ inductive Erwerber where
   | juristisch (sitzImAusland : Bool) (auslandsAnteile : Nat)
   /-- lit c: eingetragene Personengesellschaft. -/
   | personengesellschaft (auslandsVermoegen : Nat)
-  /-- lit d: Verein. -/
-  | verein (auslaendischeMitglieder : Nat)
-  /-- lit e: Stiftung oder Fonds; `auslaendischeVerwaltung`: Verwaltung ausschließlich oder überwiegend ausländisch. -/
-  | stiftung (auslandsBeguenstigt : Nat) (auslaendischeVerwaltung : Bool)
+  /-- lit b und d: Verein; `sitzImAusland`: satzungsgemäßer Sitz im Ausland. -/
+  | verein (sitzImAusland : Bool) (auslaendischeMitglieder : Nat)
+  /-- lit b und e: Stiftung oder Fonds; `auslaendischeVerwaltung`: Verwaltung ausschließlich oder überwiegend
+  ausländisch. -/
+  | stiftung (sitzImAusland : Bool) (auslandsBeguenstigt : Nat) (auslaendischeVerwaltung : Bool)
   deriving DecidableEq, Repr
 
 /-- § 3 Z 6: Ist der Erwerber eine ausländische Person?
@@ -87,14 +89,28 @@ def istAuslaendisch : Erwerber → Bool
   | .mensch oe => !oe
   | .juristisch sitz anteile => sitz || decide (5000 < anteile)
   | .personengesellschaft v => decide (5000 < v)
-  | .verein m => decide (5000 < m)
-  | .stiftung b verwaltung => decide (5000 < b) || verwaltung
+  | .verein sitz m => sitz || decide (5000 < m)
+  | .stiftung sitz b verwaltung => sitz || decide (5000 < b) || verwaltung
+
+/-- Sind die Anteile möglich (höchstens 100 %)? -/
+def anteilMoeglich : Erwerber → Bool
+  | .mensch _ => true
+  | .juristisch _ a => decide (a ≤ 10000)
+  | .personengesellschaft a => decide (a ≤ 10000)
+  | .verein _ a => decide (a ≤ 10000)
+  | .stiftung _ a _ => decide (a ≤ 10000)
 
 /-- § 3 Z 6 lit b bis e: Die Hälfte genügt nicht, eine überwiegend ausländische Verwaltung der Stiftung schon. -/
-theorem haelfte_genuegt_nicht : istAuslaendisch (.juristisch false 5000) = false
-    ∧ istAuslaendisch (.verein 5000) = false ∧ istAuslaendisch (.personengesellschaft 5000) = false
-    ∧ istAuslaendisch (.stiftung 5000 false) = false ∧ istAuslaendisch (.stiftung 0 true) = true
+theorem noegvg_haelfte_genuegt_nicht : istAuslaendisch (.juristisch false 5000) = false
+    ∧ istAuslaendisch (.verein false 5000) = false ∧ istAuslaendisch (.personengesellschaft 5000) = false
+    ∧ istAuslaendisch (.stiftung false 5000 false) = false ∧ istAuslaendisch (.stiftung false 0 true) = true
     ∧ istAuslaendisch (.juristisch false 5100) = true := by decide
+
+/-- § 3 Z 6 lit b: Ein Verein oder eine Stiftung mit Sitz im Ausland ist ausländisch, auch ohne ein einziges
+    ausländisches Mitglied (Verein mit Sitz in der Schweiz).
+    @key p3/z6 -/
+theorem noegvg_sitz_im_ausland : istAuslaendisch (.verein true 0) = true
+    ∧ istAuslaendisch (.stiftung true 0 false) = true ∧ istAuslaendisch (.verein false 0) = false := by decide
 
 /-! ## Gleichstellung (§ 15) -/
 
@@ -102,8 +118,9 @@ theorem haelfte_genuegt_nicht : istAuslaendisch (.juristisch false 5000) = false
 structure Gleichstellung where
   /-- Z 1: aufgrund des Völker- oder Gemeinschaftsrechts gleichgestellter Staatsangehöriger. -/
   staatsangehoerigGleichgestellt : Wertung
-  /-- Z 2: juristische Person, Personengesellschaft, Verein, Stiftung oder Fonds beruft sich auf Niederlassungs-,
-  Dienstleistungs- oder Kapitalverkehrsfreiheit. -/
+  /-- Z 2: Wird die Niederlassungs-, Dienstleistungs- oder Kapitalverkehrsfreiheit ausgeübt? -/
+  ausuebung : Wertung
+  /-- Z 2: juristische Person, Personengesellschaft, Verein, Stiftung oder Fonds beruft sich auf diese Freiheit. -/
   freiheitBerufen : Bool
   /-- Z 2: eidesstattliche Erklärung vor dem Grundbuchsgericht (oder in der Vertragsurkunde). -/
   erklaerung : Bool
@@ -112,12 +129,15 @@ structure Gleichstellung where
     @key p15 -/
 def gleichgestellt (mensch : Bool) (g : Gleichstellung) : Wertung :=
   if mensch then g.staatsangehoerigGleichgestellt
-  else if g.freiheitBerufen && g.erklaerung then .ja else .nein
+  else Wertung.und g.ausuebung (Wertung.ofBool (g.freiheitBerufen && g.erklaerung))
 
-/-- § 15 Z 2: Ohne Erklärung nützt die Berufung auf eine Freiheit nicht. -/
-theorem erklaerung_noetig (w : Wertung) : gleichgestellt false ⟨w, true, false⟩ = .nein
-    ∧ gleichgestellt false ⟨w, true, true⟩ = .ja ∧ gleichgestellt true ⟨w, false, false⟩ = w := by
-  simp [gleichgestellt]
+/-- § 15 Z 2: Ohne Erklärung oder ohne Ausübung nützt die Berufung auf eine Freiheit nicht; bei offener Ausübung bleibt
+    es offen. -/
+theorem noegvg_erklaerung_noetig (w : Wertung) : gleichgestellt false ⟨w, .ja, true, false⟩ = .nein
+    ∧ gleichgestellt false ⟨w, .ja, true, true⟩ = .ja ∧ gleichgestellt false ⟨w, .nein, true, true⟩ = .nein
+    ∧ gleichgestellt false ⟨w, .offen, true, true⟩ = .offen ∧ gleichgestellt false ⟨w, .ja, false, true⟩ = .nein
+    ∧ gleichgestellt true ⟨w, .nein, false, false⟩ = w := by
+  simp [gleichgestellt, Wertung.und, Wertung.ofBool]
 
 /-! ## Genehmigungspflicht (§§ 17, 18) -/
 
@@ -145,40 +165,62 @@ theorem umgehung (w : Wertung) : artPflichtig .anderes w = w ∧ artPflichtig .e
   exact ⟨rfl, rfl⟩
 
 /-- §§ 17 und 18: Braucht der Erwerb die Genehmigung der Landesregierung? `frei` sind die Ausnahmen des § 18
-    (`Verfahren.genehmigungsfrei18`); Z 4 (Liegenschaftsteilung) befreit nur die Übertragung von Eigentum. `stichtag` ist der Vertragstag; `none` vor dem 7. Mai 2019.
+    (`Verfahren.genehmigungsfrei18`); Z 4 (Liegenschaftsteilung) befreit nur die Übertragung von Eigentum. `stichtag` ist der Vertragstag; `none` vor dem 7. Mai 2019 und bei
+    unmöglichen Anteilen (über 100 %).
     @key p17/abs1 -/
 def genehmigungNoetig (stichtag : Datum) (e : Erwerber) (g : Gleichstellung) (art : Art) (derselbeZweck : Wertung)
     (verhaeltnis : Ausnahme18) : Option Wertung :=
   if Datum.lt stichtag novelle2019 then none
+  else if !anteilMoeglich e then none
   else if !istAuslaendisch e || genehmigungsfrei18 
       { verhaeltnis with stichtag := stichtag, liegenschaftsteilung := verhaeltnis.liegenschaftsteilung && art == .eigentum } then some .nein
   else some (Wertung.und (artPflichtig art derselbeZweck)
     (Wertung.nicht (gleichgestellt (match e with | .mensch _ => true | _ => false) g)))
 
 /-- Inländer und Ausnahmen nach § 18 brauchen nie eine Genehmigung. -/
-theorem frei_wenn (stichtag : Datum) (e : Erwerber) (g : Gleichstellung) (art : Art) (z : Wertung) (v : Ausnahme18)
-    (hs : Datum.lt stichtag novelle2019 = false) (h : istAuslaendisch e = false ∨ genehmigungsfrei18 
+theorem noegvg_frei_wenn (stichtag : Datum) (e : Erwerber) (g : Gleichstellung) (art : Art) (z : Wertung)
+    (v : Ausnahme18) (hs : Datum.lt stichtag novelle2019 = false) (hm : anteilMoeglich e = true) (h : istAuslaendisch e = false ∨ genehmigungsfrei18 
       { v with stichtag := stichtag, liegenschaftsteilung := v.liegenschaftsteilung && art == .eigentum } = true) :
     genehmigungNoetig stichtag e g art z v = some .nein := by
   unfold genehmigungNoetig
-  rcases h with h | h <;> simp [hs, h]
+  rcases h with h | h <;> simp [hs, hm, h]
 
 /-- Kein Verhältnis nach § 18. -/
 def fremd : Ausnahme18 := ⟨false, none, false, none, ⟨2026, 3, 2⟩, false, false, false⟩
 
 /-- Beispiel: Ein US-Bürger kauft ein Haus (Genehmigung), mietet gewöhnlich (keine) und kauft mit seiner österreichischen
     Ehefrau gemeinsam (keine). -/
-example : genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨.nein, false, false⟩ .eigentum .nein fremd = some .ja
-    ∧ genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨.nein, false, false⟩ .anderes .nein fremd = some .nein
-    ∧ genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨.nein, false, false⟩ .eigentum .nein
+example : genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨.nein, .nein, false, false⟩ .eigentum .nein fremd = some .ja
+    ∧ genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨.nein, .nein, false, false⟩ .anderes .nein fremd = some .nein
+    ∧ genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨.nein, .nein, false, false⟩ .eigentum .nein
         ⟨true, none, false, none, ⟨2026, 3, 2⟩, false, false, false⟩ = some .nein
-    ∧ genehmigungNoetig ⟨2019, 5, 6⟩ (.mensch false) ⟨.nein, false, false⟩ .eigentum .nein fremd = none
-    ∧ genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨.offen, false, false⟩ .eigentum .nein fremd = some .offen := by
+    ∧ genehmigungNoetig ⟨2019, 5, 6⟩ (.mensch false) ⟨.nein, .nein, false, false⟩ .eigentum .nein fremd = none
+    ∧ genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨.offen, .nein, false, false⟩ .eigentum .nein fremd = some .offen := by
   decide +kernel
 
 /-- Beispiel zu `frei_wenn`. -/
-example : genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch true) ⟨.offen, false, false⟩ .eigentum .offen fremd = some .nein :=
-  frei_wenn _ _ _ _ _ _ (by decide +kernel) (Or.inl rfl)
+example : genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch true) ⟨.offen, .nein, false, false⟩ .eigentum .offen fremd = some .nein :=
+  noegvg_frei_wenn _ _ _ _ _ _ (by decide +kernel) rfl (Or.inl rfl)
+
+/-- Ein Verein mit Sitz in der Schweiz ohne ausländische Mitglieder braucht die Genehmigung; Anteile über 100 % gibt es
+    nicht. -/
+example : genehmigungNoetig ⟨2026, 3, 2⟩ (.verein true 0) ⟨.nein, .nein, false, false⟩ .eigentum .nein fremd = some .ja
+    ∧ genehmigungNoetig ⟨2026, 3, 2⟩ (.verein false 10001) ⟨.nein, .nein, false, false⟩ .eigentum .nein fremd = none := by
+  decide +kernel
+
+/-- Grenzen: ein Hundertstelprozent über der Hälfte macht zur ausländischen Person; Anteile von 100 % gibt es, darüber
+    nicht. -/
+example : istAuslaendisch (.juristisch false 5001) = true ∧ istAuslaendisch (.personengesellschaft 5001) = true
+    ∧ istAuslaendisch (.verein false 5001) = true ∧ istAuslaendisch (.stiftung false 5001 false) = true
+    ∧ anteilMoeglich (.juristisch false 10000) = true ∧ anteilMoeglich (.juristisch false 10001) = false
+    ∧ anteilMoeglich (.personengesellschaft 10000) = true ∧ anteilMoeglich (.personengesellschaft 10001) = false
+    ∧ anteilMoeglich (.verein false 10000) = true ∧ anteilMoeglich (.verein false 10001) = false
+    ∧ anteilMoeglich (.stiftung false 10000 false) = true ∧ anteilMoeglich (.stiftung false 10001 false) = false := by
+  decide
+
+/-- Die Gleichstellung als Staatsangehöriger (§ 15 Z 1) nützt einem Verein nicht. -/
+example : genehmigungNoetig ⟨2026, 3, 2⟩ (.verein true 0) ⟨.ja, .nein, false, false⟩ .eigentum .nein fremd = some .ja := by
+  decide +kernel
 
 /-! ## Die Voraussetzung des § 19 Z 3 -/
 
@@ -199,9 +241,9 @@ example : keinHindernisParagraph19 ⟨.nein, 0, false, .nein, 9⟩ = .nein :=
   ohne_interesse_und_wohnsitz_nie _ rfl (by decide)
 
 /-- § 18 Abs 1 Z 4: Die Liegenschaftsteilung befreit die Übertragung von Eigentum, nicht das Baurecht. -/
-example : genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨.nein, false, false⟩ .eigentum .nein
+example : genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨.nein, .nein, false, false⟩ .eigentum .nein
         { fremd with liegenschaftsteilung := true } = some .nein
-    ∧ genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨.nein, false, false⟩ .baurecht .nein
+    ∧ genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨.nein, .nein, false, false⟩ .baurecht .nein
         { fremd with liegenschaftsteilung := true } = some .ja := by
   decide +kernel
 

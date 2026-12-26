@@ -30,7 +30,9 @@ Die Sätze richten sich nach dem Wahltag (Abs 3 Satz 3). Vor dem 1. Oktober 2011
 Vorfassung nennt 0,67 und 0,92 Euro; ihre Anmerkungen nennen die kundgemachten Sätze: ab 13. Juli 2017 (BGBl. II
 Nr. 188/2017) 0,75 und 1,03 Euro, ab 1. April 2022 (BGBl. II Nr. 131/2022) 0,84 und 1,15 Euro, ab 1. April 2023
 (BGBl. II Nr. 80/2023) 0,93 und 1,28 Euro. Ab 1. Jänner 2024 gelten 1,67 und 2,50 Euro. Die am 26. Dezember 2026
-abgerufene Fassung nennt keine Anpassung nach Abs 2; eine spätere Kundmachung geht dem Modell vor.
+abgerufene Fassung nennt keine Anpassung nach Abs 2; eine spätere Kundmachung geht dem Modell vor. `aenderungBeachtlich`
+und `neuerSatz` haben keinen Tag und rechnen nach dem geltenden Text (Index ab Jänner 2024); die Vorfassung rechnete
+ebenso, aber gegen den Index ab Jänner 2011.
 
 ## Rechtsprechung
 
@@ -99,17 +101,20 @@ def aenderungBeachtlich (basis aktuell : Nat) : Bool :=
   decide (10 * (aktuell - basis) > basis ∨ 10 * (basis - aktuell) > basis)
 
 /-- Abs 2: der neue Satz in Cent, gerundet (halbe Cent aufwärts, Lesart). Gerechnet wird vom geltenden Satz und der
-    zuletzt herangezogenen Indexzahl aus (Lesart); unter der Schwelle bleibt der Satz. -/
-def neuerSatz (alterSatz basis aktuell : Nat) : Nat :=
-  if aenderungBeachtlich basis aktuell then (2 * alterSatz * aktuell + basis) / (2 * basis) else alterSatz
+    zuletzt herangezogenen Indexzahl aus (Lesart); unter der Schwelle bleibt der Satz. Eine Indexzahl null gibt es
+    nicht (`none`). -/
+def neuerSatz (alterSatz basis aktuell : Nat) : Option Nat :=
+  if basis = 0 ∨ aktuell = 0 then none
+  else some (if aenderungBeachtlich basis aktuell then (2 * alterSatz * aktuell + basis) / (2 * basis) else alterSatz)
 
 /-- Die Schwelle ist erst überschritten, nicht schon erreicht. -/
 example : aenderungBeachtlich 1000 1100 = false ∧ aenderungBeachtlich 1000 1101 = true ∧
     aenderungBeachtlich 1000 900 = false ∧ aenderungBeachtlich 1000 899 = true := by
   decide
 
-example : neuerSatz 167 1000 1100 = 167 ∧ neuerSatz 167 1000 1101 = 184 ∧ neuerSatz 250 1000 899 = 225 ∧
-    neuerSatz 167 1000 1200 = 200 := by
+example : neuerSatz 167 1000 1100 = some 167 ∧ neuerSatz 167 1000 1101 = some 184 ∧
+    neuerSatz 250 1000 899 = some 225 ∧ neuerSatz 167 1000 1200 = some 200 ∧ neuerSatz 167 0 1200 = none ∧
+    neuerSatz 167 1000 0 = none := by
   decide
 
 /-! ## Zahlung (Abs 3) -/

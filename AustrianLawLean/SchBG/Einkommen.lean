@@ -43,7 +43,7 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-Geld in Cent. Jede Funktion nimmt das Schuljahr (Jahr seines Beginns) und gibt `none` für Schuljahre vor der
+Geld in Cent. Die Funktionen mit Schuljahr (Jahr seines Beginns) geben `none` für Schuljahre vor der
 modellierten Fassung. Als „Stichtag“ gilt der 1. September des Schuljahres. Die Jahresbeträge des § 4 Abs 4 stehen
 in der Anmerkung des RIS zu § 4: 5 944 Euro ab 1. 9. 2023 (BGBl. II Nr. 268/2023), 6 521 Euro ab 1. 9. 2024
 (BGBl. II Nr. 237/2024), 6 821 Euro ab 1. 9. 2025 (BGBl. II Nr. 181/2025), 7 005 Euro ab 1. 9. 2026
@@ -57,9 +57,13 @@ in der Anmerkung des RIS zu § 4: 5 944 Euro ab 1. 9. 2023 (BGBl. II Nr. 268/202
    Z 25, 27 und 28, oder nur Z 28. Die zweite rechnet `hinzurechnungZ1EngeLesart`; den Unterschied zeigt `enge_lesart_rechnet_einmalige_hinzu`. Die Ausnahme
    für Hilflosenzuschuss, Pflege- und Blindenleistungen steht nach „Z 3 lit. a“ und gilt im Modell nur dort.
 2. **§ 6 Z 3, Verlust:** Erhöht werden „Gewinne“; bei einem Verlust rechnet das Modell keine Erhöhung. Ein
-   Zehntel wird auf volle Cent abgerundet (das Gesetz sagt nichts zur Rundung).
-3. **§ 23a, „bis zu 620 €“:** Freibetrag (620 Euro bleiben außer Ansatz, der Rest zählt), nicht Freigrenze.
-4. **§ 4 Abs 4, „insgesamt“:** ein Höchstbetrag je Person und Jahr für Z 1 und Z 2 zusammen.
+   Zehntel wird auf volle Cent abgerundet (das Gesetz sagt nichts zur Rundung). Die Gegenlesart, die auch bei einem
+   Verlust ein Zehntel der Einkünfte ansetzt, rechnet `ausgleichVerlustLesart` (`verlust_lesart`).
+3. **§ 23a, „bis zu 620 €“:** Freibetrag (620 Euro bleiben außer Ansatz, der Rest zählt), nicht Freigrenze. § 67
+   Abs 1 EStG 1988 nennt seine 620 Euro selbst einen Freibetrag. Die Gegenlesart rechnet `keineEinkuenfteFreigrenze`
+   (`freigrenze_lesart`). Materialien zu § 23a wurden nicht gelesen.
+4. **§ 4 Abs 4, „insgesamt“:** ein Höchstbetrag je Person und Jahr für Z 1 und Z 2 zusammen. Die Gegenlesart mit
+   je einem Höchstbetrag für Z 1 und Z 2 rechnet `ausserBetrachtJeZiffer` (`insgesamt_lesart`).
 
 ## Rechtsprechung
 
@@ -302,6 +306,21 @@ example :
     ausserBetracht 2026 ⟨true, 0, 0, 500000⟩ = some 0 ∧
     ausserBetracht 2027 ⟨true, 1, 0, 0⟩ = none := by decide
 
+/-- Gegenlesart zu „insgesamt“: ein Höchstbetrag für die Ferialarbeit und ein eigener für die Stipendien. -/
+def ausserBetrachtJeZiffer (schuljahr : Nat) (z : Zuverdienst) : Option Nat :=
+  (hoechstbetragEuro schuljahr).map fun h =>
+    min (if z.schuelerOderStudent then z.ferial else 0) (h * 100) + min z.stipendienOhneGegenleistung (h * 100)
+
+/-- **Satz:** Die Lesarten zu „insgesamt“ unterscheiden sich, wenn beides zusammen über dem Höchstbetrag liegt. -/
+theorem insgesamt_lesart :
+    ausserBetracht 2026 ⟨true, 500000, 300000, 0⟩ = some 700500 ∧
+    ausserBetrachtJeZiffer 2026 ⟨true, 500000, 300000, 0⟩ = some 800000 := by decide
+
+/-- Die Gegenlesart deckelt jede Ziffer für sich und zählt Ferialarbeit nur bei Schülern und Studenten. -/
+example :
+    ausserBetrachtJeZiffer 2026 ⟨true, 800000, 800000, 0⟩ = some 1401000 ∧
+    ausserBetrachtJeZiffer 2026 ⟨false, 500000, 100000, 0⟩ = some 100000 := by decide
+
 /-! ## Hinzurechnungen (§ 5) -/
 
 /-- § 5 Z 1: die aufgezählten steuerfreien Bezüge nach § 3 Abs 1 und § 112 Z 1 EStG 1988. -/
@@ -424,6 +443,21 @@ example :
     ausgleich 2026 false (.selbstaendigOderGewerbe 3000000) = some 0 ∧
     ausgleich 1993 true (.selbstaendigOderGewerbe 3000000) = none := by decide
 
+/-- Gegenlesart zu § 6 Z 3: ein Zehntel der Einkünfte auch bei einem Verlust (dann eine Minderung). -/
+def ausgleichVerlustLesart (schuljahr : Nat) (pauschaliert : Bool) (einkuenfte : Int) : Option Int :=
+  if schuljahr < 1994 then none else some (if pauschaliert then einkuenfte.tdiv 10 else 0)
+
+/-- **Satz:** Die Lesarten zum Verlust unterscheiden sich bei einem Verlust von 5 000 Euro um 500 Euro. -/
+theorem verlust_lesart :
+    ausgleich 2026 true (.selbstaendigOderGewerbe (-500000)) = some 0 ∧
+    ausgleichVerlustLesart 2026 true (-500000) = some (-50000) := by decide
+
+/-- Die Gegenlesart zum Verlust gilt ab 1994 und nur bei Pauschalierung. -/
+example :
+    ausgleichVerlustLesart 1993 true (-500000) = none ∧
+    ausgleichVerlustLesart 1994 true (-500000) = some (-50000) ∧
+    ausgleichVerlustLesart 2026 false (-500000) = some 0 := by decide
+
 /-! ## Keine Einkünfte (§ 23a) -/
 
 /-- § 23a: was nicht als Einkunft gilt (Cent): sonstige Bezüge nach § 67 Abs 1 EStG 1988 bis 620 Euro (Lesart 3)
@@ -432,6 +466,23 @@ example :
     @key 10009531/art2p23a/t1 -/
 def keineEinkuenfte (schuljahr sonstige67 steuerfrei68 : Nat) : Option Nat :=
   if schuljahr < 2001 then none else some (min sonstige67 62000 + steuerfrei68)
+
+/-- Gegenlesart zu „bis zu 620 €“: Freigrenze, mehr als 620 Euro zählen ganz. -/
+def keineEinkuenfteFreigrenze (schuljahr sonstige67 steuerfrei68 : Nat) : Option Nat :=
+  if schuljahr < 2001 then none
+  else some ((if sonstige67 ≤ 62000 then sonstige67 else 0) + steuerfrei68)
+
+/-- **Satz:** Bei 3 000 Euro sonstigen Bezügen bleiben nach dem Freibetrag 620 Euro außer Ansatz, nach der Freigrenze
+    nichts. -/
+theorem freigrenze_lesart :
+    keineEinkuenfte 2026 300000 0 = some 62000 ∧ keineEinkuenfteFreigrenze 2026 300000 0 = some 0 ∧
+    keineEinkuenfteFreigrenze 2026 62000 0 = some 62000 := by decide
+
+/-- Die Freigrenze gilt ab 2001, bis genau 620 Euro; die Zulagen kommen dazu. -/
+example :
+    keineEinkuenfteFreigrenze 2000 62000 0 = none ∧
+    keineEinkuenfteFreigrenze 2001 62000 100 = some 62100 ∧
+    keineEinkuenfteFreigrenze 2026 62001 100 = some 100 := by decide
 
 /-- **Satz:** Für alle Beträge gilt: Von den sonstigen Bezügen bleiben höchstens 620 Euro außer Ansatz. -/
 theorem ausgenommen_hoechstens (sj s z a : Nat) (h : keineEinkuenfte sj s z = some a) : a ≤ 62000 + z := by

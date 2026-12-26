@@ -29,7 +29,7 @@ Zitate:
 
 ## Geltungsbeginn
 
-Die Funktionen geben für Rechtsgeschäfte vor dem 1. Juli 2021 `none`: Ab diesem Tag führt das RIS die geltende Fassung des
+Die Funktionen mit Stichtag geben für Rechtsgeschäfte vor dem 1. Juli 2021 `none`: Ab diesem Tag führt das RIS die geltende Fassung des
 § 2; die §§ 8 (ab 28. Juli 2018) und 9 (ab 1. Jänner 2014) sind älter, ihre früheren Fassungen nicht modelliert. § 36 Abs 3
 nimmt Rechtstitel vor dem 1. Dezember 1994 überhaupt aus.
 
@@ -39,7 +39,8 @@ nimmt Rechtstitel vor dem 1. Dezember 1994 überhaupt aus.
 * Alle Funktionen setzen einen Rechtserwerb unter Lebenden voraus (§ 1 Abs 2); Erbschaften sind nicht erfasst.
 * § 9 Abs 2 letzter Satz (Freizeitwohnsitz): Er nennt nur natürliche Personen, die ihren Wohnsitz in Ausübung der
   Freizügigkeit der Arbeitnehmer oder der Niederlassungsfreiheit im Inland haben. Ob Abs 2 Satz 1 für andere EWR-Berechtigte auch beim Erwerb eines Freizeitwohnsitzes gilt,
-  bleibt `offen`.
+  bleibt `offen`. ‚In Ausübung‘ liest das Modell aus der angegebenen Freiheit: Ohne nachgewiesene Freizügigkeit oder
+  Niederlassungsfreiheit zählt ein Wohnsitz im Inland nicht.
 * § 8 Abs 3 letzter Satz (Grundstücke nach § 30 Abs 6 bis 8a Oö. ROG): „nur dann … wenn“ ist eine weitere notwendige
   Bedingung neben Satz 1.
 * § 8 Abs 4: „sind zu genehmigen, wenn“ ist eine hinreichende Bedingung. Das Ergebnis `nein` von `anspruchAufGenehmigung`
@@ -138,7 +139,8 @@ structure Person where
     @key p9/abs1 -/
 def ausgenommen (p : Person) (freizeit : Bool) : Wertung :=
   if p.unionsGleichgestellt then .ja
-  else if freizeit && (match p.erwerber with | .mensch _ => true | _ => false) && p.wohnsitzInAusuebung then .ja
+  else if freizeit && (match p.erwerber with | .mensch _ => true | _ => false) && p.wohnsitzInAusuebung
+      && (p.ewr == some .arbeitnehmer || p.ewr == some .niederlassung) then .ja
   else match p.ewr with
     | none => .nein
     | some _ => if freizeit then .offen else .ja
@@ -149,12 +151,16 @@ theorem eu_immer_ausgenommen (p : Person) (f : Bool) (h : p.unionsGleichgestellt
   simp [ausgenommen, h]
 
 /-- § 9 Abs 2 letzter Satz: Wer als EWR-Arbeitnehmer oder Niedergelassener hier wohnt, braucht für den Freizeitwohnsitz
-    keine Genehmigung; wer nur sonst berechtigt ist, bekommt dafür `offen`; ohne Freizeitzweck genügt jede Freiheit.
+    keine Genehmigung; wer nur sonst berechtigt ist, bekommt dafür `offen`; ohne Freizeitzweck genügt jede Freiheit;
+    ein Wohnsitz ohne nachgewiesene Freiheit zählt nicht.
     @key p9/abs2 -/
 theorem ewr_freizeit (f : Freiheit) (w : Wertung) :
-    ausgenommen ⟨.mensch false, false, some f, true, w⟩ true = .ja
+    ausgenommen ⟨.mensch false, false, some .arbeitnehmer, true, w⟩ true = .ja
+      ∧ ausgenommen ⟨.mensch false, false, some .niederlassung, true, w⟩ true = .ja
+      ∧ ausgenommen ⟨.mensch false, false, some .kapital, true, w⟩ true = .offen
       ∧ ausgenommen ⟨.mensch false, false, some f, false, w⟩ true = .offen
       ∧ ausgenommen ⟨.mensch false, false, some f, false, w⟩ false = .ja
+      ∧ ausgenommen ⟨.mensch false, false, none, true, w⟩ true = .nein
       ∧ ausgenommen ⟨.mensch false, false, none, true, w⟩ false = .nein := by
   cases f <;> simp [ausgenommen]
 
@@ -215,11 +221,20 @@ def artGenehmigungspflichtig (v : Vorgang) : Bool :=
       ((nutzung && decide (10000 < flaeche)) || andere)
         && (!(v.zuWohnzwecken && v.rog30) || v.grundbuchEintragung)
 
-/-- § 8 Abs 1 bis 3a, § 9 und Abs 5: Braucht der Erwerb eine Genehmigung? `none` vor dem Geltungsbeginn des Modells.
+/-- Sind die Anteile möglich (höchstens 100 %)? -/
+def anteilMoeglich : Erwerber → Bool
+  | .mensch _ => true
+  | .gesellschaft _ a b => decide (a ≤ 10000) && decide (b ≤ 10000)
+  | .verein a b => decide (a ≤ 10000) && decide (b ≤ 10000)
+  | .stiftung a b => decide (a ≤ 10000) && decide (b ≤ 10000)
+
+/-- § 8 Abs 1 bis 3a, § 9 und Abs 5: Braucht der Erwerb eine Genehmigung? `none` vor dem Geltungsbeginn des Modells
+    und bei unmöglichen Anteilen (über 100 %).
     Die Frage, ob der Freizeitwohnsitz geschaffen wird, ist für § 9 `freizeitAbsichtDesErwerbers`.
     @key p8/abs5 -/
 def genehmigungNoetig (stichtag : Datum) (p : Person) (v : Vorgang) : Option Wertung :=
   if Datum.lt stichtag ab then none
+  else if !anteilMoeglich p.erwerber then none
   else if v.ausgenommenNachParagraph1Abs3 || !istAuslaender p.erwerber || !artGenehmigungspflichtig v then some .nein
   else some (Wertung.und (Wertung.nicht (ausgenommen p v.freizeitAbsichtDesErwerbers))
     (Wertung.nicht p.voelkerrechtSteht))
@@ -227,15 +242,15 @@ def genehmigungNoetig (stichtag : Datum) (p : Person) (v : Vorgang) : Option Wer
 /-- Wer nicht Ausländer ist, braucht nach § 8 nie eine Genehmigung; wer ausgenommen ist (§ 9), auch nicht.
     @key p8/abs1 -/
 theorem inlaender_und_ausgenommene_frei (stichtag : Datum) (p : Person) (v : Vorgang) (hs : Datum.lt stichtag ab = false)
-    (h : istAuslaender p.erwerber = false ∨ ausgenommen p v.freizeitAbsichtDesErwerbers = .ja ∨
+    (hm : anteilMoeglich p.erwerber = true) (h : istAuslaender p.erwerber = false ∨ ausgenommen p v.freizeitAbsichtDesErwerbers = .ja ∨
       v.ausgenommenNachParagraph1Abs3 = true) :
     genehmigungNoetig stichtag p v = some .nein := by
   unfold genehmigungNoetig
   rcases h with h | h | h
-  · simp [hs, h]
-  · simp only [hs, Bool.false_eq_true, ite_false, h]
+  · simp [hs, hm, h]
+  · simp only [hs, hm, Bool.false_eq_true, Bool.not_true, ite_false, h]
     split <;> simp [Wertung.und, Wertung.nicht]
-  · simp [hs, h]
+  · simp [hs, hm, h]
 
 /-- § 8 Abs 2 Z 2 und RS0130384: Bei einer Wohnungsmiete ohne Grundbuch zählt im Vorbehaltsgebiet die Absicht des
     Erwerbers, einen Freizeitwohnsitz zu begründen.
@@ -278,7 +293,19 @@ example : genehmigungNoetig ⟨2026, 3, 2⟩ ⟨.mensch false, false, none, fals
     ∧ genehmigungNoetig ⟨2021, 6, 30⟩ ⟨.mensch false, false, none, false, .nein⟩
       ⟨.eigentum, .baugrund, true, true, false, false, false, false⟩ = none
     ∧ genehmigungNoetig ⟨2026, 3, 2⟩ ⟨.mensch true, false, none, false, .offen⟩
-      ⟨.eigentum, .baugrund, true, true, false, false, false, false⟩ = some .nein := by decide +kernel
+      ⟨.eigentum, .baugrund, true, true, false, false, false, false⟩ = some .nein
+    ∧ genehmigungNoetig ⟨2026, 3, 2⟩ ⟨.gesellschaft true 10001 0, false, none, false, .nein⟩
+      ⟨.eigentum, .baugrund, true, true, false, false, false, false⟩ = none := by decide +kernel
+
+/-- § 9 Abs 2 letzter Satz: Die Regel zum Wohnsitz gilt nur für natürliche Personen. -/
+example : ausgenommen ⟨.verein 6000 0, false, some .arbeitnehmer, true, .nein⟩ true = .offen := by decide
+
+/-- Anteile von 100 % gibt es, darüber nicht. -/
+example : anteilMoeglich (.gesellschaft true 10000 10000) = true ∧ anteilMoeglich (.gesellschaft true 10001 0) = false
+    ∧ anteilMoeglich (.gesellschaft true 0 10001) = false ∧ anteilMoeglich (.verein 10000 10000) = true
+    ∧ anteilMoeglich (.verein 10001 0) = false ∧ anteilMoeglich (.verein 0 10001) = false
+    ∧ anteilMoeglich (.stiftung 10000 10000) = true ∧ anteilMoeglich (.stiftung 10001 0) = false
+    ∧ anteilMoeglich (.stiftung 0 10001) = false := by decide
 
 /-! ## Voraussetzungen der Genehmigung (§ 8 Abs 4) -/
 

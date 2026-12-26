@@ -40,7 +40,9 @@ vor dem jeweiligen Tag nicht (`none`).
 
 * **VfGH 1. 7. 2016, WI6/2016** (ECLI:AT:VFGH:2016:WI6.2016): Dass § 10a Abs 1 iVm § 67 NRWO im Wahllokal verlangt,
   dass die Identität »einwandfrei« ersichtlich ist, während für die Briefwahl (Ausstellung der Wahlkarte) die
-  »Glaubhaftmachung« genügt, verstößt nicht gegen den Gleichheitssatz. Abgefragt (26. 12. 2026): VfGH 1 Rechtssatz,
+  »Glaubhaftmachung« genügt, verstößt nicht gegen den Gleichheitssatz. In derselben Entscheidung steht, dass Wahlkartenwähler vor einer anderen Wahlbehörde die Urkunde »grundsätzlich (vgl. §67 Abs3 NRWO)«
+  vorweisen. Das spricht dafür, dass § 67 Abs 3 auch für sie gilt; es ist ein Nebensatz, deshalb bleibt
+  `Stimmabgabe.ausgewiesen` dort `offen`. Abgefragt (26. 12. 2026): VfGH 1 Rechtssatz,
   VwGH 0; § 11: keiner.
 
 ## Nicht modelliert
@@ -197,8 +199,8 @@ inductive Tat where
   | kennzeichnen
   deriving DecidableEq
 
-/-- Höchstmaß: Geldstrafe in Cent, Ersatzfreiheitsstrafe in Tagen; `verfall`: Abs 7 Satz 2 erlaubt den Verfall
-    unbefugt hergestellter oder ähnlicher Stimmzettel (nicht jedes vertriebenen). -/
+/-- Höchstmaß: Geldstrafe in Cent, Ersatzfreiheitsstrafe in Tagen; `verfall`: Die Stimmzettel können für verfallen
+    erklärt werden. -/
 structure Rahmen where
   geldCent : Nat
   ersatzTage : Nat
@@ -211,25 +213,29 @@ def tatGiltAb : Tat → Datum
   | .kennzeichnen => ⟨2004, 1, 1⟩
 
 /-- § 11 Abs 7 und 8: Strafrahmen nach diesem Gesetz. `none`: vor dem Geltungsbeginn, befugt oder strenger strafbar
-    (dann gilt nicht § 11, was sonst gilt, sagt er nicht). Der Verfall steht in Abs 7 Satz 2 für unbefugt hergestellte und
-    ähnliche Stimmzettel; für das Kennzeichnen allein nennt er keinen. -/
-def strafrahmen (t : Tat) (tag : Datum) (befugt strengerStrafbar : Bool) : Option Rahmen :=
+    (dann gilt nicht § 11, was sonst gilt, sagt er nicht). Der Verfall steht in Abs 7 Satz 2 nur für unbefugt
+    hergestellte amtliche oder ähnliche Stimmzettel (`unbefugtHergestelltOderAehnlich`), nicht für echte amtliche, die
+    bloß unbefugt verteilt werden; für das Kennzeichnen (Abs 8) nennt er keinen. -/
+def strafrahmen (t : Tat) (tag : Datum) (befugt strengerStrafbar unbefugtHergestelltOderAehnlich : Bool) :
+    Option Rahmen :=
   if tag.lt (tatGiltAb t) || befugt || strengerStrafbar then none
-  else some ⟨21800, 14, t == .herstellenOderVerteilen⟩
+  else some ⟨21800, 14, t == .herstellenOderVerteilen && unbefugtHergestelltOderAehnlich⟩
 
-example : strafrahmen .herstellenOderVerteilen ⟨2028, 4, 1⟩ false false = some ⟨21800, 14, true⟩ ∧
-    strafrahmen .kennzeichnen ⟨2028, 4, 1⟩ false false = some ⟨21800, 14, false⟩ ∧
-    strafrahmen .kennzeichnen ⟨2028, 4, 1⟩ true false = none ∧ strafrahmen .kennzeichnen ⟨2028, 4, 1⟩ false true = none ∧
-    strafrahmen .kennzeichnen ⟨2003, 12, 31⟩ false false = none ∧
-    strafrahmen .herstellenOderVerteilen ⟨2001, 12, 31⟩ false false = none := by
+example : strafrahmen .herstellenOderVerteilen ⟨2028, 4, 1⟩ false false true = some ⟨21800, 14, true⟩ ∧
+    strafrahmen .herstellenOderVerteilen ⟨2028, 4, 1⟩ false false false = some ⟨21800, 14, false⟩ ∧
+    strafrahmen .kennzeichnen ⟨2028, 4, 1⟩ false false true = some ⟨21800, 14, false⟩ ∧
+    strafrahmen .kennzeichnen ⟨2028, 4, 1⟩ true false false = none ∧
+    strafrahmen .kennzeichnen ⟨2028, 4, 1⟩ false true false = none ∧
+    strafrahmen .kennzeichnen ⟨2003, 12, 31⟩ false false false = none ∧
+    strafrahmen .herstellenOderVerteilen ⟨2001, 12, 31⟩ false false true = none := by
   decide
 
 /-- Grenztage: 1. Jänner 2024 sowie Beginn der modellierten Strafbestimmungen 2002 und 2004. -/
 example : ausgabe ⟨2024, 1, 1⟩ false true true = some ⟨true, true⟩ ∧ kuvertfarbe ⟨2024, 1, 1⟩ false = some .blau ∧
     kuvertfarbe ⟨2023, 12, 31⟩ false = none ∧ verzeichnisZulaessig ⟨2024, 1, 1⟩ musterVerzeichnis = some true ∧
     verzeichnisZulaessig ⟨2023, 12, 31⟩ musterVerzeichnis = none ∧
-    strafrahmen .herstellenOderVerteilen ⟨2002, 1, 1⟩ false false = some ⟨21800, 14, true⟩ ∧
-    strafrahmen .kennzeichnen ⟨2004, 1, 1⟩ false false = some ⟨21800, 14, false⟩ := by
+    strafrahmen .herstellenOderVerteilen ⟨2002, 1, 1⟩ false false true = some ⟨21800, 14, true⟩ ∧
+    strafrahmen .kennzeichnen ⟨2004, 1, 1⟩ false false false = some ⟨21800, 14, false⟩ := by
   decide
 
 end AustrianLawLean.BPraesWG.Stimmabgabe

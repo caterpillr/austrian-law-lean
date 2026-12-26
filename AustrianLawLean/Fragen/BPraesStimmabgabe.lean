@@ -17,28 +17,28 @@ open AustrianLawLean.Grundlagen.Wertung
 /-! ## Unterstützen -/
 
 open BPraesWG.Unterstuetzung in
-/-- **Frage:** Ich will vor dem Stichtag für eine Kandidatin unterschreiben. Geht das?
-    **Antwort:** Ja, nach der Ausschreibung kann man schon vor dem Stichtag vor der Gemeinde unterschreiben. Die Gemeinde
-    bestätigt aber erst ab dem Stichtag (§ 7 Abs 2 BPräsWG; VfGH WI9/2022 erging zur Fassung vor 2024, hier auf den
-    geltenden Text angewandt). Angenommen ist eine Ausschreibung am
-    1. Februar 2028 und der Stichtag 22. Februar 2028. -/
-theorem frage_vor_dem_stichtag :
+/-- **Frage:** Können Sie in Österreich schon vor dem Stichtag für eine Kandidatur zum Bundespräsidenten unterschreiben?
+    **Antwort:** Ja. In Österreich können Sie ab der Ausschreibung vor der Gemeinde unterschreiben. Bestätigt wird erst
+    ab dem Stichtag. -/
+theorem bpraes_frage_vor_dem_stichtag :
     unterschreibenAm ⟨2028, 2, 1⟩ ⟨2028, 2, 10⟩ = .ja ∧ bestaetigung ⟨2028, 2, 22⟩ ⟨2028, 2, 10⟩ musterInland = some false ∧
     bestaetigung ⟨2028, 2, 22⟩ ⟨2028, 2, 22⟩ musterInland = some true := by
   decide
 
 open BPraesWG.Unterstuetzung in
-/-- **Frage:** Kann ich die Unterstützungserklärung per Post an die Gemeinde schicken, ohne hinzugehen?
-    **Antwort:** Nein, die Bestätigung setzt voraus, dass man persönlich vor der Gemeindebehörde erscheint und dort
-    unterschreibt (§ 7 Abs 2 BPräsWG). Im Ausland ist der Weg die österreichische Vertretungsbehörde (Abs 4). -/
-theorem frage_per_post :
-    bestaetigung ⟨2028, 2, 22⟩ ⟨2028, 2, 23⟩ { musterInland with persoenlich := false } = some false := by
+/-- **Frage:** Können Sie Ihre Unterstützungserklärung zur Bundespräsidentenwahl in Österreich per Post an die Gemeinde
+    schicken?
+    **Antwort:** Nein. In Österreich müssen Sie persönlich zur Gemeinde kommen und dort unterschreiben. Wer im Ausland
+    lebt, geht persönlich zur österreichischen Vertretung. -/
+theorem bpraes_frage_per_post :
+    bestaetigung ⟨2028, 2, 22⟩ ⟨2028, 2, 23⟩ { musterInland with persoenlich := false } = some false ∧
+    auslandZaehlt { musterAusland with persoenlich := false } = .nein := by
   decide
 
 open BPraesWG.Unterstuetzung in
-/-- **Frage:** Darf ich zwei verschiedene Kandidaturen unterstützen?
-    **Antwort:** Nein, je Person und Wahl wird nur eine Bestätigung ausgestellt (§ 7 Abs 5 BPräsWG). -/
-theorem frage_zwei_unterstuetzen :
+/-- **Frage:** Dürfen Sie in Österreich zwei Kandidaturen für das Amt des Bundespräsidenten unterstützen?
+    **Antwort:** Nein. In Österreich gibt es je Person und Wahl nur eine Bestätigung. -/
+theorem bpraes_frage_zwei_unterstuetzen :
     bestaetigung ⟨2028, 2, 22⟩ ⟨2028, 2, 23⟩ { musterInland with schonBestaetigt := true } = some false ∧
     gezaehlt [7, 7] = 1 := by
   decide
@@ -46,34 +46,37 @@ theorem frage_zwei_unterstuetzen :
 /-! ## Im Wahllokal -/
 
 open BPraesWG.Stimmabgabe in
-/-- **Frage:** Ich habe keinen Ausweis dabei, die Wahlbehörde kennt mich aber. Darf ich wählen (ohne Wahlkarte)?
-    **Antwort:** Ja, wenn die Mehrheit der Mitglieder mich persönlich kennt und niemand Einspruch erhebt (§ 10a Abs 1
-    BPräsWG mit § 67 Abs 3 NRWO). -/
-theorem frage_ohne_ausweis : ausgewiesen ⟨false, true, false, false⟩ = .ja ∧ ausgewiesen ⟨false, false, false, false⟩ = .nein := by
+/-- **Frage:** Sie haben bei der Bundespräsidentenwahl in Österreich keinen Ausweis und keine Wahlkarte dabei, die
+    Wahlbehörde kennt Sie aber. Dürfen Sie wählen?
+    **Antwort:** Ja. In Österreich genügt es, wenn die Mehrheit der Wahlbehörde Sie persönlich kennt und niemand
+    Einspruch erhebt. -/
+theorem bpraes_frage_ohne_ausweis :
+    ausgewiesen ⟨false, true, false, false⟩ = .ja ∧ ausgewiesen ⟨false, false, false, false⟩ = .nein := by
   decide
 
 open BPraesWG.Stimmabgabe in
-/-- **Frage:** Ich habe mich auf dem Stimmzettel verschrieben. Bekomme ich einen neuen?
-    **Antwort:** Ja, auf Verlangen (§ 10a Abs 5 BPräsWG); den ersten muss man vor der Wahlbehörde zerreißen und
-    mitnehmen. -/
-theorem frage_verschrieben : ersatzStimmzettel true true 0 = .ja := by
+/-- **Frage:** Sie haben sich bei der Bundespräsidentenwahl in Österreich auf dem Stimmzettel verschrieben. Bekommen Sie
+    einen neuen?
+    **Antwort:** Ja. In Österreich bekommen Sie auf Ihr Verlangen einen neuen. -/
+theorem bpraes_frage_verschrieben : ersatzStimmzettel true true 0 = .ja := by
   decide
 
 open BPraesWG.Stimmabgabe in
-/-- **Frage:** Ich komme mit der Wahlkarte ins Wahllokal, habe aber den Stimmzettel zu Hause gelassen. Bekomme ich einen
-    neuen?
-    **Antwort:** Ja (§ 10a Abs 2 BPräsWG: wer ihn nicht mehr zur Verfügung hat, bekommt einen neuen). -/
-theorem frage_stimmzettel_vergessen : (ausgabe ⟨2028, 4, 23⟩ true false true).map (·.neuerStimmzettel) = some true := by
+/-- **Frage:** Sie kommen in Österreich mit der Wahlkarte ins Wahllokal, haben aber den Stimmzettel zu Hause gelassen.
+    Bekommen Sie einen neuen?
+    **Antwort:** Ja. In Österreich bekommen Sie bei der Bundespräsidentenwahl dann einen neuen. -/
+theorem bpraes_frage_stimmzettel_vergessen :
+    (ausgabe ⟨2028, 4, 23⟩ true false true).map (·.neuerStimmzettel) = some true := by
   decide
 
 /-! ## Spenden und Kosten -/
 
 open BPraesWG.Wahlwerbung in
-/-- **Frage:** Darf eine Wahlwerberin am 1. März 2028 eine anonyme Spende von 200 Euro annehmen?
-    **Antwort:** Nein, anonyme Spenden über 150 Euro sind verboten (§ 24a Abs 5 Z 8 BPräsWG). Die Regel gilt nur vom
-    Stichtag bis zur Wahl. Angenommen ist eine Wahl mit
-    Stichtag 22. Februar und Wahltag 23. April 2028 (Abs 8). Bei der Wahl 2022 lag die Grenze bei 1 000 Euro. -/
-theorem frage_anonyme_spende :
+/-- **Frage:** Sie kandidieren 2028 in Österreich als Bundespräsidentin, mit Stichtag 22. Februar und Wahltag 23. April.
+    Dürfen Sie am 1. März eine anonyme Spende von 200 Euro annehmen?
+    **Antwort:** Nein. In Österreich sind vom Stichtag bis zur Wahl anonyme Spenden über 150 Euro verboten. Bei der Wahl
+    2022 lag die Grenze noch bei 1 000 Euro. -/
+theorem bpraes_frage_anonyme_spende :
     annahmeVerboten beispielStichtag beispielWahltag ⟨2028, 3, 1⟩ { musterSpende 20000 with anonymerSpender := true } =
       some .ja ∧
     annahmeVerboten ⟨2022, 8, 9⟩ ⟨2022, 10, 9⟩ ⟨2022, 9, 1⟩ { musterSpende 20000 with anonymerSpender := true } =
@@ -81,19 +84,24 @@ theorem frage_anonyme_spende :
   decide
 
 open BPraesWG.Wahlwerbung in
-/-- **Frage:** Muss eine Spende von 600 Euro vom 1. März 2028 mit Namen und Anschrift ausgewiesen werden?
-    **Antwort:** Ja, wenn es der Gesamtbetrag dieser Person ist (§ 24a Abs 3 BPräsWG; das Modell liest den Gesamtbetrag je
-    Spender). Die Regel gilt nur vom Stichtag bis zur Wahl. Angenommen ist eine Wahl mit Stichtag 22. Februar und Wahltag 23. April 2028 (Abs 8). -/
-theorem frage_ausweisen_600 : ausweispflichtig beispielStichtag beispielWahltag ⟨2028, 3, 1⟩ 60000 = some .ja ∧
-    ausweispflichtig beispielStichtag beispielWahltag ⟨2028, 3, 1⟩ 50000 = some .nein := by
-  decide
+/-- **Frage:** Sie kandidieren 2028 in Österreich als Bundespräsidentin, mit Stichtag 22. Februar und Wahltag 23. April.
+    Müssen Sie eine Spende von 600 Euro vom 1. März mit Namen und Anschrift ausweisen?
+    **Antwort:** Ja. Schon diese eine Spende liegt in Österreich über 500 Euro. Weitere Spenden derselben Person zählen
+    dazu. -/
+theorem bpraes_frage_ausweisen_600 : ausweispflichtig beispielStichtag beispielWahltag ⟨2028, 3, 1⟩ 60000 = some .ja ∧
+    ∀ weitere, ausweispflichtig beispielStichtag beispielWahltag ⟨2028, 3, 1⟩ (60000 + weitere) = some .ja := by
+  refine ⟨by decide, fun x => ?_⟩
+  have h : 50000 < 60000 + x := by omega
+  simp [ausweispflichtig, schwellen, beispielStichtag, beispielWahltag, nachAbs8, imZeitraum, schwellenNeu, h,
+    AustrianLawLean.Grundlagen.Datum.lt, Wertung.ofBool]
 
 open BPraesWG.Kosten in
-/-- **Frage:** Bekommt eine Gemeinde mit 4 000 Wahlberechtigten für eine Wahl 2028 ohne zweiten Wahlgang 6 680 Euro?
-    **Antwort:** Offen. Nach dem Stand vom 26. Dezember 2026 wären es 6 680 Euro (1,67 Euro je Wahlberechtigtem, § 25
-    Abs 1 BPräsWG). Steigt der Verbraucherpreisindex bis zur Wahl um mehr als zehn Prozent, ändert sich der Satz
-    (Abs 2). -/
-theorem frage_gemeinde_entschaedigung : entschaedigung ⟨2028, 4, 23⟩ false 4000 = some 668000 := by
+/-- **Frage:** Sie führen eine Gemeinde in Österreich mit 4 000 Wahlberechtigten. Bekommt sie für die
+    Bundespräsidentenwahl 2028 ohne zweiten Wahlgang 6 680 Euro?
+    **Antwort:** Ja, nach den heutigen Sätzen. Der Bund zahlt in Österreich dafür 1,67 Euro je Wahlberechtigtem. Ändert
+    sich der Verbraucherpreisindex um mehr als zehn Prozent, ändert sich der Satz. -/
+theorem bpraes_frage_gemeinde_entschaedigung : entschaedigung ⟨2028, 4, 23⟩ false 4000 = some 668000
+    ∧ neuerSatz 167 1000 1101 = some 184 ∧ neuerSatz 167 1000 899 = some 150 ∧ neuerSatz 167 1000 1100 = some 167 := by
   decide
 
 end AustrianLawLean.Fragen.BPraesStimmabgabe

@@ -18,13 +18,19 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-Vor dem Schuljahr 2022 (Fassung der Paragraphen) gibt jede Funktion `none`.
+Die Funktionen mit Schuljahr geben vor dem Schuljahr 2022 (Fassung der Paragraphen) `none`. Unmögliche Eingaben
+(ein Monat mit weniger als 28 oder mehr als 31 Tagen oder mit mehr Unterrichtstagen als Tagen, mehr als zwölf Monate,
+mehr als zehn Zehntel) ergeben ebenfalls `none`.
 
 ## Lesarten
 
 1. **„Zahl der Monate“:** höchstens zehn; mehr Unterrichtsmonate erhöhen die Beihilfe nicht („nur in der Höhe“).
 2. **Rundung nach der Kürzung:** Gekürzt wird der ungerundete Betrag, gerundet wird die gekürzte Beihilfe
-   (§ 9 Abs 3, § 11 Abs 4); die Fahrtkostenbeihilfe wird nicht gerundet (dort sagt der Text nichts).
+   (§ 9 Abs 3, § 11 Abs 4); die Fahrtkostenbeihilfe wird nicht gerundet (dort sagt der Text nichts). Die Gegenlesart,
+   die zuerst die volle Beihilfe rundet und dann kürzt, rechnet `gekuerztEuroErstRunden`; den Unterschied zeigt
+   `rundung_nach_kuerzung`.
+3. **„Weniger als die Hälfte des Monats“:** verglichen wird mit allen Kalendertagen des Monats; Unterrichtstage sind
+   alle Tage der Unterrichtszeitspanne, auch die Wochenenden darin, nicht bloß die Schultage.
 
 ## Rechtsprechung
 
@@ -79,11 +85,14 @@ Abfragen am 26. 12. 2026: `ris.py judikatur "SchülerbeihilfenG 1983 §9"` (`--g
 * @nicht-modelliert 10009531/art2p11/abs3: Verweis auf § 12, in `SchBG/Hoehe.lean`.
 * @nicht-modelliert 10009531/art2p11/abs4: Rundung steht in `SchBG/Hoehe.lean` (`teilEuro`); `gekuerztEuro` rundet ebenso.
 * @nicht-modelliert 10009531/art2p11a/abs1: Betrag der Fahrtkostenbeihilfe steht in `SchBG/Hoehe.lean`.
+* @nicht-modelliert 10009531/art2p9/abs5/satz3: Anmerkung des RIS mit kundgemachten Beträgen, keine Regel.
+* @nicht-modelliert 10009531/art2p11/abs6/satz3: Anmerkung des RIS mit kundgemachten Beträgen, keine Regel.
+* @nicht-modelliert 10009531/art2p11a/abs2/satz2: Anmerkung des RIS mit kundgemachten Beträgen, keine Regel.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 9 Abs 5, 11 Abs 6, 11a Abs 2 SchBG; BVwG W128 2100151-1 | `halbmonat_erst_unter_der_schwelle`, `gekuerzt_zehn`, `zehntel_hoechstens_zehn`
+-- Modultabelle: §§ 9 Abs 5, 11 Abs 6, 11a Abs 2 SchBG; BVwG W128 2100151-1 | `halbmonat_erst_unter_der_schwelle`, `gekuerzt_zehn`, `zehntel_hoechstens_zehn`, `rundung_nach_kuerzung`
 
 namespace AustrianLawLean.SchBG.Unterrichtsmonate
 
@@ -91,7 +100,8 @@ open AustrianLawLean.SchBG.Hoehe
 
 /-- Ein Monat des Unterrichtsjahres, in dem Unterricht erteilt wird: seine Tage und die Tage, die der Unterricht
     umfasst (vom Lehrplan vorgeschriebene Pflichtpraktika eingeschlossen, BVwG W277 2316443-1). Monate ohne Unterricht
-    zählen nicht. -/
+    zählen nicht. Beide Zahlen sind Kalendertage: `unterrichtsTage` zählt jeden Tag der Unterrichtszeitspanne, auch
+    Wochenenden (Lesart 3), nicht nur Schultage. -/
 structure Monat where
   tage : Nat
   unterrichtsTage : Nat
@@ -101,6 +111,12 @@ structure Monat where
     Hälfte zählt). -/
 def Monat.zaehlt (m : Monat) : Bool := decide (m.tage ≤ 2 * m.unterrichtsTage)
 
+/-- Ist die Eingabe möglich: 28 bis 31 Tage, nicht mehr Unterrichtstage als Tage? -/
+def Monat.moeglich (m : Monat) : Bool := decide (28 ≤ m.tage) && decide (m.tage ≤ 31) && decide (m.unterrichtsTage ≤ m.tage)
+
+/-- Ein Unterrichtsjahr hat höchstens zwölf Monate, jeder ist möglich. -/
+def moeglich (ms : List Monat) : Bool := decide (ms.length ≤ 12) && ms.all Monat.moeglich
+
 /-- Zahl der Monate mit Unterricht, die zählen. -/
 def zaehlendeMonate (ms : List Monat) : Nat := (ms.filter Monat.zaehlt).length
 
@@ -108,18 +124,16 @@ def zaehlendeMonate (ms : List Monat) : Nat := (ms.filter Monat.zaehlt).length
     Unterrichtsjahr ist nur wegen einer Reife-, Diplom- oder Abschlussprüfung oder einer Ferialpraxis verkürzt.
 
     @key 10009531/art2p9/abs5/satz1
-    @key 10009531/art2p9/abs5/satz3
     @key 10009531/art2p11/abs6/satz1
-    @key 10009531/art2p11/abs6/satz3
     @key 10009531/art2p9/abs5/satz2
     @key 10009531/art2p11/abs6/satz2 -/
 def zehntel (schuljahr : Nat) (ms : List Monat) (nurPruefungOderPraxis : Bool) : Option Nat :=
-  if schuljahr < 2022 then none
+  if schuljahr < 2022 || !moeglich ms then none
   else some (if nurPruefungOderPraxis || decide (10 ≤ (ms.filter fun m => decide (0 < m.unterrichtsTage)).length) then 10 else min 10 (zaehlendeMonate ms))
 
 /-- Gegenlesart: Schon die Schwelle zählt nur Monate, die die Halbmonatsregel erfüllen. -/
 def zehntelStrengeLesart (schuljahr : Nat) (ms : List Monat) (nurPruefungOderPraxis : Bool) : Option Nat :=
-  if schuljahr < 2022 then none
+  if schuljahr < 2022 || !moeglich ms then none
   else some (if nurPruefungOderPraxis then 10 else min 10 (zaehlendeMonate ms))
 
 /-- **Satz:** Für jedes Unterrichtsjahr gilt: nie mehr als zehn Zehntel. -/
@@ -157,30 +171,78 @@ example :
     zehntel 2026 (List.replicate 11 beispielVoll) false = some 10 ∧
     zehntel 2021 (List.replicate 9 beispielVoll) false = none := by decide
 
+/-- Unmögliche Eingaben: ein Monat ohne Tage, mehr Unterrichtstage als Tage oder dreizehn Monate. -/
+example :
+    zehntel 2026 (⟨0, 0⟩ :: List.replicate 9 beispielVoll) false = none ∧
+    zehntel 2026 (⟨30, 31⟩ :: List.replicate 9 beispielVoll) false = none ∧
+    zehntel 2026 (⟨32, 32⟩ :: List.replicate 9 beispielVoll) false = none ∧
+    zehntel 2026 (List.replicate 13 beispielVoll) false = none ∧
+    zehntel 2026 (List.replicate 12 beispielVoll) false = some 10 := by decide
+
+/-- Grenzen der möglichen Monate: 28 bis 31 Tage. -/
+example : Monat.moeglich ⟨28, 28⟩ = true ∧ Monat.moeglich ⟨27, 27⟩ = false ∧ Monat.moeglich ⟨31, 31⟩ = true
+    ∧ Monat.moeglich ⟨32, 32⟩ = false := by decide
+
+/-- Die Schwelle zählt Monate mit mindestens einem Unterrichtstag; ab 2022. -/
+example :
+    zehntel 2022 (List.replicate 9 beispielVoll) false = some 9 ∧
+    zehntel 2026 (⟨30, 0⟩ :: List.replicate 9 beispielVoll) false = some 9 ∧
+    zehntel 2026 (⟨30, 1⟩ :: List.replicate 9 beispielVoll) false = some 10 := by decide
+
+/-- Dieselben Grenzen für die Gegenlesart. -/
+example :
+    zehntelStrengeLesart 2021 (List.replicate 9 beispielVoll) false = none ∧
+    zehntelStrengeLesart 2022 (List.replicate 9 beispielVoll) false = some 9 ∧
+    zehntelStrengeLesart 2026 (List.replicate 13 beispielVoll) false = none ∧
+    zehntelStrengeLesart 2026 (List.replicate 9 beispielVoll) true = some 10 ∧
+    zehntelStrengeLesart 2026 (List.replicate 10 beispielVoll) false = some 10 ∧
+    zehntelStrengeLesart 2026 (List.replicate 11 beispielVoll) false = some 10 := by decide
+
 /-- § 9 Abs 5 und § 9 Abs 3 (Heimbeihilfe: § 11 Abs 6 und 4): die gekürzte Beihilfe in vollen Euro. `z` sind die
-    Zehntel aus `zehntel`; `verdoppelt` ist der ungerundete Betrag aus § 12. -/
-def gekuerztEuro (b : Betraege) (f : Fall) (t : Teil) (z : Nat) : Nat :=
-  ((verdoppelt b f t * (z : Int) + 100000) / 200000).toNat
+    Zehntel aus `zehntel`; mehr als zehn gibt es nicht (`none`). -/
+def gekuerztEuro (b : Betraege) (f : Fall) (t : Teil) (z : Nat) : Option Nat :=
+  if 10 < z then none else some ((verdoppelt b f t * (z : Int) + 100000) / 200000).toNat
+
+/-- Gegenlesart: Zuerst wird die volle Beihilfe gerundet (§ 9 Abs 3), dann gekürzt und nochmals gerundet. -/
+def gekuerztEuroErstRunden (b : Betraege) (f : Fall) (t : Teil) (z : Nat) : Option Nat :=
+  if 10 < z then none else some ((teilEuro b f t * z + 5) / 10)
 
 /-- **Satz:** Mit zehn Zehnteln ist die gekürzte Beihilfe die Beihilfe nach § 12. -/
-theorem gekuerzt_zehn (b : Betraege) (f : Fall) (t : Teil) : gekuerztEuro b f t 10 = teilEuro b f t := by
+theorem gekuerzt_zehn (b : Betraege) (f : Fall) (t : Teil) : gekuerztEuro b f t 10 = some (teilEuro b f t) := by
   unfold gekuerztEuro teilEuro
-  congr 1
+  simp only [Nat.lt_irrefl, ite_false]
+  congr 2
   omega
 
-/-- § 11a Abs 2: Fahrtkostenbeihilfe (Cent) bei `z` Zehnteln; `euro` ist der Jahresbetrag nach § 11a Abs 1.
+/-- **Satz:** Die Rundungslesarten unterscheiden sich: Waise ohne Einkommen (2 877,50 Euro) mit sieben Zehnteln ergibt
+    2 014 Euro, bei Rundung vor der Kürzung 2 015 Euro. -/
+theorem rundung_nach_kuerzung :
+    gekuerztEuro betraege2026 (ohneEinkommen .schul (some .elternVerstorben)) .schul 7 = some 2014 ∧
+    gekuerztEuroErstRunden betraege2026 (ohneEinkommen .schul (some .elternVerstorben)) .schul 7 = some 2015 := by
+  decide +kernel
 
-    @key 10009531/art2p11a/abs2/satz1
-    @key 10009531/art2p11a/abs2/satz2 -/
-def fahrtkostenCent (euro z : Nat) : Nat := euro * 10 * z
+/-- Die Gegenlesart zur Rundung kennt höchstens zehn Zehntel und rundet ab 50 Cent auf. -/
+example :
+    gekuerztEuroErstRunden betraege2026 (ohneEinkommen .schul (some .elternVerstorben)) .schul 10 = some 2878 ∧
+    gekuerztEuroErstRunden betraege2026 (ohneEinkommen .schul (some .elternVerstorben)) .schul 11 = none ∧
+    gekuerztEuroErstRunden betraege2026 (ohneEinkommen .schul (some .elternVerstorben)) .schul 3 = some 863 ∧
+    gekuerztEuroErstRunden betraege2026 (ohneEinkommen .heim none) .heim 5 = some 1158 := by
+  decide +kernel
+
+/-- § 11a Abs 2: Fahrtkostenbeihilfe (Cent) bei `z` Zehnteln; `euro` ist der Jahresbetrag nach § 11a Abs 1. Mehr als
+    zehn Zehntel gibt es nicht (`none`).
+
+    @key 10009531/art2p11a/abs2/satz1 -/
+def fahrtkostenCent (euro z : Nat) : Option Nat := if 10 < z then none else some (euro * 10 * z)
 
 /-- Anwendung: ohne Einkommen, Schulbeihilfe 2026 mit neun und mit zehn Zehnteln; Fahrtkosten mit neun
     Zehnteln 160,20 Euro von 178 Euro. -/
 example :
     gekuerztEuro betraege2026 (ohneEinkommen .schul none) .schul 10 =
-      teilEuro betraege2026 (ohneEinkommen .schul none) .schul ∧
-    gekuerztEuro betraege2026 (ohneEinkommen .schul none) .schul 9 = 1706 ∧
-    fahrtkostenCent 178 9 = 16020 ∧ fahrtkostenCent 178 10 = 17800 := by
+      some (teilEuro betraege2026 (ohneEinkommen .schul none) .schul) ∧
+    gekuerztEuro betraege2026 (ohneEinkommen .schul none) .schul 9 = some 1706 ∧
+    gekuerztEuro betraege2026 (ohneEinkommen .schul none) .schul 11 = none ∧
+    fahrtkostenCent 178 9 = some 16020 ∧ fahrtkostenCent 178 10 = some 17800 ∧ fahrtkostenCent 178 11 = none := by
   refine ⟨gekuerzt_zehn _ _ _, ?_⟩
   decide
 

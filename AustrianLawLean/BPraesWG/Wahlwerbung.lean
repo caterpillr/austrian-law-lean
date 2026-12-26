@@ -40,7 +40,8 @@ bis zum Wahltag des letzten Wahlgangs (`nachAbs8`); Abs 4 nennt er nicht.
 § 28 Abs 16 (`NOR40256589`): „§ 24a Abs. 3 bis 5 und 7, § 25 Abs. 1 und 2 sowie die Anlagen 1 bis 7 in der Fassung des
 Wahlrechtsänderungsgesetzes 2023, BGBl. I Nr. 7/2023, treten mit 1. Jänner 2024 in Kraft.“ Die Funktionen zu den Abs 3, 4, 5 und 7 bekommen den Tag (der Spende, der
 Einnahme) und rechnen mit der an diesem Tag geltenden Fassung; vor dem 5. Juli 2012 antworten sie nicht (`none`). Die
-Ausgabengrenze und Abs 6, 8 und 9 lauten in beiden Fassungen gleich und nehmen keinen Fassungstag.
+Ausgabengrenze und Abs 6, 8 und 9 lauten in beiden Fassungen gleich. § 24a gibt es im RIS erst ab dem 5. Juli 2012;
+auch `grenzeUeberschritten`, `strafe` und die Höchstfrist antworten davor nicht.
 
 ## Rechtsprechung
 
@@ -139,18 +140,25 @@ def obergrenzeCent : Nat := 700000000
 /-- Abs 1 Satz 2: Zu den Ausgaben des Wahlwerbers zählen die der unterstützenden Personen und Gruppen. -/
 def gesamtausgaben (eigene : Nat) (unterstuetzer : List Nat) : Nat := eigene + unterstuetzer.sum
 
+/-- Ab diesem Tag gibt es § 24a. -/
+def einfuehrung : Datum := ⟨2012, 7, 5⟩
+
 /-- Abs 1: Ist die Obergrenze überschritten? „maximal 7 Millionen Euro“: genau 7 Millionen sind nicht darüber.
-    Eingaben sind nur die Ausgaben im Zeitraum des Abs 8. -/
-def grenzeUeberschritten (eigene : Nat) (unterstuetzer : List Nat) : Bool :=
-  decide (obergrenzeCent < gesamtausgaben eigene unterstuetzer)
+    Eingaben sind nur die Ausgaben im Zeitraum des Abs 8. `none`, wenn der letzte Wahltag vor dem 5. Juli 2012 liegt. -/
+def grenzeUeberschritten (wahltag : Datum) (eigene : Nat) (unterstuetzer : List Nat) : Option Bool :=
+  if wahltag.lt einfuehrung then none else some (decide (obergrenzeCent < gesamtausgaben eigene unterstuetzer))
 
 /-- **Satz (Abs 1 Satz 2):** Überschreitet der Wahlwerber die Grenze allein, so auch mit beliebigen Unterstützern. -/
-theorem unterstuetzer_zaehlen_mit (eigene : Nat) (u : List Nat) (h : obergrenzeCent < eigene) :
-    grenzeUeberschritten eigene u = true := by
-  exact decide_eq_true (Nat.lt_of_lt_of_le h (Nat.le_add_right _ _))
+theorem unterstuetzer_zaehlen_mit (d : Datum) (hd : d.lt einfuehrung = false) (eigene : Nat) (u : List Nat)
+    (h : obergrenzeCent < eigene) : grenzeUeberschritten d eigene u = some true := by
+  simp only [grenzeUeberschritten, hd, Bool.false_eq_true, ite_false, gesamtausgaben]
+  exact congrArg some (decide_eq_true (Nat.lt_of_lt_of_le h (Nat.le_add_right _ _)))
 
-example : grenzeUeberschritten 700000000 [] = false ∧ grenzeUeberschritten 700000000 [1] = true ∧
-    grenzeUeberschritten 400000000 [200000000, 100000001] = true ∧ grenzeUeberschritten 700000001 [] = true := by
+example : grenzeUeberschritten ⟨2028, 4, 23⟩ 700000000 [] = some false ∧
+    grenzeUeberschritten ⟨2028, 4, 23⟩ 700000000 [1] = some true ∧
+    grenzeUeberschritten ⟨2028, 4, 23⟩ 400000000 [200000000, 100000001] = some true ∧
+    grenzeUeberschritten ⟨2012, 7, 5⟩ 700000001 [] = some true ∧
+    grenzeUeberschritten ⟨2012, 7, 4⟩ 700000001 [] = none := by
   decide
 
 /-! ## Summen nach Herkunft (Abs 2) -/
@@ -267,11 +275,11 @@ structure Spende where
   /-- Z 11: Dritter, der Spenden gegen Entgelt einwirbt. -/
   entgeltlicheWerbung : Bool
 
-/-- Abs 5 Z 5 in der am Tag geltenden Fassung. Seit 2024: jeder unmittelbare Anteil oder mittelbar mindestens 10 %. Davor:
+/-- Abs 5 Z 5 in der am Tag geltenden Fassung; `none` auch bei Anteilen über 100 %. Seit 2024: jeder unmittelbare Anteil oder mittelbar mindestens 10 %. Davor:
     „mit mindestens 25 vH beteiligt“; ob mittelbare Anteile mitzählen, sagt der Text nicht: Reicht der unmittelbare Anteil allein nicht, die Summe mit dem mittelbaren aber schon, ist das Ergebnis
     `offen`. -/
 def beteiligungVerbot (tag : Datum) (s : Spende) : Option Wertung :=
-  if tag.lt ⟨2012, 7, 5⟩ then none
+  if tag.lt ⟨2012, 7, 5⟩ || decide (10000 < s.direkt) || decide (10000 < s.indirekt) then none
   else if tag.lt ⟨2024, 1, 1⟩ then
     some (if 2500 ≤ s.direkt then .ja
           else if 2500 ≤ s.direkt + s.indirekt then .offen else .nein)
@@ -285,7 +293,7 @@ def fest (w : Schwellen) (s : Spende) : Bool :=
   s.entgeltlicheWerbung
 
 /-- Abs 5 mit Abs 8: Darf die Spende nicht angenommen werden (`ja`: verboten)? Feststehende Verbote gehen den offenen
-    Wertungen vor. `none` vor dem 5. Juli 2012 oder außerhalb des Zeitraums. -/
+    Wertungen vor. `none` vor dem 5. Juli 2012, außerhalb des Zeitraums oder bei Anteilen über 100 %. -/
 def annahmeVerboten (stichtag letzterWahltag tag : Datum) (s : Spende) : Option Wertung :=
   match schwellen tag, beteiligungVerbot tag s with
   | some w, some b =>
@@ -348,7 +356,10 @@ example : annahmeVerboten beispielStichtag beispielWahltag ⟨2028, 3, 1⟩ { mu
     annahmeVerboten beispielStichtag beispielWahltag ⟨2028, 3, 1⟩ { musterSpende 1 with indirekt := 1000 } = some .ja ∧
     annahmeVerboten ⟨2022, 8, 9⟩ ⟨2022, 10, 9⟩ ⟨2022, 9, 1⟩ { musterSpende 1 with direkt := 2499 } = some .nein ∧
     annahmeVerboten ⟨2022, 8, 9⟩ ⟨2022, 10, 9⟩ ⟨2022, 9, 1⟩ { musterSpende 1 with direkt := 2500 } = some .ja ∧
-    annahmeVerboten ⟨2022, 8, 9⟩ ⟨2022, 10, 9⟩ ⟨2022, 9, 1⟩ { musterSpende 1 with direkt := 2400, indirekt := 100 } = some .offen := by
+    annahmeVerboten ⟨2022, 8, 9⟩ ⟨2022, 10, 9⟩ ⟨2022, 9, 1⟩ { musterSpende 1 with direkt := 2400, indirekt := 100 } = some .offen ∧
+    annahmeVerboten beispielStichtag beispielWahltag ⟨2028, 3, 1⟩ { musterSpende 1 with direkt := 10001 } = none ∧
+    annahmeVerboten beispielStichtag beispielWahltag ⟨2028, 3, 1⟩ { musterSpende 1 with indirekt := 10001 } = none ∧
+    annahmeVerboten beispielStichtag beispielWahltag ⟨2028, 3, 1⟩ { musterSpende 1 with direkt := 10000 } = some .ja := by
   decide
 
 /-! ## Strafe (Abs 6) -/
@@ -384,38 +395,54 @@ structure Strafe where
   verfallCent : Nat
   deriving DecidableEq
 
-/-- Abs 6: Strafrahmen bei einer Verletzung; `none`: keine Übertretung nach Abs 6 (nicht genannt oder ohne Vorsatz). -/
-def strafe (p : Pflicht) (vorsatz : Bool) (spendeCent : Nat) : Option Strafe :=
-  if inAbs6 p && vorsatz then some ⟨2000000, spendeCent⟩ else none
+/-- Abs 6: Strafrahmen bei einer Verletzung am Tag `tag`; `none`: keine Übertretung nach Abs 6 (nicht genannt, ohne
+    Vorsatz oder vor dem 5. Juli 2012). -/
+def strafe (tag : Datum) (p : Pflicht) (vorsatz : Bool) (spendeCent : Nat) : Option Strafe :=
+  if !tag.lt einfuehrung && inAbs6 p && vorsatz then some ⟨2000000, spendeCent⟩ else none
 
 /-- Ausgewiesen (folgt aus `inAbs6`): Ausgabengrenze, Sponsoring und Inserate, Weiterleitung und Listen sind in Abs 6 nicht genannt. -/
-theorem obergrenze_ohne_strafsatz_in_abs6 (vorsatz : Bool) (c : Nat) :
-    strafe .ausgabengrenze vorsatz c = none ∧ strafe .sponsoringInserate vorsatz c = none ∧
-      strafe .weiterleitungRechnungshof vorsatz c = none ∧ strafe .listen vorsatz c = none := by
+theorem obergrenze_ohne_strafsatz_in_abs6 (d : Datum) (vorsatz : Bool) (c : Nat) :
+    strafe d .ausgabengrenze vorsatz c = none ∧ strafe d .sponsoringInserate vorsatz c = none ∧
+      strafe d .weiterleitungRechnungshof vorsatz c = none ∧ strafe d .listen vorsatz c = none := by
   simp [strafe, inAbs6]
 
 /-- Ausgewiesen: ohne Vorsatz keine Übertretung nach Abs 6. -/
-theorem ohne_vorsatz_keine_uebertretung (p : Pflicht) (c : Nat) : strafe p false c = none := by
+theorem ohne_vorsatz_keine_uebertretung (d : Datum) (p : Pflicht) (c : Nat) : strafe d p false c = none := by
   simp [strafe]
 
 /-- Der Verfall richtet sich nach der Spende, nicht nach der Geldstrafe: Er kann über 20 000 Euro liegen. -/
-example : strafe .annahmeverbot true 5000000 = some ⟨2000000, 5000000⟩ ∧ strafe .ausweisen true 60000 = some ⟨2000000, 60000⟩ ∧
-    strafe .melden true 1 = some ⟨2000000, 1⟩ ∧ strafe .zerlegen true 1 = some ⟨2000000, 1⟩ := by
+example : strafe ⟨2028, 3, 1⟩ .annahmeverbot true 5000000 = some ⟨2000000, 5000000⟩ ∧
+    strafe ⟨2028, 3, 1⟩ .ausweisen true 60000 = some ⟨2000000, 60000⟩ ∧ strafe ⟨2028, 3, 1⟩ .melden true 1 = some ⟨2000000, 1⟩ ∧
+    strafe ⟨2012, 7, 5⟩ .zerlegen true 1 = some ⟨2000000, 1⟩ ∧ strafe ⟨2012, 7, 4⟩ .zerlegen true 1 = none := by
   decide
 
 /-! ## Fristen (Abs 9) -/
 
 /-- Abs 9: spätestes Ende der Weiterleitung, drei Monate nach dem Wahltag. Kein Aufschub an Samstagen, Sonn- und
     Feiertagen (§ 24 Abs 1 BPräsWG mit § 123 Abs 1 NRWO; Anwendung auf diese Frist). Welcher Wahltag bei zwei
-    Wahlgängen gemeint ist, sagt Abs 9 nicht: Eingabe. „unverzüglich“ kann eine frühere Weiterleitung verlangen. -/
-def hoechstfristEnde (wahltag : Datum) : Datum := wahltag.plusMonate 3
+    Wahlgängen gemeint ist, sagt Abs 9 nicht: Eingabe. „unverzüglich“ kann eine frühere Weiterleitung verlangen.
+    `none` vor dem 5. Juli 2012. -/
+def hoechstfristEnde (wahltag : Datum) : Option Datum :=
+  if wahltag.lt einfuehrung then none else some (wahltag.plusMonate 3)
 
 /-- Abs 9: Wurde die Höchstfrist gewahrt? Ein `true` sagt nichts über „unverzüglich“. -/
-def hoechstfristGewahrt (wahltag weitergeleitet : Datum) : Bool := weitergeleitet.le (hoechstfristEnde wahltag)
+def hoechstfristGewahrt (wahltag weitergeleitet : Datum) : Option Bool :=
+  (hoechstfristEnde wahltag).map fun e => weitergeleitet.le e
 
 /-- Wahltag 23. April 2028: Ende 23. Juli 2028, ein Sonntag, ohne Aufschub. -/
-example : hoechstfristEnde ⟨2028, 4, 23⟩ = ⟨2028, 7, 23⟩ ∧ hoechstfristGewahrt ⟨2028, 4, 23⟩ ⟨2028, 7, 23⟩ = true ∧
-    hoechstfristGewahrt ⟨2028, 4, 23⟩ ⟨2028, 7, 24⟩ = false ∧ hoechstfristEnde ⟨2027, 11, 30⟩ = ⟨2028, 2, 29⟩ := by
+example : hoechstfristEnde ⟨2028, 4, 23⟩ = some ⟨2028, 7, 23⟩ ∧
+    hoechstfristGewahrt ⟨2028, 4, 23⟩ ⟨2028, 7, 23⟩ = some true ∧
+    hoechstfristGewahrt ⟨2028, 4, 23⟩ ⟨2028, 7, 24⟩ = some false ∧ hoechstfristEnde ⟨2027, 11, 30⟩ = some ⟨2028, 2, 29⟩ ∧
+    hoechstfristEnde ⟨2012, 7, 4⟩ = none ∧ hoechstfristEnde ⟨2012, 7, 5⟩ = some ⟨2012, 10, 5⟩ := by
   decide +kernel
+
+/-- Die Stichtage des Abs 5 Z 5 (5. Juli 2012, 1. Jänner 2024) und 100 % als größter Anteil. -/
+example :
+    beteiligungVerbot ⟨2012, 7, 4⟩ (musterSpende 1) = none ∧
+    beteiligungVerbot ⟨2012, 7, 5⟩ (musterSpende 1) = some .nein ∧
+    beteiligungVerbot ⟨2023, 12, 31⟩ { musterSpende 1 with direkt := 100 } = some .nein ∧
+    beteiligungVerbot ⟨2024, 1, 1⟩ { musterSpende 1 with direkt := 100 } = some .ja ∧
+    beteiligungVerbot ⟨2024, 1, 1⟩ { musterSpende 1 with indirekt := 10000 } = some .ja ∧
+    beteiligungVerbot ⟨2024, 1, 1⟩ { musterSpende 1 with indirekt := 10001 } = none := by decide
 
 end AustrianLawLean.BPraesWG.Wahlwerbung

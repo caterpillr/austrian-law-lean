@@ -28,7 +28,7 @@ Die VwGH-, OGH- und LVwG-Abfragen nach „GVG Bgld 2007 §11“ ergaben am 26. D
 
 ## Geltungsbeginn
 
-Die Funktionen geben für Rechtsgeschäfte vor dem 19. Juni 2014 `none`: Ab diesem Tag führt das RIS die geltende Fassung des
+Die Funktionen mit Stichtag geben für Rechtsgeschäfte vor dem 19. Juni 2014 `none`: Ab diesem Tag führt das RIS die geltende Fassung des
 § 5 (auf den § 12 verweist); §§ 2 und 12 gelten seit 1. Jänner 2014, §§ 3 und 11 seit 6. April 2007. Frühere Fassungen sind
 nicht modelliert; § 33 wendet auf Rechtsgeschäfte vor dem Inkrafttreten das Grundverkehrsgesetz 1995 an.
 
@@ -153,23 +153,31 @@ structure Person where
   /-- § 3 Abs 2 und § 11 Abs 3: Gleichbehandlung kraft Staatsvertrags oder staatsrechtlicher Verpflichtung. -/
   staatsvertrag : Wertung
 
+/-- Sind die Anteile möglich (höchstens 100 %)? -/
+def anteilMoeglich : Erwerber → Bool
+  | .mensch _ => true
+  | .gesellschaft _ a b => decide (a ≤ 10000) && decide (b ≤ 10000)
+  | .stiftung a b => decide (a ≤ 10000) && decide (b ≤ 10000)
+
 /-- § 11 Abs 1 und 3, § 3: Braucht der Erwerb eine Genehmigung nach § 11? `erwerbNach4Oder7`: ein Erwerb gemäß §§ 4
     oder 7. Grundstücke, die nach § 1 Abs 3 nicht unterliegen (Eisenbahnbuch; weder land- und forstwirtschaftlich noch
-    Baugrund), gehen als `erwerbNach4Oder7 = false` ein. `none` vor dem Geltungsbeginn des Modells.
+    Baugrund), gehen als `erwerbNach4Oder7 = false` ein. `none` vor dem Geltungsbeginn des Modells und bei unmöglichen
+    Anteilen (über 100 %).
     @key p11/abs1, p11/abs3 -/
 def genehmigungNoetig (stichtag : Datum) (p : Person) (erwerbNach4Oder7 : Bool) (a : Ausnahmen) : Option Wertung :=
   if Datum.lt stichtag ab then none
+  else if !anteilMoeglich p.erwerber then none
   else if !istAuslaendisch p.erwerber || p.freiheit || !erwerbNach4Oder7 || genehmigungsfrei12 a then some .nein
   else some (Wertung.nicht p.staatsvertrag)
 
 /-- § 3 Abs 1 und 2: Wer eine Freiheit ausübt oder wen ein Staatsvertrag gleichstellt, braucht keine Genehmigung.
     @key p3/abs1-2 -/
 theorem gleichgestellte_frei (stichtag : Datum) (p : Person) (t : Bool) (a : Ausnahmen) (hs : Datum.lt stichtag ab = false)
-    (h : p.freiheit = true ∨ p.staatsvertrag = .ja) : genehmigungNoetig stichtag p t a = some .nein := by
+    (hm : anteilMoeglich p.erwerber = true) (h : p.freiheit = true ∨ p.staatsvertrag = .ja) : genehmigungNoetig stichtag p t a = some .nein := by
   unfold genehmigungNoetig
   rcases h with h | h
-  · simp [hs, h]
-  · simp only [hs, Bool.false_eq_true, ite_false, h]
+  · simp [hs, hm, h]
+  · simp only [hs, hm, Bool.false_eq_true, Bool.not_true, ite_false, h]
     split <;> rfl
 
 /-- Beispiel: Ein US-Bürger kauft von einem Fremden ein Baugrundstück: Genehmigung nötig; vom Onkel, ohne Erbenstellung,
@@ -178,7 +186,15 @@ example : genehmigungNoetig ⟨2026, 3, 2⟩ ⟨.mensch false, false, .nein⟩ t
     ∧ genehmigungNoetig ⟨2026, 3, 2⟩ ⟨.mensch false, false, .nein⟩ true ⟨.onkelNichte false, false, false, false⟩ = some .ja
     ∧ genehmigungNoetig ⟨2026, 3, 2⟩ ⟨.mensch false, false, .nein⟩ true ⟨.fremd, false, false, true⟩ = some .nein
     ∧ genehmigungNoetig ⟨2026, 3, 2⟩ ⟨.mensch false, false, .offen⟩ true ⟨.fremd, false, false, false⟩ = some .offen
-    ∧ genehmigungNoetig ⟨2014, 6, 18⟩ ⟨.mensch false, false, .nein⟩ true ⟨.fremd, false, false, false⟩ = none := by
+    ∧ genehmigungNoetig ⟨2014, 6, 18⟩ ⟨.mensch false, false, .nein⟩ true ⟨.fremd, false, false, false⟩ = none
+    ∧ genehmigungNoetig ⟨2026, 3, 2⟩ ⟨.gesellschaft true 10001 0, false, .nein⟩ true ⟨.fremd, false, false, false⟩ = none := by
+  decide +kernel
+
+/-- Anteile von 100 % gibt es, darüber nicht; wer Österreicher ist, braucht keine Genehmigung. -/
+example : anteilMoeglich (.gesellschaft true 10000 10000) = true ∧ anteilMoeglich (.gesellschaft true 10001 0) = false
+    ∧ anteilMoeglich (.gesellschaft true 0 10001) = false ∧ anteilMoeglich (.stiftung 10000 10000) = true
+    ∧ anteilMoeglich (.stiftung 10001 0) = false ∧ anteilMoeglich (.stiftung 0 10001) = false
+    ∧ genehmigungNoetig ⟨2026, 3, 2⟩ ⟨.mensch true, false, .nein⟩ true ⟨.fremd, false, false, false⟩ = some .nein := by
   decide +kernel
 
 /-! ## Voraussetzungen (§ 11 Abs 2) -/
@@ -235,6 +251,6 @@ example : nichtEntgegen11 ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ ⟨.ja, .ja, none, .
 
 /-- Beispiel zu `gleichgestellte_frei`. -/
 example : genehmigungNoetig ⟨2026, 3, 2⟩ ⟨.mensch false, true, .offen⟩ true ⟨.fremd, false, false, false⟩ = some .nein :=
-  gleichgestellte_frei _ _ _ _ (by decide +kernel) (Or.inl rfl)
+  gleichgestellte_frei _ _ _ _ (by decide +kernel) rfl (Or.inl rfl)
 
 end AustrianLawLean.BglGVG.Auslaender
