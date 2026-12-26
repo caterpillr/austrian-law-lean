@@ -172,6 +172,15 @@ def ankirrungDarf (anzeige am : Datum) (b : Behoerde) : Option Wertung :=
           und (nicht (rechtzeitigMitOderOhneVerschiebung ende v)) (nicht (rechtzeitigMitOderOhneVerschiebung ende am))
       | .schweigt => nicht (rechtzeitigMitOderOhneVerschiebung ende am)
 
+/-- § 40 Abs 5 Satz 1: Die Ankirrung ist „14 Tage vor der geplanten Durchführung“ anzuzeigen. Zurückberechnete Frist gegenüber einer
+    Behörde: fällt der 14. Tag davor auf einen freien Tag, ist offen, ob er oder der vorangehende Tag gilt
+    (`Fristfunktion.rueckwaertsBehoerde`, **Lesart**). `none` vor dem 20. August 2024.
+    @key p40/abs5/satz1 -/
+def ankirrungAnzeigeRechtzeitig (anzeige durchfuehrung : Datum) : Option Wertung :=
+  if Datum.lt anzeige giltAb then none
+  else if Datum.lt durchfuehrung giltAb then none
+  else some ((Fristfunktion.rueckwaertsBehoerde.ende (argKalender .offen) (durchfuehrung.toTag - 14)).rechtzeitig anzeige.toTag)
+
 /-- § 70 Abs 1 Z 16 und 17: Höchststrafe für Verstöße gegen § 40 Abs 1 in Euro; der Versuch ist strafbar (Abs 4). `none` vor dem
     1. April 2026. -/
 def hoechststrafeEuro (tattag : Datum) : Option Nat :=
@@ -212,6 +221,14 @@ theorem ankirrung_anzeige_grenze :
     ankirrungDarf ⟨2026, 10, 1⟩ ⟨2026, 10, 16⟩ .schweigt = some ja ∧
     ankirrungDarf ⟨2026, 10, 1⟩ ⟨2026, 10, 2⟩ .stimmtZu = some ja ∧
     ankirrungDarf ⟨2026, 10, 1⟩ ⟨2026, 11, 1⟩ (.untersagt ⟨2026, 10, 10⟩) = some nein := by decide +kernel
+
+/-- Durchführung am Freitag, 16. Oktober 2026: Die Anzeige am 2. Oktober ist rechtzeitig, am 3. zu spät. Bei Durchführung am Samstag,
+    17. Oktober, fällt der 14. Tag davor auf Samstag, den 3.: Für den 3. ist offen, der 2. reicht sicher. -/
+theorem anzeige_vorlauf :
+    ankirrungAnzeigeRechtzeitig ⟨2026, 10, 2⟩ ⟨2026, 10, 16⟩ = some ja ∧
+    ankirrungAnzeigeRechtzeitig ⟨2026, 10, 3⟩ ⟨2026, 10, 16⟩ = some nein ∧
+    ankirrungAnzeigeRechtzeitig ⟨2026, 10, 2⟩ ⟨2026, 10, 17⟩ = some ja ∧
+    ankirrungAnzeigeRechtzeitig ⟨2026, 10, 3⟩ ⟨2026, 10, 17⟩ = some offen := by decide +kernel
 
 /-- Die Grenzen: 300 und 100 Meter gehören zur Zone, 5 km/h sind noch erlaubt. -/
 theorem abstand_grenzen :
