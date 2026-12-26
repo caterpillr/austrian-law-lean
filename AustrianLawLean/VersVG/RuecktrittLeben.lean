@@ -19,11 +19,11 @@ Verträge ab 2019: `VersVG.Beendigung`. Das zweite alte Rücktrittsrecht, wenn U
 
 Abfrage wie in `VersVG.Leben`.
 
-* **OGH RS0130376** (`ECLI:AT:OGH0002:2015:RS0130376`): Eine falsche Angabe zur Dauer der Frist führt zu einem »unbefristeten Rücktrittsrecht«. Ob der Kunde wegen des Fehlers nicht zurückgetreten ist, spielt keine Rolle.
+* **OGH RS0130376** (`ECLI:AT:OGH0002:2015:RS0130376`): Eine falsche Angabe zur Dauer der Frist führt zu einem »unbefristeten Rücktrittsrecht«. Ob der Fehler der Grund für den späten Rücktritt war, spielt keine Rolle (Beisatz T1, 7 Ob 193/20p).
 * **OGH RS0132887** (`ECLI:AT:OGH0002:2019:RS0132887`), **RS0133031** (`ECLI:AT:OGH0002:2020:RS0133031`), **RS0132997** (`ECLI:AT:OGH0002:2020:RS0132997`): Kleinere Fehler schaden nicht: ein ungenauer Beginn der Frist, die fehlende Adresse des Versicherers in der Belehrung, der Wunsch nach einer schriftlichen Erklärung.
 * **OGH RS0133738** (`ECLI:AT:OGH0002:2021:RS0133738`): Eine Belehrung nach deutschem Recht mit anderen Begriffen erschwert den Rücktritt und zählt nicht.
 * **OGH RS0133797** (`ECLI:AT:OGH0002:2021:RS0133797`): Eine richtige Belehrung erst in der Polizze genügt.
-* **OGH 7 Ob 83/26w** (`ECLI:AT:OGH0002:2026:0070OB00083.26W.0917.000`, zu Verträgen von 2020): Nennen Antrag und Polizze verschiedene Fristen, zählt das nicht als Belehrung, solange der Versicherer den Fehler nicht richtigstellt. Eine klare, richtige Belehrung kann er auch Monate nach dem Abschluss nachholen; dann läuft die Frist.
+* **OGH 7 Ob 83/26w** (`ECLI:AT:OGH0002:2026:0070OB00083.26W.0917.000`, zu Verträgen von 2020 und dem neuen § 5c): Nennen Antrag und Polizze verschiedene Fristen, zählt das nicht als Belehrung, solange der Versicherer den Fehler nicht richtigstellt. Dort holte er die Belehrung Monate später nach und sagte dazu, dass die erste falsch war; damit lief die Frist. Für den alten § 165a hatte der OGH diese Frage davor offen gelassen.
 * **OGH RS0132998** (`ECLI:AT:OGH0002:2020:RS0132998`), **RS0133027** (`ECLI:AT:OGH0002:2020:RS0133027`): Der Rücktritt ist auch nach dem Ende des Vertrags und der Auszahlung möglich. Er verjährt nicht drei Jahre nach dem Abschluss.
 * **OGH 7 Ob 10/20a** (`ECLI:AT:OGH0002:2021:E127891`), nach EuGH C-355/18 (Rust-Hackner): Nur den Rückkaufswert zu zahlen, genügt nach einem Rücktritt nicht. Zinsen, die »mehr als drei Jahre vor der Klagseinbringung« fällig waren, sind verjährt. Ausnahme: Der Vertrag passte schon beim Abschluss nicht zum Kunden, und die Verjährung hielt ihn vom Rücktritt ab.
 * **OGH RS0133271** (`ECLI:AT:OGH0002:2020:RS0133271`), **RS0133370** (`ECLI:AT:OGH0002:2020:RS0133370`): Versicherungssteuer und Risikoprämie bekommt der Kunde nicht zurück.
@@ -34,7 +34,7 @@ Abfrage wie in `VersVG.Leben`.
 ## Befunde
 
 * **Ein Vertrag aus dem Jahr 2005 kann heute noch wegfallen** (`versvg_leben_alt_ohne_belehrung`), wenn die Belehrung fehlte oder eine zu kurze Frist nannte.
-* **Der Versicherer kann das beenden** (`versvg_leben_alt_nachholen`): Belehrt er heute klar und richtig, bleiben noch 30 Tage.
+* **Holt der Versicherer die Belehrung nach, kann es eilig werden** (`versvg_leben_alt_nachholen`): Dann kann eine kurze Frist laufen, je nach Vertragsjahr zwei Wochen oder 30 Tage. Ob das bei diesen alten Verträgen gilt, ist nicht entschieden.
 * **2019 bis 2022 stand anderes im Gesetz** (§ 176 Abs 1a in der alten Fassung): In den ersten fünf Jahren gab es feste, zum Teil kleinere Beträge. Das wurde rückwirkend beseitigt, für alle Rücktritte nach dem 31. Dezember 2018 (§ 191c Abs 24).
 * **Verluste bleiben beim Versicherer** (`versvg_leben_alt_rueckzahlung`): Der Kunde bekommt seine Prämien auch dann zurück, wenn der Fonds stark gefallen ist.
 
@@ -42,7 +42,7 @@ Abfrage wie in `VersVG.Leben`.
 
 * **Wer Verbraucher ist:** Seit Juli 2012 verlangt § 165a Abs 2a die Belehrung nur gegenüber Verbrauchern. Für andere Kunden ist nach Ablauf der Frist `offen`, ob eine fehlende Belehrung hilft. Für Verbraucher mit älteren Verträgen folgt es aus RS0130376.
 * **Verträge von 1994 bis 1996:** Damals gab es das Recht nur gegenüber Versicherern ohne Niederlassung in Österreich. Ob eine fehlende Belehrung schadet, ist `offen`.
-* **Nachgeholte Belehrung:** 7 Ob 83/26w betraf den neuen § 5c. Das Modell überträgt das auf § 165a, weil der OGH mit denselben Vorgaben des Unionsrechts begründet.
+* **Nachgeholte Belehrung:** 7 Ob 83/26w betraf den neuen § 5c. Ob dasselbe für § 165a gilt, ist nicht entschieden, auch wenn der OGH mit denselben Vorgaben der EU begründet. In der neuen Frist ist der Rücktritt jedenfalls möglich, danach ist er `offen`. Nachgeholt ist eine Belehrung, die erst nach der Nachricht vom Vertrag kam.
 * **Absenden:** § 165a sagt nicht, ob es genügt, den Rücktritt am letzten Tag abzuschicken. Kommt er erst nach der Frist an, ist es `offen`.
 * **Form:** § 165a verlangt keine.
 * **Beträge** in Cent.
@@ -137,14 +137,16 @@ def innerhalb (f : Fall) (beginn : Datum) (k : Fristkalender) : Wertung :=
   | _, .nein => .nein
   | _, _ => .offen
 
-/-- **§ 165a Abs 2, 2a mit OGH RS0130376:** Ist der Rücktritt rechtzeitig? Fehlt die Anschrift, läuft die Frist nicht. Fehlt die Belehrung, läuft sie bei Verbrauchern mit Verträgen ab 1997 nicht; sonst ist es `offen`, wenn es darauf ankommt. -/
+/-- **§ 165a Abs 2, 2a mit OGH RS0130376:** Ist der Rücktritt rechtzeitig? Fehlt die Anschrift, läuft die Frist nicht. Fehlt die Belehrung, läuft sie bei Verbrauchern mit Verträgen ab 1997 nicht; sonst ist es `offen`, wenn es darauf ankommt. Kam die Belehrung erst nach der Verständigung vom Vertrag, ist nach ihrer Frist nicht geklärt, ob der Rücktritt noch geht. -/
 def rechtzeitig (f : Fall) (k : Fristkalender) : Wertung :=
   match f.anschrift with
   | none => .ja
   | some a =>
     let start := spaeter (frist f).1 a
     let ohne := innerhalb f start k
-    let mit := f.belehrt.elim .ja fun b => innerhalb f (spaeter start b) k
+    let mit := f.belehrt.elim .ja fun b =>
+      let r := innerhalb f (spaeter start b) k
+      if Datum.lt f.verstaendigt b && r = .nein then .offen else r
     if (f.verbraucher && Datum.le ⟨1997, 1, 1⟩ f.vertrag) || mit = ohne then mit else .offen
 
 /-- **§ 165a:** Ist der Rücktritt wirksam? Vertrag vor 1994 oder nach 2018: kein Ergebnis. -/
@@ -211,10 +213,11 @@ theorem versvg_leben_alt_ohne_belehrung :
     wirksam { f with verbraucher := false, abgesendet := ⟨2015, 3, 9⟩, zugegangen := ⟨2015, 3, 10⟩ } = some .ja ∧ wirksam { f with verbraucher := false, anschrift := none } = some .ja ∧
     wirksam { f with belehrt := some ⟨2015, 2, 10⟩ } = some .nein ∧ wirksam { f with belehrt := some ⟨2015, 2, 10⟩, anschrift := some ⟨2026, 10, 6⟩ } = some .ja := by decide +kernel
 
-/-- **Belehrung nachgeholt** am Dienstag, 6. Oktober 2026: Rücktritt noch bis 5. November. -/
+/-- **Belehrung nachgeholt** am Dienstag, 6. Oktober 2026: Bis 5. November ist der Rücktritt sicher möglich, danach ist es offen. -/
 theorem versvg_leben_alt_nachholen :
     let f : Fall := { beispiel with belehrt := some ⟨2026, 10, 6⟩, abgesendet := ⟨2026, 11, 5⟩, zugegangen := ⟨2026, 11, 5⟩ }
-    wirksam f = some .ja ∧ wirksam { f with abgesendet := ⟨2026, 11, 6⟩, zugegangen := ⟨2026, 11, 6⟩ } = some .nein := by decide +kernel
+    wirksam f = some .ja ∧ wirksam { f with abgesendet := ⟨2026, 11, 6⟩, zugegangen := ⟨2026, 11, 6⟩ } = some .offen ∧
+    wirksam { f with belehrt := some ⟨2015, 2, 10⟩ } = some .nein ∧ wirksam { f with belehrt := some ⟨2015, 2, 11⟩ } = some .offen := by decide +kernel
 
 /-- **Kein Rücktritt** bei Gruppenverträgen und bis sechs Monate Laufzeit. Bis 1996 gab es ihn nur bei Versicherern ohne Niederlassung in Österreich. -/
 theorem versvg_leben_alt_ausnahmen :

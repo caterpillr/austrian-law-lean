@@ -112,14 +112,19 @@ inductive Rechnung where
   | fremde
   deriving DecidableEq, Repr
 
-/-- **§ 179 Abs 1 bis 3 mit OGH RS0128531 und RS0104449:** Für wen gilt die Versicherung? `eindeutigEigene`: Kunde und Versicherer haben eindeutig vereinbart, dass der Kunde das Geld für sich bekommt; `z`: Zustimmung des anderen.
+/-- **§ 179 Abs 1 bis 3 mit OGH RS0128531 und RS0104449:** Für wen gilt die Versicherung? `eindeutigEigene`: Kunde und Versicherer haben eindeutig vereinbart, dass der Kunde das Geld für sich bekommt; `faehig`, `z`: Zustimmung des anderen wie bei `Leben.zustimmungGenuegt`. Ist nicht geklärt, ob sie genügt: kein Ergebnis.
 
 * @key p179/abs1
 * @key p179/abs2/satz1
 * @key p179/abs2/satz2
 * @key p179/abs3/satz1
 * @key p179/abs3/satz2 -/
-def rechnung (eindeutigEigene : Bool) (z : Einwilligung) : Rechnung := if eindeutigEigene && zustimmungGenuegt z then .eigene else .fremde
+def rechnung (eindeutigEigene faehig : Bool) (z : Einwilligung) : Option Rechnung :=
+  if !eindeutigEigene then some .fremde
+  else match zustimmungGenuegt faehig z with
+    | .ja => some .eigene
+    | .nein => some .fremde
+    | .offen => none
 
 /-- **§ 179 Abs 4, § 79:** Schaden Wissen und Fehler des Verletzten, etwa eine verschwiegene Krankheit? `z`: wie der Vertrag zustande kam; zählt nur bei fremder Rechnung.
 
@@ -245,8 +250,8 @@ theorem versvg_unfall_beweis :
 
 /-- **Firma versichert ihre Leute:** Das Geld gehört dem Verletzten, außer die Firma hat eindeutig für sich selbst abgeschlossen und er hat schriftlich zugestimmt. -/
 theorem versvg_unfall_rechnung :
-    rechnung false .keineSchriftliche = .fremde ∧ rechnung false .selbst = .fremde ∧ rechnung true .keineSchriftliche = .fremde ∧ rechnung true .selbst = .eigene ∧
-    rechnung true .kundeAlsVertreter = .fremde ∧ FremdeRechnung.weiterzugeben 5000000 0 = 5000000 := by decide
+    rechnung false true .keineSchriftliche = some .fremde ∧ rechnung false true .selbst = some .fremde ∧ rechnung true true .keineSchriftliche = some .fremde ∧ rechnung true true .selbst = some .eigene ∧
+    rechnung true false .selbst = some .fremde ∧ rechnung true false .kundeAlsVertreter = some .fremde ∧ rechnung true true .andererVertreter = none ∧ FremdeRechnung.weiterzugeben 5000000 0 = 5000000 := by decide
 
 /-- **Verschwiegene Krankheit des Verletzten** schadet, wenn der Kunde für sich abschloss. Sonst nicht, wenn der Verletzte vom Vertrag nichts wusste und der Kunde das offenlegte. -/
 theorem versvg_unfall_kenntnis :

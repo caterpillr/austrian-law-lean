@@ -25,7 +25,7 @@ Abfrage wie in `VersVG.Leben`.
 * **OGH 7 Ob 130/13p** (`ECLI:AT:OGH0002:2013:0070OB00130.13P.1016.000`): Das Recht für Neugeborene gilt nicht, wenn nur eine Zusatzversicherung zur gesetzlichen Krankenversicherung besteht.
 * **OGH 7 Ob 119/17a** (`ECLI:AT:OGH0002:2019:E119773`): § 178k entspricht dem § 163 für die Lebensversicherung. Trat der Versicherungsfall erst nach den drei Jahren ein, muss der Versicherer trotz der falschen Angabe zahlen, außer bei Arglist.
 * **OGH RS0125797** (`ECLI:AT:OGH0002:2010:RS0125797`): Sagt der Versicherer einem Spital die Kosten für eine bestimmte Behandlung zu, ist das keine Zusage nach § 178c.
-* **OGH 7 Ob 107/23w** (`ECLI:AT:OGH0002:2023:0070OB00107.23W.0830.000`): Bei der Versicherung für Verdienstausfall darf der Versicherer kündigen.
+* **OGH 7 Ob 107/23w** (`ECLI:AT:OGH0002:2023:0070OB00107.23W.0830.000`): Dass der Versicherer eine Versicherung für Verdienstausfall kündigen darf, steht in § 178i Abs 2. Die Entscheidung erwähnt es nur (Rz 18). Ob die Klausel im Fall so ein Kündigungsrecht war, ließ sie offen (Rz 27).
 
 ## Befunde
 
@@ -37,7 +37,7 @@ Abfrage wie in `VersVG.Leben`.
 ## Auslegung
 
 * **Widerruf vor dem erlaubten Termin:** Das Gesetz sagt nicht, ob ein zu früher Widerruf später wirksam wird. Das Modell gibt für Behandlungen ab dem erlaubten Termin `offen` aus.
-* **Behandlung am letzten Tag der drei Wochen** ist noch gedeckt. Die Frist läuft ab dem Zugang des Widerrufs.
+* **Behandlung am letzten Tag der drei Wochen** ist noch gedeckt. Ein Aufenthalt im Krankenhaus, der bis dahin begonnen hat, ist es bis zu seinem Ende, eine andere Behandlung nur, soweit sie bis dahin stattfindet. Die Frist läuft ab dem Zugang des Widerrufs.
 * **Ende der Wartezeit:** Der letzte Tag gehört noch dazu. Ein freier Tag verschiebt sie nicht, weil in ihr nichts zu erklären ist.
 * **Kündigung im Gruppenvertrag:** § 178j schließt nur die Kündigung aus wichtigem Grund aus. Nach einer ordentlichen Kündigung können die Versicherten den Vertrag fortsetzen.
 * **Zwei Monate** in § 178e und § 178j: Es zählt der Tag, an dem die Erklärung beim Versicherer ankommt. Endet die Frist an einem freien Tag, gilt der nächste Werktag.
@@ -146,15 +146,16 @@ def Zusage.widerrufbarAb (z : Zusage) : Datum := z.termin.getD (z.tag.plusJahre 
 * @key p178c/abs2/satz1 -/
 def Zusage.letzterTag (z : Zusage) : Datum := if Datum.lt z.widerruf ⟨1996, 9, 1⟩ then z.widerruf.plusMonate 3 else tageNach z.widerruf 21
 
-/-- **§ 178c:** Zahlt der Versicherer eine Behandlung, die an diesem Tag begonnen hat, noch zur Gänze? Zusage vor September 1994: kein Ergebnis.
+/-- **§ 178c:** Zahlt der Versicherer eine Behandlung an diesem Tag noch zur Gänze? `stationaerSeit`: Sie gehört zu einem Aufenthalt im Krankenhaus, der an diesem Tag begonnen hat; dann zählt dieser Beginn. Zusage vor September 1994: kein Ergebnis.
 
 * @key p178c/abs1/satz1
 * @key p178c/abs2/satz2 -/
-def vollGedeckt (z : Zusage) (beginn : Datum) : Option Wertung :=
+def vollGedeckt (z : Zusage) (behandlung : Datum) (stationaerSeit : Option Datum) : Option Wertung :=
+  let tag := stationaerSeit.getD behandlung
   if Datum.lt z.tag ⟨1994, 9, 1⟩ then none
-  else some (if Datum.le beginn z.letzterTag then .ja
+  else some (if Datum.le tag z.letzterTag then .ja
     else (formSeit2012 z.tag z.form).nicht.oder
-      (if Datum.le z.widerrufbarAb z.widerruf then .nein else if Datum.lt beginn z.widerrufbarAb then .ja else .offen))
+      (if Datum.le z.widerrufbarAb z.widerruf then .nein else if Datum.lt tag z.widerrufbarAb then .ja else .offen))
 
 /-! ## Wartezeit und Neugeborene -/
 
@@ -238,8 +239,8 @@ def nochAufloesbar (abschluss erklaert : Datum) (arglist : Wertung) (k : Fristka
   if Datum.lt abschluss ⟨1994, 9, 1⟩ then none else some (Leben.nochRuecktritt abschluss erklaert arglist k)
 
 /-- **§ 178k mit OGH 7 Ob 119/17a:** Muss er trotz der falschen Angaben jedenfalls zahlen, weil der Versicherungsfall erst nach den drei Jahren eintrat? Vertrag vor September 1994: kein Ergebnis. -/
-def jedenfallsLeistung (abschluss fall : Datum) (arglist : Wertung) (k : Fristkalender := argKalender) : Option Wertung :=
-  if Datum.lt abschluss ⟨1994, 9, 1⟩ then none else some (Leben.jedenfallsLeistung abschluss fall arglist k)
+def jedenfallsLeistung (abschluss fall : Datum) (arglist : Wertung) : Option Wertung :=
+  if Datum.lt abschluss ⟨1994, 9, 1⟩ then none else some (Leben.jedenfallsLeistung abschluss fall arglist)
 
 /-! ## Vorsatz und Klauseln -/
 
@@ -312,12 +313,12 @@ theorem versvg_kranken_schwangerschaft : zuschlagSchwangerschaft ⟨2007, 11, 30
 /-- **Zusage der vollen Kosten** vom 3. März 2025 ohne Termin: Widerruf erst ab 3. März 2027. Er wirkt nach drei Wochen und muss in Textform kommen. Wer vorher ins Spital kam, bekommt noch alles. -/
 theorem versvg_kranken_zusage :
     let z : Zusage := ⟨⟨2025, 3, 3⟩, none, ⟨2027, 3, 3⟩, .text true⟩
-    z.widerrufbarAb = ⟨2027, 3, 3⟩ ∧ vollGedeckt z ⟨2027, 3, 24⟩ = some .ja ∧ vollGedeckt z ⟨2027, 3, 25⟩ = some .nein ∧ vollGedeckt { z with form := .muendlich } ⟨2027, 3, 25⟩ = some .ja ∧
+    z.widerrufbarAb = ⟨2027, 3, 3⟩ ∧ vollGedeckt z ⟨2027, 3, 24⟩ none = some .ja ∧ vollGedeckt z ⟨2027, 3, 25⟩ none = some .nein ∧ vollGedeckt z ⟨2027, 4, 6⟩ (some ⟨2027, 3, 24⟩) = some .ja ∧ vollGedeckt z ⟨2027, 4, 6⟩ (some ⟨2027, 3, 25⟩) = some .nein ∧ vollGedeckt { z with form := .muendlich } ⟨2027, 3, 25⟩ none = some .ja ∧
     (let frueh : Zusage := { z with widerruf := ⟨2026, 10, 6⟩ }
-     vollGedeckt frueh ⟨2026, 11, 3⟩ = some .ja ∧ vollGedeckt frueh ⟨2027, 3, 3⟩ = some .offen ∧ vollGedeckt { frueh with termin := some ⟨2026, 10, 1⟩ } ⟨2026, 11, 3⟩ = some .nein) ∧
-    vollGedeckt ⟨⟨1994, 9, 1⟩, some ⟨1995, 1, 1⟩, ⟨1996, 8, 30⟩, .unterschrieben⟩ ⟨1996, 11, 30⟩ = some .ja ∧ vollGedeckt ⟨⟨1994, 9, 1⟩, some ⟨1995, 1, 1⟩, ⟨1996, 9, 1⟩, .unterschrieben⟩ ⟨1996, 11, 30⟩ = some .nein ∧
+     vollGedeckt frueh ⟨2026, 11, 3⟩ none = some .ja ∧ vollGedeckt frueh ⟨2027, 3, 3⟩ none = some .offen ∧ vollGedeckt { frueh with termin := some ⟨2026, 10, 1⟩ } ⟨2026, 11, 3⟩ none = some .nein) ∧
+    vollGedeckt ⟨⟨1994, 9, 1⟩, some ⟨1995, 1, 1⟩, ⟨1996, 8, 30⟩, .unterschrieben⟩ ⟨1996, 11, 30⟩ none = some .ja ∧ vollGedeckt ⟨⟨1994, 9, 1⟩, some ⟨1995, 1, 1⟩, ⟨1996, 9, 1⟩, .unterschrieben⟩ ⟨1996, 11, 30⟩ none = some .nein ∧
     ({ z with widerruf := ⟨1996, 8, 31⟩ } : Zusage).letzterTag = ⟨1996, 11, 30⟩ ∧
-    vollGedeckt ⟨⟨1994, 8, 31⟩, none, ⟨1997, 1, 7⟩, .unterschrieben⟩ ⟨1997, 3, 4⟩ = none := by decide +kernel
+    vollGedeckt ⟨⟨1994, 8, 31⟩, none, ⟨1997, 1, 7⟩, .unterschrieben⟩ ⟨1997, 3, 4⟩ none = none := by decide +kernel
 
 /-- **Wartezeit:** drei, acht, neun und 36 Monate sind erlaubt, mehr nur für ein bekanntes Leiden. In der Wartezeit muss der Kunde beweisen, dass die Krankheit neu ist. -/
 theorem versvg_kranken_wartezeit :
@@ -352,6 +353,7 @@ theorem versvg_kranken_falsche_angaben :
     nochAufloesbar v ⟨2023, 10, 6⟩ .nein = some .ja ∧ nochAufloesbar v ⟨2023, 10, 7⟩ .nein = some .nein ∧ nochAufloesbar v ⟨2023, 10, 7⟩ .ja = some .ja ∧
     nochAufloesbar ⟨1994, 9, 1⟩ ⟨1997, 9, 9⟩ .nein = some .nein ∧ nochAufloesbar ⟨1994, 8, 31⟩ ⟨1997, 9, 9⟩ .nein = none ∧
     jedenfallsLeistung v ⟨2023, 10, 7⟩ .nein = some .ja ∧ jedenfallsLeistung v ⟨2023, 10, 6⟩ .nein = some .nein ∧ jedenfallsLeistung v ⟨2023, 10, 7⟩ .ja = some .nein ∧
+    jedenfallsLeistung ⟨2022, 10, 4⟩ ⟨2025, 10, 6⟩ .nein = some .ja ∧
     jedenfallsLeistung ⟨1994, 9, 1⟩ ⟨1997, 9, 9⟩ .nein = some .ja ∧ jedenfallsLeistung ⟨1994, 8, 31⟩ ⟨1997, 9, 9⟩ .nein = none := by decide +kernel
 
 /-- **Absicht:** Wer sich selbst absichtlich krank macht oder verletzt, bekommt nichts. Verletzt der Kunde ein mitversichertes Familienmitglied, zahlt der Versicherer diesem. -/

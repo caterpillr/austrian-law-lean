@@ -39,10 +39,10 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 159 bis 178n (Justiz, VwGH, VfGH)
 ## Auslegung
 
 * **Schriftliche Vollmacht:** RS0019354 verwirft nur die mündliche. Dass eine schriftliche genügt, ist eine Folgerung.
-* **Ist der Versicherte nicht entscheidungsfähig** und wäre der Kunde sein Vertreter, muss jemand anderer für ihn zustimmen, etwa ein Kurator.
+* **Ist der Versicherte nicht entscheidungsfähig** und wäre der Kunde sein Vertreter, muss jemand anderer für ihn zustimmen, etwa ein Kurator. Unterschreibt ein gesetzlicher Vertreter für jemanden, der selbst entscheiden kann, ist es `offen`.
 * **§ 161:** Wissen und Verschulden des Versicherten zählen neben denen des Kunden. Das Modell prüft den Rücktritt für beide und lässt einen genügen.
 * **Drei Jahre bei älteren Verträgen:** §§ 163 und 164 Abs 2 gelten seit 1. Jänner 1995 auch für sie, denn § 191b Abs 2 nimmt sie nicht aus. Vorher waren es zehn Jahre. Es zählt der Tag des Rücktritts oder des Versicherungsfalls (Folgerung).
-* **Letzter Tag:** Fällt er auf einen freien Tag, genügt der nächste Werktag, wie sonst im Zivilrecht.
+* **Letzter Tag:** Fällt er auf einen freien Tag, genügt für eine Erklärung oder Meldung der nächste Werktag, wie sonst im Zivilrecht. Für den Versicherungsfall gilt das nicht: Er ist ein Ereignis, keine Erklärung. Tritt er einen Tag nach den drei Jahren ein, muss der Versicherer zahlen, auch an einem Sonntag.
 * **Versicherungsfall in den drei Jahren:** Dann gelten die allgemeinen Regeln (`Anzeigepflicht.leistung`), auch wenn der Versicherer erst später davon erfährt.
 * **Bezugsberechtigter als Täter:** Fällt seine Bezeichnung weg, bekommt das Geld nach § 168 der Kunde oder sein Nachlass, wenn sonst niemand bezeichnet ist (`VersVG.Bezugsrecht`).
 * **Meldung des Todes:** Wie bei anderen Versicherungen genügt es auch später, wenn man meldet, sobald man davon weiß (§ 33 Abs 1).
@@ -112,12 +112,13 @@ inductive Einwilligung where
   | andererVertreter
   deriving DecidableEq, Repr
 
-/-- **§ 159 Abs 2 mit OGH RS0019354:** Genügt diese Zustimmung? Fehlt eine nötige Zustimmung, ist der Vertrag ungültig.
+/-- **§ 159 Abs 2 mit OGH RS0019354:** Genügt diese Zustimmung? `faehig`: Der andere ist entscheidungsfähig, bei einer Vollmacht an dem Tag, an dem er sie gab. Fehlt eine nötige Zustimmung, ist der Vertrag ungültig.
 
 * @key p159/abs2/satz2 -/
-def zustimmungGenuegt : Einwilligung → Bool
-  | .selbst | .andererVertreter | .bevollmaechtigter true => true
-  | .keineSchriftliche | .kundeAlsVertreter | .bevollmaechtigter false => false
+def zustimmungGenuegt (faehig : Bool) : Einwilligung → Wertung
+  | .selbst | .bevollmaechtigter true => Wertung.ofBool faehig
+  | .andererVertreter => if faehig then .offen else .ja
+  | .keineSchriftliche | .kundeAlsVertreter | .bevollmaechtigter false => .nein
 
 /-! ## Falsche Angaben -/
 
@@ -137,8 +138,11 @@ def leistungBeiFalschemAlter (leistung vereinbart richtig : Nat) : Nat := if ric
 * @key p162/t1/satz2 -/
 def ruecktrittWegenAlter (sonst nichtVersicherbar : Bool) : Bool := sonst && nichtVersicherbar
 
-/-- Liegt der Tag noch in den drei Jahren nach dem Beginn? Vor 1995 waren es zehn. -/
-def inDenJahren (beginn tag : Datum) (k : Fristkalender) : Wertung := inFrist k (beginn.plusJahre (if Datum.lt tag ⟨1995, 1, 1⟩ then 10 else 3)) tag
+/-- Letzter Tag der drei Jahre nach dem Beginn. Vor 1995 waren es zehn. `tag`: der Tag, auf den es ankommt. -/
+def endeDerJahre (beginn tag : Datum) : Datum := beginn.plusJahre (if Datum.lt tag ⟨1995, 1, 1⟩ then 10 else 3)
+
+/-- Liegt eine Erklärung an diesem Tag noch in den drei Jahren? Endet die Frist an einem freien Tag, genügt der nächste Werktag. -/
+def inDenJahren (beginn tag : Datum) (k : Fristkalender) : Wertung := inFrist k (endeDerJahre beginn tag) tag
 
 /-- **§ 163:** Ist der Rücktritt wegen einer falschen oder fehlenden Angabe an diesem Tag noch möglich, soweit es auf die Jahre seit dem Abschluss ankommt? Dazu müssen die Voraussetzungen erfüllt sein, auch der Monat ab Kenntnis (`Anzeigepflicht.erklaert`).
 
@@ -147,9 +151,9 @@ def inDenJahren (beginn tag : Datum) (k : Fristkalender) : Wertung := inFrist k 
 def nochRuecktritt (abschluss ruecktritt : Datum) (arglist : Wertung) (k : Fristkalender := argKalender) : Wertung :=
   arglist.oder (inDenJahren abschluss ruecktritt k)
 
-/-- **§ 163 mit OGH RS0131745:** Muss der Versicherer trotz der falschen Angabe jedenfalls zahlen, weil der Versicherungsfall erst nach den drei Jahren eintrat? Bei `nein` entscheiden die allgemeinen Regeln (`Anzeigepflicht.leistung`). -/
-def jedenfallsLeistung (abschluss fall : Datum) (arglist : Wertung) (k : Fristkalender := argKalender) : Wertung :=
-  arglist.nicht.und (inDenJahren abschluss fall k).nicht
+/-- **§ 163 mit OGH RS0131745:** Muss der Versicherer trotz der falschen Angabe jedenfalls zahlen, weil der Versicherungsfall erst nach den drei Jahren eintrat? Er ist ein Ereignis, ein freier Tag verlängert die drei Jahre dafür nicht. Bei `nein` entscheiden die allgemeinen Regeln (`Anzeigepflicht.leistung`). -/
+def jedenfallsLeistung (abschluss fall : Datum) (arglist : Wertung) : Wertung :=
+  arglist.nicht.und (Wertung.ofBool (Datum.lt (endeDerJahre abschluss fall) fall))
 
 /-! ## Höhere Gefahr -/
 
@@ -250,10 +254,11 @@ theorem versvg_leben_einwilligung :
     einwilligungNoetig { p with leistung := 900001 } = true ∧ einwilligungNoetig { p with leistung := 850000, festgesetzt := none } = true ∧
     einwilligungNoetig { p with eigenesKind := some 0 } = false ∧ einwilligungNoetig { p with eigenesKind := some 1000000 } = true := by decide
 
-/-- **Welche Zustimmung genügt:** schriftlich vom Versicherten selbst. Ein Bevollmächtigter braucht eine schriftliche Vollmacht. Der Kunde kann nicht für den anderen zustimmen. -/
+/-- **Welche Zustimmung genügt:** schriftlich vom Versicherten selbst. Ein Bevollmächtigter braucht eine schriftliche Vollmacht. Der Kunde kann nicht für den anderen zustimmen. Kann der Versicherte nicht selbst entscheiden, unterschreibt ein anderer Vertreter. -/
 theorem versvg_leben_zustimmung :
-    zustimmungGenuegt .selbst = true ∧ zustimmungGenuegt .keineSchriftliche = false ∧ zustimmungGenuegt (.bevollmaechtigter true) = true ∧
-    zustimmungGenuegt (.bevollmaechtigter false) = false ∧ zustimmungGenuegt .kundeAlsVertreter = false ∧ zustimmungGenuegt .andererVertreter = true := by decide
+    zustimmungGenuegt true .selbst = .ja ∧ zustimmungGenuegt false .selbst = .nein ∧ zustimmungGenuegt true .keineSchriftliche = .nein ∧ zustimmungGenuegt true (.bevollmaechtigter true) = .ja ∧
+    zustimmungGenuegt false (.bevollmaechtigter true) = .nein ∧ zustimmungGenuegt true (.bevollmaechtigter false) = .nein ∧ zustimmungGenuegt false .kundeAlsVertreter = .nein ∧
+    zustimmungGenuegt false .andererVertreter = .ja ∧ zustimmungGenuegt true .andererVertreter = .offen := by decide
 
 /-- **Auch der Versicherte muss richtig antworten:** Weiß nur er von seiner Krankheit und verschweigt er sie, kann der Versicherer zurücktreten. -/
 theorem versvg_leben_anderer :
@@ -272,11 +277,14 @@ theorem versvg_leben_ruecktritt :
     nochRuecktritt v ⟨2023, 10, 6⟩ .nein = .ja ∧ nochRuecktritt v ⟨2023, 10, 7⟩ .nein = .nein ∧ nochRuecktritt v ⟨2023, 10, 7⟩ .ja = .ja ∧ nochRuecktritt v ⟨2023, 10, 7⟩ .offen = .offen ∧
     nochRuecktritt ⟨1988, 5, 4⟩ ⟨1994, 12, 31⟩ .nein = .ja ∧ nochRuecktritt ⟨1988, 5, 4⟩ ⟨1995, 1, 1⟩ .nein = .nein ∧ nochRuecktritt ⟨1984, 5, 4⟩ ⟨1994, 6, 1⟩ .nein = .nein ∧ nochRuecktritt ⟨1985, 2, 1⟩ ⟨1994, 12, 1⟩ .nein = .ja := by decide +kernel
 
-/-- **Tod nach drei Jahren:** Der Versicherer muss zahlen, außer bei Arglist. Bei einem Tod davor gelten die allgemeinen Regeln. -/
+/-- **Tod nach drei Jahren:** Der Versicherer muss zahlen, außer bei Arglist. Bei einem Tod davor gelten die allgemeinen Regeln. Enden die drei Jahre an einem Samstag, zählt ein Tod am Sonntag schon als später; zurücktreten kann der Versicherer noch bis Montag. -/
 theorem versvg_leben_leistung :
     let v : Datum := ⟨2020, 10, 6⟩
     jedenfallsLeistung v ⟨2023, 10, 7⟩ .nein = .ja ∧ jedenfallsLeistung v ⟨2023, 10, 6⟩ .nein = .nein ∧ jedenfallsLeistung v ⟨2023, 10, 7⟩ .ja = .nein ∧
-    jedenfallsLeistung v ⟨2023, 10, 7⟩ .offen = .offen := by decide +kernel
+    jedenfallsLeistung v ⟨2023, 10, 7⟩ .offen = .offen ∧
+    jedenfallsLeistung ⟨2022, 10, 4⟩ ⟨2025, 10, 5⟩ .nein = .ja ∧ jedenfallsLeistung ⟨2022, 10, 4⟩ ⟨2025, 10, 6⟩ .nein = .ja ∧ jedenfallsLeistung ⟨2022, 10, 4⟩ ⟨2025, 10, 4⟩ .nein = .nein ∧
+    nochRuecktritt ⟨2022, 10, 4⟩ ⟨2025, 10, 6⟩ .nein = .ja ∧ nochRuecktritt ⟨2022, 10, 4⟩ ⟨2025, 10, 7⟩ .nein = .nein ∧
+    jedenfallsLeistung ⟨1988, 5, 4⟩ ⟨1994, 12, 31⟩ .nein = .nein ∧ jedenfallsLeistung ⟨1988, 5, 4⟩ ⟨1995, 1, 1⟩ .nein = .ja := by decide +kernel
 
 /-- **Gefährlicher Beruf oder Sport nach dem Abschluss:** zählt nur, wenn der Vertrag ihn ausdrücklich nennt und der Kunde das in Textform erklärt hat, und nur drei Jahre lang. -/
 theorem versvg_leben_gefahr :

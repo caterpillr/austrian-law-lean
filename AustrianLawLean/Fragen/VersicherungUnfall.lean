@@ -27,7 +27,7 @@ theorem frage_unfall_frist :
 open VersVG.Unfall in
 /-- **Frage:** Ihre Firma hat für alle eine Unfallversicherung abgeschlossen, und Sie hatten einen Unfall. Wem gehört das Geld? **Antwort:** Im Zweifel Ihnen. Zahlt der Versicherer an die Firma, muss sie das Geld an Sie weitergeben. Anders ist es nur, wenn sie die Versicherung eindeutig für sich selbst abgeschlossen hat und Sie schriftlich zugestimmt haben. -/
 theorem frage_unfall_firma :
-    rechnung false .keineSchriftliche = .fremde ∧ rechnung true .keineSchriftliche = .fremde ∧ rechnung true .selbst = .eigene ∧ VersVG.FremdeRechnung.weiterzugeben 5000000 0 = 5000000 := by decide
+    rechnung false true .keineSchriftliche = some .fremde ∧ rechnung true true .keineSchriftliche = some .fremde ∧ rechnung true true .selbst = some .eigene ∧ VersVG.FremdeRechnung.weiterzugeben 5000000 0 = 5000000 := by decide
 
 open VersVG.Unfall in
 /-- **Frage:** Müssen Sie sich nach einem Unfall operieren lassen, damit die Versicherung zahlt? **Antwort:** Sie müssen für Ihre Heilung tun, was möglich und zumutbar ist. Eine riskante Operation gehört nicht dazu, ein einfacher Eingriff mit sehr guten Aussichten schon. Geld verlieren Sie dadurch meist nur, wenn der Vertrag das genau regelt. -/
