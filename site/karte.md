@@ -1,4 +1,4 @@
-# Karte: wie weit ist das Projekt?
+# Was schon erfasst ist
 
 Jeder Kasten ist ein geltendes Gesetz oder eine Verordnung, je größer, desto mehr Bestimmungen hat sie. **Je dunkler das Grün, desto mehr davon ist
 erfasst**; grau heißt noch nichts. Oben steht das Bundesrecht, daneben das Recht der neun Länder.
