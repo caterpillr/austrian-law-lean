@@ -42,7 +42,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §67“, „StVO §76
 
 ## Nicht modelliert
 
-* Einsatzfahrzeuge (§ 26) und Dienstfahrten (§ 26a): `Einsatzfahrzeug`. Halten und Parken: `HaltenParken`, `Behindertenausweis`. Ausnahmen im Einzelfall: `Ausnahmebewilligung`. Spielen auf der Straße im Übrigen: § 88.
+* Einsatzfahrzeuge (§ 26) und Dienstfahrten (§ 26a): `Einsatzfahrzeug`. Halten und Parken: `HaltenParken`, `Behindertenausweis`. Ausnahmen im Einzelfall: `Ausnahmebewilligung`. Spielen auf der Straße im Übrigen: `SpielUndWintersport`.
 * @nicht-modelliert p67/abs4: siehe `StVO.Verkehrsverordnung`; Kundmachung durch Zeichen am Anfang und Ende.
 * @nicht-modelliert p76a/abs1/satz4: siehe `StVO.Ausnahmebewilligung`; Ausnahmen nach § 45.
 * @nicht-modelliert p76a/abs3: siehe `StVO.Verkehrsverordnung`; Kundmachung.

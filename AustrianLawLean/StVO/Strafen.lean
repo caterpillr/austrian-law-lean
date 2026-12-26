@@ -49,9 +49,9 @@ in Stunden (eine Woche sind 168 Stunden). (3) Die Wertungen `besondersGefaehrlic
 
 ## Nicht modelliert
 
-* Abs 1, 1a, 1b (siehe `StVO.Alkohol`), Abs 2d bis 2f (siehe `StVO.Geschwindigkeit`), Abs 2 lit e und f, Abs 2a, 2b, 2g, Abs 2c Z 5 bis 10, Abs 3 lit c bis k, Abs 4, 4a, 7: nicht Gegenstand von Lauf 2 oder an anderer Stelle behandelt.
-* Abs 5 (Versuch), die Organstrafverfügung (§ 50 VStG, Abs 4a), die Strafbemessung (§ 19 VStG), Kumulation und Absorption (§ 22 VStG), die Verjährung (§ 31 VStG), das Verschulden (§ 5 VStG), die Gerichtszuständigkeit (Abs 6 lit c bleibt eine Wertung des Aufrufers).
-* Abs 6 lit e (Personen nach § 68 Abs 6, § 68a Abs 7): nicht abgefragt.
+* Abs 1, 1a, 1b (siehe `StVO.Alkohol`), Abs 2d bis 2f (siehe `StVO.Geschwindigkeit`), Abs 2 lit e und f, Abs 2a, 2b, 2g, Abs 2c Z 5 bis 10, Abs 3 lit c bis k, Abs 4, 4a, 7: siehe `StVO.Strafkatalog`.
+* Abs 5 (Versuch): siehe `StVO.Strafkatalog`. Organstrafen und Vorstrafen (§ 100): siehe `StVO.Strafverfahren`. Die Strafbemessung (§ 19 VStG), Kumulation und Absorption (§ 22 VStG), die Verjährung (§ 31 VStG), das Verschulden (§ 5 VStG), die Gerichtszuständigkeit (Abs 6 lit c bleibt eine Wertung des Aufrufers).
+* Abs 6 lit e (Personen nach § 68 Abs 6, § 68a Abs 7): siehe `StVO.Strafkatalog`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
