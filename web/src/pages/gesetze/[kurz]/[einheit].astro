@@ -2,6 +2,7 @@
 // Seite je Einheit eines Gesetzes (Teil, Hauptstück, Abschnitt …): alle Paragraphen mit Status und Lean-Modulen.
 import type { GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
+import { ankerVergeber } from '../../../lib/stelle';
 import Seite from '../../../layouts/Seite.astro';
 import Balken from '../../../components/Balken.astro';
 import Module from '../../../components/Module.astro';
@@ -19,6 +20,7 @@ export const getStaticPaths = (async () =>
 ) satisfies GetStaticPaths;
 
 const { g, einheit } = Astro.props;
+const stelle = ankerVergeber();
 ---
 <Seite titel={einheit.titel} aktuell="gesetze.html">
 <p class="quelle"><a href={ziel('gesetze.html')}>← Gesetze</a>{g.oben && <> · <a href={ziel(g.oben.href)}>← {g.oben.name}</a></>} · <a href={ziel(g.pfad)}>← {g.kurz}</a></p>
@@ -28,6 +30,6 @@ const { g, einheit } = Astro.props;
 <div class="table-wrap"><table class="gesetze sortierbar"><thead><tr><th data-filter="text">§ / Art.</th><th data-filter="text">Überschrift</th><th data-filter="wahl">Status</th><th data-filter="text">Lean-Module</th></tr></thead><tbody>{einheit.reihen.map((r) =>
   r.art === 'gruppe'
     ? <tr id={r.id} class="gruppe" data-tiefe={r.tiefe}><th colspan="4">{r.name} <span class="zahl">({zahl(r.x)} von {zahl(r.n)})</span></th></tr>
-    : <tr id={r.id ?? undefined}><td><a class="ris" href={r.ris}>{r.nr}</a></td><td>{r.ueberschrift}<Hinweis h={r.hinweis} /></td><StatusPunkt status={r.status} /><td>{r.module && <Module module={r.module} />}</td></tr>
+    : <tr id={r.id ?? undefined}><td><a class="ris" id={stelle(r.nr)} href={r.ris}>{r.nr}</a></td><td>{r.ueberschrift}<Hinweis h={r.hinweis} /></td><StatusPunkt status={r.status} /><td>{r.module && <Module module={r.module} />}</td></tr>
 )}</tbody></table></div>
 </Seite>

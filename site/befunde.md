@@ -1,4 +1,4 @@
-# Befunde
+# Leicht übersehen
 
 Wer ein Gesetz Wort für Wort in Regeln übersetzt, stolpert über Dinge, die beim Lesen leicht untergehen: Stichtage, Rundungen, Grenzfälle, Lücken zwischen
 Gesetzen. Hier stehen diese Funde, nach Themen geordnet. Jeder hat eine eigene Seite mit den betroffenen Bestimmungen und den Beweisen. Die Aussagen gelten
