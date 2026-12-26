@@ -98,6 +98,7 @@ import AustrianLawLean.KKBBG.Besuchspflicht
 import AustrianLawLean.SbgKBBG.Besuchspflicht
 import AustrianLawLean.StmkKBBG.Besuchspflicht
 import AustrianLawLean.TKBG.Besuchspflicht
+import AustrianLawLean.TKBG.Personal
 import AustrianLawLean.VbgKBBG.Besuchspflicht
 import AustrianLawLean.Jugendschutz.Uebersicht
 import AustrianLawLean.SJG.Aufenthalt
@@ -251,6 +252,7 @@ inductive Zeile
   | wehrpflicht
   | privatpilot
   | sozialjahr
+  | kinderbetreuungTirol
   | volljaehrig
   | lehrvertrag
   | eigenhaendigTestament
@@ -402,6 +404,7 @@ def alter : Zeile → Nat
   | .wehrpflicht => 17
   | .privatpilot => 17
   | .sozialjahr => 17
+  | .kinderbetreuungTirol => 17
   | .volljaehrig => 18
   | .lehrvertrag => 18
   | .eigenhaendigTestament => 18
@@ -563,7 +566,7 @@ def nurAlter : Zeile → Bool
   | .ungeboren | .kindergartenpflicht | .schulbeginn | .grundwehrdienstEnde | .behandlung | .schutz207b | .wehrpflicht | .schulpflichtEnde | .ausbildungspflichtEnde
   | .alkohol | .waehlenEU | .waehlenLandtag | .gemeindeWaehlen | .gemeindeWaehlbar | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
   | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte
-  | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radfahrausweis | .pflegeSpital | .radAllein | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung => false
+  | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radfahrausweis | .pflegeSpital | .radAllein | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung => false
   | _ => true
 
 /-- Ein Kind im Alter `n` in Ausbildung, ohne Hochschule. -/
@@ -789,7 +792,7 @@ def alleZeilen : List Zeile :=
    .integrationskurs, .waehlenNR, .waehlenEU, .waehlenLandtag, .gemeindeWaehlen, .motorradA1, .traktor,
    .vergehenPrivileg, .schutz207b, .alkohol, .segelschein, .fernpilot, .jagdkarte, .tattoo, .schoenheit, .feuerwerkF2,
    .betriebsratWaehlen, .volksbegehren, .familienbeihilfeAntrag, .rollerHelm, .aufsichtRad, .ausgehzeiten, .naechtigung, .tierAbgabe,
-   .hundHalten, .l17, .wehrpflicht, .privatpilot, .sozialjahr, .volljaehrig, .lehrvertrag, .eigenhaendigTestament,
+   .hundHalten, .l17, .wehrpflicht, .privatpilot, .sozialjahr, .kinderbetreuungTirol, .volljaehrig, .lehrvertrag, .eigenhaendigTestament,
    .ehe, .waehlbarNR, .auto, .motorradA2, .lkwC1, .spielbank, .tabak, .schusswaffe, .drohneBetreiber, .berufspilot,
    .betriebsratWaehlbar, .gewerbe, .beamte, .wanderfuehrerVbg, .lebendspende, .sterbeverfuegung, .keimzellspende, .spitalsbeitrag,
    .feuerwerkF3, .solarium, .landtagWaehlbar, .gemeindeWaehlbar, .wetten, .ausbildungspflichtEnde, .arbeitsschutzEnde,
@@ -838,7 +841,7 @@ theorem anzahl_bis13 : (zeilenIn .bis13).length = 19 := by decide +kernel
 theorem anzahl_mit14 : (zeilenIn .mit14).length = 22 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 34 := by decide +kernel
+theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 35 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
 theorem anzahl_mit18 : (zeilenIn .mit18).length = 34 := by decide +kernel
@@ -874,7 +877,7 @@ def thema : Zeile → Thema
   | .kindergartenpflicht | .schulbeginn | .schulpflichtEnde | .integrationskurs | .lehrvertrag |
     .ausbildungspflichtEnde | .berufsreife => .schuleAusbildung
   | .karenz | .elternteilzeit | .pflegeSpital | .pflegeKind | .leichteArbeit | .dienstvertrag | .jugendlich |
-    .betriebsratWaehlen | .sozialjahr | .berufspilot | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .arbeitsschutzEnde |
+    .betriebsratWaehlen | .sozialjahr | .kinderbetreuungTirol | .berufspilot | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .arbeitsschutzEnde |
     .nachtruhe | .linienpilot | .mediator => .arbeit
   | .radfahrausweis | .radAllein | .radhelm | .kindersitz | .ebikeHelm | .moped | .motorradA1 | .traktor | .rollerHelm |
     .aufsichtRad | .l17 | .auto | .motorradA2 | .lkwC1 | .motorradAVorbesitz | .lkw | .motorradADirekt | .bus => .verkehr
@@ -1587,6 +1590,14 @@ theorem sozialjahr_ab (n : Nat) (e : Grundlagen.Wertung.Wertung) :
   · intro h
     have : ¬ 17 ≤ n := by omega
     simp [FreiwG.Sozialjahr.alterW, this]
+
+/-- § 29 Abs 1 und 1a TKBG (Tirol): Vor dem 18. Geburtstag ist als Assistenzkraft in Ausbildung oder mit Ausbildung zulässig,
+wer 17 ist (und die übrigen Voraussetzungen erfüllt). -/
+theorem kinderbetreuungTirol_ab (geb tag : Grundlagen.Datum) (hg : Grundlagen.Datum.lt tag geb = false)
+    (h18 : Grundlagen.Datum.le (geb.plusJahre 18) tag = false) :
+    TKBG.Personal.alterZulaessig geb tag true true true = some true ↔
+      Grundlagen.Datum.le (geb.plusJahre (alter .kinderbetreuungTirol)) tag = true := by
+  simp [TKBG.Personal.alterZulaessig, hg, h18, alter]
 
 /-- § 53 Abs 1 ArbVG: In den Betriebsrat wählbar ab 18. -/
 theorem betriebsratWaehlbar_ab (k : ArbVG.Wahlrecht.Kandidat) (h : k.alterAmTagDerAusschreibung < alter .betriebsratWaehlbar) :

@@ -737,6 +737,7 @@ import AustrianLawLean.BgldFLG.Verfahren
 import AustrianLawLean.BgldFwG.Kosten
 import AustrianLawLean.BgldFwG.Mitglieder
 import AustrianLawLean.BgldGO.Gemeinderat
+import AustrianLawLean.BgldGO.Haushalt
 import AustrianLawLean.BgldGO.Sitzung
 import AustrianLawLean.BgldGO.Volksrechte
 import AustrianLawLean.BgldGWO.Wahlrecht
@@ -1865,6 +1866,7 @@ import AustrianLawLean.Fragen.Gemeindeabgaben2
 import AustrianLawLean.Fragen.GemeindeBediensteteBezug
 import AustrianLawLean.Fragen.GemeindeBediensteteTirol
 import AustrianLawLean.Fragen.Gemeindegrundabgabe
+import AustrianLawLean.Fragen.Gemeindehaushalt
 import AustrianLawLean.Fragen.Gemeinderat
 import AustrianLawLean.Fragen.GemeindeSitzung
 import AustrianLawLean.Fragen.GemeindeVertragsbedienstete
@@ -1969,6 +1971,7 @@ import AustrianLawLean.Fragen.Kinderbetreuung
 import AustrianLawLean.Fragen.KinderbetreuungsgeldAllaussagen
 import AustrianLawLean.Fragen.Kinderbildung
 import AustrianLawLean.Fragen.KinderbildungAusnahmen
+import AustrianLawLean.Fragen.KinderbildungEinrichtung
 import AustrianLawLean.Fragen.Kindergarten
 import AustrianLawLean.Fragen.Kinderschutz
 import AustrianLawLean.Fragen.Kinderwunsch
@@ -2211,6 +2214,7 @@ import AustrianLawLean.Fragen.VersammlungUndVerein
 import AustrianLawLean.Fragen.Verschollenheitsfristen
 import AustrianLawLean.Fragen.VersicherungBeendigung
 import AustrianLawLean.Fragen.VersicherungReise
+import AustrianLawLean.Fragen.Versicherungsvertrag
 import AustrianLawLean.Fragen.Vertragsbedienstete
 import AustrianLawLean.Fragen.Verwaltungsabgaben
 import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
@@ -2365,6 +2369,7 @@ import AustrianLawLean.GemeindeAbg.VergnuegungssteuerAllaussagen
 import AustrianLawLean.GemeindeAbg.Verkehrsflaechenbeitrag
 import AustrianLawLean.GemeindeAbg.Wasser
 import AustrianLawLean.GemeindeOrdnung.Beschluss
+import AustrianLawLean.GemeindeOrdnung.Haushalt
 import AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
 import AustrianLawLean.GemeindeOrdnung.Vergleich
 import AustrianLawLean.GemeindeWahl.Gemeinsam
@@ -3470,6 +3475,7 @@ import AustrianLawLean.NOeFwG.Dienstpflicht
 import AustrianLawLean.NOeFwG.Mitglieder
 import AustrianLawLean.NOeFwG.Pflichten
 import AustrianLawLean.NOeGO.Gemeinderat
+import AustrianLawLean.NOeGO.Haushalt
 import AustrianLawLean.NOeGO.Sitzung
 import AustrianLawLean.NOeGO.Volksrechte
 import AustrianLawLean.NOeGRWO.Wahlrecht
@@ -3565,6 +3571,7 @@ import AustrianLawLean.OoeFwG.Dienstpflicht
 import AustrianLawLean.OoeFwG.Mitglieder
 import AustrianLawLean.OoeFwG.Pflichten
 import AustrianLawLean.OoeGO.Gemeinderat
+import AustrianLawLean.OoeGO.Haushalt
 import AustrianLawLean.OoeGO.Sitzung
 import AustrianLawLean.OoeGO.Volksrechte
 import AustrianLawLean.OoeGVG.Genehmigung
@@ -4118,6 +4125,7 @@ import AustrianLawLean.StmkFwG.Dienstpflicht
 import AustrianLawLean.StmkFwG.Mitglieder
 import AustrianLawLean.StmkFwG.Pflichten
 import AustrianLawLean.StmkGO.Gemeinderat
+import AustrianLawLean.StmkGO.Haushalt
 import AustrianLawLean.StmkGO.Sitzung
 import AustrianLawLean.StmkGVBG.Dienstverhaeltnis
 import AustrianLawLean.StmkGVBG.Ende
@@ -4528,8 +4536,12 @@ import AustrianLawLean.TJG.Aufenthalt
 import AustrianLawLean.TJG.Querschnitt
 import AustrianLawLean.TKBG.Besuchsausnahmen
 import AustrianLawLean.TKBG.Besuchspflicht
+import AustrianLawLean.TKBG.Errichtung
+import AustrianLawLean.TKBG.Foerderung
 import AustrianLawLean.TKBG.Gruppen
 import AustrianLawLean.TKBG.GruppenAusnahmen
+import AustrianLawLean.TKBG.Personal
+import AustrianLawLean.TKBG.Strafen
 import AustrianLawLean.TKG.Entgelt
 import AustrianLawLean.TKG.Vertrag
 import AustrianLawLean.TKG.Wechsel
@@ -4986,11 +4998,19 @@ import AustrianLawLean.VersStG.Kraftraeder
 import AustrianLawLean.VersStG.Motorbezogen
 import AustrianLawLean.VersStG.Steuersatz
 import AustrianLawLean.VersStG.Steuerschuld
+import AustrianLawLean.VersVG.Abschluss
 import AustrianLawLean.VersVG.Anzeige
 import AustrianLawLean.VersVG.Beendigung
 import AustrianLawLean.VersVG.BeendigungAllaussagen
+import AustrianLawLean.VersVG.Dauer
+import AustrianLawLean.VersVG.Faelligkeit
+import AustrianLawLean.VersVG.Form
+import AustrianLawLean.VersVG.Gesundheitsdaten
 import AustrianLawLean.VersVG.Obliegenheit
 import AustrianLawLean.VersVG.Praemienverzug
+import AustrianLawLean.VersVG.RuecktrittAlt
+import AustrianLawLean.VersVG.Verjaehrung
+import AustrianLawLean.VersVG.Versicherungsschein
 import AustrianLawLean.VfGG.Amtspflichten
 import AustrianLawLean.VfGG.AnklageErhebungVfGH
 import AustrianLawLean.VfGG.AnklageVerhandlungVfGH
