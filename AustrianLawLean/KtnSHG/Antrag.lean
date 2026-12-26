@@ -18,6 +18,9 @@ Zitate (wörtlich, Auszüge):
 * **§ 31 Abs 1 (Auszug):** „ist die unmittelbar erforderliche Soforthilfe mit Mandatsbescheid“
 * **§ 31 Abs 5 Satz 1 (Auszug):** „soweit daraus keine Minderung der bisher bezogenen Leistung oder keine Einstellung der Leistung
   resultiert.“
+* **§ 6 Abs 8 (seit 1. Mai 2023, `LKT40018058`, jetzt `LKT40019895`):** „abweichend von § 21 Abs. 1 Leistungen nach §§ 12 und 16 Abs. 1 und 2
+  im Wege der Privatwirtschaftsverwaltung zuzuerkennen sind und abweichend von § 25 Abs. 5 Ersatzansprüche im Zivilrechtsweg
+  geltend zu machen sind.“
 
 ## Geltungsbeginn
 Seit 1. Jänner 2021; davor `none`. § 27 Abs 1 lautete bis 30. April 2023 (`LKT40015166`): „Leistungen nach diesem Gesetz setzen
@@ -152,11 +155,13 @@ theorem maengel_wochenende :
     maengelstand ⟨2026, 3, 14⟩ none ⟨2026, 3, 17⟩ = some .zurueckgezogen ∧
     maengelstand ⟨2020, 3, 14⟩ none ⟨2020, 3, 17⟩ = none := by decide +kernel
 
-/-- § 31 Abs 1: Soforthilfe mit Mandatsbescheid, wenn (und soweit) der Lebensunterhalt gefährdet ist. -/
-def soforthilfe (stichtag : Datum) (lebensunterhaltGefaehrdet : Wertung) : Option Wertung :=
-  (fassung stichtag).map (fun _ => lebensunterhaltGefaehrdet)
+/-- § 31 Abs 1: Soforthilfe mit Mandatsbescheid, wenn (und soweit) der Lebensunterhalt gefährdet ist. Ausgewiesen: gibt die Wertung weiter.
+`ausAbs7`: Leistung an eine Person nach § 6 Abs 7; sie wird privatwirtschaftlich zuerkannt (§ 6 Abs 8), das Modell gibt `none`. -/
+def soforthilfe (stichtag : Datum) (lebensunterhaltGefaehrdet : Wertung) (ausAbs7 : Bool) : Option Wertung :=
+  if ausAbs7 then none else (fassung stichtag).map (fun _ => lebensunterhaltGefaehrdet)
 
-example : soforthilfe ⟨2026, 1, 1⟩ offen = some offen ∧ soforthilfe ⟨2026, 1, 1⟩ ja = some ja := by decide
+example : soforthilfe ⟨2026, 1, 1⟩ offen false = some offen ∧ soforthilfe ⟨2026, 1, 1⟩ ja false = some ja ∧
+    soforthilfe ⟨2026, 1, 1⟩ ja true = none := by decide
 
 /-- Worüber nach § 31 Abs 4 mit schriftlichem Bescheid abzusprechen ist. -/
 inductive Gegenstand where
@@ -177,8 +182,10 @@ inductive Gegenstand where
     der Anpassung regelmäßiger gesetzlicher Leistungen, die in die Berechnung eingehen; `schlechter` = daraus folgt eine Minderung
     oder Einstellung; `verlangt` = rechtzeitig ausdrücklich verlangt (`KtnSHG.Verfahren.bescheidVerlangenBis`).
     Die Ausnahme des Abs 5 betrifft nur die Neubemessung der Leistung (**Lesart**: Kürzung, Rückerstattung, Einstellung und
-    eigene Mittel sind keine Neubemessung). Bei Gegenständen außerhalb der Liste sagt Abs 4 nichts (`none`). -/
-def bescheidPflicht (stichtag : Datum) (g : Gegenstand) (anpassung schlechter verlangt : Bool) : Option Bool :=
+    eigene Mittel sind keine Neubemessung). Bei Gegenständen außerhalb der Liste sagt Abs 4 nichts (`none`). `ausAbs7`: Leistung an eine Person nach § 6 Abs 7, die
+    privatwirtschaftlich zuerkannt wird (§ 6 Abs 8): `none`. -/
+def bescheidPflicht (stichtag : Datum) (g : Gegenstand) (anpassung schlechter verlangt ausAbs7 : Bool) : Option Bool :=
+  if ausAbs7 then none else
   match fassung stichtag, g with
   | none, _ => none
   | some _, .sonstiges => none
@@ -186,23 +193,24 @@ def bescheidPflicht (stichtag : Datum) (g : Gegenstand) (anpassung schlechter ve
   | some _, _ => some true
 
 theorem bescheid_pflicht_ausnahme :
-    bescheidPflicht ⟨2026, 1, 1⟩ .leistung true false false = some false ∧
-    bescheidPflicht ⟨2026, 1, 1⟩ .leistung true true false = some true ∧
-    bescheidPflicht ⟨2026, 1, 1⟩ .leistung true false true = some true ∧
-    bescheidPflicht ⟨2026, 1, 1⟩ .leistung false false false = some true ∧
-    bescheidPflicht ⟨2026, 1, 1⟩ .rueckerstattung true false false = some true ∧
-    bescheidPflicht ⟨2026, 1, 1⟩ .sonstiges false true true = none ∧
-    bescheidPflicht ⟨2020, 12, 31⟩ .kuerzung false false false = none := by decide
+    bescheidPflicht ⟨2026, 1, 1⟩ .leistung true false false false = some false ∧
+    bescheidPflicht ⟨2026, 1, 1⟩ .leistung true true false false = some true ∧
+    bescheidPflicht ⟨2026, 1, 1⟩ .leistung true false true false = some true ∧
+    bescheidPflicht ⟨2026, 1, 1⟩ .leistung false false false false = some true ∧
+    bescheidPflicht ⟨2026, 1, 1⟩ .rueckerstattung true false false false = some true ∧
+    bescheidPflicht ⟨2026, 1, 1⟩ .sonstiges false true true false = none ∧
+    bescheidPflicht ⟨2020, 12, 31⟩ .kuerzung false false false false = none ∧
+    bescheidPflicht ⟨2026, 1, 1⟩ .kuerzung false true false true = none := by decide
 
-/-- Eine Verschlechterung braucht immer den Bescheid. -/
+/-- Bei den in § 31 Abs 4 genannten Gegenständen braucht eine Verschlechterung den Bescheid (außer bei Leistungen nach § 6 Abs 7). -/
 theorem verschlechterung_bescheid (s : Datum) (g : Gegenstand) (a v : Bool) (h : g ≠ .sonstiges) :
-    bescheidPflicht s g a true v = (fassung s).map (fun _ => true) := by
+    bescheidPflicht s g a true v false = (fassung s).map (fun _ => true) := by
   unfold bescheidPflicht
   cases fassung s with
   | none => cases g <;> rfl
   | some _ => cases g <;> first | (exact absurd rfl h) | (cases a <;> cases v <;> rfl) | rfl
 
-example : bescheidPflicht ⟨2026, 1, 1⟩ .kuerzung true true false = some true := by decide
+example : bescheidPflicht ⟨2026, 1, 1⟩ .kuerzung true true false false = some true := by decide
 
 /-- Der Hilfeplan (§ 22). -/
 inductive Plan where
@@ -236,7 +244,7 @@ def uebertragungWirksam (stichtag : Datum) (zustimmung : Bool) : Option Bool :=
 def pfaendbar (stichtag : Datum) : Option Bool :=
   (fassung stichtag).map (fun _ => false)
 
-/-- Ausgewiesen: seit 2021 nie pfändbar. -/
+/-- Ausgewiesen: am 1. Jänner 2026 nicht pfändbar, vor 2021 keine Aussage. -/
 theorem nicht_pfaendbar : pfaendbar ⟨2026, 1, 1⟩ = some false ∧ pfaendbar ⟨2020, 12, 31⟩ = none := by decide
 
 /-- § 21 Abs 9 Satz 3: Die Zustimmung ist zu erteilen, wenn die Übertragung im Interesse der Person liegt und der Erfolg der

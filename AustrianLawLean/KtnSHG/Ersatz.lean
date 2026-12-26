@@ -26,6 +26,9 @@ Weitere Zitate (§§ 24 und 25, Abs 3 bis 5):
 * **§ 24 Abs 5 (Auszug):** „nur insoweit bewirkt werden, als bei rechtzeitiger Leistung des Verpflichteten die Leistung nicht oder
   nicht im erbrachten Umfang gewährt worden wäre.“
 * **§ 25 Abs 5 (Auszug):** „oder kein Anspruch nach § 24 Abs. 4 übergeht, im Verwaltungsweg geltend zu machen.“
+* **§ 6 Abs 8 (seit 1. Mai 2023, `LKT40018058`, jetzt `LKT40019895`):** „abweichend von § 21 Abs. 1 Leistungen nach §§ 12 und 16 Abs. 1 und 2
+  im Wege der Privatwirtschaftsverwaltung zuzuerkennen sind und abweichend von § 25 Abs. 5 Ersatzansprüche im Zivilrechtsweg
+  geltend zu machen sind.“
 
 ## Geltungsbeginn
 Vor dem 1. Jänner 2021 `none`. Für Verfahren über Leistungen, die vor 2021 bezogen wurden, gilt das Mindestsicherungsgesetz (§ 44 Abs 5).
@@ -52,6 +55,7 @@ und stützt sich auf VwGH 2009/10/0128 und 2007/10/0262. Wir lesen das auch für
 ## Nicht modelliert
 * Die Unterbrechung der Verjährung (§ 1497 ABGB sinngemäß) und § 25 Abs 2 (Bedachtnahme auf die Verhältnisse der
   Unterhaltspflichtigen, ohne Rechenregel).
+* § 25 Abs 3 der Stammfassung (Verwertung sichergestellten Vermögens nur ohne soziale Härte).
 * § 26 Abs 4 und 5 (Verfahren, Krankenanstalten).
 
 Keine Rechtsauskunft. Siehe README.
@@ -273,18 +277,26 @@ inductive Anspruchsart where
     Leistung; ob sich ein 31. Dezember an einem freien Tag verschiebt (§ 903 ABGB), rechnet das Modell beidseitig. `none` für den
     Vermögenserwerb in der geltenden Fassung (vom Verweis nicht erfasst) und vor 2021. **Lesart:** Die Fassung des § 25 richtet sich
     nach dem Tag der Leistung; eine Übergangsregel dafür fehlt. Nach der Gegenlesart (Fassung bei Geltendmachung) wäre auch für
-    Leistungen vor dem 1. Mai 2023 beim Vermögenserwerb nichts angeordnet. -/
-def rechtzeitig (stichtag geltend : Datum) (a : Anspruchsart) : Option Wertung :=
+    Leistungen vor dem 1. Mai 2023 beim Vermögenserwerb nichts angeordnet. `sichergestellt`: Der Anspruch ist nach § 8 Abs 7
+    sichergestellt; in der Stammfassung verjährt er dann nicht (§ 25 Abs 1 Satz 3). Die geltende Fassung kennt die Sicherstellung
+    nicht mehr, die Eingabe wirkt dort nicht. -/
+def rechtzeitig (stichtag geltend : Datum) (a : Anspruchsart) (sichergestellt : Bool) : Option Wertung :=
   match fassung stichtag with
   | none => none
   | some f =>
-      if a = .vermoegenserwerb ∧ f ≠ .stamm then none
+      if sichergestellt ∧ f = .stamm then some ja
+      else if a = .vermoegenserwerb ∧ f ≠ .stamm then none
       else some (rechtzeitigMitOderOhneVerschiebung ⟨stichtag.jahr + 3, 12, 31⟩ geltend)
 
 theorem ktn_verjaehrung_grenze :
-    rechtzeitig ⟨2023, 6, 1⟩ ⟨2026, 12, 31⟩ .nachtraeglichBekannt = some ja ∧
-    rechtzeitig ⟨2023, 6, 1⟩ ⟨2027, 1, 1⟩ .nachtraeglichBekannt = some nein ∧
-    rechtzeitig ⟨2023, 6, 1⟩ ⟨2027, 1, 1⟩ .dritte = some nein := by decide +kernel
+    rechtzeitig ⟨2023, 6, 1⟩ ⟨2026, 12, 31⟩ .nachtraeglichBekannt false = some ja ∧
+    rechtzeitig ⟨2023, 6, 1⟩ ⟨2027, 1, 1⟩ .nachtraeglichBekannt false = some nein ∧
+    rechtzeitig ⟨2023, 6, 1⟩ ⟨2027, 1, 1⟩ .dritte false = some nein := by decide +kernel
+
+/-- In der Stammfassung verjährt ein sichergestellter Anspruch nicht; nach der Novelle wirkt die Sicherstellung nicht mehr. -/
+theorem sichergestellt_nicht_verjaehrt :
+    rechtzeitig ⟨2022, 6, 1⟩ ⟨2040, 1, 2⟩ .dritte true = some ja ∧ rechtzeitig ⟨2022, 6, 1⟩ ⟨2026, 1, 2⟩ .dritte false = some nein ∧
+    rechtzeitig ⟨2023, 6, 1⟩ ⟨2027, 1, 2⟩ .dritte true = some nein := by decide +kernel
 
 /-- § 25 Abs 1 Satz 1 zweiter Halbsatz: Wurde Vermögen verschenkt oder ohne entsprechende Gegenleistung übertragen, endet die Frist drei
     Jahre danach (§ 24 Abs 7). `leistung` = Tag der Leistung (bestimmt wie bei `rechtzeitig` die Fassung; die Schenkung kann bis drei
@@ -301,8 +313,8 @@ theorem verjaehrung_schenkung :
 
 /-- Der Vermögenserwerb ist in der Stammfassung erfasst, in der geltenden nicht. -/
 theorem verjaehrung_vermoegenserwerb_nicht_genannt :
-    rechtzeitig ⟨2022, 6, 1⟩ ⟨2024, 1, 2⟩ .vermoegenserwerb = some ja ∧
-    rechtzeitig ⟨2023, 5, 1⟩ ⟨2024, 1, 2⟩ .vermoegenserwerb = none := by decide +kernel
+    rechtzeitig ⟨2022, 6, 1⟩ ⟨2024, 1, 2⟩ .vermoegenserwerb false = some ja ∧
+    rechtzeitig ⟨2023, 5, 1⟩ ⟨2024, 1, 2⟩ .vermoegenserwerb false = none := by decide +kernel
 
 /-- § 26 Abs 1 bis 3: Ersatz an eine Person, die so dringend helfen musste, dass die Behörde nicht vorher verständigt werden konnte: Kosten
     aus den drei (Krankenanstalt: fünf) Monaten vor der Geltendmachung, danach entstandene nur, soweit vor der Entscheidung aufgewendet,
@@ -376,21 +388,29 @@ inductive Weg where
   /-- Vereinbarung mit der Wirkung eines gerichtlichen Vergleichs. -/
   | vereinbarung
   | verwaltungsweg
+  /-- Bei Leistungen an Personen nach § 6 Abs 7 (§ 6 Abs 8). -/
+  | zivilrechtsweg
   deriving DecidableEq, Repr
 
 /-- § 25 Abs 4 und 5: Ersatzansprüche nach §§ 23 und 24. Besteht eine aufrechte Vereinbarung, gilt sie; fehlt sie und geht auch
     kein Anspruch nach § 24 Abs 4 über, ist der Verwaltungsweg. Geht ein Anspruch über, sagt Abs 5 mit „oder“ nicht eindeutig,
-    welcher Weg gilt: `none`. Dass eine aufrechte Vereinbarung Vorrang hat, ist eine **Lesart** des mit „oder“ gereihten Satzes. -/
-def weg (stichtag : Datum) (vereinbarungAufrecht anspruchUebergegangen : Bool) : Option Weg :=
+    welcher Weg gilt: `none`. Dass eine aufrechte Vereinbarung Vorrang hat, ist eine **Lesart** des mit „oder“ gereihten Satzes. `ausAbs7`: Die Leistung ging
+    an eine Person nach § 6 Abs 7; dann gilt statt des Verwaltungswegs der Zivilrechtsweg (§ 6 Abs 8). Vor dem 1. Mai 2023 gab es
+    diese Ausnahme nicht (`none`). -/
+def weg (stichtag : Datum) (vereinbarungAufrecht anspruchUebergegangen ausAbs7 : Bool) : Option Weg :=
   match fassung stichtag with
   | none => none
-  | some _ =>
-      if vereinbarungAufrecht then some .vereinbarung
+  | some f =>
+      if ausAbs7 && f == .stamm then none
+      else if vereinbarungAufrecht then some .vereinbarung
+      else if ausAbs7 then some .zivilrechtsweg
       else if anspruchUebergegangen then none
       else some .verwaltungsweg
 
 theorem weg_faelle :
-    weg ⟨2026, 1, 1⟩ true false = some .vereinbarung ∧ weg ⟨2026, 1, 1⟩ false false = some .verwaltungsweg ∧
-    weg ⟨2026, 1, 1⟩ false true = none ∧ weg ⟨2020, 12, 31⟩ false false = none := by decide
+    weg ⟨2026, 1, 1⟩ true false false = some .vereinbarung ∧ weg ⟨2026, 1, 1⟩ false false false = some .verwaltungsweg ∧
+    weg ⟨2026, 1, 1⟩ false true false = none ∧ weg ⟨2020, 12, 31⟩ false false false = none ∧
+    weg ⟨2026, 1, 1⟩ false false true = some .zivilrechtsweg ∧ weg ⟨2026, 1, 1⟩ false true true = some .zivilrechtsweg ∧
+    weg ⟨2023, 4, 30⟩ false false true = none := by decide
 
 end AustrianLawLean.KtnSHG.Ersatz

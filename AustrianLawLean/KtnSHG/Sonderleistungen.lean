@@ -16,6 +16,9 @@ Zitate (wörtlich, Auszüge):
 * **§ 17 (Auszug):** „wenn dadurch zu erwarten ist, dass die soziale Notlage dauerhaft überwunden werden kann.“
 * **§ 18 Abs 1 Satz 1 (Auszug):** „soweit keine Maßnahmen nach dem Kärntner Kinder- und Jugendhilfegesetz in Betracht kommen“
 * **§ 21 Abs 1:** „Ein Rechtsanspruch besteht auf Leistungen nach § 12 sowie auf Leistungen nach § 16 Abs. 1 und 2.“
+* **§ 6 Abs 8 (seit 1. Mai 2023, `LKT40018058`, jetzt `LKT40019895`):** „abweichend von § 21 Abs. 1 Leistungen nach §§ 12 und 16 Abs. 1 und 2
+  im Wege der Privatwirtschaftsverwaltung zuzuerkennen sind und abweichend von § 25 Abs. 5 Ersatzansprüche im Zivilrechtsweg
+  geltend zu machen sind.“
 
 ## Geltungsbeginn
 Seit 1. Jänner 2021; davor `none`. § 15 erlaubte bis 31. Dezember 2024 die zusätzlichen Leistungen nur „in Form zusätzlicher
@@ -28,7 +31,7 @@ eigens abgefragt; unter den in `KtnSHG.Fassungen` genannten Entscheidungen haben
 
 ## Befunde
 * **Zusätzliche Härtefall-Leistungen gab es bis Ende 2024 nur als Sachleistung (`haertefall_fassung`).**
-* **Ein Rechtsanspruch besteht nur auf Leistungen nach § 12 und § 16 Abs 1 und 2 (`rechtsanspruch_nur_drei`):** Härtefall, Alterssicherung,
+* **Ein Rechtsanspruch besteht nur auf Leistungen nach § 12 und § 16 Abs 1 und 2 (`rechtsanspruch_nur_drei`, ausgewiesen):** Härtefall, Alterssicherung,
   Gewaltschutz, Schuldnerberatung und Wohnmöglichkeiten sind Befugnisse.
 
 ## Nicht modelliert
@@ -38,7 +41,7 @@ eigens abgefragt; unter den in `KtnSHG.Fassungen` genannten Entscheidungen haben
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 15 bis 20, 21 Abs 1 K-SHG 2021 (Härtefall, Krankenversicherung, Gewaltschutz, Rechtsanspruch) | `haertefall_fassung`, `rechtsanspruch_nur_drei`
+-- Modultabelle: §§ 15 bis 20, 21 Abs 1 K-SHG 2021 (Härtefall, Krankenversicherung, Gewaltschutz, Rechtsanspruch) | `haertefall_fassung`, `haertefall_voraussetzungen`
 namespace AustrianLawLean.KtnSHG.Sonderleistungen
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.KtnSHG.Fassungen
@@ -62,17 +65,21 @@ inductive Leistung where
   | wohnungslos20
   deriving DecidableEq, Repr
 
-/-- § 21 Abs 1: Besteht ein Rechtsanspruch? -/
-def rechtsanspruch : Leistung → Bool
-  | .lebensunterhalt12 | .kvBeitrag16 | .krankheit16 => true
-  | _ => false
+/-- § 21 Abs 1: Besteht ein Rechtsanspruch? `ausAbs7`: Die Leistung geht an eine Person nach § 6 Abs 7; dann werden auch diese
+Leistungen nur im Weg der Privatwirtschaftsverwaltung zuerkannt (§ 6 Abs 8, seit 1. Mai 2023). -/
+def rechtsanspruch (l : Leistung) (ausAbs7 : Bool) : Bool :=
+  !ausAbs7 && match l with
+    | .lebensunterhalt12 | .kvBeitrag16 | .krankheit16 => true
+    | _ => false
 
-/-- Der Anspruch besteht genau in den drei Fällen. -/
+/-- Ausgewiesen (entfaltet die Definition): Der Anspruch besteht genau in den drei Fällen, und nie nach § 6 Abs 7. -/
 theorem rechtsanspruch_nur_drei (l : Leistung) :
-    rechtsanspruch l = true ↔ l = .lebensunterhalt12 ∨ l = .kvBeitrag16 ∨ l = .krankheit16 := by
+    (rechtsanspruch l false = true ↔ l = .lebensunterhalt12 ∨ l = .kvBeitrag16 ∨ l = .krankheit16) ∧
+    rechtsanspruch l true = false := by
   cases l <;> decide
 
-example : rechtsanspruch .haertefall15 = false ∧ rechtsanspruch .krankheit16 = true := by decide
+example : rechtsanspruch .haertefall15 false = false ∧ rechtsanspruch .krankheit16 false = true ∧
+    rechtsanspruch .lebensunterhalt12 true = false := by decide
 
 /-- Form einer zusätzlichen Leistung. -/
 inductive Form where
@@ -113,11 +120,11 @@ theorem krankenversorgung_faelle :
     krankenversorgung ⟨2026, 1, 1⟩ false false = none ∧ krankenversorgung ⟨2020, 12, 31⟩ true true = none := by decide
 
 /-- § 16 Abs 3: Darf das Land Beiträge für eine Selbstversicherung übernehmen? `besser` = den Zielen und den Grundsätzen der
-    Zweckmäßigkeit, Sparsamkeit und Wirtschaftlichkeit wird besser entsprochen. -/
+    Zweckmäßigkeit, Sparsamkeit und Wirtschaftlichkeit wird besser entsprochen. Ausgewiesen: gibt die Eingabe weiter. -/
 def selbstversicherung (stichtag : Datum) (besser : Wertung) : Option Wertung :=
   (fassung stichtag).map (fun _ => besser)
 
-/-- § 16 Abs 4: Schwangerschaft oder Entbindung erlaubt Geld- oder Sachleistungen. -/
+/-- § 16 Abs 4: Schwangerschaft oder Entbindung erlaubt Geld- oder Sachleistungen. Ausgewiesen: gibt die Eingabe weiter. -/
 def schwangerschaftsLeistung (stichtag : Datum) (schwangerOderEntbindung : Bool) : Option Bool :=
   (fassung stichtag).map (fun _ => schwangerOderEntbindung)
 
@@ -133,7 +140,7 @@ theorem heilmittel_grenzen :
 example : selbstversicherung ⟨2026, 1, 1⟩ offen = some offen ∧ schwangerschaftsLeistung ⟨2026, 1, 1⟩ true = some true := by decide
 
 /-- § 17: Darf das Land die Kosten für einen Anspruch auf Alterssicherung übernehmen? `dauerhaft` = dadurch ist zu erwarten,
-    dass die soziale Notlage dauerhaft überwunden wird. -/
+    dass die soziale Notlage dauerhaft überwunden wird. Ausgewiesen: gibt die Eingabe weiter. -/
 def alterssicherung (stichtag : Datum) (dauerhaft : Wertung) : Option Wertung :=
   (fassung stichtag).map (fun _ => dauerhaft)
 
@@ -162,7 +169,7 @@ theorem gewalt_kind :
     wohnmoeglichkeit18 ⟨2026, 1, 1⟩ .andere ja = none := by decide
 
 /-- § 19 und § 20: Vorsorge für Beratung bei Schulden bzw. vorübergehende Wohnmöglichkeiten bei Wohnungslosigkeit. Beides sind
-    Befugnisse („kann“); `betroffen` = Schuldenprobleme bzw. Wohnungslosigkeit. -/
+    Befugnisse („kann“); `betroffen` = Schuldenprobleme bzw. Wohnungslosigkeit. Ausgewiesen: gibt die Eingabe weiter. -/
 def vorsorge19oder20 (stichtag : Datum) (betroffen : Wertung) : Option Wertung :=
   (fassung stichtag).map (fun _ => betroffen)
 

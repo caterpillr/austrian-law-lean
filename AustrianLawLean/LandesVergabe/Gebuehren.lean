@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Datum
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: Die Wortlaute stehen in den Modulen der Länder (`KtnVergRSG.Gebuehren`, `SbgVergKG.Gebuehren`, `BgldVergRSG.Gebuehren`,
-`StmkVergRSG.Gebuehren`); dieses Modul führt nur, was in mehreren Ländern gleich lautet:
+`StmkVergRSG.Gebuehren`, `VbgVergNG.Gebuehren`); dieses Modul führt nur, was in mehreren Ländern gleich lautet:
 
 * Gebührenersatz für den Hauptantrag: Anspruch, wenn der Antragsteller auch nur teilweise obsiegt, ferner wenn er während des
   anhängigen Verfahrens klaglos gestellt wird.
@@ -29,7 +29,8 @@ Vergabeverfahren geben sie `none`. Wer den Rahmen unmittelbar anwendet, muss den
 
 * VwGH Ro 2021/04/0036, 28. März 2023, zu § 11 Salzburger Vergabekontrollgesetz 2018: ECLI:AT:VWGH:2023:RO2021040036.J02:
   Beim Ersatz wegen Klaglosstellung muss der Antrag für das Vorgehen des Auftraggebers ursächlich und die Gebühr zur
-  zweckentsprechenden Rechtsverfolgung notwendig gewesen sein, getrennt für Nachprüfungsantrag und einstweilige Verfügung.
+  zweckentsprechenden Rechtsverfolgung notwendig gewesen sein; die Notwendigkeit ist für Nachprüfungsantrag und einstweilige
+  Verfügung getrennt zu beurteilen.
   ECLI:AT:VWGH:2023:RO2021040036.J05: »Auch wenn die Prüfpflicht des VwG bei der Beurteilung der Frage, ob eine
   Gebührenentrichtung zur zweckentsprechenden Rechtsverfolgung notwendig gewesen ist, nicht überspannt werden darf, kann die
   Frage der (offenkundigen) Unzulässigkeit eines Nachprüfungsantrags für die Beurteilung des Gebührenersatzanspruchs infolge
@@ -136,9 +137,9 @@ structure EvLage where
   /-- während des anhängigen Verfahrens klaglos gestellt -/
   klaglos : Bool
   ev : EvAusgang
-  /-- Ursächlichkeit, für den Antrag auf einstweilige Verfügung gesondert (VwGH Ro 2021/04/0036) -/
+  /-- Ursächlichkeit des Antrags auf einstweilige Verfügung (VwGH Ro 2021/04/0036) -/
   ursaechlich : Wertung := .offen
-  /-- Notwendigkeit, ebenfalls gesondert -/
+  /-- Notwendigkeit, für diesen Antrag gesondert zu beurteilen -/
   notwendig : Wertung := .offen
   /-- Dem Antrag wäre stattzugeben gewesen (nur bei Klaglosstellung ohne Entscheidung). -/
   waereStattzugeben : Wertung := .offen

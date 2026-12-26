@@ -41,6 +41,9 @@ Ergebnis (§ 25 Abs 4).
 * Für die Feststellungsverfahren nennt § 21 keine Höchstgrenze der Mutwillensstrafe: ‚nicht geregelt‘.
 * § 23 Abs 3 Z 2 nennt nicht den Fall ‚im Fall der Klaglosstellung abzuweisen gewesen wäre‘ (anders Kärnten und Salzburg).
 
+* Für das Feststellungsverfahren dürfte über die Verweisung auf das AVG die Höchstgrenze des § 35 AVG selbst gelten; das ist nicht
+  modelliert.
+
 ## Rechtsprechung
 
 Abgefragt am 26. Dezember 2026 (VwGH und Lvwg, Normtreffer ‚LVergRG Bgld 2006 §22‘ und ‚§23‘): keine Treffer. Die
@@ -89,8 +92,10 @@ def ersatzEV (eingeleitet : Datum) (l : EvLage) : Option Wertung.Wertung :=
   abInkraft Nachpruefung.inkraft eingeleitet (evErsatz false false l)
 
 /-- § 23 Abs 1 und 2 zusammen, bei Zurückziehung vor der Entscheidung: was der Auftraggeber an Gebühren ersetzt, als Spanne in
-Cent (Lesart, siehe Kopf). Ohne Anspruch nach `ersatzHauptAnalogie` nichts. -/
+Cent (Lesart, siehe Kopf). Ohne Anspruch nach `ersatzHauptAnalogie` nichts. `none` auch für `obsiegt = true`: Wer vor der
+Entscheidung zurückzieht, hat nicht obsiegt. -/
 def ersatzBetragNachRueckzug (eingeleitet : Datum) (e : Erfolg) (satz : Nat) : Option (Nat × Nat) :=
+  if e.obsiegt then none else
   abInkraft Nachpruefung.inkraft eingeleitet
     (match ersatzHauptAnalogie e with
       | .ja => (satz * 50, satz * 100)
@@ -112,6 +117,7 @@ theorem bgld_rueckzug_nach_klaglosstellung :
     ersatzBetragNachRueckzug ⟨2026, 1, 5⟩ ⟨false, true, .ja, .ja⟩ 3000 = some (150000, 300000) ∧
     ersatzBetragNachRueckzug ⟨2026, 1, 5⟩ ⟨false, true, .offen, .offen⟩ 3000 = some (0, 300000) ∧
     ersatzBetragNachRueckzug ⟨2026, 1, 5⟩ ⟨false, false, .offen, .offen⟩ 3000 = some (0, 0) ∧
+    ersatzBetragNachRueckzug ⟨2026, 1, 5⟩ ⟨true, false, .offen, .offen⟩ 3000 = none ∧
     ersatz ⟨2026, 1, 5⟩ ⟨false, true, .ja, .ja⟩ = some .ja := by decide +kernel
 
 /-- Die Erstattung ist nie mehr als die Gebühr; ohne Zurückziehung nichts. -/

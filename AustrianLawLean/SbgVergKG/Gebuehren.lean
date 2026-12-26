@@ -37,6 +37,9 @@ beendeten Vergabeverfahren die Feststellung.
 * Die Zurückziehung nach der Verhandlung ermäßigt nicht (Z 6 nennt sie nicht).
 * Für das Feststellungsverfahren nennt das Gesetz keine Höchstgrenze der Mutwillensstrafe: ‚nicht geregelt‘.
 
+* Für das Feststellungsverfahren dürfte über die Verweisung auf das AVG die Höchstgrenze des § 35 AVG selbst gelten; das ist nicht
+  modelliert.
+
 ## Rechtsprechung
 
 VwGH Ro 2021/04/0036, 28. März 2023 (ECLI:AT:VWGH:2023:RO2021040036.J07): Die Zurückziehung nach einer Klaglosstellung lässt
@@ -47,7 +50,7 @@ Abgefragt am 26. Dezember 2026 (VwGH und Lvwg, Normtreffer ‚LVergKG Slbg 2018 
 
 ## Befunde
 
-* **Vier Stufen (`sbg_zurueckziehen_stufen`):** Zurückgezogen wird vor der Kundmachung der Verhandlung nur die Hälfte, danach
+* **Drei Stufen (`sbg_zurueckziehen_stufen`):** Zurückgezogen wird vor der Kundmachung der Verhandlung nur die Hälfte, danach
   bis zur Verhandlung 80 %, später die ganze Gebühr. In Kärnten gilt dafür bis zur Verhandlung einheitlich 75 %.
 
 ## Nicht modelliert

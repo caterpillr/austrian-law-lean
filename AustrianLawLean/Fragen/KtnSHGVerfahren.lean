@@ -39,7 +39,7 @@ theorem frage_amtswegig :
     einleitung ⟨2023, 4, 30⟩ { musterAnlauf with zustimmungAmtswegig := true } = some false := by decide
 
 /-- **Frage:** Sie haben in Kärnten den Antrag bei der Gemeinde Ihres Aufenthalts abgegeben, obwohl sie nicht entscheiden darf. Ist
-    er verloren?
+    er verloren (Jänner 2026)?
     **Antwort:** Nein. Die Gemeinde muss ihn unverzüglich an die zuständige Behörde weiterleiten (§ 27 Abs 2). -/
 theorem frage_falsche_gemeinde : einbringen (.gemeinde true) false = .weiterleiten := by decide
 
@@ -48,15 +48,15 @@ theorem frage_falsche_gemeinde : einbringen (.gemeinde true) false = .weiterleit
     **Antwort:** Nein, solange nichts gekürzt oder eingestellt wird. Sie können binnen zwei Monaten ab der Mitteilung einen
     schriftlichen Bescheid verlangen (§ 31 Abs 5). -/
 theorem frage_bescheid_anpassung :
-    bescheidPflicht ⟨2026, 1, 1⟩ .leistung true false false = some false ∧
-    bescheidPflicht ⟨2026, 1, 1⟩ .leistung true false true = some true := by decide
+    bescheidPflicht ⟨2026, 1, 1⟩ .leistung true false false false = some false ∧
+    bescheidPflicht ⟨2026, 1, 1⟩ .leistung true false true false = some true := by decide
 
 /-- **Frage:** Ihre Waschmaschine in Kärnten ist kaputt und die Pauschale reicht nicht. Haben Sie Anspruch auf eine Zusatzleistung
     (Jänner 2026)?
     **Antwort:** Nein, einen Anspruch nicht. Die Behörde darf sie gewähren, wenn sie zur Vermeidung besonderer Härten nötig und der
     Bedarf nachgewiesen ist (§§ 15 und 21 Abs 1). -/
 theorem frage_haertefall :
-    rechtsanspruch .haertefall15 = false ∧ haertefall ⟨2026, 1, 1⟩ .geld ja false true = some ja := by decide
+    rechtsanspruch .haertefall15 false = false ∧ haertefall ⟨2026, 1, 1⟩ .geld ja false true = some ja := by decide
 
 /-- **Frage:** Sie sind in Kärnten im Bezirk 1 mit Hauptwohnsitz gemeldet, leben aber im Bezirk 2. Entscheidet die
     Bezirkshauptmannschaft des Hauptwohnsitzes (Jänner 2026)?
@@ -64,7 +64,7 @@ theorem frage_haertefall :
 theorem frage_ktn_bezirk :
     oertlich ⟨2026, 1, 1⟩ 1 2 = some 1 ∧ mussEingreifen ⟨2026, 1, 1⟩ true true = some true := by decide
 
-/-- **Frage:** Zahlt Ihre Kärntner Gemeinde mehr, wenn sie finanzstärker ist als der Durchschnitt?
+/-- **Frage:** Zählt Ihre Kärntner Gemeinde bei der Aufteilung der Sozialhilfekosten stärker, wenn sie finanzstärker ist (2026)?
     **Antwort:** Ja, bei gleicher Volkszahl: Eine Gemeinde mit doppelter Finanzkraft zählt eineinhalbmal so viel wie eine
     durchschnittliche (§ 37 Abs 3). -/
 theorem frage_finanzkraft (n : Nat) (hn : 0 < n) : gewicht ⟨1, n⟩ < gewicht ⟨2, n⟩ :=

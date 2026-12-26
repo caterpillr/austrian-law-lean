@@ -126,12 +126,14 @@ def massstab (bezugArbeitslosengeld : Bool) : Massstab :=
 theorem massstab_faelle : massstab true = .arbeitslosengeld ∧ massstab false = .notstandshilfe := ⟨rfl, rfl⟩
 
 /-- § 10 Abs 4: Darf die Behörde im Bescheid arbeitsqualifizierende Maßnahmen vorsehen? Eine Befugnis, kein Anspruch.
-    `vermittelbarkeit` = die Maßnahme ermöglicht oder erhöht die Vermittelbarkeit am Arbeitsmarkt. -/
-def massnahmeZulaessig (stichtag : Datum) (vermittelbarkeit : Wertung) : Option Wertung :=
-  (fassung stichtag).map (fun _ => vermittelbarkeit)
+    `vermittelbarkeit` = die Maßnahme ermöglicht oder erhöht die Vermittelbarkeit am Arbeitsmarkt. `befreit`: vom Einsatz der Arbeitskraft befreit (§ 10 Abs 5);
+    ob dann trotzdem solche Maßnahmen vorgesehen werden dürfen, sagt Abs 4 nicht (**Lesart**: offen). -/
+def massnahmeZulaessig (stichtag : Datum) (vermittelbarkeit befreit : Wertung) : Option Wertung :=
+  (fassung stichtag).map (fun _ => und vermittelbarkeit (oder (nicht befreit) offen))
 
-/-- Ausgewiesen: die Befugnis folgt genau der Wertung. -/
-theorem massnahme_folgt : massnahmeZulaessig ⟨2026, 1, 1⟩ offen = some offen ∧ massnahmeZulaessig ⟨2026, 1, 1⟩ ja = some ja ∧
-    massnahmeZulaessig ⟨2026, 1, 1⟩ nein = some nein := by decide
+/-- Ohne Befreiung folgt die Befugnis der Wertung; mit Befreiung steht sie nie fest. -/
+theorem massnahme_folgt : massnahmeZulaessig ⟨2026, 1, 1⟩ offen nein = some offen ∧
+    massnahmeZulaessig ⟨2026, 1, 1⟩ ja nein = some ja ∧ massnahmeZulaessig ⟨2026, 1, 1⟩ nein nein = some nein ∧
+    massnahmeZulaessig ⟨2026, 1, 1⟩ ja ja = some offen ∧ massnahmeZulaessig ⟨2026, 1, 1⟩ nein ja = some nein := by decide
 
 end AustrianLawLean.KtnSHG.Notlage

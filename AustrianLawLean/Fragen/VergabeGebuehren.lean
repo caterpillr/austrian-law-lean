@@ -40,15 +40,16 @@ theorem frage_sbg_zurueckziehen :
 
 /-- **Frage:** In Salzburg hat der Auftraggeber während des Verfahrens nachgegeben, aber mein Nachprüfungsantrag war
 offenkundig unzulässig. Bekomme ich die Gebühr trotzdem ersetzt?
-**Antwort:** Nein, wenn feststeht, dass die Gebühr nicht zur zweckentsprechenden Rechtsverfolgung notwendig war (VwGH Ro
-2021/04/0036), obwohl der Wortlaut nur die Klaglosstellung verlangt. -/
+**Antwort:** Nicht ohne Weiteres. Das Gericht muss prüfen, ob die Gebühr zur zweckentsprechenden Rechtsverfolgung notwendig war
+(VwGH Ro 2021/04/0036), obwohl der Wortlaut nur die Klaglosstellung verlangt. Steht fest, dass sie es nicht war, gibt es keinen
+Ersatz. -/
 theorem frage_sbg_klaglos_unzulaessig :
     SbgVergKG.Gebuehren.ersatz ⟨2026, 3, 2⟩ ⟨false, true, .ja, .nein⟩ = some .nein := by decide +kernel
 
 /-- **Frage:** Dasselbe in Kärnten: Der Auftraggeber hat nachgegeben, ob mein Antrag notwendig war, ist strittig. Bekomme ich die
 Gebühr ersetzt?
-**Antwort:** Offen. Der Wortlaut ersetzt bei Klaglosstellung; ob die Salzburger Rechtsprechung zur Notwendigkeit auch hier gilt,
-ist nicht entschieden. -/
+**Antwort:** Offen. Der Wortlaut ersetzt bei Klaglosstellung; eine höchstgerichtliche Entscheidung, ob die Salzburger
+Rechtsprechung zur Notwendigkeit auch hier gilt, wurde nicht gefunden. -/
 theorem frage_ktn_klaglos :
     KtnVergRSG.Gebuehren.ersatz ⟨2026, 3, 2⟩ ⟨false, true, .offen, .offen⟩ = some .offen := by decide +kernel
 
@@ -74,8 +75,9 @@ theorem frage_bgld_zurueckziehen :
 
 /-- **Frage:** Im Burgenland wurde ich klaglos gestellt, über die einstweilige Verfügung wurde nicht entschieden, sie wäre nur
 wegen der Interessenabwägung abgewiesen worden. Bekomme ich die Gebühr dafür ersetzt?
-**Antwort:** Nein. Anders als in Kärnten und Salzburg nennt das Gesetz diesen Fall nicht; ersetzt wird nur, wenn dem Antrag
-stattzugeben gewesen wäre. -/
+**Antwort:** Nein. Anders als in Kärnten und Salzburg nennt das Gesetz diesen Fall nicht. Wurde über den Eilantrag nicht
+entschieden, wird im Burgenland nur ersetzt, wenn ihm stattzugeben gewesen wäre. Kärnten ersetzt hier, wenn auch feststeht, dass
+der Antrag ursächlich und notwendig war. -/
 theorem frage_bgld_einstweilige :
     BgldVergRSG.Gebuehren.ersatzEV ⟨2026, 3, 2⟩ ⟨.nicht, true, .nichtEntschieden, .ja, .ja, .nein, .ja⟩ = some .nein ∧
     KtnVergRSG.Gebuehren.ersatzEV ⟨2026, 3, 2⟩ ⟨.nicht, true, .nichtEntschieden, .ja, .ja, .nein, .ja⟩ = some .ja := by

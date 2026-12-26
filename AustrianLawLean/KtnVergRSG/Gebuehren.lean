@@ -44,6 +44,9 @@ Vergabeverfahren sagt der Wortlaut nichts.
 * Die Übertragung der Rechtsprechung zum Ersatz wegen Klaglosstellung (Salzburg) ist eine **Analogie**
   (`LandesVergabe.Gebuehren`).
 
+* Für das Feststellungsverfahren dürfte über die Verweisung auf das AVG die Höchstgrenze des § 35 AVG selbst gelten; das ist nicht
+  modelliert.
+
 ## Rechtsprechung
 
 Abgefragt am 26. Dezember 2026 (VwGH und Lvwg, Normtreffer ‚LVergRG Krnt 2018 §11‘ und ‚§12‘, dazu ‚LVergRG Krnt 2014 §12‘):
@@ -52,7 +55,7 @@ führt nur die Salzburger Rechtsprechung des VwGH weiter (`LandesVergabe.Gebuehr
 
 ## Befunde
 
-* **Mutwillensstrafe bei Konzessionen (`ktn_deckel_auch_bei_konzession`):** In Kärnten bleibt es bei 20.000 Euro.
+* **Mutwillensstrafe bei Konzessionen (`ktn_deckel_ohne_unterscheidung`):** In Kärnten bleibt es bei 20.000 Euro.
 * **Gerundet wird stufenweise (`rundung_stufenweise`):** Bei einem Satz von 7 Euro ergibt der zurückgezogene weitere Antrag
   5 Euro, die Rechnung in einem Schritt (60 %) ergäbe 4 Euro.
 
@@ -66,7 +69,7 @@ führt nur die Salzburger Rechtsprechung des VwGH weiter (`LandesVergabe.Gebuehr
 * Ob der Mutwille vorliegt (§ 35 AVG) und die Bemessung nach § 19 VStG.
 -/
 
--- Modultabelle: §§ 11, 12, 21, 24 Abs 3 K-VergRG 2018: Pauschalgebühr mit Ermäßigungen und Index, Ersatz, Mutwillensstrafe | `ktn_deckel_auch_bei_konzession`, `rundung_stufenweise`
+-- Modultabelle: §§ 11, 12, 21, 24 Abs 3 K-VergRG 2018: Pauschalgebühr mit Ermäßigungen und Index, Ersatz, Mutwillensstrafe | `ktn_deckel_ohne_unterscheidung`, `rundung_stufenweise`
 
 namespace AustrianLawLean.KtnVergRSG.Gebuehren
 
@@ -129,8 +132,9 @@ def mutwillenHoechst (eingeleitet : Datum) (art : Antragsart) (auftragswertCent 
     abInkraft Nachpruefung.inkraft eingeleitet (mutwillenHoechstCent auftragswertCent 2000000)
   | _ => none
 
-/-- Kärnten hebt die Höchstgrenze für Konzessionen nicht an: 10 Millionen Euro Auftragswert, Höchstgrenze 20.000 Euro. -/
-theorem ktn_deckel_auch_bei_konzession :
+/-- § 21 nennt keinen höheren Betrag für Konzessionen, die Funktion kennt daher keine solche Unterscheidung: Bei 10 Millionen Euro
+Auftragswert ist die Höchstgrenze 20.000 Euro, im Feststellungsverfahren ist nichts geregelt. -/
+theorem ktn_deckel_ohne_unterscheidung :
     mutwillenHoechst ⟨2026, 1, 5⟩ .nachpruefung 1000000000 = some 2000000 ∧
     mutwillenHoechst ⟨2026, 1, 5⟩ .feststellung 1000000000 = none := by decide +kernel
 

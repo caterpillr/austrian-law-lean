@@ -36,6 +36,7 @@ Abgefragt am 26. 12. 2026 unter „SHG Krnt 2021“ beim LVwG Kärnten: KLVwG-11
   (`oertlich_fassung`).**
 
 ## Nicht modelliert
+* § 36 (Vereinbarungen mit den Trägern der freien Wohlfahrtspflege).
 * Die Ermittlung der Finanzkraft (§ 27 Abs 3 Z 3 lit b FAG 2024), die Vorschüsse (Abs 7) außer als Eingabe und ihre Festsetzung.
 * Rundung: Das Gesetz sagt nichts; die Anteile sind als Brüche (`Rat`) gerechnet.
 * § 39 (eigener Wirkungsbereich), §§ 40 und 42 (Daten, Verweise).

@@ -45,7 +45,7 @@ Abgefragt am 26. Dezember 2026 (VwGH und Lvwg, Normtreffer ‚LVergRG Stmk 2018 
 * § 31 Abs 3 (Zuständigkeit), § 35 AVG und die Bemessung nach § 19 VStG.
 -/
 
--- Modultabelle: §§ 30 bis 32 StVergRG 2018: Gebührenpflicht, Ersatz, Mutwillensstrafe in allen Verfahren | `stmk_mutwillen_auch_feststellung`
+-- Modultabelle: §§ 30 bis 32 StVergRG 2018: Gebührenpflicht, Ersatz, Mutwillensstrafe in allen Verfahren | `stmk_mutwillen_ohne_verfahrensart`
 
 namespace AustrianLawLean.StmkVergRSG.Gebuehren
 
@@ -71,9 +71,9 @@ def mutwillenHoechst (eingeleitet : Datum) (konzession : Bool) (auftragswertCent
   abInkraft Nachpruefung.inkraft eingeleitet
     (mutwillenHoechstCent auftragswertCent (if konzession then 4000000 else 2000000))
 
-/-- Anders als in Kärnten, Salzburg und Burgenland gilt die Höchstgrenze ohne Nennung eines Verfahrens, also auch im
-Feststellungsverfahren: 1 Million Euro Auftragswert, Höchstgrenze 10.000 Euro. -/
-theorem stmk_mutwillen_auch_feststellung : mutwillenHoechst ⟨2026, 1, 5⟩ false 100000000 = some 1000000 := by decide +kernel
+/-- § 32 nennt (anders als in Kärnten, Salzburg und Burgenland) kein Verfahren, die Funktion unterscheidet daher keines: 1 Million
+Euro Auftragswert, Höchstgrenze 10.000 Euro. -/
+theorem stmk_mutwillen_ohne_verfahrensart : mutwillenHoechst ⟨2026, 1, 5⟩ false 100000000 = some 1000000 := by decide +kernel
 
 example :
     mutwillenHoechst ⟨2026, 1, 5⟩ true 1000000000 = some 4000000 ∧

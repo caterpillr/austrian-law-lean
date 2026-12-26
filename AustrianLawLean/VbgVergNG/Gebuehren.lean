@@ -42,6 +42,9 @@ Modelliert ist die Fassung für Verfahren, die ab dem 21. August 2018 eingeleite
   Steiermark, die die ganze Gebühr ersetzen.
 * Abs 2 (Klaglosstellung) nennt „die Gebühr“ ohne Antragsart. Für die Gebühr der einstweiligen Verfügung ist daher bei
   Klaglosstellung offen, ob sie ohne die Voraussetzungen des Abs 3 halb zu ersetzen ist.
+* **Zurückziehung nach Klaglosstellung** (`vbg_rueckzug_nach_klaglosstellung`): Abs 1 (Hälfte vom Gericht) und Abs 2 (Hälfte
+  vom Auftraggeber) knüpfen an verschiedene Umstände; nach dem Wortlaut können beide zugleich zutreffen, zusammen also die
+  ganze Gebühr.
 * **Indexanpassung und Höchstbetrag:** Ob eine nach Abs 4 angepasste Gebühr 3.800 Euro übersteigen darf, sagt das Gesetz
   nicht (`vbg_hoechstbetrag_indexiert_offen`).
 * Die Gebührensätze sind ganze Euro; die Hälfte wird in Cent gerechnet.
@@ -54,7 +57,7 @@ Abgefragt am 26. Dezember 2026 (VwGH und Lvwg, Normtreffer ‚LVergNG Vlbg §23�
 
 ## Befunde
 
-* **Nur die Hälfte (`vbg_ersatz_nur_haelfte`):** Wer in Vorarlberg obsiegt, bekommt nur die halbe Gebühr zurück.
+* **Nur die Hälfte (`vbg_ersatz_nur_haelfte`):** Der Auftraggeber ersetzt in Vorarlberg nie mehr als die halbe Gebühr.
 * **Keine Chance auf den Zuschlag:** Stellt das Gericht fest, dass auch rechtmäßiges Verhalten dem Antragsteller keine echte
   Chance auf den Zuschlag gebracht hätte, gibt es auch bei teilweisem Obsiegen keinen Ersatz (`keine_chance_kein_ersatz`).
 
@@ -116,6 +119,13 @@ def ersatzWertung (l : Lage) : Wertung.Wertung :=
 def ersatz (eingeleitet : Datum) (l : Lage) : Option Wertung.Wertung :=
   abInkraft Nachpruefung.inkraft eingeleitet (ersatzWertung l)
 
+/-- § 24 Abs 2 und 4: was der Auftraggeber für den Hauptantrag ersetzt, in Cent. `none`: offen. -/
+def ersatzCent (l : Lage) (satz : Nat) : Option Nat :=
+  match ersatzWertung l with
+  | .ja => some (haelfte satz)
+  | .nein => some 0
+  | .offen => none
+
 /-- § 24 Abs 3 (und Abs 2): Ersatz der Hälfte der Gebühr des Antrags auf einstweilige Verfügung. Bei Klaglosstellung ohne die
 Voraussetzungen des Abs 3 offen. -/
 def ersatzEVWertung (l : Lage) (erlassen : Bool) : Wertung.Wertung :=
@@ -131,9 +141,19 @@ def mutwillenHoechst (eingeleitet : Datum) (konzession : Bool) (auftragswertCent
   abInkraft Nachpruefung.inkraft eingeleitet
     (mutwillenHoechstCent auftragswertCent (if konzession then 4000000 else 2000000))
 
-/-- Wer obsiegt, hat Anspruch auf die Hälfte: 1.900 Euro von 3.800 Euro Gebühr. -/
-theorem vbg_ersatz_nur_haelfte :
-    ersatz ⟨2026, 1, 5⟩ ⟨false, true, false, .offen, .offen⟩ = some .ja ∧ haelfte 3800 = 190000 := by decide +kernel
+/-- Der Auftraggeber ersetzt nie mehr als die halbe Gebühr; wer obsiegt (ohne festgestellte Chancenlosigkeit), erhält genau sie. -/
+theorem vbg_ersatz_nur_haelfte (l : Lage) (satz c : Nat) (h : ersatzCent l satz = some c) : c * 2 ≤ satz * 100 := by
+  unfold ersatzCent haelfte at h
+  split at h <;> simp at h <;> omega
+
+/-- Klaglos gestellt und zurückgezogen: die Hälfte vom Gericht und, bei feststehenden Voraussetzungen, die Hälfte vom
+Auftraggeber. -/
+theorem vbg_rueckzug_nach_klaglosstellung :
+    rueckerstattung ⟨2026, 1, 5⟩ true 3800 = some 190000 ∧
+    ersatzCent ⟨true, false, false, .ja, .ja⟩ 3800 = some 190000 ∧
+    ersatzCent ⟨true, false, false, .offen, .offen⟩ 3800 = none ∧
+    ersatzCent ⟨false, true, false, .offen, .offen⟩ 3800 = some 190000 ∧
+    ersatzCent ⟨false, false, false, .offen, .offen⟩ 3800 = some 0 := by decide +kernel
 
 /-- Ohne Klaglosstellung gibt es bei festgestellter Chancenlosigkeit nichts, auch nicht für die einstweilige Verfügung. -/
 theorem keine_chance_kein_ersatz (l : Lage) (h : l.keineChanceFestgestellt = true) (k : l.klaglos = false) (erlassen : Bool) :
