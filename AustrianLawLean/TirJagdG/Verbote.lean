@@ -1,0 +1,229 @@
+import AustrianLawLean.Grundlagen.Fristende
+
+/-!
+# Tiroler Jagdgesetz 2004: Verbote bei der Ausübung der Jagd (§ 40)
+
+Fassung: RIS, Landesrecht Tirol, Gesetzesnummer 10000088. Dokumentnummern: § 2 (`LTI40053949`, seit 1. 4. 2026), § 40 (`LTI40051040`, seit 20. 8. 2024),
+§ 70 (`LTI40053961`, seit 1. 4. 2026).
+
+Zitate (wörtlich, gekürzt mit „[…]“):
+* **§ 2 Abs 10:** „Die Nachtzeit ist die Zeit von neunzig Minuten nach Sonnenuntergang bis neunzig Minuten vor Sonnenaufgang.“
+* **§ 40 Abs 1 lit e:** „dem Schalen- und dem Federwild sowie den Hasen zur Nachtzeit nachzustellen. Das Verbot trifft nicht die Jagd auf
+  Schwarzwild und Stockenten sowie auf Auer- und Birkhahnen;“
+* **§ 40 Abs 1 lit c (Auszug):** „mit Schrot, Posten oder gehacktem Blei auf Schalenwild oder Murmeltiere zu schießen; der Fangschuss und
+  der Hegeabschuss mit der Faustfeuerwaffe oder mit Schrot in weidgerechter Weise ist jedoch erlaubt;“
+* **§ 40 Abs 1 lit k:** „innerhalb einer Zone von 100m entlang der Jagdgebietsgrenze ohne schriftliches Einverständnis des Jagdnachbarn
+  Hochstände zu halten oder zu errichten;“
+* **§ 40 Abs 1 lit m (Auszug):** „die Ankirrung von Schalenwild – mit Ausnahme von Schwarzwild – außerhalb von Fütterungsanlagen.“
+* **§ 40 Abs 5 (Auszug):** „ist der Bezirksverwaltungsbehörde 14 Tage vor der geplanten Durchführung […] schriftlich anzuzeigen.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Geltungsbeginn
+
+§ 40 in dieser Fassung gilt seit 20. August 2024, § 70 seit 1. April 2026. Die Nachtzeit des § 2 Abs 10 ist aus der Fassung ab 1. April
+2026 gelesen; ob sie davor gleich lautete, ist nicht geprüft (`tageszeit` hat kein Datum, `nachtjagdVerboten` nimmt die Lage als Eingabe). Die Funktionen geben vor dem 20. August 2024 `none`; frühere
+Fassungen sind nicht gelesen.
+
+## Rechtsprechung
+
+Abgefragt am 26. 12. 2026 (VwGH, Rechtssätze): „JagdG Tir 2004 §40“ (1 Treffer).
+* **VwGH Ra 2017/03/0012** (1. 3. 2017, ECLI:AT:VWGH:2017:RA2017030012.L01): »Das Verbot der Ankirrung nach § 40 Abs 1 lit m Tir JagdG
+  2004 ist bereits dadurch erfüllt, dass Futtermittel zum Anlocken von Wild (vgl § 2 Abs 5 Tir JagdG 2004) ausgelegt werden, und zwar in
+  einer solchen Art und Weise, dass nicht nur Schwarzwild, sondern auch anderes Schalenwild angelockt werden kann. Es reicht also aus, dass
+  die Fütterung außerhalb einer dazu bestimmten Fütterungsanlage vorgenommen wird, ohne dass es darauf ankommt, dass tatsächlich ein
+  bestimmtes Tier angelockt wird«. Modelliert in `ankirrungVerboten`: Es zählt, was angelockt werden **kann**. Die Entscheidung erging zur
+  Fassung vor 2024.
+
+## Befunde
+
+* **In Tirol beginnt die Nacht erst neunzig Minuten nach Sonnenuntergang (`nacht_grenze_tirol`).**
+* **Ein Futter, das auch Rotwild anlocken kann, ist verboten, auch wenn nur Schwarzwild gemeint ist (`ankirrung_auch_andere`).**
+* **Hasen sind in Tirol vom Nachtverbot erfasst, Stockenten nicht (`hase_nachts`).**
+
+## Nicht modelliert
+
+* lit a (verbotene Waffen nach dem Waffengesetz), lit b (Mindestenergie; die Verordnung nach Abs 6 ist nicht gelesen), lit f, g, h, j, l,
+  die Verordnungen und Bewilligungen nach Abs 2 bis 4 (Eingabe `ausnahme`), das Verfahren des Abs 5 mit Auflagen.
+* Verschulden, Verjährung und Verfall (§ 70 Abs 3).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: § 40 Tiroler Jagdgesetz 2004: Nachtzeit, Schrot, Fütterungsanlagen, Lappjagd, Boote, Hochstände, Ankirrung samt Anzeige | `nacht_grenze_tirol`, `ankirrung_auch_andere`
+
+namespace AustrianLawLean.TirJagdG.Verbote
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen.Fristende
+
+/-- Beginn der gelesenen Fassung des § 40. -/
+def giltAb : Datum := ⟨2024, 8, 20⟩
+
+/-- Wild, soweit § 40 Abs 1 lit c, e und m unterscheidet. **Lesart:** Schalenwild wie in `TirJagdG.Abschuss.Art`. -/
+inductive Wild where
+  | schalenOhneSchwarz
+  | schwarz
+  | murmel
+  | hase
+  | stockente
+  | auerOderBirkhahn
+  | sonstigesFederwild
+  | haarwildSonst
+  deriving DecidableEq, Repr
+
+/-- Schalenwild (siehe `Wild`). -/
+def schalenwild : Wild → Bool
+  | .schalenOhneSchwarz | .schwarz => true
+  | _ => false
+
+/-- § 40 Abs 1 lit e: Vom Nachtverbot erfasst sind Schalen- und Federwild sowie Hasen, ausgenommen Schwarzwild, Stockenten und Auer- und
+    Birkhahnen. -/
+def nachtverbotErfasst : Wild → Bool
+  | .schalenOhneSchwarz | .hase | .sonstigesFederwild => true
+  | _ => false
+
+/-- Lage zur Nachtzeit. -/
+inductive Tageszeit where
+  | tag
+  | nacht
+  /-- Genau am Beginn oder Ende. -/
+  | grenze
+  deriving DecidableEq, Repr
+
+/-- § 2 Abs 10: Nachtzeit von neunzig Minuten nach Sonnenuntergang `su` bis neunzig Minuten vor Sonnenaufgang `sa`, in Minuten ab
+    Mitternacht desselben Tages (`sa < su`).
+    @key 10000088/p2/abs10 -/
+def tageszeit (sa su uhrzeit : Nat) : Tageszeit :=
+  if su + 90 < uhrzeit ∨ uhrzeit + 90 < sa then .nacht
+  else if uhrzeit = su + 90 ∨ uhrzeit + 90 = sa then .grenze
+  else .tag
+
+/-- § 40 Abs 1 lit e mit Abs 2, 2a, 3: Ist das Nachstellen verboten? `ausnahme` sagt, ob eine Verordnung oder Bewilligung greift.
+    `none` vor dem 20. August 2024.
+    @key p40/abs1/litE -/
+def nachtjagdVerboten (d : Datum) (wild : Wild) (zeit : Tageszeit) (ausnahme : Bool) : Option Wertung :=
+  if Datum.lt d giltAb then none
+  else some <|
+    if !nachtverbotErfasst wild || ausnahme then nein
+    else match zeit with
+      | .tag => nein
+      | .nacht => ja
+      | .grenze => offen
+
+/-- § 40 Abs 1 lit c: Schrot, Posten oder gehacktes Blei auf Schalenwild oder Murmeltiere; der Fangschuss und der Hegeabschuss mit Schrot
+    in weidgerechter Weise sind erlaubt (`fangOderHege`, `weidgerecht`).
+    @key p40/abs1/litC -/
+def schrotVerboten (d : Datum) (wild : Wild) (fangOderHege : Bool) (weidgerecht : Wertung) : Option Wertung :=
+  if Datum.lt d giltAb then none
+  else some <|
+    if !(schalenwild wild || decide (wild = .murmel)) then nein
+    else if fangOderHege then nicht weidgerecht else ja
+
+/-- § 40 Abs 1 lit d: Lappjagd innerhalb von 300 Metern zur Jagdgebietsgrenze. **Lesart:** die 300 Meter gehören zur Zone. -/
+def lappjagdVerboten (d : Datum) (abstandMeter : Nat) : Option Bool :=
+  if Datum.lt d giltAb then none else some (decide (abstandMeter ≤ 300))
+
+/-- § 40 Abs 1 lit d: Jagd aus Booten mit mehr als fünf Kilometern pro Stunde Antriebsgeschwindigkeit (in Metern pro Stunde). -/
+def bootVerboten (d : Datum) (meterProStunde : Nat) : Option Bool :=
+  if Datum.lt d giltAb then none else some (decide (5000 < meterProStunde))
+
+/-- § 40 Abs 1 lit i: Schalenwild während der Fütterungszeit an der für die Art bestimmten Fütterungsanlage erlegen; kümmerndes und
+    krankes Wild ist ausgenommen (§ 39 Abs 1).
+    @key p40/abs1/litI -/
+def fuetterungVerboten (d : Datum) (wild : Wild) (anlageFuerArt fuetterungszeit : Bool) (kuemmerndOderKrank : Wertung) :
+    Option Wertung :=
+  if Datum.lt d giltAb then none
+  else some <|
+    if schalenwild wild && anlageFuerArt && fuetterungszeit then nicht kuemmerndOderKrank else nein
+
+/-- § 40 Abs 1 lit k: Hochstand in `abstandMeter` zur Grenze ohne schriftliches Einverständnis des Jagdnachbarn.
+    @key p40/abs1/litK -/
+def hochstandVerboten (d : Datum) (abstandMeter : Nat) (einverstaendnisSchriftlich : Bool) : Option Bool :=
+  if Datum.lt d giltAb then none else some (decide (abstandMeter ≤ 100) && !einverstaendnisSchriftlich)
+
+/-- § 40 Abs 1 lit m: Ankirrung außerhalb von Fütterungsanlagen. `kannAndereAnlocken`: Kann das ausgelegte Futter auch Schalenwild außer
+    Schwarzwild anlocken (VwGH Ra 2017/03/0012)? `zulaessigNachAbs5`: eine nach Abs 5 zulässige Ankirrung von Rot- und Rehwild.
+    @key p40/abs1/litM -/
+def ankirrungVerboten (d : Datum) (kannAndereAnlocken inFuetterungsanlage zulaessigNachAbs5 : Bool) : Option Bool :=
+  if Datum.lt d giltAb then none
+  else some (kannAndereAnlocken && !inFuetterungsanlage && !zulaessigNachAbs5)
+
+/-- § 40 Abs 5: Stand der Behörde zur angezeigten Ankirrung. -/
+inductive Behoerde where
+  | schweigt
+  | stimmtZu
+  | untersagt (am : Datum)
+  deriving DecidableEq, Repr
+
+/-- § 40 Abs 5: Darf die angezeigte Ankirrung am Tag `am` ausgeführt werden, wenn die Anzeige am Tag `anzeige` vorlag? Zustimmung: ja;
+    fristgerecht (14 Tage) untersagt: nein; sonst erst nach den 14 Tagen (bei freiem letztem Tag offen, **Lesart**). `none` vor dem
+    20. August 2024.
+    @key p40/abs5/satz3-5 -/
+def ankirrungDarf (anzeige am : Datum) (b : Behoerde) : Option Wertung :=
+  if Datum.lt anzeige giltAb then none
+  else
+    let ende := anzeige.plusTage 14
+    some <| match b with
+      | .stimmtZu => ja
+      | .untersagt v =>
+          und (nicht (rechtzeitigMitOderOhneVerschiebung ende v)) (nicht (rechtzeitigMitOderOhneVerschiebung ende am))
+      | .schweigt => nicht (rechtzeitigMitOderOhneVerschiebung ende am)
+
+/-- § 70 Abs 1 Z 16 und 17: Höchststrafe für Verstöße gegen § 40 Abs 1 in Euro; der Versuch ist strafbar (Abs 4). `none` vor dem
+    1. April 2026. -/
+def hoechststrafeEuro (tattag : Datum) : Option Nat :=
+  if Datum.lt tattag ⟨2026, 4, 1⟩ then none else some 6000
+
+/-! ## Sätze -/
+
+/-- Untergang 17:00 (1020), Aufgang 07:00 (420): Nacht erst nach 18:30. -/
+theorem nacht_grenze_tirol :
+    tageszeit 420 1020 1111 = .nacht ∧ tageszeit 420 1020 1110 = .grenze ∧ tageszeit 420 1020 1109 = .tag ∧
+    tageszeit 420 1020 329 = .nacht ∧ tageszeit 420 1020 330 = .grenze ∧ tageszeit 420 1020 331 = .tag := by decide
+
+/-- Hasen sind vom Nachtverbot erfasst, Stockenten, Schwarzwild und Birkhahnen nicht. -/
+theorem hase_nachts :
+    nachtjagdVerboten ⟨2026, 11, 1⟩ .hase .nacht false = some ja ∧
+    nachtjagdVerboten ⟨2026, 11, 1⟩ .stockente .nacht false = some nein ∧
+    nachtjagdVerboten ⟨2026, 11, 1⟩ .schwarz .nacht false = some nein ∧
+    nachtjagdVerboten ⟨2026, 11, 1⟩ .auerOderBirkhahn .nacht false = some nein ∧
+    nachtjagdVerboten ⟨2026, 11, 1⟩ .hase .nacht true = some nein ∧
+    nachtjagdVerboten ⟨2024, 8, 19⟩ .hase .nacht false = none := by decide +kernel
+
+/-- Schrot auf ein Murmeltier ist verboten, beim weidgerechten Fangschuss erlaubt, bei ungeklärter Weidgerechtigkeit offen. -/
+theorem schrot_fangschuss :
+    schrotVerboten ⟨2026, 9, 1⟩ .murmel false ja = some ja ∧ schrotVerboten ⟨2026, 9, 1⟩ .murmel true ja = some nein ∧
+    schrotVerboten ⟨2026, 9, 1⟩ .schalenOhneSchwarz true offen = some offen ∧
+    schrotVerboten ⟨2026, 9, 1⟩ .hase false ja = some nein := by decide +kernel
+
+/-- Ein Futter, das auch anderes Schalenwild anlocken kann, ist außerhalb einer Fütterungsanlage verboten. -/
+theorem ankirrung_auch_andere :
+    ankirrungVerboten ⟨2026, 9, 1⟩ true false false = some true ∧
+    ankirrungVerboten ⟨2026, 9, 1⟩ false false false = some false ∧
+    ankirrungVerboten ⟨2026, 9, 1⟩ true true false = some false ∧
+    ankirrungVerboten ⟨2026, 9, 1⟩ true false true = some false := by decide +kernel
+
+/-- Zustimmung oder Schweigen: ohne Antwort erst nach dem 14. Tag. -/
+theorem ankirrung_anzeige_grenze :
+    ankirrungDarf ⟨2026, 10, 1⟩ ⟨2026, 10, 15⟩ .schweigt = some nein ∧
+    ankirrungDarf ⟨2026, 10, 1⟩ ⟨2026, 10, 16⟩ .schweigt = some ja ∧
+    ankirrungDarf ⟨2026, 10, 1⟩ ⟨2026, 10, 2⟩ .stimmtZu = some ja ∧
+    ankirrungDarf ⟨2026, 10, 1⟩ ⟨2026, 11, 1⟩ (.untersagt ⟨2026, 10, 10⟩) = some nein := by decide +kernel
+
+/-- Die Grenzen: 300 und 100 Meter gehören zur Zone, 5 km/h sind noch erlaubt. -/
+theorem abstand_grenzen :
+    lappjagdVerboten ⟨2026, 9, 1⟩ 300 = some true ∧ lappjagdVerboten ⟨2026, 9, 1⟩ 301 = some false ∧
+    hochstandVerboten ⟨2026, 9, 1⟩ 100 false = some true ∧ hochstandVerboten ⟨2026, 9, 1⟩ 101 false = some false ∧
+    hochstandVerboten ⟨2026, 9, 1⟩ 100 true = some false ∧
+    bootVerboten ⟨2026, 9, 1⟩ 5000 = some false ∧ bootVerboten ⟨2026, 9, 1⟩ 5001 = some true := by decide +kernel
+
+example : fuetterungVerboten ⟨2027, 1, 10⟩ .schalenOhneSchwarz true true nein = some ja := by decide +kernel
+example : fuetterungVerboten ⟨2027, 1, 10⟩ .schalenOhneSchwarz true true ja = some nein := by decide +kernel
+example : fuetterungVerboten ⟨2027, 1, 10⟩ .schalenOhneSchwarz true false nein = some nein := by decide +kernel
+example : hoechststrafeEuro ⟨2026, 4, 1⟩ = some 6000 := by decide +kernel
+example : hoechststrafeEuro ⟨2026, 3, 31⟩ = none := by decide +kernel
+
+end AustrianLawLean.TirJagdG.Verbote
