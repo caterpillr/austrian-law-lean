@@ -25,10 +25,12 @@ theorem frage_kleinkindergarten :
 
 open AustrianLawLean.TKBG.Personal in
 /-- **Frage:** Darf die Assistenzkraft die kranke Gruppenführung sechs Öffnungstage lang allein vertreten?
-    **Antwort:** Nein, höchstens fünf aufeinanderfolgende Öffnungstage, auf Anordnung des Erhalters (§ 29 Abs 9). -/
+    **Antwort:** Nein nach der Befugnis des § 29 Abs 9 (höchstens fünf aufeinanderfolgende Öffnungstage, auf Anordnung des
+    Erhalters). Steht keine Fachkraft zur Vertretung zur Verfügung, ist es wegen Abs 11 Satz 3 offen. -/
 theorem frage_vertretung :
-    alleinvertretungZulaessig ⟨2026, 3, 1⟩ true true false .krankheit 6 = some false ∧
-      alleinvertretungZulaessig ⟨2026, 3, 1⟩ true true false .krankheit 5 = some true := by
+    alleinvertretungZulaessig ⟨2026, 3, 1⟩ true true false false .krankheit 6 = some false ∧
+      alleinvertretungZulaessig ⟨2026, 3, 1⟩ true true false false .krankheit 5 = some true ∧
+      alleinvertretungZulaessig ⟨2026, 3, 1⟩ true true false true .krankheit 6 = none := by
   decide
 
 open AustrianLawLean.TKBG.Personal in
@@ -68,7 +70,7 @@ open AustrianLawLean.TKBG.Errichtung in
     **Antwort:** Ja (§ 13 Abs 5). Das rechnerische Ende der zwei Monate, der 2. Mai 2026, ist ein Samstag; am 4. Mai ist es
     offen, weil die Frist dann nach § 33 Abs 2 AVG noch laufen kann. -/
 theorem frage_fiktion :
-    errichtungStand ⟨2026, 3, 2⟩ none ⟨2026, 5, 4⟩ = some .offen ∧ errichtungStand ⟨2026, 3, 2⟩ none ⟨2026, 5, 5⟩ = some .genehmigt := by
+    errichtungStand ⟨2026, 3, 2⟩ none false ⟨2026, 5, 4⟩ = some .offen ∧ errichtungStand ⟨2026, 3, 2⟩ none false ⟨2026, 5, 5⟩ = some .genehmigt := by
   decide
 
 open AustrianLawLean.TKBG.Errichtung in

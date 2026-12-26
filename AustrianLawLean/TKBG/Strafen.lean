@@ -26,7 +26,9 @@ Ob für eine ältere Tat das günstigere Recht gilt (§ 1 Abs 2 VStG), ist nicht
 ## Rechtsprechung
 
 Abgefragt am 26. Dezember 2026 (RIS, Suchworte ‚Kinderbildungs- und Kinderbetreuungsgesetz‘, Entscheidungstexte von LVwG,
-VwGH und VfGH): zu § 48 keine Entscheidung ausgewertet.
+VwGH und VfGH). LVwG Tirol, 9. Dezember 2024, LVwG-2024/32/2621-3 (ECLI:AT:LVWGTI:2024:LVwG.2024.32.2621.3): Verwaltungsübertretungen
+des Erhalters treffen bei einem Verein das zur Tatzeit nach außen vertretungsbefugte Organ (§ 9 Abs 1 VStG); das Straferkenntnis
+gegen eine andere Person wurde behoben. Zu den Tatbeständen des § 48 selbst sagt die Entscheidung nichts Modelliertes.
 
 ## Befunde
 
@@ -38,7 +40,7 @@ VwGH und VfGH): zu § 48 keine Entscheidung ausgewertet.
 
 ## Annahmen
 
-Ob der Tatbestand erfüllt ist (Sachverhalt, Verschulden), ist vorausgesetzt. § 48 Abs 1 lit r betrifft die
+Wer bei juristischen Personen verantwortlich ist (§ 9 VStG), wird nicht geprüft. Ob der Tatbestand erfüllt ist (Sachverhalt, Verschulden), ist vorausgesetzt. § 48 Abs 1 lit r betrifft die
 Besuchspflicht; `TKBG.Besuchsausnahmen.hoechststrafe` prüft dazu Pflicht und Rechtfertigung.
 
 ## Nicht modelliert
