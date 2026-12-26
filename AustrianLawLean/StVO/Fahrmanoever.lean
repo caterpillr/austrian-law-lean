@@ -1,3 +1,4 @@
+import AustrianLawLean.StVO.Verkehrsverordnung
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
@@ -48,7 +49,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §10“, „§13“, 
 
 ## Auslegung
 
-* **Hupverbot und nötiges Hupen:** Ob ein verordnetes Hupverbot auch die nötige Warnung verbietet, bleibt hier `offen`; es richtet sich nach § 43 Abs 2.
+* **Hupverbot und nötiges Hupen:** Ein verordnetes Hupverbot verdrängt die allgemeine Regel des § 22 Abs 2. Erlaubt bleibt nur, was § 43 Abs 2 ausnimmt.
 * **Zu langes Hupen:** Kirche, Schule, Krankenhaus und Nacht sind nur Beispiele. An anderen Orten bleibt das Ergebnis `offen`.
 * **Verordnung für das ganze Ortsgebiet:** „Geringere“ Geschwindigkeit heißt unter 50 km/h.
 * **Fünf Jahre bis zur nächsten Untersuchung:** Ab wann sie zählen, sagt das Gesetz nicht. Der Aufrufer gibt die vollen Jahre an.
@@ -358,13 +359,13 @@ def warnpflichtErfuellt (w : Warnmittel) (hupeFunktioniert : Bool) (reichtUndBle
   | .zuruf => ofBool (!hupeFunktioniert)
   | .blinkzeichen => reichtUndBlendetNicht
 
-/-- § 22 Abs 2 Satz 1: Verbietet die StVO dieses Warnzeichen? Hupen ist verboten, wenn es die Sicherheit des Verkehrs nicht erfordert. Gilt zusätzlich ein Hupverbot (§ 43 Abs 2), bleibt
-    das nötige Hupen `offen`; diese Bestimmung ist hier nicht modelliert. Blinkzeichen verbietet § 22 nicht, auch wenn sie unnötig sind (VwGH 2006/02/0168); wer dabei andere blendet,
+/-- § 22 Abs 2 Satz 1: Verbietet die StVO dieses Warnzeichen? Hupen ist verboten, wenn es die Sicherheit des Verkehrs nicht erfordert. Gilt zusätzlich ein Hupverbot (§ 43 Abs 2), darf
+    man nur hupen, wenn nichts anderes eine Gefahr von Menschen abwenden kann (`Verkehrsverordnung.hupenTrotzHupverbot`); `hupverbot := none`: Es gilt keines. Blinkzeichen verbietet § 22 nicht, auch wenn sie unnötig sind (VwGH 2006/02/0168); wer dabei andere blendet,
     fällt unter § 99 Abs 3 lit g. Das Kraftfahrrecht (§ 100 KFG) ist nicht geprüft.
     * @key p22/abs2/satz1 -/
-def warnzeichenVerboten (w : Warnmittel) (sicherheitErfordert : Wertung) (hupverbot : Bool) (blendet : Wertung) : Wertung :=
+def warnzeichenVerboten (w : Warnmittel) (sicherheitErfordert : Wertung) (hupverbot : Option Verkehrsverordnung.Hupgrund) (blendet : Wertung) : Wertung :=
   match w with
-  | .hupe => oder (nicht sicherheitErfordert) (if hupverbot then offen else nein)
+  | .hupe => oder (nicht sicherheitErfordert) (match hupverbot with | some g => nicht (Verkehrsverordnung.hupenTrotzHupverbot g) | none => nein)
   | .zuruf => nein
   | .blinkzeichen => blendet
 
@@ -398,11 +399,13 @@ theorem schulbus_grenze :
   decide
 
 /-- Befund: Hupen ist nur erlaubt, wenn es die Sicherheit erfordert, also nicht zum Gruß und nicht aus Ärger. Für die Lichthupe gibt es in der StVO kein solches Verbot, solange sie
-    niemanden blendet. Zurufen genügt als Warnung nur, wenn die Hupe nicht geht. -/
+    niemanden blendet. Im Hupverbot darf man
+    nur hupen, um Menschen vor einer Gefahr zu bewahren, wenn nichts anderes hilft. Zurufen genügt als Warnung nur, wenn die Hupe nicht geht. -/
 theorem hupen_beispiele :
-    warnzeichenVerboten .hupe ja false nein = nein ∧ warnzeichenVerboten .hupe nein false nein = ja ∧ warnzeichenVerboten .hupe ja true nein = offen ∧
-    warnzeichenVerboten .hupe nein true nein = ja ∧ warnzeichenVerboten .hupe ja false ja = nein ∧ warnzeichenVerboten .zuruf nein false ja = nein ∧
-    warnzeichenVerboten .blinkzeichen nein false nein = nein ∧ warnzeichenVerboten .blinkzeichen ja false ja = ja ∧
+    warnzeichenVerboten .hupe ja none nein = nein ∧ warnzeichenVerboten .hupe nein none nein = ja ∧ warnzeichenVerboten .hupe ja (some (.gefahrFuerPersonen ja)) nein = nein ∧
+    warnzeichenVerboten .hupe ja (some .gefahrNurFuerSachen) nein = ja ∧ warnzeichenVerboten .hupe nein (some (.gefahrFuerPersonen ja)) nein = ja ∧
+    warnzeichenVerboten .hupe ja none ja = nein ∧ warnzeichenVerboten .zuruf nein none ja = nein ∧
+    warnzeichenVerboten .blinkzeichen nein none nein = nein ∧ warnzeichenVerboten .blinkzeichen ja none ja = ja ∧
     warnpflichtErfuellt .hupe true nein = ja ∧ warnpflichtErfuellt .hupe false ja = nein ∧ warnpflichtErfuellt .zuruf true ja = nein ∧
     warnpflichtErfuellt .zuruf false nein = ja ∧ warnpflichtErfuellt .blinkzeichen true ja = ja ∧ warnpflichtErfuellt .blinkzeichen false nein = nein ∧
     zuLangGehupt true ja = ja ∧ zuLangGehupt true nein = nein ∧ zuLangGehupt false ja = offen ∧ zuLangGehupt false nein = nein := by

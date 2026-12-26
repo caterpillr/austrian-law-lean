@@ -56,7 +56,7 @@ nicht weiter bestimmt (die Begriffe stehen in § 2 Abs 1 StVO).
 ## Nicht modelliert
 
 * Die übrigen Absätze von § 9: Abs 1 (Sperrlinien, Sperrflächen), Abs 3 bis 6 (Haltelinie, „Halt“, Einordnen nach Bodenmarkierungen und Richtungspfeilen), Abs 7 (Aufstellen zum Halten und Parken nach Bodenmarkierungen; vgl. `StVO.HaltenParken`), Abs 8.
-* Lichtzeichen (§ 38 StVO; in diesem Lauf aus Umfangsgründen nicht modelliert, siehe `reviews/entwurf-ap178b.md`), Arm- und Lichtzeichen nach §§ 36, 37, die Haftung bei Unfällen auf dem Schutzweg und das Verschulden von Fußgängern (§ 76).
+* Lichtzeichen und Armzeichen (§§ 36 bis 38 StVO, siehe `StVO.Lichtzeichen`), die Haftung bei Unfällen auf dem Schutzweg und das Verschulden von Fußgängern (§ 76).
 * Die Strafe (`StVO.Strafen`), Schutzweg-Begriff (§ 2 Abs 1 Z 12) und Radfahrerüberfahrt (Z 12a), die Beweisfragen (Zeugenaussage zur Entfernung und Geschwindigkeit).
 
 Keine Rechtsauskunft. Siehe README.

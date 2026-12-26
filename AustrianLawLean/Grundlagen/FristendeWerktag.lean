@@ -14,7 +14,7 @@ StPO und wird hier dafür verwendet.
 * **2026 und 2027 ändert sich nichts** (`werktagAvg_wie_liste`, `werktagStPO_wie_liste`): Für jeden rechnerischen Endtag vom 1. Jänner 2026 bis zum
   31. Dezember 2027 liefern die Bausteine denselben Tag wie die Listenkalender.
 * **Der 24. Dezember ist nach dem AVG erst seit 1. März 2013 frei** (`heiligabendAvgFreiAb`, `werktagAvg_heiligabend_stichtag`): § 82 Abs 20 Z 1 AVG
-  setzt § 33 Abs 2 in der Fassung BGBl. I Nr. 33/2013 „mit Ablauf des Monats der Kundmachung“ in Kraft; das Bundesgesetzblatt erschien am
+  setzt § 33 Abs 2 in der Fassung BGBl. I Nr. 33/2013 „mit Ablauf des Monats der Kundmachung“ in Kraft (`NOR40280803`); das Bundesgesetzblatt erschien am
   13. Februar 2013. Davor nannte § 33 Abs 2 (`NOR40095824`) „Samstag, Sonntag, gesetzlichen Feiertag oder den Karfreitag“. Ein Fristende am 24. Dezember
   2012 bleibt dort, eines am 24. Dezember 2013 rückt. Maßgebend ist im Modell der Tag, der selbst geprüft wird (der rechnerische Endtag und jeder Tag, auf den
   verschoben wird): Die Regel sagt, ob eine Frist an ihm enden kann, und § 82 Abs 20 AVG nennt keine eigene Übergangsregel für laufende Fristen (Lesart).
