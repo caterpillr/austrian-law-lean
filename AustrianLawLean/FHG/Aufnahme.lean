@@ -30,8 +30,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Lesart
 
 * **Fristende der Einsicht (`einsicht`):** Drei Monate ab Bekanntgabe enden am Tag mit derselben Zahl drei Monate später (§ 902 Abs 2 ABGB).
-  Ob sich ein Ende an einem freien Tag verschiebt (§ 903 ABGB oder § 33 Abs 2 AVG; die Fachhochschule ist keine Behörde nach AVG), sagt das
-  Gesetz nicht: Zwischen dem rechnerischen und dem verschobenen Ende ist das Ergebnis `offen`.
+  Ob sich ein Ende an einem freien Tag verschiebt (§ 903 ABGB oder § 33 Abs 2 AVG), sagt das Gesetz nicht, auch nicht, ob das
+  Aufnahmeverfahren ein behördliches Verfahren nach dem AVG ist. (Für die Nostrifizierung zieht das Bundesverwaltungsgericht das AVG heran:
+  27. 4. 2026, W128 2318001-2, ECLI:AT:BVWG:2026:W128.2318001.2.00.) Zwischen dem rechnerischen und dem verschobenen Ende ist das Ergebnis `offen`.
 * **Aliquote Aufteilung (`aliquot`):** Das Modell liest sie als Verhältnis zur Zahl der Bewerbungen je Gruppe. Die Rundung regelt der Text
   nicht: Ganze Zahlen zwischen Ab- und Aufrunden sind `offen`.
 
