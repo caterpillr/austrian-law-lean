@@ -2209,6 +2209,7 @@ import AustrianLawLean.Fragen.VersammlungUndVerein
 import AustrianLawLean.Fragen.Verschollenheitsfristen
 import AustrianLawLean.Fragen.VersicherungBeendigung
 import AustrianLawLean.Fragen.VersicherungReise
+import AustrianLawLean.Fragen.Versicherungsvertrag
 import AustrianLawLean.Fragen.Vertragsbedienstete
 import AustrianLawLean.Fragen.Verwaltungsabgaben
 import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
@@ -4977,11 +4978,19 @@ import AustrianLawLean.VersStG.Kraftraeder
 import AustrianLawLean.VersStG.Motorbezogen
 import AustrianLawLean.VersStG.Steuersatz
 import AustrianLawLean.VersStG.Steuerschuld
+import AustrianLawLean.VersVG.Abschluss
 import AustrianLawLean.VersVG.Anzeige
 import AustrianLawLean.VersVG.Beendigung
 import AustrianLawLean.VersVG.BeendigungAllaussagen
+import AustrianLawLean.VersVG.Dauer
+import AustrianLawLean.VersVG.Faelligkeit
+import AustrianLawLean.VersVG.Form
+import AustrianLawLean.VersVG.Gesundheitsdaten
 import AustrianLawLean.VersVG.Obliegenheit
 import AustrianLawLean.VersVG.Praemienverzug
+import AustrianLawLean.VersVG.RuecktrittAlt
+import AustrianLawLean.VersVG.Verjaehrung
+import AustrianLawLean.VersVG.Versicherungsschein
 import AustrianLawLean.VfGG.Amtspflichten
 import AustrianLawLean.VfGG.AnklageErhebungVfGH
 import AustrianLawLean.VfGG.AnklageVerhandlungVfGH
