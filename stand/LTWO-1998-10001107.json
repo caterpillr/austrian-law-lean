@@ -75,6 +75,48 @@
       "dateien": [
         "AustrianLawLean/SbgLTWO/Wahlrecht.lean"
       ]
+    },
+    {
+      "kurz": "LTWO 1998",
+      "gesetzesnummer": "10001107",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LSB40026602",
+      "hash": "sha256:5ff2895ae8591b585c3241932443e13f7247eba4e032bfb6113a4c2c8363c13b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/Wahlen/Wahlkarte.lean"
+      ]
+    },
+    {
+      "kurz": "LTWO 1998",
+      "gesetzesnummer": "10001107",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LSB40026588",
+      "hash": "sha256:18ec4712be81ace920c696ffb50f97b02199b59634ea0730399484c591e8c10d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/Wahlen/Uebersicht.lean"
+      ]
+    },
+    {
+      "kurz": "LTWO 1998",
+      "gesetzesnummer": "10001107",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "22a",
+      "dokumentnummer": "LSB40026591",
+      "hash": "sha256:a2987eb9392b39b8e5365a90e63280c8e13f4793056d155d31e970ca3aa77cd8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/Wahlen/Uebersicht.lean"
+      ]
     }
   ]
 }

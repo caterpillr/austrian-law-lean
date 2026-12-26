@@ -74,6 +74,34 @@
         "AustrianLawLean/SbgLSG/Hundehaltung.lean"
       ],
       "land": "Salzburg"
+    },
+    {
+      "kurz": "S.LSG",
+      "gesetzesnummer": "20000632",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LSB40010784",
+      "hash": "sha256:e1d509f5390a1ebdb5934f567fe5c6cbe399d440b173de821af11f5580751e92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgLSG/Draussen.lean"
+      ]
+    },
+    {
+      "kurz": "S.LSG",
+      "gesetzesnummer": "20000632",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LSB40027217",
+      "hash": "sha256:9cf49d839700b70ba7178e6dce9abbc34025a731b6457f38ebb68a49d81f01be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgLSG/Draussen.lean"
+      ]
     }
   ]
 }

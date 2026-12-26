@@ -74,6 +74,48 @@
         "AustrianLawLean/BgldLSG/Hundehaltung.lean"
       ],
       "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. LSG",
+      "gesetzesnummer": "20001216",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40020794",
+      "hash": "sha256:5426c48ae36c0c5334a2004c9deae5e4e057b2657002416cb219bb0604deb5a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldLSG/Draussen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LSG",
+      "gesetzesnummer": "20001216",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LBG40020796",
+      "hash": "sha256:8b9c821222e733ae9340e8d92f7c8063f32c0e8e960bb5150f510440f2fd4adc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldLSG/Draussen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LSG",
+      "gesetzesnummer": "20001216",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG40020797",
+      "hash": "sha256:fb0ca2b98dbf1d71c40b88a6cd6f74155475f4bcb05fbc43bbd9c435dfec6b81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldLSG/Draussen.lean"
+      ]
     }
   ]
 }

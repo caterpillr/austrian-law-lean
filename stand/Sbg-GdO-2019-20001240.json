@@ -79,6 +79,20 @@
       "dateien": [
         "AustrianLawLean/SbgGO/Sitzung.lean"
       ]
+    },
+    {
+      "kurz": "Sbg GO 2019",
+      "gesetzesnummer": "20001240",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LSB40023437",
+      "hash": "sha256:86cdcaf685238cf7fa4ea791718ecef55140dd03037228dcbda9385f5e8dfe49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgGWO/Wahlrecht.lean"
+      ]
     }
   ]
 }
