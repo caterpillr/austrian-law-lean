@@ -20,7 +20,7 @@ blieben gleich.
 
 ## Geltungsbeginn
 
-Ab dem 16. November 2024 (`LTI40051535`), ab 1. Dezember 2025 die heutige Fassung. Für frühere Tattage gibt das Modell `none`.
+Ab dem 16. November 2024 (`LTI40051535`), ab 1. Dezember 2025 die heutige Fassung. Für frühere Tattage (`stichtag`) gibt das Modell `none`.
 Ob für eine ältere Tat das günstigere Recht gilt (§ 1 Abs 2 VStG), ist nicht modelliert.
 
 ## Rechtsprechung
@@ -109,9 +109,9 @@ inductive Tat where
 
 /-- § 48 Abs 2: Höchststrafe in Cent. `none`: Tattag vor dem 16. November 2024, oder die Gruppenstilllegung vor dem 1. Dezember
 2025 (damals kein Tatbestand in § 48 Abs 1). -/
-def hoechststrafe (tattag : Datum) (t : Tat) : Option Nat :=
-  if Datum.lt tattag beginn then none
-  else if t == .gruppenstilllegung && Datum.lt tattag beginnNeu then none
+def hoechststrafe (stichtag : Datum) (t : Tat) : Option Nat :=
+  if Datum.lt stichtag beginn then none
+  else if t == .gruppenstilllegung && Datum.lt stichtag beginnNeu then none
   else some <| match t with
     | .besuchspflicht => 44000
     | .fernbleiben | .verschwiegenheit => 20000
