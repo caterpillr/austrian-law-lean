@@ -36,23 +36,22 @@ Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0. StVO 1960 (Geset
 
 ## Nicht modelliert
 
-Kindersitz und Bauart beim Mitführen (§ 65 Abs 3 Satz 2 und 3), die Pflichten der Aufsichtsperson beim Helm, Inhalt und Widerruf der
-Bewilligung, Wohnstraßen beim Rollschuhfahren.
+Wohnstraßen beim Rollschuhfahren, Inhalt und Widerruf der Bewilligung. Das Verhalten beim Radfahren und am E-Scooter, der Kindersitz und die Pflichten der Aufsichtsperson beim Helm stehen in `StVO.Radverkehr`.
 
-* @nicht-modelliert 10011336/p65/abs3/satz2-3: Kindersitz und Bauart beim Mitführen
-* @nicht-modelliert 10011336/p68/abs1: Fahren auf Gehsteigen und Gehwegen, Freihändigfahren und Ähnliches
-* @nicht-modelliert 10011336/p68/abs1a: Fahrräder mit Anhänger
-* @nicht-modelliert 10011336/p68/abs2: Nebeneinanderfahren
-* @nicht-modelliert 10011336/p68/abs3: Verbotene Verhaltensweisen
-* @nicht-modelliert 10011336/p68/abs3a: Schieben von Fahrrädern
-* @nicht-modelliert 10011336/p68/abs4: Abstellen von Fahrrädern
-* @nicht-modelliert 10011336/p68/abs5: Überlassen an Kinder
-* @nicht-modelliert 10011336/p68/abs6/satz4: Pflicht der Aufsichtsperson beim Helm
-* @nicht-modelliert 10011336/p68a/abs7/satz3: Pflicht der Aufsichtsperson beim Helm
-* @nicht-modelliert 10011336/p68a/abs1: Verhaltensregeln für Roller
-* @nicht-modelliert 10011336/p68a/abs2: Mitnahme und Güterbeförderung
-* @nicht-modelliert 10011336/p68a/abs3: Alkoholgrenze
-* @nicht-modelliert 10011336/p68a/abs5: Ausrüstung
+* @nicht-modelliert 10011336/p65/abs3/satz2-3: siehe `StVO.Radverkehr`; Kindersitz und Rad für mehrere Personen
+* @nicht-modelliert 10011336/p68/abs1: siehe `StVO.Radverkehr`; Radfahranlage und Gehsteig
+* @nicht-modelliert 10011336/p68/abs1a: siehe `StVO.Radverkehr`; freigestellte Radfahranlagen
+* @nicht-modelliert 10011336/p68/abs2: siehe `StVO.Radverkehr`; Nebeneinanderfahren
+* @nicht-modelliert 10011336/p68/abs3: siehe `StVO.Radverkehr`; verbotenes Verhalten
+* @nicht-modelliert 10011336/p68/abs3a: siehe `StVO.Radverkehr`; Annäherung an die Radfahrerüberfahrt
+* @nicht-modelliert 10011336/p68/abs4: siehe `StVO.Radverkehr`; Abstellen
+* @nicht-modelliert 10011336/p68/abs5: siehe `StVO.Radverkehr`; Gegenstände am Rad
+* @nicht-modelliert 10011336/p68/abs6/satz4: siehe `StVO.Radverkehr`; Pflicht der Aufsichtsperson beim Helm
+* @nicht-modelliert 10011336/p68a/abs7/satz3: siehe `StVO.Radverkehr`; Pflicht der Aufsichtsperson beim Helm
+* @nicht-modelliert 10011336/p68a/abs1: siehe `StVO.Radverkehr`; Verhaltensregeln
+* @nicht-modelliert 10011336/p68a/abs2: siehe `StVO.Radverkehr`; Mitnahme und Güterbeförderung
+* @nicht-modelliert 10011336/p68a/abs3: siehe `StVO.Radverkehr`; Alkoholgrenze
+* @nicht-modelliert 10011336/p68a/abs5: siehe `StVO.Radverkehr`; Ausrüstung
 * @nicht-modelliert 10011336/p68a/abs6: Verordnungsermächtigung
 * @nicht-modelliert 10011336/p88a/abs1: wo Rollschuhfahren erlaubt ist
 * @nicht-modelliert 10011336/p88a/abs2: Radfahranlagen

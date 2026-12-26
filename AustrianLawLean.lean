@@ -2256,6 +2256,7 @@ import AustrianLawLean.Fragen.ProstitutionVerfahren
 import AustrianLawLean.Fragen.Pruefungsfahrzeug
 import AustrianLawLean.Fragen.Psychologenberuf
 import AustrianLawLean.Fragen.PsychotherapieAusbildung
+import AustrianLawLean.Fragen.RadUndFuss
 import AustrianLawLean.Fragen.Raumordnung
 import AustrianLawLean.Fragen.RechnungshofPruefung
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
@@ -2449,6 +2450,7 @@ import AustrianLawLean.Fragen.Zivildienst
 import AustrianLawLean.Fragen.ZivildienstBezuege
 import AustrianLawLean.Fragen.Zivilprozess
 import AustrianLawLean.Fragen.Zulassung
+import AustrianLawLean.Fragen.ZwangsrechteUndWassergenossenschaft
 import AustrianLawLean.FreiwG.Dienste
 import AustrianLawLean.FreiwG.Fahrtkosten
 import AustrianLawLean.FreiwG.Fonds
@@ -4691,15 +4693,22 @@ import AustrianLawLean.StVO.Bodenmarkierungen
 import AustrianLawLean.StVO.Einsatzfahrzeug
 import AustrianLawLean.StVO.Fahrmanoever
 import AustrianLawLean.StVO.Fahrordnung
+import AustrianLawLean.StVO.FahrzeugUndLadung
+import AustrianLawLean.StVO.Fuhrwerk
+import AustrianLawLean.StVO.Fussverkehr
 import AustrianLawLean.StVO.Geltungsbereich
 import AustrianLawLean.StVO.Geschwindigkeit
 import AustrianLawLean.StVO.HaltenParken
 import AustrianLawLean.StVO.HaltenParkenAllaussagen
 import AustrianLawLean.StVO.Kurzparkzone
+import AustrianLawLean.StVO.Leiteinrichtungen
 import AustrianLawLean.StVO.Lichtzeichen
 import AustrianLawLean.StVO.Lkwfahrverbot
+import AustrianLawLean.StVO.Radverkehr
 import AustrianLawLean.StVO.Schutzweg
+import AustrianLawLean.StVO.Sportveranstaltung
 import AustrianLawLean.StVO.Strafen
+import AustrianLawLean.StVO.Tiere
 import AustrianLawLean.StVO.Ueberholen
 import AustrianLawLean.StVO.Ueberholvorgang
 import AustrianLawLean.StVO.Unfall
@@ -4707,6 +4716,7 @@ import AustrianLawLean.StVO.Verkehrseinrichtungen
 import AustrianLawLean.StVO.Verkehrsfremd
 import AustrianLawLean.StVO.Verkehrsverordnung
 import AustrianLawLean.StVO.Verkehrszeichen
+import AustrianLawLean.StVO.Verkehrszonen
 import AustrianLawLean.StVO.Vorrang
 import AustrianLawLean.StVO.Vorrangverzicht
 import AustrianLawLean.StVStGermain.Gleichheit
@@ -5621,6 +5631,7 @@ import AustrianLawLean.WRG.Eingriffe56
 import AustrianLawLean.WRG.Einwirkungen32
 import AustrianLawLean.WRG.Erdwaerme31c
 import AustrianLawLean.WRG.Erloeschen28
+import AustrianLawLean.WRG.ErloeschenBetreten70
 import AustrianLawLean.WRG.Gewaesser1
 import AustrianLawLean.WRG.Gewaesserziele30
 import AustrianLawLean.WRG.Grundwasser33f
@@ -5628,6 +5639,7 @@ import AustrianLawLean.WRG.Haftung26
 import AustrianLawLean.WRG.Hochwasserkarten55j
 import AustrianLawLean.WRG.Instandhaltung47
 import AustrianLawLean.WRG.Lageranlagen31a
+import AustrianLawLean.WRG.Mitgliedschaft80
 import AustrianLawLean.WRG.NutzungWiderstreit13
 import AustrianLawLean.WRG.Parteien102
 import AustrianLawLean.WRG.Planungsorgan55
@@ -5638,9 +5650,12 @@ import AustrianLawLean.WRG.Schutzgebiete34
 import AustrianLawLean.WRG.Strafen
 import AustrianLawLean.WRG.TechnikVorhaben12a
 import AustrianLawLean.WRG.Verunreinigung31
+import AustrianLawLean.WRG.Wassergenossenschaft73
 import AustrianLawLean.WRG.Wassergut4
+import AustrianLawLean.WRG.Wasserverband87
 import AustrianLawLean.WRG.Zielausnahmen30b
 import AustrianLawLean.WRG.Zustaendigkeit98
+import AustrianLawLean.WRG.Zwangsrechte60
 import AustrianLawLean.WrGarG.AbgabeVerfahren
 import AustrianLawLean.WrGarG.Aenderung
 import AustrianLawLean.WrGarG.Ausstattung
