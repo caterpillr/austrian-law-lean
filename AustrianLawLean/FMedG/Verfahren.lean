@@ -61,7 +61,7 @@ Modell.
 * **Späte Zustimmung ist ein Mangel** (`zustimmung_vor_beginn_grenze`, `lesart_unterschied`): § 8 Abs 1 Satz 1 (die
   Fortpflanzung „darf nur mit Zustimmung … durchgeführt werden“) verlangt die Zustimmung für die ganze Behandlung; dass sie
   deshalb schon beim Beginn vorliegen muss, ist **Lesart**. Am Tag des Beginns genügt sie (die Uhrzeit ist nicht modelliert).
-  Die Gegenlesart, dass sie erst beim Einbringen vorliegen muss (§ 8 Abs 5 knüpft an diesen Zeitpunkt), folgt das Modell
+  Der Gegenlesart, dass sie erst beim Einbringen vorliegen muss (§ 8 Abs 5 knüpft an diesen Zeitpunkt), folgt das Modell
   nicht. Die Höchstdauer von zwei Jahren des § 8 Abs 5 gilt daneben (`zustimmungAktuell`). Rechtsprechung zu dieser
   Reihenfolge ist nicht gefunden: RIS-Abfrage „FortpflanzungsmedizinG“ (VfGH, Rechtssätze, 26. 12. 2026) mit zwölf Treffern,
   keiner zum Zeitpunkt der Zustimmung; „FMedG“ (Justiz, Entscheidungstexte) ohne Treffer.
