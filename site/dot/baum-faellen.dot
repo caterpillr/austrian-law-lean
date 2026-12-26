@@ -1,22 +1,25 @@
-digraph "Darf ich den Baum fällen?\nUnsicher bei einer Frage? Bei der Gemeinde nachfragen." {
+digraph "Darf ich den Baum fällen?\nIm Zweifel fragen." {
   rankdir=TB;
   node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
   edge [fontname="Helvetica", fontsize=10];
-  label="Darf ich den Baum fällen?\nUnsicher bei einer Frage? Bei der Gemeinde nachfragen."; labelloc=t; fontname="Helvetica";
-  "wien" [label="Steht der Baum\nin Wien?", URL="docs/AustrianLawLean/Draussen/Uebersicht.html#AustrianLawLean.Draussen.Uebersicht.baumSchuetzer", tooltip="Steht der Baum in Wien?", fillcolor="#dbe9f7"];
-  "obst" [label="Ist es ein Obstbaum\n(Walnuss zählt dazu)?", URL="docs/AustrianLawLean/Draussen/Uebersicht.html#AustrianLawLean.Draussen.Uebersicht.baumSchuetzer", tooltip="Ist es ein Obstbaum (Walnuss zählt dazu)?", fillcolor="#f2f2f2"];
-  "umfang" [label="Mindestens 40 cm\nStammumfang in\n1 m Höhe?", URL="docs/AustrianLawLean/Draussen/Uebersicht.html#AustrianLawLean.Draussen.Uebersicht.baumSchuetzer", tooltip="Mindestens 40 cm Stammumfang in 1 m Höhe?", fillcolor="#f2f2f2"];
-  "gemeinde" [label="Schützt die Gemeinde\ndiesen Baum (Verordnung\noder Bescheid)?", URL="docs/AustrianLawLean/Draussen/Uebersicht.html#AustrianLawLean.Draussen.Uebersicht.baumSchuetzer", tooltip="Schützt die Gemeinde diesen Baum (Verordnung oder Bescheid)?", fillcolor="#f2f2f2"];
-  "b-wienbewilligung" [label="Nicht ohne Bewilligung\ndes Magistrats fällen.", URL="docs/AustrianLawLean/Draussen/Uebersicht.html#AustrianLawLean.Draussen.Uebersicht.baumSchuetzer", tooltip="Nicht ohne Bewilligung des Magistrats fällen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/LWI40016878/LWI40016878.html", fillcolor="#d0d0d0", peripheries=2];
-  "b-wienfrei" [label="Kein Schutz nach dem\nBaumschutzgesetz.\nAnderes prüfen.", URL="docs/AustrianLawLean/Draussen/Uebersicht.html#AustrianLawLean.Draussen.Uebersicht.baumSchuetzer", tooltip="Kein Schutz nach dem Baumschutzgesetz. Anderes prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/LWI40016878/LWI40016878.html", fillcolor="#d0d0d0", peripheries=2];
-  "b-verordnung" [label="Die Verordnung oder der\nBescheid gilt: erst\nbei der Gemeinde fragen.", URL="docs/AustrianLawLean/Draussen/Uebersicht.html#AustrianLawLean.Draussen.Uebersicht.baumSchuetzer", tooltip="Die Verordnung oder der Bescheid gilt: erst bei der Gemeinde fragen.", fillcolor="#d0d0d0", peripheries=2];
-  "b-kein" [label="Vorher bei Gemeinde\nund Bezirksbehörde\nnach Schutz fragen.", URL="docs/AustrianLawLean/Draussen/Uebersicht.html#AustrianLawLean.Draussen.Uebersicht.baumSchuetzer", tooltip="Vorher bei Gemeinde und Bezirksbehörde nach Schutz fragen.", fillcolor="#d0d0d0", peripheries=2];
+  label="Darf ich den Baum fällen?\nIm Zweifel fragen."; labelloc=t; fontname="Helvetica";
+  "wien" [label="Steht er\nin Wien?", URL="docs/AustrianLawLean/Draussen/Uebersicht.html#AustrianLawLean.Draussen.Uebersicht.baumSchuetzer", tooltip="Steht er in Wien?", fillcolor="#dbe9f7"];
+  "obst" [label="Obstbaum? (auch\nWalnuss; nicht\nVogelkirsche)", URL="docs/AustrianLawLean/Draussen/Uebersicht.html#AustrianLawLean.Draussen.Uebersicht.baumSchuetzer", tooltip="Obstbaum? (auch Walnuss; nicht Vogelkirsche)", fillcolor="#f2f2f2"];
+  "ersatzobst" [label="Als Ersatz für\neinen gefällten\nBaum gepflanzt?", URL="docs/AustrianLawLean/Draussen/Uebersicht.html#AustrianLawLean.Draussen.Uebersicht.baumSchuetzer", tooltip="Als Ersatz für einen gefällten Baum gepflanzt?", fillcolor="#f2f2f2"];
+  "ersatz" [label="Als Ersatz für\neinen gefällten\nBaum gepflanzt?", URL="docs/AustrianLawLean/Draussen/Uebersicht.html#AustrianLawLean.Draussen.Uebersicht.baumSchuetzer", tooltip="Als Ersatz für einen gefällten Baum gepflanzt?", fillcolor="#f2f2f2"];
+  "umfang" [label="Ab 40 cm Umfang\nin 1 m Höhe?", URL="docs/AustrianLawLean/Draussen/Uebersicht.html#AustrianLawLean.Draussen.Uebersicht.baumSchuetzer", tooltip="Ab 40 cm Umfang in 1 m Höhe?", fillcolor="#f2f2f2"];
+  "b-wienbewilligung" [label="Nur mit\nBewilligung\nfällen.", URL="docs/AustrianLawLean/Draussen/Uebersicht.html#AustrianLawLean.Draussen.Uebersicht.baumSchuetzer", tooltip="Nur mit Bewilligung fällen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40016878/LWI40016878.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-wienfrei" [label="Kein Baumschutz-\ngesetz. Trotzdem\nprüfen (Kasten).", URL="docs/AustrianLawLean/Draussen/Uebersicht.html#AustrianLawLean.Draussen.Uebersicht.baumSchuetzer", tooltip="Kein Baumschutz- gesetz. Trotzdem prüfen (Kasten).", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40016878/LWI40016878.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-anderesland" [label="Gemeinde und\nBehörde fragen,\nob er geschützt\nist.", URL="docs/AustrianLawLean/Draussen/Uebersicht.html#AustrianLawLean.Draussen.Uebersicht.baumSchuetzer", tooltip="Gemeinde und Behörde fragen, ob er geschützt ist.", fillcolor="#d0d0d0", peripheries=2];
+  "b-nachfragen" [label="Bei der\nGemeinde\nfragen.", URL="docs/AustrianLawLean/Draussen/Uebersicht.html#AustrianLawLean.Draussen.Uebersicht.baumSchuetzer", tooltip="Bei der Gemeinde fragen.", fillcolor="#d0d0d0", peripheries=2];
   "wien" -> "obst" [label="ja"];
-  "wien" -> "gemeinde" [label="nein"];
-  "obst" -> "b-wienfrei" [label="ja"];
-  "obst" -> "umfang" [label="nein"];
+  "wien" -> "b-anderesland" [label="nein"];
+  "obst" -> "ersatzobst" [label="ja"];
+  "obst" -> "ersatz" [label="nein"];
+  "ersatzobst" -> "b-nachfragen" [label="ja"];
+  "ersatzobst" -> "b-wienfrei" [label="nein"];
+  "ersatz" -> "b-wienbewilligung" [label="ja"];
+  "ersatz" -> "umfang" [label="nein"];
   "umfang" -> "b-wienbewilligung" [label="ja"];
   "umfang" -> "b-wienfrei" [label="nein"];
-  "gemeinde" -> "b-verordnung" [label="ja"];
-  "gemeinde" -> "b-kein" [label="nein"];
 }

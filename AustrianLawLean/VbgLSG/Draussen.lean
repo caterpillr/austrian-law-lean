@@ -56,14 +56,20 @@ def laerm (stoerend ungebuehrlich : Wertung) (anderesGebiet : Bool) : Wertung :=
 def bettelVerboten (f : BettelFall) : Wertung :=
   ofBool (f.aufdringlich || f.kind || f.gruppe || f.entgegenVerordnung)
 
-theorem vbg_stilles_betteln : bettelVerboten BettelFall.still = .nein := rfl
+theorem vbg_stilles_betteln : bettelVerboten BettelFall.grundfall = .nein := rfl
 
 /-- § 8 Abs 1: Bewilligung für nicht verbotenes Betteln von Haus zu Haus.
 
 @key 20000251/p8/abs1 -/
 def bewilligungNoetig (f : BettelFall) : Wertung := und (nicht (bettelVerboten f)) (ofBool f.hausZuHaus)
 
-theorem vbg_haus_zu_haus : bewilligungNoetig { BettelFall.still with hausZuHaus := true } = .ja := rfl
+theorem vbg_haus_zu_haus : bewilligungNoetig { BettelFall.grundfall with hausZuHaus := true } = .ja := rfl
+
+/-- **Satz:** Aufdringliches Betteln von Haus zu Haus ist verboten; eine Bewilligung hilft nicht. -/
+theorem vbg_aufdringlich_haus :
+    bettelVerboten { BettelFall.grundfall with aufdringlich := true, hausZuHaus := true } = .ja ∧
+    bewilligungNoetig { BettelFall.grundfall with aufdringlich := true, hausZuHaus := true } = .nein := by
+  decide
 
 def gemeindeDarfBettelnBeschraenken : Bool := true
 def gemeindeDarfLaermBeschraenken : Bool := true

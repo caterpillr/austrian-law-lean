@@ -266,4 +266,10 @@ example :
     wegweisungZulaessig ⟨true, .nein, true, .nein, .nein, .nein, .nein, false, false⟩ true true true false = .ja ∧
     wegweisungZulaessig ⟨true, .nein, true, .nein, .nein, .nein, .nein, false, false⟩ false false false true = .ja := by decide
 
+/-- Eine Verordnung der Gemeinde sieht das Gesetz weder für Betteln noch für Lärm vor. -/
+def gemeindeDarfBettelnBeschraenken : Bool := false
+
+/-- Wie `gemeindeDarfBettelnBeschraenken`, für Lärm (§ 1). -/
+def gemeindeDarfLaermBeschraenken : Bool := false
+
 end AustrianLawLean.WLSG.Tatbestaende

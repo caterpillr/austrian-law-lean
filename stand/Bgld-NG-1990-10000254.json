@@ -73,7 +73,11 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/BgldNG/Draussen.lean"
-      ]
+      ],
+      "bekannt": [
+        "LBG40029906"
+      ],
+      "notiz": "LBG40029906: Fassung ab 1.1.2027 (zusätzlich angezeigte, nicht untersagte Wohnmobilstell- und Mikrocampingplätze)."
     },
     {
       "kurz": "Bgld. NG 1990",

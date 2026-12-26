@@ -41,4 +41,11 @@ def verboten (u : Unterkunft) (o : Ort) : Wertung := und (ofBool (u == .zelt || 
 theorem vbg_nur_gemeinde (u : Unterkunft) (o : Ort) (h : o.gemeindeVerbot = .nein) : verboten u o = .nein := by
   cases u <;> simp [verboten, h, und, ofBool]
 
+/-- **Satz:** Mit Untersagung ist auch das Wohnmobil verboten. -/
+theorem vbg_wohnmobil_verbot (o : Ort) (h : o.gemeindeVerbot = .ja) : verboten .wohnmobil o = .ja := by
+  simp [verboten, h, und, ofBool]
+
+/-- § 14 nennt Zelte, Wohnwagen und ähnliche bewegliche Unterkünfte, das Schlafen im Auto nicht. -/
+def autoSchlafen : AutoRegel := .nichtGenannt
+
 end AustrianLawLean.VbgCampG.Ausserhalb

@@ -20,7 +20,8 @@ theorem frage_tirol_wiese :
   decide
 
 /-- **Frage:** Wer kann in Tirol Uhrzeiten festlegen, zu denen Sie nicht Rasen mähen dürfen?
-    **Antwort:** Die Gemeinde, durch Verordnung für Garten- und Arbeitsgeräte (§ 2 Tiroler Landes-Polizeigesetz). Daneben ist ungebührlich störender Lärm immer verboten (§ 1). -/
+    **Antwort:** Die Gemeinde, durch Verordnung für Garten- und Arbeitsgeräte (§ 2 Tiroler Landes-Polizeigesetz). Daneben ist
+    ungebührlich störender Lärm nach § 1 verboten. -/
 theorem frage_tirol_rasen :
     gemeindeLaermVerordnung .tirol = true ∧ laerm .tirol .ja .ja = .ja := by
   decide
@@ -31,10 +32,12 @@ theorem frage_vorarlberg_haus :
     bettelVerbot .vorarlberg Merkmal.hausZuHaus.fall = .nein ∧ VbgLSG.Draussen.bewilligungNoetig Merkmal.hausZuHaus.fall = .ja := by
   decide
 
-/-- **Frage:** In Niederösterreich will ich eine Linde im eigenen Garten fällen, die Gemeinde hat keine Baumschutzverordnung. Schützt das Naturschutzgesetz sie trotzdem als Gemeindebaum?
-    **Antwort:** Nein: Nach § 15 NÖ Naturschutzgesetz schützt die Gemeinde Bäume nur durch Verordnung. Andere Schutzvorschriften, etwa für Naturdenkmale, sind damit nicht geprüft. -/
+/-- **Frage:** In Niederösterreich will ich eine Linde im eigenen Garten fällen, die Gemeinde hat keine Baumschutzverordnung.
+    Schützt § 15 des Naturschutzgesetzes sie trotzdem?
+    **Antwort:** Nein: § 15 schützt Bäume nur durch Verordnung des Gemeinderats. Ein Naturdenkmal nach § 12 ist damit nicht
+    geprüft. -/
 theorem frage_noe_linde :
-    NOeNSchG.Draussen.baumGeschuetzt .nein .ja = .nein := by
+    NOeNSchG.Draussen.baumGeschuetzt .nein = .nein := by
   decide
 
 end AustrianLawLean.Fragen.DraussenUebersicht

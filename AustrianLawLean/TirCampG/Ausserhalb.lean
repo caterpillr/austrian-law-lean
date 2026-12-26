@@ -11,7 +11,8 @@ Zitate (Wortlaut im RIS):
 
 ## Rechtsprechung
 
-Nicht recherchiert: Das Modul gibt nur den Wortlaut der genannten Bestimmungen wieder.
+* LVwG Tirol 22. 12. 2025, LVwG-2025/15/3075-1 (ECLI:AT:LVWGTI:2025:LVwG.2025.15.3075.1): Ein Parkplatz wird nicht schon dadurch
+  zum Campingplatz, dass ein Schild das Übernachten zur Wiederherstellung der Fahrtüchtigkeit erlaubt.
 
 ## Befunde
 
@@ -52,5 +53,15 @@ theorem tirol_zustimmung_egal (u : Unterkunft) (o : Ort) (z : Bool) :
 /-- Auf einer Fläche mit Gemeindeverordnung ist es nicht nach § 3 verboten. -/
 theorem tirol_gemeindeflaeche (u : Unterkunft) (o : Ort) (h : o.gemeindeErlaubt = .ja) : verboten u o = .nein := by
   cases hh : o.tourismus <;> simp [verboten, h, hh, und, nicht, ofBool]
+
+/-- **Satz:** Ist offen, ob die Gemeinde die Fläche freigegeben hat, ist beim Nächtigen im Rahmen des Tourismus auch das Ergebnis
+offen. -/
+theorem tirol_gemeindeflaeche_offen :
+    verboten .zelt ⟨true, false, false, .nein, .offen, true, false, .nein⟩ = .offen := by
+  decide
+
+/-- § 2 lit a: Als Kampieren gilt auch das Nächtigen in Kraftfahrzeugen; ein Aufenthalt nur zur Wiederherstellung der
+Fahrtüchtigkeit nicht. -/
+def autoSchlafen : AutoRegel := .erfasst
 
 end AustrianLawLean.TirCampG.Ausserhalb

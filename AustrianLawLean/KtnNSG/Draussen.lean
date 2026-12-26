@@ -3,7 +3,7 @@ import AustrianLawLean.Draussen.Begriffe
 /-!
 # Kärntner Naturschutzgesetz 2002: Zelten in der freien Landschaft, örtliche Naturdenkmale
 
-Fassung: RIS, Landesrecht Kärnten, Gesetzesnummer `20000118`, Stand 25. Dezember 2026: § 15 (`LKT40015748`), § 32a (`LKT40003631`). CC BY 4.0.
+Fassung: RIS, Landesrecht Kärnten, Gesetzesnummer `20000118`, Stand 25. Dezember 2026: § 15 (`LKT40015748`), § 32a (`LKT40003631`), § 5 (freie Landschaft), §§ 28, 29, 31 (Naturdenkmale der Bezirksverwaltungsbehörde). CC BY 4.0.
 
 Zitate (Wortlaut im RIS):
 * **§ 15 Abs 1:** „In der freien Landschaft ist es verboten, außerhalb von behördlich bewilligten Campingplätzen und sonstigen im Zusammenhang mit Wohngebäuden stehenden, besonders gestalteten Flächen wie Vorgärten, Haus- und Obstgärten zu zelten oder Wohnwagen abzustellen. Als Wohnwagen gelten auch Wohnmobile.“
@@ -15,7 +15,8 @@ Nicht recherchiert: Das Modul gibt nur den Wortlaut der genannten Bestimmungen w
 
 ## Befunde
 
-* `ktn_garten`: Zelten im Haus- oder Obstgarten bei einem Wohngebäude ist nicht verboten.
+* **Befund:** Zelten im Haus- oder Obstgarten bei einem Wohngebäude ist nicht verboten (`ktn_garten`); außerhalb der freien
+  Landschaft greift § 15 nicht (`ktn_nicht_frei`).
 
 ## Nicht modelliert
 
@@ -50,7 +51,17 @@ theorem ktn_garten (u : Unterkunft) (o : Ort) (h : o.hausgarten = true) : verbot
 theorem ktn_zustimmung_egal (u : Unterkunft) (o : Ort) (z : Bool) :
     verboten u { o with zustimmung := z } = verboten u o := rfl
 
-/-- § 32a Abs 1: Die Gemeinde kann Bäume durch Bescheid zu örtlichen Naturdenkmalen erklären. -/
-def baumSchuetzer : Schuetzer := .gemeindeBescheid
+/-- **Satz:** Außerhalb der freien Landschaft greift § 15 nicht. -/
+theorem ktn_nicht_frei (u : Unterkunft) (o : Ort) (h : o.frei = false) : verboten u o = .nein := by
+  simp [verboten, h, ofBool]
+
+/-- §§ 28, 32a: Naturdenkmale erklärt die Bezirksverwaltungsbehörde, örtliche die Gemeinde. -/
+def baumSchuetzer : List Schuetzer := [.behoerdeNaturdenkmal, .gemeindeBescheid]
+
+/-- §§ 29, 31, 32a: Eingriffe brauchen eine Bewilligung; Ersatz nennen die Bestimmungen nicht. -/
+def ersatzRegel : Ersatzregel := .nichtGenannt
+
+/-- § 15 nennt Zelte, Wohnwagen und Wohnmobile, das Schlafen im Auto nicht. -/
+def autoSchlafen : AutoRegel := .nichtGenannt
 
 end AustrianLawLean.KtnNSG.Draussen

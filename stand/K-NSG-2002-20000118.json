@@ -88,6 +88,34 @@
       "dateien": [
         "AustrianLawLean/KtnNSG/Draussen.lean"
       ]
+    },
+    {
+      "kurz": "K-NSG 2002",
+      "gesetzesnummer": "20000118",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40016632",
+      "hash": "sha256:94cd3786331365369f86faa752f66ac2f138ea46cc2488870bdec214305a6a7c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KtnNSG/Draussen.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-NSG 2002",
+      "gesetzesnummer": "20000118",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LKT40003626",
+      "hash": "sha256:6976a31c1350a6e9dabdceca0ae17fc5bd186f0e196941462b301453e6adbed3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/KtnNSG/Draussen.lean"
+      ],
+      "land": "Kärnten"
     }
   ]
 }

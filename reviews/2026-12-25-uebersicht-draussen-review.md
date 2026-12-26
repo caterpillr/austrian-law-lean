@@ -195,3 +195,59 @@ K1: 6 · K2: 14 · K3: 7 · K4: 2
 - B29 K4 Bild am Handy, Wortwahl
 
 **Urteil: nicht reif.**
+
+## Erledigung
+
+Stand 26. Dezember 2026. Inoffiziell, keine Rechtsauskunft. Die Befunde wurden am Normtext geprüft; alle haben getragen.
+
+| Befund | Erledigung |
+|---|---|
+| B1 | Neues Modul `WrKampierV.Verbot`; Zelle Wien nennt den öffentlichen Grund in ganz Wien, eigene Spalte ‚Schlafen im Auto‘. Wortlaut aus dem Antrag des VGW an den VfGH (VGW-001/016/2971/2018) und oesterreich.gv.at; die Verordnung hat keine RIS-Dokumentnummer und keinen Stand-Eintrag. |
+| B2 | `KtnLSiG`: Gewerbsmäßigkeit und Gruppe nur bei nicht stillem Betteln; Zelle und Sätze angepasst, G118/11 mit Grund. |
+| B3 | Ausnahmen für Zeltlager mit allen Bedingungen auf der Seite (Kärnten und Burgenland). |
+| B4 | ‚Keine im Gesetz genannt‘; Satz zur Kunstfreiheit über der Tabelle für alle Länder. |
+| B5 | Neues Modul `WrBaumSchG.Draussen`; Frage nach dem Ersatzbaum im Entscheidungsbaum und in der Tabelle. |
+| B6 | Beide Stellen (Behörde und Gemeinde) je Zeile; `baumSchuetzer` ist eine Liste. |
+| B7 | § 21 Abs 2 NÖ ROG: Zustimmung hilft, außer beim Lager über eine Woche mit mehr als zehn Personen. |
+| B8 | `BgldNG` mit Stichtag; Satz mit beiden Rechtslagen auf der Seite. |
+| B9 | Garten im Ortsgebiet keine freie Landschaft, bei Häusern draußen offen. |
+| B10 | Liste ‚Was die Begriffe in jedem Land heißen‘; Spalte ‚Schlafen im Auto‘. |
+| B11 | Waldzeile: ‚und das Landesrecht darunter‘. |
+| B12 | Steiermark: ‚Die Verordnung muss dafür eine Ausnahme vorsehen: dort nachsehen.‘ |
+| B13 | Kasten vor der Baumtabelle (Ufer, Wald, Schutzgebiete, Brutzeit, Bauverfahren, Miete und Nachbarn). |
+| B14 | ‚Fällen nur mit Bewilligung; Ersatz dort nicht genannt‘ (Oberösterreich: nur in engen Fällen). |
+| B15 | ‚Still betteln‘ nennt je Land die Einschränkung; ein Satz, was gewerbsmäßig heißt. |
+| B16 | ‚kein Hindernis bildende‘ mit dem Satz zum Sitzen im Weg. |
+| B17 | Tirol: aktive Mitwirkung; Steiermark: Tier nur zur Ertragssteigerung; Burgenland: persönliche Anzeige. |
+| B18 | Wie vorgeschlagen; dazu ein Satz zum Zivilrecht bei Nachbarlärm (§ 364 Abs 2 ABGB). |
+| B19 | `risUrl` wählt die Anwendung nach der Dokumentnummer; der Seitentest prüft alle `.dot`-Links. Unter den schon vorhandenen Bildern war nur `baum-faellen` betroffen. |
+| B20 | Obstbäume je Land (Steiermark, Wien mit Vogelkirsche, Stadt Salzburg). |
+| B21 | Sätze für `frei = false`. |
+| B22 | Gemeindeverordnungen, Ersatz und Schützer kommen aus den Fachmodulen. |
+| B23 | NÖ-Baum ohne ‚unumgänglich‘; Steiermark-Zelten bei Zustimmung offen. |
+| B24 | Tier und Ertragssteigerung getrennt. |
+| B25 | `wien_wie_gesetz` für jeden Umfang und jede Baumart; Schwelle aus `schwelleCm`, im Test auch gegen Bild und Seite. |
+| B26 | Frage zu Tirol neu gefasst; Rechtsprechung in den Modulen, Entscheidungen im RIS gelesen. |
+| B27 | Docstring berichtigt. |
+| B28 | Satznamen eindeutig; `grundfall_passiv` statt `still_ohne_merkmale`. |
+| B29 | Bild hochkant (330 × 513 pt, neun Kästen); außerhalb Wiens ein Blatt ‚fragen‘; Wortwahl berichtigt. |
+
+Die Lücken der Modultabelle sind durch Sätze geschlossen.
+
+### Mutationsprobe
+
+`tools/mutiere.py -j 1`. Landesmodule (Sätze auch in der Übersicht): 108 Mutanten, 106 getötet, 1 ungültig, 1 überlebt
+(`gemeindeKannAnzeigeVerlangen`, jetzt vom Seitentest gebunden). `WrKampierV` und `WrBaumSchG.Draussen`: nach dem Satz zur
+Datumsgrenze alle gültigen getötet (10 und 5). `Draussen.Begriffe`: 10 von 10. `Draussen.Uebersicht`: 70 gültig, 43 getötet,
+27 gleichwertig: der Stichtag um Tag oder Jahr verschoben; `getD`-Ersatzwerte, die nie greifen; vertauschte Argumente der
+symmetrischen Lärm-Verknüpfung; das Kind-Geburtsdatum unter 14; `lage` mit anderer Zustimmung oder offenem Gemeindeverbot;
+Eingaben, die das Ergebnis nicht ändern (Anzeige vor 2027, Kunst ohne überwiegendes Interesse, Veranlassen bei Betteln um Geld,
+‚passiv‘ bei aufdringlichem Betteln). `DiagrammBaum`: 24 gültig, 22 getötet; `Baum.kind` bei ‚offen‘ (die Pfeile fragen nur
+‚ja‘ und ‚nein‘) und die Kastenform der ersten Frage sind nur Darstellung.
+
+### Offen
+
+* Den Wortlaut der Antworten in den Fragen-Docstrings prüft kein Test.
+* Für mehrere Naturschutz-Bestimmungen fehlen `@key`-Marken (Normtext nicht im Zwischenspeicher, Abruflimit); sie sind im Kopf
+  der Module genannt, die Dokumentnummern stehen in `stand/`.
+* Offenes Feuer, Grillen und Feuerwerk fehlen weiterhin (nicht Teil des Auftrags).

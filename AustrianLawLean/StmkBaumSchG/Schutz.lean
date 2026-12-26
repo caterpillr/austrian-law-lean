@@ -3,7 +3,7 @@ import AustrianLawLean.Draussen.Begriffe
 /-!
 # Steiermärkisches Baumschutzgesetz 1989: wann ein Baum geschützt ist
 
-Fassung: RIS, Landesrecht Steiermark, Gesetzesnummer `20000912`, Stand 25. Dezember 2026: § 1 (`LST40027987`), § 2 (`LST40027988`). CC BY 4.0.
+Fassung: RIS, Landesrecht Steiermark, Gesetzesnummer `20000912`, Stand 25. Dezember 2026: § 1 (`LST40027987`), § 2 (`LST40027988`), § 2a (Ersatzpflanzung und Ausgleichszahlung); § 11 Stmk. Naturschutzgesetz 2017 (`LST40021199`, Naturdenkmal). CC BY 4.0.
 
 Zitate (Wortlaut im RIS):
 * **§ 1 Abs 3:** „Das Schalenobst (Nußbäume und Edelkastanien), Maulbeerbäume und Speierlinge (sorbus domestica) sind nach den Bestimmungen dieses Gesetzes geschützt.“
@@ -15,8 +15,9 @@ Nicht recherchiert: Das Modul gibt nur den Wortlaut der genannten Bestimmungen w
 
 ## Befunde
 
-* `stmk_ohne_verordnung`: Ohne Verordnung der Gemeinde (Baumschutzzone) schützt das Gesetz keinen Baum.
-* `stmk_obstbaum`: Obstbäume sind ausgenommen, außer Nussbäume, Edelkastanien, Maulbeerbäume und Speierlinge.
+* **Befund:** Ohne Verordnung der Gemeinde (Baumschutzzone) schützt das Gesetz keinen Baum (`stmk_ohne_verordnung`).
+* **Befund:** Obstbäume sind ausgenommen (`stmk_obstbaum`), Nussbäume, Edelkastanien, Maulbeerbäume und Speierlinge in der Zone
+  ab dem Mindestumfang geschützt (`stmk_schalenobst`).
 
 ## Nicht modelliert
 
@@ -62,7 +63,16 @@ theorem stmk_ohne_verordnung (m : Wertung) (a : Art) (x : Bool) : geschuetzt .ne
 theorem stmk_obstbaum (z m : Wertung) (x : Bool) : geschuetzt z m .obstbaum x = .nein := by
   cases z <;> cases m <;> cases x <;> rfl
 
-/-- Die Gemeinde schützt durch Verordnung. -/
-def baumSchuetzer : Schuetzer := .gemeindeVerordnung
+/-- **Satz:** Schalenobst ist in der Zone ab dem Mindestumfang geschützt, darunter nicht. -/
+theorem stmk_schalenobst :
+    geschuetzt .ja .ja .schalenobstMaulbeereSpeierling false = .ja ∧
+    geschuetzt .ja .nein .schalenobstMaulbeereSpeierling false = .nein ∧ geschuetzt .ja .nein .keinObstbaum false = .nein := by
+  decide
+
+/-- Wer den Baum schützt: die Gemeinde durch Verordnung; daneben die Behörde als Naturdenkmal (§ 11 StNSchG 2017). -/
+def baumSchuetzer : List Schuetzer := [.gemeindeVerordnung, .behoerdeNaturdenkmal]
+
+/-- § 2a: Die Behörde schreibt Ersatzpflanzung oder Ausgleichszahlung vor. -/
+def ersatzRegel : Ersatzregel := .bescheidPflanzungOderZahlung
 
 end AustrianLawLean.StmkBaumSchG.Schutz

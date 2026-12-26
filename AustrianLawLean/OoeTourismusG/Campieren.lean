@@ -44,7 +44,14 @@ def verboten (_u : Unterkunft) (o : Ort) : Wertung := und o.gemeindeVerbot (ofBo
 
 /-- Bei Duldung ohne Gewinnabsicht kein Verbot. -/
 theorem ooe_duldung (u : Unterkunft) (o : Ort) (h : o.zustimmung = true) : verboten u o = .nein := by
-  cases o with
-  | mk f hg z v e t => cases v <;> simp_all [verboten, und, ofBool]
+  cases hv : o.gemeindeVerbot <;> simp [verboten, h, hv, und, ofBool]
+
+/-- **Satz:** Ohne Duldung gilt, was die Verordnung sagt, auch wenn es offen ist. -/
+theorem ooe_ohne_duldung (u : Unterkunft) (o : Ort) (h : o.zustimmung = false) : verboten u o = o.gemeindeVerbot := by
+  cases hv : o.gemeindeVerbot <;> simp [verboten, h, hv, und, ofBool]
+
+/-- § 70 Abs 2: Campieren ist der Aufenthalt über ein kurzes Verweilen hinaus (mehr als 90 Minuten in drei Stunden), auch in oder
+neben einem abgestellten Fahrzeug. -/
+def autoSchlafen : AutoRegel := .erfasst
 
 end AustrianLawLean.OoeTourismusG.Campieren

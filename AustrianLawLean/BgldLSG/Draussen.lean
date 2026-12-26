@@ -15,7 +15,8 @@ Nicht recherchiert: Das Modul gibt nur den Wortlaut der genannten Bestimmungen w
 
 ## Befunde
 
-* `bgld_stilles_betteln`: Stilles Betteln ohne die Merkmale des § 5 ist keine Übertretung.
+* **Befund:** Stilles Betteln ohne die Merkmale des § 5 ist keine Übertretung (`bgld_stilles_betteln`); gewerbsmäßig ist auch
+  das stille Betteln verboten, ebenso entgegen einer Verordnung (`bgld_stilles_gewerbsmaessig`).
 
 ## Nicht modelliert
 
@@ -54,7 +55,16 @@ def laerm (stoerend ungebuehrlich : Wertung) (andererRechtsgrund : Bool) : Wertu
 def bettelVerboten (f : BettelFall) : Wertung :=
   ofBool (f.aufdringlich || f.gewerbsmaessig || f.gruppe || f.kind || f.hausZuHaus || f.entgegenVerordnung)
 
-theorem bgld_stilles_betteln : bettelVerboten BettelFall.still = .nein := rfl
+theorem bgld_stilles_betteln : bettelVerboten BettelFall.grundfall = .nein := rfl
+
+/-- **Satz:** Gewerbsmäßig oder entgegen einer Verordnung ist auch stilles Betteln verboten. -/
+theorem bgld_stilles_gewerbsmaessig :
+    bettelVerboten { BettelFall.grundfall with gewerbsmaessig := true } = .ja ∧
+    bettelVerboten { BettelFall.grundfall with entgegenVerordnung := true } = .ja := by
+  decide
+
+/-- § 6 Abs 2 Satz 2: Die Gemeinde kann eine persönliche Anzeige vor dem Betteln verlangen. -/
+def gemeindeKannAnzeigeVerlangen : Bool := true
 
 def gemeindeDarfBettelnBeschraenken : Bool := true
 /-- § 6 Abs 1 Z 2: Die Gemeinde kann Geräte zeitlich und örtlich beschränken. -/

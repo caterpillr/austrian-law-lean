@@ -295,4 +295,10 @@ example : sozialeLeistungZulaessig true .ja true 24 6 = .ja ∧ sozialeLeistungZ
     sozialeLeistungZulaessig false .ja true 4 2 = .nein ∧ sozialeLeistungZulaessig true .offen true 4 2 = .offen ∧
     jugendFolge .vollstaendigErbracht = .einstellung := by decide
 
+/-- § 3a Abs 3: Die Gemeinde kann durch Verordnung weiteres Betteln an bestimmten öffentlichen Orten untersagen. -/
+def gemeindeDarfBettelnBeschraenken : Bool := true
+
+/-- Eine Lärmverordnung der Gemeinde kommt im § 1 nicht vor. -/
+def gemeindeDarfLaermBeschraenken : Bool := false
+
 end AustrianLawLean.StLSG.Tatbestaende

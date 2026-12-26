@@ -32,6 +32,20 @@
       "dateien": [
         "AustrianLawLean/NOeNSchG/Draussen.lean"
       ]
+    },
+    {
+      "kurz": "NÖ NSchG 2000",
+      "gesetzesnummer": "20000814",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40017317",
+      "hash": "sha256:bdd78b9adb85c0adcb8607b5e83668561fc32505008ce1d758894a7dfa23897b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeNSchG/Draussen.lean"
+      ],
+      "land": "Niederösterreich"
     }
   ]
 }

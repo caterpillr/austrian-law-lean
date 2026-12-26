@@ -3,7 +3,7 @@ import AustrianLawLean.Draussen.Begriffe
 /-!
 # NÖ Polizeistrafgesetz: Lärm, Betteln, Campieren außerhalb von Campingplätzen
 
-Fassung: RIS, Landesrecht Niederösterreich, Gesetzesnummer `20000518`, Stand 25. Dezember 2026: § 1 (`LNO40003470`), § 1a (`LNO40077401`), § 10 (`LNO40069543`). CC BY 4.0.
+Fassung: RIS, Landesrecht Niederösterreich, Gesetzesnummer `20000518`, Stand 25. Dezember 2026: § 1 (`LNO40003470`), § 1a (`LNO40077401`), § 10 (`LNO40069543`); § 21 Abs 2 NÖ Raumordnungsgesetz 2014 (`LNO40012631`). CC BY 4.0.
 
 Zitate (Wortlaut im RIS):
 * **§ 1a Abs 1 Z 1:** „in aufdringlicher oder aggressiver Weise – darunter wird jede Aktivität, die über das bloße kein Hindernis bildende Sitzen oder Stehen hinausgeht, beispielsweise durch Anfassen, unaufgefordertes Begleiten oder Beschimpfen, verstanden – bettelt, oder“
@@ -15,12 +15,16 @@ Nicht recherchiert: Das Modul gibt nur den Wortlaut der genannten Bestimmungen w
 
 ## Befunde
 
-* `noe_campieren_nur_verordnung`: Ohne Verordnung der Gemeinde verbietet § 10 nichts; § 6 Z 3 des Naturschutzgesetzes gilt daneben.
-* `noe_stilles_betteln`: Bloßes Sitzen oder Stehen ohne Gewerbsmäßigkeit, Gruppe, Kind und Verordnung ist keine Übertretung.
+* **Befund:** Ohne Verordnung der Gemeinde verbietet § 10 nichts (`noe_campieren_nur_verordnung`); § 6 Z 3 des
+  Naturschutzgesetzes gilt daneben. Mit Erlaubnis greift die Verordnung nur beim touristischen Lager über eine Woche und mehr
+  als zehn Personen (`noe_erlaubnis`).
+* **Befund:** Bloßes Sitzen oder Stehen ohne Gewerbsmäßigkeit, Gruppe, Kind und Verordnung ist keine Übertretung
+  (`noe_stilles_betteln`).
 
 ## Nicht modelliert
 
-* § 21 Abs 2 NÖ ROG: Ist er nicht geprüft, bleibt die Wirkung der Zustimmung offen.
+* Die Voraussetzungen des § 21 Abs 2 NÖ ROG (Campingplatz: touristisch, mehr als eine Woche, mehr als zehn Personen) sind eine
+  Eingabe `grosslager`.
 * Die übrigen Ausnahmen des § 10 Abs 2, Strafen, Verfahren. Verordnungen im Einzelnen. Im Text des § 1 kommt keine Lärmverordnung der Gemeinde vor.
 
 Keine Rechtsauskunft. Siehe README.
@@ -54,14 +58,31 @@ def bettelVerboten (f : BettelFall) : Wertung :=
   ofBool (f.aufdringlich || f.gewerbsmaessig || f.gruppe || f.kind || f.entgegenVerordnung)
 
 /-- Stilles Betteln ohne die Merkmale ist keine Übertretung. -/
-theorem noe_stilles_betteln : bettelVerboten BettelFall.still = .nein := rfl
+theorem noe_stilles_betteln : bettelVerboten BettelFall.grundfall = .nein := rfl
 
-/-- § 10 Abs 1 und Abs 2 Z 5: Verbot nur durch Verordnung; bei Zustimmung der verfügungsberechtigten Person bleibt ohne Prüfung
-des § 21 Abs 2 NÖ ROG offen, ob es wirkt.
+/-- **Satz:** Gewerbsmäßig oder entgegen einer Verordnung ist auch stilles Betteln verboten. -/
+theorem noe_stilles_gewerbsmaessig :
+    bettelVerboten { BettelFall.grundfall with gewerbsmaessig := true } = .ja ∧
+    bettelVerboten { BettelFall.grundfall with entgegenVerordnung := true } = .ja := by
+  decide
 
-@key 20000518/p10/abs1 -/
+/-- § 10 Abs 1 und Abs 2 Z 5: Verbot nur durch Verordnung; bei Zustimmung der verfügungsberechtigten Person gilt sie nicht,
+außer die Voraussetzungen des § 21 Abs 2 NÖ ROG (`grosslager`) sind erfüllt.
+
+@key 20000518/p10/abs1
+@key 20000518/p10/abs2/z5 -/
 def campierVerbot (o : Ort) : Wertung :=
-  und o.gemeindeVerbot (if o.zustimmung then .offen else .ja)
+  und o.gemeindeVerbot (if o.zustimmung then o.grosslager else .ja)
+
+/-- **Satz:** Mit Erlaubnis gilt ein Verbot der Gemeinde nur beim großen Lager. -/
+theorem noe_erlaubnis (o : Ort) (h : o.zustimmung = true) (v : o.gemeindeVerbot = .ja) : campierVerbot o = o.grosslager := by
+  cases hg : o.grosslager <;> simp [campierVerbot, h, v, hg, und]
+
+/-- § 10 Abs 1 nennt das Abstellen von Kraftfahrzeugen nur zusammen mit Zelt, Wohnwagen, Wohnmobil oder Mobilheim. -/
+def autoSchlafen : AutoRegel := .nichtGenannt
+
+/-- Im Gesetz steht keine Lärmverordnung der Gemeinde. -/
+def gemeindeDarfLaermBeschraenken : Bool := false
 
 /-- Ohne Verordnung kein Verbot nach § 10. -/
 theorem noe_campieren_nur_verordnung (o : Ort) (h : o.gemeindeVerbot = .nein) : campierVerbot o = .nein := by

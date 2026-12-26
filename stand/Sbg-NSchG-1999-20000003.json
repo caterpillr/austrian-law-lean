@@ -61,6 +61,20 @@
       "dateien": [
         "AustrianLawLean/SbgNSchG/Baeume.lean"
       ]
+    },
+    {
+      "kurz": "Sbg. NSchG 1999",
+      "gesetzesnummer": "20000003",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40028853",
+      "hash": "sha256:1dd93900afa1dc8ce15cddae3291cf5aae50f1a09dd48319e6b4f260923f9b1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SbgNSchG/Baeume.lean"
+      ],
+      "land": "Salzburg"
     }
   ]
 }

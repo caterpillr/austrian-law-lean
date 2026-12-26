@@ -62,6 +62,48 @@
       "dateien": [
         "AustrianLawLean/TirNSchG/Baeume.lean"
       ]
+    },
+    {
+      "kurz": "TNSchG 2005",
+      "gesetzesnummer": "20000252",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40053216",
+      "hash": "sha256:da9255c727fb8b7b8ae28e619f0d7ea48d2186db4d012103eefdc9ff2fbeb95a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TirNSchG/Baeume.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TNSchG 2005",
+      "gesetzesnummer": "20000252",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40021024",
+      "hash": "sha256:8f9df61e9175fcc3f3b3965c8dd6dea87815b23b137079257882ea10d401a70a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TirNSchG/Baeume.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TNSchG 2005",
+      "gesetzesnummer": "20000252",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LTI40053227",
+      "hash": "sha256:e7348f509c250abd0f8b1c72a4807ed7e705acec242a6a34d2c70822cbdfae24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/TirNSchG/Baeume.lean"
+      ],
+      "land": "Tirol"
     }
   ]
 }

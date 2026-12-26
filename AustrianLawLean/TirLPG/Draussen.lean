@@ -15,7 +15,8 @@ Nicht recherchiert: Das Modul gibt nur den Wortlaut der genannten Bestimmungen w
 
 ## Befunde
 
-* `tir_stilles_betteln`: Stilles und passives Betteln ist ausdrücklich erlaubt, solange keine Verordnung es untersagt.
+* **Befund:** Stilles Betteln ist ausdrücklich erlaubt (`tir_stilles_betteln`), aber nicht gewerbsmäßig, nicht mit aktiv
+  mitwirkendem Kind und nicht gegen eine Verordnung (`tir_merkmale`).
 
 ## Nicht modelliert
 
@@ -42,15 +43,25 @@ open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertu
 @nicht-modelliert 20000176/p10/abs5: Begriff, Sammlungen, Befugnisse: nicht modelliert -/
 def laerm (stoerend ungebuehrlich : Wertung) : Wertung := und stoerend ungebuehrlich
 
-/-- § 10 Abs 1: aufdringlich oder aggressiv, gewerbsmäßig, unter aktiver Mitwirkung einer unmündigen Person, entgegen Verordnung.
+/-- § 10 Abs 1: aufdringlich oder aggressiv, gewerbsmäßig, unter aktiver Mitwirkung einer unmündigen Person (`kindAktiv`), entgegen
+Verordnung.
 Abs 4 des § 10 und das Veranlassen sind nicht gerechnet.
 
 @key 20000176/p10/abs1
 @key 20000176/p10/abs2 -/
 def bettelVerboten (f : BettelFall) : Wertung :=
-  ofBool (f.aufdringlich || f.gewerbsmaessig || f.kind || f.entgegenVerordnung)
+  ofBool (f.aufdringlich || f.gewerbsmaessig || f.kindAktiv || f.entgegenVerordnung)
 
-theorem tir_stilles_betteln : bettelVerboten BettelFall.still = .nein := rfl
+theorem tir_stilles_betteln : bettelVerboten BettelFall.grundfall = .nein := rfl
+
+/-- **Satz:** Gewerbsmäßig, entgegen einer Verordnung oder mit aktiv mitwirkendem Kind ist es verboten; ein bloß anwesendes Kind
+reicht nicht. -/
+theorem tir_merkmale :
+    bettelVerboten { BettelFall.grundfall with gewerbsmaessig := true } = .ja ∧
+    bettelVerboten { BettelFall.grundfall with entgegenVerordnung := true } = .ja ∧
+    bettelVerboten { BettelFall.grundfall with kind := true, kindAktiv := true } = .ja ∧
+    bettelVerboten { BettelFall.grundfall with kind := true } = .nein := by
+  decide
 
 def gemeindeDarfBettelnBeschraenken : Bool := true
 /-- § 2: Die Gemeinde kann Geräte und Gartenarbeiten zeitlich und örtlich beschränken. -/

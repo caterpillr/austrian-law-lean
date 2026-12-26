@@ -4942,6 +4942,7 @@ import AustrianLawLean.WrAufzG.Pruefung
 import AustrianLawLean.WrAufzG.Sicherheitspruefung
 import AustrianLawLean.WrBaumSchG.Abgabe
 import AustrianLawLean.WrBaumSchG.Bewilligung
+import AustrianLawLean.WrBaumSchG.Draussen
 import AustrianLawLean.WrBaumSchG.Ersatz
 import AustrianLawLean.WrBaumSchG.Schutz
 import AustrianLawLean.WrBaumSchG.Strafen
@@ -4973,6 +4974,7 @@ import AustrianLawLean.WrJSchG.Ausgehzeiten
 import AustrianLawLean.WrJSchG.Begriffe
 import AustrianLawLean.WrJSchG.Strafen
 import AustrianLawLean.WrJSchG.Verbote
+import AustrianLawLean.WrKampierV.Verbot
 import AustrianLawLean.WrKGG.Betrieb
 import AustrianLawLean.WrKGG.Gruppen
 import AustrianLawLean.WrKGG.Personal

@@ -45,6 +45,13 @@ def verboten (u : Unterkunft) (o : Ort) : Wertung := und (ofBool (u == .zelt || 
 theorem sbg_nur_gemeinde (u : Unterkunft) (o : Ort) (h : o.gemeindeVerbot = .nein) : verboten u o = .nein := by
   cases u <;> simp [verboten, h, und, ofBool]
 
+/-- **Satz:** Mit Untersagung ist auch das Wohnmobil verboten. -/
+theorem sbg_wohnmobil_verbot (o : Ort) (h : o.gemeindeVerbot = .ja) : verboten .wohnmobil o = .ja := by
+  simp [verboten, h, und, ofBool]
+
+/-- § 2 Z 1: Campieren ist das Aufstellen von Zelten, Wohnmobilen und Wohnwagen; das Schlafen im Auto nennt das Gesetz nicht. -/
+def autoSchlafen : AutoRegel := .nichtGenannt
+
 /-- Die Zustimmung ändert nichts. -/
 theorem sbg_zustimmung_egal (u : Unterkunft) (o : Ort) (z : Bool) :
     verboten u { o with zustimmung := z } = verboten u o := rfl

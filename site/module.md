@@ -735,7 +735,7 @@
 | [`BgldLBG/Strafen.lean`](AustrianLawLean/BgldLBG/Strafen.lean) | § 41 BgldLBG (Burgenland), Verwaltungsstrafen | `gericht_geht_vor_bgld`, `versuch_strafbar` |
 | [`BgldLSG/Draussen.lean`](AustrianLawLean/BgldLSG/Draussen.lean) | Lärm (§ 3), Betteln (§ 5) und Verordnungen (§ 6) im Bgld. LSG | `bgld_stilles_betteln` |
 | [`BgldLSG/Hundehaltung.lean`](AustrianLawLean/BgldLSG/Hundehaltung.lean) | §§ 16, 19, 26 Bgld. Landessicherheitsgesetz | `bgld_keine_allgemeine_leinenpflicht` |
-| [`BgldNG/Draussen.lean`](AustrianLawLean/BgldNG/Draussen.lean) | Campieren in der freien Landschaft (§ 12 Bgld. NG) | `bgld_zustimmung_egal` |
+| [`BgldNG/Draussen.lean`](AustrianLawLean/BgldNG/Draussen.lean) | Campieren in der freien Landschaft (§ 12 Bgld. NG) | `bgld_zustimmung_egal`, `bgld_angezeigt_ab_2027` |
 | [`BgldSHG/Ansprueche.lean`](AustrianLawLean/BgldSHG/Ansprueche.lean) | §§ 8, 20, 23, 24, 26, 47 Bgld. SHG 2024 (Kostenbeitrag, Rückerstattung, Übergang, Ersatzansprüche Dritter, Strafen) | `uebergang_hoechstens_sechs_monate` |
 | [`BgldSHG/Ersatz.lean`](AustrianLawLean/BgldSHG/Ersatz.lean) | §§ 22, 23 Bgld. SHG 2024 (Ersatz durch Hilfeempfangende, Erben und Dritte, Fristen) | `dreijahresfrist_grenze`, `erbenfrist_grenze`, `erbe_frist_laenger`, `kind_ausgenommen_nur_im_pflegebereich` |
 | [`BgldStrG/Bauabstand.lean`](AustrianLawLean/BgldStrG/Bauabstand.lean) | § 32 Abs 1 bis 3 Bgld. StraßenG 2005 | `bgld_pflicht_ja_gdw`, `bgld_pflicht_nein_gdw`, `bgld_zone_15m` |
@@ -905,9 +905,9 @@
 | [`DMSG/Strafen.lean`](AustrianLawLean/DMSG/Strafen.lean) | § 37 DMSG, § 22 Abs 2 VStG | `nur_zerstoerung_gerichtlich`, `rangfolge_hoechstbetraege`, `fahrlaessig_nicht_nach_37`, `abs9_spaeter_als_vstg` |
 | [`DMSG/Unterschutzstellung.lean`](AustrianLawLean/DMSG/Unterschutzstellung.lean) | §§ 1, 2, 2a, 3 DMSG, VwGH Ra 2023/09/0125 | `privat_ohne_bescheid_ungeschuetzt`, `bescheid_geht_vor`, `wirtschaftlichkeit_unbeachtlich` |
 | [`DMSG/Veraenderung.lean`](AustrianLawLean/DMSG/Veraenderung.lean) | §§ 4, 5 DMSG, VwGH Ra 2025/09/0024 | `baurecht_ersetzt_denkmal_nicht`, `denkmal_ersetzt_baurecht_nicht`, `zerstoerung_strenger`, `bewilligung_hoechstens_60_monate`, `bewilligbarW_wie_bisher`, `bewilligbarW_zerstoerung_monoton_exakt` (wirtschaftliche Unzumutbarkeit als Wertung) |
-| [`Draussen/Begriffe.lean`](AustrianLawLean/Draussen/Begriffe.lean) | Gemeinsame Eingaben für die Übersicht ‚Draußen‘ | `still_ohne_merkmale` |
-| [`Draussen/DiagrammBaum.lean`](AustrianLawLean/Draussen/DiagrammBaum.lean) | Entscheidungsbaum ‚Darf ich den Baum fällen?‘ | `unbekannt_nachfragen`, `baumFaellen_antwort_hat_pfeil` |
-| [`Draussen/Uebersicht.lean`](AustrianLawLean/Draussen/Uebersicht.lean) | Zelten, Bäume, Lärm, Betteln in allen neun Ländern (Übersichtsseite) | `zelt_tabelle`, `stilles_betteln_alle`, `laerm_alle` |
+| [`Draussen/Begriffe.lean`](AustrianLawLean/Draussen/Begriffe.lean) | Gemeinsame Eingaben für die Übersicht ‚Draußen‘ | `grundfall_passiv` |
+| [`Draussen/DiagrammBaum.lean`](AustrianLawLean/Draussen/DiagrammBaum.lean) | Entscheidungsbaum ‚Darf ich den Baum fällen?‘ | `wien_wie_gesetz`, `baumFaellen_antwort_hat_pfeil` |
+| [`Draussen/Uebersicht.lean`](AustrianLawLean/Draussen/Uebersicht.lean) | Zelten, Bäume, Lärm, Betteln in allen neun Ländern (Übersichtsseiten) | `zelt_tabelle`, `stilles_betteln_alle`, `laerm_alle` |
 | [`DSG/Beschraenkung.lean`](AustrianLawLean/DSG/Beschraenkung.lean) | § 1 Abs 2 und 4 DSG (Abs 5 aufgehoben): Beschränkung des Datenschutzgrundrechts, gelindestes Mittel, Zustimmung, Brücke zu `EMRK/Eingriff` | `abs4_wie_abs2`, `gesetz_nein_verletzt`, `gelindestes_nein_verletzt`, `zustimmung_keine_beschraenkung`, `offene_zustimmung_offen`, `beschraenkung_bestimmt_bleibt`, `beschraenkung_exakt`, `ohne_interesse_nicht_betroffen`, `beschraenkung_monoton`, `Lage.istBeschraenkung_exakt` |
 | [`DSG/Grundrecht.lean`](AustrianLawLean/DSG/Grundrecht.lean) | § 1, § 24 DSG, VwGH Ra 2021/04/0009 | `behoerde_braucht_gesetz`, `beschwerde_hoechstens_drei_jahre`, `bvwg_ab_vier_monaten_monoton` |
 | [`DSGVO/Betroffenenrechte.lean`](AustrianLawLean/DSGVO/Betroffenenrechte.lean) | Art 12, 15, 17 DSGVO (EUR-Lex, CELEX 32016R0679) | `frist_hoechstens_drei_monate`, `ohne_grund_keine_loeschpflicht`, `ausnahme_sperrt_loeschung` |
@@ -2477,7 +2477,7 @@
 | [`KtnHG/Strafen.lean`](AustrianLawLean/KtnHG/Strafen.lean) | § 20 K-HG (Landesrecht Kärnten) | `wiederholung_rahmen`, `khg_keine_ersatzfreiheitsstrafe`, `dauerdelikt_endet` |
 | [`KtnJG/Jagdkarte.lean`](AustrianLawLean/KtnJG/Jagdkarte.lean) | §§ 37 bis 40 K-JG 2000 | `unter_sechzehn_nein`, `verurteilung_allein_offen`, `weidgerechtigkeit_lesarten`, `haftpflicht_lesarten`, `ausschluss_schlaegt_gastkarte` |
 | [`KtnJG/Wildschaden.lean`](AustrianLawLean/KtnJG/Wildschaden.lean) | §§ 74 bis 76, 79 Kärntner Jagdgesetz 2000 | `geschuetzte_arten_nie` |
-| [`KtnLSiG/Draussen.lean`](AustrianLawLean/KtnLSiG/Draussen.lean) | Lärm (§ 2) und Betteln (§ 27) im K-LSiG | `ktn_stilles_betteln` |
+| [`KtnLSiG/Draussen.lean`](AustrianLawLean/KtnLSiG/Draussen.lean) | Lärm (§ 2) und Betteln (§ 27) im K-LSiG | `ktn_stilles_gewerbsmaessig`, `ktn_kind` |
 | [`KtnLSiG/Hundehaltung.lean`](AustrianLawLean/KtnLSiG/Hundehaltung.lean) | § 8 Kärntner Landessicherheitsgesetz | `ktn_leine_maulkorb_pflicht` |
 | [`KtnLWO/Wahlrecht.lean`](AustrianLawLean/KtnLWO/Wahlrecht.lean) | §§ 1, 17, 39 Kärntner Landtagswahlordnung: Wahlrecht und Wählbarkeit, Stichtag, Übergang | `ktn_zuzug_nach_stichtag`, `ktn_alte_tat`, `ktn_waehlbar_ja_wahlberechtigt` |
 | [`KtnMSchG/Schulgeld.lean`](AustrianLawLean/KtnMSchG/Schulgeld.lean) | § 12 K-MSchG 2012 (Schulgeld, Ermäßigung, Rückerstattung) | ausgewiesene Sätze zu Anhörung und voller Zahlung |
@@ -2788,7 +2788,7 @@
 | [`NOeKGG/Strafe.lean`](AustrianLawLean/NOeKGG/Strafe.lean) | §§ 37 Abs 2, 21 Abs 1 NÖ KG 2006 | `nur_fuenf_absaetze_erfasst`, `ohne_pflicht_nur_elternpflichten`, `verletzt_ist_erfasst` |
 | [`NOeLVBG/Kuendigung.lean`](AustrianLawLean/NOeLVBG/Kuendigung.lean) | §§ 61, 62, 40 Abs 10, 60 Abs 4, 63 NÖ LVBG (Kündigung, Frist, Entlassung, Austritt) | `noe_frist_grenzen`, `noe_frist_monoton`, `noe_beispiel_anrechnung`, `ohneSchriftform_anfechtbar` |
 | [`NOeMSchG/Schulgeld.lean`](AustrianLawLean/NOeMSchG/Schulgeld.lean) | § 6 NÖ MSchG 2000 (Schulgeld, erhöhtes Schulgeld, Ermäßigung bis 50 %), Rechtsprechung: keine Treffer | `ermaessigung_hoechst_genau` |
-| [`NOeNSchG/Draussen.lean`](AustrianLawLean/NOeNSchG/Draussen.lean) | NÖ NSchG: Wohnmobile im Grünland (§ 6 Z 3), Baumschutz durch Gemeinderatsverordnung (§ 15) | `noe_zelt_nicht_genannt`, `noe_baum_nur_verordnung` |
+| [`NOeNSchG/Draussen.lean`](AustrianLawLean/NOeNSchG/Draussen.lean) | NÖ NSchG: Wohnmobile im Grünland (§ 6 Z 3), Baumschutz durch Gemeinderatsverordnung (§ 15) | `noe_zelt_nicht_genannt`, `noe_baum_verordnung_gilt` |
 | [`NOeOeffnV/Offenhaltezeiten.lean`](AustrianLawLean/NOeOeffnV/Offenhaltezeiten.lean) | §§ 2, 3 und 5 NÖ Öffnungszeitenverordnung 2003 (Zeiten je Ort und Tag, Fläche am Flughafen) | `noe_verordnung_nie_nein` |
 | [`NOePolStG/Draussen.lean`](AustrianLawLean/NOePolStG/Draussen.lean) | NÖ PolStG: Lärm (§ 1), Betteln (§ 1a), Campieren (§ 10) | `noe_stilles_betteln`, `noe_campieren_nur_verordnung` |
 | [`NOeProstG/Querschnitt.lean`](AustrianLawLean/NOeProstG/Querschnitt.lean) | §§ 3, 4, 6, 10 Abs 3 NÖ ProstG | `verbot_grenze_18`, `umkreis_grenze`, `noe_verbote_einzeln`, `altlokal_grenze`, `ausnahme_nur_z4` |
@@ -2864,7 +2864,7 @@
 | [`OoeLBG/Strafen.lean`](AustrianLawLean/OoeLBG/Strafen.lean) | § 39 Oö. Leichenbestattungsgesetz 1985, Verwaltungsstrafen | `strengere_verdraengt`, `nur_groeblich` |
 | [`OoeLVBG/Kuendigung.lean`](AustrianLawLean/OoeLVBG/Kuendigung.lean) | §§ 4 Abs 2, 51, 53, 54, 55 Abs 5 Oö. LVBG (Probe, Kündigung, Frist, Enden, Austritt) | `ooe_frist_grenzen`, `formfehler_bis_feststellung`, `endet_780_lebensmonate` |
 | [`OoeMSchG/Schulgeld.lean`](AustrianLawLean/OoeMSchG/Schulgeld.lean) | § 2 Abs 5 O.ö. MSchG (Schulgeld, Ermäßigung auf Antrag), VwGH 97/14/0056 | ausgewiesene Sätze zum Antrag |
-| [`OoeNSchG/Baeume.lean`](AustrianLawLean/OoeNSchG/Baeume.lean) | Einzelne Bäume als Naturdenkmal (§ 16 Oö. NSchG) | `baumGeschuetzt_nein` |
+| [`OoeNSchG/Baeume.lean`](AustrianLawLean/OoeNSchG/Baeume.lean) | Einzelne Bäume als Naturdenkmal (§ 16 Oö. NSchG) | `ooe_nicht_erklaert`, `ooe_erklaert` |
 | [`OoePolStG/Strafrahmen.lean`](AustrianLawLean/OoePolStG/Strafrahmen.lean) | § 10 Abs 1 bis 3 Oö. PolStG (Oberösterreich) | `veranlassen_einzige_sechs_wochen`, `veranlassen_hoeher`, `veranlassen_14501` |
 | [`OoePolStG/Tatbestaende.lean`](AustrianLawLean/OoePolStG/Tatbestaende.lean) | §§ 1, 1a, 2 Abs 2, 3 Oö. PolStG: Anstand, Bettelei, Organisieren, Wegweisung, Lärm | `organisieren_hoeher`, `laerm_braucht_alle_drei` |
 | [`OoePolStG/Tierhaltung.lean`](AustrianLawLean/OoePolStG/Tierhaltung.lean) | §§ 5, 6, 8, 10 Abs 3 und 4 Oö. PolStG: Tierhaltung, gefährliche Tiere, Ausnahmen | `hund_nie_nach_paragraph5`, `ausnahme_auch_gefaehrlich` |
@@ -3713,7 +3713,7 @@
 | [`TirLPG/Hundehaltung.lean`](AustrianLawLean/TirLPG/Hundehaltung.lean) | § 6a Tiroler Landes-Polizeigesetz, Sachkunde-Verordnung | `tir_ortschaft_leine_oder_maulkorb` |
 | [`TirLTWO/Wahlrecht.lean`](AustrianLawLean/TirLTWO/Wahlrecht.lean) | §§ 2 bis 4 Tiroler Landtagswahlordnung 2017, Art 17 Landesordnung: Wahlrecht und Wählbarkeit | `tir_ohne_wohnsitz_nicht_waehlbar`, `tir_waehlbar_ja_wahlberechtigt` |
 | [`TirMSchG/Schulgeld.lean`](AustrianLawLean/TirMSchG/Schulgeld.lean) | § 9 TMG (Schulgeld, Aufteilung der Einnahmen), Rechtsprechung: keine Treffer | `anteil_le_einnahme` |
-| [`TirNSchG/Baeume.lean`](AustrianLawLean/TirNSchG/Baeume.lean) | Einzelne Bäume als Naturdenkmal (§ 27 TNSchG) | `baumGeschuetzt_nein` |
+| [`TirNSchG/Baeume.lean`](AustrianLawLean/TirNSchG/Baeume.lean) | Einzelne Bäume als Naturdenkmal (§ 27 TNSchG) | `tir_nicht_erklaert`, `tir_erklaert` |
 | [`TirOBG/Bewilligung.lean`](AustrianLawLean/TirOBG/Bewilligung.lean) | §§ 4, 5, 6, 17, 19, 23, 45 Tiroler Stadt- und Ortsbildschutzgesetz 2021 | `nie_neben_baubewilligung`, `zone_nimmt_nichts_weg` |
 | [`TirOBG/Strafen.lean`](AustrianLawLean/TirOBG/Strafen.lean) | § 43 Tiroler Stadt- und Ortsbildschutzgesetz 2021 | `bewilligung_heisst_strafbar`, `bauverfahren_nicht_strafbar` |
 | [`TirOBG/Verfahren.lean`](AustrianLawLean/TirOBG/Verfahren.lean) | §§ 5, 7, 19, 21, 22, 23a, 24, 25 Tiroler Stadt- und Ortsbildschutzgesetz 2021, §§ 52a, 52b Tiroler Bauordnung 2022 | `keine_fiktion_ueber_11kw`, `denkmal_ohne_bewilligung` |
@@ -4120,7 +4120,7 @@
 | [`VbgKJG/Uebertretung.lean`](AustrianLawLean/VbgKJG/Uebertretung.lean) | § 21 Abs 2 Vbg. KJG | `zu_hause_keine_uebertretung` |
 | [`VbgLSG/Draussen.lean`](AustrianLawLean/VbgLSG/Draussen.lean) | Lärm (§§ 1, 2), Betteln (§ 7) und Bewilligung (§ 8) im Vbg. LSG | `vbg_stilles_betteln`, `vbg_haus_zu_haus` |
 | [`VbgLSG/Hundehaltung.lean`](AustrianLawLean/VbgLSG/Hundehaltung.lean) | § 6 Vorarlberger Landes-Sicherheitsgesetz, Kampfhunde-Verordnung | `vbg_nur_spielplaetze` |
-| [`VbgNatSchG/Baeume.lean`](AustrianLawLean/VbgNatSchG/Baeume.lean) | Einzelne Bäume als örtliches Naturdenkmal (§ 29 Vbg. GNL) | `baumGeschuetzt_nein` |
+| [`VbgNatSchG/Baeume.lean`](AustrianLawLean/VbgNatSchG/Baeume.lean) | Einzelne Bäume als örtliches Naturdenkmal (§ 29 Vbg. GNL) | `vbg_nicht_erklaert`, `vbg_erklaert` |
 | [`VbgOeffnV/Offenhaltezeiten.lean`](AustrianLawLean/VbgOeffnV/Offenhaltezeiten.lean) | §§ 2 bis 5 Vorarlberger Werktag-Öffnungszeitenverordnung (Zeiten an Werktagen) | `vbg_verordnung_nie_nein` |
 | [`VbgPFG/Foerderung.lean`](AustrianLawLean/VbgPFG/Foerderung.lean) | §§ 1, 1a, 2, 3, 4, 12 PFG Vorarlberg: Anspruch, Sockel ab drei Abgeordneten, Antragsfristen, Auszahlung, Wahlwerbungsgrenze und Rückzahlung | `rueckzahlung_null_gdw`, `vbgSofort_plus_rest` |
 | [`VbgPFG/Sanktionen.lean`](AustrianLawLean/VbgPFG/Sanktionen.lean) | §§ 1a bis 1c, 10 bis 12, 14 PFG Vorarlberg: Berichtsfrist, Plakate, Standorte, Spendenschwellen, Rückzahlung | `vbgLitE_lvwg`, `vbgStandorte_grenzen` |
@@ -4400,6 +4400,7 @@
 | [`WrAufzG/Sicherheitspruefung.lean`](AustrianLawLean/WrAufzG/Sicherheitspruefung.lean) | § 22 Wiener Aufzugsgesetz 2006 (Sicherheitsprüfung, Maßnahmenfristen, Verständigung) | `fristAbs4_monoton`, `massnahmenFrist_nie_spaeter`, `verstaendigung_nur_mit_mangel` |
 | [`WrBaumSchG/Abgabe.lean`](AustrianLawLean/WrBaumSchG/Abgabe.lean) | § 9 Wiener Baumschutzgesetz | `satz_wechsel`, `baum_festsetzung_faelle`, `baum_kundmachung_grenze` |
 | [`WrBaumSchG/Bewilligung.lean`](AustrianLawLean/WrBaumSchG/Bewilligung.lean) | §§ 4 bis 7, 9, 11a Wiener Baumschutzgesetz | `ersatz_angefangene_15`, `ersatz_z4_wie_gemeindeabg`, `einheitssatz_wechsel`, `anspruch_monoton` |
+| [`WrBaumSchG/Draussen.lean`](AustrianLawLean/WrBaumSchG/Draussen.lean) | Wiener Ersatzbäume (§ 7 Abs 2) und Schutzschwelle für die Übersicht | `ersatzbaum_unter_40` |
 | [`WrBaumSchG/Ersatz.lean`](AustrianLawLean/WrBaumSchG/Ersatz.lean) | §§ 6, 7, 9a, 14 Wiener Baumschutzgesetz | `alte_pflanzung_zwischen_fuenf_und_zehn`, `neue_pflanzung_grenze`, `nachtrag_faelle` |
 | [`WrBaumSchG/Schutz.lean`](AustrianLawLean/WrBaumSchG/Schutz.lean) | §§ 1, 3 Wiener Baumschutzgesetz | `schutz_grenze`, `zu_klein_nie_offen`, `umfang_monoton`, `geschuetzt_monoton` |
 | [`WrBaumSchG/Strafen.lean`](AustrianLawLean/WrBaumSchG/Strafen.lean) | § 13 Wiener Baumschutzgesetz | `gericht_grenze`, `zulaessig_schwer_grenzen`, `schwer_hoeher` |
@@ -4431,6 +4432,7 @@
 | [`WrJSchG/Begriffe.lean`](AustrianLawLean/WrJSchG/Begriffe.lean) | §§ 3, 4 Wiener Jugendschutzgesetz 2002, § 21 Abs 2 ABGB | `jung_gleich_minderjaehrig`, `begleitperson_unter_18` |
 | [`WrJSchG/Strafen.lean`](AustrianLawLean/WrJSchG/Strafen.lean) | §§ 12, 12a WrJSchG 2002, § 4 Abs 1 VStG | `jede_tat_hat_folge`, `abs3_und_abs4`, `begleitperson_unter_14`, `testkauf` |
 | [`WrJSchG/Verbote.lean`](AustrianLawLean/WrJSchG/Verbote.lean) | §§ 9, 10, 11, 11a WrJSchG 2002 | `nikotin_wie_spirituose`, `zu_hause_kein_verbot`, `medizinisch_nehmen_aber_nicht_bekommen`, `pegi_nur_gewerblich` |
+| [`WrKampierV/Verbot.lean`](AustrianLawLean/WrKampierV/Verbot.lean) | Übernachten an öffentlichen Orten (Wiener Kampierverordnung 1985) | `kampier_oeffentlich`, `kampier_privat` |
 | [`WrKGG/Betrieb.lean`](AustrianLawLean/WrKGG/Betrieb.lean) | §§ 3c, 4 Abs 4, 13, 14 WKGG, VwGH Ra 2022/10/0174 (RS) | `inklusion_monoton_exakt`, `inklusion_grenzen`, `elternabend_monoton`, `z1_unabhaengig_vom_entscheidungszeitpunkt` |
 | [`WrKGG/Gruppen.lean`](AustrianLawLean/WrKGG/Gruppen.lean) | § 3 Abs 1 bis 3, § 3a Abs 4 und 5 WKGG | `aufnahme_monoton_exakt`, `frueh_grenze`, `stunden_monoton`, `kuerzung_hoechstens_dreissig_prozent`, `ab_sieben_keine_kuerzung` |
 | [`WrKGG/Personal.lean`](AustrianLawLean/WrKGG/Personal.lean) | § 1a Abs 3, § 3a Abs 1 und 2, § 3b WKGG | `leiter_monoton_exakt`, `ohne_fortbildung_untersagt`, `assistenz_genuegt`, `einsatzEnde_nach_anzeige`, `weitereAnzeige_grenzen` |

@@ -50,11 +50,16 @@ def bettelVerboten (f : BettelFall) : Wertung :=
   ofBool (f.aufdringlich || f.kind || f.tier || f.entgegenVerordnung)
 
 /-- Stilles Betteln ist nicht verboten. -/
-theorem sbg_stilles_betteln : bettelVerboten BettelFall.still = .nein := rfl
+theorem sbg_stilles_betteln : bettelVerboten BettelFall.grundfall = .nein := rfl
+
+/-- **Satz:** Entgegen einer Verordnung ist auch stilles Betteln verboten. -/
+theorem sbg_entgegen_verordnung : bettelVerboten { BettelFall.grundfall with entgegenVerordnung := true } = .ja := rfl
 
 /-- Gewerbsmäßigkeit allein reicht nicht. -/
-theorem sbg_gewerbsmaessig_nicht_genannt : bettelVerboten { BettelFall.still with gewerbsmaessig := true } = .nein := rfl
+theorem sbg_gewerbsmaessig_nicht_genannt : bettelVerboten { BettelFall.grundfall with gewerbsmaessig := true } = .nein := rfl
 
 def gemeindeDarfBettelnBeschraenken : Bool := true
+/-- Eine Lärmverordnung der Gemeinde kommt in den §§ 28, 29 nicht vor. -/
+def gemeindeDarfLaermBeschraenken : Bool := false
 
 end AustrianLawLean.SbgLSG.Draussen
