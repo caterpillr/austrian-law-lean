@@ -3,6 +3,10 @@ import AustrianLawLean.SbgWFG.Rueckzahlung
 import AustrianLawLean.SbgWFG.Mietwohnung
 import AustrianLawLean.SbgWFG.Wohnbeihilfe
 import AustrianLawLean.SbgWFG.Vertrag
+import AustrianLawLean.SbgWFG.Wohnbedarf
+import AustrianLawLean.SbgWFG.Einkommen
+import AustrianLawLean.SbgWFG.Einstellung
+import AustrianLawLean.SbgWFG.Eigentum
 
 /-!
 # Fragen: Wohnbauförderung in Salzburg
@@ -114,5 +118,53 @@ theorem frage_altfall :
     Vertrag.gilt2025 .einkommen .eigentum ⟨2019, 6, 1⟩ false = .ja ∧
     Vertrag.gilt2025 .wohnnutzflaeche .eigentum ⟨2019, 6, 1⟩ false = .ja ∧
     Vertrag.gilt2025 .foerderungsvoraussetzungen .eigentum ⟨2019, 6, 1⟩ false = .nein := by decide
+
+/-! ## Wohnbedarf, Einkommen, Einstellung und Errichtung -/
+
+/-- **Frage:** Sie wohnen in Salzburg in einer Mietwohnung und wollen eine Eigentumswohnung kaufen. Müssen Sie Ihren Wohnbedarf
+    noch begründen? **Antwort:** Nein, beim Wechsel von der Miete ins Eigentum nimmt das Gesetz ihn an (ab 2025). Die übrigen
+    Voraussetzungen bleiben. -/
+theorem frage_wohnbedarf_miete_eigentum :
+    Wohnbedarf.wohnbedarf ⟨2026, 3, 1⟩ Wohnbedarf.beispielLage = some .ja := by decide
+
+/-- **Frage:** Zählt in Salzburg das Ferialgehalt Ihres Kindes zum Einkommen für die Förderung? **Antwort:** Nein. Einkünfte aus
+    Ferialbeschäftigung sind kein Einkommen, ebenso wenig die Familienbeihilfe. -/
+theorem frage_ferialjob :
+    Einkommen.einnahmeZaehlt .ferialbeschaeftigung = false ∧ Einkommen.einnahmeZaehlt .familienbeihilfe = false := by decide
+
+/-- **Frage:** Ihr getrennt lebender Ehemann zahlt nichts und Sie fordern auch nichts. Wird Ihnen trotzdem Unterhalt angerechnet?
+    **Antwort:** Ja, es werden 250 € angesetzt (im Modell als Monatsbetrag). Nicht im Fall des § 14 Abs 1 Z 2 lit a. -/
+theorem frage_unterhalt_nicht_verfolgt :
+    Einkommen.unterhaltEhegatte 0 true false = some 25000 ∧ Einkommen.unterhaltEhegatte 0 true true = some 0 := by decide
+
+/-- **Frage:** Sie ziehen am 10. März aus Ihrer geförderten Wohnung aus und melden den Hauptwohnsitz ab. Endet die Wohnbeihilfe
+    schon am 10. März? **Antwort:** Nein, die Einstellung wirkt erst mit Beginn des Folgemonats, also ab dem 1. April. -/
+theorem frage_auszug :
+    Einstellung.einstellungAm ⟨2026, 3, 10⟩ { Einstellung.beispielLage with hauptwohnsitzGemeldet := false } =
+      some ⟨2026, 4, 1⟩ := by decide
+
+/-- **Frage:** Ihre Pension wird rückwirkend zuerkannt, und dadurch ändert sich das Haushaltseinkommen. Müssen Sie deshalb
+    Wohnbeihilfe zurückzahlen? **Antwort:** Nein, die rückwirkende Zuerkennung einer Pension ist ausgenommen. Ja dagegen, wenn die
+    Beihilfe aus anderem Grund entgegen den Vorschriften bezogen wurde. -/
+theorem frage_pension_rueckwirkend :
+    Einstellung.zurueckzuzahlen .nein true true = .nein ∧ Einstellung.zurueckzuzahlen .ja true true = .ja := by decide
+
+/-- **Frage:** Sie wollen ein Haus auf einem eigenen, unbebauten Grundstück mit 700 m² bauen. Kann das in Salzburg gefördert
+    werden? **Antwort:** Nein, das Fördergrundstück muss kleiner als 700 m² sein. Mit 699 m² ist diese Grenze eingehalten. -/
+theorem frage_grundstueck_700 :
+    Eigentum.ergebnis ⟨2026, 3, 10⟩ { Eigentum.beispielAntrag with grundstueckM2 := 700 } = some .nein ∧
+    Eigentum.ergebnis ⟨2026, 3, 10⟩ { Eigentum.beispielAntrag with grundstueckM2 := 699 } = some .ja := by decide +kernel
+
+/-- **Frage:** Die Baubeginnsanzeige war am 10. März 2025. Ist ein Ansuchen am 11. März 2026 noch rechtzeitig?
+    **Antwort:** Nein, sie darf höchstens zwölf Monate zurückliegen. -/
+theorem frage_zwoelf_monate :
+    Eigentum.zwoelfMonate ⟨2026, 3, 11⟩ (some ⟨2025, 3, 10⟩) = .nein := by decide +kernel
+
+/-- **Frage:** Sie haben vor Abschluss des Förderungsvertrags zu bauen begonnen. Ist das noch zu retten? **Antwort:** Ja, die
+    schriftliche Zustimmung zum vorzeitigen Baubeginn kann auch nachträglich beantragt und erteilt werden. Ohne sie ist der
+    Beginn unzulässig. -/
+theorem frage_vorzeitiger_baubeginn :
+    Wohnbedarf.baubeginnZulaessig ⟨2026, 1, 1⟩ true true ⟨2026, 4, 1⟩ ⟨2026, 5, 1⟩ = some .ja ∧
+    Wohnbedarf.baubeginnZulaessig ⟨2026, 1, 1⟩ true false ⟨2026, 4, 1⟩ ⟨2026, 5, 1⟩ = some .nein := by decide
 
 end AustrianLawLean.Fragen.WohnbaufoerderungSalzburg
