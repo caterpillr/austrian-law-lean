@@ -10,7 +10,7 @@ Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer `20000715`, Fassung vom 26. D
 
 ## Geltungsbeginn
 
-Das Gesetz trat am 1. April 2011 in Kraft (§ 32 Abs 1); jede Funktion antwortet davor mit `none`. Die Fassung vom 1. Mai 2011
+Das Gesetz trat am 1. April 2011 in Kraft (§ 32 Abs 1); jede Funktion mit Stichtag antwortet davor mit `none`. Die Fassung vom 1. Mai 2011
 (verglichen am 26. Dezember 2026) lautet in den §§ 16, 17, 20 bis 23, 26, 28 und 29 gleich. § 18 Abs 4 nennt seit LGBl Nr 35/2017
 das BQ-AnerG statt des S.BAG, § 18 Abs 2 Satz 2 über das Recht auf Selbstverwaltung kam mit LGBl Nr 15/2012 (1. März 2012) und wird
 nicht modelliert. § 27 Abs 2 und 3 blieben gleich; Abs 4 (Berufung an den Unabhängigen Verwaltungssenat) entfiel mit LGBl
@@ -43,7 +43,7 @@ Suche im RIS am 26. 12. 2026 (siehe `SbgBSFG.Umfang`): keine Entscheidung zum Sa
 
 * **Wem die Bewilligung wegen Unverlässlichkeit, fehlender Versicherung oder versäumter Fortbildung entzogen wurde, kann nicht
   freiwilliges Mitglied werden (`freiwillig_nur_bei_genannten_gruenden`):** § 18 Abs 4 nennt nur Staatsangehörigkeit,
-  Gesundheit und Verzicht.
+  Gesundheit und Verzicht (**Lesart**: abschließend).
 * **Nach einer halben Stunde zählt die Anzahl nicht mehr (`vollversammlung_nach_halber_stunde`).** Ob dann noch Präsident oder
   Vizepräsident anwesend sein muss, sagt der Text nicht; das Modell gibt ohne beide `offen`.
 * **Der Vorstand ist mit drei Personen beschlussfähig, wenn Präsident oder Vizepräsident darunter ist (`vorstand_drei`).**
@@ -108,7 +108,7 @@ theorem eintrag_grenze :
 def inschrift (canyoning : Bool) : String :=
   if canyoning then "Canyoningführer - Land Salzburg" else "Berg- und Schiführer - Land Salzburg"
 
-/-- Die beiden Inschriften. -/
+/-- Ausgewiesen: die beiden Inschriften. -/
 theorem inschrift_beide :
     inschrift false = "Berg- und Schiführer - Land Salzburg" ∧ inschrift true = "Canyoningführer - Land Salzburg" := ⟨rfl, rfl⟩
 
@@ -179,14 +179,15 @@ def beitragPflichtig (stichtag : Datum) (art : Mitgliedsart) : Option Bool :=
 
 /-- § 18 Abs 6 Satz 3: Die Höhe darf 25 % des empfohlenen Tagsatzes nicht unterschreiten; Beträge in Cent. Verglichen wird ohne
 Rundung: Beitrag mal vier ist mindestens der Tagsatz.
-@key p18/abs6/satz3 -/
-def beitragHoeheZulaessig (stichtag : Datum) (beitragCent tagsatzCent : Nat) : Option Bool :=
+@key p18/abs6/satz3  Nur die Mindesthöhe; dass alle Beitragspflichtigen den
+Beitrag „in gleicher Höhe“ zu entrichten haben, prüft die Funktion nicht. -/
+def beitragMindesthoeheErfuellt (stichtag : Datum) (beitragCent tagsatzCent : Nat) : Option Bool :=
   ab stichtag (decide (tagsatzCent ≤ 4 * beitragCent))
 
 /-- Bei einem Tagsatz von 400,02 Euro sind 100,01 Euro zu wenig (25 % sind 100,005 Euro), 100,02 Euro genug. -/
 theorem beitrag_untergrenze :
-    beitragHoeheZulaessig ⟨2026, 1, 1⟩ 10000 40000 = some true ∧ beitragHoeheZulaessig ⟨2026, 1, 1⟩ 9999 40000 = some false ∧
-    beitragHoeheZulaessig ⟨2026, 1, 1⟩ 10000 40002 = some false ∧ beitragHoeheZulaessig ⟨2026, 1, 1⟩ 10001 40002 = some true := by
+    beitragMindesthoeheErfuellt ⟨2026, 1, 1⟩ 10000 40000 = some true ∧ beitragMindesthoeheErfuellt ⟨2026, 1, 1⟩ 9999 40000 = some false ∧
+    beitragMindesthoeheErfuellt ⟨2026, 1, 1⟩ 10000 40002 = some false ∧ beitragMindesthoeheErfuellt ⟨2026, 1, 1⟩ 10001 40002 = some true := by
   decide
 
 /-- § 18 Abs 7: Stimmrecht in der Vollversammlung sowie Wahlrecht und Wählbarkeit: Freiwillige und Ehrenmitglieder haben keines.
@@ -223,7 +224,8 @@ nötig ist, ist offen.
 @key p21/abs4/satz2 -/
 def vollversammlungBeschlussfaehig (stichtag : Datum) (v : Versammlung) : Option Wertung :=
   ab stichtag <|
-    if !v.alleOrdnungsgemaessEingeladen then .nein
+    if v.mitglieder < v.anwesend || (v.praesidentOderVizeAnwesend && v.anwesend == 0) then .offen
+    else if !v.alleOrdnungsgemaessEingeladen then .nein
     else if decide (v.mitglieder ≤ 2 * v.anwesend) && v.praesidentOderVizeAnwesend then .ja
     else if decide (30 ≤ v.minutenNachBeginn) then (if v.praesidentOderVizeAnwesend then .ja else .offen)
     else .nein
@@ -260,6 +262,7 @@ theorem vollversammlung_mehrheit :
 eines mit Canyoningführerbewilligung, auf fünf Jahre gewählt.
 @key p22/abs1 -/
 def vorstandRichtig (stichtag : Datum) (mitglieder bergSchifuehrer canyoningfuehrer funktionsdauerJahre : Nat) : Option Bool :=
+  if mitglieder < bergSchifuehrer ∨ mitglieder < canyoningfuehrer then none else
   ab stichtag (decide (mitglieder = 5) && decide (1 ≤ bergSchifuehrer) && decide (1 ≤ canyoningfuehrer) && decide (funktionsdauerJahre = 5))
 
 /-- Beide Berufsgruppen müssen vertreten sein. -/
@@ -276,7 +279,7 @@ def einberufungRechtzeitig (verlangen einberufen : Datum) : Option Wertung :=
 
 /-- Zwei Wochen ab Donnerstag, 1. Jänner 2026: Donnerstag, der 15. Jänner, ja; der 16. nein. Fällt das Ende auf einen Samstag
 (17. Jänner), bleibt der Montag danach offen. -/
-theorem einberufung_grenze :
+theorem vorstand_einberufung_grenze :
     einberufungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 1, 15⟩ = some .ja ∧
     einberufungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 1, 16⟩ = some .nein ∧
     einberufungRechtzeitig ⟨2026, 1, 3⟩ ⟨2026, 1, 19⟩ = some .offen := by decide +kernel
@@ -285,6 +288,7 @@ theorem einberufung_grenze :
 `weitere` zählt die anwesenden Mitglieder außer dem einen Vorsitzenden, der die Voraussetzung erfüllt.
 @key p22/abs4/satz1 -/
 def vorstandBeschlussfaehig (stichtag : Datum) (praesidentOderVize : Bool) (weitere : Nat) : Option Bool :=
+  if 5 < weitere + (if praesidentOderVize then 1 else 0) then none else
   ab stichtag (praesidentOderVize && decide (2 ≤ weitere))
 
 /-- Drei Anwesende mit Präsident oder Vize, nicht ohne. -/
@@ -295,6 +299,7 @@ theorem vorstand_drei :
 /-- § 22 Abs 4 Satz 2: einfache Mehrheit der abgegebenen Stimmen; bei Stimmengleichheit entscheidet die Stimme des Vorsitzenden.
 @key p22/abs4/satz2 -/
 def angenommenVorstand (stichtag : Datum) (ja nein : Nat) (vorsitzendeStimmeJa : Bool) : Option Bool :=
+  if 5 < ja + nein then none else
   ab stichtag (decide (nein < ja) || (decide (ja = nein) && vorsitzendeStimmeJa))
 
 /-- Der Vorsitzende entscheidet nur bei Gleichstand. -/
@@ -303,10 +308,10 @@ theorem vorstand_stichentscheid :
     angenommenVorstand ⟨2026, 1, 1⟩ 3 2 false = some true ∧ angenommenVorstand ⟨2026, 1, 1⟩ 2 3 true = some false := by decide
 
 /-- § 23 Abs 1 Satz 4: Verbindlichkeiten begründende Rechtsgeschäfte bedürfen der Schriftform und der Unterschrift von Präsident
-und Finanzreferent.
+und Finanzreferent. Für den Präsidenten unterschreibt bei Vertretung der Vizepräsident (§ 23 Abs 2).
 @key p23/abs1/satz4 -/
-def verbindlichkeitFormgerecht (stichtag : Datum) (schriftlich praesidentUnterschrieben finanzreferentUnterschrieben : Bool) : Option Bool :=
-  ab stichtag (schriftlich && praesidentUnterschrieben && finanzreferentUnterschrieben)
+def verbindlichkeitFormgerecht (stichtag : Datum) (schriftlich praesidentOderVertreterUnterschrieben finanzreferentUnterschrieben : Bool) : Option Bool :=
+  ab stichtag (schriftlich && praesidentOderVertreterUnterschrieben && finanzreferentUnterschrieben)
 
 /-- Jede der drei Voraussetzungen ist nötig. -/
 theorem form_alle_drei :

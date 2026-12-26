@@ -19,10 +19,10 @@ Zitate:
 * **§ 39 Abs 2:** „Stimmenthaltung und Erklärungen, weder zuzustimmen noch abzulehnen, gelten als Ablehnung.“
 * **§ 22 Abs 3:** „Der Bürgermeister ist in die Gesamtzahl der Mitglieder des Gemeindevorstandes (Abs. 1) nur dann einzurechnen,
   wenn er einer Gemeinderatspartei angehört, die Anspruch auf Vertretung im Gemeindevorstand hat“
-* **§ 66 Abs 2:** „Für einen Beschluß des Gemeinderates auf Erlassung einer Verordnung auf Durchführung eines Volksentscheides zur
+* **§ 66 Abs 1:** „Für einen Beschluß des Gemeinderates auf Erlassung einer Verordnung auf Durchführung eines Volksentscheides zur
   Frage, ob der Bürgermeister abgesetzt werden soll, ist die Anwesenheit von mindestens drei Vierteln der Mitglieder des
   Gemeinderates und eine Mehrheit von mindestens zwei Dritteln der Stimmen erforderlich.“
-* **§ 66 Abs 3:** „Wurde mehr als die Hälfte der abgegebenen gültigen Stimmen des Volksentscheides für die Absetzung des
+* **§ 66 Abs 2:** „Wurde mehr als die Hälfte der abgegebenen gültigen Stimmen des Volksentscheides für die Absetzung des
   Bürgermeisters abgegeben, so endet das Amt des Bürgermeisters“
 * **§ 67 Abs 2:** „Ein Antrag auf Abwahl nach Abs. 1 lit. a muß von mehr als der Hälfte der Mitglieder jener Gemeinderatspartei,
   auf deren Vorschlag“ das Mitglied gewählt wurde, „in einer Sitzung des Gemeinderates eingebracht werden.“
@@ -43,7 +43,7 @@ Vorstand mit 9. Die Amtsperiode begann nach der Wahl 2015 je Gemeinde mit der er
 
 ## Lesarten
 
-* **„zwei Dritteln der Stimmen“ (§ 66 Abs 2).** Nach § 39 Abs 2 gilt die Enthaltung als Ablehnung: zwei Drittel aller
+* **„zwei Dritteln der Stimmen“ (§ 66 Abs 1).** Nach § 39 Abs 2 gilt die Enthaltung als Ablehnung: zwei Drittel aller
   Anwesenden ist ja, weniger als zwei Drittel von ja und nein ist nein, dazwischen `offen`.
 * **Abwahl im Gemeinderat.** Sie ist eine Wahl (§ 67 Abs 4); das Modell verlangt die Anwesenheit nach §§ 37 und 38. Die
   Stimmabgabe in der Wahlzelle und die Tagesordnung nach § 67 Abs 3 sind Annahmen.
@@ -101,7 +101,7 @@ def mitgliederMitBuergermeister (gesamtzahl : Nat) (bgmFraktionMitAnspruch : Boo
 def beschlussfaehig (anwesend mitglieder : Nat) (zweiteSitzung : Bool) : Bool :=
   mindestensZweiDrittel anwesend mitglieder || (zweiteSitzung && mindestensHaelfte anwesend mitglieder)
 
-/-- § 66 Abs 2: Beschluss zum Volksentscheid: drei Viertel der Mitglieder anwesend, zwei Drittel der Stimmen (*Lesart* zu
+/-- § 66 Abs 1: Beschluss zum Volksentscheid: drei Viertel der Mitglieder anwesend, zwei Drittel der Stimmen (*Lesart* zu
 Enthaltungen nach § 39 Abs 2). -/
 def absetzungEingeleitet (stichtag : Datum) (anwesend mitglieder ja nein : Nat) : Option Wertung :=
   seit beginn67 stichtag
@@ -109,7 +109,7 @@ def absetzungEingeleitet (stichtag : Datum) (anwesend mitglieder ja nein : Nat) 
      else if !(decide (3 * mitglieder ≤ 4 * anwesend) && decide (0 < ja) && mindestensZweiDrittel ja (ja + nein)) then .nein
      else if mindestensZweiDrittel ja anwesend then .ja else .offen)
 
-/-- § 66 Abs 3: Das Amt endet bei mehr als der Hälfte der gültigen Stimmen für die Absetzung. -/
+/-- § 66 Abs 2: Das Amt endet bei mehr als der Hälfte der gültigen Stimmen für die Absetzung. -/
 def amtEndet (stichtag : Datum) (ja gueltige : Nat) : Option Wertung :=
   seit beginn66 stichtag (pruefeZahl ja gueltige (mehrAlsHaelfte ja gueltige))
 

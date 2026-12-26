@@ -9,7 +9,7 @@ Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer `20000715`, Fassung vom 26. D
 
 ## Geltungsbeginn
 
-Das Gesetz trat am 1. April 2011 in Kraft (§ 32 Abs 1); jede Funktion antwortet davor mit `none`. Die Fassung vom 1. Mai 2011
+Das Gesetz trat am 1. April 2011 in Kraft (§ 32 Abs 1); jede Funktion mit Stichtag antwortet davor mit `none`. Die Fassung vom 1. Mai 2011
 (verglichen am 26. Dezember 2026) nennt in § 8 das Salzburger Berufsanerkennungsgesetz (S.BAG) und § 15 Abs 2 statt des
 BQ-AnerG und § 22 Abs 2; nach §§ 9 und 10 Abs 5 war damals gegen den Bescheid des Vorsitzenden die Berufung an die
 Landesregierung zulässig (LGBl Nr 107/2012 und 106/2013). Die Altersgrenze, die Praxisdauern und die Zulassungsbedingungen lauten
@@ -95,7 +95,7 @@ sind beide notwendig („nur … die“); eine bestandene Eignungsprüfung ist d
 def lehrgangZulassung (geburt stichtag : Datum) (eignungspruefungBestanden : Bool) (richtlinien : Wertung) : Option Wertung :=
   ab stichtag (if !eignungspruefungBestanden then .nein else Wertung.und (achtzehnVollendet geburt stichtag) richtlinien)
 
-/-- Beide Seiten des Geburtstags; ohne Eignungsprüfung nie. -/
+/-- An Beispielen: beide Seiten des Geburtstags und eine fehlende Eignungsprüfung. -/
 theorem lehrgang_alter_grenze :
     lehrgangZulassung ⟨2008, 6, 15⟩ ⟨2026, 6, 14⟩ true .ja = some .nein ∧
     lehrgangZulassung ⟨2008, 6, 15⟩ ⟨2026, 6, 15⟩ true .ja = some .ja ∧
@@ -142,7 +142,7 @@ def bergfuehrerPruefungZulassung (stichtag : Datum) (teilgenommen : Bool) (dauer
 def canyoningPruefungZulassung (stichtag : Datum) (teilgenommen : Bool) (dauerAufsichtTage : Nat) (richtlinien : Wertung) : Option Wertung :=
   ab stichtag (if !teilgenommen then .nein else Wertung.und (if dauerAufsichtTage < 14 then .offen else .ja) richtlinien)
 
-/-- Die Praxis allein genügt nie, die Teilnahme ohne Praxis bleibt offen. -/
+/-- An den Beispielen: Ohne Teilnahme genügt die Praxis nicht; die Teilnahme ohne Praxis bleibt offen. -/
 theorem pruefung_praxis_offen :
     bergfuehrerPruefungZulassung ⟨2026, 1, 1⟩ true 41 .ja = some .offen ∧
     bergfuehrerPruefungZulassung ⟨2026, 1, 1⟩ true 42 .ja = some .ja ∧

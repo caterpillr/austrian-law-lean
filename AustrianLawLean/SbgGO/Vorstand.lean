@@ -7,12 +7,12 @@ import AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Salzburg, Salzburger Gemeindeordnung 2019, Gesetzesnummer 20001240, Fassung vom 26. Dezember 2026:
-§ 31 (`LSB40023446`), § 39 (`LSB40023454`), § 41 (`LSB40023456`), § 50 (`LSB40023465`), alle seit 1. Jänner 2020. Quelle aller Zitate:
+§ 31 (`LSB40023446`), § 39 (`LSB40023454`), § 41 (`LSB40023456`), § 50 (`LSB40023465`), alle seit 1. Jänner 2020. Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
 * **§ 31 Abs 1:** „Unbesetzte Mandate, die nicht gemäß den §§ 85 und 86 der Salzburger Gemeindewahlordnung 1998 besetzt werden
   können, sowie Mandate solcher Mitglieder, die den Sitzungen der Gemeindevertretung ununterbrochen durch mehr als drei Monate
   ferngeblieben sind, bleiben bei der Berechnung der erforderlichen Zahl der anwesenden Mitglieder der Gemeindevertretung außer
   Betracht.“
-Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Zitate:
 * **§ 39 Abs 1:** „Die Gemeindevorstehung besteht aus der Bürgermeisterin oder dem Bürgermeister und weiteren Mitgliedern der
@@ -20,7 +20,7 @@ Zitate:
   Gemeinderäte erhöht sich jeweils um 1, wenn die Fraktion, der die Bürgermeisterin oder der Bürgermeister angehört, keinen
   Anspruch auf Vertretung in der Gemeindevorstehung hat.“ Die Staffel: 9 Mitglieder der Gemeindevertretung 4, 13: 5, 17: 6,
   19: 7, 21: 8, 25: 9.
-* **§ 39 Abs 3:** „In Gemeinden mit mehr als 5.000 Einwohnern führt auch das zweitgereihte Mitglied (§ 40 Abs 6) diese
+* **§ 39 Abs 2:** „In Gemeinden mit mehr als 5.000 Einwohnern führt auch das zweitgereihte Mitglied (§ 40 Abs 6) diese
   Bezeichnung.“
 * **§ 41 Abs 2:** „Die Nachwahl ist innerhalb von sechs Wochen nach der Erledigung des Mandats vorzunehmen.“
 * **§ 50 Abs 1:** „Über diesen Misstrauensausspruch ist binnen zwei Monaten nach Beschlussfassung eine Bürgerabstimmung gemäß
@@ -32,7 +32,7 @@ Zitate:
   gegeben ist (§ 31 Abs 2), ist nicht möglich.“
 * **§ 50 Abs 3:** „Wird der Misstrauensausspruch der Gemeindevertretung durch die im Abs 1 vorgesehene Bürgerabstimmung
   bestätigt, scheidet die Bürgermeisterin oder des Bürgermeisters mit Ablauf des Tages“ (der Kundmachung) „aus dem Amt aus.“
-  „Findet der Misstrauensausspruch durch die Bürgerabstimmung nicht die erforderliche Mehrheit, gilt die Gemeindevertretung mit
+  **§ 50 Abs 4:** „Findet der Misstrauensausspruch durch die Bürgerabstimmung nicht die erforderliche Mehrheit, gilt die Gemeindevertretung mit
   Ablauf des Tages als aufgelöst“ (der Kundmachung des Ergebnisses).
 * **§ 12 Abs 3** (`LSB40023427`): „Lautet die unbedingte Mehrheit der abgegebenen gültigen Stimmen auf „Nein“, darf der der
   Abstimmung unterzogene Beschluss nicht mehr vollzogen werden.“
@@ -66,13 +66,13 @@ Abgefragt am 26. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH, auch unter �
 ## Nicht modelliert
 
 * Die Wahl der Gemeindevorstehung (§ 40), die Zusammensetzung und Aufteilung auf die Fraktionen, die beratenden Mitglieder
-  (§ 39 Abs 4) und der Beginn der Amtsperiode (§ 41 Abs 1).
-* Die Gemeindeversammlung vor der Bürgerabstimmung, die Nachwahlen nach der Auflösung und die Geschäftsführung (§ 50 Abs 3, 4).
+  (§ 39 Abs 3) und der Beginn der Amtsperiode (§ 41 Abs 1).
+* Die Gemeindeversammlung vor der Bürgerabstimmung (§ 50 Abs 2), die Nachwahlen nach der Auflösung und die Geschäftsführung (§ 50 Abs 3 bis 5).
 * Der Mandatsverlust nach § 42 und die Aberkennung des Amtes durch die Landesregierung.
 
 -/
 
--- Modultabelle: §§ 39 Abs 1 und 3, 41 Abs 2, 50 SbgGO 2019 | `sbg_nicht_bestaetigt_loest_vertretung_auf`, `sbg_beschluss_braucht_zwei_drittel_aller`, `sbg_vorstehung_ohne_anspruch`
+-- Modultabelle: §§ 39 Abs 1 und 2, 41 Abs 2, 50 SbgGO 2019 | `sbg_nicht_bestaetigt_loest_vertretung_auf`, `sbg_beschluss_braucht_zwei_drittel_aller`, `sbg_vorstehung_ohne_anspruch`
 
 namespace AustrianLawLean.SbgGO.Vorstand
 
@@ -98,7 +98,7 @@ def grundzahl : Nat → Option Nat
 def vorstehung (vertretung : Nat) (bgmFraktionMitAnspruch : Bool) : Option Nat :=
   (grundzahl vertretung).map (fun g => if bgmFraktionMitAnspruch then g else g + 1)
 
-/-- § 39 Abs 3: Zahl der Vizebürgermeisterinnen und Vizebürgermeister (ein oder zwei). -/
+/-- § 39 Abs 2: Zahl der Vizebürgermeisterinnen und Vizebürgermeister (ein oder zwei). -/
 def vizebuergermeister (einwohner : Nat) : Nat := if 5000 < einwohner then 2 else 1
 
 /-- § 50 Abs 2 Satz 1: Antrag von mindestens einem Viertel und Anwesenheit von mindestens zwei Dritteln der Mitglieder; basis ist die Zahl
@@ -118,7 +118,7 @@ def abstandGewahrt (einbringung beschluss : Datum) : Option Wertung :=
 /-- § 50 Abs 2 Satz 3: Mehrheit von wenigstens zwei Dritteln der Mitglieder; mehr Zustimmungen als Anwesende sind unmöglich. -/
 def beschlussGefasst (stichtag : Datum) (ja anwesend mitglieder : Nat) : Option Wertung :=
   seit beginn stichtag
-    (if anwesend < ja then .offen else pruefeZahl ja mitglieder (mindestensZweiDrittel ja mitglieder))
+    (if anwesend < ja ∨ mitglieder < anwesend then .offen else pruefeZahl ja mitglieder (mindestensZweiDrittel ja mitglieder))
 
 /-- § 50 Abs 1: Die Bürgerabstimmung ist binnen zwei Monaten nach dem Beschluss durchzuführen. -/
 def abstimmungRechtzeitig (beschluss abstimmung : Datum) : Option Wertung :=
@@ -128,7 +128,7 @@ def abstimmungRechtzeitig (beschluss abstimmung : Datum) : Option Wertung :=
 def nachwahlRechtzeitig (erledigung wahl : Datum) : Option Wertung :=
   seit beginn erledigung (binnenTagen erledigung wahl 42)
 
-/-- Folge der Bürgerabstimmung nach § 50 Abs 3. -/
+/-- Folge der Bürgerabstimmung nach § 50 Abs 3 und 4. -/
 inductive Folge where
   /-- Bestätigt: die Bürgermeisterin scheidet mit Ablauf des Tages der Kundmachung aus. -/
   | buergermeisterinScheidetAus
@@ -138,7 +138,7 @@ inductive Folge where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 50 Abs 3: ja und nein sind die gültigen Stimmen; die unbedingte Mehrheit entscheidet (§ 12 Abs 3). -/
+/-- § 50 Abs 3 und 4: ja und nein sind die gültigen Stimmen; die unbedingte Mehrheit entscheidet (§ 12 Abs 3). -/
 def folge (stichtag : Datum) (ja nein : Nat) : Option Folge :=
   seit beginn stichtag
     (if nein < ja then .buergermeisterinScheidetAus else if ja < nein then .vertretungAufgeloest else .offen)

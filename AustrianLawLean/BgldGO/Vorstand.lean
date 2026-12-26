@@ -23,7 +23,7 @@ Zitate:
 * **§ 26 Abs 3:** „Der Misstrauensantrag muss von mindestens einem Viertel der Gemeinderatsmitglieder unterfertigt sein.“
 * **§ 26 Abs 4:** „Bei Vornahme der Abstimmung über den Misstrauensantrag müssen mindestens drei Viertel der Mitglieder des
   Gemeinderats der betreffenden Gemeinderatspartei anwesend sein.“
-* **§ 41 Abs 1:** „mindestens zwei Drittel bei der Beschlussfassung anwesend sind.“ In der neuerlichen Sitzung: „Der Gemeinderat ist
+* **§ 41 Abs 1 und 2:** „mindestens zwei Drittel bei der Beschlussfassung anwesend sind.“ In der neuerlichen Sitzung: „Der Gemeinderat ist
   in diesem Falle beschlussfähig, wenn mindestens die Hälfte der Mitglieder anwesend ist.“
 
 ## Geltungsbeginn
@@ -89,11 +89,11 @@ Mitglieder. -/
 def antragUnterfertigt (stichtag : Datum) (unterschriften mitglieder : Nat) : Option Wertung :=
   seit beginn stichtag (pruefeZahl unterschriften mitglieder (mindestensEinTeil 4 unterschriften mitglieder))
 
-/-- § 41 Abs 1: Beschlussfähigkeit bei der Beschlussfassung. -/
+/-- § 41 Abs 1 und 2: Beschlussfähigkeit bei der Beschlussfassung. -/
 def beschlussfaehig (anwesend mitglieder : Nat) (neuerlicheSitzung : Bool) : Bool :=
   mindestensZweiDrittel anwesend mitglieder || (neuerlicheSitzung && mindestensHaelfte anwesend mitglieder)
 
-/-- § 26 Abs 1 Satz 2: Der Gemeinderat verlangt die Volksabstimmung mit Zweidrittelmehrheit (*Lesart* zur Bezugsgröße). -/
+/-- § 26 Abs 1 Satz 2 (der schriftliche Antrag wird vorausgesetzt): Der Gemeinderat verlangt die Volksabstimmung mit Zweidrittelmehrheit (*Lesart* zur Bezugsgröße). -/
 def verlangenBeschlossen (stichtag : Datum) (ja anwesend mitglieder : Nat) (neuerlicheSitzung : Bool) : Option Wertung :=
   seit beginn stichtag
     (if mitglieder = 0 ∨ mitglieder < anwesend ∨ anwesend < ja then .offen
@@ -117,7 +117,7 @@ def misstrauenBuergermeister (stichtag : Datum) (antragsteller ja anwesend mitgl
      else Wertung.ofBool (mindestensEinTeil 4 antragsteller mitglieder && geheim &&
        beschlussfaehig anwesend mitglieder neuerlicheSitzung && mehrAlsHaelfte ja anwesend))
 
-/-- § 26 Abs 4: Misstrauen gegen ein anderes Vorstandsmitglied durch die Gemeinderatsmitglieder seiner Partei: geheim, drei
+/-- § 26 Abs 4 (der schriftliche Antrag wird vorausgesetzt): Misstrauen gegen ein anderes Vorstandsmitglied durch die Gemeinderatsmitglieder seiner Partei: geheim, drei
 Viertel der Partei anwesend, Mehrheit der Anwesenden (*Lesart*). -/
 def misstrauenVorstandsmitglied (stichtag : Datum) (ja anwesend partei : Nat) (geheim : Bool) : Option Wertung :=
   seit beginn stichtag

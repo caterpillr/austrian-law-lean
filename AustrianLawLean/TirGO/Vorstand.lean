@@ -13,7 +13,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Zitate:
 * **§ 35 Abs 3:** „Über einen Antrag auf Selbstauflösung des Gemeinderates darf nur dann abgestimmt werden, wenn dieser in der in der
   Einladung bekannt gegebenen Tagesordnung enthalten ist.“
-* **§ 45 Abs 3:** „Stimmenthaltung gilt als Ablehnung.“
+* **§ 45 Abs 2:** „Stimmenthaltung gilt als Ablehnung.“
 * **§ 23 Abs 3:** „In Gemeinden mit höchstens 1000 Einwohnern ist ein Bürgermeister-Stellvertreter zu wählen. In Gemeinden mit
   mehr als 1000 und höchstens 5000 Einwohnern kann der Gemeinderat einen zweiten Bürgermeister-Stellvertreter wählen, wenn dies
   zur Erfüllung der Aufgaben des Gemeindevorstandes erforderlich ist. In Gemeinden mit mehr als 5000 Einwohnern sind zwei
@@ -37,7 +37,7 @@ Die Funktionen geben vor dem Beginn der modellierten Fassung `none`. Die Fassung
 
 * **Der zweite Stellvertreter zwischen 1001 und 5000.** Ob er „erforderlich“ ist, ist eine Wertung.
 * **Weitere Mitglieder.** Mindestens eines: Abs 1 lit c nennt „einem oder mehreren weiteren stimmberechtigten Mitgliedern“.
-* **Enthaltungen.** § 27 Abs 2 rechnet zwei Drittel „der abgegebenen Stimmen“, nach § 45 Abs 3 gilt die Enthaltung als
+* **Enthaltungen.** § 27 Abs 2 rechnet zwei Drittel „der abgegebenen Stimmen“, nach § 45 Abs 2 gilt die Enthaltung als
   Ablehnung. Erreicht `ja` zwei Drittel aller Anwesenden, ja; erreicht es nicht einmal zwei Drittel von ja und nein, nein;
   dazwischen `offen`.
 * **Weigerung.** Das dreimalige Fernbleiben ist ein Fall der Weigerung; eine ausdrückliche Weigerung ist eine eigene Eingabe.
@@ -64,7 +64,7 @@ Parteistellung im Widmungsverfahren, nicht zum Mandat.
 
 -/
 
--- Modultabelle: §§ 23 Abs 3 und 4, 25 Abs 2 lit c, 27 Abs 2, 35 Abs 3, 45 Abs 3 TirGO 2001 | `tir_weigerung_erst_beim_dritten_mal`, `tir_aufloesung_braucht_anwesenheit`, `tir_stellvertreter_grenzen`
+-- Modultabelle: §§ 23 Abs 3 und 4, 25 Abs 2 lit c, 27 Abs 2, 35 Abs 3, 45 Abs 2 TirGO 2001 | `tir_weigerung_erst_beim_dritten_mal`, `tir_aufloesung_braucht_anwesenheit`, `tir_stellvertreter_grenzen`
 
 namespace AustrianLawLean.TirGO.Vorstand
 
@@ -94,7 +94,7 @@ def stellvertreterZulaessig (stichtag : Datum) (anzahl einwohner : Nat) (erforde
 def weitereZulaessig (stichtag : Datum) (weitere gemeinderaete : Nat) : Option Bool :=
   seit beginn23 stichtag (decide (1 ≤ weitere) && decide (4 * weitere ≤ gemeinderaete))
 
-/-- § 27 Abs 2, § 35 Abs 3, § 45 Abs 3: Selbstauflösung: auf der Tagesordnung der Einladung, mehr als die Hälfte der
+/-- § 27 Abs 2, § 35 Abs 3, § 45 Abs 2: Selbstauflösung: auf der Tagesordnung der Einladung, mehr als die Hälfte der
 Mitglieder anwesend, wenigstens zwei Drittel der Stimmen (*Lesart* zu Enthaltungen, siehe Kopf). -/
 def selbstaufloesung (stichtag : Datum) (anwesend mitglieder ja nein : Nat) (aufTagesordnung : Bool) : Option Wertung :=
   seit beginn27 stichtag
@@ -104,7 +104,8 @@ def selbstaufloesung (stichtag : Datum) (anwesend mitglieder ja nein : Nat) (auf
      else if mindestensZweiDrittel ja anwesend then .ja else .offen)
 
 /-- § 25 Abs 2 lit c: Weigerung trotz Aufforderung und ohne triftigen Grund: ausdrücklich oder durch dreimaliges aufeinander
-folgendes unentschuldigtes Fernbleiben. -/
+folgendes unentschuldigtes Fernbleiben (`fehlInFolge` zählt nur unentschuldigtes Fernbleiben von ordnungsgemäß einberufenen
+Sitzungen). -/
 def weigerung (stichtag : Datum) (ausdruecklich : Bool) (fehlInFolge : Nat) (aufgefordert : Bool)
     (triftigerGrund : Wertung) : Option Wertung :=
   seit beginn25 stichtag
@@ -125,8 +126,8 @@ example : weitereZulaessig ⟨2026, 3, 1⟩ 4 17 = some true ∧ weitereZulaessi
 
 /-! ## Selbstauflösung -/
 
-/-- Zehn von elf Anwesenden stimmen ab: sieben Ja reichen bei elf nicht sicher, acht sicher; bei acht Anwesenden fehlt die
-Anwesenheit. -/
+/-- Bei 17 Mitgliedern: 11 Anwesende mit 8 Ja genügen; 8 Anwesende sind zu wenige; 7 Ja von 10 Stimmen sind offen; 6 Ja von 10
+genügen nicht; ohne Tagesordnungspunkt ist es nicht möglich. -/
 theorem tir_aufloesung_braucht_anwesenheit :
     selbstaufloesung ⟨2026, 3, 1⟩ 11 17 8 3 true = some .ja ∧ selbstaufloesung ⟨2026, 3, 1⟩ 8 17 7 1 true = some .nein ∧
     selbstaufloesung ⟨2026, 3, 1⟩ 11 17 7 3 true = some .offen ∧ selbstaufloesung ⟨2026, 3, 1⟩ 11 17 6 4 true = some .nein ∧

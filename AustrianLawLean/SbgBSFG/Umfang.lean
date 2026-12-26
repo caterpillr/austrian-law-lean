@@ -9,7 +9,7 @@ Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer `20000715`, Fassung vom 26. D
 
 ## Geltungsbeginn
 
-Das Gesetz trat am 1. April 2011 in Kraft (§ 32 Abs 1); jede Funktion antwortet davor mit `none`. Die Fassung vom 1. Mai 2011 wurde
+Das Gesetz trat am 1. April 2011 in Kraft (§ 32 Abs 1); jede Funktion mit Stichtag antwortet davor mit `none`. Die Fassung vom 1. Mai 2011 wurde
 am 26. Dezember 2026 verglichen: §§ 4 und 5 lauten gleich; § 6 (LGBl Nr 35/2017) nennt nur statt des Salzburger
 Berufsanerkennungsgesetzes das Berufsqualifikationen-Anerkennungsgesetz. Für die §§ 1 bis 3 hat die Fassung vom 1. Mai 2011
 dieselbe Wortfolge.
@@ -50,7 +50,7 @@ Gesetz. Kein Rechtssatz in diesem Modul.
 
 * **Verein: ein Cent über dem Aufwand hebt die Ausnahme auf (`verein_entgelt_grenze`).** Sowohl beim Verein (lit b) als auch beim
   führenden Mitglied (lit c) zählt das Übersteigen; genau der Aufwand bzw. die Auslagen sind noch ausgenommen.
-* **Ein Berg- und Schiführer darf keine Canyoningtouren führen (`bergfuehrer_nicht_canyoning`):** § 3 Abs 1 nennt für die Tätigkeit
+* **Ein Berg- und Schiführer darf ohne eigene Canyoningbewilligung nicht erwerbsmäßig Canyoningtouren führen (`bergfuehrer_nicht_canyoning`):** § 3 Abs 1 nennt für die Tätigkeit
   als Canyoningführer eine eigene Bewilligung (**Lesart**: § 4 Abs 1 mit ‚insbesondere‘ reicht nicht weiter als § 3).
 * **Eine Canyoningtour mit Boot liegt nicht in der Befugnis des § 5 (`canyoning_mit_boot`).**
 
@@ -112,7 +112,8 @@ inductive Anlass where
   deriving DecidableEq
 
 /-- § 1 Abs 2 Z 4: Ist die Vereinstätigkeit vom Gesetz ausgenommen? lit a bis c sind Bedingungen, die alle erfüllt sein müssen
-(„wenn a) …, b) … und c) …“).
+(„wenn a) …, b) … und c) …“). Annahme: Es geht um das Führen und Begleiten, das lit a und c nennen; ob das auch für das Ausbilden
+gilt, das nur Z 3 nennt, entscheidet diese Funktion nicht.
 @key p1/abs2/z4 -/
 def vereinAusgenommen (v : Verein) : Wertung :=
   if decide (v.vereinAufwandCent < v.vereinEntgeltCent) || decide (v.mitgliedAuslagenCent < v.mitgliedEntgeltCent) then .nein
@@ -183,7 +184,7 @@ theorem alpin_gletscher (s1 s2 : Bool) (w : Wertung) : alpin true s1 s2 w = .ja 
   unfold alpin
   simp
 
-/-- Ohne die drei Merkmale entscheidet allein die Wertung. -/
+/-- Ausgewiesen (`rfl`): Ohne die drei Merkmale entscheidet allein die Wertung. -/
 theorem alpin_sonst (w : Wertung) : alpin false false false w = w := rfl
 
 example : alpin false false true .nein = .ja ∧ alpin false false false .nein = .nein := by decide
@@ -252,6 +253,8 @@ def nurSchifuehrungsteil : Schilehrertour :=
 theorem schitour_eintaegig_ausnahme :
     schilehrerAusnahme ⟨2026, 1, 1⟩ beispielSchilehrer = some true ∧
     schilehrerAusnahme ⟨2026, 1, 1⟩ { beispielSchilehrer with eintaegig := false } = some false ∧
+    schilehrerAusnahme ⟨2026, 1, 1⟩ { beispielSchilehrer with schilehrerOderBegleiter := false } = some false ∧
+    schilehrerAusnahme ⟨2026, 1, 1⟩ { beispielSchilehrer with imErlaubtenRahmen := false } = some false ∧
     schilehrerAusnahme ⟨2026, 1, 1⟩ { beispielSchilehrer with abBergstation := false } = some false ∧
     schilehrerAusnahme ⟨2026, 1, 1⟩ { beispielSchilehrer with naheMarkierterPiste := false } = some false ∧
     schilehrerAusnahme ⟨2026, 1, 1⟩ { beispielSchilehrer with gefahrenlehrgangErfolg := false } = some false ∧
@@ -316,7 +319,8 @@ nicht die organisatorischen Maßnahmen des Abs 2 Z 2 (**Lesart**: dort `offen`, 
 def anwaerterHeranziehen (stichtag : Datum) (organisatorisch : Bool) : Option Wertung :=
   ab stichtag (if organisatorisch then .offen else .ja)
 
-/-- § 4 Abs 2 Z 2 und § 5 Abs 2: die organisatorischen Maßnahmen für eine beabsichtigte Tour sind Teil der Befugnis, für die die Tour zählt.
+/-- § 4 Abs 2 Z 2 und § 5 Abs 2: die organisatorischen Maßnahmen für eine beabsichtigte Tour sind Teil der Befugnis, für die die Tour zählt. Annahme: Es geht um eine erforderliche
+Maßnahme; ob eine Maßnahme erforderlich ist, prüft die Funktion nicht.
 @key p4/abs2/z2
 @key p5/abs2 -/
 def organisatorischBefugt (stichtag : Datum) (b : Bewilligung) (tour : Tour) : Option Bool :=
@@ -360,7 +364,8 @@ structure Dienstleister where
   deriving DecidableEq
 
 /-- § 6: Darf die Person im Umfang der §§ 4 bzw. 5 ohne Salzburger Bewilligung tätig sein? Die österreichische Staatsbürgerschaft
-(§ 13 Abs 1 Z 2) und die fachliche Befähigung (Z 5) verlangt § 6 nicht.
+(§ 13 Abs 1 Z 2) und die fachliche Befähigung (Z 5) verlangt § 6 nicht. Annahme: Die Tätigkeit bleibt „im Rahmen der unionsrechtlich garantierten
+Dienstleistungsfreiheit“ (§ 6); das prüft die Funktion nicht.
 @key p6/t1 -/
 def dienstleistungZulaessig (stichtag : Datum) (d : Dienstleister) : Option Wertung :=
   ab stichtag <|
@@ -415,8 +420,7 @@ def bewilligungFrage (ausgenommen : Wertung) (erwerb : Bool) (schilehrer : Bool)
         | .nein => .bewilligungNoetig
         | .offen => .offen
 
-/-- Wer nicht erwerbsmäßig führt, braucht keine Bewilligung, gleich wie § 1 Abs 2 ausgeht; bei einer Ausnahme nach § 1 Abs 2 gilt das Gesetz
-gar nicht. -/
+/-- Wer nicht erwerbsmäßig führt, braucht keine Bewilligung, gleich wie § 1 Abs 2 ausgeht. -/
 theorem nicht_erwerbsmaessig_nie_bewilligung (a : Wertung) (s : Bool) (d : Wertung) :
     bewilligungFrage a false s d ≠ .bewilligungNoetig := by
   cases a <;> simp [bewilligungFrage]

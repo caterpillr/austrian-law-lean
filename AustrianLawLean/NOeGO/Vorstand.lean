@@ -7,10 +7,10 @@ import AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Niederösterreich, NÖ Gemeindeordnung 1973, Gesetzesnummer 20000105, Fassung vom 26. Dezember 2026:
-§ 19 (`LNO40001688`, seit 1. Jänner 2015), § 24 (`LNO40085195`), § 111 (`LNO40085293`), § 112 (`LNO40085294`), §§ 24, 111, 112 seit 27. Jänner 2026. Quelle aller Zitate:
+§ 19 (`LNO40001688`, seit 1. Jänner 2015), § 24 (`LNO40085195`), § 111 (`LNO40085293`), § 112 (`LNO40085294`), §§ 24, 111, 112 seit 27. Jänner 2026. Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
 * **§ 19 Abs 1:** „Der Gemeinderat besteht in Gemeinden mit einer Einwohnerzahl bis 500 aus 13 Mitgliedern, von 501 bis 1.000 aus 15
   Mitgliedern“ (und so fort bis „von mehr als 30.000 aus 45 Mitgliedern.“).
-Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Zitate:
 * **§ 24 Abs 1:** „Der Gemeindevorstand besteht aus dem(n) Vizebürgermeister(n) und den geschäftsführenden Gemeinderäten.“ „In
@@ -114,7 +114,8 @@ def einberufungRechtzeitig (einlangen einberufen : Datum) : Option Wertung :=
   seit beginn einlangen (binnenTagen einlangen einberufen 28)
 
 /-- § 111 Abs 3 lit c: Das Abberufungsschreiben braucht mehr als die Hälfte der bestehenden Gemeinderatsmitglieder der
-Wahlpartei, auf deren Wahlvorschlag das Mitglied gewählt wurde. -/
+Wahlpartei, auf deren Wahlvorschlag das Mitglied gewählt wurde. Das Schreiben geht an den Bürgermeister; das Amt endet erst
+„mit der Wahl eines neuen Mitgliedes“. -/
 def abberufungsschreiben (stichtag : Datum) (unterschriften fraktion : Nat) : Option Wertung :=
   seit beginn stichtag (pruefeZahl unterschriften fraktion (mehrAlsHaelfte unterschriften fraktion))
 

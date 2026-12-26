@@ -16,7 +16,7 @@ Stichtage. Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.Fragen.Gemeindevorstand
 
 /-- **Frage:** Darf der Vorstand einer niederösterreichischen Gemeinde mit 1.500 Einwohnern und 19 Gemeinderäten sieben Mitglieder haben?
-**Antwort:** Nein, höchstens ein Drittel der Gemeinderäte, also sechs (§ 24 Abs 1 NÖ GO 1973, Stand 2026). -/
+**Antwort:** Nein, höchstens ein Drittel der Gemeinderäte, also sechs; der Bürgermeister zählt dabei nicht mit (§ 24 Abs 1 NÖ GO 1973, Stand 2026). -/
 theorem frage_noe_sieben_bei_neunzehn :
     AustrianLawLean.NOeGO.Vorstand.vorstandZulaessig ⟨2026, 6, 1⟩ 7 1500 19 = some false := by decide +kernel
 
@@ -37,7 +37,7 @@ theorem frage_ooe_abstimmung_zu_frueh :
     AustrianLawLean.OoeGO.Vorstand.abstimmungstagZulaessig ⟨2026, 8, 3⟩ ⟨2026, 9, 13⟩ false = some false := by decide +kernel
 
 /-- **Frage:** Die Salzburger Bürgerabstimmung geht 400 zu 600 gegen den Misstrauensausspruch aus. Bleibt die Gemeindevertretung im Amt?
-**Antwort:** Nein, sie gilt als aufgelöst, das Amt der Bürgermeisterin bleibt (§ 50 Abs 3 Salzburger GemO 2019). -/
+**Antwort:** Nein, sie gilt als aufgelöst, das Amt der Bürgermeisterin bleibt (§ 50 Abs 4 Salzburger GemO 2019); die Auflösung wirkt erst mit Ablauf des Tages der Kundmachung des Ergebnisses. -/
 theorem frage_sbg_gescheiterte_abstimmung :
     AustrianLawLean.SbgGO.Vorstand.folge ⟨2026, 6, 1⟩ 400 600 = some .vertretungAufgeloest := by decide +kernel
 
@@ -62,7 +62,7 @@ theorem frage_tirol_zwei_stellvertreter :
     AustrianLawLean.TirGO.Vorstand.stellvertreterZulaessig ⟨2026, 6, 1⟩ 2 800 .ja = some .nein := by decide +kernel
 
 /-- **Frage:** Ein Tiroler Gemeinderat mit 17 Mitgliedern hat 11 Anwesende, die mit 8 zu 3 für die Selbstauflösung stimmen, die in der Einladung stand. Ist sie beschlossen?
-**Antwort:** Ja, mehr als die Hälfte ist anwesend und zwei Drittel sind erreicht (§§ 27 Abs 2, 35 Abs 3, 45 Abs 3 TGO 2001). -/
+**Antwort:** Ja, mehr als die Hälfte ist anwesend und zwei Drittel sind erreicht (§§ 27 Abs 2, 35 Abs 3, 45 Abs 2 TGO 2001). -/
 theorem frage_tirol_selbstaufloesung :
     AustrianLawLean.TirGO.Vorstand.selbstaufloesung ⟨2026, 6, 1⟩ 11 17 8 3 true = some .ja := by decide +kernel
 
@@ -77,7 +77,7 @@ theorem frage_bgld_vier_von_fuenfzehn :
     AustrianLawLean.BgldGO.Vorstand.antragUnterfertigt ⟨2026, 6, 1⟩ 4 15 = some .ja := by decide +kernel
 
 /-- **Frage:** Kann der Kärntner Gemeinderat mit 19 Mitgliedern bei 15 Anwesenden mit 10 zu 5 Stimmen den Volksentscheid über die Absetzung des Bürgermeisters einleiten?
-**Antwort:** Ja, drei Viertel sind anwesend und zwei Drittel erreicht (§ 66 Abs 2 K-AGO). -/
+**Antwort:** Ja, drei Viertel sind anwesend und zwei Drittel erreicht (§ 66 Abs 1 K-AGO). -/
 theorem frage_ktn_absetzung_einleiten :
     AustrianLawLean.KtnAGO.Vorstand.absetzungEingeleitet ⟨2026, 6, 1⟩ 15 19 10 5 = some .ja := by decide +kernel
 

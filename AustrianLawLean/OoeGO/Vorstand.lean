@@ -27,13 +27,14 @@ Zitate:
   gilt der Ausspruch des Mißtrauens gegen den Bürgermeister als bestätigt“
 * **§ 31a Abs 5:** „Innerhalb von drei Tagen nach Kundmachung des Ergebnisses der Volksabstimmung kann wegen Unrichtigkeit der
   Ermittlung des Ergebnisses schriftlich Einspruch erhoben werden. Der Einspruch ist gültig, wenn er von mindestens 1% der
-  Stimmberechtigten“ (unterzeichnet und begründet ist).
+  Stimmberechtigten unter Angabe des Familien- und Vornamens, des Geburtsdatums und der Wohnadresse unterzeichnet ist und eine
+  Begründung enthält.“
 
 ## Geltungsbeginn
 
 Die Staffel `vorstandsgroesse` und `abberufen` haben keinen Stichtag. Die Prüfungen mit Stichtag geben vor dem Beginn der modellierten Fassung (`beginn31`, `beginn31a`, `beginn24`) `none`. Die Fassung des § 31 vor
 dem 1. Juli 2025 (`LOO40019328`) hatte dieselben Quoren und Fristen (nur die Kundmachung der Volksabstimmung lief über die
-Amtstafel); § 31a vor dem 31. Juli 2026 (`LOO40019329`) ließ für die Überprüfung eines Einspruchs drei Tage statt nun eine Woche
+Amtstafel); § 31a vor dem 31. Juli 2026 (`LOO40019329`) ließ für die Überprüfung eines Einspruchs drei Tage statt nun eine Woche und verlangte bei den Unterschriften keine Angaben zur Person
 (gelesen am 26. Dezember 2026). § 24 Abs 1a ist in der geltenden Fassung seit 2008.
 
 ## Lesarten
@@ -134,7 +135,8 @@ def abberufen (antrag beschluss : Wertung) (direktGewaehlterBgm : Bool) (volk : 
   Wertung.und (Wertung.und antrag beschluss) (if direktGewaehlterBgm then volk.getD .nein else .ja)
 
 /-- § 31a Abs 5: Ein Einspruch braucht mindestens 1 % der Stimmberechtigten, eine Begründung und muss binnen drei Tagen nach
-Kundmachung erhoben werden. -/
+Kundmachung erhoben werden. Annahmen: Er ist schriftlich eingebracht, und `unterschriften` zählt nur Unterschriften mit
+Familien- und Vornamen, Geburtsdatum und Wohnadresse. -/
 def einspruchGueltig (kundmachung eingebracht : Datum) (unterschriften stimmberechtigte : Nat) (begruendet : Bool) :
     Option Wertung :=
   seit beginn31a kundmachung
@@ -193,11 +195,14 @@ example : sitzungRechtzeitig ⟨2026, 8, 3⟩ ⟨2026, 9, 28⟩ = some .ja ∧
     sitzungRechtzeitig ⟨2026, 8, 3⟩ ⟨2026, 9, 29⟩ = some .nein := by decide +kernel
 
 /-- Beschluss am Montag, 3. August 2026: der früheste Sonntag ist der 20. September (48 Tage), der 13. September ist zu früh;
-der 25. Oktober ist zu spät, der 26. Oktober (Nationalfeiertag, 84 Tage) zulässig. -/
+der 25. Oktober (Sonntag, 83 Tage) und der 26. Oktober (Nationalfeiertag, 84 Tage) sind zulässig, der 27. Oktober und der
+1. November zu spät. -/
 theorem ooe_volksabstimmungstag_beispiel :
     abstimmungstagZulaessig ⟨2026, 8, 3⟩ ⟨2026, 9, 13⟩ false = some false ∧
     abstimmungstagZulaessig ⟨2026, 8, 3⟩ ⟨2026, 9, 20⟩ false = some true ∧
+    abstimmungstagZulaessig ⟨2026, 8, 3⟩ ⟨2026, 10, 25⟩ false = some true ∧
     abstimmungstagZulaessig ⟨2026, 8, 3⟩ ⟨2026, 10, 26⟩ true = some true ∧
+    abstimmungstagZulaessig ⟨2026, 8, 3⟩ ⟨2026, 10, 27⟩ true = some false ∧
     abstimmungstagZulaessig ⟨2026, 8, 3⟩ ⟨2026, 11, 1⟩ false = some false := by decide +kernel
 
 /-- Einspruch: 1 % von 2.000 Stimmberechtigten sind 20 Unterschriften; die Frist läuft drei Tage ab Kundmachung. -/

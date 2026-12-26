@@ -23,7 +23,7 @@ Zitate:
   erledigt ist, so verlieren auch alle übrigen Gemeinderatsmitglieder und Ersatzmänner ihr Mandat.“
 * **§ 56 Abs 1 und 2:** beschlussfähig mit „mindestens zwei Drittel der Mitglieder des Gemeinderates“, in der neuerlichen Sitzung,
   „wenn mindestens die Hälfte der Mitglieder des Gemeinderates anwesend ist.“
-* **§ 57 Abs 6** (`StmkGO.Gemeinderat`): „Stimmenthaltung gilt als Ablehnung.“
+* **§ 57 Abs 5** (`StmkGO.Gemeinderat`): „Stimmenthaltung gilt als Ablehnung.“
 
 ## Geltungsbeginn
 
@@ -54,7 +54,7 @@ Abgefragt am 26. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH, ‚Stmk GdO 1
 
 * Verteilung der Vorstandssitze auf die Wahlparteien (§ 22), die Wahlen (§§ 23, 24), Anfechtung (§ 27) und Besetzung erledigter
   Stellen (§ 31).
-* § 36 Abs 4 (Ersetzung der übrigen Vorstandsmitglieder, Ausschüsse), § 17 Abs 4 (Regierungskommissär und Neuwahlen nach einer
+* § 36 Abs 3 und 4 (Ersetzung der übrigen Vorstandsmitglieder, Ausschüsse), § 17 Abs 3 und 4 (Regierungskommissär und Neuwahlen nach einer
   Auflösung) und die Auflösung durch die Landesregierung (§ 103).
 
 -/
@@ -94,7 +94,7 @@ def misstrauen (stichtag : Datum) (ja anwesend mitglieder : Nat) (geheim neuerli
      else if mindestensZweiDrittel ja mitglieder then .ja
      else if mindestensZweiDrittel ja anwesend then .offen else .nein)
 
-/-- § 36 Abs 3: Neuwahl des Bürgermeisters innerhalb von 4 Wochen vom Tag des Beschlusses. -/
+/-- § 36 Abs 2: Neuwahl des Bürgermeisters innerhalb von 4 Wochen vom Tag des Beschlusses. -/
 def neuwahlRechtzeitig (beschluss wahl : Datum) : Option Wertung :=
   seit beginn36 beschluss (binnenTagen beschluss wahl 28)
 
