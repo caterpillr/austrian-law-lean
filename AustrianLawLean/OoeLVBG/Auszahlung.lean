@@ -164,7 +164,7 @@ def klageNach (klage : Option Datum) (ab heute : Datum) (k : Fristkalender) : We
 
 /-- § 21a Abs 2 und 3: Bleibt die Unterbrechung durch die schriftliche Geltendmachung bestehen (am Tag `heute`)? Z 1: drei Monate nach
     abschlägiger Entscheidung; Z 2: keine Entscheidung binnen zwölf Monaten und keine Klage binnen drei Monaten danach. Ein Zuerkennen
-    nimmt die Unterbrechung nicht weg. `none`: Oö. GG 2001 oder Geltendmachung vor dem 1. 9. 2002.
+    binnen zwölf Monaten nimmt die Unterbrechung nicht weg; ein späteres ändert an Z 2 nichts (Lesart). `none`: Oö. GG 2001 oder Geltendmachung vor dem 1. 9. 2002.
     @key 10000420/p21a/abs2 @key 10000420/p21a/abs3
     @nicht-modelliert 10000420/p21a/abs1: Geltung nur ohne Oö. GG 2001; als Eingabe `gg2001` geführt
     @nicht-modelliert 10000420/p21a/abs1a: Verweis auf die Verjährung des ABGB; nur als Eingabe `nochNichtVerjaehrt` -/

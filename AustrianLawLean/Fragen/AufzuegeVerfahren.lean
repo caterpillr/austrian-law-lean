@@ -22,7 +22,8 @@ theorem wien_foerderhoehe_verkuerzt :
 
 /-- **Frage:** Ein Wiener Aufzug soll ohne Wartefrist in Betrieb gehen. Genügt die vollständig belegte Anzeige mit dem Gutachten
     über die Abnahmeprüfung?
-    **Antwort:** Ja. Nach § 8 ist der Betrieb damit zulässig. -/
+    **Antwort:** Ja, was § 8 betrifft. Daneben braucht der Aufzug eine Aufzugswärterin, einen Aufzugswärter oder ein
+    Betreuungsunternehmen; fehlt das, ist er zu sperren (§ 12 Abs 1, § 13 Abs 3 Z 4 Wiener Aufzugsgesetz). -/
 theorem wien_betrieb_mit_anzeige : WrAufzG.Verfahren.betriebZulaessig ⟨2027, 1, 1⟩ true true = some true := by decide
 
 /-- **Frage:** Ihre Anzeige für einen neuen Aufzug in Oberösterreich war am Montag, 4. Jänner 2027, vollständig. Die Behörde

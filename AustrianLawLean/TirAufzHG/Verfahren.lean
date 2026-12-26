@@ -28,7 +28,8 @@ Zitate (wörtlich):
 
 1. **‚Insbesondere‘.** Die Liste des § 4 Abs 2 ist beispielhaft. Erfüllt eine Änderung keine Voraussetzung der genannten
    Buchstaben, ist das Ergebnis `offen`, nicht `nein`.
-2. **lit b und d** stellen auf die Änderung ab (in beide Richtungen), lit c und n auf die Erhöhung.
+2. **lit b und d** stellen auf die Änderung ab (in beide Richtungen), lit c und n auf die Erhöhung. Bei lit a (‚Erhöhung‘ der Lage)
+   zählt das Modell auch ein Absenken als Änderung der Lage mit (Lesart).
 3. **§ 6 Abs 2.** ‚Spätestens vor der erstmaligen Inbetriebnahme‘: Ein Vermerk am Tag der Inbetriebnahme ist in Tagen nicht
    entscheidbar (`offen`).
 4. **§ 5 Abs 3** nennt eine notwendige Voraussetzung; `pruefzeugnisBereit` sagt nichts über die übrigen Pflichten.
@@ -37,7 +38,8 @@ Zitate (wörtlich):
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit 22. Dezember 2012 (§ 24 Abs 1); vor diesem Tag geben die Funktionen `none`. § 4, § 5, § 6 und § 15 sind
+Das Gesetz gilt seit 22. Dezember 2012 (§ 24 Abs 1); vor diesem Tag geben die Funktionen mit Stichtag `none` (`giltWeiter` prüft keinen, `widerruf` gibt vor 2020 wie
+`prueferQualifiziert` `none`). § 4, § 5, § 6 und § 15 sind
 seither unverändert. § 16 wurde mit 7. Juli 2026 geändert (Verzeichnis); die Zahlen des Abs 2 standen schon in der Fassung ab
 1. Jänner 2020 (`LTI40043282`); für frühere Tage gibt `prueferQualifiziert` `none`. § 23 Abs 4 (anhängige Verfahren nach dem
 Tiroler Aufzugsgesetz 1998, Fassung `LTI40039636`) steht nicht mehr im geltenden Text.

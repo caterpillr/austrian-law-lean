@@ -43,6 +43,8 @@ Abgefragt am 26. 12. 2026 (`ris.py judikatur`): Rechtssätze zu § 24 (Justiz, V
 
 * **Minuten** sind die kleinste Einheit; die Verhältnisse 1:1,5 und 1:3 sind ganzzahlig als Kreuzprodukt geschrieben (Zähler 3, 2).
 * **Sonn- und Feiertagsstunden**: „bis einschließlich der achten Stunde“ zählt die Stunden je Tag (Lesart; der Satz nennt keinen Bezug).
+* **Teilzeit an Sonn- und Feiertagen**: Wie sich Abs 4a und Abs 5b überschneiden und ab wann die vier Wochen für das Verlangen laufen,
+  sagt der Text nicht ausdrücklich.
 * **Ende der Mitteilungs- und Ausgleichsfrist**: Art 5 EuFrÜb wie bei Handlungsfristen (Lesart); die Wochenfrist für die Meldung
   verschiebt sich ebenso, die Verlängerung bei Verhinderung nach Abs 1 Z 4 ist eine Eingabe in Tagen.
 
@@ -50,6 +52,7 @@ Abgefragt am 26. 12. 2026 (`ris.py judikatur`): Rechtssätze zu § 24 (Justiz, V
 
 * Abs 4b (flexible Arbeitszeitmodelle) und § 23 Abs 3; was ein Zeitguthaben aus Gleitzeit ist (Abs 7 Z 2 und 3 nur als Art).
 * Die Höhe der Abgeltung nach den besoldungsrechtlichen Vorschriften.
+* Der unionsrechtliche Begriff der Arbeitszeit (Rufbereitschaft, § 25 Abs 2) ist nicht geprüft.
 * **Vertragslehrpersonen** (§ 61 Abs 2, § 68: Mehrdienstleistungen nach § 61 GehG) und die nach § 2 ausgenommenen Gruppen: die Funktionen
   gelten für sie nicht; das ist vorausgesetzt.
 * § 25 Abs 1: ob Bereitschaft oder Journaldienst Dienstzeit ist; der Satz nennt es nicht (`istDienstzeit` gibt `none`).

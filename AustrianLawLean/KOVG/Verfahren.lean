@@ -15,7 +15,7 @@ Nr. 152/1957, Gesetzesnummer `10008166`: § 86 (`NOR40149410`), § 87 (`NOR40035
 
 §§ 86, 92 Z 3, 93 Abs 1 und 3 seit 1. 1. 2014 (§ 115 Abs 15), § 87 Abs 1 seit 1. 1. 2003, § 92 in der Fassung mit
 eingetragenen Partnern seit 1. 1. 2010, § 93 Abs 2 seit 25. 5. 2018 (§ 115 Abs 17). Die
-Funktionen geben für frühere Tage `none`.
+Funktionen mit Stichtag geben für frühere Tage `none`; `aufschiebend` prüft keinen.
 
 Zitate:
 * **§ 86 Abs 4 KOVG:** „vom Zeitpunkt ihrer Fälligkeit (§ 51), längstens jedoch für einen rückliegenden Zeitraum von drei
@@ -37,8 +37,8 @@ Abfragen beim VwGH am 26. 12. 2026: `KOVG §86` (43 Treffer, 10 gelesen), `KOVG 
 ## Befunde
 
 * **Die Rückwirkung bei Aufhebung von Amts wegen endet drei Jahre vor dem neuen Bescheid (`nachzahlung_drei_jahre`).**
-* **Die Fristeinhaltung durch Einbringung beim Bundesverwaltungsgericht gilt nur für die Beschwerde, nicht für die
-  Vorstellung (`vorstellung_beim_bvwg`).**
+* **Beim Bundesverwaltungsgericht eingebracht wahrt die Beschwerde die Frist; für die Vorstellung sagt das Gesetz dazu nichts
+  (`vorstellung_beim_bvwg`).**
 
 **Annahmen:** (1) ‚Längstens für einen rückliegenden Zeitraum von drei Jahren‘: das Modell zählt drei Kalenderjahre
 zurück, der Tag selbst zählt mit. (2) Die Fristen des § 93 Abs 3 und § 86 Abs 1 folgen dem AVG (Verschiebung nach § 33
@@ -80,7 +80,7 @@ inductive Anlass where
   deriving DecidableEq, Repr
 
 /-- § 86 Abs 1 KOVG: Ein Bescheid ist bei den genannten Anlässen nur auf Antrag zu erlassen, der binnen zwei Monaten nach
-der Auszahlung der geänderten Rente gestellt wird. `nein`: kein Bescheidanspruch, `ja`: Bescheid. Ein Ende an einem freien Tag
+der Auszahlung der geänderten Rente gestellt wird (ein Antrag vor der Auszahlung ist `offen`). `nein`: kein Bescheidanspruch, `ja`: Bescheid. Ein Ende an einem freien Tag
 rückt (§ 33 Abs 2 AVG). Bei anderen Anlässen sagt Abs 1 nichts (`none`). `none` auch vor dem 1. 1. 2014.
 @key 10008166/p86/abs1 -/
 def bescheidAufAntrag (anlass : Anlass) (auszahlung : Datum) (antrag : Option Datum) : Option Wertung :=
@@ -89,7 +89,7 @@ def bescheidAufAntrag (anlass : Anlass) (auszahlung : Datum) (antrag : Option Da
     | .sonstiger => none
     | _ => match antrag with
       | none => some .nein
-      | some a => some (Wertung.ofBool (Datum.le a (fristendeAvg33 (Datum.plusMonate auszahlung 2))))
+      | some a => if Datum.lt a auszahlung then some .offen else some (Wertung.ofBool (Datum.le a (fristendeAvg33 (Datum.plusMonate auszahlung 2))))
 
 /-- § 86 Abs 1: zwei Monate nach dem 20. März 2026 ist der 20. Mai (Mittwoch); nach dem 6. April der 6. Juni (Samstag), rückt auf den 8. Juni. -/
 theorem antrag_zwei_monate :
@@ -98,6 +98,7 @@ theorem antrag_zwei_monate :
     bescheidAufAntrag .pensionOderEinkommensbetraege ⟨2026, 4, 6⟩ (some ⟨2026, 6, 8⟩) = some .ja ∧
     bescheidAufAntrag .pensionOderEinkommensbetraege ⟨2026, 4, 6⟩ (some ⟨2026, 6, 9⟩) = some .nein ∧
     bescheidAufAntrag .gesetzOderAnpassung ⟨2026, 3, 20⟩ none = some .nein ∧
+    bescheidAufAntrag .gesetzOderAnpassung ⟨2026, 3, 20⟩ (some ⟨2026, 3, 19⟩) = some .offen ∧
     bescheidAufAntrag .sonstiger ⟨2026, 3, 20⟩ (some ⟨2026, 3, 21⟩) = none ∧
     bescheidAufAntrag .gesetzOderAnpassung ⟨2013, 12, 1⟩ (some ⟨2014, 1, 10⟩) = none := by decide +kernel
 
@@ -206,12 +207,12 @@ inductive Rechtsmittel where
   | vorstellung
   deriving DecidableEq, Repr
 
-/-- § 93 Abs 1 und 2 KOVG: gegen automatisierte Bescheide Vorstellung, sonst Beschwerde an das BVwG. `none` vor dem
-25. 5. 2018.
+/-- § 93 Abs 1 und 2 KOVG: Bei Bescheiden über eine Dienstbeschädigung oder einen Versorgungsanspruch (`ueberVersorgung`) gegen automatisierte Bescheide Vorstellung, sonst Beschwerde an das BVwG. `none` vor dem
+25. 5. 2018 und für andere Bescheide (§ 93 Abs 1 regelt sie nicht).
 @key 10008166/p93/abs1
 @key 10008166/p93/abs2 -/
-def rechtsmittel (bescheid : Datum) (art : Bescheidart) : Option Rechtsmittel :=
-  if Datum.lt bescheid ⟨2018, 5, 25⟩ then none
+def rechtsmittel (bescheid : Datum) (ueberVersorgung : Bool) (art : Bescheidart) : Option Rechtsmittel :=
+  if Datum.lt bescheid ⟨2018, 5, 25⟩ || !ueberVersorgung then none
   else some (match art with | .automatisiert => .vorstellung | _ => .beschwerde)
 
 /-- § 93 Abs 2 letzter Satz KOVG: Die Vorstellung hat aufschiebende Wirkung; § 93 sagt für die Beschwerde nichts dazu
@@ -224,28 +225,30 @@ def aufschiebend (r : Rechtsmittel) : Option Bool :=
 
 /-- § 93 Abs 3 Satz 1 und 3 KOVG: rechtzeitig binnen sechs Wochen (42 Tage) nach Zustellung oder Verkündung. Bei der
 Beschwerde genügt auch die Einbringung beim BVwG (`beimBvwg`); für die Vorstellung sagt der Satz das nicht (`none`). `none`
-vor dem 1. 1. 2014.
+vor dem 1. 1. 2014 und für Bescheide, die nicht unter § 93 Abs 1 fallen. Vorausgesetzt ist eine richtige Rechtsmittelbelehrung
+(AVG § 61).
 @key 10008166/p93/abs3/satz1
 @key 10008166/p93/abs3/satz3 -/
-def fristWahrt (zustellung einbringen : Datum) (r : Rechtsmittel) (beimBvwg : Bool) : Option Wertung :=
-  if Datum.lt zustellung ⟨2014, 1, 1⟩ || Frist.beruehrt2020 zustellung (Datum.plusTage zustellung 42) then none
+def fristWahrt (zustellung einbringen : Datum) (ueberVersorgung : Bool) (r : Rechtsmittel) (beimBvwg : Bool) : Option Wertung :=
+  if Datum.lt zustellung ⟨2014, 1, 1⟩ || !ueberVersorgung || Frist.beruehrt2020 zustellung (Datum.plusTage zustellung 42) then none
   else if beimBvwg && r == .vorstellung then none
   else some (Wertung.ofBool (Datum.le einbringen (fristendeAvg33 (Datum.plusTage zustellung 42))))
 
 /-- § 93 Abs 3: Für die Vorstellung beim BVwG sagt das Gesetz nichts. -/
 theorem vorstellung_beim_bvwg :
-    fristWahrt ⟨2026, 3, 6⟩ ⟨2026, 4, 1⟩ .vorstellung true = none ∧
-    fristWahrt ⟨2026, 3, 6⟩ ⟨2026, 4, 1⟩ .beschwerde true = some .ja := by decide +kernel
+    fristWahrt ⟨2026, 3, 6⟩ ⟨2026, 4, 1⟩ true .vorstellung true = none ∧
+    fristWahrt ⟨2026, 3, 6⟩ ⟨2026, 4, 1⟩ true .beschwerde true = some .ja := by decide +kernel
 
 /-- § 93: sechs Wochen nach dem 6. März 2026 ist der 17. April (Freitag); nach dem 7. März der 18. April (Samstag), rückt auf den 20. April. -/
 theorem sechs_wochen_rechtsmittel :
-    fristWahrt ⟨2026, 3, 6⟩ ⟨2026, 4, 17⟩ .beschwerde false = some .ja ∧
-    fristWahrt ⟨2026, 3, 6⟩ ⟨2026, 4, 18⟩ .beschwerde false = some .nein ∧
-    fristWahrt ⟨2026, 3, 7⟩ ⟨2026, 4, 20⟩ .vorstellung false = some .ja ∧
-    fristWahrt ⟨2026, 3, 7⟩ ⟨2026, 4, 21⟩ .vorstellung false = some .nein ∧
-    rechtsmittel ⟨2026, 1, 1⟩ .automatisiert = some .vorstellung ∧
-    rechtsmittel ⟨2026, 1, 1⟩ .bundesminister = some .beschwerde ∧
-    rechtsmittel ⟨2018, 5, 24⟩ .ordentlich = none ∧
-    fristWahrt ⟨2020, 3, 10⟩ ⟨2020, 3, 20⟩ .beschwerde false = none := by decide +kernel
+    fristWahrt ⟨2026, 3, 6⟩ ⟨2026, 4, 17⟩ true .beschwerde false = some .ja ∧
+    fristWahrt ⟨2026, 3, 6⟩ ⟨2026, 4, 18⟩ true .beschwerde false = some .nein ∧
+    fristWahrt ⟨2026, 3, 7⟩ ⟨2026, 4, 20⟩ true .vorstellung false = some .ja ∧
+    fristWahrt ⟨2026, 3, 7⟩ ⟨2026, 4, 21⟩ true .vorstellung false = some .nein ∧
+    rechtsmittel ⟨2026, 1, 1⟩ true .automatisiert = some .vorstellung ∧
+    rechtsmittel ⟨2026, 1, 1⟩ true .bundesminister = some .beschwerde ∧
+    rechtsmittel ⟨2018, 5, 24⟩ true .ordentlich = none ∧
+    fristWahrt ⟨2020, 3, 10⟩ ⟨2020, 3, 20⟩ true .beschwerde false = none ∧
+    rechtsmittel ⟨2026, 1, 1⟩ false .ordentlich = none ∧ fristWahrt ⟨2026, 3, 6⟩ ⟨2026, 4, 1⟩ false .beschwerde false = none := by decide +kernel
 
 end AustrianLawLean.KOVG.Verfahren

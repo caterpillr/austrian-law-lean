@@ -94,7 +94,7 @@ def hoechstdauer : Anlass → Nat × Nat
   | .weitereTherapie => (9, 9)
 
 /-- § 47a Abs 1 und 4: Ist eine Maßnahme von `monate` zulässig, wenn der Anlassfall schon `bisher` Monate genützt hat? `verlaengerung`
-    ist falsch beim ersten Zeitraum, `therapienBisher` die schon bezogenen weiteren Therapien. Eine weitere
+    ist falsch beim ersten Zeitraum (dann ist `bisher` 0 vorausgesetzt und wird nicht gelesen), `therapienBisher` die schon bezogenen weiteren Therapien. Eine weitere
     Therapie setzt voraus, dass die neun Monate voll ausgeschöpft sind (`bisher`). `none`: Ansuchen vor dem 1. 8. 2021.
     @key 10000420/p47a/abs1 @key 10000420/p47a/abs4
     @nicht-modelliert 10000420/p47a/abs2: Glaubhaftmachung und Bescheinigung; Beweisfrage, nicht bearbeitet
@@ -129,7 +129,9 @@ inductive Kind where
   deriving DecidableEq, Repr
 
 /-- § 47b Abs 1 und 2: Liegt die Frühkarenz von `antritt` bis `ende` im zulässigen Zeitraum? Geburt: ab der Geburt bis zur Vollendung des
-    dritten Lebensmonats; endet sie höchstens vier Wochen später, ist offen, ob die Verlängerung darüber hinausgehen darf. Annahme: Kind
+    dritten Lebensmonats; beginnt sie bis dahin und endet höchstens vier Wochen später, ist offen, ob die Verlängerung darüber
+    hinausgehen darf; ein späterer Antritt ist ausgeschlossen, weil die weiteren Wochen nur eine laufende Frühkarenz verlängern. Am
+    zweiten Geburtstag des angenommenen Kindes bleibt es `offen`. Annahme: Kind
     unter zwei Jahren, gemeinsamer Haushalt, frühestens ab der Übernahme; ein spätestes Ende nennt der Text dafür nicht (`offen`).
     `none`: Antritt vor dem 1. 8. 2022. @key 10000420/p47b/abs1/satz1 @key 10000420/p47b/abs2 -/
 def imZeitfenster (k : Kind) (antritt ende : Datum) : Option Wertung :=
@@ -137,12 +139,12 @@ def imZeitfenster (k : Kind) (antritt ende : Datum) : Option Wertung :=
   else
     some (match k with
       | .geburt g =>
-        if Datum.le g antritt = false || Datum.lt ende antritt then .nein
+        if Datum.le g antritt = false || Datum.lt ende antritt || Datum.lt (letzterTag g 3) antritt then .nein
         else if Datum.le ende (letzterTag g 3) then .ja
         else if ende.toTag ≤ (letzterTag g 3).toTag + 28 then .offen
         else .nein
       | .annahme g u haushalt =>
-        if haushalt && Datum.lt u (g.plusJahre 2) && Datum.le u antritt && Datum.le antritt ende then .offen else .nein)
+        if haushalt && Datum.le u (g.plusJahre 2) && Datum.le u antritt && Datum.le antritt ende then .offen else .nein)
 
 /-- § 47b Abs 1: die Länge der Frühkarenz. Mindestens eine Woche, höchstens ein Monat; darüber hinaus bis zu vier weitere Wochen, wenn
     nicht dienstliche Gründe entgegenstehen. -/
@@ -174,8 +176,7 @@ def laenge (antritt ende : Datum) (dienstlicheGruende : Wertung) : Option Laenge
 def meldungRechtzeitig (antritt meldung : Datum) (wichtigeGruende : Wertung) (k : Fristkalender) : Option Wertung :=
   if Datum.lt antritt stichtagFruehkarenz = true then none
   else
-    let zwei : Datum := antritt.plusMonate 10
-    let vorZwei : Datum := ⟨zwei.jahr - 1, zwei.monat, zwei.tag⟩
+    let vorZwei : Datum := (Datum.mk (antritt.jahr - 1) antritt.monat antritt.tag).plusMonate 10
     let regel := (Fristfunktion.rueckwaerts.ende k vorZwei.toTag).rechtzeitig meldung.toTag
     let woche := (Fristfunktion.rueckwaerts.ende k (antritt.toTag - 7)).rechtzeitig meldung.toTag
     some (Wertung.oder regel (Wertung.und wichtigeGruende woche))
@@ -277,10 +278,13 @@ theorem fruehkarenz_fenster :
     imZeitfenster (.geburt ⟨2026, 6, 1⟩) ⟨2026, 6, 1⟩ ⟨2026, 8, 31⟩ = some .ja ∧
     imZeitfenster (.geburt ⟨2026, 6, 1⟩) ⟨2026, 6, 1⟩ ⟨2026, 9, 28⟩ = some .offen ∧
     imZeitfenster (.geburt ⟨2026, 6, 1⟩) ⟨2026, 6, 1⟩ ⟨2026, 9, 29⟩ = some .nein ∧
+    imZeitfenster (.geburt ⟨2026, 6, 1⟩) ⟨2026, 8, 31⟩ ⟨2026, 9, 20⟩ = some .offen ∧
+    imZeitfenster (.geburt ⟨2026, 6, 1⟩) ⟨2026, 9, 1⟩ ⟨2026, 9, 20⟩ = some .nein ∧
     imZeitfenster (.geburt ⟨2026, 6, 1⟩) ⟨2026, 5, 31⟩ ⟨2026, 8, 1⟩ = some .nein ∧
     imZeitfenster (.geburt ⟨2025, 11, 30⟩) ⟨2025, 11, 30⟩ ⟨2026, 2, 28⟩ = some .ja ∧
     imZeitfenster (.annahme ⟨2024, 6, 2⟩ ⟨2026, 6, 1⟩ true) ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = some .offen ∧
-    imZeitfenster (.annahme ⟨2024, 6, 1⟩ ⟨2026, 6, 1⟩ true) ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = some .nein ∧
+    imZeitfenster (.annahme ⟨2024, 6, 1⟩ ⟨2026, 6, 1⟩ true) ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = some .offen ∧
+    imZeitfenster (.annahme ⟨2024, 5, 31⟩ ⟨2026, 6, 1⟩ true) ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = some .nein ∧
     imZeitfenster (.annahme ⟨2025, 6, 1⟩ ⟨2026, 6, 1⟩ false) ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = some .nein ∧
     imZeitfenster (.geburt ⟨2022, 6, 1⟩) ⟨2022, 7, 1⟩ ⟨2022, 7, 31⟩ = none ∧
     imZeitfenster (.geburt ⟨2026, 6, 1⟩) ⟨2026, 6, 20⟩ ⟨2026, 6, 19⟩ = some .nein := by decide +kernel
@@ -294,6 +298,13 @@ theorem fruehkarenz_laenge :
     laenge ⟨2026, 6, 1⟩ ⟨2026, 7, 28⟩ .offen = some (.verlaengerung .offen) ∧
     laenge ⟨2026, 6, 1⟩ ⟨2026, 7, 29⟩ .nein = some .zuLang ∧
     laenge ⟨2022, 7, 31⟩ ⟨2022, 8, 20⟩ .nein = none := by decide +kernel
+
+/-- § 47b Abs 3 an Monatsenden: zwei Monate vor dem 29. 4. 2027 ist spätestens Ende Februar 2027, vor dem 29. 4. 2028 der 29. 2. 2028. -/
+theorem fruehkarenz_meldung_monatsende :
+    meldungRechtzeitig ⟨2027, 4, 29⟩ ⟨2027, 2, 26⟩ .nein (argKalender .offen) = some .ja ∧
+    meldungRechtzeitig ⟨2027, 4, 29⟩ ⟨2027, 3, 1⟩ .nein (argKalender .offen) = some .nein ∧
+    meldungRechtzeitig ⟨2028, 4, 29⟩ ⟨2028, 2, 29⟩ .nein (argKalender .offen) = some .ja ∧
+    meldungRechtzeitig ⟨2028, 4, 29⟩ ⟨2028, 3, 1⟩ .nein (argKalender .offen) = some .nein := by decide +kernel
 
 /-- § 47b Abs 3: Antritt am 15. 7. 2026: zwei Monate davor ist der 15. 5. (Freitag); mit wichtigen Gründen genügt eine Woche. -/
 theorem fruehkarenz_meldung :

@@ -15,7 +15,8 @@ Nr. 152/1957, Gesetzesnummer `10008166`: § 62 (`NOR12094356`), § 64 (`NOR40249
 
 § 62 laut RIS seit 1. 7. 1967, § 64a seit 1. 7. 2005, § 67 seit 1. 1. 2002 (§ 115 Abs 6),
 § 89 Abs 1 zweiter Satz seit 1. 1. 2020, § 98 seit 1. 1. 2003, § 100 seit 1. 1. 2002, § 109 seit 1. 1. 1992. Für frühere
-Tage geben die Funktionen `none`; die früheren Fassungen sind nicht verglichen. Der Kalender von § 65 (keine Datumsangabe
+Tage geben die Funktionen mit Stichtag `none` (`nachzahlungAusgeschlossen`, `bemessungsMde`, `elternEinkommenZusatz`,
+`nachAnrechnungCent`, `innehaltenLebensbestaetigung`, die `teilbetrag…`-Rechnungen prüfen keinen); die früheren Fassungen sind nicht verglichen. Der Kalender von § 65 (keine Datumsangabe
 im Wortlaut, Fassung seit 1957) wird ohne Stichtag gerechnet.
 
 Zitate:
@@ -48,8 +49,11 @@ Beweiswürdigung).
   (`verschiedene_ereignisse`).**
 * **Die Sonderzahlung umfasst das Kleider- und Wäschepauschale nicht (`pauschale_ausgenommen`).**
 
-**Annahmen:** (1) § 62 verlangt auch die Zumutbarkeit nach VwGH 2000/09/0067 und für stationäre Untersuchungen die
-Unerlässlichkeit nach VwGH 81/09/0015. (2) § 64a Abs 1 Satz 2 („wenn dies für den Versorgungsberechtigten günstiger ist“):
+**Annahmen:** (0) `auslandsueberweisung` und `innehaltenStaatsbuergerschaft` setzen voraus, dass der Empfänger im Ausland wohnt
+(§ 100); der Tag des Einlangens der Erklärung zählt als Einlangen (Lesart, nicht die Postlauf-Regel des § 33 Abs 3 AVG).
+(1) § 62 verlangt auch die Zumutbarkeit nach VwGH 2000/09/0067 und für stationäre Untersuchungen die
+Unerlässlichkeit nach VwGH 81/09/0015 (dort eine Untersuchung zu § 18; die Übertragung auf alle stationären Untersuchungen ist
+eine Analogie). (2) § 64a Abs 1 Satz 2 („wenn dies für den Versorgungsberechtigten günstiger ist“):
 das Modell vergleicht die beiden Gesamtbeträge; bei Gleichstand bleibt die Regel des Satzes 1.
 
 ## Nicht modelliert
@@ -317,26 +321,27 @@ theorem staatsbuergerschaft_frist :
 /-! ## Sonderzahlung (§ 109) -/
 
 /-- § 109 KOVG: Am 1. Mai und am 1. Oktober eine Sonderzahlung. Rentenempfänger: in Höhe der an diesem Tag zustehenden
-Rentengebührnisse ohne das Kleider- und Wäschepauschale (`renteCent` sind die Gebührnisse ohne, `pauschaleCent` das
-Pauschale). Wer nur ein Taschengeld nach § 56 Abs 4 als Schwerbeschädigter bekommt, hat Anspruch, die Höhe nennt Satz 2
+Rentengebührnisse ohne das Kleider- und Wäschepauschale (`gebuehrnisseCent` sind die Rentengebührnisse samt Pauschale,
+`pauschaleCent` das darin enthaltene Pauschale). Wer nur ein Taschengeld nach § 56 Abs 4 als Schwerbeschädigter bekommt, hat Anspruch, die Höhe nennt Satz 2
 nicht (`none`). Ohne beides 0. `none` auch an anderen Tagen und vor dem 1. 1. 1992.
 @key 10008166/p109/t1 -/
 def sonderzahlungCent (faellig : Datum) (rentenbezug schwerbeschaedigtMitTaschengeld : Bool)
-    (renteCent _pauschaleCent : Nat) : Option Nat :=
+    (gebuehrnisseCent pauschaleCent : Nat) : Option Nat :=
   if Datum.lt faellig ⟨1992, 1, 1⟩ then none
   else if faellig.tag == 1 && (faellig.monat == 5 || faellig.monat == 10) then
-    if rentenbezug then some renteCent
+    if rentenbezug then some (gebuehrnisseCent - pauschaleCent)
     else if schwerbeschaedigtMitTaschengeld then none
     else some 0
   else none
 
-/-- § 109 Satz 1: Das Pauschale ändert die Sonderzahlung nicht. -/
-theorem pauschale_ausgenommen (s : Datum) (r t : Bool) (rente p q : Nat) :
-    sonderzahlungCent s r t rente p = sonderzahlungCent s r t rente q := rfl
+/-- § 109 Satz 1: Ein im Betrag enthaltenes Pauschale erhöht die Sonderzahlung nicht. -/
+theorem pauschale_ausgenommen (s : Datum) (r t : Bool) (rente p : Nat) :
+    sonderzahlungCent s r t (rente + p) p = sonderzahlungCent s r t rente 0 := by
+  simp [sonderzahlungCent]
 
 /-- § 109: die Termine und die drei Fälle des Bezugs. -/
 theorem sonderzahlung_termine :
-    sonderzahlungCent ⟨2026, 5, 1⟩ true false 80000 2000 = some 80000 ∧
+    sonderzahlungCent ⟨2026, 5, 1⟩ true false 80000 2000 = some 78000 ∧
     sonderzahlungCent ⟨2026, 10, 1⟩ true true 80000 0 = some 80000 ∧
     sonderzahlungCent ⟨2026, 4, 1⟩ true false 80000 0 = none ∧ sonderzahlungCent ⟨2026, 5, 2⟩ true false 80000 0 = none ∧
     sonderzahlungCent ⟨2026, 5, 1⟩ false false 80000 0 = some 0 ∧

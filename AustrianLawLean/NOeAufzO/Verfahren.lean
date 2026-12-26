@@ -40,7 +40,7 @@ Das Gesetz gilt seit 1. März 2017 (§ 21 Abs 1). §§ 12 und 15 wurden zum 1. J
 **§ 15 hat damit das Ergebnis geändert:** Bis 31. Dezember 2025 brauchten Hebeanlagen in gewerblichen Betriebsanlagen die
 Bewilligung nach § 4, aber § 3 Abs 5 und §§ 7 bis 11 (regelmäßige und außerordentliche Überprüfung, sicherheitstechnische
 Prüfung, Betreuung, Sperre) galten nicht; seit 2026 braucht es keine Bewilligung, und der Ausschluss der §§ 7 bis 11 steht nicht
-mehr im Text. `betriebsregelnGelten` nimmt das auf. Die Module `NOeAufzO.Betrieb`, `NOeAufzO.Pruefung` und
+mehr im Text. `betriebsregelnGelten` gibt dafür ab 2026 `offen`: Ob Bundesrecht (Gewerberecht) vorgeht, ist nicht geprüft. Die Module `NOeAufzO.Betrieb`, `NOeAufzO.Pruefung` und
 `NOeAufzO.Sicherheitspruefung` setzen voraus, dass eine Anlage nicht unter den früheren Ausschluss fällt. § 4 Abs 1 bis 3 lautete
 in der Fassung bis 2025 (`LNO40022143`) gleich; § 6 ist unverändert. § 12 sah bis 2025 die Bestellung durch die Landesregierung
 und andere Streichungsgründe vor (`LNO40022151`): `inspektionsstelle…` rechnet erst ab 2026.
@@ -58,13 +58,14 @@ Keine bekannt.
 
 ## Befunde
 
-* Seit 1. Jänner 2026 kehrt sich für Aufzüge in gewerblichen Betriebsanlagen beides um: keine Bewilligung mehr nötig, aber die
-  Überprüfungs- und Sperrregeln sind nicht mehr ausgeschlossen (`betriebsanlage_vorher_nachher`).
+* Seit 1. Jänner 2026 brauchen Aufzüge in gewerblichen Betriebsanlagen keine Bewilligung mehr, und der ausdrückliche Ausschluss der
+  Überprüfungs- und Sperrregeln ist aus § 15 entfallen; ob sie nun gelten, lässt das Modell offen (`betriebsanlage_vorher_nachher`).
 
 ## Nicht modelliert
 
 * § 4 Abs 4 (Verfahren nach der NÖ BO 2014), § 5 (Beilagen, Vorprüfung), § 6 Abs 3 und 4 (Anlagenbuch, nachgereichte
   Unterlagen).
+* § 20 Abs 2 und die übrigen Absätze des § 20 außer Abs 1.
 * § 12 Abs 1, 4, 5 und 6 (Zuständigkeit, Verzeichnis, Entgelt, Gleichhaltung), § 17 bis § 19.
 * Ob § 1 oder Bundesrecht den Vollzug für Betriebsanlagen sonst ausschließt.
 
@@ -106,9 +107,11 @@ def bewilligungspflichtig (tag : Datum) (betriebsanlage : Bool) (v : Vorhaben) :
   else some (if betriebsanlage && !tag.lt novelle2026 then .nein else nachP4 v)
 
 /-- § 15 (bis 2025: Ausschluss der §§ 7 bis 11; seit 2026 nicht mehr): Gelten die Regeln über Überprüfung, sicherheitstechnische
-    Prüfung, Betreuung und Sperre? `none` vor dem 1. März 2017. -/
-def betriebsregelnGelten (tag : Datum) (betriebsanlage : Bool) : Option Bool :=
-  if tag.lt inKraft then none else some (!betriebsanlage || !tag.lt novelle2026)
+    Prüfung, Betreuung und Sperre? Für Betriebsanlagen seit 2026 `offen`: Der Ausschluss steht nicht mehr im Text, ob Gewerberecht
+    vorgeht, ist nicht geprüft. `none` vor dem 1. März 2017. -/
+def betriebsregelnGelten (tag : Datum) (betriebsanlage : Bool) : Option Wertung :=
+  if tag.lt inKraft then none
+  else some (if !betriebsanlage then .ja else if tag.lt novelle2026 then .nein else .offen)
 
 /-- § 15 Abs 2: Eine nach Gewerberecht betriebene Anlage gilt als bewilligt, wenn die Anwendbarkeit der gewerberechtlichen
     Bestimmungen endet oder erloschen ist. `none`: die Fassung enthält den Satz noch nicht (vor 2026). -/
@@ -172,16 +175,16 @@ def altesRecht (antrag : Datum) (anhaengigAm2017 : Bool) : Bool := antrag.lt inK
 /-! ## Sätze -/
 
 /-- § 15: Bis Ende 2025 brauchte eine Anlage in einer Betriebsanlage die Bewilligung, ohne den Prüf- und Sperrregeln zu
-    unterliegen; seit 2026 ist es umgekehrt. -/
+    unterliegen; seit 2026 braucht sie keine, und ob die Regeln gelten, bleibt `offen`. -/
 theorem betriebsanlage_vorher_nachher (t u : Datum) (ht : t.lt inKraft = false) (htn : t.lt novelle2026 = true)
     (hu : u.lt inKraft = false) (hun : u.lt novelle2026 = false) :
-    bewilligungspflichtig t true .einbau = some .ja ∧ betriebsregelnGelten t true = some false ∧
-    bewilligungspflichtig u true .einbau = some .nein ∧ betriebsregelnGelten u true = some true := by
+    bewilligungspflichtig t true .einbau = some .ja ∧ betriebsregelnGelten t true = some .nein ∧
+    bewilligungspflichtig u true .einbau = some .nein ∧ betriebsregelnGelten u true = some .offen := by
   simp [bewilligungspflichtig, betriebsregelnGelten, ht, htn, hu, hun, nachP4]
 
 /-- § 15: Außerhalb von Betriebsanlagen ändert die Novelle nichts. -/
 theorem ohne_betriebsanlage_unveraendert (t : Datum) (v : Vorhaben) (ht : t.lt inKraft = false) :
-    bewilligungspflichtig t false v = some (nachP4 v) ∧ betriebsregelnGelten t false = some true := by
+    bewilligungspflichtig t false v = some (nachP4 v) ∧ betriebsregelnGelten t false = some .ja := by
   simp [bewilligungspflichtig, betriebsregelnGelten, ht]
 
 /-- § 6 Abs 1 und 2: Ein gefährdender Mangel schließt das Gutachten aus. -/
@@ -199,9 +202,9 @@ example : bewilligungspflichtig ⟨2027, 1, 1⟩ false (.aenderung true .nein fa
 example : bewilligungspflichtig ⟨2027, 1, 1⟩ false (.aenderung false .nein false) = some .nein := by decide
 example : bewilligungspflichtig ⟨2027, 1, 1⟩ false (.aenderung false .nein true) = some .ja := by decide
 example : bewilligungspflichtig ⟨2017, 2, 28⟩ false .einbau = none := by decide
-example : betriebsregelnGelten ⟨2025, 12, 31⟩ true = some false := by decide
-example : betriebsregelnGelten ⟨2026, 1, 1⟩ true = some true := by decide
-example : betriebsregelnGelten ⟨2025, 12, 31⟩ false = some true := by decide
+example : betriebsregelnGelten ⟨2025, 12, 31⟩ true = some .nein := by decide
+example : betriebsregelnGelten ⟨2026, 1, 1⟩ true = some .offen := by decide
+example : betriebsregelnGelten ⟨2025, 12, 31⟩ false = some .ja := by decide
 example : giltAlsBewilligt ⟨2027, 1, 1⟩ true true = some true := by decide
 example : giltAlsBewilligt ⟨2027, 1, 1⟩ true false = some false := by decide
 example : giltAlsBewilligt ⟨2027, 1, 1⟩ false true = some false := by decide

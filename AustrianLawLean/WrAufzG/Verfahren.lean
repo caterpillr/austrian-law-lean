@@ -47,7 +47,8 @@ Zitate (wörtlich):
 Gerechnet wird ab dem 14. November 2023 (LGBl. Nr. 28/2023). Die Fassung davor (§ 3 `LWI40000535`) kannte nur die Ziffern 1 bis
 14 des § 3 Abs 4: Z 15 (Ort des Antriebs oder der Steuerung) ist neu, die übrigen lauteten im Wesentlichen gleich (‚Fahrkorb‘
 statt ‚Lastträger‘). § 5 kannte die Entscheidung der Marktüberwachungsbehörde nicht, § 6 nur die gesetzmäßige Ausführung und die
-Mängelfreiheit, § 8 verlangte nicht ausdrücklich die vollständige Belegung. Für davor liegende Tage geben die Funktionen `none`.
+Mängelfreiheit, § 8 verlangte nicht ausdrücklich die vollständige Belegung. Für davor liegende Tage geben die Funktionen mit Stichtag `none`; `abnahmeGutachtenGenuegt`, `auflageEntfaellt` und
+`novellenanforderungGilt` prüfen keinen.
 Nach § 26 Abs 1 gelten für Verfahren, die am 14. November 2023 anhängig waren, die bisherigen Bestimmungen; die Verfahrensfunktionen
 setzen voraus, dass das Verfahren später begonnen hat.
 
@@ -171,9 +172,9 @@ def anzeigepflichtig (stichtag : Datum) (neuErrichtet : Bool) (a : Aenderung) : 
 
 /-! ## Vorprüfung, Abnahmeprüfung, Betrieb (§§ 5, 6, 8) -/
 
-/-- § 5 Abs 2 und 3: Mit der Bauausführung darf begonnen werden, wenn das Gutachten über die Vorprüfung vorliegt. Es wird nur
-    erstellt, wenn das Gesetz eingehalten ist und bei einem neuen Personenaufzug mit verringerten Schutzräumen die Entscheidung
-    der Marktüberwachungsbehörde vorliegt. -/
+/-- § 5 Abs 2 und 3: Wird das Gutachten über die Vorprüfung ausgestellt? Nur, wenn das Gesetz eingehalten ist und bei einem neuen
+    Personenaufzug mit verringerten Schutzräumen die Entscheidung der Marktüberwachungsbehörde vorliegt. Erst mit dem Gutachten
+    darf mit der Bauausführung begonnen werden (§ 5 Abs 2); das rechnet diese Funktion nicht. -/
 def vorpruefungsgutachten (stichtag : Datum) (gesetzEingehalten neuerPersonenaufzugVerringerterSchutzraum entscheidungVorhanden :
     Bool) : Option Bool :=
   if stichtag.lt fassungAb then none

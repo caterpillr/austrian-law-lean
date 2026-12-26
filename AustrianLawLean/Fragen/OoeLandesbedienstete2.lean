@@ -32,8 +32,8 @@ theorem frage_klage_zu_spaet :
       (argKalender .offen) = some .nein := by decide +kernel
 
 open AustrianLawLean.OoeLVBG.Ueberstunden in
-/-- **Frage:** Sie haben an einem Sonntag im März 2026 neun Stunden Überstunden geleistet und verlangen rechtzeitig Zeitausgleich. Sind
-das 18 Stunden Freizeit?
+/-- **Frage:** Sie haben an einem Sonntag im März 2026 neun Stunden Überstunden geleistet und verlangen rechtzeitig Zeitausgleich, ohne
+flexibles Arbeitszeitmodell. Sind das 18 Stunden Freizeit?
 **Antwort:** Nein, es sind 19 Stunden: acht Stunden zählen doppelt (16 Stunden), die neunte Stunde dreifach (3 Stunden). Das gilt nicht für
 Teilzeit unterhalb der vollen Wochendienstzeit. -/
 theorem frage_sonntagsstunden : sonntagHalbeMinuten false 540 = 2 * (19 * 60) := by decide

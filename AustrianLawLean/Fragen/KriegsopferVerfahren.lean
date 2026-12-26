@@ -15,8 +15,9 @@ namespace AustrianLawLean.Fragen.KriegsopferVerfahren
 open AustrianLawLean.KOVG AustrianLawLean.Grundlagen.Wertung
 
 /-- **Frage:** Ich beziehe als Witwe eine Rente nach dem KOVG.
-Bin ich trotzdem in der Versicherung der Kriegshinterbliebenen, wenn ich schon über meinen Beruf krankenversichert bin?
-**Antwort:** Nein. Wer auf Grund anderer Vorschriften bei einem Krankenversicherungsträger versichert ist, ist von der
+Bin ich trotzdem in der Versicherung der Kriegshinterbliebenen, wenn ich schon über meinen Beruf bei einem Träger der gesetzlichen
+Krankenversicherung versichert bin?
+**Antwort:** Nein. Wer auf Grund anderer Vorschriften bei einem Träger der gesetzlichen Krankenversicherung versichert ist, ist von der
 Versicherung der Kriegshinterbliebenen ausgenommen (§ 70 KOVG). -/
 theorem frage_doppelt_versichert :
     Krankenversicherung.versicherung ⟨2026, 1, 1⟩ .witwe true = some .keine := by decide
@@ -33,16 +34,17 @@ Darf die Rente eingestellt werden?
 theorem frage_ohne_belehrung :
     Auszahlung.darfEingestellt ⟨2026, 1, 1⟩ ⟨.stationaer, true, .nein, false, .ja, .ja⟩ = some .nein := by decide
 
-/-- **Frage:** Bekomme ich im Mai eine Sonderzahlung in voller Höhe meiner Rente samt Kleider- und Wäschepauschale?
-**Antwort:** Nein. Am 1. Mai und 1. Oktober wird die Rente ein zweites Mal gezahlt, aber ohne das Kleider- und
-Wäschepauschale (§ 109 KOVG). -/
+/-- **Frage:** Ich bekomme 800 Euro Rentengebührnisse, darin 20 Euro Kleider- und Wäschepauschale. Bekomme ich im Mai die vollen
+800 Euro als Sonderzahlung?
+**Antwort:** Nein, es sind 780 Euro. Am 1. Mai und 1. Oktober gibt es eine Sonderzahlung in Höhe der Rentengebührnisse, aber ohne
+das Kleider- und Wäschepauschale (§ 109 KOVG). -/
 theorem frage_sonderzahlung :
-    Auszahlung.sonderzahlungCent ⟨2026, 5, 1⟩ true false 80000 2000 = some 80000 := by decide
+    Auszahlung.sonderzahlungCent ⟨2026, 5, 1⟩ true false 80000 2000 = some 78000 := by decide
 
-/-- **Frage:** Mein Bescheid wurde mir am 6. März 2026 zugestellt. Ist meine Beschwerde vom 18. April noch rechtzeitig?
+/-- **Frage:** Mein Bescheid über meinen Versorgungsanspruch wurde mir am 6. März 2026 zugestellt. Ist meine Beschwerde vom 18. April noch rechtzeitig?
 **Antwort:** Nein. Die sechs Wochen enden am Freitag, dem 17. April 2026 (§ 93 Abs 3 KOVG). -/
 theorem frage_beschwerde_frist :
-    Verfahren.fristWahrt ⟨2026, 3, 6⟩ ⟨2026, 4, 18⟩ .beschwerde false = some .nein := by decide +kernel
+    Verfahren.fristWahrt ⟨2026, 3, 6⟩ ⟨2026, 4, 18⟩ true .beschwerde false = some .nein := by decide +kernel
 
 /-- **Frage:** Ein Bescheid wird nach Jahren von Amts wegen zu meinen Gunsten abgeändert. Bekomme ich alles ab der
 Fälligkeit nachgezahlt?

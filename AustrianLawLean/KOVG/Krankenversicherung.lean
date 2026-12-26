@@ -38,7 +38,9 @@ Abfragen beim VwGH und OGH am 26. 12. 2026: `KOVG §74` (1 Treffer beim VwGH), `
 * **Ein einziger Beitrag je Haushalt bei Pflichtversicherten (`haushalt_ein_beitrag`).**
 * **Die Beiträge der freiwilligen Versicherung stehen nur in den Anmerkungen des RIS (2020 bis 2026).**
 
-**Annahmen:** (1) Der Beitrag von 3,9 vH wird nicht gerundet (§ 74 nennt keine Rundung; § 67 betrifft Leistungen, nicht
+**Annahmen:** (0) `andersVersichert` meint die Versicherung bei einem Träger der gesetzlichen Krankenversicherung (§ 70, § 71 Abs 2);
+eine Krankenfürsorgeeinrichtung ist damit nicht geprüft.
+(1) Der Beitrag von 3,9 vH wird nicht gerundet (§ 74 nennt keine Rundung; § 67 betrifft Leistungen, nicht
 Beiträge); das Modell rechnet in Tausendsteln eines Cents. (2) Eingetragene Partner stehen Ehegatten gleich (§ 111 Abs 2);
 die Personen der §§ 68 und 69 sind entsprechend zu lesen. (3) Bei einer Anzeige durch die Post ist `anzeige` der Tag der
 Übergabe an den Zustelldienst (§ 33 Abs 3 AVG).
@@ -129,7 +131,8 @@ def beginnFreiwillig (anmeldung : Datum) : Option Datum :=
   if Datum.lt anmeldung stand then none else some (Datum.plusMonate ⟨anmeldung.jahr, anmeldung.monat, 1⟩ 1)
 
 /-- § 71 Abs 2 KOVG: Vorläufige Versicherung ab dem Ersten des Monats, in dem die Bescheinigung beantragt wurde, wenn der
-Anspruch wahrscheinlich begründet ist; nicht, wenn schon auf Grund anderer Vorschriften (`andersVersichert`) oder auf
+Anspruch wahrscheinlich begründet ist (vorausgesetzt ist der Antrag auf die Hinterbliebenenversorgung); nicht, wenn schon auf Grund
+anderer Vorschriften bei einem Träger der gesetzlichen Krankenversicherung (`andersVersichert`) oder auf
 Grund des § 69 (`nach69Versichert`) versichert. `none` bei offener Wahrscheinlichkeit
 oder vor dem 1. 1. 2020.
 @key 10008166/p71/abs2 -/

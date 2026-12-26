@@ -53,7 +53,7 @@ Zitate (wörtlich):
 Das Gesetz gilt seit 1. Jänner 1999 (§ 19 Abs 1); vor diesem Tag geben die Funktionen `none`. §§ 4 und 7 lauten seit 1. Jänner
 2023 (LGBl. Nr. 111/2022) um die Einbringung in Papier oder elektronisch ergänzt (§ 4 Abs 5 bis 7); die Regeln über Anzeige,
 wesentliche Änderung, Untersagung und Benützung waren in der Fassung bis 31. Dezember 2022 (`LOO12009076`, `LOO12009079`)
-dieselben. Die Fassung des § 13 davor (`LOO40017941`) führte das Verzeichnis anders (Amtliche Linzer Zeitung statt Internet),
+dieselben. Die Funktionen `pruefervoraussetzungen` und `nachtraeglicheVorschreibung` prüfen keinen Stichtag. Die Fassung des § 13 davor (`LOO40017941`) führte das Verzeichnis anders (Amtliche Linzer Zeitung statt Internet),
 die Qualifikationen und die Streichung waren gleich. § 16 Abs 1a (Verordnung über die sicherheitstechnische Prüfung, seit
 29. Dezember 2009) steht in `OoeAufzG.Sicherheitspruefung`.
 
@@ -176,7 +176,8 @@ def benuetzung (einlangen : Option Datum) (tag : Datum) (untersagt feststellung 
     else match einlangen with
       | none => if befundMaengelfrei then .offen else .verboten
       | some e =>
-        if feststellung || inDerFrist e tag == .nein then .erlaubt
+        if tag.lt e then (if befundMaengelfrei then .offen else .verboten)
+        else if feststellung || inDerFrist e tag == .nein then .erlaubt
         else if befundMaengelfrei then .provisorisch
         else if inDerFrist e tag == .offen then .offen else .verboten)
 
@@ -253,7 +254,8 @@ theorem befund_nie_verboten (e : Option Datum) (t : Datum) (f : Bool) (h : t.lt 
   unfold benuetzung
   cases e with
   | none => simp [h]
-  | some e => simp [h]; split <;> simp
+  | some e => simp [h]; repeat' split
+              all_goals simp
 
 /-- § 13 Abs 1: Mehr Praxis schadet nie. -/
 theorem pruefer_monoton (b : Befaehigung) (p q : Nat) (a : Bool) (h : pruefervoraussetzungen b p a = true) (hq : p ≤ q) :
@@ -262,6 +264,9 @@ theorem pruefer_monoton (b : Befaehigung) (p q : Nat) (a : Bool) (h : pruefervor
   exact ⟨by omega, h.2⟩
 
 /-! ## Beispiele -/
+
+example : benuetzung (some ⟨2027, 1, 4⟩) ⟨2027, 1, 1⟩ false false true = some .offen := by decide
+example : benuetzung (some ⟨2027, 1, 4⟩) ⟨2027, 1, 1⟩ false true false = some .verboten := by decide
 
 example : verfahren ⟨2027, 1, 1⟩ true true 20 false = some .ohneVerfahren := by decide
 example : verfahren ⟨2027, 1, 1⟩ true true 21 false = some .anzeige := by decide
