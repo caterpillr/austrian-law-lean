@@ -34,7 +34,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu § 11 (Justiz), dazu Suche in den Ents
 
 ## Auslegung
 
-* **Abs 1 Satz 2, „nach Ablauf zweier Monate“:** Die Frage muss nach dem letzten Tag der zwei Monate kommen. Der Monat für die Antwort endet, wenn er auf einen Samstag, Sonntag oder Feiertag fällt, am nächsten Werktag (§ 903 ABGB).
+* **Abs 1 Satz 2, „nach Ablauf zweier Monate“:** Die Frage muss nach dem letzten Tag der zwei Monate kommen. Ist dieser Tag ein Samstag, Sonntag oder Feiertag, sagt nichts, ob sich das Warten bis zum nächsten Werktag verlängert (§ 903 ABGB): Eine Frage bis dahin ist `offen`. Der Monat für die Antwort endet, wenn er auf einen Samstag, Sonntag oder Feiertag fällt, am nächsten Werktag (§ 903 ABGB).
 * **Abs 1 Satz 2, Antwort:** Es genügt, dass der Versicherer Gründe nennt. Ob sie stimmen, ist eine andere Frage: Sind keine Erhebungen mehr nötig, ist das Geld schon nach Satz 1 fällig.
 * **Abs 2, Monat:** Hier läuft nur Zeit ab, niemand muss etwas tun. Ein freier Tag am Ende verschiebt nichts.
 * **Abs 3:** Tage, an denen der Kunde die Prüfung schuldhaft verhindert, werden angehängt.
@@ -56,7 +56,7 @@ namespace AustrianLawLean.VersVG.Faelligkeit
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
-open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist inFristVerschiebungOffen)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Eine Forderung an den Versicherer. -/
@@ -79,11 +79,12 @@ def faelligNachFrage (f : Forderung) (tag : Datum) (k : Fristkalender) : Wertung
   match f.gefragt with
   | none => .nein
   | some g =>
-    if Datum.lt g ⟨1995, 1, 1⟩ || Datum.le g (f.verlangt.plusMonate 2) then .nein
+    if Datum.lt g ⟨1995, 1, 1⟩ then .nein
     else
       let ende := g.plusMonate 1
       let rechtzeitig := (f.geantwortet.map (inFrist k ende)).getD .nein
-      (inFrist k ende tag).nicht.und rechtzeitig.nicht
+      let zuFrueh := inFristVerschiebungOffen k (f.verlangt.plusMonate 2) g
+      zuFrueh.nicht.und ((inFrist k ende tag).nicht.und rechtzeitig.nicht)
 
 /-- **§ 11 Abs 1:** Ist das Geld am Tag `tag` fällig? Vor dem 6. April 1959: kein Ergebnis.
     * @key p11/abs1/satz1
@@ -127,7 +128,7 @@ def klauselHilft (berufung : Datum) (c : Klausel) : Option Bool :=
 
 /-! ## Sätze -/
 
-/-- **Wer am 2. März 2026 Geld verlangt, kann ab dem 3. Mai fragen.** Fragt man am 4. Mai und kommt keine Antwort, ist das Geld ab dem 6. Juni fällig (der 4. Juni ist Fronleichnam, der Monat endet erst am 5.). Eine Frage am 2. Mai kommt zu früh. -/
+/-- **Wer am 2. März 2026 Geld verlangt, kann ab dem 5. Mai sicher fragen.** Kommt dann keine Antwort, ist das Geld ab dem 6. Juni fällig. Eine Frage am Samstag, 2. Mai, kommt zu früh; am Sonntag und am Montag danach ist es offen. Endet der Monat für die Antwort an einem Feiertag wie Fronleichnam, 4. Juni, hat der Versicherer einen Tag länger Zeit. -/
 theorem versvg_faelligkeit :
     let f : Forderung := ⟨⟨2026, 3, 2⟩, none, none, none, none⟩
     faellig f ⟨2027, 3, 2⟩ = some .nein ∧
@@ -135,11 +136,13 @@ theorem versvg_faelligkeit :
     faellig { f with geprueft := some ⟨2026, 4, 1⟩ } ⟨2026, 3, 31⟩ = some .nein ∧
     faellig { f with abgelehnt := some ⟨2026, 3, 9⟩ } ⟨2026, 3, 9⟩ = some .ja ∧
     faellig { f with gefragt := some ⟨2026, 5, 2⟩ } ⟨2027, 3, 2⟩ = some .nein ∧
-    faellig { f with gefragt := some ⟨2026, 5, 3⟩ } ⟨2027, 3, 2⟩ = some .ja ∧
-    faellig { f with gefragt := some ⟨2026, 5, 4⟩ } ⟨2026, 6, 5⟩ = some .nein ∧
-    faellig { f with gefragt := some ⟨2026, 5, 4⟩ } ⟨2026, 6, 6⟩ = some .ja ∧
-    faellig { f with gefragt := some ⟨2026, 5, 4⟩, geantwortet := some ⟨2026, 6, 5⟩ } ⟨2026, 9, 1⟩ = some .nein ∧
-    faellig { f with gefragt := some ⟨2026, 5, 4⟩, geantwortet := some ⟨2026, 6, 8⟩ } ⟨2026, 9, 1⟩ = some .ja ∧
+    faellig { f with gefragt := some ⟨2026, 5, 3⟩ } ⟨2027, 3, 2⟩ = some .offen ∧
+    faellig { f with gefragt := some ⟨2026, 5, 4⟩ } ⟨2027, 3, 2⟩ = some .offen ∧
+    faellig { f with gefragt := some ⟨2026, 5, 5⟩ } ⟨2026, 6, 5⟩ = some .nein ∧
+    faellig { f with gefragt := some ⟨2026, 5, 5⟩ } ⟨2026, 6, 6⟩ = some .ja ∧
+    faellig ⟨⟨2026, 3, 1⟩, none, none, some ⟨2026, 5, 4⟩, none⟩ ⟨2026, 6, 5⟩ = some .nein ∧
+    faellig { f with gefragt := some ⟨2026, 5, 5⟩, geantwortet := some ⟨2026, 6, 5⟩ } ⟨2026, 9, 1⟩ = some .nein ∧
+    faellig { f with gefragt := some ⟨2026, 5, 5⟩, geantwortet := some ⟨2026, 6, 8⟩ } ⟨2026, 9, 1⟩ = some .ja ∧
     faellig ⟨⟨1994, 9, 1⟩, none, none, some ⟨1994, 12, 31⟩, none⟩ ⟨1995, 9, 1⟩ = some .nein ∧
     faellig ⟨⟨1994, 9, 1⟩, none, none, some ⟨1995, 1, 1⟩, none⟩ ⟨1995, 9, 1⟩ = some .ja ∧
     faellig ⟨⟨1959, 4, 6⟩, none, some ⟨1959, 5, 1⟩, none, none⟩ ⟨1959, 5, 1⟩ = some .ja ∧

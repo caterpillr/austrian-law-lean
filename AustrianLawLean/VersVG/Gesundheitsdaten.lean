@@ -8,7 +8,7 @@ Fassung: RIS, Versicherungsvertragsgesetz (Gesetzesnummer `10001979`), geltende 
 Der Versicherer darf Gesundheitsdaten nur verwenden, wenn es für den Vertrag oder einen Schaden unbedingt nötig ist.
 
 * **Er fragt zuerst die Person selbst** oder sieht Unterlagen ein, die sie ihm gibt.
-* **Beim Arzt oder Spital darf er nur mit ausdrücklicher Zustimmung nachfragen.** Bei einer allgemeinen Zustimmung muss er jede Abfrage ankündigen und 14 Tage warten, ob man widerspricht.
+* **Beim Arzt oder Spital darf er nur mit ausdrücklicher Zustimmung nachfragen.** Eine allgemeine Zustimmung reicht nur bei einem konkreten Schaden und nur für Diagnose, Art und Dauer der Behandlung; er muss jede Abfrage ankündigen und 14 Tage warten, ob man widerspricht.
 * **Gentests sind tabu.**
 * **Wer sich für ein Gutachten untersuchen ließ,** darf es sehen. Eine Kopie gibt es gegen Ersatz der Kosten.
 
@@ -27,14 +27,14 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 11a bis 11d (Justiz, VwGH, VfGH),
 
 * **Einmal zustimmen heißt nicht, für alles zustimmen** (`versvg_arztauskunft`): Trotz Zustimmung muss der Versicherer jede Abfrage ankündigen.
 * **Schweigen gilt nach 14 Tagen als Einverständnis** (`versvg_arztauskunft`), aber nur, wenn die Zustimmung vorher in Ordnung war.
-* **Bei der direkten Abrechnung mit dem Spital** braucht es keine eigene Zustimmung für jede Angabe, sondern einen Auftrag (`versvg_direktverrechnung`). Man kann die Weitergabe jederzeit stoppen, muss dann aber vielleicht selbst zahlen.
+* **Bei der direkten Abrechnung der Krankenversicherung mit dem Spital** braucht es keine eigene Zustimmung für jede Angabe, sondern einen Auftrag (`versvg_direktverrechnung`). Man kann die Weitergabe jederzeit stoppen, muss dann aber vielleicht selbst zahlen.
 * **Der Arbeitgeber bekommt nie etwas** ohne Zustimmung im Einzelfall (`versvg_weitergabe`).
 
 ## Auslegung
 
 * **§ 11a Abs 1:** „unerläßlich“ ist mehr als nützlich; ob es zutrifft, ist Eingabe.
-* **§ 11a Abs 2 Z 4:** Die 14 Tage beginnen mit der Verständigung. Entscheidend ist, wann der Widerspruch beim Versicherer einlangt. Fällt der letzte Tag auf einen Samstag, Sonntag oder Feiertag, genügt der nächste Werktag (§ 903 ABGB). Ein späterer Widerspruch kann ein Widerruf der Zustimmung sein: `offen`.
-* **§ 11a Abs 2 Z 5:** Daten, die der Versicherer auf erlaubtem Weg erfahren hat, muss er mitteilen. Nach einem Widerspruch (Art 21 DSGVO) kommt es auf eine Abwägung an: `offen`.
+* **§ 11a Abs 2 Z 4:** Die 14 Tage beginnen mit der Verständigung. Entscheidend ist, wann der Widerspruch beim Versicherer einlangt. Fällt der letzte Tag auf einen Samstag, Sonntag oder Feiertag, genügt der nächste Werktag (§ 903 ABGB). Ein späterer Widerspruch, der bis zum Tag der Abfrage einlangt, kann ein Widerruf der Zustimmung sein: `offen`. Kommt er erst nach der Abfrage, macht er sie nicht rückwirkend unerlaubt.
+* **§ 11a Abs 2 Z 5:** Daten, die der Versicherer auf erlaubtem Weg erfahren hat, muss er mitteilen. Unterlässt er das, nennt das Gesetz keine Folge: `offen`. Nach einem Widerspruch (Art 21 DSGVO) kommt es auf eine Abwägung an: `offen`.
 * **§ 11c Abs 1** nennt die Empfänger abschließend („nur an folgende Empfänger“). § 11d schließt andere private Gründe ausdrücklich aus.
 
 ## Zeitlicher Bereich
@@ -103,6 +103,8 @@ structure Zustimmung where
 structure Abfrage where
   /-- Für einen konkreten Versicherungsfall. -/
   konkreterFall : Bool
+  /-- Gefragt wird nur nach Diagnose, Art und Dauer der Behandlung, nicht nach mehr. -/
+  nurDiagnoseUndBehandlung : Bool
   /-- Tag, an dem der Betroffene verständigt wurde, mit Daten, Zweck und Belehrung über den Widerspruch. `none`: gar nicht oder unvollständig. -/
   verstaendigt : Option Datum
   /-- Tag, an dem sein Widerspruch beim Versicherer einlangte. -/
@@ -114,7 +116,7 @@ structure Abfrage where
 /-- **§ 11a Abs 2 Z 4:** Darf der Versicherer beim Arzt oder Spital nachfragen, ohne Zustimmung im Einzelfall?
     * @key p11a/abs2/z4 -/
 def darfNachfragen (z : Zustimmung) (a : Abfrage) (k : Fristkalender) : Wertung :=
-  if !a.konkreterFall || !z.eigeneErklaerung || !z.belehrt || z.widerrufen then .nein
+  if !a.konkreterFall || !a.nurDiagnoseUndBehandlung || !z.eigeneErklaerung || !z.belehrt || z.widerrufen then .nein
   else
     let frist : Wertung := match a.verstaendigt with
       | none => .nein
@@ -122,7 +124,7 @@ def darfNachfragen (z : Zustimmung) (a : Abfrage) (k : Fristkalender) : Wertung 
         let ende := v.plusTage 14
         let ohneWiderspruch : Wertung := match a.widerspruch with
           | none => .ja
-          | some w => if inFrist k ende w = .ja then .nein else .offen
+          | some w => if inFrist k ende w = .ja then .nein else if Datum.le w a.tag then .offen else .ja
         (inFrist k ende a.tag).nicht.und ohneWiderspruch
     (formErfuellt .geschrieben z.form).und frist
 
@@ -136,8 +138,8 @@ inductive Quelle where
   | dritte (einzelfall : Bool)
   /-- Z 4: Auskunft von Arzt oder Spital mit allgemeiner Zustimmung. -/
   | arzt (z : Zustimmung) (a : Abfrage)
-  /-- Z 5: sonst rechtmäßig bekannt geworden. `mitgeteilt`: Der Betroffene wurde informiert. `widersprochen`: Er hat widersprochen. -/
-  | bekannt (mitgeteilt widersprochen : Bool)
+  /-- Z 5: sonst bekannt geworden. `rechtmaessig`: auf erlaubte Weise. `mitgeteilt`: Der Betroffene wurde informiert. `widersprochen`: Er hat widersprochen. -/
+  | bekannt (rechtmaessig mitgeteilt widersprochen : Bool)
   deriving DecidableEq, Repr
 
 /-- **§ 11a Abs 2:** Ist das ein erlaubter Weg? Vor dem 25. Mai 2018: kein Ergebnis.
@@ -148,7 +150,7 @@ def erlaubterWeg (tag : Datum) (q : Quelle) (k : Fristkalender := argKalender) :
     | .befragung | .vorgelegt => .ja
     | .dritte einzelfall => Wertung.ofBool einzelfall
     | .arzt z a => darfNachfragen z a k
-    | .bekannt mitgeteilt widersprochen => if !mitgeteilt then .nein else if widersprochen then .offen else .ja)
+    | .bekannt rechtmaessig mitgeteilt widersprochen => if !rechtmaessig then .nein else if !mitgeteilt || widersprochen then .offen else .ja)
 
 /-! ## Direkte Abrechnung mit dem Spital (§ 11b) -/
 
@@ -166,13 +168,13 @@ inductive Angabe where
   | anderes
   deriving DecidableEq, Repr
 
-/-- **§ 11b Abs 1 Satz 1, Abs 2:** Darf der Versicherer diese Angabe beim Spital holen, ohne eigene Einwilligung? `auftrag`: Der Patient hat nach Belehrung die direkte Abrechnung beauftragt. `untersagt`: Er hat die Weitergabe inzwischen untersagt. `zurAbrechnung`: Es geht um die Abrechnung, sonst um die Zusage der Deckung.
+/-- **§ 11b Abs 1 Satz 1, Abs 2:** Darf der Versicherer diese Angabe beim Spital holen, ohne eigene Einwilligung? `krankheitskosten`: Es ist eine Krankheitskostenversicherung; nur für sie gilt § 11b. `auftrag`: Der Patient hat nach Belehrung die direkte Abrechnung beauftragt. `untersagt`: Er hat die Weitergabe inzwischen untersagt. `zurAbrechnung`: Es geht um die Abrechnung, sonst um die Zusage der Deckung.
     * @key p11b/abs1/satz1
     * @key p11b/abs2/satz1
     * @key p11b/abs2/z1
     * @key p11b/abs2/z2 -/
-def direktHolen (auftrag untersagt zurAbrechnung : Bool) (a : Angabe) : Bool :=
-  auftrag && !untersagt && (match a with
+def direktHolen (krankheitskosten auftrag untersagt zurAbrechnung : Bool) (a : Angabe) : Bool :=
+  krankheitskosten && auftrag && !untersagt && (match a with
     | .aufnahme => !zurAbrechnung
     | .leistungen | .dauer | .entlassung => zurAbrechnung
     | .anderes => false)
@@ -225,26 +227,28 @@ theorem versvg_gesundheitsdaten_zweck :
     darfVerwenden ⟨2018, 5, 25⟩ .anspruch .ja false = some .ja ∧ darfVerwenden ⟨2018, 5, 24⟩ .anspruch .ja false = none := by
   decide
 
-/-- **Fragen und Unterlagen sind immer erlaubt,** Auskünfte Dritter nur mit Einwilligung für den einen Fall. Was der Versicherer sonst erfährt, muss er mitteilen. -/
+/-- **Fragen und Unterlagen sind immer erlaubt,** Auskünfte Dritter nur mit Einwilligung für den einen Fall. Was der Versicherer sonst auf erlaubte Weise erfährt, muss er mitteilen; was gilt, wenn er das versäumt, sagt das Gesetz nicht. -/
 theorem versvg_gesundheitsdaten_quelle :
     let t : Datum := ⟨2026, 1, 1⟩
     erlaubterWeg t .befragung = some .ja ∧ erlaubterWeg t .vorgelegt = some .ja ∧
     erlaubterWeg t (.dritte true) = some .ja ∧ erlaubterWeg t (.dritte false) = some .nein ∧
-    erlaubterWeg t (.bekannt true false) = some .ja ∧ erlaubterWeg t (.bekannt false false) = some .nein ∧
-    erlaubterWeg t (.bekannt true true) = some .offen ∧
+    erlaubterWeg t (.bekannt true true false) = some .ja ∧ erlaubterWeg t (.bekannt true false false) = some .offen ∧
+    erlaubterWeg t (.bekannt true true true) = some .offen ∧ erlaubterWeg t (.bekannt false true false) = some .nein ∧
     erlaubterWeg ⟨2018, 5, 25⟩ .befragung = some .ja ∧ erlaubterWeg ⟨2018, 5, 24⟩ .befragung = none := by
   decide
 
-/-- **Verständigt am 2. November 2026: Der Versicherer darf den Arzt erst ab dem 17. November fragen,** und nur, wenn bis zum 16. kein Widerspruch da war. Ohne eigene Zustimmung oder ohne Ankündigung darf er es gar nicht. -/
+/-- **Verständigt am 2. November 2026: Der Versicherer darf den Arzt erst ab dem 17. November fragen,** und nur, wenn bis zum 16. kein Widerspruch da war. Ein Widerspruch am Tag nach der Abfrage ändert an ihr nichts mehr. Ohne eigene Zustimmung, ohne Ankündigung oder für mehr als Diagnose, Art und Dauer der Behandlung darf er es gar nicht. -/
 theorem versvg_arztauskunft :
     let t : Datum := ⟨2026, 11, 17⟩; let z : Zustimmung := ⟨true, .text true, true, false⟩
-    let a : Abfrage := ⟨true, some ⟨2026, 11, 2⟩, none, t⟩
+    let a : Abfrage := ⟨true, true, some ⟨2026, 11, 2⟩, none, t⟩
     erlaubterWeg t (.arzt z a) = some .ja ∧
+    erlaubterWeg t (.arzt z { a with nurDiagnoseUndBehandlung := false }) = some .nein ∧
     erlaubterWeg t (.arzt z { a with tag := ⟨2026, 11, 16⟩ }) = some .nein ∧
     erlaubterWeg t (.arzt z { a with verstaendigt := some ⟨2026, 11, 3⟩ }) = some .nein ∧
     erlaubterWeg t (.arzt z { a with verstaendigt := some ⟨2026, 11, 3⟩, tag := ⟨2026, 11, 18⟩ }) = some .ja ∧
     erlaubterWeg t (.arzt z { a with widerspruch := some ⟨2026, 11, 16⟩ }) = some .nein ∧
     erlaubterWeg t (.arzt z { a with widerspruch := some ⟨2026, 11, 17⟩ }) = some .offen ∧
+    erlaubterWeg t (.arzt z { a with widerspruch := some ⟨2026, 11, 18⟩ }) = some .ja ∧
     erlaubterWeg t (.arzt z { a with verstaendigt := none }) = some .nein ∧
     erlaubterWeg t (.arzt z { a with konkreterFall := false }) = some .nein ∧
     erlaubterWeg t (.arzt { z with eigeneErklaerung := false } a) = some .nein ∧
@@ -253,13 +257,14 @@ theorem versvg_arztauskunft :
     erlaubterWeg t (.arzt { z with form := .muendlich } a) = some .nein := by
   decide +kernel
 
-/-- **Für die Zusage nur der Grund der Aufnahme, für die Abrechnung nur die Behandlung.** Ohne Auftrag oder nach einem Nein gibt es nichts, und nie frühere Krankheiten. -/
+/-- **Für die Zusage nur der Grund der Aufnahme, für die Abrechnung nur die Behandlung.** Ohne Auftrag oder nach einem Nein gibt es nichts, und nie frühere Krankheiten. In der Unfall- oder Lebensversicherung gilt diese Regel nicht. -/
 theorem versvg_direktverrechnung :
-    direktHolen true false false .aufnahme = true ∧ direktHolen true false false .leistungen = false ∧
-    direktHolen true false true .leistungen = true ∧ direktHolen true false true .dauer = true ∧
-    direktHolen true false true .entlassung = true ∧ direktHolen true false true .aufnahme = false ∧
-    direktHolen true false true .anderes = false ∧ direktHolen true false false .anderes = false ∧
-    direktHolen false false false .aufnahme = false ∧ direktHolen true true false .aufnahme = false := by decide
+    direktHolen true true false false .aufnahme = true ∧ direktHolen true true false false .leistungen = false ∧
+    direktHolen true true false true .leistungen = true ∧ direktHolen true true false true .dauer = true ∧
+    direktHolen true true false true .entlassung = true ∧ direktHolen true true false true .aufnahme = false ∧
+    direktHolen true true false true .anderes = false ∧ direktHolen true true false false .anderes = false ∧
+    direktHolen true false false false .aufnahme = false ∧ direktHolen true true true false .aufnahme = false ∧
+    direktHolen false true false false .aufnahme = false := by decide
 
 /-- **An den Arbeitgeber geht nichts ohne Zustimmung,** an einen anderen Versicherer nur, wenn er am selben Fall mitwirkt. -/
 theorem versvg_weitergabe :

@@ -6,9 +6,9 @@ import AustrianLawLean.ZPO.Prozessfaehigkeit
 
 Fassung: RIS, Versicherungsvertragsgesetz (Gesetzesnummer `10001979`), geltende Fassung am 26. Dezember 2026, CC BY 4.0. § 1 (`NOR12026414`), § 1a (`NOR12037657`), § 1c (`NOR40168839`), § 1d (`NOR40144624`), § 2 (`NOR12037658`).
 
-Wer ein Antragsformular unterschreibt, ist noch nicht versichert. Der Vertrag entsteht erst, wenn der Versicherer annimmt.
+Wer ein Antragsformular des Versicherers unterschreibt, ist noch nicht versichert. Der Vertrag entsteht erst, wenn der Versicherer annimmt.
 
-* **Das muss der Versicherer sagen.** Kann er den Hinweis nicht beweisen, ist man ab dem Antrag versichert, bis der Vertrag zustande kommt oder die Bindung endet.
+* **Das muss der Versicherer sagen.** Kann er den Hinweis nicht beweisen, ist man ab dem Antrag versichert, bis der Vertrag zustande kommt oder die Bindung endet. Das gilt nur für Anträge auf seinem Formular.
 * **An das Formular ist man höchstens sechs Wochen gebunden,** außer man hat eine längere Frist wirklich ausgehandelt.
 * **Gleicher Preis für Frauen und Männer** (§ 1c).
 * **Eine Behinderung ist kein Grund für ein Nein,** wenn sich das Risiko versichern lässt, notfalls mit Zuschlag oder Ausschluss (§ 1d).
@@ -27,12 +27,13 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 1 bis 2 (Justiz), dazu Suche in d
 * **OGH 7 Ob 131/25b** (`ECLI:AT:OGH0002:2026:0070OB00131.25B.0225.000`, Krankenversicherung bei Multipler Sklerose): Bleibt durch Zuschlag, Ausschluss oder geringere Leistung »ein versicherbares Risiko«, muss der Versicherer diesen Vertrag anbieten, »wenn der so gestaltete Vertrag den Bedürfnissen der Klägerin entspräche«. Das Erstgericht musste das neu prüfen.
 * **OGH RS0080181** (`ECLI:AT:OGH0002:1967:RS0080181`): Leistungsfrei ist der Versicherer auch, wenn der Kunde vom Schaden erst »in der Zeit zwischen seiner Antragstellung und der Annahme des Antrages erfährt«.
 * **OGH RS0080212** (`ECLI:AT:OGH0002:1977:RS0080212`): Wusste auch der Versicherer vom Schaden, bleibt er leistungsfrei, »jedoch gebührt ihm keine Prämie«. **OGH RS0080199** (`ECLI:AT:OGH0002:1967:RS0080199`): Er kann später auf die Leistungsfreiheit verzichten.
+* **OGH 7 Ob 168/23s** (`ECLI:AT:OGH0002:2024:0070OB00168.23S.0417.000`): Die Ansicht, die Regel sei absolut zwingend, ist seit 7 Ob 5/89 aufgegeben. Mehr unter ‚Spannungen‘.
 
 **Materialien:** 1553 BlgNR XVIII. GP zu § 1a: Für den Sofortschutz ist ein Teil der vereinbarten Prämie zu zahlen, nicht der teurere Tarif für kurze Verträge. 2005 BlgNR XXIV. GP zu § 1d: Krankheit und Behinderung sind zu unterscheiden.
 
 ## Befunde
 
-* **Ein fehlender Beleg bringt Schutz** (`versvg_sofortschutz`): Brennt es drei Wochen nach dem Antrag, zahlt der Versicherer, wenn er den Hinweis nicht beweisen kann.
+* **Ein fehlender Beleg bringt Schutz** (`versvg_sofortschutz`): Brennt es drei Wochen nach dem Antrag, zahlt der Versicherer, wenn der Antrag auf seinem Formular stand und er den Hinweis nicht beweisen kann. Ein selbst geschriebener Antrag bringt diesen Schutz nicht.
 * **Mehr als sechs Wochen helfen auch dem Kunden nicht** (`versvg_bindung`, `versvg_sofortschutz`): Mit der Bindung endet auch der Sofortschutz.
 * **Der Tag des Antrags selbst ist offen** (`versvg_sofortschutz`): Es kommt auf die Uhrzeit an.
 * **Ablehnen darf der Versicherer erst, wenn auch Zuschlag und Ausschluss nichts nützen** (`versvg_behinderung`).
@@ -45,9 +46,9 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 1 bis 2 (Justiz), dazu Suche in d
 
 **Wortlaut:** § 2 Abs 2 Satz 2: „Weiß der Versicherungsnehmer beim Abschluß des Vertrages, daß der Versicherungsfall schon eingetreten ist, so ist der Versicherer von der Verpflichtung zur Leistung frei.“ (`NOR12037658`)
 
-**Rechtsprechung:** Ältere Linie, **OGH RS0080155** (`ECLI:AT:OGH0002:1964:RS0080155`): Die Regel ist »nach ihrem Wortlaut absolut zwingend«. Jüngere Linie, **OGH RS0080215** (`ECLI:AT:OGH0002:1989:RS0080215`): Sie »ist grundsätzlich abdingbar«, stillschweigend schon dann, wenn beide vom Schaden wissen; **OGH RS0108998** (`ECLI:AT:OGH0002:1997:RS0108998`): ebenso, wenn der Schaden nach dem Antrag eintritt und der Versicherer rückwirkend auf den Tag des Antrags annimmt.
+**Rechtsprechung:** Ältere Linie, **OGH RS0080155** (`ECLI:AT:OGH0002:1964:RS0080155`): Die Regel ist »nach ihrem Wortlaut absolut zwingend«. Dazu passt **OGH RS0080212** (`ECLI:AT:OGH0002:1977:RS0080212`): Wussten beide vom Schaden, zahlt der Versicherer nicht und bekommt keine Prämie. Jüngere Linie, **OGH RS0080215** (`ECLI:AT:OGH0002:1989:RS0080215`): Sie »ist grundsätzlich abdingbar«, stillschweigend schon dann, wenn beide vom Schaden wissen; **OGH RS0108998** (`ECLI:AT:OGH0002:1997:RS0108998`): ebenso, wenn der Schaden nach dem Antrag eintritt und der Versicherer rückwirkend auf den Tag des Antrags annimmt. **OGH 7 Ob 168/23s** (`ECLI:AT:OGH0002:2024:0070OB00168.23S.0417.000`): Die ältere Ansicht »wurde mit der Entscheidung 7 Ob 5/89 aufgegeben«. Gedeckt ist nach ständiger Rechtsprechung ein Schaden nach dem Antrag, den der Versicherer vor der Annahme kannte. Wussten beide schon beim Abschluss vom Schaden, berichtet die Entscheidung als herrschende Lehre: keine Leistung und keine Prämie; entscheiden musste sie das nicht.
 
-**Modell:** `leistungsfrei` nimmt die Sicht als Eingabe. `versvg_rueckwaerts` zeigt drei Fälle, in denen die Linien auseinandergehen. § 15a nennt § 2 nicht (`VersVG.Form`).
+**Modell:** `leistungsfrei` und `praemieRueckwaerts` nehmen dieselbe Sicht als Eingabe. Nach der jüngeren Linie ist der Fall `offen`, dass der Schaden schon vor dem Antrag da war und beide davon wussten: RS0080215 spricht für die Leistung, die herrschende Lehre dagegen. `versvg_rueckwaerts` zeigt, wo die Linien auseinandergehen. § 15a nennt § 2 nicht (`VersVG.Form`).
 
 ## Auslegung
 
@@ -57,7 +58,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 1 bis 2 (Justiz), dazu Suche in d
 * **§ 1a Abs 2, Prämie:** Tag für Tag anteilig, auf ganze Cent abgerundet; die Rundung ist eine Annahme.
 * **§ 1d Abs 1:** Ob ein Risiko versicherbar ist, ist Eingabe; laut 7 Ob 131/25b ist das Wort ‚unversicherbar‘ eng zu verstehen.
 * **§ 1d Abs 3:** Fehlen Daten, muss der Versicherer die Gefahr nur dann medizinisch begründen, wenn der Kunde es verlangt.
-* **§ 2 Abs 2 Satz 1** betrifft nur das Wissen, dass nichts mehr passieren kann. Ob der Versicherer eine Prämie bekommt, wenn der Kunde vom Schaden wusste, sagt das Gesetz seit 1995 nicht mehr.
+* **§ 2 Abs 2 Satz 1** betrifft nur das Wissen, dass nichts mehr passieren kann. Ob der Versicherer eine Prämie bekommt, wenn der Kunde vom Schaden wusste, sagt das Gesetz seit 1995 nicht mehr. Wussten beide davon, hängt es an der Sicht (`Sicht`): Zahlt der Versicherer nicht, bekommt er auch keine Prämie; zahlt er, regelt § 2 die Prämie nicht.
 * **§ 2 Abs 3:** Es zählt das Wissen des Vertreters und das des Vertretenen; das schlimmere entscheidet.
 
 ## Zeitlicher Bereich
@@ -76,7 +77,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 1 bis 2 (Justiz), dazu Suche in d
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 1a, 1c, 1d, 2 VersVG (Bindung an den Antrag, Sofortschutz ohne Hinweis, Geschlecht, Behinderung, Rückwärtsversicherung), OGH 7 Ob 131/25b, RS0120640, RS0080215 | `versvg_leistung`, `versvg_bindung`, `versvg_sofortschutz`, `versvg_sofortschutz_praemie`, `versvg_geschlecht`, `versvg_behinderung`, `versvg_zuschlag`, `versvg_offenlegung`, `versvg_rueckwaerts`, `versvg_rueckwaerts_wissen`, `versvg_rueckwaerts_praemie`
+-- Modultabelle: §§ 1, 1a, 1c, 1d, 2 VersVG (Bindung an den Antrag, Sofortschutz ohne Hinweis, Geschlecht, Behinderung, Rückwärtsversicherung), OGH 7 Ob 131/25b, 7 Ob 168/23s, RS0120640, RS0080215 | `versvg_leistung`, `versvg_bindung`, `versvg_sofortschutz`, `versvg_sofortschutz_praemie`, `versvg_geschlecht`, `versvg_behinderung`, `versvg_zuschlag`, `versvg_offenlegung`, `versvg_rueckwaerts`, `versvg_rueckwaerts_wissen`, `versvg_rueckwaerts_praemie`
 
 namespace AustrianLawLean.VersVG.Abschluss
 
@@ -123,8 +124,10 @@ def gebunden (formblatt : Bool) (ausgehandelt : Wertung) (antrag vereinbartBis t
         | .nein => lang.und kurz
         | .offen => lang.und (kurz.oder .offen))
 
-/-- Ein Antrag auf dem Formular des Versicherers. -/
+/-- Ein Antrag an den Versicherer. -/
 structure Antrag where
+  /-- Der Antrag steht auf einem Formular, das der Versicherer verwendet. Nur dann gilt § 1a Abs 2. -/
+  formblatt : Bool
   /-- Der Versicherer kann beweisen, dass er hingewiesen hat: Schutz erst mit der Polizze oder der Annahme. -/
   hinweisBewiesen : Bool
   /-- Es wurde ohnehin vorläufige Deckung vereinbart. -/
@@ -156,7 +159,7 @@ def sofortschutz (a : Antrag) (gebundenAmTag : Wertung) (tag : Datum) : Option W
         if Datum.lt v tag then .nein
         else if v = tag then .offen
         else gebundenAmTag.oder .offen
-    some (if a.hinweisBewiesen || a.vorlaeufigeDeckung then .nein
+    some (if !a.formblatt || a.hinweisBewiesen || a.vorlaeufigeDeckung then .nein
       else (a.nieVersichert.nicht.und a.treuUndGlauben.nicht).und (ab.und bis))
 
 /-- **§ 1a Abs 2 Satz 4:** Prämie für den Sofortschutz in Cent, aus der vereinbarten Jahresprämie.
@@ -171,7 +174,9 @@ inductive Klausel where
   | nachGeschlecht
   /-- Keine Leistung für eine Geschlechtsangleichung. `behandlungNoetig`: Krankheitswert und medizinisch notwendig. -/
   | ohneAngleichung (behandlungNoetig : Bool)
-  /-- Eine Regel, die für alle gleich gilt, wie die Frist für kosmetische Operationen in OGH RS0133175. -/
+  /-- Kosten einer kosmetischen Operation nach einem Unfall nur binnen zweier Jahre (OGH RS0133175). -/
+  | fristKosmetischeOperation
+  /-- Eine andere Regel, die für alle gleich gilt, aber ein Geschlecht stärker treffen kann. -/
   | fuerAlleGleich
   deriving DecidableEq, Repr
 
@@ -182,7 +187,8 @@ def geschlechtVerboten (vertrag : Datum) (kollektiv : Wertung) : Klausel → Opt
     else some (kollektiv.nicht.und (match k with
       | .nachGeschlecht => .ja
       | .ohneAngleichung noetig => if noetig then .ja else .offen
-      | .fuerAlleGleich => .nein))
+      | .fristKosmetischeOperation => .nein
+      | .fuerAlleGleich => .offen))
 
 /-- **§ 1d Abs 1, 4 mit OGH 7 Ob 131/25b:** Darf der Versicherer ablehnen? `wegenBehinderung`: Die Behinderung ist der Grund. `versicherbar`: Das Risiko lässt sich ohne Weiteres versichern. `mitMassnahmen`: mit Zuschlag, Ausschluss, Wartefrist oder geringerer Leistung. `brauchbar`: Dieser Vertrag entspricht noch dem Bedarf des Kunden. Entscheidungen vor 2013: kein Ergebnis.
     * @key p1d/abs1
@@ -191,7 +197,7 @@ def ablehnungErlaubt (tag : Datum) (wegenBehinderung versicherbar mitMassnahmen 
   if Datum.lt tag ⟨2013, 1, 1⟩ then none
   else some (wegenBehinderung.und (versicherbar.oder (mitMassnahmen.und brauchbar))).nicht
 
-/-- **§ 1d Abs 2:** Darf der Versicherer diesen Zuschlag verlangen? `bestimmend`: Die Gesundheit bestimmt in diesem Zweig das Risiko. `wesentlich`: Der Zustand dieser Person erhöht die Gefahr wesentlich. `errechnet`: Zuschlag nach der Risikokalkulation, in Cent. Verträge vor 2013: kein Ergebnis.
+/-- **§ 1d Abs 2:** Darf der Versicherer diesen Zuschlag von einer Person mit Behinderung verlangen (oder von einer, die ihr nach Abs 4 gleichsteht)? Für andere Personen sagt die Funktion nichts. `bestimmend`: Die Gesundheit bestimmt in diesem Zweig das Risiko. `wesentlich`: Der Zustand dieser Person erhöht die Gefahr wesentlich. `errechnet`: Zuschlag nach der Risikokalkulation, in Cent. Verträge vor 2013: kein Ergebnis.
     * @key p1d/abs2/satz1
     * @key p1d/abs2/satz2 -/
 def zuschlagErlaubt (vertrag : Datum) (bestimmend wesentlich : Wertung) (verlangt errechnet : Nat) : Option Wertung :=
@@ -226,9 +232,9 @@ def offengelegt (b : Begruendung) : Bool :=
 inductive Wissen where
   /-- Gar nicht vor dem Abschluss. -/
   | nichts
-  /-- Nach dem Antrag, vor der Annahme. -/
+  /-- Nach dem Antrag, vor der Annahme; auch der Schaden ist erst nach dem Antrag eingetreten. -/
   | nachAntrag
-  /-- Schon beim Antrag. -/
+  /-- Schon beim Antrag, oder der Schaden lag vor dem Antrag und er erfuhr davon vor der Annahme. -/
   | beimAntrag
   deriving DecidableEq, Repr
 
@@ -243,7 +249,7 @@ def wissenMitVertreter : Wissen → Wissen → Wissen
 inductive Sicht where
   /-- Ja (jüngere Linie, OGH RS0080215, RS0108998). -/
   | abdingbar
-  /-- Nein (ältere Linie, OGH RS0080155). -/
+  /-- Nein (ältere Linie, OGH RS0080155, seit 7 Ob 5/89 aufgegeben). -/
   | zwingend
   deriving DecidableEq, Repr
 
@@ -259,22 +265,25 @@ structure Rueckwaerts where
   verzichtet : Bool
   deriving DecidableEq, Repr
 
-/-- **§ 2 Abs 2 Satz 2:** Der Schaden war beim Abschluss schon eingetreten. Muss der Versicherer nicht zahlen?
+/-- **§ 2 Abs 2 Satz 2:** Der Schaden war beim Abschluss schon eingetreten. Ist der Versicherer frei? `offen`: Der Schaden lag vor dem Antrag und beide wussten es (siehe ‚Spannungen‘).
     * @key p2/abs1
     * @key p2/abs2/satz2 -/
-def leistungsfrei (s : Sicht) (w : Wissen) (r : Rueckwaerts) : Bool :=
-  if w = .nichts || r.verzichtet then false
+def leistungsfrei (s : Sicht) (w : Wissen) (r : Rueckwaerts) : Wertung :=
+  if w = .nichts || r.verzichtet then .nein
   else match s with
-    | .zwingend => true
-    | .abdingbar => !(r.ausdruecklich || r.versichererWusste || (w = .nachAntrag && r.aufAntragstag))
+    | .zwingend => .ja
+    | .abdingbar =>
+      if r.ausdruecklich || (w = .nachAntrag && (r.versichererWusste || r.aufAntragstag)) then .nein
+      else if r.versichererWusste then .offen
+      else .ja
 
-/-- **§ 2 Abs 2:** Bekommt der Versicherer die Prämie? `nichtsMehrMoeglich`: Er wusste beim Abschluss, dass kein Schaden mehr eintreten kann. `kundeWusste`, `versichererWusste`: vom schon eingetretenen Schaden. Verträge vor dem 6. April 1959: kein Ergebnis.
+/-- **§ 2 Abs 2:** Bekommt der Versicherer die Prämie? `nichtsMehrMoeglich`: Er wusste beim Abschluss, dass kein Schaden mehr eintreten kann. `kundeWusste`, `versichererWusste`: vom schon eingetretenen Schaden; wussten es beide, entscheidet dieselbe Sicht wie bei `leistungsfrei`. Verträge vor dem 6. April 1959: kein Ergebnis.
     * @key p2/abs2/satz1 -/
-def praemieRueckwaerts (vertrag : Datum) (nichtsMehrMoeglich kundeWusste versichererWusste : Bool) : Option Ausgang :=
+def praemieRueckwaerts (s : Sicht) (vertrag : Datum) (nichtsMehrMoeglich kundeWusste versichererWusste : Bool) : Option Ausgang :=
   if Datum.lt vertrag ⟨1959, 4, 6⟩ then none
   else some (if nichtsMehrMoeglich then .ausgeschlossen
     else if !kundeWusste then .besteht
-    else if versichererWusste then .ausgeschlossen
+    else if versichererWusste then (if s = .zwingend then .ausgeschlossen else .nichtGeregelt)
     else if Datum.lt vertrag ⟨1995, 1, 1⟩ then .besteht
     else .nichtGeregelt)
 
@@ -303,10 +312,11 @@ theorem versvg_bindung :
     gebunden true .nein ⟨1994, 12, 31⟩ ⟨1995, 6, 1⟩ ⟨1995, 1, 5⟩ = none := by
   decide +kernel
 
-/-- **Ohne bewiesenen Hinweis ist man ab dem Antrag geschützt,** am Tag des Zugangs selbst je nach Uhrzeit. Mit dem Vertrag oder mit dem Ende der Bindung ist es vorbei. Ein beantragter späterer Beginn verschiebt den Schutz. -/
+/-- **Ohne bewiesenen Hinweis ist man ab dem Antrag auf dem Formular des Versicherers geschützt,** am Tag des Zugangs selbst je nach Uhrzeit. Mit dem Vertrag oder mit dem Ende der Bindung ist es vorbei. Ein beantragter späterer Beginn verschiebt den Schutz. -/
 theorem versvg_sofortschutz :
-    let a : Antrag := ⟨false, false, .nein, ⟨2026, 11, 2⟩, none, none, .nein⟩
+    let a : Antrag := ⟨true, false, false, .nein, ⟨2026, 11, 2⟩, none, none, .nein⟩
     sofortschutz a .ja ⟨2026, 11, 1⟩ = some .nein ∧
+    sofortschutz { a with formblatt := false } .ja ⟨2026, 11, 3⟩ = some .nein ∧
     sofortschutz a .ja ⟨2026, 11, 2⟩ = some .offen ∧
     sofortschutz a .ja ⟨2026, 11, 3⟩ = some .ja ∧
     sofortschutz a .nein ⟨2026, 12, 15⟩ = some .nein ∧
@@ -329,14 +339,15 @@ theorem versvg_sofortschutz :
 theorem versvg_sofortschutz_praemie :
     praemieSofortschutz 36500 30 = 3000 ∧ praemieSofortschutz 36500 0 = 0 ∧ praemieSofortschutz 20000 21 = 1150 := by decide
 
-/-- **Frauen und Männer zahlen gleich viel.** Auch der Ausschluss einer nötigen Geschlechtsangleichung ist verboten, eine für alle gleiche Frist nicht. -/
+/-- **Frauen und Männer zahlen gleich viel.** Auch der Ausschluss einer nötigen Geschlechtsangleichung ist verboten, die Frist für kosmetische Operationen nicht. Bei anderen Regeln, die für alle gleich gelten, kommt es darauf an, ob sie ein Geschlecht mittelbar benachteiligen: offen. -/
 theorem versvg_geschlecht :
     let t : Datum := ⟨2026, 1, 1⟩
     geschlechtVerboten t .nein .nachGeschlecht = some .ja ∧
     geschlechtVerboten t .ja .nachGeschlecht = some .nein ∧
     geschlechtVerboten t .nein (.ohneAngleichung true) = some .ja ∧
     geschlechtVerboten t .nein (.ohneAngleichung false) = some .offen ∧
-    geschlechtVerboten t .nein .fuerAlleGleich = some .nein ∧
+    geschlechtVerboten t .nein .fristKosmetischeOperation = some .nein ∧
+    geschlechtVerboten t .nein .fuerAlleGleich = some .offen ∧ geschlechtVerboten t .ja .fuerAlleGleich = some .nein ∧
     geschlechtVerboten ⟨2012, 12, 21⟩ .nein .nachGeschlecht = some .ja ∧
     geschlechtVerboten ⟨2012, 12, 20⟩ .nein .nachGeschlecht = none := by
   decide
@@ -373,19 +384,21 @@ theorem versvg_offenlegung :
     offengelegt ⟨true, true, false, false, false⟩ = false ∧ offengelegt ⟨false, true, false, false, true⟩ = false := by
   decide
 
-/-- **Wer vom Schaden weiß, bekommt nichts.** Nach der jüngeren Rechtsprechung anders, wenn das so vereinbart ist, wenn beide es wussten oder wenn der Versicherer rückwirkend auf den Tag des Antrags annimmt und man erst danach vom Schaden erfuhr. -/
+/-- **Wer vom Schaden weiß, bekommt nichts.** Nach der jüngeren Rechtsprechung anders, wenn das so vereinbart ist, oder wenn der Schaden erst nach dem Antrag eintrat und der Versicherer davon wusste oder rückwirkend auf den Tag des Antrags annahm. Lag der Schaden schon vor dem Antrag und wussten es beide, ist es offen. -/
 theorem versvg_rueckwaerts :
     let r : Rueckwaerts := ⟨false, false, false, false⟩
-    leistungsfrei .abdingbar .nichts r = false ∧ leistungsfrei .zwingend .nichts r = false ∧
-    leistungsfrei .abdingbar .beimAntrag r = true ∧ leistungsfrei .abdingbar .nachAntrag r = true ∧
-    leistungsfrei .abdingbar .beimAntrag { r with ausdruecklich := true } = false ∧
-    leistungsfrei .zwingend .beimAntrag { r with ausdruecklich := true } = true ∧
-    leistungsfrei .abdingbar .beimAntrag { r with versichererWusste := true } = false ∧
-    leistungsfrei .zwingend .beimAntrag { r with versichererWusste := true } = true ∧
-    leistungsfrei .abdingbar .nachAntrag { r with aufAntragstag := true } = false ∧
-    leistungsfrei .zwingend .nachAntrag { r with aufAntragstag := true } = true ∧
-    leistungsfrei .abdingbar .beimAntrag { r with aufAntragstag := true } = true ∧
-    leistungsfrei .zwingend .beimAntrag { r with verzichtet := true } = false := by
+    leistungsfrei .abdingbar .nichts r = .nein ∧ leistungsfrei .zwingend .nichts r = .nein ∧
+    leistungsfrei .abdingbar .beimAntrag r = .ja ∧ leistungsfrei .abdingbar .nachAntrag r = .ja ∧
+    leistungsfrei .abdingbar .beimAntrag { r with ausdruecklich := true } = .nein ∧
+    leistungsfrei .zwingend .beimAntrag { r with ausdruecklich := true } = .ja ∧
+    leistungsfrei .abdingbar .beimAntrag { r with versichererWusste := true } = .offen ∧
+    leistungsfrei .abdingbar .nachAntrag { r with versichererWusste := true } = .nein ∧
+    leistungsfrei .abdingbar .beimAntrag { r with versichererWusste := true, ausdruecklich := true } = .nein ∧
+    leistungsfrei .zwingend .beimAntrag { r with versichererWusste := true } = .ja ∧
+    leistungsfrei .abdingbar .nachAntrag { r with aufAntragstag := true } = .nein ∧
+    leistungsfrei .zwingend .nachAntrag { r with aufAntragstag := true } = .ja ∧
+    leistungsfrei .abdingbar .beimAntrag { r with aufAntragstag := true } = .ja ∧
+    leistungsfrei .zwingend .beimAntrag { r with verzichtet := true } = .nein := by
   decide
 
 /-- **Ein ahnungsloser Vertreter hilft nicht,** wenn der Vertretene vom Schaden wusste, und umgekehrt. -/
@@ -395,15 +408,17 @@ theorem versvg_rueckwaerts_wissen :
     wissenMitVertreter .nachAntrag .nichts = .nachAntrag ∧ wissenMitVertreter .nichts .nichts = .nichts := by
   decide
 
-/-- **Keine Prämie für ein Risiko, von dem der Versicherer weiß, dass es nicht mehr eintreten kann.** Wusste nur der Kunde vom Schaden, war die Prämie bis Ende 1994 zu zahlen; seither sagt § 2 dazu nichts. -/
+/-- **Keine Prämie für ein Risiko, von dem der Versicherer weiß, dass es nicht mehr eintreten kann.** Wusste nur der Kunde vom Schaden, war die Prämie bis Ende 1994 zu zahlen; seither sagt § 2 dazu nichts. Wussten es beide, gibt es nach der älteren Ansicht weder Leistung noch Prämie; nach der jüngeren ist die Prämie nicht geregelt. -/
 theorem versvg_rueckwaerts_praemie :
-    praemieRueckwaerts ⟨2026, 1, 1⟩ true false false = some .ausgeschlossen ∧
-    praemieRueckwaerts ⟨2026, 1, 1⟩ false false false = some .besteht ∧
-    praemieRueckwaerts ⟨2026, 1, 1⟩ false true true = some .ausgeschlossen ∧
-    praemieRueckwaerts ⟨1995, 1, 1⟩ false true false = some .nichtGeregelt ∧
-    praemieRueckwaerts ⟨1994, 12, 31⟩ false true false = some .besteht ∧
-    praemieRueckwaerts ⟨1959, 4, 6⟩ false false false = some .besteht ∧
-    praemieRueckwaerts ⟨1959, 4, 5⟩ false false false = none := by
+    praemieRueckwaerts .abdingbar ⟨2026, 1, 1⟩ true false false = some .ausgeschlossen ∧
+    praemieRueckwaerts .abdingbar ⟨2026, 1, 1⟩ false false false = some .besteht ∧
+    praemieRueckwaerts .zwingend ⟨2026, 1, 1⟩ false true true = some .ausgeschlossen ∧
+    praemieRueckwaerts .abdingbar ⟨2026, 1, 1⟩ false true true = some .nichtGeregelt ∧
+    praemieRueckwaerts .zwingend ⟨1995, 1, 1⟩ false true false = some .nichtGeregelt ∧
+    praemieRueckwaerts .abdingbar ⟨1995, 1, 1⟩ false true false = some .nichtGeregelt ∧
+    praemieRueckwaerts .abdingbar ⟨1994, 12, 31⟩ false true false = some .besteht ∧
+    praemieRueckwaerts .abdingbar ⟨1959, 4, 6⟩ false false false = some .besteht ∧
+    praemieRueckwaerts .abdingbar ⟨1959, 4, 5⟩ false false false = none := by
   decide
 
 end AustrianLawLean.VersVG.Abschluss

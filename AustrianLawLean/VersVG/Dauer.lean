@@ -30,7 +30,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 7, 9, 13, 14, 15 (Justiz), dazu S
 
 ## Auslegung
 
-* **§ 7** gilt nur, wenn der Vertrag nichts anderes sagt; § 15a nennt ihn nicht. Nennt der Vertrag eigene Uhrzeiten, gelten diese (`eigeneUhrzeit`). Ein „mehrere Monate“ umfassender Zeitraum ist auch ein Jahr. Mittag ist 12 Uhr.
+* **§ 7** gilt nur, wenn der Vertrag nichts anderes sagt; § 15a nennt ihn nicht. Nennt der Vertrag eigene Uhrzeiten oder einen eigenen ersten Tag, wie oft bei einer Reiseversicherung, gilt das (`eigeneRegel`, kein Ergebnis). Ein „mehrere Monate“ umfassender Zeitraum ist auch ein Jahr. Mittag ist 12 Uhr.
 * **§ 9:** Ist die Prämie für mehr als ein Jahr berechnet, etwa als Einmalprämie, bleibt es bei einem Jahr.
 * **§ 13:** Der Monat läuft von selbst ab; ein Wochenende am Ende verlängert ihn nicht. Nach § 311 VAG 2016 (`NOR40169233`) erlöschen Lebensversicherungen und verwandte Zweige (Anlage A Z 19 bis 22) schon mit der Eröffnung. Für Konkurse vor 2016 ist das Aufsichtsrecht hier nicht gelesen: dort `offen`.
 * **§ 14 und § 25b Abs 2 IO:** § 25b Abs 2 IO verbietet Klauseln, die einen Vertrag wegen der Insolvenz auflösen (`IO.Vertragserfuellung`). § 14 erlaubt eine Kündigung und wurde 2010 an die neuen Begriffe angepasst, aber nicht gestrichen. Welche Regel vorgeht, hat keine gefundene Entscheidung geklärt: seit Juli 2010 `offen`. Bei der Zwangsverwaltung stellt sich die Frage nicht.
@@ -58,11 +58,11 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Mittag und Periode (§§ 7, 9) -/
 
-/-- **§ 7:** Besteht am Tag `tag` zur Uhrzeit `stunde` (0 bis 23) Schutz? `letzter`: letzter Tag der Dauer. `none`: Der Vertrag nennt eigene Uhrzeiten (`eigeneUhrzeit`) oder ist älter als das Gesetz.
+/-- **§ 7:** Besteht am Tag `tag` zur Uhrzeit `stunde` (0 bis 23) Schutz? `letzter`: letzter Tag der Dauer. `none`: Der Vertrag bestimmt den Beginn oder das Ende selbst (`eigeneRegel`), etwa mit einem späteren ersten Tag oder mit Uhrzeiten, oder er ist älter als das Gesetz.
     * @key p7/t1/satz1
     * @key p7/t1/satz2 -/
-def geschuetzt (eigeneUhrzeit : Bool) (abschluss letzter tag : Datum) (stunde : Nat) : Option Bool :=
-  if eigeneUhrzeit || Datum.lt abschluss ⟨1959, 4, 6⟩ then none
+def geschuetzt (eigeneRegel : Bool) (abschluss letzter tag : Datum) (stunde : Nat) : Option Bool :=
+  if eigeneRegel || Datum.lt abschluss ⟨1959, 4, 6⟩ then none
   else some ((Datum.lt abschluss tag || (tag = abschluss && 12 ≤ stunde)) && (Datum.lt tag letzter || (tag = letzter && stunde < 12)))
 
 /-- **§ 9:** Länge der Versicherungsperiode in Monaten. `praemieFuer`: Für wie viele Monate die Prämie berechnet ist. `nurRaten`: Es ist eine Jahresprämie, die in Raten gezahlt wird.
@@ -126,16 +126,16 @@ inductive Glaeubiger where
   | anderer
   deriving DecidableEq, Repr
 
-/-- **§ 15:** Kann der Gläubiger die Forderung aus der Versicherung bekommen, durch Abtretung oder durch Pfändung? `unpfaendbar`: Versichert war eine Sache, die man nicht pfänden darf.
+/-- **§ 15:** Verbietet es § 15, dass dieser Gläubiger die Forderung aus der Versicherung durch Abtretung oder Pfändung bekommt? `unpfaendbar`: Versichert war eine Sache, die man nicht pfänden darf. `nein` heißt nur: § 15 steht nicht im Weg; andere Schranken prüft die Funktion nicht.
     * @key p15/t1/satz1
     * @key p15/t1/satz2 -/
-def zugriff (unpfaendbar : Wertung) : Glaeubiger → Wertung
-  | .ersatzlieferant => .ja
-  | .anderer => unpfaendbar.nicht
+def sperreNach15 (unpfaendbar : Wertung) : Glaeubiger → Wertung
+  | .ersatzlieferant => .nein
+  | .anderer => unpfaendbar
 
 /-! ## Sätze -/
 
-/-- **Reiseversicherung vom 3. bis zum 10. August 2026:** Schutz ab 12 Uhr am ersten Tag, bis 12 Uhr am letzten. Bei einem Jahresvertrag ist es genauso. -/
+/-- **Versicherung abgeschlossen am 3. August 2026, Dauer bis 10. August:** Schutz ab 12 Uhr am Tag des Abschlusses, bis 12 Uhr am letzten Tag. Bei einem Jahresvertrag ist es genauso. Bestimmt der Vertrag selbst einen späteren Beginn, etwa bei einer Reise, gibt es hier kein Ergebnis. -/
 theorem versvg_mittag :
     let a : Datum := ⟨2026, 8, 3⟩; let e : Datum := ⟨2026, 8, 10⟩
     geschuetzt false a e a 11 = some false ∧ geschuetzt false a e a 12 = some true ∧
@@ -173,8 +173,8 @@ theorem versvg_insolvenz_kunde :
     klauselHilft ⟨1959, 4, 6⟩ .insolvenz (.kuendigung 1) = some .ja ∧ klauselHilft ⟨1959, 4, 5⟩ .insolvenz (.kuendigung 1) = none := by
   decide
 
-/-- **Geld für den verbrannten Herd geht nur an den, der einen neuen geliefert hat.** War die Sache pfändbar, können alle zugreifen. -/
+/-- **Geld für den verbrannten Herd geht nur an den, der einen neuen geliefert hat.** War die Sache pfändbar, steht § 15 niemandem im Weg. -/
 theorem versvg_unpfaendbar :
-    zugriff .ja .anderer = .nein ∧ zugriff .ja .ersatzlieferant = .ja ∧ zugriff .nein .anderer = .ja ∧ zugriff .offen .anderer = .offen := by decide
+    sperreNach15 .ja .anderer = .ja ∧ sperreNach15 .ja .ersatzlieferant = .nein ∧ sperreNach15 .nein .anderer = .nein ∧ sperreNach15 .offen .anderer = .offen := by decide
 
 end AustrianLawLean.VersVG.Dauer
