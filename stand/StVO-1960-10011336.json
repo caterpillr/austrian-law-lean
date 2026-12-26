@@ -370,7 +370,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/StVO/Schutzweg.lean"
+        "AustrianLawLean/StVO/Schutzweg.lean",
+        "AustrianLawLean/StVO/Verkehrseinrichtungen.lean"
       ]
     },
     {
@@ -615,6 +616,435 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/StVO/Einsatzfahrzeug.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40245681",
+      "hash": "sha256:eb3f92835c9a8a07a2dea3d97bc9805703851cbfc7105118090ff17845d23c1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Ausnahmebewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "44d",
+      "dokumentnummer": "NOR40204112",
+      "hash": "sha256:3b151a6b17b73e26bb725dabeab09134d2f97306b9179470d5b10bdf8dd7513a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Autobahn.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40214081",
+      "hash": "sha256:e27cec1e4a4e46682c9b7566e7d6060cd717f42aa584933698c2de52cf3741f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Autobahn.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40129736",
+      "hash": "sha256:4509690411dd62a036a4671812e2b9dbb2d43140b5cb0d7b4eb60471f0d0c25f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Autobahn.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "29b",
+      "dokumentnummer": "NOR40276970",
+      "hash": "sha256:20994e07b29a8fc4af901118bddd896fc0e3b7d19a451eda52e9f86feb361520",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Behindertenausweis.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40065100",
+      "hash": "sha256:3a278e4278b2c9d218f11690e7e1feb0c7340bb13312436b0ba8596785016d92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/BesondereBenuetzer.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR12146618",
+      "hash": "sha256:3c097ed2fec5f171c3e49e3b0898b2b884735f4c31fbe2fede6cdea2f7871040",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/BesondereBenuetzer.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40065101",
+      "hash": "sha256:38f45ad9a91d742f751c1557758cc12f155ee9b81d0f36ca3b1f519854cbd816",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/BesondereBenuetzer.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "29a",
+      "dokumentnummer": "NOR12155408",
+      "hash": "sha256:af637cd0c9b86e8b6d672042f0b85e608d3038b3d51353c6dbdd443415c39104",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/BesondereBenuetzer.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR12146622",
+      "hash": "sha256:5d74ff44dd78648f1cd908887fbc803abb1e2dd4fd52803d3432d87fe7e8e26f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/BesondereBenuetzer.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40245678",
+      "hash": "sha256:624bb044e8672136464277f4a5e5a481089958a0efd3e41f7570cacaa163129c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Lichtzeichen.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR12155411",
+      "hash": "sha256:4f452299bfa98052a803e7355208899063eea808f269526abfa6a1324bbbf9bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Lichtzeichen.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40261450",
+      "hash": "sha256:7553e8908bd91fdb59361582f387b4d8f89aeea97d76d9b5642753b04265ba3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Lichtzeichen.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR12146631",
+      "hash": "sha256:d9706b8392d6f7017ef845f00d5c9e727bd83b49ad896a0e6667bdd0e7e7d356",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Lichtzeichen.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR12146632",
+      "hash": "sha256:2b356fa853fa8d23e6f63859c8a6d7db80b1548f5dd7b073eb35a65571c1c50a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Lichtzeichen.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR12146633",
+      "hash": "sha256:c59c97bb182fea36cf292bf1ed3f30c5d1bdf3b0306c40c64579c9af4da876ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Lichtzeichen.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40276972",
+      "hash": "sha256:3cbc6ab9d68ff0766d777602ffc34d27573af7dd0e5b067fe097c7294d34a42c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Lkwfahrverbot.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40188583",
+      "hash": "sha256:7c9771539774ea8cafd38ce5d825d6001563587d51dc11edcaa06df34a0d7327",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Verkehrseinrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40065104",
+      "hash": "sha256:9f9ff1f0c24199892479e5d3704f994b108568166765cf71cab9a9f92b1c42bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Verkehrseinrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR12146625",
+      "hash": "sha256:2d414157b0e3fee06373c55a9ddd5f41f60ed5259c621373f703087646e45771",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Verkehrseinrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40276971",
+      "hash": "sha256:2950c6de540b781fd7dd06bcdc26ccac0a14dbfd4767cb7f2aacac5fe25298b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Verkehrseinrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40245682",
+      "hash": "sha256:f2ee855caeb335d886c19dbfc83a12bf83230614efb89c3cbd8e6433984ab005",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Verkehrseinrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR12146643",
+      "hash": "sha256:74fee5ff2e4b623889784c1c556f8768276d439f27f95f0d895e5d97ab85caa7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Verkehrseinrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR12155421",
+      "hash": "sha256:cf9c0e9cfdc8c09aab049118ad6d18dbd2356fb923714f0c803fab1179344038",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Verkehrseinrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40261451",
+      "hash": "sha256:aaa50c2a2aa45b1afe0cd5b7543a76cf306a97c7bea49381ab11bde2a8a809a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Verkehrsverordnung.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40276973",
+      "hash": "sha256:06e0eaa6eb9786541501b07fb8f779e8d17f681ec4f6fe23a2fad668b307a3ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Verkehrsverordnung.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "44a",
+      "dokumentnummer": "NOR12155416",
+      "hash": "sha256:46b2010a4f6869f3732b933b94f24688c1dd159a40f15449c34503dc4c91d99d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Verkehrsverordnung.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "44b",
+      "dokumentnummer": "NOR40261452",
+      "hash": "sha256:f7f38a0d2934d25d748781784c5e322da07f53a8fa0625deb7206ceac8d554c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Verkehrsverordnung.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "44c",
+      "dokumentnummer": "NOR40067384",
+      "hash": "sha256:98052b7f699a28159866a932897673a919c920e9c8a9b35c4d12e52739e80dc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Verkehrsverordnung.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40081328",
+      "hash": "sha256:12331f33e4001e83fb128790cb2ddd2de0c5082e5b1d0f7390a9a3c67b887231",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Verkehrszeichen.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40261453",
+      "hash": "sha256:d2004139c13e738e5ff3302a2eba3fccdbe6211f2cf24320669f028969ef6b2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Verkehrszeichen.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40261454",
+      "hash": "sha256:3c0932808fd0a9379064aa963d7f03adbbddd4d067e10c5fa0e079f5274d5df8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Verkehrszeichen.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40276987",
+      "hash": "sha256:e9a2bc3a51e665565bc08b1fe9e73ff1d4d479f9dd3df4ac455885ee7f3b3ff8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Verkehrszeichen.lean"
       ]
     }
   ],
