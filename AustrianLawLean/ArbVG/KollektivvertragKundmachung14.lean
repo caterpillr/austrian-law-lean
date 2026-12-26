@@ -58,14 +58,23 @@ Abgefragt am 26. Dezember 2026, Justiz (OGH und andere ordentliche Gerichte), er
 
 ## Spannungen
 
+### Kündigungsfrist vor einem Kündigungstermin: rückt ihr Ende vom Wochenende weg?
+**Art:** Höchstgericht
+
+**Wortlaut:** § 17 Abs 1 ArbVG: „unter Einhaltung einer Frist von mindestens drei Monaten zum Letzten eines Kalendermonats“ (`NOR12096985`); § 169 ArbVG verweist auf §§ 32 und 33 AVG.
+
+**Rechtsprechung:** OGH, RS0028862, zum Angestelltengesetz (nicht zum ArbVG): »Da die (Mindest) Dauer der im § 20 AngG genannten Kündigungsfristen gemäß § 20 Abs 3 und § 40 AngG zugunsten des Angestellten zwingendes Recht ist, ist die Frage, bis zu welchem Zeitpunkt die Kündigung für einen bestimmten Termin wirksam erklärt werden kann, so geregelt, daß dem Angestellten die angeführten Mindestfristen auf jeden Fall und ungekürzt gewahrt bleiben.«
+
+**Modell:** wie bei der Betriebsvereinbarung werden beide Lesarten gerechnet (`ArbVG.Betriebsvereinbarung.fruehesterKuendigungstermin`); weichen die Termine ab, ist das Ergebnis offen (`ArbVG.KollektivvertragKundmachung14.arbvg_kuendigungstermine`).
 
 ## Befunde
 
 * **Fristen (`arbvg_wochenfristen`, `arbvg_auflagefrist`):** Kundmachungsveranlassung in einer Woche, Auflage binnen drei Tagen, mit Feiertagen.
 * **Auflage ändert nichts (`arbvg_auflage_ohne_einfluss`):** Wird nicht aufgelegt, wirkt der Vertrag trotzdem.
-* **Kündigung (`arbvg_kuendigungstermine`, `arbvg_kuendigung_jahresgrenze`):** Frühestens nach einem Jahr, drei Monate zum Monatsletzten, schriftlich und eingeschrieben; gerechnet wie die Kündigung der Betriebsvereinbarung.
+* **Kündigung (`arbvg_kuendigungstermine`, `arbvg_kuendigung_jahresgrenze`):** Frühestens nach einem Jahr, drei Monate zum Monatsletzten, schriftlich; gerechnet wie die Kündigung der Betriebsvereinbarung. Fällt das Fristende auf ein Wochenende und hängt der Monat davon ab, ist er offen.
+* **Verlautbarung jetzt auf EVI:** Was der Text im Amtsblatt zur Wiener Zeitung kundzumachen verlangt, ist seit 1. Juli 2023 auf der Plattform EVI zu verlautbaren (§§ 6 Abs 1, 12 Abs 2 WZEVI-Gesetz).
 
-**Annahmen:** Fristen nach §§ 32, 33 AVG mit einem Kalender des Aufrufers. **Lesart** wie in `ArbVG.Betriebsvereinbarung`: Fällt das Ende der drei Monate auf einen freien Tag, rückt es (§ 33 Abs 2 AVG), was den Termin hinausschieben kann; die Gegenlesart (keine Verschiebung bei Kündigungsfristen) ergäbe im Beispiel vom 30. 11. 2026 den 28. 2. 2027. Die Jahresfrist zählt ab einem vom Aufrufer genannten Beginn. Kundmachungsort ist laut Text das „Amtsblatt zur Wiener Zeitung“; ob eine spätere Vorschrift ihn ersetzt hat, wurde nicht geprüft. Für die COVID-19-Zeit nennt § 170 ArbVG nur §§ 105 Abs 4, 107 und die Tätigkeitsdauer; andere Gesetze zur Fristenhemmung wurden nicht geprüft.
+**Annahmen:** Fristen nach §§ 32, 33 AVG mit einem Kalender des Aufrufers. Zum Fristende der Kündigung werden zwei Lesarten gerechnet wie in `ArbVG.Betriebsvereinbarung` (mit und ohne Verschiebung). Die Jahresfrist zählt ab einem vom Aufrufer genannten Beginn. **Lesart zum Einschreiben:** Die Schriftform knüpft § 17 Abs 1 ausdrücklich an die Rechtswirksamkeit; für „hat durch eingeschriebenen Brief zu erfolgen“ nennt er keine Folge. Fehlt nur das Einschreiben, ist die Kündigung deshalb offen (Rechtsprechung nicht gefunden). Kundmachungsort: Der Text nennt das „Amtsblatt zur Wiener Zeitung“; nach § 6 Abs 1 WZEVI-Gesetz (`NOR40252952`, BGBl. I Nr. 46/2023) haben „die in Bundesgesetzen angeordneten Verlautbarungen in der Wiener Zeitung oder im Amtsblatt zur Wiener Zeitung … anstelle dieses Mediums auf EVI zu erfolgen“, nach § 12 Abs 2 (`NOR40269681`) seit 1. Juli 2023; für das Modell zählt nur der Tag der Kundmachung. Für die COVID-19-Zeit nennt § 170 ArbVG nur §§ 105 Abs 4, 107 und die Tätigkeitsdauer; andere Gesetze zur Fristenhemmung wurden nicht geprüft.
 
 ## Nicht modelliert
 
@@ -93,7 +102,7 @@ open AustrianLawLean.AVG
 open AustrianLawLean.AVG.Fristen (kalender2026)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
-open AustrianLawLean.ArbVG.Betriebsvereinbarung (fruehesterKuendigungstermin)
+open AustrianLawLean.ArbVG.Betriebsvereinbarung (fruehesterKuendigungstermin terminMitVerschiebung terminOhneVerschiebung)
 
 /-! ## Hinterlegung, Kundmachung, Auflage (§§ 14 bis 16) -/
 
@@ -149,9 +158,10 @@ inductive Kuendigung where
   deriving DecidableEq, Repr
 
 /-- **Kündigung (§ 17 Abs 1):** Ohne Regel über die Geltungsdauer nach Ablauf eines Jahres (ab `beginn`), mit mindestens drei Monaten zum Monatsletzten,
-schriftlich und eingeschrieben. Der früheste Termin wird wie bei der Betriebsvereinbarung gerechnet (`ArbVG.Betriebsvereinbarung.fruehesterKuendigungstermin`,
-§ 169 ArbVG). Kommt die Erklärung am Jahrestag an, oder früher mit einem Termin nach dem Jahrestag, ist offen, ob sie wirkt (**Lesart**: „nach Ablauf eines
-Jahres ... gekündigt werden“ meint die Erklärung; die andere Lesart meint den Termin).
+schriftlich (sonst unwirksam) und durch eingeschriebenen Brief (fehlt nur das, ist offen, **Lesart**). Der früheste Termin wird wie bei der Betriebsvereinbarung in zwei
+Lesarten gerechnet (`ArbVG.Betriebsvereinbarung.fruehesterKuendigungstermin`, § 169 ArbVG); gehen sie auseinander, ist der Termin offen. Kommt die Erklärung am Jahrestag
+an, oder früher mit einem Termin nach dem Jahrestag, ist offen, ob sie wirkt (**Lesart**: „nach Ablauf eines Jahres ... gekündigt werden“ meint die Erklärung; die andere
+Lesart meint den Termin).
 @key p17/abs1/satz1
 @key p17/abs1/satz2 -/
 def kuendigung (k : Fristen.Kalender) (dauerGeregelt : Wertung) (beginn : Datum) (schriftlich eingeschrieben : Bool) (zugang : Datum) : Kuendigung :=
@@ -159,21 +169,43 @@ def kuendigung (k : Fristen.Kalender) (dauerGeregelt : Wertung) (beginn : Datum)
   | ja => .nachVertrag
   | offen => .offen
   | nein =>
-    if !(schriftlich && eingeschrieben) then .unwirksamForm
+    if !schriftlich then .unwirksamForm
     else
       let jahrestag := beginn.plusJahre 1
-      let termin := fruehesterKuendigungstermin k zugang
-      if Datum.lt jahrestag zugang then .wirktZum termin
-      else if Datum.lt jahrestag termin then .offen
-      else .zuFrueh
+      let ergebnis : Kuendigung :=
+        if Datum.lt jahrestag zugang then
+          (fruehesterKuendigungstermin k zugang).elim .offen .wirktZum
+        else if Datum.lt jahrestag (terminMitVerschiebung k zugang) then .offen
+        else .zuFrueh
+      match ergebnis with
+      | .wirktZum t => if eingeschrieben then .wirktZum t else .offen
+      | e => e
 
 /-- **Anzeige der Kündigung (§ 17 Abs 2 Satz 1):** innerhalb von drei Tagen nach Ablauf der Kündigungsfrist, durch die kündigende Partei.
 @key p17/abs2/satz1 -/
 def anzeigeBis (k : Fristen.Kalender) (fristAblauf : Datum) : Datum := Datum.ofTag (Fristen.fristEndeTage k fristAblauf.toTag 3)
 
-/-- **Wer anzeigen darf (§ 17 Abs 2):** die kündigende Partei muss, die andere ist berechtigt.
+/-- Wer die Kündigung anzeigt. -/
+inductive Anzeigender where
+  | kuendigendePartei
+  | andereVertragspartei
+  | dritter
+  deriving DecidableEq, Repr
+
+/-- Stellung zur Anzeige. -/
+inductive Anzeigerolle where
+  | verpflichtet
+  | berechtigt
+  /-- § 17 Abs 2 sagt dazu nichts. -/
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
+/-- **Wer anzeigt (§ 17 Abs 2 Satz 1 und 2):** die kündigende Partei muss, die andere Kollektivvertragspartei ist berechtigt.
 @key p17/abs2/satz2 -/
-def anzeigePflicht (kuendigendePartei : Bool) : Bool := kuendigendePartei
+def anzeigeRolle : Anzeigender → Anzeigerolle
+  | .kuendigendePartei => .verpflichtet
+  | .andereVertragspartei => .berechtigt
+  | .dritter => .nichtGeregelt
 
 /-- Gründe, aus denen ein Kollektivvertrag ohne Kündigung erlischt. -/
 inductive Erloeschen where
@@ -182,17 +214,38 @@ inductive Erloeschen where
   /-- § 17 Abs 3 Satz 2: Vorrang (§ 6); Tag, an dem der Vertrag der Berufsvereinigung in Wirksamkeit tritt. -/
   | vorrang (neuerKvWirksam : Datum)
 
-/-- **Tag des Erlöschens (§ 17 Abs 3 Satz 1 und 2).** Bei Vorrang nur für die Mitglieder der Vereinigung.
+/-- **Tag des Erlöschens (§ 17 Abs 3 Satz 1 und 2)** für eine Person (`mitglied`: Mitglied der freiwilligen Berufsvereinigung). Bei Aberkennung erlöschen die Verträge
+dieser Vereinigung mit der Kundmachung; beim Vorrang (§ 6) erlischt der Vertrag der gesetzlichen Vertretung nur „für die Mitglieder“. Für andere nennt Satz 2 kein
+Erlöschen: `none` (nicht geregelt).
 @key p17/abs3/satz1
 @key p17/abs3/satz2 -/
-def erlischtAm : Erloeschen → Datum
-  | .aberkennung d => d
-  | .vorrang d => d
+def erlischtAm (e : Erloeschen) (mitglied : Bool) : Option Datum :=
+  match e with
+  | .aberkennung d => some d
+  | .vorrang d => if mitglied then some d else none
 
-/-- **Anzeige beim Vorrang (§ 17 Abs 3 Satz 3 und Abs 2 Satz 3):** unverzüglich; ein Datum nennt das Gesetz nicht. `none` heißt: keine Frist in Tagen.
-@key p17/abs3/satz3
-@key p17/abs2/satz3 -/
-def unverzueglicheAnzeigeFristInTagen : Option Nat := none
+/-- Anlass einer unverzüglichen Anzeige. -/
+inductive Anzeigeanlass where
+  /-- Gründe, die nicht aus dem Text des Kollektivvertrags ersichtlich sind (Abs 2 Satz 3). -/
+  | nichtAusDemTextErsichtlich
+  /-- Vorrang des Vertrags der freiwilligen Berufsvereinigung (Abs 3 Satz 3). -/
+  | vorrang
+  deriving DecidableEq, Repr
+
+/-- Wer unverzüglich anzeigt und was. -/
+structure Anzeigepflicht where
+  durchParteien : Bool
+  /-- Anzugeben sind Zeitpunkt und Grund (sonst: der Umstand des Vorrangs). -/
+  zeitpunktUndGrund : Bool
+  deriving DecidableEq, Repr
+
+/-- **Anzeige unverzüglich (§ 17 Abs 2 Satz 3 und Abs 3 Satz 3):** bei Gründen, die nicht aus dem Text ersichtlich sind, die Kollektivvertragsparteien mit Zeitpunkt
+und Grund; beim Vorrang die freiwillige Berufsvereinigung mit dem Umstand. Eine Frist in Tagen nennt das Gesetz nicht.
+@key p17/abs2/satz3
+@key p17/abs3/satz3 -/
+def unverzueglichAnzuzeigen : Anzeigeanlass → Anzeigepflicht
+  | .nichtAusDemTextErsichtlich => ⟨true, true⟩
+  | .vorrang => ⟨false, false⟩
 
 /-- **Kundmachung des Erlöschens (§ 17 Abs 4 Satz 1 und 3):** innerhalb einer Woche nach Anzeige nach Abs 2, bei Aberkennung nach dem Erlöschen, bei Vorrang
 nach der Anzeige; in jedem Fall ab dem jeweils angegebenen Tag.
@@ -210,10 +263,27 @@ inductive Mitteilende where
 @key p17/abs6 -/
 def mitteiltWer (fallDesAbs2 : Bool) : Mitteilende := if fallDesAbs2 then .hinterleger else .bundesministerium
 
-/-- Binnen zwei Wochen nach der Kundmachung. **Lesart:** „diese Mitteilung“ im zweiten Halbsatz erfasst auch die Frist, sie gilt also
-auch für das Ministerium.
+/-- Frist für die Mitteilung nach § 17 Abs 6. -/
+inductive Mitteilungsfrist where
+  | bis (tag : Datum)
+  /-- Keine Frist. -/
+  | keine
+  /-- Offen, ob die Frist bis zum Tag gilt. -/
+  | offen (tag : Datum)
+  deriving DecidableEq, Repr
+
+/-- **Frist der Mitteilung (§ 17 Abs 6):** zwei Wochen nach der Kundmachung; der Hinterleger hat sie. Ob sie auch für das Ministerium gilt („diese Mitteilung“ im
+zweiten Halbsatz), ist eine Lesartfrage (`auchMinisterium`).
 @key p17/abs6 -/
-def mitteilungBis (k : Fristen.Kalender) (kundgemacht : Datum) : Datum := Datum.ofTag (Fristen.fristEndeWochen k kundgemacht.toTag 2)
+def mitteilungBis (k : Fristen.Kalender) (kundgemacht : Datum) (wer : Mitteilende) (auchMinisterium : Wertung) : Mitteilungsfrist :=
+  let tag := Datum.ofTag (Fristen.fristEndeWochen k kundgemacht.toTag 2)
+  match wer with
+  | .hinterleger => .bis tag
+  | .bundesministerium =>
+    match auchMinisterium with
+    | ja => .bis tag
+    | nein => .keine
+    | offen => .offen tag
 
 /-! ## Sätze -/
 
@@ -236,37 +306,49 @@ theorem arbvg_auflagefrist :
 theorem arbvg_auflage_ohne_einfluss :
     kvWirksam true false = true ∧ kvWirksam true true = true ∧ kvWirksam false true = false := by decide
 
-/-- **Satz (Kündigungstermine):** Vertrag ab 1. 1. 2025: Zugang am Donnerstag, 26. 11. 2026 wirkt zum 28. 2. 2027, am Montag, 30. 11. 2026 erst zum 31. 3. 2027 (wie bei
-der Betriebsvereinbarung). -/
+/-- **Satz (Kündigungstermine):** Vertrag ab 1. 1. 2025: Zugang am Donnerstag, 26. 11. 2026 wirkt zum 28. 2. 2027 (beide Lesarten); am Montag, 30. 11. 2026 gehen sie
+auseinander: offen. -/
 theorem arbvg_kuendigungstermine :
     kuendigung kalender2026 nein ⟨2025, 1, 1⟩ true true ⟨2026, 11, 26⟩ = .wirktZum ⟨2027, 2, 28⟩ ∧
-    kuendigung kalender2026 nein ⟨2025, 1, 1⟩ true true ⟨2026, 11, 30⟩ = .wirktZum ⟨2027, 3, 31⟩ := by decide +kernel
+    kuendigung kalender2026 nein ⟨2025, 1, 1⟩ true true ⟨2026, 11, 30⟩ = .offen ∧
+    terminOhneVerschiebung ⟨2026, 11, 30⟩ = ⟨2027, 2, 28⟩ ∧ terminMitVerschiebung kalender2026 ⟨2026, 11, 30⟩ = ⟨2027, 3, 31⟩ := by decide +kernel
 
-/-- **Satz (Jahresgrenze):** Beginn 1. 3. 2026: Zugang am 2. 3. 2027 ist nach dem Jahr; am 1. 3. 2027 offen; am 15. 11. 2026 wirkt der Termin 28. 2. 2027, noch vor dem
-Jahrestag: zu früh; am 1. 12. 2026 läge der Termin am 31. 3. 2027, nach dem Jahrestag: offen. -/
+/-- **Satz (Jahresgrenze):** Beginn 1. 3. 2026: Zugang am 2. 3. 2027 ist nach dem Jahr; am 1. 3. 2027 offen; am 16. 11. 2026 liegt auch der spätere Termin vor dem
+Jahrestag: zu früh; am 1. 12. 2026 läge der Termin am 31. 3. 2027, nach dem Jahrestag: offen. Beginn 1. 3. 2026, Zugang am 30. 11. 2026: Die Lesarten rechnen 28. 2. und
+31. 3. 2027 und der spätere liegt nach dem Jahrestag: offen. -/
 theorem arbvg_kuendigung_jahresgrenze :
     kuendigung kalender2026 nein ⟨2026, 3, 1⟩ true true ⟨2027, 3, 2⟩ = .wirktZum ⟨2027, 6, 30⟩ ∧
     kuendigung kalender2026 nein ⟨2026, 3, 1⟩ true true ⟨2027, 3, 1⟩ = .offen ∧
     kuendigung kalender2026 nein ⟨2026, 3, 1⟩ true true ⟨2026, 11, 16⟩ = .zuFrueh ∧
     kuendigung kalender2026 nein ⟨2026, 3, 1⟩ true true ⟨2026, 12, 1⟩ = .offen ∧
+    kuendigung kalender2026 nein ⟨2026, 3, 1⟩ true true ⟨2026, 11, 30⟩ = .offen ∧
     kuendigung kalender2026 nein ⟨2026, 3, 31⟩ true true ⟨2026, 12, 10⟩ = .zuFrueh := by decide +kernel
 
-/-- **Satz (Form und Vertragsregel):** Ohne Schrift oder Einschreiben unwirksam; regelt der Vertrag die Dauer, gilt § 17 Abs 1 nicht. -/
+/-- **Satz (Form):** Ohne Schriftform unwirksam, auch mit Einschreiben. Fehlt nur das Einschreiben, ist die Kündigung offen; ist sie schon zu früh, bleibt sie zu früh. -/
 theorem arbvg_kuendigung_form (z : Datum) (k : Fristen.Kalender) (b : Datum) :
-    kuendigung k nein b false true z = .unwirksamForm ∧ kuendigung k nein b true false z = .unwirksamForm ∧
-    kuendigung k ja b false false z = .nachVertrag ∧ kuendigung k offen b true true z = .offen := by
-  exact ⟨rfl, rfl, rfl, rfl⟩
+    kuendigung k nein b false true z = .unwirksamForm ∧ kuendigung k ja b false false z = .nachVertrag ∧
+    kuendigung k offen b true true z = .offen ∧
+    kuendigung kalender2026 nein ⟨2025, 1, 1⟩ true false ⟨2026, 11, 26⟩ = .offen ∧
+    kuendigung kalender2026 nein ⟨2026, 3, 1⟩ true false ⟨2026, 11, 16⟩ = .zuFrueh := by
+  refine ⟨rfl, rfl, rfl, ?_, ?_⟩ <;> decide +kernel
 
-/-- **Satz (Anzeige):** Ablauf der Kündigungsfrist am 28. 2. 2027: Anzeige bis Mittwoch, 3. 3. 2027; nur die kündigende Partei muss. -/
+/-- **Satz (Anzeige):** Ablauf der Kündigungsfrist am 28. 2. 2027: Anzeige bis Mittwoch, 3. 3. 2027; die kündigende Partei muss, die andere darf, für Dritte sagt Abs 2
+nichts. Unverzüglich: Parteien mit Zeitpunkt und Grund, beim Vorrang die Berufsvereinigung mit dem Umstand. -/
 theorem arbvg_anzeige :
-    anzeigeBis kalender2026 ⟨2027, 2, 28⟩ = ⟨2027, 3, 3⟩ ∧ anzeigePflicht true = true ∧ anzeigePflicht false = false ∧
-    unverzueglicheAnzeigeFristInTagen = none := by decide +kernel
+    anzeigeBis kalender2026 ⟨2027, 2, 28⟩ = ⟨2027, 3, 3⟩ ∧ anzeigeRolle .kuendigendePartei = .verpflichtet ∧
+    anzeigeRolle .andereVertragspartei = .berechtigt ∧ anzeigeRolle .dritter = .nichtGeregelt ∧
+    unverzueglichAnzuzeigen .nichtAusDemTextErsichtlich = ⟨true, true⟩ ∧ unverzueglichAnzuzeigen .vorrang = ⟨false, false⟩ := by decide +kernel
 
-/-- **Satz (Erlöschen und Kundmachung):** Der Tag des Erlöschens ist der der Kundmachung bzw. des neuen Vertrags; die Kundmachung folgt binnen einer Woche,
-die Mitteilung in den Fällen des Abs 2 binnen zwei Wochen. -/
+/-- **Satz (Erlöschen und Kundmachung):** Bei Aberkennung für alle mit der Kundmachung, beim Vorrang nur für Mitglieder; die Kundmachung folgt binnen einer Woche,
+die Mitteilung des Hinterlegers binnen zwei Wochen; ob die Frist auch für das Ministerium gilt, bleibt ohne Festlegung offen. -/
 theorem arbvg_erloeschen :
-    erlischtAm (.aberkennung ⟨2026, 3, 2⟩) = ⟨2026, 3, 2⟩ ∧ erlischtAm (.vorrang ⟨2026, 5, 1⟩) = ⟨2026, 5, 1⟩ ∧
+    erlischtAm (.aberkennung ⟨2026, 3, 2⟩) false = some ⟨2026, 3, 2⟩ ∧ erlischtAm (.vorrang ⟨2026, 5, 1⟩) true = some ⟨2026, 5, 1⟩ ∧
+    erlischtAm (.vorrang ⟨2026, 5, 1⟩) false = none ∧
     erloeschenKundmachenBis kalender2026 ⟨2026, 3, 2⟩ = ⟨2026, 3, 9⟩ ∧
-    mitteilungBis kalender2026 ⟨2026, 3, 9⟩ = ⟨2026, 3, 23⟩ ∧ mitteiltWer true = .hinterleger ∧ mitteiltWer false = .bundesministerium := by decide +kernel
+    mitteilungBis kalender2026 ⟨2026, 3, 9⟩ .hinterleger nein = .bis ⟨2026, 3, 23⟩ ∧
+    mitteilungBis kalender2026 ⟨2026, 3, 9⟩ .bundesministerium ja = .bis ⟨2026, 3, 23⟩ ∧
+    mitteilungBis kalender2026 ⟨2026, 3, 9⟩ .bundesministerium nein = .keine ∧
+    mitteilungBis kalender2026 ⟨2026, 3, 9⟩ .bundesministerium offen = .offen ⟨2026, 3, 23⟩ ∧
+    mitteiltWer true = .hinterleger ∧ mitteiltWer false = .bundesministerium := by decide +kernel
 
 end AustrianLawLean.ArbVG.KollektivvertragKundmachung14

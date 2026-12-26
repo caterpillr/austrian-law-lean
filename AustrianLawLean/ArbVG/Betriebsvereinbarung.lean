@@ -76,7 +76,19 @@ Abgefragt (10. 12. 2026): OGH-Rechtssätze zu §§ 29 bis 32, 96 und 96a ArbVG (
   berührt wird«. **RS0121602** (ECLI:AT:OGH0002:2006:RS0121602, zuletzt 2020-01-22): Die Zugangskontrolle des Personals eines Krankenhauses mittels personenbezogener biometrischer Daten (Fingerscanning) »berührt die
   Menschenwürde und bedarf daher gemäß § 96 Abs 1 Z 3 ArbVG der Zustimmung des Betriebsrates oder Betriebsausschusses«; der Rechtssatz betrifft diese Fallgruppe, nicht jede Zugangskontrolle. Das sind die Wertungen in `Massnahme96`.
 
+Zur Kündigungsfrist am Wochenende (abgefragt 26. 12. 2026): Rechtsprechung zu §§ 17 oder 32 ArbVG nicht gefunden. Zum Angestelltengesetz (**Analogie**): **OGH 4 Ob 18/75**, RS0028167
+(ECLI:AT:OGH0002:1975:RS0028167): »Nicht nur gegenteilige Vereinbarung, sondern auch das Gesetz - so die klare Absicht des Gesetzgebers der §§ 20, 40 AngG - kann etwas von der Bestimmung des § 903 Satz 3 ABGB Abweichendes bestimmen.« und RS0028862 (ECLI:AT:OGH0002:1975:RS0028862): »Da die (Mindest) Dauer der im § 20 AngG genannten Kündigungsfristen gemäß § 20 Abs 3 und § 40 AngG zugunsten des Angestellten zwingendes Recht ist, ist die Frage, bis zu welchem Zeitpunkt die Kündigung für einen bestimmten Termin wirksam erklärt werden kann, so geregelt, daß dem Angestellten die angeführten Mindestfristen auf jeden Fall und ungekürzt gewahrt bleiben.«
+
 ## Spannungen
+
+### Kündigungsfrist vor einem Kündigungstermin: rückt ihr Ende vom Wochenende weg?
+**Art:** Höchstgericht
+
+**Wortlaut:** § 32 Abs 1 ArbVG: „unter Einhaltung einer Frist von drei Monaten zum Letzten eines Kalendermonats“ (`NOR12097000`); § 169 ArbVG verweist für die „festgesetzten Fristen“ auf §§ 32 und 33 AVG (`NOR12112274`), § 33 Abs 2 AVG schiebt ein Fristende auf einem freien Tag hinaus.
+
+**Rechtsprechung:** OGH, RS0028862, zum Angestelltengesetz (nicht zum ArbVG): »Da die (Mindest) Dauer der im § 20 AngG genannten Kündigungsfristen gemäß § 20 Abs 3 und § 40 AngG zugunsten des Angestellten zwingendes Recht ist, ist die Frage, bis zu welchem Zeitpunkt die Kündigung für einen bestimmten Termin wirksam erklärt werden kann, so geregelt, daß dem Angestellten die angeführten Mindestfristen auf jeden Fall und ungekürzt gewahrt bleiben.«
+
+**Modell:** beide Lesarten werden gerechnet (`ArbVG.Betriebsvereinbarung.terminMitVerschiebung`, `ArbVG.Betriebsvereinbarung.terminOhneVerschiebung`); führen sie zum selben Termin, ist er das Ergebnis, sonst ist es offen (`ArbVG.Betriebsvereinbarung.kuendigung_drei_monate_grenzen`). Ob die Rechtsprechung zum Angestelltengesetz auf das ArbVG übertragbar ist, sagt keine der beiden Quellen.
 
 ### Nachwirkung nach Kündigung: Wortlaut ohne Einschränkung, Rechtssatz nur bei nicht ausdrücklich geregelter Geltungsdauer
 **Art:** Höchstgericht
@@ -115,7 +127,7 @@ Wirkungsbeginn vorliegt (Parameter `kundgemacht`).
   die Betriebsvereinbarung nicht regelt. Das Ergebnis `ja` heißt daher nur „durch § 31 Abs 3 nicht ausgeschlossen“ (andere Unwirksamkeitsgründe bleiben offen), `nein` „insoweit ungültig“; ob sie günstiger ist,
   ist ein Parameter ohne Voreinstellung.
 * **Kündigung der fakultativen Betriebsvereinbarung (`kuendigung_drei_monate_grenzen`):** Drei Monate zum Letzten eines Kalendermonats: Zugang am Donnerstag, 26. 11. 2026
-  wirkt zum 28. 2. 2027; bei Zugang am Montag, 30. 11. 2026 endet die Frist rechnerisch am Sonntag, 28. 2. 2027, nach § 33 Abs 2 AVG am Montag, 1. 3., und die Kündigung wirkt erst zum 31. 3. 2027 (**Lesart**: § 33 Abs 2 AVG auf die Kündigungsfrist vor einem Kündigungstermin, siehe Annahmen). Erzwingbare Betriebsvereinbarungen sind nicht kündbar
+  wirkt zum 28. 2. 2027. Bei Zugang am Freitag, 27. 11. oder Montag, 30. 11. fällt das rechnerische Fristende auf ein Wochenende; ob es dann hinausrückt, ist offen, und damit auch, ob die Kündigung zum 28. 2. oder zum 31. 3. 2027 wirkt. Im Zweifel einen Monat früher kündigen. Erzwingbare Betriebsvereinbarungen sind nicht kündbar
   (`kuendigung_erzwingbar_nicht_moeglich`), die des § 96 jederzeit ohne Frist (`kuendigung_nach96_jederzeit`), jeweils sofern sie nichts anderes regeln.
 * **Nachwirkung (`nachwirkung_fakultativ_kuendigung`, `nachwirkung_nach96_keine`):** Nach einer Kündigung bleibt eine fakultative Betriebsvereinbarung ohne
   Regelung der Geltungsdauer nachwirkend; für § 96 ist § 32 Abs 3 zweiter Satz ausgeschlossen; bei Wegfall des Vorbehalts gibt es keine Nachwirkung.
@@ -125,10 +137,7 @@ Wirkungsbeginn vorliegt (Parameter `kundgemacht`).
 * **Schwellen des § 97 Abs 3 (`schwellen_97_abs3`):** Z 7 (Werkwohnungen) erst ab 51, Z 4 (Folgen einer Betriebsänderung) ab 20 dauernd beschäftigten Arbeitnehmern.
 
 **Annahmen:** Zeitpunkte sind Kalendertage (`Grundlagen.Datum`). Fristen werden nach § 169 ArbVG mit §§ 32 und 33 AVG berechnet (`AVG.Fristen`); welche Tage frei sind, gibt der Aufrufer als
-`Kalender` an. **Lesart:** Die Frist von drei Monaten zum Letzten eines Kalendermonats endet mit Ablauf des benennungsgleichen Tages (Klemmregel nach § 32 Abs 2 AVG), bei einem freien Tag am nächsten anderen
-Tag (§ 33 Abs 2 AVG); der früheste Termin ist der Letzte des Monats, in den das Fristende fällt. Ob § 33 Abs 2 AVG auch auf eine Kündigungsfrist vor einem Kündigungstermin wirkt, ist nicht durch gelesene
-Rechtsprechung belegt; § 169 ArbVG nennt alle „in diesem Bundesgesetz festgesetzten Fristen“. Zu beachten ist, dass der OGH die Wochenfrist des § 105 Abs 1 als „nicht verlängerbare Höchstfrist“ ansieht (RS0132155);
-ob das gegen eine Verschiebung nach § 33 Abs 2 AVG spricht, ist offen. Ob eine Angelegenheit der Betriebsvereinbarung vorbehalten ist und welche Art von Betriebsvereinbarung vorliegt
+`Kalender` an. Die Frist von drei Monaten zum Letzten eines Kalendermonats endet rechnerisch mit Ablauf des benennungsgleichen Tages (Klemmregel nach § 32 Abs 2 AVG); der früheste Termin ist der Letzte des Monats, in den das Fristende fällt. **Zwei Lesarten** zum freien Tag: § 33 Abs 2 AVG (über § 169 ArbVG) schiebt das Fristende hinaus, oder die Mindestfrist wird nicht verschoben (vom Zweck her, Rechtsprechung zum Angestelltengesetz, siehe Spannungen). Ergeben sie verschiedene Termine, ist das Ergebnis offen. Ob eine Angelegenheit der Betriebsvereinbarung vorbehalten ist und welche Art von Betriebsvereinbarung vorliegt
 (fakultativ, erzwingbar, nach § 96), ist ein Sachverhalt des Aufrufers. „Dauernd beschäftigt“ in § 97 Abs 3 ist die vom Aufrufer gezählte Zahl.
 
 ## Nicht modelliert
@@ -219,9 +228,17 @@ inductive BvKuendigung where
 /-- Der letzte Tag des Monats von `d`. -/
 def bvMonatsletzter (d : Datum) : Datum := ⟨d.jahr, d.monat, Datum.tageImMonat d.jahr d.monat⟩
 
-/-- Frühester Wirkungstermin einer Kündigung mit drei Monaten zum Letzten eines Kalendermonats (§ 32 Abs 1): das Fristende nach §§ 32, 33 AVG (§ 169 ArbVG, Kalender `k`) und der Letzte des Monats, in den es
-fällt. -/
-def fruehesterKuendigungstermin (k : AVG.Fristen.Kalender) (zugang : Datum) : Datum := bvMonatsletzter (Datum.ofTag (AVG.Fristen.fristEndeMonate k zugang 3))
+/-- Termin bei drei Monaten zum Letzten eines Kalendermonats (§ 32 Abs 1), wenn das Fristende nach §§ 32, 33 AVG (§ 169 ArbVG, Kalender `k`) von einem freien Tag hinausrückt:
+der Letzte des Monats, in den es fällt. -/
+def terminMitVerschiebung (k : AVG.Fristen.Kalender) (zugang : Datum) : Datum := bvMonatsletzter (Datum.ofTag (AVG.Fristen.fristEndeMonate k zugang 3))
+
+/-- Termin in der Gegenlesart: Die Mindestfrist endet am benennungsgleichen Tag (§ 32 Abs 2 AVG), auch wenn er frei ist. -/
+def terminOhneVerschiebung (zugang : Datum) : Datum := bvMonatsletzter (Datum.plusMonate zugang 3)
+
+/-- Frühester Wirkungstermin einer Kündigung mit drei Monaten zum Letzten eines Kalendermonats (§ 32 Abs 1): beide Lesarten gerechnet; `some`, wenn sie denselben
+Termin ergeben, sonst `none` (nicht entschieden). -/
+def fruehesterKuendigungstermin (k : AVG.Fristen.Kalender) (zugang : Datum) : Option Datum :=
+  if terminMitVerschiebung k zugang = terminOhneVerschiebung zugang then some (terminOhneVerschiebung zugang) else none
 
 /-- **Kündigung der Betriebsvereinbarung (§§ 32 Abs 1 und 2, 96 Abs 2 ArbVG):** erzwingbare nicht; die des § 96 jederzeit ohne Frist; fakultative mit drei Monaten
 zum Letzten eines Kalendermonats; jeweils nur schriftlich (`schriftlich`: die Kündigung ist schriftlich) und nur, soweit die Betriebsvereinbarung ihre Geltungsdauer nicht selbst regelt
@@ -240,7 +257,7 @@ def bvKuendigung (k : AVG.Fristen.Kalender) (sorte : BvSorte) (geltungsdauerGere
       if !schriftlich then .nichtMoeglich
       else match geltungsdauerGeregelt with
         | ja => .richtetSichNachRegelung
-        | nein => .wirktAb (fruehesterKuendigungstermin k zugang)
+        | nein => (fruehesterKuendigungstermin k zugang).elim .offen .wirktAb
         | offen => .offen
 
 /-- Art des Erlöschens. -/
@@ -362,12 +379,13 @@ theorem einzelvereinbarungGilt_tabelle :
     einzelvereinbarungGilt offen ja = offen ∧ einzelvereinbarungGilt offen nein = ja ∧ einzelvereinbarungGilt nein offen = offen := by
   decide
 
-/-- **Satz (Kündigung fakultativ, Grenzen beidseitig, § 32 Abs 1, §§ 32, 33 AVG):** Zugang am Donnerstag, 26. 11. 2026: Fristende Freitag, 26. 2. 2027, Wirkung zum 28. 2. 2027; am Freitag, 27. 11. (rechnerisch Samstag, 27. 2.) und am
-Montag, 30. 11. (rechnerisch Sonntag, 28. 2.): Fristende Montag, 1. 3. 2027, Wirkung erst zum 31. 3. 2027; am 1. 12.: 31. 3. 2027; am 31. 12. 2026: 31. 3. 2027; am 31. 8. 2026: 30. 11. 2026. -/
+/-- **Satz (Kündigung fakultativ, Grenzen beidseitig, § 32 Abs 1, §§ 32, 33 AVG):** Zugang am Donnerstag, 26. 11. 2026: Fristende Freitag, 26. 2. 2027, Wirkung zum 28. 2. 2027 in beiden Lesarten; am Freitag, 27. 11. (rechnerisch Samstag, 27. 2.) und am
+Montag, 30. 11. (rechnerisch Sonntag, 28. 2.) gehen die Lesarten auseinander: offen; am 1. 12.: 31. 3. 2027; am 31. 12. 2026: 31. 3. 2027; am 31. 8. 2026: 30. 11. 2026. -/
 theorem kuendigung_drei_monate_grenzen :
     bvKuendigung kalender2026 .fakultativ nein true ⟨2026, 11, 26⟩ = .wirktAb ⟨2027, 2, 28⟩ ∧
-    bvKuendigung kalender2026 .fakultativ nein true ⟨2026, 11, 27⟩ = .wirktAb ⟨2027, 3, 31⟩ ∧
-    bvKuendigung kalender2026 .fakultativ nein true ⟨2026, 11, 30⟩ = .wirktAb ⟨2027, 3, 31⟩ ∧
+    bvKuendigung kalender2026 .fakultativ nein true ⟨2026, 11, 27⟩ = .offen ∧
+    bvKuendigung kalender2026 .fakultativ nein true ⟨2026, 11, 30⟩ = .offen ∧
+    terminMitVerschiebung kalender2026 ⟨2026, 11, 30⟩ = ⟨2027, 3, 31⟩ ∧ terminOhneVerschiebung ⟨2026, 11, 30⟩ = ⟨2027, 2, 28⟩ ∧
     bvKuendigung kalender2026 .fakultativ nein true ⟨2026, 12, 1⟩ = .wirktAb ⟨2027, 3, 31⟩ ∧
     bvKuendigung kalender2026 .fakultativ nein true ⟨2026, 12, 31⟩ = .wirktAb ⟨2027, 3, 31⟩ ∧
     bvKuendigung kalender2026 .fakultativ nein true ⟨2026, 8, 31⟩ = .wirktAb ⟨2026, 11, 30⟩ := by
@@ -375,7 +393,9 @@ theorem kuendigung_drei_monate_grenzen :
 
 /-- **Satz (Schriftform, § 32 Abs 1):** Eine nicht schriftliche Kündigung ist nicht möglich. -/
 theorem kuendigung_schriftform :
-    bvKuendigung kalender2026 .fakultativ nein false ⟨2026, 11, 30⟩ = .nichtMoeglich := by decide +kernel
+    bvKuendigung kalender2026 .fakultativ nein false ⟨2026, 11, 30⟩ = .nichtMoeglich ∧
+    bvKuendigung kalender2026 .zustimmungspflichtigNach96 nein false ⟨2026, 11, 30⟩ = .nichtMoeglich ∧
+    bvKuendigung kalender2026 .fakultativ ja true ⟨2026, 11, 30⟩ = .richtetSichNachRegelung := by decide +kernel
 
 /-- **Satz (Geltungsdauer offen, § 32 Abs 1):** Ist offen, ob die Betriebsvereinbarung ihre Geltungsdauer regelt, ist auch das Ergebnis der Kündigung `offen`. -/
 theorem kuendigung_geltungsdauer_offen :

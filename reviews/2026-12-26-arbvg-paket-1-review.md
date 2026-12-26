@@ -140,3 +140,51 @@ Vorschlag: „Meist einer …“ mit Sachverhalt „beide Verträge erfassen die
 ## Nicht geprüft
 
 Bau, Gate, Mutation; `site/build.py` nur im Diff (eine neue Zeile in `FRAGEN_GRUPPE`, keine entfernt); Volltexte der meisten zitierten Entscheidungen (Rechtssätze nur maschinell im Wortlaut, Einordnungen von Hand nur bei einem Teil, nämlich §§ 8 bis 13, 22, 33, 36); EuGH C-328/13 Rn 31; Entscheidungen des Bundeseinigungsamts; OLG-Rechtsprechung; ältere Fassungen (§§ 1, 18, 26 bis 28); Aussagen zu BGBl. I Nr. 75/2025 über den Text von § 272 hinaus.
+
+## Erledigung
+
+26. Dezember 2026, Branch `arbvg-1`. Jeder Befund wurde am Normtext geprüft; alle tragen, keiner wurde verworfen.
+
+| Befund | Erledigung |
+| --- | --- |
+| K1-1 | Beide Lesarten gerechnet (mit und ohne Verschiebung nach § 33 Abs 2 AVG). Ein Termin nur, wenn beide dasselbe Monatsende ergeben, sonst `offen`; Spannung mit RS0028167 und RS0028862 (zum AngG, Analogie) in `ArbVG.Betriebsvereinbarung` und `ArbVG.KollektivvertragKundmachung14`. Fragen, `site/befunde.md` und CORRECTIONS.md nachgezogen. |
+| K1-2 | `aussenseiterWirkung` verlangt den Geltungsbereich der Person; Grenztest, Frage und Befund ergänzt. |
+| K1-3 | Die Satzung verdrängt, soweit sie das Lehrlingseinkommen regelt; beruht sie auf einem Vertrag nach § 18 Abs 4, ist das Ergebnis `offen` (§ 24 Abs 3 nennt solche Satzungen, § 28 Abs 3 nicht; keine Rechtsprechung dazu gefunden). |
+| K1-4 | Beschränkung und Benachteiligung getrennt (`verstossPara37`). |
+| K1-5 | Unterrichtsanstalten mit Landes-Personalvertretungsgesetz sind ausgenommen; Spannung mit RS0110827 und RS0051030, dazu RS0125258 und RS0051009. |
+| K1-6 | `kollision` fragt, ob beide Verträge dieselben Arbeitnehmergruppen erfassen (RS0050890); Frage zum Mischbetrieb neu gefasst. |
+| K2-1 | § 6 Abs 1 und § 12 Abs 2 WZEVI-Gesetz gelesen, mit Stand-Eintrag zitiert; „ob ersetzt“ gestrichen. |
+| K2-2 | Berufsvereinigungen sind nur mit zuerkannter Kollektivvertragsfähigkeit befugt (§ 39 Abs 5), auch beim Zutritt. |
+| K2-3 | Docstring berichtigt: drei reichen, zwei nicht. |
+| K2-4 | Einzelvereinbarung vor dem Erlöschen ergibt `offen`, mit Grenztest. |
+| K2-5 | Befund nennt nur die unmittelbar vorher erfassten Arbeitsverhältnisse. |
+| K2-6 | Volltext 8 ObA 86/20k (Punkt 3.2.2) gelesen und zitiert, Vermerk zu RS0122368 berichtigt, Befund zeigt beide Seiten. |
+| K2-7 | Frage: „seit 1. Jänner 2025“. |
+| K2-8 | Antwort zu freien Dienstnehmern: „Nicht unbedingt“, mit Sozialversicherung und Land- und Forstwirtschaft. |
+| K2-9 | Umbenannt in `abs3aSchliesstInhaltNichtAus` und `zwingendesRechtSchliesstNichtAus`, Docstrings auf die notwendige Bedingung beschränkt. |
+| K3-1 | `durchSpaeterenAufgehoben`, `anzeigeRolle`, `erlischtAm`, `unverzueglichAnzuzeigen`, `lehrlingseinkommenNachVereinbarung` rechnen jetzt. |
+| K3-2 | `satzungWirktAm`, `satzungSondervereinbarungGueltig`, `mltWirktAm`, `mltVergleichsgruppe` rechnen die Stellen; `Satzungsantrag` verlangt normative Bestimmungen. |
+| K3-3 | `personKv`, `gleichstellung`, `istBetrieb`, `lehrlingseinkommenVerdraengt` um die fehlenden Voraussetzungen ergänzt. |
+| K3-4 | Mehr als neun Länder unzulässig; mehr Arbeitnehmer als Wahlberechtigte ergibt `offen`. |
+| K3-5 | `offen` bei abweichendem Kollektivvertrag im Docstring begründet; `aberkennungsPflicht` sagt bei gegebenen Voraussetzungen und sonstigem Anlass `nein`. |
+| K3-6 | § 27 Abs 1 Satz 3 und Abs 3 gerechnet (`lehrlingAntragOrdnungsgemaess`, `lehrlingFestsetzungVollstaendig`); § 25 Abs 6 und § 27 Abs 4 bleiben nicht modelliert. |
+| K3-7 | `mitteilungBis` nimmt die mitteilende Stelle und die Lesart für das Ministerium. |
+| K3-8 | Grenztests für die fünf genannten Fälle ergänzt. |
+| K4-1 | Fragen neu geschrieben, ohne Fachsprache und Paragrafen. |
+| K4-2 | Satznamen mit Präfix `frage_arbvg_`. |
+| K4-3 | Docstring nennt den 16. 11. |
+| K4-4 | Docstring zu `nachwirktAm` berichtigt. |
+| K4-5 | RS0121025 vollständig zitiert. |
+| K4-6 | Zitate so gesetzt, dass Sätze ganz bleiben. |
+
+Zum eingeschriebenen Brief (§ 17 Abs 1): Fehlt nur die Einschreibung, ergibt ein sonst wirksamer Termin `offen`; die Lesart ist genannt.
+
+**Offen.** Folgende Module nennen das „Amtsblatt zur Wiener Zeitung“ und erwähnen EVI nicht; sie sind nicht geändert: `GmbHG/Uebergang1991`,
+`GmbHG/AuslaendischeGesellschaften107`, `GmbHG/Vertragsaenderung49`, `GmbHG/Anmeldung9`, `Gruppen/VfghKundmachungenDaten`, `JournG/FreieMitarbeiter`,
+`JournG/Gesamtvertraege`, `AVG/Grossverfahren`, `UGB/FirmenbuchFuehrung`, `EStG/Bausparpraemie`, `Fragen/InsolvenzAlteVerfahren`, `IO/KonkursordnungUebergang`.
+Zu §§ 17 und 32 ArbVG wurde keine Entscheidung zur Verschiebung gefunden; VwGH, VfGH und Bundeseinigungsamt wurden bei der Behebung nicht neu abgefragt.
+RIS: 17 Abrufe, davon 6 Entscheidungen. Gate und Vollbau sind nicht gelaufen.
+
+**Mutation** (`-j 1`, nur die geänderten und neuen Definitionen): 232 Mutanten, 204 gültig, 198 getötet, 6 überlebt. Fünf Überlebende zeigten fehlende
+Grenzfälle (`arbeitnehmerZahlReicht`, `bvKuendigung`, `lehrlingAntragOrdnungsgemaess`); nach ergänzten Sätzen sind sie getötet. Übrig bleibt das Vertauschen
+der Argumente in `mltVergleichsgruppe` (gleichwertig). `mltWirktAm` hat keinen gültigen Mutanten.

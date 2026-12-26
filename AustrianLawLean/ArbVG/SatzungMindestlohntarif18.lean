@@ -1,6 +1,8 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.ArbVG.Betriebsvereinbarung
+import AustrianLawLean.ArbVG.KollektivvertragBegriff1
+import AustrianLawLean.ArbVG.Kollektivvertragsangehoerigkeit8
 
 /-!
 # Satzung, Mindestlohntarif und Lehrlingseinkommen (§§ 18 bis 28 ArbVG)
@@ -92,7 +94,8 @@ Zitate (wörtlich aus dem RIS, CC BY 4.0):
 Abgefragt am 26. Dezember 2026, Justiz (OGH und andere ordentliche Gerichte), erste 10 Treffer je Paragraph; VwGH und VfGH nicht abgefragt. Entscheidungen des Bundeseinigungsamts nicht abgefragt. § 18: 2 Treffer, §§ 19 bis 21, 23, 26 bis 28: 0, § 22: 7, § 24: 3, § 25: 1 (zu einem Disziplinarverfahren, nicht verwendet).
 * **OGH RS0127854** (ECLI:AT:OGH0002:2012:RS0127854): »Gegen die Satzungserklärung zum Kollektivvertrag für Arbeitnehmerinnen, die bei Mitgliedern der Berufsvereinigung von Arbeitgebern für Gesundheits- und Sozialberufe beschäftigt sind (BAGS-KV) nach § 18 ArbVG bestehen keine verfassungsrechtlichen Bedenken.« Gegen eine Satzungserklärung (BAGS) keine verfassungsrechtlichen Bedenken.
 * **OGH RS0117523** (ECLI:AT:OGH0002:2003:RS0117523): »Die Festsetzung des Mindestlohntarifs wird nicht bereits durch die Existenz einer kollektivvertragsfähigen Berufsvereinigung für den betroffenen Bereich ausgeschlossen, sondern erst dadurch, dass der Arbeitgeber auch Mitglied dieser Berufsvereinigung ist.« Zur Fassung vor 2011. Eine bloß bestehende Berufsvereinigung hindert den Tarif nach diesem Rechtssatz nicht.
-* **OGH RS0122368** (ECLI:AT:OGH0002:2007:RS0122368): »Bereits der Bestand einer kollektivvertragsfähigen Körperschaft der Arbeitgeber ist (bei Mangel einer Satzung) ausschlaggebend dafür, dass eine Festsetzung von Mindestlohntarifen nicht mehr erfolgen kann, gleichgültig, ob tatsächlich ein Kollektivvertrag abgeschlossen wurde oder nicht.« Zur Fassung vor 2011. Der Bestand einer Körperschaft genügt für den Ausschluss.
+* **OGH 8 ObA 86/20k** (ECLI:AT:OGH0002:2020:008OBA00086.20K.1023.000, 23. 10. 2020, Punkt 3.2.2, zur geltenden Fassung des § 22 Abs 3 Z 1; dort zur Zahnärztekammer, mit Prüfung, ob ihre Zuständigkeit das Arbeitsverhältnis erfasst): »Bereits der Bestand einer kollektivvertragsfähigen Körperschaft der Arbeitgeber allein ist ausschlaggebend dafür, dass eine Festsetzung von Mindestlohntarifen nicht mehr erfolgen kann, gleichgültig, ob auch tatsächlich ein Kollektivvertrag abgeschlossen wurde oder nicht.« Über eine freiwillige Vereinigung ohne Mitgliedschaft des Arbeitgebers sagt die Entscheidung nichts.
+* **OGH RS0122368** (ECLI:AT:OGH0002:2007:RS0122368): »Bereits der Bestand einer kollektivvertragsfähigen Körperschaft der Arbeitgeber ist (bei Mangel einer Satzung) ausschlaggebend dafür, dass eine Festsetzung von Mindestlohntarifen nicht mehr erfolgen kann, gleichgültig, ob tatsächlich ein Kollektivvertrag abgeschlossen wurde oder nicht.« Der Rechtssatz selbst ist zur Fassung vor 2011 ergangen; 8 ObA 86/20k wendet ihn auf die geltende Fassung an.
 * **OGH RS0115710** (ECLI:AT:OGH0002:2001:RS0115710): »Der Mindestlohntarif für im Haushalt Beschäftigte ist für Hauswirtschaftsarbeiten und Betreuungsarbeiten verrichtende Arbeitnehmer eines keinem Kollektivvertrag unterliegenden und - trotz Möglichkeit - keinem kollektivvertragsfähigen Verband angehörigen Seniorenpflegeheims anwendbar.« Anwendung des Haushalts-Mindestlohntarifs auf ein Seniorenpflegeheim ohne Verband; Beispiel.
 * **OGH RS0008777** (ECLI:AT:OGH0002:1975:RS0008777): »Der Mindestlohntarif ist eine Verordnung. Die Auslegung hat nach den §§ 6, 7 ABGB zu erfolgen.« Der Mindestlohntarif ist eine Verordnung.
 * **OGH RS0050929** (ECLI:AT:OGH0002:1989:RS0050929): »Der Mindestlohntarif ist nur eine ergänzende Rechtsquelle zum KollV.« Ergänzende Rechtsquelle zum Kollektivvertrag.
@@ -105,18 +108,27 @@ Abgefragt am 26. Dezember 2026, Justiz (OGH und andere ordentliche Gerichte), er
 
 **Wortlaut:** § 22 Abs 3 Z 1 ArbVG: ein Tarif kommt in Betracht, weil „kollektivvertragsfähige Körperschaften auf Arbeitgeberseite nicht bestehen“ (`NOR40124819`); nach § 4 Abs 2 sind auch freiwillige Berufsvereinigungen kollektivvertragsfähig.
 
-**Rechtsprechung:** OGH, RS0117523: Eine Berufsvereinigung schließt die Festsetzung erst aus, wenn der Arbeitgeber auch ihr Mitglied ist. RS0122368: Bereits der Bestand einer kollektivvertragsfähigen Körperschaft der Arbeitgeber genügt.
+**Rechtsprechung:** OGH, RS0117523: »Die Festsetzung des Mindestlohntarifs wird nicht bereits durch die Existenz einer kollektivvertragsfähigen Berufsvereinigung für den betroffenen Bereich ausgeschlossen, sondern erst dadurch, dass der Arbeitgeber auch Mitglied dieser Berufsvereinigung ist.« Dagegen OGH 8 ObA 86/20k (ECLI:AT:OGH0002:2020:008OBA00086.20K.1023.000): »Bereits der Bestand einer kollektivvertragsfähigen Körperschaft der Arbeitgeber allein ist ausschlaggebend dafür, dass eine Festsetzung von Mindestlohntarifen nicht mehr erfolgen kann, gleichgültig, ob auch tatsächlich ein Kollektivvertrag abgeschlossen wurde oder nicht.« (dort zu einer Kammer).
 
-**Modell:** Ohne Körperschaft ja, mit Kammer oder mit einer Vereinigung, der der Arbeitgeber angehört, nein; mit einer Vereinigung ohne seine Mitgliedschaft offen.
+**Modell:** Ohne Körperschaft ja, mit zuständiger Kammer oder mit einer Vereinigung, der der Arbeitgeber angehört, nein; mit einer freiwilligen Vereinigung ohne seine Mitgliedschaft offen, weil der neuere Obersatz den Bestand genügen lässt, aber nicht zu diesem Fall erging.
+
+### Satzung auf Grund eines Vertrags nach § 18 Abs 4 und das Lehrlingseinkommen
+**Art:** Ergänzung
+
+**Wortlaut:** § 24 Abs 3 Satz 2 ArbVG nimmt „Kollektivverträge im Sinne des § 18 Abs. 4 und Satzungen auf Grund solcher Kollektivverträge“ aus; § 28 Abs 3 Satz 2 nur „Kollektivverträge im Sinne des § 18 Abs. 4“ (`NOR40229113`).
+
+**Rechtsprechung:** Zu § 28 Abs 3 keine gefunden (OGH, Abfrage zum Paragraphen: 0 Treffer).
+
+**Modell:** Ob das Fehlen der Satzungen in § 28 gewollt ist (dann verdrängt eine solche Satzung) oder eine Lücke (dann wie bei § 24), ist offen (`ArbVG.SatzungMindestlohntarif18.lehrlingseinkommenVerdraengt`).
 
 ## Befunde
 
-* **Satzung (`arbvg_satzung_voraussetzungen`):** Alle Voraussetzungen des § 18 Abs 3 müssen vorliegen; dann muss das Amt zuerkennen. Ein Vertrag eines Vereins kann nie gesatzt werden.
+* **Satzung (`arbvg_satzung_voraussetzungen`):** Alle Voraussetzungen des § 18 Abs 3 müssen vorliegen, und gesatzt werden nur rechtsverbindliche Bestimmungen; dann muss das Amt zuerkennen. Ein Vertrag eines Vereins kann nie gesatzt werden.
 * **Freie Dienstnehmer (`arbvg_satzung_freie`):** Ein Vertrag nur für Arbeitsverhältnisse darf für sie seit 2026 nur beim Entgelt und Auslagenersatz gesatzt werden.
 * **Mindestlohntarif (`arbvg_mindestlohntarif_zulaessig`):** Er ist Lückenfüller, wenn keine Arbeitgeberkörperschaft da ist; Kollektivvertrag und Satzung setzen ihn außer Kraft.
-* **Lehrlingseinkommen (`arbvg_lehrlingseinkommen`, `arbvg_lehrling_wirkung`):** Es kommt nur ohne wirksamen Kollektivvertrag; weniger ist ungültig.
+* **Lehrlingseinkommen (`arbvg_lehrlingseinkommen`, `arbvg_lehrling_wirkung`):** Es kommt nur ohne wirksamen Kollektivvertrag; weniger ist ungültig, und eine Satzung verdrängt es nur, soweit sie es regelt.
 
-**Annahmen:** Ob überwiegende Bedeutung oder Gleichartigkeit besteht, ist Wertung. Beträge nennt das Gesetz keine. Antrag und Verfahren sind Sachverhalt. Für die Wirkung von Satzung und Tarif gelten § 3 und § 11 Abs 2 sinngemäß (`ArbVG.KollektivvertragBegriff1`, `ArbVG.Kollektivvertragsangehoerigkeit8.wirksamAb`).
+**Annahmen:** Ob überwiegende Bedeutung oder Gleichartigkeit besteht, ist Wertung. Beträge nennt das Gesetz keine. Antrag und Verfahren sind Sachverhalt. Für die Wirkung von Satzung und Tarif gelten § 3 und § 11 Abs 2 sinngemäß (`ArbVG.KollektivvertragBegriff1`, `ArbVG.Kollektivvertragsangehoerigkeit8.wirksamAb`). Ob eine Regelung in der Satzung das Lehrlingseinkommen regelt, ist Sachverhalt. Kundmachung des Bundesgesetzblattes ist Sachverhalt.
 
 ## Nicht modelliert
 
@@ -130,10 +142,8 @@ Abgefragt am 26. Dezember 2026, Justiz (OGH und andere ordentliche Gerichte), er
 * @nicht-modelliert p25/abs4/satz1: „ohne unnötigen Aufschub“ ist ein Ordnungsgebot.
 * @nicht-modelliert p25/abs6/satz1: Sinngemäße Anwendung des § 21 (Kundmachung).
 * @nicht-modelliert p25/abs6/satz2: Abschrift an die Landeshauptmänner.
-* @nicht-modelliert p27/abs1/satz3: Verweis auf § 25 Abs 4 (Aufschub und Inhalt der Festsetzung).
 * @nicht-modelliert p27/abs2/satz1: Kundmachung im Bundesgesetzblatt II.
 * @nicht-modelliert p27/abs2/satz2: Kataster; Verwaltungshandlung.
-* @nicht-modelliert p27/abs3: Sinngemäße Anwendung auf Abänderung und Aufhebung.
 * @nicht-modelliert p27/abs4: Sinngemäße Anwendung des § 21 Abs 2.
 * Die Fassung der §§ 26 bis 28 vor 2021 und Rechtsprechung dazu.
 
@@ -148,6 +158,8 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.ArbVG.Betriebsvereinbarung (einzelvereinbarungGilt)
+open AustrianLawLean.ArbVG.KollektivvertragBegriff1 (sondervereinbarungGueltig gemeinsamZuVergleichen)
+open AustrianLawLean.ArbVG.Kollektivvertragsangehoerigkeit8 (wirksamAb)
 
 /-! ## Satzung (§§ 18 bis 21) -/
 
@@ -175,11 +187,12 @@ structure Satzungsantrag where
   vereinsVertrag : Bool
   /-- Einzelne Bestimmungen aus einem unmittelbaren rechtlichen und sachlichen Zusammenhang gelöst (Abs 2). -/
   zusammenhangZerrissen : Wertung
+  /-- Gegenstand sind nur Bestimmungen, die für die dem Vertrag unterliegenden Arbeitsverhältnisse rechtsverbindlich (normativ) sind (Abs 2). -/
+  gegenstandNormativ : Wertung
 
 /-- **Darf (und muss) gesatzt werden? (§ 18 Abs 1 bis 3, 5, 6):** Liegen die Voraussetzungen vor, „hat“ das Bundeseinigungsamt zuzuerkennen. Bei einem Vertrag nach
 Abs 4 entfällt die Gleichartigkeit (Abs 5).
 @key p18/abs1/satz1
-@key p18/abs1/satz2
 @key p18/abs2
 @key p18/abs3/satz1
 @key p18/abs3/z1
@@ -191,7 +204,13 @@ Abs 4 entfällt die Gleichartigkeit (Abs 5).
 def satzungsfaehig (a : Satzungsantrag) : Wertung :=
   und (ofBool (a.antragstellerPartei && a.kundgemachtUndInGeltung && !a.vereinsVertrag))
     (und a.ueberwiegendeBedeutung
-      (und (if a.abs4Vertrag then ja else a.gleichartig) (und a.nichtSchonErfasst (nicht a.zusammenhangZerrissen))))
+      (und (if a.abs4Vertrag then ja else a.gleichartig) (und a.nichtSchonErfasst (und (nicht a.zusammenhangZerrissen) a.gegenstandNormativ))))
+
+/-- **Was die Satzung bildet (§ 18 Abs 1 Satz 2 und Abs 2):** die in der Erklärung als rechtsverbindlich bezeichneten Bestimmungen; gesatzt werden kann nur, was für die
+dem Vertrag unterliegenden Arbeitsverhältnisse rechtsverbindlich ist.
+@key p18/abs1/satz2 -/
+def gehoertZurSatzung (alsRechtsverbindlichBezeichnet : Bool) (imVertragRechtsverbindlich : Wertung) : Wertung :=
+  und (ofBool alsRechtsverbindlichBezeichnet) imVertragRechtsverbindlich
 
 /-- Was in einer Satzung für freie Dienstverträge stehen darf. -/
 inductive Inhalt where
@@ -200,10 +219,11 @@ inductive Inhalt where
   | sonstiges
   deriving DecidableEq, Repr
 
-/-- **Satzung für freie Dienstnehmer (§ 18 Abs 3a Satz 1, seit 1. 1. 2026):** Gilt der Vertrag nur für Arbeitsverhältnisse, darf er für freie Dienstverträge nur
-wegen Mindestentgelten und Auslagenersatz gesatzt werden. Gilt er selbst auch für freie Dienstnehmer, sagt Abs 3a nichts (`offen`); vor 2026 gab es Abs 3a nicht.
+/-- **Satzung für freie Dienstnehmer (§ 18 Abs 3a Satz 1, seit 1. 1. 2026):** Schließt Abs 3a diesen Inhalt nicht aus? Gilt der Vertrag nur für Arbeitsverhältnisse, darf er
+für freie Dienstverträge nur wegen Mindestentgelten und Auslagenersatz gesatzt werden. `ja` heißt nur ‚durch Abs 3a nicht ausgeschlossen‘; § 18 Abs 3 bleibt zu prüfen.
+Gilt der Vertrag selbst auch für freie Dienstnehmer, sagt Abs 3a nichts (`offen`); vor 2026 gab es Abs 3a nicht.
 @key p18/abs3a/satz1 -/
-def satzbarFuerFreie (tag : Datum) (vertragNurFuerArbeitsverhaeltnisse : Bool) (i : Inhalt) : Wertung :=
+def abs3aSchliesstInhaltNichtAus (tag : Datum) (vertragNurFuerArbeitsverhaeltnisse : Bool) (i : Inhalt) : Wertung :=
   if Datum.lt tag ⟨2026, 1, 1⟩ then offen
   else if vertragNurFuerArbeitsverhaeltnisse then ofBool (i = .mindestentgelt || i = .auslagenersatz)
   else offen
@@ -212,11 +232,19 @@ def satzbarFuerFreie (tag : Datum) (vertragNurFuerArbeitsverhaeltnisse : Bool) (
 @key p18/abs3a/satz2 -/
 def entgeltFreie (centJeStunde stunden : Nat) : Nat := centJeStunde * stunden
 
-/-- **Wirkung der Satzung (§ 19 Abs 1):** im Geltungsbereich unmittelbar verbindlich, wenn gehörig kundgemacht (§ 3 und § 11 Abs 2 sinngemäß: Günstigkeit und
-Wirksamkeitsbeginn wie beim Kollektivvertrag).
+/-- **Wirkung der Satzung (§ 19 Abs 1):** im Geltungsbereich unmittelbar verbindlich, wenn gehörig kundgemacht (`kundgemacht`, sonst `none`), ab dem Wirksamkeitsbeginn:
+der festgesetzte Tag, sonst der Tag nach der Kundmachung (§ 11 Abs 2 sinngemäß).
 @key p19/abs1/satz1
 @key p19/abs1/satz2 -/
-def satzungWirkt (kundgemacht : Bool) (imGeltungsbereich : Wertung) : Wertung := und (ofBool kundgemacht) imGeltungsbereich
+def satzungWirktAm (kundgemacht : Option Datum) (festgesetzterBeginn : Option Datum) (imGeltungsbereich : Wertung) (tag : Datum) : Wertung :=
+  match kundgemacht with
+  | none => nein
+  | some k => und (ofBool (Datum.le (wirksamAb festgesetzterBeginn k) tag)) imGeltungsbereich
+
+/-- **Sondervereinbarung neben der Satzung (§ 19 Abs 1 Satz 2 mit § 3 Abs 1 sinngemäß).**
+@key p19/abs1/satz2 -/
+def satzungSondervereinbarungGueltig (ausgeschlossen : Bool) (guenstiger geregelt : Wertung) : Wertung :=
+  sondervereinbarungGueltig true ausgeschlossen guenstiger geregelt
 
 /-- **Verdrängung (§ 19 Abs 2):** Ein Kollektivvertrag setzt die Satzung in seinem Geltungsbereich außer Kraft, ein Vertrag nach § 18 Abs 4 nicht.
 @key p19/abs2/satz1
@@ -269,12 +297,20 @@ def mindestlohntarifZulaessig (antragArbeitnehmerKoerperschaft : Bool) (seite : 
 @key p23/t1/satz2 -/
 def niveauZusaetzlichZuBedenken (bisher niveauVerwandt : Nat) : Bool := bisher < niveauVerwandt
 
-/-- **Wirkung (§ 24 Abs 1 und Abs 2):** kundgemacht und im Geltungsbereich unmittelbar verbindlich; Sondervereinbarungen nur günstiger oder über Nichtgeregeltes,
-wie bei der Betriebsvereinbarung (ohne Ausschlussklausel; § 3 Abs 2 und § 11 Abs 2 sinngemäß).
+/-- **Wirkung (§ 24 Abs 1):** im Geltungsbereich unmittelbar verbindlich, wenn gehörig kundgemacht, ab dem Wirksamkeitsbeginn (§ 11 Abs 2 sinngemäß, § 24 Abs 2 Satz 3).
 @key p24/abs1
-@key p24/abs2/satz1
-@key p24/abs2/satz2
 @key p24/abs2/satz3 -/
+def mltWirktAm (kundgemacht : Option Datum) (festgesetzterBeginn : Option Datum) (imGeltungsbereich : Wertung) (tag : Datum) : Wertung :=
+  satzungWirktAm kundgemacht festgesetzterBeginn imGeltungsbereich tag
+
+/-- **Gruppenvergleich (§ 24 Abs 2 Satz 3 mit § 3 Abs 2 sinngemäß):** Zusammen verglichen werden Bestimmungen im rechtlichen und sachlichen Zusammenhang.
+@key p24/abs2/satz3 -/
+def mltVergleichsgruppe (rechtlich sachlich : Wertung) : Wertung := gemeinsamZuVergleichen rechtlich sachlich
+
+/-- **Sondervereinbarung (§ 24 Abs 2):** nur günstiger oder über Nichtgeregeltes, wie bei der Betriebsvereinbarung (ohne Ausschlussklausel). `guenstiger` ist das Ergebnis
+des Vergleichs nach `mltVergleichsgruppe`.
+@key p24/abs2/satz1
+@key p24/abs2/satz2 -/
 def mltSondervereinbarungGueltig (guenstiger geregelt : Wertung) : Wertung := einzelvereinbarungGilt guenstiger geregelt
 
 /-- Was den Mindestlohntarif außer Kraft setzen kann. -/
@@ -304,21 +340,40 @@ inductive Raum where
   | teilEinesLandes
   deriving DecidableEq, Repr
 
-/-- **Raum (§ 25 Abs 1):** nur für ein oder mehrere Länder oder das Bundesgebiet.
+/-- **Raum (§ 25 Abs 1):** nur für ein oder mehrere Länder (höchstens die neun) oder das Bundesgebiet.
 @key p25/abs1 -/
 def raumZulaessig : Raum → Bool
-  | .laender n => 1 ≤ n
+  | .laender n => 1 ≤ n && n ≤ 9
   | .bundesgebiet => true
   | .teilEinesLandes => false
 
-/-- **Antrag (§ 25 Abs 2):** von einem Berechtigten nach § 22 Abs 1, schriftlich, mit Angaben zur Notwendigkeit und Vorschlag zur Höhe. Für das Lehrlingseinkommen
-verlangt § 27 Abs 1 dasselbe.
+/-- **Antrag (§ 25 Abs 2):** von einem Berechtigten nach § 22 Abs 1, schriftlich, mit Angaben zur Notwendigkeit und Vorschlag zur Höhe.
 @key p25/abs2/satz1
-@key p25/abs2/satz2
-@key p27/abs1/satz1
-@key p27/abs1/satz2 -/
+@key p25/abs2/satz2 -/
 def antragOrdnungsgemaess (berechtigt schriftlich notwendigkeitsAngaben hoehenVorschlag : Bool) : Bool :=
   berechtigt && schriftlich && notwendigkeitsAngaben && hoehenVorschlag
+
+/-- Wofür ein Verfahren über das Lehrlingseinkommen geführt wird. -/
+inductive Verfahrensart where
+  | festsetzung
+  | abaenderung
+  | aufhebung
+  deriving DecidableEq, Repr
+
+/-- **Antrag zum Lehrlingseinkommen (§ 27 Abs 1 Satz 1 und 2, Abs 3 sinngemäß auch für Abänderung und Aufhebung):** wie beim Tarif. Fehlt bei der Aufhebung nur der
+Höhenvorschlag, ist offen, ob das schadet (**Lesart**: „sinngemäß“).
+@key p27/abs1/satz1
+@key p27/abs1/satz2
+@key p27/abs3 -/
+def lehrlingAntragOrdnungsgemaess (art : Verfahrensart) (berechtigt schriftlich notwendigkeitsAngaben hoehenVorschlag : Bool) : Wertung :=
+  und (ofBool (berechtigt && schriftlich && notwendigkeitsAngaben))
+    (if hoehenVorschlag then ja else if art = .aufhebung then offen else nein)
+
+/-- **Inhalt der Festsetzung des Lehrlingseinkommens (§ 27 Abs 1 Satz 3 mit § 25 Abs 4 Satz 2 sinngemäß):** Beträge, Geltungsbereich und Beginn; bei der Aufhebung ist
+offen, ob Beträge zu nennen sind.
+@key p27/abs1/satz3 -/
+def lehrlingFestsetzungVollstaendig (art : Verfahrensart) (betraege geltungsbereich beginn : Bool) : Wertung :=
+  und (ofBool (geltungsbereich && beginn)) (if betraege then ja else if art = .aufhebung then offen else nein)
 
 /-- **Anhörung und Inhalt (§ 25 Abs 3 und 4 Satz 2):** vor der Festsetzung die Landeshauptmänner hören; Mindestentgelte, Auslagensätze, Geltungsbereich und Beginn
 festsetzen (Abs 5: auch bei Änderung).
@@ -350,24 +405,27 @@ def hoehenMassstab (regelungenBestehen : Bool) : Massstab := if regelungenBesteh
 /-- **Wirkung (§ 28 Abs 1):** kundgemacht und im Geltungsbereich unmittelbar verbindlich. -/
 def lehrlingseinkommenWirkt (kundgemacht : Bool) (imGeltungsbereich : Wertung) : Wertung := und (ofBool kundgemacht) imGeltungsbereich
 
-/-- **Sondervereinbarung (§ 28 Abs 2 Satz 2):** nur gültig, soweit für den Lehrling günstiger (kein Ausweichen auf Nichtgeregeltes).
+/-- **Sondervereinbarung (§ 28 Abs 2):** Das festgesetzte Lehrlingseinkommen kann weder aufgehoben noch beschränkt werden; eine Vereinbarung gilt nur, soweit sie günstiger
+ist. Ergibt den Betrag, der dem Lehrling zusteht (Cent; `vereinbart` = `none`: keine Vereinbarung).
 @key p28/abs1
 @key p28/abs2/satz1
 @key p28/abs2/satz2 -/
-def lehrlingsVereinbarungGueltig (guenstiger : Wertung) : Wertung := guenstiger
+def lehrlingseinkommenNachVereinbarung (festgesetzt : Nat) (vereinbart : Option Nat) : Nat := vereinbart.elim festgesetzt (max festgesetzt)
 
-/-- **Außerkrafttreten (§ 28 Abs 3 Satz 1 und 2):** Kollektivverträge (außer nach § 18 Abs 4) setzen es außer Kraft, Satzungen nur, wenn sie das Lehrlingseinkommen regeln.
+/-- **Außerkrafttreten (§ 28 Abs 3 Satz 1 und 2):** für den Geltungsbereich des Vertrags oder der Satzung (`imBereich`). Kollektivverträge setzen es außer Kraft, außer
+nach § 18 Abs 4; Satzungen nur, wenn sie das Lehrlingseinkommen regeln. Für eine Satzung auf Grund eines Vertrags nach Abs 4 ist es offen (siehe Spannungen).
 @key p28/abs3/satz1
 @key p28/abs3/satz2 -/
-def lehrlingseinkommenVerdraengt (a : Abloeser) (regeltLehrlingseinkommen : Bool) : Bool :=
+def lehrlingseinkommenVerdraengt (a : Abloeser) (regeltLehrlingseinkommen : Bool) (imBereich : Wertung) : Wertung :=
   match a with
-  | .kollektivvertrag abs4 => !abs4
-  | .satzung abs4 => !abs4 && regeltLehrlingseinkommen
+  | .kollektivvertrag abs4 => if abs4 then nein else imBereich
+  | .satzung abs4 =>
+    if !regeltLehrlingseinkommen then nein else if abs4 then und imBereich offen else imBereich
 
 /-! ## Sätze -/
 
 /-- Antrag, der alle Voraussetzungen erfüllt (nur Beispiel). -/
-def musterAntrag : Satzungsantrag := ⟨true, true, ja, ja, ja, false, false, nein⟩
+def musterAntrag : Satzungsantrag := ⟨true, true, ja, ja, ja, false, false, nein, ja⟩
 
 /-- **Satz (Satzung, kumulativ):** Fehlt eine Voraussetzung, keine Satzung; ein Vereinsvertrag nie; bei einem Vertrag nach Abs 4 schadet fehlende Gleichartigkeit nicht. -/
 theorem arbvg_satzung_voraussetzungen :
@@ -377,7 +435,9 @@ theorem arbvg_satzung_voraussetzungen :
     satzungsfaehig { musterAntrag with gleichartig := nein } = nein ∧
     satzungsfaehig { musterAntrag with gleichartig := nein, abs4Vertrag := true } = ja ∧
     satzungsfaehig { musterAntrag with nichtSchonErfasst := offen } = offen ∧
-    satzungsfaehig { musterAntrag with zusammenhangZerrissen := ja } = nein := by decide
+    satzungsfaehig { musterAntrag with zusammenhangZerrissen := ja } = nein ∧
+    satzungsfaehig { musterAntrag with gegenstandNormativ := nein } = nein ∧
+    gehoertZurSatzung true ja = ja ∧ gehoertZurSatzung true nein = nein ∧ gehoertZurSatzung false ja = nein := by decide
 
 /-- **Satz (Abs-4-Vertrag):** Alle drei Merkmale sind nötig. -/
 theorem arbvg_abs4_vertrag :
@@ -386,14 +446,21 @@ theorem arbvg_abs4_vertrag :
 
 /-- **Satz (freie Dienstnehmer):** Ein Vertrag nur für Arbeitsverhältnisse darf für sie nur beim Entgelt und Auslagenersatz gesatzt werden, seit 1. 1. 2026. -/
 theorem arbvg_satzung_freie :
-    satzbarFuerFreie ⟨2026, 1, 1⟩ true .mindestentgelt = ja ∧ satzbarFuerFreie ⟨2026, 1, 1⟩ true .auslagenersatz = ja ∧
-    satzbarFuerFreie ⟨2026, 1, 1⟩ true .sonstiges = nein ∧ satzbarFuerFreie ⟨2025, 12, 31⟩ true .mindestentgelt = offen ∧
-    satzbarFuerFreie ⟨2026, 1, 1⟩ false .sonstiges = offen ∧ entgeltFreie 1500 80 = 120000 := by decide
+    abs3aSchliesstInhaltNichtAus ⟨2026, 1, 1⟩ true .mindestentgelt = ja ∧ abs3aSchliesstInhaltNichtAus ⟨2026, 1, 1⟩ true .auslagenersatz = ja ∧
+    abs3aSchliesstInhaltNichtAus ⟨2026, 1, 1⟩ true .sonstiges = nein ∧ abs3aSchliesstInhaltNichtAus ⟨2025, 12, 31⟩ true .mindestentgelt = offen ∧
+    abs3aSchliesstInhaltNichtAus ⟨2026, 1, 1⟩ false .sonstiges = offen ∧ entgeltFreie 1500 80 = 120000 := by decide
 
 /-- **Satz (Vorrang des Kollektivvertrags):** Ein gewöhnlicher Vertrag verdrängt die Satzung, ein Abs-4-Vertrag nicht. -/
 theorem arbvg_satzung_verdraengt :
-    satzungVerdraengt ja false = ja ∧ satzungVerdraengt ja true = nein ∧ satzungVerdraengt nein false = nein ∧ satzungWirkt false ja = nein ∧
-    satzungWirkt true offen = offen := by decide
+    satzungVerdraengt ja false = ja ∧ satzungVerdraengt ja true = nein ∧ satzungVerdraengt nein false = nein := by decide
+
+/-- **Satz (Beginn und Sondervereinbarung):** Ohne Kundmachung wirkt nichts; sonst ab dem festgesetzten Tag, sonst ab dem Folgetag der Kundmachung; ungünstigere
+Vereinbarungen neben der Satzung sind ungültig. -/
+theorem arbvg_satzung_wirkung :
+    satzungWirktAm none none ja ⟨2026, 5, 1⟩ = nein ∧ satzungWirktAm (some ⟨2026, 3, 4⟩) none ja ⟨2026, 3, 4⟩ = nein ∧
+    satzungWirktAm (some ⟨2026, 3, 4⟩) none ja ⟨2026, 3, 5⟩ = ja ∧ satzungWirktAm (some ⟨2026, 3, 4⟩) (some ⟨2026, 1, 1⟩) ja ⟨2026, 1, 1⟩ = ja ∧
+    mltWirktAm (some ⟨2026, 3, 4⟩) none offen ⟨2026, 3, 5⟩ = offen ∧ satzungSondervereinbarungGueltig false nein ja = nein ∧
+    satzungSondervereinbarungGueltig false ja ja = ja ∧ mltVergleichsgruppe ja nein = nein := by decide
 
 /-- **Satz (Verfahren):** Jeder der vier Schritte ist nötig, ebenso jede der vier Festsetzungen. -/
 theorem arbvg_satzung_verfahren :
@@ -425,9 +492,15 @@ theorem arbvg_tarif_nachwirkung :
 
 /-- **Satz (Raum und Antrag):** Ein Teil eines Landes reicht nicht; der Antrag braucht alle vier Merkmale und die Festsetzung die Anhörung. -/
 theorem arbvg_raum_antrag :
-    raumZulaessig (.laender 1) = true ∧ raumZulaessig (.laender 0) = false ∧ raumZulaessig .teilEinesLandes = false ∧ raumZulaessig .bundesgebiet = true ∧
+    raumZulaessig (.laender 1) = true ∧ raumZulaessig (.laender 9) = true ∧ raumZulaessig (.laender 10) = false ∧ raumZulaessig (.laender 0) = false ∧
+    raumZulaessig .teilEinesLandes = false ∧ raumZulaessig .bundesgebiet = true ∧
     antragOrdnungsgemaess true true true false = false ∧ antragOrdnungsgemaess true true true true = true ∧
-    festsetzungVollstaendig false true true true = false ∧ festsetzungVollstaendig true true true true = true := by decide
+    festsetzungVollstaendig false true true true = false ∧ festsetzungVollstaendig true true true true = true ∧
+    lehrlingAntragOrdnungsgemaess .abaenderung true true true false = nein ∧ lehrlingAntragOrdnungsgemaess .aufhebung true true true false = offen ∧
+    lehrlingAntragOrdnungsgemaess .festsetzung true true true true = ja ∧
+    lehrlingAntragOrdnungsgemaess .festsetzung true false true true = nein ∧ lehrlingAntragOrdnungsgemaess .festsetzung false true true true = nein ∧ lehrlingFestsetzungVollstaendig .festsetzung true true true = ja ∧
+    lehrlingFestsetzungVollstaendig .abaenderung false true true = nein ∧ lehrlingFestsetzungVollstaendig .aufhebung false true true = offen ∧
+    lehrlingFestsetzungVollstaendig .aufhebung false false true = nein := by decide
 
 /-- **Satz (Lehrlingseinkommen):** ohne Antrag oder mit wirksamem Vertrag nicht; ein Vertrag nach § 18 Abs 4 hindert nicht; Maßstab verwandte Berufe, sonst Ortsgebrauch. -/
 theorem arbvg_lehrlingseinkommen :
@@ -435,11 +508,15 @@ theorem arbvg_lehrlingseinkommen :
     lehrlingseinkommenFestzusetzen true ja true = ja ∧ lehrlingseinkommenFestzusetzen false nein false = nein ∧
     hoehenMassstab true = .verwandteLehrberufe ∧ hoehenMassstab false = .ortsgebrauch := by decide
 
-/-- **Satz (Wirkung des Lehrlingseinkommens):** nur günstiger weicht ab; eine Satzung ohne Regelung dazu verdrängt es nicht. -/
+/-- **Satz (Wirkung des Lehrlingseinkommens):** nur günstiger weicht ab; eine Satzung ohne Regelung dazu verdrängt es nicht, mit Regelung schon; auf Grund eines
+Vertrags nach Abs 4 ist es offen; außerhalb des Bereichs nie. -/
 theorem arbvg_lehrling_wirkung :
-    lehrlingsVereinbarungGueltig nein = nein ∧ lehrlingsVereinbarungGueltig ja = ja ∧ lehrlingseinkommenWirkt true ja = ja ∧
-    lehrlingseinkommenWirkt false ja = nein ∧ lehrlingseinkommenVerdraengt (.satzung false) false = false ∧
-    lehrlingseinkommenVerdraengt (.satzung false) true = true ∧ lehrlingseinkommenVerdraengt (.kollektivvertrag false) false = true ∧
-    lehrlingseinkommenVerdraengt (.kollektivvertrag true) false = false := by decide
+    lehrlingseinkommenNachVereinbarung 80000 (some 70000) = 80000 ∧ lehrlingseinkommenNachVereinbarung 80000 (some 90000) = 90000 ∧
+    lehrlingseinkommenNachVereinbarung 80000 none = 80000 ∧ lehrlingseinkommenWirkt true ja = ja ∧ lehrlingseinkommenWirkt false ja = nein ∧
+    lehrlingseinkommenVerdraengt (.satzung false) false ja = nein ∧ lehrlingseinkommenVerdraengt (.satzung false) true ja = ja ∧
+    lehrlingseinkommenVerdraengt (.satzung true) true ja = offen ∧ lehrlingseinkommenVerdraengt (.satzung true) true nein = nein ∧
+    lehrlingseinkommenVerdraengt (.satzung true) false ja = nein ∧
+    lehrlingseinkommenVerdraengt (.kollektivvertrag false) false ja = ja ∧ lehrlingseinkommenVerdraengt (.kollektivvertrag false) false nein = nein ∧
+    lehrlingseinkommenVerdraengt (.kollektivvertrag true) false ja = nein := by decide
 
 end AustrianLawLean.ArbVG.SatzungMindestlohntarif18

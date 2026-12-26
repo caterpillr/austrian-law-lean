@@ -11,8 +11,7 @@ Zitate (wörtlich aus dem RIS, CC BY 4.0):
 * **§ 37 ArbVG:**
   * § 37 Abs 1: „Die Arbeitnehmer dürfen in der Ausübung ihrer betriebsverfassungsrechtlichen Befugnisse nicht beschränkt und aus diesem Grunde nicht benachteiligt werden.“
   * § 37 Abs 2: „Die Arbeitnehmer können Anfragen, Wünsche, Beschwerden, Anzeigen oder Anregungen beim Betriebsrat, bei jedem seiner Mitglieder und beim Betriebsinhaber vorbringen.“
-  * § 37 Abs 3 Satz 1: „Die sich aus dem Arbeitsverhältnis ergebenden Informations-, Interventions-, Überwachungs-, Anhörungs- und Beratungsrechte des einzelnen Arbeitnehmers gegenüber dem Betriebsinhaber und die entsprechenden Pflichten des Betriebsinhabers werden durch den II.“
-  * § 37 Abs 3 Satz 2: „Teil dieses Bundesgesetzes nicht berührt.“
+  * § 37 Abs 3: „Die sich aus dem Arbeitsverhältnis ergebenden Informations-, Interventions-, Überwachungs-, Anhörungs- und Beratungsrechte des einzelnen Arbeitnehmers gegenüber dem Betriebsinhaber und die entsprechenden Pflichten des Betriebsinhabers werden durch den II. Teil dieses Bundesgesetzes nicht berührt.“
 * **§ 38 ArbVG:**
   * § 38: „Die Organe der Arbeitnehmerschaft des Betriebes haben die Aufgabe, die wirtschaftlichen, sozialen, gesundheitlichen und kulturellen Interessen der Arbeitnehmer im Betrieb wahrzunehmen und zu fördern.“
 * **§ 39 ArbVG:**
@@ -66,9 +65,9 @@ Abgefragt am 26. Dezember 2026, Justiz (OGH und andere ordentliche Gerichte), er
 
 ## Befunde
 
-* **Benachteiligung (`arbvg_benachteiligung`):** Ohne Nachteil oder ohne den Grund „Ausübung der Befugnis“ liegt kein Verstoß vor.
+* **Behindern und benachteiligen (`arbvg_benachteiligung`):** Wer Arbeitnehmer in ihren Befugnissen beschränkt, verstößt schon damit; ein Nachteil zählt erst, wenn er wegen der Ausübung zugefügt wird.
 * **Gruppen (`arbvg_gruppe_vereinbart`, `arbvg_gruppe_lehrling_mitglied`):** Vereinbartes Angestelltenrecht zählt nur unwiderruflich; Betriebsratsmitglieder folgen der wählenden Gruppe.
-* **Befugnisse (`arbvg_befugnisse_nur_mit_zuerkennung`):** Von den freiwilligen Vereinigungen haben sie nur jene mit zuerkannter Kollektivvertragsfähigkeit.
+* **Befugnisse (`arbvg_befugnisse_nur_mit_zuerkennung`):** Von den freiwilligen Vereinigungen haben sie nur jene mit zuerkannter Kollektivvertragsfähigkeit, auch beim Zutritt und bei Klagen.
 * **Versammlung (`arbvg_versammlung_aufgaben`):** Jede Versammlung hat ihre eigene Liste; eine Entlastung des Betriebsrats gibt es nicht.
 
 **Annahmen:** Nachteil und Motiv sind Wertungen. Die Gruppe der Person ist Sachverhalt. Die Liste des § 42 ist als „obliegt“ gelesen; über weitere Befugnisse sagt sie nichts.
@@ -98,10 +97,11 @@ open AustrianLawLean.ArbVG.Betriebsrat (BrGruppe)
 
 /-! ## Rechte des Einzelnen (§ 37) -/
 
-/-- **Benachteiligung (§ 37 Abs 1):** verboten, wenn jemandem ein Nachteil **wegen** der Ausübung betriebsverfassungsrechtlicher Befugnisse zugefügt wird
-(objektiv Nachteil, subjektiv Motiv: RS0051020). Die Maßnahme ist dann grundsätzlich nichtig (RS0051036).
+/-- **Verstoß gegen § 37 Abs 1:** Arbeitnehmer dürfen in der Ausübung ihrer betriebsverfassungsrechtlichen Befugnisse nicht **beschränkt** und aus diesem Grunde nicht
+**benachteiligt** werden (zwei Verbote, RS0051049). Beschränkt wird durch die Handlung selbst; die Benachteiligung braucht objektiv einen Nachteil und subjektiv das
+Motiv (RS0051020). Die Maßnahme ist dann grundsätzlich nichtig (RS0051036).
 @key p37/abs1 -/
-def benachteiligungVerboten (nachteil wegenBefugnisausuebung : Wertung) : Wertung := und nachteil wegenBefugnisausuebung
+def verstossPara37 (beschraenkung nachteil wegenBefugnisausuebung : Wertung) : Wertung := oder beschraenkung (und nachteil wegenBefugnisausuebung)
 
 /-- Wohin man sich wenden kann. -/
 inductive Adressat where
@@ -124,17 +124,29 @@ nicht befugt. Über andere Handlungen sagt der Satz nichts (`offen`).
 @key p39/abs3/satz2 -/
 def organDarf (selbststaendigeAnordnung : Bool) : Wertung := if selbststaendigeAnordnung then nein else offen
 
-/-- **Zutritt (§ 39 Abs 4 Satz 2):** Den Vertretern der Berufsvereinigung und der gesetzlichen Vertretung ist nach Unterrichtung des Betriebsinhabers Zutritt zu
-gewähren, wenn sie beigezogen wurden oder es zur Ausübung ihrer Befugnisse sonst erforderlich ist. Abs 3 (keine Störung) und § 115 Abs 4 gelten sinngemäß.
-@key p39/abs4/satz2 -/
-def zutrittZuGewaehren (beigezogen : Bool) (sonstErforderlich : Wertung) (unterrichtet : Bool) : Wertung :=
-  und (ofBool unterrichtet) (oder (ofBool beigezogen) sonstErforderlich)
+/-- Wer Zutritt verlangt. -/
+inductive Vertretung where
+  /-- Zuständige freiwillige Berufsvereinigung mit ihrem Stand nach § 5. -/
+  | freiwillig (status : AustrianLawLean.ArbVG.Kollektivvertragsfaehigkeit4.Status)
+  /-- Gesetzliche Interessenvertretung der Arbeitnehmer. -/
+  | gesetzlich
 
 /-- **Befugnisse der freiwilligen Vereinigungen (§ 39 Abs 5):** nur jenen mit zuerkannter Kollektivvertragsfähigkeit (§ 5,
 `ArbVG.Kollektivvertragsfaehigkeit4.status`).
 @key p39/abs5 -/
 def befugnisseFreiwilliger (status : AustrianLawLean.ArbVG.Kollektivvertragsfaehigkeit4.Status) : Bool :=
   status = .faehig
+
+/-- Stehen die Befugnisse dieser Vertretung zu? Die gesetzliche immer, die freiwillige nach § 39 Abs 5. -/
+def vertretungBefugt : Vertretung → Bool
+  | .freiwillig s => befugnisseFreiwilliger s
+  | .gesetzlich => true
+
+/-- **Zutritt (§ 39 Abs 4 Satz 2 und Abs 5):** Den Vertretern der befugten Berufsvereinigung und der gesetzlichen Vertretung ist nach Unterrichtung des Betriebsinhabers
+Zutritt zu gewähren, wenn sie beigezogen wurden oder es zur Ausübung ihrer Befugnisse sonst erforderlich ist. Abs 3 (keine Störung) und § 115 Abs 4 gelten sinngemäß.
+@key p39/abs4/satz2 -/
+def zutrittZuGewaehren (vertretung : Vertretung) (beigezogen : Bool) (sonstErforderlich : Wertung) (unterrichtet : Bool) : Wertung :=
+  und (ofBool (vertretungBefugt vertretung && unterrichtet)) (oder (ofBool beigezogen) sonstErforderlich)
 
 /-! ## Versammlung und Gruppenzugehörigkeit (§§ 41, 42) -/
 
@@ -207,20 +219,22 @@ def obliegt : Versammlung → Aufgabe → Bool
 
 /-! ## Sätze -/
 
-/-- **Satz (Benachteiligung):** Ohne Nachteil oder ohne dieses Motiv kein Verstoß. -/
+/-- **Satz (zwei Verbote):** Eine Beschränkung genügt ohne Nachteil und Motiv; ein Nachteil ohne dieses Motiv und ohne Beschränkung nicht; offenes Motiv bleibt offen. -/
 theorem arbvg_benachteiligung :
-    benachteiligungVerboten ja ja = ja ∧ benachteiligungVerboten nein ja = nein ∧ benachteiligungVerboten ja nein = nein ∧
-    benachteiligungVerboten ja offen = offen := by decide
+    verstossPara37 ja nein nein = ja ∧ verstossPara37 nein ja ja = ja ∧ verstossPara37 nein nein ja = nein ∧ verstossPara37 nein ja nein = nein ∧
+    verstossPara37 nein ja offen = offen := by decide
 
 /-- **Satz (Adressaten):** Betriebsrat, jedes Mitglied und der Betriebsinhaber. -/
 theorem arbvg_vorbringen :
     vorbringenMoeglich .betriebsrat = ja ∧ vorbringenMoeglich .betriebsratsMitglied = ja ∧ vorbringenMoeglich .betriebsinhaber = ja ∧
     vorbringenMoeglich .sonstige = offen := by decide
 
-/-- **Satz (Anordnungen und Zutritt):** Keine selbständigen Anordnungen; Zutritt nur nach Unterrichtung und bei Beiziehung oder Erforderlichkeit. -/
+/-- **Satz (Anordnungen und Zutritt):** Keine selbständigen Anordnungen; Zutritt nur nach Unterrichtung und bei Beiziehung oder Erforderlichkeit, für die freiwillige
+Vereinigung nur mit zuerkannter Fähigkeit. -/
 theorem arbvg_organe_grenzen :
-    organDarf true = nein ∧ organDarf false = offen ∧ zutrittZuGewaehren true nein true = ja ∧ zutrittZuGewaehren true ja false = nein ∧
-    zutrittZuGewaehren false nein true = nein ∧ zutrittZuGewaehren false offen true = offen := by decide
+    organDarf true = nein ∧ organDarf false = offen ∧ zutrittZuGewaehren .gesetzlich true nein true = ja ∧ zutrittZuGewaehren .gesetzlich true ja false = nein ∧
+    zutrittZuGewaehren .gesetzlich false nein true = nein ∧ zutrittZuGewaehren .gesetzlich false offen true = offen ∧
+    zutrittZuGewaehren (.freiwillig .faehig) true nein true = ja ∧ zutrittZuGewaehren (.freiwillig .zuerkennungOffen) true ja true = nein := by decide
 
 /-- **Satz (freiwillige Vereinigungen):** Befugnisse nur mit zuerkannter Fähigkeit. -/
 theorem arbvg_befugnisse_nur_mit_zuerkennung :

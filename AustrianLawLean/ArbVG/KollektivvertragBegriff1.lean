@@ -10,15 +10,12 @@ Fassung: RIS, geltende Fassung am 26. Dezember 2026, CC BY 4.0, Arbeitsverfassun
 Zitate (wörtlich aus dem RIS, CC BY 4.0):
 * **§ 1 ArbVG:**
   * § 1 Abs 1 Satz 1: „Die Bestimmungen des I. Teiles gelten – soweit im folgenden nicht anderes bestimmt ist – für Arbeitsverhältnisse aller Art, die auf einem privatrechtlichen Vertrag beruhen.“
-  * § 1 Abs 1 Satz 2: „Die Bestimmungen des 1. bis 3.“
-  * § 1 Abs 1 Satz 3: „Hauptstückes des I. Teiles gelten auch für freie Dienstverhältnisse nach § 4 Abs. 4 des Allgemeinen Sozialversicherungsgesetzes – ASVG, BGBl. Nr. 189/1955, wobei unter dem Begriff … Arbeitnehmer … auch … freie Dienstnehmer … , unter den Begriffen … Arbeitsverhältnis und Arbeitsvertrag … auch … freies Dienstverhältnis und freier Dienstvertrag … und unter dem Begriff … Arbeitgeber … auch … Dienstgeber der freien Dienstnehmer … zu verstehen ist.“
-  * § 1 Abs 2 Satz 1: „Ausgenommen von den Bestimmungen des 1. bis 4.“
-  * § 1 Abs 2 Satz 2: „Hauptstückes sind“
+  * § 1 Abs 1 Satz 2 und 3: „Die Bestimmungen des 1. bis 3. Hauptstückes des I. Teiles gelten auch für freie Dienstverhältnisse nach § 4 Abs. 4 des Allgemeinen Sozialversicherungsgesetzes – ASVG, BGBl. Nr. 189/1955, wobei unter dem Begriff … Arbeitnehmer … auch … freie Dienstnehmer … , unter den Begriffen … Arbeitsverhältnis und Arbeitsvertrag … auch … freies Dienstverhältnis und freier Dienstvertrag … und unter dem Begriff … Arbeitgeber … auch … Dienstgeber der freien Dienstnehmer … zu verstehen ist.“
+  * § 1 Abs 2: „Ausgenommen von den Bestimmungen des 1. bis 4. Hauptstückes sind“
   * § 1 Abs 2 Z 1: „Arbeitsverhältnisse der land- und forstwirtschaftlichen Arbeiter sowie freie Dienstverhältnisse in Betrieben der Land- und Forstwirtschaft, auf die Abschnitt 13 des Landarbeitsgesetzes 2021, BGBl. I Nr. 78/2021, Anwendung findet;“
   * § 1 Abs 2 Z 2: „Arbeitsverhältnisse, die dem Heimarbeitsgesetz 1960, BGBl. Nr. 105/1961, unterliegen;“
   * § 1 Abs 2 Z 3: „Arbeitsverhältnisse zum Bund, zu den Ländern, Gemeindeverbänden und Gemeinden sowie zu den von diesen Gebietskörperschaften verwalteten Betrieben, Unternehmungen, Anstalten, Stiftungen und Fonds, für die auf Grund eines Gesetzes Vorschriften Anwendung finden, die den wesentlichen Inhalt des Arbeitsvertrages zwingend festlegen.“
-  * § 1 Abs 3 Satz 1: „Die Bestimmungen des 5. Hauptstückes gelten nur für Betriebe, die den Bestimmungen des II.“
-  * § 1 Abs 3 Satz 2: „Teiles unterliegen.“
+  * § 1 Abs 3: „Die Bestimmungen des 5. Hauptstückes gelten nur für Betriebe, die den Bestimmungen des II. Teiles unterliegen.“
 * **§ 2 ArbVG:**
   * § 2 Abs 1: „Kollektivverträge sind Vereinbarungen, die zwischen kollektivvertragsfähigen Körperschaften der Arbeitgeber einerseits und der Arbeitnehmer andererseits schriftlich abgeschlossen werden.“
   * § 2 Abs 2 Satz 1: „Durch Kollektivverträge können geregelt werden:“
@@ -191,8 +188,9 @@ def regelbar : Gegenstand → Wertung
   | .gesetzlichUebertragen u => ofBool u
   | .sonstiges => nein
 
-/-- Ist eine Klausel trotz Widerspruch zu zwingendem Gesetzesrecht wirksam? Nur mit ausdrücklicher Ermächtigung (RS0050828). -/
-def klauselTrotzZwingendemRecht (widersprichtZwingendemRecht : Wertung) (gesetzErmaechtigt : Bool) : Wertung :=
+/-- Schließt zwingendes Gesetzesrecht die Klausel nicht aus? Ein Widerspruch schadet nur ohne ausdrückliche Ermächtigung (RS0050828). `ja` heißt nur ‚kein Ausschlussgrund aus
+zwingendem Recht‘; ob der Kollektivvertrag den Gegenstand regeln darf (§ 2 Abs 2, `regelbar`), ist gesondert zu prüfen. -/
+def zwingendesRechtSchliesstNichtAus (widersprichtZwingendemRecht : Wertung) (gesetzErmaechtigt : Bool) : Wertung :=
   if gesetzErmaechtigt then ja else nicht widersprichtZwingendemRecht
 
 /-! ## Verhältnis zu Betriebsvereinbarung und Arbeitsvertrag (§ 3) -/
@@ -251,10 +249,10 @@ theorem arbvg_regelbar_grenzen :
     regelbar (.rechtePflichten offen) = offen ∧ regelbar .ausgeschiedene = ja ∧
     regelbar .parteienbeziehung = ja ∧ regelbar .betriebsaenderungsFolgen = ja ∧ regelbar .mitwirkung = ja ∧ regelbar .gemeinsameEinrichtung = ja := by decide
 
-/-- **Satz (zwingendes Recht):** Ohne Ermächtigung ist eine widersprechende Klausel unwirksam, mit ihr wirksam. -/
+/-- **Satz (zwingendes Recht):** Ohne Ermächtigung ist eine widersprechende Klausel ausgeschlossen, mit ihr nicht. -/
 theorem arbvg_zwingendes_recht :
-    klauselTrotzZwingendemRecht ja false = nein ∧ klauselTrotzZwingendemRecht ja true = ja ∧ klauselTrotzZwingendemRecht nein false = ja ∧
-    klauselTrotzZwingendemRecht offen false = offen := by decide
+    zwingendesRechtSchliesstNichtAus ja false = nein ∧ zwingendesRechtSchliesstNichtAus ja true = ja ∧ zwingendesRechtSchliesstNichtAus nein false = ja ∧
+    zwingendesRechtSchliesstNichtAus offen false = offen := by decide
 
 /-- **Satz (Zusammenhang kumulativ):** Fehlt der rechtliche oder der sachliche Zusammenhang, wird nicht zusammengefasst. -/
 theorem arbvg_gruppenvergleich_kumulativ (w : Wertung) :

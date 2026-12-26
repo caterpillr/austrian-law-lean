@@ -20,7 +20,9 @@ Dazu drei Punkte in `site/befunde.md`, der Eintrag in `FRAGEN_GRUPPE` (`site/bui
 
 ## Geänderte veröffentlichte Ergebnisse
 
-Keine. Kein bestehendes Modul wurde geändert, keine Signatur eines bestehenden Moduls.
+Nach dem Review (siehe `2026-12-26-arbvg-paket-1-review.md`, „Erledigung“): In `ArbVG.Betriebsvereinbarung` liefert `fruehesterKuendigungstermin` jetzt
+`Option Datum` und nur dann einen Termin, wenn beide Lesarten zur Verschiebung des Fristendes dasselbe Monatsende ergeben; `bvKuendigung` ist sonst `offen`
+(Zeile in CORRECTIONS.md).
 
 ## Nicht modelliert
 
@@ -29,14 +31,18 @@ Zielbestimmungen). § 272 ist nicht als Fassung geführt; aus ihm ist nur Abs 40
 
 ## Lesarten und Offenes
 
-* § 17 Abs 1: Das Fristende rückt nach § 33 Abs 2 AVG wie in `ArbVG.Betriebsvereinbarung`; die Gegenlesart ergäbe beim Zugang am 30. 11. 2026 den 28. 2. 2027.
+* § 17 Abs 1 und § 32 Abs 1: Ob das Ende der Dreimonatsfrist nach § 33 Abs 2 AVG vom Wochenende wegrückt, ist offen, wo beide Lesarten verschiedene Termine ergeben (Zugang 30. 11. 2026).
+* § 17 Abs 1: Fehlt der Kündigung nur die Einschreibung, ist ihre Wirkung offen.
 * § 17 Abs 1: Ob „nach Ablauf eines Jahres“ die Erklärung oder den Termin meint, bleibt in den Grenzfällen offen.
-* § 17 Abs 6: Die Zwei-Wochen-Frist gilt nach der gewählten Lesart auch für das Ministerium.
+* § 17 Abs 6: Ob die Zwei-Wochen-Frist auch für das Ministerium gilt, ist ein Parameter von `mitteilungBis`.
 * § 22 Abs 3 Z 1: Spannung zwischen Wortlaut und OGH RS0117523 (im Kopf von `SatzungMindestlohntarif18`).
-* Ob eine spätere Vorschrift das „Amtsblatt zur Wiener Zeitung“ als Kundmachungsort ersetzt hat, wurde nicht geprüft; andere COVID-19-Gesetze zur Fristenhemmung ebenfalls nicht.
-* Rechtsprechung: Justiz, erste 10 Treffer je Paragraph (§ 36: eigene Abfrage, 22 Treffer, 10 gelesen; § 33 nicht abgefragt); VwGH, VfGH und Bundeseinigungsamt nicht abgefragt.
+* Statt im „Amtsblatt zur Wiener Zeitung“ ist seit 1. Juli 2023 auf EVI zu verlautbaren (§§ 6 Abs 1, 12 Abs 2 WZEVI-Gesetz). Andere COVID-19-Gesetze zur Fristenhemmung wurden nicht geprüft.
+* § 28 Abs 3: Ob eine Satzung auf Grund eines Vertrags nach § 18 Abs 4 verdrängt, ist offen.
+* Rechtsprechung: Justiz, erste 10 Treffer je Paragraph (§ 36: eigene Abfrage, 22 Treffer, 10 gelesen; zu § 33 nach dem Review einzelne Rechtssätze); VwGH, VfGH und Bundeseinigungsamt nicht abgefragt.
 
 ## Mutation (`-j 1`)
+
+Stand vor der Behebung der Review-Befunde; die Mutation der geänderten Definitionen steht im Review unter „Erledigung“.
 
 | Modul | Mutanten (gültig) | getötet | überlebt |
 | --- | --- | --- | --- |
@@ -90,17 +96,17 @@ Nicht gelaufen (Auftrag: kein Gate, kein Vollbau): Gate, Bau der Wurzeldatei und
 | KollektivvertragKundmachung14 | `auflageBis` | § 15 (und 1 weitere Stellen) | „Jeder kollektivvertragsangehörige Arbeitgeber hat den Kollektivvertrag binnen drei Tagen nach dem Tage der Kundmachung“ |
 | KollektivvertragKundmachung14 | `kuendigung` | § 17 Abs 1 Satz 1 (und 1 weitere Stellen) | „Enthält der Kollektivvertrag keine Vorschrift über seine Geltungsdauer, so kann er nach Ablauf eines“ |
 | KollektivvertragKundmachung14 | `anzeigeBis` | § 17 Abs 2 Satz 1 | „Eine Kündigung gemäß Abs. 1 ist von der Partei, die die Kündigung vorgenommen hat,“ |
-| KollektivvertragKundmachung14 | `anzeigePflicht` | § 17 Abs 2 Satz 2 | „Auch die andere Kollektivvertragspartei ist berechtigt, diese Anzeige zu erstatten.“ |
+| KollektivvertragKundmachung14 | `anzeigeRolle` | § 17 Abs 2 Satz 2 | „Auch die andere Kollektivvertragspartei ist berechtigt, diese Anzeige zu erstatten.“ |
 | KollektivvertragKundmachung14 | `erlischtAm` | § 17 Abs 3 Satz 1 (und 1 weitere Stellen) | „Wird einer freiwillige Berufsvereinigung gemäß § 5 Abs. 3 die Kollektivvertragsfähigkeit aberkannt, so erlöschen“ |
-| KollektivvertragKundmachung14 | `unverzueglicheAnzeigeFristInTagen` | § 17 Abs 3 Satz 3 (und 1 weitere Stellen) | „Dieser Umstand ist von der freiwilligen Berufsvereinigung dem Bundesministerium für soziale Verwaltung unverzüglich anzuzeigen.“ |
+| KollektivvertragKundmachung14 | `unverzueglichAnzuzeigen` | § 17 Abs 3 Satz 3 (und 1 weitere Stellen) | „Dieser Umstand ist von der freiwilligen Berufsvereinigung dem Bundesministerium für soziale Verwaltung unverzüglich anzuzeigen.“ |
 | KollektivvertragKundmachung14 | `erloeschenKundmachenBis` | § 17 Abs 4 Satz 1 (und 1 weitere Stellen) | „Das Bundesministerium für soziale Verwaltung hat innerhalb einer Woche nach dem Einlagen der Anzeige“ |
 | KollektivvertragKundmachung14 | `mitteiltWer` | § 17 Abs 6 | „In den in Abs. 2 angeführten Fällen hat der Hinterleger den Inhalt und das“ |
 | KollektivvertragKundmachung14 | `mitteilungBis` | § 17 Abs 6 | „In den in Abs. 2 angeführten Fällen hat der Hinterleger den Inhalt und das“ |
 | SatzungMindestlohntarif18 | `istAbs4Vertrag` | § 18 Abs 4 | „Kollektivverträge, die sich auf die Regelung einzelner Arbeitsbedingungen beschränken und deren Wirkungsbereich sich fachlich“ |
 | SatzungMindestlohntarif18 | `satzungsfaehig` | § 18 Abs 1 Satz 1 (und 9 weitere Stellen) | „Das Bundeseinigungsamt hat auf Antrag einer kollektivvertragsfähigen Körperschaft, die Partei eines Kollektivvertrages ist, bei“ |
-| SatzungMindestlohntarif18 | `satzbarFuerFreie` | § 18 Abs 3a Satz 1 | „Ein Kollektivvertrag oder ein Teil eines solchen, der lediglich für Arbeitsverhältnisse gemäß § 1“ |
+| SatzungMindestlohntarif18 | `abs3aSchliesstInhaltNichtAus` | § 18 Abs 3a Satz 1 | „Ein Kollektivvertrag oder ein Teil eines solchen, der lediglich für Arbeitsverhältnisse gemäß § 1“ |
 | SatzungMindestlohntarif18 | `entgeltFreie` | § 18 Abs 3a Satz 2 | „In einem solchen Fall gelten die kollektivvertraglichen Mindestentgelte für jene Arbeitsstunden, die zur Erfüllung“ |
-| SatzungMindestlohntarif18 | `satzungWirkt` | § 19 Abs 1 Satz 1 (und 1 weitere Stellen) | „Die Bestimmungen der gehörig kundgemachten Satzung sind innerhalb ihres räumlichen, fachlichen und persönlichen Geltungsbereiches“ |
+| SatzungMindestlohntarif18 | `satzungWirktAm` | § 19 Abs 1 Satz 1 (und 1 weitere Stellen) | „Die Bestimmungen der gehörig kundgemachten Satzung sind innerhalb ihres räumlichen, fachlichen und persönlichen Geltungsbereiches“ |
 | SatzungMindestlohntarif18 | `satzungVerdraengt` | § 19 Abs 2 Satz 1 (und 1 weitere Stellen) | „Kollektivverträge setzen für ihren Geltungsbereich eine bestehende Satzung außer Kraft.“ |
 | SatzungMindestlohntarif18 | `verfahrenEingehalten` | § 20 Abs 1 Satz 1 (und 3 weitere Stellen) | „Das Verfahren auf Erklärung eines Kollektivvertrages zur Satzung wird auf Antrag eines gemäß §“ |
 | SatzungMindestlohntarif18 | `erklaerungVollstaendig` | § 20 Abs 3 Satz 2 | „In der Erklärung zur Satzung sind der Inhalt, der Geltungsbereich, der Beginn der Wirksamkeit“ |
@@ -114,7 +120,7 @@ Nicht gelaufen (Auftrag: kein Gate, kein Vollbau): Gate, Bau der Wurzeldatei und
 | SatzungMindestlohntarif18 | `festsetzungVollstaendig` | § 25 Abs 3 (und 2 weitere Stellen) | „Das Bundeseinigungsamt hat vor der Festsetzung die nach dem räumlichen Geltungsbereich des beantragten Mindestlohntarifes“ |
 | SatzungMindestlohntarif18 | `lehrlingseinkommenFestzusetzen` | § 26 Abs 1 (und 1 weitere Stellen) | „Das Bundeseinigungsamt hat auf Antrag einer kollektivvertragsfähigen Körperschaft das Lehrlingseinkommen festzusetzen, wenn für den“ |
 | SatzungMindestlohntarif18 | `hoehenMassstab` | § 26 Abs 3 | „Bei Festsetzung der Höhe des Lehrlingseinkommens ist auf die für gleiche, verwandte oder ähnliche“ |
-| SatzungMindestlohntarif18 | `lehrlingsVereinbarungGueltig` | § 28 Abs 1 (und 2 weitere Stellen) | „Das gehörig kundgemachte Lehrlingseinkommen ist innerhalb seines räumlichen, fachlichen und persönlichen Geltungsbereiches unmittelbar rechtsverbindlich.“ |
+| SatzungMindestlohntarif18 | `lehrlingseinkommenNachVereinbarung` | § 28 Abs 1 (und 2 weitere Stellen) | „Das gehörig kundgemachte Lehrlingseinkommen ist innerhalb seines räumlichen, fachlichen und persönlichen Geltungsbereiches unmittelbar rechtsverbindlich.“ |
 | SatzungMindestlohntarif18 | `lehrlingseinkommenVerdraengt` | § 28 Abs 3 Satz 1 (und 1 weitere Stellen) | „Kollektivverträge setzen für ihren Geltungsbereich ein festgesetztes Lehrlingseinkommen außer Kraft; Satzungen nur dann, wenn“ |
 | Betriebsbegriff33 | `teil2Gilt` | § 33 Abs 2 Z 1 (und 5 weitere Stellen) | „die Betriebe der Land- und Forstwirtschaft, sofern sie nicht Betriebe des Bundes, der Länder,“ |
 | Betriebsbegriff33 | `istBetrieb` | § 34 Abs 1 | „Als Betrieb gilt jede Arbeitsstätte, die eine organisatorische Einheit bildet, innerhalb der eine physische“ |
@@ -124,7 +130,7 @@ Nicht gelaufen (Auftrag: kein Gate, kein Vollbau): Gate, Bau der Wurzeldatei und
 | Betriebsbegriff33 | `gleichstellungBeenden` | § 35 Abs 2 | „Das Gericht hat die Gleichstellung auf Grund einer Klage für beendet zu erklären, wenn“ |
 | Betriebsbegriff33 | `klage35` | § 35 Abs 3 | „Zur Klage gemäß Abs. 1 und 2 sind der Betriebsrat, mindestens soviele Arbeitnehmer, als“ |
 | Betriebsbegriff33 | `arbeitnehmerImTeil2` | § 36 Abs 2 Satz 1 (und 7 weitere Stellen) | „Als Arbeitnehmer gelten nicht:“ |
-| Belegschaft37 | `benachteiligungVerboten` | § 37 Abs 1 | „Die Arbeitnehmer dürfen in der Ausübung ihrer betriebsverfassungsrechtlichen Befugnisse nicht beschränkt und aus diesem“ |
+| Belegschaft37 | `verstossPara37` | § 37 Abs 1 | „Die Arbeitnehmer dürfen in der Ausübung ihrer betriebsverfassungsrechtlichen Befugnisse nicht beschränkt und aus diesem“ |
 | Belegschaft37 | `vorbringenMoeglich` | § 37 Abs 2 | „Die Arbeitnehmer können Anfragen, Wünsche, Beschwerden, Anzeigen oder Anregungen beim Betriebsrat, bei jedem seiner“ |
 | Belegschaft37 | `organDarf` | § 39 Abs 3 Satz 2 | „Sie sind nicht befugt, in die Führung und den Gang des Betriebes durch selbständige“ |
 | Belegschaft37 | `zutrittZuGewaehren` | § 39 Abs 4 Satz 2 | „Den Vertretern der zuständigen freiwilligen Berufsvereinigung und der gesetzlichen Interessenvertretung der Arbeitnehmer ist in“ |

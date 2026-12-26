@@ -49,7 +49,7 @@ Abgefragt am 26. Dezember 2026, Justiz (OGH und andere ordentliche Gerichte), er
 * **Erst die Zuerkennung macht fähig (`arbvg_status_zuerkennung`):** Vereinigungen und Vereine werden es durch das Bundeseinigungsamt; fallen die Voraussetzungen weg, ist abzuerkennen (`arbvg_aberkennung`).
 * **Vorrang (`arbvg_vorrang`):** Hat die zuerkannte Vereinigung abgeschlossen, verliert die Kammer die Fähigkeit für die Betroffenen, solange und soweit der Vertrag gilt.
 
-**Annahmen:** Mitgliedschaft bei einer Körperschaft, Wirkungsbereiche und die Merkmale des § 4 sind Sachverhalt bzw. Wertungen. Der Status nach Abs 2/3 hängt an der Zuerkennung; „faehig“ bleibt bis zur Aberkennung.
+**Annahmen:** Kundmachung nach § 5 Abs 2: Der Text nennt das „Amtsblatt zur Wiener Zeitung“; nach § 6 Abs 1 WZEVI-Gesetz (`NOR40252952`, BGBl. I Nr. 46/2023) ist „anstelle dieses Mediums auf EVI“ zu verlautbaren, seit 1. Juli 2023 (§ 12 Abs 2, `NOR40269681`). Mitgliedschaft bei einer Körperschaft, Wirkungsbereiche und die Merkmale des § 4 sind Sachverhalt bzw. Wertungen. Der Status nach Abs 2/3 hängt an der Zuerkennung; „faehig“ bleibt bis zur Aberkennung.
 
 ## Nicht modelliert
 
@@ -145,10 +145,10 @@ inductive Antragsteller where
   deriving DecidableEq, Repr
 
 /-- **Aberkennung (§ 5 Abs 3):** Sind die Voraussetzungen nicht mehr gegeben, ist abzuerkennen, von Amts wegen oder auf Antrag der genannten Antragsteller.
-Ein Antrag anderer ist nicht geregelt (das Amt handelt dann nur von Amts wegen).
+Ein Antrag anderer ist nicht geregelt (das Amt handelt dann nur von Amts wegen); bestehen die Voraussetzungen, besteht ohnehin keine Pflicht.
 @key p5/abs3 -/
 def aberkennungsPflicht (nochGegeben : Wertung) : Antragsteller → Wertung
-  | .sonstige => offen
+  | .sonstige => if nochGegeben = ja then nein else offen
   | _ => nicht nochGegeben
 
 /-- Wer betroffen ist, wenn eine zuerkannte freiwillige Berufsvereinigung abgeschlossen hat. -/
@@ -212,7 +212,8 @@ theorem arbvg_status_zuerkennung :
 /-- **Satz (Aberkennung):** Sind die Voraussetzungen weg, besteht die Pflicht zur Aberkennung; bestehen sie, nicht. -/
 theorem arbvg_aberkennung :
     aberkennungsPflicht nein .vonAmtsWegen = ja ∧ aberkennungsPflicht ja .gesetzlicheInteressenvertretung = nein ∧
-    aberkennungsPflicht offen .faehigeBerufsvereinigung = offen ∧ aberkennungsPflicht nein .sonstige = offen := by decide
+    aberkennungsPflicht offen .faehigeBerufsvereinigung = offen ∧ aberkennungsPflicht nein .sonstige = offen ∧
+    aberkennungsPflicht ja .sonstige = nein := by decide
 
 /-- **Satz (Vorrang):** Ohne abgeschlossenen Vertrag oder außerhalb des Geltungsbereichs behält die gesetzliche Vertretung ihre Fähigkeit. -/
 theorem arbvg_vorrang :

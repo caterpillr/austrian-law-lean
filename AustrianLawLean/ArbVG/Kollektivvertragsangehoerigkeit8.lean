@@ -59,10 +59,10 @@ Abgefragt am 26. Dezember 2026, Justiz (OGH und andere ordentliche Gerichte), er
 
 * **Angehörigkeit (`arbvg_angehoerigkeit`):** Nur im Geltungsbereich; Übernehmer eines Betriebs und das verbundene Gewerbe sind Arbeitgebergründe.
 * **Mischbetrieb (`arbvg_kollision_reihenfolge`, `arbvg_mischbetrieb`):** Mehrere Betriebe oder abgegrenzte Teile haben je ihren Vertrag; der ungegliederte Betrieb hat einen.
-* **Außenseiter (`arbvg_aussenseiter`):** Arbeitet man beim angehörigen Arbeitgeber, gilt der Vertrag auch ohne Gewerkschaftsmitgliedschaft.
-* **Nachwirkung ohne Ablauf (`arbvg_nachwirkung_ohne_zeitablauf`, `arbvg_nachwirkung_ende`):** Sie endet nicht nach einer Zeit, sondern erst durch neuen Vertrag gleicher Art oder neue Einzelvereinbarung. Eine Sperre gegen Kündigung steht nicht im Gesetz und ist nicht modelliert.
+* **Außenseiter (`arbvg_aussenseiter`):** Arbeitet man beim angehörigen Arbeitgeber und fällt man in den Geltungsbereich, gilt der Vertrag auch ohne Gewerkschaftsmitgliedschaft.
+* **Nachwirkung ohne Ablauf (`arbvg_nachwirkung_ohne_zeitablauf`, `arbvg_nachwirkung_ende`):** Sie endet nicht nach einer Zeit, sondern erst durch neuen Vertrag gleicher Art oder neue Einzelvereinbarung. Ob eine Abrede, die schon vor dem Erlöschen getroffen wurde, eine „neue“ ist, sagt der Text nicht (offen). Eine Sperre gegen Kündigung steht nicht im Gesetz und ist nicht modelliert.
 
-**Annahmen:** Geltungsbereiche, maßgebliche Bedeutung und die Überschneidung sind Sachverhalt oder Wertung. Am Tag des Wirksamwerdens ist der neue Vertrag wirksam (Folgetag-Rechnung in `wirksamAb`). Gleiche Arbeitnehmerzahl oder gleiche Stunden sagt das Gesetz nicht.
+**Annahmen:** Kundmachung: § 11 Abs 2 nennt das „Amtsblatt zur Wiener Zeitung“; nach § 6 Abs 1 WZEVI-Gesetz (`NOR40252952`, BGBl. I Nr. 46/2023) ist „anstelle dieses Mediums auf EVI“ zu verlautbaren, seit 1. Juli 2023 (§ 12 Abs 2, `NOR40269681`); für die Rechnung zählt der Tag der Kundmachung. Geltungsbereiche, maßgebliche Bedeutung und die Überschneidung sind Sachverhalt oder Wertung. Am Tag des Wirksamwerdens ist der neue Vertrag wirksam (Folgetag-Rechnung in `wirksamAb`). Gleiche Arbeitnehmerzahl oder gleiche Stunden sagt das Gesetz nicht.
 
 ## Nicht modelliert
 
@@ -103,7 +103,8 @@ structure ArbeitgeberGrund where
   /-- Besteht im Wirtschaftsbereich schon eine Angehörigkeit nach Z 1 oder 2? (dann greift Z 3 nicht). -/
   schonNachZ1Oder2 : Bool
 
-/-- **Arbeitgeber (§ 8):** innerhalb des Geltungsbereichs angehörig nach Z 1, 2 oder 3. Sagt der Kollektivvertrag „anderes“, ist es offen.
+/-- **Arbeitgeber (§ 8):** innerhalb des Geltungsbereichs angehörig nach Z 1, 2 oder 3. Sagt der Kollektivvertrag „anderes“, ist es offen, auch außerhalb der Bereiche
+(**Lesart**: was der Vertrag anderes bestimmt, ist nicht modelliert und kann auch den Kreis nach Bereichen anders ziehen).
 @key p8/t1/satz1
 @key p8/z1
 @key p8/z2
@@ -112,7 +113,7 @@ def arbeitgeberAngehoerig (kvBestimmtAnderes : Bool) (b : Bereich) (g : Arbeitge
   if kvBestimmtAnderes then offen else
     und b.erfasst (ofBool (g.mitglied || g.uebernahm || (g.verbundenesGewerbe && !g.schonNachZ1Oder2)))
 
-/-- **Arbeitnehmer (§ 8 Z 1):** innerhalb des Geltungsbereichs angehörig als Mitglied; Z 2 und 3 betreffen nur Arbeitgeber. -/
+/-- **Arbeitnehmer (§ 8 Z 1):** innerhalb des Geltungsbereichs angehörig als Mitglied; Z 2 und 3 betreffen nur Arbeitgeber. Zu `kvBestimmtAnderes` siehe `arbeitgeberAngehoerig`. -/
 def arbeitnehmerAngehoerig (kvBestimmtAnderes : Bool) (b : Bereich) (mitglied : Bool) : Wertung :=
   if kvBestimmtAnderes then offen else und b.erfasst (ofBool mitglied)
 
@@ -144,12 +145,13 @@ inductive Regel9 where
   deriving DecidableEq, Repr
 
 /-- **Kollision (§ 9 Abs 1 bis 4).** `massgeblich`: Hat ein Wirtschaftsbereich die maßgebliche Bedeutung für den Betrieb (Wertung, „Gepräge“, RS0126546);
-`betriebsvereinbarungStelltFest`: eine Betriebsvereinbarung hat ihn festgestellt (§ 9 Abs 3).
+`betriebsvereinbarungStelltFest`: eine Betriebsvereinbarung hat ihn festgestellt (§ 9 Abs 3); `dieselbenGruppen`: die Verträge erfassen dieselben Arbeitnehmergruppen.
+Erfassen sie verschiedene (je ein Vertrag für Arbeiter und Angestellte), kommt es im ungegliederten Betrieb zu keiner Kollision und beide gelten (RS0050890).
 @key p9/abs1
 @key p9/abs2
 @key p9/abs3
 @key p9/abs4 -/
-def kollision (mehrfach : Wertung) (g : Gliederung) (massgeblich : Wertung) (betriebsvereinbarungStelltFest : Bool) : Regel9 :=
+def kollision (mehrfach : Wertung) (g : Gliederung) (dieselbenGruppen massgeblich : Wertung) (betriebsvereinbarungStelltFest : Bool) : Regel9 :=
   match mehrfach with
   | nein => .keineKollision
   | offen => .offen
@@ -158,16 +160,22 @@ def kollision (mehrfach : Wertung) (g : Gliederung) (massgeblich : Wertung) (bet
     | .mehrereBetriebe => .jeBetrieb
     | .abgegrenzteTeile => .jeTeil
     | .ungegliedert =>
-      if betriebsvereinbarungStelltFest then .massgeblicherBereich else
-      match massgeblich with
-      | ja => .massgeblicherBereich
-      | nein => .groessereArbeitnehmerzahl
+      match dieselbenGruppen with
+      | nein => .keineKollision
       | offen => .offen
+      | ja =>
+        if betriebsvereinbarungStelltFest then .massgeblicherBereich else
+        match massgeblich with
+        | ja => .massgeblicherBereich
+        | nein => .groessereArbeitnehmerzahl
+        | offen => .offen
 
 /-- Zwei in Betracht kommende Kollektivverträge. -/
 inductive Wahl where
   | ersterKv
   | zweiterKv
+  /-- Die Voraussetzungen der Norm liegen nicht vor. -/
+  | nichtAnwendbar
   | offen
   deriving DecidableEq, Repr
 
@@ -176,11 +184,14 @@ nichts (`offen`). -/
 def nachArbeitnehmerzahl (erster zweiter : Nat) : Wahl :=
   if zweiter < erster then .ersterKv else if erster < zweiter then .zweiterKv else .offen
 
-/-- **Beschäftigung in mehreren Bereichen (§ 10):** Maßgeblich ist die überwiegend ausgeübte Beschäftigung (Stunden); gibt es keine, die größere Arbeitnehmerzahl.
+/-- **Beschäftigung in mehreren Bereichen (§ 10):** nur bei Beschäftigung in zwei oder mehr Betrieben oder abgegrenzten Abteilungen eines Arbeitgebers, für die verschiedene
+Kollektivverträge gelten (`verschiedeneKv`); sonst `nichtAnwendbar`. Maßgeblich ist die überwiegend ausgeübte Beschäftigung (Stunden); gibt es keine, die größere
+Arbeitnehmerzahl.
 @key p10/abs1
 @key p10/abs2 -/
-def personKv (stundenErster stundenZweiter arbeitnehmerErster arbeitnehmerZweiter : Nat) : Wahl :=
-  if stundenZweiter < stundenErster then .ersterKv
+def personKv (g : Gliederung) (verschiedeneKv : Bool) (stundenErster stundenZweiter arbeitnehmerErster arbeitnehmerZweiter : Nat) : Wahl :=
+  if g = .ungegliedert || !verschiedeneKv then .nichtAnwendbar
+  else if stundenZweiter < stundenErster then .ersterKv
   else if stundenErster < stundenZweiter then .zweiterKv
   else nachArbeitnehmerzahl arbeitnehmerErster arbeitnehmerZweiter
 
@@ -194,15 +205,18 @@ def unmittelbarVerbindlich (regeltNurParteien : Bool) (b : Bereich) : Wertung :=
 @key p11/abs2 -/
 def wirksamAb (vereinbart : Option Datum) (kundgemacht : Datum) : Datum := vereinbart.getD kundgemacht.folgetag
 
-/-- **Außenseiterwirkung (§ 12 Abs 1):** Wer beim angehörigen Arbeitgeber arbeitet, aber nicht angehörig ist, wird erfasst. Ist der Arbeitgeber nicht angehörig,
-gibt es keine (RS0050873).
+/-- **Außenseiterwirkung (§ 12 Abs 1):** Wer beim angehörigen Arbeitgeber arbeitet, aber nicht Mitglied ist, wird erfasst, sofern die Person in den räumlichen,
+fachlichen und persönlichen Geltungsbereich fällt (§ 11 Abs 1: nur „innerhalb seines fachlichen, räumlichen und persönlichen Geltungsbereiches“). Ist der
+Arbeitgeber nicht angehörig, gibt es keine (RS0050873).
 @key p12/abs1 -/
-def aussenseiterWirkung (arbeitgeberAngehoerig : Wertung) (arbeitnehmerAngehoerig : Wertung) : Wertung :=
-  und arbeitgeberAngehoerig (nicht arbeitnehmerAngehoerig)
+def aussenseiterWirkung (arbeitgeberAngehoerig : Wertung) (b : Bereich) (mitglied : Bool) : Wertung :=
+  und b.erfasst (und arbeitgeberAngehoerig (ofBool (!mitglied)))
 
-/-- **Ablösung der Außenseiterwirkung (§ 12 Abs 2):** Ein späterer Kollektivvertrag hebt die nach Abs 1 eingetretenen Wirkungen für seinen Geltungsbereich auf.
+/-- **Ablösung der Außenseiterwirkung (§ 12 Abs 2):** Die nach Abs 1 eingetretenen Wirkungen (`eingetreten`) sind am `tag` aufgehoben, wenn ein späterer Kollektivvertrag
+bis dahin wirkt (`beginnSpaeter`) und die Person in dessen Geltungsbereich (`b`) fällt.
 @key p12/abs2 -/
-def durchSpaeterenAufgehoben (spaetererKvErfasst : Wertung) : Wertung := spaetererKvErfasst
+def durchSpaeterenAufgehoben (eingetreten : Wertung) (b : Bereich) (beginnSpaeter tag : Datum) : Wertung :=
+  und eingetreten (und (ofBool (Datum.le beginnSpaeter tag)) b.erfasst)
 
 /-! ## Nachwirkung (§ 13) -/
 
@@ -222,15 +236,21 @@ structure Nachwirkung where
 /-- Ist ein neuer Vertrag an diesem Tag wirksam? -/
 def schonWirksam (beginn : Option Datum) (tag : Datum) : Bool := beginn.any (fun b => Datum.le b tag)
 
-/-- **Nachwirkung (§ 13):** Gelten die Rechtswirkungen am `tag` noch? Nur für Arbeitsverhältnisse, die unmittelbar vor dem Erlöschen erfasst waren; sie endet
-durch eine neue Einzelvereinbarung oder einen gleichartigen neuen Kollektivvertrag. Eine zeitliche Grenze nennt das Gesetz nicht. Beim Betriebsübergang
+/-- **Nachwirkung (§ 13):** Wirkt der Vertrag am `tag` nach? Vor dem Erlöschen `nein` (dann wirkt er selbst, nicht nach), ebenso für Arbeitsverhältnisse, die
+unmittelbar vorher nicht erfasst waren. Sie endet durch eine neue Einzelvereinbarung ab dem Erlöschen oder einen gleichartigen neuen Kollektivvertrag. Eine Abrede,
+die schon vor dem Erlöschen getroffen wurde, ist nach dem Text nicht sicher „neu“: offen. Eine zeitliche Grenze nennt das Gesetz nicht. Beim Betriebsübergang
 gilt `AVRAG.Betriebsuebergang` (§ 4 AVRAG).
 @key p13/t1 -/
 def nachwirktAm (n : Nachwirkung) (tag : Datum) : Wertung :=
   if Datum.lt tag n.erloschenAb || !n.erfasstDavor then nein
-  else if schonWirksam n.einzelvereinbarungAm tag then nein
-  else if schonWirksam n.neuerKvAb tag then nicht n.neuerKvGleichartig
-  else ja
+  else
+    let kv : Wertung := if schonWirksam n.neuerKvAb tag then nicht n.neuerKvGleichartig else ja
+    match n.einzelvereinbarungAm with
+    | none => kv
+    | some e =>
+      if !Datum.le e tag then kv
+      else if Datum.le n.erloschenAb e then nein
+      else und kv offen
 
 /-! ## Sätze -/
 
@@ -240,37 +260,46 @@ theorem arbvg_angehoerigkeit :
     arbeitgeberAngehoerig false ⟨ja, nein, ja⟩ ⟨true, true, true, false⟩ = nein ∧
     arbeitgeberAngehoerig false ⟨ja, ja, ja⟩ ⟨false, false, true, true⟩ = nein ∧
     arbeitnehmerAngehoerig false ⟨ja, ja, ja⟩ false = nein ∧ arbeitgeberAngehoerig true ⟨ja, ja, ja⟩ ⟨true, false, false, true⟩ = offen ∧
-    arbeitnehmerAngehoerig true ⟨ja, ja, ja⟩ true = offen := by decide
+    arbeitnehmerAngehoerig true ⟨ja, ja, ja⟩ true = offen ∧ arbeitnehmerAngehoerig true ⟨ja, nein, ja⟩ true = offen := by decide
 
 /-- **Satz (Reihenfolge § 9):** Mehrere Betriebe und abgegrenzte Teile gehen der Frage nach der Bedeutung vor; nur im ungegliederten Betrieb entscheidet sie. -/
-theorem arbvg_kollision_reihenfolge (m : Wertung) (bv : Bool) :
-    kollision ja .mehrereBetriebe m bv = .jeBetrieb ∧ kollision ja .abgegrenzteTeile m bv = .jeTeil ∧
-    kollision nein .ungegliedert m bv = .keineKollision := by
-  cases m <;> cases bv <;> decide
+theorem arbvg_kollision_reihenfolge (d m : Wertung) (bv : Bool) :
+    kollision ja .mehrereBetriebe d m bv = .jeBetrieb ∧ kollision ja .abgegrenzteTeile d m bv = .jeTeil ∧
+    kollision nein .ungegliedert d m bv = .keineKollision := by
+  cases d <;> cases m <;> cases bv <;> decide
 
-/-- **Satz (ungegliederter Betrieb):** Mit maßgeblichem Bereich dessen Vertrag (auch bei Feststellung durch Betriebsvereinbarung), sonst der nach der größeren
-Arbeitnehmerzahl. -/
+/-- **Satz (ungegliederter Betrieb):** Erfassen die Verträge dieselben Gruppen: mit maßgeblichem Bereich dessen Vertrag (auch bei Feststellung durch
+Betriebsvereinbarung), sonst der nach der größeren Arbeitnehmerzahl. Bei je einem Vertrag für verschiedene Gruppen keine Kollision. -/
 theorem arbvg_mischbetrieb :
-    kollision ja .ungegliedert ja false = .massgeblicherBereich ∧ kollision ja .ungegliedert offen true = .massgeblicherBereich ∧
-    kollision ja .ungegliedert nein false = .groessereArbeitnehmerzahl ∧ kollision ja .ungegliedert offen false = .offen := by decide
+    kollision ja .ungegliedert ja ja false = .massgeblicherBereich ∧ kollision ja .ungegliedert ja offen true = .massgeblicherBereich ∧
+    kollision ja .ungegliedert ja nein false = .groessereArbeitnehmerzahl ∧ kollision ja .ungegliedert ja offen false = .offen ∧
+    kollision ja .ungegliedert nein ja false = .keineKollision ∧ kollision ja .ungegliedert offen ja false = .offen := by decide
 
-/-- **Satz (überwiegende Beschäftigung, Grenze beidseitig):** Eine Stunde mehr entscheidet; bei Gleichstand die Arbeitnehmerzahl; bei zweimal Gleichstand offen. -/
+/-- **Satz (überwiegende Beschäftigung, Grenze beidseitig):** Eine Stunde mehr entscheidet; bei Gleichstand die Arbeitnehmerzahl; bei zweimal Gleichstand offen;
+ohne abgegrenzte Einheiten oder ohne verschiedene Verträge nicht anwendbar. -/
 theorem arbvg_ueberwiegende_beschaeftigung :
-    personKv 20 19 1 9 = .ersterKv ∧ personKv 19 20 9 1 = .zweiterKv ∧ personKv 20 20 500 499 = .ersterKv ∧
-    personKv 20 20 499 500 = .zweiterKv ∧ personKv 20 20 500 500 = .offen := by decide
+    personKv .mehrereBetriebe true 20 19 1 9 = .ersterKv ∧ personKv .abgegrenzteTeile true 19 20 9 1 = .zweiterKv ∧
+    personKv .mehrereBetriebe true 20 20 500 499 = .ersterKv ∧ personKv .mehrereBetriebe true 20 20 499 500 = .zweiterKv ∧
+    personKv .mehrereBetriebe true 20 20 500 500 = .offen ∧ personKv .ungegliedert true 30 1 1 1 = .nichtAnwendbar ∧
+    personKv .mehrereBetriebe false 30 1 1 1 = .nichtAnwendbar := by decide
 
 /-- **Satz (Wirksamkeitsbeginn):** Ohne Bestimmung der Folgetag der Kundmachung, auch über den Jahreswechsel; die Bestimmung geht vor. -/
 theorem arbvg_wirksamkeitsbeginn :
     wirksamAb none ⟨2026, 12, 31⟩ = ⟨2027, 1, 1⟩ ∧ wirksamAb (some ⟨2026, 1, 1⟩) ⟨2026, 3, 4⟩ = ⟨2026, 1, 1⟩ := by decide
 
-/-- **Satz (Außenseiter):** Ohne angehörigen Arbeitgeber keine Wirkung, mit ihm erfasst der Vertrag auch Nichtmitglieder. -/
-theorem arbvg_aussenseiter (w : Wertung) :
-    aussenseiterWirkung nein w = nein ∧ aussenseiterWirkung ja nein = ja ∧ aussenseiterWirkung ja ja = nein := by
-  cases w <;> decide
+/-- **Satz (Außenseiter):** Ohne angehörigen Arbeitgeber keine Wirkung; mit ihm erfasst der Vertrag auch Nichtmitglieder, aber nur im Geltungsbereich: Wer
+außerhalb steht (eine Angestellte beim Vertrag für Arbeiter), ist nicht erfasst; Mitglieder sind nicht Außenseiter. -/
+theorem arbvg_aussenseiter (b : Bereich) :
+    aussenseiterWirkung nein b false = nein ∧ aussenseiterWirkung ja ⟨ja, ja, ja⟩ false = ja ∧ aussenseiterWirkung ja ⟨ja, ja, ja⟩ true = nein ∧
+    aussenseiterWirkung ja ⟨ja, ja, nein⟩ false = nein := by
+  cases b with
+  | mk r f p => cases r <;> cases f <;> cases p <;> decide
 
-/-- **Satz (Ablösung):** Erfasst der spätere Vertrag die Person nicht, bleibt die Außenseiterwirkung. -/
+/-- **Satz (Ablösung):** Erfasst der spätere Vertrag die Person und wirkt er schon, hebt er die Außenseiterwirkung auf, am Vortag seines Beginns noch nicht. -/
 theorem arbvg_aussenseiter_abloesung :
-    durchSpaeterenAufgehoben ja = ja ∧ durchSpaeterenAufgehoben nein = nein ∧ durchSpaeterenAufgehoben offen = offen := by decide
+    durchSpaeterenAufgehoben ja ⟨ja, ja, ja⟩ ⟨2026, 5, 1⟩ ⟨2026, 5, 1⟩ = ja ∧ durchSpaeterenAufgehoben ja ⟨ja, ja, ja⟩ ⟨2026, 5, 1⟩ ⟨2026, 4, 30⟩ = nein ∧
+    durchSpaeterenAufgehoben ja ⟨ja, ja, nein⟩ ⟨2026, 5, 1⟩ ⟨2026, 6, 1⟩ = nein ∧ durchSpaeterenAufgehoben nein ⟨ja, ja, ja⟩ ⟨2026, 5, 1⟩ ⟨2026, 6, 1⟩ = nein := by
+  decide
 
 /-- **Satz (Normwirkung):** Regeln nur zwischen den Parteien wirken nicht unmittelbar. -/
 theorem arbvg_normwirkung (b : Bereich) : unmittelbarVerbindlich true b = nein := by
@@ -290,6 +319,10 @@ theorem arbvg_nachwirkung_ende :
     nachwirktAm ⟨⟨2026, 1, 1⟩, true, some ⟨2026, 5, 1⟩, nein, none⟩ ⟨2026, 5, 1⟩ = ja ∧
     nachwirktAm ⟨⟨2026, 1, 1⟩, true, some ⟨2026, 5, 1⟩, offen, none⟩ ⟨2026, 5, 1⟩ = offen ∧
     nachwirktAm ⟨⟨2026, 1, 1⟩, true, none, offen, some ⟨2026, 3, 1⟩⟩ ⟨2026, 3, 1⟩ = nein ∧
+    nachwirktAm ⟨⟨2026, 1, 1⟩, true, none, offen, some ⟨2026, 3, 1⟩⟩ ⟨2026, 2, 28⟩ = ja ∧
+    nachwirktAm ⟨⟨2026, 1, 1⟩, true, none, offen, some ⟨2026, 1, 1⟩⟩ ⟨2026, 1, 1⟩ = nein ∧
+    nachwirktAm ⟨⟨2026, 1, 1⟩, true, none, offen, some ⟨2025, 12, 31⟩⟩ ⟨2026, 2, 1⟩ = offen ∧
+    nachwirktAm ⟨⟨2026, 1, 1⟩, true, some ⟨2026, 1, 15⟩, ja, some ⟨2025, 12, 31⟩⟩ ⟨2026, 2, 1⟩ = nein ∧
     nachwirktAm ⟨⟨2026, 1, 1⟩, false, none, offen, none⟩ ⟨2026, 2, 1⟩ = nein ∧
     nachwirktAm ⟨⟨2026, 1, 1⟩, true, none, offen, none⟩ ⟨2025, 12, 31⟩ = nein := by decide
 

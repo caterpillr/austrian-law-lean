@@ -32,16 +32,12 @@ theorem frage_bv_ohne_kundmachung :
   decide
 
 open AustrianLawLean.ArbVG.Betriebsvereinbarung AustrianLawLean.AVG.Fristen AustrianLawLean.Grundlagen.Wertung.Wertung in
-/-- **Frage:** Wir wollen eine freiwillige Betriebsvereinbarung kündigen (eine, bei der das Gesetz bei Nichteinigung keine Schlichtungsstelle zulässt) und die nichts über ihre Geltungsdauer sagt.
-    Der Betriebsrat bekommt die Kündigung am Donnerstag, 26. November 2026. Wann endet sie, und wann bei Zugang am Montag, 30. November?
-    **Antwort:** Mit drei Monaten zum Letzten eines Kalendermonats, schriftlich (§ 32 Abs 1 ArbVG). Die Frist rechnet sich nach §§ 32 und 33 AVG (§ 169 ArbVG): Bei Zugang am 26. November endet sie am Freitag, 26. Februar 2027,
-    und die Kündigung wirkt zum 28. Februar 2027. Bei Zugang am 30. November endet sie rechnerisch am Sonntag, 28. Februar, daher am Montag, 1. März (§ 33 Abs 2 AVG), und die Kündigung wirkt erst zum 31. März 2027
-    (**Lesart**: ob § 33 Abs 2 AVG auch auf eine Kündigungsfrist vor einem Kündigungstermin wirkt, ist durch gelesene Rechtsprechung nicht belegt). Danach wirkt die Betriebsvereinbarung nach, bis eine neue Betriebsvereinbarung
-    oder Einzelvereinbarung gilt (§ 32 Abs 3 zweiter Satz; nach dem Rechtssatz OGH RS0130915 nur, wenn die Geltungsdauer nicht ausdrücklich geregelt ist). Erzwingbare Betriebsvereinbarungen kann man nicht kündigen (Abs 2). -/
+/-- **Frage:** Sie wollen eine freiwillige Betriebsvereinbarung ohne Regel zur Dauer kündigen. Die schriftliche Kündigung geht am Donnerstag, 26. November 2026 zu. Endet sie zum 28. Februar 2027?
+    **Antwort:** Ja. Die drei Monate enden in beiden Lesarten vor diesem Tag. Fällt das Ende auf ein Wochenende, etwa bei Zugang am 30. November, ist offen, ob es erst am 31. März endet. Kündigen Sie dann lieber einen Monat früher. Freiwillige Vereinbarungen wirken nach der Kündigung weiter, bis eine neue Regelung gilt. -/
 theorem frage_bv_kuendigen :
     bvKuendigung kalender2026 .fakultativ nein true ⟨2026, 11, 26⟩ = .wirktAb ⟨2027, 2, 28⟩ ∧
-    bvKuendigung kalender2026 .fakultativ nein true ⟨2026, 11, 30⟩ = .wirktAb ⟨2027, 3, 31⟩ ∧
-    bvNachwirkung .fakultativ .kuendigung nein = .bisNeueRegelung ∧ bvKuendigung kalender2026 .erzwingbar nein true ⟨2026, 11, 26⟩ = .nichtMoeglich := by
+    bvKuendigung kalender2026 .fakultativ nein true ⟨2026, 11, 30⟩ = .offen ∧
+    bvNachwirkung .fakultativ .kuendigung nein = .bisNeueRegelung := by
   decide +kernel
 
 open AustrianLawLean.ArbVG.Betriebsvereinbarung AustrianLawLean.Grundlagen.Wertung.Wertung in
