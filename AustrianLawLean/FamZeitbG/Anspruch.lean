@@ -93,7 +93,8 @@ Das Modell gibt jeden Tag als Abstand zum Tag der Geburt an: Tag 0 ist der Tag d
   begehrt war der Bonus bis 1. 7. 2024, „somit insoweit, als der bei Antragstellung gewählte Zeitraum innerhalb
   des Rahmenzeitraums von 91 Tagen ab der Geburt des Kindes liegt“; der 1. 7. 2024 ist Tag 90. Der OGH hat diese
   Zählung nicht geprüft. Die andere Zählung (Tage 0 bis 91, `imRahmenOhneGeburtstag`) weicht nur an einem Tag ab
-  (`rahmen_lesarten_unterscheiden_sich_nur_an_einem_tag`).
+  (`rahmen_lesarten_unterscheiden_sich_nur_an_einem_tag`). Die Materialien zur Stammfassung stützen die Zählung der Tage 0 bis 90 (ErläutRV
+  1110 BlgNR 25. GP: ‚der Tag der Geburt wird bei der Frist mitgerechnet‘).
 
 ## Rechtsprechung
 
@@ -321,10 +322,10 @@ Fortführung überhaupt erforderlich ist, lässt 10 ObS 68/26m (Rz 17) offen.
 
 * Einkünfte oder andere Erwerbstätigkeit, die erst im Überhang nach dem Bezug anfallen (`schaedlicheEinkuenfte` meint die Zeit des
   Bezugs; die Folge ist offen).
-* Adoptiv- und Dauerpflegekinder (Dauerpflege nach § 2 Abs 6, frühester Beginn ab der Übernahme in Pflege nach
-  § 3 Abs 3 Satz 1), § 2 Abs 5 (Frau als Elternteil nach
-  § 144 ABGB gilt als Vater; Vorrecht bei Zweifeln) und § 2 Abs 7 (Karenz nach dem VKG als gleichgestellte Zeit):
-  Das Modell behandelt nur den leiblichen Vater mit Erwerbstätigkeit in den 182 Tagen.
+* Wer als Vater gilt (Adoptiv- und Dauerpflegevater, Elternteil nach § 144 ABGB, § 2 Abs 5 und 6), der früheste
+  Beginn bei Adoptiv- und Pflegekindern (§ 3 Abs 3 Satz 1) und die gleichgestellte Karenz (§ 2 Abs 7) stehen in
+  `FamZeitbG/Personenkreis.lean`; `pruefen` hier verwendet sie nicht und behandelt nur den leiblichen Vater mit
+  Erwerbstätigkeit in den 182 Tagen.
 * Geburten vor dem 1. November 2023 (Abs 3a und 3b in der älteren Fassung, RS0132950 zu Geburten vor 2019):
   `pruefen` liefert für sie `nichtModelliert`.
 * Das tageweise Fehlen anderer Voraussetzungen als des Haushalts (etwa Familienbeihilfe erst ab dem zweiten Tag):
