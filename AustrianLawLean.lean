@@ -655,8 +655,12 @@ import AustrianLawLean.BAO.Abgabentermine
 import AustrianLawLean.BAO.Anbringenweg
 import AustrianLawLean.BAO.Anzeigen
 import AustrianLawLean.BAO.AufzeichnungenUndKasse
+import AustrianLawLean.BAO.Aussenpruefung147
+import AustrianLawLean.BAO.BegleitendeKontrolle153a
+import AustrianLawLean.BAO.Beistand158
 import AustrianLawLean.BAO.Beschwerde
 import AustrianLawLean.BAO.ErhebungUndNachweise
+import AustrianLawLean.BAO.Erklaerung133
 import AustrianLawLean.BAO.ErmessenUndZurechnung20
 import AustrianLawLean.BAO.Fristen
 import AustrianLawLean.BAO.GeltungUndEntstehung2
@@ -664,6 +668,9 @@ import AustrianLawLean.BAO.Gemeinnuetzigkeit34
 import AustrianLawLean.BAO.GesamtschuldUndHaftung6
 import AustrianLawLean.BAO.GewerbeUndBetriebsstaette28
 import AustrianLawLean.BAO.HaftungUndNachfolge12
+import AustrianLawLean.BAO.Nachschau144
+import AustrianLawLean.BAO.Offenlegung138
+import AustrianLawLean.BAO.Ordnung130
 import AustrianLawLean.BAO.Saeumnis
 import AustrianLawLean.BAO.Satzung41
 import AustrianLawLean.BAO.Schenkungsmeldung
@@ -2160,6 +2167,7 @@ import AustrianLawLean.Fragen.Spaltung
 import AustrianLawLean.Fragen.Staatsbuergerschaft
 import AustrianLawLean.Fragen.StartUpBeteiligung
 import AustrianLawLean.Fragen.Sterbeverfuegung
+import AustrianLawLean.Fragen.SteuererklaerungUndBetriebspruefung
 import AustrianLawLean.Fragen.Strafprozess
 import AustrianLawLean.Fragen.StrafregisterAuskunft
 import AustrianLawLean.Fragen.Strafvollzug
