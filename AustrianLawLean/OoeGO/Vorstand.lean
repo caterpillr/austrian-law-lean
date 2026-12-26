@@ -121,7 +121,7 @@ def sitzungRechtzeitig (einbringung anberaumt : Datum) : Option Wertung :=
 Feiertag (feiertag ist eine Eingabe). -/
 def abstimmungstagZulaessig (beschlussTag tag : Datum) (feiertag : Bool) : Option Bool :=
   seit beginn31 beschlussTag
-    (decide (beschlussTag.toTag + 42 ≤ tag.toTag) && decide (tag.toTag ≤ beschlussTag.toTag + 84) &&
+    (decide (2000 ≤ tag.jahr) && decide (beschlussTag.toTag + 42 ≤ tag.toTag) && decide (tag.toTag ≤ beschlussTag.toTag + 84) &&
       (decide (tag.wochentag = 6) || feiertag))
 
 /-- § 31a Abs 1: Bestätigt ist der Misstrauensausspruch bei mehr als der Hälfte der abgegebenen gültigen Stimmen. -/
