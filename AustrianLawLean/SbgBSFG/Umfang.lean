@@ -97,9 +97,9 @@ structure Verein where
 inductive Anlass where
   /-- Z 1: Dienst des Bundesheers oder der Bundespolizei. -/
   | heerOderPolizei
-  /-- Z 2: Unterricht einer inländischen oder einer vergleichbaren ausländischen Schule; `mitSchulischemLehrpersonal` gibt an, ob
-  solches herangezogen wird. -/
-  | schulunterricht (mitSchulischemLehrpersonal : Bool)
+  /-- Z 2: Unterricht einer inländischen Schule oder (`auslaendisch`) einer solchen inländischen Schulen vergleichbaren ausländischen
+  Schule; `mitSchulischemLehrpersonal` gibt an, ob solches herangezogen wird. -/
+  | schulunterricht (auslaendisch mitSchulischemLehrpersonal : Bool)
   /-- Z 3: künstlich angelegte Hochseil- oder Klettergärten außerhalb alpiner Gebiete oder Kunstwände. -/
   | kuenstlicheAnlage (imAlpinenGebiet : Bool) (kunstwand : Bool)
   /-- Z 4: alpiner Verein. -/
@@ -115,14 +115,14 @@ def vereinAusgenommen (v : Verein) : Wertung :=
   if decide (v.vereinAufwandCent < v.vereinEntgeltCent) || decide (v.mitgliedAuslagenCent < v.mitgliedEntgeltCent) then .nein
   else Wertung.und v.geeignetUndLegitimiert v.nurEigeneUndGeringfuegigFremde
 
-/-- § 1 Abs 2: Fällt die Tätigkeit aus dem Gesetz? Z 2 verlangt das schulische Lehrpersonal; für die inländische Schule ist die
-Zuordnung dieses Halbsatzes nicht eindeutig (**Lesart**: er gilt auch dort, ohne Lehrpersonal `offen`).
+/-- § 1 Abs 2: Fällt die Tätigkeit aus dem Gesetz? Z 2 verlangt für die ausländische Schule das schulische Lehrpersonal; ob der
+Halbsatz auch für die inländische gilt, ist nicht eindeutig (dort ohne Lehrpersonal `offen`).
 @key p1/abs2/z1
 @key p1/abs2/z2
 @key p1/abs2/z3 -/
 def ausgenommen (tag : Datum) : Anlass → Option Wertung
   | .heerOderPolizei => ab tag .ja
-  | .schulunterricht mit => ab tag (if mit then .ja else .offen)
+  | .schulunterricht auslaendisch mit => ab tag (if mit then .ja else if auslaendisch then .nein else .offen)
   | .kuenstlicheAnlage alpin wand => ab tag (if wand then .ja else if alpin then .nein else .ja)
   | .verein v => ab tag (vereinAusgenommen v)
   | .sonstiger => ab tag .nein
@@ -133,6 +133,13 @@ theorem kuenstlich_beide_seiten :
     ausgenommen ⟨2026, 1, 1⟩ (.kuenstlicheAnlage true true) = some .ja ∧
     ausgenommen ⟨2026, 1, 1⟩ (.kuenstlicheAnlage true false) = some .nein ∧
     ausgenommen ⟨2026, 1, 1⟩ (.kuenstlicheAnlage false false) = some .ja := by decide
+
+/-- Ohne schulisches Lehrpersonal ist die ausländische Schule nicht ausgenommen, die inländische offen. -/
+theorem schule_ohne_lehrpersonal :
+    ausgenommen ⟨2026, 1, 1⟩ (.schulunterricht true false) = some .nein ∧
+    ausgenommen ⟨2026, 1, 1⟩ (.schulunterricht false false) = some .offen ∧
+    ausgenommen ⟨2026, 1, 1⟩ (.schulunterricht true true) = some .ja ∧
+    ausgenommen ⟨2026, 1, 1⟩ (.schulunterricht false true) = some .ja := by decide
 
 /-- Ein Verein, der genau den Aufwand deckt und dessen Führer genau die Auslagen erhält. -/
 def beispielVerein : Verein :=
@@ -393,7 +400,10 @@ Ergebnis nach § 6 und `schilehrer` das nach § 3 Abs 2; `.nein` heißt jeweils:
 def bewilligungFrage (ausgenommen : Wertung) (erwerb : Bool) (schilehrer : Bool) (dienstleistung : Wertung) : Antwort :=
   match ausgenommen with
   | .ja => .ausserhalbDesGesetzes
-  | .offen => if erwerb then .offen else .nichtErwerbsmaessig
+  | .offen =>
+      if !erwerb then .nichtErwerbsmaessig
+      else if schilehrer || dienstleistung = .ja then .ohneBewilligungZulaessig
+      else .offen
   | .nein =>
       if !erwerb then .nichtErwerbsmaessig
       else if schilehrer then .ohneBewilligungZulaessig
@@ -416,6 +426,8 @@ theorem bewilligungFrage_ausgaenge :
     bewilligungFrage .nein true false .ja = .ohneBewilligungZulaessig ∧
     bewilligungFrage .nein true false .nein = .bewilligungNoetig ∧
     bewilligungFrage .offen true false .nein = .offen ∧
+    bewilligungFrage .offen true true .nein = .ohneBewilligungZulaessig ∧
+    bewilligungFrage .offen true false .ja = .ohneBewilligungZulaessig ∧
     bewilligungFrage .nein true false .offen = .offen := by decide
 
 end AustrianLawLean.SbgBSFG.Umfang

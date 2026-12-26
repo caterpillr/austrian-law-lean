@@ -40,10 +40,14 @@ Suche im RIS am 26. 12. 2026 (siehe `SbgBSFG.Umfang`): keine Entscheidung zum Sa
 
 ## Nicht modelliert
 
-* § 7 Abs 1 Z 1 (Pflicht, die Sicherheit nicht zu gefährden) und Abs 1 Z 3 (Erste-Hilfe-Material) sind Pflichten, deren Verletzung
-  nur festgestellt wird (`Verstoss`); Abs 2 Satz 1 und 3 (Ausrüstung prüfen, Höchstzahl der Gäste nach Leistungsfähigkeit und
-  Schwierigkeit) und Abs 3 (Aufklärung über Gefahren) sind Wertungen des Einzelfalls ohne Rechenregel.
-* § 7 Abs 4 Satz 3 (bestmögliche Sicherung des Zurückbleibenden): Wertung.
+* @nicht-modelliert p7/abs1/z1: Pflicht, die Sicherheit der Gäste nicht zu gefährden; ihre Verletzung ist eine Wertung des Einzelfalls.
+* @nicht-modelliert p7/abs1/z3: Erste-Hilfe-Material mitzuführen; Tatsache ohne Rechenregel.
+* @nicht-modelliert p7/abs2/satz1: Ausrüstung der Gäste prüfen; Wertung.
+* @nicht-modelliert p7/abs2/satz3: Höchstzahl der Gäste nach Leistungsfähigkeit und Schwierigkeit; Wertung.
+* @nicht-modelliert p7/abs3: Aufklärung über Gefahren und Risiken; Wertung.
+* @nicht-modelliert p7/abs4/satz1: Abbruch, wenn die Sicherheit gefährdet erscheint; die Bedingung ist selbst die Wertung.
+* Ein Verstoß gegen § 7 ist nach § 30 Abs 1 Z 4 eine Verwaltungsübertretung; den Rahmen gibt `SbgBSFG.Befugnis.strafrahmen`.
+* @nicht-modelliert p7/abs4/satz3: § 7 Abs 4 Satz 3 (bestmögliche Sicherung des Zurückbleibenden): Wertung.
 * Die zivilrechtliche Haftung des Führers und die gerichtliche Strafbarkeit.
 * Fortbildungsintervall: ob ‚alle zwei Jahre‘ Kalenderjahre oder zwei Jahre seit der letzten Teilnahme meint, sagt § 12 Abs 1 nicht;
   die Teilnahme im Intervall ist Eingabe.
@@ -56,7 +60,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.SbgBSFG.Pflichten
 
 open AustrianLawLean.Grundlagen
-open AustrianLawLean.SbgBSFG.Befugnis (ab inkraft Tatbestand Strafrahmen strafrahmen)
+open AustrianLawLean.SbgBSFG.Befugnis (ab inkraft)
 
 /-! ## Allgemeine Pflichten (§ 7) -/
 
@@ -94,15 +98,6 @@ theorem ablehnung_grenze :
     ablehnenPflicht ⟨2026, 1, 1⟩ false false = some false ∧ ablehnenPflicht ⟨2026, 1, 1⟩ true false = some true ∧
     ablehnenPflicht ⟨2026, 1, 1⟩ false true = some true := by decide
 
-/-- § 7 Abs 4 Satz 1: Muss die Unternehmung abgebrochen werden? Es genügt, dass die Sicherheit eines Gastes gefährdet *erscheint*.
-@key p7/abs4/satz1 -/
-def abbruchPflicht (tag : Datum) (sicherheitErscheintGefaehrdet : Bool) : Option Bool :=
-  ab tag sicherheitErscheintGefaehrdet
-
-/-- Beide Seiten. -/
-theorem abbruch_grenze :
-    abbruchPflicht ⟨2026, 1, 1⟩ true = some true ∧ abbruchPflicht ⟨2026, 1, 1⟩ false = some false := by decide
-
 /-- Ob ein Gast allein gelassen werden darf. -/
 inductive Alleinlassen where
   | zulaessig
@@ -123,39 +118,6 @@ theorem alleinlassen_nur_zur_hilfe :
     alleinLassen ⟨2026, 1, 1⟩ true false true = some .unzulaessig ∧
     alleinLassen ⟨2026, 1, 1⟩ true true false = some .unzulaessig ∧
     alleinLassen ⟨2026, 1, 1⟩ false false false = some .nichtGeregelt := by decide
-
-/-! ## Verstöße und Strafe (§ 30 Abs 1 Z 4) -/
-
-/-- Ein Verstoß gegen ein Gebot des § 7, den der Aufrufer festgestellt hat. -/
-inductive Verstoss where
-  | sicherheitGefaehrdet
-  | hilfeUnterlassen
-  | ersteHilfeMaterialFehlt
-  | ausruestungNichtGeprueft
-  | fuehrungNichtAbgelehnt
-  | gefahrenNichtErklaert
-  | nichtAbgebrochen
-  | gastAlleinGelassen
-  deriving DecidableEq, Repr
-
-/-- § 30 Abs 1 Z 4: Wer als Bergsportführer den Geboten und Verboten nicht nachkommt, begeht eine Verwaltungsübertretung mit dem
-Rahmen des § 30 Abs 2 (`Befugnis.strafrahmen`); gerichtlich strafbare Taten sind ausgenommen.
-@key p7/abs1
-@key p7/abs2
-@key p7/abs3
-@key p7/abs4 -/
-def pflichtverstossStrafrahmen (tattag : Datum) (_v : Verstoss) (gerichtlich : Bool) : Option Strafrahmen :=
-  strafrahmen tattag .pflichtverletzung gerichtlich
-
-/-- Ein festgestellter Verstoß hat den Rahmen bis 5 000 Euro und bis zu einer Woche Ersatzfreiheitsstrafe; ist die Tat
-gerichtlich strafbar, gibt es keinen. -/
-theorem pflichtverstoss_rahmen (v : Verstoss) :
-    pflichtverstossStrafrahmen ⟨2026, 1, 1⟩ v false = some ⟨500000, 7⟩ ∧
-    pflichtverstossStrafrahmen ⟨2026, 1, 1⟩ v true = none := by
-  cases v <;> decide
-
-example : pflichtverstossStrafrahmen ⟨2026, 1, 1⟩ .hilfeUnterlassen false = some ⟨500000, 7⟩ :=
-  (pflichtverstoss_rahmen .hilfeUnterlassen).1
 
 /-! ## Fortbildung (§ 12) -/
 
