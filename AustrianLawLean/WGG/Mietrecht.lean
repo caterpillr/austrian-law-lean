@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.MRG.Mietvertrag
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Lebensalter
 
 /-!
 # Anwendung mietrechtlicher Bestimmungen auf Genossenschaftswohnungen (§ 20 WGG)
@@ -159,7 +160,8 @@ Zur Mindestbefristung (lit c) wurde keine Rechtsprechung gefunden.
 **Annahmen:** (0) Die Ausnahmen bb) bis ee) der lit c lassen nach dem Wortlaut die Unterschreitung der
 Mindestbefristung zu; das Modell nimmt an, dass damit auch die Mindestdauer des § 29 MRG für diese Verträge
 entfällt (sonst blieben die Ausnahmen leer). (1) Die Lage nach § 20 Abs 1 ist ein Parameter (`Lage`); ob mehrere Ziffern zugleich
-zutreffen, ist nicht modelliert. (2) Cent, ganze Jahre, Abschreibung abgerundet. (3) Die Laufzeit der
+zutreffen, ist nicht modelliert. (2) Cent, Abschreibung abgerundet; ein Jahr ist mit dem Jahrestag
+vollendet (§ 902 Abs 2 ABGB), die zwanzig Jahre zählen als Zeitraum auf den Tag, ein freier Tag verschiebt nichts. (3) Die Laufzeit der
 Förderung (Z 1 lit b) ist Parameter in ganzen Jahren, mindestens 1. (4) `ersatz` rechnet Beendigungen nach dem 28. Februar 2011;
 frühere nicht (Art 5 Abs 3 Z 1 lit c BGBl. Nr. 68/1991: `WGG.UebergangNovellen`). Die Regeln zu Anzeige und Verbesserung (Z 4, 4a) gelten bei
 Auflösung nach dem 30. September 2006 (§ 39 Abs 29).
@@ -306,16 +308,30 @@ def Aufwand.jahre : Aufwand → Nat
   | .gefoerdert n => max 1 n
   | .zwanzigstel => 20
 
-/-- § 20 Abs 5 Z 1: Ersatz in Cent: Aufwand, vermindert um die Abschreibung je vollendetem Jahr. Kein
+/-- § 20 Abs 5 Z 1: Aufwand in Cent, vermindert um die Abschreibung je vollendetem Jahr (abgerundet).
+
+    @key p20/abs5/z1/satz2 -/
+def abschreibung (aufwandCent : Nat) (art : Aufwand) (vollendeteJahre : Nat) : Nat :=
+  aufwandCent * (art.jahre - min vollendeteJahre art.jahre) / art.jahre
+
+/-- § 20 Abs 5 Satz 1: Fällt die Aufwendung „in den letzten zwanzig Jahren vor“ die Beendigung? Ein Rückblickszeitraum, der auf den
+    Tag zählt: eine Aufwendung genau zwanzig Jahre vor der Beendigung noch, eine um einen Tag ältere nicht. Ein freier Tag
+    verschiebt nichts. -/
+def inLetzten20Jahren (aufwandTag beendigung : Datum) : Bool :=
+  Datum.le aufwandTag beendigung && Datum.le beendigung (Datum.plusJahre aufwandTag 20)
+
+/-- § 20 Abs 5 Z 1: Ersatz in Cent: Aufwand, vermindert um die Abschreibung je vollendetem Jahr zwischen Aufwendung und
+    Beendigung (ein Jahr ist mit dem Jahrestag vollendet). Kein
     Anspruch (0), wenn die Aufwendungen vor mehr als zwanzig Jahren vor Beendigung gemacht wurden. Annahme: Beendigung nach dem
     28. Februar 2011. Erst dann liegt keine Aufwendung der letzten zwanzig Jahre vor dem 1. März 1991; für ungeförderte Aufwendungen
     nach dem 1. Jänner 1982 und vor dem 1. März 1991 gilt nach Art 5 Abs 3 Z 1 lit c BGBl. Nr. 68/1991 ein Zwanzigstel ohne
     Rechnungserfordernis (`UebergangNovellen.ersatzregel1991`), auch wo sonst ein Zehntel gälte.
 
     @key p20/abs5/z1/satz1 p20/abs5/z1/satz2 -/
-def ersatz (aufwandCent : Nat) (art : Aufwand) (jahreSeitAufwand : Nat) : Nat :=
-  if 20 < jahreSeitAufwand then 0
-  else aufwandCent * (art.jahre - min jahreSeitAufwand art.jahre) / art.jahre
+def ersatz (aufwandCent : Nat) (art : Aufwand) (aufwandTag beendigung : Datum) : Nat :=
+  if inLetzten20Jahren aufwandTag beendigung then
+    abschreibung aufwandCent art (Datum.lebensalter aufwandTag beendigung)
+  else 0
 
 /-! ## § 20 Abs 1: welche Bestimmungen des MRG gelten -/
 
@@ -407,9 +423,9 @@ theorem mrg_geltung_beispiele :
     Wohnung sagt der Satz nichts (offen).
 
     @key p20/abs5/satz1 -/
-def ersatzVoraussetzungen (wohnung : Bool) (jahreSeitAufwand : Nat) (wesentlicheVerbesserung wirksamUndNuetzlich : Wertung) : Wertung :=
+def ersatzVoraussetzungen (wohnung : Bool) (aufwandTag beendigung : Datum) (wesentlicheVerbesserung wirksamUndNuetzlich : Wertung) : Wertung :=
   if wohnung then
-    Wertung.und (Wertung.ofBool (jahreSeitAufwand ≤ 20)) (Wertung.und wesentlicheVerbesserung wirksamUndNuetzlich)
+    Wertung.und (Wertung.ofBool (inLetzten20Jahren aufwandTag beendigung)) (Wertung.und wesentlicheVerbesserung wirksamUndNuetzlich)
   else .offen
 
 /-- Art der Verbesserung nach § 20 Abs 5 Z 2. -/
@@ -463,9 +479,11 @@ theorem abs29_grenztage :
 def verzichtWirksam (imVoraus : Bool) : Wertung := if imVoraus then .nein else .offen
 
 theorem abs5_beispiele :
-    ersatzVoraussetzungen true 20 .ja .ja = .ja ∧ ersatzVoraussetzungen true 21 .ja .ja = .nein ∧
-    ersatzVoraussetzungen true 5 .offen .ja = .offen ∧ ersatzVoraussetzungen true 5 .ja .nein = .nein ∧
-    ersatzVoraussetzungen false 5 .ja .ja = .offen ∧
+    ersatzVoraussetzungen true ⟨2020, 3, 10⟩ ⟨2040, 3, 10⟩ .ja .ja = .ja ∧
+    ersatzVoraussetzungen true ⟨2020, 3, 10⟩ ⟨2040, 3, 11⟩ .ja .ja = .nein ∧
+    ersatzVoraussetzungen true ⟨2020, 3, 10⟩ ⟨2025, 3, 10⟩ .offen .ja = .offen ∧
+    ersatzVoraussetzungen true ⟨2020, 3, 10⟩ ⟨2025, 3, 10⟩ .ja .nein = .nein ∧
+    ersatzVoraussetzungen false ⟨2020, 3, 10⟩ ⟨2025, 3, 10⟩ .ja .ja = .offen ∧
     ersatzfaehig .leitungenOderHeizung = .ja ∧ ersatzfaehig .fussboden = .ja ∧ ersatzfaehig (.andere .offen) = .offen ∧
     ersatzAusgeschlossen true false false = .ja ∧ ersatzAusgeschlossen false true false = .ja ∧
     ersatzAusgeschlossen false false true = .ja ∧ ersatzAusgeschlossen false false false = .offen ∧
@@ -522,32 +540,31 @@ theorem befristung_ausnahme_entschieden (d : Nat) (a : Ausnahme) :
 theorem ausnahme_nie_mehr (a : Ausnahme) : mindestdauer (some a) ≤ mindestdauer none := by
   cases a <;> simp [mindestdauer, mindestbefristungMonate]
 
+/-- Die Abschreibung nimmt nie mehr als den Aufwand. -/
+theorem abschreibung_le (a : Nat) (art : Aufwand) (j : Nat) : abschreibung a art j ≤ a := by
+  unfold abschreibung
+  have hp : 0 < art.jahre := by cases art <;> simp [Aufwand.jahre] <;> omega
+  calc a * (art.jahre - min j art.jahre) / art.jahre ≤ a * art.jahre / art.jahre :=
+        Nat.div_le_div_right (Nat.mul_le_mul_left _ (by omega))
+    _ = a := Nat.mul_div_cancel _ hp
+
 /-- Der Ersatz ist nie höher als der Aufwand. -/
-theorem ersatz_le (a : Nat) (art : Aufwand) (j : Nat) : ersatz a art j ≤ a := by
+theorem ersatz_le (a : Nat) (art : Aufwand) (tag beendigung : Datum) : ersatz a art tag beendigung ≤ a := by
   unfold ersatz
   split
+  · exact abschreibung_le _ _ _
   · omega
-  · have hp : 0 < art.jahre := by cases art <;> simp [Aufwand.jahre] <;> omega
-    calc a * (art.jahre - min j art.jahre) / art.jahre ≤ a * art.jahre / art.jahre :=
-          Nat.div_le_div_right (Nat.mul_le_mul_left _ (by omega))
-      _ = a := Nat.mul_div_cancel _ hp
 
-/-- Mit den Jahren sinkt der Ersatz nie. -/
-theorem ersatz_mono (a : Nat) (art : Aufwand) {j k : Nat} (h : j ≤ k) : ersatz a art k ≤ ersatz a art j := by
-  unfold ersatz
-  by_cases hk : 20 < k
-  · simp [hk]
-  · have hj : ¬ 20 < j := by omega
-    simp only [hk, hj, ite_false]
-    exact Nat.div_le_div_right (Nat.mul_le_mul_left _ (by omega))
+/-- Mit den vollendeten Jahren sinkt der Ersatz nie. -/
+theorem ersatz_mono (a : Nat) (art : Aufwand) {j k : Nat} (h : j ≤ k) : abschreibung a art k ≤ abschreibung a art j := by
+  unfold abschreibung
+  exact Nat.div_le_div_right (Nat.mul_le_mul_left _ (by omega))
 
 /-- Nach Ablauf der Laufzeit der Abschreibung ist nichts mehr zu ersetzen. -/
-theorem ersatz_nach_laufzeit (a : Nat) (art : Aufwand) (j : Nat) (h : art.jahre ≤ j) : ersatz a art j = 0 := by
-  unfold ersatz
-  split
-  · rfl
-  · have : art.jahre - min j art.jahre = 0 := by omega
-    simp [this]
+theorem ersatz_nach_laufzeit (a : Nat) (art : Aufwand) (j : Nat) (h : art.jahre ≤ j) : abschreibung a art j = 0 := by
+  unfold abschreibung
+  have : art.jahre - min j art.jahre = 0 := by omega
+  simp [this]
 
 /-! ## Beispiele (Nicht-Leerheit) -/
 
@@ -578,13 +595,17 @@ theorem vier_jahre_offen :
 example : anzeigefrist .einvernehmlich = .tage 14 ∧ anzeigefrist .kuendigungDurchMieter = .tage 14 ∧
     anzeigefrist .uebrige = .monate 2 := by decide
 
-/-- Mieterinvestition 5000 Euro (Heiztherme, Zehntel): nach 4 Jahren 3000 Euro Ersatz, nach 10 Jahren
-    nichts; sonstige Verbesserung (Zwanzigstel) nach 10 Jahren 2500 Euro, nach 21 Jahren kein Anspruch;
-    gefördert mit 15 Jahren Laufzeit nach 5 Jahren 3333,33 Euro (abgerundet). -/
+/-- Mieterinvestition 5000 Euro am 10. 3. 2020 (Zehntel): vor dem vierten Jahrestag 3500, ab ihm 3000 Euro Ersatz, ab dem
+    zehnten nichts; sonstige Verbesserung (Zwanzigstel) nach 10 Jahren 2500 Euro; gefördert mit 15 Jahren Laufzeit nach 5 Jahren
+    3333,33 Euro (abgerundet). Die Zwanzigjahresgrenze zählt auf den Tag: mit 30 Jahren Förderungslaufzeit gibt es am 10. 3. 2040 (ein
+    Samstag) noch Ersatz, am Montag, 12. 3. 2040, keinen; der freie Tag verschiebt nichts. -/
 theorem ersatz_beispiele :
-    ersatz 500000 .zehntel 4 = 300000 ∧ ersatz 500000 .zehntel 10 = 0 ∧
-    ersatz 500000 .zwanzigstel 10 = 250000 ∧ ersatz 500000 .zwanzigstel 21 = 0 ∧
-    ersatz 500000 (.gefoerdert 15) 5 = 333333 := by decide
+    ersatz 500000 .zehntel ⟨2020, 3, 10⟩ ⟨2024, 3, 9⟩ = 350000 ∧ ersatz 500000 .zehntel ⟨2020, 3, 10⟩ ⟨2024, 3, 10⟩ = 300000 ∧
+    ersatz 500000 .zehntel ⟨2020, 3, 10⟩ ⟨2030, 3, 10⟩ = 0 ∧ ersatz 500000 .zwanzigstel ⟨2020, 3, 10⟩ ⟨2030, 3, 10⟩ = 250000 ∧
+    ersatz 500000 (.gefoerdert 15) ⟨2020, 3, 10⟩ ⟨2025, 3, 10⟩ = 333333 ∧
+    ersatz 500000 (.gefoerdert 30) ⟨2020, 3, 10⟩ ⟨2040, 3, 10⟩ = 166666 ∧
+    ersatz 500000 (.gefoerdert 30) ⟨2020, 3, 10⟩ ⟨2040, 3, 11⟩ = 0 ∧
+    ersatz 500000 (.gefoerdert 30) ⟨2020, 3, 10⟩ ⟨2040, 3, 12⟩ = 0 := by decide +kernel
 
 /-- Die Ausnahmen bb bis ee nennen keine Mindestdauer; eine Förderungslaufzeit zählt mindestens ein Jahr. -/
 theorem mindestdauer_und_laufzeit :

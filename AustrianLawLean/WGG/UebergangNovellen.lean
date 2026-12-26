@@ -69,7 +69,7 @@ Zitate:
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Die ‚bisherigen Vorschriften‘ sind meist nicht Teil des Projekts (Ergebnis: die maßgebliche Fassung, `WGG.AnwendungSchlussbestimmung.Massgabe`).
-Verbunden sind `WGG.Entgelt.unwirksamerTeil` (‚insoweit‘), `WGG.Mietrecht.ersatz` (Ersatz von Aufwendungen) und `StGB.UebergangUrteilsregel.uebergang`
+Verbunden sind `WGG.Entgelt.unwirksamerTeil` (‚insoweit‘), `WGG.Mietrecht.abschreibung` (Ersatz von Aufwendungen) und `StGB.UebergangUrteilsregel.uebergang`
 (Urteil erster Instanz vor dem Inkrafttreten).
 
 ## Rechtsprechung
@@ -186,13 +186,13 @@ def ersatzregel1991 (bestehendOderAnhaengig sonderregel : Bool) (faellig vorgeno
     @key art5/abs3/z1/litc -/
 def rechnungenNoetig1991 (r : Ersatzregel) : Wertung := if r = .anwendbarMitZwanzigstel then .nein else .offen
 
-/-- Der Ersatzbetrag (Cent) nach lit c: `Mietrecht.ersatz` mit der Abschreibungsquote ein Zwanzigstel; in den anderen Fällen richtet sich die
+/-- Der Ersatzbetrag (Cent) nach lit c: `Mietrecht.abschreibung` mit der Abschreibungsquote ein Zwanzigstel; in den anderen Fällen richtet sich die
     Quote nach der Aufwandsart (`none`). Annahme: § 20 Abs 5 idF BGBl. Nr. 68/1991 rechnet wie die heutige Fassung (vollendete Jahre, kein Ersatz
-    nach 20 Jahren); `Mietrecht.ersatz` rechnet die heutige.
+    nach 20 Jahren, die bei einem Zwanzigstel ohnehin nichts ergeben); `Mietrecht.abschreibung` rechnet die Abschreibung.
 
     @key art5/abs3/z1/litc -/
 def ersatzBetrag1991 (r : Ersatzregel) (aufwandCent jahre : Nat) : Option Nat :=
-  if r = .anwendbarMitZwanzigstel then some (AustrianLawLean.WGG.Mietrecht.ersatz aufwandCent .zwanzigstel jahre) else none
+  if r = .anwendbarMitZwanzigstel then some (AustrianLawLean.WGG.Mietrecht.abschreibung aufwandCent .zwanzigstel jahre) else none
 
 /-- Art 5 Abs 3 Z 3: Am 1. März 1991 anhängige Verfahren (Gericht oder Gemeinde) werden nach den bisherigen Vorschriften durchgeführt, soweit
     Art I Z 1 und Z 8 nichts Gesondertes vorsehen (`sonderregel`, dann nicht geregelt).

@@ -51,7 +51,7 @@ Der VfGH wurde nicht abgefragt.
 **Keine Spannung zwischen Rechtssätzen festgestellt.** Wortlautfragen ohne eigenen Rechtssatz (nicht entschieden):
 * **Kalendermonat nach Erreichung (Abs 1):** Der Satz lässt den Altersteilzeitgeldanspruch »längstens bis zum Ablauf des Kalendermonates nach Erreichung des frühestmöglichen Pensionsanfallsalters« laufen. Gemeint sein kann das Ende des Monats, in dem das Alter erreicht wird, oder das Ende des Folgemonats. Das Modell führt beide Lesarten (`Lesart`) und entscheidet nicht.
 * **Überschneidende Ziffern (Abs 8 Z 1 bis 3):** Z 1 gilt für Laufzeiten »nach Ablauf des 31. Dezember 2025«, Z 2 »nach Ablauf des 31. Dezember 2026«, Z 3 »nach Ablauf des 31. Dezember 2027 und vor dem 1. Jänner 2029«. Wörtlich treffen für eine Laufzeit 2028 alle drei zu. Das Modell nimmt die jeweils spätere (spezielle) Ziffer; für Laufzeiten ab 1. Jänner 2029 nennt Z 3 eine Obergrenze, während Z 1 und Z 2 keine haben: Wörtlich treffen dort weiter Z 1 und Z 2 zu (Z 2: vier Jahre), ob Z 3 als abschließend zu lesen ist, sagt der Text nicht. Das Modell liefert dafür `Dauer.offen` (nicht „keine Aussage“).
-* **Zeitraum in Abs 8 Schlussteil Satz 2:** „für den jeweils in Z 1 bis 3 genannten Zeitraum“ nennt nicht, ab wann der Zeitraum gerechnet wird; das Modell rechnet ab dem Laufzeitbeginn in vollen Monaten und lässt das Ende des letzten Monats noch dazu zählen (`erfuellungSchadetNicht`).
+* **Zeitraum in Abs 8 Schlussteil Satz 2:** „für den jeweils in Z 1 bis 3 genannten Zeitraum“ nennt nicht, ab wann der Zeitraum gerechnet wird; das Modell rechnet ab dem Laufzeitbeginn in Kalendermonaten auf den Tag (`erfuellungSchadetNicht`).
 * **Abs 4 Satz 1 und 2 nebeneinander:** Satz 2 beginnt mit „Außerdem“; das Modell führt beide Verlängerungen als Liste (`verlaengerungen`), wenn beide Voraussetzungen vorliegen.
 * **Abs 5 Satz 5, Neuantrag und Jahreszeitraum:** Das Modell zählt als verlängernde Tage nur die Tage der Unterbrechung im Zeitraum 15. März 2020 bis 31. März 2022 (`tageImCovidZeitraum`); ob der Neuantrag selbst im Zeitraum liegen muss, sagt der Text nicht und ist Eingabe.
 * **Blockzeit und Anspruchsbeginn (Abs 7 Satz 4 und 5):** Satz 4 knüpft die Neufassung des § 27 an die Laufzeit nach dem 31. Oktober 2026; Satz 5 knüpft die Berechnung des Lohnausgleichs an den Anspruchsbeginn, wenn der Anspruch erst nach Laufzeitbeginn besteht. Ob Satz 5 die Laufzeitgrenze des Satzes 4 verschiebt, sagt der Text nicht; das Modell lässt diesen Fall `offen` (wie bei § 79 Abs 194). Für die Neufassung bei Anspruchsbeginn ab dem 1. November 2026 spricht, dass Satz 5 sonst wenig Inhalt hätte: Bei Laufzeit nach dem 31. Oktober 2026 gilt sie ohnehin nach Satz 4. Dagegen begrenzt Satz 4 den Anwendungsbereich ausdrücklich.
@@ -270,10 +270,11 @@ def abs6Satz1 (bewilligt : Datum) (fruehereresPensionsalter : Bool) : Option Boo
   if fruehereresPensionsalter && Datum.lt bewilligt (d 2023 1 1) then some true else none
 
 /-- Abs 6 Satz 2 AlVG: Vereinbarungen mit weiblichen Versicherten, für die bis spätestens Ende 2023 ein Antrag gestellt wird, können einen Zeitraum von höchstens sechs Monaten nach Vollendung des
-    Regelpensionsalters umfassen.
+    Regelpensionsalters umfassen. `vollendung`: Tag der Vollendung des Regelpensionsalters, `ende`: Ende der Vereinbarung; die sechs Monate enden mit dem
+    Ablauf des entsprechenden Tages (ein Zeitraum, ein freier Tag verschiebt nichts).
     @key art7p82/abs6/satz2 -/
-def abs6Satz2 (weiblich : Bool) (antrag : Datum) (monateNachRegelpensionsalter : Nat) : Option Bool :=
-  if weiblich && Datum.le antrag (d 2023 12 31) && monateNachRegelpensionsalter ≤ 6 then some true else none
+def abs6Satz2 (weiblich : Bool) (antrag vollendung ende : Datum) : Option Bool :=
+  if weiblich && Datum.le antrag (d 2023 12 31) && Datum.le ende (Datum.plusMonate vollendung 6) then some true else none
 
 /-- Abs 6 Satz 3 AlVG: Entgegenstehende Bestimmungen des § 27 sind für diese Vereinbarungen unbeachtlich, sofern die höchstmögliche Bezugsdauer von fünf Jahren (60 Monate) nicht überschritten
     wird und keine der in § 27 Abs 3 genannten Versicherungsleistungen bezogen wird.
@@ -281,10 +282,11 @@ def abs6Satz2 (weiblich : Bool) (antrag : Datum) (monateNachRegelpensionsalter :
 def abs6Satz3 (bezugsdauerMonate : Nat) (versicherungsleistungBezogen : Bool) : Option Bool :=
   if bezugsdauerMonate ≤ 60 && !versicherungsleistungBezogen then some true else none
 
-/-- **Satz (Beispiele, beidseitig):** Satz 1: bewilligt am 31. 12. 2022 `some true`, am 1. 1. 2023 keine Aussage (`none`). Satz 2: Antrag am 31. 12. 2023 `some true`, am 1. 1. 2024 keine Aussage; 6 Monate ja, 7 keine Aussage; für Männer sagt der Satz nichts. Satz 3: 60 Monate `some true`, 61 keine Aussage. -/
+/-- **Satz (Beispiele, beidseitig):** Satz 1: bewilligt am 31. 12. 2022 `some true`, am 1. 1. 2023 keine Aussage (`none`). Satz 2: Antrag am 31. 12. 2023 `some true`, am 1. 1. 2024 keine Aussage; Ende am Tag sechs Monate nach der Vollendung ja, einen Tag später keine Aussage; für Männer sagt der Satz nichts. Satz 3: 60 Monate `some true`, 61 keine Aussage. -/
 theorem abs6_beispiele :
     abs6Satz1 (d 2022 12 31) true = some true ∧ abs6Satz1 (d 2023 1 1) true = none ∧
-    abs6Satz2 true (d 2023 12 31) 6 = some true ∧ abs6Satz2 true (d 2024 1 1) 6 = none ∧ abs6Satz2 true (d 2023 12 31) 7 = none ∧ abs6Satz2 false (d 2023 12 31) 6 = none ∧
+    abs6Satz2 true (d 2023 12 31) (d 2023 1 15) (d 2023 7 15) = some true ∧ abs6Satz2 true (d 2024 1 1) (d 2023 1 15) (d 2023 7 15) = none ∧
+    abs6Satz2 true (d 2023 12 31) (d 2023 1 15) (d 2023 7 16) = none ∧ abs6Satz2 false (d 2023 12 31) (d 2023 1 15) (d 2023 7 15) = none ∧
     abs6Satz3 60 false = some true ∧ abs6Satz3 61 false = none ∧ abs6Satz3 60 true = none := by
   decide
 
@@ -437,24 +439,27 @@ def wochenErforderlich (laufzeitBeginn : Datum) : Option Nat :=
 
 /-- Abs 8 Schlussteil Satz 2 AlVG: § 27 Abs 4 ist mit der Maßgabe anzuwenden, dass die bloße Erfüllung der Anspruchsvoraussetzungen für eine der genannten Leistungen dem Bezug von Altersteilzeitgeld für den
     jeweils in Z 1 bis 3 genannten Zeitraum nicht schadet (nur Erfüllung, kein Bezug). Der Zeitraum ist die Höchstdauer nach Z 1 bis 3 (`hoechstdauerHalbjahre`), gerechnet ab dem Laufzeitbeginn
-    (`monateSeitLaufzeitbeginn`, volle Monate; Annahme: das Ende des letzten Monats der Höchstdauer zählt noch dazu). `some true`: schadet nicht; `none`: sagt nichts (Bezug, mehr als Erfüllung, nach dem Zeitraum,
+    (`tag`, der gefragte Tag; der Zeitraum umfasst den Laufzeitbeginn und endet mit dem Tag vor dem entsprechenden Monatstag,
+    ein freier Tag verschiebt nichts). `some true`: schadet nicht; `none`: sagt nichts (Bezug, mehr als Erfüllung, nach dem Zeitraum,
     oder die Höchstdauer ist nicht bestimmt).
     @key art7p82/abs8/s1/satz2 -/
-def erfuellungSchadetNicht (regelpensionsalterBinnenFuenfJahren : Bool) (laufzeitBeginn : Datum) (monateSeitLaufzeitbeginn : Nat) (bezug nurErfuellung : Bool) : Option Bool :=
+def erfuellungSchadetNicht (regelpensionsalterBinnenFuenfJahren : Bool) (laufzeitBeginn tag : Datum) (bezug nurErfuellung : Bool) : Option Bool :=
   match hoechstdauerHalbjahre regelpensionsalterBinnenFuenfJahren laufzeitBeginn with
-  | some (.halbjahre n) => if !bezug && nurErfuellung && monateSeitLaufzeitbeginn ≤ 6 * n then some true else none
+  | some (.halbjahre n) =>
+    if !bezug && nurErfuellung && Datum.le laufzeitBeginn tag && Datum.lt tag (Datum.plusMonate laufzeitBeginn (6 * n)) then some true else none
   | _ => none
 
-/-- **Satz (Beispiele, beidseitig):** 31. 12. 2025 keine Aussage, 1. 1. 2026 788 Wochen; 31. 3. 2026 788, 1. 4. 2026 796; 31. 12. 2028 876, 1. 1. 2029 884; weit danach weiter 884. Satz 2: nur Erfüllung ohne Bezug und nur innerhalb der Höchstdauer (54 Monate bei 4,5 Jahren ja, 55 nein; 48 und 49 bei 4 Jahren; 42 und 43 bei 3,5 Jahren). -/
+/-- **Satz (Beispiele, beidseitig):** 31. 12. 2025 keine Aussage, 1. 1. 2026 788 Wochen; 31. 3. 2026 788, 1. 4. 2026 796; 31. 12. 2028 876, 1. 1. 2029 884; weit danach weiter 884. Satz 2: nur Erfüllung ohne Bezug und nur innerhalb der Höchstdauer (bei Laufzeit ab 1. 1. 2026 bis 30. 6. 2030, einem Sonntag; ab 1. 1. 2027 bis 31. 12. 2030; ab 1. 1. 2028 bis 30. 6. 2031). -/
 theorem wochen_beispiele :
     wochenErforderlich (d 2025 12 31) = none ∧ wochenErforderlich (d 2026 1 1) = some 788 ∧ wochenErforderlich (d 2026 3 31) = some 788 ∧ wochenErforderlich (d 2026 4 1) = some 796 ∧
     wochenErforderlich (d 2028 12 31) = some 876 ∧ wochenErforderlich (d 2029 1 1) = some 884 ∧ wochenErforderlich (d 2035 6 1) = some 884 ∧
-    erfuellungSchadetNicht true (d 2026 1 1) 54 false true = some true ∧ erfuellungSchadetNicht true (d 2026 1 1) 55 false true = none ∧
-    erfuellungSchadetNicht true (d 2027 1 1) 48 false true = some true ∧ erfuellungSchadetNicht true (d 2027 1 1) 49 false true = none ∧
-    erfuellungSchadetNicht true (d 2028 1 1) 42 false true = some true ∧ erfuellungSchadetNicht true (d 2028 1 1) 43 false true = none ∧
-    erfuellungSchadetNicht true (d 2026 1 1) 1 true true = none ∧ erfuellungSchadetNicht true (d 2026 1 1) 1 false false = none ∧
-    erfuellungSchadetNicht true (d 2029 1 1) 1 false true = none ∧ erfuellungSchadetNicht true (d 2025 12 31) 1 false true = none ∧
-    erfuellungSchadetNicht false (d 2026 1 1) 1 false true = none := by
+    erfuellungSchadetNicht true (d 2026 1 1) (d 2030 6 30) false true = some true ∧ erfuellungSchadetNicht true (d 2026 1 1) (d 2030 7 1) false true = none ∧
+    erfuellungSchadetNicht true (d 2027 1 1) (d 2030 12 31) false true = some true ∧ erfuellungSchadetNicht true (d 2027 1 1) (d 2031 1 1) false true = none ∧
+    erfuellungSchadetNicht true (d 2028 1 1) (d 2031 6 30) false true = some true ∧ erfuellungSchadetNicht true (d 2028 1 1) (d 2031 7 1) false true = none ∧
+    erfuellungSchadetNicht true (d 2026 1 1) (d 2025 12 31) false true = none ∧
+    erfuellungSchadetNicht true (d 2026 1 1) (d 2026 2 1) true true = none ∧ erfuellungSchadetNicht true (d 2026 1 1) (d 2026 2 1) false false = none ∧
+    erfuellungSchadetNicht true (d 2029 1 1) (d 2029 2 1) false true = none ∧ erfuellungSchadetNicht true (d 2025 12 31) (d 2026 2 1) false true = none ∧
+    erfuellungSchadetNicht false (d 2026 1 1) (d 2026 2 1) false true = none := by
   decide
 
 /-- **Satz (Tabelle Zeile für Zeile, Datum als JJJJMMTT):** Jede Zeile führt genau Tag und Wochenzahl des Textes. -/

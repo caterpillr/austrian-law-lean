@@ -340,29 +340,37 @@ example :
 /-- § 20 Abs 4, 4a: Erlischt der Titel „Daueraufenthalt – EU“ wegen Abwesenheit vom EWR-Gebiet?
     Grenze zwölf aufeinander folgende Monate; 24 bei Herkunft von der Blauen Karte EU (Abs 4a) oder
     bei besonders berücksichtigungswürdigen Gründen mit vorheriger Mitteilung (Abs 4 Satz 2). Die
-    Ausnahme des Abs 5 (Auslandsdienst eines österreichischen Angehörigen) ist ein Parameter. -/
-def daueraufenthaltErloschen (monateAusserhalbEWR : Nat) (ausBlauerKarte grundMitgeteilt
+    Ausnahme des Abs 5 (Auslandsdienst eines österreichischen Angehörigen) ist ein Parameter. `ausreise`: Beginn der
+    ununterbrochenen Abwesenheit, `tag`: der gefragte Tag; „länger als zwölf“ Monate ist erst nach dem Monatstag, der dem
+    Ausreisetag entspricht. Ein bloßer Zeitablauf: ein freier Tag verschiebt nichts. -/
+def daueraufenthaltErloschen (ausreise tag : Datum) (ausBlauerKarte grundMitgeteilt
     ausnahmeAbs5 : Bool) : Bool :=
   if ausnahmeAbs5 then false
-  else if ausBlauerKarte || grundMitgeteilt then decide (24 < monateAusserhalbEWR)
-  else decide (12 < monateAusserhalbEWR)
+  else if ausBlauerKarte || grundMitgeteilt then Datum.lt (Datum.plusMonate ausreise 24) tag
+  else Datum.lt (Datum.plusMonate ausreise 12) tag
 
 /-- Befund: Mehr Abwesenheit vom EWR-Gebiet macht ein Erlöschen nie unwahrscheinlicher. -/
-theorem abwesenheit_nie_besser (a b : Nat) (blau grund ausn : Bool) (hab : a ≤ b)
-    (h : daueraufenthaltErloschen a blau grund ausn = true) :
-    daueraufenthaltErloschen b blau grund ausn = true := by
+theorem abwesenheit_nie_besser (ausreise a b : Datum) (blau grund ausn : Bool) (hab : Datum.le a b = true)
+    (h : daueraufenthaltErloschen ausreise a blau grund ausn = true) :
+    daueraufenthaltErloschen ausreise b blau grund ausn = true := by
+  have trans : ∀ x : Datum, Datum.lt x a = true → Datum.lt x b = true := by
+    intro x hx
+    simp only [Datum.le, Datum.lt, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hab hx ⊢
+    omega
   unfold daueraufenthaltErloschen at *
-  cases ausn <;> cases blau <;> cases grund <;> simp at * <;> omega
+  cases ausn <;> cases blau <;> cases grund <;> simp at h ⊢ <;> exact trans _ h
 
-/-- Befund: Mit Herkunft von der Blauen Karte EU erlischt der Titel später als ohne: Bei 18 Monaten
-    außerhalb des EWR erlischt er ohne, nicht aber mit Blauer Karte. -/
+/-- Befund: Mit Herkunft von der Blauen Karte EU erlischt der Titel später als ohne: Ausreise am 10. 3. 2027. Ohne Blaue
+    Karte ist er am 10. 3. 2028 noch nicht, am 11. 3. 2028 (Samstag; der freie Tag verschiebt nichts) erloschen; mit Blauer
+    Karte erst nach dem 10. 3. 2029. -/
 theorem blaue_karte_laengere_abwesenheit :
-    daueraufenthaltErloschen 18 false false false = true ∧
-    daueraufenthaltErloschen 18 true false false = false ∧
-    daueraufenthaltErloschen 25 true false false = true ∧
-    daueraufenthaltErloschen 12 false false false = false ∧
-    daueraufenthaltErloschen 18 false true false = false ∧
-    daueraufenthaltErloschen 30 false false true = false := by
+    daueraufenthaltErloschen ⟨2027, 3, 10⟩ ⟨2028, 3, 10⟩ false false false = false ∧
+    daueraufenthaltErloschen ⟨2027, 3, 10⟩ ⟨2028, 3, 11⟩ false false false = true ∧
+    daueraufenthaltErloschen ⟨2027, 3, 10⟩ ⟨2028, 9, 10⟩ true false false = false ∧
+    daueraufenthaltErloschen ⟨2027, 3, 10⟩ ⟨2029, 3, 10⟩ true false false = false ∧
+    daueraufenthaltErloschen ⟨2027, 3, 10⟩ ⟨2029, 3, 11⟩ true false false = true ∧
+    daueraufenthaltErloschen ⟨2027, 3, 10⟩ ⟨2028, 9, 10⟩ false true false = false ∧
+    daueraufenthaltErloschen ⟨2027, 3, 10⟩ ⟨2029, 9, 10⟩ false false true = false := by
   decide
 
 /-! ## Altersgrenzen (§ 19 Abs 7, § 21a Abs 4 Z 1) -/

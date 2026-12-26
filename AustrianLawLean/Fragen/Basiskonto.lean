@@ -65,13 +65,13 @@ theorem frage_basiskonto_95 : urteil 2026 false 9500 = .offen := by
   decide
 
 open VZKG.Basiskonto in
-/-- **Frage:** Über mein Basiskonto lief 25 Monate lang keine einzige Zahlung. Darf die Bank den Vertrag
+/-- **Frage:** Über mein Basiskonto lief seit dem 15. März 2027 bis Mai 2029, also mehr als 25 volle Monate lang, keine einzige Zahlung. Darf die Bank den Vertrag
     kündigen, und wann wird die Kündigung wirksam, wenn sie mir im Monat 30 schreibt? **Antwort:** Ja,
     in mehr als 24 aufeinanderfolgenden Monaten ohne Zahlungsvorgang darf sie kündigen (§ 27 Abs 2 Z 2
     VZKG), die Kündigung wirkt aber frühestens zwei Monate nach der Mitteilung, also im Monat 32 (§ 27
     Abs 3 VZKG). -/
 theorem frage_basiskonto_kuendigung :
-    zahlungsvorgangGrund 25 = true ∧ wirksamAb (some .keinZahlungsvorgang) 30 = some 32 := by
+    zahlungsvorgangGrund ⟨2027, 3, 15⟩ ⟨2029, 5, 15⟩ = .ja ∧ wirksamAb (some .keinZahlungsvorgang) 30 = some 32 := by
   decide
 
 /-! ## Kontowechsel -/

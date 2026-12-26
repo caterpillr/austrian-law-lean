@@ -44,7 +44,9 @@ VwGH und VfGH nicht abgefragt.
 * **Ohne Angebot entscheidet das Gericht erst nach Aufforderung und einem weiteren Monat (`abs2_faelle`).**
 * **Bei einem Antrag nach Abs 21b gilt § 15d nicht (`altantrag_ohne_preisfestsetzung`):** Die alten Preisbestimmungen sind nicht gerechnet.
 
-**Annahmen:** (1) Die Zustellung des schriftlichen Angebots ist Beginn der sechs Monate des § 15d Abs 2 (`WGG.Eigentum.einwendungRechtzeitig`). (2) Die schriftliche Form der Erklärung ist Eingabe.
+**Annahmen:** (1) Die Zustellung des schriftlichen Angebots ist Beginn der sechs Monate des § 15d Abs 2 (`WGG.Eigentum.einwendungRechtzeitig`);
+die Geltendmachung steht in § 18 Abs 3a Z 2 (`NOR40177543`): „des § 15d binnen sechs Monaten nach schriftlichem Angebot gemäß § 15e Abs. 1
+gerichtlich geltend gemacht werden“. COVID-Sonderrecht zur Hemmung von Gerichtsfristen (22. März bis 30. April 2020) ist nicht gerechnet. (2) Die schriftliche Form der Erklärung ist Eingabe.
 
 ## Nicht modelliert
 
@@ -67,12 +69,12 @@ open AustrianLawLean.WGG.AnwendungSchlussbestimmung (Massgabe)
 open AustrianLawLean.Grundlagen.Fristende (Regel argKalender)
 
 /-- § 15d Abs 2 mit § 39 Abs 21b: Hat das Gericht den Preis festzusetzen? Einwendungen binnen sechs Monaten nach dem schriftlichen
-    Angebot und festgestellte offenkundige Unangemessenheit; nicht, wenn die alten Preisbestimmungen an die Stelle des § 15d
+    Angebot (`WGG.Eigentum.einwendungRechtzeitig` mit dem Tag der gerichtlichen Geltendmachung) und festgestellte offenkundige Unangemessenheit; nicht, wenn die alten Preisbestimmungen an die Stelle des § 15d
     treten.
 
     @key p15d/abs2 -/
-def gerichtHatFestzusetzen (antragAlt : Option Datum) (monateSeitAngebot : Nat) (offenkundigUnangemessen : Wertung) : Wertung :=
-  let nach15d := Wertung.und (Wertung.ofBool (WGG.Eigentum.einwendungRechtzeitig monateSeitAngebot)) offenkundigUnangemessen
+def gerichtHatFestzusetzen (antragAlt : Option Datum) (angebot einwendung : Datum) (offenkundigUnangemessen : Wertung) : Wertung :=
+  let nach15d := Wertung.und (WGG.Eigentum.einwendungRechtzeitig angebot einwendung) offenkundigUnangemessen
   match WGG.UebergangStichtage.preisregel21b antragAlt with
   | .bisherig => .nein
   | .offen => if nach15d = .nein then .nein else .offen
@@ -142,17 +144,23 @@ def weg37Abs1Anwendbar (uebertragungNach15e : Bool) : Wertung := if uebertragung
 
 /-! ## Sätze -/
 
-/-- § 15d Abs 2 und 3: sechs Monate, Feststellung, gerichtlicher Preis. -/
+/-- § 15d Abs 2 und 3: sechs Monate, Feststellung, gerichtlicher Preis. Angebot am 10. 3. 2027: letzter Tag 10. 9. (Freitag);
+    Angebot am 11. 3.: der 11. 9. ist ein Samstag, die Einwendung bis 13. 9. ist rechtzeitig. -/
 theorem preis_faelle :
-    gerichtHatFestzusetzen none 6 .ja = .ja ∧ gerichtHatFestzusetzen none 7 .ja = .nein ∧
-    gerichtHatFestzusetzen none 3 .nein = .nein ∧ gerichtHatFestzusetzen none 3 .offen = .offen ∧
-    gerichtHatFestzusetzen (some ⟨2002, 7, 2⟩) 3 .ja = .ja ∧ gerichtHatFestzusetzen (some ⟨2002, 7, 1⟩) 3 .ja = .offen ∧
-    gerichtHatFestzusetzen (some ⟨2002, 7, 1⟩) 7 .ja = .nein ∧ massgeblicherPreis .ja 100 80 = some 80 ∧
+    gerichtHatFestzusetzen none ⟨2027, 3, 10⟩ ⟨2027, 9, 10⟩ .ja = .ja ∧
+    gerichtHatFestzusetzen none ⟨2027, 3, 10⟩ ⟨2027, 9, 11⟩ .ja = .nein ∧
+    gerichtHatFestzusetzen none ⟨2027, 3, 11⟩ ⟨2027, 9, 13⟩ .ja = .ja ∧
+    gerichtHatFestzusetzen none ⟨2027, 3, 11⟩ ⟨2027, 9, 14⟩ .ja = .nein ∧
+    gerichtHatFestzusetzen none ⟨2027, 3, 10⟩ ⟨2027, 6, 10⟩ .nein = .nein ∧
+    gerichtHatFestzusetzen none ⟨2027, 3, 10⟩ ⟨2027, 6, 10⟩ .offen = .offen ∧
+    gerichtHatFestzusetzen (some ⟨2002, 7, 2⟩) ⟨2027, 3, 10⟩ ⟨2027, 6, 10⟩ .ja = .ja ∧
+    gerichtHatFestzusetzen (some ⟨2002, 7, 1⟩) ⟨2027, 3, 10⟩ ⟨2027, 6, 10⟩ .ja = .offen ∧
+    gerichtHatFestzusetzen (some ⟨2002, 7, 1⟩) ⟨2027, 3, 10⟩ ⟨2027, 9, 11⟩ .ja = .nein ∧ massgeblicherPreis .ja 100 80 = some 80 ∧
     massgeblicherPreis .nein 100 80 = some 100 ∧ massgeblicherPreis .offen 100 80 = none := by decide +kernel
 
 /-- § 39 Abs 21b: Wer auf Einladung bis 30. Juni 2002 nach der Fassung 2001 beantragt hat, ist von § 15d ausgenommen. -/
 theorem altantrag_ohne_preisfestsetzung :
-    gerichtHatFestzusetzen (some ⟨2002, 6, 30⟩) 3 .ja = .nein := by decide +kernel
+    gerichtHatFestzusetzen (some ⟨2002, 6, 30⟩) ⟨2027, 3, 10⟩ ⟨2027, 6, 10⟩ .ja = .nein := by decide +kernel
 
 /-- § 15e Abs 2: Jede Voraussetzung ist nötig. -/
 theorem abs2_faelle :
