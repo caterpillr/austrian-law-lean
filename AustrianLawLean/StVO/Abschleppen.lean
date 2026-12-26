@@ -40,7 +40,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 89 und 89a StVO, die mei
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder.
+* Das Modell gibt die geltende Fassung wieder. Fristen, die vor dem Jahr 2000 geendet haben, beantwortet es danach mit `offen`.
 
 ## Nicht modelliert
 
@@ -57,7 +57,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 89 und 89a StVO, die mei
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 89, 89a StVO, VwGH Ra 2026/02/0034, Ra 2019/02/0192, 2009/02/0273, 2013/02/0091, Ra 2024/02/0118, OGH 1Ob6/97g | `stvo_warneinrichtung`, `stvo_kennzeichnung`, `stvo_abschleppen`, `stvo_weitere_lagen`, `stvo_kosten`, `stvo_kostenbescheid`, `stvo_eigentum`, `stvo_eigentum_bleibt`, `stvo_entsorgung`
+-- Modultabelle: §§ 89, 89a StVO, VwGH Ra 2026/02/0034, Ra 2019/02/0192, 2009/02/0273, 2013/02/0091, Ra 2024/02/0118, OGH 1Ob6/97g | `stvo_warneinrichtung`, `stvo_kennzeichnung`, `stvo_abschleppen`, `stvo_weitere_lagen`, `stvo_kosten`, `stvo_kostenbescheid`, `stvo_eigentum`, `stvo_eigentum_bleibt`, `stvo_frist_vor_2000`, `stvo_entsorgung`
 
 namespace AustrianLawLean.StVO.Abschleppen
 
@@ -254,9 +254,13 @@ theorem stvo_kosten :
     zahler nein ⟨ja, nein, ja⟩ false = .keineVorschreibung ∧ zahler ja ⟨ja, nein, nein⟩ false = .inhaberOderZulassungsbesitzer ∧ zahler ja ⟨nein, offen, nein⟩ false = .offen ∧ zahler offen ⟨ja, nein, ja⟩ false = .offen := by
   decide
 
+/-- Ist die Frist, die rechnerisch am Tag `ende` abläuft, am Tag `tag` noch offen? Endet sie vor dem Jahr 2000, ist das Ergebnis danach `offen`, weil `Datum.toTag` erst ab 2000 zählt. -/
+def fristLaeuft (ende tag : Datum) : Wertung :=
+  if tag.le ende then ja else if ende.jahr < 2000 then offen else Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung ende tag
+
 /-- § 89a Abs 7 Satz 6: Darf die Behörde die Kosten an diesem Tag noch vorschreiben? Nicht mehr, wenn drei Jahre seit dem Entfernen abgelaufen sind.
     * @key p89a/abs7/satz6 -/
-def kostenbescheidZulaessig (entferntAm tag : Datum) : Wertung := Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (entferntAm.plusJahre 3) tag
+def kostenbescheidZulaessig (entferntAm tag : Datum) : Wertung := fristLaeuft (entferntAm.plusJahre 3) tag
 
 /-- Befund: Am 2. März 2026 abgeschleppt: Der Bescheid ist bis Freitag, 2. März 2029 möglich. -/
 theorem stvo_kostenbescheid :
@@ -278,7 +282,7 @@ def eigentumVerloren (g : Grund) (rechtmaessigEntfernt : Wertung) (zugestelltAm 
     let stichtag := match abgeholtAm with
       | some d => if d.le heute then d else heute
       | none => heute
-    und rechtmaessigEntfernt (und (nicht (geschuetzt a)) (nicht (Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (z.plusMonate (abholfristMonate g)) stichtag)))
+    und rechtmaessigEntfernt (und (nicht (geschuetzt a)) (nicht (fristLaeuft (z.plusMonate (abholfristMonate g)) stichtag)))
 
 /-- Befund: Zugestellt am 2. März 2026: Das Auto aus der Einfahrt ist nach dem 2. September verloren, das aus der Abschleppzone schon nach dem 4. Mai. -/
 theorem stvo_eigentum :
@@ -290,6 +294,12 @@ theorem stvo_eigentum :
 theorem stvo_eigentum_bleibt :
     eigentumVerloren .abschleppzone ja none none ⟨ja, nein, ja⟩ ⟨2027, 5, 4⟩ = nein ∧ eigentumVerloren .abschleppzone ja (some ⟨2026, 3, 2⟩) (some ⟨2026, 4, 1⟩) ⟨ja, nein, ja⟩ ⟨2026, 9, 1⟩ = nein ∧ eigentumVerloren .abschleppzone ja (some ⟨2026, 3, 2⟩) (some ⟨2026, 9, 1⟩) ⟨ja, nein, ja⟩ ⟨2026, 8, 3⟩ = ja ∧
     eigentumVerloren .abschleppzone ja (some ⟨2026, 3, 2⟩) none ⟨nein, nein, nein⟩ ⟨2026, 9, 1⟩ = nein ∧ eigentumVerloren .abschleppzone nein (some ⟨2026, 3, 2⟩) none ⟨ja, nein, ja⟩ ⟨2026, 9, 1⟩ = nein := by
+  decide +kernel
+
+/-- Grenze des Modells: Endete die Frist vor dem Jahr 2000, antwortet es danach mit `offen`, nie mit einem falschen Nein. -/
+theorem stvo_frist_vor_2000 :
+    kostenbescheidZulaessig ⟨1996, 12, 31⟩ ⟨1999, 12, 31⟩ = ja ∧ kostenbescheidZulaessig ⟨1996, 12, 31⟩ ⟨2000, 1, 1⟩ = offen ∧ kostenbescheidZulaessig ⟨1997, 1, 1⟩ ⟨2000, 1, 1⟩ = ja ∧ kostenbescheidZulaessig ⟨1997, 1, 3⟩ ⟨2000, 1, 4⟩ = nein ∧
+    eigentumVerloren .abschleppzone ja (some ⟨1998, 3, 2⟩) none ⟨ja, nein, ja⟩ ⟨1999, 3, 20⟩ = offen := by
   decide +kernel
 
 /-- § 89a Abs 8 Satz 2 und 4: Was zahlt der letzte Eigentümer (bei Kraftfahrzeugen der letzte Zulassungsbesitzer) für die Entsorgung? Die Kosten weniger den Erlös, in Cent.
