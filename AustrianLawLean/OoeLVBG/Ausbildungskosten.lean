@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Landesrecht Oberösterreich, Oö. Landes-Vertragsbedienstetengesetz, Gesetzesnummer 10000420, abgerufen am
+Fassung: RIS, Landesrecht Oberösterreich, Oö. Landes-Vertragsbedienstetengesetz, Gesetzesnummer `10000420`, abgerufen am
 26. Dezember 2026. Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. § 59 (`LOO40025411`, seit
 1. Oktober 2024); frühere Fassung `LOO40015985` (seit 2015), ohne Abs 7a und 7b.
 
@@ -49,6 +49,22 @@ Abgefragt am 26. 12. 2026 (‚Oö. LVBG §59‘ bei Justiz, VwGH und LVwG; Suchw
 * § 59 Abs 2 Satz 2 und Abs 5 Z 1 bis 4 (was Kosten sind): Die Beträge sind Eingaben.
 * § 59 Abs 6 (Zeiten ohne Anrechnung): `monate` sind die zählenden Monate.
 * § 59 Abs 7, 7a und 7b (Sondervertrag): `ersatz` gibt `none`; Abs 8 (Nachsicht wegen unbilliger Härte) ist Ermessen.
+
+Zuordnung der übrigen Stellen:
+
+* @nicht-modelliert 10000420/p59/abs1/satz2: Informationspflicht ohne genannte Rechtsfolge.
+* @nicht-modelliert 10000420/p59/abs5/satz1: Einleitung der Aufzählung.
+* @nicht-modelliert 10000420/p59/abs5/z1: Dienstausbildung ist keine Ausbildungskosten; die Kosten sind Eingabe.
+* @nicht-modelliert 10000420/p59/abs5/z2: Grundausbildung; Eingabe.
+* @nicht-modelliert 10000420/p59/abs5/z3: eigene Seminare; Eingabe.
+* @nicht-modelliert 10000420/p59/abs5/z4: Vertretungskosten; Eingabe.
+* @nicht-modelliert 10000420/p59/abs5/s1: Vermerk im RIS.
+* @nicht-modelliert 10000420/p59/abs6: Zeiten ohne Anrechnung; die Monate sind Eingabe.
+* @nicht-modelliert 10000420/p59/abs7: Sondervertrag: `ersatz` gibt `none`.
+* @nicht-modelliert 10000420/p59/abs7a: Sondervertrag: `ersatz` gibt `none`.
+* @nicht-modelliert 10000420/p59/abs7b: Weitergeltung von Sonderverträgen.
+* @nicht-modelliert 10000420/p59/abs8: Nachsicht nach Ermessen.
+
 -/
 
 -- Modultabelle: § 59 Oö. LVBG (Ersatz der Ausbildungskosten, Sechzigstel, Ausnahmen) | `sechzigstel_grenzen`, `bezuege_nur_schwelle`

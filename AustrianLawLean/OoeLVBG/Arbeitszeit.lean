@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Landesrecht Oberösterreich, Oö. Landes-Vertragsbedienstetengesetz, Gesetzesnummer 10000420, abgerufen am
+Fassung: RIS, Landesrecht Oberösterreich, Oö. Landes-Vertragsbedienstetengesetz, Gesetzesnummer `10000420`, abgerufen am
 26. Dezember 2026. Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. § 23 (`LOO40022560`), § 23a
 (`LOO40000919`), § 23b (`LOO40000920`), § 23c (`LOO40000921`), § 23d (`LOO40000922`), § 23e (`LOO40000923`), § 23f (`LOO40011652`,
 seit 1. Dezember 2011).
@@ -54,6 +54,17 @@ Abgefragt am 26. 12. 2026 (‚Oö. LVBG §23a‘ bei Justiz, VwGH und LVwG; Such
 * Verlängerter Dienstplan (§ 23 Abs 6), flexible Dienstzeit (§ 23 Abs 3), Schicht- und Wechseldienstplan (§ 23 Abs 4).
 * § 23a Abs 5 (außergewöhnliche Ereignisse), § 23b Abs 1 Satz 2 (Teilung der Pause), Abs 2 (günstigere Regeln).
 * § 23e Abs 3 (Wechsel auf Tagesarbeit), § 22a (§ 23f Abs 4), § 24 (Überstunden), § 25 (Bereitschaft).
+
+Zuordnung der übrigen Stellen:
+
+* @nicht-modelliert 10000420/p23a/abs5: abweichende Anordnungen bei außergewöhnlichen Ereignissen; unbestimmte Voraussetzungen.
+* @nicht-modelliert 10000420/p23b/abs1/satz2: Teilung der Ruhepause im Interesse der Bediensteten: Wertung.
+* @nicht-modelliert 10000420/p23b/abs2: günstigere Festlegungen in Dienstplänen.
+* @nicht-modelliert 10000420/p23d/abs1/satz2: Lage der Wochenruhe am Sonntag: Wertung der wichtigen dienstlichen Gründe.
+* @nicht-modelliert 10000420/p23e/abs2/satz2: Verordnungsermächtigung.
+* @nicht-modelliert 10000420/p23e/abs3: Wechsel auf einen Arbeitsplatz ohne Nachtarbeit: Wertungen ohne Zahl.
+* @nicht-modelliert 10000420/p23f/abs3: Pflicht zu größtmöglichem Schutz ohne bestimmbaren Inhalt.
+
 -/
 
 -- Modultabelle: §§ 23a bis 23f Oö. LVBG (Höchstdienstzeit, Pausen, Ruhezeiten, Nachtarbeit, Ausnahmen) | `tagesgrenze`, `ruhe_verlaengerung`, `ausnahmen`

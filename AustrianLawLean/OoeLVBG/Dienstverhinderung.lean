@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Landesrecht Oberösterreich, Oö. Landes-Vertragsbedienstetengesetz, Gesetzesnummer 10000420, abgerufen am
+Fassung: RIS, Landesrecht Oberösterreich, Oö. Landes-Vertragsbedienstetengesetz, Gesetzesnummer `10000420`, abgerufen am
 26. Dezember 2026. Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. § 29 (`LOO40015970`, in Kraft seit
 1. Jänner 2015), § 69 (`LOO40011668`).
 
@@ -69,6 +69,12 @@ kein Rechtssatz und keine Entscheidung zu § 29 gefunden.
 * § 29 Abs 9: die Fortsetzung durch ein befristetes Dienstverhältnis und die Zustellung der Verständigung (Eingabe: der Tag).
 * § 29 Abs 10 (Anrechnung früherer Dienstzeiten beim Land): Die Monate sind Eingabe.
 * Vertragslehrer II L (§ 69): `anspruch` gibt `none`; ihre Regeln sind nicht modelliert.
+
+Zuordnung der übrigen Stellen:
+
+* @nicht-modelliert 10000420/p29/abs4: Ende mit dem Dienstverhältnis; die gerechneten Tage setzen ein aufrechtes voraus.
+* @nicht-modelliert 10000420/p29/abs10: Anrechnung früherer Dienstzeiten; die Monate sind Eingabe.
+
 -/
 
 -- Modultabelle: § 29 Oö. LVBG (Entgelt bei Dienstverhinderung, Ende nach einem Jahr) | `anspruchstage_grenzen`, `gewicht_grenzen`, `dienstunfall_nie_nichts`, `ende_bei_spaeter_verstaendigung`
