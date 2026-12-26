@@ -15,7 +15,7 @@ kurz: Beteiligungen im Rahmen des Beteiligungsfondsgesetzes sind ausgenommen. Da
 
 ## Was ungereimt ist
 
-BGBl. I Nr. 135/2013 hat das Beteiligungsfondsgesetz (BGBl. Nr. 111/1982) aufgehoben. Nach dem RIS trat es mit 21. Juli 2013 außer Kraft (§ 1: `NOR12032798`). § 12 EKEG gilt unverändert in der Fassung von 2004.
+BGBl. I Nr. 135/2013 hat das Beteiligungsfondsgesetz (BGBl. Nr. 111/1982) aufgehoben. Nach Art. 13 trat es mit 22. Juli 2013 außer Kraft (§ 1: `NOR12032798`, letzter Tag der Geltung 21. Juli). Eine Übergangsregel für bestehende Fonds steht dort nicht. § 12 EKEG gilt unverändert in der Fassung von 2004.
 
 ## Folge
 

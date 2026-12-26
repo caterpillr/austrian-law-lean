@@ -2,6 +2,7 @@ import AustrianLawLean.SpaltG.Spaltungsplan
 import AustrianLawLean.ABGB.VerjaehrungKlage
 import AustrianLawLean.UGB.FirmenbuchFuehrung
 import AustrianLawLean.GmbHG.Stammeinlagen61
+import AustrianLawLean.UmwG.Umwandlung
 
 /-!
 # Spaltung: Austritt gegen Barabfindung (§§ 9 und 11 SpaltG)
@@ -44,7 +45,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 1 bis 19 SpaltG (Justiz, VwGH, Vf
 
 * **§ 9 Abs 1 Satz 2:** Wer überall im selben Verhältnis beteiligt bleibt, hat kein Austrittsrecht. Das gilt hier nur für § 9 und nicht für den Wechsel der Rechtsform, weil § 11 sonst bei gleicher Verteilung nie wirken würde.
 * **§ 9 Abs 1 Satz 4:** Es zählt der Tag, an dem die Annahme ankommt. Endet die Frist an einem Samstag, ist der nächste Werktag `offen`.
-* **§ 9 Abs 1 Satz 5:** Der Satz sagt nur, die Zahlung „ist binnen zwei Monaten ab Zugang der Annahmeerklärung fällig und verjährt in drei Jahren“ (`NOR40078510`). Ab wann die drei Jahre laufen, steht nicht da. Für die Fälligkeit sprechen § 1478 ABGB und die Umwandlung: Dort beginnt nach den Erläuterungen (32 BlgNR XX. GP) mit der Fälligkeit ‚zugleich‘ die Verjährung (`UmwG.Umwandlung`). Für den Zugang der Annahme spricht, dass nur er im Satz als Beginn genannt ist. In den zwei Monaten dazwischen ist das Ergebnis `offen`. Umwandlung und Gesellschafterausschluss haben einen anderen Satzbau: Dort verjährt „der Anspruch“ in einem eigenen Halbsatz ohne genannten Beginn, und das Modell rechnet nur ab der Fälligkeit.
+* **§ 9 Abs 1 Satz 5:** Der Satz sagt nur, die Zahlung „ist binnen zwei Monaten ab Zugang der Annahmeerklärung fällig und verjährt in drei Jahren“ (`NOR40078510`). Ab wann die drei Jahre laufen, steht nicht da. Für die Fälligkeit sprechen § 1478 ABGB und die Umwandlung: Dort beginnt nach den Erläuterungen (32 BlgNR XX. GP) mit der Fälligkeit ‚zugleich‘ die Verjährung (`UmwG.Umwandlung`). Für den Zugang der Annahme spricht, dass nur er im Satz als Beginn genannt ist. In den zwei Monaten dazwischen ist das Ergebnis `offen`. Fällt die Fälligkeit auf einen Samstag, Sonntag oder Feiertag und darf deshalb später gezahlt werden, gilt das wie bei der Umwandlung auch für die Tage bis dorthin (`UmwG.Umwandlung.letzterZahltag`). Umwandlung und Gesellschafterausschluss haben einen anderen Satzbau: Dort verjährt „der Anspruch“ in einem eigenen Halbsatz ohne genannten Beginn, und das Modell rechnet ab der Fälligkeit und dem letzten Zahltag.
 * **§ 11 Abs 1 Satz 2 gegen § 9 Abs 2:** Bei einem Wechsel der Rechtsform steht das Antragsrecht „nur denjenigen Anteilsinhabern zu, die gegen den Spaltungsbeschluss Widerspruch zur Niederschrift erklärt haben“ (`NOR40130170`). Werden zugleich die Anteile anders verteilt, passt auch § 9, der keinen Widerspruch verlangt. Der Wortlaut des § 11 schließt diesen Fall nicht aus. Das Modell folgt den Erläuterungen (1334 BlgNR XXII. GP), nach denen dann die günstigeren Regeln des § 9 gelten: Der Antrag geht auch ohne Widerspruch (`spaltg_ueberpruefung`).
 * **§ 9 Abs 2 Satz 2:** Der Antrag setzt eine schon erklärte Annahme voraus.
 * **§ 9 Abs 2 Satz 3:** Hat ein anderer rechtzeitig einen Antrag gestellt, beginnt ab dessen Bekanntmachung ein weiterer Monat für alle, die vom Beschluss bis zum Antrag Gesellschafter waren. Das verlangt § 9 Abs 2 Satz 2 ohnehin. Bei allen anderen ist es `offen`.
@@ -135,13 +136,14 @@ def annahmeRechtzeitig (k : Fristkalender) (eintragung : KalenderTag) (ediktsdat
     * @key p9/abs1/satz5 -/
 def faellig (annahme : KalenderTag) : Datum := annahme.1.plusMonate 2
 
-/-- **§ 9 Abs 1 Satz 5:** Ist die Barabfindung verjährt, wenn am Tag `klage` geklagt wird? Drei Jahre. Das Gesetz sagt nicht, ab wann: Gerechnet wird ab dem Zugang der Annahme und ab der Fälligkeit zwei Monate später; wo das nicht übereinstimmt, ist es `offen`. `hemmungBehauptet`: Es gab etwas, das die Frist anhält oder neu beginnen lässt. Beschluss vor dem 20. Mai 2006, Annahme vor dem Beschluss oder Klage vor der Annahme: kein Ergebnis.
+/-- **§ 9 Abs 1 Satz 5:** Ist die Barabfindung verjährt, wenn am Tag `klage` geklagt wird? Drei Jahre. Das Gesetz sagt nicht, ab wann: Gerechnet wird ab dem Zugang der Annahme und ab dem letzten Zahltag, der Fälligkeit zwei Monate später oder dem nächsten Werktag; wo das nicht übereinstimmt, ist es `offen`. `hemmungBehauptet`: Es gab etwas, das die Frist anhält oder neu beginnen lässt. Beschluss vor dem 20. Mai 2006, Annahme vor dem Beschluss oder Klage vor der Annahme: kein Ergebnis.
     * @key p9/abs1/satz5 -/
 def verjaehrt (k : Fristkalender) (beschluss annahme klage : KalenderTag) (hemmungBehauptet : Bool) : Option Wertung :=
   if Datum.lt beschluss.1 ⟨2006, 5, 20⟩ || Datum.lt annahme.1 beschluss.1 || Datum.lt klage.1 annahme.1 then none
   else
     let ab := fun (beginn : Datum) => ABGB.VerjaehrungKlage.verjaehrtBeiKlage k beginn (beginn.plusJahre 3) klage.1 hemmungBehauptet
-    some (if ab annahme.1 = ab (faellig annahme) then ab annahme.1 else .offen)
+    let zahltag := Datum.ofTag (UmwG.Umwandlung.letzterZahltag k annahme.1).spaet
+    some (if ab annahme.1 = ab zahltag then ab annahme.1 else .offen)
 
 /-- Was außer der Abfindung selbst geschuldet ist. -/
 inductive Nebenpflicht where
@@ -229,10 +231,11 @@ theorem spaltg_annahme :
     annahmeRechtzeitig (argKalender .offen) (kt 2022 11 30) none .keines (kt 2022 12 5) = none := by
   decide +kernel
 
-/-- **§ 9 Abs 1 Satz 5 bis 8:** Kommt die Annahme am 1. April 2026 an, ist am 1. Juni 2026 zu zahlen. Klagen kann man sicher bis Dienstag, 3. April 2029, weil der 1. April der Ostersonntag ist. Nach dem 1. Juni 2029 ist es zu spät. Dazwischen ist es `offen`. Schuldner ist jede beteiligte Gesellschaft für den ganzen Betrag. -/
+/-- **§ 9 Abs 1 Satz 5 bis 8:** Kommt die Annahme am 1. April 2026 an, ist am 1. Juni 2026 zu zahlen. Klagen kann man sicher bis Dienstag, 3. April 2029, weil der 1. April der Ostersonntag ist. Nach dem 1. Juni 2029 ist es zu spät. Dazwischen ist es `offen`. Kommt sie am 2. März 2026 an, ist am Samstag, 2. Mai, zu zahlen, vielleicht erst am Montag: Auch der 3. und 4. Mai 2029 sind dann `offen`. Schuldner ist jede beteiligte Gesellschaft für den ganzen Betrag. -/
 theorem spaltg_zahlung :
     let zuSpaet := verjaehrt (argKalender .offen) (kt 2026 2 2)
     faellig (kt 2026 4 1) = ⟨2026, 6, 1⟩ ∧ zuSpaet (kt 2026 4 1) (kt 2029 4 3) false = some .nein ∧ zuSpaet (kt 2026 4 1) (kt 2029 4 4) false = some .offen ∧ zuSpaet (kt 2026 4 1) (kt 2029 6 1) false = some .offen ∧ zuSpaet (kt 2026 4 1) (kt 2029 6 2) false = some .ja ∧ zuSpaet (kt 2026 4 1) (kt 2029 6 2) true = some .offen ∧
+    zuSpaet (kt 2026 3 2) (kt 2029 5 3) false = some .offen ∧ zuSpaet (kt 2026 3 2) (kt 2029 5 4) false = some .offen ∧ zuSpaet (kt 2026 3 2) (kt 2029 5 5) false = some .ja ∧
     zuSpaet (kt 2026 2 1) (kt 2026 6 1) false = none ∧ zuSpaet (kt 2026 4 1) (kt 2026 3 31) false = none ∧ zuSpaet (kt 2026 2 2) (kt 2026 2 2) false = some .nein ∧ verjaehrt (argKalender .offen) (kt 2006 5 19) (kt 2006 8 1) (kt 2006 9 1) false = none ∧ verjaehrt (argKalender .offen) (kt 2006 5 20) (kt 2006 8 1) (kt 2006 9 1) false = some .nein ∧
     schuldet .beteiligteGesellschaft none = .besteht ∧ schuldet .erwerber none = .nichtGeregelt ∧ schuldet .erwerber (some .uebertragungskosten) = .besteht ∧ schuldet .beteiligteGesellschaft (some .uebertragungskosten) = .nichtGeregelt ∧
     schuldet .beteiligteGesellschaft (some .sicherheit) = .offen ∧ schuldet .erwerber (some .sicherheit) = .offen := by
