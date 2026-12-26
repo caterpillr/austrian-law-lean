@@ -4,7 +4,7 @@ import AustrianLawLean.VersVG.Form
 /-!
 # Bis wann man den Versicherer klagen kann (§ 12 VersVG)
 
-Fassung: RIS, Versicherungsvertragsgesetz (Gesetzesnummer `10001979`), geltende Fassung am 26. Dezember 2026, CC BY 4.0. § 12 (`NOR40138454`, bis 31. Mai 2027) und ab 1. Juni 2027 ohne Abs 3 (`NOR40277940`).
+Fassung: RIS, Versicherungsvertragsgesetz (Gesetzesnummer `10001979`), geltende Fassung am 26. Dezember 2026, CC BY 4.0. § 12 (`NOR40138454`, bis 31. Mai 2027).
 
 * **Drei Jahre:** So lange kann man Geld aus der Versicherung einklagen, gerechnet ab der Fälligkeit.
 * **Solange der Versicherer prüft, steht die Zeit still.** Sie läuft erst weiter, wenn er mit Begründung ablehnt. Nach zehn Jahren ist aber immer Schluss.
@@ -49,6 +49,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu § 12 (Justiz, die hundert jüngsten R
 
 ## Zeitlicher Bereich
 
+* Ab 1. Juni 2027 gilt § 12 ohne Abs 3; die Fassung ist im RIS schon veröffentlicht (Nummer in `stand/`).
 * Neues Recht: Fristen, die ab dem 1. Jänner 1995 begannen (§ 191b Abs 2 Z 2). Nach 7 Ob 91/10y gehören dazu auch Ansprüche, die 1994 fällig wurden.
 * Altes Recht (`NOR12026426`): zwei Jahre, bei Lebensversicherungen fünf, gerechnet ab dem Ende des Jahres. Eine Ablehnung musste nur schriftlich sein. Klagefrist sechs Monate; ob Gespräche sie anhielten, sagte das Gesetz nicht (`offen`).
 * Vor dem 6. April 1959 kein Ergebnis. Für Dritte rechnet das Modell nur Ansprüche ab 1995.
@@ -270,7 +271,7 @@ theorem versvg_begruendete_ablehnung :
     begruendet ⟨2012, 6, 30⟩ { mail with form := .unterschrieben } = .ja := by
   decide
 
-/-- **Fällig am 2. März 2020:** Ohne Anmeldung sind es drei Jahre und dazu die 40 Tage vom Frühjahr 2020, also bis 11. April 2023. **Fällig am 1. März 2021, angemeldet am 1. April, begründet abgelehnt am 1. Mai:** 30 Tage kommen dazu. Ohne brauchbare Ablehnung sind es zehn Jahre. -/
+/-- **Fällig am 2. März 2020:** Ohne Anmeldung sind es drei Jahre und dazu die 40 Tage vom Frühjahr 2020, also bis 11. April 2023. **Fällig am 1. März 2021, angemeldet am 1. April, begründet abgelehnt am 1. Mai:** 30 Tage kommen dazu. Das wäre der 31. März 2024, der Ostersonntag; die Frist endet am Dienstag, dem 2. April. Ohne brauchbare Ablehnung sind es zehn Jahre. -/
 theorem versvg_verjaehrung :
     let a : Anspruch := ⟨⟨2018, 1, 1⟩, false, ⟨2021, 3, 1⟩, none, none, false⟩
     let gut : Ablehnung := ⟨⟨2021, 5, 1⟩, .text true, true, true, false⟩
@@ -286,6 +287,7 @@ theorem versvg_verjaehrung :
     verjaehrt { a with angemeldet := some ⟨2024, 3, 2⟩ } ⟨2024, 5, 2⟩ = some .ja ∧
     verjaehrt { a with angemeldet := some ⟨2021, 2, 1⟩, ablehnung := some gut } ⟨2024, 5, 2⟩ = some .nein ∧
     verjaehrt { a with angemeldet := some ⟨2021, 2, 1⟩, ablehnung := some gut } ⟨2024, 5, 3⟩ = some .ja ∧
+    verjaehrt { a with angemeldet := some ⟨2021, 3, 1⟩, ablehnung := some { gut with zugang := ⟨2021, 5, 3⟩ } } ⟨2024, 5, 6⟩ = some .ja ∧
     verjaehrt { a with faellig := ⟨2020, 3, 2⟩ } ⟨2023, 4, 11⟩ = some .nein ∧
     verjaehrt { a with faellig := ⟨2020, 3, 2⟩ } ⟨2023, 4, 12⟩ = some .ja := by
   decide +kernel
@@ -295,9 +297,9 @@ theorem versvg_verjaehrung_altes_recht :
     let a : Anspruch := ⟨⟨1980, 1, 1⟩, false, ⟨1993, 3, 1⟩, none, none, false⟩
     let brief : Ablehnung := ⟨⟨1994, 1, 30⟩, .unterschrieben, false, false, false⟩
     verjaehrt a ⟨1995, 12, 31⟩ = some .nein ∧ verjaehrt a ⟨1996, 1, 5⟩ = some .ja ∧
-    verjaehrt { a with leben := true } ⟨1996, 1, 5⟩ = some .nein ∧ verjaehrt { a with leben := true } ⟨1999, 1, 5⟩ = some .ja ∧
+    verjaehrt { a with leben := true } ⟨1998, 1, 5⟩ = some .nein ∧ verjaehrt { a with leben := true } ⟨1999, 1, 5⟩ = some .ja ∧
     verjaehrt { a with faellig := ⟨1994, 3, 1⟩ } ⟨1997, 12, 31⟩ = some .nein ∧
-    verjaehrt { a with faellig := ⟨1994, 3, 1⟩, leben := true } ⟨1998, 1, 5⟩ = some .ja ∧
+    verjaehrt { a with faellig := ⟨1994, 3, 1⟩, leben := true } ⟨1998, 1, 5⟩ = some .ja ∧ verjaehrt { a with faellig := ⟨1995, 3, 1⟩ } ⟨1998, 3, 10⟩ = some .ja ∧
     verjaehrt { a with angemeldet := some ⟨1994, 1, 10⟩, ablehnung := some brief } ⟨1996, 1, 20⟩ = some .nein ∧
     verjaehrt { a with angemeldet := some ⟨1994, 1, 10⟩, ablehnung := some brief } ⟨1996, 1, 26⟩ = some .ja ∧
     verjaehrt { a with angemeldet := some ⟨1994, 1, 10⟩ } ⟨2005, 1, 20⟩ = some .nein ∧
@@ -313,6 +315,8 @@ theorem versvg_verjaehrung_dritte :
     verjaehrtDritte f (some ⟨2022, 3, 1⟩) false ⟨2025, 3, 4⟩ = some .ja ∧
     verjaehrtDritte f (some ⟨2022, 3, 1⟩) true ⟨2025, 3, 4⟩ = some .offen ∧
     verjaehrtDritte f (some ⟨2020, 3, 1⟩) false ⟨2024, 3, 1⟩ = some .nein ∧
+    verjaehrtDritte f (some ⟨2027, 9, 2⟩) false ⟨2030, 10, 1⟩ = some .ja ∧
+    verjaehrtDritte f (some ⟨2029, 1, 2⟩) false ⟨2031, 6, 2⟩ = some .offen ∧
     verjaehrtDritte f (some ⟨2030, 3, 1⟩) false ⟨2030, 9, 2⟩ = some .nein ∧
     verjaehrtDritte f (some ⟨2030, 3, 1⟩) false ⟨2032, 9, 2⟩ = some .offen ∧
     verjaehrtDritte f (some ⟨2030, 3, 1⟩) false ⟨2033, 3, 2⟩ = some .ja ∧
@@ -332,6 +336,7 @@ theorem versvg_klagefrist :
     klageZuSpaet { f with anlassfall := true } ⟨2026, 3, 4⟩ = some .nein ∧
     klageZuSpaet { f with gehemmteTage := 13 } ⟨2026, 3, 16⟩ = some .nein ∧
     klageZuSpaet { f with gehemmteTage := 13 } ⟨2026, 3, 17⟩ = some .offen ∧
+    klageZuSpaet { f with gehemmteTage := 13, anlassfall := true } ⟨2026, 3, 17⟩ = some .nein ∧
     klageZuSpaet { f with gehemmteTage := 13 } ⟨2026, 3, 18⟩ = some .ja ∧
     klageZuSpaet { f with ablehnung := { e with zugang := ⟨2019, 6, 3⟩ } } ⟨2020, 7, 13⟩ = some .nein ∧
     klageZuSpaet { f with ablehnung := { e with zugang := ⟨2019, 6, 3⟩ } } ⟨2020, 7, 14⟩ = some .ja := by
@@ -349,7 +354,7 @@ theorem versvg_klagefrist_aufhebung :
 
 /-- **Altes Recht: sechs Monate,** auch ohne Begründung, aber nur mit Unterschrift und Warnung. -/
 theorem versvg_klagefrist_altes_recht :
-    let e : Ablehnung := ⟨⟨1994, 12, 30⟩, .unterschrieben, false, false, true⟩
+    let e : Ablehnung := ⟨⟨1994, 12, 31⟩, .unterschrieben, false, false, true⟩
     let f : Klagefrist := ⟨⟨1980, 1, 1⟩, true, e, 0, true, false⟩
     klageZuSpaet f ⟨1995, 6, 30⟩ = some .nein ∧ klageZuSpaet f ⟨1995, 7, 5⟩ = some .ja ∧
     klageZuSpaet { f with gehemmteTage := 10 } ⟨1995, 7, 5⟩ = some .offen ∧

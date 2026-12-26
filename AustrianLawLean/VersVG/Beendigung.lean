@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.DatumZurueck
 /-!
 # Rücktritt und Kündigung des Versicherungsnehmers (§§ 5c, 8, 96 VersVG)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026. VersVG § 5c (`NOR40279617`, in Kraft ab
+Fassung: RIS, Versicherungsvertragsgesetz (Gesetzesnummer `10001979`), geltende Fassung am 4. Dezember 2026. VersVG § 5c (`NOR40279617`, in Kraft ab
 1. Oktober 2026), § 8 (`NOR40138452`), § 96 (`NOR12037690`).
 
 Zitate:
@@ -117,8 +117,26 @@ auch Muster Anlage A) entscheidet der Aufrufer: eine fehlerhafte Belehrung zähl
 (§ 903 Satz 3 ABGB: ‚vorbehaltlich gegenteiliger Vereinbarung‘). Bei § 5c und § 8 Abs 3 könnte sich der Versicherer auf eine Abweichung zum Nachteil
 des Versicherungsnehmers nach § 15a Abs 1 nicht berufen; § 96 ist dort nicht genannt.
 
+## Zeitlicher Bereich
+
+* § 5c: Verträge ab 2019; davor `VersVG.RuecktrittAlt`. Der Ausschluss für den Fernabsatz (Abs 7 Z 2) gilt erst für Verträge nach dem 30. September 2026
+  (§ 191c Abs 25); für ältere ist `fernabsatzVerbraucher` nicht zu setzen. Abs 5 gilt für jeden Rücktritt ab 2019 (§ 191c Abs 24).
+* § 8 Abs 3: Verträge nach dem 31. März 1994. Ältere kann der Kunde mit sechs Monaten Frist zum Ende jeder Versicherungsperiode kündigen, die zum
+  31. Dezember 1999 oder später endet (§ 191b Abs 3); das rechnet das Modell nicht. Die Funktionen rechnen nur mit Tagen ab dem Jahr 2000.
+
 ## Nicht modelliert
 
+* @nicht-modelliert p5c/abs3/satz1: Mindestinhalt der Belehrung; ob sie genügt, ist Eingabe.
+* @nicht-modelliert p5c/abs3/z1: ebenso, Frist und Beginn.
+* @nicht-modelliert p5c/abs3/z2: ebenso, Anschrift.
+* @nicht-modelliert p5c/abs3/z3: ebenso, Hinweis auf Abs 4 bis 6.
+* @nicht-modelliert p5c/abs3/s1/satz1: Wer das Muster der Anlage A verwendet, belehrt richtig.
+* @nicht-modelliert p5c/abs4/satz1: Der Rücktritt braucht die geschriebene Form (`VersVG.Form.formErfuellt`).
+* @nicht-modelliert p5c/abs4/satz2: Empfang durch den Versicherungsagenten (§ 45).
+* @nicht-modelliert p5c/abs6: Prämie für die vorläufige Deckung.
+* @nicht-modelliert p8/abs2/satz1: Ein unbefristeter Vertrag endet nur zum Schluss der laufenden Versicherungsperiode (Länge: `VersVG.Dauer.periodeMonate`).
+* @nicht-modelliert p8/abs3/satz2: Rückzahlung von Rabatten für eine lange Laufzeit.
+* @nicht-modelliert p96/abs3: aufgehoben.
 * § 5c Abs 3 im Einzelnen (Inhalt der Belehrung, Anlage A), Abs 6 (Prämie für vorläufige Deckung), die
   Anwendungsfälle des Abs 7 im Einzelnen; ob ein Großrisiko oder ein Fernabsatzvertrag eines Verbrauchers vorliegt, ist Parameter.
 * Der Rücktritt bei Fernabsatz nach §§ 13a, 18b, 18c FAGG (mit den Ausnahmen des § 18b Abs 5 und 7): `status` liefert dort `nachFagg`,
@@ -164,7 +182,8 @@ structure Ruecktritt where
   abgesendet : Datum
   deriving DecidableEq, Repr
 
-/-- § 5c Abs 7: Die Abs 1 bis 6 gelten nicht (Großrisiko; Fernabsatz eines Verbrauchers, außer Lebensversicherung). -/
+/-- § 5c Abs 7: Die Abs 1 bis 6 gelten nicht (Großrisiko; Fernabsatz eines Verbrauchers, außer Lebensversicherung).
+    * @key p5c/abs7 -/
 def Ruecktritt.ausgenommen (r : Ruecktritt) : Bool := r.grossrisiko || (r.fernabsatzVerbraucher && !r.lebensversicherung)
 
 /-- Ausgang der Prüfung des Rücktritts. -/
@@ -184,11 +203,13 @@ inductive Status where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 5c Abs 1: Länge der Rücktrittsfrist in Tagen: 14, bei Lebensversicherung 30. -/
+/-- § 5c Abs 1: Länge der Rücktrittsfrist in Tagen: 14, bei Lebensversicherung 30.
+    * @key p5c/abs1 -/
 def fristTage (lebensversicherung : Bool) : Nat := if lebensversicherung then 30 else 14
 
 /-- § 5c Abs 2: Beginn der Frist, sobald der Vertrag zustande gekommen ist und alle Informationen
-    erhalten sind (der spätere der beiden Tage), sonst `none`. -/
+    erhalten sind (der spätere der beiden Tage), sonst `none`.
+    * @key p5c/abs2 -/
 def beginn (r : Ruecktritt) : Option Tag :=
   match r.informationenVollstaendig with
   | none => none
@@ -201,7 +222,8 @@ def fristEnde (k : Fristkalender) (rechnerisch : Tag) : Ende := Regel.zivilrecht
 
 /-- § 5c Abs 5: der rechnerisch letzte Tag vor dem Erlöschen, wenn Schein samt Belehrung am Tag `z` zugingen: ein Monat, aber nie weniger als
     die Rücktrittsfrist nach Abs 1 (OGH 7 Ob 83/26w). Das wirkt nur bei der Lebensversicherung, wenn der Monat kürzer als 30 Tage ist (Zugang Ende
-    Jänner oder im Februar). -/
+    Jänner oder im Februar).
+    * @key p5c/abs5 -/
 def erloschenTag (r : Ruecktritt) (z : Datum) : Tag := max (plusMonate z 1).toTag (z.toTag + fristTage r.lebensversicherung)
 
 /-- § 5c Abs 5: Das Recht ist spätestens einen Monat nach Zugang des Versicherungsscheins samt
@@ -223,7 +245,9 @@ def statusNachFrist (r : Ruecktritt) (k : Fristkalender) : Status :=
     | .offen => .offen
 
 /-- § 5c Abs 1, 2, 4, 5 und 7 VersVG: Status des Rücktritts. Steht die Verfristung schon nach Abs 1 und 2 fest,
-    bleibt es dabei, auch wenn das Erlöschen nach Abs 5 offen ist. -/
+    bleibt es dabei, auch wenn das Erlöschen nach Abs 5 offen ist.
+    * @key p5c/abs3/s1/satz2
+    * @key p5c/abs4/satz3 -/
 def status (r : Ruecktritt) (k : Fristkalender := argKalender) : Status :=
   if r.grossrisiko then .ausgeschlossen
   else if r.ausgenommen then .nachFagg
@@ -251,15 +275,18 @@ theorem moeglich_je_status :
 /-! ## Kündigung (§ 8) -/
 
 /-- § 8 Abs 1: Eine stillschweigende Verlängerung ist nur wirksam, soweit sie sich je Verlängerung auf
-    höchstens ein Jahr (12 Monate) erstreckt. -/
+    höchstens ein Jahr (12 Monate) erstreckt.
+    * @key p8/abs1 -/
 def verlaengerungZulaessig (monate : Nat) : Bool := decide (monate ≤ 12)
 
 /-- § 8 Abs 2 Satz 2: Bei dauernder Versicherung muss die Kündigungsfrist für beide Teile gleich sein
-    und darf nicht weniger als einen Monat und nicht mehr als drei Monate betragen. -/
+    und darf nicht weniger als einen Monat und nicht mehr als drei Monate betragen.
+    * @key p8/abs2/satz2 -/
 def kuendigungsfristZulaessig (monateVN monateVR : Nat) : Bool :=
   decide (monateVN = monateVR) && decide (1 ≤ monateVN) && decide (monateVN ≤ 3)
 
-/-- § 8 Abs 2 Satz 3: Verzicht auf das Kündigungsrecht höchstens bis zur Dauer von zwei Jahren. -/
+/-- § 8 Abs 2 Satz 3: Verzicht auf das Kündigungsrecht höchstens bis zur Dauer von zwei Jahren.
+    * @key p8/abs2/satz3 -/
 def verzichtZulaessig (monate : Nat) : Bool := decide (monate ≤ 24)
 
 /-- § 8 Abs 3 Satz 1: der rechnerisch letzte Tag, an dem die Erklärung einen Monat vor dem Termin liegt (`plusMonate erklaerung 1` nicht nach dem
@@ -274,7 +301,8 @@ def letzterKuendigungstag (termin : Datum) : Datum :=
     des dritten Jahres oder jedes darauffolgenden Jahres mit einer Frist von einem Monat kündigen.
     `laufzeitMonate` ist die vereinbarte Dauer, `beginn` der Versicherungsbeginn, `termin` der
     gewünschte Termin (Jahrestag, vereinfacht), `erklaerung` der Tag des Zugangs der Kündigung. Die Frist ist zurückberechnet
-    (`Fristfunktion.rueckwaerts`): `ja` bis zum vorangehenden Werktag des rechnerisch letzten Tages, `nein` danach, dazwischen `offen`. -/
+    (`Fristfunktion.rueckwaerts`): `ja` bis zum vorangehenden Werktag des rechnerisch letzten Tages, `nein` danach, dazwischen `offen`.
+    * @key p8/abs3/satz1 -/
 def verbraucherKuendigungZulaessig (verbraucher : Bool) (laufzeitMonate : Nat) (beginn termin erklaerung : Datum)
     (k : Fristkalender := argKalender) : Wertung :=
   Wertung.und
@@ -305,17 +333,21 @@ theorem verbraucher_allerheiligen_offen :
 /-- § 96 Abs 2 Satz 1: Die Kündigung ist nur bis zum Ablauf eines Monats seit dem Abschluss der
     Verhandlungen über die Entschädigung zulässig. `erklaerung` ist der Tag, an dem die Kündigung zugeht
     (RS0122645: Erklärungen innerhalb materiellrechtlicher Fristen müssen zugehen). Endet der Monat an einem
-    freien Tag, genügt der nächste Werktag; `offen` nur beim Karfreitag. -/
+    freien Tag, genügt der nächste Werktag; `offen` nur beim Karfreitag.
+    * @key p96/abs1
+    * @key p96/abs2/satz1 -/
 def kuendigungNachFallZulaessig (abschlussVerhandlungen erklaerung : Datum)
     (k : Fristkalender := argKalender) : Wertung :=
   (fristEnde k (plusMonate abschlussVerhandlungen 1).toTag).rechtzeitig erklaerung.toTag
 
 /-- § 96 Abs 2 Satz 2: Der Versicherer hat eine Kündigungsfrist von einem Monat einzuhalten: Die
-    Kündigung wirkt frühestens einen Monat nach der Erklärung. -/
+    Kündigung wirkt frühestens einen Monat nach der Erklärung.
+    * @key p96/abs2/satz2 -/
 def fruehesteWirkungVersicherer (erklaerung : Datum) : Tag := (plusMonate erklaerung 1).toTag
 
 /-- § 96 Abs 2 Satz 3: Der Versicherungsnehmer kann nicht für einen späteren Zeitpunkt als den Schluss
-    der laufenden Versicherungsperiode kündigen. -/
+    der laufenden Versicherungsperiode kündigen.
+    * @key p96/abs2/satz3 -/
 def terminVNZulaessig (termin periodenende : Tag) : Bool := decide (termin ≤ periodenende)
 
 /-! ## Beispiele (Nicht-Leerheit: jeder Status kommt vor) -/

@@ -70,8 +70,12 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 1b, 5a, 10, 15a, 15b (Justiz), da
 ## Nicht modelliert
 
 * @nicht-modelliert p5a/abs4: Papier bleibt auch bei vereinbarter elektronischer Kommunikation erlaubt; der Versicherer muss das vorher elektronisch ankündigen. Eine Folge der versäumten Ankündigung nennt das Gesetz nicht.
+* @nicht-modelliert p5a/abs5/satz3: nur die Anmerkung, dass Abs 6 aufgehoben ist.
 * @nicht-modelliert p5a/abs7: Der Hinweis, dass die Sendung einen Versicherungsschein oder anderes Wichtiges enthält; ebenfalls ohne Folge.
 * @nicht-modelliert p5a/abs11: Dasselbe gilt für Versicherte und andere Dritte.
+* @nicht-modelliert p191b/abs3: Kündigung von Verträgen aus der Zeit vor April 1994 (siehe `VersVG.Beendigung`).
+* @nicht-modelliert p191b/abs4: Anpassungsklauseln in alten Krankenversicherungen.
+* @nicht-modelliert p191b/abs5: Übergang bei der Gruppenversicherung (§ 178m).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -448,6 +452,7 @@ theorem versvg_umzug :
 /-- **Der Schutz hängt vom Tag der Vereinbarung ab.** Die Verjährung war immer geschützt, § 11 Abs 1 erst seit 1995, § 1b seit Juli 2012. § 10 ist es nie. Was dem Kunden nützt, ist immer erlaubt. -/
 theorem versvg_unabdingbar :
     let heute : Datum := ⟨2026, 1, 1⟩
+    geschuetztAb .p12 = some ⟨1959, 4, 6⟩ ∧
     abweichung .p12 ⟨1959, 4, 6⟩ heute .ja .nein = some .ausgeschlossen ∧
     abweichung .p12 ⟨1959, 4, 5⟩ heute .ja .nein = none ∧
     abweichung .p12 ⟨2026, 1, 1⟩ heute .nein .nein = some .nichtGeregelt ∧

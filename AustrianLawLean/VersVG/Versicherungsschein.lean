@@ -47,10 +47,11 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 3 bis 5, 5b (Justiz), dazu Suche 
 
 ## Zeitlicher Bereich
 
-Die Fassung vom 1. Juli 2012 gilt für Vereinbarungen nach diesem Tag (§ 191c Abs 11). Für Verträge ab dem 6. April 1959 war der Inhalt gleich, nur musste der Widerspruch „schriftlich“ sein (`NOR12026418`). Für noch ältere gibt es kein Ergebnis. Die Kopie des Antrags (§ 5b Abs 1) gibt es für Anträge ab 1. Jänner 1995.
+Die Fassung vom 1. Juli 2012 gilt für Vereinbarungen nach diesem Tag (§ 191c Abs 11). Für Verträge ab dem 6. April 1959 war der Inhalt gleich, nur musste der Widerspruch „schriftlich“ sein (`NOR12026418`). Für noch ältere gibt es kein Ergebnis. Die Kopie des Antrags (§ 5b Abs 1) gibt es für Anträge ab 1. Jänner 1995; bis Juni 2012 stand dort „schriftliche Vertragserklärung“ (`NOR12037659`).
 
 ## Nicht modelliert
 
+* @nicht-modelliert p3/abs3/satz2: Der Versicherer muss mit der Polizze auf das Recht auf Abschriften hinweisen; eine Folge nennt das Gesetz nicht.
 * @nicht-modelliert p3/abs4: Ersatzurkunde und Abschriften zahlt der Kunde, auf Verlangen im Voraus.
 * @nicht-modelliert p5/abs4: Ein Verzicht auf die Anfechtung wegen Irrtums ist immer unwirksam.
 * Die Kraftloserklärung verlorener Urkunden selbst.
@@ -308,7 +309,11 @@ theorem versvg_abschriften_hemmung :
     inFristMitAbschriften .gegenueberVersicherer false e v (some ⟨2027, 3, 2⟩) ⟨2027, 3, 1⟩ = some .ja ∧
     inFristMitAbschriften .gegenueberVersicherer false e ⟨2026, 11, 11⟩ none ⟨2026, 11, 12⟩ = some .nein ∧
     inFristMitAbschriften .gegenueberVersicherer false e e none ⟨2026, 11, 12⟩ = some .ja ∧
-    inFristMitAbschriften .gegenueberVersicherer false ⟨2000, 1, 10⟩ ⟨1999, 12, 31⟩ none ⟨2000, 1, 11⟩ = none := by
+    inFristMitAbschriften .gegenueberVersicherer false ⟨2000, 1, 10⟩ ⟨1999, 12, 31⟩ none ⟨2000, 1, 11⟩ = none ∧
+    inFristMitAbschriften .gegenueberVersicherer false ⟨1999, 12, 31⟩ ⟨2000, 1, 3⟩ none ⟨2000, 1, 11⟩ = none ∧
+    inFristMitAbschriften .gegenueberVersicherer false ⟨2000, 1, 20⟩ ⟨2000, 1, 3⟩ none ⟨2000, 1, 24⟩ = some .ja ∧
+    inFristMitAbschriften .gegenueberVersicherer false e v (some ⟨2026, 11, 10⟩) ⟨2026, 11, 19⟩ = some .offen ∧
+    inFristMitAbschriften .gegenueberVersicherer false e v (some ⟨2026, 11, 10⟩) ⟨2026, 11, 20⟩ = some .nein := by
   decide +kernel
 
 /-- **Bei der Inhaberpolizze braucht es Urkunde und Nachweis.** Zahlt der Versicherer in gutem Glauben an den Falschen, ist er trotzdem frei. Lautet die Polizze auf einen Namen, ersetzt ein beglaubigtes Anerkenntnis die verlorene Urkunde. -/
@@ -350,6 +355,7 @@ theorem versvg_widerspruch_form :
     formGenuegt ⟨2012, 7, 2⟩ (mail ⟨2012, 7, 20⟩) = .ja ∧
     formGenuegt ⟨2012, 7, 1⟩ (mail ⟨2012, 7, 20⟩) = .offen ∧
     formGenuegt ⟨2012, 7, 1⟩ ⟨⟨2012, 7, 20⟩, .unterschrieben⟩ = .ja ∧
+    formGenuegt ⟨2012, 7, 1⟩ ⟨⟨2012, 7, 20⟩, .muendlich⟩ = .nein ∧
     formGenuegt ⟨2012, 6, 1⟩ (mail ⟨2012, 6, 30⟩) = .nein ∧
     formGenuegt ⟨2012, 6, 20⟩ (mail ⟨2012, 7, 1⟩) = .offen ∧
     formGenuegt ⟨2012, 6, 20⟩ ⟨⟨2012, 7, 1⟩, .unterschrieben⟩ = .ja ∧

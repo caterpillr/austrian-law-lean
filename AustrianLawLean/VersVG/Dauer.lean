@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, Versicherungsvertragsgesetz (Gesetzesnummer `10001979`), geltende Fassung am 26. Dezember 2026, CC BY 4.0. § 7 (`NOR12026421`), § 9 (`NOR12026423`), § 13 (`NOR12026427`), § 14 (`NOR40119966`), § 15 (`NOR12026429`).
 
-* **Von Mittag bis Mittag:** Eine Versicherung für Tage, Wochen oder mehrere Monate beginnt am Mittag und endet am Mittag des letzten Tages. Das kann im Vertrag anders stehen.
+* **Von Mittag bis Mittag:** Eine Versicherung für Tage, Wochen, Monate oder Jahre beginnt am Mittag und endet am Mittag des letzten Tages. Das kann im Vertrag anders stehen.
 * **Ein Jahr ist die übliche Versicherungsperiode,** auch wenn man in Raten zahlt.
 * **Geht der Versicherer in Konkurs,** endet der Vertrag nach einem Monat. Lebensversicherungen enden sofort.
 * **Geht der Kunde in Konkurs,** darf der Versicherer nur kündigen, wenn das im Vertrag steht, und nur mit einem Monat Frist. Ob das neben der Insolvenzordnung noch hält, ist seit 2010 unklar.
@@ -19,7 +19,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 7, 9, 13, 14, 15 (Justiz), dazu S
 * **OGH RS0080245** (`ECLI:AT:OGH0002:1978:RS0080245`): Zahlt man die Jahresprämie in Raten, »so beträgt die Versicherungsperiode ein Jahr«. **OGH RS0080239** (`ECLI:AT:OGH0002:1966:RS0080239`): Auch ein anderer Zeitpunkt für die Abrechnung verschiebt die Periode nicht.
 * **OLG Innsbruck 23 Rs 6/23p** (`ECLI:AT:OLG0819:2023:0230RS00006.23P.0425.000`) berichtet, dass nach einer Ansicht § 7 die Dauer einer Leistung regelt und keine Frist; ein Wochenende am Ende verlängert den Schutz dann nicht.
 * **OGH RS0064477** (`ECLI:AT:OGH0002:1985:RS0064477`): Hat der Insolvenzverwalter noch nicht gewählt, ob er den Versicherungsvertrag erfüllt oder zurücktritt, bleibt ihm diese Wahl.
-* **OGH 7 Ob 21/11f** (`ECLI:AT:OGH0002:2011:0070OB00021.11F.0309.000`, Kreditversicherung, altes Insolvenzrecht): § 14 gilt dort wegen § 187 nicht. Eine Klausel, nach der der Vertrag mit dem Konkurs des Kunden von selbst endet, war trotzdem sittenwidrig (§ 879 ABGB).
+* **OGH 7 Ob 21/11f** (9. März 2011, Kreditversicherung, altes Insolvenzrecht): § 14 gilt dort wegen § 187 nicht. Eine Klausel, nach der der Vertrag mit dem Konkurs des Kunden von selbst endet, war trotzdem sittenwidrig (§ 879 ABGB).
 
 ## Befunde
 
@@ -30,7 +30,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 7, 9, 13, 14, 15 (Justiz), dazu S
 
 ## Auslegung
 
-* **§ 7** gilt nur, wenn der Vertrag nichts anderes sagt; § 15a nennt ihn nicht. Er passt nicht, wenn die Dauer nach ganzen Jahren oder mit festen Uhrzeiten bestimmt ist. Mittag ist 12 Uhr.
+* **§ 7** gilt nur, wenn der Vertrag nichts anderes sagt; § 15a nennt ihn nicht. Nennt der Vertrag eigene Uhrzeiten, gelten diese (`eigeneUhrzeit`). Ein „mehrere Monate“ umfassender Zeitraum ist auch ein Jahr. Mittag ist 12 Uhr.
 * **§ 9:** Ist die Prämie für mehr als ein Jahr berechnet, etwa als Einmalprämie, bleibt es bei einem Jahr.
 * **§ 13:** Der Monat läuft von selbst ab; ein Wochenende am Ende verlängert ihn nicht. Nach § 311 VAG 2016 (`NOR40169233`) erlöschen Lebensversicherungen und verwandte Zweige (Anlage A Z 19 bis 22) schon mit der Eröffnung. Für Konkurse vor 2016 ist das Aufsichtsrecht hier nicht gelesen: dort `offen`.
 * **§ 14 und § 25b Abs 2 IO:** § 25b Abs 2 IO verbietet Klauseln, die einen Vertrag wegen der Insolvenz auflösen (`IO.Vertragserfuellung`). § 14 erlaubt eine Kündigung und wurde 2010 an die neuen Begriffe angepasst, aber nicht gestrichen. Welche Regel vorgeht, hat keine gefundene Entscheidung geklärt: seit Juli 2010 `offen`. Bei der Zwangsverwaltung stellt sich die Frage nicht.
@@ -58,21 +58,11 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Mittag und Periode (§§ 7, 9) -/
 
-/-- Wie die Dauer bestimmt ist. -/
-inductive Bestimmung where
-  /-- Nach Tagen, Wochen oder Monaten. -/
-  | tageWochenMonate
-  /-- Nach ganzen Jahren. -/
-  | jahre
-  /-- Der Vertrag nennt selbst Uhrzeiten. -/
-  | eigeneUhrzeit
-  deriving DecidableEq, Repr
-
-/-- **§ 7:** Besteht am Tag `tag` zur Uhrzeit `stunde` (0 bis 23) Schutz? `letzter`: letzter Tag der Dauer. `none`: § 7 passt nicht auf diese Dauer, oder der Vertrag ist älter als das Gesetz.
-    * @key p7/satz1
-    * @key p7/satz2 -/
-def geschuetzt (b : Bestimmung) (abschluss letzter tag : Datum) (stunde : Nat) : Option Bool :=
-  if b ≠ .tageWochenMonate || Datum.lt abschluss ⟨1959, 4, 6⟩ then none
+/-- **§ 7:** Besteht am Tag `tag` zur Uhrzeit `stunde` (0 bis 23) Schutz? `letzter`: letzter Tag der Dauer. `none`: Der Vertrag nennt eigene Uhrzeiten (`eigeneUhrzeit`) oder ist älter als das Gesetz.
+    * @key p7/t1/satz1
+    * @key p7/t1/satz2 -/
+def geschuetzt (eigeneUhrzeit : Bool) (abschluss letzter tag : Datum) (stunde : Nat) : Option Bool :=
+  if eigeneUhrzeit || Datum.lt abschluss ⟨1959, 4, 6⟩ then none
   else some ((Datum.lt abschluss tag || (tag = abschluss && 12 ≤ stunde)) && (Datum.lt tag letzter || (tag = letzter && stunde < 12)))
 
 /-- **§ 9:** Länge der Versicherungsperiode in Monaten. `praemieFuer`: Für wie viele Monate die Prämie berechnet ist. `nurRaten`: Es ist eine Jahresprämie, die in Raten gezahlt wird.
@@ -82,8 +72,8 @@ def periodeMonate (praemieFuer : Nat) (nurRaten : Bool) : Nat := if nurRaten the
 /-! ## Insolvenz (§§ 13, 14) -/
 
 /-- **§ 13 mit § 311 VAG 2016:** Besteht der Vertrag am Tag `tag` noch, wenn am Tag `konkurs` der Konkurs des Versicherers eröffnet wurde? `leben`: Lebensversicherung oder verwandter Zweig (Anlage A Z 19 bis 22 VAG 2016). Vor dem 6. April 1959: kein Ergebnis.
-    * @key p13/satz1
-    * @key p13/satz2 -/
+    * @key p13/t1/satz1
+    * @key p13/t1/satz2 -/
 def bestehtNoch (konkurs : Datum) (leben : Bool) (tag : Datum) : Option Wertung :=
   if Datum.lt konkurs ⟨1959, 4, 6⟩ then none
   else
@@ -137,24 +127,25 @@ inductive Glaeubiger where
   deriving DecidableEq, Repr
 
 /-- **§ 15:** Kann der Gläubiger die Forderung aus der Versicherung bekommen, durch Abtretung oder durch Pfändung? `unpfaendbar`: Versichert war eine Sache, die man nicht pfänden darf.
-    * @key p15/satz1
-    * @key p15/satz2 -/
+    * @key p15/t1/satz1
+    * @key p15/t1/satz2 -/
 def zugriff (unpfaendbar : Wertung) : Glaeubiger → Wertung
   | .ersatzlieferant => .ja
   | .anderer => unpfaendbar.nicht
 
 /-! ## Sätze -/
 
-/-- **Reiseversicherung vom 3. bis zum 10. August 2026:** Schutz ab 12 Uhr am ersten Tag, bis 12 Uhr am letzten. -/
+/-- **Reiseversicherung vom 3. bis zum 10. August 2026:** Schutz ab 12 Uhr am ersten Tag, bis 12 Uhr am letzten. Bei einem Jahresvertrag ist es genauso. -/
 theorem versvg_mittag :
     let a : Datum := ⟨2026, 8, 3⟩; let e : Datum := ⟨2026, 8, 10⟩
-    geschuetzt .tageWochenMonate a e a 11 = some false ∧ geschuetzt .tageWochenMonate a e a 12 = some true ∧
-    geschuetzt .tageWochenMonate a e ⟨2026, 8, 6⟩ 3 = some true ∧
-    geschuetzt .tageWochenMonate a e e 11 = some true ∧ geschuetzt .tageWochenMonate a e e 12 = some false ∧
-    geschuetzt .tageWochenMonate a e ⟨2026, 8, 2⟩ 15 = some false ∧ geschuetzt .tageWochenMonate a e ⟨2026, 8, 11⟩ 9 = some false ∧
-    geschuetzt .jahre a e e 11 = none ∧ geschuetzt .eigeneUhrzeit a e e 11 = none ∧
-    geschuetzt .tageWochenMonate ⟨1959, 4, 6⟩ ⟨1959, 5, 6⟩ ⟨1959, 4, 7⟩ 1 = some true ∧
-    geschuetzt .tageWochenMonate ⟨1959, 4, 5⟩ ⟨1959, 5, 6⟩ ⟨1959, 4, 7⟩ 1 = none := by
+    geschuetzt false a e a 11 = some false ∧ geschuetzt false a e a 12 = some true ∧
+    geschuetzt false a e ⟨2026, 8, 6⟩ 3 = some true ∧
+    geschuetzt false a e e 11 = some true ∧ geschuetzt false a e e 12 = some false ∧
+    geschuetzt false a e ⟨2026, 8, 2⟩ 15 = some false ∧ geschuetzt false a e ⟨2026, 8, 11⟩ 9 = some false ∧
+    geschuetzt true a e e 11 = none ∧
+    geschuetzt false a ⟨2027, 8, 3⟩ ⟨2027, 8, 3⟩ 11 = some true ∧ geschuetzt false a ⟨2027, 8, 3⟩ ⟨2027, 8, 3⟩ 12 = some false ∧
+    geschuetzt false ⟨1959, 4, 6⟩ ⟨1959, 5, 6⟩ ⟨1959, 4, 7⟩ 1 = some true ∧
+    geschuetzt false ⟨1959, 4, 5⟩ ⟨1959, 5, 6⟩ ⟨1959, 4, 7⟩ 1 = none := by
   decide
 
 /-- **Raten ändern nichts:** Die Periode bleibt ein Jahr. Ist die Prämie selbst nur für einen Monat berechnet, ist es ein Monat. -/

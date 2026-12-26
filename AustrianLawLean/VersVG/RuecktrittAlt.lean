@@ -46,6 +46,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 5b, 5c (Justiz), dazu Suche in de
 
 ## Nicht modelliert
 
+* Die Funktionen betreffen aufgehobene Fassungen; die geltenden §§ 5b und 5c stehen in `VersVG.Versicherungsschein` und `VersVG.Beendigung`.
 * Was nach dem Rücktritt zurückzuzahlen ist (§ 176), und die Prämie für vorläufige Deckung (Tag für Tag, wie in `VersVG.Abschluss`).
 * Welche Mitteilungen das Versicherungsaufsichtsgesetz und die Gewerbeordnung im Einzelnen verlangten.
 * Schadenersatz, wenn der Versicherer schlecht informiert hat.
@@ -78,8 +79,7 @@ inductive Belehrung where
   | keine
   deriving DecidableEq, Repr
 
-/-- **OGH 7 Ob 194/20k:** Zählt das als Belehrung?
-    * @key p5b/abs4 -/
+/-- **OGH 7 Ob 194/20k:** Zählt das als Belehrung? -/
 def zaehlt (b : Belehrung) : Bool := b = .inhaltlich
 
 /-- Was dem Kunden gefehlt hat. -/
@@ -94,8 +94,7 @@ structure Mangel where
   mitteilungen : Bool
   deriving DecidableEq, Repr
 
-/-- **§ 5b Abs 2 alt:** Gibt es einen Grund für den Rücktritt? Außerhalb der Jahre 1995 bis 2018: kein Ergebnis.
-    * @key p5b/abs2 -/
+/-- **§ 5b Abs 2 alt:** Gibt es einen Grund für den Rücktritt? Außerhalb der Jahre 1995 bis 2018: kein Ergebnis. -/
 def grund (vertrag : Datum) (m : Mangel) : Option Bool :=
   if Datum.lt vertrag ⟨1995, 1, 1⟩ || Datum.lt ⟨2018, 12, 31⟩ vertrag then none
   else some (m.kopie || (m.bedingungen && !m.unmoeglich) || (m.mitteilungen && Datum.le ⟨1997, 1, 1⟩ vertrag))
@@ -120,10 +119,7 @@ structure Ablauf where
   form : Abgabe
   deriving DecidableEq, Repr
 
-/-- **§ 5b Abs 4, 5 alt, § 5c Abs 2, 3 alt:** Wurde der Rücktritt rechtzeitig abgeschickt? 14 Tage, sobald alles da ist; spätestens einen Monat nach Polizze und Belehrung ist Schluss.
-    * @key p5b/abs4
-    * @key p5b/abs5/satz2
-    * @key p5c/abs3/satz2 -/
+/-- **§ 5b Abs 4, 5 alt, § 5c Abs 2, 3 alt:** Wurde der Rücktritt rechtzeitig abgeschickt? 14 Tage, sobald alles da ist; spätestens einen Monat nach Polizze und Belehrung ist Schluss. -/
 def rechtzeitig (a : Ablauf) (k : Fristkalender) : Wertung :=
   let frist := (a.allesDa.map fun d => inFrist k ((14).repeat Datum.folgetag d) a.abgesendet).getD .ja
   let monat := (a.polizzeUndBelehrung.map fun d => inFrist k (d.plusMonate 1) a.abgesendet).getD .ja
@@ -151,18 +147,12 @@ def fristUndForm (a : Ablauf) (k : Fristkalender) : Ergebnis :=
   | .ja, .ja => .wirksam
   | _, _ => .offen
 
-/-- **§ 5b Abs 2 bis 6 alt:** Rücktritt, weil etwas gefehlt hat. Antrag vor 1995 oder Vertrag nach 2018: kein Ergebnis.
-    * @key p5b/abs2
-    * @key p5b/abs5/satz1
-    * @key p5b/abs6 -/
+/-- **§ 5b Abs 2 bis 6 alt:** Rücktritt, weil etwas gefehlt hat. Antrag vor 1995 oder Vertrag nach 2018: kein Ergebnis. -/
 def ruecktritt5b (a : Ablauf) (m : Mangel) (k : Fristkalender := argKalender) : Option Ergebnis :=
   if Datum.lt a.antrag ⟨1995, 1, 1⟩ then none
   else (grund a.vertrag m).map fun g => if a.kurz || !g then .keinRecht else fristUndForm a k
 
-/-- **§ 5c alt:** Rücktritt ohne Grund, nur für Verbraucher. Vertrag vor Juli 2012 oder nach 2018: kein Ergebnis.
-    * @key p5c/abs1/satz1
-    * @key p5c/abs2
-    * @key p5c/abs3/satz1 -/
+/-- **§ 5c alt:** Rücktritt ohne Grund, nur für Verbraucher. Vertrag vor Juli 2012 oder nach 2018: kein Ergebnis. -/
 def ruecktritt5c (a : Ablauf) (verbraucher : Bool) (k : Fristkalender := argKalender) : Option Ergebnis :=
   if Datum.lt a.vertrag ⟨2012, 7, 1⟩ || Datum.lt ⟨2018, 12, 31⟩ a.vertrag then none
   else some (if a.kurz || !verbraucher then .keinRecht
@@ -198,7 +188,7 @@ theorem versvg_alt_ruecktritt_5b :
     ruecktritt5b { a with allesDa := some ⟨2026, 10, 16⟩ } m = some .zuSpaet ∧
     ruecktritt5b { a with polizzeUndBelehrung := some ⟨2026, 10, 2⟩ } m = some .wirksam ∧
     ruecktritt5b { a with polizzeUndBelehrung := some ⟨2026, 9, 30⟩ } m = some .zuSpaet ∧
-    ruecktritt5b ⟨⟨1994, 12, 30⟩, ⟨1995, 1, 5⟩, false, none, none, ⟨1995, 2, 1⟩, .unterschrieben⟩ m = none ∧
+    ruecktritt5b ⟨⟨1994, 12, 31⟩, ⟨1995, 1, 5⟩, false, none, none, ⟨1995, 2, 1⟩, .unterschrieben⟩ m = none ∧
     ruecktritt5b ⟨⟨1995, 1, 1⟩, ⟨1995, 1, 5⟩, false, some ⟨1995, 1, 20⟩, none, ⟨1995, 2, 3⟩, .unterschrieben⟩ m = some .wirksam ∧
     ruecktritt5b ⟨⟨1995, 1, 1⟩, ⟨1995, 1, 5⟩, false, some ⟨1995, 1, 20⟩, none, ⟨1995, 2, 8⟩, .unterschrieben⟩ m = some .zuSpaet := by
   decide +kernel
@@ -212,6 +202,7 @@ theorem versvg_alt_ruecktritt_5c :
     ruecktritt5c { a with form := .muendlich } true = some .falscheForm ∧
     ruecktritt5c { a with vertrag := ⟨2012, 7, 2⟩ } true = some .wirksam ∧
     ruecktritt5c { a with vertrag := ⟨2012, 7, 1⟩ } true = some .offen ∧
+    ruecktritt5c { a with vertrag := ⟨2012, 7, 1⟩, form := .unterschrieben } true = some .offen ∧
     ruecktritt5c { a with vertrag := ⟨2012, 6, 30⟩ } true = none ∧
     ruecktritt5c { a with vertrag := ⟨2018, 12, 31⟩ } true = some .wirksam ∧
     ruecktritt5c { a with vertrag := ⟨2019, 1, 1⟩ } true = none := by

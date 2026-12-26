@@ -44,8 +44,9 @@ Die Funktionen gelten ab dem 25. Mai 2018 (§ 191c Abs 20). Ähnliche Regeln gab
 ## Nicht modelliert
 
 * @nicht-modelliert p11b/abs1/satz2: Arzt oder Spital müssen vor dem Auftrag erklären, welche Daten weitergegeben werden und was ein Nein bedeutet.
+* @nicht-modelliert p11b/abs1/satz3: Sie müssen auch sagen, dass man die Weitergabe jederzeit stoppen kann und dann vielleicht selbst zahlt.
 * @nicht-modelliert p11b/abs3: Auch der Versicherer muss schon beim Abschluss deutlich darauf hinweisen.
-* @nicht-modelliert p11d/satz2: Nicht mehr nötige Daten sind sofort zu löschen, vor allem wenn kein Vertrag zustande kam.
+* @nicht-modelliert p11d/t1/satz2: Nicht mehr nötige Daten sind sofort zu löschen, vor allem wenn kein Vertrag zustande kam.
 * Strafen und Beschwerden nach der Datenschutz-Grundverordnung.
 
 Keine Rechtsauskunft. Siehe README.
@@ -77,7 +78,11 @@ inductive Zweck where
 
 /-- **§ 11a Abs 1:** Darf er Gesundheitsdaten dafür verwenden? `gentest`: Daten aus einer genetischen Analyse. `unerlaesslich`: ohne sie geht es nicht. Vor dem 25. Mai 2018: kein Ergebnis.
     * @key p11a/abs1/satz1
-    * @key p11a/abs1/satz2 -/
+    * @key p11a/abs1/z1
+    * @key p11a/abs1/z2
+    * @key p11a/abs1/z3
+    * @key p11a/abs1/s1/satz1
+    * @key p11a/abs1/s1/satz2 -/
 def darfVerwenden (tag : Datum) (z : Zweck) (unerlaesslich : Wertung) (gentest : Bool) : Option Wertung :=
   if Datum.lt tag ⟨2018, 5, 25⟩ then none
   else some (if gentest || z = .anderer then .nein else unerlaesslich)
@@ -163,6 +168,7 @@ inductive Angabe where
 
 /-- **§ 11b Abs 1 Satz 1, Abs 2:** Darf der Versicherer diese Angabe beim Spital holen, ohne eigene Einwilligung? `auftrag`: Der Patient hat nach Belehrung die direkte Abrechnung beauftragt. `untersagt`: Er hat die Weitergabe inzwischen untersagt. `zurAbrechnung`: Es geht um die Abrechnung, sonst um die Zusage der Deckung.
     * @key p11b/abs1/satz1
+    * @key p11b/abs2/satz1
     * @key p11b/abs2/z1
     * @key p11b/abs2/z2 -/
 def direktHolen (auftrag untersagt zurAbrechnung : Bool) (a : Angabe) : Bool :=
@@ -193,7 +199,7 @@ inductive Empfaenger where
 
 /-- **§ 11c Abs 1, § 11d Satz 1:** Darf der Versicherer Gesundheitsdaten an diesen Empfänger geben? `z`: Zweck nach § 11a Abs 1. `einzelfall`: Der Betroffene hat dieser einen Weitergabe ausdrücklich zugestimmt.
     * @key p11c/abs1
-    * @key p11d/satz1 -/
+    * @key p11d/t1/satz1 -/
 def darfWeitergeben (z : Zweck) (einzelfall : Bool) (e : Empfaenger) : Bool :=
   einzelfall || (z ≠ .anderer && (match e with
     | .andererVersicherer wirktMit => wirktMit
@@ -235,6 +241,8 @@ theorem versvg_arztauskunft :
     let a : Abfrage := ⟨true, some ⟨2026, 11, 2⟩, none, t⟩
     erlaubterWeg t (.arzt z a) = some .ja ∧
     erlaubterWeg t (.arzt z { a with tag := ⟨2026, 11, 16⟩ }) = some .nein ∧
+    erlaubterWeg t (.arzt z { a with verstaendigt := some ⟨2026, 11, 3⟩ }) = some .nein ∧
+    erlaubterWeg t (.arzt z { a with verstaendigt := some ⟨2026, 11, 3⟩, tag := ⟨2026, 11, 18⟩ }) = some .ja ∧
     erlaubterWeg t (.arzt z { a with widerspruch := some ⟨2026, 11, 16⟩ }) = some .nein ∧
     erlaubterWeg t (.arzt z { a with widerspruch := some ⟨2026, 11, 17⟩ }) = some .offen ∧
     erlaubterWeg t (.arzt z { a with verstaendigt := none }) = some .nein ∧

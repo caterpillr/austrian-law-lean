@@ -55,7 +55,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 1 bis 2 (Justiz), dazu Suche in d
 * **§ 1a Abs 1:** Die Frist von sechs Wochen rechnet das Modell ab dem Antrag. Ist der letzte Tag ein Samstag, Sonntag oder Feiertag, ist offen, ob die Bindung bis zum nächsten Werktag dauert. Ohne vereinbarte Frist gilt § 862 ABGB.
 * **§ 1a Abs 2:** „bis zum Zustandekommen des Vertrags“. Kam der Vertrag erst nach dem Ende der Bindung zustande, passt der Satz nicht genau (es ist ein neues Angebot): `offen` für die Zeit dazwischen.
 * **§ 1a Abs 2, Prämie:** Tag für Tag anteilig, auf ganze Cent abgerundet; die Rundung ist eine Annahme.
-* **§ 1d Abs 1:** Ob ein Risiko versicherbar ist, ist Eingabe; laut 7 Ob 131/25b ist das Wort „unversicherbar“ eng zu verstehen.
+* **§ 1d Abs 1:** Ob ein Risiko versicherbar ist, ist Eingabe; laut 7 Ob 131/25b ist das Wort ‚unversicherbar‘ eng zu verstehen.
 * **§ 1d Abs 3:** Fehlen Daten, muss der Versicherer die Gefahr nur dann medizinisch begründen, wenn der Kunde es verlangt.
 * **§ 2 Abs 2 Satz 1** betrifft nur das Wissen, dass nichts mehr passieren kann. Ob der Versicherer eine Prämie bekommt, wenn der Kunde vom Schaden wusste, sagt das Gesetz seit 1995 nicht mehr.
 * **§ 2 Abs 3:** Es zählt das Wissen des Vertreters und das des Vertretenen; das schlimmere entscheidet.
@@ -68,6 +68,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 1 bis 2 (Justiz), dazu Suche in d
 
 ## Nicht modelliert
 
+* @nicht-modelliert p1/abs2/satz1: Der Kunde muss die vereinbarte Prämie zahlen; was bei Verzug gilt, steht in `VersVG.Praemienverzug`.
 * @nicht-modelliert p1/abs2/satz2: Auch der Beitrag bei einem Versicherungsverein auf Gegenseitigkeit ist eine Prämie.
 * § 1c: die Ausnahme des § 93 Abs 7 VAG 2016 im Einzelnen (betriebliche Kollektivversicherung); ob sie greift, ist Eingabe.
 * Schadenersatz wegen Diskriminierung nach dem Bundes-Behindertengleichstellungsgesetz.
@@ -259,6 +260,7 @@ structure Rueckwaerts where
   deriving DecidableEq, Repr
 
 /-- **§ 2 Abs 2 Satz 2:** Der Schaden war beim Abschluss schon eingetreten. Muss der Versicherer nicht zahlen?
+    * @key p2/abs1
     * @key p2/abs2/satz2 -/
 def leistungsfrei (s : Sicht) (w : Wissen) (r : Rueckwaerts) : Bool :=
   if w = .nichts || r.verzichtet then false
