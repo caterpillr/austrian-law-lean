@@ -69,14 +69,16 @@ Abgefragt am 26. 12. 2026: Justiz, `WRG §21a` (3 Treffer), `WRG §22` (13, zehn
 
 ## Befunde
 
-* **Verhältnismäßigkeit geht vor (`unverhaeltnismaessige_nicht_vorzuschreiben`):** Auch bei nicht hinreichend geschützten öffentlichen Interessen darf die Behörde keine unverhältnismäßigen Maßnahmen vorschreiben und nicht über einen genehmigten Sanierungsplan hinausgehen.
+* **Befund in Alltagssprache (`unverhaeltnismaessige_nicht_vorzuschreiben`):** Die Behörde kann nach der Bewilligung strengere Auflagen verlangen, aber keine unverhältnismäßigen und keine, die über einen genehmigten Sanierungsplan hinausgehen.
+* **Befund in Alltagssprache (`wrg_verantwortlicher_beispiele`):** Auch eine betriebsfremde Person darf die Talsperre nur betreuen, wenn sie in angemessener Zeit erreichbar ist.
+* **Verhältnismäßigkeit geht vor (`unverhaeltnismaessige_nicht_vorzuschreiben`):** Auch bei nicht hinreichend geschützten öffentlichen Interessen darf die Behörde keine unverhältnismäßigen Maßnahmen vorschreiben und nicht über einen genehmigten Sanierungsplan hinausgehen. Vor einem Verfahren nach § 21a hat sie auf die Möglichkeit eines Antrags nach § 52 Abs 1 hinzuweisen (§ 52 Abs 2 Satz 2); das ist eine Hinweispflicht, kein Ausschlussgrund.
 * **Grenzen der Talsperre (`talsperre_grenzen`):** 15 m allein oder genau 500 000 m³ verlangen noch keinen Talsperrenverantwortlichen, darüber schon; Flusskraftwerke sind ausgenommen.
 * **Ortsfeste Anlage (`ortsfest_ohne_verbindung_persoenlich`):** Ohne Verbindung mit Anlage oder Liegenschaft im Bescheid bleibt das Recht auch bei einer ortsfesten Anlage bei der Person.
 
 ## Nicht modelliert
 
 * Der Inhalt der Projektsunterlagen (§ 103), die Verordnung über die Form der Staumaße, die Berichte des Talsperrenverantwortlichen und die Verordnung über seine Aufgaben.
-* § 52 Abs 2 Satz 2, den § 21a Abs 1 vorbehält: nur als Eingabe (`vorbehalt52`).
+* § 52 Abs 2 Satz 2, den § 21a Abs 1 vorbehält: eine Hinweispflicht vor Einleitung des Verfahrens (auf die Möglichkeit eines Antrags nach § 52 Abs 1); § 52 wird in einem späteren Paket gerechnet, für die Antwort nach § 21a hat der Hinweis keine Folge.
 * @nicht-modelliert p21a/abs1/satz2: Befugnis zum Einschränken oder Untersagen; welches Mittel, ist Ermessen der Behörde im Rahmen des Abs 3 (Eingaben `nichtGelindestesMittel`)
 * @nicht-modelliert p21a/abs2/satz1: Ermessen bei der Bestimmung der angemessenen Frist
 * @nicht-modelliert p21a/abs3/litc/satz1: Befugnis, Eingriffe nacheinander vorzuschreiben; ohne prüfbare Voraussetzung
@@ -107,7 +109,7 @@ inductive Massnahme where
   | vorzuschreiben
   /-- Die Behörde darf sie nicht vorschreiben (Abs 3 oder Abs 4). -/
   | unzulaessig
-  /-- § 21a Abs 1 verlangt nichts: Die Interessen sind hinreichend geschützt oder der Vorbehalt des § 52 Abs 2 greift. -/
+  /-- § 21a Abs 1 verlangt nichts: Die Interessen sind hinreichend geschützt. -/
   | keinAnlassNachAbs1
   /-- Offen. -/
   | offen
@@ -120,10 +122,11 @@ inductive Massnahme where
     @key p21a/abs3/satz1
     @key p21a/abs3/lita
     @key p21a/abs3/litb
+    Der Vorbehalt des § 52 Abs 2 Satz 2 ist eine Hinweispflicht und ändert die Antwort nicht.
     @key p21a/abs4 -/
-def nachtraeglicheMassnahme (nichtHinreichendGeschuetzt vorbehalt52 aufwandAusserVerhaeltnis nichtGelindestesMittel ueberSanierungsplanHinaus : Wertung) :
+def nachtraeglicheMassnahme (nichtHinreichendGeschuetzt aufwandAusserVerhaeltnis nichtGelindestesMittel ueberSanierungsplanHinaus : Wertung) :
     Massnahme :=
-  match nichtHinreichendGeschuetzt.und vorbehalt52.nicht with
+  match nichtHinreichendGeschuetzt with
   | .nein => .keinAnlassNachAbs1
   | .offen => .offen
   | .ja =>
@@ -194,12 +197,28 @@ structure Staumass where
   niedersterZulaessig : Bool
   deriving DecidableEq, Repr
 
-/-- § 23 Abs 1 Satz 1 und 2 WRG: Bei Triebwerken und Stauanlagen der höchste, wenn der geregelte Abfluss es verlangt auch der niederste Stand; neu bei Errichtung, bestehende ohne Maß nachträglich.
-    `none`: keine solche Anlage.
-    @key p23/abs1/satz1
-    @key p23/abs1/satz2 -/
+/-- § 23 Abs 1 Satz 1 WRG: Bei Triebwerken und Stauanlagen der höchste, wenn der geregelte Abfluss es verlangt auch der niederste Stand. `none`: keine solche Anlage.
+    @key p23/abs1/satz1 -/
 def staumass (triebwerkOderStauanlage abflussVerlangtNiederstes : Bool) : Option Staumass :=
   if triebwerkOderStauanlage then some ⟨true, abflussVerlangtNiederstes⟩ else none
+
+/-- Wann die Bezeichnung mit Staumaßen zu bewerkstelligen ist (§ 23 Abs 1 Satz 2). -/
+inductive Bezeichnung where
+  /-- Bei einem neuen Triebwerk oder einer neuen Stauanlage gleich bei der Errichtung. -/
+  | beiErrichtung
+  /-- Bei einem bestehenden Werk, bei dem sie fehlt, nachträglich. -/
+  | nachtraeglich
+  /-- Bei einem bestehenden Werk, das bezeichnet ist: nichts mehr zu bewerkstelligen. -/
+  | schonBezeichnet
+  /-- Keine Anlage nach Satz 1. -/
+  | keineAnlage
+  deriving DecidableEq, Repr
+
+/-- § 23 Abs 1 Satz 2 WRG: `neu`: die Anlage wird neu errichtet; `massFehlt`: beim bestehenden Werk fehlt die Bezeichnung.
+    @key p23/abs1/satz2 -/
+def bezeichnungZeitpunkt (triebwerkOderStauanlage neu massFehlt : Bool) : Bezeichnung :=
+  if !triebwerkOderStauanlage then .keineAnlage
+  else if neu then .beiErrichtung else if massFehlt then .nachtraeglich else .schonBezeichnet
 
 /-- § 23a Abs 1 Satz 1 WRG: Ist ein Talsperrenverantwortlicher zu bestellen? Talsperren und Speicher (Flusskraftwerke ausgenommen), deren Höhe über Gründungssohle 15 m übersteigt oder durch die
     mehr als 500 000 m³ zusätzlich zurückgehalten werden. `hoeheCm` in Zentimetern, `zusatzM3` in Kubikmetern.
@@ -207,14 +226,15 @@ def staumass (triebwerkOderStauanlage abflussVerlangtNiederstes : Bool) : Option
 def talsperrenverantwortlicherNoetig (talsperreOderSpeicher flusskraftwerk : Bool) (hoeheCm zusatzM3 : Nat) : Bool :=
   talsperreOderSpeicher && !flusskraftwerk && (decide (1500 < hoeheCm) || decide (500000 < zusatzM3))
 
-/-- § 23a Abs 1 Satz 2 und Abs 2 WRG: Darf die Person die Funktion ausüben? Aus dem Unternehmen: Führungsstab, Befugnis und angemessene Erreichbarkeit. Außerhalb nur mit Bescheid und als fachlich
-    qualifizierter, verlässlicher und mit der Anlage vertrauter Befugter der Bereiche Bauwesen oder Kulturtechnik und Wasserwirtschaft mit allen Befugnissen.
+/-- § 23a Abs 1 Satz 2 und Abs 2 WRG: Darf die Person die Funktion ausüben? Befugnis und Erreichbarkeit in angemessener Frist braucht jede. Aus dem Unternehmen kommt der Führungsstab dazu. Außerhalb
+    nur mit Bescheid und als fachlich qualifizierter, verlässlicher und mit der Anlage vertrauter Befugter der Bereiche Bauwesen oder Kulturtechnik und Wasserwirtschaft mit allen Befugnissen; Abs 2
+    befreit nur von der Zugehörigkeit zum Unternehmen.
     @key p23a/abs1/satz2
     @key p23a/abs2/satz1
     @key p23a/abs2/satz2 -/
 def verantwortlicherZulaessig (imUnternehmen fuehrungsstab befugnis erreichbar bescheidGestattet befugterFachbereich qualifiziertVerlaesslichVertraut : Bool) : Bool :=
   if imUnternehmen then fuehrungsstab && befugnis && erreichbar && qualifiziertVerlaesslichVertraut
-  else bescheidGestattet && befugterFachbereich && qualifiziertVerlaesslichVertraut && befugnis
+  else bescheidGestattet && befugterFachbereich && qualifiziertVerlaesslichVertraut && befugnis && erreichbar
 
 /-- § 23a Abs 3 Satz 2 WRG: Was der Talsperrenverantwortliche bei festgestellten Mängeln und besonderen Vorkommnissen zu tun hat. -/
 inductive Pflicht where
@@ -261,15 +281,16 @@ def verteilungNoetig (wassermangel nichtVollstaendigBefriedigbar uebereinkommen 
 
 /-- Unverhältnismäßige oder über den Sanierungsplan hinausgehende Maßnahmen sind nicht vorzuschreiben. -/
 theorem unverhaeltnismaessige_nicht_vorzuschreiben :
-    nachtraeglicheMassnahme .ja .nein .nein .nein .nein = .vorzuschreiben ∧ nachtraeglicheMassnahme .ja .nein .ja .nein .nein = .unzulaessig ∧
-    nachtraeglicheMassnahme .ja .nein .nein .ja .nein = .unzulaessig ∧ nachtraeglicheMassnahme .ja .nein .nein .nein .ja = .unzulaessig ∧
-    nachtraeglicheMassnahme .nein .nein .nein .nein .nein = .keinAnlassNachAbs1 ∧ nachtraeglicheMassnahme .ja .ja .nein .nein .nein = .keinAnlassNachAbs1 ∧
-    nachtraeglicheMassnahme .ja .offen .nein .nein .nein = .offen ∧ nachtraeglicheMassnahme .ja .nein .offen .nein .nein = .offen := by
+    nachtraeglicheMassnahme .ja .nein .nein .nein = .vorzuschreiben ∧ nachtraeglicheMassnahme .ja .ja .nein .nein = .unzulaessig ∧
+    nachtraeglicheMassnahme .ja .nein .ja .nein = .unzulaessig ∧ nachtraeglicheMassnahme .ja .nein .nein .ja = .unzulaessig ∧
+    nachtraeglicheMassnahme .nein .nein .nein .nein = .keinAnlassNachAbs1 ∧ nachtraeglicheMassnahme .nein .ja .ja .ja = .keinAnlassNachAbs1 ∧
+    nachtraeglicheMassnahme .offen .nein .nein .nein = .offen ∧ nachtraeglicheMassnahme .ja .offen .nein .nein = .offen ∧
+    nachtraeglicheMassnahme .ja .nein .offen .ja = .unzulaessig ∧ nachtraeglicheMassnahme .ja .nein .nein .offen = .offen := by
   decide
 
 /-- Verlängerung braucht den Nachweis; hemmen kann nur der rechtzeitige Antrag. Beispiel: Fristende Freitag 10. Jänner 2025: Antrag am selben Tag hemmt, am 14. Jänner nicht; bei Fristende Samstag 11. Jänner
     ist ein Antrag am Montag 13. Jänner `offen` (Wochenende). -/
-theorem verlaengerung_beispiele :
+theorem wrg_verlaengerung_beispiele :
     verlaengerungsantrag .ja ⟨2025, 1, 10⟩ ⟨2025, 1, 10⟩ = ⟨.ja, .ja⟩ ∧ verlaengerungsantrag .nein ⟨2025, 1, 10⟩ ⟨2025, 1, 14⟩ = ⟨.nein, .nein⟩ ∧
     verlaengerungsantrag .offen ⟨2025, 1, 11⟩ ⟨2025, 1, 13⟩ = ⟨.offen, .offen⟩ := by
   decide +kernel
@@ -296,6 +317,13 @@ theorem staumass_beispiele :
     staumass true false = some ⟨true, false⟩ ∧ staumass true true = some ⟨true, true⟩ ∧ staumass false true = none := by
   decide
 
+/-- Neu: gleich bei der Errichtung; bestehend ohne Maß: nachträglich; bestehend mit Maß: nichts; ohne Anlage nichts zu bezeichnen. -/
+theorem staumass_zeitpunkt :
+    bezeichnungZeitpunkt true true false = .beiErrichtung ∧ bezeichnungZeitpunkt true true true = .beiErrichtung ∧
+    bezeichnungZeitpunkt true false true = .nachtraeglich ∧ bezeichnungZeitpunkt true false false = .schonBezeichnet ∧
+    bezeichnungZeitpunkt false true true = .keineAnlage := by
+  decide
+
 /-- Genau 15 m und genau 500 000 m³ verlangen nichts, je ein Zentimeter oder Kubikmeter mehr schon; Flusskraftwerke sind ausgenommen. -/
 theorem talsperre_grenzen :
     talsperrenverantwortlicherNoetig true false 1500 500000 = false ∧ talsperrenverantwortlicherNoetig true false 1501 0 = true ∧
@@ -303,10 +331,11 @@ theorem talsperre_grenzen :
     talsperrenverantwortlicherNoetig false false 2000 600000 = false := by
   decide
 
-/-- Aus dem Unternehmen nur mit Führungsstab; außerhalb nur mit Bescheid. -/
-theorem verantwortlicher_beispiele :
+/-- Aus dem Unternehmen nur mit Führungsstab; außerhalb nur mit Bescheid; ohne Erreichbarkeit nie. -/
+theorem wrg_verantwortlicher_beispiele :
     verantwortlicherZulaessig true true true true false false true = true ∧ verantwortlicherZulaessig true false true true false false true = false ∧
     verantwortlicherZulaessig false false true true true true true = true ∧ verantwortlicherZulaessig false false true true false true true = false ∧
+    verantwortlicherZulaessig false false true false true true true = false ∧ verantwortlicherZulaessig true true true false false false true = false ∧
     pflichten true false = [.mangelAbstellen, .berechtigtenInformieren] ∧ pflichten false true = [.behoerdenMitteilen] := by
   decide
 
@@ -318,7 +347,7 @@ theorem stauen_beispiele :
   decide
 
 /-- Verteilung nur bei Mangel, Unterdeckung und ohne Übereinkommen. -/
-theorem verteilung_beispiele :
+theorem wrg_verteilung_beispiele :
     verteilungNoetig true true false = true ∧ verteilungNoetig true true true = false ∧ verteilungNoetig false true false = false ∧
     verteilungNoetig true false false = false := by
   decide

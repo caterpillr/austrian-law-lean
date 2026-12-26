@@ -9,9 +9,13 @@ Der Satz `baum_wie_modell` zeigt für jeden Fall, dass `auswerten` dasselbe lief
 
 ## Grenzen
 
-* Die erste Frage (woraus wird genutzt) steht vor den Bäumen und ist nicht bewiesen. Ob das Gewässer öffentlich oder privat ist, sagt `WRG.Gewaesser1.status`.
+* Die erste Frage (woraus wird genutzt) steht vor den Bäumen und ist nicht bewiesen. Ob das Gewässer öffentlich oder privat ist, sagt `WRG.Gewaesser1.status`. Ein Brunnen steht beim Grundwasser.
 * Die Angaben sind hier zweiwertig: Eine unbekannte Angabe kennt dieser Baum nicht.
-* Nur die §§ 8 bis 10: Andere Bewilligungen (etwa §§ 32, 38), Werkskanäle (§ 8 Abs 3), Anzeigepflichten und Anlagen sind nicht im Baum.
+* Nur die §§ 8 bis 10: Andere Bewilligungen und Verbote (etwa §§ 8 Abs 4, 15 Abs 4, 31c, 32, 34, 38 und das Naturschutzrecht der Länder), Werkskanäle (§ 8 Abs 3) und Anzeigepflichten sind nicht im Baum.
+
+## Befunde
+
+* **Befund in Alltagssprache (`baum_wie_modell`):** Ob Sie eine Bewilligung brauchen, hängt davon ab, ob das Wasser öffentlich, privat oder Grundwasser ist und ob Sie eine Anlage bauen oder ändern.
 * Fragetexte sind von Hand geschrieben; dass sie die Tests richtig wiedergeben, ist nicht bewiesen.
 
 Keine Rechtsauskunft. Siehe README.
@@ -29,13 +33,18 @@ open AustrianLawLean.WRG.Benutzung
 
 /-- Der Fall, nach der Herkunft des Wassers. -/
 inductive Fall where
-  | oeffentlich (b : Benutzung)
-  | privat (b : Benutzung) (einflussMoeglich : Bool)
+  /-- `anlage`: Eine zur Benutzung dienende Anlage wird errichtet oder geändert. -/
+  | oeffentlich (b : Benutzung) (anlage : Bool)
+  /-- `flussBachSee`: Es ist ein privater Fluss, Bach oder See (sonst etwa ein Teich). -/
+  | privat (flussBachSee : Bool) (b : Benutzung) (einflussMoeglich anlage : Bool)
   | grundwasser (g : Grundwassernutzung)
+
+/-- Die Gewässerart zum privaten Fall. -/
+def privatArt (flussBachSee : Bool) : Gewaesser := if flussBachSee then .privatFlussBachSee else .privatSonstiges
 
 /-- Das Ergebnis des Baums. -/
 inductive Ausgang where
-  /-- Gemeingebrauch: ohne Bewilligung nach den §§ 8 und 9. -/
+  /-- Gemeingebrauch: keine Bewilligung nach den §§ 9 und 10. -/
   | gemeingebrauch
   /-- Keine Bewilligung nach § 9 Abs 2; anderes bleibt unberührt. -/
   | keineNachParagraph9
@@ -47,11 +56,11 @@ inductive Ausgang where
 
 /-- Das Ergebnis des Modells. -/
 def ausgang : Fall → Ausgang
-  | .oeffentlich b => match beurteile .oeffentlich b false with
+  | .oeffentlich b a => match beurteile .oeffentlich b false a with
     | .gemeingebrauch => .gemeingebrauch
     | .bewilligungspflichtig => .bewilligung
     | .keineBewilligungNachParagraph9 => .keineNachParagraph9
-  | .privat b e => match beurteile .privat b e with
+  | .privat f b e a => match beurteile (privatArt f) b e a with
     | .gemeingebrauch => .gemeingebrauch
     | .bewilligungspflichtig => .bewilligung
     | .keineBewilligungNachParagraph9 => .keineNachParagraph9
@@ -80,22 +89,22 @@ def auswerten (v : Fall) : Baum → Ausgang
 /-- § 8 Abs 1: alle sieben Merkmale. -/
 def fragGemeingebrauch : Frage :=
   { id := "gemeingebrauch"
-    text := "Ist es Gemeingebrauch?\nAlles trifft zu:\n• gewöhnlich\n• ohne besondere Vorrichtungen\n• andere können es ebenso\n• Lauf, Wasser, Ufer\nnicht gefährdet\n• kein Recht verletzt\n• kein öffentliches Interesse\nbeeinträchtigt\n• niemand geschädigt\n§ 8 Abs 1 WRG"
-    test := fun v => match v with | .oeffentlich b => istGemeingebrauchOeffentlich b | _ => false
+    text := "Gemeingebrauch ohne neue\noder geänderte Anlage?\nAlles trifft zu:\n• gewöhnlich\n• ohne besondere Vorrichtungen\n• andere können es ebenso\n• Wasserlauf, Beschaffenheit,\nUfer nicht gefährdet\n• kein Recht verletzt\n• kein öffentliches Interesse\nbeeinträchtigt\n• niemand geschädigt\n• keine Anlage errichtet\noder geändert\n§§ 8 Abs 1, 9 Abs 1 WRG"
+    test := fun v => match v with | .oeffentlich b a => istGemeingebrauchOeffentlich b && !a | _ => false
     decl := ``istGemeingebrauchOeffentlich, dok := "NOR12141085" }
 
 /-- § 8 Abs 2: Tränken und Schöpfen. -/
 def fragHandgefaess : Frage :=
   { id := "handgefaess"
-    text := "Nur Tränken oder Schöpfen\nmit Handgefäßen,\nohne Verletzung von Rechten\noder Interessen und über\nerlaubte Zugänge?\n§ 8 Abs 2 WRG"
-    test := fun v => match v with | .privat b _ => istGestattetPrivat b | _ => false
+    text := "Privater Fluss, Bach oder See\n(kein Teich) und nur Tränken\noder Schöpfen mit Handgefäßen,\nohne Verletzung von Rechten oder\nöffentlicher oder privater\nInteressen, über erlaubte Zugänge\nund ohne neue oder geänderte\nAnlage?\n§ 8 Abs 2 WRG"
+    test := fun v => match v with | .privat f b _ a => f && istGestattetPrivat b && !a | _ => false
     decl := ``istGestattetPrivat, dok := "NOR12141085" }
 
 /-- § 9 Abs 2: Einfluss möglich. -/
 def fragEinfluss : Frage :=
   { id := "einfluss"
-    text := "Ist ein Einfluss auf fremde\nRechte oder andere Gewässer,\neine Ufergefährdung oder\nÜberschwemmung möglich?\n§ 9 Abs 2 WRG"
-    test := fun v => match v with | .privat _ e => e | _ => false
+    text := "Kann die Benutzung oder die\nAnlage dafür fremde Rechte\nberühren, über die Verbindung\nmit öffentlichen oder fremden\nGewässern Gefälle, Lauf,\nBeschaffenheit (auch gesundheits-\nschädlich) oder Wasserstand\nbeeinflussen, die Ufer gefährden\noder fremde Grundstücke\nüberschwemmen oder versumpfen?\n§ 9 Abs 2 WRG"
+    test := fun v => match v with | .privat _ _ e _ => e | _ => false
     decl := ``beurteile, dok := "NOR12141150" }
 
 /-- § 10 Abs 3: artesisch. -/
@@ -124,17 +133,18 @@ def baumGrundwasser : Baum := .frage fragArtesisch (.blatt .bewilligung) (.frage
 
 /-- Der Baum zum Fall. -/
 def baum : Fall → Baum
-  | .oeffentlich _ => baumOeffentlich
-  | .privat _ _ => baumPrivat
+  | .oeffentlich _ _ => baumOeffentlich
+  | .privat _ _ _ _ => baumPrivat
   | .grundwasser _ => baumGrundwasser
 
 /-- **Satz (Baum und Modell):** Für jeden Fall liefert der gezeichnete Baum dasselbe wie das Modell. -/
 theorem baum_wie_modell (v : Fall) : auswerten v (baum v) = ausgang v := by
   cases v with
-  | oeffentlich b =>
-      cases h : istGemeingebrauchOeffentlich b <;> simp [baum, baumOeffentlich, auswerten, ausgang, beurteile, fragGemeingebrauch, h]
-  | privat b e =>
-      cases h : istGestattetPrivat b <;> cases e <;> simp [baum, baumPrivat, auswerten, ausgang, beurteile, fragHandgefaess, fragEinfluss, h]
+  | oeffentlich b a =>
+      cases h : istGemeingebrauchOeffentlich b <;> cases a <;> simp [baum, baumOeffentlich, auswerten, ausgang, beurteile, fragGemeingebrauch, h]
+  | privat f b e a =>
+      cases h : istGestattetPrivat b <;> cases f <;> cases e <;> cases a <;>
+        simp [baum, baumPrivat, auswerten, ausgang, beurteile, privatArt, fragHandgefaess, fragEinfluss, h]
   | grundwasser g =>
       cases ha : g.artesisch <;>
         cases h : (g.grundeigentuemer && g.notwendigerHausUndWirtschaftsbedarf && (g.nurHandbetriebeneFoerderung || g.angemessenZumEigenenGrund)) <;>
@@ -155,8 +165,8 @@ def ausgangId : Ausgang → String
 
 /-- Der Endknoten zum Ergebnis; das Wort am Anfang unterscheidet auch ohne Farbe. -/
 def ausgangKnoten : Ausgang → Knoten
-  | .gemeingebrauch => knoten "frei" "OHNE BEWILLIGUNG\nGemeingebrauch,\nunentgeltlich\n§ 8 WRG" .erfuellt ``beurteile "NOR12141085"
-  | .keineNachParagraph9 => knoten "frei9" "KEINE BEWILLIGUNG\nNACH § 9\nAndere Bewilligungen\nund Rechte bleiben\nunberührt" .ende ``beurteile "NOR12141150"
+  | .gemeingebrauch => knoten "frei" "KEINE BEWILLIGUNG\nNACH §§ 9, 10\nGemeingebrauch,\nunentgeltlich (§ 8 WRG)" .erfuellt ``beurteile "NOR12141085"
+  | .keineNachParagraph9 => knoten "frei9" "KEINE BEWILLIGUNG\nNACH § 9\nDie Nutzung steht den\nEigentümern zu (§ 5 Abs 2);\nandere Bewilligungen und\nRechte bleiben unberührt" .ende ``beurteile "NOR12141150"
   | .keineNachParagraph10 => knoten "frei10" "KEINE BEWILLIGUNG\nNACH § 10\nAndere Bewilligungen\nbleiben unberührt" .ende ``beurteileGrundwasser "NOR12141151"
   | .bewilligung => knoten "bewilligung" "BEWILLIGUNG NÖTIG\nder Wasserrechtsbehörde\n§§ 9, 10 WRG" .verletzt ``beurteile "NOR12141150"
 

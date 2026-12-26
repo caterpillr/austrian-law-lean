@@ -34,7 +34,7 @@ Abgefragt am 26. 12. 2026: Justiz, `WRG §26` (87 Treffer, zehn gelesen). VfGH: 
 * **§ 26, OGH RS0082362** (`ECLI:AT:OGH0002:1982:RS0082362`): »§ 26 WRG ist bei Schutzwasserbauten und Regulierungswasserbauten (§ 41 WRG) analog anzuwenden.« Auch bei Schutz- und Regulierungswasserbauten (`WRG.Anlagen`); diese Erstreckung ist nicht modelliert.
 * **§ 26, OGH RS0082196** (`ECLI:AT:OGH0002:1983:RS0082196`): »Zur Wasserbenutzungsanlage gehören auch sogenannte Zubehöranlagen wie Anlagen zur Zuleitung und Ableitung des Wassers; diese teilen das rechtliche Schicksal der eigentlichen Wasserbenutzungsanlage, sodaß sich die wasserrechtsbehördliche Bewilligung, aber auch die Haftungsverpflichtung nach § 26 WRG auch auf die Zubehöranlage erstreckt.« Zubehöranlagen gehören zur Wasserbenutzungsanlage.
 * **§ 26 Abs 5, OGH RS0022712** (`ECLI:AT:OGH0002:1981:RS0022712`): »Kommen als Ursache für einen eingetretenen Schaden die schuldhaften oder sonst einen Haftungsgrund bildenden Handlungen mehrerer Personen in Frage, hat das Unaufklärbarkeitsrisiko jede von ihnen und nicht der Geschädigte zu tragen (analoge Anwendung des § 1302 ABGB; sogenannte alternative Kausalität; Anerkennung der Lehre Bydlinskis JBl 1959, 1 ff).« Zur Alternativkausalität nach ABGB; § 26 Abs 5 regelt das für Gewässerverunreinigung eigens.
-* **§ 26 Abs 6, OGH RS0045985** (`ECLI:AT:OGH0002:1993:RS0045985`): »Auch für im Wasserrecht begründete Schadenersatzansprüche nach § 26 WRG kommt es zur Beurteilung der Zulässigkeit des Rechtsweges auf den Inhalt der Klagebehauptung bzw des Antrages an, ob nämlich das Begehren als schadenersatzrechtliches vom ordentlichen Gericht oder als entschädigungsrechtliches von der Wasserrechtsbehörde zu behandeln ist. Ersteres ist jedenfalls der Fall, wenn in der Klagserzählung das Vorliegen der tatbestandsmäßigen Voraussetzungen des § 26 Abs 2 WRG behauptet wird. Wird dagegen der Ersatz von Schäden geltend gemacht, in Ansehung der die Verwaltungsbehörde im Bewilligungsverfahren ein Entschädigungsbegehren ausdrücklich oder schlüssig abgewiesen hat, kann das Gericht nur nach Maßgabe des § 117 Abs 4 WRG (sukzessive Kompetenz) angerufen werden.« Rechtsweg oder Wasserrechtsbehörde richtet sich nach der Klagebehauptung (`anspruchsweg`).
+* **§ 26 Abs 6, OGH RS0045985** (`ECLI:AT:OGH0002:1993:RS0045985`): »Auch für im Wasserrecht begründete Schadenersatzansprüche nach § 26 WRG kommt es zur Beurteilung der Zulässigkeit des Rechtsweges auf den Inhalt der Klagebehauptung bzw des Antrages an, ob nämlich das Begehren als schadenersatzrechtliches vom ordentlichen Gericht oder als entschädigungsrechtliches von der Wasserrechtsbehörde zu behandeln ist. Ersteres ist jedenfalls der Fall, wenn in der Klagserzählung das Vorliegen der tatbestandsmäßigen Voraussetzungen des § 26 Abs 2 WRG behauptet wird. Wird dagegen der Ersatz von Schäden geltend gemacht, in Ansehung der die Verwaltungsbehörde im Bewilligungsverfahren ein Entschädigungsbegehren ausdrücklich oder schlüssig abgewiesen hat, kann das Gericht nur nach Maßgabe des § 117 Abs 4 WRG (sukzessive Kompetenz) angerufen werden.« Rechtsweg oder Wasserrechtsbehörde richtet sich nach der Klagebehauptung; diese Abgrenzung ist nicht gerechnet. `anspruchsweg` rechnet nur den Vorbehalt des Abs 6 Satz 2.
 * **Verjährung (nicht § 26), OGH RS0117762** (`ECLI:AT:OGH0002:2003:RS0117762`): »Die Nichterfüllung der im Bewilligungsbescheid erteilten Auflagen (in casu: zum Schutz der Fischereirechte) ist als fortgesetztes Verhalten des Bescheidadressaten ein Dauerdelikt, so dass mit jeder Schadenszufügung eine gesonderte Verjährungsfrist in dem Zeitpunkt, in dem sie dem Geschädigten zur Kenntnis gelangt, in Gang gesetzt wird.« Zur Verjährung bei fortgesetzter Nichterfüllung einer Auflage; die Verjährung ist nicht modelliert.
 * **Entscheidung zu einem anderen Gesetz (Beförderungsbetrieb), OGH RS0029808** (`ECLI:AT:OGH0002:1977:RS0029808`): »Höhere Gewalt ist ein von außen her auf den Betrieb (hier einen Beförderungsbetrieb) einwirkendes außergewöhnliches Ereignis, das nicht in einer gewissen Häufigkeit und Regelmäßigkeit vorkommt und zu erwarten ist und durch äußerste zumutbare Sorgfalt weder abgewendet noch in seinen Folgen unschädlich gemacht werden kann.« Was höhere Gewalt ist, bleibt im Modell Eingabe (`hoehereGewalt`).
 
@@ -48,10 +48,13 @@ Abgefragt am 26. 12. 2026: Justiz, `WRG §26` (87 Treffer, zehn gelesen). VfGH: 
 
 * „das schon zur Zeit der Erteilung der Bewilligung bestanden hat“ (Abs 2) bezieht das Modell grammatisch auf das Bauwerk (das Relativpronomen ist sächlich); die Liegenschaft braucht diese Prüfung nicht. Rechtsprechung dazu wurde unter den gelesenen zehn Treffern nicht gefunden.
 * „nur in einem geringeren Umfange gerechnet“: Ob dann der ganze Schaden oder nur der übersteigende Teil zu ersetzen ist, rechnet das Modell nicht.
-* Fehlende Rechtmäßigkeit führt das Modell zu Abs 1 (ABGB); bei Abs 3 prüft es die Rechtmäßigkeit nicht, der Absatz nennt sie nicht.
+* Fehlende Rechtmäßigkeit schließt Abs 2 aus; dann bleibt Abs 1 (ABGB, Verschulden). Ob Abs 3 trotzdem gilt, ist offen: Er nennt die Rechtmäßigkeit nicht, verweist aber auf die ‚dort bezeichneten‘ Beschädigungen.
+* Abs 3 gilt ‚außer dem Falle des Abs. 2‘: Solange offen ist, ob Abs 2 greift, bleibt das Ergebnis offen.
 
 ## Befunde
 
+* **Befund in Alltagssprache (`haftung_ohne_verschulden`):** Richtet eine bewilligte und rechtmäßig betriebene Anlage einen Schaden an, mit dem die Behörde nicht oder zu wenig gerechnet hat, muss der Betreiber auch ohne Verschulden zahlen, außer bei höherer Gewalt.
+* **Befund in Alltagssprache (`versehen_unbestimmbar_gleiche_teile`):** Verschmutzen mehrere ein Gewässer nur aus Versehen und lässt sich nichts aufteilen, zahlt jeder gleich viel.
 * **Ohne Verschulden nur in den Fällen der Abs 2 und 3 (`sonstige_gegenstaende_nur_nach_abgb`):** Für alle anderen Schäden gilt das ABGB.
 * **Zwei Ausschlüsse (`hoehere_gewalt_und_wasserbuch`):** Höhere Gewalt und, nur beim Wasserbenutzungsrecht, das fehlende Wasserbuch schließen die Haftung ohne Verschulden aus; die Haftung nach dem ABGB bleibt davon unberührt.
 * **Abweichung vom ABGB (`versehen_unbestimmbar_gleiche_teile`):** Unbestimmbare Anteile ohne Vorsatz und auffallende Sorglosigkeit ergeben gleiche Teile, nicht Haftung aller für das Ganze.
@@ -133,19 +136,25 @@ def schadenshaftung (g : Gegenstand) (rechtmaessig : Wertung) (gerechnet : Gerec
   if !erfasst g then .nurNachAbgb
   else
     let abs2 := rechtmaessig.und (nichtGerechnet gerechnet)
+    -- Abs 3: ob er bei rechtswidrigem Betrieb gilt, ist offen.
+    let abs3 := keineEinwendungMoeglich.und (if rechtmaessig = .ja then Wertung.ja else Wertung.offen)
     let ausschluss : Wertung := match g with
       | .wasserbenutzungsrecht _ => hoehereGewalt.oder imWasserbuch.nicht
       | _ => hoehereGewalt
-    match abs2.oder keineEinwendungMoeglich, ausschluss with
-    | .nein, _ => .nurNachAbgb
-    | _, .ja => .ausgeschlossenNachAbs4
-    | .ja, .nein => if abs2 = .ja then .ohneVerschuldenAbs2 else .nachAbs3
-    | _, _ => .offen
+    if abs2 = .nein && abs3 = .nein then .nurNachAbgb
+    else match ausschluss with
+    | .ja => .ausgeschlossenNachAbs4
+    | .offen => .offen
+    | .nein =>
+        if abs2 = .ja then .ohneVerschuldenAbs2
+        else if abs2 = .nein && abs3 = .ja then .nachAbs3
+        else .offen
 
-/-- § 26 Abs 5 Satz 1 WRG (bei Gewässerverunreinigung): Wird vermutet, dass die Person verursacht hat? Sie kommt örtlich und nach der Einwirkung in Betracht, und die Unwahrscheinlichkeit ist nicht bewiesen.
+/-- § 26 Abs 5 Satz 1 WRG: Wird nach Abs 5 vermutet, dass die Person verursacht hat? Nur bei Schäden durch Gewässerverunreinigung (`gewaesserverunreinigung`), für die nach den Abs 1 bis 4 zu haften ist:
+    Sie kommt örtlich und nach der Einwirkung in Betracht, und die Unwahrscheinlichkeit ist nicht bewiesen. `nein` heißt nur: keine Vermutung nach Abs 5.
     @key p26/abs5/satz1 -/
-def verursachungVermutet (kommtInBetracht : Wertung) (unwahrscheinlichkeitBewiesen : Bool) : Wertung :=
-  if unwahrscheinlichkeitBewiesen then .nein else kommtInBetracht
+def verursachungVermutet (gewaesserverunreinigung kommtInBetracht : Wertung) (unwahrscheinlichkeitBewiesen : Bool) : Wertung :=
+  if unwahrscheinlichkeitBewiesen then .nein else gewaesserverunreinigung.und kommtInBetracht
 
 /-- Was eine von mehreren Personen schuldet (§ 26 Abs 5 Satz 2 und 3). -/
 inductive Schuld where
@@ -157,13 +166,16 @@ inductive Schuld where
   | gleicherTeil (cent : Nat)
   /-- Die Angaben passen nicht: weniger als zwei Personen oder ein Anteil über 100 Prozent. -/
   | nichtBestimmt
+  /-- Kein Schaden durch Gewässerverunreinigung: Abs 5 gilt nicht. -/
+  | nichtNachAbs5
   deriving DecidableEq, Repr
 
 /-- § 26 Abs 5 Satz 2 und 3 WRG. `vorsatzOderAuffallendeSorglosigkeit` gilt für die Schadenszufügung; `anteilProzent` ist der bestimmbare Anteil der Person, `personen` die Zahl der haftenden Personen.
     @key p26/abs5/satz2
     @key p26/abs5/satz3 -/
-def anteilsSchuld (vorsatzOderAuffallendeSorglosigkeit : Bool) (anteilProzent : Option Nat) (personen schadenCent : Nat) : Schuld :=
-  if personen < 2 then .nichtBestimmt
+def anteilsSchuld (gewaesserverunreinigung vorsatzOderAuffallendeSorglosigkeit : Bool) (anteilProzent : Option Nat) (personen schadenCent : Nat) : Schuld :=
+  if !gewaesserverunreinigung then .nichtNachAbs5
+  else if personen < 2 then .nichtBestimmt
   else if vorsatzOderAuffallendeSorglosigkeit then .ganzerSchaden schadenCent
   else match anteilProzent with
   | some a => if a ≤ 100 then .anteil (schadenCent * a / 100) else .nichtBestimmt
@@ -195,7 +207,8 @@ theorem haftung_ohne_verschulden :
     schadenshaftung .fischereirecht .ja .inVollemUmfang .nein .nein .ja = .nurNachAbgb ∧
     schadenshaftung .waldWeideOderFelddienstbarkeit .nein .gar .nein .nein .ja = .nurNachAbgb ∧
     schadenshaftung .liegenschaft .ja .inVollemUmfang .ja .nein .ja = .nachAbs3 ∧
-    schadenshaftung .liegenschaft .nein .gar .ja .nein .ja = .nachAbs3 ∧
+    schadenshaftung .liegenschaft .nein .gar .ja .nein .ja = .offen ∧ schadenshaftung .liegenschaft .nein .gar .ja .ja .ja = .ausgeschlossenNachAbs4 ∧
+    schadenshaftung .liegenschaft .ja .offen .ja .nein .ja = .offen ∧ schadenshaftung .liegenschaft .ja .inVollemUmfang .offen .nein .ja = .offen ∧
     schadenshaftung .liegenschaft .ja .offen .nein .nein .ja = .offen ∧ schadenshaftung .liegenschaft .ja .gar .nein .offen .ja = .offen := by
   decide
 
@@ -209,31 +222,31 @@ theorem hoehere_gewalt_und_wasserbuch :
   decide
 
 /-- Vermutet wird nur, wer in Betracht kommt, und nicht mehr, wenn die Unwahrscheinlichkeit bewiesen ist. -/
-theorem vermutung_beispiele :
-    verursachungVermutet .ja false = .ja ∧ verursachungVermutet .ja true = .nein ∧ verursachungVermutet .nein false = .nein ∧
-    verursachungVermutet .offen false = .offen := by
+theorem wrg_vermutung_beispiele :
+    verursachungVermutet .ja .ja false = .ja ∧ verursachungVermutet .ja .ja true = .nein ∧ verursachungVermutet .ja .nein false = .nein ∧
+    verursachungVermutet .ja .offen false = .offen ∧ verursachungVermutet .nein .ja false = .nein ∧ verursachungVermutet .offen .ja false = .offen := by
   decide
 
 /-- Gesamtschuld bei Vorsatz oder auffallender Sorglosigkeit, sonst der Anteil. -/
-theorem anteil_beispiele :
-    anteilsSchuld true (some 10) 2 1000 = .ganzerSchaden 1000 ∧ anteilsSchuld false (some 30) 3 1000 = .anteil 300 ∧
-    anteilsSchuld false (some 101) 2 1000 = .nichtBestimmt ∧ anteilsSchuld false none 1 1000 = .nichtBestimmt ∧
-    anteilsSchuld false (some 100) 2 1000 = .anteil 1000 := by
+theorem wrg_anteil_beispiele :
+    anteilsSchuld true true (some 10) 2 1000 = .ganzerSchaden 1000 ∧ anteilsSchuld true false (some 30) 3 1000 = .anteil 300 ∧
+    anteilsSchuld true false (some 101) 2 1000 = .nichtBestimmt ∧ anteilsSchuld true false none 1 1000 = .nichtBestimmt ∧
+    anteilsSchuld true false (some 100) 2 1000 = .anteil 1000 ∧ anteilsSchuld false true (some 50) 2 1000 = .nichtNachAbs5 := by
   decide
 
 /-- Unbestimmbare Anteile ohne Vorsatz und auffallende Sorglosigkeit: gleiche Teile nach § 26 Abs 5, während § 1302 ABGB alle für das Ganze haften lässt. -/
 theorem versehen_unbestimmbar_gleiche_teile :
-    anteilsSchuld false none 4 1000 = .gleicherTeil 250 ∧
+    anteilsSchuld true false none 4 1000 = .gleicherTeil 250 ∧
     haftungsart .wortlaut ⟨false, false, false⟩ = .solidarisch := by
   decide
 
 /-- Bei bestimmbaren Anteilen und auffallender Sorglosigkeit ist es umgekehrt: § 1302 ABGB teilt (Versehen), § 26 Abs 5 haftet ungeteilt. -/
 theorem sorglos_bestimmbar_solidarisch :
-    anteilsSchuld true (some 50) 2 1000 = .ganzerSchaden 1000 ∧ haftungsart .wortlaut ⟨false, true, false⟩ = .anteilig := by
+    anteilsSchuld true true (some 50) 2 1000 = .ganzerSchaden 1000 ∧ haftungsart .wortlaut ⟨false, true, false⟩ = .anteilig := by
   decide
 
 /-- Der Vorbehalt der Nachprüfung führt zur Wasserrechtsbehörde. -/
-theorem weg_beispiele : anspruchsweg true = .erhoehungBeiBehoerde ∧ anspruchsweg false = .ordentlichesGericht := by decide
+theorem wrg_weg_beispiele : anspruchsweg true = .erhoehungBeiBehoerde ∧ anspruchsweg false = .ordentlichesGericht := by decide
 
 /-- § 26 Abs 2: Fischereirecht sowie Wald-, Weide- und Felddienstbarkeiten gehören zu den bezeichneten Gegenständen. -/
 theorem erfasst_nutzungsrechte : erfasst .fischereirecht = true ∧ erfasst .waldWeideOderFelddienstbarkeit = true := by decide

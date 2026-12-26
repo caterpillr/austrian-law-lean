@@ -83,6 +83,7 @@ Abgefragt: `ris.py judikatur "WRG 1959 §27" --gericht Vwgh --text` (die ersten 
 
 ## Befunde
 
+* **Befund in Alltagssprache (`antragszeitpunkt_drei_ausgaenge`):** Wer sein Wasserrecht verlängern will, muss den Antrag zwischen fünf Jahren und sechs Monaten vor dem Ablauf stellen.
 * **Bewässerung kürzer (`bewaesserung_kuerzer`):** Die höchste Dauer einer Bewilligung ist bei der Entnahme für Bewässerung 25, sonst 90 Jahre (§ 21 Abs 1); `befristung_bewaesserung_mono` zeigt, dass jede Frist, die für
   Bewässerung zulässig ist, auch sonst zulässig ist.
 * **Das Fenster für die Wiederverleihung (`antragszeitpunkt_drei_ausgaenge`):** Der Antrag auf Wiederverleihung ist nur im Fenster von fünf Jahren bis sechs Monaten vor Ablauf rechtzeitig;
@@ -368,9 +369,10 @@ def geltendeDauerJahreAm (erlassen : Datum) (z : Zweck) (bestimmt : Option Nat) 
       | .sonstiger => some 90
       | .bewaesserung => if Datum.lt erlassen ⟨2018, 11, 23⟩ then none else some 25
 
-/-- § 21 Abs 2 Satz 2 WRG: Darf das Verwaltungsgericht die Frist festsetzen? Nur im Beschwerdeverfahren, wenn es nach § 28 VwGVG in der Sache selbst entscheidet und der Bescheid keine Frist bestimmt.
+/-- § 21 Abs 2 Satz 2 WRG: Darf das Verwaltungsgericht eine im Bescheid fehlende Frist ergänzen? Nur im Beschwerdeverfahren, wenn es nach § 28 VwGVG in der Sache selbst entscheidet. `nein` sagt nichts darüber, ob
+    das Gericht eine bestimmte Frist im Beschwerdeverfahren ändern darf.
     @key p21/abs2/satz2 -/
-def gerichtDarfFristFestsetzen (fristImBescheid beschwerdeverfahren entscheidetInDerSache : Bool) : Bool :=
+def gerichtDarfFristErgaenzen (fristImBescheid beschwerdeverfahren entscheidetInDerSache : Bool) : Bool :=
   !fristImBescheid && beschwerdeverfahren && entscheidetInDerSache
 
 /-- Der Stand des Verfahrens über das Ansuchen um Wiederverleihung. -/
@@ -381,7 +383,7 @@ inductive Verfahrensstand where
   | abgewiesen
   /-- Gegen die Abweisung wurde der VwGH oder der VfGH angerufen, der noch nicht entschieden hat. -/
   | hoechstgerichtAngerufen
-  /-- Der Antrag wurde zurückgewiesen, nicht abgewiesen (VwGH Ro 2025/07/0003). -/
+  /-- Der Antrag wurde rechtskräftig zurückgewiesen, nicht abgewiesen (VwGH Ro 2025/07/0003); solange die Zurückweisung nicht rechtskräftig ist, ist der Stand `anhaengig`. -/
   | zurueckgewiesen
   deriving DecidableEq, Repr
 
@@ -457,10 +459,10 @@ theorem geltende_dauer_nach_erlass :
     geltendeDauerJahreAm ⟨1980, 1, 1⟩ .bewaesserung (some 30) = some 30 := by
   decide
 
-/-- Das Gericht darf nur unter allen drei Bedingungen festsetzen. -/
+/-- Das Gericht darf eine fehlende Frist nur unter allen drei Bedingungen ergänzen. -/
 theorem gericht_beispiele :
-    gerichtDarfFristFestsetzen false true true = true ∧ gerichtDarfFristFestsetzen true true true = false ∧
-    gerichtDarfFristFestsetzen false false true = false ∧ gerichtDarfFristFestsetzen false true false = false := by
+    gerichtDarfFristErgaenzen false true true = true ∧ gerichtDarfFristErgaenzen true true true = false ∧
+    gerichtDarfFristErgaenzen false false true = false ∧ gerichtDarfFristErgaenzen false true false = false := by
   decide
 
 /-- Der Ablauf bei rechtzeitigem Antrag (31. 12. 2035 bei Ablauf 31. 12. 2040) und bei verspätetem (1. 7. 2040). -/

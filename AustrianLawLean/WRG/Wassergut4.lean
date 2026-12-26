@@ -59,16 +59,18 @@ Abgefragt am 26. 12. 2026: Justiz, `WRG §4` (27 Treffer, zehn gelesen), `WRG §
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **Insel im Gewässerbett (§ 4 Abs 5 gegen § 407 ABGB):** § 407 ABGB gibt die neue Insel auf einem nicht schiffbaren Gewässer den Uferanliegern; § 4 Abs 5 WRG behält sie im öffentlichen Wassergut dem Bund vor. Das WRG nennt § 407 und ordnet den Vorbehalt „auch dann“ an; das Modell lässt ihn vorgehen (`insel_im_wassergut_bundesvorbehalt`).
+* **Insel im Gewässerbett (§ 4 Abs 5 gegen § 407 ABGB):** § 407 ABGB gibt die neue Insel auf einem nicht schiffbaren Gewässer den Uferanliegern; § 4 Abs 5 WRG behält sie im öffentlichen Wassergut dem Bund vor. Das WRG nennt § 407 und ordnet den Vorbehalt „auch dann“ an; das Modell lässt ihn vorgehen (`insel_im_wassergut_bundesvorbehalt`). Entsteht die Insel nicht neu, sondern durch Teilung in Arme, Austrocknung oder Überschwemmung, bleibt es bei § 408 ABGB.
 
 ## Annahmen
 
 * `bett` sagt, ob die Fläche wasserführendes oder verlassenes Bett eines öffentlichen Gewässers oder dessen Hochwasserabflussgebiet ist; Verwaltung und Grundbuch sind Eingaben. Ein Grundstück kann nur eine der Verwaltungen der Eingabe `Verwaltung` haben.
-* „nicht mehr erworben“ (Abs 6): Ersitzungszeiten, die bis 1. November 1934 abgelaufen sind, wirken weiter (OGH RS0049646).
+* „nicht mehr erworben“ (Abs 6): Ersitzungszeiten, die vor dem 1. November 1934 abgelaufen sind, wirken weiter (OGH RS0049646). Für den Tag selbst stehen ‚am 01.11.1934 bereits erworben‘ und ‚seit 01.11.1934 nicht mehr‘ nebeneinander (`offen`). `nichtAusgeschlossen` heißt nur: § 4 Abs 6 steht nicht entgegen; Besitz und übrige Voraussetzungen sind nicht geprüft.
 * Abs 3a Satz 2 und Abs 10 ordnen die sinngemäße Anwendung an; das Modell nennt die Absätze, die gelten, und rechnet Abs 6 und 8 mit.
 
 ## Befunde
 
+* **Befund in Alltagssprache (`ersitzung_grenze_1934`):** Am öffentlichen Wassergut kann man seit 1. November 1934 nichts mehr ersitzen; für genau diesen Tag ist es offen.
+* **Befund in Alltagssprache (`insel_nur_bei_neubildung_vorbehalten`):** Der Bund bekommt eine Insel nur, wenn sie im Bett neu entsteht; wer durch eine Teilung des Flusses abgeschnitten wird, behält sein Grundstück.
 * **Vermutung ohne Grundbuch (`nicht_aufgenommen_vermutet`):** Ein Bett, das als öffentliches Gut in kein Grundbuch aufgenommen ist, gilt bis zum Gegenbeweis als öffentliches Wassergut.
 * **Drei Ausnahmen mit verschiedenen Folgen (`ausnahmen_verschiedene_folgen`):** Eisenbahn-, Straßen- und Bundesbetriebsgrundstücke zählen nicht; dienen sie den Zwecken, gelten Abs 6, 8 und 9 sinngemäß (Abs 10). Flächen der Österreichischen Bundesforste AG sind nicht öffentliches Wassergut, aber ihm in den Abs 2, 6, 8 und 9 gleichgehalten.
 * **Veräußerung ohne Bescheid ist nichtig (`veraeusserung_ohne_bescheid_nichtig`).**
@@ -97,7 +99,7 @@ namespace AustrianLawLean.WRG.Wassergut4
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.ABGB.ZuwachsNatuerlich (Entstehung Lage Zuordnung407 insel407)
+open AustrianLawLean.ABGB.ZuwachsNatuerlich (Entstehung Lage Zuordnung407 insel407 bleibtEigentum408)
 
 /-- Wer das Grundstück verwaltet, soweit § 4 Abs 3 und 3a unterscheiden. -/
 inductive Verwaltung where
@@ -166,27 +168,29 @@ def stellung (f : Flaeche) : Stellung :=
   | .nein => .keines
   | .offen => .offen
   | .ja =>
+    -- Fläche gemäß Abs 1 (mit Abs 4): Wassergut, vermutet, offen oder keines.
+    let nachAbs1 : Stellung :=
+      if f.buch = .bundEingetragen || (f.bundErwirbt && f.dienlich == .ja) then .wassergut
+      else if f.buch ≠ .anders && !f.gegenbeweis then .vermutetWassergut
+      else if f.bundErwirbt && f.dienlich == .offen then .offen
+      else .keines
     match f.verwaltung with
-    | .bundesforste => .bundesforsteGleichgehalten
+    | .allgemein => nachAbs1
+    | .bundesforste =>
+        match nachAbs1 with
+        | .wassergut => .bundesforsteGleichgehalten
+        | .vermutetWassergut => .bundesforsteGleichgehalten
+        | s => s
     | .bahnStrasseBundesbetrieb =>
         match f.dienlich with
         | .ja => .ausgenommenMitAbs10
         | .nein => .keines
         | .offen => .offen
-    | .allgemein =>
-        match f.buch with
-        | .bundEingetragen => .wassergut
-        | b =>
-            if f.bundErwirbt && f.dienlich == .ja then .wassergut
-            else match b with
-            | .nichtAufgenommenOeffentlichesGut => if f.gegenbeweis then .keines else .vermutetWassergut
-            | .ersichtlichOhneEigentuemer => if f.gegenbeweis then .keines else .vermutetWassergut
-            | _ => if f.bundErwirbt && f.dienlich == .offen then .offen else .keines
 
 /-- § 4 Abs 6 WRG: Kann Eigentum oder ein anderes dingliches Recht durch Ersitzung erworben (worden) sein? -/
 inductive Ersitzung where
-  /-- Die Ersitzungszeit war am 1. November 1934 abgelaufen: Das erworbene Recht bleibt (OGH RS0049646). -/
-  | vorherErworben
+  /-- Die Ersitzungszeit war vor dem 1. November 1934 abgelaufen: § 4 Abs 6 steht dem Erwerb nicht entgegen (OGH RS0049646). Die übrigen Voraussetzungen der Ersitzung sind nicht geprüft. -/
+  | nichtAusgeschlossen
   /-- Durch Ersitzung nicht erworben (Abs 6). -/
   | ausgeschlossen
   /-- § 4 Abs 6 trifft die Fläche nicht; andere Regeln sind nicht geprüft. -/
@@ -201,7 +205,10 @@ def ersitzung (s : Stellung) (ablauf : Datum) : Ersitzung :=
   match s with
   | .keines => .nichtErfasst
   | .offen => .offen
-  | _ => if Datum.le ablauf ⟨1934, 11, 1⟩ then .vorherErworben else .ausgeschlossen
+  | _ =>
+      if Datum.lt ablauf ⟨1934, 11, 1⟩ then .nichtAusgeschlossen
+      else if ablauf = ⟨1934, 11, 1⟩ then .offen
+      else .ausgeschlossen
 
 /-- Der Rechtsakt, den § 4 Abs 8 an einen Bescheid bindet. -/
 inductive Rechtsakt where
@@ -254,11 +261,12 @@ inductive Insel where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 5 WRG: Entsteht die Insel in einem Gewässerbett, das zum öffentlichen Wassergut gehört, ist ihr Eigentum dem Bund vorbehalten, auch auf einem nicht
-    schiffbaren Fluss; sonst gelten §§ 407, 408 ABGB.
+/-- § 4 Abs 5 WRG: Entsteht die Insel neu in einem Gewässerbett, das zum öffentlichen Wassergut gehört, ist ihr Eigentum dem Bund vorbehalten, auch auf einem nicht
+    schiffbaren Fluss; sonst gelten §§ 407, 408 ABGB. Entsteht sie durch Teilung in Arme, Austrocknung oder Überschwemmung, bleiben die Rechte des vorigen Eigentümers (§ 408 ABGB).
     @key p4/abs5 -/
 def insel (betWassergut : Wertung) (e : Entstehung) (l : Lage) (schiffbar : Bool) : Insel :=
-  match betWassergut with
+  if bleibtEigentum408 e then .abgb (insel407 e l schiffbar)
+  else match betWassergut with
   | .ja => .bundVorbehalten
   | .nein => .abgb (insel407 e l schiffbar)
   | .offen => .offen
@@ -323,12 +331,18 @@ theorem ausnahmen_verschiedene_folgen :
     stellung ⟨.ja, .bahnStrasseBundesbetrieb, .bundEingetragen, false, .ja, true⟩ = .ausgenommenMitAbs10 ∧
     stellung ⟨.ja, .bahnStrasseBundesbetrieb, .bundEingetragen, false, .nein, true⟩ = .keines ∧
     stellung ⟨.ja, .bahnStrasseBundesbetrieb, .bundEingetragen, false, .offen, true⟩ = .offen ∧
-    stellung ⟨.ja, .bundesforste, .bundEingetragen, false, .ja, true⟩ = .bundesforsteGleichgehalten := by
+    stellung ⟨.ja, .bundesforste, .bundEingetragen, false, .ja, true⟩ = .bundesforsteGleichgehalten ∧
+    stellung ⟨.ja, .bundesforste, .nichtAufgenommenOeffentlichesGut, false, .nein, false⟩ = .bundesforsteGleichgehalten ∧
+    stellung ⟨.ja, .bundesforste, .anders, false, .nein, false⟩ = .keines ∧
+    stellung ⟨.ja, .bundesforste, .nichtAufgenommenOeffentlichesGut, true, .nein, false⟩ = .keines ∧
+    stellung ⟨.ja, .bundesforste, .anders, false, .offen, true⟩ = .offen ∧
+    stellung ⟨.ja, .allgemein, .nichtAufgenommenOeffentlichesGut, true, .offen, true⟩ = .offen ∧
+    stellung ⟨.ja, .allgemein, .nichtAufgenommenOeffentlichesGut, true, .ja, true⟩ = .wassergut := by
   decide
 
-/-- Ersitzung: bis 1. November 1934 abgelaufen bleibt, einen Tag später ist sie ausgeschlossen; auch bei Gleichgehaltenen. -/
+/-- Ersitzung: vor dem 1. November 1934 abgelaufen nicht ausgeschlossen, der Tag selbst offen, einen Tag später ausgeschlossen; auch bei Gleichgehaltenen. -/
 theorem ersitzung_grenze_1934 :
-    ersitzung .wassergut ⟨1934, 11, 1⟩ = .vorherErworben ∧ ersitzung .wassergut ⟨1934, 11, 2⟩ = .ausgeschlossen ∧
+    ersitzung .wassergut ⟨1934, 10, 31⟩ = .nichtAusgeschlossen ∧ ersitzung .wassergut ⟨1934, 11, 1⟩ = .offen ∧ ersitzung .wassergut ⟨1934, 11, 2⟩ = .ausgeschlossen ∧
     ersitzung .bundesforsteGleichgehalten ⟨2000, 1, 1⟩ = .ausgeschlossen ∧ ersitzung .ausgenommenMitAbs10 ⟨2000, 1, 1⟩ = .ausgeschlossen ∧
     ersitzung .vermutetWassergut ⟨2000, 1, 1⟩ = .ausgeschlossen ∧ ersitzung .keines ⟨2000, 1, 1⟩ = .nichtErfasst ∧
     ersitzung .offen ⟨2000, 1, 1⟩ = .offen := by
@@ -344,7 +358,7 @@ theorem veraeusserung_ohne_bescheid_nichtig :
   decide
 
 /-- Parteien sind der Bund und der Inhaber eines Rechtstitels, sonst niemand. -/
-theorem partei_beispiele : istPartei true false = true ∧ istPartei false true = true ∧ istPartei false false = false := by decide
+theorem wrg_partei_beispiele : istPartei true false = true ∧ istPartei false true = true ∧ istPartei false false = false := by decide
 
 /-- Im Bett des Wassergutes ist die Insel dem Bund vorbehalten, obwohl § 407 ABGB sie auf einem nicht schiffbaren Gewässer den Ufern gäbe. -/
 theorem insel_im_wassergut_bundesvorbehalt :
@@ -352,8 +366,14 @@ theorem insel_im_wassergut_bundesvorbehalt :
     insel .nein .neubildung .mitte true = .abgb .staatVorbehalten ∧ insel .offen .neubildung .mitte false = .offen := by
   decide
 
+/-- Im Wassergut bleibt bei Teilung in Arme, Austrocknung und Überschwemmung das vorige Eigentum; vorbehalten ist nur die neu entstandene Insel. -/
+theorem insel_nur_bei_neubildung_vorbehalten :
+    insel .ja .teilungInArme .mitte false = .abgb .bisherigerEigentuemer ∧ insel .ja .ueberschwemmung .mitte false = .abgb .bisherigerEigentuemer ∧
+    insel .ja .austrocknung .mitte true = .abgb .bisherigerEigentuemer ∧ insel .offen .teilungInArme .mitte false = .abgb .bisherigerEigentuemer := by
+  decide
+
 /-- Einwilligung nur, wenn beides zutrifft. -/
-theorem einwilligung_beispiele :
+theorem wrg_einwilligung_beispiele :
     einwilligung true true = .erforderlich ∧ einwilligung true false = .nichtNachSatz2 ∧ einwilligung false true = .nichtNachSatz2 := by
   decide
 
