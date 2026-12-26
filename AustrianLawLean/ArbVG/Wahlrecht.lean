@@ -72,7 +72,7 @@ funktionsunfähig.“ Der Rechtssatz steht im RIS bei § 50 Abs 1 und § 68 Abs 
 
 **Modell:** `funktionsunfaehigkeitsIndiz` gibt `ja` bei weniger als der Hälfte und, nach dem Rechtssatz, bei einem verbleibenden Mitglied von
 zwei; sonst `offen`, nie `nein`, weil „insbesondere“ die Aufzählung nicht abschließt. **Lesart:** Dass der Rechtssatz (Funktionsunfähigkeit) auch das „dauernd funktionsunfähig“ des § 62 Z 2 trifft, ist eine
-Anwendung des Modells, kein gelesener Rechtssatz zu § 62; sie steht in `zwei_mitglieder_eines_weg`. `verbleibend` ist die Zahl der Mitglieder, die dem Betriebsrat noch angehören (nach einem etwaigen Nachrücken
+Anwendung des Modells, kein gelesener Rechtssatz zu § 62; sie steht in `zwei_mitglieder_eines_weg`. ‚verbleibend‘ ist die Zahl der Mitglieder, die dem Betriebsrat noch angehören (nach einem etwaigen Nachrücken
 von Ersatzmitgliedern, § 65, siehe `ArbVG.Fortdauer62b`).
 
 ## Befunde
