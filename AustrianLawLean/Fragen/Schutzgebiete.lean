@@ -13,7 +13,7 @@ open AustrianLawLean.Grundlagen AustrianLawLean.Nationalparks AustrianLawLean.Sc
 open AustrianLawLean.Schutzgebiete.Uebersicht
 
 /-- **Frage:** Muss mein Hund im Nationalpark Hohe Tauern an die Leine?
-    **Antwort:** In Salzburg ja, in Kern- und Außenzone. In der Kärntner Kernzone darf er nicht frei laufen. Das Tiroler Nationalparkgesetz nennt Hunde nicht; in der Kernzone verbietet es erhebliche Beeinträchtigungen. -/
+    **Antwort:** Kommt darauf an. In Salzburg ja, in Kern- und Außenzone, ausgenommen Jagd-, Hüte-, Such- und Lawinenhunde im Einsatz. In Kärnten darf er nur in der Kernzone nicht frei laufen; für die Außenzone haben wir keine eigene Regel gefunden. Das Tiroler Nationalparkgesetz nennt Hunde nicht; in der Kernzone verbietet es erhebliche Beeinträchtigungen. -/
 theorem frage_hund_tauern :
     wert .hoheTauernSbg .kern .hund = .leine ∧ wert .hoheTauernSbg .aussen .hund = .leine ∧
     wert .hoheTauernKtn .kern .hund = .nichtFreilaufend ∧ wert .hoheTauernKtn .aussen .hund = .nichtGenannt ∧

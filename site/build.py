@@ -1789,7 +1789,7 @@ FRAGEN_GRUPPE = {
     "AbfallGemeinden": 4,
     "BetraegeDesJahres": 2,  # AustrianLawLean/Fragen/BetraegeDesJahres.lean
     "WahlenLandGemeinde": 7,  # AustrianLawLean/Fragen/WahlenLandGemeinde.lean
-    "Schutzgebiete": 4,  # AustrianLawLean/Fragen/Schutzgebiete.lean (Nationalparks, Naturschutzgebiete)
+    "Schutzgebiete": 3,  # AustrianLawLean/Fragen/Schutzgebiete.lean (Nationalparks, Naturschutzgebiete)
     "JagdGrundstueck": 4,  # AustrianLawLean/Fragen/JagdGrundstueck.lean (Jagd auf eigenem Grund, Gastkarte)
     "Feiertage": 2,  # AustrianLawLean/Fragen/Feiertage.lean
     "Aufbewahren": 5,  # AustrianLawLean/Fragen/Aufbewahren.lean (Aufheben und Löschen)

@@ -18,6 +18,20 @@
         "AustrianLawLean/Nationalparks/Gesaeuse.lean"
       ],
       "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. NPG Gesäuse",
+      "gesetzesnummer": "20000129",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LST40021238",
+      "hash": "sha256:b798951371e829df11b4fcf53151b4b6b19b2c837f8302656c06b7eb2dda587b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/Gesaeuse.lean"
+      ],
+      "land": "Steiermark"
     }
   ]
 }

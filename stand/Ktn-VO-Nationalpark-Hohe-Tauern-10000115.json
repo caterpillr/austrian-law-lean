@@ -46,6 +46,20 @@
         "AustrianLawLean/Nationalparks/HoheTauernKtn.lean"
       ],
       "land": "Kärnten"
+    },
+    {
+      "kurz": "Ktn. VO Nationalpark Hohe Tauern",
+      "gesetzesnummer": "10000115",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40006626",
+      "hash": "sha256:c2c9c5c29c00465849a53b0e3dbfd253c9f998ba69d2ae909a7c4f7fd933e3cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/HoheTauernKtn.lean"
+      ],
+      "land": "Kärnten"
     }
   ]
 }

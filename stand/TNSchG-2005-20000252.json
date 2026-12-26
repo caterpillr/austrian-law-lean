@@ -160,7 +160,11 @@
       "dateien": [
         "AustrianLawLean/Schutzgebiete/Formen.lean"
       ],
-      "land": "Tirol"
+      "land": "Tirol",
+      "bekannt": [
+        "LTI40056615"
+      ],
+      "befristet": "2026-12-31"
     },
     {
       "kurz": "TNSchG 2005",

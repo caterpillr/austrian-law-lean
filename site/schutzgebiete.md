@@ -1,7 +1,7 @@
 # Nationalparks und Schutzgebiete: Was darf man dort?
 
 In Schutzgebieten gelten eigene Regeln, und jedes Land macht sie selbst. Hier stehen die sechs Nationalparks, die Arten von
-Schutzgebieten und alle Naturschutzgebiets-Verordnungen, die eine Titelsuche im RIS findet. Was in einem bestimmten Gebiet gilt,
+Schutzgebieten und die Naturschutzgebiets-Verordnungen, die eine Titelsuche im RIS findet. Was in einem bestimmten Gebiet gilt,
 steht in seiner Verordnung.
 
 <div class="warnung">
@@ -10,31 +10,49 @@ steht in seiner Verordnung.
 
 ## Die Nationalparks
 
-K heißt Kern- oder Naturzone, A heißt Außen- oder Bewahrungszone. Ohne K und A gilt die Angabe für beide.
-‚Nicht geregelt‘ heißt nur: Die genannten Bestimmungen sagen dazu nichts. Erlaubt ist es damit nicht unbedingt.
+Kern meint die Kern- oder Naturzone, Außen die Außen- oder Bewahrungszone. Ohne diese Angabe gilt die Zelle für beide.
+‚Keine eigene Regel gefunden‘ heißt nur: In den genannten Bestimmungen steht dazu nichts. Erlaubt ist es damit nicht.
+Verstöße sind Verwaltungsübertretungen und werden bestraft.
 
 | Nationalpark | Wege | Hunde | Zelten und Feuer | Pflücken | Rad |
 |---|---|---|---|---|---|
-| **Neusiedler See**, Burgenland<br>[§ 5](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40029135/LBG40029135.html) · [Modell](AustrianLawLean/Nationalparks/NeusiedlerSee.lean) | K: Betreten verboten<br>A: nur auf markierten Wegen | K: Betreten verboten<br>A: nicht geregelt | K: Betreten verboten<br>A: nicht geregelt | K: Betreten verboten<br>A: verboten, was die Schutzziele gefährdet | K: Betreten verboten<br>A: nicht geregelt |
-| **Hohe Tauern**, Kärnten<br>[§ 6](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40012863/LKT40012863.html), [§ 8](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40012865/LKT40012865.html), [§ 42](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40019763/LKT40019763.html), [VO § 6](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40006624/LKT40006624.html), [§ 14 NSchG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40011636/LKT40011636.html), [§ 15 NSchG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015748/LKT40015748.html), [§ 17 NSchG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40011638/LKT40011638.html) · [Modell](AustrianLawLean/Nationalparks/HoheTauernKtn.lean) | nicht geregelt | K: nicht frei laufen lassen<br>A: nicht geregelt | Zelten: außerhalb bewilligter Plätze verboten<br>Feuer: K: nicht genannt, jeder Eingriff verboten<br>A: nicht geregelt | K: jeder Eingriff verboten<br>A: mutwilliges Beschädigen verboten | K: Fahrzeuge verboten<br>A: in der Alpinregion nur auf Straßen und Wegen |
-| **Hohe Tauern**, Salzburg<br>[§ 3](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40026404/LSB40026404.html), [§ 6](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40016698/LSB40016698.html), [§ 7](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40026405/LSB40026405.html) · [Modell](AustrianLawLean/Nationalparks/HoheTauernSbg.lean) | herkömmliches Wandern fällt nicht unter das Gesetz | an die Leine | Zelten: außerhalb bewilligter Plätze verboten<br>Feuer: nur auf bewilligten Feuerstellen | K: jeder Eingriff verboten<br>A: nicht geregelt | K: nicht genannt, jeder Eingriff verboten<br>A: nicht geregelt |
-| **Hohe Tauern**, Tirol<br>[§ 6](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40037364/LTI40037364.html), [§ 7](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI12003416/LTI12003416.html), [§ 8](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI12003417/LTI12003417.html) · [Modell](AustrianLawLean/Nationalparks/HoheTauernTir.lean) | nicht geregelt | K: erhebliche oder nachhaltige Beeinträchtigung verboten<br>A: nicht geregelt | Zelten: K: erhebliche oder nachhaltige Beeinträchtigung verboten<br>A: außerhalb von Campingplätzen nur mit Bewilligung<br>Feuer: K: erhebliche oder nachhaltige Beeinträchtigung verboten<br>A: nicht geregelt | K: erhebliche oder nachhaltige Beeinträchtigung verboten<br>A: nicht geregelt | nur auf dafür bestimmten Fahrwegen |
-| **Donau-Auen**, Niederösterreich<br>[§ 5](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40027085/LNO40027085.html), [§ 6](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40027086/LNO40027086.html), [VO § 2](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40036552/LNO40036552.html), [VO § 5](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40036555/LNO40036555.html) · [Modell](AustrianLawLean/Nationalparks/DonauAuen.lean) | K: nur auf den Besucherwegen<br>A: Betreten zur Erholung erlaubt | K: an die Leine<br>A: nicht geregelt | K: nicht genannt, jeder Eingriff verboten<br>A: nicht geregelt | K: jeder Eingriff verboten<br>A: nicht geregelt | K: nicht genannt, jeder Eingriff verboten<br>A: nur auf gekennzeichneten Wegen |
+| **Neusiedler See**, Burgenland<br>[§ 5 NPG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40029135/LBG40029135.html), [VO § 2](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40006057/LBG40006057.html) · [Modell](AustrianLawLean/Nationalparks/NeusiedlerSee.lean) | Kern: Betreten verboten<br>Außen: nur auf markierten Wegen | Kern: Betreten verboten<br>Außen: verboten, was die Schutzziele gefährdet | Zelten: Kern: Betreten verboten<br>Außen: Zelten und Lagern verboten (Verordnung Neusiedlersee, nicht im ganzen Park)<br>Feuer: Kern: Betreten verboten<br>Außen: verboten, was die Schutzziele gefährdet | Kern: Betreten verboten<br>Außen: verboten, was die Schutzziele gefährdet | Kern: Betreten verboten<br>Außen: verboten, was die Schutzziele gefährdet |
+| **Hohe Tauern**, Kärnten<br>[§ 6](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40012863/LKT40012863.html), [§ 42](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40019763/LKT40019763.html) · [Modell](AustrianLawLean/Nationalparks/HoheTauernKtn.lean) | keine eigene Regel gefunden | Kern: nicht frei laufen lassen<br>Außen: keine eigene Regel gefunden | Zelten: außerhalb bewilligter Plätze verboten<br>Feuer: Kern: nicht genannt, jeder Eingriff verboten<br>Außen: keine eigene Regel gefunden; im Wald verboten | Kern: jeder Eingriff verboten<br>Außen: mutwilliges Beschädigen verboten | Kern: Fahrzeuge verboten<br>Außen: in der Alpinregion nur auf Straßen und Wegen |
+| **Hohe Tauern**, Salzburg<br>[§ 6](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40032135/LSB40032135.html), [§ 7](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40032136/LSB40032136.html) · [Modell](AustrianLawLean/Nationalparks/HoheTauernSbg.lean) | herkömmliches Wandern fällt nicht unter das Gesetz, außer Sonderschutzgebiete bestimmen anderes | an die Leine | Zelten: außerhalb bewilligter Plätze verboten<br>Feuer: nur auf bewilligten Feuerstellen | Kern: jeder Eingriff verboten<br>Außen: keine eigene Regel gefunden; im Wald keine Bäume und Sträucher beschädigen, höchstens 2 kg Pilze am Tag | Kern: nicht genannt, jeder Eingriff verboten<br>Außen: keine eigene Regel gefunden; im Wald nur mit Zustimmung |
+| **Hohe Tauern**, Tirol<br>[§ 6](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40037364/LTI40037364.html), [§ 8](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI12003417/LTI12003417.html) · [Modell](AustrianLawLean/Nationalparks/HoheTauernTir.lean) | keine eigene Regel gefunden | Kern: erhebliche oder nachhaltige Beeinträchtigung verboten<br>Außen: keine eigene Regel gefunden | Zelten: Kern: erhebliche oder nachhaltige Beeinträchtigung verboten; außerhalb von Campingplätzen gilt auch das Campinggesetz<br>Außen: außerhalb von Campingplätzen nur mit Bewilligung<br>Feuer: Kern: erhebliche oder nachhaltige Beeinträchtigung verboten<br>Außen: keine eigene Regel gefunden; im Wald verboten | Kern: erhebliche oder nachhaltige Beeinträchtigung verboten<br>Außen: keine eigene Regel gefunden; geschützte Arten bleiben geschützt | nur auf dafür bestimmten Fahrwegen |
+| **Donau-Auen**, Niederösterreich<br>[§ 5](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40027085/LNO40027085.html), [§ 6](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40027086/LNO40027086.html) · [Modell](AustrianLawLean/Nationalparks/DonauAuen.lean) | Kern: nur auf den Besucherwegen<br>Außen: Betreten zur Erholung erlaubt; im Naturschutzgebiet nur auf bezeichneten Wegen | Kern: an die Leine<br>Außen: keine eigene Regel gefunden | Zelten: Kern: nicht genannt, jeder Eingriff verboten<br>Außen: keine eigene Regel gefunden; im Wald nur mit Zustimmung<br>Feuer: Kern: nicht genannt, jeder Eingriff verboten<br>Außen: keine eigene Regel gefunden; im Wald verboten | Kern: jeder Eingriff verboten<br>Außen: geschützte Arten bleiben geschützt; im Naturschutzgebiet jeder Eingriff verboten | Kern: nicht genannt, jeder Eingriff verboten<br>Außen: nur auf gekennzeichneten Wegen |
 | **Donau-Auen**, Wien<br>[§ 6](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40013528/LWI40013528.html) · [Modell](AustrianLawLean/Nationalparks/DonauAuen.lean) | nur auf gekennzeichneten Wegen | an die Leine | nicht genannt, jeder Eingriff verboten | jeder Eingriff verboten | nur auf gekennzeichneten Wegen |
-| **Thayatal**, Niederösterreich<br>[§ 5](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40027085/LNO40027085.html), [§ 6](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40027086/LNO40027086.html), [VO § 2](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40023254/LNO40023254.html) · [Modell](AustrianLawLean/Nationalparks/Thayatal.lean) | K: nur auf den Besucherwegen<br>A: nicht geregelt | K: an die Leine<br>A: nicht geregelt | K: nicht genannt, jeder Eingriff verboten<br>A: nicht geregelt | K: jeder Eingriff verboten<br>A: nicht geregelt | K: nicht genannt, jeder Eingriff verboten<br>A: nicht geregelt |
-| **Oö. Kalkalpen**, Oberösterreich<br>[§ 7](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40002300/LOO40002300.html), [§ 8](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40026999/LOO40026999.html), [§ 9](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40027000/LOO40027000.html), [VO § 13](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40026700/LOO40026700.html) · [Modell](AustrianLawLean/Nationalparks/Kalkalpen.lean) | Wandern nach dem Besucherlenkungsplan | an die Leine | Zelten: nur auf gekennzeichneten Plätzen<br>Feuer: Feuerstellen nur im Einvernehmen mit der Nationalparkgesellschaft | K: verboten<br>A: verboten, außer Pilze und Beeren für den Eigenbedarf | nicht abseits von Straßen und Radwegen |
-| **Gesäuse**, Steiermark<br>[§ 8](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40015332/LST40015332.html) · [Modell](AustrianLawLean/Nationalparks/Gesaeuse.lean) | K: verboten, was den Schutzzielen widerspricht<br>A: Wandern gestattet | verboten, was den Schutzzielen widerspricht | verboten, was den Schutzzielen widerspricht | Pilze und Beeren sammeln gestattet, sonst verboten, was den Schutzzielen widerspricht | K: verboten, was den Schutzzielen widerspricht<br>A: auch abseits von Straßen gestattet |
+| **Thayatal**, Niederösterreich<br>[§ 5](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40027085/LNO40027085.html), [§ 6](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40027086/LNO40027086.html) · [Modell](AustrianLawLean/Nationalparks/Thayatal.lean) | Kern: nur auf den Besucherwegen<br>Außen: keine eigene Regel gefunden; im Naturschutzgebiet nur auf bezeichneten Wegen | Kern: an die Leine<br>Außen: keine eigene Regel gefunden | Zelten: Kern: nicht genannt, jeder Eingriff verboten<br>Außen: keine eigene Regel gefunden; im Wald nur mit Zustimmung<br>Feuer: Kern: nicht genannt, jeder Eingriff verboten<br>Außen: keine eigene Regel gefunden; im Wald verboten | Kern: jeder Eingriff verboten<br>Außen: geschützte Arten bleiben geschützt; im Naturschutzgebiet jeder Eingriff verboten | Kern: nicht genannt, jeder Eingriff verboten<br>Außen: keine eigene Regel gefunden; im Wald nur mit Zustimmung |
+| **Oö. Kalkalpen**, Oberösterreich<br>[VO § 13](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40026700/LOO40026700.html), [§ 7](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40002300/LOO40002300.html) · [Modell](AustrianLawLean/Nationalparks/Kalkalpen.lean) | Wandern nach dem Besucherlenkungsplan | an die Leine | Zelten: Übernachten und Campieren nur auf gekennzeichneten Plätzen<br>Feuer: Feuerstellen nur mit Zustimmung der Nationalparkgesellschaft, sonst verboten | Kern: verboten<br>Außen: verboten, außer Pilze und Beeren für den Eigenbedarf | nicht abseits von Straßen und Radwegen |
+| **Gesäuse**, Steiermark<br>[§ 8](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40015332/LST40015332.html), [§ 15](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40021238/LST40021238.html) · [Modell](AustrianLawLean/Nationalparks/Gesaeuse.lean) | Kern: verboten, was den Schutzzielen widerspricht<br>Außen: Wandern gestattet | verboten, was den Schutzzielen widerspricht | verboten, was den Schutzzielen widerspricht | Pilze und Beeren sammeln gestattet (im Wald höchstens 2 kg Pilze am Tag), sonst verboten, was den Schutzzielen widerspricht | Kern: verboten, was den Schutzzielen widerspricht<br>Außen: das Gesetz gestattet es auch abseits von Straßen; im Wald nur mit Zustimmung |
 
 **Dazu gilt**
 
-* **Im Wald** brauchen Sie zum Radfahren, Zelten und für das Lagern bei Dunkelheit die Zustimmung des Waldeigentümers ([Zelten und Bäume fällen](zelten-baeume.html)).
-* **Ausnahmen** für Land- und Forstwirtschaft, Jagd, Fischerei, Grundeigentümer und Parkverwaltung stehen in den genannten Bestimmungen.
-* **Zelten:** Alpines Biwakieren ist vom Zeltverbot des Kärntner Naturschutzgesetzes und vom Campierverbot in Salzburg ausgenommen. Daneben gelten die allgemeinen Campingregeln des Landes, auch wo hier ‚nicht geregelt‘ steht ([Zelten](zelten-baeume.html)).
-* **Hunde:** In Salzburg sind Jagd-, Hüte-, Such- und Lawinenhunde im Einsatz ausgenommen, in den Kalkalpen Dienst-, Assistenz- und Arbeitshunde.
-* **Hohe Tauern in Kärnten:** Im Sonderschutzgebiet Gamsgrube dürfen Sie nur auf dem Gamsgrubenweg und zwei markierten Alpinsteigen gehen. In den Winterruhezonen sind Skitouren von 1. Dezember bis 30. April verboten ([VO § 9](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40006627/LKT40006627.html), [VO § 6](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40006624/LKT40006624.html)).
+* **Feuer im Wald:** Im Wald, in der Kampfzone des Waldes und bei Brandgefahr auch in Waldnähe darf nur Feuer machen, wer dazu befugt ist, etwa mit schriftlicher Erlaubnis des Waldeigentümers (§ 40 ForstG). Das gilt auch, wo oben nichts anderes steht.
+* **Im Wald** brauchen Sie zum Zelten, Lagern bei Dunkelheit, Radfahren und Reiten die Zustimmung des Waldeigentümers, auf Forststraßen die Zustimmung dessen, der die Straße erhält (§ 33 Abs 3 ForstG, [Zelten und Bäume fällen](zelten-baeume.html)).
+* **Drohnen:** In den Naturzonen in Niederösterreich gilt das Überfliegen mit unbemannten Geräten und Flugmodellen unter 500 m als Eingriff. In der Kärntner Kernzone sind Flüge unter 5000 m zu Sport und Tourismus und der Modellflug verboten. In Salzburg sind ab 2027 Drohnen unter 5000 m zu Sport und Tourismus untersagt. Außerhalb der Nationalparks verbieten etwa der Lainzer Tiergarten Drohnen und die Möchlinger Au Flüge unter 300 m. Daneben gilt das Luftfahrtrecht ([Modell](AustrianLawLean/LFG/Registrierung.lean)).
+* **Geschützte Pflanzen, Tiere und Pilze** sind auch dort geschützt, wo eine Zelle dazu nichts sagt. Im Tiroler Nationalpark gilt dafür das Tiroler Naturschutzgesetz mit (§ 3 Abs 3), im Gesäuse der Artenschutz (§ 15).
+* **Niederösterreich:** Donau-Auen und Thayatal sind in Teilen auch Naturschutzgebiet. Dort sind Eingriffe verboten, und betreten dürfen Sie nur die bezeichneten Wege, soweit das strenger ist als das Nationalparkrecht (§ 4 Abs 3 NPG, § 11 Abs 4 NSchG).
+* **Neusiedler See:** Die Verordnung Neusiedlersee gilt für den See und viele Flächen der Gemeinden um ihn, nicht im ganzen Nationalpark. Dort dürfen Sie von 1. April bis 31. Juli Schilfflächen abseits öffentlicher Wege und Kanäle nicht unbefugt betreten.
+* **Sonderschutzgebiete:** In Salzburg kann ihre Verordnung auch das herkömmliche Wandern beschränken, in Tirol sogar das Betreten verbieten (§ 9 TNPG). In Kärnten dürfen Sie in der Gamsgrube nur auf dem Gamsgrubenweg und zwei markierten Alpinsteigen gehen. Im Gebiet Großglockner-Pasterze ist jeder Eingriff verboten, das herkömmliche Wandern ausgenommen. In den Winterruhezonen der Kärntner Kernzone sind Skitouren von 1. Dezember bis 30. April verboten.
+* **Baden und Boote:** In Wien dürfen Sie nur an den ausgewiesenen Badeplätzen baden und keine Boote mitnehmen. In den Kalkalpen sind Boote und Canyoning verboten, in Tirol Wasserfahrzeuge.
+* **Klettern und Reiten:** In den Kalkalpen darf nur in ausgewiesenen Gebieten und Zeiten geklettert werden. Im Gesäuse gestattet das Gesetz Klettern und Reiten in der Bewahrungszone; für die Naturzone soll der Nationalparkplan Ausnahmen regeln. In der aktuellen Plan-Verordnung haben wir keine Besucherregeln gefunden.
+* **Zelten:** Alpines Biwakieren ist vom Zeltverbot des Kärntner Naturschutzgesetzes und vom Campierverbot in Salzburg ausgenommen, nicht aber vom Nächtigungsverbot in den Kalkalpen. Daneben gelten die allgemeinen Campingregeln des Landes, in Tirol das Campinggesetz ([Zelten](zelten-baeume.html)).
+* **Hunde:** In Salzburg sind Jagd-, Hüte-, Such- und Lawinenhunde im Einsatz ausgenommen, in den Kalkalpen Jagd-, Assistenz-, Polizei-, Hirten-, Herdenschutz- und sonstige Diensthunde. Mehr unter [Hunde](hunde.html) und [Jagen und Fischen](jagd-fischerei.html).
 * **Kalkalpen:** Im Umkreis von 500 m um Fütterungen dürfen Sie von 1. November bis 30. April zwischen 15 und 9 Uhr die Flächen abseits öffentlicher Straßen nicht betreten.
-* **Gesäuse:** Die Ausnahmen für die Naturzone soll der Nationalparkplan regeln. In der aktuellen Plan-Verordnung haben wir keine Besucherregeln gefunden.
+* **Ausnahmen** für Land- und Forstwirtschaft, Jagd, Fischerei, Grundeigentümer und Parkverwaltung stehen in den genannten Bestimmungen. Weitere Ausnahmen bewilligt je nach Land die Landesregierung, die Behörde oder die Nationalparkbehörde.
+* **Strafen:** Die Verordnung Neusiedlersee verweist auf das Naturschutzgesetz ([§ 7](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40006062/LBG40006062.html)); im Wald ist das Forstgesetz eigenständig zu beachten (§ 174 ForstG). Ein Wiener Gericht hat ein Verfahren wegen eines frei herumlaufenden Hundes eingestellt (VGW-001/042/13550/2020), ein oberösterreichisches eine Radfahrt auf einer gesperrten Forststraße bestraft (LVwG-500381/6). Siehe die Module zu [Donau-Auen](AustrianLawLean/Nationalparks/DonauAuen.lean) und [Kalkalpen](AustrianLawLean/Nationalparks/Kalkalpen.lean).
 * **Kärnten, Zelten und Fahren außerhalb der Kernzone:** Dass das Kärntner Naturschutzgesetz dort gilt, ist unsere Auslegung von § 42.
+
+**Quellen je Park**
+
+  * Neusiedler See, Burgenland: [VO § 1](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40006056/LBG40006056.html), [VO § 7](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40006062/LBG40006062.html)
+  * Hohe Tauern, Kärnten: [§ 8](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40012865/LKT40012865.html), [VO § 6](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40006624/LKT40006624.html), [§ 14 NSchG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40011636/LKT40011636.html), [§ 15 NSchG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015748/LKT40015748.html), [§ 17 NSchG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40011638/LKT40011638.html), [VO § 9](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40006627/LKT40006627.html), [VO § 8](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40006626/LKT40006626.html)
+  * Hohe Tauern, Salzburg: [§ 3](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40032133/LSB40032133.html)
+  * Hohe Tauern, Tirol: [§ 7](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI12003416/LTI12003416.html), [§ 3](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI12003412/LTI12003412.html), [§ 9](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI12003418/LTI12003418.html)
+  * Donau-Auen, Niederösterreich: [VO § 2](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40036552/LNO40036552.html), [VO § 5](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40036555/LNO40036555.html), [§ 4](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40027084/LNO40027084.html), [Naturschutzgebiete § 2](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40088817/LNO40088817.html), [§ 11 NSchG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40007765/LNO40007765.html)
+  * Thayatal, Niederösterreich: [VO § 2](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40023254/LNO40023254.html), [§ 4](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40027084/LNO40027084.html), [Naturschutzgebiete § 2](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40088817/LNO40088817.html), [§ 11 NSchG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40007765/LNO40007765.html)
+  * Oö. Kalkalpen, Oberösterreich: [§ 8](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40026999/LOO40026999.html), [§ 9](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40027000/LOO40027000.html)
 
 ## Welche Arten von Schutzgebieten gibt es?
 
@@ -59,7 +77,7 @@ K heißt Kern- oder Naturzone, A heißt Außen- oder Bewahrungszone. Ohne K und 
 | Oberösterreich | Das Gesetz verbietet Eingriffe selbst, mit den Ausnahmen des Gesetzes ([§ 25](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40027017/LOO40027017.html)) | [§ 11](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40026504/LOO40026504.html), [§ 16](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40026508/LOO40026508.html), [§ 24](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025052/LOO40025052.html) | [§ 11 Abs 3](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40026504/LOO40026504.html) | nicht vorgesehen |
 | Salzburg | Das Gesetz verbietet Eingriffe selbst ([§ 19](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40028856/LSB40028856.html), [§ 21](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40000136/LSB40000136.html)) | [§ 16](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40028854/LSB40028854.html), [§ 6](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40028853/LSB40028853.html), [§ 22a](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40028858/LSB40028858.html) | [§ 23](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40019212/LSB40019212.html) | [§ 23a](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40028859/LSB40028859.html) |
 | Steiermark | Die Verordnung des Gebiets bestimmt die Verbote ([§ 7](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40021195/LST40021195.html)) | [§ 8](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40021196/LST40021196.html), [§ 11](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40021199/LST40021199.html), [§ 9](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40021197/LST40021197.html) | [§ 10](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40021198/LST40021198.html) | [§ 1 StBpG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40029746/LST40029746.html) |
-| Tirol | Die Verordnung des Gebiets bestimmt die Verbote ([§ 21](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40035606/LTI40035606.html)) | [§ 10](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40021026/LTI40021026.html), [§ 27](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40021043/LTI40021043.html), [§ 14](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40053218/LTI40053218.html) | [§ 12](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40037154/LTI40037154.html) | nicht vorgesehen |
+| Tirol | Die Verordnung des Gebiets bestimmt die Verbote ([§ 21](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40035606/LTI40035606.html)) | [§ 10](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40021026/LTI40021026.html), [§ 27](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40021043/LTI40021043.html), [§ 14](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40056615/LTI40056615.html) | [§ 12](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40037154/LTI40037154.html) | nicht vorgesehen |
 | Vorarlberg | Die Verordnung des Gebiets bestimmt die Verbote ([§ 26](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40038797/LVB40038797.html)) | [§ 26](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40038797/LVB40038797.html), [§ 28](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40042327/LVB40042327.html), [§ 26a](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40038820/LVB40038820.html) | [§ 27a](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40038821/LVB40038821.html) | [§ 27](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40006408/LVB40006408.html) |
 | Wien | Das Gesetz verbietet Eingriffe selbst ([§ 23](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40009004/LWI40009004.html)) | [§ 24](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40009005/LWI40009005.html), [§ 28](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40009009/LWI40009009.html), [§ 22](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40009002/LWI40009002.html) | nicht vorgesehen | [§ 1 Wiener Biosphärenparkgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40004201/LWI40004201.html) |
 
@@ -73,11 +91,11 @@ Das sind Beispiele für einzelne Gebiete. Für andere Gebiete gelten andere Verb
 |---|---|---|
 | Burgenland: Auwiesen-Zickenbachtal | Aufenthalt und Eingriffe verboten; betreten nur auf markierten Wegen | [§ 3](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40006552/LBG40006552.html), [§ 5](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40006554/LBG40006554.html) |
 | Kärnten: Möchlinger Au | Hunde an die Leine; kein störender Lärm; kein Fahren oder Reiten abseits von Wegen | [§ 3](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40019272/LKT40019272.html) |
-| Oberösterreich: Pesenbachtal | nur die Verbote des Gesetzes, mit den Ausnahmen der Verordnung | [§ 2](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO12000536/LOO12000536.html) |
+| Oberösterreich: Pesenbachtal | jeder Eingriff verboten; erlaubt sind übliche Land- und Forstwirtschaft, Jagd, Fischerei und Anliegerverkehr | [§ 25 NSchG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40027017/LOO40027017.html), [§ 2](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO12000536/LOO12000536.html) |
 | Salzburg: Tennengebirge | keine Kraftfahrzeuge; kein vermeidbarer Lärm; kein Feuer außer bei Brauchtum | [§ 2](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB12005190/LSB12005190.html) |
 | Steiermark: Grüner See (Tragöß) | nichts, was die Natur schädigt oder den Naturgenuss stört; Wassergüte nicht verschlechtern | [§ 3](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40005126/LST40005126.html) |
 | Tirol: Vilsalpsee | keine Kraftfahrzeuge außer auf der Tannheimer Straße; kein erheblicher Lärm; keine neuen Anlagen und Straßen | [§ 3](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40008144/LTI40008144.html) |
-| Vorarlberg: Bangser Ried | nichts pflücken; keine Zelt- und Lagerplätze; Hunde nicht frei laufen lassen | [§ 3](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40006505/LVB40006505.html) |
+| Vorarlberg: Bangser Ried | nichts pflücken; keine Zelt- und Lagerplätze; Hunde nicht frei laufen lassen; ausgewiesene Streuewiesen, Nutzflächen und Brachen von 15. März bis 15. September nicht betreten | [§ 3](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40006505/LVB40006505.html) |
 | Wien: Lainzer Tiergarten | Wege, Lagerwiesen und Spielplätze nicht verlassen; kein Feuer; keine Hunde; kein Rad außer für Kinder unter sechs; nicht baden und campieren | [§ 4](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40014114/LWI40014114.html) |
 
 Die Liste zum Modell: [Beispiele](AustrianLawLean/Schutzgebiete/Beispiele.lean).
@@ -85,17 +103,19 @@ Die Liste zum Modell: [Beispiele](AustrianLawLean/Schutzgebiete/Beispiele.lean).
 ## Alle Naturschutzgebiete im RIS
 
 Die Zahl zählt Verordnungen, in Niederösterreich Gebiete. Eine Verordnung kann mehrere Gebiete nennen. Die Liste zeigt nur, was
-im RIS steht. Verordnungen und Bescheide der Bezirkshauptmannschaften können dort fehlen. Wo keine Gemeinde steht, nennt sie
-der Titel der Verordnung nicht.
+im RIS steht. Verordnungen und Bescheide der Bezirkshauptmannschaften können dort fehlen. Gefunden wird nur, was den Schutz im
+Titel nennt: So fehlt zum Beispiel das Naturschutzgebiet Karwendel in Tirol. Nicht bei jedem Eintrag steht eine Gemeinde.
+In Salzburg sind auch die Verordnungen über ‚Natur- und Europaschutzgebiete‘ dabei.
 
 <details markdown="1">
-<summary>Burgenland (8 Verordnungen)</summary>
+<summary>Burgenland (9 Verordnungen)</summary>
 
 - [Auwiesen - Zickenbachtal](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&Gesetzesnummer=20000490), KG. Eisenhüttl, Rohr und Heugraben
 - [Bachaue Lug](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&Gesetzesnummer=20001385), KG Neuberg
 - [Batthyanyfeld](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&Gesetzesnummer=10000493), KG. Kaisersteinbruch
 - [Donatuskreuz](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&Gesetzesnummer=20001596), Katastralgemeinde Marz
 - [Feuchtmulde Alte Schanze, Parndorf](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&Gesetzesnummer=20001243), Katastralgemeinde Parndorf
+- [Neusiedlersee und Umgebung (Landschaftsschutz- und Teilnaturschutzgebiet)](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&Gesetzesnummer=20000374), Gemeinden um den Neusiedler See
 - [Parndorfer Heide](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&Gesetzesnummer=10000294), KG. Parndorf
 - [Siegendorfer Pußta, Heide und Rochus](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&Gesetzesnummer=20001534), KG Siegendorf
 - [Thenau, Breitenbrunn](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&Gesetzesnummer=20000710), Gemeinde Breitenbrunn
@@ -103,7 +123,7 @@ der Titel der Verordnung nicht.
 </details>
 
 <details markdown="1">
-<summary>Kärnten (42 Verordnungen)</summary>
+<summary>Kärnten (43 Verordnungen)</summary>
 
 - [Auenmoos](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&Gesetzesnummer=20000806)
 - [Bretterich](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&Gesetzesnummer=20000807)
@@ -136,6 +156,7 @@ der Titel der Verordnung nicht.
 - [Mussen (Teilnaturschutzgebiet)](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&Gesetzesnummer=20000831)
 - [Möchlinger Au](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&Gesetzesnummer=20000830), Gemeinden St. Kanzian am Klopeiner See und Gallizien
 - [Ossiacher See-Westbucht](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&Gesetzesnummer=20000832)
+- [Rauth (laut Kurztitel Landschaftsschutzgebiet)](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&Gesetzesnummer=20000898)
 - [Sablatnigmoor bei Eberndorf](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&Gesetzesnummer=20000833)
 - [Spintik-Teiche](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&Gesetzesnummer=20000834)
 - [Strußnigteich und seine Umgebung](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&Gesetzesnummer=20000835)
@@ -233,7 +254,7 @@ der Titel der Verordnung nicht.
 </details>
 
 <details markdown="1">
-<summary>Oberösterreich (119 Verordnungen)</summary>
+<summary>Oberösterreich (120 Verordnungen)</summary>
 
 - [Almauen](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&Gesetzesnummer=20000353), Gemeinden Bad Wimsbach-Neydharting und Steinerkirchen an der Traun
 - [Almsee und seine Umgebung](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&Gesetzesnummer=20001314), Gemeinde Grünau im Almtal
@@ -297,6 +318,7 @@ der Titel der Verordnung nicht.
 - [Moorwiesen](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&Gesetzesnummer=20000121), Gemeinde Waldhausen
 - [Moosalm](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&Gesetzesnummer=20000433), Gemeinde St. Wolfgang
 - [Mösl im Ebenthal](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&Gesetzesnummer=20000933), Gemeinde Rosenau am Hengstpaß
+- [Mühltal](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&Gesetzesnummer=20001011), Altenfelden und Kleinzell
 - [Mündungsbereich der Fuschler-Ache](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&Gesetzesnummer=10000522), Gemeinden St. Lorenz und Mondsee
 - [Nadasdy-Klause](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&Gesetzesnummer=20001286), Gemeinde Altmünster
 - [Neydhartinger Moor](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&Gesetzesnummer=20000352), Gemeinde Bad Wimsbach-Neydharting
@@ -358,27 +380,41 @@ der Titel der Verordnung nicht.
 </details>
 
 <details markdown="1">
-<summary>Salzburg (14 Verordnungen)</summary>
+<summary>Salzburg (28 Verordnungen)</summary>
 
+- [Bürmooser Moor](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20000590), Bürmoos
 - [Egelseen](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000430), Marktgemeinde Mattsee und der Gemeinde Schleedorf
 - [Fuschlsee](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000443), Marktgemeinde Thalgau und der Gemeinden Hof bei Salzburg und Fuschl am See
+- [Gerzkopf](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000372), Annaberg im Lammertal, St. Martin am Tennengebirge, Eben im Pongau und Filzmoos
 - [Hammerauer-Moor](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000444), Stadtgemeinde Salzburg
+- [Kalkhochalpen](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000448), Unken, Lofer, St. Martin bei Lofer, Weißbach bei Lofer, Saalfelden, Maria Alm, Dienten, Mühlbach am Hochkönig, Werfen, Golling und Kuchl
+- [Nordmoor am Mattsee](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20000557), Mattsee
+- [Obertauern-Hundsfeldmoor](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000654), Untertauern und Tweng
 - [Obertrumer See](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000442), Marktgemeinde Mattsee und der Gemeinde Obertrum am See
+- [Oichten-Riede](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000415), Dorfbeuern und Nußdorf am Haunsberg
 - [Paarseen-Schuhflicker-Heukareck](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000634), Marktgemeinden St. Veit im Pongau und Großarl sowie der Gemeinde Dorfgastein
 - [Rosanin](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000446), Gemeinden Thomatal und Ramingstein
+- [Rotmoos-Käfertal](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20000231), Fusch an der Großglocknerstraße
+- [Schwarzbergklamm](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20000442), Unken
+- [Sieben Möser-Gerlosplatte](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000385), Krimml
 - [Sonntagshorn-West](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000413), Gemeinde Unken
+- [Tauglgries](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20000530)
 - [Tennengebirge](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000414), Gemeinden Golling an der Salzach, Scheffau am Tennengebirge, Abtenau, Annaberg im Lammertal, St. Martin am Tennengebirge, Werfenweng, Pfarrwerfen und Werfen
 - [Trumerseen](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000321), Gemeinden Berndorf, Mattsee und Seeham, politischer Bezirk Salzburg-Umgebung
+- [Überlingmoore](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20000395), Tamsweg
 - [Ursprunger Moor](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000447), Gemeinde Elixhausen
 - [Wallersee-Bayrhamer Spitz](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000440), Marktgemeinde Seekirchen am Wallersee
 - [Wallersee-Fischtaginger Spitz](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000439), Marktgemeinde Seekirchen am Wallersee
+- [Wallersee-Wenger Moor](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000441), Neumarkt am Wallersee, Seekirchen am Wallersee und Köstendorf
+- [Weidmoos](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20000443), Lamprechtshausen und St. Georgen bei Salzburg
+- [Winklmoos](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000445), Unken
 - [Wolfgangsee-Blinklingmoos](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000433), Gemeinde Strobl
 - [Zeller See](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000431), Stadtgemeinde Zell am See und der Gemeinde Bruck an der Großglocknerstraße
 
 </details>
 
 <details markdown="1">
-<summary>Steiermark (124 Verordnungen)</summary>
+<summary>Steiermark (130 Verordnungen)</summary>
 
 - [Admont - Ennsauwald Klausner, KG. Aigen bei Admont (Pflanzen- und Tierschutzgebiet)](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000701), Marktgemeinde Admont; Verordnung der Bezirkshauptmannschaft Liezen vom 28. Mai 1986 über die Erklärung des Ennsauwaldes Klausner in Aigen in der Marktgem
 - [Aich u. Pruggern - Friesacher Au (Pflanzen- und Tierschutzgebiet)](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000809)
@@ -402,6 +438,7 @@ der Titel der Verordnung nicht.
 - [ehemaliges Lehmabbaugebiet, KG. Gleisdorf (Pflanzen- und Tierschutzgebiet)](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000693), KG. Gleisdorf
 - [ehemaliges Lehmabbaugebiet, KG. Kalsdorf (Pflanzen- und Tierschutzgebiet)](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000694), KG. Kalsdorf
 - [Eisenerzer Reichenstein - Krumpensee](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000788)
+- [Ennsaltarm Gamperlacke](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000763), KG Liezen und Reitthal
 - [Enzianwiese](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000493), KG. Oberneuberg
 - [Erklärung der ehemaligen Ennsregulierungskonkurrenzgrundstücke zwischen Weißenbach und Aich-Assach zum Naturschutzgebiet](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20001395)
 - [Erklärung des Pichlermooses in der Gemeinde Gaal zum Naturschutzgebiet Nr. 6](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20001397), Gemeinde Gaal
@@ -441,7 +478,9 @@ der Titel der Verordnung nicht.
 - [Krainer Tollkrauts](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000754), Gemeinde Dürnstein in Steiermark
 - [Krakauhintermühlen, Krakaudorf und Schöder](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000699), Gemeinden Krakauhintermühlen, Krakaudorf und Schöder
 - [Köflach - Zigöllerkogel, KG. Gradenberg (Pflanzen- und Tierschutzgebiet)](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000703), Gemeinde Köflach
+- [Krottendorfer Kainachinsel](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000678), KG Gaisfeld
 - [Langenwang - Augebiet Schwöbing, KG. Langenwang-Schwöbing und Feistritzberg (Pflanzen- und Tierschutzgebiet)](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000696), Marktgemeinden Krieglach und Langenwang
+- [Lannach-Kettischgründe](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000663), Lannach
 - [Latschen-Hochmoor](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000585), Gemeinde Fladnitz an der Teichalm
 - [Lebring-St.Margarethen - Gralla, Bachsdorf-Murbrücke bis Murkraftwerk Gralla (Vogelschutzgebiet)](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000744)
 - [Leibnitz-Seggauberg - Altarm der Sulm und Auwald, KG. Altenmarkt und Seggauberg (Pflanzen- und Tierschutzgebiet)](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000676), Gemeinden Leibnitz und Seggauberg
@@ -454,6 +493,7 @@ der Titel der Verordnung nicht.
 - [Naßköhr](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000791)
 - [Neusiedlerofen](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000494), KG. Lassing Sonnseite
 - [Niedermoor in Haselsdorf-Tobelbad, KG. Haselsdorf (Pflanzen- und Tierschutzgebiet)](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000486), KG. Haselsdorf, Gemeinde Haselsdorf-Tobelbad
+- [Ödensee](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000664)
 - [Oppenberg - Oppenberger Moos](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000811)
 - [Osterwitz - Moor auf der See-Eben (Pflanzenschutzgebiet)](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000824)
 - [Ostteil des Toten Gebirges](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000665)
@@ -470,6 +510,7 @@ der Titel der Verordnung nicht.
 - [Raabau-Leitersdorf - Altarm der Raab, KG. Raabau und Leitersdorf (Pflanzen- und Tierschutzgebiet)](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000759), Gemeinden Raabau und Leitersdorf i. R.
 - [Raabklamm](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000792)
 - [Ramsau, nordwestlicher Teil der Gemeinde (Bestandschutzgebiet für Pflanzen)](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000790), Gemeinde Ramsau am Dachstein
+- [Ramsauer Torf](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000748), KG Leithen
 - [Rassach - Auwaldrest in der KG. Herbersdorf (Pflanzenschutzgebiet)](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000697), KG. Herbersdorf
 - [Rottenmann - Teile des Edlacher Moores, KG Edlach](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000813), KG Edlach
 - [Schachblumenwiesen in der Gemeinde Großsteinbach](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20001776), Gemeinde Großsteinbach
@@ -488,6 +529,7 @@ der Titel der Verordnung nicht.
 - [Thal - Feuchtbiotop in Thal-Eben (Pflanzen- und Tierschutzgebiet)](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000661)
 - [Tragöß - Feuchtbiotop zwischen Pichl-Großdorf und Tragöß-Oberort](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000698)
 - [Triebendorf - Murinsel Triebendorf (Pflanzen- und Tierschutzgebiet)](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000755)
+- [Trockenwiese im Klein-Kleingraben](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000677), KG Eichberg (Eichberg-Trautenburg)
 - [Unterpremstätten - ehemaliges Lehmabbaugelände (Pflanzen- und Tierschutzgebiet)](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000521), Marktgemeinde Unterpremstätten
 - [Unterschutzstellung von Teilen der Grste Nr. 948/1, 950/1, 948/4, KG Wenisbuch zum Naturschutzgebiet](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20001396), KG Wenisbuch, Am Josefbach
 - [Vogelschutzgebiet Weinzödl](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20001392)
@@ -508,10 +550,11 @@ der Titel der Verordnung nicht.
 </details>
 
 <details markdown="1">
-<summary>Tirol (18 Verordnungen)</summary>
+<summary>Tirol (19 Verordnungen)</summary>
 
 - [Afrigal und Festlegung der Erhaltungsziele für das Natura 2000-Gebiet Afrigal](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrT&Gesetzesnummer=20000442)
 - [Antelsberg](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrT&Gesetzesnummer=20000231), Gemeinde Tarrenz
+- [Arnspitze](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrT&Gesetzesnummer=20000773), Scharnitz und Leutasch
 - [Egelsee, Erklärung zum Naturschutzgebiet, Festlegung von Erhaltungszielen für das Natura 2000-Gebiet](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrT&Gesetzesnummer=20000724)
 - [Engelswand](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrT&Gesetzesnummer=20000400), Gemeinde Umhausen
 - [Fließer Sonnenhänge](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrT&Gesetzesnummer=20000134)

@@ -19,7 +19,7 @@ Nationalparkgesetz, § 6 Wr. Nationalparkgesetz, §§ 7 bis 9 Oö. NPG, § 8 Ges
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Nationalparks aller Länder im Überblick (Übersichtsseite) | `zeile_hund`, `hund_leine_kern`
+-- Modultabelle: Nationalparks aller Länder im Überblick (Übersichtsseite) | `zeile_hund`, `zeilen_gebunden`
 
 set_option autoImplicit false
 
@@ -74,10 +74,17 @@ theorem hund_leine_kern (z : Zeile) :
       wert z .kern .hund = .erheblich ∨ wert z .kern .hund = .zielwidrig := by
   cases z <;> decide
 
-/-- **Satz:** Kein Gesetz und keine Zeile nennt Zelten oder Feuer als erlaubt (keine Werte, die eine Erlaubnis sagen). -/
-theorem zelten_feuer_nirgends_frei (z : Zeile) (zone : Zone) :
-    wert z zone .zelten ≠ .betretenErlaubt ∧ wert z zone .zelten ≠ .wandernGestattet ∧
-      wert z zone .feuer ≠ .betretenErlaubt ∧ wert z zone .feuer ≠ .wandernGestattet := by
-  cases z <;> cases zone <;> decide
+/-- **Satz:** Jede der neun Zeilen ist an ihr Nationalpark-Modul gebunden: Die Werte für Wege und Zelten in der Außenzone. -/
+theorem zeilen_gebunden :
+    (wert .neusiedlerSee .aussen .wege, wert .neusiedlerSee .aussen .zelten) = (.nurMarkierteWege, .zeltenLagernVerboten) ∧
+    (wert .hoheTauernKtn .aussen .wege, wert .hoheTauernKtn .aussen .zelten) = (.nichtGenannt, .ausserhalbPlaetze) ∧
+    (wert .hoheTauernSbg .aussen .wege, wert .hoheTauernSbg .aussen .zelten) = (.wandernNichtErfasst, .ausserhalbPlaetze) ∧
+    (wert .hoheTauernTir .aussen .wege, wert .hoheTauernTir .aussen .zelten) = (.nichtGenannt, .nurMitBewilligung) ∧
+    (wert .donauAuenNoe .aussen .wege, wert .donauAuenNoe .aussen .zelten) = (.betretenErlaubt, .imWaldZustimmung) ∧
+    (wert .donauAuenWien .aussen .wege, wert .donauAuenWien .aussen .zelten) = (.nurGekennzeichnet, .nichtGenanntEingriff) ∧
+    (wert .thayatal .aussen .wege, wert .thayatal .aussen .zelten) = (.nsgWege, .imWaldZustimmung) ∧
+    (wert .kalkalpen .aussen .wege, wert .kalkalpen .aussen .zelten) = (.wandernNachPlan, .nurVorgesehen) ∧
+    (wert .gesaeuse .aussen .wege, wert .gesaeuse .aussen .zelten) = (.wandernGestattet, .zielwidrig) := by
+  decide
 
 end AustrianLawLean.Schutzgebiete.Uebersicht

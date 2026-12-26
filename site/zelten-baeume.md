@@ -10,7 +10,7 @@ und oft erst Ihre Gemeinde. Strafhöhen und Abgaben stehen hier nicht. Verhalten
 
 ## Zelten und Schlafen im Wohnmobil außerhalb von Campingplätzen
 
-Gemeint ist ein Grundstück in der freien Landschaft, außerhalb von Gärten ([Modell](AustrianLawLean/Draussen/Uebersicht.lean)). Schutzgebiete haben oft zusätzliche Verbote.
+Gemeint ist ein Grundstück in der freien Landschaft, außerhalb von Gärten ([Modell](AustrianLawLean/Draussen/Uebersicht.lean)). Schutzgebiete haben oft zusätzliche Verbote ([Nationalparks und Schutzgebiete](schutzgebiete.html)).
 
 | Land | Zelt | Wohnmobil, Wohnwagen | Schlafen im Auto | Erlaubnis oder Garten | Gesetz und Modell |
 |---|---|---|---|---|---|

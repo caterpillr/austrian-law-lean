@@ -1,3 +1,4 @@
+import AustrianLawLean.KtnNSG.Draussen
 import AustrianLawLean.Nationalparks.Begriffe
 
 /-!
@@ -27,6 +28,7 @@ Nicht recherchiert: Das Modul gibt nur den Wortlaut der genannten Bestimmungen w
 
 * Ausnahmen für Land- und Forstwirtschaft, Jagd, Fischerei und herkömmliches Bergsteigen (§ 6 Abs 4).
 * Winterruhezonen (Verordnung § 6 Abs 3) und Sonderschutzgebiete (§§ 8, 9 der Verordnung).
+* Flugverbote (§ 6 Abs 3 lit b bis d), die kein eigenes Thema sind.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -53,7 +55,7 @@ def aussen : Thema → Wert
   | .wege => .nichtGenannt
   | .hund => .nichtGenannt
   | .zelten => .ausserhalbPlaetze
-  | .feuer => .nichtGenannt
+  | .feuer => .imWaldFeuerVerbot
   | .pflanzen => .mutwillig
   | .rad => .alpinNurStrassen
 
@@ -62,7 +64,15 @@ def regel : Zone → Thema → Wert
   | .kern => kern
   | .aussen => aussen
 
-/-- **Kernzone:** Hunde dürfen nicht frei laufen. -/
-theorem hund_kern_nicht_frei : regel .kern .hund = .nichtFreilaufend := rfl
+/-- **Kernzone:** Hunde dürfen nicht frei laufen; für die Außenzone nennen die gelesenen Bestimmungen Hunde nicht. -/
+theorem hund_kern_nicht_frei : regel .kern .hund = .nichtFreilaufend ∧ regel .aussen .hund = .nichtGenannt := ⟨rfl, rfl⟩
+
+/-- Ein Platz in freier Landschaft, ohne Garten, außerhalb eines Campingplatzes. -/
+def freieLandschaft : AustrianLawLean.Draussen.Ort := ⟨true, false, false, .nein, .nein, true, false, .nein⟩
+
+/-- **Satz:** Die Zelt-Zelle beider Zonen entspricht § 15 Abs 1 K-NSG, wie ihn `KtnNSG.Draussen` modelliert. -/
+theorem zelten_wie_ktnnsg (z : Zone) :
+    AustrianLawLean.KtnNSG.Draussen.verboten .zelt freieLandschaft = .ja ∧ regel z .zelten = .ausserhalbPlaetze := by
+  cases z <;> exact ⟨by decide, rfl⟩
 
 end AustrianLawLean.Nationalparks.HoheTauernKtn

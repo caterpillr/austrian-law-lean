@@ -178,3 +178,38 @@ K1: 2, K2: 9, K3: 3, K4: 5.
 | B19 | K4 | Pesenbachtal-Zelle, Gemeinden |
 
 **Urteil: nicht reif.**
+
+## Erledigung
+
+| Nr | Erledigung |
+|---|---|
+| B1 | Verordnung Neusiedlersee gelesen und ins Modul aufgenommen: Zelten und Lagern verboten (nur im Gebiet des § 1, nicht im ganzen Park), Schilfsperre; Hunde, Feuer, Rad: verboten, was die Schutzziele gefährdet. Bei den anderen Parks: Donau-Auen NÖ und Thayatal sind in Teilen auch Naturschutzgebiet (§ 4 Abs 3 NÖ NPG), jetzt in Zellen und Punkt genannt; in Salzburg Sonderschutzgebiete; Wien Europaschutzgebiet (nicht auf Besucherregeln gelesen); in den Kalkalpen keines gefunden. |
+| B2 | Ausschluss nach Land und Nummer, Zusatzsuchen; 450 statt 426 Einträge; Trefferliste im Repo, der Test verlangt Eintrag oder Grund. ‚Rauth‘ (Titel nennt ein Naturschutzgebiet) ist jetzt gelistet. |
+| B3 | Punkt zum Feuer im Wald und zu Reiten und Forststraßen; Zellen nennen das Waldverbot. |
+| B4 | Punkt Drohnen (NÖ, Kärnten, Salzburg ab 2027, Lainzer Tiergarten, Möchlinger Au) mit Verweis aufs Luftfahrtrecht. |
+| B5 | Salzburg: Fassung ab 1. 1. 2027 gelesen, Modul mit Stichtag, Links dorthin; § 14 TNSchG ebenso auf die Fassung ab 2027. Die alten Einträge in `stand/` führen die neuen Nummern unter `bekannt`. |
+| B6 | Allgemeiner Satz zu geschützten Arten; Tirol: Naturschutzgesetz in der Zelle; Tiroler Kernzone beim Zelten mit Campinggesetz. |
+| B7 | Kalkalpen: ‚Übernachten und Campieren‘; Feuerstellen nur mit Zustimmung, sonst verboten. |
+| B8 | Gesäuse: Rad mit Waldzustimmung, Pilze mit Mengengrenze im Wald. |
+| B9 | Punkt Sonderschutzgebiete samt Pasterze und Gamsgrube; Zelle Salzburg mit Vorbehalt. |
+| B10 | Satz ohne Beträge. Belegt nur die Verordnung Neusiedlersee § 7 und § 174 ForstG; die Strafbestimmungen der Nationalparkgesetze sind nicht gelesen. |
+| B11 | Betretungsverbot der Streuewiesen, Nutzflächen und Brachen in Modul und Zelle. |
+| B12 | Köpfe, Übersichtsmodul, Fundstellen wörtlich, Betretungsverbot NÖ, Fragen, Beispielzellen und Trefferliste gebunden. Die fünf Änderungen des Berichts und drei weitere an einer Kopie probiert: alle rot. |
+| B13 | Ein Satz über alle neun Zeilen (`zeilen_gebunden`), leerer Satz gestrichen, `zelten_wie_ktnnsg` ruft `KtnNSG.Draussen` auf. **Offen:** `@key`/`@nicht-modelliert` fehlen in den Nationalpark-Modulen; die Prüfung verlangt den Volltext jedes genannten Paragrafen im Zwischenspeicher, der nicht vorliegt. |
+| B14 | Beide Entscheidungen im Volltext gelesen, in Donau-Auen (samt Spruch) und Kalkalpen zitiert. |
+| B15 | ‚Kern:‘ und ‚Außen:‘. |
+| B16 | Fragengruppe 3. |
+| B17 | Verweise von `zelten-baeume`, `hunde`, `jagd-fischerei` hierher und zurück. |
+| B18 | Hunde-Ausnahmen der Kalkalpen nach dem Wortlaut der Verordnung. |
+| B19 | Pesenbachtal mit dem Inhalt (§ 25 Oö. NSchG, § 2 der Verordnung). **Offen:** Gemeinden in der Kärntner Liste; sie stehen nicht im Titel und wurden nicht je Verordnung nachgelesen. |
+
+Aus ‚Fehlendes‘: je ein Punkt zu Baden und Booten, Klettern und Reiten; ein Satz, wer Ausnahmen bewilligt; je Zelle höchstens zwei
+Links, die übrigen unter ‚Quellen je Park‘.
+
+Die Hashes der neuen Einträge in `stand/` aus Textfassungen wurden mit derselben Normalisierung berechnet, die an 65 vorhandenen
+Hashes geprüft ist.
+
+**Mutation** (`tools/mutiere.py -j 1`): Regelfunktionen der Nationalpark-Module nach zwei ergänzten Sätzen alle getötet, außer
+sechs Feldern von `freieLandschaft`, die § 15 K-NSG nicht liest (gleichwertig). Verbotslisten in `Beispiele.lean`: 34 Überlebende,
+etwa ein ausgetauschtes Verbot in der Liste Burgenland; reine Daten, der Seitentest bindet sie wörtlich und an die Zellen. Die
+Zuordnung in `Uebersicht.wert` mutiert das Werkzeug nicht; sie binden `zeilen_gebunden` und der Seitentest.

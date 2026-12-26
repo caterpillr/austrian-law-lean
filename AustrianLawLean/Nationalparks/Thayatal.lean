@@ -15,7 +15,8 @@ Nicht recherchiert: Das Modul gibt nur den Wortlaut der genannten Bestimmungen w
 
 ## Befunde
 
-* **Befund:** Die Außenzone der Verordnung regelt für Besucher nichts, nur Bauwerke.
+* **Befund:** Die Außenzone der Verordnung regelt für Besucher nichts, nur Bauwerke. Das Thayatal ist aber in Teilen auch
+  Naturschutzgebiet, dessen Regeln weiter gelten, soweit sie strenger sind (§ 4 Abs 3 des Gesetzes, `aussen_nicht_frei`).
 
 ## Nicht modelliert
 
@@ -43,12 +44,12 @@ def kern : Thema → Wert
 
 /-- Außen- oder Bewahrungszone. -/
 def aussen : Thema → Wert
-  | .wege => .nichtGenannt
+  | .wege => .nsgWege
   | .hund => .nichtGenannt
-  | .zelten => .nichtGenannt
-  | .feuer => .nichtGenannt
-  | .pflanzen => .nichtGenannt
-  | .rad => .nichtGenannt
+  | .zelten => .imWaldZustimmung
+  | .feuer => .imWaldFeuerVerbot
+  | .pflanzen => .artenschutzNsg
+  | .rad => .imWaldZustimmung
 
 /-- Beide Zonen. -/
 def regel : Zone → Thema → Wert
@@ -57,5 +58,9 @@ def regel : Zone → Thema → Wert
 
 /-- **Naturzone:** Hunde nur angeleint auf den Besucherwegen. -/
 theorem naturzone_hund_leine : regel .kern .hund = .leine := rfl
+
+/-- **Satz:** In der Außenzone steht bei keinem Thema außer Hunden bloß ‚keine eigene Regel gefunden‘. -/
+theorem aussen_nicht_frei (t : Thema) : regel .aussen t = .nichtGenannt ↔ t = .hund := by
+  cases t <;> decide
 
 end AustrianLawLean.Nationalparks.Thayatal

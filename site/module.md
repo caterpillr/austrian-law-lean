@@ -3215,7 +3215,7 @@
 | [`SchUGBKV/Dauer.lean`](AustrianLawLean/SchUGBKV/Dauer.lean) | §§ 5 Abs 1 Z 3, 28 Abs 1, 31, 32 Abs 1 SchUG-BKV (Höchstdauer, Wiederholung, erneute Aufnahme) | `hoechstdauer_grenze`, `schugbkv_hoechstdauer_monoton`, `erneuteAufnahme_stichtage` |
 | [`Schutzgebiete/Beispiele.lean`](AustrianLawLean/Schutzgebiete/Beispiele.lean) | Verbote je eines Naturschutzgebiets je Land | `hund_drei_arten` |
 | [`Schutzgebiete/Formen.lean`](AustrianLawLean/Schutzgebiete/Formen.lean) | Schutzgebiets-Formen und Naturschutzgebiets-Grundregel aller neun Länder | `gesetz_verbietet_genau`, `ruhegebiet_nur_tirol` |
-| [`Schutzgebiete/Uebersicht.lean`](AustrianLawLean/Schutzgebiete/Uebersicht.lean) | Nationalparks aller Länder im Überblick (Übersichtsseite) | `zeile_hund`, `hund_leine_kern` |
+| [`Schutzgebiete/Uebersicht.lean`](AustrianLawLean/Schutzgebiete/Uebersicht.lean) | Nationalparks aller Länder im Überblick (Übersichtsseite) | `zeile_hund`, `zeilen_gebunden` |
 | [`SchVG/Bund.lean`](AustrianLawLean/SchVG/Bund.lean) | §§ 21 bis 28 SchVG (Bundes- und Zentrallehranstaltenschülervertretung) | `bundesgroesse`, `stellvertreter_antrag_unerreichbar`, `wahlen_nach_einer_stunde` |
 | [`SchVG/Landesvertretung.lean`](AustrianLawLean/SchVG/Landesvertretung.lean) | §§ 6, 7, 9 SchVG (Landesschülervertretung, Wahlfristen, Funktionsende) | `zulaessige_zahlen`, `schvg_verstaendigung_grenze`, `auflage_lesarten_verschieden` |
 | [`SchVG/Sitzungen.lean`](AustrianLawLean/SchVG/Sitzungen.lean) | §§ 4, 30, 30a, 33 und 34 Abs 2 SchVG (Antwortfrist, Sitzungen, Schülerparlament, Beschlüsse) | `ausschuss_ohne_erleichterung`, `nach_einer_stunde_lesarten`, `erste_sitzung_2026` |

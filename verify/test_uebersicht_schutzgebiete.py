@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Prüft die Übersichtsseite „Nationalparks und Schutzgebiete“ (`site/schutzgebiete.md`) gegen die Lean-Module.
 
+* Tabellenköpfe: wörtlich (`SOLL_KOEPFE`); das Übersichtsmodul muss jede Zeile an ihr Modul binden (`SOLL_MODUL`).
+* Länder-Fundstellen und das Betretungsverbot in Niederösterreich: wörtlich aus `Schutzgebiete/Formen.lean`.
+* Fragen: Aussagen der Sätze wörtlich (`SOLL_FRAGEN`). Jede Beispielzelle muss die Verbote der Liste nennen (`WORT_VERBOT`).
+* Liste: jeder Treffer der Titelsuche (`verify/naturschutzgebiete_treffer.json`, ohne Netz) ist gelistet oder mit Grund ausgeschlossen.
 * Nationalpark-Tabelle: jede Zelle wird aus den Werten der Module neu gebildet (Wortfassung `WORT`); die Werte selbst
   stehen zusätzlich wörtlich in `SOLL_WERTE`, damit auch eine Änderung im Modul auffällt.
 * Länder-Tabelle: jeder verlinkte Paragraf muss zum Modul `Schutzgebiete/Formen.lean` passen.
@@ -18,6 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SEITE = ROOT / "site/schutzgebiete.md"
+TREFFER = ROOT / "verify/naturschutzgebiete_treffer.json"
 DATEN = ROOT / "site/naturschutzgebiete.json"
 MODULE = ROOT / "AustrianLawLean"
 LAENDER = ["Burgenland", "Kärnten", "Niederösterreich", "Oberösterreich", "Salzburg", "Steiermark", "Tirol",
@@ -27,57 +32,66 @@ THEMEN = ["wege", "hund", "zelten", "feuer", "pflanzen", "rad"]
 WORT = {
     "betretenVerboten": "Betreten verboten", "nurMarkierteWege": "nur auf markierten Wegen",
     "nurBesucherwege": "nur auf den Besucherwegen", "nurGekennzeichnet": "nur auf gekennzeichneten Wegen",
-    "betretenErlaubt": "Betreten zur Erholung erlaubt",
-    "wandernNichtErfasst": "herkömmliches Wandern fällt nicht unter das Gesetz",
+    "betretenErlaubt": "Betreten zur Erholung erlaubt; im Naturschutzgebiet nur auf bezeichneten Wegen",
+    "wandernNichtErfasst": "herkömmliches Wandern fällt nicht unter das Gesetz, außer Sonderschutzgebiete bestimmen anderes",
     "wandernNachPlan": "Wandern nach dem Besucherlenkungsplan", "wandernGestattet": "Wandern gestattet",
     "leine": "an die Leine", "nichtFreilaufend": "nicht frei laufen lassen",
     "ausserhalbPlaetze": "außerhalb bewilligter Plätze verboten",
     "nurMitBewilligung": "außerhalb von Campingplätzen nur mit Bewilligung",
-    "nurVorgesehen": "nur auf gekennzeichneten Plätzen", "nurFeuerstellen": "nur auf bewilligten Feuerstellen",
-    "feuerstellenEinvernehmen": "Feuerstellen nur im Einvernehmen mit der Nationalparkgesellschaft",
+    "nurVorgesehen": "Übernachten und Campieren nur auf gekennzeichneten Plätzen", "nurFeuerstellen": "nur auf bewilligten Feuerstellen",
+    "feuerstellenEinvernehmen": "Feuerstellen nur mit Zustimmung der Nationalparkgesellschaft, sonst verboten",
     "verboten": "verboten", "jederEingriff": "jeder Eingriff verboten",
     "nichtGenanntEingriff": "nicht genannt, jeder Eingriff verboten",
     "erheblich": "erhebliche oder nachhaltige Beeinträchtigung verboten",
     "gefaehrdend": "verboten, was die Schutzziele gefährdet", "zielwidrig": "verboten, was den Schutzzielen widerspricht",
     "mutwillig": "mutwilliges Beschädigen verboten",
     "verbotenAusserEigenbedarf": "verboten, außer Pilze und Beeren für den Eigenbedarf",
-    "pilzeBeeren": "Pilze und Beeren sammeln gestattet, sonst verboten, was den Schutzzielen widerspricht",
+    "pilzeBeeren": "Pilze und Beeren sammeln gestattet (im Wald höchstens 2 kg Pilze am Tag), sonst verboten, was den Schutzzielen widerspricht",
     "alpinNurStrassen": "in der Alpinregion nur auf Straßen und Wegen",
     "nichtAbseits": "nicht abseits von Straßen und Radwegen", "nurFahrwege": "nur auf dafür bestimmten Fahrwegen",
-    "fahrzeugeVerboten": "Fahrzeuge verboten", "abseitsGestattet": "auch abseits von Straßen gestattet",
-    "nichtGenannt": "nicht geregelt",
+    "fahrzeugeVerboten": "Fahrzeuge verboten", "abseitsGestattet": "das Gesetz gestattet es auch abseits von Straßen; im Wald nur mit Zustimmung",
+    "nichtGenannt": "keine eigene Regel gefunden",
+    "zeltenLagernVerboten": "Zelten und Lagern verboten (Verordnung Neusiedlersee, nicht im ganzen Park)",
+    "imWaldZustimmung": "keine eigene Regel gefunden; im Wald nur mit Zustimmung",
+    "imWaldFeuerVerbot": "keine eigene Regel gefunden; im Wald verboten",
+    "imWaldSchonen": "keine eigene Regel gefunden; im Wald keine Bäume und Sträucher beschädigen, höchstens 2 kg Pilze am Tag",
+    "artenschutz": "keine eigene Regel gefunden; geschützte Arten bleiben geschützt",
+    "artenschutzNsg": "geschützte Arten bleiben geschützt; im Naturschutzgebiet jeder Eingriff verboten",
+    "nsgWege": "keine eigene Regel gefunden; im Naturschutzgebiet nur auf bezeichneten Wegen",
+    "erheblichUndCampingG": "erhebliche oder nachhaltige Beeinträchtigung verboten; außerhalb von Campingplätzen gilt auch das Campinggesetz",
 }
 
 # (Park, Land, Modul, Kern-Funktion, Außen-Funktion, RIS-Nummern, Werte Kern, Werte Außen)
 ZEILEN = [
-    ("Neusiedler See", "Burgenland", "NeusiedlerSee", "kern", "aussen", "LBG40029135",
+    ("Neusiedler See", "Burgenland", "NeusiedlerSee", "kern", "aussen", "LBG40029135 LBG40006057 LBG40006056 LBG40006062",
      "betretenVerboten betretenVerboten betretenVerboten betretenVerboten betretenVerboten betretenVerboten",
-     "nurMarkierteWege nichtGenannt nichtGenannt nichtGenannt gefaehrdend nichtGenannt"),
+     "nurMarkierteWege gefaehrdend zeltenLagernVerboten gefaehrdend gefaehrdend gefaehrdend"),
     ("Hohe Tauern", "Kärnten", "HoheTauernKtn", "kern", "aussen",
-     "LKT40012863 LKT40012865 LKT40019763 LKT40006624 LKT40011636 LKT40015748 LKT40011638",
+     "LKT40012863 LKT40019763 LKT40012865 LKT40006624 LKT40011636 LKT40015748 LKT40011638 LKT40006627 LKT40006626",
      "nichtGenannt nichtFreilaufend ausserhalbPlaetze nichtGenanntEingriff jederEingriff fahrzeugeVerboten",
-     "nichtGenannt nichtGenannt ausserhalbPlaetze nichtGenannt mutwillig alpinNurStrassen"),
-    ("Hohe Tauern", "Salzburg", "HoheTauernSbg", "kern", "aussen", "LSB40026404 LSB40016698 LSB40026405",
+     "nichtGenannt nichtGenannt ausserhalbPlaetze imWaldFeuerVerbot mutwillig alpinNurStrassen"),
+    ("Hohe Tauern", "Salzburg", "HoheTauernSbg", "kern", "aussen", "LSB40032135 LSB40032136 LSB40032133",
      "wandernNichtErfasst leine ausserhalbPlaetze nurFeuerstellen jederEingriff nichtGenanntEingriff",
-     "wandernNichtErfasst leine ausserhalbPlaetze nurFeuerstellen nichtGenannt nichtGenannt"),
-    ("Hohe Tauern", "Tirol", "HoheTauernTir", "kern", "aussen", "LTI40037364 LTI12003416 LTI12003417",
-     "nichtGenannt erheblich erheblich erheblich erheblich nurFahrwege",
-     "nichtGenannt nichtGenannt nurMitBewilligung nichtGenannt nichtGenannt nurFahrwege"),
+     "wandernNichtErfasst leine ausserhalbPlaetze nurFeuerstellen imWaldSchonen imWaldZustimmung"),
+    ("Hohe Tauern", "Tirol", "HoheTauernTir", "kern", "aussen", "LTI40037364 LTI12003417 LTI12003416 LTI12003412 LTI12003418",
+     "nichtGenannt erheblich erheblichUndCampingG erheblich erheblich nurFahrwege",
+     "nichtGenannt nichtGenannt nurMitBewilligung imWaldFeuerVerbot artenschutz nurFahrwege"),
     ("Donau-Auen", "Niederösterreich", "DonauAuen", "noeKern", "noeAussen",
-     "LNO40027085 LNO40027086 LNO40036552 LNO40036555",
+     "LNO40027085 LNO40027086 LNO40036552 LNO40036555 LNO40027084 LNO40088817 LNO40007765",
      "nurBesucherwege leine nichtGenanntEingriff nichtGenanntEingriff jederEingriff nichtGenanntEingriff",
-     "betretenErlaubt nichtGenannt nichtGenannt nichtGenannt nichtGenannt nurGekennzeichnet"),
+     "betretenErlaubt nichtGenannt imWaldZustimmung imWaldFeuerVerbot artenschutzNsg nurGekennzeichnet"),
     ("Donau-Auen", "Wien", "DonauAuen", "wien", "wien", "LWI40013528",
      "nurGekennzeichnet leine nichtGenanntEingriff nichtGenanntEingriff jederEingriff nurGekennzeichnet",
      "nurGekennzeichnet leine nichtGenanntEingriff nichtGenanntEingriff jederEingriff nurGekennzeichnet"),
-    ("Thayatal", "Niederösterreich", "Thayatal", "kern", "aussen", "LNO40027085 LNO40027086 LNO40023254",
+    ("Thayatal", "Niederösterreich", "Thayatal", "kern", "aussen",
+     "LNO40027085 LNO40027086 LNO40023254 LNO40027084 LNO40088817 LNO40007765",
      "nurBesucherwege leine nichtGenanntEingriff nichtGenanntEingriff jederEingriff nichtGenanntEingriff",
-     "nichtGenannt nichtGenannt nichtGenannt nichtGenannt nichtGenannt nichtGenannt"),
+     "nsgWege nichtGenannt imWaldZustimmung imWaldFeuerVerbot artenschutzNsg imWaldZustimmung"),
     ("Oö. Kalkalpen", "Oberösterreich", "Kalkalpen", "kern", "aussen",
-     "LOO40002300 LOO40026999 LOO40027000 LOO40026700",
+     "LOO40026700 LOO40002300 LOO40026999 LOO40027000",
      "wandernNachPlan leine nurVorgesehen feuerstellenEinvernehmen verboten nichtAbseits",
      "wandernNachPlan leine nurVorgesehen feuerstellenEinvernehmen verbotenAusserEigenbedarf nichtAbseits"),
-    ("Gesäuse", "Steiermark", "Gesaeuse", "kern", "aussen", "LST40015332",
+    ("Gesäuse", "Steiermark", "Gesaeuse", "kern", "aussen", "LST40015332 LST40021238",
      "zielwidrig zielwidrig zielwidrig zielwidrig pilzeBeeren zielwidrig",
      "wandernGestattet zielwidrig zielwidrig zielwidrig pilzeBeeren abseitsGestattet"),
 ]
@@ -90,7 +104,7 @@ SOLL_VERBOTE = {
     "salzburg": "kraftfahrzeuge laerm feuer",
     "steiermark": "naturschaedigend wasserguete",
     "tirol": "kraftfahrzeuge laerm neueAnlagen",
-    "vorarlberg": "pflanzen zelten hundeNichtFrei",
+    "vorarlberg": "pflanzen zelten hundeNichtFrei streuewiesenBetreten",
     "wien": "wegeNichtVerlassen feuer keineHunde rad badenCampieren",
 }
 
@@ -98,11 +112,118 @@ SOLL_VERBOTE = {
 FORM_SPALTEN = [["naturschutzgebiet"], ["landschaftsschutzgebiet", "naturdenkmal", "europaschutzgebiet"], ["naturpark"],
                 ["biosphaerenpark"]]
 
-SOLL_ZEILEN = ["189ed776a812", "556d6b73e1d3", "f638f81bcef4", "cf95f4d8ae78", "5596ff97f74e", "6cc5a9855975", "d2fca01ea003", "ef2af42751fc", "be52ed07a5b1", "e6023656cc93", "1dec34e448db", "e7cfdb4b28c3", "8cd4497fd308", "ca36d7854355", "3a869cc5b342", "d2b601ce1cd8", "638451c52c2f", "9fb27c42b473", "9daa8da4623d", "37fd948c74ba", "da26a8f8d07a", "a3f1c75fec6e", "e8bd84fb933c", "6e3dfc17a472", "5a7be631d623", "65e6bd7d316c"]
-SOLL_REST = "e45b212eec02"
-SOLL_DATEN = "9c86b98e3a14"
-SOLL_ANZAHL = {"Burgenland": 8, "Kärnten": 42, "Niederösterreich": 76, "Oberösterreich": 119, "Salzburg": 14,
-               "Steiermark": 124, "Tirol": 18, "Vorarlberg": 24, "Wien": 1}
+
+SOLL_KOEPFE = [
+    "| Nationalpark | Wege | Hunde | Zelten und Feuer | Pflücken | Rad |",
+    "| Land | Naturschutzgebiet: Wer verbietet? | Landschaftsschutz, Naturdenkmal, Europaschutz | Naturpark | Biosphärenpark |",
+    "| Land, Gebiet | Zum Beispiel verboten | Verordnung |",
+]
+
+# Übersichtsmodul: welches Nationalpark-Modul welche Zeile liefert
+SOLL_MODUL = {'neusiedlerSee': 'NeusiedlerSee.regel',
+ 'hoheTauernKtn': 'HoheTauernKtn.regel',
+ 'hoheTauernSbg': 'HoheTauernSbg.regel',
+ 'hoheTauernTir': 'HoheTauernTir.regel',
+ 'donauAuenNoe': 'DonauAuen.noe',
+ 'donauAuenWien': 'DonauAuen.wien',
+ 'thayatal': 'Thayatal.regel',
+ 'kalkalpen': 'Kalkalpen.regel',
+ 'gesaeuse': 'Gesaeuse.regel'}
+
+# Schutzgebiete/Formen.lean: jede Fundstelle wörtlich
+SOLL_FUNDSTELLEN = {'burgenland.naturschutzgebiet': '§ 21 Bgld. NG',
+ 'burgenland.landschaftsschutzgebiet': '§ 23 Bgld. NG',
+ 'burgenland.naturdenkmal': '§ 27 Bgld. NG',
+ 'burgenland.europaschutzgebiet': '§ 22b Bgld. NG',
+ 'burgenland.naturpark': '§ 25 Bgld. NG',
+ 'kaernten.naturschutzgebiet': '§ 23 K-NSG',
+ 'kaernten.landschaftsschutzgebiet': '§ 25 K-NSG',
+ 'kaernten.naturdenkmal': '§ 28 K-NSG',
+ 'kaernten.europaschutzgebiet': '§ 24a K-NSG',
+ 'kaernten.naturpark': '§ 26 K-NSG',
+ 'kaernten.biosphaerenpark': '§ 24 K-NBG',
+ 'niederoesterreich.naturschutzgebiet': '§ 11 NÖ NSchG',
+ 'niederoesterreich.landschaftsschutzgebiet': '§ 8 NÖ NSchG',
+ 'niederoesterreich.naturdenkmal': '§ 12 NÖ NSchG',
+ 'niederoesterreich.europaschutzgebiet': '§ 9 NÖ NSchG',
+ 'niederoesterreich.naturpark': '§ 13 NÖ NSchG',
+ 'niederoesterreich.biosphaerenpark': '§ 1 Biosphärenpark-Wienerwald-Gesetz',
+ 'oberoesterreich.naturschutzgebiet': '§ 25 Oö. NSchG',
+ 'oberoesterreich.landschaftsschutzgebiet': '§ 11 Oö. NSchG',
+ 'oberoesterreich.naturdenkmal': '§ 16 Oö. NSchG',
+ 'oberoesterreich.europaschutzgebiet': '§ 24 Oö. NSchG',
+ 'oberoesterreich.naturpark': '§ 11 Abs 3 Oö. NSchG',
+ 'salzburg.naturschutzgebiet': '§ 19 Sbg. NSchG',
+ 'salzburg.landschaftsschutzgebiet': '§ 16 Sbg. NSchG',
+ 'salzburg.naturdenkmal': '§ 6 Sbg. NSchG',
+ 'salzburg.europaschutzgebiet': '§ 22a Sbg. NSchG',
+ 'salzburg.naturpark': '§ 23 Sbg. NSchG',
+ 'salzburg.biosphaerenpark': '§ 23a Sbg. NSchG',
+ 'steiermark.naturschutzgebiet': '§ 7 StNSchG',
+ 'steiermark.landschaftsschutzgebiet': '§ 8 StNSchG',
+ 'steiermark.naturdenkmal': '§ 11 StNSchG',
+ 'steiermark.europaschutzgebiet': '§ 9 StNSchG',
+ 'steiermark.naturpark': '§ 10 StNSchG',
+ 'steiermark.biosphaerenpark': '§ 1 StBpG',
+ 'tirol.naturschutzgebiet': '§ 21 TNSchG',
+ 'tirol.landschaftsschutzgebiet': '§ 10 TNSchG',
+ 'tirol.naturdenkmal': '§ 27 TNSchG',
+ 'tirol.europaschutzgebiet': '§ 14 TNSchG',
+ 'tirol.naturpark': '§ 12 TNSchG',
+ 'vorarlberg.naturschutzgebiet': '§ 26 GNL',
+ 'vorarlberg.landschaftsschutzgebiet': '§ 26 GNL',
+ 'vorarlberg.naturdenkmal': '§ 28 GNL',
+ 'vorarlberg.europaschutzgebiet': '§ 26a GNL',
+ 'vorarlberg.naturpark': '§ 27a GNL',
+ 'vorarlberg.biosphaerenpark': '§ 27 GNL',
+ 'wien.naturschutzgebiet': '§ 23 Wr. NSchG',
+ 'wien.landschaftsschutzgebiet': '§ 24 Wr. NSchG',
+ 'wien.naturdenkmal': '§ 28 Wr. NSchG',
+ 'wien.europaschutzgebiet': '§ 22 Wr. NSchG',
+ 'wien.biosphaerenpark': '§ 1 Wiener Biosphärenparkgesetz',
+ 'tirol.ruhegebiet': '§ 11 TNSchG'}
+
+SOLL_NOE = "def noeBetretenVerboten (aufBezeichnetemWeg berechtigt : Bool) : Bool := !aufBezeichnetemWeg && !berechtigt"
+
+# Fragen: die Aussagen der Sätze
+SOLL_FRAGEN = {'frage_hund_tauern': 'wert .hoheTauernSbg .kern .hund = .leine ∧ wert .hoheTauernSbg .aussen .hund = .leine ∧ wert '
+                      '.hoheTauernKtn .kern .hund = .nichtFreilaufend ∧ wert .hoheTauernKtn .aussen .hund = '
+                      '.nichtGenannt ∧ wert .hoheTauernTir .kern .hund = .erheblich ∧ wert .hoheTauernTir .aussen '
+                      '.hund = .nichtGenannt',
+ 'frage_noe_querfeldein': 'noeBetretenVerboten false false = true ∧ noeBetretenVerboten true false = false ∧ '
+                          'noeBetretenVerboten false true = false',
+ 'frage_kalkalpen_schwammerl': 'wert .kalkalpen .aussen .pflanzen = .verbotenAusserEigenbedarf ∧ wert .kalkalpen '
+                               '.kern .pflanzen = .verboten'}
+
+# Was die Beispielzelle je Verbot nennen muss
+WORT_VERBOT = {'aufenthaltEingriff': 'Aufenthalt und Eingriffe verboten',
+ 'betretenNurWege': 'betreten nur auf markierten Wegen',
+ 'hundeAnLeine': 'Hunde an die Leine',
+ 'laerm': 'Lärm',
+ 'fahrenAbseits': 'Fahren',
+ 'reitenAbseits': 'Reiten abseits von Wegen',
+ 'eingriffeUeberGesetz': 'jeder Eingriff verboten',
+ 'kraftfahrzeuge': 'keine Kraftfahrzeuge',
+ 'feuer': 'kein Feuer',
+ 'naturschaedigend': 'die Natur schädigt',
+ 'wasserguete': 'Wassergüte',
+ 'neueAnlagen': 'keine neuen Anlagen',
+ 'pflanzen': 'nichts pflücken',
+ 'zelten': 'keine Zelt- und Lagerplätze',
+ 'hundeNichtFrei': 'Hunde nicht frei laufen',
+ 'streuewiesenBetreten': 'Streuewiesen, Nutzflächen und Brachen von 15. März bis 15. September nicht betreten',
+ 'wegeNichtVerlassen': 'Wege, Lagerwiesen und Spielplätze nicht verlassen',
+ 'keineHunde': 'keine Hunde',
+ 'rad': 'kein Rad',
+ 'badenCampieren': 'nicht baden und campieren'}
+
+SOLL_TREFFER = 423
+
+SOLL_ZEILEN = ["f20bbca38fb7", "5413e097d66d", "650b8819ea86", "5350f7b0c7d6", "a55ac3a095ac", "6cc5a9855975", "7a1d47671232", "911a4304f13f", "1dc02d7616bf", "e6023656cc93", "1dec34e448db", "e7cfdb4b28c3", "8cd4497fd308", "ca36d7854355", "3a869cc5b342", "f9dfb0195472", "638451c52c2f", "9fb27c42b473", "9daa8da4623d", "37fd948c74ba", "7d681dd07a7f", "a3f1c75fec6e", "e8bd84fb933c", "6e3dfc17a472", "eb7add621464", "65e6bd7d316c"]
+SOLL_REST = "432993115c9c"
+SOLL_DATEN = "c9d8c3df6865"
+SOLL_ANZAHL = {"Burgenland": 9, "Kärnten": 43, "Niederösterreich": 76, "Oberösterreich": 120, "Salzburg": 28,
+               "Steiermark": 130, "Tirol": 19, "Vorarlberg": 24, "Wien": 1}
 
 fehler: list[str] = []
 
@@ -126,7 +247,7 @@ def modulwerte(modul: str, funktion: str) -> dict:
 
 
 def zelle(k: str, a: str) -> str:
-    return WORT[k] if k == a else f"K: {WORT[k]}<br>A: {WORT[a]}"
+    return WORT[k] if k == a else f"Kern: {WORT[k]}<br>Außen: {WORT[a]}"
 
 
 def tabellen(md: str) -> list[list[list[str]]]:
@@ -142,8 +263,8 @@ def tabellen(md: str) -> list[list[list[str]]]:
 
 
 def stand_nummern() -> set[str]:
-    return {n.get("dokumentnummer") for f in (ROOT / "stand").glob("*.json")
-            for n in json.loads(f.read_text(encoding="utf-8")).get("normen", [])}
+    return {x for f in (ROOT / "stand").glob("*.json") for n in json.loads(f.read_text(encoding="utf-8")).get("normen", [])
+            for x in [n.get("dokumentnummer"), *n.get("bekannt", [])]}
 
 
 def listen_block(eintraege: list[dict]) -> str:
@@ -183,15 +304,28 @@ def main() -> int:
                 zelle(k["pflanzen"], a["pflanzen"]), zelle(k["rad"], a["rad"])]
         pruefe(zeile[1:] == soll, f"{wo}: Zellen weichen vom Modul ab: {zeile[1:]} != {soll}")
         pruefe(zeile[0].startswith(f"**{park}**, {land}<br>"), f"{wo}: erste Zelle nennt Park und Land nicht")
-        pruefe(re.findall(r"Landesnormen/(\w+)/\1\.html", zeile[0]) == nummern.split(), f"{wo}: RIS-Links weichen ab")
+        pruefe(re.findall(r"Landesnormen/(\w+)/\1\.html", zeile[0]) == nummern.split()[:2], f"{wo}: RIS-Links der Zelle weichen ab")
+        quellen = re.search(rf"^  \* {re.escape(park)}, {land}: (.*)$", md, re.M)
+        pruefe(bool(quellen) == (len(nummern.split()) > 2) and (not quellen or
+               re.findall(r"Landesnormen/(\w+)/\1\.html", quellen.group(1)) == nummern.split()[2:]),
+               f"{wo}: Punkt ‚Quellen je Park‘ weicht ab")
         pruefe(f"(AustrianLawLean/Nationalparks/{modul}.lean)" in zeile[0], f"{wo}: Modell-Link fehlt")
         pruefe((MODULE / "Nationalparks" / f"{modul}.lean").is_file(), f"{wo}: Modul fehlt")
+
+    koepfe = [z for z, n in zip(md.split("\n"), md.split("\n")[1:] + [""]) if z.startswith("|") and n.startswith("|---")]
+    pruefe(koepfe == SOLL_KOEPFE, f"Tabellenköpfe weichen ab: {koepfe}")
+    ueb = (MODULE / "Schutzgebiete/Uebersicht.lean").read_text(encoding="utf-8")
+    arme = re.search(r"def wert : Zeile → Zone → Thema → Wert\n((?:\s*\| \.\w+ => [\w.]+\n)+)", ueb)
+    pruefe(bool(arme) and dict(re.findall(r"\| \.(\w+) => ([\w.]+)", arme.group(1))) == SOLL_MODUL,
+           "Uebersicht.wert bindet eine Zeile an das falsche Modul")
 
     # Länder: verlinkte Paragrafen gegen das Modul
     formen = (MODULE / "Schutzgebiete/Formen.lean").read_text(encoding="utf-8")
     fund = {(l, s): p for l, s, p in re.findall(r"\| \.(\w+), \.(\w+) => some \"([^\"]+)\"", formen)}
     kuerzel = ["burgenland", "kaernten", "niederoesterreich", "oberoesterreich", "salzburg", "steiermark", "tirol",
                "vorarlberg", "wien"]
+    pruefe({f"{l}.{s}": p for (l, s), p in fund.items()} == SOLL_FUNDSTELLEN, "Formen: Fundstellen weichen ab")
+    pruefe(SOLL_NOE in formen, "Formen: noeBetretenVerboten weicht ab")
     regel = dict(re.findall(r"^  \| \.(\w+) => \.(gesetz|verordnung)$", formen, re.M))
     pruefe(len(laender) == 9, "Länder-Tabelle: neun Zeilen erwartet")
     for zeile, land, l in zip(laender, LAENDER, kuerzel):
@@ -217,7 +351,20 @@ def main() -> int:
     pruefe([z[0].split(":")[0] for z in beispiele] == [l for l in LAENDER if l != "Niederösterreich"],
            "Beispiele: je Land außer Niederösterreich eine Zeile")
 
+    for zeile, l in zip(beispiele, [l for l in kuerzel if l != "niederoesterreich"]):
+        for v in SOLL_VERBOTE[l].split():
+            pruefe(WORT_VERBOT[v] in zeile[1], f"Beispiele {l}: Zelle nennt das Verbot {v} nicht")
+    fragen = (MODULE / "Fragen/Schutzgebiete.lean").read_text(encoding="utf-8")
+    ist = {n: " ".join(a.split()) for n, a in re.findall(r"^theorem (\w+) :\s*(.*?):= by", fragen, re.M | re.S)}
+    pruefe(ist == SOLL_FRAGEN, f"Fragen: Aussagen weichen ab: {ist}")
+
     # Liste
+    treffer = json.loads(TREFFER.read_text(encoding="utf-8"))
+    pruefe(len(treffer) == SOLL_TREFFER, f"Trefferliste: {len(treffer)} statt {SOLL_TREFFER}")
+    gelistet = {(e["land"], e["nr"]) for e in daten}
+    for t in treffer:
+        pruefe(((t["land"], t["nr"]) in gelistet) != bool(t.get("ausgeschlossen")),
+               f"Liste: Treffer weder gelistet noch begründet ausgeschlossen (oder beides): {t['land']} {t['nr']}")
     pruefe(listen_block(daten) in md, "Liste auf der Seite passt nicht zu site/naturschutzgebiete.json")
     schluessel = [(e["land"], e["nr"], e.get("absatz")) for e in daten]
     pruefe(len(schluessel) == len(set(schluessel)), "Liste: doppelter Eintrag")

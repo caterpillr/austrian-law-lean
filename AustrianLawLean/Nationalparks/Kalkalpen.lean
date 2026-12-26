@@ -13,12 +13,16 @@ Zitate (Wortlaut im RIS):
 
 ## Rechtsprechung
 
-Nicht recherchiert: Das Modul gibt nur den Wortlaut der genannten Bestimmungen wieder.
+Landesverwaltungsgericht Oberösterreich 28. 5. 2018, LVwG-500381/6/KLe (ECLI:AT:LVWGOB:2018:LVwG.500381.6.KLe): Mountainbiken
+auf einer gesperrten Forststraße in einem Nationalpark wurde nach § 174 Abs 3 lit b Z 1 ForstG bestraft, obwohl das
+Nationalparkgesetz Forststraßen nicht regelt: »Auch das Forstgesetz ist nicht im örtlichen Bereich des Nationalparks zur Gänze
+unanwendbar.« Sonst nicht recherchiert.
 
 ## Befunde
 
 * **Befund:** Pflanzen und Pilze zu entnehmen ist im ganzen Park verboten (§ 7 Abs 1 Z 1); Pilze und Beeren für den Eigenbedarf
   darf man in der Bewahrungszone sammeln (`pilze_nur_bewahrungszone`).
+* **Befund:** Verboten ist auch die Nächtigung außerhalb der Plätze, also auch ein Biwak ohne Zelt (§ 13 Z 3 der Verordnung).
 
 ## Nicht modelliert
 

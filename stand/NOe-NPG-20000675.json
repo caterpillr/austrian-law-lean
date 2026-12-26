@@ -48,6 +48,20 @@
         "AustrianLawLean/Nationalparks/Thayatal.lean"
       ],
       "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ NPG",
+      "gesetzesnummer": "20000675",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40027084",
+      "hash": "sha256:d02e283e2987672152a9519fc8266820ca323b3b1222919bb99dabae7bb6e035",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/DonauAuen.lean"
+      ],
+      "land": "Niederösterreich"
     }
   ]
 }

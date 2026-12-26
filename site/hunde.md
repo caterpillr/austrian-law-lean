@@ -41,6 +41,8 @@ geregelt‘ heißt: im gelesenen Landesgesetz steht dazu nichts.
 
 ## Wann braucht es Leine und Maulkorb?
 
+In Nationalparks und Naturschutzgebieten gelten dazu eigene Regeln ([Schutzgebiete](schutzgebiete.html)).
+
 - **Wien:** Alle Hunde brauchen in Lokalen, Öffis, Geschäften und bei Veranstaltungen einen Maulkorb, bissige Hunde an allen öffentlichen Orten.
   Listenhunde ab 6 Monaten brauchen den Hundeführschein (binnen 3 Monaten) und an öffentlichen Orten Leine und Maulkorb ([§ 5](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40016667/LWI40016667.html), [§ 5a](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40016668/LWI40016668.html)).
 - **Niederösterreich:** Listenhunde und auffällige Hunde im Ortsbereich beides; alle Hunde etwa in Verkehrsmitteln, Schulen, auf

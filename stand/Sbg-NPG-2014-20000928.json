@@ -17,7 +17,11 @@
       "dateien": [
         "AustrianLawLean/Nationalparks/HoheTauernSbg.lean"
       ],
-      "land": "Salzburg"
+      "land": "Salzburg",
+      "bekannt": [
+        "LSB40032133"
+      ],
+      "befristet": "2026-12-31"
     },
     {
       "kurz": "Sbg. NPG 2014",
@@ -31,7 +35,11 @@
       "dateien": [
         "AustrianLawLean/Nationalparks/HoheTauernSbg.lean"
       ],
-      "land": "Salzburg"
+      "land": "Salzburg",
+      "bekannt": [
+        "LSB40032135"
+      ],
+      "befristet": "2026-12-31"
     },
     {
       "kurz": "Sbg. NPG 2014",
@@ -45,7 +53,11 @@
       "dateien": [
         "AustrianLawLean/Nationalparks/HoheTauernSbg.lean"
       ],
-      "land": "Salzburg"
+      "land": "Salzburg",
+      "bekannt": [
+        "LSB40032136"
+      ],
+      "befristet": "2026-12-31"
     }
   ]
 }

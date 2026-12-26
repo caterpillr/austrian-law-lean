@@ -36,6 +36,13 @@
  },
  {
   "land": "Burgenland",
+  "name": "Neusiedlersee und Umgebung (Landschaftsschutz- und Teilnaturschutzgebiet)",
+  "ort": "Gemeinden um den Neusiedler See",
+  "nr": "20000374",
+  "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrBgld&Gesetzesnummer=20000374"
+ },
+ {
+  "land": "Burgenland",
   "name": "Parndorfer Heide",
   "ort": "KG. Parndorf",
   "nr": "10000294",
@@ -271,6 +278,13 @@
   "ort": "",
   "nr": "20000832",
   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&Gesetzesnummer=20000832"
+ },
+ {
+  "land": "Kärnten",
+  "name": "Rauth (laut Kurztitel Landschaftsschutzgebiet)",
+  "ort": "",
+  "nr": "20000898",
+  "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&Gesetzesnummer=20000898"
  },
  {
   "land": "Kärnten",
@@ -1393,6 +1407,13 @@
  },
  {
   "land": "Oberösterreich",
+  "name": "Mühltal",
+  "ort": "Altenfelden und Kleinzell",
+  "nr": "20001011",
+  "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrOO&Gesetzesnummer=20001011"
+ },
+ {
+  "land": "Oberösterreich",
   "name": "Mündungsbereich der Fuschler-Ache",
   "ort": "Gemeinden St. Lorenz und Mondsee",
   "nr": "10000522",
@@ -1792,6 +1813,13 @@
  },
  {
   "land": "Salzburg",
+  "name": "Bürmooser Moor",
+  "ort": "Bürmoos",
+  "nr": "20000590",
+  "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20000590"
+ },
+ {
+  "land": "Salzburg",
   "name": "Egelseen",
   "ort": "Marktgemeinde Mattsee und der Gemeinde Schleedorf",
   "nr": "10000430",
@@ -1806,6 +1834,13 @@
  },
  {
   "land": "Salzburg",
+  "name": "Gerzkopf",
+  "ort": "Annaberg im Lammertal, St. Martin am Tennengebirge, Eben im Pongau und Filzmoos",
+  "nr": "10000372",
+  "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000372"
+ },
+ {
+  "land": "Salzburg",
   "name": "Hammerauer-Moor",
   "ort": "Stadtgemeinde Salzburg",
   "nr": "10000444",
@@ -1813,10 +1848,38 @@
  },
  {
   "land": "Salzburg",
+  "name": "Kalkhochalpen",
+  "ort": "Unken, Lofer, St. Martin bei Lofer, Weißbach bei Lofer, Saalfelden, Maria Alm, Dienten, Mühlbach am Hochkönig, Werfen, Golling und Kuchl",
+  "nr": "10000448",
+  "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000448"
+ },
+ {
+  "land": "Salzburg",
+  "name": "Nordmoor am Mattsee",
+  "ort": "Mattsee",
+  "nr": "20000557",
+  "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20000557"
+ },
+ {
+  "land": "Salzburg",
+  "name": "Obertauern-Hundsfeldmoor",
+  "ort": "Untertauern und Tweng",
+  "nr": "10000654",
+  "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000654"
+ },
+ {
+  "land": "Salzburg",
   "name": "Obertrumer See",
   "ort": "Marktgemeinde Mattsee und der Gemeinde Obertrum am See",
   "nr": "10000442",
   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000442"
+ },
+ {
+  "land": "Salzburg",
+  "name": "Oichten-Riede",
+  "ort": "Dorfbeuern und Nußdorf am Haunsberg",
+  "nr": "10000415",
+  "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000415"
  },
  {
   "land": "Salzburg",
@@ -1834,10 +1897,38 @@
  },
  {
   "land": "Salzburg",
+  "name": "Rotmoos-Käfertal",
+  "ort": "Fusch an der Großglocknerstraße",
+  "nr": "20000231",
+  "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20000231"
+ },
+ {
+  "land": "Salzburg",
+  "name": "Schwarzbergklamm",
+  "ort": "Unken",
+  "nr": "20000442",
+  "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20000442"
+ },
+ {
+  "land": "Salzburg",
+  "name": "Sieben Möser-Gerlosplatte",
+  "ort": "Krimml",
+  "nr": "10000385",
+  "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000385"
+ },
+ {
+  "land": "Salzburg",
   "name": "Sonntagshorn-West",
   "ort": "Gemeinde Unken",
   "nr": "10000413",
   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000413"
+ },
+ {
+  "land": "Salzburg",
+  "name": "Tauglgries",
+  "ort": "",
+  "nr": "20000530",
+  "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20000530"
  },
  {
   "land": "Salzburg",
@@ -1852,6 +1943,13 @@
   "ort": "Gemeinden Berndorf, Mattsee und Seeham, politischer Bezirk Salzburg-Umgebung",
   "nr": "10000321",
   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000321"
+ },
+ {
+  "land": "Salzburg",
+  "name": "Überlingmoore",
+  "ort": "Tamsweg",
+  "nr": "20000395",
+  "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20000395"
  },
  {
   "land": "Salzburg",
@@ -1873,6 +1971,27 @@
   "ort": "Marktgemeinde Seekirchen am Wallersee",
   "nr": "10000439",
   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000439"
+ },
+ {
+  "land": "Salzburg",
+  "name": "Wallersee-Wenger Moor",
+  "ort": "Neumarkt am Wallersee, Seekirchen am Wallersee und Köstendorf",
+  "nr": "10000441",
+  "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000441"
+ },
+ {
+  "land": "Salzburg",
+  "name": "Weidmoos",
+  "ort": "Lamprechtshausen und St. Georgen bei Salzburg",
+  "nr": "20000443",
+  "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=20000443"
+ },
+ {
+  "land": "Salzburg",
+  "name": "Winklmoos",
+  "ort": "Unken",
+  "nr": "10000445",
+  "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000445"
  },
  {
   "land": "Salzburg",
@@ -2041,6 +2160,13 @@
   "ort": "",
   "nr": "20000788",
   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000788"
+ },
+ {
+  "land": "Steiermark",
+  "name": "Ennsaltarm Gamperlacke",
+  "ort": "KG Liezen und Reitthal",
+  "nr": "20000763",
+  "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000763"
  },
  {
   "land": "Steiermark",
@@ -2317,10 +2443,24 @@
  },
  {
   "land": "Steiermark",
+  "name": "Krottendorfer Kainachinsel",
+  "ort": "KG Gaisfeld",
+  "nr": "20000678",
+  "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000678"
+ },
+ {
+  "land": "Steiermark",
   "name": "Langenwang - Augebiet Schwöbing, KG. Langenwang-Schwöbing und Feistritzberg (Pflanzen- und Tierschutzgebiet)",
   "ort": "Marktgemeinden Krieglach und Langenwang",
   "nr": "20000696",
   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000696"
+ },
+ {
+  "land": "Steiermark",
+  "name": "Lannach-Kettischgründe",
+  "ort": "Lannach",
+  "nr": "20000663",
+  "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000663"
  },
  {
   "land": "Steiermark",
@@ -2405,6 +2545,13 @@
   "ort": "KG. Haselsdorf, Gemeinde Haselsdorf-Tobelbad",
   "nr": "20000486",
   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000486"
+ },
+ {
+  "land": "Steiermark",
+  "name": "Ödensee",
+  "ort": "",
+  "nr": "20000664",
+  "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000664"
  },
  {
   "land": "Steiermark",
@@ -2517,6 +2664,13 @@
   "ort": "Gemeinde Ramsau am Dachstein",
   "nr": "20000790",
   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000790"
+ },
+ {
+  "land": "Steiermark",
+  "name": "Ramsauer Torf",
+  "ort": "KG Leithen",
+  "nr": "20000748",
+  "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000748"
  },
  {
   "land": "Steiermark",
@@ -2646,6 +2800,13 @@
  },
  {
   "land": "Steiermark",
+  "name": "Trockenwiese im Klein-Kleingraben",
+  "ort": "KG Eichberg (Eichberg-Trautenburg)",
+  "nr": "20000677",
+  "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrStmk&Gesetzesnummer=20000677"
+ },
+ {
+  "land": "Steiermark",
   "name": "Unterpremstätten - ehemaliges Lehmabbaugelände (Pflanzen- und Tierschutzgebiet)",
   "ort": "Marktgemeinde Unterpremstätten",
   "nr": "20000521",
@@ -2769,6 +2930,13 @@
   "ort": "Gemeinde Tarrenz",
   "nr": "20000231",
   "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrT&Gesetzesnummer=20000231"
+ },
+ {
+  "land": "Tirol",
+  "name": "Arnspitze",
+  "ort": "Scharnitz und Leutasch",
+  "nr": "20000773",
+  "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrT&Gesetzesnummer=20000773"
  },
  {
   "land": "Tirol",

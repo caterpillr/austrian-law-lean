@@ -25,6 +25,7 @@ Fassung: Vorarlberg, Gesetzesnummer `20000472` (Bangser Ried): § 3 (`LVB4000650
 Fassung: Wien, Gesetzesnummer `20000422` (Lainzer Tiergarten): § 4 (`LWI40014114`).
 
 Zitate (Wortlaut im RIS):
+* **§ 3 Abs 2 lit e Bangser Ried:** „sowie Brachland in der Zeit vom 15. März bis zum 15. September zu betreten,“
 * **§ 3 Abs 2 lit f Bangser Ried:** „Hunde frei laufen zu lassen.“
 * **§ 4 Abs 2 Z 3 Lainzer Tiergarten:** „das Mitnehmen von Hunden und Haustieren aller Art,“
 
@@ -74,6 +75,7 @@ inductive Verbot
   | badenCampieren
   | neueAnlagen
   | eingriffeUeberGesetz
+  | streuewiesenBetreten
   deriving DecidableEq, Repr
 
 /-- Die Verbote der Beispiel-Verordnung (Niederösterreich: keine gewählt). -/
@@ -85,7 +87,7 @@ def verbote : Bundesland → List Verbot
   | .salzburg => [.kraftfahrzeuge, .laerm, .feuer]
   | .steiermark => [.naturschaedigend, .wasserguete]
   | .tirol => [.kraftfahrzeuge, .laerm, .neueAnlagen]
-  | .vorarlberg => [.pflanzen, .zelten, .hundeNichtFrei]
+  | .vorarlberg => [.pflanzen, .zelten, .hundeNichtFrei, .streuewiesenBetreten]
   | .wien => [.wegeNichtVerlassen, .feuer, .keineHunde, .rad, .badenCampieren]
 
 /-- **Satz:** Drei Gebiete regeln Hunde verschieden: Leine, kein freies Laufen, gar keine Hunde. -/

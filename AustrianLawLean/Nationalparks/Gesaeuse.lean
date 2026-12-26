@@ -19,7 +19,7 @@ Nicht recherchiert: Das Modul gibt nur den Wortlaut der genannten Bestimmungen w
   Nationalparkplan vor; die Nationalparkplan-Verordnung (Gesetzesnummer 20001910, gültig seit 1. Jänner 2026) enthält nach dem
   Lesen keine Besucherregeln.
 * **Befund:** Für die Bewahrungszone gestattet § 8 Abs 4 Z 1 die in Abs 3 genannten Tätigkeiten, auch das Befahren abseits
-  von Straßen und Radwegen (`bewahrung_rad`).
+  von Straßen und Radwegen (`bewahrung_rad`). Im Wald braucht es trotzdem die Zustimmung (§ 33 Abs 3 ForstG).
 
 ## Nicht modelliert
 
