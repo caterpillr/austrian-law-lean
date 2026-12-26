@@ -87,7 +87,7 @@ open SbgGO.Volksrechte in
 /-- **Frage:** Unser Bürgerbegehren in Salzburg hat Unterschriften von 8 % der Wahlberechtigten; der Rest fehlt, weil noch
 niemand mehr unterschrieben hat. Bekommen wir eine Nachfrist?
 **Antwort:** Nein, die Nachfrist gibt es nur, wenn die Zahl wegen Unterschriften Nichtberechtigter nicht erreicht wird
-(§ 14 Abs 4 Sbg GdO). Angenommen: 160 von 2.000, alle Unterzeichnenden waren berechtigt. -/
+(§ 14 Abs 4 Sbg GdO, Umkehrschluss). Angenommen: 160 von 2.000, alle Unterzeichnenden waren berechtigt. -/
 theorem frage_sbg_nachfrist :
     begehrenNachfristZuSetzen 160 2000 false = false ∧ begehrenNachfristZuSetzen 160 2000 true = true := by decide
 

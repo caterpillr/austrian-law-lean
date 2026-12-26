@@ -47,6 +47,8 @@ Suchworte ‚Bürgerbegehren‘: 0 Treffer. Zur Gemeindeordnung 2019 wurde keine
   Unterschriftsdatum liegt. Fällt dieser Tag auf einen Samstag, Sonntag oder Feiertag, ist die Zeit bis zum nächsten Werktag
   `offen`.
 * „unbedingte Mehrheit“: mehr als die Hälfte der abgegebenen gültigen Stimmen.
+* § 14 Abs 4 Satz 3 nennt die Nachfrist nur für den Fall, dass Unterschriften Nichtberechtigter fehlen. Dass sonst keine zu setzen
+  ist, ist ein Umkehrschluss aus diesem Satz; dafür spricht der Vergleich mit § 11 Abs 5 Satz 3, der die Einschränkung nicht hat.
 
 ## Nicht modelliert
 
