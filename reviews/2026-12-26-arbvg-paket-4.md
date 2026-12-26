@@ -105,3 +105,7 @@ Stand vor dem Review; die Nachprüfung der geänderten Funktionen steht im Absch
   Nr. 460/2020 betrifft nur § 170 Abs 1.
 * Zum Beginn der Vierwochenfrist (§ 146 Abs 2a) sagt der Text nichts; der Aufrufer gibt ihn.
 * Kein DOT-Diagramm zu § 132: die Tabelle je Vorschrift ist klarer, und das Werkzeug dafür hätte Änderungen unter `tools/` verlangt.
+
+## Gate
+
+Volles Gate am 26. Dezember 2026 auf `92cfe6e02`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
