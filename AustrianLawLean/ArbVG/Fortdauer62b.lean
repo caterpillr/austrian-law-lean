@@ -10,7 +10,8 @@ Fassung: RIS, geltende Fassung am 26. Dezember 2026. Arbeitsverfassungsgesetz (A
 § 62b (`NOR12097032`), § 62c (`NOR12112278`), § 63 (`NOR12097034`), § 64 (`NOR12097035`), § 65 (`NOR12097036`),
 § 169 (`NOR12112274`), § 170 (`NOR40222272`).
 
-Übergang: § 170 Abs 1 betrifft das Frühjahr 2020; § 272 Abs 4 ArbVG: § 62b Abs 1 letzter Satz und § 62c ab
+Übergang: § 170 Abs 1 betrifft das Jahr 2020; der Endtermin 31. Oktober 2020 wurde durch BGBl. II Nr. 460/2020 (nach § 272 Abs 34)
+bis 31. Dezember 2020 verlängert. § 272 Abs 4 ArbVG: § 62b Abs 1 letzter Satz und § 62c ab
 1. Juli 1993.
 
 Zitate:
@@ -258,20 +259,21 @@ def arbvgOhneVorschlaege (stimmen : List Nat) : List Nat :=
   let m := stimmen.foldl max 0
   (List.range stimmen.length).filter (fun i => stimmen.getD i 0 = m)
 
-/-! ## Frühjahr 2020 (§ 170 Abs 1) -/
+/-! ## Jahr 2020 (§ 170 Abs 1) -/
 
-/-- Ergebnis für die Tätigkeitsdauer, die im Zeitraum 16. März bis 31. Oktober 2020 endet. -/
+/-- Ergebnis für die Tätigkeitsdauer, die im Zeitraum 16. März bis 31. Dezember 2020 endet. -/
 inductive Ende2020 where
   | regulaer (tag : Datum)
-  /-- Verlängert bis zur Konstituierung des neuen Organs, die nach dem 31. Oktober 2020 gewählt wurde. -/
+  /-- Verlängert bis zur Konstituierung des neuen Organs, das unter Einhaltung der Fristen nach dem Ende des Zeitraums gewählt wurde. -/
   | verlaengert (bisKonstituierung : Option Datum)
   deriving DecidableEq, Repr
 
-/-- **Verlängerung (§ 170 Abs 1):** Endet die Tätigkeitsdauer im Zeitraum, verlängert sie sich bis zur Konstituierung eines nach dem
-31. Oktober 2020 gewählten Organs (`neueKonstituierung`).
+/-- **Verlängerung (§ 170 Abs 1):** Endet die Tätigkeitsdauer vom 16. März bis 31. Dezember 2020 (Endtermin nach
+BGBl. II Nr. 460/2020), verlängert sie sich bis zur Konstituierung des danach fristgerecht gewählten Organs
+(`neueKonstituierung`; ob die Wahl gültig in diesem Sinn war, prüft der Aufrufer).
 @key p170/abs1 -/
 def arbvgEnde2020 (regulaer : Datum) (neueKonstituierung : Option Datum) : Ende2020 :=
-  if (⟨2020, 3, 16⟩ : Datum).le regulaer && regulaer.le ⟨2020, 10, 31⟩ then .verlaengert neueKonstituierung
+  if (⟨2020, 3, 16⟩ : Datum).le regulaer && regulaer.le ⟨2020, 12, 31⟩ then .verlaengert neueKonstituierung
   else .regulaer regulaer
 
 /-! ## Nicht gerechnet
@@ -366,7 +368,8 @@ theorem arbvg_ohne_vorschlaege_los : arbvgOhneVorschlaege [3, 9, 9] = [1, 2] ∧
 theorem arbvg_ende_2020_grenzen :
     arbvgEnde2020 ⟨2020, 3, 15⟩ none = .regulaer ⟨2020, 3, 15⟩ ∧ arbvgEnde2020 ⟨2020, 3, 16⟩ none = .verlaengert none ∧
     arbvgEnde2020 ⟨2020, 10, 31⟩ (some ⟨2020, 12, 1⟩) = .verlaengert (some ⟨2020, 12, 1⟩) ∧
-    arbvgEnde2020 ⟨2020, 11, 1⟩ none = .regulaer ⟨2020, 11, 1⟩ := by decide +kernel
+    arbvgEnde2020 ⟨2020, 11, 1⟩ none = .verlaengert none ∧ arbvgEnde2020 ⟨2020, 12, 31⟩ none = .verlaengert none ∧
+    arbvgEnde2020 ⟨2021, 1, 1⟩ none = .regulaer ⟨2021, 1, 1⟩ := by decide +kernel
 
 theorem arbvg_ohne_stimmen_und_haelfte :
     arbvgEinberufungGilt [(1, 0)] = some 1 ∧ arbvgOhneVorschlaege [0, 0] = [0, 1] ∧

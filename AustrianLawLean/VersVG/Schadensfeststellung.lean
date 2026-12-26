@@ -65,7 +65,7 @@ Die Regel zur Auswahl gilt für Verträge ab 1995 (§ 191b Abs 2 Z 1). Für ält
 * @nicht-modelliert p65/t1/satz1: Der Kunde darf sich bei den Verhandlungen über den Schaden immer vertreten lassen; eine Klausel, die das verbietet, hilft dem Versicherer nie. Daran gibt es nichts zu rechnen.
 * @nicht-modelliert p64/abs3/satz3: Der Beschluss, mit dem das Gericht Sachverständige bestellt, kann nicht angefochten werden.
 * Was „offenbar“ und „erheblich“ heißt; die Funktionen fragen danach.
-* Die Ärztekommission der Unfallversicherung (§ 184) und die Rechtsschutzversicherung (§ 158l).
+* Die Ärztekommission der Unfallversicherung (`VersVG.UnfallInvaliditaet`) und die Rechtsschutzversicherung (§ 158l).
 
 Keine Rechtsauskunft. Siehe README.
 -/

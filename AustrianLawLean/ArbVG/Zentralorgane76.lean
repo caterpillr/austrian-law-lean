@@ -424,7 +424,7 @@ theorem arbvg_zbr_wahl :
     arbvgWahlvorstandGroesseZulaessig 1 4 true = false := by decide
 
 theorem arbvg_zbr_dauer :
-    arbvgZbrDauer ⟨2016, 12, 31⟩ none none = .regulaer ⟨2020, 12, 31⟩ ∧
+    arbvgZbrDauer ⟨2016, 12, 31⟩ none none = .verlaengert none ∧
     arbvgZbrDauer ⟨2017, 1, 1⟩ none none = .regulaer ⟨2022, 1, 1⟩ ∧
     arbvgZbrDauer ⟨2022, 3, 1⟩ (some ⟨2022, 5, 1⟩) none = .regulaer ⟨2027, 5, 1⟩ ∧
     arbvgZbrDauer ⟨2022, 6, 1⟩ (some ⟨2022, 5, 1⟩) none = .regulaer ⟨2027, 6, 1⟩ ∧

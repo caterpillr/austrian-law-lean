@@ -1,5 +1,6 @@
 import AustrianLawLean.BAO.Beschwerde
 import AustrianLawLean.BAO.Saeumnis
+import AustrianLawLean.BAO.Verzinsung205a
 import AustrianLawLean.BAO.Verjaehrung
 import AustrianLawLean.BAO.Wiederaufnahme
 import AustrianLawLean.EStG.Veranlagung
@@ -131,12 +132,13 @@ theorem anna_saeumnis :
 
 /-- Teil 5: Raten. Erhebliche Härte und glaubhafte Entrichtung binnen angemessener Frist: Ermessen der
     Behörde. Ohne Härte: nicht möglich. Stundungszinsen für 90 Tage auf 6 000 Euro bei einem angenommenen
-    Basiszinssatz von 2 % (6,5 % pro Jahr): 96,16 Euro. -/
+    Basiszinssatz von 2 % (6,5 % pro Jahr), ab der Fälligkeit am 4. Jänner 2027: 96,12 Euro. -/
 theorem anna_raten :
     Saeumnis.zahlungserleichterung true true true = .ermessen ∧
     Saeumnis.zahlungserleichterung false false false = .keineErheblicheHaerte ∧
-    Saeumnis.stundungszinsenFestgesetzt 600000 90 200 = some 9616 := by
-  decide
+    Verzinsung205a.stundungszinsen true 600000 ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ ⟨2027, 4, 4⟩ [(90, 200)] =
+      .betragCent 9612 := by
+  decide +kernel
 
 /-- Teil 6: Beschwerdevorentscheidung. Die Beschwerde langt am 7. Jänner 2027 ein; Annas Antrag allein
     genügt nicht: Das Finanzamt legt am 7. April (noch rechtzeitig, drei Monate) vor: Beschwerdevorentscheidung

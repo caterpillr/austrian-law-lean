@@ -114,8 +114,7 @@ def zeitgrenze302 (z : Zeit302) : Wertung :=
 
 /-- § 302 Abs 2 lit a BAO: Zeitgrenze für Berichtigungen nach § 293: ein Jahr ab Rechtskraft (auch wenn der Antrag
     in diesem Jahr gestellt wurde und danach erledigt wird), sonst bis zur Verjährung. `rechtskraft = none`: noch
-    nicht rechtskräftig. Das Paket zu §§ 299 und 302 rechnet § 302 ebenfalls; beim Zusammenführen kann seine
-    Rechnung diese ersetzen.
+    nicht rechtskräftig. `BAO.Aufhebung299.frist302` ruft diese Rechnung auf.
     * @key 10003940/p302/abs2/lita -/
 def zeit293 (k : Kalender) (rechtskraft : Option Datum) (antrag293 : Option Tag) (z : Zeit302) : Wertung :=
   match rechtskraft with
