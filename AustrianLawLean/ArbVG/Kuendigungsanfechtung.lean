@@ -161,7 +161,8 @@ Verständigung vom Ausspruch (`verstaendigung`) informiert; der Normalfall ist T
 ## Nicht modelliert
 
 * Die Hemmung der Anfechtungsfristen vom 16. März bis 30. April 2020 (§ 170 Abs 2): Die Tage ab Zugang dieses Moduls rechnen sie nicht; die Fristen mit
-  Kalenderdaten in `ArbVG.Kuendigungsverfahren` rechnen sie.
+  Kalenderdaten in `ArbVG.Kuendigungsverfahren` rechnen sie. Die Tageszahlen dieses Moduls gelten nur ohne Hemmung und ohne die Verschiebung nach § 33 Abs 2
+  AVG (freier letzter Tag).
 * Entlassungsanfechtung (§ 106, auch in § 107 für Betriebe ohne Betriebsrat), Anfechtung bei einem Ausbleiben der Klage des Betriebsrats auf
   Verlangen des Arbeitnehmers im Einzelnen, Klagsrücknahme durch den Betriebsrat (Abs 4 Satz 5),
   Wirkung der Klage bei einem unzuständigen Gericht (Abs 4a), Rechtsfolgen und Fortsetzung des

@@ -11,7 +11,9 @@ Fassung: RIS, geltende Fassung am 26. Dezember 2026. Arbeitsverfassungsgesetz (A
 § 169 (`NOR12112274`), § 170 (`NOR40222272`).
 
 Übergang: § 170 Abs 1 betrifft das Jahr 2020; der Endtermin 31. Oktober 2020 wurde durch BGBl. II Nr. 460/2020 (nach § 272 Abs 34)
-bis 31. Dezember 2020 verlängert. § 272 Abs 4 ArbVG: § 62b Abs 1 letzter Satz und § 62c ab
+bis 31. Dezember 2020 verlängert. Zur Schwelle der Nachfolgewahl gilt der Wortlaut: Eine Wahl ‚nach dem 31. Oktober 2020‘ genügt, auch zwischen
+1. November und 31. Dezember 2020, weil die Verordnung nur den Zeitraum verlängert (Gegenlesart: die Schwelle wandert mit dem Zeitraum, dann wäre erst eine Wahl
+ab 1. Jänner 2021 maßgeblich). § 272 Abs 4 ArbVG: § 62b Abs 1 letzter Satz und § 62c ab
 1. Juli 1993.
 
 Zitate:
@@ -264,12 +266,12 @@ def arbvgOhneVorschlaege (stimmen : List Nat) : List Nat :=
 /-- Ergebnis für die Tätigkeitsdauer, die im Zeitraum 16. März bis 31. Dezember 2020 endet. -/
 inductive Ende2020 where
   | regulaer (tag : Datum)
-  /-- Verlängert bis zur Konstituierung des neuen Organs, das unter Einhaltung der Fristen nach dem Ende des Zeitraums gewählt wurde. -/
+  /-- Verlängert bis zur Konstituierung des neuen Organs, das nach dem 31. Oktober 2020 unter Einhaltung der Fristen gewählt wurde. -/
   | verlaengert (bisKonstituierung : Option Datum)
   deriving DecidableEq, Repr
 
 /-- **Verlängerung (§ 170 Abs 1):** Endet die Tätigkeitsdauer vom 16. März bis 31. Dezember 2020 (Endtermin nach
-BGBl. II Nr. 460/2020), verlängert sie sich bis zur Konstituierung des danach fristgerecht gewählten Organs
+BGBl. II Nr. 460/2020), verlängert sie sich bis zur Konstituierung des nach dem 31. Oktober 2020 fristgerecht gewählten Organs
 (`neueKonstituierung`; ob die Wahl gültig in diesem Sinn war, prüft der Aufrufer).
 @key p170/abs1 -/
 def arbvgEnde2020 (regulaer : Datum) (neueKonstituierung : Option Datum) : Ende2020 :=

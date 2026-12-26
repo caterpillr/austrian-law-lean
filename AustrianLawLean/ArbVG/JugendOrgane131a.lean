@@ -1,6 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
-import AustrianLawLean.NRWO.Mandatsverteilung
+import AustrianLawLean.ArbVG.Wahlverfahren51
 
 /-!
 # Jugendvertrauensräteversammlung, Zentraljugendvertrauensrat, Konzernjugendvertretung (§§ 131a bis 131f ArbVG)
@@ -67,7 +67,8 @@ erwähnt den § 131b nur zum Vergleich), „Konzernjugendvertretung“ 0 Treffer
 * **Höchstzahl in § 131b Abs 3:** ‚Höchstzahl der Mitglieder‘ kann die Zahl meinen, die Abs 1 für dieses Unternehmen ergibt (vier, fünf oder sechs), oder die
   höchste überhaupt mögliche Zahl (sechs). Das Modell rechnet beide und ist nur bei Übereinstimmung sicher.
 * **Wahlvorstand (§ 131b Abs 2):** ‚mindestens‘ steht vor den Jugendvertrauensratsmitgliedern; ob auch mehr als ein Zentralbetriebsratsmitglied zulässig
-  ist, sagt der Wortlaut nicht (offen).
+  ist, sagt der Wortlaut nicht (offen). Gibt es keinen Zentralbetriebsrat, regelt der Satz den Wahlvorstand nicht (offen, außer es fehlen schon die zwei
+  Jugendvertrauensratsmitglieder).
 
 ## Befunde
 
@@ -80,8 +81,8 @@ erwähnt den § 131b nur zum Vergleich), „Konzernjugendvertretung“ 0 Treffer
 * „Jugendliche Arbeitnehmer“ ist die vom Aufrufer gezählte Zahl; wer jugendlich ist, regelt § 123 (anderes Paket).
 * Die Tätigkeitsdauer von zwei Jahren endet mit dem Ablauf des gleich bezeichneten Tages zwei Jahre nach dem Beginn; bloßer Zeitablauf wird nicht verschoben.
   Der Tag des Beginns kommt aus § 82, der sinngemäß gilt und zu einem anderen Paket gehört.
-* Die Verteilung nach d'Hondt benützt die Funktion der Nationalratswahlordnung (`NRWO.Mandatsverteilung.dhondt`); § 51 Abs 2 verlangt d'Hondt, bei gleichem
-  Anspruch entscheidet das Los (hier nicht gerechnet: die Funktion vergibt nach Listenindex).
+* Die Verteilung nach d'Hondt mit Los ist die der Betriebsratswahl (`ArbVG.Wahlverfahren51.arbvgVerteilung`, § 51 Abs 2): Haben mehrere Wahlvorschläge den
+  gleichen Anspruch auf eine Mitgliedsstelle, entscheidet das Los; die Zahl der Wahlwerber je Liste ist Eingabe.
 
 ## Nicht modelliert
 
@@ -133,12 +134,7 @@ inductive Vorsitz where
 def arbvgVorsitzVersammlung (vorsitzenderVerhindert : Bool) : Vorsitz :=
   if vorsitzenderVerhindert then .stellvertreter else .vorsitzender
 
-/-- **Bildung der Versammlung und Teilnahme (§ 131a Abs 1 Satz 1, Abs 3 Satz 2, Abs 4):** Mitglieder sind alle Jugendvertrauensräte des Unternehmens;
-    jeder bestehende Betriebsrat darf mindestens einen Vertreter mit beratender Stimme schicken; die Versammlung behandelt Berichte und beschließt über die
-    Enthebung des Zentraljugendvertrauensrates.
-    @key 10008329/p131a/abs1/satz1
-    @key 10008329/p131a/abs3/satz2
-    @key 10008329/p131a/abs4 -/
+/-- **Stellung in der Versammlung:** Stimmrecht (Mitglieder) oder beratende Stimme (Vertreter eines Betriebsrates). -/
 structure VersammlungsStellung where
   stimmrecht : Bool
   beratendeStimme : Bool
@@ -163,6 +159,7 @@ def arbvgVersammlungsStellung : Teilnehmer → Option VersammlungsStellung
 /-! ## Verweise und Aufgaben ohne Rechtsfolge im Modell
 
 @nicht-modelliert 10008329/p131a/abs3/satz1: Verweis auf § 78 Abs 2 bis 5 zur Geschäftsführung
+@nicht-modelliert 10008329/p131a/abs4: Zuständigkeit der Versammlung für Berichte und Enthebung, ohne Voraussetzungen, keine Fallentscheidung
 @nicht-modelliert 10008329/p131b/abs4: Sollvorschrift zur verhältnismäßigen Vertretung
 @nicht-modelliert 10008329/p131c/t1/satz2: Verweis auf § 82
 @nicht-modelliert 10008329/p131d/abs1/satz1: Beschreibung der Aufgaben
@@ -178,16 +175,17 @@ def arbvgVersammlungsStellung : Teilnehmer → Option VersammlungsStellung
     @key 10008329/p131b/abs1 -/
 def arbvgZjvrZahl (jugendliche : Nat) : Nat := if jugendliche ≤ 250 then 4 else if jugendliche ≤ 500 then 5 else 6
 
-/-- **Sitze je Liste (§ 131b Abs 2 Satz 1 mit § 51 Abs 2):** d'Hondt über die Funktion der Nationalratswahlordnung, mit der Mitgliederzahl nach Abs 1.
-    `listen` ist die Zahl der Wahlvorschläge.
+/-- **Sitze je Liste (§ 131b Abs 2 Satz 1 mit § 51 Abs 2):** d'Hondt mit Los über `ArbVG.Wahlverfahren51.arbvgVerteilung`, mit der Mitgliederzahl nach Abs 1.
+    `stimmen` und `kandidaten` haben je Wahlvorschlag einen Eintrag.
     @key 10008329/p131b/abs2/satz1 -/
-def arbvgZjvrSitze (listen jugendliche : Nat) (stimmen : Nat → Nat) : List Nat :=
-  (List.range listen).map (NRWO.Mandatsverteilung.dhondt listen (arbvgZjvrZahl jugendliche) stimmen)
+def arbvgZjvrSitze (stimmen kandidaten : List Nat) (jugendliche : Nat) : Wahlverfahren51.Verteilung :=
+  Wahlverfahren51.arbvgVerteilung stimmen kandidaten (arbvgZjvrZahl jugendliche)
 
-/-- **Wahlvorstand (§ 131b Abs 2 Satz 2):** mindestens zwei Jugendvertrauensratsmitglieder und ein Zentralbetriebsratsmitglied; mehr als eines: offen.
+/-- **Wahlvorstand (§ 131b Abs 2 Satz 2):** mindestens zwei Jugendvertrauensratsmitglieder und ein Zentralbetriebsratsmitglied; mehr als eines: offen. Gibt es
+    keinen Zentralbetriebsrat, regelt der Satz den Fall nicht (offen).
     @key 10008329/p131b/abs2/satz2 -/
-def arbvgWahlvorstand (jvr zbr : Nat) : Wertung :=
-  if jvr < 2 || zbr == 0 then nein else if zbr == 1 then ja else offen
+def arbvgWahlvorstand (jvr : Nat) (zbrBesteht : Bool) (zbr : Nat) : Wertung :=
+  if jvr < 2 then nein else if !zbrBesteht then offen else if zbr == 0 then nein else if zbr == 1 then ja else offen
 
 /-- Lesart der „Höchstzahl der Mitglieder“ in § 131b Abs 3. -/
 inductive Hoechstzahl where
@@ -283,10 +281,13 @@ theorem arbvg_zjvr_weitere_lesarten :
     arbvgWeitereMitglieder 100 7 3 = some 3 ∧ arbvgWeitereMitglieder 100 5 1 = none ∧ arbvgWeitereMitglieder 100 4 0 = some 0 ∧
     arbvgWeitereMitglieder 100 13 9 = some 4 ∧ arbvgWeitereMitglieder 600 6 1 = some 0 ∧ arbvgWeitereMitglieder 600 7 1 = some 1 := by decide
 
-/-- **Satz (Wahl nach d'Hondt):** Drei Listen mit 100, 80 und 30 Stimmen: bei vier Sitzen 2, 2, 0, bei fünf Sitzen 3, 2, 0; Wahlvorstand. -/
+/-- **Satz (Wahl nach d'Hondt):** Drei Listen mit 100, 80 und 30 Stimmen: bei vier Sitzen 2, 2, 0, bei fünf Sitzen 3, 2, 0. Zwei Listen mit je 100 Stimmen und
+    fünf Sitzen: je zwei sicher, den fünften entscheidet das Los. Wahlvorstand mit und ohne Zentralbetriebsrat. -/
 theorem arbvg_zjvr_wahl :
-    arbvgZjvrSitze 3 200 (fun i => [100, 80, 30].getD i 0) = [2, 2, 0] ∧ arbvgZjvrSitze 3 300 (fun i => [100, 80, 30].getD i 0) = [3, 2, 0] ∧
-    arbvgWahlvorstand 2 1 = ja ∧ arbvgWahlvorstand 1 1 = nein ∧ arbvgWahlvorstand 2 0 = nein ∧ arbvgWahlvorstand 3 2 = offen := by decide
+    arbvgZjvrSitze [100, 80, 30] [9, 9, 9] 200 = .eindeutig [2, 2, 0] ∧ arbvgZjvrSitze [100, 80, 30] [9, 9, 9] 300 = .eindeutig [3, 2, 0] ∧
+    arbvgZjvrSitze [100, 100] [9, 9] 300 = .los [2, 2] [0, 1] 1 ∧
+    arbvgWahlvorstand 2 true 1 = ja ∧ arbvgWahlvorstand 1 true 1 = nein ∧ arbvgWahlvorstand 2 true 0 = nein ∧ arbvgWahlvorstand 3 true 2 = offen ∧
+    arbvgWahlvorstand 2 false 0 = offen ∧ arbvgWahlvorstand 1 false 0 = nein := by decide +kernel
 
 /-- **Satz (Einvernehmen, Adressat, Sitzungen, § 131d, § 131e):** ohne Zentralbetriebsrat kein Einvernehmen, Antrag an die Unternehmensführung und keine
     gegenseitige Sitzungsteilnahme. -/

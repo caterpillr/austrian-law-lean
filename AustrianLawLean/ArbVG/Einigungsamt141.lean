@@ -89,7 +89,7 @@ und VfGH nicht abgefragt.
 ## Befunde
 
 * **Befund:** Im Senat hat jede Gruppe so viele Stimmen wie die kleinere Gruppe Anwesende: die überzähligen Jüngsten stimmen nicht mit (`arbvg_einigungsamt_senat`).
-* **Befund:** Ein Schiedsspruch setzt die vorherige schriftliche Unterwerfungserklärung voraus; sonst gibt es ihn nicht (`arbvg_schiedsspruch_unterwerfung`).
+* **Befund:** Ein Schiedsspruch setzt die vorherige schriftliche Unterwerfungserklärung voraus; sonst gibt es ihn nicht (`arbvg_einigungsamt_schiedsspruch`).
 
 ## Annahmen
 
@@ -100,11 +100,12 @@ und VfGH nicht abgefragt.
 
 * §§ 147 bis 151: Geschäftsführung, Gebühren, Einsicht, Gebührenfreiheit und Amtshilfe (reine Verwaltung).
 * Die Gelöbnisse (§ 141 Abs 2 und 5) und die Sachverständigen (§ 142 Abs 4).
+* Errichtung und Zusammensetzung des Amtes (§ 141 Abs 1), die Wiederbestellung (Abs 5 Satz 5) und die Aufzählung der Zuständigkeiten (§ 158 Abs 1 außer Z 2).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 141 bis 158 ArbVG (Bestellung, Senate, Einigungsverhandlung, Schiedsspruch) | `arbvg_einigungsamt_senat`, `arbvg_schiedsspruch_unterwerfung`, `arbvg_einigungsamt_bestellung`
+-- Modultabelle: §§ 141 bis 158 ArbVG (Bestellung, Senate, Einigungsverhandlung, Schiedsspruch) | `arbvg_einigungsamt_senat`, `arbvg_einigungsamt_schiedsspruch`, `arbvg_einigungsamt_bestellung`
 
 namespace AustrianLawLean.ArbVG.Einigungsamt141
 
@@ -115,20 +116,18 @@ open AustrianLawLean.AVG.Fristen (Kalender kalender2026 fristEndeWochen fristEnd
 
 /-! ## Errichtung und Bestellung (§ 141) -/
 
-/-- **Ernennung des Vorsitzenden und der Stellvertreter (§ 141 Abs 1 und 2):** durch den Bundesminister nach Anhörung der beiden Kammern, auf unbestimmte Zeit und
-    auf Widerruf.
-    @key 10008329/p141/abs1/satz1
-    @key 10008329/p141/abs1/satz2
-    @key 10008329/p141/abs1/satz3
-    @key 10008329/p141/abs2/satz1
+/-- **Ernennung des Vorsitzenden und der Stellvertreter (§ 141 Abs 2):** durch den Bundesminister nach Anhörung der beiden Kammern.
+    @nicht-modelliert 10008329/p141/abs1/satz1: Errichtung des Amtes, Organisation
+    @nicht-modelliert 10008329/p141/abs1/satz2: Wirkungsbereich im ganzen Bundesgebiet
+    @nicht-modelliert 10008329/p141/abs1/satz3: Zusammensetzung nach Bedarf, keine Entscheidung im Einzelfall
     @nicht-modelliert 10008329/p141/abs2/satz2: Gelöbnis, keine Rechtsfolge im Modell -/
 structure Vorsitzernennung where
   anhoerungWko : Bool
   anhoerungBak : Bool
 
-/-- Die Ernennung entspricht § 141 Abs 2 nur, wenn beide Kammern angehört wurden.
+/-- Beide Kammern wurden angehört (die Voraussetzung des § 141 Abs 2 Satz 1; unbestimmte Zeit und Widerruf sind nicht gerechnet).
     @key 10008329/p141/abs2/satz1 -/
-def arbvgErnennungOrdnungsgemaess (e : Vorsitzernennung) : Bool := e.anhoerungWko && e.anhoerungBak
+def arbvgErnennungNachAnhoerung (e : Vorsitzernennung) : Bool := e.anhoerungWko && e.anhoerungBak
 
 /-- **Vorschlagsfrist (§ 141 Abs 3 Satz 2):** zwei Monate ab der Aufforderung.
     @key 10008329/p141/abs3/satz2 -/
@@ -164,7 +163,7 @@ def arbvgEnthebung (l : Enthebungslage) : Wertung :=
     @key 10008329/p141/abs5/satz1
     @key 10008329/p141/abs5/satz3
     @key 10008329/p141/abs5/satz4
-    @key 10008329/p141/abs5/satz5
+    @nicht-modelliert 10008329/p141/abs5/satz5: Wiederbestellung zulässig, ohne Voraussetzung oder Grenze
     @nicht-modelliert 10008329/p141/abs5/satz2: Gelöbnis -/
 def arbvgAmtOffen (amtsdauerBeginn stichtag : Datum) (wiederbesetzt : Bool) : Bool :=
   Datum.le stichtag (Datum.plusJahre amtsdauerBeginn 5) || !wiederbesetzt
@@ -228,33 +227,21 @@ def arbvgBeaTaetig : Antragsteller → Bool
     @key 10008329/p154/abs3 -/
 def arbvgVereinbarungIstKv (schriftlich : Bool) : Wertung := if schriftlich then ja else offen
 
-/-- **Schiedsspruch (§ 155):** nur wenn beide Streitteile vorher schriftlich erklären, sich zu unterwerfen. Ob er dann gefällt wird, steht im Ermessen
-    (‚kann‘); die Funktion sagt nur, ob er zulässig ist. Ein Schiedsspruch gilt als Kollektivvertrag.
+/-- **Schiedsspruch (§ 155):** nur wenn die Streitteile vorher schriftlich erklären, sich zu unterwerfen. `erklaerungen` hat je Streitteil einen Wahrheitswert
+    (mindestens zwei Streitteile, sonst kein Streit). Ob er dann gefällt wird, steht im Ermessen (‚kann‘); die Funktion sagt nur, ob er zulässig ist. Ein
+    Schiedsspruch gilt als Kollektivvertrag.
     @key 10008329/p155/t1/satz1
     @key 10008329/p155/t1/satz2 -/
-def arbvgSchiedsspruchZulaessig (schriftlichVorher : Nat) : Bool := decide (2 ≤ schriftlichVorher)
+def arbvgSchiedsspruchZulaessig (erklaerungen : List Bool) : Bool := decide (2 ≤ erklaerungen.length) && erklaerungen.all id
 
-/-! ## Sonstige Zuständigkeiten (§ 158) -/
+/-! ## Sonstige Zuständigkeiten (§ 158)
 
-/-- Die Zuständigkeiten nach § 158 Abs 1. -/
-inductive Zustaendigkeit where
-  | kollektivvertragsfaehigkeit
-  | gutachtenKvAuslegung
-  | satzungOderMindestlohntarif
-  | lehrlingseinkommen
-  | kataster
-  deriving DecidableEq, Repr
-
-/-- Die Aufzählung des § 158 Abs 1.
-    @key 10008329/p158/abs1/satz1
-    @key 10008329/p158/abs1/z1
-    @key 10008329/p158/abs1/z2
-    @key 10008329/p158/abs1/z3/satz1
-    @key 10008329/p158/abs1/z3/satz2
-    @key 10008329/p158/abs1/z4
-    @key 10008329/p158/abs1/z5 -/
-def arbvgZustaendigkeiten : List Zustaendigkeit :=
-  [.kollektivvertragsfaehigkeit, .gutachtenKvAuslegung, .satzungOderMindestlohntarif, .lehrlingseinkommen, .kataster]
+@nicht-modelliert 10008329/p158/abs1/satz1: Aufzählung der Zuständigkeiten, ohne Fallentscheidung
+@nicht-modelliert 10008329/p158/abs1/z1: Zuständigkeit für die Kollektivvertragsfähigkeit (§ 5)
+@nicht-modelliert 10008329/p158/abs1/z3/satz1: Zuständigkeit für Satzung und Mindestlohntarif
+@nicht-modelliert 10008329/p158/abs1/z3/satz2: Zuständigkeit für Satzung und Mindestlohntarif
+@nicht-modelliert 10008329/p158/abs1/z4: Zuständigkeit für Lehrlingseinkommen
+@nicht-modelliert 10008329/p158/abs1/z5: Führung eines Katasters -/
 
 /-- Wer um ein Gutachten ersucht. -/
 inductive Ersucher where
@@ -290,15 +277,16 @@ theorem arbvg_einigungsamt_bestellung :
     arbvgBindungAnVorschlag kalender2026 ⟨2026, 3, 2⟩ none = false ∧
     arbvgAmtOffen ⟨2021, 6, 1⟩ ⟨2026, 6, 1⟩ true = true ∧ arbvgAmtOffen ⟨2021, 6, 1⟩ ⟨2026, 6, 2⟩ true = false ∧
     arbvgAmtOffen ⟨2021, 6, 1⟩ ⟨2027, 6, 2⟩ false = true ∧
-    arbvgErnennungOrdnungsgemaess ⟨true, true⟩ = true ∧ arbvgErnennungOrdnungsgemaess ⟨true, false⟩ = false ∧
+    arbvgErnennungNachAnhoerung ⟨true, true⟩ = true ∧ arbvgErnennungNachAnhoerung ⟨true, false⟩ = false ∧
     arbvgEnthebung ⟨false, nein, nein, true⟩ = ja ∧ arbvgEnthebung ⟨false, offen, nein, false⟩ = offen ∧
     arbvgEnthebung ⟨false, nein, nein, false⟩ = nein ∧ arbvgEnthebung ⟨true, nein, nein, false⟩ = ja := by decide +kernel
 
-/-- **Satz (Schiedsspruch und Einigung):** ohne beide schriftlichen Erklärungen kein Schiedsspruch; schriftliche Einigung ist Kollektivvertrag; ohne Antrag keine
-    Einigungsverhandlung; Gutachten nur auf Ersuchen von Gericht oder Behörde. -/
-theorem arbvg_schiedsspruch_unterwerfung :
-    arbvgSchiedsspruchZulaessig 2 = true ∧ arbvgSchiedsspruchZulaessig 1 = false ∧ arbvgSchiedsspruchZulaessig 0 = false ∧
+/-- **Satz (Schiedsspruch und Einigung):** ohne schriftliche Erklärung aller Streitteile kein Schiedsspruch; schriftliche Einigung ist Kollektivvertrag; ohne
+    Antrag keine Einigungsverhandlung; Gutachten nur auf Ersuchen von Gericht oder Behörde. -/
+theorem arbvg_einigungsamt_schiedsspruch :
+    arbvgSchiedsspruchZulaessig [true, true] = true ∧ arbvgSchiedsspruchZulaessig [true, false] = false ∧ arbvgSchiedsspruchZulaessig [true, true, false] = false ∧
+    arbvgSchiedsspruchZulaessig [true] = false ∧ arbvgSchiedsspruchZulaessig [] = false ∧
     arbvgVereinbarungIstKv true = ja ∧ arbvgVereinbarungIstKv false = offen ∧ arbvgBeaTaetig .niemand = false ∧ arbvgBeaTaetig .sonstige = false ∧ arbvgBeaTaetig .beteiligtePartei = true ∧
-    arbvgGutachtenAufErsuchen .gericht = true ∧ arbvgGutachtenAufErsuchen .sonstige = false ∧ arbvgZustaendigkeiten = [.kollektivvertragsfaehigkeit, .gutachtenKvAuslegung, .satzungOderMindestlohntarif, .lehrlingseinkommen, .kataster] := by decide
+    arbvgGutachtenAufErsuchen .gericht = true ∧ arbvgGutachtenAufErsuchen .sonstige = false := by decide
 
 end AustrianLawLean.ArbVG.Einigungsamt141

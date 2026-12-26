@@ -79,39 +79,45 @@ Abfragen des RIS vom 26. Dezember 2026. Zu § 170 im Volltext der Justiz (‚§ 
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **Nachfolgewahl zwischen 1. November und 31. Dezember 2020 (§ 170 Abs 1):** Der Zeitraum wurde bis 31. Dezember verlängert; ob auch die Schwelle für die
-  Nachfolgewahl (‚nach dem 31. Oktober 2020‘) mitrückt, ist nicht gesagt (offen).
-* **Postlauf beim Strafantrag (§ 160 Abs 2):** Ob die Sechswochenfrist durch Aufgabe zur Post gewahrt ist, sagt § 160 nicht; das Modell rechnet den Tag des
-  Einlangens.
+* **Alte Rechtsakte (§ 164):** § 164 sagt nur, dass das Inkrafttreten Bestand und Wirksamkeit nicht berührt, nicht, dass alte Akte heute noch gelten. Spätere
+  Beendigungen (etwa ein Kollektivvertrag an Stelle einer Tarifordnung, RS0114019) sind Eingaben.
 
 ## Befunde
 
-* **Befund:** Die Anfechtungsfrist des § 105 Abs 4 war vom 16. März bis 30. April 2020 gehemmt; für Zugang am 1. April 2020 endet die Zweiwochenfrist am 14. Mai 2020
-  (`arbvg_covid_anfechtungsfrist`).
-* **Befund:** Eine Verwaltungsübertretung nach § 160 Abs 1 wird nur auf Antrag eines Privatanklägers verfolgt, je nach Vorschrift eines anderen (`arbvg_strafantrag_berechtigte`).
+* **Befund:** Die Anfechtungsfristen der §§ 105 Abs 4 und 107 waren vom 16. März bis 30. April 2020 gehemmt; für Zugang am 1. April 2020 endet die
+  Zweiwochenfrist am 14. Mai 2020 (`arbvg_covid_anfechtungsfrist`).
+* **Befund:** Eine Verwaltungsübertretung nach § 160 Abs 1 wird nur auf Antrag eines Privatanklägers verfolgt, je nach Vorschrift eines anderen (`arbvg_strafantrag_berechtigte`);
+  ein am letzten Tag zur Post gegebener Antrag ist rechtzeitig (`arbvg_strafantrag_frist`).
 
 ## Annahmen
 
 * Die Kalender der freien Tage (§ 33 Abs 2 AVG) gibt der Aufrufer.
 * Ob eine strengere Strafnorm eines anderen Gesetzes greift, ist eine Wertung.
+* **Postlauf beim Strafantrag:** § 169 ArbVG mit § 33 Abs 3 AVG (Z 1 Übergabe an den Zustelldienst, Z 2 Versendung im elektronischen Verkehr). RS0052030 sagt
+  das für die Anfechtungsfristen; für den Strafantrag folgt es aus dem Wortlaut des § 169 (alle Fristen des Gesetzes).
+* `arbvgAntragsErfordernisErfuellt` prüft nur das Antragserfordernis des § 160 Abs 2; Verjährung und eine strengere Strafnorm prüft es nicht.
 
 ## Nicht modelliert
 
 * §§ 161 (Verordnungsermächtigungen), 162 (Außerkrafttreten) und 170 Abs 4 (Landarbeit).
 * § 163 Abs 2: Regiebetriebe bis 30. Juni 1976 (abgelaufen).
 * Verwaltungsstrafverfahren (§ 56 Abs 2 bis 4 VStG, § 160 Abs 3) und Verjährung.
+* § 170 Abs 1 (Tätigkeitsdauer 2020) steht in `ArbVG.Fortdauer62b` (`ArbVG.Fortdauer62b.arbvgEnde2020`); die Hemmung des § 170 Abs 2 in
+  `ArbVG.Kuendigungsverfahren`. § 272 Abs 33 Satz 2 erlaubt eine Verlängerung des Endtermins 30. April 2020 durch Verordnung: In der RIS-Suche (BgblAuth,
+  ‚170 Arbeitsverfassungsgesetz‘, Abfrage vom 26. Dezember 2026, 31 Treffer; dazu Titelsuche ‚Arbeitsverfassungsgesetz‘ 1. März bis 31. Dezember 2020, 3 Treffer)
+  keine gefunden; BGBl II Nr. 460/2020 verlängert nur den Zeitraum des Abs 1.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 160 bis 165, 170 ArbVG (Strafen, Privatanklage, Weitergeltung, COVID-19), VwGH 93/02/0240 | `arbvg_strafantrag_berechtigte`, `arbvg_strafantrag_frist`, `arbvg_covid_taetigkeitsdauer`, `arbvg_covid_anfechtungsfrist`
+-- Modultabelle: §§ 160 bis 165, 170 ArbVG (Strafen, Privatanklage, Weitergeltung, COVID-19), VwGH 93/02/0240 | `arbvg_strafantrag_berechtigte`, `arbvg_strafantrag_frist`, `arbvg_covid_anfechtungsfrist`
 
 namespace AustrianLawLean.ArbVG.Strafbestimmungen160
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
-open AustrianLawLean.AVG.Fristen (Kalender kalender2026 fristEndeWochen fristEndeMonate tagNr)
+open AustrianLawLean.AVG.Fristen (Kalender kalender2026 fristEndeWochen rechtzeitigMitPostlauf)
 
 /-! ## Strafen und Privatanklage (§ 160) -/
 
@@ -173,13 +179,16 @@ def arbvgStrafantragFristEnde (k : Kalender) (w : Kenntnis) : Datum :=
   let beginn := if Datum.le w.uebertretung w.taeter then w.taeter else w.uebertretung
   Datum.ofTag (fristEndeWochen k beginn.toTag 6)
 
-/-- **Verfolgbarkeit:** nur mit fristgerechtem Antrag des zuständigen Privatanklägers. `antrag` ist der Tag des Einlangens, `durch` der Antragsteller.
+/-- **Antragserfordernis (§ 160 Abs 2):** erfüllt nur mit fristgerechtem Antrag des zuständigen Privatanklägers. `eingelangt` ist der Tag, an dem der Antrag bei
+    der Behörde einlangt (`none`: kein Antrag), `aufgabe` der Tag der Übergabe an einen Zustelldienst oder der elektronischen Versendung, falls so eingebracht
+    (§ 169 mit § 33 Abs 3 AVG: dann zählt dieser Tag). ‚Nur zu verfolgen und zu bestrafen, wenn‘ ist eine notwendige Bedingung: `true` heißt nicht, dass bestraft
+    wird.
     @key 10008329/p160/abs2/satz1
     @nicht-modelliert 10008329/p160/abs3: Anwendung von § 56 Abs 2 bis 4 VStG -/
-def arbvgVerfolgbar (k : Kalender) (w : Kenntnis) (ue : Uebertretung) (durch : Privatanklaeger) (antrag : Option Datum) : Bool :=
-  match antrag with
+def arbvgAntragsErfordernisErfuellt (k : Kalender) (w : Kenntnis) (ue : Uebertretung) (durch : Privatanklaeger) (eingelangt aufgabe : Option Datum) : Bool :=
+  match eingelangt with
   | none => false
-  | some a => durch == arbvgPrivatanklaeger ue && Datum.le a (arbvgStrafantragFristEnde k w)
+  | some a => durch == arbvgPrivatanklaeger ue && rechtzeitigMitPostlauf (arbvgStrafantragFristEnde k w).toTag (aufgabe.getD a).toTag
 
 /-! ## Verordnungsermächtigungen und Übergang (§§ 161 bis 165)
 
@@ -215,59 +224,42 @@ def arbvgKvgArt3Weiter (dienststellePvg fielUnterArt3 : Bool) : Bool := dienstst
 inductive Altakt where
   | kollektivvertragSatzungTarifLehrlingseinkommen
   | arbeitsordnung
+  /-- Dienstordnung nach § 200 Allgemeines Berggesetz. -/
+  | dienstordnung
   | betriebsvereinbarung
   | tarifordnung
   deriving DecidableEq, Repr
 
-/-- **Weitergeltung (§ 164 Abs 1 bis 3):** Die 1974 geltenden Akte gelten weiter; Arbeitsordnungen und Betriebsvereinbarungen nur, soweit sie nicht durch
-    Betriebsvereinbarung ersetzt oder aufgehoben wurden.
+/-- **Gilt ein 1974 bestehender Akt heute noch (§ 164 Abs 1 bis 3)?** Das Inkrafttreten berührt ihn nicht; er gilt nicht mehr, wenn er später beendet wurde
+    (`spaeterBeendet`, Wertung), Arbeits- und Dienstordnungen und Betriebsvereinbarungen auch nicht, soweit eine Betriebsvereinbarung sie ersetzt oder aufgehoben hat
+    (`durchBvErsetzt`). Alte Betriebsvereinbarungen gelten nur, wenn sie nach dem Betriebsrätegesetz zulässig waren (`nachBrgZulaessig`, RS0101804).
     @key 10008329/p164/abs1
     @key 10008329/p164/abs2/satz1
     @key 10008329/p164/abs2/satz2
+    @key 10008329/p164/abs2/satz3
     @key 10008329/p164/abs3 -/
-def arbvgAltaktGilt (a : Altakt) (durchBvErsetzt : Bool) : Bool :=
-  match a with
-  | .arbeitsordnung | .betriebsvereinbarung => !durchBvErsetzt
-  | _ => true
+def arbvgAltaktGilt (a : Altakt) (durchBvErsetzt : Bool) (nachBrgZulaessig spaeterBeendet : Wertung) : Wertung :=
+  let ersetzt := match a with
+    | .arbeitsordnung | .dienstordnung | .betriebsvereinbarung => durchBvErsetzt
+    | _ => false
+  let zulaessig := match a with
+    | .betriebsvereinbarung => nachBrgZulaessig
+    | _ => ja
+  und (und (ofBool (!ersetzt)) zulaessig) (nicht spaeterBeendet)
 
 /-- **Aufhebung einer alten Arbeitsordnung durch die Schlichtungsstelle (§ 164 Abs 2 Satz 3):** ohne Einigung auf Antrag des Betriebsinhabers oder des
     Betriebsrates (‚kann‘).
-    @key 10008329/p164/abs2/satz3
     @key 10008329/p164/abs2/satz4
-    @key 10008329/p164/abs2/satz5 -/
+    @nicht-modelliert 10008329/p164/abs2/satz5: sinngemäße Anwendung des § 146 Abs 2 (Entscheidung der Schlichtungsstelle) -/
 def arbvgArbeitsordnungAufhebbar (einigung antrag : Bool) : Bool := !einigung && antrag
 
-/-- **Kollektivvertragsfähigkeit (§ 165):** eine 1974 zuerkannte bleibt, bis gegenteilig entschieden wird.
+/-- **Kollektivvertragsfähigkeit (§ 165):** eine 1974 bereits zuerkannte Fähigkeit einer auf freiwilliger Mitgliedschaft beruhenden Berufsvereinigung bleibt, bis
+    gegenteilig entschieden wird. Für andere Körperschaften sagt § 165 nichts (`none`).
     @key 10008329/p165/t1 -/
-def arbvgKvFaehigkeitAlt (zuerkanntVor1974 gegenteilEntschieden : Bool) : Bool := zuerkanntVor1974 && !gegenteilEntschieden
+def arbvgKvFaehigkeitAlt (freiwilligeBerufsvereinigung zuerkanntVor1974 gegenteilEntschieden : Bool) : Option Bool :=
+  if freiwilligeBerufsvereinigung then some (zuerkanntVor1974 && !gegenteilEntschieden) else none
 
 /-! ## COVID-19 (§ 170) -/
-
-/-- Ende der Tätigkeitsdauer eines Organs (§ 170 Abs 1). -/
-inductive Taetigkeitsende where
-  | regulaer (d : Datum)
-  /-- Verlängert bis zur Konstituierung des Nachfolgers. -/
-  | bisKonstituierung (d : Datum)
-  | offen
-  deriving DecidableEq, Repr
-
-/-- Die Nachfolgewahl. -/
-structure Nachfolge where
-  /-- Tag der Wahl. -/
-  wahl : Datum
-  konstituierung : Datum
-  fristenEingehalten : Bool
-
-/-- **Verlängerung (§ 170 Abs 1, BGBl II Nr. 460/2020):** endet die Dauer vom 16. März bis 31. Dezember 2020, läuft sie bis zur Konstituierung eines nach dem
-    31. Oktober 2020 unter Einhaltung der Fristen gewählten Organs. Wahl bis 31. Oktober oder nicht fristgerecht: offen; Wahl vom 1. November bis 31. Dezember
-    2020: offen; ohne Nachfolge: offen.
-    @key 10008329/p170/abs1 -/
-def arbvgCovidEnde (ende : Datum) (n : Option Nachfolge) : Taetigkeitsende :=
-  if Datum.lt ende ⟨2020, 3, 16⟩ || Datum.lt ⟨2020, 12, 31⟩ ende then .regulaer ende
-  else match n with
-    | none => .offen
-    | some x =>
-      if !x.fristenEingehalten || Datum.le x.wahl ⟨2020, 12, 31⟩ then .offen else .bisKonstituierung x.konstituierung
 
 /-- Was eine Kurzarbeits-Betriebsvereinbarung zum Verbrauch regeln darf. -/
 inductive Verbrauch where
@@ -294,51 +286,43 @@ theorem arbvg_strafantrag_berechtigte :
     arbvgPrivatanklaeger .p109 = .organNachParagraph113 ∧ arbvgPrivatanklaeger .p115Abs4 = .betriebsinhaber ∧
     arbvgStrafrahmenCent nein = some 218000 ∧ arbvgStrafrahmenCent ja = none ∧ arbvgStrafrahmenCent offen = none := by decide
 
-/-- **Satz (Antragsfrist):** Übertretung bekannt am 2. März 2026, Täter am 9. März: sechs Wochen ab 9. März enden am 20. April; am 20. fristgerecht, am 21. nicht;
-    ohne Antrag oder vom falschen Antragsteller keine Verfolgung. -/
+/-- **Satz (Antragsfrist):** Übertretung bekannt am 2. März 2026, Täter am 9. März: sechs Wochen ab 9. März enden am 20. April; am 20. rechtzeitig, am 21. nicht;
+    am 20. zur Post gegeben und erst am 24. eingelangt rechtzeitig, am 21. zur Post nicht; ohne Antrag oder vom falschen Antragsteller nicht erfüllt. -/
 theorem arbvg_strafantrag_frist :
     arbvgStrafantragFristEnde kalender2026 ⟨⟨2026, 3, 2⟩, ⟨2026, 3, 9⟩⟩ = ⟨2026, 4, 20⟩ ∧
     arbvgStrafantragFristEnde kalender2026 ⟨⟨2026, 3, 9⟩, ⟨2026, 3, 2⟩⟩ = ⟨2026, 4, 20⟩ ∧
-    arbvgVerfolgbar kalender2026 ⟨⟨2026, 3, 2⟩, ⟨2026, 3, 9⟩⟩ .p99Abs3bis5 .betriebsrat (some ⟨2026, 4, 20⟩) = true ∧
-    arbvgVerfolgbar kalender2026 ⟨⟨2026, 3, 2⟩, ⟨2026, 3, 9⟩⟩ .p99Abs3bis5 .betriebsrat (some ⟨2026, 4, 21⟩) = false ∧
-    arbvgVerfolgbar kalender2026 ⟨⟨2026, 3, 2⟩, ⟨2026, 3, 9⟩⟩ .p99Abs3bis5 .wahlvorstand (some ⟨2026, 4, 1⟩) = false ∧
-    arbvgVerfolgbar kalender2026 ⟨⟨2026, 3, 2⟩, ⟨2026, 3, 9⟩⟩ .p55Abs3 .wahlvorstand none = false := by decide +kernel
+    arbvgAntragsErfordernisErfuellt kalender2026 ⟨⟨2026, 3, 2⟩, ⟨2026, 3, 9⟩⟩ .p99Abs3bis5 .betriebsrat (some ⟨2026, 4, 20⟩) none = true ∧
+    arbvgAntragsErfordernisErfuellt kalender2026 ⟨⟨2026, 3, 2⟩, ⟨2026, 3, 9⟩⟩ .p99Abs3bis5 .betriebsrat (some ⟨2026, 4, 21⟩) none = false ∧
+    arbvgAntragsErfordernisErfuellt kalender2026 ⟨⟨2026, 3, 2⟩, ⟨2026, 3, 9⟩⟩ .p99Abs3bis5 .betriebsrat (some ⟨2026, 4, 24⟩) (some ⟨2026, 4, 20⟩) = true ∧
+    arbvgAntragsErfordernisErfuellt kalender2026 ⟨⟨2026, 3, 2⟩, ⟨2026, 3, 9⟩⟩ .p99Abs3bis5 .betriebsrat (some ⟨2026, 4, 24⟩) (some ⟨2026, 4, 21⟩) = false ∧
+    arbvgAntragsErfordernisErfuellt kalender2026 ⟨⟨2026, 3, 2⟩, ⟨2026, 3, 9⟩⟩ .p99Abs3bis5 .wahlvorstand (some ⟨2026, 4, 1⟩) none = false ∧
+    arbvgAntragsErfordernisErfuellt kalender2026 ⟨⟨2026, 3, 2⟩, ⟨2026, 3, 9⟩⟩ .p55Abs3 .wahlvorstand none none = false := by decide +kernel
 
-/-- **Satz (Übergangsrecht):** KVG Art III nur für PVG-Dienststellen; alte Arbeitsordnungen bis zur Ersetzung; Aufhebung nur ohne Einigung und auf Antrag;
-    Kollektivvertragsfähigkeit bis zur gegenteiligen Entscheidung. -/
+/-- **Satz (Übergangsrecht):** KVG Art III nur für PVG-Dienststellen; alte Arbeits- und Dienstordnungen bis zur Ersetzung; alte Betriebsvereinbarungen nur, wenn nach
+    dem Betriebsrätegesetz zulässig; spätere Beendigung beendet jeden Akt; Aufhebung nur ohne Einigung und auf Antrag; Kollektivvertragsfähigkeit freiwilliger
+    Vereinigungen bis zur gegenteiligen Entscheidung, sonst keine Antwort. -/
 theorem arbvg_uebergang_faelle :
     arbvgKvgArt3Weiter true true = true ∧ arbvgKvgArt3Weiter false true = false ∧ arbvgKvgArt3Weiter true false = false ∧
-    arbvgAltaktGilt .arbeitsordnung true = false ∧ arbvgAltaktGilt .arbeitsordnung false = true ∧ arbvgAltaktGilt .betriebsvereinbarung true = false ∧
-    arbvgAltaktGilt .tarifordnung true = true ∧ arbvgAltaktGilt .kollektivvertragSatzungTarifLehrlingseinkommen true = true ∧
+    arbvgAltaktGilt .arbeitsordnung true ja nein = nein ∧ arbvgAltaktGilt .arbeitsordnung false nein nein = ja ∧ arbvgAltaktGilt .dienstordnung true ja nein = nein ∧
+    arbvgAltaktGilt .dienstordnung false ja nein = ja ∧ arbvgAltaktGilt .betriebsvereinbarung true ja nein = nein ∧ arbvgAltaktGilt .betriebsvereinbarung false nein nein = nein ∧
+    arbvgAltaktGilt .betriebsvereinbarung false offen nein = offen ∧ arbvgAltaktGilt .betriebsvereinbarung false ja nein = ja ∧
+    arbvgAltaktGilt .tarifordnung true ja nein = ja ∧ arbvgAltaktGilt .tarifordnung false ja ja = nein ∧ arbvgAltaktGilt .tarifordnung false ja offen = offen ∧
+    arbvgAltaktGilt .kollektivvertragSatzungTarifLehrlingseinkommen true nein nein = ja ∧
     arbvgArbeitsordnungAufhebbar false true = true ∧ arbvgArbeitsordnungAufhebbar true true = false ∧ arbvgArbeitsordnungAufhebbar false false = false ∧
-    arbvgKvFaehigkeitAlt true false = true ∧ arbvgKvFaehigkeitAlt true true = false ∧ arbvgKvFaehigkeitAlt false false = false := by decide
+    arbvgKvFaehigkeitAlt true true false = some true ∧ arbvgKvFaehigkeitAlt true true true = some false ∧ arbvgKvFaehigkeitAlt true false false = some false ∧
+    arbvgKvFaehigkeitAlt false true false = none := by decide
 
-/-- **Satz (Tätigkeitsdauer 2020):** Ende am 15. März 2020 und am 1. Jänner 2021 regulär; am 16. März und 31. Dezember 2020 verlängert bis zur Konstituierung eines
-    2021 gewählten Organs; Nachfolgewahl am 15. Dezember 2020: offen; ohne Wahl: offen. -/
-theorem arbvg_covid_taetigkeitsdauer :
-    arbvgCovidEnde ⟨2020, 3, 15⟩ none = .regulaer ⟨2020, 3, 15⟩ ∧ arbvgCovidEnde ⟨2021, 1, 1⟩ none = .regulaer ⟨2021, 1, 1⟩ ∧
-    arbvgCovidEnde ⟨2020, 3, 16⟩ (some ⟨⟨2021, 1, 20⟩, ⟨2021, 2, 1⟩, true⟩) = .bisKonstituierung ⟨2021, 2, 1⟩ ∧
-    arbvgCovidEnde ⟨2020, 12, 31⟩ (some ⟨⟨2021, 1, 20⟩, ⟨2021, 2, 1⟩, true⟩) = .bisKonstituierung ⟨2021, 2, 1⟩ ∧
-    arbvgCovidEnde ⟨2020, 5, 1⟩ (some ⟨⟨2020, 12, 15⟩, ⟨2020, 12, 30⟩, true⟩) = .offen ∧
-    arbvgCovidEnde ⟨2020, 5, 1⟩ (some ⟨⟨2021, 1, 20⟩, ⟨2021, 2, 1⟩, false⟩) = .offen ∧
-    arbvgCovidEnde ⟨2020, 5, 1⟩ none = .offen ∧
-    arbvgCovidEnde ⟨2020, 5, 1⟩ (some ⟨⟨2020, 12, 31⟩, ⟨2021, 1, 15⟩, true⟩) = .offen ∧
-    arbvgCovidEnde ⟨2020, 5, 1⟩ (some ⟨⟨2021, 1, 1⟩, ⟨2021, 1, 15⟩, true⟩) = .bisKonstituierung ⟨2021, 1, 15⟩ ∧
+/-- **Satz (Corona-Kurzarbeit, § 170 Abs 3):** Urlaub aus dem laufenden Urlaubsjahr nicht, Urlaub aus Vorjahren und Zeitguthaben schon. -/
+theorem arbvg_kurzarbeit_verbrauch :
     arbvgKurzarbeitBvDarf .urlaubLaufendesJahr = false ∧ arbvgKurzarbeitBvDarf .urlaubAusVorjahren = true ∧ arbvgKurzarbeitBvDarf .zeitguthaben = true := by
-  decide +kernel
+  decide
 
-/-- Ausgewählte freie Tage 2020 (Feiertage und Karfreitag), für die Beispiele. -/
-def beispielKalender2020 : Kalender where
-  keineFeiertage := [tagNr 2020 4 10]
-  freieTage := [tagNr 2020 4 10, tagNr 2020 4 13, tagNr 2020 5 1, tagNr 2020 5 21, tagNr 2020 6 1, tagNr 2020 6 11]
-
-/-- **Satz (Hemmung der Anfechtungsfrist, § 170 Abs 2):** Die Funktion der Kündigungsverfahren rechnet sie ein: Beginn am 15. März 2020, eine Woche: Ende 7. Mai; Beginn
-    am 1. März 2020, vier Wochen: 14. Mai; Beginn am 1. April 2020, zwei Wochen: 14. Mai; Beginn am 1. Mai 2020: ungehemmt 15. Mai.
-    @key 10008329/p170/abs2 -/
+/-- **Satz (Hemmung der Anfechtungsfrist, § 170 Abs 2):** Die Funktion der Kündigungsverfahren rechnet sie ein: Beginn am 15. März 2020, eine Woche: Ende 7. Mai;
+    Beginn am 1. März 2020, vier Wochen: 14. Mai; Beginn am 1. April 2020, zwei Wochen: 14. Mai; Beginn am 1. Mai 2020: ungehemmt 15. Mai. -/
 theorem arbvg_covid_anfechtungsfrist :
-    Kuendigungsverfahren.coronaFristEnde beispielKalender2020 ⟨2020, 3, 15⟩ 1 = some ⟨2020, 5, 7⟩ ∧
-    Kuendigungsverfahren.coronaFristEnde beispielKalender2020 ⟨2020, 3, 1⟩ 4 = some ⟨2020, 5, 14⟩ ∧
-    Kuendigungsverfahren.coronaFristEnde beispielKalender2020 ⟨2020, 4, 1⟩ 2 = some ⟨2020, 5, 14⟩ ∧
-    Kuendigungsverfahren.coronaFristEnde beispielKalender2020 ⟨2020, 5, 1⟩ 2 = some ⟨2020, 5, 15⟩ := by decide +kernel
+    Kuendigungsverfahren.coronaFristEnde Kuendigungsverfahren.beispielKalender2020 ⟨2020, 3, 15⟩ 1 = some ⟨2020, 5, 7⟩ ∧
+    Kuendigungsverfahren.coronaFristEnde Kuendigungsverfahren.beispielKalender2020 ⟨2020, 3, 1⟩ 4 = some ⟨2020, 5, 14⟩ ∧
+    Kuendigungsverfahren.coronaFristEnde Kuendigungsverfahren.beispielKalender2020 ⟨2020, 4, 1⟩ 2 = some ⟨2020, 5, 14⟩ ∧
+    Kuendigungsverfahren.coronaFristEnde Kuendigungsverfahren.beispielKalender2020 ⟨2020, 5, 1⟩ 2 = some ⟨2020, 5, 15⟩ := by decide +kernel
 
 end AustrianLawLean.ArbVG.Strafbestimmungen160

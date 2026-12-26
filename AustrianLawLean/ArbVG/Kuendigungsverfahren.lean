@@ -358,21 +358,27 @@ theorem rechtzeitigAm_grenzen :
     rechtzeitigAm .keinAnfechtungsrecht ⟨2026, 3, 16⟩ = .keinAnfechtungsrecht ∧ rechtzeitigAm .offen ⟨2026, 3, 16⟩ = .offen := by
   decide
 
+/-- Freie Tage 2020 für die Beispiele (Feiertage, Karfreitag); nicht gegen das Feiertagsruhegesetz geprüft. -/
+def beispielKalender2020 : AVG.Fristen.Kalender where
+  keineFeiertage := [AVG.Fristen.tagNr 2020 4 10]
+  freieTage := [AVG.Fristen.tagNr 2020 4 10, AVG.Fristen.tagNr 2020 4 13, AVG.Fristen.tagNr 2020 5 1, AVG.Fristen.tagNr 2020 5 21, AVG.Fristen.tagNr 2020 6 1,
+    AVG.Fristen.tagNr 2020 6 11]
+
 /-- **Satz (Hemmung im Frühjahr 2020, § 170 Abs 2), Grenzen:** Frist vor dem 16. März abgelaufen: ungehemmt; verschiebt nur § 33 Abs 2 AVG sie auf den 16. März
-(Beginn 7. 3., rechnerisch Samstag, 14. 3.): keine Antwort; rechnerisches Ende am 16. 3.: gehemmt bis 1. 5.; Beginn am 15. 3.: 7. 5.; am 1. 3. vier Wochen und am 1. 4.
-zwei Wochen: 14. 5.; ab dem 30. April ungehemmt. Nach Widerspruch ab 16. 3.: Betriebsrat bis 7. 5., Arbeitnehmer bis 21. 5. 2020 (Kalender nur mit
-Wochenenden und den Tagen aus `kalender2026`). -/
+(Beginn 7. 3., rechnerisch Samstag, 14. 3.): keine Antwort; rechnerisches Ende am 16. 3.: gehemmt bis 4. 5. (der 1. Mai ist Staatsfeiertag); Beginn am 15. 3.: 7. 5.; am 1. 3. vier Wochen und am 1. 4.
+zwei Wochen: 14. 5.; ab dem 30. April ungehemmt. Nach Widerspruch ab 16. 3.: Betriebsrat bis 7. 5., Arbeitnehmer bis 22. 5. 2020 (der 21. 5. ist Christi Himmelfahrt;
+Kalender `beispielKalender2020`). -/
 theorem coronaFristEnde_grenzen :
-    coronaFristEnde kalender2026 ⟨2020, 3, 2⟩ 1 = some ⟨2020, 3, 9⟩ ∧
-    coronaFristEnde kalender2026 ⟨2020, 2, 29⟩ 1 = some ⟨2020, 3, 9⟩ ∧
-    coronaFristEnde kalender2026 ⟨2020, 3, 7⟩ 1 = none ∧
-    coronaFristEnde kalender2026 ⟨2020, 3, 9⟩ 1 = some ⟨2020, 5, 1⟩ ∧
-    coronaFristEnde kalender2026 ⟨2020, 3, 15⟩ 1 = some ⟨2020, 5, 7⟩ ∧
-    coronaFristEnde kalender2026 ⟨2020, 3, 1⟩ 4 = some ⟨2020, 5, 14⟩ ∧
-    coronaFristEnde kalender2026 ⟨2020, 4, 1⟩ 2 = some ⟨2020, 5, 14⟩ ∧
-    coronaFristEnde kalender2026 ⟨2020, 4, 30⟩ 2 = some ⟨2020, 5, 14⟩ ∧
-    anfechtungsfrist kalender2026 .betriebsratBesteht .betriebsrat .widerspruch true ⟨2020, 3, 16⟩ ⟨2020, 3, 16⟩ = .bis ⟨2020, 5, 7⟩ ∧
-    anfechtungsfrist kalender2026 .betriebsratBesteht .arbeitnehmer .widerspruch true ⟨2020, 3, 16⟩ ⟨2020, 3, 16⟩ = .bis ⟨2020, 5, 21⟩ := by
+    coronaFristEnde beispielKalender2020 ⟨2020, 3, 2⟩ 1 = some ⟨2020, 3, 9⟩ ∧
+    coronaFristEnde beispielKalender2020 ⟨2020, 2, 29⟩ 1 = some ⟨2020, 3, 9⟩ ∧
+    coronaFristEnde beispielKalender2020 ⟨2020, 3, 7⟩ 1 = none ∧
+    coronaFristEnde beispielKalender2020 ⟨2020, 3, 9⟩ 1 = some ⟨2020, 5, 4⟩ ∧
+    coronaFristEnde beispielKalender2020 ⟨2020, 3, 15⟩ 1 = some ⟨2020, 5, 7⟩ ∧
+    coronaFristEnde beispielKalender2020 ⟨2020, 3, 1⟩ 4 = some ⟨2020, 5, 14⟩ ∧
+    coronaFristEnde beispielKalender2020 ⟨2020, 4, 1⟩ 2 = some ⟨2020, 5, 14⟩ ∧
+    coronaFristEnde beispielKalender2020 ⟨2020, 4, 30⟩ 2 = some ⟨2020, 5, 14⟩ ∧
+    anfechtungsfrist beispielKalender2020 .betriebsratBesteht .betriebsrat .widerspruch true ⟨2020, 3, 16⟩ ⟨2020, 3, 16⟩ = .bis ⟨2020, 5, 7⟩ ∧
+    anfechtungsfrist beispielKalender2020 .betriebsratBesteht .arbeitnehmer .widerspruch true ⟨2020, 3, 16⟩ ⟨2020, 3, 16⟩ = .bis ⟨2020, 5, 22⟩ := by
   decide +kernel
 
 /-- **Satz (Postlauf, § 33 Abs 3 AVG):** Fristende 16. 3. 2026: aufgegeben am 16. 3., eingelangt am 20. 3.: rechtzeitig; aufgegeben am

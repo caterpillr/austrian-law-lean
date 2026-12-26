@@ -86,7 +86,7 @@ Die Rechtssätze RS0104170, RS0104171 und RS0104174 sind Entscheidungen zum deut
 
 ## Nicht modelliert
 
-* § 144 Abs 2a (Weisungsfreiheit, Abberufung), § 144 Abs 4, § 145 Abs 1, 2, 2a, 4 und 6 (Listen), § 146 Abs 3 (Verfahrensvorschriften).
+* § 144 Abs 2a (Weisungsfreiheit, Abberufung), § 144 Abs 4, § 146 Abs 2 Satz 3 und 4 (Wirkung), § 159 (Aufgabe), § 145 Abs 1, 2, 2a, 4 und 6 (Listen), § 146 Abs 3 (Verfahrensvorschriften).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -161,7 +161,7 @@ def arbvgVorsitzBestellbar (berufsrichterDesGerichtshofs zustimmung : Bool) : Bo
 
 /-- **Beisitzer einer Partei (§ 144 Abs 3 Satz 1):** zwei, davon mindestens einer aus der Liste; der zweite soll aus dem Betrieb kommen (keine Voraussetzung).
     @key 10008329/p144/abs3/satz1
-    @key 10008329/p144/abs4 -/
+    @nicht-modelliert 10008329/p144/abs4: Mitteilung an den Präsidenten und unverzügliche Bestellung; keine Funktion rechnet das -/
 def arbvgBeisitzerOrdnungsgemaess (anzahl ausListe : Nat) : Bool := anzahl == 2 && 1 ≤ ausListe
 
 /-- Wer die Beisitzer einer Partei bestimmt. -/
@@ -224,16 +224,8 @@ def arbvgSchlichtungBeschluss (ja nein : Nat) (vorsitzJa : Bool) : Bool :=
 def arbvgEntscheidungZulaessig (innerhalbDerAntraege uebereinstimmendEingehalten : Wertung) : Wertung :=
   und innerhalbDerAntraege uebereinstimmendEingehalten
 
-/-- **Wirkung (§ 146 Abs 2 Satz 3 und 4):** die Entscheidung gilt als Betriebsvereinbarung; Beschwerde an das Bundesverwaltungsgericht ist möglich.
-    @key 10008329/p146/abs2/satz3
-    @key 10008329/p146/abs2/satz4 -/
-structure Entscheidungswirkung where
-  alsBetriebsvereinbarung : Bool
-  beschwerdeBvwg : Bool
-  deriving DecidableEq, Repr
-
-/-- Die Wirkung einer Entscheidung. -/
-def arbvgSchlichtungWirkung : Entscheidungswirkung := ⟨true, true⟩
+/-! @nicht-modelliert 10008329/p146/abs2/satz3: die Entscheidung gilt als Betriebsvereinbarung, feste Rechtsfolge ohne Voraussetzung
+@nicht-modelliert 10008329/p146/abs2/satz4: Beschwerde an das Bundesverwaltungsgericht, feste Befugnis ohne Voraussetzung -/
 
 /-- **Vierwochenfrist (§ 146 Abs 2a):** nur für § 97 Abs 1 Z 2 mit kollektivvertraglicher Ausdehnung des Durchrechnungszeitraumes (§ 4 Abs 6 AZG); der
     Beginn ist Eingabe.
@@ -245,15 +237,12 @@ def arbvgSchlichtungWirkung : Entscheidungswirkung := ⟨true, true⟩
 def arbvgEntscheidungsFrist (k : Kalender) (beginn : Datum) (ausgedehnterDurchrechnungszeitraum : Bool) : Option Datum :=
   if ausgedehnterDurchrechnungszeitraum then some (Datum.ofTag (fristEndeWochen k beginn.toTag 4)) else none
 
-/-! ## Aufgabe (§ 159) -/
+/-! ## Aufgabe (§ 159)
 
-/-- **Aufgabe (§ 159):** vermitteln, Vorschläge machen und auf eine Vereinbarung hinwirken; entscheiden nur, falls erforderlich. `einigung` sagt, ob die
-    Streitteile sich geeinigt haben.
-    @key 10008329/p159/t1
-    @nicht-modelliert 10008329/p144/abs2a/satz1: Weisungsfreiheit
-    @nicht-modelliert 10008329/p144/abs2a/satz2: Abberufung
-    @nicht-modelliert 10008329/p144/abs2a/satz3: Unterrichtungsrecht des Ministers -/
-def arbvgEntscheidungNoetig (einigung : Bool) : Bool := !einigung
+@nicht-modelliert 10008329/p159/t1: Aufgabe zu vermitteln und auf eine Vereinbarung hinzuwirken, Entscheidung nur falls erforderlich; ohne Regel für den Einzelfall
+@nicht-modelliert 10008329/p144/abs2a/satz1: Weisungsfreiheit
+@nicht-modelliert 10008329/p144/abs2a/satz2: Abberufung
+@nicht-modelliert 10008329/p144/abs2a/satz3: Unterrichtungsrecht des Ministers -/
 
 /-! ## Sätze -/
 
@@ -283,14 +272,13 @@ theorem arbvg_schlichtung_beisitzer :
     arbvgListenFristEnde kalender2026 ⟨2026, 3, 2⟩ = ⟨2026, 3, 16⟩ := by decide +kernel
 
 /-- **Satz (Fähigkeit, Beschluss, Entscheidung):** je zwei Beisitzer nötig, nach wiederholtem Fernbleiben genügt einer; zwei zu zwei entscheidet der Vorsitzende;
-    entschieden wird nur ohne Einigung; die Vierwochenfrist nur beim ausgedehnten Durchrechnungszeitraum (4 Wochen ab 2. März 2026: 30. März). -/
+    die Vierwochenfrist nur beim ausgedehnten Durchrechnungszeitraum (4 Wochen ab 2. März 2026: 30. März). -/
 theorem arbvg_schlichtung_beschluss :
     arbvgSchlichtungFaehig true 2 2 false = true ∧ arbvgSchlichtungFaehig true 2 1 false = false ∧ arbvgSchlichtungFaehig true 1 2 false = false ∧ arbvgSchlichtungFaehig true 0 1 true = true ∧
     arbvgSchlichtungFaehig true 0 0 true = false ∧ arbvgSchlichtungFaehig false 2 2 false = false ∧
     arbvgSchlichtungBeschluss 3 1 false = true ∧ arbvgSchlichtungBeschluss 1 3 true = false ∧ arbvgSchlichtungBeschluss 2 2 true = true ∧
     arbvgSchlichtungBeschluss 2 2 false = false ∧ arbvgEntscheidungZulaessig ja nein = nein ∧ arbvgEntscheidungZulaessig ja offen = offen ∧
-    arbvgEntscheidungZulaessig ja ja = ja ∧ arbvgSchlichtungWirkung = ⟨true, true⟩ ∧
-    arbvgEntscheidungNoetig false = true ∧ arbvgEntscheidungNoetig true = false ∧
+    arbvgEntscheidungZulaessig ja ja = ja ∧
     arbvgEntscheidungsFrist kalender2026 ⟨2026, 3, 2⟩ true = some ⟨2026, 3, 30⟩ ∧
     arbvgEntscheidungsFrist kalender2026 ⟨2026, 3, 2⟩ false = none := by decide +kernel
 

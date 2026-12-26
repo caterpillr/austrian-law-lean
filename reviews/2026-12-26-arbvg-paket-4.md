@@ -11,7 +11,7 @@ Branch `arbvg-4`, 26. Dezember 2026. Kein Gate und kein Vollbau (Auftrag); einze
 | `ArbVG.Sonderbetriebe133` | 133, 133a, 134, 134a, 134b | Theater (Räte, Befristung, Nichtverlängerung, Ausnahmen), ORF, Verkehr, Forstbetriebe, Häuser | Verweise auf §§ 62, 64, 76, 77, 120 bis 122 |
 | `ArbVG.Einigungsamt141` | 141, 142, 147–151, 153–155, 158 | Ernennung, Bindung an Vorschläge, Enthebung, Amtsdauer, Senat, Einigung, Schiedsspruch, Zuständigkeiten | §§ 147–151 (Verwaltung), Gelöbnisse, Beschwerde |
 | `ArbVG.Schlichtungsstelle144` | 144–146, 159 | Errichtung, Sitz, Vorsitz, Beisitzer, Beschluss, Entscheidung, Fristen | Listenführung, Weisungsfreiheit, Verfahrensrecht |
-| `ArbVG.Strafbestimmungen160` | 160–165, 170 | Strafrahmen, Privatankläger, Antragsfrist, Weitergeltung, COVID-19 | §§ 161, 162, 163 Abs 2, 160 Abs 3, 170 Abs 4 |
+| `ArbVG.Strafbestimmungen160` | 160–165, 170 | Strafrahmen, Privatankläger, Antragserfordernis mit Postlauf, Weitergeltung, § 170 Abs 3 | §§ 161, 162, 163 Abs 2, 160 Abs 3, 164 Abs 2 Satz 5, 170 Abs 4; § 170 Abs 1 und 2 stehen in `ArbVG.Fortdauer62b` und `ArbVG.Kuendigungsverfahren` |
 | `ArbVG.EuropaGeltung171` | 171, 172 | Schwellen, Durchschnitt, zentrale Leitung, Reichweite, § 172 | – |
 | `Fragen.TendenzbetriebUndSchlichtung` | – | 8 Fragen | – |
 
@@ -44,8 +44,8 @@ Geänderte Signaturen von Sätzen (Voraussetzung „Fristbeginn nicht vor dem 30
 | `arbvgSchiedsspruchZulaessig` | § 155 | „nur fällen, wenn die Streitteile vorher eine schriftliche Erklärung abgeben“ |
 | `arbvgVorsitzBestellung` | § 144 Abs 2 | „auf Antrag eines der Streitteile“ |
 | `arbvgSchlichtungBeschluss` | § 146 Abs 1 | „zunächst der Stimme zu enthalten“ |
-| `arbvgStrafantragFristEnde` | § 160 Abs 2 | „binnen sechs Wochen ab Kenntnis“ |
-| `arbvgCovidEnde` | § 170 Abs 1, BGBl II 460/2020 | „nach dem 31. Oktober 2020“ |
+| `arbvgStrafantragFristEnde`, `arbvgAntragsErfordernisErfuellt` | § 160 Abs 2 | „binnen sechs Wochen ab Kenntnis“ |
+| `ArbVG.Fortdauer62b.arbvgEnde2020` | § 170 Abs 1, BGBl II 460/2020 | „nach dem 31. Oktober 2020“ |
 | `arbvgUnternehmenSchwellen` | § 171 Abs 1 | „mindestens 1 000“, „jeweils mindestens 150“ |
 
 ## Rechtsprechung
@@ -91,7 +91,9 @@ Keine Spannung als eigener Eintrag; die offenen Wortlautfragen stehen je Kopf un
 ## Offen und nicht geprüft
 
 * Kein Gate, kein Vollbau, keine Linkprüfung der Seite.
-* Kalender für 2020 nur als Beispiel (`beispielKalender2020`), nicht gegen das Feiertagsruhegesetz geprüft.
-* Ob eine Verordnung die Hemmung des § 170 Abs 2 verlängert hat: in der RIS-Suche (BgblAuth, ‚170 ArbVG‘, 14 Treffer) keine gefunden.
+* Kalender für 2020 nur als Beispiel (`ArbVG.Kuendigungsverfahren.beispielKalender2020`), nicht gegen das Feiertagsruhegesetz geprüft.
+* Ob eine Verordnung nach § 272 Abs 33 Satz 2 den Endtermin 30. April 2020 des § 170 Abs 2 verlängert hat: in der RIS-Suche (BgblAuth, Suchworte
+  ‚170 Arbeitsverfassungsgesetz‘, 31 Treffer; Titelsuche ‚Arbeitsverfassungsgesetz‘ 1. März bis 31. Dezember 2020, 3 Treffer) keine gefunden. BGBl II
+  Nr. 460/2020 betrifft nur § 170 Abs 1.
 * Zum Beginn der Vierwochenfrist (§ 146 Abs 2a) sagt der Text nichts; der Aufrufer gibt ihn.
 * Kein DOT-Diagramm zu § 132: die Tabelle je Vorschrift ist klarer, und das Werkzeug dafür hätte Änderungen unter `tools/` verlangt.

@@ -37,7 +37,7 @@ Unter „ArbVG §132“ führt das RIS (Justiz) 12 Rechtssätze (Abfrage vom 26.
 * **RS0051411** (`ECLI:AT:OGH0002:1987:RS0051411`; 14ObA29/87; 9ObA156/08v; 8ObA58/24y; 2025-02-27): »Eine Pastoralassistentin der römisch - katholischen Kirche, deren Tätigkeit fast ausschließlich in der Verkündigung und Verbreitung von Heilswahrheiten besteht, genießt gemäß § 132 Abs 4 Satz 1 ArbVG keinen betriebsverfassungsrechtlichen Schutz nach § 105 ArbVG, weil den die Eigenart des konfessionellen Zwecken dienenden Betriebes (Pfarre oder Diözese) entgegensteht.« (Abs 4 Satz 1: Anwendung auf § 105; ein Fall, in dem die Eigenart entgegensteht.)
 * **RS0051365** (`ECLI:AT:OGH0002:1987:RS0051365`; 14ObA29/87; 9ObA184/01a; 9ObA156/08v; 2009-01-28): »Mit § 132 Abs 4 ArbVG, der Bestandteil des sogenannten Tendenzschutzes für Betriebe mit besonderer Zweckbestimmung und Verwaltungsstellen juristischer Personen des öffentlichen Rechts ist, respektiert der Gesetzgeber die durch Art 15 StGG gewährleistete Kirchenautonomie und nimmt für das Gebiet der Betriebsverfassung eine Grenzziehung zwischen inneren und äußeren Angelegenheiten der Kirche vor.« (Abs 4: Grundlage in Art 15 StGG.)
 * **RS0115536** (`ECLI:AT:OGH0002:2001:RS0115536`; 9ObA184/01a; 9ObA156/08v; 2009-01-28): »Die K u R sind nicht nur berechtigt, ihre innere Organisation und die Vornahme religiöser Feierlichkeiten autonom zu gestalten, sondern es ist ihnen auch die staatliche Freiheit bei erzieherischen und karitativen Einrichtungen gewährleistet. Daher sind auch Kindergärten, Pensionistenheime, Studentenheime, Friedhöfe die von einer K u R betrieben wurden, Tendenzeinrichtungen da auch hier die Wesensäußerung und Lebensäußerung einer christlichen Kirche zum Ausdruck kommt.« (Abs 4: auch erzieherische und karitative Einrichtungen einer Religionsgesellschaft.)
-* **RS0115537** (`AT:OGH0002:2001:RS0115537`; 9ObA184/01a; 9ObA156/08v; 2009-01-28): »Das den gesetzlich anerkannten K u R durch Art 15 StGG verfassungsgesetzlich gewährleistete Recht der selbständigen Ordnung und Verwaltung ihrer inneren Angelegenheiten darf durch einfache Gesetze nicht beschränkt werden, jedoch sind sie wie jede Gesellschaft den allgemeinen Staatsgesetzen unterworfen.« (Abs 4: Art 15 StGG und allgemeine Staatsgesetze; nicht eigens modelliert.)
+* **RS0115537** (`ECLI:AT:OGH0002:2001:RS0115537`; 9ObA184/01a; 9ObA156/08v; 2009-01-28): »Das den gesetzlich anerkannten K u R durch Art 15 StGG verfassungsgesetzlich gewährleistete Recht der selbständigen Ordnung und Verwaltung ihrer inneren Angelegenheiten darf durch einfache Gesetze nicht beschränkt werden, jedoch sind sie wie jede Gesellschaft den allgemeinen Staatsgesetzen unterworfen.« (Abs 4: Art 15 StGG und allgemeine Staatsgesetze; nicht eigens modelliert.)
 * **VwGH 2906/80** (`AT:VWGH:1983:1980002906.X03`; 2906/80; 1983-09-28): »Die Pluralform "Betriebe" wäre nicht gewählt worden, wenn der Gesetzgeber die Betriebseinheit des Gesamtunternehmens Österreichische Nationalbank vorausgesetzt hätte.« (VwGH zu Abs 1: die Österreichische Nationalbank hat mehrere Betriebe; keine Rechtsfolge im Modell.)
 
 RS0115538 (`ECLI:AT:OGH0002:2001:RS0115538`, 9ObA184/01a; 2001-09-05) betrifft die Vertretung der Kirche in Verfahren nach § 59 (Wahlanfechtung) und ist hier
@@ -56,6 +56,8 @@ außerordentliche Revision zum Schutz einer Religionsgesellschaft als Arbeitgebe
   Abs 3 gilt, wenn sie betroffen ist, sagt er nicht (offen), außer für die Betriebsänderungen der Z 1a, 5 und 6.
 * **ORF und Berichterstattung:** Abs 3 nennt nur §§ 110 bis 112. Ob daneben Abs 2 für §§ 99 Abs 3, 108 und 109 gilt, sagt er nicht (offen, soweit die politische
   Richtung berührt sein kann).
+* **ORF mit einem ideellen Zweck nach Abs 1:** Abs 3 ordnet § 110 ‚nach Maßgabe des Rundfunkgesetzes‘ an, Abs 1 schlösse ihn für einen unmittelbar etwa
+  erzieherischen Betrieb aus; welcher vorgeht, sagt der Text nicht (offen).
 * **Ausnahme Abs 4 letzter Satz und Eigenart:** Die Ausnahme für § 109 steht im Satz über Verwaltungsstellen der inneren Angelegenheiten. Ob daneben der
   Satz über die Eigenart die Betriebsänderung ausschließt, ist nicht gesagt (offen).
 
@@ -241,10 +243,13 @@ def regelAbs4 (b : Betrieb132) (s : Sache) (v : Vorschrift) : Anwendung :=
   | .p109, true, ja, .giltNicht | .p109Abs3, true, ja, .giltNicht => .offen
   | _, _, _, _ => verbinde eigenart innen
 
-/-- **Welche Mitwirkung gilt?** Alle Absätze zusammen.
+/-- **Welche Mitwirkung gilt?** Alle Absätze zusammen. Dient der ORF zugleich einem Zweck nach Abs 1, konkurrieren bei § 110 der Ausschluss (Abs 1) und
+    ‚nach Maßgabe des Rundfunkgesetzes‘ (Abs 3): `offen`.
     @key 10008329/p132 -/
 def anwendung (b : Betrieb132) (s : Sache) (v : Vorschrift) : Anwendung :=
-  verbinde (verbinde (regelAbs1 b s v) (regelAbs23 b s v)) (regelAbs4 b s v)
+  match v, b.orf, regelAbs1 b s v with
+  | .p110, true, .giltNicht => .offen
+  | _, _, _ => verbinde (verbinde (regelAbs1 b s v) (regelAbs23 b s v)) (regelAbs4 b s v)
 
 /-- Beispiel: kein Tendenzbetrieb. -/
 def beispielBetrieb : Betrieb132 :=
@@ -295,12 +300,16 @@ theorem arbvg_132_medien_insoweit :
     anwendung beispielZeitung { beispielSache with richtungBeeinflusst := offen } .p109 = .offen ∧
     anwendung beispielZeitung beispielSache .bv96 = .gilt ∧ anwendung beispielZeitung beispielSache .uebrige = .gilt := by decide
 
-/-- **Satz (ORF, Abs 3):** §§ 111, 112 nie, § 110 nach Maßgabe des Rundfunkgesetzes; §§ 108, 109 bei berührter Richtung offen, sonst anwendbar. -/
+/-- **Satz (ORF, Abs 3):** §§ 111, 112 nie, § 110 nach Maßgabe des Rundfunkgesetzes; §§ 108, 109 bei berührter Richtung offen, sonst anwendbar; dient der ORF
+    zugleich erzieherischen Zwecken, ist § 110 offen. -/
 theorem arbvg_132_orf :
     anwendung beispielOrf beispielSache .p111 = .giltNicht ∧ anwendung beispielOrf beispielSache .p112 = .giltNicht ∧
     anwendung beispielOrf beispielSache .p110 = .nachRundfunkgesetz ∧ anwendung beispielOrf beispielSache .p108 = .offen ∧
     anwendung beispielOrf { beispielSache with richtungBeeinflusst := nein } .p109 = .gilt ∧
-    anwendung beispielOrf beispielSache .journalistenEinstellung = .offen := by decide
+    anwendung beispielOrf beispielSache .journalistenEinstellung = .offen ∧
+    anwendung { beispielOrf with zweck := some .erzieherisch, unmittelbar := ja } beispielSache .p110 = .offen ∧
+    anwendung { beispielOrf with zweck := some .erzieherisch, unmittelbar := nein } beispielSache .p110 = .nachRundfunkgesetz ∧
+    anwendung { beispielOrf with zweck := some .erzieherisch, unmittelbar := ja } beispielSache .p111 = .giltNicht := by decide
 
 /-- **Satz (Z 1a, 5, 6 jedenfalls):** Für die drei Arten gilt § 109 im Forschungsinstitut, im Medienbetrieb und bei den inneren Angelegenheiten; Z 2
     (Verlegung) nicht. -/
