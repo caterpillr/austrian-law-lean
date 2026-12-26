@@ -113,7 +113,7 @@ Vorschlag: „Die Bewerberin verlangt erst am 16. Juni 2026 Einsicht. Muss sie i
 * § 9 Abs 7 (Berufserfahrung): Die Materialien waren nicht gelesen. ErläutRV 945 BlgNR XXVII. GP, 16, sprechen dafür, dass die
   Berufserfahrung bei jedem Studienabschluss verlangt ist; ErläutRV 2504 BlgNR XXVII. GP, 24, sagen dazu nichts. In Kopf, Frage und
   Befund ergänzt; das Ergebnis bleibt `offen`, weil der Wortlaut beide Lesarten trägt.
-* Drei Erkenntnisse des BVwG zu § 10 Abs 4 Z 4 (W128 2318001-2, W227 2291800-2, W129 2312499-1) gesichtet: kein Widerspruch zu einem
+* Drei Entscheidungen des BVwG zu § 10 Abs 4 Z 4 (W128 2318001-2, W227 2291800-2, W129 2312499-1) gesichtet: kein Widerspruch zu einem
   gerechneten Ergebnis. Der Satz im Kopf von `FHG/Aufnahme.lean`, die Fachhochschule sei keine Behörde nach AVG, war zu weit und ist
   berichtigt.
 * `antragZulaessig` und `lehrendeGenug`: Reichweite im Doc-Kommentar klargestellt (§ 6 Abs 6 Satz 1; § 8 Abs 4 Satz 5).
