@@ -594,8 +594,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/UIG/Verfahren.lean",
-        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean"
+        "AustrianLawLean/BVG/Verwaltungsgerichtszustaendigkeit.lean",
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean",
+        "AustrianLawLean/UIG/Verfahren.lean"
       ],
       "notiz": "Verweis zu § 8 Abs 4 UIG"
     },

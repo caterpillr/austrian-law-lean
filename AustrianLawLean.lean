@@ -503,6 +503,7 @@ import AustrianLawLean.ASchG.Gefahrenermittlung
 import AustrianLawLean.ASchG.Praeventivdienste
 import AustrianLawLean.ASchG.Sicherheitsvertrauenspersonen
 import AustrianLawLean.ASchG.Strafbestimmungen
+import AustrianLawLean.ASGG.Zustaendigkeit
 import AustrianLawLean.AStG.Ablehnung
 import AustrianLawLean.AStG.Anwendungsbereich
 import AustrianLawLean.AStG.Beispielfall
@@ -889,6 +890,7 @@ import AustrianLawLean.BVG.Verfassungsgesetz
 import AustrianLawLean.BVG.Vergabe
 import AustrianLawLean.BVG.VerwaltungsgerichteOrganisation
 import AustrianLawLean.BVG.VerwaltungsgerichteRechtsschutz
+import AustrianLawLean.BVG.Verwaltungsgerichtszustaendigkeit
 import AustrianLawLean.BVG.VfGHAnklage
 import AustrianLawLean.BVG.VfGHOrganisation
 import AustrianLawLean.BVG.VfGHWahlen
@@ -1834,6 +1836,7 @@ import AustrianLawLean.Fragen.GemischterZweck
 import AustrianLawLean.Fragen.Genossenschaften
 import AustrianLawLean.Fragen.Genossenschaftswohnung
 import AustrianLawLean.Fragen.Genussmittelsteuern
+import AustrianLawLean.Fragen.Gerichte
 import AustrianLawLean.Fragen.Gerichtsstand
 import AustrianLawLean.Fragen.GerichtsstandBesonders
 import AustrianLawLean.Fragen.Geschwindigkeit
@@ -2320,6 +2323,8 @@ import AustrianLawLean.GenG.Rechnungswesen
 import AustrianLawLean.GenG.Strafen
 import AustrianLawLean.GenG.VereinWirdGenossenschaft
 import AustrianLawLean.GenG.Vorstand
+import AustrianLawLean.Gerichte.Diagramm
+import AustrianLawLean.Gerichte.Uebersicht
 import AustrianLawLean.GewO.Adressverlag151
 import AustrianLawLean.GewO.Altanlagen376
 import AustrianLawLean.GewO.Altberechtigungen376

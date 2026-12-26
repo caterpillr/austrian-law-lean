@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Pflichtschablone
+import AustrianLawLean.Gerichte.Diagramm
 import AustrianLawLean.ABGB.Verzug
 import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.EMRK.EingriffAblauf
@@ -66,7 +67,8 @@ def beispiele : List (String × Diagramm) :=
     ("hund-bundeskurs", Hundehaltung.DiagrammAnschaffung.kursDiagramm),
     ("hund-land", Hundehaltung.DiagrammAnschaffung.landDiagramm),
     ("urne-zuhause", Bestattung.Diagramm.diagramm),
-    ("wahlen-gemeinde", Wahlen.DiagrammGemeinde.diagramm) ]
+    ("wahlen-gemeinde", Wahlen.DiagrammGemeinde.diagramm),
+    ("gericht-welches", Gerichte.Diagramm.gerichtDiagramm) ]
 
 def main (args : List String) : IO Unit := do
   let verz := args.headD "site/dot"

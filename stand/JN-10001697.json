@@ -1226,7 +1226,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/JN/Ehegerichtsstand.lean"
+        "AustrianLawLean/JN/Ehegerichtsstand.lean",
+        "site/gerichte.md"
       ],
       "historisch": [
         "NOR12020856",

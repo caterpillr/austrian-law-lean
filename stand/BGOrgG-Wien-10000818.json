@@ -1,0 +1,45 @@
+{
+  "gesetzesnummer": "10000818",
+  "indizes": [],
+  "normen": [
+    {
+      "kurz": "BGOrgG-Wien",
+      "gesetzesnummer": "10000818",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12017500",
+      "hash": "sha256:64a398569e78ad5a7c8265b1fcf2dad76dbc66be00c317dfa3ceeec2b3adbb4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    },
+    {
+      "kurz": "BGOrgG-Wien",
+      "gesetzesnummer": "10000818",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12017501",
+      "hash": "sha256:62d79a56ea5b19c9c22094ae96e4525291f7f6295072ca636bf9e2ea6e0e9023",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    },
+    {
+      "kurz": "BGOrgG-Wien",
+      "gesetzesnummer": "10000818",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12011386",
+      "hash": "sha256:21dbf52b74a67d783735fa8a147c81ac1641ab91620322fa370d5cd991075783",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    }
+  ]
+}

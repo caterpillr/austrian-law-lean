@@ -1,0 +1,149 @@
+{
+  "gesetzesnummer": "10000504",
+  "indizes": [],
+  "normen": [
+    {
+      "kurz": "BGVO-Ktn-1972",
+      "gesetzesnummer": "10000504",
+      "art": "Art. 1 §",
+      "nummer": "3",
+      "dokumentnummer": "NOR12007438",
+      "hash": "sha256:4b6c8e6819911feb18ce71fd5089b22447c7623dd2e605379b4879f50b084ca1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    },
+    {
+      "kurz": "BGVO-Ktn-1972",
+      "gesetzesnummer": "10000504",
+      "art": "Art. 1 §",
+      "nummer": "6",
+      "dokumentnummer": "NOR12007441",
+      "hash": "sha256:223ef7b5811112ccdee1bd2e8d6c8d3d48f15093cd8821f51d469dc13932a019",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    },
+    {
+      "kurz": "BGVO-Ktn-1972",
+      "gesetzesnummer": "10000504",
+      "art": "Art. 1 §",
+      "nummer": "7",
+      "dokumentnummer": "NOR12007442",
+      "hash": "sha256:e98ea92fbad4b229a16e4450e86ba7f955e068429a9cec805c4aa33a8bcc02fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    },
+    {
+      "kurz": "BGVO-Ktn-1972",
+      "gesetzesnummer": "10000504",
+      "art": "Art. 1 §",
+      "nummer": "8",
+      "dokumentnummer": "NOR12007443",
+      "hash": "sha256:6ea3d7b02a414554689a7eb2c0b2410c8460ac6de277892b8e6afc22053b8b0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    },
+    {
+      "kurz": "BGVO-Ktn-1972",
+      "gesetzesnummer": "10000504",
+      "art": "Art. 1 §",
+      "nummer": "12",
+      "dokumentnummer": "NOR12007447",
+      "hash": "sha256:0893d83ca0ff389b855b03aa4a295e75fcc707827ab8e523f51618a8dfaf5820",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    },
+    {
+      "kurz": "BGVO-Ktn-1972",
+      "gesetzesnummer": "10000504",
+      "art": "Art. 1 §",
+      "nummer": "13",
+      "dokumentnummer": "NOR12007448",
+      "hash": "sha256:b7f82267d677945597e0d715197c2aacacbcf6e8742d7012d958caefc1256038",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    },
+    {
+      "kurz": "BGVO-Ktn-1972",
+      "gesetzesnummer": "10000504",
+      "art": "Art. 1 §",
+      "nummer": "20",
+      "dokumentnummer": "NOR12007455",
+      "hash": "sha256:261b8c342def74d3c752dc416ba55eab9bf62e946fe1b54b98cbf4f9707b2eb2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    },
+    {
+      "kurz": "BGVO-Ktn-1972",
+      "gesetzesnummer": "10000504",
+      "art": "Art. 1 §",
+      "nummer": "21",
+      "dokumentnummer": "NOR12007456",
+      "hash": "sha256:106c302fc053040ef856867787ae5c88eab7b6c435c421fcb6e670f2bc2b9b89",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    },
+    {
+      "kurz": "BGVO-Ktn-1972",
+      "gesetzesnummer": "10000504",
+      "art": "Art. 1 §",
+      "nummer": "22",
+      "dokumentnummer": "NOR12007457",
+      "hash": "sha256:88b27162be63330c463bc591ff9199b075021843b17d597cb4511698ff696be1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    },
+    {
+      "kurz": "BGVO-Ktn-1972",
+      "gesetzesnummer": "10000504",
+      "art": "Art. 1 §",
+      "nummer": "23",
+      "dokumentnummer": "NOR12007458",
+      "hash": "sha256:9b1d7aba0d795f56c541640ef849545b82e69cfe281205dd9d0ccf6afc6b9aee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    },
+    {
+      "kurz": "BGVO-Ktn-1972",
+      "gesetzesnummer": "10000504",
+      "art": "Art. 1 §",
+      "nummer": "25",
+      "dokumentnummer": "NOR12007460",
+      "hash": "sha256:60a8a49bc0a61a09fd8518fbf1be7f44271f2f8fed87254bad824143a92e06e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    }
+  ]
+}

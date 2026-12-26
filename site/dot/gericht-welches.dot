@@ -1,0 +1,29 @@
+digraph "Zu welchem Gericht muss ich? (erste Instanz)" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Zu welchem Gericht muss ich? (erste Instanz)"; labelloc=t; fontname="Helvetica";
+  "start" [label="Ihr Anliegen", URL="docs/AustrianLawLean/Gerichte/Uebersicht.html#AustrianLawLean.Gerichte.Uebersicht.tabelle", tooltip="Ihr Anliegen", fillcolor="#dbe9f7"];
+  "qarbeit" [label="Streit mit dem Arbeitgeber\n(nicht als Beamtin oder Beamter),\noder Pension, Pflegegeld,\nKranken- oder Unfallleistung?", URL="docs/AustrianLawLean/ASGG/Zustaendigkeit.html#AustrianLawLean.ASGG.Zustaendigkeit.ersteInstanz", tooltip="Streit mit dem Arbeitgeber (nicht als Beamtin oder Beamter), oder Pension, Pflegegeld, Kranken- oder Unfallleistung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12014409/NOR12014409.html", fillcolor="#f2f2f2"];
+  "qbehoerde" [label="Beschwerde gegen den\nBescheid einer Behörde?", URL="docs/AustrianLawLean/BVG/Verwaltungsgerichtszustaendigkeit.html#AustrianLawLean.BVG.Verwaltungsgerichtszustaendigkeit.verwaltungsgericht", tooltip="Beschwerde gegen den Bescheid einer Behörde?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40260257/NOR40260257.html", fillcolor="#f2f2f2"];
+  "qfamilie" [label="Ehe, Kinder, Unterhalt,\nErwachsenenvertretung\noder Nachlass?", URL="docs/AustrianLawLean/JN/Zustaendigkeit.html#AustrianLawLean.JN.Zustaendigkeit.sachlichZustaendig", tooltip="Ehe, Kinder, Unterhalt, Erwachsenenvertretung oder Nachlass?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40229287/NOR40229287.html", fillcolor="#f2f2f2"];
+  "qmiete" [label="Miete oder\nWohnungseigentum?", URL="docs/AustrianLawLean/JN/Zustaendigkeit.html#AustrianLawLean.JN.Zustaendigkeit.sachlichZustaendig", tooltip="Miete oder Wohnungseigentum?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40229287/NOR40229287.html", fillcolor="#f2f2f2"];
+  "qbetrag" [label="Streitwert über\n15 000 Euro?", URL="docs/AustrianLawLean/JN/Zustaendigkeit.html#AustrianLawLean.JN.Zustaendigkeit.sachlichZustaendig", tooltip="Streitwert über 15 000 Euro?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40229287/NOR40229287.html", fillcolor="#f2f2f2"];
+  "verwaltung" [label="Verwaltungsgericht\n(Land oder Bund)", URL="docs/AustrianLawLean/BVG/Verwaltungsgerichtszustaendigkeit.html#AustrianLawLean.BVG.Verwaltungsgerichtszustaendigkeit.verwaltungsgericht", tooltip="Verwaltungsgericht (Land oder Bund)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40260257/NOR40260257.html", fillcolor="#c7e9c0", peripheries=2];
+  "bgFamilie" [label="Bezirksgericht", URL="docs/AustrianLawLean/JN/Verlassenschaftszustaendigkeit.html#AustrianLawLean.JN.Verlassenschaftszustaendigkeit.sachlichAusserStreit", tooltip="Bezirksgericht", fillcolor="#c7e9c0", peripheries=2];
+  "lgArbeit" [label="Landesgericht\n(in Wien: Arbeits- und\nSozialgericht)", URL="docs/AustrianLawLean/ASGG/Zustaendigkeit.html#AustrianLawLean.ASGG.Zustaendigkeit.ersteInstanz", tooltip="Landesgericht (in Wien: Arbeits- und Sozialgericht)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12014409/NOR12014409.html", fillcolor="#c7e9c0", peripheries=2];
+  "bgMiete" [label="Bezirksgericht", URL="docs/AustrianLawLean/JN/Zustaendigkeit.html#AustrianLawLean.JN.Zustaendigkeit.sachlichZustaendig", tooltip="Bezirksgericht", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40229287/NOR40229287.html", fillcolor="#c7e9c0", peripheries=2];
+  "lg" [label="Landesgericht\n(Klage gegen Firma in Wien:\nHandelsgericht)", URL="docs/AustrianLawLean/JN/Zustaendigkeit.html#AustrianLawLean.JN.Zustaendigkeit.sachlichZustaendig", tooltip="Landesgericht (Klage gegen Firma in Wien: Handelsgericht)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40229287/NOR40229287.html", fillcolor="#c7e9c0", peripheries=2];
+  "bg" [label="Bezirksgericht\n(Klage gegen Firma in Wien:\nBezirksgericht für Handelssachen)", URL="docs/AustrianLawLean/JN/Zustaendigkeit.html#AustrianLawLean.JN.Zustaendigkeit.sachlichZustaendig", tooltip="Bezirksgericht (Klage gegen Firma in Wien: Bezirksgericht für Handelssachen)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40229287/NOR40229287.html", fillcolor="#c7e9c0", peripheries=2];
+  "start" -> "qarbeit" [label=""];
+  "qarbeit" -> "lgArbeit" [label="ja"];
+  "qarbeit" -> "qbehoerde" [label="nein"];
+  "qbehoerde" -> "verwaltung" [label="ja"];
+  "qbehoerde" -> "qfamilie" [label="nein"];
+  "qfamilie" -> "bgFamilie" [label="ja"];
+  "qfamilie" -> "qmiete" [label="nein"];
+  "qmiete" -> "bgMiete" [label="ja"];
+  "qmiete" -> "qbetrag" [label="nein"];
+  "qbetrag" -> "lg" [label="ja"];
+  "qbetrag" -> "bg" [label="nein"];
+}

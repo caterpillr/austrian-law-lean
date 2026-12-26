@@ -39,10 +39,14 @@
       "nummer": "7",
       "dokumentnummer": "NOR40279872",
       "dateien": [
+        "AustrianLawLean/ASGG/Zustaendigkeit.lean",
         "AustrianLawLean/DHG/Arbeitsgericht.lean"
       ],
-      "notiz": "Sozialrechtssachen, nicht modelliert; geltende Fassung NOR40119934 (ab 1. 8. 2010), neue Fassung ab 1. 1. 2027 NOR40279872 (Abgleich 9. 12. 2026)",
+      "notiz": "geltende Fassung NOR40119934 (ab 1. 8. 2010), neue Fassung ab 1. 1. 2027 NOR40279872; Abs 1 in ASGG/Zustaendigkeit modelliert, gleicher Wortlaut in beiden (Abgleich 26. 12. 2026)",
       "bekannt": [
+        "NOR40119934"
+      ],
+      "historisch": [
         "NOR40119934"
       ]
     },
@@ -59,6 +63,45 @@
         "AustrianLawLean/ZPO/Fristberechnung125.lean"
       ],
       "notiz": "nur Abs 4 (§ 222 ZPO nicht anzuwenden) als Grenze genannt"
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12014408",
+      "hash": "sha256:88c194b36e9435911dc94f713d316f3aafbd1ad9ef9a3210e0f85f22026c4717",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ASGG/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12014409",
+      "hash": "sha256:dd482779bea630de48001cd07d76dd3ff7c4e7f919e6fc5c5ba2f36475b26492",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ASGG/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40257215",
+      "hash": "sha256:fce7a419086025a1f56f064e88c5555e12fd83d419c926815b3676d20a936ab9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.md"
+      ]
     }
   ],
   "judikatur": [
