@@ -2198,6 +2198,7 @@ import AustrianLawLean.Fragen.UStGSonderregelungenAllaussagen
 import AustrianLawLean.Fragen.VeranlagungAllaussagen
 import AustrianLawLean.Fragen.Veranstaltungen
 import AustrianLawLean.Fragen.VeranstaltungenTirolVorarlberg
+import AustrianLawLean.Fragen.VeranstaltungsBetrieb
 import AustrianLawLean.Fragen.Verband
 import AustrianLawLean.Fragen.Verbrechensopfer
 import AustrianLawLean.Fragen.VerbrechensopferAntrag
@@ -3185,6 +3186,7 @@ import AustrianLawLean.KtnStrG.Enteignung
 import AustrianLawLean.KtnStrG.Pflichten
 import AustrianLawLean.KtnStrG.Strafen
 import AustrianLawLean.KtnVAG.Anzeige
+import AustrianLawLean.KtnVAG.Betrieb
 import AustrianLawLean.KtnVAG.Geltung
 import AustrianLawLean.KtnVAG.Verfahren
 import AustrianLawLean.KtnVbegG.Anmeldung
@@ -3507,6 +3509,7 @@ import AustrianLawLean.NOeStrG.Anrainer
 import AustrianLawLean.NOeStrG.Bauabstand
 import AustrianLawLean.NOeStrG.Enteignung
 import AustrianLawLean.NOeVAG.Anzeige
+import AustrianLawLean.NOeVAG.Betrieb
 import AustrianLawLean.NOeVAG.Geltung
 import AustrianLawLean.NOeVAG.Verfahren
 import AustrianLawLean.NotariatsaktsG.Pflicht
@@ -4148,6 +4151,7 @@ import AustrianLawLean.StmkStrG.Strafen
 import AustrianLawLean.StmkTanzG.Betrieb
 import AustrianLawLean.StmkTanzG.Bewilligung
 import AustrianLawLean.StmkVAG.Anzeige
+import AustrianLawLean.StmkVAG.Betrieb
 import AustrianLawLean.StmkVAG.Geltung
 import AustrianLawLean.StmkVAG.Verfahren
 import AustrianLawLean.StmkVergRSG.Nachpruefung
