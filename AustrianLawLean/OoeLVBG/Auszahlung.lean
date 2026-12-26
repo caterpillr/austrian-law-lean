@@ -87,7 +87,16 @@ def vorhergehenderArbeitstag (tag : Datum) : Datum :=
 
 /-- § 21 Abs 1a: der Auszahlungstag des Monatsentgelts und der Kinderbeihilfe: der 15. des Monats (oder der Arbeitstag davor), aber
     spätestens das Ende des Dienstverhältnisses. `none`: Oö. GG 2001 anzuwenden oder Monat vor August 2007.
-    @key 10000420/p21/abs1a -/
+    @key 10000420/p21/abs1a
+    @nicht-modelliert 10000420/p20/abs1: Geltung nur ohne Oö. GG 2001; als Eingabe `gg2001` in den Funktionen mit diesem Parameter geführt
+    @nicht-modelliert 10000420/p20/abs1a: Beginn des Entgeltanspruchs mit dem Dienstantritt; nicht bearbeitet
+    @nicht-modelliert 10000420/p20/abs2: Wirksamkeitstag bei Änderungen des Monatsentgelts; nicht bearbeitet
+    @nicht-modelliert 10000420/p20/abs5: sinngemäße Anwendung auf die Kinderbeihilfe; nicht bearbeitet
+    @nicht-modelliert 10000420/p21/abs1: Geltung nur ohne Oö. GG 2001; als Eingabe `gg2001` geführt
+    @nicht-modelliert 10000420/p21/abs3: entfallen
+    @nicht-modelliert 10000420/p21/abs4: Pflicht zum Konto, Kontoführung und Gebühren; nicht bearbeitet
+    @nicht-modelliert 10000420/p21/abs5: Zeitpunkt der Gutschrift bei Überweisung; nicht bearbeitet
+    @nicht-modelliert 10000420/p21/abs6: Überweisung ins Ausland; nicht bearbeitet -/
 def auszahltagEntgelt (gg2001 : Bool) (jahr monat : Nat) (ende : Option Datum) : Option Datum :=
   if gg2001 ∨ Datum.lt ⟨jahr, monat, 15⟩ stichtag21 = true then none
   else
@@ -118,12 +127,17 @@ def anteil (monatsentgeltCent tage tageImMonat : Nat) : Rat :=
 
 /-- § 20 Abs 3 Satz 2 und 3: das Entgelt bei einem vom Dienstgeber verschuldeten vorzeitigen Austritt für die Monate bis zum
     hypothetischen Ende. `erspart` sind die je Monat einzurechnenden Beträge; die ersten drei Monate bleiben unberührt.
-    @key 10000420/p20/abs3/satz2 @key 10000420/p20/abs3/satz3 -/
+    @key 10000420/p20/abs3/satz2 @key 10000420/p20/abs3/z2 -/
 def austrittsentgelt (monatsentgeltCent : Nat) (erspart : List Nat) : Nat :=
   (erspart.zipIdx.map fun (e, i) => if i < 3 then monatsentgeltCent else monatsentgeltCent - e).sum
 
 /-- § 21b Abs 2: Ersatz eines Übergenusses. `gutglaeubig` ist eine Wertung; `none`: Oö. GG 2001 oder Empfang vor dem 1. 10. 2009.
-    @key 10000420/p21b/abs2 -/
+    @key 10000420/p21b/abs2
+    @nicht-modelliert 10000420/p21b/abs1: Geltung nur ohne Oö. GG 2001; als Eingabe `gg2001` geführt
+    @nicht-modelliert 10000420/p21b/abs3: Hereinbringung durch Abzug, Raten und Gerichtsweg; nicht bearbeitet
+    @nicht-modelliert 10000420/p21b/abs4: Vorrang der Ersatzforderung; nicht bearbeitet
+    @nicht-modelliert 10000420/p21b/abs5: Stundung und Abstandnahme (Ermessen); nicht bearbeitet
+    @nicht-modelliert 10000420/p21b/abs6: Kürzung einmaliger Leistungen beim Tod; nicht bearbeitet -/
 def ersatzpflichtig (gg2001 : Bool) (empfang : Datum) (gutglaeubig : Wertung) : Option Wertung :=
   if gg2001 ∨ Datum.lt empfang stichtag21b = true then none else some (Wertung.nicht gutglaeubig)
 
@@ -151,7 +165,9 @@ def klageNach (klage : Option Datum) (ab heute : Datum) (k : Fristkalender) : We
 /-- § 21a Abs 2 und 3: Bleibt die Unterbrechung durch die schriftliche Geltendmachung bestehen (am Tag `heute`)? Z 1: drei Monate nach
     abschlägiger Entscheidung; Z 2: keine Entscheidung binnen zwölf Monaten und keine Klage binnen drei Monaten danach. Ein Zuerkennen
     nimmt die Unterbrechung nicht weg. `none`: Oö. GG 2001 oder Geltendmachung vor dem 1. 9. 2002.
-    @key 10000420/p21a/abs2 @key 10000420/p21a/abs3 -/
+    @key 10000420/p21a/abs2 @key 10000420/p21a/abs3
+    @nicht-modelliert 10000420/p21a/abs1: Geltung nur ohne Oö. GG 2001; als Eingabe `gg2001` geführt
+    @nicht-modelliert 10000420/p21a/abs1a: Verweis auf die Verjährung des ABGB; nur als Eingabe `nochNichtVerjaehrt` -/
 def unterbrechungBleibt (gg2001 : Bool) (g : Geltendmachung) (heute : Datum) (k : Fristkalender) : Option Wertung :=
   if gg2001 ∨ Datum.lt g.geltend stichtag21a = true then none
   else

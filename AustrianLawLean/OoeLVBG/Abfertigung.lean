@@ -65,7 +65,7 @@ Suchworten ‚Oö. LVBG UND Abfertigung‘ sechs Treffer und ‚Oö. LVBG UND Ve
 
 * § 56 Abs 2 Z 2 bis 8 Ausführungen: Welche Entlassungsgründe verschuldet sind, prüft das Modell nicht (Eingabe `verschuldet`).
 * § 56 Abs 4 Satz 3 und 4 (Vorrang zwischen zwei Anspruchsberechtigten), Abs 10 bis 18 außer der Wahl der Bezugsbasis (`bezugsbasis`)
-  und der Zurechnung (`zurechenbar`): Abs 13 letzter Teil (wer den Sterbekostenbeitrag bekommt) Abs 17 (außer der Bezugsbasis) und Abs 18.
+  und der Zurechnung (`zurechenbar`): Abs 13 letzter Teil (wer den Sterbekostenbeitrag bekommt) Abs 18.
 * § 56a (Pensionskasse).
 * § 72 (Vertragslehrpersonen: `anspruch` gibt `none`); der Anwendungsbereich nach § 2 (ausgenommene Gruppen) ist vorausgesetzt.
 -/
@@ -239,7 +239,13 @@ structure Fall where
   vertragslehrer : Bool
 
 /-- § 56 Abs 1 bis 5, 9 und 13: die Abfertigung. Der halbe Betrag des Sterbekostenbeitrags wird auf ganze Cent abgerundet (Lesart). `none`: § 56 gilt nicht (Beginn ab 1. September 2003, dann § 55a, oder Ende vor dem
-    1. 1. 2015, ältere Fassung), Vertragslehrperson (§ 72), oder ein Fall des Abs 5 oder der wichtige Grund der Selbstkündigung ist offen. @key 10000420/p56/abs1a @key 10000420/p56/abs13/satz1-2 -/
+    1. 1. 2015, ältere Fassung), Vertragslehrperson (§ 72), oder ein Fall des Abs 5 oder der wichtige Grund der Selbstkündigung ist offen. @key 10000420/p56/abs1a @key 10000420/p56/abs13/satz1-2
+    @key 10000420/p56/abs1
+    @nicht-modelliert 10000420/p56/abs6: entfallen
+    @nicht-modelliert 10000420/p56/abs7: entfallen
+    @nicht-modelliert 10000420/p56/abs8: entfallen
+    @nicht-modelliert 10000420/p56/abs14: entfallen
+    @nicht-modelliert 10000420/p56/abs18: Zeiten nach § 3 Abs 6 im nachfolgenden Dienstverhältnis; nicht bearbeitet -/
 def anspruch (f : Fall) : Option Zahlung :=
   if f.vertragslehrer = true ∨ ¬ Datum.lt f.beginn ⟨2003, 9, 1⟩ = true ∨ Datum.lt f.ende stichtag56 = true then none
   else if f.art = .tod then
@@ -278,7 +284,8 @@ inductive Bezugsfall where
   deriving DecidableEq, Repr
 
 /-- § 56 Abs 9 bis 16: die Grundlage in Cent, aus den vier möglichen Werten (letzter Monat, früheres Ausmaß, Fünfjahresdurchschnitt,
-    Monat vor der Bildungskarenz). @key 10000420/p56/abs10 @key 10000420/p56/abs11 @key 10000420/p56/abs15 @key 10000420/p56/abs16 -/
+    Monat vor der Bildungskarenz). @key 10000420/p56/abs10 @key 10000420/p56/abs11 @key 10000420/p56/abs15 @key 10000420/p56/abs16
+    @key 10000420/p56/abs17 -/
 def bezugsbasis (fall : Bezugsfall) (letzterMonat frueheresAusmass durchschnitt5 vorKarenz : Nat) : Nat :=
   match fall with
   | .elternteilzeitAndereBeendigung => frueheresAusmass
@@ -312,7 +319,12 @@ def zurechenbar : Vorzeit → Bool
 
 /-- § 51 Abs 6 und 7: das letzte Ende der Ausschlussfrist. Abs 6: sechs Monate nach dem Zugang, bei später fälligen Ansprüchen nach
     der Fälligkeit; Abs 7 (Entlassung): ein Monat nach dem Ende des Dienstverhältnisses. `none`: Zugang vor dem 1. 8. 2021.
-    @key 10000420/p51/abs6/satz1-2 @key 10000420/p51/abs7 -/
+    @key 10000420/p51/abs6/satz1-2 @key 10000420/p51/abs7
+    @nicht-modelliert 10000420/p51/abs1: Arten des Endes; hier nur über `EndeArt` für § 56 erfasst
+    @nicht-modelliert 10000420/p51/abs2: Auflösung auf Probe; nicht Gegenstand dieses Moduls
+    @nicht-modelliert 10000420/p51/abs3: Unwirksamkeit und Umdeutung von Kündigung und Entlassung; nicht Gegenstand dieses Moduls
+    @nicht-modelliert 10000420/p51/abs4: Verweis auf § 20 Abs 3 für diese Fälle; nicht Gegenstand dieses Moduls
+    @nicht-modelliert 10000420/p51/abs5: Ende mit dem 780. Lebensmonat; nicht Gegenstand dieses Moduls -/
 def ausschlussfristEnde (entlassungUnwirksam : Bool) (zugang faellig endeDienst : Datum) (k : Fristkalender) : Option Ende :=
   if Datum.lt zugang stichtag51 = true then none
   else if entlassungUnwirksam then some (Regel.zivilrecht.ende k (endeDienst.plusMonate 1).toTag)
