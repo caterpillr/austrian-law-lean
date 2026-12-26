@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.KOVG.Witwenrente
 
 /-!
 # Elternrente (§§ 44 bis 46 KOVG 1957)
@@ -29,13 +30,14 @@ Fassungen, § 46 seit 1. 1. 2005 (§ 115 Abs 9); für frühere Ansprüche ist ni
 
 * **Der Vater muss seine Arbeitsunfähigkeit ab 60, die Mutter ab 55 nicht mehr nachweisen
   (`arbeitsfaehigkeit_entfaellt`).**
-* **Die Grundrente wird ab der Einkommensgrenze nicht gezahlt, knapp darunter in Höhe des Mindestbetrags
+* **Die Elternrente nach § 46 Abs 1 wird ab der Einkommensgrenze nicht gezahlt, knapp darunter in Höhe des Mindestbetrags
   (`mindestbetrag_grenze`); ohne jedes Einkommen tritt der Richtsatz nach dem ASVG an ihre Stelle (`ohne_einkommen`).**
 
 **Annahmen:** (1) Die Beträge sind die der Anmerkungen des RIS für 2026; für andere Jahre `none`. (2) ‚insoweit zu zahlen,
 als das Einkommen den Betrag nicht erreicht‘ wird als `min(Rente, Grenze minus Einkommen)` gelesen; die Erhöhung nach Abs 3
 als Differenz zum Schwellenbetrag. (3) Der Mindestbetrag setzt voraus, dass die Grenze noch nicht erreicht ist (gestützt
-auf § 52 Abs 2 Satz 4). (4) Der Richtsatz nach § 293 ASVG ist Eingabe. (5) Bedürftigkeit nach § 46 Abs 2 heißt: Das
+auf § 52 Abs 2 Satz 4). Gerundet wird nach § 67 (der Mindestbetrag 5,09 € wird so zu 5,10 €). Beträge nur bei der
+Erstfestsetzung (§ 113j Abs 1 Z 1 bis 3), sonst `none`. (4) Der Richtsatz nach § 293 ASVG ist Eingabe. (5) Bedürftigkeit nach § 46 Abs 2 heißt: Das
 Einkommen liegt unter der Grenze.
 
 ## Nicht modelliert
@@ -51,6 +53,8 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.KOVG.Elternrente
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.KOVG.Leistungsbetrag (zeitpunkt)
+open AustrianLawLean.KOVG.Witwenrente (runden10)
 
 /-- § 44 KOVG: die Elternstellung. -/
 inductive Eltern where
@@ -118,40 +122,44 @@ def grundbetrag (b : Betraege) (einkommen : Nat) : Nat :=
 /-- § 46 Abs 3: die Erhöhung in Cent. -/
 def zuschlag (b : Betraege) (einkommen : Nat) : Nat := b.schwelle - einkommen
 
-/-- § 45 Abs 2 und § 46: die monatliche Elternrente in Cent. `ohneEinkommen`: ‚über kein Einkommen verfügen‘; dann tritt der
-Richtsatz an die Stelle von Abs 1 und 3 (Abs 4). `arbeitsunfaehig`: nicht arbeitsfähig oder die Prüfung entfällt
-(`pruefungEntfaellt`). `some 0`: nicht bedürftig oder arbeitsfähig. `none` für andere Jahre als 2026.
+/-- § 45 Abs 2 und § 46: die monatliche Elternrente in Cent bei der Erstfestsetzung. `arbeitsunfaehig`: nicht arbeitsfähig oder
+die Prüfung entfällt (`pruefungEntfaellt`). Ohne jedes Einkommen (`einkommen = 0`) tritt der Richtsatz an die Stelle von
+Abs 1 und 3 (Abs 4). `some 0`: nicht bedürftig oder arbeitsfähig. `none` für andere Jahre als 2026 und außer bei der
+Erstfestsetzung.
 @key 10008166/p46/abs2
 @key 10008166/p46/abs3
 @key 10008166/p46/abs4
 @key 10008166/p46/abs5 -/
-def renteCent (stichtag : Datum) (paar erhoeht arbeitsunfaehig ohneEinkommen : Bool) (richtsatz einkommen : Nat) : Option Nat :=
-  (betraege stichtag paar erhoeht).map fun b =>
+def renteCent (stichtag : Datum) (erstfestsetzung paar erhoeht arbeitsunfaehig : Bool) (richtsatz einkommen : Nat) :
+    Option Nat :=
+  if !erstfestsetzung && Datum.le zeitpunkt stichtag then none
+  else (betraege stichtag paar erhoeht).map fun b =>
     if !arbeitsunfaehig then 0
-    else if ohneEinkommen then richtsatz
-    else grundbetrag b einkommen + zuschlag b einkommen
+    else if einkommen = 0 then richtsatz
+    else runden10 (grundbetrag b einkommen + zuschlag b einkommen)
 
-/-- § 46 Abs 1 bis 3: Teil- und Paarrente, mit und ohne Erhöhung, 500 € Einkommen. -/
+/-- § 46 Abs 1 bis 3: Teil- und Paarrente, mit und ohne Erhöhung. -/
 theorem beispiele_2026 :
-    renteCent ⟨2026, 1, 1⟩ false false true false 0 50000 = some 22570 ∧
-    renteCent ⟨2026, 1, 1⟩ false true true false 0 50000 = some 27080 ∧
-    renteCent ⟨2026, 1, 1⟩ true false true false 0 50000 = some 43430 ∧
-    renteCent ⟨2026, 1, 1⟩ false false true false 0 20000 = some 39770 ∧
-    renteCent ⟨2026, 1, 1⟩ false false false false 0 0 = some 0 ∧
-    renteCent ⟨2027, 1, 1⟩ false false true false 0 0 = none := by decide
+    renteCent ⟨2026, 1, 1⟩ true false false true 130000 50000 = some 22570 ∧
+    renteCent ⟨2026, 1, 1⟩ true false true true 130000 50000 = some 27080 ∧
+    renteCent ⟨2026, 1, 1⟩ true true false true 130000 50000 = some 43430 ∧
+    renteCent ⟨2026, 1, 1⟩ true false false true 130000 20000 = some 39770 ∧
+    renteCent ⟨2026, 1, 1⟩ true false false false 130000 20000 = some 0 ∧
+    renteCent ⟨2026, 1, 1⟩ false false false true 130000 20000 = none ∧
+    renteCent ⟨2027, 1, 1⟩ true false false true 130000 20000 = none := by decide
 
-/-- § 46 Abs 2 und 5: knapp unter der Grenze (1 031,70 €) der Mindestbetrag 5,09 €, ab der Grenze nichts. -/
+/-- § 46 Abs 2, 5 und § 67: knapp unter der Grenze (1 031,70 €) der gerundete Mindestbetrag 5,10 €, ab der Grenze nichts. -/
 theorem mindestbetrag_grenze :
-    renteCent ⟨2026, 1, 1⟩ false false true false 0 103169 = some 509 ∧
-    renteCent ⟨2026, 1, 1⟩ false false true false 0 102500 = some 670 ∧
-    renteCent ⟨2026, 1, 1⟩ false false true false 0 103170 = some 0 := by decide
+    renteCent ⟨2026, 1, 1⟩ true false false true 130000 103169 = some 510 ∧
+    renteCent ⟨2026, 1, 1⟩ true false false true 130000 102500 = some 670 ∧
+    renteCent ⟨2026, 1, 1⟩ true false false true 130000 103170 = some 0 := by decide
 
 /-- § 46 Abs 4: ohne jedes Einkommen der Richtsatz (hier angenommen 1 300 €), unabhängig von den Beträgen. -/
-theorem ohne_einkommen (paar erhoeht : Bool) (r e : Nat) :
-    renteCent ⟨2026, 1, 1⟩ paar erhoeht true true r e = some r := by
+theorem ohne_einkommen (paar erhoeht : Bool) (r : Nat) :
+    renteCent ⟨2026, 1, 1⟩ true paar erhoeht true r 0 = some r := by
   cases paar <;> cases erhoeht <;> rfl
 
 /-- Zu `ohne_einkommen`. -/
-example : renteCent ⟨2026, 1, 1⟩ false false true true 130000 0 = some 130000 := ohne_einkommen _ _ _ _
+example : renteCent ⟨2026, 1, 1⟩ true false false true 130000 0 = some 130000 := ohne_einkommen _ _ _
 
 end AustrianLawLean.KOVG.Elternrente
