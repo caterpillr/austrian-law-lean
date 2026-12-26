@@ -16,6 +16,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/KtnProstG/Betrieb.lean",
         "AustrianLawLean/KtnProstG/Querschnitt.lean"
       ]
     },
@@ -58,6 +59,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/KtnProstG/Betrieb.lean",
         "AustrianLawLean/KtnProstG/Querschnitt.lean"
       ]
     },
@@ -72,6 +74,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/KtnProstG/Betrieb.lean",
         "AustrianLawLean/KtnProstG/Querschnitt.lean"
       ]
     },
@@ -86,6 +89,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/KtnProstG/Betrieb.lean",
         "AustrianLawLean/KtnProstG/Querschnitt.lean"
       ]
     },
@@ -100,6 +104,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/KtnProstG/Betrieb.lean",
         "AustrianLawLean/KtnProstG/Querschnitt.lean"
       ]
     },
@@ -129,6 +134,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/KtnProstG/Betrieb.lean",
         "AustrianLawLean/KtnProstG/Querschnitt.lean"
       ]
     },
@@ -158,7 +164,26 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/KtnProstG/Betrieb.lean",
         "AustrianLawLean/KtnProstG/Verfahren.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "K-PRG §3",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Betrieb.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "K-PRG §7",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Betrieb.lean"
       ]
     }
   ]
