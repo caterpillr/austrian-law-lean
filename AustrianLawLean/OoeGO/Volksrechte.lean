@@ -6,7 +6,7 @@ import AustrianLawLean.GemeindeOrdnung.Beschluss
 
 Keine Rechtsauskunft. Siehe README.
 
-Quelle: RIS, Oö. Gemeindeordnung 1990, Gesetzesnummer 10000288, Fassung vom 26. Dezember 2026, CC BY 4.0.
+Quelle: RIS, Oö. Gemeindeordnung 1990, Gesetzesnummer `10000288`, Fassung vom 26. Dezember 2026, CC BY 4.0.
 Fassung: § 38 (`LOO40026956`), § 38a (`LOO40026260`), § 38b (`LOO40026957`).
 
 Zitate (wörtlich, Auszüge):

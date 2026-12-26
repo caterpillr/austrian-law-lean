@@ -6,7 +6,7 @@ import AustrianLawLean.GemeindeOrdnung.Beschluss
 
 Keine Rechtsauskunft. Siehe README.
 
-Quelle: RIS, Burgenländische Gemeindeordnung 2003, Gesetzesnummer 20000221, Fassung vom 26. Dezember 2026, CC BY 4.0.
+Quelle: RIS, Burgenländische Gemeindeordnung 2003, Gesetzesnummer `20000221`, Fassung vom 26. Dezember 2026, CC BY 4.0.
 Fassung: § 52 (`LBG40004156`), § 53 (`LBG40028321`), § 54 (`LBG40004158`), § 56 (`LBG40028816`).
 
 Zitate (wörtlich, Auszüge):
@@ -66,6 +66,7 @@ Verfahren ist nicht modelliert.
 * @nicht-modelliert p53/abs1: Umschreibung des Rechts und der Ebene (ganze Gemeinde oder Ortsverwaltungsteil).
 * @nicht-modelliert p53/abs2: Hoheits- und Privatwirtschaftsverwaltung.
 * @nicht-modelliert p54/abs1: Umschreibung des Rechts; § 26 Abs 1 und 2 bleibt unberührt.
+* @nicht-modelliert p56/abs2: Verweis auf das Gemeindevolksrechtegesetz.
 * §§ 51 und 55 (Gemeindeversammlung, Petitionen): keine Zahl oder Frist. Die näheren Bestimmungen stehen im Burgenländischen
   Gemeindevolksrechtegesetz, LGBl. Nr. 55/1988 (§ 56 Abs 2), das nicht modelliert ist.
 -/

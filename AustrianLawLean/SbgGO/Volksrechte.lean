@@ -6,7 +6,7 @@ import AustrianLawLean.GemeindeOrdnung.Beschluss
 
 Keine Rechtsauskunft. Siehe README.
 
-Quelle: RIS, Salzburger Gemeindeordnung 2019, Gesetzesnummer 20001240, Fassung vom 26. Dezember 2026, CC BY 4.0.
+Quelle: RIS, Salzburger Gemeindeordnung 2019, Gesetzesnummer `20001240`, Fassung vom 26. Dezember 2026, CC BY 4.0.
 Fassung: § 11 (`LSB40023426`), § 12 (`LSB40023427`), § 13 (`LSB40023428`), § 14 (`LSB40023429`), § 15 (`LSB40023430`),
 § 16 (`LSB40023431`).
 
@@ -58,7 +58,7 @@ Suchworte ‚Bürgerbegehren‘: 0 Treffer. Zur Gemeindeordnung 2019 wurde keine
 * @nicht-modelliert p13/abs3: Befragungsgebiet.
 * @nicht-modelliert p14/abs2: Pflichtinhalt des Antrags.
 * @nicht-modelliert p14/abs5: Bescheid und Zustellung.
-* § 50 Abs 2 bis 4 (Misstrauensbeschluss: Antrag, Versammlung spätestens zwei Wochen vor der Abstimmung, Folge des
+* § 50 Abs 2 bis 4 (Misstrauensbeschluss: Antrag, Versammlung mit Mindestabstand zur Abstimmung, Folge des
   Ergebnisses).
 * §§ 17 bis 19 (Durchführung, Kundmachung, Gemeindewahlordnung), § 20 (Ortsumfrage, Bürgerinnen- und Bürgerräte).
 -/
@@ -102,8 +102,8 @@ def versammlungNachfristZuSetzen (gueltigeUnterschriften w : Nat) (stichtag : Da
 /-- § 11 Abs 1: Die Gemeindeversammlung berichtet über das abgelaufene Jahr, also jährlich; für 2020 und 2021 brauchte keine
 durchgeführt zu werden.
 @key 20001240/p11/abs1 -/
-def jaehrlicheVersammlungNoetig (jahr : Nat) : Option Bool :=
-  if jahr < 2020 then none else some (jahr != 2020 && jahr != 2021)
+def jaehrlicheVersammlungNoetig (stichtag : Datum) : Option Bool :=
+  seit beginn stichtag (stichtag.jahr != 2020 && stichtag.jahr != 2021)
 
 /-! ## § 12: Bürgerabstimmung -/
 
@@ -205,7 +205,7 @@ def abstimmungstagZulaessig (sonntagOderFeiertag wahltag : Bool) (misstrauen : O
 
 /-- § 16: Abgaben, Entgelte und Tarife, Wahlen der Gemeindeorgane, Personalangelegenheiten und Entscheidungen, die individuell
 bestimmte Personen betreffen, sind ausgeschlossen.
-@key 20001240/p16/t1 -/
+@key 20001240/p16 -/
 def gegenstandZulaessig (abgaben entgelteTarife organwahl personal einzelpersonen : Bool) (stichtag : Datum) : Option Wertung :=
   seit beginn stichtag (Wertung.ofBool (!abgaben && !entgelteTarife && !organwahl && !personal && !einzelpersonen))
 
@@ -215,8 +215,8 @@ example : versammlungVerpflichtend 200 2000 ⟨2026, 12, 1⟩ = some .ja ∧
     versammlungVerpflichtend 200 2000 ⟨2020, 6, 1⟩ = some .nein ∧
     versammlungVerpflichtend 200 2000 ⟨2019, 12, 31⟩ = none ∧
     versammlungNachfristZuSetzen 199 2000 ⟨2021, 6, 1⟩ = some false := by decide +kernel
-example : jaehrlicheVersammlungNoetig 2021 = some false ∧ jaehrlicheVersammlungNoetig 2026 = some true ∧
-    jaehrlicheVersammlungNoetig 2019 = none := by decide
+example : jaehrlicheVersammlungNoetig ⟨2021, 6, 1⟩ = some false ∧
+    jaehrlicheVersammlungNoetig ⟨2026, 6, 1⟩ = some true ∧ jaehrlicheVersammlungNoetig ⟨2019, 6, 1⟩ = none := by decide +kernel
 example : abstimmungDurchzufuehren false false false 200 2000 ⟨2026, 12, 1⟩ = some .ja ∧
     abstimmungDurchzufuehren false false false 199 2000 ⟨2026, 12, 1⟩ = some .nein ∧
     abstimmungDurchzufuehren true false false 0 2000 ⟨2026, 12, 1⟩ = some .ja := by decide +kernel
