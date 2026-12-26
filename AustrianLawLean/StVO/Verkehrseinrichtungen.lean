@@ -22,8 +22,8 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §31“, „§32“, 
 
 *Verkehrseinrichtungen (§§ 31 bis 35)*
 
-* **VwGH Ro 2023/02/0013**: Ein privat aufgestellter Verkehrsspiegel zählt nicht als Einrichtung des Straßenverkehrs, solange ihn der Straßenerhalter nicht eindeutig übernommen hat; »Allein das Schweigen (Dulden)« genügt nicht (`ECLI:AT:VWGH:2024:RO2023020013.J08`). Wer bei einem Unfall eine echte Einrichtung beschädigt und das nicht rechtzeitig
-  meldet, wird nach der »Spezialbestimmung« bestraft, nicht nach § 4 Abs 5 (`ECLI:AT:VWGH:2024:RO2023020013.J03`).
+* **VwGH Ro 2023/02/0013**: Ein privat aufgestellter Verkehrsspiegel zählt nicht als Einrichtung des Straßenverkehrs, solange ihn der Straßenerhalter nicht eindeutig übernommen hat (`ECLI:AT:VWGH:2024:RO2023020013.J08`): »Allein das Schweigen (Dulden)« genügt nicht. Wer bei einem Unfall eine echte Einrichtung beschädigt und das nicht rechtzeitig
+  meldet, wird (`ECLI:AT:VWGH:2024:RO2023020013.J03`) nach der »Spezialbestimmung« bestraft, nicht nach § 4 Abs 5.
 * **VwGH 85/18/0333** (Dokumentnummer `JWR_1985180333_19860219X01`): Ob das Schild gilt, hängt »nicht von der Erlassung von Bescheiden nach § 33 StVO ab«.
 * **VwGH 2009/02/0098** (Dokumentnummer `JWR_2009020098_20130222X02`): Eine Werbetafel kann den Verkehr nicht nur durch »"Blendung"« beeinträchtigen, sondern auch durch »Ablenkung der Aufmerksamkeit der Fahrzeuglenker«.
 
@@ -31,7 +31,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §31“, „§32“, 
 
 * **VwGH 2009/02/0068** (Dokumentnummer `JWR_2009020068_20090320X01`): § 48 Abs 5 verlangt keine »zentimetergenauen Einhaltung« der Maße. **Ra 2016/02/0005** (Dokumentnummer `JWR_2016020005_20160205L01`): Dem Beschuldigten hilft nur ein »wesentlichen Verstoßes«.
 * **VwGH 97/02/0298** (Dokumentnummer `JWR_1997020298_20010518X02`): Ein Ausnahmefall liegt schon vor, wenn die Umstände die andere Stelle »zweckmäßig erscheinen lassen«; vor allem kommt es darauf an, ob man das Schild leicht und rechtzeitig erkennt.
-* **VwGH Ra 2025/02/0147**: Dasselbe Zeichen mehrfach auf einer Säule ist »nur einmal zu zählen« (`ECLI:AT:VWGH:2025:RA2025020147.L03`). Als Verkehrszeichen zählen hier »ausschließlich« die der §§ 50, 52 und 53 (`ECLI:AT:VWGH:2025:RA2025020147.L01`), Zusatztafeln nach § 54 also nicht.
+* **VwGH Ra 2025/02/0147** (`ECLI:AT:VWGH:2025:RA2025020147.L03`): Dasselbe Zeichen mehrfach auf einer Säule ist »nur einmal zu zählen«. Als Verkehrszeichen zählen hier (`ECLI:AT:VWGH:2025:RA2025020147.L01`) »ausschließlich« die der §§ 50, 52 und 53, Zusatztafeln nach § 54 also nicht.
 * **OGH 8 Ob 11/73** (Dokumentnummer `JJR_19730130_OGH0002_0080OB00011_7300000_001`): Liegt das Schild umgestürzt am Boden und war »für ihn nicht wahrnehmbar«, kann man dem Lenker nichts vorwerfen.
 
 *Gefahren- und Vorschriftszeichen (§§ 49, 51)*

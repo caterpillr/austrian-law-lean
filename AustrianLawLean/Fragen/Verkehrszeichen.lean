@@ -19,7 +19,7 @@ namespace AustrianLawLean.Fragen.Verkehrszeichen
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 open StVO.Verkehrsverordnung in
-/-- **Frage:** Gilt ein Verkehrsschild, das jemand ohne Verordnung der Behörde aufgestellt hat? **Antwort:** Nein, eine Verbotstafel wirkt in Österreich nur, wenn eine Verordnung dahintersteht. Umgekehrt gilt auch eine Verordnung, die durch Tafeln kundzumachen ist, erst, wenn die Tafel steht und erkennbar ist. Von außen sehen Sie einer Tafel nicht an, ob sie gedeckt ist. -/
+/-- **Frage:** Gilt ein Verkehrsschild, das jemand ohne Verordnung der Behörde aufgestellt hat? **Antwort:** Nein, eine Verbotstafel wirkt in Österreich nur, wenn eine Verordnung dahintersteht. Umgekehrt gilt auch eine Verordnung, die durch Tafeln kundzumachen ist, erst, wenn die Tafel steht und erkennbar ist. Die Haftung nach einem Unfall ist hier nicht geprüft: Ein Vorrangzeichen kann dabei auch ohne gültige Verordnung zählen. -/
 theorem frage_zeichen_ohne_verordnung :
     regelungGilt false .vorschriftszeichen true ja = nein ∧ regelungGilt true .vorschriftszeichen true ja = ja ∧ regelungGilt true .vorschriftszeichen false ja = nein ∧
     regelungGilt true .vorschriftszeichen true nein = nein := by decide

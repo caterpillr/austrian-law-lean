@@ -17,7 +17,7 @@ Fassung: RIS, Straßenverkehrsordnung 1960 (Gesetzesnummer `10011336`), geltende
 
 Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §29b“ und nach § 29b Abs 1, 2 und 4; gelesen wurden je Gericht die meistzitierten und die neuesten Rechtssätze.
 
-* **VwGH 2009/02/0307** (Dokumentnummern `JWR_2009020307_20091218X04` und `JWR_2009020307_20091218X05`): Halten nach Abs 2 darf man nur für »die Dauer dieser Tätigkeiten«. Die Begleitung zu einem Ziel gehört nicht dazu; sieben Minuten dafür waren zu lang.
+* **VwGH 2009/02/0307** (Dokumentnummern `JWR_2009020307_20091218X05` und `JWR_2009020307_20091218X04`): Halten nach Abs 2 darf man nur für »die Dauer dieser Tätigkeiten«. Die Begleitung zu einem Ziel gehört nicht dazu; sieben Minuten dafür waren zu lang.
 * **VwGH Ra 2023/16/0108** (`ECLI:AT:VWGH:2026:RA2023160108.L01`), zur Linzer Parkgebühr: Es genügt nicht, dass jemand den Ausweis besitzt; das Fahrzeug muss damit gekennzeichnet sein. Ausweise konnten schon vor 2014 befristet sein (`ECLI:AT:VWGH:2026:RA2023160108.L03`).
 * **VwGH Ro 2017/02/0019** (`ECLI:AT:VWGH:2018:RO2017020019.J01`): Dass eine Bundesbehörde den Ausweis ausgibt und einzieht, beruht allein auf der Verfassungsbestimmung des Abs 1a.
 
