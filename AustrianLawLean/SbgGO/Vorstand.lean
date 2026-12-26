@@ -111,7 +111,8 @@ def antragUndAnwesenheit (stichtag : Datum) (antragsteller anwesend basis mitgli
 /-- § 50 Abs 2 Satz 2: Zwischen Einbringung und Beschluss liegt wenigstens eine Woche (*Lesart* bei genau sieben Tagen). -/
 def abstandGewahrt (einbringung beschluss : Datum) : Option Wertung :=
   seit beginn einbringung
-    (if einbringung.toTag + 8 ≤ beschluss.toTag then .ja
+    (if beschluss.jahr < 2000 then .offen
+     else if einbringung.toTag + 8 ≤ beschluss.toTag then .ja
      else if einbringung.toTag + 7 ≤ beschluss.toTag then .offen else .nein)
 
 /-- § 50 Abs 2 Satz 3: Mehrheit von wenigstens zwei Dritteln der Mitglieder; mehr Zustimmungen als Anwesende sind unmöglich. -/
