@@ -1816,6 +1816,7 @@ FRAGEN_GRUPPE = {
     "Koerpermaterial": 1,  # AustrianLawLean/Fragen/Koerpermaterial.lean (wie Organspende)
     "BlutEinrichtungen": 1,  # AustrianLawLean/Fragen/BlutEinrichtungen.lean (wie Koerpermaterial)
     "LandesVergaberechtsschutz": 5,  # AustrianLawLean/Fragen/LandesVergaberechtsschutz.lean (wie BVergG)
+    "VergabeGebuehren": 5,  # AustrianLawLean/Fragen/VergabeGebuehren.lean (wie LandesVergaberechtsschutz)
     "OoeLandesbedienstete": 2,  # AustrianLawLean/Fragen/OoeLandesbedienstete.lean (Landesrecht: Vertragsbedienstete Oberösterreich)
     "Vertragsbedienstete": 2,  # AustrianLawLean/Fragen/Vertragsbedienstete.lean (Landesrecht: Landes-Vertragsbedienstete)
     "Tierrecht": 6,  # AustrianLawLean/Fragen/Tierrecht.lean

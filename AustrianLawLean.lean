@@ -764,6 +764,7 @@ import AustrianLawLean.BgldSHG.Ersatz
 import AustrianLawLean.BgldStrG.Anrainer
 import AustrianLawLean.BgldStrG.Bauabstand
 import AustrianLawLean.BgldStrG.Enteignung
+import AustrianLawLean.BgldVergRSG.Gebuehren
 import AustrianLawLean.BgldVergRSG.Nachpruefung
 import AustrianLawLean.BgldWFG.Grundsaetze
 import AustrianLawLean.BgldWFG.Rueckforderung
@@ -2201,6 +2202,7 @@ import AustrianLawLean.Fragen.VeranstaltungenTirolVorarlberg
 import AustrianLawLean.Fragen.Verband
 import AustrianLawLean.Fragen.Verbrechensopfer
 import AustrianLawLean.Fragen.VerbrechensopferAntrag
+import AustrianLawLean.Fragen.VergabeGebuehren
 import AustrianLawLean.Fragen.Vergnuegungssteuer
 import AustrianLawLean.Fragen.Verjaehrungsfristen
 import AustrianLawLean.Fragen.Verkehrsrecht
@@ -3191,6 +3193,7 @@ import AustrianLawLean.KtnVbegG.Anmeldung
 import AustrianLawLean.KtnVbegG.Eintragung
 import AustrianLawLean.KtnVbegG.Ergebnis
 import AustrianLawLean.KtnVbegG.Volksbegehren
+import AustrianLawLean.KtnVergRSG.Gebuehren
 import AustrianLawLean.KtnVergRSG.Nachpruefung
 import AustrianLawLean.KtnWBFG.Foerderungswerber
 import AustrianLawLean.KtnWBFG.Kuendigung
@@ -3236,6 +3239,7 @@ import AustrianLawLean.Landesverfassung.Volksrechte
 import AustrianLawLean.Landesverfassung.Wahlrecht
 import AustrianLawLean.Landesverfassung.Wien
 import AustrianLawLean.LandesVergabe.Feststellung
+import AustrianLawLean.LandesVergabe.Gebuehren
 import AustrianLawLean.LandesVergabe.Nachpruefung
 import AustrianLawLean.LandesVergabe.Rechtsfolgen
 import AustrianLawLean.LandesVergabe.Verfuegung
@@ -3831,6 +3835,7 @@ import AustrianLawLean.SbgVAG.Verbote
 import AustrianLawLean.SbgVAVbG.Antrag
 import AustrianLawLean.SbgVAVbG.Volksabstimmung
 import AustrianLawLean.SbgVAVbG.Volksbegehren
+import AustrianLawLean.SbgVergKG.Gebuehren
 import AustrianLawLean.SbgVergKG.Nachpruefung
 import AustrianLawLean.SbgWFG.Foerderungswerber
 import AustrianLawLean.SbgWFG.Mietwohnung
@@ -4150,6 +4155,7 @@ import AustrianLawLean.StmkTanzG.Bewilligung
 import AustrianLawLean.StmkVAG.Anzeige
 import AustrianLawLean.StmkVAG.Geltung
 import AustrianLawLean.StmkVAG.Verfahren
+import AustrianLawLean.StmkVergRSG.Gebuehren
 import AustrianLawLean.StmkVergRSG.Nachpruefung
 import AustrianLawLean.StmkWFG.Eigentum
 import AustrianLawLean.StmkWFG.Foerderungswerber
@@ -4944,6 +4950,7 @@ import AustrianLawLean.VbgStrG.Pflichten
 import AustrianLawLean.VbgStrG.Wegefreiheit
 import AustrianLawLean.VbgVAG.Bewilligung
 import AustrianLawLean.VbgVAG.Pflichten
+import AustrianLawLean.VbgVergNG.Gebuehren
 import AustrianLawLean.VbgVergNG.Nachpruefung
 import AustrianLawLean.VbgWBFG.Foerderungswerber
 import AustrianLawLean.VbgWBFG.Rueckforderung
