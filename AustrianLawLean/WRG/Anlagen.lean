@@ -71,7 +71,7 @@ Abgefragt: `ris.py judikatur "WRG §38" --gericht Vwgh --text` (410 Treffer, die
 
 * Die Regionalprogramme nach § 42a und § 55g, die Beseitigung und Änderung genehmigter Anlagen, die Bewilligung nach § 9 oder § 41
   als Konkurrenz (§ 38 Abs 1 letzter Halbsatz: wenn nach § 9 oder § 41 schon eine nötig ist, ist § 38 nicht zusätzlich anzuwenden; das Modell gibt in beiden Fällen „bewilligungspflichtig“ aus).
-* Der Stoffbegriff und die Beeinträchtigung der Beschaffenheit (§ 32 Abs 1), die übrigen Bewilligungstatbestände des § 32 Abs 2 bis 4, die Auflagen und das Verfahren, Entschädigung (§ 117), die Wiederherstellungsansprüche bei Uferbauten (§ 41 Abs 3 Satz 2).
+* Die Beeinträchtigung der Beschaffenheit (§ 32 Abs 1) und die übrigen Bewilligungstatbestände des § 32 Abs 2 bis 4 (siehe `WRG.Einwirkungen32`), die Auflagen und das Verfahren, Entschädigung (§ 117), die Wiederherstellungsansprüche bei Uferbauten (§ 41 Abs 3 Satz 2).
 * Die Anordnung wasserpolizeilicher Maßnahmen, Fristen, Strafen (siehe `WRG.Strafen`).
 
 Keine Rechtsauskunft. Siehe README.

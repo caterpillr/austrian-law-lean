@@ -28,6 +28,10 @@ Abläufe und Zusammenhänge als Bild. Die Diagramme zeigen, was das Modell rechn
     <b>Wasser nutzen</b>
     <span>Brauche ich eine wasserrechtliche Bewilligung für Bach, Teich oder Brunnen? Entscheidungsbaum zu den §§ 8 bis 10 WRG.</span>
   </a>
+  <a class="entry-card" href="diagramme/oelunfall.html">
+    <b>Öl ausgelaufen</b>
+    <span>Wer muss was tun und wer zahlt, wenn Öl oder ein anderer Stoff ein Gewässer bedroht? Entscheidungsbaum zum § 31 WRG.</span>
+  </a>
   <a class="entry-card" href="diagramme/kurzzeitvermietung.html">
     <b>Kurzzeitvermietung der Eigentumswohnung</b>
     <span>Darf ich meine Wohnung in Wien über Airbnb vermieten? Entscheidungsbaum mit den Fragen zum Haus und zur Bauordnung.</span>
