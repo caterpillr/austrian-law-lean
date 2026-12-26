@@ -1,5 +1,6 @@
 import AustrianLawLean.BAO.Fristen
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.BAO.Coronarecht323c
 
 /-! # Überweisung, Verspätungszuschlag und Anspruchszinsen (§§ 135, 135a, 204, 205, 211 BAO)
 
@@ -31,11 +32,15 @@ VwGH Ra 2025/15/0042 (ECLI:AT:VWGH:2026:RA2025150042.L00) zur Bedeutung entricht
 * **Annahme** (`Zahlungsfolgen.entrichtung`) — BAO § 211 Abs 1 Z 1 und Abs 2. Nur Überweisung. Das Fristende ist der tatsächlich letzte Tag; fällt es auf einen freien Tag, ist die Eingabe unstimmig. Der Kalender muss die Jahre bis zum angegebenen Jahr vollständig kennen.
 * **Lesart** (`Zahlungsfolgen.zuschlag`) — BAO §§ 135 und 135a. Bei Bundesabgaben von 499,95 bis 499,99 Euro und bei Landes- und Gemeindeabgaben von 5 bis 9 Cent bleibt offen, ob die Rundung nach § 204 Abs 1 die Zehnprozentgrenze nach § 135 überschreiten darf. Im zweiten Fall entfällt nach § 135a die Mindesthöhe von 50 Euro. Erst durch Aufrunden entsteht ein voller Cent. Das Ergebnis heißt dort ‚offen‘.
 
+* **Annahme** (`Zahlungsfolgen.zinsen`) — BAO § 323c Abs 14. Für die Veranlagungen 2019 und 2020 werden Nachforderungszinsen nicht
+  vorgeschrieben; Gutschriftszinsen entfallen nur, soweit Nachforderungszinsen nicht vorgeschrieben wurden (Eingabe in `Richtung.gutschrift`).
+
 ## Mutationstest
 
 `tools/mutiere.py` (20. Dezember 2026, dieses Modul): 110 Mutanten, 101 gültig, 98 getötet, 3 überlebt, 9 ungültig (Fehler in einer Definition).
 * Die 3 Überlebenden sind gleichwertig: Die Konstante 182 im Tageszinssatz mit 181 oder 183 (der Zähler 100 mal Satz plus 182 lässt immer den Rest 2 modulo 5, der Quotient durch 365 ändert sich nie) und die Untergrenze 1999 statt 2000 beim Fristjahr (vor 2000 beginnt die Tageszählung nicht; das Fristende wird dort nicht als tatsächlich letzter Tag erkannt, das Ergebnis bleibt ‚unstimmig‘).
 * Sätze ohne brechenden Mutanten: `respiro_nur_innerhalb_dreier_tage` und `rechtzeitig_nur_bis_zur_frist`; ihre Beweise folgen der Struktur von `entrichtung`, die Mutanten der Einstufung töten die Beispiele.
+* 26. Dezember 2026, nur `zinsen` und `ausBetrag`: 55 Mutanten, 54 gültig, 52 getötet, 2 überlebt (182 mit 181 oder 183, wie oben).
 
 
 ## Nicht modelliert
@@ -61,7 +66,7 @@ VwGH Ra 2025/15/0042 (ECLI:AT:VWGH:2026:RA2025150042.L00) zur Bedeutung entricht
 @nicht-modelliert 10003940/p211/abs1/z2-5: Nur die Überweisung (Z 1) ist modelliert; Einziehung, Erlagschein, Umbuchung und Barzahlung bleiben getrennt.
 @nicht-modelliert 10003940/p211/abs3-8: Electronic-Banking, SEPA, unzulässige Entrichtungsarten, fremde Zahlung und Barzahlungsgrenze sind keine Rechenregeln dieser Einstufung.
 -/
--- Modultabelle: Überweisung, Verspätungszuschlag und Anspruchszinsen | `respiro_nur_innerhalb_dreier_tage`, `rechtzeitig_nur_bis_zur_frist`, `ermessen_nur_ab_mindesthoehe`, `mindestbetrag_bund_ab_50_euro`, `unbezahlte_anzahlung_mindert_nicht`, `basis_nie_ueber_differenz`, `zinsen_nur_est_kst`, `kein_zinszeitraum_vor_oktober`, `zinsen_hoechstens_48_monate`, `zinsen_ab_50_euro`, `gutschrift_nie_ueber_differenz`
+-- Modultabelle: Überweisung, Verspätungszuschlag und Anspruchszinsen | `respiro_nur_innerhalb_dreier_tage`, `rechtzeitig_nur_bis_zur_frist`, `ermessen_nur_ab_mindesthoehe`, `mindestbetrag_bund_ab_50_euro`, `unbezahlte_anzahlung_mindert_nicht`, `basis_nie_ueber_differenz`, `zinsen_nur_est_kst`, `kein_zinszeitraum_vor_oktober`, `zinsen_hoechstens_48_monate`, `zinsen_ab_50_euro`, `gutschrift_nie_ueber_differenz`, `bao205_covid_jahre`
 
 namespace AustrianLawLean.BAO.Zahlungsfolgen
 
@@ -222,7 +227,7 @@ inductive Abgabenart where | einkommensteuer | koerperschaftsteuer | andere
 inductive Richtung where
   | nachforderung (bekannt bezahlt : Nat)
   /-- Bereits saldierter entrichteter Teil der Differenz, keine Bruttozahlung. -/
-  | gutschrift (entrichteterTeil : Nat)
+  | gutschrift (entrichteterTeil nachforderungszinsenNichtVorgeschrieben : Nat)
   deriving Repr, DecidableEq
 
 /-- Die Zinsbasis in Cent. Nachforderung: Die Differenz, vermindert um die entrichteten Anzahlungen (nicht über die bekannt gegebenen
@@ -231,7 +236,7 @@ inductive Richtung where
     @key 10003940/p205/abs3/satz4, 10003940/p205/abs4/satz1, 10003940/p205/abs4/satz2, 10003940/p205/abs5/satz1 -/
 def basis (differenz : Nat) : Richtung → Nat
   | .nachforderung b p => differenz - min b p
-  | .gutschrift n => min differenz n
+  | .gutschrift n _ => min differenz n
 
 /-- Die Basis liegt nie über der Differenz. -/
 theorem basis_nie_ueber_differenz (d : Nat) (r : Richtung) : basis d r ≤ d := by
@@ -254,7 +259,7 @@ inductive Gutschrift where
 def gutschriftBasis (vorgeschrieben entrichtet festgesetzt : Nat) : Gutschrift :=
   if vorgeschrieben < festgesetzt then .nachforderungStattGutschrift
   else if vorgeschrieben < entrichtet then .ueberzahlungOffen
-  else .cent (basis (vorgeschrieben - festgesetzt) (.gutschrift (entrichtet - festgesetzt)))
+  else .cent (basis (vorgeschrieben - festgesetzt) (.gutschrift (entrichtet - festgesetzt) 0))
 
 /-- Die Basis einer Gutschrift liegt nie über der Differenz zu Gunsten. -/
 theorem gutschrift_nie_ueber_differenz (v e f n : Nat) (h : gutschriftBasis v e f = .cent n) : n ≤ v - f := by
@@ -271,17 +276,25 @@ theorem gutschrift_nie_ueber_differenz (v e f n : Nat) (h : gutschriftBasis v e 
 inductive Anspruchszinsen where
   | betragCent (cent : Nat)
   | nichtFestzusetzen
+  /-- Nachforderungszinsen 2019 oder 2020: nach § 323c Abs 14 nicht vorzuschreiben. -/
+  | nichtVorgeschriebenCovid
   | keinZinszeitraum
   | nichtEStKSt
   | satzOffen
   | eingabeUnstimmig
   deriving DecidableEq, Repr
 
+/-- Ein Betrag unter 50 Euro ist nicht festzusetzen (§ 205 Abs 2 Satz 2). -/
+def ausBetrag (cent : Nat) : Anspruchszinsen := if cent < 5000 then .nichtFestzusetzen else .betragCent cent
+
 /-- Die Anspruchszinsen für die Differenz eines Bescheids über die Abgabe des Jahres `jahr`: ab 1. Oktober des Folgejahres bis zur
     Bekanntgabe des Bescheids, höchstens 48 Monate, zu 2 Prozent über dem Basiszinssatz. Der Basiszinssatz `bp` in Basispunkten ist
     Eingabe und gilt für den ganzen Zeitraum (kein Satzwechsel). Beginn einschließlich, Bekanntgabe ausschließlich (Lesart der
     Tageszählung); Tageszinssatz in Hundertstel eines Promille auf vier Stellen gerundet; Endsumme in Cent kaufmännisch gerundet; unter 50 Euro
-    nicht festzusetzen. Die Richtung bestimmt die Zinsbasis (`basis`). Ein Gesamtsatz unter null bleibt offen.
+    nicht festzusetzen. Die Richtung bestimmt die Zinsbasis (`basis`). Ein Gesamtsatz unter null bleibt offen. Für 2019
+    und 2020 gilt § 323c Abs 14: keine Nachforderungszinsen, Gutschriftszinsen nur um das gekürzt, was an
+    Nachforderungszinsen nicht vorgeschrieben wurde.
+    @key 10003940/p323c/abs14/z2, 10003940/p323c/abs14/s1/satz2
     @key 10003940/p205/abs1/satz1, 10003940/p205/abs2/satz1, 10003940/p205/abs2/satz2, 10003940/p205/abs2/satz3, 10003940/p204/abs1, 10003940/p204/abs4 -/
 def zinsen (art : Abgabenart) (jahr : Nat) (bescheid : Datum) (bp : Int) (differenz : Nat) (r : Richtung) : Anspruchszinsen :=
   if art == .andere then .nichtEStKSt
@@ -294,7 +307,10 @@ def zinsen (art : Abgabenart) (jahr : Nat) (bescheid : Datum) (bp : Int) (differ
       let tage := min bescheid.toTag (start.plusMonate 48).toTag - start.toTag
       let satz := ((bp + 200).toNat * 100 + 182) / 365
       let cent := (basis differenz r * satz * tage + 500000) / 1000000
-      if cent < 5000 then .nichtFestzusetzen else .betragCent cent
+      match r with
+      | .nachforderung _ _ =>
+        if Coronarecht323c.nachforderungszinsenEntfallen jahr false then .nichtVorgeschriebenCovid else ausBetrag cent
+      | .gutschrift _ n => ausBetrag (cent - Coronarecht323c.gutschriftszinsenNichtFestzusetzen jahr false n cent)
 
 /-- Anspruchszinsen gibt es nur bei Einkommen- und Körperschaftsteuer. -/
 theorem zinsen_nur_est_kst (a : Abgabenart) (j : Nat) (b : Datum) (bp : Int) (d : Nat) (r : Richtung) (c : Nat)
@@ -331,6 +347,12 @@ theorem zinsen_hoechstens_48_monate (a : Abgabenart) (j : Nat) (b1 b2 : Datum) (
 /-- Ein ausgegebener Betrag erreicht 50 Euro (§ 205 Abs 2 Satz 2). -/
 theorem zinsen_ab_50_euro (a : Abgabenart) (j : Nat) (b : Datum) (bp : Int) (d : Nat) (r : Richtung) (c : Nat)
     (h : zinsen a j b bp d r = .betragCent c) : 5000 ≤ c := by
+  have ha : ∀ x, ausBetrag x = .betragCent c → 5000 ≤ c := by
+    intro x hx
+    unfold ausBetrag at hx
+    split at hx
+    · cases hx
+    · cases hx; omega
   unfold zinsen at h
   split at h
   · cases h
@@ -341,11 +363,13 @@ theorem zinsen_ab_50_euro (a : Abgabenart) (j : Nat) (b : Datum) (bp : Int) (d :
       · dsimp only at h
         split at h
         · cases h
-        · split at h
-          · cases h
-          · rename_i hc
-            cases h
-            omega
+        · cases r with
+          | nachforderung b p =>
+            dsimp only at h
+            split at h
+            · cases h
+            · exact ha _ h
+          | gutschrift t n => exact ha _ h
 
 /-! ## Beispiele -/
 
@@ -395,7 +419,7 @@ example : mindestbetrag .bund 4999 = false ∧ mindestbetrag .bund 5000 = true �
     wird nicht verrechnet. Die Basis einer Gutschrift ist der entrichtete Teil. -/
 example : basis 50000 (.nachforderung 10000 0) = 50000 ∧ basis 50000 (.nachforderung 10000 10000) = 40000 ∧
     basis 50000 (.nachforderung 10000 20000) = 40000 ∧ basis 5000 (.nachforderung 10000 10000) = 0 ∧
-    basis 50000 (.gutschrift 20000) = 20000 ∧ basis 50000 (.gutschrift 70000) = 50000 := by
+    basis 50000 (.gutschrift 20000 0) = 20000 ∧ basis 50000 (.gutschrift 70000 0) = 50000 := by
   decide +kernel
 
 /-- Die Gutschrift aus Vorauszahlungen: 10 000 Euro vorgeschrieben, 8 000 entrichtet, 4 000 festgesetzt: Differenz 6 000, entrichteter Teil
@@ -413,23 +437,33 @@ example : gutschriftBasis 1000000 800000 400000 = .cent 400000 ∧
     entrichteten Anzahlung von 100 Euro weniger, also unter 50 Euro: nicht festzusetzen. Eine andere Abgabe löst keine Zinsen aus; ein
     Zinssatz unter null bleibt offen; ein ungültiges Datum und ein Jahr vor 2000 sind unstimmig. -/
 example :
-    zinsen .einkommensteuer 2025 ⟨2025, 12, 20⟩ 165 50000000 (.gutschrift 50000000) = .keinZinszeitraum ∧
-    zinsen .koerperschaftsteuer 2025 ⟨2026, 10, 1⟩ 165 50000000 (.gutschrift 50000000) = .keinZinszeitraum ∧
+    zinsen .einkommensteuer 2025 ⟨2025, 12, 20⟩ 165 50000000 (.gutschrift 50000000 0) = .keinZinszeitraum ∧
+    zinsen .koerperschaftsteuer 2025 ⟨2026, 10, 1⟩ 165 50000000 (.gutschrift 50000000 0) = .keinZinszeitraum ∧
     zinsen .einkommensteuer 2025 ⟨2026, 10, 2⟩ 165 50000000 (.nachforderung 10000 0) = .betragCent 5000 ∧
     zinsen .einkommensteuer 2025 ⟨2026, 10, 2⟩ 165 50000000 (.nachforderung 10000 10000) = .nichtFestzusetzen ∧
-    zinsen .andere 2025 ⟨2026, 10, 2⟩ 165 50000000 (.gutschrift 50000000) = .nichtEStKSt ∧
-    zinsen .einkommensteuer 2025 ⟨2026, 10, 2⟩ (-201) 50000000 (.gutschrift 50000000) = .satzOffen ∧
-    zinsen .einkommensteuer 2025 ⟨2026, 10, 2⟩ (-200) 50000000 (.gutschrift 50000000) = .nichtFestzusetzen ∧
-    zinsen .einkommensteuer 2025 ⟨2026, 2, 30⟩ 165 50000000 (.gutschrift 50000000) = .eingabeUnstimmig ∧
-    zinsen .einkommensteuer 1999 ⟨2026, 10, 2⟩ 165 50000000 (.gutschrift 50000000) = .eingabeUnstimmig := by
+    zinsen .andere 2025 ⟨2026, 10, 2⟩ 165 50000000 (.gutschrift 50000000 0) = .nichtEStKSt ∧
+    zinsen .einkommensteuer 2025 ⟨2026, 10, 2⟩ (-201) 50000000 (.gutschrift 50000000 0) = .satzOffen ∧
+    zinsen .einkommensteuer 2025 ⟨2026, 10, 2⟩ (-200) 50000000 (.gutschrift 50000000 0) = .nichtFestzusetzen ∧
+    zinsen .einkommensteuer 2025 ⟨2026, 2, 30⟩ 165 50000000 (.gutschrift 50000000 0) = .eingabeUnstimmig ∧
+    zinsen .einkommensteuer 1999 ⟨2026, 10, 2⟩ 165 50000000 (.gutschrift 50000000 0) = .eingabeUnstimmig := by
   decide +kernel
 
 /-- Nach 48 Monaten ab dem 1. Oktober 2026 (also ab dem 1. Oktober 2030) wachsen die Zinsen nicht mehr; vorher wachsen sie. -/
 example :
-    zinsen .einkommensteuer 2025 ⟨2030, 10, 1⟩ 165 50000000 (.gutschrift 50000000) =
-      zinsen .einkommensteuer 2025 ⟨2031, 10, 1⟩ 165 50000000 (.gutschrift 50000000) ∧
-    zinsen .einkommensteuer 2025 ⟨2029, 10, 1⟩ 165 50000000 (.gutschrift 50000000) ≠
-      zinsen .einkommensteuer 2025 ⟨2031, 10, 1⟩ 165 50000000 (.gutschrift 50000000) := by
+    zinsen .einkommensteuer 2025 ⟨2030, 10, 1⟩ 165 50000000 (.gutschrift 50000000 0) =
+      zinsen .einkommensteuer 2025 ⟨2031, 10, 1⟩ 165 50000000 (.gutschrift 50000000 0) ∧
+    zinsen .einkommensteuer 2025 ⟨2029, 10, 1⟩ 165 50000000 (.gutschrift 50000000 0) ≠
+      zinsen .einkommensteuer 2025 ⟨2031, 10, 1⟩ 165 50000000 (.gutschrift 50000000 0) := by
+  decide +kernel
+
+/-- § 323c Abs 14: Für die Veranlagung 2019 werden Nachforderungszinsen nicht vorgeschrieben, für 2021 schon.
+    Gutschriftszinsen 2019 bleiben, wenn nichts nicht vorgeschrieben wurde, und werden sonst um diesen Betrag gekürzt. -/
+theorem bao205_covid_jahre :
+    zinsen .einkommensteuer 2019 ⟨2021, 1, 1⟩ 0 50000000 (.nachforderung 0 0) = .nichtVorgeschriebenCovid ∧
+    zinsen .einkommensteuer 2021 ⟨2023, 1, 1⟩ 0 50000000 (.nachforderung 0 0) = .betragCent 253000 ∧
+    zinsen .koerperschaftsteuer 2019 ⟨2021, 1, 1⟩ 0 50000000 (.gutschrift 50000000 0) = .betragCent 253000 ∧
+    zinsen .einkommensteuer 2019 ⟨2021, 1, 1⟩ 0 50000000 (.gutschrift 50000000 100000) = .betragCent 153000 ∧
+    zinsen .einkommensteuer 2019 ⟨2021, 1, 1⟩ 0 50000000 (.gutschrift 50000000 250000) = .nichtFestzusetzen := by
   decide +kernel
 
 /-- Die Ränder der Überweisung: Jahr 2000 (der Beginn der Tageszählung) ist gültig, 1999 nicht (bei Frist und Gutschrift); ein Kalender bis 2026 genügt für das Fristende 2026, nicht für
@@ -450,13 +484,13 @@ example :
     zeigt sich der Divisor. Basiszinssatz und Zuschlag von 2 Prozent: bei 1,66 Prozent beträgt der Tageszinssatz 0,0100 Prozent, bei 1,67 Prozent 0,0101 Prozent. Bei
     18 Prozent Gesamtsatz zeigt sich die Teilung durch 365 Tage. -/
 example :
-    zinsen .einkommensteuer 2025 ⟨2026, 10, 2⟩ (-198) 54800499999 (.gutschrift 54800499999) = .betragCent 54800 ∧
-    zinsen .einkommensteuer 2025 ⟨2026, 10, 2⟩ (-198) 54800500000 (.gutschrift 54800500000) = .betragCent 54801 ∧
-    zinsen .einkommensteuer 2025 ⟨2026, 10, 2⟩ (-198) 54800499000 (.gutschrift 54800499000) = .betragCent 54800 ∧
-    zinsen .einkommensteuer 2025 ⟨2026, 10, 2⟩ (-198) 54799530000 (.gutschrift 54799530000) = .betragCent 54800 ∧
-    zinsen .einkommensteuer 2025 ⟨2026, 10, 2⟩ 166 500000000 (.gutschrift 500000000) = .betragCent 50000 ∧
-    zinsen .einkommensteuer 2025 ⟨2026, 10, 2⟩ 167 500000000 (.gutschrift 500000000) = .betragCent 50500 ∧
-    zinsen .einkommensteuer 2025 ⟨2026, 10, 3⟩ 1800 50000000 (.gutschrift 50000000) = .betragCent 54800 := by
+    zinsen .einkommensteuer 2025 ⟨2026, 10, 2⟩ (-198) 54800499999 (.gutschrift 54800499999 0) = .betragCent 54800 ∧
+    zinsen .einkommensteuer 2025 ⟨2026, 10, 2⟩ (-198) 54800500000 (.gutschrift 54800500000 0) = .betragCent 54801 ∧
+    zinsen .einkommensteuer 2025 ⟨2026, 10, 2⟩ (-198) 54800499000 (.gutschrift 54800499000 0) = .betragCent 54800 ∧
+    zinsen .einkommensteuer 2025 ⟨2026, 10, 2⟩ (-198) 54799530000 (.gutschrift 54799530000 0) = .betragCent 54800 ∧
+    zinsen .einkommensteuer 2025 ⟨2026, 10, 2⟩ 166 500000000 (.gutschrift 500000000 0) = .betragCent 50000 ∧
+    zinsen .einkommensteuer 2025 ⟨2026, 10, 2⟩ 167 500000000 (.gutschrift 500000000 0) = .betragCent 50500 ∧
+    zinsen .einkommensteuer 2025 ⟨2026, 10, 3⟩ 1800 50000000 (.gutschrift 50000000 0) = .betragCent 54800 := by
   decide +kernel
 
 end AustrianLawLean.BAO.Zahlungsfolgen
