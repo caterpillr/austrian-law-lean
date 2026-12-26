@@ -28,8 +28,7 @@ Siehe `KtnSHG.Fassungen` (RIS-Abkürzung „SHG Krnt 2021“): Unter den dort ge
 * **Pflege: Die niedrigere Stufe gilt nur für demenziell Erkrankte und Minderjährige (`pflege_stufen`).**
 
 ## Nicht modelliert
-* § 10 Abs 1 bis 4 (Bereitschaft, Zumutbarkeit nach dem AlVG, arbeitsqualifizierende Maßnahmen): Wertungen ohne Rechenregel; die
-  Folge der Weigerung steht in `KtnSHG.Kuerzung`.
+* § 10 Abs 1 bis 4 stehen mit § 7 in `KtnSHG.Notlage`; die Folge der Weigerung steht in `KtnSHG.Kuerzung`.
 * Wann das Regelpensionsalter nach dem ASVG erreicht ist (Tatsache).
 
 Keine Rechtsauskunft. Siehe README.
