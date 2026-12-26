@@ -80,6 +80,10 @@ Genehmigung nach § 4 an die Lage des Grundstücks und die Bewirtschaftung, nich
 durch Ausländer beschränkt das Gesetz gesondert (§ 1 Abs 1 Z 7); das ist nicht modelliert, und `frei` heißt deshalb nur:
 nach § 4 keine Genehmigung nötig.
 
+**Ab 1. Jänner 2027** (§ 4 `LOO40027112`, LGBl. Nr. 62/2026): Abs 2 ist neu gegliedert, und Abs 6 bekommt eine neue Z 5
+zur Agrarstruktur; die bisherige Z 5 (Bodenreform) wird Z 6. Dieses Modul bildet die Fassung davor ab; der neue Grund steht
+in `OoeGVG.Erwerber.agrarstrukturGrund`.
+
 ## Nicht modelliert
 
 * § 1 Abs 2 Z 5 (Pfandrechte) und Z 6 (Gesellschaftsanteile), § 1 Abs 3 (Ausnahmen für Eisenbahnbuch, Bodenreform,
