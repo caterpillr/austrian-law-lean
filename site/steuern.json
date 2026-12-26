@@ -2461,7 +2461,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40024547/LOO40024547.html"
    }
   ],
-  "satz": "2,60 Euro je Nächtigung seit 1. 11. 2026 (Kundmachung der Landesregierung nach § 48 Abs 3, LGBl. Nr. 63/2026); im Gesetzestext steht in § 48 Abs 1 noch 2,40 Euro – Stand RIS 7. 12. 2026",
+  "satz": "2,60 Euro je Nächtigung seit 1. 11. 2026 (Kundmachung der Landesregierung nach § 48 Abs 3, LGBl. Nr. 63/2026); im Gesetzestext steht in § 48 Abs 1 noch 2,40 Euro; für einzelne Gemeinden heben Verordnungen der Landesregierung die Ortstaxe an (etwa LGBl. Nr. 43/2026: Hallstatt 4,00 Euro ab 1. 10. 2026) – Stand RIS 26. 12. 2026",
   "module": [
    "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean",
    "AustrianLawLean/Abgaben/Lebenslage.lean"
@@ -2492,7 +2492,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40018517/LOO40018517.html"
    }
   ],
-  "satz": "jährlich das 36fache (Wohnung bis 50 m² Nutzfläche, Dauercamper) oder das 54fache (darüber) der Ortstaxe; bei 2,60 Euro also 93,60 oder 140,40 Euro; die Gemeinde kann einen Zuschlag bis 150 % oder 200 % der Pauschale festsetzen – Stand RIS 26. 12. 2026",
+  "satz": "jährlich das 36fache (Wohnung bis 50 m² Nutzfläche, Dauercamper) oder das 54fache (darüber) der Ortstaxe des Ortes; bei 2,60 Euro also 93,60 oder 140,40 Euro, in Gemeinden mit angehobener Ortstaxe mehr; die Gemeinde kann einen Zuschlag bis 150 % oder 200 % der Pauschale festsetzen – Stand RIS 26. 12. 2026",
   "module": [
    "AustrianLawLean/TourismusAbg/Ferienwohnungen.lean"
   ],

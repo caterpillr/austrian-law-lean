@@ -187,6 +187,21 @@
         "AustrianLawLean/KtnStrG/Strafen.lean",
         "AustrianLawLean/Fragen/Strassen.lean"
       ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000303",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LKT40016639",
+      "hash": "sha256:96f06be3f6c00b8a4abcd70c1c3c180c0a7ec51990ad57dae684d5073b250d96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Uebersicht.lean"
+      ],
+      "notiz": "Straßenbeitrag"
     }
   ]
 }

@@ -11,6 +11,11 @@ Dieses Modul erfindet keine Regel. Je Zeile der Seite `site/landesabgaben.md` st
 `TourismusAbg.Naechtigungsabgabe` (Nächtigung), `LandesAbg.Wohnsitzabgaben` und `TourismusAbg.Ferienwohnungen` (Zweitwohnsitz, Leerstand, Pauschale),
 `GemeindeAbg.Hundeabgabe` und `HAG.Hundeabgabe` (Hund), `LandesAbg.Sonderabgaben` (ORF) und `GemeindeAbg.Aufschliessung`, `Verkehrsflaechenbeitrag` (Bauen).
 Beträge in Cent. Die Fassungen und Lesarten stehen in den genannten Modulen; `202612` ist Dezember 2026, `202701` Jänner 2027.
+
+## Befunde
+
+* **Verordnungen ändern die Ortstaxe einzelner Orte (`naechtigung_verordnung`):** In Oberösterreich und Tirol zahlt man in vielen Tourismusgemeinden mehr als den Betrag im Gesetz.
+* **Die Hundebeträge in Wien sind je Hund verschieden (`hund_wien`):** Der zweite Hund darf teurer sein als der erste, Listenhunde ab 2027 doppelt.
 -/
 
 -- Modultabelle: Zusammenstellung der Werte der Seite „Abgaben in Land und Gemeinde“ aus den Fachmodulen (Nächtigung, Zweitwohnsitz und Leerstand, Hund, ORF, Bauen), neun Länder | `naechtigung_dezember_2026`, `hund_erster_gewoehnlicher`, `orf_abgabe_eins`
@@ -53,6 +58,14 @@ theorem naechtigung_erhoehung :
     (TourismusAbg.Naechtigungsabgabe.satz .oberoesterreich 202612 .beherbergung).map (·.erhoehungsfaktor) = some 3 ∧
     (TourismusAbg.Naechtigungsabgabe.satz .tirol 202612 .beherbergung).bind (·.erhoehungAbsolut) = some 500 ∧
     (TourismusAbg.Naechtigungsabgabe.satz .salzburg 202612 .beherbergung).map (·.mindestProzent) = some 20 := by
+  repeat' apply And.intro
+  all_goals decide
+
+/-- Verordnungen ändern den Betrag für einzelne Orte: Oberösterreich (höchstens das Dreifache) und Tirol (höchstens 5 Euro), hier 4 und 5 Euro. -/
+theorem naechtigung_verordnung :
+    TourismusAbg.Naechtigungsabgabe.betragOhneBefreiung .oberoesterreich 202612 .beherbergung .geltend (some 400) = .betrag 400 0 ∧
+    TourismusAbg.Naechtigungsabgabe.betragOhneBefreiung .tirol 202612 .beherbergung .gesetz (some 500) = .betrag 500 0 ∧
+    TourismusAbg.Naechtigungsabgabe.betragOhneBefreiung .tirol 202612 .beherbergung .gesetz (some 501) = .satzUnzulaessig := by
   repeat' apply And.intro
   all_goals decide
 
@@ -128,14 +141,19 @@ theorem ohne_zweitwohnsitzgesetz (a : Wohnsitzabgaben.Art) (f : Wohnsitzabgaben.
   let h := Wohnsitzabgaben.nicht_gefunden a f s w
   ⟨h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
 
-/-- Die Pauschalen für die eigene Ferienwohnung bei der Ortstaxe im Dezember 2026. -/
+/-- Die Pauschalen für die eigene Ferienwohnung: Oberösterreich mit der Ortstaxe ohne Verordnung, Tirol mit 2,60 Euro, Kärnten, Burgenland (2026) und Salzburg. -/
 theorem pauschalen_ferienwohnung :
-    TourismusAbg.Ferienwohnungen.ooePauschale 50 (TourismusAbg.Ferienwohnungen.ooeOrtstaxe 202612) = 9360 ∧
-    TourismusAbg.Ferienwohnungen.ooePauschale 51 (TourismusAbg.Ferienwohnungen.ooeOrtstaxe 202612) = 14040 ∧
+    TourismusAbg.Ferienwohnungen.ooeOrtstaxe 202612 none = some 260 ∧
+    TourismusAbg.Ferienwohnungen.ooePauschale 50 260 = 9360 ∧ TourismusAbg.Ferienwohnungen.ooePauschale 51 260 = 14040 ∧
+      TourismusAbg.Ferienwohnungen.ooeFaktor 50 = 36 ∧ TourismusAbg.Ferienwohnungen.ooeFaktor 51 = 54 ∧
+      TourismusAbg.Ferienwohnungen.ooeZuschlagProzent 50 = 150 ∧ TourismusAbg.Ferienwohnungen.ooeZuschlagProzent 51 = 200 ∧
     TourismusAbg.Ferienwohnungen.tirolPauschale 30 260 0 = 31200 ∧ TourismusAbg.Ferienwohnungen.tirolPauschale 101 260 0 = 93600 ∧
+      TourismusAbg.Ferienwohnungen.tirolNaechte 30 = 120 ∧ TourismusAbg.Ferienwohnungen.tirolNaechte 31 = 240 ∧ TourismusAbg.Ferienwohnungen.tirolNaechte 101 = 360 ∧
     TourismusAbg.Naechtigungsabgabe.kaerntenPauschale 30 = 27000 ∧ TourismusAbg.Naechtigungsabgabe.kaerntenPauschale 91 = 108000 ∧
-    TourismusAbg.Ferienwohnungen.bgldPauschale 1 100 true = some 15000 ∧ TourismusAbg.Ferienwohnungen.bgldPauschale 1 101 true = some 35000 ∧
-    TourismusAbg.Ferienwohnungen.sbgFaktor 40 = 200 ∧ TourismusAbg.Ferienwohnungen.sbgFaktor 131 = 380 := by
+    TourismusAbg.Ferienwohnungen.bgldPauschale 2026 1 100 true = .betrag 15000 ∧ TourismusAbg.Ferienwohnungen.bgldPauschale 2026 1 101 true = .betrag 35000 ∧
+      TourismusAbg.Ferienwohnungen.bgldMobilie 2026 1 = .betrag 15000 ∧
+    TourismusAbg.Ferienwohnungen.sbgFaktor 40 = 200 ∧ TourismusAbg.Ferienwohnungen.sbgFaktor 131 = 380 ∧
+    TourismusAbg.Naechtigungsabgabe.stmkPauschale 202612 = (12000, some 12000) ∧ TourismusAbg.Naechtigungsabgabe.stmkPauschale 202701 = (12000, some 13220) := by
   repeat' apply And.intro
   all_goals decide
 
@@ -159,9 +177,11 @@ theorem hund_nutz :
   repeat' apply And.intro
   all_goals decide
 
-/-- Wien: Die Höchstbeträge des Landesgesetzes (Wach- und Berufshunde). -/
+/-- Wien: Die Höchstbeträge des Landesgesetzes (Wach- und Berufshunde): erster Hund, zweiter und jeder weitere, ab 2027 Listenhunde. -/
 theorem hund_wien :
-    HAG.Hundeabgabe.hoechstbetrag .bis2026 1 false = 7267 ∧ HAG.Hundeabgabe.hoechstbetrag .ab2027 1 false = 12000 := by
+    HAG.Hundeabgabe.hoechstbetrag .bis2026 1 false = 7267 ∧ HAG.Hundeabgabe.hoechstbetrag .bis2026 2 false = 10900 ∧
+    HAG.Hundeabgabe.hoechstbetrag .ab2027 1 false = 12000 ∧ HAG.Hundeabgabe.hoechstbetrag .ab2027 2 false = 16000 ∧
+    HAG.Hundeabgabe.hoechstbetrag .ab2027 1 true = 24000 := by
   repeat' apply And.intro
   all_goals decide
 
@@ -172,7 +192,10 @@ theorem hund_befreiungen :
     befreiungen .niederoesterreich = [.blindenOderHilflose, .diensthundBund, .diensthundOeffentlich, .sonstigerNutzhundNoe, .tierheim] ∧
     befreiungen .oberoesterreich = [.diensthundOeffentlich, .assistenz, .bewachungsunternehmen, .tierheim] ∧
     befreiungen .steiermark = [.diensthundOeffentlich, .forstJagdschutz, .blindenOderHilflose, .assistenz, .therapie, .bewachungsunternehmen, .tierheim] ∧
-    befreiungen .tirol = [.assistenz] := by
+    befreiungen .tirol = [.assistenz] ∧
+    befreiungen .salzburg = [.assistenz] ∧ befreiungen .vorarlberg = [.assistenz] ∧
+    HAG.Hundeabgabe.befreiungenVerordnung = [.blindenOderHilflose, .assistenz, .therapie, .rettungshund, .tierheimUebernahme, .tierschutzverein, .tierhaendler,
+      .verwaltung, .voelkerrecht] := by
   repeat' apply And.intro
   all_goals decide
 
@@ -222,10 +245,12 @@ theorem bauen_salzburg :
   repeat' apply And.intro
   all_goals decide
 
-/-- Kärnten: Kanal 70 bis 140 Cent, Wasser 27 bis 54 Cent je m². -/
+/-- Kärnten: Kanal 70 bis 140 Cent, Wasser 27 bis 54 Cent je m²; jede Grenze von beiden Seiten. -/
 theorem bauen_kaernten :
-    GemeindeAbg.Aufschliessung.ktnKanalAufschliessung 69 100 = .satzUnzulaessig ∧ GemeindeAbg.Aufschliessung.ktnKanalAufschliessung 140 100 = .betrag 14000 ∧
-    GemeindeAbg.Aufschliessung.ktnWasserAufschliessung 27 100 = .betrag 2700 ∧ GemeindeAbg.Aufschliessung.ktnWasserAufschliessung 55 100 = .satzUnzulaessig := by
+    GemeindeAbg.Aufschliessung.ktnKanalAufschliessung 69 100 = .satzUnzulaessig ∧ GemeindeAbg.Aufschliessung.ktnKanalAufschliessung 70 100 = .betrag 7000 ∧
+    GemeindeAbg.Aufschliessung.ktnKanalAufschliessung 140 100 = .betrag 14000 ∧ GemeindeAbg.Aufschliessung.ktnKanalAufschliessung 141 100 = .satzUnzulaessig ∧
+    GemeindeAbg.Aufschliessung.ktnWasserAufschliessung 26 100 = .satzUnzulaessig ∧ GemeindeAbg.Aufschliessung.ktnWasserAufschliessung 27 100 = .betrag 2700 ∧
+    GemeindeAbg.Aufschliessung.ktnWasserAufschliessung 54 100 = .betrag 5400 ∧ GemeindeAbg.Aufschliessung.ktnWasserAufschliessung 55 100 = .satzUnzulaessig := by
   repeat' apply And.intro
   all_goals decide
 
