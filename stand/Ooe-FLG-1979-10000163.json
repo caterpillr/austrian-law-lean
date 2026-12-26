@@ -146,6 +146,162 @@
       "dateien": [
         "AustrianLawLean/OoeFLG/Abfindung.lean"
       ]
+    },
+    {
+      "kurz": "Ooe-FLG-1979",
+      "gesetzesnummer": "10000163",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LOO12001971",
+      "hash": "sha256:bb7cf7f20583de50b667899911a8e7ad214415bd42a682567be635d64817709a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "Ooe-FLG-1979",
+      "gesetzesnummer": "10000163",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO12001972",
+      "hash": "sha256:f41d5d21dab5662cbd3640ad2429f5e14dc3d58304f622c097a1703f270ca8e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "Ooe-FLG-1979",
+      "gesetzesnummer": "10000163",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO40001755",
+      "hash": "sha256:bb5ce55bbbdcc56d5f3e0f0606106c4dd5ae07e00bdbf64ca51a9de30fda8e34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "Ooe-FLG-1979",
+      "gesetzesnummer": "10000163",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LOO12001991",
+      "hash": "sha256:596e89936484229a184c67c90bc824c5ece53ed8b4f98552a8b41537f81ec691",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Flurverfassung/Belastungen.lean",
+        "AustrianLawLean/OoeFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "Ooe-FLG-1979",
+      "gesetzesnummer": "10000163",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LOO12001992",
+      "hash": "sha256:1c1ee5c0c0c6e54cbc5f0276e32f97391f83afe0742ed80eda9b3b24ba6034cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Flurverfassung/Belastungen.lean",
+        "AustrianLawLean/OoeFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "Ooe-FLG-1979",
+      "gesetzesnummer": "10000163",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LOO40001760",
+      "hash": "sha256:ed39898f0c63676984d60bedf0e84d54095e366ff6c09ae5ea18e3af367c10c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "Ooe-FLG-1979",
+      "gesetzesnummer": "10000163",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LOO40001761",
+      "hash": "sha256:89977e1f5aca21b7a8b97b0383036a3392525795a2b518e829108c03e9383a60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "Ooe-FLG-1979",
+      "gesetzesnummer": "10000163",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LOO12002006",
+      "hash": "sha256:665c18723290eb9ec96f82b5da76c1695223b570b60dadd0fb0d25a9ea91b16c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "Ooe-FLG-1979",
+      "gesetzesnummer": "10000163",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LOO12002010",
+      "hash": "sha256:14da3eb225abfe6de37fb52cb5d3ebd04e34a60c333eb7045343978a23e1840e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "Ooe-FLG-1979",
+      "gesetzesnummer": "10000163",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "LOO12002036",
+      "hash": "sha256:77b12152c6ab45d6171602a4a56c43c5dd169eb7bcb08de4e3cf2666a7b55570",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "Ooe-FLG-1979",
+      "gesetzesnummer": "10000163",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "LOO40014282",
+      "hash": "sha256:f6487e5346bd91c6f2e1ea10c1c86ad5d29442c090e6aa109ad18f4b6f7fa22f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeFLG/Wirkungen.lean"
+      ]
     }
   ]
 }

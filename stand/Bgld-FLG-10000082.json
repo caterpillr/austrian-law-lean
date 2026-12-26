@@ -74,7 +74,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/BgldFLG/Verfahren.lean"
+        "AustrianLawLean/BgldFLG/Verfahren.lean",
+        "AustrianLawLean/BgldFLG/Wirkungen.lean"
       ]
     },
     {
@@ -173,6 +174,162 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/BgldFLG/Abfindung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG40009628",
+      "hash": "sha256:3e6ac57b1c6da8d95b137519fe176f93e833dd6303c12dcc2b28da3f07c3d0ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LBG40009629",
+      "hash": "sha256:99f23e9c0b69c241693b3c8d8c330d6abce5d4fa2da979828043dc547937f808",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG40003783",
+      "hash": "sha256:377b05dabf6abc262a9261bce7c8774feb320509225ad7eab05311ab270ede9a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LBG12001426",
+      "hash": "sha256:c8d0e743c51a36c7da2e06d8a2ad4086512eb63e82fd94f9ec18b30fcecc6129",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Wirkungen.lean",
+        "AustrianLawLean/Flurverfassung/Belastungen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LBG12001428",
+      "hash": "sha256:2222bbb335872d74e6e3f966d694f0a04d50ffb3f992fee494c2e73db57c87a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Wirkungen.lean",
+        "AustrianLawLean/Flurverfassung/Belastungen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "LBG40003793",
+      "hash": "sha256:edf959f2d5b230bc07c92786b1779f0cfe66d40ca82ed1606c55ebf584b44594",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LBG40009664",
+      "hash": "sha256:afc451bb71f98147a4cbb49369e71797e864011a38047e86ef642ae386e6837b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LBG40022312",
+      "hash": "sha256:e5c0250a6e56540640852ba50ee6dbeef4ff91fdbc0398f3160d408394f5b5ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "LBG40015846",
+      "hash": "sha256:e43c1bda7984bd56bdf10db62564b9e787b21ad45ce5d20c716da45a748c337b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "LBG40003796",
+      "hash": "sha256:7fd4d9fa7f18be6db904ab8ccf6113d9f9a8df44d019986a8ce9637ff0404a4a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "LBG40003797",
+      "hash": "sha256:aac4a787a19ca8011ee6d2996aa231bcf1bfb5d98b85b6a428e1461ef2fd7a4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Wirkungen.lean"
       ]
     }
   ]
