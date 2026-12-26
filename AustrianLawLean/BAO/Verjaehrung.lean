@@ -98,9 +98,8 @@ Entstehungstag zehn Jahre später entspricht (ohne Verschieben auf einen Werktag
 
 ## Nicht modelliert
 
-* § 207 Abs 3 und 4 (Zwangsstrafen, Rückforderung von Beihilfen), § 208 Abs 1 lit b bis e (Ungewissheit,
-  rückwirkendes Ereignis), § 209 Abs 2 (Hemmung bei höherer Gewalt), Abs 3 Satz 2, Abs 4 und 5
-  (Erbschaftsteuer, vorläufige Festsetzung, Umgründungen), § 209a Abs 3, 5, 6, § 238 Abs 3 bis 6
+* § 207 Abs 3 und 4 (Zwangsstrafen, Rückforderung von Beihilfen; nur der Beginn nach § 208 Abs 1 ist gerechnet), § 209 Abs 2 (Hemmung bei höherer Gewalt), Abs 3 Satz 2
+  (Erbschaftsteuer), § 209a Abs 3, 5, 6, § 238 Abs 3 bis 6
   (Hemmung, Handpfand, Löschung und Nachsicht).
 * **§ 209 Abs 3 Satz 2:** Beim Erwerb von Todes wegen (und der Zweckzuwendung von Todes wegen) endet die
   absolute Frist erst zehn Jahre nach dem Zeitpunkt der Anzeige. Mit gesetztem `kenntnisJahr` rechnet
@@ -111,6 +110,19 @@ Entstehungstag zehn Jahre später entspricht (ohne Verschieben auf einen Werktag
   nach § 209 Abs 1 Satz 3, und ob eine Abgabe „hinterzogen“ ist (Parameter; die Entscheidung trifft das
   Finanzstrafverfahren, siehe AP 56).
 * Eigenständige Verjährung von Nebenansprüchen: § 207 Abs 2 Satz 3 bindet sie an die Abgabe.
+
+@nicht-modelliert 10003940/p207/abs2/satz4: Verjährung der Nebenansprüche folgt der Abgabe, nicht eigens gerechnet.
+@nicht-modelliert 10003940/p208/abs1/lite/satz2: Aufhebungsvermerk zu lit f.
+@nicht-modelliert 10003940/p207/abs3: Verjährung von Zwangs- und Ordnungsstrafen und Kostenersätzen.
+@nicht-modelliert 10003940/p207/abs4: Verjährung der Rückforderung von Beihilfen und Erstattungen.
+@nicht-modelliert 10003940/p209/abs2: Hemmung bei höherer Gewalt.
+@nicht-modelliert 10003940/p209a/abs3: Bindung an den früheren Bescheid bei Teilverjährung.
+@nicht-modelliert 10003940/p209a/abs5: Ersatzbescheid nach Aufhebung durch Beschluss.
+@nicht-modelliert 10003940/p209a/abs6: Zurücknahme der Beschwerde nach absoluter Verjährung.
+@nicht-modelliert 10003940/p238/abs3: Hemmung der Einhebungsverjährung.
+@nicht-modelliert 10003940/p238/abs4: Handpfand.
+@nicht-modelliert 10003940/p238/abs5: Löschung und Nachsicht.
+@nicht-modelliert 10003940/p238/abs6: Folgen der Verjährung nach Abs 3 bis 5 nicht gerechnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -136,7 +148,9 @@ inductive Abgabenart where
   deriving DecidableEq, Repr
 
 /-- § 207 Abs 2 Satz 1 und 2 BAO (und Abs 5): Länge der Verjährungsfrist in Jahren. Soweit hinterzogen
-    (oder nach Abs 5 vorsätzlich verkürzt), zehn Jahre. -/
+    (oder nach Abs 5 vorsätzlich verkürzt), zehn Jahre.
+    @key 10003940/p207/abs5
+    @key 10003940/p207/abs2/satz1, 10003940/p207/abs2/satz2, 10003940/p207/abs2/satz3 -/
 def verjaehrungsfrist (a : Abgabenart) (hinterzogen : Bool) : Nat :=
   if hinterzogen then 10 else
   match a with
@@ -156,7 +170,8 @@ example :
 
 /-- § 208 Abs 1 lit a und Abs 2 BAO: das Jahr, mit dessen Ablauf die Verjährung beginnt. Grundsätzlich das
     Entstehungsjahr; bei Erbschafts- und Schenkungssteuer frühestens das Jahr der Kenntnis der Behörde
-    (`kenntnisJahr`, nur dort `some`). -/
+    (`kenntnisJahr`, nur dort `some`).
+    @key 10003940/p208/abs2 -/
 def beginnJahr (entstehungsjahr : Nat) (kenntnisJahr : Option Nat) : Nat :=
   match kenntnisJahr with
   | none => entstehungsjahr
@@ -169,14 +184,16 @@ def grundEndeJahr (beginn frist : Nat) : Nat := beginn + frist
 
 /-- § 209 Abs 1 BAO: Verlängerung um jeweils ein Jahr. `lower` ist die obere Grenze des vorigen Fensters
     (zuerst das Beginnjahr), `cur` das aktuelle Endjahr; liegt eine Amtshandlung nach `lower` und
-    höchstens im Jahr `cur`, endet die Frist ein Jahr später. Der Brennstoff `f` begrenzt die Schritte. -/
+    höchstens im Jahr `cur`, endet die Frist ein Jahr später. Der Brennstoff `f` begrenzt die Schritte.
+    @key 10003940/p209/abs1/satz3 -/
 def verlaengere (h : List Nat) : Nat → Nat → Nat → Nat
   | 0, _, cur => cur
   | f + 1, lower, cur =>
     if h.any (fun y => decide (lower < y ∧ y ≤ cur)) then verlaengere h f cur (cur + 1) else cur
 
 /-- Das Jahr, mit dessen Ablauf die Verjährung des Rechts auf Festsetzung eintritt (relative Frist mit
-    Verlängerungen); `amtshandlungen` sind die Jahre der nach außen erkennbaren Amtshandlungen. -/
+    Verlängerungen); `amtshandlungen` sind die Jahre der nach außen erkennbaren Amtshandlungen.
+    @key 10003940/p209/abs1/satz1, 10003940/p209/abs1/satz2 -/
 def endeJahr (beginn frist : Nat) (amtshandlungen : List Nat) : Nat :=
   verlaengere amtshandlungen (amtshandlungen.length + 1) beginn (grundEndeJahr beginn frist)
 
@@ -242,7 +259,8 @@ def Anspruch.relativesEndeJahr (a : Anspruch) : Nat :=
     Entstehung, gerechnet vom Entstehungstag, nicht erst vom Ablauf des Jahres: VwGH Ro 2022/16/0020).
     Nicht modelliert ist Satz 2 (Erwerb von Todes wegen oder Zweckzuwendung von Todes wegen: spätestens
     zehn Jahre nach dem Zeitpunkt der Anzeige): Für solche Fälle ist das Ergebnis `verjaehrtAbsolut` nicht
-    verlässlich, wenn die Anzeige später als die Entstehung erfolgte. -/
+    verlässlich, wenn die Anzeige später als die Entstehung erfolgte.
+    @key 10003940/p209/abs3 -/
 def Anspruch.absoluteGrenze (a : Anspruch) : Tag := (plusJahre a.entstehung 10).toTag
 
 /-- Ergebnis: Besteht das Recht auf Festsetzung noch? -/
@@ -255,7 +273,8 @@ inductive Festsetzung where
   | verjaehrtAbsolut
   deriving DecidableEq, Repr
 
-/-- Besteht das Recht, die Abgabe festzusetzen, am Tag `heute`? Die absolute Grenze geht vor. -/
+/-- Besteht das Recht, die Abgabe festzusetzen, am Tag `heute`? Die absolute Grenze geht vor.
+    @key 10003940/p207/abs1 -/
 def festsetzungsrecht (a : Anspruch) (heute : Tag) : Festsetzung :=
   if a.absoluteGrenze < heute then .verjaehrtAbsolut
   else if tagNr a.relativesEndeJahr 12 31 < heute then .verjaehrtRelativ
@@ -311,7 +330,9 @@ structure Ausnahmen where
   deriving Repr
 
 /-- § 209a Abs 1, 2 und 4 BAO: Ist die Festsetzung zulässig? Wenn das Recht noch besteht oder einer der
-    Gründe vorliegt. Die weiteren Fälle (Abs 3, 5, 6) sind nicht modelliert. -/
+    Gründe vorliegt. Die weiteren Fälle (Abs 3, 5, 6) sind nicht modelliert.
+    @key 10003940/p209a/abs1, 10003940/p209a/abs4
+    @key 10003940/p209a/abs2/satz1 -/
 def festsetzungZulaessig (a : Anspruch) (heute : Tag) (e : Ausnahmen) : Bool :=
   decide (festsetzungsrecht a heute = .moeglich) || e.inBveOderErkenntnis ||
     e.beschwerdeOderAntragVorVerjaehrung || e.erklaerungVorVerjaehrungMitGutschrift
@@ -337,6 +358,69 @@ theorem zulaessig_beispiele :
     festsetzungZulaessig { a with entstehung := ⟨2021, 12, 31⟩ } heute {} = true := by
   decide
 
+/-! ## Beginn in den weiteren Fällen (§ 208 Abs 1), besondere Höchstfristen (§ 209 Abs 3 bis 5), § 209a Abs 2 Satz 2 -/
+
+/-- Der Fall des § 208 Abs 1. -/
+inductive Beginnfall where
+  /-- lit a: Fälle des § 207 Abs 2. -/
+  | entstehung
+  /-- lit b: Strafen und Kostenersätze (§ 207 Abs 3). -/
+  | strafe
+  /-- lit c: Rückforderung von Beihilfen, Erstattungen, Vergütungen, Abgeltungen (§ 207 Abs 4). -/
+  | rueckforderung
+  /-- lit d: Fälle des § 200. -/
+  | ungewissheit
+  /-- lit e: rückwirkendes Ereignis (§ 295a). -/
+  | rueckwirkendesEreignis
+  deriving DecidableEq, Repr
+
+/-- Die Jahre der Ereignisse, die den Beginn bestimmen. -/
+structure Beginnjahre where
+  entstehung : Nat
+  strafvoraussetzung : Nat
+  leistung : Nat
+  ungewissheitBeseitigt : Nat
+  ereignis : Nat
+  deriving Repr
+
+/-- § 208 Abs 1 lit a bis e: das Jahr, mit dessen Ablauf die Verjährung beginnt.
+    @key 10003940/p208/abs1/satz1, 10003940/p208/abs1/lita, 10003940/p208/abs1/litb, 10003940/p208/abs1/litc, 10003940/p208/abs1/litd,
+      @key 10003940/p208/abs1/lite/satz1 -/
+def beginnJahr208 (j : Beginnjahre) : Beginnfall → Nat
+  | .entstehung => j.entstehung
+  | .strafe => j.strafvoraussetzung
+  | .rueckforderung => j.leistung
+  | .ungewissheit => j.ungewissheitBeseitigt
+  | .rueckwirkendesEreignis => j.ereignis
+
+/-- § 209 Abs 4: Ersetzen einer vorläufigen durch eine endgültige Festsetzung wegen beseitigter Ungewissheit: spätestens fünfzehn Jahre
+    nach Entstehung.
+    @key 10003940/p209/abs4 -/
+def grenzeVorlaeufig (entstehung : Datum) : Tag := (plusJahre entstehung 15).toTag
+
+/-- § 209 Abs 5: Ist nach dem EStG oder UmgrStG abgesprochen, aber nicht festgesetzt worden, verjährt das Recht spätestens zehn Jahre nach
+    Ablauf des Jahres des rückwirkenden Ereignisses.
+    @key 10003940/p209/abs5 -/
+def grenzeAbs5 (ereignisJahr : Nat) : Tag := tagNr (ereignisJahr + 10) 12 31
+
+/-- § 209a Abs 2 Satz 2: Die Verjährung steht auch nicht entgegen, wenn die Aufhebung nach § 299 Abs 1 vor Ablauf der Jahresfrist des § 302
+    Abs 1 oder die Wiederaufnahme nach § 303 Abs 1 vor Ablauf der Frist des § 304 lit b beantragt oder durchgeführt wird.
+    @key 10003940/p209a/abs2/satz2 -/
+def festsetzungNachAufhebung (a : Anspruch) (heute : Tag) (e : Ausnahmen) (aufhebungRechtzeitig wiederaufnahmeRechtzeitig : Bool) :
+    Bool :=
+  festsetzungZulaessig a heute e || aufhebungRechtzeitig || wiederaufnahmeRechtzeitig
+
+/-- Beginn je Fall, Höchstfristen und Aufhebung. -/
+example :
+    let j : Beginnjahre := ⟨2020, 2021, 2022, 2023, 2024⟩
+    beginnJahr208 j .entstehung = 2020 ∧ beginnJahr208 j .strafe = 2021 ∧ beginnJahr208 j .rueckforderung = 2022 ∧
+    beginnJahr208 j .ungewissheit = 2023 ∧ beginnJahr208 j .rueckwirkendesEreignis = 2024 ∧
+    grenzeVorlaeufig ⟨2020, 12, 31⟩ = tagNr 2035 12 31 ∧ grenzeAbs5 2024 = tagNr 2034 12 31 ∧
+    festsetzungNachAufhebung { entstehung := ⟨2020, 12, 31⟩ } (tagNr 2026 12 5) {} false false = false ∧
+    festsetzungNachAufhebung { entstehung := ⟨2020, 12, 31⟩ } (tagNr 2026 12 5) {} true false = true ∧
+    festsetzungNachAufhebung { entstehung := ⟨2020, 12, 31⟩ } (tagNr 2026 12 5) {} false true = true := by
+  decide
+
 /-! ## Einhebungsverjährung (§ 238) -/
 
 /-- § 238 Abs 1 und 2 BAO: Jahr, mit dessen Ablauf das Recht auf Einhebung und zwangsweise Einbringung
@@ -352,7 +436,8 @@ def einhebungSchritt (u : List Nat) : Nat → Nat → Nat
     | none => cur
 
 /-- Jahr der Einhebungsverjährung: nie früher als das Recht zur Festsetzung (`festsetzungEnde`,
-    § 238 Abs 1 letzter Halbsatz). -/
+    § 238 Abs 1 letzter Halbsatz). 
+    @key 10003940/p238/abs1, 10003940/p238/abs2 -/
 def einhebungEnde (faelligJahr : Nat) (unterbrechungen : List Nat) (festsetzungEnde : Nat) : Nat :=
   max (einhebungSchritt unterbrechungen (unterbrechungen.length + 1) (faelligJahr + 5)) festsetzungEnde
 

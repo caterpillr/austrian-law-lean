@@ -121,7 +121,8 @@ Zinsrechnung mit 365 Tagen steht nicht im Wortlaut des § 212 und ist eine Verei
 
 ## Nicht modelliert
 
-* § 217 Abs 4 lit b bis d, Abs 6, 8, 9 und Abs 10 Satz 2 (Selbstberechnung), die Zahlungsfristen des
+* Der zweite und dritte Säumniszuschlag unter den Sperren des Abs 4 ist nur für den zweiten Stichtag gerechnet
+  (`stichtag2MitUnterbrechung`); die Zahlungsfristen des
   § 211 (Tag der Entrichtung, Gutschrift auf dem Konto), die Nachfristen des § 210 Abs 2, 4 bis 6, die
   Aussetzung der Einhebung selbst (§ 212a), § 212 Abs 1 Satz 3 und 4 (Gesamtsumme der Gebarung, Raten),
   Abs 2 Satz 2 und 3 (Zinsen bei Herabsetzung, Terminverlust), Abs 3 Satz 2 und 3, Abs 4, Nachsicht
@@ -219,7 +220,8 @@ inductive Sz where
   deriving DecidableEq, Repr
 
 /-- Die Säumnis in Tagen nach Abs 5 Satz 2: Tage nach dem Fälligkeitstag bis zur Entrichtung, ohne Samstage,
-    Sonntage, gesetzliche Feiertage, Karfreitag und 24. Dezember (`AVG.Fristen.frei`). -/
+    Sonntage, gesetzliche Feiertage, Karfreitag und 24. Dezember (`AVG.Fristen.frei`).
+    @key 10003940/p217/abs5/satz1, 10003940/p217/abs5/satz2 -/
 def saeumnisTage (k : Kalender) (faellig entrichtet : Tag) : Nat :=
   ((List.range (entrichtet - faellig)).filter (fun i => !frei k (faellig + 1 + i))).length
 
@@ -245,7 +247,9 @@ def festerGrund (k : Kalender) (z : Zahlung) : Option Sz :=
     Gründe, aus denen kein Zuschlag entsteht, dient nur der Anzeige; jeder Grund für sich schließt den
     Zuschlag aus. Die Gründe ohne Wertung (Fälligkeit, Aussetzung, fünf Tage) gehen vor: Was feststeht, schlägt das Offene. Erst
     danach entscheidet die Herabsetzung nach Abs 7 (`Zahlung.herabsetzungW`): `ja` ergibt `keinAufAntrag`, `offen` ergibt
-    `grobesVerschuldenOffen`, `nein` führt zur Bagatellgrenze und zur Festsetzung. -/
+    `grobesVerschuldenOffen`, `nein` führt zur Bagatellgrenze und zur Festsetzung.
+    @key 10003940/p217/abs1, 10003940/p217/abs2, 10003940/p217/abs7
+    @key 10003940/p217/abs4/satz1, 10003940/p217/abs10/satz1 -/
 def erster (k : Kalender) (z : Zahlung) : Sz :=
   match festerGrund k z with
   | some s => s
@@ -634,11 +638,13 @@ theorem zuschlagFestgesetztW_beispiele :
 /-! ## Zweiter und dritter Säumniszuschlag (§ 217 Abs 3) -/
 
 /-- § 217 Abs 3 Satz 1 BAO: Stichtag des zweiten Säumniszuschlags, drei Monate nach dem Eintritt der
-    Vollstreckbarkeit (§ 226, ein Datum, das der Aufrufer liefert). -/
+    Vollstreckbarkeit (§ 226, ein Datum, das der Aufrufer liefert).
+    @key 10003940/p217/abs3/satz1, 10003940/p217/abs3/satz3 -/
 def stichtag2 (k : Kalender) (vollstreckbar : Datum) : Tag := fristEnde k (.monate 3) vollstreckbar
 
 /-- § 217 Abs 3 Satz 2 BAO, vereinfacht: Stichtag des dritten Säumniszuschlags, sechs Monate nach dem
-    Eintritt der Vollstreckbarkeit (siehe Annahmen). -/
+    Eintritt der Vollstreckbarkeit (siehe Annahmen).
+    @key 10003940/p217/abs3/satz2 -/
 def stichtag3 (k : Kalender) (vollstreckbar : Datum) : Tag := fristEnde k (.monate 6) vollstreckbar
 
 /-- § 217 Abs 3 Satz 3 BAO: 1 Prozent des zum Stichtag nicht entrichteten Betrags (Cent, abgerundet). -/
@@ -678,7 +684,8 @@ inductive Zahlungserleichterung where
 
 /-- § 212 Abs 1 Satz 1 und 2 BAO: Die Voraussetzungen der Stundung bzw. Ratenbewilligung. Die Gefährdung
     der Einbringlichkeit ist nach Satz 2 nicht anzunehmen, wenn der Abgabepflichtige glaubhaft macht,
-    die Abgaben binnen angemessener Frist entrichten zu können. -/
+    die Abgaben binnen angemessener Frist entrichten zu können.
+    @key 10003940/p212/abs1 -/
 def zahlungserleichterung (erheblicheHaerte gefaehrdet glaubhaftInAngemessenerFrist : Bool) :
     Zahlungserleichterung :=
   if !erheblicheHaerte then .keineErheblicheHaerte
@@ -716,7 +723,8 @@ def stundungszinsenFestgesetzt (betragCent tage : Nat) (basiszinssatzBp : Int) :
   if z < 5000 then none else some z
 
 /-- § 212 Abs 3 Satz 1 BAO: Ende der Nachfrist nach dem Widerruf einer Zahlungserleichterung, ein Monat ab
-    der Bekanntgabe des Widerrufsbescheids. -/
+    der Bekanntgabe des Widerrufsbescheids.
+    @key 10003940/p212/abs3/satz1 -/
 def nachfristEnde (k : Kalender) (bekanntgabe : Datum) : Tag := fristEnde k (.monate 1) bekanntgabe
 
 /-- Befund: Je länger die Stundung, desto höher die Zinsen (bei gleichem Betrag und Satz, wenn der
@@ -739,5 +747,144 @@ theorem stundung_beispiele :
     stundungszinsenFestgesetzt 1000000 10 200 = none ∧
     nachfristEnde kalender2026 ⟨2026, 12, 4⟩ = tagNr 2027 1 4 := by
   decide
+
+/-! ## Sperren und Neuberechnung (§ 217 Abs 3, 4, 6, 8, 9 und 10 Satz 2) -/
+
+/-- Die vier Umstände des § 217 Abs 4, soweit sie den Betrag erfassen. -/
+structure Sperren4 where
+  /-- lit a: Einhebung nach § 212a ausgesetzt. -/
+  aussetzungEinhebung : Bool
+  /-- lit b: Einbringung nach § 230 Abs 2, 3, 5 oder 6 gehemmt. -/
+  hemmung230 : Bool
+  /-- lit c: Zahlungsaufschub nach § 212 Abs 2 Satz 2, nicht durch Rückstandsausweis als beendet. -/
+  aufschub212 : Bool
+  /-- lit d: Einbringung nach § 231 ausgesetzt. -/
+  aussetzungEinbringung : Bool
+  deriving Repr
+
+/-- § 217 Abs 4 lit a bis d: Ob Säumniszuschläge insoweit nicht zu entrichten sind.
+    @key 10003940/p217/abs4/lita, 10003940/p217/abs4/litb, 10003940/p217/abs4/litc, 10003940/p217/abs4/litd -/
+def sperreAbs4 (h : Sperren4) : Bool :=
+  h.aussetzungEinhebung || h.hemmung230 || h.aufschub212 || h.aussetzungEinbringung
+
+/-- § 323c Abs 15 und 16: Für Bundesabgaben mit Fälligkeit zwischen 15. März 2020 und 30. Juni 2021 keine Säumniszuschläge.
+    @key 10003940/p323c/abs15, 10003940/p323c/abs16 -/
+def ohneZuschlagCovid (bundesabgabe : Bool) (faellig : Tag) : Bool :=
+  bundesabgabe && decide (tagNr 2020 3 15 ≤ faellig ∧ faellig ≤ tagNr 2021 6 30)
+
+/-- § 217 Abs 4 samt Abs 1, 5, 7 und 10 und § 323c Abs 15: der erste Säumniszuschlag, wenn auch lit b bis d geprüft sind. `none` heißt: kein
+    Zuschlag nach Abs 4 lit b bis d oder § 323c Abs 15. Bei Landes- und Gemeindeabgaben gilt statt der 50 Euro die Grenze von 5 Euro
+    (§ 217a Z 3); sonst das Ergebnis von `erster`, wobei lit a als dessen Grund erscheint. -/
+def ersterMitSperren (k : Kalender) (bundesabgabe : Bool) (z : Zahlung) (h : Sperren4) : Option Sz :=
+  if h.hemmung230 || h.aufschub212 || h.aussetzungEinbringung || ohneZuschlagCovid bundesabgabe z.faellig then none
+  else
+    let r := erster k { z with ausgesetzt := z.ausgesetzt || h.aussetzungEinhebung }
+    if !bundesabgabe ∧ r = .keinWegenBagatelle ∧ 500 ≤ zweiProzent z.betragCent then some (.festgesetzt (zweiProzent z.betragCent))
+    else some r
+
+/-- Liegt ein Umstand des Abs 4 vor, wird nie ein erster Zuschlag festgesetzt. -/
+theorem bao_abs4_nie_zuschlag (k : Kalender) (b : Bool) (z : Zahlung) (h : Sperren4) (hs : sperreAbs4 h = true) (c : Nat) :
+    ersterMitSperren k b z h ≠ some (.festgesetzt c) := by
+  unfold ersterMitSperren
+  split
+  · simp
+  · rename_i hn
+    have ha : h.aussetzungEinhebung = true := by
+      simp [sperreAbs4] at hs hn
+      rcases hs with ((hs | hs) | hs) | hs
+      · exact hs
+      · rw [hn.1.1.1] at hs; cases hs
+      · rw [hn.1.1.2] at hs; cases hs
+      · rw [hn.1.2] at hs; cases hs
+    simp only [ha, Bool.or_true]
+    have hr : erster k { z with ausgesetzt := true } = .keinWeilRechtzeitig ∨
+        erster k { z with ausgesetzt := true } = .keinWegenAussetzung := by
+      unfold erster festerGrund
+      by_cases h1 : z.entrichtet ≤ z.faellig <;> simp [h1]
+    rcases hr with hr | hr <;> simp [hr]
+
+/-- § 217 Abs 3 Satz 4 und 5: Steht vor Ablauf der Dreimonatsfrist ein Umstand des Abs 4 entgegen, wird sie unterbrochen und läuft mit
+    dessen Ende neu. `hindernis` ist Beginn und Ende des Umstands.
+    @key 10003940/p217/abs3/satz4, 10003940/p217/abs3/satz5 -/
+def stichtag2MitUnterbrechung (k : Kalender) (vollstreckbar : Datum) : Option (Datum × Datum) → Tag
+  | none => stichtag2 k vollstreckbar
+  | some (beginn, ende) => if beginn.toTag ≤ stichtag2 k vollstreckbar then stichtag2 k ende else stichtag2 k vollstreckbar
+
+/-- § 217 Abs 6: Ergeht der Vollstreckungsbescheid vor Ende der Zahlungsfrist, entsteht der erste Zuschlag erst mit deren ungenütztem
+    Ablauf, spätestens einen Monat nach dem Bescheid. Ergebnis: der letzte Tag, an dem noch ohne Zuschlag entrichtet werden kann.
+    @key 10003940/p217/abs6 -/
+def letzterTagAbs6 (k : Kalender) (fristende : Tag) (vollstreckungsbescheid : Datum) : Tag :=
+  if vollstreckungsbescheid.toTag < fristende then min fristende (fristEnde k (.monate 1) vollstreckungsbescheid) else fristende
+
+/-- § 217 Abs 8: Bei nachträglicher Herabsetzung (auch durch Gutschrift aus der Anrechnung von Vorauszahlungen oder Gutschriftszinsen) wird
+    rückwirkend vom herabgesetzten Betrag gerechnet; Abs 10 gilt für das Ergebnis. `none`: nicht festzusetzen.
+    @key 10003940/p217/abs8/satz1, 10003940/p217/abs8/lita, 10003940/p217/abs8/litb -/
+def ersterNachHerabsetzung (betragCent herabsetzungCent : Nat) : Option Nat :=
+  let s := zweiProzent (betragCent - herabsetzungCent)
+  if 5000 ≤ s then some s else none
+
+/-- Die Herabsetzung macht den Zuschlag nie höher. -/
+theorem bao_herabsetzung_nie_hoeher (b h c : Nat) (he : ersterNachHerabsetzung b h = some c) : c ≤ zweiProzent b := by
+  simp only [ersterNachHerabsetzung] at he
+  split at he
+  · cases he
+    unfold zweiProzent
+    omega
+  · cases he
+
+/-- § 217 Abs 9: Wird eine Zahlungsfrist rückwirkend zuerkannt oder verlängert, ist auf Antrag von ihr aus zu rechnen.
+    @key 10003940/p217/abs9 -/
+def faelligNachAbs9 (antrag : Bool) (faellig neueFrist : Tag) : Tag := if antrag then max faellig neueFrist else faellig
+
+/-- § 217 Abs 10 Satz 2: Bei selbst zu berechnenden Abgaben zählt für die 50-Euro-Grenze die Summe der Zuschläge für die mit einem
+    Bescheid geltend gemachten gleichartigen Nachforderungen.
+    @key 10003940/p217/abs10/satz2 -/
+def selbstberechnetFestzusetzen (zuschlaegeCent : List Nat) : Bool := decide (5000 ≤ zuschlaegeCent.sum)
+
+/-- Sperren, Herabsetzung (2 500 Euro ergeben genau 50 Euro, darunter nichts), rückwirkende Frist und Summe. -/
+example : sperreAbs4 ⟨false, false, false, false⟩ = false ∧ sperreAbs4 ⟨true, false, false, false⟩ = true ∧
+    sperreAbs4 ⟨false, true, false, false⟩ = true ∧ sperreAbs4 ⟨false, false, true, false⟩ = true ∧
+    sperreAbs4 ⟨false, false, false, true⟩ = true ∧ ersterNachHerabsetzung 600000 350000 = some 5000 ∧
+    ersterNachHerabsetzung 600000 350100 = none ∧ faelligNachAbs9 true 10 20 = 20 ∧ faelligNachAbs9 false 10 20 = 10 ∧
+    faelligNachAbs9 true 20 10 = 20 ∧ selbstberechnetFestzusetzen [2500, 2500] = true ∧
+    selbstberechnetFestzusetzen [2500, 2499] = false := by
+  decide
+
+/-- § 323c Abs 15: beidseitig an den Randtagen; Landes- und Gemeindeabgaben nicht. -/
+example : ohneZuschlagCovid true (tagNr 2020 3 14) = false ∧ ohneZuschlagCovid true (tagNr 2020 3 15) = true ∧
+    ohneZuschlagCovid true (tagNr 2021 6 30) = true ∧ ohneZuschlagCovid true (tagNr 2021 7 1) = false ∧
+    ohneZuschlagCovid false (tagNr 2020 6 1) = false := by
+  decide +kernel
+
+/-- § 217a Z 3: 1 000 Euro Rückstand ergeben 20 Euro: beim Bund nicht festzusetzen, bei Landes- und Gemeindeabgaben schon; 249,99 Euro
+    ergeben 4,99 Euro und damit auch dort nichts. -/
+example :
+    let z : Zahlung := { betragCent := 100000, faellig := tagNr 2027 1 4, entrichtet := tagNr 2027 1 25 }
+    ersterMitSperren kalender2026 true z ⟨false, false, false, false⟩ = some .keinWegenBagatelle ∧
+    ersterMitSperren kalender2026 false z ⟨false, false, false, false⟩ = some (.festgesetzt 2000) ∧
+    ersterMitSperren kalender2026 false { z with betragCent := 25000 } ⟨false, false, false, false⟩ = some (.festgesetzt 500) ∧
+    ersterMitSperren kalender2026 false { z with betragCent := 24999 } ⟨false, false, false, false⟩ = some .keinWegenBagatelle ∧
+    ersterMitSperren kalender2026 true z ⟨false, true, false, false⟩ = none := by
+  decide +kernel
+
+/-- Vollstreckbar am 1. Februar 2026: Stichtag 4. Mai (der 1. Mai ist ein Feiertag). Ein Hindernis von 1. März bis 1. Juni schiebt ihn auf
+    den 1. September; eines erst nach dem Stichtag nicht. Abs 6: Frist bis 30. Juni, Vollstreckungsbescheid 10. März: 10. April. -/
+example : stichtag2MitUnterbrechung kalender2026 ⟨2026, 2, 1⟩ none = tagNr 2026 5 4 ∧
+    stichtag2MitUnterbrechung kalender2026 ⟨2026, 2, 1⟩ (some (⟨2026, 3, 1⟩, ⟨2026, 6, 1⟩)) = tagNr 2026 9 1 ∧
+    stichtag2MitUnterbrechung kalender2026 ⟨2026, 2, 1⟩ (some (⟨2026, 6, 1⟩, ⟨2026, 7, 1⟩)) = tagNr 2026 5 4 ∧
+    letzterTagAbs6 kalender2026 (tagNr 2026 6 30) ⟨2026, 3, 10⟩ = tagNr 2026 4 10 ∧
+    letzterTagAbs6 kalender2026 (tagNr 2026 3 20) ⟨2026, 3, 10⟩ = tagNr 2026 3 20 ∧
+    letzterTagAbs6 kalender2026 (tagNr 2026 3 1) ⟨2026, 3, 10⟩ = tagNr 2026 3 1 := by
+  decide +kernel
+
+/-- Die COVID-Ausnahme gilt nur für Bundesabgaben; ein Hindernis, das am letzten Tag der Dreimonatsfrist beginnt, unterbricht sie
+    noch; ein Zuschlag von 49,99 Euro nach Herabsetzung wird nicht festgesetzt. -/
+example :
+    let z : Zahlung := { betragCent := 1000000, faellig := tagNr 2020 6 1, entrichtet := tagNr 2020 7 1 }
+    ersterMitSperren kalender2026 true z ⟨false, false, false, false⟩ = none ∧
+    ersterMitSperren kalender2026 false z ⟨false, false, false, false⟩ ≠ none ∧
+    stichtag2MitUnterbrechung kalender2026 ⟨2026, 2, 1⟩ (some (⟨2026, 5, 4⟩, ⟨2026, 6, 1⟩)) = tagNr 2026 9 1 ∧
+    ersterNachHerabsetzung 249950 0 = none := by
+  decide +kernel
 
 end AustrianLawLean.BAO.Saeumnis

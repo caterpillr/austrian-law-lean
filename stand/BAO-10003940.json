@@ -208,7 +208,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BAO/Aussetzung212a.lean",
         "AustrianLawLean/BAO/Saeumnis.lean",
+        "AustrianLawLean/BAO/Verzinsung205a.lean",
         "AustrianLawLean/Faelle/Steuerbescheid.lean"
       ],
       "notiz": "Abs 1, 2, 3 Satz 1 zitiert"
@@ -378,6 +380,7 @@
       "dateien": [
         "AustrianLawLean/BAO/Abgabentermine.lean",
         "AustrianLawLean/BAO/SelbstberechneteAbgaben.lean",
+        "AustrianLawLean/BAO/Verzinsung205a.lean",
         "AustrianLawLean/BAO/Zahlungsfolgen.lean",
         "AustrianLawLean/EStG/Abzugsteuer.lean",
         "AustrianLawLean/Einfuhr/Zoll.lean",
@@ -541,7 +544,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/AbgEO/Rechtsmittel.lean"
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean",
+        "AustrianLawLean/BAO/Beschwerde246.lean"
       ]
     },
     {
@@ -798,6 +802,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/BAO/Beschwerde246.lean",
         "site/gerichte.md"
       ]
     },
@@ -2000,6 +2005,540 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/BAO/WohnsitzUndSitz26.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "212a",
+      "dokumentnummer": "NOR40246309",
+      "hash": "sha256:c1cb1076948249bd4d56fa661cf6036f87b2b53cf5b0b9eb3fa8fadeb131b9fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Aussetzung212a.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "212b",
+      "dokumentnummer": "NOR40161287",
+      "hash": "sha256:d6f8716629b2169d97309492351589be223ebb224bb8019c01932cfef290b4e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Aussetzung212a.lean",
+        "AustrianLawLean/BAO/Verzinsung205a.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "246",
+      "dokumentnummer": "NOR40145085",
+      "hash": "sha256:c1bbce56366d104f18a629535c97b3599c6da6c63e3efbeeb4e19038f1daa2aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Beschwerde246.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "248",
+      "dokumentnummer": "NOR40145086",
+      "hash": "sha256:f547bd3497c051976f7b9f8f4ecb1b887ebbb1af2002f83ab0c62fd57c0bb312",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Beschwerde246.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "250",
+      "dokumentnummer": "NOR40145088",
+      "hash": "sha256:920a514abcdec0592bd6a1df18735a0609e2fc029befa4da3ae2afda4c76ff18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Beschwerde246.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "251",
+      "dokumentnummer": "NOR40145089",
+      "hash": "sha256:056eeda8f58b9f564f3422de80e3282396fe9b9e469cc5db75cccc3859103c7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Beschwerde246.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "252",
+      "dokumentnummer": "NOR40145090",
+      "hash": "sha256:d260a41db3c0abbb8453ef9630410de94b323c0534e4570f438ef63a7362a06f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Beschwerde246.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "253",
+      "dokumentnummer": "NOR40145147",
+      "hash": "sha256:3293a09901f7a032a7e12c7c9ab271564b23feffd00a86acd21620ab9de1424e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Beschwerde246.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "222",
+      "dokumentnummer": "NOR40247346",
+      "hash": "sha256:0c66d3c78d33a28fda62ee24596a2a9a867596452731370237dd01b49568e0e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Einbringung222.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "223",
+      "dokumentnummer": "NOR12043999",
+      "hash": "sha256:b76325a3f2a36d4334414790f909b32f8591ab278c0378afb8ce1ce18432032a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Einbringung222.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "224",
+      "dokumentnummer": "NOR12044000",
+      "hash": "sha256:6ab89901993a6543ce36318c857afb5a2a8af56d938a02daf5e20105712dd800",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Einbringung222.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "225",
+      "dokumentnummer": "NOR40145077",
+      "hash": "sha256:5c2ea10bc9fa329cdf5006d2010f7ed804b1000f921c67bc12e56619cea6fdfe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Einbringung222.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "226",
+      "dokumentnummer": "NOR12044002",
+      "hash": "sha256:ab4cc711916f1c9d5425ee1e44939a643b4efe9e8d1817c6e9db346044a325b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Einbringung222.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "227a",
+      "dokumentnummer": "NOR40254852",
+      "hash": "sha256:c687cecaee1af299a99f2087b22bd87f7021c5883810f34a6d1444db3540c3e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Einbringung222.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "229a",
+      "dokumentnummer": "NOR40115720",
+      "hash": "sha256:87c0d1da8d35ae209561c237139163cb223695dcb5a921a915453c130b7656d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Einbringung222.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "231",
+      "dokumentnummer": "NOR12044007",
+      "hash": "sha256:63960a5a4d12e76137e04404cb2d21bb2f8994bee5aaccebb374fba5ebf7aa47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Einbringung222.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "232",
+      "dokumentnummer": "NOR40104682",
+      "hash": "sha256:0905748880c8ab7ec12a003eaff3ec4c8e4e08f97844a11d875857d46823e79f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Einbringung222.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "233",
+      "dokumentnummer": "NOR12044009",
+      "hash": "sha256:bda04b60c3ce77ec3eb5289f99659ed3b4a4447c6d6c16e3c03b7029c83be4df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Einbringung222.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "213",
+      "dokumentnummer": "NOR40145075",
+      "hash": "sha256:2a07d73da885abd4981017bd4673d31d6d6cd31665508dcff4613027423bf9b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Gebarung213.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "213a",
+      "dokumentnummer": "NOR40104674",
+      "hash": "sha256:3479bc4f2feef7a53587f5cd2badd7ce250ab7d82b8a5e1d10bfd72c90a92e22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Gebarung213.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "214",
+      "dokumentnummer": "NOR40218706",
+      "hash": "sha256:4499b7b7921b768f08177c8539d974d3c4cc533b6b5efccc2346cf7e38aa43fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Gebarung213.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "215",
+      "dokumentnummer": "NOR40224290",
+      "hash": "sha256:993cfa83898d624ddcae055d59487197de480b7947f3226ee060a6504b137292",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Gebarung213.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "216",
+      "dokumentnummer": "NOR40062330",
+      "hash": "sha256:d87ba8afd06e49d32c4745c619dde6eb868af16ac112def8395d27a6dde992ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Gebarung213.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "217a",
+      "dokumentnummer": "NOR40104677",
+      "hash": "sha256:186ed95b04d1b029aa990cec3d7064a47e19ce9f4996892b595ca248e083dca5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Gebarung213.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "218",
+      "dokumentnummer": "NOR40246310",
+      "hash": "sha256:7d4be482d2519fc969d3dd47edb3f3acf8b2054877dd7787c8d58198accf813b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Gebarung213.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "206",
+      "dokumentnummer": "NOR40145071",
+      "hash": "sha256:2121cd358a513a3ca82b7e4fed78a1f39932c0034ab3ad9f0b178c1f07dec266",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Nachsicht235.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "211a",
+      "dokumentnummer": "NOR40274684",
+      "hash": "sha256:dfc7c6d7529e9f4c99ec87f62d0464bdc42bc5626b5221ab2df943f049ee92d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Nachsicht235.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "235",
+      "dokumentnummer": "NOR40013980",
+      "hash": "sha256:50d4a1380086ebb86bf1c02e7cfa24e32131ea6626cc00eb5d7d43b8af17879d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Nachsicht235.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "236",
+      "dokumentnummer": "NOR40072308",
+      "hash": "sha256:bfa2247c01fe10ef4c67de845560b235d8d7fc053197cc656b6723c7f48217d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Nachsicht235.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "237",
+      "dokumentnummer": "NOR40013981",
+      "hash": "sha256:0ed6ba098783b64dd12c7361b4fd8cc7abcdde430202e4637ea3108213dc97a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Nachsicht235.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "239",
+      "dokumentnummer": "NOR40246315",
+      "hash": "sha256:f792dd7aad26901ca26c5a87ff58e33f88a9d095e837176ffeaf8f1a2592f33b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Rueckzahlung239.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "239a",
+      "dokumentnummer": "NOR40104683",
+      "hash": "sha256:f5d6f7521f52268f922c87a95415ad98a9f089fa698f3ebd72dae7483cf1b94d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Rueckzahlung239.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "240",
+      "dokumentnummer": "NOR40246319",
+      "hash": "sha256:2727c139c3dd1ad90f5e442cc00fff232ffa7c811387694f61d9e3c047a2e88f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Rueckzahlung239.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "240a",
+      "dokumentnummer": "NOR40246320",
+      "hash": "sha256:38fa1b80de89344f9205e31b2e9080d4bea55213d3d3e821f4baae7f3531ff9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Rueckzahlung239.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "241",
+      "dokumentnummer": "NOR40246321",
+      "hash": "sha256:fe911de4e34f177c53b0437c7354c53200839c62bd358145ff646a513aa8dd90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Rueckzahlung239.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "241a",
+      "dokumentnummer": "NOR40246322",
+      "hash": "sha256:4b26ac6e7d75ecffc639f13774b2e39b4793403adfd47af218062f8aa1e001ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Rueckzahlung239.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "242",
+      "dokumentnummer": "NOR40218805",
+      "hash": "sha256:8e4c575caef7b53e798fbf26c85dc65acbc7412218784cff33688d77f4071a11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Rueckzahlung239.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "242a",
+      "dokumentnummer": "NOR40178364",
+      "hash": "sha256:509d846bcc3501cc4af81899a2bdfc60af7c4643e22864e279870d7bcfdc5301",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Rueckzahlung239.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "205a",
+      "dokumentnummer": "NOR40246308",
+      "hash": "sha256:a525a57b96000de938cfe15aa24f72fe1adad47079b41b40860a983ead50fc1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Verzinsung205a.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "205b",
+      "dokumentnummer": "NOR40130708",
+      "hash": "sha256:1c861a1077796d4484017f8922337dbb0ced117b6a56f73325235ac69211f4e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Verzinsung205a.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "205c",
+      "dokumentnummer": "NOR40263546",
+      "hash": "sha256:5f63aaca9fa0b4a4cd0d2be4d70d70e4e772e7e60e48f55e0b6f93e8e2457585",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Verzinsung205a.lean"
       ]
     }
   ],
