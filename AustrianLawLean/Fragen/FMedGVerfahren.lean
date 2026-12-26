@@ -12,20 +12,21 @@ namespace AustrianLawLean.Fragen.FMedGVerfahren
 /-! ## Zustimmung und Einbringen -/
 
 open AustrianLawLean.FMedG.Verfahren in
-/-- **Frage:** Mein Partner hat die Zustimmung am 23. März 2027 unterschrieben, drei Tage nach dem Einbringen am 20. März 2027.
-    Ist das Verfahren in Ordnung, wenn alles andere stimmt?
-    **Antwort:** Nein. Die Zustimmung muss beim Einbringen schon vorliegen (Lesart zu § 8 Abs 1 Satz 1 und Abs 5 FMedG);
-    der Mangel ist `zustimmungNachEinbringen`. -/
-theorem frage_zustimmung_nach_einbringen :
-    maengel { muster with zustimmungZweiter := ⟨2027, 3, 23⟩ } = [.zustimmungNachEinbringen] := by
+/-- **Frage:** Mein Partner hat die Zustimmung am 19. März 2027 unterschrieben, einen Tag nach dem Beginn der Behandlung am
+    18. März 2027 (dem Tag der ersten Methode, hier der Befruchtung außerhalb des Körpers). Ist das Verfahren in Ordnung,
+    wenn alles andere stimmt?
+    **Antwort:** Nein. Die Zustimmung muss vor der Behandlung vorliegen (Lesart zu § 8 Abs 1 Satz 1 FMedG); der Mangel ist
+    `zustimmungNachBeginn`. -/
+theorem frage_zustimmung_nach_beginn :
+    maengel { muster with zustimmungZweiter := ⟨2027, 3, 19⟩ } = [.zustimmungNachBeginn] := by
   decide
 
 open AustrianLawLean.FMedG.Verfahren in
-/-- **Frage:** Wir haben die Zustimmung am selben Tag unterschrieben, an dem das Einbringen stattfindet. Reicht das?
-    **Antwort:** Ja, im Modell. Der Tag genügt; wann am Tag die Zustimmung und das Einbringen liegen, erfasst das
-    Modell nicht. -/
-theorem frage_zustimmung_am_einbringenstag :
-    maengel { muster with zustimmungErster := ⟨2027, 3, 20⟩ } = [] := by
+/-- **Frage:** Wir haben die Zustimmung am selben Tag unterschrieben, an dem die Behandlung beginnt. Reicht das?
+    **Antwort:** Ja, im Modell. Der Tag genügt; wann am Tag die Zustimmung und der Beginn liegen, erfasst das Modell nicht
+    (die Uhrzeit ist nicht modelliert). -/
+theorem frage_zustimmung_am_beginntag :
+    maengel { muster with zustimmungErster := ⟨2027, 3, 18⟩ } = [] := by
   decide
 
 open AustrianLawLean.FMedG.Verfahren in

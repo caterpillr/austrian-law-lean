@@ -58,13 +58,13 @@ Modell.
   ein Einbringen bis einschließlich 15. 3. 2027, am 16. 3. 2027 nicht mehr. Eine Zustimmung vom 29. 2. 2024 trägt bis
   28. 2. 2026. Das Ende rechnet das Modell nach § 902 Abs 2 ABGB (`Grundlagen.Datum.plusJahre`, Klemmregel); dass „nicht
   älter als zwei Jahre“ am Jahrestag noch erfüllt ist, ist **Lesart**.
-* **Späte Zustimmung ist ein Mangel** (`nach_einbringen_mangel_gdw`, Änderung an `maengel`): Eine Zustimmung, die nach dem
-  Einbringen datiert ist, blieb bisher unbemerkt: `zustimmungAktuell` nennt sie „aktuell“ (das Einbringen liegt vor dem Ende
-  der zwei Jahre), und `maengel` gab keinen Mangel aus. Jetzt nennt `maengel` dafür `zustimmungNachEinbringen`; die übrigen
+* **Späte Zustimmung ist ein Mangel** (`nach_beginn_mangel_gdw`, Änderung an `maengel`): Eine Zustimmung, die nach dem
+  Beginn der Behandlung datiert ist, blieb bisher unbemerkt: `zustimmungAktuell` nennt sie „aktuell“ (das Einbringen liegt vor dem Ende
+  der zwei Jahre), und `maengel` gab keinen Mangel aus. Jetzt nennt `maengel` dafür `zustimmungNachBeginn`; die übrigen
   Sätze dieses Moduls sind unverändert und gelten weiter. Der Zeitpunkt steht nicht ausdrücklich im Gesetz: § 8 Abs 1 Satz 1
-  (die Behandlung „darf nur mit Zustimmung … durchgeführt werden“) und § 8 Abs 5 („zum Zeitpunkt des Einbringens“) setzen
-  die Zustimmung vor dem Einbringen voraus. Das ist **Lesart**. Am Tag des Einbringens genügt sie (die Uhrzeit ist nicht
-  modelliert). Rechtsprechung zu dieser Reihenfolge ist nicht gefunden: RIS-Abfrage „FortpflanzungsmedizinG“ (VfGH,
+  (die Behandlung „darf nur mit Zustimmung … durchgeführt werden“) verlangt die Zustimmung für die ganze Behandlung; das
+  ist **Lesart** für den Zeitpunkt (vor dem Beginn, nicht erst zum Einbringen). Am Tag des Beginns genügt sie (die Uhrzeit ist
+  nicht modelliert). Ob § 8 Abs 5 („zum Zeitpunkt des Einbringens“) eine eigene Grenze setzt, bleibt offen. Rechtsprechung zu dieser Reihenfolge ist nicht gefunden: RIS-Abfrage „FortpflanzungsmedizinG“ (VfGH,
   Rechtssätze, 26. 12. 2026) mit zwölf Treffern, keiner zum Zeitpunkt der Zustimmung; „FMedG“ (Justiz, Entscheidungstexte)
   ohne Treffer.
 * **Verzicht ohne Wirkung** (`verzicht_aendert_nichts`): Die Prüfung liest den Verzicht auf die Aufklärung nicht; er ändert das
@@ -77,14 +77,14 @@ Modell.
 * Der Zeitraum nach § 8 Abs 3 Z 4: Das Modell prüft nur, dass er in der Erklärung steht, nicht, ob das Einbringen in ihn
   fällt.
 * Reihenfolge der Tage bei `aufbewahrungZulaessig`, `Spende` und `meldungRechtzeitig` (`IVFFondsG`): Das Modell nimmt die
-  Reihenfolge als Tatsache. Für die Zustimmung prüft `zustimmungVorEinbringen` sie (siehe Befunde).
+  Reihenfolge als Tatsache. Für die Zustimmung prüft `zustimmungVorBeginn` sie (siehe Befunde).
 * Aufklärung der Eizellspenderin 14 Tage vor der Behandlung (§ 7 Abs 1): nicht modelliert.
 * Uhrzeiten (Widerruf am Tag des Einbringens): Das Modell nimmt die Reihenfolge als Tatsache.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 7, 8 FMedG | `ep_notar_ohne_notariatsakt`, `zwei_frauen_notariatsakt`, `beratung_frist_grenze`, `zustimmung_zwei_jahre_grenze`, `zustimmung_schalttag`, `aeltere_zustimmung_zaehlt`, `nach_einbringen_mangel_gdw`
+-- Modultabelle: §§ 7, 8 FMedG | `ep_notar_ohne_notariatsakt`, `zwei_frauen_notariatsakt`, `beratung_frist_grenze`, `zustimmung_zwei_jahre_grenze`, `zustimmung_schalttag`, `aeltere_zustimmung_zaehlt`, `zustimmung_vor_beginn_grenze`
 
 namespace AustrianLawLean.FMedG.Verfahren
 
@@ -118,13 +118,14 @@ def notariatsaktNoetig (b : Beziehung) (keimzellenDritter : Bool) : Bool :=
 def zustimmungAktuell (zustimmung einbringen : Datum) : Bool :=
   Datum.le einbringen (Datum.plusJahre zustimmung 2)
 
-/-- § 8 Abs 1 Satz 1 („darf nur mit Zustimmung … durchgeführt werden“): Die Zustimmung liegt nicht nach dem Einbringen.
-    **Lesart**: Das Gesetz sagt nicht ausdrücklich, dass die Zustimmung vor dem Einbringen erteilt sein muss; der Satz und
-    § 8 Abs 5 („zum Zeitpunkt des Einbringens“) setzen sie aber voraus. Gleicher Tag genügt (die Uhrzeit ist nicht
-    modelliert). Ohne diese Prüfung ergab `zustimmungAktuell` für eine Zustimmung nach dem Einbringen „aktuell“, weil
-    das Einbringen dann vor dem Ablauf der zwei Jahre liegt. -/
-def zustimmungVorEinbringen (zustimmung einbringen : Datum) : Bool :=
-  Datum.le zustimmung einbringen
+/-- § 8 Abs 1 Satz 1 („darf nur mit Zustimmung … durchgeführt werden“): Die Zustimmung liegt nicht nach dem Beginn der
+    Behandlung, also der ersten Methode nach § 1 Abs 2 (`beginn`). **Lesart**: Das Gesetz sagt nicht ausdrücklich, zu welchem
+    Zeitpunkt die Zustimmung vorliegen muss; der Satz verlangt sie für die ganze Behandlung, und § 8 Abs 5 bezieht sich auf
+    das Einbringen. Gleicher Tag wie der Beginn genügt; ob die Zustimmung vor dem Beginn oder nur bis zum Einbringen reicht,
+    ist eine Gegenlesart, die das Modell nicht übernimmt (die Uhrzeit ist nicht modelliert). Ohne diese Prüfung ergab
+    `zustimmungAktuell` für eine Zustimmung nach dem Einbringen „aktuell“, und `maengel` gab keinen Mangel aus. -/
+def zustimmungVorBeginn (zustimmung beginn : Datum) : Bool :=
+  Datum.le zustimmung beginn
 
 /-- § 8 Abs 3: die vier Inhalte der Erklärung (Z 2 nur „erforderlichenfalls“, also bei Keimzellen Dritter). -/
 structure Erklaerung where
@@ -182,10 +183,10 @@ inductive Mangel where
   | inhaltFehlt
   /-- § 8 Abs 5: Die Zustimmung eines Partners ist älter als zwei Jahre. -/
   | zustimmungZuAlt
-  /-- § 8 Abs 1 Satz 1 (**Lesart**, siehe `zustimmungVorEinbringen`): Die Zustimmung eines Partners ist nach dem Einbringen
-      datiert; zum Einbringen lag sie noch nicht vor. Die vorige Fassung dieses Moduls nannte diesen Fall nicht
-      (Änderung an `maengel`, siehe `nach_einbringen_mangel_gdw`). -/
-  | zustimmungNachEinbringen
+  /-- § 8 Abs 1 Satz 1 (**Lesart**, siehe `zustimmungVorBeginn`): Die Zustimmung eines Partners ist nach dem Beginn der
+      Behandlung datiert. Die vorige Fassung dieses Moduls nannte diesen Fall nicht (Änderung an `maengel`, siehe
+      `nach_beginn_mangel_gdw`). -/
+  | zustimmungNachBeginn
   /-- § 8 Abs 4: Zustimmung widerrufen. -/
   | widerrufen
   deriving DecidableEq, Repr
@@ -199,8 +200,8 @@ def maengel (a : Ablauf) : List Mangel :=
   (if erklaerungVollstaendig a.erklaerung a.keimzellenDritter then [] else [.inhaltFehlt]) ++
   (if zustimmungAktuell a.zustimmungErster a.einbringen && zustimmungAktuell a.zustimmungZweiter a.einbringen then []
     else [.zustimmungZuAlt]) ++
-  (if zustimmungVorEinbringen a.zustimmungErster a.einbringen && zustimmungVorEinbringen a.zustimmungZweiter a.einbringen
-    then [] else [.zustimmungNachEinbringen]) ++
+  (if zustimmungVorBeginn a.zustimmungErster a.beginn && zustimmungVorBeginn a.zustimmungZweiter a.beginn
+    then [] else [.zustimmungNachBeginn]) ++
   (if a.widerrufen then [.widerrufen] else [])
 
 /-! ## Sätze -/
@@ -305,31 +306,30 @@ theorem aeltere_zustimmung_zaehlt :
       beginn := ⟨2027, 5, 30⟩, einbringen := ⟨2027, 6, 1⟩ } := by
   decide
 
-/-- **Satz (Zustimmung am Einbringenstag, beidseitig):** Eine Zustimmung am Tag des Einbringens genügt, eine am folgenden Tag
-    nicht (**Lesart**, siehe `zustimmungVorEinbringen`). -/
-theorem zustimmung_vor_einbringen_grenze :
-    zustimmungVorEinbringen ⟨2027, 3, 20⟩ ⟨2027, 3, 20⟩ = true ∧
-    zustimmungVorEinbringen ⟨2027, 3, 21⟩ ⟨2027, 3, 20⟩ = false := by
+/-- **Satz (Zustimmung am Tag des Beginns, beidseitig):** Eine Zustimmung am Tag des Beginns genügt, eine am folgenden Tag
+    nicht (**Lesart**, siehe `zustimmungVorBeginn`). -/
+theorem zustimmung_vor_beginn_grenze :
+    zustimmungVorBeginn ⟨2027, 3, 18⟩ ⟨2027, 3, 18⟩ = true ∧
+    zustimmungVorBeginn ⟨2027, 3, 19⟩ ⟨2027, 3, 18⟩ = false := by
   decide
 
-/-- **Satz (Reihenfolge, Mangel genau dann, wenn eine Zustimmung nach dem Einbringen datiert ist):** `maengel` nennt
-    `zustimmungNachEinbringen` genau dann, wenn eine der beiden Zustimmungen nach dem Einbringen liegt. Ausgewiesen für
-    die Lesart `zustimmungVorEinbringen`: andere Mängel ändern daran nichts. -/
-theorem nach_einbringen_mangel_gdw (a : Ablauf) :
-    Mangel.zustimmungNachEinbringen ∈ maengel a ↔
-      (zustimmungVorEinbringen a.zustimmungErster a.einbringen = false ∨
-        zustimmungVorEinbringen a.zustimmungZweiter a.einbringen = false) := by
+/-- **Ausweis (Reihenfolge):** `maengel` nennt `zustimmungNachBeginn` genau dann, wenn eine der beiden Zustimmungen nach dem
+    Beginn liegt. Der Satz entfaltet die Definition von `maengel` für die Lesart `zustimmungVorBeginn`. -/
+theorem nach_beginn_mangel_gdw (a : Ablauf) :
+    Mangel.zustimmungNachBeginn ∈ maengel a ↔
+      (zustimmungVorBeginn a.zustimmungErster a.beginn = false ∨
+        zustimmungVorBeginn a.zustimmungZweiter a.beginn = false) := by
   unfold maengel
-  cases h1 : zustimmungVorEinbringen a.zustimmungErster a.einbringen <;>
-    cases h2 : zustimmungVorEinbringen a.zustimmungZweiter a.einbringen <;>
+  cases h1 : zustimmungVorBeginn a.zustimmungErster a.beginn <;>
+    cases h2 : zustimmungVorBeginn a.zustimmungZweiter a.beginn <;>
     split <;> split <;> split <;> split <;> split <;> split <;> simp_all
 
 /-! ## Anwendungen der allgemeinen Sätze auf Beispieldaten -/
 
-/-- `nach_einbringen_mangel_gdw`: Zustimmung drei Tage nach dem Einbringen (Erklärung des zweiten Partners) ist der einzige
-    Mangel des Musterablaufs; am Tag des Einbringens ist es keiner. -/
-example : maengel { muster with zustimmungZweiter := ⟨2027, 3, 23⟩ } = [.zustimmungNachEinbringen] ∧
-    maengel { muster with zustimmungZweiter := ⟨2027, 3, 20⟩ } = [] := by
+/-- Nicht-Leerheit: Zustimmung des zweiten Partners am 19. 3. 2027, einen Tag nach dem Beginn (18. 3.), ist der einzige Mangel
+    des Musterablaufs; am Tag des Beginns ist es keiner. -/
+example : maengel { muster with zustimmungZweiter := ⟨2027, 3, 19⟩ } = [.zustimmungNachBeginn] ∧
+    maengel { muster with zustimmungZweiter := ⟨2027, 3, 18⟩ } = [] := by
   decide
 
 /-- `zwei_frauen_notariatsakt`: zwei Frauen in Lebensgemeinschaft. -/
