@@ -148,17 +148,18 @@ theorem ruhezeiten_grenzen :
 /-- § 23e Abs 1: Nachtarbeit ist regelmäßiger Dienst von mindestens drei Stunden zwischen 22 und 6 Uhr. -/
 def istNachtarbeiter (regelmaessig : Bool) (minutenNachts : Nat) : Bool := regelmaessig && decide (180 ≤ minutenNachts)
 
-/-- § 23e Abs 1 und 2: Ist die Dienstzeit eines Nachtarbeiters zulässig? Bei Nachtschwerarbeit zählt jeder 24-Stunden-Zeitraum
-mit Nachtarbeit (`hoechsterMinuten`), sonst der Durchschnitt von 14 Kalendertagen (`summe14Tage`).
+/-- § 23e Abs 1 und 2: Ist die Dienstzeit eines Nachtarbeiters zulässig? Immer zählt der Durchschnitt von 14 Kalendertagen
+(`summe14Tage`, Abs 1); bei Nachtschwerarbeit darf zusätzlich kein 24-Stunden-Zeitraum mit Nachtarbeit (`hoechsterMinuten`) acht
+Stunden überschreiten (Abs 2).
 @key 10000420/p23e/abs1
 @key 10000420/p23e/abs2/satz1 -/
 def nachtZulaessig (nachtschwer : Bool) (hoechsterMinuten summe14Tage : Nat) : Bool :=
-  if nachtschwer then decide (hoechsterMinuten ≤ 480) else decide (summe14Tage ≤ 14 * 480)
+  decide (summe14Tage ≤ 14 * 480) && (!nachtschwer || decide (hoechsterMinuten ≤ 480))
 
-/-- Nachtarbeit erst ab drei Stunden; Schwerarbeit ohne Durchschnitt. -/
+/-- Nachtarbeit erst ab drei Stunden; bei Schwerarbeit gelten Durchschnitt und Einzelgrenze nebeneinander. -/
 theorem nacht_grenzen :
     istNachtarbeiter true 180 = true ∧ istNachtarbeiter true 179 = false ∧ istNachtarbeiter false 480 = false ∧
-    nachtZulaessig true 481 6000 = false ∧ nachtZulaessig true 480 7000 = true ∧
+    nachtZulaessig true 481 6000 = false ∧ nachtZulaessig true 480 6720 = true ∧ nachtZulaessig true 480 7000 = false ∧
     nachtZulaessig false 720 6720 = true ∧ nachtZulaessig false 480 6721 = false := by decide
 
 end AustrianLawLean.OoeLVBG.Arbeitszeit
