@@ -84,6 +84,11 @@ Abfrage im RIS (Justiz, Norm ‚KlGG‘, ‚KlGG §12‘, ‚KlGG §6‘, ‚KlG
   Mindestkündigungsfristen ist geregelt, »daß dem Angestellten die angeführten Mindestfristen auf jeden Fall und ungekürzt gewahrt
   bleiben«. Für die Kündigungsfristen des KlGG ist das eine **Analogie** (siehe `fristGewahrt`).
 
+* **RS0063718** (OGH 7 Ob 72/62 u. a., ECLI:AT:OGH0002:1962:RS0063718, zu § 6 Abs 2 lit b): »Die einjährige Frist beginnt mit
+  Räumung. Baubewilligung muß noch nicht vorliegen.« Ebenso der Text 7 Ob 571/88; nach 6 Ob 58/67 kann die Frist »auch erst mit
+  der tatsächlichen Räumung zu laufen beginnen« (abgefragt am 25. Dezember 2026); 8 Ob 87/19f äußert sich zum Beginn nicht. Das Modell folgt dem (`bebauungInnerhalbEinesJahresW`).
+* **RS0063694** (OGH 1 Ob 94/68 u. a., ECLI:AT:OGH0002:1968:RS0063694): abzustellen ist »nur auf den Beginn einer Bauführung«.
+
 ## Fristen und freie Tage
 
 Fristen, vor deren Ablauf eine Handlung vorzunehmen ist (Erklärung nach § 15 Abs 1, Zahlung vor dem Verzug nach § 6 Abs 2 lit d
@@ -140,10 +145,12 @@ nicht gelesen.
   31. Dezember 2024 (halbjährige Frist) ist der letzte Zugangstag Sonntag, 30. Juni 2024; ein Zugang bis Samstag, 29. Juni ist `ja`, am Sonntag `offen`, am
   Montag, 1. Juli 2024 `nein` (`generalpachtTerminGewahrt` gibt für den Sonntag `true`, das nur die Lesart ‚keine Wirkung‘ ist). Mit bestätigter Dringlichkeit ist für den Termin
   30. Juni 2024 der letzte Zugangstag der Ostersonntag, 31. März; ein Zugang am Samstag davor ist `ja`, am Ostersonntag `offen`, am Ostermontag `nein`.
-* **Ein Jahr ist eine Zahl, die das Modell rechnet** (`bebauungInnerhalbEinesJahres`, `bebauung_jahresgrenze`, `laengerAlsEinJahrNichtVerwendet`,
-  `nichtverwendung_jahresgrenze`): § 6 Abs 2 lit b („innerhalb eines Jahres“) und § 12 Abs 2 lit d („länger als ein Jahr“). Die Jahresfrist
-  zu lit b nennt keinen Beginn; das Modell rechnet ab Zugang der Kündigung und ab dem Kündigungstermin und gibt dazwischen `offen` (Lesart).
-  Bei lit d ist es ein Zustand (kein Handeln vor Fristablauf): Am Jahrestag ist der Zeitraum noch nicht „länger als ein Jahr“, am Tag darauf schon.
+* **Die Jahresfrist des § 6 Abs 2 lit b läuft ab der Räumung** (`bebauungInnerhalbEinesJahresW`, `bebauung_jahresgrenze`,
+  `bebauung_ohne_raeumung_nie_nein`): Der Wortlaut nennt keinen Beginn, nach RS0063718 beginnt sie mit der Räumung. Solange deren
+  Tag nicht feststeht, ist ein Baubeginn mehr als ein Jahr nach dem Termin `offen`.
+* **Ein Jahr beim Unterpächter** (`laengerAlsEinJahrNichtVerwendet`, `nichtverwendung_jahresgrenze`): § 12 Abs 2 lit d („länger als
+  ein Jahr“) ist ein Zustand (kein Handeln vor Fristablauf): Am Jahrestag ist der Zeitraum noch nicht „länger als ein Jahr“, am
+  Tag darauf schon.
 * **Ein Fristende am Wochenende rückt** (`eintritt_grenzen`, `verfristung_grenze`): Stirbt der Unterpächter am 31. Dezember 2026,
   endet die Frist für die Erklärung rechnerisch am Sonntag, 28. Februar 2027, und rückt auf Montag, 1. März; stirbt er am
   15. März 2027, rückt das Ende vom Samstag, 15. Mai, über Sonntag und Pfingstmontag auf Dienstag, 18. Mai (Art 5 EuFrÜb).
@@ -170,26 +177,19 @@ Die Wertungen in den Kündigungsgründen (dringender Eigenbedarf, wichtiger Grun
 angemessenes Ersatzgrundstück, zwingender Grund, geringfügige Fälle) sind Parameter des Aufrufers, wo sie vorkommen (`grobesVerschulden`,
 `zwingenderGrund`); die Gründe selbst sind nur als Aufzählung modelliert (`GeneralpachtGrund`, `UnterpachtGrund`). Die Stellen im Einzelnen:
 
-* @nicht-modelliert 10011324/p6/abs4: Nichtigkeit einer Vereinbarung, die dem Verpächter ein weiteres Kündigungsrecht gibt: eine Rechtsfolge auf Vertragsklauseln, die das Modell nicht führt.
 * @nicht-modelliert 10011324/p6/abs5: Beschränkung der Kündigung auf einzelne Teile des Pachtgrundstücks; das Modell kennt das Grundstück nur als Ganzes.
-* @nicht-modelliert 10011324/p6/abs6: Verlängerung auf unbestimmte Zeit bei Zutreffen der Voraussetzungen des § 569 ZPO; die Voraussetzungen stehen in der ZPO und werden hier nicht gerechnet.
-* @nicht-modelliert 10011324/p7/abs1/satz1: Generalpachtverträge können nur gerichtlich gekündigt werden (auch bei Unterpachtverträgen nach § 12 Abs 5): eine Kündigung durch bloßen Brief genügt nicht; das Modell prüft nur Termin und Frist, nicht die Form.
-* @nicht-modelliert 10011324/p7/abs1/satz2: die Kündigungsgründe sind kurz anzuführen, andere kann der Verpächter im Verfahren nicht mehr geltend machen: Verfahrensregel ohne Zahl, Frist oder Tatsache, die das Modell prüft.
-* @nicht-modelliert 10011324/p7/abs1/satz3: Beweislast des Verpächters für den Kündigungsgrund: Verfahrensregel.
 * @nicht-modelliert 10011324/p7/abs2: Pflicht des Generalpächters, die Unterpächter „unverzüglich“ zu verständigen: unbestimmte Frist ohne Zahl.
-* @nicht-modelliert 10011324/p7/abs3: Wirksamerklärung nur hinsichtlich einzelner Teile des Pachtgrundstücks (siehe § 6 Abs 5).
 * @nicht-modelliert 10011324/p7/abs5/satz2: Kostenersatz des zahlenden Generalpächters: Rechtsfolge der Höhe nach, die das Modell nicht rechnet.
 * @nicht-modelliert 10011324/p7/abs5/satz3: Beschluss über die Höhe des geschuldeten Betrags bei Streit: Verfahrensregel.
 * @nicht-modelliert 10011324/p7/abs5/satz4: Unterbrechung des Kündigungsverfahrens, wenn ein Verfahren nach § 5 Abs 3 anhängig ist: Verfahrensregel.
-* @nicht-modelliert 10011324/p12/abs3: Gleichstellung des Verhaltens besuchender Personen (lit b und c) mit dem des Unterpächters, wenn er die mögliche Abhilfe unterlässt: Wertung der „möglichen Abhilfe“.
-* @nicht-modelliert 10011324/p12/abs5: sinngemäße Anwendung von § 6 Abs 4 und § 7 Abs 1 und 4 auf Unterpachtverträge: Die Übertragung auf die Unterpacht ist nicht modelliert.
 * @nicht-modelliert 10011324/p12/abs6/satz2: Kostenersatz des zahlenden Unterpächters (wie § 7 Abs 5 Satz 2).
 * @nicht-modelliert 10011324/p12/abs6/satz3: Beschluss über die Höhe des geschuldeten Betrags (wie § 7 Abs 5 Satz 3).
 * @nicht-modelliert 10011324/p12/abs6/satz4: Unterbrechung des Kündigungsverfahrens bei anhängigem Verfahren nach § 11 Abs 4: Verfahrensregel.
 * @nicht-modelliert 10011324/p15/abs1/satz2: Anerkennung des Eintritts durch den Generalpächter „längstens binnen einem weiteren Monat“: Der Beginn der Frist ist nach dem Wortlaut nicht eindeutig.
-* @nicht-modelliert 10011324/p17/t1/satz1: Unternehmer als Verpächter an Betriebsangehörige: für den Pachtvertrag gelten während des Dienstverhältnisses die §§ 11 bis 14; ihre Anwendung auf diese Verträge ist nicht eigens modelliert; Beginn und Ende des Dienstverhältnisses ist Eingabe.
-* @nicht-modelliert 10011324/p17/t1/satz4: Bei Beendigung des Pachtverhältnisses ist § 16 (Entschädigung) anzuwenden: Verweis auf § 16; die Höhe rechnet `KlGG/Aufwendungen.lean` für die Unterpacht, die Anwendung auf diesen Vertrag nicht eigens.
 * @nicht-modelliert 10011324/p15/abs4: Eintrittsrecht bei Eisenbahngrundstücken, beschränkt auf Bedienstete oder Versorgungsgenussbezieher des Eisenbahnunternehmens: Das Modell führt kein Eisenbahnunternehmen.
+
+Gerichtliche Form, angeführte Gründe, Klauseln, Teilflächen, Besucher, Verlängerung und Dienstpacht (§§ 6, 7, 12, 17) stehen in
+`KlGG/Aufkuendigung.lean`.
 
 Weiter nicht modelliert, ohne eigene Stelle: die Kündigung durch den Unterpächter selbst, die Höhe
 der Entschädigung (§ 9). Die Entschädigung und die Einzelpacht (§ 18) stehen in `KlGG/Aufwendungen.lean` und `KlGG/Einzelpacht.lean`. Zu den Voraussetzungen der Mahnung („nach Eintritt der Fälligkeit“, „mittels eingeschriebenen Briefes“) ist nur der
@@ -375,10 +375,12 @@ inductive GeneralpachtGrund where
   deriving DecidableEq, Repr
 
 /-- § 6 Abs 2 und 3: Ein Grund ist zulässig; bei unbestimmter Zeit jeder der sechs, bei bestimmter Zeit nur lit b, d, e und f
-    („vor Ablauf der Vertragsdauer“).
+    („vor Ablauf der Vertragsdauer“). Auf bestimmte Zeit meint nur einen Vertrag mit unbedingtem Endtermin, der ohne Kündigung
+    ausläuft (`unbedingterEndtermin`). Verlängert sich der Vertrag, wenn nicht gekündigt wird (bedingter Endtermin), gelten die
+    Gründe wie bei unbestimmter Zeit (OGH 5 Ob 133/62, RS0038560).
     @key 10011324/p6/abs3 -/
-def grundZulaessig (befristet : Bool) (g : GeneralpachtGrund) : Bool :=
-  if befristet then
+def grundZulaessig (unbedingterEndtermin : Bool) (g : GeneralpachtGrund) : Bool :=
+  if unbedingterEndtermin then
     match g with
     | .b | .d | .e | .f => true
     | .a | .c => false
@@ -392,7 +394,7 @@ def entschaedigungZugUmZug (g : GeneralpachtGrund) : Bool :=
   | .a | .b | .c | .f => true
   | .d | .e => false
 
-/-- *Ausgewiesen* (entfaltet nur die Definition `grundZulaessig`): § 6 Abs 3: Bei bestimmter Zeit sind die zulässigen Gründe eine Teilmenge der Gründe bei unbestimmter Zeit. -/
+/-- *Ausgewiesen* (entfaltet nur die Definition `grundZulaessig`): § 6 Abs 3: Bei unbedingtem Endtermin sind die zulässigen Gründe eine Teilmenge der Gründe bei unbestimmter Zeit. -/
 theorem befristet_teilmenge (g : GeneralpachtGrund) (_h : grundZulaessig true g = true) : grundZulaessig false g = true := by
   simp [grundZulaessig]
 
@@ -414,29 +416,42 @@ theorem grund_beispiele :
     stehen nicht fest). -/
 def beideLesarten (a b : Wertung) : Wertung := if a = b then a else .offen
 
-/-- § 6 Abs 2 lit b: Das Grundstück soll „innerhalb eines Jahres“ der Bebauung zugeführt werden: Der geplante Tag liegt höchstens ein Jahr
-    nach `beginn` (Jahrestag eingeschlossen; Klemmregel, § 902 ABGB). Beginn der Jahresfrist: nicht gesagt, siehe `bebauungInnerhalbEinesJahresW`.
+/-- § 6 Abs 2 lit b: Das Grundstück soll „innerhalb eines Jahres“ der Bebauung zugeführt werden: Der Baubeginn liegt höchstens ein
+    Jahr nach `beginn` (Jahrestag eingeschlossen; Klemmregel, § 902 ABGB). „Zuführen“ meint den Baubeginn, nicht die Vollendung
+    (RS0063694); die Frist beginnt nach der Rechtsprechung mit der Räumung, siehe `bebauungInnerhalbEinesJahresW`.
     Das „Glaubhaftmachen“ der Durchführung ist nicht modelliert.
     @key 10011324/p6/abs2/litb -/
-def bebauungInnerhalbEinesJahres (beginn geplant : Datum) : Bool :=
-  Datum.le geplant (Datum.plusMonate beginn 12)
+def bebauungInnerhalbEinesJahres (beginn baubeginn : Datum) : Bool :=
+  Datum.le baubeginn (Datum.plusMonate beginn 12)
 
-/-- § 6 Abs 2 lit b mit beiden Lesarten zum Beginn der Jahresfrist: ab dem Zugang der Kündigung oder ab dem Kündigungstermin (Ende des
-    Pachtverhältnisses). `ja` nach beiden, `nein` nach beiden, sonst `offen`. -/
-def bebauungInnerhalbEinesJahresW (zugang termin geplant : Datum) : Wertung :=
-  beideLesarten (Wertung.ofBool (bebauungInnerhalbEinesJahres zugang geplant)) (Wertung.ofBool (bebauungInnerhalbEinesJahres termin geplant))
+/-- § 6 Abs 2 lit b nach der Rechtsprechung: »Die einjährige Frist beginnt mit Räumung.« (RS0063718; im Text auch 7 Ob 571/88 und
+    6 Ob 58/67). Ist der Tag der Räumung bekannt, entscheidet er. Ist er noch nicht bekannt (`none`), steht `ja` fest, wenn der
+    Baubeginn schon höchstens ein Jahr nach dem Kündigungstermin liegt; sonst `offen`, nie `nein`, denn die Räumung kann erst
+    nach dem Termin erfolgen. **Annahme:** Geräumt wird nicht vor dem Kündigungstermin.
+    @key 10011324/p6/abs2/litb -/
+def bebauungInnerhalbEinesJahresW (raeumung : Option Datum) (termin baubeginn : Datum) : Wertung :=
+  match raeumung with
+  | some r => Wertung.ofBool (bebauungInnerhalbEinesJahres r baubeginn)
+  | none => if bebauungInnerhalbEinesJahres termin baubeginn then .ja else .offen
 
-/-- **Beide Seiten der Jahresgrenze** (§ 6 Abs 2 lit b): Zugang 15. Jänner 2027, Termin 31. Dezember 2027. Bebauung am 15. Jänner 2028: `ja` (genau ein Jahr
-    nach dem Zugang); am 16. Jänner 2028: `offen` (nach dem Zugang mehr als ein Jahr, nach dem Termin weniger); am 31. Dezember 2028: `offen`; am
-    1. Jänner 2029: `nein`. In der Bool-Sicht: ab Zugang am 15. Jänner 2028 ja, am 16. nein. -/
+/-- **Beide Seiten der Jahresgrenze** (§ 6 Abs 2 lit b): Termin 31. Dezember 2027. Ohne bekannte Räumung ist ein Baubeginn am
+    31. Dezember 2028 `ja`, am 1. Jänner 2029 `offen`. Wird erst am 30. Juni 2028 geräumt, ist der 30. Juni 2029 `ja`, der 1. Juli
+    2029 `nein`. -/
 theorem bebauung_jahresgrenze :
-    bebauungInnerhalbEinesJahresW ⟨2027, 1, 15⟩ ⟨2027, 12, 31⟩ ⟨2028, 1, 15⟩ = .ja ∧
-    bebauungInnerhalbEinesJahresW ⟨2027, 1, 15⟩ ⟨2027, 12, 31⟩ ⟨2028, 1, 16⟩ = .offen ∧
-    bebauungInnerhalbEinesJahresW ⟨2027, 1, 15⟩ ⟨2027, 12, 31⟩ ⟨2028, 12, 31⟩ = .offen ∧
-    bebauungInnerhalbEinesJahresW ⟨2027, 1, 15⟩ ⟨2027, 12, 31⟩ ⟨2029, 1, 1⟩ = .nein ∧
-    bebauungInnerhalbEinesJahres ⟨2027, 1, 15⟩ ⟨2028, 1, 15⟩ = true ∧
-    bebauungInnerhalbEinesJahres ⟨2027, 1, 15⟩ ⟨2028, 1, 16⟩ = false := by
+    bebauungInnerhalbEinesJahresW none ⟨2027, 12, 31⟩ ⟨2028, 12, 31⟩ = .ja ∧
+    bebauungInnerhalbEinesJahresW none ⟨2027, 12, 31⟩ ⟨2029, 1, 1⟩ = .offen ∧
+    bebauungInnerhalbEinesJahresW (some ⟨2028, 6, 30⟩) ⟨2027, 12, 31⟩ ⟨2029, 6, 30⟩ = .ja ∧
+    bebauungInnerhalbEinesJahresW (some ⟨2028, 6, 30⟩) ⟨2027, 12, 31⟩ ⟨2029, 7, 1⟩ = .nein := by
   decide
+
+/-- Solange der Tag der Räumung nicht feststeht, verneint **das Modell** die Jahresfrist nie (`ja` oder `offen`). Ob ein Gericht sie
+    verneint, etwa wenn sie keinesfalls einzuhalten ist, bleibt offen (vgl. 7 Ob 571/88). -/
+theorem bebauung_ohne_raeumung_nie_nein (termin baubeginn : Datum) :
+    bebauungInnerhalbEinesJahresW none termin baubeginn ≠ .nein := by
+  unfold bebauungInnerhalbEinesJahresW
+  cases bebauungInnerhalbEinesJahres termin baubeginn <;> simp
+
+example : bebauungInnerhalbEinesJahresW none ⟨2027, 12, 31⟩ ⟨2035, 1, 1⟩ ≠ .nein := bebauung_ohne_raeumung_nie_nein _ _
 
 /-- § 12 Abs 2 lit d: Der Unterpächter hat den Kleingarten am Stichtag **länger als ein Jahr** seit `seit` nicht im Sinne des § 1 Abs 1 verwendet:
     Der Stichtag liegt nach dem Jahrestag (`Datum.plusMonate`, Klemmregel). Am Jahrestag selbst ist es noch nicht „länger als ein Jahr“. Ein Zustand,

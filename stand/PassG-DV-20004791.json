@@ -8,6 +8,20 @@
       "kurz": "PassG-DV",
       "gesetzesnummer": "20004791",
       "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40236412",
+      "hash": "sha256:13a8da7b7524237b14ea0eb33838d3a3f25fd3437a6d0b3ace1747f7b2cc566b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PassG/Meldung.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
+      ]
+    },
+    {
+      "kurz": "PassG-DV",
+      "gesetzesnummer": "20004791",
+      "art": "§",
       "nummer": "5",
       "dokumentnummer": "NOR40236414",
       "hash": "sha256:9f681f3edd3da5da2952db04bc4a5b4b7c8e3473b613ed6dd6fdfe5afd02921a",
@@ -17,6 +31,20 @@
         "AustrianLawLean/PassG/Ausstellung.lean"
       ],
       "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "PassG-DV",
+      "gesetzesnummer": "20004791",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40236416",
+      "hash": "sha256:934236027458874d8ff26f3a64f64759ee5d79d8ea09ba0cbbeadeb3fdd32a4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/PassG/Meldung.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
+      ]
     }
   ]
 }

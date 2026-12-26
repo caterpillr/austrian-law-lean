@@ -316,7 +316,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/Arbeitslosigkeit.lean"
+        "AustrianLawLean/AlVG/Arbeitslosigkeit.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ]
     },
     {
@@ -620,7 +621,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/NotstandshilfeEinkommen.lean"
+        "AustrianLawLean/AlVG/NotstandshilfeEinkommen.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ]
     },
     {

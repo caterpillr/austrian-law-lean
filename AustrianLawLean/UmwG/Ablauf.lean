@@ -71,7 +71,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 1 bis 6 UmwG (Justiz und VwGH), g
 * @nicht-modelliert p2/abs2/z3/satz2: Bewertung; Stichtag ist der Tag des Beschlusses.
 * @nicht-modelliert p2/abs2/z3/satz3: Bewertung entzogener Sonderrechte.
 * @nicht-modelliert p2/abs2/z3/satz6: Die Kosten trägt der Hauptgesellschafter; zu rechnen ist nichts.
-* Die Einzelheiten zur Bankgarantie (`GesAusG.Vorbereitung.gesichert`) und die Verfahrensregeln der §§ 225f bis 225m AktG (`AktG.Gremium225g`).
+* Die Einzelheiten zur Bankgarantie (`GesAusG.Vorbereitung.sicherungGenuegt`) und die Verfahrensregeln der §§ 225f bis 225m AktG (`AktG.Gremium225g`).
 
 Keine Rechtsauskunft. Siehe README.
 -/

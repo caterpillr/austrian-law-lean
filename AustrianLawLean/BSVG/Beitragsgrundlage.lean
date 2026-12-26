@@ -155,8 +155,8 @@ Einheitswertes; jede weitere Stufe von 100 Euro Einheitswert wird mit dem Hunder
 monatlich, Abs 1 letzter Satz und Abs 10: „monatlich“). Die Summe wird einmal kaufmännisch auf Cent gerundet (Abs 2:
 „auf Cent zu runden“, Art der Rundung nicht genannt, Annahme). (3) Die Hundertsätze 2026 stehen in Art. 1 § 5 der
 Verordnung; die Hundertsätze 2027 sind die mit der Aufwertungszahl 2027 vervielfachten (kaufmännisch auf fünf
-Dezimalstellen gerundet, Annahme); die Aufwertungszahl 2027 ist am 7. Dezember 2026 nicht kundgemacht und bleibt
-Parameter. Die festen Beträge nach Abs 10 für 2027 sind die mit ihr vervielfachten Beträge von 2026 (kaufmännisch auf
+Dezimalstellen gerundet, Annahme); die Aufwertungszahl 2027 bleibt
+Parameter (seit BGBl. II Nr. 386/2026 kundgemacht: 1,046, mit den Hundertsätzen 2027; das Modul setzt sie nicht ein). Die festen Beträge nach Abs 10 für 2027 sind die mit ihr vervielfachten Beträge von 2026 (kaufmännisch auf
 Cent, Annahme). (4) Die Mindestbeitragsgrundlage in der Krankenversicherung ist der Betrag nach § 5 Abs 2 ASVG (551,10
 Euro, `ASVG.Pflichtversicherung.grenze2026`). Bei der Option gilt in der Pensionsversicherung der Betrag nach
 Abs 10 lit a sublit ba. (5) Der Verweis in § 30 Abs 1 auf die Mindestbeitragsgrundlage „in der Krankenversicherung“
@@ -213,8 +213,8 @@ def hundertsaetze2026 : Hundertsaetze :=
     gerundet (§ 23 Abs 2 letzter Satz; kaufmännisch, Annahme). -/
 def aufwerten (h az : Nat) : Nat := (h * az + 500) / 1000
 
-/-- Die Hundertsätze 2027: die von 2026, vervielfacht mit der Aufwertungszahl 2027 (nicht kundgemacht,
-    Parameter `az`). -/
+/-- Die Hundertsätze 2027: die von 2026, vervielfacht mit der Aufwertungszahl 2027 (Parameter `az`; seit
+    BGBl. II Nr. 386/2026 kundgemacht). -/
 def hundertsaetze2027 (az : Nat) : Hundertsaetze :=
   ⟨aufwerten hundertsaetze2026.s1 az, aufwerten hundertsaetze2026.s2 az, aufwerten hundertsaetze2026.s3 az,
    aufwerten hundertsaetze2026.s4 az, aufwerten hundertsaetze2026.s5 az, aufwerten hundertsaetze2026.s6 az,

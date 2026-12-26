@@ -236,7 +236,7 @@ Modell nicht.
   Eingabe.
 * Beim Wohnungswechsel (§ 31 Abs 2 Z 4) die Höhe nach den ehemaligen Kosten (dem Grunde nach modelliert), der Heimplatz im
   Einzelnen (Abs 1 Z 2), die Frage, ob die Beibehaltung „erforderlich“ ist und Kosten „nachweislich“ entstehen (Lesart (10)).
-* Verfahren (§§ 33, 34), Auszahlung an wen (§ 35 Abs 1 bis 2), Dienstfreistellung (§ 54 Abs 1 Satz 2), Übergenuss (§ 55),
+* Verfahren (§§ 33, 34) steht in `HGG.Pflichten`; Auszahlung an wen (§ 35 Abs 1 bis 2), Dienstfreistellung (§ 54 Abs 1 Satz 2), Übergenuss (§ 55),
   Verjährung (§ 56a).
 
 Keine Rechtsauskunft. Siehe README.

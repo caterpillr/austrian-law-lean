@@ -76,15 +76,57 @@
       "kurz": "MeldeG",
       "gesetzesnummer": "10005799",
       "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40205592",
+      "hash": "sha256:e5fc0029d06f6310ff67b7c4d866b44bd52afcade3b859f28f1dcb2618879171",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
+      ]
+    },
+    {
+      "kurz": "MeldeG",
+      "gesetzesnummer": "10005799",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12063634",
+      "hash": "sha256:6f9be8ad6da5b07263510fa8b78d2a38c81e1b908c5fdfb112505c763fcdc703",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/MeldeG/Amtswege.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
+      ]
+    },
+    {
+      "kurz": "MeldeG",
+      "gesetzesnummer": "10005799",
+      "art": "§",
       "nummer": "11",
       "dokumentnummer": "NOR40257120",
       "hash": "sha256:de138976f01f0e6b7e92e2bfb96497ff5fd6b623f8309bc189a2b3aabc6a565b",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/MeldeG/Meldepflicht.lean"
+        "AustrianLawLean/MeldeG/Meldepflicht.lean",
+        "AustrianLawLean/MeldeG/Amtswege.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ],
       "notiz": "nur Abs 4 zitiert"
+    },
+    {
+      "kurz": "MeldeG",
+      "gesetzesnummer": "10005799",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40257121",
+      "hash": "sha256:e757526a2a500cd15352d1d99ee47748e29b5c195770075b8ac4fa38c6ad2388",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
+      ]
     },
     {
       "kurz": "MeldeG",

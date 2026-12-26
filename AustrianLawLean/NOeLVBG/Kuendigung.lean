@@ -43,6 +43,15 @@ Zitate:
 Nicht im Wortlaut dieses Moduls, aber in der Fassung gelesen: § 61 Abs 3 (Anfechtung binnen eines Monats nach Zugang bei Gericht),
 § 63 Abs 6 (dasselbe für die Entlassung), § 63 Abs 3 (strafgerichtliches Urteil), § 60 Abs 1 lit a bis g (weitere Beendigungsgründe).
 
+## Für wen
+
+Das NÖ LVBG betrifft ältere Dienstverhältnisse. Am 1. Juli 2006 trat das NÖ Landes-Bedienstetengesetz in Kraft (§ 218 Abs 1
+NÖ LBG, `LNO40084496`), das nach seinem § 1 (`LNO40057911`) auch für privatrechtliche Dienstverhältnisse zum Land gilt; wer am 1. Juli
+2006 nach dem NÖ LVBG beschäftigt war, kann in das NÖ LBG wechseln (§ 70a Abs 1 LVBG, `LNO40006175`). Ab welchem Eintrittstag von
+vornherein das NÖ LBG gilt, sagt keine der gelesenen Bestimmungen; welches Gesetz für ein Dienstverhältnis gilt, ist im Dienstvertrag nachzusehen. Wer mit einer
+übernommenen Krankenanstalt zum Land kommt, wird nach § 219 Abs 1 NÖ LBG (`LNO40008139`) Vertragsbediensteter nach dem NÖ LVBG.
+Sonderverträge (§ 3) können abweichen. Das Modell prüft nicht, ob das Gesetz auf eine Person anwendbar ist.
+
 ## Geltungsbeginn
 
 Die Fassungen der geprüften Bestimmungen (RIS-Angaben „ab“ in der Liste der Bestimmungen, Abruf 24. 12. 2026):
@@ -135,10 +144,10 @@ Abs 10 für die Kündigungsfrist auslegen.
 * § 62 Abs 2 (Sonderurlaub während der Kündigungsfrist, mindestens ein Fünftel der Wochenarbeitszeit): ein Anspruch in Stunden, nicht hier.
 * § 63 Abs 3 (strafgerichtliches Urteil, Rechtskraft) und § 63 Abs 4 (Verlust der Staatsbürgerschaft): Ereignisse mit eigener Feststellung.
 * § 60 Abs 1 lit a bis g (einverständliche Lösung, Pensionsalter, Tod): nur die Kündigung ist hier modelliert.
-* § 57 (Übernahme in das unkündbare Dienstverhältnis: zehn Jahre, Dienstprüfung, Dienstbeschreibung „Durchschnitt“, Gesundheit): die
-  Übernahme ist nicht modelliert; das Modell nimmt die Lage als Eingabe (`unkuendbar`).
-* § 60a (Ersatz der Aus- und Weiterbildungskosten bei Beendigung): eigenes Vorhaben, Freigrenze 2 500 Euro und Sechzigstel-Staffel.
-* § 40 Abs 1 bis 9 (Entgelt bei Dienstverhinderung), § 25 Abs 3 (Entschädigung nach unwirksamer Kündigung): nicht Gegenstand dieses Moduls.
+* § 57 (Übernahme in das unkündbare Dienstverhältnis): in `NOeLVBG.Laufbahn`; hier nimmt das Modell die Lage als Eingabe (`unkuendbar`).
+* § 60a (Ersatz der Aus- und Weiterbildungskosten): in `NOeLVBG.Ausbildungskosten`.
+* § 40 Abs 1 bis 9 (Entgelt bei Dienstverhinderung): in `NOeLVBG.Dienstverhinderung`. § 25 Abs 3 (Entschädigung nach unwirksamer
+  Kündigung): nicht Gegenstand dieses Moduls.
 -/
 
 -- Modultabelle: §§ 61, 62, 40 Abs 10, 60 Abs 4, 63 NÖ LVBG (Kündigung, Frist, Entlassung, Austritt) | `noe_frist_grenzen`, `noe_frist_monoton`, `noe_beispiel_anrechnung`, `ohneSchriftform_anfechtbar`

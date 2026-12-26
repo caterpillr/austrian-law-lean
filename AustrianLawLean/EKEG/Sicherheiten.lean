@@ -38,6 +38,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 1 bis 19 EKEG (Justiz, VwGH, VfGH
 ## Auslegung
 
 * **§ 14 Abs 2:** Zinsen zählen nur dazu, soweit sie im Saldo nicht stehen. Der höchste Tagessaldo ist der höchste während der Sperre.
+* **§ 15 Abs 1 Satz 1:** § 13 spricht nur von Krediten. Das Modell schützt auch die Sicherheit, weil § 15 fragt, ob ‚eine Kreditgewährung‘ Eigenkapital ersetzend wäre.
 * **§ 15 Abs 1 Satz 2:** Für den Ersatz rechnet das Modell wie beim eigenen Kredit (`Eigenkapitalersatz.rueckforderbar`), weil der Text derselbe ist.
 * **§ 15 Abs 1 Satz 4, Abs 3 Satz 3:** Die fünf Jahre rechnet das Modell wie bei § 14 Abs 3. Bei Abs 3 gibt es keine Ausnahme für Bösgläubige.
 * **§ 15 Abs 3:** Erstattet wird höchstens, was die Gesellschaft gezahlt hat, und nur, soweit die Sicherheit dafür gereicht hätte.
@@ -82,10 +83,10 @@ inductive Sicherheit where
   | gegenstaende
   deriving DecidableEq, Repr
 
-/-- **§ 15 Abs 1 Satz 1:** Ersetzt die Sicherheit Eigenkapital? Ein erfasster Gesellschafter hat sie an einem Tag gegeben, an dem sein eigener Kredit Eigenkapital ersetzt hätte.
+/-- **§ 15 Abs 1 Satz 1:** Ersetzt die Sicherheit Eigenkapital? Ein erfasster Gesellschafter hat sie an einem Tag gegeben, an dem sein eigener Kredit Eigenkapital ersetzt hätte. Wäre dieser durch § 13 geschützt (`privileg`), ist es die Sicherheit auch.
     * @key p15/abs1/satz1 -/
-def ersetzendeSicherheit (a : Gesellschaftsart) (gesellschafter : Wertung) (g : Gesellschaftslage) (e : Erkennbarkeit) : Wertung :=
-  Wertung.und (Wertung.ofBool (gesellschaftErfasst a && kriseFuerKredit g e)) gesellschafter
+def ersetzendeSicherheit (a : Gesellschaftsart) (gesellschafter : Wertung) (g : Gesellschaftslage) (e : Erkennbarkeit) (privileg : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool (gesellschaftErfasst a && kriseFuerKredit g e)) (Wertung.und gesellschafter privileg.nicht)
 
 /-- **§ 15 Abs 1 Satz 1:** Darf der Dritte gleich auf die Sicherheit greifen, ohne zuerst gegen die Gesellschaft vorzugehen? Bis zur Sanierung ja, auch gegen eine Vereinbarung. Sonst kommt es auf den Vertrag an.
     * @key p15/abs1/satz1 -/
@@ -152,9 +153,10 @@ theorem ekeg_kontokorrent : kontokorrent 80000 50000 2000 = some 32000 ∧ konto
 
 /-- **§ 15 Abs 1 Satz 1:** Eine Bürgschaft ohne Krise ersetzt kein Eigenkapital. Zeigen nur die Kennzahlen die Krise, muss sie erkennbar gewesen sein. -/
 theorem ekeg_buergschaft :
-    ersetzendeSicherheit .kapitalgesellschaft .ja ⟨true, false, false, false⟩ ⟨false, false, false⟩ = .ja ∧ ersetzendeSicherheit .kapitalgesellschaft .ja ⟨false, false, false, false⟩ ⟨true, false, false⟩ = .nein ∧
-    ersetzendeSicherheit .kapitalgesellschaft .ja ⟨false, false, true, false⟩ ⟨false, false, false⟩ = .nein ∧ ersetzendeSicherheit .kapitalgesellschaft .ja ⟨false, false, true, false⟩ ⟨true, false, false⟩ = .ja ∧
-    ersetzendeSicherheit .kapitalgesellschaft .nein ⟨true, false, false, false⟩ ⟨false, false, false⟩ = .nein ∧ ersetzendeSicherheit .sonstige .ja ⟨true, false, false, false⟩ ⟨false, false, false⟩ = .nein := by
+    ersetzendeSicherheit .kapitalgesellschaft .ja ⟨true, false, false, false⟩ ⟨false, false, false⟩ .nein = .ja ∧ ersetzendeSicherheit .kapitalgesellschaft .ja ⟨false, false, false, false⟩ ⟨true, false, false⟩ .nein = .nein ∧
+    ersetzendeSicherheit .kapitalgesellschaft .ja ⟨false, false, true, false⟩ ⟨false, false, false⟩ .nein = .nein ∧ ersetzendeSicherheit .kapitalgesellschaft .ja ⟨false, false, true, false⟩ ⟨true, false, false⟩ .nein = .ja ∧
+    ersetzendeSicherheit .kapitalgesellschaft .nein ⟨true, false, false, false⟩ ⟨false, false, false⟩ .nein = .nein ∧ ersetzendeSicherheit .sonstige .ja ⟨true, false, false, false⟩ ⟨false, false, false⟩ .nein = .nein ∧
+    ersetzendeSicherheit .kapitalgesellschaft .ja ⟨true, false, false, false⟩ ⟨false, false, false⟩ .ja = .nein := by
   decide
 
 /-- **§ 15 Abs 1 Satz 1:** Der Vertrag kann die Bank bis zur Sanierung nicht zuerst zur Firma schicken. Danach gilt er wieder. -/

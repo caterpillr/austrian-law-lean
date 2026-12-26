@@ -106,7 +106,9 @@
       "nummer": "9",
       "dokumentnummer": "NOR40271878",
       "dateien": [
-        "AustrianLawLean/ORFBeitrG/Verfahren.lean"
+        "AustrianLawLean/ORFBeitrG/Verfahren.lean",
+        "AustrianLawLean/ORFBeitrG/Meldung.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ],
       "bekannt": [
         "NOR40271880"

@@ -7,7 +7,8 @@ import AustrianLawLean.ASVG.Pflichtversicherung
 Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Beamten-Kranken- und Unfallversicherungsgesetz (B-KUVG):
 § 19 (`NOR40243377`), § 20 (`NOR40269486`), § 21 (`NOR40174441`), § 22 (`NOR40211873`). Eine kundgemachte künftige Fassung dieser
 Paragraphen gibt es nicht (Fassungen vom 2. Jänner 2027 und 1. Jänner 2030 abgefragt). Die Höchstbeitragsgrundlage und der Betrag der Selbstversicherung stehen für 2027
-noch nicht im Gesetz (Anmerkungen); sie bleiben Parameter.
+noch nicht in den Anmerkungen zum Gesetz und bleiben Parameter (seit BGBl. II Nr. 386/2026 ist die tägliche
+Höchstbeitragsgrundlage 247 Euro).
 
 Zitate:
 * **§ 19 Abs 1 Z 1:** „für die in § 1 Abs. 1 Z. 1 bis 5 und 14 lit. a genannten Versicherten a) das Gehalt oder der sonstige monatliche Bezug, b) die Haushaltszulage sowie Kinderzulage und Kinderzuschuss,

@@ -37,6 +37,20 @@
       "kurz": "GSVG",
       "gesetzesnummer": "10008422",
       "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40182367",
+      "hash": "sha256:366669b99a5b5bd667a9ca67a4a8405a91379263f4fc50f8b80ead6b85b9c8a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/GSVG/Meldung.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
       "nummer": "25",
       "dokumentnummer": "NOR40190640",
       "hash": "sha256:6859e7b581044d68bbd887d308e7c40fd70aaac0738c40694ad3e3bf8ad4d9ba",

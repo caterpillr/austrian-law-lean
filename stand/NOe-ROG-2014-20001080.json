@@ -77,6 +77,20 @@
       "dateien": [
         "AustrianLawLean/NOeStrG/Bauabstand.lean"
       ]
+    },
+    {
+      "kurz": "NÖ ROG 2014",
+      "gesetzesnummer": "20001080",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LNO40012631",
+      "hash": "sha256:bc207f9736006d91180437239369318429b343e7522baeb8e031e6346cda697d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/NOePolStG/Draussen.lean"
+      ],
+      "land": "Niederösterreich"
     }
   ]
 }

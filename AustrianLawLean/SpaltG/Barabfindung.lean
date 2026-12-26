@@ -44,14 +44,15 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 1 bis 19 SpaltG (Justiz, VwGH, Vf
 
 * **§ 9 Abs 1 Satz 2:** Wer überall im selben Verhältnis beteiligt bleibt, hat kein Austrittsrecht. Das gilt hier nur für § 9 und nicht für den Wechsel der Rechtsform, weil § 11 sonst bei gleicher Verteilung nie wirken würde.
 * **§ 9 Abs 1 Satz 4:** Es zählt der Tag, an dem die Annahme ankommt. Endet die Frist an einem Samstag, ist der nächste Werktag `offen`.
-* **§ 9 Abs 1 Satz 5:** Die drei Jahre laufen ab der Fälligkeit. Man könnte auch ab der Annahme rechnen.
+* **§ 9 Abs 1 Satz 5:** Der Satz sagt nur, die Zahlung „ist binnen zwei Monaten ab Zugang der Annahmeerklärung fällig und verjährt in drei Jahren“ (`NOR40078510`). Ab wann die drei Jahre laufen, steht nicht da. Für die Fälligkeit sprechen § 1478 ABGB und die Umwandlung: Dort beginnt nach den Erläuterungen (32 BlgNR XX. GP) mit der Fälligkeit ‚zugleich‘ die Verjährung (`UmwG.Umwandlung`). Für den Zugang der Annahme spricht, dass nur er im Satz als Beginn genannt ist. In den zwei Monaten dazwischen ist das Ergebnis `offen`. Umwandlung und Gesellschafterausschluss haben einen anderen Satzbau: Dort verjährt „der Anspruch“ in einem eigenen Halbsatz ohne genannten Beginn, und das Modell rechnet nur ab der Fälligkeit.
+* **§ 11 Abs 1 Satz 2 gegen § 9 Abs 2:** Bei einem Wechsel der Rechtsform steht das Antragsrecht „nur denjenigen Anteilsinhabern zu, die gegen den Spaltungsbeschluss Widerspruch zur Niederschrift erklärt haben“ (`NOR40130170`). Werden zugleich die Anteile anders verteilt, passt auch § 9, der keinen Widerspruch verlangt. Der Wortlaut des § 11 schließt diesen Fall nicht aus. Das Modell folgt den Erläuterungen (1334 BlgNR XXII. GP), nach denen dann die günstigeren Regeln des § 9 gelten: Der Antrag geht auch ohne Widerspruch (`spaltg_ueberpruefung`).
 * **§ 9 Abs 2 Satz 2:** Der Antrag setzt eine schon erklärte Annahme voraus.
 * **§ 9 Abs 2 Satz 3:** Hat ein anderer rechtzeitig einen Antrag gestellt, beginnt ab dessen Bekanntmachung ein weiterer Monat für alle, die vom Beschluss bis zum Antrag Gesellschafter waren. Das verlangt § 9 Abs 2 Satz 2 ohnehin. Bei allen anderen ist es `offen`.
 * **§ 9 Abs 2 Satz 4:** Läuft ein Verfahren zur Überprüfung, kann man das Angebot bis einen Monat nach der letzten Bekanntmachung des Ergebnisses annehmen.
 
 ## Zeitlicher Bereich
 
-`austrittsrecht` und `annahmeRechtzeitig` rechnen ab 20. Mai 2006, `ueberpruefungRechtzeitig` für Eintragungen ab 1. August 2009; davor kein Ergebnis. Für Eintragungen bis 30. November 2022 braucht es den Tag der Bekanntmachung in der Ediktsdatei. Die übrigen Funktionen haben kein Datum.
+`austrittsrecht`, `annahmeRechtzeitig` und `verjaehrt` rechnen ab 20. Mai 2006, `ueberpruefungRechtzeitig` für Eintragungen ab 1. August 2009; davor kein Ergebnis. Für Eintragungen bis 30. November 2022 braucht es den Tag der Bekanntmachung in der Ediktsdatei. Die übrigen Funktionen haben kein Datum.
 
 ## Nicht modelliert
 
@@ -97,13 +98,13 @@ structure Gesellschafter where
 def grundsaetzlich (s : Spaltung) (g : Gesellschafter) : Bool :=
   (s.nichtVerhaeltniswahrend && !g.zugestimmt && !g.ueberallGleichBeteiligt) || (s.andereRechtsform && g.widerspruch)
 
-/-- **§ 9 Abs 1 Satz 1 und 2, § 11 Abs 1:** Kann der Gesellschafter eine angemessene Barabfindung verlangen? Beschluss vor dem 20. Mai 2006: kein Ergebnis.
+/-- **§ 9 Abs 1 Satz 1 und 2, § 11 Abs 1:** Kann der Gesellschafter eine angemessene Barabfindung verlangen? Beschluss vor dem 20. Mai 2006 oder jemand hat zugestimmt und zugleich widersprochen: kein Ergebnis.
     * @key p9/abs1/satz1
     * @key p9/abs1/satz2
     * @key p11/abs1/satz1
     * @key p11/abs1/satz2 -/
 def austrittsrecht (beschluss : Datum) (s : Spaltung) (g : Gesellschafter) : Option Ausgang :=
-  if Datum.lt beschluss ⟨2006, 5, 20⟩ then none
+  if Datum.lt beschluss ⟨2006, 5, 20⟩ || (g.zugestimmt && g.widerspruch) then none
   else some (if grundsaetzlich s g then GmbHG.Stammeinlagen61.ausWertung61 g.durchgehend else .ausgeschlossen)
 
 /-! ## Annahme und Zahlung (§ 9 Abs 1 und Abs 2 letzter Satz) -/
@@ -116,28 +117,31 @@ inductive Verfahren where
   | beendet (bekanntgemacht : KalenderTag)
   deriving DecidableEq, Repr
 
-/-- **§ 9 Abs 1 Satz 4, Abs 2 Satz 4:** Kommt die Annahme des Angebots am Tag `annahme` rechtzeitig an? Eintragung vor dem 20. Mai 2006 oder Annahme vor der Bekanntmachung der Eintragung: kein Ergebnis.
+/-- **§ 9 Abs 1 Satz 4, Abs 2 Satz 4:** Kommt die Annahme des Angebots am Tag `annahme` rechtzeitig an? Eintragung vor dem 20. Mai 2006 oder Annahme oder Verfahrensende vor der Bekanntmachung der Eintragung: kein Ergebnis. Endet das Verfahren so früh, dass der Monat danach vor den zwei Monaten abläuft, ist der Rest `offen`.
     * @key p9/abs1/satz4
     * @key p9/abs2/satz4 -/
 def annahmeRechtzeitig (k : Fristkalender) (eintragung : KalenderTag) (ediktsdatei : Option KalenderTag) (v : Verfahren) (annahme : KalenderTag) : Option Wertung :=
   if Datum.lt eintragung.1 ⟨2006, 5, 20⟩ then none
   else (bekanntmachungstag10 eintragung.1 (ediktsdatei.map (·.1))).bind fun b =>
-    if Datum.lt annahme.1 b then none
+    if Datum.lt annahme.1 b || (match v with | .beendet e => Datum.lt e.1 b | _ => false) then none
     else
       let bis := fun (d : Datum) => (GmbHG.Kapitalherabsetzung54.rahmenOffen54 .abgb903 .art5 k d.toTag).rechtzeitig annahme.1.toTag
       some (match v with
         | .keines => bis (b.plusMonate 2)
         | .laeuft => .ja
-        | .beendet e => bis (e.1.plusMonate 1))
+        | .beendet e => if bis (e.1.plusMonate 1) = .nein && bis (b.plusMonate 2) != .nein then .offen else bis (e.1.plusMonate 1))
 
 /-- **§ 9 Abs 1 Satz 5:** Wann ist die Barabfindung fällig? Zwei Monate, nachdem die Annahme angekommen ist.
     * @key p9/abs1/satz5 -/
 def faellig (annahme : KalenderTag) : Datum := annahme.1.plusMonate 2
 
-/-- **§ 9 Abs 1 Satz 5:** Ist die Barabfindung verjährt, wenn am Tag `klage` geklagt wird? Drei Jahre ab der Fälligkeit (Lesart). `hemmungBehauptet`: Es gab etwas, das die Frist anhält oder neu beginnen lässt.
+/-- **§ 9 Abs 1 Satz 5:** Ist die Barabfindung verjährt, wenn am Tag `klage` geklagt wird? Drei Jahre. Das Gesetz sagt nicht, ab wann: Gerechnet wird ab dem Zugang der Annahme und ab der Fälligkeit zwei Monate später; wo das nicht übereinstimmt, ist es `offen`. `hemmungBehauptet`: Es gab etwas, das die Frist anhält oder neu beginnen lässt. Beschluss vor dem 20. Mai 2006, Annahme vor dem Beschluss oder Klage vor der Annahme: kein Ergebnis.
     * @key p9/abs1/satz5 -/
-def verjaehrt (k : Fristkalender) (annahme klage : KalenderTag) (hemmungBehauptet : Bool) : Wertung :=
-  ABGB.VerjaehrungKlage.verjaehrtBeiKlage k (faellig annahme) ((faellig annahme).plusJahre 3) klage.1 hemmungBehauptet
+def verjaehrt (k : Fristkalender) (beschluss annahme klage : KalenderTag) (hemmungBehauptet : Bool) : Option Wertung :=
+  if Datum.lt beschluss.1 ⟨2006, 5, 20⟩ || Datum.lt annahme.1 beschluss.1 || Datum.lt klage.1 annahme.1 then none
+  else
+    let ab := fun (beginn : Datum) => ABGB.VerjaehrungKlage.verjaehrtBeiKlage k beginn (beginn.plusJahre 3) klage.1 hemmungBehauptet
+    some (if ab annahme.1 = ab (faellig annahme) then ab annahme.1 else .offen)
 
 /-- Was außer der Abfindung selbst geschuldet ist. -/
 inductive Nebenpflicht where
@@ -171,8 +175,7 @@ def schuldet : Schuldner → Option Nebenpflicht → Ausgang
     * @key p9/abs2/satz2
     * @key p11/abs1/satz2 -/
 def ueberpruefungBeantragen (beschluss : Datum) (s : Spaltung) (g : Gesellschafter) (angenommen : Option KalenderTag) (antrag : KalenderTag) : Option Ausgang :=
-  if angenommen.any (fun a => Datum.le a.1 antrag.1) then austrittsrecht beschluss s g
-  else if Datum.lt beschluss ⟨2006, 5, 20⟩ then none else some .ausgeschlossen
+  (austrittsrecht beschluss s g).map fun a => if angenommen.any (fun t => Datum.le t.1 antrag.1) then a else .ausgeschlossen
 
 /-- **§ 9 Abs 2 Satz 3 mit § 225e Abs 2 AktG:** Kommt der Antrag rechtzeitig? Ein Monat ab der Bekanntmachung der Eintragung, bei einem fremden Antrag (`andererAntrag`) auch ein Monat ab dessen Bekanntmachung.
     * @key p9/abs2/satz3 -/
@@ -204,7 +207,7 @@ def anfechtbarWegen : Anfechtungsgrund → Ausgang
 /-- **§ 9 Abs 1, § 11 Abs 1:** Wer nicht zustimmt, aber auch nicht widerspricht, kann aussteigen, wenn die Anteile anders verteilt werden. Wechselt nur die Rechtsform, kann er es nicht. Vor der Änderung 2006 gibt es hier kein Ergebnis. -/
 theorem spaltg_widerspruch :
     austrittsrecht ⟨2026, 3, 2⟩ ⟨true, false⟩ ⟨false, false, false, .ja⟩ = some .besteht ∧ austrittsrecht ⟨2026, 3, 2⟩ ⟨false, true⟩ ⟨false, false, false, .ja⟩ = some .ausgeschlossen ∧
-    austrittsrecht ⟨2026, 3, 2⟩ ⟨false, true⟩ ⟨false, true, true, .ja⟩ = some .besteht ∧ austrittsrecht ⟨2026, 3, 2⟩ ⟨true, true⟩ ⟨false, false, false, .ja⟩ = some .besteht ∧
+    austrittsrecht ⟨2026, 3, 2⟩ ⟨false, true⟩ ⟨false, true, true, .ja⟩ = some .besteht ∧ austrittsrecht ⟨2026, 3, 2⟩ ⟨false, true⟩ ⟨true, true, true, .ja⟩ = none ∧ austrittsrecht ⟨2026, 3, 2⟩ ⟨true, true⟩ ⟨false, false, false, .ja⟩ = some .besteht ∧
     austrittsrecht ⟨2006, 5, 20⟩ ⟨true, false⟩ ⟨false, false, false, .ja⟩ = some .besteht ∧ austrittsrecht ⟨2006, 5, 19⟩ ⟨true, false⟩ ⟨false, false, false, .ja⟩ = none := by
   decide
 
@@ -219,14 +222,18 @@ theorem spaltg_austritt :
 theorem spaltg_annahme :
     annahmeRechtzeitig (argKalender .offen) (kt 2026 3 2) none .keines (kt 2026 5 2) = some .ja ∧ annahmeRechtzeitig (argKalender .offen) (kt 2026 3 2) none .keines (kt 2026 5 4) = some .offen ∧ annahmeRechtzeitig (argKalender .offen) (kt 2026 3 2) none .keines (kt 2026 5 5) = some .nein ∧
     annahmeRechtzeitig (argKalender .offen) (kt 2026 3 2) none .laeuft (kt 2026 12 1) = some .ja ∧ annahmeRechtzeitig (argKalender .offen) (kt 2026 3 2) none (.beendet (kt 2027 2 1)) (kt 2027 3 1) = some .ja ∧
-    annahmeRechtzeitig (argKalender .offen) (kt 2026 3 2) none (.beendet (kt 2027 2 1)) (kt 2027 3 2) = some .nein ∧ annahmeRechtzeitig (argKalender .offen) (kt 2026 3 2) none .keines (kt 2026 3 1) = none ∧ annahmeRechtzeitig (argKalender .offen) (kt 2026 3 2) none .keines (kt 2026 3 2) = some .ja ∧
+    annahmeRechtzeitig (argKalender .offen) (kt 2026 3 2) none (.beendet (kt 2027 2 1)) (kt 2027 3 2) = some .nein ∧
+    annahmeRechtzeitig (argKalender .offen) (kt 2026 3 2) none (.beendet (kt 2026 3 16)) (kt 2026 4 16) = some .ja ∧ annahmeRechtzeitig (argKalender .offen) (kt 2026 3 2) none (.beendet (kt 2026 3 16)) (kt 2026 4 17) = some .offen ∧
+    annahmeRechtzeitig (argKalender .offen) (kt 2026 3 2) none (.beendet (kt 2026 3 16)) (kt 2026 5 5) = some .nein ∧ annahmeRechtzeitig (argKalender .offen) (kt 2026 3 2) none (.beendet (kt 2026 3 1)) (kt 2026 3 3) = none ∧ annahmeRechtzeitig (argKalender .offen) (kt 2026 3 2) none (.beendet (kt 2026 3 2)) (kt 2026 4 2) = some .ja ∧ annahmeRechtzeitig (argKalender .offen) (kt 2026 3 2) none .keines (kt 2026 3 1) = none ∧ annahmeRechtzeitig (argKalender .offen) (kt 2026 3 2) none .keines (kt 2026 3 2) = some .ja ∧
     annahmeRechtzeitig (argKalender .offen) (kt 2006 5 19) (some (kt 2006 5 22)) .keines (kt 2006 6 1) = none ∧ annahmeRechtzeitig (argKalender .offen) (kt 2006 5 20) (some (kt 2006 5 22)) .keines (kt 2006 6 1) = some .ja ∧
     annahmeRechtzeitig (argKalender .offen) (kt 2022 11 30) none .keines (kt 2022 12 5) = none := by
   decide +kernel
 
-/-- **§ 9 Abs 1 Satz 5 bis 8:** Kommt die Annahme am 1. April 2026 an, ist am 1. Juni 2026 zu zahlen. Klagen kann man bis 1. Juni 2029, und zwar jede beteiligte Gesellschaft auf den ganzen Betrag. -/
+/-- **§ 9 Abs 1 Satz 5 bis 8:** Kommt die Annahme am 1. April 2026 an, ist am 1. Juni 2026 zu zahlen. Klagen kann man sicher bis Dienstag, 3. April 2029, weil der 1. April der Ostersonntag ist. Nach dem 1. Juni 2029 ist es zu spät. Dazwischen ist es `offen`. Schuldner ist jede beteiligte Gesellschaft für den ganzen Betrag. -/
 theorem spaltg_zahlung :
-    faellig (kt 2026 4 1) = ⟨2026, 6, 1⟩ ∧ verjaehrt (argKalender .offen) (kt 2026 4 1) (kt 2029 6 1) false = .nein ∧ verjaehrt (argKalender .offen) (kt 2026 4 1) (kt 2029 6 2) false = .ja ∧ verjaehrt (argKalender .offen) (kt 2026 4 1) (kt 2029 6 2) true = .offen ∧
+    let zuSpaet := verjaehrt (argKalender .offen) (kt 2026 2 2)
+    faellig (kt 2026 4 1) = ⟨2026, 6, 1⟩ ∧ zuSpaet (kt 2026 4 1) (kt 2029 4 3) false = some .nein ∧ zuSpaet (kt 2026 4 1) (kt 2029 4 4) false = some .offen ∧ zuSpaet (kt 2026 4 1) (kt 2029 6 1) false = some .offen ∧ zuSpaet (kt 2026 4 1) (kt 2029 6 2) false = some .ja ∧ zuSpaet (kt 2026 4 1) (kt 2029 6 2) true = some .offen ∧
+    zuSpaet (kt 2026 2 1) (kt 2026 6 1) false = none ∧ zuSpaet (kt 2026 4 1) (kt 2026 3 31) false = none ∧ zuSpaet (kt 2026 2 2) (kt 2026 2 2) false = some .nein ∧ verjaehrt (argKalender .offen) (kt 2006 5 19) (kt 2006 8 1) (kt 2006 9 1) false = none ∧ verjaehrt (argKalender .offen) (kt 2006 5 20) (kt 2006 8 1) (kt 2006 9 1) false = some .nein ∧
     schuldet .beteiligteGesellschaft none = .besteht ∧ schuldet .erwerber none = .nichtGeregelt ∧ schuldet .erwerber (some .uebertragungskosten) = .besteht ∧ schuldet .beteiligteGesellschaft (some .uebertragungskosten) = .nichtGeregelt ∧
     schuldet .beteiligteGesellschaft (some .sicherheit) = .offen ∧ schuldet .erwerber (some .sicherheit) = .offen := by
   decide +kernel
@@ -235,6 +242,7 @@ theorem spaltg_zahlung :
 theorem spaltg_ueberpruefung :
     ueberpruefungBeantragen ⟨2026, 2, 2⟩ ⟨true, false⟩ ⟨false, false, false, .ja⟩ (some (kt 2026 3 30)) (kt 2026 3 30) = some .besteht ∧ ueberpruefungBeantragen ⟨2026, 2, 2⟩ ⟨true, false⟩ ⟨false, false, false, .ja⟩ (some (kt 2026 3 31)) (kt 2026 3 30) = some .ausgeschlossen ∧
     ueberpruefungBeantragen ⟨2026, 2, 2⟩ ⟨true, false⟩ ⟨false, false, false, .ja⟩ none (kt 2026 3 30) = some .ausgeschlossen ∧ ueberpruefungBeantragen ⟨2026, 2, 2⟩ ⟨false, true⟩ ⟨false, false, false, .ja⟩ (some (kt 2026 3 30)) (kt 2026 3 30) = some .ausgeschlossen ∧
+    ueberpruefungBeantragen ⟨2026, 2, 2⟩ ⟨true, true⟩ ⟨false, false, false, .ja⟩ (some (kt 2026 3 30)) (kt 2026 3 30) = some .besteht ∧
     ueberpruefungBeantragen ⟨2006, 5, 19⟩ ⟨true, false⟩ ⟨false, false, false, .ja⟩ none (kt 2026 3 30) = none ∧ ueberpruefungBeantragen ⟨2006, 5, 20⟩ ⟨true, false⟩ ⟨false, false, false, .ja⟩ none (kt 2026 3 30) = some .ausgeschlossen ∧
     ueberpruefungRechtzeitig (argKalender .offen) (kt 2026 3 2) none none true (kt 2026 4 2) (kt 2026 4 2) true = some .ja ∧ ueberpruefungRechtzeitig (argKalender .offen) (kt 2026 3 2) none none true (kt 2026 4 2) (kt 2026 4 7) true = some .offen ∧ ueberpruefungRechtzeitig (argKalender .offen) (kt 2026 3 2) none none true (kt 2026 4 2) (kt 2026 4 7) false = some .nein ∧
     ueberpruefungRechtzeitig (argKalender .offen) (kt 2026 3 2) none (some (kt 2026 5 4)) true (kt 2026 6 2) (kt 2026 6 2) true = some .ja ∧ ueberpruefungRechtzeitig (argKalender .offen) (kt 2026 3 2) none (some (kt 2026 5 4)) false (kt 2026 6 2) (kt 2026 6 2) true = some .offen ∧

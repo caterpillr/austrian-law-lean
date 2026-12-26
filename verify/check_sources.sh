@@ -218,12 +218,17 @@ selbsttest test_pflichtexemplare.py
 # Tage der Seite Feiertage gegen die Module.
 selbsttest test_feiertage.py
 selbsttest test_uebersicht_altersgrenzen.py
+selbsttest test_uebersicht_draussen.py
 selbsttest test_uebersicht_aufbewahrung.py
 selbsttest test_uebersicht_hunde.py
 selbsttest test_uebersicht_jugendschutz.py
+selbsttest test_uebersicht_meldepflichten.py
 selbsttest test_uebersicht_fristen.py
 selbsttest test_uebersicht_jagd-fischerei.py
 selbsttest test_uebersicht_bestattung.py
+selbsttest test_uebersicht_abgaben.py
+selbsttest test_uebersicht_betraege.py
+selbsttest test_uebersicht_wahlen.py
 #    Rechtsprechung als Tabelle in der API-Dokumentation und Detailseiten rechtsprechung/ (tools/rechtsprechung_seite.py): Parser, Ersetzung, Querverweise.
 selbsttest test_rechtsprechung.py
 # 11. Freiwillige Aufgaben und Hall of Fame (offline, kein GitHub-Zugriff).

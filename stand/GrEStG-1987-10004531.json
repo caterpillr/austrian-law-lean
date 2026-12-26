@@ -20,7 +20,8 @@
         "AustrianLawLean/GrEStG/Anteile.lean",
         "AustrianLawLean/GrEStG/Mehrfacherwerb.lean",
         "AustrianLawLean/GrEStG/Steuer.lean",
-        "AustrianLawLean/GrEStG/Verwertungsbefugnis.lean"
+        "AustrianLawLean/GrEStG/Verwertungsbefugnis.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ],
       "notiz": "nur Abs 1 Z 1 und 2 zitiert",
       "historisch": [

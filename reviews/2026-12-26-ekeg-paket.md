@@ -9,6 +9,9 @@ Branch `ekeg-paket`. Kein Mensch hat die rechtliche Richtigkeit geprüft. Bisher
 * `EKEG/Eigenkapitalersatz.lean`: ergänzt um § 2 Abs 3 und § 3 Abs 3, Schlüssel je Satz. Kein bisheriges Ergebnis geändert.
 * `Fragen/Gesellschafterdarlehen.lean`: 4 Fragen.
 
+* `UmwG/Umwandlung.lean`: `abfindungVerjaehrt` rechnet mit dem letzten Zahltag wie das GesAusG. `letzterZahltag` steht jetzt dort, `GesAusG/Abfindung.lean` ruft es auf. Ein veröffentlichtes Ergebnis ändert sich (Zeile in `CORRECTIONS.md`).
+* `site/fehler/ekeg-12-z-1-beteiligungsfondsgesetz.md`: § 12 Z 1 nennt ein 2013 aufgehobenes Gesetz.
+
 ## Wort für Wort mit dem Text verglichen
 
 | Funktion | Stelle | Tragende Worte |
@@ -32,6 +35,8 @@ Branch `ekeg-paket`. Kein Mensch hat die rechtliche Richtigkeit geprüft. Bisher
 * **§ 15 Abs 3 nach der Sanierung:** Der Wortlaut macht keine Einschränkung, die Erläuterungen sprechen von Zahlung in der Krise. Ebenso als Sicht.
 * **§ 8 Z 2:** Wie mittelbare Anteile zu rechnen sind, sagt das Gesetz nicht (Eingabe).
 
+* **§ 13 bei Sicherheiten:** Das Gesetz sagt nicht ausdrücklich, dass auch die Bürgschaft geschützt ist. Das Modell nimmt es an, weil § 15 nach einem gedachten Kredit fragt.
+
 ## Gesucht
 
 Rechtssätze nach Norm zu §§ 1 bis 19 (Justiz, VwGH, VfGH), abgefragt am 26. Dezember 2026: 12 der Justiz, einer des VwGH. Materialien: 124 BlgNR XXII. GP, S. 15 bis 21 (gescannt, von einem KI-Agenten als Bild gelesen).
@@ -52,3 +57,5 @@ Mutationen (`tools/mutiere.py -j 1`):
 | `EKEG/Eigenkapitalersatz.lean`, zwei neue Funktionen | 6 | 6 | 0 |
 
 Ein Überlebender war echt: Für die 33 Prozent in `mittelbarErfasst` fehlte ein Beispiel knapp unter der Grenze (327 von 1000). Es ist ergänzt, die Funktion danach neu geprüft. Die anderen zwölf vertauschen nur die Reihenfolge eines ‚und‘ oder ‚oder‘; das Ergebnis bleibt gleich.
+
+Danach geändert und eigens geprüft: `kreditTreuhaenderErfasst` (2 gültig, 1 getötet), `ersetzendeSicherheit` mit `privileg` (4 gültig, 3 getötet), `abfindungVerjaehrt` und `letzterZahltag` in `UmwG/Umwandlung.lean` (13 von 13 getötet). Die zwei Überlebenden vertauschen die Seiten eines ‚oder‘ und eines ‚und‘. `lake build --wfail` für `EKEG/`, `GesAusG/Abfindung`, `UmwG/Errichtung`, `UmwG/Ablauf`, `Faelle.Umgruendung` und die Fragen zu Gesellschafterausschluss, Gesellschafterdarlehen, Umgründung und Spaltung: Exit 0.

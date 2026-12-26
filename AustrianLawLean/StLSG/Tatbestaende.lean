@@ -217,7 +217,6 @@ für die Ungebührlichkeit ein objektiver Maßstab.
 @key 20000211/p1/abs1
 
 @nicht-modelliert 20000211/p1/abs2: Ermächtigung der Gemeinde zu einem Alkoholverbot durch Verordnung; Verordnungen sind nicht modelliert
-@nicht-modelliert 20000211/p1/abs3: Ermächtigung der Gemeinde zu einem Zeltverbot durch Verordnung; Verordnungen sind nicht modelliert
 @nicht-modelliert 20000211/p1/abs4: Entfernung von Zelten durch die Gemeinde (Vollstreckung), kein Tatbestand; nicht modelliert -/
 def laerm (tat : Datum) (stoerend ungebuehrlich : Wertung) : Option Wertung := seit giltAb2014 tat (und stoerend ungebuehrlich)
 
@@ -295,5 +294,11 @@ example : sozialeLeistungZulaessig true .ja true 24 6 = .ja ∧ sozialeLeistungZ
     sozialeLeistungZulaessig true .ja true 24 7 = .nein ∧ sozialeLeistungZulaessig true .ja false 4 2 = .nein ∧
     sozialeLeistungZulaessig false .ja true 4 2 = .nein ∧ sozialeLeistungZulaessig true .offen true 4 2 = .offen ∧
     jugendFolge .vollstaendigErbracht = .einstellung := by decide
+
+/-- § 3a Abs 3: Die Gemeinde kann durch Verordnung weiteres Betteln an bestimmten öffentlichen Orten untersagen. -/
+def gemeindeDarfBettelnBeschraenken : Bool := true
+
+/-- Eine Lärmverordnung der Gemeinde kommt im § 1 nicht vor. -/
+def gemeindeDarfLaermBeschraenken : Bool := false
 
 end AustrianLawLean.StLSG.Tatbestaende

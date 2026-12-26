@@ -1,4 +1,5 @@
 import AustrianLawLean.GemeindeWahl.Gemeinsam
+import AustrianLawLean.Wahlen.Waehler
 
 /-!
 # Salzburger Gemeindewahlordnung 1998: Aktives Wahlrecht, Wählbarkeit und Größe der Gemeindevertretung (§§ 5, 19, 21, 36 SGWO)
@@ -33,6 +34,9 @@ Zitate:
   Jahr übersteigenden Freiheitsstrafe verurteilt wurde oder 3. zu einer sechs Monate übersteigenden Freiheitsstrafe verurteilt
   wurde, sofern diese Verurteilung auch oder ausschließlich wegen §§ 304 bis 307b StGB erfolgt ist.“
 * **§ 36 Abs 2 SGWO:** „Voraussetzung für die Wählbarkeit als Bürgermeister ist ferner die österreichische Staatsbürgerschaft.“
+* **§ 2 Abs 2 SGWO:** „Die Bürgermeister werden außer in den Fällen der §§ 3 Abs. 3 lit. b, 37 Abs. 7, 78 Abs. 5 und 79 Abs. 6 und 8 von der Gesamtheit der Wahlberechtigten jeder Gemeinde aufgrund des gleichen, unmittelbaren, persönlichen, geheimen und freien Mehrheitswahlrechtes gewählt.“
+* **§ 22 Abs 3 Salzburger Gemeindeordnung 2019 (`LSB40023437`):** „Die Gemeindevertretung wird nach Maßgabe der Bestimmungen eines besonderen Gesetzes (Salzburger Gemeindewahlordnung 1998) für eine Amtsperiode von jeweils fünf Jahren gewählt.“
+* **§ 94 Abs 1 SGWO (`LSB40027496`):** „Die §§ 2 bis 92 sind mit folgenden Ausnahmen auch auf die Wahl der Mitglieder des Gemeinderates und des Bürgermeisters der Landeshauptstadt Salzburg anzuwenden.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -197,5 +201,16 @@ example : wahlberechtigt beispielWaehlbar ⟨2023, 11, 30⟩ = .offen ∧ wahlbe
     waehlbar beispielWaehlbar ⟨2023, 11, 30⟩ = .offen ∧ waehlbar beispielWaehlbar ⟨2023, 12, 1⟩ = .ja ∧
     waehlbarAlsBuergermeister { beispielWaehlbar with staatsangehoerigkeit := .euMitgliedstaat } ⟨2023, 11, 30⟩ = .offen ∧
     waehlbarAlsBuergermeister beispielWaehlbar ⟨2023, 12, 1⟩ = .ja := by decide
+
+/-! ## Wahlperiode und Wahl des Bürgermeisters -/
+
+/-- § 22 Abs 3 Salzburger Gemeindeordnung 2019: Amtsperiode. -/
+def wahlperiodeJahre : Nat := 5
+
+/-- § 2 Abs 2 (mit Ausnahmen). -/
+def buergermeisterWahl : AustrianLawLean.Wahlen.Wahlorgan := .volk
+
+/-- **Satz (Periode und Bürgermeister).** -/
+theorem sbg_periode_buergermeister : wahlperiodeJahre = 5 ∧ buergermeisterWahl = .volk := ⟨rfl, rfl⟩
 
 end AustrianLawLean.SbgGWO.Wahlrecht

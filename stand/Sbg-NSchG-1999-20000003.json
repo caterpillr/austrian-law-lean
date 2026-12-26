@@ -47,6 +47,34 @@
       ],
       "notiz": "Fassung seit 1.1.2025: geschützte Lebensräume (Gewässer ab 20 m², Feuchtwiesen über 2 000 m²); in der Fassung vom 1.1.2030 gleich",
       "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. NSchG 1999",
+      "gesetzesnummer": "20000003",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LSB40009039",
+      "hash": "sha256:8a633186d9263555a65cce68c0cc5637a7c7cfe307be5897878ce970c3cd2c90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgNSchG/Baeume.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. NSchG 1999",
+      "gesetzesnummer": "20000003",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40028853",
+      "hash": "sha256:1dd93900afa1dc8ce15cddae3291cf5aae50f1a09dd48319e6b4f260923f9b1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/SbgNSchG/Baeume.lean"
+      ],
+      "land": "Salzburg"
     }
   ]
 }

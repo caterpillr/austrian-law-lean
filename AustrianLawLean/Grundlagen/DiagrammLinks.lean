@@ -58,9 +58,13 @@ def seite (modul : Lean.Name) : String :=
 def docs (modul decl : Lean.Name) : String :=
   seite modul ++ "#" ++ nameText "." decl
 
-/-- Die Adresse des Textes einer Bestimmung im RIS aus ihrer Dokumentnummer (`NOR…`). -/
+/-- Die Anwendung des RIS zu einer Dokumentnummer: Landesnormen beginnen mit `L` (`LWI…`, `LNO…`), Bundesnormen mit `NOR`. -/
+def risAnwendung (nor : String) : String :=
+  if nor.toList.head? == some 'L' then "Landesnormen" else "Bundesnormen"
+
+/-- Die Adresse des Textes einer Bestimmung im RIS aus ihrer Dokumentnummer (`NOR…`, für Landesrecht `L…`). -/
 def risUrl (nor : String) : String :=
-  "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/" ++ nor ++ "/" ++ nor ++ ".html"
+  "https://www.ris.bka.gv.at/Dokumente/" ++ risAnwendung nor ++ "/" ++ nor ++ "/" ++ nor ++ ".html"
 
 /-- Der Link ins RIS zu einer Dokumentnummer; ist sie leer (keine Bestimmung des Gesetzes, etwa ein Verfahrensschritt ohne eigene Norm), gibt es keinen. -/
 def risOderLeer (nor : String) : String :=

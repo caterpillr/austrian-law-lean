@@ -32,6 +32,34 @@
         "AustrianLawLean/KtnLSiG/Hundehaltung.lean"
       ],
       "land": "Kärnten"
+    },
+    {
+      "kurz": "K-LSiG",
+      "gesetzesnummer": "10000064",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT12000493",
+      "hash": "sha256:4ed3d31b6a3b162acc9847eefa480a9e2b19a83ed6b757e92ecd0cdea70ba696",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnLSiG/Draussen.lean"
+      ]
+    },
+    {
+      "kurz": "K-LSiG",
+      "gesetzesnummer": "10000064",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LKT40009448",
+      "hash": "sha256:6d50011c68dfbafcf7bbb1f652aa8af74247686b4accf7fd0811c046d8f96031",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnLSiG/Draussen.lean"
+      ]
     }
   ]
 }

@@ -19,6 +19,20 @@
       ],
       "notiz": "Markt- und Stadterhebung (Gruppe markt-stadterhebung): § 13 Abs 1 Stadt, Abs 2 Marktgemeinde",
       "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. GG",
+      "gesetzesnummer": "20000047",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LVB40000667",
+      "hash": "sha256:43515bbd8d501482e3900a9cc36ac104ddf860b15907df1d2848fd879e86c7d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgGWG/Wahlrecht.lean"
+      ]
     }
   ]
 }
