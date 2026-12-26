@@ -655,13 +655,18 @@ import AustrianLawLean.BAO.Abgabentermine
 import AustrianLawLean.BAO.Anbringenweg
 import AustrianLawLean.BAO.Anzeigen
 import AustrianLawLean.BAO.AufzeichnungenUndKasse
+import AustrianLawLean.BAO.Befangenheit76
 import AustrianLawLean.BAO.Beschwerde
+import AustrianLawLean.BAO.Datenschutz48e
 import AustrianLawLean.BAO.ErhebungUndNachweise
 import AustrianLawLean.BAO.ErmessenUndZurechnung20
 import AustrianLawLean.BAO.Fristen
+import AustrianLawLean.BAO.Geheimhaltung48a
 import AustrianLawLean.BAO.GeltungUndEntstehung2
 import AustrianLawLean.BAO.Gemeinnuetzigkeit34
 import AustrianLawLean.BAO.GesamtschuldUndHaftung6
+import AustrianLawLean.BAO.Geschaeftsbetrieb45
+import AustrianLawLean.BAO.Geschaeftsfuehrung42
 import AustrianLawLean.BAO.GewerbeUndBetriebsstaette28
 import AustrianLawLean.BAO.HaftungUndNachfolge12
 import AustrianLawLean.BAO.Saeumnis
@@ -669,10 +674,12 @@ import AustrianLawLean.BAO.Satzung41
 import AustrianLawLean.BAO.Schenkungsmeldung
 import AustrianLawLean.BAO.SelbstberechneteAbgaben
 import AustrianLawLean.BAO.Verjaehrung
+import AustrianLawLean.BAO.Vertretung80
 import AustrianLawLean.BAO.Verwaltungskostenbeitrag
 import AustrianLawLean.BAO.Wiederaufnahme
 import AustrianLawLean.BAO.WohnsitzUndSitz26
 import AustrianLawLean.BAO.Zahlungsfolgen
+import AustrianLawLean.BAO.Zustaendigkeit49
 import AustrianLawLean.Bauordnung
 import AustrianLawLean.Bauordnung.EinfriedungPhotovoltaikMonoton
 import AustrianLawLean.Bauordnung.GartenhausGrenzen
@@ -748,6 +755,7 @@ import AustrianLawLean.BgldGO.Gemeinderat
 import AustrianLawLean.BgldGO.Haushalt
 import AustrianLawLean.BgldGO.Sitzung
 import AustrianLawLean.BgldGO.Volksrechte
+import AustrianLawLean.BgldGO.Vorstand
 import AustrianLawLean.BgldGWO.Wahlrecht
 import AustrianLawLean.BgldGWO.Wahlvorschlag
 import AustrianLawLean.BgldJagdG.Grund
@@ -1757,6 +1765,7 @@ import AustrianLawLean.Fragen.Behinderung
 import AustrianLawLean.Fragen.BeitragsgrundlageAllaussagen
 import AustrianLawLean.Fragen.Bemessung
 import AustrianLawLean.Fragen.Bergfuehrer
+import AustrianLawLean.Fragen.BergsportSalzburg
 import AustrianLawLean.Fragen.BergwanderSchulen
 import AustrianLawLean.Fragen.Berufsreifepruefung
 import AustrianLawLean.Fragen.BerufsreifepruefungAnerkennung
@@ -1881,6 +1890,7 @@ import AustrianLawLean.Fragen.Gemeinderat
 import AustrianLawLean.Fragen.GemeindeSitzung
 import AustrianLawLean.Fragen.GemeindeVertragsbedienstete
 import AustrianLawLean.Fragen.GemeindeVolksrechte
+import AustrianLawLean.Fragen.Gemeindevorstand
 import AustrianLawLean.Fragen.Gemeindewahl
 import AustrianLawLean.Fragen.GemischterZweck
 import AustrianLawLean.Fragen.Genossenschaften
@@ -2219,6 +2229,7 @@ import AustrianLawLean.Fragen.VeranstaltungenTirolVorarlberg
 import AustrianLawLean.Fragen.Verband
 import AustrianLawLean.Fragen.Verbrechensopfer
 import AustrianLawLean.Fragen.VerbrechensopferAntrag
+import AustrianLawLean.Fragen.VereinsbetriebUndSteuervertretung
 import AustrianLawLean.Fragen.VergabeGebuehren
 import AustrianLawLean.Fragen.Vergnuegungssteuer
 import AustrianLawLean.Fragen.Verjaehrungsfristen
@@ -3136,6 +3147,7 @@ import AustrianLawLean.KtnAG.Sicherheitspruefung
 import AustrianLawLean.KtnAGO.Gemeinderat
 import AustrianLawLean.KtnAGO.Sitzung
 import AustrianLawLean.KtnAGO.Volksrechte
+import AustrianLawLean.KtnAGO.Vorstand
 import AustrianLawLean.KtnBiWG.Bienenstand
 import AustrianLawLean.KtnBiWG.Strafen
 import AustrianLawLean.KtnBiWG.Wanderung
@@ -3504,6 +3516,7 @@ import AustrianLawLean.NOeGO.Gemeinderat
 import AustrianLawLean.NOeGO.Haushalt
 import AustrianLawLean.NOeGO.Sitzung
 import AustrianLawLean.NOeGO.Volksrechte
+import AustrianLawLean.NOeGO.Vorstand
 import AustrianLawLean.NOeGRWO.Wahlrecht
 import AustrianLawLean.NoeGVG.Genehmigung
 import AustrianLawLean.NoeGVG.Verfahren
@@ -3600,6 +3613,7 @@ import AustrianLawLean.OoeGO.Gemeinderat
 import AustrianLawLean.OoeGO.Haushalt
 import AustrianLawLean.OoeGO.Sitzung
 import AustrianLawLean.OoeGO.Volksrechte
+import AustrianLawLean.OoeGO.Vorstand
 import AustrianLawLean.OoeGVG.Genehmigung
 import AustrianLawLean.OoeGVG.Verfahren
 import AustrianLawLean.OoeHHG.Hundehaltung
@@ -3810,8 +3824,12 @@ import AustrianLawLean.RichtWG.Richtwert
 import AustrianLawLean.RUG.Religionsunterricht
 import AustrianLawLean.Rundfunkabgabe
 import AustrianLawLean.SbgBauPolG.Querschnitt
+import AustrianLawLean.SbgBSFG.Ausbildung
 import AustrianLawLean.SbgBSFG.Befugnis
 import AustrianLawLean.SbgBSFG.Bergfuehrer
+import AustrianLawLean.SbgBSFG.Pflichten
+import AustrianLawLean.SbgBSFG.Umfang
+import AustrianLawLean.SbgBSFG.Verband
 import AustrianLawLean.SbgCampG.Ausserhalb
 import AustrianLawLean.SbgCampG.Begriff
 import AustrianLawLean.SbgCampG.Stellplatz
@@ -3824,6 +3842,7 @@ import AustrianLawLean.SbgFwG.Mitglieder
 import AustrianLawLean.SbgGO.Gemeinderat
 import AustrianLawLean.SbgGO.Sitzung
 import AustrianLawLean.SbgGO.Volksrechte
+import AustrianLawLean.SbgGO.Vorstand
 import AustrianLawLean.SbgGVBG.Dienstverhaeltnis
 import AustrianLawLean.SbgGVBG.Ende
 import AustrianLawLean.SbgGVBG.Entgeltfortzahlung
@@ -4155,6 +4174,7 @@ import AustrianLawLean.StmkFwG.Pflichten
 import AustrianLawLean.StmkGO.Gemeinderat
 import AustrianLawLean.StmkGO.Haushalt
 import AustrianLawLean.StmkGO.Sitzung
+import AustrianLawLean.StmkGO.Vorstand
 import AustrianLawLean.StmkGVBG.Dienstverhaeltnis
 import AustrianLawLean.StmkGVBG.Ende
 import AustrianLawLean.StmkGVBG.Entgeltfortzahlung
@@ -4513,6 +4533,7 @@ import AustrianLawLean.TirFischG.Versagung
 import AustrianLawLean.TirGO.Gemeinderat
 import AustrianLawLean.TirGO.Sitzung
 import AustrianLawLean.TirGO.Volksrechte
+import AustrianLawLean.TirGO.Vorstand
 import AustrianLawLean.TirGSDG.Bestattung
 import AustrianLawLean.TirGVBG.Arbeitszeit
 import AustrianLawLean.TirGVBG.Ausscheiden
