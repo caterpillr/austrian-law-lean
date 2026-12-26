@@ -375,8 +375,8 @@ theorem fund_geschaedigt :
 /-- Private Unfallversicherung: Den Unfall unverzüglich melden; Geld für bleibende Schäden meist binnen 15 Monaten verlangen, je nach Vertrag (VersVG § 182 mit § 33). -/
 theorem fund_unfall :
     VersVG.Anzeige.anzeigeFrist = .unverzueglich ∧ VersVG.Unfall.meldepflichtiger false = .kunde ∧ VersVG.Unfall.meldepflichtiger true = .dritter ∧
-    VersVG.UnfallInvaliditaet.rechtzeitigVerlangt ⟨⟨2025, 6, 1⟩, 15, ⟨2026, 9, 1⟩, false, false, false, false⟩ = .ja ∧
-    VersVG.UnfallInvaliditaet.rechtzeitigVerlangt ⟨⟨2025, 6, 1⟩, 15, ⟨2026, 9, 2⟩, false, false, false, false⟩ = .nein := by decide +kernel
+    VersVG.UnfallInvaliditaet.rechtzeitigVerlangt ⟨⟨2025, 6, 1⟩, 15, ⟨2026, 9, 1⟩, false, false, false, false⟩ = some .ja ∧
+    VersVG.UnfallInvaliditaet.rechtzeitigVerlangt ⟨⟨2025, 6, 1⟩, 15, ⟨2026, 9, 2⟩, false, false, false, false⟩ = some .nein := by decide +kernel
 
 /-- Reisepass oder Personalausweis verloren oder gestohlen (PassG-DV § 3 Abs 2, § 15). -/
 theorem fund_passverlust :

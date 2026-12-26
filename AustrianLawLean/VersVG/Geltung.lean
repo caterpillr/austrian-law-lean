@@ -8,8 +8,9 @@ import AustrianLawLean.VersVG.KrankenAnpassung
 Fassung: RIS, Versicherungsvertragsgesetz (Gesetzesnummer `10001979`), abgefragt am 26. Dezember 2026, CC BY 4.0. § 186 (`NOR12037726`, bis 1994 `NOR12026625`), § 187 (`NOR12026626`), § 189 (`NOR12026628`), § 190 (`NOR12026629`), § 191 (`NOR12026630`), § 191a (`NOR12026631`), § 191b (`NOR12039292`, 1994 bis 1996 `NOR12037803`, davor `NOR12037727`), § 191c (`NOR40279618`), § 191d (`NOR40279619`), § 192 (`NOR12026632`), Anlage A (`NOR40244233`, 2019 bis Juni 2022 `NOR40204679`). Aufgehoben: § 188 (`NOR12026627`, bis 11. Juni 2003).
 
 * **Fast alle privaten Versicherungen** fallen unter das Gesetz. Ausgenommen sind die Seeversicherung und Verträge, mit denen sich Versicherer selbst versichern.
-* **Schutz des Kunden:** Von vielen Regeln darf der Vertrag nicht zum Nachteil des Kunden abweichen. Das gilt nicht für den Transport von Gütern, die Kreditversicherung, Kursverluste und Rahmenverträge, bei denen einzelne Waren oder Geschäfte später gemeldet werden.
+* **Schutz des Kunden:** Von vielen Regeln darf der Vertrag nicht zum Nachteil des Kunden abweichen. Das gilt nicht für den Transport von Gütern, die Kreditversicherung, Kursverluste und Rahmenverträge, bei denen einzelne Waren oder Geschäfte später gemeldet werden. Ob es für Waren im Lager gilt, die nebenbei transportiert werden, ist nicht entschieden.
 * **Alter Vertrag, altes Recht:** Viele neue Regeln gelten nur für Verträge ab einem bestimmten Tag. Andere hängen am Tag einer Erklärung, eines Verzugs oder eines Insolvenzverfahrens.
+* **Alter Vertrag, neuer Schutz:** Die Regeln zum Schutz von Menschen mit Behinderung gelten auch für alte Verträge, wenn der Versicherer sie seit 2013 ändert oder kündigt. Wer seit 2019 von einer alten Lebensversicherung zurücktritt, bekommt sein Geld nach den neuen Regeln zurück.
 * **Sehr alte lange Verträge:** Verbraucher können Verträge aus der Zeit vor April 1994 mit einer Frist von sechs Monaten zum Ende jeder Versicherungsperiode kündigen, wenn sie für mehr als drei Jahre abgeschlossen wurden.
 
 ## Rechtsprechung
@@ -20,7 +21,7 @@ Abfrage wie in `VersVG.Unfall`.
 
 * **OGH RS0128578** (`ECLI:AT:OGH0002:2012:RS0128578`): In der Kreditversicherung darf der Vertrag von § 6 Abs 1 bis 3 (Folgen verletzter Pflichten) abweichen. Das Gesetz gilt aber weiter, solange der Vertrag nichts anderes sagt (**OGH 7 Ob 158/12d** (`ECLI:AT:OGH0002:2012:0070OB00158.12D.1128.000`)).
 * **OGH RS0080424** (`ECLI:AT:OGH0002:1984:RS0080424`): Bei der laufenden Versicherung entstehen aus einem Vertrag »unbestimmt viele Haftungsverhältnisse«. Dort darf der Vertrag auch bei den Folgen unbezahlter Prämien abweichen. **OGH RS0080996** (`ECLI:AT:OGH0002:1979:RS0080996`): Die Speditionsversicherung ist ein Beispiel.
-* **Deutscher Bundesgerichtshof, im RIS als RS0103682** (`ECLI:AT:AUSL000:1971:RS0103682`): Deckt der Vertrag auch »alle Risiken im ruhenden Zustand der Güter«, etwa im Lager eines Juweliers, gilt die Ausnahme für den Transport nicht. Österreichische Entscheidungen dazu fanden sich nicht.
+* **Deutscher Bundesgerichtshof, im RIS als RS0103682** (`ECLI:AT:AUSL000:1971:RS0103682`): Deckt der Vertrag auch »alle Risiken im ruhenden Zustand der Güter«, etwa im Lager eines Juweliers, gilt die Ausnahme für den Transport nicht. Österreichische Entscheidungen dazu fanden sich nicht, das Modell gibt `offen`.
 
 *Alte und neue Fassungen*
 
@@ -36,8 +37,10 @@ Abfrage wie in `VersVG.Unfall`.
 
 ## Auslegung
 
+* **Güter mit Lagerung (§ 187 Abs 1):** Das Gesetz nimmt die Transportversicherung von Gütern aus und sagt nichts über das Lager. Der Fall ist `offen`.
 * **Tag des Inkrafttretens:** § 191c Abs 11, 12 und 16 erfassen, was „nach diesem Zeitpunkt“ geschieht. Meint das den Beginn des Tages, gehört er dazu, meint es den Tag, nicht: `offen`.
 * **Neue Regeln ohne eigene Übergangsregel:** Für Verträge von früher schweigt das Gesetz. Nach RS0008745 gilt bei einem Dauerrechtsverhältnis neues Recht für das, was danach geschieht. Dass das auch hier gilt, ist eine Folgerung. Für die Regeln von 1995 zählt § 191b Abs 2 selbst auf, was für alte Verträge nicht gilt.
+* **Ende des ersten § 5a (1997):** Bis dahin mussten bestimmte Urkunden die Anschrift des Versicherers nennen. Für alte Verträge schweigt das Gesetz auch hier. Im Modell zählt der Tag der Urkunde.
 * **Was schon geschehen ist,** etwa ein Unfall oder eine Erklärung vor dem Stichtag, bleibt beim alten Recht.
 * **Alte Verträge kündigen (§ 191b Abs 3):** Der Satz verweist auf § 8 Abs 3. Das Modell verlangt deshalb auch hier einen Verbraucher und eine Dauer von mehr als drei Jahren. Kam die Kündigung kurz vor dem letzten Tag und liegt dort ein freier Tag, ist es `offen`, wie bei § 8 Abs 3.
 * **Neues Muster vor August 2022:** Für diese Verträge nennt das Gesetz nur das alte. Ob auch das neue genügt, ist `offen`.
@@ -55,15 +58,14 @@ Das Gesetz gilt seit 6. April 1959. Die Tabelle umfasst alle Novellen, für die 
 * @nicht-modelliert p192/t1/satz1: Zuständig ist das Justizministerium, im Einvernehmen mit dem Finanzministerium.
 * @nicht-modelliert p191b/abs5: Übergang bei der Gruppenversicherung, siehe `VersVG.KrankenAnpassung.alterFuerPraemie`.
 * @nicht-modelliert p191c/abs22/satz2: Ende der §§ 5b und 165a; sie gelten für ältere Verträge weiter (`VersVG.RuecktrittAlt`, `VersVG.RuecktrittLeben`).
-* @nicht-modelliert p191c/abs23: Folgen eines späten Rücktritts, siehe `VersVG.RuecktrittLeben`.
-* @nicht-modelliert p191c/abs24/satz3: ebenso.
+* @nicht-modelliert p191c/abs24/satz3: Der Rückkaufswert ist nach so einem Rücktritt nicht maßgeblich, siehe `VersVG.RuecktrittLeben`.
 * @nicht-modelliert p191c/abs19/satz2: Ende einzelner Vorschriften mit 30. September 2018.
 * @nicht-modelliert p188: Kleine Vereine und Versicherungen mit kleinen Beträgen: Die Aufsicht konnte bis Juni 2003 abweichende Bedingungen erlauben. Aufgehoben.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 186, 187, 191 bis 191c VersVG, Anlage A (Seeversicherung und Rückversicherung, freie Klauseln, Übergangsrecht seit 1994, Kündigung alter Verträge, Muster der Belehrung), OGH RS0128578, RS0080424, RS0008745, RS0086389, RS0112255 | `versvg_geltung_zweig`, `versvg_geltung_frei`, `versvg_geltung_beginn`, `versvg_geltung_1995`, `versvg_geltung_vertrag`, `versvg_geltung_zweifel`, `versvg_geltung_sofort`, `versvg_geltung_altvertrag`, `versvg_geltung_nachzahlung`, `versvg_geltung_krankenklausel`, `versvg_geltung_muster`
+-- Modultabelle: §§ 186, 187, 191 bis 191c VersVG, Anlage A (Seeversicherung und Rückversicherung, freie Klauseln, Übergangsrecht seit 1994, Kündigung alter Verträge, Muster der Belehrung), OGH RS0128578, RS0080424, RS0008745, RS0086389, RS0112255 | `versvg_geltung_zweig`, `versvg_geltung_frei`, `versvg_geltung_beginn`, `versvg_geltung_1995`, `versvg_geltung_vertrag`, `versvg_geltung_alte_vertraege`, `versvg_geltung_zweifel`, `versvg_geltung_sofort`, `versvg_geltung_altvertrag`, `versvg_geltung_nachzahlung`, `versvg_geltung_krankenklausel`, `versvg_geltung_muster`
 
 namespace AustrianLawLean.VersVG.Geltung
 
@@ -100,14 +102,15 @@ inductive Zweig where
 * @key p186/t1/satz1 -/
 def anwendbar (z : Zweig) : Bool := z ≠ .see && z ≠ .rueck
 
-/-- **§ 187, für Güter mit Lagerung nach dem BGH (RS0103682):** Gelten die Verbote, zum Nachteil des Kunden abzuweichen, hier nicht? Andere Gesetze, etwa § 879 ABGB, schützen auch dann.
+/-- **§ 187:** Gelten die Verbote, zum Nachteil des Kunden abzuweichen, hier nicht? `ja`: Die Klausel ist von ihnen frei. Umfasst der Vertrag auch das Lager, ist es `offen`. Andere Gesetze, etwa § 879 ABGB, schützen auch dann.
 
 * @key p187/abs1
 * @key p187/abs2 -/
-def klauselnFrei (z : Zweig) : Bool :=
+def klauselnFrei (z : Zweig) : Wertung :=
   match z with
-  | .sonst | .gueterUndLager => false
-  | _ => true
+  | .sonst => .nein
+  | .gueterUndLager => .offen
+  | _ => .ja
 
 /-- **§ 191:** Der erste Tag des Gesetzes, drei Monate nach der Kundmachung.
 
@@ -120,6 +123,8 @@ def ersterTag (kundmachung : Datum) : Datum := (kundmachung.plusMonate 3).folget
 inductive Woran where
   /-- Der Tag des Vertrags oder der Vereinbarung. -/
   | vertrag
+  /-- Der Tag des Vertrags, seiner Änderung oder seiner Kündigung, je nachdem, worum es geht. -/
+  | vertragAenderungKuendigung
   /-- Der Tag des Ereignisses, das zu beurteilen ist; ältere Verträge sind mit erfasst. -/
   | ereignis
   /-- Der Tag, an dem eine Erklärung abgegeben wurde. -/
@@ -160,7 +165,7 @@ inductive Regel where
   | krankenNeu
   /-- Krankenversicherung: Zusage der Kosten (§ 178c). -/
   | kostenzusage
-  /-- Krankenversicherung 1994: alles andere (§§ 178a bis 178n). -/
+  /-- Krankenversicherung 1994: alles andere (§§ 178a bis 178n), ohne den Wechsel aus der Gruppe (§ 178m), für den § 191b Abs 5 gilt. -/
   | krankenUebrige
   /-- Zahnversicherung (§ 178i Abs 2). -/
   | zahn
@@ -168,6 +173,8 @@ inductive Regel where
   | zusage1996
   /-- 1997: Rücktritt (§§ 5b, 165a). -/
   | ruecktritt1997
+  /-- 1997: Ende des ersten § 5a (Anschrift des Versicherers in den Urkunden). -/
+  | ende5a1997
   /-- 2000: Gesundheitsdaten (§ 11a). -/
   | daten2000
   /-- September 2001: Prämienerhöhung in der Krankenversicherung (§ 178g). -/
@@ -192,7 +199,7 @@ inductive Regel where
   | daten2012
   /-- 21. Dezember 2012: gleiche Prämie für Frauen und Männer (§ 1c). -/
   | geschlecht
-  /-- 2013: Menschen mit Behinderung (§ 1d). -/
+  /-- 2013: Menschen mit Behinderung (§ 1d), auch bei Änderung oder Kündigung älterer Verträge. -/
   | behinderung
   /-- 2013: Gebühren (§ 41b), § 178g Abs 1. -/
   | gebuehren2013
@@ -212,8 +219,12 @@ inductive Regel where
   | zustimmung2018
   /-- Oktober 2018: Vermittler und elektronische Kommunikation (§§ 5a, 43 bis 48). -/
   | vermittler2018
-  /-- 2019: einheitlicher Rücktritt (§§ 5c, 176 Abs 1a). -/
+  /-- 2019: einheitlicher Rücktritt (§ 5c). -/
   | ruecktritt2019
+  /-- 2019: Folgen eines Rücktritts von einer Lebensversicherung (§ 176 Abs 1a, 2), auch bei älteren Verträgen. Bei Verträgen ab 2019 auch § 5c Abs 3 und 5 in der Fassung von 2022. -/
+  | ruecktrittsfolgen2019
+  /-- 2019: §§ 5a Abs 2, 15a Abs 2, 176 Abs 5 und 6, 178 Abs 1. -/
+  | uebrige2019
   /-- Oktober 2026: Rücktritt beim Kauf im Internet oder am Telefon (§ 5c Abs 7). -/
   | fernabsatz2026
   deriving DecidableEq, Repr
@@ -244,6 +255,8 @@ structure Uebergang where
 * @key p191c/abs22/satz1
 * @key p191c/abs22/satz3
 * @key p191c/abs22/satz4
+* @key p191c/abs23
+* @key p191c/abs24/satz1
 * @key p191c/abs25 -/
 def uebergang : Regel → Uebergang
   | .ewr => ⟨⟨1994, 1, 1⟩, .vertrag, false⟩
@@ -260,6 +273,7 @@ def uebergang : Regel → Uebergang
   | .krankenUebrige => ⟨⟨1994, 9, 1⟩, .ereignis, false⟩
   | .zusage1996 => ⟨⟨1996, 9, 1⟩, .ereignis, false⟩
   | .ruecktritt1997 => ⟨⟨1997, 1, 1⟩, .vertrag, false⟩
+  | .ende5a1997 => ⟨⟨1997, 1, 1⟩, .ereignis, false⟩
   | .daten2000 => ⟨⟨2000, 1, 1⟩, .ereignis, false⟩
   | .kranken2001 => ⟨⟨2001, 9, 1⟩, .ereignis, false⟩
   | .rueckstand2002 => ⟨⟨2002, 1, 1⟩, .ereignis, false⟩
@@ -272,7 +286,7 @@ def uebergang : Regel → Uebergang
   | .erklaerung2012 => ⟨⟨2012, 7, 1⟩, .erklaerung, false⟩
   | .daten2012 => ⟨⟨2012, 10, 1⟩, .vertrag, true⟩
   | .geschlecht => ⟨⟨2012, 12, 21⟩, .vertrag, false⟩
-  | .behinderung => ⟨⟨2013, 1, 1⟩, .vertrag, false⟩
+  | .behinderung => ⟨⟨2013, 1, 1⟩, .vertragAenderungKuendigung, false⟩
   | .gebuehren2013 => ⟨⟨2013, 1, 1⟩, .ereignis, false⟩
   | .zahlung2013 => ⟨⟨2013, 2, 1⟩, .vertrag, false⟩
   | .aufsicht2016 => ⟨⟨2016, 1, 1⟩, .ereignis, false⟩
@@ -283,6 +297,8 @@ def uebergang : Regel → Uebergang
   | .zustimmung2018 => ⟨⟨2018, 7, 1⟩, .ereignis, false⟩
   | .vermittler2018 => ⟨⟨2018, 10, 1⟩, .ereignis, false⟩
   | .ruecktritt2019 => ⟨⟨2019, 1, 1⟩, .vertrag, false⟩
+  | .ruecktrittsfolgen2019 => ⟨⟨2019, 1, 1⟩, .erklaerung, false⟩
+  | .uebrige2019 => ⟨⟨2019, 1, 1⟩, .ereignis, false⟩
   | .fernabsatz2026 => ⟨⟨2026, 10, 1⟩, .vertrag, false⟩
 
 /-- **§§ 191a bis 191c, sonst § 5 ABGB:** Gilt die neue Regel? `tag`: der Tag, auf den es nach `uebergang` ankommt. -/
@@ -336,9 +352,8 @@ inductive Belehrung where
   | offen
   deriving DecidableEq, Repr
 
-/-- **§ 191c Abs 24 Satz 1, 2 mit § 5c Abs 3:** Belehrt der Versicherer schon deshalb richtig, weil er das Muster verwendet? Vertrag vor 2019: kein Ergebnis.
+/-- **§ 191c Abs 24 Satz 2 mit § 5c Abs 3:** Belehrt der Versicherer schon deshalb richtig, weil er das Muster verwendet? Vertrag vor 2019: kein Ergebnis.
 
-* @key p191c/abs24/satz1
 * @key p191c/abs24/satz2 -/
 def musterGenuegt (vertrag : Datum) (m : Muster) : Option Belehrung :=
   if Datum.lt vertrag ⟨2019, 1, 1⟩ then none
@@ -353,10 +368,10 @@ def musterGenuegt (vertrag : Datum) (m : Muster) : Option Belehrung :=
 theorem versvg_geltung_zweig :
     anwendbar .see = false ∧ anwendbar .rueck = false ∧ anwendbar .gueter = true ∧ anwendbar .gueterUndLager = true ∧ anwendbar .kredit = true ∧ anwendbar .kurs = true ∧ anwendbar .laufend = true ∧ anwendbar .sonst = true := by decide
 
-/-- **Freie Klauseln:** Wer Güter transportieren lässt, muss auch eine schlechtere Klausel gegen sich gelten lassen, soweit nicht andere Gesetze helfen. Bei einer gewöhnlichen Versicherung nicht. -/
+/-- **Freie Klauseln:** Wer Güter transportieren lässt, muss auch eine schlechtere Klausel gegen sich gelten lassen, soweit nicht andere Gesetze helfen. Bei einer gewöhnlichen Versicherung nicht. Ist auch das Lager versichert, ist es nicht entschieden. -/
 theorem versvg_geltung_frei :
-    ([Zweig.see, .rueck, .gueter, .kredit, .kurs, .laufend].all klauselnFrei) = true ∧ klauselnFrei .sonst = false ∧ klauselnFrei .gueterUndLager = false ∧
-    klauselHaelt .schlechter (klauselnFrei .gueter) = true ∧ klauselHaelt .schlechter (klauselnFrei .sonst) = false := by decide
+    ([Zweig.see, .rueck, .gueter, .kredit, .kurs, .laufend].all fun z => klauselnFrei z = .ja) = true ∧ klauselnFrei .sonst = .nein ∧ klauselnFrei .gueterUndLager = .offen ∧
+    klauselHaelt .schlechter (klauselnFrei .gueter = .ja) = true ∧ klauselHaelt .schlechter (klauselnFrei .sonst = .ja) = false := by decide
 
 /-- **Beginn:** Kundgemacht am 5. Jänner 1959, in Kraft seit 6. April 1959. -/
 theorem versvg_geltung_beginn : ersterTag ⟨1959, 1, 5⟩ = ⟨1959, 4, 6⟩ := by decide
@@ -374,9 +389,15 @@ theorem versvg_geltung_1995 :
 theorem versvg_geltung_vertrag :
     ([(Regel.ewr, (⟨1993, 12, 31⟩ : Datum), (⟨1994, 1, 1⟩ : Datum)), (.langeVertraege, ⟨1994, 3, 31⟩, ⟨1994, 4, 1⟩), (.ruecktritt1997, ⟨1996, 12, 31⟩, ⟨1997, 1, 1⟩),
       (.ruecktritt2004, ⟨2004, 9, 30⟩, ⟨2004, 10, 1⟩), (.leben2007, ⟨2006, 12, 31⟩, ⟨2007, 1, 1⟩), (.kranken2007, ⟨2007, 11, 30⟩, ⟨2007, 12, 1⟩),
-      (.geschlecht, ⟨2012, 12, 20⟩, ⟨2012, 12, 21⟩), (.behinderung, ⟨2012, 12, 31⟩, ⟨2013, 1, 1⟩), (.zahlung2013, ⟨2013, 1, 31⟩, ⟨2013, 2, 1⟩),
+      (.geschlecht, ⟨2012, 12, 20⟩, ⟨2012, 12, 21⟩), (.zahlung2013, ⟨2013, 1, 31⟩, ⟨2013, 2, 1⟩),
       (.ruecktritt2019, ⟨2018, 12, 31⟩, ⟨2019, 1, 1⟩), (.fernabsatz2026, ⟨2026, 9, 30⟩, ⟨2026, 10, 1⟩)].all fun (r, davor, ab) =>
         (uebergang r).woran = .vertrag && gilt r davor = .nein && gilt r ab = .ja) = true := by decide
+
+/-- **Alter Vertrag, neues Recht:** Kündigt der Versicherer einen Vertrag von 2010 ab 1. Jänner 2013 wegen einer Behinderung, gilt schon der neue Schutz. Tritt ein Kunde ab 1. Jänner 2019 von einer Lebensversicherung von 2010 zurück, gelten die neuen Folgen, auch wenn für den Vertrag selbst noch das alte Rücktrittsrecht gilt. -/
+theorem versvg_geltung_alte_vertraege :
+    (uebergang .behinderung).woran = .vertragAenderungKuendigung ∧ gilt .behinderung ⟨2010, 5, 3⟩ = .nein ∧ gilt .behinderung ⟨2012, 12, 31⟩ = .nein ∧ gilt .behinderung ⟨2013, 1, 1⟩ = .ja ∧
+    (uebergang .ruecktrittsfolgen2019).woran = .erklaerung ∧ gilt .ruecktrittsfolgen2019 ⟨2018, 12, 31⟩ = .nein ∧ gilt .ruecktrittsfolgen2019 ⟨2019, 1, 1⟩ = .ja ∧
+    gilt .ruecktritt2019 ⟨2010, 5, 3⟩ = .nein := by decide
 
 /-- **Der Tag des Inkrafttretens selbst** ist bei drei Novellen zweifelhaft. Bei der Form von Erklärungen im Juli 2012 und bei Insolvenzen ab August 2010 nicht. -/
 theorem versvg_geltung_zweifel :
@@ -393,7 +414,8 @@ theorem versvg_geltung_sofort :
     ([(Regel.zusage1996, (⟨1996, 8, 31⟩ : Datum), (⟨1996, 9, 1⟩ : Datum)), (.daten2000, ⟨1999, 12, 31⟩, ⟨2000, 1, 1⟩), (.kranken2001, ⟨2001, 8, 31⟩, ⟨2001, 9, 1⟩),
       (.rueckstand2002, ⟨2001, 12, 31⟩, ⟨2002, 1, 1⟩), (.vermittler2005, ⟨2005, 1, 14⟩, ⟨2005, 1, 15⟩), (.gebuehren2013, ⟨2012, 12, 31⟩, ⟨2013, 1, 1⟩),
       (.aufsicht2016, ⟨2015, 12, 31⟩, ⟨2016, 1, 1⟩), (.daten2017, ⟨2016, 12, 31⟩, ⟨2017, 1, 1⟩), (.daten2018, ⟨2018, 5, 24⟩, ⟨2018, 5, 25⟩),
-      (.gebuehren2018, ⟨2018, 5, 31⟩, ⟨2018, 6, 1⟩), (.zustimmung2018, ⟨2018, 6, 30⟩, ⟨2018, 7, 1⟩), (.vermittler2018, ⟨2018, 9, 30⟩, ⟨2018, 10, 1⟩)].all fun (r, davor, ab) =>
+      (.gebuehren2018, ⟨2018, 5, 31⟩, ⟨2018, 6, 1⟩), (.zustimmung2018, ⟨2018, 6, 30⟩, ⟨2018, 7, 1⟩), (.vermittler2018, ⟨2018, 9, 30⟩, ⟨2018, 10, 1⟩),
+      (.ende5a1997, ⟨1996, 12, 31⟩, ⟨1997, 1, 1⟩), (.uebrige2019, ⟨2018, 12, 31⟩, ⟨2019, 1, 1⟩)].all fun (r, davor, ab) =>
         gilt r davor = .nein && gilt r ab = .ja && (uebergang r).woran = .ereignis) = true := by decide
 
 /-- **Sehr alter langer Vertrag:** Ein Vertrag von 1990 mit Periodenende 31. Dezember 2027 ist mit einer Kündigung bis 30. Juni 2027 zu beenden. -/
