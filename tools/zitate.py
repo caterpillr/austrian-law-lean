@@ -175,25 +175,8 @@ def judikatur_texte(src: str, *, judikatur_dir: Path | None = None, fehlend: lis
             if fehlend is not None:
                 fehlend.extend(kennungen)
             return []
-        idx: dict[str, dict] = {}
-        by_id: dict[str, dict] = {}
-        for p in sorted(dok_dir.glob("*.json")):
-            try:
-                e = json.loads(p.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
-                continue
-            if not isinstance(e, dict) or not e.get("text"):
-                continue
-            if isinstance(e.get("id"), str):
-                by_id[e["id"]] = e
-            for r in e.get("rs", []):
-                if e.get("dokumenttyp") == "Rechtssatz" or r not in idx:
-                    idx[r] = e
-            # Ein Rechtssatz, dessen ECLI auf eine andere RS-Nummer zeigt (Fehler im RIS), belegt die ECLI nicht.
-            if e.get("ecli") and (e.get("dokumenttyp") != "Rechtssatz" or not e.get("rs")
-                                  or e["ecli"].rsplit(":", 1)[-1] in e["rs"]):
-                idx[e["ecli"]] = e
-        finde_dok = by_id.get
+        idx = rechtsprechung.index_aus(rechtsprechung.dokumente_in(judikatur_dir))
+        finde_dok = idx.get
     else:
         idx = rechtsprechung.index()
         finde_dok = rechtsprechung.dokument
