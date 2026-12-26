@@ -401,6 +401,7 @@ theorem versvg_geltung_altvertrag :
     let v : Datum := ⟨1990, 5, 2⟩
     altvertragKuendbar true 600 v ⟨2027, 12, 31⟩ ⟨2027, 6, 30⟩ = some .ja ∧ altvertragKuendbar true 600 v ⟨2027, 12, 31⟩ ⟨2027, 7, 1⟩ = some .nein ∧
     altvertragKuendbar true 600 v ⟨2027, 11, 5⟩ ⟨2027, 5, 5⟩ = some .ja ∧ altvertragKuendbar true 600 v ⟨2027, 11, 5⟩ ⟨2027, 5, 6⟩ = some .nein ∧
+    altvertragKuendbar true 600 v ⟨2027, 6, 30⟩ ⟨2026, 12, 31⟩ = some .ja ∧ altvertragKuendbar true 600 v ⟨2027, 6, 30⟩ ⟨2027, 1, 1⟩ = some .nein ∧
     altvertragKuendbar false 600 v ⟨2027, 12, 31⟩ ⟨2027, 6, 30⟩ = some .nein ∧ altvertragKuendbar true 36 v ⟨2027, 12, 31⟩ ⟨2027, 6, 30⟩ = some .nein ∧
     altvertragKuendbar true 37 v ⟨1999, 12, 31⟩ ⟨1999, 6, 1⟩ = some .ja ∧ altvertragKuendbar true 37 v ⟨1999, 12, 30⟩ ⟨1999, 6, 1⟩ = some .nein ∧
     altvertragKuendbar true 600 ⟨1994, 3, 31⟩ ⟨2027, 12, 31⟩ ⟨2027, 6, 30⟩ = some .ja ∧ altvertragKuendbar true 600 ⟨1994, 4, 1⟩ ⟨2027, 12, 31⟩ ⟨2027, 6, 30⟩ = none := by decide +kernel
