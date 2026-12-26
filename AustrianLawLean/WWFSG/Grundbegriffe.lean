@@ -52,11 +52,13 @@ Funktionen dazu geben vorher `none`. § 2 Z 6 lit e steht in der Fassung ab 21. 
 2015 sagt das Modul nichts.
 
 **Übergangsrecht:** LGBl. für Wien Nr. 42/2024 Art. II Abs 2 lautet: ‚Für alle zum Zeitpunkt des Inkrafttretens bereits
-zugesicherten Förderungen gelten die bisherigen gesetzlichen Bestimmungen.‘ (Inkrafttreten 1. Jänner 2025; Wortlaut übernommen
-aus der Prüfung zu `WWFSG/Darlehenskuendigung`, hier nicht selbst nachgelesen.) Der Tag `zusicherung` ist deshalb der Tag der
-Förderungszusicherung, ohne Zusicherung der Tag der Beurteilung. LGBl. für Wien Nr. 69/2018 Art. VII lässt ebenso für vor dem 21. März 2019 zugesicherte Förderungen
-das alte Recht gelten. Ob alle hier genannten Änderungen aus diesen Novellen stammen, ist nicht geprüft; die Übergangs-
-bestimmungen der übrigen Novellen sind nicht gelesen.
+zugesicherten Förderungen gelten die bisherigen gesetzlichen Bestimmungen.‘ (Inkrafttreten 1. Jänner 2025.) Der Tag `zusicherung` ist deshalb der Tag der
+Förderungszusicherung, ohne Zusicherung der Tag der Beurteilung. LGBl. für Wien Nr. 69/2018 Art. VII Abs 1 lässt
+das alte Recht für die am 21. März 2019 anhängigen Verfahren und für bereits zugesicherte Förderungen gelten; bei einem damals
+anhängigen Verfahren ist deshalb als `zusicherung` und Beurteilungstag ein Tag vor dem 21. März 2019 anzugeben. LGBl. Nr. 44/2025
+Art. II (1. Jänner 2026) wendet das neue Recht auf anhängige, noch nicht genehmigte Ansuchen an und das bisherige auf bereits
+Zugesichertes. Die Übergangsbestimmungen der Novellen 7/2024 (nur Wohnbeihilfe) und 9/2024 (Zugesichertes, Ergänzungsförderungen)
+ändern hier kein Ergebnis. (LGBl. gelesen am 26. Dezember 2026.)
 
 ## Rechtsprechung
 
@@ -89,12 +91,12 @@ angibt) und entscheidet nicht, ob nicht nahe stehende Personen mitzählen: Gibt 
   Gänze zurückgezahlt wurden‘ lässt zwei Lesarten: Fällt eines von beiden (Zeit noch offen, aber zurückgezahlt; Zeit um, aber
   nicht zurückgezahlt), antwortet das Modul `offen`.
 * **Bauvorschriften:** Für die Wohnbeihilfe las der VwGH (Ra 2023/11/0033) den Verweis des § 2 Z 1 auf die Bauvorschriften nicht
-  als Verweis auf die jeweils geltenden; welche gelten, steckt in der Eingabe `bauvorschriftsgemaess`.
+  als Verweis auf die jeweils geltenden, sondern auf die Bauvorschriften im Zeitpunkt der Errichtung; welche gelten, steckt in der Eingabe `bauvorschriftsgemaess`.
 * **Zuschlag beim Heim:** ‚maximal 75 vH‘ nennt keine Bezugsgröße. *Lesart:* Hundertsatz der Wohnfläche der Heimbewohner.
 
 **Lesarten und Annahmen:** (1) Flächen in Hundertstel Quadratmeter. (2) Das 40. Lebensjahr ist mit Beginn des 40. Geburtstags
 vollendet (§ 902 Abs 2, § 903 ABGB). (3) Die 40 und 20 Jahre werden wie Fristen nach § 902 Abs 2 ABGB gerechnet; am Jahrestag
-selbst ist die Frist abgelaufen (kein Ereignis, das eine Handlung verlangt, deshalb ohne Verschiebung).
+läuft die Frist noch, ab dem Folgetag ist sie abgelaufen (an ihrem Ende hängt keine Handlung, deshalb ohne Verschiebung).
 
 ## Nicht modelliert
 
@@ -219,7 +221,7 @@ def laeuft (tag : Datum) : Foerderung → Wertung
   | .zuschuss e r => Wertung.ofBool (!e && !r)
   | .beitrag b g zurueck =>
       let jahre := if b then 20 else 40
-      let abgelaufen := Datum.le (Datum.plusJahre g jahre) tag
+      let abgelaufen := Datum.lt (Datum.plusJahre g jahre) tag
       if !abgelaufen && !zurueck then .ja
       else if abgelaufen && zurueck then .nein
       else .offen
@@ -235,14 +237,14 @@ def gefoerdert (tag : Datum) (fs : List Foerderung) : Wertung :=
 /-- § 2 Z 6 lit e: Wohnungen im Widmungsanteil des geförderten Wohnbaus bleiben 40 Jahre ab der Gewährung einer Förderung nach
     § 7 Abs 1 Z 1 bis 4 gefördert. `none` vor dem 21. März 2019. -/
 def widmungsanteilGefoerdert (tag gewaehrt : Datum) : Option Bool :=
-  if Datum.lt tag inkraft2019 then none else some (Datum.lt tag (Datum.plusJahre gewaehrt 40))
+  if Datum.lt tag inkraft2019 then none else some (Datum.le tag (Datum.plusJahre gewaehrt 40))
 
 theorem gefoerdert_beitrag_grenze :
-    laeuft ⟨2064, 3, 1⟩ (.beitrag false ⟨2024, 3, 2⟩ false) = .ja ∧
-    laeuft ⟨2064, 3, 2⟩ (.beitrag false ⟨2024, 3, 2⟩ false) = .offen ∧
-    laeuft ⟨2044, 3, 1⟩ (.beitrag true ⟨2024, 3, 2⟩ false) = .ja ∧
-    laeuft ⟨2044, 3, 2⟩ (.beitrag true ⟨2024, 3, 2⟩ false) = .offen ∧
-    laeuft ⟨2044, 3, 2⟩ (.beitrag true ⟨2024, 3, 2⟩ true) = .nein ∧
+    laeuft ⟨2064, 3, 2⟩ (.beitrag false ⟨2024, 3, 2⟩ false) = .ja ∧
+    laeuft ⟨2064, 3, 3⟩ (.beitrag false ⟨2024, 3, 2⟩ false) = .offen ∧
+    laeuft ⟨2044, 3, 2⟩ (.beitrag true ⟨2024, 3, 2⟩ false) = .ja ∧
+    laeuft ⟨2044, 3, 3⟩ (.beitrag true ⟨2024, 3, 2⟩ false) = .offen ∧
+    laeuft ⟨2044, 3, 3⟩ (.beitrag true ⟨2024, 3, 2⟩ true) = .nein ∧
     laeuft ⟨2030, 1, 1⟩ (.beitrag true ⟨2024, 3, 2⟩ true) = .offen := by decide
 
 example : gefoerdert ⟨2026, 6, 1⟩ [.darlehen false false] = .ja ∧
@@ -255,22 +257,24 @@ example : gefoerdert ⟨2026, 6, 1⟩ [.darlehen false false] = .ja ∧
     gefoerdert ⟨2026, 6, 1⟩ [.darlehen true false, .buergschaft false] = .offen ∧
     gefoerdert ⟨2026, 6, 1⟩ [] = .nein := by decide
 
-example : widmungsanteilGefoerdert ⟨2059, 12, 31⟩ ⟨2020, 1, 1⟩ = some true ∧
-    widmungsanteilGefoerdert ⟨2060, 1, 1⟩ ⟨2020, 1, 1⟩ = some false ∧
+example : widmungsanteilGefoerdert ⟨2060, 1, 1⟩ ⟨2020, 1, 1⟩ = some true ∧
+    widmungsanteilGefoerdert ⟨2060, 1, 2⟩ ⟨2020, 1, 1⟩ = some false ∧
     widmungsanteilGefoerdert ⟨2019, 3, 20⟩ ⟨2019, 1, 1⟩ = none := by decide
 
 /-! ## Nutzfläche bei Heimen (§ 2 Z 9a) -/
 
-/-- § 2 Z 9a: Wohnfläche der Bewohner plus Zuschlag für die anderen Räume, höchstens 75 vH (Pflegeheim, Z 5 lit b) bzw. 50 vH
-    (*Lesart:* der Wohnfläche; anders gelesen begrenzt er nur den Anteil des Zuschlags an einer anderen Größe). Flächen in Hundertstel Quadratmeter, abgerundet. `none` vor 2025. -/
-def heimNutzflaeche (zusicherung : Datum) (pflegeheim : Bool) (wohnflaeche andereRaeume : Nat) : Option Nat :=
+/-- § 2 Z 9a: Höchste anrechenbare Nutzfläche: Wohnfläche der Bewohner plus Zuschlag für die anderen Räume, ‚maximal‘ 75 vH
+    (Pflegeheim, Z 5 lit b) bzw. 50 vH (*Lesart:* der Wohnfläche). *Annahme:* Der Zuschlag ist höchstens so groß wie die
+    anderen Räume. Wie hoch er innerhalb dieser Grenzen ist, sagt Z 9a nicht. Flächen in Hundertstel Quadratmeter, abgerundet.
+    `none` vor 2025. -/
+def heimNutzflaecheHoechstens (zusicherung : Datum) (pflegeheim : Bool) (wohnflaeche andereRaeume : Nat) : Option Nat :=
   if Datum.lt zusicherung inkraft2025 then none
   else some (wohnflaeche + min andereRaeume (wohnflaeche * (if pflegeheim then 75 else 50) / 100))
 
-example : heimNutzflaeche ⟨2026, 1, 1⟩ true 100000 90000 = some 175000 ∧
-    heimNutzflaeche ⟨2026, 1, 1⟩ false 100000 90000 = some 150000 ∧
-    heimNutzflaeche ⟨2026, 1, 1⟩ false 100000 30000 = some 130000 ∧
-    heimNutzflaeche ⟨2025, 1, 1⟩ false 100 0 = some 100 ∧ heimNutzflaeche ⟨2024, 12, 31⟩ false 100 0 = none := by decide
+example : heimNutzflaecheHoechstens ⟨2026, 1, 1⟩ true 100000 90000 = some 175000 ∧
+    heimNutzflaecheHoechstens ⟨2026, 1, 1⟩ false 100000 90000 = some 150000 ∧
+    heimNutzflaecheHoechstens ⟨2026, 1, 1⟩ false 100000 30000 = some 130000 ∧
+    heimNutzflaecheHoechstens ⟨2025, 1, 1⟩ false 100 0 = some 100 ∧ heimNutzflaecheHoechstens ⟨2024, 12, 31⟩ false 100 0 = none := by decide
 
 /-! ## Nahe stehende Personen (§ 2 Z 11) -/
 

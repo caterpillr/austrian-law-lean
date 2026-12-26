@@ -51,9 +51,11 @@ open AustrianLawLean.WWFSG.Sanierung in
     beantragen?
     **Antwort:** Ja, was das Alter betrifft: Die Bewilligung liegt dann 20 Jahre zurück. Eine bloße Reparatur des Dachs wird
     aber nur zusammen mit thermischer Sanierung oder einem Energiesystem gefördert, und außer bei diesen nur der Teil, den die
-    Mieteinnahmen nicht decken. Auch Flächenwidmung und Wirtschaftlichkeit zählen. -/
+    Mieteinnahmen nicht decken. Auch Flächenwidmung und Wirtschaftlichkeit zählen, ansuchen dürfen nur die in § 35
+    Genannten, und vor dem Baubeginn braucht es die Bewertung durch den Wohnfonds Wien (§ 58). -/
 theorem sanierung_nach_zwanzig_jahren :
-    altGenug ⟨2006, 5, 4⟩ ⟨2026, 5, 4⟩ false = some true ∧ altGenug ⟨2006, 5, 4⟩ ⟨2026, 5, 3⟩ false = some false := by
+    altGenug ⟨2026, 9, 1⟩ ⟨2006, 5, 4⟩ ⟨2026, 5, 4⟩ false = some true ∧
+    altGenug ⟨2026, 9, 1⟩ ⟨2006, 5, 4⟩ ⟨2026, 5, 3⟩ false = some false := by
   decide
 
 open AustrianLawLean.WWFSG.Sanierung in

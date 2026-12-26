@@ -47,13 +47,18 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 (ab 21. März 2019) nennt dieselben Beträge ohne die Einschränkung auf diese Gebiete; davor steht kein Betrag im
 Gesetz (`none`). § 29 Abs 4 Satz 2 (Baugruppe) gilt ab 1. Jänner 2025 (`LWI40017129`). § 7 Abs 2, § 9 Abs 5, § 26 Abs 3 Satz 2,
 § 29 Abs 4 Satz 1, § 31 und § 77 lauten in den gelesenen Fassungen seit 2015 gleich; die Funktionen dazu sagen nichts über
-frühere Tage (`none`). § 6 Abs 4 und 5 lauten in den Fassungen 2015 und 2019 gleich. 
+frühere Tage (`none`). § 6 Abs 4 und 5 lauten in den Fassungen 2015 und 2019 gleich. Die
+Funktionen zu § 6 Abs 4 und 5, § 7 Abs 2 und zum Rahmen des § 77 Abs 4 Z 4 (`veraeusserungsverbot`, `zustimmungNoetig`,
+`pfandrecht`, `zusammenstellungZulaessig`, `pauschaleRahmen`) haben keinen Tag und geben die gelesenen Fassungen wieder.
 
 **Übergangsrecht:** LGBl. für Wien Nr. 42/2024 Art. II Abs 2 lautet: ‚Für alle zum Zeitpunkt des Inkrafttretens bereits
-zugesicherten Förderungen gelten die bisherigen gesetzlichen Bestimmungen.‘ (Inkrafttreten 1. Jänner 2025; Wortlaut übernommen
-aus der Prüfung zu `WWFSG/Darlehenskuendigung`, hier nicht selbst nachgelesen.) Der Tag `zusicherung` ist deshalb der Tag der
-Förderungszusicherung, ohne Zusicherung der Tag der Beurteilung. Entsprechend LGBl. für Wien Nr. 69/2018 Art. VII für vor dem 21. März 2019 zugesicherte
-Förderungen (§ 5). Die Übergangsbestimmungen der Novelle zum 1. Jänner 2026 sind nicht gelesen.
+zugesicherten Förderungen gelten die bisherigen gesetzlichen Bestimmungen.‘ (Inkrafttreten 1. Jänner 2025.) Der Tag `zusicherung` ist deshalb der Tag der
+Förderungszusicherung, ohne Zusicherung der Tag der Beurteilung. LGBl. für Wien Nr. 69/2018 Art. VII Abs 1
+lässt das alte Recht für die am 21. März 2019 anhängigen Verfahren und für bereits zugesicherte Förderungen gelten (§ 5); bei
+einem damals anhängigen Verfahren ist als `zusicherung` ein Tag vor dem 21. März 2019 anzugeben. LGBl. Nr. 44/2025 Art. II
+(1. Jänner 2026): Abs 3 wendet das neue Recht auf anhängige, noch nicht genehmigte Ansuchen an, Abs 4 das bisherige auf bereits
+Zugesichertes. Die Übergangsbestimmungen der Novellen 7/2024 (nur Wohnbeihilfe) und 9/2024 (Zugesichertes,
+Ergänzungsförderungen) ändern hier kein Ergebnis. (LGBl. gelesen am 26. Dezember 2026.)
 
 ## Rechtsprechung
 
@@ -75,7 +80,8 @@ so gelesen: Die Ausnahme greift nur, wenn die Förderung nur aus Zuschüssen bes
 
 ## Nicht modelliert
 
-* § 25a Abs 1 (Beteiligung des Landes nur an bestimmten Unternehmen, Z 7), § 15 Abs 2 Z 2 und Abs 3.
+* § 25a Abs 1 (Beteiligung des Landes nur an bestimmten Unternehmen, Z 7), § 15 Abs 2 Z 2, Z 3 Satz 2 (Förderung begonnener
+  Bauvorhaben nur, wenn die Bedingung des § 29 Abs 4 erfüllbar ist) und Abs 3.
 * § 5 Z 2 und 3 (Wirtschaftlichkeit, Angemessenheit der Gesamtbaukosten: Wertungen), § 6 Abs 1 bis 3 (Finanzierung,
   Darlehensbedingungen der Verordnung), Abs 6 und 7 (Bankgarantie, Veräußerungsverbot im Widmungsanteil).
 * § 9 Abs 1 bis 4 (Förderungswerber je Objektart und Gleichstellung), § 29 Abs 1 bis 3, 4a, 5, 6 (Zusicherung), § 31 Abs 2 und 3,
@@ -107,7 +113,8 @@ def bauzinsJeQm : Nat := 68
 
 /-- § 5 Z 1 Sätze 1 und 2, § 15 Abs 2 Z 1: Halten die Grundkosten die Obergrenze? Sie gilt bei Übertragung des Eigentums und bei
     einmaliger Bauzinsvorauszahlung (`erwerbOderVorauszahlung`). `ausgenommen` ist ein Gebäude nach § 2 Z 3, 4, 4a,
-    `beitragsgefoerdert` eine Errichtung mit nichtrückzahlbarem Beitrag (§ 15: § 5 gilt nicht). Satz 3 erlaubt Zinsen ab dem
+    `beitragsgefoerdert` eine Errichtung von Wohnungen mit nichtrückzahlbarem Beitrag (§ 15 Abs 2 gilt ‚bei Wohnungen‘: § 5 gilt
+    nicht; für Heime `false`). Satz 3 erlaubt Zinsen ab dem
     Grunderwerb: `zinsenJeQm` in Cent, `none` unbekannt; dann ist ein Preis über 188 € offen. `none`: die Grenze gilt nicht.
     Preis in Cent, BGF in Hundertstel Quadratmeter. -/
 def grundkostenAngemessen (zusicherung : Datum) (erwerbOderVorauszahlung gebietGefoerdert mehrgeschossig ausgenommen
@@ -292,7 +299,7 @@ example : vorschlagsrechtHoechstflaeche ⟨2026, 1, 1⟩ 100001 false = some 500
 example : 2 * 50000 ≤ 100000 := vorschlagsrecht_haelfte ⟨2026, 1, 1⟩ 100000 false 50000 (by decide)
 
 /-- § 31 Abs 1, § 15 Abs 2 Z 3: Darf mit der Bauführung begonnen werden? Die Zusicherung braucht es noch nicht, die Bewertung
-    (§ 28) schon. Bei Errichtung mit nichtrückzahlbarem Beitrag gilt § 31 nicht (`none`). `none` auch vor 2015. -/
+    (§ 28) schon. Bei Errichtung von Wohnungen (nicht Heimen) mit nichtrückzahlbarem Beitrag gilt § 31 nicht (`none`). `none` auch vor 2015. -/
 def baubeginnErlaubt (tag : Datum) (beitragsgefoerdert bewertet : Bool) : Option Bool :=
   if Datum.lt tag inkraft2015 || beitragsgefoerdert then none else some bewertet
 
@@ -302,13 +309,16 @@ example : baubeginnErlaubt ⟨2026, 1, 1⟩ false true = some true ∧ baubeginn
 /-! ## Pauschalbetrag bei Veräußerung (§ 77 Abs 4 Z 4) -/
 
 /-- § 77 Abs 4 Z 4 Satz 1: Bandbreite des Pauschalbetrags, 25 bis 50 vH der auf Anlage oder Heim entfallenden
-    Förderungsleistung, in Cent. Beide Grenzen sind abgerundet; die untere liegt daher um weniger als einen Cent unter 25 vH
-    (die Rundung regelt das Gesetz nicht). -/
-def pauschaleRahmen (foerderung : Nat) : Nat × Nat := (foerderung * 25 / 100, foerderung * 50 / 100)
+    Förderungsleistung, in Cent. Die untere Grenze ist auf-, die obere abgerundet, damit beide eingehalten sind (die Rundung
+    regelt das Gesetz nicht). -/
+def pauschaleRahmen (foerderung : Nat) : Nat × Nat := ((foerderung * 25 + 99) / 100, foerderung * 50 / 100)
 
-theorem pauschale_bandbreite (f : Nat) : (pauschaleRahmen f).1 ≤ (pauschaleRahmen f).2 ∧ 2 * (pauschaleRahmen f).2 ≤ f := by
+theorem pauschale_bandbreite (f : Nat) (h : 2 ≤ f) : (pauschaleRahmen f).1 ≤ (pauschaleRahmen f).2 ∧
+    f ≤ 4 * (pauschaleRahmen f).1 ∧ 2 * (pauschaleRahmen f).2 ≤ f := by
   simp only [pauschaleRahmen]
   omega
+
+example : (pauschaleRahmen 1000001).1 ≤ (pauschaleRahmen 1000001).2 := (pauschale_bandbreite 1000001 (by omega)).1
 
 /-- Ergebnis des § 77 Abs 4 Z 4 Satz 2 bis 4. -/
 inductive Pauschale where

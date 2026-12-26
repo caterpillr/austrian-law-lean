@@ -46,11 +46,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abs 2 einen Eigenanteil). Funktionen, deren Regel sich geändert hat, nehmen einen Tag und geben davor `none`. § 41, § 46, § 56 und
 § 59 lauten seit 2014 gleich. 
 
-**Übergangsrecht:** LGBl. für Wien Nr. 42/2024 Art. II Abs 2 lautet: ‚Für alle zum Zeitpunkt des Inkrafttretens bereits
-zugesicherten Förderungen gelten die bisherigen gesetzlichen Bestimmungen.‘ (Inkrafttreten 1. Jänner 2025; Wortlaut übernommen
-aus der Prüfung zu `WWFSG/Darlehenskuendigung`, hier nicht selbst nachgelesen.) Der Tag `zusicherung` ist deshalb der Tag der
-Förderungszusicherung, ohne Zusicherung der Tag der Beurteilung. Die Übergangsbestimmungen der Novelle zum 1. März 2024 sind nicht gelesen: Für davor eingebrachte oder
-zugesicherte Förderungen kann die alte Fassung gelten.
+**Übergangsrecht:** LGBl. für Wien Nr. 9/2024 Art. II (in Kraft 1. März 2024) Abs 2: ‚Für alle zum Zeitpunkt des Inkrafttretens
+bereits zugesicherten Förderungen im Sinne des § 56 WWFSG 1989 gelten die bisherigen gesetzlichen Bestimmungen.‘ (abweichend
+davon nur § 69 Abs 2). Abs 3: Auf Ergänzungsförderungen zu Hauptzusicherungen vom 25. Juni 2013 bis 29. Februar 2024 gilt das
+Recht zur Zeit der Hauptzusicherung. LGBl. Nr. 42/2024 Art. II Abs 2 (1. Jänner 2025) und LGBl. Nr. 44/2025 Art. II Abs 4
+(1. Jänner 2026) lassen für bereits Zugesichertes ebenfalls das bisherige Recht gelten; nach LGBl. 44/2025 Art. II Abs 3 gilt
+für anhängige, noch nicht genehmigte Ansuchen schon das neue Recht. Die Übergangsregeln des LGBl. Nr. 7/2024 betreffen nur die
+Wohnbeihilfe. (Gelesen am 26. Dezember 2026 im Landesgesetzblatt.) Der Tag `zusicherung` ist deshalb der Tag der
+Förderungszusicherung, ohne Zusicherung der Tag der Beurteilung, bei einer Ergänzungsförderung der Tag der Hauptzusicherung.
+Was für früher Zugesichertes galt, sagt das Modul nicht (`none`).
 
 ## Rechtsprechung
 
@@ -68,15 +72,18 @@ VwGH; nur zu § 33 ein Treffer (VwGH Ro 2024/05/0009, zur Kurzzeitvermietung nac
 
 **Lesarten und Annahmen:** (1) Beträge in Cent, Flächen in Hundertstel Quadratmeter. (2) *Lesart:* Die 20 Jahre des § 36 sind am
 20. Jahrestag erfüllt (ein bloßer Zeitablauf, ohne Verschiebung). (3) *Lesart:* Bei den Fristen mit Handlung (§ 44 Abs 2, § 59)
-bleibt offen, ob sich das Ende nach § 903 ABGB oder § 33 AVG verschiebt. (4) *Lesart:* Bei § 53 Abs 2 gilt eine Rechnung als jung
+bleibt offen, ob sich das Ende nach § 903 ABGB oder § 33 AVG verschiebt. (4) *Lesart:* Die 15 Jahre
+des § 34 Abs 1 Z 9 werden nach § 902 Abs 2 ABGB gerechnet; am Jahrestag läuft die Frist noch. (5) *Lesart:* Die in § 35 Z 1 und 2
+Genannten dürfen auch bei Kleingartenwohnhäusern ansuchen (§ 33 Abs 1 zählt sie zu den Gebäuden); Z 5 gibt dem
+Nutzungsberechtigten ein eigenes Recht daneben. (6) *Lesart:* Bei § 53 Abs 2 gilt eine Rechnung als jung
 genug, wenn von ihr aus gerechnet sechs Monate den Antragstag erreichen; bei Monatsenden gehen Vor- und Rückwärtsrechnung
 auseinander (`offen`).
 
 ## Nicht modelliert
 
-* § 36 Schlusssatz (§ 5 Z 1 sinngemäß), § 37 Z 10 (Bedingung innerhalb von Wohnungen), § 41 Abs 1 bis 3 und 5, § 56 Abs 4,
-  § 58 (Baubeginn).
-* § 33 Abs 1 und 2, § 33 Abs 3 Z 2 (diplomatische Vertretungen), § 34 Abs 1 Z 3 bis 8a, Abs 2 und 3, § 37 (Maßnahmenkatalog),
+* § 35a (seit 2026: Einkommensgrenze als Bedingung möglich), § 36 Schlusssatz (§ 5 Z 1 sinngemäß), § 37 Z 10 (Bedingung
+  innerhalb von Wohnungen), § 41 Abs 1 bis 3 und 5, § 56 Abs 4, § 58 (Baubeginn), § 59 Abs 2 (nur befugte Unternehmer).
+* § 33 Abs 1 und 2, § 34 Abs 1 Z 3 bis 8a, Abs 2 und 3, § 37 (Maßnahmenkatalog),
   § 40, § 42, § 43 (Kündigung sinngemäß § 13: `WWFSG.Darlehenskuendigung`), § 45, § 54 (Begünstigte: `WWFSG.Beguenstigte`), § 55, § 57.
 * § 36 Z 1 lit b und c (Flächenwidmung, Wirtschaftlichkeit) und die Zustimmungen nach § 53 Abs 4.
 * § 39 Abs 1 Satz 2 und 3 (bereits gebundene Einnahmen, Mindestansatz bei Wohnungseigentum: Der Zeitraum des Richtwerts ist nicht
@@ -99,30 +106,35 @@ def inkraft2025 : Datum := ⟨2025, 1, 1⟩
 
 /-! ## Ausschlüsse (§ 33 Abs 3) -/
 
-/-- Die Lage des Gebäudes, soweit § 33 Abs 3 Z 1, 3 und 4 sie nennt. -/
+/-- Die Lage des Gebäudes, soweit § 33 Abs 3 sie nennt. -/
 structure Ausschlusslage where
   /-- Mehr als die Hälfte gehört Bund, Land oder ausländischem Staat. -/
   oeffentlicheMehrheit : Bool
   /-- Die Förderung beantragt der Wohnungsinhaber. -/
   vomWohnungsinhaber : Bool
+  /-- Z 2: im Eigentum oder in der Benützung eines fremden Staates, einer internationalen Organisation oder einer Person mit
+      diplomatischen Vorrechten und zur Unterbringung diplomatischer Vertretungen oder zum Wohnen Exterritorialer verwendet. -/
+  diplomatisch : Bool
   /-- Nach der Sanierung regelmäßig dem dringenden Wohnbedürfnis dienend. -/
   dringendesWohnbeduerfnis : Wertung
   /-- Es geht um einen eigenständigen fossilen Heizkessel. -/
   fossilerKessel : Bool
   deriving Repr
 
-/-- § 33 Abs 3 Z 1, 3, 4: Ist von der Förderung ausgeschlossen? `none` vor 2025 (Z 4 gibt es erst seither). -/
+/-- § 33 Abs 3 Z 1 bis 4: Ist von der Förderung ausgeschlossen? `none` vor 2025 (Z 4 gibt es erst seither). -/
 def ausgeschlossen (zusicherung : Datum) (l : Ausschlusslage) : Option Wertung :=
   if Datum.lt zusicherung inkraft2025 then none
-  else some (Wertung.oder (Wertung.ofBool ((l.oeffentlicheMehrheit && !l.vomWohnungsinhaber) || l.fossilerKessel))
+  else some (Wertung.oder
+    (Wertung.ofBool ((l.oeffentlicheMehrheit && !l.vomWohnungsinhaber) || l.diplomatisch || l.fossilerKessel))
     (Wertung.nicht l.dringendesWohnbeduerfnis))
 
 /-- Gewöhnliches Gebäude ohne Ausschlussgrund. -/
-def musterLage : Ausschlusslage := ⟨false, false, .ja, false⟩
+def musterLage : Ausschlusslage := ⟨false, false, false, .ja, false⟩
 
 example : ausgeschlossen ⟨2026, 1, 1⟩ musterLage = some .nein ∧
     ausgeschlossen ⟨2026, 1, 1⟩ { musterLage with oeffentlicheMehrheit := true } = some .ja ∧
     ausgeschlossen ⟨2026, 1, 1⟩ { musterLage with oeffentlicheMehrheit := true, vomWohnungsinhaber := true } = some .nein ∧
+    ausgeschlossen ⟨2026, 1, 1⟩ { musterLage with diplomatisch := true } = some .ja ∧
     ausgeschlossen ⟨2026, 1, 1⟩ { musterLage with fossilerKessel := true } = some .ja ∧
     ausgeschlossen ⟨2026, 1, 1⟩ { musterLage with dringendesWohnbeduerfnis := .offen } = some .offen ∧
     ausgeschlossen ⟨2026, 1, 1⟩ { musterLage with dringendesWohnbeduerfnis := .nein } = some .ja ∧
@@ -132,9 +144,9 @@ example : ausgeschlossen ⟨2026, 1, 1⟩ musterLage = some .nein ∧
 
 /-- § 34 Abs 1 Z 2: Gehört die Nutzfläche (Hundertstel Quadratmeter) zu einer Wohnung im Sinn des II. Hauptstücks? 22 bis 150 m²;
     die Grenzen gelten nicht für thermisch-energetische Sanierung, Sicherheitsmaßnahmen (§ 37 Z 15) und Sonnenschutz.
-    `none` vor März 2024. -/
-def wohnungFlaeche (tag : Datum) (flaeche : Nat) (ohneGrenze : Bool) : Option Bool :=
-  if Datum.lt tag inkraft2024 then none
+    `none` bei Zusicherung vor März 2024. -/
+def wohnungFlaeche (zusicherung : Datum) (flaeche : Nat) (ohneGrenze : Bool) : Option Bool :=
+  if Datum.lt zusicherung inkraft2024 then none
   else some (ohneGrenze || (decide (2200 ≤ flaeche) && decide (flaeche ≤ 15000)))
 
 example : wohnungFlaeche ⟨2026, 1, 1⟩ 2200 false = some true ∧ wohnungFlaeche ⟨2026, 1, 1⟩ 2199 false = some false ∧
@@ -142,27 +154,28 @@ example : wohnungFlaeche ⟨2026, 1, 1⟩ 2200 false = some true ∧ wohnungFlae
     wohnungFlaeche ⟨2026, 1, 1⟩ 30000 true = some true ∧ wohnungFlaeche ⟨2024, 2, 29⟩ 5000 false = none := by decide
 
 /-- § 34 Abs 1 Z 1: Ist das Gebäude ein Wohnhaus? Nach der Sanierung mindestens die Hälfte der Gesamtnutzfläche zu Wohnzwecken und
-    mindestens die Hälfte der Wohnungen nach Z 2. `none` vor März 2024. -/
-def istWohnhaus (tag : Datum) (wohnflaeche gesamtflaeche wohnungenNachZ2 wohnungen : Nat) : Option Bool :=
-  if Datum.lt tag inkraft2024 then none
+    mindestens die Hälfte der Wohnungen nach Z 2. `none` bei Zusicherung vor März 2024 und für ein Gebäude ohne Nutzfläche. -/
+def istWohnhaus (zusicherung : Datum) (wohnflaeche gesamtflaeche wohnungenNachZ2 wohnungen : Nat) : Option Bool :=
+  if Datum.lt zusicherung inkraft2024 || gesamtflaeche == 0 then none
   else some (decide (gesamtflaeche ≤ 2 * wohnflaeche) && decide (wohnungen ≤ 2 * wohnungenNachZ2))
 
 example : istWohnhaus ⟨2026, 1, 1⟩ 50000 100000 5 10 = some true ∧ istWohnhaus ⟨2026, 1, 1⟩ 49999 100000 5 10 = some false ∧
-    istWohnhaus ⟨2026, 1, 1⟩ 50000 100000 4 10 = some false ∧ istWohnhaus ⟨2024, 1, 1⟩ 1 1 1 1 = none := by decide
+    istWohnhaus ⟨2026, 1, 1⟩ 50000 100000 4 10 = some false ∧ istWohnhaus ⟨2024, 1, 1⟩ 1 1 1 1 = none ∧ istWohnhaus ⟨2026, 1, 1⟩ 0 0 0 0 = none := by decide
 
-/-- § 34 Abs 1 Z 9: Gilt die Wohnung nach einem nichtrückzahlbaren Beitrag oder Baukostenzuschuss noch als gefördert (15
-    Jahre)? Die beiden Halbsätze gehen auseinander, wenn nur eines von Zeit und Rückzahlung zutrifft (`offen`). -/
-def sanierungGefoerdert (tag gewaehrt : Datum) (vollZurueck : Bool) : Option Wertung :=
-  if Datum.lt tag inkraft2024 then none
+/-- § 34 Abs 1 Z 9: Gilt die Wohnung am `tag` nach einem nichtrückzahlbaren Beitrag oder Baukostenzuschuss noch als gefördert (15
+    Jahre ab `gewaehrt`; am Jahrestag laufen sie noch)? Die beiden Halbsätze gehen auseinander, wenn nur eines von Zeit und
+    Rückzahlung zutrifft (`offen`). `zusicherung` ist der Tag, nach dem sich das anzuwendende Recht richtet; `none` vor März 2024. -/
+def sanierungGefoerdert (zusicherung tag gewaehrt : Datum) (vollZurueck : Bool) : Option Wertung :=
+  if Datum.lt zusicherung inkraft2024 then none
   else
-    let abgelaufen := Datum.le (Datum.plusJahre gewaehrt 15) tag
+    let abgelaufen := Datum.lt (Datum.plusJahre gewaehrt 15) tag
     some (if !abgelaufen && !vollZurueck then .ja else if abgelaufen && vollZurueck then .nein else .offen)
 
-example : sanierungGefoerdert ⟨2039, 6, 1⟩ ⟨2024, 6, 2⟩ false = some .ja ∧
-    sanierungGefoerdert ⟨2039, 6, 2⟩ ⟨2024, 6, 2⟩ false = some .offen ∧
-    sanierungGefoerdert ⟨2039, 6, 2⟩ ⟨2024, 6, 2⟩ true = some .nein ∧
-    sanierungGefoerdert ⟨2030, 6, 2⟩ ⟨2024, 6, 2⟩ true = some .offen ∧
-    sanierungGefoerdert ⟨2024, 1, 1⟩ ⟨2010, 1, 1⟩ false = none := by decide
+example : sanierungGefoerdert ⟨2024, 6, 2⟩ ⟨2039, 6, 2⟩ ⟨2024, 6, 2⟩ false = some .ja ∧
+    sanierungGefoerdert ⟨2024, 6, 2⟩ ⟨2039, 6, 3⟩ ⟨2024, 6, 2⟩ false = some .offen ∧
+    sanierungGefoerdert ⟨2024, 6, 2⟩ ⟨2039, 6, 3⟩ ⟨2024, 6, 2⟩ true = some .nein ∧
+    sanierungGefoerdert ⟨2024, 6, 2⟩ ⟨2030, 6, 2⟩ ⟨2024, 6, 2⟩ true = some .offen ∧
+    sanierungGefoerdert ⟨2020, 1, 1⟩ ⟨2030, 1, 1⟩ ⟨2020, 1, 1⟩ false = none := by decide
 
 /-! ## Förderungswerber (§ 35) -/
 
@@ -178,10 +191,12 @@ inductive Ort where
 
 /-- Wer ansucht. -/
 inductive Antragsteller where
-  | liegenschaftseigentuemer
+  /-- Liegenschaftseigentümer; `selbstBenuetzt`: Es geht um die von ihm selbst benützte Wohnung (Z 4). -/
+  | liegenschaftseigentuemer (selbstBenuetzt : Bool)
   | bauberechtigter
   | eigentuemergemeinschaft (mehrheitsbeschlussGueltig : Bool)
   | verwalter
+  /-- Z 3: Mieter oder Benützer einer Dienstwohnung. -/
   | mieter
   /-- Z 4: Wohnungseigentümer oder (Mit-)Eigentümer in der selbst benützten Wohnung. -/
   | wohnungseigentuemerSelbstbenuetzt
@@ -190,18 +205,25 @@ inductive Antragsteller where
   deriving Repr
 
 /-- § 35: Kommt der Antragsteller für die Maßnahme in Frage? Innerhalb von Wohnungen dürfen die Personen der Z 2 nur bei
-    Sockelsanierung, Energiesystem oder Schallschutzfenstern; Z 6 (Unternehmen) ist ohne Ortsangabe. `none` vor 2025. -/
+    Sockelsanierung, Energiesystem oder Schallschutzfenstern, der Eigentümer in der selbst benützten Wohnung nach Z 4 immer.
+    Kleingartenwohnhäuser zählen für die Personen der Z 1 als Gebäude (Lesart 5). Z 6 (Unternehmen) ist ohne Ortsangabe.
+    `none` vor 2025. -/
 def werberZulaessig (zusicherung : Datum) (ort : Ort) (a : Antragsteller) (sockelOderEnergieOderSchallfenster : Bool) : Option Bool :=
   if Datum.lt zusicherung inkraft2025 then none
-  else some (match a with
-    | .liegenschaftseigentuemer | .bauberechtigter | .verwalter =>
-        ort == .gebaeude || (ort == .wohnung && sockelOderEnergieOderSchallfenster)
-    | .eigentuemergemeinschaft g => g && (ort == .gebaeude || (ort == .wohnung && sockelOderEnergieOderSchallfenster))
+  else
+    let z1z2 := ort == .gebaeude || ort == .kleingarten || (ort == .wohnung && sockelOderEnergieOderSchallfenster)
+    some (match a with
+    | .liegenschaftseigentuemer selbst => z1z2 || (ort == .wohnung && selbst)
+    | .bauberechtigter | .verwalter => z1z2
+    | .eigentuemergemeinschaft g => g && z1z2
     | .mieter | .wohnungseigentuemerSelbstbenuetzt => ort == .wohnung
     | .nutzungsberechtigterKleingarten g => g && ort == .kleingarten
     | .unternehmenEnergieWasser => true)
 
-example : werberZulaessig ⟨2026, 1, 1⟩ .gebaeude .liegenschaftseigentuemer false = some true ∧
+example : werberZulaessig ⟨2026, 1, 1⟩ .gebaeude (.liegenschaftseigentuemer false) false = some true ∧
+    werberZulaessig ⟨2026, 1, 1⟩ .wohnung (.liegenschaftseigentuemer false) false = some false ∧
+    werberZulaessig ⟨2026, 1, 1⟩ .wohnung (.liegenschaftseigentuemer true) false = some true ∧
+    werberZulaessig ⟨2026, 1, 1⟩ .kleingarten (.liegenschaftseigentuemer false) false = some true ∧
     werberZulaessig ⟨2026, 1, 1⟩ .wohnung .bauberechtigter false = some false ∧
     werberZulaessig ⟨2026, 1, 1⟩ .wohnung .verwalter true = some true ∧
     werberZulaessig ⟨2026, 1, 1⟩ .gebaeude (.eigentuemergemeinschaft false) false = some false ∧
@@ -212,38 +234,43 @@ example : werberZulaessig ⟨2026, 1, 1⟩ .gebaeude .liegenschaftseigentuemer f
     werberZulaessig ⟨2026, 1, 1⟩ .kleingarten (.nutzungsberechtigterKleingarten true) false = some true ∧
     werberZulaessig ⟨2026, 1, 1⟩ .kleingarten (.nutzungsberechtigterKleingarten false) false = some false ∧
     werberZulaessig ⟨2026, 1, 1⟩ .wohnung .unternehmenEnergieWasser false = some true ∧
-    werberZulaessig ⟨2024, 12, 31⟩ .gebaeude .liegenschaftseigentuemer false = none := by decide
+    werberZulaessig ⟨2024, 12, 31⟩ .gebaeude (.liegenschaftseigentuemer false) false = none := by decide
 
 /-! ## Alter des Gebäudes (§ 36 Z 1 lit a) und Umfang (§ 38) -/
 
 /-- § 36 Z 1 lit a: Liegt die Baubewilligung am Antragstag mindestens 20 Jahre zurück, oder greift eine Ausnahme
-    (Kleingartenwohnhaus, Energiesystem, Sonnenschutz, Maßnahmen für Menschen mit Behinderung)? `none` vor März 2024. -/
-def altGenug (bewilligt antrag : Datum) (ausnahme : Bool) : Option Bool :=
-  if Datum.lt antrag inkraft2024 then none
+    (Kleingartenwohnhaus, Energiesystem, Sonnenschutz, Maßnahmen für Menschen mit Behinderung)? `none` bei Zusicherung vor
+    März 2024. -/
+def altGenug (zusicherung bewilligt antrag : Datum) (ausnahme : Bool) : Option Bool :=
+  if Datum.lt zusicherung inkraft2024 then none
   else some (ausnahme || Datum.le (Datum.plusJahre bewilligt 20) antrag)
 
 theorem baubewilligung_zwanzig_jahre :
-    altGenug ⟨2006, 5, 4⟩ ⟨2026, 5, 3⟩ false = some false ∧ altGenug ⟨2006, 5, 4⟩ ⟨2026, 5, 4⟩ false = some true := by decide
+    altGenug ⟨2026, 9, 1⟩ ⟨2006, 5, 4⟩ ⟨2026, 5, 3⟩ false = some false ∧
+    altGenug ⟨2026, 9, 1⟩ ⟨2006, 5, 4⟩ ⟨2026, 5, 4⟩ false = some true := by decide
 
-example : altGenug ⟨2025, 1, 1⟩ ⟨2026, 5, 3⟩ true = some true ∧ altGenug ⟨1990, 1, 1⟩ ⟨2024, 2, 29⟩ false = none := by decide
+example : altGenug ⟨2026, 9, 1⟩ ⟨2025, 1, 1⟩ ⟨2026, 5, 3⟩ true = some true ∧
+    altGenug ⟨2024, 2, 29⟩ ⟨1990, 1, 1⟩ ⟨2024, 1, 2⟩ false = none := by decide
 
 /-- § 38 Satz 2: Dürfen Maßnahmen an oder in Wohnhäusern mit geringem Verbesserungsanteil oder nur Erhaltung gefördert werden?
-    Nur zusammen mit thermischer Sanierung oder Energiesystem. Bei höherem Verbesserungsanteil sagt Satz 2 nichts (`none`); ebenso
-    vor März 2024. -/
-def geringeVerbesserungFoerderbar (tag : Datum) (geringerAnteil thermischOderEnergie : Bool) : Option Bool :=
-  if Datum.lt tag inkraft2024 || !geringerAnteil then none else some thermischOderEnergie
+    ‚Nur im Zusammenhang‘ mit thermischer Sanierung oder Energiesystem ist eine notwendige Bedingung: ohne sie `nein`, mit ihr
+    `offen` (kein Anspruch, die übrigen Voraussetzungen bleiben). Bei höherem Verbesserungsanteil sagt Satz 2 nichts (`none`);
+    ebenso bei Zusicherung vor März 2024. -/
+def geringeVerbesserungFoerderbar (zusicherung : Datum) (geringerAnteil thermischOderEnergie : Bool) : Option Wertung :=
+  if Datum.lt zusicherung inkraft2024 || !geringerAnteil then none
+  else some (if thermischOderEnergie then .offen else .nein)
 
-example : geringeVerbesserungFoerderbar ⟨2026, 1, 1⟩ true false = some false ∧
-    geringeVerbesserungFoerderbar ⟨2026, 1, 1⟩ true true = some true ∧
+example : geringeVerbesserungFoerderbar ⟨2026, 1, 1⟩ true false = some .nein ∧
+    geringeVerbesserungFoerderbar ⟨2026, 1, 1⟩ true true = some .offen ∧
     geringeVerbesserungFoerderbar ⟨2026, 1, 1⟩ false false = none ∧
     geringeVerbesserungFoerderbar ⟨2024, 1, 1⟩ true true = none := by decide
 
 /-! ## Deckung aus den Mietzinsen (§ 39) -/
 
 /-- § 39 Abs 1 Satz 1, Abs 2: Förderbare Kosten in Cent: der Teil der Kosten (einschließlich der notwendigen
-    Finanzierungskosten), den 80 vH der erwarteten Einnahmen der nächsten fünf Jahre nicht decken (80 vH abgerundet). Bei Maßnahmen nach § 37 Z 2 oder Z 11 (`ausgenommen`) gilt Abs 1 nicht. `none` vor März 2024. -/
-def foerderbareKosten (tag : Datum) (kosten einnahmenFuenfJahre : Nat) (ausgenommen : Bool) : Option Nat :=
-  if Datum.lt tag inkraft2024 then none
+    Finanzierungskosten), den 80 vH der erwarteten Einnahmen der nächsten fünf Jahre nicht decken (80 vH abgerundet). Bei Maßnahmen nach § 37 Z 2 oder Z 11 (`ausgenommen`) gilt Abs 1 nicht. `none` bei Zusicherung vor März 2024. -/
+def foerderbareKosten (zusicherung : Datum) (kosten einnahmenFuenfJahre : Nat) (ausgenommen : Bool) : Option Nat :=
+  if Datum.lt zusicherung inkraft2024 then none
   else some (if ausgenommen then kosten else kosten - einnahmenFuenfJahre * 80 / 100)
 
 /-- Mehr Einnahmen lassen nie mehr förderbare Kosten übrig. -/
@@ -267,18 +294,18 @@ example : (5200000 : Nat) ≤ 6000000 :=
 
 /-! ## Zuschüsse, Bürgschaft, Rechnungen (§§ 44, 46, 53) -/
 
-/-- § 44 Abs 2 Satz 1: Ein laufender nichtrückzahlbarer Zuschuss darf nur für mindestens zehn Jahre gewährt werden. `none` vor
-    März 2024. -/
-def laufzeitZulaessig (tag : Datum) (jahre : Nat) : Option Bool :=
-  if Datum.lt tag inkraft2024 then none else some (decide (10 ≤ jahre))
+/-- § 44 Abs 2 Satz 1: Ein laufender nichtrückzahlbarer Zuschuss darf nur für mindestens zehn Jahre gewährt werden. `none` bei
+    Zusicherung vor März 2024. -/
+def laufzeitZulaessig (zusicherung : Datum) (jahre : Nat) : Option Bool :=
+  if Datum.lt zusicherung inkraft2024 then none else some (decide (10 ≤ jahre))
 
 example : laufzeitZulaessig ⟨2026, 1, 1⟩ 10 = some true ∧ laufzeitZulaessig ⟨2026, 1, 1⟩ 9 = some false ∧
     laufzeitZulaessig ⟨2024, 1, 1⟩ 10 = none := by decide
 
-/-- § 44 Abs 2 Satz 3: Wurde die Verwendung der Eigenmittel binnen eines Jahres nach Baudurchführung nachgewiesen? `none` vor
-    März 2024. -/
-def eigenmittelNachweisRechtzeitig (baudurchfuehrung nachweis : Datum) : Option Wertung :=
-  if Datum.lt nachweis inkraft2024 then none
+/-- § 44 Abs 2 Satz 3: Wurde die Verwendung der Eigenmittel binnen eines Jahres nach Baudurchführung nachgewiesen? `none` bei
+    Zusicherung vor März 2024. -/
+def eigenmittelNachweisRechtzeitig (zusicherung baudurchfuehrung nachweis : Datum) : Option Wertung :=
+  if Datum.lt zusicherung inkraft2024 then none
   else some (rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre baudurchfuehrung 1) nachweis)
 
 /-- § 59 Abs 1: Wurde die Endabrechnung binnen zwölf Monaten nach Abschluss der Bauführung vorgelegt? `none` vor 2015. -/
@@ -295,15 +322,17 @@ def ziviltechnikerErmittlung : Wertung → Wertung
 /-- Abschluss am 16. März 2025; letzter Tag 16. März 2026 (Montag). -/
 example : endabrechnungRechtzeitig ⟨2025, 3, 16⟩ ⟨2026, 3, 16⟩ = some .ja ∧
     endabrechnungRechtzeitig ⟨2025, 3, 16⟩ ⟨2026, 3, 17⟩ = some .nein ∧
-    eigenmittelNachweisRechtzeitig ⟨2025, 3, 15⟩ ⟨2026, 3, 16⟩ = some .offen ∧
-    eigenmittelNachweisRechtzeitig ⟨2025, 3, 15⟩ ⟨2026, 3, 17⟩ = some .nein ∧
+    eigenmittelNachweisRechtzeitig ⟨2024, 6, 1⟩ ⟨2025, 3, 15⟩ ⟨2026, 3, 16⟩ = some .offen ∧
+    eigenmittelNachweisRechtzeitig ⟨2024, 6, 1⟩ ⟨2025, 3, 15⟩ ⟨2026, 3, 17⟩ = some .nein ∧
+    eigenmittelNachweisRechtzeitig ⟨2023, 6, 1⟩ ⟨2025, 3, 15⟩ ⟨2026, 3, 17⟩ = none ∧
     endabrechnungRechtzeitig ⟨2013, 1, 1⟩ ⟨2014, 1, 2⟩ = none := by decide +kernel
 
 example : ziviltechnikerErmittlung .ja = .nein ∧ ziviltechnikerErmittlung .nein = .offen ∧
     ziviltechnikerErmittlung .offen = .offen := by decide
 
 /-- § 46 Abs 2: Deckt die Bürgschaft den Rückstand? Er darf, gerechnet vom Tag der Geltendmachung, nicht länger als drei Jahre
-    zurückliegen (bis zum Jahrestag). *Lesart:* Die Grenze trifft nur Rückstände, nicht den Darlehensbetrag und die Kosten. `none` vor 2015. -/
+    zurückliegen (bis zum Jahrestag). *Lesart:* Die Grenze trifft nur Rückstände, nicht den Darlehensbetrag und die Kosten. *Lesart:* Die drei Jahre werden vorwärts
+    vom Rückstandstag gerechnet; bei einem Rückstand vom 28. Februar vor einem Schaltjahr ergäbe Rückwärtsrechnen einen Tag mehr. `none` vor 2015. -/
 def rueckstandGedeckt (rueckstand geltendmachung : Datum) : Option Bool :=
   if Datum.lt geltendmachung inkraft2015 then none
   else some (Datum.le geltendmachung (Datum.plusJahre rueckstand 3))
@@ -313,20 +342,21 @@ example : rueckstandGedeckt ⟨2023, 6, 1⟩ ⟨2026, 6, 1⟩ = some true ∧ ru
 
 /-- § 53 Abs 2 Satz 2: Darf die Rechnung nach ihrem Datum beigelegt werden? Höchstens sechs Monate vor Antragstellung; für die
     Hauptmietzinsabrechnung gilt das nicht. Bei einem Monatsende gehen Vor- und Rückwärtsrechnung auseinander (`offen`). `none`
-    vor März 2024. -/
-def rechnungJungGenug (rechnung antrag : Datum) (hauptmietzinsabrechnung : Bool) : Option Wertung :=
-  if Datum.lt antrag inkraft2024 then none
+    bei Zusicherung vor März 2024. -/
+def rechnungJungGenug (zusicherung rechnung antrag : Datum) (hauptmietzinsabrechnung : Bool) : Option Wertung :=
+  if Datum.lt zusicherung inkraft2024 then none
   else some (
     if hauptmietzinsabrechnung || Datum.le antrag (Datum.plusMonate rechnung 6) then .ja
-    else if (Datum.plusTage rechnung 1).tag = 1 ∧ Datum.le antrag (Datum.plusMonate (Datum.plusTage rechnung 1) 6) then .offen
+    else if (Datum.plusTage rechnung 1).tag = 1 ∧ Datum.lt antrag (Datum.plusMonate (Datum.plusTage rechnung 1) 6) then .offen
     else .nein)
 
 theorem rechnung_sechs_monate :
-    rechnungJungGenug ⟨2025, 9, 15⟩ ⟨2026, 3, 15⟩ false = some .ja ∧
-    rechnungJungGenug ⟨2025, 9, 15⟩ ⟨2026, 3, 16⟩ false = some .nein ∧
-    rechnungJungGenug ⟨2026, 2, 28⟩ ⟨2026, 8, 31⟩ false = some .offen ∧
-    rechnungJungGenug ⟨2026, 2, 27⟩ ⟨2026, 8, 31⟩ false = some .nein ∧
-    rechnungJungGenug ⟨2020, 1, 1⟩ ⟨2026, 8, 31⟩ true = some .ja := by decide +kernel
+    rechnungJungGenug ⟨2026, 9, 1⟩ ⟨2025, 9, 15⟩ ⟨2026, 3, 15⟩ false = some .ja ∧
+    rechnungJungGenug ⟨2026, 9, 1⟩ ⟨2025, 9, 15⟩ ⟨2026, 3, 16⟩ false = some .nein ∧
+    rechnungJungGenug ⟨2026, 9, 1⟩ ⟨2026, 2, 28⟩ ⟨2026, 8, 31⟩ false = some .offen ∧
+    rechnungJungGenug ⟨2026, 9, 1⟩ ⟨2026, 2, 28⟩ ⟨2026, 9, 1⟩ false = some .nein ∧
+    rechnungJungGenug ⟨2026, 9, 1⟩ ⟨2026, 2, 27⟩ ⟨2026, 8, 31⟩ false = some .nein ∧
+    rechnungJungGenug ⟨2026, 9, 1⟩ ⟨2020, 1, 1⟩ ⟨2026, 8, 31⟩ true = some .ja := by decide +kernel
 
 /-! ## Vergabe an die Stadt Wien (§ 56 Abs 3) und Veräußerungsverbot (§ 41) -/
 
