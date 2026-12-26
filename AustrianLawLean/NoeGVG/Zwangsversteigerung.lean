@@ -32,7 +32,8 @@ Abgefragt am 26. Dezember 2026 (Justiz, Suchworte ‚Grundverkehr UND erneute Ve
 
 * **Ohne Antrag auf Zulassung wird der erste Zuschlag wirksam (`ohne_zulassungsantrag_erster_zuschlag`):** Fragt in vier
   Wochen niemand um Zulassung an, ist nach Abs 6 und 7 der Zuschlag des ersten Termins wirksam zu erklären, ohne
-  besonderen Antrag der meistbietenden Person.
+  besonderen Antrag der meistbietenden Person. Vorausgesetzt ist, dass diese ihren Antrag nach § 30 Abs 1 rechtzeitig
+  gestellt hatte.
 
 **Lesart:** Hatte die erste meistbietende Person die Frist des § 30 Abs 1 versäumt und kommt niemand, sagt das Modell
 `offen` (Abs 7 gegen § 30 Abs 5).
@@ -63,7 +64,8 @@ def neutermin (stichtag : Datum) (zulassungsantrag bieter gueltigesAnbot ersterV
   else if ersterVersaeumt then some .offen
   else some .zuschlagErstenWirksam
 
-/-- Ohne Zulassungsantrag wird der erste Zuschlag wirksam. -/
+/-- Ohne Zulassungsantrag wird der erste Zuschlag wirksam, wenn die erste meistbietende Person ihren Antrag rechtzeitig gestellt
+    hatte. -/
 theorem ohne_zulassungsantrag_erster_zuschlag (stichtag : Datum) (b g : Bool) (ht : Datum.lt stichtag paragraph30Ab = false) :
     neutermin stichtag false b g false = some .zuschlagErstenWirksam := by
   unfold neutermin

@@ -44,6 +44,8 @@ für frühere Tage `none`. Die Aufforderung mit Frist des § 17 Abs 1 gab es sch
 
 ## Nicht modelliert
 
+Inzwischen abgebildet, auch wenn unten noch genannt: `OoeGVG.Zwangsversteigerung` (§ 21 Abs 5 und 6).
+
 * § 7 Abs 3 (Genehmigung nach den Verhältnissen im örtlichen Bereich), §§ 8, 9 (Ausländer), § 11, § 16 (Grundbuch),
   § 18 außer Abs 2, §§ 19, 22 bis 34.
 * § 12 Abs 4 bis 6 (Verfall, Veräußerung), § 21 Abs 4 bis 6 (geringstes Gebot, Ausfall des neuen Termins), § 35 Abs 3

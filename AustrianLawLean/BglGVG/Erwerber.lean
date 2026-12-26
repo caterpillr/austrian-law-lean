@@ -59,8 +59,9 @@ Grundverkehrsgesetz UND Großbetrieb‘): 0 Treffer. Die Wertungen bleiben Einga
 ## Befunde
 
 * **Ein Anteil genügt (`ein_anteil_genuegt`):** Anders als in Oberösterreich (§ 4 Abs 8 Oö. GVG verlangt die
-  Anteilsmehrheit) nennt § 4 Abs 1 Z 5 keine Mindestbeteiligung: Jeder Erwerb eines Anteils an einer Gesellschaft mit
-  solchem Grund bedarf der Genehmigung, soweit keine Ausnahme des § 5 greift.
+  Anteilsmehrheit) nennen § 4 Abs 1 Z 5 und 6 keine Mindestbeteiligung: Bei einer GmbH, eingetragenen Erwerbs- oder
+  Personengesellschaft, Stiftung oder einem Fonds mit solchem Grund bedarf jeder Anteilserwerb der Genehmigung, soweit
+  keine Ausnahme des § 5 greift. Die Aktiengesellschaft ist nicht genannt.
 * **Banken dürfen ein Pfandrecht bekommen (`bank_pfand_frei`):** Das Pfandrecht zugunsten einer nutzungsberechtigten Bank
   oder Versicherung ist genehmigungsfrei.
 * **Die 150 000 Euro sind streng (`grossbetrieb`):** Erst ein Einheitswert über 150 000 Euro macht den Betrieb zum
@@ -93,42 +94,59 @@ def paragraph5Ab : Datum := ⟨2014, 6, 19⟩
 
 /-! ## § 4 Abs 1 Z 5 bis 7 -/
 
+/-- Träger des Grundes nach § 4 Abs 1 Z 5 und 6. -/
+inductive Traeger where
+  /-- Gesellschaft mit beschränkter Haftung. -/
+  | gmbh
+  /-- Eingetragene Erwerbsgesellschaft oder Personengesellschaft des Handelsrechts. -/
+  | personengesellschaft
+  /-- Stiftung, Privatstiftung oder Fonds (Z 6). -/
+  | stiftungOderFonds
+  /-- Aktiengesellschaft und alle anderen, die Z 5 und 6 nicht nennen. -/
+  | sonstige
+  deriving DecidableEq, Repr
+
 /-- § 4 Abs 1 Z 5 und 6: Genehmigungspflicht des Anteilserwerbs, vorbehaltlich einer Ausnahme nach § 5 Abs 1
-    (`ausnahme`). `grundOderAnspruch`: die Gesellschaft, Stiftung oder der Fonds hat land- oder forstwirtschaftliche
-    Grundstücke oder einen Anspruch darauf. -/
-def anteilGenehmigungspflichtig (stichtag : Datum) (grundOderAnspruch ausnahme : Bool) : Option Bool :=
+    (`ausnahme`). `grundOderAnspruch`: der Träger hat land- oder forstwirtschaftliche Grundstücke oder einen Anspruch
+    darauf. `some false` heißt nur: nicht nach Z 5 oder 6. -/
+def anteilGenehmigungspflichtig (stichtag : Datum) (form : Traeger) (grundOderAnspruch ausnahme : Bool) : Option Bool :=
   if Datum.lt stichtag paragraph4Ab then none
-  else some (grundOderAnspruch && !ausnahme)
+  else some (form != .sonstige && grundOderAnspruch && !ausnahme)
 
-/-- Ein Anteil genügt: Es kommt nicht auf die Höhe der Beteiligung an. -/
-theorem ein_anteil_genuegt (stichtag : Datum) (ht : Datum.lt stichtag paragraph4Ab = false) :
-    anteilGenehmigungspflichtig stichtag true false = some true := by
+/-- Bei den genannten Trägern genügt ein Anteil: Es kommt nicht auf die Höhe der Beteiligung an. -/
+theorem ein_anteil_genuegt (stichtag : Datum) (form : Traeger) (ht : Datum.lt stichtag paragraph4Ab = false)
+    (hf : form ≠ .sonstige) : anteilGenehmigungspflichtig stichtag form true false = some true := by
   unfold anteilGenehmigungspflichtig
-  simp [ht]
+  cases form <;> simp [ht] at hf ⊢
 
-example : anteilGenehmigungspflichtig ⟨2026, 1, 1⟩ true false = some true := ein_anteil_genuegt _ (by decide)
-example : anteilGenehmigungspflichtig ⟨2026, 1, 1⟩ false false = some false := by decide
-example : anteilGenehmigungspflichtig ⟨2026, 1, 1⟩ true true = some false := by decide
-example : anteilGenehmigungspflichtig ⟨2007, 4, 5⟩ true false = none := by decide
+example : anteilGenehmigungspflichtig ⟨2026, 1, 1⟩ .gmbh true false = some true :=
+  ein_anteil_genuegt _ _ (by decide) (by decide)
+example : anteilGenehmigungspflichtig ⟨2026, 1, 1⟩ .sonstige true false = some false := by decide
+example : anteilGenehmigungspflichtig ⟨2026, 1, 1⟩ .gmbh false false = some false := by decide
+example : anteilGenehmigungspflichtig ⟨2026, 1, 1⟩ .stiftungOderFonds true true = some false := by decide
+example : anteilGenehmigungspflichtig ⟨2007, 4, 5⟩ .gmbh true false = none := by decide
 
 /-- § 4 Abs 1 Z 7: Bedarf die Einräumung eines Pfandrechts zugunsten eines Nutzungsberechtigten der Genehmigung?
     `bankOderVersicherung`: für eine Bank oder Versicherung. `bestandteil`: das Pfandrecht ist unmittelbar Bestandteil
-    eines genehmigungsbedürftigen Rechtsgeschäfts. -/
-def pfandGenehmigungspflichtig (stichtag : Datum) (nutzungsberechtigt bankOderVersicherung bestandteil : Bool) : Option Bool :=
+    eines genehmigungsbedürftigen Rechtsgeschäfts. `ausnahme`: eine Ausnahme nach § 5 Abs 1 (§ 4 Abs 1 Einleitung). -/
+def pfandGenehmigungspflichtig (stichtag : Datum) (nutzungsberechtigt bankOderVersicherung bestandteil ausnahme : Bool) :
+    Option Bool :=
   if Datum.lt stichtag paragraph4Ab then none
-  else some (nutzungsberechtigt && !bankOderVersicherung && !bestandteil)
+  else some (nutzungsberechtigt && !bankOderVersicherung && !bestandteil && !ausnahme)
 
 /-- Ein Pfandrecht für eine Bank oder Versicherung braucht keine eigene Genehmigung. -/
-theorem bank_pfand_frei (stichtag : Datum) (n b : Bool) (ht : Datum.lt stichtag paragraph4Ab = false) :
-    pfandGenehmigungspflichtig stichtag n true b = some false := by
+theorem bank_pfand_frei (stichtag : Datum) (n b a : Bool) (ht : Datum.lt stichtag paragraph4Ab = false) :
+    pfandGenehmigungspflichtig stichtag n true b a = some false := by
   unfold pfandGenehmigungspflichtig
   simp [ht]
 
-example : pfandGenehmigungspflichtig ⟨2026, 1, 1⟩ true false false = some true := by decide
-example : pfandGenehmigungspflichtig ⟨2026, 1, 1⟩ true true false = some false := bank_pfand_frei _ _ _ (by decide)
-example : pfandGenehmigungspflichtig ⟨2026, 1, 1⟩ true false true = some false := by decide
-example : pfandGenehmigungspflichtig ⟨2026, 1, 1⟩ false false false = some false := by decide
-example : pfandGenehmigungspflichtig ⟨2007, 4, 5⟩ true false false = none := by decide
+example : pfandGenehmigungspflichtig ⟨2026, 1, 1⟩ true false false false = some true := by decide
+example : pfandGenehmigungspflichtig ⟨2026, 1, 1⟩ true true false false = some false :=
+  bank_pfand_frei _ _ _ _ (by decide)
+example : pfandGenehmigungspflichtig ⟨2026, 1, 1⟩ true false true false = some false := by decide
+example : pfandGenehmigungspflichtig ⟨2026, 1, 1⟩ true false false true = some false := by decide
+example : pfandGenehmigungspflichtig ⟨2026, 1, 1⟩ false false false false = some false := by decide
+example : pfandGenehmigungspflichtig ⟨2007, 4, 5⟩ true false false false = none := by decide
 
 /-! ## § 2 Abs 8 und § 4 Abs 3 Z 3: Großbetrieb und Eigenjagd -/
 
@@ -155,7 +173,8 @@ theorem einzelne_bereit_nicht_imstande :
 
 /-- § 4 Abs 3 Z 3: jedenfalls zu untersagen, wenn alle drei Voraussetzungen feststehen: Erwerb zur Bildung oder
     Vergrößerung, überwiegendes öffentliches Interesse, ein Interessent nach `zahlenderInteressent`.
-    Ob der Betrieb nach § 2 Abs 8 ein Großbetrieb ist, steckt in `zurBildungOderVergroesserung`. -/
+    Ob der Betrieb nach § 2 Abs 8 ein Großbetrieb ist, steckt in `zurBildungOderVergroesserung`. Die Genehmigung wegen
+    Unabwendbarkeit nach § 6 Abs 1 (`BglGVG.Verfahren.genehmigungWegenUnabwendbarkeit`) geht vor. -/
 def untersagungZ3 (stichtag : Datum) (zurBildungOderVergroesserung interesseUeberwiegt : Wertung) (mehrere : Bool)
     (bereit imstande : Wertung) : Option Wertung :=
   if Datum.lt stichtag paragraph4Ab then none

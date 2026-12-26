@@ -74,6 +74,8 @@ Parameter vom Typ `Wertung`, Voreinstellung `offen`. (4) Ist Abs 1 verneint (das
 
 ## Nicht modelliert
 
+Inzwischen abgebildet, auch wenn unten noch genannt: `KGVG.Erwerber` (§§ 3, 5, 5a, § 10 Abs 4).
+
 * § 8 Abs 2 lit a zweiter Fall (Geh-, Fahr-, Bringungs- und Leitungsrechte, Feld-, Wald- oder Weidedienstbarkeiten,
   Forstnutzungsrechte und Gebäudedienstbarkeiten) ist nicht als eigenes Feld modelliert; `agrarverfahren` deckt nur den Agrarverfahren-Fall.
 * § 8 Abs 1 lit b bis d im Einzelnen (Übergaben nach § 8 Abs 2 lit d bis i, Ausgedinge, Enteignung), § 8 Abs 2 lit a

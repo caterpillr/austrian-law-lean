@@ -76,6 +76,8 @@ mit Baugrundstücken und den Erwerb durch ausländische Staatsangehörige regelt
 
 ## Nicht modelliert
 
+Inzwischen abgebildet, auch wenn unten noch genannt: `BglGVG.Erwerber` (Anteile, Pfandrechte, Großbetrieb).
+
 * § 4 Abs 1 Z 5 und 6 (Gesellschaftsanteile und Stiftungen mit Grundbesitz), Z 7 (Pfandrechte). Das Modell kennt
   Eigentum, Fruchtnießung, Baurecht und Bestandnahme (Z 1 bis 4 als Art).
 * § 4 Abs 3 Z 3 (Großbetrieb und Eigenjagd mit Verkehrswertprüfung), § 5 Abs 1 Z 5 bis 7 im Einzelnen (Agrarverfahren,
