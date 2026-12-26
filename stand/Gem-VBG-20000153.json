@@ -45,6 +45,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/SbgGVBG/Aufloesung.lean",
         "AustrianLawLean/SbgGVBG/Dienstverhaeltnis.lean"
       ],
       "notiz": "Abs 1 zitiert"
@@ -208,7 +209,120 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/SbgGVBG/Aufloesung.lean",
         "AustrianLawLean/SbgGVBG/Ende.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LSB40026937",
+      "hash": "sha256:b4758a3dcec3559c4b4d65d95ca56b7640fb81bfa8bf2c3c836b5a8d5600a1f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Verbrauch.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LSB40017940",
+      "hash": "sha256:58ff785f293049699007624261bd93f65ef420809866443f8db32858a0344e56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Verbrauch.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LSB40026944",
+      "hash": "sha256:99cb122ba6560eb9efcef33e30eba467850dc9c3ae61e04727d9621361ba0498",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Verbrauch.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LSB40003612",
+      "hash": "sha256:f440903ebd95d0431981d08a39a4a557d5b2d523c511fbc256d18e11b48f23e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Verbrauch.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LSB40026945",
+      "hash": "sha256:9f4c70f3db981c7c8b28686e89d57c2e048bcb6d5ac7002757e45d77239d98b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Verbrauch.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LSB40017941",
+      "hash": "sha256:22c8860487b398f1ba164de1f1760d84be120d383ad8aed88a0d0f0efe1eec2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Verbrauch.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "114",
+      "dokumentnummer": "LSB40031479",
+      "hash": "sha256:747678cdd3d188f1f59fe3cae72197921a0933ceab532a10fb21181e8bb6e939",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Aufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "118",
+      "dokumentnummer": "LSB40016153",
+      "hash": "sha256:90aef3339e2f2b9e6cb4df01d50715ac5185403f855593d02546cb7d1a82b849",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Aufloesung.lean"
       ]
     }
   ]
