@@ -82,7 +82,8 @@ inductive Person where
   | radfahrer
   deriving DecidableEq, Repr
 
-/-- Abs 2 Satz 1 und 3: Auf dem Schutzweg sind Fußgänger und Rollschuhfahrer genannt, auf der Radfahrerüberfahrt Radfahrer und Rollschuhfahrer. -/
+/-- Abs 2 Satz 1 und 3: Auf dem Schutzweg sind Fußgänger und Rollschuhfahrer genannt, auf der Radfahrerüberfahrt Radfahrer und Rollschuhfahrer.
+    * @key 10011336/p9/abs2/satz3 -/
 def geschuetzt : Querung → Person → Bool
   | .schutzweg, .fussgaenger => true
   | .schutzweg, .rollschuhfahrer => true
@@ -132,7 +133,8 @@ def ausloeser (q : Querung) (gehindert gefaehrdet : Wertung) : Wertung :=
   | .radfahrerueberfahrt => oder gefaehrdet (und gehindert offen)
 
 /-- **Muss ich vor dem Schutzweg anhalten?** (§ 9 Abs 2 StVO). `benuetztOderWill`: Die Person befindet sich auf der Querungsstelle oder will sie erkennbar benützen (Wertung). `gehindert` und `gefaehrdet`: Sie würde bei Fortsetzung der Fahrt gehindert oder gefährdet (Wertungen). Der Verzicht
-    (`verhalten`) hebt die Pflicht auf, wenn er `ja` ist (nur unmissverständliches Verhalten). `offen`, wenn eine Wertung offen bleibt und die Pflicht nicht schon entfällt. -/
+    (`verhalten`) hebt die Pflicht auf, wenn er `ja` ist (nur unmissverständliches Verhalten). `offen`, wenn eine Wertung offen bleibt und die Pflicht nicht schon entfällt.
+    * @key 10011336/p9/abs2/satz1 -/
 def pflicht (schienenfahrzeug : Bool) (q : Querung) (p : Person) (benuetztOderWill gehindert gefaehrdet : Wertung) (verhalten : Verhalten) : Pflicht :=
   if schienenfahrzeug || !geschuetzt q p then .nichtErfasst
   else
@@ -144,7 +146,8 @@ def pflicht (schienenfahrzeug : Bool) (q : Querung) (p : Person) (benuetztOderWi
       | .nein => .keinAnhaltenNoetig
       | .offen => .offen
 
-/-- § 9 Abs 2 Satz 2: Der Lenker darf sich nur so schnell nähern, dass er vor dem Schutzweg anhalten kann: Der Anhalteweg (Reaktion und Bremsen, in Zentimetern; Parameter des Aufrufers) ist höchstens die Entfernung zum Schutzweg. -/
+/-- § 9 Abs 2 Satz 2: Der Lenker darf sich nur so schnell nähern, dass er vor dem Schutzweg anhalten kann: Der Anhalteweg (Reaktion und Bremsen, in Zentimetern; Parameter des Aufrufers) ist höchstens die Entfernung zum Schutzweg.
+    * @key 10011336/p9/abs2/satz2 -/
 def geschwindigkeitAngepasst (anhaltewegCm entfernungCm : Nat) : Bool := anhaltewegCm ≤ entfernungCm
 
 /-- Ausgewiesen (Definition, kein Befund; VwGH 334/73 `.X02`): Der Tatbestand der tatsächlichen Gefährdung oder Behinderung hängt nicht von der Geschwindigkeit ab; die Funktion liest die Geschwindigkeit nicht. -/
