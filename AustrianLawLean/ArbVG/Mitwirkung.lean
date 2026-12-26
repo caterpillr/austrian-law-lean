@@ -5,7 +5,7 @@ import AustrianLawLean.AVG.Fristen
 /-!
 # Mitwirkung des Betriebsrats: Beratung, Einstellung, Versetzung, Wirtschaft, Betriebsänderung (§§ 91, 92, 98, 99, 101, 108, 109 ArbVG)
 
-Fassung: RIS, geltende Fassung am 10. Dezember 2026. Arbeitsverfassungsgesetz (ArbVG), Gesetzesnummer 10008329: § 91 (`NOR12097063`),
+Fassung: RIS, geltende Fassung am 10. Dezember 2026. Arbeitsverfassungsgesetz (ArbVG), Gesetzesnummer `10008329`: § 91 (`NOR12097063`),
 § 92 (`NOR12097064`), § 98 (`NOR12097071`), § 99 (`NOR40143021`), § 101 (`NOR12097075`), § 108 (`NOR40275623`, ab 19. Februar 2026),
 § 109 (`NOR40123100`), § 169 (`NOR12112274`).
 
@@ -96,21 +96,20 @@ Rechtssatz sagt nicht ausdrücklich, ob eine nachträgliche Zustimmung die Unwir
 * **Jahresabschluss (`jahresabschluss_grenzen`):** Handel, Banken und Versicherungen ab 30, sonstige Betriebe ab 70 dauernd beschäftigten Arbeitnehmern,
   Industrie und Bergbau unabhängig von der Zahl (**Lesart** des Wortlauts: für sie nennt § 108 Abs 3 keine Zahl; ob die Schwelle „mindestens 70“ auch für sie gelten soll, sagt der Wortlaut nicht ausdrücklich).
 * **Betriebsänderung (`betriebsaenderung_faelle`):** Verlegung ist eine (RS0113898); drohende Insolvenz allein nie (RS0051195); Kündigung aller mit Angebot neuer
-  Arbeitsverhältnisse nicht (RS0051190); sonst entscheidet das Ausmaß, eine Wertung. Eine Betriebsvereinbarung nach Abs 3 ist erst ab 20 dauernd
+  Arbeitsverhältnisse nicht (RS0051190); sonst ja, nur bei Rationalisierung oder Automatisierung (Z 6) kommt es auf die erhebliche Bedeutung an, eine Wertung. Eine Betriebsvereinbarung nach Abs 3 ist erst ab 20 dauernd
   beschäftigten Arbeitnehmern möglich (`betriebsvereinbarung109_grenzen`).
 
 **Annahmen:** „Vierteljährlich“ wird als Abstand von drei Monaten ab der letzten Beratung gelesen (nicht als Kalenderquartal; der Wortlaut sagt es nicht
-ausdrücklich), mit Fristende nach §§ 32, 33 AVG (der Aufrufer gibt den `Kalender` an; ob der Abstand eine „Frist“ im Sinn des § 169 ist, ist nicht durch gelesene Rechtsprechung belegt). Zahlen dauernd beschäftigter Arbeitnehmer gibt der Aufrufer an. Für die Einstufung als Betriebsänderung sind Ausmaß, Erheblichkeit und die
+ausdrücklich), mit Fristende nach §§ 32, 33 AVG (der Aufrufer gibt den `Kalender` an; ob der Abstand eine „Frist“ im Sinn des § 169 ist, ist nicht durch gelesene Rechtsprechung belegt). Zahlen dauernd beschäftigter Arbeitnehmer gibt der Aufrufer an. Für die Einstufung sind die Bedeutung bei Z 6 und die
 wesentlichen Nachteile Wertungen ohne Voreinstellung. Ob die Auflösung von Arbeitsverhältnissen mit Meldepflicht (Abs 1 Z 1a) unter „Z 1 bis 6“ in Abs 3
 fällt, sagt der Wortlaut nicht ausdrücklich; das Modell lässt es `offen`. **Lesart:** Der Ausschluss einer Betriebsänderung bei Kündigung aller mit Angebot neuer Arbeitsverhältnisse (RS0051190) wird auf jede Art
 angewandt, auch auf die Verlegung.
 
 ## Nicht modelliert
 
-* Allgemeine Auskunft (§ 91), personelles Informationsrecht (§ 98): Generalklauseln ohne Schwelle, deren Anwendung eine Wertung ist; Einzelheiten zu
-  § 99 Abs 1, 2 und 5, Überlassene Arbeitskräfte, die Entscheidung des Gerichts über die Ersetzung der Zustimmung (§ 101; RS0051231: Interessenabwägung),
-  Verständigung des Betriebsrats bei Kündigung (siehe `ArbVG.Kuendigungsverfahren`), Konzernabschluss (§ 108 Abs 4), Sozialplan und Schlichtungsstelle
-  (§ 109 Abs 3 Satz 3), Rechte der Interessenvertretungen (§ 92 Abs 2).
+* Die Generalklauseln als Wertungen (Interessen der Arbeitnehmer, Bedeutung nach Z 6, Auswirkungen) und die Interessenabwägung des Gerichts nach § 101 (RS0051231).
+* Verständigung des Betriebsrats bei Kündigung (siehe `ArbVG.Kuendigungsverfahren`). Auskunft, Konzern- und Umstellungsinformation, § 99 Abs 1, 2 und 5,
+  Konzernabschluss, Zusatzabgeltung und die Rechte zu §§ 92 und 98 stehen in `ArbVG.Informationsrechte91`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -153,7 +152,10 @@ structure MwEinstellung where
   /-- Die Entscheidung über die Einstellung könnte bei einer Beratung vorher nicht rechtzeitig erfolgen (Wertung). -/
   entscheidungNichtRechtzeitig : Wertung
 
-/-- **Besondere Beratung bei der Einstellung (§ 99 Abs 3 ArbVG).** -/
+/-- **Besondere Beratung bei der Einstellung (§ 99 Abs 3 ArbVG).**
+@key p99/abs3/satz1
+@key p99/abs3/satz2
+@key p99/abs3/satz3 -/
 def beratungBeiEinstellung (e : MwEinstellung) : BeratungsZeitpunkt :=
   if e.besondereBeratungVerlangt || !e.allgemeineInformationErfolgt then
     match e.entscheidungNichtRechtzeitig with
@@ -169,8 +171,14 @@ structure Pflichten99 where
   mitteilungNachEinstellung : Bool
   deriving DecidableEq, Repr
 
-/-- Pflichten bei einer Einstellung (§ 99 Abs 3 und 4). -/
+/-- Pflichten bei einer Einstellung (§ 99 Abs 3 und 4). Ob die Mitteilung nach Abs 4 rechtzeitig war, rechnet `mitteilungEinstellungOffen`. -/
 def pflichten99 (e : MwEinstellung) : Pflichten99 := { beratung := beratungBeiEinstellung e, mitteilungNachEinstellung := true }
+
+/-- **§ 99 Abs 4 Satz 1:** Ist die Mitteilung über die erfolgte Einstellung versäumt oder noch offen? Sie ist unverzüglich zu machen; ob das so war, ist
+eine Wertung.
+@key p99/abs4/satz1 -/
+def mitteilungEinstellungOffen (mitgeteilt : Bool) (unverzueglich : Wertung) : Wertung :=
+  oder (ofBool (!mitgeteilt)) (nicht unverzueglich)
 
 /-- Versetzung (§ 101 ArbVG). -/
 structure MwVersetzung where
@@ -247,7 +255,7 @@ inductive Aenderungsart where
 /-- Geplantes Vorhaben des Betriebsinhabers. -/
 structure AenderungVorhaben where
   art : Aenderungsart
-  /-- Ausmaß der Maßnahme reicht für eine Betriebsänderung dieser Art (Wertung). -/
+  /-- Nur für Z 6: Die Maßnahme ist von erheblicher Bedeutung (Wertung). Die anderen Ziffern verlangen kein Ausmaß. -/
   ausmass : Wertung
   /-- Es liegt nur eine (drohende) Insolvenz vor (RS0051195). -/
   nurDrohendeInsolvenz : Bool
@@ -255,13 +263,23 @@ structure AenderungVorhaben where
   alleGekuendigtMitNeuemAngebot : Bool
 
 /-- **Liegt eine Betriebsänderung vor (§ 109 Abs 1 ArbVG)?** Nicht bei bloßer Insolvenz oder bei Kündigung mit Angebot neuer Arbeitsverhältnisse (RS0051190); die Verlegung ist
-eine (Wortlaut Z 2: des ganzen Betriebes oder von Betriebsteilen; RS0113898 betrifft die Verlegung des ganzen Betriebes); sonst entscheidet das Ausmaß (Wertung). **Lesart:** Der Ausschluss durch
-`alleGekuendigtMitNeuemAngebot` gilt hier für jede Art, auch für die Verlegung; RS0051190 sagt es allgemein, ohne die Arten zu nennen. -/
+eine (Wortlaut Z 2: des ganzen Betriebes oder von Betriebsteilen; RS0113898 betrifft die Verlegung des ganzen Betriebes). Von erheblicher Bedeutung muss
+nach dem Wortlaut nur eine Maßnahme der Z 6 sein; die anderen Ziffern verlangen kein Ausmaß (»wesentliche Nachteile« erst für Abs 3). **Lesart:** Der Ausschluss durch
+`alleGekuendigtMitNeuemAngebot` gilt hier für jede Art, auch für die Verlegung; RS0051190 sagt es allgemein, ohne die Arten zu nennen.
+@key p109/abs1/satz2
+@key p109/abs1/z1
+@key p109/abs1/z1a
+@key p109/abs1/z2
+@key p109/abs1/z3
+@key p109/abs1/z4
+@key p109/abs1/z5
+@key p109/abs1/z6
+@key p109/abs1/z7 -/
 def betriebsaenderung (v : AenderungVorhaben) : Wertung :=
   if v.nurDrohendeInsolvenz || v.alleGekuendigtMitNeuemAngebot then nein
   else match v.art with
-    | .verlegung => ja
-    | _ => v.ausmass
+    | .rationalisierung => v.ausmass
+    | _ => ja
 
 /-- Fällt die Art unter § 109 Abs 3 („Z 1 bis 6“)? Z 7 nicht; Z 1a: der Wortlaut sagt es nicht ausdrücklich, daher `offen`. -/
 def abs3Erfasst : Aenderungsart → Wertung
@@ -270,7 +288,8 @@ def abs3Erfasst : Aenderungsart → Wertung
   | _ => ja
 
 /-- **Betriebsvereinbarung über Folgen einer Betriebsänderung möglich (§ 109 Abs 3 ArbVG)?** Betriebsänderung der Z 1 bis 6, wesentliche Nachteile für alle oder erhebliche
-Teile der Arbeitnehmerschaft und dauernd mindestens 20 Arbeitnehmer. -/
+Teile der Arbeitnehmerschaft und dauernd mindestens 20 Arbeitnehmer.
+@key p109/abs3/satz1 -/
 def betriebsvereinbarung109Moeglich (v : AenderungVorhaben) (wesentlicheNachteile : Wertung) (dauernd : Nat) : Wertung :=
   und (ofBool (20 ≤ dauernd)) (und (abs3Erfasst v.art) (und wesentlicheNachteile (betriebsaenderung v)))
 
@@ -280,7 +299,13 @@ structure Pflichten109 where
   beratung : Wertung
   deriving DecidableEq, Repr
 
-/-- **Pflichten bei einer geplanten Betriebsänderung (§ 109 Abs 1 ArbVG).** -/
+/-- **§ 109 Abs 1 Satz 1 (Eignung):** Ist die Information geeignet? Zeitpunkt, Weise und Inhalt müssen dem Betriebsrat eingehende Bewertung und eine
+Stellungnahme ermöglichen. -/
+def information109Geeignet (bewertungMoeglich stellungnahmeMoeglich : Wertung) : Wertung := und bewertungMoeglich stellungnahmeMoeglich
+
+/-- **Pflichten bei einer geplanten Betriebsänderung (§ 109 Abs 1 ArbVG).** Ob die Information rechtzeitig und geeignet ist, rechnet
+`information109Geeignet`.
+@key p109/abs1/satz1 -/
 def pflichten109 (v : AenderungVorhaben) (geplant beratungVerlangt : Bool) : Pflichten109 :=
   { information := und (ofBool geplant) (betriebsaenderung v), beratung := und (und (ofBool geplant) (betriebsaenderung v)) (ofBool beratungVerlangt) }
 
@@ -337,10 +362,12 @@ theorem jahresabschluss_grenzen :
     jahresabschlussUebermitteln .industrieBergbau 5 = true := by
   decide
 
-/-- **Satz (Betriebsänderung, § 109 Abs 1):** Verlegung: Betriebsänderung (auch bei offenem Ausmaß); bloße Insolvenz oder Kündigung aller mit neuem Angebot: keine; sonst
-nach dem Ausmaß, auch `offen`. -/
+/-- **Satz (Betriebsänderung, § 109 Abs 1):** Verlegung oder Einschränkung: Betriebsänderung ohne Ausmaß; bloße Insolvenz oder Kündigung aller mit neuem Angebot: keine;
+Rationalisierung nach ihrer Bedeutung, auch `offen`. -/
 theorem betriebsaenderung_faelle :
     betriebsaenderung { art := .verlegung, ausmass := offen, nurDrohendeInsolvenz := false, alleGekuendigtMitNeuemAngebot := false } = ja ∧
+    betriebsaenderung { art := .neueArbeitsmethoden, ausmass := nein, nurDrohendeInsolvenz := false, alleGekuendigtMitNeuemAngebot := false } = ja ∧
+    betriebsaenderung { art := .einschraenkungOderStilllegung, ausmass := offen, nurDrohendeInsolvenz := false, alleGekuendigtMitNeuemAngebot := false } = ja ∧
     betriebsaenderung { art := .verlegung, ausmass := ja, nurDrohendeInsolvenz := true, alleGekuendigtMitNeuemAngebot := false } = nein ∧
     betriebsaenderung { art := .einschraenkungOderStilllegung, ausmass := ja, nurDrohendeInsolvenz := false, alleGekuendigtMitNeuemAngebot := true } = nein ∧
     betriebsaenderung { art := .rationalisierung, ausmass := offen, nurDrohendeInsolvenz := false, alleGekuendigtMitNeuemAngebot := false } = offen ∧
@@ -364,7 +391,10 @@ theorem betriebsvereinbarung109_grenzen :
 theorem pflichten109_faelle :
     pflichten109 verlegung true false = { information := ja, beratung := nein } ∧
     pflichten109 verlegung true true = { information := ja, beratung := ja } ∧
-    pflichten109 verlegung false true = { information := nein, beratung := nein } := by
+    pflichten109 verlegung false true = { information := nein, beratung := nein } ∧
+    information109Geeignet ja ja = ja ∧ information109Geeignet ja nein = nein ∧ information109Geeignet offen ja = offen ∧
+    mitteilungEinstellungOffen true ja = nein ∧ mitteilungEinstellungOffen true nein = ja ∧ mitteilungEinstellungOffen false ja = ja ∧
+    mitteilungEinstellungOffen true offen = offen := by
   decide
 
 end AustrianLawLean.ArbVG.Mitwirkung

@@ -228,7 +228,7 @@ def seInhalte230 (mitbestimmungEingefuehrt : Bool) : List Inhalt :=
   [.erfassteEinheiten, .zusammensetzung, .befugnisse, .haeufigkeit, .mittel, .laufzeit] ++
   (if mitbestimmungEingefuehrt then [.mitbestimmungZahl, .mitbestimmungVerfahren, .mitbestimmungRechte] else [])
 
-/-- **§ 230 Abs 1 und 2:** Welche Inhalte fehlen?
+/-- **§ 230 Abs 1 und 2** (§ 230 Abs 1 Satz 1; § 230 Abs 1 Schlussteil; § 230 Abs 2 Satz 1; § 230 Abs 2 Schlussteil): Welche Inhalte fehlen?
     @key p230@NOR40091858/abs1
     @key p230@NOR40091858/abs2 -/
 def seFehltNach230 (mitbestimmungEingefuehrt : Bool) (vorhanden : List Inhalt) : List Inhalt :=

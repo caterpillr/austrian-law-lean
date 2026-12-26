@@ -114,7 +114,7 @@ rechnet Paket 2 für andere Organe). ‚Mehrheitsbeschluss‘ zum Rücktritt fol
 
 * @nicht-modelliert p237@NOR40188844/abs5: Die Endgründe sind Eingaben (`BrMitgliedEnde`); die Nachbesetzung (Abs 6) rechnet
   `seBrNachbesetzung`, die Abberufungspflicht der Z 3 wirkt wie die Abberufung, die Klagefrist der Z 5 rechnet
-  `ArbVG.SeBeschluesse221.seKlageEnde`.
+  `ArbVG.SeBeschluesse221.seKlageEnde`. Betrifft § 237 Abs 5 Satz 1.
 * @nicht-modelliert p233/abs1/satz2: Verweis auf § 215 Abs 3 bis 5 (Informationen, Stichtag, Verständigung), modelliert in
   `ArbVG.SeSitze215`.
 * @nicht-modelliert p237@NOR40053890/abs2: Vorfassung bis 2016; wortgleich mit der geltenden Fassung.
@@ -192,7 +192,7 @@ inductive Empfaenger where
     @key p234/abs2 -/
 def seBekanntgabeAn (seBetriebsrat : Bool) : Empfaenger := if seBetriebsrat then .organDerSe else .beteiligteGesellschaften
 
-/-- **§ 237 Abs 1 mit § 272 Abs 30:** Dauer in Jahren des SE-Betriebsrates kraft Gesetzes. Vor dem 8. Oktober 2004 keine Antwort.
+/-- **§ 237 Abs 1 Satz 1 mit § 272 Abs 30:** Dauer in Jahren des SE-Betriebsrates kraft Gesetzes. Vor dem 8. Oktober 2004 keine Antwort.
     @key p237@NOR40188844/abs1/satz1
     @key p237@NOR40053890/abs1/satz1 -/
 def seBrDauerJahre (konstituiert : Datum) : Option Nat :=
@@ -242,7 +242,7 @@ inductive BrEnde where
   | vereinbarung
   deriving DecidableEq
 
-/-- **§ 237 Abs 2:** Endet die Tätigkeitsdauer vorzeitig? Beim Rücktritt nur mit gültigem Mehrheitsbeschluss; `none` bei
+/-- **§ 237 Abs 2** (§ 237 Abs 2 Satz 1): Endet die Tätigkeitsdauer vorzeitig? Beim Rücktritt nur mit gültigem Mehrheitsbeschluss; `none` bei
     unmöglichen Stimmenzahlen.
     @key p237@NOR40188844/abs2 -/
 def seBrEndetVorzeitig : BrEnde → Option Bool
@@ -287,7 +287,7 @@ def seBrNachbesetzung : BrMitgliedEnde → Bool
     keine Antwort. -/
 def seUeberpruefungstag (konstituiert : Datum) : Option Datum := (seBrDauerJahre konstituiert).map konstituiert.plusJahre
 
-/-- **§ 243 Abs 1:** Ist am Tag `tag` ein Beschluss fällig? Ab dem Überprüfungstag, oder bei wesentlicher Änderung unverzüglich.
+/-- **§ 243 Abs 1** (§ 243 Abs 1 Satz 1; § 243 Abs 1 Schlussteil): Ist am Tag `tag` ein Beschluss fällig? Ab dem Überprüfungstag, oder bei wesentlicher Änderung unverzüglich.
     @key p243@NOR40188845/abs1
     @key p243@NOR40053896/abs1 -/
 def seBeschlussFaellig (konstituiert tag : Datum) (wesentlicheAenderung : Wertung) : Wertung :=
