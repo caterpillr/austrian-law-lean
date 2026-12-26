@@ -53,3 +53,7 @@ im Alltag); Betteln mit Kind unter 14 (Pflicht Erwachsener, keine Grenze für di
   denselben Spaltenfilter in allen Tabellen setzt (ohne Skript bleibt die Seite vollständig). Nicht gebaut.
 * `tools/stellen.py` nimmt in `@key` als Zusatz nur `@NOR…`. Gesetzesnummer 20000262 gibt es in Wien und Vorarlberg, daher hat
   das Wiener Modul keine `@key`-Zeilen.
+
+## Gate
+
+Volles Gate am 26. Dezember 2026 auf `564d931a6`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
