@@ -81,8 +81,8 @@ Suche im RIS am 24. 12. 2026 (Suchwort ‚Schiführergesetz‘, Justiz, Vwgh, Lv
 
 * §§ 9, 13 bis 16, 18, 19 (Ausweis und Abzeichen, Pflichten bei Touren und Unfällen, Versicherungssumme): Verhaltenspflichten ohne
   Rechenregel; die Mindestversicherungssumme steht in einer Verordnung.
-* §§ 20 bis 33 (Schluchtenführer, Bergwanderführer) außer als Tatbestände in § 41 Abs 2.
-* §§ 36 bis 39 (Leitung, Lehrkräfte, Pflichten und Überwachung der Bergsteigerschulen).
+* §§ 20 bis 33 (Schluchtenführer, Bergwanderführer): §§ 20, 23, 27 und 30 in `KtnBSFG.Wanderfuehrer`, sonst nur als Tatbestände in § 41 Abs 2.
+* §§ 38 und 39 (Pflichten und Überwachung der Bergsteigerschulen); §§ 34, 36 und 37 in `KtnBSFG.Schulen`.
 * Die Übergangsbestimmung zu LGBl Nr 60/2001 (Anlage): bis 31. 12. 2001 galten Schillingbeträge; die verwendete Fassung des § 41 beginnt
   erst 2024.
 * Verfolgungs- und Strafbarkeitsverjährung (§ 31 VStG) und das Günstigkeitsprinzip (§ 1 Abs 2 VStG).

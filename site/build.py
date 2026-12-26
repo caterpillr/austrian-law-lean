@@ -1799,6 +1799,7 @@ FRAGEN_GRUPPE = {
     "Schutzgebiete": 3,  # AustrianLawLean/Fragen/Schutzgebiete.lean (Nationalparks, Naturschutzgebiete)
     "JagdGrundstueck": 4,  # AustrianLawLean/Fragen/JagdGrundstueck.lean (Jagd auf eigenem Grund, Gastkarte)
     "Feiertage": 2,  # AustrianLawLean/Fragen/Feiertage.lean
+    "Verwaltungsstrafverfahren": 6,  # AustrianLawLean/Fragen/Verwaltungsstrafverfahren.lean (wie Verwaltungsverfahren)
     "Aufbewahren": 5,  # AustrianLawLean/Fragen/Aufbewahren.lean (Aufheben und Löschen)
     "Alltagsfristen": 6,  # AustrianLawLean/Fragen/Alltagsfristen.lean
     "Opferfuersorge": 2,  # AustrianLawLean/Fragen/Opferfuersorge.lean
@@ -1826,7 +1827,7 @@ FRAGEN_GRUPPE = {
     "LandesVolksbegehren": 7,  # AustrianLawLean/Fragen/LandesVolksbegehren.lean (Kärnten, Salzburg, Wien)
     "VolksrechteLaender": 7,  # AustrianLawLean/Fragen/VolksrechteLaender.lean (Kärnten, Salzburg, Wien)
     "LandesOeffnungszeiten": 2,  # AustrianLawLean/Fragen/LandesOeffnungszeiten.lean (Landesrecht: Öffnungszeiten)
-    "Bergfuehrer": 2, "Ortsbild": 2, "OrtsbildVerfahren": 2, "Rettungsdienst3": 2, "RettungsdienstVertiefung": 2, "Rettungsdienst4": 2, "Krankenanstalten": 1, "KrankenanstaltenPatienten": 1, "SchischulenPflichten": 2,  # Landesrecht: Bergführer, Ortsbildschutz, Rettungsdienst; Spital wie KAKuG
+    "Bergfuehrer": 2, "BergwanderSchulen": 2, "Ortsbild": 2, "OrtsbildVerfahren": 2, "Rettungsdienst3": 2, "RettungsdienstVertiefung": 2, "Rettungsdienst4": 2, "Krankenanstalten": 1, "KrankenanstaltenPatienten": 1, "KrankenanstaltenOoe": 1, "SchischulenPflichten": 2,  # Landesrecht: Bergführer, Ortsbildschutz, Rettungsdienst; Spital wie KAKuG
     "OoeKinderbetreuung": 2,  # AustrianLawLean/Fragen/OoeKinderbetreuung.lean
     "Kinderbetreuung": 2,  # AustrianLawLean/Fragen/Kinderbetreuung.lean (Besuchspflicht Salzburg, Steiermark, Burgenland)
     "Aufzuege": 2,  # AustrianLawLean/Fragen/Aufzuege.lean (Landesrecht: Aufzüge und Hebeanlagen)

@@ -113,6 +113,7 @@ SOLL = [
     ("betriebsratWaehlbar", "§ 53 Arbeitsverfassungsgesetz", "NOR40123091", "ArbVG/Wahlrecht", "816000ec72"),
     ("gewerbe", "§ 8 Gewerbeordnung", "NOR40032551", "GewO/Voraussetzungen8", "fed8f2471e"),
     ("beamte", "§ 4 Beamten-Dienstrechtsgesetz", "NOR40185488", "BDG/Ernennung", "e37df412bf"),
+    ("wanderfuehrerVbg", "§ 23 Vorarlberger Bergführergesetz", "LVB40039724", "VbgBergfG/Wanderfuehrer", "fff46590fb"),
     ("lebendspende", "§ 8 Organtransplantationsgesetz", "NOR40144657", "OTPG/Lebendspende", "d386ef9399"),
     ("sterbeverfuegung", "§ 6 Sterbeverfügungsgesetz", "NOR40279540", "StVfG/Errichtung", "b546ed8da4"),
     ("keimzellspende", "§ 2b + § 13 Fortpflanzungsmedizingesetz", "NOR40168513 NOR40204956", "FMedG/Spende", "1ba118fa0b"),
@@ -174,7 +175,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "29134ecf57385919"
+REST = "c88ac9ac6e9cfae2"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),

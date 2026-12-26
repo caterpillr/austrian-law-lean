@@ -158,6 +158,163 @@
       "dateien": [
         "AustrianLawLean/KtnBSFG/Befugnis.lean"
       ]
+    },
+    {
+      "kurz": "K-BSFG",
+      "gesetzesnummer": "10000263",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LKT40020835",
+      "hash": "sha256:3ea1dc9ecf6638c18e2d92d7fdc6ebccaec9bcbf9bdc68873a2ec3a8ee82e8c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnBSFG/Wanderfuehrer.lean"
+      ],
+      "historisch": [
+        "LKT40002358"
+      ]
+    },
+    {
+      "kurz": "K-BSFG",
+      "gesetzesnummer": "10000263",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LKT40002360",
+      "hash": "sha256:fdd0dfe5204fefe1ef5ef31fefea3f1a2839e48350573292d6f4ce90e210a12a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnBSFG/Wanderfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "K-BSFG",
+      "gesetzesnummer": "10000263",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LKT40007451",
+      "hash": "sha256:84498ba7ec984340b9eec1a27160cd176f634d63592bc5e41b847e19b45e38d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnBSFG/Wanderfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "K-BSFG",
+      "gesetzesnummer": "10000263",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LKT40016780",
+      "hash": "sha256:bc71690151915b3475bcb970576682a3d6c3ed49a025917f4b82df3c27a91922",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnBSFG/Wanderfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "K-BSFG",
+      "gesetzesnummer": "10000263",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LKT40020836",
+      "hash": "sha256:9e1e0729a55fbcc62c4bbf6d9d329e1aa24fc17605e41437736b7a3abbe0f0ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnBSFG/Wanderfuehrer.lean"
+      ],
+      "historisch": [
+        "LKT40016782"
+      ]
+    },
+    {
+      "kurz": "K-BSFG",
+      "gesetzesnummer": "10000263",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LKT40005787",
+      "hash": "sha256:cbaad35dce19f21e89c50cd454ffdc59bb45f78df61ea09b5a687a7d6c68b2db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnBSFG/Wanderfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "K-BSFG",
+      "gesetzesnummer": "10000263",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LKT40016784",
+      "hash": "sha256:a3ccb48a37b3a10f978540fab541ae30172781724b5cd8508c0e4668da796b21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnBSFG/Wanderfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "K-BSFG",
+      "gesetzesnummer": "10000263",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LKT12004822",
+      "hash": "sha256:84ac0d284af2d2e2c8e5831c85e21a44113224740fbe27e7e3ba08fcc08fbeda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnBSFG/Schulen.lean"
+      ]
+    },
+    {
+      "kurz": "K-BSFG",
+      "gesetzesnummer": "10000263",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LKT12004824",
+      "hash": "sha256:7eccdf81fbb3f01a575d0e8f60cb16f2c9e314b7e370eda306e4d62335084dc4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnBSFG/Schulen.lean"
+      ]
+    },
+    {
+      "kurz": "K-BSFG",
+      "gesetzesnummer": "10000263",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LKT12004825",
+      "hash": "sha256:57be9d4d32cfce11fa8689d32a34e553d0ff25cdde0b0a3da99e4301ec7f89ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnBSFG/Schulen.lean"
+      ]
+    },
+    {
+      "kurz": "K-BSFG",
+      "gesetzesnummer": "10000263",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LKT12004830",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnBSFG/Wanderfuehrer.lean"
+      ]
     }
   ]
 }

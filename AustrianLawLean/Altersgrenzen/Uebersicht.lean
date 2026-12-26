@@ -7,6 +7,7 @@ import AustrianLawLean.AussStrG.MinderjaehrigeImVerfahren
 import AustrianLawLean.AesthOpG.Altersgrenze
 import AustrianLawLean.BDG.Ernennung
 import AustrianLawLean.BDG.Ruhestand
+import AustrianLawLean.VbgBergfG.Wanderfuehrer
 import AustrianLawLean.BgldFwG.Mitglieder
 import AustrianLawLean.BgldJagdG.Jagdkarte
 import AustrianLawLean.BRPG.Zugang
@@ -268,6 +269,7 @@ inductive Zeile
   | betriebsratWaehlbar
   | gewerbe
   | beamte
+  | wanderfuehrerVbg
   | lebendspende
   | sterbeverfuegung
   | keimzellspende
@@ -419,6 +421,7 @@ def alter : Zeile → Nat
   | .betriebsratWaehlbar => 18
   | .gewerbe => 18
   | .beamte => 18
+  | .wanderfuehrerVbg => 18
   | .lebendspende => 18
   | .sterbeverfuegung => 18
   | .keimzellspende => 18
@@ -563,7 +566,7 @@ def nurAlter : Zeile → Bool
   | .ungeboren | .kindergartenpflicht | .schulbeginn | .grundwehrdienstEnde | .behandlung | .schutz207b | .wehrpflicht | .schulpflichtEnde | .ausbildungspflichtEnde
   | .alkohol | .waehlenEU | .waehlenLandtag | .gemeindeWaehlen | .gemeindeWaehlbar | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
   | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte
-  | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radfahrausweis | .pflegeSpital | .radAllein | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung => false
+  | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radfahrausweis | .pflegeSpital | .radAllein | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung => false
   | _ => true
 
 /-- Ein Kind im Alter `n` in Ausbildung, ohne Hochschule. -/
@@ -791,7 +794,7 @@ def alleZeilen : List Zeile :=
    .betriebsratWaehlen, .volksbegehren, .familienbeihilfeAntrag, .rollerHelm, .aufsichtRad, .ausgehzeiten, .naechtigung, .tierAbgabe,
    .hundHalten, .l17, .wehrpflicht, .privatpilot, .sozialjahr, .kinderbetreuungTirol, .volljaehrig, .lehrvertrag, .eigenhaendigTestament,
    .ehe, .waehlbarNR, .auto, .motorradA2, .lkwC1, .spielbank, .tabak, .schusswaffe, .drohneBetreiber, .berufspilot,
-   .betriebsratWaehlbar, .gewerbe, .beamte, .lebendspende, .sterbeverfuegung, .keimzellspende, .spitalsbeitrag,
+   .betriebsratWaehlbar, .gewerbe, .beamte, .wanderfuehrerVbg, .lebendspende, .sterbeverfuegung, .keimzellspende, .spitalsbeitrag,
    .feuerwerkF3, .solarium, .landtagWaehlbar, .gemeindeWaehlbar, .wetten, .ausbildungspflichtEnde, .arbeitsschutzEnde,
    .familienbeihilfeGrund, .mitversicherungOhneGrund, .nachtruhe, .unterhaltsvorschuss, .hundGefaehrlich, .bestattung,
    .berufsreife, .motorradAVorbesitz, .jungerErwachsenerEnde, .lkw, .waffenKategorieC, .linienpilot, .jugendhilfeEnde,
@@ -841,7 +844,7 @@ theorem anzahl_mit14 : (zeilenIn .mit14).length = 22 := by decide +kernel
 theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 35 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_mit18 : (zeilenIn .mit18).length = 33 := by decide +kernel
+theorem anzahl_mit18 : (zeilenIn .mit18).length = 34 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
 theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 21 := by decide +kernel
@@ -874,7 +877,7 @@ def thema : Zeile → Thema
   | .kindergartenpflicht | .schulbeginn | .schulpflichtEnde | .integrationskurs | .lehrvertrag |
     .ausbildungspflichtEnde | .berufsreife => .schuleAusbildung
   | .karenz | .elternteilzeit | .pflegeSpital | .pflegeKind | .leichteArbeit | .dienstvertrag | .jugendlich |
-    .betriebsratWaehlen | .sozialjahr | .kinderbetreuungTirol | .berufspilot | .betriebsratWaehlbar | .gewerbe | .beamte | .arbeitsschutzEnde |
+    .betriebsratWaehlen | .sozialjahr | .kinderbetreuungTirol | .berufspilot | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .arbeitsschutzEnde |
     .nachtruhe | .linienpilot | .mediator => .arbeit
   | .radfahrausweis | .radAllein | .radhelm | .kindersitz | .ebikeHelm | .moped | .motorradA1 | .traktor | .rollerHelm |
     .aufsichtRad | .l17 | .auto | .motorradA2 | .lkwC1 | .motorradAVorbesitz | .lkw | .motorradADirekt | .bus => .verkehr
@@ -1616,6 +1619,13 @@ theorem gewerbe_ab (n : Nat) :
 theorem beamte_ab (v : Bool) (b : BDG.Ernennung.Bewerber) (h : b.alterBeiEintritt < alter .beamte) :
     BDG.Ernennung.ernennbarkeit v b ≠ .allgemeineErfuellt :=
   BDG.Ernennung.unter_18_nie_ernennbar v b h
+
+/-- § 23 Abs 1 lit b Vorarlberger Bergführergesetz: Vor dem 18. Geburtstag ist die Aufnahme als Wanderführer nie in Ordnung. -/
+theorem wanderfuehrerVbg_ab (geburt aufnahme : Datum) (anzeige : Option Datum)
+    (h : Datum.le (geburt.plusJahre (alter .wanderfuehrerVbg)) aufnahme = false) :
+    VbgBergfG.Wanderfuehrer.alterUndAnzeige geburt aufnahme anzeige ≠ some true := by
+  simp only [alter] at h
+  simp [VbgBergfG.Wanderfuehrer.alterUndAnzeige, VbgBergfG.Wanderfuehrer.ab, h]
 
 /-- § 8 Abs 1 OTPG: Unter 18 keine Lebendspende. -/
 theorem lebendspende_ab (s : OTPG.Lebendspende.Spende) (h : s.lebensalter < alter .lebendspende) :
