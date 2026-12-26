@@ -71,6 +71,28 @@ Abgefragt am 26. Dezember 2026 im RIS (Justiz): Norm „HbG §7“ (16 Rechtssä
 * **OGH RS0063059** (4 Ob 129/58 und weitere; ECLI:AT:OGH0002:1959:RS0063059): Der Anspruch auf die Dienstwohnung erlischt nicht
   mit der ersten Zuweisung, er bleibt ein dauernder. Ergangen zur Rechtslage vor diesem Gesetz (**nicht** modelliert).
 
+* **VwGH 2004/08/0149** (21. 12. 2005): Auch für die Sozialversicherung ist das Entgelt nach § 7 Abs 1 bis zu einem gewissen Grad
+  objektiviert und vom tatsächlichen Ausmaß der Arbeitsleistung unabhängig.
+* **VwGH 97/08/0594** (3. 10. 2002; ECLI:AT:VWGH:2002:1997080594.X03 und .X05), **VwGH 83/13/0201** (29. 5. 1985;
+  ECLI:AT:VWGH:1985:1983130201.X03), **VwGH 2003/08/0234** (26. 4. 2006; ECLI:AT:VWGH:2006:2003080234.X01): zum
+  Materialkostenersatz siehe Spannungen; die Strompauschale des § 13 Abs 3 ist der Sache nach Entgelt und gebührt, ob der
+  Hausbesorger in einer Dienstwohnung wohnt oder nicht (`HbG.Pflichten.stromPauschaleCent`).
+
+## Spannungen
+
+### Materialkostenersatz: nach dem HbG kein Entgelt, für Steuer und Sozialversicherung schon
+**Art:** Einschränkung
+
+**Wortlaut:** § 8 HbG „Dieser Zuschlag ist kein Bestandteil des Entgeltes.“ (`NOR40124801`).
+
+**Rechtsprechung:** VwGH 83/13/0201, 29. 5. 1985: »der Materialkostenersatz gemäß § 8 HausbesorgerG ist daher Bestandteil des
+Arbeitslohnes (in steuerlicher Betrachtungsweise).« VwGH 97/08/0594, 3. 10. 2002: »dass auch der Materialkostenersatz schon deshalb
+Entgelt im Sinne des § 49 Abs. 1 ASVG ist, weil er ohne Rücksicht darauf gebührt, ob dem Hausbesorger solche Aufwendungen
+tatsächlich entstanden sind«.
+
+**Modell:** `istEntgelt` und `entgeltSumme` gelten nur für das Entgelt im Sinne des HbG (§ 8), nicht für die
+Beitragsgrundlage nach dem ASVG und nicht für die Lohnsteuer; `material_kein_entgelt` sagt darüber nichts.
+
 ## Geltungsbeginn
 
 Nur Dienstverhältnisse, die vor dem 1. Juli 2000 abgeschlossen wurden (§ 31 Abs 5, `HbG.Geltung`); das Gesetz gilt seit 1. Juli
@@ -97,6 +119,7 @@ begründet wurden, `offen`.
 * Das Verhältnis von Vereinbarung und Mindestlohntarif (§ 12, ArbVG; die §§ 7, 8 und 10 sind nach § 28 zwingend).
 * § 11 in der Fassung bis 30. Juni 2011 (Vorschläge der gesetzlichen Interessenvertretung an den Landeshauptmann) und die Folge
   einer unterlassenen Anhörung.
+* Das Ruhen des Materialkostenersatzes bei Mutterschutz, Karenz und Freistellung (§ 14b): `HbG.Dienstverhinderung.entfaellt14b`.
 * Die Rundung der Entgeltanteile (das Gesetz nennt keine): `entgeltanteile` rechnet exakt in Zehntausendstel Cent.
 
 Keine Rechtsauskunft. Siehe README.
