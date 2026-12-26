@@ -17,82 +17,93 @@ namespace AustrianLawLean.Fragen.StrassenKtnVbg
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
-/-- **Frage:** Ein Weg über ein Kärntner Grundstück wird seit 29 Jahren von allen benützt. Ist er deshalb schon eine öffentliche Straße?
-    **Antwort:** Nein, der Gemeingebrauch muss mindestens 30 Jahre gedauert haben. (§ 2 Abs 1 lit b Z 3 K-StrG 2017) -/
+/-- **Frage:** Ein Weg über Ihr Grundstück in Kärnten wird seit 29 Jahren von allen benützt. Ist er deshalb schon eine
+öffentliche Straße?
+**Antwort:** Nein. In Kärnten muss die allgemeine Benützung mindestens 30 Jahre gedauert haben. -/
 theorem frage_ktn_dreissig_jahre :
     AustrianLawLean.KtnStrG.Benuetzung.stillschweigendGewidmet ⟨2026, 6, 1⟩ true true 29 .ja = some .nein := by decide
 
-/-- **Frage:** Sie nutzen in Kärnten seit der Widmung vor 30 Jahren einen Streifen einer ausdrücklich gewidmeten Straße als Garten.
-    Haben Sie ihn ersessen? **Antwort:** Nein, an solchem Straßengrund gibt es keine Ersitzung. (§ 2 Abs 4 K-StrG 2017) -/
+/-- **Frage:** Sie nutzen in Kärnten seit 30 Jahren einen Streifen einer ausdrücklich gewidmeten Straße als Garten. Haben Sie
+ihn ersessen?
+**Antwort:** Nein. In Kärnten kann man ausdrücklich gewidmeten Straßengrund nicht ersitzen, solange die Widmung besteht. -/
 theorem frage_ktn_ersitzung :
     AustrianLawLean.KtnStrG.Benuetzung.ersitzbar ⟨2026, 6, 1⟩ .ausdruecklich = some (some false) := by decide
 
-/-- **Frage:** Dürfen Sie in Kärnten einen Apfelbaum 3 Meter vom Straßenrand pflanzen, ohne die Straßenverwaltung zu fragen?
-    **Antwort:** Nein, unter 4 Metern braucht es ihre Zustimmung. (§ 51 Abs 1 K-StrG 2017) -/
+/-- **Frage:** Sie wollen in Kärnten einen Apfelbaum 3 Meter vom Straßenrand pflanzen. Dürfen Sie das ohne Zustimmung der
+Straßenverwaltung?
+**Antwort:** Nein. In Kärnten brauchen Sie bei weniger als 4 Metern ihre Zustimmung. -/
 theorem frage_ktn_baum :
     AustrianLawLean.KtnStrG.Pflichten.pflanzung ⟨2026, 3, 1⟩ false false 300 = some .zustimmungFehlt := by decide
 
-/-- **Frage:** Ein Ast Ihres Obstbaums ragt in die Straße, die Straßenverwaltung in Kärnten verlangt den Rückschnitt. Bekommen Sie
-    dafür Geld? **Antwort:** Nein, eine Entschädigung für Obstbäume gibt es nur, wenn die Sicht behindert wird oder Schneeverwehungen
-    drohen (Lesart). (§ 51 Abs 2 K-StrG 2017) -/
+/-- **Frage:** Ein Ast Ihres Obstbaums ragt in Kärnten in die Straße und die Straßenverwaltung verlangt den Rückschnitt.
+Bekommen Sie dafür Geld?
+**Antwort:** Nein. In Kärnten müssen Sie hineinragende Äste ohne Entschädigung schneiden, auch bei Obstbäumen. An überregionalen
+Radwegen gilt diese Regel nicht. -/
 theorem frage_ktn_ast :
     AustrianLawLean.KtnStrG.Pflichten.entschaedigungRueckschnitt ⟨2026, 3, 1⟩ false .ragtHinein true = some (some false) := by decide
 
-/-- **Frage:** Ihr Grundstück in Kärnten grenzt an die Straße. Müssen Sie hinnehmen, dass der Schnee von der Fahrbahn auf Ihren Grund
-    geräumt wird, ohne Entschädigung? **Antwort:** Ja. (§ 42 Abs 1 K-StrG 2017) -/
+/-- **Frage:** Ihr Grundstück in Kärnten grenzt an die Straße. Müssen Sie ohne Entschädigung hinnehmen, dass Schnee von der
+Fahrbahn auf Ihren Grund geräumt wird?
+**Antwort:** Ja. In Kärnten gehört das zu den Pflichten der Eigentümer angrenzender Grundstücke. -/
 theorem frage_ktn_schnee :
     AustrianLawLean.KtnStrG.Pflichten.wasserDuldung ⟨2027, 1, 10⟩ .wasserUndSchnee .ja = some .ohneEntschaedigung := by decide
 
-/-- **Frage:** Von Ihrem Hausdach ist Schnee auf die Straße gerutscht. Müssen Sie als Hauseigentümer in Kärnten ihn entfernen?
-    **Antwort:** Ja, unverzüglich. (§ 56 Abs 1 K-StrG 2017) -/
+/-- **Frage:** Von Ihrem Hausdach ist in Kärnten Schnee auf die Straße gerutscht. Müssen Sie ihn als Hauseigentümer
+entfernen?
+**Antwort:** Ja, unverzüglich. In Kärnten ist das Aufgabe des Hauseigentümers. -/
 theorem frage_ktn_dachschnee :
     AustrianLawLean.KtnStrG.Benuetzung.hauseigentuemerMussSchneeEntfernen ⟨2027, 1, 10⟩ true = some (some true) := by decide
 
-/-- **Frage:** Sie wollen außerhalb eines Kärntner Ortes eine neue Zufahrt zu einer Landesstraße B, obwohl Ihr Grundstück auch anders
-    wirtschaftlich vertretbar erschlossen werden kann. Kann die Straßenverwaltung zustimmen? **Antwort:** Nein. (§ 55 Abs 4 K-StrG 2017) -/
+/-- **Frage:** Sie wollen in Kärnten außerhalb eines Ortes eine neue Zufahrt zu einer Landesstraße B. Ihr Grundstück lässt sich
+auch anders wirtschaftlich vertretbar erschließen. Kann die Straßenverwaltung zustimmen?
+**Antwort:** Nein. In Kärnten geht das außerorts nur, wenn das Grundstück anders nicht wirtschaftlich vertretbar erschlossen werden kann. -/
 theorem frage_ktn_zufahrt :
-    AustrianLawLean.KtnStrG.Benuetzung.abzweigungZustimmbar ⟨2026, 6, 1⟩ .landesstrasseBAusserorts .ja .nein true = some .nein := by
+    AustrianLawLean.KtnStrG.Benuetzung.abzweigungZustimmungNichtAusgeschlossen ⟨2026, 6, 1⟩ .landesstrasseBAusserorts .ja .nein true = some .nein := by
   decide
 
-/-- **Frage:** Gibt Ihnen die Wegefreiheit in Vorarlberg das Recht, zu Fuß über eine verschneite Wiese zu gehen, ohne den Eigentümer zu
-    fragen? **Antwort:** Nein, sie erlaubt auf der verschneiten Wiese nur Schifahren und Rodeln; andere Rechte bleiben ungeprüft. (§ 35 Abs 1 Vorarlberger
-    Straßengesetz) -/
+/-- **Frage:** Sie wollen in Vorarlberg zu Fuß über eine verschneite Wiese gehen, ohne den Eigentümer zu fragen. Erlaubt
+Ihnen das die Wegefreiheit?
+**Antwort:** Nein. Auf verschneiten Wiesen erlaubt die Wegefreiheit in Vorarlberg nur Schifahren und Rodeln. -/
 theorem frage_vbg_schneewiese :
     AustrianLawLean.VbgStrG.Wegefreiheit.landwirtschaftlich ⟨2027, 1, 10⟩ .gehen .ackerOderWiese true false .offen false
       = some .nichtGedeckt := by decide
 
-/-- **Frage:** Darf ein Grundeigentümer am Bodensee Sie 5 Meter vom Ufer entfernt wegweisen, weil Sie dort spazieren gehen, ohne dass
-    eine Ausnahmebewilligung vorliegt? **Antwort:** Nein, der 10 Meter breite Uferstreifen darf jederzeit zu Fuß betreten werden. (§ 36
-    Abs 1 Vorarlberger Straßengesetz) -/
+/-- **Frage:** Sie gehen in Vorarlberg 5 Meter vom Bodenseeufer entfernt spazieren. Darf der Grundeigentümer Sie
+wegschicken?
+**Antwort:** Nein. In Vorarlberg dürfen Sie den 10 Meter breiten Uferstreifen jederzeit zu Fuß betreten. Ausgenommen sind Bauwerke und
+bewilligte Einfriedungen. -/
 theorem frage_vbg_bodensee :
     AustrianLawLean.VbgStrG.Wegefreiheit.bodenseeufer ⟨2026, 7, 1⟩ .gehen 500 false false = some .gedeckt := by decide
 
-/-- **Frage:** Ein Weg in unproduktivem Gelände in Vorarlberg ist eingezäunt, obwohl das wirtschaftlich nicht nötig ist. Dürfen Sie
-    trotzdem hinein? **Antwort:** Offen, der Wortlaut sagt nicht, ob der unzulässige Zaun das Betretungsrecht ausschließt. (§ 34 Abs 1
-    Vorarlberger Straßengesetz) -/
+/-- **Frage:** Ein Weg in unproduktivem Gelände in Vorarlberg ist eingezäunt, obwohl das wirtschaftlich nicht nötig ist.
+Dürfen Sie trotzdem hinein?
+**Antwort:** Offen. Das Vorarlberger Straßengesetz sagt nicht, ob ein unnötiger Zaun Ihr Betretungsrecht ausschließt. -/
 theorem frage_vbg_zaun :
     AustrianLawLean.VbgStrG.Wegefreiheit.unproduktiv ⟨2026, 7, 1⟩ .gehen false true .nein false = some .offen := by decide
 
-/-- **Frage:** Die Gemeinde verlangt in Vorarlberg für einen neuen Gehsteig von den Anrainern zusammen 40 % der Baukosten. Geht das?
-    **Antwort:** Nein, die Summe der Beiträge darf 30 % nicht übersteigen; bei 100 000 Euro Kosten sind das höchstens 30 000 Euro.
-    (§ 21 Abs 2 Vorarlberger Straßengesetz) -/
-theorem frage_vbg_gehsteig : AustrianLawLean.VbgStrG.Pflichten.hoechstsummeCent 10000000 = 3000000 := by decide
+/-- **Frage:** Ihre Vorarlberger Gemeinde verlangt von den Anrainern eines neuen Gehsteigs, also auch von Ihnen, zusammen 40 %
+der Kosten. Darf sie das?
+**Antwort:** Nein. In Vorarlberg dürfen die Beiträge zusammen höchstens 30 % der Baukosten samt Grunderwerb ausmachen. Bei
+100 000 Euro sind das 30 000 Euro. -/
+theorem frage_vbg_gehsteig :
+    AustrianLawLean.VbgStrG.Pflichten.hoechstsummeCent 10000000 = 3000000 := by decide
 
-/-- **Frage:** Ihr Haus steht im Ortsgebiet in Vorarlberg. Müssen Sie das Regenwasser der Straße auf Ihr bebautes Grundstück abfließen
-    lassen? **Antwort:** Nein, nach § 46 Abs 1 lit b nicht: Er verpflichtet bebaute Grundstücke im Ortsgebiet nicht. Andere Pflichten sind nicht geprüft. (§ 46
-    Abs 1 lit b Vorarlberger Straßengesetz) -/
+/-- **Frage:** Ihr bebautes Grundstück liegt in Vorarlberg im Ortsgebiet. Müssen Sie das Regenwasser der Straße auf Ihr
+Grundstück abfließen lassen?
+**Antwort:** Nein. Das Vorarlberger Straßengesetz verpflichtet bebaute Grundstücke im Ortsgebiet dazu nicht. -/
 theorem frage_vbg_wasser :
     AustrianLawLean.VbgStrG.Pflichten.muessenDulden ⟨2026, 6, 1⟩ (.wasser true) false = some false := by decide
 
-/-- **Frage:** Sie haben vor Jahren, noch nach dem alten Straßengesetz, die Zustimmung bekommen, in Vorarlberg etwas auf der Straße
-    aufzustellen; sie wurde nicht widerrufen und ist nicht befristet. Brauchen Sie heute eine neue? **Antwort:** Nein, die alte Zustimmung gilt als Zustimmung nach § 5. (§ 64 Abs 1
-    Vorarlberger Straßengesetz) -/
+/-- **Frage:** Sie haben noch nach dem alten Vorarlberger Straßengesetz die Zustimmung bekommen, etwas auf der Straße
+aufzustellen. Sie ist nicht widerrufen und nicht befristet. Brauchen Sie heute eine neue?
+**Antwort:** Nein. In Vorarlberg gilt die alte Zustimmung weiter. -/
 theorem frage_vbg_alte_zustimmung :
     AustrianLawLean.VbgStrG.Benuetzung.sondergebrauch ⟨2026, 6, 1⟩ true false false true = some .zustimmungVorhanden := by decide
 
-/-- **Frage:** Ein Weg in Vorarlberg, der nur für Fußgänger taugt, ist durch einen Schaden gefährlich. Muss der Straßenerhalter ihn
-    nach § 7 Abs 4 des Vorarlberger Straßengesetzes sichern? **Antwort:** Nein, diese Pflicht gilt für solche Wege nicht; eine Haftung nach anderen Vorschriften bleibt
-    möglich. -/
+/-- **Frage:** Sie gehen in Vorarlberg auf einem Weg, der nur für Fußgänger taugt und durch einen Schaden gefährlich ist.
+Muss der Straßenerhalter ihn nach dem Straßengesetz sichern?
+**Antwort:** Nein. Für Wege nur für Fußgänger oder Tiere gilt diese Pflicht in Vorarlberg nicht. Nach anderen Gesetzen kann trotzdem
+eine Haftung bestehen. -/
 theorem frage_vbg_fussweg :
     AustrianLawLean.VbgStrG.Benuetzung.gefahrenpflicht ⟨2026, 6, 1⟩ true true = some false := by decide
 

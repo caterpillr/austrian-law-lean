@@ -53,6 +53,9 @@
         "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean",
         "AustrianLawLean/WrGarG/Erfuellung.lean"
       ],
+      "historisch": [
+        "LWI40001324"
+      ],
       "land": "Wien"
     },
     {

@@ -111,10 +111,12 @@ def stichtag (oberirdisch : Bool) (erstpruefung herstellung : Datum) (n : Nat) :
 
 /-- § 42 Abs 3: War die Überprüfung am Tag `tag` noch rechtzeitig (bis drei Monate nach dem Stichtag)? Die Verschiebung eines
 freien Tages ist eine offene Lesart. Für nach Abs 1 Satz 2 ausgenommene Behälter (`ausgenommenerBehaelter`, siehe
-`ausgenommen`) gibt es keine Frist (`none`). -/
+`ausgenommen`) gibt es keine Frist (`none`). Ein Prüftag vor der erstmaligen Überprüfung (oberirdisch: vor der Herstellung)
+oder vor dem 1. Jänner 2014 ist keine zulässige Eingabe (`none`). -/
 def rechtzeitigGeprueft (stand : Datum) (ausgenommenerBehaelter oberirdisch : Bool) (erstpruefung herstellung : Datum) (n : Nat)
     (tag : Datum) : Option Wertung :=
-  if !abRis stand || ausgenommenerBehaelter || n == 0 then none
+  if !abRis stand || !abRis tag || ausgenommenerBehaelter || n == 0 ||
+      Datum.lt tag (if oberirdisch then herstellung else erstpruefung) then none
   else some (rechtzeitigMitOderOhneVerschiebung
     (Datum.plusMonate (stichtag oberirdisch erstpruefung herstellung n) 3) tag)
 
@@ -131,7 +133,10 @@ theorem ueberschreitung_drei_monate :
     rechtzeitigGeprueft ⟨2027, 1, 1⟩ false false ⟨2021, 3, 2⟩ ⟨2014, 1, 1⟩ 1 ⟨2027, 6, 2⟩ = some .ja ∧
     rechtzeitigGeprueft ⟨2027, 1, 1⟩ false false ⟨2021, 3, 2⟩ ⟨2014, 1, 1⟩ 1 ⟨2027, 6, 3⟩ = some .nein ∧
     rechtzeitigGeprueft ⟨2027, 1, 1⟩ false false ⟨2021, 3, 13⟩ ⟨2014, 1, 1⟩ 1 ⟨2027, 6, 14⟩ = some .offen ∧
-    rechtzeitigGeprueft ⟨2027, 1, 1⟩ true false ⟨2021, 3, 2⟩ ⟨2014, 1, 1⟩ 1 ⟨2027, 6, 3⟩ = none := by decide +kernel
+    rechtzeitigGeprueft ⟨2027, 1, 1⟩ true false ⟨2021, 3, 2⟩ ⟨2014, 1, 1⟩ 1 ⟨2027, 6, 3⟩ = none ∧
+    rechtzeitigGeprueft ⟨2027, 1, 1⟩ false false ⟨2021, 3, 2⟩ ⟨2014, 1, 1⟩ 1 ⟨2021, 3, 1⟩ = none ∧
+    rechtzeitigGeprueft ⟨2027, 1, 1⟩ false true ⟨2015, 3, 2⟩ ⟨2015, 3, 2⟩ 1 ⟨2015, 3, 1⟩ = none ∧
+    rechtzeitigGeprueft ⟨2027, 1, 1⟩ false false ⟨2015, 3, 2⟩ ⟨2014, 1, 1⟩ 1 ⟨2013, 12, 31⟩ = none := by decide +kernel
 
 /-! ## § 43 und § 44: Prüfer und Prüfbescheinigung -/
 
@@ -193,10 +198,11 @@ structure Befund where
   deriving DecidableEq, Repr
 
 /-- § 45 Abs 1, 4 und 5: Die Tankstelle darf nur betrieben werden, wenn alle die Betriebssicherheit beeinträchtigenden Mängel
-behoben sind; bei unmittelbarer Gefahr nicht weiter; die Wiederaufnahme erst nach einem Prüfbefund über die Behebung.
-`wiederaufnahme`: Der Betrieb war eingestellt und soll wieder beginnen. -/
-def betriebNichtGesperrt (b : Befund) (wiederaufnahme : Bool) : Bool :=
-  !b.sicherheitsmaengelOffen && !b.unmittelbareGefahr && (!wiederaufnahme || b.behebungsBefund)
+behoben sind; bei unmittelbarer Gefahr nicht weiter; die Wiederaufnahme nach einem Mangel erst nach einem Prüfbefund über die
+Behebung. `nachMangelEingestellt`: Der Betrieb war wegen eines Mangels eingestellt und soll wieder beginnen. War er aus anderem
+Grund eingestellt (etwa Betriebsurlaub), verlangt § 45 Abs 5 keinen Befund. -/
+def betriebNichtGesperrt (b : Befund) (nachMangelEingestellt : Bool) : Bool :=
+  !b.sicherheitsmaengelOffen && !b.unmittelbareGefahr && (!nachMangelEingestellt || b.behebungsBefund)
 
 theorem betrieb_nur_nach_behebung :
     betriebNichtGesperrt ⟨true, false, false⟩ false = false ∧ betriebNichtGesperrt ⟨false, true, false⟩ false = false ∧
@@ -234,24 +240,25 @@ structure Befuellung where
 
 /-- § 46 Abs 1, 2, 3 Satz 2 und 4 Satz 1: nur aus zugelassenen Tankfahrzeugen; mehr als 1.000 Liter über Füllstelle und
 festverlegte Leitung; Tankfahrzeug vorher geerdet; Klassen I und II nur mit Gaspendelleitung; die nötige Steuereinrichtung verwendet; Überwachung während
-des ganzen Befüllens. -/
-def befuellungZulaessig (b : Befuellung) : Bool :=
+des ganzen Befüllens. `true` heißt nur: diese Anforderungen sind erfüllt, nicht dass das Befüllen zulässig ist (§ 46 Abs 3 Satz 1,
+Abs 4 Satz 2, Abs 5 und 6 sind nicht geprüft). -/
+def befuellungAnforderungenErfuellt (b : Befuellung) : Bool :=
   b.zugelassenesTankfahrzeug && (decide (b.inhaltL ≤ 1000) || b.ueberFuellstelle) &&
     (!b.klasseEinsOderZwei || b.gaspendelung) && (!b.sicherungBrauchtSteuerung || b.steuerungVerwendet) && b.ueberwacht && b.geerdet
 
-/-- § 47: Motor und Fremdheizung abgestellt. -/
-def betankungZulaessig (motorAus fremdheizungAus : Bool) : Bool := motorAus && fremdheizungAus
+/-- § 47: Motor und Fremdheizung abgestellt. `true` heißt nur: § 47 ist eingehalten. -/
+def betankungAnforderungErfuellt (motorAus fremdheizungAus : Bool) : Bool := motorAus && fremdheizungAus
 
 theorem befuellen_beispiele :
-    befuellungZulaessig ⟨true, 1000, false, false, false, false, false, true, true⟩ = true ∧
-    befuellungZulaessig ⟨true, 1001, false, false, false, false, false, true, true⟩ = false ∧
-    befuellungZulaessig ⟨true, 2000, true, true, false, false, false, true, true⟩ = false ∧
-    befuellungZulaessig ⟨true, 2000, true, true, true, true, true, true, true⟩ = true ∧
-    befuellungZulaessig ⟨true, 2000, true, true, true, true, false, true, true⟩ = false ∧
-    befuellungZulaessig ⟨false, 100, false, false, false, false, false, true, true⟩ = false ∧
-    befuellungZulaessig ⟨true, 100, false, false, false, false, false, false, true⟩ = false ∧
-    befuellungZulaessig ⟨true, 100, false, false, false, false, false, true, false⟩ = false ∧
-    betankungZulaessig true false = false ∧ betankungZulaessig false true = false ∧ betankungZulaessig true true = true := by
+    befuellungAnforderungenErfuellt ⟨true, 1000, false, false, false, false, false, true, true⟩ = true ∧
+    befuellungAnforderungenErfuellt ⟨true, 1001, false, false, false, false, false, true, true⟩ = false ∧
+    befuellungAnforderungenErfuellt ⟨true, 2000, true, true, false, false, false, true, true⟩ = false ∧
+    befuellungAnforderungenErfuellt ⟨true, 2000, true, true, true, true, true, true, true⟩ = true ∧
+    befuellungAnforderungenErfuellt ⟨true, 2000, true, true, true, true, false, true, true⟩ = false ∧
+    befuellungAnforderungenErfuellt ⟨false, 100, false, false, false, false, false, true, true⟩ = false ∧
+    befuellungAnforderungenErfuellt ⟨true, 100, false, false, false, false, false, false, true⟩ = false ∧
+    befuellungAnforderungenErfuellt ⟨true, 100, false, false, false, false, false, true, false⟩ = false ∧
+    betankungAnforderungErfuellt true false = false ∧ betankungAnforderungErfuellt false true = false ∧ betankungAnforderungErfuellt true true = true := by
   decide
 
 /-! ## § 40: Untersagung -/
@@ -266,5 +273,9 @@ def untersagt (widerspruchZuParagraph29 : Wertung) (antragAufAufhebung : Bool) (
 theorem garagen_untersagung_beispiele :
     untersagt .ja false .ja = .ja ∧ untersagt .ja true .ja = .nein ∧ untersagt .ja true .nein = .ja ∧
     untersagt .nein false .offen = .nein ∧ untersagt .offen false .nein = .offen := by decide
+
+-- § 42: Am Tag der erstmaligen Überprüfung selbst ist der Prüftag zulässig; ein Stand vor 2014 gibt keine Antwort.
+example : rechtzeitigGeprueft ⟨2027, 1, 1⟩ false false ⟨2021, 3, 2⟩ ⟨2014, 1, 1⟩ 1 ⟨2021, 3, 2⟩ = some .ja ∧
+    rechtzeitigGeprueft ⟨2013, 12, 31⟩ false false ⟨2021, 3, 2⟩ ⟨2014, 1, 1⟩ 1 ⟨2027, 6, 2⟩ = none := by decide +kernel
 
 end AustrianLawLean.WrGarG.Tankstellen

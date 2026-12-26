@@ -30,6 +30,16 @@ VwGH-Rechtssätze, RIS-Normsuche vom 25. 12. 2026: `LStG Krnt 2017` §§ 6, 35, 
 Parteistellung; hier nicht gerechnet). OGH zu § 57 (Normsuche und Suchworte ‚Sonderbenützung‘) ohne Treffer. Die Rechtsprechung zur
 Vorgängerfassung LStG Krnt 1991 wurde nicht gesichtet.
 
+LVwG Kärnten (Volltext gelesen; beide ergingen zu § 2 Abs 1 lit b, die Funktionen `stillschweigendGewidmet` und
+`nochOeffentlich`):
+
+* **LVwG Kärnten 10. 9. 2024, KLVwG-400/2/2024** (Beschluss, Zurückverweisung): »Die Feststellung der Öffentlichkeit gemäß § 2 Abs. 1 lit. b K-StrG 2017 setzt voraus, dass sämtliche dort genannten Tatbestandselemente erfüllt sind.« (`ECLI:AT:LVWGKA:2024:KLVwG.400.2.2024`)
+  Die Benützung durch Benützungsberechtigte ist nach der Entscheidung kein allgemeiner Verkehr.
+* **LVwG Kärnten 13. 7. 2022, KLVwG-1740/12/2021**: »Ein dringendes Verkehrsbedürfnis zugunsten der Allgemeinheit liegt darüber hinaus nur dann vor, wenn eine Straße zumindest für einen – wenn auch verhältnismäßig kleinen- Teil der Bevölkerung unbedingt (zwingend) erforderlich ist« (`ECLI:AT:LVWGKA:2022:KLVwG.1740.12.2021`).
+  Das Modell behandelt das dringende Verkehrsbedürfnis als Wertung. § 6 Abs 1 (Auflassung) verweist nach der Entscheidung nur
+  auf ausdrücklich gewidmete Straßen.
+* Die Entscheidung KLVwG-1818/9/2018 (11. 10. 2018) betrifft die Parteistellung bei einer Auflassungsverordnung; hier nicht gerechnet.
+
 ## Geltungsbeginn
 
 Die Funktionen nehmen den Tag (`tag`) und sagen davor `none`: §§ 2, 55 und 57 ab 10. 3. 2017 (K-StrG 2017), §§ 6, 35 und 56 in der
@@ -58,7 +68,6 @@ begonnen haben; gefragt wird nur, wie heute zu entscheiden ist.
 Zuordnung der übrigen Stellen:
 * @nicht-modelliert 20000303/p2/abs2: Begriff und Grundsatz zu Art der Benützung, Grundbuch und Privatrechten; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * @nicht-modelliert 20000303/p2/abs3: Begriff und Grundsatz zu Art der Benützung, Grundbuch und Privatrechten; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000303/p2/abs4/satz1: Begriff und Grundsatz zu Art der Benützung, Grundbuch und Privatrechten; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * @nicht-modelliert 20000303/p2/abs5: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * @nicht-modelliert 20000303/p6/abs2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * @nicht-modelliert 20000303/p57/abs1: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
@@ -69,16 +78,6 @@ Zuordnung der übrigen Stellen:
 * @nicht-modelliert 20000303/p2/abs7: Zuständigkeit und Verfahren, in diesem Paket nicht modelliert
 * @nicht-modelliert 20000303/p6/abs1: Zuständigkeit und Verfahren, in diesem Paket nicht modelliert
 * @nicht-modelliert 20000303/p6/abs3: Rekultivierungspflicht; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000303/p35/abs2/z1: Liste der Ausnahmen; im Modell eine Tatsache der Eingabe, die einzelnen Ziffern nicht
-* @nicht-modelliert 20000303/p35/abs2/z2: Liste der Ausnahmen; im Modell eine Tatsache der Eingabe, die einzelnen Ziffern nicht
-* @nicht-modelliert 20000303/p35/abs2/z3: Liste der Ausnahmen; im Modell eine Tatsache der Eingabe, die einzelnen Ziffern nicht
-* @nicht-modelliert 20000303/p35/abs2/z4: Liste der Ausnahmen; im Modell eine Tatsache der Eingabe, die einzelnen Ziffern nicht
-* @nicht-modelliert 20000303/p35/abs2/z5: Liste der Ausnahmen; im Modell eine Tatsache der Eingabe, die einzelnen Ziffern nicht
-* @nicht-modelliert 20000303/p35/abs2/z6: Liste der Ausnahmen; im Modell eine Tatsache der Eingabe, die einzelnen Ziffern nicht
-* @nicht-modelliert 20000303/p35/abs2/z7: Liste der Ausnahmen; im Modell eine Tatsache der Eingabe, die einzelnen Ziffern nicht
-* @nicht-modelliert 20000303/p35/abs2/z8: Liste der Ausnahmen; im Modell eine Tatsache der Eingabe, die einzelnen Ziffern nicht
-* @nicht-modelliert 20000303/p35/abs2/z9: Liste der Ausnahmen; im Modell eine Tatsache der Eingabe, die einzelnen Ziffern nicht
-* @nicht-modelliert 20000303/p35/abs2/z10: Liste der Ausnahmen; im Modell eine Tatsache der Eingabe, die einzelnen Ziffern nicht
 * @nicht-modelliert 20000303/p57/abs3/satz1: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * @nicht-modelliert 20000303/p57/abs3/lite: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 -/
@@ -121,6 +120,13 @@ inductive Widmung where
     @key 20000303/p2/abs4/satz2 -/
 def ersitzbar (tag : Datum) (w : Widmung) : Option (Option Bool) :=
   seit ab2017 tag (match w with | .ausdruecklich => some false | .stillschweigend => none)
+
+/-- **§ 2 Abs 4 Satz 1**: Kann an einer öffentlichen Straße ein Privatrecht begründet werden? Ein Recht, das den Gemeingebrauch
+    beeinträchtigt, nicht (`nein`); sonst sagt der Satz nichts (`offen`). Er gilt für beide Arten der Widmung. Ob Eigentum durch
+    Ersitzung den Gemeingebrauch beeinträchtigt, sagt der Satz nicht (dafür Satz 2, `ersitzbar`).
+    @key 20000303/p2/abs4/satz1 -/
+def privatrechtBegruendbar (tag : Datum) (beeintraechtigtGemeingebrauch : Wertung) : Option Wertung :=
+  seit ab2017 tag (match beeintraechtigtGemeingebrauch with | .ja => .nein | _ => .offen)
 
 /-- **§ 2 Abs 6**: Ist die Straße noch öffentlich? lit a: bis zur Auflassung (`aufgelassen`); lit b: solange ein allgemeines dringendes
     Verkehrsbedürfnis besteht.
@@ -193,16 +199,26 @@ inductive Zweck where
 
 /-- **§ 35 Abs 2 Satz 2**: Gehört der Zweck zu den „insbesondere“ vorzusehenden Ausnahmen? `ja` für die genannten (nach Maßgabe der
     örtlichen Verhältnisse, also ohne Anspruch im Einzelfall); für andere `offen`, weil die Aufzählung nicht abschließend ist.
-    @key 20000303/p35/abs2/satz2 -/
+    @key 20000303/p35/abs2/satz2
+    @key 20000303/p35/abs2/z1
+    @key 20000303/p35/abs2/z2
+    @key 20000303/p35/abs2/z3
+    @key 20000303/p35/abs2/z4
+    @key 20000303/p35/abs2/z5
+    @key 20000303/p35/abs2/z6
+    @key 20000303/p35/abs2/z7
+    @key 20000303/p35/abs2/z8
+    @key 20000303/p35/abs2/z9
+    @key 20000303/p35/abs2/z10 -/
 def ausnahmeGenannt (tag : Datum) (z : Zweck) : Option Wertung :=
   seit ab2023 tag (if z = .sonstiger then .offen else .ja)
 
 /-! ## Zufahrten (§ 55) -/
 
-/-- **§ 55 Abs 1**: Überfahren der Straßenränder und Gräben außerhalb befahrbarer Abzweigungen ist verboten. `true` = erlaubt nach diesem
-    Absatz.
+/-- **§ 55 Abs 1**: Überfahren der Straßenränder und Gräben außerhalb befahrbarer Abzweigungen ist verboten. `true` = nach diesem
+    Absatz nicht verboten.
     @key 20000303/p55/abs1 -/
-def ueberfahrenErlaubt (tag : Datum) (ueberRandOderGraben befahrbareAbzweigung : Bool) : Option Bool :=
+def ueberfahrenNichtVerboten (tag : Datum) (ueberRandOderGraben befahrbareAbzweigung : Bool) : Option Bool :=
   seit ab2017 tag (!ueberRandOderGraben || befahrbareAbzweigung)
 
 /-- Wo die neue Abzweigung liegen soll. -/
@@ -218,11 +234,12 @@ inductive Ort where
 /-- **§ 55 Abs 2 bis 4**: Darf die Straßenverwaltung der neuen Abzweigung zu einem Privatgrundstück zustimmen?
     `keineNachteile`: für Leistungsfähigkeit und künftige Entwicklung der Landesstraße B sind keine Nachteile zu erwarten;
     `traegtKosten`: der Erhalter bzw. Anschlusswerber trägt die Kosten; `nurUeberB`: die Aufschließung ist nur über die Landesstraße B in
-    wirtschaftlich vertretbarer Weise möglich. `ja` heißt: nach diesen Absätzen möglich, kein Anspruch.
+    wirtschaftlich vertretbarer Weise möglich. `ja` heißt nur: Die Absätze 3 und 4 („darf nur“, „unzulässig … kann jedoch“)
+    schließen die Zustimmung nicht aus; einen Anspruch gibt es nicht.
     @key 20000303/p55/abs2
     @key 20000303/p55/abs3
     @key 20000303/p55/abs4/satz1 -/
-def abzweigungZustimmbar (tag : Datum) (o : Ort) (keineNachteile nurUeberB : Wertung) (traegtKosten : Bool) : Option Wertung :=
+def abzweigungZustimmungNichtAusgeschlossen (tag : Datum) (o : Ort) (keineNachteile nurUeberB : Wertung) (traegtKosten : Bool) : Option Wertung :=
   seit ab2017 tag (match o with
     | .andere => .ja
     | .landesstrasseBImOrt => if traegtKosten then keineNachteile else .nein
@@ -230,7 +247,7 @@ def abzweigungZustimmbar (tag : Datum) (o : Ort) (keineNachteile nurUeberB : Wer
 
 /-- **§ 55 Abs 2 und 5**: Ist die Zustimmung der Straßenverwaltung nötig? Für eine neue Abzweigung und für jede Änderung in der Art der
     Benützung einer bestehenden. `baulicheAbaenderungLandesstrasseB`: bauliche Abänderung eines Anschlusses an eine Landesstraße B
-    außerhalb des Ortsgebiets, für die Abs 4 Satz 2 gilt (dann mit `abzweigungZustimmbar` zu prüfen). `false` heißt nur, dass § 55 keine
+    außerhalb des Ortsgebiets, für die Abs 4 Satz 2 gilt (dann mit `abzweigungZustimmungNichtAusgeschlossen` zu prüfen). `false` heißt nur, dass § 55 keine
     Zustimmung verlangt.
     @key 20000303/p55/abs4/satz2
     @key 20000303/p55/abs5 -/
@@ -280,10 +297,11 @@ def sonderbenuetzungSchadenfrei (tag : Datum) (keineSchaeden keineErschwernis : 
     else if Wertung.oder keineSchaeden keineErschwernis = .nein then .nein
     else .offen)
 
-/-- **§ 57 Abs 2**: Wer darf die Vereinbarung über eine Einrichtung abschließen, die zu einer Liegenschaft oder Anlage gehört? Nur deren
-    Eigentümer.
+/-- **§ 57 Abs 2**: Mit wem darf die Vereinbarung über eine Einrichtung abgeschlossen werden, die zu einer Liegenschaft oder Anlage
+    gehört? „nur mit dem Eigentümer“: Ohne Eigentum ist ausgeschlossen; `some (some true)` heißt nur, dass Abs 2 nicht
+    entgegensteht.
     @key 20000303/p57/abs2 -/
-def vereinbarungspartnerZulaessig (tag : Datum) (gehoertZuLiegenschaftOderAnlage istEigentuemer : Bool) : Option (Option Bool) :=
+def vereinbarungspartnerNichtAusgeschlossen (tag : Datum) (gehoertZuLiegenschaftOderAnlage istEigentuemer : Bool) : Option (Option Bool) :=
   seit ab2017 tag (if gehoertZuLiegenschaftOderAnlage then some istEigentuemer else none)
 
 /-- **§ 57 Abs 4**: Darf die Straßenverwaltung ein Entgelt vorsehen? Nicht für Wasserversorgung und Abwasserentsorgung; nicht bei
@@ -309,13 +327,15 @@ theorem ersitzung_ausgeschlossen (tag : Datum) (h : tag.lt ab2017 = false) : ers
 /-- **Außerhalb des Ortsgebiets verlangt eine neue Zufahrt zur Landesstraße B mindestens so viel wie im Ortsgebiet:** Was außerorts
     zustimmbar ist, ist es auch innerorts. -/
 theorem ausserorts_strenger (tag : Datum) (n u : Wertung) (k : Bool)
-    (h : abzweigungZustimmbar tag .landesstrasseBAusserorts n u k = some .ja) :
-    abzweigungZustimmbar tag .landesstrasseBImOrt n u k = some .ja := by
-  simp only [abzweigungZustimmbar, seit] at h ⊢
+    (h : abzweigungZustimmungNichtAusgeschlossen tag .landesstrasseBAusserorts n u k = some .ja) :
+    abzweigungZustimmungNichtAusgeschlossen tag .landesstrasseBImOrt n u k = some .ja := by
+  simp only [abzweigungZustimmungNichtAusgeschlossen, seit] at h ⊢
   cases hd : tag.lt ab2017 <;> simp only [hd] at h ⊢
   · cases k <;> cases n <;> cases u <;> simp_all [Wertung.und]
   · simp at h
 
+example : privatrechtBegruendbar ⟨2026, 1, 1⟩ .ja = some .nein ∧ privatrechtBegruendbar ⟨2026, 1, 1⟩ .nein = some .offen ∧
+    privatrechtBegruendbar ⟨2026, 1, 1⟩ .offen = some .offen ∧ privatrechtBegruendbar ⟨2017, 3, 9⟩ .ja = none := by decide
 example : stillschweigendGewidmet ⟨2026, 1, 1⟩ true true 30 .ja = some .ja ∧ stillschweigendGewidmet ⟨2026, 1, 1⟩ true true 29 .ja = some .nein ∧
     stillschweigendGewidmet ⟨2026, 1, 1⟩ false true 50 .ja = some .nein ∧ stillschweigendGewidmet ⟨2026, 1, 1⟩ true false 50 .ja = some .nein ∧
     stillschweigendGewidmet ⟨2026, 1, 1⟩ true true 50 .offen = some .offen ∧ stillschweigendGewidmet ⟨2017, 3, 9⟩ true true 50 .ja = none := by decide
@@ -331,12 +351,12 @@ example : wintersperreOrgan ⟨2026, 12, 1⟩ .landesstrasse = some (some .lande
     wintersperreMoeglich ⟨2026, 12, 1⟩ .ja .ja = some .nein ∧ wintersperreMoeglich ⟨2026, 12, 1⟩ .nein .nein = some .nein ∧
     tauwettersperreMoeglich ⟨2026, 3, 1⟩ .ja .nein = some .ja ∧ tauwettersperreMoeglich ⟨2026, 3, 1⟩ .ja .ja = some .nein ∧
     ausnahmeGenannt ⟨2026, 3, 1⟩ .frischmilch = some .ja ∧ ausnahmeGenannt ⟨2026, 3, 1⟩ .sonstiger = some .offen := by decide
-example : ueberfahrenErlaubt ⟨2026, 1, 1⟩ true false = some false ∧ ueberfahrenErlaubt ⟨2026, 1, 1⟩ true true = some true ∧
-    abzweigungZustimmbar ⟨2026, 1, 1⟩ .andere .nein .nein false = some .ja ∧
-    abzweigungZustimmbar ⟨2026, 1, 1⟩ .landesstrasseBImOrt .ja .nein true = some .ja ∧
-    abzweigungZustimmbar ⟨2026, 1, 1⟩ .landesstrasseBImOrt .ja .nein false = some .nein ∧
-    abzweigungZustimmbar ⟨2026, 1, 1⟩ .landesstrasseBAusserorts .ja .nein true = some .nein ∧
-    abzweigungZustimmbar ⟨2026, 1, 1⟩ .landesstrasseBAusserorts .ja .ja true = some .ja ∧
+example : ueberfahrenNichtVerboten ⟨2026, 1, 1⟩ true false = some false ∧ ueberfahrenNichtVerboten ⟨2026, 1, 1⟩ true true = some true ∧
+    abzweigungZustimmungNichtAusgeschlossen ⟨2026, 1, 1⟩ .andere .nein .nein false = some .ja ∧
+    abzweigungZustimmungNichtAusgeschlossen ⟨2026, 1, 1⟩ .landesstrasseBImOrt .ja .nein true = some .ja ∧
+    abzweigungZustimmungNichtAusgeschlossen ⟨2026, 1, 1⟩ .landesstrasseBImOrt .ja .nein false = some .nein ∧
+    abzweigungZustimmungNichtAusgeschlossen ⟨2026, 1, 1⟩ .landesstrasseBAusserorts .ja .nein true = some .nein ∧
+    abzweigungZustimmungNichtAusgeschlossen ⟨2026, 1, 1⟩ .landesstrasseBAusserorts .ja .ja true = some .ja ∧
     abzweigungZustimmungNoetig ⟨2026, 1, 1⟩ false true false = some true ∧ abzweigungZustimmungNoetig ⟨2026, 1, 1⟩ false false true = some true ∧
     abzweigungZustimmungNoetig ⟨2026, 1, 1⟩ false false false = some false := by decide
 example : einleitungVerboten ⟨2026, 1, 1⟩ .dachwasser = some (some true) ∧ einleitungVerboten ⟨2026, 1, 1⟩ .sonstiges = some none ∧
@@ -344,11 +364,14 @@ example : einleitungVerboten ⟨2026, 1, 1⟩ .dachwasser = some (some true) ∧
     beseitigungZuVerfuegen ⟨2026, 1, 1⟩ true true = some true ∧ beseitigungZuVerfuegen ⟨2026, 1, 1⟩ true false = some false := by decide
 example : sonderbenuetzungSchadenfrei ⟨2026, 1, 1⟩ .ja .ja = some .ja ∧ sonderbenuetzungSchadenfrei ⟨2026, 1, 1⟩ .nein .nein = some .nein ∧
     sonderbenuetzungSchadenfrei ⟨2026, 1, 1⟩ .ja .nein = some .offen ∧ sonderbenuetzungSchadenfrei ⟨2026, 1, 1⟩ .nein .ja = some .offen ∧
-    vereinbarungspartnerZulaessig ⟨2026, 1, 1⟩ true false = some (some false) ∧ vereinbarungspartnerZulaessig ⟨2026, 1, 1⟩ false false = some none ∧
+    vereinbarungspartnerNichtAusgeschlossen ⟨2026, 1, 1⟩ true false = some (some false) ∧ vereinbarungspartnerNichtAusgeschlossen ⟨2026, 1, 1⟩ false false = some none ∧
     entgeltVerboten ⟨2026, 1, 1⟩ .landesstrasse false true = some none ∧ entgeltVerboten ⟨2026, 1, 1⟩ .gemeindestrasse false true = some (some true) ∧
     entgeltVerboten ⟨2026, 1, 1⟩ .landesstrasse true false = some (some true) := by decide
 example : stillschweigendGewidmet ⟨2026, 5, 1⟩ true true 29 .ja = some .nein := unter_dreissig_jahren_keine_widmung _ (by decide) true true 29 (by decide) .ja
 example : ersitzbar ⟨2026, 5, 1⟩ .ausdruecklich = some (some false) := ersitzung_ausgeschlossen _ (by decide)
-example : abzweigungZustimmbar ⟨2026, 5, 1⟩ .landesstrasseBImOrt .ja .ja true = some .ja := ausserorts_strenger _ .ja .ja true (by decide)
+example : abzweigungZustimmungNichtAusgeschlossen ⟨2026, 5, 1⟩ .landesstrasseBImOrt .ja .ja true = some .ja := ausserorts_strenger _ .ja .ja true (by decide)
+
+-- § 2 Abs 4 gilt schon vor dem 1. Juli 2023.
+example : privatrechtBegruendbar ⟨2018, 1, 1⟩ .ja = some .nein := by decide
 
 end AustrianLawLean.KtnStrG.Benuetzung

@@ -49,14 +49,26 @@ als eigenes Dokument; sie ist nicht ausgewertet. Nach § 65 Abs 2 sind am 31. 12
   Abs 5 (Beseitigungsauftrag).
 * Die Ermessensübung der Behörde („kann“) nach §§ 42, 44 Abs 1 und 45 Abs 2; Zwangsbefugnisse nach § 61.
 * § 62 Abs 1 lit b bis f und h bis o im Einzelnen: Die Funktion `hoechststrafeCent` nimmt die Übertretung als Tatsache; nur das Verschulden bei
-  der Beschädigung nach lit a ist gerechnet. Verjährung (§ 31 VStG), die Strafbemessung und die Subsidiarität gegenüber gerichtlichen
-  Straftaten (§ 22 Abs 1 VStG).
+  der Beschädigung nach lit a ist gerechnet. Verjährung (§ 31 VStG), die Strafbemessung. Der Vorrang der Gerichte (§ 22 Abs 1 VStG) ist Voraussetzung: die Tat bildet keine gerichtlich strafbare
+  Handlung.
 
 Zuordnung der übrigen Stellen:
 * @nicht-modelliert 20000752/p21/abs1: Verordnung, Umgrenzung und Erschließungsvorteil sind Eingaben; die Ermächtigung selbst wird nicht gerechnet
 * @nicht-modelliert 20000752/p21/abs4/satz2: dingliche Wirkung, keine eigene Rechtsfolge im Modell
 * @nicht-modelliert 20000752/p44/abs2: nicht hier: die Abstände modelliert `VbgStrG.Bauabstand`
 * @nicht-modelliert 20000752/p45/abs1: nicht hier: die Abstände modelliert `VbgStrG.Bauabstand`
+* @nicht-modelliert 20000752/p38/abs1: Bau- und Erhaltungspflichten samt Ermächtigung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p38/abs2: Bau- und Erhaltungspflichten samt Ermächtigung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p38/abs3: Bau- und Erhaltungspflichten samt Ermächtigung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p38/abs4: Bau- und Erhaltungspflichten samt Ermächtigung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p38/abs5: Bau- und Erhaltungspflichten samt Ermächtigung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p38/abs8: Bau- und Erhaltungspflichten samt Ermächtigung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p38/abs6: Anspruch bei Ausschluss der Bewirtschaftung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p38/abs7/satz2: Antrag auf Festsetzung: wie `VbgStrG.Enteignung.festsetzungRechtzeitig`, hier nicht eigens gerechnet
+* @nicht-modelliert 20000752/p38/abs7/satz3: Zuständigkeit und Form, keine eigene Rechtsfolge im Modell
+* @nicht-modelliert 20000752/p44/abs1/satz1: Das Verbot hängt allein an der Eignung, die Benützung zu beeinträchtigen (Wertung); eine Funktion, die sie nur zurückgibt, wäre leer
+* @nicht-modelliert 20000752/p45/abs2: Beseitigung oder Rückschnitt durch die Behörde hängt allein an derselben Eignung (Wertung); eine Funktion, die sie nur zurückgibt, wäre leer
+* @nicht-modelliert 20000752/p46/abs2/satz1: Der Anspruch hängt allein an der wesentlichen Einbuße (Wertung); eine Funktion, die sie nur zurückgibt, wäre leer; die Frist rechnet `VbgStrG.Enteignung.anspruchRechtzeitig`
 * @nicht-modelliert 20000752/p44/abs1/satz2: Beseitigung und Entschädigungsansprüche samt Fristen; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * @nicht-modelliert 20000752/p44/abs1/satz3: Beseitigung und Entschädigungsansprüche samt Fristen; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * @nicht-modelliert 20000752/p44/abs1/satz4: Beseitigung und Entschädigungsansprüche samt Fristen; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
@@ -82,7 +94,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender)
-open AustrianLawLean.KtnStrG.Enteignung (bisEnde)
+open AustrianLawLean.KtnStrG.Enteignung (bisEnde mitHemmung)
 
 /-- Inkrafttreten §§ 21, 38, 42, 44 und 45. -/
 def ab2014 : Datum := ⟨2014, 1, 1⟩
@@ -117,13 +129,24 @@ def nachAnrechnungCent (anteil geleistet : Nat) : Nat := anteil - geleistet
 def zeitlichFruehestensVorschreibbar (tag : Datum) (bauende : Option Datum) : Option Bool :=
   seit ab2014 tag (match bauende with | none => false | some b => b.lt tag)
 
-/-- **§ 21 Abs 5**: Darf die Verordnung am `tag` noch erlassen werden? Bis drei Jahre nach dem Bau. Fällt das Ende auf einen freien Tag,
-    ist für die Tage bis zum nächsten Werktag offen, ob eine Verordnung noch erlassen werden darf.
+/-- **§ 21 Abs 5**: Ist die Dreijahresfrist für die Verordnung am `tag` noch nicht abgelaufen? Drei Jahre nach dem Bau. Fällt das Ende
+    auf einen freien Tag, ist für die Tage bis zum nächsten Werktag `offen`. Lief die Frist über den 22. 3. bis 30. 4. 2020, bleibt
+    ein `nein` in den 44 Tagen danach `offen` (ob ein COVID-19-Gesetz die Frist verlängert hat, ist nicht geprüft;
+    `KtnStrG.Enteignung.mitHemmung`). `ja` heißt nur: Abs 5 schließt die Verordnung nicht aus.
     @key 20000752/p21/abs5 -/
-def verordnungZulaessig (k : Fristkalender) (bauende tag : Datum) : Option Wertung :=
+def verordnungFristOffen (k : Fristkalender) (bauende tag : Datum) : Option Wertung :=
   seit ab2014 tag (
     let ende := bauende.plusJahre 3
-    if tag.le ende then .ja else if bisEnde k ende tag == .nein then .nein else .offen)
+    mitHemmung bauende ende tag (if tag.le ende then .ja else if bisEnde k ende tag == .nein then .nein else .offen))
+
+/-! ## Entschädigung nach Straßenbauten (§ 38) -/
+
+/-- **§ 38 Abs 7 Satz 1**: Ist der Anspruch nach Abs 6 am `tag` noch rechtzeitig geltend gemacht? Zwei Jahre nach Kenntnis vom Eintritt
+    des Schadens; die Frist rechnet `VbgStrG.Enteignung.anspruchRechtzeitig` (samt Lage im Frühjahr 2020). Die Festsetzung
+    (Satz 2) rechnet `VbgStrG.Enteignung.festsetzungRechtzeitig`.
+    @key 20000752/p38/abs7/satz1 -/
+def bauEntschaedigungRechtzeitig (k : Fristkalender) (kenntnis tag : Datum) : Option Wertung :=
+  VbgStrG.Enteignung.anspruchRechtzeitig k ab2014 kenntnis tag
 
 /-! ## Anrainer (§§ 42, 44, 45, 46) -/
 
@@ -134,12 +157,6 @@ def verordnungZulaessig (k : Fristkalender) (bauende tag : Datum) : Option Wertu
 def beseitigungMoeglich (tag : Datum) (ohneBewilligung ablagerung : Bool) (gefaehrdung beeintraechtigung : Wertung) : Option Wertung :=
   seit ab2014 tag (if ohneBewilligung || ablagerung then Wertung.oder gefaehrdung beeintraechtigung else .nein)
 
-/-- **§ 44 Abs 1 und § 45 Abs 2**: Eine Einfriedung (nicht errichten) bzw. Bäume und Sträucher (Beseitigung oder Rückschnitt durch die
-    Behörde) sind erfasst, wenn sie geeignet sind, die Benützung der Straße zu beeinträchtigen.
-    @key 20000752/p44/abs1/satz1
-    @key 20000752/p45/abs2 -/
-def benuetzungBeeintraechtigt (tag : Datum) (geeignet : Wertung) : Option Wertung := seit ab2014 tag geeignet
-
 /-- **§ 44 Abs 3 Satz 1**: Kann der Straßenerhalter die Entfernung einer Einfriedung wegen der Schneeräumung verlangen? Nur außerhalb des
     Ortsgebiets und wenn notwendig.
     @key 20000752/p44/abs3/satz1 -/
@@ -147,7 +164,8 @@ def entfernungVerlangbar (tag : Datum) (ausserhalbOrtsgebiet : Bool) (notwendig 
   seit ab2014 tag (if ausserhalbOrtsgebiet then notwendig else .nein)
 
 /-- **§ 44 Abs 3 Satz 3**: Gebührt Schadenersatz für Schäden durch die Schneeräumung an einer Einfriedung, deren Entfernung verlangt wurde?
-    `some (some true)` (der Ersatz entfällt): wenn sie trotz (berechtigten) Verlangens stehen blieb. Sonst sagt der Satz nichts
+    `some (some true)` (der Ersatz entfällt): wenn sie trotz Verlangens stehen blieb. Dass das Verlangen berechtigt sein muss (Satz 1:
+    außerhalb des Ortsgebiets, notwendig), ist eine **Lesart**; Satz 3 sagt nur „trotz Verlangens“. Sonst sagt der Satz nichts
     (`some none`).
     @key 20000752/p44/abs3/satz3 -/
 def schneeschadenErsatzEntfaellt (tag : Datum) (berechtigtVerlangt entfernt : Bool) : Option (Option Bool) :=
@@ -175,11 +193,6 @@ def muessenDulden (tag : Datum) (d : Duldung) (andereVerkehrsanlagen : Bool) : O
     | .wasser bebaut => !bebaut
     | .schnee => true
     | .gelaender => true)
-
-/-- **§ 46 Abs 2 Satz 1**: Anspruch auf angemessene Entschädigung bei wesentlicher Einbuße am Ertrag. Die Frist (zwei Jahre ab Kenntnis)
-    rechnet `VbgStrG.Enteignung.anspruchRechtzeitig`.
-    @key 20000752/p46/abs2/satz1 -/
-def entschaedigungNachEinbusse (tag : Datum) (wesentlicheEinbusse : Wertung) : Option Wertung := seit ab46 tag wesentlicheEinbusse
 
 /-- **§ 46 Abs 3 Satz 1**: Braucht die Handlung die Zustimmung des Straßenerhalters? Wenn sie geeignet ist, die Straßenbenützer zu
     gefährden oder die Straße zu beschädigen.
@@ -227,6 +240,8 @@ def beschaedigungUebertretung (tag : Datum) (vorsatz grobFahrlaessig : Bool) : O
 
 /-- **§ 62 Abs 1 und 2**: Höchste Geldstrafe in Cent; `none`, wenn keine Übertretung nach § 62 vorliegt oder die Tat bereits nach den
     straßenpolizeilichen Vorschriften strafbar ist. `uebertretung`: einer der Tatbestände des Abs 1 ist erfüllt (auch als Versuch, Abs 3).
+    Vorausgesetzt ist, dass die Tat keine gerichtlich strafbare Handlung bildet (§ 22 Abs 1 VStG, wie in den anderen
+    Straßenmodulen).
     @key 20000752/p62/abs1
     @key 20000752/p62/abs2 -/
 def hoechststrafeCent (tag : Datum) (uebertretung nachStrassenpolizeiStrafbar : Bool) : Option (Option Nat) :=
@@ -262,13 +277,20 @@ example : hoechstsummeCent 10000000 = 3000000 ∧ anteilCent 3000000 250 1000 = 
     anteilCent 3000000 0 0 = none ∧ nachAnrechnungCent 750000 800000 = 0 ∧ nachAnrechnungCent 750000 50000 = 700000 := by decide
 example : zeitlichFruehestensVorschreibbar ⟨2026, 5, 2⟩ (some ⟨2026, 5, 1⟩) = some true ∧ zeitlichFruehestensVorschreibbar ⟨2026, 5, 1⟩ (some ⟨2026, 5, 1⟩) = some false ∧
     zeitlichFruehestensVorschreibbar ⟨2026, 5, 1⟩ none = some false := by decide
--- Bauende Freitag, 10. 3. 2023: drei Jahre enden am Dienstag, 10. 3. 2026.
-example : verordnungZulaessig {} ⟨2023, 3, 10⟩ ⟨2026, 3, 10⟩ = some .ja ∧
-    verordnungZulaessig {} ⟨2023, 3, 10⟩ ⟨2026, 3, 11⟩ = some .nein ∧
-    verordnungZulaessig {} ⟨2023, 3, 14⟩ ⟨2026, 3, 16⟩ = some .offen ∧
-    verordnungZulaessig {} ⟨2023, 3, 14⟩ ⟨2026, 3, 17⟩ = some .nein := by decide +kernel
+-- Bauende Freitag, 10. 3. 2023: drei Jahre enden am Dienstag, 10. 3. 2026. Bauende 1. 4. 2017: Ende 1. 4. 2020, Frühjahr 2020 offen.
+example : verordnungFristOffen {} ⟨2023, 3, 10⟩ ⟨2026, 3, 10⟩ = some .ja ∧
+    verordnungFristOffen {} ⟨2023, 3, 10⟩ ⟨2026, 3, 11⟩ = some .nein ∧
+    verordnungFristOffen {} ⟨2023, 3, 14⟩ ⟨2026, 3, 16⟩ = some .offen ∧
+    verordnungFristOffen {} ⟨2023, 3, 14⟩ ⟨2026, 3, 17⟩ = some .nein ∧
+    verordnungFristOffen {} ⟨2017, 4, 1⟩ ⟨2020, 4, 2⟩ = some .offen ∧
+    verordnungFristOffen {} ⟨2017, 4, 1⟩ ⟨2020, 5, 16⟩ = some .nein ∧
+    verordnungFristOffen {} ⟨2017, 1, 10⟩ ⟨2020, 1, 14⟩ = some .nein := by decide +kernel
+-- § 38 Abs 7 Satz 1: Kenntnis am 10. 3. 2023, Ende Montag, 10. 3. 2025.
+example : bauEntschaedigungRechtzeitig {} ⟨2023, 3, 10⟩ ⟨2025, 3, 10⟩ = some .ja ∧
+    bauEntschaedigungRechtzeitig {} ⟨2023, 3, 10⟩ ⟨2025, 3, 11⟩ = some .nein ∧
+    bauEntschaedigungRechtzeitig {} ⟨2013, 12, 31⟩ ⟨2014, 6, 1⟩ = none := by decide +kernel
 example : beseitigungMoeglich ⟨2026, 1, 1⟩ false true .ja .nein = some .ja ∧ beseitigungMoeglich ⟨2026, 1, 1⟩ true false .nein .nein = some .nein ∧
-    beseitigungMoeglich ⟨2026, 1, 1⟩ false false .ja .ja = some .nein ∧ benuetzungBeeintraechtigt ⟨2013, 12, 31⟩ .ja = none ∧
+    beseitigungMoeglich ⟨2026, 1, 1⟩ false false .ja .ja = some .nein ∧ entfernungVerlangbar ⟨2013, 12, 31⟩ false .ja = none ∧
     entfernungVerlangbar ⟨2026, 1, 1⟩ false .ja = some .nein ∧ entfernungVerlangbar ⟨2026, 1, 1⟩ true .ja = some .ja ∧
     schneeschadenErsatzEntfaellt ⟨2026, 1, 1⟩ true false = some (some true) ∧
     schneeschadenErsatzEntfaellt ⟨2026, 1, 1⟩ true true = some none := by decide
@@ -277,7 +299,7 @@ example : muessenDulden ⟨2026, 1, 1⟩ (.material 200 true true) false = some 
     muessenDulden ⟨2026, 1, 1⟩ (.material 100 true false) false = some false ∧ muessenDulden ⟨2026, 1, 1⟩ (.wasser false) false = some true ∧
     muessenDulden ⟨2026, 1, 1⟩ .schnee false = some true ∧ muessenDulden ⟨2026, 1, 1⟩ .gelaender true = some false ∧
     muessenDulden ⟨2014, 9, 9⟩ .schnee false = none := by decide
-example : entschaedigungNachEinbusse ⟨2026, 1, 1⟩ .ja = some .ja ∧ zustimmungNoetig ⟨2026, 1, 1⟩ .nein .ja = some .ja ∧
+example : zustimmungNoetig ⟨2026, 1, 1⟩ .nein .ja = some .ja ∧
     zustimmungNoetig ⟨2026, 1, 1⟩ .nein .nein = some .nein ∧ ableitung ⟨2026, 1, 1⟩ .abwasser false .ja = some .untersagbar ∧
     ableitung ⟨2026, 1, 1⟩ .niederschlag true .nein = some .nachDiesemAbsatzNicht ∧
     ableitung ⟨2026, 1, 1⟩ .niederschlag true .offen = some .offen := by decide
@@ -288,5 +310,9 @@ example : ([250, 750].map (fun f => hoechstsummeCent 10000000 * f / 1000)).sum �
   gehsteigbeitraege_hoechstens 10000000 1000 (by decide) [250, 750] (by decide)
 example : muessenDulden ⟨2026, 2, 1⟩ (.wasser true) false = some false := bebaut_im_ortsgebiet_kein_wasser _ (by decide) false
 example : ableitung ⟨2026, 2, 1⟩ .abwasser true .nein = some .verboten := abwasser_landesstrasse_verboten _ (by decide) .nein
+
+-- §§ 21 und 38 gelten ab 1. Jänner 2014, nicht erst ab 10. September 2014.
+example : verordnungFristOffen {} ⟨2013, 1, 1⟩ ⟨2014, 5, 1⟩ = some .ja ∧
+    bauEntschaedigungRechtzeitig {} ⟨2014, 2, 1⟩ ⟨2014, 5, 1⟩ = some .ja := by decide +kernel
 
 end AustrianLawLean.VbgStrG.Pflichten

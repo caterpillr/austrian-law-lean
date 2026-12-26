@@ -115,9 +115,10 @@ def gemeingebrauch (tag : Datum) (b : Benuetzung) (verkehrsflaeche inGrenzen : B
 
 /-- **§ 4 Abs 2**: Darf der Gemeingebrauch nach dieser Bestimmung beschränkt werden? Nur durch den Straßenerhalter, und nur soweit lit a
     (Zustand der Straße: Schäden oder Gefahren, `zustand`) oder lit b (öffentliches Interesse nach § 3, `interesse`). Straßenpolizei,
-    Kraftfahrrecht und § 33 Abs 2 (Wanderwege) bleiben daneben bestehen und sind hier nicht gefragt.
+    Kraftfahrrecht und § 33 Abs 2 (Wanderwege) bleiben daneben bestehen und sind hier nicht gefragt. „nur zulässig, soweit“: `ja`
+    heißt nur, dass Abs 2 die Beschränkung nicht ausschließt.
     @key 20000752/p4/abs2 -/
-def beschraenkungZulaessig (tag : Datum) (durchStrassenerhalter : Bool) (zustand interesse : Wertung) : Option Wertung :=
+def beschraenkungNichtAusgeschlossen (tag : Datum) (durchStrassenerhalter : Bool) (zustand interesse : Wertung) : Option Wertung :=
   seit ab2021 tag (if durchStrassenerhalter then Wertung.oder zustand interesse else .nein)
 
 /-- **§ 4 Abs 3 Satz 1**: Die Behörde hat vorzuschreiben, die Beschränkung rückgängig zu machen, wenn weder die Voraussetzungen nach Abs 2
@@ -162,7 +163,7 @@ def sondergebrauch (tag : Datum) (uebersGemeingebrauch koerperschaft zustimmung 
     die Behinderung künftiger Bauvorhaben zu erwarten sind. `ja` heißt nur, dass dieser Satz nicht entgegensteht; einen Anspruch auf die
     Zustimmung gibt er nicht.
     @key 20000752/p5/abs2/satz1 -/
-def zustimmungDarfErteilt (tag : Datum) (schaeden beeintraechtigung behinderung : Wertung) : Option Wertung :=
+def sondergebrauchZustimmungNichtAusgeschlossen (tag : Datum) (schaeden beeintraechtigung behinderung : Wertung) : Option Wertung :=
   seit ab2013 tag (Wertung.nicht (Wertung.oder schaeden (Wertung.oder beeintraechtigung behinderung)))
 
 /-- **§ 5 Abs 3**: Darf der Straßenerhalter ohne Entschädigung die Abänderung der Einrichtung verlangen?
@@ -193,7 +194,7 @@ def zufahrt (tag : Datum) (v : Vorhaben) (zustimmung altZustimmung : Bool) : Opt
 
 /-- **§ 6 Abs 1 Satz 2**: Darf zugestimmt werden? Nicht, wenn Interessen des Straßenbaus oder des Verkehrs beeinträchtigt werden.
     @key 20000752/p6/abs1/satz2 -/
-def zufahrtDarfZugestimmt (tag : Datum) (strassenbau verkehr : Wertung) : Option Wertung :=
+def zufahrtZustimmungNichtAusgeschlossen (tag : Datum) (strassenbau verkehr : Wertung) : Option Wertung :=
   seit ab2013 tag (Wertung.nicht (Wertung.oder strassenbau verkehr))
 
 /-- **§ 7 Abs 4**: Muss der Straßenerhalter die ihm zumutbaren Vorkehrungen gegen eine Gefahr aus dem Straßenzustand treffen? Nicht für
@@ -232,15 +233,15 @@ theorem fussweg_keine_gefahrenpflicht (tag : Datum) (h : tag.lt ab2021 = false) 
   simp [gefahrenpflicht, seit, h]
 
 /-- **Wird die Beschränkung nicht vom Straßenerhalter verfügt, ist sie nach § 4 Abs 2 nie zulässig**, gleich wie gewichtig die Gründe sind. -/
-theorem fremde_beschraenkung_unzulaessig (tag : Datum) (h : tag.lt ab2021 = false) (a b : Wertung) :
-    beschraenkungZulaessig tag false a b = some .nein := by
-  simp [beschraenkungZulaessig, seit, h]
+theorem fremde_beschraenkung_ausgeschlossen (tag : Datum) (h : tag.lt ab2021 = false) (a b : Wertung) :
+    beschraenkungNichtAusgeschlossen tag false a b = some .nein := by
+  simp [beschraenkungNichtAusgeschlossen, seit, h]
 
 example : gemeingebrauch ⟨2026, 1, 1⟩ .reiten true true = some true ∧ gemeingebrauch ⟨2026, 1, 1⟩ .andere true true = some false ∧
     gemeingebrauch ⟨2026, 1, 1⟩ .radverkehr false true = some false ∧ gemeingebrauch ⟨2026, 1, 1⟩ .radverkehr true false = some false ∧
     gemeingebrauch ⟨2021, 2, 17⟩ .fussverkehr true true = none ∧ gemeingebrauch ⟨2021, 2, 18⟩ .fussverkehr true true = some true := by decide
-example : beschraenkungZulaessig ⟨2026, 1, 1⟩ true .nein .ja = some .ja ∧ beschraenkungZulaessig ⟨2026, 1, 1⟩ true .nein .nein = some .nein ∧
-    beschraenkungZulaessig ⟨2026, 1, 1⟩ true .offen .nein = some .offen ∧ rueckgaengigAnzuordnen ⟨2026, 1, 1⟩ .nein .nein = some .ja ∧
+example : beschraenkungNichtAusgeschlossen ⟨2026, 1, 1⟩ true .nein .ja = some .ja ∧ beschraenkungNichtAusgeschlossen ⟨2026, 1, 1⟩ true .nein .nein = some .nein ∧
+    beschraenkungNichtAusgeschlossen ⟨2026, 1, 1⟩ true .offen .nein = some .offen ∧ rueckgaengigAnzuordnen ⟨2026, 1, 1⟩ .nein .nein = some .ja ∧
     rueckgaengigAnzuordnen ⟨2026, 1, 1⟩ .nein .ja = some .nein ∧ rueckgaengigAnzuordnen ⟨2026, 1, 1⟩ .ja .nein = some .nein := by decide
 example : mehrkostenBeitrag ⟨2026, 1, 1⟩ true true false = some true ∧ mehrkostenBeitrag ⟨2026, 1, 1⟩ true false false = some false ∧
     mehrkostenBeitrag ⟨2026, 1, 1⟩ true true true = some false := by decide
@@ -248,18 +249,18 @@ example : sondergebrauch ⟨2026, 1, 1⟩ true false false false = some .zustimm
     sondergebrauch ⟨2026, 1, 1⟩ true true false false = some .keineZustimmungNoetig ∧
     sondergebrauch ⟨2026, 1, 1⟩ false false false false = some .keineZustimmungNoetig ∧
     sondergebrauch ⟨2012, 12, 31⟩ true false true false = none ∧
-    zustimmungDarfErteilt ⟨2026, 1, 1⟩ .nein .nein .nein = some .ja ∧ zustimmungDarfErteilt ⟨2026, 1, 1⟩ .nein .ja .nein = some .nein ∧
+    sondergebrauchZustimmungNichtAusgeschlossen ⟨2026, 1, 1⟩ .nein .nein .nein = some .ja ∧ sondergebrauchZustimmungNichtAusgeschlossen ⟨2026, 1, 1⟩ .nein .ja .nein = some .nein ∧
     abaenderungVerlangbar ⟨2026, 1, 1⟩ .nein .ja = some .ja := by decide
 example : zufahrt ⟨2026, 1, 1⟩ .neu false true = some .zustimmungFehlt ∧ zufahrt ⟨2026, 1, 1⟩ .aenderung true false = some .zustimmungVorhanden ∧
     zufahrt ⟨2026, 1, 1⟩ (.geaenderteBenuetzung true) false true = some .zustimmungFehlt ∧
     zufahrt ⟨2026, 1, 1⟩ (.geaenderteBenuetzung false) false true = some .zustimmungVorhanden ∧
     zufahrt ⟨2026, 1, 1⟩ (.geaenderteBenuetzung false) false false = some .keineNeueZustimmung ∧
-    zufahrtDarfZugestimmt ⟨2026, 1, 1⟩ .nein .offen = some .offen := by decide
+    zufahrtZustimmungNichtAusgeschlossen ⟨2026, 1, 1⟩ .nein .offen = some .offen := by decide
 example : gefahrenpflicht ⟨2026, 1, 1⟩ true false = some true ∧ gefahrenpflicht ⟨2026, 1, 1⟩ false false = some false ∧
     raeumung ⟨2026, 1, 1⟩ false true = some .strassenerhalter ∧ raeumung ⟨2026, 1, 1⟩ false false = some .nichtZumutbar ∧
     raeumung ⟨2026, 1, 1⟩ true true = some .stvoParagraf93 := by decide
 example : sondergebrauch ⟨2026, 3, 1⟩ true false false true = some .zustimmungVorhanden := alte_zustimmung_genuegt _ (by decide) false
 example : gefahrenpflicht ⟨2026, 3, 1⟩ true true = some false := fussweg_keine_gefahrenpflicht _ (by decide) true
-example : beschraenkungZulaessig ⟨2026, 3, 1⟩ false .ja .ja = some .nein := fremde_beschraenkung_unzulaessig _ (by decide) .ja .ja
+example : beschraenkungNichtAusgeschlossen ⟨2026, 3, 1⟩ false .ja .ja = some .nein := fremde_beschraenkung_ausgeschlossen _ (by decide) .ja .ja
 
 end AustrianLawLean.VbgStrG.Benuetzung

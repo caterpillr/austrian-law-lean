@@ -45,8 +45,9 @@ Bebauungsplans; kein Rechtssatz zu den hier modellierten Abständen. Die Entsche
   100.000 Liter sind es 1 m zur Wand und 12 m zur Grenze.
 * **Über 200.000 Liter darf manches näher als 25 m stehen:** Die Schutzzone verbietet nur brennbare Lagerungen und bestimmte
   Gebäude (`schutzzone_beispiele`); zur öffnungslosen Brandwand bleiben die 5 m der Z 2.
-* **Die Mindestabstände wachsen mit der Menge (`abstand_monoton`):** Für jede Art der Wand ist der verlangte Abstand bei
-  größerer Lagermenge nicht kleiner.
+* **Die Mindestabstände wachsen mit der Menge (`abstand_monoton`):** Wo § 33 bei beiden Mengen einen Abstand zum selben
+  Gegenüber nennt, ist er bei der größeren Menge nicht kleiner. Zu sonstigen Wänden nennt er über 100.000 Liter keinen mehr
+  (`sonstige_wand_ueber_hunderttausend`).
 * **Bei ortsveränderlichen Behältern reicht die Hälfte nicht, wenn ein Behälter mehr fasst (`wanne_fass_mindestens_groesster`):**
   Die Wanne muss immer auch den größten Behälter fassen.
 
@@ -84,15 +85,15 @@ inductive Behaelter where
   deriving DecidableEq, Repr
 
 /-- § 30 Abs 2: In Tankstellen sind Flüssigkeiten der Klassen I und II nur unterirdisch oder in Behältern von Kleinzapfgeräten
-zulässig; für Klasse III sagt Abs 2 nichts (`none`). -/
-def tankstellenBehaelter (k : Klasse) (b : Behaelter) : Option Bool :=
+zulässig; für Klasse III sagt Abs 2 nichts (`none`). `true` heißt nur: Abs 2 schließt den Behälter nicht aus. -/
+def tankstellenBehaelterNichtAusgeschlossen (k : Klasse) (b : Behaelter) : Option Bool :=
   match k with
   | .drei => none
   | _ => some (b == .unterirdisch || b == .kleinzapfgeraet)
 
 /-- § 30 Abs 3: In einem unterteilten Behälter dürfen Kraftstoffe der Klassen I oder II und ausschließlich Heizzwecken
-dienende Flüssigkeit der Klasse III nicht in benachbarten Kammern liegen. -/
-def kammernZulaessig (benachbartMitKraftstoffIoderIIUndHeizoel : Bool) : Bool := !benachbartMitKraftstoffIoderIIUndHeizoel
+dienende Flüssigkeit der Klasse III nicht in benachbarten Kammern liegen. `true` heißt nur: Das Verbot greift nicht. -/
+def kammernNichtVerboten (benachbartMitKraftstoffIoderIIUndHeizoel : Bool) : Bool := !benachbartMitKraftstoffIoderIIUndHeizoel
 
 /-- Wo und wie die Flüssigkeit der Klasse III im Gebäude steht. -/
 structure Innenlagerung where
@@ -111,8 +112,9 @@ structure Innenlagerung where
 /-- § 32: Im Gebäude höchstens 100.000 Liter und nur in Lagerräumen; ausgenommen sind bis 60 Liter in ortsveränderlichen
 Behältern von höchstens 20 Litern (Z 1) und bis 500 Liter in Lagerbehältern mit Auffangwanne oder doppelwandig mit Leckanzeige
 (Z 2). Ob ein ortsveränderlicher Behälter ein ‚Lagerbehälter‘ der Z 2 ist, sagt der Text nicht (`offen`). Lesart: Die Ausnahmen
-heben Satz 1 ganz auf; ‚Gesamtmenge‘ meint die Menge der jeweiligen Lagerung. -/
-def innenZulaessig (l : Innenlagerung) : Wertung :=
+heben Satz 1 ganz auf; ‚Gesamtmenge‘ meint die Menge der jeweiligen Lagerung. `ja` heißt nur: § 32 schließt die Lagerung nicht
+aus. -/
+def innenNichtAusgeschlossen (l : Innenlagerung) : Wertung :=
   if (l.imLagerraum && decide (l.mengeL ≤ 100000)) ||
       (l.ortsveraenderlich && decide (l.mengeL ≤ 60) && decide (l.groessterInhaltL ≤ 20)) ||
       (!l.ortsveraenderlich && l.wanneOderDoppelwandig && decide (l.mengeL ≤ 500)) then .ja
@@ -120,25 +122,26 @@ def innenZulaessig (l : Innenlagerung) : Wertung :=
   else .nein
 
 theorem innen_grenzen :
-    innenZulaessig ⟨60, false, true, 20, false⟩ = .ja ∧ innenZulaessig ⟨61, false, true, 20, false⟩ = .nein ∧
-    innenZulaessig ⟨60, false, true, 21, false⟩ = .nein ∧ innenZulaessig ⟨500, false, false, 0, true⟩ = .ja ∧
-    innenZulaessig ⟨501, false, false, 0, true⟩ = .nein ∧ innenZulaessig ⟨400, false, true, 200, true⟩ = .offen ∧
-    innenZulaessig ⟨100000, true, false, 0, false⟩ = .ja ∧ innenZulaessig ⟨100001, true, false, 0, false⟩ = .nein := by decide
+    innenNichtAusgeschlossen ⟨60, false, true, 20, false⟩ = .ja ∧ innenNichtAusgeschlossen ⟨61, false, true, 20, false⟩ = .nein ∧
+    innenNichtAusgeschlossen ⟨60, false, true, 21, false⟩ = .nein ∧ innenNichtAusgeschlossen ⟨500, false, false, 0, true⟩ = .ja ∧
+    innenNichtAusgeschlossen ⟨501, false, false, 0, true⟩ = .nein ∧ innenNichtAusgeschlossen ⟨400, false, true, 200, true⟩ = .offen ∧
+    innenNichtAusgeschlossen ⟨100000, true, false, 0, false⟩ = .ja ∧ innenNichtAusgeschlossen ⟨100001, true, false, 0, false⟩ = .nein := by decide
 
 theorem tankstellen_behaelter :
-    tankstellenBehaelter .eins .oberirdisch = some false ∧ tankstellenBehaelter .zwei .kleinzapfgeraet = some true ∧
-    tankstellenBehaelter .drei .oberirdisch = none ∧ kammernZulaessig true = false := by decide
+    tankstellenBehaelterNichtAusgeschlossen .eins .oberirdisch = some false ∧ tankstellenBehaelterNichtAusgeschlossen .zwei .kleinzapfgeraet = some true ∧
+    tankstellenBehaelterNichtAusgeschlossen .drei .oberirdisch = none ∧ kammernNichtVerboten true = false := by decide
 
 /-! ## § 31: Unterirdische Lagerbehälter -/
 
 /-- § 31 Abs 2 und 3: mindestens 1 m zu Gebäuden, Fundamenten, Kanälen und Nachbargrenzen, mindestens 50 cm zwischen
-Behältern, nicht unter Bauwerken. Abstände in cm; ohne zweiten Behälter `zweiterCm = none`. -/
-def unterirdischZulaessig (zuBauwerkenCm : Nat) (zweiterCm : Option Nat) (unterBauwerk : Bool) : Bool :=
+Behältern, nicht unter Bauwerken. Abstände in cm; ohne zweiten Behälter `zweiterCm = none`. `true` heißt nur: diese Regeln sind
+eingehalten, nicht dass der Behälter zulässig ist (§ 31 Abs 1 und 4 sind nicht geprüft). -/
+def unterirdischAbstaendeErfuellt (zuBauwerkenCm : Nat) (zweiterCm : Option Nat) (unterBauwerk : Bool) : Bool :=
   decide (100 ≤ zuBauwerkenCm) && (match zweiterCm with | some a => decide (50 ≤ a) | none => true) && !unterBauwerk
 
 theorem unterirdisch_grenzen :
-    unterirdischZulaessig 100 (some 50) false = true ∧ unterirdischZulaessig 99 none false = false ∧
-    unterirdischZulaessig 100 (some 49) false = false ∧ unterirdischZulaessig 100 none true = false := by decide
+    unterirdischAbstaendeErfuellt 100 (some 50) false = true ∧ unterirdischAbstaendeErfuellt 99 none false = false ∧
+    unterirdischAbstaendeErfuellt 100 (some 49) false = false ∧ unterirdischAbstaendeErfuellt 100 none true = false := by decide
 
 /-! ## § 33: Oberirdische Lagerung der Klasse III im Freien -/
 
@@ -163,32 +166,45 @@ inductive Gegenueber where
   | oeffnungsloseBrandwand
   /-- Öffnung in einer solchen Wand (lit b). -/
   | oeffnungInBrandwand
-  /-- Sonstige Wand bzw. Wand in nicht brandabschnittsbildender Ausführung und brennbare Lagerung (lit c). -/
-  | sonstigeWandOderLagerung
+  /-- Sonstige Wand (Z 1 lit c); Z 2 und 3 nennen für sie keinen Abstand. -/
+  | sonstigeWand
+  /-- Wand eines Gebäudes in nicht brandabschnittsbildender Ausführung oder brennbare Lagerung (Z 2 lit c; bei Z 1 unter lit c). -/
+  | gebaeudewandNichtBrandabschnittOderLagerung
   /-- Nachbargrenze (Abs 2). -/
   | nachbargrenze
   deriving DecidableEq, Repr
 
-/-- § 33 Abs 1 und 2: Mindestabstand in cm; unter 300 Litern nennt § 33 keinen (`none`). Bei Z 3 gelten zur Brandwand und zu ihren
-Öffnungen die Abstände der Z 2 lit a und b, daneben die allseitige Schutzzone von 25 m für die dort genannten Gebäude und
-Lagerungen (`schutzzoneEingehalten`). Die lit c der Z 1 (sonstige Wände) und der Z 2 (nicht brandabschnittsbildende Ausführung)
-führt das Modell unter `sonstigeWandOderLagerung`; Z 2 lit c nennt nur Wände in nicht brandabschnittsbildender Ausführung
-und brennbare Lagerungen, für andere Wände gilt der Wert dort nicht. -/
-def mindestAbstandCm (mengeL : Nat) (g : Gegenueber) : Option Nat :=
-  match stufe mengeL, g with
+/-- Rang der Mengenstufe. -/
+def stufenRang : Stufe → Nat
+  | .unter300 => 0
+  | .z1 => 1
+  | .z2 => 2
+  | .z3 => 3
+
+/-- Die Tabelle des § 33 Abs 1 und 2 nach Mengenstufe. -/
+def abstandStufe (s : Stufe) (g : Gegenueber) : Option Nat :=
+  match s, g with
   | .unter300, _ => none
   | .z1, .oeffnungsloseBrandwand => some 100
   | .z1, .oeffnungInBrandwand => some 500
-  | .z1, .sonstigeWandOderLagerung => some 1200
+  | .z1, .sonstigeWand => some 1200
+  | .z1, .gebaeudewandNichtBrandabschnittOderLagerung => some 1200
   | .z1, .nachbargrenze => some 1200
   | .z2, .oeffnungsloseBrandwand => some 500
   | .z2, .oeffnungInBrandwand => some 1000
-  | .z2, .sonstigeWandOderLagerung => some 2500
+  | .z2, .sonstigeWand => none
+  | .z2, .gebaeudewandNichtBrandabschnittOderLagerung => some 2500
   | .z2, .nachbargrenze => some 2500
   | .z3, .oeffnungsloseBrandwand => some 500
   | .z3, .oeffnungInBrandwand => some 1000
-  | .z3, .sonstigeWandOderLagerung => some 2500
+  | .z3, .sonstigeWand => none
+  | .z3, .gebaeudewandNichtBrandabschnittOderLagerung => none
   | .z3, .nachbargrenze => some 2500
+
+/-- § 33 Abs 1 und 2: Mindestabstand in cm; `none`, wo § 33 keinen Abstand nennt (unter 300 Litern; sonstige Wände über 100.000
+Liter). Bei Z 3 gelten nach Satz 3 nur die Abstände der Z 2 lit a und b; die Wände und Lagerungen der lit c erfasst dort die
+allseitige Schutzzone von 25 m (`schutzzoneEingehalten`), für die diese Funktion `none` gibt. -/
+def mindestAbstandCm (mengeL : Nat) (g : Gegenueber) : Option Nat := abstandStufe (stufe mengeL) g
 
 /-- § 33 Abs 1 Z 3 Satz 2: In der Schutzzone von 25 m keine brennbaren Gegenstände und Stoffe und keine Gebäude mit
 Aufenthaltsräumen, zur Lagerung brennbarer Stoffe oder mit nicht brandabschnittsbildenden Außenwänden. `true`: Das Objekt
@@ -211,28 +227,34 @@ theorem nachbar_nicht_kleiner (m : Nat) :
     (mindestAbstandCm m .oeffnungsloseBrandwand).getD 0 ≤ (mindestAbstandCm m .nachbargrenze).getD 0 := by
   unfold mindestAbstandCm; cases stufe m <;> decide
 
-/-- Der verlangte Abstand (ohne Vorgabe als 0 gelesen) nimmt mit der Menge nicht ab, gegen jede Art von Wand oder Grenze. -/
-theorem abstand_monoton (g : Gegenueber) {a b : Nat} (h : a ≤ b) :
-    (mindestAbstandCm a g).getD 0 ≤ (mindestAbstandCm b g).getD 0 := by
-  have rang : ∀ n : Nat, (mindestAbstandCm n g).getD 0 =
-      if n < 300 then 0 else if n ≤ 100000 then (mindestAbstandCm 300 g).getD 0
-      else if n ≤ 200000 then (mindestAbstandCm 100001 g).getD 0 else (mindestAbstandCm 200001 g).getD 0 := by
+/-- Nennt § 33 bei beiden Mengen einen Abstand zum selben Gegenüber, ist er bei der größeren Menge nicht kleiner. -/
+theorem abstand_monoton (g : Gegenueber) {a b x y : Nat} (h : a ≤ b) (hx : mindestAbstandCm a g = some x)
+    (hy : mindestAbstandCm b g = some y) : x ≤ y := by
+  have stufen : ∀ s t : Stufe, stufenRang s ≤ stufenRang t → ∀ x y, abstandStufe s g = some x → abstandStufe t g = some y → x ≤ y := by
+    intro s t h x y hx hy
+    cases s <;> cases t <;> cases g <;> simp [stufenRang, abstandStufe] at h hx hy <;> omega
+  have rang : ∀ n, stufenRang (stufe n) = if n < 300 then 0 else if n ≤ 100000 then 1 else if n ≤ 200000 then 2 else 3 := by
     intro n
-    unfold mindestAbstandCm stufe
-    by_cases h1 : n < 300
-    · simp [h1]
-    · by_cases h2 : n ≤ 100000
-      · simp [h1, h2]
-      · by_cases h3 : n ≤ 200000
-        · simp [h1, h2, h3]
-        · simp [h1, h2, h3]
-  have stufen : (mindestAbstandCm 300 g).getD 0 ≤ (mindestAbstandCm 100001 g).getD 0 ∧
-      (mindestAbstandCm 100001 g).getD 0 ≤ (mindestAbstandCm 200001 g).getD 0 := by cases g <;> decide
+    unfold stufe
+    split
+    · rfl
+    · split
+      · rfl
+      · split <;> rfl
+  refine stufen (stufe a) (stufe b) ?_ x y hx hy
   rw [rang a, rang b]
-  split <;> split <;> (try split) <;> (try split) <;> (try split) <;> (try split) <;> omega
+  repeat' split
+  all_goals omega
 
-/-- § 33 Abs 1 Satz 1: Außerhalb von Gebäuden oberirdisch nur im Industriegebiet und auf Lagerplätzen und Ländeflächen. -/
-def freilagerOrtZulaessig (industriegebiet lagerplatzOderLaende : Bool) : Bool := industriegebiet || lagerplatzOderLaende
+/-- Zur Schutzzone ab 200.000 Litern: Bei sonstigen Wänden nennt § 33 über 100.000 Liter keinen eigenen Abstand. -/
+theorem sonstige_wand_ueber_hunderttausend :
+    mindestAbstandCm 100000 .sonstigeWand = some 1200 ∧ mindestAbstandCm 100001 .sonstigeWand = none ∧
+    mindestAbstandCm 100001 .gebaeudewandNichtBrandabschnittOderLagerung = some 2500 ∧
+    mindestAbstandCm 200001 .gebaeudewandNichtBrandabschnittOderLagerung = none := by decide
+
+/-- § 33 Abs 1 Satz 1: Außerhalb von Gebäuden oberirdisch nur im Industriegebiet und auf Lagerplätzen und Ländeflächen. `true`
+heißt nur: Satz 1 schließt den Ort nicht aus; Satz 2 ff. verlangen weitere Voraussetzungen. -/
+def freilagerOrtNichtAusgeschlossen (industriegebiet lagerplatzOderLaende : Bool) : Bool := industriegebiet || lagerplatzOderLaende
 
 /-- § 33 Abs 5: Fassungsvermögen der Auffangwanne in Litern: bei kommunizierend verbundenen Behältern die gesamte Menge, bei
 nicht verbundenen die Menge des größten; bei doppelwandigen Behältern mit Leckanzeige kann sie entfallen (0). -/
@@ -241,7 +263,7 @@ def wanneFreiL (kommunizierend doppelwandigMitLeckanzeige : Bool) (gesamtL groes
 
 theorem wanne_frei :
     wanneFreiL true false 3000 1000 = 3000 ∧ wanneFreiL false false 3000 1000 = 1000 ∧
-    wanneFreiL false true 3000 1000 = 0 ∧ freilagerOrtZulaessig false false = false := by decide
+    wanneFreiL false true 3000 1000 = 0 ∧ freilagerOrtNichtAusgeschlossen false false = false := by decide
 
 /-! ## § 34: Lagerräume -/
 
@@ -345,8 +367,9 @@ theorem garagen_ausstattung_grenzen :
 /-! ## § 38: Zapfsäulen -/
 
 /-- § 38 Abs 1 und 2: Abstände in cm, `zuWandNichtA2Cm` nur für Klasse III. Werden sie nicht eingehalten, dürfen sie an zwei
-zusammenhängenden Seiten durch Schutzwände ersetzt werden, die den gleichen Schutz bieten (Wertung `schutzwaende`; `nein`,
-wenn keine vorhanden sind). -/
+zusammenhängenden Seiten durch Schutzwände ersetzt werden, die den gleichen Schutz bieten. Die Wertung `schutzwaende` heißt:
+An zwei zusammenhängenden Seiten (nicht an mehr oder an getrennten Seiten) stehen öffnungslose, standfeste, nichtbrennbare
+Wände, die den gleichen Schutz bieten; `nein`, wenn keine vorhanden sind. -/
 def zapfsaeuleAbstaende (k : Klasse) (zuGebaeudeCm zuOberirdischemBehaelterCm zuWandNichtA2Cm : Nat)
     (schutzwaende : Wertung) : Wertung :=
   if (match k with
@@ -388,5 +411,12 @@ def zapfsaeuleAm (stichtag : Datum) (k : Klasse) (g b w : Nat) (schutzwaende : W
 theorem zapfsaeule_stichtag :
     zapfsaeuleAm ⟨2013, 12, 31⟩ .eins 500 800 0 .nein = none ∧ zapfsaeuleAm ⟨2014, 1, 1⟩ .eins 500 800 0 .nein = some .ja := by
   decide
+
+-- § 33 Abs 1 und 2: die ganze Abstandstabelle (cm) bei je einer Menge in Z 1, 2 und 3.
+example : [500, 150000, 300000].map (fun m => [Gegenueber.oeffnungsloseBrandwand, .oeffnungInBrandwand, .sonstigeWand,
+      .gebaeudewandNichtBrandabschnittOderLagerung, .nachbargrenze].map (mindestAbstandCm m)) =
+    [[some 100, some 500, some 1200, some 1200, some 1200],
+     [some 500, some 1000, none, some 2500, some 2500],
+     [some 500, some 1000, none, none, some 2500]] := by decide
 
 end AustrianLawLean.WrGarG.Lagerung

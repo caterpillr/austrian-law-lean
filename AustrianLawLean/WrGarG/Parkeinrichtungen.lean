@@ -189,13 +189,13 @@ def betriebZulaessig (stichtag : Datum) (altbewilligung anzeigeErstattet gutacht
   if !abRis stichtag || altbewilligung then none else some (anzeigeErstattet && gutachtenAngeschlossen)
 
 /-- § 16 Abs 2: Krafträder oder Fahrräder auf Lastaufnahmemitteln nur, wenn vom Errichter vorgesehen und gegen unbeabsichtigtes
-Bewegen wirksam gesichert. -/
-def zweiradAbstellenZulaessig (vomErrichterVorgesehen gesichert : Bool) : Bool := vomErrichterVorgesehen && gesichert
+Bewegen wirksam gesichert. `true` heißt nur: diese notwendigen Voraussetzungen liegen vor. -/
+def zweiradAbstellenNichtAusgeschlossen (vomErrichterVorgesehen gesichert : Bool) : Bool := vomErrichterVorgesehen && gesichert
 
 theorem betrieb_und_zweirad :
     betriebZulaessig ⟨2026, 1, 1⟩ false true true = some true ∧ betriebZulaessig ⟨2026, 1, 1⟩ false true false = some false ∧
-    betriebZulaessig ⟨2013, 12, 31⟩ false true true = none ∧ betriebZulaessig ⟨2026, 1, 1⟩ true false false = none ∧ zweiradAbstellenZulaessig true false = false ∧
-    zweiradAbstellenZulaessig true true = true ∧ abnahmeGutachten true false = false ∧
+    betriebZulaessig ⟨2013, 12, 31⟩ false true true = none ∧ betriebZulaessig ⟨2026, 1, 1⟩ true false false = none ∧ zweiradAbstellenNichtAusgeschlossen true false = false ∧
+    zweiradAbstellenNichtAusgeschlossen true true = true ∧ abnahmeGutachten true false = false ∧
     abnahmeGutachten true true = true := by decide
 
 /-! ## § 23: Regelmäßige Überprüfung -/
@@ -208,9 +208,10 @@ def stichtag (bezug : Datum) (n : Nat) : Datum := Datum.plusMonate bezug (12 * n
 def spaetestensRechnerisch (bezug : Datum) (n : Nat) : Datum := Datum.plusMonate (stichtag bezug n) 3
 
 /-- § 23 Abs 2: War die Überprüfung am Tag `tag` noch nicht zu spät? Eine Untergrenze (zu früh) prüft die Funktion nicht. Fällt der letzte Tag auf einen freien Tag, ist die
-Verschiebung nach § 33 Abs 2 AVG eine offene Lesart (die Frist ist eine Pflicht zum Überprüfenlassen, keine Verfahrensfrist). -/
+Verschiebung nach § 33 Abs 2 AVG eine offene Lesart (die Frist ist eine Pflicht zum Überprüfenlassen, keine Verfahrensfrist).
+Ein Prüftag vor dem Bezugstag oder vor dem 1. Jänner 2014 ist keine zulässige Eingabe (`none`). -/
 def ueberpruefungRechtzeitig (stand bezug : Datum) (n : Nat) (tag : Datum) : Option Wertung :=
-  if !abRis stand then none
+  if !abRis stand || !abRis tag || Datum.lt tag bezug then none
   else some (rechtzeitigMitOderOhneVerschiebung (spaetestensRechnerisch bezug n) tag)
 
 /-- Bezug 15. März 2025: erster Stichtag 15. März 2026, spätestens 15. Juni 2026 (ein Montag). Am 15. Juni noch rechtzeitig, am
@@ -219,7 +220,9 @@ theorem ueberpruefung_grenze :
     stichtag ⟨2025, 3, 15⟩ 1 = ⟨2026, 3, 15⟩ ∧
     ueberpruefungRechtzeitig ⟨2026, 1, 1⟩ ⟨2025, 3, 15⟩ 1 ⟨2026, 6, 15⟩ = some .ja ∧
     ueberpruefungRechtzeitig ⟨2026, 1, 1⟩ ⟨2025, 3, 15⟩ 1 ⟨2026, 6, 16⟩ = some .nein ∧
-    ueberpruefungRechtzeitig ⟨2026, 1, 1⟩ ⟨2025, 3, 15⟩ 2 ⟨2027, 6, 15⟩ = some .ja := by decide +kernel
+    ueberpruefungRechtzeitig ⟨2026, 1, 1⟩ ⟨2025, 3, 15⟩ 2 ⟨2027, 6, 15⟩ = some .ja ∧
+    ueberpruefungRechtzeitig ⟨2026, 1, 1⟩ ⟨2025, 3, 15⟩ 1 ⟨2025, 3, 14⟩ = none ∧
+    ueberpruefungRechtzeitig ⟨2026, 1, 1⟩ ⟨2012, 3, 15⟩ 1 ⟨2013, 12, 31⟩ = none := by decide +kernel
 
 /-- Fällt der letzte Tag auf einen Sonntag (14. Juni 2026), ist der folgende Montag offen. -/
 theorem ueberpruefung_sonntag :
@@ -298,5 +301,8 @@ theorem garagen_betrieb_beispiele :
     untersagt .ja false .ja = .ja ∧ untersagt .ja true .ja = .nein ∧ untersagt .nein false .nein = .nein ∧
     anschlagVorEinfahrt 1600 = false ∧ anschlagVorEinfahrt 1601 = true ∧
     lagerungsverbotVor2023 ⟨2023, 12, 13⟩ = some true ∧ lagerungsverbotVor2023 ⟨2023, 12, 14⟩ = none := by decide
+
+-- § 23: Der Bezugstag selbst ist ein zulässiger Prüftag.
+example : ueberpruefungRechtzeitig ⟨2026, 1, 1⟩ ⟨2025, 3, 15⟩ 1 ⟨2025, 3, 15⟩ = some .ja := by decide +kernel
 
 end AustrianLawLean.WrGarG.Parkeinrichtungen

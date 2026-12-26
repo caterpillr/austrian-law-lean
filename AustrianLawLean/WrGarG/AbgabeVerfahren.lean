@@ -117,9 +117,9 @@ Absatzes (Erlöschen der Bewilligung, Einlangen der Mitteilung nach § 48 Abs 6,
 ist, sagt der Text nicht, die Eingabe wählt der Aufrufer).
 Zählt das Jahr des Ereignisses mit, endet die Frist mit dem 31. Dezember von Jahr + 2; zählt es nicht, von Jahr + 3 (dort mit
 der Verschiebung nach § 108 Abs 3 BAO, falls sie auf die Geltendmachung anzuwenden ist). Bis zum früheren Ende `ja`, nach dem
-spätesten `nein`, dazwischen `offen`. -/
+spätesten `nein`, dazwischen `offen`. Eine Geltendmachung vor dem Ereignis ist keine zulässige Eingabe (`none`). -/
 def geltendMachungRechtzeitig (stand ereignis tag : Datum) : Option Wertung :=
-  if !abRis stand then none
+  if !abRis stand || Datum.lt tag ereignis then none
   else if Datum.le tag ⟨ereignis.jahr + 2, 12, 31⟩ then some .ja
   else if Datum.lt (fristendeBao108 ⟨ereignis.jahr + 3, 12, 31⟩) tag then some .nein
   else some .offen
@@ -130,7 +130,9 @@ theorem anspruchsfrist_grenzen :
     geltendMachungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 5, 15⟩ ⟨2028, 12, 31⟩ = some .ja ∧
     geltendMachungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 5, 15⟩ ⟨2029, 1, 1⟩ = some .offen ∧
     geltendMachungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 5, 15⟩ ⟨2029, 12, 31⟩ = some .offen ∧
-    geltendMachungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 5, 15⟩ ⟨2030, 1, 1⟩ = some .nein := by decide +kernel
+    geltendMachungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 5, 15⟩ ⟨2030, 1, 1⟩ = some .nein ∧
+    geltendMachungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 5, 15⟩ ⟨2026, 5, 14⟩ = none ∧
+    geltendMachungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 5, 15⟩ ⟨2026, 5, 15⟩ = some .ja := by decide +kernel
 
 /-! ## § 56 Abs 6: Anspruchsberechtigte -/
 
@@ -209,11 +211,14 @@ theorem garagen_strafrahmen_grenzen :
 
 /-- § 57 Abs 3: § 33a VStG (Beraten statt Strafen) findet nur auf Übertretungen des § 13 Abs 2 in Verbindung mit § 135 BauO
 Anwendung, seit 1. Jänner 2019. `true` heißt nur: § 33a VStG ist nicht ausgeschlossen. Vor 2019 gab es den Absatz nicht (`none`: das allgemeine VStG ist nicht gelesen). -/
-def beratenStattStrafen (tatTag : Datum) (verstossGegenParagraph13Abs2 : Bool) : Option Bool :=
+def beratenNichtAusgeschlossen (tatTag : Datum) (verstossGegenParagraph13Abs2 : Bool) : Option Bool :=
   if Datum.lt tatTag ⟨2019, 1, 1⟩ then none else some verstossGegenParagraph13Abs2
 
 theorem beraten_nur_pruefbuch :
-    beratenStattStrafen ⟨2019, 1, 1⟩ true = some true ∧ beratenStattStrafen ⟨2019, 1, 1⟩ false = some false ∧
-    beratenStattStrafen ⟨2018, 12, 31⟩ true = none := by decide
+    beratenNichtAusgeschlossen ⟨2019, 1, 1⟩ true = some true ∧ beratenNichtAusgeschlossen ⟨2019, 1, 1⟩ false = some false ∧
+    beratenNichtAusgeschlossen ⟨2018, 12, 31⟩ true = none := by decide
+
+-- § 56 Abs 5: Ereignis 2021, das spätere Fristende ist Dienstag, der 31. Dezember 2024; an diesem Tag noch offen.
+example : geltendMachungRechtzeitig ⟨2026, 1, 1⟩ ⟨2021, 5, 15⟩ ⟨2024, 12, 31⟩ = some .offen := by decide +kernel
 
 end AustrianLawLean.WrGarG.AbgabeVerfahren

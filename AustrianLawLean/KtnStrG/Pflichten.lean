@@ -32,6 +32,8 @@ Die Funktionen nehmen den Tag (`tag`) und sagen davor `none` (Daten oben); früh
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* **§ 41 Abs 1 (Beginn der fünf Jahre):** Abs 1 nennt keinen Beginn. `bausperreGilt` rechnet ab Erlassung und ab Kundmachung und
+  antwortet dazwischen `offen`.
 * **§ 51 Abs 2 („in diesem Fall“):** Der Satz über die Obstbäume folgt auf den Satz über Sichtbehinderung und Schneeverwehungen. Das
   Modell liest „in diesem Fall“ als diesen Fall; bei Ästen, die nur in die Straße ragen (Satz 1), gibt es nach Satz 1 keine Entschädigung.
 * **Gräben ohne „empfindliche Einbuße“ (§ 42 Abs 1):** Der Satz kann heißen, dass Gräben nur bei einer Einbuße geduldet werden
@@ -144,7 +146,8 @@ inductive Anlass where
   | sichtOderSchnee
   deriving DecidableEq, Repr
 
-/-- **§ 51 Abs 2 Satz 3 und Abs 4** (für überregionale Radverkehrswege `some none`): Gebührt Entschädigung für die verlangte Maßnahme? Nur im Fall des Satzes 2 und nur bei Obstbäumen.
+/-- **§ 51 Abs 2 Satz 3 und Abs 4** (für überregionale Radverkehrswege `some none`): Gebührt Entschädigung für die verlangte Maßnahme? Nur im Fall des Satzes 2 und nur bei Obstbäumen. Satz 3 nennt nur eine notwendige Bedingung („nur dann … wenn“); dass bei Obstbäumen im
+    Fall des Satzes 2 Entschädigung gebührt (`some (some true)`), ist eine **Lesart**, die sich auf Satz 4 stützt (§§ 37 und 38 sinngemäß).
     @key 20000303/p51/abs2/satz1
     @key 20000303/p51/abs2/satz2
     @key 20000303/p51/abs2/satz3 -/
@@ -188,19 +191,24 @@ def wasserDuldung (tag : Datum) (e : Einwirkung) (empfindlicheEinbusse : Wertung
 
 /-! ## Elementarereignisse (§§ 45, 46) -/
 
-/-- **§ 45 Abs 1 Satz 3**: Muss der Besitzer das Fahrzeug oder Zugtier beistellen? Nur auf Aufforderung des Bürgermeisters, wenn die
+/-- **§ 45 Abs 1 Satz 3**: Muss der Besitzer das Fahrzeug oder Zugtier beistellen? Nur Besitzer in der Gemeinde oder einer
+    Nachbargemeinde (`inGemeindeOderNachbargemeinde`, „in diesen Gemeinden“), nur auf Aufforderung des Bürgermeisters, wenn die
     Arbeiten unaufschiebbar sind und es für den eigenen Betrieb entbehrlich ist. `elementarNotfall` fasst Satz 1 zusammen: Die Straße ist
     durch ein Elementarereignis beschädigt oder unbenützbar, sofortige Maßnahmen sind nötig und mit den gewöhnlichen Mitteln der
     Straßenverwaltung nicht ausführbar, die Arbeiten also unaufschiebbar. Gegen Vergütung.
     @key 20000303/p45/abs1/satz3 -/
-def fahrzeugBeistellen (tag : Datum) (aufgefordert elementarNotfall : Bool) (entbehrlich : Wertung) : Option Wertung :=
-  seit ab2023 tag (if aufgefordert ∧ elementarNotfall then entbehrlich else .nein)
+def fahrzeugBeistellen (tag : Datum) (aufgefordert elementarNotfall inGemeindeOderNachbargemeinde : Bool) (entbehrlich : Wertung) :
+    Option Wertung :=
+  seit ab2023 tag (if aufgefordert ∧ elementarNotfall ∧ inGemeindeOderNachbargemeinde then entbehrlich else .nein)
 
-/-- **§ 45 Abs 2 Satz 1**: Baustoffe sind nur beizustellen, wenn sie am Schadensort nicht zu angemessenen Preisen im freien Verkehr
+/-- **§ 45 Abs 2 Satz 1**: Eigentümer von Baustoffen in der Gemeinde oder einer Nachbargemeinde haben die zur unaufschiebbaren Arbeit
+    erforderlichen Baustoffe nur beizustellen, wenn sie am Schadensort nicht zu angemessenen Preisen im freien Verkehr
     erhältlich sind (`elementarNotfall` wie bei `fahrzeugBeistellen`).
     @key 20000303/p45/abs2/satz1 -/
-def baustoffeBeistellen (tag : Datum) (aufgefordert elementarNotfall : Bool) (amOrtZuAngemessenenPreisen : Wertung) : Option Wertung :=
-  seit ab2023 tag (if aufgefordert ∧ elementarNotfall then Wertung.nicht amOrtZuAngemessenenPreisen else .nein)
+def baustoffeBeistellen (tag : Datum) (aufgefordert elementarNotfall inGemeindeOderNachbargemeinde : Bool)
+    (erforderlich amOrtZuAngemessenenPreisen : Wertung) : Option Wertung :=
+  seit ab2023 tag (if aufgefordert ∧ elementarNotfall ∧ inGemeindeOderNachbargemeinde
+    then Wertung.und erforderlich (Wertung.nicht amOrtZuAngemessenenPreisen) else .nein)
 
 /-! ## Straßenbeitrag (§ 23) -/
 
@@ -237,22 +245,28 @@ def hoechstzinsenCent (beitragCent beitragBeiBewilligungCent : Nat) : Nat := bei
 
 /-! ## Bausperre für Landesstraßen (§ 41) -/
 
-/-- **§ 41 Abs 1**: Darf die Verordnung um `jahre` verlängert werden? Höchstens fünf und nur mit Detailprojekt.
+/-- **§ 41 Abs 1 Satz 2**: Schließt Satz 2 eine Verlängerung um `jahre` nicht aus? Höchstens fünf und nur mit Detailprojekt. `true`
+    heißt nur das: Die Voraussetzungen der Verordnung (Abs 2) sind nicht geprüft.
     @key 20000303/p41/abs1 -/
-def verlaengerungZulaessig (tag : Datum) (jahre : Nat) (detailprojekt : Bool) : Option Bool :=
+def verlaengerungNichtAusgeschlossen (tag : Datum) (jahre : Nat) (detailprojekt : Bool) : Option Bool :=
   seit ab2017 tag (detailprojekt && decide (jahre ≤ 5))
 
-/-- **§ 41 Abs 1 und 2**: Gilt die Bausperre am `tag`? Fünf Jahre ab Erlassung, mit `verlaengerungJahre` (höchstens fünf); ein
-    weggefallener Grund verpflichtet zur Aufhebung (`aufgehoben`). Am Tag des Fristendes selbst `offen`. `none` vor dem 10. 3. 2017, bei
-    mehr als fünf Jahren Verlängerung und vor der Erlassung. Eine Verlängerung setzt das Detailprojekt voraus
-    (`verlaengerungZulaessig`); das wird hier nicht geprüft.
+/-- **§ 41 Abs 1 und 2**: Gilt die Bausperre am `tag`? Fünf Jahre, mit `verlaengerungJahre` (höchstens fünf); ein weggefallener Grund
+    verpflichtet zur Aufhebung (`aufgehoben`). Den Beginn der fünf Jahre nennt Abs 1 nicht: `erlassen` ist der Tag der Erlassung,
+    `kundgemacht` der Tag der Kundmachung der Verordnung. Vor `erlassen.plusJahre …` und nach der Kundmachung `ja`, nach
+    `kundgemacht.plusJahre …` `nein`, dazwischen, am Tag des Fristendes selbst und zwischen Erlassung und Kundmachung `offen`
+    (**Lesart** beider Beginne). `none` vor dem 10. 3. 2017, bei mehr als fünf Jahren Verlängerung, vor der Erlassung und wenn die
+    Kundmachung vor der Erlassung läge. Eine Verlängerung setzt das Detailprojekt voraus (`verlaengerungNichtAusgeschlossen`);
+    das wird hier nicht geprüft.
     @key 20000303/p41/abs1 -/
-def bausperreGilt (erlassen : Datum) (verlaengerungJahre : Nat) (aufgehoben : Bool) (tag : Datum) : Option Wertung :=
-  if erlassen.lt ab2017 ∨ 5 < verlaengerungJahre ∨ tag.lt erlassen then none
+def bausperreGilt (erlassen kundgemacht : Datum) (verlaengerungJahre : Nat) (aufgehoben : Bool) (tag : Datum) : Option Wertung :=
+  if erlassen.lt ab2017 ∨ kundgemacht.lt erlassen ∨ 5 < verlaengerungJahre ∨ tag.lt erlassen then none
   else if aufgehoben then some .nein
   else
-    let ende := erlassen.plusJahre (5 + verlaengerungJahre)
-    some (if tag.lt ende then .ja else if ende.lt tag then .nein else .offen)
+    let fruehestesEnde := erlassen.plusJahre (5 + verlaengerungJahre)
+    let spaetestesEnde := kundgemacht.plusJahre (5 + verlaengerungJahre)
+    some (if tag.lt kundgemacht then .offen else if tag.lt fruehestesEnde then .ja
+      else if spaetestesEnde.lt tag then .nein else .offen)
 
 /-- **§ 41 Abs 5**: Entschädigung für die Nachteile durch die Bausperre. Es gibt keine.
     @key 20000303/p41/abs5 -/
@@ -298,23 +312,42 @@ example : heckeUeberhangEingehalten ⟨2026, 1, 1⟩ false 100 false = some (som
     waldAuslichtenVerlangbar ⟨2026, 1, 1⟩ true 100 .ja = some .nein := by decide
 example : wasserDuldung ⟨2026, 1, 1⟩ .graeben .ja = some .gegenEntschaedigung ∧ wasserDuldung ⟨2026, 1, 1⟩ .graeben .nein = some .entschaedigungOffen ∧
     wasserDuldung ⟨2026, 1, 1⟩ .graeben .offen = some .entschaedigungOffen ∧ wasserDuldung ⟨2023, 6, 30⟩ .graeben .ja = none ∧
-    fahrzeugBeistellen ⟨2026, 1, 1⟩ true true .ja = some .ja ∧ fahrzeugBeistellen ⟨2026, 1, 1⟩ false true .ja = some .nein ∧
-    fahrzeugBeistellen ⟨2026, 1, 1⟩ true true .nein = some .nein ∧ baustoffeBeistellen ⟨2026, 1, 1⟩ true true .ja = some .nein ∧
-    baustoffeBeistellen ⟨2026, 1, 1⟩ true true .nein = some .ja := by decide
+    fahrzeugBeistellen ⟨2026, 1, 1⟩ true true true .ja = some .ja ∧ fahrzeugBeistellen ⟨2026, 1, 1⟩ false true true .ja = some .nein ∧
+    fahrzeugBeistellen ⟨2026, 1, 1⟩ true true false .ja = some .nein ∧
+    fahrzeugBeistellen ⟨2026, 1, 1⟩ true true true .nein = some .nein ∧
+    baustoffeBeistellen ⟨2026, 1, 1⟩ true true true .ja .ja = some .nein ∧
+    baustoffeBeistellen ⟨2026, 1, 1⟩ true true true .ja .nein = some .ja ∧
+    baustoffeBeistellen ⟨2026, 1, 1⟩ true true false .ja .nein = some .nein ∧
+    baustoffeBeistellen ⟨2026, 1, 1⟩ true true true .nein .nein = some .nein ∧
+    baustoffeBeistellen ⟨2026, 1, 1⟩ true true true .offen .nein = some .offen := by decide
 example : hoechstsummeCent 10000000 = 4000000 ∧ beitragCent ⟨2026, 1, 1⟩ 4000000 500 2000 = some 1000000 ∧
     beitragCent ⟨2021, 12, 31⟩ 4000000 500 2000 = none ∧ beitragCent ⟨2026, 1, 1⟩ 4000000 2001 2000 = none ∧
     zeitlichFruehestensVorschreibbar ⟨2026, 1, 2⟩ (some ⟨2026, 1, 1⟩) = some true ∧ zeitlichFruehestensVorschreibbar ⟨2026, 1, 1⟩ none = some false ∧
     zuStunden ⟨2026, 1, 1⟩ true false true .nein = some .ja ∧ zuStunden ⟨2026, 1, 1⟩ true false false .ja = some .ja ∧
     zuStunden ⟨2026, 1, 1⟩ true false false .nein = some .nein ∧ zuStunden ⟨2026, 1, 1⟩ false false true .ja = some .nein ∧
     zuStunden ⟨2026, 1, 1⟩ true true true .ja = some .nein ∧ hoechstzinsenCent 1000000 1200000 = 200000 ∧ hoechstzinsenCent 1000000 900000 = 0 := by decide
-example : verlaengerungZulaessig ⟨2026, 1, 1⟩ 5 true = some true ∧ verlaengerungZulaessig ⟨2026, 1, 1⟩ 6 true = some false ∧
-    verlaengerungZulaessig ⟨2026, 1, 1⟩ 1 false = some false ∧ entschaedigungBausperre ⟨2026, 1, 1⟩ = some false := by decide
-example : bausperreGilt ⟨2024, 5, 6⟩ 0 false ⟨2029, 5, 5⟩ = some .ja ∧ bausperreGilt ⟨2024, 5, 6⟩ 0 false ⟨2029, 5, 6⟩ = some .offen ∧
-    bausperreGilt ⟨2024, 5, 6⟩ 0 false ⟨2029, 5, 7⟩ = some .nein ∧ bausperreGilt ⟨2024, 5, 6⟩ 5 false ⟨2029, 5, 7⟩ = some .ja ∧
-    bausperreGilt ⟨2024, 5, 6⟩ 6 false ⟨2029, 5, 7⟩ = none ∧ bausperreGilt ⟨2024, 5, 6⟩ 0 true ⟨2025, 1, 1⟩ = some .nein := by decide +kernel
+example : verlaengerungNichtAusgeschlossen ⟨2026, 1, 1⟩ 5 true = some true ∧ verlaengerungNichtAusgeschlossen ⟨2026, 1, 1⟩ 6 true = some false ∧
+    verlaengerungNichtAusgeschlossen ⟨2026, 1, 1⟩ 1 false = some false ∧ entschaedigungBausperre ⟨2026, 1, 1⟩ = some false := by decide
+example : bausperreGilt ⟨2024, 5, 6⟩ ⟨2024, 5, 6⟩ 0 false ⟨2029, 5, 5⟩ = some .ja ∧
+    bausperreGilt ⟨2024, 5, 6⟩ ⟨2024, 5, 6⟩ 0 false ⟨2029, 5, 6⟩ = some .offen ∧
+    bausperreGilt ⟨2024, 5, 6⟩ ⟨2024, 5, 6⟩ 0 false ⟨2029, 5, 7⟩ = some .nein ∧
+    bausperreGilt ⟨2024, 5, 6⟩ ⟨2024, 5, 20⟩ 0 false ⟨2029, 5, 5⟩ = some .ja ∧
+    bausperreGilt ⟨2024, 5, 6⟩ ⟨2024, 5, 20⟩ 0 false ⟨2029, 5, 7⟩ = some .offen ∧
+    bausperreGilt ⟨2024, 5, 6⟩ ⟨2024, 5, 20⟩ 0 false ⟨2029, 5, 21⟩ = some .nein ∧
+    bausperreGilt ⟨2024, 5, 6⟩ ⟨2024, 5, 20⟩ 0 false ⟨2024, 5, 19⟩ = some .offen ∧
+    bausperreGilt ⟨2024, 5, 6⟩ ⟨2024, 5, 5⟩ 0 false ⟨2025, 1, 1⟩ = none ∧
+    bausperreGilt ⟨2024, 5, 6⟩ ⟨2024, 5, 6⟩ 5 false ⟨2029, 5, 7⟩ = some .ja ∧
+    bausperreGilt ⟨2024, 5, 6⟩ ⟨2024, 5, 6⟩ 6 false ⟨2029, 5, 7⟩ = none ∧
+    bausperreGilt ⟨2024, 5, 6⟩ ⟨2024, 5, 6⟩ 0 true ⟨2025, 1, 1⟩ = some .nein := by decide +kernel
 example : ([500, 1500].map (fun f => hoechstsummeCent 10000000 * f / 2000)).sum ≤ 10000000 * 40 / 100 :=
   strassenbeitraege_hoechstens 10000000 2000 (by decide) [500, 1500] (by decide)
 example : entschaedigungRueckschnitt ⟨2026, 4, 1⟩ false .ragtHinein true = some (some false) := ueberhang_ohne_entschaedigung _ (by decide) true
 example : wasserDuldung ⟨2026, 4, 1⟩ .wasserUndSchnee .ja = some .ohneEntschaedigung := wasser_und_schnee_ohne_entschaedigung _ (by decide) .ja
+
+-- §§ 45: vor dem 1. Juli 2023 keine Antwort. § 41: Verordnung von 2018; zwei Jahre Verlängerung, Kundmachung zwei Monate nach Erlassung.
+example : fahrzeugBeistellen ⟨2018, 1, 1⟩ true true true .ja = none ∧
+    baustoffeBeistellen ⟨2018, 1, 1⟩ true true true .ja .nein = none ∧
+    bausperreGilt ⟨2018, 1, 1⟩ ⟨2018, 1, 1⟩ 0 false ⟨2019, 1, 1⟩ = some .ja ∧
+    bausperreGilt ⟨2020, 1, 1⟩ ⟨2020, 3, 1⟩ 2 false ⟨2027, 2, 1⟩ = some .offen := by decide +kernel
 
 end AustrianLawLean.KtnStrG.Pflichten

@@ -131,7 +131,7 @@ inductive Flaeche where
   | ackerOderWiese
   | weingarten
   | bauwerk
-  /-- Jedes andere land- oder forstwirtschaftliche Grundstück, etwa eine Weide oder ein Wald. -/
+  /-- Jedes andere land- oder forstwirtschaftliche Grundstück, etwa ein Wald. Eine Weide kann als Wiese gelten. -/
   | sonstige
   deriving DecidableEq, Repr
 
@@ -186,7 +186,7 @@ inductive Beschraenker where
 
 /-- **§ 33 Abs 2**: Darf der Gemeingebrauch eines Wanderwegs beschränkt werden? Der Straßenerhalter vorübergehend wegen der üblichen land-
     oder forstwirtschaftlichen Nutzung (`nutzung`); die erhaltende Stelle vorübergehend wegen Schäden am Weg oder Gefahren (`gefahr`). Für
-    den Straßenerhalter schließt das andere Gründe nicht aus: Dafür gilt § 4 Abs 2 (`VbgStrG.Benuetzung.beschraenkungZulaessig`), den diese
+    den Straßenerhalter schließt das andere Gründe nicht aus: Dafür gilt § 4 Abs 2 (`VbgStrG.Benuetzung.beschraenkungNichtAusgeschlossen`), den diese
     Funktion nicht fragt, darum dort `offen`.
     @key 20000752/p33/abs2 -/
 def wanderwegBeschraenkbar (tag : Datum) (wer : Beschraenker) (vorübergehend : Bool) (nutzung gefahr : Wertung) : Option Wertung :=
@@ -200,15 +200,15 @@ def wanderwegBeschraenkbar (tag : Datum) (wer : Beschraenker) (vorübergehend : 
 def ersatzwegNoetig (tag : Datum) (fuerKraftfahrzeuge : Bool) (laengeAufWanderwegM : Nat) : Option Bool :=
   seit ab2021 tag (fuerKraftfahrzeuge && decide (300 < laengeAufWanderwegM))
 
-/-- **§ 33 Abs 4 Satz 2**: Ein Hartbelag ist auf dem Ersatzweg jedenfalls unzulässig. `true` = zulässig nach diesem Satz.
+/-- **§ 33 Abs 4 Satz 2**: Ein Hartbelag ist auf dem Ersatzweg jedenfalls unzulässig. `true` = dieser Satz verbietet ihn nicht.
     @key 20000752/p33/abs4/satz2 -/
-def ersatzwegBelagZulaessig (tag : Datum) (hartbelag : Bool) : Option Bool := seit ab2021 tag (!hartbelag)
+def ersatzwegBelagNichtVerboten (tag : Datum) (hartbelag : Bool) : Option Bool := seit ab2021 tag (!hartbelag)
 
 /-- **§ 33 Abs 6 Satz 2**: Sind die Eigentümer mindestens sechs Wochen (42 Tage) vor der beabsichtigten Verlegung verständigt worden?
     Zurückberechnete Frist: Ist der letzte Tag ein freier Tag, ist offen, ob schon der Werktag davor nötig ist.
     @key 20000752/p33/abs6/satz2 -/
 def verlegungRechtzeitigAngekuendigt (k : Fristkalender) (verstaendigung verlegung : Datum) : Option Wertung :=
-  if verstaendigung.lt ab2021 ∨ verlegung.lt ⟨2000, 1, 1⟩ then none
+  if verstaendigung.lt ab2021 ∨ verlegung.lt ab2021 then none
   else some ((Fristfunktion.rueckwaerts.ende k (verlegung.toTag - 42)).rechtzeitig verstaendigung.toTag)
 
 /-- **§ 33 Abs 7**: Antrag auf Festsetzung der Entschädigung bei der Bezirkshauptmannschaft spätestens drei Jahre nach der Verlegung
@@ -257,7 +257,7 @@ example : duldungErhaltung ⟨2026, 7, 1⟩ true true true = some true ∧ duldu
     wanderwegBeschraenkbar ⟨2026, 7, 1⟩ .erhaltendeStelle false .ja .ja = some .nein ∧
     wanderwegBeschraenkbar ⟨2026, 7, 1⟩ .sonst true .ja .ja = some .nein := by decide
 example : ersatzwegNoetig ⟨2026, 7, 1⟩ true 300 = some false ∧ ersatzwegNoetig ⟨2026, 7, 1⟩ true 301 = some true ∧
-    ersatzwegNoetig ⟨2026, 7, 1⟩ false 5000 = some false ∧ ersatzwegBelagZulaessig ⟨2026, 7, 1⟩ true = some false := by decide
+    ersatzwegNoetig ⟨2026, 7, 1⟩ false 5000 = some false ∧ ersatzwegBelagNichtVerboten ⟨2026, 7, 1⟩ true = some false := by decide
 -- Verlegung am Montag, 15. 6. 2026: 42 Tage davor ist Montag, der 4. 5. 2026.
 example : verlegungRechtzeitigAngekuendigt {} ⟨2026, 5, 4⟩ ⟨2026, 6, 15⟩ = some .ja ∧
     verlegungRechtzeitigAngekuendigt {} ⟨2026, 5, 5⟩ ⟨2026, 6, 15⟩ = some .nein := by decide +kernel

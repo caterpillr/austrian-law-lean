@@ -23,7 +23,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Die Funktionen zu § 4 Abs 3 bis 10 verlangen einen `stichtag`. Die Fassung LGBl. Nr. 37/2023 gilt ab 14. Dezember 2023;
+Die Funktionen zu § 4 Abs 3 und 8 bis 10 verlangen einen `stichtag`; Abs 4 (`hoehenEingehalten`) lautet in beiden Fassungen
+gleich und hat keinen. Die Fassung LGBl. Nr. 37/2023 gilt ab 14. Dezember 2023;
 anhängige Verfahren bleiben nach Art. V Abs 1 LGBl. Nr. 37/2023 beim alten Recht (Eingabe `anhaengig`, wie in
 `AustrianLawLean.WrGarG.Stellplatzverpflichtung`). Die Fläche der Kleinanlage (Abs 3) rechnet das Modell für beide Fassungen;
 Abs 8 bis 10 gibt es in der früheren Fassung nicht (`none`). Die Funktionen mit `stichtag` geben vor dem 1. Jänner 2014
@@ -277,15 +278,16 @@ theorem einkaufszentrum_drittel :
 /-- § 5 Satz 1: Mindestzahl der zu schaffenden Stellplätze wegen der durch Ein- und Ausfahrten untergehenden öffentlichen
 Stellplätze: dreimal so viele, außer bei Gebäuden mit höchstens zwei Wohnungen und Reihenhäusern, und außer der Bebauungsplan
 setzt ein geringeres Verhältnis (`planFaktor`, ganze Zahl). Ein Faktor von 3 oder mehr im Plan ist nicht ‚geringer‘ und bleibt
-ohne Wirkung. Ob es die Verkehrsverhältnisse gestatten, ist eine weitere Voraussetzung (`errichtungZulaessig`). -/
+ohne Wirkung. Ob es die Verkehrsverhältnisse gestatten, ist eine weitere Voraussetzung (`errichtungNichtAusgeschlossen`). -/
 def mindestStellplaetze (zweiWohnungenOderReihenhaus : Bool) (planFaktor : Option Nat) (verlorene : Nat) : Nat :=
   if zweiWohnungenOderReihenhaus then 0
   else match planFaktor with
     | some f => (if f < 3 then f else 3) * verlorene
     | none => 3 * verlorene
 
-/-- § 5: Die Errichtung ist nur zulässig, wenn es die Verkehrsverhältnisse gestatten (Wertung) und die Mindestzahl erreicht ist. -/
-def errichtungZulaessig (verkehr : Wertung) (zweiOderReihe : Bool) (planFaktor : Option Nat) (verlorene geschaffen : Nat) :
+/-- § 5: Die Errichtung ist nur zulässig, wenn es die Verkehrsverhältnisse gestatten (Wertung) und die Mindestzahl erreicht ist.
+`ja` heißt nur: § 5 schließt die Errichtung nicht aus. -/
+def errichtungNichtAusgeschlossen (verkehr : Wertung) (zweiOderReihe : Bool) (planFaktor : Option Nat) (verlorene geschaffen : Nat) :
     Wertung :=
   Wertung.und verkehr (Wertung.ofBool (decide (mindestStellplaetze zweiOderReihe planFaktor verlorene ≤ geschaffen)))
 
@@ -298,8 +300,8 @@ theorem mindest_monoton (z : Bool) (p : Option Nat) {a b : Nat} (h : a ≤ b) :
 theorem mindest_beispiele :
     mindestStellplaetze false none 2 = 6 ∧ mindestStellplaetze false (some 1) 2 = 2 ∧
     mindestStellplaetze false (some 5) 2 = 6 ∧ mindestStellplaetze true none 2 = 0 ∧
-    errichtungZulaessig .ja false none 2 5 = .nein ∧ errichtungZulaessig .ja false none 2 6 = .ja ∧
-    errichtungZulaessig .offen false none 2 5 = .nein ∧ errichtungZulaessig .offen true none 2 0 = .offen := by decide
+    errichtungNichtAusgeschlossen .ja false none 2 5 = .nein ∧ errichtungNichtAusgeschlossen .ja false none 2 6 = .ja ∧
+    errichtungNichtAusgeschlossen .offen false none 2 5 = .nein ∧ errichtungNichtAusgeschlossen .offen true none 2 0 = .offen := by decide
 
 /-! ## § 27: Tankstellen -/
 
