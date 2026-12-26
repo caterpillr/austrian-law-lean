@@ -121,7 +121,9 @@ def teilzeitFreizeitHalbeMinuten (wochenstunden vollzeit zusatzMinuten : Nat) : 
   let a := teilzeitAufteilung wochenstunden vollzeit zusatzMinuten
   2 * a.1 + 3 * a.2
 
-/-- § 24 Abs 5 (Stunden außerhalb der Nachtzeit sind vor Nachtstunden auszugleichen): Gehört die Stunde (Beginn 0 bis 23) zur Nachtzeit? -/
+/-- § 24 Abs 5 (Stunden außerhalb der Nachtzeit sind vor Nachtstunden auszugleichen): Gehört die Stunde (Beginn 0 bis 23) zur Nachtzeit?
+    @nicht-modelliert 10000420/p24/abs5: modelliert ist nur, welche Stunden zur Nachtzeit zählen; die Reihenfolge des Ausgleichs setzt eine Liste der Stunden voraus und ist nicht bearbeitet
+    @nicht-modelliert 10000420/p24/abs4b: Abweichung bei flexiblen Arbeitszeitmodellen nach § 23 Abs 3; nicht bearbeitet -/
 def nachtzeit (beginnStunde : Nat) : Bool := decide (22 ≤ beginnStunde ∨ beginnStunde < 6)
 
 /-- Die Art, in der zusätzliche Stunden außerhalb des Normaldienstplans abgegolten werden. -/

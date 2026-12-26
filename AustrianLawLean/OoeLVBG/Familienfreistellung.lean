@@ -96,7 +96,12 @@ def hoechstdauer : Anlass → Nat × Nat
 /-- § 47a Abs 1 und 4: Ist eine Maßnahme von `monate` zulässig, wenn der Anlassfall schon `bisher` Monate genützt hat? `verlaengerung`
     ist falsch beim ersten Zeitraum, `therapienBisher` die schon bezogenen weiteren Therapien. Eine weitere
     Therapie setzt voraus, dass die neun Monate voll ausgeschöpft sind (`bisher`). `none`: Ansuchen vor dem 1. 8. 2021.
-    @key 10000420/p47a/abs1 @key 10000420/p47a/abs4 -/
+    @key 10000420/p47a/abs1 @key 10000420/p47a/abs4
+    @nicht-modelliert 10000420/p47a/abs2: Glaubhaftmachung und Bescheinigung; Beweisfrage, nicht bearbeitet
+    @nicht-modelliert 10000420/p47a/abs5: Geldzuwendungen nach Richtlinien; nicht bearbeitet
+    @nicht-modelliert 10000420/p47a/abs6: kein Rechtsanspruch auf Geldzuwendungen; nicht bearbeitet
+    @nicht-modelliert 10000420/p47a/abs7: Auftrag, Richtlinien zu erlassen
+    @nicht-modelliert 10000420/p47a/abs8: erweiterter Personenkreis abweichend von § 2; wer Vertragsbediensteter ist, ist vorausgesetzt -/
 def hospizZulaessig (ansuchen : Datum) (anlass : Anlass) (verlaengerung : Bool) (monate bisher therapienBisher : Nat) : Option Bool :=
   if Datum.lt ansuchen stichtagHospiz = true then none
   else
@@ -175,7 +180,8 @@ def meldungRechtzeitig (antritt meldung : Datum) (wichtigeGruende : Wertung) (k 
     let woche := (Fristfunktion.rueckwaerts.ende k (antritt.toTag - 7)).rechtzeitig meldung.toTag
     some (Wertung.oder regel (Wertung.und wichtigeGruende woche))
 
-/-- § 47b Abs 5: je Person und Kind nur einmal. @key 10000420/p47b/abs5 -/
+/-- § 47b Abs 5: je Person und Kind nur einmal. @key 10000420/p47b/abs5
+    @nicht-modelliert 10000420/p47b/abs4: dienst- und besoldungsrechtliche Gleichstellung mit der Karenz nach dem VKG; nicht bearbeitet -/
 def nochNichtBezogen (bisher : Nat) : Bool := decide (bisher = 0)
 
 /-- § 49a: die Voraussetzungen eines Ansuchens. -/
