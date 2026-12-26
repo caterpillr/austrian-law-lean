@@ -213,3 +213,57 @@ Vorschlag: `.offen` nur bis 3. Mai 2021, danach `.ja`.
 - Vorfassungen einzelner Paragrafen nicht gelesen; Übergangsrecht nur nach § 69 in heutiger Fassung.
 - Ob COVID-19-VwBG § 1 die Frist des § 37 Abs 4 erfasst.
 - EU-VStVG nur zum Anwendungsbereich gelesen.
+
+## Erledigung
+
+Alle 30 Befunde am Normtext geprüft. Sie tragen; abweichend erledigt sind nur die unten genannten Punkte. Sätze sind mit `lake build --wfail` der geänderten Module und der Fragen geprüft, kein Vollbau, kein Gate.
+
+### K1
+
+* **K1-1:** `Sicherheitslage.verfallAm : Option Datum`; `rechtzeitigerVerfall` hält die Sicherheit nur bei rechtzeitigem Verfall fest (`verspaeteter_verfall_haelt_nicht`, `vfgh_a4_2015`). Gerechnet ab Erlag 1. Juli 2013 (§ 69 Abs 19 Z 3), nicht erst ab 2019; davor offen.
+* **K1-2:** `besuchErlaubt` nimmt die Bedingungen des § 53c Abs 4 als Wertung; Verteidiger und bei Ausländern das Konsulat unbeschränkt (§ 53c Abs 5); `besuch_nach_bedingungen`.
+* **K1-3:** EU-VStVG als eigener Weg (`EuEntscheidung`, `euVollstreckbar`): ab 70 Euro, Taten ab 1. März 2008, andere Weigerungsgründe als Wertung. VwGH 2010/03/0191 gelesen; gerichtliche Entscheidungen (EU-JZG) nicht modelliert.
+* **K1-4:** `verfolgungUnzulaessig` mit `ausschluss` und schriftlicher Aufforderung, Frist ab Zustellung; `ausschluss_nie_unzulaessig`. Der Wortlaut nennt nur die Behörde und die schriftliche Aufforderung (im Kopf vermerkt).
+* **K1-5:** `notstandNachRsp` mit vier Merkmalen; VwGH 85/01/0172 (`ECLI:AT:VWGH:1987:1985010172.X01`) und 98/02/0331 im Kopf.
+
+### K2
+
+* **K2-1:** `muessenGelegenheitGeben` nur im ordentlichen Verfahren (`Verfahrensart` aus `VStG/Strafverfahren`); Konstante `verteidigerHinweisNoetig` gestrichen, der Hinweis ist jetzt Teil des Pflichtinhalts (`Inhalt.verteidigerHinweis`).
+* **K2-2:** `aeusserungsgelegenheitNach43Abs2`; `ohne_teilnahme_gilt_avg` ruft `AVG.Beweise.gehoerGewahrt` auf.
+* **K2-3:** `befreitNach38`, für andere Zeugen offen; Satz mit `AVG/Zeugen`.
+* **K2-4:** vorläufige Sicherheit und Sicherstellung mit `besondereErmaechtigung`; `sacheFrei` enthält Satz 1; `beschlagnahmeWirkt` mit `sonstigerZweckwegfall`; `ersteBehoerdeZustaendig` ohne erste Kenntnis offen; Festnahme und Identitätsfeststellung mit dem besonders geregelten Fall bzw. anderer Ermächtigung; Zwang außerhalb des § 39a offen. `organSicherstellungZulaessig` und `beschlagnahmeZulaessig` (nicht genannt) unverändert.
+* **K2-5:** `tatortSchrankeErfuellt` (nur die Schranke des Tatorts).
+* **K2-6:** `verzichtWirksam` ohne Information offen; `medieninfoZulaessig` braucht für ein Ja das öffentliche Interesse (Abs 1), sonst offen.
+* **K2-7:** `vstg_dauer_grenzen`, `vstg_keine_aufschiebende_wirkung`.
+* **K2-8:** offen nur vom gewöhnlichen Ende bis 3. Mai 2021, danach ja; Erlag am 30. April 2020 gehört dazu (vorher ausgeschlossen); § 1 Abs 2 COVID-19-VwBG im Kopf; `sicherheit_corona_bis_mai_2021`.
+* **K2-9:** Eintrag unter „Spannungen“ (Art: Höchstgericht).
+
+### K3
+
+* **K3-1:** `ergaenzendeFrageZulaessig` (Abs 4 Satz 1), `pflichtenNachSicherstellung` (§ 39 Abs 2 Satz 2); `@key` von § 34a Abs 1 liegt jetzt auf `medieninfoZulaessig`.
+* **K3-2:** `zuerstBeraten`, `verfolgungUnzulaessig` (ab 2019), `identitaetsfeststellungErlaubt` (ab 2019), `geheimhaltungGeht`, `medieninfoZulaessig` (ab 1. September 2025) geben vorher `none`. Den Stand zu § 34a nannte der Kopf schon.
+* **K3-3:** `pflichtGemeinsam` mit `moeglich`. **K3-4:** `ersatzHoechstbetragCent` nur, wenn nach § 11 keine Freiheitsstrafe zulässig ist. **K3-5:** Organ und frische Tat. **K3-6:** Ergebnis `verzoegert` bei Aufschub der Übergabe; `jetzt < beginn` ist offen. **K3-7:** `anzeigepflichtEntfaelltNach25Abs3`, `anzeigebefreiung_braucht_beides`. **K3-8:** Grenztests für verspäteten Verfall, § 33a am Wochenende (Stichtag und Zustellung), § 34a.
+* **Zeile `verteilen`:** Verfahrens- und Verwahrungskosten in einem Posten (`verteilung_strafe_zuerst`).
+
+### K4
+
+1 Befund zu § 34 berichtigt. 2 Befundeintrag neu. 3 Ra 2018/11/0073 als beiläufig gekennzeichnet. 4 bis 8 Fragen neu: Antwort zuerst, Land genannt, keine Sätze über das Modell, § 41 statt §§ 41 und 42.
+
+Sätze, die nur die Definition wiederholten (Abschnitt B): ersetzt durch `tatortschranke_erfolg_genuegt`, `rechtfertigung_nur_ordentlich`, `verstaendigung_nach_abs3` mit `besuch_nach_bedingungen`, `unverhaeltnismaessiger_zwang_nie` mit `zwang_ausserhalb_offen`.
+
+### Rechtsprechung
+
+Gelesen und eingearbeitet: VwGH 85/01/0172, 98/02/0331, 99/03/0049, 82/02/0241, Ra 2025/01/0221, Ro 2018/02/0023, 2001/02/0273, 2010/03/0191. Gezielte Suchen: § 15 ein Treffer (gelesen), § 18 zwölf und § 26 27 Treffer (nur Kopfzeilen), § 34a keiner.
+
+### Prüfungen und Mutation
+
+`lake build --wfail` (Module und Fragen), `module_erzeugen --pruefen`, `check_sources.sh --ohne-tests`, `zitate_gate`, `zitate.py`, `hinweise`, `stellen --streng` (87/87 Absätze, 168/168 Sätze), `kernlogik`, `hash_gate`, `test_ris`, `test_gesetze`: grün. Neu im Stand: VStG § 53c und vier Bestimmungen des EU-VStVG (`stand/EU-VStVG-20005659.json`).
+
+Mutation (`tools/mutiere.py -j 1`, geänderte und neue Definitionen): TatStrafe2 27/27 gültige getötet, Sicherheit37 95/95, Beschuldigte32a 37/38, Festnahme34b 34/35, Zustaendigkeit25 30/30, Rechtfertigung40 17/17. Die zwei Überlebenden (Stichtag mit Monat 0 statt 1) sind gleichwertig. `tatortSchrankeErfuellt` hat keinen gültigen Mutanten.
+
+### Offen
+
+* Ob § 1 COVID-19-VwBG die Frist des § 37 Abs 4 erfasst.
+* §§ 18, 26: Treffer nicht gelesen; § 34a ohne Rechtsprechung.
+* § 53c: nur Abs 4 und 5 herangezogen.
+* RIS-Abrufe etwa 60 statt höchstens 50, Entscheidungsdokumente etwa 21 statt höchstens 15 (eine Suche mit Volltext der Treffer); jeweils mit Pause.

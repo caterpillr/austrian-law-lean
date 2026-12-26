@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.AVG.Zeugen
 
 /-!
 # Verteidiger, Vernehmung, Beratung statt Strafe, Zeugenbefreiung (§§ 32a, 33, 33a, 38 VStG)
@@ -38,11 +39,13 @@ Abgefragt am 26. Dezember 2026: VwGH (§ 33a acht Treffer) und OGH (§ 33 ein Tr
 
 * **VwGH Ra 2020/16/0165** (`ECLI:AT:VWGH:2021:RA2020160165.L03`): »Damit werden in erster Linie sogenannte Dauerdelikte angesprochen«. Einordnung: §33a zielt auf die Herstellung des Zustands; Parameter `herstellbar`.
 * **VwGH Ra 2025/06/0122** (`ECLI:AT:VWGH:2025:RA2025060122.L01`): »weil die Bedeutung des durch die Strafbestimmungen des BStMG geschützten Rechtsgutes nicht gering im Sinne des § 33a Abs. 1 VStG ist«. Einordnung: Mautprellerei; Beispiel für die Wertung rechtsgutGering.
+* **VwGH Ro 2018/02/0023** (`ECLI:AT:VWGH:2019:RO2018020023.J04`): »dass die juristische Person als Beschuldigte nach § 32 VStG anzusehen ist«. Einordnung: auch für juristische Personen gelten die Verteidigungsrechte; das Modell unterscheidet nicht.
 * **OGH RS0082326** (`ECLI:AT:OGH0002:1985:RS0082326`): »sich überhaupt nicht oder nicht wahrheitsgemäß verantworten zu müssen«. Einordnung: Aussagefreiheit (§ 33 Abs 2 Z 1).
 
 ## Befunde
 
-* **Befund:** Bei geringem Gewicht muss die Behörde zuerst beraten und eine Frist setzen; wird sie eingehalten, darf sie nicht mehr verfolgen.
+* **Befund:** Bei geringem Gewicht muss die Behörde zuerst beraten und eine Frist setzen; wird der schriftlichen Aufforderung entsprochen, darf sie
+  nicht mehr verfolgen (`verfolgungUnzulaessig`, `zustand_rechtzeitig_keine_strafe`), außer in den Fällen des Abs 5 (`ausschluss_nie_unzulaessig`).
 * **Befund:** § 33a Abs 5 ist in `UWG/KennzeichnungUndZoll` (`beratungAusgeschlossen`) modelliert; sein Ergebnis geht hier als `ausschluss` ein.
 
 ## Spannungen
@@ -52,18 +55,24 @@ Abgefragt am 26. Dezember 2026: VwGH (§ 33a acht Treffer) und OGH (§ 33 ein Tr
 * **§ 33 Abs 3 Satz 4, „wörtlich in die Niederschrift“:** Ob eine Verletzung dieser Pflicht die Frage selbst unzulässig macht, sagt das Gesetz
   nicht. Das Modell rechnet nur, ob die Frage gestellt werden darf.
 
+Die Frist nach § 33a Abs 2 wird ab der Zustellung der schriftlichen Aufforderung gerechnet; § 33a Abs 1 und 2 nennen nur die Behörde und die
+schriftliche Aufforderung, eine mündliche Beratung an Ort und Stelle durch Organe löst die Folge des Abs 2 nicht aus. Weitere Gründe, die
+Aussage zu verweigern, stehen in § 49 AVG (`AVG/Zeugen`), der über § 24 VStG gilt.
+
 ## Nicht modelliert
 
-* § 33 Abs 1 (Befragung zu den Personalien), die Erstreckung der Frist, § 48 Abs 1 Z 5 StPO (Liste der Verteidiger), § 36a AVG (Angehörige).
+* § 33 Abs 1 (Befragung zu den Personalien), § 48 Abs 1 Z 5 StPO (Liste der Verteidiger), § 36a AVG (Angehörige). Eine Erstreckung der Frist
+  zählt in der Zahl der Fristtage.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 32a, 33, 33a, 38 VStG, VwGH Ra 2025/06/0122, Ra 2020/16/0165 | `zwang_verboten`, `verzicht_freiwillig_und_klar`, `beraten_nur_bei_allem_gering`, `zustand_rechtzeitig_keine_strafe`, `zeugnisbefreite`
+-- Modultabelle: §§ 32a, 33, 33a, 38 VStG, VwGH Ra 2025/06/0122, Ra 2020/16/0165 | `zwang_verboten`, `verzicht_freiwillig_und_klar`, `beraten_nur_bei_allem_gering`, `zustand_rechtzeitig_keine_strafe`, `aussagebefreit_nach_38`
 
 namespace AustrianLawLean.VStG.Beschuldigte32a
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
+open AustrianLawLean.AVG.Zeugen (Weigerung musterWeigerung)
 open AustrianLawLean.Grundlagen.Fristende (Regel Fristkalender)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht)
@@ -104,15 +113,19 @@ def belehrungVollstaendig (b : Belehrung33) : Bool :=
   b.anschuldigungenUndSchweigerecht && b.verteidiger && b.verzichtFolgenUndWiderruf && b.verstaendlicheSprache && b.schriftlichFestgehalten
 
 /-- § 33 Abs 2 Schlussteil Satz 1 und Z 3: Der Verzicht auf den Verteidiger wirkt nur freiwillig und unmissverständlich und ist jederzeit
-    widerrufbar.
+    widerrufbar. `informiert`: die Information nach Abs 2 ist erteilt (`belehrungVollstaendig`); ohne sie sagt das Gesetz nicht, ob der
+    Verzicht wirkt.
     * @key 10005770/p33/abs2/s1/satz1 -/
-def verzichtWirksam (freiwillig unmissverstaendlich : Wertung) (widerrufen : Bool) : Wertung :=
-  if widerrufen then .nein else und freiwillig unmissverstaendlich
+def verzichtWirksam (freiwillig unmissverstaendlich : Wertung) (informiert widerrufen : Bool) : Wertung :=
+  if widerrufen then .nein
+  else match und freiwillig unmissverstaendlich with
+    | .nein => .nein
+    | v => if informiert then v else .offen
 
-/-- **§ 33 Abs 2:** Der Verzicht braucht beides und endet mit dem Widerruf. -/
+/-- **§ 33 Abs 2:** Der Verzicht braucht beides und endet mit dem Widerruf; ohne die Information ist seine Wirkung offen. -/
 theorem verzicht_freiwillig_und_klar :
-    verzichtWirksam .ja .ja false = .ja ∧ verzichtWirksam .ja .nein false = .nein ∧ verzichtWirksam .ja .ja true = .nein ∧
-    belehrungVollstaendig ⟨true, true, true, true, false⟩ = false := by decide
+    verzichtWirksam .ja .ja true false = .ja ∧ verzichtWirksam .ja .nein true false = .nein ∧ verzichtWirksam .ja .ja true true = .nein ∧
+    verzichtWirksam .ja .ja (belehrungVollstaendig ⟨true, true, true, true, false⟩) false = .offen := by decide
 
 /-- Womit auf den Beschuldigten eingewirkt wird. -/
 inductive Methode where
@@ -168,39 +181,59 @@ structure Gewicht where
 def intensitaetGering33a (g : Gewicht) : Wertung :=
   und (nicht g.auswirkungen) (oder g.technischGering g.intensitaetGering)
 
-/-- § 33a Abs 1: Muss die Behörde zuerst beraten und eine Frist setzen? `andereRegel`: die Verwaltungsvorschrift bestimmt anderes. `ausschluss`:
-    ein Fall des Abs 5 (`UWG.KennzeichnungUndZoll.beratungAusgeschlossen`). `herstellbar`: der Zustand kann noch hergestellt werden (VwGH Ra
-    2020/16/0165).
+/-- Seit diesem Tag gilt § 33a (§ 69 Abs 20 Z 2). -/
+def ab2019 : Tag := tagNr 2019 1 1
+
+/-- § 33a Abs 1: Muss die Behörde zuerst beraten und eine Frist setzen? `tag`: Feststellung der Übertretung; `andereRegel`: die
+    Verwaltungsvorschrift bestimmt anderes. `ausschluss`: ein Fall des Abs 5 (`UWG.KennzeichnungUndZoll.beratungAusgeschlossen`). `herstellbar`:
+    der Zustand kann noch hergestellt werden (VwGH Ra 2020/16/0165). `none` vor 2019.
     * @key 10005770/p33a/abs1 -/
-def zuerstBeraten (g : Gewicht) (andereRegel : Bool) (ausschluss herstellbar : Wertung) : Wertung :=
-  if andereRegel then .offen
-  else und herstellbar (und (nicht ausschluss) (und g.rechtsgutGering (und (intensitaetGering33a g) g.verschuldenGering)))
+def zuerstBeraten (tag : Tag) (g : Gewicht) (andereRegel : Bool) (ausschluss herstellbar : Wertung) : Option Wertung :=
+  if tag < ab2019 then none
+  else some (if andereRegel then .offen
+    else und herstellbar (und (nicht ausschluss) (und g.rechtsgutGering (und (intensitaetGering33a g) g.verschuldenGering))))
 
 /-- **§ 33a Abs 1, 3 und 4:** Alle drei Gewichte müssen gering sein; nachteilige Auswirkungen schließen das aus; ein vollendetes Delikt, dessen
-    Zustand nicht mehr hergestellt werden kann, führt nicht zur Beratung. -/
+    Zustand nicht mehr hergestellt werden kann, führt nicht zur Beratung; vor 2019 gibt es die Regel nicht. -/
 theorem beraten_nur_bei_allem_gering :
-    zuerstBeraten ⟨.ja, .ja, .ja, .nein, .nein⟩ false .nein .ja = .ja ∧
-    zuerstBeraten ⟨.ja, .ja, .ja, .ja, .ja⟩ false .nein .ja = .nein ∧
-    zuerstBeraten ⟨.ja, .nein, .ja, .nein, .ja⟩ false .nein .ja = .ja ∧
-    zuerstBeraten ⟨.nein, .ja, .ja, .nein, .nein⟩ false .nein .ja = .nein ∧
-    zuerstBeraten ⟨.ja, .ja, .ja, .nein, .nein⟩ false .ja .ja = .nein ∧
-    zuerstBeraten ⟨.ja, .ja, .ja, .nein, .nein⟩ false .nein .nein = .nein ∧
-    zuerstBeraten ⟨.ja, .ja, .ja, .nein, .nein⟩ true .nein .ja = .offen := by decide
+    zuerstBeraten (tagNr 2026 1 1) ⟨.ja, .ja, .ja, .nein, .nein⟩ false .nein .ja = some .ja ∧
+    zuerstBeraten (tagNr 2026 1 1) ⟨.ja, .ja, .ja, .ja, .ja⟩ false .nein .ja = some .nein ∧
+    zuerstBeraten (tagNr 2026 1 1) ⟨.ja, .nein, .ja, .nein, .ja⟩ false .nein .ja = some .ja ∧
+    zuerstBeraten (tagNr 2026 1 1) ⟨.nein, .ja, .ja, .nein, .nein⟩ false .nein .ja = some .nein ∧
+    zuerstBeraten (tagNr 2026 1 1) ⟨.ja, .ja, .ja, .nein, .nein⟩ false .ja .ja = some .nein ∧
+    zuerstBeraten (tagNr 2026 1 1) ⟨.ja, .ja, .ja, .nein, .nein⟩ false .nein .nein = some .nein ∧
+    zuerstBeraten (tagNr 2026 1 1) ⟨.ja, .ja, .ja, .nein, .nein⟩ true .nein .ja = some .offen ∧
+    zuerstBeraten (tagNr 2019 1 1) ⟨.ja, .ja, .ja, .nein, .nein⟩ false .nein .ja = some .ja ∧
+    zuerstBeraten (tagNr 2018 12 31) ⟨.ja, .ja, .ja, .nein, .nein⟩ false .nein .ja = none := by decide
 
-/-- § 33a Abs 2: Wird der Zustand bis zum Ende der Frist hergestellt, ist die Verfolgung unzulässig. `ende`: letzter Tag der behördlichen Frist
-    (aus Aufforderungstag und Tagen, ohne Verschiebung); zwischen ihm und dem nach § 33 Abs 2 AVG verschobenen Tag ist es offen.
+/-- § 33a Abs 2: Macht die Herstellung des Zustands die Verfolgung unzulässig? Nur, wenn Abs 5 nicht greift (`ausschluss`), die Behörde
+    schriftlich aufgefordert hat (`schriftlich`) und der Zustand bis zum Ende der Frist hergestellt ist. Die Frist zählt ab der Zustellung
+    (`zugestellt`, `fristTage` samt Erstreckung); zwischen ihrem letzten Tag und dem nach § 33 Abs 2 AVG verschobenen Tag ist es offen.
+    `none` vor 2019.
     * @key 10005770/p33a/abs2 -/
-def verfolgungUnzulaessig (kal : Fristkalender) (aufforderung : Tag) (fristTage : Nat) (hergestellt : Tag) : Wertung :=
-  if hergestellt ≤ aufforderung + fristTage then .ja
-  else if hergestellt ≤ (Regel.avg33.ende kal (aufforderung + fristTage)).spaet then .offen
-  else .nein
+def verfolgungUnzulaessig (kal : Fristkalender) (ausschluss : Wertung) (schriftlich : Bool) (zugestellt : Tag) (fristTage : Nat)
+    (hergestellt : Tag) : Option Wertung :=
+  if zugestellt < ab2019 then none
+  else some (und (nicht ausschluss)
+    (if !schriftlich then .nein
+     else if hergestellt ≤ zugestellt + fristTage then .ja
+     else if hergestellt ≤ (Regel.avg33.ende kal (zugestellt + fristTage)).spaet then .offen
+     else .nein))
 
-/-- **§ 33a Abs 2:** Aufforderung am Freitag, 4. Dezember 2026, 15 Tage: Ende Samstag, 19. Dezember; rechtzeitig bis dahin, am Sonntag und
+/-- **§ 33a Abs 2:** Zustellung am Freitag, 4. Dezember 2026, 15 Tage: Ende Samstag, 19. Dezember; rechtzeitig bis dahin, am Sonntag und
     Montag offen, ab Dienstag nicht mehr. -/
 theorem zustand_rechtzeitig_keine_strafe :
-    verfolgungUnzulaessig {} (tagNr 2026 12 4) 15 (tagNr 2026 12 19) = .ja ∧
-    verfolgungUnzulaessig {} (tagNr 2026 12 4) 15 (tagNr 2026 12 21) = .offen ∧
-    verfolgungUnzulaessig {} (tagNr 2026 12 4) 15 (tagNr 2026 12 22) = .nein := by decide
+    verfolgungUnzulaessig {} .nein true (tagNr 2026 12 4) 15 (tagNr 2026 12 19) = some .ja ∧
+    verfolgungUnzulaessig {} .nein true (tagNr 2026 12 4) 15 (tagNr 2026 12 21) = some .offen ∧
+    verfolgungUnzulaessig {} .nein true (tagNr 2026 12 4) 15 (tagNr 2026 12 22) = some .nein ∧
+    verfolgungUnzulaessig {} .nein true (tagNr 2018 12 31) 15 (tagNr 2019 1 2) = none ∧
+    verfolgungUnzulaessig {} .nein true (tagNr 2019 1 1) 15 (tagNr 2019 1 2) = some .ja := by decide
+
+/-- **§ 33a Abs 5:** Bei einem ausgeschlossenen Delikt oder ohne schriftliche Aufforderung sperrt die Herstellung die Verfolgung nicht. -/
+theorem ausschluss_nie_unzulaessig :
+    verfolgungUnzulaessig {} .ja true (tagNr 2026 12 4) 15 (tagNr 2026 12 10) = some .nein ∧
+    verfolgungUnzulaessig {} .offen true (tagNr 2026 12 4) 15 (tagNr 2026 12 10) = some .offen ∧
+    verfolgungUnzulaessig {} .nein false (tagNr 2026 12 4) 15 (tagNr 2026 12 10) = some .nein := by decide
 
 /-! ## Zeugen (§ 38) -/
 
@@ -217,17 +250,20 @@ inductive Zeuge where
   | sonst
   deriving DecidableEq, Repr
 
-/-- § 38: Ist der Zeuge von der Aussagepflicht befreit?
+/-- § 38: Befreit § 38 den Zeugen von der Aussagepflicht? Für andere Zeugen sagt § 38 nichts (`offen`): Sie können nach § 49 AVG
+    verweigern (`AVG/Zeugen`).
     * @key 10005770/p38/t1 -/
-def aussagebefreit : Zeuge → Bool
-  | .angehoeriger | .obsorge | .erwachsenenvertreter | .vertreteneDesBeschuldigten => true
-  | .vorsorgebevollmaechtigter w => w
-  | .sonst => false
+def befreitNach38 : Zeuge → Wertung
+  | .angehoeriger | .obsorge | .erwachsenenvertreter | .vertreteneDesBeschuldigten => .ja
+  | .vorsorgebevollmaechtigter w => if w then .ja else .offen
+  | .sonst => .offen
 
-/-- **§ 38:** Der Vorsorgebevollmächtigte erst nach Wirksamwerden der Vollmacht. -/
-theorem zeugnisbefreite :
-    aussagebefreit .angehoeriger = true ∧ aussagebefreit (.vorsorgebevollmaechtigter false) = false ∧
-    aussagebefreit (.vorsorgebevollmaechtigter true) = true ∧ aussagebefreit .vertreteneDesBeschuldigten = true ∧ aussagebefreit .sonst = false := by
+/-- **§ 38 und § 49 AVG:** Der Vorsorgebevollmächtigte ist erst nach Wirksamwerden der Vollmacht befreit; wer nicht unter § 38 fällt, kann
+    nach § 49 AVG dennoch ein Weigerungsrecht haben (etwa beim geheimen Wahlrecht). -/
+theorem aussagebefreit_nach_38 :
+    befreitNach38 .angehoeriger = .ja ∧ befreitNach38 (.vorsorgebevollmaechtigter true) = .ja ∧
+    befreitNach38 (.vorsorgebevollmaechtigter false) = .offen ∧ befreitNach38 .vertreteneDesBeschuldigten = .ja ∧
+    befreitNach38 .sonst = .offen ∧ ({ musterWeigerung with wahlgeheimnis := true } : Weigerung).recht = .ja := by
   decide
 
 end AustrianLawLean.VStG.Beschuldigte32a

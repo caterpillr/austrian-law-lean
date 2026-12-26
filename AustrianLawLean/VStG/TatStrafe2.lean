@@ -10,6 +10,9 @@ Fassung: RIS, geltende Fassung am 26. Dezember 2026, CC BY 4.0, VStG (Gesetzesnu
 § 14 Abs 1 seit 1. Jänner 2019 (§ 69 Abs 20 Z 2). § 2 Abs 3 in dieser Fassung seit der Kundmachung von BGBl. I Nr. 3/2008 (§ 69 Abs 13);
 ältere Fassungen sind nicht gelesen.
 
+Fassung: RIS, geltende Fassung am 26. Dezember 2026, CC BY 4.0, EU-VStVG (Gesetzesnummer `20005659`): § 1 (`NOR40095454`), § 2
+(`NOR40148247`), § 5 (`NOR40148248`), § 18 (`NOR40148253`).
+
 Zitate:
 * **§ 2 Abs 1 VStG:** „Sofern die Verwaltungsvorschriften nicht anderes bestimmen, sind nur die im Inland begangenen Verwaltungsübertretungen strafbar.“
 * **§ 2 Abs 2 VStG:** „Eine Übertretung ist im Inland begangen, wenn der Täter im Inland gehandelt hat oder hätte handeln sollen oder wenn der zum Tatbestand gehörende Erfolg im Inland eingetreten ist.“
@@ -37,6 +40,10 @@ Zitate:
 * **§ 19a Abs 2 VStG:** „Werden Strafen verschiedener Art verhängt, so ist die Vorhaft zunächst auf die Freiheitsstrafe anzurechnen.“
 * **§ 19a Abs 3 VStG:** „Für die Anrechnung der Vorhaft auf in Geld bemessene Unrechtsfolgen ist die an deren Stelle tretende Ersatzfreiheitsstrafe maßgebend.“
 * **§ 19a Abs 4 VStG:** „Eine Anrechnung gemäß Abs. 1 ist nur vorzunehmen, wenn der Behörde die anzurechnende Haft bekannt ist oder der Beschuldigte eine Anrechnung vor Erlassung des Straferkenntnisses beantragt.“
+* **§ 1 EU-VStVG:** „Dieses Bundesgesetz regelt“
+* **§ 1 Z 1 EU-VStVG:** „die Vollstreckung von Entscheidungen anderer Mitgliedstaaten der Europäischen Union in Österreich, soweit sie nicht im Bundesgesetz über die justizielle Zusammenarbeit in Strafsachen mit den Mitgliedstaaten der Europäischen Union (EU-JZG), BGBl. I Nr. 36/2004, geregelt ist, und“
+* **§ 5 Abs 2 Z 12 EU-VStVG:** „die verhängte Geldstrafe oder Geldbuße unter 70 Euro oder dem Gegenwert dieses Betrags liegt oder“
+* **§ 18 Abs 1 Satz 2 EU-VStVG:** „Auf Übertretungen, die vor diesem Datum begangen wurden, ist dieses Gesetz jedoch nicht anzuwenden.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -46,7 +53,10 @@ Abgefragt am 26. Dezember 2026. VwGH (je die ersten acht Treffer; §3 hat 191, �
 § 3 0, § 6 4 Treffer). Nichts davon ist vollständig durchgesehen.
 
 * **VwGH Ra 2025/02/0044** (`ECLI:AT:VWGH:2025:RA2025020044.L02`): »Schon deshalb ist die auf Ungehorsamsdelikte abstellende Vermutung des § 5 Abs. 1 VStG nicht auf die Frage der Zurechnungsfähigkeit nach § 3 VStG übertragbar«. Einordnung: zu § 3; das Modell vermutet die Zurechnungsfähigkeit nicht.
-* **OGH RS0108125** (`ECLI:AT:OGH0002:1997:RS0108125`): »Es muß sich um eine unmittelbar drohende Gefahr für das Leben, die Freiheit oder das Vermögen handeln«. Einordnung: gibt die VwGH-Linie zum Notstand wieder; `notstandNachRsp`.
+* **OGH RS0108125** (`ECLI:AT:OGH0002:1997:RS0108125`): »Es muß sich um eine unmittelbar drohende Gefahr für das Leben, die Freiheit oder das Vermögen handeln«. Einordnung: gibt die VwGH-Linie zum Notstand wieder (schwere Gefahr); `notstandNachRsp`.
+* **VwGH 85/01/0172** (`ECLI:AT:VWGH:1987:1985010172.X01`): »aus schwerer unmittelbarer Gefahr einzig und allein durch Begehung einer im allgemeinen strafbaren Handlung retten kann« und »die Zwangslage nicht selbst verschuldet ist«. Einordnung: die vier Merkmale von `notstandNachRsp`; so auch VwGH 98/02/0331 (`ECLI:AT:VWGH:1998:1998020331.X02`).
+* **VwGH 2001/02/0273** (`ECLI:AT:VWGH:2002:2001020273.X02`): »Ein Ausspruch, welchem Rechtsträger das Strafgeld zu zahlen ist, ist im Gesetz«. Einordnung: zu § 15; der Spruch des Straferkenntnisses bestimmt den Empfänger nicht.
+* **VwGH 2010/03/0191** (`ECLI:AT:VWGH:2011:2010030191.X02`): »Das EU-VStVG 2008 betrifft sowohl die Vollstreckung von Entscheidungen anderer Mitgliedstaaten in Österreich«. Einordnung: zum Vollzug in anderen Mitgliedstaaten; `auslandsstrafeVollstreckbar`.
 * **OGH RS0108126** (`ECLI:AT:OGH0002:1997:RS0108126`): »Notstand liegt vor, wenn die Verwaltungsübertretung zur Abwendung einer dem Täter unmittelbar drohenden Gefahr begangen wird«. Einordnung: zu § 6, zustimmend.
 * **OGH RS0108127** (`ECLI:AT:OGH0002:1997:RS0108127`): »Der Umstand, daß jemand keine Lenkerberechtigung besitzt, jedoch auf die Benützung eines Kraftfahrzeugs angewiesen ist, rechtfertigt damit nicht auch unter dem Gesichtspunkt des behaupteten Notstands dessen rechtswidrige Lenkung«. Einordnung: Beispiel für fehlenden Notstand.
 * **VwGH Ra 2023/09/0055** (`ECLI:AT:VWGH:2023:RA2023090055.L02`): »liegt nicht schon dann vor, wenn bloß eine - wenn auch schwere - Gefahr für das Vermögen oder die Möglichkeit einer wirtschaftlichen Schädigung abgewendet werden soll«. Einordnung: zum AuslBG; eine bloße Vermögensgefahr genügt also nicht schon für sich. Das Modell verlangt die Gefahr als Wertung.
@@ -56,7 +66,7 @@ Abgefragt am 26. Dezember 2026. VwGH (je die ersten acht Treffer; §3 hat 191, �
 * **VwGH 83/10/0087** (`ECLI:AT:VWGH:1984:1983100087.X01`): »die Vorhaft auf die Geldstrafe selbst, aber auch auf die für den Uneinbringlichkeitsfall ausgesprochene Ersatzarreststrafe anzurechnen«. Einordnung: zu § 19a Abs 3 VStG 1950; so auch `angerechnetCent`.
 * **VwGH 90/10/0039** (`ECLI:AT:VWGH:1992:1990100039.X08`): »Eine Festnahme nach § 35 litc VStG ist im Rahmen des Strafausspruches gem § 19a VStG zu berücksichtigen«. Einordnung: zu § 35 in alter Zählung; Zusammenhang mit der Tat als Voraussetzung.
 
-Für §§ 2, 14, 15, 18 wurde nur die Justiz abgefragt (§ 2: ein Treffer zur Geltung der StVO für Ausländer, `ECLI:AT:OGH0002:1970:RS0073020`, für das Modell ohne Bedeutung; §§ 14, 15, 18: 0 Treffer). VfGH und LVwG: für dieses Modul nicht abgefragt.
+Für §§ 2, 14, 15, 18 wurde nur die Justiz abgefragt (§ 2: ein Treffer zur Geltung der StVO für Ausländer, `ECLI:AT:OGH0002:1970:RS0073020`, für das Modell ohne Bedeutung; §§ 14, 15, 18: 0 Treffer). Gezielt beim VwGH zu § 15 (ein Treffer) und § 18 (zwölf Treffer, nur Kopfzeilen gesehen). VfGH und LVwG: für dieses Modul nicht abgefragt.
 
 ## Befunde
 
@@ -64,6 +74,8 @@ Für §§ 2, 14, 15, 18 wurde nur die Justiz abgefragt (§ 2: ein Treffer zur Ge
   hätte handeln sollen oder Erfolg im Inland.
 * **Befund:** Die eigene Trunkenheit nimmt nach § 3 Abs 2 die Milderung; über die Strafbarkeit selbst sagt dieser Satz nichts.
 
+* **Befund:** Ein Strafbescheid aus einem anderen EU-Staat kann in Österreich vollstreckt werden, nach dem EU-VStVG ab 70 Euro
+  (`auslandsstrafeVollstreckbar`, `eu_vollstreckung_ab_70_euro`).
 * **Befund:** Freiheitsstrafe im Verwaltungsstrafrecht reicht von zwölf Stunden bis sechs Wochen; über zwei Wochen nur wegen
   besonderer Erschwerungsgründe.
 * **Befund:** Die Vorhaft wird nur angerechnet, wenn die Behörde sie kennt oder sie vor dem Straferkenntnis beantragt wird.
@@ -72,6 +84,8 @@ Für §§ 2, 14, 15, 18 wurde nur die Justiz abgefragt (§ 2: ein Treffer zur Ge
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
+* **§ 2 Abs 3 und EU-VStVG:** § 2 Abs 3 nennt nur Staatsverträge; das EU-VStVG, ein Bundesgesetz zur Umsetzung von Unionsrecht, geht hier
+  als eigener Weg in die Rechnung ein.
 * **§ 2 Abs 3, Reichweite der Ausnahme:** „es sei denn, dass in Staatsverträgen ausdrücklich anderes bestimmt ist“ ist hier auf
   Auslieferung und Vollstreckung bezogen. Wer die Ausnahme nur auf die Vollstreckung bezieht, käme bei der Auslieferung zu einem anderen Ergebnis.
 
@@ -86,6 +100,7 @@ Für §§ 2, 14, 15, 18 wurde nur die Justiz abgefragt (§ 2: ein Treffer zur Ge
 
 ## Nicht modelliert
 
+* Die übrigen Weigerungsgründe des § 5 EU-VStVG (hier als eine Wertung), das EU-JZG (gerichtliche Entscheidungen) und die Vollstreckung selbst.
 * Der Inhalt der Verwaltungsvorschriften, die vom Inlandsgrundsatz abweichen, und der Staatsverträge; Rechtfertigungsgründe
   außerhalb des VStG; der Schuldbegriff (§ 5, siehe andere Module).
 
@@ -95,7 +110,7 @@ Für §§ 2, 14, 15, 18 wurde nur die Justiz abgefragt (§ 2: ein Treffer zur Ge
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3, 6, 12, 14, 15, 18, 19a VStG, OGH RS0108125, VwGH Ra 2023/09/0055 | `dauer_grenzen`, `vorhaft_nur_bekannt_oder_beantragt`, `inland_jedes_merkmal_genuegt`, `trunkenheit_keine_milderung`, `notstand_drei_merkmale`
+-- Modultabelle: §§ 2, 3, 6, 12, 14, 15, 18, 19a VStG, OGH RS0108125, VwGH Ra 2023/09/0055, VwGH 85/01/0172, § 5 EU-VStVG | `vstg_dauer_grenzen`, `vorhaft_nur_bekannt_oder_beantragt`, `inland_jedes_merkmal_genuegt`, `trunkenheit_keine_milderung`, `notstand_alle_merkmale`, `eu_vollstreckung_ab_70_euro`
 
 namespace AustrianLawLean.VStG.TatStrafe2
 
@@ -110,10 +125,11 @@ open AustrianLawLean.AVG.Fristen (Tag tagNr)
     * @key 10005770/p2/abs2 -/
 def imInland (gehandelt sollteHandeln erfolg : Wertung) : Wertung := oder gehandelt (oder sollteHandeln erfolg)
 
-/-- § 2 Abs 1: Strafbarkeit nach dem Tatort. `vorschrift` ist das Ergebnis einer abweichenden Verwaltungsvorschrift; ohne eine solche
-    (`none`) sind „nur die im Inland begangenen“ Übertretungen strafbar.
+/-- § 2 Abs 1: Die Schranke des Tatorts. `vorschrift` ist das Ergebnis einer abweichenden Verwaltungsvorschrift zum Tatort; ohne eine solche
+    (`none`) sind „nur die im Inland begangenen“ Übertretungen strafbar. `ja` heißt nur: Der Tatort steht der Strafe nicht entgegen; die
+    übrigen Voraussetzungen bleiben daneben.
     * @key 10005770/p2/abs1 -/
-def strafbarNachTatort (vorschrift : Option Wertung) (inland : Wertung) : Wertung :=
+def tatortSchrankeErfuellt (vorschrift : Option Wertung) (inland : Wertung) : Wertung :=
   match vorschrift with
   | some w => w
   | none => inland
@@ -123,24 +139,59 @@ theorem inland_jedes_merkmal_genuegt :
     imInland .ja .nein .nein = .ja ∧ imInland .nein .ja .nein = .ja ∧ imInland .nein .nein .ja = .ja ∧
     imInland .nein .nein .nein = .nein ∧ imInland .offen .nein .nein = .offen := by decide
 
-/-- **§ 2 Abs 1:** Ohne abweichende Vorschrift entscheidet allein der Inlandsbezug: eine Tat ohne ihn ist nicht strafbar; eine
-    Verwaltungsvorschrift kann anderes bestimmen. -/
-theorem ohne_vorschrift_nur_inland :
-    strafbarNachTatort none .nein = .nein ∧ strafbarNachTatort none .ja = .ja ∧ strafbarNachTatort (some .ja) .nein = .ja := by decide
+/-- **§ 2 Abs 1 und 2:** Ohne abweichende Vorschrift scheitert die Strafe am Tatort nur, wenn weder dort gehandelt wurde noch gehandelt
+    werden sollte noch der Erfolg eintrat; der Erfolg im Inland genügt auch bei Handeln im Ausland. -/
+theorem tatortschranke_erfolg_genuegt :
+    tatortSchrankeErfuellt none (imInland .nein .nein .nein) = .nein ∧ tatortSchrankeErfuellt none (imInland .nein .nein .ja) = .ja ∧
+    tatortSchrankeErfuellt (some .ja) .nein = .ja := by decide
 
 /-- § 2 Abs 3: Darf wegen einer Verwaltungsübertretung an einen anderen Staat ausgeliefert werden? `abweichung`: was ein Staatsvertrag
     ausdrücklich anderes bestimmt; ohne eine solche Bestimmung (`none`) nein.
     * @key 10005770/p2/abs3 -/
 def auslieferungZulaessig (abweichung : Option Wertung) : Wertung := abweichung.getD .nein
 
-/-- § 2 Abs 3: Darf eine ausländische Strafe wegen einer Verwaltungsübertretung im Inland vollstreckt werden?
-    * @key 10005770/p2/abs3 -/
-def auslandsstrafeVollstreckbar (abweichung : Option Wertung) : Wertung := abweichung.getD .nein
+/-- Eine Strafentscheidung aus einem anderen Mitgliedstaat der EU (§ 2 Z 1 EU-VStVG). -/
+structure EuEntscheidung where
+  /-- Tag, an dem die Übertretung begangen wurde. -/
+  tattag : Tag
+  /-- Rechtskräftige Geldstrafe oder Geldbuße einer Behörde, gegen die ein auch in Strafsachen zuständiges Gericht angerufen werden
+      konnte, samt Bescheinigung. -/
+  entscheidung : Wertung
+  betragCent : Nat
+  /-- Ein anderer Grund des § 5 Abs 1 bis 3 EU-VStVG, die Vollstreckung zu verweigern. -/
+  weigerungsgrund : Wertung
+  deriving DecidableEq, Repr
 
-/-- **§ 2 Abs 3:** Ohne ausdrückliche Bestimmung im Staatsvertrag weder Auslieferung noch Vollstreckung; mit ihr gilt, was er sagt. -/
+/-- Ab diesem Tag begangene Übertretungen erfasst das EU-VStVG (§ 18 Abs 1). -/
+def euVstvgAb : Tag := tagNr 2008 3 1
+
+/-- § 1 Z 1, § 5 Abs 2 Z 12 und § 18 Abs 1 EU-VStVG: Ist die Entscheidung eines anderen Mitgliedstaats in Österreich zu vollstrecken? -/
+def euVollstreckbar (e : EuEntscheidung) : Wertung :=
+  if e.tattag < euVstvgAb then .nein
+  else if e.betragCent < 7000 then .nein
+  else und e.entscheidung (nicht e.weigerungsgrund)
+
+/-- § 2 Abs 3: Darf eine ausländische Strafe wegen einer Verwaltungsübertretung im Inland vollstreckt werden? `staatsvertrag`: was ein
+    Staatsvertrag ausdrücklich anderes bestimmt; `eu`: die Entscheidung eines anderen EU-Staats (`none`: keine solche).
+    * @key 10005770/p2/abs3 -/
+def auslandsstrafeVollstreckbar (staatsvertrag : Option Wertung) (eu : Option EuEntscheidung) : Wertung :=
+  oder (staatsvertrag.getD .nein) ((eu.map euVollstreckbar).getD .nein)
+
+/-- **§ 2 Abs 3:** Ohne ausdrückliche Bestimmung im Staatsvertrag keine Auslieferung; ohne Staatsvertrag und ohne Entscheidung eines
+    EU-Staats keine Vollstreckung; ein Staatsvertrag kann beides erlauben. -/
 theorem vertrag_entscheidet_auslieferung_und_vollstreckung :
-    auslieferungZulaessig none = .nein ∧ auslandsstrafeVollstreckbar none = .nein ∧ auslandsstrafeVollstreckbar (some .ja) = .ja ∧
-    auslieferungZulaessig (some .ja) = .ja := by decide
+    auslieferungZulaessig none = .nein ∧ auslandsstrafeVollstreckbar none none = .nein ∧
+    auslandsstrafeVollstreckbar (some .ja) none = .ja ∧ auslieferungZulaessig (some .ja) = .ja := by decide
+
+/-- **EU-VStVG:** Ab 70 Euro wird die Entscheidung eines EU-Staats vollstreckt, wenn kein Weigerungsgrund vorliegt, auch ohne
+    Staatsvertrag; darunter nicht; für Taten vor dem 1. März 2008 auch nicht. -/
+theorem eu_vollstreckung_ab_70_euro :
+    auslandsstrafeVollstreckbar none (some ⟨tagNr 2026 1 1, .ja, 7000, .nein⟩) = .ja ∧
+    auslandsstrafeVollstreckbar none (some ⟨tagNr 2026 1 1, .ja, 6999, .nein⟩) = .nein ∧
+    auslandsstrafeVollstreckbar none (some ⟨tagNr 2008 2 29, .ja, 7000, .nein⟩) = .nein ∧
+    auslandsstrafeVollstreckbar none (some ⟨tagNr 2008 3 1, .ja, 7000, .nein⟩) = .ja ∧
+    auslandsstrafeVollstreckbar none (some ⟨tagNr 2026 1 1, .offen, 7000, .nein⟩) = .offen ∧
+    auslandsstrafeVollstreckbar none (some ⟨tagNr 2026 1 1, .ja, 7000, .ja⟩) = .nein := by decide
 
 /-! ## Zurechnungsfähigkeit (§ 3) -/
 
@@ -197,17 +248,21 @@ theorem trunkenheit_keine_milderung :
     * @key 10005770/p6/t1 -/
 def nichtStrafbarNach6 (notstand gebotenOderErlaubt : Wertung) : Wertung := oder notstand gebotenOderErlaubt
 
-/-- Der Notstand nach der Rechtsprechung (VwGH, im OGH-Rechtssatz RS0108125 wiedergegeben): unmittelbar drohende Gefahr für Leben, Freiheit
-    oder Vermögen, die einzig durch die an sich strafbare Handlung abgewendet werden kann. -/
-def notstandNachRsp (unmittelbareGefahr einzigerWeg : Wertung) : Wertung := und unmittelbareGefahr einzigerWeg
+/-- Der Notstand nach der Rechtsprechung (VwGH 85/01/0172, 98/02/0331): schwere unmittelbare Gefahr, die einzig durch die an sich strafbare
+    Handlung abgewendet werden kann, und eine nicht selbst verschuldete Zwangslage. -/
+def notstandNachRsp (schwereGefahr unmittelbareGefahr einzigerWeg nichtSelbstVerschuldet : Wertung) : Wertung :=
+  und schwereGefahr (und unmittelbareGefahr (und einzigerWeg nichtSelbstVerschuldet))
 
-/-- **§ 6 nach RS0108125:** Fehlt die unmittelbare Gefahr oder gibt es einen anderen Weg, ist es kein Notstand. -/
-theorem notstand_drei_merkmale :
-    notstandNachRsp .ja .ja = .ja ∧ notstandNachRsp .nein .ja = .nein ∧ notstandNachRsp .ja .nein = .nein := by decide
+/-- **§ 6 nach der Rechtsprechung:** Fehlt eines der vier Merkmale (schwere, unmittelbare Gefahr, einziger Weg, nicht selbst verschuldet),
+    ist es kein Notstand. -/
+theorem notstand_alle_merkmale :
+    notstandNachRsp .ja .ja .ja .ja = .ja ∧ notstandNachRsp .nein .ja .ja .ja = .nein ∧ notstandNachRsp .ja .nein .ja .ja = .nein ∧
+    notstandNachRsp .ja .ja .nein .ja = .nein ∧ notstandNachRsp .ja .ja .ja .nein = .nein ∧
+    notstandNachRsp .ja .ja .ja .offen = .offen := by decide
 
 /-- **§ 6:** Notstand oder gesetzliche Gebots- oder Erlaubnisnorm genügt für sich; fehlt beides, bleibt die Tat strafbar. -/
 theorem ein_grund_genuegt_6 :
-    nichtStrafbarNach6 (notstandNachRsp .ja .ja) .nein = .ja ∧ nichtStrafbarNach6 .nein .ja = .ja ∧ nichtStrafbarNach6 .nein .nein = .nein := by decide
+    nichtStrafbarNach6 (notstandNachRsp .ja .ja .ja .ja) .nein = .ja ∧ nichtStrafbarNach6 .nein .ja = .ja ∧ nichtStrafbarNach6 .nein .nein = .nein := by decide
 
 /-! ## § 12: Dauer und Ersatz -/
 
@@ -222,7 +277,7 @@ def dauerZulaessig (stunden : Nat) (erschwerung : Wertung) : Wertung :=
 
 /-- **§ 12 Abs 1, Grenzen beidseitig:** 12 Stunden, 14 Tage und 42 Tage sind noch zulässig; darüber hinaus gilt jeweils das Nächste. Ohne
     Erschwerungsgründe ist schon eine Stunde über zwei Wochen unzulässig. -/
-theorem dauer_grenzen :
+theorem vstg_dauer_grenzen :
     dauerZulaessig 11 .ja = .nein ∧ dauerZulaessig 12 .nein = .ja ∧ dauerZulaessig 336 .nein = .ja ∧ dauerZulaessig 337 .nein = .nein ∧
     dauerZulaessig 337 .ja = .ja ∧ dauerZulaessig 1008 .ja = .ja ∧ dauerZulaessig 1009 .ja = .nein ∧ dauerZulaessig 337 .offen = .offen := by
   decide
@@ -230,18 +285,22 @@ theorem dauer_grenzen :
 /-- Ab diesem Tag gilt der Betrag des § 12 Abs 2 in Euro (§ 69 Abs 10). -/
 def ab2002 : Tag := tagNr 2002 1 1
 
-/-- § 12 Abs 2: Darf nach § 11 keine Freiheitsstrafe verhängt werden, ist die neben ihr angedrohte Geldstrafe zu verhängen; ist keine
-    vorgesehen, eine Geldstrafe bis 2 180 Euro. Ergebnis: Höchstbetrag in Cent; `none` vor 2002 (frühere Fassung nicht gelesen).
+/-- § 12 Abs 2: Darf nach § 11 keine Freiheitsstrafe verhängt werden (`freiheitsstrafeUnzulaessig`), ist die neben ihr angedrohte Geldstrafe
+    zu verhängen; ist keine vorgesehen, eine Geldstrafe bis 2 180 Euro. Ergebnis: Höchstbetrag in Cent; `none`, wenn der Fall des Abs 2 nicht
+    feststeht oder vor 2002 (frühere Fassung nicht gelesen).
     * @key 10005770/p12/abs2 -/
-def ersatzHoechstbetragCent (tag : Tag) (angedrohtHoechstCent : Option Nat) : Option Nat :=
+def ersatzHoechstbetragCent (tag : Tag) (freiheitsstrafeUnzulaessig : Wertung) (angedrohtHoechstCent : Option Nat) : Option Nat :=
   if tag < ab2002 then none
-  else some (angedrohtHoechstCent.getD 218000)
+  else if freiheitsstrafeUnzulaessig = .ja then some (angedrohtHoechstCent.getD 218000) else none
 
-/-- **§ 12 Abs 2:** Ohne angedrohte Geldstrafe sind 2 180 Euro die Obergrenze; mit einer angedrohten gilt diese, auch wenn sie höher ist. -/
+/-- **§ 12 Abs 2:** Darf keine Freiheitsstrafe verhängt werden, sind ohne angedrohte Geldstrafe 2 180 Euro die Obergrenze; mit einer
+    angedrohten gilt diese, auch wenn sie höher ist. Ist die Freiheitsstrafe zulässig oder ihre Zulässigkeit offen, ergibt Abs 2 nichts. -/
 theorem ersatzgeldstrafe_hoechstens_2180 :
-    ersatzHoechstbetragCent (tagNr 2026 12 26) none = some 218000 ∧
-    ersatzHoechstbetragCent (tagNr 2026 12 26) (some 500000) = some 500000 ∧
-    ersatzHoechstbetragCent (tagNr 2001 12 31) none = none := by decide
+    ersatzHoechstbetragCent (tagNr 2026 12 26) .ja none = some 218000 ∧
+    ersatzHoechstbetragCent (tagNr 2026 12 26) .ja (some 500000) = some 500000 ∧
+    ersatzHoechstbetragCent (tagNr 2026 12 26) .nein none = none ∧
+    ersatzHoechstbetragCent (tagNr 2026 12 26) .offen none = none ∧
+    ersatzHoechstbetragCent (tagNr 2001 12 31) .ja none = none := by decide
 
 /-! ## § 14: Eintreibung -/
 
@@ -363,7 +422,7 @@ theorem vorhaft_zuerst_freiheit :
 /-- **§ 69 Abs 10 und Abs 20 Z 2:** Die gerechneten Beträge gelten ab dem 1. Jänner 2002 (§ 12 Abs 2) und ab dem 1. Jänner 2019
     (§ 14 Abs 1), jeweils schon an diesem Tag. -/
 theorem stichtage_12_und_14 :
-    ersatzHoechstbetragCent (tagNr 2002 1 1) none = some 218000 ∧ ersatzHoechstbetragCent (tagNr 2001 12 31) none = none ∧
+    ersatzHoechstbetragCent (tagNr 2002 1 1) .ja none = some 218000 ∧ ersatzHoechstbetragCent (tagNr 2001 12 31) .ja none = none ∧
     eintreibbarCent (tagNr 2019 1 1) 100 (some 100) = some 100 ∧ eintreibbarCent (tagNr 2018 12 31) 100 (some 100) = none := by decide
 
 end AustrianLawLean.VStG.TatStrafe2

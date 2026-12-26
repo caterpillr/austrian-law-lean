@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.AVG.Fristen
 
 /-!
 # Amtswegigkeit, Anzeigepflicht, Zuständigkeit, Absehen, Medieninformation (§§ 25, 26, 28, 29, 29a, 34, 34a VStG)
@@ -34,8 +35,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 26. Dezember 2026: OGH (§ 25 zwei Treffer; §§ 26, 28, 29, 29a, 34, 34a keine) und VwGH (§ 34 vier Treffer, alle alt). §§ 26 bis 29a, 34a: VwGH nicht abgefragt. VfGH und LVwG nicht abgefragt.
+Abgefragt am 26. Dezember 2026: OGH (§ 25 zwei Treffer; §§ 26, 28, 29, 29a, 34, 34a keine) und VwGH (§ 34 vier Treffer, alle alt). Gezielt beim VwGH zu § 26 (27 Treffer, nur Kopfzeilen gesehen) und § 34a (kein Treffer); §§ 28, 29: nicht abgefragt. VfGH und LVwG nicht abgefragt.
 
+* **VwGH Ra 2025/01/0221** (`ECLI:AT:VWGH:2025:RA2025010221.L01`): »Ob die Voraussetzungen des § 29a VStG zutreffen, bestimmt sich nach den Verhältnissen im Zeitpunkt der Delegierung.« Einordnung: `uebertragungErlaubt` wird zum Zeitpunkt der Übertragung beurteilt.
+* **VwGH Ra 2025/01/0221** (`ECLI:AT:VWGH:2025:RA2025010221.L02`): »läßt grundsätzlich eine wesentliche Vereinfachung und Beschleunigung des Verfahrens iSd § 29a VStG« erwarten. Einordnung: für Übertretungen im Straßenverkehr an die Wohnsitzbehörde; die Wertung `vereinfacht`.
+* **VwGH Ro 2018/02/0023** (`ECLI:AT:VWGH:2019:RO2018020023.J02`): »Die Behörde hat daher grundsätzlich ein Verwaltungsstrafverfahren einzuleiten und eine Strafe zu verhängen.« Einordnung: Amtswegigkeit (`vonAmtsWegen`).
 * **OGH RS0082082** (`ECLI:AT:OGH0002:1993:RS0082082`): »Das Verwaltungsstrafverfahren ist vom Untersuchungsgrundsatz beherrscht«. Einordnung: zu § 25 Abs 2.
 * **OGH RS0129094** (`ECLI:AT:OGH0002:2013:RS0129094`): »so bestand für den Angeklagten eine Pflicht zur Setzung von verwaltungsbehördlichen Verfahrensschritten«. Einordnung: Amtswegigkeit nach § 25 Abs 1, mit § 30 Abs 2.
 
@@ -43,8 +47,8 @@ Abgefragt am 26. Dezember 2026: OGH (§ 25 zwei Treffer; §§ 26, 28, 29, 29a, 3
 
 * **Befund:** Ohne Zuständigkeitsregel im Materiengesetz ist die Bezirksverwaltungsbehörde zuständig, in Polizeiangelegenheiten in Städten mit
   Landespolizeidirektion diese.
-* **Befund:** Eine Behörde darf bei geringem Ertrag oder unverhältnismäßigem Aufwand vorläufig nicht verfolgen; ändert sich das wesentlich, muss
-  sie einschreiten.
+* **Befund:** Die Behörde darf vorläufig absehen, wenn die Verfolgung voraussichtlich nicht möglich ist oder unverhältnismäßigen Aufwand
+  verursachte; ändert sich das wesentlich, muss sie einschreiten (`absehenErlaubt`, `mussEinschreiten`).
 
 ## Spannungen
 
@@ -59,11 +63,12 @@ Abgefragt am 26. Dezember 2026: OGH (§ 25 zwei Treffer; §§ 26, 28, 29, 29a, 3
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 25, 26, 28, 29, 29a, 34, 34a VStG | `zustaendig_bvb_oder_lpd`, `anzeigepflicht_entfaellt_nur_bei_beidem`, `uebertragung_nur_im_bundesland`, `medieninfo_verboten`
+-- Modultabelle: §§ 25, 26, 28, 29, 29a, 34, 34a VStG | `zustaendig_bvb_oder_lpd`, `anzeigebefreiung_braucht_beides`, `uebertragung_nur_im_bundesland`, `medieninfo_verboten`
 
 namespace AustrianLawLean.VStG.Zustaendigkeit25
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht)
 
 /-! ## Von Amts wegen und Anzeige (§ 25) -/
@@ -73,15 +78,15 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht)
     * @nicht-modelliert 10005770/p25/abs2: Verfahrensgrundsatz zur Berücksichtigung der Entlastung ohne eigenen Tatbestand -/
 def vonAmtsWegen (fall56 : Bool) : Bool := !fall56
 
-/-- § 25 Abs 3: Gerichte und Verwaltungsbehörden sind nicht verpflichtet anzuzeigen, wenn die Bedeutung des geschützten Rechtsgutes und die
-    Intensität seiner Beeinträchtigung gering sind (beides).
+/-- § 25 Abs 3: Gerichte und Verwaltungsbehörden sind nach diesem Absatz nicht verpflichtet anzuzeigen, wenn die Bedeutung des geschützten
+    Rechtsgutes und die Intensität seiner Beeinträchtigung gering sind (beides). `nein` heißt nur: nicht nach Abs 3.
     * @key 10005770/p25/abs3 -/
-def anzeigepflichtEntfaellt (bedeutungGering intensitaetGering : Wertung) : Wertung := und bedeutungGering intensitaetGering
+def anzeigepflichtEntfaelltNach25Abs3 (bedeutungGering intensitaetGering : Wertung) : Wertung := und bedeutungGering intensitaetGering
 
-/-- **§ 25 Abs 3:** Nur beides zusammen lässt die Anzeigepflicht entfallen. -/
-theorem anzeigepflicht_entfaellt_nur_bei_beidem :
-    anzeigepflichtEntfaellt .ja .ja = .ja ∧ anzeigepflichtEntfaellt .ja .nein = .nein ∧ anzeigepflichtEntfaellt .nein .ja = .nein ∧
-    vonAmtsWegen false = true ∧ vonAmtsWegen true = false := by decide
+/-- **§ 25 Abs 3:** Die Befreiung nach Abs 3 braucht beides. -/
+theorem anzeigebefreiung_braucht_beides :
+    anzeigepflichtEntfaelltNach25Abs3 .ja .ja = .ja ∧ anzeigepflichtEntfaelltNach25Abs3 .ja .nein = .nein ∧
+    anzeigepflichtEntfaelltNach25Abs3 .nein .ja = .nein ∧ vonAmtsWegen false = true ∧ vonAmtsWegen true = false := by decide
 
 /-! ## Zuständigkeit (§§ 26, 28, 29, 29a) -/
 
@@ -107,25 +112,28 @@ theorem zustaendig_bvb_oder_lpd :
     sachlichZustaendig false false true = .bezirksverwaltungsbehoerde ∧ sachlichZustaendig false true false = .bezirksverwaltungsbehoerde ∧
     sachlichZustaendig false true true = .landespolizeidirektion ∧ sachlichZustaendig true true true = .nachVorschrift := by decide
 
-/-- § 28: Die zuerst Kenntnis erlangende Behörde ist zuständig, solange kein Umstand nach § 27 Abs 1 die Zuständigkeit einer anderen begründet.
+/-- § 28: Die zuerst Kenntnis erlangende Behörde ist zuständig, solange kein Umstand nach § 27 Abs 1 die Zuständigkeit einer anderen
+    begründet. War die Behörde nicht zuerst in Kenntnis, sagt § 28 nichts (`offen`): sie kann nach § 27 zuständig sein.
     * @key 10005770/p28/t1 -/
 def ersteBehoerdeZustaendig (zuerstKenntnis : Bool) (andererOrtBekannt : Wertung) : Wertung :=
-  if zuerstKenntnis then nicht andererOrtBekannt else .nein
+  if zuerstKenntnis then nicht andererOrtBekannt else .offen
 
 /-- § 29 Abs 1: Örtlich zuständig für einen Mitschuldigen ist die Behörde auch dann, wenn sie es nur für das Verfahren gegen den Täter ist.
     * @key 10005770/p29/abs1 -/
 def oertlichFuerMitschuldige (selbstZustaendig zustaendigGegenTaeter : Bool) : Bool := selbstZustaendig || zustaendigGegenTaeter
 
-/-- § 29 Abs 2: Womöglich gemeinsam; die Behörde kann aus Zweckmäßigkeitsgründen trennen. Ergebnis: Besteht die Pflicht zur gemeinsamen
+/-- § 29 Abs 2: „womöglich gleichzeitig“; die Behörde kann aus Zweckmäßigkeitsgründen trennen. Ergebnis: Besteht die Pflicht zur gemeinsamen
     Durchführung?
     * @key 10005770/p29/abs2 -/
-def pflichtGemeinsam (zweckmaessigAbzusondern : Wertung) : Wertung := nicht zweckmaessigAbzusondern
+def pflichtGemeinsam (moeglich zweckmaessigAbzusondern : Wertung) : Wertung := und moeglich (nicht zweckmaessigAbzusondern)
 
-/-- **§§ 28, 29:** Die erste Behörde bleibt zuständig, bis der Ort nach § 27 bekannt ist; Trennung nur aus Zweckmäßigkeit. -/
+/-- **§§ 28, 29:** Die erste Behörde bleibt zuständig, bis der Ort nach § 27 bekannt ist; gemeinsam nur, wenn möglich und nicht zweckmäßig
+    zu trennen. -/
 theorem erste_behoerde_und_trennung :
-    ersteBehoerdeZustaendig true .nein = .ja ∧ ersteBehoerdeZustaendig true .ja = .nein ∧ ersteBehoerdeZustaendig false .nein = .nein ∧
+    ersteBehoerdeZustaendig true .nein = .ja ∧ ersteBehoerdeZustaendig true .ja = .nein ∧ ersteBehoerdeZustaendig false .nein = .offen ∧
     oertlichFuerMitschuldige false true = true ∧ oertlichFuerMitschuldige true false = true ∧ oertlichFuerMitschuldige false false = false ∧
-    pflichtGemeinsam .nein = .ja ∧ pflichtGemeinsam .ja = .nein := by decide
+    pflichtGemeinsam .ja .nein = .ja ∧ pflichtGemeinsam .ja .ja = .nein ∧ pflichtGemeinsam .nein .nein = .nein ∧
+    pflichtGemeinsam .offen .nein = .offen := by decide
 
 /-- Was übertragen wird. -/
 inductive Uebertragen where
@@ -175,21 +183,45 @@ theorem absehen_und_pflicht :
 
 /-! ## Information der Medien (§ 34a) -/
 
+/-- Seit diesem Tag gilt § 34a Abs 2 in dieser Fassung (§ 69 Abs 24). -/
+def medienAb : Tag := tagNr 2025 9 1
+
 /-- § 34a Abs 2 Satz 1: Geheimhaltung geht vor, soweit und solange sie aus den Gründen des § 6 Abs 1 IFG erforderlich und verhältnismäßig ist.
-    * @key 10005770/p34a/abs1
+    `none` vor September 2025.
     * @key 10005770/p34a/abs2/satz1
     * @nicht-modelliert 10005770/p34a/abs3: Verweis auf die Erledigung von Informationsbegehren nach § 7 IFG -/
-def geheimhaltungGeht (erforderlich verhaeltnismaessig : Wertung) : Wertung := und erforderlich verhaeltnismaessig
+def geheimhaltungGeht (tag : Tag) (erforderlich verhaeltnismaessig : Wertung) : Option Wertung :=
+  if tag < medienAb then none else some (und erforderlich verhaeltnismaessig)
 
-/-- § 34a Abs 2 Satz 2: Persönlichkeitsrechte, Unschuldsvermutung, faires Verfahren und Ermittlungszweck.
+/-- § 34a Abs 1 und 2 Satz 2: Zulässig ist die Information nur ohne Geheimhaltungsgrund und ohne Verletzung von Persönlichkeitsrechten,
+    Unschuldsvermutung, fairem Verfahren oder Ermittlungszweck. Ein `ja` setzt außerdem voraus, dass das öffentliche Interesse an sachlicher
+    Information über ein Verfahren von öffentlicher Bedeutung berücksichtigt ist (`oeffentlichesInteresse`); sonst ist es offen. `none` vor
+    September 2025.
+    * @key 10005770/p34a/abs1
     * @key 10005770/p34a/abs2/satz2 -/
-def medieninfoZulaessig (geheim verletztPersoenlichkeit verletztUnschuld verletztFairness gefaehrdetZweck : Wertung) : Wertung :=
-  und (nicht geheim) (und (nicht verletztPersoenlichkeit) (und (nicht verletztUnschuld) (und (nicht verletztFairness) (nicht gefaehrdetZweck))))
+def medieninfoZulaessig (tag : Tag) (geheim verletztPersoenlichkeit verletztUnschuld verletztFairness gefaehrdetZweck
+    oeffentlichesInteresse : Wertung) : Option Wertung :=
+  if tag < medienAb then none
+  else
+    let frei := und (nicht geheim) (und (nicht verletztPersoenlichkeit) (und (nicht verletztUnschuld)
+      (und (nicht verletztFairness) (nicht gefaehrdetZweck))))
+    some (match frei with
+      | .nein => .nein
+      | f => if oeffentlichesInteresse = .ja then f else .offen)
 
-/-- **§ 34a Abs 2:** Eine einzige Verletzung oder das Geheimhaltungsinteresse schließt die Information aus. -/
+/-- **§ 34a Abs 2:** Eine einzige Verletzung oder das Geheimhaltungsinteresse schließt die Information aus; ein `ja` braucht zudem das
+    öffentliche Interesse. -/
 theorem medieninfo_verboten :
-    medieninfoZulaessig (geheimhaltungGeht .ja .ja) .nein .nein .nein .nein = .nein ∧
-    medieninfoZulaessig (geheimhaltungGeht .ja .nein) .nein .nein .nein .nein = .ja ∧
-    medieninfoZulaessig .nein .nein .ja .nein .nein = .nein ∧ medieninfoZulaessig .nein .nein .nein .nein .ja = .nein := by decide
+    medieninfoZulaessig (tagNr 2026 1 1) ((geheimhaltungGeht (tagNr 2026 1 1) .ja .ja).getD .offen) .nein .nein .nein .nein .ja = some .nein ∧
+    medieninfoZulaessig (tagNr 2026 1 1) ((geheimhaltungGeht (tagNr 2026 1 1) .ja .nein).getD .offen) .nein .nein .nein .nein .ja = some .ja ∧
+    medieninfoZulaessig (tagNr 2026 1 1) .nein .ja .nein .nein .nein .ja = some .nein ∧
+    medieninfoZulaessig (tagNr 2026 1 1) .nein .nein .ja .nein .nein .ja = some .nein ∧
+    medieninfoZulaessig (tagNr 2026 1 1) .nein .nein .nein .ja .nein .ja = some .nein ∧
+    medieninfoZulaessig (tagNr 2026 1 1) .nein .nein .nein .nein .ja .ja = some .nein ∧
+    medieninfoZulaessig (tagNr 2026 1 1) .nein .nein .nein .nein .nein .offen = some .offen ∧
+    medieninfoZulaessig (tagNr 2026 1 1) .nein .nein .nein .nein .nein .nein = some .offen ∧
+    medieninfoZulaessig (tagNr 2025 9 1) .nein .nein .nein .nein .nein .ja = some .ja ∧
+    medieninfoZulaessig (tagNr 2025 8 31) .nein .nein .nein .nein .nein .ja = none ∧
+    geheimhaltungGeht (tagNr 2025 8 31) .ja .ja = none ∧ geheimhaltungGeht (tagNr 2025 9 1) .ja .ja = some .ja := by decide
 
 end AustrianLawLean.VStG.Zustaendigkeit25

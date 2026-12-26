@@ -1,4 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.AVG.Beweise
+import AustrianLawLean.VStG.Strafverfahren
 
 /-!
 # Rechtfertigung, Ladung, Verhandlung, Niederschrift (§§ 40 bis 44 VStG)
@@ -55,10 +57,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 26. Dezember 2026: VwGH (erste acht Treffer; § 40 206, § 41 96, § 42 39 Treffer) und OGH (§ 41 ein Treffer, sonst keine). §§ 43, 44: VwGH nicht abgefragt. Die Entscheidungen zu § 41 zählen die Säumnisfolge noch als § 41 Abs 3 (frühere Fassung).
 
 * **VwGH 2003/09/0088** (`ECLI:AT:VWGH:2006:2003090088.X03`): »ein Verwaltungsstrafverfahren überhaupt nur dann ohne Anhörung der Partei durchgeführt werden darf, wenn dies unter Zustellung zu eigenen Handen vorher angedroht worden ist«. Einordnung: `ohneAnhoerung` auch bei der Aufforderung.
+* **VwGH 82/02/0241** (`ECLI:AT:VWGH:1983:1982020241.X03`): »Erlässt eine Behörde einen zweiten Ladungsbescheid (für einen anderen Termin), so bringt sie damit zum Ausdruck«, dass sie von der Säumnisfolge nicht Gebrauch machen will (zur früheren § 41 Abs 3). Einordnung: `ohneAnhoerung` ist eine Befugnis, keine Pflicht.
 * **VwGH 2008/02/0088** (`ECLI:AT:VWGH:2011:2008020088.X01`): »die bloß telefonische Ladung entspricht nicht den gesetzlichen Vorschriften«. Einordnung: Schriftlichkeit der Ladung; das Modell prüft nur den Inhalt.
 
 ## Befunde
 
+* **Befund:** Die Rechtfertigungsgelegenheit des § 40 gehört zum ordentlichen Verfahren; Straf-, Anonym- und Organstrafverfügung ergehen ohne
+  Anhörung (`rechtfertigung_nur_ordentlich`).
 * **Befund:** Ohne Anhörung darf nur entschieden werden, wenn das angedroht wurde, die Ladung oder Aufforderung zu eigenen Handen zugestellt
   wurde und das Ausbleiben nicht gerechtfertigt ist.
 * **Befund:** Die Niederschrift darf nur nach ungerechtfertigtem Ausbleiben oder nach vollem Geständnis ohne weitere Beweise entfallen.
@@ -70,6 +75,11 @@ Abgefragt am 26. Dezember 2026: VwGH (erste acht Treffer; § 40 206, § 41 96, �
 * **§ 42 Abs 1 Z 2 und § 41 Abs 2, „zu eigenen Handen“:** Für die Ladung nennt § 41 Abs 2 die Zustellung zu eigenen Handen als Voraussetzung
   der Säumnisfolge. Für die Aufforderung ordnet § 42 Abs 2 die Zustellung zu eigenen Handen an; das Modell verlangt sie auch dort.
 
+## Verhältnis zu § 45 Abs 3 AVG
+
+§ 43 Abs 2 regelt nur den Fall nach einer Verhandlung mit Teilnahme. Außerhalb sagt er nichts; über § 24 VStG gilt § 45 Abs 3 AVG
+(`AVG.Beweise.gehoerGewahrt`), der Kenntnis und Stellungnahme zum Ergebnis der Beweisaufnahme verlangt.
+
 ## Nicht modelliert
 
 * § 19 AVG (Ladung im Einzelnen), die Vernehmung durch die Gemeinde, § 44a (Spruch), § 45 (Einstellung), die Verkündung.
@@ -77,18 +87,21 @@ Abgefragt am 26. Dezember 2026: VwGH (erste acht Treffer; § 40 206, § 41 96, �
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 40, 41, 42, 43, 44 VStG, VwGH 2003/09/0088 | `rechtfertigung_vor_bestrafung`, `ohne_anhoerung_nur_mit_androhung`, `parteiengehoer_nach_verhandlung`, `niederschrift_entfaellt_nur_zweimal`
+-- Modultabelle: §§ 40, 41, 42, 43, 44 VStG, VwGH 2003/09/0088 | `rechtfertigung_nur_ordentlich`, `ohne_anhoerung_nur_mit_androhung`, `parteiengehoer_nach_verhandlung`, `niederschrift_entfaellt_nur_zweimal`
 
 namespace AustrianLawLean.VStG.Rechtfertigung40
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.VStG.Strafverfahren (Verfahrensart)
+open AustrianLawLean.AVG.Beweise (gehoerGewahrt)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht)
 
 /-! ## Gelegenheit zur Rechtfertigung (§ 40) -/
 
-/-- § 40 Abs 1: Sieht die Behörde nicht schon nach § 45 von der Verfolgung ab, muss sie Gelegenheit zur Rechtfertigung geben.
+/-- § 40 Abs 1: Muss die Behörde im ordentlichen Verfahren Gelegenheit zur Rechtfertigung geben? Nein, wenn sie schon nach § 45 von der
+    Verfolgung absieht; die abgekürzten Verfahren (§§ 47, 49a, 50) kommen ohne aus.
     * @key 10005770/p40/abs1 -/
-def muessenGelegenheitGeben (abgesehenNach45 : Bool) : Bool := !abgesehenNach45
+def muessenGelegenheitGeben (art : Verfahrensart) (abgesehenNach45 : Bool) : Bool := decide (art = .ordentlich) && !abgesehenNach45
 
 /-- Wie die Behörde dazu auffordert (§ 40 Abs 2 Satz 1). -/
 inductive Weg where
@@ -97,18 +110,17 @@ inductive Weg where
   | aufforderung
   deriving DecidableEq, Repr
 
-/-- § 40 Abs 2 Satz 2: Hinweis auf den Verteidiger bei jedem Weg.
-    * @key 10005770/p40/abs2 -/
-def verteidigerHinweisNoetig (_ : Weg) : Bool := true
-
 /-- § 40 Abs 3: Vernehmung durch die Gemeinde möglich, wenn sich der Beschuldigte nicht am Sitz der Behörde aufhält.
     * @key 10005770/p40/abs3 -/
 def gemeindeVernehmungErlaubt (amSitzDerBehoerde : Bool) : Bool := !amSitzDerBehoerde
 
-/-- **§ 40:** Die Rechtfertigung ist Pflicht vor der Bestrafung; die Gemeinde kommt nur bei Abwesenheit vom Sitz in Betracht. -/
-theorem rechtfertigung_vor_bestrafung :
-    muessenGelegenheitGeben false = true ∧ muessenGelegenheitGeben true = false ∧ verteidigerHinweisNoetig .ladung = true ∧
-    gemeindeVernehmungErlaubt true = false ∧ gemeindeVernehmungErlaubt false = true := by decide
+/-- **§ 40 Abs 1 mit §§ 47, 49a, 50:** Die Pflicht besteht genau im ordentlichen Verfahren ohne Absehen. -/
+theorem rechtfertigung_nur_ordentlich (art : Verfahrensart) (a : Bool) :
+    muessenGelegenheitGeben art a = true ↔ art = .ordentlich ∧ a = false := by
+  cases art <;> cases a <;> simp [muessenGelegenheitGeben]
+
+/-- **§ 40 Abs 3:** Die Gemeinde kommt nur bei Abwesenheit vom Sitz der Behörde in Betracht. -/
+theorem gemeinde_nur_auswaerts : gemeindeVernehmungErlaubt true = false ∧ gemeindeVernehmungErlaubt false = true := by decide
 
 /-! ## Ladung und Aufforderung (§§ 41, 42) -/
 
@@ -119,11 +131,15 @@ structure Inhalt where
   /-- Aufforderung zum Vorbringen von Tatsachen und Beweismitteln. -/
   beweisaufforderung : Bool
   androhung : Bool
+  /-- Hinweis auf das Recht, zur Vernehmung einen Verteidiger beizuziehen (§ 40 Abs 2 Satz 2). -/
+  verteidigerHinweis : Bool
   deriving DecidableEq, Repr
 
-/-- § 41 Abs 1: Pflichtinhalt der Ladung (ohne Androhung, die Abs 2 freistellt).
-    * @key 10005770/p41/abs1 -/
-def ladungVollstaendig (i : Inhalt) : Bool := i.tatBezeichnung && i.verwaltungsvorschrift && i.beweisaufforderung
+/-- § 41 Abs 1 mit § 40 Abs 2 Satz 2: Pflichtinhalt der Ladung (ohne Androhung, die Abs 2 freistellt).
+    * @key 10005770/p41/abs1
+    * @key 10005770/p40/abs2 -/
+def ladungVollstaendig (i : Inhalt) : Bool :=
+  i.tatBezeichnung && i.verwaltungsvorschrift && i.beweisaufforderung && i.verteidigerHinweis
 
 /-- § 42 Abs 1: Pflichtinhalt der Aufforderung zur Rechtfertigung samt Androhung.
     * @key 10005770/p42/abs1/satz1
@@ -151,26 +167,42 @@ theorem ohne_anhoerung_nur_mit_androhung :
     * @key 10005770/p43/abs1 -/
 def muendlicheVerhandlungPflicht (geladenOderVorgefuehrt vorErkennender : Bool) : Bool := geladenOderVorgefuehrt && vorErkennender
 
-/-- § 43 Abs 2: Vor dem Straferkenntnis Gelegenheit zur Äußerung zu späteren Erhebungen, wenn der Bescheid nicht sofort erging, der Beschuldigte
-    teilgenommen und nicht verzichtet hat und die Ergebnisse berücksichtigt werden sollen.
+/-- § 43 Abs 2: Ordnet dieser Absatz vor dem Straferkenntnis Gelegenheit zur Äußerung zu späteren Erhebungen an? Ja, wenn der Bescheid nicht
+    sofort erging, der Beschuldigte teilgenommen und nicht verzichtet hat und die Ergebnisse berücksichtigt werden sollen. `false` heißt nicht,
+    dass keine Gelegenheit geschuldet ist (§ 45 Abs 3 AVG).
     * @key 10005770/p43/abs2 -/
-def aeusserungsgelegenheitPflicht (sofortVerkuendet teilgenommen verzichtet spaetereErhebungenVerwertet : Bool) : Bool :=
+def aeusserungsgelegenheitNach43Abs2 (sofortVerkuendet teilgenommen verzichtet spaetereErhebungenVerwertet : Bool) : Bool :=
   !sofortVerkuendet && teilgenommen && !verzichtet && spaetereErhebungenVerwertet
 
 /-- **§ 43 Abs 2:** Alle vier Umstände müssen zusammenkommen. -/
 theorem parteiengehoer_nach_verhandlung :
-    aeusserungsgelegenheitPflicht false true false true = true ∧ aeusserungsgelegenheitPflicht true true false true = false ∧
-    aeusserungsgelegenheitPflicht false false false true = false ∧ aeusserungsgelegenheitPflicht false true true true = false ∧
-    aeusserungsgelegenheitPflicht false true false false = false ∧ muendlicheVerhandlungPflicht true true = true := by decide
+    aeusserungsgelegenheitNach43Abs2 false true false true = true ∧ aeusserungsgelegenheitNach43Abs2 true true false true = false ∧
+    aeusserungsgelegenheitNach43Abs2 false false false true = false ∧ aeusserungsgelegenheitNach43Abs2 false true true true = false ∧
+    aeusserungsgelegenheitNach43Abs2 false true false false = false ∧ muendlicheVerhandlungPflicht true true = true := by decide
 
-/-- § 43 Abs 3 und 4: Vertrauensperson nur, wenn an der Sache nicht beteiligt; der Verteidiger darf ergänzend fragen, aber während der
-    Vernehmung keine Beratung zu einzelnen Fragen.
-    * @key 10005770/p43/abs3
-    * @key 10005770/p43/abs4/satz1
-    * @key 10005770/p43/abs4/satz2 -/
+/-- **§ 43 Abs 2 und § 45 Abs 3 AVG:** Wer nicht teilgenommen hat, fällt nicht unter § 43 Abs 2; ohne Gelegenheit zur Stellungnahme ist das
+    Gehör nach § 45 Abs 3 AVG dennoch nicht gewahrt. -/
+theorem ohne_teilnahme_gilt_avg :
+    aeusserungsgelegenheitNach43Abs2 false false false true = false ∧ gehoerGewahrt false true = false := by decide
+
+/-- § 43 Abs 3: Vertrauensperson nur, wenn an der Sache nicht beteiligt.
+    * @key 10005770/p43/abs3 -/
 def vertrauenspersonZulaessig (anSacheBeteiligt : Bool) : Bool := !anSacheBeteiligt
 
-/-- § 43 Abs 4 Satz 2: Darf der Verteidiger während der Vernehmung zu einzelnen Fragen beraten? -/
+/-- Wann der beigezogene Verteidiger sich meldet. -/
+inductive Zeitpunkt43 where
+  | nachAbschluss
+  | nachThematischemAbschnitt
+  | waehrendEinerFrage
+  deriving DecidableEq, Repr
+
+/-- § 43 Abs 4 Satz 1: Darf der Verteidiger ergänzende Fragen an den Beschuldigten richten oder Erklärungen abgeben?
+    * @key 10005770/p43/abs4/satz1 -/
+def ergaenzendeFrageZulaessig (verteidigerBeigezogen : Bool) (zeitpunkt : Zeitpunkt43) : Bool :=
+  verteidigerBeigezogen && decide (zeitpunkt ≠ .waehrendEinerFrage)
+
+/-- § 43 Abs 4 Satz 2: Darf sich der Beschuldigte während der Vernehmung mit dem Verteidiger über die Antwort auf eine einzelne Frage beraten?
+    * @key 10005770/p43/abs4/satz2 -/
 def beratungBeiFrageZulaessig (waehrendFrage : Bool) : Bool := !waehrendFrage
 
 /-! ## Niederschrift (§ 44) -/
@@ -221,10 +253,16 @@ theorem niederschrift_entfaellt_nur_zweimal :
 
 /-- **§§ 41, 42:** Jede Angabe gehört zum Pflichtinhalt; die Aufforderung braucht dazu die Androhung. -/
 theorem ladung_und_aufforderung_inhalt :
-    ladungVollstaendig ⟨true, true, true, false⟩ = true ∧ ladungVollstaendig ⟨false, true, true, true⟩ = false ∧
-    ladungVollstaendig ⟨true, false, true, true⟩ = false ∧ ladungVollstaendig ⟨true, true, false, true⟩ = false ∧
-    aufforderungVollstaendig ⟨true, true, true, true⟩ = true ∧ aufforderungVollstaendig ⟨true, true, true, false⟩ = false ∧
-    aufforderungVollstaendig ⟨false, true, true, true⟩ = false := by decide
+    ladungVollstaendig ⟨true, true, true, false, true⟩ = true ∧ ladungVollstaendig ⟨false, true, true, true, true⟩ = false ∧
+    ladungVollstaendig ⟨true, false, true, true, true⟩ = false ∧ ladungVollstaendig ⟨true, true, false, true, true⟩ = false ∧
+    ladungVollstaendig ⟨true, true, true, true, false⟩ = false ∧ aufforderungVollstaendig ⟨true, true, true, true, true⟩ = true ∧
+    aufforderungVollstaendig ⟨true, true, true, false, true⟩ = false ∧ aufforderungVollstaendig ⟨false, true, true, true, true⟩ = false := by decide
+
+/-- **§ 43 Abs 4 Satz 1:** Ergänzende Fragen nach Abschluss oder nach Abschnitten, nicht während einer Frage, und nur mit beigezogenem
+    Verteidiger. -/
+theorem ergaenzende_fragen_des_verteidigers :
+    ergaenzendeFrageZulaessig true .nachAbschluss = true ∧ ergaenzendeFrageZulaessig true .nachThematischemAbschnitt = true ∧
+    ergaenzendeFrageZulaessig true .waehrendEinerFrage = false ∧ ergaenzendeFrageZulaessig false .nachAbschluss = false := by decide
 
 /-- **§ 43 Abs 1, 3 und 4:** Verhandlungspflicht nur bei Ladung vor der erkennenden Behörde; Beteiligte sind als Vertrauensperson
     ausgeschlossen; keine Beratung zu einzelnen Fragen. -/

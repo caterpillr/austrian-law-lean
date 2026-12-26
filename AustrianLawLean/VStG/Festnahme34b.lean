@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.PersFrBVG.Festnahme
+import AustrianLawLean.AVG.Fristen
 
 /-!
 # Identitätsfeststellung, Festnahme, Rechtsbelehrung und Zwang (§§ 34b, 35, 36, 36a, 39a VStG)
@@ -8,6 +9,9 @@ Fassung: RIS, geltende Fassung am 26. Dezember 2026, CC BY 4.0, VStG (Gesetzesnu
 (`NOR40206148`), § 36 (`NOR40261211`), § 36a (`NOR40205667`), § 39a (`NOR40205668`). § 34b und § 39a seit 1. Jänner 2019 (§ 69 Abs 20 Z 2);
 § 36 Abs 1, 3 und 4 und § 36a in der Fassung von BGBl. I Nr. 57/2018, § 36 Abs 1 Satz 3 in der von BGBl. I Nr. 34/2024 (§ 69 Abs 23).
 Gerechnet wird die geltende Fassung; frühere Fassungen sind nicht gelesen.
+
+Verweisnorm: Aus § 53c (`NOR40205671`) werden nur Abs 4 und 5 herangezogen
+(Verweis des § 36 Abs 4); die übrigen Stellen des § 53c sind hier nicht zugeordnet.
 
 Zitate:
 * **§ 34b Satz 1 VStG:** „Die Organe des öffentlichen Sicherheitsdienstes sind zur Feststellung der Identität einer Person ermächtigt, wenn diese auf frischer Tat betreten oder unmittelbar danach entweder glaubwürdig der Tatbegehung beschuldigt oder mit Gegenständen betreten wird, die auf ihre Beteiligung an der Tat hinweisen.“
@@ -26,6 +30,9 @@ Zitate:
 * **§ 36 Abs 3 Satz 3 VStG:** „Bestehen gegen eine Verständigung durch den Festgenommenen selbst Bedenken, so hat die Behörde die Verständigung vorzunehmen.“
 * **§ 36 Abs 4 Satz 1 VStG:** „Der Angehaltene darf von Angehörigen (§ 36a AVG), von seinem Verteidiger sowie von den konsularischen Vertretern seines Heimatstaates besucht werden.“
 * **§ 36 Abs 4 Satz 2 VStG:** „Für den Brief- und Besuchsverkehr gilt § 53c Abs. 3 bis 5 sinngemäß.“
+* **§ 53c Abs 4 VStG:** „Häftlinge dürfen innerhalb der Amtsstunden Besuche empfangen, soweit dies unter Berücksichtigung der erforderlichen Überwachung ohne Gefährdung der Sicherheit und Ordnung sowie ohne Beeinträchtigung des Dienstbetriebes möglich ist.“
+* **§ 53c Abs 5 Satz 1 VStG:** „Der Brief- und Besuchsverkehr von Häftlingen mit inländischen Behörden und Rechtsbeiständen sowie mit Organen, die durch für Österreich verbindliche internationale Übereinkommen zum Schutz der Menschenrechte eingerichtet sind, darf weder beschränkt noch inhaltlich überwacht werden.“
+* **§ 53c Abs 5 Satz 2 VStG:** „Das gleiche gilt für den Verkehr ausländischer Häftlinge mit konsularischen Vertretern ihres Heimatstaates.“
 * **§ 36a Satz 1 VStG:** „Der Beschuldigte ist sogleich oder unmittelbar nach seiner Festnahme schriftlich in einer für ihn verständlichen Sprache über die Gründe seiner Festnahme und die gegen ihn erhobenen Anschuldigungen, über sein Recht auf Akteneinsicht, über sonstige wesentliche Rechte im Verfahren (§ 33 Abs. 2, § 36 Abs. 1 letzter Satz, Abs. 3 erster und zweiter Satz) und darüber zu informieren, dass er berechtigt ist, Zugang zu dringender medizinischer Versorgung zu erhalten.“
 * **§ 36a Satz 2 VStG:** „Ist die schriftliche Belehrung in einer Sprache, die der Beschuldigte versteht, nicht verfügbar, so ist er mündlich unter Beiziehung eines Dolmetschers zu belehren und die schriftliche Übersetzung ist ihm nachzureichen.“
 * **§ 36a Satz 3 VStG:** „Der Umstand der Belehrung ist schriftlich festzuhalten.“
@@ -58,14 +65,21 @@ Die 24 Stunden des § 36 Abs 1 Satz 4 sind die des Art 4 Abs 5 PersFrBVG; das Mo
 
 * **Befund:** Die Festnahme braucht eine Betretung auf frischer Tat und einen der drei Gründe (unbekannt und nicht feststellbar, Fluchtverdacht,
   Fortsetzen trotz Abmahnung); der Verdacht allein genügt nicht.
-* **Befund:** Nach 24 Stunden ist die Anhaltung jedenfalls zu lang; fällt der Grund vorher weg, ist sofort freizulassen.
+* **Befund:** Nach 24 Stunden ist die Anhaltung jedenfalls zu lang; fällt der Grund vorher weg, ist sofort freizulassen; die Übergabe an die
+  Behörde darf nicht aufgeschoben werden (`anhaltung`, `uebergabe_ohne_aufschub`).
+* **Befund:** Besuche stehen nach § 36 Abs 4 und § 53c Abs 4 unter Bedingungen (Amtsstunden, Sicherheit, Dienstbetrieb); wegen der Rolle
+  allein wird niemand abgewiesen (`besuch_nach_bedingungen`).
 
 ## Spannungen
 
-**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+### Schriftliche Belehrung erst bei der Behörde
+**Art:** Höchstgericht
 
-* **Belehrung durch wen:** Der Wortlaut des § 36a („sogleich oder unmittelbar nach seiner Festnahme“) nennt keine Stelle. Der VwGH sieht die
-  schriftliche Belehrung erst bei der Behörde (Ra 2025/01/0061); für die Organe bleibt die mündliche Unterrichtung.
+**Wortlaut:** § 36a Satz 1 VStG: „Der Beschuldigte ist sogleich oder unmittelbar nach seiner Festnahme schriftlich in einer für ihn verständlichen Sprache über die Gründe seiner Festnahme und die gegen ihn erhobenen Anschuldigungen, über sein Recht auf Akteneinsicht, über sonstige wesentliche Rechte im Verfahren (§ 33 Abs. 2, § 36 Abs. 1 letzter Satz, Abs. 3 erster und zweiter Satz) und darüber zu informieren, dass er berechtigt ist, Zugang zu dringender medizinischer Versorgung zu erhalten.“ (`NOR40205667`)
+
+**Rechtsprechung:** VwGH Ra 2025/01/0061 (`ECLI:AT:VWGH:2026:RA2025010061.L03`): »Die Pflicht zur schriftlichen Rechtsbelehrung gegenüber den Beschuldigten gemäß § 36a VStG trifft erst die Behörde«
+
+**Modell:** `schriftlicheBelehrungPflicht` verlangt die schriftliche Belehrung erst von der handelnden Behörde nach ihrer ersten Verfolgungshandlung; die Organe unterrichten mindestens mündlich.
 
 ## Annahmen
 
@@ -79,27 +93,41 @@ Die 24 Stunden des § 36 Abs 1 Satz 4 sind die des Art 4 Abs 5 PersFrBVG; das Mo
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 34b, 35, 36, 36a, 39a VStG, VwGH Ra 2015/03/0076, Ra 2025/01/0061 | `festnahme_braucht_frische_tat`, `drei_haftgruende`, `anhaltung_24_stunden`, `belehrung_erst_bei_der_behoerde`
+-- Modultabelle: §§ 34b, 35, 36, 36a, 39a VStG, VwGH Ra 2015/03/0076, Ra 2025/01/0061 | `festnahme_braucht_frische_tat`, `drei_haftgruende`, `anhaltung_24_stunden`, `belehrung_erst_bei_der_behoerde`, `besuch_nach_bedingungen`
 
 namespace AustrianLawLean.VStG.Festnahme34b
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht)
 open AustrianLawLean.PersFrBVG.Festnahme (Stundenfrist anhaltungVerwaltungsuebertretung)
+open AustrianLawLean.AVG.Fristen (Tag tagNr)
 
 /-! ## Identitätsfeststellung (§ 34b) -/
 
+/-- Seit diesem Tag gelten §§ 34b und 39a (§ 69 Abs 20 Z 2). -/
+def identitaetAb : Tag := tagNr 2019 1 1
+
 /-- § 34b Satz 1: Organe des öffentlichen Sicherheitsdienstes dürfen die Identität feststellen, wenn die Person auf frischer Tat betreten wird,
     oder unmittelbar danach glaubwürdig beschuldigt wird oder mit Gegenständen betreten wird, die auf ihre Beteiligung hinweisen.
+    `andereErmaechtigung`: ein anderes Gesetz (etwa das SPG) erlaubt die Feststellung. `none` vor 2019.
     * @key 10005770/p34b/t1/satz1
     * @nicht-modelliert 10005770/p34b/t1/satz2: Verweis auf § 35 Abs 2 und 3 SPG, dort geregelt -/
-def identitaetsfeststellungErlaubt (organOeffSicherheit : Bool) (frischeTat unmittelbarDanach beschuldigtGlaubwuerdig mitGegenstaenden : Wertung) : Wertung :=
-  if organOeffSicherheit then oder frischeTat (und unmittelbarDanach (oder beschuldigtGlaubwuerdig mitGegenstaenden)) else .nein
+def identitaetsfeststellungErlaubt (tag : Tag) (organOeffSicherheit : Bool)
+    (frischeTat unmittelbarDanach beschuldigtGlaubwuerdig mitGegenstaenden andereErmaechtigung : Wertung) : Option Wertung :=
+  if tag < identitaetAb then none
+  else some (oder andereErmaechtigung
+    (if organOeffSicherheit then oder frischeTat (und unmittelbarDanach (oder beschuldigtGlaubwuerdig mitGegenstaenden)) else .nein))
 
-/-- **§ 34b:** Unmittelbar danach genügt nur mit Beschuldigung oder Gegenständen; ein bloßer Verdacht Tage später nicht. -/
+/-- **§ 34b:** Unmittelbar danach genügt nur mit Beschuldigung oder Gegenständen; ein bloßer Verdacht Tage später nicht; ein anderes
+    Gesetz kann es dennoch erlauben. -/
 theorem identitaet_unmittelbar_danach :
-    identitaetsfeststellungErlaubt true .nein .ja .ja .nein = .ja ∧ identitaetsfeststellungErlaubt true .nein .ja .nein .nein = .nein ∧
-    identitaetsfeststellungErlaubt true .nein .nein .ja .ja = .nein ∧ identitaetsfeststellungErlaubt false .ja .ja .ja .ja = .nein := by decide
+    identitaetsfeststellungErlaubt (tagNr 2026 1 1) true .nein .ja .ja .nein .nein = some .ja ∧
+    identitaetsfeststellungErlaubt (tagNr 2026 1 1) true .nein .ja .nein .nein .nein = some .nein ∧
+    identitaetsfeststellungErlaubt (tagNr 2026 1 1) true .nein .nein .ja .ja .nein = some .nein ∧
+    identitaetsfeststellungErlaubt (tagNr 2026 1 1) false .ja .ja .ja .ja .nein = some .nein ∧
+    identitaetsfeststellungErlaubt (tagNr 2026 1 1) false .nein .nein .nein .nein .ja = some .ja ∧
+    identitaetsfeststellungErlaubt (tagNr 2019 1 1) true .ja .nein .nein .nein .nein = some .ja ∧
+    identitaetsfeststellungErlaubt (tagNr 2018 12 31) true .ja .nein .nein .nein .nein = none := by decide
 
 /-! ## Festnahme (§ 35) -/
 
@@ -121,6 +149,8 @@ structure Betretung where
   fluchtverdacht : Wertung
   /-- Z 3: verharrt trotz Abmahnung oder sucht die Handlung zu wiederholen. -/
   trotzAbmahnung : Wertung
+  /-- Ein gesetzlich besonders geregelter Fall erlaubt die Festnahme („außer den gesetzlich besonders geregelten Fällen“). -/
+  besondererFall : Wertung
   deriving DecidableEq, Repr
 
 /-- § 35 Z 1: unbekannt, ohne Ausweis und auch sonst nicht sofort feststellbar (alle drei).
@@ -132,26 +162,30 @@ def haftgrund1 (b : Betretung) : Wertung := und b.unbekannt (und b.keinAusweis b
     * @key 10005770/p35/z3 -/
 def haftgrund (b : Betretung) : Wertung := oder (haftgrund1 b) (oder b.fluchtverdacht b.trotzAbmahnung)
 
-/-- § 35: Dürfen die Organe festnehmen (außer in den gesetzlich besonders geregelten Fällen)?
+/-- § 35: Dürfen die Organe festnehmen? Ein gesetzlich besonders geregelter Fall (`besondererFall`) erlaubt es auch ohne § 35.
     * @key 10005770/p35/t1/satz1 -/
 def festnahmeErlaubt (b : Betretung) : Wertung :=
-  if b.organOeffSicherheit then und b.frischeTat (und b.zweckVorfuehrung (haftgrund b)) else .nein
+  oder b.besondererFall (if b.organOeffSicherheit then und b.frischeTat (und b.zweckVorfuehrung (haftgrund b)) else .nein)
 
-/-- **§ 35:** Ohne Betretung auf frischer Tat ist die Festnahme nicht erlaubt, gleich welcher Haftgrund vorliegt. -/
-theorem festnahme_braucht_frische_tat (b : Betretung) (h : b.frischeTat = .nein) : festnahmeErlaubt b = .nein := by
+/-- **§ 35:** Ohne Betretung auf frischer Tat und ohne besonders geregelten Fall ist die Festnahme nicht erlaubt, gleich welcher Haftgrund
+    vorliegt. -/
+theorem festnahme_braucht_frische_tat (b : Betretung) (h : b.frischeTat = .nein) (hb : b.besondererFall = .nein) :
+    festnahmeErlaubt b = .nein := by
   unfold festnahmeErlaubt
-  rw [h]
+  rw [h, hb]
   split <;> cases und b.zweckVorfuehrung (haftgrund b) <;> rfl
 
-/-- **§ 35 Z 1 bis 3:** Jeder der drei Gründe genügt; bei Z 1 müssen alle drei Merkmale zusammenkommen. -/
+/-- **§ 35 Z 1 bis 3:** Jeder der drei Gründe genügt; bei Z 1 müssen alle drei Merkmale zusammenkommen; ein besonderer Fall trägt für sich. -/
 theorem drei_haftgruende :
-    festnahmeErlaubt ⟨true, .ja, .ja, .ja, .ja, .ja, .nein, .nein⟩ = .ja ∧
-    festnahmeErlaubt ⟨true, .ja, .ja, .ja, .nein, .ja, .nein, .nein⟩ = .nein ∧
-    festnahmeErlaubt ⟨true, .ja, .ja, .nein, .nein, .nein, .ja, .nein⟩ = .ja ∧
-    festnahmeErlaubt ⟨true, .ja, .ja, .nein, .nein, .nein, .nein, .ja⟩ = .ja ∧
-    festnahmeErlaubt ⟨true, .ja, .ja, .nein, .nein, .nein, .nein, .nein⟩ = .nein ∧
-    festnahmeErlaubt ⟨true, .ja, .nein, .nein, .nein, .nein, .ja, .nein⟩ = .nein ∧
-    festnahmeErlaubt ⟨false, .ja, .ja, .nein, .nein, .nein, .ja, .nein⟩ = .nein := by decide
+    festnahmeErlaubt ⟨true, .ja, .ja, .ja, .ja, .ja, .nein, .nein, .nein⟩ = .ja ∧
+    festnahmeErlaubt ⟨true, .ja, .ja, .ja, .nein, .ja, .nein, .nein, .nein⟩ = .nein ∧
+    festnahmeErlaubt ⟨true, .ja, .ja, .nein, .nein, .nein, .ja, .nein, .nein⟩ = .ja ∧
+    festnahmeErlaubt ⟨true, .ja, .ja, .nein, .nein, .nein, .nein, .ja, .nein⟩ = .ja ∧
+    festnahmeErlaubt ⟨true, .ja, .ja, .nein, .nein, .nein, .nein, .nein, .nein⟩ = .nein ∧
+    festnahmeErlaubt ⟨true, .ja, .nein, .nein, .nein, .nein, .ja, .nein, .nein⟩ = .nein ∧
+    festnahmeErlaubt ⟨false, .ja, .ja, .nein, .nein, .nein, .ja, .nein, .nein⟩ = .nein ∧
+    festnahmeErlaubt ⟨false, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .ja⟩ = .ja ∧
+    festnahmeErlaubt ⟨true, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .offen⟩ = .offen := by decide
 
 /-! ## Nach der Festnahme (§ 36) -/
 
@@ -161,28 +195,41 @@ inductive Anhalten where
   | uebergeben
   /-- Freizulassen: der Grund der Festnahme ist vorher weggefallen. -/
   | freilassen
+  /-- Die Übergabe wird ohne Grund aufgeschoben: entgegen „unverzüglich“. -/
+  | verzoegert
   /-- Die 24 Stunden sind überschritten: die Anhaltung ist unzulässig. -/
   | zuLang
-  /-- Ob der Grund weggefallen ist, ist offen. -/
+  /-- Ob der Grund weggefallen ist oder ob aufgeschoben wird, ist offen, oder die Zeiten passen nicht. -/
   | offen
   deriving DecidableEq, Repr
 
-/-- § 36 Abs 1 Satz 1 und 4: `beginn` und `jetzt` in Minuten. Die 24 Stunden gelten immer.
+/-- § 36 Abs 1 Satz 1 und 4: `beginn` und `jetzt` in Minuten; `aufschubOhneGrund`: die Übergabe wird aufgeschoben, obwohl sie möglich wäre.
+    Die 24 Stunden gelten immer.
     * @key 10005770/p36/abs1/satz1
     * @key 10005770/p36/abs1/satz4 -/
-def anhaltung (beginn jetzt : Nat) (grundWeggefallen : Wertung) : Anhalten :=
-  if anhaltungVerwaltungsuebertretung.haeltMin beginn jetzt then
+def anhaltung (beginn jetzt : Nat) (grundWeggefallen aufschubOhneGrund : Wertung) : Anhalten :=
+  if jetzt < beginn then .offen
+  else if anhaltungVerwaltungsuebertretung.haeltMin beginn jetzt then
     match grundWeggefallen with
     | .ja => .freilassen
-    | .nein => .uebergeben
+    | .nein => match aufschubOhneGrund with
+      | .nein => .uebergeben
+      | .ja => .verzoegert
+      | .offen => .offen
     | .offen => .offen
   else .zuLang
 
 /-- **§ 36 Abs 1 Satz 4:** Genau 24 Stunden sind noch zulässig, eine Minute länger nicht, auch wenn der Grund noch besteht. -/
 theorem anhaltung_24_stunden (b : Nat) :
-    anhaltung b (b + 1440) .nein = .uebergeben ∧ anhaltung b (b + 1441) .nein = .zuLang ∧ anhaltung b (b + 60) .ja = .freilassen := by
+    anhaltung b (b + 1440) .nein .nein = .uebergeben ∧ anhaltung b (b + 1441) .nein .nein = .zuLang ∧
+    anhaltung b (b + 60) .ja .nein = .freilassen := by
   unfold anhaltung
   refine ⟨?_, ?_, ?_⟩ <;> simp [Stundenfrist.haeltMin, anhaltungVerwaltungsuebertretung]
+
+/-- **§ 36 Abs 1 Satz 1:** „unverzüglich“: Ein Aufschub ohne Grund ist auch innerhalb der 24 Stunden nicht gedeckt. -/
+theorem uebergabe_ohne_aufschub :
+    anhaltung 0 60 .nein .ja = .verzoegert ∧ anhaltung 0 60 .nein .offen = .offen ∧ anhaltung 100 40 .nein .nein = .offen ∧
+    anhaltung 0 60 .ja .ja = .freilassen ∧ anhaltung 100 100 .nein .nein = .uebergeben := by decide
 
 /-- § 36 Abs 1 Satz 2 und 3: Die Behörde vernimmt unverzüglich. Hat der Angehaltene einen Verteidiger beansprucht, wird bis zu dessen
     Eintreffen aufgeschoben, außer eine sofortige Vernehmung ist aus besonderen Gründen unbedingt erforderlich (dann schriftlich festzuhalten).
@@ -232,19 +279,33 @@ def werVerstaendigt (bedenken : Wertung) : Verstaendiger :=
   | .nein => .festgenommener
   | .offen => .offen
 
-/-- § 36 Abs 4 Satz 1: Wer darf besuchen?
+/-- § 36 Abs 4 mit § 53c Abs 4 und 5: Darf besucht werden? `auslaender`: nicht österreichischer Staatsbürger; `bedingungen`: die
+    Voraussetzungen des § 53c Abs 4 (Amtsstunden, Überwachung ohne Gefahr für Sicherheit, Ordnung und Dienstbetrieb) sind erfüllt. Der
+    Verkehr mit dem Verteidiger und, bei Ausländern, mit dem Konsulat darf nicht beschränkt werden (§ 53c Abs 5).
     * @key 10005770/p36/abs4/satz1
-    * @nicht-modelliert 10005770/p36/abs4/satz2: Verweis auf § 53c Abs 3 bis 5 (Paket 2)
+    * @key 10005770/p36/abs4/satz2
     * @nicht-modelliert 10005770/p36/abs2: Verweis auf § 53c Abs 1 und 2 (Paket 2) und Beleuchtung ohne Rechenregel -/
-def besuchErlaubt : Person → Bool
-  | .angehoeriger | .verteidiger | .konsulat => true
-  | .vertrauensperson | .sonstige => false
+def besuchErlaubt (p : Person) (auslaender : Bool) (bedingungen : Wertung) : Wertung :=
+  match p with
+  | .verteidiger => .ja
+  | .konsulat => if auslaender then .ja else bedingungen
+  | _ => bedingungen
 
-/-- **§ 36 Abs 3 und 4:** Die Vertrauensperson darf verständigt werden, ein Besuchsrecht nennt Abs 4 für sie nicht. -/
-theorem vertrauensperson_nur_verstaendigen :
-    verstaendigungGestattet false .vertrauensperson = true ∧ besuchErlaubt .vertrauensperson = false ∧
-    verstaendigungGestattet false .konsulat = false ∧ verstaendigungGestattet true .konsulat = true ∧
-    werVerstaendigt .ja = .behoerde := by decide
+/-- **§ 36 Abs 4 und § 53c Abs 4 und 5:** Verteidiger und, bei Ausländern, Konsulat unbeschränkt; alle anderen nach den Bedingungen, auch die
+    Vertrauensperson und sonstige Personen. -/
+theorem besuch_nach_bedingungen :
+    besuchErlaubt .vertrauensperson false .ja = .ja ∧ besuchErlaubt .vertrauensperson false .nein = .nein ∧
+    besuchErlaubt .sonstige false .offen = .offen ∧ besuchErlaubt .angehoeriger false .nein = .nein ∧
+    besuchErlaubt .verteidiger false .nein = .ja ∧ besuchErlaubt .konsulat true .nein = .ja ∧
+    besuchErlaubt .konsulat false .nein = .nein := by decide
+
+/-- **§ 36 Abs 3:** Verständigt werden dürfen Angehörige, Vertrauensperson und Verteidiger immer, das Konsulat nur bei Ausländern, sonstige
+    Personen nicht nach Abs 3; bei Bedenken verständigt die Behörde. -/
+theorem verstaendigung_nach_abs3 :
+    verstaendigungGestattet false .vertrauensperson = true ∧ verstaendigungGestattet false .angehoeriger = true ∧
+    verstaendigungGestattet false .verteidiger = true ∧ verstaendigungGestattet false .konsulat = false ∧
+    verstaendigungGestattet true .konsulat = true ∧ verstaendigungGestattet false .sonstige = false ∧
+    werVerstaendigt .ja = .behoerde ∧ werVerstaendigt .nein = .festgenommener ∧ werVerstaendigt .offen = .offen := by decide
 
 /-! ## Rechtsbelehrung (§ 36a) -/
 
@@ -310,24 +371,22 @@ inductive Befugnis where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 39a: Zwang nur zur Durchsetzung der genannten Befugnisse, verhältnismäßig und angemessen.
+/-- § 39a: Die Organe dürfen verhältnismäßigen und angemessenen Zwang zur Durchsetzung der genannten Befugnisse anwenden. Für andere
+    Befugnisse oder Personen sagt § 39a nichts (`offen`).
     * @key 10005770/p39a/t1/satz1
     * @key 10005770/p39a/t1/satz2
     * @nicht-modelliert 10005770/p39a/t1/satz3: Verweis auf das Waffengebrauchsgesetz 1969 -/
 def zwangErlaubt (organOeffSicherheit : Bool) (b : Befugnis) (verhaeltnismaessig angemessen menschenwuerdeSchonung : Wertung) : Wertung :=
-  if organOeffSicherheit && b != .andere then und verhaeltnismaessig (und angemessen menschenwuerdeSchonung) else .nein
+  if organOeffSicherheit && b != .andere then und verhaeltnismaessig (und angemessen menschenwuerdeSchonung) else .offen
 
-/-- **§ 39a:** Zwang gibt es nur für die aufgezählten Befugnisse und nur verhältnismäßig. -/
-theorem zwang_nur_aufgezaehlt :
-    zwangErlaubt true .festnahme35 .ja .ja .ja = .ja ∧ zwangErlaubt true .andere .ja .ja .ja = .nein ∧
-    zwangErlaubt true .identitaet34b .nein .ja .ja = .nein ∧ zwangErlaubt false .festnahme35 .ja .ja .ja = .nein := by decide
+/-- **§ 39a:** Für keine der aufgezählten Befugnisse trägt § 39a unverhältnismäßigen Zwang, auch bei sonst angemessenem und schonendem. -/
+theorem unverhaeltnismaessiger_zwang_nie (b : Befugnis) (a s : Wertung) : zwangErlaubt true b .nein a s ≠ .ja := by
+  cases b <;> cases a <;> cases s <;> decide
 
-/-- **§ 36 Abs 3 und 4:** Sonstige Personen nennt Abs 3 nicht; ohne Bedenken verständigt der Festgenommene selbst; Angehörige, Verteidiger
-    und Konsulat dürfen besuchen. -/
-theorem verstaendigen_und_besuchen :
-    verstaendigungGestattet false .sonstige = false ∧ werVerstaendigt .nein = .festgenommener ∧ werVerstaendigt .offen = .offen ∧
-    besuchErlaubt .angehoeriger = true ∧ besuchErlaubt .verteidiger = true ∧ besuchErlaubt .konsulat = true ∧
-    besuchErlaubt .sonstige = false := by decide
+/-- **§ 39a:** Außerhalb der vier Befugnisse und für andere Personen sagt § 39a nichts. -/
+theorem zwang_ausserhalb_offen :
+    zwangErlaubt true .festnahme35 .ja .ja .ja = .ja ∧ zwangErlaubt true .andere .ja .ja .ja = .offen ∧
+    zwangErlaubt false .festnahme35 .ja .ja .ja = .offen ∧ zwangErlaubt true .identitaet34b .nein .ja .ja = .nein := by decide
 
 /-- **§ 39a:** Verhältnismäßigkeit, Angemessenheit und Schonung müssen alle vorliegen. -/
 theorem zwang_alle_drei :

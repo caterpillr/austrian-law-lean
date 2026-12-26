@@ -800,6 +800,19 @@
       "dateien": [
         "AustrianLawLean/VStG/Rechtfertigung40.lean"
       ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "53c",
+      "dokumentnummer": "NOR40205671",
+      "hash": "sha256:1978b64f201f8e18e67a457f79b9370a895b64e0ddecd61f528a39788f8644e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VStG/Festnahme34b.lean"
+      ]
     }
   ],
   "judikatur": [
