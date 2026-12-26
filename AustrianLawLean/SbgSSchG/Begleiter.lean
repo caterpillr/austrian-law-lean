@@ -49,6 +49,14 @@ Abfrage im RIS am 26. Dezember 2026: Normsuche ‚SchischulG Slbg‘ (VwGH 29 Re
 @nicht-modelliert 10001085/p26/abs4: Gelegenheit zur Stellungnahme; keine Rechtsfolge genannt.
 * Die Befugnisse nach dem Salzburger Bergsportführergesetz (§ 4 Abs 3, § 24 Abs 1 Satz 2).
 
+@nicht-modelliert 10001085/p23/abs2: Bescheidform, Stellungnahmen, Standort, Ausfertigungen.
+@nicht-modelliert 10001085/p23/abs2a: die Genehmigungsfiktion steht in `SbgSSchG.Erloeschen.giltAlsErteilt`.
+@nicht-modelliert 10001085/p23/abs3: Verzeichnis und Einsicht.
+@nicht-modelliert 10001085/p24/abs2: persönliche Ausübung; keine Rechenregel.
+@nicht-modelliert 10001085/p24/abs4: Rücksicht auf Schischulen und andere Begleiter.
+@nicht-modelliert 10001085/p24/abs5: Hilfeleistungspflicht nach § 14.
+@nicht-modelliert 10001085/p25/abs2: Inhalt des Fortbildungskurses.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 

@@ -34,6 +34,13 @@ bis 19 keine Entscheidung.
 * § 17 Abs 1 (Bescheid und Gelöbnis), § 18 (Dienstabzeichen und Ausweis), § 19 Abs 1 und 3 (Befugnisse bei der Kontrolle),
   § 20 (Stellung).
 
+@nicht-modelliert 10000216/p16/abs1: Bestellung nach Ermessen der Landesregierung und Vorschläge des Verbandes.
+@nicht-modelliert 10000216/p16/abs4: Form des Nachweises der Eignung (ärztliches Zeugnis).
+@nicht-modelliert 10000216/p16/abs5: Form der Nachweise und Inhalt der Befragung.
+@nicht-modelliert 10000216/p17/abs1: Bescheid und Gelöbnis, Formvorschrift.
+@nicht-modelliert 10000216/p19/abs1: Befugnisse bei der Kontrolle; keine Rechenregel.
+@nicht-modelliert 10000216/p19/abs3: Schonung der Interessen und Befragung der Gäste bei der Kontrolle.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
