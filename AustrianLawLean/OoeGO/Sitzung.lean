@@ -59,7 +59,8 @@ Sache; die Funktion `befangen` entscheidet diese Frage nicht (sie ist `wichtigeG
 
 ## Nicht modelliert
 
-* § 31 Abs 4 Satz 3 und 4 (Vorlage an die Landesregierung, Kundmachung der Abstimmung), § 31a, Abs 5.
+* § 31 Abs 4 Satz 3 und 4 (Vorlage an die Landesregierung, Kundmachung der Abstimmung), Abs 5. § 31a steht in
+  `OoeGO.Vorstand`.
 * § 45 Abs 2a (Einberufung durch die Aufsichtsbehörde) und Abs 4 (Kundmachung).
 * § 46 Abs 1 und 5 (Festsetzung der Tagesordnung, Vertagung).
 * § 54 Abs 1, 2, 4 bis 6 (Inhalt, Schriftführer, Auflegung, Einwendungen, Zustellung).

@@ -126,7 +126,8 @@ def abwahlDurchPartei (stichtag : Datum) (ja partei anwesend mitglieder : Nat) (
        (pruefeZahl ja partei (mehrAlsHaelfte ja partei)))
 
 /-- § 67 Abs 4 lit b mit §§ 37, 38: Abwahl eines nach § 24 Abs 7a gewählten Mitglieds durch den Gemeinderat: mehr als die Hälfte
-der abgegebenen Stimmen. -/
+der abgegebenen Stimmen. `abgegeben` zählt nur gültige Stimmen: Abs 4 verweist auf § 23a Abs 4, nach dem leere Stimmzettel
+ungültig sind und außer Betracht bleiben. -/
 def abwahlDurchGemeinderat (stichtag : Datum) (ja abgegeben anwesend mitglieder : Nat) (geheim zweiteSitzung : Bool) :
     Option Wertung :=
   seit beginn67 stichtag

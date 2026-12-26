@@ -1,5 +1,6 @@
 import AustrianLawLean.GemeindeOrdnung.Beschluss
 import AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
+import AustrianLawLean.OoeGO.Sitzung
 
 /-!
 # Oö. Gemeindeordnung 1990: Gemeindevorstand, Misstrauensantrag und Volksabstimmung über die Abberufung
@@ -32,7 +33,7 @@ Zitate:
 
 ## Geltungsbeginn
 
-Die Staffel `vorstandsgroesse` und `abberufen` haben keinen Stichtag. Die Prüfungen mit Stichtag geben vor dem Beginn der modellierten Fassung (`beginn31`, `beginn31a`, `beginn24`) `none`. Die Fassung des § 31 vor
+Die Staffel `vorstandsgroesse` und `abberufen` haben keinen Stichtag. Die Prüfungen mit Stichtag geben vor dem Beginn der modellierten Fassung (`beginn31a`, `beginn24`, für § 31 in `OoeGO.Sitzung`) `none`. Die Fassung des § 31 vor
 dem 1. Juli 2025 (`LOO40019328`) hatte dieselben Quoren und Fristen (nur die Kundmachung der Volksabstimmung lief über die
 Amtstafel); § 31a vor dem 31. Juli 2026 (`LOO40019329`) ließ für die Überprüfung eines Einspruchs drei Tage statt nun eine Woche und verlangte bei den Unterschriften keine Angaben zur Person
 (gelesen am 26. Dezember 2026). § 24 Abs 1a ist in der geltenden Fassung seit 2008.
@@ -42,13 +43,8 @@ Amtstafel); § 31a vor dem 31. Juli 2026 (`LOO40019329`) ließ für die Überpr�
 * **Vizebürgermeister und Gesamtzahl.** Ein Bürgermeister, der in die Gesamtzahl einzurechnen ist, belegt einen Platz; die
   Vizebürgermeister passen in die übrigen (Abs 1 und 1a).
 * **Ausstehende Volksabstimmung.** Sie ist eine Tatsache (`none`): Bis dahin ist der Bürgermeister nicht abberufen.
-* **Sitzung binnen acht Wochen.** § 31 Abs 3 spricht von der Sitzung, die „anzuberaumen ist“; das Modell prüft den Tag, für
-  den sie angesetzt wird. Schriftform, Begründung und die Unzulässigkeit als Dringlichkeitsantrag sind Annahmen.
-* **Berechtigte.** „Stimmberechtigt“ sind nach Abs 3 die Antragsberechtigten; das Mitglied, auf das sich der Antrag bezieht, zählt
-  nicht dazu (Abs 2 Satz 3 und 4). Die Eingabe berechtigte ist diese Zahl.
-* **Acht Wochen.** 56 Tage ab der Einbringung des Antrages; § 31 Abs 3 nennt den Beginn nicht.
-* **Sechs bis zwölf Wochen.** 42 bis 84 Tage ab der Beschlussfassung, beide Grenzen eingeschlossen; weil der Tag ein Sonntag oder
-  Feiertag sein muss, verschiebt sich nichts.
+* **Antrag, Beschluss und Fristen nach § 31 Abs 2 bis 4.** Die Funktionen und ihre Lesarten stehen in `OoeGO.Sitzung`; hier werden
+  sie verwendet, nicht neu festgelegt.
 * **„unbedingte Mehrheit“.** Mehr als die Hälfte der abgegebenen gültigen Stimmen.
 
 ## Rechtsprechung
@@ -58,8 +54,6 @@ Stellung von Gemeindeorganen (98/14/0083, 2009/12/0188), nicht zur Zusammensetzu
 
 ## Befunde
 
-* **Gegen ein Vorstandsmitglied braucht es zweimal zwei Drittel (`ooe_abberufung_doppelte_zweidrittelschwelle`).** Ein
-  gültiger Antrag und der Beschluss haben je die Schwelle von zwei Dritteln der Berechtigten.
 * **Beim direkt gewählten Bürgermeister entscheidet die Bevölkerung (`ooe_direkt_gewaehlt_braucht_volksabstimmung`).** Der
   Beschluss des Gemeinderates allein beruft ihn nicht ab.
 
@@ -71,7 +65,7 @@ Stellung von Gemeindeorganen (98/14/0083, 2009/12/0188), nicht zur Zusammensetzu
 
 -/
 
--- Modultabelle: §§ 24, 31, 31a Oö. GemO | `ooe_abberufung_doppelte_zweidrittelschwelle`, `ooe_direkt_gewaehlt_braucht_volksabstimmung`, `ooe_volksabstimmungstag_beispiel`
+-- Modultabelle: §§ 24, 31, 31a Oö. GemO | `ooe_direkt_gewaehlt_braucht_volksabstimmung`, `ooe_volksabstimmungstag_beispiel`
 
 namespace AustrianLawLean.OoeGO.Vorstand
 
@@ -82,9 +76,6 @@ open AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
 
 /-- Beginn der modellierten Fassung des § 24. -/
 def beginn24 : Datum := ⟨2008, 1, 1⟩
-
-/-- Beginn der modellierten Fassung des § 31. -/
-def beginn31 : Datum := ⟨2025, 7, 1⟩
 
 /-- Beginn der modellierten Fassung des § 31a. -/
 def beginn31a : Datum := ⟨2026, 7, 31⟩
@@ -106,30 +97,12 @@ def vizebuergermeisterZulaessig (stichtag : Datum) (vize gemeinderaete : Nat) (b
       decide (1 ≤ vize) && decide (vize ≤ 3) && decide (vize + (if bgmEingerechnet then 1 else 0) ≤ g) &&
         decide (gemeinderaete = 31 ∨ gemeinderaete = 37 → 2 ≤ vize))
 
-/-- § 31 Abs 2: Der Antrag ist gültig, wenn mindestens zwei Drittel der Antragsberechtigten unterschrieben haben. -/
-def antragGueltig (stichtag : Datum) (unterschriften berechtigte : Nat) : Option Wertung :=
-  seit beginn31 stichtag (pruefeZahl unterschriften berechtigte (mindestensZweiDrittel unterschriften berechtigte))
-
-/-- § 31 Abs 3: Der Beschluss braucht die Zustimmung von mindestens zwei Dritteln der Stimmberechtigten. -/
-def beschlussGefasst (stichtag : Datum) (ja berechtigte : Nat) (geheim : Bool) : Option Wertung :=
-  seit beginn31 stichtag (pruefeZahl ja berechtigte (geheim && mindestensZweiDrittel ja berechtigte))
-
-/-- § 31 Abs 3 Satz 1: Die Sitzung ist binnen acht Wochen ab Einbringung anzuberaumen. -/
-def sitzungRechtzeitig (einbringung anberaumt : Datum) : Option Wertung :=
-  seit beginn31 einbringung (binnenTagen einbringung anberaumt 56)
-
-/-- § 31 Abs 4: Der Tag der Volksabstimmung liegt 42 bis 84 Tage nach dem Beschluss und ist ein Sonntag oder gesetzlicher
-Feiertag (feiertag ist eine Eingabe). -/
-def abstimmungstagZulaessig (beschlussTag tag : Datum) (feiertag : Bool) : Option Bool :=
-  seit beginn31 beschlussTag
-    (decide (2000 ≤ tag.jahr) && decide (beschlussTag.toTag + 42 ≤ tag.toTag) && decide (tag.toTag ≤ beschlussTag.toTag + 84) &&
-      (decide (tag.wochentag = 6) || feiertag))
-
 /-- § 31a Abs 1: Bestätigt ist der Misstrauensausspruch bei mehr als der Hälfte der abgegebenen gültigen Stimmen. -/
 def volksabstimmungBestaetigt (stichtag : Datum) (ja gueltige : Nat) : Option Wertung :=
   seit beginn31a stichtag (pruefeZahl ja gueltige (mehrAlsHaelfte ja gueltige))
 
-/-- § 31 Abs 1 bis 3 und § 31a: Ist das Mitglied abberufen? Antrag und Beschluss brauchen je zwei Drittel; beim direkt
+/-- § 31 Abs 1 bis 3 und § 31a: Ist das Mitglied abberufen? Antrag und Beschluss (`Sitzung.antragGueltig`, `Sitzung.angenommen`)
+brauchen je zwei Drittel; beim direkt
 gewählten Bürgermeister braucht es zusätzlich die Volksabstimmung (`volk`, `none`, solange sie nicht stattgefunden hat). -/
 def abberufen (antrag beschluss : Wertung) (direktGewaehlterBgm : Bool) (volk : Option Wertung) : Wertung :=
   Wertung.und (Wertung.und antrag beschluss) (if direktGewaehlterBgm then volk.getD .nein else .ja)
@@ -165,12 +138,6 @@ example : vizebuergermeisterZulaessig ⟨2026, 9, 1⟩ 1 25 true = some (some tr
 
 /-! ## Abberufung -/
 
-/-- Bei 30 Antragsberechtigten brauchen Antrag und Beschluss je 20 Stimmen. -/
-theorem ooe_abberufung_doppelte_zweidrittelschwelle :
-    antragGueltig ⟨2026, 9, 1⟩ 20 30 = some .ja ∧ antragGueltig ⟨2026, 9, 1⟩ 19 30 = some .nein ∧
-    beschlussGefasst ⟨2026, 9, 1⟩ 20 30 true = some .ja ∧ beschlussGefasst ⟨2026, 9, 1⟩ 19 30 true = some .nein ∧
-    beschlussGefasst ⟨2026, 9, 1⟩ 20 30 false = some .nein := by decide +kernel
-
 /-- Ohne die Volksabstimmung steht die Abberufung eines direkt gewählten Bürgermeisters nie fest. -/
 theorem ooe_direkt_gewaehlt_braucht_volksabstimmung (a b : Wertung) : abberufen a b true none ≠ .ja := by
   cases a <;> cases b <;> decide
@@ -181,7 +148,7 @@ example : abberufen .ja .ja true none = .nein ∧ abberufen .ja .ja true (some .
     abberufen .ja .ja true (some .offen) = .offen := by decide
 
 /-- Unmögliche Zahlen bleiben offen. -/
-example : antragGueltig ⟨2026, 9, 1⟩ 31 30 = some .offen ∧ beschlussGefasst ⟨2026, 9, 1⟩ 0 0 true = some .offen ∧
+example : Sitzung.antragGueltig true true false 31 30 ⟨2026, 9, 1⟩ = some .offen ∧ Sitzung.angenommen true 0 0 ⟨2026, 9, 1⟩ = some .offen ∧
     volksabstimmungBestaetigt ⟨2026, 9, 1⟩ 11 10 = some .offen := by decide +kernel
 
 /-- Gleichstand in der Volksabstimmung bestätigt nicht. -/
@@ -190,20 +157,14 @@ example : volksabstimmungBestaetigt ⟨2026, 9, 1⟩ 500 1000 = some .nein ∧
 
 /-! ## Fristen -/
 
-/-- Antrag am Montag, 3. August 2026: die Sitzung ist bis Montag, 28. September, anzuberaumen. -/
-example : sitzungRechtzeitig ⟨2026, 8, 3⟩ ⟨2026, 9, 28⟩ = some .ja ∧
-    sitzungRechtzeitig ⟨2026, 8, 3⟩ ⟨2026, 9, 29⟩ = some .nein := by decide +kernel
-
-/-- Beschluss am Montag, 3. August 2026: der früheste Sonntag ist der 20. September (48 Tage), der 13. September ist zu früh;
-der 25. Oktober (Sonntag, 83 Tage) und der 26. Oktober (Nationalfeiertag, 84 Tage) sind zulässig, der 27. Oktober und der
-1. November zu spät. -/
+/-- Beschluss am Montag, 3. August 2026: Der 13. September ist zu früh (41 Tage), der 20. September der früheste Sonntag (48 Tage);
+der 25. Oktober (Sonntag, 83 Tage) und der 26. Oktober (Nationalfeiertag, 84 Tage) sind zulässig, der 1. November ist zu spät. -/
 theorem ooe_volksabstimmungstag_beispiel :
-    abstimmungstagZulaessig ⟨2026, 8, 3⟩ ⟨2026, 9, 13⟩ false = some false ∧
-    abstimmungstagZulaessig ⟨2026, 8, 3⟩ ⟨2026, 9, 20⟩ false = some true ∧
-    abstimmungstagZulaessig ⟨2026, 8, 3⟩ ⟨2026, 10, 25⟩ false = some true ∧
-    abstimmungstagZulaessig ⟨2026, 8, 3⟩ ⟨2026, 10, 26⟩ true = some true ∧
-    abstimmungstagZulaessig ⟨2026, 8, 3⟩ ⟨2026, 10, 27⟩ true = some false ∧
-    abstimmungstagZulaessig ⟨2026, 8, 3⟩ ⟨2026, 11, 1⟩ false = some false := by decide +kernel
+    Sitzung.abstimmungstagZulaessig true ⟨2026, 8, 3⟩ ⟨2026, 9, 13⟩ = some .nein ∧
+    Sitzung.abstimmungstagZulaessig true ⟨2026, 8, 3⟩ ⟨2026, 9, 20⟩ = some .ja ∧
+    Sitzung.abstimmungstagZulaessig true ⟨2026, 8, 3⟩ ⟨2026, 10, 25⟩ = some .ja ∧
+    Sitzung.abstimmungstagZulaessig true ⟨2026, 8, 3⟩ ⟨2026, 10, 26⟩ = some .ja ∧
+    Sitzung.abstimmungstagZulaessig true ⟨2026, 8, 3⟩ ⟨2026, 11, 1⟩ = some .nein := by decide +kernel
 
 /-- Einspruch: 1 % von 2.000 Stimmberechtigten sind 20 Unterschriften; die Frist läuft drei Tage ab Kundmachung. -/
 example : einspruchGueltig ⟨2026, 9, 21⟩ ⟨2026, 9, 24⟩ 20 2000 true = some .ja ∧
@@ -212,7 +173,7 @@ example : einspruchGueltig ⟨2026, 9, 21⟩ ⟨2026, 9, 24⟩ 20 2000 true = so
     einspruchGueltig ⟨2026, 9, 21⟩ ⟨2026, 9, 22⟩ 20 2000 false = some .nein := by decide +kernel
 
 /-- Vor dem Beginn der Fassungen sagt das Modell nichts. -/
-example : antragGueltig ⟨2025, 6, 30⟩ 20 30 = none ∧ volksabstimmungBestaetigt ⟨2026, 7, 30⟩ 2 3 = none ∧
+example : Sitzung.antragGueltig true true false 20 30 ⟨2025, 6, 30⟩ = none ∧ volksabstimmungBestaetigt ⟨2026, 7, 30⟩ 2 3 = none ∧
     vizebuergermeisterZulaessig ⟨2007, 12, 31⟩ 1 9 true = none := by decide +kernel
 
 end AustrianLawLean.OoeGO.Vorstand

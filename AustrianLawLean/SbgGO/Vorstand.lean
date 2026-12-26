@@ -65,6 +65,7 @@ Abgefragt am 26. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH, auch unter �
 
 ## Nicht modelliert
 
+* Die Frist von zwei Monaten für die Bürgerabstimmung (§ 50 Abs 1) steht in `SbgGO.Volksrechte.abstimmungstagZulaessig`.
 * Befristete Sonderregeln der Länder zu den Fristen und Sitzungen während der COVID-19-Pandemie (2020 und danach): nicht geprüft und
   nicht gerechnet; die Fristfunktionen rechnen auch für diese Tage mit den allgemeinen Fristen.
 * Die Wahl der Gemeindevorstehung (§ 40), die Zusammensetzung und Aufteilung auf die Fraktionen, die beratenden Mitglieder
@@ -121,10 +122,6 @@ def abstandGewahrt (einbringung beschluss : Datum) : Option Wertung :=
 def beschlussGefasst (stichtag : Datum) (ja anwesend mitglieder : Nat) : Option Wertung :=
   seit beginn stichtag
     (if anwesend < ja ∨ mitglieder < anwesend then .offen else pruefeZahl ja mitglieder (mindestensZweiDrittel ja mitglieder))
-
-/-- § 50 Abs 1: Die Bürgerabstimmung ist binnen zwei Monaten nach dem Beschluss durchzuführen. -/
-def abstimmungRechtzeitig (beschluss abstimmung : Datum) : Option Wertung :=
-  seit beginn beschluss (binnenMonaten beschluss abstimmung 2)
 
 /-- § 41 Abs 2: Die Nachwahl ist binnen sechs Wochen nach der Erledigung des Mandats vorzunehmen. -/
 def nachwahlRechtzeitig (erledigung wahl : Datum) : Option Wertung :=
@@ -185,11 +182,6 @@ theorem sbg_nicht_bestaetigt_loest_vertretung_auf (ja nein : Nat) (h : ja < nein
 
 example : folge ⟨2026, 3, 1⟩ 600 400 = some .buergermeisterinScheidetAus ∧ folge ⟨2026, 3, 1⟩ 400 600 = some .vertretungAufgeloest ∧
     folge ⟨2026, 3, 1⟩ 500 500 = some .offen := by decide +kernel
-
-/-- Zwei Monate ab Montag, 2. März 2026: bis Samstag, 2. Mai, ja; die Verschiebung auf Montag ist nicht angeordnet. -/
-example : abstimmungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 5, 2⟩ = some .ja ∧
-    abstimmungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ = some .offen ∧
-    abstimmungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 5, 5⟩ = some .nein := by decide +kernel
 
 /-- Sechs Wochen für die Nachwahl: ab Montag, 2. März, bis Montag, 13. April. -/
 example : nachwahlRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ = some .ja ∧

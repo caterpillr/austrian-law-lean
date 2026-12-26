@@ -63,3 +63,13 @@ Vorschlag: Docstring „`unterschriften` zählt nur Unterschriften mit Familien-
 | F8 | Der schriftliche Antrag ist als Annahme genannt. |
 | F9 | § 41 Abs 1 und 2 Bgld. GemO. |
 | Klasse 4 | Quellenzeile, Docstrings (`tir_aufloesung_braucht_anwesenheit`, `weigerung`, `abberufungsschreiben`) und die zwei Fragen angepasst. |
+
+## Nachtrag: letzte Durchsicht vor dem Pull Request
+
+* `OoeGO.Vorstand` hatte Antrag, Beschluss, Sitzungsfrist und Abstimmungstag des § 31 neu definiert, obwohl `OoeGO.Sitzung` sie schon
+  enthält. Die Doppel sind entfernt, das Modul und die Fragen verwenden `OoeGO.Sitzung`; der Satz über die zwei Zweidrittelschwellen
+  entfällt (dort `misstrauen_zwei_drittel`).
+* `SbgGO.Vorstand` hatte die Zweimonatsfrist des § 50 Abs 1 neu definiert; sie steht in `SbgGO.Volksrechte.abstimmungstagZulaessig`.
+* `KtnAGO.Vorstand.abwahlDurchGemeinderat`: Nach dem Verweis auf § 23a Abs 4 zählen nur gültige Stimmen; jetzt am Docstring genannt.
+* Der Befund nannte im Burgenland das Misstrauensvotum; ohne Bezugsgröße ist dort die Zweidrittelmehrheit für die Volksabstimmung
+  (§ 26 Abs 1).

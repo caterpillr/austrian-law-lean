@@ -34,7 +34,7 @@ Suche im RIS am 26. 12. 2026 (siehe `SbgBSFG.Umfang`): keine Entscheidung zum Sa
 
 * **Die Hilfepflicht endet bei der Gefahr für den Führer (`hilfe_grenze`):** Todesgefahr, schwere Körperverletzung oder schwere
   Gesundheitsschädigung heben sie auf, eine leichte Verletzungsgefahr nicht.
-* **Eine der beiden Mängel genügt zum Ablehnen (`ablehnung_grenze`):** mangelhafte Ausrüstung oder offensichtliches Nichtgewachsensein.
+* **Einer der beiden Mängel genügt zum Ablehnen (`ablehnung_grenze`):** mangelhafte Ausrüstung oder offensichtliches Nichtgewachsensein.
 * **§ 12 Abs 2 verweist auf sich selbst.** Er nennt die „Verpflichtung nach Abs 2“, obwohl Abs 1 die Pflicht zur Teilnahme begründet.
   Die Fassung vom 1. Mai 2011 hat denselben Wortlaut. **Lesart:** gemeint ist Abs 1; das Modell liest ihn so.
 

@@ -28,13 +28,13 @@ theorem frage_noe_zwoelf_von_neunzehn :
 /-- **Frage:** Der oberösterreichische Gemeinderat hat dem direkt gewählten Bürgermeister das Misstrauen mit 20 von 30 Stimmen ausgesprochen. Ist er damit abberufen?
 **Antwort:** Nein, noch nicht: Die Volksabstimmung muss den Ausspruch bestätigen (§§ 31 Abs 1 und 31a Oö. GemO 1990). -/
 theorem frage_ooe_ohne_volksabstimmung :
-    AustrianLawLean.OoeGO.Vorstand.beschlussGefasst ⟨2026, 9, 1⟩ 20 30 true = some .ja ∧
+    AustrianLawLean.OoeGO.Sitzung.angenommen true 20 30 ⟨2026, 9, 1⟩ = some .ja ∧
     AustrianLawLean.OoeGO.Vorstand.abberufen .ja .ja true none = .nein := by decide +kernel
 
 /-- **Frage:** Ein Gemeinderat in Oberösterreich beschließt am 3. August 2026 das Misstrauen gegen den direkt gewählten Bürgermeister. Kann die Volksabstimmung schon am 13. September sein?
 **Antwort:** Nein, frühestens sechs Wochen nach dem Beschluss (§ 31 Abs 4 Oö. GemO 1990); der 20. September wäre zulässig. -/
 theorem frage_ooe_abstimmung_zu_frueh :
-    AustrianLawLean.OoeGO.Vorstand.abstimmungstagZulaessig ⟨2026, 8, 3⟩ ⟨2026, 9, 13⟩ false = some false := by decide +kernel
+    AustrianLawLean.OoeGO.Sitzung.abstimmungstagZulaessig true ⟨2026, 8, 3⟩ ⟨2026, 9, 13⟩ = some .nein := by decide +kernel
 
 /-- **Frage:** Die Salzburger Bürgerabstimmung geht 400 zu 600 gegen den Misstrauensausspruch aus. Bleibt die Gemeindevertretung im Amt?
 **Antwort:** Nein, sie gilt als aufgelöst, das Amt der Bürgermeisterin bleibt (§ 50 Abs 4 Salzburger GemO 2019); die Auflösung wirkt erst mit Ablauf des Tages der Kundmachung des Ergebnisses. -/
@@ -81,7 +81,7 @@ theorem frage_bgld_vier_von_fuenfzehn :
 theorem frage_ktn_absetzung_einleiten :
     AustrianLawLean.KtnAGO.Vorstand.absetzungEingeleitet ⟨2026, 6, 1⟩ 15 19 10 5 = some .ja := by decide +kernel
 
-/-- **Frage:** Die Kärntner Gemeinderatspartei hat sieben Mitglieder, drei stimmen ab und alle wollen den Stadtrat abwählen. Reicht das bei beschlussfähigem Gemeinderat?
+/-- **Frage:** Die Kärntner Gemeinderatspartei hat sieben Mitglieder, drei stimmen ab und alle wollen das auf ihren Vorschlag gewählte Vorstandsmitglied abwählen. Reicht das bei beschlussfähigem Gemeinderat?
 **Antwort:** Nein, es braucht mehr als die Hälfte aller Mitglieder der Partei, also vier (§ 67 Abs 4 lit a K-AGO). -/
 theorem frage_ktn_drei_von_sieben :
     AustrianLawLean.KtnAGO.Vorstand.abwahlDurchPartei ⟨2026, 6, 1⟩ 3 7 19 23 true false = some .nein := by decide +kernel
