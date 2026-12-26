@@ -122,3 +122,7 @@ Die Treffer sind nicht ausgewertet; keine Entscheidung wird neu zitiert. Offen z
 * Kein Gate, kein Vollbau.
 
 Keine Rechtsauskunft. Siehe README.
+
+## Gate
+
+Volles Gate am 26. Dezember 2026 auf `60b67cdfe`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
