@@ -29,15 +29,15 @@ theorem frage_nachgeburt :
 theorem frage_nottaufe : HebG.Ausuebung.nottaufe ⟨2026, 12, 26⟩ 2 1 = some .offen := by decide +kernel
 
 /-- **Frage:** Eine Hebamme aus Deutschland will vorübergehend in Österreich arbeiten. Ihr Abschluss muss nicht nachgeprüft
-    werden, und sie hat alles vollständig gemeldet. Muss sie noch auf eine Antwort warten?
+    werden, sie erfüllt die Voraussetzungen des § 21 Abs 1, kommt dafür nach Österreich und hat alles vollständig gemeldet. Muss sie noch auf eine Antwort warten?
     **Antwort:** Nein. Sie darf nach der vollständigen Meldung beginnen (§ 21 Abs 7 Z 2 Hebammengesetz). -/
 theorem frage_gast :
-    HebG.Ausuebung.darfBeginnen ⟨true, false, ⟨2026, 3, 2⟩, .keine⟩ ⟨2026, 3, 3⟩ = some .ja := by decide +kernel
+    HebG.Ausuebung.darfBeginnen ⟨.ja, true, true, false, ⟨2026, 3, 2⟩, .keine⟩ ⟨2026, 3, 3⟩ = some .ja := by decide +kernel
 
 /-- **Frage:** Darf eine Hebamme schon arbeiten, sobald sie sich beim Gremium angemeldet hat?
     **Antwort:** Nein. Erst wenn sie die Bestätigung über die Eintragung in das Hebammenregister bekommen hat (§ 42a Abs 6
     Hebammengesetz). -/
-theorem frage_anmeldung : HebG.Gremium.darfAufnehmen ⟨2026, 12, 26⟩ false = some false := by decide +kernel
+theorem frage_anmeldung : HebG.Gremium.darfAufnehmen ⟨2026, 12, 26⟩ false = some .nein := by decide +kernel
 
 /-- **Frage:** Zur Hauptversammlung kommen von 300 Wahlberechtigten außer der Vorsitzenden nur 99. Darf nach einer Stunde
     Warten trotzdem über die Tagesordnung beschlossen werden?
@@ -53,7 +53,7 @@ theorem frage_einberufung :
     HebG.Gremium.einberufungRechtzeitig 400 100 ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = some .nein := by decide +kernel
 
 /-- **Frage:** In einem Bundesland arbeiten 251 Hebammen. Wie viele Mandate hat das Land im Gremialvorstand: drei?
-    **Antwort:** Ja. Zwei für je hundert Wahlberechtigte und eines für den Rest von 51 (§ 48 Abs 2 Hebammengesetz). -/
+    **Antwort:** Ja. Zwei für die zweihundert, je eines auf hundert, und eines für den Rest von 51 (§ 48 Abs 2 Hebammengesetz). -/
 theorem frage_mandate : HebG.Wahl.mandate 251 = 3 := by decide
 
 /-- **Frage:** Bei der Wahl der Präsidentin hat eine Kandidatin 5 von 10 gültigen Stimmen. Ist sie gewählt?

@@ -39,7 +39,15 @@ Abgefragt am 26. Dezember 2026 beim OGH (Justiz), VwGH und LVwG zu ‚HebG 1994 
 * § 48 Abs 1 (Wahlrechtsgrundsätze, Briefwahl, Dauer von fünf Jahren: der Beginn ist nicht genannt), Abs 3 und 4 (Wahlrecht im
   Land der Berufsausübung, Wählbarkeit), Abs 5 und 6 (Verordnung, Datenschutz), die Zuweisung der Mandate an die
   Wahlwerber nach dem Verhältniswahlrecht.
-* § 49 Abs 4, 5 und 7 (Aufgaben, Verordnung).
+* § 49 Abs 4, 5 und 7 (Aufgaben, Verordnung), Abs 6 Satz 1 (Betrauung eines Vorstandsmitglieds bis zur Neuwahl).
+* @nicht-modelliert 10010804/p48/abs1: Wahlrechtsgrundsätze; der Beginn der fünf Jahre ist nicht genannt.
+* @nicht-modelliert 10010804/p48/abs3: Wahlrecht im Land der Berufsausübung: die Zahlen je Land sind Eingabe.
+* @nicht-modelliert 10010804/p48/abs4: Wählbarkeit aller Wahlberechtigten.
+* @nicht-modelliert 10010804/p48/abs5: Verordnungsermächtigung.
+* @nicht-modelliert 10010804/p48/abs6: Datenschutz.
+* @nicht-modelliert 10010804/p49/abs4: Vertretung nach außen.
+* @nicht-modelliert 10010804/p49/abs5: Vorsitz im Vorstand.
+* @nicht-modelliert 10010804/p49/abs7: Verordnungsermächtigung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -126,8 +134,9 @@ example : imErstenWahlgang 5 10 = false := by decide
 example : ¬(imErstenWahlgang 6 10 = true ∧ imErstenWahlgang 4 10 = true) := hoechstens_eine_gewaehlt 6 4 10 (by decide)
 
 /-- § 49 Abs 2: Kommt eine Person mit `stimmen` Stimmen in die Stichwahl? `alle` sind die Stimmen aller Kandidierenden.
-`ja`: höchstens eine andere hat gleich viele oder mehr; `nein`: mindestens zwei haben mehr; sonst entscheidet das Los
-(`offen`). `none`: die Zahl kommt in `alle` nicht vor.
+`nein`: Jemand hat schon mehr als die Hälfte (dann gibt es keine Stichwahl) oder mindestens zwei haben mehr Stimmen. `ja`:
+höchstens eine andere hat gleich viele oder mehr. Sonst entscheidet das Los (`offen`). *Annahme*: `alle` enthält alle gültigen
+Stimmen. `none`: die Zahl kommt in `alle` nicht vor.
 @key 10010804/p49/abs2 -/
 def inStichwahl (stichtag : Datum) (alle : List Nat) (stimmen : Nat) : Option Wertung :=
   if ¬ stimmen ∈ alle then none
@@ -135,9 +144,11 @@ def inStichwahl (stichtag : Datum) (alle : List Nat) (stimmen : Nat) : Option We
     let mehr := alle.countP (fun x => decide (stimmen < x))
     let gleichAndere := alle.count stimmen - 1
     abStichtag ⟨1994, 4, 29⟩ stichtag
-      (if mehr + gleichAndere ≤ 1 then .ja else if 2 ≤ mehr then .nein else .offen)
+      (if alle.any (fun x => imErstenWahlgang x alle.sum) then .nein
+       else if mehr + gleichAndere ≤ 1 then .ja else if 2 ≤ mehr then .nein else .offen)
 
 example : inStichwahl ⟨2026, 12, 26⟩ [5, 3, 2] 3 = some .ja := by decide +kernel
+example : inStichwahl ⟨2026, 12, 26⟩ [6, 3, 1] 3 = some .nein := by decide +kernel
 example : inStichwahl ⟨2026, 12, 26⟩ [5, 3, 2] 2 = some .nein := by decide +kernel
 example : inStichwahl ⟨2026, 12, 26⟩ [5, 3, 3] 3 = some .offen := by decide +kernel
 example : inStichwahl ⟨2026, 12, 26⟩ [4, 4, 4] 4 = some .offen := by decide +kernel

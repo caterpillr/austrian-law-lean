@@ -28,7 +28,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine
 
 ## Geltungsbeginn
 
-Modelliert ist die gelesene Fassung; für frühere Tage geben die Funktionen `none`: § 40 ab dem 25. Mai 2018, § 42 ab dem
+Modelliert ist die gelesene Fassung; die Funktionen mit Stichtag oder Datum geben für frühere Tage `none` (`registerdatumOeffentlich`
+und `viertelVerlangt` rechnen ohne Datum): § 40 ab dem 25. Mai 2018, § 42 ab dem
 25. Mai 2018, § 42a ab dem 25. Mai 2022, § 42b ab dem 1. Jänner 2014, § 42e ab dem 4. Juli 2008, §§ 46 und 47 ab dem
 29. April 1994, § 52 ab dem 26. Juni 2002, § 53 ab dem 1. Jänner 2003 (Tage laut RIS bei den Dokumenten). § 62 Abs 5 nennt
 das Inkrafttreten von § 53 Abs 4. Frühere Fassungen sind nicht modelliert.
@@ -50,13 +51,35 @@ nach § 22 Abs 3; er betrifft die Vertrauenswürdigkeit, die im Modell eine Wert
   (Änderungsmeldungen), § 43 (Pflichten und Rechte der Mitglieder), §§ 44, 45, 50, 50a (Satzung, Organe,
   Geschäftsstellen).
 * § 46 Abs 2 (Delegiertenversammlung: Zahl und Wahl stehen in der Satzung), Abs 3, Abs 8 (Aufgaben).
-* § 47 Abs 1, 3 und 4; § 51 (Geheimhaltung), § 53 Abs 1 und 3, § 53a (Weisungen).
+* § 47 Abs 1, 3 und 4; § 51 (Geheimhaltung), § 53 Abs 1 bis 3 (Aufsicht, Genehmigung, Aufhebung), Abs 4 Satz 2 und 3
+  (Regierungskommissär, Neuwahl des Präsidiums), § 53a (Weisungen).
 * Die Schätzung und Eintreibung der Beiträge (§ 52 Abs 5 und 6).
+* @nicht-modelliert 10010804/p40/abs1: Aufgabenbeschreibung.
+* @nicht-modelliert 10010804/p40/abs2: Aufgabenkatalog.
+* @nicht-modelliert 10010804/p40/abs2a: Zuordnung zum Wirkungsbereich.
+* @nicht-modelliert 10010804/p42/abs1: Führung der Liste: Organisation.
+* @nicht-modelliert 10010804/p42/abs2: Datenkatalog; öffentlich sind die Ziffern in `registerdatumOeffentlich`.
+* @nicht-modelliert 10010804/p42a/abs1: Form der Anmeldung.
+* @nicht-modelliert 10010804/p42a/abs5: Beglaubigte Übersetzung: Formvorschrift.
+* @nicht-modelliert 10010804/p42a/abs8: Verständigung des Landeshauptmanns.
+* @nicht-modelliert 10010804/p46/abs1: Zusammensetzung.
+* @nicht-modelliert 10010804/p46/abs2: Delegiertenversammlung nach der Satzung.
+* @nicht-modelliert 10010804/p46/abs3: Vorsitz.
+* @nicht-modelliert 10010804/p46/abs8: Aufgabenkatalog.
+* @nicht-modelliert 10010804/p47/abs1: Zusammensetzung.
+* @nicht-modelliert 10010804/p47/abs3: Auffangzuständigkeit.
+* @nicht-modelliert 10010804/p47/abs4: Geschäftsführender Ausschuss nach der Satzung.
+* @nicht-modelliert 10010804/p52/abs3: Pflicht zur Einhebung ohne Betrag.
+* @nicht-modelliert 10010804/p52/abs5: Beitragsbemessung nach der Beitragsordnung, Schätzung.
+* @nicht-modelliert 10010804/p52/abs6: Vollstreckung.
+* @nicht-modelliert 10010804/p53/abs1: Zuständigkeit der Aufsicht.
+* @nicht-modelliert 10010804/p53/abs2: Genehmigungsvorbehalt ohne Frist.
+* @nicht-modelliert 10010804/p53/abs3: Ermessen bei der Aufhebung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 40, 42 bis 42e, 46, 47, 52, 53 HebG | `drittel_genau`, `zwei_drittel_ja`, `aufbewahrung_zehn_jahre`
+-- Modultabelle: §§ 40, 42, 42a, 42b, 42e, 46, 47, 52, 53 HebG | `drittel_genau`, `zwei_drittel_ja`, `aufbewahrung_zehn_jahre`
 
 namespace AustrianLawLean.HebG.Gremium
 
@@ -82,11 +105,12 @@ def abschlussRechtzeitig (rechnungsjahr : Nat) (tag : Datum) : Option Wertung :=
   abStichtag ⟨2002, 6, 26⟩ tag (Fristende.rechtzeitigMitOderOhneVerschiebung ⟨rechnungsjahr + 1, 4, 30⟩ tag)
 
 /-- § 52 Abs 4 Z 1: Behält der Dienstgeber den Beitrag ein, führt er ihn spätestens bis zum 15. Tag nach Ablauf des
-Kalendermonats ab.
+Kalendermonats ab. `none`: auch bei einem Monat, den es nicht gibt.
 @key 10010804/p52/abs4 -/
 def abfuhrRechtzeitig (jahr monat : Nat) (tag : Datum) : Option Wertung :=
   let ende : Datum := if monat = 12 then ⟨jahr + 1, 1, 15⟩ else ⟨jahr, monat + 1, 15⟩
-  abStichtag ⟨2002, 6, 26⟩ tag (Fristende.rechtzeitigMitOderOhneVerschiebung ende tag)
+  if monat = 0 ∨ 12 < monat then none
+  else abStichtag ⟨2002, 6, 26⟩ tag (Fristende.rechtzeitigMitOderOhneVerschiebung ende tag)
 
 example : berichtRechtzeitig 2026 ⟨2026, 6, 30⟩ = some .ja := by decide +kernel
 example : berichtRechtzeitig 2026 ⟨2026, 7, 1⟩ = some .nein := by decide +kernel
@@ -97,6 +121,7 @@ example : abschlussRechtzeitig 2025 ⟨2026, 4, 30⟩ = some .ja := by decide +k
 example : abschlussRechtzeitig 2025 ⟨2026, 5, 4⟩ = some .nein := by decide +kernel
 example : abfuhrRechtzeitig 2026 12 ⟨2027, 1, 15⟩ = some .ja := by decide +kernel
 example : abfuhrRechtzeitig 2026 6 ⟨2026, 7, 16⟩ = some .nein := by decide +kernel
+example : abfuhrRechtzeitig 2026 13 ⟨2027, 1, 15⟩ = none := by decide +kernel
 example : abfuhrRechtzeitig 2002 1 ⟨2002, 2, 15⟩ = none := by decide +kernel
 
 /-! ## § 42 bis § 42e: Register -/
@@ -143,7 +168,7 @@ example : nachweisAktuell ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ = some .nein := by d
 example : nachweisAktuell ⟨2025, 11, 30⟩ ⟨2026, 3, 2⟩ = some .offen := by decide +kernel
 example : nachweisAktuell ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none := by decide +kernel
 
-/-- § 42a Abs 7: Erledigung der Anmeldung spätestens innerhalb von vier Monaten (keine automatische Anerkennung, § 12 Abs 1
+/-- § 42a Abs 7 (die Höchstfrist; ob daneben ‚ohne unnötigen Aufschub‘ erledigt wurde, prüft das Modell nicht): Erledigung spätestens innerhalb von vier Monaten (keine automatische Anerkennung, § 12 Abs 1
 Z 4 und 5, Abs 2a), sonst innerhalb von drei Monaten nach vollständiger Vorlage.
 @key 10010804/p42a/abs7 -/
 def erledigungRechtzeitig (ohneAutomatischeAnerkennung : Bool) (vollstaendigAm tag : Datum) : Option Wertung :=
@@ -154,32 +179,40 @@ def erledigungRechtzeitig (ohneAutomatischeAnerkennung : Bool) (vollstaendigAm t
 example : erledigungRechtzeitig true ⟨2026, 3, 2⟩ ⟨2026, 7, 2⟩ = some .ja := by decide +kernel
 example : erledigungRechtzeitig false ⟨2026, 3, 2⟩ ⟨2026, 7, 2⟩ = some .nein := by decide +kernel
 
-/-- Ergebnis der Anmeldung: eintragen (§ 42a Abs 6), versagen (§ 42b) oder offen. -/
-def eintragung (stichtag : Datum) (handlungsfaehig geeignetUndVertrauenswuerdig qualifiziert sprachkundig
-    auslaenderbeschaeftigungErfuellt : Wertung) : Option Wertung :=
+/-- Voraussetzungen der Eintragung (§ 42a Abs 6 Satz 1) und der Versagung (§ 42b): § 10 Z 1 bis 4, und bei einem
+Dienstverhältnis unter dem Ausländerbeschäftigungsgesetz auch dessen Voraussetzungen (§ 42a Abs 2). `ja`: eintragen, `nein`:
+versagen. Die Anmeldung selbst und das Alter der Nachweise (`nachweisAktuell`) sind nicht Teil dieser Prüfung.
+@key 10010804/p42a/abs2
+@key 10010804/p42a/abs6/satz1 -/
+def eintragung (stichtag : Datum) (handlungsfaehig geeignetUndVertrauenswuerdig qualifiziert sprachkundig : Wertung)
+    (dienstverhaeltnisUnterAuslBG : Bool) (auslaenderbeschaeftigungErfuellt : Wertung) : Option Wertung :=
   abStichtag ⟨2022, 5, 25⟩ stichtag
     (Wertung.und handlungsfaehig (Wertung.und geeignetUndVertrauenswuerdig
-      (Wertung.und qualifiziert (Wertung.und sprachkundig auslaenderbeschaeftigungErfuellt))))
+      (Wertung.und qualifiziert (Wertung.und sprachkundig
+        (if dienstverhaeltnisUnterAuslBG then auslaenderbeschaeftigungErfuellt else .ja)))))
 
 /-- § 42b: Fehlt die Qualifikation, ist zu versagen, was auch immer sonst vorliegt.
-@key 10010804/p42b
-@key 10010804/p42a/abs6 -/
-theorem ohne_qualifikation_versagen (s : Datum) (a b d e : Wertung) (h : Datum.lt s ⟨2022, 5, 25⟩ = false) :
-    eintragung s a b .nein d e = some .nein := by
+@key 10010804/p42b -/
+theorem ohne_qualifikation_versagen (s : Datum) (a b d e : Wertung) (u : Bool) (h : Datum.lt s ⟨2022, 5, 25⟩ = false) :
+    eintragung s a b .nein d u e = some .nein := by
   unfold eintragung abStichtag
   rw [h]; cases a <;> cases b <;> rfl
 
-example : eintragung ⟨2026, 12, 26⟩ .ja .ja .ja .ja .ja = some .ja := by decide +kernel
-example : eintragung ⟨2026, 12, 26⟩ .ja .offen .ja .ja .ja = some .offen := by decide +kernel
-example : eintragung ⟨2026, 12, 26⟩ .ja .ja .nein .ja .ja = some .nein :=
-  ohne_qualifikation_versagen _ _ _ _ _ (by decide +kernel)
+example : eintragung ⟨2026, 12, 26⟩ .ja .ja .ja .ja true .ja = some .ja := by decide +kernel
+example : eintragung ⟨2026, 12, 26⟩ .ja .offen .ja .ja true .ja = some .offen := by decide +kernel
+example : eintragung ⟨2026, 12, 26⟩ .ja .ja .ja .ja false .nein = some .ja := by decide +kernel
+example : eintragung ⟨2026, 12, 26⟩ .ja .ja .ja .ja true .nein = some .nein := by decide +kernel
+example : eintragung ⟨2026, 12, 26⟩ .ja .ja .nein .ja true .ja = some .nein :=
+  ohne_qualifikation_versagen _ _ _ _ _ _ (by decide +kernel)
 
-/-- § 42a Abs 6 Satz 2: Die Tätigkeit beginnt erst nach Erhalt der Bestätigung.
+/-- § 42a Abs 6 Satz 2: Die Tätigkeit beginnt erst nach Erhalt der Bestätigung. Ohne Bestätigung `nein`; mit ihr sagt der Satz
+noch nicht, dass alles Übrige erfüllt ist (`offen`).
 @key 10010804/p42a/abs6/satz2 -/
-def darfAufnehmen (stichtag : Datum) (bestaetigungErhalten : Bool) : Option Bool :=
-  abStichtag ⟨2022, 5, 25⟩ stichtag bestaetigungErhalten
+def darfAufnehmen (stichtag : Datum) (bestaetigungErhalten : Bool) : Option Wertung :=
+  abStichtag ⟨2022, 5, 25⟩ stichtag (if bestaetigungErhalten then .offen else .nein)
 
-example : darfAufnehmen ⟨2026, 12, 26⟩ false = some false := by decide +kernel
+example : darfAufnehmen ⟨2026, 12, 26⟩ false = some .nein := by decide +kernel
+example : darfAufnehmen ⟨2026, 12, 26⟩ true = some .offen := by decide +kernel
 
 inductive Mitgliedschaft where
   | ordentlich
@@ -224,16 +257,17 @@ example : beschlussfaehig ⟨2026, 12, 26⟩ 100 300 false false = some true :=
   (drittel_genau _ _ _ (by decide +kernel) (by decide)).2 (by decide)
 
 /-- § 46 Abs 4: einfache Mehrheit der Anwesenden; die vorsitzende Person stimmt nur bei Stimmengleichheit mit. Bei Enthaltungen
-ist offen, ob eine Mehrheit der abgegebenen Stimmen genügt oder die der Anwesenden nötig ist. `none`: mehr Stimmen als
-Anwesende.
+ist offen, ob eine Mehrheit der abgegebenen Stimmen genügt oder die der Anwesenden nötig ist; das gilt auch für den
+Gleichstand. Stimmt die vorsitzende Person dann dagegen, ist der Antrag nach beiden Lesarten abgelehnt. `none`: mehr Stimmen
+als Anwesende oder niemand anwesend.
 @key 10010804/p46/abs4 -/
 def einfacheMehrheit (stichtag : Datum) (anwesendOhneVorsitz dafuer dagegen : Nat) (vorsitzDafuer : Option Bool) :
     Option Wertung :=
-  if anwesendOhneVorsitz < dafuer + dagegen then none
+  if anwesendOhneVorsitz < dafuer + dagegen ∨ anwesendOhneVorsitz = 0 then none
   else abStichtag ⟨1994, 4, 29⟩ stichtag
     (if dafuer = dagegen then
        match vorsitzDafuer with
-       | some true => .ja
+       | some true => if dafuer + dagegen = anwesendOhneVorsitz then .ja else .offen
        | some false => .nein
        | none => .offen
      else if dafuer < dagegen then .nein
@@ -246,6 +280,9 @@ example : einfacheMehrheit ⟨2026, 12, 26⟩ 10 5 5 none = some .offen := by de
 example : einfacheMehrheit ⟨2026, 12, 26⟩ 10 4 6 (some true) = some .nein := by decide +kernel
 example : einfacheMehrheit ⟨2026, 12, 26⟩ 10 5 2 none = some .offen := by decide +kernel
 example : einfacheMehrheit ⟨2026, 12, 26⟩ 10 6 2 none = some .ja := by decide +kernel
+example : einfacheMehrheit ⟨2026, 12, 26⟩ 10 2 2 (some true) = some .offen := by decide +kernel
+example : einfacheMehrheit ⟨2026, 12, 26⟩ 10 2 2 (some false) = some .nein := by decide +kernel
+example : einfacheMehrheit ⟨2026, 12, 26⟩ 0 0 0 (some true) = none := by decide +kernel
 example : einfacheMehrheit ⟨2026, 12, 26⟩ 10 6 5 none = none := by decide +kernel
 
 /-- § 46 Abs 6: Satzung, Geschäftsordnung, Beitragsordnung und Anträge zur Änderung der Wahlordnung brauchen zwei Drittel der
@@ -274,10 +311,10 @@ example : zweiDrittel ⟨2026, 12, 26⟩ 30 21 = some .ja :=
 def viertelVerlangt (mitglieder verlangende : Nat) : Bool := decide (mitglieder ≤ 4 * verlangende)
 
 /-- § 46 Abs 7: Einberufung innerhalb von vierzehn Tagen ab dem Verlangen. `none`: kein Verlangen eines Viertels (dann gilt
-die Pflicht nicht), Einberufung vor dem Verlangen oder früheres Recht. *Lesart*: einberufen heißt, die Einberufung ergeht.
+die Pflicht nicht), mehr Verlangende als Mitglieder, Einberufung vor dem Verlangen oder früheres Recht. *Lesart*: einberufen heißt, die Einberufung ergeht.
 @key 10010804/p46/abs7/satz1 -/
 def einberufungRechtzeitig (mitglieder verlangende : Nat) (verlangen einberufung : Datum) : Option Wertung :=
-  if !viertelVerlangt mitglieder verlangende || Datum.lt einberufung verlangen then none
+  if mitglieder < verlangende || !viertelVerlangt mitglieder verlangende || Datum.lt einberufung verlangen then none
   else abStichtag ⟨1994, 4, 29⟩ verlangen
     (Fristende.rechtzeitigMitOderOhneVerschiebung (verlangen.plusTage 14) einberufung)
 
@@ -285,6 +322,7 @@ example : viertelVerlangt 400 100 = true := by decide
 example : viertelVerlangt 401 100 = false := by decide
 example : einberufungRechtzeitig 400 100 ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = some .ja := by decide +kernel
 example : einberufungRechtzeitig 400 100 ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = some .nein := by decide +kernel
+example : einberufungRechtzeitig 400 401 ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = none := by decide +kernel
 example : einberufungRechtzeitig 400 99 ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = none := by decide +kernel
 
 /-! ## § 47 Abs 2: Vorstand -/
