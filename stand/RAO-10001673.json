@@ -163,6 +163,19 @@
       "bekannt": [
         "NOR40280272"
       ]
+    },
+    {
+      "kurz": "RAO",
+      "gesetzesnummer": "10001673",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40097899",
+      "hash": "sha256:f7e9747e611e08c6ef3d0089e39ece852b64ed358c70c32a7e58e9189976a615",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Vertretung80.lean"
+      ]
     }
   ],
   "judikatur": [

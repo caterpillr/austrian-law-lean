@@ -1654,7 +1654,8 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/EStG/LohnkontoEinbehaltung.lean",
-        "AustrianLawLean/EStG/LohnkontoEinbehaltungAllaussagen.lean"
+        "AustrianLawLean/EStG/LohnkontoEinbehaltungAllaussagen.lean",
+        "AustrianLawLean/BAO/GesamtschuldUndHaftung6.lean"
       ]
     },
     {

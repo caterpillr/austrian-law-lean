@@ -94,7 +94,7 @@ Baurecht von 50 Jahren nach § 17 Abs 1 im Einzelfall anders gesehen werden, ist
   Satzteil, nicht je Begriff.
 * Zuschüsse und Beihilfen (§ 17 Abs 3 und 4): `ergebnis` und `feststehendAusgeschlossen` gelten nur für den Förderungskredit
   (auch bei `istErrichtungOderErsterwerb = false`, dort gilt weiter § 17 Abs 2 lit a Z 2 für Sanierungskredite).
-* § 17 Abs 4 (Beihilfen: Staatsbürger oder fünf Jahre Hauptwohnsitz in Tirol): nicht modelliert.
+* § 17 Abs 4 (Beihilfen): hier nicht; siehe `TirWFG.Beihilfe`, zur Gleichstellung `TirWFG.Gleichstellung`.
 * Der Wohnheim-Ersterwerb ist nicht entschieden (`eigenmittelNoetig` ist dort `offen`), nicht `nein` und nicht `ja`; ebenso das ‚Wohnhaus‘
   (siehe Befunde).
 

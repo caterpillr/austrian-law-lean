@@ -174,20 +174,16 @@ theorem einbruch_obliegenheit :
     VersVG.Obliegenheit.folge (verletzung true (some ⟨2027, 4, 12⟩) false) = .keineLeistungsfreiheit := by
   decide
 
-/-- Teil 6: Zahlungsfrist von zehn Tagen: unwirksam, daher keine Leistungsfreiheit für den Einbruch (am
-    Tag 235, zugegangen am Tag 200); mit 14 Tagen wäre Anna leistungsfrei gewesen, wenn sie nicht
-    unverschuldet an der Zahlung verhindert war. -/
+/-- Teil 6: Zahlungsfrist von zehn Tagen: unwirksam, daher keine Leistungsfreiheit für den Einbruch (angenommen: Mahnung zugegangen am
+    18. Jänner 2027, Einbruch am 22. Februar 2027); mit 14 Tagen wäre der Versicherer leistungsfrei gewesen, wenn Anna nicht
+    unverschuldet an der Zahlung verhindert war und mehr als ein kleiner Rest offen war (§ 39a VersVG). -/
 theorem folgepraemie_zehn_tage :
-    VersVG.Praemienverzug.leistungsfreiFolge
-      { schriftlich := true, tage := 10, rechtsfolgenAngegeben := true, zugang := 200 } 235 false
-      = false ∧
-    VersVG.Praemienverzug.leistungsfreiFolge
-      { schriftlich := true, tage := 14, rechtsfolgenAngegeben := true, zugang := 200 } 235 false
-      = true ∧
-    VersVG.Praemienverzug.leistungsfreiFolge
-      { schriftlich := true, tage := 14, rechtsfolgenAngegeben := true, zugang := 200 } 235 true
-      = false := by
-  decide
+    let mahnung (tage : Nat) : VersVG.Praemienverzug.Fristbestimmung :=
+      ⟨⟨2027, 1, 1⟩, true, tage, true, .richtig, ⟨2027, 1, 18⟩, none⟩
+    VersVG.Praemienverzug.leistungsfreiFolge (mahnung 10) ⟨2027, 2, 22⟩ ⟨false, false⟩ = some .nein ∧
+    VersVG.Praemienverzug.leistungsfreiFolge (mahnung 14) ⟨2027, 2, 22⟩ ⟨false, false⟩ = some .ja ∧
+    VersVG.Praemienverzug.leistungsfreiFolge (mahnung 14) ⟨2027, 2, 22⟩ ⟨true, false⟩ = some .nein := by
+  decide +kernel
 
 /-- Teil 7 (nur falls der Vertrag noch besteht): Die Kündigung am 5. April 2027 liegt innerhalb eines Monats seit dem Abschluss der
     Verhandlungen am 10. März 2027. Der Monat endet am Samstag, 10. April; es genügt darum noch der Zugang am Montag, 12. April
