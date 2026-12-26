@@ -262,6 +262,7 @@ DIAGRAMM_SEITEN = [
     ("site/stpo-diagramme.md", "diagramme/stpo.html"),
     ("site/kurzzeitvermietung-diagramm.md", "diagramme/kurzzeitvermietung.html"),
     ("site/wasserbewilligung-diagramm.md", "diagramme/wasserbewilligung.html"),
+    ("site/oelunfall-diagramm.md", "diagramme/oelunfall.html"),
 ]
 # Unterseiten unter „Verwandte Projekte“ (je Projekt oder Gruppe eine Seite): (Quelle, Ausgabe). Navigation „Verwandte Projekte“.
 VERWANDTE_SEITEN = [
@@ -1821,6 +1822,7 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "GewaesserReinhalten": 4,  # AustrianLawLean/Fragen/GewaesserReinhalten.lean (§§ 30 bis 33 WRG)
     "MitbestimmungImKonzern": 2,  # AustrianLawLean/Fragen/MitbestimmungImKonzern.lean (ArbVG §§ 244 bis 271)
     "BetriebsratInDerPraxis": 2,  # AustrianLawLean/Fragen/BetriebsratInDerPraxis.lean (§§ 43 bis 75 ArbVG)
     "SeBetriebsrat": 2,  # AustrianLawLean/Fragen/SeBetriebsrat.lean

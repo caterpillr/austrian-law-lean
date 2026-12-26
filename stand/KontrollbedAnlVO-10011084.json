@@ -1,0 +1,22 @@
+{
+  "gesetzesnummer": "10011084",
+  "indizes": [
+    "81/01 Wasserrechtsgesetz 1959"
+  ],
+  "normen": [
+    {
+      "kurz": "KontrollbedAnlVO",
+      "gesetzesnummer": "10011084",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12141831",
+      "hash": "sha256:d2976a5b99d5c04e523c80817bd774bd31a6997ab0009054cb2005052bb4dce3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Lageranlagen31a.lean"
+      ],
+      "notiz": "BGBl. II Nr. 4/1998 zu § 31a Abs 3 WRG, Menge über 1 000 l"
+    }
+  ]
+}
