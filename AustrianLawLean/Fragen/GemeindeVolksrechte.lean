@@ -73,7 +73,7 @@ theorem frage_ktn_petition :
 
 open SbgGO.Volksrechte in
 /-- **Frage:** Ihr Bürgerbegehren in Salzburg hat Unterschriften von 8 Prozent der Wahlberechtigten, weil bisher zu wenige unterschrieben haben. Bekommen Sie eine Nachfrist?
-**Antwort:** Nein, in Salzburg gibt es die Nachfrist nur, wenn Unterschriften Nichtberechtigter fehlen. Auch dann gibt es sie nicht, wenn die Zahl selbst mit deren Ersatz nicht erreicht wäre. -/
+**Antwort:** Nein, in Salzburg gibt es die Nachfrist nur, wenn Personen unterschrieben haben, die das nicht durften, und die Zahl deshalb nicht reicht. Ersetzt man diese Unterschriften, müsste die nötige Zahl erreicht sein. -/
 theorem frage_sbg_nachfrist :
     begehrenNachfristZuSetzen 160 0 2000 ⟨2026, 12, 1⟩ = some false ∧
     begehrenNachfristZuSetzen 160 40 2000 ⟨2026, 12, 1⟩ = some true := by decide +kernel

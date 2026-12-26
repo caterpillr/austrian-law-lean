@@ -293,5 +293,8 @@ example : anspruch { musterKrank with grund := .dienstunfall } 42 = some .voll �
     anspruch { musterKrank with grund := .dienstunfall, angerechnet := 240 } 2 = some .voll ∧
     anspruch { musterKrank with grund := .dienstunfall, angerechnet := 240 } 3 = some .offen ∧
     anspruch { musterKrank with gewicht := 4 } 63 = some .voll := by decide
+-- Krankheit mit 40 angerechneten Tagen: ein Viertel bis zum 44. Tag, dann nichts
+example : anspruch { musterKrank with angerechnet := 240 } 44 = some .viertel ∧
+    anspruch { musterKrank with angerechnet := 240 } 45 = some .nichts := by decide
 
 end AustrianLawLean.OoeLVBG.Dienstverhinderung
