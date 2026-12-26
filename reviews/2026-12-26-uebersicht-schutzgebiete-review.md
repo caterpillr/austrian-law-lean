@@ -183,7 +183,7 @@ K1: 2, K2: 9, K3: 3, K4: 5.
 
 | Nr | Erledigung |
 |---|---|
-| B1 | Verordnung Neusiedlersee gelesen und ins Modul aufgenommen: Zelten und Lagern verboten (nur im Gebiet des § 1, nicht im ganzen Park), Schilfsperre; Hunde, Feuer, Rad: verboten, was die Schutzziele gefährdet. Bei den anderen Parks: Donau-Auen NÖ und Thayatal sind in Teilen auch Naturschutzgebiet (§ 4 Abs 3 NÖ NPG), jetzt in Zellen und Punkt genannt; in Salzburg Sonderschutzgebiete; Wien Europaschutzgebiet (nicht auf Besucherregeln gelesen); in den Kalkalpen keines gefunden. |
+| B1 | Verordnung Neusiedlersee gelesen und ins Modul aufgenommen: Zelten und Lagern verboten (nur im Gebiet des § 1, nicht im ganzen Park), Schilfsperre; Hunde, Feuer, Rad: verboten, was die Schutzziele gefährdet. Bei den anderen Parks: Donau-Auen NÖ und Thayatal sind in Teilen auch Naturschutzgebiet (§ 4 Abs 3 NÖ NPG), jetzt in Zellen und Punkt genannt; in Salzburg Sonderschutzgebiete; Wien Europaschutzgebiet (nicht auf Besucherregeln gelesen); in den Kalkalpen keines gefunden. **Offen:** Eine Titelsuche mit den Gemeindenamen für jeden Park wurde nicht durchgehend gemacht (etwa Gesäuse, Hohe Tauern Tirol). |
 | B2 | Ausschluss nach Land und Nummer, Zusatzsuchen; 450 statt 426 Einträge; Trefferliste im Repo, der Test verlangt Eintrag oder Grund. ‚Rauth‘ (Titel nennt ein Naturschutzgebiet) ist jetzt gelistet. |
 | B3 | Punkt zum Feuer im Wald und zu Reiten und Forststraßen; Zellen nennen das Waldverbot. |
 | B4 | Punkt Drohnen (NÖ, Kärnten, Salzburg ab 2027, Lainzer Tiergarten, Möchlinger Au) mit Verweis aufs Luftfahrtrecht. |
