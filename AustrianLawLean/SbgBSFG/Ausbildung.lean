@@ -52,6 +52,13 @@ Suche im RIS am 26. 12. 2026 (siehe `SbgBSFG.Umfang`): keine Entscheidung zum Sa
 
 ## Nicht modelliert
 
+* @nicht-modelliert p9/abs2: Lehrstoff (Katalog).
+* @nicht-modelliert p9/abs5: Zuständigkeit für die Zulassung (Bescheid des Kommissionsvorsitzenden).
+* @nicht-modelliert p9/abs6: Gliederung und Gegenstände der Prüfung (Katalog).
+* @nicht-modelliert p10/abs2: Lehrstoff (Katalog).
+* @nicht-modelliert p10/abs5: Zuständigkeit für die Zulassung (Bescheid des Kommissionsvorsitzenden).
+* @nicht-modelliert p10/abs6: Gliederung und Gegenstände der Prüfung (Katalog).
+* @nicht-modelliert p10/abs1/satz1-2: Zweck und Gliederung des Lehrgangs, ohne Rechenregel.
 * § 32 Abs 4 (die Ausbildung der Sportakademie des Bundes gilt zwei Jahre nach Erlass der Richtlinien als Ausbildung nach diesem
   Gesetz): `teilgenommen` der Prüfungszulassung umfasst diesen Altfall nicht.
 * @nicht-modelliert p8/abs1: Grundsatz, dass Kenntnisse in Lehrgängen erworben und durch Prüfungen nachgewiesen werden; keine eigene Rechenregel.
