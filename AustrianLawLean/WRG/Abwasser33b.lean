@@ -85,7 +85,8 @@ Abgefragt: VwGH Norm „WRG 1959 §33b“ mit Suchwort „Verdünnung“ (0 Tref
 
 ## Annahmen
 
-* Die Fristen des § 33c und § 33d sind Zeiträume ab dem Inkrafttreten der Verordnung bzw. des Programms. Ob sie Verfahrensfristen (§ 33 AVG) oder materiellrechtliche Fristen (§ 903 ABGB, Art 5 EuFrÜb) sind, ist nicht entschieden: Das Ende an einem Tag, an dem beide Regeln verschieden ausgehen, ist `offen` (`fristHandlung`).
+* Ob ein Wasserkörper schlechter als der verordnete gute Zustand ist (§ 33d Abs 1), ist Eingabe; den Zielzustand und die Zustandsbewertung behandelt `WRG.Gewaesserziele30`.
+* Die Fristen des § 33c und § 33d sind Zeiträume ab dem Inkrafttreten der Verordnung bzw. des Programms. Ob sie Verfahrensfristen (§ 33 AVG) oder materiellrechtliche Fristen (§ 903 ABGB, Art 5 EuFrÜb) sind, ist nicht entschieden: Das Ende an einem Tag, an dem beide Regeln verschieden ausgehen, ist `offen` (`fristHandlungCovidOffen`).
 * Berührt eine Frist den Zeitraum vom 22. März bis 30. April 2020 (COVID-19-VwBG) und ist sie sonst abgelaufen, ist sie `offen`: Ob das COVID-19-VwBG sie verlängert, ist nicht geprüft.
 * § 33c wird erst für Verordnungen ab dem 26. April 2017 gerechnet; frühere Fassungen sind nicht gelesen. § 145a Abs 4 sagt, dass § 33c für Sachverhalte, auf die er am 23. Dezember 2012 anzuwenden war, weiterhin anzuwenden ist (nicht gerechnet).
 
@@ -138,8 +139,9 @@ open AustrianLawLean.Grundlagen.Fristende (rechtzeitigAvgOderArt5)
 /-- Reicht die Zeit von `beginn` bis `ende` in den Zeitraum vom 22. März bis 30. April 2020? -/
 def fruehjahr2020Beruehrt (beginn ende : Datum) : Bool := Datum.le beginn ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende
 
-/-- Ist eine Handlung am Tag `tag` noch in der Frist, die mit `beginn` anfängt und rechnerisch am `ende` endet? Bis zum Ende ja. Danach offen, wenn die Frist das Frühjahr 2020 berührt, sonst nach § 33 AVG oder Art 5 EuFrÜb (offen, wenn sie auseinandergehen). -/
-def fristHandlung (beginn ende tag : Datum) : Wertung :=
+/-- Die Grenze des Modells steckt im Namen: Berührt die Frist das Frühjahr 2020 und ist sie rechnerisch abgelaufen, ist sie `offen`, auch wenn die Handlung Jahre später liegt (COVID-19-VwBG nicht geprüft).
+    Ist eine Handlung am Tag `tag` noch in der Frist, die mit `beginn` anfängt und rechnerisch am `ende` endet? Bis zum Ende ja. Danach offen, wenn die Frist das Frühjahr 2020 berührt, sonst nach § 33 AVG oder Art 5 EuFrÜb (offen, wenn sie auseinandergehen). -/
+def fristHandlungCovidOffen (beginn ende tag : Datum) : Wertung :=
   if Datum.le tag ende then .ja
   else if fruehjahr2020Beruehrt beginn ende then .offen
   else rechtzeitigAvgOderArt5 ende tag
@@ -151,10 +153,24 @@ def fristHandlung (beginn ende tag : Datum) : Wertung :=
 def auflagenNachStandDerTechnik (einleitungInGewaesserOderBewilligteKanalisation : Bool) : Wertung :=
   if einleitungInGewaesserOderBewilligteKanalisation then .ja else .offen
 
+/-- Ergebnis zur Berücksichtigung der Reinigungsleistung. -/
+inductive Reinigung where
+  | beruecksichtigbar
+  /-- Die Bedingung des Satzes fehlt. -/
+  | bedingungFehlt
+  /-- Keine bewilligte Kanalisation: nicht nach diesem Satz; andere Gründe regelt er nicht. -/
+  | nichtNachDiesemSatz
+  | offen
+  deriving DecidableEq, Repr
+
 /-- Ob die Reinigungsleistung der Kläranlage bei Einleitung in die Kanalisation berücksichtigt werden darf (Abs 1 Satz 2): gleichwertiges Schutzniveau und keine höhere Belastung.
     @key p33b/abs1/satz2 -/
-def reinigungsleistungBeruecksichtigbar (bewilligteKanalisation : Bool) (gleichwertig keineHoehereBelastung : Wertung) : Wertung :=
-  (Wertung.ofBool bewilligteKanalisation).und (gleichwertig.und keineHoehereBelastung)
+def reinigungsleistungBeruecksichtigbar (bewilligteKanalisation : Bool) (gleichwertig keineHoehereBelastung : Wertung) : Reinigung :=
+  if !bewilligteKanalisation then .nichtNachDiesemSatz
+  else match gleichwertig.und keineHoehereBelastung with
+    | .ja => .beruecksichtigbar
+    | .nein => .bedingungFehlt
+    | .offen => .offen
 
 /-- Ob eine Einleitung gefährlicher Abwasserinhaltsstoffe nach Abs 2 nicht schon ausgeschlossen ist (notwendige Bedingungen: Vermeidung nicht möglich und wasserwirtschaftliche Verhältnisse lassen sie zu).
     @key p33b/abs2/satz1 -/
@@ -242,11 +258,12 @@ def imInternetZuVeroeffentlichen (industrieanlage wenigerStrengAlsBvt : Bool) : 
     @key p33c/abs1/satz1 -/
 def verordnungsfristZulaessig (jahre : Nat) : Bool := decide (jahre ≤ 10)
 
-/-- § 33c Abs 1 Satz 2: Das Sanierungsprojekt muss binnen zwei Jahren nach dem Inkrafttreten der Verordnung (auch des Landeshauptmannes nach § 55g Abs 1 Z 2) vorgelegt werden, sonst ist die Anlage mit Ablauf der Sanierungsfrist stillzulegen. Für Verordnungen vor dem 26. April 2017 rechnet das Modell nicht.
+/-- Die Grundfrist ohne eine Verlängerung nach § 33c Abs 3 oder 4: Ein `nein` sagt nicht, dass die Vorlage verspätet ist, wenn die Frist verlängert wurde.
+    § 33c Abs 1 Satz 2: Das Sanierungsprojekt muss binnen zwei Jahren nach dem Inkrafttreten der Verordnung (auch des Landeshauptmannes nach § 55g Abs 1 Z 2) vorgelegt werden, sonst ist die Anlage mit Ablauf der Sanierungsfrist stillzulegen. Für Verordnungen vor dem 26. April 2017 rechnet das Modell nicht.
     @key p33c/abs1/satz2 -/
-def projektRechtzeitig (inkrafttreten vorlage : Datum) : Wertung :=
+def projektInGrundfrist (inkrafttreten vorlage : Datum) : Wertung :=
   if Datum.lt inkrafttreten ⟨2017, 4, 26⟩ then .offen
-  else fristHandlung inkrafttreten (inkrafttreten.plusJahre 2) vorlage
+  else fristHandlungCovidOffen inkrafttreten (inkrafttreten.plusJahre 2) vorlage
 
 /-- § 33c Abs 2: Die Behörde hat die Fristen zu verkürzen, wenn die Emission das Dreifache der verordneten Werte überschreitet oder die Sanierung ohne erheblichen Aufwand möglich ist.
     @key p33c/abs2/satz1
@@ -275,9 +292,12 @@ def verlaengerungAbs3 (antrag : Bool) (unverhaeltnismaessig : Wertung) (jahre : 
     | .offen => .offen
 
 /-- § 33c Abs 4 Satz 1: Verlängerung, wenn die Frist ohne Verschulden nicht einzuhalten war oder schon wesentliche Schritte unternommen sind.
+    Fehlt die Begründung des Antrags, ist offen, was folgt: Der Text verlangt sie, nennt aber keine Folge (ein Verbesserungsauftrag liegt nahe, nicht geprüft).
     @key p33c/abs4/satz1 -/
 def verlaengerungAbs4 (antragBegruendet : Bool) (ohneVerschuldenUnmoeglich wesentlicheSchritte : Wertung) : Wertung :=
-  (Wertung.ofBool antragBegruendet).und (ohneVerschuldenUnmoeglich.oder wesentlicheSchritte)
+  match ohneVerschuldenUnmoeglich.oder wesentlicheSchritte with
+  | .nein => .nein
+  | g => if antragBegruendet then g else .offen
 
 /-- Was mit dem Ablauf der Sanierungsfrist geschieht. -/
 inductive Fristlauf where
@@ -290,12 +310,15 @@ inductive Fristlauf where
   deriving DecidableEq, Repr
 
 /-- § 33c Abs 3 Satz 2 und 3 und Abs 4 Satz 2 und 3: rechtzeitiger Antrag hemmt bis zur rechtskräftigen Entscheidung; wird gegen die Abweisung der VwGH oder VfGH angerufen, verlängert sich der Ablauf bis zu dessen Entscheidung.
+    War der Antrag nicht rechtzeitig, ist das offen.
     @key p33c/abs3/satz2
     @key p33c/abs3/satz3
     @key p33c/abs4/satz2
     @key p33c/abs4/satz3 -/
 def ablaufDerFrist (antragRechtzeitig : Wertung) (rechtskraeftigEntschieden abgewiesenUndGerichtAngerufen gerichtHatEntschieden : Bool) : Fristlauf :=
-  if abgewiesenUndGerichtAngerufen && !gerichtHatEntschieden then .bisZumGerichtsurteil
+  if abgewiesenUndGerichtAngerufen && !gerichtHatEntschieden then
+    -- Satz 2 verlangt den rechtzeitigen Antrag; ob Satz 3 ihn voraussetzt, sagt der Text nicht.
+    (if antragRechtzeitig = .ja then .bisZumGerichtsurteil else .offen)
   else if rechtskraeftigEntschieden then .laeuft
   else match antragRechtzeitig with
     | .ja => .gehemmt
@@ -333,11 +356,12 @@ def sanierungspflichtEntfaellt (imWesentlichenStandDerTechnik aufwandAusserVerha
 def sanierungsprogrammGeboten (schlechterAlsGuterZustand andersZweckmaessiger : Wertung) : Wertung :=
   schlechterAlsGuterZustand.und andersZweckmaessiger.nicht
 
-/-- § 33d Abs 3 Satz 1: Projekt spätestens zwei Jahre nach dem Inkrafttreten des Programms (wenn es Sanierungsfristen festlegt). Vor dem 26. April 2017 rechnet das Modell nicht.
+/-- Die Grundfrist ohne eine Verlängerung nach § 33d Abs 4 (siehe `verlaengerung33d`).
+    § 33d Abs 3 Satz 1: Projekt spätestens zwei Jahre nach dem Inkrafttreten des Programms (wenn es Sanierungsfristen festlegt). Vor dem 26. April 2017 rechnet das Modell nicht.
     @key p33d/abs3/satz1 -/
-def programmProjektRechtzeitig (inkrafttreten vorlage : Datum) : Wertung :=
+def programmProjektInGrundfrist (inkrafttreten vorlage : Datum) : Wertung :=
   if Datum.lt inkrafttreten ⟨2017, 4, 26⟩ then .offen
-  else fristHandlung inkrafttreten (inkrafttreten.plusJahre 2) vorlage
+  else fristHandlungCovidOffen inkrafttreten (inkrafttreten.plusJahre 2) vorlage
 
 /-- § 33d Abs 4 Satz 4: späteste Sanierungsfrist im letzten Planungszyklus. -/
 def letztesSanierungsende : Datum := ⟨2027, 12, 22⟩
@@ -397,8 +421,8 @@ theorem wrg_strengere_werte_faelle :
 theorem wrg_ausnahme_faelle :
     ausnahmeVoraussetzungen .ja .ja .nein = .ja ∧ ausnahmeVoraussetzungen .ja .nein .ja = .ja ∧ ausnahmeVoraussetzungen .ja .nein .nein = .nein ∧
     ausnahmeVoraussetzungen .nein .ja .ja = .nein ∧ gefaehrlicheEinleitungNichtAusgeschlossen .ja .nein = .nein ∧
-    ausnahmeBescheidOrdnungsgemaess .ja .nein = .nein ∧ reinigungsleistungBeruecksichtigbar false .ja .ja = .nein ∧
-    reinigungsleistungBeruecksichtigbar true .ja .ja = .ja ∧ auflagenNachStandDerTechnik true = .ja ∧ auflagenNachStandDerTechnik false = .offen := by
+    ausnahmeBescheidOrdnungsgemaess .ja .nein = .nein ∧ reinigungsleistungBeruecksichtigbar false .ja .ja = .nichtNachDiesemSatz ∧
+    reinigungsleistungBeruecksichtigbar true .ja .ja = .beruecksichtigbar ∧ reinigungsleistungBeruecksichtigbar true .offen .ja = .offen ∧ auflagenNachStandDerTechnik true = .ja ∧ auflagenNachStandDerTechnik false = .offen := by
   decide
 
 /-- Alte Bewilligungen und Berichtspflichten. -/
@@ -414,26 +438,27 @@ theorem wrg_verkuerzung_grenze :
 
 /-- Zwei Jahre für das Projekt: am letzten Tag rechtzeitig, danach nicht; über das Frühjahr 2020 offen; für ältere Verordnungen rechnet das Modell nicht. -/
 theorem wrg_frist33c_grenzen :
-    projektRechtzeitig ⟨2023, 3, 6⟩ ⟨2025, 3, 6⟩ = .ja ∧ projektRechtzeitig ⟨2023, 3, 6⟩ ⟨2025, 3, 7⟩ = .nein ∧
-    projektRechtzeitig ⟨2018, 4, 6⟩ ⟨2020, 4, 7⟩ = .offen ∧ projektRechtzeitig ⟨2016, 3, 6⟩ ⟨2017, 3, 6⟩ = .offen ∧
-    programmProjektRechtzeitig ⟨2023, 3, 6⟩ ⟨2025, 3, 7⟩ = .nein ∧ verordnungsfristZulaessig 10 = true ∧ verordnungsfristZulaessig 11 = false := by
+    projektInGrundfrist ⟨2023, 3, 6⟩ ⟨2025, 3, 6⟩ = .ja ∧ projektInGrundfrist ⟨2023, 3, 6⟩ ⟨2025, 3, 7⟩ = .nein ∧
+    projektInGrundfrist ⟨2018, 4, 6⟩ ⟨2020, 4, 7⟩ = .offen ∧ projektInGrundfrist ⟨2016, 3, 6⟩ ⟨2017, 3, 6⟩ = .offen ∧
+    programmProjektInGrundfrist ⟨2023, 3, 6⟩ ⟨2025, 3, 7⟩ = .nein ∧ verordnungsfristZulaessig 10 = true ∧ verordnungsfristZulaessig 11 = false := by
   decide +kernel
 
 /-- Fristende an einem Samstag (8. März 2025): am Montag darauf noch rechtzeitig. -/
 theorem wrg_frist33c_wochenende :
-    projektRechtzeitig ⟨2023, 3, 8⟩ ⟨2025, 3, 10⟩ = .ja ∧ projektRechtzeitig ⟨2023, 3, 8⟩ ⟨2025, 3, 11⟩ = .nein := by decide +kernel
+    projektInGrundfrist ⟨2023, 3, 8⟩ ⟨2025, 3, 10⟩ = .ja ∧ projektInGrundfrist ⟨2023, 3, 8⟩ ⟨2025, 3, 11⟩ = .nein := by decide +kernel
 
 /-- Verlängerung nach Abs 3 und 4: höchstens fünf Jahre; Abs 4 braucht Begründung und einen der zwei Gründe. -/
 theorem wrg_verlaengerung33c_faelle :
     verlaengerungAbs3 true .ja 5 = .zuVerlaengern ∧ verlaengerungAbs3 true .ja 6 = .ueberHoechstmass ∧ verlaengerungAbs3 false .ja 5 = .nichtNachDiesemAbsatz ∧
     verlaengerungAbs3 true .nein 5 = .nichtNachDiesemAbsatz ∧ verlaengerungAbs3 true .offen 5 = .offen ∧ verlaengerungAbs4 true .ja .nein = .ja ∧
-    verlaengerungAbs4 true .nein .ja = .ja ∧ verlaengerungAbs4 false .ja .ja = .nein := by decide
+    verlaengerungAbs4 true .nein .ja = .ja ∧ verlaengerungAbs4 false .ja .ja = .offen ∧ verlaengerungAbs4 false .nein .nein = .nein ∧ verlaengerungAbs4 true .offen .nein = .offen := by decide
 
 /-- Hemmung und Verlängerung des Fristablaufs. -/
 theorem wrg_fristlauf_faelle :
     ablaufDerFrist .ja false false false = .gehemmt ∧ ablaufDerFrist .ja true false false = .laeuft ∧ ablaufDerFrist .nein false false false = .laeuft ∧
     ablaufDerFrist .offen false false false = .offen ∧ ablaufDerFrist .ja true true false = .bisZumGerichtsurteil ∧
-    ablaufDerFrist .nein true true true = .laeuft := by decide
+    ablaufDerFrist .nein true true true = .laeuft ∧
+    ablaufDerFrist .nein true true false = .offen ∧ ablaufDerFrist .offen true true false = .offen := by decide
 
 /-- Entziehung ohne mehrmalige Mahnung: eine Mahnung genügt, ganz ohne Mahnung ist offen. -/
 theorem wrg_entziehung_faelle :
@@ -462,13 +487,13 @@ theorem wrg_verlaengerung33d_grenzen :
 theorem wrg_fruehjahr2020_grenzen :
     fruehjahr2020Beruehrt ⟨2020, 4, 30⟩ ⟨2020, 5, 5⟩ = true ∧ fruehjahr2020Beruehrt ⟨2020, 5, 1⟩ ⟨2020, 6, 1⟩ = false ∧
     fruehjahr2020Beruehrt ⟨2020, 1, 1⟩ ⟨2020, 3, 22⟩ = true ∧ fruehjahr2020Beruehrt ⟨2020, 1, 1⟩ ⟨2020, 3, 21⟩ = false ∧
-    fristHandlung ⟨2020, 3, 1⟩ ⟨2020, 4, 1⟩ ⟨2020, 4, 1⟩ = .ja ∧ reinigungsleistungBeruecksichtigbar true .ja .nein = .nein := by decide +kernel
+    fristHandlungCovidOffen ⟨2020, 3, 1⟩ ⟨2020, 4, 1⟩ ⟨2020, 4, 1⟩ = .ja ∧ reinigungsleistungBeruecksichtigbar true .ja .nein = .bedingungFehlt := by decide +kernel
 
 /-- Die Projektfristen gelten für Verordnungen ab dem 26. April 2017; am Stichtag zählen zwei Jahre. -/
 theorem wrg_frist33c_stichtag :
-    projektRechtzeitig ⟨2017, 4, 26⟩ ⟨2019, 4, 26⟩ = .ja ∧ projektRechtzeitig ⟨2017, 4, 25⟩ ⟨2018, 1, 1⟩ = .offen ∧
-    programmProjektRechtzeitig ⟨2017, 4, 26⟩ ⟨2019, 4, 26⟩ = .ja ∧ programmProjektRechtzeitig ⟨2017, 4, 25⟩ ⟨2018, 1, 1⟩ = .offen ∧
-    programmProjektRechtzeitig ⟨2023, 3, 6⟩ ⟨2025, 3, 6⟩ = .ja := by decide +kernel
+    projektInGrundfrist ⟨2017, 4, 26⟩ ⟨2019, 4, 26⟩ = .ja ∧ projektInGrundfrist ⟨2017, 4, 25⟩ ⟨2018, 1, 1⟩ = .offen ∧
+    programmProjektInGrundfrist ⟨2017, 4, 26⟩ ⟨2019, 4, 26⟩ = .ja ∧ programmProjektInGrundfrist ⟨2017, 4, 25⟩ ⟨2018, 1, 1⟩ = .offen ∧
+    programmProjektInGrundfrist ⟨2023, 3, 6⟩ ⟨2025, 3, 6⟩ = .ja := by decide +kernel
 
 /-- § 33d Abs 4: ohne Nachweis keine Verlängerung; genau am Höchstdatum ist sie noch möglich. -/
 theorem wrg_verlaengerung33d_hoechstdatum :

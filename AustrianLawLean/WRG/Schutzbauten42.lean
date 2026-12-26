@@ -62,12 +62,12 @@ Abgefragt: VwGH Norm „WRG 1959 §42“ (17, erste zehn), „§42a“ (1), „�
 ## Annahmen
 
 * Ob ein Gebiet ein potenzielles signifikantes Hochwasserrisiko hat, ob ein Vorteil oder ein Nutzen erheblich ist und welcher Beitrag angemessen ist, sind Wertungen oder Eingaben. Die Verordnungen und Pläne sind nicht gelesen.
-* Die Auflagefrist für die Stellungnahme zum Gefahrenzonenplan beträgt vier Wochen ab dem Auflegungstag (28 Tage); ob dafür § 33 AVG oder Art 5 EuFrÜb gilt, ist nicht entschieden (`WRG.Abwasser33b.fristHandlung`). Geschäftsgang und Postlauf sind nicht modelliert: Maßgeblich ist der Eingang.
+* Die Auflagefrist für die Stellungnahme zum Gefahrenzonenplan beträgt vier Wochen ab dem Auflegungstag (28 Tage); ob dafür § 33 AVG oder Art 5 EuFrÜb gilt, ist nicht entschieden (`WRG.Abwasser33b.fristHandlungCovidOffen`). Geschäftsgang und Postlauf sind nicht modelliert: Maßgeblich ist der Eingang.
 * Geld in ganzen Cent; der Anteil nach dem Verhältnis wird abgerundet.
 
 ## Befunde
 
-* **Befund in Alltagssprache (`wrg_schutz_wer42`):** Vor Hochwasser muss sich zunächst jeder selbst schützen, dem die bedrohte Liegenschaft gehört, soweit niemand anderer verpflichtet ist; wird dadurch fremdes Eigentum gefährdet, müssen Schutzmaßnahmen selbst gesetzt oder geduldet werden.
+* **Befund in Alltagssprache (`wrg_schutz_wer42`):** Ein Haus vor Hochwasser zu schützen, bleibt zunächst dessen Eigentümerin oder Eigentümer überlassen. Gefährdet das Unterlassen fremdes Eigentum und ist niemand anderer verpflichtet, müssen Schutzmaßnahmen auf Kosten der Geschützten gesetzt oder geduldet werden.
 * **Befund in Alltagssprache (`wrg_stellungnahme42a_grenzen`):** Zum Entwurf eines Gefahrenzonenplans kann man nur binnen vier Wochen schriftlich Stellung nehmen und braucht ein berechtigtes Interesse.
 
 ## Nicht modelliert
@@ -94,28 +94,28 @@ namespace AustrianLawLean.WRG.Schutzbauten42
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.WRG.Abwasser33b (fristHandlung)
+open AustrianLawLean.WRG.Abwasser33b (fristHandlungCovidOffen)
 
-/-! ## § 42: wer baut Schutz -/
+/-! ## § 42: wem der Schutz überlassen ist -/
 
-/-- Wer die Schutzvorkehrungen herzustellen hat. -/
-inductive Lastenträger where
+/-- Wem die Herstellung der Schutzvorkehrungen überlassen ist. -/
+inductive Herstellung where
   /-- Ein anderer, der dazu verpflichtet ist. -/
   | verpflichteteAndere
-  /-- Zunächst die Eigentümer der bedrohten oder beschädigten Liegenschaften und Anlagen. -/
-  | eigentuemerDerBedrohten
+  /-- Die Herstellung bleibt zunächst den Eigentümern der bedrohten oder beschädigten Liegenschaften und Anlagen überlassen (keine Pflicht). -/
+  | eigentuemerUeberlassen
   | offen
   deriving DecidableEq, Repr
 
-/-- § 42 Abs 1: Die Herstellung bleibt den Eigentümern der bedrohten Liegenschaften und Anlagen überlassen, sofern keine Verpflichtungen anderer bestehen (auch nach §§ 44, 47, 50).
+/-- § 42 Abs 1: ‚Überlassen‘ ist keine Pflicht. Die Herstellung bleibt den Eigentümern der bedrohten Liegenschaften und Anlagen überlassen, sofern keine Verpflichtungen anderer bestehen (auch nach §§ 44, 47, 50).
     @key p42/abs1 -/
-def herstellungslast (andereVerpflichtet : Wertung) : Lastenträger :=
+def herstellungUeberlassen (andereVerpflichtet : Wertung) : Herstellung :=
   match andereVerpflichtet with
   | .ja => .verpflichteteAndere
-  | .nein => .eigentuemerDerBedrohten
+  | .nein => .eigentuemerUeberlassen
   | .offen => .offen
 
-/-- § 42 Abs 2: Unterlassen die Berufenen den Schutz und droht fremdem Eigentum Schaden, ohne dass Dritte verpflichtet sind, müssen sie die nötigen Maßnahmen auf Kosten der Geschützten selbst vornehmen oder gestatten und nach Vorteil beitragen.
+/-- § 42 Abs 2: Unterlassen die Berufenen den Schutz und droht fremdem Eigentum Schaden, ohne dass Dritte verpflichtet sind, müssen sie die nötigen Maßnahmen auf Kosten der Geschützten selbst vornehmen oder gestatten und nach Verhältnis des erlangten Vorteiles oder nach dem Grade des abgewendeten Nachteiles beitragen.
     @key p42/abs2 -/
 def mussSchuetzenOderDulden (unterlassen gefahrFuerFremdes dritteVerpflichtet : Wertung) : Wertung :=
   unterlassen.und (gefahrFuerFremdes.und dritteVerpflichtet.nicht)
@@ -157,7 +157,7 @@ def zoneAbzuleiten (schadenswirkung zuwachsVerhindern gefahrReduzieren spaetereM
     @key p42a/abs3/satz5 -/
 def stellungnahmeZulaessig (beginn eingang : Datum) (schriftlich : Bool) (interesseGlaubhaft : Wertung) : Wertung :=
   if Datum.lt beginn ⟨2011, 3, 31⟩ || Datum.lt eingang beginn then .offen
-  else (Wertung.ofBool schriftlich).und (interesseGlaubhaft.und (fristHandlung beginn (beginn.plusTage 28) eingang))
+  else (Wertung.ofBool schriftlich).und (interesseGlaubhaft.und (fristHandlungCovidOffen beginn (beginn.plusTage 28) eingang))
 
 /-! ## §§ 43 bis 45 -/
 
@@ -190,9 +190,9 @@ def vorteilZaehlt (ausErstenArbeiten ausSpaeterenArbeiten imRahmenDesEntwurfs : 
 
 /-! ## Sätze -/
 
-/-- Wer baut: die Eigentümer selbst, wenn niemand verpflichtet ist; fremde Gefahr verpflichtet, außer Dritte sind es. -/
+/-- Ohne Verpflichtete bleibt der Schutz den Eigentümern überlassen; erst fremde Gefahr verpflichtet, außer Dritte sind es. -/
 theorem wrg_schutz_wer42 :
-    herstellungslast .ja = .verpflichteteAndere ∧ herstellungslast .nein = .eigentuemerDerBedrohten ∧ herstellungslast .offen = .offen ∧
+    herstellungUeberlassen .ja = .verpflichteteAndere ∧ herstellungUeberlassen .nein = .eigentuemerUeberlassen ∧ herstellungUeberlassen .offen = .offen ∧
     mussSchuetzenOderDulden .ja .ja .nein = .ja ∧ mussSchuetzenOderDulden .ja .ja .ja = .nein ∧ mussSchuetzenOderDulden .ja .nein .nein = .nein ∧
     mussSchuetzenOderDulden .nein .ja .nein = .nein := by decide
 

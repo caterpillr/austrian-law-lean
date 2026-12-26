@@ -9,11 +9,13 @@ Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index
 So ist das Bild zu lesen:
 
 * Kästen mit **einfachem Rand** sind Fragen.
-* Kästen mit **doppeltem Rand** sind Ergebnisse. Das Wort am Anfang nennt das Ergebnis: BEWILLIGUNG NÖTIG, BEFREIT, OHNE BEWILLIGUNG befugt, SCHON BEWILLIGUNGSPFLICHTIG nach § 9 oder § 41, KEINE BEWILLIGUNG nach der genannten Bestimmung.
+* Kästen mit **doppeltem Rand** sind Ergebnisse. Das Wort am Anfang nennt das Ergebnis: BEWILLIGUNG NÖTIG, BEFREIT, OHNE BEWILLIGUNG befugt, SCHON BEWILLIGUNGSPFLICHTIG nach § 9 oder § 41, NACH DIESEN FRAGEN KEINE Bewilligung, OFFEN.
 
 <!-- SVG:bauen-am-wasser|Entscheidungsbaum zur wasserrechtlichen Bewilligung beim Bauen am Wasser: Herstellungen, Schutzbauten und Entwässerung -->
 
-‚Keine Bewilligung‘ nach einer Bestimmung heißt nicht ‚erlaubt‘. Nicht geprüft sind vor allem die Nutzung des Wassers selbst (§§ 9 und 10, siehe [Wasser nutzen](wasserbewilligung-diagramm.md)), Verbote nach § 39 (natürlicher Abfluss), Schutzgebiete (§ 34), das Baurecht und der Naturschutz der Länder.
+Ein Schutz- oder Regulierungsbau, für den § 41 keine Bewilligung verlangt, läuft in die Fragen des § 38 weiter (Bau am Ufer, Hochwassergebiet, Regionalprogramm). Offen bleibt, ob § 38 auch dann gilt, wenn das Gesetz beim Uferschutz ‚ohne Bewilligung‘ sagt (§ 41 Abs 3) oder der Bau unter § 127 (etwa Eisenbahnbau) fällt.
+
+‚Keine Bewilligung‘ heißt nicht ‚erlaubt‘. Nicht geprüft sind vor allem die Nutzung des Wassers selbst (§§ 9 und 10, siehe [Wasser nutzen](wasserbewilligung-diagramm.md)), Einwirkungen auf die Beschaffenheit (§ 32), Verbote nach § 39 (natürlicher Abfluss), Schutzgebiete (§ 34), das Baurecht und der Naturschutz der Länder. Nicht im Baum stehen außerdem Entwässerungen in Tunneln und Stollen (§ 40 Abs 2) und, bei Entwässerungen, die Frage nach § 38. Eine Drahtüberspannung außerhalb des Hochwassergebiets, die nicht über 3 m hoch oder deren Stützen den Abfluss fühlbar stören, ist offen, auch wenn die Fragen im Baum zu ‚keine‘ führen.
 
 ## Was bewiesen ist
 

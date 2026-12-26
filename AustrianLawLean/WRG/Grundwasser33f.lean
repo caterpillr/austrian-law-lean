@@ -42,7 +42,7 @@ Zitate:
   * § 33g Abs 3 Satz 1: „Indirekteinleiter (§ 32b), für die mit 1. Juli 1990 eine Bewilligungspflicht neu eingeführt wurde, gelten als bewilligt, wenn sie den für sie sonst geltenden Vorschriften gemäß betrieben werden.“
   * § 33g Abs 3 Satz 2: „§ 33c findet mit der Maßgabe Anwendung, daß die in § 33c Abs. 2 sowie die nach § 33c Abs. 1 bestimmten Fristen nicht vor dem 1. Juli 1993 zu laufen beginnen.“
   * § 33g Abs 3 Satz 3: „Die Bewilligung endet am 31. Dezember 2002.“
-* **§ 145 WRG:**
+* **§ 145 WRG** (`NOR40208955`):
   * § 145 Abs 7 Satz 1: „Für bei In-Kraft-Treten des Bundesgesetzes BGBl. I Nr. 109/2001 bereits bestehende Abwasserreinigungsanlagen mit Ableitung oder Versickerung kommunaler Abwässer mit einem maximalen täglichen Schmutzwasseranfall von kleiner oder gleich 10 EW60, die am 1. Juli 1990 bestanden haben und nachweislich ordnungsgemäß betrieben und instand gehalten werden, gilt die Regelung des § 33g Abs. 1 idF BGBl. I Nr. 109/2001, auch wenn sie außerhalb eines Gebietes liegen, für das nach verlässlichen konkreten Rechtsvorschriften der Gemeinde, eines Verbandes oder des Landes der Anschluss an eine öffentliche Kanalisation zu erwarten ist.“
   * § 145 Abs 7 Satz 2: „Auf alle Anlagen kleiner oder gleich 10 EW60 findet auch die Bestimmung über die Meldepflicht keine Anwendung.“
   * § 145 Abs 7 Satz 3: „Bestehende wasserrechtliche Bewilligungen gemäß § 32 leben nach Ablauf der in § 33g Abs. 1 genannten Frist wieder auf, sofern sie zu diesem Zeitpunkt noch nicht abgelaufen sind.“
@@ -59,7 +59,8 @@ Abgefragt: VwGH Norm „WRG 1959 §33f“ (0 Treffer), „WRG 1959 §33g“ (21,
 
 ## Annahmen
 
-* Die Dreijahresfrist des § 33f Abs 5 ist eine Frist ab der Kundmachung; ob § 33 AVG oder Art 5 EuFrÜb gilt, ist offen (`WRG.Abwasser33b.fristHandlung`).
+* Ob ein Schwellenwert nach § 30c Abs 2 überschritten ist (§ 33f Abs 2), ist Eingabe; die Ziele für das Grundwasser behandelt `WRG.Gewaesserziele30`.
+* Die Dreijahresfrist des § 33f Abs 5 ist eine Frist ab der Kundmachung; ob § 33 AVG oder Art 5 EuFrÜb gilt, ist offen (`WRG.Abwasser33b.fristHandlungCovidOffen`).
 * Die Ausnahme des § 33g Abs 1 endet spätestens am 22. Dezember 2021: Die Verlängerung nach Abs 2 reicht nicht weiter. Für Stichtage danach rechnet das Modell daher ohne Rücksicht auf die Fassung mit ‚beendet‘; für Stichtage vor dem 19. Juni 2013 rechnet es nicht.
 
 ## Befunde
@@ -96,7 +97,7 @@ namespace AustrianLawLean.WRG.Grundwasser33f
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.WRG.Abwasser33b (fristHandlung)
+open AustrianLawLean.WRG.Abwasser33b (fristHandlungCovidOffen)
 
 /-! ## § 33f -/
 
@@ -113,7 +114,7 @@ def pruefpflichtAnzuordnen (schadstoffeKoennenGelangen andersNichtFeststellbar :
     @key p33f/abs5/satz1 -/
 def meldungRechtzeitig (kundmachung meldung : Datum) : Wertung :=
   if Datum.lt kundmachung ⟨2011, 3, 31⟩ then .offen
-  else fristHandlung kundmachung (kundmachung.plusJahre 3) meldung
+  else fristHandlungCovidOffen kundmachung (kundmachung.plusJahre 3) meldung
 
 /-- § 33f Abs 5 Satz 2: Beleg, dass seit dem der Meldung vorangegangenen Jahr Maßnahmen nach den Vorschlägen gesetzt werden oder von den Anlagen keine Auswirkungen ausgehen. `seit` ist der Beginn der Maßnahmen, `none`: keine.
     @key p33f/abs5/satz2 -/
@@ -132,16 +133,34 @@ inductive Erfassung where
   | offen
   deriving DecidableEq, Repr
 
+/-- Womit der Beleg nach § 33f Abs 5 Satz 2 geführt wurde. -/
+inductive Belegart where
+  /-- Maßnahmen nach den Vorschlägen. -/
+  | massnahmen
+  /-- Von den Anlagen gehen keine Auswirkungen aus. -/
+  | keineAuswirkungen
+  | unbekannt
+  deriving DecidableEq, Repr
+
 /-- § 33f Abs 5 Satz 4 und 5 und Abs 6 Satz 3: Ordnungsgemäß gemeldete oder auf andere geeignete Weise belegte Grundstücke sind im Umfang der Maßnahmen nicht zu erfassen; werden die Maßnahmen nicht mehr gesetzt, sind sie nachträglich zu erfassen.
+    `massnahmenWeiterGesetzt` zählt nur beim Maßnahmen-Beleg: Wer belegt hat, dass keine Auswirkungen ausgehen, hat keine Maßnahmen zu setzen.
     @key p33f/abs5/satz4
     @key p33f/abs5/satz5
     @key p33f/abs6/satz3 -/
-def erfassung (ordnungsgemaessGemeldet andersBelegt massnahmenWeiterGesetzt : Wertung) : Erfassung :=
-  match ordnungsgemaessGemeldet.oder andersBelegt, massnahmenWeiterGesetzt with
-  | _, .nein => .zuErfassen
-  | .nein, _ => .zuErfassen
-  | .ja, .ja => .nichtZuErfassen
-  | _, _ => .offen
+def erfassung (ordnungsgemaessGemeldet andersBelegt : Wertung) (art : Belegart) (massnahmenWeiterGesetzt : Wertung) : Erfassung :=
+  let ohneMassnahmen : Erfassung := match ordnungsgemaessGemeldet.oder andersBelegt with
+    | .ja => .nichtZuErfassen
+    | .nein => .zuErfassen
+    | .offen => .offen
+  let mitMassnahmen : Erfassung := match ordnungsgemaessGemeldet.oder andersBelegt, massnahmenWeiterGesetzt with
+    | _, .nein => .zuErfassen
+    | .nein, _ => .zuErfassen
+    | .ja, .ja => .nichtZuErfassen
+    | _, _ => .offen
+  match art with
+  | .keineAuswirkungen => ohneMassnahmen
+  | .massnahmen => mitMassnahmen
+  | .unbekannt => if ohneMassnahmen = mitMassnahmen then ohneMassnahmen else .offen
 
 /-- § 33f Abs 6 Satz 2: Vor der Verordnung sind die Landes-Landwirtschaftskammer und die Landes-Wirtschaftskammer zu hören.
     @key p33f/abs6/satz2 -/
@@ -216,9 +235,11 @@ def ausnahmeAm (stichtag : Datum) (voraussetzungen : Wertung) (v : Verlaengerung
           | none => .offen
           | some e => if Datum.lt e stichtag then .beendet else if w = .ja then .besteht else .offen
 
-/-- § 33g Abs 1 Schlussteil Satz 4 mit § 145 Abs 7 Satz 2: Anlagen über 10 EW60 sind der Behörde zu melden, Anlagen bis 10 EW60 nicht.
+/-- § 33g Abs 1 Schlussteil Satz 4 mit § 145 Abs 7 Satz 2, nur für Anlagen der Ausnahme (bis 50 EW60): über 10 EW60 ist zu melden, bis 10 EW60 nicht.
+    Über 50 EW60 (`none`) regelt der Satz nichts, weil die Anlage nicht unter die Ausnahme fällt.
     @key p33g/abs1/s1/satz4 -/
-def meldepflicht (zehntelEw : Nat) : Bool := decide (100 < zehntelEw)
+def meldepflichtAusgenommen (zehntelEw : Nat) : Option Bool :=
+  if zehntelEw ≤ 100 then some false else if zehntelEw ≤ 500 then some true else none
 
 /-- § 33g Abs 1 Schlussteil Satz 2: § 33c ist auf eine solche Einleitung nicht anzuwenden.
     @key p33g/abs1/s1/satz2 -/
@@ -259,7 +280,8 @@ theorem wrg_groesse_grenzen :
     voraussetzungenKleinanlage true .ja 100 .nein = .ja ∧ voraussetzungenKleinanlage true .ja 101 .nein = .nein ∧
     voraussetzungenKleinanlage true .ja 101 .ja = .ja ∧ voraussetzungenKleinanlage true .ja 500 .ja = .ja ∧ voraussetzungenKleinanlage true .ja 501 .ja = .nein ∧
     voraussetzungenKleinanlage false .ja 80 .ja = .nein ∧ voraussetzungenKleinanlage true .nein 80 .ja = .nein ∧ voraussetzungenKleinanlage true .offen 80 .ja = .offen ∧
-    meldepflicht 100 = false ∧ meldepflicht 101 = true := by decide
+    meldepflichtAusgenommen 100 = some false ∧ meldepflichtAusgenommen 101 = some true ∧
+    meldepflichtAusgenommen 500 = some true ∧ meldepflichtAusgenommen 501 = none := by decide
 
 /-- Verlängerbar im Siedlungsgebiet nur unter 2 000 EW60 mit Kanalerwartung, außerhalb ohne; immer nur ohne Gefährdung der Ziele. -/
 theorem wrg_verlaengerbar_faelle :
@@ -284,10 +306,13 @@ theorem wrg_beleg_faelle :
     belegTraegt (some ⟨2024, 12, 31⟩) ⟨2025, 3, 6⟩ .nein = .offen ∧ belegTraegt (some ⟨2025, 1, 1⟩) ⟨2025, 3, 6⟩ .nein = .nein ∧
     belegTraegt none ⟨2025, 3, 6⟩ .nein = .nein ∧ belegTraegt none ⟨2025, 3, 6⟩ .ja = .ja := by decide +kernel
 
-/-- Erfassung in der Verordnung. -/
+/-- Erfassung in der Verordnung. Wer belegt hat, dass keine Auswirkungen ausgehen, wird nicht deshalb erfasst, weil er keine Maßnahmen setzt. -/
 theorem wrg_erfassung_faelle :
-    erfassung .ja .nein .ja = .nichtZuErfassen ∧ erfassung .nein .ja .ja = .nichtZuErfassen ∧ erfassung .ja .nein .nein = .zuErfassen ∧
-    erfassung .nein .nein .ja = .zuErfassen ∧ erfassung .offen .nein .ja = .offen ∧ erfassung .ja .nein .offen = .offen ∧
+    erfassung .ja .nein .massnahmen .ja = .nichtZuErfassen ∧ erfassung .nein .ja .massnahmen .ja = .nichtZuErfassen ∧ erfassung .ja .nein .massnahmen .nein = .zuErfassen ∧
+    erfassung .nein .nein .massnahmen .ja = .zuErfassen ∧ erfassung .offen .nein .massnahmen .ja = .offen ∧ erfassung .ja .nein .massnahmen .offen = .offen ∧
+    erfassung .ja .nein .keineAuswirkungen .nein = .nichtZuErfassen ∧ erfassung .nein .nein .keineAuswirkungen .ja = .zuErfassen ∧
+    erfassung .offen .nein .keineAuswirkungen .nein = .offen ∧ erfassung .ja .nein .unbekannt .nein = .offen ∧ erfassung .ja .nein .unbekannt .ja = .nichtZuErfassen ∧
+    erfassung .nein .nein .unbekannt .nein = .zuErfassen ∧
     abgrenzungGeboten .ja .nein = .ja ∧ abgrenzungGeboten .ja .ja = .nein ∧ pruefpflichtAnzuordnen .ja .nein = .nein ∧
     anhoerungErfuellt true true = true ∧ anhoerungErfuellt true false = false := by decide
 

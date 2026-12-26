@@ -131,7 +131,6 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/WRG/Anlagen.lean",
         "AustrianLawLean/WRG/BautenAmWasser38.lean"
       ],
       "notiz": "Fassung seit 31.3.2011: Bauten an Ufern und im Hochwasserabflussgebiet (30jährliches Hochwasser, 3 m lichte Höhe)"
@@ -146,7 +145,6 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/WRG/Anlagen.lean",
         "AustrianLawLean/WRG/BautenAmWasser38.lean"
       ],
       "notiz": "Fassung seit 11.8.2005: Entwässerung (3 ha, 20 l/s, 10 Prozent)"
@@ -163,7 +161,6 @@
       "dateien": [
         "AustrianLawLean/ABGB/Uferbefestigung.lean",
         "AustrianLawLean/Befunde/Register.lean",
-        "AustrianLawLean/WRG/Anlagen.lean",
         "AustrianLawLean/WRG/BautenAmWasser38.lean"
       ],
       "notiz": "Fassung seit 1.10.1997: Schutz- und Regulierungswasserbauten"
@@ -1038,6 +1035,20 @@
       "dateien": [
         "AustrianLawLean/WRG/Einwirkungen32.lean"
       ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "145",
+      "dokumentnummer": "NOR40208955",
+      "hash": "sha256:92401274ef60c09f5457030c0ffb6415481885d55c9fa33f2737dda62e882cef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Grundwasser33f.lean"
+      ],
+      "notiz": "nur Abs 7 zitiert (alte Kleinkläranlagen)"
     }
   ],
   "judikatur": [
@@ -1063,7 +1074,7 @@
       "norm": "WRG §38",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/WRG/Anlagen.lean",
+        "AustrianLawLean/WRG/BautenAmWasser38.lean",
         "AustrianLawLean/WRG/Strafen.lean"
       ]
     },

@@ -16,17 +16,18 @@ namespace AustrianLawLean.Fragen.WasserschutzUndHochwasser
 /-! ## Bauen und Entwässern am Wasser -/
 
 open AustrianLawLean.WRG.BautenAmWasser38 in
-/-- **Frage:** Sie wollen einen Zaun in einem Gebiet bauen, das bei einem 30jährlichen Hochwasser überflutet wird. Brauchen Sie neben der Baubewilligung eine wasserrechtliche Bewilligung? **Antwort:** Ja. Anlagen im Hochwasserabflussgebiet fließender Gewässer brauchen die Bewilligung nach § 38, wenn keine Bewilligung nach § 9 oder § 41 nötig ist. Ausgenommen sind nur bestimmte Drahtüberspannungen und kleine Wirtschaftsbrücken. -/
+/-- **Frage:** Sie wollen einen Zaun in einem Gebiet bauen, das bei einem 30jährlichen Hochwasser überflutet wird. Brauchen Sie neben der Baubewilligung eine wasserrechtliche Bewilligung? **Antwort:** Ja. Anlagen im Hochwasserabflussgebiet fließender Gewässer brauchen diese Bewilligung, wenn nicht schon eine zur Wassernutzung oder für einen Schutzbau nötig ist. Ausgenommen sind nur auf nicht zur Schiff- oder Floßfahrt benutzten Strecken bestimmte hohe Drahtüberspannungen sowie kleine Wirtschaftsbrücken und -stege. -/
 theorem frage_zaun_im_hochwassergebiet :
     bewilligung38 ⟨2026, 1, 1⟩ (.bauAnUfer .nein) { musterLage with imHochwasserabfluss := .ja } = .bewilligungNach38 := by decide +kernel
 
 open AustrianLawLean.WRG.BautenAmWasser38 in
-/-- **Frage:** Ihre Nachbarin oberhalb leitet durch einen neuen Graben Regenwasser gezielt auf Ihr Grundstück und schadet Ihnen. Ist das verboten? **Antwort:** Ja, wenn die Änderung willkürlich ist, Ihnen schadet und nicht nur aus der ordnungsmäßigen Bearbeitung eines landwirtschaftlichen Grundstücks notwendig folgt. Bei baubehördlich bewilligten Gebäuden und Straßen ist sie nicht willkürlich. -/
+/-- **Frage:** Ihre Nachbarin oberhalb leitet durch einen neuen Graben Regenwasser gezielt auf Ihr Grundstück und schadet Ihnen. Ist das verboten? **Antwort:** Nicht unbedingt. Ist Ihr Grundstück unverbaut und landwirtschaftlich genutzt, darf der natürliche Abfluss nicht willkürlich zu Ihrem Schaden geändert werden. Ausgenommen ist, was die ordnungsmäßige Bewirtschaftung notwendig mit sich bringt, und die zwangsläufige Änderung des Regenwassers durch bewilligte Gebäude oder Straßen. Bei verbauten Grundstücken kommt es auf das Baurecht an. Daneben kann das Nachbarrecht helfen. -/
 theorem frage_neuer_graben :
-    oberliegerVerboten .ja .ja .ja .nein false = .ja ∧ oberliegerVerboten .ja .ja .ja .nein true = .nein := by decide
+    oberliegerVerboten .ja .ja .ja .nein false .ja = .ja ∧ oberliegerVerboten .ja .ja .ja .nein true .ja = .nein ∧
+    oberliegerVerboten .ja .ja .ja .nein false .nein = .offen := by decide
 
 open AustrianLawLean.WRG.BautenAmWasser38 in
-/-- **Frage:** Sie wollen 4 Hektar Wiese durch Drainagen entwässern. Brauchen Sie eine Bewilligung? **Antwort:** Ja. Über 3 Hektar zusammenhängender Fläche ist die Entwässerung nach § 40 bewilligungspflichtig. Darunter auch dann, wenn fremde Rechte beeinträchtigt werden könnten. -/
+/-- **Frage:** Sie wollen 4 Hektar Wiese durch Drainagen entwässern. Brauchen Sie eine Bewilligung? **Antwort:** Ja. Über 3 Hektar zusammenhängender Fläche ist die Entwässerung bewilligungspflichtig. Darunter auch dann, wenn die Grundwasserverhältnisse des Vorfluters oder fremde Rechte beeinträchtigt werden könnten. -/
 theorem frage_drainage : entwaesserung40 40000 .nein = .bewilligungNoetig ∧ entwaesserung40 20000 .ja = .bewilligungNoetig := by decide
 
 /-! ## Abwasser -/
@@ -48,12 +49,13 @@ theorem frage_schutzgebiet_geld :
     entschaedigung34 true .ja .ja false = .vomWasserberechtigten ∧ entschaedigung34 true .ja .ja true = .keine := by decide
 
 open AustrianLawLean.WRG.Schutzbauten42 in
-/-- **Frage:** Ihr Haus liegt an einem Bach, und niemand ist verpflichtet, es vor Hochwasser zu schützen. Wer muss die Schutzbauten herstellen? **Antwort:** Zunächst Sie selbst als Eigentümerin oder Eigentümer. Wird durch Ihr Unterlassen fremdes Eigentum gefährdet, müssen Sie Schutzmaßnahmen auf Kosten der Geschützten setzen oder dulden und nach Ihrem Vorteil beitragen. -/
+/-- **Frage:** Ihr Haus liegt an einem Bach, und niemand ist verpflichtet, es vor Hochwasser zu schützen. Müssen Sie selbst Schutzbauten errichten? **Antwort:** Nein, nicht allein wegen Ihres eigenen Hauses; der Schutz bleibt zunächst Ihnen überlassen. Gefährdet Ihr Unterlassen fremdes Eigentum und ist kein Dritter verpflichtet, ändert sich das. Dann müssen Sie Schutzmaßnahmen auf Kosten der Geschützten selbst setzen oder dulden. Beitragen müssen Sie nach Ihrem Vorteil oder dem abgewendeten Schaden. -/
 theorem frage_wer_schuetzt_mein_haus :
-    herstellungslast .nein = .eigentuemerDerBedrohten ∧ mussSchuetzenOderDulden .ja .ja .nein = .ja := by decide
+    herstellungUeberlassen .nein = .eigentuemerUeberlassen ∧ mussSchuetzenOderDulden .nein .ja .nein = .nein ∧
+    mussSchuetzenOderDulden .ja .ja .nein = .ja ∧ mussSchuetzenOderDulden .ja .ja .ja = .nein := by decide
 
 open AustrianLawLean.WRG.Instandhaltung47 in
-/-- **Frage:** Am natürlichen Bach neben Ihrem Grundstück liegen umgestürzte Bäume. Müssen Sie sie allein deshalb wegräumen, weil Ihnen das Ufer gehört? **Antwort:** Nicht unbedingt. Ohne besondere Verpflichtung gibt es keine allgemeine Instandhaltungspflicht. Die Behörde kann Ihnen aber die Räumung auftragen, wenn sie ohne Fachkenntnisse und hohe Kosten möglich ist. -/
+/-- **Frage:** Am natürlichen Bach neben Ihrem Grundstück liegen umgestürzte Bäume. Müssen Sie sie allein deshalb wegräumen, weil Ihnen das Ufer gehört? **Antwort:** Nicht unbedingt. Ohne besondere Verpflichtung gibt es keine allgemeine Instandhaltungspflicht. Die Behörde kann Ihnen aber die Räumung kleiner Gerinne auftragen, wenn sie ohne Fachkenntnisse und hohe Kosten möglich ist. -/
 theorem frage_baeume_im_bach :
     pflichtiger .natuerlichesGewaesser .nein true = .nichtNach50 ∧ auftragNichtAusgeschlossen .ja (.kleineRaeumung .nein .nein) = .ja ∧
     auftragNichtAusgeschlossen .ja (.kleineRaeumung .ja .nein) = .nein := by decide
