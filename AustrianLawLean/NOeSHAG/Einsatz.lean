@@ -23,7 +23,7 @@ Zitate (wörtlich, Auszüge):
 
 ## Geltungsbeginn
 
-§§ 6 bis 8 gelten in der modellierten Fassung ab 6. Jänner 2026, § 9 ab 1. Jänner 2020; für frühere Tage geben die Funktionen mit Stichtag `none`.
+§§ 6 bis 8 gelten in der modellierten Fassung ab 6. Jänner 2026, § 9 ab 1. Jänner 2020; für frühere Tage geben die Funktionen mit Stichtag `none`; die übrigen sind Rechenbausteine der genannten Fassung.
 Früher (`LNO40042687` bis `LNO40042689`) fehlten die Zuordnung der Einkünfte zum Anspruchsmonat (§ 6 Abs 2), das geschützte Vermögen (§ 7 Abs 4)
 und die Unzumutbarkeit der Unterhaltsverfolgung (§ 8 Abs 4). §§ 50 und 51 enthalten keine Übergangsregel zu den Novellen; LGBl. Nr. 3/2026
 ist nicht gelesen.
@@ -105,11 +105,11 @@ structure Vermoegen where
   geschuetzt : Nat
   abgegrenzt : Bool
 
-/-- § 7 Abs 1, 2 Z 4 und 4: einzusetzender Betrag am Tag `t`; `none` vor dem 6. Jänner 2026. Abgegrenztes geschütztes Vermögen bleibt außer
+/-- § 7 Abs 1, 2 Z 4 und 4: einzusetzender Betrag am Tag `stichtag`; `none` vor dem 6. Jänner 2026. Abgegrenztes geschütztes Vermögen bleibt außer
     Betracht und zählt nicht auf das Schonvermögen.
     @key p7/abs4 @key p7/abs4/z1-6 -/
-def einzusetzen (t : Datum) (basis : Nat) (v : Vermoegen) : Option Nat :=
-  if Datum.lt t seit6 then none
+def einzusetzen (stichtag : Datum) (basis : Nat) (v : Vermoegen) : Option Nat :=
+  if Datum.lt stichtag seit6 then none
   else some (v.sonstiges + (if v.abgegrenzt then 0 else v.geschuetzt) - schonvermoegen basis)
 
 /-- Die Gegenstände des § 7 Abs 2 Z 1 bis 3 und der Rest. -/
@@ -142,8 +142,8 @@ def sicherstellungFaellig (beginn t : Datum) (ununterbrochen dientWohnbedarf : B
 /-- § 8 Abs 2: Vom Einkommen eines unterhaltspflichtigen Angehörigen im Haushalt oder einer Lebensgefährtin, eines Lebensgefährten zählt,
     was dessen Richtsatz übersteigt. Für andere Mitbewohner regelt Abs 2 nichts (`none`).
     @key p8/abs2 -/
-def anrechnungHaushalt (t : Datum) (unterhaltspflichtigOderLebensgefaehrte : Bool) (einkommen richtsatz : Nat) : Option Nat :=
-  if Datum.lt t seit6 then none
+def anrechnungHaushalt (stichtag : Datum) (unterhaltspflichtigOderLebensgefaehrte : Bool) (einkommen richtsatz : Nat) : Option Nat :=
+  if Datum.lt stichtag seit6 then none
   else if unterhaltspflichtigOderLebensgefaehrte then some (einkommen - richtsatz) else none
 
 /-- § 8 Abs 4: Unzumutbar ist insbesondere die Verfolgung gesetzlicher Unterhaltsansprüche durch Personen ab dem 25. Geburtstag, die
@@ -154,10 +154,10 @@ def unterhaltUnzumutbar (geburt t : Datum) (arbeitsunfaehig behindertenpass : Bo
 
 /-- § 8 Abs 3 Satz 1 und Abs 4: Muss der Anspruch gegen Dritte verfolgt werden? `unterhalt`: es ist ein gesetzlicher Unterhaltsanspruch.
     @key p8/abs3/satz1 -/
-def mussVerfolgen (t geburt : Datum) (unterhalt arbeitsunfaehig behindertenpass : Bool) (offenbarAussichtslos unzumutbar : Wertung) :
+def mussVerfolgen (stichtag geburt : Datum) (unterhalt arbeitsunfaehig behindertenpass : Bool) (offenbarAussichtslos unzumutbar : Wertung) :
     Option Wertung :=
-  if Datum.lt t seit6 then none
-  else if unterhalt && unterhaltUnzumutbar geburt t arbeitsunfaehig behindertenpass then some .nein
+  if Datum.lt stichtag seit6 then none
+  else if unterhalt && unterhaltUnzumutbar geburt stichtag arbeitsunfaehig behindertenpass then some .nein
   else some (Wertung.und (Wertung.nicht offenbarAussichtslos) (Wertung.nicht unzumutbar))
 
 /-! ## § 9 Arbeitskraft -/
@@ -167,12 +167,12 @@ def mussVerfolgen (t geburt : Datum) (unterhalt arbeitsunfaehig behindertenpass 
     @key p9/abs6/z1 -/
 def inSperreNachBeendigung (ende t : Datum) : Bool := Datum.lt ende t && Datum.le t (ende.plusTage 28)
 
-/-- § 9 Abs 5 und 6: Bereitschaft am Tag `t`. `selbstBeendet` ist das Ende eines selbst verschuldet oder freiwillig beendeten Verhältnisses,
+/-- § 9 Abs 5 und 6: Bereitschaft am Tag `stichtag`. `selbstBeendet` ist das Ende eines selbst verschuldet oder freiwillig beendeten Verhältnisses,
     `amsKuerzung` die laufende Kürzung oder Einstellung des AMS (Z 2), `annahmeBereit` die Bereitschaft nach Abs 5.
     @key p9/abs5 @key p9/abs6 @key p9/abs6/z2 -/
-def bereit (t : Datum) (selbstBeendet : Option Datum) (amsKuerzung : Bool) (annahmeBereit : Wertung) : Option Wertung :=
-  if Datum.lt t seit9 then none
-  else if (selbstBeendet.any (fun e => inSperreNachBeendigung e t)) || amsKuerzung then some .nein
+def bereit (stichtag : Datum) (selbstBeendet : Option Datum) (amsKuerzung : Bool) (annahmeBereit : Wertung) : Option Wertung :=
+  if Datum.lt stichtag seit9 then none
+  else if (selbstBeendet.any (fun e => inSperreNachBeendigung e stichtag)) || amsKuerzung then some .nein
   else some annahmeBereit
 
 /-- Die Voraussetzungen des § 9 Abs 1 und die Ausnahmen des § 9 Abs 7. -/
@@ -206,10 +206,10 @@ structure Lage where
 /-- § 9 Abs 1 und 7: Darf der Einsatz der Arbeitskraft verlangt werden? Feststehende Ausnahmen und fehlende Voraussetzungen gehen offenen
     Fragen vor.
     @key p9/abs7 @key p9/abs7/z1-8 -/
-def arbeitVerlangbar (t : Datum) (l : Lage) : Option Wertung :=
-  if Datum.lt t seit9 then none
+def arbeitVerlangbar (stichtag : Datum) (l : Lage) : Option Wertung :=
+  if Datum.lt stichtag seit9 then none
   else if !l.berechtigt || l.regelpensionsalter
-      || (l.juengstesKind.any (fun g => !Datum.vollendetAmAnfang g t 3) && l.keineBetreuung)
+      || (l.juengstesKind.any (fun g => !Datum.vollendetAmAnfang g stichtag 3) && l.keineBetreuung)
       || (l.ueberwiegendBetreut && (decide (3 ≤ l.pflegestufe) || (l.demenzOderMinderjaehrig && decide (1 ≤ l.pflegestufe))))
       || l.begleitung || l.ausbildung || l.praesenzdienst || l.invaliditaet
   then some .nein

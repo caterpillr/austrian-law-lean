@@ -103,11 +103,11 @@ def kuerzePerson (basis f : Rat) (p : Person) : Person :=
 def untergrenzeGreift (basis f : Rat) (p : Person) : Bool :=
   !p.befreit && decide (f * p.lebensunterhalt < min p.lebensunterhalt (untergrenze basis))
 
-/-- § 16: der gekürzte Haushalt am Tag `t`. `none` vor dem 6. Jänner 2026, wenn die ausgenommenen Personen allein über der Grenze liegen
+/-- § 16: der gekürzte Haushalt am Tag `stichtag`. `none` vor dem 6. Jänner 2026, wenn die ausgenommenen Personen allein über der Grenze liegen
     (nicht geregelt) und wenn die Untergrenze greift, ohne dass `ohneUmlegung` die Lesart bejaht, dass nichts umgelegt wird.
     @key p16 -/
-def gekuerzt (t : Datum) (basis : Rat) (haushalt : List Person) (ohneUmlegung : Wertung) : Option (List Person) :=
-  if Datum.lt t seit then none
+def gekuerzt (stichtag : Datum) (basis : Rat) (haushalt : List Person) (ohneUmlegung : Wertung) : Option (List Person) :=
+  if Datum.lt stichtag seit then none
   else if grenze basis < summe (haushalt.filter (·.befreit)) then none
   else
     let f := faktor basis haushalt

@@ -18,7 +18,7 @@ Zitate (wörtlich, Auszüge):
 
 ## Geltungsbeginn
 
-§ 28 gilt in der modellierten Fassung ab 1. Jänner 2020; für frühere Tage geben die Funktionen mit Stichtag `none`. §§ 50 und 51 enthalten dazu keine
+§ 28 gilt in der modellierten Fassung ab 1. Jänner 2020; für frühere Tage geben die Funktionen mit Stichtag `none`; die übrigen sind Rechenbausteine der genannten Fassung. §§ 50 und 51 enthalten dazu keine
 Übergangsregel außer dem Wechsel vom Mindestsicherungsgesetz (§ 50 Abs 3).
 
 ## Rechtsprechung
@@ -72,8 +72,8 @@ def wohnbedarfRuht (wohnbedarfKehrtWieder erhaltungSinnvoll : Wertung) : Wertung
 /-- § 28 Abs 1 Z 2: Während Strafhaft, Untersuchungshaft oder freiheitsentziehender vorbeugender Maßnahme ruht der Anspruch, sofern nicht
     nach § 27 Abs 1 einzustellen ist.
     @key p28/abs1/z2 -/
-def ruhtHaft (t : Datum) (inHaft einzustellen : Bool) : Option Bool :=
-  if Datum.lt t seit then none else some (inHaft && !einzustellen)
+def ruhtHaft (stichtag : Datum) (inHaft einzustellen : Bool) : Option Bool :=
+  if Datum.lt stichtag seit then none else some (inHaft && !einzustellen)
 
 /-- § 28 Abs 1 Z 3: Ruht der Anspruch an einem Auslandstag? `tageImKalenderjahr` ist die Gesamtzahl der Auslandstage des Kalenderjahres,
     `nummer` die laufende Nummer dieses Tages unter ihnen.
@@ -82,10 +82,11 @@ def ruhtAusland (tageImKalenderjahr nummer : Nat) : Wertung :=
   if tageImKalenderjahr ≤ 14 then .nein else if nummer ≤ 14 then .offen else .ja
 
 /-- § 28 Abs 3: Ein Bescheid über das Ruhen ist nur auf Antrag zu erlassen, der innerhalb von zwei Monaten ab dem Wegfall des Grundes gestellt
-    wird (Ende nach § 33 Abs 2 AVG oder Art 5 EuFrÜb).
+    wird (Ende nach § 33 Abs 2 AVG oder Art 5 EuFrÜb). `none` auch für einen Antragstag
+    vor 2000 (die Tageszählung beginnt dort).
     @key p28/abs3 -/
 def bescheidAntragRechtzeitig (wegfall antrag : Datum) : Option Wertung :=
-  if Datum.lt wegfall seit then none else some ((endeAvgOderArt5 (wegfall.plusMonate 2)).rechtzeitig antrag.toTag)
+  if Datum.lt wegfall seit || Datum.lt antrag ⟨2000, 1, 1⟩ then none else some ((endeAvgOderArt5 (wegfall.plusMonate 2)).rechtzeitig antrag.toTag)
 
 /-! ## Beispiele und Sätze -/
 

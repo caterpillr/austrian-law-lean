@@ -135,13 +135,13 @@ def zuschlagBehinderung (passGueltigAb : Option Datum) (t : Datum) : Nat :=
 def zuschlagAlleinerziehende (alleinerziehend : Bool) (minderjaehrige : Nat) : Nat :=
   if alleinerziehend then zuschlagAlleinerziehend minderjaehrige else 0
 
-/-- § 14 Abs 1: Richtsatz in Cent für eine volljährige Person am Tag `t`: Basis (Netto-Ausgleichszulagenrichtsatz für Alleinstehende nach der
+/-- § 14 Abs 1: Richtsatz in Cent für eine volljährige Person am Tag `stichtag`: Basis (Netto-Ausgleichszulagenrichtsatz für Alleinstehende nach der
     Verordnung), Satz und Zuschläge. `none` vor dem 6. Jänner 2026. Abgerundet auf Cent. -/
-def richtsatzErwachsen (t : Datum) (basis : Nat) (alleinOderAlleinerziehend betreuteWohnform alleinerziehend : Bool) (rang kinder : Nat)
+def richtsatzErwachsen (stichtag : Datum) (basis : Nat) (alleinOderAlleinerziehend betreuteWohnform alleinerziehend : Bool) (rang kinder : Nat)
     (pass : Option Datum) : Option Nat :=
-  if Datum.lt t seit14 then none
+  if Datum.lt stichtag seit14 then none
   else some (anteil basis (satzErwachsen alleinOderAlleinerziehend betreuteWohnform rang
-    + zuschlagAlleinerziehende alleinerziehend kinder + zuschlagBehinderung pass t))
+    + zuschlagAlleinerziehende alleinerziehend kinder + zuschlagBehinderung pass stichtag))
 
 /-- § 14 Abs 2 Satz 1: Geldleistung für den Lebensunterhalt (60 %) aus dem Grundbetrag, also der Leistung nach Abs 1 Z 1 oder 2 ohne die
     Zuschläge der Z 4 und 5 (diese dienen ganz dem Lebensunterhalt).
@@ -168,14 +168,14 @@ def geldleistung (richtsatz sachleistungen : Nat) : Nat := richtsatz - sachleist
 
 /-- § 12 Abs 3: Ein Anspruch besteht erst ab 5 Euro pro bezugsberechtigter Person und Monat (errechneter Betrag dieser Person in Cent).
     @key p12/abs3 -/
-def mindestbetragErreicht (t : Datum) (betrag : Nat) : Option Bool :=
-  if Datum.lt t seit12 then none else some (decide (500 ≤ betrag))
+def mindestbetragErreicht (stichtag : Datum) (betrag : Nat) : Option Bool :=
+  if Datum.lt stichtag seit12 then none else some (decide (500 ≤ betrag))
 
 /-- § 12 Abs 6: Im Antragsmonat gebührt die Leistung aliquot ab Antragstellung. Lesart: nach Kalendertagen einschließlich des Antragstags
     (`tage` des Monats, Antrag am `tag`). Ergebnis als `Rat` (nicht gerundet).
     @key p12/abs6 -/
-def aliquot (t : Datum) (monatsbetrag : Nat) (antrag : Datum) : Option Rat :=
-  if Datum.lt t seit12 || !antrag.gueltig then none
+def aliquot (stichtag : Datum) (monatsbetrag : Nat) (antrag : Datum) : Option Rat :=
+  if Datum.lt stichtag seit12 || !antrag.gueltig then none
   else
     let n := Datum.tageImMonat antrag.jahr antrag.monat
     some ((monatsbetrag : Rat) * ((n + 1 - antrag.tag : Nat) : Rat) / (n : Rat))
@@ -187,10 +187,10 @@ def befristungHoechstMonate (erstmalig dauerndErwerbsunfaehig : Bool) : Option N
 
 /-- § 12 Abs 9 Satz 2: Wird der Antrag auf Weitergewährung nach dem Ende der befristeten Leistung (`ende`, letzter Tag) gestellt, läuft die
     Leistung ohne Unterbrechung weiter, wenn er innerhalb von sechs Wochen nach dem Ende einlangt und die Verspätung nicht vorwerfbar ist.
-    Die Anspruchsvoraussetzungen (`voraussetzungen`) müssen vorliegen; rechtzeitig ist der Antrag bis zum Ende. Das Ende der sechs Wochen nach § 33 Abs 2 AVG oder Art 5 EuFrÜb.
+    Die Anspruchsvoraussetzungen (`voraussetzungen`) müssen vorliegen; rechtzeitig ist der Antrag bis zum Ende. `none` auch für Tage vor 2000 (die Tageszählung beginnt dort). Das Ende der sechs Wochen nach § 33 Abs 2 AVG oder Art 5 EuFrÜb.
     @key p12/abs9/satz2 -/
-def weiterOhneUnterbrechung (t ende antrag : Datum) (voraussetzungen vorwerfbar : Wertung) : Option Wertung :=
-  if Datum.lt t seit12 then none
+def weiterOhneUnterbrechung (stichtag ende antrag : Datum) (voraussetzungen vorwerfbar : Wertung) : Option Wertung :=
+  if Datum.lt stichtag seit12 || Datum.lt ende ⟨2000, 1, 1⟩ || Datum.lt antrag ⟨2000, 1, 1⟩ then none
   else if Datum.le antrag ende then some voraussetzungen
   else some (Wertung.und voraussetzungen
     (Wertung.und ((endeAvgOderArt5 (ende.plusTage 42)).rechtzeitig antrag.toTag) (Wertung.nicht vorwerfbar)))
@@ -298,7 +298,8 @@ example : weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 3
     weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 12⟩ .ja .ja = some .nein ∧
     weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 12⟩ .ja .offen = some .offen ∧
     weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ .nein .nein = some .nein ∧
-    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 12⟩ .offen .nein = some .offen := by decide +kernel
+    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 12⟩ .offen .nein = some .offen ∧
+    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨1999, 12, 31⟩ ⟨2026, 3, 31⟩ .ja .nein = none := by decide +kernel
 
 /-- Ende am 3. April 2026: die sechs Wochen enden rechnerisch am 15. Mai, dem Fenstertag nach Christi Himmelfahrt. Beispiel für ein Ende am
     Wochenende: Ende am 4. April 2026, sechs Wochen bis 16. Mai (Samstag), verschoben auf Montag, 18. Mai. -/
