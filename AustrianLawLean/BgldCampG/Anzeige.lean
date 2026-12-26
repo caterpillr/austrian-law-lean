@@ -226,7 +226,7 @@ theorem wartefrist_beispiel :
       betriebsaufnahmeErlaubt .wohnmobilstellplatz ⟨2026, 12, 1⟩ ⟨2027, 3, 1⟩ false false = .offen := by
   decide +kernel
 
-/-- Tatsachen zur Untersagung. `andererPlatzIm500m`: im Umkreis von 500 m betreiben Inhaber, Angehörige (§ 36a AVG) oder eine Einflussperson einen Wohnmobilstellplatz bzw. (beim Wohnmobilstellplatz auch) einen Mikrocampingplatz. -/
+/-- Tatsachen und Wertungen zur Untersagung. Die Felder `…Im500m`: Im Umkreis von 500 m betreiben Inhaber, Angehörige (§ 36a AVG) oder eine Einflussperson einen Platz dieser Art; der Mikrocampingplatz im Umkreis zählt nur beim Wohnmobilstellplatz (§ 3 Abs 3 Z 4), der im Verbund mit demselben Betrieb nur beim Mikrocampingplatz (§ 4 Abs 3 Z 4). -/
 structure Anzeigefall where
   widmungPasstOderMikro : Bool
   anlageVoraussetzungen : Wertung
