@@ -19,7 +19,7 @@ Der Baum gilt für Eltern, Großeltern, Adoptiv-, Stief- und Pflegeeltern. Wie a
 * **Behinderung:** Den Zuschlag müssen Sie eigens beantragen.
 * **Antrag vergessen?** Die Beihilfe gibt es bis zu fünf Jahre rückwirkend.
 
-Mehr dazu in den [Fragen zum Antrag](fragen/familienbeihilfe-antrag.html).
+Mehr dazu in den [Fragen zum Antrag](fragen/familienbeihilfe-beantragen-bekommen-und-auszahlen-lassen.html).
 
 ## Was bewiesen ist
 
