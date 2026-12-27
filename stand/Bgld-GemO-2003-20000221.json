@@ -107,7 +107,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/BgldGO/Haushalt.lean"
+        "AustrianLawLean/BgldGO/Haushalt.lean",
+        "AustrianLawLean/GemeindeOrdnung/Provisorium.lean"
       ]
     },
     {
@@ -163,6 +164,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/BgldGO/Aufsicht.lean",
         "AustrianLawLean/BgldGO/Haushalt.lean"
       ]
     },
@@ -308,6 +310,132 @@
       "hash_stand": "2026-12-26",
       "historisch": [
         "LBG40004130"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "gesetzesnummer": "20000221",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LBG40010439",
+      "hash": "sha256:2d3fc5c00a13c9b397ec1e57d9aced895455906d100141f48fedeba682d05639",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "gesetzesnummer": "20000221",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "LBG40028819",
+      "hash": "sha256:7aacd7cda5b2ef9bc351997e6b0c390f07e0c82cbf3dd9b949964d4dd73e36b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "gesetzesnummer": "20000221",
+      "art": "§",
+      "nummer": "86b",
+      "dokumentnummer": "LBG40018464",
+      "hash": "sha256:fca27a67608b9aacfff80bd1eede16afb7c714b5841d91c1b8e1f2aa16ac43b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "gesetzesnummer": "20000221",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "LBG40004193",
+      "hash": "sha256:83fe64203d8b5f3aceb8e66cd23b9625b60cebb12a9b2c74be4f6752031c4eb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "gesetzesnummer": "20000221",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "LBG40018452",
+      "hash": "sha256:ba20d2fcdf49df8e1881005a49630d2dc2ed0e9bc2e3c5029b020960046405ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "gesetzesnummer": "20000221",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "LBG40015592",
+      "hash": "sha256:1905c65ef22cc10021e8eac4623dadd77d362fa77aa7b39bc0c5d75d72052af9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "gesetzesnummer": "20000221",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "LBG40021532",
+      "hash": "sha256:933a8f2eb118272f4440cfc87fb44bfeb8d3ca729f1383b6f2cafc68a05017f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "gesetzesnummer": "20000221",
+      "art": "§",
+      "nummer": "92a",
+      "dokumentnummer": "LBG40021533",
+      "hash": "sha256:1d990f5b65e1649affc8b1386741a31d185d591e4bbeac7e4fcd0eb646f13b50",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "gesetzesnummer": "20000221",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "LBG40018454",
+      "hash": "sha256:8fed3460612b484ef61db94b2d3e6b546f55b5ce9af80f0d6871522237d6dc3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Aufsicht.lean"
       ]
     }
   ]

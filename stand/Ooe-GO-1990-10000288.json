@@ -187,6 +187,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/OoeGO/Aufsicht.lean",
         "AustrianLawLean/OoeGO/Haushalt.lean"
       ]
     },
@@ -309,6 +310,160 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/OoeGO/Vorstand.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "LOO40020337",
+      "hash": "sha256:201c1ea219cfab919d5366023fa178f64fb2327c78e26f5eb1a21c2507067d1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/GemeindeOrdnung/Provisorium.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "LOO12003809",
+      "hash": "sha256:a7b4f7c2dd1888dd7f6989995f052eb002fe7042b45bb9993fac1c9e7944b6a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "LOO40019352",
+      "hash": "sha256:210ba85dc9c341d24b8136effa789f867a28bfad8c0cae7408433bf2e77b3e52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "art": "§",
+      "nummer": "101",
+      "dokumentnummer": "LOO40025964",
+      "hash": "sha256:71adb833f64d0e92cc6e5c3cb4fc5bb27562fe75049e49515b093ec1d5c83ee5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "art": "§",
+      "nummer": "102",
+      "dokumentnummer": "LOO40019356",
+      "hash": "sha256:aff12f1ff84314e2961d51a3a3b6bc1b86b8930b96f86961490554d5a8428d86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "art": "§",
+      "nummer": "102a",
+      "dokumentnummer": "LOO40019364",
+      "hash": "sha256:43e658538558e81266b3c04a7a307455c459d60ea53bd8f7c027e2a4fe535662",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "art": "§",
+      "nummer": "103",
+      "dokumentnummer": "LOO40014355",
+      "hash": "sha256:bcdfe9658389b190b87ef0db70ad90270a75d762e71b14476cf0c1c1020af5aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "art": "§",
+      "nummer": "104",
+      "dokumentnummer": "LOO40019357",
+      "hash": "sha256:e7b3e67198e0c07fa5962248b7dc442c6688e29f5914ab0e8c4f263d50215248",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "LOO40019358",
+      "hash": "sha256:ac1e29466eee91d8702fbd090d83b7733de1bc4244a7e0f118a1adc7174eba79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "art": "§",
+      "nummer": "107",
+      "dokumentnummer": "LOO40019360",
+      "hash": "sha256:40c822bd32edcc712c699bcda374bc9b8e85f52cf6d681df5ff054af001cedca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "art": "§",
+      "nummer": "108",
+      "dokumentnummer": "LOO40002392",
+      "hash": "sha256:abf48d8b7d53559eee06130150b1e5638128afa56622355a3168ea2ce61d0adb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Aufsicht.lean"
       ]
     }
   ]
