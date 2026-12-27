@@ -250,7 +250,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/StmkGVBG/Aufloesung.lean"
+        "AustrianLawLean/StmkGVBG/Aufloesung.lean",
+        "AustrianLawLean/StmkGVBG/Freistellung.lean"
       ]
     },
     {
@@ -278,7 +279,190 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/StmkGVBG/Freistellung.lean",
         "AustrianLawLean/StmkGVBG/Verbrauch.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "30a",
+      "dokumentnummer": "LST40027527",
+      "hash": "sha256:9f547cb4d439cfe58893a535fdd12ea117831af4098a80d943a34812d8a7356c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "30c",
+      "dokumentnummer": "LST40027529",
+      "hash": "sha256:bd58303c0b36c1ccd7d6cf0f44384c735dcd8fb9c8af774f07803a60514789d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "31a",
+      "dokumentnummer": "LST40030910",
+      "hash": "sha256:4cae8ab44fd1ff79376ead7558e5f3a6d4b1c01e5806aebf4798a14497cfb49c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LST40030906",
+      "hash": "sha256:493b0da95e422ce0aa7053e3d5dcd13f4424d3bd5b1ea724584dede0bf272324",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Teilzeit.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "30e",
+      "dokumentnummer": "LST40027531",
+      "hash": "sha256:3a289d8cc51f587ea004882d32644808356d08973f836792b8c3efc89147a826",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Teilzeit.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "30f",
+      "dokumentnummer": "LST40027532",
+      "hash": "sha256:42882ca73fbf468da16ad0e6e176ee337e5a7cbabd9889a5a96fed01cad8b516",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Teilzeit.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LST40030909",
+      "hash": "sha256:fc7b73134ee4634ebef001969658bef8f1fe05fe1c5e89ceea80558b88668efe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Teilzeit.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LST40027499",
+      "hash": "sha256:cc91601d4104fa504f164d394990c1199ca92fb3edd0cbc54fa54616929ae2d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Bezug.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "21c",
+      "dokumentnummer": "LST40027504",
+      "hash": "sha256:dafd752e9c554794cadcff466b1e8ee41329d50812843a213dcfd5c0362475d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Bezug.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "21d",
+      "dokumentnummer": "LST40027505",
+      "hash": "sha256:c513be4ddcf3892ff0b076b99f019984cb8b2ae3cd609bc942b4b622bef1ea4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Bezug.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "21e",
+      "dokumentnummer": "LST40027506",
+      "hash": "sha256:b56c0cc95e5783dc2b3dbead870de4d8609c1ff4bce14c6e900979d09ed1ac0c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Bezug.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "41a",
+      "dokumentnummer": "LST40027549",
+      "hash": "sha256:666a06bad5364ffaf8fbdde15b064b72de3f4bab75b190c1434fb4182b95cbdb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Bezug.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LST40027535",
+      "hash": "sha256:4c580d496101e3306adafa6579180369703530a20e2aca4e20efbc0a85f9e9a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Bezug.lean"
       ]
     }
   ]

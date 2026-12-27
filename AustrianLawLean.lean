@@ -2081,6 +2081,7 @@ import AustrianLawLean.Fragen.Gemeindeabgaben2
 import AustrianLawLean.Fragen.GemeindeBediensteteBezug
 import AustrianLawLean.Fragen.GemeindeBediensteteTirol
 import AustrianLawLean.Fragen.GemeindedienstUrlaubAufloesung
+import AustrianLawLean.Fragen.GemeindedienstZeitTeilzeit
 import AustrianLawLean.Fragen.Gemeindegrundabgabe
 import AustrianLawLean.Fragen.Gemeindehaushalt
 import AustrianLawLean.Fragen.Gemeinderat
@@ -4179,6 +4180,8 @@ import AustrianLawLean.SbgGVBG.Aufloesung
 import AustrianLawLean.SbgGVBG.Dienstverhaeltnis
 import AustrianLawLean.SbgGVBG.Ende
 import AustrianLawLean.SbgGVBG.Entgeltfortzahlung
+import AustrianLawLean.SbgGVBG.Freistellung
+import AustrianLawLean.SbgGVBG.Teilzeit
 import AustrianLawLean.SbgGVBG.Urlaub
 import AustrianLawLean.SbgGVBG.Verbrauch
 import AustrianLawLean.SbgGVG.Genehmigung
@@ -4579,9 +4582,12 @@ import AustrianLawLean.StmkGO.Haushalt
 import AustrianLawLean.StmkGO.Sitzung
 import AustrianLawLean.StmkGO.Vorstand
 import AustrianLawLean.StmkGVBG.Aufloesung
+import AustrianLawLean.StmkGVBG.Bezug
 import AustrianLawLean.StmkGVBG.Dienstverhaeltnis
 import AustrianLawLean.StmkGVBG.Ende
 import AustrianLawLean.StmkGVBG.Entgeltfortzahlung
+import AustrianLawLean.StmkGVBG.Freistellung
+import AustrianLawLean.StmkGVBG.Teilzeit
 import AustrianLawLean.StmkGVBG.Urlaub
 import AustrianLawLean.StmkGVBG.Verbrauch
 import AustrianLawLean.StmkGVG.Genehmigung
