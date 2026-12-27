@@ -120,3 +120,5 @@ verlangt in einem Teil dieser Fälle einen Beschluss, der Rechtssatz sollte dahe
 | K3-8 | `teilungZulaessigAm` vor 1979 `offen`; `einstellung` mit Stichtag. |
 | K3-9, K3-10 | Docstring gekürzt; Satz als ausgewiesen gekennzeichnet und aus der Modultabelle genommen. |
 | K3-11 | Beide nicht genannten Fälle `none`. |
+
+**Nachtrag nach dem Review:** Die Funktionen zu § 73 Abs 2 und Abs 4a, § 75 und § 85 haben nun einen Stichtag und geben vor dem 1. Jänner 2014 `none`, weil noch frühere Fassungen nicht verglichen sind. Diese Änderung wurde nicht nachgeprüft.

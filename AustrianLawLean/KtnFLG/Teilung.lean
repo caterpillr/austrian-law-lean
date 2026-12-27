@@ -37,8 +37,8 @@ Wortlaut (Auszug):
   Gemeinschaft im allgemeinen der Volkswirtschaft oder im besonderen der Landeskultur nicht abträglich ist.“
   `teilungZulaessigAm` wendet vor dem 1. September 2013 diesen Text an.
 * Die §§ 73 Abs 2 und 75 hatten in den davor geltenden Fassungen (verglichen: Stand 31. Dezember
-  2013) dieselbe Zahl und Bedingung. Ihre Funktionen haben deshalb keinen Stichtag. Frühere Fassungen der §§ 55 und 56
-  sind nicht verglichen; die Funktionen dazu geben vor dem 1. Jänner 2014 `none`.
+  2013) dieselbe Zahl und Bedingung. Noch frühere Fassungen der §§ 55, 56, 73 und 75 sind nicht verglichen; die Funktionen
+  dazu geben vor dem 1. Jänner 2014 `none`.
 
 ## Lesarten
 
@@ -230,12 +230,12 @@ example : abfindungOrtsgemeinde true true 0 10004 = some 2001 := by decide
 /-! ## § 73 Abs 2 und § 75: Anteilsrechte und Gegenleistungen -/
 
 /-- § 73 Abs 2 Satz 2 K-FLG: Durchschnitt der (bereinigten) tatsächlichen Nutzung der letzten zehn Jahre vor der
-Entscheidung über die Einleitung. `none`, wenn nicht genau zehn Jahreswerte eingegeben werden; ob weniger Werte zu einem Durchschnitt genügen und die
+Entscheidung über die Einleitung. `none` vor dem 1. Jänner 2014 und wenn nicht genau zehn Jahreswerte eingegeben werden; ob weniger Werte zu einem Durchschnitt genügen und die
 Ersatzermittlung (Haus- und Gutsbedarf oder alle Umstände) sind nicht modelliert. -/
-def durchschnittNutzung (jahreswerte : List Nat) : Option Rat :=
-  if jahreswerte.length = 10 then some ((jahreswerte.sum : Rat) / 10) else none
+def durchschnittNutzung (stichtag : Nat) (jahreswerte : List Nat) : Option Rat :=
+  if 20140101 ≤ stichtag ∧ jahreswerte.length = 10 then some ((jahreswerte.sum : Rat) / 10) else none
 
-theorem durchschnitt_konstant (x : Nat) : durchschnittNutzung (List.replicate 10 x) = some (x : Rat) := by
+theorem durchschnitt_konstant (x : Nat) : durchschnittNutzung 20260101 (List.replicate 10 x) = some (x : Rat) := by
   unfold durchschnittNutzung
   rw [ite_eq_left (by simp)]
   congr 1
@@ -243,18 +243,22 @@ theorem durchschnitt_konstant (x : Nat) : durchschnittNutzung (List.replicate 10
   have h10 : ((10 : Nat) : Rat) = 10 := by rfl
   rw [h10, Rat.mul_comm, Rat.mul_div_cancel (by decide)]
 
-example : durchschnittNutzung [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] = some (11 / 2 : Rat) := by decide +kernel
-example : durchschnittNutzung [1, 2, 3] = none := by decide
+example : durchschnittNutzung 20260101 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] = some (11 / 2 : Rat) := by decide +kernel
+example : durchschnittNutzung 20260101 [1, 2, 3] = none := by decide
+example : durchschnittNutzung 20131231 (List.replicate 10 1) = none := by decide
 
 /-- § 75 Satz 1 K-FLG: Forderungsrechte auf Gegenleistungen sind mit dem zwanzigfachen Betrag des reinen Jahreswerts
-(Cent) zu bewerten. -/
-def gegenleistungswert (jahreswertCent : Nat) : Nat := 20 * jahreswertCent
+(Cent) zu bewerten. `none` vor dem 1. Jänner 2014. -/
+def gegenleistungswert (stichtag jahreswertCent : Nat) : Option Nat :=
+  if stichtag < 20140101 then none else some (20 * jahreswertCent)
 
 /-- Ausgewiesen: folgt unmittelbar aus der Definition. -/
-theorem gegenleistung_zwanzigfach_monoton (a b : Nat) (h : a < b) : gegenleistungswert a < gegenleistungswert b := by
-  unfold gegenleistungswert; omega
+theorem gegenleistung_zwanzigfach_monoton (a b : Nat) (h : a < b) :
+    ∃ x y, gegenleistungswert 20260101 a = some x ∧ gegenleistungswert 20260101 b = some y ∧ x < y :=
+  ⟨20 * a, 20 * b, rfl, rfl, by omega⟩
 
-example : gegenleistungswert 12050 = 241000 := by decide
+example : gegenleistungswert 20260101 12050 = some 241000 := by decide
+example : gegenleistungswert 20131231 12050 = none := by decide
 
 /-! ## § 83 Abs 2 und 3: Einstellung des Einzelteilungsverfahrens -/
 
