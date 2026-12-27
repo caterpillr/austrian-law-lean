@@ -141,3 +141,7 @@ unveränderten (er mutierte nur die geänderten Definitionen).
   geltende; die Fassungen dazwischen nicht.
 * § 70 (Staffel für Altfälle), §§ 45 bis 73 und Anlagen: Pakete 3 und 4.
 * VwGH nur zu §§ 27 und 27a gezielt abgefragt.
+
+## Gate
+
+Volles Gate am 27. Dezember 2026 auf `149eaa23e`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
