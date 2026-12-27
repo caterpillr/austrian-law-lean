@@ -64,3 +64,7 @@ Kein veröffentlichtes Ergebnis einer Fachfunktion ändert sich, keine Signatur 
 - Die neuen Zeilen haben keine eigenen `wirkt_`-Sätze; die Bindung an die Fachfunktionen läuft über `dauer_passt_*`
   und `frei_passt_*`.
 - Kündigung durch den Arbeitnehmer mit rückwärts gerechnetem Termin fehlt als Zeile.
+
+## Gate
+
+Volles Gate am 27. Dezember 2026 auf `eb631791e`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
