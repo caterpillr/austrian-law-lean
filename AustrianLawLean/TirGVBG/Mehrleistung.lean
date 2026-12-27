@@ -59,7 +59,7 @@ Suche in den Entscheidungstexten der Justiz (RIS, 27. 12. 2026): ‚Gemeinde-Ver
 
 ## Nicht modelliert
 
-* § 29 Abs 1 erster Satz (angeordnete Überstunden, keine Voraussetzung), die Erstreckung nach Abs 3 und 5, Abs 7 Satz 1
+* § 29 Abs 1 erster Satz (angeordnete Überstunden, keine Voraussetzung), Abs 7 Satz 1
   (welche Teile der Bereitschaft Dienst sind).
 * § 29 Abs 4 Satz 1 (Reihenfolge des Ausgleichs), § 109 (Überstundenvergütung in der Kinderbetreuung), § 30 (Bereitschaft und Journaldienst), § 53 (Höhe der Überstundenvergütung).
 -/
@@ -132,24 +132,25 @@ def artMoeglich (stichtag : Datum) (arzt : Arzt) (sonnOderFeiertag : Bool) (art 
 def freizeit15Minuten (minuten : Nat) : Nat := minuten * 3 / 2
 
 /-- § 29 Abs 3 Satz 1: Kommt die Mitteilung der Abgeltungsart für Überstunden vom `leistung` am `mitteilung` rechtzeitig, also bis
-zum Ende des folgenden Monats? Das Ende verschiebt sich wie bei `meldungRechtzeitig` (Lesart). `none` vor 2022. Für Ärzte tritt die
+zum Ende des folgenden Monats? `erstrecktBis`: mit Zustimmung erstrecktes Fristende (Satz 2), sonst `none`. Das gesetzliche
+Ende verschiebt sich wie bei `meldungRechtzeitig` (Lesart). `none` vor 2022. Für Ärzte tritt die
 Abgeltungsart nach Abs 10 an die Stelle (Abs 7 Satz 4), die Frist bleibt.
-@key 20000488/p29/abs3/satz1
-@nicht-modelliert 20000488/p29/abs3/satz2: Erstreckung mit Zustimmung; das neue Ende bestimmt die Vereinbarung. -/
-def mitteilungRechtzeitig (leistung mitteilung : Datum) (k : Fristkalender := argKalender) : Option Wertung :=
+@key 20000488/p29/abs3 -/
+def mitteilungRechtzeitig (leistung mitteilung : Datum) (erstrecktBis : Option Datum) (k : Fristkalender := argKalender) : Option Wertung :=
   if Datum.lt leistung fassung29 then none
   else
     let ende := Datum.vortag (Datum.plusMonate ⟨leistung.jahr, leistung.monat, 1⟩ 2)
-    some ((Regel.ende Regel.zivilrecht k ende.toTag).rechtzeitig mitteilung.toTag)
+    if erstrecktBis.any (Datum.le mitteilung) then some .ja
+    else some ((Regel.ende Regel.zivilrecht k ende.toTag).rechtzeitig mitteilung.toTag)
 
 /-- § 29 Abs 5 Satz 1: Ist Freizeitausgleich für Überstunden vom `leistung` am Tag `ausgleich` noch zulässig (bis zum Ende des
-sechsten folgenden Monats)? `none` vor 2022 und für Ärzte, für die Abs 5 nicht gilt.
-@key 20000488/p29/abs5/satz1
-@nicht-modelliert 20000488/p29/abs5/satz2: Erstreckung auf Ansuchen oder mit Zustimmung; das neue Ende bestimmt die Vereinbarung.
+sechsten folgenden Monats oder bis zum erstreckten Ende `erstrecktBis`, Satz 2)? `none` vor 2022 und für Ärzte, für die Abs 5 nicht gilt.
+@key 20000488/p29/abs5
 @nicht-modelliert 20000488/p29/abs4/satz1: Reihenfolge des Ausgleichs ohne genannte Rechtsfolge. -/
-def ausgleichZulaessig (leistung ausgleich : Datum) (arzt : Arzt) : Option Bool :=
+def ausgleichZulaessig (leistung ausgleich : Datum) (arzt : Arzt) (erstrecktBis : Option Datum) : Option Bool :=
   if Datum.lt leistung fassung29 ∨ arzt ≠ .keiner then none
-  else some (Datum.le ausgleich (Datum.vortag (Datum.plusMonate ⟨leistung.jahr, leistung.monat, 1⟩ 7)))
+  else some (Datum.le ausgleich (Datum.vortag (Datum.plusMonate ⟨leistung.jahr, leistung.monat, 1⟩ 7)) ||
+    erstrecktBis.any (Datum.le ausgleich))
 
 /-- § 29 Abs 6: Minuten, die jedenfalls keine Überstunden sind und ausschließlich 1:1 in Freizeit ausgeglichen werden: angestrebte
 Einarbeitung (lit a), Gleitzeitguthaben bis zur übertragbaren Höhe (lit b), Schicht- und Wechseldienstguthaben (lit c). `none` vor
@@ -160,12 +161,13 @@ def nurEinsZuEins (stichtag : Datum) (arzt : Arzt) (einarbeitung gleitGuthaben u
   else some (einarbeitung + min gleitGuthaben uebertragbar + schicht)
 
 /-- § 29 Abs 7 Satz 2: Minuten einer Dienststellenbereitschaft, die jedenfalls als Überstunden gelten: bei 16 Stunden die ersten
-4,5 und die letzten 1,5, bei 24 Stunden die ersten 8. Zu anderen Längen sagt der Satz nichts (`none`); ebenso vor 2022.
+4,5 und die letzten 1,5, bei 24 Stunden die ersten 8. Nur für Ärzte nach Abs 7 (nicht mit Pauschale, § 119 Abs 1). Zu anderen
+Längen sagt der Satz nichts (`none`); ebenso vor 2022.
 @key 20000488/p29/abs7/satz2
 @nicht-modelliert 20000488/p29/abs7/satz1: Welche weiteren Teile der Bereitschaft Dienst sind, hängt an der Tätigkeitspflicht im
-Einzelfall; die Minuten sind Eingabe. -/
-def bereitschaftJedenfalls (stichtag : Datum) (stunden : Nat) : Option Nat :=
-  if Datum.lt stichtag fassung29 then none
+Einzelfall. -/
+def bereitschaftJedenfalls (stichtag : Datum) (arzt : Arzt) (stunden : Nat) : Option Nat :=
+  if Datum.lt stichtag fassung29 ∨ arzt ≠ .krankenanstalt then none
   else if stunden = 16 then some 360
   else if stunden = 24 then some 480
   else none
@@ -255,16 +257,20 @@ example : artMoeglich ⟨2026, 12, 27⟩ .krankenanstalt true .freizeit15 = none
 example : freizeit15Minuten 120 = 180 := by decide
 /-- Leistung im Jänner: Mitteilung bis Ende Februar 2026 (ein Samstag, also noch am Montag, 2. März), Freizeit bis 31. Juli. -/
 theorem tir_fristen_ueberstunden :
-    mitteilungRechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 3, 2⟩ = some .ja ∧ mitteilungRechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 3, 3⟩ = some .nein ∧
-      mitteilungRechtzeitig ⟨2021, 1, 15⟩ ⟨2021, 2, 1⟩ = none ∧
-      ausgleichZulaessig ⟨2026, 1, 15⟩ ⟨2026, 7, 31⟩ .keiner = some true ∧
-      ausgleichZulaessig ⟨2026, 1, 15⟩ ⟨2026, 8, 1⟩ .keiner = some false ∧
-      ausgleichZulaessig ⟨2026, 7, 1⟩ ⟨2027, 1, 31⟩ .keiner = some true ∧
-      ausgleichZulaessig ⟨2026, 1, 15⟩ ⟨2026, 2, 1⟩ .krankenanstalt = none := by decide +kernel
+    mitteilungRechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 3, 2⟩ none = some .ja ∧
+      mitteilungRechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 3, 3⟩ none = some .nein ∧
+      mitteilungRechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 3, 3⟩ (some ⟨2026, 3, 31⟩) = some .ja ∧
+      mitteilungRechtzeitig ⟨2021, 1, 15⟩ ⟨2021, 2, 1⟩ none = none ∧
+      ausgleichZulaessig ⟨2026, 1, 15⟩ ⟨2026, 7, 31⟩ .keiner none = some true ∧
+      ausgleichZulaessig ⟨2026, 1, 15⟩ ⟨2026, 8, 1⟩ .keiner none = some false ∧
+      ausgleichZulaessig ⟨2026, 1, 15⟩ ⟨2026, 8, 1⟩ .keiner (some ⟨2026, 9, 30⟩) = some true ∧
+      ausgleichZulaessig ⟨2026, 7, 1⟩ ⟨2027, 1, 31⟩ .keiner none = some true ∧
+      ausgleichZulaessig ⟨2026, 1, 15⟩ ⟨2026, 2, 1⟩ .krankenanstalt none = none := by decide +kernel
 
 theorem tir_bereitschaft_und_guthaben :
-    bereitschaftJedenfalls ⟨2026, 1, 1⟩ 16 = some 360 ∧ bereitschaftJedenfalls ⟨2026, 1, 1⟩ 24 = some 480 ∧
-      bereitschaftJedenfalls ⟨2026, 1, 1⟩ 12 = none ∧ pauschaleBereitschaft ⟨2026, 1, 1⟩ 960 = some 480 ∧
+    bereitschaftJedenfalls ⟨2026, 1, 1⟩ .krankenanstalt 16 = some 360 ∧
+      bereitschaftJedenfalls ⟨2026, 1, 1⟩ .krankenanstalt 24 = some 480 ∧
+      bereitschaftJedenfalls ⟨2026, 1, 1⟩ .krankenanstalt 12 = none ∧ bereitschaftJedenfalls ⟨2026, 1, 1⟩ .mitPauschale 16 = none ∧ pauschaleBereitschaft ⟨2026, 1, 1⟩ 960 = some 480 ∧
       zusatzMinuten ⟨2026, 1, 1⟩ 24 true = some 240 ∧ zusatzMinuten ⟨2026, 1, 1⟩ 24 false = some 0 ∧
       zusatzMinuten ⟨2026, 1, 1⟩ 16 true = some 0 ∧ ueberMonatsdienstzeit ⟨2026, 1, 1⟩ .krankenanstalt 10500 10380 = some 120 ∧
       ueberMonatsdienstzeit ⟨2026, 1, 1⟩ .keiner 10500 10380 = none ∧

@@ -38,7 +38,7 @@ Dienstverhältnisse ab dem 1. September 2026 gilt die neue Anrechnung (§ 157 Ab
 
 ## Lesarten
 
-* **Halbe Cent:** Wie zu runden ist, sagt der Text nicht; die Funktionen runden ab.
+* **Ganze Cent:** § 51 Abs 4: Beträge sind „nötigenfalls auf ganze Cent kaufmännisch zu runden“ (`cent`).
 * **Basis der Jubiläumszuwendung:** Die Hundertsätze werden auf die Summe aus Monatsentgelt und Kinderzulage angewendet.
 * **Anteil nach § 38 Satz 2:** im Verhältnis des zustehenden zum vollen Entgelt (bei ganzen Ausfallstagen nach Kalendertagen).
 * **§ 50 Abs 4:** Nenner sind die Kalendertage des Monats.
@@ -93,15 +93,18 @@ namespace AustrianLawLean.TirGVBG.Zuwendungen
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 
+/-- § 51 Abs 4: `zaehler / nenner` Cent, kaufmännisch auf ganze Cent gerundet. -/
+def cent (zaehler nenner : Nat) : Nat := (2 * zaehler + nenner) / (2 * nenner)
+
 /-! ## § 38 -/
 
 /-- § 38 Satz 1 und 2: Sonderzahlung für ein Vierteljahr. `bezogen` und `voll`: das für das Vierteljahr zustehende Entgelt und das
 bei ununterbrochenem vollem Anspruch zustehende (gleiche Einheit, etwa Cent oder Kalendertage); so zählen auch Zeiten mit
-gekürztem Entgelt anteilig. Abgerundet. `none` vor 2012.
+gekürztem Entgelt anteilig. `none` vor 2012.
 @key 20000488/p38 -/
 def sonderzahlung (stichtag : Datum) (monatsentgelt kinderzulage bezogen voll : Nat) : Option Nat :=
   if Datum.lt stichtag ⟨2012, 1, 1⟩ then none
-  else some ((monatsentgelt + kinderzulage) * min bezogen voll / (2 * voll))
+  else some (cent ((monatsentgelt + kinderzulage) * min bezogen voll) (2 * voll))
 
 /-- § 38 Satz 3: Fälligkeitsmonat bei Beendigung ist der Monat des Ausscheidens. -/
 def faelligBeiEnde (austritt : Datum) : Nat × Nat := (austritt.jahr, austritt.monat)
@@ -110,7 +113,9 @@ def faelligBeiEnde (austritt : Datum) : Nat × Nat := (austritt.jahr, austritt.m
 
 /-- § 50 Abs 1, 3, 4: Monatsentgelt für den Monat (`jahr`, `monat`) bei Dienstantritt `antritt`; `ende` ist der letzte
 Tag des Anspruchs: das Ende des Dienstverhältnisses, bei Verschulden des Dienstgebers am Austritt (Abs 3 Satz 2) der Tag, bis zu
-dem es durch Zeitablauf oder Kündigung hätte dauern müssen. `monatsentgelt` ist bei Teilzeit schon der Teil nach § 49. `none`
+dem es durch Zeitablauf oder Kündigung hätte dauern müssen. `monatsentgelt` ist bei Teilzeit schon der Teil nach § 49; beim Ersatzanspruch nach Abs 3 Satz 2 nach einem Ende während der
+Wiedereingliederungsteilzeit aber das Entgelt ohne diese Vereinbarung (§ 32b Abs 7). Nach Abs 5 gilt dasselbe für die
+Kinderzulage (dann ist ihr Betrag einzusetzen). `none`
 vor 2012.
 @key 20000488/p50/abs1
 @key 20000488/p50/abs4
@@ -123,20 +128,24 @@ def monatsanteil (monatsentgelt jahr monat : Nat) (antritt ende : Datum) : Optio
       else if antritt.jahr = jahr ∧ antritt.monat = monat then antritt.tag else n + 1
     let bis := if Datum.le ⟨jahr, monat, n⟩ ende then n
       else if ende.jahr = jahr ∧ ende.monat = monat then ende.tag else 0
-    some (monatsentgelt * (bis + 1 - von) / n)
+    some (cent (monatsentgelt * (bis + 1 - von)) n)
 
-/-- § 50 Abs 3 Satz 3 und 4: Wird anderweitiger Erwerb vom Tag `erwerb` eingerechnet, wenn das Dienstverhältnis mit `austritt`
-endete? Nicht in den ersten drei Monaten danach.
+/-- § 50 Abs 3 Satz 2 bis 4: Wird anderweitiger Erwerb vom Tag `erwerb` eingerechnet? Nur wenn den Dienstgeber am Austritt ein
+Verschulden trifft (`verschulden`) und im Zeitraum der Fortzahlung (nach `austritt` bis `zeitraumEnde`), dort aber nicht in den
+ersten drei Monaten. Außerhalb davon regelt der Absatz nichts (`none`). Lesart: Die drei Monate enden mit `austritt` plus drei
+Monaten (bei Austritt am 28. Februar also am 28., nicht am 31. Mai).
 @key 20000488/p50/abs3 -/
-def einrechnung (austritt erwerb : Datum) : Bool := Datum.lt (Datum.plusMonate austritt 3) erwerb
+def einrechnung (verschulden : Bool) (austritt zeitraumEnde erwerb : Datum) : Option Bool :=
+  if !verschulden || Datum.le erwerb austritt || Datum.lt zeitraumEnde erwerb then none
+  else some (Datum.lt (Datum.plusMonate austritt 3) erwerb)
 
 /-- § 50 Abs 2 und 4: Monatsentgelt eines vollen Monats, in dem sich die Höhe am Tag `wirksam` (Tag im Monat) von `alt` auf `neu`
-ändert: je Kalendertag der verhältnismäßige Teil. Abgerundet. `none` vor 2012 oder wenn `wirksam` nicht in den Monat fällt.
+ändert: je Kalendertag der verhältnismäßige Teil. `none` vor 2012 oder wenn `wirksam` nicht in den Monat fällt.
 @key 20000488/p50/abs2 -/
 def monatMitAenderung (alt neu : Nat) (wirksam : Datum) : Option Nat :=
   let n := Datum.tageImMonat wirksam.jahr wirksam.monat
   if Datum.lt wirksam ⟨2012, 1, 1⟩ ∨ wirksam.tag < 1 ∨ n < wirksam.tag then none
-  else some ((alt * (wirksam.tag - 1) + neu * (n + 1 - wirksam.tag)) / n)
+  else some (cent (alt * (wirksam.tag - 1) + neu * (n + 1 - wirksam.tag)) n)
 
 /-! ## § 65 -/
 
@@ -152,10 +161,10 @@ def jubilaeumsProzent (monat : Datum) (jahre : Nat) (ausscheiden : Bool) : Optio
     else if ausscheiden && decide (40 ≤ jahre) && decide (jahre < 45) then 100
     else 0
 
-/-- § 65 Abs 1: Betrag, abgerundet, aus Hundertsatz, Monatsentgelt, Kinderzulage und dem Beschäftigungsausmaß in v. H.
+/-- § 65 Abs 1: Betrag aus Hundertsatz, Monatsentgelt, Kinderzulage und dem Beschäftigungsausmaß in v. H.
 (Teilzeit: Durchschnitt des bisherigen Dienstverhältnisses; Vollzeit 100). -/
 def jubilaeumsBetrag (prozent monatsentgelt kinderzulage ausmass : Nat) : Nat :=
-  prozent * (monatsentgelt + kinderzulage) * ausmass / 10000
+  cent (prozent * (monatsentgelt + kinderzulage) * ausmass) 10000
 
 /-- § 65 Abs 1 mit OGH 8 ObA 67/12d: Besteht ein Anspruch? `unwuerdig`: objektive Gründe eines Vertrauensverlusts, die den
 Bediensteten einer Belohnung für treue Dienste unwürdig machen. `ja` für die Jubiläen 25, 35, 45, wenn das feststehend nicht so
@@ -193,10 +202,10 @@ def treueProzent (ende : Datum) (monate verbleib : Nat) (durchVbOderEinvernehmen
   if Datum.lt ende ⟨2026, 1, 1⟩ then none
   else some (if durchVbOderEinvernehmen && decide (12 ≤ monate) && decide (12 ≤ verbleib) then min 300 (150 + 5 * (monate - 12)) else 0)
 
-/-- § 65a mit § 49 Satz 2: Betrag, abgerundet; `gehaltV2` ist das Gehalt der Gehaltsstufe 2 der Dienstklasse V, bei Teilzeit
+/-- § 65a mit § 49 Satz 2: Betrag; `gehaltV2` ist das Gehalt der Gehaltsstufe 2 der Dienstklasse V, bei Teilzeit
 gebührt der der Wochendienstzeit (`stunden` von `voll`) entsprechende Teil.
 @key 20000488/p49 -/
-def treueBetrag (prozent gehaltV2 stunden voll : Nat) : Nat := prozent * gehaltV2 * stunden / (100 * voll)
+def treueBetrag (prozent gehaltV2 stunden voll : Nat) : Nat := cent (prozent * gehaltV2 * stunden) (100 * voll)
 
 example : treueBetrag 300 300000 40 40 = 900000 ∧ treueBetrag 300 300000 20 40 = 450000 := by decide
 
@@ -222,9 +231,12 @@ def sterbegeld (tod : Datum) (partner waisen : Bool) : Option Empfaenger :=
 
 /-- Mit durchgehendem Anspruch ist die Sonderzahlung die Hälfte von Monatsentgelt und Kinderzulage. -/
 theorem sonderzahlung_voll (s : Datum) (hs : Datum.lt s ⟨2012, 1, 1⟩ = false) (m k t : Nat) (ht : 0 < t) :
-    sonderzahlung s m k t t = some ((m + k) / 2) := by
-  simp only [sonderzahlung, hs, Bool.false_eq_true, ite_false, Nat.min_self, Option.some.injEq]
-  exact Nat.mul_div_mul_right (m + k) 2 ht
+    sonderzahlung s m k t t = some ((m + k + 1) / 2) := by
+  simp only [sonderzahlung, cent, hs, Bool.false_eq_true, ite_false, Nat.min_self, Option.some.injEq]
+  have h1 : 2 * ((m + k) * t) + 2 * t = (m + k + 1) * (2 * t) := by
+    rw [Nat.add_mul (m + k) 1 (2 * t), Nat.one_mul, Nat.mul_left_comm]
+  rw [h1]
+  exact Nat.mul_div_mul_right (m + k + 1) 2 (by omega)
 
 example : sonderzahlung ⟨2026, 12, 1⟩ 300000 20000 92 92 = some 160000 :=
   sonderzahlung_voll _ (by decide) 300000 20000 92 (by decide)
@@ -241,7 +253,10 @@ theorem monatsanteil_grenze :
       monatsanteil 300000 2026 8 ⟨2026, 9, 1⟩ ⟨2030, 1, 1⟩ = some 0 := by decide +kernel
 
 theorem tir_einrechnung_und_aenderung :
-    einrechnung ⟨2026, 3, 31⟩ ⟨2026, 6, 30⟩ = false ∧ einrechnung ⟨2026, 3, 31⟩ ⟨2026, 7, 1⟩ = true ∧
+    einrechnung true ⟨2026, 3, 31⟩ ⟨2026, 12, 31⟩ ⟨2026, 6, 30⟩ = some false ∧
+      einrechnung true ⟨2026, 3, 31⟩ ⟨2026, 12, 31⟩ ⟨2026, 7, 1⟩ = some true ∧
+      einrechnung false ⟨2026, 3, 31⟩ ⟨2026, 12, 31⟩ ⟨2026, 7, 1⟩ = none ∧
+      einrechnung true ⟨2026, 3, 31⟩ ⟨2026, 12, 31⟩ ⟨2027, 1, 1⟩ = none ∧ cent 5 2 = 3 ∧ cent 7 3 = 2 ∧
       monatMitAenderung 300000 330000 ⟨2026, 9, 16⟩ = some 315000 ∧ monatMitAenderung 300000 330000 ⟨2026, 9, 1⟩ = some 330000 ∧
       monatMitAenderung 300000 330000 ⟨2026, 9, 31⟩ = none ∧ monatMitAenderung 300000 330000 ⟨2011, 9, 1⟩ = none := by
   decide +kernel

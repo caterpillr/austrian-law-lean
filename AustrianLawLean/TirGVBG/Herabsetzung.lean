@@ -83,7 +83,7 @@ Suche in den Entscheidungstexten der Justiz (RIS, 27. 12. 2026): ‚G-VBG 2012 T
   `bisherJahre`); die Berechnung des nach § 34 Abs 3 gewahrten Rests (Eingaben
   `bruchteil`, `bisherJahre`).
 * Inhalt der Vereinbarungen (§ 32a Abs 2, § 32b Abs 2 Satz 1, § 32d Abs 2, § 32e Abs 2), Lage der Dienstzeit (§ 32b Abs 2 Satz 2,
-  3 und 5, § 33 Abs 1), § 32b Abs 4 Satz 3 und Abs 7, § 33 Abs 2.
+  3 und 5, § 33 Abs 1), § 32b Abs 7, § 33 Abs 2.
 * Ob wichtige dienstliche Interessen entgegenstehen, ob eine Maßnahme zur Verwendung passt: Wertungen.
 -/
 
@@ -286,9 +286,7 @@ def verlaengerungZulaessig (ausgeschoepft bereitsVerlaengert : Bool) (monate : N
 /-- § 32b Abs 4: Abweichende Monate. `stunden` sind die Wochenstunden je Monat. Kein Monat unter 30 v. H. (ob der eigenen Zeit
 `bisher` oder der Vollbeschäftigung `voll`, ist eine Lesart: dazwischen `offen`); der Durchschnitt nicht unter der Hälfte von
 `bisher`, sonst `nein`; liegt er über drei Vierteln, ist offen, ob er den „Rahmen für die Herabsetzung“ unterschreitet.
-@key 20000488/p32b/abs4/satz1
-@nicht-modelliert 20000488/p32b/abs4/satz3: Übergenüsse sind nie zurückzufordern; eine Regel ohne Voraussetzung außer dem vorzeitigen
-Ende. -/
+@key 20000488/p32b/abs4/satz1 -/
 def abweichendZulaessig (voll bisher : Nat) (stunden : List Nat) : Wertung :=
   let summe := stunden.foldl (· + ·) 0
   let n := stunden.length
@@ -299,19 +297,29 @@ def abweichendZulaessig (voll bisher : Nat) (stunden : List Nat) : Wertung :=
   Wertung.und monat schnitt
 
 /-- § 32b Abs 4 Satz 2: Monatsentgelt bei abweichenden Monaten nach dem durchschnittlich vereinbarten Ausmaß; `entgelt` gehört zu
-`bisher` Wochenstunden. Abgerundet.
+`bisher` Wochenstunden; auf ganze Cent kaufmännisch gerundet (§ 51 Abs 4). `none` ohne Monate.
 @key 20000488/p32b/abs4/satz2 -/
-def durchschnittsEntgelt (entgelt bisher : Nat) (stunden : List Nat) : Nat :=
-  entgelt * stunden.foldl (· + ·) 0 / (stunden.length * bisher)
+def durchschnittsEntgelt (entgelt bisher : Nat) (stunden : List Nat) : Option Nat :=
+  let nenner := stunden.length * bisher
+  if nenner = 0 then none else some ((2 * (entgelt * stunden.foldl (· + ·) 0) + nenner) / (2 * nenner))
+
+/-- § 32b Abs 4 Satz 3: Übergenüsse aus einer vorzeitigen Beendigung „können nicht zurückgefordert werden“. Zu anderen Übergenüssen
+sagt der Satz nichts (`none`).
+@key 20000488/p32b/abs4/satz3 -/
+def uebergenussRueckforderbar (ausVorzeitigerBeendigung : Bool) : Option Bool :=
+  if ausVorzeitigerBeendigung then some false else none
 
 /-- § 32b Abs 5 Satz 1: Kann am `antritt` begonnen werden? Frühestens am Tag nach Zustellung der Mitteilung über das
-Wiedereingliederungsgeld, spätestens ein Monat nach Ende des Anlassfalls (Ende verschoben wie nach § 903 ABGB, Lesart). `none`
-vor dem 4. Jänner 2020.
+Wiedereingliederungsgeld, spätestens ein Monat nach Ende des Anlassfalls. Ob sich dieses Höchstende wie nach § 903 ABGB verschiebt, ist offen: zwischen dem
+rechnerischen und dem verschobenen Tag `offen`. `none` vor dem 4. Jänner 2020.
 @key 20000488/p32b/abs5/satz1 -/
 def antrittZulaessig (antritt zustellung anlassEnde : Datum) (k : Fristkalender := argKalender) : Option Wertung :=
   if Datum.lt antritt ⟨2020, 1, 4⟩ then none
-  else some (Wertung.und (Wertung.ofBool (Datum.lt zustellung antritt))
-    ((Regel.ende Regel.zivilrecht k (Datum.plusMonate anlassEnde 1).toTag).rechtzeitig antritt.toTag))
+  else
+    let ende := Datum.plusMonate anlassEnde 1
+    let rechtzeitig : Wertung := if Datum.le antritt ende then .ja
+      else Wertung.und .offen ((Regel.ende Regel.zivilrecht k ende.toTag).rechtzeitig antritt.toTag)
+    some (Wertung.und (Wertung.ofBool (Datum.lt zustellung antritt)) rechtzeitig)
 
 /-- § 32b Abs 5 Satz 2: Nach dem Antritt darf die Vereinbarung höchstens zweimal geändert werden.
 @key 20000488/p32b/abs5/satz2
@@ -450,8 +458,9 @@ def durchElternteilzeitBeendet : Art → Option Bool
 
 /-- Darf über die herabgesetzte Zeit hinaus zum Dienst herangezogen werden? Wiedereingliederung: nie (§ 32b Abs 2 Satz 4). Sonst nur,
 wenn die Leistung zur Vermeidung eines Schadens unverzüglich notwendig ist (`schaden`) und niemand mit voller Zeit zur Verfügung
-steht (`vollerVerfuegbar`): §§ 32c Abs 4, 32d Abs 4, 32e Abs 5, für §§ 31, 32, 32a § 33 Abs 3. Die Abweichung zur Wahrung des
-ganzen Stundenausmaßes (§ 33 Abs 2) ist nicht erfasst. `none` vor der gelesenen Fassung: § 33 ab 2019, sonst ab dem Beginn der
+steht (`vollerVerfuegbar`): §§ 32c Abs 4, 32d Abs 4, 32e Abs 5, für §§ 31, 32, 32a § 33 Abs 3. `ganzeStunden`: Es geht um das
+Überschreiten nach § 33 Abs 2, um das ganze Stundenausmaß nicht zu unterschreiten; für §§ 31, 32, 32a geht das vor („Abgesehen
+vom Fall des Abs. 2“), für die anderen ist das Verhältnis offen. `none` vor der gelesenen Fassung: § 33 ab 2019, sonst ab dem Beginn der
 jeweiligen Bestimmung (§§ 32b bis 32e).
 @key 20000488/p32b/abs2/satz4
 @key 20000488/p32c/abs4
@@ -459,8 +468,9 @@ jeweiligen Bestimmung (§§ 32b bis 32e).
 @key 20000488/p32e/abs5
 @key 20000488/p33/abs3
 @nicht-modelliert 20000488/p33/abs1: Rücksicht bei der Lage der Dienstzeit; Abwägung ohne genannte Folge.
-@nicht-modelliert 20000488/p33/abs2: Überschreiten, um ein Unterschreiten zu vermeiden; das Ausmaß folgt aus dem Dienst. -/
-def mehrdienstZulaessig (stichtag : Datum) (art : Art) (schaden vollerVerfuegbar : Wertung) : Option Wertung :=
+@key 20000488/p33/abs2 -/
+def mehrdienstZulaessig (stichtag : Datum) (art : Art) (ganzeStunden schaden vollerVerfuegbar : Wertung) :
+    Option Wertung :=
   let ab : Datum := match art with
     | .beliebig | .kind | .alter => ⟨2019, 1, 1⟩
     | .wiedereingliederung => ⟨2020, 1, 4⟩
@@ -468,16 +478,20 @@ def mehrdienstZulaessig (stichtag : Datum) (art : Art) (schaden vollerVerfuegbar
     | .bildung => ⟨2026, 9, 1⟩
     | .pension => ⟨2026, 1, 1⟩
   if Datum.lt stichtag ab then none
-  else some (match art with
-    | .wiedereingliederung => .nein
-    | _ => Wertung.und schaden vollerVerfuegbar.nicht)
+  else
+    let grund := match art with
+      | .wiedereingliederung => .nein
+      | _ => Wertung.und schaden vollerVerfuegbar.nicht
+    some (match art with
+      | .beliebig | .kind | .alter => Wertung.oder ganzeStunden grund
+      | _ => if ganzeStunden = .nein ∨ grund = .ja then grund else .offen)
 
 /-- § 34 Abs 1: Kann die Änderung des Ausmaßes oder die vorzeitige Beendigung vereinbart werden? Nur für §§ 31, 32 und 32a und nur,
-wenn keine wichtigen dienstlichen Interessen entgegenstehen; dann „kann“ sie vereinbart werden, ein Anspruch ist es nicht.
+wenn keine wichtigen dienstlichen Interessen entgegenstehen; `ja` heißt: Sie „kann“ vereinbart werden, ein Anspruch ist es nicht.
 @key 20000488/p34/abs1 -/
 def aenderungVereinbar (art : Art) (keinInteresse : Wertung) : Option Wertung :=
   match art with
-  | .beliebig | .kind | .alter => some (if keinInteresse = .nein then .nein else .offen)
+  | .beliebig | .kind | .alter => some keinInteresse
   | .wiedereingliederung | .pflege | .bildung | .pension => none
 
 /-! ## Sätze -/
@@ -628,29 +642,34 @@ theorem pension_grenze :
       durchElternteilzeitBeendet .kind = some true ∧ durchElternteilzeitBeendet .pflege = none := by decide
 
 theorem tir_mehrdienst :
-    mehrdienstZulaessig ⟨2026, 1, 1⟩ .wiedereingliederung .ja .nein = some .nein ∧
-      mehrdienstZulaessig ⟨2026, 1, 1⟩ .pflege .ja .nein = some .ja ∧ mehrdienstZulaessig ⟨2026, 1, 1⟩ .kind .ja .ja = some .nein ∧
-      mehrdienstZulaessig ⟨2026, 1, 1⟩ .bildung .nein .nein = some .nein ∧
-      mehrdienstZulaessig ⟨2026, 1, 1⟩ .alter .offen .nein = some .offen ∧
-      mehrdienstZulaessig ⟨2018, 12, 31⟩ .alter .ja .nein = none ∧
-      mehrdienstZulaessig ⟨2026, 8, 31⟩ .bildung .ja .nein = none ∧
-      mehrdienstZulaessig ⟨2025, 12, 31⟩ .pension .ja .nein = none := by decide
+    mehrdienstZulaessig ⟨2026, 1, 1⟩ .wiedereingliederung .nein .ja .nein = some .nein ∧
+      mehrdienstZulaessig ⟨2026, 1, 1⟩ .pflege .nein .ja .nein = some .ja ∧
+      mehrdienstZulaessig ⟨2026, 1, 1⟩ .kind .nein .ja .ja = some .nein ∧
+      mehrdienstZulaessig ⟨2026, 9, 1⟩ .bildung .nein .nein .nein = some .nein ∧
+      mehrdienstZulaessig ⟨2026, 1, 1⟩ .alter .nein .offen .nein = some .offen ∧
+      mehrdienstZulaessig ⟨2026, 1, 1⟩ .alter .ja .nein .ja = some .ja ∧
+      mehrdienstZulaessig ⟨2026, 1, 1⟩ .pflege .ja .nein .ja = some .offen ∧
+      mehrdienstZulaessig ⟨2018, 12, 31⟩ .alter .nein .ja .nein = none ∧
+      mehrdienstZulaessig ⟨2026, 8, 31⟩ .bildung .nein .ja .nein = none ∧
+      mehrdienstZulaessig ⟨2025, 12, 31⟩ .pension .nein .ja .nein = none := by decide
 
 theorem tir_wiedereingliederung_monate :
     abweichendZulaessig 40 40 [20, 28, 30] = .ja ∧ abweichendZulaessig 40 40 [12, 28, 30] = .ja ∧
       abweichendZulaessig 40 40 [11, 30, 30] = .nein ∧ abweichendZulaessig 40 20 [8, 14, 14] = .offen ∧
       abweichendZulaessig 40 40 [19, 20, 20] = .nein ∧ abweichendZulaessig 40 40 [30, 31, 30] = .offen ∧
-      abweichendZulaessig 40 40 [] = .nein ∧ durchschnittsEntgelt 300000 40 [20, 30] = 187500 ∧
+      abweichendZulaessig 40 40 [] = .nein ∧ durchschnittsEntgelt 300000 40 [20, 30] = some 187500 ∧ durchschnittsEntgelt 300000 40 [] = none ∧
+      uebergenussRueckforderbar true = some false ∧ uebergenussRueckforderbar false = none ∧
       weitereAenderung 1 = true ∧ weitereAenderung 2 = false := by decide
 
 theorem tir_antritt_und_enden :
     antrittZulaessig ⟨2026, 3, 11⟩ ⟨2026, 3, 10⟩ ⟨2026, 3, 1⟩ = some .ja ∧
       antrittZulaessig ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ ⟨2026, 3, 1⟩ = some .nein ∧
       antrittZulaessig ⟨2026, 4, 2⟩ ⟨2026, 3, 10⟩ ⟨2026, 3, 1⟩ = some .nein ∧
+      antrittZulaessig ⟨2026, 4, 7⟩ ⟨2026, 3, 10⟩ ⟨2026, 3, 5⟩ = some .offen ∧
       antrittZulaessig ⟨2019, 4, 2⟩ ⟨2019, 3, 10⟩ ⟨2019, 3, 1⟩ = none ∧
       pflegeBeendbar false false true = some true ∧ pflegeBeendbar false false false = none ∧
       bildungUnwirksam false false false true = true ∧ bildungUnwirksam false false false false = false ∧
-      aenderungVereinbar .kind .ja = some .offen ∧ aenderungVereinbar .alter .nein = some .nein ∧
+      aenderungVereinbar .kind .ja = some .ja ∧ aenderungVereinbar .kind .offen = some .offen ∧ aenderungVereinbar .alter .nein = some .nein ∧
       aenderungVereinbar .pflege .ja = none := by decide +kernel
 
 end AustrianLawLean.TirGVBG.Herabsetzung

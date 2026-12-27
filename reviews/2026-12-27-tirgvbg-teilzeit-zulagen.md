@@ -74,3 +74,22 @@ Fristen und Stichtage an den Grenzen (Wochenfrist § 29, § 32 Beginn und Ende, 
 | 16, 17 | Namen `tir_kind_grenze`, `tir_arzt_faktoren`; `pensionsteilzeit` verlangt `neu > 0`; Suchworte und Trefferzahlen in den Köpfen. |
 
 Nach der Überarbeitung bauen die vier Module mit `--wfail`, die Gesetzeszitate sind gefunden.
+
+## Nachtrag: zweite Runde zu den ergänzten Regeln
+
+Die Stellenprüfung zeigte nicht zugeordnete Absätze; die fehlenden Regeln (§§ 29, 32b bis 34, 50, 65, 119) wurden ergänzt und
+von einem zweiten Agenten gegen den Wortlaut gelesen.
+
+| Fund | Erledigung |
+|---|---|
+| `bereitschaftJedenfalls` galt auch für Ärzte mit Pauschale | Eingabe `arzt` |
+| Erstreckte Fristen nach § 29 Abs 3 und 5 ergaben „nicht rechtzeitig“ | Eingabe `erstrecktBis` |
+| Abgerundet statt § 51 Abs 4 (kaufmännisch) | `cent`, auch in den älteren Funktionen |
+| `aenderungVereinbar` ergab ohne entgegenstehende Interessen `offen` | gibt die Wertung zurück |
+| § 33 Abs 2 fehlte in `mehrdienstZulaessig` | Eingabe `ganzeStunden` |
+| § 32b Abs 7 und die Eingabe in `monatsanteil` widersprachen sich | Docstring ergänzt |
+| `einrechnung` ohne Verschulden und Zeitraum | beide Eingaben, sonst `none` |
+| Höchstende in `antrittZulaessig` fest verschoben | dazwischen `offen` |
+| Leere Monatsliste ergab 0 Cent; Übergenüsse nicht modelliert | `none`; `uebergenussRueckforderbar` |
+| Begründung zu § 29 Abs 7 Satz 1 nannte eine Eingabe, die es nicht gibt | berichtigt |
+| Satznummer des Verweises in § 29 Abs 7 | unverändert: die Stellenprüfung führt beide Sätze als einen |
