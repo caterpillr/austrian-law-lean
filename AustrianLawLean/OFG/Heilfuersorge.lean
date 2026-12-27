@@ -47,6 +47,9 @@ Pflichtversicherten und Kostenersatz nach Abs 5; keine entscheidet die Verbindun
 
 ## Stellen ohne Modell
 
+@nicht-modelliert 10008113/p12/abs2/satz1: Leistungsumfang wie für Pflichtversicherte der ÖGK; er folgt aus ASVG und Satzung, die hier nicht modelliert sind
+@nicht-modelliert 10008113/p12/abs2/satz2: Bemessungsgrundlage des Krankengelds aus der Höchstbeitragsgrundlage des ASVG, hier nicht gerechnet
+@nicht-modelliert 10008113/p12/abs2/satz3: Sonderzahlungen in dieser Bemessungsgrundlage nach § 54 Abs 1 ASVG, hier nicht gerechnet
 @nicht-modelliert 10008113/p12/abs3: Ermessen: „kann … gewähren“
 @nicht-modelliert 10008113/p12/abs4: Ermessen: „kann … bewilligen“ nach Befunden und Gutachten
 @nicht-modelliert 10008113/p12/abs5: Kostenersatz zwischen Bund und Krankenversicherungsträgern; kein Anspruch der Person, die Kosten selbst nennt das Gesetz nicht
@@ -89,7 +92,7 @@ def anspruchOegk (stichtag : Datum) (p : Person) : Option Wertung :=
   else if p.versichert && p.angehoerigenAnspruch then some .nein
   else some .offen
 
-/-- § 12 Abs 2 letzter Satz OFG: kein Anspruch auf Krankengeld. @key 10008113/p12/abs2 -/
+/-- § 12 Abs 2 letzter Satz OFG: kein Anspruch auf Krankengeld. @key 10008113/p12/abs2/satz4 -/
 def krankengeldAusgeschlossen (p : Person) : Bool :=
   (p.hinterbliebene && p.amtsbescheinigung) || p.opferausweis || p.rente11Abs5 || p.rente11Abs6
 

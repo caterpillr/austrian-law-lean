@@ -1,7 +1,7 @@
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
-# Antrag und Fristen: §§ 3, 16 Abs 3 und 18 Abs 6, 10, 12 und 14 OFG 1947
+# Antrag und Fristen: §§ 3, 16 Abs 3 und 18 Abs 6, 10, 12, 13 Satz 3, 14 und 15 OFG 1947
 
 Fassung: RIS, geltende Fassung am 27. Dezember 2026. Opferfürsorgegesetz (OFG), BGBl. Nr. 183/1947, Gesetzesnummer 10008113:
 § 3 (`NOR40149294`, seit 1. 1. 2014), § 16 (`NOR40149291`, seit 1. 1. 2014), § 18 (`NOR40136932`, seit 1. 4. 2012). Quelle
@@ -19,6 +19,8 @@ Zitate:
   Leistung vom Zeitpunkt des Zutreffens der Voraussetzungen, frühestens jedoch vom Zeitpunkt des In-Kraft-Tretens dieses
   Bundesgesetzes zuzuerkennen.“
 * **§ 18 Abs 12 OFG** (Auszug): „innerhalb eines Jahres nach dem In-Kraft-Treten des BGBl. I Nr. 86/2005“
+* **§ 18 Abs 13 Satz 3 OFG** (Auszug): „innerhalb eines Jahres ab In-Kraft-Treten des BGBl. I Nr. 86/2005 eingebracht“
+* **§ 18 Abs 15 OFG** (Auszug): „das Verfahren noch nicht rechtskräftig abgeschlossen ist“
 * **§ 18 Abs 14 OFG** (Auszug): „innerhalb eines Jahres ab Inkrafttreten des Bundesgesetzes BGBl. I Nr. 16/2008 eingebracht,
   ist die Leistung bei Zutreffen der Voraussetzungen ab diesem Zeitpunkt des Inkrafttretens zuzuerkennen.“
 
@@ -84,7 +86,7 @@ antragstellenden Person (nicht gerechnet).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3 Abs 2, 16 Abs 3 und 18 Abs 6, 10, 12 und 14 OFG | `jahresfristen_enden`, `rueckwirkung_nach_frist`
+-- Modultabelle: §§ 3 Abs 2, 16 Abs 3 und 18 Abs 6, 10, 12, 13 Satz 3, 14 und 15 OFG | `jahresfristen_enden`, `rueckwirkung_nach_frist`
 
 namespace AustrianLawLean.OFG.Verfahren
 
@@ -195,7 +197,8 @@ def leistungAbMonat (k : Fristkalender) (f : Fenster) (antrag : Datum) (vorausse
 
 /-- § 18 Abs 15 OFG: Monat (Jahr × 12 + Monat), ab dem die Opferrente nach der Änderung des KOVG durch BGBl. I Nr. 16/2008
 gebührt, wenn der Antrag vor dem Inkrafttreten (1. Jänner 2008) eingebracht und das Verfahren noch nicht rechtskräftig
-abgeschlossen war; `voraussetzungen`: Monat, ab dem die Voraussetzungen vorliegen. `none`: Abs 15 ist nicht anzuwenden.
+abgeschlossen war; `voraussetzungen`: Monat, ab dem die Voraussetzungen nach dem durch BGBl. I Nr. 16/2008 geänderten KOVG vorliegen (eine schon nach altem Recht gebührende
+Opferrente wird nicht auf 2008 verschoben). `none`: Abs 15 ist nicht anzuwenden.
 @key 10008113/p18/abs15 -/
 def opferrenteAbAnhaengig (antragVorher rechtskraeftig : Bool) (voraussetzungen : Nat) : Option Nat :=
   if antragVorher && !rechtskraeftig then some (max voraussetzungen (fruehesterMonat .abs14)) else none

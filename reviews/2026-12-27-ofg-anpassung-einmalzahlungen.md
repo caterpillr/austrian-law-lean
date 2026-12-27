@@ -120,3 +120,15 @@ oder 6.“
 Nachtrag (Satzabdeckung): Jede Stelle der zitierten Paragraphen ist jetzt mit `@key` oder `@nicht-modelliert` zugeordnet.
 Dabei kam `Verfahren.opferrenteAbAnhaengig` (§ 18 Abs 15) dazu, und § 18 Abs 13 Satz 3 ist dem Fenster `.abs12` zugeordnet
 (gleiche Frist, gleicher Stichtag). Dieser Nachtrag hatte kein zweites Review.
+
+## Zweite Prüfung (Nachtrag zur Satzabdeckung und Übergangsbestimmungen)
+
+Ein weiterer Agent hat den Nachtrag in `OFG/Verfahren` und die Übergangsbestimmungen der Novellen (Art. II ff. OFG)
+gegen die fünf neuen Module geprüft. Kein falsches Ergebnis; keine Übergangsbestimmung ändert ein Ergebnis.
+
+| Fund | Erledigung |
+|---|---|
+| Klasse 3: `Heilfuersorge.krankengeldAusgeschlossen` war dem ganzen § 12 Abs 2 zugeordnet. | Nur noch Satz 4; Satz 1 bis 3 mit Begründung als nicht modelliert. |
+| Klasse 4: Schlüssel der RIS-Anmerkung bei `Anpassung.fondsJahr`. | Im Kommentar erklärt. |
+| Klasse 4: `voraussetzungen` in `Verfahren.opferrenteAbAnhaengig` unklar. | Kommentar: Voraussetzungen nach dem geänderten KOVG. |
+| Klasse 4: Kopf von `OFG/Verfahren` ohne § 18 Abs 13 Satz 3 und Abs 15. | Titel, Zitate und Modultabelle ergänzt. |
