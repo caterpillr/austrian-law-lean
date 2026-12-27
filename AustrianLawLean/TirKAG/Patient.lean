@@ -70,7 +70,15 @@ Zurechnung dislozierter Betriebsformen (Abs 6), der Entlassungsbrief (§ 35 Abs 
 Würde der Leiche (§ 36 Abs 2), die Unterbringung (§ 55: §§ 33, 34 Abs 2 und 3 und 35 nur, soweit das Unterbringungsgesetz nichts
 anderes ergibt).
 
-@nicht-modelliert 20000190/p15/abs1/satz2: Sicherung der Verwahrung gegen missbräuchliche Kenntnisnahme, keine Rechenregel.
+@nicht-modelliert 20000190/p15/abs1/satz1: Einleitungssatz des Abs 1.
+@nicht-modelliert 20000190/p15/abs1/lita: Vormerke über Aufnahme, Entlassung und Ablehnung; Dokumentationsinhalt.
+@nicht-modelliert 20000190/p15/abs1/litb: Inhalt der Krankengeschichte.
+@nicht-modelliert 20000190/p15/abs1/litc: Niederschrift über die Organ- und Gewebeentnahme.
+@nicht-modelliert 20000190/p15/abs1/litd/satz2: Sicherung der Verwahrung gegen missbräuchliche Kenntnisnahme, keine Rechenregel.
+@nicht-modelliert 20000190/p15/abs1/lite: Auskünfte an Gerichte, Behörden und Versicherungsträger.
+@nicht-modelliert 20000190/p15/abs1/litf: Mitteilungen an Gesundheitsbehörden.
+@nicht-modelliert 20000190/p15/abs1/litg: Dokumentation von Patientenverfügungen.
+@nicht-modelliert 20000190/p15/abs1/lith: Dokumentation von Widersprüchen.
 @nicht-modelliert 20000190/p15/abs2: wer die Aufzeichnungen führt.
 @nicht-modelliert 20000190/p15/abs3: Inhalt und Unterfertigung der Niederschrift zur Organentnahme.
 @nicht-modelliert 20000190/p15/abs4: Vorbehalt zugunsten wissenschaftlicher Gutachten.
@@ -122,8 +130,8 @@ inductive Akte where
   deriving DecidableEq, Repr
 
 /-- Mindestdauer in Jahren (§ 15 Abs 1 lit d, Abs 5).
-@key 20000190/p15/abs1/satz1
-@key 20000190/p15/abs1/satz3
+@key 20000190/p15/abs1/litd/satz1
+@key 20000190/p15/abs1/litd/satz3
 @key 20000190/p15/abs5 -/
 def mindestjahreTir : Akte → Nat
   | .krankengeschichte => 30
