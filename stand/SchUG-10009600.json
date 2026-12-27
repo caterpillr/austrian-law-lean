@@ -1368,6 +1368,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/SchUG/Aufzeichnungen.lean"
+      ],
+      "historisch": [
+        "NOR40150928"
       ]
     },
     {
@@ -1394,6 +1397,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/SchUG/Entscheidungsfristen.lean"
+      ],
+      "historisch": [
+        "NOR40150927"
       ]
     },
     {

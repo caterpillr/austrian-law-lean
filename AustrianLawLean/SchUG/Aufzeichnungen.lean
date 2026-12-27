@@ -45,7 +45,8 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §77`, `§77a` und dieselben mit `Sc
 * @nicht-modelliert 10009600/p77a/abs3/z6: Name und Unterschrift des Protokollführers.
 * @nicht-modelliert 10009600/p77a/abs4: Verweis auf die Regeln für das Klassenbuch.
 * §§ 78, 79, 80a und 81: Schulversuche, Kundmachung durch Anschlag in der Schule, Verweise und alte Vorschriften.
-* §§ 82 bis 83: sonstiges Inkrafttreten, Übergang und Vollziehung. § 82a rechnet `SchUG.Schuldauer`.
+* @nicht-modelliert 10009600/p82: Inkrafttreten aller Novellen. Verwendet sind nur die Stichtage aus Abs 8 Z 3 (in `altesRecht`) und aus Abs 5w und 24 (in `SchUG.Entscheidungsfristen.giltSeit`).
+* §§ 82b bis 83: sonstiges Inkrafttreten, Übergang und Vollziehung. § 82a rechnet `SchUG.Schuldauer`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -117,10 +118,12 @@ inductive Unterlage where
 def Unterlage.angefertigt : Unterlage → Datum
   | .klassenbuch t _ | .protokoll _ t | .beilage _ t | .sitzung t | .dauerbeschluss t _ => t
 
-/-- § 82 Abs 8 Z 3 und § 82g Abs 1: Die Jahre der §§ 77 und 77a gelten für Unterlagen ab 1. September 2016. Für ältere gilt die alte Fassung, die auf Verordnungen verweist. -/
+/-- § 82 Abs 8 Z 3 und § 82g Abs 1: Die Jahre der §§ 77 und 77a gelten für Unterlagen ab 1. September 2016. Für ältere gilt die alte Fassung, die auf Verordnungen verweist.
+    * @key 10009600/p82g/abs1 -/
 def altesRecht (u : Unterlage) : Bool := Datum.lt u.angefertigt ⟨2016, 9, 1⟩
 
-/-- § 82g Abs 2: Beilage zu einer Matura, Abschluss- oder Externistenprüfung, angefertigt vor der Kundmachung von BGBl. I Nr. 105/2026 am 2. Dezember 2026. Nach den drei Jahren darf die Schule sie vernichten, muss aber nicht. -/
+/-- § 82g Abs 2: Beilage zu einer Matura, Abschluss- oder Externistenprüfung, angefertigt vor der Kundmachung von BGBl. I Nr. 105/2026 am 2. Dezember 2026. Nach den drei Jahren darf die Schule sie vernichten, muss aber nicht.
+    * @key 10009600/p82g/abs2 -/
 def uebergangsbeilage : Unterlage → Bool
   | .beilage p t => p != .andere && Datum.le ⟨2016, 9, 1⟩ t && Datum.le t ⟨2026, 12, 2⟩
   | _ => false
