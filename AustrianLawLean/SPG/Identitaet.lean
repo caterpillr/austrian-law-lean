@@ -40,7 +40,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach § 35 SPG.
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder.
+* Das Modell gibt die geltende Fassung wieder. § 35 gilt so seit 7. März 2023.
 
 ## Nicht modelliert
 

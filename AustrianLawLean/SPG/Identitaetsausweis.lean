@@ -11,7 +11,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Rechtsprechung
 
-Gesucht in der Judikatur des OGH und des VwGH nach § 35a SPG.
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach § 35a SPG.
 
 * **VwGH Ra 2018/01/0057** (`ECLI:AT:VWGH:2018:RA2018010057.L02`): Eine »Adelsbezeichnung (vorliegend "Baron von") ist nicht Bestandteil des Namens österreichischer Staatsbürger« und kommt daher nicht in den Ausweis.
 
@@ -26,7 +26,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach § 35a SPG.
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder.
+* Das Modell gibt die geltende Fassung wieder. § 35a gilt so seit 25. Mai 2018.
 
 ## Nicht modelliert
 
@@ -83,10 +83,10 @@ def Zustand.mussAbgeben (z : Zustand) : Wertung := oder (ofBool (z.unkenntlich |
     * @key p35a/abs3 -/
 def Zustand.darfAbnehmen (z : Zustand) : Wertung := oder z.mussAbgeben z.datumOffenkundigFalsch
 
-/-- § 35a Abs 4: Darf nach der Abnahme eine andere Behörde einen neuen Ausweis ausstellen?
+/-- § 35a Abs 4: Darf eine andere als die zuständige Behörde einen neuen Ausweis ausstellen? `abgenommen`: Die Polizei hat ihn nach Abs 3 abgenommen. Sonst bleibt es bei der Behörde des Hauptwohnsitzes.
     * @key p35a/abs4 -/
-def andereBehoerdeDarf (dringendNoetig datenStehenFest : Wertung) (zustaendigeStimmtZu : Bool) : Wertung :=
-  und (ofBool zustaendigeStimmtZu) (und dringendNoetig datenStehenFest)
+def andereBehoerdeDarf (abgenommen : Bool) (dringendNoetig datenStehenFest : Wertung) (zustaendigeStimmtZu : Bool) : Wertung :=
+  und (ofBool (abgenommen && zustaendigeStimmtZu)) (und dringendNoetig datenStehenFest)
 
 /-- Den Ausweis gibt es für Staatsbürger mit Hauptwohnsitz in Österreich, je nach Ort bei der Landespolizeidirektion oder der Bezirksverwaltungsbehörde. -/
 theorem spg_identitaetsausweis_antrag :
@@ -108,9 +108,10 @@ theorem spg_identitaetsausweis_abnehmen :
     { z with unkenntlich := true }.darfAbnehmen = ja := by
   decide
 
-/-- Eine andere Behörde hilft nur mit Zustimmung der zuständigen, wenn es dringend ist und die Daten feststehen. -/
+/-- Eine andere Behörde hilft nur nach einer Abnahme durch die Polizei, mit Zustimmung der zuständigen, wenn es dringend ist und die Daten feststehen. -/
 theorem spg_identitaetsausweis_ersatz :
-    andereBehoerdeDarf ja ja true = ja ∧ andereBehoerdeDarf ja ja false = nein ∧ andereBehoerdeDarf nein ja true = nein ∧ andereBehoerdeDarf ja nein true = nein := by
+    andereBehoerdeDarf true ja ja true = ja ∧ andereBehoerdeDarf true ja ja false = nein ∧ andereBehoerdeDarf true nein ja true = nein ∧ andereBehoerdeDarf true ja nein true = nein ∧
+    andereBehoerdeDarf false ja ja true = nein := by
   decide
 
 end AustrianLawLean.SPG.Identitaetsausweis

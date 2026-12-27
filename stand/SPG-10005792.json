@@ -671,7 +671,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
-        "AustrianLawLean/SPG/Festnahme.lean"
+        "AustrianLawLean/SPG/Festnahme.lean",
+        "AustrianLawLean/Altersgrenzen/Uebersicht.lean"
       ]
     },
     {
@@ -892,6 +893,19 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/SPG/Zwang.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR40236092",
+      "hash": "sha256:1605209946a2f1ccb90032b7c3f5589d7f9d0a5607295fa61b23569af22b578d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Sportveranstaltung.lean"
       ]
     }
   ],

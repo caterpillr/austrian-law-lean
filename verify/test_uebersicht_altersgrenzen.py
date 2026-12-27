@@ -57,6 +57,7 @@ SOLL = [
     ("onlineEinwilligung", "§ 4 Datenschutzgesetz", "NOR40212006", "DSG/Grundrecht", "46b0eb661f"),
     ("aufenthaltstitelAusfolgung", "§ 19 Niederlassungs- und Aufenthaltsgesetz", "NOR40277976", "NAG/Titel", "b25065c30a"),
     ("deutschVorZuzug", "§ 21a Niederlassungs- und Aufenthaltsgesetz", "NOR40277981", "NAG/Titel", "903e4ca917"),
+    ("polizeiHeimbringen", "§ 45 Sicherheitspolizeigesetz", "NOR40245809", "SPG/Festnahme", "b5777bf5a6"),
     ("schutzUnmuendige", "§ 206 + § 207 StGB", "NOR40152325 NOR40152326", "StGB/SexuelleIntegritaet", "af41f6b23f"),
     ("alleinflugSegel", "Segelflug-Verordnung (EU) + Ballon-Verordnung (EU)", "02018R1976-20211115 02018R0395-20211115", "ZLPV/Mindestalter", "745d3be45e"),
     ("verfahrenSelbst", "§ 104 Außerstreitgesetz", "NOR40147051", "AussStrG/MinderjaehrigeImVerfahren", "d3c79741ae"),
@@ -193,7 +194,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "bc5d9b2c32e64d0d"
+REST = "ed8f7c7e96cdf6cf"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),

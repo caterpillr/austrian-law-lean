@@ -28,7 +28,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine. Abgefragt wurde `ris.py judikatur "SPG §38b" --gericht Vwgh` (0 Treffer am 4. Dezember 2026);
+Keine. Gesucht in der Judikatur des VwGH (4. Dezember 2026) und des VfGH (27. Dezember 2026) nach § 38b SPG;
 das Modell setzt nur den Wortlaut um.
 
 ## Befunde
@@ -40,7 +40,8 @@ das Modell setzt nur den Wortlaut um.
 * **Bescheid nicht nötig, wenn ohnehin angehalten oder vernommen (`bescheid_entfaellt_bei_anhaltung`).**
 * **Verweis ins Leere:** § 38b Abs 4 Satz 2 sagt „§ 49e Abs. 2 gilt“. § 49e SPG ist seit 1. Dezember 2021 aufgehoben. Die
   letzte Fassung (`NOR40185378`) verlangte in Abs 2, bei Zeitpunkt und Dienststelle „die persönlichen Lebensumstände und
-  Bedürfnisse des Betroffenen zu berücksichtigen“. Ob das weiter gilt, sagt das Gesetz nicht.
+  Bedürfnisse des Betroffenen zu berücksichtigen“. Ob das weiter gilt, sagt das Gesetz nicht. Außer Kraft gesetzt hat § 49e BGBl. I Nr. 148/2021
+  (§ 94 Abs 52 SPG).
 
 ## Nicht modelliert
 

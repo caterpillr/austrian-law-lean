@@ -578,7 +578,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/StPO/Durchsuchung.lean",
-        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean",
+        "AustrianLawLean/SPG/Durchsuchung.lean"
       ],
       "notiz": "Durchführung der Durchsuchung, Aufforderung und Bestätigung"
     },
@@ -592,7 +593,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/StPO/Durchsuchung.lean"
+        "AustrianLawLean/StPO/Durchsuchung.lean",
+        "AustrianLawLean/SPG/Durchsuchung.lean"
       ],
       "notiz": "Bericht der Kriminalpolizei an die Staatsanwaltschaft und nachträgliche Bewilligung (Durchsuchung bei Gefahr im Verzug)"
     },
@@ -1894,7 +1896,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/StPO/Protokollierung.lean"
+        "AustrianLawLean/StPO/Protokollierung.lean",
+        "AustrianLawLean/SPG/Durchsuchung.lean"
       ]
     },
     {
@@ -2297,7 +2300,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/StPO/IdentitaetKoerperlicheUntersuchung.lean"
+        "AustrianLawLean/StPO/IdentitaetKoerperlicheUntersuchung.lean",
+        "AustrianLawLean/SPG/DiagrammAusweis.lean"
       ]
     },
     {

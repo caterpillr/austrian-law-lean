@@ -55,6 +55,19 @@
       "dateien": [
         "AustrianLawLean/SPG/RechteBetroffener.lean"
       ]
+    },
+    {
+      "kurz": "RLV",
+      "gesetzesnummer": "10005857",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12064330",
+      "hash": "sha256:8fa98da1044edbc76016728644259907fed68cd5e63bf4480a8fee22e8566bec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Durchsuchung.lean"
+      ]
     }
   ]
 }

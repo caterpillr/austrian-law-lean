@@ -156,9 +156,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/KFG/Strafen.lean"
+        "AustrianLawLean/KFG/Strafen.lean",
+        "AustrianLawLean/SPG/DiagrammAusweis.lean"
       ],
-      "notiz": "nur Abs 3 fünfter Satz (als Verweis in § 134 Abs 3c)"
+      "notiz": "Abs 3 fünfter Satz (als Verweis in § 134 Abs 3c); Abs 5 (mitgeführte Papiere) im Entscheidungsbaum zur Polizeikontrolle"
     },
     {
       "kurz": "KFG 1967",

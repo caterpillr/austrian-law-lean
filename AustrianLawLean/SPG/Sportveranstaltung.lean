@@ -15,7 +15,7 @@ Das Stadionverbot eines Vereins ist etwas anderes: Es stützt sich auf das Hausr
 
 ## Rechtsprechung
 
-Gesucht in der Judikatur des OGH und des VwGH nach §§ 49a, 49b und 49c SPG.
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 49a, 49b und 49c SPG.
 
 * **VwGH Ra 2017/01/0055** (`ECLI:AT:VWGH:2018:RA2017010055.L03`): Eine Sportgroßveranstaltung ist »im Regelfall bei einer erwarteten Zuseherzahl von wenigstens 3.000 Personen anzunehmen«.
 * **VwGH Ra 2017/01/0055** (`ECLI:AT:VWGH:2018:RA2017010055.L05`): Darunter können »ausnahmsweise auch andere Faktoren« ausschlaggebend sein, etwa ein Derby.
@@ -26,6 +26,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 49a, 49b und 49c SPG.
 * **Die Vergangenheit allein genügt nicht** (`spg_meldeauflage`): Ohne Prognose für das konkrete Spiel gibt es keine Meldeauflage.
 * **Verwaltungsübertretung reicht nur für das Gespräch** (`spg_gefaehrderansprache`): Wer etwa Pyrotechnik gezündet hat, kann zur Belehrung geladen werden. Eine Meldeauflage braucht mehr.
 * **Trotz Beschwerde hingehen** (`spg_meldeauflage_befolgen`): Wer nicht krank oder sonst begründet verhindert ist, muss erscheinen. Vorführen darf die Polizei nur, wenn der Bescheid es angedroht hat.
+* **Wer der Meldeauflage nicht nachkommt, wird bestraft** (§ 84 Abs 1a, `NOR40236092`): Geldstrafe bis 1 000 Euro, im Wiederholungsfall bis 4 600 Euro, Ersatzfreiheitsstrafe bis zu vier Wochen. Auch wer die Belehrung stört, ist strafbar.
 * **Wohnung oder Arbeit im Sicherheitsbereich** (`spg_sicherheitsbereich_verbot`): Berechtigte Interessen muss die Polizei berücksichtigen. Einen Anspruch auf Zutritt gibt das Gesetz nicht ausdrücklich, daher bleibt die Antwort offen.
 
 ## Auslegung
@@ -35,14 +36,14 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 49a, 49b und 49c SPG.
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder.
+* Das Modell gibt die geltende Fassung wieder. § 49a gilt so seit 1. August 2016, §§ 49b und 49c seit 1. Juli 2014.
 
 ## Nicht modelliert
 
 * @nicht-modelliert p49a/abs1/satz3, p49a/abs1/satz5: Inhalt und Kundmachung der Verordnung.
 * @nicht-modelliert p49c/abs1/s1/satz2: Inhalt der Belehrung.
 * @nicht-modelliert p49b/t1/satz2: § 19 AVG gilt für die Ladung.
-* Strafen (§ 84 SPG).
+* Strafen (§ 84 SPG): nur im Text genannt, nicht gerechnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -86,10 +87,10 @@ def Sicherheitsbereich.erlaubt (s : Sicherheitsbereich) : Wertung :=
 def zutrittVerbieten (verordnungGilt : Bool) (prognose : Wertung) (berechtigtesInteresse : Bool) : Wertung :=
   und (ofBool verordnungGilt) (und prognose (if berechtigtesInteresse then offen else ja))
 
-/-- § 49a Abs 2 Satz 2 und 4: Gilt das Verbot an diesem Tag? `bekanntgegebenBis`: die Dauer, die die Polizei bekannt geben muss. Es endet spätestens mit der Verordnung.
+/-- § 49a Abs 2 Satz 2 und 4: Gilt das Verbot an diesem Tag? `ausgesprochen`: Tag, an dem die Polizei es ausgesprochen hat. `bekanntgegebenBis`: die Dauer, die die Polizei bekannt geben muss. Es endet spätestens mit der Verordnung.
     * @key p49a/abs2/satz2
     * @key p49a/abs2/satz4 -/
-def verbotGilt (bekanntgegebenBis verordnungBis tag : Datum) : Bool := le tag bekanntgegebenBis && le tag verordnungBis
+def verbotGilt (ausgesprochen bekanntgegebenBis verordnungBis tag : Datum) : Bool := le ausgesprochen tag && le tag bekanntgegebenBis && le tag verordnungBis
 
 /-- Was jemand bei einer Sportgroßveranstaltung getan hat. -/
 inductive Vorfall where
@@ -156,8 +157,8 @@ theorem spg_sicherheitsbereich :
 /-- Befund: Das Verbot braucht eine Verordnung und eine Prognose. Bei einem berechtigten Interesse bleibt es offen. Es endet spätestens mit der Verordnung. -/
 theorem spg_sicherheitsbereich_verbot :
     zutrittVerbieten true ja false = ja ∧ zutrittVerbieten false ja false = nein ∧ zutrittVerbieten true nein false = nein ∧ zutrittVerbieten true ja true = offen ∧
-    zutrittVerbieten true nein true = nein ∧ verbotGilt ⟨2026, 5, 3⟩ ⟨2026, 5, 2⟩ ⟨2026, 5, 2⟩ = true ∧ verbotGilt ⟨2026, 5, 3⟩ ⟨2026, 5, 2⟩ ⟨2026, 5, 3⟩ = false ∧
-    verbotGilt ⟨2026, 5, 1⟩ ⟨2026, 5, 2⟩ ⟨2026, 5, 2⟩ = false := by
+    zutrittVerbieten true nein true = nein ∧ verbotGilt ⟨2026, 5, 2⟩ ⟨2026, 5, 3⟩ ⟨2026, 5, 2⟩ ⟨2026, 5, 2⟩ = true ∧ verbotGilt ⟨2026, 5, 2⟩ ⟨2026, 5, 3⟩ ⟨2026, 5, 2⟩ ⟨2026, 5, 3⟩ = false ∧
+    verbotGilt ⟨2026, 5, 1⟩ ⟨2026, 5, 1⟩ ⟨2026, 5, 2⟩ ⟨2026, 5, 2⟩ = false ∧ verbotGilt ⟨2026, 5, 2⟩ ⟨2026, 5, 3⟩ ⟨2026, 5, 3⟩ ⟨2026, 5, 1⟩ = false := by
   decide
 
 /-- Befund: Nach einer Verwaltungsübertretung bei einem Spiel darf die Behörde zur Belehrung laden, wenn eine Wiederholung zu erwarten ist. Eine Meldeauflage gibt es dafür nicht. -/
@@ -174,10 +175,11 @@ theorem spg_meldeauflage :
     Vorfall.angriff.meldeauflage ⟨2025, 5, 3⟩ ⟨2026, 5, 3⟩ ja nein = nein := by
   decide
 
-/-- Befund: Eine Beschwerde schiebt die Meldeauflage nicht auf. Vorgeführt wird nur, wem es angedroht wurde und wer unentschuldigt fehlt. -/
+/-- Befund: Eine Beschwerde schiebt die Meldeauflage nicht auf: Mit und ohne sie ist die Folge in jeder Lage gleich. Vorgeführt wird nur, wem es angedroht wurde und wer unentschuldigt fehlt. -/
 theorem spg_meldeauflage_befolgen :
     Meldelage.folge ⟨true, false, false, true, true⟩ = .mussErscheinen ∧ Meldelage.folge ⟨true, false, true, true, true⟩ = .vorfuehrungMoeglich ∧
-    Meldelage.folge ⟨true, false, true, false, false⟩ = .mussErscheinen ∧ Meldelage.folge ⟨true, true, true, true, false⟩ = .keinePflicht ∧ Meldelage.folge ⟨false, false, true, true, false⟩ = .keinePflicht := by
-  decide
+    Meldelage.folge ⟨true, false, true, false, false⟩ = .mussErscheinen ∧ Meldelage.folge ⟨true, true, true, true, false⟩ = .keinePflicht ∧ Meldelage.folge ⟨false, false, true, true, false⟩ = .keinePflicht ∧
+    (∀ (m : Meldelage) (b : Bool), { m with beschwerde := b }.folge = m.folge) := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide, fun _ _ => rfl⟩
 
 end AustrianLawLean.SPG.Sportveranstaltung

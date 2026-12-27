@@ -1,11 +1,13 @@
 import AustrianLawLean.Grundlagen.DiagrammLinks
 import AustrianLawLean.SPG.Identitaet
+import AustrianLawLean.StPO.IdentitaetKoerperlicheUntersuchung
 
 /-!
 # Entscheidungsbaum ‚Muss ich mich ausweisen?‘
 
-Der Baum folgt § 35 SPG und stellt die häufigsten anderen Pflichten voran: Papiere beim Lenken eines Kraftfahrzeugs (§ 14 FSG, § 102 Abs 5 KFG) und bei der Kontrolle des Aufenthalts (§ 32 FPG). Diese beiden Blätter sind von Hand gesetzt.
-Die Blätter zu § 35 SPG stimmen mit `SPG.Identitaet` überein (`ausweis_baum_wie_modell`). Was unbekannt ist, führt zu `nachfragen`; das steht in der Überschrift des Bildes.
+Der Baum folgt § 35 SPG und stellt die häufigsten anderen Pflichten voran: Papiere beim Lenken eines Kraftfahrzeugs (§ 14 FSG, `NOR40277402`; § 102 Abs 5 KFG, `NOR40279609`) und bei der Kontrolle des Aufenthalts (§ 32 FPG, `NOR40278232`). Diese beiden Blätter sind von Hand gesetzt.
+Alle neun Ziffern des § 35 Abs 1 SPG kommen vor, zu vier Fragen zusammengefasst. Die Blätter dazu stimmen mit `SPG.Identitaet` überein (`ausweis_baum_wie_modell`).
+Die Frage nach Verdächtigen und Zeugen einer Straftat geht weiter als § 35 Abs 1 Z 1 SPG, der nur gefährliche Angriffe nennt. Sie stützt sich auch auf § 118 StPO (`NOR40050577`, `ausweis_straftat_stpo`). Was unbekannt ist, führt zu `nachfragen`; das steht in der Überschrift des Bildes.
 
 ## Befunde
 
@@ -14,12 +16,13 @@ Die Blätter zu § 35 SPG stimmen mit `SPG.Identitaet` überein (`ausweis_baum_w
 
 ## Nicht modelliert
 
+* Begünstigte Drittstaatsangehörige, etwa Ehegatten von Unionsbürgern: Für sie gilt § 32 FPG nur so weit wie für Österreicher. Der Baum nimmt sie, wie EWR-Bürger und Schweizer, von der Frage zum Aufenthalt aus.
 * Ausweispflichten nach weiteren Gesetzen, etwa beim Kauf von Alkohol, auf Flügen oder beim Führen von Waffen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 35 SPG als Entscheidungsbaum | `ausweis_bitte`, `ausweis_ohne_grund`, `ausweis_baum_wie_modell`, `ausweis_jedes_blatt`, `ausweis_antwort_hat_pfeil`
+-- Modultabelle: § 35 SPG als Entscheidungsbaum | `ausweis_bitte`, `ausweis_ohne_grund`, `ausweis_baum_wie_modell`, `ausweis_ein_grund_genuegt`, `ausweis_straftat_stpo`, `ausweis_jedes_blatt`, `ausweis_antwort_hat_pfeil`
 
 set_option autoImplicit false
 
@@ -77,11 +80,11 @@ def spg35 : String := "NOR40239008"
 
 def fragBitte : Frage := ⟨"bitte", "Ist es nur eine Bitte,\ndie Sie ablehnen dürfen?\n(Fragen Sie nach.)", Lage.bitte, spg35⟩
 def fragLenkt : Frage := ⟨"lenkt", "Lenken Sie gerade\nein Kraftfahrzeug?", Lage.lenkt, "NOR40277402"⟩
-def fragAufenthalt : Frage := ⟨"aufenthalt", "Prüft die Polizei Ihren Aufenthalt,\nund haben Sie keinen Pass aus\nder EU, dem EWR oder der Schweiz?", Lage.aufenthalt, "NOR40278232"⟩
-def fragVerdacht : Frage := ⟨"verdacht", "Sollen Sie Verdächtiger oder\nZeuge einer Straftat sein?", Lage.verdachtOderZeuge, spg35⟩
-def fragOrt : Frage := ⟨"ort", "Besteht für diesen Ort dringender\nVerdacht auf schwere Straftaten\noder versteckte Täter?", Lage.ort, spg35⟩
-def fragGrenze : Frage := ⟨"grenze", "Sind Sie auf Reise über die Grenze,\nund wird nicht einfach\njeder kontrolliert?", Lage.grenze, spg35⟩
-def fragSchutz : Frage := ⟨"schutz", "Brauchen Sie Hilfe, werden Sie\nals vermisst gesucht oder geht es\num ein Betretungsverbot?", Lage.schutz, spg35⟩
+def fragAufenthalt : Frage := ⟨"aufenthalt", "Prüft die Polizei Ihr Recht auf Aufenthalt?\n(Nein bei Pass aus EU, EWR oder\nSchweiz und bei begünstigten\nAngehörigen dieser Bürger.)", Lage.aufenthalt, "NOR40278232"⟩
+def fragVerdacht : Frage := ⟨"verdacht", "Sollen Sie Verdächtiger oder\nZeuge einer Straftat sein?", Lage.verdachtOderZeuge, "NOR40050577"⟩
+def fragOrt : Frage := ⟨"ort", "Besteht für diesen Ort dringender Verdacht\nauf Straftaten mit mehr als einem Jahr\nStrafdrohung, versteckte Täter oder\nFremde ohne Aufenthaltsrecht?", Lage.ort, spg35⟩
+def fragGrenze : Frage := ⟨"grenze", "Reisen Sie gerade über die Grenze, oder\nsind die Umstände auf einer internationalen\nRoute verdächtig? (Nein, wenn einfach\njeder kontrolliert wird.)", Lage.grenze, spg35⟩
+def fragSchutz : Frage := ⟨"schutz", "Brauchen Sie Hilfe, geht es um ein\nBetretungsverbot, oder hält man Sie\nfür eine gesuchte Person?\n(Liste unter dem Bild)", Lage.schutz, spg35⟩
 
 def baum : Baum :=
   .frage fragBitte (.blatt .nichts)
@@ -95,34 +98,54 @@ def baum : Baum :=
 def Blatt.text : Blatt → String
   | .nichts => "Nein.\nSie müssen nichts sagen."
   | .fahrzeugpapiere => "Ja. Führerschein und\nZulassungsschein zeigen."
-  | .reisedokument => "Ja. Reisedokument oder\nAufenthaltstitel zeigen."
-  | .mitwirken => "Ja. Name, Geburtsdatum und\nAdresse nennen. Ein Ausweis hilft,\nist aber nicht vorgeschrieben."
+  | .reisedokument => "Ja. Reisepass zeigen oder binnen etwa\neiner Stunde holen. Haben Sie den\nAufenthaltstitel dabei, genügt er."
+  | .mitwirken => "Ja. Name, Geburtsdatum und Adresse\nnennen. Einen Ausweis schreibt das\nSicherheitspolizeigesetz nicht vor."
   | .keinGrund => "Hier fehlt meist ein Grund.\nOb Sie trotzdem müssen, ist offen.\nBeschwerde: sechs Wochen."
   | .nachfragen => "Fragen Sie: Muss ich?\nAus welchem Grund?"
 
 /-! ## Vergleich mit dem Modell -/
 
-/-- Der Grund des § 35 SPG hinter einer Kontrolle, die verlangt wird und bei der kein anderes Gesetz greift. Die Gründe sind hier jeweils erfüllt. -/
-def grundZu (v : Lage) : Identitaet.Grund :=
-  if v.verdachtOderZeuge == .ja then .gefaehrlicherAngriff .nein .ja
-  else if v.ort == .ja then .ortMitVerdaechtigen .ja
-  else if v.grenze == .ja then .grenzreise .ja .nein
-  else if v.schutz == .ja then .hilflosigkeit .ja .ja
-  else .keiner
+/-- Die Antworten auf die Fragen des Baums, wenn sich die Polizei nur auf diesen Grund des § 35 Abs 1 SPG stützt und kein anderes Gesetz greift. -/
+def lageZu (g : Identitaet.Grund) : Lage :=
+  let leer : Lage := ⟨.nein, .nein, .nein, .nein, .nein, .nein, .nein⟩
+  match g with
+  | .gefaehrlicherAngriff .. => { leer with verdachtOderZeuge := g.traegt }
+  | .ortMitStraftaten .. | .ortMitVerdaechtigen _ | .ortMitUnrechtmaessigAufhaeltigen _ => { leer with ort := g.traegt }
+  | .grenzreise .. | .durchzugsweg _ => { leer with grenze := g.traegt }
+  | .hilflosigkeit .. | .gesucht .. | .betretungsverbot _ | .sportBetretungsverbot _ => { leer with schutz := g.traegt }
+  | .keiner => leer
+
+/-- **Satz:** Zu jedem Grund des § 35 Abs 1 SPG gilt: Trägt er, sagt der Baum ‚mitwirken‘, trägt er nicht, ‚kein Grund‘, ist er offen, ‚nachfragen‘. Das Modell sagt dazu `ja`, `offen` und `offen`. -/
+theorem ausweis_baum_wie_modell (g : Identitaet.Grund) :
+    auswerten (lageZu g) baum = (match g.traegt with | .ja => .mitwirken | .nein => .keinGrund | .offen => .nachfragen) ∧
+    (auswerten (lageZu g) baum = .mitwirken ↔ Identitaet.mussMitwirken .verlangen (Identitaet.darfFeststellen g .ja) = .ja) := by
+  have hd : ∀ w : Wertung, Identitaet.mussMitwirken .verlangen (Wertung.und w .ja) = .ja ↔ w = .ja := by intro w; cases w <;> decide
+  have hf : ∀ (w : Wertung) (v : Lage), v ∈ [(⟨.nein, .nein, .nein, w, .nein, .nein, .nein⟩ : Lage), ⟨.nein, .nein, .nein, .nein, w, .nein, .nein⟩,
+      ⟨.nein, .nein, .nein, .nein, .nein, w, .nein⟩, ⟨.nein, .nein, .nein, .nein, .nein, .nein, w⟩] →
+      auswerten v baum = (match w with | .ja => .mitwirken | .nein => .keinGrund | .offen => .nachfragen) := by
+    intro w v h
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at h
+    rcases h with h | h | h | h <;> subst h <;> cases w <;> rfl
+  have h1 : auswerten (lageZu g) baum = (match g.traegt with | .ja => .mitwirken | .nein => .keinGrund | .offen => .nachfragen) := by
+    cases g <;> first | rfl | exact hf _ _ (by simp [lageZu])
+  refine ⟨h1, ?_⟩
+  rw [h1, Identitaet.darfFeststellen, hd]
+  cases g.traegt <;> decide
 
 def antworten : List Wertung := [.ja, .nein]
 
-/-- Alle vollständig beantworteten Lagen, in denen nur § 35 SPG zählt. -/
-def lagen : List Lage :=
-  antworten.flatMap fun a => antworten.flatMap fun b => antworten.flatMap fun c => antworten.map fun d => ⟨.nein, .nein, .nein, a, b, c, d⟩
-
-/-- **Satz:** Bei vollständigen Antworten sagt der Baum genau dann ‚mitwirken‘, wenn das Modell `ja` sagt, und sonst ‚kein Grund‘, wo das Modell `offen` sagt. -/
-theorem ausweis_baum_wie_modell :
-    (lagen.all fun v => match Identitaet.mussMitwirken .verlangen (Identitaet.darfFeststellen (grundZu v) .ja) with
-      | .ja => auswerten v baum == .mitwirken
-      | .offen => auswerten v baum == .keinGrund
-      | .nein => false) = true ∧ lagen.length = 16 ∧ lagen.any (fun v => auswerten v baum == .mitwirken) = true ∧ lagen.any (fun v => auswerten v baum == .keinGrund) = true := by
+/-- **Satz:** Treffen mehrere Gründe zusammen, genügt einer. Ohne jeden Grund endet der Baum bei ‚kein Grund‘. -/
+theorem ausweis_ein_grund_genuegt :
+    (antworten.all fun a => antworten.all fun b => antworten.all fun c => antworten.all fun d =>
+      auswerten ⟨.nein, .nein, .nein, a, b, c, d⟩ baum == if [a, b, c, d].contains .ja then .mitwirken else .keinGrund) = true := by
   decide +kernel
+
+/-- **Satz:** Bei Verdächtigen und Zeugen einer Straftat, die kein gefährlicher Angriff ist, erlaubt § 118 StPO die Feststellung und verpflichtet zur Mitwirkung. -/
+theorem ausweis_straftat_stpo :
+    StPO.IdentitaetKoerperlicheUntersuchung.identitaetsfeststellungZulaessig .ja .nein .nein = .besteht ∧
+    StPO.IdentitaetKoerperlicheUntersuchung.identitaetsfeststellungZulaessig .nein .ja .nein = .besteht ∧
+    StPO.IdentitaetKoerperlicheUntersuchung.mitwirkungspflichtIdentitaet = .besteht := by
+  decide
 
 /-- **Befund:** Bei einer bloßen Bitte muss man nichts sagen. -/
 theorem ausweis_bitte (v : Lage) (h : v.bitte = .ja) : auswerten v baum = .nichts := by

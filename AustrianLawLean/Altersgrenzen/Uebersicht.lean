@@ -44,6 +44,7 @@ import AustrianLawLean.PyroTG.Altersgrenzen
 import AustrianLawLean.SbgFischG.Fischkarte
 import AustrianLawLean.SbgFwG.Mitglieder
 import AustrianLawLean.SbgJagdG.Jagdkarte
+import AustrianLawLean.SPG.Festnahme
 import AustrianLawLean.SchBG.Anspruch
 import AustrianLawLean.StGB.Gefaehrdung
 import AustrianLawLean.StGB.Verjaehrungsablauf
@@ -141,7 +142,7 @@ Hunden, Bestattung und Jugendhilfe sind am 26. Dezember 2026 gegen den Stand abg
 Schulstartgeld, eigenem Antrag auf Familienbeihilfe, Online-Einwilligung, Aufenthaltstitel und Deutschnachweis sind am
 26. Dezember 2026 am RIS-Text gelesen (FLAG §§ 8 und 10, DSG § 4 `NOR40212006`, NAG §§ 19 und 21a `NOR40277981`; TMSG § 29
 `LTI40039855`). Die Zeilen zu Schilehrern, Fachhochschule und alter Abfertigung stützen sich auf die am 26. Dezember 2026 gelesenen
-Fassungen der Einzelmodule. Die Wortlaute stehen in den jeweils importierten Modulen. Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+Fassungen der Einzelmodule, die Zeile zum Heimbringen durch die Polizei (§ 45 SPG, `NOR40245809`) auf die am 27. Dezember 2026 gelesene. Die Wortlaute stehen in den jeweils importierten Modulen. Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Jede Zeile der Tabelle „Altersgrenzen“ der Webseite ist ein Wert von `Zeile`. Das Alter steht einmal (`alter`), der Zeitpunkt einmal
 (`beginn`); zu jeder Zeile beweist ein Satz, dass die Fachfunktion des jeweiligen Moduls genau an diesem Alter wechselt (`wirkt_ab`
@@ -231,6 +232,7 @@ inductive Zeile
   | onlineEinwilligung
   | aufenthaltstitelAusfolgung
   | deutschVorZuzug
+  | polizeiHeimbringen
   | schutzUnmuendige
   | alleinflugSegel
   | verfahrenSelbst
@@ -401,6 +403,7 @@ def alter : Zeile → Nat
   | .onlineEinwilligung => 14
   | .aufenthaltstitelAusfolgung => 14
   | .deutschVorZuzug => 14
+  | .polizeiHeimbringen => 14
   | .schutzUnmuendige => 14
   | .alleinflugSegel => 14
   | .verfahrenSelbst => 14
@@ -623,7 +626,7 @@ def nurAlter : Zeile → Bool
   | .ungeboren | .kindergartenpflicht | .schulbeginn | .grundwehrdienstEnde | .behandlung | .schutz207b | .wehrpflicht | .schulpflichtEnde | .ausbildungspflichtEnde
   | .alkohol | .waehlenEU | .waehlenLandtag | .gemeindeWaehlen | .gemeindeWaehlbar | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
   | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte
-  | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radKindersitz | .tretrollerAllein | .radfahrausweis | .pflegeSpital | .radAllein | .rollschuheAllein | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat => false
+  | .polizeiHeimbringen | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radKindersitz | .tretrollerAllein | .radfahrausweis | .pflegeSpital | .radAllein | .rollschuheAllein | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat => false
   | _ => true
 
 /-- Ein Kind im Alter `n` in Ausbildung, ohne Hochschule. -/
@@ -844,7 +847,7 @@ def alleZeilen : List Zeile :=
    .fingerabdruck, .radAllein, .rollschuheAllein, .feuerwerkF1, .pflegeKind, .radhelm, .fuhrwerkHof, .reitenHof, .leichteArbeit, .eigenesGeld, .dienstvertrag,
    .notarTestament, .religionSelbst, .behandlung, .deliktsfaehig, .strafmuendig, .verwaltungsstraf, .passSelbst,
    .onlineEinwilligung, .aufenthaltstitelAusfolgung, .deutschVorZuzug,
-   .schutzUnmuendige, .alleinflugSegel, .verfahrenSelbst, .mindestsicherungTirol, .abstammungAuskunft, .idAustria, .piercing, .kindersitz,
+   .polizeiHeimbringen, .schutzUnmuendige, .alleinflugSegel, .verfahrenSelbst, .mindestsicherungTirol, .abstammungAuskunft, .idAustria, .piercing, .kindersitz,
    .staatsbuergerschaft, .ebikeHelm, .moped, .jugendlich, .schulpflichtEnde, .paragleiter, .feuerwehr,
    .integrationskurs, .schilehrerKaernten, .waehlenNR, .waehlenEU, .waehlenLandtag, .gemeindeWaehlen, .motorradA1, .traktor,
    .vergehenPrivileg, .schutz207b, .alkohol, .segelschein, .fernpilot, .jagdkarte, .tattoo, .schoenheit, .feuerwerkF2,
@@ -895,7 +898,7 @@ def zeilenIn (a : Abschnitt) : List Zeile := alleZeilen.filter fun z => abschnit
 theorem anzahl_bis13 : (zeilenIn .bis13).length = 24 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_mit14 : (zeilenIn .mit14).length = 22 := by decide +kernel
+theorem anzahl_mit14 : (zeilenIn .mit14).length = 23 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
 theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 40 := by decide +kernel
@@ -928,7 +931,7 @@ inductive Thema
 /-- Das Thema jeder Zeile (jede Zeile ist einzeln zugeordnet). -/
 def thema : Zeile → Thema
   | .ungeboren | .genehmigtesGeschaeft | .religionAnhoeren | .religionNichtGegenWillen | .eigenesGeld |
-    .notarTestament | .religionSelbst | .deliktsfaehig | .strafmuendig | .verwaltungsstraf | .schutzUnmuendige |
+    .notarTestament | .religionSelbst | .deliktsfaehig | .strafmuendig | .verwaltungsstraf | .polizeiHeimbringen | .schutzUnmuendige |
     .verfahrenSelbst | .abstammungAuskunft | .vergehenPrivileg | .schutz207b | .volljaehrig | .eigenhaendigTestament |
     .ehe | .bestattung | .jungerErwachsenerEnde | .jugendhilfeEnde | .adoption | .verjaehrung | .onlineEinwilligung => .familieRecht
   | .kindergartenpflicht | .schulbeginn | .schulpflichtEnde | .integrationskurs | .lehrvertrag |
@@ -995,6 +998,10 @@ theorem leichteArbeit_zustimmung :
       ⟨13, false, true, 1, 5, false, Grundlagen.Uhrzeit.um 15 0, false⟩ = false ∧
     KJBG.Altersgrenzen.Beschaeftigung.zulaessig
       ⟨13, false, true, 1, 5, false, Grundlagen.Uhrzeit.um 15 0, true⟩ = true := by decide
+
+/-- § 45 Abs 2 Z 2 SPG: Ein Kind, das um 2 Uhr früh ohne Aufsicht an einem öffentlichen Ort ist und dort gefährlichen Angriffen besonders ausgesetzt wäre, muss die Polizei genau unter 14 heimbringen. -/
+theorem polizeiHeimbringen_bis (n : Nat) : SPG.Festnahme.nachtsHeimbringen n 120 true true ja = ja ↔ n < alter .polizeiHeimbringen := by
+  by_cases h : n < 14 <;> simp [SPG.Festnahme.nachtsHeimbringen, SPG.Festnahme.unmuendig, alter, und, ofBool, h]
 
 /-- § 207 StGB: Auch sonstige geschlechtliche Handlungen an Unmündigen erfasst das Strafrecht genau bis 14. -/
 theorem schutzUnmuendige207_ab (n : Nat) :
