@@ -208,6 +208,9 @@ python3 verify/hash_gate.py || fail=1
 # Seite „Körperschaften und Gesellschaften“ (offline): site/koerperschaften.json (Felder, Eindeutigkeit, Dokumentnummern, https).
 python3 verify/koerperschaften_gate.py || fail=1
 selbsttest test_koerperschaften.py
+# Seiten „Verträge mit anderen Ländern“ und „Rechtshilfe und Auslieferung“ (offline): jede RIS-Bezeichnung zugeordnet, Lean-Daten aktuell.
+python3 tools/laendervertraege.py --pruefen || fail=1
+selbsttest test_laendervertraege.py
 # 10. Seiten „Gesetze“ (offline, Konzept abdeckung-grosse-gesetze.md): site/gesetze/*.json (Gliederung und Überschriften aus dem RIS,
 #    tools/gesetze_gliederung.py) und die erzeugten Seiten gegen stand.json: Zahlen, jede Norm auf einer Seite, Seitengröße.
 #    Dazu die Gruppen kleiner Gesetze (tools/gesetzesgruppen.py): Regel, höchstens eine Gruppe je Eintrag, Zahlen, Orte der Karte.

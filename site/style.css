@@ -142,7 +142,7 @@ header .brand::before, .zeichen { content: ""; flex: none; width: 2.15rem; heigh
 
 /* --- Text --- */
 main { max-width: 51rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; overflow-wrap: break-word; }
-body:not(:has(details.toc)):has(table.steuern, table.gesetze, table.grundrechte, table.koerperschaften) :is(main, footer) { max-width: 72rem; }
+body:not(:has(details.toc)):has(table.steuern, table.gesetze, table.grundrechte, table.koerperschaften, table.vertraege-thema) :is(main, footer) { max-width: 72rem; }
 h1, h2, h3 { font-family: var(--sans); line-height: 1.2; text-wrap: balance; overflow-wrap: break-word; }
 @media (max-width: 40rem) { h1, h2, h3 { hyphens: auto; } }
 h1 { margin: .2rem 0 1.2rem; font-size: clamp(1.8rem, 4.5vw, 2.5rem); font-weight: 700; letter-spacing: -.015em; }
@@ -768,3 +768,7 @@ details.lean-code, details.fachlich { margin: .5rem 0; }
 details.lean-code summary, details.fachlich summary { color: var(--muted); font-size: .92rem; cursor: pointer; }
 
 table.koerperschaften .code-links { font-size: 0.85em; margin-top: 0.25rem; }
+
+/* Verträge mit anderen Ländern (tools/laendervertraege.py) */
+table.vertraege-thema td { font-size: .9rem; min-width: 8rem; }
+table.vertraege-thema td:first-child { min-width: 6rem; }
