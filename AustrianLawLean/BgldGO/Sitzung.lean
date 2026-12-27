@@ -64,7 +64,7 @@ ist deshalb im Modell die Tatsache `aufDerTagesordnung`. Abfrage „GdO Bgld 200
 * § 36 Abs 1, 3a, 4 bis 6 (Zustellung, Hinterlegung, Festsetzung von Tag und Stunde).
 * § 38 Abs 1a und 3 (Ankündigung, Kundmachung); das Absetzen nach § 38 Abs 1 ist nicht modelliert.
 * § 45 Abs 1 bis 3, 6 bis 9 (Inhalt, Schriftführer, Einwendungen, Einsicht, Vorstand und Ausschüsse).
-* Die Befangenheit (andere Paragraphen, nicht gelesen).
+* Die Befangenheit (§ 49, in `BgldGO.Kontrolle`).
 -/
 
 -- Modultabelle: §§ 36 Abs 2, 38, 45 Abs 4 und 5 Bgld GemO | `neue_frist_weiter`, `eine_gegenstimme_reicht`

@@ -105,6 +105,8 @@ keine Entscheidung zum Alter nach § 36 Abs 1.
   zur Voraussetzung (Ordnungsvorschrift).
 * § 38 Abs 2 (Fernbleiben, Urlaub bis fünf Wochen, ärztliche Bestätigung) und § 10 Abs 2 (Jahresbetrieb, nicht mehr im Gesetz).
 * Schulfreie Tage und Ferien nach § 36 Abs 1 Satz 2 (Schulzeit-Ausführungsgesetz): nicht gezählt.
+* Gruppengröße, Personal, Betrieb und Strafrahmen stehen in eigenen Modulen (`StmkKBBG.Gruppen`, `StmkKBBG.Personal`,
+  `StmkKBBG.Betrieb`).
 * Kosten, Förderung, Folgen eines Verstoßes und Übergangsbestimmungen außer § 68c und § 69a (nur gelesen, nicht angewendet).
 
 Keine Rechtsauskunft. Siehe README.

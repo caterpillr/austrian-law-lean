@@ -18,6 +18,18 @@
       ],
       "ausser_kraft": "2024-12-31",
       "notiz": "Psychotherapiegesetz 1990, § 13 Ende 31. 12. 2024 (RIS: Außerkrafttretensdatum; Gesetz aufgehoben durch BGBl. I Nr. 49/2024, PThG 2024)"
+    },
+    {
+      "kurz": "PsychotherapieG",
+      "gesetzesnummer": "10010620",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40218040",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Entbindung.lean"
+      ],
+      "ausser_kraft": "2024-12-31",
+      "notiz": "Vorgängerrecht, nur zum Vergleich zitiert (aufgehoben durch BGBl. I Nr. 49/2024)"
     }
   ],
   "judikatur": [
