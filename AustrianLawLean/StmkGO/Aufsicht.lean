@@ -192,7 +192,7 @@ example : verordnungsPruefung .ja true ⟨2026, 1, 1⟩ = some .aufzuheben ∧
     verordnungsPruefung .ja true ⟨2010, 4, 30⟩ = none := by decide +kernel
 
 /-- § 100a Abs 1: Kann der Beschluss aufgehoben werden? Für Beschlüsse, die Bescheide oder Verordnungen zum Gegenstand haben
-(`bescheidOderVerordnung`), gilt § 100a nicht: `offen` (dafür §§ 100 und 101). Sonst muss er muss der Behörde zur Kenntnis
+(`bescheidOderVerordnung`), gilt § 100a nicht: `offen` (dafür §§ 100 und 101). Sonst muss er der Behörde zur Kenntnis
 gelangt sein und gegen Gesetz oder Verordnung verstoßen; weder die drei Jahre ab Beschlussfassung dürfen abgelaufen sein noch ein
 gutgläubiger Erwerb aus dem vollzogenen Beschluss vorliegen.
 `verhaeltnismaessig`: Schonung erworbener Rechte und gelindestes Mittel (§ 97 Abs 2) sind gewahrt. -/
