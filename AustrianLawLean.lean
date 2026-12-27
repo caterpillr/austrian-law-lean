@@ -2275,6 +2275,7 @@ import AustrianLawLean.Fragen.Namensrecht
 import AustrianLawLean.Fragen.Nationalrat
 import AustrianLawLean.Fragen.NationalratAblauf
 import AustrianLawLean.Fragen.NationalratAnfragen
+import AustrianLawLean.Fragen.NationalratswahlVorgang
 import AustrianLawLean.Fragen.Naturabgaben
 import AustrianLawLean.Fragen.NOeLandesbedienstete
 import AustrianLawLean.Fragen.NotarAmt
@@ -3854,9 +3855,13 @@ import AustrianLawLean.NotariatsaktsG.Pflicht
 import AustrianLawLean.NoVAG.Abgabe
 import AustrianLawLean.NoVAG.Tarif
 import AustrianLawLean.NoVAG.TarifAllaussagen
+import AustrianLawLean.NRWO.Ausschluss
 import AustrianLawLean.NRWO.Mandatsverteilung
 import AustrianLawLean.NRWO.Nachruecken
+import AustrianLawLean.NRWO.Stimmzettel
 import AustrianLawLean.NRWO.Vorzugsstimmen
+import AustrianLawLean.NRWO.Waehlerverzeichnis
+import AustrianLawLean.NRWO.Wahlhandlung
 import AustrianLawLean.NRWO.Wahlkarte
 import AustrianLawLean.NRWO.Wahlrecht
 import AustrianLawLean.NRWO.Wahlvorschlag

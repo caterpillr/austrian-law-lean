@@ -3180,9 +3180,13 @@
 | [`NoVAG/Abgabe.lean`](AustrianLawLean/NoVAG/Abgabe.lean) | §§ 1, 3, 4, 5, 6 Abs 9 NoVAG, VwGH Ro 2024/15/0031 | `elektro_nie_steuerpflichtig`, `verguetung_unter_einem_fuenftel`, `nova_nicht_in_ust` |
 | [`NoVAG/Tarif.lean`](AustrianLawLean/NoVAG/Tarif.lean) | § 6 Abs 1, 2, 4, 6, 7 NoVAG (Abzugsbetrag, Malus, Jahreswerte 2025 bis 2027, Altwerte) | `pkw_jahreswerte`, `steuerPkw_monoton_co2`, `steuerPkw_monoton_jahr`, `altwerte_nie_teurer` |
 | [`NoVAG/TarifAllaussagen.lean`](AustrianLawLean/NoVAG/TarifAllaussagen.lean) | § 6 NoVAG (Ergänzung zu `NoVAG/Tarif.lean`; keine eigene Rechtsprechung) | `satzPkw_null_gdw`, `satzPkw_hoechst_gdw`, `steuerPkw_null_gdw_ohne_malus`, `steuerPkw_malus_je_gramm`, `satzKraftrad_dreissig_gdw`, `satzKraftradOhneCo2_null_gdw`, `altwerte_gdw` |
+| [`NRWO/Ausschluss.lean`](AustrianLawLean/NRWO/Ausschluss.lean) | § 22 NRWO 1992: Ausschluss vom Wahlrecht | `schwellen`, `ohne_ausspruch_kein_ausschluss` |
 | [`NRWO/Mandatsverteilung.lean`](AustrianLawLean/NRWO/Mandatsverteilung.lean) | §§ 1, 96, 97, 100, 101, 107 NRWO 1992, VfGH VfSlg 18.036/2006 | `wahlzahl_immer_restmandate`, `wahlzahl_nicht_monoton`, `grundmandat_monoton`, `dhondt_aequivalent_wahlzahl`, `wahlzahl_gesetz_summe_183`, `dhondt_monoton` |
 | [`NRWO/Nachruecken.lean`](AustrianLawLean/NRWO/Nachruecken.lean) | §§ 111, 112 NRWO 1992: Berufung nicht gewählter Bewerber | `bund_nach_liste`, `rueckkehr_faelle` |
+| [`NRWO/Stimmzettel.lean`](AustrianLawLean/NRWO/Stimmzettel.lean) | §§ 78 bis 83, 91 NRWO 1992: gültiger Stimmzettel | `kreuz_mit_unleserlichem_namen`, `zwei_parteien_ungueltig`, `nur_unveroeffentlicht_ungueltig` |
 | [`NRWO/Vorzugsstimmen.lean`](AustrianLawLean/NRWO/Vorzugsstimmen.lean) | §§ 79, 98, 102, 108 NRWO 1992: Vorzugsstimmen | `regional_grenze`, `schwelle_vor_liste` |
+| [`NRWO/Waehlerverzeichnis.lean`](AustrianLawLean/NRWO/Waehlerverzeichnis.lean) | §§ 24 bis 37 NRWO 1992: Wählerverzeichnis | `beschwerde_kuerzer_als_europawahl`, `datenAusfolgung_grenzen` |
+| [`NRWO/Wahlhandlung.lean`](AustrianLawLean/NRWO/Wahlhandlung.lean) | §§ 52 bis 73 NRWO 1992: Wahlhandlung | `ohne_ausweis`, `einspruch_nur_vorher`, `wahlzeugen_fristen` |
 | [`NRWO/Wahlkarte.lean`](AustrianLawLean/NRWO/Wahlkarte.lean) | §§ 38, 39, 60 NRWO 1992: Wahlkarte und Briefwahl | `nrwo_antrag_grenzen` |
 | [`NRWO/Wahlrecht.lean`](AustrianLawLean/NRWO/Wahlrecht.lean) | Art 26 Abs 1 und 4 B-VG, § 21 NRWO 1992 | `waehlbar_dann_wahlberechtigt`, `unter_16`, `wahlalter_luecke` |
 | [`NRWO/Wahlvorschlag.lean`](AustrianLawLean/NRWO/Wahlvorschlag.lean) | §§ 41 bis 43, 46 bis 50 NRWO 1992: Wählbarkeit und Landeswahlvorschlag | `nrwo_frist_grenzen`, `nrwo_ausschluss_grenzen` |

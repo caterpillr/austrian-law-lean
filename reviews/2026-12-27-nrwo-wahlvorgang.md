@@ -86,3 +86,61 @@ Normtext beantwortet, dann mit dem Modell verglichen. Keine Datei außer diesem 
 | 10 | Z 5 nur bei ausschließlich Bundeslisten-Bewerbern, Beispiel ergänzt. |
 | 11 | Umbenannt in `einspruchFristOffen`, Grenze im Docstring. |
 | 12 bis 15 | Docstring, Kopf zu WIV1/2016, Lesart zur Vorhaft, Befund auf das Landesfeld eingeschränkt. |
+
+## Nachtrag: zweite Durchsicht (neue Funktionen)
+Zuerst Grenzfälle am Normtext beantwortet, dann verglichen. Nur gelesen, nichts gebaut oder nachgerechnet.
+`W` = `NRWO/Wahlhandlung.lean`, `V` = `NRWO/Waehlerverzeichnis.lean`.
+
+**Klasse 1**
+
+1. `W.urkundeGenuegt true .nein = .ja` (im `example` festgeschrieben). § 67 Abs 2 sagt nur ‚kommen in Betracht‘; Abs 1
+   verlangt, dass die Identität einwandfrei ersichtlich ist. Auch ein Lichtbildausweis muss das leisten (`.nein` bleibt `.nein`).
+2. `W.barrierefreiheit` und `W.datenWeiterleitung` rechnen Wahltage ab 2028 mit der Fassung Z 49, die nach § 129 Abs 15
+   mit 31. 12. 2027 außer Kraft tritt. Z 50 ist im geprüften Text nicht enthalten: lesen oder ab 2028 `none`. Der
+   Kopfhinweis auf die zwei Fassungen wurde gestrichen.
+
+**Klasse 2**
+
+3. `V.einsichtZulaessig`: am Sonntag, 4. 8. 2024 (Stichtag 9. 7.) `some true`, obwohl die Einsicht nach § 25 Abs 2 an
+   Samstagen, Sonntagen und Feiertagen unterbleiben kann. Im Internet erlaubt Abs 3 zudem nur die Prüfung der eigenen
+   Eintragung; `imInternet && signatur` liest sich als Einsicht in das ganze Verzeichnis.
+4. `W.abgabeEigeneBehoerde w false true = some false`, während `W.ersatzStimmzettel w false true` einen Ersatz gibt. § 68
+   Abs 1 gilt für ‚jeden Wahlkartenwähler‘; die Spannung zu § 70 Abs 2 ist zu benennen oder `offen` zu führen.
+5. § 57 Abs 4 und 6 wurden 2023 geändert (§ 129 Abs 14). `W.wahlzelleGeeignet` und `W.barrierefreieZelle` haben keinen
+   Wahltag, und der Kopf zählt § 57 zu den nicht betroffenen.
+6. `@key p52/abs6` an `W.barrierefreiheit`: die Pflicht zu Leitsystemen (‚sind vorzusehen‘) fehlt ohne
+   `@nicht-modelliert` und Grund. `lokale`/`barrierefrei` gelten je Gebäude, was nur der Docstring andeutet;
+   `barrierefrei > lokale` wird nicht abgefangen.
+7. `@nicht-modelliert p73/abs2/satz1` (und `p66/abs5`) begründet mit ‚§ 72 nicht modelliert‘; das ist kein Grund. § 72
+   Abs 3 und 4 haben klare Regeln (unbeobachtet, §§ 68 und 70). Ebenso trägt ‚§§ 72, 74: Ermessen‘ nicht für § 72 Abs 1
+   Satz 3 und Abs 2.
+8. `@nicht-modelliert p52/abs5`: ‚Ermessen‘ gilt nur für die Zahl, nicht für ‚zugleich‘ mit den Sprengeln und die
+   Kundmachungspflicht (Satz 2).
+
+**Klasse 3 und 4**
+
+9. `V.sonntag_hindert_nicht` trägt `@key p123/abs1/satz2` (Samstag, Karfreitag), zeigt aber nur einen Sonntag.
+10. § 52 Abs 8 verweist auf ‚Abs. 6‘ statt Abs 7: nur als Lesart notiert; nach AGENTS 8a gehört ein Fehler im Text
+    (nach Prüfung der Fassung Z 50) nach `site/fehler/` und in ein Issue.
+11. Teilweise abgebildet trotz ganzem `@key`: § 52 Abs 4 (Verbotszonen durch die Nachbargemeinde), Abs 7 Satz 1
+    (Weiterleitung an die Landeswahlbehörden), § 68 Abs 1 (Eintragung von Nummer und Buchstabe auf dem leeren
+    Stimmzettel, Vernichten des Kuverts), § 73 Abs 3 (versiegelte Behältnisse, Stimmzettelprüfung, Niederschrift).
+12. `V.wahlbeobachterEinsicht`, Docstring: ‚bis zum Ende gilt Abs 3‘ trifft für Tage vor der Auflegung nicht zu;
+    außerhalb der Amtsstunden kommt `some false`, der Satz liest sich wie `none`.
+
+### Erledigung (zweite Durchsicht)
+
+| Nr | Erledigung |
+|---|---|
+| 1 | `urkundeGenuegt` verlangt Urkunde und einwandfreie Identität. |
+| 2 | Fassung ab 2028 (`NOR40250853`) gelesen: alle Lokale barrierefrei, Leitsysteme; das Modell stimmt, Kopf nennt sie. |
+| 3 | Freie Tage am Amt `none`; im Internet nur die eigene Eintragung. |
+| 4 | Ohne den ausgefolgten Stimmzettel `offen`, als Lesart im Kopf. |
+| 5 | `wahlzelleGeeignet` und `barrierefreieZelle` mit Wahltag. |
+| 6 | Leitsysteme gerechnet, unmögliche Zahlen `none`. |
+| 7 | Begründung berichtigt; § 72 bleibt offen (eigenes Paket). |
+| 8 | Abs 5 gerechnet (`besondereBehoerdenVerfuegt`). |
+| 9 | Beispiele für Samstag und Karfreitag. |
+| 10 | Offen: Verweis „Abs. 6“ in § 52 Abs 8; kein Issue aus dem Fork, im PR-Text genannt. |
+| 11 | Fehlende Teile unter „Nicht modelliert“ genannt. |
+| 12 | Docstring berichtigt. |
