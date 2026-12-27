@@ -9,12 +9,12 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 * **Private** erfahren Namen und Anschrift des Zulassungsbesitzers, wenn sie Kennzeichen, Motor- oder Fahrgestellnummer nennen und ein rechtliches Interesse glaubhaft machen. Darauf haben sie dann einen Anspruch.
 * **Nach einem Unfall** geht die Auskunft über den Versicherer vor (§ 31a KHVG 1994).
 * **Vertretung:** Berufsdetektive dürfen den Antrag nicht für andere stellen.
-* **Löschung:** Personenbezogene Daten werden sieben Jahre nach dem Ende der Zulassung gelöscht, Protokolle nach drei Jahren.
+* **Löschung:** Personenbezogene Daten werden sieben Jahre nach dem Ende der Zulassung gelöscht, Abfrageprotokolle nach drei Jahren.
 * **Andere EU-Staaten** bekommen die Daten nach § 47a Abs 3 nur für acht Arten von Verkehrsübertretungen.
 
 ## Rechtsprechung
 
-Gesucht am 27. Dezember 2026 (Norm `KFG 1967 §47`, nur Rechtssätze): VwGH 40 Treffer, OGH 1, VfGH 1. Die Rechtssätze sind gelesen. Tragend:
+Gesucht am 27. Dezember 2026 (Norm `KFG 1967 §47`, nur Rechtssätze): VwGH 40 Treffer, OGH 1, VfGH 1. Die Rechtssätze sind gelesen. Tragend (die Nummern L sind die der ECLI, die Dokumentnummern im RIS weichen bei diesen Entscheidungen ab):
 
 * **VwGH Ra 2024/11/0150, 29. 4. 2025:** § 47 Abs 2a »begründet einen Rechtsanspruch auf Auskunft von Privatpersonen, sofern sie ein rechtliches Interesse glaubhaft machen können« (`ECLI:AT:VWGH:2025:RA2024110150.L02`). Neben Schadenersatz genügen auch »Rechte aus vertraglichen Vereinbarungen oder das Recht auf ungestörten Besitz«, wenn sie mit der Verwendung eines Kraftfahrzeugs zusammenhängen (`L04`). Der Antragsteller muss das Interesse konkret darlegen und von sich aus bescheinigen (`L08`). Eine Gewerbeberechtigung allein genügt nicht (`L05`).
 * **VwGH 2007/11/0134, 21. 9. 2010** (`ECLI:AT:VWGH:2010:2007110134.X02`): Wer nur wissen will, wer gefahren ist, stellt noch keine ausreichende Beziehung zum Zulassungsbesitzer dar.
@@ -157,7 +157,8 @@ def darfAntragStellen : Antragsteller → Wertung
 
 /-- Wer Fahrzeugdaten über das Kennzeichen abfragt. -/
 inductive Helfer where
-  | pannendienst
+  /-- `bundesweit`: ein bundesweit organisierter Pannenhilfsdienst. Andere nennt das Gesetz nicht. -/
+  | pannendienst (bundesweit : Bool)
   | feuerwehr
   deriving DecidableEq, Repr
 
@@ -167,7 +168,7 @@ inductive Helfer where
     * @key 10011384/p47/abs4d/satz1 -/
 def fahrzeugdatenFuerHelfer (h : Helfer) (konkreterFall zustimmung : Bool) : Bool :=
   match h with
-  | .pannendienst => konkreterFall && zustimmung
+  | .pannendienst bundesweit => bundesweit && konkreterFall && zustimmung
   | .feuerwehr => konkreterFall
 
 /-! ### Löschung (§ 47 Abs 1 Satz 4, Abs 4 Satz 5, § 47a Abs 5, § 47b Abs 3) -/
@@ -177,11 +178,13 @@ inductive Daten where
   | personenbezogen
   /-- Daten nur über das Fahrzeug; `verwertungsnachweis`: Ein Verwertungsnachweis wurde vorgelegt. -/
   | fahrzeug (verwertungsnachweis : Bool)
-  /-- Protokoll einer Abfrage. -/
-  | protokoll
+  /-- Protokoll einer Abfrage von Pannendienst, Feuerwehr oder über die Kontaktstelle (§ 47 Abs 4c und 4d, §§ 47a, 47b). -/
+  | abfrageprotokoll
+  /-- Protokoll über Änderungen, Abfragen und Übermittlungen der zentralen Evidenz (§ 47 Abs 4). -/
+  | verarbeitungsprotokoll
   deriving DecidableEq, Repr
 
-/-- Sind die Daten am Tag `heute` zu löschen? `beginn`: Tag der Abmeldung, der Aufhebung oder des Erlöschens der Zulassung, bei Protokollen der Tag der Abfrage.
+/-- Sind die Daten am Tag `heute` zu löschen? § 47 Abs 4 verlangt für sein Protokoll nur, es drei Jahre aufzubewahren; ob es danach zu löschen ist, sagt er nicht (`offen`). `beginn`: Tag der Abmeldung, der Aufhebung oder des Erlöschens der Zulassung, bei Protokollen der Tag der Abfrage.
     * @key 10011384/p47/abs1/satz4
     * @key 10011384/p47/abs4/satz5
     * @key 10011384/p47/abs4c/satz6
@@ -193,7 +196,8 @@ def zuLoeschen (d : Daten) (beginn heute : Datum) : Wertung :=
   match d with
   | .personenbezogen | .fahrzeug true => if vorbei 7 then .ja else .nein
   | .fahrzeug false => if vorbei 7 then .offen else .nein
-  | .protokoll => if vorbei 3 then .ja else .nein
+  | .abfrageprotokoll => if vorbei 3 then .ja else .nein
+  | .verarbeitungsprotokoll => if vorbei 3 then .offen else .nein
 
 /-! ### Andere Staaten (§§ 47a, 47b) -/
 
@@ -224,7 +228,7 @@ inductive Delikt where
     * @key 10011384/p47a/abs3/z8
     * @key 10011384/p47a/abs7/satz3 -/
 def abrufDurchAnderenStaat (d : Delikt) (vollstaendig strafverfahren : Bool) : Wertung :=
-  if d == .anderes then .offen else if vollstaendig && strafverfahren then .ja else .nein
+  if !strafverfahren then .nein else if d == .anderes then .offen else if vollstaendig then .ja else .nein
 
 /-- Worauf sich eine österreichische Behörde für einen Abruf im Ausland stützt. -/
 inductive Grundlage where
@@ -274,9 +278,9 @@ theorem halterauskunft_braucht_interesse (a : Anfrage) (h : halterauskunft a = .
 theorem detektiv_darf_nicht_vertreten :
     darfAntragStellen .detektivFuerKunden = .nein ∧ darfAntragStellen .selbst = .ja ∧ darfAntragStellen .rechtsanwalt = .ja ∧ darfAntragStellen .unentgeltlich = .offen := by decide
 
-/-- **Panne und Einsatz:** Der Pannendienst braucht eine Zustimmung, die Feuerwehr nicht. -/
+/-- **Panne und Einsatz:** Der bundesweit organisierte Pannendienst braucht eine Zustimmung, die Feuerwehr nicht. -/
 theorem helfer_abfrage :
-    fahrzeugdatenFuerHelfer .pannendienst true true = true ∧ fahrzeugdatenFuerHelfer .pannendienst true false = false ∧ fahrzeugdatenFuerHelfer .pannendienst false true = false ∧
+    fahrzeugdatenFuerHelfer (.pannendienst false) true true = false ∧ fahrzeugdatenFuerHelfer (.pannendienst true) true true = true ∧ fahrzeugdatenFuerHelfer (.pannendienst true) true false = false ∧ fahrzeugdatenFuerHelfer (.pannendienst true) false true = false ∧
     fahrzeugdatenFuerHelfer .feuerwehr true false = true ∧ fahrzeugdatenFuerHelfer .feuerwehr false true = false := by decide
 
 /-- **Sieben Jahre:** Abmeldung am 1. Februar 2027. Bis 1. Februar 2034 bleiben die Daten, danach sind Name und Adresse zu löschen. Reine Fahrzeugdaten nur sicher, wenn das Auto nachweislich verwertet wurde. -/
@@ -284,14 +288,16 @@ theorem daten_sieben_jahre :
     zuLoeschen .personenbezogen ⟨2027, 2, 1⟩ ⟨2034, 2, 1⟩ = .nein ∧ zuLoeschen .personenbezogen ⟨2027, 2, 1⟩ ⟨2034, 2, 2⟩ = .ja ∧ zuLoeschen (.fahrzeug true) ⟨2027, 2, 1⟩ ⟨2034, 2, 2⟩ = .ja ∧
     zuLoeschen (.fahrzeug false) ⟨2027, 2, 1⟩ ⟨2034, 2, 2⟩ = .offen ∧ zuLoeschen (.fahrzeug false) ⟨2027, 2, 1⟩ ⟨2034, 2, 1⟩ = .nein := by decide +kernel
 
-/-- **Drei Jahre:** Protokolle, wer wessen Daten abgefragt hat. -/
-theorem protokoll_drei_jahre : zuLoeschen .protokoll ⟨2027, 2, 1⟩ ⟨2030, 2, 1⟩ = .nein ∧ zuLoeschen .protokoll ⟨2027, 2, 1⟩ ⟨2030, 2, 2⟩ = .ja := by decide +kernel
+/-- **Drei Jahre:** Abfrageprotokolle sind danach zu löschen. Für das Protokoll nach § 47 Abs 4 steht nur die Aufbewahrung fest. -/
+theorem protokoll_drei_jahre :
+    zuLoeschen .abfrageprotokoll ⟨2027, 2, 1⟩ ⟨2030, 2, 1⟩ = .nein ∧ zuLoeschen .abfrageprotokoll ⟨2027, 2, 1⟩ ⟨2030, 2, 2⟩ = .ja ∧
+    zuLoeschen .verarbeitungsprotokoll ⟨2027, 2, 1⟩ ⟨2030, 2, 1⟩ = .nein ∧ zuLoeschen .verarbeitungsprotokoll ⟨2027, 2, 1⟩ ⟨2030, 2, 2⟩ = .offen := by decide +kernel
 
 /-- **Strafe aus dem EU-Ausland:** Bei Rasen, Rotlicht oder Handy am Steuer bekommt der andere Staat Namen und Adresse. Bei anderen Übertretungen hängt es von einer Vereinbarung ab. -/
 theorem abruf_acht_delikte :
-    (∀ d : Delikt, d ≠ .anderes → abrufDurchAnderenStaat d true true = .ja) ∧ abrufDurchAnderenStaat .anderes true true = .offen ∧
+    (∀ d : Delikt, d ≠ .anderes → abrufDurchAnderenStaat d true true = .ja) ∧ abrufDurchAnderenStaat .anderes true true = .offen ∧ abrufDurchAnderenStaat .anderes true false = .nein ∧
     abrufDurchAnderenStaat .geschwindigkeit false true = .nein ∧ abrufDurchAnderenStaat .geschwindigkeit true false = .nein := by
-  refine ⟨?_, by decide, by decide, by decide⟩
+  refine ⟨?_, by decide, by decide, by decide, by decide⟩
   intro d h; cases d <;> first | rfl | exact absurd rfl h
 
 /-- **Abruf im Ausland:** nur mit Rechtsgrundlage, für ein Verfahren und mit vollständigen Angaben. -/

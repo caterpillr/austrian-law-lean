@@ -1602,9 +1602,9 @@ theorem sanierungsrechnung_hinweis :
 /-- **Satz:** Hinterlegte Kennzeichen: Hinterlegt am Montag, 11. Jänner 2027. Mit dem Ende der Dauer in der Tabelle, dem 11. Jänner 2028, ist
     die Zulassung noch aufrecht, am Tag danach nicht mehr. Endet das Jahr am 24. Dezember 2027, ist der Montag danach offen. -/
 theorem dauer_passt_kennzeichen :
-    KFG.Kennzeichentafeln.zulassungAufrecht ⟨2027, 1, 11⟩ none ((dauer .kennzeichenHinterlegt).ab ⟨2027, 1, 11⟩) = .ja ∧
-    KFG.Kennzeichentafeln.zulassungAufrecht ⟨2027, 1, 11⟩ none (((dauer .kennzeichenHinterlegt).ab ⟨2027, 1, 11⟩).plusTage 1) = .nein ∧
-    KFG.Kennzeichentafeln.zulassungAufrecht ⟨2026, 12, 24⟩ none ⟨2027, 12, 27⟩ = .offen ∧ (frei .kennzeichenHinterlegt).nachHeiligabend = none := by
+    KFG.Kennzeichentafeln.zulassungAufrecht ⟨2027, 1, 11⟩ .nichts ((dauer .kennzeichenHinterlegt).ab ⟨2027, 1, 11⟩) = .ja ∧
+    KFG.Kennzeichentafeln.zulassungAufrecht ⟨2027, 1, 11⟩ .nichts (((dauer .kennzeichenHinterlegt).ab ⟨2027, 1, 11⟩).plusTage 1) = .nein ∧
+    KFG.Kennzeichentafeln.zulassungAufrecht ⟨2026, 12, 24⟩ .nichts ⟨2027, 12, 27⟩ = .offen ∧ (frei .kennzeichenHinterlegt).nachHeiligabend = none := by
   decide +kernel
 
 /-- **Satz:** Der Hinweis zu Auto und Kennzeichen: abmelden spätestens am Tag der Übergabe; Ersatztafel nach einem Verlust am 5. März 2027 sicher

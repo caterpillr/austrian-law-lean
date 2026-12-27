@@ -32,7 +32,7 @@ Gesucht am 27. Dezember 2026 (Normen `KFG 1967 §45` beim VwGH 47 Treffer, beim 
 
 * **Schwerere Fahrzeuge für Kaufinteressenten:** Über 3 500 kg gilt die Regel über das Überlassen nicht. Eine einzelne Fahrt zum Erproben kann trotzdem eine Probefahrt sein. Ergebnis `offen`.
 * **Überstellungsfirmen für Nutzfahrzeuge:** Solche Fahrten nennt das Gesetz heute ausdrücklich als Probefahrten (Abs 1 Z 1). Ob die Firma selbst eine Bewilligung bekommt, obwohl Abs 3 sie nicht nennt, ist nach der Entscheidung aus 2007 nicht mehr geklärt. Ergebnis `offen`.
-* **Verlässlichkeit:** Sie „kann angenommen werden“, wenn keine Aufhebung in den letzten sechs Monaten und keine steuerlichen Bedenken vorliegen. Bei steuerlichen Bedenken ist das Ergebnis `offen`.
+* **Verlässlichkeit:** Sie „kann angenommen werden“, wenn keine Aufhebung in den letzten sechs Monaten und keine steuerlichen Bedenken vorliegen. Auch dann entscheidet die Behörde. Das Modell sagt daher nur für die sechs Monate nach einer Aufhebung sicher `nein`, sonst `offen`.
 
 ## Nicht modelliert
 
@@ -104,10 +104,10 @@ def istProbefahrt (z : Zweck) (zusammenhang : Wertung) : Wertung := (zweckErlaub
 def probekennzeichenErlaubt (bewilligung imBetrieb : Bool) (z : Zweck) (zusammenhang : Wertung) : Wertung :=
   if bewilligung && imBetrieb then istProbefahrt z zusammenhang else .nein
 
-/-- § 45 Abs 2: Die Werkstatt fährt mit einem zugelassenen Kundenauto. Es genügt das Probekennzeichen, die Teilnahme des Zulassungsbesitzers oder seines Bevollmächtigten oder dessen schriftlicher Auftrag.
+/-- § 45 Abs 2: Der Besitzer der Bewilligung macht mit einem zugelassenen Kundenauto eine Probefahrt. Es genügt das Probekennzeichen, die Teilnahme des Zulassungsbesitzers oder seines Bevollmächtigten oder dessen schriftlicher Auftrag. Für Werkstätten ohne Bewilligung und für andere Fahrten sagt Abs 2 nichts (`offen`).
     * @key 10011384/p45/abs2 -/
-def kundenautoErlaubt (probekennzeichen besitzerFaehrtMit schriftlicherAuftrag : Bool) : Bool :=
-  probekennzeichen || besitzerFaehrtMit || schriftlicherAuftrag
+def kundenautoErlaubt (bewilligung probefahrt probekennzeichen besitzerFaehrtMit schriftlicherAuftrag : Bool) : Wertung :=
+  if !(bewilligung && probefahrt) then .offen else if probekennzeichen || besitzerFaehrtMit || schriftlicherAuftrag then .ja else .nein
 
 /-! ### Bescheinigung für den Lenker (§ 45 Abs 1a und 6) -/
 
@@ -165,13 +165,13 @@ def taetigkeitGenuegt : Taetigkeit → Wertung
   | .andere => .nein
   | _ => .ja
 
-/-- § 45 Abs 3 Z 4, Abs 6a Satz 2: Ist der Antragsteller verlässlich? `aufgehoben`: Tag, an dem eine frühere Bewilligung wegen Missbrauchs oder wiederholter Verstöße gegen die Eintragungspflicht aufgehoben wurde. In den sechs Monaten danach gibt es keine neue.
+/-- § 45 Abs 3 Z 4, Abs 6a Satz 2: Ist der Antragsteller verlässlich? `aufgehoben`: Tag, an dem eine frühere Bewilligung wegen Missbrauchs oder wiederholter Verstöße gegen die Eintragungspflicht aufgehoben wurde. In den sechs Monaten danach gibt es keine neue. Sonst „kann“ die Verlässlichkeit angenommen werden, wenn auch keine steuerlichen Bedenken bestehen; fest steht sie damit nicht (`offen`).
     * @key 10011384/p45/abs3/z4
     * @key 10011384/p45/abs6a/satz2 -/
-def verlaesslich (aufgehoben : Option Datum) (steuerlicheBedenken : Bool) (heute : Datum) : Wertung :=
+def verlaesslich (aufgehoben : Option Datum) (heute : Datum) : Wertung :=
   match aufgehoben with
-  | some d => if Datum.le heute (d.plusMonate 6) then .nein else if steuerlicheBedenken then .offen else .ja
-  | none => if steuerlicheBedenken then .offen else .ja
+  | some d => if Datum.le heute (d.plusMonate 6) then .nein else .offen
+  | none => .offen
 
 /-- § 45 Abs 3: Muss die Behörde die Bewilligung erteilen? `notwendig`: Der Antragsteller macht glaubhaft, dass er solche Fahrten braucht. `versichert`: Für jedes beantragte Kennzeichen liegt eine Versicherungsbestätigung vor.
     * @key 10011384/p45/abs3/satz1
@@ -180,11 +180,11 @@ def verlaesslich (aufgehoben : Option Datum) (steuerlicheBedenken : Bool) (heute
 def bewilligung (t : Taetigkeit) (notwendig versichert : Bool) (verlaesslich : Wertung) : Wertung :=
   if notwendig && versichert then (taetigkeitGenuegt t).und verlaesslich else .nein
 
-/-- § 45 Abs 6a: Muss die Behörde die Bewilligung aufheben? `ja`: Sie muss. `offen`: Sie kann, nach Ermessen. `verstoesse`: Zahl der Fälle von Missbrauch oder von Verstößen gegen die Eintragungs- und Bescheinigungspflicht.
+/-- § 45 Abs 6a: Muss die Behörde die Bewilligung aufheben? `ja`: Sie muss. `offen`: Sie kann, nach Ermessen. `missbrauch`: Zahl der Fälle von Missbrauch. `verstoesse`: Zahl der Verstöße gegen die Eintragungs- und Bescheinigungspflicht. Eines von beiden muss sich wiederholt haben.
     * @key 10011384/p45/abs6a/satz1
     * @key 10011384/p45/abs6a/satz3 -/
-def aufheben (voraussetzungenNochDa : Bool) (verstoesse : Nat) : Wertung :=
-  if !voraussetzungenNochDa then .ja else if 2 ≤ verstoesse then .offen else .nein
+def aufheben (voraussetzungenNochDa : Bool) (missbrauch verstoesse : Nat) : Wertung :=
+  if !voraussetzungenNochDa then .ja else if 2 ≤ missbrauch ∨ 2 ≤ verstoesse then .offen else .nein
 
 /-- § 45 Abs 6 Satz 2: Bis zu diesem Tag ist das Fahrtenbuch aufzuheben, drei Jahre ab der letzten Eintragung.
     * @key 10011384/p45/abs6/satz2 -/
@@ -213,11 +213,13 @@ theorem probefahrt_beispiele :
     probekennzeichenErlaubt true true .abholungDurchKaeufer .ja = .ja ∧ probekennzeichenErlaubt true true .zurBegutachtung .ja = .ja ∧ probekennzeichenErlaubt true true .ueberfuehrenImBetrieb .ja = .ja ∧
     probekennzeichenErlaubt true true .nutzfahrzeugImAuftrag .ja = .ja ∧ probekennzeichenErlaubt true true .erproben .ja = .ja ∧ probekennzeichenErlaubt true true .erproben .nein = .nein := by decide
 
-/-- **Kundenauto:** Ohne Probekennzeichen, ohne den Kunden und ohne schriftlichen Auftrag darf die Werkstatt nicht fahren. Jedes davon genügt. -/
-theorem kundenauto_ohne_probekennzeichen (p m s : Bool) : kundenautoErlaubt p m s = false ↔ p = false ∧ m = false ∧ s = false := by cases p <;> cases m <;> cases s <;> decide
+/-- **Kundenauto:** Ohne Probekennzeichen, ohne den Kunden und ohne schriftlichen Auftrag darf die Werkstatt keine Probefahrt machen. Jedes davon genügt. Hat sie keine Bewilligung oder ist es keine Probefahrt, lässt § 45 Abs 2 die Frage offen. -/
+theorem kundenauto_ohne_probekennzeichen (p m s : Bool) :
+    (kundenautoErlaubt true true p m s = .nein ↔ p = false ∧ m = false ∧ s = false) ∧ kundenautoErlaubt true true true false false = .ja ∧ kundenautoErlaubt true true false true false = .ja ∧ kundenautoErlaubt true true false false true = .ja ∧
+    kundenautoErlaubt false true p m s = .offen ∧ kundenautoErlaubt true false p m s = .offen := by cases p <;> cases m <;> cases s <;> decide
 
 /-- **Bescheinigung:** Im Ort an einem Werktag keine. Auf der Freilandstraße nur, wenn der Betrieb im Ortsgebiet liegt; am Sonntag immer. Ein Kaufinteressent braucht zusätzlich Beginn und Ende. -/
-theorem bescheinigung_beispiele :
+theorem probefahrt_bescheinigung :
     bescheinigung false false true false = [] ∧ bescheinigung true false true false = [.zielUndZweck] ∧ bescheinigung true false false false = [] ∧ bescheinigung false true false false = [.zielUndZweck] ∧
     bescheinigung false false true true = [.beginnUndEnde] ∧ bescheinigung true false true true = [.zielUndZweck, .beginnUndEnde] := by decide
 
@@ -230,18 +232,17 @@ theorem parken_nur_bei_kaufinteressenten (s m : Bool) :
 theorem private_bekommen_keine (n v : Bool) (w : Wertung) : bewilligung .andere n v w = .nein := by cases n <;> cases v <;> cases w <;> decide
 
 /-- **Wer sie bekommt:** Händler, Werkstätten und die anderen genannten Betriebe, wenn sie verlässlich und versichert sind und die Fahrten brauchen. -/
-theorem bewilligung_beispiele :
+theorem probefahrt_bewilligung :
     bewilligung .handel true true .ja = .ja ∧ bewilligung .erzeugungInstandsetzung true true .ja = .ja ∧ bewilligung .transport true true .ja = .ja ∧ bewilligung .pruefanstalt true true .ja = .ja ∧
     bewilligung .serviceMitAbholung true true .ja = .ja ∧ bewilligung .sachverstaendiger true true .ja = .ja ∧ bewilligung .nutzfahrzeugUeberstellung true true .ja = .offen ∧
     bewilligung .handel true false .ja = .nein ∧ bewilligung .handel false true .ja = .nein ∧ bewilligung .handel true true .nein = .nein := by decide
 
-/-- **Sperre:** Nach einer Aufhebung am 10. März 2027 gibt es bis 10. September 2027 keine neue Bewilligung. -/
+/-- **Sperre:** Nach einer Aufhebung am 10. März 2027 gibt es bis 10. September 2027 keine neue Bewilligung. Danach entscheidet die Behörde. -/
 theorem sperre_sechs_monate :
-    verlaesslich (some ⟨2027, 3, 10⟩) false ⟨2027, 9, 10⟩ = .nein ∧ verlaesslich (some ⟨2027, 3, 10⟩) false ⟨2027, 9, 11⟩ = .ja ∧ verlaesslich (some ⟨2027, 3, 10⟩) true ⟨2027, 9, 11⟩ = .offen ∧
-    verlaesslich none false ⟨2027, 9, 10⟩ = .ja ∧ verlaesslich none true ⟨2027, 9, 10⟩ = .offen := by decide +kernel
+    verlaesslich (some ⟨2027, 3, 10⟩) ⟨2027, 9, 10⟩ = .nein ∧ verlaesslich (some ⟨2027, 3, 10⟩) ⟨2027, 9, 11⟩ = .offen ∧ verlaesslich none ⟨2027, 9, 10⟩ = .offen := by decide +kernel
 
-/-- **Aufhebung:** Ein einzelner Verstoß genügt nicht. Ab dem zweiten kann die Behörde aufheben, ohne die Voraussetzungen muss sie. -/
-theorem probefahrt_aufhebung : aufheben true 1 = .nein ∧ aufheben true 2 = .offen ∧ aufheben false 0 = .ja := by decide
+/-- **Aufhebung:** Ein einzelner Verstoß genügt nicht, auch nicht zusammen mit einem einzelnen Missbrauch. Ab dem zweiten gleicher Art kann die Behörde aufheben, ohne die Voraussetzungen muss sie. -/
+theorem probefahrt_aufhebung : aufheben true 1 1 = .nein ∧ aufheben true 2 0 = .offen ∧ aufheben true 0 2 = .offen ∧ aufheben false 0 0 = .ja := by decide
 
 /-- **Fahrtenbuch:** letzte Eintragung am 14. Mai 2027, aufzuheben bis 14. Mai 2030. -/
 theorem fahrtenbuch_drei_jahre : fahrtenbuchBis ⟨2027, 5, 14⟩ = ⟨2030, 5, 14⟩ := by decide +kernel

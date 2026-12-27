@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.KFG.Fristenhemmung
 
 /-!
 # Kennzeichentafeln: Anbringung, Verlust, Hinterlegung (§§ 49 bis 54 KFG)
@@ -7,7 +8,7 @@ import AustrianLawLean.Grundlagen.Fristende
 Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung am 27. Dezember 2026. § 49 (`NOR40277030`), § 50 (`NOR40030616`), § 51 (`NOR40089384`), § 52 (`NOR40180865`), § 53 (`NOR40227837`), § 54 (`NOR40227838`).
 
 * **Verloren oder gestohlen:** unverzüglich anzeigen. Danach darf man eine Woche ab dem Verlust mit einer behelfsmäßigen Ersatztafel fahren, die der echten möglichst gleicht. Das Auto bekommt ein neues Kennzeichen.
-* **Hinterlegen:** Schein und Tafeln kann man bis zu einem Jahr bei der Zulassungsstelle lassen. Wer sie nicht rechtzeitig abholt oder neu hinterlegt, verliert die Zulassung.
+* **Hinterlegen:** Schein und Tafeln kann man bis zu einem Jahr bei der Zulassungsstelle lassen. Wer sie nicht rechtzeitig abholt oder neu hinterlegt, verliert die Zulassung. Mit einer neuen Hinterlegung läuft wieder ein Jahr.
 * **Fahrradträger:** Verdeckt er die hintere Tafel, muss sie auf den Träger, oder dort kommt eine eigene rote Tafel hin.
 * **Folien und Abdeckungen,** die das Kennzeichen unlesbar machen können, sind verboten.
 
@@ -31,8 +32,9 @@ Gesucht am 27. Dezember 2026 (Normen `KFG 1967 §49` bis `§52`, nur Rechtssätz
 * **Eine Woche „vom Tage des Verlustes an“:** Ob der Tag des Verlustes mitzählt, ist nicht entschieden. Am siebenten Tag danach ist das Ergebnis `offen`. Die Woche läuft ab dem Verlust, nicht ab der Anzeige, und verlängert sich nicht am Wochenende.
 * **Ein Jahr Hinterlegung:** Endet es an einem Samstag, Sonntag oder Feiertag, wird bis zum nächsten Werktag verlängert. Am 24. Dezember und am Karfreitag ist das `offen`.
 * **Gestohlenes Kennzeichen wieder vergeben (§ 51 Abs 4):** Ist die Fahndung vor Ablauf eines Jahres beendet, ist `offen`, ob es trotzdem ein Jahr gesperrt bleibt.
-* **Verdeckter Rand:** Erlaubt sind „zirka 10 cm²“ und nur durch einen serienmäßigen Halter. Darüber ist das Ergebnis `offen`.
-* **Versicherung bei der Abholung (§ 52 Abs 2):** Satz 1 erlaubt die Ausfolgung, wenn „kein Widerruf“ vorliegt; Satz 2 verlangt „in diesem Fall“ eine neue Versicherungsbestätigung. Wörtlich ergäbe das keinen Sinn. Das Modell liest: Nur nach einem Widerruf braucht man eine neue.
+* **Verdeckter Rand:** Erlaubt sind „zirka 10 cm²“ und nur durch einen serienmäßigen Halter. Ab dem Doppelten sagt das Modell `nein`, dazwischen `offen`. Diese Grenze steht nicht im Gesetz.
+* **Versicherung bei der Abholung (§ 52 Abs 2):** Satz 1 erlaubt die Ausfolgung, wenn „kein Widerruf“ vorliegt; Satz 2 verlangt „in diesem Fall“ eine neue Versicherungsbestätigung. Wörtlich ergäbe das keinen Sinn. Das Modell liest: Nur nach einem Widerruf braucht man eine neue. Die Regierungsvorlage (1054 der Beilagen, XXV. GP, zu Z 43) stützt das: »Durch die künftige Ersichtlichmachung in der Deckungsevidenz, dass Versicherungsschutz gegeben ist, kann auf die Vorlage einer Versicherungsbestätigung vor Wiederausfolgung der Kennzeichentafeln verzichtet werden.«
+* **Frühjahr 2020:** Fristen, die damals liefen, können gehemmt gewesen sein (§ 132a, `KFG.Fristenhemmung`). Das Ergebnis ist dann `offen` statt `nein`.
 
 ## Nicht modelliert
 
@@ -122,7 +124,7 @@ Gesucht am 27. Dezember 2026 (Normen `KFG 1967 §49` bis `§52`, nur Rechtssätz
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 49 bis 52 KFG: Anbringung der Kennzeichentafeln, Folien, Fahrradträger, Ersatztafel nach Verlust, Hinterlegung | `ersatztafel_eine_woche`, `hinterlegung_ein_jahr`, `fahrradtraeger_braucht_tafel`, `ohne_verlust_keine_ersatztafel`
+-- Modultabelle: §§ 49 bis 52 KFG: Anbringung der Kennzeichentafeln, Folien, Fahrradträger, Ersatztafel nach Verlust, Hinterlegung | `ersatztafel_eine_woche`, `hinterlegung_ein_jahr`, `fahrradtraeger_braucht_tafel`, `ohne_ersatz_nie_fahren`
 
 namespace AustrianLawLean.KFG.Kennzeichentafeln
 
@@ -139,6 +141,16 @@ inductive Tafel where
   | behelfsmaessigErlaubt
   deriving DecidableEq, Repr
 
+/-- Weitere Kennzeichentafeln am Fahrzeug. -/
+inductive WeitereTafel where
+  | keine
+  /-- Probekennzeichen bei einer Probefahrt. -/
+  | probekennzeichen
+  /-- Rote Tafel am Fahrradträger oder auf einem fremden Anhänger (§ 49 Abs 3 und 8). -/
+  | roteTafelAmTraeger
+  | andere
+  deriving DecidableEq, Repr
+
 /-- Wie die Tafel angebracht ist. -/
 structure Anbringung where
   tafel : Tafel
@@ -146,28 +158,29 @@ structure Anbringung where
   annaeherndLotrecht : Bool
   vollstaendigSichtbar : Bool
   gutLesbar : Bool
+  /-- Die Kennzeichenleuchten können das Kennzeichen ausreichend beleuchten, soweit solche vorgeschrieben sind. -/
+  beleuchtbar : Bool
   /-- Fest verbunden, nicht nur mit Draht oder in einem Halter, aus dem man die Tafel ohne Werkzeug nimmt. -/
   dauerndFest : Bool
   /-- Verdeckte Fläche am Rand in cm². -/
   randVerdecktCm2 : Nat
   /-- Der Rand ist durch einen serienmäßig hergestellten Halter verdeckt. -/
   serienhalter : Bool
-  /-- Weitere Kennzeichentafeln am Fahrzeug, außer Probekennzeichen bei einer Probefahrt. -/
-  weitereTafeln : Bool
+  weitereTafeln : WeitereTafel
   deriving DecidableEq, Repr
 
 /-- § 49 Abs 6 Satz 5 und 6: Ist der Rand der Tafel ausreichend sichtbar?
     * @key 10011384/p49/abs6/s1/satz5
     * @key 10011384/p49/abs6/s1/satz6 -/
 def randErlaubt (cm2 : Nat) (serienhalter : Bool) : Wertung :=
-  if cm2 = 0 then .ja else if !serienhalter then .nein else if cm2 ≤ 10 then .ja else .offen
+  if cm2 = 0 then .ja else if !serienhalter then .nein else if cm2 ≤ 10 then .ja else if cm2 < 20 then .offen else .nein
 
 /-- § 49 Abs 6 und 7: Ist die Tafel richtig angebracht?
     * @key 10011384/p49/abs6/s1/satz2
     * @key 10011384/p49/abs6/s1/satz3
     * @key 10011384/p49/abs7 -/
 def richtigAngebracht (a : Anbringung) : Wertung :=
-  if a.annaeherndLotrecht && a.vollstaendigSichtbar && a.gutLesbar && (a.dauerndFest || a.tafel == .behelfsmaessigErlaubt) && !a.weitereTafeln
+  if a.annaeherndLotrecht && a.vollstaendigSichtbar && a.gutLesbar && a.beleuchtbar && (a.dauerndFest || a.tafel == .behelfsmaessigErlaubt) && a.weitereTafeln != .andere
   then randErlaubt a.randVerdecktCm2 a.serienhalter else .nein
 
 /-- Was jemand an der Tafel macht. -/
@@ -239,52 +252,67 @@ inductive Ersatz where
   | ueberstellungskennzeichen
   deriving DecidableEq, Repr
 
-/-- § 51 Abs 3: Darf das Fahrzeug am Tag `heute` auf die öffentliche Straße, wenn die Tafeln am Tag `verlust` verloren gingen? `none`: `heute` liegt vor dem Verlust.
+/-- § 51 Abs 3: Darf das Fahrzeug am Tag `heute` auf die öffentliche Straße, wenn die Tafeln am Tag `verlust` verloren gingen? `none`: `heute` liegt vor dem Verlust. Die Woche wird ohne Verschiebung gerechnet: Sie begrenzt das Fahren und ist keine Frist für eine Handlung bei der Behörde.
     * @key 10011384/p51/abs3 -/
 def fahrenNachVerlust (e : Ersatz) (verlust heute : Datum) : Option Wertung :=
   if Datum.lt heute verlust then none else some <| match e with
     | .ueberstellungskennzeichen => .ja
-    | .ersatztafel => if Datum.lt heute (verlust.plusTage 7) then .ja else if heute = verlust.plusTage 7 then .offen else .nein
+    | .ersatztafel =>
+      Fristenhemmung.mitHemmung verlust (verlust.plusTage 7) heute (if Datum.lt heute (verlust.plusTage 7) then .ja else if heute = verlust.plusTage 7 then .offen else .nein)
     | _ => .nein
 
 /-- § 51 Abs 4: Darf das verlorene Kennzeichen am Tag `heute` wieder vergeben werden? `fahndung`: `none` bei bloßem Verlust, `some beendet` nach einem Diebstahl.
     * @key 10011384/p51/abs4 -/
 def wiederZuweisbar (anzeige heute : Datum) (fahndung : Option Bool) : Wertung :=
-  let jahrVorbei := Datum.le (anzeige.plusJahre 1) heute
+  let ende := anzeige.plusJahre 1
   match fahndung with
-  | none => if jahrVorbei then .ja else .nein
+  | none => if Datum.lt ende heute then .ja else if heute = ende then .offen else .nein
   | some false => .nein
-  | some true => if jahrVorbei then .ja else .offen
+  | some true => if Datum.lt ende heute then .ja else .offen
 
 /-! ### Hinterlegung (§ 52) -/
 
-/-- § 52 Abs 1 Satz 4: Ist die Zulassung am Tag `heute` noch aufrecht? `geholt`: Tag, an dem der Besitzer die Ausfolgung beantragt oder neu hinterlegt hat.
+/-- Was der Besitzer nach der Hinterlegung getan hat. -/
+inductive Danach where
+  | nichts
+  /-- Ausfolgung beantragt. -/
+  | abgeholt (tag : Datum)
+  /-- Neuerlich hinterlegt. Ab diesem Tag läuft wieder ein Jahr. -/
+  | neuHinterlegt (tag : Datum)
+  deriving DecidableEq, Repr
+
+/-- § 52 Abs 1 Satz 4: Ist das Jahr ab der Hinterlegung am Tag `tag` noch offen? -/
+def imJahr (hinterlegt tag : Datum) : Wertung :=
+  Fristenhemmung.mitHemmung hinterlegt (hinterlegt.plusJahre 1) tag (rechtzeitigAvgOderArt5 (hinterlegt.plusJahre 1) tag)
+
+/-- § 52 Abs 1 Satz 4: Ist die Zulassung am Tag `heute` noch aufrecht, soweit es um die Hinterlegung geht? Was am Tag `heute` noch nicht geschehen ist, zählt nicht.
     * @key 10011384/p52/abs1/satz1
     * @key 10011384/p52/abs1/satz4 -/
-def zulassungAufrecht (hinterlegt : Datum) (geholt : Option Datum) (heute : Datum) : Wertung :=
-  let bisHeute := rechtzeitigAvgOderArt5 (hinterlegt.plusJahre 1) heute
-  match geholt with
-  | some g => if Datum.le g heute then rechtzeitigAvgOderArt5 (hinterlegt.plusJahre 1) g else bisHeute
-  | none => bisHeute
+def zulassungAufrecht (hinterlegt : Datum) (danach : Danach) (heute : Datum) : Wertung :=
+  match danach with
+  | .nichts => imJahr hinterlegt heute
+  | .abgeholt t => if Datum.le t heute then imJahr hinterlegt t else imJahr hinterlegt heute
+  | .neuHinterlegt t => if Datum.le t heute then (imJahr hinterlegt t).und (imJahr t heute) else imJahr hinterlegt heute
 
-/-- § 52 Abs 2: Braucht man bei der Abholung eine neue Versicherungsbestätigung? Nur wenn die bisherige widerrufen ist (zur Lesart siehe Zweifel).
+/-- § 52 Abs 2: Braucht man bei der Abholung am Tag `abholung` eine neue Versicherungsbestätigung? Seit 1. April 2017 nur, wenn die bisherige widerrufen ist (zur Lesart siehe Zweifel); davor immer.
     * @key 10011384/p52/abs2/satz1
     * @key 10011384/p52/abs2/satz2 -/
-def neueBestaetigungNoetig (widerrufen : Bool) : Bool := widerrufen
+def neueBestaetigungNoetig (abholung : Datum) (widerrufen : Bool) : Bool := widerrufen || Datum.lt abholung ⟨2017, 4, 1⟩
 
 /-! ### Sätze -/
 
 /-- Eine richtig montierte Tafel in einem serienmäßigen Halter. -/
-def beispielTafel : Anbringung := ⟨.gewoehnlich, true, true, true, true, 8, true, false⟩
+def beispielTafel : Anbringung := ⟨.gewoehnlich, true, true, true, true, true, 8, true, .keine⟩
 
-/-- **Richtig montiert:** Der übliche Halter darf den Rand ein wenig verdecken. Schräg, abgebogen, unlesbar, mit Draht oder mit einer zweiten Tafel ist falsch. -/
+/-- **Richtig montiert:** Der übliche Halter darf den Rand ein wenig verdecken. Schräg, abgebogen, unlesbar, unbeleuchtet, mit Draht oder mit einer fremden zweiten Tafel ist falsch. Die rote Tafel am Fahrradträger ist erlaubt. -/
 theorem anbringung_beispiele :
     richtigAngebracht beispielTafel = .ja ∧ richtigAngebracht { beispielTafel with annaeherndLotrecht := false } = .nein ∧ richtigAngebracht { beispielTafel with vollstaendigSichtbar := false } = .nein ∧
-    richtigAngebracht { beispielTafel with gutLesbar := false } = .nein ∧ richtigAngebracht { beispielTafel with dauerndFest := false } = .nein ∧ richtigAngebracht { beispielTafel with weitereTafeln := true } = .nein ∧
+    richtigAngebracht { beispielTafel with gutLesbar := false } = .nein ∧ richtigAngebracht { beispielTafel with dauerndFest := false } = .nein ∧ richtigAngebracht { beispielTafel with weitereTafeln := .andere } = .nein ∧
+    richtigAngebracht { beispielTafel with beleuchtbar := false } = .nein ∧ richtigAngebracht { beispielTafel with weitereTafeln := .roteTafelAmTraeger } = .ja ∧ richtigAngebracht { beispielTafel with weitereTafeln := .probekennzeichen } = .ja ∧
     richtigAngebracht { beispielTafel with dauerndFest := false, tafel := .behelfsmaessigErlaubt } = .ja := by decide
 
 /-- **Rand:** ohne serienmäßigen Halter muss er ganz frei sein. -/
-theorem rand_grenzen : randErlaubt 0 false = .ja ∧ randErlaubt 1 false = .nein ∧ randErlaubt 10 true = .ja ∧ randErlaubt 11 true = .offen := by decide
+theorem rand_grenzen : randErlaubt 0 false = .ja ∧ randErlaubt 1 false = .nein ∧ randErlaubt 10 true = .ja ∧ randErlaubt 11 true = .offen ∧ randErlaubt 19 true = .offen ∧ randErlaubt 20 true = .nein := by decide
 
 /-- **Folien und Klappen:** Verboten ist schon, was das Kennzeichen verdecken kann. -/
 theorem folie_verboten : verboten50 .vorrichtungKannVerdecken = .ja ∧ verboten50 .tafelAendern = .ja ∧ verboten50 .folieWirkungUngeklaert = .offen ∧ verboten50 .nurAbnuetzung = .nein := by decide
@@ -310,22 +338,33 @@ theorem ohne_ersatz_nie_fahren (v h : Datum) (r : Wertung) (hr : fahrenNachVerlu
   · cases hr
   · exact (Option.some.inj hr).symm
 
-/-- **Altes Kennzeichen:** frühestens ein Jahr nach der Anzeige wieder frei, bei Diebstahl nie vor dem Ende der Fahndung. -/
+/-- **Altes Kennzeichen:** erst nach einem Jahr ab der Anzeige sicher wieder frei, am Jahrestag selbst offen, bei Diebstahl nie vor dem Ende der Fahndung. -/
 theorem kennzeichen_wieder_frei :
-    wiederZuweisbar ⟨2027, 3, 5⟩ ⟨2028, 3, 4⟩ none = .nein ∧ wiederZuweisbar ⟨2027, 3, 5⟩ ⟨2028, 3, 5⟩ none = .ja ∧ wiederZuweisbar ⟨2027, 3, 5⟩ ⟨2028, 3, 5⟩ (some false) = .nein ∧
-    wiederZuweisbar ⟨2027, 3, 5⟩ ⟨2028, 3, 5⟩ (some true) = .ja ∧ wiederZuweisbar ⟨2027, 3, 5⟩ ⟨2027, 6, 1⟩ (some true) = .offen := by decide +kernel
+    wiederZuweisbar ⟨2027, 3, 5⟩ ⟨2028, 3, 4⟩ none = .nein ∧ wiederZuweisbar ⟨2027, 3, 5⟩ ⟨2028, 3, 5⟩ none = .offen ∧ wiederZuweisbar ⟨2027, 3, 5⟩ ⟨2028, 3, 6⟩ none = .ja ∧ wiederZuweisbar ⟨2027, 3, 5⟩ ⟨2028, 3, 6⟩ (some false) = .nein ∧
+    wiederZuweisbar ⟨2027, 3, 5⟩ ⟨2028, 3, 6⟩ (some true) = .ja ∧ wiederZuweisbar ⟨2027, 3, 5⟩ ⟨2028, 3, 5⟩ (some true) = .offen ∧ wiederZuweisbar ⟨2027, 3, 5⟩ ⟨2027, 6, 1⟩ (some true) = .offen := by decide +kernel
 
-/-- **Ein Jahr Hinterlegung:** Hinterlegt am Donnerstag, 12. November 2026. Der letzte Tag ist Freitag, 12. November 2027; am 13. November ist die Zulassung erloschen. Wer rechtzeitig abholt oder neu hinterlegt, behält sie. -/
+/-- **Ein Jahr Hinterlegung:** Hinterlegt am Donnerstag, 12. November 2026. Der letzte Tag ist Freitag, 12. November 2027; am 13. November ist die Zulassung erloschen. Wer rechtzeitig abholt, behält sie. -/
 theorem hinterlegung_ein_jahr :
-    zulassungAufrecht ⟨2026, 11, 12⟩ none ⟨2027, 11, 12⟩ = .ja ∧ zulassungAufrecht ⟨2026, 11, 12⟩ none ⟨2027, 11, 13⟩ = .nein ∧ zulassungAufrecht ⟨2026, 11, 12⟩ (some ⟨2027, 11, 12⟩) ⟨2028, 1, 1⟩ = .ja ∧
-    zulassungAufrecht ⟨2026, 11, 12⟩ (some ⟨2027, 11, 13⟩) ⟨2028, 1, 1⟩ = .nein ∧ zulassungAufrecht ⟨2026, 11, 12⟩ (some ⟨2027, 12, 1⟩) ⟨2027, 11, 12⟩ = .ja := by decide +kernel
+    zulassungAufrecht ⟨2026, 11, 12⟩ .nichts ⟨2027, 11, 12⟩ = .ja ∧ zulassungAufrecht ⟨2026, 11, 12⟩ .nichts ⟨2027, 11, 13⟩ = .nein ∧ zulassungAufrecht ⟨2026, 11, 12⟩ (.abgeholt ⟨2027, 11, 12⟩) ⟨2028, 1, 1⟩ = .ja ∧
+    zulassungAufrecht ⟨2026, 11, 12⟩ (.abgeholt ⟨2027, 11, 13⟩) ⟨2028, 1, 1⟩ = .nein ∧ zulassungAufrecht ⟨2026, 11, 12⟩ (.abgeholt ⟨2027, 12, 1⟩) ⟨2027, 11, 12⟩ = .ja := by decide +kernel
+
+/-- **Neu hinterlegt:** Dann läuft wieder ein Jahr. Wer am 12. November 2027 neu hinterlegt, muss bis Montag, 13. November 2028, abholen oder neu hinterlegen, weil der 12. ein Sonntag ist. War die neue Hinterlegung zu spät, hilft sie nicht. -/
+theorem neue_hinterlegung_neues_jahr :
+    zulassungAufrecht ⟨2026, 11, 12⟩ (.neuHinterlegt ⟨2027, 11, 12⟩) ⟨2028, 11, 13⟩ = .ja ∧ zulassungAufrecht ⟨2026, 11, 12⟩ (.neuHinterlegt ⟨2027, 11, 12⟩) ⟨2028, 11, 14⟩ = .nein ∧
+    zulassungAufrecht ⟨2026, 11, 12⟩ (.neuHinterlegt ⟨2027, 11, 13⟩) ⟨2028, 1, 1⟩ = .nein ∧ zulassungAufrecht ⟨2026, 11, 12⟩ (.neuHinterlegt ⟨2027, 12, 1⟩) ⟨2027, 11, 12⟩ = .ja := by decide +kernel
+
+/-- **Frühjahr 2020:** Endete das Jahr am 13. März 2020, war die Zulassung danach erloschen. Endete es am 16. März, ist es offen, ebenso bei der Ersatztafel. -/
+theorem hinterlegung_2020_offen :
+    zulassungAufrecht ⟨2019, 3, 13⟩ .nichts ⟨2020, 3, 14⟩ = .nein ∧ zulassungAufrecht ⟨2019, 3, 16⟩ .nichts ⟨2020, 4, 1⟩ = .offen ∧ fahrenNachVerlust .ersatztafel ⟨2020, 3, 16⟩ ⟨2020, 4, 1⟩ = some .offen ∧
+    fahrenNachVerlust .ersatztafel ⟨2020, 3, 6⟩ ⟨2020, 3, 14⟩ = some .nein ∧ fahrenNachVerlust .ersatztafel ⟨2020, 3, 7⟩ ⟨2020, 3, 15⟩ = some .offen := by decide +kernel
 
 /-- **Ende am Wochenende oder am 24. Dezember:** Aus Samstag, 9. Jänner 2027, wird Montag, 11. Jänner. Endet das Jahr am 24. Dezember 2027, ist der Montag danach offen. -/
 theorem hinterlegung_freier_tag :
-    zulassungAufrecht ⟨2026, 1, 9⟩ none ⟨2027, 1, 11⟩ = .ja ∧ zulassungAufrecht ⟨2026, 1, 9⟩ none ⟨2027, 1, 12⟩ = .nein ∧
-    zulassungAufrecht ⟨2026, 12, 24⟩ none ⟨2027, 12, 24⟩ = .ja ∧ zulassungAufrecht ⟨2026, 12, 24⟩ none ⟨2027, 12, 27⟩ = .offen := by decide +kernel
+    zulassungAufrecht ⟨2026, 1, 9⟩ .nichts ⟨2027, 1, 11⟩ = .ja ∧ zulassungAufrecht ⟨2026, 1, 9⟩ .nichts ⟨2027, 1, 12⟩ = .nein ∧
+    zulassungAufrecht ⟨2026, 12, 24⟩ .nichts ⟨2027, 12, 24⟩ = .ja ∧ zulassungAufrecht ⟨2026, 12, 24⟩ .nichts ⟨2027, 12, 27⟩ = .offen := by decide +kernel
 
-/-- **Versicherung:** Eine neue Bestätigung braucht man bei der Abholung nur nach einem Widerruf. -/
-theorem abholung_versicherung : neueBestaetigungNoetig true = true ∧ neueBestaetigungNoetig false = false := by decide
+/-- **Versicherung:** Eine neue Bestätigung braucht man bei der Abholung nur nach einem Widerruf. Bis 31. März 2017 brauchte man sie immer. -/
+theorem abholung_versicherung :
+    neueBestaetigungNoetig ⟨2027, 3, 1⟩ true = true ∧ neueBestaetigungNoetig ⟨2027, 3, 1⟩ false = false ∧ neueBestaetigungNoetig ⟨2017, 4, 1⟩ false = false ∧ neueBestaetigungNoetig ⟨2017, 3, 31⟩ false = true := by decide
 
 end AustrianLawLean.KFG.Kennzeichentafeln

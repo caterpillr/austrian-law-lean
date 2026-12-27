@@ -1,11 +1,13 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.KFG.Fristenhemmung
 
 /-!
 # Überstellungsfahrten und grüne Kennzeichen (§ 46, § 49 Abs 1 KFG)
 
 Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung am 27. Dezember 2026. § 46 (`NOR40251904`), § 49 (`NOR40277030`). Die Kosten rechnet `KFG.Zulassungskosten`.
 
+* **Seit wann:** Die Regeln über Unterlagen, Gutachten und die Einfuhr gelten seit 6. November 2023 (§ 135 Abs 43 Z 3). Für frühere Anträge gibt das Modell kein Ergebnis.
 * **Wozu:** ein nicht zugelassenes Fahrzeug an einen anderen Ort bringen, höchstens drei Wochen lang. Das geht auch für Privatpersonen.
 * **Wo:** bei der Zulassungsstelle am Ort des Aufenthalts.
 * **Aus dem Ausland nach Österreich** gibt es das Überstellungskennzeichen nur für Betriebe mit einem Zertifikat der Zollbehörde. Wer privat ein Auto im Ausland kauft, bekommt es dafür nicht.
@@ -19,6 +21,7 @@ Gesucht am 27. Dezember 2026 (Norm `KFG 1967 §46` beim VwGH, OGH und VfGH, nur 
 
 ## Zweifel
 
+* **Nicht eingetragene Fahrzeuge (§ 46 Abs 1a):** Nach Satz 1 ist die Bewilligung „nur zulässig“, wenn das Fahrzeug eingetragen ist. Satz 2 lässt ohne Eintragung ein Gutachten genügen. Das Modell folgt Satz 2. Die Regierungsvorlage (1954 der Beilagen, XXVII. GP, zu Z 24) sagt das auch: »Ein solches Gutachten kann auch eine fehlende Eintragung in die Genehmigungsdatenbank oder in die Zulassungsevidenz ersetzen.«
 * **Neufahrzeug:** Das Gesetz verlangt immer den Kaufvertrag. Was als „Neufahrzeug“ gilt, sagt § 46 nicht; die Angabe ist eine Eingabe.
 * **Tag der Rückgabe:** Ob sich das Jahr für die Kaution verlängert, wenn es an einem freien Tag endet, ist nicht geregelt. Das Modell verlängert nicht. Geben Sie die Tafeln früher zurück.
 
@@ -107,9 +110,9 @@ def unterlagen (s : Strecke) (f : Fahrzeug) : List Unterlage :=
   (if f.tafelnVerloren && s != .ausDemAusland then [.verlustanzeige] else []) ++
   (if !f.zugelassen || f.wechselkennzeichen then [.versicherungsbestaetigung] else [])
 
-/-- § 46 Abs 1 bis 2: Ist die Bewilligung zu erteilen? `noetig`: Der Antragsteller macht die Überstellung oder den Verlust der Tafeln glaubhaft. -/
-def bewilligen (s : Strecke) (f : Fahrzeug) (noetig : Bool) (vorgelegt : List Unterlage) : Bool :=
-  moeglich f && noetig && (unterlagen s f).all vorgelegt.contains
+/-- § 46 Abs 1 bis 2: Ist die Bewilligung zu erteilen? `noetig`: Der Antragsteller macht glaubhaft, dass er das Fahrzeug an einen anderen Ort bringen muss oder die Tafeln verloren hat. `none`: Antrag vor dem 6. November 2023, damals galten andere Regeln. -/
+def bewilligen (s : Strecke) (f : Fahrzeug) (noetig : Bool) (vorgelegt : List Unterlage) (antrag : Datum) : Option Bool :=
+  if Datum.lt antrag ⟨2023, 11, 6⟩ then none else some (moeglich f && noetig && (unterlagen s f).all vorgelegt.contains)
 
 /-- § 46 Abs 2 Satz 4: Für wie viele Tage die Bewilligung gilt: so lange wie beantragt, höchstens drei Wochen.
     * @key 10011384/p46/abs2/satz4 -/
@@ -118,7 +121,8 @@ def dauerTage (beantragt : Nat) : Nat := min beantragt 21
 /-- § 49 Abs 1 Satz 5 und 6: Gibt es die Sicherstellung zurück? Ja, wenn die Tafel binnen eines Jahres nach der Ausgabe zurück ist, bei der Stelle, die sie ausgegeben hat.
     * @key 10011384/p49/abs1/satz5
     * @key 10011384/p49/abs1/satz6 -/
-def kautionZurueck (ausgegeben zurueck : Datum) (gleicheStelle : Bool) : Bool := gleicheStelle && Datum.le zurueck (ausgegeben.plusJahre 1)
+def kautionZurueck (ausgegeben zurueck : Datum) (gleicheStelle : Bool) : Grundlagen.Wertung.Wertung :=
+  if !gleicheStelle then .nein else Fristenhemmung.mitHemmung ausgegeben (ausgegeben.plusJahre 1) zurueck (if Datum.le zurueck (ausgegeben.plusJahre 1) then .ja else .nein)
 
 /-! ### Sätze -/
 
@@ -126,8 +130,12 @@ def kautionZurueck (ausgegeben zurueck : Datum) (gleicheStelle : Bool) : Bool :=
 def gebrauchtwagen : Fahrzeug := ⟨false, true, false, false, false, false⟩
 
 /-- **Einfuhr:** Ohne Zertifikat der Zollbehörde gibt es für die Fahrt aus dem Ausland nach Österreich keine Bewilligung, egal um welches Fahrzeug es geht. -/
-theorem einfuhr_nur_mit_zollzertifikat (f : Fahrzeug) (n : Bool) (v : List Unterlage) (h : bewilligen .ausDemAusland f n v = true) : v.contains .zollzertifikat = true := by
-  simp only [bewilligen, unterlagen, Bool.and_eq_true, reduceIte, List.all_append, List.all_cons] at h
+theorem einfuhr_nur_mit_zollzertifikat (f : Fahrzeug) (n : Bool) (v : List Unterlage) (d : Datum) (h : bewilligen .ausDemAusland f n v d = some true) : v.contains .zollzertifikat = true := by
+  unfold bewilligen at h
+  split at h
+  · cases h
+  replace h := Option.some.inj h
+  simp only [ unterlagen, Bool.and_eq_true, reduceIte, List.all_append, List.all_cons] at h
   exact h.2.1.1.1.1.1
 
 /-- **Unterlagen:** Ein abgemeldeter Gebrauchtwagen braucht nur die Versicherungsbestätigung. Ist das Pickerl abgelaufen oder das Auto nicht in der Datenbank, kommt ein Gutachten dazu, beim Neuwagen der Kaufvertrag. -/
@@ -141,19 +149,20 @@ theorem ueberstellung_unterlagen :
 
 /-- **Gestohlene Tafeln:** Bei einem zugelassenen Auto genügt die Anzeige bei der Polizei, auch bei abgelaufenem Pickerl. Eine neue Versicherungsbestätigung braucht nur das Wechselkennzeichen. -/
 theorem ueberstellung_gestohlene_tafeln :
-    unterlagen .imInland ⟨false, true, true, false, true, true⟩ = [.verlustanzeige] ∧ bewilligen .imInland ⟨false, true, true, false, true, true⟩ true [.verlustanzeige] = true ∧
+    unterlagen .imInland ⟨false, true, true, false, true, true⟩ = [.verlustanzeige] ∧ bewilligen .imInland ⟨false, true, true, false, true, true⟩ true [.verlustanzeige] ⟨2027, 3, 1⟩ = some true ∧
     unterlagen .imInland ⟨false, true, true, true, false, false⟩ = [.versicherungsbestaetigung] := by decide
 
 /-- **Bewilligung:** nur mit allen Unterlagen und einem glaubhaften Grund. Ein zugelassenes Auto mit seinen Tafeln braucht und bekommt keine. -/
 theorem ueberstellung_bewilligung :
-    bewilligen .imInland gebrauchtwagen true [.versicherungsbestaetigung] = true ∧ bewilligen .imInland gebrauchtwagen true [] = false ∧ bewilligen .imInland gebrauchtwagen false [.versicherungsbestaetigung] = false ∧
-    bewilligen .imInland ⟨false, true, true, false, false, false⟩ true [.versicherungsbestaetigung] = false ∧ bewilligen .imInland ⟨false, true, true, true, false, false⟩ true [.versicherungsbestaetigung] = true := by decide
+    bewilligen .imInland gebrauchtwagen true [.versicherungsbestaetigung] ⟨2023, 11, 6⟩ = some true ∧ bewilligen .imInland gebrauchtwagen true [.versicherungsbestaetigung] ⟨2023, 11, 5⟩ = none ∧
+    bewilligen .imInland gebrauchtwagen true [] ⟨2027, 3, 1⟩ = some false ∧ bewilligen .imInland gebrauchtwagen false [.versicherungsbestaetigung] ⟨2027, 3, 1⟩ = some false ∧
+    bewilligen .imInland ⟨false, true, true, false, false, false⟩ true [.versicherungsbestaetigung] ⟨2027, 3, 1⟩ = some false ∧ bewilligen .imInland ⟨false, true, true, true, false, false⟩ true [.versicherungsbestaetigung] ⟨2027, 3, 1⟩ = some true := by decide
 
 /-- **Höchstens drei Wochen**, auch wenn mehr beantragt ist. -/
 theorem ueberstellung_hoechstens_drei_wochen (n : Nat) : dauerTage n ≤ 21 ∧ (n ≤ 21 → dauerTage n = n) := by unfold dauerTage; omega
 
 /-- **Kaution:** Tafeln vom 15. April 2027 müssen bis 15. April 2028 zurück sein, und zwar dort, wo es sie gab. -/
 theorem kaution_ein_jahr :
-    kautionZurueck ⟨2027, 4, 15⟩ ⟨2028, 4, 15⟩ true = true ∧ kautionZurueck ⟨2027, 4, 15⟩ ⟨2028, 4, 16⟩ true = false ∧ kautionZurueck ⟨2027, 4, 15⟩ ⟨2027, 4, 20⟩ false = false := by decide +kernel
+    kautionZurueck ⟨2027, 4, 15⟩ ⟨2028, 4, 15⟩ true = .ja ∧ kautionZurueck ⟨2027, 4, 15⟩ ⟨2028, 4, 16⟩ true = .nein ∧ kautionZurueck ⟨2027, 4, 15⟩ ⟨2027, 4, 20⟩ false = .nein ∧ kautionZurueck ⟨2019, 4, 15⟩ ⟨2020, 5, 4⟩ true = .offen ∧ kautionZurueck ⟨2019, 3, 13⟩ ⟨2020, 3, 14⟩ true = .nein := by decide +kernel
 
 end AustrianLawLean.KFG.Ueberstellung

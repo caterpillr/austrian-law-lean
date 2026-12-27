@@ -108,7 +108,7 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
 
 * **Auto und Kennzeichen:** Verkaufen Sie Ihr Auto, müssen Sie es spätestens am Tag der Übergabe abmelden
   ([§ 43 KFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277026/NOR40277026.html), [Modell](AustrianLawLean/KFG/Abmeldung.lean)). Sind die Kennzeichentafeln weg, dürfen Sie
-  mit einer Ersatztafel, die der echten möglichst gleicht, höchstens eine Woche ab dem Verlust fahren. Rechnen Sie den Tag des Verlusts mit
+  mit einer Ersatztafel, die der echten möglichst gleicht, höchstens eine Woche ab dem Verlust fahren. Den Verlust müssen Sie sofort anzeigen. Rechnen Sie den Tag des Verlusts mit
   ([§ 51](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40089384/NOR40089384.html), [Modell](AustrianLawLean/KFG/Kennzeichentafeln.lean)). Die Zulassungsstelle muss einen
   Antrag binnen einer Woche erledigen, sonst können Sie sich an die Behörde wenden
   ([§ 40b](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277023/NOR40277023.html), [Modell](AustrianLawLean/KFG/Zulassungsstelle.lean)).

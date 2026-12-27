@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.KFG.Fristenhemmung
 
 /-!
 # Zulassungsschein verloren, beschädigt, zweite Karte, Motortausch (§§ 41, 41a, 42 Abs 2 und 3 KFG)
@@ -7,7 +8,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung am 27. Dezember 2026. § 41 (`NOR40277024`), § 41a (`NOR40277025`), § 42 (`NOR40217682`).
 
 * **Verloren oder unlesbar:** Der Zulassungsbesitzer muss unverzüglich einen neuen Zulassungsschein beantragen. Der alte gilt dann nicht mehr.
-* **Scheckkarte:** Bis sie zugestellt ist, gilt eine Ausfertigung aus Papier, längstens acht Wochen. Gibt es mehrere Karten, gilt nur die mit der höchsten Seriennummer.
+* **Scheckkarte:** Bis sie zugestellt ist, gilt eine Ausfertigung aus Papier, längstens acht Wochen. Kommt nach einem Ersatz oder durch eine doppelte Zustellung eine weitere Karte dazu, gilt nur die mit der höchsten Seriennummer. Eine beantragte zweite Ausfertigung bleibt daneben gültig.
 * **Zwei Ausfertigungen** gibt es auf Antrag. Nimmt die Polizei den Zulassungsschein ab, darf man die zweite nicht verwenden.
 * **Anderer Motor derselben Type:** anzeigen, wenn die Motornummer im Zulassungsschein steht.
 
@@ -103,15 +104,15 @@ def alterSchein (neuerAusgestellt : Bool) : Umgang := if neuerAusgestellt then .
     * @key 10011384/p41/abs3/satz3 -/
 def zweiteAusfertigung (ersteAbgenommen : Bool) : Umgang := if ersteAbgenommen then .abliefern else .behalten
 
-/-- § 41 Abs 4 Satz 6: Welche von mehreren Karten gilt? Die mit der höchsten Seriennummer; `none`, wenn es keine Karte gibt.
+/-- § 41 Abs 4 Satz 6: Welche Karte gilt nach einem Ersatz oder einer mehrfachen Zustellung? Die mit der höchsten Seriennummer; `none`, wenn es keine Karte gibt. Für die beantragte zweite Ausfertigung (Abs 3) gilt das nicht.
     * @key 10011384/p41/abs4/satz6 -/
 def gueltigeKarte (seriennummern : List Nat) : Option Nat := seriennummern.max?
 
-/-- § 41a Abs 1: Gilt die Papierausfertigung am Tag `heute`? `zugestellt`: Tag, an dem die Scheckkarte zugestellt wurde.
+/-- § 41a Abs 1: Gilt die Papierausfertigung am Tag `heute`? `zugestellt`: Tag, an dem die Scheckkarte zugestellt wurde. Die acht Wochen begrenzen die Geltung eines Dokuments und verschieben sich an freien Tagen nicht.
     * @key 10011384/p41a/abs1/satz3 -/
 def papierausfertigungGilt (ausgestellt : Datum) (zugestellt : Option Datum) (heute : Datum) : Wertung :=
   let ende := ausgestellt.plusTage 56
-  let frist : Wertung := if Datum.lt heute ende then .ja else if heute = ende then .offen else .nein
+  let frist : Wertung := Fristenhemmung.mitHemmung ausgestellt ende heute (if Datum.lt heute ende then .ja else if heute = ende then .offen else .nein)
   if Datum.lt heute ausgestellt then .nein else match zugestellt with
     | none => frist
     | some z => if Datum.lt heute z then frist else if heute = z then frist.und .offen else .nein
@@ -157,13 +158,16 @@ theorem schein_neu_beantragen :
 /-- **Alter Schein wieder da:** Er gilt nicht mehr und ist abzuliefern. Dasselbe gilt für die zweite Ausfertigung, wenn die erste abgenommen wurde. -/
 theorem alter_schein_abliefern : alterSchein true = .abliefern ∧ alterSchein false = .behalten ∧ zweiteAusfertigung true = .abliefern ∧ zweiteAusfertigung false = .behalten := by decide
 
-/-- **Mehrere Karten:** Nur die neueste gilt. -/
+/-- **Ersatz oder doppelte Zustellung:** Nur die neueste Karte gilt. -/
 theorem hoechste_seriennummer_gilt : gueltigeKarte [1204, 1318, 1277] = some 1318 ∧ gueltigeKarte [] = none := by decide
 
 /-- **Papier statt Karte:** Ausgestellt am 1. März 2027. Es gilt bis 25. April sicher, am 26. April ist es offen, danach nicht mehr. -/
 theorem papier_hoechstens_acht_wochen :
     papierausfertigungGilt ⟨2027, 3, 1⟩ none ⟨2027, 3, 1⟩ = .ja ∧ papierausfertigungGilt ⟨2027, 3, 1⟩ none ⟨2027, 4, 25⟩ = .ja ∧ papierausfertigungGilt ⟨2027, 3, 1⟩ none ⟨2027, 4, 26⟩ = .offen ∧
     papierausfertigungGilt ⟨2027, 3, 1⟩ none ⟨2027, 4, 27⟩ = .nein ∧ papierausfertigungGilt ⟨2027, 3, 1⟩ none ⟨2027, 2, 28⟩ = .nein := by decide +kernel
+
+/-- **Frühjahr 2020:** Lief das Papier Ende März 2020 ab, ist offen, ob es länger galt. -/
+theorem papier_2020_offen : papierausfertigungGilt ⟨2020, 2, 1⟩ none ⟨2020, 4, 15⟩ = .offen ∧ papierausfertigungGilt ⟨2020, 1, 1⟩ none ⟨2020, 4, 15⟩ = .nein := by decide +kernel
 
 /-- **Karte zugestellt:** Ab dem nächsten Tag gilt das Papier nicht mehr. Eine späte Zustellung verlängert die acht Wochen nicht. -/
 theorem papier_endet_mit_karte :

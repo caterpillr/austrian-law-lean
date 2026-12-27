@@ -3398,6 +3398,7 @@ import AustrianLawLean.KDDG.Strafen
 import AustrianLawLean.KDDG.StrafenAllaussagen
 import AustrianLawLean.KFG.Abmeldung
 import AustrianLawLean.KFG.Begutachtung
+import AustrianLawLean.KFG.Fristenhemmung
 import AustrianLawLean.KFG.Kennzeichen
 import AustrianLawLean.KFG.Kennzeichentafeln
 import AustrianLawLean.KFG.Kindersitz

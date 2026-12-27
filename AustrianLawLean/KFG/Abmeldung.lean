@@ -10,6 +10,7 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 * **Wer?** Der Zulassungsbesitzer; mehrere nur gemeinsam. Der Käufer eines Gebrauchtwagens kann das Auto des Verkäufers nicht abmelden.
 * **Wann?** Spätestens zugleich mit dem Anlass, etwa dem Verkauf oder dem Umzug zu einer anderen Behörde.
 * **Verschrottung:** Bei Pkw, Klein-Lkw und dreirädrigen Kraftfahrzeugen braucht man einen Verwertungsnachweis.
+* **Seit wann:** § 44a (Aussetzung) gilt seit 20. Mai 2018. § 44 in der heutigen Fassung gilt seit 1. Juli 2026; Abs 3 bis 5 lauteten davor in den gerechneten Teilen gleich (verglichen am 1. Jänner 2023 und am 30. Juni 2026).
 * **Aufhebung durch die Behörde:** Sie wirkt ab der Vollstreckbarkeit. Bei Verkehrsunsicherheit und fehlender Versicherung ist das sofort nach der Zustellung.
 
 ## Rechtsprechung
@@ -22,7 +23,7 @@ Gesucht am 27. Dezember 2026 (Normen `KFG 1967 §43` und `§44a`, nur Rechtssät
 * **VwGH 85/11/0290, 9. 4. 1986** (`ECLI:AT:VWGH:1986:1985110290.X01`): Das Kennzeichen wird nach einer Abmeldung freigehalten, nicht nach einer Aufhebung.
 * **VwGH 2001/02/0029, 11. 5. 2004** (`ECLI:AT:VWGH:2004:2001020029.X01` und `X02`): Die Aufhebung wirkt ab der Vollstreckbarkeit, in den Fällen des § 44 Abs 3 sofort. Der Bescheid muss zugestellt sein.
 * **OGH 7 Ob 22/73, 25. 4. 1973** (RS0065469): Die Abmeldung beendet den Haftpflichtvertrag grundsätzlich nicht.
-* **OGH 11 Os 142/87, 2. 12. 1987** (RS0065867): Wer nach der Abmeldung durch den Verkäufer die Tafeln als gestohlen anzeigt, um weiterzufahren, macht sich strafbar (§ 298 StGB).
+* **OGH 11 Os 142/87, 2. 12. 1987** (RS0065867): Wer nach der Abmeldung durch den Verkäufer die Tafeln als gestohlen anzeigt, um weiterzufahren, und dabei weiß, dass der Verkäufer sie abgenommen und abgegeben hat, macht sich strafbar (§ 298 StGB).
 
 ## Zweifel
 
@@ -135,7 +136,7 @@ inductive Ende where
   | aufhebung
   deriving DecidableEq, Repr
 
-/-- § 43 Abs 3: Wird das alte Kennzeichen auf Antrag zwölf Monate freigehalten? Bis wann, rechnet `KFG.Zulassung.freihaltungEnde`.
+/-- § 43 Abs 3: Wird das alte Kennzeichen auf Antrag freigehalten? Seit 1. Mai 2023 zwölf Monate, davor sechs. Bis wann nach heutigem Recht, rechnet `KFG.Zulassung.freihaltungEnde`.
     * @key 10011384/p43/abs3 -/
 def kennzeichenFreihalten (e : Ende) (antrag : Bool) : Bool := antrag && e != .aufhebung
 
@@ -143,9 +144,9 @@ def kennzeichenFreihalten (e : Ende) (antrag : Bool) : Bool := antrag && e != .a
     * @key 10011384/p43/abs8 -/
 def umgruendungNeuAnmelden (gleicheBehoerde : Bool) : Wertung := if gleicheBehoerde then .nein else .offen
 
-/-- § 37 Abs 3 Satz 2: Darf das Fahrzeug nach dem Umzug zu einer anderen Behörde wieder zugelassen werden? Erst wenn der alte Schein und die alten Tafeln abgeliefert sind.
+/-- § 37 Abs 3 Satz 2: Darf das Fahrzeug nach dem Umzug zu einer anderen Behörde wieder zugelassen werden? Sicher nicht, bevor der alte Schein und die alten Tafeln abgeliefert sind. Sonst `offen`: Die Zulassung hat weitere Voraussetzungen, und verlorene Tafeln nennt Satz 2 nicht.
     * @key 10011384/p37/abs3/satz2 -/
-def nachUmzugZulassbar (schein tafeln : Bool) : Bool := schein && tafeln
+def nachUmzugZulassbar (schein tafeln : Verbleib) : Wertung := if schein = .nichtAbgeliefert ∨ tafeln = .nichtAbgeliefert then .nein else .offen
 
 /-! ### Aufhebung und Aussetzung (§§ 44, 44a) -/
 
@@ -162,9 +163,10 @@ def aufgehobenAb (g : Zulassung.Grund) (zugestellt vollstreckbar : Option Datum)
 def tafelnAbliefern (aufgehobenSeit : Option Datum) (zeitablauf : Bool) (heute : Datum) : Bool :=
   zeitablauf || (match aufgehobenSeit with | some d => Datum.le d heute | none => false)
 
-/-- § 44a Abs 1: Darf die Behörde die Zulassung aussetzen, weil bei der Begutachtung Mängel mit Gefahr im Verzug gemeldet wurden? Sie kann, muss aber nicht.
+/-- § 44a Abs 1: Darf die Behörde die Zulassung aussetzen, weil bei der Begutachtung Mängel mit Gefahr im Verzug gemeldet wurden? Sie kann, muss aber nicht. `none`: vor dem 20. Mai 2018.
     * @key 10011384/p44a/abs1 -/
-def aussetzung (gefahrGemeldet : Bool) : Wertung := if gefahrGemeldet then .offen else .nein
+def aussetzung (gefahrGemeldet : Bool) (heute : Datum) : Option Wertung :=
+  if Datum.lt heute ⟨2018, 5, 20⟩ then none else some (if gefahrGemeldet then .offen else .nein)
 
 /-- § 44a Abs 2: Sind Schein und Tafeln wieder auszufolgen?
     * @key 10011384/p44a/abs2 -/
@@ -221,7 +223,7 @@ theorem kennzeichen_nicht_nach_aufhebung :
 /-- **Neue Zulassung:** Eine angeordnete Überprüfung entfällt durch die Abmeldung nicht. Nach dem Umzug müssen zuerst Schein und Tafeln zurück. -/
 theorem neue_zulassung_huerden :
     ueberpruefungBeiNeuzulassung true true = true ∧ ueberpruefungBeiNeuzulassung false true = false ∧ ueberpruefungBeiNeuzulassung true false = false ∧
-    nachUmzugZulassbar true true = true ∧ nachUmzugZulassbar true false = false ∧ nachUmzugZulassbar false true = false ∧
+    nachUmzugZulassbar .abgeliefert .abgeliefert = .offen ∧ nachUmzugZulassbar .abgeliefert .verlustGlaubhaft = .offen ∧ nachUmzugZulassbar .abgeliefert .nichtAbgeliefert = .nein ∧ nachUmzugZulassbar .nichtAbgeliefert .abgeliefert = .nein ∧
     umgruendungNeuAnmelden true = .nein ∧ umgruendungNeuAnmelden false = .offen := by decide
 
 /-- **Aufhebung:** Bescheid zugestellt am 1. März 2027, vollstreckbar am 30. März. Bei einem verkehrsunsicheren oder nicht versicherten Auto wirkt sie ab dem 1. März, bei missachteten Auflagen ab dem 30. März. Ohne Zustellung wirkt sie nie. -/
@@ -237,8 +239,8 @@ theorem tafeln_abliefern_ab :
     tafelnAbliefern (some ⟨2027, 3, 30⟩) false ⟨2027, 3, 30⟩ = true ∧ tafelnAbliefern (some ⟨2027, 3, 30⟩) false ⟨2027, 3, 29⟩ = false ∧ tafelnAbliefern none false ⟨2027, 3, 30⟩ = false ∧ tafelnAbliefern none true ⟨2027, 3, 30⟩ = true := by decide
 
 /-- **Gefahr im Verzug beim Pickerl:** Die Behörde kann die Tafeln abnehmen. Zurück gibt es sie mit behobenen Mängeln und positivem Gutachten. -/
-theorem aussetzung_beispiele :
-    aussetzung true = .offen ∧ aussetzung false = .nein ∧ aussetzungBeenden true true = true ∧ aussetzungBeenden true false = false ∧ aussetzungBeenden false true = false := by decide
+theorem aussetzung_gefahr_im_verzug :
+    aussetzung true ⟨2018, 5, 20⟩ = some .offen ∧ aussetzung false ⟨2027, 3, 1⟩ = some .nein ∧ aussetzung true ⟨2018, 5, 19⟩ = none ∧ aussetzungBeenden true true = true ∧ aussetzungBeenden true false = false ∧ aussetzungBeenden false true = false := by decide
 
 /-- **Typenschein verloren:** Die Zulassungsstelle macht das Duplikat, wenn alle Daten gespeichert sind und nichts dagegenspricht, sonst der Aussteller. -/
 theorem duplikat_beispiele :

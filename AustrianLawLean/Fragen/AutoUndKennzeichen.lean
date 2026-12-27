@@ -1,6 +1,7 @@
 import AustrianLawLean.KFG.Probefahrten
 import AustrianLawLean.KFG.Ueberstellung
 import AustrianLawLean.KFG.Kennzeichentafeln
+import AustrianLawLean.KFG.Meldungen
 import AustrianLawLean.KFG.Zulassungsevidenz
 import AustrianLawLean.KFG.Zulassungsschein
 import AustrianLawLean.KFG.Abmeldung
@@ -35,7 +36,7 @@ theorem frage_verkauft_naechster_tag_abmelden :
 
 open Abmeldung in
 /-- **Frage:** Ich lasse mein Auto in Österreich verschrotten. Brauche ich zum Abmelden einen Verwertungsnachweis?
-    **Antwort:** Ja, bei einem Pkw, einem Lkw bis 3,5 Tonnen und einem dreirädrigen Kraftfahrzeug (§ 43 Abs 1a KFG). Für ein Motorrad brauchen Sie ihn nicht. Auch wenn Sie das Auto nur verkaufen, ist keiner nötig. -/
+    **Antwort:** Ja, bei einem Pkw, einem Lkw bis 3,5 Tonnen und einem dreirädrigen Kraftfahrzeug (§ 43 Abs 1a KFG). Für ein Motorrad, auch mit drei Rädern, brauchen Sie ihn nicht. Auch wenn Sie das Auto nur verkaufen, ist keiner nötig. -/
 theorem frage_verschrotten_nachweis :
     verwertungsnachweisNoetig .m1 true = true ∧ verwertungsnachweisNoetig .n1 true = true ∧ verwertungsnachweisNoetig .dreiraedrig true = true ∧ verwertungsnachweisNoetig .andere true = false ∧ verwertungsnachweisNoetig .m1 false = false := by decide
 
@@ -47,17 +48,17 @@ theorem frage_typenschein_verloren :
 
 open Kennzeichentafeln in
 /-- **Frage:** Mir wurden am 5. März 2027 in Österreich die Kennzeichentafeln gestohlen. Darf ich weiterfahren?
-    **Antwort:** Ja, aber nur mit einer Ersatztafel, die der echten möglichst gleicht, und nur eine Woche lang (§ 51 Abs 3 KFG). Sicher erlaubt ist das bis 11. März. Beim 12. März ist nicht sicher, ob er noch zählt, danach ist es verboten. Ohne Tafel oder mit einem Zettel hinter der Scheibe dürfen Sie gar nicht fahren. -/
+    **Antwort:** Ja, aber nur mit einer Ersatztafel, die der echten möglichst gleicht, und nur eine Woche lang (§ 51 Abs 3 KFG). Zeigen Sie den Diebstahl sofort bei der Polizei an. Sicher erlaubt ist das bis 11. März. Beim 12. März ist nicht sicher, ob er noch zählt, danach ist es verboten. Ohne Tafel oder mit einem Zettel hinter der Scheibe dürfen Sie gar nicht fahren. -/
 theorem frage_tafeln_gestohlen :
     fahrenNachVerlust .ersatztafel ⟨2027, 3, 5⟩ ⟨2027, 3, 11⟩ = some .ja ∧ fahrenNachVerlust .ersatztafel ⟨2027, 3, 5⟩ ⟨2027, 3, 12⟩ = some .offen ∧ fahrenNachVerlust .ersatztafel ⟨2027, 3, 5⟩ ⟨2027, 3, 13⟩ = some .nein ∧
-    fahrenNachVerlust .nichts ⟨2027, 3, 5⟩ ⟨2027, 3, 5⟩ = some .nein ∧ fahrenNachVerlust .zettel ⟨2027, 3, 5⟩ ⟨2027, 3, 5⟩ = some .nein := by decide +kernel
+    fahrenNachVerlust .nichts ⟨2027, 3, 5⟩ ⟨2027, 3, 5⟩ = some .nein ∧ fahrenNachVerlust .zettel ⟨2027, 3, 5⟩ ⟨2027, 3, 5⟩ = some .nein ∧ Meldungen.verlustFrist = .unverzueglich := by decide +kernel
 
 open Kennzeichentafeln in
 /-- **Frage:** Ich habe am 12. November 2026 in Österreich meine Kennzeichentafeln hinterlegt. Muss ich sie irgendwann wieder abholen?
-    **Antwort:** Ja, wenn Sie die Zulassung behalten wollen: spätestens am 12. November 2027 (§ 52 Abs 1 KFG). Sie können sie bis dahin auch neu hinterlegen. Tun Sie nichts, ist die Zulassung ab 13. November erloschen. Eine neue Versicherungsbestätigung brauchen Sie beim Abholen nur, wenn die alte widerrufen wurde. -/
+    **Antwort:** Ja, wenn Sie die Zulassung behalten wollen: spätestens am 12. November 2027 (§ 52 Abs 1 KFG). Sie können sie bis dahin auch neu hinterlegen, dann läuft wieder ein Jahr. Tun Sie nichts, ist die Zulassung ab 13. November erloschen. Eine neue Versicherungsbestätigung brauchen Sie beim Abholen nur, wenn die alte widerrufen wurde. So lesen wir das Gesetz, sein Wortlaut ist unklar. -/
 theorem frage_tafeln_hinterlegt :
-    zulassungAufrecht ⟨2026, 11, 12⟩ (some ⟨2027, 11, 12⟩) ⟨2027, 11, 13⟩ = .ja ∧ zulassungAufrecht ⟨2026, 11, 12⟩ none ⟨2027, 11, 12⟩ = .ja ∧ zulassungAufrecht ⟨2026, 11, 12⟩ none ⟨2027, 11, 13⟩ = .nein ∧
-    neueBestaetigungNoetig true = true ∧ neueBestaetigungNoetig false = false := by decide +kernel
+    zulassungAufrecht ⟨2026, 11, 12⟩ (.abgeholt ⟨2027, 11, 12⟩) ⟨2027, 11, 13⟩ = .ja ∧ zulassungAufrecht ⟨2026, 11, 12⟩ (.neuHinterlegt ⟨2027, 11, 12⟩) ⟨2028, 11, 13⟩ = .ja ∧ zulassungAufrecht ⟨2026, 11, 12⟩ (.neuHinterlegt ⟨2027, 11, 12⟩) ⟨2028, 11, 14⟩ = .nein ∧ zulassungAufrecht ⟨2026, 11, 12⟩ .nichts ⟨2027, 11, 12⟩ = .ja ∧ zulassungAufrecht ⟨2026, 11, 12⟩ .nichts ⟨2027, 11, 13⟩ = .nein ∧
+    neueBestaetigungNoetig ⟨2027, 11, 12⟩ true = true ∧ neueBestaetigungNoetig ⟨2027, 11, 12⟩ false = false := by decide +kernel
 
 open Kennzeichentafeln in
 /-- **Frage:** Mein Fahrradträger verdeckt das hintere Kennzeichen. Muss ich in Österreich etwas tun?
@@ -67,8 +68,8 @@ theorem frage_fahrradtraeger_kennzeichen :
 
 open Kennzeichentafeln in
 /-- **Frage:** Darf ich in Österreich eine Folie über mein Kennzeichen kleben?
-    **Antwort:** Nein, wenn die Folie das Kennzeichen verdecken oder unlesbar machen kann, etwa weil sie spiegelt (§ 50 Abs 1 KFG). Es genügt, dass sie das kann. Auch die Tafel selbst dürfen Sie nicht bekleben oder zuschneiden. Steht nicht fest, ob die Folie das Lesen stören kann, ist die Antwort offen. -/
-theorem frage_folie_auf_kennzeichen : verboten50 .vorrichtungKannVerdecken = .ja ∧ verboten50 .tafelAendern = .ja ∧ verboten50 .folieWirkungUngeklaert = .offen := by decide
+    **Antwort:** Nein. Auf die Tafel dürfen Sie nichts kleben, und zuschneiden dürfen Sie sie auch nicht (§ 50 Abs 1 KFG). Auch eine Abdeckung davor ist verboten, wenn sie das Lesen stören kann, etwa weil sie spiegelt. Es genügt, dass sie das kann. -/
+theorem frage_folie_auf_kennzeichen : verboten50 .vorrichtungKannVerdecken = .ja ∧ verboten50 .tafelAendern = .ja := by decide
 
 open Zulassungsevidenz in
 /-- **Frage:** Ein fremdes Auto steht in Österreich auf meinem Parkplatz. Sagt mir die Behörde, wem es gehört?
@@ -79,31 +80,33 @@ theorem frage_halter_auf_parkplatz :
 
 open Probefahrten in
 /-- **Frage:** Ein Händler in Österreich gibt mir ein Auto für eine Probefahrt übers Wochenende mit. Ist das erlaubt?
-    **Antwort:** Ja, für höchstens 72 Stunden und bei einem Auto bis 3 500 kg (§ 45 Abs 1 KFG). Für schwerere Fahrzeuge ist es nicht geklärt. Der Händler muss Ihnen eine Bescheinigung über Beginn und Ende mitgeben. Parken Sie das Auto auf der Straße, muss sie gut sichtbar hinter der Windschutzscheibe liegen. -/
+    **Antwort:** Ja. Hat das Auto Probekennzeichen, darf er es Ihnen höchstens 72 Stunden überlassen, wenn es bis 3 500 kg wiegt (§ 45 Abs 1 KFG). Für schwerere Fahrzeuge ist es nicht geklärt. Der Händler muss Ihnen eine Bescheinigung über Beginn und Ende mitgeben. Parken Sie das Auto auf der Straße, muss sie gut sichtbar hinter der Windschutzscheibe liegen. -/
 theorem frage_probefahrt_wochenende :
     probekennzeichenErlaubt true true (.kaufinteressent 1900 72) .ja = .ja ∧ probekennzeichenErlaubt true true (.kaufinteressent 1900 73) .ja = .nein ∧ probekennzeichenErlaubt true true (.kaufinteressent 5000 48) .ja = .offen ∧
     bescheinigung false false true true = [.beginnUndEnde] ∧ beimParken true true true = some .hinterWindschutzscheibe := by decide
 
 open Probefahrten in
 /-- **Frage:** Bekomme ich in Österreich als Privatperson ein blaues Probekennzeichen, um mein abgemeldetes Auto zu fahren?
-    **Antwort:** Nein. Die Bewilligung bekommen nur bestimmte Betriebe und Sachverständige, etwa Händler und Werkstätten (§ 45 Abs 3 KFG). Für eine einzelne Fahrt gibt es Überstellungskennzeichen, die höchstens drei Wochen gelten (§ 46 KFG). Dafür müssen Sie den Grund der Fahrt glaubhaft machen und eine Versicherungsbestätigung vorlegen. Ist das Pickerl abgelaufen, brauchen Sie auch ein positives Gutachten. -/
+    **Antwort:** Nein. Die Bewilligung bekommen nur bestimmte Betriebe und Sachverständige, etwa Händler und Werkstätten (§ 45 Abs 3 KFG). Nur um das Auto an einen anderen Ort zu bringen, gibt es Überstellungskennzeichen, die höchstens drei Wochen gelten (§ 46 KFG). Dafür müssen Sie die Überstellung glaubhaft machen und eine Versicherungsbestätigung vorlegen. Ist das Pickerl abgelaufen, brauchen Sie auch ein positives Gutachten. -/
 theorem frage_probekennzeichen_privat (n v : Bool) (w : Grundlagen.Wertung.Wertung) :
     bewilligung .andere n v w = .nein ∧ bewilligung .handel true true .ja = .ja ∧ bewilligung .erzeugungInstandsetzung true true .ja = .ja ∧ Ueberstellung.dauerTage 60 = 21 ∧
-    Ueberstellung.bewilligen .imInland Ueberstellung.gebrauchtwagen true [.versicherungsbestaetigung] = true ∧ Ueberstellung.bewilligen .imInland Ueberstellung.gebrauchtwagen false [.versicherungsbestaetigung] = false ∧
+    Ueberstellung.bewilligen .imInland Ueberstellung.gebrauchtwagen true [.versicherungsbestaetigung] ⟨2027, 3, 1⟩ = some true ∧ Ueberstellung.bewilligen .imInland Ueberstellung.gebrauchtwagen false [.versicherungsbestaetigung] ⟨2027, 3, 1⟩ = some false ∧
     Ueberstellung.unterlagen .imInland { Ueberstellung.gebrauchtwagen with pruefungAbgelaufen := true } = [.pruefgutachten, .versicherungsbestaetigung] :=
   ⟨private_bekommen_keine n v w, by decide, by decide, by decide, by decide, by decide, by decide⟩
 
 open Ueberstellung in
 /-- **Frage:** Ich habe in Deutschland ein Auto gekauft. Bekomme ich österreichische Überstellungskennzeichen, um es heimzufahren?
-    **Antwort:** Nein, als Privatperson in der Regel nicht. Für die Fahrt vom Ausland nach Österreich verlangt § 46 Abs 1b KFG ein Zertifikat der Zollbehörde als zugelassener Wirtschaftsbeteiligter. Ohne dieses Zertifikat gibt es die Bewilligung für kein Fahrzeug. Ob Sie mit einem ausländischen Kennzeichen fahren dürfen, sagt das Modell hier nicht. -/
-theorem frage_auto_aus_deutschland (f : Fahrzeug) (n : Bool) (v : List Unterlage) (h : v.contains .zollzertifikat = false) : bewilligen .ausDemAusland f n v = false := by
-  cases hb : bewilligen .ausDemAusland f n v
-  · rfl
-  · rw [einfuhr_nur_mit_zollzertifikat f n v hb] at h; cases h
+    **Antwort:** Nein, als Privatperson in der Regel nicht. Für die Fahrt vom Ausland nach Österreich verlangt § 46 Abs 1b KFG ein Zertifikat der Zollbehörde als zugelassener Wirtschaftsbeteiligter. Ohne dieses Zertifikat gibt es die Bewilligung für kein Fahrzeug. Ob Sie mit einem ausländischen Kennzeichen fahren dürfen, steht in § 82 KFG und wird hier nicht beantwortet. -/
+theorem frage_auto_aus_deutschland (f : Fahrzeug) (n : Bool) (v : List Unterlage) (h : v.contains .zollzertifikat = false) (d : Grundlagen.Datum) (hd : Grundlagen.Datum.lt d ⟨2023, 11, 6⟩ = false) : bewilligen .ausDemAusland f n v d = some false := by
+  cases hb : bewilligen .ausDemAusland f n v d with
+  | none => simp [bewilligen, hd] at hb
+  | some b => cases b with
+    | false => rfl
+    | true => rw [einfuhr_nur_mit_zollzertifikat f n v d hb] at h; cases h
 
 open Zulassungsschein in
 /-- **Frage:** Ich habe meinen Zulassungsschein verloren und in Österreich einen neuen bekommen. Jetzt ist der alte wieder da. Darf ich ihn behalten?
-    **Antwort:** Nein. Der alte Schein gilt nicht mehr, sobald der neue ausgestellt ist, und Sie müssen ihn unverzüglich abliefern (§ 41 Abs 4 KFG). Bei mehreren Scheckkarten gilt nur die mit der höchsten Seriennummer. -/
+    **Antwort:** Nein. Der alte Schein gilt nicht mehr, sobald der neue ausgestellt ist, und Sie müssen ihn unverzüglich abliefern (§ 41 Abs 4 KFG). Nach einem Ersatz gilt nur die Scheckkarte mit der höchsten Seriennummer. -/
 theorem frage_alter_zulassungsschein : neuBeantragen ⟨true, false, false⟩ = true ∧ alterSchein true = .abliefern ∧ gueltigeKarte [1204, 1318] = some 1318 := by decide
 
 open Zulassungskosten in
