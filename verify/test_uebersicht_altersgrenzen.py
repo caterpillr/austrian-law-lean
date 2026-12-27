@@ -82,6 +82,7 @@ SOLL = [
     ("gemeindeWaehlen", "Gemeindewahlordnungen der Länder", "", "Wahlen/Uebersicht", "b3a55fe68e"),
     ("motorradA1", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "dde47f3fcc"),
     ("traktor", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "82171149e0"),
+    ("langsamFahrzeug", "§ 1 Führerscheingesetz", "NOR40277397", "FSG/Klassen", "40b08d359f"),
     ("vergehenPrivileg", "§ 4 Jugendgerichtsgesetz", "NOR40093020", "JGG/Strafmuendigkeit", "767f26b2a1"),
     ("schutz207b", "§ 207b StGB", "NOR40173698", "StGB/SexuelleIntegritaet", "0870898be9"),
     ("alkohol", "neun Jugendschutzgesetze", "", "Jugendschutz", "e106e1b76c"),
@@ -153,6 +154,7 @@ SOLL = [
     ("studienberechtigungFH", "§ 5 Fachhochschulgesetz", "NOR40196358", "FHG/Studienberechtigung", "036822d8f6"),
     ("jungerErwachsenerEnde", "§ 1 Jugendgerichtsgesetz", "NOR40221713", "JGG/Strafmuendigkeit", "72832d14f3"),
     ("lkw", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "fbdfb21eb1"),
+    ("dreiradB", "§ 2 Führerscheingesetz", "NOR40277331", "FSG/Anhaenger2", "bdb4d5774f"),
     ("waffenKategorieC", "§ 35 Waffengesetz + § 47 Waffengesetz", "NOR40271917 NOR40271946", "WaffG/Dokumente WaffG/GewehreKategorieC", "64a9257587"),
     ("linienpilot", "Pilotenverordnung (EU)", "02011R1178-20260430", "ZLPV/Mindestalter", "b04273143a"),
     ("jugendhilfeEnde", "§ 33 Wiener + § 31 Steiermärkisches + § 5 Tiroler + § 48 Kärntner Kinder- und Jugendhilfegesetz", "LWI40004875 LST40014817 LTI40045528 LKT40008934", "WKJHG/JungeErwachsene StKJHG/JungeErwachsene TKJHG/JungeErwachsene KKJHG/JungeErwachsene", "0f70371ae3"),
@@ -161,6 +163,7 @@ SOLL = [
     ("motorradADirekt", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "67b9264772"),
     ("bus", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "cab704a9d8"),
     ("familienbeihilfeEnde", "§ 2 Familienlastenausgleichsgesetz", "NOR40280887", "FLAG/Familienbeihilfe", "ba0e589f15"),
+    ("freifahrtEnde", "§ 30k + § 30g Familienlastenausgleichsgesetz", "NOR40143525 NOR40124758", "FLAG/Schuelerfreifahrt", "972e4794a5"),
     ("fischereiausschussWien", "§ 32 Wiener Fischereigesetz", "LWI40015038", "WrFischG/Ausschuss", "068d26ca9f"),
     ("familienbeihilfeBehindert", "§ 2 Familienlastenausgleichsgesetz", "NOR40280887", "FLAG/Familienbeihilfe", "7817e76716"),
     ("waffenbesitzkarte", "§ 21 Waffengesetz + § 47 Waffengesetz", "NOR40271908 NOR40271946", "WaffG/Dokumente WaffG/AusnahmenVomWaffengesetz", "428064ddc9"),
@@ -199,7 +202,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "0948c826f6643798"
+REST = "2a60b964487df00c"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),

@@ -54,6 +54,8 @@ nur deren Datum und setzen einen Vertrag ab dem 7. Mai 2019 voraus.
 
 ## Nicht modelliert
 
+Inzwischen abgebildet, auch wenn unten noch genannt: `NoeGVG.Zwangsversteigerung` (§ 31 Abs 6 und 7), `NoeGVG.Erwerber` (§ 38 Abs 5).
+
 * §§ 8, 9, 12 bis 17, 20, 21, 23, 26, 28, 29, 33 bis 37 (Gericht, Ortsvertretung, Behörden, Anhörungen, Grundbuch,
   Rückabwicklung im Einzelnen, Feilbietung, Feststellungsklage, Auflagen, Abgaben).
 * § 11 Abs 7 Z 1; § 28 Abs 2 (eigene Verweigerungsregel bei der Rückabwicklung); § 33 (für Entscheidungen nach § 31 Abs 2
