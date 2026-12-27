@@ -6,7 +6,7 @@ import AustrianLawLean.WaffGG.Waffengebrauch
 Fassung: RIS, Waffengebrauchsgesetz 1969 (Gesetzesnummer `10005345`), geltende Fassung am 27. Dezember 2026. § 7 (`NOR12059395`) in Kraft ab 1. Jänner 1975, § 8 (`NOR12059396`) in Kraft ab 1. September 1969.
 
 * **Nur in vier Fällen:** um einen Menschen in Notwehr zu verteidigen, bei gewaltsamem Aufstand oder Aufruhr, bei Festnahme oder Flucht eines allgemein gefährlichen Verdächtigen einer schweren Vorsatztat und bei Festnahme oder Flucht eines allgemein gefährlichen Geisteskranken (so das Wort im Gesetz).
-* **Auf Fliehende** nur, wenn von ihnen Gefahr für Leib oder Leben ausgeht oder sie einer Gewalttat verdächtig sind. Das folgt aus dem Recht auf Leben; das Gesetz selbst ist weiter.
+* **Auf Fliehende** nur, wenn von ihnen Gefahr für Leib oder Leben ausgeht oder sie einer Gewalttat verdächtig sind. Das folgt aus dem Recht auf Leben (Art 2 EMRK, `NOR12016933`); das Gesetz selbst ist weiter.
 * **Vorher warnen:** ausdrücklich, deutlich und unmittelbar davor. Ein Warnschuss gilt als Warnung, eine Menge ist mehrmals zu warnen.
 * **Unbeteiligte** dürfen voraussichtlich nicht gefährdet werden; eine enge Ausnahme gilt bei gewalttätigen Mengen.
 * **Bei Notwehr** entfallen die Warnung und das Verbot, Unbeteiligte zu gefährden, nicht aber die übrigen Regeln.
