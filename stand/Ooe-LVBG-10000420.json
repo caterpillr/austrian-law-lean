@@ -515,6 +515,9 @@
       "art": "§",
       "nummer": "84",
       "dokumentnummer": "LOO40017122",
+      "hash": "sha256:f7d2da7dfd76061d8580ed7ce5067e9b2f34e21e242187a7d638f659e2fd1c86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/OoeLVBG/Beendigung.lean"
       ]
