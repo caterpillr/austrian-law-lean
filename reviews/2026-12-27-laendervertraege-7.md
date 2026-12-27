@@ -53,3 +53,7 @@ Zwei neue Seiten in der Gruppe „Andere Länder“: `wirtschaftsvertraege.html`
 * Energiecharta: kein Austritt geprüft außer über eine Titelsuche im Bundesgesetzblatt ohne Treffer.
 * Kein UN-Kaufrecht-Modul im Projekt; die Seite verlinkt das RIS.
 * Kein Vollbau, kein Gate, kein Webseitenbau, keine Linkprüfung, keine Sichtprüfung am Handy.
+
+## Gate
+
+Volles Gate am 27. Dezember 2026 auf `1992e2724`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
