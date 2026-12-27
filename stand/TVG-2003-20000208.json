@@ -42,7 +42,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/TirVAG/Anmeldung.lean"
+        "AustrianLawLean/TirVAG/Anmeldung.lean",
+        "AustrianLawLean/TirVAG/Begriffe.lean"
       ]
     },
     {
@@ -102,7 +103,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/TirVAG/Anmeldung.lean"
+        "AustrianLawLean/TirVAG/Anmeldung.lean",
+        "AustrianLawLean/TirVAG/Vollzug.lean"
       ]
     },
     {
@@ -116,7 +118,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/TirVAG/Anmeldung.lean"
+        "AustrianLawLean/TirVAG/Anmeldung.lean",
+        "AustrianLawLean/TirVAG/Vollzug.lean"
       ]
     },
     {
@@ -130,7 +133,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/TirVAG/Anmeldung.lean"
+        "AustrianLawLean/TirVAG/Anmeldung.lean",
+        "AustrianLawLean/TirVAG/Begriffe.lean",
+        "AustrianLawLean/TirVAG/Vollzug.lean"
       ]
     },
     {
@@ -172,6 +177,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/TirVAG/Begriffe.lean",
+        "AustrianLawLean/TirVAG/Pflichten.lean",
         "AustrianLawLean/TirVAG/Veranstalter.lean"
       ]
     },
@@ -327,6 +334,95 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/TirVAG/Filmalter.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2003",
+      "gesetzesnummer": "20000208",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40050714",
+      "hash": "sha256:86535848b8017919bb7409c112c58c61a4144b0fbcdc4dc351a15d51dc4c695b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirVAG/Vollzug.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2003",
+      "gesetzesnummer": "20000208",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LTI40035726",
+      "hash": "sha256:b1b77e2d06db06a99896e02327978033fb8d76ddabb5617c204f18fec6402048",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirVAG/Pflichten.lean",
+        "AustrianLawLean/TirVAG/Vollzug.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2003",
+      "gesetzesnummer": "20000208",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LTI40034343",
+      "hash": "sha256:0bb2a2f62d3c253537268f022352459cb7e7d3cd75e1f704aebd84308792d67c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirVAG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2003",
+      "gesetzesnummer": "20000208",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LTI40041928",
+      "hash": "sha256:7bc8b6404af308d8c88977da319359cb4c75ae057f5c1b33e13c05c45fe64c87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirVAG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2003",
+      "gesetzesnummer": "20000208",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LTI40049214",
+      "hash": "sha256:1e2c6358cc535ff21ae125875d3d237e87126e801da841a46d8477cb3804d1cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirVAG/Vollzug.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "TVG 2003 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirVAG/Begriffe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TVG 2003 §16",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirVAG/Pflichten.lean"
       ]
     }
   ]

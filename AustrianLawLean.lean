@@ -896,6 +896,7 @@ import AustrianLawLean.BgldFischG.Fischerkarte
 import AustrianLawLean.BgldFischG.Karte
 import AustrianLawLean.BgldFLG.Abfindung
 import AustrianLawLean.BgldFLG.Verfahren
+import AustrianLawLean.BgldFLG.Wirkungen
 import AustrianLawLean.BgldFwG.Kosten
 import AustrianLawLean.BgldFwG.Mitglieder
 import AustrianLawLean.BgldGO.Gemeinderat
@@ -953,6 +954,12 @@ import AustrianLawLean.BKUVG.Leistungen
 import AustrianLawLean.BKUVG.Pflichtversicherung
 import AustrianLawLean.BKUVG.Versehrtenrente
 import AustrianLawLean.BMSVG.Abfertigung
+import AustrianLawLean.BMSVG.AuszahlungFaellig15
+import AustrianLawLean.BMSVG.BesondereBeitraege7
+import AustrianLawLean.BMSVG.DiagrammAbfertigung
+import AustrianLawLean.BMSVG.GeltungBegriffe2
+import AustrianLawLean.BMSVG.KassenAuswahl9
+import AustrianLawLean.BMSVG.Vorsorgekasse18
 import AustrianLawLean.BoerseG.Beteiligungen
 import AustrianLawLean.BoerseG.Strafen
 import AustrianLawLean.BPGG.Angehoerigenbonus
@@ -1827,6 +1834,7 @@ import AustrianLawLean.FLAG.Ausland
 import AustrianLawLean.FLAG.Ausschluss
 import AustrianLawLean.FLAG.Auszahlung
 import AustrianLawLean.FLAG.BeitragLandwirtschaft
+import AustrianLawLean.FLAG.BeitragsAusnahmen
 import AustrianLawLean.FLAG.DiagrammFamilienbeihilfe
 import AustrianLawLean.FLAG.Dienstgeberbeitrag
 import AustrianLawLean.FLAG.ErhoehteBeihilfe
@@ -1851,6 +1859,7 @@ import AustrianLawLean.FlugAbgG.Abgabe
 import AustrianLawLean.FlugAbgG.AbgabeAllaussagen
 import AustrianLawLean.FlugAbgG.Schuld
 import AustrianLawLean.Flurverfassung.Abfindung
+import AustrianLawLean.Flurverfassung.Belastungen
 import AustrianLawLean.Flurverfassung.Fassung
 import AustrianLawLean.Flurverfassung.Fristen
 import AustrianLawLean.Flurverfassung.Umlage
@@ -1889,6 +1898,7 @@ import AustrianLawLean.Fragen
 import AustrianLawLean.Fragen.Abfall
 import AustrianLawLean.Fragen.Abfallgebuehren
 import AustrianLawLean.Fragen.AbfallGemeinden
+import AustrianLawLean.Fragen.AbfertigungNeu
 import AustrianLawLean.Fragen.AbfuhrHaftungAllaussagen
 import AustrianLawLean.Fragen.Abgabenarten
 import AustrianLawLean.Fragen.Abgabenexekution
@@ -2059,6 +2069,7 @@ import AustrianLawLean.Fragen.FischereiVertiefung
 import AustrianLawLean.Fragen.Flugabgabe
 import AustrianLawLean.Fragen.Flurverfassung
 import AustrianLawLean.Fragen.FlurverfassungAbfindung
+import AustrianLawLean.Fragen.FlurverfassungWirkungen
 import AustrianLawLean.Fragen.FMedGVerfahren
 import AustrianLawLean.Fragen.Formvorschriften
 import AustrianLawLean.Fragen.Freiberufler
@@ -2127,6 +2138,7 @@ import AustrianLawLean.Fragen.GrundverkehrVerfahren
 import AustrianLawLean.Fragen.Haftentschaedigung
 import AustrianLawLean.Fragen.HaltenParkenAllgemein
 import AustrianLawLean.Fragen.Hausbesorger
+import AustrianLawLean.Fragen.Hebammengremium
 import AustrianLawLean.Fragen.Heeresgebuehren
 import AustrianLawLean.Fragen.HeeresgebuehrenLeistungen
 import AustrianLawLean.Fragen.Heimarbeit
@@ -2467,6 +2479,7 @@ import AustrianLawLean.Fragen.VeranlagungAllaussagen
 import AustrianLawLean.Fragen.Veranstaltungen
 import AustrianLawLean.Fragen.VeranstaltungenTirolVorarlberg
 import AustrianLawLean.Fragen.VeranstaltungsBetrieb
+import AustrianLawLean.Fragen.VeranstaltungTirolVbgVollzug
 import AustrianLawLean.Fragen.Verband
 import AustrianLawLean.Fragen.Verbrechensopfer
 import AustrianLawLean.Fragen.VerbrechensopferAntrag
@@ -2544,6 +2557,7 @@ import AustrianLawLean.Fragen.Wohnungseigentum
 import AustrianLawLean.Fragen.Wohnungskauf
 import AustrianLawLean.Fragen.WohnungUndGeheimnis
 import AustrianLawLean.Fragen.WWFSGMietzins
+import AustrianLawLean.Fragen.WWFSGSanierung
 import AustrianLawLean.Fragen.Zahlungsdienste
 import AustrianLawLean.Fragen.Zeitkarte
 import AustrianLawLean.Fragen.Zeugengebuehr
@@ -2928,6 +2942,7 @@ import AustrianLawLean.Grundlagen.DatumOrdnung
 import AustrianLawLean.Grundlagen.DatumZurueck
 import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.DiagrammLinks
+import AustrianLawLean.Grundlagen.Fassungsstichtag
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.FristendeWerktag
 import AustrianLawLean.Grundlagen.Geregelt
@@ -2971,6 +2986,8 @@ import AustrianLawLean.Gruppen.Fundstelle
 import AustrianLawLean.Gruppen.Gemeindewappen
 import AustrianLawLean.Gruppen.GemeindewappenDaten
 import AustrianLawLean.Gruppen.GemeindewappenPruefung
+import AustrianLawLean.Gruppen.Grenzvertraege
+import AustrianLawLean.Gruppen.GrenzvertraegeListe
 import AustrianLawLean.Gruppen.Kaufkraftzulagen
 import AustrianLawLean.Gruppen.KaufkraftzulagenDaten
 import AustrianLawLean.Gruppen.KaufkraftzulagenPruefung
@@ -3009,6 +3026,8 @@ import AustrianLawLean.Gruppen.VerkehrsvertraegeListe
 import AustrianLawLean.Gruppen.VfghKundmachungen
 import AustrianLawLean.Gruppen.VfghKundmachungenDaten
 import AustrianLawLean.Gruppen.VfghKundmachungenPruefung
+import AustrianLawLean.Gruppen.Wirtschaftsvertraege
+import AustrianLawLean.Gruppen.WirtschaftsvertraegeListe
 import AustrianLawLean.GSchG.Berufung
 import AustrianLawLean.GSchG.Listen
 import AustrianLawLean.GSG.Dokumentation
@@ -3041,8 +3060,11 @@ import AustrianLawLean.HbG.Geltung
 import AustrianLawLean.HbG.Pflichten
 import AustrianLawLean.HbG.Raeumung
 import AustrianLawLean.HbG.Verguetung
+import AustrianLawLean.HebG.Ausuebung
 import AustrianLawLean.HebG.Berechtigung
+import AustrianLawLean.HebG.Gremium
 import AustrianLawLean.HebG.Pflichten
+import AustrianLawLean.HebG.Wahl
 import AustrianLawLean.HeimarbG.Aufloesung
 import AustrianLawLean.HeimarbG.Ausgabe
 import AustrianLawLean.HeimarbG.Entgelt
@@ -3466,6 +3488,7 @@ import AustrianLawLean.KtnFischG.Eignung
 import AustrianLawLean.KtnFischG.Fischkarte
 import AustrianLawLean.KtnFLG.Abfindung
 import AustrianLawLean.KtnFLG.Verfahren
+import AustrianLawLean.KtnFLG.Wirkungen
 import AustrianLawLean.KtnFwG.Dienstpflicht
 import AustrianLawLean.KtnFwG.Mitglieder
 import AustrianLawLean.KtnFwG.Pflichten
@@ -3932,6 +3955,7 @@ import AustrianLawLean.OoeFischG.Legitimation
 import AustrianLawLean.OoeFischG.Schonzeit
 import AustrianLawLean.OoeFLG.Abfindung
 import AustrianLawLean.OoeFLG.Verfahren
+import AustrianLawLean.OoeFLG.Wirkungen
 import AustrianLawLean.OoeFwG.Dienstpflicht
 import AustrianLawLean.OoeFwG.Mitglieder
 import AustrianLawLean.OoeFwG.Pflichten
@@ -5029,10 +5053,13 @@ import AustrianLawLean.TirStrG.Enteignungsverfahren
 import AustrianLawLean.TirStrG.Pflichten
 import AustrianLawLean.TirStrG.Strafen
 import AustrianLawLean.TirVAG.Anmeldung
+import AustrianLawLean.TirVAG.Begriffe
 import AustrianLawLean.TirVAG.Betriebsanlage
 import AustrianLawLean.TirVAG.Filmalter
+import AustrianLawLean.TirVAG.Pflichten
 import AustrianLawLean.TirVAG.Untersagung
 import AustrianLawLean.TirVAG.Veranstalter
+import AustrianLawLean.TirVAG.Vollzug
 import AustrianLawLean.TirWFG.Beihilfe
 import AustrianLawLean.TirWFG.Eigentum
 import AustrianLawLean.TirWFG.Foerderungswerber
@@ -5483,6 +5510,7 @@ import AustrianLawLean.VbgStrG.Pflichten
 import AustrianLawLean.VbgStrG.Wegefreiheit
 import AustrianLawLean.VbgVAG.Bewilligung
 import AustrianLawLean.VbgVAG.Pflichten
+import AustrianLawLean.VbgVAG.Verfahren
 import AustrianLawLean.VbgVergNG.Gebuehren
 import AustrianLawLean.VbgVergNG.Nachpruefung
 import AustrianLawLean.VbgWBFG.Antragsberechtigung
@@ -5980,7 +6008,10 @@ import AustrianLawLean.WWFSG.Beguenstigte
 import AustrianLawLean.WWFSG.Darlehenskuendigung
 import AustrianLawLean.WWFSG.Eigenmittelersatz
 import AustrianLawLean.WWFSG.Finanzierungsbeitrag
+import AustrianLawLean.WWFSG.Grundbegriffe
 import AustrianLawLean.WWFSG.Mietzins
+import AustrianLawLean.WWFSG.Neubau
+import AustrianLawLean.WWFSG.Sanierung
 import AustrianLawLean.WWFSG.Veraeusserung
 import AustrianLawLean.ZaDiG.NichtAutorisiert
 import AustrianLawLean.ZDG.Aufschub

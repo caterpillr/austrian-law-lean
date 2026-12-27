@@ -895,7 +895,8 @@
    "id": "handel",
    "name": "Investitionen und Handel",
    "worum": "Investitionsschutz, Handel, Darlehen, Entwicklung, Tourismus",
-   "muster": "Investition|Kapitalanlagen|Finanzhilfe|Handel|(?i:wirtschaft)|Zahlungs|Waren|GATT|Clearing|Kredit|Gewerblicher Rechtsschutz|Marken|Ursprungsbezeichn|Herkunftsbezeich|(?i:urheber)|Schutzfrist|Patent|Versicherungsunternehm|Privatversicherung|Eich|Ursprungszeugnis|Lebensmittel|Veterinär|Tier|Pflanze|Entwicklungshilfe|Entwicklungszusammenarbeit|(?<![Ww]issenschaftlich-)(?<![Ww]issenschaftliche und )technische (und finanzielle )?Zusammenarbeit|finanzielle (und technische )?(Kooperation|Zusammenarbeit)|Garantieabkommen|Bürgschaft|Darlehen|Anleihe|Obligation|Auslandstitel|Schulden|Meistbegünstigung|Export|Import|Textil|Getreide|Erdgas|Erdöl|Gasversorgung|Fremdenverkehr|Tourismus|touristische|ERP|Punzen|Meßgeräte|Wettbewerb|EG - Abkommen"
+   "muster": "Investition|Kapitalanlagen|Finanzhilfe|Handel|(?i:wirtschaft)|Zahlungs|Waren|GATT|Clearing|Kredit|Gewerblicher Rechtsschutz|Marken|Ursprungsbezeichn|Herkunftsbezeich|(?i:urheber)|Schutzfrist|Patent|Versicherungsunternehm|Privatversicherung|Eich|Ursprungszeugnis|Lebensmittel|Veterinär|Tier|Pflanze|Entwicklungshilfe|Entwicklungszusammenarbeit|(?<![Ww]issenschaftlich-)(?<![Ww]issenschaftliche und )technische (und finanzielle )?Zusammenarbeit|finanzielle (und technische )?(Kooperation|Zusammenarbeit)|Garantieabkommen|Bürgschaft|Darlehen|Anleihe|Obligation|Auslandstitel|Schulden|Meistbegünstigung|Export|Import|Textil|Getreide|Erdgas|Erdöl|Gasversorgung|Fremdenverkehr|Tourismus|touristische|ERP|Punzen|Meßgeräte|Wettbewerb|EG - Abkommen",
+   "seite": "handel"
   },
   {
    "id": "kultur",
@@ -922,7 +923,8 @@
    "id": "grenze",
    "name": "Grenze und Gewässer",
    "worum": "Verlauf der Staatsgrenze, Grenzabfertigung, Flüsse, Umwelt",
-   "muster": "Grenz|(?i:grenz)|Gewässer|Wasser|Donau|\\bRhein|Inn\\b|\\bMur|March|Thaya|Fischerei|Bodensee|Umwelt|Jagd|Forst|Kraftwerk|Salzach|Einforstung"
+   "muster": "Grenz|(?i:grenz)|Gewässer|Wasser|Donau|\\bRhein|Inn\\b|\\bMur|March|Thaya|Fischerei|Bodensee|Umwelt|Jagd|Forst|Kraftwerk|Salzach|Einforstung",
+   "seite": "grenze"
   },
   {
    "id": "diplomaten",
@@ -1210,7 +1212,21 @@
   "20006843": "katastrophe",
   "20006844": "katastrophe",
   "20007473": "katastrophe",
-  "10006855": "katastrophe"
+  "10006855": "katastrophe",
+  "10010342": "grenze",
+  "10010343": "grenze",
+  "10010293": "grenze",
+  "10006242": "grenze",
+  "10010310": "grenze",
+  "10005988": "grenze",
+  "10005931": "grenze",
+  "10005932": "grenze",
+  "20001721": "grenze",
+  "10001066": "diplomaten",
+  "20001019": "diplomaten",
+  "10001519": "diplomaten",
+  "20009863": "diplomaten",
+  "20001621": "diplomaten"
  },
  "partner_abweichend": {
   "10002535": "Bahamas"
@@ -14568,6 +14584,4785 @@
      "spalte": "strahlen",
      "name": "Übereinkommen über die frühzeitige Benachrichtigung bei nuklearen Unfällen",
      "fundstelle": "BGBl. Nr. 186/1988"
+    }
+   ]
+  },
+  "handel": {
+   "datei": "wirtschaftsvertraege.html",
+   "spalten": [
+    {
+     "id": "invest",
+     "name": "Investitionsschutz"
+    },
+    {
+     "id": "handel",
+     "name": "Handel und Wirtschaft"
+    },
+    {
+     "id": "schutz",
+     "name": "Marken, Patente, Urheberrecht, Herkunft"
+    },
+    {
+     "id": "entwicklung",
+     "name": "Entwicklungszusammenarbeit"
+    },
+    {
+     "id": "kredit",
+     "name": "Kredite, Zahlungen, Schulden"
+    },
+    {
+     "id": "pruef",
+     "name": "Tiere, Pflanzen, Prüfzeichen"
+    },
+    {
+     "id": "sonstiges",
+     "name": "Fremdenverkehr, Energie und Sonstiges"
+    }
+   ],
+   "lean": {
+    "modul": "Wirtschaftsvertraege",
+    "seite": "Investitionen, Handel und Wirtschaft",
+    "arten": {
+     "invest": "investitionsschutz",
+     "handel": "handel",
+     "schutz": "rechtsschutz",
+     "entwicklung": "entwicklung",
+     "kredit": "kredit",
+     "pruef": "pruefung",
+     "sonstiges": "sonstiges"
+    },
+    "merkmale": {
+     "nachtrag": "Zusatz, Änderung, Durchführung oder sonst ein Nachtrag",
+     "eingeschraenkt": "gekündigt mit künftigem Ende"
+    }
+   },
+   "eintraege": {
+    "20004540": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 5/2006",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007576": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 893/1994",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002579": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 12/2003",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001330": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 85/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001649": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 256/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001944": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 74/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001772": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 2/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002260": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 229/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20000924": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 161/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007878": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 198/1997",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002121": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 151/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20003519": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 96/2004",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20003376": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 44/2004",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001713": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 261/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20003375": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 45/2004",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007149": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 387/1991",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007124": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 387/1991",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20008056": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 157/2012",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20009952": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 120/2017",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001630": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 232/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002218": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 201/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20003041": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 127/2003",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10008013": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 154/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006812": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 601/1986",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007725": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 295/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001205": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 41/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001940": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 66/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005945": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 108/2008",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20003042": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 128/2003",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002840": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 85/2003",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002052": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 142/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001941": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 73/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007857": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 694/1996",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007184": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 612/1991",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007903": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 170/1997",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001541": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 167/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007837": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 571/1996",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20004403": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 206/2005",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20003043": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 129/2003",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20008083": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 168/2012",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20000138": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 226/1999",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007176": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 523/1991",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007632": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 372/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005570": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 151/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001983": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 65/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20007667": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 17/2012",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006811": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 537/1986",
+     "zusatz": null,
+     "vor": "",
+     "nach": "Art. 5 geändert durch BGBl. III Nr. 28/2016",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20000115": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 227/1999",
+     "zusatz": null,
+     "vor": "Auslegung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20001631": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 241/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "von Oman gekündigt zum 1. 12. 2031, für frühere Investitionen noch 20 Jahre danach",
+     "nachtrag": false,
+     "eingeschraenkt": true
+    },
+    "10007134": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 387/1991",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20007669": {
+     "spalten": [
+      "invest"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 18/2012",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007800": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 150/1996",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007855": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 692/1996",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007856": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 693/1996",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007902": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 166/1997",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007751": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 769/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007736": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 566/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007816": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 342/1996",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007479": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 618/1994",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007738": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 567/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007815": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 312/1996",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20011649": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 122/2021",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001207": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 43/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20000281": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 211/1999",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20012397": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 179/2023",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002402": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 253/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20007173": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 17/2011",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005568": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 93/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001980": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 93/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010079": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 95/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007879": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 147/1997",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006809": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 25/1986",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006716": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 171/1982",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006789": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 143/1985",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006469": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 376/1976",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006533": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 125/1977",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006627": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 154/1979",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006652": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 131/1980",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006810": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 474/1986",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20004378": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 182/2005",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010017": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 475/1996",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009869": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 182/1993",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005313": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 48/2007",
+     "zusatz": null,
+     "vor": "Wirtschaft, Handel, Umwelt, Technik",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20004702": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 371/1923",
+     "zusatz": null,
+     "vor": "Grenzbezirke",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006121": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 135/1921",
+     "zusatz": null,
+     "vor": "Wirtschaftsabkommen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006132": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 122/1925",
+     "zusatz": null,
+     "vor": "Zusatzvertrag",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10006137": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 180/1926",
+     "zusatz": null,
+     "vor": "Zusatzvertrag",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10006139": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 169/1926",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006305": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 232/1973",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006149": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 106/1929",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006153": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 299/1930",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20004771": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 299/1985",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006144": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 42/1928",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006158": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 46/1932",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006134": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 80/1925",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006114": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "RGBl. Nr. 169/1856",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006135": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 376/1925",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20004765": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 334/1935",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006126": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 32/1923",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006133": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 51/1925",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006287": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 398/1971",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006129": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 393/1924",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006122": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 136/1921",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006159": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 355/1932",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006169": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 42/1935",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006231": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 193/1956",
+     "zusatz": null,
+     "vor": "",
+     "nach": "für Russland durch das Abkommen 1995 abgelöst",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006176": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 314/1937",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006856": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 469/1987",
+     "zusatz": null,
+     "vor": "Donaunaher Handel",
+     "nach": "für Russland nicht mehr in Geltung",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20004000": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 293/1926",
+     "zusatz": null,
+     "vor": "Zusatz",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10006130": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 433/1924",
+     "zusatz": null,
+     "vor": "Zusatz",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10006123": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 227/1922",
+     "zusatz": null,
+     "vor": "Meistbegünstigung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006313": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 490/1974",
+     "zusatz": null,
+     "vor": "Meistbegünstigung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006128": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 80/1924",
+     "zusatz": null,
+     "vor": "Meistbegünstigung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006314": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 523/1974",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007304": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 51/1993",
+     "zusatz": null,
+     "vor": "GATT",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006647": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 17/1980",
+     "zusatz": null,
+     "vor": "Landwirtschaft (GATT)",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007206": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 36/1992",
+     "zusatz": null,
+     "vor": "Stahl (GATT)",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007079": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 242/1990",
+     "zusatz": null,
+     "vor": "Stahl",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007078": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 242/1990",
+     "zusatz": null,
+     "vor": "Stahl",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007020": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 649/1990",
+     "zusatz": null,
+     "vor": "Käse (GATT)",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20010338": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 160/2018",
+     "zusatz": null,
+     "vor": "Arbeitsgruppe Handel",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006235": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 125/1957",
+     "zusatz": null,
+     "vor": "Warenaustausch mit Trentino",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006162": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 344/1933",
+     "zusatz": null,
+     "vor": "Warenaustausch",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006168": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. II Nr. 235/1934",
+     "zusatz": null,
+     "vor": "Warenaustausch",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006171": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 305/1936",
+     "zusatz": null,
+     "vor": "Warenaustausch",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006167": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. I Nr. 168/1934",
+     "zusatz": null,
+     "vor": "Holz",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006671": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 204/1981",
+     "zusatz": null,
+     "vor": "Getreide",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10003746": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 299/1923",
+     "zusatz": null,
+     "vor": "Warenmuster",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006858": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 561/1987",
+     "zusatz": null,
+     "vor": "Textilien",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006589": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 365/1978",
+     "zusatz": null,
+     "vor": "Textilien",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007001": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 202/1989",
+     "zusatz": null,
+     "vor": "Textilien",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007223": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 191/1992",
+     "zusatz": null,
+     "vor": "Textilien",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007501": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 38/1994",
+     "zusatz": null,
+     "vor": "Textilien",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007423": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 439/1993",
+     "zusatz": null,
+     "vor": "Textilien",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007026": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 5/1990",
+     "zusatz": null,
+     "vor": "Textilien",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007286": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 603/1993",
+     "zusatz": null,
+     "vor": "Textilien",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007413": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 275/1993",
+     "zusatz": null,
+     "vor": "Textilien",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007141": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 16/1991",
+     "zusatz": null,
+     "vor": "Textilien",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006860": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 56/1987",
+     "zusatz": null,
+     "vor": "Textilien",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007222": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 190/1992",
+     "zusatz": null,
+     "vor": "Textilien",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007500": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 37/1994",
+     "zusatz": null,
+     "vor": "Textilien",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007199": {
+     "spalten": [
+      "handel"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 553/1992",
+     "zusatz": null,
+     "vor": "Textilien, Änderung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10002580": {
+     "spalten": [
+      "schutz"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 194/1982",
+     "zusatz": null,
+     "vor": "Gewerblicher Rechtsschutz",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10002557": {
+     "spalten": [
+      "schutz"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 194/1982",
+     "zusatz": null,
+     "vor": "Gewerblicher Rechtsschutz",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10002395": {
+     "spalten": [
+      "schutz"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 342/1977",
+     "zusatz": null,
+     "vor": "Marken",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10001940": {
+     "spalten": [
+      "schutz"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 199/1955",
+     "zusatz": null,
+     "vor": "Marken",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10001945": {
+     "spalten": [
+      "schutz"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 199/1955",
+     "zusatz": null,
+     "vor": "Marken",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005546": {
+     "spalten": [
+      "schutz"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 199/1955",
+     "zusatz": null,
+     "vor": "Marken",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20007130": {
+     "spalten": [
+      "schutz"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 199/1955",
+     "zusatz": null,
+     "vor": "Marken",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10002233": {
+     "spalten": [
+      "schutz"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 378/1972",
+     "zusatz": null,
+     "vor": "Ursprungsbezeichnungen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10002367": {
+     "spalten": [
+      "schutz"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 196/1976",
+     "zusatz": null,
+     "vor": "Ursprungsbezeichnungen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10002396": {
+     "spalten": [
+      "schutz"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 593/1977",
+     "zusatz": null,
+     "vor": "Ursprungsbezeichnungen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10002549": {
+     "spalten": [
+      "schutz"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 75/1981",
+     "zusatz": null,
+     "vor": "Ursprungsbezeichnungen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10002234": {
+     "spalten": [
+      "schutz"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 379/1972",
+     "zusatz": null,
+     "vor": "Durchführung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10002368": {
+     "spalten": [
+      "schutz"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 240/1976",
+     "zusatz": null,
+     "vor": "Durchführung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10002550": {
+     "spalten": [
+      "schutz"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 76/1981",
+     "zusatz": null,
+     "vor": "Durchführung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10002397": {
+     "spalten": [
+      "schutz"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 594/1977",
+     "zusatz": null,
+     "vor": "Protokoll",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10001927": {
+     "spalten": [
+      "schutz"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 235/1954",
+     "zusatz": null,
+     "vor": "Herkunftsbezeichnungen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10002232": {
+     "spalten": [
+      "schutz"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 348/1972",
+     "zusatz": null,
+     "vor": "Zusatzprotokoll",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10001783": {
+     "spalten": [
+      "schutz"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 291/1930",
+     "zusatz": null,
+     "vor": "Urheberrecht",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10002628": {
+     "spalten": [
+      "schutz"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 424/1983",
+     "zusatz": null,
+     "vor": "Urheberrecht",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10002621": {
+     "spalten": [
+      "schutz"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 424/1983",
+     "zusatz": null,
+     "vor": "Urheberrecht",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10002629": {
+     "spalten": [
+      "schutz"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 424/1983",
+     "zusatz": null,
+     "vor": "Urheberrecht",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10002061": {
+     "spalten": [
+      "schutz"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 285/1964",
+     "zusatz": null,
+     "vor": "Schutzfrist für Werke",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10001960": {
+     "spalten": [
+      "schutz"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 39/1957",
+     "zusatz": null,
+     "vor": "Schutzfrist für Werke",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10002010": {
+     "spalten": [
+      "schutz"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 256/1961",
+     "zusatz": null,
+     "vor": "Schutzfrist für Werke",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10002081": {
+     "spalten": [
+      "schutz"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 82/1966",
+     "zusatz": null,
+     "vor": "Schutzfrist für Werke",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10001992": {
+     "spalten": [
+      "schutz"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 188/1960",
+     "zusatz": null,
+     "vor": "Registrierung beim US-Urheberrechtsamt",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20006257": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 26/2009",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20008347": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 98/2013",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20006919": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 95/2010",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20006594": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 123/2009",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20008622": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 286/2013",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20006287": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 29/2009",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20006709": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 16/2010",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010024": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 595/1996",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009884": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 122/1993",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009882": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 861/1993",
+     "zusatz": null,
+     "vor": "Inkrafttreten",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20006245": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 19/2009",
+     "zusatz": null,
+     "vor": "Allgemeine Bedingungen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009764": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 121/1991",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000779": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 325/1984",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000895": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 131/1987",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000864": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 216/1986",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000863": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 127/1986",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000723": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 220/1981",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007003": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 298/1989",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000554": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 638/1974",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000630": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 158/1978",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000778": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 420/1984",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007549": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 425/1994",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000443": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 333/1967",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000596": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 2/1976",
+     "zusatz": null,
+     "vor": "Ausbildungsstätte für Bergleute",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000597": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 2/1976",
+     "zusatz": null,
+     "vor": "Zusatz",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10000742": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 602/1982",
+     "zusatz": null,
+     "vor": "Kühlschlachthof",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000598": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 481/1976",
+     "zusatz": null,
+     "vor": "Studie Eisen- und Stahlwerk",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000537": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 112/1973",
+     "zusatz": null,
+     "vor": "Gewerbeschule",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000420": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 135/1966",
+     "zusatz": null,
+     "vor": "Rechtsstellung der Experten",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000515": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 369/1972",
+     "zusatz": null,
+     "vor": "Entwicklungshelfer",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000811": {
+     "spalten": [
+      "entwicklung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 250/1985",
+     "zusatz": null,
+     "vor": "Zusammenarbeit in Drittländern",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10004197": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 457/1975",
+     "zusatz": null,
+     "vor": "Finanzhilfe",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10004199": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 609/1975",
+     "zusatz": null,
+     "vor": "Finanzhilfe",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10004231": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 445/1976",
+     "zusatz": null,
+     "vor": "Finanzhilfe",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10003973": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 51/1964",
+     "zusatz": null,
+     "vor": "Finanzhilfe",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20012365": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 149/2023",
+     "zusatz": null,
+     "vor": "Finanzhilfe",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20011258": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 123/2020",
+     "zusatz": null,
+     "vor": "Finanzhilfe",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20009277": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 128/2015",
+     "zusatz": null,
+     "vor": "Finanzhilfe",
+     "nach": "Art. 2 und 5 seit 3. 6. 2020 außer Kraft",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20012948": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 114/2025",
+     "zusatz": null,
+     "vor": "Finanzhilfe",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20009758": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 226/2016",
+     "zusatz": null,
+     "vor": "Finanzhilfe",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20011099": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 33/2020",
+     "zusatz": null,
+     "vor": "Finanzhilfe",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20013289": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 102/2026",
+     "zusatz": null,
+     "vor": "Finanzhilfe",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20009864": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 67/2017",
+     "zusatz": null,
+     "vor": "Finanzhilfe",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005266": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 27/2007",
+     "zusatz": null,
+     "vor": "Finanzhilfe",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20006767": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 36/2010",
+     "zusatz": null,
+     "vor": "Verlängerung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10004232": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 581/1976",
+     "zusatz": null,
+     "vor": "Darlehen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10004198": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 591/1975",
+     "zusatz": null,
+     "vor": "Darlehen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10003873": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 129/1956",
+     "zusatz": null,
+     "vor": "Zahlungsverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10003872": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 88/1956",
+     "zusatz": null,
+     "vor": "Zahlungsverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10003779": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 301/1933",
+     "zusatz": null,
+     "vor": "Zahlungsverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10004095": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 442/1971",
+     "zusatz": null,
+     "vor": "Zahlungsverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10004104": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 496/1971",
+     "zusatz": null,
+     "vor": "Zahlungsverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10004100": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 496/1971",
+     "zusatz": null,
+     "vor": "Zahlungsverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10003773": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 114/1932",
+     "zusatz": null,
+     "vor": "Zahlungen im Warenverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10003791": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 219/1936",
+     "zusatz": null,
+     "vor": "Clearing",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20004888": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 305/1936",
+     "zusatz": null,
+     "vor": "Clearing",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10003792": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 433/1936",
+     "zusatz": null,
+     "vor": "Clearing, Änderung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10003895": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 110/1958",
+     "zusatz": null,
+     "vor": "Zahlungen vor 1945",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10003858": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 42/1955",
+     "zusatz": null,
+     "vor": "Auslandstitel",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10003843": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 259/1954",
+     "zusatz": null,
+     "vor": "Anleihen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10003881": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 215/1957",
+     "zusatz": null,
+     "vor": "Anleihen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10003926": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 128/1960",
+     "zusatz": null,
+     "vor": "Handelsschulden",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10003948": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 206/1962",
+     "zusatz": null,
+     "vor": "ERP-Mittel",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20003489": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 89/2004",
+     "zusatz": null,
+     "vor": "ERP-Mittel, Ergänzung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10010319": {
+     "spalten": [
+      "pruef"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 269/1965",
+     "zusatz": null,
+     "vor": "Veterinär",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010318": {
+     "spalten": [
+      "pruef"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 34/1965",
+     "zusatz": null,
+     "vor": "Veterinär",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010317": {
+     "spalten": [
+      "pruef"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 17/1965",
+     "zusatz": null,
+     "vor": "Veterinär",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010423": {
+     "spalten": [
+      "pruef"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 510/1981",
+     "zusatz": null,
+     "vor": "Veterinärwesen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010200": {
+     "spalten": [
+      "pruef"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 240/1926",
+     "zusatz": null,
+     "vor": "Tierseuchen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010341": {
+     "spalten": [
+      "pruef"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 340/1970",
+     "zusatz": null,
+     "vor": "Pflanzeneinfuhr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010295": {
+     "spalten": [
+      "pruef"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 265/1960",
+     "zusatz": null,
+     "vor": "Pflanzenschutz",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010297": {
+     "spalten": [
+      "pruef"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 265/1960",
+     "zusatz": null,
+     "vor": "Pflanzenschutz",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010299": {
+     "spalten": [
+      "pruef"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 265/1960",
+     "zusatz": null,
+     "vor": "Pflanzenschutz",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010403": {
+     "spalten": [
+      "pruef"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 41/1978",
+     "zusatz": null,
+     "vor": "Pflanzenschutz",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005551": {
+     "spalten": [
+      "pruef"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 265/1960",
+     "zusatz": null,
+     "vor": "Pflanzenschutz",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20007144": {
+     "spalten": [
+      "pruef"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 265/1960",
+     "zusatz": null,
+     "vor": "Pflanzenschutz",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20004624": {
+     "spalten": [
+      "pruef"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 40/2006",
+     "zusatz": null,
+     "vor": "Tiergesundheit und Quarantäne",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20006977": {
+     "spalten": [
+      "pruef"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 126/2010",
+     "zusatz": null,
+     "vor": "Arzneimittelzulassung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011389": {
+     "spalten": [
+      "pruef"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 289/1967",
+     "zusatz": null,
+     "vor": "Prüfung von Messgeräten",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10004148": {
+     "spalten": [
+      "pruef"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 180/1973",
+     "zusatz": null,
+     "vor": "Punzen auf Uhrgehäusen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10004121": {
+     "spalten": [
+      "pruef"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 249/1972",
+     "zusatz": null,
+     "vor": "Transit-Ursprungszeugnisse",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006294": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 113/1972",
+     "zusatz": null,
+     "vor": "Fremdenverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006403": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 282/1975",
+     "zusatz": null,
+     "vor": "Fremdenverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006471": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 532/1976",
+     "zusatz": null,
+     "vor": "Fremdenverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006628": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 290/1979",
+     "zusatz": null,
+     "vor": "Fremdenverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006672": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 3/1981",
+     "zusatz": null,
+     "vor": "Fremdenverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006791": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 147/1985",
+     "zusatz": null,
+     "vor": "Fremdenverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006861": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 468/1987",
+     "zusatz": null,
+     "vor": "Fremdenverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10007575": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 887/1994",
+     "zusatz": null,
+     "vor": "Fremdenverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001622": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 228/2001",
+     "zusatz": null,
+     "vor": "Fremdenverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002046": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 134/2002",
+     "zusatz": null,
+     "vor": "Fremdenverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20003374": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 43/2004",
+     "zusatz": null,
+     "vor": "Fremdenverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006075": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 146/1998",
+     "zusatz": null,
+     "vor": "Fremdenverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006794": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 53/1985",
+     "zusatz": null,
+     "vor": "Erdgas- und Erdöllager",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006803": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 53/1985",
+     "zusatz": null,
+     "vor": "Erdgas- und Erdöllager",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20007209": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 39/2011",
+     "zusatz": null,
+     "vor": "Gaspipeline",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20011801": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 198/2021",
+     "zusatz": null,
+     "vor": "Gasversorgung im Notfall",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20007326": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 98/2011",
+     "zusatz": null,
+     "vor": "Wettbewerbspolitik",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011219": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. II Nr. 122/1934",
+     "zusatz": null,
+     "vor": "Handel über den Hafen Triest",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011218": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. II Nr. 58/1934",
+     "zusatz": null,
+     "vor": "Schifffahrt, Meistbegünstigung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    }
+   },
+   "weitere": {
+    "10007849": "Handelsabkommen gekündigt",
+    "10007850": "Handelsabkommen gekündigt",
+    "10007851": "Handelsabkommen gekündigt",
+    "20011382": "Handelsabkommen gekündigt",
+    "20011452": "Handelsabkommen gekündigt",
+    "10004980": "Aufhebung",
+    "10004991": "Aufhebung",
+    "10005034": "Aufhebung",
+    "10006765": "Abkommen mit der EWG vor dem EU-Beitritt, laut RIS teils überholt",
+    "10007035": "Abkommen mit der EWG vor dem EU-Beitritt, laut RIS teils überholt",
+    "10007056": "Abkommen mit der EWG vor dem EU-Beitritt, laut RIS teils überholt",
+    "10007057": "Abkommen mit der EWG vor dem EU-Beitritt, laut RIS teils überholt",
+    "10007068": "Abkommen mit der EWG vor dem EU-Beitritt, laut RIS teils überholt",
+    "10007073": "Abkommen mit der EWG vor dem EU-Beitritt, laut RIS teils überholt",
+    "10007200": "Abkommen mit der EWG vor dem EU-Beitritt, laut RIS teils überholt",
+    "10007252": "Abkommen mit der EWG vor dem EU-Beitritt, laut RIS teils überholt",
+    "10007253": "Abkommen mit der EWG vor dem EU-Beitritt, laut RIS teils überholt",
+    "10007262": "Abkommen mit der EWG vor dem EU-Beitritt, laut RIS teils überholt",
+    "10007412": "Abkommen mit der EWG vor dem EU-Beitritt, laut RIS teils überholt",
+    "10003852": "Garantie oder Bürgschaft für einen Kredit der Weltbank",
+    "10003853": "Garantie oder Bürgschaft für einen Kredit der Weltbank",
+    "10003865": "Garantie oder Bürgschaft für einen Kredit der Weltbank",
+    "10003886": "Garantie oder Bürgschaft für einen Kredit der Weltbank",
+    "10003887": "Garantie oder Bürgschaft für einen Kredit der Weltbank",
+    "10003904": "Garantie oder Bürgschaft für einen Kredit der Weltbank",
+    "10003947": "Garantie oder Bürgschaft für einen Kredit der Weltbank",
+    "20002665": "Garantie oder Bürgschaft für einen Kredit der Weltbank",
+    "10002922": "Patentdokumentation und internationale Organisationen",
+    "10002275": "Patentdokumentation und internationale Organisationen",
+    "10003011": "Patentdokumentation und internationale Organisationen",
+    "10000680": "Patentdokumentation und internationale Organisationen"
+   },
+   "mehrseitig": [
+    {
+     "nr": "10006286",
+     "spalte": "invest",
+     "name": "ICSID-Übereinkommen (Streit zwischen Staat und ausländischem Investor)",
+     "fundstelle": "BGBl. Nr. 357/1971"
+    },
+    {
+     "nr": "10002016",
+     "spalte": "invest",
+     "name": "New Yorker Übereinkommen (ausländische Schiedssprüche)",
+     "fundstelle": "BGBl. Nr. 200/1961"
+    },
+    {
+     "nr": "10007649",
+     "spalte": "handel",
+     "name": "WTO-Abkommen",
+     "fundstelle": "BGBl. Nr. 1/1995"
+    },
+    {
+     "nr": "10007298",
+     "spalte": "handel",
+     "name": "Abkommen über den Europäischen Wirtschaftsraum (EWR)",
+     "fundstelle": "BGBl. Nr. 909/1993"
+    },
+    {
+     "nr": "10002854",
+     "spalte": "handel",
+     "name": "UN-Kaufrecht",
+     "fundstelle": "BGBl. Nr. 96/1988"
+    },
+    {
+     "nr": "10002271",
+     "spalte": "schutz",
+     "name": "Pariser Verbandsübereinkunft (gewerbliches Eigentum)",
+     "fundstelle": "BGBl. Nr. 399/1973"
+    },
+    {
+     "nr": "10003692",
+     "spalte": "schutz",
+     "name": "Protokoll zum Madrider Markenabkommen",
+     "fundstelle": "BGBl. III Nr. 32/1999"
+    },
+    {
+     "nr": "10002460",
+     "spalte": "schutz",
+     "name": "Europäisches Patentübereinkommen",
+     "fundstelle": "BGBl. Nr. 350/1979"
+    },
+    {
+     "nr": "10007986",
+     "spalte": "sonstiges",
+     "name": "Vertrag über die Energiecharta",
+     "fundstelle": "BGBl. III Nr. 81/1998"
+    }
+   ]
+  },
+  "grenze": {
+   "datei": "grenzvertraege.html",
+   "spalten": [
+    {
+     "id": "verlauf",
+     "name": "Verlauf und Vermessung der Grenze"
+    },
+    {
+     "id": "uebergang",
+     "name": "Grenzübergänge und Abfertigung"
+    },
+    {
+     "id": "wasser",
+     "name": "Flüsse, Seen, Wasserkraft"
+    },
+    {
+     "id": "umwelt",
+     "name": "Umwelt"
+    },
+    {
+     "id": "sonstiges",
+     "name": "Sonstiges"
+    }
+   ],
+   "lean": {
+    "modul": "Grenzvertraege",
+    "seite": "Grenze, Flüsse und Umwelt",
+    "arten": {
+     "verlauf": "verlauf",
+     "uebergang": "uebergang",
+     "wasser": "gewaesser",
+     "umwelt": "umwelt",
+     "sonstiges": "sonstiges"
+    },
+    "merkmale": {
+     "nachtrag": "Änderung, Ergänzung oder sonst ein Nachtrag",
+     "eingeschraenkt": "laut RIS teilweise außer Kraft"
+    }
+   },
+   "eintraege": {
+    "10000568": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 490/1975",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000649": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 388/1979",
+     "zusatz": null,
+     "vor": "Grenzkommission",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10001275": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 633/1993",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20003697": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 126/2004",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005012": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 150/2006",
+     "zusatz": null,
+     "vor": "Grenzzeichen und Vermessung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000591": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 585/1976",
+     "zusatz": null,
+     "vor": "Ergänzungen",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10000603": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 585/1976",
+     "zusatz": null,
+     "vor": "Ergänzungen",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10000712": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 288/1981",
+     "zusatz": null,
+     "vor": "Grenzdokumente",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000714": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 288/1981",
+     "zusatz": null,
+     "vor": "Grenzdokumente",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20009618": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 150/2016",
+     "zusatz": null,
+     "vor": "Grenzdokumente",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000346": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 228/1960",
+     "zusatz": null,
+     "vor": "Grenzzeichen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000508": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 331/1972",
+     "zusatz": null,
+     "vor": "Grenzzeichen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000507": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 331/1972",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000064": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 396/1922",
+     "zusatz": null,
+     "vor": "Grenzregelung 1922",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000070": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 396/1922",
+     "zusatz": null,
+     "vor": "Grenzregelung 1922",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000572": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 344/1975",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000587": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 344/1975",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000423": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 229/1966",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000144": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 303/1930",
+     "zusatz": null,
+     "vor": "Grenzstatut",
+     "nach": "laut RIS teilweise außer Kraft",
+     "nachtrag": false,
+     "eingeschraenkt": true
+    },
+    "10000147": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 303/1930",
+     "zusatz": null,
+     "vor": "Grenzstatut",
+     "nach": "laut RIS teilweise außer Kraft",
+     "nachtrag": false,
+     "eingeschraenkt": true
+    },
+    "20005059": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 134/2006",
+     "zusatz": null,
+     "vor": "Änderungen und Ergänzungen",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20003632": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 112/2004",
+     "zusatz": null,
+     "vor": "Änderungen und Ergänzungen",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20003617": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 111/2004",
+     "zusatz": null,
+     "vor": "Änderung des Verlaufs",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20007989": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 136/2012",
+     "zusatz": null,
+     "vor": "Änderung des Verlaufs",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20004514": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 225/2005",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20007563": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 176/2011",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10001476": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 69/1997",
+     "zusatz": null,
+     "vor": "Abschnitte II, IV bis VII und andere",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000104": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 93/1928",
+     "zusatz": null,
+     "vor": "Rechtsfragen aus der Grenzziehung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000405": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 72/1965",
+     "zusatz": null,
+     "vor": "Grenzzeichen erhalten",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10001040": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 656/1990",
+     "zusatz": null,
+     "vor": "Änderung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20004784": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 63/2006",
+     "zusatz": null,
+     "vor": "Änderung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10005365": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 99/1971",
+     "zusatz": null,
+     "vor": "Kufstein",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005366": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 101/1971",
+     "zusatz": null,
+     "vor": "Dürrnberg/Neuhäusl",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005378": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 308/1972",
+     "zusatz": null,
+     "vor": "Neustift/Gottsdorf",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005379": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 311/1972",
+     "zusatz": null,
+     "vor": "Walserschanz",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005396": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 442/1974",
+     "zusatz": null,
+     "vor": "Reit im Winkl",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005397": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 440/1974",
+     "zusatz": null,
+     "vor": "Neuhaus/Inn",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005398": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 707/1974",
+     "zusatz": null,
+     "vor": "Salzburg Hauptbahnhof",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005407": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 492/1975",
+     "zusatz": null,
+     "vor": "Obernberg am Inn",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005408": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 493/1975",
+     "zusatz": null,
+     "vor": "Schleching",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005419": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 447/1976",
+     "zusatz": null,
+     "vor": "Leutaschschanz",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005436": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 301/1977",
+     "zusatz": null,
+     "vor": "Zollhaus Erl",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005456": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 505/1978",
+     "zusatz": null,
+     "vor": "Simbach-Innbrücke",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005478": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 104/1980",
+     "zusatz": null,
+     "vor": "Wegscheid",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005479": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 572/1980",
+     "zusatz": null,
+     "vor": "Bayrischzell",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005492": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 95/1981",
+     "zusatz": null,
+     "vor": "Passau-Voglau",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005494": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 371/1981",
+     "zusatz": null,
+     "vor": "Stadthafen Bregenz",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005514": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 51/1982",
+     "zusatz": null,
+     "vor": "Braunau am Inn",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005541": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 241/1983",
+     "zusatz": null,
+     "vor": "Pfronten",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005542": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 242/1983",
+     "zusatz": null,
+     "vor": "Hinterschiffl/Kohlstatt",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005562": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 207/1984",
+     "zusatz": null,
+     "vor": "Großgmain/Bayerisch Gmain",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005576": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 122/1985",
+     "zusatz": null,
+     "vor": "Oberreute/Sulzberg",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005609": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 507/1986",
+     "zusatz": null,
+     "vor": "über den Steinbach",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005623": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 195/1987",
+     "zusatz": null,
+     "vor": "Passau-Saming",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005624": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 196/1987",
+     "zusatz": null,
+     "vor": "Scheidegg/Weienried",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005684": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 133/1989",
+     "zusatz": null,
+     "vor": "Breitenberg",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005712": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 490/1990",
+     "zusatz": null,
+     "vor": "Passau-Mariahilf",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20000482": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 96/1985",
+     "zusatz": null,
+     "vor": "Kufstein, Änderung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10005363": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 339/1970",
+     "zusatz": null,
+     "vor": "Zoll und Pass, Personenverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011301": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 239/1957",
+     "zusatz": null,
+     "vor": "Grenzübergang",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005424": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 472/1976",
+     "zusatz": null,
+     "vor": "Grenzabfertigung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005584": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 472/1985",
+     "zusatz": null,
+     "vor": "Grenzabfertigung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005586": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 470/1985",
+     "zusatz": null,
+     "vor": "Grenzabfertigung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005627": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 123/1987",
+     "zusatz": null,
+     "vor": "Grenzabfertigung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005287": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 10/1965",
+     "zusatz": null,
+     "vor": "Grenzabfertigung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005288": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 11/1965",
+     "zusatz": null,
+     "vor": "Grenzabfertigung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005315": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 21/1968",
+     "zusatz": null,
+     "vor": "Grenzabfertigung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005367": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 53/1971",
+     "zusatz": null,
+     "vor": "Grenzabfertigung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005425": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 474/1976",
+     "zusatz": null,
+     "vor": "Grenzabfertigung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002976": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 102/2003",
+     "zusatz": null,
+     "vor": "Grenzabfertigung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005809": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 62/2008",
+     "zusatz": null,
+     "vor": "Grenzabfertigung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20003369": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 36/2004",
+     "zusatz": null,
+     "vor": "Grenzabfertigung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20003371": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 39/2004",
+     "zusatz": null,
+     "vor": "Grenzabfertigung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20000849": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 133/2000",
+     "zusatz": null,
+     "vor": "Gaißau/Rheineck",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20000850": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 134/2000",
+     "zusatz": null,
+     "vor": "Wiesenrain/Widnau",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005368": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 203/1971",
+     "zusatz": null,
+     "vor": "Pass- und Zollabfertigung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20008616": {
+     "spalten": [
+      "uebergang"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 277/2013",
+     "zusatz": null,
+     "vor": "Nachnutzung der Grenzzollämter",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010194": {
+     "spalten": [
+      "wasser"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 436/1925",
+     "zusatz": null,
+     "vor": "Rhein",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010273": {
+     "spalten": [
+      "wasser"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 178/1955",
+     "zusatz": null,
+     "vor": "Rhein",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010209": {
+     "spalten": [
+      "wasser"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 333/1931",
+     "zusatz": null,
+     "vor": "Rhein",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20012895": {
+     "spalten": [
+      "wasser"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 66/2025",
+     "zusatz": null,
+     "vor": "Rhein",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005938": {
+     "spalten": [
+      "wasser"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 99/2008",
+     "zusatz": null,
+     "vor": "Inn",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010292": {
+     "spalten": [
+      "wasser"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 224/1959",
+     "zusatz": null,
+     "vor": "Saalach, Wasserkraft",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010276": {
+     "spalten": [
+      "wasser"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 119/1956",
+     "zusatz": null,
+     "vor": "Mur",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010277": {
+     "spalten": [
+      "wasser"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 119/1956",
+     "zusatz": null,
+     "vor": "Mur",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010342": {
+     "spalten": [
+      "wasser"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 106/1970",
+     "zusatz": null,
+     "vor": "Grenzgewässer",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010343": {
+     "spalten": [
+      "wasser"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 106/1970",
+     "zusatz": null,
+     "vor": "Grenzgewässer",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010293": {
+     "spalten": [
+      "wasser"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 225/1959",
+     "zusatz": null,
+     "vor": "Gewässer im Grenzgebiet",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010405": {
+     "spalten": [
+      "wasser"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 309/1978",
+     "zusatz": null,
+     "vor": "Betreten regulierter Grenzgewässer",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010476": {
+     "spalten": [
+      "umwelt"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 415/1985",
+     "zusatz": null,
+     "vor": "Umweltschutz",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010587": {
+     "spalten": [
+      "umwelt"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 112/1989",
+     "zusatz": null,
+     "vor": "Umweltschutz",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010604": {
+     "spalten": [
+      "umwelt"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 39/1990",
+     "zusatz": null,
+     "vor": "Umweltschutz",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20003907": {
+     "spalten": [
+      "umwelt"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 1/2005",
+     "zusatz": null,
+     "vor": "Umweltverträglichkeitsprüfung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20006379": {
+     "spalten": [
+      "umwelt"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 72/2009",
+     "zusatz": null,
+     "vor": "Verbringung von Abfällen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001721": {
+     "spalten": [
+      "umwelt"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 266/2001",
+     "zusatz": null,
+     "vor": "Melker Prozess (Kernkraftwerk Temelín)",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000296": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 245/1957",
+     "zusatz": null,
+     "vor": "Amtshaftung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000086": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 178/1926",
+     "zusatz": null,
+     "vor": "Jagdrechte",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10000277": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 42/1956",
+     "zusatz": null,
+     "vor": "Einforstungsrechte",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10001392": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 421/1995",
+     "zusatz": null,
+     "vor": "Zusammenarbeit von Gemeinden und Ländern",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20003620": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 115/2004",
+     "zusatz": null,
+     "vor": "Zusammenarbeit von Gemeinden und Ländern",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010227": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 109/1937",
+     "zusatz": null,
+     "vor": "Ärzte im Grenzgebiet",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005933": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 314/1995",
+     "zusatz": null,
+     "vor": "Prozessionen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005931": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 312/1995",
+     "zusatz": null,
+     "vor": "Zugang zu einer Kirche",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005932": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 313/1995",
+     "zusatz": null,
+     "vor": "Zugang zu einer Kirche",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10006242": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 197/1958",
+     "zusatz": null,
+     "vor": "Salinenkonvention",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010310": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 296/1963",
+     "zusatz": null,
+     "vor": "Almweiden",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005988": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 594/1996",
+     "zusatz": null,
+     "vor": "Schigebiet",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    }
+   },
+   "weitere": {
+    "10001422": "Untersuchung von Vorfällen an der Grenze, gekündigt",
+    "10010962": "Umweltprogramm der Vereinten Nationen"
+   },
+   "mehrseitig": [
+    {
+     "nr": "10011134",
+     "spalte": "wasser",
+     "name": "Donauschutzübereinkommen",
+     "fundstelle": "BGBl. III Nr. 139/1998"
+    },
+    {
+     "nr": "10010304",
+     "spalte": "wasser",
+     "name": "Übereinkommen über den Schutz des Bodensees gegen Verunreinigung",
+     "fundstelle": "BGBl. Nr. 289/1961"
+    },
+    {
+     "nr": "10010876",
+     "spalte": "umwelt",
+     "name": "Alpenkonvention",
+     "fundstelle": "BGBl. Nr. 477/1995"
+    },
+    {
+     "nr": "20002267",
+     "spalte": "umwelt",
+     "name": "Alpenkonvention, Protokoll Naturschutz und Landschaftspflege",
+     "fundstelle": "BGBl. III Nr. 236/2002"
+    },
+    {
+     "nr": "20002266",
+     "spalte": "umwelt",
+     "name": "Alpenkonvention, Protokoll Bodenschutz",
+     "fundstelle": "BGBl. III Nr. 235/2002"
+    },
+    {
+     "nr": "20002262",
+     "spalte": "umwelt",
+     "name": "Alpenkonvention, Protokoll Berglandwirtschaft",
+     "fundstelle": "BGBl. III Nr. 231/2002"
+    },
+    {
+     "nr": "20002263",
+     "spalte": "umwelt",
+     "name": "Alpenkonvention, Protokoll Raumplanung",
+     "fundstelle": "BGBl. III Nr. 232/2002"
+    },
+    {
+     "nr": "20002264",
+     "spalte": "umwelt",
+     "name": "Alpenkonvention, Protokoll Bergwald",
+     "fundstelle": "BGBl. III Nr. 233/2002"
+    },
+    {
+     "nr": "20002261",
+     "spalte": "umwelt",
+     "name": "Alpenkonvention, Protokoll Tourismus",
+     "fundstelle": "BGBl. III Nr. 230/2002"
+    },
+    {
+     "nr": "20002265",
+     "spalte": "umwelt",
+     "name": "Alpenkonvention, Protokoll Verkehr",
+     "fundstelle": "BGBl. III Nr. 234/2002"
+    },
+    {
+     "nr": "20002269",
+     "spalte": "umwelt",
+     "name": "Alpenkonvention, Protokoll Energie",
+     "fundstelle": "BGBl. III Nr. 237/2002"
+    },
+    {
+     "nr": "10010432",
+     "spalte": "umwelt",
+     "name": "Washingtoner Artenschutzübereinkommen",
+     "fundstelle": "BGBl. Nr. 188/1982"
+    },
+    {
+     "nr": "20009674",
+     "spalte": "umwelt",
+     "name": "Pariser Klimaübereinkommen",
+     "fundstelle": "BGBl. III Nr. 197/2016"
+    },
+    {
+     "nr": "10011060",
+     "spalte": "umwelt",
+     "name": "Espoo-Konvention (Umweltprüfung über Grenzen)",
+     "fundstelle": "BGBl. III Nr. 201/1997"
+    },
+    {
+     "nr": "20004171",
+     "spalte": "umwelt",
+     "name": "Aarhus-Konvention (Umweltinformation und Beteiligung)",
+     "fundstelle": "BGBl. III Nr. 88/2005"
     }
    ]
   }

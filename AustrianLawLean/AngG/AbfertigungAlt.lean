@@ -198,7 +198,7 @@ theorem selbstkuendigung_kein_anspruch_alt :
 theorem gleichlauf_ausschlussgruende (b : Beendigung) (ht : b ≠ .tod)
     (hz : b ≠ .kuendigungDurchArbeitnehmerTeilzeitMSchGVKG) :
     anspruch b = .ausgeschlossenVorbehalt23a ↔
-      BMSVG.Abfertigung.ergebnis { beendigung := b, beitragsmonate := 36 }
+      BMSVG.Abfertigung.ergebnis { beendigung := b, beitragsmonate := 36, pensionsfall := .keiner }
         = .nurWeiterveranlagung := by
   cases b <;> simp_all [anspruch, BMSVG.Abfertigung.ergebnis, BMSVG.Abfertigung.ausschluss,
     BMSVG.Abfertigung.ausnahmeAbs4]

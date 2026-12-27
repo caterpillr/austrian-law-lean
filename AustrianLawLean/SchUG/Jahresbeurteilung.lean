@@ -13,7 +13,7 @@ Ab 1. September 2027 gilt § 20 neu (`NOR40281989`).
 
 * **Feststellungsprüfung:** Hat ein Schüler länger gefehlt und ist keine sichere Note möglich, muss er eine Prüfung machen. Sie ist zwei Wochen vorher anzukündigen, an Berufsschulen mit Lehrgängen ab 1. September 2027 eine Woche.
 * **Nachtragsprüfung:** Wer ohne eigenes Verschulden zu viel versäumt hat, bekommt acht bis zwölf Wochen mehr Zeit. Nicht bestanden? Der Antrag auf Wiederholung ist bis zum dritten Tag danach möglich.
-* **Praktischer Unterricht:** Wer mehr als das Achtfache der Wochenstunden versäumt, muss die Praxis nachholen und eine Prüfung ablegen, sonst gibt es keine Note.
+* **Praktischer Unterricht an berufsbildenden mittleren und höheren Schulen, Praxis und Sport an Bildungsanstalten für Elementar- oder Sozialpädagogik:** Wer mehr als das Achtfache der Wochenstunden versäumt, muss die Praxis nachholen und eine Prüfung ablegen, sonst gibt es keine Note.
 * **Klassenkonferenz:** Sie tagt von Mittwoch bis Freitag der vorletzten Schulwoche. Die Entscheidung ist am nächsten Tag bekanntzugeben.
 
 ## Rechtsprechung
@@ -30,7 +30,8 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 * **Zwei Wochen vorher (§ 20 Abs 2):** Die Ankündigung am 14. Tag vor der Prüfung genügt. Ist dieser Tag frei, ist offen, ob der Werktag davor oder danach zählt (`SchUG.Rueckwaertsfrist`).
 * **Ende der zwölf Wochen (§ 20 Abs 3):** Fällt es auf einen freien Tag, ist der nächste Werktag `offen`.
 * **Nachtragsprüfung an Berufsschulen mit Lehrgängen (§ 20 Abs 3):** Der Text ersetzt nur die Obergrenze. Die acht Wochen gelten im Modell auch dort.
-* **Neuer Termin bei Krankheit:** Die Leistungsbeurteilungsverordnung (§ 21 Abs 9) nennt den 30. November als letzten Tag. Das rechnet das Modell nicht.
+* **Neuer Termin nach gerechtfertigter Verhinderung:** Die Leistungsbeurteilungsverordnung (§ 21 Abs 9 und 12) erlaubt ihn bis 30. November. Für das Wintersemester einer 10. bis 13. Schulstufe ist es der 31. Mai, an Berufsschulen mit Lehrgängen die erste Unterrichtswoche der nächsten Schulstufe. Das Modell rechnet die Verordnung nicht und gibt `offen`.
+* **Zwei Wochen für die Wiederholung der Nachtragsprüfung (§ 20 Abs 3):** Ob sie ab der Prüfung oder ab dem Antrag laufen, ist `offen`.
 
 ## Nicht modelliert
 
@@ -84,7 +85,7 @@ inductive Regelung where
   | feststellungspruefung
   /-- Abs 3 Satz 2: Wiederholung der Nachtragsprüfung. -/
   | wiederholungDerNachtragspruefung
-  /-- Abs 4: Prüfung nach versäumtem praktischem Unterricht. -/
+  /-- Abs 4: Prüfung nach versäumtem praktischem Unterricht. Zusätzlich kommt es auf das Fach an (`Praxisfach`). -/
   | praktischerUnterricht
   /-- Abs 6: Klassenkonferenz und Bekanntgabe. -/
   | klassenkonferenz
@@ -101,7 +102,8 @@ def gilt : Klasse → Regelung → Bool
   | .ersteStufe, r => r == .jahresleistung
   | .semestrierteOberstufe, r => r != .wiederholungDerNachtragspruefung
   | .pflegeLehranstalt, r => r != .praktischerUnterricht
-  | .lehrgangsberufsschule, _ | .andere, _ => true
+  | .lehrgangsberufsschule, r => r != .praktischerUnterricht
+  | .andere, _ => true
 
 /-! ### Feststellungsprüfung (Abs 2) -/
 
@@ -127,10 +129,11 @@ def rechtzeitigAngekuendigt (k : Klasse) (angekuendigt pruefung : Datum) : Wertu
 def stundungNoetig (k : Klasse) (ohneVerschulden erfolgZuErwarten : Wertung) : Wertung :=
   und (ofBool (gilt k .feststellungspruefung)) (und ohneVerschulden (nicht erfolgZuErwarten))
 
-/-- § 20 Abs 3 Satz 1: Liegt der neue Termin im erlaubten Zeitraum? Mindestens acht und höchstens zwölf Wochen nach dem ursprünglichen Termin. An lehrgangsmäßigen Berufsschulen darf es bis zum Beginn des nächsten passenden Lehrgangs dauern (`naechsterLehrgang`; fehlt er, bleibt die Grenze offen).
+/-- § 20 Abs 3 Satz 1: Liegt der neue Termin im erlaubten Zeitraum? Mindestens acht und höchstens zwölf Wochen nach dem ursprünglichen Termin. An lehrgangsmäßigen Berufsschulen darf es bis zum Beginn des nächsten passenden Lehrgangs dauern (`naechsterLehrgang`; fehlt er, bleibt die Grenze offen). `verhindert`: Der Schüler konnte an einem Nachtragstermin gerechtfertigt nicht antreten; die Grenze bestimmt dann die Leistungsbeurteilungsverordnung, das Ergebnis ist offen.
     * @key 10009600/p20/abs3/satz1 -/
-def nachtragsterminErlaubt (k : Klasse) (urspruenglich termin : Datum) (naechsterLehrgang : Option Datum) : Wertung :=
+def nachtragsterminErlaubt (k : Klasse) (verhindert : Bool) (urspruenglich termin : Datum) (naechsterLehrgang : Option Datum) : Wertung :=
   if termin.toTag < urspruenglich.toTag + 7 * 8 then .nein
+  else if verhindert then .offen
   else if k = .lehrgangsberufsschule then
     match naechsterLehrgang with
     | some beginn => ofBool (Datum.le termin beginn)
@@ -145,13 +148,28 @@ def antragsende (pruefung : Datum) : Ende := Regel.art5.ende argKalender (pruefu
 def wiederholungZuzulassen (k : Klasse) (pruefung antrag : Datum) : Wertung :=
   und (ofBool (gilt k .wiederholungDerNachtragspruefung)) ((antragsende pruefung).rechtzeitig antrag.toTag)
 
+/-- § 20 Abs 3 Satz 2: Liegt die Wiederholung der Nachtragsprüfung in den zwei Wochen? Sicher ist der Zeitraum ab der Prüfung. Ob die Frist erst ab dem Antrag läuft, ist offen.
+    * @key 10009600/p20/abs3/satz2 -/
+def wiederholungInZweiWochen (pruefung antrag termin : Datum) : Wertung :=
+  (Ende.aus (pruefung.toTag + 14) (Rueckwaertsfrist.mitOderOhneVerlaengerung (antrag.toTag + 14)).spaet).rechtzeitig termin.toTag
+
 /-! ### Versäumter praktischer Unterricht (Abs 4) -/
+
+/-- Fächer, für die § 20 Abs 4 gilt. -/
+inductive Praxisfach where
+  /-- Praktischer Unterricht an einer berufsbildenden mittleren oder höheren Schule. -/
+  | praktischerUnterrichtBmhs
+  /-- Praxis (etwa Kindergarten, Hort, Heim) oder Sport an einer Bildungsanstalt für Elementar- oder Sozialpädagogik. -/
+  | bildungsanstaltPraxisOderSport
+  /-- Alle anderen Fächer und Schulen, auch praktische Fächer an Gymnasium, Mittelschule oder Berufsschule. -/
+  | anderes
+  deriving DecidableEq, Repr
 
 /-- § 20 Abs 4 und Abs 10 Z 4: Hat der Schüler zu viele Stunden versäumt? Die Regel gilt für praktischen Unterricht an berufsbildenden mittleren und höheren Schulen und für Praxis und Sport an Bildungsanstalten für Elementar- oder Sozialpädagogik. Die Grenze ist das Achtfache der Wochenstunden im Jahr, in der semestrierten Oberstufe das Vierfache im Semester.
     * @key 10009600/p20/abs4/satz1
     * @key 10009600/p20/abs10/z4 -/
-def zuVielVersaeumt (k : Klasse) (wochenstunden versaeumt : Nat) : Bool :=
-  gilt k .praktischerUnterricht && decide ((if k = .semestrierteOberstufe then 4 else 8) * wochenstunden < versaeumt)
+def zuVielVersaeumt (k : Klasse) (f : Praxisfach) (wochenstunden versaeumt : Nat) : Bool :=
+  gilt k .praktischerUnterricht && f != .anderes && decide ((if k = .semestrierteOberstufe then 4 else 8) * wochenstunden < versaeumt)
 
 /-- Wie es im praktischen Fach weitergeht. -/
 inductive PraxisFolge where
@@ -169,8 +187,8 @@ inductive PraxisFolge where
     * @key 10009600/p20/abs4/satz1
     * @key 10009600/p20/abs4/satz2
     * @key 10009600/p20/abs4/satz3 -/
-def praxisFolge (k : Klasse) (wochenstunden versaeumt : Nat) (nachgeholt verzichtet : Bool) : PraxisFolge :=
-  if !zuVielVersaeumt k wochenstunden versaeumt then .normaleBeurteilung
+def praxisFolge (k : Klasse) (f : Praxisfach) (wochenstunden versaeumt : Nat) (nachgeholt verzichtet : Bool) : PraxisFolge :=
+  if !zuVielVersaeumt k f wochenstunden versaeumt then .normaleBeurteilung
   else if verzichtet then .keineNote
   else if nachgeholt then .pruefung
   else .zuerstNachholen
@@ -212,13 +230,14 @@ example : feststellungspruefungNoetig .andere .ja .nein = .ja ∧ feststellungsp
 
 /-- **Verschoben um acht bis zwölf Wochen.** Enden die zwölf Wochen am Pfingstmontag, 17. Mai 2027, ist der Dienstag offen. -/
 theorem nachtrag_acht_bis_zwoelf_wochen :
-    nachtragsterminErlaubt .andere ⟨2027, 4, 5⟩ ⟨2027, 5, 30⟩ none = .nein ∧ nachtragsterminErlaubt .andere ⟨2027, 4, 5⟩ ⟨2027, 5, 31⟩ none = .ja ∧
-    nachtragsterminErlaubt .andere ⟨2027, 4, 5⟩ ⟨2027, 6, 28⟩ none = .ja ∧ nachtragsterminErlaubt .andere ⟨2027, 4, 5⟩ ⟨2027, 6, 29⟩ none = .nein ∧
-    nachtragsterminErlaubt .andere ⟨2027, 3, 2⟩ ⟨2027, 5, 25⟩ none = .ja ∧ nachtragsterminErlaubt .andere ⟨2027, 2, 22⟩ ⟨2027, 5, 17⟩ none = .ja ∧
-    nachtragsterminErlaubt .andere ⟨2027, 2, 22⟩ ⟨2027, 5, 18⟩ none = .offen ∧ nachtragsterminErlaubt .andere ⟨2027, 2, 22⟩ ⟨2027, 5, 19⟩ none = .nein ∧
-    nachtragsterminErlaubt .lehrgangsberufsschule ⟨2027, 4, 5⟩ ⟨2027, 11, 2⟩ (some ⟨2027, 11, 2⟩) = .ja ∧
-    nachtragsterminErlaubt .lehrgangsberufsschule ⟨2027, 4, 5⟩ ⟨2027, 11, 3⟩ (some ⟨2027, 11, 2⟩) = .nein ∧
-    nachtragsterminErlaubt .lehrgangsberufsschule ⟨2027, 4, 5⟩ ⟨2027, 11, 3⟩ none = .offen := by decide +kernel
+    nachtragsterminErlaubt .andere false ⟨2027, 4, 5⟩ ⟨2027, 5, 30⟩ none = .nein ∧ nachtragsterminErlaubt .andere false ⟨2027, 4, 5⟩ ⟨2027, 5, 31⟩ none = .ja ∧
+    nachtragsterminErlaubt .andere false ⟨2027, 4, 5⟩ ⟨2027, 6, 28⟩ none = .ja ∧ nachtragsterminErlaubt .andere false ⟨2027, 4, 5⟩ ⟨2027, 6, 29⟩ none = .nein ∧
+    nachtragsterminErlaubt .andere false ⟨2027, 3, 2⟩ ⟨2027, 5, 25⟩ none = .ja ∧ nachtragsterminErlaubt .andere false ⟨2027, 2, 22⟩ ⟨2027, 5, 17⟩ none = .ja ∧
+    nachtragsterminErlaubt .andere false ⟨2027, 2, 22⟩ ⟨2027, 5, 18⟩ none = .offen ∧ nachtragsterminErlaubt .andere false ⟨2027, 2, 22⟩ ⟨2027, 5, 19⟩ none = .nein ∧
+    nachtragsterminErlaubt .lehrgangsberufsschule false ⟨2027, 4, 5⟩ ⟨2027, 11, 2⟩ (some ⟨2027, 11, 2⟩) = .ja ∧
+    nachtragsterminErlaubt .lehrgangsberufsschule false ⟨2027, 4, 5⟩ ⟨2027, 11, 3⟩ (some ⟨2027, 11, 2⟩) = .nein ∧
+    nachtragsterminErlaubt .lehrgangsberufsschule false ⟨2027, 4, 5⟩ ⟨2027, 11, 3⟩ none = .offen ∧
+    nachtragsterminErlaubt .andere true ⟨2027, 4, 5⟩ ⟨2027, 9, 1⟩ none = .offen ∧ nachtragsterminErlaubt .andere true ⟨2027, 4, 5⟩ ⟨2027, 5, 30⟩ none = .nein := by decide +kernel
 
 /-- **Nachtragsprüfung nicht bestanden:** Der Antrag auf Wiederholung ist bis zum dritten Tag danach möglich. Bei einer Prüfung am Dienstag ist das der Freitag, bei einer Prüfung am Donnerstag der Montag. In der semestrierten Oberstufe gibt es diese Wiederholung nicht. -/
 theorem nachtrag_wiederholen :
@@ -227,13 +246,20 @@ theorem nachtrag_wiederholen :
     wiederholungZuzulassen .semestrierteOberstufe ⟨2027, 6, 1⟩ ⟨2027, 6, 2⟩ = .nein ∧
     wiederholungZuzulassen .andere ⟨2027, 3, 23⟩ ⟨2027, 3, 30⟩ = .offen := by decide +kernel
 
-/-- **Fehlstunden im praktischen Unterricht:** Bei drei Wochenstunden sind 24 versäumte Stunden im Jahr noch unschädlich, 25 nicht mehr. In der semestrierten Oberstufe liegt die Grenze bei 12 im Semester. -/
+/-- **Zweiter Versuch in zwei Wochen:** Nach einer Prüfung am Dienstag, 1. Juni 2027, und einem Antrag am Freitag ist ein Termin bis 15. Juni sicher in der Frist, bis 18. Juni ist es offen, am 19. zu spät. -/
+theorem nachtrag_zweiter_versuch :
+    [15, 16, 18, 19].map (fun t => wiederholungInZweiWochen ⟨2027, 6, 1⟩ ⟨2027, 6, 4⟩ ⟨2027, 6, t⟩) = [.ja, .offen, .offen, .nein] ∧
+    [15, 16].map (fun t => wiederholungInZweiWochen ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, t⟩) = [.ja, .nein] := by decide +kernel
+
+/-- **Fehlstunden im praktischen Unterricht:** Bei drei Wochenstunden sind 24 versäumte Stunden im Jahr noch unschädlich, 25 nicht mehr. In der semestrierten Oberstufe liegt die Grenze bei 12 im Semester. An Gymnasien, Mittelschulen und Berufsschulen gilt die Regel nicht. -/
 theorem praxis_fehlstunden :
-    zuVielVersaeumt .andere 3 24 = false ∧ zuVielVersaeumt .andere 3 25 = true ∧
-    zuVielVersaeumt .semestrierteOberstufe 3 12 = false ∧ zuVielVersaeumt .semestrierteOberstufe 3 13 = true ∧
-    zuVielVersaeumt .pflegeLehranstalt 3 25 = false ∧
-    praxisFolge .andere 3 24 false false = .normaleBeurteilung ∧ praxisFolge .andere 3 25 false false = .zuerstNachholen ∧
-    praxisFolge .andere 3 25 true false = .pruefung ∧ praxisFolge .andere 3 25 true true = .keineNote := by decide
+    zuVielVersaeumt .andere .praktischerUnterrichtBmhs 3 24 = false ∧ zuVielVersaeumt .andere .praktischerUnterrichtBmhs 3 25 = true ∧
+    zuVielVersaeumt .semestrierteOberstufe .praktischerUnterrichtBmhs 3 12 = false ∧ zuVielVersaeumt .semestrierteOberstufe .praktischerUnterrichtBmhs 3 13 = true ∧
+    zuVielVersaeumt .pflegeLehranstalt .praktischerUnterrichtBmhs 3 25 = false ∧
+    praxisFolge .andere .praktischerUnterrichtBmhs 3 24 false false = .normaleBeurteilung ∧ praxisFolge .andere .praktischerUnterrichtBmhs 3 25 false false = .zuerstNachholen ∧
+    praxisFolge .andere .praktischerUnterrichtBmhs 3 25 true false = .pruefung ∧ praxisFolge .andere .praktischerUnterrichtBmhs 3 25 true true = .keineNote ∧
+    praxisFolge .andere .bildungsanstaltPraxisOderSport 3 25 true false = .pruefung ∧ praxisFolge .andere .anderes 3 25 false true = .normaleBeurteilung ∧
+    praxisFolge .lehrgangsberufsschule .praktischerUnterrichtBmhs 3 25 false true = .normaleBeurteilung := by decide
 
 /-- **Wann die Konferenz 2027 tagt:** in Burgenland, Niederösterreich und Wien vom 23. bis 25. Juni, sonst vom 30. Juni bis 2. Juli. -/
 theorem klassenkonferenz_2027 :
@@ -253,6 +279,6 @@ theorem bekanntgabe_am_naechsten_tag :
 example : gilt .ersteStufe .jahresleistung = true ∧ gilt .ersteStufe .klassenkonferenz = false ∧ gilt .vorschulstufe .jahresleistung = false ∧
     gilt .informationStattNoten .jahresleistung = false ∧ gilt .erhoehterFoerderbedarf .klassenkonferenz = false ∧
     gilt .semestrierteOberstufe .feststellungspruefung = true ∧ gilt .pflegeLehranstalt .feststellungspruefung = true ∧
-    gilt .pflegeLehranstalt .praktischerUnterricht = false ∧ gilt .lehrgangsberufsschule .klassenkonferenz = true ∧ gilt .andere .praktischerUnterricht = true := by decide
+    gilt .pflegeLehranstalt .praktischerUnterricht = false ∧ gilt .lehrgangsberufsschule .praktischerUnterricht = false ∧ gilt .lehrgangsberufsschule .klassenkonferenz = true ∧ gilt .andere .praktischerUnterricht = true := by decide
 
 end AustrianLawLean.SchUG.Jahresbeurteilung

@@ -109,15 +109,8 @@ Abgefragt: VwGH zu § 25 SchUG (79 Treffer am 4. 12. 2026, die ersten zehn geles
 * **Dasselbe Fach zweimal (`vorjahr_nicht_genuegend_verhindert`):** Hatte die Schülerin im Vorjahr im
   selben Pflichtgegenstand schon ein „Nicht genügend“, hilft § 25 Abs 2 nicht, auch wenn die
   Klassenkonferenz zustimmen würde (ohne Wiederholen der Schulstufe).
-* **Wiederholungsprüfung (`drei_nicht_genuegend_keine_wh`):** Bis zu zwei „Nicht genügend“ im Jahreszeugnis
-  einer ganzjährigen Sekundarstufe berechtigen zur Wiederholungsprüfung, bei drei oder mehr gibt es keine
-  (die Sonderregel für den Übertritt in eine andere Schulart nach Abs 2 steht in `SchUG.Wiederholungspruefung`). Die
-  Wiederholungsprüfung bringt ein neues Jahreszeugnis (§ 22 Abs 6): Bestehen beide, ist die Stufe
-  erfolgreich; besteht nur eine, bleibt ein „Nicht genügend“ und es kommt auf § 25 Abs 2 an
-  (`aufsteigen_nach_wh`).
-* **Berechtigung bleibt (`berechtigung_bleibt`):** Wer nach § 25 Abs 1 letzter Satz oder Abs 2 schon mit
-  einem „Nicht genügend“ berechtigt ist, behält die Berechtigung (auf demselben Weg), was immer die
-  Wiederholungsprüfung ergibt (§ 23 Abs 1d).
+* **Wiederholungsprüfung:** Wer antreten darf und wie es danach weitergeht, rechnet `SchUG.Wiederholungspruefung`
+  (`drei_nicht_genuegend_keine_wh`, `aufsteigen_nach_wh`, `berechtigung_bleibt`).
 * **Frühwarnung ändert nichts (`fruehwarnung_ohne_einfluss`):** Die Verständigungen nach § 19 haben
   ausschließlich Informationscharakter (Abs 7); das Aufsteigen hängt im Modell nicht davon ab. Ob ein
   Unterlassen im Widerspruchsverfahren als Mangel zählt, ist nicht modelliert.
@@ -147,7 +140,7 @@ dort § 25 Abs 5 SchUG: Aufsteigen trotz „Nicht genügend“ im höheren Nivea
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 18, 19, 20, 22, 23, 25, 27 SchUG | `zwei_nicht_genuegend_nie`, `konferenz_hilft_nur`, `vorjahr_nicht_genuegend_verhindert`, `berechtigung_bleibt`, `fruehwarnung_ohne_einfluss`
+-- Modultabelle: §§ 18, 19, 20, 22, 23, 25, 27 SchUG | `zwei_nicht_genuegend_nie`, `konferenz_hilft_nur`, `vorjahr_nicht_genuegend_verhindert`, `ohne_konferenz_kein_abs2`, `fruehwarnung_ohne_einfluss`
 
 namespace AustrianLawLean.SchUG.Aufsteigen
 
@@ -361,20 +354,7 @@ def aufsteigenMitVerfahren (_fruehwarnungErfolgt : Bool) (ctx : Kontext) (z : Ze
 theorem fruehwarnung_ohne_einfluss (a b : Bool) (ctx : Kontext) (z : Zeugnis) (k : Bool) :
     aufsteigenMitVerfahren a ctx z k = aufsteigenMitVerfahren b ctx z k := rfl
 
-/-! ## Wiederholungsprüfung (§ 23, § 22 Abs 6) -/
-
-/-- § 23 Abs 1: Darf die Schülerin Wiederholungsprüfungen ablegen? Nur in der ganzjährigen
-    Sekundarstufe, bei einem oder zwei „Nicht genügend“, die nicht auf einer Nachtragsprüfung beruhen
-    (Abs 1d Satz 2). -/
-def darfWiederholungspruefung (ctx : Kontext) (z : Zeugnis) : Bool :=
-  decide (ctx.form = .sekundar) && decide (1 ≤ anzahlNG z) && decide (anzahlNG z ≤ 2) &&
-    (nichtGenuegend z).all fun g => !g.beruhtAufNachtragspruefung
-
-/-- Befund: Mit drei oder mehr „Nicht genügend“ gibt es keine Wiederholungsprüfung nach Abs 1. -/
-theorem drei_nicht_genuegend_keine_wh (ctx : Kontext) (z : Zeugnis) (h : 3 ≤ anzahlNG z) :
-    darfWiederholungspruefung ctx z = false := by
-  simp only [darfWiederholungspruefung, Bool.and_eq_false_iff, decide_eq_false_iff_not]
-  left; right; omega
+/-! ## Zeugnis nach der Wiederholungsprüfung (§ 22 Abs 6) -/
 
 /-- § 22 Abs 6: Das neue Jahreszeugnis nach der Wiederholungsprüfung enthält an Stelle der „Nicht
     genügend“ die Beurteilungen der Wiederholungsprüfung (Eingabe: Name und Note je geprüftem
@@ -386,31 +366,6 @@ def nachPruefung (z : Zeugnis) (ergebnisse : List (String × Note)) : Zeugnis :=
       | some n => { g with note := some n }
       | none => g
     else g
-
-/-- Aufsteigen nach der Wiederholungsprüfung. Ist die Schülerin schon vorher nach § 25 Abs 1 letzter
-    Satz oder Abs 2 berechtigt (`kVorher`), bleibt das nach § 23 Abs 1d unabhängig vom Ergebnis.
-    Sonst gilt das neue Zeugnis (§ 22 Abs 6) mit der Feststellung `kNachher` der Klassenkonferenz. -/
-def aufsteigenNachWH (ctx : Kontext) (z : Zeugnis) (kVorher kNachher : Bool)
-    (ergebnisse : List (String × Note)) : Aufstieg :=
-  if darfWiederholungspruefung ctx z then
-    match aufsteigen ctx z kVorher with
-    | .berechtigtMitEinemNG => .berechtigtMitEinemNG
-    | .berechtigtTrotzNGWiederholer => .berechtigtTrotzNGWiederholer
-    | _ => aufsteigen ctx (nachPruefung z ergebnisse) kNachher
-  else aufsteigen ctx z kVorher
-
-/-- Befund (§ 23 Abs 1d): Ist die Schülerin mit einem „Nicht genügend“ nach § 25 Abs 1 letzter Satz
-    oder nach Abs 2 berechtigt, bleibt die Berechtigung (auf demselben Weg), was immer die
-    Wiederholungsprüfung ergibt. -/
-theorem berechtigung_bleibt (ctx : Kontext) (z : Zeugnis) (kVorher kNachher : Bool)
-    (erg : List (String × Note))
-    (h : aufsteigen ctx z kVorher = .berechtigtMitEinemNG ∨
-      aufsteigen ctx z kVorher = .berechtigtTrotzNGWiederholer) :
-    aufsteigenNachWH ctx z kVorher kNachher erg = aufsteigen ctx z kVorher := by
-  unfold aufsteigenNachWH
-  split
-  · rcases h with h | h <;> simp [h]
-  · rfl
 
 /-! ## Wiederholen (§ 27) -/
 
@@ -497,29 +452,6 @@ theorem abs2_voraussetzungen :
       true = .berechtigtMitEinemNG ∧
     aufsteigen ahs [pg "Deutsch" .genuegend, pg "Mathematik" .nichtGenuegend,
       { name := "Musik", note := none }] true = .nichtBerechtigt := by
-  decide
-
-/-- Wiederholungsprüfung: bei zwei „Nicht genügend“ zulässig, bei drei nicht, in der Grundschule nicht,
-    bei einer Note aus einer Nachtragsprüfung nicht. Beim Ergebnis (eine bestanden, eine nicht)
-    bleibt ein „Nicht genügend“ (§ 25 Abs 2 entscheidet); bestehen beide, ist die Stufe erfolgreich. -/
-theorem aufsteigen_nach_wh :
-    darfWiederholungspruefung ahs zweiFuenfer = true ∧
-    darfWiederholungspruefung ahs dreiFuenfer = false ∧
-    darfWiederholungspruefung ahs lauterGenuegend = false ∧
-    darfWiederholungspruefung { form := .grundschule } zweiFuenfer = false ∧
-    darfWiederholungspruefung ahs
-      [pg "Deutsch" .genuegend,
-       { name := "Mathematik", note := some .nichtGenuegend, beruhtAufNachtragspruefung := true }]
-      = false ∧
-    aufsteigenNachWH ahs zweiFuenfer false true
-      [("Mathematik", .genuegend), ("Latein", .nichtGenuegend)] = .berechtigtMitEinemNG ∧
-    aufsteigenNachWH ahs zweiFuenfer false false
-      [("Mathematik", .genuegend), ("Latein", .nichtGenuegend)] = .nichtBerechtigt ∧
-    aufsteigenNachWH ahs zweiFuenfer false false
-      [("Mathematik", .genuegend), ("Latein", .genuegend)] = .erfolgreich ∧
-    aufsteigenNachWH ahs einFuenfer true false [("Mathematik", .nichtGenuegend)]
-      = .berechtigtMitEinemNG ∧
-    aufsteigenNachWH ahs dreiFuenfer true true [("Mathematik", .genuegend)] = .nichtBerechtigt := by
   decide
 
 /-- Wiederholen: Wer nicht aufsteigen darf, darf wiederholen, außer bei Überschreiten der Höchstdauer;

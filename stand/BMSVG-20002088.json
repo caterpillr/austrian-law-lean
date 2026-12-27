@@ -14,6 +14,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BMSVG/GeltungBegriffe2.lean",
         "AustrianLawLean/GmbHG/GesellschafterGeschaeftsfuehrer.lean"
       ],
       "notiz": "Abs 1"
@@ -29,6 +30,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/BMSVG/Abfertigung.lean",
+        "AustrianLawLean/BMSVG/BesondereBeitraege7.lean",
         "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
       ],
       "notiz": "nur Abs 1 zitiert"
@@ -44,6 +46,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/BMSVG/Abfertigung.lean",
+        "AustrianLawLean/BMSVG/AuszahlungFaellig15.lean",
+        "AustrianLawLean/BMSVG/DiagrammAbfertigung.lean",
         "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
       ],
       "notiz": "Abs 1 bis 5 zitiert"
@@ -56,6 +60,8 @@
       "dokumentnummer": "NOR40168637",
       "dateien": [
         "AustrianLawLean/BMSVG/Abfertigung.lean",
+        "AustrianLawLean/BMSVG/AuszahlungFaellig15.lean",
+        "AustrianLawLean/BMSVG/DiagrammAbfertigung.lean",
         "AustrianLawLean/Faelle/KrankenstandKuendigung.lean",
         "AustrianLawLean/PKG/Standardprodukt.lean"
       ],
@@ -63,6 +69,20 @@
       "bekannt": [
         "NOR40280896"
       ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40144759",
+      "hash": "sha256:e3a579efe77daec119a556a66019e871e34c17578bc9589f1c3fdf583dbfe851",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/DiagrammAbfertigung.lean"
+      ],
+      "notiz": "Abs 2 (eingefrorene Altabfertigung)"
     },
     {
       "kurz": "BMSVG",
@@ -89,9 +109,271 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/BMSVG/Abfertigung.lean",
+        "AustrianLawLean/BMSVG/DiagrammAbfertigung.lean",
         "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
       ],
       "notiz": "nur Abs 1 Satz 1 zitiert"
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40033018",
+      "hash": "sha256:a340e2607a2442699694cde87dab1eee122e99e6b461f2b88ca660663828646c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/GeltungBegriffe2.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40280884",
+      "hash": "sha256:214bc1ec9acc49244b8933634d57f1ee2ef1c1130e13a62599b5931e7bf8a46c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/GeltungBegriffe2.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40033020",
+      "hash": "sha256:4b5b970e86283b84982f26afeba6d5231b734d573164484f1de1267bdabb8d0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/GeltungBegriffe2.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40033021",
+      "hash": "sha256:0f57f40dfe5005fd7457ca917e3d7252e39513c5cb0c29881c42738e3a438f01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/GeltungBegriffe2.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40033024",
+      "hash": "sha256:4be9d1a1533620670228ec7c0010b2e96778d5af6d2341b77a6e5df71dd14bda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/GeltungBegriffe2.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40268889",
+      "hash": "sha256:ad23257b3cbde9e156d20ce119e09246ddaae3ce2c7246306d3592a0071c5061",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/BesondereBeitraege7.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40094090",
+      "hash": "sha256:dcc5a3da32b1b6df08e772cfee1829388ae1d8e75b874b745896297c6a3c335e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/KassenAuswahl9.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40094091",
+      "hash": "sha256:b3026c0215ca4574b9c81ed81ae4d847b62cdc60f882dc4aeaf325d54847b97f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/KassenAuswahl9.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40263084",
+      "hash": "sha256:5a38d9e8e09e6fa72e38bfbdc4156b5e692405b8d7b8ecdd5a9c108f6c61ebae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/KassenAuswahl9.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40227692",
+      "hash": "sha256:65c34e3d4a60f607fc3c75678fc28719830de2c9969291432489f7f436213584",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/KassenAuswahl9.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40094094",
+      "hash": "sha256:174c17c241d134013d7681326f38982ade865db625b025a0680e442a69f670ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/KassenAuswahl9.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40227694",
+      "hash": "sha256:f4e62ef56cf8bae18c316dc2b33d9ea469034ffdc7b76b6771361545150a63d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/AuszahlungFaellig15.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40227695",
+      "hash": "sha256:7bc69865209cda359c680dce26f2048f9ec747835087370fce605122c4be6b54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/AuszahlungFaellig15.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40263086",
+      "hash": "sha256:435f573aaffdf5e5981309681c5b5557aee89422a7fde7a02e47daf60109ffbc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/AuszahlungFaellig15.lean",
+        "AustrianLawLean/BMSVG/Vorsorgekasse18.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40210210",
+      "hash": "sha256:4891882fe66b1e4f1bf88bee1cc997bc14b9dafd5aa2de276b2d60d6a8bc7cc9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Vorsorgekasse18.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40094100",
+      "hash": "sha256:4318ea07bd059e540630cdd5b61e902bbcad3c25b87f1686fd965997e64017f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Vorsorgekasse18.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40155843",
+      "hash": "sha256:500bb029e3a6587193b96031432a5a2eed4c2ad818929b8eac16816ad1e19abf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Vorsorgekasse18.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40094104",
+      "hash": "sha256:3bf1c35fde2ee20856bb6f7e9e3d19a3eeeda7f251c441fe982319e356a5deeb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Vorsorgekasse18.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40263085",
+      "hash": "sha256:6486e1881017ffa06a78b6d15da37a7eae110a363565cdda75b161d2fdd82ef3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Vorsorgekasse18.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40094106",
+      "hash": "sha256:b85f31a48347eef1810a94d5e2a188c4d11a29f22472799f81f73e26e8e658bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Vorsorgekasse18.lean"
+      ]
     }
   ]
 }
