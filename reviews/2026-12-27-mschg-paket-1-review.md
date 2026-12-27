@@ -211,3 +211,7 @@ Normabfrage `MuttSchG §4` und `§4a`: je 1 Treffer, wie vermerkt. Die übrigen 
 Verordnung zu § 3 Abs 3 sind nicht nachgelesen.
 
 **Mutation:** siehe Paketbericht.
+
+## Gate
+
+Volles Gate am 27. Dezember 2026 auf `b480397a2`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
