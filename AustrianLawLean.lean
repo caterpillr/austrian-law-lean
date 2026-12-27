@@ -4334,8 +4334,8 @@ import AustrianLawLean.SchUG.Noten
 import AustrianLawLean.SchUG.Pruefungsbeurteilung
 import AustrianLawLean.SchUG.Rueckwaertsfrist
 import AustrianLawLean.SchUG.Schuelervertretung
-import AustrianLawLean.SchUG.Schuldauer
 import AustrianLawLean.SchUG.Schulalltag
+import AustrianLawLean.SchUG.Schuldauer
 import AustrianLawLean.SchUG.Schulpartner
 import AustrianLawLean.SchUG.Schulveranstaltungen
 import AustrianLawLean.SchUG.Schulwechsel

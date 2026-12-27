@@ -42,6 +42,8 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 * @nicht-modelliert 10009600/p47/abs1/satz2: Wer Erziehungsmittel aussprechen darf.
 * @nicht-modelliert 10009600/p47/abs1/satz3: Erzieher und Freizeitpädagogen.
 * @nicht-modelliert 10009600/p48/abs1: Einvernehmen mit den Eltern pflegen.
+* @nicht-modelliert 10009600/p48/abs2: Verständigung der Kinder- und Jugendhilfe; das rechnet `SchUG.Verstaendigung`.
+* @nicht-modelliert 10009600/p48/abs3/s1/satz1: Ende der Aufzählung.
 * @nicht-modelliert 10009600/p48/abs3/s1/satz2: Welche Daten übermittelt werden.
 * @nicht-modelliert 10009600/p49/abs2/satz1: Begründeter Antrag der Schulleitung.
 * @nicht-modelliert 10009600/p49/abs2/satz4: Zweitschrift des Antrags an den Schüler.
@@ -291,12 +293,12 @@ theorem pflichtschule_nur_gefaehrdung (verletzung gefaehrdung : Wertung) (erfolg
   cases verletzung <;> cases gefaehrdung <;> cases erfolglos <;> cases gesichert <;> decide
 
 /-- **Beispiele:** Im Gymnasium genügt eine schwere Pflichtverletzung, wenn Erziehungsmittel erfolglos waren, sonst nicht. In der Mittelschule braucht es die Gefährdung. -/
-theorem ausschluss_beispiele :
+theorem schulausschluss_beispiele :
     auszuschliessen ⟨false, .ja, true, .nein, false⟩ = .ja ∧ auszuschliessen ⟨false, .ja, false, .nein, true⟩ = .nein ∧ auszuschliessen ⟨false, .nein, false, .ja, false⟩ = .ja ∧
     auszuschliessen ⟨true, .ja, true, .nein, true⟩ = .nein ∧ auszuschliessen ⟨true, .nein, false, .ja, true⟩ = .ja := by decide
 
 /-- **Anhörung:** Bei einer Schülerin der 6. Klasse Gymnasium (10. Schulstufe) kommen sie, die Eltern und beide Vertretungen zu Wort, in der Mittelschule nicht die Schülervertreter. -/
-theorem anhoerung_beispiele :
+theorem schulausschluss_anhoerung :
     anzuhoeren 10 true = [.schueler, .erziehungsberechtigte, .schuelervertreter, .elternvertreter] ∧ anzuhoeren 8 true = [.schueler, .erziehungsberechtigte, .elternvertreter] ∧
     anzuhoeren 9 false = [.schueler, .schuelervertreter, .elternvertreter] := by decide
 
@@ -314,7 +316,7 @@ theorem nach_dem_ausschluss :
     ausschlussHindert true .aufnahme = true ∧ ausschlussHindert true .externistenpruefung = false ∧ ausschlussHindert false .aufnahme = false := by decide
 
 /-- **Aufhebung** nur auf Antrag und nur mit einem der beiden Gründe. -/
-theorem aufhebung_beispiele :
+theorem schulausschluss_aufhebung :
     aufhebungErlaubt true .ja .nein = .ja ∧ aufhebungErlaubt true .nein .ja = .ja ∧ aufhebungErlaubt false .ja .ja = .nein ∧ aufhebungErlaubt true .nein .nein = .nein := by decide
 
 /-- **Außerordentliche Schüler:** Für nicht schulpflichtige gelten die Regeln ebenso, für schulpflichtige ist es offen. -/

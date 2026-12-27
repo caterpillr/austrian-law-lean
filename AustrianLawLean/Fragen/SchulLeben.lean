@@ -26,10 +26,10 @@ theorem frage_suspendierung_dauer :
     Suspendierung.dauerErlaubt 28 [14] false = false ∧ Suspendierung.dauerErlaubt 28 [7, 7] true = false := by
   decide
 
-/-- **Frage:** Sie erheben Beschwerde gegen die Suspendierung Ihrer Tochter. Darf sie in Österreich bis zur Entscheidung wieder in die Schule? **Antwort:** Nein. Ein Rechtsmittel hält die Suspendierung nicht auf. Beim Ausschluss ist es umgekehrt: Solange über eine rechtzeitige Beschwerde nicht entschieden ist, darf sie weiter hingehen, außer die Behörde hat das mit Bescheid ausgeschlossen oder die Suspendierung läuft noch. -/
+/-- **Frage:** Sie erheben Beschwerde gegen die Suspendierung Ihrer Tochter. Darf sie in Österreich bis zur Entscheidung wieder in die Schule? **Antwort:** Nein. Ein Rechtsmittel hält die Suspendierung nicht auf. Die Beschwerde erheben Sie im Namen Ihrer Tochter binnen vier Wochen ab der Zustellung des Bescheides. Beim Ausschluss ist es umgekehrt: Solange über eine rechtzeitige Beschwerde nicht entschieden ist, darf sie weiter hingehen, außer die Behörde hat das mit Bescheid ausgeschlossen oder die Suspendierung läuft noch. -/
 theorem frage_beschwerde_aufschub :
     Suspendierung.darfInDieSchule .rechtsmittelOffen ⟨2027, 2, 7⟩ ⟨2027, 1, 20⟩ = false ∧ Suspendierung.darfInDieSchule .rechtsmittelOffen ⟨2027, 2, 7⟩ ⟨2027, 2, 8⟩ = true ∧
-    Ausschluss.vorerstInDieSchule (.beschwerde false) = some true ∧ Ausschluss.vorerstInDieSchule (.beschwerde true) = some false := by
+    Ausschluss.vorerstInDieSchule (.beschwerde false) = some true ∧ Ausschluss.vorerstInDieSchule (.beschwerde true) = some false ∧ VwGVG.Beschwerde.beschwerdefristWochen .bescheid = 4 := by
   decide +kernel
 
 /-- **Frage:** Ihr Sohn ist für zwei Wochen suspendiert. Hat er in dieser Zeit frei? **Antwort:** Nein. In Österreich muss er bei einer Suspendierung ab vier Schultagen eine begleitende Maßnahme besuchen, 8 bis 20 Stunden in jeder ganzen Woche. Höchstens die Hälfte davon ist Unterricht. Ort und Plan muss die Behörde binnen vier Schultagen mitteilen. Eine Ausnahme gilt, wenn wegen desselben Vorfalls ein sonderpädagogischer Förderbedarf geprüft wird. -/

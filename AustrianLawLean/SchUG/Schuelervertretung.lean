@@ -223,7 +223,7 @@ theorem abwahl_beispiele :
     abgewaehlt 24 8 13 = true ∧ abgewaehlt 24 7 13 = false ∧ abgewaehlt 24 8 12 = false := by decide
 
 /-- **Klassensprecher weg:** Neuwahl, auch wenn es einen Stellvertreter gibt. Beim Schulsprecher rückt der Stellvertreter nach. -/
-theorem neuwahl_beispiele : neuwahl true true = true ∧ neuwahl false true = false ∧ neuwahl false false = true := by decide
+theorem klassensprecher_neuwahl : neuwahl true true = true ∧ neuwahl false true = false ∧ neuwahl false false = true := by decide
 
 /-- **Versammlung während des Unterrichts:** fünf Stunden im Semester, an Berufsschulen vier im Schuljahr. Mehr nur mit Genehmigung und nur wegen der Heimfahrt. -/
 theorem versammlung_stunden :
@@ -236,7 +236,7 @@ theorem vertreterstunde_beispiele :
     vertreterstundeErlaubt 2 2 1 = .ja ∧ vertreterstundeErlaubt 0 3 1 = .offen ∧ vertreterstundeErlaubt 3 3 1 = .nein ∧ vertreterstundeErlaubt 2 5 1 = .offen := by decide
 
 /-- **Untersagen** muss die Schulleitung sicher nur, wenn beides zusammenkommt. -/
-theorem untersagen_beispiele :
+theorem vertreterstunde_untersagen :
     zuUntersagen true true = .ja ∧ zuUntersagen true false = .offen ∧ zuUntersagen false true = .offen ∧ zuUntersagen false false = .nein := by decide
 
 end AustrianLawLean.SchUG.Schuelervertretung

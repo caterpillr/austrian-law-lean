@@ -10,7 +10,7 @@ Seit 1. September 2026 steht die Suspendierung in § 44 (§ 82 Abs 29 Z 1). Davo
 * **Grund:** Gefahr in Verzug. Dafür braucht es einen Vorfall und die Gefahr, dass es weitergeht.
 * **Dauer:** höchstens vier Wochen. Ist ein Ausschluss beantragt, kommen einmal bis zu zwei Wochen dazu.
 * **Statt der Schule:** eine begleitende Maßnahme mit 8 bis 20 Stunden je ganzer Woche. Ort und Plan muss die Schulbehörde binnen vier Schultagen mitteilen.
-* **Rechtsmittel:** Es hält die Suspendierung nicht auf.
+* **Rechtsmittel:** Beschwerde binnen vier Wochen (`VwGVG.Beschwerde`). Sie hält die Suspendierung nicht auf.
 * **Perspektivengespräch:** Pflicht, wenn jemand ab der 9. Schulstufe eine mittlere oder höhere Schule durch Abmeldung oder Ausschluss verlässt.
 
 ## Rechtsprechung
@@ -219,7 +219,7 @@ theorem hoechstens_sechs_wochen :
     dauerErlaubt 28 [14] false = false ∧ dauerErlaubt 28 [7, 7] true = false := by decide
 
 /-- Jede erlaubte Dauer liegt bei höchstens 42 Tagen, ohne Antrag auf Ausschluss bei höchstens 28. -/
-theorem dauer_grenze (tage : Nat) (vs : List Nat) (a : Bool) (h : dauerErlaubt tage vs a = true) : tage + vs.sum ≤ if a then 42 else 28 := by
+theorem suspendierung_dauer_grenze (tage : Nat) (vs : List Nat) (a : Bool) (h : dauerErlaubt tage vs a = true) : tage + vs.sum ≤ if a then 42 else 28 := by
   unfold dauerErlaubt at h
   match vs with
   | [] => cases a <;> simp at h ⊢ <;> omega
@@ -236,7 +236,7 @@ theorem rechtsmittel_ohne_aufschub (letzter tag : Datum) :
     darfInDieSchule .rechtsmittelOffen letzter tag = darfInDieSchule .keinRechtsmittel letzter tag ∧ darfInDieSchule .aufgehoben letzter tag = true := ⟨rfl, rfl⟩
 
 /-- **Begleitung:** ab vier Schultagen. Bei drei Tagen nicht, von Donnerstag bis Montag ist es offen. -/
-theorem begleitung_beispiele :
+theorem suspendierung_begleitung :
     begleitung 14 10 false = .ja ∧ begleitung 4 4 false = .ja ∧ begleitung 3 3 false = .nein ∧ begleitung 5 3 false = .offen ∧ begleitung 14 10 true = .nein := by decide
 
 /-- **Förderplan:** Zehn Stunden Unterricht in der Woche sind das Meiste, vier Stunden psychosoziale Maßnahmen das Wenigste. -/

@@ -301,6 +301,11 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
   im Unterrichtsjahr ohne Rechtfertigung, kann die Schule es schriftlich auffordern, sich zu rechtfertigen. Antwortet es nicht binnen einer Woche ab der Zustellung, gilt es als
   abgemeldet. Das gilt nur, wenn es nicht mehr schulpflichtig ist. Ab 1. September 2027 muss die Antwort eine Rechtfertigung angeben, und die Regel gilt auch
   im freiwilligen zehnten oder elften Schuljahr ([§ 45 SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245011/NOR40245011.html), [§ 33](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247615/NOR40247615.html), [Modell](AustrianLawLean/SchUG/Fernbleiben.lean)).
+* **Von der Schule suspendiert:** Eine Suspendierung dauert höchstens vier Wochen. Ist ein Ausschluss beantragt, sind einmal zwei Wochen mehr möglich. Ab
+  vier Schultagen muss die Schulbehörde binnen vier Schultagen mitteilen, wo Ihr Kind statt der Schule betreut wird. Die Beschwerde gegen den Bescheid
+  müssen Sie binnen vier Wochen ab der Zustellung erheben. Bis zur Entscheidung bleibt die Suspendierung aufrecht ([§ 44 SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273727/NOR40273727.html), [§ 7 VwGVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235305/NOR40235305.html), [Modell](AustrianLawLean/SchUG/Suspendierung.lean)).
+* **Klassenforum:** Verlangen es die Eltern eines Drittels der Kinder und nennen sie einen Antrag, muss der Klassenlehrer das Klassenforum binnen einer Woche
+  einberufen. Die Einladung muss mindestens zwei Wochen vor der Sitzung da sein ([§ 63a SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40212112/NOR40212112.html), [Modell](AustrianLawLean/SchUG/Schulpartner.lean)).
 * **Scheidung:** Die sechs Monate laufen nicht, solange die häusliche Gemeinschaft aufgehoben ist. Fordert der schuldige Teil Sie auf,
   zurückzukommen oder zu klagen, laufen sie ab dem Empfang dieser Aufforderung. Die zehn Jahre zählen ab dem Eintritt des Scheidungsgrundes.
 * **Irrtum:** Die drei Jahre gelten nur, wenn die andere Seite nicht arglistig getäuscht hat; die Anfechtung wegen Drohung ist hier nicht
