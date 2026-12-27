@@ -881,13 +881,15 @@
    "id": "luft",
    "name": "Luftverkehr",
    "worum": "Fluglinien und Luftraum",
-   "muster": "Luftverkehr|(?i:luftfahrt)|Luftfahr|Flug(?!linien)|Flüge|Luftraum|Lufttüchtig|Flughafen"
+   "muster": "Luftverkehr|(?i:luftfahrt)|Luftfahr|Flug(?!linien)|Flüge|Luftraum|Lufttüchtig|Flughafen",
+   "auf_seite": "verkehr"
   },
   {
    "id": "verkehr",
    "name": "Straße, Bahn und Schifffahrt",
    "worum": "Güter- und Personenverkehr, Grenzbahnhöfe, Brücken",
-   "muster": "Straßenverkehr|(?i:straße)|Güterverkehr|Personenverkehr|Personen- und Güter|Beförderung|Eisenbahn|Bahn\\b|Bahnhof|(?i:schiff?fahrt)|Schiffs|Binnenschiff|Binnenwasserstraßen|Kraftfahr|Führerschein|Verkehr auf der|Durchgangsverkehr|Transit(?!ursprung)|Autobahn|Brücke|(?i:tunnel)|Hafens|Verkehrsunfäll"
+   "muster": "Straßenverkehr|(?i:straße)|Güterverkehr|Personenverkehr|Personen- und Güter|Beförderung|Eisenbahn|Bahn\\b|Bahnhof|(?i:schiff?fahrt)|Schiffs|Binnenschiff|Binnenwasserstraßen|Kraftfahr|Führerschein|Verkehr auf der|Durchgangsverkehr|Transit(?!ursprung)|Autobahn|Brücke|(?i:tunnel)|Hafens|Verkehrsunfäll",
+   "seite": "verkehr"
   },
   {
    "id": "handel",
@@ -997,7 +999,174 @@
   "10009041": "arbeit",
   "10009054": "arbeit",
   "10009055": "arbeit",
-  "10009094": "arbeit"
+  "10009094": "arbeit",
+  "10006144": "handel",
+  "10006114": "handel",
+  "10011218": "handel",
+  "10006158": "handel",
+  "20004771": "handel",
+  "10006153": "handel",
+  "10006231": "handel",
+  "10006134": "handel",
+  "10001410": "polizei",
+  "20010546": "polizei",
+  "20010577": "polizei",
+  "20012190": "polizei",
+  "10006060": "polizei",
+  "20008926": "katastrophe",
+  "20012598": "luft",
+  "20010078": "luft",
+  "20006842": "luft",
+  "20007666": "luft",
+  "10012279": "luft",
+  "20006363": "luft",
+  "20009733": "luft",
+  "20010610": "luft",
+  "10012471": "luft",
+  "20009159": "luft",
+  "20009526": "luft",
+  "20012557": "luft",
+  "20012849": "luft",
+  "20012996": "luft",
+  "20013179": "luft",
+  "10012303": "luft",
+  "20002853": "luft",
+  "20008372": "luft",
+  "20009464": "luft",
+  "20009629": "luft",
+  "10011361": "luft",
+  "10011387": "luft",
+  "10011800": "luft",
+  "10011831": "luft",
+  "10011866": "luft",
+  "10011896": "luft",
+  "10012027": "luft",
+  "20000039": "luft",
+  "20011812": "luft",
+  "20012832": "luft",
+  "20013180": "luft",
+  "10011465": "luft",
+  "10011524": "luft",
+  "10012188": "luft",
+  "10012408": "luft",
+  "10012472": "luft",
+  "10012473": "luft",
+  "10012557": "luft",
+  "10012716": "luft",
+  "20001720": "luft",
+  "20007201": "luft",
+  "10011338": "luft",
+  "10011535": "luft",
+  "10011546": "luft",
+  "10011589": "luft",
+  "10011595": "luft",
+  "10011597": "luft",
+  "10011624": "luft",
+  "10011658": "luft",
+  "10011959": "luft",
+  "10012163": "luft",
+  "10012250": "luft",
+  "10012373": "luft",
+  "10012381": "luft",
+  "10012476": "luft",
+  "10012542": "luft",
+  "10012606": "luft",
+  "10012696": "luft",
+  "10012732": "luft",
+  "10012790": "luft",
+  "10012800": "luft",
+  "10012923": "luft",
+  "20000957": "luft",
+  "20001303": "luft",
+  "20001544": "luft",
+  "20001719": "luft",
+  "20002268": "luft",
+  "10011363": "luft",
+  "10011436": "luft",
+  "10011450": "luft",
+  "10011475": "luft",
+  "10011495": "luft",
+  "10011506": "luft",
+  "10011514": "luft",
+  "10011596": "luft",
+  "10011659": "luft",
+  "10012045": "luft",
+  "20002409": "luft",
+  "10011310": "luft",
+  "10011380": "luft",
+  "10011421": "luft",
+  "10011462": "luft",
+  "10011463": "luft",
+  "10011504": "luft",
+  "10011505": "luft",
+  "10011515": "luft",
+  "10012059": "luft",
+  "10012092": "luft",
+  "10012256": "luft",
+  "10011281": "luft",
+  "10011282": "luft",
+  "10011364": "luft",
+  "10011420": "luft",
+  "10011464": "luft",
+  "20005545": "luft",
+  "20007129": "luft",
+  "10011386": "luft",
+  "10011396": "luft",
+  "10011399": "luft",
+  "10011449": "luft",
+  "10011494": "luft",
+  "20002527": "luft",
+  "10011337": "luft",
+  "10011359": "luft",
+  "10011404": "luft",
+  "10011502": "luft",
+  "10010366": "luft",
+  "10011264": "luft",
+  "10011276": "luft",
+  "10011287": "luft",
+  "10011257": "luft",
+  "10011265": "luft",
+  "10011266": "luft",
+  "10011267": "luft",
+  "10012070": "luft",
+  "10012102": "luft",
+  "20010105": "luft",
+  "20010238": "luft",
+  "20009777": "luft",
+  "20009599": "luft",
+  "20009627": "luft",
+  "10011909": "luft",
+  "10011912": "luft",
+  "20007142": "luft",
+  "20010902": "luft",
+  "10012273": "luft",
+  "10012523": "luft",
+  "10005718": "luft",
+  "10005748": "luft",
+  "10005749": "luft",
+  "10011328": "luft",
+  "10011373": "luft",
+  "10011381": "luft",
+  "10012041": "luft",
+  "10012103": "luft",
+  "10012156": "luft",
+  "10012326": "luft",
+  "10012449": "luft",
+  "10012624": "luft",
+  "10012679": "luft",
+  "10012926": "luft",
+  "10012938": "luft",
+  "20000488": "luft",
+  "20000489": "luft",
+  "20000490": "luft",
+  "20000528": "luft",
+  "20000529": "luft",
+  "20000555": "luft",
+  "20000557": "luft",
+  "20000558": "luft",
+  "20005128": "luft",
+  "20013218": "luft",
+  "10012853": "luft"
  },
  "partner_abweichend": {
   "10002535": "Bahamas"
@@ -7678,6 +7847,3348 @@
      "spalte": "rueck",
      "name": "Übernahme von Personen an der Grenze (Österreich, Belgien, Luxemburg, Niederlande)",
      "fundstelle": "BGBl. Nr. 51/1965"
+    }
+   ]
+  },
+  "verkehr": {
+   "datei": "verkehrsvertraege.html",
+   "spalten": [
+    {
+     "id": "flug",
+     "name": "Flug"
+    },
+    {
+     "id": "lkw",
+     "name": "Güter auf der Straße (Lkw)"
+    },
+    {
+     "id": "bus",
+     "name": "Bus und Reisebus"
+    },
+    {
+     "id": "bahn",
+     "name": "Bahn"
+    },
+    {
+     "id": "schiff",
+     "name": "Schiff"
+    },
+    {
+     "id": "grenze",
+     "name": "Grenzabfertigung, Tunnel und Brücken"
+    },
+    {
+     "id": "sonstiges",
+     "name": "Sonstiges"
+    }
+   ],
+   "lean": {
+    "modul": "Verkehrsvertraege",
+    "seite": "Flug, Bahn, Straße und Schiff",
+    "arten": {
+     "flug": "flug",
+     "lkw": "gueterStrasse",
+     "bus": "bus",
+     "bahn": "bahn",
+     "schiff": "schiff",
+     "grenze": "grenze",
+     "sonstiges": "sonstiges"
+    },
+    "merkmale": {
+     "nachtrag": "Änderung, Ergänzung, Durchführung, Protokoll oder sonst ein Nachtrag",
+     "eingeschraenkt": "das RIS führt Teile als suspendiert"
+    }
+   },
+   "eintraege": {
+    "10011337": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 129/1960",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012059": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 185/1991",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011446": {
+     "spalten": [
+      "lkw"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 463/1973",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012381": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 305/1994",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012092": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 637/1991",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20006842": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 66/2010",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20006585": {
+     "spalten": [
+      "lkw"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 130/2009",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20010078": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 220/2017",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001303": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 76/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20012996": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 165/2025",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011386": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 152/1967",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20013179": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 63/2026",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012256": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 328/1993",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012408": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 445/1994",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012679": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 687/1996",
+     "zusatz": null,
+     "vor": "Änderung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20001335": {
+     "spalten": [
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 88/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001338": {
+     "spalten": [
+      "lkw"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 89/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002247": {
+     "spalten": [
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 218/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011287": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 41/1955",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011407": {
+     "spalten": [
+      "lkw"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 70/1970",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20000490": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 93/1956",
+     "zusatz": null,
+     "vor": "Ergänzung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20000528": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 56/1964",
+     "zusatz": null,
+     "vor": "Änderung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20009777": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 5/2017",
+     "zusatz": null,
+     "vor": "Flugzeuge mit Betreiber im anderen Staat (Art. 83bis)",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20001720": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 264/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001544": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 170/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002705": {
+     "spalten": [
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 52/2003",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002780": {
+     "spalten": [
+      "lkw"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 62/2003",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002781": {
+     "spalten": [
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 63/2003",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012473": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 630/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012790": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 11/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011296": {
+     "spalten": [
+      "schiff"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 140/1956",
+     "zusatz": null,
+     "vor": "Donau",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011410": {
+     "spalten": [
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 279/1970",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012800": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 65/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011281": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 72/1954",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011292": {
+     "spalten": [
+      "schiff"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 118/1956",
+     "zusatz": null,
+     "vor": "Donau",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011323": {
+     "spalten": [
+      "schiff"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 163/1959",
+     "zusatz": null,
+     "vor": "Seedienstbücher",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011909": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 6/1990",
+     "zusatz": null,
+     "vor": "Ergänzung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20012832": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 29/2025",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011624": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 40/1986",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012624": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 208/1996",
+     "zusatz": null,
+     "vor": "Änderung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10012926": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 39/1999",
+     "zusatz": null,
+     "vor": "Änderung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20009464": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 12/2016",
+     "zusatz": null,
+     "vor": "Hongkong",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011265": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 111/1950",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20010238": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 107/2018",
+     "zusatz": null,
+     "vor": "Flugzeuge mit Betreiber im anderen Staat (Art. 83bis)",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10005245": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 240/1957",
+     "zusatz": null,
+     "vor": "Abfertigung an der Grenze",
+     "nach": "Teile laut RIS nicht mehr angewendet",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10010366": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 559/1974",
+     "zusatz": null,
+     "vor": "Flughafen Salzburg",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011380": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 136/1966",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011381": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 206/1966",
+     "zusatz": null,
+     "vor": "Fluglinienplan",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10011466": {
+     "spalten": [
+      "bahn"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 331/1974",
+     "zusatz": null,
+     "vor": "Geschlossene Züge durch Deutschland",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011647": {
+     "spalten": [
+      "schiff"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 219/1987",
+     "zusatz": null,
+     "vor": "Zusatzprotokoll",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10011660": {
+     "spalten": [
+      "schiff"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 219/1987",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012041": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 536/1991",
+     "zusatz": null,
+     "vor": "Fluglinienplan",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20009599": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 129/2016",
+     "zusatz": null,
+     "vor": "Flugzeuge mit Betreiber im anderen Staat (Art. 83bis)",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20006363": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 52/2009",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001339": {
+     "spalten": [
+      "lkw"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 90/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002591": {
+     "spalten": [
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 15/2003",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011404": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 257/1969",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011531": {
+     "spalten": [
+      "lkw",
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 451/1981",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011658": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 179/1987",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002268": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 239/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005128": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 163/2006",
+     "zusatz": null,
+     "vor": "Änderung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10011363": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 224/1963",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011416": {
+     "spalten": [
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 83/1971",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011831": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 554/1989",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012938": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 103/1999",
+     "zusatz": null,
+     "vor": "Änderung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10011659": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 546/1987",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011420": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 270/1971",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011865": {
+     "spalten": [
+      "lkw",
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 329/1989",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012045": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 9/1991",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012027": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 378/1991",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011364": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 260/1963",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005730": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 406/1990",
+     "zusatz": null,
+     "vor": "Amtshilfe Kraftfahrzeuge",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011258": {
+     "spalten": [
+      "bahn"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 226/1949",
+     "zusatz": null,
+     "vor": "Durchgangsverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011298": {
+     "spalten": [
+      "schiff"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 19/1956",
+     "zusatz": null,
+     "vor": "Hafen Triest",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011373": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 285/1965",
+     "zusatz": null,
+     "vor": "Gelegenheitsflüge",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011482": {
+     "spalten": [
+      "bahn"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 473/1976",
+     "zusatz": null,
+     "vor": "Grenzübergang",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011661": {
+     "spalten": [
+      "schiff"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 228/1987",
+     "zusatz": null,
+     "vor": "Hafen Triest",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011968": {
+     "spalten": [
+      "bahn"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 723/1990",
+     "zusatz": null,
+     "vor": "Brenner",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012070": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 272/1991",
+     "zusatz": null,
+     "vor": "Rettungsflüge",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005150": {
+     "spalten": [
+      "bahn",
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 177/2006",
+     "zusatz": null,
+     "vor": "Brenner-Basistunnel",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011866": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 350/1989",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012273": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 452/1993",
+     "zusatz": null,
+     "vor": "Änderung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10011495": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 375/1977",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20000488": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 568/1993",
+     "zusatz": null,
+     "vor": "Änderung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10005338": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 169/1968",
+     "zusatz": null,
+     "vor": "Abfertigung in Personenzügen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005460": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 441/1978",
+     "zusatz": null,
+     "vor": "Karawankentunnel",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011282": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 72/1954",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011294": {
+     "spalten": [
+      "schiff"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 118/1956",
+     "zusatz": null,
+     "vor": "Donau",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011329": {
+     "spalten": [
+      "schiff"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 163/1959",
+     "zusatz": null,
+     "vor": "Seedienstbücher",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011342": {
+     "spalten": [
+      "lkw",
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 223/1961",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011343": {
+     "spalten": [
+      "lkw",
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 257/1961",
+     "zusatz": null,
+     "vor": "Protokoll",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10011912": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 6/1990",
+     "zusatz": null,
+     "vor": "Ergänzung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10012279": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 598/1993",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012373": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 259/1994",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012326": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 710/1994",
+     "zusatz": null,
+     "vor": "Änderung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20007666": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 16/2012",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011597": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 527/1985",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001719": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 263/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20006377": {
+     "spalten": [
+      "lkw"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 70/2009",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20007129": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 72/1954",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20007142": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 6/1990",
+     "zusatz": null,
+     "vor": "Ergänzung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20008921": {
+     "spalten": [
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 161/2014",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20008925": {
+     "spalten": [
+      "lkw"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 160/2014",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011291": {
+     "spalten": [
+      "schiff"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 118/1956",
+     "zusatz": null,
+     "vor": "Donau",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012542": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 677/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001939": {
+     "spalten": [
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 63/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002139": {
+     "spalten": [
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 172/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002542": {
+     "spalten": [
+      "lkw"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 1/2003",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20009526": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 87/2016",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011524": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 161/1980",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20013180": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 62/2026",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012163": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 581/1992",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001340": {
+     "spalten": [
+      "lkw"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 91/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001802": {
+     "spalten": [
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 9/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002257": {
+     "spalten": [
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 226/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011436": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 92/1972",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011595": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 425/1985",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005538": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 64/1983",
+     "zusatz": null,
+     "vor": "Amtshilfe Kraftfahrzeuge",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012732": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 4/1997",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001341": {
+     "spalten": [
+      "lkw"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 92/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011276": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 154/1953",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011418": {
+     "spalten": [
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 404/1971",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011512": {
+     "spalten": [
+      "lkw"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 215/1979",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20000489": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 94/1956",
+     "zusatz": null,
+     "vor": "Ergänzung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20000529": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 23/1971",
+     "zusatz": null,
+     "vor": "Änderung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10012557": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 741/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011494": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 224/1977",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012449": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 833/1994",
+     "zusatz": null,
+     "vor": "Änderung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10012696": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 115/1997",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011450": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 388/1973",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001994": {
+     "spalten": [
+      "lkw",
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 98/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002853": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 86/2003",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20010610": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 33/2019",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012606": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 90/1996",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012188": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 687/1993",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005974": {
+     "spalten": [
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 117/2008",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005975": {
+     "spalten": [
+      "lkw"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 118/2008",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20007201": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 31/2011",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005545": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 72/1954",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005549": {
+     "spalten": [
+      "schiff"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 163/1959",
+     "zusatz": null,
+     "vor": "Seedienstbücher",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20010902": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 6/1990",
+     "zusatz": null,
+     "vor": "Ergänzung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10011504": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 330/1978",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20000039": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 125/1999",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002409": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 272/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011257": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 228/1949",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011408": {
+     "spalten": [
+      "lkw",
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 86/1970",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012172": {
+     "spalten": [
+      "schiff"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 714/1992",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20009733": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 220/2016",
+     "zusatz": null,
+     "vor": "Curaçao",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011514": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 248/1979",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012716": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 136/1997",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001342": {
+     "spalten": [
+      "lkw"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 93/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011266": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 112/1950",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011589": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 344/1984",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011421": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 296/1971",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20011812": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 9/2022",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011464": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 537/1974",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011310": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 196/1958",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001333": {
+     "spalten": [
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 86/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001334": {
+     "spalten": [
+      "lkw"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 87/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011535": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 28/1981",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011650": {
+     "spalten": [
+      "lkw",
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 115/1987",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20012598": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 87/2024",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011297": {
+     "spalten": [
+      "schiff"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 186/1956",
+     "zusatz": null,
+     "vor": "Donau",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011475": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 660/1975",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011583": {
+     "spalten": [
+      "lkw",
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 496/1984",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20000555": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 133/1986",
+     "zusatz": null,
+     "vor": "Ergänzung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20000557": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 77/1995",
+     "zusatz": null,
+     "vor": "Änderung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10005748": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 307/1990",
+     "zusatz": null,
+     "vor": "Einreise der Besatzungen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011314": {
+     "spalten": [
+      "schiff"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 4/1958",
+     "zusatz": null,
+     "vor": "Donau",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011399": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 295/1968",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011443": {
+     "spalten": [
+      "lkw",
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 453/1973",
+     "zusatz": null,
+     "vor": "",
+     "nach": "Umsatzsteuerbefreiung seit 2008 suspendiert",
+     "nachtrag": false,
+     "eingeschraenkt": true
+    },
+    "10012303": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 935/1993",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011959": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 195/1990",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011267": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 113/1950",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10003878": {
+     "spalten": [
+      "bahn"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 268/1957",
+     "zusatz": null,
+     "vor": "Finanzierung Arlbergstrecke",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005475": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 380/1980",
+     "zusatz": null,
+     "vor": "Amtshilfe Kraftfahrzeuge",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011229": {
+     "spalten": [
+      "lkw",
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 284/1937",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011264": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 49/1950",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011326": {
+     "spalten": [
+      "lkw",
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 123/1959",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011480": {
+     "spalten": [
+      "schiff"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 633/1975",
+     "zusatz": null,
+     "vor": "Alter Rhein",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011534": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 186/1981",
+     "zusatz": null,
+     "vor": "Schaden bei Verkehrsunfall",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012102": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 171/1992",
+     "zusatz": null,
+     "vor": "Grenznahe Flugplätze",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012103": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 172/1992",
+     "zusatz": null,
+     "vor": "Grenznahe Flugplätze, Durchführung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10012853": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 121/1998",
+     "zusatz": null,
+     "vor": "Grenznahe Flugplätze",
+     "nach": "nur Ausnahme für Flugtage in Altenrhein 1998",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20009627": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 158/2016",
+     "zusatz": null,
+     "vor": "Flugzeuge mit Betreiber im anderen Staat (Art. 83bis)",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20013218": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 87/2026",
+     "zusatz": null,
+     "vor": "Grenznahe Flugplätze",
+     "nach": "nur Ausnahmen für ein Flugplatzfest 2026",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10011800": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 110/1988",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011596": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 449/1985",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011505": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 504/1978",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005796": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 561/1992",
+     "zusatz": null,
+     "vor": "",
+     "nach": "laut RIS vom Schengen-Recht überlagert, außer Art. 17",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011299": {
+     "spalten": [
+      "schiff"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 74/1956",
+     "zusatz": null,
+     "vor": "Donau",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011371": {
+     "spalten": [
+      "bahn"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 41/1964",
+     "zusatz": null,
+     "vor": "Grenzübergang",
+     "nach": "teils vom Schengen-Recht überlagert",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012923": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 59/1999",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001799": {
+     "spalten": [
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 8/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001855": {
+     "spalten": [
+      "lkw"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 43/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001981": {
+     "spalten": [
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 94/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005464": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 441/1978",
+     "zusatz": null,
+     "vor": "Karawankentunnel",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005912": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 990/1994",
+     "zusatz": null,
+     "vor": "Grenzabfertigung am Karawankentunnel",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011376": {
+     "spalten": [
+      "bahn"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 100/1965",
+     "zusatz": null,
+     "vor": "Grenzübergang",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012250": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 273/1993",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001343": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 94/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001801": {
+     "spalten": [
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 25/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002734": {
+     "spalten": [
+      "lkw"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 59/2003",
+     "zusatz": null,
+     "vor": "Gefährliche Güter im Karawankentunnel",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005718": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 307/1990",
+     "zusatz": null,
+     "vor": "Einreise der Besatzungen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011311": {
+     "spalten": [
+      "schiff"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 4/1958",
+     "zusatz": null,
+     "vor": "Donau",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011396": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 295/1968",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011445": {
+     "spalten": [
+      "lkw",
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 453/1973",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011359": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 155/1962",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012058": {
+     "spalten": [
+      "lkw",
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 186/1991",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20010105": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 235/2017",
+     "zusatz": null,
+     "vor": "Flugzeuge mit Betreiber im anderen Staat (Art. 83bis)",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20009629": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 157/2016",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012471": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 594/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011515": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 249/1979",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011506": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 610/1978",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002527": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 295/1968",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20009159": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 65/2015",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011463": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 346/1974",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011449": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 265/1973",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20012849": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 40/2025",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005832": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 561/1992",
+     "zusatz": null,
+     "vor": "",
+     "nach": "laut RIS vom Schengen-Recht überlagert",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011361": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 319/1962",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011372": {
+     "spalten": [
+      "bahn"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 41/1964",
+     "zusatz": null,
+     "vor": "Grenzübergang",
+     "nach": "teils vom Schengen-Recht überlagert",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001996": {
+     "spalten": [
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 62/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001997": {
+     "spalten": [
+      "lkw"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 89/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "samt Zusatzprotokoll; teils vom Schengen-Recht überlagert",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002614": {
+     "spalten": [
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 27/2003",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20005780": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 43/2008",
+     "zusatz": null,
+     "vor": "Erleichterungen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20006216": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 14/2009",
+     "zusatz": null,
+     "vor": "Autobahn A 5 und tschechische R 52",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20009856": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 56/2017",
+     "zusatz": null,
+     "vor": "Schnellstraße S 10",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011387": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 251/1967",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011580": {
+     "spalten": [
+      "lkw",
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 107/1984",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011409": {
+     "spalten": [
+      "lkw",
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 274/1970",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011465": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 756/1974",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20008372": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 113/2013",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011462": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 344/1974",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005749": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 307/1990",
+     "zusatz": null,
+     "vor": "Einreise der Besatzungen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011315": {
+     "spalten": [
+      "schiff"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 4/1958",
+     "zusatz": null,
+     "vor": "Donau",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012476": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 2/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002253": {
+     "spalten": [
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 224/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002408": {
+     "spalten": [
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 271/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005803": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 134/1992",
+     "zusatz": null,
+     "vor": "Abfertigung im Zug",
+     "nach": "großteils vom Schengen-Recht betroffen",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005829": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 794/1992",
+     "zusatz": null,
+     "vor": "Straße und Schiff",
+     "nach": "alle Artikel seit 21. 12. 2007 außer Kraft",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10005841": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 327/1993",
+     "zusatz": null,
+     "vor": "Abfertigung im Zug",
+     "nach": "großteils vom Schengen-Recht betroffen",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011288": {
+     "spalten": [
+      "schiff"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 195/1955",
+     "zusatz": null,
+     "vor": "Donau",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011338": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 76/1960",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011516": {
+     "spalten": [
+      "bahn"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 307/1979",
+     "zusatz": null,
+     "vor": "Grenzübergang",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011547": {
+     "spalten": [
+      "bahn"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 197/1982",
+     "zusatz": null,
+     "vor": "Durchgangsverkehr durch Sopron",
+     "nach": "teils vom Schengen-Recht betroffen",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001888": {
+     "spalten": [
+      "lkw"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 44/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20002120": {
+     "spalten": [
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 150/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20012774": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 198/2024",
+     "zusatz": null,
+     "vor": "Schnellstraße S 7",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011328": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 164/1959",
+     "zusatz": null,
+     "vor": "Lufttüchtigkeitszeugnisse",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011896": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 213/1989",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012156": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 488/1992",
+     "zusatz": null,
+     "vor": "Änderung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "10012523": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 497/1995",
+     "zusatz": null,
+     "vor": "Änderung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20000957": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 181/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20001886": {
+     "spalten": [
+      "lkw"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 38/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20012557": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 50/2024",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011481": {
+     "spalten": [
+      "lkw"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 43/1976",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011502": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 10/1978",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10012472": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 621/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011546": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 442/1982",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10011582": {
+     "spalten": [
+      "lkw",
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 380/1984",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20000558": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 465/1987",
+     "zusatz": null,
+     "vor": "Ergänzung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    }
+   },
+   "weitere": {
+    "20000563": "Änderung der Grenzabfertigung",
+    "10005886": "Durchführung der Grenzabfertigung",
+    "10011525": "Durchführung zu den geschlossenen Zügen",
+    "10005300": "Durchgangsverkehr auf der Roßfeldstraße",
+    "10005301": "Durchgangsverkehr Walchen Ache, Pittenbach, Bächen- und Rißtal",
+    "10005639": "Grenztunnel Reutte–Füssen",
+    "20000431": "Grenzübergang Aach",
+    "20000436": "Grenzübergang Achenwald",
+    "20000432": "Grenzübergang Balderschwang",
+    "10005622": "Grenzübergang Burghausen, Alte Brücke",
+    "10005621": "Grenzübergang Burghausen, Neue Brücke",
+    "10005480": "Grenzübergang Freilassing–Saalbrücke",
+    "20000435": "Grenzübergang Garmisch-Partenkirchen–Griesen–Reutte",
+    "10005491": "Grenzübergang Hörbranz–Lindau, Autobahn",
+    "10005561": "Grenzübergang Hörbranz–Lindau, Autobahn (Zusatz)",
+    "20000437": "Grenzübergang Kiefersfelden",
+    "20000433": "Grenzübergang Lecknertal",
+    "10005354": "Grenzübergang Lindau und Lindau-Reutin",
+    "20000543": "Grenzübergang Mittenwald",
+    "20000526": "Grenzübergang Obernberg",
+    "20000525": "Grenzübergang Passau Hauptbahnhof",
+    "10005364": "Grenzübergang Passau-Achleiten",
+    "20000434": "Grenzübergang Pfronten-Steinach–Vils–Reutte",
+    "20000439": "Grenzübergang Reit im Winkl",
+    "10005435": "Grenzübergang Schifffahrt Passau-Donaulände und Obernzell",
+    "10005457": "Grenzübergang Schwarzbach, Bundesstraße",
+    "20000535": "Grenzübergang Simbach am Inn",
+    "20010282": "Grenzübergang Simbach-Innbrücke",
+    "20000541": "Grenzübergang Steinpaß",
+    "10005540": "Grenzübergang Suben, Autobahn",
+    "10005617": "Grenzübergang Suben, Autobahn",
+    "10005493": "Grenzübergang Walserberg, Autobahn",
+    "10005246": "Straßendurchgangsverkehr Salzburg–Lofer und Garmisch–Pfronten",
+    "10005774": "Vorgeschobene Grenzdienststellen",
+    "10005984": "Vorgeschobene Grenzdienststellen",
+    "10005247": "Zugdurchgangsverkehr Mittenwald–Griesen und Ehrwald–Vils",
+    "10011483": "Durchführung des Eisenbahn-Grenzübergangs",
+    "10012054": "Durchführung des Eisenbahn-Grenzübergangs",
+    "10005588": "Grenzübergang Arnoldstein, Autobahn",
+    "10005608": "Grenzübergang Arnoldstein, Autobahn (Ergänzung)",
+    "10005683": "Grenzübergang Autobahn Arnoldstein–Coccau",
+    "10005585": "Grenzübergang Bahnhof Brenner",
+    "10005587": "Grenzübergang Bahnhof Tarvis",
+    "10006036": "Grenzübergang Bahnhof Tarvis",
+    "10005628": "Grenzübergang Brenner, Straße",
+    "10011256": "Straßendurchgangsverkehr Nordtirol–Osttirol über Italien",
+    "10005955": "Grenzübergang Bahnhof Buchs",
+    "10005844": "Grenzübergang Bahnhof St. Margrethen",
+    "10005900": "Richtungsverlauf der B 50 und der Autobahn D 61",
+    "10011548": "Eisenbahndurchgangsverkehr durch Sopron (Ergänzung)",
+    "20000070": "Eisenbahndurchgangsverkehr in der Nähe von Sopron (Industriepark)",
+    "10005570": "Straßenübergang an der Staatsgrenze (Änderung)",
+    "20006961": "Europäisches Übereinkommen über Binnenwasserstraßen (AGN), im RIS bei den Vereinten Nationen geführt"
+   },
+   "mehrseitig": [
+    {
+     "nr": "10011263",
+     "spalte": "flug",
+     "name": "Chicagoer Abkommen über die Internationale Zivilluftfahrt",
+     "fundstelle": "BGBl. Nr. 97/1949"
+    },
+    {
+     "nr": "20003695",
+     "spalte": "flug",
+     "name": "Montrealer Übereinkommen (Haftung bei Flugreisen)",
+     "fundstelle": "BGBl. III Nr. 131/2004"
+    },
+    {
+     "nr": "10012254",
+     "spalte": "flug",
+     "name": "EUROCONTROL-Übereinkommen (Flugsicherung)",
+     "fundstelle": "BGBl. Nr. 282/1993"
+    },
+    {
+     "nr": "10011341",
+     "spalte": "lkw",
+     "name": "CMR (Beförderungsvertrag im Straßengüterverkehr)",
+     "fundstelle": "BGBl. Nr. 138/1961"
+    },
+    {
+     "nr": "10010402",
+     "spalte": "lkw",
+     "name": "ATP (leicht verderbliche Lebensmittel)",
+     "fundstelle": "BGBl. Nr. 144/1978"
+    },
+    {
+     "nr": "10011448",
+     "spalte": "lkw",
+     "name": "ADR (gefährliche Güter auf der Straße)",
+     "fundstelle": "BGBl. Nr. 522/1973"
+    },
+    {
+     "nr": "10000282",
+     "spalte": "lkw",
+     "name": "Europäische Konferenz der Verkehrsminister (CEMT), Protokoll",
+     "fundstelle": "BGBl. Nr. 231/1956"
+    },
+    {
+     "nr": "10008338",
+     "spalte": "lkw",
+     "name": "AETR (Lenk- und Ruhezeiten)",
+     "fundstelle": "BGBl. Nr. 518/1975"
+    },
+    {
+     "nr": "20009996",
+     "spalte": "bahn",
+     "name": "COTIF (internationaler Eisenbahnverkehr)",
+     "fundstelle": "BGBl. Nr. 225/1985"
+    },
+    {
+     "nr": "10011339",
+     "spalte": "schiff",
+     "name": "Donaukonvention (Schifffahrt auf der Donau)",
+     "fundstelle": "BGBl. Nr. 40/1960"
+    },
+    {
+     "nr": "10011542",
+     "spalte": "sonstiges",
+     "name": "Wiener Übereinkommen über den Straßenverkehr",
+     "fundstelle": "BGBl. Nr. 289/1982"
+    },
+    {
+     "nr": "10002339",
+     "spalte": "sonstiges",
+     "name": "Haager Übereinkommen über Straßenverkehrsunfälle",
+     "fundstelle": "BGBl. Nr. 387/1975"
     }
    ]
   }

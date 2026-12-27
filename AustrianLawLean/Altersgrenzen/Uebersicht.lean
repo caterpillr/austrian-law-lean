@@ -80,6 +80,9 @@ import AustrianLawLean.APG.Pension
 import AustrianLawLean.ASVG.Kindeseigenschaft
 import AustrianLawLean.BPraesWG.Wahlvorschlag
 import AustrianLawLean.EuWO.Wahlrecht
+import AustrianLawLean.FLAG.Auszahlung
+import AustrianLawLean.FLAG.Lehrlingsfahrten
+import AustrianLawLean.FLAG.Schuelerfreifahrt
 import AustrianLawLean.FLAG.Familienbeihilfe
 import AustrianLawLean.NAG.Titel
 import AustrianLawLean.DSG.Grundrecht
@@ -137,6 +140,7 @@ import AustrianLawLean.SbgSSchG.Ausbildung
 import AustrianLawLean.FHG.Studienberechtigung
 import AustrianLawLean.OoeLVBG.Abfertigung
 import AustrianLawLean.SbgLVBG.Abfertigung
+import AustrianLawLean.FSG.Anhaenger2
 
 /-!
 # Was gilt ab welchem Geburtstag: die Zeilen der Übersichtsseite
@@ -262,6 +266,7 @@ inductive Zeile
   | gemeindeWaehlen
   | motorradA1
   | traktor
+  | langsamFahrzeug
   | vergehenPrivileg
   | schutz207b
   | alkohol
@@ -322,6 +327,8 @@ inductive Zeile
   | ausbildungspflichtEnde
   | arbeitsschutzEnde
   | familienbeihilfeGrund
+  /-- Familienbeihilfe auf das eigene Konto beantragen (§ 14 FLAG 1967). -/
+  | familienbeihilfeKonto
   | mitversicherungOhneGrund
   | nachtruhe
   | unterhaltsvorschuss
@@ -332,6 +339,7 @@ inductive Zeile
   | studienberechtigungFH
   | jungerErwachsenerEnde
   | lkw
+  | dreiradB
   | waffenKategorieC
   | linienpilot
   | jugendhilfeEnde
@@ -340,6 +348,8 @@ inductive Zeile
   | motorradADirekt
   | bus
   | familienbeihilfeEnde
+  /-- Ende der Freifahrt für Schüler und Lehrlinge (§§ 30g, 30k FLAG 1967). -/
+  | freifahrtEnde
   | fischereiausschussWien
   | familienbeihilfeBehindert
   | waffenbesitzkarte
@@ -438,6 +448,7 @@ def alter : Zeile → Nat
   | .gemeindeWaehlen => 16
   | .motorradA1 => 16
   | .traktor => 16
+  | .langsamFahrzeug => 16
   | .vergehenPrivileg => 16
   | .schutz207b => 16
   | .alkohol => 16
@@ -498,6 +509,7 @@ def alter : Zeile → Nat
   | .ausbildungspflichtEnde => 18
   | .arbeitsschutzEnde => 18
   | .familienbeihilfeGrund => 18
+  | .familienbeihilfeKonto => 18
   | .mitversicherungOhneGrund => 18
   | .nachtruhe => 18
   | .unterhaltsvorschuss => 18
@@ -508,6 +520,7 @@ def alter : Zeile → Nat
   | .studienberechtigungFH => 20
   | .jungerErwachsenerEnde => 21
   | .lkw => 21
+  | .dreiradB => 21
   | .waffenKategorieC => 21
   | .linienpilot => 21
   | .jugendhilfeEnde => 21
@@ -516,6 +529,7 @@ def alter : Zeile → Nat
   | .motorradADirekt => 24
   | .bus => 24
   | .familienbeihilfeEnde => 24
+  | .freifahrtEnde => 24
   | .fischereiausschussWien => 24
   | .familienbeihilfeBehindert => 25
   | .waffenbesitzkarte => 25
@@ -598,6 +612,7 @@ def beginn : Zeile → Beginn
   | .bundespraesident => .wahltag
   | .familienbeihilfeGrund => .monatsende
   | .familienbeihilfeEnde => .monatsende
+  | .freifahrtEnde => .monatsende
   | .familienbeihilfeBehindert => .monatsende
   | .schwerarbeit => .stichtag
   | .korridor => .stichtag
@@ -686,6 +701,8 @@ def wirkt : Zeile → Nat → Bool
   | .jungerErwachsenerEnde, n => Altersgrenzen.erreicht .nichtMehrJungerErwachsenerJGG n
   | .lkw, n => Altersgrenzen.erreicht .fuehrerscheinC n
   | .traktor, n => FSG.Mindestalter.alterGenuegt .F n { landwirtschaftlichBeschraenkt := true }
+  | .langsamFahrzeug, n => FSG.Klassen.ohneLenkberechtigungErlaubt 10 n
+  | .dreiradB, n => FSG.Anhaenger2.dreiradMitB true n
   | .motorradA2, n => FSG.Mindestalter.alterGenuegt .A2 n
   | .lkwC1, n => FSG.Mindestalter.alterGenuegt .C1 n
   | .waffenKategorieC, n => decide (WaffG.Dokumente.waffenbesitzkarteC n true true .nein = .anspruch)
@@ -694,6 +711,7 @@ def wirkt : Zeile → Nat → Bool
   | .motorradADirekt, n => Altersgrenzen.erreicht .fuehrerscheinADirekt n
   | .bus, n => Altersgrenzen.erreicht .fuehrerscheinD n
   | .familienbeihilfeEnde, n => decide (FLAG.Familienbeihilfe.anspruch { alter := n } (some { studium := false }) = .zuAlt)
+  | .freifahrtEnde, n => !FLAG.Schuelerfreifahrt.bestaetigungMoeglich n
   | .fischereiausschussWien, n => decide (WrFischG.Ausschuss.waehlbar ⟨2026, 12, 26⟩ n ja true false ≠ some nein)
   | .familienbeihilfeBehindert, n =>
       decide (FLAG.Familienbeihilfe.anspruch { alter := n, erheblichBehindert := true } (some { studium := false }) = .zuAlt)
@@ -723,6 +741,7 @@ def wirkt : Zeile → Nat → Bool
   | .aufenthaltstitelAusfolgung, n => NAG.Titel.persoenlicheAusfolgung n
   | .deutschVorZuzug, n => !NAG.Titel.unmuendigVomDeutschnachweisBefreit n
   | .familienbeihilfeAntrag, n => FLAG.Familienbeihilfe.ohneEinwilligungDesVertreters n
+  | .familienbeihilfeKonto, n => FLAG.Auszahlung.aufKontoDesKindes (.kind n true) false
   | .jugendhilfeEnde, n => decide (18 ≤ n) && !StKJHG.JungeErwachsene.jungerErwachsener n &&
       !TKJHG.JungeErwachsene.jungerErwachsener n && !KKJHG.JungeErwachsene.jungerErwachsener n &&
       !WKJHG.JungeErwachsene.jungerErwachsener n
@@ -751,14 +770,14 @@ theorem flug_ab (z : Zeile) (h : istFlug z = true) (n : Nat) : wirkt z n = true 
 /-- Die am 26. 12. 2026 ergänzten Zeilen mit eigener Altersfunktion. -/
 def istNachgetragen : Zeile → Bool
   | .ausgehzeiten | .naechtigung | .tierAbgabe | .hundHalten | .hundGefaehrlich | .jugendhilfeEnde
-  | .onlineEinwilligung | .aufenthaltstitelAusfolgung | .deutschVorZuzug | .familienbeihilfeAntrag => true
+  | .onlineEinwilligung | .aufenthaltstitelAusfolgung | .deutschVorZuzug | .familienbeihilfeAntrag | .familienbeihilfeKonto | .freifahrtEnde | .langsamFahrzeug | .dreiradB => true
   | _ => false
 
-/-- Online-Einwilligung, Aufenthaltstitel, Deutschnachweis, Familienbeihilfe-Antrag, Ausgehzeiten, Übernachten, Haustiere, Hunde und Jugendhilfe wechseln an dem Alter, das die Tabelle nennt. -/
+/-- Online-Einwilligung, Aufenthaltstitel, Deutschnachweis, Familienbeihilfe-Antrag und eigenes Konto, Freifahrt, Ausgehzeiten, Übernachten, Haustiere, Hunde und Jugendhilfe wechseln an dem Alter, das die Tabelle nennt. -/
 theorem nachgetragen_ab (z : Zeile) (h : istNachgetragen z = true) (n : Nat) : wirkt z n = true ↔ alter z ≤ n := by
   cases z <;> simp [istNachgetragen] at h <;> simp only [wirkt, alter]
-  all_goals (try (simp [DSG.Grundrecht.einwilligungKindDienste, NAG.Titel.persoenlicheAusfolgung,
-    NAG.Titel.unmuendigVomDeutschnachweisBefreit, FLAG.Familienbeihilfe.ohneEinwilligungDesVertreters]; done))
+  all_goals (try (simp [FSG.Klassen.ohneLenkberechtigungErlaubt, FSG.Anhaenger2.dreiradMitB, DSG.Grundrecht.einwilligungKindDienste, NAG.Titel.persoenlicheAusfolgung,
+    NAG.Titel.unmuendigVomDeutschnachweisBefreit, FLAG.Familienbeihilfe.ohneEinwilligungDesVertreters, FLAG.Auszahlung.aufKontoDesKindes, FLAG.Schuelerfreifahrt.bestaetigungMoeglich]; done))
   · have e : ∀ l, Jugendschutz.erlaubteZeit l n (Grundlagen.Uhrzeit.um 3 0) = decide (16 ≤ n) := by
       intro l
       rw [Jugendschutz.Uebersicht.ausgehzeit_tabelle]
@@ -784,6 +803,12 @@ theorem nachgetragen_ab (z : Zeile) (h : istNachgetragen z = true) (n : Nat) : w
   · simp [StKJHG.JungeErwachsene.jungerErwachsener, TKJHG.JungeErwachsene.jungerErwachsener,
       KKJHG.JungeErwachsene.jungerErwachsener, WKJHG.JungeErwachsene.jungerErwachsener]
     omega
+
+/-- Zeile „24: Freifahrt endet“: Lehrlinge fahren noch bis zum Ende des Monats frei, in dem sie 24 werden. In der Schule zählt das Alter am Beginn des Schuljahres: Mit 23 gibt es die Bestätigung noch, mit 24 nicht mehr. -/
+theorem freifahrtEnde_lehrlinge_und_schule :
+    beginn .freifahrtEnde = .monatsende ∧ FLAG.Lehrlingsfahrten.bis24 ⟨2003, 5, 20⟩ 2027 5 = true ∧ FLAG.Lehrlingsfahrten.bis24 ⟨2003, 5, 20⟩ 2027 6 = false ∧
+    FLAG.Schuelerfreifahrt.bestaetigungMoeglich 23 = true ∧ FLAG.Schuelerfreifahrt.bestaetigungMoeglich 24 = false := by
+  decide
 
 /-- **Hauptsatz:** Jede Zeile, die nur vom Alter abhängt, wechselt genau an dem Alter, das die Tabelle nennt. -/
 theorem wirkt_ab (z : Zeile) (h : nurAlter z = true) (n : Nat) : wirkt z n = true ↔ alter z ≤ n := by
@@ -863,16 +888,16 @@ def alleZeilen : List Zeile :=
    .onlineEinwilligung, .aufenthaltstitelAusfolgung, .deutschVorZuzug,
    .polizeiHeimbringen, .fingerabdruckLoeschungKind, .schutzUnmuendige, .alleinflugSegel, .verfahrenSelbst, .mindestsicherungTirol, .abstammungAuskunft, .idAustria, .piercing, .kindersitz,
    .staatsbuergerschaft, .ebikeHelm, .moped, .jugendlich, .schulpflichtEnde, .paragleiter, .feuerwehr,
-   .integrationskurs, .schilehrerKaernten, .waehlenNR, .waehlenEU, .waehlenLandtag, .gemeindeWaehlen, .motorradA1, .traktor,
+   .integrationskurs, .schilehrerKaernten, .waehlenNR, .waehlenEU, .waehlenLandtag, .gemeindeWaehlen, .motorradA1, .traktor, .langsamFahrzeug,
    .vergehenPrivileg, .schutz207b, .alkohol, .segelschein, .fernpilot, .jagdkarte, .tattoo, .schoenheit, .feuerwerkF2,
    .betriebsratWaehlen, .volksbegehren, .familienbeihilfeAntrag, .rollerHelm, .aufsichtRad, .zugmaschineLangsam, .reitenAllein, .fuhrwerkLenken, .ausgehzeiten, .naechtigung, .tierAbgabe,
    .hundHalten, .schilehrerSalzburg, .waffeMitBewilligung, .l17, .wehrpflicht, .privatpilot, .sozialjahr, .kinderbetreuungTirol, .volljaehrig, .lehrvertrag, .eigenhaendigTestament,
    .ehe, .waehlbarNR, .auto, .motorradA2, .lkwC1, .spielbank, .tabak, .schusswaffe, .drohneBetreiber, .berufspilot,
    .betriebsratWaehlbar, .gewerbe, .beamte, .wanderfuehrerVbg, .bergsportfuehrerSbg, .assistenzKinderbetreuungVbg, .lebendspende, .sterbeverfuegung, .keimzellspende, .spitalsbeitrag,
    .feuerwerkF3, .solarium, .landtagWaehlbar, .gemeindeWaehlbar, .wetten, .bordellZutritt, .ausbildungspflichtEnde, .arbeitsschutzEnde,
-   .familienbeihilfeGrund, .mitversicherungOhneGrund, .nachtruhe, .unterhaltsvorschuss, .hundGefaehrlich, .bestattung,
-   .berufsreife, .motorradAVorbesitz, .studienberechtigungFH, .jungerErwachsenerEnde, .lkw, .waffenKategorieC, .linienpilot, .jugendhilfeEnde, .schischuleKaernten, .jugendvertrauensrat,
-   .motorradADirekt, .bus, .familienbeihilfeEnde, .fischereiausschussWien, .familienbeihilfeBehindert, .waffenbesitzkarte, .adoption,
+   .familienbeihilfeGrund, .familienbeihilfeKonto, .mitversicherungOhneGrund, .nachtruhe, .unterhaltsvorschuss, .hundGefaehrlich, .bestattung,
+   .berufsreife, .motorradAVorbesitz, .studienberechtigungFH, .jungerErwachsenerEnde, .lkw, .dreiradB, .waffenKategorieC, .linienpilot, .jugendhilfeEnde, .schischuleKaernten, .jugendvertrauensrat,
+   .motorradADirekt, .bus, .familienbeihilfeEnde, .freifahrtEnde, .fischereiausschussWien, .familienbeihilfeBehindert, .waffenbesitzkarte, .adoption,
    .arbeitslosUnter25, .geschworene, .sterilisation, .mitversicherungEnde, .waisenpensionEnde, .mediator, .verjaehrung,
    .studienbeihilfe, .bundespraesident, .zivildienstEnde, .grundwehrdienstEnde, .schulbeihilfe, .jungfamilieTirol, .arbeitslos39,
    .ivfFrau, .eizellenDritter, .wehrpflichtEnde, .arbeitslos52, .nachtarbeitUntersuchung, .ivfPartner, .schwerarbeit, .regelpensionFrauen, .abfertigungSelbstkuendigung,
@@ -915,13 +940,13 @@ theorem anzahl_bis13 : (zeilenIn .bis13).length = 24 := by decide +kernel
 theorem anzahl_mit14 : (zeilenIn .mit14).length = 24 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 41 := by decide +kernel
+theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 42 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_mit18 : (zeilenIn .mit18).length = 37 := by decide +kernel
+theorem anzahl_mit18 : (zeilenIn .mit18).length = 38 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 24 := by decide +kernel
+theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 26 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
 theorem anzahl_ab30 : (zeilenIn .ab30).length = 21 := by decide +kernel
@@ -954,7 +979,7 @@ def thema : Zeile → Thema
   | .karenz | .elternteilzeit | .pflegeSpital | .pflegeKind | .leichteArbeit | .dienstvertrag | .jugendlich |
     .betriebsratWaehlen | .sozialjahr | .kinderbetreuungTirol | .berufspilot | .betriebsratWaehlbar | .jugendvertrauensrat | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .arbeitsschutzEnde |
     .nachtruhe | .linienpilot | .mediator | .nachtarbeitUntersuchung => .arbeit
-  | .radKindersitz | .tretrollerAllein | .radfahrausweis | .radAllein | .rollschuheAllein | .radhelm | .kindersitz | .ebikeHelm | .moped | .motorradA1 | .traktor | .rollerHelm |
+  | .radKindersitz | .tretrollerAllein | .radfahrausweis | .radAllein | .rollschuheAllein | .radhelm | .kindersitz | .ebikeHelm | .moped | .motorradA1 | .traktor | .langsamFahrzeug | .dreiradB | .rollerHelm |
     .aufsichtRad | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .l17 | .auto | .motorradA2 | .lkwC1 | .motorradAVorbesitz | .lkw | .motorradADirekt | .bus => .verkehr
   | .behandlung | .piercing | .tattoo | .schoenheit | .tabak | .lebendspende | .sterbeverfuegung | .keimzellspende |
     .spitalsbeitrag | .solarium | .sterilisation | .ivfFrau | .eizellenDritter | .ivfPartner => .gesundheitKoerper
@@ -965,8 +990,8 @@ def thema : Zeile → Thema
     .jagdkarte | .feuerwerkF2 | .ausgehzeiten | .naechtigung | .tierAbgabe | .hundHalten | .privatpilot | .spielbank |
     .schusswaffe | .drohneBetreiber | .feuerwerkF3 | .wetten | .bordellZutritt | .hundGefaehrlich | .waffenKategorieC |
     .waffenbesitzkarte | .waffeMitBewilligung => .freizeit
-  | .familienbeihilfeStufe | .familienbeihilfeSchulstart | .familienbeihilfeAntrag | .familienbeihilfeGrund | .mitversicherungOhneGrund | .unterhaltsvorschuss |
-    .familienbeihilfeEnde | .familienbeihilfeBehindert | .arbeitslosUnter25 | .mitversicherungEnde |
+  | .familienbeihilfeStufe | .familienbeihilfeSchulstart | .familienbeihilfeAntrag | .familienbeihilfeGrund | .familienbeihilfeKonto | .mitversicherungOhneGrund | .unterhaltsvorschuss |
+    .familienbeihilfeEnde | .freifahrtEnde | .familienbeihilfeBehindert | .arbeitslosUnter25 | .mitversicherungEnde |
     .waisenpensionEnde | .studienbeihilfe | .schulbeihilfe | .arbeitslos39 | .arbeitslos52 | .schwerarbeit | .jungfamilieTirol |
     .regelpensionFrauen | .korridor | .regelpensionMaenner | .beamteRuhestand | .mindestsicherungTirol |
     .abfertigungSelbstkuendigung => .geldPension

@@ -46,8 +46,7 @@ kennt deshalb keine Eingabe zum Verschulden.
   Kinderabsetzbetrag (§ 33 Abs 3 EStG 1988), die Haftung nach § 26 Abs 3 dem Verfahren nach (BAO § 224).
 * Der Ermessensmaßstab der Anrechnung nach § 26 Abs 2 („können“): Die Funktion rechnet die Anrechnung, wenn sie vorgenommen
   wird.
-* Folgen einer versäumten
-  Meldung (§ 29: Verwaltungsübertretung) sind nicht modelliert.
+* Folgen einer versäumten Meldung (§ 29: Verwaltungsübertretung); siehe `FLAG.Auszahlung.strafbar`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
