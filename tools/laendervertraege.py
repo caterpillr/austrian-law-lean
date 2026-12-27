@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Seiten „Verträge mit anderen Ländern“ (vertraege.html) und ihre Themenseiten (rechtshilfe.html, steuervertraege.html).
+"""Seiten „Verträge mit anderen Ländern“ (vertraege.html) und ihre Themenseiten (rechtshilfe.html, steuervertraege.html, sozialvertraege.html).
 
 Daten: `site/umfang.json` (alle Vorschriften des Bundes mit Titel und Typ, daraus die zweiseitigen Verträge) und
 `site/laendervertraege.json` (RIS-Bezeichnung → Name, Themen mit Titelmustern, Einzelkorrekturen und je Themenseite Spalten,
@@ -9,7 +9,7 @@ Markdown-Quellen ein. Nur Standardbibliothek.
 Eine weitere Themenseite braucht nur Daten: beim Thema `"seite": "<id>"`, unter `seiten.<id>` Spalten und Einträge, eine
 Markdown-Datei mit `<!-- THEMA_TABELLE <id> -->` (und `<!-- THEMA_MEHRSEITIG <id> -->`, `<!-- THEMA_WEITERE <id> -->`) und die
 Zeile in `UEBERSICHT_GRUPPEN` von `site/build.py`; für die Lean-Daten `seiten.<id>.lean` (Modulname, Spaltennamen, Merkmale).
-Ein Eintrag kann `vor` (steht vor der Fundstelle, etwa „Protokoll“) und `nach` (Klammerhinweis dahinter) tragen. Zugeordnet ist einem Thema mit Seite genau, was dort eingetragen ist.
+Eine Seite kann eine `zusatzspalte` haben (Feld der Einträge, Name, Spalte davor). Ein Eintrag kann `vor` (steht vor der Fundstelle, etwa „Protokoll“) und `nach` (Klammerhinweis dahinter) tragen. Zugeordnet ist einem Thema mit Seite genau, was dort eingetragen ist.
 
 Aufruf:
 
@@ -115,7 +115,7 @@ def titel(g: dict) -> str:
     """Titel ohne den Zusatz „(Land)“, der auf der Seite schon die Überschrift ist; gekürzte Titel enden mit „…“."""
     t = g["titel"].strip()
     if len(g["titel"]) >= TITEL_LAENGE and not t.endswith(")"):
-        return re.sub(r"\s*\([^()]*$", "", t) + " …"
+        return re.sub(r"\s*\([^()]*$|\s+\S*$", "", t, count=1) + " …"  # ohne das angeschnittene letzte Wort
     m = re.search(r"\s*\(([^()]*)\)\s*$", t)
     if m:
         e = eintrag(g)
@@ -258,18 +258,34 @@ def thema_tabelle(seite: str) -> str:
             for spalte in e["spalten"]:
                 zeile.setdefault(spalte, []).append((nr, e))
 
+    zusatz = s.get("zusatzspalte")
+
+    def sortiert(eintraege: list) -> list:
+        return sorted(eintraege, key=lambda p: (p[1]["fundstelle"][-4:], p[0]))
+
+    def zusatzzelle(zellen: dict) -> str:
+        """Werte des Feldes `zusatz["feld"]` der Einträge dieser Zeile, mit dem Vorsatz `vor` (etwa „Québec“)."""
+        return "<br>".join((f"{html.escape(e['vor'])}: " if e.get("vor") else "") + html.escape(e[zusatz["feld"]])
+                           for _, e in sortiert(zellen.get(zusatz["nach"], [])) if e.get(zusatz["feld"]))
+
     def tabelle(zeilen: dict) -> str:
-        kopf = "".join(f"<th>{html.escape(c['name'])}</th>" for c in s["spalten"])
+        kopf = ""
+        for c in s["spalten"]:
+            kopf += f"<th>{html.escape(c['name'])}</th>"
+            if zusatz and zusatz["nach"] == c["id"]:
+                kopf += f"<th>{html.escape(zusatz['name'])}</th>"
         reihen = []
         for name, zellen in sorted(zeilen.items(), key=lambda p: sortierung(p[0])):
-            tds = "".join(
-                f"<td>{_zelle(c['id'], sorted(zellen.get(c['id'], []), key=lambda p: (p[1]['fundstelle'][-4:], p[0])))}</td>"
-                for c in s["spalten"])
+            tds = ""
+            for c in s["spalten"]:
+                tds += f"<td>{_zelle(c['id'], sortiert(zellen.get(c['id'], [])))}</td>"
+                if zusatz and zusatz["nach"] == c["id"]:
+                    tds += f"<td>{zusatzzelle(zellen)}</td>"
             reihen.append(f"<tr><td><b>{html.escape(name)}</b></td>{tds}</tr>")
         return (f'<table class="vertraege-thema"><thead><tr><th>Land</th>{kopf}</tr></thead><tbody>' + "".join(reihen)
                 + "</tbody></table>")
 
-    return tabelle(je["land"]) + "\n\n### Frühere Staaten\n\n" + tabelle(je["frueher"])
+    return tabelle(je["land"]) + ("\n\n### Frühere Staaten\n\n" + tabelle(je["frueher"]) if je["frueher"] else "")
 
 
 def thema_mehrseitig(seite: str) -> str:

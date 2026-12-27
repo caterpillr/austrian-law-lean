@@ -1,5 +1,5 @@
 {
- "hinweis": "Daten der Seiten vertraege.html, rechtshilfe.html und steuervertraege.html (tools/laendervertraege.py). Titel und Typ kommen aus site/umfang.json, Fundstellen aus den Kopfdaten des RIS (Abruf 27. 12. 2026).",
+ "hinweis": "Daten der Seiten vertraege.html, rechtshilfe.html, steuervertraege.html und sozialvertraege.html (tools/laendervertraege.py). Titel und Typ kommen aus site/umfang.json, Fundstellen aus den Kopfdaten des RIS (Abruf 27. 12. 2026).",
  "stand": "2026-12-27",
  "laender": {
   "BRD": {
@@ -860,7 +860,8 @@
    "id": "soziales",
    "name": "Soziale Sicherheit",
    "worum": "Pensions-, Kranken- und Unfallversicherung, Fürsorge",
-   "muster": "(?i:soziale[nr]? sicherheit)|Sozialversicherung|Sozialhilfe|Fürsorge|Jugendwohlfahrt|Arbeitslosen|Unfallversicherung|Pension|Rentenversicherung|Krankenversicherung|Kriegsopfer|Versicherungszeiten|Familienbeihilfe|Kriegsbeschädigte|Sachleistungen|Gesundheitswesen"
+   "muster": "(?i:soziale[nr]? sicherheit)|Sozialversicherung|Sozialhilfe|Fürsorge|Jugendwohlfahrt|Arbeitslosen|Unfallversicherung|Pension|Rentenversicherung|Krankenversicherung|Kriegsopfer|Versicherungszeiten|Familienbeihilfe|Kriegsbeschädigte|Sachleistungen|Gesundheitswesen",
+   "seite": "sozial"
   },
   {
    "id": "reisen",
@@ -4252,6 +4253,1324 @@
      "fundstelle": "BGBl. Nr. 239/1963"
     }
    ]
+  },
+  "sozial": {
+   "datei": "sozialvertraege.html",
+   "spalten": [
+    {
+     "id": "abkommen",
+     "name": "Soziale Sicherheit (Abkommen)"
+    },
+    {
+     "id": "durchfuehrung",
+     "name": "Durchführung"
+    },
+    {
+     "id": "arbeitslos",
+     "name": "Arbeitslosenversicherung"
+    },
+    {
+     "id": "kosten",
+     "name": "Kosten und Abrechnung"
+    },
+    {
+     "id": "sonstiges",
+     "name": "Sonstiges"
+    }
+   ],
+   "zusatzspalte": {
+    "feld": "umfasst",
+    "name": "In Österreich erfasst (außerhalb EU, EWR, Schweiz)",
+    "nach": "abkommen"
+   },
+   "eintraege": {
+    "20010327": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 154/2018",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit · Unfall",
+     "arbeitslosengeld": false
+    },
+    "20009817": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 22/2017",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit* · Unfall*",
+     "arbeitslosengeld": false
+    },
+    "20001627": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 229/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit · Unfall · Arbeitslosengeld",
+     "arbeitslosengeld": true
+    },
+    "20013094": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 12/2026",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit* · Unfall*",
+     "arbeitslosengeld": false
+    },
+    "20000271": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 200/1999",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit* · Unfall*",
+     "arbeitslosengeld": false
+    },
+    "20009155": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 60/2015",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit* · Unfall*",
+     "arbeitslosengeld": false
+    },
+    "10008339": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 6/1975",
+     "zusatz": null,
+     "vor": "",
+     "nach": "geändert: BGBl. III Nr. 30/2002",
+     "nachtrag": true,
+     "umfasst": "Pension · Mutterschaft · Unfall · Arbeitslosengeld · Familienbeihilfe",
+     "arbeitslosengeld": true
+    },
+    "20012964": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 134/2025",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit* · Unfall* · Arbeitslosengeld*",
+     "arbeitslosengeld": false
+    },
+    "20012208": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 47/2023",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit* · Unfall*",
+     "arbeitslosengeld": false
+    },
+    "20012504": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 199/2023",
+     "zusatz": null,
+     "vor": "Québec",
+     "nach": "",
+     "umfasst": "Pension · Unfall · Krankheit*",
+     "arbeitslosengeld": false
+    },
+    "20006903": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 83/2010",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit* · Unfall*",
+     "arbeitslosengeld": false
+    },
+    "20007149": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 100/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "seit 29. 8. 2012 sonst suspendiert, BGBl. III Nr. 132/2012",
+     "suspendiert": true,
+     "umfasst": "nur: welches Recht gilt",
+     "arbeitslosengeld": false
+    },
+    "20008174": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 174/2012",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit* · Unfall*",
+     "arbeitslosengeld": false
+    },
+    "20013185": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 66/2026",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit* · Unfall*",
+     "arbeitslosengeld": false
+    },
+    "20007233": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 51/2011",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit · Unfall · Arbeitslosengeld",
+     "arbeitslosengeld": true
+    },
+    "10009108": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 46/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": "geändert: BGBl. III Nr. 141/1998",
+     "umfasst": "Pension · Krankheit · Unfall · Arbeitslosengeld",
+     "arbeitslosengeld": true,
+     "nachtrag": true
+    },
+    "10008518": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 116/1982",
+     "zusatz": null,
+     "vor": "",
+     "nach": "geändert: BGBl. III Nr. 32/2004",
+     "nachtrag": true,
+     "umfasst": "Pension · Unfall · Krankheit*",
+     "arbeitslosengeld": false
+    },
+    "20008057": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 155/2012",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit · Unfall · Arbeitslosengeld",
+     "arbeitslosengeld": true
+    },
+    "20000999": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 197/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit · Unfall",
+     "arbeitslosengeld": false
+    },
+    "20001089": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 219/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit · Unfall",
+     "arbeitslosengeld": false
+    },
+    "20007481": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 154/2011",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit* · Unfall*",
+     "arbeitslosengeld": false
+    },
+    "10008772": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 511/1991",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit* · Unfall*",
+     "arbeitslosengeld": false
+    },
+    "10009000": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 779/1996",
+     "zusatz": null,
+     "vor": "Zusatzabkommen",
+     "nach": "",
+     "nachtrag": true
+    },
+    "10008494": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 117/1981",
+     "zusatz": null,
+     "vor": "",
+     "nach": "für England, Schottland, Wales und Nordirland nicht mehr für Personen unter den EU-Regeln, mit Ausnahmen",
+     "umfasst": "Pension · Krankheit · Unfall · Arbeitslosengeld · Familienbeihilfe",
+     "arbeitslosengeld": true
+    },
+    "10008842": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 50/1993",
+     "zusatz": null,
+     "vor": "2. Zusatzabkommen",
+     "nach": "",
+     "nachtrag": true
+    },
+    "10008425": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 612/1978",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20004676": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 61/2006",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008662": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 76/1988",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10009130": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 138/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008625": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 349/1987",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008266": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 383/1972",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008496": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 420/1981",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008686": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 486/1989",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10009003": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 62/1996",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008533": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 307/1983",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10009133": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 162/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20008890": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 124/2014",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20000053": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 156/1999",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20000509": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 47/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10009113": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 202/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20001082": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 212/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20001015": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 205/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20005147": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 174/2006",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10009069": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 72/1997",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008231": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 4/1969",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20002778": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 60/2003",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10009085": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 103/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008531": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 305/1983",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20001336": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 95/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20001009": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 199/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008823": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 670/1992",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008893": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 15/1994",
+     "zusatz": null,
+     "vor": "Zusatzabkommen",
+     "nach": "",
+     "nachtrag": true
+    },
+    "20010328": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 155/2018",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20009816": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 23/2017",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008426": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 613/1978",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20001628": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 230/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20013093": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 13/2026",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20004677": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 62/2006",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20000111": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 224/1999",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008661": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 77/1988",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008626": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 350/1987",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008267": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 384/1972",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008497": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 421/1981",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20009156": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 61/2015",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008687": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 487/1989",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008340": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 7/1975",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008534": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 308/1983",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20012997": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 166/2025",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20012209": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 48/2023",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20006924": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 96/2010",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10009134": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 163/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20008216": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 191/2012",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20013184": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 67/2026",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20007232": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 52/2011",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20008055": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 156/2012",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10009086": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 104/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008532": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 306/1983",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20005148": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 175/2006",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20001440": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 144/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20001001": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 198/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20001090": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 220/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20007480": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 155/2011",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008773": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 512/1991",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008495": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 118/1981",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20002779": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 61/2003",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20001083": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 213/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20001012": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 200/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008824": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 671/1992",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008519": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 117/1982",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10009131": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 142/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008232": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 5/1969",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20012430": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 198/2023",
+     "zusatz": null,
+     "vor": "Québec",
+     "nach": ""
+    },
+    "10008449": {
+     "spalten": [
+      "arbeitslos"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 392/1979",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008450": {
+     "spalten": [
+      "arbeitslos"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 393/1979",
+     "zusatz": null,
+     "vor": "Durchführung",
+     "nach": ""
+    },
+    "10008451": {
+     "spalten": [
+      "arbeitslos"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 515/1979",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008452": {
+     "spalten": [
+      "arbeitslos"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 516/1979",
+     "zusatz": null,
+     "vor": "Durchführung",
+     "nach": ""
+    },
+    "20002867": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 92/2003",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20000571": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 58/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008956": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 171/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008918": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 898/1994",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20000730": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 99/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008968": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 551/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10009002": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 61/1996",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008969": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 552/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008916": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 896/1994",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10009062": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 10/1997",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20000273": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 210/1999",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008917": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 897/1994",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008953": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 67/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20006157": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 174/2008",
+     "zusatz": null,
+     "vor": "",
+     "nach": "geändert: BGBl. III Nr. 175/2008"
+    },
+    "10008233": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 258/1969",
+     "zusatz": null,
+     "vor": "Fürsorge und Jugendwohlfahrt",
+     "nach": ""
+    },
+    "10008234": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 259/1969",
+     "zusatz": null,
+     "vor": "Durchführung Fürsorge",
+     "nach": ""
+    },
+    "10008094": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. I Nr. 33/1934",
+     "zusatz": null,
+     "vor": "Arbeitsunfälle (1933)",
+     "nach": ""
+    }
+   },
+   "weitere": {
+    "10008070": "Kriegsopfer und Kriegsbeschädigte",
+    "10008200": "Kriegsopfer und Kriegsbeschädigte",
+    "10008245": "Kriegsopfer und Kriegsbeschädigte",
+    "10010381": "Zusammenarbeit im Gesundheitswesen",
+    "10010399": "Zusammenarbeit im Gesundheitswesen",
+    "10010400": "Zusammenarbeit im Gesundheitswesen",
+    "10010412": "Zusammenarbeit im Gesundheitswesen",
+    "10010428": "Zusammenarbeit im Gesundheitswesen",
+    "10010431": "Zusammenarbeit im Gesundheitswesen",
+    "10010437": "Zusammenarbeit im Gesundheitswesen",
+    "10010448": "Zusammenarbeit im Gesundheitswesen",
+    "10010621": "Zusammenarbeit im Gesundheitswesen",
+    "20006042": "Zusammenarbeit im Gesundheitswesen",
+    "10008199": "Rückführung hilfsbedürftiger Personen (1964)",
+    "10008202": "Rückführung hilfsbedürftiger Personen (1964)",
+    "10009011": "Kündigung eines früheren Abkommens (Kundmachung 1996)",
+    "10009012": "Kündigung eines früheren Abkommens (Kundmachung 1996)",
+    "10009013": "Kündigung eines früheren Abkommens (Kundmachung 1996)",
+    "10009014": "Kündigung eines früheren Abkommens (Kundmachung 1996)",
+    "10009017": "Kündigung eines früheren Abkommens (Kundmachung 1996)",
+    "10008988": "Kündigung eines früheren Abkommens (Kundmachung 1996)",
+    "10008989": "Kündigung eines früheren Abkommens (Kundmachung 1996)",
+    "20005569": "Montenegro: früheres Abkommen, bis 31. Mai 2011",
+    "10008321": "Beschäftigte internationaler Organisationen",
+    "20000981": "Beschäftigte internationaler Organisationen",
+    "20000049": "Beschäftigte internationaler Organisationen",
+    "20006937": "Beschäftigte internationaler Organisationen",
+    "20006938": "Beschäftigte internationaler Organisationen",
+    "20008560": "Beschäftigte internationaler Organisationen"
+   },
+   "mehrseitig": [
+    {
+     "nr": "10008408",
+     "spalte": "abkommen",
+     "name": "Europäisches Abkommen über Soziale Sicherheit (Vertragsparteien laut RIS: Belgien, Italien, Luxemburg, Niederlande, Portugal, Spanien, Türkei und Österreich)",
+     "fundstelle": "BGBl. Nr. 428/1977"
+    },
+    {
+     "nr": "20005063",
+     "spalte": "abkommen",
+     "name": "Zusatzvereinbarung dazu",
+     "fundstelle": "BGBl. Nr. 428/1977"
+    },
+    {
+     "nr": "10008477",
+     "spalte": "abkommen",
+     "name": "Übereinkommen mit Deutschland, Liechtenstein und der Schweiz",
+     "fundstelle": "BGBl. Nr. 464/1980"
+    },
+    {
+     "nr": "10008478",
+     "spalte": "abkommen",
+     "name": "Durchführung dieses Übereinkommens",
+     "fundstelle": "BGBl. Nr. 465/1980"
+    },
+    {
+     "nr": "10008530",
+     "spalte": "abkommen",
+     "name": "Europäisches Abkommen über den sozialen Schutz der Landwirte",
+     "fundstelle": "BGBl. Nr. 224/1983"
+    },
+    {
+     "nr": "10008243",
+     "spalte": "abkommen",
+     "name": "IAO-Übereinkommen Nr. 102 über die Mindestnormen der Sozialen Sicherheit",
+     "fundstelle": "BGBl. Nr. 33/1970"
+    },
+    {
+     "nr": "10008244",
+     "spalte": "abkommen",
+     "name": "IAO-Übereinkommen Nr. 128 über Leistungen bei Invalidität und Alter und an Hinterbliebene",
+     "fundstelle": "BGBl. Nr. 34/1970"
+    },
+    {
+     "nr": "10008085",
+     "spalte": "abkommen",
+     "name": "IAO-Übereinkommen Nr. 19 über die Gleichbehandlung bei Entschädigung von Betriebsunfällen",
+     "fundstelle": "BGBl. Nr. 288/1928"
+    },
+    {
+     "nr": "10008096",
+     "spalte": "abkommen",
+     "name": "IAO-Übereinkommen Nr. 42 über die Entschädigung bei Berufskrankheiten",
+     "fundstelle": "BGBl. Nr. 278/1936"
+    }
+   ],
+   "lean": {
+    "modul": "Sozialvertraege",
+    "seite": "Pension und Krankenversicherung mit anderen Ländern",
+    "arten": {
+     "abkommen": "abkommen",
+     "durchfuehrung": "durchfuehrung",
+     "arbeitslos": "arbeitslos",
+     "kosten": "kosten",
+     "sonstiges": "sonstiges"
+    },
+    "merkmale": {
+     "nachtrag": "Zusatzabkommen oder Änderung",
+     "suspendiert": "das RIS führt Teile als suspendiert",
+     "arbeitslosengeld": "Art. 2 nennt in Österreich das Arbeitslosengeld oder die Arbeitslosenversicherung für die Leistungen (nur bei Staaten außerhalb von EU, EWR und Schweiz geprüft)"
+    }
+   }
   }
  }
 }

@@ -173,6 +173,7 @@ UEBERSICHT_GRUPPEN = [
         ("site/vertraege.md", "vertraege.html", "Verträge mit anderen Ländern", "Mit welchem Land hat Österreich worüber einen Vertrag, nach Thema und Land."),
         ("site/rechtshilfe.md", "rechtshilfe.html", "Rechtshilfe und Auslieferung", "Auf welchen Vertrag sich Österreich mit einem Land bei Auslieferung und Rechtshilfe beruft."),
         ("site/steuervertraege.md", "steuervertraege.html", "Steuern und Zoll mit anderen Ländern", "Welche Verträge es mit einem Land über Einkommen, Erbschaft, Auskünfte und Zoll gibt."),
+        ("site/sozialvertraege.md", "sozialvertraege.html", "Pension und Krankenversicherung mit anderen Ländern", "Mit welchem Land es Abkommen über Pension, Krankheit, Unfall und Arbeitslosigkeit gibt."),
     ]),
     ("Beruf und Organisationen", [
         (None, "koerperschaften.html", "Kammern und Gesellschaften", "Was Gesetze gründen: Kammern, Universitäten, Fonds, GmbHs, mit Anzahl und Gesetz."),
