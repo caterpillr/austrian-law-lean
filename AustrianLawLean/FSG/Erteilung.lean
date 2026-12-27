@@ -1,5 +1,6 @@
 import AustrianLawLean.FSG.Klassen
 import AustrianLawLean.FSG.Mindestalter
+import AustrianLawLean.FSG.Mindestalter6
 import AustrianLawLean.FSG.Gutachten
 
 /-!
@@ -64,7 +65,7 @@ Abgefragt: VwGH, Norm „FSG 1997 §3“ (119 Treffer, 10 gelesen) und „FSG 19
 * **Vorbesitz** (`vorbesitz_klassen`): Für C1, C, D1, D ist die Klasse B Voraussetzung, für die E-Klassen die jeweils zugehörige Grundklasse. **Lesart**: Der Wortlaut „B, C1, C, D1 und/oder D“ nennt die
   Klassen in einer Reihe; das Modell liest sie der Reihe nach den E-Klassen zugeordnet (BE–B, C1E–C1, CE–C, D1E–D1, DE–D). Offen, ob wörtlich jede genannte Klasse genügt.
 * **Der Antrag ist nicht die Erteilung** (`antragZulaessig_grenzen`): § 5 Abs 1 regelt nur die Zulässigkeit des Antrags: Wohnsitz (oder 185 Tage Schule oder Universität nach Abs 1a, **Lesart**: Abs 1a ersetzt
-  nur Z 1), Ausbildungsmindestalter (6 Monate vor dem Mindestalter), noch keine Klasse. 185 Tage genügen, 184 nicht (`wohnsitz_grenzen`).
+  nur Z 1), Ausbildungsmindestalter (in der Regel 6 Monate vor dem Mindestalter; Klasse AM 2 Monate, Lehrlinge für B und C ab 16 Jahren und 6 Monaten), noch keine Klasse. 185 Tage genügen, 184 nicht (`wohnsitz_grenzen`).
 * **18 Monate seit dem Antrag: Verkehrszuverlässigkeit neu prüfen** (`verkehrszuverlaessigkeit_neu_pruefen_grenzen`). **Lesart** der Monatszählung: Ist die Entscheidung am Tag, der durch seine Zahl dem Tag der
   Antragstellung entspricht, nach 18 Monaten, sind „mehr als 18 Monate“ noch nicht verstrichen; ein Tag später schon. Rechtsprechung dazu nicht gefunden.
 * **Neues Gutachten bei Ausdehnung** (`neuesGutachtenNoetig_grenzen`): nur wenn das letzte Gutachten am Tag der Entscheidung älter als 18 Monate ist oder von B auf C(C1) oder D(D1) ausgedehnt wird.
@@ -77,8 +78,7 @@ Abgefragt: VwGH, Norm „FSG 1997 §3“ (119 Treffer, 10 gelesen) und „FSG 19
 
 * § 3 Abs 1 Z 2 (Verkehrszuverlässigkeit, § 7), Z 4 (fachliche Befähigung, §§ 10 und 11, siehe `FSG/Pruefung`) und Z 5 (Unterweisung in lebensrettenden Sofortmaßnahmen): Das Modell nimmt sie als Wertung
   (`offen` bis zur Entscheidung) und prüft sie nicht.
-* § 5 Abs 1 Sätze 2 bis 6 (Antrag über die Fahrschule, Erfassung im Führerscheinregister, Zuständigkeit), § 5 Abs 3 (Anordnungen gegenüber der Fahrschule), Abs 6 Satz 2 (§ 18a), Abs 7 (Anfrage an den Herkunftsstaat).
-* Wohnsitz bei persönlichen und beruflichen Bindungen in verschiedenen Staaten (§ 5 Abs 2 Sätze 2 bis 4).
+* § 5 Abs 1 Schlussteil (Fahrschule), Abs 2 Sätze 2 bis 4 (Bindungen in verschiedenen Staaten), Abs 3, 6 Satz 2 und 7: siehe `FSG/Antrag5`.
 * Die Verlängerung und Wiedererteilung (§ 10 Abs 4, § 14 Abs 4 ff).
 
 Keine Rechtsauskunft. Siehe README.
@@ -104,18 +104,21 @@ theorem wohnsitz_grenzen :
   decide
 
 /-- § 5 Abs 1 und 1a: Darf der Antrag gestellt werden? Z 1: Wohnsitz in Österreich (`wohnsitz`) oder mindestens 185 Tage Schule oder Universität in Österreich (Abs 1a); **Lesart**: Abs 1a ersetzt nur Z 1. Z 2: Das
-    Lebensalter in Monaten erreicht den frühesten Ausbildungsbeginn (`Mindestalter.ausbildungsbeginnMonate`). Z 3: noch keine Lenkberechtigung für die angestrebte Klasse (`besitzSchon`). -/
-def antragZulaessig (k : Klasse) (alterMonate : Nat) (a : Mindestalter.Ausnahmen) (wohnsitz : Bool) (schuleUniTage : Nat) (besitzSchon : Bool) : Bool :=
-  (wohnsitz || 185 ≤ schuleUniTage) && Mindestalter.ausbildungsbeginnMonate (Klassen.zuAlterklasse k) a ≤ alterMonate && !besitzSchon
+    Lebensalter in Monaten erreicht den frühesten Ausbildungsbeginn (`Mindestalter6.beginnMonate`, mit den Sonderregeln für Klasse AM, L17 und Lehrlinge zum Berufskraftfahrer, `lehrling`). Z 3: noch keine Lenkberechtigung für die angestrebte Klasse (`besitzSchon`). -/
+def antragZulaessig (k : Klasse) (alterMonate : Nat) (a : Mindestalter.Ausnahmen) (wohnsitz : Bool) (schuleUniTage : Nat) (besitzSchon : Bool) (lehrling : Bool) : Bool :=
+  (wohnsitz || 185 ≤ schuleUniTage) && Mindestalter6.beginnMonate (Klassen.zuAlterklasse k) a lehrling ≤ alterMonate && !besitzSchon
 
 /-- § 5 Abs 1, an den Grenzen: Klasse B ohne Ausnahmen: Ausbildung ab 17 Jahren und 6 Monaten (210 Monate) erlaubt, mit 209 Monaten nicht; 185 Tage Schule genügen statt des Wohnsitzes, 184 nicht; wer die Klasse schon
-    hat, darf nicht beantragen. -/
+    hat, darf nicht beantragen. Lehrlinge zum Berufskraftfahrer dürfen B ab 198 Monaten beantragen, die Klasse AM erst ab 178. -/
 theorem antragZulaessig_grenzen :
-    antragZulaessig .B 210 Mindestalter.standard true 0 false = true ∧
-    antragZulaessig .B 209 Mindestalter.standard true 0 false = false ∧
-    antragZulaessig .B 210 Mindestalter.standard false 185 false = true ∧
-    antragZulaessig .B 210 Mindestalter.standard false 184 false = false ∧
-    antragZulaessig .B 210 Mindestalter.standard true 0 true = false := by
+    antragZulaessig .B 210 Mindestalter.standard true 0 false false = true ∧
+    antragZulaessig .B 209 Mindestalter.standard true 0 false false = false ∧
+    antragZulaessig .B 210 Mindestalter.standard false 185 false false = true ∧
+    antragZulaessig .B 210 Mindestalter.standard false 184 false false = false ∧
+    antragZulaessig .B 210 Mindestalter.standard true 0 true false = false ∧
+    antragZulaessig .B 198 Mindestalter.standard true 0 false true = true ∧
+    antragZulaessig .AM 177 Mindestalter.standard true 0 false false = false ∧
+    antragZulaessig .AM 178 Mindestalter.standard true 0 false false = true := by
   decide
 
 /-- § 5 Abs 4 Satz 2: Muss die Verkehrszuverlässigkeit neu geprüft werden, weil seit der Einbringung des Antrags mehr als 18 Monate verstrichen sind? **Lesart**: Die 18 Monate sind am Tag
@@ -339,6 +342,26 @@ theorem mindestalter_voraussetzung :
     pruefe { klasse := .B, alterJahre := 17, entscheidung := ⟨2026, 12, 10⟩ } .mindestalter = .nein ∧
     pruefe { klasse := .B, alterJahre := 17, entscheidung := ⟨2026, 12, 10⟩, ausnahmen := { l17 := true } } .mindestalter = .ja ∧
     pruefe { klasse := .B, alterJahre := 18, entscheidung := ⟨2026, 12, 10⟩ } .mindestalter = .ja := by
+  decide
+
+/-- § 3 Abs 1a, für jede Klasse: die vorausgesetzte Grundklasse; die übrigen setzen nichts voraus. -/
+theorem grundklasse_alle :
+    FSG.Klassen.alleKlassen.map grundklasse =
+      [none, none, none, none, none, some .B, some .B, some .C1, some .B, some .C, some .B, some .D1, some .B, some .D, none] := by
+  decide
+
+/-- § 3 Abs 1, 1a und 2: die sieben Voraussetzungen in dieser Reihenfolge; fehlen alle, werden alle genannt, sind die vom Gutachten
+    und den Wertungen abhängigen nicht beurteilt, werden genau diese als offen genannt. -/
+theorem ergebnis_gruende :
+    ergebnis { klasse := .CE, alterJahre := 10, entscheidung := ⟨2026, 12, 10⟩, entziehungEnde := some ⟨2027, 1, 1⟩,
+               gutachten := some { ausfertigung := ⟨2026, 11, 1⟩, ausspruch := some .nichtGeeignet },
+               verkehrszuverlaessig := .nein, fachlichBefaehigt := .nein, unterweisung := .nein } =
+      .nichtErteilbar [.mindestalter, .verkehrszuverlaessigkeit, .gesundheit, .befaehigung, .unterweisung, .vorbesitz, .entziehungsdauer] ∧
+    ergebnis { klasse := .B, alterJahre := 18, entscheidung := ⟨2026, 12, 10⟩ } =
+      .offen [.verkehrszuverlaessigkeit, .gesundheit, .befaehigung, .unterweisung] ∧
+    ergebnis { klasse := .B, alterJahre := 18, entscheidung := ⟨2026, 12, 10⟩,
+               gutachten := some { ausfertigung := ⟨2026, 11, 1⟩, ausspruch := none },
+               verkehrszuverlaessig := .ja, fachlichBefaehigt := .ja, unterweisung := .ja } = .offen [.gesundheit] := by
   decide
 
 end AustrianLawLean.FSG.Erteilung

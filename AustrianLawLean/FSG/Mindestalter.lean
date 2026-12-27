@@ -64,8 +64,9 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * Sonstige Erteilungsvoraussetzungen (Verkehrszuverlässigkeit, gesundheitliche Eignung, fachliche
   Befähigung, Vorbesitz der Klasse B für C/D und der Klasse C/D für CE/DE nach § 20 Abs 1).
-* Sonderregelung für Berufskraftfahrer-Lehrlinge (§ 6 Abs 5 FSG), vorgezogene Prüfungsablegung nach
-  § 20 Abs 1 Satz 4, 0,1-Promille-Grenze (§ 6 Abs 3, § 20 Abs 4).
+* Vorgezogene Prüfungsablegung nach § 20 Abs 1 Satz 4 und 0,1-Promille-Grenze nach § 20 Abs 4.
+  Lehrlinge zum Berufskraftfahrer (§ 6 Abs 5), die Ausbildungsfahrten-Grenze (§ 6 Abs 3) und die
+  abweichenden Ausbildungsbeginne für AM und A2: siehe `FSG/Mindestalter6`.
 * Umschreibung ausländischer Lenkberechtigungen nach § 23 Abs 3 FSG (VwGH 2001/11/0026).
 
 Keine Rechtsauskunft. Siehe README.

@@ -308,6 +308,63 @@
         "AustrianLawLean/StmkJagdG/Grund.lean"
       ],
       "land": "Steiermark"
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LST40036280",
+      "hash": "sha256:39e26d62ff97c95930e506595986d1c42ef69948d78b04931167a52cba2b520b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "LST40036281",
+      "hash": "sha256:291dfd8eff194f89161e309a8764b83e82eca8a8d08123c7ebb851d178256729",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Verbote.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "LST40012153",
+      "hash": "sha256:08f18d6abf612288654065927025b822733099e3dfca6d62c5f2869b449904ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Abschuss.lean",
+        "AustrianLawLean/StmkJagdG/Verbote.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "LST40036289",
+      "hash": "sha256:db8f5adfb78876ff2a1aa4ac1ad68b55d3939500cb8b8be2fef180c49a39facd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Abschuss.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -341,6 +398,14 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/StmkJagdG/Pacht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG Stmk 1986 §56",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Abschuss.lean"
       ]
     }
   ]

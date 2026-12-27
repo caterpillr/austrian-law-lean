@@ -1,5 +1,5 @@
 {
- "hinweis": "Daten der Seiten vertraege.html, rechtshilfe.html, steuervertraege.html, sozialvertraege.html und reisevertraege.html (tools/laendervertraege.py). Titel und Typ kommen aus site/umfang.json, Fundstellen aus den Kopfdaten des RIS (Abruf 27. 12. 2026).",
+ "hinweis": "Daten der Seiten vertraege.html und ihrer Themenseiten (tools/laendervertraege.py). Titel und Typ kommen aus site/umfang.json, Fundstellen aus den Kopfdaten des RIS (Abruf 27. 12. 2026).",
  "stand": "2026-12-27",
  "laender": {
   "BRD": {
@@ -930,19 +930,21 @@
    "id": "diplomaten",
    "name": "Diplomaten und Konsulate",
    "worum": "Konsularverträge, Amtssitze, Vorrechte",
-   "muster": "Amtssitz|(?i:konsular|konsul)|Diplomat|diplomat|Botschaft|Privilegien|Immunität|Vorrechte|Kulturinstitut|Generalkonsul|Sitz |UNO-City|Vertretung"
+   "muster": "Amtssitz|(?i:konsular|konsul)|Diplomat|diplomat|Botschaft|Privilegien|Immunität|Vorrechte|Kulturinstitut|Generalkonsul|Sitz |UNO-City|Vertretung",
+   "seite": "diplomaten"
   },
   {
    "id": "sonstiges",
-   "name": "Sonstiges",
-   "worum": "Was sich nicht sicher zuordnen lässt"
+   "name": "Freundschaft, Kirche, Kriegsfolgen und anderes",
+   "worum": "Freundschaft, Heiliger Stuhl, Entschädigung, Amateurfunk, Raumordnung",
+   "seite": "sonstiges"
   }
  ],
  "zuordnung": {
   "10005694": "rechtshilfe",
   "20004398": "rechtshilfe",
   "20000056": "rechtshilfe",
-  "10002980": "sonstiges",
+  "10002980": "rechtshilfe",
   "20002217": "diplomaten",
   "20006784": "kultur",
   "20003041": "handel",
@@ -1226,7 +1228,49 @@
   "20001019": "diplomaten",
   "10001519": "diplomaten",
   "20009863": "diplomaten",
-  "20001621": "diplomaten"
+  "20001621": "diplomaten",
+  "10000645": "rechtshilfe",
+  "10000721": "rechtshilfe",
+  "10002095": "rechtshilfe",
+  "10005117": "rechtshilfe",
+  "10005199": "rechtshilfe",
+  "20003373": "reisen",
+  "10006021": "reisen",
+  "10008427": "reisen",
+  "20006476": "reisen",
+  "10011230": "verkehr",
+  "20008396": "verkehr",
+  "20012155": "verkehr",
+  "20004167": "verkehr",
+  "10009395": "kultur",
+  "10009268": "kultur",
+  "10009272": "kultur",
+  "10009495": "kultur",
+  "10010075": "kultur",
+  "20010715": "polizei",
+  "20010779": "polizei",
+  "20010015": "polizei",
+  "20011275": "grenze",
+  "10010281": "handel",
+  "10004335": "handel",
+  "20006375": "handel",
+  "20007694": "diplomaten",
+  "10000812": "diplomaten",
+  "10005375": "diplomaten",
+  "10000766": "diplomaten",
+  "20011282": "diplomaten",
+  "20001692": "diplomaten",
+  "10000865": "diplomaten",
+  "10001313": "diplomaten",
+  "10001130": "diplomaten",
+  "10004388": "diplomaten",
+  "10001508": "diplomaten",
+  "20003514": "diplomaten",
+  "10009632": "diplomaten",
+  "10011839": "diplomaten",
+  "20007218": "diplomaten",
+  "10000156": "diplomaten",
+  "10000159": "diplomaten"
  },
  "partner_abweichend": {
   "10002535": "Bahamas"
@@ -2557,6 +2601,55 @@
      "art": "Auslieferung",
      "fundstelle": "BGBl. III Nr. 60/2024",
      "zusatz": null
+    },
+    "10000645": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Amtshaftung (Gegenseitigkeit)",
+     "fundstelle": "BGBl. Nr. 120/1979",
+     "zusatz": null
+    },
+    "10000721": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Amtshaftung (Gegenseitigkeit)",
+     "fundstelle": "BGBl. Nr. 424/1981",
+     "zusatz": null
+    },
+    "10002980": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtsverkehrsvertrag (Ende durch Notenwechsel)",
+     "fundstelle": "BGBl. Nr. 189/1991",
+     "zusatz": null
+    },
+    "10002095": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Nachlass",
+     "fundstelle": "BGBl. Nr. 306/1967",
+     "zusatz": null
+    },
+    "10005199": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Standesurkunden",
+     "fundstelle": "BGBl. Nr. 343/1932",
+     "zusatz": null
+    },
+    "10005117": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Amtshilfe",
+     "fundstelle": "BGBl. III Nr. 50/1998",
+     "zusatz": null,
+     "vor": "Amtshilfe zu Kriegsverbrechen (Einreise, Staatsbürgerschaft)"
     }
    },
    "weitere": {
@@ -7822,6 +7915,45 @@
      "nachtrag": true,
      "eingeschraenkt": false,
      "ungleich": false
+    },
+    "20003373": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 40/2004",
+     "zusatz": null,
+     "vor": "Waffen mitnehmen: Schützenvereine, mit Bayern",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10008427": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 620/1978",
+     "zusatz": null,
+     "vor": "Kontingent Gastarbeitnehmer (Stagiaires)",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20006476": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 107/2009",
+     "zusatz": null,
+     "vor": "Protokoll Arbeitsmarkt",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
     }
    },
    "weitere": {
@@ -7881,7 +8013,8 @@
     "10009055": "Kundmachung: Abkommen erloschen",
     "10009094": "Kundmachung: Abkommen erloschen",
     "10006098": "Kündigung (Gebühren für Visa)",
-    "10005198": "alte Visumbefreiung von 1931; ob sie noch angewendet wird, ist offen"
+    "10005198": "alte Visumbefreiung von 1931; ob sie noch angewendet wird, ist offen",
+    "10006021": "Sichtvermerke für Diplomaten- und Dienstpässe: Kündigung 1997"
    },
    "mehrseitig": [
     {
@@ -11120,6 +11253,54 @@
      "nach": "",
      "nachtrag": true,
      "eingeschraenkt": false
+    },
+    "10011230": {
+     "spalten": [
+      "bus"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 285/1937",
+     "zusatz": null,
+     "vor": "Kraftfahrzeuge: Beitritt Liechtensteins",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20008396": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 123/2013",
+     "zusatz": null,
+     "vor": "Übertragung von Aufsichtsaufgaben an russische Behörden",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20012155": {
+     "spalten": [
+      "flug"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 1/2023",
+     "zusatz": null,
+     "vor": "Flugplatz St. Gallen-Altenrhein während des WEF Davos",
+     "nach": "2023 bis 2027",
+     "nachtrag": true,
+     "eingeschraenkt": false
+    },
+    "20004167": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 82/2005",
+     "zusatz": null,
+     "vor": "Verkehrskorridore",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
     }
    },
    "weitere": {
@@ -12988,6 +13169,54 @@
      "nach": "",
      "nachtrag": false,
      "eingeschraenkt": false
+    },
+    "10009395": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 424/1975",
+     "zusatz": null,
+     "vor": "Jugoslawische Kulturinformationszentren",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009268": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 192/1962",
+     "zusatz": null,
+     "vor": "Übermittlung von Schuldokumenten",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009272": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 192/1962",
+     "zusatz": null,
+     "vor": "Übermittlung von Schuldokumenten",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10009495": {
+     "spalten": [
+      "allgemein"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 170/1980",
+     "zusatz": null,
+     "vor": "Zentrum für Begegnungen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
     }
    },
    "weitere": {
@@ -13000,7 +13229,8 @@
     "10012388": "Wettersatelliten",
     "20008586": "Astronomie (ESO)",
     "10001065": "Register audiovisueller Werke",
-    "10001198": "Register audiovisueller Werke"
+    "10001198": "Register audiovisueller Werke",
+    "10010075": "Europäisches Hochschulinstitut: Kooperationsabkommen gekündigt"
    },
    "mehrseitig": [
     {
@@ -14522,6 +14752,42 @@
      "zusatz": null,
      "vor": "Unterbringung von Häftlingen",
      "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20010715": {
+     "spalten": [
+      "kriminal"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 97/2019",
+     "zusatz": null,
+     "vor": "Innenministerien",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20010779": {
+     "spalten": [
+      "kriminal"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 179/2019",
+     "zusatz": null,
+     "vor": "Innenministerien",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "20010015": {
+     "spalten": [
+      "militaer"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 175/2017",
+     "zusatz": null,
+     "vor": "Ausbildung am Peacekeeping-Zentrum",
+     "nach": "laut RIS bis 1. 12. 2023 verlängert",
      "nachtrag": false,
      "eingeschraenkt": false
     }
@@ -17852,6 +18118,30 @@
      "nach": "",
      "nachtrag": false,
      "eingeschraenkt": false
+    },
+    "10010281": {
+     "spalten": [
+      "pruef"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 43/1957",
+     "zusatz": null,
+     "vor": "Arzneimittelzulassung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
+    },
+    "10004335": {
+     "spalten": [
+      "kredit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 372/1981",
+     "zusatz": null,
+     "vor": "Verzicht auf Forderungen aus einem Darlehen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
     }
    },
    "weitere": {
@@ -17885,7 +18175,8 @@
     "10002922": "Patentdokumentation und internationale Organisationen",
     "10002275": "Patentdokumentation und internationale Organisationen",
     "10003011": "Patentdokumentation und internationale Organisationen",
-    "10000680": "Patentdokumentation und internationale Organisationen"
+    "10000680": "Patentdokumentation und internationale Organisationen",
+    "20006375": "EU-Partnerschaft mit Kirgisistan: Protokoll"
    },
    "mehrseitig": [
     {
@@ -19267,6 +19558,18 @@
      "nach": "",
      "nachtrag": false,
      "eingeschraenkt": false
+    },
+    "20011275": {
+     "spalten": [
+      "verlauf"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 138/2020",
+     "zusatz": null,
+     "vor": "Neue Grenzdokumente",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false
     }
    },
    "weitere": {
@@ -19365,6 +19668,1892 @@
      "fundstelle": "BGBl. III Nr. 88/2005"
     }
    ]
+  },
+  "diplomaten": {
+   "datei": "konsularvertraege.html",
+   "spalten": [
+    {
+     "id": "konsular",
+     "name": "Konsularverträge"
+    },
+    {
+     "id": "vertretung",
+     "name": "Vertretungen"
+    },
+    {
+     "id": "visum",
+     "name": "Visa für Diplomaten"
+    },
+    {
+     "id": "sitz",
+     "name": "Sitz und Vorrechte",
+     "org": true
+    },
+    {
+     "id": "gemeinsam",
+     "name": "Gemeinsames in der UNO-City",
+     "org": true
+    },
+    {
+     "id": "tagung",
+     "name": "Tagungen",
+     "org": true
+    },
+    {
+     "id": "sonst",
+     "name": "Weiteres Abkommen",
+     "org": true
+    }
+   ],
+   "eintraege": {
+    "10000444": {
+     "spalten": [
+      "konsular"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 378/1968"
+    },
+    "10000454": {
+     "spalten": [
+      "konsular"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 378/1968"
+    },
+    "10000347": {
+     "spalten": [
+      "konsular"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 21/1960"
+    },
+    "10000349": {
+     "spalten": [
+      "konsular"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 21/1960"
+    },
+    "10000608": {
+     "spalten": [
+      "konsular"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 342/1976"
+    },
+    "10001777": {
+     "spalten": [
+      "konsular"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 266/1929"
+    },
+    "20005550": {
+     "spalten": [
+      "konsular"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 378/1968"
+    },
+    "10000582": {
+     "spalten": [
+      "konsular"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 383/1975"
+    },
+    "10000660": {
+     "spalten": [
+      "konsular"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 526/1980"
+    },
+    "10000710": {
+     "spalten": [
+      "konsular"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 526/1980"
+    },
+    "10000623": {
+     "spalten": [
+      "konsular"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 146/1977"
+    },
+    "10000401": {
+     "spalten": [
+      "konsular"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 19/1964"
+    },
+    "10000584": {
+     "spalten": [
+      "konsular"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Protokoll",
+     "nach": "",
+     "nachtrag": true,
+     "fundstelle": "BGBl. Nr. 459/1975"
+    },
+    "10000580": {
+     "spalten": [
+      "konsular"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Protokoll",
+     "nach": "",
+     "nachtrag": true,
+     "fundstelle": "BGBl. Nr. 459/1975"
+    },
+    "10000181": {
+     "spalten": [
+      "konsular"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Todesfälle",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. II Nr. 262/1934"
+    },
+    "10000069": {
+     "spalten": [
+      "konsular"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Konsularischer Verkehr mit Russland und der Ukraine",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 147/1922"
+    },
+    "10000072": {
+     "spalten": [
+      "konsular"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Ausdehnung auf die UdSSR",
+     "nach": "",
+     "nachtrag": true,
+     "fundstelle": "BGBl. Nr. 525/1923"
+    },
+    "10000156": {
+     "spalten": [
+      "konsular"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Freundschaft, Handel und Konsuln",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 192/1931"
+    },
+    "10000159": {
+     "spalten": [
+      "konsular"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Zusatz",
+     "nach": "",
+     "nachtrag": true,
+     "fundstelle": "BGBl. Nr. 193/1931"
+    },
+    "10001485": {
+     "spalten": [
+      "vertretung"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Generalkonsulat Hongkong",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 157/1997"
+    },
+    "20005340": {
+     "spalten": [
+      "vertretung"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Generalkonsulat Guangzhou",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 57/2007"
+    },
+    "20010145": {
+     "spalten": [
+      "vertretung"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Generalkonsulat Chengdu",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 21/2018"
+    },
+    "20009474": {
+     "spalten": [
+      "vertretung"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Konsularische Zusammenarbeit",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 21/2016"
+    },
+    "20006640": {
+     "spalten": [
+      "vertretung"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Visa: gegenseitige Vertretung",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 138/2009"
+    },
+    "20004187": {
+     "spalten": [
+      "vertretung"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Gemeinsame Unterbringung in Serbien und Montenegro",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 93/2005"
+    },
+    "20004556": {
+     "spalten": [
+      "vertretung"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Zusammenarbeit der Vertretungen",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 14/2006"
+    },
+    "20007218": {
+     "spalten": [
+      "vertretung"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Botschaftsgebäude in Moskau",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 44/2011"
+    },
+    "10005452": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 227/1978"
+    },
+    "10005462": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 227/1978"
+    },
+    "10005463": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 227/1978"
+    },
+    "20007121": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Amtssitz",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 10/2011"
+    },
+    "20007694": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Zugang zum Commissary",
+     "nach": "",
+     "nachtrag": true,
+     "fundstelle": "BGBl. III Nr. 37/2012"
+    },
+    "20000400": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Durchführung der Vorrechte",
+     "nach": "",
+     "nachtrag": true,
+     "fundstelle": "BGBl. III Nr. 24/2000"
+    },
+    "10000962": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Vertretung der Kommission, Vorrechte",
+     "nach": "laut RIS teilweise überholt",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 37/1988"
+    },
+    "20008618": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Sitz des Ersatzrechenzentrums",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 279/2013"
+    },
+    "10001066": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Dienststelle Wien des Patentamts",
+     "nach": "",
+     "nachtrag": false,
+     "ort": "Wien",
+     "fundstelle": "BGBl. Nr. 672/1990"
+    },
+    "20001019": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Zusatzabkommen",
+     "nach": "",
+     "nachtrag": true,
+     "ort": "Wien",
+     "fundstelle": "BGBl. III Nr. 207/2000"
+    },
+    "20005423": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Sitz des Sekretariats",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 87/2007"
+    },
+    "20007884": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Amtssitz",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 100/2012"
+    },
+    "10000318": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Amtssitz",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 82/1958"
+    },
+    "10000319": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Änderung oder Zusatz zum Amtssitz",
+     "nach": "",
+     "nachtrag": true,
+     "fundstelle": "BGBl. Nr. 413/1971"
+    },
+    "10000413": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Änderung oder Zusatz zum Amtssitz",
+     "nach": "",
+     "nachtrag": true,
+     "fundstelle": "BGBl. Nr. 40/1965"
+    },
+    "10000740": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Änderung oder Zusatz zum Amtssitz",
+     "nach": "",
+     "nachtrag": true,
+     "fundstelle": "BGBl. Nr. 218/1982"
+    },
+    "10001581": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Änderung oder Zusatz zum Amtssitz",
+     "nach": "",
+     "nachtrag": true,
+     "fundstelle": "BGBl. III Nr. 37/1999"
+    },
+    "10000725": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Amtssitz in der UNO-City",
+     "nach": "",
+     "nachtrag": false,
+     "ort": "Wien",
+     "fundstelle": "BGBl. Nr. 366/1981"
+    },
+    "10000657": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Amtssitz",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 463/1979"
+    },
+    "20000929": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Amtssitz",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 145/2000"
+    },
+    "20005812": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Amtssitz der Anti-Korruptionsakademie",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 65/2008"
+    },
+    "20008887": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Status und Büros",
+     "nach": "",
+     "nachtrag": false,
+     "ort": "Wien",
+     "fundstelle": "BGBl. III Nr. 115/2014"
+    },
+    "20001621": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Amtssitz",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 227/2001"
+    },
+    "10001487": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Amtssitz",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 187/1997"
+    },
+    "20002217": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Vorrechte und Immunitäten",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 200/2002"
+    },
+    "10000559": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Amtssitz",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 382/1974"
+    },
+    "10000743": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Amtssitz des OPEC-Fonds",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 248/1982"
+    },
+    "10000766": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Umschreibung des Amtssitzes",
+     "nach": "",
+     "nachtrag": true,
+     "fundstelle": "BGBl. Nr. 274/1983"
+    },
+    "20003246": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Amtssitz",
+     "nach": "",
+     "nachtrag": false,
+     "ort": "Innsbruck",
+     "fundstelle": "BGBl. III Nr. 5/2004"
+    },
+    "10001530": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Amtssitz",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 100/1998"
+    },
+    "10001529": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Amtssitz",
+     "nach": "",
+     "nachtrag": false,
+     "ort": "Wien",
+     "fundstelle": "BGBl. III Nr. 99/1998"
+    },
+    "10000749": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Europäisches Zentrum für Wohlfahrt",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 31/1982"
+    },
+    "10001408": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Europäisches Zentrum für Wohlfahrtspolitik",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 846/1995"
+    },
+    "10001488": {
+     "spalten": [
+      "sitz"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Amtssitz",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 188/1997"
+    },
+    "10000683": {
+     "spalten": [
+      "gemeinsam"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Postdienste",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 417/1980"
+    },
+    "10000724": {
+     "spalten": [
+      "gemeinsam"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Fonds für Reparaturen",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 364/1981"
+    },
+    "10000711": {
+     "spalten": [
+      "gemeinsam"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Gemeinsamer Amtssitzbereich",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 363/1981"
+    },
+    "10000659": {
+     "spalten": [
+      "gemeinsam"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Gemeinsamer Amtssitzbereich",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 465/1979"
+    },
+    "10001550": {
+     "spalten": [
+      "gemeinsam"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Änderung: Fonds für Reparaturen",
+     "nach": "",
+     "nachtrag": true,
+     "fundstelle": "BGBl. III Nr. 74/1998"
+    },
+    "20003059": {
+     "spalten": [
+      "gemeinsam"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Änderung: Fonds für Reparaturen",
+     "nach": "",
+     "nachtrag": true,
+     "fundstelle": "BGBl. III Nr. 131/2003"
+    },
+    "10001519": {
+     "spalten": [
+      "tagung"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Tagung der Europakommission in Salzburg",
+     "nach": "",
+     "nachtrag": false,
+     "ort": "Salzburg",
+     "fundstelle": "BGBl. III Nr. 96/1997"
+    },
+    "20009863": {
+     "spalten": [
+      "tagung"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Europäische Regionalkonferenz 2017",
+     "nach": "",
+     "nachtrag": false,
+     "ort": "St. Johann im Pongau",
+     "fundstelle": "BGBl. III Nr. 66/2017"
+    },
+    "20012395": {
+     "spalten": [
+      "tagung"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "91. Generalversammlung 2023",
+     "nach": "",
+     "nachtrag": false,
+     "ort": "Wien",
+     "fundstelle": "BGBl. III Nr. 177/2023"
+    },
+    "10001313": {
+     "spalten": [
+      "tagung"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Seminar über Siedlungen 1994",
+     "nach": "",
+     "nachtrag": false,
+     "ort": "Wien",
+     "fundstelle": "BGBl. Nr. 679/1994"
+    },
+    "10001130": {
+     "spalten": [
+      "tagung"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "34. Tagung zur Nutzung des Weltraums",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 354/1991"
+    },
+    "10000865": {
+     "spalten": [
+      "tagung"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Konferenz zur Unabhängigkeit Namibias",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 368/1986"
+    },
+    "10004388": {
+     "spalten": [
+      "tagung"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Beitragskonferenz für Wissenschaft und Technik",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 223/1983"
+    },
+    "20003514": {
+     "spalten": [
+      "tagung"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "53. Tagung des Regionalkomitees für Europa",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 91/2004"
+    },
+    "10005375": {
+     "spalten": [
+      "sonst"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Sicherheitskontrollen nach dem Atomwaffensperrvertrag",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 239/1972"
+    },
+    "10000812": {
+     "spalten": [
+      "sonst"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Laboratorien in Seibersdorf",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 326/1985"
+    },
+    "20011282": {
+     "spalten": [
+      "sonst"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Zentrum für Menschenrechte auf lokaler Ebene",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 147/2020"
+    },
+    "20001692": {
+     "spalten": [
+      "sonst"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Kinderhilfsfonds",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 48/1949"
+    },
+    "10009632": {
+     "spalten": [
+      "sonst"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Beitritt Österreichs",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 95/1987"
+    },
+    "10011839": {
+     "spalten": [
+      "sonst"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Postdienste",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 447/1989"
+    }
+   },
+   "weitere": {
+    "10001508": "CTBTO: vorläufige Anwendung einzelner Bestimmungen (laut RIS außer Kraft)"
+   },
+   "mehrseitig": [
+    {
+     "nr": "10000467",
+     "spalte": "konsular",
+     "name": "Wiener Übereinkommen über konsularische Beziehungen",
+     "fundstelle": "BGBl. Nr. 318/1969"
+    },
+    {
+     "nr": "10002257",
+     "spalte": "konsular",
+     "name": "Europäisches Übereinkommen: keine Beglaubigung für Urkunden der Vertretungen",
+     "fundstelle": "BGBl. Nr. 274/1973"
+    },
+    {
+     "nr": "10000418",
+     "spalte": "vertretung",
+     "name": "Wiener Übereinkommen über diplomatische Beziehungen",
+     "fundstelle": "BGBl. Nr. 66/1966"
+    },
+    {
+     "nr": "10000299",
+     "spalte": "sitz",
+     "name": "Übereinkommen über die Privilegien und Immunitäten der Vereinten Nationen",
+     "fundstelle": "BGBl. Nr. 126/1957"
+    },
+    {
+     "nr": "10000234",
+     "spalte": "sitz",
+     "name": "Übereinkommen über die Privilegien und Immunitäten der Spezialorganisationen",
+     "fundstelle": "BGBl. Nr. 248/1950"
+    }
+   ],
+   "lean": {
+    "modul": "Konsularvertraege",
+    "seite": "Botschaften, Konsulate und internationale Organisationen",
+    "arten": {
+     "konsular": "konsular",
+     "vertretung": "vertretung",
+     "visum": "visum",
+     "sitz": "sitz",
+     "gemeinsam": "gemeinsam",
+     "tagung": "tagung",
+     "sonst": "weiteresAbkommen"
+    },
+    "merkmale": {
+     "nachtrag": "Zusatz, Änderung, Protokoll oder sonst ein Nachtrag"
+    }
+   }
+  },
+  "sonstiges": {
+   "datei": "weiterevertraege.html",
+   "spalten": [
+    {
+     "id": "freundschaft",
+     "name": "Freundschaft und Schiedsverfahren"
+    },
+    {
+     "id": "kirche",
+     "name": "Kirche (Heiliger Stuhl)"
+    },
+    {
+     "id": "kriegsfolgen",
+     "name": "Nach den Kriegen"
+    },
+    {
+     "id": "weitergeltung",
+     "name": "Alte Verträge gelten weiter"
+    },
+    {
+     "id": "raum",
+     "name": "Raumordnung"
+    },
+    {
+     "id": "technik",
+     "name": "Amateurfunk und Technik"
+    }
+   ],
+   "eintraege": {
+    "10000160": {
+     "spalten": [
+      "freundschaft"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 20/1931"
+    },
+    "10000146": {
+     "spalten": [
+      "freundschaft"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 201/1930"
+    },
+    "10000157": {
+     "spalten": [
+      "freundschaft"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 201/1931"
+    },
+    "10000097": {
+     "spalten": [
+      "freundschaft"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 155/1927"
+    },
+    "10000096": {
+     "spalten": [
+      "freundschaft"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 132/1927"
+    },
+    "10000127": {
+     "spalten": [
+      "freundschaft"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 141/1929"
+    },
+    "10000158": {
+     "spalten": [
+      "freundschaft"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 270/1931"
+    },
+    "10000124": {
+     "spalten": [
+      "freundschaft"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 119/1929"
+    },
+    "10000123": {
+     "spalten": [
+      "freundschaft"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 119/1929"
+    },
+    "10000082": {
+     "spalten": [
+      "freundschaft"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 155/1925"
+    },
+    "10000076": {
+     "spalten": [
+      "freundschaft"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 391/1924"
+    },
+    "10000122": {
+     "spalten": [
+      "freundschaft"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Notenwechsel",
+     "nach": "",
+     "nachtrag": true,
+     "fundstelle": "BGBl. Nr. 142/1929"
+    },
+    "10000481": {
+     "spalten": [
+      "freundschaft"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Freundschaft und Niederlassung: Zusatz",
+     "nach": "",
+     "nachtrag": true,
+     "fundstelle": "BGBl. Nr. 111/1970"
+    },
+    "10009196": {
+     "spalten": [
+      "kirche"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Konkordat",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. II Nr. 2/1934"
+    },
+    "10009298": {
+     "spalten": [
+      "kirche"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Diözese Feldkirch",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 417/1968"
+    },
+    "10009252": {
+     "spalten": [
+      "kirche"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Diözese Eisenstadt (Burgenland)",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 196/1960"
+    },
+    "10009280": {
+     "spalten": [
+      "kirche"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Diözese Innsbruck",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 227/1964"
+    },
+    "10010025": {
+     "spalten": [
+      "kirche"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Vermögen (Vertrag 1960)",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 195/1960"
+    },
+    "10009707": {
+     "spalten": [
+      "kirche"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Vierter Zusatzvertrag",
+     "nach": "",
+     "nachtrag": true,
+     "fundstelle": "BGBl. Nr. 86/1990"
+    },
+    "10009998": {
+     "spalten": [
+      "kirche"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Fünfter Zusatzvertrag",
+     "nach": "",
+     "nachtrag": true,
+     "fundstelle": "BGBl. Nr. 609/1996"
+    },
+    "20006521": {
+     "spalten": [
+      "kirche"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Sechster Zusatzvertrag",
+     "nach": "",
+     "nachtrag": true,
+     "fundstelle": "BGBl. III Nr. 120/2009"
+    },
+    "20011488": {
+     "spalten": [
+      "kirche"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Siebenter Zusatzvertrag",
+     "nach": "",
+     "nachtrag": true,
+     "fundstelle": "BGBl. III Nr. 36/2021"
+    },
+    "10005299": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Kriegsfriedhof in Klagenfurt",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 309/1967"
+    },
+    "10005312": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Kriegsfriedhof in Klagenfurt",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 124/1968"
+    },
+    "10005313": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Kriegsfriedhof in Klagenfurt",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 326/1968"
+    },
+    "10005311": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Kriegsfriedhof in Klagenfurt",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 65/1968"
+    },
+    "10005310": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Kriegsfriedhof in Klagenfurt",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 32/1968"
+    },
+    "10005298": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Kriegsfriedhof in Klagenfurt",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 192/1967"
+    },
+    "10000066": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Heimkehr der Kriegsgefangenen",
+     "nach": "",
+     "nachtrag": true,
+     "fundstelle": "BGBl. Nr. 148/1922"
+    },
+    "10000059": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Staatsvertrag 1921",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 643/1921"
+    },
+    "10000090": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Forderungen aus Kriegsschäden",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 22/1926"
+    },
+    "10000143": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Ausführung des Vertrags von Saint-Germain",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 200/1930"
+    },
+    "10000053": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Ausführung des Vertrags von Saint-Germain",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 189/1921"
+    },
+    "10000081": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Ausführung des Vertrags von Saint-Germain",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 189/1925"
+    },
+    "10009183": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Archive nach Saint-Germain",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 583/1922"
+    },
+    "10000085": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Interessen um Tirol",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 176/1926"
+    },
+    "10000089": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Interessen um Kärnten",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 177/1926"
+    },
+    "10003826": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Vermögen der Südtiroler Rückoptanten",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 220/1950"
+    },
+    "10004147": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Vermögen und Finanzfragen",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 635/1973"
+    },
+    "10000169": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Vermögen und Finanzfragen",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 148/1932"
+    },
+    "10003893": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Vermögen und Finanzfragen",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 119/1958"
+    },
+    "10004318": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Vermögen und Finanzfragen",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 499/1980"
+    },
+    "10004586": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Vermögen und Finanzfragen",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 188/1988"
+    },
+    "10003992": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Vermögen und Finanzfragen",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 172/1965"
+    },
+    "10004211": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Vermögen und Finanzfragen",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 451/1975"
+    },
+    "10004222": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Vermögen und Finanzfragen",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 451/1975"
+    },
+    "10004177": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Vermögen und Finanzfragen",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 74/1974"
+    },
+    "20002347": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Vermögen und Finanzfragen",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 128/1964"
+    },
+    "20002349": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Vermögen und Finanzfragen",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 193/1952"
+    },
+    "10004207": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Protokoll zum Vermögensvertrag",
+     "nach": "",
+     "nachtrag": true,
+     "fundstelle": "BGBl. Nr. 222/1975"
+    },
+    "10003956": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Vertriebene, Umsiedler, Verfolgte",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 283/1962"
+    },
+    "10003774": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Alte österreichisch-ungarische Schulden",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 284/1932"
+    },
+    "20001208": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Zwangsarbeit im Nationalsozialismus",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 44/2001"
+    },
+    "20001145": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Zwangsarbeit im Nationalsozialismus",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 20/2001"
+    },
+    "20001135": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Zwangsarbeit im Nationalsozialismus",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 17/2001"
+    },
+    "20001138": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Zwangsarbeit im Nationalsozialismus",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 19/2001"
+    },
+    "20001146": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Zwangsarbeit im Nationalsozialismus",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 21/2001"
+    },
+    "20001136": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Zwangsarbeit im Nationalsozialismus",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 18/2001"
+    },
+    "20001091": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Versöhnungsfonds",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 221/2000"
+    },
+    "20001396": {
+     "spalten": [
+      "kriegsfolgen"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Entschädigung und Restitution",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 121/2001"
+    },
+    "10004926": {
+     "spalten": [
+      "weitergeltung"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Alte Verträge mit der ČSSR gelten mit der Slowakei",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 1047/1994"
+    },
+    "10001278": {
+     "spalten": [
+      "weitergeltung"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Alte Verträge mit Jugoslawien gelten mit Slowenien",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 714/1993"
+    },
+    "10005868": {
+     "spalten": [
+      "weitergeltung"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Alte Verträge mit Jugoslawien gelten mit Slowenien",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 715/1993"
+    },
+    "10001291": {
+     "spalten": [
+      "weitergeltung"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Welche Verträge mit der UdSSR mit Russland weitergelten",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 257/1994"
+    },
+    "10011467": {
+     "spalten": [
+      "raum"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Raumordnung",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 87/1974"
+    },
+    "10012438": {
+     "spalten": [
+      "raum"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Raumordnung",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 807/1994"
+    },
+    "10012678": {
+     "spalten": [
+      "raum"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Raumordnung",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 686/1996"
+    },
+    "10011601": {
+     "spalten": [
+      "raum"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Raumordnung",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 454/1985"
+    },
+    "10011798": {
+     "spalten": [
+      "technik"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Amateurfunk",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 440/1988"
+    },
+    "10011625": {
+     "spalten": [
+      "technik"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Amateurfunk",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 320/1986"
+    },
+    "10011405": {
+     "spalten": [
+      "technik"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Amateurfunk",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 357/1969"
+    },
+    "10011423": {
+     "spalten": [
+      "technik"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Amateurfunk",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 325/1971"
+    },
+    "10011626": {
+     "spalten": [
+      "technik"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Amateurfunk",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 585/1986"
+    },
+    "10011600": {
+     "spalten": [
+      "technik"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Amateurfunk",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 374/1985"
+    },
+    "20002248": {
+     "spalten": [
+      "technik"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Amateurfunk",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 219/2002"
+    },
+    "10011397": {
+     "spalten": [
+      "technik"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Amateurfunk",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. Nr. 26/1968"
+    },
+    "10007897": {
+     "spalten": [
+      "technik"
+     ],
+     "art": "",
+     "zusatz": null,
+     "vor": "Atomenergie: Abkommen beendet",
+     "nach": "",
+     "nachtrag": false,
+     "fundstelle": "BGBl. III Nr. 126/1997"
+    }
+   },
+   "weitere": {},
+   "mehrseitig": [],
+   "lean": {
+    "modul": "WeitereVertraege",
+    "seite": "Freundschaft, Kirche, Kriegsfolgen und anderes",
+    "arten": {
+     "freundschaft": "freundschaft",
+     "kirche": "kirche",
+     "kriegsfolgen": "kriegsfolgen",
+     "weitergeltung": "weitergeltung",
+     "raum": "raumordnung",
+     "technik": "funkUndTechnik"
+    },
+    "merkmale": {
+     "nachtrag": "Zusatz, Protokoll, Notenwechsel zu einem Vertrag oder sonst ein Nachtrag"
+    }
+   }
   }
  }
 }

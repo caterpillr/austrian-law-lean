@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Hilfsbaustein: Fassungsstichtage im Führerscheingesetz
 
-Jede Regel der §§ 1 bis 4c antwortet nur ab dem Tag, ab dem ihr Wortlaut gelesen ist; davor ist die Antwort `offen`. Die Stichtage nennen die Module selbst.
+Jede Regel der §§ 1 bis 4c, und jede weitere, die diesen Baustein nutzt, antwortet nur ab dem Tag, ab dem ihr Wortlaut gelesen ist; davor ist die Antwort `offen`. Die Stichtage nennen die Module selbst.
 
 Keine Rechtsauskunft. Siehe README.
 -/

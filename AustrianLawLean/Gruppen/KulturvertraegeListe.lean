@@ -73,7 +73,7 @@ structure Vertrag where
   eingeschraenkt : Bool
   deriving DecidableEq, Repr
 
-/-- Die 141 Einträge, nach Staat und Spalte geordnet. -/
+/-- Die 145 Einträge, nach Staat und Spalte geordnet. -/
 def vertraege : List Vertrag := [
   ⟨.aegypten, .kultur, 10009354, "BGBl. Nr. 435/1973", false, false⟩,
   ⟨.aegypten, .kultur, 10009813, "BGBl. Nr. 198/1992", true, false⟩,
@@ -112,6 +112,7 @@ def vertraege : List Vertrag := [
   ⟨.frankreich, .film, 10010055, "BGBl. III Nr. 163/1997", false, false⟩,
   ⟨.frankreich, .kultur, 10009202, "BGBl. Nr. 275/1936", false, false⟩,
   ⟨.frankreich, .kultur, 10009214, "BGBl. Nr. 220/1947", false, false⟩,
+  ⟨.frankreich, .kultur, 10009495, "BGBl. Nr. 170/1980", false, false⟩,
   ⟨.frankreich, .schulen, 10009528, "BGBl. Nr. 44/1983", false, false⟩,
   ⟨.frankreich, .schulen, 10009943, "BGBl. Nr. 256/1994", true, false⟩,
   ⟨.frankreich, .zeugnisse, 10009536, "BGBl. Nr. 304/1983", false, false⟩,
@@ -141,6 +142,7 @@ def vertraege : List Vertrag := [
   ⟨.italien, .zeugnisse, 20006165, "BGBl. III Nr. 177/2008", false, false⟩,
   ⟨.jugoslawien, .kultur, 10009262, "BGBl. Nr. 194/1962", false, false⟩,
   ⟨.jugoslawien, .kultur, 10009355, "BGBl. Nr. 436/1973", false, false⟩,
+  ⟨.jugoslawien, .kultur, 10009395, "BGBl. Nr. 424/1975", false, false⟩,
   ⟨.jugoslawien, .zeugnisse, 10009427, "BGBl. Nr. 479/1976", false, false⟩,
   ⟨.jugoslawien, .zeugnisse, 10009506, "BGBl. Nr. 428/1980", false, false⟩,
   ⟨.kanada, .film, 20004168, "BGBl. III Nr. 85/2005", false, false⟩,
@@ -186,6 +188,7 @@ def vertraege : List Vertrag := [
   ⟨.russland, .wissenschaft, 20007800, "BGBl. III Nr. 70/2012", false, false⟩,
   ⟨.schweiz, .zeugnisse, 10009926, "BGBl. Nr. 678/1994", false, false⟩,
   ⟨.serbien, .wissenschaft, 20007249, "BGBl. III Nr. 56/2011", false, false⟩,
+  ⟨.slowakei, .kultur, 10009268, "BGBl. Nr. 192/1962", false, false⟩,
   ⟨.slowakei, .kultur, 20000946, "BGBl. III Nr. 170/2000", false, false⟩,
   ⟨.slowakei, .wissenschaft, 10009581, "BGBl. Nr. 52/1985", false, false⟩,
   ⟨.slowakei, .wissenschaft, 10009885, "BGBl. Nr. 123/1993", false, false⟩,
@@ -201,6 +204,7 @@ def vertraege : List Vertrag := [
   ⟨.spanien, .wissenschaft, 10009550, "BGBl. Nr. 240/1984", false, false⟩,
   ⟨.spanien, .zeugnisse, 10009705, "BGBl. Nr. 17/1990", false, false⟩,
   ⟨.suedkorea, .kultur, 20012032, "BGBl. III Nr. 148/2022", false, false⟩,
+  ⟨.tschechien, .kultur, 10009272, "BGBl. Nr. 192/1962", false, false⟩,
   ⟨.tschechien, .kultur, 20006333, "BGBl. III Nr. 38/2009", false, false⟩,
   ⟨.tschechien, .wissenschaft, 10009594, "BGBl. Nr. 52/1985", false, false⟩,
   ⟨.tunesien, .kultur, 10009653, "BGBl. Nr. 534/1988", false, false⟩,

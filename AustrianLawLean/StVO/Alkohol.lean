@@ -88,6 +88,7 @@ wird entweder der Blut- oder der Atemluftwert; das Modell nimmt **eine** Messung
 
 * Beeinträchtigung durch **Suchtgift** und die Untersuchungspflichten nach § 5 Abs 2 bis 12 StVO,
   wann eine Untersuchung geduldet werden muss (§ 5 StVO; siehe `StVO.AlkoholKontrolle`), der Versuch (§ 99 Abs 5 StVO; siehe `StVO.Strafkatalog`).
+* Die 0,1-‰-Grenze des § 6 Abs 3 FSG für Ausbildungsfahrten und für Inhaber der Klasse F bis zum 20. Geburtstag kennt `stufe` nicht; sie rechnet `FSG/Mindestalter6` (`verletztAlkoholGrenze`).
 * Ob jemand **unter 0,8 ‰ beeinträchtigt** ist (§ 5 Abs 1 Satz 1 StVO), ist Wertung und ein
   Parameter (`sonstBeeintraechtigt`).
 * Verhältnis zwischen Atemluft- und Blutwert, wenn beide gemessen wurden.

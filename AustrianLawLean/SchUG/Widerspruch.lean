@@ -1,4 +1,5 @@
 import AustrianLawLean.SchUG.Aufsteigen
+import AustrianLawLean.SchUG.Wiederholungspruefung
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
@@ -141,6 +142,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.SchUG.Widerspruch
 
 open AustrianLawLean.SchUG.Aufsteigen
+open AustrianLawLean.SchUG.Wiederholungspruefung (aufsteigenNachWH)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Fristende (Ende Regel argKalender)
 
@@ -289,10 +291,6 @@ def entscheidungInKraft (widerspruchEingebracht : Bool) : Bool := !widerspruchEi
 theorem provisorial_ausser_kraft : entscheidungInKraft true = false ∧ entscheidungInKraft false = true := by
   decide
 
-/-- § 20 Abs 6 Satz 2: Die Entscheidung der Klassenkonferenz ist spätestens am folgenden Tag
-    bekanntzugeben (Tage seit der Entscheidung). -/
-def bekanntgabeRechtzeitig (tageNachEntscheidung : Nat) : Bool := decide (tageNachEntscheidung ≤ 1)
-
 /-- Beispiele für alle Ausgänge. Verkündet am Mittwoch, 9. September 2026: Der fünfte Tag ist Montag, 14. September. -/
 theorem zulaessigkeit_beispiele :
     zulaessigkeit .nichtAufsteigenKonferenz ⟨⟨2026, 9, 9⟩, ⟨2026, 9, 14⟩, true, false, true⟩ = .zulaessig ∧
@@ -308,8 +306,7 @@ theorem zulaessigkeit_beispiele :
     zulaessigkeit .fernbleibenSchUG ⟨⟨2026, 9, 9⟩, ⟨2026, 9, 10⟩, true, false, true⟩ = .zulaessig ∧
     zulaessigkeit .sonstige ⟨⟨2026, 9, 9⟩, ⟨2026, 9, 10⟩, true, false, true⟩ = .nichtAnfechtbar ∧
     zulaessigkeit .stufenwechsel ⟨⟨2027, 3, 21⟩, ⟨2027, 3, 29⟩, true, false, true⟩ = .offen ∧
-    zulaessigkeit .stufenwechsel ⟨⟨2027, 3, 21⟩, ⟨2027, 3, 29⟩, true, true, true⟩ = .formfehler ∧
-    bekanntgabeRechtzeitig 1 = true ∧ bekanntgabeRechtzeitig 2 = false := by
+    zulaessigkeit .stufenwechsel ⟨⟨2027, 3, 21⟩, ⟨2027, 3, 29⟩, true, true, true⟩ = .formfehler := by
   decide +kernel
 
 /-- **Der sechste Tag kann noch reichen:** Bei Verkündung am Mittwoch, 9. September 2026, ist der sechste Tag zu spät. Bei Verkündung am
