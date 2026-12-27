@@ -50,7 +50,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 36, 36a, 36b u
 * @nicht-modelliert p36/abs3/satz1, p36/abs3/satz2, p36/abs4/satz1, p36/abs4/satz2: Inhalt und Kundmachung der Verordnungen, auch mit Megaphon.
 * @nicht-modelliert p36a/abs2/satz1, p36a/abs2/satz2, p36a/abs2/satz3: Inhalt und Kundmachung der Schutzzone.
 * @nicht-modelliert p36b/abs2/satz1, p36b/abs2/satz2, p36b/abs2/satz3: Inhalt und Kundmachung der Waffenverbotszone.
-* Die Strafen (§ 84 Abs 1 SPG).
+* Die Strafen (§ 84 Abs 1 SPG); siehe `SPG.Verwaltungsstrafen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

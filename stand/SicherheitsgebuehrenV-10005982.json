@@ -1,0 +1,36 @@
+{
+  "gesetzesnummer": "10005982",
+  "indizes": [
+    "41/01 Sicherheitsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "SicherheitsgebuehrenV",
+      "gesetzesnummer": "10005982",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40202424",
+      "hash": "sha256:cf82e8ee1179bc37b95c3d4562858616a18102c1ad216d6066786dee01af05e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Kostenersatz.lean"
+      ],
+      "notiz": "Sicherheitsgebühren-Verordnung, BGBl. Nr. 389/1996"
+    },
+    {
+      "kurz": "SicherheitsgebuehrenV",
+      "gesetzesnummer": "10005982",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "NOR40202425",
+      "hash": "sha256:d34252a96a01fa9d3a62805d99326265f0d03a99260adf3bf007d3a073876a06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Kostenersatz.lean"
+      ],
+      "notiz": "Sicherheitsgebühren-Verordnung, BGBl. Nr. 389/1996"
+    }
+  ]
+}

@@ -37,7 +37,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach § 56 SPG. Beim OGH
 * @nicht-modelliert p56/abs3: Vorgehen bei unrichtigen übermittelten Daten nach § 37 DSG.
 * @nicht-modelliert p56/abs5/s1/satz1: Anhörung des Datenschutzrates vor dem Vertrag.
 * @nicht-modelliert p56/abs5/s1/satz5: Kontrolle der Fußballverbände durch die Sicherheitsbehörden.
-* Beschwerde an die Datenschutzbehörde (§ 90 SPG).
+* Beschwerde an die Datenschutzbehörde (§ 90 SPG); siehe `SPG.Beschwerde`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

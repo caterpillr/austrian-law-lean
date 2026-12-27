@@ -1,5 +1,6 @@
 import AustrianLawLean.VwGVG.Beschwerde
 import AustrianLawLean.VwGVG.Vorverfahren
+import AustrianLawLean.SPG.Beschwerde
 import AustrianLawLean.VStG.Strafverfahren
 import AustrianLawLean.AVG.Erlassung
 import AustrianLawLean.BAO.Beschwerde
@@ -90,6 +91,7 @@ open AustrianLawLean.AVG.Fristen (Tag tagNr)
 /-- Die Zeilen der Tabellen mit gerechnetem Fristende, in der Reihenfolge der Seite. -/
 inductive Zeile
   | bescheidbeschwerde
+  | polizeibeschwerde
   | einspruchStrafverfuegung
   | anonymverfuegung
   | organmandat
@@ -145,6 +147,7 @@ def Dauer.zahl : Dauer → Nat
 /-- Die Dauer der Zeile (bei zwei Fristen die erste). -/
 def dauer : Zeile → Dauer
   | .bescheidbeschwerde => .wochen 4
+  | .polizeibeschwerde => .wochen 6
   | .einspruchStrafverfuegung => .wochen 2
   | .anonymverfuegung => .wochen 4
   | .organmandat => .wochen 2
@@ -218,6 +221,8 @@ def Zusatz.hoechst : Zusatz → Option Dauer
 inductive Beginn
   | zustellung
   | zustellungOderVerkuendung
+  /-- Kenntnis; war man durch den Zwang an der Beschwerde gehindert, das Ende der Behinderung. -/
+  | kenntnisOderFreiheit
   | ausfertigung
   | uebergabeMandat
   | bekanntgabe
@@ -247,6 +252,7 @@ inductive Beginn
 
 def beginn : Zeile → Beginn
   | .bescheidbeschwerde => .zustellungOderVerkuendung
+  | .polizeibeschwerde => .kenntnisOderFreiheit
   | .einspruchStrafverfuegung | .vorstellung | .vorlageantrag => .zustellung
   | .anonymverfuegung => .ausfertigung
   | .organmandat => .uebergabeMandat
@@ -292,7 +298,7 @@ inductive Frei
   deriving DecidableEq, Repr
 
 def frei : Zeile → Frei
-  | .bescheidbeschwerde | .einspruchStrafverfuegung | .anonymverfuegung | .organmandat | .vorstellung | .vorlageantrag
+  | .bescheidbeschwerde | .polizeibeschwerde | .einspruchStrafverfuegung | .anonymverfuegung | .organmandat | .vorstellung | .vorlageantrag
   | .finanzamtBeschwerde | .finanzamtVorlage | .kuendigungsanfechtung => .auchHeiligabend
   | .zahlungsbefehl | .klagebeantwortung | .wiedereinsetzung | .aufkuendigungEinwendungen | .besitzstoerung | .strafurteil
   | .rekursAusserstreit => .ohneHeiligabend
@@ -312,13 +318,15 @@ def frei : Zeile → Frei
 theorem wirkt_verwaltung (k : AVG.Fristen.Kalender) (b : Tag) (z : Tag)
     (h : tagNr 2020 4 30 < b) :
     VwGVG.Beschwerde.beschwerdefristEnde k .bescheid b = AVG.Fristen.fristEndeWochen k b (dauer .bescheidbeschwerde).zahl ∧
+    SPG.Beschwerde.fristende k (some b) .keine = some (AVG.Fristen.fristEndeWochen k b (dauer .polizeibeschwerde).zahl) ∧
+    SPG.Beschwerde.fristende k (some b) (.weggefallen z) = some (AVG.Fristen.fristEndeWochen k z (dauer .polizeibeschwerde).zahl) ∧
     VStG.Strafverfahren.einspruchRechtzeitig k b z =
       decide (z ≤ AVG.Fristen.fristEndeWochen k b (dauer .einspruchStrafverfuegung).zahl) ∧
     (VStG.Strafverfahren.anonymStatus k b (some z) = .bezahlt ↔ z ≤ AVG.Fristen.fristEndeWochen k b (dauer .anonymverfuegung).zahl) ∧
     VStG.Strafverfahren.organZahlungsfristEnde k b = some (AVG.Fristen.fristEndeWochen k b (dauer .organmandat).zahl) ∧
     AVG.Erlassung.vorstellungsfristEnde k b = AVG.Fristen.fristEndeWochen k b (dauer .vorstellung).zahl ∧
     VwGVG.Vorverfahren.vorlageantragFristEnde k b = AVG.Fristen.fristEndeWochen k b (dauer .vorlageantrag).zahl := by
-  refine ⟨rfl, rfl, ?_, ?_, rfl, rfl⟩
+  refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, rfl, rfl⟩
   all_goals
     have h0 : tagNr 2020 3 22 ≤ tagNr 2020 4 30 := by decide
     have h1 : VStG.Strafverfahren.imFruehjahr2020 b = false := by
@@ -435,6 +443,7 @@ theorem wirkt_firma (s t : Datum) (w : Grundlagen.Wertung.Wertung) (k : Grundlag
 theorem dauer_passt_verwaltung :
     VwGVG.Beschwerde.beschwerdefristEnde AVG.Fristen.kalender2026 .bescheid (tagNr 2027 1 11) =
       ((dauer .bescheidbeschwerde).ab ⟨2027, 1, 11⟩).toTag ∧
+    SPG.Beschwerde.fristende AVG.Fristen.kalender2026 (some (tagNr 2027 1 11)) .keine = some ((dauer .polizeibeschwerde).ab ⟨2027, 1, 11⟩).toTag ∧
     VStG.Strafverfahren.einspruchRechtzeitig AVG.Fristen.kalender2026 (tagNr 2027 1 11)
       ((dauer .einspruchStrafverfuegung).ab ⟨2027, 1, 11⟩).toTag = true ∧
     VStG.Strafverfahren.einspruchRechtzeitig AVG.Fristen.kalender2026 (tagNr 2027 1 11)
@@ -545,6 +554,7 @@ def Frei.nachHeiligabend : Frei → Option Tag
 theorem frei_passt_verwaltung :
     some (VwGVG.Beschwerde.beschwerdefristEnde AVG.Fristen.kalender2026 .bescheid (tagNr 2026 11 26)) =
       (frei .bescheidbeschwerde).nachHeiligabend ∧
+    SPG.Beschwerde.fristende AVG.Fristen.kalender2026 (some (tagNr 2026 11 12)) .keine = (frei .polizeibeschwerde).nachHeiligabend ∧
     (frei .einspruchStrafverfuegung).nachHeiligabend.map
       (VStG.Strafverfahren.einspruchRechtzeitig AVG.Fristen.kalender2026 (tagNr 2026 12 10)) = some true ∧
     (frei .anonymverfuegung).nachHeiligabend.map

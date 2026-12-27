@@ -37,7 +37,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 59, 61 und 63 
 ## Nicht modelliert
 
 * @nicht-modelliert p59/abs1/satz5: Anmerkung des RIS zu einem aufgehobenen Absatz.
-* Beschwerde an die Datenschutzbehörde (§ 90 SPG).
+* Beschwerde an die Datenschutzbehörde (§ 90 SPG); siehe `SPG.Beschwerde`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

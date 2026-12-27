@@ -33,7 +33,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach § 23 SPG.
 ## Nicht modelliert
 
 * @nicht-modelliert p23/abs1/s1/satz2: siehe `StPO.Verfahrensgrundsaetze`; Verweis auf das Verbot, zu Straftaten zu verleiten.
-* Verfahren und Verjährung des Ersatzanspruchs (§ 92 SPG).
+* Verfahren und Verjährung des Ersatzanspruchs (§ 92 SPG); siehe `SPG.Kostenersatz`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
