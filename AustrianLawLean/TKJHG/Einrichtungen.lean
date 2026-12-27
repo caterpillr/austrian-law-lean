@@ -54,8 +54,9 @@ Abs 1: Bewilligungen nach dem Tiroler Jugendwohlfahrtsgesetz 2002 bleiben aufrec
 
 * § 12 Abs 2, 3, 5, 6, 8 und 9 (räumliche Beschränkung, Auflagen, Änderungen, Verordnung, Leistungsvertrag, Förderung), Abs 10
   und 11 sowie § 22 Abs 14 (COVID-19-Regeln).
-* § 22 Abs 2 bis 8, 11 und 13; § 22a Abs 2 bis 4; § 22b (Innen- und Außenwohnen).
-* § 12a Abs 3 bis 5 und § 22c Abs 3 bis 5 (Untersagung, Erlöschen der Kenntnisnahme).
+* Änderungen, Nachsicht und Leistungsverträge (§ 12 Abs 5 und 8, § 22 Abs 3, 6 und 13), Wohnformen (§§ 22a und 22b) sowie
+  Untersagung und Erlöschen der Kenntnisnahme (§ 12a Abs 3 bis 5, § 22c Abs 3 bis 5): `AustrianLawLean.TKJHG.Untersagung`.
+* § 22 Abs 2, 4, 5, 7, 8 und 11.
 -/
 
 -- Modultabelle: §§ 12, 12a, 22, 22c TKJHG | `tkjhg_einrichtung_ohne_voraussetzung`, `tkjhg_zwei_jahre_ruhend`

@@ -45,16 +45,23 @@ gefährdet wird.“
   zwei Jahren Nichtbetrieb) für sinngemäß anwendbar; das Modell liest darunter das Erlöschen der Kenntnisnahme. Die Aufzählung
   in Abs 4 nennt diesen Grund nicht.
 * **Behebungsaufträge beim vorläufigen Betrieb.** § 12a Abs 5 und § 22c Abs 5 nennen § 22 Abs 7, 8 und 12 (bei § 22c auch 13),
-  nicht Abs 9 (behebbare Mängel). Das Modell zieht daraus nur die Folge für die Untersagung: Die Pflicht zur Untersagung des
-  vorläufigen Betriebs steht in Abs 3 und hängt an der erheblichen und unmittelbaren Gefährdung.
+  nicht Abs 9 (behebbare Mängel). Untersagt wird der vorläufige Betrieb daher im Modell nur nach Abs 3, bei erheblicher und
+  unmittelbarer Gefährdung.
 * **Vier Wochen rückwärts** wie in `AustrianLawLean.TKJHG.Einrichtungen`.
 
 ## Befunde
 
-* Beim betreuten Wohnen (§ 22a Abs 1) prüft die Bewilligung weder Personal noch Räume; beim Innen- und Außenwohnen (§ 22b
-  Abs 1) auch nicht die wirtschaftlichen Voraussetzungen (`betreutesWohnen_ohne_personal_und_raeume`,
-  `innenAussenWohnen_ohne_wirtschaft`).
+* § 22a Abs 1 nennt für die Bewilligung weder Personal noch Räume als Voraussetzung, § 22b Abs 1 auch nicht die
+  wirtschaftlichen Voraussetzungen. Anforderungen der Verordnung nach § 22 Abs 6 und der Entzug nach § 22 Abs 10 gelten
+  trotzdem sinngemäß (§ 22a Abs 5, § 22b Abs 5).
 * § 22b Abs 2 nennt für die Anzeige einer Auflassung keine Frist, § 22a Abs 2 für denselben Vorgang vier Wochen.
+
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* § 22b Abs 2 verlangt die Anzeige auch der Auflassung, nennt die vier Wochen aber nur „vor der geplanten Inbetriebnahme“
+  (anders § 22a Abs 2).
 
 ## Geltungsbeginn
 
@@ -66,11 +73,13 @@ bleiben aufrecht.
 
 * § 12 Abs 2 (räumliche Beschränkung, Anhörung des Beirats), Abs 3 (Befristung, Auflagen), Abs 9 (Förderung), Abs 10 und 11 sowie
   § 22 Abs 14 (COVID-19-Regeln).
+* § 12 Abs 8 Satz 1 (Vertragspflicht und Inhalt bei privaten Einrichtungen) und § 22 Abs 13 Satz 2 und 4 (Inhalt, Vorrang
+  gemeinnütziger Träger).
 * § 22 Abs 2, 4, 5 und 11 (Auflagen, Rechtsnachfolge, Eltern-Kind-Einrichtungen, Schutz bei Gefahr im Verzug); die Aufsicht
   nach § 22 Abs 7 und 8.
 -/
 
--- Modultabelle: §§ 12, 12a, 22, 22a, 22b, 22c TKJHG | `betreutesWohnen_ohne_personal_und_raeume`, `kenntnisnahme_erlischt_nie_ohne_grund`
+-- Modultabelle: §§ 12, 12a, 22, 22a, 22b, 22c TKJHG | `kenntnisnahme_erlischt_nie_ohne_grund`, `innenAussen_auflassung_nie_ja`
 
 namespace AustrianLawLean.TKJHG.Untersagung
 
@@ -179,13 +188,14 @@ def leistungsvertragNoetig (stichtag : Datum) (inanspruchnahmeBeabsichtigt traeg
   if Datum.lt stichtag inkraft then .offen else Wertung.ofBool (inanspruchnahmeBeabsichtigt && !traegerLandTirol)
 
 /-- § 12 Abs 8 Satz 2 und § 22 Abs 13 Satz 3: Darf mit dem Träger ein Leistungsvertrag geschlossen werden? Nur, wenn er sich
-zur Prüfung seiner Gebarung durch den Landesrechnungshof für diese Leistungen verpflichtet. -/
+zur Prüfung seiner Gebarung durch den Landesrechnungshof für diese Leistungen verpflichtet; die Zusage allein genügt nicht
+(`offen`). -/
 def leistungsvertragZulaessig (stichtag : Datum) (rechnungshofPruefungZugesagt : Bool) : Wertung :=
-  if Datum.lt stichtag inkraft then .offen else Wertung.ofBool rechnungshofPruefungZugesagt
+  if Datum.lt stichtag inkraft then .offen else if rechnungshofPruefungZugesagt then .offen else .nein
 
 /-! ## Sätze und Beispiele -/
 
-/-- Beim betreuten Wohnen hängt die Bewilligung weder an Personal noch an Räumen noch an der Betreuungsart. -/
+/-- Ausgewiesen (entfaltet die Definition): Beim betreuten Wohnen hängt die Bewilligung weder an Personal noch an Räumen noch an der Betreuungsart. -/
 theorem betreutesWohnen_ohne_personal_und_raeume (stichtag : Datum) (a : Einrichtungen.Antrag) (p r : Wertung) (s : Bool) :
     bewilligungBetreutesWohnen stichtag { a with personal := p, raeume := r, stationaer := s } =
       bewilligungBetreutesWohnen stichtag a := rfl
@@ -198,10 +208,14 @@ example :
     bewilligungBetreutesWohnen ⟨2026, 1, 1⟩ ⟨.ja, .ja, .ja, .nein, true⟩ = .nein ∧
     bewilligungBetreutesWohnen ⟨2021, 1, 31⟩ ⟨.ja, .ja, .ja, .ja, true⟩ = .offen := by decide +kernel
 
-/-- Beim Innen- und Außenwohnen gehen die wirtschaftlichen Voraussetzungen nicht ein: Konzept und Personalkonzept genügen. -/
-theorem innenAussenWohnen_ohne_wirtschaft (stichtag : Datum) (h : Datum.lt stichtag inkraft = false) :
-    bewilligungInnenAussen stichtag false true .ja .ja = some (.bewilligung .ja) := by
-  simp [bewilligungInnenAussen, h, Wertung.und]
+/-- Beim Innen- und Außenwohnen ist eine Anzeige der Auflassung nie sicher rechtzeitig: Der Text nennt dafür keine Frist. -/
+theorem innenAussen_auflassung_nie_ja (geplant anzeige : Datum) :
+    anzeigeWohnung .innenAussenWohnen .auflassung geplant anzeige ≠ .ja := by
+  unfold anzeigeWohnung
+  split
+  · simp
+  · dsimp only
+    split <;> simp
 
 example :
     bewilligungInnenAussen ⟨2026, 1, 1⟩ true false .nein .nein = some .bereitsUmfasst ∧
@@ -249,7 +263,7 @@ example :
     nachsicht ⟨2021, 1, 31⟩ true .ja .ja = .offen ∧
     leistungsvertragNoetig ⟨2026, 1, 1⟩ true false = .ja ∧ leistungsvertragNoetig ⟨2026, 1, 1⟩ true true = .nein ∧
     leistungsvertragNoetig ⟨2026, 1, 1⟩ false false = .nein ∧ leistungsvertragNoetig ⟨2021, 1, 31⟩ true false = .offen ∧
-    leistungsvertragZulaessig ⟨2026, 1, 1⟩ false = .nein ∧ leistungsvertragZulaessig ⟨2026, 1, 1⟩ true = .ja ∧
+    leistungsvertragZulaessig ⟨2026, 1, 1⟩ false = .nein ∧ leistungsvertragZulaessig ⟨2026, 1, 1⟩ true = .offen ∧
     leistungsvertragZulaessig ⟨2021, 1, 31⟩ true = .offen := by decide +kernel
 
 end AustrianLawLean.TKJHG.Untersagung
