@@ -347,6 +347,240 @@
       "dateien": [
         "AustrianLawLean/AZG/Normalarbeitszeit4.lean"
       ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40280410",
+      "hash": "sha256:68a2b611125c61f79e43338c33572964b241cdc32114291c9bbded01cecadfd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Fahrzeuge13.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "NOR40166332",
+      "hash": "sha256:e3503151fc0f38778bdb0c23481c4c4bf5f9e6419b163a8baa7e2e06fd58dab2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Fahrzeuge13.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "15e",
+      "dokumentnummer": "NOR40166344",
+      "hash": "sha256:4062b7fc51f283b09c1668f318c8cf7f4695fea0010a02fcaf0d28e9dad59ace",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Fahrzeuge13.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "13b",
+      "dokumentnummer": "NOR40080992",
+      "hash": "sha256:ac8854ac4dcf67b06a706912dd994a5199b1d51adbb6d23a7abc81b437187fe7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/LenkerArbeitszeit13b.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "13c",
+      "dokumentnummer": "NOR40188869",
+      "hash": "sha256:13067cf21af860ec74321811e5eb4d2d9b3a9f9ecb7bf8876f85d29ac3633c25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/LenkerArbeitszeit13b.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40080994",
+      "hash": "sha256:11680acc72157592a7bb92cfd304badd4d7ae98871d3892eed597dfecf5146ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/LenkerArbeitszeit13b.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "14a",
+      "dokumentnummer": "NOR40080995",
+      "hash": "sha256:27c7346e7c1a1d45c2d81ebb1a13d6f66f1da0df1d302f30cb3096372accc734",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/SonstigeFahrzeuge14a.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40177199",
+      "hash": "sha256:408a053c22d7f71d0829a1b7efbaf042651b2273204225df31129e2ba90ee500",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/SonstigeFahrzeuge14a.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "NOR40114803",
+      "hash": "sha256:2d0859365c5dcfbe338f62e59e21e4439ba11cf9e7987be49879ebf909b932bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/SonstigeFahrzeuge14a.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "15b",
+      "dokumentnummer": "NOR40080998",
+      "hash": "sha256:a2a375953629d6c295141ae86ca6a5d1107ca4c623983abc234f84e22d58a5b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/SonstigeFahrzeuge14a.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "15c",
+      "dokumentnummer": "NOR40243240",
+      "hash": "sha256:74bd46a13dec8ef1254da07a4ecd3a7244018ab97906651881ed7d518ec4b9c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/SonstigeFahrzeuge14a.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "15d",
+      "dokumentnummer": "NOR40243241",
+      "hash": "sha256:684a8f39682204ada0d910d738754c38e434bfeea7b963f5e623bfcd11c012c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/SonstigeFahrzeuge14a.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "15f",
+      "dokumentnummer": "NOR40090339",
+      "hash": "sha256:e495149fa929c12f4aaa86d5bae313f0275f4f38b755a685b7014bed4f6f6eb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/EinsatzUndKontrolle16.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40114805",
+      "hash": "sha256:22c282a131e1aa15e6cc33e6ad4033020d75e2a028e7b97d531867daea262ccc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/EinsatzUndKontrolle16.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40243254",
+      "hash": "sha256:56fa20fb06f1805ad93ef6b4d7aa9e071cbfff82d30b295ca608f763fcdb5ef4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/EinsatzUndKontrolle16.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "17a",
+      "dokumentnummer": "NOR40243243",
+      "hash": "sha256:4421a10d0cd816dbea62200fd4a4a38cf7eff234613b446b3281bef35f4f2054",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/EinsatzUndKontrolle16.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "17b",
+      "dokumentnummer": "NOR40269386",
+      "hash": "sha256:b4172da49b8a7f1d36cb4e984ee35d479c628ed77453678c6dd6540386b83692",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/EinsatzUndKontrolle16.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "17c",
+      "dokumentnummer": "NOR40192202",
+      "hash": "sha256:b39686bc014f2bc135cd6d2cae48be4c637278e5e6da1d1b07c605778867b83c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/EinsatzUndKontrolle16.lean"
+      ]
     }
   ],
   "judikatur": [
