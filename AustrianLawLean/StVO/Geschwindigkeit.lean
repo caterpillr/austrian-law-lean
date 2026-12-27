@@ -182,6 +182,8 @@ heran, nimmt also an, dass keine weiteren Umstände (Ort, Aufmerksamkeit, Rücks
   Einzelnen (sie gehen nur gesammelt als Wertung in `entziehungMitWertung` ein), Messtoleranzen,
   Strafbemessung. Organstrafen und Anonymverfügungen: siehe
   `StVO.Strafverfahren`. Beschlagnahme und Verfall von Fahrzeugen: siehe `StVO.Beschlagnahme`.
+* Die Verlängerung der Entziehung um zwei Wochen je Vormerkung (§ 25 Abs 3 zweiter Satz, in § 26 sinngemäß); sie rechnet
+  `FSG/EntziehungEnde27.verlaengerungWochen`.
 * Wiederholte Übertretungen nach § 7 Abs 3 Z 3 FSG binnen vier Jahren (nicht in § 26 geregelt) und
   das Zusammentreffen mit Alkoholdelikten (dann § 26 Abs 1 oder 2, siehe `StVO/Alkohol.lean`).
 

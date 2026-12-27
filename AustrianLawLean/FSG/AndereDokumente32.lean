@@ -4,8 +4,8 @@ import AustrianLawLean.Grundlagen.Fristende
 /-!
 # Feuerwehrführerschein, Rettungsfahrzeuge und internationaler Führerschein (§§ 32a, 32b, 33 FSG)
 
-Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0: § 32a (`NOR40277352`), § 32b (`NOR40277353`), § 33 (`NOR40277415`) FSG, Gesetzesnummer `10012723`. Gerechnet wird §§ 32a und 32b ab dem 1. Oktober 2015 (§ 43 Abs 23 FSG), § 33 Abs 1 ab dem 1. September 2026 (§ 43 Abs 36),
-§ 33 Abs 2 und 3 ab dem 1. Oktober 2015. Wer mit dem Feuerwehrführerschein oder einer Bestätigung fahren darf, steht in `FSG/Geltung1`.
+Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0: § 32a (`NOR40277352`), § 32b (`NOR40277353`), § 33 (`NOR40277415`) FSG, Gesetzesnummer `10012723`. Gerechnet wird §§ 32a und 32b ab dem 1. Oktober 2015 (§ 43 Abs 23 FSG), § 33 Abs 1 bis 31. August 2026 nach der alten Fassung
+(gelesen für den 31. August 2026; der Satz zur Gültigkeit war am 1. Oktober 2015 wortgleich), ab dem 1. September 2026 nach der neuen (§ 43 Abs 36), § 33 Abs 2 und 3 ab dem 1. Oktober 2015. Wer mit dem Feuerwehrführerschein oder einer Bestätigung fahren darf, steht in `FSG/Geltung1`.
 
 § 32a Abs 2 FSG: „Mindestalter: 18 Jahre;“
 
@@ -27,17 +27,17 @@ Abgefragt am 27. 12. 2026: OGH zu den Normen „FSG §32a“, „§32b“ und �
 
 ## Befunde
 
-**Befund:** Ein internationaler Führerschein nach dem Wiener Übereinkommen gilt seit 1. September 2026 drei Jahre statt eines Jahres (`fsg_int_gueltigkeit`).
+**Befund:** Ein internationaler Führerschein nach dem Wiener Übereinkommen gilt seit 1. September 2026 drei Jahre statt eines Jahres; wer seinen davor bekommen hat, hatte nur ein Jahr, und ob er seither wieder gilt, ist offen (`fsg_int_gueltigkeit`).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* § 33 Abs 3 Satz 2 sagt nicht, ab wann die sechs Wochen laufen. Das Modell rechnet ab der Anzeige und ab der Ausstellung und antwortet nur, wo beide übereinstimmen.
-* Für Wiener internationale Führerscheine, die vor dem 1. September 2026 ausgestellt wurden, gibt das Gesetz keine Übergangsregel; nach dem ersten Jahr bleibt es `offen`.
+* § 33 Abs 3 Satz 2 sagt nicht, ab wann die sechs Wochen laufen. Das Modell sagt `ja` nur, solange beide Zählungen (ab Anzeige, ab Ausstellung) noch laufen, `nein`, wenn beide abgelaufen sind oder die Anzeige noch nicht erstattet ist, sonst `offen`.
+* Für Tage vor dem 1. September 2026 gilt die alte Fassung: Jeder internationale Führerschein erlosch ein Jahr nach der Ausstellung. Ab dem 1. September 2026 gibt das Gesetz für vorher ausgestellte Wiener Führerscheine keine Übergangsregel; nach dem ersten Jahr bleibt es `offen`.
 * Am letzten Tag (Jahrestag) ist die Gültigkeit nach ‚ein Jahr ab dem Tag der Ausstellung‘ `offen`.
 
 ## Annahmen
 
-* Funktionen ohne Datum gelten für die am 27. Dezember 2026 geltende Fassung; für frühere Zeiträume geben sie keine Antwort.
+* Funktionen ohne Datum gelten für den heutigen Text (27. Dezember 2026); frühere Fassungen prüfen sie nicht.
 * Die Woche des Abs 2 läuft nach Kalendertagen ab dem Einlangen; fällt ihr Ende auf einen freien Tag, ist der Zeitraum bis zum nächsten Werktag `offen`.
 
 ## Nicht modelliert
@@ -153,21 +153,27 @@ def gueltigJahre : Uebereinkommen → Nat
   | .paris | .genf => 1
   | .wien => 3
 
-/-- § 33 Abs 1 Satz 3: Gültig am Tag `tag`? Für vor dem 1. September 2026 ausgestellte Wiener Führerscheine ist nach dem ersten Jahr `offen`; der Jahrestag ist `offen`.
+/-- § 33 Abs 1 Satz 3: Gültig am Tag `tag`? Vor dem 1. September 2026 nach der alten Fassung (ein Jahr); ab dann nach der neuen, für vorher ausgestellte Wiener Führerscheine nach dem ersten Jahr `offen`. Der Jahrestag ist `offen`, vor dem 1. Oktober 2015 ist nicht gerechnet.
     * @key 10012723/p33/abs1/satz3 -/
 def internationalGueltig (u : Uebereinkommen) (ausgestellt tag : Datum) : Wertung :=
-  if tag.lt ausgestellt then .nein
+  if tag.lt stand2015 then .offen
+  else if tag.lt ausgestellt then .nein
   else if tag.lt (ausgestellt.plusJahre 1) then .ja
-  else if (ausgestellt.plusJahre (gueltigJahre u)).lt tag then .nein
-  else if tag = ausgestellt.plusJahre (gueltigJahre u) then .offen
-  else if ausgestellt.lt stand2026 then .offen
-  else .ja
+  else
+    let jahre := if tag.lt stand2026 then 1 else gueltigJahre u
+    if (ausgestellt.plusJahre jahre).lt tag then .nein
+    else if tag = ausgestellt.plusJahre jahre then .offen
+    else if ausgestellt.lt stand2026 then .offen
+    else .ja
 
 theorem fsg_int_gueltigkeit :
     internationalGueltig .genf ⟨2026, 9, 1⟩ ⟨2027, 8, 31⟩ = .ja ∧ internationalGueltig .genf ⟨2026, 9, 1⟩ ⟨2027, 9, 1⟩ = .offen ∧ internationalGueltig .genf ⟨2026, 9, 1⟩ ⟨2027, 9, 2⟩ = .nein ∧
     internationalGueltig .paris ⟨2026, 9, 1⟩ ⟨2027, 9, 2⟩ = .nein ∧ internationalGueltig .wien ⟨2026, 9, 1⟩ ⟨2027, 9, 2⟩ = .ja ∧ internationalGueltig .wien ⟨2026, 9, 1⟩ ⟨2029, 9, 1⟩ = .offen ∧
     internationalGueltig .wien ⟨2026, 9, 1⟩ ⟨2029, 9, 2⟩ = .nein ∧ internationalGueltig .wien ⟨2026, 8, 31⟩ ⟨2027, 9, 1⟩ = .offen ∧ internationalGueltig .wien ⟨2026, 8, 31⟩ ⟨2027, 8, 30⟩ = .ja ∧
-    internationalGueltig .wien ⟨2026, 9, 1⟩ ⟨2026, 8, 31⟩ = .nein ∧ internationalAusstellbar true false = false ∧ internationalAusstellbar false true = false ∧ internationalAusstellbar true true = true := by
+    internationalGueltig .wien ⟨2026, 9, 1⟩ ⟨2026, 8, 31⟩ = .nein ∧ internationalGueltig .wien ⟨2024, 1, 1⟩ ⟨2025, 6, 1⟩ = .nein ∧
+    internationalGueltig .wien ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ = .offen ∧ internationalGueltig .wien ⟨2025, 8, 30⟩ ⟨2026, 8, 31⟩ = .nein ∧
+    internationalGueltig .wien ⟨2025, 8, 30⟩ ⟨2026, 9, 1⟩ = .offen ∧ internationalGueltig .genf ⟨2024, 1, 1⟩ ⟨2026, 10, 1⟩ = .nein ∧
+    internationalGueltig .wien ⟨2015, 1, 1⟩ ⟨2015, 9, 30⟩ = .offen ∧ internationalGueltig .wien ⟨2015, 1, 1⟩ ⟨2015, 10, 1⟩ = .ja ∧ internationalAusstellbar true false = false ∧ internationalAusstellbar false true = false ∧ internationalAusstellbar true true = true := by
   decide +kernel
 
 /-- § 33 Abs 2: Dürfen Anträge (auch) bei der Behörde eingebracht werden? Sind Vereine ermächtigt, nur bei ihnen, außer der Verein stellt nicht binnen einer Woche nach dem Einlangen aus. `k` ist der Fristkalender.
@@ -193,17 +199,23 @@ theorem fsg_verein_woche :
 def touristAusstellbar (wohnsitzInOesterreich nationalerVorweisbar grundGlaubhaft antrag : Bool) (keineBedenken : Wertung) : Wertung :=
   if !wohnsitzInOesterreich && !nationalerVorweisbar && grundGlaubhaft && antrag then keineBedenken else .nein
 
-/-- § 33 Abs 3 Satz 2: Berechtigt in Österreich zum Lenken nur mit der Anzeigebestätigung, sechs Wochen. Ab wann, sagt der Text nicht: gerechnet ab Anzeige und ab Ausstellung.
+/-- § 33 Abs 3 Satz 2: Berechtigt in Österreich zum Lenken nur mit der Anzeigebestätigung, sechs Wochen. Ab wann, sagt der Text nicht: `ja`, solange sowohl die Zählung ab Anzeige als auch die ab Ausstellung läuft, `nein`, wenn beide abgelaufen sind oder die Anzeige noch nicht erstattet ist, sonst `offen`.
     * @key 10012723/p33/abs3/satz2 -/
 def touristDarfFahren (mitBestaetigung : Bool) (anzeige ausgestellt tag : Datum) : Wertung :=
-  if !mitBestaetigung || tag.lt ausgestellt then .nein
-  else if tag.le (anzeige.plusTage 42) then .ja
-  else if (ausgestellt.plusTage 42).lt tag then .nein
-  else .offen
+  if !mitBestaetigung || tag.lt ausgestellt || tag.lt anzeige then .nein
+  else
+    let fruehe := if anzeige.lt ausgestellt then anzeige else ausgestellt
+    let spaete := if anzeige.lt ausgestellt then ausgestellt else anzeige
+    if tag.le (fruehe.plusTage 42) then .ja
+    else if (spaete.plusTage 42).lt tag then .nein
+    else .offen
 
 theorem fsg_tourist_sechs_wochen :
     touristDarfFahren true ⟨2026, 10, 1⟩ ⟨2026, 10, 5⟩ ⟨2026, 11, 12⟩ = .ja ∧ touristDarfFahren true ⟨2026, 10, 1⟩ ⟨2026, 10, 5⟩ ⟨2026, 11, 13⟩ = .offen ∧
     touristDarfFahren true ⟨2026, 10, 1⟩ ⟨2026, 10, 5⟩ ⟨2026, 11, 16⟩ = .offen ∧ touristDarfFahren true ⟨2026, 10, 1⟩ ⟨2026, 10, 5⟩ ⟨2026, 11, 17⟩ = .nein ∧
+    touristDarfFahren true ⟨2026, 11, 1⟩ ⟨2026, 10, 1⟩ ⟨2026, 11, 12⟩ = .ja ∧ touristDarfFahren true ⟨2026, 11, 1⟩ ⟨2026, 10, 1⟩ ⟨2026, 11, 13⟩ = .offen ∧
+    touristDarfFahren true ⟨2026, 11, 1⟩ ⟨2026, 10, 1⟩ ⟨2026, 12, 13⟩ = .offen ∧ touristDarfFahren true ⟨2026, 11, 1⟩ ⟨2026, 10, 1⟩ ⟨2026, 12, 14⟩ = .nein ∧
+    touristDarfFahren true ⟨2026, 11, 1⟩ ⟨2026, 10, 1⟩ ⟨2026, 10, 31⟩ = .nein ∧
     touristDarfFahren false ⟨2026, 10, 1⟩ ⟨2026, 10, 5⟩ ⟨2026, 10, 6⟩ = .nein ∧ touristDarfFahren true ⟨2026, 10, 1⟩ ⟨2026, 10, 5⟩ ⟨2026, 10, 4⟩ = .nein ∧
     touristAusstellbar false false true true .ja = .ja ∧ touristAusstellbar true false true true .ja = .nein ∧ touristAusstellbar false true true true .ja = .nein ∧
     touristAusstellbar false false false true .ja = .nein ∧ touristAusstellbar false false true false .ja = .nein ∧ touristAusstellbar false false true true .offen = .offen := by

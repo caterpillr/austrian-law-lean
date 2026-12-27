@@ -129,3 +129,43 @@ Die 16 zitierten Rechtssätze wurden gelesen: Inhalt, Gericht, Geschäftszahl un
 ## Nicht geprüft
 
 Kein Build, keine Mutation, kein Gate (Beweise nicht nachgerechnet). EuGH, Unionsrecht zu § 30 Abs 2 Satz 8, Materialien, Übereinkommen von Wien, Genf und Paris, COVID-19-VwBG, Webseiten-Darstellung.
+
+## Erledigung
+
+Alle 24 Befunde am Wortlaut geprüft. Umgesetzt, wenn nicht anders gesagt. Kein Gate, kein Vollbau; gebaut mit `--wfail` wurden die geänderten Module, ihre direkten Aufrufer und die Module des Diagramm-Exports.
+
+* **K1-1:** Trägt. VwGH 2003/11/0061 (Erkenntnis gelesen): Die Entziehung für die Dauer der Nichteignung endet mit dem Wiedererlangen der Eignung; ist der Zeitpunkt nicht feststellbar, darf die Behörde in diesem Fall nicht von 18 Monaten ausgehen. Neu `dauerUeber18Gesundheit` und ein Zweig im Baum. Beispiel: Beginn 1. 1. 2026, wieder geeignet am 1. 1. 2028: erloschen; am 1. 7. 2027: nicht. Zeitpunkt nicht feststellbar: ‚Nicht sicher‘.
+* **K1-2:** Trägt. `ja` nur, solange beide Zählungen laufen; nach beiden `nein`. Beispiel: Anzeige 1. 11., Ausstellung 1. 10. 2026, Tag 10. 12.: vorher `ja`, jetzt `offen`.
+* **K2-1:** Trägt. Baum, Befund und Frage nennen Coaching und Prüfung. Beispiel: Wer nur das Coaching versäumt hat, beantwortet die Frage nach allem Angeordneten jetzt mit nein.
+* **K2-2:** Trägt. `Stand` hat `angeordneteErledigt` und `abgeseheneNachgeholt`, `ausfolgung` gibt sonst `massnahmenOffen`. Beispiel: Dauer um, Antrag gestellt, Maßnahme offen: vorher `auszufolgen`.
+* **K2-3:** Trägt. Alte Fassung (Stand 31. 8. 2026 gelesen) bis zu diesem Tag. Beispiel: ausgestellt 1. 1. 2024, Tag 1. 6. 2025: `nein` statt `offen`. Fristen-Seite ergänzt.
+* **K2-4:** Trägt. Beides zugleich ist `offen`; eine Suche in den VwGH-Rechtssätzen zu § 30 ohne Treffer, Materialien nicht gelesen. Beispiel: Wohnsitz hier, nicht im Ausstellungsstaat, während des Entzugs: vorher Entziehung ohne Dauer.
+* **K2-5:** Trägt. Stichtage getrennt: Lenkverbot ab 19. 1. 2013 (Fassung an diesem Tag gelesen), Entziehung ab 1. 9. 2019. Beispiel: Lenkverbot 2015.
+* **K2-6:** Trägt teilweise. Für Z 4 nennt § 41 Abs 14 Satz 2 die Frage der erstmaligen Begehung ausdrücklich: Eine frühere Tat vor dem 1. 9. 2021 zählt zwei Jahre (**Lesart**, Gegenlesart im Kopf). Beispiel: Tat 1. 1. 2021, neue 2. 1. 2023: `nein` statt `offen`. Für Z 3 nennt Satz 2 die Bestimmung nicht und das alte Recht kannte die Pflicht nicht: `offen`, auch innerhalb von zwei Jahren (vorher `ja`). Kein vorhandener Baustein für § 41 Abs 14 gefunden.
+* **K2-7:** Trägt. Neue Eingabe `mitarbeitUnterlassen` (Nachschulung des Probeführerscheins, fehlende Stufe). Beispiel: Frist läuft, Mitarbeit unterlassen: zu entziehen.
+* **K2-8:** Trägt. Ende mit Verschiebung nach dem Muster von `VwGVG/Beschwerde` (Lesart); Fristen, die den 22. 3. bis 30. 4. 2020 berühren, `none`. Beispiel: Einlangen 30. 11. 2026: 1. 3. 2027 statt 28. 2.
+* **K2-9:** Trägt. Antwort beginnt mit ‚Nicht unbedingt‘; Mopedauto verboten außer bei versäumter Stufe; Moped im Regelfall mit entzogen (§ 24 Abs 1: Die Behörde ‚kann‘ nur bei besonderen Gründen absehen, auch wenn AM nur über eine andere Klasse besteht).
+* **K3-1:** Trägt. `verlaengerungWochen` ohne Untergrenze, von `dauerAbs3` benützt; `FSG/Entziehung`, `StVO/Alkohol` und `StVO/Geschwindigkeit` verweisen im Kopf darauf. Ihre Ergebnisse sind die Dauer ohne Vormerkungen, wie dort gesagt; keine CORRECTIONS-Zeile.
+* **K3-2:** Trägt. Köpfe: Funktionen ohne Datum gelten für den heutigen Text.
+* **K3-3:** Trägt. `fsg_entziehung_verstaendigung`.
+* **K3-4:** Trägt. `laeuftNoch` hat die Eingabe `angeordnet`.
+* **K3-5:** Grenztests zu K1-2, K2-4, K2-8 ergänzt.
+* **K3-6:** Begründet weggelassen: Die Fristen-Seite nennt Fristen, die man selbst einhalten muss (‚Versäumt?‘). Die drei Monate binden Behörde und Gericht.
+* **K4:** Alle sieben umgesetzt (Befunde-Seite, Fragen, Abs 3a in den Doc-Texten, Folgerung zu Ra 2025/11/0121 gekennzeichnet, Lesart zu § 30 Abs 1, Blatt ‚ausländisch‘).
+* **Zusätzlich:** VwGH 2002/11/0060 im Kopf zum Erlöschen; VwGH 2005/11/0188 bei § 29 (verkürzte Frist nur im amtswegigen Entziehungsverfahren, nicht bei Einschränkung).
+
+**Geänderte Signaturen:** `EntziehungEnde27.Stand` (zwei Felder), `Ausfolgung.massnahmenOffen`, `entscheidungsfristEnde` (Kalender, Ergebnis `Option Tag`), `Massnahmen24.laeuftNoch` (`angeordnet`), `entziehenBisBefolgung` (`mitarbeitUnterlassen`), `DiagrammFuehrerscheinZurueck.Lage` (zwei Felder).
+
+**Offen:** siehe Paketbericht.
+
+**Mutation** (`tools/mutiere.py -j 1`, nur die geänderten und neuen Definitionen):
+
+| Modul | gültige Mutanten | getötet | überlebt |
+|---|---|---|---|
+| `EntziehungEnde27` | 41 | 40 | 1 |
+| `Massnahmen24` | 25 | 25 | 0 |
+| `EntziehungAusland30` | 17 | 17 | 0 |
+| `AndereDokumente32` | 30 | 30 | 0 |
+| `DiagrammFuehrerscheinZurueck` | 16 | 16 | 0 |
+
+Der Überlebende vertauscht in `ausfolgung` die beiden Argumente von `vorRueckgabeErfuellt`, einer Und-Verknüpfung: gleiches Verhalten.

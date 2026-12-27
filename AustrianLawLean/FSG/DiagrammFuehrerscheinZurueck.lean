@@ -4,12 +4,12 @@ import AustrianLawLean.FSG.EntziehungEnde27
 /-!
 # Entscheidungsbaum ‚Mein Führerschein ist weg: Wann bekomme ich ihn zurück?‘
 
-Der Baum folgt § 24 Abs 3, §§ 27 und 28 (`NOR40277349`, `NOR40277413`, `NOR40030477`) und § 30 (`NOR40216165`). Ein ‚Ja‘ gibt er nur, wo `FSG/EntziehungEnde27` den Führerschein ausfolgt und er ausgefolgt ist (`fsg_baum_ja_nur_ausgefolgt`).
-Er gilt für die Rechtslage seit dem 1. September 2026.
+Der Baum folgt § 24 Abs 3 und 3a, §§ 25 Abs 2, 27 und 28 (`NOR40277349`, `NOR40277413`, `NOR40030477`) und § 30 (`NOR40216165`). Ein ‚Ja‘ gibt er nur, wo `FSG/EntziehungEnde27` den Führerschein ausfolgt und er ausgefolgt ist (`fsg_baum_ja_nur_ausgefolgt`).
+Er gilt für die Rechtslage seit dem 1. September 2026. Bei Entzug wegen Krankheit zählt die tatsächliche Dauer (eigener Zweig).
 
 ## Befunde
 
-* **Ein ‚Ja‘** setzt voraus: Dauer abgelaufen, alle Anordnungen erledigt, höchstens 18 Monate, Führerschein ausgefolgt (`fsg_baum_ja_nur_ausgefolgt`).
+* **Ein ‚Ja‘** setzt voraus: Dauer abgelaufen, alle Anordnungen erledigt (auch Coaching und neue Prüfung), höchstens 18 Monate, Führerschein ausgefolgt (`fsg_baum_ja_nur_ausgefolgt`).
 
 ## Nicht modelliert
 
@@ -42,10 +42,14 @@ inductive Blatt where
 
 structure Lage where
   auslaendisch : Bool
+  /-- Entzug wegen mangelnder Gesundheit und erst nach mehr als 18 Monaten wieder geeignet. -/
+  krankUeber18 : Bool
   dauerAbgelaufen : Bool
   alleErledigt : Bool
   festgesetztUeber18 : Bool
   verlaengertUeber18 : Bool
+  /-- Entzug wegen Krankheit, aber der Tag des Wiedererlangens der Eignung steht nicht fest. -/
+  zeitpunktUnklar : Bool
   ausgefolgt : Bool
 
 structure Frage where
@@ -66,10 +70,11 @@ def auswerten (v : Lage) : Baum → Blatt
   | .frage f j n => if f.wert v then auswerten v j else auswerten v n
 
 def fragAusland : Frage := ⟨"ausland", "Ist es ein\nausländischer Führerschein?", Lage.auslaendisch⟩
-def fragDauer : Frage := ⟨"dauer", "Ist die im Bescheid\nfestgesetzte Dauer vorbei?", Lage.dauerAbgelaufen⟩
-def fragErledigt : Frage := ⟨"erledigt", "Haben Sie alles Angeordnete erledigt\n(Nachschulung, Gutachten,\nStellungnahme)?", Lage.alleErledigt⟩
+def fragKrank : Frage := ⟨"krank", "Wegen Krankheit entzogen und erst\nnach mehr als 18 Monaten\nwieder geeignet?", Lage.krankUeber18⟩
+def fragDauer : Frage := ⟨"dauer", "Ist die Dauer vorbei\n(bei Krankheit: wieder geeignet)?", Lage.dauerAbgelaufen⟩
+def fragErledigt : Frage := ⟨"erledigt", "Alles Angeordnete erledigt\n(Nachschulung, Coaching, Gutachten,\nStellungnahme, Prüfung)?", Lage.alleErledigt⟩
 def fragLang : Frage := ⟨"lang", "War die festgesetzte Dauer\nlänger als 18 Monate?", Lage.festgesetztUeber18⟩
-def fragVerlaengert : Frage := ⟨"spaet", "Dauerte die Entziehung durch späte\nErledigung länger als 18 Monate?", Lage.verlaengertUeber18⟩
+def fragVerlaengert : Frage := ⟨"spaet", "Länger als 18 Monate durch späte\nErledigung, oder steht bei Krankheit\nder Tag nicht fest?", fun v => v.verlaengertUeber18 || v.zeitpunktUnklar⟩
 def fragZurueck : Frage := ⟨"zurueck", "Haben Sie den Führerschein\nschon wieder bekommen?", Lage.ausgefolgt⟩
 
 def zurueckTeil : Baum := .frage fragZurueck (.blatt .ja) (.blatt .antrag)
@@ -78,12 +83,14 @@ def langTeil : Baum := .frage fragLang (.blatt .erloschen) verlaengertTeil
 def erledigtTeil : Baum := .frage fragErledigt langTeil (.blatt .anordnungOffen)
 def dauerTeil : Baum := .frage fragDauer erledigtTeil (.blatt .laeuft)
 
-def baum : Baum := .frage fragAusland (.blatt .ausland) dauerTeil
+def krankTeil : Baum := .frage fragKrank (.blatt .erloschen) dauerTeil
+
+def baum : Baum := .frage fragAusland (.blatt .ausland) krankTeil
 
 def Blatt.text : Blatt → String
-  | .ausland => "Eigene Regeln: ohne Wohnsitz hier\nein Lenkverbot, mit Wohnsitz danach\nein österreichischer Führerschein."
+  | .ausland => "Ohne Wohnsitz hier: Lenkverbot, der Schein\nbleibt bis Fristende oder Ausreise dort.\nMit Wohnsitz: danach ein österreichischer."
   | .laeuft => "Noch nicht. Bis dahin\ndürfen Sie nicht fahren."
-  | .anordnungOffen => "Nein. Die Entziehung endet nicht,\nbis alles erledigt ist."
+  | .anordnungOffen => "Nein. Erst muss alles\nAngeordnete erledigt sein."
   | .erloschen => "Gar nicht: Die Berechtigung ist\nerloschen. Neu erteilen lassen."
   | .unklar => "Nicht sicher. Fragen Sie die\nBehörde; fahren Sie bis dahin nicht."
   | .antrag => "Stellen Sie den Antrag. Bis Sie\nihn haben, dürfen Sie nicht fahren."
@@ -95,26 +102,29 @@ def Blatt.istJa : Blatt → Bool
 
 /-! ## Vergleich mit dem Modell -/
 
-/-- Die Lage als Stand der Ausfolgung: Dauer vorbei nur, wenn auch die Anordnungen erledigt sind; über 18 Monate nach `dauerUeber18`. Ein Antrag gilt als gestellt, keine weitere Entziehung. -/
+/-- Die Lage als Stand der Ausfolgung: Dauer vorbei nur, wenn auch die Anordnungen erledigt sind, oder wenn die Eignung erst nach mehr als 18 Monaten wieder da war. Über 18 Monate nach `dauerUeber18` und `dauerUeber18Gesundheit`. Ein Antrag gilt als gestellt, keine weitere Entziehung. -/
 def standAus (v : Lage) : Stand :=
-  ⟨v.dauerAbgelaufen && v.alleErledigt, if v.festgesetztUeber18 then .ja else if v.verlaengertUeber18 then .offen else .nein, true, false⟩
+  ⟨v.krankUeber18 || (v.dauerAbgelaufen && v.alleErledigt),
+    if v.krankUeber18 || v.festgesetztUeber18 then .ja else if v.verlaengertUeber18 || v.zeitpunktUnklar then .offen else .nein,
+    true, v.alleErledigt, v.alleErledigt, false⟩
 
 /-- **Satz:** Bei österreichischem Führerschein führt ein Ja oder ein Antrag im Baum genau dorthin, wo das Modell ausfolgt, und ein Erlöschen nur dorthin, wo das Modell das Erlöschen sagt. -/
-theorem fsg_baum_wie_ausfolgung (a b c d e f : Bool) (h : a = false) :
-    ((auswerten ⟨a, b, c, d, e, f⟩ baum = .ja ∨ auswerten ⟨a, b, c, d, e, f⟩ baum = .antrag) ↔ ausfolgung ⟨2026, 9, 1⟩ (standAus ⟨a, b, c, d, e, f⟩) = .auszufolgen) ∧
-    (auswerten ⟨a, b, c, d, e, f⟩ baum = .erloschen ↔ ausfolgung ⟨2026, 9, 1⟩ (standAus ⟨a, b, c, d, e, f⟩) = .erloschen) := by
+theorem fsg_baum_wie_ausfolgung (a k b c d e u f : Bool) (h : a = false) :
+    ((auswerten ⟨a, k, b, c, d, e, u, f⟩ baum = .ja ∨ auswerten ⟨a, k, b, c, d, e, u, f⟩ baum = .antrag) ↔ ausfolgung ⟨2026, 9, 1⟩ (standAus ⟨a, k, b, c, d, e, u, f⟩) = .auszufolgen) ∧
+    (auswerten ⟨a, k, b, c, d, e, u, f⟩ baum = .erloschen ↔ ausfolgung ⟨2026, 9, 1⟩ (standAus ⟨a, k, b, c, d, e, u, f⟩) = .erloschen) := by
   subst h
-  cases b <;> cases c <;> cases d <;> cases e <;> cases f <;> decide
+  cases k <;> cases b <;> cases c <;> cases d <;> cases e <;> cases u <;> cases f <;> decide
 
 /-- **Satz:** Ein ‚Ja‘ gibt es nur, wenn der Führerschein ausgefolgt ist. -/
-theorem fsg_baum_ja_nur_ausgefolgt (v : Lage) (h : (auswerten v baum).istJa = true) : v.ausgefolgt = true ∧ v.auslaendisch = false ∧ v.alleErledigt = true ∧ v.dauerAbgelaufen = true := by
+theorem fsg_baum_ja_nur_ausgefolgt (v : Lage) (h : (auswerten v baum).istJa = true) : v.ausgefolgt = true ∧ v.auslaendisch = false ∧ v.krankUeber18 = false ∧ v.alleErledigt = true ∧ v.dauerAbgelaufen = true := by
   cases v with
-  | mk a b c d e f => revert h; cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> cases f <;> decide
+  | mk a k b c d e u f => revert h; cases a <;> cases k <;> cases b <;> cases c <;> cases d <;> cases e <;> cases u <;> cases f <;> decide
 
 theorem fsg_zurueck_jedes_blatt :
-    [(⟨true, false, false, false, false, false⟩ : Lage), ⟨false, false, false, false, false, false⟩, ⟨false, true, false, false, false, false⟩, ⟨false, true, true, true, false, false⟩,
-      ⟨false, true, true, false, true, false⟩, ⟨false, true, true, false, false, false⟩, ⟨false, true, true, false, false, true⟩].map (auswerten · baum)
-      = [.ausland, .laeuft, .anordnungOffen, .erloschen, .unklar, .antrag, .ja] := by
+    [(⟨true, false, false, false, false, false, false, false⟩ : Lage), ⟨false, true, false, false, false, false, false, false⟩, ⟨false, false, false, false, false, false, false, false⟩,
+      ⟨false, false, true, false, false, false, false, false⟩, ⟨false, false, true, true, true, false, false, false⟩, ⟨false, false, true, true, false, true, false, false⟩,
+      ⟨false, false, true, true, false, false, true, false⟩, ⟨false, false, true, true, false, false, false, false⟩, ⟨false, false, true, true, false, false, false, true⟩].map (auswerten · baum)
+      = [.ausland, .erloschen, .laeuft, .anordnungOffen, .erloschen, .unklar, .unklar, .antrag, .ja] := by
   decide +kernel
 
 /-! ## Die Zeichnung -/
@@ -146,7 +156,7 @@ def Baum.teilbaeume : Baum → List Baum
   | .blatt b => [.blatt b]
   | .frage f j n => .frage f j n :: (j.teilbaeume ++ n.teilbaeume)
 
-def frageTeile : List Baum := [baum, dauerTeil, erledigtTeil, langTeil, verlaengertTeil, zurueckTeil]
+def frageTeile : List Baum := [baum, krankTeil, dauerTeil, erledigtTeil, langTeil, verlaengertTeil, zurueckTeil]
 
 def Baum.frageKnoten : Baum → List Knoten
   | .blatt _ => []
@@ -180,7 +190,7 @@ theorem fsg_baum_ein_ja : blaetter.filter Blatt.istJa = [.ja] := by decide
 theorem fsg_zurueck_belege :
     (diagramm.knoten.filter fun k => k.ris == risOderLeer "NOR40216165").map (·.id) = ["ausland", "b-ausland"] ∧
     (diagramm.knoten.filter fun k => k.ris == risOderLeer "NOR40277349").map (·.id) = ["erledigt", "b-offen"] ∧
-    (diagramm.knoten.filter fun k => k.ris == risOderLeer "NOR40030477").length = 9 := by
+    (diagramm.knoten.filter fun k => k.ris == risOderLeer "NOR40030477").length = 10 := by
   decide +kernel
 
 end AustrianLawLean.FSG.DiagrammFuehrerscheinZurueck

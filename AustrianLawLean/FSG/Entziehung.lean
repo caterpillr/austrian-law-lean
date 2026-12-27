@@ -19,7 +19,7 @@ Lenkberechtigung selbst fest, teils als **fixe Dauer**, teils als **Mindestdauer
 
 Welche Dauer im Einzelfall gilt, rechnen `StVO/Alkohol.lean` (§ 26 Abs 1, 2 und 5) und
 `StVO/Geschwindigkeit.lean` (§ 26 Abs 2a, 3 und 4) aus. Diese Datei hält fest, wie aus der
-gesetzlichen Dauer die ausgesprochene Dauer wird.
+gesetzlichen Dauer die ausgesprochene Dauer wird. Die Verlängerung um zwei Wochen je Vormerkung (§ 25 Abs 3 zweiter Satz, in § 26 sinngemäß) rechnet `FSG/EntziehungEnde27.verlaengerungWochen`; hier ist sie nicht eingerechnet.
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 

@@ -45,12 +45,13 @@ Abgefragt am 27. 12. 2026: VwGH zur Norm „FSG §24“ (658 Treffer, nur die er
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * Nach § 26 Abs 5 gilt eine Übertretung nach Abs 1 als erstmalig, wenn die frühere länger als fünf Jahre zurückliegt; ob dasselbe für das Coaching nach § 24 Abs 3 gilt, sagt § 24 nicht. Das Modell antwortet bei einer länger zurückliegenden Übertretung `offen`.
-* § 41 Abs 14 FSG lässt für Delikte vor dem 1. September 2021 bei der Frage, ob eine Übertretung erstmalig ist, eine Frist von zwei statt vier Jahren gelten. Liegt die frühere Übertretung vor diesem Tag und mehr als zwei, höchstens vier Jahre zurück, antwortet das Modell `offen`.
+* § 41 Abs 14 Satz 1 wendet auf Delikte vor dem 1. September 2021 das alte Recht an, Satz 2 nennt für die Frage, ob eine Übertretung nach § 7 Abs 3 Z 4 erstmalig ist, die alte Frist von zwei Jahren. Die Z-3-Regel für Gutachten und Stellungnahme (Satz 5 des Abs 3) nennt Satz 2 nicht, und das alte Recht kannte sie nicht: Ob eine frühere Z-3-Tat vor diesem Tag als erste zählt, ist `offen`.
 * § 24 Abs 1 Z 1 verweist auf den achten Satz des Abs 3. Er ist auch nach heutiger Zählung der Satz über die nicht absolvierten Stufen der Mehrphasenausbildung; kein Verweisfehler.
 
 ## Annahmen
 
-* Funktionen ohne Datum gelten für die am 27. Dezember 2026 geltende Fassung; für frühere Zeiträume geben sie keine Antwort.
+* Funktionen ohne Datum gelten für den heutigen Text (27. Dezember 2026); frühere Fassungen prüfen sie nicht.
+* **Lesart § 41 Abs 14 Satz 2 (Z 4):** Eine frühere Übertretung vor dem 1. September 2021 zählt nur zwei Jahre. Gegenlesart: Die zwei Jahre gelten nur für die Beurteilung dieser alten Tat selbst. Dafür spricht nichts Zwingendes, denn für die alte Tat verweist schon Satz 1 auf das alte Recht.
 * Daten der Übertretungen sind Tage der Begehung, die Zeiträume ‚innerhalb von‘ enden am gleichen Monatstag (einschließlich).
 * **Lesart:** Die Ausnahme ‚Entziehung der Klasse A mangels gesundheitlicher Eignung, die ausschließlich mit dem Lenken von einspurigen Kraftfahrzeugen zusammenhängt‘ trägt nur, wenn keine anderen Klassen als A, A1 und A2 entzogen sind; mit A1 oder A2 und ohne A ist sie `offen`.
 * Ob die Behörde bei Abs 3a von einer Alkoholabhängigkeit ausgeht, ist eine Eingabe (Wertung).
@@ -234,10 +235,12 @@ structure Anlass where
 /-- Ist die frühere Übertretung höchstens `jahre` vor der neuen begangen worden? -/
 def innerhalb (jahre : Nat) (neu : Datum) (v : Vorfall) : Bool := v.begehung.lt neu && neu.le (v.begehung.plusJahre jahre)
 
-/-- § 41 Abs 14: Für Übertretungen vor dem 1. September 2021 ist offen, ob der Zeitraum zwei oder vier Jahre ist. -/
+/-- § 24 Abs 3 mit § 41 Abs 14: Zählt die frühere Übertretung für den Vierjahreszeitraum? Vor dem 1. September 2021 begangene Z-4-Übertretungen zählen nur zwei Jahre (Satz 2, Lesart); bei Z-3-Übertretungen vor diesem Tag ist `offen`. -/
 def vorfallVierJahre (neu : Datum) (v : Vorfall) : Wertung :=
   if !innerhalb 4 neu v then .nein
-  else if v.begehung.lt stand2021 && !innerhalb 2 neu v then .offen else .ja
+  else if v.begehung.lt stand2021 then
+    (if v.delikt = .z4 then Wertung.ofBool (innerhalb 2 neu v) else .offen)
+  else .ja
 
 def gibtVierJahre (d : Delikt) (a : Anlass) : Wertung :=
   let w := (a.fruehere.filter (fun v => v.delikt == d)).map (vorfallVierJahre a.begehung)
@@ -249,7 +252,7 @@ def alkoholInFuenfJahren (a : Anlass) : Bool :=
 
 def fruehereGleicheArt (a : Anlass) : Bool := a.fruehere.any fun v => v.delikt == a.delikt && v.begehung.lt a.begehung
 
-/-- Ist eine Nachschulung anzuordnen? Pflichtfälle: Probezeit-Entziehung, Z 3, zweite Z 4 binnen vier Jahren, § 99 Abs 1 oder 1a, sowie § 99 Abs 1b nach einem § 99-Alkoholdelikt binnen fünf Jahren (nicht beim Probeführerschein).
+/-- Ist eine Nachschulung anzuordnen? Gilt unbeschadet des Abs 3a: Bei Alkoholabhängigkeit ist davon abzusehen (`abzusehen`). Pflichtfälle: Probezeit-Entziehung, Z 3, zweite Z 4 binnen vier Jahren, § 99 Abs 1 oder 1a, sowie § 99 Abs 1b nach einem § 99-Alkoholdelikt binnen fünf Jahren (nicht beim Probeführerschein).
     `nein` heißt: kein Pflichtfall des Abs 3; die Behörde kann trotzdem eine begleitende Maßnahme anordnen. Vor dem 1. September 2021 begangene Übertretungen: `offen`.
     * @key 10012723/p24/abs3/satz2
     * @key 10012723/p24/abs3/z1
@@ -266,7 +269,7 @@ def nachschulungPflicht (a : Anlass) : Wertung :=
     | .stvo1b => Wertung.ofBool (!a.probefuehrerschein && alkoholInFuenfJahren a)
     | .sonst => .nein
 
-/-- Ist ein Verkehrscoaching anzuordnen? Nur beim ersten § 99 Abs 1b, nicht beim Probeführerschein. Liegt eine frühere gleichartige Übertretung länger als fünf Jahre zurück, ist `offen` (§ 26 Abs 5 gilt nur für § 26).
+/-- Ist ein Verkehrscoaching anzuordnen? Gilt unbeschadet des Abs 3a (`abzusehen`). Nur beim ersten § 99 Abs 1b, nicht beim Probeführerschein. Liegt eine frühere gleichartige Übertretung länger als fünf Jahre zurück, ist `offen` (§ 26 Abs 5 gilt nur für § 26).
     * @key 10012723/p24/abs3/s1/satz1 -/
 def coachingPflicht (a : Anlass) : Wertung :=
   if a.begehung.lt stand2021 then .offen
@@ -276,7 +279,7 @@ def coachingPflicht (a : Anlass) : Wertung :=
   else if fruehereGleicheArt a then .offen
   else .ja
 
-/-- Sind zusätzlich ein Gutachten eines Amtsarztes über die Gesundheit und eine verkehrspsychologische Stellungnahme anzuordnen? Bei zweiter oder weiterer Z-3-Übertretung binnen vier Jahren oder (auch erstmals) § 99 Abs 1.
+/-- Gilt unbeschadet des Abs 3a (`abzusehen`). Sind zusätzlich ein Gutachten eines Amtsarztes über die Gesundheit und eine verkehrspsychologische Stellungnahme anzuordnen? Bei zweiter oder weiterer Z-3-Übertretung binnen vier Jahren oder (auch erstmals) § 99 Abs 1.
     * @key 10012723/p24/abs3/s1/satz3 -/
 def gutachtenUndStellungnahmePflicht (a : Anlass) : Wertung :=
   if a.begehung.lt stand2021 then .offen
@@ -299,8 +302,13 @@ theorem fsg_nachschulung_faelle :
 
 theorem fsg_vorfall_vor_2021 :
     nachschulungPflicht { fall .z4 [⟨.z4, ⟨2021, 1, 1⟩⟩] with begehung := ⟨2022, 1, 1⟩ } = .ja ∧
-    nachschulungPflicht { fall .z4 [⟨.z4, ⟨2021, 1, 1⟩⟩] with begehung := ⟨2023, 1, 2⟩ } = .offen ∧
-    nachschulungPflicht { fall .z4 [⟨.z4, ⟨2021, 1, 1⟩⟩] with begehung := ⟨2025, 1, 2⟩ } = .nein := by
+    nachschulungPflicht { fall .z4 [⟨.z4, ⟨2021, 1, 1⟩⟩] with begehung := ⟨2023, 1, 2⟩ } = .nein ∧
+    nachschulungPflicht { fall .z4 [⟨.z4, ⟨2021, 1, 1⟩⟩] with begehung := ⟨2025, 1, 2⟩ } = .nein ∧
+    gutachtenUndStellungnahmePflicht { fall .z3 [⟨.z3, ⟨2020, 1, 1⟩⟩] with begehung := ⟨2022, 1, 1⟩ } = .offen ∧
+    gutachtenUndStellungnahmePflicht { fall .z3 [⟨.z3, ⟨2021, 8, 31⟩⟩] with begehung := ⟨2022, 1, 1⟩ } = .offen ∧
+    gutachtenUndStellungnahmePflicht { fall .z3 [⟨.z3, ⟨2021, 9, 1⟩⟩] with begehung := ⟨2022, 1, 1⟩ } = .ja ∧
+    nachschulungPflicht { fall .z4 [⟨.z4, ⟨2021, 8, 31⟩⟩] with begehung := ⟨2023, 8, 31⟩ } = .ja ∧
+    nachschulungPflicht { fall .z4 [⟨.z4, ⟨2021, 8, 31⟩⟩] with begehung := ⟨2023, 9, 1⟩ } = .nein := by
   decide +kernel
 
 theorem fsg_coaching_statt_nachschulung :
@@ -325,15 +333,16 @@ theorem fsg_anordnung : anordnungFormgerecht false false = false ∧ anordnungFo
 
 /-! ## Folgen, wenn die Anordnung nicht befolgt wird -/
 
-/-- Wann die Entziehung endet: nach der festgesetzten Dauer, aber nicht vor der Befolgung aller Anordnungen (Gutachtenbefunde, Mitarbeit).
+/-- Läuft die Entziehung noch? Nach der festgesetzten Dauer ja, solange eine Anordnung (Gutachtenbefunde, Mitarbeit) nicht befolgt ist. `angeordnet = false`: Es wurde nichts angeordnet, dann endet sie mit der festgesetzten Dauer.
     * @key 10012723/p24/abs3/s1/satz4 -/
-def laeuftNoch (festgesetztesEnde : Datum) (befolgtAm : Option Datum) (tag : Datum) : Bool :=
-  tag.lt festgesetztesEnde || (match befolgtAm with | none => true | some b => tag.lt b)
+def laeuftNoch (angeordnet : Bool) (festgesetztesEnde : Datum) (befolgtAm : Option Datum) (tag : Datum) : Bool :=
+  tag.lt festgesetztesEnde || (angeordnet && match befolgtAm with | none => true | some b => tag.lt b)
 
 theorem fsg_dauer_endet_nicht_vor_befolgung :
-    laeuftNoch ⟨2026, 3, 1⟩ none ⟨2030, 1, 1⟩ = true ∧ laeuftNoch ⟨2026, 3, 1⟩ (some ⟨2026, 1, 1⟩) ⟨2026, 2, 28⟩ = true ∧
-    laeuftNoch ⟨2026, 3, 1⟩ (some ⟨2026, 1, 1⟩) ⟨2026, 3, 1⟩ = false ∧ laeuftNoch ⟨2026, 3, 1⟩ (some ⟨2026, 6, 1⟩) ⟨2026, 5, 31⟩ = true ∧
-    laeuftNoch ⟨2026, 3, 1⟩ (some ⟨2026, 6, 1⟩) ⟨2026, 6, 1⟩ = false := by
+    laeuftNoch true ⟨2026, 3, 1⟩ none ⟨2030, 1, 1⟩ = true ∧ laeuftNoch true ⟨2026, 3, 1⟩ (some ⟨2026, 1, 1⟩) ⟨2026, 2, 28⟩ = true ∧
+    laeuftNoch true ⟨2026, 3, 1⟩ (some ⟨2026, 1, 1⟩) ⟨2026, 3, 1⟩ = false ∧ laeuftNoch true ⟨2026, 3, 1⟩ (some ⟨2026, 6, 1⟩) ⟨2026, 5, 31⟩ = true ∧
+    laeuftNoch true ⟨2026, 3, 1⟩ (some ⟨2026, 6, 1⟩) ⟨2026, 6, 1⟩ = false ∧ laeuftNoch false ⟨2026, 3, 1⟩ none ⟨2030, 1, 1⟩ = false ∧
+    laeuftNoch false ⟨2026, 3, 1⟩ none ⟨2026, 2, 28⟩ = true := by
   decide
 
 /-- Anordnungen, deren Nichtbefolgung zum Entzug bis zur Befolgung führt. -/
@@ -348,23 +357,26 @@ inductive Anordnung where
   | aufforderung (rechtskraeftig : Bool)
   deriving DecidableEq, Repr
 
-/-- Ist zu entziehen? Ja, wenn die Frist abgelaufen ist und die Anordnung nicht befolgt wurde (bei der Aufforderung nur, wenn der Bescheid rechtskräftig ist). Die Antwort gilt bis zur Befolgung.
+/-- Ist zu entziehen? Ja, wenn die Anordnung nicht befolgt wurde und die Frist abgelaufen ist; bei Nachschulung (Probeführerschein) und fehlender Stufe auch, wenn die Mitarbeit unterlassen wurde. Bei der Aufforderung nur, wenn der Bescheid rechtskräftig ist. Die Antwort gilt bis zur Befolgung.
     * @key 10012723/p24/abs3/s1/satz5
     * @key 10012723/p24/abs3/s1/satz6
     * @key 10012723/p24/abs3/s1/satz9
     * @key 10012723/p24/abs3/s1/satz10
     * @key 10012723/p24/abs4/satz3 -/
-def entziehenBisBefolgung (a : Anordnung) (fristAbgelaufen befolgt : Bool) : Bool :=
+def entziehenBisBefolgung (a : Anordnung) (fristAbgelaufen mitarbeitUnterlassen befolgt : Bool) : Bool :=
   !befolgt && match a with
-  | .nachschulungProbe => fristAbgelaufen
-  | .stufe _ => fristAbgelaufen
+  | .nachschulungProbe => fristAbgelaufen || mitarbeitUnterlassen
+  | .stufe _ => fristAbgelaufen || mitarbeitUnterlassen
   | .coaching => fristAbgelaufen
   | .aufforderung r => r && fristAbgelaufen
 
 theorem fsg_entziehen_bis_befolgung :
-    entziehenBisBefolgung .coaching true false = true ∧ entziehenBisBefolgung .coaching false false = false ∧ entziehenBisBefolgung .coaching true true = false ∧
-    entziehenBisBefolgung .nachschulungProbe true false = true ∧ entziehenBisBefolgung (.aufforderung false) true false = false ∧
-    entziehenBisBefolgung (.aufforderung true) true false = true ∧ entziehenBisBefolgung (.stufe .B) true false = true ∧ entziehenBisBefolgung (.stufe .B) false false = false := by
+    entziehenBisBefolgung .coaching true false false = true ∧ entziehenBisBefolgung .coaching false true false = false ∧ entziehenBisBefolgung .coaching true false true = false ∧
+    entziehenBisBefolgung .nachschulungProbe true false false = true ∧ entziehenBisBefolgung .nachschulungProbe false true false = true ∧
+    entziehenBisBefolgung .nachschulungProbe false false false = false ∧ entziehenBisBefolgung .nachschulungProbe false true true = false ∧
+    entziehenBisBefolgung (.aufforderung false) true false false = false ∧ entziehenBisBefolgung (.aufforderung true) true false false = true ∧
+    entziehenBisBefolgung (.aufforderung true) false true false = false ∧ entziehenBisBefolgung (.stufe .B) true false false = true ∧
+    entziehenBisBefolgung (.stufe .B) false true false = true ∧ entziehenBisBefolgung (.stufe .B) false false false = false := by
   decide
 
 /-- Abs 3 Schlussteil Satz 7 (nach Satz 6): Entzogen wird die Klasse der Stufe; trifft das B, gehen die schweren Klassen mit.

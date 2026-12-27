@@ -660,11 +660,13 @@ theorem wirkt_fuehrerschein_papiere (a antrag t : Datum) (ov : Grundlagen.Wertun
   exact ⟨rfl, rfl, rfl, rfl⟩
 
 /-- Internationaler Führerschein nach dem Wiener Übereinkommen, ausgestellt am 1. September 2026: Die Tabelle nennt die Jahre der Fachfunktion; am dritten
-    Jahrestag ist die Gültigkeit dort `offen`, am Tag danach vorbei (§ 33 Abs 1 FSG). -/
+    Jahrestag ist die Gültigkeit dort `offen`, am Tag danach vorbei (§ 33 Abs 1 FSG). Ein vor dem 1. September 2026 ausgestellter galt nach altem Recht nur ein Jahr;
+    ob er seither wieder gilt, ist `offen`. -/
 theorem wirkt_internationaler_fuehrerschein :
     dauer .internationalFuehrerschein = .jahre (FSG.AndereDokumente32.gueltigJahre .wien) ∧
     FSG.AndereDokumente32.internationalGueltig .wien ⟨2026, 9, 1⟩ ((dauer .internationalFuehrerschein).ab ⟨2026, 9, 1⟩) = .offen ∧
-    FSG.AndereDokumente32.internationalGueltig .wien ⟨2026, 9, 1⟩ (((dauer .internationalFuehrerschein).ab ⟨2026, 9, 1⟩).plusTage 1) = .nein := by
+    FSG.AndereDokumente32.internationalGueltig .wien ⟨2026, 9, 1⟩ (((dauer .internationalFuehrerschein).ab ⟨2026, 9, 1⟩).plusTage 1) = .nein ∧
+    FSG.AndereDokumente32.internationalGueltig .wien ⟨2025, 1, 1⟩ ⟨2026, 8, 1⟩ = .nein ∧ FSG.AndereDokumente32.internationalGueltig .wien ⟨2025, 1, 1⟩ ⟨2026, 10, 1⟩ = .offen := by
   decide +kernel
 
 /-- Ausländischer Führerschein, Ablauf von Führerschein und Lenkberechtigung, Heeresführerschein: Die Fachfunktionen rechnen mit der Dauer der Tabelle. -/
