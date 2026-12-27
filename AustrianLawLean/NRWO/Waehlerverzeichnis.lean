@@ -268,12 +268,16 @@ example : ausEvidenzZuErfassen ⟨10, 19⟩ true 19 = some true ∧ ausEvidenzZu
 
 /-! ## Einsicht, Änderungen, Nachträge, Richtigstellung (§§ 25 Abs 3 bis 5, 27 Abs 3, 31 Abs 1) -/
 
-/-- § 25 Abs 3: „Innerhalb des Einsichtszeitraums kann jedermann“ Einsicht nehmen; die Abfrage im Internet setzt dazu die
-    Identifizierung mit qualifizierter elektronischer Signatur voraus. `none` für Stichtage vor 2024.
+/-- § 25 Abs 3: „Innerhalb des Einsichtszeitraums kann jedermann“ Einsicht nehmen; im Internet nur prüfen, ob er selbst
+    eingetragen ist, nach Identifizierung mit qualifizierter elektronischer Signatur. An Samstagen, Sonntagen und
+    Feiertagen (`frei`) kann die Einsicht am Amt unterbleiben (Abs 2): `none`. `none` auch für Stichtage vor 2024.
     @key 10001199/p25/abs3 -/
-def einsichtZulaessig (stichtag : Nat) (z : Zeitraum) (tag : Nat) (imInternet signatur : Bool) : Option Bool :=
+def einsichtZulaessig (stichtag : Nat) (z : Zeitraum) (tag : Nat) (frei imInternet signatur eigeneEintragung : Bool) :
+    Option Bool :=
   if stichtag < inkrafttreten then none
-  else some (z.beginn ≤ tag && tag ≤ z.ende && (!imInternet || signatur))
+  else if !(z.beginn ≤ tag && tag ≤ z.ende) then some false
+  else if imInternet then some (signatur && eigeneEintragung)
+  else if frei then none else some true
 
 /-- Wodurch ein Wählerverzeichnis geändert werden soll. -/
 inductive Aenderungsgrund where
@@ -293,7 +297,7 @@ def aenderungZulaessig (stichtag beginn tag : Nat) (grund : Aenderungsgrund) : O
   else some (grund != .sonstiger)
 
 /-- § 25 Abs 5: Wahlbeobachtern ist „auch nach Ende des Einsichtszeitraumes zu den Amtsstunden“ Einsicht zu gewähren.
-    `none`: bis zum Ende des Zeitraums gilt Abs 3; außerhalb der Amtsstunden gibt Abs 5 keinen Anspruch.
+    `none`: bis zum Ende des Zeitraums sagt Abs 5 nichts Eigenes; danach `false` außerhalb der Amtsstunden.
     @key 10001199/p25/abs5 -/
 def wahlbeobachterEinsicht (stichtag : Nat) (z : Zeitraum) (tag : Nat) (amtsstunden : Bool) : Option Bool :=
   if stichtag < inkrafttreten || tag ≤ z.ende then none else some amtsstunden
@@ -320,10 +324,12 @@ def richtigstellung (erforderlich rechtskraeftig neueAufnahme elektronisch : Boo
   let d := erforderlich && rechtskraeftig
   ⟨d, d && neueAufnahme && !elektronisch⟩
 
-example : einsichtZulaessig inkrafttreten ⟨10, 19⟩ 19 false false = some true ∧
-    einsichtZulaessig inkrafttreten ⟨10, 19⟩ 20 false false = some false ∧
-    einsichtZulaessig inkrafttreten ⟨10, 19⟩ 15 true false = some false ∧
-    einsichtZulaessig 0 ⟨10, 19⟩ 15 false false = none ∧
+example : einsichtZulaessig inkrafttreten ⟨10, 19⟩ 19 false false false false = some true ∧
+    einsichtZulaessig inkrafttreten ⟨10, 19⟩ 20 false false false false = some false ∧
+    einsichtZulaessig inkrafttreten ⟨10, 19⟩ 15 true false false false = none ∧
+    einsichtZulaessig inkrafttreten ⟨10, 19⟩ 15 true true true true = some true ∧
+    einsichtZulaessig inkrafttreten ⟨10, 19⟩ 15 false true true false = some false ∧
+    einsichtZulaessig 0 ⟨10, 19⟩ 15 false false false false = none ∧
     aenderungZulaessig inkrafttreten 10 10 .sonstiger = some false ∧
     aenderungZulaessig inkrafttreten 10 10 .formgebrechen = some true ∧
     aenderungZulaessig inkrafttreten 10 9 .sonstiger = none ∧
@@ -336,16 +342,20 @@ example : einsichtZulaessig inkrafttreten ⟨10, 19⟩ 19 false false = some tru
 
 /-! ## Fristenlauf (§ 123) -/
 
-/-- § 123 Abs 1 und 2: Das Ende der Beschwerdefrist rückt nicht vom Sonntag auf den Montag, und gezählt wird das Einlangen
-    (der Postlauf läuft in der Frist). Zustellung Freitag, 16. August 2024: Das Ende ist Sonntag, der 18.; ein am Montag
-    einlangendes Schreiben ist verspätet, auch wenn es früher abgesendet wurde.
+/-- § 123 Abs 1 und 2: Das Ende der Beschwerdefrist rückt nicht vom Sonntag, Samstag oder Karfreitag weiter, und gezählt
+    wird das Einlangen (der Postlauf läuft in der Frist). Zustellung Freitag, 16. August 2024 (Ende Sonntag), Donnerstag,
+    15. August (Ende Samstag), und Mittwoch, 27. März (Ende Karfreitag): am Tag danach ist es zu spät.
     @key 10001199/p123/abs1/satz1
     @key 10001199/p123/abs1/satz2
     @key 10001199/p123/abs2 -/
 theorem sonntag_hindert_nicht :
     AVG.Fristen.tagNr 2024 8 18 = AVG.Fristen.tagNr 2024 8 16 + 2 ∧
     beschwerdeZulaessig true true (AVG.Fristen.tagNr 2024 8 16) (AVG.Fristen.tagNr 2024 8 18) = true ∧
-    beschwerdeZulaessig true true (AVG.Fristen.tagNr 2024 8 16) (AVG.Fristen.tagNr 2024 8 19) = false := by decide
+    beschwerdeZulaessig true true (AVG.Fristen.tagNr 2024 8 16) (AVG.Fristen.tagNr 2024 8 19) = false ∧
+    beschwerdeZulaessig true true (AVG.Fristen.tagNr 2024 8 15) (AVG.Fristen.tagNr 2024 8 17) = true ∧
+    beschwerdeZulaessig true true (AVG.Fristen.tagNr 2024 8 15) (AVG.Fristen.tagNr 2024 8 19) = false ∧
+    beschwerdeZulaessig true true (AVG.Fristen.tagNr 2024 3 27) (AVG.Fristen.tagNr 2024 3 29) = true ∧
+    beschwerdeZulaessig true true (AVG.Fristen.tagNr 2024 3 27) (AVG.Fristen.tagNr 2024 3 30) = false := by decide
 
 /-! ## Berichte und Teilnahme (§§ 35 bis 37) -/
 
