@@ -196,7 +196,7 @@ theorem vorlage_grenze :
 
 /-- § 10 Abs 2: Das Verwaltungsgericht entscheidet „spätestens bis zum 15. November“ des Jahres, in dem das Verfahren nach § 5
     Abs 1 begonnen wurde; fällt der 15. November auf einen Samstag oder Sonntag, endet die Frist „am letzten Freitag vor dem
-    15. November“, also am 14. bzw. 13. Wochentag nach `Datum.wochentag` (0 Montag bis 6 Sonntag, Tageszählung ab 2000). -/
+    15. November“, also am 14. bzw. 13. Wochentag nach `Datum.wochentag` (0 Montag bis 6 Sonntag, `Grundlagen.Datum`). -/
 def entscheidungsfristEnde (jahr : Nat) : Datum :=
   if Datum.wochentag ⟨jahr, 11, 15⟩ = 5 then ⟨jahr, 11, 14⟩
   else if Datum.wochentag ⟨jahr, 11, 15⟩ = 6 then ⟨jahr, 11, 13⟩

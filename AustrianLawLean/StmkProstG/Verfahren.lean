@@ -268,7 +268,7 @@ example : zutrittZuUntersagen ⟨2000, 1, 1⟩ ⟨2026, 1, 1⟩ true = some true
 
 /-- § 16 Abs 3: Anzeige des Fortbetriebs einer alten Genehmigung binnen sechs Monaten nach dem Inkrafttreten (1. März 1998);
 sonst geht die Genehmigung verloren. Die Frist endet am Dienstag, 1. September 1998; verglichen wird mit dem Kalenderdatum,
-weil die Tageszählung der Fristbausteine erst ab 2000 trägt. `none`: Anzeige vor dem Inkrafttreten. -/
+weil die Fristbausteine die freien Tage vor 2000 nicht belegen. `none`: Anzeige vor dem Inkrafttreten. -/
 def fortbetriebRechtzeitig (anzeige : Datum) : Option Wertung :=
   if zeitfolge ⟨1998, 3, 1⟩ anzeige then
     some (if Datum.le anzeige ⟨1998, 9, 1⟩ then .ja else .nein)

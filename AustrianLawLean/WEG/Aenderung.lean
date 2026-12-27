@@ -1237,7 +1237,7 @@ theorem widerspruchsfrist_ueber_freie_tage :
     fiktion (.ladestation true) { zugang := ⟨2027, 1, 26⟩, beschreibungKlar := .ja } none ⟨2027, 3, 31⟩ = .zustimmungFingiert := by
   decide +kernel
 
-/-- Grenze der Tageszählung: Zugang vor dem Jahr 2000 ist offen. -/
+/-- Grenze der Rechnung: Zugang vor dem Jahr 2000 ist offen. -/
 example : fiktion (.ladestation true) { zugang := ⟨1999, 12, 31⟩, beschreibungKlar := .ja } none ⟨2027, 1, 1⟩
     = .widerspruchsfristOffen := by decide +kernel
 

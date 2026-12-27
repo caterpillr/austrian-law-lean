@@ -37,7 +37,7 @@ RIS Justiz und VwGH, Abfrage zur Norm „AlVG 1977“ mit dem Suchwort ‚BGBl. 
 * **Ausgleichsfonds (`ausgleichsfonds_beispiele`):** Für 1992 100 vH des Gesamtaufwands für Karenzurlaubsgeld ab dem 309. Kalendertag, höchstens bis zum zweiten (bei Teilzeit dritten) Lebensjahr, beidseitig.
 * **Personalvertretungsrecht und Dienstordnung (`personalvertretung_beispiele`, `status_beispiele`):** Bis 30. Juni 1993; ohne Dienstordnung dann Vertragsbedienstete des Bundes ab 1. Juli 1993.
 
-**Annahmen:** (1) Die Regeln gelten für das Jahr 1992 und danach nur als Stichtagsregeln; sie haben heute keine laufenden Anwendungsfälle. (2) Beträge werden nicht gerechnet. (3) Das Alter des Kindes wird über Geburtstag und Bezugstag verglichen; die Tageszählung des Datumsmoduls beginnt erst im Jahr 2000, deshalb wird hier nur Jahr, Monat und Tag verglichen.
+**Annahmen:** (1) Die Regeln gelten für das Jahr 1992 und danach nur als Stichtagsregeln; sie haben heute keine laufenden Anwendungsfälle. (2) Beträge werden nicht gerechnet. (3) Das Alter des Kindes wird über Geburtstag und Bezugstag verglichen; dafür genügt der Vergleich von Jahr, Monat und Tag.
 
 ## Mutationstest
 

@@ -289,7 +289,7 @@ nicht modelliert. (2) Die Vignettenpreise aus § 12 Abs 2 gelten für 2024; die 
 kundgemacht (Stand 5. Dezember 2026); die Preise der Jahresvignette 2027 sind daher offen. (3) Beträge in Cent. (4) Ein Kraftfahrzeug mit drei
 Rädern gilt nach § 10 Abs 3 als einspurig (auch wenn es mehr als 3,5 Tonnen wiegt). (5) Der erste und der letzte Gültigkeitstag
 einer Vignette liegen in dieser Reihenfolge (`erster ≤ letzterTag`); die Sätze zu `LesartAb` setzen das als Annahme `h`
-voraus. Für jede Vignette, deren erster Gültigkeitstag ein gültiges Datum ab dem Jahr 2000 ist, ist sie bewiesen
+voraus. Für jede Vignette, deren erster Gültigkeitstag ein gültiges Datum ab dem Jahr 1600 ist, ist sie bewiesen
 (`erster_le_letzter`); `lesarten_weichen_ab_gdw_gueltig` und `wortlaut_strenger_gueltig` kommen ohne sie aus.
 
 ## Nicht modelliert
@@ -692,8 +692,8 @@ theorem gilt_am_ersten_tag (v : Vignette) (h : v.erster.toTag ≤ v.letzterTag) 
 
 /-! ## An wie vielen Tagen jede Vignette berechtigt (§ 11 Abs 1)
 
-Die meisten Sätze dieses Abschnitts setzen einen gültigen ersten Gültigkeitstag ab dem Jahr 2000 voraus (Annahmen `hd`
-und `h2000`; die Tageszählung `Grundlagen.Datum.toTag` beginnt am 1. Jänner 2000), die Sätze zur Jahresvignette ein
+Die meisten Sätze dieses Abschnitts setzen einen gültigen ersten Gültigkeitstag ab dem Jahr 1600 voraus (Annahmen `hd`
+und `h1600`; die Sätze verlangen diese Schranke), die Sätze zur Jahresvignette ein
 Kalenderjahr ab 2001. Sie beweisen die Annahme `erster ≤ letzterTag` der Sätze zu `LesartAb` allgemein
 (`erster_le_letzter`) und zählen die Kalendertage, an denen eine Vignette zur Benützung berechtigt (`Vignette.tage`).
 Bei der Jahresvignette ist das nicht ihre „Gültigkeitsdauer“ im Sinn von § 11 Abs 5 Satz 2 (`NOR40272738`: „Gültigkeitsdauer (Abs. 1
@@ -711,14 +711,14 @@ def Vignette.tage (v : Vignette) : Nat := v.letzterTag + 1 - v.erster.toTag
     `lesarten_gleich_sonst`, `wortlaut_strenger`, `bruecke_zwei_preise` und `gilt_am_ersten_tag`; sie folgt aus
     § 11 Abs 1, wie das Modell ihn umsetzt (`Vignette.letzterTag`). Bei der Zweimonatsvignette trägt es
     `Grundlagen.Datum.monate_laenge` (zwei Monate sind mindestens 59 Tage). -/
-theorem erster_le_letzter (v : Vignette) (hd : v.erster.gueltig = true) (h2000 : 2000 ≤ v.erster.jahr) :
+theorem erster_le_letzter (v : Vignette) (hd : v.erster.gueltig = true) (h1600 : 1600 ≤ v.erster.jahr) :
     v.erster.toTag ≤ v.letzterTag := by
   obtain ⟨typ, d⟩ := v
-  simp only at hd h2000
+  simp only at hd h1600
   cases typ with
   | jahres =>
     have hl := Grundlagen.Datum.tageImJahr_le d hd
-    have h1 := Grundlagen.Datum.tageVorJahr_succ d.jahr h2000
+    have h1 := Grundlagen.Datum.tageVorJahr_succ d.jahr h1600
     have h2 := Grundlagen.Datum.tageVorJahr_succ (d.jahr + 1) (by omega)
     have hm : Grundlagen.Datum.tageVorMonat (d.jahr + 2) 1 = 0 := by simp [Grundlagen.Datum.tageVorMonat]
     have e1 : 365 ≤ (if Grundlagen.Datum.schaltjahr d.jahr then 366 else 365) := by split <;> omega
@@ -729,7 +729,7 @@ theorem erster_le_letzter (v : Vignette) (hd : v.erster.gueltig = true) (h2000 :
     show (_ : Nat) ≤ _
     omega
   | zweimonats =>
-    have h := Grundlagen.Datum.monate_laenge d 2 hd h2000
+    have h := Grundlagen.Datum.monate_laenge d 2 hd h1600
     simp only [Vignette.letzterTag, Datum.toTag, plusMonate]
     have : Grundlagen.Datum.monateUntergrenze 2 = 59 := by decide
     dsimp only [Tag] at *
@@ -782,10 +782,10 @@ example : ({ typ := .zehntages, erster := ⟨2026, 12, 1⟩ } : Vignette).tage =
     erreicht (`tage_zweimonats_grenzen`). Dass der Tag mit demselben Tagesdatum selbst noch gilt, steht im Wortlaut
     („mit Ablauf jenes Tages“); dass der erste Gültigkeitstag ganz mitzählt, ist die Annahme von `gueltigAm` (wann eine
     gekaufte digitale Vignette wirksam wird, ist nicht modelliert, siehe Dateikopf). -/
-theorem tage_zweimonats (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+theorem tage_zweimonats (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     60 ≤ ({ typ := .zweimonats, erster := d } : Vignette).tage ∧
     ({ typ := .zweimonats, erster := d } : Vignette).tage ≤ 63 := by
-  have h := Grundlagen.Datum.monate_laenge d 2 hd h2000
+  have h := Grundlagen.Datum.monate_laenge d 2 hd h1600
   have hu : Grundlagen.Datum.monateUntergrenze 2 = 59 := by decide
   have ho : Grundlagen.Datum.monateObergrenze 2 = 62 := by decide
   simp only [Vignette.tage, Vignette.letzterTag, Datum.toTag, plusMonate]
@@ -815,11 +815,11 @@ example : 60 ≤ ({ typ := .zweimonats, erster := ⟨2026, 10, 1⟩ } : Vignette
 /-- **Ein späterer Beginn ergibt nie ein früheres Ende der Zweimonatsvignette** (für gültige erste Gültigkeitstage ab
     2000, `Grundlagen.Datum.plusMonate_mono`), aber wegen Satz 4 (fehlt der Tag im zweiten Monat, endet sie mit dem
     Monatsletzten) nicht immer ein späteres: siehe `zweimonats_gleiches_ende`. -/
-theorem zweimonats_ende_monoton (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (h2000 : 2000 ≤ a.jahr)
+theorem zweimonats_ende_monoton (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (h1600 : 1600 ≤ a.jahr)
     (hle : Grundlagen.Datum.le a b = true) :
     ({ typ := .zweimonats, erster := a } : Vignette).letzterTag ≤
       ({ typ := .zweimonats, erster := b } : Vignette).letzterTag :=
-  Grundlagen.Datum.plusMonate_mono a b 2 ha hb h2000 hle
+  Grundlagen.Datum.plusMonate_mono a b 2 ha hb h1600 hle
 
 /-- **Befund: Wer die Zweimonatsvignette am 29., 30. oder 31. Dezember 2026 beginnen lässt, hat dasselbe Ende**, den
     28. Februar 2027 (Satz 4: der 29., 30. und 31. fehlen im Februar 2027), und damit 62, 61 oder 60 Tage. Wer am
@@ -894,19 +894,19 @@ example : (jahresvignette 2100).tage = 427 := by
 
 /-- **Befund: Die Lesarten der Formel „ab dem 1. Dezember 2026“ weichen genau bei den Vignetten ab, die vor dem 1.
     Dezember 2026 beginnen und an diesem Tag oder später noch gelten**, für jede Zehntages-, Zweimonats- oder
-    Jahresvignette mit gültigem ersten Gültigkeitstag ab 2000, ohne die Annahme `h` von `lesarten_weichen_ab_gdw`
+    Jahresvignette mit gültigem ersten Gültigkeitstag ab 1600, ohne die Annahme `h` von `lesarten_weichen_ab_gdw`
     (sie folgt aus `erster_le_letzter`). -/
 theorem lesarten_weichen_ab_gdw_gueltig (v : Vignette) (hn : v.typ ≠ .eintages) (hd : v.erster.gueltig = true)
-    (h2000 : 2000 ≤ v.erster.jahr) :
+    (h1600 : 1600 ≤ v.erster.jahr) :
     v.klebevignetteZulaessig .beginn ≠ v.klebevignetteZulaessig .wortlaut ↔
       (v.erster.toTag < tagNr 2026 12 1 ∧ tagNr 2026 12 1 ≤ v.letzterTag) :=
-  lesarten_weichen_ab_gdw v hn (erster_le_letzter v hd h2000)
+  lesarten_weichen_ab_gdw v hn (erster_le_letzter v hd h1600)
 
-/-- **Befund: Der Wortlaut ist für jede Vignette mit gültigem ersten Gültigkeitstag ab 2000 strenger** als die
+/-- **Befund: Der Wortlaut ist für jede Vignette mit gültigem ersten Gültigkeitstag ab 1600 strenger** als die
     Beginn-Lesart (`wortlaut_strenger` ohne die Annahme `h`). -/
-theorem wortlaut_strenger_gueltig (v : Vignette) (hd : v.erster.gueltig = true) (h2000 : 2000 ≤ v.erster.jahr)
+theorem wortlaut_strenger_gueltig (v : Vignette) (hd : v.erster.gueltig = true) (h1600 : 1600 ≤ v.erster.jahr)
     (hz : v.klebevignetteZulaessig .wortlaut = true) : v.klebevignetteZulaessig .beginn = true :=
-  wortlaut_strenger v (erster_le_letzter v hd h2000) hz
+  wortlaut_strenger v (erster_le_letzter v hd h1600) hz
 
 /-- Beispiele zu `lesarten_weichen_ab_gdw_gueltig` und `wortlaut_strenger_gueltig`: Die Zweimonatsvignette ab
     15. November 2026 fällt unter den Unterschied (Beginn-Lesart Klebevignette zulässig, Wortlaut nicht), die ab

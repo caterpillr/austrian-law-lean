@@ -185,15 +185,15 @@ theorem fristlage_beginn (l : Lage833) : l.fristlage.beginnDatum = l.abschluss :
   simp [Lage833.fristlage, Fristlage.beginnDatum]
 
 /-- **Befund:** Bis zum 14. Tag nach dem Abschluss läuft die Frist in beiden Lesarten, gleich welche Unterlagen fehlen.
-    Für jeden Vertrag unter dem TNG 2011 mit gültigem Abschlussdatum ab 2000, außer gleichzeitig angebotenen
+    Für jeden Vertrag unter dem TNG 2011 mit gültigem Abschlussdatum ab 1600, außer gleichzeitig angebotenen
     Tauschsystemverträgen (§ 8 Abs 3). -/
 theorem ohneDokument_laeuft_bis_14 (art : Vertragsart) (l : Lage833) (tag : Nat)
     (h : fassung art l.abschluss = some .tng2011) (h3 : ¬ (art = .tauschsystem ∧ l.gleichzeitigAngeboten = true))
-    (hd : l.abschluss.gueltig = true) (h2000 : 2000 ≤ l.abschluss.jahr)
+    (hd : l.abschluss.gueltig = true) (h1600 : 1600 ≤ l.abschluss.jahr)
     (ht : tag ≤ l.abschluss.toTag + 14) :
     standOhneDokument art l tag = some .laeuft := by
   have hg := Fristlage.frist_grenzen l.fristlage (by rw [fristlage_beginn]; exact hd)
-    (by rw [fristlage_beginn]; exact h2000)
+    (by rw [fristlage_beginn]; exact h1600)
   have hb : l.fristlage.lage.beginn = l.abschluss.toTag := by
     simp [Fristlage.lage, fristlage_beginn]
   have hja : ∀ e, tag ≤ e → (verschobenesEnde .offen e).rechtzeitig tag = .ja := by
@@ -230,10 +230,10 @@ theorem ohneDokument_laeuft_bis_14 (art : Vertragsart) (l : Lage833) (tag : Nat)
 
 /-- **Befund (Lesart `abschluss`):** Die Frist endet in beiden Lesarten des § 9 spätestens 380 Tage nach dem Abschluss,
     vor jeder Verschiebung über freie Tage. -/
-theorem abschluss_hoechstens_380 (l : Lage833) (hd : l.abschluss.gueltig = true) (h2000 : 2000 ≤ l.abschluss.jahr) :
+theorem abschluss_hoechstens_380 (l : Lage833) (hd : l.abschluss.gueltig = true) (h1600 : 1600 ≤ l.abschluss.jahr) :
     endeKumulativ l.fristlage.lage ≤ l.abschluss.toTag + 380 ∧ endeGetrennt l.fristlage.lage ≤ l.abschluss.toTag + 380 := by
   have hg := Fristlage.frist_grenzen l.fristlage (by rw [fristlage_beginn]; exact hd)
-    (by rw [fristlage_beginn]; exact h2000)
+    (by rw [fristlage_beginn]; exact h1600)
   have hb : l.fristlage.lage.beginn = l.abschluss.toTag := by
     simp [Fristlage.lage, fristlage_beginn]
   omega
@@ -241,14 +241,14 @@ theorem abschluss_hoechstens_380 (l : Lage833) (hd : l.abschluss.gueltig = true)
 /-- **Rechnung nach dem Wortlaut von § 8 Abs 2 Z 2:** Wird das Dokument an einem späteren Tag `d` ausgehändigt und
     rechnet man § 9 ab `d`, endet die Frist in beiden Lesarten des § 9 frühestens 14 Tage nach `d`. Ob ein vorher
     erloschenes Recht wieder auflebt, ist offen (Gegenlesart im Kopf). -/
-theorem spaetere_aushaendigung_wortlaut (l : Lage833) (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr)
+theorem spaetere_aushaendigung_wortlaut (l : Lage833) (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr)
     (h : l.abschluss.toTag < d.toTag) :
     d.toTag + 14 ≤ endeKumulativ { l.fristlage with dokument := d }.lage ∧
     d.toTag + 14 ≤ endeGetrennt { l.fristlage with dokument := d }.lage := by
   have hbd : ({ l.fristlage with dokument := d } : Fristlage).beginnDatum = d := by
     simp [Lage833.fristlage, Fristlage.beginnDatum, h]
   have hg := Fristlage.frist_grenzen { l.fristlage with dokument := d } (by rw [hbd]; exact hd)
-    (by rw [hbd]; exact h2000)
+    (by rw [hbd]; exact h1600)
   have hb : ({ l.fristlage with dokument := d } : Fristlage).lage.beginn = d.toTag := by
     simp [Fristlage.lage, hbd]
   omega

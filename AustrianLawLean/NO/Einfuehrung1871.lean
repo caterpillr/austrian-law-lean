@@ -64,7 +64,7 @@ Keine.
 
 ## Nicht modelliert
 
-* @nicht-modelliert art1@NOR40015640/t1: Inkrafttreten 1871 (drei Monate nach Kundmachung, Art. VI sofort); das Datum der Kundmachung ist nicht gelesen, und die Tageszählung des Projekts beginnt erst 2000.
+* @nicht-modelliert art1@NOR40015640/t1: Inkrafttreten 1871 (drei Monate nach Kundmachung, Art. VI sofort); das Datum der Kundmachung ist nicht gelesen, und das Modul rechnet keine Tageszahl.
 * @nicht-modelliert art2/abs1: Aufhebung der Notariatsordnungen von 1855 und 1858 und des dalmatinischen Regolamento; historisch, keine heutige Rechtsfolge gerechnet.
 * @nicht-modelliert art2/abs2/satz1: Fortgeltung der Kautionsbestimmungen in Dalmatien; historisch gegenstandslos gewordenes Gebiet, keine heutige Bedeutung behauptet.
 * @nicht-modelliert art2/abs2/satz2: Fortsetzung von Satz 1 (Verweis auf § 22 der Stammfassung).

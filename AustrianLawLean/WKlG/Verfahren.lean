@@ -195,7 +195,7 @@ def einwendungsfristEnde (baubeginn : Datum) : Datum := plusMonate baubeginn 3
 /-- Geltungsbeginn der modellierten Fassung des § 8 (`LWI40016493`). -/
 def geltungsbeginn : Datum := ⟨2023, 12, 14⟩
 
-/-- Ist die Frist für dieses Datum der Vorlage modelliert, und ist der Vergleichstag von der Tageszählung (ab 2000) erfasst? -/
+/-- Ist die Frist für dieses Datum der Vorlage modelliert, und ist der Vergleichstag vom Modell (ab 2000) erfasst? -/
 def modelliert (vorlage tag : Datum) : Bool := !lt vorlage geltungsbeginn && decide (2000 ≤ tag.jahr)
 
 /-- § 8 Abs 6: Ist die Zustellung des Untersagungsbescheids noch rechtzeitig (drei Monate ab Vorlage, auf den nächsten Werktag gerückt)? `ja` und `nein`, wenn § 33 Abs 2 AVG
@@ -238,7 +238,7 @@ theorem einwendung_grenzen :
 theorem einwendungsfrist_nicht_frueher (vorlage baubeginn : Datum) (hv : vorlage.gueltig = true)
     (hb : baubeginn.gueltig = true) (h2000 : 2000 ≤ vorlage.jahr) (h : le vorlage baubeginn = true) :
     toTag (untersagungsfristEnde vorlage) ≤ toTag (einwendungsfristEnde baubeginn) :=
-  Grundlagen.Datum.plusMonate_mono vorlage baubeginn 3 hv hb h2000 h
+  Grundlagen.Datum.plusMonate_mono vorlage baubeginn 3 hv hb (Datum.ab1600 h2000) h
 
 /-- Beispiel dazu: Vorlage 15. 3. 2027, Baubeginn 1. 4. 2027; die Behörde kann bis 15. 6. 2027 untersagen, die Nachbarn
     können bis 1. 7. 2027 einwenden. -/

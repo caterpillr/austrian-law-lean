@@ -74,7 +74,7 @@ Rechtsprechungssatz im Sinn von AGENTS.md (Satz, der über den Gesetzestext hina
 
 **Annahmen:** (1) Der Beginn der Frist (Einlangen der Beschwerde) ist Eingabe. (2) Die Verschiebung nach § 33 Abs 2 AVG gilt für die
 Frist der Behörde (Analogie, siehe oben). (3) Widerspruch zum Gesetz und widersprechender Ermessensakt sind Wertungen (unbestimmte
-Rechtsbegriffe); der Wert ist Eingabe, Voreinstellung gibt es nicht. (4) Die Tage zählen als Tageszahlen ab dem 1. 1. 2000
+Rechtsbegriffe); der Wert ist Eingabe, Voreinstellung gibt es nicht. (4) Die Tage zählen als Tageszahlen (`AVG.Fristen.Tag`)
 (`AustrianLawLean.AVG.Fristen.Tag`), der Kalender der Feiertage ist Eingabe.
 
 ## Mutationstest

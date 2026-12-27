@@ -8,7 +8,8 @@ Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das
 ABGB, `NOR12018627`, mit Art 5 EuFrÜb, `NOR12010626`). Ob eine Frist materiell ist und ob sie eine Handlung verlangt,
 entscheidet das Modul, das den Baustein verwendet.
 
-**Vor dem Jahr 2000** beginnt die Tageszählung (`Datum.toTag`) noch nicht, das Modell kennt dort keinen Wochentag. Eine
+**Vor dem Jahr 2000** sind die freien Tage nicht belegt (andere Feiertagsregeln, Samstag erst später frei); `Datum.toTag`
+rechnet zwar ab 1600, die Verschiebung dieser Zeit ist aber nicht modelliert. Eine
 Verschiebung reicht höchstens vier Tage: Die längsten Folgen freier Tage sind Karfreitag bis Ostermontag, der 25. Dezember an
 einem Donnerstag mit dem 26. Dezember und dem Wochenende, und Christi Himmelfahrt am 30. April mit dem 1. Mai und dem
 Wochenende. Eine Rechnung über alle Tage der Jahre 2000 bis 2399 (Kalender des ARG) hat als größten Wert vier Tage

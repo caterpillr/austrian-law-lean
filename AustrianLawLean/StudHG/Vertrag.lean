@@ -224,8 +224,8 @@ theorem kuendigungsende_gleich_im_monat (k k' : Datum) (hj : k.jahr = k'.jahr) (
   unfold kuendigungsende
   rw [hj, hm]
 
-/-- **Satz (§ 12 Abs 3 Satz 1):** Von der Kündigung bis zum Ende vergehen mindestens 28 und höchstens 61 Tage (Jahre ab 2000). -/
-theorem kuendigungsende_dauer (k : Datum) (hk : k.gueltig = true) (h2000 : 2000 ≤ k.jahr) :
+/-- **Satz (§ 12 Abs 3 Satz 1):** Von der Kündigung bis zum Ende vergehen mindestens 28 und höchstens 61 Tage (Jahre ab 1600). -/
+theorem kuendigungsende_dauer (k : Datum) (hk : k.gueltig = true) (h1600 : 1600 ≤ k.jahr) :
     toTag k + 28 ≤ toTag (kuendigungsende k) ∧ toTag (kuendigungsende k) ≤ toTag k + 61 := by
   have hk' := hk
   simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hk'
@@ -240,7 +240,7 @@ theorem kuendigungsende_dauer (k : Datum) (hk : k.gueltig = true) (h2000 : 2000 
     omega
   · simp only [hm, ↓reduceIte]
     have hm' : k.monat = 12 := by omega
-    have hs := tageVorJahr_succ k.jahr h2000
+    have hs := tageVorJahr_succ k.jahr h1600
     have hz := tageVorMonat_dezember k.jahr
     have h0 : tageVorMonat (k.jahr + 1) 1 = 0 := by simp [tageVorMonat]
     simp only [toTag, h0, hm']

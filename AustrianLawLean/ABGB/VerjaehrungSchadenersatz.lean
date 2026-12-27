@@ -86,7 +86,7 @@ wurden im RIS selbst gelesen.
   Klagefrist nie später als 30 Jahre nach der schädigenden Handlung, auch wenn die Kenntnis erst spät
   eintritt (`hoechstfrist_beispiel`: Kenntnis 2045, Handlung 2005, Ende 2035).
 * **Spätere Kenntnis endet die Frist nie früher (`spaetere_kenntnis_nie_frueher`):** Bei gleicher Handlung und gleichem Hindernis, ohne
-  Vorsatzstraftat und mit Kenntnis ab 2000.
+  Vorsatzstraftat und mit Kenntnis ab 1600.
 * **Keine kurze Frist bei Vorsatzstraftat (`vorsatzstraftat_ohne_kurze_frist`):** Bei Schaden aus einer nur
   vorsätzlich begehbaren Straftat mit mehr als einjähriger Strafdrohung gibt es nur die 30 Jahre.
 * **Neu seit 2020, auch für Altfälle (`satz2_beginn_nicht_vor_18`, `satz2_altfall`):** Für diese Taten beginnt
@@ -103,7 +103,7 @@ wurden im RIS selbst gelesen.
   (`erkundigung_nie_spaeter`):** Die Frist beginnt nicht vor dem Eintritt des Schadens (RS0083144); die
   Erkundigungsobliegenheit zieht den Zeitpunkt nur vor, nie nach hinten.
 
-**Annahmen:** (1) Die Daten liegen ab dem Jahr 2000 (Tageszählung `Grundlagen.Datum`). (2) Ob die
+**Annahmen:** (1) Die Daten liegen ab dem Jahr 1600 (Tageszählung `Grundlagen.Datum`). (2) Ob die
 Erkundigung „ohne nennenswerte Mühe“ möglich war, gibt der Aufrufer vor (`beiErkundigung`). (3) Nach
 Anerkenntnis und Klage siehe `ABGB.Verjaehrung` und `ABGB.VerjaehrungHemmung`. `rechtzeitig` rechnet nur bis zum rechnerischen Ende;
 `klageRechtzeitig` verschiebt es an einem freien Tag (§ 903 Satz 3 ABGB, auch für Verjährungsfristen: RS0017550; Art 5 EuFrÜb,
@@ -351,10 +351,10 @@ theorem ende_hoechstens_dreissig_jahre (f : Fall) (hw : f.hindernis = .keines)
   | some k =>
       exact ⟨min k (Verjaehrung.endeNach 30 f.handlung), by simp [mitAblaufhemmung, hw], Nat.min_le_right _ _⟩
 
-/-- Wer später Kenntnis hat, dessen drei Jahre enden nicht früher: Das Fristende nach `n` Jahren wächst mit dem Beginn (gültige Daten ab 2000,
+/-- Wer später Kenntnis hat, dessen drei Jahre enden nicht früher: Das Fristende nach `n` Jahren wächst mit dem Beginn (gültige Daten ab 1600,
     auch am 29. Februar). -/
-theorem endeNach_monoton (n : Nat) (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (ha2 : 2000 ≤ a.jahr)
-    (hb2 : 2000 ≤ b.jahr) (h : a.toTag ≤ b.toTag) : Verjaehrung.endeNach n a ≤ Verjaehrung.endeNach n b := by
+theorem endeNach_monoton (n : Nat) (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (ha2 : 1600 ≤ a.jahr)
+    (hb2 : 1600 ≤ b.jahr) (h : a.toTag ≤ b.toTag) : Verjaehrung.endeNach n a ≤ Verjaehrung.endeNach n b := by
   have hba : Grundlagen.Datum.lt b a = false := by
     cases hl : Grundlagen.Datum.lt b a with
     | false => rfl
@@ -396,8 +396,8 @@ theorem mitAblaufhemmung_monoton (h : Verjaehrung.Hindernis) (u v e e' : Tag) (h
     Vorsatzstraftat: Ist die Kenntnis im zweiten nicht früher als im ersten (oder noch gar nicht da), endet auch die Frist nicht früher. -/
 theorem spaetere_kenntnis_nie_frueher (f f' : Fall) (a : Datum) (e e' : Tag) (hh : f'.handlung = f.handlung)
     (hw : f'.hindernis = f.hindernis) (hv : f.vorsatzstraftat = false) (hv' : f'.vorsatzstraftat = false)
-    (hk : kenntnis f = some a) (ha : a.gueltig = true) (ha2 : 2000 ≤ a.jahr)
-    (hk' : ∀ b, kenntnis f' = some b → b.gueltig = true ∧ 2000 ≤ b.jahr ∧ a.toTag ≤ b.toTag)
+    (hk : kenntnis f = some a) (ha : a.gueltig = true) (ha2 : 1600 ≤ a.jahr)
+    (hk' : ∀ b, kenntnis f' = some b → b.gueltig = true ∧ 1600 ≤ b.jahr ∧ a.toTag ≤ b.toTag)
     (he : ende f = some e) (he' : ende f' = some e') : e ≤ e' := by
   have hg : grundEnde f = (min (Verjaehrung.endeNach 3 a) (Verjaehrung.endeNach 30 f.handlung),
       min (Verjaehrung.endeNach 3 a) (Verjaehrung.endeNach 30 f.handlung)) := by

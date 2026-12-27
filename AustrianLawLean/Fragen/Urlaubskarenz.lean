@@ -38,11 +38,11 @@ theorem frage_karenz_nicht_in_monaten :
     Ende der Verjährungsfrist für meinen Urlaub mehr als drei Tage auseinanderliegen?
     **Antwort:** Nein. Zwei ganze Monate Karenz (vom ersten Tag bis zum Vortag des Tages gleicher Benennung) sind 59 bis 62 Kalendertage, und
     zwei Monate verlängern die Frist in der Rechnung nach Monaten um 59 bis 62 Tage. Für jedes Ende des Urlaubsjahres und jeden Beginn der Karenz
-    (ab 2000) enden beide Rechnungen höchstens drei Tage auseinander, in beiden Richtungen; drei Tage kommen vor: Urlaubsjahr bis 31. 12. 2026,
+    (ab 1600) enden beide Rechnungen höchstens drei Tage auseinander, in beiden Richtungen; drei Tage kommen vor: Urlaubsjahr bis 31. 12. 2026,
     Karenz 1. 7. bis 31. 8. 2027: nach Monaten ist die Frist am 1. 3. 2029 rechnerisch abgelaufen, nach Tagen erst am 4. 3. 2029. Welche
     Rechnung gilt, ist nicht entschieden; ein freier letzter Tag kann das Ende bei einer Klage noch hinausschieben. -/
-theorem frage_zwei_monate_drei_tage (ende beginn : Datum) (he : ende.gueltig = true) (he2 : 2000 ≤ ende.jahr)
-    (hb : beginn.gueltig = true) (hb2 : 2000 ≤ beginn.jahr) :
+theorem frage_zwei_monate_drei_tage (ende beginn : Datum) (he : ende.gueltig = true) (he2 : 1600 ≤ ende.jahr)
+    (hb : beginn.gueltig = true) (hb2 : 1600 ≤ beginn.jahr) :
     (Datum.toTag (fristende ende (Karenzteil.ganzeMonate beginn 2).tage) ≤ Datum.toTag (ende.plusMonate (24 + 2)) + 3 ∧
       Datum.toTag (ende.plusMonate (24 + 2)) ≤ Datum.toTag (fristende ende (Karenzteil.ganzeMonate beginn 2).tage) + 3) ∧
     LAG.Urlaub.rechnerischAbgelaufen ⟨2026, 12, 31⟩ ⟨2029, 3, 1⟩ 2 = true ∧
@@ -62,7 +62,7 @@ theorem frage_zwei_monate_drei_tage (ende beginn : Datum) (he : ende.gueltig = t
     Ende der Frist um einen Tag hinaus. In ganzen Monaten nicht immer: Rechnet man dieselbe Karenz als zwei ganze Monate, verlängert sie je nach Ende des
     Urlaubsjahres um 59 bis 62 Tage; bei einem Urlaubsjahr bis 31. 12. 2026 um 59 (die Frist endet dann am 28. 2. 2029 statt am 3. 3. 2029). Hat der Betrieb nie auf die
     Verjährung hingewiesen, ist auch danach offen, ob der Urlaub verjährt ist. -/
-theorem frage_62_tage (ende : Datum) (he : ende.gueltig = true) (he2 : 2000 ≤ ende.jahr) :
+theorem frage_62_tage (ende : Datum) (he : ende.gueltig = true) (he2 : 1600 ≤ ende.jahr) :
     Datum.toTag (fristende ende 62) = Datum.toTag (ende.plusMonate 24) + 62 ∧
     Datum.toTag (ende.plusMonate 24) + 59 ≤ Datum.toTag (ende.plusMonate (24 + 2)) ∧
     Datum.toTag (ende.plusMonate (24 + 2)) ≤ Datum.toTag (ende.plusMonate 24) + 62 ∧

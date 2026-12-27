@@ -198,11 +198,11 @@ theorem ruecknahmetermin_karfreitag :
     ruecknahmeRechtzeitig ⟨2027, 3, 26⟩ ⟨2027, 3, 30⟩ = .offen ∧ ruecknahmeRechtzeitig ⟨2027, 3, 26⟩ ⟨2027, 3, 31⟩ = .nein ∧
     ruecknahmeRechtzeitig ⟨2027, 3, 26⟩ ⟨2027, 3, 27⟩ (Fristfunktion.handlung Regel.keine) = .nein := by decide +kernel
 
-/-- **Am Tag nach dem Datum ist die Sperre immer abgelaufen** (für jedes gültige Datum ab 2000 und jede Einlieferung): Das Ende der bedungenen Lagerzeit rückt nicht (Zeitablauf, Voreinstellung). Ein vereinbarter Rücknahmetermin mit demselben Datum rückt dagegen an einem freien Tag (`ruecknahmetermin_wochenende`): Am Tag nach dem Datum ist er dann noch nicht versäumt. Der Satz trennt die beiden Tatsachen. -/
-theorem sperre_am_folgetag_abgelaufen (einlieferung d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+/-- **Am Tag nach dem Datum ist die Sperre immer abgelaufen** (für jedes gültige Datum ab 1600 und jede Einlieferung): Das Ende der bedungenen Lagerzeit rückt nicht (Zeitablauf, Voreinstellung). Ein vereinbarter Rücknahmetermin mit demselben Datum rückt dagegen an einem freien Tag (`ruecknahmetermin_wochenende`): Am Tag nach dem Datum ist er dann noch nicht versäumt. Der Satz trennt die beiden Tatsachen. -/
+theorem sperre_am_folgetag_abgelaufen (einlieferung d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     sperreAbgelaufen einlieferung (some d) (Datum.folgetag d) = .ja := by
   simp only [sperreAbgelaufen, sperreEnde, Lagergeschaeft.zeitraumAbgelaufen, Lagergeschaeft.zeitraumEnde,
-    Fristfunktion.ende, Ende.rechtzeitig, Datum.toTag_folgetag d hd h2000]
+    Fristfunktion.ende, Ende.rechtzeitig, Datum.toTag_folgetag d hd h1600]
   have h : decide (Datum.toTag d + 1 ≤ Datum.toTag d) = false := by simp
   simp [h]
   rfl

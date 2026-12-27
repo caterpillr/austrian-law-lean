@@ -36,13 +36,13 @@ theorem frage_einreichfrist_365_tage :
     am 13. Juni 2030 überfällig?
     **Antwort:** Ja, im Modell. Die Löschung ist in einem Zeitraum von drei Monaten nach Ablauf von drei Jahren ab der Mitteilung vorzunehmen (§ 8 Abs 2
     AStG). Nach der Rechnung des Modells läuft das dritte Jahr am Dienstag, 12. März 2030 ab, der Zeitraum geht vom 13. März bis Mittwoch, 12. Juni 2030; beide Tage sind Werktage, die Antwort
-    hängt also nicht davon ab, ob ein Ende an einem freien Tag verschoben wird. Ab dem 13. Juni 2030 ist die Löschung überfällig. Allgemein ist die Löschung bei jeder gültigen Mitteilung ab 2000 im Modell (ohne Verschiebung über freie Tage; fällt ein Ende auf einen freien Tag, kann es nach einer
+    hängt also nicht davon ab, ob ein Ende an einem freien Tag verschoben wird. Ab dem 13. Juni 2030 ist die Löschung überfällig. Allgemein ist die Löschung bei jeder gültigen Mitteilung ab 1600 im Modell (ohne Verschiebung über freie Tage; fällt ein Ende auf einen freien Tag, kann es nach einer
     offenen Lesart später liegen) spätestens nach mehr als 1188 Tagen überfällig, wann genau, hängt vom Datum ab. Ob die Stelle früher löschen darf, sagt der Satz nicht. -/
 theorem frage_loeschung_spaetestens :
     Verfahren.loeschzeitraumEnde ⟨2027, 3, 12⟩ = ⟨2030, 6, 12⟩ ∧
     Verfahren.loeschlage ⟨2027, 3, 12⟩ ⟨2030, 6, 12⟩ = .imZeitraum ∧
     Verfahren.loeschlage ⟨2027, 3, 12⟩ ⟨2030, 6, 13⟩ = .ueberfaellig ∧
-    (∀ m : Datum, m.gueltig = true → 2000 ≤ m.jahr → ∀ h : Datum, Datum.toTag m + 1188 < Datum.toTag h →
+    (∀ m : Datum, m.gueltig = true → 1600 ≤ m.jahr → ∀ h : Datum, Datum.toTag m + 1188 < Datum.toTag h →
       Verfahren.loeschlage m h = .ueberfaellig) := by
   refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, fun m hm h2 h hh => ?_⟩
   exact (VerfahrenAllaussagen.loeschlage_sicher m h hm h2).2.2 hh

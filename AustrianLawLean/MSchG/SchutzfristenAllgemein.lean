@@ -35,11 +35,11 @@ die Suchen dazu stehen in `MSchG.Schutzfristen`, Issue #99).
 ## Befunde
 
 * **Beide Zählungen des Schutzendes stimmen für jeden Tag überein (`modul_gleich_tag`):** Für jede Entbindung
-  `b` und jeden Tag `k` (gültige Daten ab 2000) ist `geschuetztNachModulAm b k = geschuetztNachEntbindungAm b k`.
+  `b` und jeden Tag `k` (gültige Daten ab 1600) ist `geschuetztNachModulAm b k = geschuetztNachEntbindungAm b k`.
   Das trägt auch Monatsenden: Bei der Entbindung am 31. Oktober endet der Schutz am 28. Februar (29. im
   Schaltjahr: `modul_gleich_tag_schaltjahr`), nicht am 1. März (`modul_gleich_tag_beispiel`).
 * **Das Ende ist an der Tageszahl scharf (`schutz_gdw_tageszahl`):** Der Schutz besteht am Tag `k` genau dann,
-  wenn `toTag k ≤ toTag (plusMonate b 4)`; die Grenze ist also einschließlich. Gilt für gültige Daten ab 2000 und für Tage `k` nach der Entbindung (davor ist der Schutz nicht Gegenstand; ohne Dienstgeberkenntnis, Lesart des Fristendes: Issue #99).
+  wenn `toTag k ≤ toTag (plusMonate b 4)`; die Grenze ist also einschließlich. Gilt für gültige Daten ab 1600 und für Tage `k` nach der Entbindung (davor ist der Schutz nicht Gegenstand; ohne Dienstgeberkenntnis, Lesart des Fristendes: Issue #99).
 * **Kein Wiederaufleben, spätere Entbindung nicht früher (`schutz_endet_endgueltig`, `schutzende_mono`):** Wer
   an einem Tag nicht mehr geschützt ist, ist es an keinem späteren; für die spätere Entbindung
   liegt das Ende nicht früher: Ein Tag, an dem die frühere Entbindung noch geschützt ist, ist es auch für die
@@ -63,14 +63,14 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Datum (toTag plusMonate)
 open AustrianLawLean.MSchG
 
-/-- `Datum.lt` ist auf gültigen Daten ab 2000 die Ordnung der Tageszahlen. -/
+/-- `Datum.lt` ist auf gültigen Daten ab 1600 die Ordnung der Tageszahlen. -/
 theorem lt_iff_toTag (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true)
-    (ha2 : 2000 ≤ a.jahr) (hb2 : 2000 ≤ b.jahr) : Datum.lt a b = true ↔ toTag a < toTag b :=
+    (ha2 : 1600 ≤ a.jahr) (hb2 : 1600 ≤ b.jahr) : Datum.lt a b = true ↔ toTag a < toTag b :=
   ⟨Datum.toTag_lt a b ha hb ha2, Datum.lt_of_toTag_lt a b ha hb hb2⟩
 
-/-- `Datum.le` ist auf gültigen Daten ab 2000 die Ordnung der Tageszahlen (nicht größer). -/
+/-- `Datum.le` ist auf gültigen Daten ab 1600 die Ordnung der Tageszahlen (nicht größer). -/
 theorem le_iff_toTag (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true)
-    (ha2 : 2000 ≤ a.jahr) (hb2 : 2000 ≤ b.jahr) : Datum.le a b = true ↔ toTag a ≤ toTag b := by
+    (ha2 : 1600 ≤ a.jahr) (hb2 : 1600 ≤ b.jahr) : Datum.le a b = true ↔ toTag a ≤ toTag b := by
   constructor
   · intro h
     have h1 : Datum.lt b a = false := Datum.lt_eq_false_of_le b a h
@@ -91,16 +91,16 @@ theorem le_iff_toTag (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = tru
       have := (lt_iff_toTag b a hb ha hb2 ha2).1 h2
       omega
 
-/-- Eine Frist von `m` Monaten ab einem gültigen Datum ab 2000 endet an einem gültigen Datum ab 2000. -/
-theorem plusMonate_ok (b : Datum) (m : Nat) (hb : b.gueltig = true) (h2 : 2000 ≤ b.jahr) :
-    (plusMonate b m).gueltig = true ∧ 2000 ≤ (plusMonate b m).jahr := by
+/-- Eine Frist von `m` Monaten ab einem gültigen Datum ab 1600 endet an einem gültigen Datum ab 1600. -/
+theorem plusMonate_ok (b : Datum) (m : Nat) (hb : b.gueltig = true) (h2 : 1600 ≤ b.jahr) :
+    (plusMonate b m).gueltig = true ∧ 1600 ≤ (plusMonate b m).jahr := by
   refine ⟨(Datum.plusMonate_klemmt b m hb).1, ?_⟩
   simp only [plusMonate]
   omega
 
 /-- Liegt das Ende der Frist von `m + 1` Monaten vor dem Tag `k`, so auch das Ende der Frist von `m` Monaten. -/
-theorem lt_antitone (b k : Datum) (hb : b.gueltig = true) (h2 : 2000 ≤ b.jahr)
-    (hk : k.gueltig = true) (hk2 : 2000 ≤ k.jahr) (m : Nat)
+theorem lt_antitone (b k : Datum) (hb : b.gueltig = true) (h2 : 1600 ≤ b.jahr)
+    (hk : k.gueltig = true) (hk2 : 1600 ≤ k.jahr) (m : Nat)
     (h : Datum.lt (plusMonate b (m + 1)) k = true) : Datum.lt (plusMonate b m) k = true := by
   obtain ⟨g1, j1⟩ := plusMonate_ok b m hb h2
   obtain ⟨g2, j2⟩ := plusMonate_ok b (m + 1) hb h2
@@ -173,11 +173,11 @@ theorem laenge_mindestens (p : Nat → Bool) (anti : ∀ m, p (m + 1) = true →
     · by_cases h : p n = true <;> simp [h] <;> omega
 
 /-- **Tagesvergleich mit dem Fristende und Zählung abgelaufener Monatsfristen stimmen für jeden Tag überein:** Für jede
-    Entbindung `b` und jeden Tag `k` (gültige Daten ab 2000) ist der Schutz nach `Mutterschutz.inSchutzfrist`
+    Entbindung `b` und jeden Tag `k` (gültige Daten ab 1600) ist der Schutz nach `Mutterschutz.inSchutzfrist`
     bei der Zahl der abgelaufenen Monatsfristen genau dann gegeben, wenn `k` nicht nach dem Tag
     `plusMonate b 4` liegt. Damit ist `Schutzfristen.grenztag_stimmt` (fünf Tage) für alle Tage bewiesen. -/
-theorem modul_gleich_tag (b k : Datum) (hb : b.gueltig = true) (h2 : 2000 ≤ b.jahr)
-    (hk : k.gueltig = true) (hk2 : 2000 ≤ k.jahr) :
+theorem modul_gleich_tag (b k : Datum) (hb : b.gueltig = true) (h2 : 1600 ≤ b.jahr)
+    (hk : k.gueltig = true) (hk2 : 1600 ≤ k.jahr) :
     Schutzfristen.geschuetztNachModulAm b k = Schutzfristen.geschuetztNachEntbindungAm b k := by
   have anti := lt_antitone b k hb h2 hk hk2
   obtain ⟨g4, j4⟩ := plusMonate_ok b 4 hb h2
@@ -208,16 +208,16 @@ theorem modul_gleich_tag (b k : Datum) (hb : b.gueltig = true) (h2 : 2000 ≤ b.
     wenn die Tageszahl von `k` nicht größer ist als die des Tages `plusMonate b 4` (einschließlich). Das Modell nimmt `k` nach der
     Entbindung an: Für Tage vor der Entbindung liefert der Satz „geschützt“, was hier nicht Gegenstand ist; die Kenntnis des
     Dienstgebers und die Lesart des Fristendes (Issue #99) stehen unter „Nicht modelliert“ bzw. im Kopf. -/
-theorem schutz_gdw_tageszahl (b k : Datum) (hb : b.gueltig = true) (h2 : 2000 ≤ b.jahr)
-    (hk : k.gueltig = true) (hk2 : 2000 ≤ k.jahr) :
+theorem schutz_gdw_tageszahl (b k : Datum) (hb : b.gueltig = true) (h2 : 1600 ≤ b.jahr)
+    (hk : k.gueltig = true) (hk2 : 1600 ≤ k.jahr) :
     Schutzfristen.geschuetztNachEntbindungAm b k = true ↔ toTag k ≤ toTag (plusMonate b 4) := by
   obtain ⟨g4, j4⟩ := plusMonate_ok b 4 hb h2
   exact le_iff_toTag k _ hk g4 hk2 j4
 
 /-- **Kein Wiederaufleben:** Ist die Dienstnehmerin nach derselben Entbindung `b` an einem Tag `k` nicht mehr
     geschützt, so an keinem späteren Tag `k'` (Tageszahl nicht kleiner). -/
-theorem schutz_endet_endgueltig (b k k' : Datum) (hb : b.gueltig = true) (h2 : 2000 ≤ b.jahr)
-    (hk : k.gueltig = true) (hk2 : 2000 ≤ k.jahr) (hk' : k'.gueltig = true) (hk'2 : 2000 ≤ k'.jahr)
+theorem schutz_endet_endgueltig (b k k' : Datum) (hb : b.gueltig = true) (h2 : 1600 ≤ b.jahr)
+    (hk : k.gueltig = true) (hk2 : 1600 ≤ k.jahr) (hk' : k'.gueltig = true) (hk'2 : 1600 ≤ k'.jahr)
     (hkk : toTag k ≤ toTag k') (h : Schutzfristen.geschuetztNachEntbindungAm b k = false) :
     Schutzfristen.geschuetztNachEntbindungAm b k' = false := by
   cases h' : Schutzfristen.geschuetztNachEntbindungAm b k' with
@@ -234,10 +234,10 @@ theorem schutz_endet_endgueltig (b k k' : Datum) (hb : b.gueltig = true) (h2 : 2
     vor `plusMonate b 4`; mit der Klemmregel kann es gleich liegen, `Datum.plusMonate_nicht_streng`). Der Satz
     sagt nichts über Tage vor der Entbindung `b'` (das Modell nimmt `k` nach der Entbindung an). -/
 theorem schutzende_mono (b b' k : Datum) (hb : b.gueltig = true) (hb' : b'.gueltig = true)
-    (h2 : 2000 ≤ b.jahr) (hle : Datum.le b b' = true) (hk : k.gueltig = true) (hk2 : 2000 ≤ k.jahr)
+    (h2 : 1600 ≤ b.jahr) (hle : Datum.le b b' = true) (hk : k.gueltig = true) (hk2 : 1600 ≤ k.jahr)
     (h : Schutzfristen.geschuetztNachEntbindungAm b k = true) :
     Schutzfristen.geschuetztNachEntbindungAm b' k = true := by
-  have h2' : 2000 ≤ b'.jahr := by
+  have h2' : 1600 ≤ b'.jahr := by
     simp only [Datum.le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hle
     omega
   have a := (schutz_gdw_tageszahl b k hb h2 hk hk2).1 h

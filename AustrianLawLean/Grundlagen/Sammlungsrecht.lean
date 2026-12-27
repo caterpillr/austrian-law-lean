@@ -39,7 +39,7 @@ def abGeltung {α : Type} (beginn tag : Datum) (x : α) : Option α :=
   if Datum.lt tag beginn then none else some x
 
 /-- Wie `abGeltung` für eine vom Beginn `beginn` zurückgerechnete Frist mit der Handlung am Tag `handlung`: keine Antwort, solange
-    die Tageszählung (ab 1. 1. 2000) den Beginn, das Fristende oder die Handlung nicht trägt. -/
+    der Beginn, das Fristende oder die Handlung vor dem 1. 1. 2000 liegt (dafür sind die freien Tage nicht belegt). -/
 def abGeltungFrist {α : Type} (geltung beginn handlung : Datum) (x : α) : Option α :=
   if beginn.jahr < 2001 || handlung.jahr < 2000 then none else abGeltung geltung handlung x
 

@@ -21,7 +21,7 @@ keine Lenkberechtigung erteilt oder belassen werden.“
 * **Einäugigkeit:** Ist sie festgestellt, ist der Teil nie »erfüllt« (`einaeugigTeil_ja_nicht_erfuellt`); ist der Teil für Gruppe 2 »unter Bedingungen«, ist er es bei gleichen Messwerten auch für Gruppe 1 (`einaeugigTeil_gruppe2_hoechstens_gruppe1`; nur diese Richtung); innerhalb der Wartefrist nie erteilbar für beide Gruppen (`einaeugigTeil_wartefrist`).
 * **Die Sechs-Monate-Frist ist 182 bis 185 Tage bis zum frühesten Erteilungstag** (`einaeugigkeit_frueheste_tage`, aus `Datum.monate_laenge`): Die sechs Monate selbst sind 181 bis 184 Tage, der Folgetag einen mehr.
   Darum ist die Wartefrist nach 185 Tagen jedenfalls, nach höchstens 181 Tagen nie abgelaufen (`wartefrist_abgelaufen_gdw`, `wartefrist_jedenfalls`, `wartefrist_nie_vor`), und sie bleibt abgelaufen (`wartefrist_mono`).
-  Alles unter der **Lesart** von `Sehen.einaeugigkeitFruehestens` (Monatsfrist nach § 32 AVG, § 903 ABGB; im Gesetz steht nichts über die Berechnung), und für gültige Daten ab dem Jahr 2000 (Bereich von `Datum.toTag`).
+  Alles unter der **Lesart** von `Sehen.einaeugigkeitFruehestens` (Monatsfrist nach § 32 AVG, § 903 ABGB; im Gesetz steht nichts über die Berechnung), und für gültige Daten ab dem Jahr 1600 (Bereich von `Datum.toTag`).
 
 ## Nicht modelliert
 
@@ -184,14 +184,14 @@ example : einaeugigTeil .zwei .ja 80 80 true = .unterBedingungen ∧ einaeugigTe
 
 /-! ## Länge der Wartefrist nach Einäugigkeit -/
 
-/-- (Gültige Daten ab 2000.) Das früheste Erteilungsdatum liegt 182 bis 185 Tage nach dem Eintritt: sechs Monate (`Datum.monate_laenge`: 181 bis 184 Tage, Lesart `Sehen.einaeugigkeitFruehestens`) plus den Folgetag. -/
-theorem einaeugigkeit_frueheste_tage (e : Datum) (he : e.gueltig = true) (h2000 : 2000 ≤ e.jahr) :
+/-- (Gültige Daten ab 1600.) Das früheste Erteilungsdatum liegt 182 bis 185 Tage nach dem Eintritt: sechs Monate (`Datum.monate_laenge`: 181 bis 184 Tage, Lesart `Sehen.einaeugigkeitFruehestens`) plus den Folgetag. -/
+theorem einaeugigkeit_frueheste_tage (e : Datum) (he : e.gueltig = true) (h1600 : 1600 ≤ e.jahr) :
     Datum.toTag e + 182 ≤ Datum.toTag (einaeugigkeitFruehestens e) ∧
     Datum.toTag (einaeugigkeitFruehestens e) ≤ Datum.toTag e + 185 := by
   have hk := Datum.plusMonate_klemmt e 6 he
-  have hl := Datum.monate_laenge e 6 he h2000
+  have hl := Datum.monate_laenge e 6 he h1600
   have hf := Datum.toTag_folgetag (Datum.plusMonate e 6) hk.1 (by
-    have : 2000 ≤ (Datum.plusMonate e 6).jahr := by
+    have : 1600 ≤ (Datum.plusMonate e 6).jahr := by
       unfold Datum.plusMonate; simp only; omega
     exact this)
   unfold einaeugigkeitFruehestens
@@ -207,13 +207,13 @@ example : einaeugigkeitFruehestens ⟨2026, 8, 31⟩ = ⟨2027, 3, 1⟩ ∧
     Datum.toTag ⟨2027, 9, 2⟩ = Datum.toTag ⟨2027, 3, 1⟩ + 185 := by
   decide
 
-/-- Hilfssatz: Für gültige Daten ab 2000 ist `Datum.le` die Ordnung der Tageszahlen. -/
-theorem le_gdw_toTag (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (h2000 : 2000 ≤ a.jahr)
-    (h2000' : 2000 ≤ b.jahr) : Datum.le a b = true ↔ Datum.toTag a ≤ Datum.toTag b := by
+/-- Hilfssatz: Für gültige Daten ab 1600 ist `Datum.le` die Ordnung der Tageszahlen. -/
+theorem le_gdw_toTag (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (h1600 : 1600 ≤ a.jahr)
+    (h1600' : 1600 ≤ b.jahr) : Datum.le a b = true ↔ Datum.toTag a ≤ Datum.toTag b := by
   constructor
   · intro h
     rcases Nat.lt_or_ge (Datum.toTag b) (Datum.toTag a) with hlt | hge
-    · have := Datum.lt_of_toTag_lt b a hb ha h2000 hlt
+    · have := Datum.lt_of_toTag_lt b a hb ha h1600 hlt
       have := Datum.le_eq_false_of_lt a b this
       simp_all
     · exact hge
@@ -229,7 +229,7 @@ theorem le_gdw_toTag (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = tru
           have : a.schluessel ≤ b.schluessel := by omega
           simp_all
         · rfl
-      have := Datum.toTag_lt b a hb ha h2000' hb'
+      have := Datum.toTag_lt b a hb ha h1600' hb'
       omega
     · rfl
 
@@ -247,26 +247,26 @@ theorem folgetag_gueltig (d : Datum) (hd : d.gueltig = true) : (Datum.folgetag d
     · have := Datum.tageImMonat_pos (d.jahr + 1) 1 (by omega) (by omega)
       simp only [Datum.gueltig, Bool.and_eq_true, decide_eq_true_eq]; omega
 
-/-- (Gültige Daten ab 2000.) § 8 Abs 4 Satz 6: Die Wartefrist ist genau dann abgelaufen, wenn die Tageszahl von `heute` die des frühesten Erteilungstages erreicht. -/
+/-- (Gültige Daten ab 1600.) § 8 Abs 4 Satz 6: Die Wartefrist ist genau dann abgelaufen, wenn die Tageszahl von `heute` die des frühesten Erteilungstages erreicht. -/
 theorem wartefrist_abgelaufen_gdw (e h : Datum) (he : e.gueltig = true) (hh : h.gueltig = true)
-    (he2 : 2000 ≤ e.jahr) (hh2 : 2000 ≤ h.jahr) :
+    (he2 : 1600 ≤ e.jahr) (hh2 : 1600 ≤ h.jahr) :
     einaeugigkeitWartefristAbgelaufen e h = true ↔ Datum.toTag (einaeugigkeitFruehestens e) ≤ Datum.toTag h := by
   have hk := Datum.plusMonate_klemmt e 6 he
-  have hj : 2000 ≤ (einaeugigkeitFruehestens e).jahr := by
+  have hj : 1600 ≤ (einaeugigkeitFruehestens e).jahr := by
     unfold einaeugigkeitFruehestens Datum.folgetag Datum.plusMonate
     split <;> try split
     all_goals simp only; omega
   exact le_gdw_toTag _ _ (folgetag_gueltig _ hk.1) hh hj hh2
 
-/-- (Gültige Daten ab 2000.) Nach 185 Tagen ab dem Eintritt der Einäugigkeit ist die Wartefrist jedenfalls abgelaufen. -/
+/-- (Gültige Daten ab 1600.) Nach 185 Tagen ab dem Eintritt der Einäugigkeit ist die Wartefrist jedenfalls abgelaufen. -/
 theorem wartefrist_jedenfalls (e h : Datum) (he : e.gueltig = true) (hh : h.gueltig = true)
-    (he2 : 2000 ≤ e.jahr) (hh2 : 2000 ≤ h.jahr) (ht : Datum.toTag e + 185 ≤ Datum.toTag h) :
+    (he2 : 1600 ≤ e.jahr) (hh2 : 1600 ≤ h.jahr) (ht : Datum.toTag e + 185 ≤ Datum.toTag h) :
     einaeugigkeitWartefristAbgelaufen e h = true :=
   (wartefrist_abgelaufen_gdw e h he hh he2 hh2).2 (by have := einaeugigkeit_frueheste_tage e he he2; omega)
 
-/-- (Gültige Daten ab 2000.) Bis höchstens 181 Tage nach dem Eintritt ist die Wartefrist nie abgelaufen. -/
+/-- (Gültige Daten ab 1600.) Bis höchstens 181 Tage nach dem Eintritt ist die Wartefrist nie abgelaufen. -/
 theorem wartefrist_nie_vor (e h : Datum) (he : e.gueltig = true) (hh : h.gueltig = true)
-    (he2 : 2000 ≤ e.jahr) (hh2 : 2000 ≤ h.jahr) (ht : Datum.toTag h ≤ Datum.toTag e + 181) :
+    (he2 : 1600 ≤ e.jahr) (hh2 : 1600 ≤ h.jahr) (ht : Datum.toTag h ≤ Datum.toTag e + 181) :
     einaeugigkeitWartefristAbgelaufen e h = false := by
   cases hc : einaeugigkeitWartefristAbgelaufen e h
   · rfl
@@ -274,9 +274,9 @@ theorem wartefrist_nie_vor (e h : Datum) (he : e.gueltig = true) (hh : h.gueltig
     have := einaeugigkeit_frueheste_tage e he he2
     omega
 
-/-- (Gültige Daten ab 2000.) Ist die Wartefrist an einem Tag abgelaufen, bleibt sie es an jedem späteren Tag. -/
+/-- (Gültige Daten ab 1600.) Ist die Wartefrist an einem Tag abgelaufen, bleibt sie es an jedem späteren Tag. -/
 theorem wartefrist_mono (e h h' : Datum) (he : e.gueltig = true) (hh : h.gueltig = true) (hh' : h'.gueltig = true)
-    (he2 : 2000 ≤ e.jahr) (hh2 : 2000 ≤ h.jahr) (hh2' : 2000 ≤ h'.jahr) (hle : Datum.toTag h ≤ Datum.toTag h')
+    (he2 : 1600 ≤ e.jahr) (hh2 : 1600 ≤ h.jahr) (hh2' : 1600 ≤ h'.jahr) (hle : Datum.toTag h ≤ Datum.toTag h')
     (ha : einaeugigkeitWartefristAbgelaufen e h = true) : einaeugigkeitWartefristAbgelaufen e h' = true := by
   have := (wartefrist_abgelaufen_gdw e h he hh he2 hh2).1 ha
   exact (wartefrist_abgelaufen_gdw e h' he hh' he2 hh2').2 (by omega)

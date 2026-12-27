@@ -78,7 +78,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 **Annahmen:**
 
 * Kodierung: Pflicht, Erlaubnis oder Geltung = `besteht`; ausdrücklich ausgeschlossen (‚erstmals‘, ‚erstmalig‘, ‚jedoch nur insgesamt‘, ‚längstens‘, ‚brauchen … erst‘, ‚brauchen … nicht‘) = `ausgeschlossen`; Norm schweigt = ‚nicht geregelt‘. ‚nach dem 31. Dezember …‘ beginnt mit dem folgenden Tag.
-* Tage als `KalenderTag`, verglichen über `Datum.lt`. Den Fristkalender (`Grundlagen.Fristende`) benutzt das Modul nicht: `Datum.toTag` zählt Jahre vor 2000 nicht, Wochentage und Feiertage der Jahre 1990 bis 1996 wären falsch. Die Stufen des Abs 1 sind keine Handlungsfristen, sondern Bilanzziele an einem Stichtag: Stufe `k` gilt ab dem `k`-ten Jahrestag des Inkrafttretens (`Datum.plusJahre`), ohne Verschiebung.
+* Tage als `KalenderTag`, verglichen über `Datum.lt`. Den Fristkalender (`Grundlagen.Fristende`) benutzt das Modul nicht: Die Feiertagsregeln der Jahre 1990 bis 1996 sind nicht belegt. Die Stufen des Abs 1 sind keine Handlungsfristen, sondern Bilanzziele an einem Stichtag: Stufe `k` gilt ab dem `k`-ten Jahrestag des Inkrafttretens (`Datum.plusJahre`), ohne Verschiebung.
 * Beträge in ganzen Schilling, ohne Umrechnung in Euro. Überschrittene Merkmale (Abs 10) als Zahl von 0 bis 3; mehr ist unmöglich.
 * Den Inhalt des neuen Bilanzrechts (HGB in der Fassung des Rechnungslegungsgesetzes, AktG 1965) rechnet das Modell nicht.
 

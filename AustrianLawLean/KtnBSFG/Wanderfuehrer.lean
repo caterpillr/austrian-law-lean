@@ -431,7 +431,7 @@ theorem kbsfg_vorschlag_grenzen :
 /-! ## Übergangsrecht: Berufspraxis vor dem Inkrafttreten -/
 
 /-- Eine Tätigkeit ohne Unterbrechung ab dem Tag `beginn`; `danach` ist der erste Tag, an dem sie nicht mehr ausgeübt wird. (Ein Tag
-später als der letzte, weil die Datumsrechnung mit Tageszahlen erst ab 2000 gilt und hier nicht gebraucht wird.) -/
+später als der letzte, weil Tageszahlen hier nicht gebraucht werden.) -/
 structure Taetigkeit where
   /-- Erster Tag. -/
   beginn : Datum

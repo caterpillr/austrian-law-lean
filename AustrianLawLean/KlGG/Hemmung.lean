@@ -83,7 +83,7 @@ def covidOffen (r : Fristende.Regel) (k : Fristende.Fristkalender) (beginn : Dat
 
 /-- § 5 Abs 4 Satz 1 und 2, § 11 Abs 6 Satz 1 und 2: Kann am `stichtag` noch zurückgefordert werden? `verfahren = none`: es
     gab kein Verfahren, dann wie `KlGG.Pachtzins.pachtzinsRueckforderbar`. Für Leistungen oder Verfahrensbeginn vor 2000
-    rechnet das Modell nicht (`offen`): Die Tageszählung beginnt 2000. Reichte die Frist in die COVID-Zeit (`covidOffen`),
+    rechnet das Modell nicht (`offen`): Gerechnet wird erst ab 2000. Reichte die Frist in die COVID-Zeit (`covidOffen`),
     wird aus `nein` ein `offen`. Lag der Verfahrensbeginn nach dem rechnerischen, aber noch vor dem verschobenen Ende, ist die
     Antwort `offen` nur bis zum um die Verfahrenstage verlängerten Ende.
     @key 10011324/p5/abs4/satz2, 10011324/p11/abs6/satz2 -/

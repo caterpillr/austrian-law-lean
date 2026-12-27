@@ -68,7 +68,7 @@ Suche nach dem Wort „Todeserklärung“ (62 Treffer, Titel gesichtet).
 ## Befunde
 
 * **Die Beweisführung des Todes hat die längere Mindestfrist (`ediktalfrist21_strenger`, `ediktalfrist_vergleich`):**
-  Für jeden Tag der Aufnahme in die Ediktsdatei (ab 2000) erfüllt jedes Ende, das die drei Monate des § 21 Abs 3 einhält,
+  Für jeden Tag der Aufnahme in die Ediktsdatei (ab 1600) erfüllt jedes Ende, das die drei Monate des § 21 Abs 3 einhält,
   auch die sechs Wochen des § 18 Abs 4, aber nicht umgekehrt: Aufnahme 5. 1. 2026, Ende 16. 2. 2026 genügt § 18
   (Todeserklärung), nicht § 21 (Beweisführung, frühestens 5. 4. 2026). Beide Mindestfristen standen schon vor 2005
   nebeneinander; BGBl. I Nr. 112/2003 hat nur den Beginn der Frist des § 18 Abs 4 geändert (Aufnahme in die Ediktsdatei
@@ -347,16 +347,16 @@ theorem ediktalfrist21_grenzen :
     ediktalfrist21 ⟨2026, 1, 5⟩ ⟨2026, 4, 4⟩ = false ∧ ediktalfrist21 ⟨2026, 1, 5⟩ ⟨2026, 4, 5⟩ = true := by
   decide
 
-/-- **Satz (die Beweisführung hat die längere Mindestfrist):** Für jeden gültigen Aufnahmetag ab 2000 liegt das Ende
+/-- **Satz (die Beweisführung hat die längere Mindestfrist):** Für jeden gültigen Aufnahmetag ab 1600 liegt das Ende
     der sechs Wochen des § 18 Abs 4 vor dem Ende der drei Monate des § 21 Abs 3 (drei Monate sind mindestens 89 Tage).
     Darum erfüllt jedes Ende, das § 21 Abs 3 einhält, auch die Mindestfrist des § 18 Abs 4. -/
-theorem ediktalfrist21_strenger (aufnahme ende : Datum) (ha : aufnahme.gueltig = true) (h2000 : 2000 ≤ aufnahme.jahr) :
+theorem ediktalfrist21_strenger (aufnahme ende : Datum) (ha : aufnahme.gueltig = true) (h1600 : 1600 ≤ aufnahme.jahr) :
     lt (plusTage aufnahme 42) (plusMonate aufnahme 3) = true ∧
     (ediktalfrist21 aufnahme ende = true → mindestensSechsWochen aufnahme ende = true) := by
-  have hm := (monate_laenge aufnahme 3 ha h2000).1
+  have hm := (monate_laenge aufnahme 3 ha h1600).1
   have hu : monateUntergrenze 3 = 89 := by decide
   have hk := plusMonate_klemmt aufnahme 3 ha
-  have hj : 2000 ≤ (plusMonate aufnahme 3).jahr := by
+  have hj : 1600 ≤ (plusMonate aufnahme 3).jahr := by
     simp only [plusMonate]
     omega
   have hlt : lt (plusTage aufnahme 42) (plusMonate aufnahme 3) = true := by

@@ -71,7 +71,7 @@ inductive Dauer where
   | grenzfall
   deriving DecidableEq, Repr
 
-/-- Inklusives Ende vor dem ersten Jahrestag. Keine Tageszählung ab 2000.
+/-- Inklusives Ende vor dem ersten Jahrestag. Keine Tageszählung ab 1600.
     Beim 29. Februar nur den strittigen 28. Februar des Folgejahrs offenlassen.
 
     Wortlautfrage — UGB § 193 Abs. 3. Zählt der 28. Februar 2029 bei Beginn am 29. Februar 2028 noch
@@ -100,12 +100,12 @@ theorem vortag_gueltig_hilf (p : Datum) (hp : p.gueltig = true) : p.vortag.guelt
       omega
 
 /-- Das ältere Modell derselben Regel (`ueberschreitetZwoelfMonate`, Tageszahl des letzten Tages der zwölf Monate gegen
-    die Tageszahl des Endes) und `zeitraum` gehen für gültige Tage ab dem Jahr 2000 gleich aus, außer im Grenzfall (Beginn am
+    die Tageszahl des Endes) und `zeitraum` gehen für gültige Tage ab dem Jahr 1600 gleich aus, außer im Grenzfall (Beginn am
     29. Februar, Ende am 28. Februar des Folgejahres): Dort meldet das ältere Modell eine Überschreitung, `zeitraum` lässt den
     Tag offen. Der Satz ist die Äquivalenz der beiden Modelle (zweite Formulierung nach AGENTS.md, Abschnitt 3).
     @key 10001702/p193/abs3 -/
 theorem zeitraum_wie_altes_modell (b e : Datum) (hb : b.gueltig = true) (he : e.gueltig = true)
-    (hb2 : 2000 ≤ b.jahr) (hbe : b.le e = true)
+    (hb2 : 1600 ≤ b.jahr) (hbe : b.le e = true)
     (hf : ¬(b.monat = 2 ∧ b.tag = 29 ∧ e.jahr = b.jahr + 1 ∧ e.monat = 2 ∧ e.tag = 28)) :
     ueberschreitetZwoelfMonate b e = true ↔ zeitraum b e = .zuLang := by
   have hp := (plusMonate_klemmt b 12 hb).1
@@ -117,10 +117,10 @@ theorem zeitraum_wie_altes_modell (b e : Datum) (hb : b.gueltig = true) (he : e.
     have h2 : (b.monat - 1 + 12) % 12 + 1 = b.monat := by omega
     rw [h1, h2]
   have hv := vortag_gueltig_hilf _ hp
-  have he2 : 2000 ≤ e.jahr := by
+  have he2 : 1600 ≤ e.jahr := by
     simp only [Datum.le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hbe
     omega
-  have hp2 : 2000 ≤ (plusMonate b 12).vortag.jahr := by
+  have hp2 : 1600 ≤ (plusMonate b 12).vortag.jahr := by
     rw [hpd]
     by_cases c1 : 1 < min b.tag (tageImMonat (b.jahr + 1) b.monat)
     · simp [Datum.vortag, c1]; omega

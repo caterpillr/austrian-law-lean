@@ -9,7 +9,7 @@ Leistung“; § 5 Abs 4, NOR12146550, und § 11 Abs 6 Satz 1, NOR12146556: „in
 es beweist über `abloeseRueckforderbar` und `pachtzinsRueckforderbar` Aussagen für alle Eingaben, wo `KlGG.Pachtzins` Einzelwerte prüft
 (den Vergleich der beiden Fristen beweist `KlGG.FristenAllaussagen.abloese_ja_dann_pachtzins_ja`).
 
-## Was bewiesen ist (jede Regel und jeder Kalender; gültige Leistungsdaten ab dem Jahr 2000 nur bei `rueckforderbar_spaetere_leistung`)
+## Was bewiesen ist (jede Regel und jeder Kalender; gültige Leistungsdaten ab dem Jahr 1600 nur bei `rueckforderbar_spaetere_leistung`)
 
 * **Monotonie im Stichtag** (`rueckforderbar_frueher`, `verspaetet_spaeter`): Wer an einem Tag zurückfordern kann, konnte es an jedem früheren Stichtag. Der Beginn (Stichtag nicht vor der Leistung) wird nicht geprüft: Auch für Stichtage vor der Leistung ist das Ergebnis `ja`, das Gesetz meint dort keine Rückforderung.
 * **Monotonie in der Leistung** (`rueckforderbar_spaetere_leistung`): Eine spätere Leistung endet nicht früher.
@@ -82,14 +82,14 @@ example :
   decide
 
 /-- **Monotonie in der Leistung:** Eine spätere Leistung ist am selben Stichtag nicht eher abgelaufen: War die frühere Leistung am Stichtag rückforderbar (`ja`), ist es die
-    spätere auch (gültige Daten ab 2000, jede Zahl von Jahren). -/
+    spätere auch (gültige Daten ab 1600, jede Zahl von Jahren). -/
 theorem rueckforderbar_spaetere_leistung (r : Fristende.Regel) (k : Fristende.Fristkalender) (a b stichtag : Datum) (jahre : Nat)
-    (ha : a.gueltig = true) (hb : b.gueltig = true) (h2000 : 2000 ≤ a.jahr) (hle : Datum.le a b = true)
+    (ha : a.gueltig = true) (hb : b.gueltig = true) (h1600 : 1600 ≤ a.jahr) (hle : Datum.le a b = true)
     (h : rueckforderungInFrist r k a stichtag jahre = .ja) : rueckforderungInFrist r k b stichtag jahre = .ja := by
   unfold rueckforderungInFrist at h ⊢
   have h1 := Fristende.le_frueh_of_rechtzeitig_ja _ _ h
   have h3 : (Datum.plusJahre a jahre).toTag ≤ (Datum.plusJahre b jahre).toTag :=
-    Datum.plusMonate_mono a b (12 * jahre) ha hb h2000 hle
+    Datum.plusMonate_mono a b (12 * jahre) ha hb h1600 hle
   have h2 := (Fristende.ende_mono r k _ _ h3).1
   exact Fristende.rechtzeitig_ja_wenn_le_frueh _ _ (Nat.le_trans h1 h2)
 

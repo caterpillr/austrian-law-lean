@@ -69,7 +69,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 
 **Annahmen:**
 * Tatsachen (Vertragsinhalt, Verordnung, Ortsgebrauch, Daten von Anzeige und Erklärung) sind Pflichteingaben ohne Voreinstellung. Unbestimmte Rechtsbegriffe und ungewisse Tatsachen (Erlaubnis, Zustimmung, Not nach Antritt der Reise, Landesgesetz) sind Wertungen; eine Voreinstellung (`.offen`) hat nur die Eingabe zur Küstenausnahme in `verbotNach566`, alle anderen Wertungen sind Pflichteingaben, bei denen der Aufrufer `.offen` übergibt, wo nichts feststeht.
-* Daten rechnen nur ab dem 1. 1. 2000 (`Grundlagen.Datum`). Die Dauer von Ladezeit und Überliegezeit ist in Tagen angegeben; eine Dauer von null Tagen gibt kein Ende.
+* Daten rechnen ab dem 1. 1. 1600 (`Grundlagen.Datum`). Die Dauer von Ladezeit und Überliegezeit ist in Tagen angegeben; eine Dauer von null Tagen gibt kein Ende.
 * § 568 Abs 3 ist eine Vermutung (‚ist anzunehmen‘): Das Modell nimmt sie an, solange kein Gegenteil dargetan ist (Eingabe), und gibt sonst `offen`.
 * Alle Aussagen gelten nach dem RIS-Text der geltenden Fassung; zur Geltung des Fünften Buches und zum Vermerk bei § 566 Abs 2 siehe den Absatz ‚Geltung‘ im Kopf.
 
@@ -174,10 +174,10 @@ theorem anzeigepflicht_gdw (g : Vertragsgegenstand) :
     @key p567/abs2 -/
 def ladezeitBeginn (anzeige : Datum) : Datum := anzeige.folgetag
 
-/-- **Befund (§ 567 Abs 2):** Die Ladezeit beginnt am Tag nach der Anzeige (für gültige Daten ab 2000, auch über Monats- und Jahreswechsel). -/
-theorem ladezeitbeginn_tag (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+/-- **Befund (§ 567 Abs 2):** Die Ladezeit beginnt am Tag nach der Anzeige (für gültige Daten ab 1600, auch über Monats- und Jahreswechsel). -/
+theorem ladezeitbeginn_tag (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     (ladezeitBeginn d).toTag = d.toTag + 1 :=
-  Datum.toTag_folgetag d hd h2000
+  Datum.toTag_folgetag d hd h1600
 
 /-- Wie die Überliegezeit vereinbart ist (§ 567 Abs 3, § 568 Abs 2, 3). -/
 inductive Ueberliegezeit where

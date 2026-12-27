@@ -121,7 +121,7 @@ Direktvergabe die Kenntnis. Mit einem zulässigen eigenen Vorverfahren läuft de
 fremdes oder unzulässiges Vorverfahren hemmt nicht. Der Rest zählt bis zum rechnerischen (mindestens ein Tag) oder bis zum verschobenen
 Fristende; gehen beide auseinander, ist das Ergebnis eine Spanne (Lesart, siehe Kopf). Das Ergebnis ist durch Zuschlag oder Widerruf
 begrenzt (`mitZuschlagsgrenze`). Kein Ergebnis (`none`) für ein Einlangen vor dem Fristbeginn, ein Ende vor dem Einlangen oder mehr als
-14 Tage danach, wenn das Fristende ohne Vorverfahren offen ist, und für Daten vor 2018 (`Datum.toTag` zählt erst ab 2000; das Gesetz
+14 Tage danach, wenn das Fristende ohne Vorverfahren offen ist, und für Daten vor 2018 (die Fristen werden erst ab 2000 gerechnet; das Gesetz
 gilt seit Ende 2018). -/
 def fristEnde (eingeleitet beginn : Datum) (direktvergabe : Bool) (w : Zustellweg) (vorverfahren : Option Vorverfahren)
     (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
