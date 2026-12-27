@@ -34,8 +34,9 @@ neue Arbeitspakete (Milestones) definieren, Gesetzesänderungen erkennen und jed
   und Tabellen, mit denen gerechnet wird, sind kein Katalog. Staatsverträge und Kundmachungen über ihren
   Geltungsbereich zählen vorerst nicht zum Ziel (eigenes späteres Vorhaben), außer das innerstaatliche Recht
   verweist unmittelbar auf sie (z. B. EMRK). Die Einstufung als Katalog steht je Gesetz bzw. Anlage mit Begründung
-  im Stand und ist prüfbar; Webseite und Karte zeigen den Anteil am Regelungsgehalt (Ziel) und den Anteil an allen
-  Dokumenten getrennt. Im Zweifel gilt Regelungsgehalt.
+  im Stand und ist prüfbar. Was nicht nachgebaut wird (Staatsverträge, Kataloge, Vordrucke), zählt nicht zur Gesamtmenge;
+  Webseite und Karte nennen nur den Anteil am Regelungsgehalt und zeigen den Rest in eigener Farbe (Harald, 28. 12. 2026).
+  Im Zweifel gilt Regelungsgehalt.
   **Trennlinie (Harald, 22. 12. 2026):** Was beschreibt, was jemand lernen oder können soll, ist Katalog; was über
   Zulassung, Bestehen oder nötige Stunden entscheidet, wird formalisiert; Anlagen mit beidem werden aufgeteilt. So bei
   den Ausbildungen der Gesundheitsberufe, der Grundausbildung im Bundesdienst, den FH-Ausbildungen der
