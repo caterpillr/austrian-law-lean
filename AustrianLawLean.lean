@@ -2473,6 +2473,7 @@ import AustrianLawLean.Fragen.Stufenbau
 import AustrianLawLean.Fragen.Suchtmittel
 import AustrianLawLean.Fragen.Tanzschulen
 import AustrianLawLean.Fragen.TanzschulenAusbau
+import AustrianLawLean.Fragen.Taxi
 import AustrianLawLean.Fragen.Teilzeitnutzung
 import AustrianLawLean.Fragen.TeilzeitUndDienstplan
 import AustrianLawLean.Fragen.Telekom
@@ -5075,6 +5076,10 @@ import AustrianLawLean.TabStG.Steuer
 import AustrianLawLean.TabStG.Steuerschuld
 import AustrianLawLean.TAeG.Berufsberechtigung
 import AustrianLawLean.Tanzschulen.Gemeinsam
+import AustrianLawLean.TaxiNOe.Betrieb
+import AustrianLawLean.TaxiOOe.Betrieb
+import AustrianLawLean.TaxiSbg.Betrieb
+import AustrianLawLean.TaxiTirol.Betrieb
 import AustrianLawLean.TBO.Querschnitt
 import AustrianLawLean.TEG.Todeszeitpunkt
 import AustrianLawLean.TEG.Verfahren
