@@ -21,13 +21,15 @@ open AustrianLawLean.KtnWBFG
 /-- **Frage:** Sie leben in Kärnten allein und verdienen 53 000,01 Euro im Jahr, einen Cent über der Grenze. Dürfen Sie eine geförderte
     Mietwohnung bekommen?
     **Antwort:** Nein. In Kärnten zählt bei der Miete die Einkommensgrenze genau. Nur in Ausnahmefällen, etwa nach drei Monaten ohne Mieter in
-    einer schrumpfenden Gemeinde oder bei einer Ersatzwohnung, kann davon abgesehen werden. -/
+    einer schrumpfenden Gemeinde, wenn auch in absehbarer Zeit keine Vermietung zu erwarten ist, oder bei einer Ersatzwohnung, kann davon
+    abgesehen werden. -/
 theorem frage_miete_einen_cent_darueber :
     Vergabe.vermietungZulaessig Foerderungswerber.geltend Foerderungswerber.beispielPersonCentUeber Vergabe.beispielKeine = .nein ∧
     Vergabe.vermietungZulaessig Foerderungswerber.geltend Foerderungswerber.beispielPersonCentUeber Vergabe.beispielLeerstand = .offen := by
   decide
 
-/-- **Frage:** Sie verdienen in Kärnten allein 53 000,01 Euro und kaufen eine neue geförderte Eigentumswohnung vom Bauträger. Geht das?
+/-- **Frage:** Sie verdienen in Kärnten allein 53 000,01 Euro, kaufen eine neue Eigentumswohnung vom Bauträger und wollen dafür eine Förderung.
+    Ist das möglich?
     **Antwort:** Ja. In Kärnten wird beim Kauf eine kleine Überschreitung geduldet; die Förderung wird dann um 25 % gekürzt. Alle anderen
     Voraussetzungen müssen erfüllt sein. -/
 theorem frage_kauf_einen_cent_darueber :
@@ -46,10 +48,11 @@ theorem frage_alte_bewilligung :
 
 /-- **Frage:** Sie mieten in Kärnten eine geförderte Wohnung, die eine gemeinnützige Bauvereinigung ohne den vorgeschriebenen Eigenanteil
     gebaut hat. Ab wann können Sie die Wohnung kaufen?
-    **Antwort:** Offen. Nach einem Förderungsantrag ab 2023 nach fünf Jahren Mietdauer, davor nach zehn. Welche Frist für einen Antrag vor 2023
-    gilt, wenn Sie erst später fragen, sagt das Gesetz nicht ausdrücklich. -/
+    **Antwort:** Offen. Wurde die Förderung in Kärnten ab 2023 beantragt, sind es fünf Jahre Mietdauer. Bei einem Antrag davor sagt das Gesetz
+    nicht, ob noch die alten zehn Jahre gelten oder schon die fünf. -/
 theorem frage_kaufoption :
-    Mietwohnbau.optionsJahre ⟨2024, 1, 1⟩ 0 10000000 = some 5 ∧ Mietwohnbau.optionsJahre ⟨2020, 1, 1⟩ 0 10000000 = some 10 := by
+    Mietwohnbau.kaufoption 2024 ⟨2024, 1, 1⟩ 0 10000000 = .nachJahren 5 ∧
+    Mietwohnbau.kaufoption 2020 ⟨2020, 1, 1⟩ 0 10000000 = .fuenfOderZehn := by
   decide
 
 /-! ## Eigenmittel und Sanierung -/
@@ -65,7 +68,8 @@ theorem frage_baukostenanteil :
 /-- **Frage:** Sie haben in Kärnten ein Haus, das vor zehn Jahren bewilligt wurde, und wollen die Außenwände dämmen. Gibt es eine
     Sanierungsförderung?
     **Antwort:** Nein. Für Wärmedämmung muss die Baubewilligung in Kärnten mindestens 20 Jahre alt sein. Für Barrierefreiheit oder einen
-    Fernwärmeanschluss gilt diese Grenze nicht. -/
+    Fernwärmeanschluss gilt diese Grenze nicht, ebenso nicht bei außergewöhnlichen Unwetter- und Katastrophenschäden (ohne Schneedruck und
+    Hagel). -/
 theorem frage_junges_haus :
     Sanierung.foerderfaehig { Sanierung.beispielVorhaben with baubewilligung := ⟨2016, 5, 4⟩ } = some .nein ∧
     Sanierung.foerderfaehig { Sanierung.beispielVorhaben with baubewilligung := ⟨2016, 5, 4⟩, bereich := .barrierefrei } = some .ja ∧

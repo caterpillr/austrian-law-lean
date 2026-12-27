@@ -38,8 +38,8 @@ Abgefragt am 27. Dezember 2026: `ris.py judikatur --suchworte "K-WBFG Eigenmitte
 
 * **Zwei Drittel der Einkommensgrenze sind die sichere Schwelle** (`schwelle_scharf`): Bis dahin ist der auf die angemessene Nutzfläche
   entfallende Anteil unzumutbar; darüber sagt das Gesetz nichts, die Richtlinien entscheiden (`offen`).
-* **Zu große Wohnungen zählen nur anteilig** (`anteil_hoechstens_betrag`): Der gesicherte Anteil ist nie höher als der ganze Grund- oder
-  Baukostenanteil.
+* **Zu große Wohnungen zählen nur anteilig** (`anteil_zu_gross`): Ist die Wohnung größer als angemessen, zählt der Grund- oder Baukostenanteil im Verhältnis der
+  Flächen; der gesicherte Anteil ist nie höher als der ganze (`anteil_hoechstens_betrag`).
 
 ## Lesarten
 
@@ -54,7 +54,7 @@ Abgefragt am 27. Dezember 2026: `ris.py judikatur --suchworte "K-WBFG Eigenmitte
 * § 23 Abs 3 Satz 1: die sinngemäße Kündigung nach § 12 (Tatbestände in `KtnWBFG/Kuendigung.lean`).
 -/
 
--- Modultabelle: §§ 23, 24 K-WBFG 2017 (Eigenmittelersatzkredit) | `schwelle_scharf`, `anteil_hoechstens_betrag`
+-- Modultabelle: §§ 23, 24 K-WBFG 2017 (Eigenmittelersatzkredit) | `schwelle_scharf`, `anteil_zu_gross`
 
 namespace AustrianLawLean.KtnWBFG.Eigenmittelersatz
 
@@ -141,6 +141,14 @@ theorem anteil_hoechstens_betrag (b f n : Nat) : anteilAngemessenCent b f n ≤ 
   apply Nat.div_le_of_le_mul
   rw [Nat.mul_comm f b]
   exact Nat.mul_le_mul_left b (Nat.min_le_left _ _)
+
+/-- § 24: Ist die Wohnung größer als angemessen, zählt der Grund- oder Baukostenanteil nur im Verhältnis der Flächen. -/
+theorem anteil_zu_gross (b f n : Nat) (h : foerderbareNutzflaecheM2 n ≤ f) :
+    anteilAngemessenCent b f n = b * foerderbareNutzflaecheM2 n / f := by
+  unfold anteilAngemessenCent
+  rw [Nat.min_eq_right h]
+
+example : anteilAngemessenCent 1000000 100 1 = 1000000 * 50 / 100 := anteil_zu_gross _ _ _ (by decide)
 
 example : anteilAngemessenCent 1000000 100 3 ≤ 1000000 := anteil_hoechstens_betrag _ _ _
 

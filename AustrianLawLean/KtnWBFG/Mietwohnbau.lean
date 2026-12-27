@@ -46,10 +46,10 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Geltungsbeginn
 
-Das Gesetz trat am 1. Jänner 2018 in Kraft (§ 50 Abs 1); für Bauvorhaben nach dem III. Abschnitt kommt es auf das Wohnbauprogramm an
-(§ 50 Abs 7). §§ 10 und 16 bis 19 rechnen nur das geltende Recht für Vorhaben, die darunter fallen. Die Frist der Kaufoption des § 21 Abs 2
-hängt an der Fassung; die Novelle LGBl. Nr. 115/2022 (in Kraft seit 1. Jänner 2023) hat dafür keine eigene Übergangsbestimmung, das Modell
-nimmt den Tag des Förderungsantrags (`optionsJahre`).
+Das Gesetz trat am 1. Jänner 2018 in Kraft (§ 50 Abs 1). Für Bauvorhaben nach dem III. Abschnitt entscheidet das Wohnbauprogramm (§ 50 Abs 7):
+Vorhaben in den Programmen 2018 und später fallen unter dieses Gesetz. §§ 10 und 16 bis 19 rechnen nur das geltende Recht für diese
+Vorhaben. Die Novelle LGBl. Nr. 115/2022 (in Kraft seit 1. Jänner 2023), die die Frist des § 21 Abs 2 von zehn auf fünf Jahre verkürzte, hat
+dafür keine Übergangsbestimmung (`kaufoption`).
 
 ## Rechtsprechung
 
@@ -63,21 +63,23 @@ Rechtsprechungssatz zu diesen Bestimmungen.
   Ein Gemeindeverband wird nur bei Wohnheimen gefördert.
 * **Der Förderungskredit ist doppelt gedeckelt** (`kredit_deckel`): 80 % der nachgewiesenen und 80 % der angemessenen Kosten; die kleinere
   Grenze gilt.
-* **Die Kaufoption der Mieterin kam 2023 früher** (`option_2022_2023`): Für einen Antrag bis Ende 2022 rechnet das Modell mit zehn Jahren,
-  ab 2023 mit fünf (Lesart zur fehlenden Übergangsbestimmung).
+* **Die Frist der Kaufoption wurde 2023 verkürzt** (`option_2022_2023`): Ab einem Antrag 2023 sind es fünf Jahre; für frühere Anträge lässt das
+  Modell offen, ob fünf oder zehn.
 
 ## Lesarten
 
-* **Höchstdauer der Kreditberechnung:** „höchstens 80%“ wird in Cent abgerundet.
+* **Rundung des Kredits:** Der Höchstbetrag von 80 % wird auf Cent abgerundet.
 * **Zwölf Monate** (§ 19 Abs 1) laufen ab dem Tag der Meldung der Vollendung; ob das Ende auf einem freien Tag verschoben wird, sagt das
   Gesetz nicht. Die Funktion nimmt die Verschiebungsregel als Eingabe.
-* **Kaufoption:** Maßgeblich ist der Tag des Förderungsantrags (§ 50 Abs 6 stellt auf den Antrag ab; die Novelle 2022 nennt keinen
-  Stichtag).
+* **Kaufoption:** Für Anträge ab 2023 gilt die neue Frist; für frühere ist die Fassung offen.
 
 ## Nicht modelliert
 
 * Die Richtlinien nach § 17 Abs 2 (angemessene Kosten, Anforderungen); sie sind Eingaben.
 * § 18 Abs 1 (Förderungsform) und § 18 Abs 3 Satz 2 (Kreditübernahme des Erwerbers), § 19 Abs 1 Inhalt der Abrechnung.
+* § 19 Abs 2 Satz 2 (Absehen von der Kündigung unter der Auflage, die Mieten nach den angemessenen Kosten zu rechnen).
+* § 2 Abs 3 (Förderantrag, gesicherte Finanzierung) und § 43 Abs 1 (kein Baubeginn vor Annahme der Zusicherung, mit Ausnahmen): als erfüllt
+  angenommen; `ja` sagt nur, dass die gerechneten Voraussetzungen nicht entgegenstehen.
 * § 21 Abs 1 (Sollvorschrift für Gemeinden, ohne Rechtsfolge) und § 15b WGG (Ablauf der Übertragung).
 * §§ 12 und 13 (Kündigung und Fälligstellung) stehen in `KtnWBFG/Kuendigung.lean`.
 -/
@@ -146,6 +148,8 @@ structure Antrag where
   imWohnbauprogramm : Bool
   /-- § 17 Abs 1 Z 4: Verpflichtung zum kostendeckenden Mietzins (nur für Gemeinden, Gemeindeverbände und Einrichtungen der Z 2 lit c). -/
   mietzinsVerpflichtung : Bool
+  /-- § 16 Abs 1: zur Einräumung des Miet- oder Nutzungsrechtes an begünstigte Personen (bei Z 1 auch an Unternehmen für Dienstwohnungen). -/
+  fuerBeguenstigte : Bool
   /-- § 17 Abs 1 Z 5: Eigentümer der Bauliegenschaft oder Baurecht nachgewiesen. -/
   liegenschaftGesichert : Bool
   /-- § 17 Abs 1 Z 6: städtebauliche und baukünstlerische Qualität gesichert (Wertung). -/
@@ -167,6 +171,7 @@ def tatsachenErfuellt (a : Antrag) : Bool :=
   werberErlaubt a.vorhaben a.werber
   && (a.kostenEingehalten || a.ueberschreitungEmpfohlen)
   && a.imWohnbauprogramm
+  && a.fuerBeguenstigte
   && (!mietzinsNoetig a.werber || a.mietzinsVerpflichtung)
   && a.liegenschaftGesichert
   && (!a.gross || a.vergabeGesichert)
@@ -177,8 +182,20 @@ def foerderfaehig (a : Antrag) : Wertung :=
   Wertung.und (Wertung.ofBool (tatsachenErfuellt a))
     (Wertung.und (flaechePasst a.flaecheM2 a.personen a.besondereWohnform) a.qualitaet)
 
-/-- § 16 Abs 2: Geschäftsräume können mitgefördert werden, wenn sie erforderlich sind (Wertung); sonst nicht (Befugnis nur unter der Bedingung). -/
-def geschaeftsraeumeFoerderbar (erforderlich : Wertung) : Wertung := erforderlich
+/-- Wozu die Geschäftsräume dienen (§ 16 Abs 2). -/
+inductive Geschaeftszweck where
+  /-- Ärztliche Betreuung. -/
+  | aerztlich
+  /-- Gegenstände des täglichen Bedarfs oder Dienstleistungen des täglichen Lebens. -/
+  | taeglicherBedarf
+  /-- Jeder andere Zweck. -/
+  | sonstiger
+  deriving DecidableEq, Repr
+
+/-- § 16 Abs 2: Geschäftsräume in geförderten Gebäuden können nur für die genannten Zwecke mitgefördert werden, und wenn sie dafür erforderlich
+    sind (Wertung). -/
+def geschaeftsraeumeFoerderbar (zweck : Geschaeftszweck) (erforderlich : Wertung) : Wertung :=
+  if zweck = .sonstiger then .nein else erforderlich
 
 /-- § 18 Abs 2: höchster Förderungskredit in Cent aus den nachgewiesenen und den angemessenen Gesamtbaukosten. -/
 def hoechstKreditCent (tatsaechlich angemessen : Nat) : Nat := min tatsaechlich angemessen * 4 / 5
@@ -199,21 +216,37 @@ def uebertragung (anNatuerlichePerson bauvereinigung zuschussGewaehrt : Bool) : 
 def endabrechnungBis (r : Regel) (k : Fristkalender) (meldung : Datum) : Ende :=
   r.ende k (Datum.plusMonate meldung 12).toTag
 
-/-- § 19 Abs 2 Satz 1: Kann der Kredit gekündigt werden? `verlaengert` ist eine schriftlich genehmigte Verlängerung bis zu diesem Tag. -/
-def kuendbarWegenEndabrechnung (r : Regel) (k : Fristkalender) (meldung vorgelegt : Datum) (verlaengert : Option Datum) : Wertung :=
-  match verlaengert with
-  | some bis => (r.ende k bis.toTag).rechtzeitig vorgelegt.toTag |>.nicht
-  | none => (endabrechnungBis r k meldung).rechtzeitig vorgelegt.toTag |>.nicht
+/-- § 19 Abs 1 und 2 Satz 1: Kann der Kredit gekündigt werden? `verlaengert` ist eine schriftlich genehmigte Verlängerung bis zu diesem Tag,
+    `ohneVerzug` die Wertung, ob ohne Verzug vorgelegt wurde, `vollstaendig`, ob die Abrechnung den verlangten Inhalt hat. Kündbar ist er, wenn
+    eine der Pflichten des Abs 1 verletzt ist. -/
+def kuendbarWegenEndabrechnung (r : Regel) (k : Fristkalender) (meldung vorgelegt : Datum) (verlaengert : Option Datum)
+    (ohneVerzug : Wertung) (vollstaendig : Bool) : Wertung :=
+  let fristgerecht := match verlaengert with
+    | some bis => (r.ende k bis.toTag).rechtzeitig vorgelegt.toTag
+    | none => (endabrechnungBis r k meldung).rechtzeitig vorgelegt.toTag
+  (Wertung.und fristgerecht (Wertung.und ohneVerzug (Wertung.ofBool vollstaendig))).nicht
 
 /-- § 21 Abs 2 Satz 1: reichen die Eigenmittel der gemeinnützigen Bauvereinigung (mindestens 5 % der Herstellungskosten)? -/
 def eigenmittelReichen (eigenCent herstellungCent : Nat) : Bool := decide (herstellungCent ≤ 20 * eigenCent)
 
-/-- § 21 Abs 2 Satz 2: Jahre der Miet- oder Nutzungsdauer, nach denen die Kaufoption sicherzustellen ist. `none`: keine nach diesem Gesetz
-    (Antrag vor 2018, altes Recht) oder der Eigenmittelanteil wurde aufgebracht. -/
-def optionsJahre (antrag : Datum) (eigenCent herstellungCent : Nat) : Option Nat :=
-  if Datum.lt antrag ⟨2018, 1, 1⟩ then none
-  else if eigenmittelReichen eigenCent herstellungCent then none
-  else if Datum.lt antrag ⟨2023, 1, 1⟩ then some 10 else some 5
+/-- Ergebnis zur Kaufoption des § 21 Abs 2 Satz 2. -/
+inductive Option21 where
+  /-- § 50 Abs 7: Das Vorhaben steht in einem Wohnbauprogramm vor 2018; es gilt das alte Recht, dazu sagt das Modell nichts. -/
+  | altesRecht
+  /-- Der Eigenmittelanteil wurde aufgebracht: keine Option. -/
+  | keine
+  /-- Option nach so vielen Jahren Miet- oder Nutzungsdauer. -/
+  | nachJahren (jahre : Nat)
+  /-- Fünf oder zehn Jahre; das Gesetz sagt nicht, welche Fassung gilt. -/
+  | fuenfOderZehn
+  deriving DecidableEq, Repr
+
+/-- § 21 Abs 2 Satz 2: die Kaufoption. `programmJahr` ist das Jahr des Wohnbauprogramms, das das Bauvorhaben ausweist (§ 50 Abs 7), `antrag` der
+    Tag des Förderungsantrags. Vor 2023 ist zwischen alter und neuer Frist nicht entschieden (keine Übergangsbestimmung). -/
+def kaufoption (programmJahr : Nat) (antrag : Datum) (eigenCent herstellungCent : Nat) : Option21 :=
+  if programmJahr < 2018 then .altesRecht
+  else if eigenmittelReichen eigenCent herstellungCent then .keine
+  else if Datum.lt antrag ⟨2023, 1, 1⟩ then .fuenfOderZehn else .nachJahren 5
 
 /-- § 10 Abs 1: rückzahlbare Annuitätenzuschüsse höchstens 20 Jahre. -/
 def annuitaetenDauerZulaessig (jahre : Nat) : Bool := decide (jahre ≤ 20)
@@ -224,6 +257,7 @@ def annuitaetenDauerZulaessig (jahre : Nat) : Bool := decide (jahre ≤ 20)
 def beispielAntrag : Antrag :=
   { vorhaben := .mietwohnungen, werber := .bauvereinigung, flaecheM2 := 130, personen := 4, besondereWohnform := false,
     kostenEingehalten := true, ueberschreitungEmpfohlen := false, imWohnbauprogramm := true, mietzinsVerpflichtung := false,
+    fuerBeguenstigte := true,
     liegenschaftGesichert := true, qualitaet := .ja, gross := true, vergabeGesichert := true, offeneMaengel := false }
 
 example : foerderfaehig beispielAntrag = .ja := by decide
@@ -243,7 +277,9 @@ example : foerderfaehig { beispielAntrag with kostenEingehalten := false, uebers
 example : foerderfaehig { beispielAntrag with imWohnbauprogramm := false } = .nein := by decide
 example : foerderfaehig { beispielAntrag with liegenschaftGesichert := false } = .nein := by decide
 example : foerderfaehig { beispielAntrag with qualitaet := .offen } = .offen := by decide
-example : geschaeftsraeumeFoerderbar .ja = .ja ∧ geschaeftsraeumeFoerderbar .offen = .offen := by decide
+example : foerderfaehig { beispielAntrag with fuerBeguenstigte := false } = .nein := by decide
+example : geschaeftsraeumeFoerderbar .aerztlich .ja = .ja ∧ geschaeftsraeumeFoerderbar .taeglicherBedarf .offen = .offen ∧
+    geschaeftsraeumeFoerderbar .sonstiger .ja = .nein := by decide
 example : hoechstKreditCent 100000000 90000000 = 72000000 := by decide
 example : hoechstKreditCent 80000000 90000000 = 64000000 := by decide
 example : uebertragung true true true = ⟨true, true⟩ := by decide
@@ -251,16 +287,20 @@ example : uebertragung true false true = ⟨true, false⟩ := by decide
 example : uebertragung false true true = ⟨false, false⟩ := by decide
 example : annuitaetenDauerZulaessig 20 = true ∧ annuitaetenDauerZulaessig 21 = false := by decide
 example : eigenmittelReichen 500000 10000000 = true ∧ eigenmittelReichen 499999 10000000 = false := by decide
-example : optionsJahre ⟨2017, 12, 31⟩ 0 10000000 = none := by decide
-example : optionsJahre ⟨2023, 1, 1⟩ 500000 10000000 = none := by decide
+example : kaufoption 2017 ⟨2019, 1, 1⟩ 0 10000000 = .altesRecht := by decide
+example : kaufoption 2018 ⟨2017, 12, 31⟩ 0 10000000 = .fuenfOderZehn := by decide
+example : kaufoption 2023 ⟨2023, 1, 1⟩ 500000 10000000 = .keine := by decide
 
 /-- § 19 Abs 1: Meldung der Vollendung am 2. März 2026, Vorlage am 2. März 2027 rechtzeitig, einen Tag später nicht (Dienstag, kein
     Feiertag). -/
-example : kuendbarWegenEndabrechnung .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ none = .nein ∧
-    kuendbarWegenEndabrechnung .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ none = .ja := by decide +kernel
+example : kuendbarWegenEndabrechnung .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ none .ja true = .nein ∧
+    kuendbarWegenEndabrechnung .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ none .ja true = .ja ∧
+    kuendbarWegenEndabrechnung .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ none .offen true = .offen ∧
+    kuendbarWegenEndabrechnung .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ none .ja false = .ja := by decide +kernel
 
 /-- Eine genehmigte Verlängerung bis 1. Juni 2027 macht die Vorlage am 3. März 2027 rechtzeitig. -/
-example : kuendbarWegenEndabrechnung .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ (some ⟨2027, 6, 1⟩) = .nein := by decide +kernel
+example : kuendbarWegenEndabrechnung .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ (some ⟨2027, 6, 1⟩) .ja true = .nein := by
+  decide +kernel
 
 /-! ## Sätze -/
 
@@ -288,8 +328,8 @@ theorem flaeche_ueber_grenze_versagt (a : Antrag) (h : flaecheGrenzeM2 a.persone
 example : foerderfaehig { beispielAntrag with flaecheM2 := 131 } = .nein :=
   flaeche_ueber_grenze_versagt _ (by decide) rfl
 
-/-- § 21 Abs 2: die Kaufoption für denselben Fall nach zehn Jahren (Antrag am 31. Dezember 2022) und nach fünf (am 1. Jänner 2023). -/
+/-- § 21 Abs 2: derselbe Fall mit Antrag am 31. Dezember 2022 (fünf oder zehn Jahre) und am 1. Jänner 2023 (fünf Jahre). -/
 theorem option_2022_2023 :
-    optionsJahre ⟨2022, 12, 31⟩ 0 10000000 = some 10 ∧ optionsJahre ⟨2023, 1, 1⟩ 0 10000000 = some 5 := by decide
+    kaufoption 2022 ⟨2022, 12, 31⟩ 0 10000000 = .fuenfOderZehn ∧ kaufoption 2022 ⟨2023, 1, 1⟩ 0 10000000 = .nachJahren 5 := by decide
 
 end AustrianLawLean.KtnWBFG.Mietwohnbau
