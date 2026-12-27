@@ -162,6 +162,8 @@ einer offenen Unverzüglichkeitswertung, liefert `entlassung` den eigenen Offen-
 
 ## Nicht modelliert
 
+@nicht-modelliert 10008464/p12/abs3: Berücksichtigung des Gemütszustands bei Z 1 und 4; die Abwägung bleibt beim Gericht.
+
 * Die inhaltliche Beurteilung, ob Zustimmungsklage („ehebaldigst“, RS0111954) oder Entlassungsausspruch
   („unverzüglich“, RS0122552) rechtzeitig waren (Wertungsfelder, vom Aufrufer zu entscheiden).
 * Die Prüfung der Gründe im Einzelnen (OGH RS0070871: Z 1 wie § 27 Z 4 AngG; RS0070869: Untreue ohne
@@ -199,13 +201,20 @@ inductive Grund where
   | keiner
   deriving DecidableEq, Repr
 
-/-- § 12 Abs 2: Das Gericht darf nur bei einem der fünf Gründe zustimmen. -/
+/-- § 12 Abs 2: Das Gericht darf nur bei einem der fünf Gründe zustimmen.
+    @key 10008464/p12/abs2/satz1
+    @key 10008464/p12/abs2/z1
+    @key 10008464/p12/abs2/z2
+    @key 10008464/p12/abs2/z3
+    @key 10008464/p12/abs2/z4
+    @key 10008464/p12/abs2/z5 -/
 def zustimmungErteilbar : Grund → Bool
   | .keiner => false
   | _ => true
 
 /-- § 12 Abs 4 Satz 1: Nur bei Z 4 und Z 5 darf zuerst entlassen und die Zustimmung nachträglich
-    eingeholt werden. -/
+    eingeholt werden.
+    @key 10008464/p12/abs4/satz1 -/
 def nachtraeglichMoeglich : Grund → Bool
   | .taetlichkeit => true
   | .straftat => true
@@ -313,7 +322,10 @@ private def entlassungNachtraeglich (grund : Grund) (v : Verfahren) : Entlassung
     Entlassungsgrund, fehlende vorherige Zustimmung bei Z 1 bis 3) schlagen offene Unverzüglichkeitswertungen;
     im Zweig der nachträglichen Zustimmung schlägt zudem die Klageabweisung (`nachtraeglich = .verweigert`,
     Abs 4 Satz 2) ein offenes `klageUnverzueglich` (nicht aber ein offenes `entlassungUnverzueglich` bei
-    erteilter vorheriger Zustimmung). -/
+    erteilter vorheriger Zustimmung).
+    @key 10008464/p12/abs1/satz1
+    @key 10008464/p12/abs1/satz2
+    @key 10008464/p12/abs4/satz2 -/
 def entlassung (lage : Lage) (grund : Grund) (v : Verfahren) : Entlassung :=
   if !inSchutzfrist lage then .keinSonderschutz
   else if !(istFehlgeburt lage || v.kenntnis || v.nachgemeldet) then .wirksamOhneKenntnis
