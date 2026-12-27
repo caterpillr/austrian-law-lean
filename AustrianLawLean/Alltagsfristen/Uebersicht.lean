@@ -52,6 +52,8 @@ import AustrianLawLean.EheG.Aufteilung
 import AustrianLawLean.SPG.Betretungsverbot
 import AustrianLawLean.UStG.Veranlagung
 import AustrianLawLean.SchUG.Gegenstaende
+import AustrianLawLean.FLAG.Lehrlingsfahrten
+import AustrianLawLean.FLAG.Schulfahrtbeihilfe
 import AustrianLawLean.FLAG.Familienbeihilfe
 import AustrianLawLean.FLAG.Rueckforderung
 
@@ -1173,6 +1175,15 @@ theorem nachmittagsbetreuung_hinweis :
     SchUG.Gegenstaende.abmeldenBis ⟨2027, 2, 5⟩ = ⟨2027, 1, 15⟩ ∧
     SchUG.Gegenstaende.betreuungAbmelden true ⟨2027, 2, 5⟩ ⟨2027, 1, 16⟩ .nein = .nein ∧
     SchUG.Gegenstaende.betreuungAbmelden true ⟨2027, 2, 5⟩ ⟨2027, 1, 16⟩ .ja = .ja := by
+  decide +kernel
+
+/-- **Satz:** Die Hinweise zum Fahrtgeld: Schulfahrtbeihilfe für das Schuljahr 2025/26 bis Mittwoch, 30. Juni 2027, Fahrtenbeihilfe für Lehrlinge
+    für 2026 von 1. Jänner bis Freitag, 31. Dezember 2027. -/
+theorem fahrtgeld_hinweise :
+    FLAG.Schulfahrtbeihilfe.antragsfristEnde AVG.Fristen.kalender2026 2026 = tagNr 2027 6 30 ∧
+    FLAG.Lehrlingsfahrten.antragsfristEnde AVG.Fristen.kalender2026 2026 = tagNr 2027 12 31 ∧
+    FLAG.Lehrlingsfahrten.antragOrdentlich AVG.Fristen.kalender2026 2026 (some (tagNr 2027 1 1)) true = true ∧
+    FLAG.Lehrlingsfahrten.antragOrdentlich AVG.Fristen.kalender2026 2026 (some (tagNr 2026 12 31)) true = false := by
   decide +kernel
 
 end AustrianLawLean.Alltagsfristen.Uebersicht

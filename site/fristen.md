@@ -247,6 +247,9 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
   zwar spätestens drei Wochen davor. Endet das Semester am Freitag, 5. Februar 2027, geht das bis Freitag, 15. Jänner 2027. Zu einem anderen
   Zeitpunkt brauchen Sie besonders berücksichtigungswürdige Gründe
   ([§ 12a SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40130084/NOR40130084.html), [Modell](AustrianLawLean/SchUG/Gegenstaende.lean)).
+* **Geld für den Schulweg:** Die Schulfahrtbeihilfe für das Schuljahr 2025/26 beantragen Sie bis Mittwoch, 30. Juni 2027, beim Finanzamt. Für
+  Lehrlinge läuft der Antrag nach Kalenderjahren: für 2026 von 1. Jänner bis Freitag, 31. Dezember 2027. Danach ist es zu spät
+  ([§ 30e](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217813/NOR40217813.html), [§ 30p FLAG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217817/NOR40217817.html), [Modell](AustrianLawLean/FLAG/Lehrlingsfahrten.lean)).
 * **Geerbte Pistole oder geerbtes Gewehr:** Ab dem Tag, an dem die Waffe Ihnen gehört, haben Sie zwölf Monate, um eine Berechtigung
   nachzuweisen, etwa eine Waffenbesitzkarte, oder jemanden zu nennen, der die Waffe haben darf. Ein Antrag in dieser Zeit genügt, bis
   darüber entschieden ist. Sonst fällt eine Waffe, die die Behörde sichergestellt hat, an den Bund. Liegt die Waffe bei Ihnen und bekommen
