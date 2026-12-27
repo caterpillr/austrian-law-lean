@@ -41,8 +41,13 @@ Fassungen sind nicht gelesen: `none`. Alte Verträge bleiben unberührt (§ 65 A
 
 ## Rechtsprechung
 
-RIS-Abfragen am 27. Dezember 2026 (nur Rechtssätze): Norm ‚K-FG‘ §§ 12, 15, 17, 19 (VwGH) und Suchworte
-‚Fischereipachtvertrag Kärnten‘: kein Treffer.
+RIS-Abfragen am 27. Dezember 2026. Norm ‚FischereiG Krnt 2000‘ (VwGH, Rechtssätze; LVwG): VwGH vier Rechtssätze, davon zwei zu § 16;
+LVwG vier Entscheidungen (zu §§ 39, 49, 51, 52; keine zu den hier gerechneten Regeln). Die Rechtssätze zu § 16 ergingen zur
+früheren Fassung (Regeldauer zehn, verkürzt mindestens fünf Jahre):
+
+* VwGH 19. 12. 2006, 2006/03/0167, ECLI:AT:VWGH:2006:2006030167.X02: Unzulässig sei eine Abrede, »etwa einer unbestimmten Pachtdauer mit jährlichem Kündigungsrecht«.
+  Auf die geltende Mindestdauer übertragen ist das eine **Analogie**; das Modell sagt für einen unbefristeten Vertrag
+  `offen` (`pachtdauer_unbefristet`).
 
 ## Befunde
 
@@ -139,13 +144,20 @@ theorem feststellung_grenze :
     feststellungNochMoeglich ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ = some nein := by decide +kernel
 
 /-- § 16 Abs 1: Die Pachtdauer beträgt mindestens fünf Jahre: Der letzte Tag liegt frühestens am Tag vor dem fünften
-Jahrestag des Beginns. -/
-def pachtdauerGenuegt (beginn letzterTag : Datum) : Option Bool :=
-  abGeltung beginn (Datum.le (beginn.plusJahre 5).vortag letzterTag)
+Jahrestag des Beginns. `letzterTag = none`: auf unbestimmte Zeit, `offen` (Analogie zu VwGH 2006/03/0167, Dateikopf). -/
+def pachtdauerGenuegt (beginn : Datum) (letzterTag : Option Datum) : Option Wertung :=
+  abGeltung beginn
+    (match letzterTag with
+     | none => offen
+     | some l => ofBool (Datum.le (beginn.plusJahre 5).vortag l))
 
 theorem pachtdauer_grenze :
-    pachtdauerGenuegt ⟨2026, 1, 1⟩ ⟨2030, 12, 31⟩ = some true ∧
-    pachtdauerGenuegt ⟨2026, 1, 1⟩ ⟨2030, 12, 30⟩ = some false := by decide +kernel
+    pachtdauerGenuegt ⟨2026, 1, 1⟩ (some ⟨2030, 12, 31⟩) = some ja ∧
+    pachtdauerGenuegt ⟨2026, 1, 1⟩ (some ⟨2030, 12, 30⟩) = some nein := by decide +kernel
+
+/-- Rechtsprechungssatz (Analogie zu VwGH 2006/03/0167, ECLI:AT:VWGH:2006:2006030167.X02): Ein unbefristeter Vertrag erfüllt
+die Mindestdauer nicht ohne Weiteres. -/
+theorem pachtdauer_unbefristet : pachtdauerGenuegt ⟨2026, 1, 1⟩ none = some offen := by decide
 
 /-! ## Eignung des Pächters (§ 17) -/
 

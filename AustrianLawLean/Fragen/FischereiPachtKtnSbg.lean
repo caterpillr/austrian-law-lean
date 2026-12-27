@@ -32,7 +32,7 @@ theorem frage_ktn_pacht_35_monate : geeignet { musterPaechter with karteMonate :
 open AustrianLawLean.KtnFischG.Pacht in
 /-- **Frage:** Ein Pachtvertrag soll in Kärnten vom 1. Jänner 2026 bis 31. Dezember 2030 laufen. Ist das lange genug?
 **Antwort:** Ja. Das sind genau fünf Jahre, die Mindestdauer. -/
-theorem frage_ktn_pachtdauer : pachtdauerGenuegt ⟨2026, 1, 1⟩ ⟨2030, 12, 31⟩ = some true := by decide +kernel
+theorem frage_ktn_pachtdauer : pachtdauerGenuegt ⟨2026, 1, 1⟩ (some ⟨2030, 12, 31⟩) = some ja := by decide +kernel
 
 open AustrianLawLean.KtnFischG.Pacht in
 /-- **Frage:** Sie haben am 2. März 2026 einen Pachtvertrag angezeigt. Am 3. Juni will die Behörde feststellen, dass er nichtig ist. Kann sie das noch?
@@ -57,6 +57,11 @@ open AustrianLawLean.KtnFischG.Bewirtschaftung in
 **Antwort:** Ja. Nach einer Woche dürfen Sie als Eigentümer die Fische nehmen. -/
 theorem frage_ktn_ueberflutung :
     grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ (some ⟨2026, 6, 10⟩) ⟨2026, 6, 10⟩ nein = ja := by decide +kernel
+
+open AustrianLawLean.KtnFischG.Bewirtschaftung in
+/-- **Frage:** Ein Kraftwerksbetreiber in Kärnten verständigt vor einer Stauraumspülung so spät, dass die Fische nicht mehr geborgen werden können. Ist das strafbar?
+**Antwort:** Ja. Zu spät steht dem Unterlassen gleich (VwGH, ECLI:AT:VWGH:2024:RA2023030014.L01); auf einen Schaden kommt es nicht an. -/
+theorem frage_ktn_spuelung_zu_spaet : uebertretung46 false true nein = ja := by decide
 
 /-! ## Salzburg: Pacht und Bewirtschaftung -/
 

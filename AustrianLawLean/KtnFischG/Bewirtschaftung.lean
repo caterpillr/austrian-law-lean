@@ -2,13 +2,13 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
-# Kärntner Fischereigesetz (K-FG): Besatz, Fangverbote, Überflutung, Revierbeitrag und Strafrahmen (§§ 21 bis 23, 35, 45, 52, 63)
+# Kärntner Fischereigesetz (K-FG): Besatz, Fangverbote, Überflutung, Revierbeitrag und Strafrahmen (§§ 21 bis 23, 35, 45, 46, 52, 63)
 
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Kärnten, K-FG (Gesetzesnummer 20000023), geltende Fassung am 27. Dezember 2026: § 21
 (`LKT40001748`), § 22 (`LKT40001749`), § 23 (`LKT40019759`, ab 1. Juli 2024), § 35 (`LKT40001762`), § 45
-(`LKT40001772`), § 52 (`LKT40009250`), § 63 (`LKT40016982`, ab 23. September 2022). Kärntner
+(`LKT40001772`), § 46 (`LKT40001773`), § 52 (`LKT40009250`), § 63 (`LKT40016982`, ab 23. September 2022). Kärntner
 Reviermindestbeitragsverordnung 2026 (K-RMBV 2026, LGBl Nr 79/2025, Gesetzesnummer 20001008), § 1 (`LKT40020752`), in
 Kraft seit 1. Jänner 2026.
 
@@ -28,6 +28,10 @@ Zitate (Wortlaut aus dem RIS-Text):
 * **§ 35 Abs 12:** „Die Bewilligungen sind auf höchstens drei Jahre zu befristen.“
 * **§ 45 Abs 2 Satz 1:** „… sofern der Fischereiausübungsberechtigte seine Berechtigung nach Abs 1 nicht ohne unnötigen
   Aufschub, längstens innerhalb einer Woche, ausübt.“
+* **§ 46 Abs 1 Satz 1:** „… hat der Betreiber der Anlage den Fischereiausübungsberechtigten und den Fischereirevierverband
+  von der beabsichtigten Maßnahme so rechtzeitig zu verständigen, daß der von einer solchen Maßnahme bedrohte Fischbestand
+  geborgen werden kann.“ Satz 2: „Der erste Satz gilt auch bei ungeplanten, störfallbedingten Änderungen des Wasserstandes,
+  sobald und soweit der Betreiber der Anlage Kenntnis davon hat.“
 * **§ 52 Abs 4 Satz 2:** „Der Hundertsatz darf drei vH nicht übersteigen.“
 * **§ 52 Abs 5 Satz 2:** „Soweit die Höhe des Revierbeitrages den Betrag von Euro 15 unterschreitet, ist ein
   Mindestbetrag von Euro 15 vorzuschreiben.“
@@ -45,8 +49,13 @@ Reviermindestbeitragsverordnung 2023 ist nicht gelesen.
 
 ## Rechtsprechung
 
-RIS-Abfragen am 27. Dezember 2026 (nur Rechtssätze): Norm ‚K-FG‘ §§ 22 und 52 (VwGH) und Suchwort ‚Fischereigesetz
-Kärnten‘ (Justiz): kein Treffer.
+RIS-Abfragen am 27. Dezember 2026. Norm ‚FischereiG Krnt 2000‘ (VwGH, Rechtssätze; LVwG): VwGH vier Rechtssätze (zwei zu § 16, siehe
+`KtnFischG.Pacht`, zwei zu § 46), LVwG vier Entscheidungen (zu § 52: KLVwG-295/7/2014, KLVwG-776/4/2014,
+KLVwG-297/2/2014; keine ändert eine Rechnung dieses Moduls; zu § 39: nicht modelliert).
+
+* VwGH 16. 4. 2024, Ra 2023/03/0014, ECLI:AT:VWGH:2024:RA2023030014.L01: Zwischen unterlassener und verspäteter Verständigung bestehe »kein wesentlicher Unterschied«.
+* VwGH 16. 4. 2024, Ra 2023/03/0014, ECLI:AT:VWGH:2024:RA2023030014.L02: Es handle sich um ein Ungehorsamsdelikt, »weil zu seinem Tatbestand der Eintritt eines Schadens oder einer Gefahr nicht gehört«
+  (`uebertretung46`, das keinen Schaden als Eingabe hat).
 
 ## Befunde
 
@@ -63,7 +72,7 @@ Kärnten‘ (Justiz): kein Treffer.
 * § 63 Abs 4 bis 6 (Ersatzfreiheitsstrafe, Entzug der Karte, Versuch); die Tatbestände sind in `KtnFischG.Eignung` teils geführt.
 -/
 
--- Modultabelle: K-FG §§ 21 bis 23, 35, 45, 52, 63 und K-RMBV 2026 (Besatz, Fangverbote, Revierbeitrag, Strafrahmen) | `mindestbeitrag_2026`, `fangfaehigeFische_flaeche`
+-- Modultabelle: K-FG §§ 21 bis 23, 35, 45, 46, 52, 63 und K-RMBV 2026 (Besatz, Fangverbote, Revierbeitrag, Strafrahmen) | `mindestbeitrag_2026`, `uebertretung46_verspaetet`
 
 namespace AustrianLawLean.KtnFischG.Bewirtschaftung
 
@@ -188,6 +197,25 @@ theorem ueberflutung_grenze :
     grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ (some ⟨2026, 6, 9⟩) ⟨2026, 6, 20⟩ nein = ja ∧
     grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ none ⟨2026, 6, 8⟩ nein = nein ∧
     grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ none ⟨2026, 6, 9⟩ nein = ja := by decide +kernel
+
+/-! ## Änderung des Wasserstandes (§ 46 Abs 1, § 63 Abs 2 lit h) -/
+
+/-- § 46 Abs 1 mit § 63 Abs 2 lit h: Liegt eine Übertretung des Betreibers vor? `kenntnisNoetigFehlt`: ungeplante,
+störfallbedingte Änderung, von der der Betreiber (noch) nichts weiß (Satz 2). Sonst zählt, ob verständigt wurde und ob das
+so rechtzeitig war, dass der Bestand geborgen werden konnte (Wertung). Ob die Bergung tatsächlich gelungen wäre oder ein
+Schaden eintrat, ist keine Eingabe (VwGH Ra 2023/03/0014: Ungehorsamsdelikt). Verschulden wird nicht gerechnet. -/
+def uebertretung46 (kenntnisNoetigFehlt verstaendigt : Bool) (rechtzeitig : Wertung) : Wertung :=
+  if kenntnisNoetigFehlt then nein
+  else if !verstaendigt then ja
+  else Wertung.nicht rechtzeitig
+
+/-- Rechtsprechungssatz (ECLI:AT:VWGH:2024:RA2023030014.L01): Verspätet verständigt steht dem Unterlassen gleich. -/
+theorem uebertretung46_verspaetet (w : Wertung) :
+    uebertretung46 false true nein = uebertretung46 false false w := rfl
+
+theorem uebertretung46_faelle :
+    uebertretung46 false true ja = nein ∧ uebertretung46 false false ja = ja ∧ uebertretung46 false true offen = offen ∧
+    uebertretung46 true false nein = nein := by decide
 
 /-! ## Revierbeitrag (§ 52) -/
 
