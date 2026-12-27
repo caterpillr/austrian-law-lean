@@ -1963,6 +1963,7 @@ FRAGEN_GRUPPE = {
     "GemeindeBediensteteBezug": 2,  # AustrianLawLean/Fragen/GemeindeBediensteteBezug.lean
     "GemeindeBediensteteTirol": 2,  # AustrianLawLean/Fragen/GemeindeBediensteteTirol.lean
     "TirGemeindedienst": 2,  # AustrianLawLean/Fragen/TirGemeindedienst.lean
+    "TirGVBGTeilzeit": 2,  # AustrianLawLean/Fragen/TirGVBGTeilzeit.lean
     "Todeserklaerung": 1,  # AustrianLawLean/Fragen/Todeserklaerung.lean
     "Gemeindevorstand": 7,  # AustrianLawLean/Fragen/Gemeindevorstand.lean
     "GemeindeSitzung": 7, "Gemeindehaushalt": 7,  # AustrianLawLean/Fragen/GemeindeSitzung.lean (Landesrecht: Gemeindeorgane)

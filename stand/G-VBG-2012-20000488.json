@@ -575,6 +575,285 @@
       "dateien": [
         "AustrianLawLean/TirGVBG/Ausscheiden.lean"
       ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LTI40047118",
+      "hash": "sha256:9915888cc00da61114d3df21f025d7e31f8c6b92d6d445f03fc4f2aecefe3db2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Mehrleistung.lean"
+      ],
+      "historisch": [
+        "LTI40033569"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "LTI40047126",
+      "hash": "sha256:a13ab09f4e57607ce84264413f408541e907093b78272f05f6cf592d361dde5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Mehrleistung.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LTI40051645",
+      "hash": "sha256:98f5520cd61adda6cef390145e71160c1313564611a4370107dc5c1fea0953d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Herabsetzung.lean"
+      ],
+      "historisch": [
+        "LTI40032217",
+        "LTI40046314"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LTI40051646",
+      "hash": "sha256:8d0a0de235322bbb8e03de89c80e53a31be3ecc1026e0da980ec684db87a5127",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Herabsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "32a",
+      "dokumentnummer": "LTI40053706",
+      "hash": "sha256:609a15bf2d352c4e78a689ddf251226a83bde7e5864e54e80e76c67a85a4f6c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Herabsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "32b",
+      "dokumentnummer": "LTI40043540",
+      "hash": "sha256:d39058b5ac68d657245069029976e714578540ea7c06228b802e75ae9e6749e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Herabsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "32c",
+      "dokumentnummer": "LTI40047869",
+      "hash": "sha256:73c7dc6de44fee33bd4ba16eaccaac08d84c57323907f1ae064f0283d3ca4286",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Herabsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "32d",
+      "dokumentnummer": "LTI40055641",
+      "hash": "sha256:2d92573fcde75e46f4befbabe16f2b1511e69349c1f778d3298fe93530a25bb6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Herabsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "32e",
+      "dokumentnummer": "LTI40053737",
+      "hash": "sha256:f8b8b42feb452754243cecb25bd08dee902912ae6bb1df56eeaa06bcf318678b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Herabsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LTI40041540",
+      "hash": "sha256:8ed0689f3656a0fcd5fef57a881d14a5baf8ce50b5a834598be964f32e8b4b56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Herabsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LTI40032224",
+      "hash": "sha256:3ba4448956c4bd2ba69bde30e0251bb934ade27fa4073a9746cbd2218b505fad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Zuwendungen.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "LTI40041544",
+      "hash": "sha256:5e95ef2aa6e4bf369b219d14d56be677cdb04e864446e28ad7ec5c64521d4acb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Zuwendungen.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LTI40032236",
+      "hash": "sha256:f749b13b2b02107277429c1e2eafa23990459cd50c2921d13a507cae2ebcdc2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Zuwendungen.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "LTI40055645",
+      "hash": "sha256:a282b049631ce3d7d1c8ad35290c07964c5536cf308c87ed40b162aa32c9119f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Zuwendungen.lean"
+      ],
+      "historisch": [
+        "LTI40041547",
+        "LTI40045377"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "65a",
+      "dokumentnummer": "LTI40053710",
+      "hash": "sha256:923ac42cef5382a48bbca86951e0e35acdeba5ef199cf21751da01ae93aa2ff4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Zuwendungen.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "LTI40051663",
+      "hash": "sha256:5de33f4f4a9269b352d6fb2a5bd096af81c851db63fc3902836186f93b8ad3d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Zuwendungen.lean"
+      ],
+      "historisch": [
+        "LTI40032286"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LTI40041539",
+      "hash": "sha256:17c96725d526f6ac29c22c9c185127e765fc43e3ca1703f119e51ebed2962167",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Herabsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LTI40055644",
+      "hash": "sha256:b03a80036120b339d428cac11ee74c2fcdcaa2b2050b769dbdcf3a464df7ebc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Zuwendungen.lean"
+      ],
+      "historisch": [
+        "LTI40032237"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "G-VBG 2012 §65",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Zuwendungen.lean"
+      ]
     }
   ]
 }

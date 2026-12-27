@@ -2428,6 +2428,7 @@ import AustrianLawLean.Fragen.Tierversuche
 import AustrianLawLean.Fragen.Tilgung
 import AustrianLawLean.Fragen.TimesharingDokument
 import AustrianLawLean.Fragen.TirGemeindedienst
+import AustrianLawLean.Fragen.TirGVBGTeilzeit
 import AustrianLawLean.Fragen.TirMindestsicherungVerfahren
 import AustrianLawLean.Fragen.Todeserklaerung
 import AustrianLawLean.Fragen.Tourismusabgaben
@@ -4938,8 +4939,11 @@ import AustrianLawLean.TirGVBG.Dienstverhaeltnis
 import AustrianLawLean.TirGVBG.Ende
 import AustrianLawLean.TirGVBG.Entgeltfortzahlung
 import AustrianLawLean.TirGVBG.Freistellung
+import AustrianLawLean.TirGVBG.Herabsetzung
 import AustrianLawLean.TirGVBG.Karenz
+import AustrianLawLean.TirGVBG.Mehrleistung
 import AustrianLawLean.TirGVBG.Urlaub
+import AustrianLawLean.TirGVBG.Zuwendungen
 import AustrianLawLean.TirGWO.Wahlrecht
 import AustrianLawLean.TirHPG.Anwendungsbereich
 import AustrianLawLean.TirHPG.Anzeige
