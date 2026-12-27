@@ -29,7 +29,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/Fragen/Krankenanstalten.lean"
+        "AustrianLawLean/Fragen/Krankenanstalten.lean",
+        "AustrianLawLean/TirKAG/Gebuehren.lean"
       ],
       "notiz": "Einbringung, Einspruch",
       "land": "Tirol"
@@ -44,10 +45,295 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/TirKAG/Kostenbeitrag.lean"
+        "AustrianLawLean/TirKAG/Betrieb.lean",
+        "AustrianLawLean/TirKAG/Gebuehren.lean",
+        "AustrianLawLean/TirKAG/Kostenbeitrag.lean",
+        "AustrianLawLean/TirKAG/Patient.lean"
       ],
       "notiz": "Private Krankenanstalten",
       "land": "Tirol"
+    },
+    {
+      "kurz": "Tir KAG",
+      "gesetzesnummer": "20000190",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LTI40053864",
+      "hash": "sha256:e0a6271651283b5de412a6e5bc48915e4072d558b6de3eb851f81203f033fedb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirKAG/Patient.lean"
+      ],
+      "historisch": [
+        "LTI40043597"
+      ]
+    },
+    {
+      "kurz": "Tir KAG",
+      "gesetzesnummer": "20000190",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LTI40043604",
+      "hash": "sha256:fc3d1d10c34d24772fb1bbe0af6a56b6951863e3593643abb4af750b0c3e5cd2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirKAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Tir KAG",
+      "gesetzesnummer": "20000190",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LTI40043605",
+      "hash": "sha256:fbff3d42fb30f33f8699f77a1af37a0db2210b485b6bf51bc5ce7c062d0073de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirKAG/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "Tir KAG",
+      "gesetzesnummer": "20000190",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LTI40043608",
+      "hash": "sha256:14d0b4a777f567955054fa3d3c9ec1e74e8e504bd1b224073a73826b38d1b5f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirKAG/Patient.lean"
+      ]
+    },
+    {
+      "kurz": "Tir KAG",
+      "gesetzesnummer": "20000190",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LTI40043609",
+      "hash": "sha256:e0bfb115dc31496c920a0861727a495bfa578d6990e488bbbefb1099c73ca4fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirKAG/Patient.lean"
+      ]
+    },
+    {
+      "kurz": "Tir KAG",
+      "gesetzesnummer": "20000190",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LTI40053866",
+      "hash": "sha256:fda3343f291cc19166ac2283d14b9524483110d5dea8a2b3de8436b34438a398",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirKAG/Patient.lean"
+      ],
+      "historisch": [
+        "LTI40043610"
+      ]
+    },
+    {
+      "kurz": "Tir KAG",
+      "gesetzesnummer": "20000190",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LTI40043611",
+      "hash": "sha256:4d0aeba5a9665d6d0fe644b1f53e941f36c4f2c3c2486920a1ea6ed84ee9ecc3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirKAG/Patient.lean"
+      ]
+    },
+    {
+      "kurz": "Tir KAG",
+      "gesetzesnummer": "20000190",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LTI40043612",
+      "hash": "sha256:4f37cfeeab4c5aa8eacf1f04ad61058a0927f77cc1bb6f16b96a0b53e3ceb09e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirKAG/Patient.lean"
+      ]
+    },
+    {
+      "kurz": "Tir KAG",
+      "gesetzesnummer": "20000190",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LTI40051400",
+      "hash": "sha256:41a4c09a914a75acbbf1ae69594d1529a60f6f45168c6667c34987adfc26d026",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirKAG/Patient.lean"
+      ]
+    },
+    {
+      "kurz": "Tir KAG",
+      "gesetzesnummer": "20000190",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "40a",
+      "dokumentnummer": "LTI40043614",
+      "hash": "sha256:acf9b094c7607042fbd2737a7624a27b9f3420e2e048bbb9cb46fa751c04cd95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirKAG/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "Tir KAG",
+      "gesetzesnummer": "20000190",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LTI40051401",
+      "hash": "sha256:4dac23bdba1c60487a1de33397aa8ac5e9a3c22bf510c516133413066b4e599c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirKAG/Gebuehren.lean"
+      ],
+      "historisch": [
+        "LTI40043615"
+      ]
+    },
+    {
+      "kurz": "Tir KAG",
+      "gesetzesnummer": "20000190",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LTI40043620",
+      "hash": "sha256:705de7177fa9ee38d8ab7e5a7c2c1d84f9b0ef4014e13ace7d9fb225d4b90661",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirKAG/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "Tir KAG",
+      "gesetzesnummer": "20000190",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40051391",
+      "hash": "sha256:ebe16cf372bf16243d2858fa61541b334c3c5cc556b5ba2608c8be8442864c41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirKAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Tir KAG",
+      "gesetzesnummer": "20000190",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "LTI40030094",
+      "hash": "sha256:036411248056cad24151f3075e82a414fbaafcbec0ff02cc6b66304ab730b140",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirKAG/Patient.lean"
+      ]
+    },
+    {
+      "kurz": "Tir KAG",
+      "gesetzesnummer": "20000190",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LTI40052273",
+      "hash": "sha256:c1957d8c88fb3667d007c9cfc9d9c636f7a5b15d7119015bb1bc0575a57e2097",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirKAG/Betrieb.lean"
+      ],
+      "historisch": [
+        "LTI40043637"
+      ]
+    },
+    {
+      "kurz": "Tir KAG",
+      "gesetzesnummer": "20000190",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "LTI40031163",
+      "hash": "sha256:849fd8aa5dc5aff10cb27e75273b9640c605d9d2779ae65de24c329d9d357806",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirKAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Tir KAG",
+      "gesetzesnummer": "20000190",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40043585",
+      "hash": "sha256:80fe00f4812306d3ea39e440cca303b86b4a9e9b73be4de5bb77d72b40a73349",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirKAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Tir KAG",
+      "gesetzesnummer": "20000190",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40040423",
+      "hash": "sha256:49c538c0afbd615dadcec9887d764bebb02f53b2963f2ab0a0bc98ebf21ee967",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirKAG/Betrieb.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Tir KAG §30",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirKAG/Gebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Tir KAG §43",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/TirKAG/Gebuehren.lean"
+      ]
     }
   ]
 }
