@@ -61,6 +61,8 @@ Treffer (B 123/73, B 106/59, nicht gelesen), `OFG §12a` keiner; OGH und BVwG zu
   Staatsbürgerschaft. **Lesart:** Das Modell rechnet nach Abs 12.
 * **Sterbegeld nie negativ und nie unter dem Rest (`sterbegeld_mindestens`):** Angerechnet wird höchstens der Deckel, also
   bleiben vom vollen Sterbegeld immer mindestens das volle abzüglich des Deckels.
+* **2005:** Der Wert 1 003,90 € der Anmerkung folgt nicht der Rundungsregel des § 11a Abs 3; nachgerechnet wären es
+  1 003,40 € (`OFG.Anpassung.sterbegeld_2005_weicht_ab`).
 
 **Annahmen:** (1) Die Beträge sind Cent je Monat; `jahr` und `monat` bezeichnen den Monat, für den geleistet wird.
 (2) Die berechnete Person hat den Anspruch dem Grunde nach (Amtsbescheinigung,
@@ -79,7 +81,7 @@ ordnet für sie keine Rundung an.
 * Der Erziehungsbeitrag nach Abs 9 (Höhe nach KOVG), die Haushaltsregel des Abs 8.
 * Art. VI Abs 4 BGBl. Nr. 614/1987 (zu § 11): Ansprüche der am 31. Dezember 1987 als Kinder oder Waisen Geltenden, die über das
   18. bzw. 25. Lebensjahr hinaus aufrecht bleiben.
-* Die Anpassung nach § 11a und die Einmalzahlungen der §§ 17b ff.
+* Die Anpassung nach § 11a (`OFG.Anpassung`) und die Einmalzahlungen der §§ 17b ff. (`OFG.Einmalzahlungen`).
 
 Keine Rechtsauskunft. Siehe README.
 -/

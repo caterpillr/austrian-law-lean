@@ -54,8 +54,9 @@ festgestellten Wert stets; das Modell folgt ihr nicht, weil es dem Opfer schaden
 * Ausweise für Hinterbliebene (§ 1 Abs 3 lit a bis d, § 4 Abs 1 und 3 für sie): nur Opfer nach § 1 Abs 1 und Abs 2 sind im Modell.
 * In diesem Modul nicht: die Unterhaltsrente (§ 11 Abs 5), die Zulagen und § 11 Abs 6 ff. stehen in
   `AustrianLawLean.OFG.Rentenfuersorge`; die Hinterbliebenenrente (§ 11 Abs 3) der Höhe nach ist nicht modelliert.
-* Heilfürsorge (§ 12, Krankenversicherung, Krankengeld) und die übrigen Begünstigungen und Fürsorgemaßnahmen (§§ 2, 5 bis
-  10, 13, 13e, 15a ff.) und das Verfahren (§§ 3, 17 ff.). Die Entschädigungen der §§ 13a, 13c und 14 bis 14d stehen in
+* Heilfürsorge (§ 12: `AustrianLawLean.OFG.Heilfuersorge`), Begünstigungen (§§ 5a bis 7: `AustrianLawLean.OFG.Beguenstigungen`),
+  Verfahren (§§ 3, 16, 18: `AustrianLawLean.OFG.Verfahren`); die übrigen Begünstigungen und Fürsorgemaßnahmen (§§ 2, 8 bis
+  10, 13, 13e, 15a). Die Entschädigungen der §§ 13a, 13c und 14 bis 14d stehen in
   `AustrianLawLean.OFG.Haftentschaedigung`.
 
 Keine Rechtsauskunft. Siehe README.
