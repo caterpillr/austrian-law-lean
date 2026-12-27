@@ -82,6 +82,38 @@ class Test(unittest.TestCase):
             self.assertRegex(e["fundstelle"], r"^(RGBl|BGBl)\. (III )?Nr\. \d+/\d{4}$", nr)
         self.assertIn(">Thailand<", seite)
 
+    def test_steuerseite(self):
+        """Jeder Vertrag des Themas „Steuern und Zoll“ steht genau einmal in der Tabelle oder unter „Weitere Verträge“."""
+        s = l.daten()["seiten"]["steuern"]
+        thema = {g["gesetzesnummer"] for g in l.zweiseitige() if l.thema_von(g) == "steuern"}
+        self.assertEqual(set(s["eintraege"]) | set(s["weitere"]), thema)
+        self.assertEqual(set(s["eintraege"]) & set(s["weitere"]), set())
+        spalten = {c["id"] for c in s["spalten"]}
+        for nr, e in s["eintraege"].items():
+            self.assertEqual(len(e["spalten"]), 1, nr)
+            self.assertLessEqual(set(e["spalten"]), spalten, nr)
+            self.assertRegex(e["fundstelle"], r"^(RGBl|BGBl)\. (III )?Nr\. \d+/\d{4}$", nr)
+        # Was vorher nach dem Titel bei diesem Thema lag, ist eingetragen oder ausdrücklich umgehängt.
+        muster = next(t for t in l.daten()["themen"] if t["id"] == "steuern")["muster"]
+        vorne = {t["id"] for t in l.daten()["themen"][:[t["id"] for t in l.daten()["themen"]].index("steuern")]}
+        for g in l.zweiseitige():
+            nr = g["gesetzesnummer"]
+            if re.search(muster, g["titel"]) and l.thema_von(g) not in vorne and nr not in l.daten()["zuordnung"]:
+                self.assertIn(nr, thema, g["titel"])
+        v = {g["gesetzesnummer"]: g for g in l.zweiseitige()}
+        for nr, spalte, fundstelle in [("20002157", "einkommen", "BGBl. III Nr. 182/2002"), ("20006495", "erbschaft", "BGBl. III Nr. 115/2009"),
+                                       ("20008367", "auskunft", "BGBl. III Nr. 107/2013"), ("20001584", "zoll", "BGBl. III Nr. 194/2001"),
+                                       ("20004252", "sonstiges", "BGBl. III Nr. 140/2005")]:
+            self.assertEqual((s["eintraege"][nr]["spalten"], s["eintraege"][nr]["fundstelle"]), ([spalte], fundstelle), nr)
+        self.assertEqual(l.thema_von(v["10005436"]), "grenze")
+        seite = l.einsetzen((ROOT / "site" / "steuervertraege.md").read_text(encoding="utf-8"))
+        self.assertNotIn("<!-- THEMA", seite)
+        links = Counter(LINK.findall(seite))
+        for nr in thema:
+            self.assertGreaterEqual(links[nr], 1, nr)
+        for text in ("Hongkong: <a", "Jersey: <a", "suspendiert seit 6. 12. 2023"):
+            self.assertIn(text, seite)
+
     def test_gekuerzter_titel(self):
         g = {"gesetzesnummer": "1", "typ": "Vertrag – Polen", "titel": ("x" * 90) + " (Polen und"}
         self.assertEqual(l.titel({**g, "titel": g["titel"].ljust(100, "y")}), "x" * 90 + " …")
