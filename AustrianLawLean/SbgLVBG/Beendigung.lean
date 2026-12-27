@@ -36,7 +36,7 @@ Zitate:
 
 ## Rechtsprechung
 
-Am 27. 12. 2026 im RIS (Justiz, Rechtssätze) nach „Landes-Vertragsbedienstetengesetz UND Entlassung“ und „… UND Kündigung“ gesucht: kein
+Am 27. 12. 2026 im RIS (Justiz, Rechtssätze) nach ‚Landes-Vertragsbedienstetengesetz UND Entlassung‘ und ‚… UND Kündigung‘ gesucht: kein
 Treffer. Andere Gerichte und Entscheidungstexte zu diesen Bestimmungen nicht ausgewertet.
 
 ## Geltungsbeginn
@@ -53,9 +53,9 @@ für Ausbildungen nach dem Inkrafttreten von LGBl. Nr. 78/2020 (Eingabe `nachNov
 
 ## Befunde
 
-* **Nach 48 Monaten ist nichts mehr zu ersetzen** (`ersatz_nach_48`), und der Ersatz sinkt mit jedem Monat (`ersatz_monoton`).
-* **Weibliche Vertragsbedienstete vor dem männlichen Regelpensionsalter** bleiben bis zum Anfall der Pension im Dienst, auch wenn die
-  Kündigungsfrist längst abgelaufen ist (`frau_ohne_anfall`).
+* **Nach 48 Monaten ist nichts mehr zu ersetzen** (`sbgEnde_ersatz_nach_48`), und mit keinem weiteren Monat wird der Ersatz größer (`sbgEnde_ersatz_monoton`).
+* **Weibliche Vertragsbedienstete vor dem männlichen Regelpensionsalter:** Stützt sich die Kündigung auf § 66 Abs 2 Z 8, wirkt sie erst mit
+  dem Anfall der Pension, auch wenn die Kündigungsfrist längst abgelaufen ist (`sbgEnde_frau_ohne_anfall`). Bei anderen Gründen gilt das nicht.
 
 ## Nicht modelliert
 
@@ -65,7 +65,7 @@ für Ausbildungen nach dem Inkrafttreten von LGBl. Nr. 78/2020 (Eingabe `nachNov
 
 -/
 
--- Modultabelle: §§ 64 Abs 3 und 5, 66, 67 Abs 1, 68, 69 Salzburger L-VBG (Gründe, Entlassung, Ausbildungskosten, Fristende, Anfechtung) | `ersatz_nach_48`, `ersatz_monoton`, `frau_ohne_anfall`
+-- Modultabelle: §§ 64 Abs 3 und 5, 66, 67 Abs 1, 68, 69 Salzburger L-VBG (Gründe, Entlassung, Ausbildungskosten, Fristende, Anfechtung) | `sbgEnde_ersatz_nach_48`, `sbgEnde_ersatz_monoton`, `sbgEnde_frau_ohne_anfall`
 
 namespace AustrianLawLean.SbgLVBG.Beendigung
 
@@ -87,8 +87,9 @@ inductive Grund where
   | z2 (ungeeignet : Wertung)
   /-- Z 3: Arbeitserfolg trotz Ermahnungen nicht erreicht. -/
   | z3 (erfolgFehlt : Wertung) (ermahnt entlassungInFrage : Bool)
-  /-- Z 4a: ärztliche Ausbildung nach Dienstantritt erfolgreich abgeschlossen (lit a bis c; lit d nur unmittelbar anschließend). -/
-  | z4a (abgeschlossen nachDienstantritt additivfach unmittelbarAnschliessend : Bool)
+  /-- Z 4a: ärztliche Ausbildung nach Dienstantritt erfolgreich abgeschlossen (lit a bis c; lit d nur unmittelbar anschließend). `binnenJahr`: § 66 Abs 2a, die
+  Kündigung wird binnen eines Jahres ab Vorlage des Diploms ausgesprochen (Ende der Frist: `z4aFristEnde`). -/
+  | z4a (abgeschlossen nachDienstantritt additivfach unmittelbarAnschliessend binnenJahr : Bool)
   /-- Z 5: handlungsunfähig. -/
   | z5 (handlungsunfaehig : Bool)
   /-- Z 6: abträgliches Verhalten; nicht, wenn die Entlassung in Frage kommt. -/
@@ -110,11 +111,11 @@ def traegt : Grund → Wertung
   | .z1 w e => if e then .nein else w
   | .z2 w => w
   | .z3 w ermahnt e => if e || !ermahnt then .nein else w
-  | .z4a ok nach additiv unmittelbar => if ok && nach && (!additiv || unmittelbar) then .ja else .nein
+  | .z4a ok nach additiv unmittelbar binnenJahr => if ok && nach && (!additiv || unmittelbar) && binnenJahr then .ja else .nein
   | .z5 h => if h then .ja else .nein
   | .z6 w e => if e then .nein else w
   | .z7 w geburt beginn ende =>
-      if Datum.le (beginn.plusJahre 10).vortag ende then
+      if zehnJahreVoll beginn ende then
         match hat50 geburt ende with
         | .ja => .nein
         | .nein => w
@@ -228,7 +229,7 @@ def aufgeloestKraftGesetzes (urteilMitAmtsverlust vorbehalten verlorenAt erforde
 inductive Ende64 where
   /-- Einverständliche Lösung. -/
   | einvernehmen
-  /-- Vorzeitige Auflösung durch Entlassung (§ 69 Abs 2). -/
+  /-- Jede andere vorzeitige Auflösung, vor allem die Entlassung (§ 69 Abs 2), auch der Austritt ohne wichtigen Grund. -/
   | entlassung
   /-- Austritt aus wichtigem Grund nach § 69 Abs 5. -/
   | austrittAusGrund
@@ -257,20 +258,20 @@ def ausbildungskostenErsatz (stichtag : Datum) (nachNovelle2020 : Bool) (kosten 
 /-! ## Sätze -/
 
 /-- Wer 48 volle Monate oder länger geblieben ist, ersetzt nichts. -/
-theorem ersatz_nach_48 (kosten ansatz monate : Nat) (e : Ende64) (h : 48 ≤ monate) :
+theorem sbgEnde_ersatz_nach_48 (kosten ansatz monate : Nat) (e : Ende64) (h : 48 ≤ monate) :
     ersatzBetrag kosten ansatz monate e = 0 := by
   have : 48 - monate = 0 := by omega
   cases e <;> simp [ersatzBetrag, this]
 
 /-- Jeder weitere Monat macht den Ersatz höchstens kleiner. -/
-theorem ersatz_monoton (kosten ansatz : Nat) (e : Ende64) (a b : Nat) (h : a ≤ b) :
+theorem sbgEnde_ersatz_monoton (kosten ansatz : Nat) (e : Ende64) (a b : Nat) (h : a ≤ b) :
     ersatzBetrag kosten ansatz b e ≤ ersatzBetrag kosten ansatz a e := by
   have hm : kosten * (48 - b) / 48 ≤ kosten * (48 - a) / 48 :=
     Nat.div_le_div_right (Nat.mul_le_mul_left _ (by omega))
   cases e <;> simp only [ersatzBetrag] <;> (try split) <;> omega
 
 /-- Die Schwelle „übersteigen“ beidseitig, die Kürzung und die Befreiungen an einem Beispiel: Ansatz 3 000 €, Schwelle 2 100 €. -/
-theorem ersatz_beispiele :
+theorem sbgEnde_ersatz_beispiele :
     ersatzBetrag 210000 300000 0 .einvernehmen = 0 ∧
     ersatzBetrag 210001 300000 0 .einvernehmen = 210001 ∧
     ersatzBetrag 480000 300000 12 .sonstigeKuendigung = 360000 ∧
@@ -283,7 +284,7 @@ theorem ersatz_beispiele :
 
 /-- § 66 Abs 2b: Ohne Anfall wirkt die Kündigung nicht; liegt er nach dem Fristende, erst dann; für Männer und andere Gründe mit
 dem Fristende. -/
-theorem frau_ohne_anfall :
+theorem sbgEnde_frau_ohne_anfall :
     wirksamAb ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ true true true none = some .nochNicht ∧
     wirksamAb ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ true true true (some ⟨2027, 6, 1⟩) = some (.mitAnfall ⟨2027, 6, 1⟩) ∧
     wirksamAb ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ true true true (some ⟨2027, 3, 1⟩) = some (.mitFristende ⟨2027, 3, 31⟩) ∧
@@ -293,26 +294,27 @@ theorem frau_ohne_anfall :
     wirksamAb ⟨2027, 7, 1⟩ ⟨2027, 9, 30⟩ true true true none = none := by decide
 
 /-- § 66 Abs 2a: Vorlage am 7. März 2026, ein Jahr später ist Sonntag; mit 30 Tagen Hemmung. -/
-theorem z4a_frist :
+theorem sbgEnde_z4a_frist :
     z4aFristEnde ⟨2026, 3, 7⟩ 0 = some (.am (Datum.toTag ⟨2027, 3, 8⟩)) ∧ z4aFristEnde ⟨2026, 3, 7⟩ 30 = some (.am (Datum.toTag ⟨2027, 4, 6⟩)) ∧
     z4aFristEnde ⟨2022, 7, 31⟩ 0 = none := by
   decide +kernel
 
 /-- § 66 Abs 4: nur mit dem Personalvertretungsgesetz. -/
-theorem anfechtung_beispiele :
+theorem sbgEnde_anfechtung_beispiele :
     anfechtungsEnde true ⟨2026, 9, 7⟩ = some (.am (Datum.toTag ⟨2027, 3, 8⟩)) ∧ anfechtungsEnde false ⟨2026, 9, 7⟩ = none ∧
     anfechtungsEnde true ⟨2022, 7, 31⟩ = none := by decide +kernel
 
 /-- Die Gründe an Grenzfällen: Additivfach nur unmittelbar anschließend, Z 9 nur mit 65, Bildungskarenz nie. -/
-theorem gruende_beispiele :
-    traegt (.z4a true true true false) = .nein ∧ traegt (.z4a true true true true) = .ja ∧ traegt (.z4a true false false false) = .nein ∧
+theorem sbgEnde_gruende_beispiele :
+    traegt (.z4a true true true false true) = .nein ∧ traegt (.z4a true true true true true) = .ja ∧
+    traegt (.z4a true false false false true) = .nein ∧ traegt (.z4a true true false false false) = .nein ∧
     traegt (.z9 false .ja) = .nein ∧ traegt (.z9 true .ja) = .ja ∧
     traegt (.z7 .ja ⟨1970, 1, 1⟩ ⟨2010, 1, 1⟩ ⟨2027, 6, 30⟩) = .nein ∧ grundAus true (.z5 true) = .nein ∧
     grundAus false (.z5 true) = .ja ∧ grundAus false (.z5 false) = .offen ∧
     grundAusAm ⟨2027, 7, 1⟩ false (.z5 true) = none ∧ grundAusAm ⟨2027, 6, 30⟩ false (.z5 true) = some .ja := by decide
 
 /-- § 64 Abs 3 und § 69: Folgen, Gründe, Auflösung kraft Gesetzes und die Grenzen der Geltung. -/
-theorem entlassung_beispiele :
+theorem sbgEnde_entlassung_beispiele :
     entlassungFolge ⟨2027, 6, 30⟩ .nein .ja = some .alsKuendigung ∧ entlassungFolge ⟨2027, 7, 1⟩ .ja .ja = none ∧
     entlassungFolge ⟨2022, 8, 1⟩ .nein .nein = some .unwirksam ∧ traegtEntlassung (.z1 true false) = .nein ∧
     traegtEntlassung (.z5 .nein .ja true false) = .ja ∧ traegtEntlassung (.z5 .ja .ja false false) = .nein ∧
@@ -320,7 +322,7 @@ theorem entlassung_beispiele :
     aufgeloestKraftGesetzes true false false false = true := by decide
 
 /-- § 67 und § 68: Monatsende und ein Fünftel. -/
-theorem frist_und_urlaub :
+theorem sbgEnde_frist_und_urlaub :
     fristende ⟨2027, 4, 1⟩ (.monate 3) = some (.am (Datum.toTag ⟨2027, 7, 31⟩)) ∧
     sonderurlaubMinuten true true false false false 2400 = 480 ∧ sonderurlaubMinuten true true true true false 2400 = 0 ∧
     sonderurlaubMinuten true true true true true 2400 = 480 ∧ sonderurlaubMinuten false true false false false 2400 = 0 := by decide

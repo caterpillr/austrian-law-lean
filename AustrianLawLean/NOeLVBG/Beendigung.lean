@@ -40,7 +40,7 @@ Zitate:
 
 ## Rechtsprechung
 
-Am 27. 12. 2026 im RIS (Justiz, Rechtssätze) nach „Landes-Vertragsbedienstetengesetz UND Entlassung“ und „… UND Kündigung“ gesucht: kein
+Am 27. 12. 2026 im RIS (Justiz, Rechtssätze) nach ‚Landes-Vertragsbedienstetengesetz UND Entlassung‘ und ‚… UND Kündigung‘ gesucht: kein
 Treffer. RS0029273 (Unverzüglichkeit der Kündigung von Vertragsbediensteten) ist im oberösterreichischen Modul zitiert und hier nicht
 gerechnet.
 
@@ -48,7 +48,7 @@ gerechnet.
 
 § 60 gilt in dieser Fassung seit 6. 1. 2026, in Abs 1 und 4 gleichlautend seit 16. 6. 2025; § 61 seit 17. 6. 2025 (lit i neu),
 § 62 seit 1. 1. 2015, § 63 seit 17. 8. 2021 (Vergleich im Kopf von `NOeLVBG.Kuendigung`). Die Funktionen mit `stichtag` geben vor
-16. 6. 2025 (Altersende) beziehungsweise 17. 8. 2021 (Entlassung, Anfechtung) `none`.
+16. 6. 2025 (Altersende, Anfechtung) beziehungsweise 17. 8. 2021 (Entlassungsfolge) `none`.
 
 ## Lesarten
 
@@ -61,7 +61,7 @@ gerechnet.
 * **Die NÖ-Liste hat keinen Nichteignungsgrund**, wie ihn § 53 Abs 2 Z 2 Oö. LVBG nennt; weil die Aufzählung nicht erschöpfend ist, folgt
   daraus kein „nein“.
 * **Eine nicht angefochtene Kündigung oder Entlassung wird wirksam**, auch wenn sie rechtsunwirksam war (§ 61 Abs 3, § 63 Abs 6;
-  `nach_frist_wirksam`).
+  am Beispiel eines Zugangs am 7. Februar 2027: `noeEnde_nach_frist_wirksam`).
 
 ## Nicht modelliert
 
@@ -72,7 +72,7 @@ gerechnet.
 
 -/
 
--- Modultabelle: §§ 60, 61 Abs 2 und 3, 62, 63 NÖ LVBG (Altersende, Kündigungsgründe, Entlassung, Fristende, Anfechtung, Auflösung kraft Gesetzes) | `altersende_grenzen`, `nach_frist_wirksam`, `verlust_tafel`
+-- Modultabelle: §§ 60, 61 Abs 2 und 3, 62, 63 NÖ LVBG (Altersende, Kündigungsgründe, Entlassung, Fristende, Anfechtung, Auflösung kraft Gesetzes) | `noeEnde_altersende_grenzen`, `noeEnde_nach_frist_wirksam`, `noeEnde_verlust_tafel`
 
 namespace AustrianLawLean.NOeLVBG.Beendigung
 
@@ -119,7 +119,7 @@ def traegt : Grund → Wertung
   | .f unkuendbar anfall ende => if unkuendbar && Datum.le anfall ende then .ja else .nein
   | .g unkuendbar alt pension => if unkuendbar && alt then pension else .nein
   | .h w geburt beginn ende =>
-      if Datum.le (beginn.plusJahre 10).vortag ende then
+      if zehnJahreVoll beginn ende then
         match hat50 geburt ende with
         | .ja => .nein
         | .nein => w
@@ -189,9 +189,10 @@ def anerkennbar : Folge → Bool
 
 /-! ## § 61 Abs 3 und § 63 Abs 6: Anfechtung -/
 
-/-- Letzter Tag der Anfechtung: ein Monat nach dem Zugang (§ 61 Abs 3 Kündigung, § 63 Abs 6 Entlassung). Vor dem 17. 8. 2021 `none`. -/
+/-- Letzter Tag der Anfechtung: ein Monat nach dem Zugang (§ 61 Abs 3 Kündigung, § 63 Abs 6 Entlassung). Vor dem 16. 6. 2025 `none`: Nur ab der davor liegenden
+Fassung des § 61 ist Abs 3 verglichen. -/
 def anfechtungsEnde (zugang : Datum) : Option Ende :=
-  if Datum.lt zugang ⟨2021, 8, 17⟩ then none else some (monatsfrist zugang 1)
+  if Datum.lt zugang ⟨2025, 6, 16⟩ then none else some (monatsfrist zugang 1)
 
 /-- Wirkt die Beendigung endgültig? Nicht angefochten bis zum Ende: ja, auch wenn sie rechtsunwirksam war; die Entschädigung nach
 § 25 Abs 3 entfällt dann. `nein` = noch nicht endgültig. Gilt für die Kündigung nach § 61 Abs 1 und die Entlassung nach § 63 Abs 2;
@@ -245,21 +246,22 @@ Entlassung gewirkt hat. -/
 def urteilLoestAuf (entlassungBeiBeamten _bedingtNachgesehen bereitsEntlassen : Bool) : Option Bool :=
   if bereitsEntlassen then none else some entlassungBeiBeamten
 
-/-- § 63 Abs 4: Löst der Verlust einer Staatsangehörigkeit auf? `vorbehalten` = Verwendung nach § 9 Abs 1; `restAt`, `restErfasst` = was
+/-- § 63 Abs 4: Löst der Verlust einer Staatsangehörigkeit auf? `vorbehalten` = Verwendung nach § 9 Abs 1; `verlorenAt` = die österreichische ging verloren,
+sonst sagt `verlorenErfasst`, ob die verlorene die eines vom § 4 Abs 1 erfassten Landes war (der Verlust einer anderen löst nichts auf); `restAt`, `restErfasst` = was
 nach dem Verlust bleibt (österreichisch beziehungsweise ein vom § 4 Abs 1 erfasstes Land). Eine Nachsicht wie im oberösterreichischen
 Gesetz nennt der Text nicht. -/
-def verlustLoestAuf (vorbehalten verlorenAt restAt restErfasst : Bool) : Bool :=
+def verlustLoestAuf (vorbehalten verlorenAt verlorenErfasst restAt restErfasst : Bool) : Bool :=
   if vorbehalten then verlorenAt
   else if verlorenAt then !restErfasst
-  else !(restErfasst || restAt)
+  else verlorenErfasst && !(restErfasst || restAt)
 
 /-! ## Sätze -/
 
-/-- Kein Grund allein führt zu „nein“. -/
-theorem grund_nie_nein (g : Grund) : grundAus g ≠ .nein := by unfold grundAus; split <;> decide
+/-- Ausgewiesen (folgt aus der Definition von `grundAus`): Kein Grund allein führt zu „nein“. -/
+theorem noeEnde_grund_nie_nein (g : Grund) : grundAus g ≠ .nein := by unfold grundAus; split <;> decide
 
 /-- lit f und g setzen die Unkündbarkeit voraus; lit h schließt mit 50 Jahren und zehn Dienstjahren aus; lit i nur nach Ermahnung. -/
-theorem gruende_beispiele :
+theorem noeEnde_gruende_beispiele :
     traegt (.f false ⟨2020, 1, 1⟩ ⟨2027, 1, 31⟩) = .nein ∧ traegt (.f true ⟨2020, 1, 1⟩ ⟨2027, 1, 31⟩) = .ja ∧
     traegt (.g false true .ja) = .nein ∧ traegt (.g true true .ja) = .ja ∧ traegt (.g true false .ja) = .nein ∧
     traegt (.h .ja ⟨1970, 1, 1⟩ ⟨2010, 1, 1⟩ ⟨2027, 6, 30⟩) = .nein ∧
@@ -269,36 +271,36 @@ theorem gruende_beispiele :
     grundAusAm ⟨2025, 6, 16⟩ (.d true) = some .ja ∧ traegt (.b .ja false false) = .nein := by decide
 
 /-- Entlassungsgründe lit a und e: beide Bedingungen nötig. -/
-theorem entlassungsgruende :
+theorem noeEnde_entlassungsgruende :
     traegtEntlassung (.a true false) = .nein ∧ traegtEntlassung (.a true true) = .ja ∧
     traegtEntlassung (.e .ja false false) = .nein ∧ traegtEntlassung (.e .ja true true) = .nein ∧
     traegtEntlassung (.e .ja true false) = .ja := by decide
 
 /-- § 60 Abs 4 und 5: nur die rechtsunwirksame Entlassung ist anerkennbar. -/
-theorem entlassungFolge_tafel :
+theorem noeEnde_entlassungFolge_tafel :
     entlassungFolge ⟨2027, 1, 1⟩ .nein .ja = some .alsKuendigung ∧ entlassungFolge ⟨2027, 1, 1⟩ .nein .nein = some .unwirksam ∧
     entlassungFolge ⟨2027, 1, 1⟩ .ja .nein = some .entlassung ∧ entlassungFolge ⟨2021, 8, 16⟩ .ja .ja = none ∧
     anerkennbar .unwirksam = true ∧ anerkennbar .alsKuendigung = false ∧ anerkennbar .entlassung = false := by decide
 
 /-- Zugang am 7. Februar 2027: die Monatsfrist endet am Montag, dem 8. März. Am Tag danach ist die Beendigung endgültig. -/
-theorem nach_frist_wirksam :
+theorem noeEnde_nach_frist_wirksam :
     endgueltigWirksam ⟨2027, 2, 7⟩ false ⟨2027, 3, 8⟩ = some .nein ∧ endgueltigWirksam ⟨2027, 2, 7⟩ false ⟨2027, 3, 9⟩ = some .ja ∧
-    endgueltigWirksam ⟨2027, 2, 7⟩ true ⟨2027, 3, 9⟩ = some .nein ∧ endgueltigWirksam ⟨2021, 8, 16⟩ false ⟨2027, 1, 1⟩ = none := by
+    endgueltigWirksam ⟨2027, 2, 7⟩ true ⟨2027, 3, 9⟩ = some .nein ∧ endgueltigWirksam ⟨2025, 6, 15⟩ false ⟨2027, 1, 1⟩ = none := by
   decide +kernel
 
 /-- § 62: zwei Wochen ab Mittwoch, dem 3. März 2027, und drei Monate ab 1. April. -/
-theorem fristende_beispiele :
+theorem noeEnde_fristende_beispiele :
     fristende ⟨2027, 3, 3⟩ (.wochen 2) = some (.offen (Datum.toTag ⟨2027, 3, 17⟩) (Datum.toTag ⟨2027, 3, 21⟩)) ∧
     fristende ⟨2027, 4, 1⟩ (.monate 3) = some (.am (Datum.toTag ⟨2027, 7, 31⟩)) := by decide
 
 /-- Ein Fünftel von 40 Stunden sind 8 Stunden; aufgerundet bei Rest. -/
-theorem sonderurlaub_beispiele :
+theorem noeEnde_sonderurlaub_beispiele :
     sonderurlaubMinuten true true 2400 = 480 ∧ sonderurlaubMinuten true true 2401 = 481 ∧ sonderurlaubMinuten false true 2400 = 0 ∧
     sonderurlaubMinuten true false 2400 = 0 := by decide
 
 /-- lit f: Geburt 2. Juni 1962: Anspruch vorhanden, Ende 31. Dezember 2027; entsteht er erst im März 2028, dann mit 31. März 2028; ohne
 Anspruch spätestens mit Ende 2030. Am 1. Jänner Geborene sind offen. -/
-theorem altersende_grenzen :
+theorem noeEnde_altersende_grenzen :
     altersende ⟨1962, 6, 2⟩ (some ⟨2027, 12, 31⟩) = some ⟨2027, 12, 31⟩ ∧
     altersende ⟨1962, 6, 2⟩ (some ⟨2028, 1, 1⟩) = some ⟨2028, 1, 31⟩ ∧
     altersende ⟨1962, 6, 2⟩ (some ⟨2028, 3, 15⟩) = some ⟨2028, 3, 31⟩ ∧
@@ -307,16 +309,17 @@ theorem altersende_grenzen :
     altersende ⟨1950, 6, 2⟩ none = none := by decide
 
 /-- § 63 Abs 4: in vorbehaltener Verwendung genügt der Verlust der österreichischen Staatsbürgerschaft, sonst nicht. -/
-theorem verlust_tafel :
-    verlustLoestAuf true true false true = true ∧ verlustLoestAuf false true false true = false ∧
-    verlustLoestAuf false true false false = true ∧ verlustLoestAuf false false true false = false ∧
-    verlustLoestAuf false false false false = true ∧ verlustLoestAuf true false true true = false := by decide
+theorem noeEnde_verlust_tafel :
+    verlustLoestAuf true true false false true = true ∧ verlustLoestAuf false true false false true = false ∧
+    verlustLoestAuf false true false false false = true ∧ verlustLoestAuf false false true true false = false ∧
+    verlustLoestAuf false false true false false = true ∧ verlustLoestAuf true false true true true = false ∧
+    verlustLoestAuf false false false false false = false := by decide
 
 /-- § 63 Abs 3 letzter Satz: Die bedingte Nachsicht ist unerheblich. -/
-theorem nachsicht_unerheblich (e b : Bool) : urteilLoestAuf e true b = urteilLoestAuf e false b := rfl
+theorem noeEnde_nachsicht_unerheblich (e b : Bool) : urteilLoestAuf e true b = urteilLoestAuf e false b := rfl
 
 /-- Nach wirksamer Entlassung bleibt nichts aufzulösen. -/
-theorem urteil_beispiele :
+theorem noeEnde_urteil_beispiele :
     urteilLoestAuf true true false = some true ∧ urteilLoestAuf false true false = some false ∧
     urteilLoestAuf true false true = none := by decide
 

@@ -41,7 +41,7 @@ theorem frage_ooe_entlassung :
 open AustrianLawLean.OoeLVBG.Beendigung in
 /-- **Frage:** Mir wurde in Oberösterreich die Kündigung am 7. September 2026 zugestellt. Ist der 8. März 2027 noch rechtzeitig für eine
 Klage?
-**Antwort:** Ja. Die sechs Monate würden am Sonntag, dem 7. März 2027, enden; das Modell verschiebt auf Montag, den 8. März. -/
+**Antwort:** Ja. Die sechs Monate würden am Sonntag, dem 7. März 2027, enden; weil das ein Sonntag ist, läuft die Frist nach der zivilrechtlichen Regel erst am Montag, dem 8. März, ab. -/
 theorem frage_ooe_klage :
     (klageEnde false ⟨2026, 9, 7⟩ ⟨2026, 10, 31⟩).map (fun e => e.rechtzeitig (Datum.toTag ⟨2027, 3, 8⟩)) = some .ja := by decide +kernel
 
@@ -57,7 +57,7 @@ theorem frage_noe_alter :
 open AustrianLawLean.NOeLVBG.Beendigung in
 /-- **Frage:** Ich habe in Niederösterreich die Entlassung am 7. Februar 2027 erhalten und nicht geklagt. Kann ich sie im April noch anfechten?
 **Antwort:** Nein. Die Monatsfrist ist abgelaufen; die Entlassung ist rechtswirksam, und die Entschädigung nach § 25 Abs 3 ist ausgeschlossen
-(§ 63 Abs 6). Zu anderen Ansprüchen sagt das Modell nichts. -/
+(§ 63 Abs 6). Über andere Ansprüche ist damit nichts gesagt. -/
 theorem frage_noe_anfechtung :
     endgueltigWirksam ⟨2027, 2, 7⟩ false ⟨2027, 4, 1⟩ = some .ja := by decide +kernel
 
@@ -87,8 +87,8 @@ theorem frage_sbg_frau :
 
 open AustrianLawLean.SbgLVBG.Beendigung in
 /-- **Frage:** Ist eine geplante Bildungskarenz in Salzburg für das Land ein Kündigungsgrund?
-**Antwort:** Nein (§ 66 Abs 3a). Das hilft dort, wo das Land einen Grund braucht, also nach Ablauf der Frist des § 66 Abs 1 (zwei
-beziehungsweise sieben Jahre); vorher muss es keinen Grund angeben. -/
+**Antwort:** Nein (§ 66 Abs 3a): Die Bildungskarenz darf nicht als Grund dienen. Was das vor Ablauf der Frist des § 66 Abs 1 (zwei
+beziehungsweise sieben Jahre) bewirkt, sagt der Text nicht. -/
 theorem frage_sbg_bildungskarenz :
     grundAus true (.z5 true) = .nein := by decide
 

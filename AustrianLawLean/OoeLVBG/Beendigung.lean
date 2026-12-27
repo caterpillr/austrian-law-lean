@@ -58,9 +58,9 @@ Die Kündigungsgründe prüft `grundAusAm` erst ab 1. 8. 2021. § 51 und § 53 g
 
 ## Befunde
 
-* **Die Kündigungsgründe sind nur Beispiele.** Trägt keine Ziffer, ist der Grund `offen`, nicht „nein“ (`ziffer_nie_nein_allein`).
+* **Die Kündigungsgründe sind nur Beispiele.** Trägt keine Ziffer, ist der Grund `offen`, nicht „nein“ (`ooeEnde_ziffer_nie_nein_allein`).
 * **Befristung mit bestimmter Arbeit unter sechs Monaten: die zwei Bestimmungen decken sich nicht.** § 53 Abs 4 erlaubt die
-  Vereinbarung, § 51 Abs 1 Z 7 nennt für die Kündigung nur die Dauer über sechs Monate und die Vertretung (`bestimmte_arbeit_offen`).
+  Vereinbarung, § 51 Abs 1 Z 7 nennt für die Kündigung nur die Dauer über sechs Monate und die Vertretung (`ooeEnde_bestimmte_arbeit_offen`).
 * **Entlassung ohne Entlassungsgrund.** Ist der angeführte Grund ein Kündigungsgrund, wirkt sie als Kündigung, sonst ist sie rechtsunwirksam, beides
   aber erst mit der Feststellung durch das Gericht.
 
@@ -75,7 +75,7 @@ Die Kündigungsgründe prüft `grundAusAm` erst ab 1. 8. 2021. § 51 und § 53 g
 
 -/
 
--- Modultabelle: §§ 51, 53 Abs 2 und 4, 54, 55 Oö. LVBG (Gründe, Entlassungsfolge, Fristende, Klagefristen, Auflösung durch Urteil) | `bestimmte_arbeit_offen`, `entlassungFolge_tafel`, `ziffer7_genau`
+-- Modultabelle: §§ 51, 53 Abs 2 und 4, 54, 55 Oö. LVBG (Gründe, Entlassungsfolge, Fristende, Klagefristen, Auflösung durch Urteil) | `ooeEnde_bestimmte_arbeit_offen`, `ooeEnde_entlassungFolge_tafel`, `ooeEnde_ziffer7_genau`
 
 namespace AustrianLawLean.OoeLVBG.Beendigung
 
@@ -115,7 +115,7 @@ def hat50 (geburt ende : Datum) : Wertung :=
   else if ende = (geburt.plusJahre 50).vortag then .offen else .nein
 
 /-- Zehn Jahre in diesem Dienstverhältnis zugebracht: erfüllt mit Ablauf des Tages vor dem zehnten Jahrestag des Beginns. -/
-def hatZehnJahre (dienstbeginn ende : Datum) : Bool := Datum.le (dienstbeginn.plusJahre 10).vortag ende
+def hatZehnJahre (dienstbeginn ende : Datum) : Bool := zehnJahreVoll dienstbeginn ende
 
 /-- Trägt die Ziffer? `nein` heißt nur: diese Ziffer nicht. -/
 def traegt : Ziffer → Wertung
@@ -237,7 +237,9 @@ def fristende (zugang : Datum) (f : OoeLVBG.Kuendigung.Frist) : Option Ende :=
     | .monate n => .am (Datum.toTag (endeMonate zugang n))
 
 /-- § 54 Abs 1a: Wer im Anschluss an eine Karenz kündigt, muss die Frist des Abs 1 nicht einhalten, wenn die Kündigung zwei Monate vor
-Ablauf der Karenz erklärt wird (`karenzende` = letzter Karenztag; zurückgerechnet wird vom Tag danach). Lesart für zurückgerechnete
+Ablauf der Karenz erklärt wird (`karenzende` = letzter Karenztag; zurückgerechnet wird vom Tag danach). Auch der Tag nach dem rechnerisch
+letzten Tag ist stets `offen`: „zwei Monate vor Ablauf“ lässt sich bei Karenz bis 31. August auch als Erklärung am 1. Juli lesen
+(Gegenlesart zum letzten Tag 30. Juni). Lesart für zurückgerechnete
 Fristen: Fällt der letzte Tag auf einen freien Tag, ist nach dem vorangehenden Werktag bis zum Tag nach dem rechnerischen Ende `offen`.
 `anschlussAnKarenz`: das Dienstverhältnis soll mit Wirksamkeit unmittelbar im Anschluss an eine Karenz nach dem (Oö.) MSchG, (Oö.) VKG
 oder § 48 Abs 4 Z 1 enden. Verzichtet der Dienstgeber, gilt die Ausnahme auch bei späterer Erklärung. Vor dem 1. 1. 2015 `none`. -/
@@ -274,22 +276,28 @@ structure Staat where
   /-- Staatsangehörigkeit eines vom § 3 Abs 2 erfassten Landes (EWR, Gleichgestellte). -/
   erfasst : Bool
 
-/-- § 55 Abs 4 Z 1 und 2: Löst der Verlust einer Staatsangehörigkeit das Dienstverhältnis auf? `rest` ist das, was danach bleibt. -/
-def verlustLoestAuf (verlorenAt : Bool) (rest : Staat) (nachsichtVorher inlaenderArbeitsplatz neuerArbeitsplatzBinnenDreiMonaten : Bool) :
+/-- § 55 Abs 4 Z 1 und 2: Löst der Verlust einer Staatsangehörigkeit das Dienstverhältnis auf? `verlorenAt`: die österreichische ging
+verloren; sonst sagt `verlorenErfasst`, ob die verlorene die eines vom § 3 Abs 2 erfassten Landes war (der Verlust einer anderen löst nichts
+auf). `rest` ist das, was danach bleibt. -/
+def verlustLoestAuf (verlorenAt verlorenErfasst : Bool) (rest : Staat) (nachsichtVorher inlaenderArbeitsplatz neuerArbeitsplatzBinnenDreiMonaten : Bool) :
     Bool :=
   if verlorenAt then !(rest.erfasst || nachsichtVorher || (inlaenderArbeitsplatz && neuerArbeitsplatzBinnenDreiMonaten))
-  else !(rest.at_ || rest.erfasst || nachsichtVorher)
+  else verlorenErfasst && !(rest.at_ || rest.erfasst || nachsichtVorher)
 
 /-! ## § 51 Abs 5 bis 7: Verlängerung und Klagefristen -/
 
 /-- § 51 Abs 5: Verlängerung über den 780. Lebensmonat hinaus. Vereinbart spätestens sechs Monate vor dem bisherigen Ende, um höchstens
-zwölf Monate, aus wichtigem dienstlichem Interesse, längstens bis zum 840. Lebensmonat. Vereinbarungen vor dem 1. 8. 2021: `none`. Endet die Verlängerung genau am 70. Geburtstag, ist es `offen`: Der 840. Lebensmonat ist mit
+zwölf Monate, aus wichtigem dienstlichem Interesse, längstens bis zum 840. Lebensmonat. Die neue Frist muss nach dem bisherigen Ende liegen. „Sechs Monate vor“ lässt sich vom Ende zurück
+oder von der Vereinbarung vorwärts rechnen; wo nur die Vorwärtsrechnung reicht (Monatsende: Ende 28. Februar, Vereinbarung am 31. August),
+ist es `offen`. Vereinbarungen vor dem 1. 8. 2021: `none`. Endet die Verlängerung genau am 70. Geburtstag, ist es `offen`: Der 840. Lebensmonat ist mit
 dessen Beginn vollendet (§ 903 ABGB). -/
 def verlaengerungZulaessig (geburt bisherEnde neuEnde vereinbartAm : Datum) (interesse : Wertung) : Option Wertung :=
   if Datum.lt vereinbartAm ⟨2021, 8, 1⟩ then none else some <|
-    if Datum.le (vereinbartAm.plusMonate 6) bisherEnde && Datum.le neuEnde (bisherEnde.plusMonate 12)
+    if Datum.le (vereinbartAm.plusMonate 6) bisherEnde && Datum.lt bisherEnde neuEnde && Datum.le neuEnde (bisherEnde.plusMonate 12)
         && Datum.le neuEnde (geburt.plusMonate 840) then
-      if neuEnde = geburt.plusMonate 840 then (match interesse with | .nein => .nein | _ => .offen) else interesse
+      if neuEnde = geburt.plusMonate 840 || !Datum.le vereinbartAm (monateZurueck bisherEnde 6) then
+        (match interesse with | .nein => .nein | _ => .offen)
+      else interesse
     else .nein
 
 /-- § 51 Abs 6 und 7: letzter Tag der Klagefrist. Allgemein sechs Monate ab dem Zugang der Beendigungserklärung; die Unwirksamkeit einer
@@ -301,26 +309,26 @@ def klageEnde (entlassungUnwirksam : Bool) (zugang beendigung : Datum) : Option 
 
 /-! ## Sätze -/
 
-/-- Eine einzelne nicht erfüllte Ziffer schließt die Kündigung nie aus. -/
-theorem ziffer_nie_nein_allein (z : Ziffer) : grundAus z ≠ .nein := by
+/-- Ausgewiesen (folgt aus der Definition von `grundAus`): Eine einzelne nicht erfüllte Ziffer schließt die Kündigung nie aus. -/
+theorem ooeEnde_ziffer_nie_nein_allein (z : Ziffer) : grundAus z ≠ .nein := by
   unfold grundAus; split <;> decide
 
 /-- Z 7 beidseitig: Wer mit dem Ende zehn Dienstjahre und das 50. Lebensjahr hat, kann nicht wegen Organisationsänderung gekündigt werden,
-auch wenn sie notwendig ist; einen Monat früher geboren zu sein, macht den Unterschied. -/
-theorem ziffer7_genau :
+auch wenn sie notwendig ist; ein Tag beim Geburtsdatum macht den Unterschied. -/
+theorem ooeEnde_ziffer7_genau :
     traegt (.z7 .ja ⟨1977, 6, 30⟩ ⟨2017, 7, 1⟩ ⟨2027, 6, 30⟩) = .nein ∧
     traegt (.z7 .ja ⟨1977, 7, 1⟩ ⟨2017, 7, 1⟩ ⟨2027, 6, 30⟩) = .offen ∧
     traegt (.z7 .ja ⟨1977, 7, 2⟩ ⟨2017, 7, 1⟩ ⟨2027, 6, 30⟩) = .ja ∧
     traegt (.z7 .ja ⟨1970, 1, 1⟩ ⟨2017, 7, 2⟩ ⟨2027, 6, 30⟩) = .ja ∧
     traegt (.z8 ⟨2027, 6, 30⟩ ⟨2027, 6, 30⟩) = .ja ∧ traegt (.z8 ⟨2027, 7, 1⟩ ⟨2027, 6, 30⟩) = .nein := by decide
 
-/-- Vereinbarbar sind für Befristete genau die Ziffern außer 7 und 8. -/
-theorem vereinbarbar_z7_z8 :
+/-- Ziffern 7 und 8 sind für Befristete nicht vereinbarbar, Z 5 und Z 4a zum Beispiel schon. -/
+theorem ooeEnde_vereinbarbar_z7_z8 :
     vereinbarbar (.z7 .ja ⟨1980, 1, 1⟩ ⟨2020, 1, 1⟩ ⟨2027, 1, 1⟩) = false ∧ vereinbarbar (.z8 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩) = false ∧
     vereinbarbar (.z5 true) = true ∧ vereinbarbar (.z4a false .nein) = true := by decide
 
 /-- Nur bestimmte Arbeit, höchstens sechs Monate: offen; bei Vertretung ja; ohne Vereinbarung nein. -/
-theorem bestimmte_arbeit_offen :
+theorem ooeEnde_bestimmte_arbeit_offen :
     befristetKuendbar ⟨2027, 1, 1⟩ ⟨false, true, false, true⟩ = some .offen ∧ befristetKuendbar ⟨2027, 1, 1⟩ ⟨true, false, false, true⟩ = some .ja ∧
     befristetKuendbar ⟨2021, 8, 1⟩ ⟨false, false, true, true⟩ = some .ja ∧ befristetKuendbar ⟨2027, 1, 1⟩ ⟨true, true, true, false⟩ = some .nein ∧
     befristetKuendbar ⟨2021, 7, 31⟩ ⟨true, false, false, true⟩ = none ∧
@@ -329,25 +337,25 @@ theorem bestimmte_arbeit_offen :
     bediensteteOhneGrund ⟨2021, 7, 31⟩ ⟨true, false, false, true⟩ = none := by decide
 
 /-- Die Tafel des § 51 Abs 3 an den vier entschiedenen und offenen Kombinationen und vor der Geltung. -/
-theorem entlassungFolge_tafel :
+theorem ooeEnde_entlassungFolge_tafel :
     entlassungFolge ⟨2027, 1, 1⟩ .ja .nein = some .entlassung ∧ entlassungFolge ⟨2027, 1, 1⟩ .nein .ja = some .alsKuendigung ∧
     entlassungFolge ⟨2027, 1, 1⟩ .nein .nein = some .unwirksam ∧ entlassungFolge ⟨2027, 1, 1⟩ .offen .ja = some .offen ∧
     entlassungFolge ⟨2021, 7, 31⟩ .ja .ja = none ∧ entlassungFolge ⟨2021, 8, 1⟩ .ja .ja = some .entlassung := by decide
 
 /-- § 55 Abs 2 Z 1 und Z 5: beide Bedingungen nötig. -/
-theorem entlassungsziffern :
+theorem ooeEnde_entlassungsziffern :
     traegtEntlassung (.z1 true false) = .nein ∧ traegtEntlassung (.z1 true true) = .ja ∧
     traegtEntlassung (.z5 .ja .nein true false) = .ja ∧ traegtEntlassung (.z5 .ja .ja true true) = .nein ∧
     traegtEntlassung (.z5 .ja .ja false false) = .nein ∧ traegtEntlassung (.z5 .offen .nein true false) = .offen := by decide
 
 /-- Zugang am 31. März 2027 mit drei Monaten Frist: Ende am 30. Juni. Zugang am 1. April: erst am 31. Juli. -/
-theorem fristende_beispiele :
+theorem ooeEnde_fristende_beispiele :
     fristende ⟨2027, 3, 31⟩ (.monate 3) = some (.am (Datum.toTag ⟨2027, 6, 30⟩)) ∧
     fristende ⟨2027, 4, 1⟩ (.monate 3) = some (.am (Datum.toTag ⟨2027, 7, 31⟩)) := by decide
 
 /-- § 54 Abs 1a an der Grenze (Karenz bis 31. August 2027: letzter Tag 30. Juni, ein Mittwoch), mit Verzicht, und bei Karenz bis
 31. Juli 2027 (letzter Tag 31. Mai, ein Montag) sowie bis 26. Februar 2027 (letzter Tag 26. Dezember 2026, ein Feiertag am Samstag). -/
-theorem karenz_grenzen :
+theorem ooeEnde_karenz_grenzen :
     karenzKuendigungOhneFrist true ⟨2027, 6, 30⟩ ⟨2027, 8, 31⟩ false = some .ja ∧
     karenzKuendigungOhneFrist true ⟨2027, 7, 1⟩ ⟨2027, 8, 31⟩ false = some .offen ∧
     karenzKuendigungOhneFrist true ⟨2027, 7, 2⟩ ⟨2027, 8, 31⟩ false = some .nein ∧
@@ -359,37 +367,41 @@ theorem karenz_grenzen :
     karenzKuendigungOhneFrist false ⟨2027, 6, 1⟩ ⟨2027, 8, 31⟩ true = some .nein := by decide +kernel
 
 /-- Vollzeit acht Stunden, halbe Stelle vier, und die Ausnahme des Abs 3 mit ihrer Rückausnahme. -/
-theorem stellensuche_beispiele :
+theorem ooeEnde_stellensuche_beispiele :
     stellensucheMinuten true true false false false 40 40 = 480 ∧ stellensucheMinuten true true false false false 20 40 = 240 ∧
     stellensucheMinuten true true true true false 40 40 = 0 ∧ stellensucheMinuten true true true true true 40 40 = 480 ∧
     stellensucheMinuten true true true false false 40 40 = 480 ∧ stellensucheMinuten true false false false false 40 40 = 0 ∧
     stellensucheMinuten false true false false false 40 40 = 0 := by decide
 
 /-- § 55 Abs 3: Z 2 nur bei Tat nach dem Inkrafttreten; nach bereits gewirkter Entlassung bleibt nichts aufzulösen. -/
-theorem urteil_beispiele :
+theorem ooeEnde_urteil_beispiele :
     urteilLoestAuf false true false false = some false ∧ urteilLoestAuf false true true false = some true ∧
     urteilLoestAuf true false false false = some true ∧ urteilLoestAuf true true true true = none ∧
     urteilLoestAuf false false true false = some false := by decide
 
 /-- Wer die österreichische Staatsbürgerschaft verliert und daneben eine erfasste hat, bleibt; ohne sie nicht. -/
-theorem verlust_beispiele :
-    verlustLoestAuf true ⟨false, true⟩ false false false = false ∧ verlustLoestAuf true ⟨false, false⟩ false false false = true ∧
-    verlustLoestAuf true ⟨false, false⟩ true false false = false ∧ verlustLoestAuf true ⟨false, false⟩ false true true = false ∧
-    verlustLoestAuf true ⟨false, false⟩ false false true = true ∧ verlustLoestAuf false ⟨false, false⟩ false false false = true ∧
-    verlustLoestAuf false ⟨true, false⟩ false false false = false := by decide
+theorem ooeEnde_verlust_beispiele :
+    verlustLoestAuf true false ⟨false, true⟩ false false false = false ∧ verlustLoestAuf true false ⟨false, false⟩ false false false = true ∧
+    verlustLoestAuf true false ⟨false, false⟩ true false false = false ∧ verlustLoestAuf true false ⟨false, false⟩ false true true = false ∧
+    verlustLoestAuf true false ⟨false, false⟩ false false true = true ∧ verlustLoestAuf false true ⟨false, false⟩ false false false = true ∧
+    verlustLoestAuf false true ⟨true, false⟩ false false false = false ∧ verlustLoestAuf false false ⟨false, false⟩ false false false = false := by
+  decide
 
 /-- § 51 Abs 5: sechs Monate Vorlauf, höchstens zwölf Monate, höchstens 840 Lebensmonate. -/
-theorem verlaengerung_grenzen :
+theorem ooeEnde_verlaengerung_grenzen :
     verlaengerungZulaessig ⟨1958, 1, 15⟩ ⟨2027, 1, 15⟩ ⟨2028, 1, 15⟩ ⟨2026, 7, 15⟩ .ja = some .offen ∧
     verlaengerungZulaessig ⟨1962, 1, 15⟩ ⟨2027, 1, 15⟩ ⟨2028, 1, 15⟩ ⟨2026, 7, 15⟩ .ja = some .ja ∧
     verlaengerungZulaessig ⟨1962, 1, 15⟩ ⟨2027, 1, 15⟩ ⟨2028, 1, 15⟩ ⟨2026, 7, 16⟩ .ja = some .nein ∧
     verlaengerungZulaessig ⟨1962, 1, 15⟩ ⟨2027, 1, 15⟩ ⟨2028, 1, 16⟩ ⟨2026, 7, 15⟩ .ja = some .nein ∧
     verlaengerungZulaessig ⟨1958, 1, 16⟩ ⟨2027, 1, 15⟩ ⟨2028, 1, 15⟩ ⟨2026, 7, 15⟩ .ja = some .ja ∧
     verlaengerungZulaessig ⟨1957, 12, 15⟩ ⟨2027, 1, 15⟩ ⟨2028, 1, 15⟩ ⟨2026, 7, 15⟩ .ja = some .nein ∧
-    verlaengerungZulaessig ⟨1962, 1, 15⟩ ⟨2027, 1, 15⟩ ⟨2028, 1, 15⟩ ⟨2021, 7, 31⟩ .ja = none := by decide
+    verlaengerungZulaessig ⟨1962, 1, 15⟩ ⟨2027, 1, 15⟩ ⟨2028, 1, 15⟩ ⟨2021, 7, 31⟩ .ja = none ∧
+    verlaengerungZulaessig ⟨1962, 1, 15⟩ ⟨2027, 2, 28⟩ ⟨2028, 2, 28⟩ ⟨2026, 8, 28⟩ .ja = some .ja ∧
+    verlaengerungZulaessig ⟨1962, 1, 15⟩ ⟨2027, 2, 28⟩ ⟨2028, 2, 28⟩ ⟨2026, 8, 31⟩ .ja = some .offen ∧
+    verlaengerungZulaessig ⟨1962, 1, 15⟩ ⟨2027, 1, 15⟩ ⟨2027, 1, 15⟩ ⟨2026, 7, 15⟩ .ja = some .nein := by decide
 
 /-- § 51 Abs 6 und 7: Fristenden; das Ende am Sonntag, dem 7. März 2027, rückt auf Montag, den 8. März. -/
-theorem klage_beispiele :
+theorem ooeEnde_klage_beispiele :
     klageEnde false ⟨2026, 9, 7⟩ ⟨2026, 10, 31⟩ = some (.am (Datum.toTag ⟨2027, 3, 8⟩)) ∧
     klageEnde true ⟨2027, 1, 4⟩ ⟨2027, 2, 7⟩ = some (.am (Datum.toTag ⟨2027, 3, 8⟩)) ∧
     klageEnde false ⟨2021, 7, 31⟩ ⟨2021, 8, 31⟩ = none := by decide +kernel
