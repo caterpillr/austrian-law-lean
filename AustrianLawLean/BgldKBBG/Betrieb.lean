@@ -56,7 +56,7 @@ Abgefragt am 27. 12. 2026 (Norm ‚Kinderbildungs- und -betreuungsgesetz‘ und 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 16, 17, 23 und 34 Bgld. KBBG 2009 (Burgenland): Schließtage, Mindestöffnung, Kündigung der Betreuungsvereinbarung, 2 m² je Kind, Strafrahmen | `schliesstag_beispiele`, `kuendigung_beispiele`
+-- Modultabelle: §§ 16, 17, 23 und 34 Bgld. KBBG 2009 (Burgenland): Schließtage, Mindestöffnung, Kündigung der Betreuungsvereinbarung, 2 m² je Kind, Strafrahmen | `schliesstag_beispiele`, `bgld_kuendigung_beispiele`
 
 namespace AustrianLawLean.BgldKBBG.Betrieb
 
@@ -114,7 +114,7 @@ theorem schliesstag_beispiele :
   decide +kernel
 
 /-- Mindestöffnung 20 Stunden (Hort mit vier Tagen 16) und Vormittag bzw. Nachmittag. -/
-theorem oeffnung_grenzen :
+theorem bgld_oeffnung_grenzen :
     mindestWoche ⟨2026, 12, 27⟩ false 1200 = some true ∧ mindestWoche ⟨2026, 12, 27⟩ false 1199 = some false ∧
     mindestWoche ⟨2026, 12, 27⟩ true 960 = some true ∧ mindestWoche ⟨2026, 12, 27⟩ true 959 = some false ∧
     mindestTag ⟨2026, 12, 27⟩ false 480 720 = some true ∧ mindestTag ⟨2026, 12, 27⟩ false 481 720 = some false ∧
@@ -125,7 +125,7 @@ theorem oeffnung_grenzen :
 
 /-- Kündigung: Zugang 6. Jänner 2027 wirkt zum 31. März (56 Tage sind der 3. März); Zugang 3. Februar zum 31. März (31. März
 ist genau 56 Tage später); 4. Februar zum 30. April. -/
-theorem kuendigung_beispiele :
+theorem bgld_kuendigung_beispiele :
     kuendigungZum false ⟨2027, 1, 6⟩ = some ⟨2027, 3, 31⟩ ∧
     kuendigungZum false ⟨2027, 2, 3⟩ = some ⟨2027, 3, 31⟩ ∧
     kuendigungZum false ⟨2027, 2, 4⟩ = some ⟨2027, 4, 30⟩ ∧
@@ -133,7 +133,7 @@ theorem kuendigung_beispiele :
   decide +kernel
 
 /-- Strafrahmen: 2.200 Euro mit bis zu vier Wochen Ersatzfreiheitsstrafe; Eltern 110 bis 440 Euro. -/
-theorem strafen_beispiele :
+theorem bgld_strafen_beispiele :
     strafrahmen ⟨2026, 12, 27⟩ false = some (0, 220000, some 4) ∧ strafrahmen ⟨2026, 12, 27⟩ true = some (11000, 44000, none) ∧
     strafrahmen ⟨2024, 9, 30⟩ true = none := by
   decide

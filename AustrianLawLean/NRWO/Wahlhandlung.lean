@@ -4,10 +4,10 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Nationalratswahl: Wahlzeit, Wahllokal, Wahlzeugen und Stimmabgabe (§§ 52 bis 73 NRWO 1992)
 
-Fassung: RIS, geltende Fassungen am 27. Dezember 2026 (Nationalrats-Wahlordnung 1992, Gesetzesnummer 10001199): § 52
+Fassung: RIS, geltende Fassungen am 27. Dezember 2026 (Nationalrats-Wahlordnung 1992, Gesetzesnummer `10001199`): § 52
 (`NOR40250839`; § 52 Abs 6 und 7 ab 1. Jänner 2028: `NOR40250853`, § 129 Abs 15), § 53 (`NOR12013950`), § 57 (`NOR40250842`), § 58 (`NOR40021151`), § 61 (`NOR40271265`), § 62
 (`NOR40250845`), § 63 (`NOR40152577`), § 65 (`NOR40250847`), § 66 (`NOR40250848`), § 67 (`NOR40088050`), § 68
-(`NOR40256583`), § 70 (`NOR40250851`), § 71 (`NOR40250852`), § 73 (`NOR40250855`). Quelle aller Zitate:
+(`NOR40256583`), § 70 (`NOR40250851`), § 71 (`NOR40250852`), § 72 (`NOR40250854`), § 73 (`NOR40250855`). Quelle aller Zitate:
 Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 § 52 Abs 2 NRWO 1992: „Das Ende der Wahlzeit darf nicht später als auf 17.00 Uhr festgelegt werden. Die Wahlsprengel,
@@ -42,12 +42,18 @@ Einspruch gemäß § 71 Abs. 1 erhoben wird.“
 Vertrauenspersonen und den Wahlzeugen sowie von den allenfalls im Wahllokal anwesenden Wählern nur so lange Einspruch erhoben
 werden, als die Person, deren Wahlberechtigung angefochten wird, ihre Stimme nicht abgegeben hat.“
 
+§ 72 Abs 2 NRWO 1992: „Werden Wahlsprengel gemäß Abs. 1 errichtet, so haben mobile Personen mit Behandlungsbedarf oder
+Pflegebedarf ihr Wahlrecht in den Wahllokalen der nach Abs. 1 zuständigen Sprengelwahlbehörden auszuüben.“ Abs 3 Satz 1:
+Die Sprengelwahlbehörde „kann sich mit ihren Hilfskräften, den Vertrauenspersonen und den Wahlzeugen zum Zweck der
+Entgegennahme der Stimmen von Personen mit Behandlungsbedarf oder Pflegebedarf, die in ihrer Mobilität eingeschränkt sind,
+auch in deren Liegeräume begeben.“
+
 § 73 Abs 1 NRWO 1992: „haben die Gemeindewahlbehörden, in Wien der Magistrat, spätestens am einundzwanzigsten Tag vor dem
 Wahltag besondere Wahlbehörden einzurichten“.
 
 ## Geltungsbeginn
 
-Die §§ 52, 61, 62, 65, 66, 68, 70, 71 und 73 wurden mit dem Wahlrechtsänderungsgesetz 2023 geändert (§ 129 Abs 14, ab
+Die §§ 52, 61, 62, 65, 66, 68, 70, 71, 72 und 73 wurden mit dem Wahlrechtsänderungsgesetz 2023 geändert (§ 129 Abs 14, ab
 1. Jänner 2024). Die Funktionen mit `wahltag` oder `stichtag` geben für die Zeit davor `none`; die übrigen (§§ 53, 58,
 67) sind Rechenschritte der heutigen Fassung. § 52 Abs 6 gilt ab 1. Jänner 2028 in neuer Fassung; `barrierefreiheit`
 unterscheidet das.
@@ -58,8 +64,12 @@ unterscheidet das.
 * ‚spätestens am … Tag nach dem Stichtag‘ bzw. ‚vor dem Wahltag‘ zählt Tageszahlen; § 123 Abs 1 verschiebt kein Ende.
 * Die Wahlzeit wird in Minuten seit Mitternacht eingegeben; 17.00 Uhr ist noch zulässig.
 * § 57 Abs 1: die Mindestzahl von zwei Zellen gilt „bei Wahlsprengeln von mehr als 500 Wahlberechtigten“; sonst eine.
-* § 67 Abs 3 ist eine zusätzliche Zulassung; mit Ausweis kommt es auf die Bekanntheit nicht an. Ohne Ausweis setzt sie
-  Mehrheit und fehlenden Einspruch voraus.
+* § 67 Abs 3 ist eine zusätzliche Zulassung für Wähler, die keine Urkunde „besitzen“; sie setzt Mehrheit und fehlenden
+  Einspruch voraus. Hat jemand den Ausweis nur nicht dabei, regelt das der Text nicht ausdrücklich: offen. Ergibt sich die
+  Identität aus der vorgelegten Urkunde nicht einwandfrei, entscheidet die Wahlbehörde (§ 71 Abs 1 und 2): offen.
+* § 72 Abs 3: Die Behörde „kann“ sich in den Liegeraum begeben; einen Anspruch darauf gibt das Modell nicht her. Rechnet es
+  den Besuch, muss die Person unbeobachtet ausfüllen können (Satz 2); nach § 73 Abs 2 Satz 1 ebenso vor der besonderen
+  Wahlbehörde.
 * § 52 Abs 8 nennt die „gemäß Abs. 6“ übermittelten Daten; die Übermittlung steht in Abs 7. Gerechnet ist nur die Frist.
 * § 68 Abs 1 gibt „jeden Wahlkartenwähler“ ohne Stimmzettel einen Ersatz, § 70 Abs 2 verlangt vor der Behörde der
   ursprünglichen Eintragung den schon ausgefolgten: Ohne ihn ist `abgabeEigeneBehoerde` offen.
@@ -78,14 +88,14 @@ Abgefragt am 27. Dezember 2026 beim VfGH (`NRWO §67`: 3 Treffer, `§71`: 2).
 
 ## Befunde
 
-* Wer ohne Ausweis kommt, darf nur wählen, wenn die Mehrheit der Wahlbehörde ihn kennt und niemand Einspruch erhebt
-  (`ohne_ausweis`); nach Abgabe der Stimme ist ein Einspruch nicht mehr möglich (`einspruch_nur_vorher`).
+* Wer keinen Ausweis besitzt, darf nur wählen, wenn die Mehrheit der Wahlbehörde ihn kennt und niemand Einspruch erhebt
+  (`nrwo_ohne_ausweis`); nach Abgabe der Stimme ist ein Einspruch nicht mehr möglich (`nrwo_einspruch_nur_vorher`).
 * Ein Wähler mit Wahlkarte braucht zusätzlich einen Ausweis (`wahlkarte_und_ausweis`), anders als der Wähler im
   Verzeichnis, für den die Bekanntheit nach § 67 Abs 3 genügen kann.
 
 ## Nicht modelliert
 
-* Die Einrichtung der Wahllokale (§§ 54 bis 56), die Vermerke (§ 69) und die besonderen Sprengel (§§ 72, 74: nicht Teil dieses Pakets).
+* Die Einrichtung der Wahllokale (§§ 54 bis 56), die Vermerke (§ 69) und die Wahl im Gefängnis und Ähnlichem (§ 74: nicht Teil dieses Pakets).
 * Teile zugeordneter Absätze: die Verbotszonen der Nachbargemeinde (§ 52 Abs 4), die Weiterleitung an die
   Landeswahlbehörden (§ 52 Abs 7 Satz 1), Eintragung auf dem leeren Stimmzettel und Vernichten des Kuverts (§ 68 Abs 1),
   versiegelte Behältnisse, Stimmzettelprüfung und Niederschrift (§ 73 Abs 3).
@@ -95,9 +105,21 @@ Abgefragt am 27. Dezember 2026 beim VfGH (`NRWO §67`: 3 Treffer, `§71`: 2).
 * @nicht-modelliert 10001199/p62/abs4: Mitwirkung des öffentlichen Sicherheitsdienstes auf Ersuchen des Wahlleiters.
 * @nicht-modelliert 10001199/p63/abs2: Die Behörde überzeugt sich, dass die Urne leer ist; keine genannte Rechtsfolge.
 * @nicht-modelliert 10001199/p65/abs3: Einzeleinlass, soweit ‚erforderlich erscheint‘ (Ermessen des Wahlleiters).
-* @nicht-modelliert 10001199/p66/abs5: Verweis auf § 72, der nicht Teil dieses Pakets ist (offen).
+* @nicht-modelliert 10001199/p66/abs5: reiner Verweis auf § 72 (dort gerechnet).
 * @nicht-modelliert 10001199/p66/abs6: Information in leicht lesbarer Form herstellen und verbreiten.
-* @nicht-modelliert 10001199/p73/abs2/satz1: sinngemäße Anwendung des § 72 Abs 3 und 4, die nicht Teil dieses Pakets sind (offen).
+* @nicht-modelliert 10001199/p52/abs2/satz1: Wer bestimmt, ob eine Gemeinde in Sprengel geteilt wird: Zuständigkeit.
+* @nicht-modelliert 10001199/p52/abs2/satz2: Wer Sprengel, Lokale, Verbotszonen und Wahlzeit festsetzt: Zuständigkeit.
+* @nicht-modelliert 10001199/p57/abs1/satz2: Mehrere Zellen „können“ aufgestellt werden (Ermessen).
+* @nicht-modelliert 10001199/p61/abs1/satz4: Eintrittsschein des Wahlzeugen, ohne genannte Rechtsfolge.
+* @nicht-modelliert 10001199/p66/abs3/satz1: Wer im Zweifel entscheidet; der Zweifel ist die Eingabe `offen`.
+* @nicht-modelliert 10001199/p66/abs3/satz2: Niederschrift über die Stimmabgabe mit Hilfe.
+* @nicht-modelliert 10001199/p67/abs3/satz2: Niederschrift über die Zulassung ohne Ausweis.
+* @nicht-modelliert 10001199/p72/abs1/satz1: Die Gemeindewahlbehörde „kann“ Anstaltssprengel errichten; ob, ist Eingabe.
+* @nicht-modelliert 10001199/p72/abs1/satz2: §§ 52 bis 54 sind sinngemäß zu beachten (Verweis).
+* @nicht-modelliert 10001199/p72/abs4: §§ 39, 40, 68 und 70 sind zu beachten (Verweis).
+* @nicht-modelliert 10001199/p73/abs1/satz2: Zusammensetzung der besonderen Wahlbehörde.
+* @nicht-modelliert 10001199/p73/abs1/satz3: Beisein von Wahlzeugen und akkreditierten Personen bei der besonderen Behörde.
+* @nicht-modelliert 10001199/p73/abs1/satz4: §§ 52 und 54 sind sinngemäß zu beachten (Verweis).
 * Die Wahlwerbung außerhalb der Verbotszone und die Waffenverbote nach anderen Gesetzen.
 * @nicht-modelliert 10001199/p53/abs1: Einteilung so, dass höchstens „etwa siebzig“ Wähler in der Stunde abgefertigt werden.
 * @nicht-modelliert 10001199/p53/abs2: Einteilung in Streulagen (Ermessen).
@@ -108,7 +130,7 @@ Abgefragt am 27. Dezember 2026 beim VfGH (`NRWO §67`: 3 Treffer, `§71`: 2).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 52 bis 73 NRWO 1992: Wahlhandlung | `ohne_ausweis`, `einspruch_nur_vorher`, `wahlzeugen_fristen`
+-- Modultabelle: §§ 52 bis 73 NRWO 1992: Wahlhandlung | `nrwo_ohne_ausweis`, `nrwo_einspruch_nur_vorher`, `wahlzeugen_fristen`, `heim_faelle`
 
 namespace AustrianLawLean.NRWO.Wahlhandlung
 
@@ -116,6 +138,9 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Inkrafttreten der Fassungen des Wahlrechtsänderungsgesetzes 2023: 1. Jänner 2024, als Tageszahl. -/
 def inkrafttreten : Nat := AVG.Fristen.tagNr 2024 1 1
+
+/-- Ein Wert der Fassung des Wahlrechtsänderungsgesetzes 2023: `none` für Wahltage davor. -/
+def ab2024 {α : Type} (wahltag : Nat) (x : α) : Option α := if wahltag < inkrafttreten then none else some x
 
 /-! ## Wahlzeit, Sprengel, Zellen (§§ 52, 53, 57) -/
 
@@ -137,7 +162,8 @@ def sprengelZulaessig (waehler : Nat) (zustimmung wahlgeheimnis : Bool) : Bool :
   30 ≤ waehler || (zustimmung && wahlgeheimnis)
 
 /-- § 57 Abs 1: Mindestzahl der Wahlzellen im Wahllokal.
-    @key 10001199/p57/abs1 -/
+    @key 10001199/p57/abs1/satz1
+    @key 10001199/p57/abs1/satz3 -/
 def wahlzellenMindestens (wahlberechtigte : Nat) : Nat := if 500 < wahlberechtigte then 2 else 1
 
 /-- Alle Grenzen beidseitig. -/
@@ -194,19 +220,20 @@ example : strafeImRahmen 21800 14 = true ∧ strafeImRahmen 21801 14 = false ∧
 /-- § 61 Abs 1: höchstens zwei Wahlzeugen je Partei und Wahlbehörde, wahlberechtigt, nur für Parteien mit veröffentlichtem
     Landeswahlvorschlag; namhaft gemacht „spätestens am zehnten Tag vor dem Wahltag“ durch den Vertreter oder einen
     Bevollmächtigten, schriftlich. `none` vor 2024.
-    @key 10001199/p61/abs1 -/
+    @key 10001199/p61/abs1/satz1
+    @key 10001199/p61/abs1/satz2 -/
 def wahlzeugeZulaessig (wahltag tag : Nat) (lwvVeroeffentlicht wahlberechtigt befugtSchriftlich : Bool)
     (bereitsBenannt : Nat) : Option Bool :=
   if wahltag < inkrafttreten then none
   else some (lwvVeroeffentlicht && wahlberechtigt && befugtSchriftlich && bereitsBenannt < 2 && tag + 10 ≤ wahltag)
 
 /-- § 61 Abs 1: Austausch eines Wahlzeugen „bis zum dritten Tag vor dem Wahltag“.
-    @key 10001199/p61/abs1 -/
+    @key 10001199/p61/abs1/satz3 -/
 def austauschZulaessig (wahltag tag : Nat) (befugt : Bool) : Option Bool :=
   if wahltag < inkrafttreten then none else some (befugt && tag + 3 ≤ wahltag)
 
 /-- § 73 Abs 1: Die besonderen Wahlbehörden sind „spätestens am einundzwanzigsten Tag vor dem Wahltag“ einzurichten.
-    @key 10001199/p73/abs1 -/
+    @key 10001199/p73/abs1/satz1 -/
 def besondereBehoerdeRechtzeitig (wahltag tag : Nat) : Option Bool :=
   if wahltag < inkrafttreten then none else some (tag + 21 ≤ wahltag)
 
@@ -256,7 +283,7 @@ def zutritt (wahltag : Nat) (p : Person) : Option Bool :=
     etwa Erwachsenenvertreter, handelt, ohne gewählt und bestätigt zu sein, darf nicht. `none` vor 2024.
     @key 10001199/p66/abs1
     @key 10001199/p66/abs2
-    @key 10001199/p66/abs3 -/
+    @key 10001199/p66/abs3/satz3 -/
 def hilfeZulaessig (wahltag : Nat) (behindert : Wertung) (selbstGewaehlt bestaetigt : Bool) : Option Wertung :=
   if wahltag < inkrafttreten then none
   else some (if selbstGewaehlt && bestaetigt then behindert else .nein)
@@ -275,15 +302,31 @@ example : zutritt (AVG.Fristen.tagNr 2024 9 29) (.waehler false) = some true ∧
     zutritt (AVG.Fristen.tagNr 2024 9 29) .sonstige = some false ∧
     zutritt (AVG.Fristen.tagNr 2024 9 29) .begleitperson = some true := by decide
 
-/-- § 67 Abs 1 und 3, § 71: Zulassung zur Stimmabgabe nach der Identität. Mit Ausweis ohne Einspruch: ja. Wird gegen eine
-    Person mit Ausweis Einspruch erhoben, entscheidet die Wahlbehörde (§ 71 Abs 1 und 2): offen. Ohne Ausweis nur, wenn die
-    Mehrheit der Wahlbehörde die Person kennt und kein Einspruch erhoben wird.
+/-- Wie es um den Ausweis des Wählers steht. -/
+inductive Ausweislage where
+  /-- Er legt eine Urkunde oder amtliche Bescheinigung vor; `einwandfrei`: die Identität ist daraus einwandfrei ersichtlich
+  (§ 67 Abs 1). -/
+  | vorgelegt (einwandfrei : Wertung)
+  /-- Er besitzt keine Urkunde oder Bescheinigung nach § 67 Abs 2. -/
+  | besitztKeine
+  /-- Er besitzt eine, hat sie aber nicht dabei. -/
+  | nichtDabei
+  deriving DecidableEq
+
+/-- § 67 Abs 1 und 3, § 71: Zulassung zur Stimmabgabe nach der Identität. Vorausgesetzt ist, dass der Wähler Namen und
+    Wohnadresse nennt und im Verzeichnis steht. Vorgelegter Ausweis, der die Identität einwandfrei zeigt, ohne Einspruch: ja.
+    Zeigt er sie nicht einwandfrei oder wird Einspruch erhoben, entscheidet die Wahlbehörde: offen. Wer keinen besitzt, wird
+    zugelassen, wenn die Mehrheit der Wahlbehörde ihn kennt und kein Einspruch erhoben wird. Wer ihn nur nicht dabei hat:
+    offen (‚Lesarten‘ im Kopf).
     @key 10001199/p67/abs1
-    @key 10001199/p67/abs3
+    @key 10001199/p67/abs3/satz1
+    @key 10001199/p71/abs1/satz1
     @key 10001199/p71/abs2 -/
-def identitaetZugelassen (ausweis mehrheitBekannt einspruch : Bool) : Wertung :=
-  if ausweis then (if einspruch then .offen else .ja)
-  else if mehrheitBekannt && !einspruch then .ja else .nein
+def identitaetZugelassen (lage : Ausweislage) (mehrheitBekannt einspruch : Bool) : Wertung :=
+  match lage with
+  | .vorgelegt einwandfrei => if einspruch then .offen else if einwandfrei == .ja then .ja else .offen
+  | .besitztKeine => if mehrheitBekannt && !einspruch then .ja else .nein
+  | .nichtDabei => .offen
 
 /-- § 71 Abs 1: Ein Einspruch ist nur so lange möglich, als die Stimme nicht abgegeben ist. Nur diese zeitliche Grenze; ob
     Zweifel über die Identität bestehen und wer Einspruch erheben darf, prüft die Funktion nicht.
@@ -291,30 +334,34 @@ def identitaetZugelassen (ausweis mehrheitBekannt einspruch : Bool) : Wertung :=
 def einspruchFristOffen (wahltag : Nat) (stimmeAbgegeben : Bool) : Option Bool :=
   if wahltag < inkrafttreten then none else some (!stimmeAbgegeben)
 
-/-- Ohne Ausweis nur mit Bekanntheit und ohne Einspruch; mit Ausweis und Einspruch entscheidet die Behörde. -/
-theorem ohne_ausweis :
-    identitaetZugelassen false true false = .ja ∧ identitaetZugelassen false true true = .nein ∧
-    identitaetZugelassen false false false = .nein ∧ identitaetZugelassen true false false = .ja ∧
-    identitaetZugelassen true false true = .offen := by decide
+/-- Ohne Ausweis nur mit Bekanntheit und ohne Einspruch; bei Zweifeln und Einspruch entscheidet die Behörde. -/
+theorem nrwo_ohne_ausweis :
+    identitaetZugelassen .besitztKeine true false = .ja ∧ identitaetZugelassen .besitztKeine true true = .nein ∧
+    identitaetZugelassen .besitztKeine false false = .nein ∧ identitaetZugelassen .nichtDabei true false = .offen ∧
+    identitaetZugelassen (.vorgelegt .ja) false false = .ja ∧ identitaetZugelassen (.vorgelegt .ja) false true = .offen ∧
+    identitaetZugelassen (.vorgelegt .nein) true false = .offen := by decide
 
 /-- Für jeden Wahltag ab 2024: Nach der Stimmabgabe gibt es keinen Einspruch mehr. -/
-theorem einspruch_nur_vorher (w : Nat) (h : inkrafttreten ≤ w) :
+theorem nrwo_einspruch_nur_vorher (w : Nat) (h : inkrafttreten ≤ w) :
     einspruchFristOffen w false = some true ∧ einspruchFristOffen w true = some false := by
   have h' : ¬ w < inkrafttreten := by omega
   simp [einspruchFristOffen, h']
 
 example : einspruchFristOffen (AVG.Fristen.tagNr 2019 9 29) false = none := by decide
 
-/-- § 70 Abs 1 und 2: Wähler mit Wahlkarte brauchen die Wahlkarte und zusätzlich einen Ausweis.
+/-- § 70 Abs 1: Wähler mit Wahlkarte brauchen die Wahlkarte und eine Urkunde, aus der sich „die Identität mit der in der
+    Wahlkarte bezeichneten Person ergibt“ (`identisch`). `none` vor 2024.
     @key 10001199/p70/abs1 -/
-def wahlkartenwaehlerZugelassen (wahltag : Nat) (wahlkarte ausweis : Bool) : Option Bool :=
-  if wahltag < inkrafttreten then none else some (wahlkarte && ausweis)
+def wahlkartenwaehlerZugelassen (wahltag : Nat) (wahlkarte ausweis : Bool) (identisch : Wertung) : Option Wertung :=
+  ab2024 wahltag (if wahlkarte && ausweis then identisch else .nein)
 
-/-- Anders als im Verzeichnis: ohne Ausweis nie mit Wahlkarte. -/
+/-- Anders als im Verzeichnis: ohne Ausweis nie mit Wahlkarte, auch wenn die Behörde die Person kennt. -/
 theorem wahlkarte_und_ausweis (w : Nat) (h : inkrafttreten ≤ w) :
-    wahlkartenwaehlerZugelassen w true false = some false ∧ identitaetZugelassen false true false = .ja := by
+    wahlkartenwaehlerZugelassen w true false .ja = some .nein ∧ identitaetZugelassen .besitztKeine true false = .ja ∧
+    wahlkartenwaehlerZugelassen w true true .offen = some .offen ∧
+    wahlkartenwaehlerZugelassen w true true .ja = some .ja := by
   have h' : ¬ w < inkrafttreten := by omega
-  simp [wahlkartenwaehlerZugelassen, identitaetZugelassen, h']
+  simp [wahlkartenwaehlerZugelassen, identitaetZugelassen, ab2024, h']
 
 /-- § 68 Abs 3: Wer sich beim Ausfüllen verschreibt, erhält auf Verlangen einen weiteren Stimmzettel.
     @key 10001199/p68/abs3 -/
@@ -331,9 +378,6 @@ def dienstleistendeStimmtHier (imEigenenSprengel wahlkarte : Bool) : Bool := imE
 example : dienstleistendeStimmtHier false false = false ∧ dienstleistendeStimmtHier false true = true := by decide
 
 /-! ## Wahllokale, Fristen und Wahlzelle (§§ 52 Abs 3, 4, 6 bis 8, 57 Abs 2 bis 6, 62 Abs 1) -/
-
-/-- Ein Wert der Fassung des Wahlrechtsänderungsgesetzes 2023: `none` für Wahltage davor. -/
-def ab2024 {α : Type} (wahltag : Nat) (x : α) : Option α := if wahltag < inkrafttreten then none else some x
 
 /-- § 52 Abs 3: Kundmachung ortsüblich und jedenfalls durch Anschlag am Gebäude des Wahllokals, mit Erinnerung an die
     Verbote des § 58 und Hinweis auf die Strafe. Ob sie „unverzüglich“ kam, ist nicht geprüft.
@@ -483,11 +527,42 @@ def abgabeEigeneBehoerde (wahltag : Nat) (ausgefolgterStimmzettel wahlkarteUeber
 def briefwahlkarteEntgegenzunehmen (wahltag : Nat) (inOeffnungszeit : Bool) : Option Bool :=
   if inOeffnungszeit then ab2024 wahltag true else none
 
-/-- § 73 Abs 2 Satz 2: Bei der Stimmabgabe vor der besonderen Wahlbehörde dürfen auch Wahlkartenstimmen anderer
-    Anwesender entgegengenommen werden. `none`: ohne diese Lage ordnet der Satz nichts an.
+/-- § 72 Abs 1 Satz 3 und § 73 Abs 2 Satz 2: Bei der Stimmabgabe im Anstaltssprengel oder vor der besonderen Wahlbehörde
+    dürfen auch Wahlkartenstimmen anderer Anwesender entgegengenommen werden. `none`: ohne diese Lage ordnen die Sätze nichts
+    an.
+    @key 10001199/p72/abs1/satz3
     @key 10001199/p73/abs2/satz2 -/
-def mitabgabeZulaessig (wahltag : Nat) (beiBesondererBehoerde anwesend : Bool) : Option Bool :=
-  if beiBesondererBehoerde && anwesend then ab2024 wahltag true else none
+def mitabgabeZulaessig (wahltag : Nat) (vorSonderbehoerde anwesend : Bool) : Option Bool :=
+  if vorSonderbehoerde && anwesend then ab2024 wahltag true else none
+
+/-- § 72 Abs 2: Ist ein Anstaltssprengel errichtet, müssen mobile Personen mit Behandlungs- oder Pflegebedarf, die dort
+    untergebracht sind, im Wahllokal dieses Sprengels wählen, auch mit Wahlkarte. `none`: sonst ordnet Abs 2 nichts an.
+    @key 10001199/p72/abs2/satz1
+    @key 10001199/p72/abs2/satz2 -/
+def imAnstaltssprengelZuWaehlen (wahltag : Nat) (sprengelErrichtet pflegebedarfDort mobil : Bool) : Option Bool :=
+  if sprengelErrichtet && pflegebedarfDort && mobil then ab2024 wahltag true else none
+
+/-- § 72 Abs 3 und § 73 Abs 2 Satz 1: Stimmabgabe im Liegeraum. `zustaendig`: die Behörde eines Anstaltssprengels oder die
+    besondere Wahlbehörde; `eingeschraenkt`: Behandlungs- oder Pflegebedarf mit eingeschränkter Mobilität. Kommt die Behörde,
+    ist das nur in Ordnung, wenn die Person unbeobachtet von den anderen ausfüllen kann. Ob sie kommt, liegt bei ihr („kann“).
+    `none`: außerhalb dieser Lage ordnen die Sätze nichts an.
+    @key 10001199/p72/abs3/satz1
+    @key 10001199/p72/abs3/satz2
+    @key 10001199/p73/abs2/satz1 -/
+def liegeraumZulaessig (wahltag : Nat) (zustaendig eingeschraenkt unbeobachtet : Bool) : Option Bool :=
+  if zustaendig && eingeschraenkt then ab2024 wahltag unbeobachtet else none
+
+/-- Pflegeheim: mit eigenem Sprengel wählen Mobile dort; ans Bett darf die Behörde nur, wenn unbeobachtet ausgefüllt werden
+    kann; ohne eigenen Sprengel regelt § 72 nichts. -/
+theorem heim_faelle :
+    imAnstaltssprengelZuWaehlen inkrafttreten true true true = some true ∧
+    imAnstaltssprengelZuWaehlen inkrafttreten true true false = none ∧
+    imAnstaltssprengelZuWaehlen inkrafttreten false true true = none ∧
+    liegeraumZulaessig inkrafttreten true true true = some true ∧
+    liegeraumZulaessig inkrafttreten true true false = some false ∧
+    liegeraumZulaessig inkrafttreten false true true = none ∧
+    liegeraumZulaessig inkrafttreten true false true = none ∧
+    liegeraumZulaessig 0 true true true = none := by decide
 
 /-- Wer die vor der besonderen Wahlbehörde abgegebenen Kuverts erhält und wie. -/
 inductive Verbleib where

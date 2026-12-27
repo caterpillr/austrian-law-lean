@@ -74,7 +74,7 @@ Abgefragt am 27. 12. 2026 (Norm ‚Kinderbildungs- und -betreuungsgesetz‘ und 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 16a, 20 und 69 S. KBBG 2019 (Salzburg): Widerruf und Suspendierung, Randzeiten, Mindestöffnung, Ferien, Höchststrafen | `randzeit_stufen`, `suspendierung_grenzen`, `ferien_grenzen`
+-- Modultabelle: §§ 16a, 20 und 69 S. KBBG 2019 (Salzburg): Widerruf und Suspendierung, Randzeiten, Mindestöffnung, Ferien, Höchststrafen | `randzeit_stufen`, `sbg_suspendierung_grenzen`, `ferien_grenzen`
 
 namespace AustrianLawLean.SbgKBBG.Betrieb
 
@@ -168,7 +168,7 @@ theorem randzeit_stufen :
   decide
 
 /-- Mindestöffnung: 20 Stunden an vier Tagen; mehr als sieben Tage gibt es nicht. -/
-theorem oeffnung_grenzen :
+theorem sbg_oeffnung_grenzen :
     mindestOeffnung ⟨2026, 12, 27⟩ 1200 4 = some true ∧ mindestOeffnung ⟨2026, 12, 27⟩ 1199 4 = some false ∧
     mindestOeffnung ⟨2026, 12, 27⟩ 1200 3 = some false ∧ mindestOeffnung ⟨2026, 12, 27⟩ 1200 8 = none := by
   decide
@@ -182,7 +182,7 @@ theorem ferien_grenzen :
 
 /-- Erste Suspendierung höchstens 28 Tage, weitere höchstens 56 ohne Zustimmung; Ausschluss nur nach weiterer
 Suspendierung und nie bei Besuchspflicht. -/
-theorem suspendierung_grenzen :
+theorem sbg_suspendierung_grenzen :
     suspendierungDauer ⟨2026, 12, 27⟩ true false 28 = some true ∧ suspendierungDauer ⟨2026, 12, 27⟩ true true 29 = some false ∧
     suspendierungDauer ⟨2026, 12, 27⟩ false false 56 = some true ∧ suspendierungDauer ⟨2026, 12, 27⟩ false false 57 = some false ∧
     suspendierungDauer ⟨2026, 12, 27⟩ false true 90 = some true ∧ umwandlung ⟨2026, 12, 27⟩ true true true .ja = some .nein ∧
@@ -193,7 +193,7 @@ theorem suspendierung_grenzen :
   decide
 
 /-- Widerruf: Aufnahme am 14. 9. 2026, bis 13. 12. möglich, am 14. 12. offen, am 15. 12. nicht mehr, nie ab vier Jahren. -/
-theorem widerruf_grenzen :
+theorem sbg_widerruf_grenzen :
     widerruf ⟨2026, 12, 1⟩ 3 true true ⟨2026, 9, 14⟩ ⟨2026, 12, 13⟩ = some true ∧
     widerruf ⟨2026, 12, 1⟩ 3 true true ⟨2026, 9, 14⟩ ⟨2026, 12, 14⟩ = none ∧
     widerruf ⟨2026, 12, 1⟩ 3 true true ⟨2026, 9, 14⟩ ⟨2026, 12, 15⟩ = some false ∧
@@ -204,7 +204,7 @@ theorem widerruf_grenzen :
   decide
 
 /-- Strafrahmen: 10.000, 3.000 und 500 Euro; vor dem 1. Mai 2026 keine Aussage. -/
-theorem strafrahmen_grenzen :
+theorem sbg_strafrahmen_grenzen :
     strafrahmen ⟨2026, 5, 1⟩ .ohneGenehmigung = some 1000000 ∧ strafrahmen ⟨2026, 5, 1⟩ .sonstige = some 300000 ∧
     strafrahmen ⟨2026, 5, 1⟩ .elternPflichten = some 50000 ∧ strafrahmen ⟨2026, 4, 30⟩ .sonstige = none := by
   decide

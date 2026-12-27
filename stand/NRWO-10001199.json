@@ -802,6 +802,19 @@
       "dateien": [
         "AustrianLawLean/NRWO/Stimmzettel.lean"
       ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR40250854",
+      "hash": "sha256:2bb4f720554946e9b9450ae6da6029d0f943c4244433e2e9571bcb51b157eae5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Wahlhandlung.lean"
+      ]
     }
   ],
   "judikatur": [

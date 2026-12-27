@@ -68,7 +68,7 @@ Abgefragt am 27. 12. 2026 (Norm ‚Kinderbildungs- und -betreuungsgesetz‘ und 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 10 bis 13, 29, 32 und 61 StKBBG 2019 (Steiermark): zwei Schließtage, Mittagessen ab mehr als sieben Stunden, Höchstöffnung, Mindestanwesenheit, Ausschluss bei Rückstand, Strafen | `oeffnung_grenzen`, `ausschluss_grenzen`, `strafen_grenzen`
+-- Modultabelle: §§ 10 bis 13, 29, 32 und 61 StKBBG 2019 (Steiermark): zwei Schließtage, Mittagessen ab mehr als sieben Stunden, Höchstöffnung, Mindestanwesenheit, Ausschluss bei Rückstand, Strafen | `stmk_oeffnung_grenzen`, `stmk_ausschluss_grenzen`, `stmk_strafen_grenzen`
 
 namespace AustrianLawLean.StmkKBBG.Betrieb
 
@@ -169,7 +169,7 @@ def elternStrafbar (stichtag : Datum) (platzKostenlosVerfuegbar besuchspflichtVe
 /-! ## Grenzen und Beispiele -/
 
 /-- Höchstöffnung an den Grenzen. -/
-theorem oeffnung_grenzen :
+theorem stmk_oeffnung_grenzen :
     oeffnungZulaessig ⟨2026, 12, 27⟩ .halbtag 360 = some true ∧ oeffnungZulaessig ⟨2026, 12, 27⟩ .halbtag 361 = some false ∧
     oeffnungZulaessig ⟨2026, 12, 27⟩ .ganztag 600 = some true ∧ oeffnungZulaessig ⟨2026, 12, 27⟩ .ganztag 601 = some false ∧
     oeffnungZulaessig ⟨2026, 12, 27⟩ .erweitert 840 = some true ∧ oeffnungZulaessig ⟨2026, 12, 27⟩ .erweitert 841 = some false ∧
@@ -182,7 +182,7 @@ theorem oeffnung_grenzen :
   decide
 
 /-- Vier Stunden und vier Tage (Krippe drei); das Erfordernis hebt nur die Stunden auf; Verhinderung erlaubt Fernbleiben. -/
-theorem anwesenheit_grenzen :
+theorem stmk_anwesenheit_grenzen :
     anwesenheitGenug ⟨2026, 12, 27⟩ false false false 5 240 = some true ∧
     anwesenheitGenug ⟨2026, 12, 27⟩ false false false 4 240 = none ∧
     anwesenheitGenug ⟨2026, 12, 27⟩ false false false 5 239 = some false ∧
@@ -195,7 +195,7 @@ theorem anwesenheit_grenzen :
 
 /-- Ausschluss: zwei rückständige Beiträge nur mit Mahnung und Einvernehmen; die Störung trägt ohne Mahnung; ein
 weggefallener Aufnahmegrund schließt immer aus. -/
-theorem ausschluss_grenzen :
+theorem stmk_ausschluss_grenzen :
     ausschluss ⟨2026, 12, 27⟩ false true false false false true 2 = some .kann ∧
     ausschluss ⟨2026, 12, 27⟩ false true false false false true 1 = some .nicht ∧
     ausschluss ⟨2026, 12, 27⟩ false true true false false false 3 = some .nicht ∧
@@ -206,7 +206,7 @@ theorem ausschluss_grenzen :
   decide
 
 /-- Strafrahmen: Erhalter bis 3.500 Euro, Eltern 110 bis 440 Euro und nur bei verfügbarem kostenlosem Platz. -/
-theorem strafen_grenzen :
+theorem stmk_strafen_grenzen :
     strafrahmen ⟨2026, 12, 27⟩ .erhalter = some (0, 350000) ∧ strafrahmen ⟨2026, 12, 27⟩ .eltern = some (11000, 44000) ∧
     strafrahmen ⟨2022, 9, 9⟩ .eltern = none ∧ elternStrafbar ⟨2026, 12, 27⟩ true true  = some true ∧ elternStrafbar ⟨2026, 12, 27⟩ false true  = some false ∧
     elternStrafbar ⟨2026, 12, 27⟩ true false  = some false := by

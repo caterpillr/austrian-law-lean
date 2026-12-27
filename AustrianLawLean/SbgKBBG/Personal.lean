@@ -84,7 +84,7 @@ Abgefragt am 27. 12. 2026 (Norm ‚Kinderbildungs- und -betreuungsgesetz‘ und 
 * §§ 27, 27a bis 31 (persönliche und fachliche Anstellungserfordernisse), § 32 (gruppenarbeitsfreie Dienstzeit).
 * § 26 Abs 5 Z 1, 2 und 4 (Fachkräfte bei Schulkindern, Schlüssel in den Ferien), § 26 Abs 5 Z 5 über die Schwelle
   hinaus (Qualifikation der Kraft für Lernzeiten).
-* § 33 Abs 2 bis 4.
+* § 33 Abs 1 Satz 3 (Fortbildung für ein Jahr auch im Jahr davor oder danach, „sofern es zweckmäßig ist“) und Abs 2 bis 4.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -206,7 +206,9 @@ def leitungsstunden (stichtag : Datum) (oeffentlich : Bool) (gruppen : Nat) : Op
 
 /-- § 33 Abs 1: Mindeststunden der Fortbildung je Kinderbetreuungsjahr für Beschäftigte öffentlicher Rechtsträger;
 `ermaessigt`: das Ausmaß wurde bei unter 50 % Beschäftigung reduziert (höchstens um die Hälfte: nicht unter 8). Liefert die
-kleinste noch zulässige Stundenzahl; `none` für private Rechtsträger. -/
+kleinste noch zulässige Stundenzahl; `none` für private Rechtsträger. Die Zahl gilt je Jahr ohne Verschiebung: „Sofern es
+zweckmäßig ist, kann die Fort- und Weiterbildung für ein Kinderbetreuungsjahr auch im Kinderbetreuungsjahr davor oder
+danach absolviert werden.“ (§ 33 Abs 1 Satz 3); ob das zweckmäßig ist, prüft die Funktion nicht. -/
 def fortbildungMindest (stichtag : Datum) (oeffentlich : Bool) (beschaeftigungProzent : Nat) (ermaessigt : Bool) :
     Option Nat :=
   if !ab2026 stichtag || !oeffentlich then none
@@ -226,12 +228,12 @@ theorem staffel_aufgerundet (n : Nat) : staffel n = (n + 1) / 2 := by
   (repeat' split) <;> omega
 
 /-- Die Staffel wächst mit der Gruppenzahl. -/
-theorem staffel_monoton (m n : Nat) (h : m ≤ n) : staffel m ≤ staffel n := by
+theorem sbg_staffel_monoton (m n : Nat) (h : m ≤ n) : staffel m ≤ staffel n := by
   rw [staffel_aufgerundet, staffel_aufgerundet]
   omega
 
 example : staffel 7 = 4 := by rw [staffel_aufgerundet]
-example : staffel 2 ≤ staffel 9 := staffel_monoton 2 9 (by decide)
+example : staffel 2 ≤ staffel 9 := sbg_staffel_monoton 2 9 (by decide)
 
 /-- Kleinkind-, alterserweiterte und Waldgruppen an den Schwellen. -/
 theorem zusatz_schwellen :
@@ -300,7 +302,7 @@ theorem leitung_staffel :
   decide
 
 /-- Fortbildung: 16 Stunden, bei unter 50 % auf 8 reduzierbar; Auffrischung binnen sieben Jahren. -/
-theorem fortbildung_grenzen :
+theorem sbg_fortbildung_grenzen :
     fortbildungMindest ⟨2026, 12, 27⟩ true 49 true = some 8 ∧ fortbildungMindest ⟨2026, 12, 27⟩ true 50 true = some 16 ∧
     fortbildungMindest ⟨2026, 12, 27⟩ true 30 false = some 16 ∧ fortbildungMindest ⟨2026, 12, 27⟩ false 30 false = none ∧
     auffrischungRechtzeitig ⟨2034, 5, 1⟩ ⟨2027, 5, 1⟩ ⟨2034, 5, 1⟩  = some true ∧ auffrischungRechtzeitig ⟨2034, 5, 1⟩ ⟨2027, 5, 1⟩ ⟨2034, 5, 2⟩  = some false := by

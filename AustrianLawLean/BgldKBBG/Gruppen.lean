@@ -56,7 +56,7 @@ Abgefragt am 27. 12. 2026: Norm ‚Kinderbildungs- und -betreuungsgesetz‘ (LVw
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 13 Bgld. KBBG 2009 (Burgenland): Höchstzahlen je Gruppe mit eineinhalbfacher Zählung, drei unter drei, drei mit Förderbedarf, Überschreitung, Herabsetzung | `kiga_grenzen`, `ueberschreitung_grenzen`
+-- Modultabelle: § 13 Bgld. KBBG 2009 (Burgenland): Höchstzahlen je Gruppe mit eineinhalbfacher Zählung, drei unter drei, drei mit Förderbedarf, Überschreitung, Herabsetzung | `kiga_grenzen`, `bgld_ueberschreitung_grenzen`
 
 namespace AustrianLawLean.BgldKBBG.Gruppen
 
@@ -135,7 +135,7 @@ theorem kiga_grenzen :
   decide
 
 /-- Alterserweiterte Gruppe: höchstens drei unter drei; Schulpflichtige zählen 1,5, in den Ferien einfach. -/
-theorem aeg_grenzen :
+theorem bgld_aeg_grenzen :
     einhaltung ⟨2026, 12, 27⟩ .alterserweitert false ⟨3, 10, 5, 0⟩ = some true ∧
     einhaltung ⟨2026, 12, 27⟩ .alterserweitert false ⟨3, 10, 6, 0⟩ = some false ∧
     einhaltung ⟨2026, 12, 27⟩ .alterserweitert true ⟨3, 10, 6, 0⟩ = some true ∧
@@ -144,7 +144,7 @@ theorem aeg_grenzen :
   decide
 
 /-- Überschreitung nur mit allen Voraussetzungen und 14 Tagen Vorlauf; Herabsetzung höchstens ein Jahr. -/
-theorem ueberschreitung_grenzen :
+theorem bgld_ueberschreitung_grenzen :
     ueberschreitungZulaessig ⟨2027, 1, 1⟩ true true true true ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some true ∧
     ueberschreitungZulaessig ⟨2027, 1, 1⟩ true true true true ⟨2027, 3, 1⟩ ⟨2027, 3, 14⟩ = some false ∧
     ueberschreitungZulaessig ⟨2027, 1, 1⟩ true true false true ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = some false ∧

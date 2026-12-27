@@ -211,7 +211,7 @@ theorem ohne_ausspruch_kein_ausschluss (i : Bool) (u : Nat) (h : inkrafttreten �
   simp [ausschluss, h']
 
 /-- Grenze des 1. Oktober 2011: davor schließt auch ohne Ausspruch aus, ab diesem Tag nicht. -/
-theorem uebergang_grenze :
+theorem nrwo_uebergang_grenze :
     ausschluss true (inkrafttreten - 1) false .verbotsgesetz ⟨24, 24⟩ = .ja ∧
     ausschluss true inkrafttreten false .verbotsgesetz ⟨24, 24⟩ = .nein ∧
     ausschluss true inkrafttreten true .verbotsgesetz ⟨24, 24⟩ = .ja := by decide
@@ -248,7 +248,7 @@ theorem dauer (u e : Nat) (h : u < e) (hn : inkrafttreten ≤ u) :
 example : besteht 10 (some 20) false 9 = .nein := by decide
 
 /-- Die Aufnahme nach dem Stichtag (100) bis zum Ende des Einsichtszeitraums (130). -/
-theorem aufnahme_faelle :
+theorem nrwo_aufnahme_faelle :
     aufnahmeBegehrbar 100 130 (some 101) 130 = .ja ∧ aufnahmeBegehrbar 100 130 (some 101) 131 = .nein ∧
     aufnahmeBegehrbar 100 130 (some 100) 120 = .offen ∧ aufnahmeBegehrbar 100 130 (some 99) 120 = .nein ∧ aufnahmeBegehrbar 100 130 (some 125) 120 = .offen ∧
     aufnahmeBegehrbar 100 130 none 120 = .offen := by decide

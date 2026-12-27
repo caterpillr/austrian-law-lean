@@ -42,10 +42,9 @@ Fassungen sind nicht verglichen. Eine Abweichung nach § 17 Abs 6 mit Bewilligun
 * **„Ab dem vierten Kind“, „ab dem zwölften Kind“** sind die gewichteten Kinder (Faktor 1,5, aufgerundet); ob die Schwelle
   nach dem Gewicht oder nach Köpfen zählt, sagt lit. a mit „Kinder von 0 bis 2 Jahren sind dabei mit dem Faktor 1,5 zu
   bewerten“ für das Gewicht.
-* **Krippe mit bis zu drei Kindern.** Abs 1 verlangt in jeder Gruppe zwei Personen und nimmt die Krippe von der Ausnahme für
-  höchstens sieben Kinder aus; Abs 3 lit. a verlangt „für bis zu drei Kinder mindestens eine Elementarpädagogin/ein
-  Elementarpädagoge“ und die zusätzliche Person erst „ab dem vierten Kind“. Ob dort eine Pädagogin allein genügt, lässt das
-  Modell offen (`none`).
+* **Krippe mit bis zu drei Kindern.** Eine Pädagogin allein genügt nicht: Abs 1 verlangt in jeder Gruppe zwei Personen und
+  nimmt „Kinderkrippen“ von der Ein-Personen-Regel ausdrücklich aus. Abs 3 lit. a nennt „mindestens“ eine Pädagogin und hebt
+  das nicht auf, sonst liefe die Ausnahme leer.
 * **„Höchstens sieben Kinder“** mit Doppelzählung der unter Dreijährigen.
 * **Kinderhäuser** verlangen drei Personen während der ganzen Öffnungszeit (lit. d); die Ein-Personen-Regel des Abs 1
   Satz 2 wendet das Modell dort nicht an.
@@ -76,7 +75,7 @@ Abgefragt am 27. 12. 2026 (Norm ‚Kinderbildungs- und -betreuungsgesetz‘ und 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 17, 19, 24 und 26 StKBBG 2019 (Steiermark): Personal je Gruppe, Krippenschlüssel, Leitung und Freistellung, gemeinsame Leitung, Vertretung ab sechs Wochen, drei Fortbildungstage | `krippe_personal`, `leitung_grenzen`
+-- Modultabelle: §§ 17, 19, 24 und 26 StKBBG 2019 (Steiermark): Personal je Gruppe, Krippenschlüssel, Leitung und Freistellung, gemeinsame Leitung, Vertretung ab sechs Wochen, drei Fortbildungstage | `krippe_personal`, `stmkLeitung_grenzen`
 
 namespace AustrianLawLean.StmkKBBG.Personal
 
@@ -123,12 +122,12 @@ def krippenHilfen (aeltere klein : Nat) : Nat :=
   if krippenZahl aeltere klein ≤ 3 then 0 else if krippenZahl aeltere klein ≤ 11 then 1 else 2
 
 /-- § 17 Abs 3 lit. a mit Abs 1: Personal der Krippe ausreichend? Mindestens zwei Personen (Abs 1), eine Pädagogin und die
-Hilfskräfte nach lit. a. Nicht erfüllt, aber `bewilligt` (Abs 6): `none`. Ebenso `none`, wenn bei bis zu drei (gewichteten)
-Kindern eine Pädagogin allein da ist: lit. a verlangt dort keine Hilfskraft, Abs 1 schon (‚Lesarten‘ im Kopf). -/
+Hilfskräfte nach lit. a. Nicht erfüllt, aber `bewilligt` (Abs 6): `none`. Eine Pädagogin allein reicht auch bei bis zu drei
+Kindern nicht (‚Lesarten‘ im Kopf). -/
 def krippePersonalGenug (stichtag : Datum) (aeltere klein paedagogen hilfen : Nat) (bewilligt : Bool) : Option Bool :=
   if !ab2023 stichtag then none
   else if decide (1 ≤ paedagogen ∧ 1 ≤ hilfen ∧ krippenHilfen aeltere klein ≤ hilfen) then some true
-  else if bewilligt || decide (1 ≤ paedagogen ∧ krippenHilfen aeltere klein = 0) then none
+  else if bewilligt then none
   else some false
 
 /-- § 19 Abs 1: Bestellung als Leiterin mit mindestens zwei Jahren (24 Monaten) im Fachdienst, außer die Landesregierung
@@ -151,8 +150,9 @@ def gemeinsameLeitung (stichtag : Datum) (gruppen standorte : Nat) (nahe bewilli
   else some (decide (standorte ≤ 1) || (nahe && decide (gruppen ≤ 8 ∧ standorte ≤ 2)) ||
     (bewilligt && decide (gruppen ≤ 12 ∧ standorte ≤ 3)))
 
-/-- § 24 Abs 2: Muss die Erhalterin für eine Vertretung sorgen? Wenn von einer Abwesenheit von mehr als sechs Wochen (42
-Tagen) auszugehen ist. -/
+/-- § 24 Abs 2 Satz 1: Muss die Erhalterin für eine Vertretung sorgen? Wenn von einer Abwesenheit von mehr als sechs Wochen
+(42 Tagen) auszugehen ist. Satz 2 (in den sechs Wochen mindestens zwei Personen je Gruppe im Kindergarten) prüft die Funktion
+nicht. -/
 def vertretungPflicht (stichtag : Datum) (erwarteteTage : Nat) : Option Bool :=
   if Datum.lt stichtag ⟨2023, 12, 13⟩ then none else some (decide (42 < erwarteteTage))
 
@@ -164,13 +164,15 @@ def fortbildungErfuellt (stichtag : Datum) (tage : Nat) (kindernotfall kindersch
 /-! ## Beispiele und Sätze -/
 
 /-- Krippenschlüssel an den Schwellen: drei Kinder keine Hilfsperson, vier eine, elf eine, zwölf zwei; zehn Kleine sind
-gewichtet 15. Eine Pädagogin allein: bei drei Kindern offen, bei vier zu wenig; ganz ohne Pädagogin immer zu wenig. -/
+gewichtet 15. Eine Pädagogin allein ist bei drei und bei vier Kindern zu wenig, mit Bewilligung entscheidet der Bescheid;
+ganz ohne Pädagogin zu wenig. -/
 theorem krippe_personal :
     krippenHilfen 3 0 = 0 ∧ krippenHilfen 4 0 = 1 ∧ krippenHilfen 11 0 = 1 ∧ krippenHilfen 12 0 = 2 ∧
     krippenHilfen 0 10 = 2 ∧ krippenHilfen 0 2 = 0 ∧
     krippePersonalGenug ⟨2026, 12, 27⟩ 0 10 1 2 false = some true ∧
     krippePersonalGenug ⟨2026, 12, 27⟩ 0 10 1 1 false = some false ∧
-    krippePersonalGenug ⟨2026, 12, 27⟩ 3 0 1 0 false = none ∧
+    krippePersonalGenug ⟨2026, 12, 27⟩ 3 0 1 0 false = some false ∧
+    krippePersonalGenug ⟨2026, 12, 27⟩ 3 0 1 0 true = none ∧
     krippePersonalGenug ⟨2026, 12, 27⟩ 3 0 1 1 false = some true ∧
     krippePersonalGenug ⟨2026, 12, 27⟩ 4 0 1 0 false = some false ∧
     krippePersonalGenug ⟨2026, 12, 27⟩ 3 0 0 2 false = some false ∧
@@ -194,7 +196,7 @@ theorem gruppe_personal_grenzen :
 
 /-- Leitung: zwei Jahre Fachdienst; Freistellung bis Vollzeit; an einem Standort ohne Grenze, sonst acht Gruppen an zwei,
 zwölf an drei Standorten. -/
-theorem leitung_grenzen :
+theorem stmkLeitung_grenzen :
     leiterEignung ⟨2026, 12, 27⟩ 24 false = some true ∧ leiterEignung ⟨2026, 12, 27⟩ 23 false = some false ∧
     freistellungStunden ⟨2026, 12, 27⟩ 2 3 40 = some 16 ∧ freistellungStunden ⟨2026, 12, 27⟩ 0 11 40 = some 40 ∧
     gemeinsameLeitung ⟨2026, 12, 27⟩ 9 1 false false = some true ∧

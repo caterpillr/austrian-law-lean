@@ -63,6 +63,9 @@ Landeswahlvorschlages hat durch jede gültige Bezeichnung seines Namens auf dem 
 * Die Reihenfolge der Ungültigkeitsgründe folgt dem Text; bei mehreren Gründen gibt das Modell den ersten an.
 * § 83 Abs 1 Z 4 und 5 („nur ein Bewerber“) werden auf den Fall ohne eingetragene Partei angewandt, auch wenn mehrere
   Bewerber derselben Partei genannt sind.
+* § 82 Abs 2 („jeweils eine Vorzugsstimme“): Auf dem leeren Stimmzettel zählt je Liste genau ein Name, wie nach § 79 Abs 5
+  (§ 82 Abs 3); zwei Namen auf derselben Liste oder ein Name einer anderen Partei zählen dort nicht. Die genannten Bewerber
+  stehen auf der genannten Liste ihrer Partei (Eingabe).
 * Eine Vorzugsstimme zählt nur aus dem Feld der gewählten Partei (§ 79 Abs 2 mit § 75 Abs 1: Felder „der gewählten Partei“
   in ihrer Spalte).
 * Ohne Kreuz ergeben mehrere Namen derselben Partei auf derselben Liste eine Stimme für die Partei (§ 78 Abs 2:
@@ -83,12 +86,12 @@ Abgefragt am 27. Dezember 2026 beim VfGH (`NRWO §78`, `§81`: je 1 Treffer; `§
   `kreuz_mit_unleserlichem_namen`):
   `ECLI:AT:VFGH:1996:WI2.1996`: »daß ein solcher Stimmzettel eine gültige Stimme für die FPÖ bildet«
   Dort auch: Ein Zeichen, das mehrere Parteien erfasst und offen lässt, welche gewählt ist, macht den Zettel ungültig
-  (`zwei_parteien_ungueltig`). Die Ziffern sind die der damaligen Fassung: ‚Z7‘ dort ist heute Z 8 (die heutige Z 7 kam 2013).
+  (`nrwo_zwei_parteien_ungueltig`). Die Ziffern sind die der damaligen Fassung: ‚Z7‘ dort ist heute Z 8 (die heutige Z 7 kam 2013).
 
 ## Befunde
 
 * Ein Kreuz und ein unleserlicher Name ergeben eine gültige Stimme ohne Vorzugsstimme (`kreuz_mit_unleserlichem_namen`).
-* Zwei angezeichnete Parteien machen den Zettel ungültig, Eintragungen retten ihn nicht (`zwei_parteien_ungueltig`).
+* Zwei angezeichnete Parteien machen den Zettel ungültig, Eintragungen retten ihn nicht (`nrwo_zwei_parteien_ungueltig`).
 * Ein Name, der auf der Liste des Feldes nicht steht, ergibt allein keine Stimme (bewiesen für das Feld der Landesliste) (`nur_unveroeffentlicht_ungueltig`).
 
 ## Nicht modelliert
@@ -97,15 +100,13 @@ Abgefragt am 27. Dezember 2026 beim VfGH (`NRWO §78`, `§81`: je 1 Treffer; `§
 * @nicht-modelliert 10001199/p80/abs2: Nichtamtliche Stimmzettel neben einem gültigen schaden nicht; sie sind nicht Eingabe.
 * @nicht-modelliert 10001199/p81/abs3: Zusätzliche Worte und Beilagen schaden nur, wenn sich ein Ungültigkeitsgrund ergibt; in
   den Eingaben enthalten.
-* @nicht-modelliert 10001199/p82/abs2: Vorzugsstimmen auf dem leeren Stimmzettel: dieselbe Regel wie § 79 Abs 5
-  (`vorzugsstimme`), mit Eintragungen aller drei Ebenen.
 * @nicht-modelliert 10001199/p83/abs2: Sinngemäße Geltung von § 81 Abs 1 Z 1 und 2 und Abs 2 und 3: Eingaben `amtlich` und
   `abgerissenUnklar` in `leererStimmzettel`, Kuvert wie oben.
 * @nicht-modelliert 10001199/p91/abs2: Wer die Summen je Stimmbezirk, Landes- und Regionalwahlkreis ermittelt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 78 bis 83, 91 NRWO 1992: gültiger Stimmzettel | `kreuz_mit_unleserlichem_namen`, `zwei_parteien_ungueltig`, `nur_unveroeffentlicht_ungueltig`
+-- Modultabelle: §§ 78 bis 83, 91 NRWO 1992: gültiger Stimmzettel | `kreuz_mit_unleserlichem_namen`, `nrwo_zwei_parteien_ungueltig`, `nur_unveroeffentlicht_ungueltig`, `leer_vorzugsstimmen`
 
 namespace AustrianLawLean.NRWO.Stimmzettel
 
@@ -225,7 +226,7 @@ theorem kreuz_mit_unleserlichem_namen :
 
 /-- Für jeden amtlichen, unversehrten Zettel: Zwei verschiedene angezeichnete Parteien machen ihn ungültig (Z 4),
     gleich was eingetragen ist. -/
-theorem zwei_parteien_ungueltig (z : Zettel) (p q : Nat) (r : List Nat) (ha : z.amtlich = true)
+theorem nrwo_zwei_parteien_ungueltig (z : Zettel) (p q : Nat) (r : List Nat) (ha : z.amtlich = true)
     (hb : z.abgerissenUnklar = false) (h : z.angezeichnet.eraseDups = p :: q :: r) : pruefe z = .ungueltig 4 := by
   simp [pruefe, ha, hb, h]
 
@@ -300,8 +301,8 @@ structure LeererZettel where
   /-- § 83 Abs 1 Z 6: Nummer des Landeswahlkreises und Buchstabe des Regionalwahlkreises sind eingesetzt und
       erkennbar. -/
   wahlkreisEingesetzt : Bool
-  /-- Die bezeichneten Bewerber: ihre Partei und die Liste. -/
-  bewerber : List (Nat × Liste)
+  /-- Die bezeichneten Bewerber: ihre Partei, die Liste und die Nummer des Bewerbers. -/
+  bewerber : List (Nat × Liste × Nat)
 
 /-- Ergebnis des leeren Stimmzettels. -/
 inductive LeerErgebnis where
@@ -317,10 +318,10 @@ def ohneZ6 (veroeffentlicht : List Nat) (z : LeererZettel) : LeerErgebnis :=
   | none =>
       match z.bewerber with
       | [] => .ungueltig 3
-      | (p, l) :: rest =>
+      | (p, l, _) :: rest =>
           if !(rest.all fun b => b.1 == p) then .ungueltig 1
           else if veroeffentlicht.contains p then .gueltig p
-          else if l == Liste.bund && rest.all (fun b => b.2 == Liste.bund) then .ungueltig 5 else .ungueltig 4
+          else if l == Liste.bund && rest.all (fun b => b.2.1 == Liste.bund) then .ungueltig 5 else .ungueltig 4
 
 /-- §§ 82 und 83: `veroeffentlicht`: die Parteien, deren Landeswahlvorschlag in diesem Landeswahlkreis veröffentlicht
     wurde. Ohne eingetragene Partei bestimmen die Bewerber die Partei (§ 82 Abs 3 mit § 78 Abs 2); Z 4 und 5 betreffen
@@ -339,6 +340,16 @@ def pruefeLeer (veroeffentlicht : List Nat) (z : LeererZettel) : LeerErgebnis :=
 def leererStimmzettel (wahltag : Nat) (veroeffentlicht : List Nat) (z : LeererZettel) : Option LeerErgebnis :=
   if wahltag < inkrafttreten then none else some (pruefeLeer veroeffentlicht z)
 
+/-- § 82 Abs 2: die Vorzugsstimme des Wahlkartenwählers auf der Liste `l` eines gültigen leeren Stimmzettels: genau ein
+    Bewerber dieser Liste ist genannt, und er gehört zur gewählten Partei. `none`: keine Vorzugsstimme oder ungültiger Zettel.
+    @key 10001199/p82/abs2 -/
+def vorzugsstimmeLeer (veroeffentlicht : List Nat) (z : LeererZettel) (l : Liste) : Option Nat :=
+  match pruefeLeer veroeffentlicht z with
+  | .gueltig p =>
+      let namen := ((z.bewerber.filter fun b => b.2.1 == l).map fun b => (b.1, b.2.2)).eraseDups
+      if vorzugsstimmeZaehlt (namen.map fun n => n.1 == p) then namen.head?.map (·.2) else none
+  | _ => none
+
 /-- Muster: Partei 1 eingetragen, Wahlkreis eingesetzt. -/
 def musterLeer : LeererZettel :=
   { amtlich := true, abgerissenUnklar := false, partei := some 1, unklar := false, wahlkreisEingesetzt := true,
@@ -350,14 +361,22 @@ theorem leer_jeder_grund :
     pruefeLeer [1] { musterLeer with amtlich := false } = .ungueltig 0 ∧
     pruefeLeer [1] { musterLeer with unklar := true } = .ungueltig 1 ∧
     pruefeLeer [1] { musterLeer with partei := none } = .ungueltig 3 ∧
-    pruefeLeer [1] { musterLeer with partei := none, bewerber := [(2, .region)] } = .ungueltig 4 ∧
-    pruefeLeer [1] { musterLeer with partei := none, bewerber := [(2, .bund)] } = .ungueltig 5 ∧
+    pruefeLeer [1] { musterLeer with partei := none, bewerber := [(2, .region, 1)] } = .ungueltig 4 ∧
+    pruefeLeer [1] { musterLeer with partei := none, bewerber := [(2, .bund, 1)] } = .ungueltig 5 ∧
     pruefeLeer [1] { musterLeer with wahlkreisEingesetzt := false } = .ungueltig 6 ∧
     pruefeLeer [2] { musterLeer with wahlkreisEingesetzt := false } = .ungueltig 2 ∧
-    pruefeLeer [1] { musterLeer with partei := none, bewerber := [(1, .land), (1, .bund)] } = .gueltig 1 ∧
-    pruefeLeer [1, 2] { musterLeer with partei := none, bewerber := [(1, .land), (2, .bund)] } = .ungueltig 1 ∧
-    pruefeLeer [1] { musterLeer with partei := none, bewerber := [(2, .bund), (2, .land)] } = .ungueltig 4 := by
+    pruefeLeer [1] { musterLeer with partei := none, bewerber := [(1, .land, 3), (1, .bund, 2)] } = .gueltig 1 ∧
+    pruefeLeer [1, 2] { musterLeer with partei := none, bewerber := [(1, .land, 3), (2, .bund, 1)] } = .ungueltig 1 ∧
+    pruefeLeer [1] { musterLeer with partei := none, bewerber := [(2, .bund, 1), (2, .land, 5)] } = .ungueltig 4 := by
   decide
+
+/-- Auf dem leeren Stimmzettel je Liste eine Vorzugsstimme: auf der Bundesliste ein Name (zählt), auf der Landesliste zwei
+    (zählt nicht), auf der Regionalliste einer einer anderen Partei (zählt nicht); ohne veröffentlichte Partei gar keine. -/
+theorem leer_vorzugsstimmen :
+    let z := { musterLeer with bewerber := [(1, .bund, 2), (1, .land, 3), (1, .land, 4), (2, .region, 5)] }
+    pruefeLeer [1] z = .gueltig 1 ∧ vorzugsstimmeLeer [1] z .bund = some 2 ∧ vorzugsstimmeLeer [1] z .land = none ∧
+    vorzugsstimmeLeer [1] z .region = none ∧ vorzugsstimmeLeer [2] z .bund = none ∧
+    vorzugsstimmeLeer [1] { z with wahlkreisEingesetzt := false } .bund = none := by decide
 
 /-- Für jede Partei ohne Landeswahlvorschlag im Wahlkreis: Ihre Eintragung ergibt keine Stimme. -/
 theorem ohne_landeswahlvorschlag (v : List Nat) (p : Nat) (h : p ∉ v) (g : Nat) :
@@ -382,7 +401,7 @@ def kuvertStimme (wahltag : Nat) (beschriftet : Bool) (l : List EuWO.Stimmzettel
 
 /-- Ab 2024: leeres Kuvert und beschriftetes Kuvert sind ungültig, zwei Zettel verschiedener Parteien auch, ein
     zweiter leerer Zettel schadet nicht. -/
-theorem kuvert_faelle :
+theorem nrwo_kuvert_faelle :
     let w := AVG.Fristen.tagNr 2024 9 29
     kuvertStimme w false [] = some .ungueltig ∧ kuvertStimme w true [.gueltig 1] = some .ungueltig ∧
     kuvertStimme w false [.gueltig 1, .gueltig 2] = some .ungueltig ∧

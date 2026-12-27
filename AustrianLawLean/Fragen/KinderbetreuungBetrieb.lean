@@ -54,7 +54,7 @@ open AustrianLawLean.StmkKBBG.Gruppen in
 theorem frage_steiermark_gruppe :
     kindergartenZulaessig ⟨2026, 12, 27⟩ 23 false false none false = some false ∧
     kindergartenZulaessig ⟨2026, 12, 27⟩ 23 true false none false = some true ∧
-    kindergartenHoechst ⟨2028, 9, 11⟩ = some 21 := by
+    kindergartenHoechst ⟨2028, 9, 11⟩ = some 21 ∧ kindergartenHoechst ⟨2031, 9, 8⟩ = some 20 := by
   decide +kernel
 
 open AustrianLawLean.StmkKBBG.Personal in

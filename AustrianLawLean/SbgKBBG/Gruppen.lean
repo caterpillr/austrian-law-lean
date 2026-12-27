@@ -8,7 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Wortlaut aus dem RIS, Gesetzesnummer 20001217 (LGBl. Nr. 57/2019, zuletzt geändert durch LGBl. Nr. 31/2026 und
 LGBl. Nr. 109/2026; § 82 in der Fassung LGBl. Nr. 51/2026), abgerufen am 27. 12. 2026, CC BY 4.0. Dokumentnummern: § 19 LSB40030200, § 19a LSB40030581,
-§ 19b LSB40030204, § 19c LSB40030205, § 19d LSB40030206, § 19e LSB40030207, § 21 LSB40032046, § 82 LSB40030694.
+§ 19b LSB40030204, § 19c LSB40030205, § 19d LSB40030206, § 19e LSB40030207, § 21 LSB40032046, § 26 LSB40030214, § 82 LSB40030694.
 
 § 19 Abs 1 Satz 2: „Pro Gruppe darf die Zahl der gleichzeitig anwesenden Kinder mit IE-Bedarf, zu deren Betreuung nach
 der Feststellung der Landesregierung eine sonderpädagogische Fachkraft unterstützend heranzuziehen ist (§ 21 Abs 4),
@@ -58,6 +58,10 @@ festgelegten Höchstzahlen im Zeitraum vom 1. Juni 2026 bis zum Ablauf des 31. A
   sie nach keiner, `nein`, sonst `offen` (`sommer_offen`).
 * **§ 82 und die Kindergartengruppe.** § 82 nennt § 19c Abs 5 (25 mit Fläche), nicht Abs 4 (22). Das Modell erhöht darum
   nur die 25 auf 27 und lässt 22 unverändert.
+* **Jüngere Kinder in den Ferien.** § 19c Abs 6 Z 1 verlangt höchstens 16 anwesende Kinder und dass „der Personalschlüssel gemäß
+  § 26 Abs 4“ eingehalten wird. § 26 Abs 5 Z 4 ordnet für jüngere Kinder „gemäß § 19c Abs 6 letzter Satz“ den Schlüssel „gemäß Abs 2“ an. Der
+  letzte Satz des § 19c Abs 6 ist aber die Z 2 über Volksschulkinder; gemeint ist offenbar die Z 1 (Spannung). Abs 4 ist
+  in jedem Fall nötig. Ist auch der Schlüssel des Abs 2 erfüllt, antwortet das Modell `ja`, sonst `offen`.
 * **§ 19b Abs 6 in Ferien.** Satz 2 nimmt die Höchstzahl 11 nur für Volksschulkinder an schulfreien Tagen und in den
   Hauptferien aus; andere Schulpflichtige zählen weiter.
 
@@ -70,6 +74,16 @@ Norm ‚S.KBBG‘ (LVwG, VwGH, VfGH 0). Keine Entscheidung zu den §§ 19 bis 19
 
 * Außerhalb des Zeitraums von § 82 ist eine alterserweiterte Gruppe mit acht Kindern unter drei Jahren voll; neun sind zu viel.
 * Im Sommer 2026 kann offen sein, ob eine Gruppe noch passt, weil § 82 die Zählweise der zwei Kinder nicht nennt.
+* Für jüngere Kinder in den Ferien verweist § 26 Abs 5 Z 4 auf den falschen Satz und auf einen anderen Schlüssel als
+  § 19c Abs 6 Z 1 (`mindestalter_grenzen`).
+
+## Spannungen
+
+### Der Verweis auf den letzten Satz (`mindestalter_grenzen`)
+
+§ 26 Abs 5 Z 4 nennt „§ 19c Abs 6 letzter Satz“. Bis Ende 2025 verwies die Vorgängerregel auf den letzten Satz des damaligen
+§ 19 Abs 7, der die jüngeren Kinder in den Ferien betraf. Seit dem LGBl. Nr. 130/2025 steht die Regel in § 19c Abs 6 Z 1,
+letzter Satz ist die Z 2 über die Volksschulkinder.
 
 ## Nicht modelliert
 
@@ -215,15 +229,18 @@ def mindestalterKlein (stichtag : Datum) (kleinkindgruppe : Bool) (alterMonate :
 
 /-- § 19c Abs 2 und § 19b Abs 7, nur das Mindestalter für Kindergarten- und Waldgruppen: 36 Monate; ab 33 Monaten für ein
 oder zwei Kinder (`fruehere` schon früh aufgenommen), wenn das Kindeswohl gewahrt ist, keine andere Betreuungsform möglich ist
-und alle angemeldeten Kindergartenkinder Platz haben (`voraussetzungen`). `ferienAusnahme`: Kindergartengruppe an schulfreien
-Tagen oder in den Hauptferien mit höchstens 16 anwesenden Kindern und dem Schlüssel des § 26 Abs 4 (§ 19c Abs 6 Z 1: dann auch
-jüngere und mehr als zwei). -/
+und alle angemeldeten Kindergartenkinder Platz haben (`voraussetzungen`). `ferien`: Kindergartengruppe an schulfreien Tagen
+oder in den Hauptferien mit höchstens 16 anwesenden Kindern; dann dürfen auch jüngere und mehr als zwei betreut werden, wenn
+der Schlüssel des § 26 Abs 4 eingehalten ist (`schluesselAbs4`, § 19c Abs 6 Z 1). Ist zusätzlich der Schlüssel des § 26 Abs 2
+eingehalten (`schluesselAbs2`), ja, sonst offen (§ 26 Abs 5 Z 4, ‚Lesarten‘ im Kopf). -/
 def mindestalterKindergarten (stichtag : Datum) (alterMonate fruehere : Nat) (voraussetzungen : Wertung)
-    (ferienAusnahme : Bool) : Option Wertung :=
+    (ferien schluesselAbs4 schluesselAbs2 : Bool) : Option Wertung :=
   if !Datum.le ⟨2026, 1, 1⟩ stichtag then none else some <|
-    if 36 ≤ alterMonate ∨ ferienAusnahme then .ja
-    else if 33 ≤ alterMonate ∧ fruehere < 2 then voraussetzungen
-    else .nein
+    if 36 ≤ alterMonate then .ja
+    else
+      let ordentlich : Wertung := if 33 ≤ alterMonate ∧ fruehere < 2 then voraussetzungen else .nein
+      let inFerien : Wertung := if ferien && schluesselAbs4 then (if schluesselAbs2 then .ja else .offen) else .nein
+      ordentlich.oder inFerien
 
 /-! ## Grenzen und Beispiele -/
 
@@ -295,16 +312,20 @@ theorem sammel_und_schulzeit :
   decide
 
 /-- Mindestalter: zwölf Monate immer, zehn nur wenn notwendig, neun nie; Kindergarten 36, ab 33 für höchstens zwei, in den
-Ferien unter den Bedingungen des § 19c Abs 6 auch jünger. -/
+Ferien auch jünger, mit beiden Schlüsseln ja, nur mit dem des § 26 Abs 4 offen, ohne ihn nein. -/
 theorem mindestalter_grenzen :
     mindestalterKlein ⟨2026, 12, 27⟩ true 12 .nein = some .ja ∧ mindestalterKlein ⟨2026, 12, 27⟩ true 11 .nein = some .nein ∧
     mindestalterKlein ⟨2026, 12, 27⟩ true 10 .ja = some .ja ∧ mindestalterKlein ⟨2026, 12, 27⟩ true 9 .ja = some .nein ∧
-    mindestalterKindergarten ⟨2026, 12, 27⟩ 36 5 .nein false = some .ja ∧
-    mindestalterKindergarten ⟨2026, 12, 27⟩ 33 1 .ja false = some .ja ∧
-    mindestalterKindergarten ⟨2026, 12, 27⟩ 33 2 .ja false = some .nein ∧
-    mindestalterKindergarten ⟨2026, 12, 27⟩ 32 0 .ja false = some .nein ∧
-    mindestalterKindergarten ⟨2026, 12, 27⟩ 35 0 .offen false = some .offen ∧
-    mindestalterKindergarten ⟨2026, 12, 27⟩ 30 5 .nein true = some .ja := by
+    mindestalterKindergarten ⟨2026, 12, 27⟩ 36 5 .nein false false false = some .ja ∧
+    mindestalterKindergarten ⟨2026, 12, 27⟩ 33 1 .ja false false false = some .ja ∧
+    mindestalterKindergarten ⟨2026, 12, 27⟩ 33 2 .ja false false false = some .nein ∧
+    mindestalterKindergarten ⟨2026, 12, 27⟩ 32 0 .ja false false false = some .nein ∧
+    mindestalterKindergarten ⟨2026, 12, 27⟩ 35 0 .offen false false false = some .offen ∧
+    mindestalterKindergarten ⟨2026, 12, 27⟩ 30 5 .nein true true true = some .ja ∧
+    mindestalterKindergarten ⟨2026, 12, 27⟩ 30 5 .nein true true false = some .offen ∧
+    mindestalterKindergarten ⟨2026, 12, 27⟩ 30 5 .nein true false true = some .nein ∧
+    mindestalterKindergarten ⟨2026, 1, 1⟩ 36 0 .nein false false false = some .ja ∧
+    mindestalterKindergarten ⟨2025, 12, 31⟩ 36 0 .nein false false false = none := by
   decide
 
 /-! ## Sätze -/

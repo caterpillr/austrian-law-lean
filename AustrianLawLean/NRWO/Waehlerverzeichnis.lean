@@ -79,6 +79,16 @@ Abgefragt am 27. Dezember 2026 beim VfGH (`NRWO §25`: 0 Treffer; `§28`, `§30`
 * Die Anlegung der Verzeichnisse und ihre technische Form (§ 23), der Abschluss (§ 34).
 * § 7 AVG (Befangenheit) bei der Entscheidung (§ 30 Abs 1) und das Verwaltungsstrafverfahren (VStG).
 * @nicht-modelliert 10001199/p24/abs3: Streichung bei mehrfacher Eintragung und Verständigung, „unverzüglich“.
+* @nicht-modelliert 10001199/p25/abs1/satz4: In Wien mindestens eine Auflegungsstelle je Gemeindebezirk; Organisation.
+* @nicht-modelliert 10001199/p25/abs2/satz1: Pflicht des Bürgermeisters zur ortsüblichen Kundmachung der Auflegung.
+* @nicht-modelliert 10001199/p25/abs2/satz3: Bedacht auf Zeiten außerhalb der Arbeitszeit, ohne messbare Grenze.
+* @nicht-modelliert 10001199/p26/abs1/satz2: QR-Code auf der Kundmachung.
+* @nicht-modelliert 10001199/p26/abs2: Andere Gemeinden „können“ anschlagen (Ermessen); Eingabe `angeschlagen`.
+* @nicht-modelliert 10001199/p27/abs1/satz2: Pflicht des Empfängers, die Betroffenen zu informieren.
+* @nicht-modelliert 10001199/p27/abs2/satz3: Restliche Kosten beim Bezug; keine Frist und kein Betrag über Satz 2 hinaus.
+* @nicht-modelliert 10001199/p27/abs5/satz2: Pflicht des Empfängers der Daten, die Betroffenen zu informieren.
+* @nicht-modelliert 10001199/p27/abs5/satz3: „Die Abs. 1 bis 4 bleiben unberührt“ (Verweis).
+* @nicht-modelliert 10001199/p35/abs1/satz2: Getrennter Ausweis der im Ausland lebenden Wahlberechtigten.
 * @nicht-modelliert 10001199/p27/abs4: Ausdrucke ‚können‘ mit Hilfe des ZeWaeR hergestellt werden; keine Rechtsfolge.
 * @nicht-modelliert 10001199/p36/abs4: Datenimport aus einer Schnittstelle ‚können‘; keine Rechtsfolge.
 * @nicht-modelliert 10001199/p123/abs1/satz3: Vorsorge der Behörden für den Empfang an Wochenenden und Feiertagen;
@@ -91,7 +101,7 @@ Abgefragt am 27. Dezember 2026 beim VfGH (`NRWO §25`: 0 Treffer; `§28`, `§30`
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 24 bis 37 NRWO 1992: Wählerverzeichnis | `beschwerde_kuerzer_als_europawahl`, `datenAusfolgung_grenzen`
+-- Modultabelle: §§ 24 bis 37 NRWO 1992: Wählerverzeichnis | `beschwerde_kuerzer_als_europawahl`, `nrwo_datenAusfolgung_grenzen`
 
 namespace AustrianLawLean.NRWO.Waehlerverzeichnis
 
@@ -114,16 +124,19 @@ example : eintragungsort (some "Graz") "Wien" = "Graz" ∧ eintragungZulaessig [
     eintragungZulaessig ["Graz", "Wien"] = false := by decide
 
 /-- § 25 Abs 1 und § 26: der Einsichtszeitraum (kurz nur, wenn angeschlagen wird), `none` für Stichtage vor 2024.
-    @key 10001199/p25/abs1
-    @key 10001199/p26 -/
+    @key 10001199/p25/abs1/satz1
+    @key 10001199/p25/abs1/satz2
+    @key 10001199/p25/abs1/satz3 -/
 def einsichtszeitraum (stichtag : Nat) (angeschlagen verkuerzt : Bool) : Option Zeitraum :=
   EuWO.Waehlerverzeichnis.einsichtszeitraum stichtag angeschlagen verkuerzt
 
-/-- § 26 Abs 1: Pflicht zum Anschlag in Gemeinden mit mehr als 10 000 Einwohnern. -/
+/-- § 26 Abs 1: Pflicht zum Anschlag in Gemeinden mit mehr als 10 000 Einwohnern.
+    @key 10001199/p26/abs1/satz1 -/
 def kundmachungPflicht (einwohner : Nat) : Bool := EuWO.Waehlerverzeichnis.kundmachungPflicht einwohner
 
 /-- § 25 Abs 2: an Werktagen mindestens vier Stunden Einsicht (`frei`: Samstag, Sonntag, Feiertag).
-    @key 10001199/p25/abs2 -/
+    @key 10001199/p25/abs2/satz2
+    @key 10001199/p25/abs2/satz4 -/
 def stundenZulaessig (frei : Bool) (minuten : Nat) : Bool := EuWO.Waehlerverzeichnis.stundenZulaessig frei minuten
 
 /-- Grenzen des § 26 Abs 1 und des § 25 Abs 2. -/
@@ -137,15 +150,17 @@ example : einsichtszeitraum (AVG.Fristen.tagNr 2024 7 10) true false =
 /-! ## Ausdrucke (§ 27) -/
 
 /-- § 27 Abs 1 und 2: Antrag auf Ausdrucke spätestens zwei Tage vor der Auflegung (`beginn`: erster Auflegungstag).
-    @key 10001199/p27/abs2 -/
+    @key 10001199/p27/abs2/satz1 -/
 def antragAusdruckRechtzeitig (beginn tag : Nat) : Bool := EuWO.Waehlerverzeichnis.antragAusdruckRechtzeitig beginn tag
 
-/-- § 27 Abs 2 Satz 2: 50 % der beiläufigen Herstellungskosten bei Antrag, in Cent. -/
+/-- § 27 Abs 2 Satz 2: 50 % der beiläufigen Herstellungskosten bei Antrag, in Cent.
+    @key 10001199/p27/abs2/satz2 -/
 def anzahlung (beilaeufigeKosten : Nat) : Nat := EuWO.Waehlerverzeichnis.anzahlung beilaeufigeKosten
 
 /-- § 27 Abs 1: die Ausfolgung an die Partei, spätestens am ersten Auflegungstag, auf rechtzeitigen Antrag. Berechtigt sind
-    die im Nationalrat vertretenen und die Parteien, die sich an der Wahlbewerbung beteiligen wollen.
-    @key 10001199/p27/abs1 -/
+    die im Nationalrat vertretenen und die Parteien, die sich an der Wahlbewerbung beteiligen wollen. Der Zweck (§ 1 Abs 2
+    PartG 2012, Statistik) und der Ersatz der Kosten sind nicht geprüft.
+    @key 10001199/p27/abs1/satz1 -/
 def ausdruckAusfolgung (imNationalrat willKandidieren : Bool) (beginn antrag ausfolgung : Nat) : Bool :=
   (imNationalrat || willKandidieren) && antragAusdruckRechtzeitig beginn antrag && ausfolgung ≤ beginn
 
@@ -158,7 +173,7 @@ def datenAusfolgung (wahltag tag : Nat) (vertreterOderBevollmaechtigt : Bool) : 
   else some (vertreterOderBevollmaechtigt && tag + 34 ≤ wahltag && wahltag ≤ tag + 43)
 
 /-- Beide Grenzen des § 27 Abs 5, für jeden Wahltag ab 2024. -/
-theorem datenAusfolgung_grenzen (w : Nat) (h : inkrafttreten ≤ w) (h43 : 44 ≤ w) :
+theorem nrwo_datenAusfolgung_grenzen (w : Nat) (h : inkrafttreten ≤ w) (h43 : 44 ≤ w) :
     datenAusfolgung w (w - 43) true = some true ∧ datenAusfolgung w (w - 44) true = some false ∧
     datenAusfolgung w (w - 34) true = some true ∧ datenAusfolgung w (w - 33) true = some false ∧
     datenAusfolgung w (w - 40) false = some false := by
@@ -180,7 +195,7 @@ def berichtigungZulaessig (z : Zeitraum) (einlangen : Nat) (staatsbuerger nameUn
   staatsbuerger && nameUndAdresse && z.beginn ≤ einlangen && einlangen ≤ z.ende
 
 /-- Grenzen des Einsichtszeitraums, für jeden Zeitraum mit `beginn ≤ ende` und `0 < beginn`. -/
-theorem berichtigung_grenzen (z : Zeitraum) (h : z.beginn ≤ z.ende) (hb : 0 < z.beginn) :
+theorem nrwo_berichtigung_grenzen (z : Zeitraum) (h : z.beginn ≤ z.ende) (hb : 0 < z.beginn) :
     berichtigungZulaessig z z.beginn true true = true ∧ berichtigungZulaessig z z.ende true true = true ∧
     berichtigungZulaessig z (z.beginn - 1) true true = false ∧
     berichtigungZulaessig z (z.ende + 1) true true = false ∧
@@ -222,7 +237,7 @@ def stellungnahmeRechtzeitig (verstaendigung tag : Nat) : Bool := innerhalb vers
 def bvwgRechtzeitig (einlangenGemeinde tag : Nat) : Bool := tag ≤ einlangenGemeinde + 4
 
 /-- Grenze jeder Frist in Tagen beidseitig: der letzte Tag noch, der nächste nicht mehr. -/
-theorem fristen_grenzen (t : Nat) :
+theorem nrwo_fristen_grenzen (t : Nat) :
     einwendungRechtzeitig t (t + 4) = true ∧ einwendungRechtzeitig t (t + 5) = false ∧
     beschwerdeZulaessig true true t (t + 2) = true ∧ beschwerdeZulaessig true true t (t + 3) = false ∧
     beschwerdeZulaessig false true t t = false ∧ beschwerdeZulaessig true false t t = false ∧

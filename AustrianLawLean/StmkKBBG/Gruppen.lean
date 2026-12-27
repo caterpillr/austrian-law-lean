@@ -75,7 +75,7 @@ Abgefragt am 27. 12. 2026: Norm ‚Kinderbildungs- und -betreuungsgesetz‘ (LVw
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 14, 15 und 54 StKBBG 2019 (Steiermark): Höchstzahlen je Gruppenart mit Faktor 1,5 bzw. Doppelzählung, Kindergarten 22, 21, 20 nach Betreuungsjahr, Überschreitung, Sammelgruppen, Nachmittagsbetreuung | `krippe_grenzen`, `kiga_staffel`, `aeg_grenzen`
+-- Modultabelle: §§ 14, 15 und 54 StKBBG 2019 (Steiermark): Höchstzahlen je Gruppenart mit Faktor 1,5 bzw. Doppelzählung, Kindergarten 22, 21, 20 nach Betreuungsjahr, Überschreitung, Sammelgruppen, Nachmittagsbetreuung | `stmk_krippe_grenzen`, `kiga_staffel`, `stmk_aeg_grenzen`
 
 namespace AustrianLawLean.StmkKBBG.Gruppen
 
@@ -115,7 +115,8 @@ def kindergartenZulaessig (stichtag : Datum) (eingeschrieben : Nat) (zusatz erho
     | none => decide (eingeschrieben ≤ h) ||
         (zusatz && (decide (eingeschrieben ≤ 25) || (erhoeht && decide (eingeschrieben ≤ 27))))
 
-/-- Kinderkrippe: höchstens 14 errechnete Kinder, in begründeten Fällen mit Zustimmung der Leitung (`erhoeht`) 15; ein
+/-- Kinderkrippe: höchstens 14 errechnete Kinder, in begründeten Fällen mit Zustimmung der Leitung bei erhöhtem Bedarf und
+ohne Bedenken, insbesondere pädagogische und räumliche (`erhoeht`, § 14 Abs 9), 15; ein
 Bescheid mit niedrigerer Zahl (`bescheid`) ist die Grenze. Bei einer bewilligten Ausnahme (§ 68c Abs 2:
 `ausnahmeBewilligt`) kennt das Modell die Grenze nicht (`none`). -/
 def krippeZulaessig (stichtag : Datum) (aeltere klein : Nat) (erhoeht : Bool) (bescheid : Option Nat)
@@ -124,7 +125,8 @@ def krippeZulaessig (stichtag : Datum) (aeltere klein : Nat) (erhoeht : Bool) (b
   else some (decide (krippenZahl aeltere klein ≤
     match bescheid with | some g => min g 14 | none => if erhoeht then 15 else 14))
 
-/-- Hort: höchstens 20 Kinder, in begründeten Fällen 22; ein Bescheid mit niedrigerer Zahl (`bescheid`) ist die Grenze. Bei einer
+/-- Hort: höchstens 20 Kinder, in begründeten Fällen mit Zustimmung der Leitung bei erhöhtem Bedarf und ohne Bedenken,
+insbesondere pädagogische und räumliche (`erhoeht`, § 14 Abs 9), 22; ein Bescheid mit niedrigerer Zahl (`bescheid`) ist die Grenze. Bei einer
 bewilligten Ausnahme (§ 14 Abs 11, § 68c Abs 2: `ausnahmeBewilligt`) ist das Ergebnis `none`. -/
 def hortZulaessig (stichtag : Datum) (kinder : Nat) (erhoeht : Bool) (bescheid : Option Nat)
     (ausnahmeBewilligt : Bool) : Option Bool :=
@@ -155,11 +157,14 @@ def aegZulaessig (stichtag : Datum) (aeltere unterDrei schueler : Nat) (ferien e
   some (if regel || sicher then .ja else if moeglich then .offen else .nein)
 
 /-- § 15 Abs 2: Höchstzahl einer zusammengelegten Gruppe (Kinderkrippe 8 errechnete, sonst 18 errechnete Kinder). `gewichtet`
-ist die nach der jeweiligen Gewichtung errechnete Zahl. -/
+ist die nach der jeweiligen Gewichtung errechnete Zahl. Geprüft wird nur die Zahl, nicht die Voraussetzungen des Abs 2
+(Ganztagsgruppen am selben Standort, gleiche Einrichtungsart und Erhalterin, Zeit über sechs Stunden hinaus, nicht in
+Heilpädagogischen Kindergärten und Kinderhäusern). -/
 def sammelZulaessig (stichtag : Datum) (krippe : Bool) (gewichtet : Nat) : Option Bool :=
   if !ab2026 stichtag then none else some (decide (gewichtet ≤ if krippe then 8 else 18))
 
-/-- § 15 Abs 4: Zusammenlegungen in Ferien und an einzelnen Tagen höchstens zehn Tage je Betriebsjahr. -/
+/-- § 15 Abs 4: Zusammenlegungen in Ferien und an einzelnen Tagen höchstens zehn Tage je Betriebsjahr. Geprüft wird nur die
+Zahl der Tage, nicht der geringe Bedarf und nicht, welche Gruppen zusammengelegt werden. -/
 def zusammenlegungsTage (stichtag : Datum) (tage : Nat) : Option Bool :=
   if !ab2026 stichtag then none else some (decide (tage ≤ 10))
 
@@ -176,7 +181,7 @@ def nachmittagBetreuer (stichtag : Datum) (kinder : Nat) : Option Nat :=
 
 /-- Kinderkrippe: neun Kinder von 0 bis 2 sind 14 errechnete (13,5 aufgerundet), zehn sind 15; mit erhöhtem Bedarf passt
 die 15, gegen einen Bescheid mit 12 nicht. -/
-theorem krippe_grenzen :
+theorem stmk_krippe_grenzen :
     krippenZahl 0 9 = 14 ∧ krippenZahl 0 10 = 15 ∧ krippeZulaessig ⟨2026, 12, 27⟩ 0 9 false none false = some true ∧
     krippeZulaessig ⟨2026, 12, 27⟩ 0 10 false none false = some false ∧ krippeZulaessig ⟨2026, 12, 27⟩ 0 10 true none false = some true ∧
     krippeZulaessig ⟨2026, 12, 27⟩ 0 9 true (some 12) false = some false ∧ krippeZulaessig ⟨2026, 9, 13⟩ 0 1 false none false = none := by
@@ -212,7 +217,7 @@ theorem kiga_zulaessig :
 
 /-- Alterserweiterte Gruppe: drei unter drei sind die Grenze; vier nur bei erhöhtem Bedarf; die Summe mit Volksschülern
 höchstens sieben außer in den Ferien; 22 errechnete nur bei erhöhtem Bedarf. -/
-theorem aeg_grenzen :
+theorem stmk_aeg_grenzen :
     aegZulaessig ⟨2026, 12, 27⟩ 14 3 0 false false none false = some .ja ∧
     aegZulaessig ⟨2026, 12, 27⟩ 12 4 0 false false none false = some .nein ∧
     aegZulaessig ⟨2026, 12, 27⟩ 12 4 0 false true none false = some .ja ∧
