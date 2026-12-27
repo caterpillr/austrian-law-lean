@@ -33,7 +33,9 @@ Abgefragt: Vwgh-Rechtssätze zu „GelverkG 1996 §14“ (keine Treffer zu den T
 
 ## Befunde
 
-* **Die Beförderungspflicht reicht über die Standortgemeinde hinaus nur mit einem Standplatz im verbindlichen Tarifgebiet (`befoerderungspflichtNOe`):** Außerhalb der Standortgemeinde zählt die Fahrt nur, wenn der Fahrgast in ein dort auf dem Standplatz bereitgehaltenes Taxi einsteigt.
+Die Befunde geben Wortlaut und Lesarten mit Beispielen wieder; sie sind keine Folgerungen über die Definitionen hinaus.
+
+* **Die Beförderungspflicht reicht über die Standortgemeinde hinaus nur mit einem Standplatz im verbindlichen Tarifgebiet (`befoerderungspflichtNOe`):** Außerhalb der Standortgemeinde zählt die Fahrt nur, wenn der Fahrgast im Tarifgebiet in ein dort auf dem Standplatz bereitgehaltenes Taxi einsteigen will (`befoerderungspflicht_tarifgebiet`).
 * **Eine Schiebetür mit 999 mm Öffnung ist keine Ersatztür (`schiebetuer_1000`):** Die Mindestöffnung von 1000 mm und die Zählung „anstelle zweier Türen“ gelten gemeinsam.
 * **Der Wechselgeldbetrag hängt an der Herausgabe, nicht an einem Festbetrag (`wechselgeld_50_euro`):** Bei 30 Euro Fahrpreis und einer 50-Euro-Note genügen 20 Euro Wechselgeld.
 * **Schweigen ist nicht „nein“ (`auffahren_schweigt`):** Außerhalb eines Standorts mit Standplätzen entscheidet § 15 nichts; dort gibt es `none`, kein Verbot.
@@ -42,7 +44,7 @@ Abgefragt: Vwgh-Rechtssätze zu „GelverkG 1996 §14“ (keine Treffer zu den T
 
 ## Nicht modelliert
 
-§ 2 Abs 1 Satz 1 (bequemer Ein- und Ausstieg), § 4 (Ausstattung: Innenbeleuchtung, Verbandszeug, Verständigung, Euro 6 nach Z 4 mit den Ausnahmen Z 5, digitale Navigation Z 6), § 5 (Kennzeichnung, Tarifsätze am Armaturenbrett), § 7 (Pflichten der Fahrgäste), § 8 bis 10 (Schülertransporte), § 11a (Taxilenkerausweis), § 12 Abs 1 bis 3 (Eichung, Beleuchtung, Tarifpflicht ohne Gebiet), § 13 (kürzester Weg), § 16 (Verhalten auf Standplätzen, Reihung, telefonische Bestellungen), § 17 (Ankündigungen), § 19 (Rauchverbot), § 20 (Gästewagen), § 21 (Informationsverfahren), § 6 Abs 1 im Übrigen (Auskunft, Beleg, Sitzplätze), § 6 Abs 2 (Ausschluss wegen Rauchens).
+§ 2 Abs 1 Satz 1 (bequemer Ein- und Ausstieg), § 4 (Ausstattung: Innenbeleuchtung, Verbandszeug, Verständigung, Euro 6 nach Z 4 mit den Ausnahmen Z 5, digitale Navigation Z 6), § 5 (Kennzeichnung, Tarifsätze am Armaturenbrett), § 7 (Pflichten der Fahrgäste), § 8 bis 10 (Schülertransporte), § 18 Abs 3 (kein Umherfahren und Anwerben; `haltenNOe` steht unbeschadet dieser Regel), § 11a (Taxilenkerausweis), § 12 Abs 1 bis 3 (Eichung, Beleuchtung, Tarifpflicht ohne Gebiet), § 13 (kürzester Weg), § 16 (Verhalten auf Standplätzen, Reihung, telefonische Bestellungen), § 17 (Ankündigungen), § 19 (Rauchverbot), § 20 (Gästewagen), § 21 (Informationsverfahren), § 6 Abs 1 im Übrigen (Auskunft, Beleg, Sitzplätze), § 6 Abs 2 (Ausschluss wegen Rauchens).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -71,7 +73,7 @@ theorem schiebetuer_1000 :
 def kofferraumGenuegt (liter sitzplaetzeInklLenker : Nat) (erweiterbarAuf400 : Bool) : Bool :=
   400 ≤ liter || (erweiterbarAuf400 && 5 ≤ sitzplaetzeInklLenker)
 
-theorem kofferraum_grenze :
+theorem kofferraum_grenze_noe :
     kofferraumGenuegt 400 4 false = true ∧ kofferraumGenuegt 399 5 false = false ∧
       kofferraumGenuegt 300 5 true = true ∧ kofferraumGenuegt 300 4 true = false := by
   decide
@@ -101,11 +103,12 @@ theorem wechselgeld_50_euro :
 def dachschildNOe (ausgenommen : Bool) (breiteMm hoeheMm : Nat) : Bool :=
   ausgenommen || (180 ≤ breiteMm && 100 ≤ hoeheMm)
 
-theorem dachschild_grenze :
-    dachschildNOe false 180 100 = true ∧ dachschildNOe false 180 99 = false := by
+theorem dachschild_grenze_noe :
+    dachschildNOe false 180 100 = true ∧ dachschildNOe false 180 99 = false ∧
+      dachschildNOe false 179 100 = false ∧ dachschildNOe true 0 0 = true := by
   decide
 
-/-- § 12 Abs 4: Fahrpreisanzeiger ist in einem Tarifgebiet einzubauen und zu verwenden, außer das Taxi fährt ausschließlich Fahrten nach § 14 Abs 1a bis 1c GelverkG oder die Tarifordnung sieht es vor; `ausschliesslichAusgenommen` fasst beide Fälle als Eingabe zusammen. In Niederösterreich gibt es keine Einwohnerschwelle. -/
+/-- § 12 Abs 4: Fahrpreisanzeiger ist in einem Tarifgebiet einzubauen und zu verwenden, ausgenommen Taxis, die ausschließlich für Fahrten nach § 14 Abs 1a bis 1c GelverkG verwendet werden, und Fälle, in denen die Tarifordnung diese Ausnahme vorsieht; `ausschliesslichAusgenommen` fasst beide Fälle als Eingabe zusammen. In Niederösterreich gibt es keine Einwohnerschwelle. -/
 def fahrpreisanzeigerNOe (tarifgebiet ausschliesslichAusgenommen : Bool) : Bool :=
   tarifgebiet && !ausschliesslichAusgenommen
 
@@ -128,7 +131,13 @@ theorem befoerderungspflicht_stichtag :
       befoerderungspflichtNOe ⟨2026, 12, 27⟩ false true true = some false := by
   decide
 
-/-- § 6 Abs 2: Tiere, die nicht sicher verwahrt sind oder den Betrieb gefährden, dürfen ausgeschlossen werden; für Hunde besteht Beförderungspflicht, wenn die Person auf einen Assistenzhund angewiesen ist. -/
+/-- Außerhalb der Standortgemeinde: mit Standplatz im Tarifgebiet besteht die Pflicht, sonst nicht. -/
+theorem befoerderungspflicht_tarifgebiet :
+    befoerderungspflichtNOe ⟨2026, 12, 27⟩ false true false = some true ∧
+      befoerderungspflichtNOe ⟨2026, 12, 27⟩ false false false = some false := by
+  decide
+
+/-- § 6 Abs 2: Tiere, die nicht in Behältnissen sicher verwahrt sind oder den Verkehr oder Betrieb gefährden oder behindern oder das Fahrzeug beschmutzen oder beschädigen können (in der Eingabe zusammengefasst), dürfen ausgeschlossen werden; für Hunde besteht Beförderungspflicht, wenn die Person auf einen Assistenzhund angewiesen ist. -/
 def tierAusschliessbar (nichtSicherVerwahrtOderGefaehrdend assistenzhundAngewiesen : Bool) : Bool :=
   nichtSicherVerwahrtOderGefaehrdend && !assistenzhundAngewiesen
 
@@ -144,7 +153,7 @@ def auffahrenNOe (standplatzVorgesehen besondereAnordnung grossveranstaltung auf
 
 theorem auffahren_schweigt :
     auffahrenNOe false false false false = none ∧ auffahrenNOe true false false false = some false ∧
-      auffahrenNOe true false true false = some true ∧ auffahrenNOe true true false false = none := by
+      auffahrenNOe true false true false = some true ∧ auffahrenNOe true true false false = none ∧ auffahrenNOe true false false true = none := by
   decide
 
 /-- § 18 Abs 1: außerhalb der Standplätze darf ein Taxi halten oder parken, wenn der Fahrpreisanzeiger eingeschaltet ist, das Taxi als besetzt oder bestellt gekennzeichnet ist oder eine Tafel ‚außer Dienst‘ trägt. „Wenn“ nennt hinreichende Fälle; sonst schweigt die Vorschrift. -/

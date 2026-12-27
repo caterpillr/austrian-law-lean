@@ -18,6 +18,7 @@ Zitate (wörtlich):
 * **§ 34 Abs 1:** „In Gemeinden, in denen Standplätze für das Personenbeförderungsgewerbe mit Pkw – Taxi festgelegt sind (§ 96 Abs. 4 StVO 1960) dürfen Taxifahrzeuge nur auf diesen Plätzen auffahren“
 * **§ 35 Abs 1:** „Das Halten oder Parken von Taxifahrzeugen auf öffentlichen Verkehrsflächen außerhalb der Standplätze (§ 34 Abs. 1) ist unbeschadet der straßenpolizeilichen Vorschriften und des § 34 Abs. 2 gestattet, wenn“
 * **§ 37 Abs 1:** „Die Standplätze dürfen nach Maßgabe des § 26 nur mit gemäß § 21 Abs 1 bis 3 gekennzeichneten Taxifahrzeugen und, wenn für die Gemeinde ein verbindlicher Taxitarif verordnet ist, nur mit Fahrzeugen bezogen werden, die mit einem Fahrpreisanzeiger ausgestattet sind.“
+* **§ 27:** „Eine Beförderungspflicht besteht weiter nicht, wenn im Einzelfall durch die Erfüllung eines Auftrages gegen eine sonstige Rechtsvorschrift verstoßen würde.“
 * **§ 32 Abs 1:** „daß er auf eine Geldnote von 50 €, die ihm zur Bezahlung des Fahrpreises übergeben wird, herausgeben kann.“
 * **§ 33 Abs 1:** „Mit Taxifahrzeugen, deren Fahrpreisanzeiger nicht ordnungsgemäß funktionsfähig sind, dürfen Fahrtaufträge nicht übernommen und Standplätze nicht bezogen werden.“
 * **§ 43 Abs 2:** „Übertretungen von Bestimmungen, die zu einem Ausschluß von der Beförderung geführt haben, gelten nicht als Übertretung im Sinne des Abs. 1.“
@@ -34,8 +35,10 @@ Abgefragt: Lvwg-Entscheidungstexte zu ‚Taxi Salzburg Betriebsordnung‘ (drei 
 
 ## Befunde
 
+Die Befunde geben Wortlaut und Lesarten mit Beispielen wieder; sie sind keine Folgerungen über die Definitionen hinaus.
+
 * **Eine Übertretung, die zum Ausschluss geführt hat, ist keine Übertretung nach § 43 Abs 1 (`ausschluss_keine_uebertretung`):** § 43 Abs 2 nimmt die Bestimmungen aus, deren Verletzung zum Ausschluss von der Beförderung geführt hat. Die Funktion bildet nur diesen Satz ab, nicht die Strafbemessung.
-* **Ein Taxi ohne Tarifgebiet braucht keinen Fahrpreisanzeiger, und darf keinen haben (`fahrpreisanzeiger_schweigt`):** Für Gemeinden ohne verbindlichen Tarif verbietet § 24 Abs 2 den Einbau, mit verbindlichem Tarif verlangt Abs 1 ihn. Liegt eine Ausnahme nach § 14 Abs 1a oder 1b GelverkG vor, sagt die Verordnung nichts (`none`).
+* **Ohne verbindlichen Tarif am Standort darf kein Fahrpreisanzeiger eingebaut sein (`fahrpreisanzeiger_schweigt`):** Für Gemeinden ohne verbindlichen Tarif verbietet § 24 Abs 2 den Einbau, mit verbindlichem Tarif verlangt Abs 1 ihn. Liegt bei verbindlichem Tarif eine Ausnahme nach § 14 Abs 1a oder 1b GelverkG vor, sagt die Verordnung nichts (`none`).
 * **Maßgeblich sind allein die Maße des Typenscheins (`masse_grenze`):** Nach § 15 Abs 3 genügen 4200 mm Länge, 4199 mm nicht.
 
 **Lesarten (Annahmen):** (1) Die Schiebetür des § 15 Abs 1 zählt als zwei Türen, wie in Oberösterreich und Niederösterreich. (2) „Taxi ... auf diesen Plätzen“ bezieht die Standplatzpflicht nur auf Gemeinden mit festgelegten Standplätzen; wo keine festgelegt sind, schweigt § 34 (`none`). (3) Die drei Fälle des § 35 Abs 1 (nicht erkennbar, besetzt oder bestellt, außer Dienst) sind hinreichende Gründe, keine ausschließlichen.
@@ -55,11 +58,11 @@ open AustrianLawLean.Grundlagen (Datum)
 
 /-! ## Fassung (Stichtag) -/
 
-/-- Die wichtigsten modellierten Regeln (§ 15 Abs 1, 2, § 21 Abs 1, § 24, § 26 Abs 1 und 1a, § 34 Abs 1, § 35 Abs 1, § 37 Abs 1) stammen aus der Fassung LGBl. Nr. 13/2023 seit 1. April 2023 (§ 44 Abs 17). Vor diesem Stichtag ergibt die Funktion `none`. -/
+/-- Eigenständiger Hinweis; keine andere Funktion dieser Datei liest ihn. Die wichtigsten modellierten Regeln (§ 15 Abs 1, 2, § 21 Abs 1, § 24, § 26 Abs 1 und 1a, § 34 Abs 1, § 35 Abs 1, § 37 Abs 1) stammen aus der Fassung LGBl. Nr. 13/2023 seit 1. April 2023 (§ 44 Abs 17). Vor diesem Stichtag ergibt die Funktion `none`. -/
 def fassungGiltAm (stichtag : Datum) : Option Bool :=
   if Datum.lt stichtag ⟨2023, 4, 1⟩ then none else some true
 
-theorem fassung_stichtag :
+theorem fassung_stichtag_sbg :
     fassungGiltAm ⟨2023, 3, 31⟩ = none ∧ fassungGiltAm ⟨2023, 4, 1⟩ = some true := by
   decide
 
@@ -73,14 +76,14 @@ theorem tuerenSbg_grenze :
     tuerenSbg 2 true = true ∧ tuerenSbg 1 true = false ∧ tuerenSbg 3 false = false := by
   decide
 
-/-- § 15 Abs 2: Außenlänge mindestens 4200 mm, Außenbreite mindestens 1560 mm, Außenhöhe mindestens 1300 mm, Kofferraum mindestens 400 l (oder jederzeit erweiterbar), mindestens fünf Sitzplätze einschließlich Lenker. Nach Abs 3 gelten nur die Maße des Typenscheins (Eingaben). -/
+/-- § 15 Abs 2: Außenlänge mindestens 4200 mm, Außenbreite mindestens 1560 mm, Außenhöhe mindestens 1300 mm, Kofferraum mindestens 400 l (oder jederzeit erweiterbar), mindestens fünf Sitzplätze einschließlich Lenker (Lesart: die Sitzbedingung gilt nur für den erweiterbaren Kofferraum). Nach Abs 3 gelten nur die Maße des Typenscheins (Eingaben). -/
 def masseSbg (laengeMm breiteMm hoeheMm kofferraumLiter sitzplaetze : Nat) (erweiterbar : Bool) : Bool :=
   4200 ≤ laengeMm && 1560 ≤ breiteMm && 1300 ≤ hoeheMm &&
     (400 ≤ kofferraumLiter || (erweiterbar && 5 ≤ sitzplaetze))
 
 theorem masse_grenze :
     masseSbg 4200 1560 1300 400 4 false = true ∧ masseSbg 4199 1560 1300 400 5 false = false ∧
-      masseSbg 4200 1559 1300 400 5 false = false ∧ masseSbg 4200 1560 1300 300 4 true = false := by
+      masseSbg 4200 1559 1300 400 5 false = false ∧ masseSbg 4200 1560 1299 400 5 false = false ∧ masseSbg 4200 1560 1300 300 4 true = false := by
   decide
 
 /-- § 16 Abs 1: der Abstand der Sitze, gemessen von Lehne zu Lehne, mindestens 600 mm. -/
@@ -135,7 +138,8 @@ def befoerderungspflichtSbg (inStandortgemeinde inTarifgebiet ausschliessungsgru
 theorem befoerderungspflicht_sbg :
     befoerderungspflichtSbg false true false false = true ∧
       befoerderungspflichtSbg true false true false = false ∧
-      befoerderungspflichtSbg false false false false = false := by
+      befoerderungspflichtSbg false false false false = false ∧
+      befoerderungspflichtSbg true false false true = false := by
   decide
 
 /-- § 8 Z 1 bis 3: von der Beförderung ausgeschlossen werden können Personen mit Gefährdung, Tiere und gefährdendes Gepäck. Lesart: Z 2 nennt Tiere „insbesondere“ bösartige oder verschmutzte, ausgenommen Assistenzhunde; `tier` ist jedes Tier (auch ein Hund ohne Maulkorb), und ein Assistenzhund ist nicht ausschließbar. Die Befugnis ist keine Pflicht. -/
@@ -157,7 +161,7 @@ theorem auftrag_sbg :
 
 /-! ## Ausschluss und Strafbarkeit (§ 43 Abs 2) -/
 
-/-- § 43 Abs 2: eine Übertretung, die zu einem Ausschluss von der Beförderung geführt hat, gilt nicht als Übertretung im Sinne des Abs 1. -/
+/-- § 43 Abs 2: eine Übertretung, die zu einem Ausschluss von der Beförderung geführt hat, gilt nicht als Übertretung im Sinne des Abs 1. `true` heißt nur, dass Abs 2 sie nicht ausnimmt; ob sie nach Abs 1 strafbar ist, prüft die Funktion nicht. -/
 def strafbarSbg (ausschlussVonBefoerderung uebertretung : Bool) : Bool :=
   uebertretung && !ausschlussVonBefoerderung
 
@@ -176,17 +180,18 @@ theorem aufnahme_ausserhalb :
       aufnahmeAusserhalbStandortZulaessig true = none := by
   decide
 
-/-- § 34 Abs 1 bis 3, wo Standplätze festgelegt sind: außerhalb eines Standplatzes darf nicht aufgefahren werden (`some false`), außer bei Großveranstaltungen (Abs 2) und auf nicht öffentlichen Vorfahrten an Flughäfen und Bahnhöfen mit Erlaubnis des Berechtigten (Abs 3), dort `some true`. Auf dem Standplatz selbst, ohne festgelegte Standplätze oder bei besonderen straßenpolizeilichen Anordnungen (Abs 1) entscheidet die Funktion nichts (`none`). -/
+/-- § 34 Abs 1 bis 3, wo Standplätze festgelegt sind: außerhalb eines Standplatzes darf nicht aufgefahren werden (`some false`), außer bei Großveranstaltungen (Abs 2) und auf nicht öffentlichen Vorfahrten an Flughäfen und Bahnhöfen mit Erlaubnis des Berechtigten (Abs 3), dort `some true`. Abs 3 gilt für Flächen ohne öffentlichen Verkehr und wird deshalb unabhängig von festgelegten Standplätzen und Anordnungen beantwortet (Lesart). Sonst entscheidet die Funktion auf dem Standplatz selbst, ohne festgelegte Standplätze oder bei besonderen straßenpolizeilichen Anordnungen (Abs 1) nichts (`none`), auch bei Großveranstaltungen. -/
 def auffahrenSbg (standplatzFestgelegt besondereAnordnung grossveranstaltung flughafenBahnhofMitErlaubnis aufStandplatz : Bool) :
     Option Bool :=
-  if flughafenBahnhofMitErlaubnis || (standplatzFestgelegt && grossveranstaltung && !aufStandplatz) then some true
+  if flughafenBahnhofMitErlaubnis then some true
   else if !standplatzFestgelegt || besondereAnordnung || aufStandplatz then none
-  else some false
+  else some grossveranstaltung
 
 theorem auffahren_sbg_schweigt :
     auffahrenSbg false false false false false = none ∧ auffahrenSbg true false false false false = some false ∧
       auffahrenSbg true false true false false = some true ∧ auffahrenSbg true false false true false = some true ∧
-      auffahrenSbg true true false false false = none := by
+      auffahrenSbg true true false false false = none ∧ auffahrenSbg true true true false false = none ∧
+      auffahrenSbg false true false true false = some true := by
   decide
 
 /-- § 35 Abs 1: Halten oder Parken außerhalb der Standplätze ist gestattet, wenn das Fahrzeug nicht als Taxi erkennbar, als besetzt oder bestellt oder als außer Dienst gekennzeichnet ist. Der Satz nennt hinreichende Fälle; sonst schweigt er (`none`). -/

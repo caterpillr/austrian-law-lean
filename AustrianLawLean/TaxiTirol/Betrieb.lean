@@ -37,12 +37,14 @@ Abgefragt: Lvwg-Entscheidungstexte zu ‚PersonenbeförderungsbetriebsO Tir 2020
 
 ## Befunde
 
+Die Befunde geben Wortlaut und Lesarten mit Beispielen wieder; sie sind keine Folgerungen über die Definitionen hinaus.
+
 * **Ohne Bestandsschutz oder Befreiung braucht ein Taxi in Tirol Euro 6 (`euro6_bestand`):** Bereits verwendete Fahrzeuge dürfen beim bisherigen Zulassungsbesitzer bis zur Abmeldung bleiben (§ 3 Abs 4), und die Bezirksverwaltungsbehörde kann für bestimmte Fahrzeuge befreien (Abs 5).
 * **Ein Ersatzfahrzeug darf im Schadensfall 30 Kalendertage eingesetzt werden (`ersatz_tirol_grenze`):** Der erste Tag des Einsatzes zählt als Tag 1; am 31. Tag ist die Frist überschritten. Die weiteren Bedingungen des § 4 Abs 2 bis 4 sind nicht geprüft.
 * **Ohne verordneten Tarif gibt es freie Preisvereinbarung, mit Tarif den Tarif (`preisbildung_tirol`):** Beide Fälle sind voneinander getrennt; eine Mischform (Tarif mit Kommunikationsdienst, § 7 Abs 2) ist nicht modelliert.
 * **Tirol verlangt den Fahrpreisanzeiger ohne Einwohnerzahl (`fahrpreisanzeiger_tirol`):** Ein Tarif genügt; wie in Niederösterreich gibt es keine Schwelle, anders als in Oberösterreich.
 
-**Lesarten (Annahmen):** (1) Die 30 Kalendertage des § 4 Abs 1 zählen ab dem ersten Tag des Einsatzes als Tag 1. (2) Ein Ersatzfahrzeug außerhalb eines Schadensfalls schweigt der Text (`none`); die Vorschrift lässt es nur im Schadensfall zu, ob außerhalb etwas anderes gilt, ist offen. (3) § 9 nennt Geldscheine „bis 50 Euro“; die herauszugebende Summe ist die Note abzüglich des Fahrpreises (Eingabe). (4) Fahrzeuge mit alternativem Antrieb müssen nach § 3 Abs 3 Satz 2 dieselben Grenzwerte einhalten; sie fallen unter `euro6`.
+**Lesarten (Annahmen):** (1) Die 30 Kalendertage des § 4 Abs 1 zählen ab dem ersten Tag des Einsatzes als Tag 1. (2) Zum Ersatzfahrzeug außerhalb eines Schadensfalls schweigt der Text (`none`); die Vorschrift lässt es nur im Schadensfall zu, ob außerhalb etwas anderes gilt, ist offen. (3) § 9 nennt Geldscheine „bis 50 Euro“; die herauszugebende Summe ist die Note abzüglich des Fahrpreises (Eingabe). (4) Fahrzeuge mit alternativem Antrieb müssen nach § 3 Abs 3 Satz 2 dieselben Grenzwerte einhalten; sie fallen unter `euro6`.
 
 ## Nicht modelliert
 
@@ -59,17 +61,17 @@ open AustrianLawLean.Grundlagen (Datum)
 
 /-! ## Fassung (Stichtag) -/
 
-/-- § 22 Abs 1: die Verordnung tritt mit 1. Jänner 2021 in Kraft; vor diesem Stichtag ergibt die Funktion `none` (die Tiroler Personenbeförderungs-Betriebsordnung 2000 gilt dann). -/
+/-- § 22 Abs 1: die Verordnung tritt mit 1. Jänner 2021 in Kraft; vor diesem Stichtag ergibt die Funktion `none`. Eigenständiger Hinweis: Keine andere Funktion dieser Datei liest ihn, und spätere Änderungen (VBl. Nr. 118/2023, 114/2024) sind den Bestimmungen nicht zugeordnet. -/
 def fassungGiltAm (stichtag : Datum) : Option Bool :=
   if Datum.lt stichtag ⟨2021, 1, 1⟩ then none else some true
 
-theorem fassung_stichtag :
+theorem fassung_stichtag_tirol :
     fassungGiltAm ⟨2020, 12, 31⟩ = none ∧ fassungGiltAm ⟨2021, 1, 1⟩ = some true := by
   decide
 
 /-! ## Emissionen (§ 3 Abs 3 bis 5) -/
 
-/-- § 3 Abs 3: nur Fahrzeuge, die den Euro-6-Grenzwerten entsprechen (`euro6`). Abs 4: bereits verwendete Fahrzeuge bleiben bis zur Abmeldung (`bestand`). Abs 5: Ausnahme durch die Bezirksverwaltungsbehörde für bestimmte Fahrzeuge (`ausnahmebescheid`). Eingaben sind Tatsachen; sie sind hier nicht vorausgefüllt. -/
+/-- § 3 Abs 3: nur Fahrzeuge, die den Euro-6-Grenzwerten entsprechen (`euro6`). Abs 4: bereits verwendete Fahrzeuge dürfen durch den bisherigen Zulassungsbesitzer bis zur Abmeldung weiterverwendet werden (`bestand`). Abs 5: Ausnahme durch die Bezirksverwaltungsbehörde für bestimmte Fahrzeuge (`ausnahmebescheid`). Eingaben sind Tatsachen; sie sind hier nicht vorausgefüllt. -/
 def euro6Verwendbar (euro6 bestand ausnahmebescheid : Bool) : Bool :=
   euro6 || bestand || ausnahmebescheid
 
@@ -86,7 +88,7 @@ def ersatzTirolInFrist (schadensfall : Bool) (kalendertag : Nat) : Option Bool :
 
 theorem ersatz_tirol_grenze :
     ersatzTirolInFrist true 30 = some true ∧ ersatzTirolInFrist true 31 = some false ∧
-      ersatzTirolInFrist false 1 = none := by
+      ersatzTirolInFrist false 1 = none ∧ ersatzTirolInFrist true 1 = some true ∧ ersatzTirolInFrist true 0 = some false := by
   decide
 
 /-! ## Dachschild (§ 5 Abs 1 und 4) -/
@@ -96,7 +98,8 @@ def dachschildTirol (ausgenommen : Bool) (breiteMm hoeheMm : Nat) : Bool :=
   ausgenommen || (180 ≤ breiteMm && 100 ≤ hoeheMm)
 
 theorem dachschild_tirol_grenze :
-    dachschildTirol false 180 100 = true ∧ dachschildTirol false 179 100 = false := by
+    dachschildTirol false 180 100 = true ∧ dachschildTirol false 179 100 = false ∧
+      dachschildTirol false 180 99 = false ∧ dachschildTirol true 0 0 = true := by
   decide
 
 /-! ## Fahrpreis und Fahrpreisanzeiger (§ 7, § 8) -/
@@ -159,17 +162,17 @@ theorem befoerderungspflicht_tirol :
       befoerderungspflichtTirol false true false false = none := by
   decide
 
-/-- § 12 Abs 2: Tiere dürfen nicht auf Sitzplätzen befördert werden. -/
-def tierAufSitzplatzZulaessig (aufSitzplatz : Bool) : Bool :=
-  !aufSitzplatz
+/-- § 12 Abs 2: Tiere dürfen nicht auf Sitzplätzen befördert werden (`some false`). Abseits der Sitzplätze sagt der Satz nichts (`none`). -/
+def tierAufSitzplatzZulaessig (aufSitzplatz : Bool) : Option Bool :=
+  if aufSitzplatz then some false else none
 
 theorem tier_sitz :
-    tierAufSitzplatzZulaessig true = false ∧ tierAufSitzplatzZulaessig false = true := by
+    tierAufSitzplatzZulaessig true = some false ∧ tierAufSitzplatzZulaessig false = none := by
   decide
 
 /-! ## Standplatz, Halten und Parken (§ 14, § 15, § 16 Abs 3, § 17) -/
 
-/-- § 14 Abs 1 bis 3, wo Standplätze nach § 96 Abs 4 StVO festgesetzt sind. Außerhalb eines Standplatzes darf nicht aufgefahren werden (`some false`), außer bei einer Großveranstaltung mit mehr als 1 500 erwarteten Besuchern in unmittelbarer Nähe (`some true`, Abs 3). Auf dem Standplatz ohne Fahrpreisanzeiger im Tarifgebiet: `some false` (Abs 2). Sonst auf dem Standplatz sagt § 14 nur, dass er das Auffahren dort nicht ausschließt (`none`). Ohne festgesetzte Standplätze oder bei einer besonderen straßenpolizeilichen Anordnung (Abs 1) entscheidet die Funktion nichts (`none`). -/
+/-- § 14 Abs 1 bis 3, wo Standplätze nach § 96 Abs 4 StVO festgesetzt sind. Außerhalb eines Standplatzes darf nicht aufgefahren werden (`some false`), außer bei einer Großveranstaltung mit mehr als 1 500 erwarteten Besuchern in unmittelbarer Nähe (`some true`, Abs 3). Auf dem Standplatz ohne Fahrpreisanzeiger im Tarifgebiet: `some false` (Abs 2; Lesart nach dem Wortlaut: die Ausnahme von der Einbaupflicht in § 8 Abs 1 hebt Abs 2 nicht auf). Sonst auf dem Standplatz sagt § 14 nur, dass er das Auffahren dort nicht ausschließt (`none`). Ohne festgesetzte Standplätze oder bei einer besonderen straßenpolizeilichen Anordnung (Abs 1) entscheidet die Funktion nichts (`none`). -/
 def auffahrenTirol (standplatzFestgesetzt besondereAnordnung aufStandplatz verbindlicherTarif fahrpreisanzeiger nahDerVeranstaltung : Bool)
     (erwarteteBesucher : Nat) : Option Bool :=
   if !standplatzFestgesetzt || besondereAnordnung then none

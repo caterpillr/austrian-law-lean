@@ -113,3 +113,23 @@ Alle Funde am Normtext geprüft. Pfade unter `AustrianLawLean/`.
 | 17, 18, 19 | Behoben (Satzname; § 32 mit Dokumentnummer und Zitat; „Nicht modelliert“). |
 | 20 | Behoben: Frage mit zwei Drehtüren. |
 | 21 | Teilweise behoben (OÖ Lesart 4 und § 31, Docstring Salzburg, NÖ „Nicht modelliert“, `frage_noe_halten`). |
+
+## Zweite Durchsicht: Aussagen
+
+Eine weitere Gegenprüfung nur der Lean-Aussagen, und eine blinde Nachrechnung der 11 Fragen allein aus den
+Verordnungstexten (sie stimmte in allen Fällen mit dem Modell überein).
+
+| Fund (Klasse) | Erledigung |
+|---|---|
+| `TaxiSbg.auffahrenSbg`: Doc-Kommentar und Reihenfolge widersprachen sich (1) | Flughafen und Bahnhof gelten als eigener Fall (Lesart, benannt); bei Anordnung sonst `none`, auch bei Großveranstaltung |
+| `TaxiSbg.masseSbg`: Sitzbedingung nur beim erweiterbaren Kofferraum (1) | als Lesart im Doc-Kommentar |
+| Sbg Befund zum Fahrpreisanzeiger zu weit (1) | „ohne verbindlichen Tarif“, „bei verbindlichem Tarif“ |
+| `TaxiTirol.tierAufSitzplatzZulaessig` erlaubte aus einem bloßen Verbot (1) | `Option Bool`: `some false` oder `none` |
+| `TaxiOOe.fassungGiltAm` und Kopf (1, 2) | Inkrafttretensdatum laut RIS benannt; als eigenständiger Hinweis beschrieben, ebenso in Sbg und Tirol |
+| NÖ Beförderungspflicht ohne Satz für das Tarifgebiet (2) | `befoerderungspflicht_tarifgebiet` |
+| Befunde, die nur Definitionen entfalten (2) | in allen vier Köpfen als Wortlaut und Lesart mit Beispiel gekennzeichnet |
+| `frage_tir_euro6`: bisheriger Zulassungsbesitzer (2) | Frage und Doc-Kommentar ergänzt |
+| Tirol Standplatz ohne Fahrpreisanzeiger und § 8 Ausnahme (2) | als Lesart nach dem Wortlaut benannt |
+| Sbg § 27 „rechtswidrig“ ohne Zitat und Beispiel (2) | zitiert und mit Beispiel |
+| Texte (3): OÖ Befund, NÖ Fahrpreisanzeiger, § 18 Abs 3, Tirol Lesart 2, Tiere in NÖ, Frage ohne Land | berichtigt |
+| Doppelte Satznamen, fehlende Grenzseiten, `strafbarSbg`, § 13 Abs 4 in Titel und Tabelle (4) | Namen je Land, Beispiele ergänzt, Doc-Kommentar und Tabelle berichtigt; weitere Grenzbeispiele zu `Auftrag` und `haltenTirol` nicht ergänzt |

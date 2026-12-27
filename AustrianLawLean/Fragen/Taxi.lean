@@ -20,7 +20,7 @@ theorem frage_oo_tueren :
   decide
 
 open AustrianLawLean.TaxiOOe.Betrieb in
-/-- **Frage:** Meine Gemeinde hat genau 100 000 Einwohner und keinen verbindlichen Tarif. Muss ich einen Taxameter einbauen? **Antwort:** Nein, die Pflicht (§ 11 Abs 1 Oö. Taxi-BO) setzt mehr als 100 000 Einwohner oder einen verbindlichen Tarif voraus; mit 100 001 Einwohnern wäre sie da. -/
+/-- **Frage:** Meine oberösterreichische Gemeinde hat genau 100 000 Einwohner und keinen verbindlichen Tarif. Muss ich einen Taxameter einbauen? **Antwort:** Nein, die Pflicht (§ 11 Abs 1 Oö. Taxi-BO) setzt mehr als 100 000 Einwohner oder einen verbindlichen Tarif voraus; mit 100 001 Einwohnern wäre sie da. -/
 theorem frage_oo_taxameter :
     fahrpreisanzeigerPflicht 100000 false false = false ∧
       fahrpreisanzeigerPflicht 100001 false false = true := by
@@ -77,7 +77,7 @@ theorem frage_sbg_hund :
 /-! ## Tirol -/
 
 open AustrianLawLean.TaxiTirol.Betrieb in
-/-- **Frage:** Mein Taxi ist in Tirol seit 2020 im Taxibetrieb und hat keine Euro-6-Zertifizierung. Darf ich es weiterfahren? **Antwort:** Ja, nach § 3 Abs 4 TPBBO 2020 darf ein Fahrzeug, das schon im Taxigewerbe verwendet wird und die Voraussetzungen des Abs 3 nicht erfüllt, durch den bisherigen Zulassungsbesitzer bis zur Abmeldung weiterverwendet werden; eine Ausnahme nach Abs 5 ist hier nicht geprüft. Ein neu in den Dienst genommenes Fahrzeug ohne Euro 6 darf dagegen nur mit einer Befreiung nach Abs 5 eingesetzt werden. -/
+/-- **Frage:** Ich verwende mein Taxi in Tirol seit 2020 selbst im Taxibetrieb, habe es nie abgemeldet, und es hat keine Euro-6-Zertifizierung. Darf ich es weiterfahren? **Antwort:** Ja, nach § 3 Abs 4 TPBBO 2020 darf ein Fahrzeug, das schon im Taxigewerbe verwendet wird und die Voraussetzungen des Abs 3 nicht erfüllt, durch den bisherigen Zulassungsbesitzer bis zur Abmeldung weiterverwendet werden; eine Ausnahme nach Abs 5 ist hier nicht geprüft. Ein neu in den Dienst genommenes Fahrzeug ohne Euro 6 darf dagegen nur mit einer Befreiung nach Abs 5 eingesetzt werden. -/
 theorem frage_tir_euro6 :
     euro6Verwendbar false true false = true ∧ euro6Verwendbar false false false = false := by
   decide

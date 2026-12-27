@@ -1,7 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 
 /-!
-# Oberösterreichische Taxi-Betriebsordnung: Fahrzeug, Dachschild, Standplatz und Beförderungspflicht (§§ 6, 11, 15, 17, 21, 27)
+# Oberösterreichische Taxi-Betriebsordnung: Fahrzeug, Wechselgeld, Dachschild, Standplatz und Beförderungspflicht (§§ 6, 11, 13, 15, 17, 21, 27)
 
 **Landesrecht (Oberösterreich).** Verordnung des Landeshauptmanns von Oberösterreich betreffend die Betriebsordnung für das Personenbeförderungsgewerbe mit PKW (Taxi) in Oberösterreich (Oö. Taxi-Betriebsordnung), LGBl. Nr. 47/2021, zuletzt geändert durch LGBl. Nr. 111/2023, Gesetzesnummer 20001151. Fassung: RIS, Landesrecht Oberösterreich, Stand 27. Dezember 2026, CC BY 4.0. Dokumentnummern: § 6 `LOO40022219`, § 11 `LOO40022224`, § 13 `LOO40022226`, § 15 `LOO40022228`, § 17 `LOO40022230`, § 21 `LOO40022234`, § 27 `LOO40022240`.
 
@@ -20,7 +20,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-§ 32 Abs 1: Die Verordnung tritt mit Ablauf des Tages ihrer Kundmachung im Landesgesetzblatt in Kraft. § 32 Abs 2 (§ 8, Euro 6) gilt ab 1. Jänner 2022 und § 32 Abs 3 (§ 16, Taxilenkerausweis) ab 1. Jänner 2026; beide sind hier nicht modelliert. Die Regeln dieser Datei gelten nach § 32 Abs 1 seit dem Inkrafttreten der Fassung LGBl. Nr. 47/2021; ältere Verordnungen (LGBl. Nr. 94/2003, § 32 Abs 1 Satz 2) sind nicht modelliert. Der Stichtag für die Zahlen dieser Datei ist der 27. Dezember 2026.
+§ 32 Abs 1: Die Verordnung tritt mit Ablauf des Tages ihrer Kundmachung im Landesgesetzblatt in Kraft. § 32 Abs 2 (§ 8, Euro 6) gilt ab 1. Jänner 2022 und § 32 Abs 3 (§ 16, Taxilenkerausweis) ab 1. Jänner 2026; beide sind hier nicht modelliert. Die Verordnung LGBl. Nr. 47/2021 ist laut RIS seit 15. Mai 2021 in Kraft; die Regeln dieser Datei folgen dem Text vom Stichtag (mit der Änderung LGBl. Nr. 111/2023), frühere Textstände sind nicht geprüft. Ältere Verordnungen (LGBl. Nr. 94/2003, § 32 Abs 1 Satz 2) sind nicht modelliert. Der Stichtag für die Zahlen dieser Datei ist der 27. Dezember 2026.
 
 ## Rechtsprechung
 
@@ -28,9 +28,11 @@ Abgefragt: Rechtssätze von Vwgh, Vfgh und Lvwg zu „Taxi-Betriebsordnung“ (N
 
 ## Befunde
 
+Die Befunde geben Wortlaut und Lesarten mit Beispielen wieder; sie sind keine Folgerungen über die Definitionen hinaus.
+
 * **Bei den vier Wochen ist der 29. Kalendertag offen (`ersatz_oo_grenze`):** Bis zum 28. Kalendertag (Tag der Inbetriebnahme als Tag 1) ist die Frist eingehalten, ab dem 30. überschritten; für den 29. führen die beiden Zählweisen auseinander.
 * **Eine Schiebetür zählt in der Mindestzahl als zwei Türen (`tueren_schiebe_zaehlt`):** Drei Drehtüren und eine Schiebetür genügen, zwei Drehtüren und eine Schiebetür genügen ebenfalls, eine Drehtür und eine Schiebetür nicht.
-* **Die Taxameterpflicht hängt in Oberösterreich an der Einwohnerzahl, nicht nur am Tarif (`fahrpreisanzeiger_grenze`):** Eine Gemeinde mit genau 100 000 Einwohnern fällt nicht unter die Pflicht, eine mit 100 001 schon, auch ohne verbindlichen Tarif.
+* **Die Taxameterpflicht hängt in Oberösterreich an der Einwohnerzahl, nicht nur am Tarif (`fahrpreisanzeiger_grenze`):** Eine Gemeinde mit genau 100 000 Einwohnern und ohne verbindlichen Tarif fällt nicht unter die Pflicht, eine mit 100 001 schon.
 
 **Lesarten (Annahmen):** (1) § 27 Abs 1 sagt „längstens … vier Wochen, gerechnet ab dem Datum der erstmaligen Inbetriebnahme“. Zählt der Tag der Inbetriebnahme mit, endet die Frist mit dem 28. Kalendertag; nach der Zählweise des § 902 Abs 2 ABGB (Ende am gleich benannten Wochentag) erst mit dem 29. Ob § 902 hier gilt, ist offen, deshalb ist Tag 29 `none`. (2) Eine Schiebetür „anstelle zweier Türen“ zählt bei der Mindestzahl des § 6 Abs 1 als zwei Türen. (3) Die Einwohnerzahl ist die der Standortgemeinde (Eingabe). (4) § 21 Abs 1 sagt „gestattet, wenn“: Das ist ein hinreichender Fall, kein notwendiger (`parkenGestattetAbs1`). (5) Die Regeln setzen voraus, dass die Verordnung gilt: Fahrten, die in Oberösterreich beginnen (§ 1 Abs 1), und keine nach § 1 Abs 2 ausgenommene Fahrt.
 
@@ -41,7 +43,7 @@ Abgefragt: Rechtssätze von Vwgh, Vfgh und Lvwg zu „Taxi-Betriebsordnung“ (N
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6, 11, 15, 17, 21, 27 Oö. Taxi-BO: Türen und Maße, Taxameter, Dachschild, Beförderungspflicht, Standplatz, Ersatzfahrzeug | `tueren_schiebe_zaehlt`, `fahrpreisanzeiger_grenze`, `ersatz_oo_grenze`
+-- Modultabelle: §§ 6, 11, 13, 15, 17, 21, 27 Oö. Taxi-BO: Türen und Maße, Taxameter, Wechselgeld, Dachschild, Beförderungspflicht, Standplatz, Ersatzfahrzeug | `tueren_schiebe_zaehlt`, `fahrpreisanzeiger_grenze`, `ersatz_oo_grenze`
 
 namespace AustrianLawLean.TaxiOOe.Betrieb
 
@@ -49,11 +51,11 @@ open AustrianLawLean.Grundlagen (Datum)
 
 /-! ## Fassung (Stichtag) -/
 
-/-- Die Regeln dieser Datei gelten nach dem Stichtag der Fassung LGBl. Nr. 47/2021 (Datum der Verordnung im RIS, 15. Mai 2021; Lesart, § 32 Abs 1 nennt den Tag der Kundmachung). Für früher liegende Stichtage ergibt die Funktion `none`: Ältere Verordnungen (LGBl. Nr. 94/2003) sind nicht modelliert. -/
+/-- Eigenständiger Hinweis auf das Inkrafttreten der Verordnung LGBl. Nr. 47/2021 (Inkrafttretensdatum laut RIS, 15. Mai 2021); keine andere Funktion dieser Datei liest ihn. `none` davor: Ältere Verordnungen (LGBl. Nr. 94/2003) sind nicht modelliert. `some true` sagt nichts darüber, ob jede Bestimmung seither unverändert ist (LGBl. Nr. 111/2023). -/
 def fassungGiltAm (stichtag : Datum) : Option Bool :=
   if Datum.lt stichtag ⟨2021, 5, 15⟩ then none else some true
 
-theorem fassung_stichtag :
+theorem fassung_stichtag_ooe :
     fassungGiltAm ⟨2021, 5, 14⟩ = none ∧ fassungGiltAm ⟨2021, 5, 15⟩ = some true := by
   decide
 
@@ -84,7 +86,7 @@ theorem laenge_grenze :
     laengeGenuegt 4200 = true ∧ laengeGenuegt 4199 = false := by
   decide
 
-theorem kofferraum_grenze :
+theorem kofferraum_grenze_ooe :
     kofferraumGenuegt 400 = true ∧ kofferraumGenuegt 399 = false := by
   decide
 
@@ -112,8 +114,9 @@ theorem fahrpreisanzeiger_tarif :
 def dachschildErfuellt (ausgenommen : Bool) (breiteMm hoeheMm : Nat) : Bool :=
   ausgenommen || (180 ≤ breiteMm && 100 ≤ hoeheMm)
 
-theorem dachschild_grenze :
-    dachschildErfuellt false 180 100 = true ∧ dachschildErfuellt false 179 100 = false := by
+theorem dachschild_grenze_ooe :
+    dachschildErfuellt false 180 100 = true ∧ dachschildErfuellt false 179 100 = false ∧
+      dachschildErfuellt false 180 99 = false ∧ dachschildErfuellt true 0 0 = true := by
   decide
 
 /-! ## Beförderungspflicht (§ 17 Abs 1 und 2) -/
