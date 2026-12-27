@@ -1760,7 +1760,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ABGB/Obsorge.lean"
+        "AustrianLawLean/ABGB/Obsorge.lean",
+        "AustrianLawLean/PsychThG/Einwilligung.lean"
       ]
     },
     {
@@ -2042,7 +2043,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ABGB/Erwachsenenschutz.lean"
+        "AustrianLawLean/ABGB/Erwachsenenschutz.lean",
+        "AustrianLawLean/PsychThG/Entbindung.lean"
       ]
     },
     {
@@ -2097,7 +2099,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ABGB/ErwachsenenschutzBehandlung.lean"
+        "AustrianLawLean/ABGB/ErwachsenenschutzBehandlung.lean",
+        "AustrianLawLean/PsychThG/Einwilligung.lean"
       ]
     },
     {
@@ -2110,7 +2113,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ABGB/ErwachsenenschutzBehandlung.lean"
+        "AustrianLawLean/ABGB/ErwachsenenschutzBehandlung.lean",
+        "AustrianLawLean/PsychThG/Einwilligung.lean"
       ]
     },
     {
@@ -2123,7 +2127,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ABGB/ErwachsenenschutzBehandlung.lean"
+        "AustrianLawLean/ABGB/ErwachsenenschutzBehandlung.lean",
+        "AustrianLawLean/PsychThG/Einwilligung.lean"
       ]
     },
     {
@@ -12463,7 +12468,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/ABGB/KindEinwilligung.lean"
+        "AustrianLawLean/ABGB/KindEinwilligung.lean",
+        "AustrianLawLean/PsychThG/Einwilligung.lean",
+        "AustrianLawLean/PsychThG/Entbindung.lean"
       ]
     },
     {
@@ -13102,7 +13109,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/ABGB/ErwachsenenvertreterPflichten.lean"
+        "AustrianLawLean/ABGB/ErwachsenenvertreterPflichten.lean",
+        "AustrianLawLean/PsychThG/Entbindung.lean"
       ]
     },
     {

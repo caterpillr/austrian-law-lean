@@ -15,6 +15,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/KtnWBFG/Ersterwerb.lean",
         "AustrianLawLean/KtnWBFG/Foerderungswerber.lean",
         "AustrianLawLean/KtnWBFG/Nutzung.lean"
       ],
@@ -73,6 +74,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/KtnWBFG/Ersterwerb.lean",
         "AustrianLawLean/KtnWBFG/Foerderungswerber.lean"
       ],
       "land": "Kärnten"
@@ -87,9 +89,14 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
-        "AustrianLawLean/KtnWBFG/Foerderungswerber.lean"
+        "AustrianLawLean/KtnWBFG/Foerderungswerber.lean",
+        "AustrianLawLean/KtnWBFG/Sanierung.lean"
       ],
-      "land": "Kärnten"
+      "land": "Kärnten",
+      "historisch": [
+        "LKT40011845",
+        "LKT40014404"
+      ]
     },
     {
       "kurz": "K-WBFG 2017",
@@ -204,6 +211,229 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/KtnWBFG/Nutzung.lean"
+      ]
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40019908",
+      "hash": "sha256:7d2a0d084ae73e3c71f70622705e6bc971be8a095754e8ca6b894dfa46c57d6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40011829",
+      "hash": "sha256:b17f9d8e22efe20b1992adeeb7f617b5cd2b6adafc3d2bf8de3f9f8cfefa559d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Ersterwerb.lean"
+      ]
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40011830",
+      "hash": "sha256:37b54ce5c496698c652d6153c13e22eb7e7d7b9b22f5638ac1d4d9ce15833224",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Mietwohnbau.lean"
+      ]
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40011836",
+      "hash": "sha256:6b395e59807e91ad0b05e4120a833f75899d67bbee25260bc330c1ea77f8df22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Mietwohnbau.lean"
+      ]
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT40011837",
+      "hash": "sha256:44cf71ca6197ada7dc410c01cb566081c9e427fb4709aa1b4e16a35a2194129c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Mietwohnbau.lean"
+      ]
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LKT40011838",
+      "hash": "sha256:07af7c28b6fe03643eac53fe141bcb75cbea78904ffa1215cb94d4a838640d37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Mietwohnbau.lean"
+      ]
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LKT40011839",
+      "hash": "sha256:6b19ee3f12503f659b05fe189552b1f7633aee4e4729ecf4c39a128dbea0c5f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Mietwohnbau.lean"
+      ]
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LKT40020067",
+      "hash": "sha256:cc698698d11825d7ef296092523c136aaa4000a33790a67352554af76f052b49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Vergabe.lean"
+      ],
+      "historisch": [
+        "LKT40011840"
+      ]
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LKT40017393",
+      "hash": "sha256:acc780a0c6a22e6357f9ad649b150ad0454ede56890e7a95565e28fd6b25fd59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Mietwohnbau.lean"
+      ],
+      "historisch": [
+        "LKT40011841"
+      ]
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LKT40011843",
+      "hash": "sha256:9f27c77f3c1d46ef15082841ea2a9e1d9ae12c5afdc4e9b8cba71cd422487465",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Eigenmittelersatz.lean"
+      ]
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LKT40011844",
+      "hash": "sha256:a06615766545d4e579ea7ac7b1ef536d2b889a80e6d68fd8351c759bc6c61bc3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Eigenmittelersatz.lean"
+      ]
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LKT40017395",
+      "hash": "sha256:8bf1a9d8bf1fd4d4417f1477606163ceff0e9143032a941b6c860a86d1d656cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Sanierung.lean"
+      ],
+      "historisch": [
+        "LKT40011846",
+        "LKT40014405"
+      ]
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LKT40011847",
+      "hash": "sha256:c67ea0d3db17a6a21fbf879c2ee2c82157bf545ade7f3a3ab94a0b6bb40a0cbe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LKT40011848",
+      "hash": "sha256:d64426e1a5c257f602178770f15f3bb3fe5c63b0088c824b86ef087fd75e0097",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LKT40014406",
+      "hash": "sha256:18e272b2a27f94f1dc738d31491d8ab73a89009f74bf8af140ec93ca731d2d5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Sanierung.lean"
+      ],
+      "historisch": [
+        "LKT40011849"
       ]
     }
   ],
