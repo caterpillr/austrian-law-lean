@@ -105,6 +105,20 @@
       "dateien": [
         "AustrianLawLean/GmbHG/Verfahren102.lean"
       ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40166935",
+      "hash": "sha256:5c98529c57d7c3fb30399e143a677ab07f3448c5ece2e86ffda38a13e6cf0b07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/KassenInsolvenz34.lean"
+      ],
+      "notiz": "Abs 1 (kein Sanierungsverfahren)"
     }
   ],
   "judikatur": [
