@@ -399,7 +399,7 @@ inductive Wiederholung where
   /-- § 27 Abs 1: Die Schülerin ist nicht berechtigt aufzusteigen und darf wiederholen. -/
   | darfWiederholen
   /-- § 27 Abs 3: Wiederholen ist wegen der Höchstdauer des Schulbesuchs (§ 32) oder der Beendigung
-      nach § 33 Abs 2 lit f nicht zulässig. -/
+      nach § 33 Abs 2 lit f nicht zulässig; die Ausnahme des § 82a rechnet `SchUG.Schuldauer`. -/
   | verbotenHoechstdauer
   /-- Die Schülerin ist zum Aufsteigen berechtigt; Wiederholen nur freiwillig nach Abs 2. -/
   | nichtErforderlich

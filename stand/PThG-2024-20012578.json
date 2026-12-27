@@ -123,6 +123,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/PsychThG/Einwilligung.lean",
         "AustrianLawLean/PsychThG/Pflichten.lean"
       ]
     },
@@ -136,6 +137,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/PsychThG/Entbindung.lean",
         "AustrianLawLean/PsychThG/Pflichten.lean"
       ]
     },
@@ -149,6 +151,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/PsychThG/Einwilligung.lean",
         "AustrianLawLean/PsychThG/Pflichten.lean"
       ]
     },
@@ -294,7 +297,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/PsychThG/Ausbildung.lean"
+        "AustrianLawLean/PsychThG/Ausbildung.lean",
+        "AustrianLawLean/PsychThG/Einwilligung.lean",
+        "AustrianLawLean/PsychThG/Entbindung.lean"
       ]
     },
     {
@@ -426,6 +431,46 @@
       "dateien": [
         "AustrianLawLean/PsychThG/AusbildungUebergang.lean"
       ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40261811",
+      "hash": "sha256:5a15912faafef2999f688c6d91e84e50f8a8e1fd5e3186d11f9d6aaa3d24c609",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Einwilligung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40261813",
+      "hash": "sha256:f4f6be464217eafe02d8c6b7292e4bf89d8244930031a9a68e3435a98cde3931",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Einwilligung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40261814",
+      "hash": "sha256:8e2a7c3373c896dd127046a74f7873ac5c0a127d11c1780e3ed87d0991171c45",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Einwilligung.lean",
+        "AustrianLawLean/PsychThG/Entbindung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -459,6 +504,14 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/PsychThG/Berechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PThG 2024 §45",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Entbindung.lean"
       ]
     }
   ]
