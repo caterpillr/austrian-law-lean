@@ -431,4 +431,13 @@ theorem fsg_wiederholt_nur_vorher :
     wiederholt [⟨2025, 1, 1⟩, ⟨2026, 3, 1⟩] ⟨2026, 1, 1⟩ ⟨2026, 6, 1⟩ = .ja := by
   decide +kernel
 
+/-- Der erste Tag jeder Fassung: ohne Übertretung vorher offen, danach nein; die übrigen Funktionen antworten ab diesem Tag.
+    Eine Beurteilung am Tag der neuen Tat ist möglich. -/
+theorem fsg_stichtage_erster_tag :
+    z3 ⟨2021, 8, 31⟩ (nurTempo 0 true false) = .offen ∧ z3 ⟨2021, 9, 1⟩ (nurTempo 0 true false) = .nein ∧
+    z3d ⟨2021, 9, 1⟩ { nurTempo 0 true true with strassenrennen := true } = .ja ∧
+    eintragungBleibt ⟨2019, 9, 1⟩ .nein = .ja ∧ jedeEinzelneTat ⟨2019, 9, 1⟩ 7 false = .ja ∧
+    wiederholt [⟨2026, 1, 1⟩] ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ = .ja := by
+  decide +kernel
+
 end AustrianLawLean.FSG.Zuverlaessigkeit7

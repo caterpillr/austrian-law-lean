@@ -257,4 +257,10 @@ theorem fsg_klasse_f_alkohol_neben_stvo :
     AustrianLawLean.StVO.Alkohol.stufe {} (.blut 30) = .keinVerstoss := by
   decide
 
+/-- Sind es ganze Jahre (L17 bei A2: 192 Monate), zählt auch für den am 29. Februar Geborenen im Schaltjahr erst der 29. Februar. -/
+theorem fsg_beginn_ganze_jahre :
+    ausbildungAlterErfuellt ⟨2008, 2, 29⟩ ⟨2024, 2, 28⟩ .A2 { l17 := true } false = .nein ∧
+    ausbildungAlterErfuellt ⟨2008, 2, 29⟩ ⟨2024, 2, 29⟩ .A2 { l17 := true } false = .ja := by
+  decide +kernel
+
 end AustrianLawLean.FSG.Mindestalter6

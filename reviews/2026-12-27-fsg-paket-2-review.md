@@ -179,3 +179,59 @@ LVwG OÖ LVwG-653228/3/JP (ganz gelesen): Die Entscheidung sagt, nach Ablauf der
 - §§ 17a, 18 ff. (Verlängerung C/D) nicht gelesen.
 - § 18, § 18a nur in den für § 6 nötigen Sätzen (nach Modell und Autorenkopf), Unionsrecht (RL 2006/126) nicht nachgeprüft.
 - Ältere Module nur in den oben genannten Stichproben.
+
+## Erledigung
+
+Alle 21 Befunde am Normtext nachgeprüft (§ 43 FSG und Fassungsvergleiche über das RIS); alle tragen.
+
+| Befund | Erledigung |
+|---|---|
+| K2-1 | Stichtage je Norm aus § 43: § 5 Abs 1a und § 6 Abs 2 ab 1. 3. 2017, § 7 Abs 3 Z 3 ab 1. 9. 2021, §§ 278b bis 278g in Z 10 ab 1. 8. 2021, Registereinträge nach § 7 Abs 7 ab 1. 9. 2019 (jeweils Tatzeit), § 8 Abs 2a ab 1. 8. 2022, militärärztliche Feststellung ab 19. 1. 2013, § 11a Abs 6 ab 1. 8. 2022; davor `offen`. Wo sich das Ergebnis nicht geändert hat (§§ 8 Abs 5, 10, 13, 14), nur ein Satz im Modulkopf. Die Täuschungssperren nach § 11 Abs 6 rechnet `FSG/Pruefung` schon je Fassung. |
+| K2-2 | `beobachtungsfahrtAnzuordnen` hat den Eingang für die Beobachtung am umgebauten Fahrzeug (§ 9 Abs 2), mit `@key`. |
+| K2-3 | `vorlaeufigBerechtigt` rechnet über `FSG.Pruefung.giltAlsErteilt`; beim Lehrling unter 18 kein vorläufiger Führerschein für Klasse C. |
+| K2-4 | Ein Modell: Hinweis in `StVO/Alkohol`, Lesart ‚alle Kraftfahrzeuge‘ in `FSG/Mindestalter6` genannt, Antwort und Befunde-Seite sagen ‚nach dem Wortlaut‘; Beispiel `fsg_klasse_f_alkohol_neben_stvo`. |
+| K2-5 | Satz auf der Befunde-Seite mit den Ausnahmen (Moped, L17, einzelne Motorradfälle). |
+| K2-6 | Spannung in `FSG/Gesundheit8` (VwGH 2008/11/0068), Hinweis unter dem Entscheidungsbaum. |
+| K2-7 | Zeile auf der Altersgrenzen-Seite wie vorgeschlagen. |
+| K3-1 | Zeile ‚Theorieprüfung‘ auf der Fristen-Seite (18 Monate), Satz `wirkt_theoriepruefung`, Test nachgezogen. |
+| K3-2 | Vorwärts und rückwärts gezählt; gehen beide auseinander, `offen` (`fsg_beginn_schaltjahr`, `fsg_beginn_monatsende`). `antragZulaessig` rechnet in ganzen Monaten und ändert sich nicht. |
+| K3-3 | Zweiter Eingang `nachuntersuchung`; ist sie nicht festgestellt, `offen`. |
+| K3-4 | `wiederholt` zählt nur frühere Taten; Tat nach heute oder nur am selben Tag: `offen`. |
+| K3-5 | VwGH Ra 2015/11/0019 in `FSG/Fahrpruefung10`. Ra 2020/11/0115 steht schon in `FSG/Erteilung`. VwGH 2002/11/0111, 2001/11/0051 und 99/11/0243 nicht gelesen und darum nicht aufgenommen. |
+| K3-6 | Satz ‚Die Entscheidung erörtert Abs 5 Satz 3 nicht‘ und Spannung mit VwGH 2001/11/0284 und Ra 2018/11/0018. |
+| K4-1 | ‚War die Verspätung ohne Ihre Schuld?‘, Bild neu erzeugt. |
+| K4-2 | ‚DE(D1E)‘. |
+| K4-3 | Docstring auf die Schriften für Gutachten und Führerschein eingeschränkt. |
+| K4-4, K4-7 | Seitentexte wie vorgeschlagen. |
+| K4-5 | ‚Ein abweisender Bescheid beendet das früher‘ in der Fristen-Zeile. |
+| K4-6 | Drei Lehrlingszeilen auf der Altersgrenzen-Seite (`lehrling_berufskraftfahrer_grenzen`). |
+| K4-8 | Die Fragen nennen Österreich. |
+
+`CORRECTIONS.md`: keine neue Zeile. Die geänderten Ergebnisse betreffen nur Module dieses Zweigs; die Zeile zu `antragZulaessig` bleibt richtig.
+
+### Mutation
+
+`tools/mutiere.py -j 1`, nur die neuen und geänderten Definitionen samt `FSG/Erteilung` (`grundklasse`, `alleVoraussetzungen`, `pruefe`, `ergebnis`); nach dem ersten Lauf Grenzfall-Sätze ergänzt. Ungültige Mutanten zählen nicht.
+
+| Modul | gültig | getötet | übrig |
+|---|---|---|---|
+| `FSG/Mindestalter6` | 34 | 33 | 1 |
+| `FSG/Antrag5` | 12 | 12 | 0 |
+| `FSG/Zuverlaessigkeit7` | 110 | 110 | 0 |
+| `FSG/Fahrpruefungsverwaltung` | 8 | 8 | 0 |
+| `FSG/Fuehrerschein13` | 12 | 12 | 0 |
+| `FSG/Gesundheit8` | 31 | 29 | 2 |
+| `FSG/Erteilung` | 22 | 19 | 3 |
+
+Alle sechs Überlebenden sind gleichwertig:
+
+* `Mindestalter6`: Aufrunden mit 10 statt 11 ergibt für alle vorkommenden Monatszahlen dieselben Jahre.
+* `Gesundheit8`: vertauschte Argumente eines ‚und‘ in `gebuehrenfrei` (beide Gebührenfunktionen).
+* `Erteilung`: die beiden letzten Zweige von `ergebnis` sind nicht erreichbar (‚nicht geeignet‘ und fehlender Ausspruch scheiden schon bei den Voraussetzungen aus).
+
+### Offen
+
+* Ob das Weiterfahren nach § 8 Abs 5 auch für die gesetzliche Befristung der Klassen C und D gilt und ob nach dem Ablauf noch entzogen werden kann: als Spannungen eingetragen.
+* VwGH 2002/11/0111, 2001/11/0051 und 99/11/0243 sind nicht gelesen.
+* Die neuen Zweige von `wirkt` (Altersgrenzen) und `dauer`/`beginn` (Fristen) wurden nicht mutiert; sie sind durch Grenzfallsätze und die Seitentests gebunden.
+

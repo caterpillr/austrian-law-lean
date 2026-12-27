@@ -271,4 +271,10 @@ theorem fsg_antrag_stichtag :
     antragErlaubt .ja 0 ⟨1990, 1, 1⟩ ⟨2017, 3, 1⟩ .B Mindestalter.standard false false = .ja := by
   decide +kernel
 
+/-- Vor dem 1. März 2017 sagt das Modell auch dort nichts, wo eine Voraussetzung sicher fehlt (hier der Wohnsitz). -/
+theorem fsg_antrag_stichtag_ohne_wohnsitz :
+    antragErlaubt .nein 0 ⟨1990, 1, 1⟩ ⟨2017, 2, 28⟩ .B Mindestalter.standard false false = .offen ∧
+    antragErlaubt .nein 0 ⟨1990, 1, 1⟩ ⟨2017, 3, 1⟩ .B Mindestalter.standard false false = .nein := by
+  decide +kernel
+
 end AustrianLawLean.FSG.Antrag5

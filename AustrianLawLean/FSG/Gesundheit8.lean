@@ -280,4 +280,10 @@ theorem fsg_beifahrer_faelle :
     angabenZuBerichtigen true .offen = .offen := by
   decide
 
+/-- § 8 Abs 2a in der Fassung ab 1. August 2022: am ersten Tag befreit, am Tag davor offen. -/
+theorem fsg_gebuehren_stichtag :
+    stempelgebuehrPflicht true true ⟨2022, 8, 1⟩ = .nein ∧ stempelgebuehrPflicht true true ⟨2022, 7, 31⟩ = .offen ∧
+    kostenersatzPflicht true true ⟨2022, 8, 1⟩ = .ja ∧ kostenersatzPflicht true true ⟨2022, 7, 31⟩ = .offen := by
+  decide +kernel
+
 end AustrianLawLean.FSG.Gesundheit8
