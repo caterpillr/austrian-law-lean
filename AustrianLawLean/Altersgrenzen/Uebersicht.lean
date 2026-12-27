@@ -102,6 +102,7 @@ import AustrianLawLean.Landesverfassung.Wahlrecht
 import AustrianLawLean.PassG.Ausstellung
 import AustrianLawLean.RelKEG.Kindererziehung
 import AustrianLawLean.SchPflG.Schulpflicht
+import AustrianLawLean.SchUG.Schuldauer
 import AustrianLawLean.StGB.SexuelleIntegritaet
 import AustrianLawLean.TNRSG.Jugendliche
 import AustrianLawLean.WG.Wehrpflicht
@@ -332,6 +333,7 @@ inductive Zeile
   | wetten
   | bordellZutritt
   | ausbildungspflichtEnde
+  | freiwilligesJahrOhneAbschluss
   | arbeitsschutzEnde
   | familienbeihilfeGrund
   /-- Familienbeihilfe auf das eigene Konto beantragen (§ 14 FLAG 1967). -/
@@ -520,6 +522,7 @@ def alter : Zeile → Nat
   | .wetten => 18
   | .bordellZutritt => 18
   | .ausbildungspflichtEnde => 18
+  | .freiwilligesJahrOhneAbschluss => 18
   | .arbeitsschutzEnde => 18
   | .familienbeihilfeGrund => 18
   | .familienbeihilfeKonto => 18
@@ -614,6 +617,7 @@ def beginn : Zeile → Beginn
   | .vergehenPrivileg => .umGeburtstag
   | .schutz207b => .umGeburtstag
   | .ausbildungspflichtEnde => .umGeburtstag
+  | .freiwilligesJahrOhneAbschluss => .umGeburtstag
   | .arbeitsschutzEnde => .umGeburtstag
   | .mitversicherungOhneGrund => .umGeburtstag
   | .jungerErwachsenerEnde => .umGeburtstag
@@ -671,7 +675,7 @@ def beginn : Zeile → Beginn
 
 /-- Die Zeilen, die nur vom Alter abhängen. -/
 def nurAlter : Zeile → Bool
-  | .ungeboren | .kindergartenpflicht | .schulbeginn | .grundwehrdienstEnde | .behandlung | .schutz207b | .wehrpflicht | .schulpflichtEnde | .ausbildungspflichtEnde
+  | .ungeboren | .kindergartenpflicht | .schulbeginn | .grundwehrdienstEnde | .behandlung | .schutz207b | .wehrpflicht | .schulpflichtEnde | .ausbildungspflichtEnde | .freiwilligesJahrOhneAbschluss
   | .alkohol | .waehlenEU | .waehlenLandtag | .gemeindeWaehlen | .gemeindeWaehlbar | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
   | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte | .waffeMitBewilligung
   | .lehrlingFahrschule | .lehrlingTheorie | .lehrlingPraxis
@@ -934,7 +938,7 @@ def alleZeilen : List Zeile :=
    .hundHalten, .schilehrerSalzburg, .waffeMitBewilligung, .lehrlingFahrschule, .l17, .lehrlingTheorie, .lehrlingPraxis, .wehrpflicht, .privatpilot, .sozialjahr, .kinderbetreuungTirol, .volljaehrig, .lehrvertrag, .eigenhaendigTestament,
    .ehe, .waehlbarNR, .auto, .motorradA2, .lkwC1, .spielbank, .tabak, .schusswaffe, .drohneBetreiber, .berufspilot,
    .betriebsratWaehlbar, .gewerbe, .beamte, .wanderfuehrerVbg, .bergsportfuehrerSbg, .assistenzKinderbetreuungVbg, .lebendspende, .sterbeverfuegung, .keimzellspende, .spitalsbeitrag,
-   .feuerwerkF3, .solarium, .landtagWaehlbar, .gemeindeWaehlbar, .wetten, .bordellZutritt, .ausbildungspflichtEnde, .arbeitsschutzEnde,
+   .feuerwerkF3, .solarium, .landtagWaehlbar, .gemeindeWaehlbar, .wetten, .bordellZutritt, .ausbildungspflichtEnde, .freiwilligesJahrOhneAbschluss, .arbeitsschutzEnde,
    .familienbeihilfeGrund, .familienbeihilfeKonto, .mitversicherungOhneGrund, .nachtruhe, .unterhaltsvorschuss, .hundGefaehrlich, .bestattung,
    .berufsreife, .motorradAVorbesitz, .alkoholKlasseF, .studienberechtigungFH, .jungerErwachsenerEnde, .lkw, .dreiradB, .waffenKategorieC, .linienpilot, .jugendhilfeEnde, .schischuleKaernten, .jugendvertrauensrat,
    .motorradADirekt, .bus, .familienbeihilfeEnde, .freifahrtEnde, .fischereiausschussWien, .familienbeihilfeBehindert, .waffenbesitzkarte, .adoption,
@@ -983,7 +987,7 @@ theorem anzahl_mit14 : (zeilenIn .mit14).length = 24 := by decide +kernel
 theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 45 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_mit18 : (zeilenIn .mit18).length = 38 := by decide +kernel
+theorem anzahl_mit18 : (zeilenIn .mit18).length = 39 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
 theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 27 := by decide +kernel
@@ -1014,7 +1018,7 @@ def thema : Zeile → Thema
     .verfahrenSelbst | .abstammungAuskunft | .vergehenPrivileg | .schutz207b | .volljaehrig | .eigenhaendigTestament |
     .ehe | .bestattung | .jungerErwachsenerEnde | .jugendhilfeEnde | .adoption | .verjaehrung | .onlineEinwilligung => .familieRecht
   | .kindergartenpflicht | .schulbeginn | .schulpflichtEnde | .integrationskurs | .lehrvertrag |
-    .ausbildungspflichtEnde | .berufsreife | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH |
+    .ausbildungspflichtEnde | .freiwilligesJahrOhneAbschluss | .berufsreife | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH |
     .schischuleKaernten => .schuleAusbildung
   | .karenz | .elternteilzeit | .tirHerabsetzungKind | .pflegeSpital | .pflegeKind | .leichteArbeit | .dienstvertrag | .jugendlich |
     .betriebsratWaehlen | .sozialjahr | .kinderbetreuungTirol | .berufspilot | .betriebsratWaehlbar | .jugendvertrauensrat | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .arbeitsschutzEnde |
@@ -1243,6 +1247,13 @@ theorem waisenpension_nur_auf_antrag (n : Nat) (h : alter .mitversicherungOhneGr
   have h18 : ¬ n < 18 := by simp [alter] at h; omega
   simp [ASVG.Kindeseigenschaft.waisenpension, lernend, ASVG.Kindeseigenschaft.lernend,
     ASVG.Kindeseigenschaft.ohneGrund, und, ofBool, h18]
+
+/-- § 32 Abs 2a und 2b SchUG: Ein freiwilliges zehntes oder elftes Schuljahr nur, wer an dessen Beginn noch keine 18 ist. -/
+theorem freiwilligesJahrOhneAbschluss_unter (geburt beginn : Datum) (z b : Bool)
+    (h : SchUG.Schuldauer.freiwilligesJahr .mittelschuleOderPoly false 10 geburt beginn z b = true) :
+    Datum.lt beginn (geburt.plusJahre (alter .freiwilligesJahrOhneAbschluss)) = true := by
+  simp only [SchUG.Schuldauer.freiwilligesJahr, Bool.and_eq_true] at h
+  exact h.1.1.2
 
 /-- § 3 Abs 1 APflG: Ab 18 besteht keine Ausbildungspflicht mehr. -/
 theorem ausbildungspflichtEnde_ab (g s : Datum) (l : APflG.Ausbildungspflicht.Lage)

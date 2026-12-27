@@ -287,6 +287,17 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
 | Dem Finanzamt melden, wenn die Familienbeihilfe wegfallen kann oder sich Name oder Anschrift ändert | 1 Monat | Tag, an dem Sie davon erfahren | nächster Werktag, auch nach dem 24.12. | Zu viel Bezahltes zurückzahlen; bei Vorsatz oder grober Fahrlässigkeit auch eine Strafe | [§ 25 FLAG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217811/NOR40217811.html) · [Modell](AustrianLawLean/FLAG/Rueckforderung.lean) |
 
 * **Pflichtteil:** Die drei Jahre beginnen frühestens ein Jahr nach dem Tod. Die dreißig Jahre laufen ab dem Tod.
+* **Höheres Leistungsniveau:** Wer im nächsten Schuljahr in einem Fach ins höhere Niveau will, beantragt das spätestens vier Wochen vor Ende des
+  Unterrichtsjahres. Sicher rechtzeitig ist das 2027 in Burgenland, Niederösterreich und Wien bis Freitag, 4. Juni, sonst bis Freitag, 11. Juni. Hat die
+  Schule Ihr Kind dem niedrigeren Niveau zugeordnet, können Sie es binnen fünf Tagen nach der Mitteilung zur Aufnahmsprüfung anmelden, an ganzjährigen Berufsschulen
+  binnen acht ([§ 31b SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40212095/NOR40212095.html), [Modell](AustrianLawLean/SchUG/Leistungsniveaus.lean)).
+* **Schule wechseln:** Aus einer mittleren oder höheren Schule kann Ihr Kind während des Schuljahres nur bis 31. Dezember in die Polytechnische Schule
+  wechseln ([§ 29 SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245005/NOR40245005.html)). Wer aus einer semestrierten Oberstufe an eine Schule ohne sie wechselt, kann offene Semesterprüfungen dort bis
+  30. November als Ausgleichsprüfung nachholen, bei einem Wechsel in der letzten Schulstufe gelten eigene Termine ([§ 30 SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40230637/NOR40230637.html), [Modell](AustrianLawLean/SchUG/Schulwechsel.lean)).
+* **Unentschuldigt gefehlt:** Fehlt Ihr Kind an einer mittleren oder höheren Schule länger als eine Woche oder fünf einzelne Schultage oder 30 Unterrichtsstunden
+  im Unterrichtsjahr ohne Rechtfertigung, kann die Schule es schriftlich auffordern, sich zu rechtfertigen. Antwortet es nicht binnen einer Woche ab der Zustellung, gilt es als
+  abgemeldet. Das gilt nur, wenn es nicht mehr schulpflichtig ist. Ab 1. September 2027 muss die Antwort eine Rechtfertigung angeben, und die Regel gilt auch
+  im freiwilligen zehnten oder elften Schuljahr ([§ 45 SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245011/NOR40245011.html), [§ 33](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247615/NOR40247615.html), [Modell](AustrianLawLean/SchUG/Fernbleiben.lean)).
 * **Scheidung:** Die sechs Monate laufen nicht, solange die häusliche Gemeinschaft aufgehoben ist. Fordert der schuldige Teil Sie auf,
   zurückzukommen oder zu klagen, laufen sie ab dem Empfang dieser Aufforderung. Die zehn Jahre zählen ab dem Eintritt des Scheidungsgrundes.
 * **Irrtum:** Die drei Jahre gelten nur, wenn die andere Seite nicht arglistig getäuscht hat; die Anfechtung wegen Drohung ist hier nicht
