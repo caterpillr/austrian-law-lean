@@ -26,7 +26,7 @@ Gesetzesnummer `20001457`, Fassung vom 27. Dezember 2026, RIS, CC BY 4.0. Dokume
 
 ## Geltungsbeginn
 
-`anspruch` rechnet Tage ab dem 1. Oktober 2021 (`fassungAb`) und gibt davor `offen`: Der rückwirkende Anspruch des § 16
+`anspruch`, `genuss` und `genussParallel` rechnen Tage ab dem 1. Oktober 2021 (`fassungAb`) und geben davor `offen` bzw. `none`: Der rückwirkende Anspruch des § 16
 Abs 8b Satz 1 (COVID-19) lief am 30. September 2021 aus. Die übrigen Funktionen sind Bausteine ohne Tag. § 17 in der Fassung von 2020 (`NOR40020688`) hatte dieselben Sätze.
 
 ## Rechtsprechung
@@ -122,12 +122,13 @@ def studiennachweis (teilpruefung : Bool) (semesterwochenstunden ects : Nat) : B
   teilpruefung || decide (8 ≤ semesterwochenstunden) || decide (16 ≤ ects)
 
 /-- § 17 Abs 1: Waisenversorgungsgenuss in Cent aus der Ruhegenussberechnungsgrundlage `bg`, kaufmännisch gerundet
-(**Lesart**). -/
-def genuss (bg : Nat) (vollwaise : Bool) : Nat := rundeKaufm (bg * (if vollwaise then 2490 else 996)) 10000
+(**Lesart**). `none` vor `fassungAb`. -/
+def genuss (stichtag : Datum) (bg : Nat) (vollwaise : Bool) : Option Nat :=
+  if lt stichtag fassungAb then none else some (rundeKaufm (bg * (if vollwaise then 2490 else 996)) 10000)
 
-/-- § 70 Abs 3: Bei Parallelrechnung 24 % oder 36 % der Gesamtpension. -/
-def genussParallel (gesamtpension : Nat) (vollwaise : Bool) : Nat :=
-  rundeKaufm (gesamtpension * (if vollwaise then 36 else 24)) 100
+/-- § 70 Abs 3: Bei Parallelrechnung 24 % oder 36 % der Gesamtpension. `none` vor `fassungAb`. -/
+def genussParallel (stichtag : Datum) (gesamtpension : Nat) (vollwaise : Bool) : Option Nat :=
+  if lt stichtag fassungAb then none else some (rundeKaufm (gesamtpension * (if vollwaise then 36 else 24)) 100)
 
 /-- § 17 Abs 3: Ist ein Stiefkind Vollwaise? Beide Elternteile der Verbindung, die das Stiefverhältnis begründet, sind tot. -/
 def stiefkindVollwaise (ersterTot zweiterTot : Bool) : Bool := ersterTot && zweiterTot
@@ -147,9 +148,10 @@ theorem anrechnung_nie_unter_null (b u a : Nat) : nachAnrechnung b u a ≤ b ∧
 /-- Vergleich § 17 Abs 1 mit § 70 Abs 3 bei einer Gesamtpension von 83 % der Berechnungsgrundlage `10000 · n`: die
 Halbwaise erhält nach § 70 das Doppelte. -/
 theorem parallel_doppelt (n : Nat) :
-    genussParallel (8300 * n) false = 2 * genuss (10000 * n) false := by
+    genussParallel ⟨2026, 1, 1⟩ (8300 * n) false = (genuss ⟨2026, 1, 1⟩ (10000 * n) false).map (2 * ·) := by
+  have h : lt ⟨2026, 1, 1⟩ fassungAb = false := by decide
   unfold genussParallel genuss rundeKaufm
-  simp only [Bool.false_eq_true, ↓reduceIte]
+  simp only [h, Bool.false_eq_true, ↓reduceIte, Option.map_some, Option.some.injEq]
   omega
 
 /-- Beispielkind: 2004 geboren, in Ausbildung, mit Antrag. -/
@@ -181,8 +183,9 @@ theorem weitere_beispiele :
     zielstrebig 2 0 true false = .ja ∧
     verlaengerungSemester 2 = 0 ∧ studiennachweis false 7 15 = false ∧ studiennachweis false 8 0 = true ∧
     studiennachweis false 0 16 = true ∧ studiennachweis true 0 0 = true ∧
-    genuss 300000 false = 29880 ∧ genuss 300000 true = 74700 ∧ genussParallel 249000 false = 59760 ∧
-    genussParallel 249000 true = 89640 ∧ stiefkindVollwaise true false = false ∧ stiefkindVollwaise true true = true ∧
+    genuss ⟨2026, 1, 1⟩ 300000 false = some 29880 ∧ genuss ⟨2026, 1, 1⟩ 300000 true = some 74700 ∧
+    genuss ⟨2021, 9, 30⟩ 300000 true = none ∧ genussParallel ⟨2026, 1, 1⟩ 249000 false = some 59760 ∧
+    genussParallel ⟨2026, 1, 1⟩ 249000 true = some 89640 ∧ stiefkindVollwaise true false = false ∧ stiefkindVollwaise true true = true ∧
     kapitalAnteil 3000000 false = 10000 ∧ kapitalAnteil 3000000 true = 0 ∧ nachAnrechnung 29880 5000 10000 = 14880 := by
   decide
 

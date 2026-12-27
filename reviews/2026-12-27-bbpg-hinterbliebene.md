@@ -116,3 +116,6 @@ wirkt aber auf die Antwort zu § 18 Abs 4 (Fund 2-3). Wiederholte Abfrage `judik
 | 3-5 | Ergebnistyp `Witwen.Ergebnis` (Betrag, keiner, offen) für Übergangsbeitrag und Abfertigungen. |
 | 3-6 | Beide Gründe des § 14 Abs 3 in der Beschreibung. |
 | Klasse 4 | Feldbeschreibungen, Lesarten, Fassungsangabe, Befundtitel und Frage zur Parallelrechnung ergänzt. Zusätzliche Grenzbeispiele nur, wo neue Eingaben dazukamen. |
+
+Nachtrag: `vermindert`, `erhoeht`, `genuss`, `genussParallel` und `fruehererBezug` nehmen jetzt den Tag und geben vor der
+modellierten Fassung `none`; die Ehedauer in §§ 18 Abs 1a und 4a wird aus Daten gerechnet (`Witwen.eheDauerte`).

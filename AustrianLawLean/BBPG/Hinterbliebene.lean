@@ -24,7 +24,7 @@ Gesetzesnummer `20001457`, Fassung vom 27. Dezember 2026, RIS, CC BY 4.0. Dokume
 
 ## Geltungsbeginn
 
-§ 18 gilt in der heutigen Fassung seit 1. August 2013, § 22 seit 1. Jänner 2003, §§ 19 und 20 seit 1. Oktober 2000. `beginn18` gibt für Sterbetage davor
+§ 18 gilt in der heutigen Fassung seit 1. August 2013, § 22 seit 1. Jänner 2003, §§ 19 und 20 seit 1. Oktober 2000. `beginn18` und `fruehererBezug` geben für Tage davor
 `none`, `abfertigungEhegatte` `offen`.
 
 **Lesart:** Für das Ende der sechs Monate des § 18 Abs 2 ist offen, ob es sich verschiebt; der Rahmen ist der des
@@ -61,16 +61,17 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Datum
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
-open AustrianLawLean.BBPG.Witwen (Ergebnis)
+open AustrianLawLean.BBPG.Witwen (Ergebnis eheDauerte)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- § 18 Abs 1 und 1a: Hat der frühere Ehegatte dem Grunde nach Anspruch? `titel`: Unterhalt auf Grund Urteils,
-gerichtlichen Vergleichs oder schriftlicher Verpflichtung vor der Auflösung; sonst Ehe mindestens zehn Jahre und
-nachweisliche regelmäßige Zahlungen im Zeitraum des Abs 1a Z 1 oder 2. `bedingungen13`: die nach Abs 1 sinngemäß geltenden
-Voraussetzungen und Ausschlüsse des § 13 (Alter, Ehe im Ruhestand, Verurteilung), vom Aufrufer beurteilt. -/
-def fruehererAnspruch (titel : Bool) (eheJahre : Nat) (gesetzlicherUnterhaltGezahlt : Bool) (bedingungen13 : Wertung) :
-    Wertung :=
-  und (ofBool (titel || (decide (10 ≤ eheJahre) && gesetzlicherUnterhaltGezahlt))) bedingungen13
+gerichtlichen Vergleichs oder schriftlicher Verpflichtung vor der Auflösung; sonst Ehe mindestens zehn Jahre (von
+`heirat` bis `eheEnde`, `Witwen.eheDauerte`) und nachweisliche regelmäßige Zahlungen im Zeitraum des Abs 1a Z 1 oder 2.
+`bedingungen13`: die nach Abs 1 sinngemäß geltenden Voraussetzungen und Ausschlüsse des § 13 (Alter, Ehe im Ruhestand,
+Verurteilung), vom Aufrufer beurteilt. -/
+def fruehererAnspruch (titel : Bool) (heirat eheEnde : Datum) (gesetzlicherUnterhaltGezahlt : Bool)
+    (bedingungen13 : Wertung) : Wertung :=
+  und (oder (ofBool titel) (und (eheDauerte heirat eheEnde 10) (ofBool gesetzlicherUnterhaltGezahlt))) bedingungen13
 
 /-- § 18 Abs 2: Tag, ab dem der Versorgungsgenuss gebührt. `none`, wenn offen ist, ob der Antrag binnen sechs Monaten
 kam, oder wenn der Sterbetag vor dem 1. August 2013 liegt. -/
@@ -82,18 +83,31 @@ def beginn18 (sterbetag antragstag : Datum) : Option Datum :=
     | .nein => some (if antragstag.tag = 1 then antragstag else GehG.Bezuege.folgemonatserster antragstag)
     | .offen => none
 
-/-- § 18 Abs 4 und 4a: Versorgungsbezug des früheren Ehegatten in Cent. Die Grenze bei der Unterhaltsleistung entfällt
-nur, wenn alle drei Ziffern des Abs 4a vorliegen; `alterOderAusnahme` ist Z 3 samt lit a und b. -/
-def fruehererBezug (ausmass unterhalt : Nat) (ausspruch61 : Bool) (eheJahre : Nat) (alterOderAusnahme : Bool) : Nat :=
-  if ausspruch61 && decide (15 ≤ eheJahre) && alterOderAusnahme then ausmass else min ausmass unterhalt
+/-- § 18 gilt in der heutigen Fassung seit 1. August 2013. -/
+def frueherGiltAb : Datum := ⟨2013, 8, 1⟩
 
-/-- § 18 Abs 4 und 4a: Fehlt eine der drei Voraussetzungen des Abs 4a, ist der Bezug nie höher als der Unterhalt. -/
-theorem ohne_abs4a_hoechstens_unterhalt (a u e : Nat) (s g : Bool) (h : (s && decide (15 ≤ e) && g) = false) :
-    fruehererBezug a u s e g ≤ u := by
-  unfold fruehererBezug
-  rw [h]
-  simp only [Bool.false_eq_true, ↓reduceIte]
-  omega
+/-- § 18 Abs 4 und 4a: Versorgungsbezug des früheren Ehegatten in Cent am Tag `stichtag`. Die Grenze bei der
+Unterhaltsleistung entfällt nur, wenn alle drei Ziffern des Abs 4a vorliegen; `alterOderAusnahme` ist Z 3 samt lit a und
+b. `none` vor `frueherGiltAb` und wenn offen ist, ob die Ehe 15 Jahre gedauert hat und es darauf ankommt. -/
+def fruehererBezug (stichtag : Datum) (ausmass unterhalt : Nat) (ausspruch61 : Bool) (heirat eheEnde : Datum)
+    (alterOderAusnahme : Bool) : Option Nat :=
+  if lt stichtag frueherGiltAb then none
+  else if ausspruch61 && alterOderAusnahme then
+    match eheDauerte heirat eheEnde 15 with
+    | .ja => some ausmass
+    | .nein => some (min ausmass unterhalt)
+    | .offen => if ausmass ≤ unterhalt then some ausmass else none
+  else some (min ausmass unterhalt)
+
+/-- § 18 Abs 4 und 4a: Ohne den Ausspruch oder ohne die Altersvoraussetzung ist der Bezug nie höher als der Unterhalt. -/
+theorem ohne_abs4a_hoechstens_unterhalt (t h e : Datum) (a u x : Nat) (s g : Bool) (hn : (s && g) = false)
+    (hx : fruehererBezug t a u s h e g = some x) : x ≤ u := by
+  unfold fruehererBezug at hx
+  split at hx
+  · simp at hx
+  · rw [hn] at hx
+    simp only [Bool.false_eq_true, ↓reduceIte, Option.some.injEq] at hx
+    omega
 
 /-- § 18 Abs 5: Kürzung mehrerer Bezüge im gleichen Verhältnis auf zusammen `grenze` (60 % des Ruhegenusses). Jeder Anteil
 wird auf den Cent abgerundet (**Lesart**). -/
@@ -208,15 +222,23 @@ theorem abfertigung_beispiele :
 
 /-- § 18 Abs 1 bis 5: Beispiele. Ein Antrag genau sechs Monate nach dem Tod ist rechtzeitig. -/
 theorem frueherer_beispiele :
-    fruehererAnspruch true 0 false .ja = .ja ∧ fruehererAnspruch false 10 true .ja = .ja ∧
-    fruehererAnspruch false 9 true .ja = .nein ∧ fruehererAnspruch false 10 false .ja = .nein ∧
-    fruehererAnspruch true 3 false .nein = .nein ∧ fruehererAnspruch true 3 false .offen = .offen ∧
+    fruehererAnspruch true ⟨2020, 5, 1⟩ ⟨2021, 5, 1⟩ false .ja = .ja ∧
+    fruehererAnspruch false ⟨2000, 5, 1⟩ ⟨2010, 5, 1⟩ true .ja = .ja ∧
+    fruehererAnspruch false ⟨2000, 5, 1⟩ ⟨2010, 4, 30⟩ true .ja = .offen ∧
+    fruehererAnspruch false ⟨2000, 5, 1⟩ ⟨2010, 4, 29⟩ true .ja = .nein ∧
+    fruehererAnspruch false ⟨2000, 5, 1⟩ ⟨2012, 1, 1⟩ false .ja = .nein ∧
+    fruehererAnspruch true ⟨2020, 5, 1⟩ ⟨2023, 5, 1⟩ false .nein = .nein ∧
+    fruehererAnspruch true ⟨2020, 5, 1⟩ ⟨2023, 5, 1⟩ false .offen = .offen ∧
     beginn18 ⟨2026, 3, 10⟩ ⟨2026, 9, 10⟩ = some ⟨2026, 4, 1⟩ ∧
     beginn18 ⟨2026, 3, 10⟩ ⟨2026, 9, 11⟩ = some ⟨2026, 10, 1⟩ ∧
     beginn18 ⟨2026, 3, 10⟩ ⟨2026, 10, 1⟩ = some ⟨2026, 10, 1⟩ ∧
     beginn18 ⟨2013, 7, 31⟩ ⟨2013, 8, 30⟩ = none ∧
-    fruehererBezug 90000 50000 false 20 true = 50000 ∧ fruehererBezug 90000 50000 true 15 true = 90000 ∧
-    fruehererBezug 90000 50000 true 14 true = 50000 ∧ fruehererBezug 90000 50000 true 15 false = 50000 ∧
+    fruehererBezug ⟨2026, 1, 1⟩ 90000 50000 false ⟨2000, 1, 1⟩ ⟨2020, 1, 1⟩ true = some 50000 ∧
+    fruehererBezug ⟨2026, 1, 1⟩ 90000 50000 true ⟨2000, 1, 1⟩ ⟨2015, 1, 1⟩ true = some 90000 ∧
+    fruehererBezug ⟨2026, 1, 1⟩ 90000 50000 true ⟨2000, 1, 1⟩ ⟨2014, 12, 31⟩ true = none ∧
+    fruehererBezug ⟨2026, 1, 1⟩ 90000 50000 true ⟨2000, 1, 1⟩ ⟨2014, 12, 30⟩ true = some 50000 ∧
+    fruehererBezug ⟨2026, 1, 1⟩ 90000 50000 true ⟨2000, 1, 1⟩ ⟨2015, 1, 1⟩ false = some 50000 ∧
+    fruehererBezug ⟨2013, 7, 31⟩ 90000 50000 false ⟨2000, 1, 1⟩ ⟨2010, 1, 1⟩ true = none ∧
     gekuerzt (grenze18 200000) [80000, 80000] = [60000, 60000] ∧ gekuerzt (grenze18 200000) [50000, 60000] = [50000, 60000] := by
   decide
 
