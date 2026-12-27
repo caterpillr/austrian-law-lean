@@ -39,7 +39,7 @@ Angehörigen (§ 11 Abs. 3).“
 
 §§ 2, 7, 9 und 10 gelten in der verwendeten Fassung seit 1. Jänner 2015, § 6 seit 7. Juli 2015, §§ 3, 4 und 8 seit
 11. Februar 2020. Für Tage davor sagen die Funktionen nichts (`none`). Davor etwa: § 3 Abs 1 verbot in der alten Fassung
-jede Veränderung bis zur Totenbeschau; § 4 kannte die Ärzte mit Fortbildung nicht; § 8 hatte keine jährliche Anpassung.
+Veränderungen bis zur Totenbeschau (mit Ausnahmen für dringliche Fälle); § 4 kannte die Ärzte mit Fortbildung nicht; § 8 hatte keine jährliche Anpassung.
 § 8 Abs 2 idF LGBl. Nr. 17/2020 gilt nach § 42 Abs 3 seit 1. Jänner 2020.
 
 ## Lesarten
@@ -119,7 +119,8 @@ def weiterleiten (stichtag : Datum) (s : Anzeigestelle) : Option Bool :=
 
 /-- Ergebnis für den Abtransport. -/
 inductive Abtransport where
-  /-- Die Leiche darf an einen anderen geeigneten Ort gebracht werden. -/
+  /-- Die Leiche darf an einen anderen geeigneten Ort gebracht werden; die Anordnung nach § 3 Abs 3 bleibt nötig
+  (`anordnungVollstaendig`). -/
   | zulaessig
   /-- Sie ist in unveränderter Lage zu belassen (§ 3 Abs 2). -/
   | liegenlassen
@@ -160,10 +161,12 @@ def anordnungVollstaendig (stichtag : Datum) (a : Anordner) (schriftlich name di
 
 /-! ## Wer beschaut (§ 4) -/
 
-/-- § 4 Abs 4: Darf der Arzt die Totenbeschau vornehmen? `berechtigt`: zur selbständigen Berufsausübung berechtigt;
-`allgemeinOderFach`: Allgemeinmedizin, Innere Medizin oder Pathologie; `fortbildung`: regelmäßige einschlägige Fortbildung. -/
-def darfBeschauen (stichtag : Datum) (berechtigt allgemeinOderFach fortbildung : Bool) : Option Bool :=
-  seit fassung2020 stichtag (berechtigt && (allgemeinOderFach || fortbildung))
+/-- § 4 Abs 3 und 4: Darf der Arzt die Totenbeschau vornehmen? `berechtigt`: zur selbständigen Berufsausübung berechtigt;
+`bestellt`: Gemeindearzt, von der Gemeinde beauftragt oder in der Krankenanstalt zuständig (Abs 3); `allgemeinOderFach`:
+Allgemeinmedizin, Innere Medizin oder Pathologie (Abs 4 Satz 1); `fortbildung`: regelmäßige einschlägige Fortbildung (Abs 4 Satz 2,
+‚überdies‘ ohne Bestellung). -/
+def darfBeschauen (stichtag : Datum) (berechtigt bestellt allgemeinOderFach fortbildung : Bool) : Option Bool :=
+  seit fassung2020 stichtag (berechtigt && ((bestellt && allgemeinOderFach) || fortbildung))
 
 /-- § 4 Abs 1 Satz 3: Auch Totgeburten und Fehlgeburten im Sinn des § 8 Hebammengesetz gelten als Leiche und werden beschaut. -/
 def istLeiche (stichtag : Datum) (toterMensch nichtLebendGeboren : Bool) : Option Bool :=
@@ -220,11 +223,12 @@ def verlangenBefugt (vorhanden : Angehoeriger → Bool) (wer : Angehoeriger) : W
   else if reihenfolge.find? vorhanden = some wer then .ja
   else .offen
 
-/-- § 9 Abs 1: Ist die Obduktion zulässig? `verfuegung`: schriftliche Verfügung der verstorbenen Person; `verlangen`: ein
+/-- § 9 Abs 1 und 5: Ist die Obduktion nach diesem Gesetz zulässig? `andereVorschrift`: die Obduktion richtet sich nach dem
+Krankenanstaltenrecht oder der Strafrechtspflege, die unberührt bleiben (Abs 5; dann `none`). `verfuegung`: schriftliche Verfügung der verstorbenen Person; `verlangen`: ein
 schriftliches Verlangen samt der Person, die es stellt (`none`: keines). -/
-def obduktionZulaessig (stichtag : Datum) (anordnung verfuegung : Bool) (verlangen : Option (Angehoeriger × Bool))
-    (vorhanden : Angehoeriger → Bool) : Option Wertung :=
-  seit fassung2015 stichtag <|
+def obduktionZulaessig (stichtag : Datum) (andereVorschrift anordnung verfuegung : Bool)
+    (verlangen : Option (Angehoeriger × Bool)) (vorhanden : Angehoeriger → Bool) : Option Wertung :=
+  if andereVorschrift then none else seit fassung2015 stichtag <|
     if anordnung || verfuegung then .ja
     else match verlangen with
       | some (wer, schriftlich) => if schriftlich then verlangenBefugt vorhanden wer else .nein
@@ -252,9 +256,10 @@ def kostentraeger (stichtag : Datum) (angeordnet verlangt : Bool) : Option Koste
     else if verlangt then .verlangende
     else .nichtGeregelt
 
-/-- § 10 Abs 1: Obduktionen nur im Obduktionsraum einer öffentlichen Krankenanstalt. -/
-def obduktionsortZulaessig (stichtag : Datum) (prosektur oeffentlicheKrankenanstalt : Bool) : Option Bool :=
-  seit fassung2015 stichtag (prosektur && oeffentlicheKrankenanstalt)
+/-- § 10 Abs 1 mit § 9 Abs 5: Obduktionen nach diesem Gesetz nur im Obduktionsraum einer öffentlichen Krankenanstalt; für
+Obduktionen nach Krankenanstalten- oder Strafprozessrecht `none`. -/
+def obduktionsortZulaessig (stichtag : Datum) (andereVorschrift prosektur oeffentlicheKrankenanstalt : Bool) : Option Bool :=
+  if andereVorschrift then none else seit fassung2015 stichtag (prosektur && oeffentlicheKrankenanstalt)
 
 /-- § 10 Abs 2: Die Krankenanstalt ist zu behördlich angeordneten Obduktionen verpflichtet; ob sie eine private annehmen muss,
 sagt der Satz nicht (`none`). -/
@@ -262,20 +267,20 @@ def vornahmePflicht (stichtag : Datum) (behoerdlichAngeordnet : Bool) : Option B
   if behoerdlichAngeordnet then seit fassung2015 stichtag true else none
 
 /-- § 10 Abs 3: Wer eine Ausfertigung der Niederschrift bekommt: die anordnende Behörde, bei Privatobduktion der
-Antragsteller. -/
-def niederschriftAn (stichtag : Datum) (angeordnet : Bool) : Option Kosten :=
-  seit fassung2015 stichtag (if angeordnet then .anordnendeKoerperschaft else .verlangende)
+Antragsteller. Bei einer Obduktion nur aufgrund der Verfügung der verstorbenen Person nennt der Satz niemanden. -/
+def niederschriftAn (stichtag : Datum) (angeordnet verlangt : Bool) : Option Kosten :=
+  kostentraeger stichtag angeordnet verlangt
 
 /-! ## Sätze -/
 
 /-- Ein mündliches Verlangen ohne Anordnung und Verfügung macht die Obduktion nie zulässig. -/
 theorem obduktion_nur_schriftlich (stichtag : Datum) (wer : Angehoeriger) (vorhanden : Angehoeriger → Bool)
     (h : Datum.le fassung2015 stichtag = true) :
-    obduktionZulaessig stichtag false false (some (wer, false)) vorhanden = some .nein := by
+    obduktionZulaessig stichtag false false false (some (wer, false)) vorhanden = some .nein := by
   simp [obduktionZulaessig, seit, h]
 
 /-- Anwendung: mündliches Verlangen eines Kindes am 1. März 2026. -/
-example : obduktionZulaessig ⟨2026, 3, 1⟩ false false (some (.kind, false)) (fun _ => true) = some .nein :=
+example : obduktionZulaessig ⟨2026, 3, 1⟩ false false false (some (.kind, false)) (fun _ => true) = some .nein :=
   obduktion_nur_schriftlich _ _ _ (by decide)
 
 /-- Solange der Verdacht besteht oder die Obduktion nötig erscheint, gibt es die Todesbescheinigung ohne Freigabe nicht. -/
@@ -329,8 +334,9 @@ theorem beschauer_faelle :
     anordnungVollstaendig ⟨2026, 3, 1⟩ .sicherheitsorgan true true true true true = some true ∧
     anordnungVollstaendig ⟨2026, 3, 1⟩ .sicherheitsorgan false true true false false = some false ∧
     anordnungVollstaendig ⟨2026, 3, 1⟩ .andere true true true false false = some false ∧
-    darfBeschauen ⟨2026, 3, 1⟩ true true false = some true ∧ darfBeschauen ⟨2026, 3, 1⟩ true false true = some true ∧
-    darfBeschauen ⟨2026, 3, 1⟩ true false false = some false ∧ darfBeschauen ⟨2026, 3, 1⟩ false true true = some false ∧
+    darfBeschauen ⟨2026, 3, 1⟩ true true true false = some true ∧ darfBeschauen ⟨2026, 3, 1⟩ true false false true = some true ∧
+    darfBeschauen ⟨2026, 3, 1⟩ true false true false = some false ∧ darfBeschauen ⟨2026, 3, 1⟩ true true false false = some false ∧
+    darfBeschauen ⟨2026, 3, 1⟩ false true true true = some false ∧
     istLeiche ⟨2026, 3, 1⟩ false true = some true ∧ istLeiche ⟨2026, 3, 1⟩ false false = some false := by decide
 
 /-- § 8: Anspruch und Jahresbetrag. 100 Euro Basis, Index 100 auf 103,5: 103 Euro. -/
@@ -344,19 +350,22 @@ theorem verguetung_faelle :
 /-- § 9: Anordnung oder Verfügung genügen; ein schriftliches Verlangen der nächsten Angehörigen auch, das einer nachrangigen
 Person ist offen, das einer nicht vorhandenen zählt nicht. -/
 theorem obduktion_faelle :
-    obduktionZulaessig ⟨2026, 3, 1⟩ true false none (fun _ => false) = some .ja ∧
-    obduktionZulaessig ⟨2026, 3, 1⟩ false true none (fun _ => false) = some .ja ∧
-    obduktionZulaessig ⟨2026, 3, 1⟩ false false none (fun _ => true) = some .nein ∧
-    obduktionZulaessig ⟨2026, 3, 1⟩ false false (some (.kind, true)) (fun a => a = .kind) = some .ja ∧
-    obduktionZulaessig ⟨2026, 3, 1⟩ false false (some (.geschwister, true)) (fun a => a = .kind || a = .geschwister) = some .offen ∧
-    obduktionZulaessig ⟨2026, 3, 1⟩ false false (some (.ehegatte, true)) (fun a => a = .kind) = some .nein ∧
+    obduktionZulaessig ⟨2026, 3, 1⟩ false true false none (fun _ => false) = some .ja ∧
+    obduktionZulaessig ⟨2026, 3, 1⟩ false false true none (fun _ => false) = some .ja ∧
+    obduktionZulaessig ⟨2026, 3, 1⟩ false false false none (fun _ => true) = some .nein ∧
+    obduktionZulaessig ⟨2026, 3, 1⟩ false false false (some (.kind, true)) (fun a => a = .kind) = some .ja ∧
+    obduktionZulaessig ⟨2026, 3, 1⟩ false false false (some (.geschwister, true)) (fun a => a = .kind || a = .geschwister) = some .offen ∧
+    obduktionZulaessig ⟨2026, 3, 1⟩ false false false (some (.ehegatte, true)) (fun a => a = .kind) = some .nein ∧
     anordnungPflicht ⟨2026, 3, 1⟩ .offen = some .offen ∧
     kostentraeger ⟨2026, 3, 1⟩ true true = some .anordnendeKoerperschaft ∧
     kostentraeger ⟨2026, 3, 1⟩ false true = some .verlangende ∧ kostentraeger ⟨2026, 3, 1⟩ false false = some .nichtGeregelt ∧
-    obduktionsortZulaessig ⟨2026, 3, 1⟩ true true = some true ∧ obduktionsortZulaessig ⟨2026, 3, 1⟩ true false = some false ∧
-    obduktionsortZulaessig ⟨2026, 3, 1⟩ false true = some false ∧
+    obduktionsortZulaessig ⟨2026, 3, 1⟩ false true true = some true ∧ obduktionsortZulaessig ⟨2026, 3, 1⟩ false true false = some false ∧
+    obduktionsortZulaessig ⟨2026, 3, 1⟩ false false true = some false ∧
     vornahmePflicht ⟨2026, 3, 1⟩ true = some true ∧ vornahmePflicht ⟨2026, 3, 1⟩ false = none ∧
-    niederschriftAn ⟨2026, 3, 1⟩ true = some .anordnendeKoerperschaft ∧ niederschriftAn ⟨2026, 3, 1⟩ false = some .verlangende := by
+    niederschriftAn ⟨2026, 3, 1⟩ true false = some .anordnendeKoerperschaft ∧ niederschriftAn ⟨2026, 3, 1⟩ false true = some .verlangende ∧
+    niederschriftAn ⟨2026, 3, 1⟩ false false = some .nichtGeregelt ∧
+    obduktionZulaessig ⟨2026, 3, 1⟩ true true true none (fun _ => true) = none ∧
+    obduktionsortZulaessig ⟨2026, 3, 1⟩ true false false = none := by
   decide
 
 end AustrianLawLean.NOeBestG.Totenbeschau
