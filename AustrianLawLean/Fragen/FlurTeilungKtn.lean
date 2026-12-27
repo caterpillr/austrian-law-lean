@@ -57,7 +57,7 @@ theorem frage_hauptteilung_drittel :
 open AustrianLawLean.KtnFLG.Regelung in
 /-- **Frage:** In einer Gemeinschaft mit 100 Nutzungsberechtigten begehren 10 die Regelung. Genügt das für den Antrag?
     **Antwort:** Ja. Ein Zehntel reicht. -/
-theorem frage_regelungsantrag : regelungsantragGenuegt 100 10 = some true := by decide
+theorem frage_regelungsantrag : regelungsantragGenuegt 20260101 100 10 = some true := by decide
 
 open AustrianLawLean.KtnFLG.Regelung in
 /-- **Frage:** Eine Gemeinschaft ohne Forstbesitz hat eine Alm mit 40 Hektar, ihr nachhaltiger Ertrag sind 250 Zentner Mittelheu. Darf der

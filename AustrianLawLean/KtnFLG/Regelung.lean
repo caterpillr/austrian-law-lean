@@ -34,7 +34,8 @@ Wortlaut (Auszug):
 
 §§ 43, 44 und 91 gelten laut RIS seit der Stammfassung. § 85 gilt in dieser Fassung seit dem 1. Jänner 2014; Abs 3 und 6
 lauteten am 31. Dezember 2013 (`LKT40007435`) gleich. § 73 Abs 4a steht auch in der Fassung bis 31. Dezember 2013
-(`LKT40007434`) in diesem Wortlaut. Frühere Fassungen sind nicht verglichen; keine Funktion hat einen Stichtag.
+(`LKT40007434`) in diesem Wortlaut. Frühere Fassungen sind nicht verglichen: Die
+Funktionen zu § 73 Abs 4a und § 85 geben deshalb vor dem 1. Jänner 2014 `none`; die zu §§ 43, 44 und 91 haben keinen Stichtag.
 
 ## Lesarten
 
@@ -72,34 +73,37 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-! ## § 85 Abs 3 und 6: Einleitung des Regelungsverfahrens -/
 
 /-- § 85 Abs 3: Antrag auf Regelung: mindestens ein Zehntel der Nutzungsberechtigten; bei weniger als zehn genügt einer.
-`none` bei unmöglichen Zahlen. -/
-def regelungsantragGenuegt (berechtigte antragsteller : Nat) : Option Bool :=
-  if berechtigte < antragsteller then none
+`none` bei unmöglichen Zahlen und vor dem 1. Jänner 2014. `stichtag` als `jjjjmmtt`. -/
+def regelungsantragGenuegt (stichtag berechtigte antragsteller : Nat) : Option Bool :=
+  if stichtag < 20140101 ∨ berechtigte < antragsteller then none
   else some (decide (0 < antragsteller ∧ (berechtigte < 10 ∨ berechtigte ≤ 10 * antragsteller)))
 
 theorem ein_zehntel_grenze :
-    regelungsantragGenuegt 100 10 = some true ∧ regelungsantragGenuegt 100 9 = some false ∧
-    regelungsantragGenuegt 101 10 = some false ∧ regelungsantragGenuegt 101 11 = some true ∧
-    regelungsantragGenuegt 9 1 = some true ∧ regelungsantragGenuegt 11 1 = some false ∧
-    regelungsantragGenuegt 9 0 = some false := by decide
+    regelungsantragGenuegt 20260101 100 10 = some true ∧ regelungsantragGenuegt 20260101 100 9 = some false ∧
+    regelungsantragGenuegt 20260101 101 10 = some false ∧ regelungsantragGenuegt 20260101 101 11 = some true ∧
+    regelungsantragGenuegt 20260101 9 1 = some true ∧ regelungsantragGenuegt 20260101 11 1 = some false ∧
+    regelungsantragGenuegt 20260101 9 0 = some false := by decide
 
 /-- Mit mindestens einem Antragsteller und höchstens zehn Berechtigten reicht der Antrag immer. -/
 theorem bis_zehn_genuegt_einer (n a : Nat) (hn : n ≤ 10) (ha : 0 < a) (h : a ≤ n) :
-    regelungsantragGenuegt n a = some true := by
+    regelungsantragGenuegt 20260101 n a = some true := by
   unfold regelungsantragGenuegt
   rw [ite_eq_right (by omega)]
   congr 1
   rw [decide_eq_true_eq]
   omega
 
-example : regelungsantragGenuegt 10 1 = some true := bis_zehn_genuegt_einer 10 1 (by decide) (by decide) (by decide)
+example : regelungsantragGenuegt 20260101 10 1 = some true := bis_zehn_genuegt_einer 10 1 (by decide) (by decide) (by decide)
+example : regelungsantragGenuegt 20140101 9 1 = some true ∧ regelungsantragGenuegt 20131231 9 1 = none := by decide
 
-/-- § 85 Abs 6: Gemeinschaftsalpen werden von Amts wegen geregelt. -/
-def amtswegigWegenAlpe (gemeinschaftsalpe : Bool) : Option Bool := if gemeinschaftsalpe then some true else none
+/-- § 85 Abs 6: Gemeinschaftsalpen werden von Amts wegen geregelt. `none` auch vor dem 1. Jänner 2014. -/
+def amtswegigWegenAlpe (stichtag : Nat) (gemeinschaftsalpe : Bool) : Option Bool :=
+  if 20140101 ≤ stichtag ∧ gemeinschaftsalpe = true then some true else none
 
-example : amtswegigWegenAlpe true = some true := by decide
+example : amtswegigWegenAlpe 20140101 true = some true := by decide
 /-- Ohne Alpe folgt aus Abs 6 nichts (Abs 5 nennt andere Gründe). -/
-example : amtswegigWegenAlpe false = none := by decide
+example : amtswegigWegenAlpe 20260101 false = none := by decide
+example : amtswegigWegenAlpe 20131231 true = none := by decide
 
 /-! ## § 91 Abs 1: Verzicht auf den Wirtschaftsplan -/
 
@@ -165,9 +169,10 @@ inductive Verhaeltnis where
   | kindOderEnkelDesLebensgefaehrten
   | sonstige
 
-/-- § 73 Abs 4a: Zählt die Person zum Haushalt der Familie? Sie muss im gemeinsamen Haushalt leben. -/
-def haushaltsmitglied (gemeinsamerHaushalt : Bool) (v : Verhaeltnis) : Bool :=
-  gemeinsamerHaushalt && match v with
+/-- § 73 Abs 4a: Zählt die Person zum Haushalt der Familie? Sie muss im gemeinsamen Haushalt leben.
+`none` vor dem 1. Jänner 2014. -/
+def haushaltsmitglied (stichtag : Nat) (gemeinsamerHaushalt : Bool) (v : Verhaeltnis) : Option Bool :=
+  if stichtag < 20140101 then none else some <| gemeinsamerHaushalt && match v with
     | .ehegatte | .eingetragenerPartner | .wahlOderPflege | .lebensgefaehrte
     | .kindOderEnkelDesLebensgefaehrten => true
     | .verwandtGerade g => decide (1 ≤ g)
@@ -177,14 +182,15 @@ def haushaltsmitglied (gemeinsamerHaushalt : Bool) (v : Verhaeltnis) : Bool :=
     | .sonstige => false
 
 theorem seitenlinie_bis_vierten_grad :
-    haushaltsmitglied true (.verwandtSeite 4) = true ∧ haushaltsmitglied true (.verwandtSeite 5) = false ∧
-    haushaltsmitglied true (.verschwaegertSeite 2) = true ∧ haushaltsmitglied true (.verschwaegertSeite 3) = false ∧
-    haushaltsmitglied true (.verwandtGerade 7) = true ∧ haushaltsmitglied true .sonstige = false := by decide
+    haushaltsmitglied 20260101 true (.verwandtSeite 4) = some true ∧ haushaltsmitglied 20260101 true (.verwandtSeite 5) = some false ∧
+    haushaltsmitglied 20260101 true (.verschwaegertSeite 2) = some true ∧ haushaltsmitglied 20260101 true (.verschwaegertSeite 3) = some false ∧
+    haushaltsmitglied 20260101 true (.verwandtGerade 7) = some true ∧ haushaltsmitglied 20260101 true .sonstige = some false := by decide
 
-theorem ohne_gemeinsamen_haushalt (v : Verhaeltnis) : haushaltsmitglied false v = false := by
+theorem ohne_gemeinsamen_haushalt (v : Verhaeltnis) : haushaltsmitglied 20260101 false v = some false := by
   simp [haushaltsmitglied]
 
-example : haushaltsmitglied false .ehegatte = false := ohne_gemeinsamen_haushalt .ehegatte
+example : haushaltsmitglied 20260101 false .ehegatte = some false := ohne_gemeinsamen_haushalt .ehegatte
+example : haushaltsmitglied 20131231 true .ehegatte = none := by decide
 
 /-! ## §§ 43 und 44: Waldzusammenlegung und Flurbereinigung -/
 
