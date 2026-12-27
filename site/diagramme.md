@@ -57,6 +57,7 @@ Abläufe und Zusammenhänge als Bild. Die Diagramme zeigen, was das Modell rechn
     <span>Muss ich mich ausweisen? Entscheidungsbaum zum § 35 des Sicherheitspolizeigesetzes.</span>
   </a>
   <a class="entry-card" href="diagramme/schwanger-arbeit.html"><b>Schwanger: Darf ich diese Arbeit noch machen?</b><span>Heben, Nachtdienst, Überstunden: Was ist in der Schwangerschaft verboten? Entscheidungsbaum zum Mutterschutzgesetz.</span></a>
+  <a class="entry-card" href="diagramme/elternteilzeit.html"><b>Elternteilzeit: Muss mein Arbeitgeber zustimmen?</b><span>Weniger Stunden nach der Geburt: Wann haben Sie einen Anspruch? Entscheidungsbaum zum Mutterschutzgesetz.</span></a>
   <a class="entry-card" href="diagramme/ueberstunden.html">
     <b>Muss ich heute länger arbeiten?</b>
     <span>Wann darf ich Überstunden ablehnen? Entscheidungsbaum zu den §§ 6, 7 und 9 des Arbeitszeitgesetzes.</span>
@@ -64,6 +65,10 @@ Abläufe und Zusammenhänge als Bild. Die Diagramme zeigen, was das Modell rechn
   <a class="entry-card" href="diagramme/amsteuer.html">
     <b>Beruflich am Steuer</b>
     <span>Wann muss ich eine Pause machen? Entscheidungsbaum zum Arbeitszeitgesetz und zu den EU-Lenkzeiten.</span>
+  </a>
+  <a class="entry-card" href="diagramme/dienstplan.html">
+    <b>Mein Dienstplan wurde geändert</b>
+    <span>Muss ich das hinnehmen? Entscheidungsbaum zu den §§ 19b und 19c des Arbeitszeitgesetzes.</span>
   </a>
   <a class="entry-card" href="diagramme/krank-im-urlaub.html"><b>Krank oder verunglückt im Urlaub</b><span>Bekomme ich die Urlaubstage zurück? § 5 Urlaubsgesetz, Schritt für Schritt.</span></a>
   <a class="entry-card" href="diagramme/fingerabdruecke.html">
@@ -77,6 +82,10 @@ Abläufe und Zusammenhänge als Bild. Die Diagramme zeigen, was das Modell rechn
   <a class="entry-card" href="diagramme/polizei-schuss.html">
     <b>Wann darf die Polizei schießen?</b>
     <span>Entscheidungsbaum zu Schüssen auf Menschen: §§ 7 und 8 des Waffengebrauchsgesetzes und das Recht auf Leben.</span>
+  </a>
+  <a class="entry-card" href="diagramme/waffe.html">
+    <b>Darf ich diese Schusswaffe haben und mitnehmen?</b>
+    <span>Entscheidungsbaum zu Pistole, Gewehr und Luftdruckgewehr nach dem Waffengesetz, Stand nach der Reform 2026.</span>
   </a>
   <a class="entry-card" href="diagramme/kurzzeitvermietung.html">
     <b>Kurzzeitvermietung der Eigentumswohnung</b>

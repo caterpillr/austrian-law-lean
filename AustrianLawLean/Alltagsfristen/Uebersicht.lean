@@ -28,6 +28,8 @@ import AustrianLawLean.KSchG.Immobiliengeschaefte
 import AustrianLawLean.ABGB.DienstvertragAufloesung
 import AustrianLawLean.AussStrG.Rekurs
 import AustrianLawLean.UGB.OffenlegungJahresabschluss
+import AustrianLawLean.AZG.Zeitguthaben19e
+import AustrianLawLean.MSchG.KarenzErsatzAustritt15m
 
 /-!
 # Fristen im Alltag: die Zeilen der Übersichtsseite
@@ -66,6 +68,9 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 
 * **Befund:** Der 24. Dezember verschiebt eine Frist bei Behörden und beim Finanzamt, bei Gericht und im bürgerlichen Recht nicht
   (`frei_passt_verwaltung`, `frei_passt_privatrecht`).
+* **Befund:** Bei der Elternteilzeit und beim Austritt nach der Karenz zählt ‚drei Monate‘ rückwärts; ob vom letzten Tag
+  oder vom Tag danach, ist offen (`wirkt_elternteilzeit`, `wirkt_karenzaustritt`). Die Zeile zur Elternteilzeit gilt, wenn
+  zwischen Schutzfrist und Beginn mindestens drei Monate liegen.
 * **Befund:** Die Weihnachtspause verlängert Berufung und Rekurs im gewöhnlichen Zivilprozess (`frei_passt_gericht`).
 
 ## Nicht modelliert
@@ -77,7 +82,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `arbeitszeit_hinweise`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -120,6 +125,8 @@ inductive Zeile
   | kuendigungsanfechtung
   | urlaubVerjaehrt
   | kuendigungsentschaedigung
+  | teilzeitAnkuendigen
+  | karenzAustritt
   | pflichtteil
   | scheidungVerschulden
   | anfechtungIrrtum
@@ -176,6 +183,8 @@ def dauer : Zeile → Dauer
   | .kuendigungsanfechtung => .wochen 2
   | .urlaubVerjaehrt => .jahre 2
   | .kuendigungsentschaedigung => .monate 6
+  | .teilzeitAnkuendigen => .monate 3
+  | .karenzAustritt => .monate 3
   | .pflichtteil => .jahre 3
   | .scheidungVerschulden => .monate 6
   | .anfechtungIrrtum => .jahre 3
@@ -241,6 +250,8 @@ inductive Beginn
   | urlaubsjahrEnde
   | anspruchErhebbar
   | kenntnisTatsachen
+  | teilzeitBeginn
+  | karenzEnde
   | kenntnisScheidungsgrund
   | vertragsabschluss
   | kenntnisSchaden
@@ -273,6 +284,8 @@ def beginn : Zeile → Beginn
   | .kuendigungsanfechtung => .zugangKuendigung
   | .urlaubVerjaehrt => .urlaubsjahrEnde
   | .kuendigungsentschaedigung => .anspruchErhebbar
+  | .teilzeitAnkuendigen => .teilzeitBeginn
+  | .karenzAustritt => .karenzEnde
   | .pflichtteil => .kenntnisTatsachen
   | .scheidungVerschulden => .kenntnisScheidungsgrund
   | .anfechtungIrrtum => .vertragsabschluss
@@ -309,7 +322,7 @@ def frei : Zeile → Frei
   | .jahresabschlussAufstellen | .jahresabschlussEinreichen => .ohneHeiligabend
   | .mieterKuendigung => .keine
   | .arbeitnehmerveranlagung | .kreditRuecktritt | .kuendigungsentschaedigung => .nichtErfasst
-  | .jahresabschlussVersammlung => .offen
+  | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -437,6 +450,28 @@ theorem wirkt_firma (s t : Datum) (w : Grundlagen.Wertung.Wertung) (k : Grundlag
       UGB.JahresabschlussPandemie.monateEnde k s.folgetag (dauer .jahresabschlussVersammlung).zahl :=
   ⟨(UGB.JahresabschlussPandemie.pandemie_vorbei s t w h ht).2, (UGB.JahresabschlussPandemie.pandemie_vorbei s t w h ht).1, rfl, rfl⟩
 
+/-- Elternteilzeit: Liegen zwischen Schutzfrist und Beginn mehr als drei Monate, zählt die Fachfunktion die Dauer der
+    Tabelle vom Beginn zurück. -/
+theorem wirkt_elternteilzeit (r : Grundlagen.Fristende.Regel) (ende beginn meldung : Datum)
+    (h1 : Datum.le beginn ende = false) (h2 : Datum.lt beginn (ende.plusMonate 3) = false)
+    (h3 : Datum.lt (ende.folgetag.plusMonate 3) beginn = true) :
+    MSchG.Mutterschutz.teilzeitAnkuendigung r ende beginn meldung =
+      some (MSchG.Mutterschutz.vorEndeRechtzeitig (dauer .teilzeitAnkuendigen).zahl (Datum.vortag beginn) meldung) := by
+  simp [MSchG.Mutterschutz.teilzeitAnkuendigung, h1, h2, h3, dauer, Dauer.zahl]
+
+/-- Austritt nach einer Karenz von mindestens drei Monaten (privates Dienstverhältnis, Karenz nach der Geburt): die Dauer
+    der Tabelle vom Ende zurück; vor Beginn der Karenz offen. -/
+theorem wirkt_karenzaustritt (beginn letzter erklaerung : Datum) (h1 : Datum.lt letzter beginn = false)
+    (h2 : Datum.lt letzter (Datum.vortag (Datum.plusMonate beginn 3)) = false) :
+    MSchG.KarenzErsatzAustritt15m.austrittKarenz .privat .elternkarenz beginn letzter erklaerung =
+      some (Grundlagen.Wertung.Wertung.und .ja
+        (match MSchG.Mutterschutz.vorEndeRechtzeitig (dauer .karenzAustritt).zahl letzter erklaerung with
+         | .nein => .nein
+         | w => if Datum.lt erklaerung beginn then .offen else w)) := by
+  simp [MSchG.KarenzErsatzAustritt15m.austrittKarenz, MSchG.KarenzErsatzAustritt15m.austrittsrecht, h1, h2, dauer,
+    Dauer.zahl]
+  rfl
+
 /-! ## Zahl und Einheit der Tabelle an den Fachfunktionen, an festen Tagen -/
 
 /-- Verwaltung und Finanzamt, Zustellung am Montag, 11. Jänner 2027: Die Frist endet genau nach der Dauer der Tabelle. -/
@@ -516,6 +551,11 @@ theorem dauer_passt_neue :
       some ((dauer .wohnungszusage).ab ⟨2027, 1, 11⟩) ∧
     AussStrG.Rekurs.rekursfristEnde46 Grundlagen.Fristende.kalender2026 (tagNr 2027 1 11) =
       ((dauer .rekursAusserstreit).ab ⟨2027, 1, 11⟩).toTag := by decide +kernel
+
+/-- Elternteilzeit und Austritt: Ende am 11. April 2027, die Dauer der Tabelle zurück ist der 11. Jänner. -/
+theorem dauer_passt_elternschaft :
+    (MSchG.Mutterschutz.vorEndeStichtage (dauer .teilzeitAnkuendigen).zahl ⟨2027, 4, 11⟩).1 = ⟨2027, 1, 11⟩ ∧
+    (MSchG.Mutterschutz.vorEndeStichtage (dauer .karenzAustritt).zahl ⟨2027, 4, 11⟩).1 = ⟨2027, 1, 11⟩ := by decide +kernel
 
 /-- Familie, Schaden, Verjährung: kurze Frist und Höchstfrist. -/
 theorem dauer_passt_verjaehrung :
@@ -607,6 +647,14 @@ theorem frei_passt_privatrecht :
     EheG.Scheidung.verschuldensklageZulaessig argKalender ⟨2026, 6, 24⟩ 0 none ⟨2026, 6, 1⟩ ⟨2026, 12, 24⟩ false = .ja ∧
     EheG.Scheidung.verschuldensklageZulaessig argKalender ⟨2026, 6, 24⟩ 0 none ⟨2026, 6, 1⟩ ⟨2026, 12, 28⟩ false = .nein := by
   decide +kernel
+
+/-- Karenz bis 6. März 2027: Der Stichtag ist Sonntag, der 6. Dezember 2026, vom Tag danach gezählt der 7. Bis Samstag,
+    den 5., ist sicher; am 6. ist es offen, ab dem 8. zu spät. -/
+theorem frei_passt_elternschaft :
+    (frei .teilzeitAnkuendigen).nachHeiligabend = none ∧ (frei .karenzAustritt).nachHeiligabend = none ∧
+    MSchG.Mutterschutz.vorEndeRechtzeitig (dauer .karenzAustritt).zahl ⟨2027, 3, 6⟩ ⟨2026, 12, 5⟩ = .ja ∧
+    MSchG.Mutterschutz.vorEndeRechtzeitig (dauer .karenzAustritt).zahl ⟨2027, 3, 6⟩ ⟨2026, 12, 6⟩ = .offen ∧
+    MSchG.Mutterschutz.vorEndeRechtzeitig (dauer .karenzAustritt).zahl ⟨2027, 3, 6⟩ ⟨2026, 12, 8⟩ = .nein := by decide +kernel
 
 /-- Die neuen Zeilen der Gerichte, des Wohnens und des Arbeitens am letzten Tag und am Tag danach. Besitzstörung: Kenntnis am 5. November 2026,
     dreißig Tage enden am Samstag, 5. Dezember, also am Montag, 7. Dezember. Strafurteil: verkündet am Mittwoch, 23. Dezember, drei Tage enden
@@ -848,5 +896,15 @@ theorem beispiel_firma :
     UGB.JahresabschlussPandemie.aufstellungRechtzeitig (beispiel .firma).1 ⟨2027, 5, 31⟩ .ja = .ja ∧
     UGB.JahresabschlussPandemie.versammlungRechtzeitig (argKalender .offen) (beispiel .firma).1 ⟨2027, 8, 31⟩ = some .ja ∧
     UGB.OffenlegungJahresabschluss.einreichungRechtzeitig (beispiel .firma).1 (beispiel .firma).2 = .ja := by decide +kernel
+
+/-- **Satz:** Die Hinweise zum Arbeitsrecht: zwei Wochen (14 Tage, nicht 13) für den neuen Dienstplan und sechs Monate für den
+    Zeitausgleich; danach bestimmt man mit vier Wochen Vorankündigung. -/
+theorem arbeitszeit_hinweise :
+    AZG.Dienstplan19b.rechtzeitigMitgeteilt ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = true ∧
+    AZG.Dienstplan19b.rechtzeitigMitgeteilt ⟨2027, 3, 2⟩ ⟨2027, 3, 15⟩ = false ∧
+    AZG.Zeitguthaben19e.fristAusgleich (.kalendermonat 2027 3) = .am (Grundlagen.Datum.mk 2027 9 30).toTag ∧
+    AZG.Zeitguthaben19e.zeitpunktWirksam ⟨2027, 1, 1⟩ AZG.Dienstplan19b.muster ⟨2027, 10, 1⟩ ⟨2027, 10, 29⟩ .nein = .ja ∧
+    AZG.Zeitguthaben19e.zeitpunktWirksam ⟨2027, 1, 1⟩ AZG.Dienstplan19b.muster ⟨2027, 10, 1⟩ ⟨2027, 10, 28⟩ .nein = .nein := by
+  decide +kernel
 
 end AustrianLawLean.Alltagsfristen.Uebersicht

@@ -25,6 +25,7 @@ import AustrianLawLean.WaffG.Meldungen
 import AustrianLawLean.WaffG.WaffenFinden
 import AustrianLawLean.WaffG.GewehreKategorieC
 import AustrianLawLean.WaffG.UeberlassenKategorieB
+import AustrianLawLean.WaffG.AlteWaffenBehalten
 import AustrianLawLean.NAG.Meldungen
 import AustrianLawLean.ABGB.Fund
 import AustrianLawLean.BAO.Schenkungsmeldung
@@ -404,5 +405,10 @@ theorem fund_waffe :
 theorem waffe_weitergegeben :
     (WaffG.UeberlassenKategorieB.Weg.geborgt 4).pflicht = .beideMelden ∧ (WaffG.UeberlassenKategorieB.Weg.geborgt 3).pflicht = .beideHebenDatenAuf ∧
     WaffG.GewehreKategorieC.Verbleib.insAusland.melden = .ja ∧ WaffG.GewehreKategorieC.Verbleib.vernichtet.melden = .ja ∧ WaffG.GewehreKategorieC.Verbleib.aufReise.melden = .nein := by decide
+
+/-- Teile, die erst seit 28. April 2026 als wesentliche Bestandteile zählen: binnen einem Jahr melden, für Kategorie C beim Händler registrieren (WaffG § 58 Abs 23 bis 28). -/
+theorem waffe_griffstueck :
+    WaffG.AlteWaffenBehalten.teilRechtzeitig ⟨2027, 4, 28⟩ = .ja ∧ WaffG.AlteWaffenBehalten.teilRechtzeitig ⟨2027, 4, 29⟩ = .nein ∧
+    WaffG.AlteWaffenBehalten.Teil.kategorieB.meldestelle = .waffenbehoerde ∧ WaffG.AlteWaffenBehalten.Teil.kategorieC.meldestelle = .haendler ∧ WaffG.AlteWaffenBehalten.Teil.kriegsmaterial.meldestelle = .verteidigungsminister := by decide +kernel
 
 end AustrianLawLean.Meldepflichten.Uebersicht

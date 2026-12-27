@@ -51,7 +51,7 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 * Führen auf der Reise: Der Pass erlaubt es nicht. Für Kategorie C siehe `WaffG.GewehreKategorieC`, für den Transport `WaffG.BesitzUndFuehren`.
 * Das Verfahren bei der Botschaft (§ 39 Abs 2a), Zoll, Formulare und die Verordnung nach § 37 Abs 4.
 * Die Ausnahmen des § 47 für Behörden, Dienstwaffen und das Waffengewerbe.
-* Die Strafen (§§ 50, 51).
+* Die Strafen (§§ 50, 51); siehe `WaffG.Strafen`.
 
 @nicht-modelliert p36/abs1: richtet sich nach dem Recht des Ziellandes
 @nicht-modelliert p36/abs4: Verordnung über die Gestaltung
