@@ -29,6 +29,10 @@ im Modell, keine Rechtsauskunft.
 
 ## 2. Ausbildung, Arbeit und Soziales
 
+- **Nein: Am 8. Dezember muss niemand im Geschäft stehen, der nicht will.** An einem Werktag darf man dort Personal beschäftigen, aber jede Person kann ohne Angabe von Gründen ablehnen und darf deswegen nicht benachteiligt werden (§ 13a ARG).
+- **Nicht unbedingt: Vier Wochenenden im Jahr auf Vereinbarung sind keine Pflicht für alle.** Sicher ablehnen kann nur, wer ohne Betriebsrat selbst schriftlich zugestimmt hat; für die Betriebsvereinbarung sagt das Gesetz nichts über ein Ablehnungsrecht (§ 12b ARG).
+- **Nein: Auf der Großbaustelle und bei Tageszeitungen gilt nicht dasselbe.** Ein Kollektivvertrag kann auf Großbaustellen die wöchentliche Ruhe in einzelnen Wochen ganz entfallen lassen, bei Zeitungen nur bis auf 24 Stunden kürzen (§ 5 Abs 5 und 6 ARG).
+- **Nein: Umsatz, der beim Stillstand entgeht, erlaubt keine Umbauarbeit am Sonntag.** Für Umbauten in der Ruhezeit braucht es einen erheblichen Schaden, und der bloße Umsatzausfall bei weiterlaufenden Kosten zählt nach dem Verwaltungsgerichtshof nicht (§ 10 Z 7 ARG, VwGH 96/11/0098).
 - **Ja: Wer vor der Fälligkeit geht, bekommt das Weihnachtsgeld anteilig, wenn es Vertrag oder Kollektivvertrag vorsehen.** Ist die Zahlung an keine besondere Leistung geknüpft, darf sie nicht davon abhängen, dass man an einem Stichtag noch beschäftigt ist (§ 16 AngG). Ob nach Tagen oder Monaten gerechnet wird, legt das Gesetz nicht fest.
 - **Nicht für alles: Sechs Monate nach einer fristlosen Entlassung kann ein Teil des Geldes noch zu holen sein.** Für sofort fällige Ansprüche läuft die Frist ab der Entlassung, für später fällige nach der Rechtsprechung erst ab der Fälligkeit. Sicher geht, wer binnen sechs Monaten ab der Entlassung klagt (§ 34 AngG).
 - **Nein: Von der Kündigungsentschädigung wird nicht gleich alles abgezogen, was Sie anderswo verdienen.** Die ersten drei Monate sind ohne Abzug sofort zu zahlen; erst vom vierten Monat an wird angerechnet (§ 29 AngG, so auch die Rechtsprechung).

@@ -1,0 +1,21 @@
+# Sonntagsarbeit: Muss ich am Sonntag oder Feiertag arbeiten?
+
+[← Alle Diagramme](diagramme.md)
+
+Ihre Firma will, dass Sie am Sonntag oder an einem Feiertag kommen. Das Arbeitsruhegesetz verbietet das grundsätzlich und erlaubt Ausnahmen. Der Baum fragt die wichtigsten der Reihe nach ab.
+
+Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index.html#haftungsausschluss)).
+
+<!-- SVG:sonntagsarbeit|Entscheidungsbaum: Muss ich am Sonntag oder Feiertag arbeiten? -->
+
+## Was Sie wissen sollten
+
+* **Erlaubt heißt nicht verpflichtet.** Auch wenn das Gesetz die Arbeit erlaubt, kommt es darauf an, was Sie vereinbart haben. Wer einfach nicht erscheint, kann gekündigt oder entlassen werden. Holen Sie vorher Rat, etwa beim Betriebsrat oder der Arbeiterkammer.
+* **Für wen der Baum nicht gilt:** etwa für Jugendliche, Hausgehilfen, Landarbeiter und leitende Angestellte, die ihre Zeit selbst einteilen. Für sie gelten eigene Regeln.
+* **Ersatzruhe:** Wer in der wöchentlichen Ruhezeit arbeitet, bekommt in der folgenden Woche freie Zeit, soweit die Arbeit in den 36 Stunden vor dem nächsten Arbeitsbeginn lag. Diese Zeit zählt zur Arbeitszeit.
+* **Feiertag, der kein Sonntag ist:** Sie behalten das Entgelt für den Feiertag und bekommen die geleistete Arbeit dazu bezahlt, außer Sie haben Zeitausgleich vereinbart.
+* **Religiöse Pflichten:** Wer in der Ruhezeit arbeitet, kann dafür freie Zeit verlangen, wenn es außerhalb der Arbeitszeit nicht geht und der Betrieb es verträgt. Verlangen Sie das spätestens zwei Tage vorher.
+
+## Was bewiesen ist
+
+Die Blätter des Baums stimmen mit dem [Modell](AustrianLawLean/ARG/BetriebsvereinbarungAusnahme12b.lean) überein. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.

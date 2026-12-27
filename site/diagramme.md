@@ -48,6 +48,10 @@ Abläufe und Zusammenhänge als Bild. Die Diagramme zeigen, was das Modell rechn
     <b>Fristlos entlassen oder ausgetreten</b>
     <span>Was steht mir nach dem Angestelltengesetz zu, und bis wann muss ich klagen? Entscheidungsbaum zu den §§ 26 bis 34 AngG.</span>
   </a>
+  <a class="entry-card" href="diagramme/sonntagsarbeit.html">
+    <b>Sonntagsarbeit</b>
+    <span>Muss ich am Sonntag oder Feiertag arbeiten? Entscheidungsbaum zum Arbeitsruhegesetz.</span>
+  </a>
   <a class="entry-card" href="diagramme/polizeikontrolle.html">
     <b>Polizeikontrolle</b>
     <span>Muss ich mich ausweisen? Entscheidungsbaum zum § 35 des Sicherheitspolizeigesetzes.</span>

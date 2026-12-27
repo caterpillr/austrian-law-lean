@@ -69,10 +69,10 @@ nach RS0052343.
 
 ## Nicht modelliert
 
-* Die durchlaufende mehrschichtige Arbeitsweise (§ 3 Abs 3, Ende der Nachtschicht zum Sonntag, höchstens bis
-  Beginn der Nachtschicht zum Montag), die Ausnahmen (§§ 2 Abs 2, 10 bis 18 ARG), die Wochenruhe im
-  Einzelnen (Lage des ganzen Wochentags), die Ersatzruhe bei Beschäftigung während der Ersatzruhe nach
-  Abs 4 und die Lage der Ersatzruhe (Abs 5).
+* Die durchlaufende mehrschichtige Arbeitsweise (§ 3 Abs 3), die Arbeit während der Ersatzruhe (§ 6 Abs 2 und 4)
+  und die Lage der Ersatzruhe (§ 6 Abs 5) rechnet `ARG.SchichtUndErsatzruhe5`, die Ausnahmen (§§ 2 Abs 2, 10 bis 18
+  ARG) `ARG.SonntagsarbeitGruende10`. Hier fehlt außerdem die Wochenruhe im Einzelnen (Lage des ganzen
+  Wochentags).
 * Die Anrechnung der Ersatzruhe auf die Wochenarbeitszeit (§ 6 Abs 1 Satz 1) und das Zusammenspiel mit
   der täglichen Ruhezeit nach § 12 AZG (`AZG.Ruhezeiten`).
 
@@ -96,7 +96,10 @@ inductive Betrieb where
   | einarbeitung
   deriving DecidableEq, Repr
 
-/-- Spätester Beginn der Wochenendruhe in Minuten ab Samstag 0 Uhr (§ 3 Abs 2, 2a, 4 ARG). -/
+/-- Spätester Beginn der Wochenendruhe in Minuten ab Samstag 0 Uhr (§ 3 Abs 2, 2a, 4 ARG).
+    @key 10008541/p3/abs2
+    @key 10008541/p3/abs2a
+    @key 10008541/p3/abs4 -/
 def spaetesterBeginn : Betrieb → Nat
   | .allgemein => 13 * 60
   | .abschlussReinigung => 15 * 60
@@ -108,7 +111,8 @@ def sonntagEnde : Nat := 48 * 60
 
 /-- § 3 Abs 1 und 2 mit OGH RS0052343: Eine Wochenendruhe, die in Minute `beginn` (ab Samstag 0 Uhr) anfängt
     und `dauer` Minuten währt, ist in Ordnung, wenn sie rechtzeitig beginnt, mindestens 36 Stunden dauert und
-    den ganzen Sonntag erfasst (bis mindestens Montag 0 Uhr reicht). -/
+    den ganzen Sonntag erfasst (bis mindestens Montag 0 Uhr reicht).
+    @key 10008541/p3/abs1/satz1 -/
 def wochenendruheOk (b : Betrieb) (beginn dauer : Nat) : Bool :=
   decide (beginn ≤ spaetesterBeginn b) && decide (36 * 60 ≤ dauer) && decide (sonntagEnde ≤ beginn + dauer)
 
@@ -121,12 +125,14 @@ inductive Ruheart where
   deriving DecidableEq, Repr
 
 /-- § 4 Satz 1: Wer nach der Arbeitszeiteinteilung während der Wochenendruhe beschäftigt wird, hat statt
-    der Wochenendruhe die Wochenruhe. -/
+    der Wochenendruhe die Wochenruhe.
+    @key 10008541/p4/t1/satz1 -/
 def ruheart (beschaeftigtInWochenendruhe : Bool) : Ruheart :=
   if beschaeftigtInWochenendruhe then .wochenruhe else .wochenendruhe
 
 /-- § 4 Satz 1 und 2: Eine Wochenruhe ist in Ordnung, wenn sie mindestens 36 Stunden dauert und einen ganzen
-    Wochentag einschließt. -/
+    Wochentag einschließt.
+    @key 10008541/p4/t1/satz2 -/
 def wochenruheOk (dauer : Nat) (ganzerWochentag : Bool) : Bool :=
   decide (36 * 60 ≤ dauer) && ganzerWochentag
 
@@ -144,7 +150,9 @@ def summe : List Nat → Nat
   | x :: xs => x + summe xs
 
 /-- § 6 Abs 1: Ausmaß der Ersatzruhe in Minuten: die in der wöchentlichen Ruhezeit geleistete Arbeit, die
-    innerhalb von 36 Stunden vor dem nächsten Arbeitsbeginn erbracht wurde. -/
+    innerhalb von 36 Stunden vor dem nächsten Arbeitsbeginn erbracht wurde.
+    @key 10008541/p6/abs1/satz1
+    @key 10008541/p6/abs1/satz2 -/
 def ersatzruheMinuten (naechsterBeginn : Nat) (arbeit : List Abschnitt) : Nat :=
   summe (arbeit.map (imFenster naechsterBeginn))
 
@@ -152,7 +160,8 @@ def ersatzruheMinuten (naechsterBeginn : Nat) (arbeit : List Abschnitt) : Nat :=
 def arbeitInRuhe (arbeit : List Abschnitt) : Nat := summe (arbeit.map (fun a => a.2 - a.1))
 
 /-- § 6 Abs 3: Wird der Arbeitnehmer während der Ersatzruhe beschäftigt (`arbeitInErsatzruhe` Minuten), ist
-    die Ersatzruhe im entsprechenden Ausmaß nachzuholen, höchstens im Ausmaß der Ersatzruhe. -/
+    die Ersatzruhe im entsprechenden Ausmaß nachzuholen, höchstens im Ausmaß der Ersatzruhe.
+    @key 10008541/p6/abs3 -/
 def nachzuholen (ersatzruhe arbeitInErsatzruhe : Nat) : Nat := min ersatzruhe arbeitInErsatzruhe
 
 /-! ### Beispiele -/
