@@ -23,8 +23,8 @@ theorem frage_anzeige_krankenhaus :
     Totenbeschau.anzeigepflichtig ⟨2026, 3, 1⟩ true false = some true := by decide
 
 /-- **Frage:** Kann ein Kind in Niederösterreich eine Obduktion einfach am Telefon verlangen?
-**Antwort:** Nein. Das Verlangen muss schriftlich sein. Schriftlich können es die nahen Angehörigen stellen, wenn das Kind der
-nächste vorhandene ist. -/
+**Antwort:** Nein. Das Verlangen muss schriftlich sein. Schriftlich kann das Kind es stellen, wenn kein vorrangiger
+Angehöriger vorhanden ist; sonst ist das offen. -/
 theorem frage_obduktion_muendlich :
     Totenbeschau.obduktionZulaessig ⟨2026, 3, 1⟩ false false false (some (.kind, false)) (fun a => a = .kind) = some .nein ∧
     Totenbeschau.obduktionZulaessig ⟨2026, 3, 1⟩ false false false (some (.kind, true)) (fun a => a = .kind) = some .ja := by decide
@@ -42,10 +42,11 @@ theorem frage_selbst_ueberfuehren :
     Ueberfuehrung.ueberfuehrungDurch ⟨2026, 3, 1⟩ .leiche false = some false ∧
     Ueberfuehrung.anzeigepflichtig ⟨2026, 3, 1⟩ .leiche .sonst = some true := by decide
 
-/-- **Frage:** Dürfen Sie auf Ihrem eigenen Grundstück in Niederösterreich ein einfaches Erdgrab anlegen und einen Angehörigen
-darin beisetzen?
+/-- **Frage:** Dürfen Sie auf Ihrem eigenen Grundstück in Niederösterreich ein einfaches Erdgrab anlegen und die Leiche eines
+Angehörigen darin beisetzen?
 **Antwort:** Nein. Außerhalb eines Friedhofs geht es nur in einer von der Landesregierung bewilligten privaten
-Begräbnisstätte, und die muss eine gemauerte Gruft sein. -/
+Begräbnisstätte, und die muss eine gemauerte Gruft sein. Für eine Urne kann die Gemeinde dagegen einen Ort außerhalb eines
+Friedhofs bewilligen (§ 17 Abs 2). -/
 theorem frage_garten_erdgrab :
     Ueberfuehrung.erdbestattungOrtZulaessig ⟨2026, 3, 1⟩ (.privat true false) = some false ∧
     Ueberfuehrung.erdbestattungOrtZulaessig ⟨2026, 3, 1⟩ (.privat true true) = some true := by decide
@@ -60,7 +61,8 @@ theorem frage_urne_abholen :
 /-- **Frage:** Kann eine Naturbestattungsanlage in Niederösterreich auf einem nur befristet gepachteten Grundstück bewilligt
 werden?
 **Antwort:** Nein. Nötig ist Eigentum oder ein dauerhaftes Verfügungsrecht; ein befristetes Recht genügt laut
-Landesverwaltungsgericht nicht. -/
+Landesverwaltungsgericht nicht. Wer die Anlage überhaupt betreiben darf (Gemeinden, Verbände, anerkannte Kirchen, § 20a
+Abs 2), ist dabei vorausgesetzt. -/
 theorem frage_befristete_pacht :
     Anlagen.bewilligungZuErteilen ⟨2026, 3, 1⟩ .naturbestattungsanlage (.sonstiges false) 0 .ja = some .nein ∧
     Anlagen.bewilligungZuErteilen ⟨2026, 3, 1⟩ .naturbestattungsanlage (.sonstiges true) 0 .ja = some .ja := by decide
@@ -88,17 +90,17 @@ theorem frage_verlaengerungsgebuehr :
 
 /-- **Frage:** Auf einem Gemeindefriedhof in Niederösterreich helfen Sie beim Öffnen des Grabes selbst mit. Muss die Gemeinde
 die Beerdigungsgebühr dafür senken?
-**Antwort:** Nein. Für die Gebühr gibt es laut Landesverwaltungsgericht keine Grundlage dafür; über einen zivilrechtlichen
+**Antwort:** Nein. Für eine Minderung der Gebühr gibt es laut Landesverwaltungsgericht keine Rechtsgrundlage; über einen zivilrechtlichen
 Ersatzanspruch ist damit nicht entschieden. -/
 theorem frage_eigenleistung :
     Gebuehren.beerdigungsgebuehrCent ⟨2026, 3, 1⟩ 30000 10000 = some 30000 := by decide
 
-/-- **Frage:** Sie verzichten auf einem Gemeindefriedhof in Niederösterreich auf eine noch unbelegte Grabstelle,
+/-- **Frage:** Sie verzichten auf einem Gemeindefriedhof in Niederösterreich schriftlich auf eine noch unbelegte Grabstelle,
 bevor Ihr Recht abläuft. Bekommen Sie einen Teil der Gebühr
 zurück?
 **Antwort:** Ja. Die Gemeinde hat das anteilsmäßige Guthaben festzustellen und zurückzuzahlen; wie genau gerechnet wird, sagt
 das Gesetz nicht. -/
 theorem frage_rueckerstattung :
-    Gebuehren.rueckerstattungAnspruch ⟨2030, 3, 1⟩ 2035 true true false = some true := by decide
+    Gebuehren.rueckerstattungAnspruch ⟨2030, 3, 1⟩ 2035 true true true false = some true := by decide
 
 end AustrianLawLean.Fragen.BestattungNoeRest

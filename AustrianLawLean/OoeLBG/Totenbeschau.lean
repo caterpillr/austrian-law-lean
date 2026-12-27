@@ -28,7 +28,8 @@ als nicht gegeben.“
 ## Geltungsbeginn
 
 Jede Funktion mit `stichtag` gibt vor dem Inkrafttreten der genannten Fassung `none`. Die Fassungen vor dem 19. April 2024
-sind nicht modelliert.
+sind nicht modelliert. Der Text des § 11 enthält Änderungen aus LGBl. Nr. 84/1993 und 59/1995; dass er für 1985 bis 1993 gleich
+lautete, ist eine ungeprüfte Annahme.
 
 ## Rechnung (Lesarten)
 
@@ -38,6 +39,9 @@ sind nicht modelliert.
   entgegen.
 * **§ 10 Abs 4:** Der Wortlaut nennt die letztwillige Anordnung als Grundlage und lässt das Verlangen der Angehörigen zu, wenn
   „eine solche nicht“ vorliegt. Ob eine letztwillige Untersagung die Angehörigen bindet, sagt er nicht: `offen`.
+* **§ 10 Abs 2:** Die Bestimmungen über Obduktionen in Krankenanstalten (§ 49 Oö. KAG 1997, `LOO40011355`) und die
+  strafprozessualen Obduktionen bleiben unberührt. § 49 Oö. KAG ist nicht modelliert: Bei Verstorbenen einer öffentlichen
+  Krankenanstalt sagt `privateObduktion` deshalb nur, ob eine Grundlage nach § 10 Abs 4 feststeht, sonst `none`.
 * **§ 10 Abs 5:** Die Rangfolge ist Ehegattin, Ehegatte, Partnerin oder Partner; dann Nachkommen (samt deren Ehegatten) nach
   dem Grad; dann Vorfahren nach dem Grad; dann Geschwister und deren Kinder. Zwischen einem Geschwister und einem Kind eines
   Geschwisters ordnet der Wortlaut nichts an (verschiedener Grad, eine Gruppe): Widersprechen sie einander, ist das Ergebnis
@@ -58,6 +62,7 @@ Tirol, eine zu § 33 Bgld. LBwG, siehe `BgldLBG.Anlagen`); nach Norm bei Vwgh un
   § 8 Abs 5 Satz 2 (Einsicht), § 9, § 11 Abs 1 Sätze 1 und 2 (Raum, Person des Obduzenten, Verständigung), Abs 2 Satz 3
   (fremde Einrichtungen), Abs 3 bis 6 (Niederschrift, Verordnung), § 14 Satz 2 (Meldung der Thanatopraxie).
 * Was ‚in der Lage‘, ‚Verdacht‘, ‚zwingende Gründe‘, ‚wichtige Gründe‘ und ‚ohne Schaden für das Ergebnis‘ heißen: Eingaben.
+* § 49 Oö. KAG 1997 (Obduktion in Krankenanstalten ohne behördliche Anordnung).
 * Strafen (§ 39): siehe `OoeLBG.Strafen`.
 -/
 
@@ -86,7 +91,8 @@ inductive Beschauer where
   | anstalt
   /-- Gemeindeärzte, Stellvertreter und die von der Gemeinde bestellten Ärzte. -/
   | gemeinde
-  /-- § 2 Abs 5: im Ausnahmefall ein vom Bürgermeister herangezogener Arzt, ohne Bestellung und Angelobung. -/
+  /-- § 2 Abs 5: im Ausnahmefall kann der Bürgermeister einen Arzt ohne Bestellung und Angelobung heranziehen (eine
+  Befugnis, keine Pflicht). -/
   | herangezogen
   deriving DecidableEq, Repr
 
@@ -169,9 +175,11 @@ keine Zweifel, Zustimmung und Bescheinigung nach Z 2. Ohne Z 1 oder Z 2 nie; bei
 def verbringungZulaessig (stichtag : Datum) (beschauerStimmtZu arztBescheinigt bedenken zwingend : Bool) : Option Bool :=
   ab inKraft stichtag ((beschauerStimmtZu || arztBescheinigt) && (!bedenken || zwingend))
 
-/-- § 5 Abs 2 und 3: Reinigen, Umkleiden, Aufbahren, Einsargen vor der Totenbeschau. -/
-def veraenderungZulaessig (stichtag : Datum) (zustimmung bedenken zwingend : Bool) : Option Bool :=
-  ab inKraft stichtag (zustimmung && (!bedenken || zwingend))
+/-- § 5 Abs 2 und 3: Reinigen, Umkleiden, Aufbahren, Einsargen vor der Totenbeschau. Bei Bedenken nimmt Abs 3 aus zwingenden
+Gründen ausdrücklich nur die Änderung der Lage aus; ob das auch die übrigen Veränderungen deckt, ist `offen`. -/
+def veraenderungZulaessig (stichtag : Datum) (zustimmung bedenken zwingend : Bool) : Option Wertung :=
+  ab inKraft stichtag <|
+    if !zustimmung then .nein else if !bedenken then .ja else if zwingend then .offen else .nein
 
 /-- § 6 Abs 1. `stunden`: vom Erhalt der Todesfallsanzeige bis zur Totenbeschau. -/
 def beschauRechtzeitig (stichtag : Datum) (stunden : Nat) : Option Bool :=
@@ -284,13 +292,17 @@ inductive Letztwillig where
   | nichts
   deriving DecidableEq, Repr
 
-/-- § 10 Abs 4: Steht eine Grundlage für eine nicht behördlich angeordnete Obduktion fest? -/
-def privateObduktion (stichtag : Datum) (letztwillig : Letztwillig) (angehoerige : List Angehoeriger) : Option Wertung :=
-  ab inKraft stichtag <|
+/-- § 10 Abs 4: Steht eine Grundlage für eine nicht behördlich angeordnete Obduktion fest? `oeffentlicheKrankenanstalt`: Die
+Person ist Patientin oder Patient einer öffentlichen Krankenanstalt verstorben. Dort kann § 49 Oö. KAG 1997 die Obduktion auch
+ohne diese Grundlage verlangen (§ 10 Abs 2; nicht modelliert): Steht die Grundlage nicht fest, ist das Ergebnis `none`. -/
+def privateObduktion (stichtag : Datum) (oeffentlicheKrankenanstalt : Bool) (letztwillig : Letztwillig)
+    (angehoerige : List Angehoeriger) : Option Wertung :=
+  (ab inKraft stichtag <|
     match letztwillig with
-    | .angeordnet => .ja
+    | .angeordnet => Wertung.ja
     | .nichts => einwilligung angehoerige
-    | .untersagt => if einwilligung angehoerige == .nein then .nein else .offen
+    | .untersagt => if einwilligung angehoerige == .nein then .nein else .offen).bind fun r =>
+    if oeffentlicheKrankenanstalt && r != .ja then none else some r
 
 /-- § 11 Abs 1 Satz 3: Wer unmittelbar vor dem Tod behandelt hat, darf nicht obduzieren. `true` sagt nur, dass dieses Verbot
 nicht greift. -/
@@ -395,9 +407,10 @@ theorem vor_der_beschau :
     verbringungZulaessig ⟨2026, 1, 1⟩ true false false false = some true ∧
     verbringungZulaessig ⟨2026, 1, 1⟩ false true false false = some true ∧
     verbringungZulaessig ⟨2026, 1, 1⟩ false false false false = some false ∧
-    veraenderungZulaessig ⟨2026, 1, 1⟩ true false false = some true ∧
-    veraenderungZulaessig ⟨2026, 1, 1⟩ true true false = some false ∧
-    veraenderungZulaessig ⟨2026, 1, 1⟩ false false false = some false := by decide
+    veraenderungZulaessig ⟨2026, 1, 1⟩ true false false = some .ja ∧
+    veraenderungZulaessig ⟨2026, 1, 1⟩ true true false = some .nein ∧
+    veraenderungZulaessig ⟨2026, 1, 1⟩ true true true = some .offen ∧
+    veraenderungZulaessig ⟨2026, 1, 1⟩ false false false = some .nein := by decide
 
 /-- § 6 Abs 1 beiderseits der Grenze. -/
 theorem beschau_grenze :
@@ -471,11 +484,13 @@ theorem rangfolge_obduktion :
 
 /-- § 10 Abs 4: letztwillige Anordnung, Angehörige und die offene Lage bei einer Untersagung. -/
 theorem private_obduktion_faelle :
-    privateObduktion ⟨2026, 1, 1⟩ .angeordnet [] = some .ja ∧
-    privateObduktion ⟨2026, 1, 1⟩ .nichts [] = some .nein ∧
-    privateObduktion ⟨2026, 1, 1⟩ .nichts [⟨.partner, true⟩] = some .ja ∧
-    privateObduktion ⟨2026, 1, 1⟩ .untersagt [⟨.partner, true⟩] = some .offen ∧
-    privateObduktion ⟨2026, 1, 1⟩ .untersagt [⟨.partner, false⟩] = some .nein := by decide
+    privateObduktion ⟨2026, 1, 1⟩ false .angeordnet [] = some .ja ∧
+    privateObduktion ⟨2026, 1, 1⟩ false .nichts [] = some .nein ∧
+    privateObduktion ⟨2026, 1, 1⟩ false .nichts [⟨.partner, true⟩] = some .ja ∧
+    privateObduktion ⟨2026, 1, 1⟩ false .untersagt [⟨.partner, true⟩] = some .offen ∧
+    privateObduktion ⟨2026, 1, 1⟩ false .untersagt [⟨.partner, false⟩] = some .nein ∧
+    privateObduktion ⟨2026, 1, 1⟩ true .nichts [⟨.partner, true⟩] = some .ja ∧
+    privateObduktion ⟨2026, 1, 1⟩ true .nichts [] = none := by decide
 
 /-- §§ 11 bis 14 an Beispielen, auf beiden Seiten. -/
 theorem eingriffe_faelle :

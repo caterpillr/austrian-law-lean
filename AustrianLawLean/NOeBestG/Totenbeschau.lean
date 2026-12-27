@@ -51,6 +51,8 @@ Veränderungen bis zur Totenbeschau (mit Ausnahmen für dringliche Fälle); § 4
   es auch ein nachrangiger kann, ist offen.
 * § 8 Abs 3: Wie auf zwei Kommastellen gerundet wird, sagt der Text nicht; das Modell rechnet ab- und aufgerundet und gibt
   den Euro-Betrag nur an, wenn beide Wege gleich ausgehen.
+* § 4 Abs 4 Satz 2: ‚überdies‘ liest das Modell so, dass die Fortbildung auch die Bestellung nach Abs 3 ersetzt. Gegenlesart:
+  Sie erweitert nur die Qualifikation nach Satz 1 (`darfBeschauen`).
 
 ## Rechtsprechung
 
@@ -65,7 +67,7 @@ Suche im RIS am 27. Dezember 2026 nach dem Gesetzesnamen in den Entscheidungstex
 * § 6 Abs 1 (24 Stunden: `NOeBestG.Fristen.totenbeschauRechtzeitig`), Abs 2 (was bei der Beschau zu ermitteln ist).
 * § 7 Abs 1 und 4 (Ausfertigungen ausstellen, Form nach Verordnung), § 8 Abs 2 (Verordnung mit den Beträgen: nicht gelesen;
   die Reisekosten richten sich nach §§ 100 ff. NÖ Landes-Bedienstetengesetz).
-* § 9 Abs 5 und § 10 Abs 4 (Vorbehalt anderer Vorschriften, Verordnung).
+* § 9 Abs 5 und § 10 Abs 4 (Vorbehalt anderer Vorschriften, Verordnung), § 10 Abs 5.
 -/
 
 -- Modultabelle: §§ 2, 3, 4, 6, 7, 8, 9, 10 NÖ Bestattungsgesetz 2007 (Anzeige, Totenbeschau, Obduktion) | `obduktion_nur_schriftlich`, `bescheinigung_erst_nach_freigabe`
@@ -266,8 +268,8 @@ sagt der Satz nicht (`none`). -/
 def vornahmePflicht (stichtag : Datum) (behoerdlichAngeordnet : Bool) : Option Bool :=
   if behoerdlichAngeordnet then seit fassung2015 stichtag true else none
 
-/-- § 10 Abs 3: Wer eine Ausfertigung der Niederschrift bekommt: die anordnende Behörde, bei Privatobduktion der
-Antragsteller. Bei einer Obduktion nur aufgrund der Verfügung der verstorbenen Person nennt der Satz niemanden. -/
+/-- § 10 Abs 3: Wer eine Ausfertigung der Niederschrift bekommt: die anordnende Behörde (im Ergebnis
+`anordnendeKoerperschaft`), bei Privatobduktion der Antragsteller. Bei einer Obduktion nur aufgrund der Verfügung der verstorbenen Person nennt der Satz niemanden. -/
 def niederschriftAn (stichtag : Datum) (angeordnet verlangt : Bool) : Option Kosten :=
   kostentraeger stichtag angeordnet verlangt
 

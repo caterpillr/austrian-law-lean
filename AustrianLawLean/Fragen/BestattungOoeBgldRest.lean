@@ -27,16 +27,20 @@ theorem frage_ooe_anzeige :
 /-- **Frage:** Darf in Oberösterreich eine Obduktion, die keine Behörde anordnet, gemacht werden, wenn von zwei Kindern der
 verstorbenen Person eines zustimmt und eines nicht (und es weder eine Partnerin oder einen Partner noch eine letztwillige
 Anordnung gibt)?
-**Antwort:** Nein. Sind sich Angehörige gleichen Grades uneinig, gilt die Einwilligung als nicht gegeben. -/
+**Antwort:** Nein, wenn die Person nicht als Patientin oder Patient einer öffentlichen Krankenanstalt gestorben ist: Sind sich
+Angehörige gleichen Grades uneinig, gilt die Einwilligung als nicht gegeben. In einer öffentlichen Krankenanstalt gelten
+zusätzlich die Obduktionsregeln des Oö. Krankenanstaltengesetzes, die hier nicht geprüft werden. -/
 theorem frage_ooe_obduktion :
-    AustrianLawLean.OoeLBG.Totenbeschau.privateObduktion ⟨2026, 3, 1⟩ .nichts [⟨.nachkomme 1, true⟩, ⟨.nachkomme 1, false⟩]
+    AustrianLawLean.OoeLBG.Totenbeschau.privateObduktion ⟨2026, 3, 1⟩ false .nichts [⟨.nachkomme 1, true⟩, ⟨.nachkomme 1, false⟩]
       = some .nein := by
   decide
 
 /-- **Frage:** Ein Angehöriger ist in Oberösterreich vor mehr als einem Tag zu Hause gestorben. Die Totenbeschau ist schon
 gemacht. Darf er dort ohne Zustimmung der
 Totenbeschauerin oder des Totenbeschauers weiter aufgebahrt bleiben?
-**Antwort:** Nein. Ohne Zustimmung ist die Aufbahrung im Sterbehaus nur bis 24 Stunden nach dem Tod zulässig. -/
+**Antwort:** Nein. Ohne Zustimmung ist die Aufbahrung im Sterbehaus nur bis 24 Stunden nach dem Tod zulässig. Wird die
+Zustimmung versagt, kann die Entscheidung der Bürgermeisterin oder des Bürgermeisters beantragt werden; eine von einer
+anerkannten Kirche vorgeschriebene Art der Aufbahrung ist gesondert geregelt. -/
 theorem frage_ooe_aufbahrung :
     AustrianLawLean.OoeLBG.Pflicht.aufbahrungZulaessig ⟨2026, 3, 1⟩ .sterbehaus 25 true false false .nein = some .nein ∧
     AustrianLawLean.OoeLBG.Pflicht.aufbahrungZulaessig ⟨2026, 3, 1⟩ .sterbehaus 24 true false false .nein = some .ja := by
@@ -86,7 +90,8 @@ theorem frage_ooe_eigentuemerwechsel :
 /-- **Frage:** Sie wollen im Burgenland nach dem Tod eines Elternteils eine Thanatopraxie, also eine Aufbereitung zum
 Abschiednehmen. Die verstorbene Person hat dazu nichts erklärt, die nahen Angehörigen sind einverstanden. Darf das
 gemacht werden?
-**Antwort:** Ja, ohne behördliche Bewilligung (§ 16 Abs 3 Satz 1, nicht Teil des Satzes), wenn alles Nötige vorliegt: die erfolgte Totenbeschau, ein befugter Betrieb, geeignete Räume, der Auftrag der nahen
+**Antwort:** Ja, ohne behördliche Bewilligung (§ 16 Abs 3 Satz 1), wenn die Leiche nicht wegen Bedenken gegen einen natürlichen
+Tod unverändert bleiben muss (§ 5 Abs 3) und alles Nötige vorliegt: die erfolgte Totenbeschau, ein befugter Betrieb, geeignete Räume, der Auftrag der nahen
 Angehörigen und deren Einverständnis (oder der erklärte Wille). -/
 theorem frage_bgld_thanatopraxie :
     AustrianLawLean.BgldLBG.Totenbeschau.thanatopraxieZulaessig ⟨2026, 3, 1⟩ true true true true .keiner .ja = some .ja := by
@@ -94,10 +99,11 @@ theorem frage_bgld_thanatopraxie :
 
 /-- **Frage:** Darf im Burgenland die Leiche eines nahen Angehörigen schon überführt werden, bevor der Totenbeschaubefund da
 ist?
-**Antwort:** Nein. Eine Überführung vor dem Befund ist unzulässig. Der bloße Abtransport zur Totenbeschau nach § 5 Abs 2 ist
-eine eigene Frage. -/
+**Antwort:** Nein. Eine Überführung vor dem Befund ist unzulässig. Eine Ausnahme kann für die Überführung zur behördlich
+angeordneten Obduktion in Betracht kommen, das ist offen. Der bloße Abtransport vor der Totenbeschau nach § 5 Abs 2 ist eine
+eigene Frage. -/
 theorem frage_bgld_ueberfuehrung :
-    AustrianLawLean.BgldLBG.Ueberfuehrung.ueberfuehrungZulaessig ⟨2026, 3, 1⟩ true false = some false := by
+    AustrianLawLean.BgldLBG.Ueberfuehrung.ueberfuehrungZulaessig ⟨2026, 3, 1⟩ true false false = some .nein := by
   decide
 
 /-- **Frage:** Kann im Burgenland ein Kind, das tot zur Welt kam, im Sarg der Mutter beerdigt werden, wenn beide gestorben sind?
@@ -122,18 +128,18 @@ theorem frage_bgld_auflassung :
     AustrianLawLean.BgldLBG.Grab.freigabeFristGewahrt ⟨2045, 6, 1⟩ ⟨2025, 6, 1⟩ = some false := by
   decide +kernel
 
-/-- **Frage:** Darf im Burgenland ein kirchlicher Friedhof Ihre Beisetzung in einem Familiengrab ablehnen, nur weil Sie nicht
+/-- **Frage:** Darf im Burgenland ein kirchlicher Friedhof Ihre Beerdigung (Sargbestattung) in einem Familiengrab ablehnen, nur weil Sie nicht
 der Kirche angehören?
 **Antwort:** Nein. Die Friedhofsordnung muss die Beerdigung in einem Familiengrab auch für Nichtangehörige zulassen. -/
 theorem frage_bgld_familiengrab :
-    AustrianLawLean.BgldLBG.Anlagen.fremdeZuzulassen ⟨2026, 3, 1⟩ true true = some true := by
+    AustrianLawLean.BgldLBG.Anlagen.fremdeZuzulassen ⟨2026, 3, 1⟩ true true true = some .ja := by
   decide
 
 /-- **Frage:** Sie beauftragen im Burgenland einen Steinmetz mit Arbeiten am Grab, und er meldet sich nicht bei der
 Friedhofsverwaltung an. Sie haben das weder verlangt noch
 gewusst. Machen Sie sich selbst strafbar?
 **Antwort:** Nein. Das Verbot trifft die Person, die die gewerblichen Arbeiten durchführt (Landesverwaltungsgericht Burgenland).
-Anders, wenn Sie die unterlassene Anmeldung vorsätzlich veranlassen (§ 7 VStG). -/
+Anders, wenn Sie die unterlassene Anmeldung vorsätzlich veranlassen oder erleichtern (§ 7 VStG). -/
 theorem frage_bgld_steinmetz :
     AustrianLawLean.BgldLBG.Anlagen.grabarbeitStrafbar ⟨2026, 3, 1⟩ false false false = some false := by
   decide

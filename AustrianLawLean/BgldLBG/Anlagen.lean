@@ -25,6 +25,8 @@ Urnenbestattungsanlagen richtig auf § 30 Abs 4 Z 3. Das Modell folgt dem Inhalt
 ## Geltungsbeginn
 
 Alle Bestimmungen gelten seit 1. Jänner 2019. Jede Funktion sagt für Tage davor nichts (`none`).
+Friedhofsordnungen, die am 1. Jänner 2019 bestanden, waren binnen zwölf Monaten anzupassen (§ 43 Abs 1, `LBG40020426`). Die
+Aussagen zum Inhalt einer Friedhofsordnung nach § 33 gelten deshalb für 2019 nur für neue oder schon angepasste Ordnungen.
 
 ## Rechnung (Lesarten)
 
@@ -33,7 +35,7 @@ Alle Bestimmungen gelten seit 1. Jänner 2019. Jede Funktion sagt für Tage davo
 
 ## Rechtsprechung
 
-LVwG Burgenland 2. 7. 2026, E 202/15/2026.001/008 (ECLI:AT:LVWGBU:2026:E.202.15.2026.001.008), zu § 33 Abs 5 Z 4: »Daraus ergibt sich, dass Normadressat derjenige ist, der die gewerblichen Arbeiten durchführt.« Wer eine Firma nur beauftragt, erfüllt den Tatbestand nicht; strafbar ist er nur, wenn er die Übertretung vorsätzlich veranlasst (§ 7 VStG; `auftraggeber_ohne_vorsatz_nicht`). Eine Entscheidung eines Verwaltungsgerichts, keine Höchstgerichts-Rechtsprechung.
+LVwG Burgenland 2. 7. 2026, E 202/15/2026.001/008 (ECLI:AT:LVWGBU:2026:E.202.15.2026.001.008), zu § 33 Abs 5 Z 4: »Daraus ergibt sich, dass Normadressat derjenige ist, der die gewerblichen Arbeiten durchführt.« Wer eine Firma nur beauftragt, erfüllt den Tatbestand nicht; strafbar ist er, wenn er die Übertretung vorsätzlich veranlasst oder erleichtert (§ 7 VStG; `auftraggeber_ohne_vorsatz_nicht`). Eine Entscheidung eines Verwaltungsgerichts, keine Höchstgerichts-Rechtsprechung.
 
 Abfragen am 27. Dezember 2026: Suchworte ‚Leichenbestattungsgesetz‘ und ‚Bestattungswesengesetz Burgenland‘ bei Vwgh, Justiz und
 Vfgh (Rechtssätze; die Treffer des Vfgh betreffen die Steiermark, Wien und das B-VG) und beim Lvwg (Entscheidungstexte: zwei zu
@@ -76,9 +78,9 @@ Gemeindegebiet steht in ausreichendem Maß durch Kirche, juristische Person oder
 def gemeindeFriedhofPflicht (stichtag : Datum) (anderswoAusreichend : Bool) : Option Bool :=
   abInKraft stichtag (!anderswoAusreichend)
 
-/-- § 31 Abs 2 Satz 1: Nach der Schließung ist die Bestattung untersagt. -/
-def bestattungNachSchliessung (stichtag : Datum) (geschlossen : Bool) : Option Bool :=
-  abInKraft stichtag (!geschlossen)
+/-- § 31 Abs 2 Satz 1: Ist die Bestattung wegen der Schließung untersagt? `false` heißt nur, dass dieses Verbot nicht greift. -/
+def bestattungUntersagtWegenSchliessung (stichtag : Datum) (geschlossen : Bool) : Option Bool :=
+  abInKraft stichtag geschlossen
 
 /-- § 31 Abs 3 und § 32 Abs 2: Enteignung (gegen angemessene Entschädigung), wenn unbedingt erforderlich; der Betreiber darf
 sie beantragen. Ob die Behörde auch ohne Antrag enteignen darf, sagt der Text nicht (`offen`). -/
@@ -131,13 +133,13 @@ def verboten (stichtag : Datum) (h : Handlung) : Option (Option Bool) :=
 
 /-- § 33 Abs 5 Z 4 in der Auslegung des LVwG Burgenland (E 202/15/2026.001/008) und § 7 VStG: Ist diese Person wegen der
 unterbliebenen Anmeldung strafbar? `fuehrtAus`: sie verrichtet die gewerbliche Arbeit an der Grabstelle selbst;
-`vorsaetzlichVeranlasst`: sie hat die Übertretung eines anderen vorsätzlich veranlasst oder erleichtert (§ 7 VStG,
+`vorsaetzlichBeigetragen`: sie hat die Übertretung eines anderen vorsätzlich veranlasst oder erleichtert (§ 7 VStG,
 `NOR12063089`; dazu äußert sich die Entscheidung nicht). -/
-def grabarbeitStrafbar (stichtag : Datum) (fuehrtAus angemeldet vorsaetzlichVeranlasst : Bool) : Option Bool :=
-  abInKraft stichtag (!angemeldet && (fuehrtAus || vorsaetzlichVeranlasst))
+def grabarbeitStrafbar (stichtag : Datum) (fuehrtAus angemeldet vorsaetzlichBeigetragen : Bool) : Option Bool :=
+  abInKraft stichtag (!angemeldet && (fuehrtAus || vorsaetzlichBeigetragen))
 
-/-- **Rechtsprechung (LVwG Burgenland), mit dem Vorbehalt des § 7 VStG:** Wer nur beauftragt und die Übertretung nicht
-vorsätzlich veranlasst, ist nicht strafbar. -/
+/-- **Rechtsprechung (LVwG Burgenland), mit dem Vorbehalt des § 7 VStG:** Wer nur beauftragt und die Übertretung weder
+vorsätzlich veranlasst noch erleichtert, ist nicht strafbar. -/
 theorem auftraggeber_ohne_vorsatz_nicht (stichtag : Datum) (h : Datum.le inKraft stichtag = true) (angemeldet : Bool) :
     grabarbeitStrafbar stichtag false angemeldet false = some false := by
   simp [grabarbeitStrafbar, abInKraft, h]
@@ -149,10 +151,15 @@ theorem grabarbeit_faelle :
     grabarbeitStrafbar ⟨2026, 1, 1⟩ false false true = some true ∧
     grabarbeitStrafbar ⟨2018, 12, 31⟩ true false false = none := by decide
 
-/-- § 33 Abs 6: Muss die Friedhofsordnung einer Kirche (oder juristischen Person) die Beerdigung Nichtangehöriger zulassen?
-Bei Familiengrab oder wenn in der Ortsgemeinde weder ein Friedhof seiner Kirche noch eine Anlage der Gemeinde ist. -/
-def fremdeZuzulassen (stichtag : Datum) (familiengrab eigenerFriedhofOderGemeindeanlage : Bool) : Option Bool :=
-  abInKraft stichtag (familiengrab || !eigenerFriedhofOderGemeindeanlage)
+/-- § 33 Abs 6: Muss die Friedhofsordnung einer Kirche (oder juristischen Person) die Beerdigung von Leichen
+Nichtangehöriger zulassen? Ja bei einem Familiengrab oder wenn in der Ortsgemeinde weder ein Friedhof für Angehörige der Kirche
+der verstorbenen Person (`eigenerFriedhof`) noch eine Bestattungsanlage der Gemeinde (`gemeindeAnlage`) besteht; nein, wenn
+beides besteht. Fehlt genau eines, ist es `offen`: Der Satz lässt beide Lesarten zu, und der dort genannte Art. 12 des
+Gesetzes RGBl. Nr. 49/1868 stellt in Z 2 nur auf den Friedhof der Religionsgemeinschaft der verstorbenen Person ab. -/
+def fremdeZuzulassen (stichtag : Datum) (familiengrab eigenerFriedhof gemeindeAnlage : Bool) : Option Wertung :=
+  abInKraft stichtag <|
+    if familiengrab || (!eigenerFriedhof && !gemeindeAnlage) then .ja
+    else if eigenerFriedhof && gemeindeAnlage then .nein else .offen
 
 /-- § 34 Abs 2: Wer eine Aufbahrungshalle errichten und erhalten muss. `krematorium`: Feuerbestattungsanlage statt Friedhof;
 `gemeindeHalle`: die Gemeinde, in der der Friedhof liegt, errichtet oder erhält eine. Befreit werden Kirchen und juristische
@@ -168,7 +175,7 @@ def halleVerpflichtet (stichtag : Datum) (t : Traeger) (krematorium gemeindeHall
 def obduktionsraumNoetig (stichtag : Datum) (andererBenuetzbar : Bool) : Option Bool :=
   abInKraft stichtag (!andererBenuetzbar)
 
-/-- § 34 Abs 4: Kühlplätze belegt: Überführung in die nächste Halle oder einen Kühlraum, Mehrkosten trägt die Gemeinde mit
+/-- § 34 Abs 4, nur für die Aufbahrungshalle einer Gemeinde: Kühlplätze belegt: Überführung in die nächste Halle oder einen Kühlraum, Mehrkosten trägt die Gemeinde mit
 den belegten Plätzen. -/
 def mehrkostenTraegtGemeinde (stichtag : Datum) (kuehlplaetzeBelegt : Bool) : Option Bool :=
   abInKraft stichtag kuehlplaetzeBelegt
@@ -188,16 +195,17 @@ theorem masse_faelle :
     ueberdeckungGenuegt ⟨2026, 1, 1⟩ 80 19 = some false := by decide
 
 /-- § 33 Abs 6: In einem Familiengrab ist die Beerdigung Nichtangehöriger immer zuzulassen. -/
-theorem familiengrab_offen_fuer_alle (stichtag : Datum) (h : Datum.le inKraft stichtag = true) (e : Bool) :
-    fremdeZuzulassen stichtag true e = some true := by
+theorem familiengrab_offen_fuer_alle (stichtag : Datum) (h : Datum.le inKraft stichtag = true) (e g : Bool) :
+    fremdeZuzulassen stichtag true e g = some .ja := by
   simp [fremdeZuzulassen, abInKraft, h]
 
-example : fremdeZuzulassen ⟨2026, 1, 1⟩ true true = some true := familiengrab_offen_fuer_alle _ (by decide) _
+example : fremdeZuzulassen ⟨2026, 1, 1⟩ true true true = some .ja := familiengrab_offen_fuer_alle _ (by decide) _ _
 
 theorem anlagen_faelle_bgld :
     traegerZulaessig ⟨2026, 1, 1⟩ .juristischePerson = some true ∧ traegerZulaessig ⟨2026, 1, 1⟩ .sonst = some false ∧
     gemeindeFriedhofPflicht ⟨2026, 1, 1⟩ false = some true ∧ gemeindeFriedhofPflicht ⟨2026, 1, 1⟩ true = some false ∧
-    bestattungNachSchliessung ⟨2026, 1, 1⟩ true = some false ∧ bestattungNachSchliessung ⟨2026, 1, 1⟩ false = some true ∧
+    bestattungUntersagtWegenSchliessung ⟨2026, 1, 1⟩ true = some true ∧
+    bestattungUntersagtWegenSchliessung ⟨2026, 1, 1⟩ false = some false ∧
     enteignungMoeglich ⟨2026, 1, 1⟩ true true = some .ja ∧ enteignungMoeglich ⟨2026, 1, 1⟩ false true = some .offen ∧
     enteignungMoeglich ⟨2026, 1, 1⟩ true false = some .nein ∧
     friedhofsordnungVon ⟨2026, 1, 1⟩ .gemeinde = some (some .gemeinderat) ∧
@@ -208,7 +216,10 @@ theorem anlagen_faelle_bgld :
     verboten ⟨2026, 1, 1⟩ .gewerblicheArbeitOhneAnmeldung = some (some true) ∧
     verboten ⟨2026, 1, 1⟩ .gewerblicheArbeitAngemeldet = some (some false) ∧
     verboten ⟨2026, 1, 1⟩ .sonstiges = some none ∧
-    fremdeZuzulassen ⟨2026, 1, 1⟩ false false = some true ∧ fremdeZuzulassen ⟨2026, 1, 1⟩ false true = some false ∧
+    fremdeZuzulassen ⟨2026, 1, 1⟩ false false false = some .ja ∧
+    fremdeZuzulassen ⟨2026, 1, 1⟩ false true true = some .nein ∧
+    fremdeZuzulassen ⟨2026, 1, 1⟩ false false true = some .offen ∧
+    fremdeZuzulassen ⟨2026, 1, 1⟩ false true false = some .offen ∧
     halleVerpflichtet ⟨2026, 1, 1⟩ .gemeinde false true = some (some true) ∧
     halleVerpflichtet ⟨2026, 1, 1⟩ .kirche false true = some (some false) ∧
     halleVerpflichtet ⟨2026, 1, 1⟩ .juristischePerson false false = some (some true) ∧

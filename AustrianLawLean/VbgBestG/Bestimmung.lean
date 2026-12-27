@@ -71,9 +71,11 @@ def willeGiltW (anordnung : Bool) (zumutbar : Wertung) : Wertung := und (ofBool 
 def aeltestes (alterTage : List Nat) : Option Nat := alterTage.max?
 
 /-- § 25 Abs 4: Wer die Teilasche verlangen kann (Ehegatte, Partner, Lebensgefährte, Kind, Elternteil), nur ohne
-    gegenteilige Anordnung. -/
-def teilascheZulaessig (gegenteil : Bool) : Angehoeriger → Bool
-  | .ehegatte | .partner | .lebensgefaehrte | .nachkomme | .vorfahre => !gegenteil
+    gegenteilige Anordnung. `ersterGrad`: Die nachkommende Person ist ein Kind, die vorfahrende ein Elternteil (§ 3 Abs 6
+    fasst alle Nachkommen und Vorfahren zusammen, § 25 Abs 4 nennt nur Kind und Elternteil). -/
+def teilascheZulaessig (gegenteil ersterGrad : Bool) : Angehoeriger → Bool
+  | .ehegatte | .partner | .lebensgefaehrte => !gegenteil
+  | .nachkomme | .vorfahre => !gegenteil && ersterGrad
   | .geschwister => false
 
 /-- § 25 Abs 7: Antrag auf Beisetzung oder Aufbewahrung außerhalb eines Friedhofs. -/
@@ -109,12 +111,14 @@ theorem vbg_wille_und_alter :
     willeGiltW true .ja = .ja ∧ willeGiltW true .nein = .nein ∧ willeGiltW false .ja = .nein ∧
     willeGiltW true .offen = .offen ∧ aeltestes [100, 300, 200] = some 300 ∧ aeltestes [] = none := by decide
 
-/-- **§ 25 Abs 4:** Fünf Angehörigengruppen können die Teilasche verlangen, Geschwister nicht; nie gegen den Willen. -/
+/-- **§ 25 Abs 4:** Ehegatte, Partner, Lebensgefährte, Kinder und Eltern können die Teilasche verlangen, Enkel, Großeltern
+    und Geschwister nicht; nie gegen den Willen. -/
 theorem vbg_teilasche :
-    teilascheZulaessig false .ehegatte = true ∧ teilascheZulaessig false .partner = true ∧
-    teilascheZulaessig false .lebensgefaehrte = true ∧ teilascheZulaessig false .nachkomme = true ∧
-    teilascheZulaessig false .vorfahre = true ∧ teilascheZulaessig false .geschwister = false ∧
-    teilascheZulaessig true .ehegatte = false := by decide
+    teilascheZulaessig false false .ehegatte = true ∧ teilascheZulaessig false false .partner = true ∧
+    teilascheZulaessig false false .lebensgefaehrte = true ∧ teilascheZulaessig false true .nachkomme = true ∧
+    teilascheZulaessig false true .vorfahre = true ∧ teilascheZulaessig false false .nachkomme = false ∧
+    teilascheZulaessig false false .vorfahre = false ∧ teilascheZulaessig false true .geschwister = false ∧
+    teilascheZulaessig true true .ehegatte = false ∧ teilascheZulaessig true true .nachkomme = false := by decide
 
 /-- **§ 3 Abs 6:** Die Angehörigen kommen in der Reihenfolge des Gesetzes zum Zug. -/
 theorem vbg_reihenfolge :

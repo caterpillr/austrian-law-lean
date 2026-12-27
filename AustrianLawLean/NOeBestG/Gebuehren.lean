@@ -17,7 +17,8 @@ unter Berücksichtigung einer der Art der Einrichtung oder Anlage entsprechender
 **§ 36 Abs 3:** „Die Gebühr für die Verlängerung des Benützungsrechtes darf nicht höher sein als die Grabstellengebühr.“
 
 **§ 38 Abs 1:** Die Gebührenschuld entsteht bei der Grabstellengebühr mit der Zuweisung, bei der Verlängerungsgebühr mit der
-weiteren Belegung oder mit Ende der ablaufenden Benützungsdauer, bei der Leichenkammer mit dem Beginn der Benützung, bei der
+weiteren Belegung oder mit Ende der ablaufenden Benützungsdauer (sofern eine anschließende Verlängerung des Benützungsrechtes
+erfolgt), bei der Leichenkammer mit dem Beginn der Benützung, bei der
 Einäscherung mit dieser, bei der Beerdigung mit der Beisetzung, bei der Enterdigung mit der Erteilung der Bewilligung. Abs 2:
 „Die Gebühr für die anschließende Verlängerung des Benützungsrechtes ist bis zum Ende der ablaufenden Benützungsdauer (§ 27
 Abs. 5) zu entrichten.“
@@ -56,7 +57,7 @@ Friedhofsgebührenordnungen bis zu neuen weiter; die Höhe der Gebühren steht n
 * § 34 Abs 3 (verschiedene Höhen je Friedhof), § 35 Abs 2 (privatrechtliches Entgelt), § 36 Abs 2 und § 37 Abs 1 Sätze 2 und 3
   (Staffelung).
 * § 36 Abs 4 (anteilige Gebühr bei Verlängerung durch Belegung: ohne Rechenweise).
-* § 37 Abs 2 und 4 (Einäscherungs- und Enterdigungsgebühr außer der Art), Abs 3 Satz 2 (Herabsetzung für Kinder: nur ‚kann‘).
+* § 37 Abs 2 und 4 (Einäscherungs- und Enterdigungsgebühr außer als Gebührenart), Abs 3 Satz 2 (Herabsetzung für Kinder: nur ‚kann‘).
 * Höhe aller Gebühren (Verordnung der Gemeinde) und das Abgabenverfahren (BAO, Verjährung).
 -/
 
@@ -66,7 +67,7 @@ namespace AustrianLawLean.NOeBestG.Gebuehren
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebungBao fristendeBao108)
 open NOeBestG.Totenbeschau (seit fassung2015 fassungJuli2015)
 
 /-! ## Rahmen der Gebührenordnung (§§ 34 bis 36) -/
@@ -133,11 +134,22 @@ def schuldEntsteht (stichtag : Datum) (g : Gebuehrenart) (e : Ereignis) : Option
     | .enterdigung, .bewilligungEnterdigung => true
     | _, _ => false
 
+/-- Letzter Tag der Dreitagesfrist des § 211 Abs 2 BAO nach dem (nach § 108 Abs 3 BAO verschobenen) 31. Dezember: dreimal der
+nächste Tag, der nicht Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember ist. -/
+def nachfristEnde (endeJahr : Nat) : Datum :=
+  let naechster (d : Datum) := fristendeBao108 (d.plusTage 1)
+  naechster (naechster (naechster (fristendeBao108 ⟨endeJahr, 12, 31⟩)))
+
 /-- § 38 Abs 2: Ist die Gebühr der anschließenden Verlängerung bis zum Ende der ablaufenden Benützungsdauer (31. Dezember)
-entrichtet? Fällt der 31. Dezember auf einen freien Tag, bleibt die Zeit bis zum nächsten Werktag `offen`. `nein` heißt nicht,
-dass das Recht schon erloschen ist (§ 27 Abs 7, § 29 Abs 2). -/
+entrichtet? Fällt der 31. Dezember auf einen freien Tag, bleibt die Zeit bis zum nächsten Werktag `offen` (§ 108 Abs 3 BAO).
+Auch eine Gutschrift in den drei Tagen danach ist `offen`: Bei einer Überweisung bleibt die Verspätung nach § 211 Abs 2 BAO
+ohne Rechtsfolgen, die Zahlungsart ist aber nicht Eingabe. `nein` heißt nicht, dass das Recht schon erloschen ist (§ 27 Abs 7,
+§ 29 Abs 2). -/
 def verlaengerungRechtzeitig (stichtag : Datum) (endeJahr : Nat) (zahlung : Datum) : Option Wertung :=
-  seit fassungJuli2015 stichtag (rechtzeitigMitOderOhneVerschiebung ⟨endeJahr, 12, 31⟩ zahlung)
+  seit fassungJuli2015 stichtag <|
+    match rechtzeitigMitOderOhneVerschiebungBao ⟨endeJahr, 12, 31⟩ zahlung with
+    | .nein => if zahlung.le (nachfristEnde endeJahr) then .offen else .nein
+    | r => r
 
 /-- Wer schuldet. -/
 inductive Schuldner where
@@ -167,11 +179,11 @@ theorem eigenleistung_unerheblich (stichtag : Datum) (g a b : Nat) :
 /-! ## Rückerstattung (§ 39) -/
 
 /-- § 39: Besteht ein Anspruch auf Rückerstattung? Verzicht der berechtigten Person, Grabstelle unbelegt oder durch Enterdigung
-leer, vor Ablauf des Benützungsrechts (letzter Tag: 31. Dezember des Endjahres). -/
-def rueckerstattungAnspruch (verzicht : Datum) (endeJahr : Nat) (durchBerechtigte unbelegt leerDurchEnterdigung : Bool) :
+leer, schriftlicher Verzicht (§ 29 Abs 1 Z 2), vor Ablauf des Benützungsrechts (letzter Tag: 31. Dezember des Endjahres). -/
+def rueckerstattungAnspruch (verzicht : Datum) (endeJahr : Nat) (durchBerechtigte schriftlich unbelegt leerDurchEnterdigung : Bool) :
     Option Bool :=
   seit fassung2015 verzicht
-    (durchBerechtigte && (unbelegt || leerDurchEnterdigung) && decide (verzicht.jahr ≤ endeJahr))
+    (durchBerechtigte && schriftlich && (unbelegt || leerDurchEnterdigung) && decide (verzicht.jahr ≤ endeJahr))
 
 /-- Grenzen des anteiligen Guthabens in Cent: `untergrenze` zählt nur die Kalenderjahre nach dem Jahr des Verzichts,
 `obergrenze` das Jahr des Verzichts mit (höchstens die ganze Dauer). -/
@@ -246,7 +258,9 @@ theorem schuld_faelle :
     schuldEntsteht ⟨2026, 3, 1⟩ .enterdigung .bewilligungEnterdigung = some true ∧
     schuldEntsteht ⟨2026, 3, 1⟩ .enterdigung .beisetzung = some false ∧
     verlaengerungRechtzeitig ⟨2026, 3, 1⟩ 2030 ⟨2030, 12, 31⟩ = some .ja ∧
-    verlaengerungRechtzeitig ⟨2026, 3, 1⟩ 2030 ⟨2031, 1, 2⟩ = some .nein ∧
+    verlaengerungRechtzeitig ⟨2026, 3, 1⟩ 2030 ⟨2031, 1, 2⟩ = some .offen ∧
+    verlaengerungRechtzeitig ⟨2026, 3, 1⟩ 2030 ⟨2031, 1, 7⟩ = some .offen ∧
+    verlaengerungRechtzeitig ⟨2026, 3, 1⟩ 2030 ⟨2031, 1, 8⟩ = some .nein ∧
     verlaengerungRechtzeitig ⟨2026, 3, 1⟩ 2028 ⟨2029, 1, 2⟩ = some .offen ∧
     schuldner ⟨2026, 3, 1⟩ .grabstelle false = some .benuetzungsberechtigte ∧
     schuldner ⟨2026, 3, 1⟩ .verlaengerung true = some .antragsteller ∧
@@ -259,12 +273,13 @@ theorem schuld_faelle :
 
 /-- § 39: Anspruch nur bei leerer Grabstelle vor Ablauf; 100 Euro für zehn Jahre bis 2035, Verzicht 2030: zwischen 50 und 60 Euro. -/
 theorem rueckerstattung_faelle :
-    rueckerstattungAnspruch ⟨2030, 3, 1⟩ 2035 true true false = some true ∧
-    rueckerstattungAnspruch ⟨2030, 3, 1⟩ 2035 true false true = some true ∧
-    rueckerstattungAnspruch ⟨2030, 3, 1⟩ 2035 true false false = some false ∧
-    rueckerstattungAnspruch ⟨2030, 3, 1⟩ 2035 false true false = some false ∧
-    rueckerstattungAnspruch ⟨2035, 12, 31⟩ 2035 true true false = some true ∧
-    rueckerstattungAnspruch ⟨2036, 1, 1⟩ 2035 true true false = some false ∧
+    rueckerstattungAnspruch ⟨2030, 3, 1⟩ 2035 true true true false = some true ∧
+    rueckerstattungAnspruch ⟨2030, 3, 1⟩ 2035 true true false true = some true ∧
+    rueckerstattungAnspruch ⟨2030, 3, 1⟩ 2035 true true false false = some false ∧
+    rueckerstattungAnspruch ⟨2030, 3, 1⟩ 2035 false true true false = some false ∧
+    rueckerstattungAnspruch ⟨2035, 12, 31⟩ 2035 true true true false = some true ∧
+    rueckerstattungAnspruch ⟨2036, 1, 1⟩ 2035 true true true false = some false ∧
+    rueckerstattungAnspruch ⟨2030, 3, 1⟩ 2035 true false true false = some false ∧
     guthabenSpanne ⟨2030, 3, 1⟩ 10000 10 2035 = some ⟨5000, 6000⟩ ∧
     guthabenSpanne ⟨2035, 3, 1⟩ 10000 10 2035 = some ⟨0, 1000⟩ ∧
     guthabenSpanne ⟨2026, 3, 1⟩ 10000 10 2035 = some ⟨9000, 10000⟩ ∧

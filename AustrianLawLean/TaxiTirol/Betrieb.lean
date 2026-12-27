@@ -11,7 +11,7 @@ Zitate (wörtlich):
 * **§ 3 Abs 5:** „Von den in § 3 Abs. 3 angeführten EURO-6-Emissionsgrenzwerten kann die Bezirksverwaltungsbehörde auf Antrag des Konzessionsinhabers in Ausnahmefällen für bestimmte Fahrzeuge befreien“
 * **§ 4 Abs 1:** „ist im Personenbeförderungsgewerbe mit Pkw – Taxi im Schadensfall nur vorübergehend und nur unter Einhaltung der in den folgenden Absätzen enthaltenen Bestimmungen für maximal 30 Kalendertage erlaubt.“
 * **§ 5 Abs 1:** „muss eine Größe von mindestens 18 × 10 cm aufweisen.“
-* **§ 7 Abs 1:** „richtet sich in Standortgemeinden mit einem verordneten Taxitarif der Fahrpreis nach diesem Tarif.“ **Abs 3:** „In Standortgemeinden ohne einen verordneten Tarif gilt freie Preisvereinbarung.“
+* **§ 7 Abs 1:** „Sofern im § 14 Abs. 1a, 1b und 1c des Gelegenheitsverkehrs-Gesetzes 1996 und in Abs. 2 nichts anderes bestimmt ist“ … „richtet sich in Standortgemeinden mit einem verordneten Taxitarif der Fahrpreis nach diesem Tarif.“ **Abs 3:** „In Standortgemeinden ohne einen verordneten Tarif gilt freie Preisvereinbarung.“
 * **§ 8 Abs 1:** „Taxifahrzeuge müssen in Gemeinden, für die ein Taxitarif festgelegt worden ist, mit einem geeichten und beleuchtbaren Fahrpreisanzeiger ausgestattet sein.“
 * **§ 8 Abs 5:** „Mit Taxifahrzeugen, deren Fahrpreisanzeiger gestört ist, dürfen Fahrtaufträge innerhalb des Tarifgebietes nicht übernommen und Standplätze nicht bezogen werden.“
 * **§ 9:** „sodass es ihm möglich ist, Geldscheine bis 50,– Euro wechseln zu können.“
@@ -31,14 +31,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-LVwG Tirol 20. April 2022, LVwG-2021/25/0314-3, ECLI:AT:LVWGTI:2022:LVwG.2021.25.0314.3 (Entscheidungstext, kein Rechtssatz; Anwendung auf einen Sachverhalt, erstinstanzlich, nicht bindend): Das Gericht bestätigt die Strafe wegen Auffahrens auf einen nicht festgesetzten Ort. Es versteht „Auffahren“ im Sinn des § 14 Abs 1 Satz 2 als Bereitstellen zur Aufnahme von Fahrgästen (Wortlaut) und nimmt an, dass ein Taxi auch dann besetzt ist, wenn es zu einer bestellten Fahrt unterwegs ist oder auf den Fahrgast wartet (Auslegung zu § 5 Abs 1 und § 17 Abs 1; hier als Lesart gekennzeichnet, nicht als Wortlaut).
+LVwG Tirol 20. April 2022, LVwG-2021/25/0314-3, ECLI:AT:LVWGTI:2022:LVwG.2021.25.0314.3 (Entscheidungstext, dazu ein Rechtssatz im RIS zu § 5 Abs 1; erstinstanzlich, nicht bindend): Das Gericht bestätigt die Strafe wegen Auffahrens auf einen nicht festgesetzten Ort. Es versteht „Auffahren“ im Sinn des § 14 Abs 1 Satz 2 als Bereitstellen zur Aufnahme von Fahrgästen (Wortlaut) und nimmt an, dass ein Taxi auch dann besetzt ist, wenn es zu einer bestellten Fahrt unterwegs ist oder auf den Fahrgast wartet (Auslegung zu § 5 Abs 1). Dieses weite Verständnis von ‚besetzt‘ ist für die Eingaben `besetzt` in `parkenAufStandplatzTirol` und `besetztOhneFpa` in `haltenTirol` eine Lesart; zu §§ 16 und 17 hat das Gericht es nicht ausgesprochen.
 
 Abgefragt: Lvwg-Entscheidungstexte zu ‚PersonenbeförderungsbetriebsO Tir 2020 §5‘ (zwei Treffer, einer davon die Entscheidung oben) und zu „Taxi Standplatz“ (Tirol-Treffer überflogen).
 
 ## Befunde
 
-* **Die Euro-6-Pflicht gilt nur für neue Fahrzeuge; der Bestand läuft bis zur Abmeldung (`euro6_bestand`):** Ein Fahrzeug ohne Euro 6 darf nur weiterverwendet werden, wenn es schon im Taxigewerbe war und bis zur Abmeldung oder mit einer Ausnahme nach § 3 Abs 5 bleibt.
-* **Ein Ersatzfahrzeug darf im Schadensfall 30 Kalendertage eingesetzt werden (`ersatz_tirol_grenze`):** Der erste Tag des Einsatzes zählt als Tag 1; am 31. Tag endet die Erlaubnis.
+* **Ohne Bestandsschutz oder Befreiung braucht ein Taxi in Tirol Euro 6 (`euro6_bestand`):** Bereits verwendete Fahrzeuge dürfen beim bisherigen Zulassungsbesitzer bis zur Abmeldung bleiben (§ 3 Abs 4), und die Bezirksverwaltungsbehörde kann für bestimmte Fahrzeuge befreien (Abs 5).
+* **Ein Ersatzfahrzeug darf im Schadensfall 30 Kalendertage eingesetzt werden (`ersatz_tirol_grenze`):** Der erste Tag des Einsatzes zählt als Tag 1; am 31. Tag ist die Frist überschritten. Die weiteren Bedingungen des § 4 Abs 2 bis 4 sind nicht geprüft.
 * **Ohne verordneten Tarif gibt es freie Preisvereinbarung, mit Tarif den Tarif (`preisbildung_tirol`):** Beide Fälle sind voneinander getrennt; eine Mischform (Tarif mit Kommunikationsdienst, § 7 Abs 2) ist nicht modelliert.
 * **Tirol verlangt den Fahrpreisanzeiger ohne Einwohnerzahl (`fahrpreisanzeiger_tirol`):** Ein Tarif genügt; wie in Niederösterreich gibt es keine Schwelle, anders als in Oberösterreich.
 
@@ -46,7 +46,7 @@ Abgefragt: Lvwg-Entscheidungstexte zu ‚PersonenbeförderungsbetriebsO Tir 2020
 
 ## Nicht modelliert
 
-§ 2 (Pflichten des Lenkers im Einzelnen, Auskünfte, Fundsachen), § 3 Abs 1, 2, 6 und 7 (Bauart, Ein- und Ausstieg, bargeldlose Bezahlung nach Abs 6, Zustand), § 4 Abs 2 bis 4 (Kennzeichentafeln, Anzeige bei der Fachgruppe, Mietfahrzeuge), § 5 Abs 2 bis 4 (AST-Verkehr, Abnahme des Schildes auf Verlangen), § 6 (Anbringung von Name und Standort), § 11 (Einzelvergabe von Sitzplätzen), § 12 Abs 1 und 3 (Mitbeförderung, Assistenzhunde nach § 39a BBG), § 13 (Rauchverbot), § 14 Abs 2 bis 5 (Großveranstaltungen mit über 1 500 Besuchern, Beleuchtung), § 15 Abs 2 (über 3 000 Besucher, angrenzende Gemeinden), § 16 Abs 1, 2, 4, 5 (Nachrücken, Anwesenheit, Motor), § 17 Abs 2 (Umgehung durch „außer Dienst“, nur als Ausschluss gelesen, `halten_tirol`), § 18 bis 20 (Gästewagen, Schülertransporte), § 21 (Strafen bis 7 267 Euro, Unternehmer).
+§ 2 (Pflichten des Lenkers im Einzelnen, Auskünfte, Fundsachen), § 3 Abs 1, 2, 6 und 7 (Bauart, Ein- und Ausstieg, bargeldlose Bezahlung nach Abs 6, Zustand), § 4 Abs 2 bis 4 (Kennzeichentafeln, Anzeige bei der Fachgruppe, Mietfahrzeuge), § 5 Abs 2 und 3 (AST-Verkehr, Abnahme des Schildes auf Verlangen), § 6 (Anbringung von Name und Standort), § 11 (Einzelvergabe von Sitzplätzen), § 12 Abs 1 und 3 (Mitbeförderung, Assistenzhunde nach § 39a BBG), § 13 (Rauchverbot), § 14 Abs 4 und 5 (Anreihen, Beleuchtung), § 15 Abs 2 (über 3 000 Besucher, angrenzende Gemeinden), § 16 Abs 1, 2, 4, 5 (Nachrücken, Anwesenheit, Motor), § 17 Abs 2 (nur als Eingabe in `haltenTirol`), § 18 bis 20 (Gästewagen, Schülertransporte), § 21 (Strafen bis 7 267 Euro, Unternehmer).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -80,13 +80,13 @@ theorem euro6_bestand :
 
 /-! ## Ersatzfahrzeug (§ 4 Abs 1) -/
 
-/-- § 4 Abs 1: im Schadensfall nur vorübergehend, höchstens 30 Kalendertage. Lesart 1: der erste Tag des Einsatzes ist Tag 1 (`kalendertag`). Lesart 2: außerhalb eines Schadensfalls schweigt der Text (`none`). -/
-def ersatzTirol (schadensfall : Bool) (kalendertag : Nat) : Option Bool :=
+/-- § 4 Abs 1, nur die Frist: im Schadensfall nur vorübergehend, höchstens 30 Kalendertage; „nur unter Einhaltung“ der Abs 2 bis 4 bleibt ungeprüft. Lesart 1: der erste Tag des Einsatzes ist Tag 1 (`kalendertag`). Lesart 2: außerhalb eines Schadensfalls schweigt der Text (`none`). -/
+def ersatzTirolInFrist (schadensfall : Bool) (kalendertag : Nat) : Option Bool :=
   if schadensfall then some (1 ≤ kalendertag && kalendertag ≤ 30) else none
 
 theorem ersatz_tirol_grenze :
-    ersatzTirol true 30 = some true ∧ ersatzTirol true 31 = some false ∧
-      ersatzTirol false 1 = none := by
+    ersatzTirolInFrist true 30 = some true ∧ ersatzTirolInFrist true 31 = some false ∧
+      ersatzTirolInFrist false 1 = none := by
   decide
 
 /-! ## Dachschild (§ 5 Abs 1 und 4) -/
@@ -109,12 +109,15 @@ inductive Preisbildung where
   | freiePreisvereinbarung
   deriving DecidableEq, Repr
 
-/-- § 7 Abs 1 und 3: Tarif in der Standortgemeinde, sonst freie Preisvereinbarung. -/
-def preisbildungTirol (verordneterTarifInStandort : Bool) : Preisbildung :=
-  if verordneterTarifInStandort then .verordneterTarif else .freiePreisvereinbarung
+/-- § 7 Abs 1 und 3: Tarif in der Standortgemeinde, sonst freie Preisvereinbarung. Der Tarif gilt nach Abs 1 nur, „sofern“ § 14 Abs 1a bis 1c GelverkG und § 7 Abs 2 nichts anderes bestimmen (Eingabe `andersBestimmt`); dann sagt das Modell nichts (`none`). -/
+def preisbildungTirol (verordneterTarifInStandort andersBestimmt : Bool) : Option Preisbildung :=
+  if verordneterTarifInStandort then
+    if andersBestimmt then none else some .verordneterTarif
+  else some .freiePreisvereinbarung
 
 theorem preisbildung_tirol :
-    preisbildungTirol true = .verordneterTarif ∧ preisbildungTirol false = .freiePreisvereinbarung := by
+    preisbildungTirol true false = some .verordneterTarif ∧ preisbildungTirol true true = none ∧
+      preisbildungTirol false false = some .freiePreisvereinbarung := by
   decide
 
 /-- § 8 Abs 1: in Gemeinden mit Taxitarif ein geeichter und beleuchtbarer Fahrpreisanzeiger; nur die Fahrzeuge, die ausschließlich Fahrten nach § 14 Abs 1a GelverkG machen, sind ausgenommen (Eingabe). Keine Einwohnerschwelle. -/
@@ -126,12 +129,12 @@ theorem fahrpreisanzeiger_tirol :
       fahrpreisanzeigerTirol false false = false := by
   decide
 
-/-- § 8 Abs 5: mit gestörtem Fahrpreisanzeiger keine Fahrtaufträge übernehmen und keine Standplätze beziehen, im Tarifgebiet. -/
-def auftragUebernehmbarTirol (tarifgebiet fahrpreisanzeigerGestoert : Bool) : Bool :=
-  !(tarifgebiet && fahrpreisanzeigerGestoert)
+/-- § 8 Abs 5: mit gestörtem Fahrpreisanzeiger keine Fahrtaufträge innerhalb des Tarifgebiets übernehmen (`some false`). Sonst sagt Abs 5 nichts (`none`); ein Recht, den Auftrag zu übernehmen, folgt daraus nicht. -/
+def auftragUebernehmbarTirol (tarifgebiet fahrpreisanzeigerGestoert : Bool) : Option Bool :=
+  if tarifgebiet && fahrpreisanzeigerGestoert then some false else none
 
 theorem auftrag_tirol :
-    auftragUebernehmbarTirol true true = false ∧ auftragUebernehmbarTirol false true = true := by
+    auftragUebernehmbarTirol true true = some false ∧ auftragUebernehmbarTirol false true = none := by
   decide
 
 /-- § 9: Wechselgeld, mit dem Geldscheine bis 50 Euro gewechselt werden können. Lesart: herauszugeben ist die Note abzüglich des Fahrpreises, alles in Cent. Außerhalb (Note über 5000 Cent oder Fahrpreis über der Note) schweigt § 9 (`none`). -/
@@ -145,14 +148,15 @@ theorem wechselgeld_tirol_grenze :
 
 /-! ## Beförderungspflicht (§ 10) -/
 
-/-- § 10 Abs 1 und 2: Beförderungspflicht für Fahrten, die in der Standortgemeinde beginnen, außer die Erfüllung wäre rechtswidrig oder dem Lenker aus Gründen der Sicherheit, Hygiene oder Gesundheit nicht zumutbar. -/
-def befoerderungspflichtTirol (ausgangspunktInStandort rechtswidrig unzumutbar : Bool) : Bool :=
-  ausgangspunktInStandort && !rechtswidrig && !unzumutbar
+/-- § 10 Abs 1 und 2: „Innerhalb des Landes Tirol“ besteht Beförderungspflicht für Fahrten, die in der Standortgemeinde beginnen, außer die Erfüllung wäre rechtswidrig oder nicht zumutbar. Führt die Fahrt aus Tirol hinaus (`fahrtInTirol = false`), sagt § 10 nichts (`none`). -/
+def befoerderungspflichtTirol (fahrtInTirol ausgangspunktInStandort rechtswidrig unzumutbar : Bool) : Option Bool :=
+  if fahrtInTirol then some (ausgangspunktInStandort && !rechtswidrig && !unzumutbar) else none
 
 theorem befoerderungspflicht_tirol :
-    befoerderungspflichtTirol true false false = true ∧
-      befoerderungspflichtTirol true false true = false ∧
-      befoerderungspflichtTirol false false false = false := by
+    befoerderungspflichtTirol true true false false = some true ∧
+      befoerderungspflichtTirol true true false true = some false ∧
+      befoerderungspflichtTirol true false false false = some false ∧
+      befoerderungspflichtTirol false true false false = none := by
   decide
 
 /-- § 12 Abs 2: Tiere dürfen nicht auf Sitzplätzen befördert werden. -/
@@ -165,35 +169,47 @@ theorem tier_sitz :
 
 /-! ## Standplatz, Halten und Parken (§ 14, § 15, § 16 Abs 3, § 17) -/
 
-/-- § 14 Abs 1 bis 3: wo Standplätze nach § 96 Abs 4 StVO festgesetzt sind, nur dort auffahren, mit Fahrpreisanzeiger wenn ein Tarif gilt; bei Großveranstaltungen mit mehr als 1 500 erwarteten Besuchern in unmittelbarer Nähe auch außerhalb (`nahDerVeranstaltung`). Ohne festgesetzte Standplätze schweigt § 14 (`none`). -/
-def auffahrenTirol (standplatzFestgesetzt aufStandplatz verbindlicherTarif fahrpreisanzeiger nahDerVeranstaltung : Bool)
+/-- § 14 Abs 1 bis 3, wo Standplätze nach § 96 Abs 4 StVO festgesetzt sind. Außerhalb eines Standplatzes darf nicht aufgefahren werden (`some false`), außer bei einer Großveranstaltung mit mehr als 1 500 erwarteten Besuchern in unmittelbarer Nähe (`some true`, Abs 3). Auf dem Standplatz ohne Fahrpreisanzeiger im Tarifgebiet: `some false` (Abs 2). Sonst auf dem Standplatz sagt § 14 nur, dass er das Auffahren dort nicht ausschließt (`none`). Ohne festgesetzte Standplätze oder bei einer besonderen straßenpolizeilichen Anordnung (Abs 1) entscheidet die Funktion nichts (`none`). -/
+def auffahrenTirol (standplatzFestgesetzt besondereAnordnung aufStandplatz verbindlicherTarif fahrpreisanzeiger nahDerVeranstaltung : Bool)
     (erwarteteBesucher : Nat) : Option Bool :=
-  if standplatzFestgesetzt then
-    some ((aufStandplatz && (!verbindlicherTarif || fahrpreisanzeiger)) || (1500 < erwarteteBesucher && nahDerVeranstaltung))
-  else none
+  if !standplatzFestgesetzt || besondereAnordnung then none
+  else if aufStandplatz then
+    if verbindlicherTarif && !fahrpreisanzeiger then some false else none
+  else some (1500 < erwarteteBesucher && nahDerVeranstaltung)
 
 theorem auffahren_tirol_grenze :
-    auffahrenTirol false false false false false 0 = none ∧
-      auffahrenTirol true false false false false 0 = some false ∧
-      auffahrenTirol true false false false true 1500 = some false ∧
-      auffahrenTirol true false false false true 1501 = some true := by
+    auffahrenTirol false false false false false false 0 = none ∧
+      auffahrenTirol true false false false false false 0 = some false ∧
+      auffahrenTirol true false false false false true 1500 = some false ∧
+      auffahrenTirol true false false false false true 1501 = some true := by
   decide
 
-/-- § 15 Abs 1: nur mit der Zahl an Fahrzeugen, die die Konzession für den Standort bewilligt. -/
-def bereithaltenZulaessig (anzahlAmStandort konzessionsZahl : Nat) : Bool :=
-  anzahlAmStandort ≤ konzessionsZahl
+/-- Die Großveranstaltung hilft auf dem Standplatz nicht über den fehlenden Fahrpreisanzeiger hinweg (Abs 3 erlaubt nur das Auffahren „außerhalb“). -/
+theorem auffahren_tirol_standplatz :
+    auffahrenTirol true false true true false true 2000 = some false ∧
+      auffahrenTirol true false true true true false 0 = none ∧
+      auffahrenTirol true true false false false false 0 = none := by
+  decide
+
+/-- § 15 Abs 1: mehr Fahrzeuge, als die Konzession für den Standort bewilligt, dürfen nicht bereitgehalten werden (`some false`). Die übrigen Bedingungen des § 15 prüft die Funktion nicht; sonst `none`. -/
+def bereithaltenZulaessig (anzahlAmStandort konzessionsZahl : Nat) : Option Bool :=
+  if konzessionsZahl < anzahlAmStandort then some false else none
 
 theorem bereithalten_grenze :
-    bereithaltenZulaessig 3 3 = true ∧ bereithaltenZulaessig 4 3 = false := by
+    bereithaltenZulaessig 3 3 = none ∧ bereithaltenZulaessig 4 3 = some false := by
   decide
 
-/-- § 16 Abs 3: „außer Dienst“ stehende oder besetzte Taxis dürfen auf Standplätzen nicht parken. -/
-def parkenAufStandplatzTirol (ausserDienst besetzt : Bool) : Bool :=
-  !(ausserDienst || besetzt)
+/-- § 16 Abs 3: „außer Dienst“ stehende oder besetzte Taxis dürfen auf Standplätzen nicht parken (`some false`); sonst sagt der Satz nichts (`none`). -/
+def parkenAufStandplatzTirol (ausserDienst besetzt : Bool) : Option Bool :=
+  if ausserDienst || besetzt then some false else none
 
-/-- § 17 Abs 1: Halten oder Parken auf öffentlichen Verkehrsflächen, wenn der Fahrpreisanzeiger eingeschaltet ist, ein Taxi ohne Fahrpreisanzeiger als besetzt gekennzeichnet ist oder es als außer Dienst gekennzeichnet und unbesetzt ist. § 17 Abs 2: eine „außer Dienst“-Kennzeichnung, die die Umgehung bezweckt, ist nicht zulässig; sie zählt hier nicht. Ohne einen dieser Fälle schweigt § 17 (`none`). -/
-def haltenTirol (fahrpreisanzeigerEin besetztOhneFpa ausserDienstUnbesetzt umgehungszweck : Bool) : Option Bool :=
-  let ausserDienstGueltig := ausserDienstUnbesetzt && !umgehungszweck
+theorem parken_tirol :
+    parkenAufStandplatzTirol true false = some false ∧ parkenAufStandplatzTirol false false = none := by
+  decide
+
+/-- § 17 Abs 1: Halten oder Parken auf öffentlichen Verkehrsflächen, wenn der Fahrpreisanzeiger eingeschaltet ist, ein Taxi ohne Fahrpreisanzeiger als besetzt gekennzeichnet ist oder es als außer Dienst gekennzeichnet und unbesetzt ist. § 17 Abs 2: eine „außer Dienst“-Kennzeichnung, die offensichtlich die Umgehung bezweckt, ist nicht zulässig; sie zählt hier nicht. Ohne einen dieser Fälle schweigt § 17 (`none`). -/
+def haltenTirol (fahrpreisanzeigerEin besetztOhneFpa ausserDienstUnbesetzt offensichtlicheUmgehung : Bool) : Option Bool :=
+  let ausserDienstGueltig := ausserDienstUnbesetzt && !offensichtlicheUmgehung
   if fahrpreisanzeigerEin || besetztOhneFpa || ausserDienstGueltig then some true else none
 
 theorem halten_tirol :

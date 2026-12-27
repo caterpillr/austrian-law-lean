@@ -50,14 +50,15 @@ oder Aufbewahrung einer Urne außerhalb eines Friedhofes nach Abs. 7 lit. a oder
 
 Jede Funktion rechnet nur ab dem Inkrafttreten der heutigen Fassung der angewendeten Bestimmung und sagt für frühere Tage
 nichts (`none`): § 3 ab 1. Jänner 2014, § 5, § 13, § 16, § 18 ab 14. August 2009, § 6 und § 12 ab 18. April 2020, § 20 ab
-1. Jänner 2018, § 24 ab 31. Dezember 1969, § 25 ab 11. Mai 2011. `aufbahrungAusserhalb` rechnet wegen § 6 Abs 6 erst ab 18. April 2020. Die Vorfassungen (etwa § 20 in `LVB40005463`, § 6 in
+1. Jänner 2018, § 24 ab 31. Dezember 1969, § 25 ab 11. Mai 2011
+(`verwaltungDarfBestatten` rechnet deshalb auch für die Erdbestattung erst ab diesem Tag). `aufbahrungAusserhalb` rechnet wegen § 6 Abs 6 erst ab 18. April 2020. Die Vorfassungen (etwa § 20 in `LVB40005463`, § 6 in
 `LVB40033023`) sind nicht modelliert. § 1 Abs 4 (Leichen von nur historischer oder anthropologischer Bedeutung,
 Reliquien; § 1 Abs 5 nur in `obduktionZulaessig`) und die Ausnahmen durch Verordnung in außerordentlichen Verhältnissen (§ 4 Abs 1) gehen nicht in die Funktionen ein.
 
 ## Lesarten
 
 * **§ 16 Abs 3:** Die 48 Stunden werden in Minuten gezählt; die 2880. Minute ist noch erlaubt. Die Anhörung wird als vorgenommen
-  oder nicht vorgenommen übergeben; ob der Bürgermeister untersagt, ist nicht geprüft.
+  oder nicht vorgenommen übergeben; ob der Bürgermeister untersagen müsste, prüft das Modell nicht.
 * **§ 24 Abs 2:** „darf nur erteilt werden, wenn“ ist eine notwendige Bedingung: fehlt sie, gibt es keine Genehmigung; ist sie
   erfüllt, bleibt das Ergebnis `offen`.
 * **§ 20 Abs 4:** Sind die Bestimmungen des anderen Bundeslandes nicht eingehalten, gilt Satz 1 (Genehmigung der
@@ -75,15 +76,20 @@ Reliquien; § 1 Abs 5 nur in `obduktionZulaessig`) und die Ausnahmen durch Veror
 **VwGH 18. 3. 2003, 2001/11/0286** (ECLI:AT:VWGH:2003:2001110286.X01), zur Fassung LGBl. Nr. 41/1996: § 12 Abs 2 sieht
 für Leichenöffnungen »kein Bewilligungsverfahren« vor, sondern macht die Zulässigkeit von der Zustimmung abhängig. Das Modell
 liefert darum keine Bewilligung, sondern nur die Zulässigkeit. Abfragen am 27. 12. 2026 (Norm ‚LeichenbestattungsG Vlbg‘ bei
-Vwgh, Lvwg, Vfgh und Justiz): keine weiteren Rechtssätze zu den hier modellierten Bestimmungen.
+Vwgh, Lvwg, Vfgh und Justiz): außerdem zum selben Erkenntnis die Rechtssätze X02 und X03 zu § 3, ebenfalls
+zur Fassung LGBl. Nr. 41/1996 und zur Enterdigung: Die aus § 3 Abs 2 folgenden Rechte hat nach § 3 Abs 6 letzter Satz nur,
+wer seiner Pflicht nach § 3 Abs 1 nachgekommen ist (X02: eine Witwe ohne solche Veranlassungen darf gleichwohl die
+Enterdigung beantragen). `ueberlassung` hat dafür keine Eingabe: Vorausgesetzt ist, dass die handelnden Angehörigen nach
+§ 3 Abs 6 letzter Satz berechtigt sind.
 
 ## Nicht modelliert
 
-* § 1 Abs 4 und 6, § 6 Abs 3 bis 5 und 7, § 2 (Verhalten gegenüber Leichen: Wertungen), § 3 Abs 5 (in `gemeindeZustaendig`), § 4 (Notstand; die
+* § 1 Abs 4 und 6, § 6 Abs 3 bis 5 und 7, § 2 (Verhalten gegenüber Leichen: Wertungen), § 4 (Notstand; die
   Entschädigungsfristen in `VbgBestG/Anlagen.lean`), § 5 Abs 4 und 5, §§ 7 bis 11
   (Totenbeschau; die Frist in `VbgBestG/Fristen.lean`), § 13 Abs 2, 4 und 5 (Anzeige, Niederschrift), § 14 (sinngemäße
-  Geltung für sonstige Eingriffe: Eingabe des Aufrufers), §§ 15, 17, 19, 21 (Beförderung nur im Ganzen, Verordnungen),
-  § 20 Abs 5 und 7 (Mittelberg, Leichenpass), § 22 Abs 2 und 3, § 23, § 25 Abs 1 bis 5 und 7 (Urne außerhalb eines
+  Geltung für sonstige Eingriffe: Eingabe des Aufrufers), § 19 (Beförderung: Gesundheit und Pietät, Fahrzeuge),
+  §§ 15, 21 (Verordnungen), § 17 (aufgehoben),
+  § 20 Abs 5 und 7 (Mittelberg, Leichenpass), § 22 Abs 2 und 3, § 23, § 25 Abs 1, 4, 5 und 7 (Urne außerhalb eines
   Friedhofs in `VbgBestG/Bestimmung.lean`).
 -/
 
@@ -208,15 +214,19 @@ structure Obduktionslage where
   schein : Bool
   obduzent : Obduzent
 
-/-- §§ 1 Abs 5, 12 Abs 2 und 3, 13 Abs 1 und 3: Ist die Leichenöffnung zulässig? -/
+/-- §§ 1 Abs 5, 12 Abs 2 und 3, 13 Abs 1 und 3: Ist die Leichenöffnung zulässig? Bei überlassenen Leichen gilt § 13 Abs 3
+nicht (§ 1 Abs 5); ob damit auch eine Person ohne ärztliche Ausbildung öffnen darf, sagt kein Satz (`offen`). -/
 def obduktionZulaessig (stichtag : Datum) (l : Obduktionslage) : Option Wertung :=
   ab inKraft2020 stichtag <|
     let grundlage : Wertung :=
       if l.anordnung != .keine || l.zustimmung || l.ueberlassen then .ja
       else if l.krankenanstalt then l.interesse
       else .nein
+    let arzt : Wertung :=
+      if l.ueberlassen then (if l.obduzent == .keinArzt then .offen else .ja)
+      else Wertung.ofBool (obduzentZulaessig l.anordnung l.obduzent)
     Wertung.und grundlage
-      (Wertung.ofBool (l.totenbeschau && (l.anordnung != .keine || l.schein) && (l.ueberlassen || obduzentZulaessig l.anordnung l.obduzent)))
+      (Wertung.und (Wertung.ofBool (l.totenbeschau && (l.anordnung != .keine || l.schein))) arzt)
 
 /-! ## §§ 16 und 18 Aufbahrung und Sarg -/
 
@@ -395,7 +405,7 @@ theorem obduktion_faelle :
       { l with anordnung := .keine, krankenanstalt := true, interesse := .ja, schein := true } = some .ja ∧
     obduktionZulaessig ⟨2026, 1, 1⟩ { l with obduzent := .keinArzt, anordnung := .staatsanwaltschaft } = some .nein ∧
     obduktionZulaessig ⟨2026, 1, 1⟩ { l with anordnung := .keine, ueberlassen := true, schein := true, obduzent := .keinArzt } =
-      some .ja := by
+      some .offen := by
   decide
 
 /-- Aufbahrung: bis einschließlich der 48. Stunde nach Anhörung; vor der Totenbeschau nicht ohne Zustimmung, nach

@@ -48,8 +48,8 @@ Bundesabgabenordnung für Gemeindeabgaben gilt, § 323a Abs 1 Z 1 BAO), §§ 42 
 * **Fälligkeit (§ 50 Abs 1):** Ein Monat nach Zustellung, gerechnet wie § 108 Abs 2 und 3 BAO, weil die Gebühren Abgaben
   sind (§ 42 Abs 1): am selben Tag des Folgemonats, auf Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember rückt
   das Ende weiter. Die Bundesabgabenordnung regelt die Frist, das Gesetz nennt sie nicht ausdrücklich.
-* **§ 39 Abs 1:** Der Antrag muss von der berechtigten Person kommen. Sind mehrere berechtigt, müssen nach dem VwGH alle
-  zustimmen (unten). Die Voraussetzung (weiterhin für eine Person, die bestattet werden darf) ist notwendig und zusammen mit
+* **§ 39 Abs 1:** Der Antrag muss von der berechtigten Person kommen. Sind mehrere berechtigt, braucht es nach dem VwGH die
+  Anträge aller (unten). Die Voraussetzung (weiterhin für eine Person, die bestattet werden darf) ist notwendig und zusammen mit
   dem Antrag auch hinreichend („ist … zuzuweisen“).
 * **§ 40 Abs 3:** „kann“ entzogen werden: liegen Vernachlässigung, Androhung und verstrichene Frist vor, ist das Ergebnis
   `offen` (Ermessen), sonst `nein`.
@@ -79,10 +79,10 @@ diesen Bestimmungen.
 
 * § 38 Abs 2 und 4 (Recht zur Ausgestaltung, gemeinsamer Bevollmächtigter), § 43 (beispielhafte Aufzählung), § 44 (Abstufung nach
   Grabarten ohne Zahl), § 45 (`VbgBestG/Grab.lean`), die Höhe der Gebühren (Verordnung der Gemeindevertretung),
-  die Verjährung und Einhebung nach der BAO.
+  die Verjährung und Einhebung nach der BAO, § 51.
 -/
 
--- Modultabelle: §§ 38 Abs 1, 39 Abs 1, 40 Abs 1 und 3, 41, 42, 46 bis 51 Vorarlberger Bestattungsgesetz (Gebühren, Benützungsrecht) | `uebertragung_faelle`, `faellig_faelle`, `privatEntgelt_nie`
+-- Modultabelle: §§ 38 Abs 1, 39 Abs 1, 40 Abs 1 und 3, 41, 42, 46 bis 50 Vorarlberger Bestattungsgesetz (Gebühren, Benützungsrecht) | `uebertragung_faelle`, `faellig_faelle`, `privatEntgelt_nie`
 
 namespace AustrianLawLean.VbgBestG.Gebuehren
 
@@ -117,7 +117,8 @@ inductive Erloeschensgrund where
   | auflassung
   deriving DecidableEq, Repr
 
-/-- § 40 Abs 1: Erlischt das Recht? Ein Verzicht nur schriftlich. -/
+/-- § 40 Abs 1: Erlischt das Recht? Ein Verzicht nur schriftlich. Zum Zeitablauf: Endet das Recht vor Ablauf der
+    Mindestruhezeit, ist es bis dahin zu verlängern (§ 38 Abs 5, siehe `Grab.aufrechtBis`). -/
 def erlischt (stichtag : Datum) (g : Erloeschensgrund) : Option Bool :=
   ab inKraft stichtag
     (match g with

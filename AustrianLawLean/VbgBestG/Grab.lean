@@ -78,7 +78,7 @@ Vfgh und Justiz nach dem Gesetzesnamen (keine Rechtssätze) sowie nach ‚Enterd
 * §§ 1 bis 25 stehen in `VbgBestG/Leiche.lean`, `VbgBestG/Fristen.lean` und `VbgBestG/Bestimmung.lean`, die §§ 27 bis 37
   und 52 bis 62 in `VbgBestG/Anlagen.lean`, die §§ 38 Abs 1, 39 Abs 1, 40 Abs 1 und 3, 41, 42 und 46 bis 51 in
   `VbgBestG/Gebuehren.lean`; was dort fehlt, steht in deren Abschnitt ‚Nicht modelliert‘.
-* § 66 Abs 1 und 4 bis 8, §§ 63 und 64.
+* § 66 Abs 1 und 4 bis 6, §§ 63 und 64.
 -/
 
 -- Modultabelle: §§ 26, 35, 38, 39, 40, 45, 66 Vorarlberger Bestattungsgesetz | `genehmigung_gebunden`, `altrecht_erloschen`, `auflassung_faelle`

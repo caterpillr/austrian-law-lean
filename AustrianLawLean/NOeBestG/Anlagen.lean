@@ -34,7 +34,7 @@ besteht und der Betreiber dieser Einrichtung die im ersten Satz normierte Verpfl
 §§ 20, 20a, 22, 22a, 23, 24 und 25 gelten in der verwendeten Fassung seit 7. Juli 2015, § 21 seit 1. Februar 2018. Für Tage davor
 sagen die Funktionen nichts (`none`). Vor dem 7. Juli 2015 kannte § 20 Naturbestattungsanlagen und Krematorien nicht in dieser
 Form, und § 22a gab es nicht. Nach § 44 Abs 1 bleiben die bei Inkrafttreten des Gesetzes bestehenden Betriebsrechte und
-Bewilligungen aufrecht; `bewilligungZuErteilen` sagt nichts über solche alten Rechte.
+Bewilligungen aufrecht; `bewilligungZuErteilen` und `betreiberZulaessig` sagen nichts über solche alten Rechte.
 
 ## Lesarten
 
@@ -46,7 +46,8 @@ Bewilligungen aufrecht; `bewilligungZuErteilen` sagt nichts über solche alten R
 ## Rechtsprechung
 
 * **Verfügungsrecht** (LVwG Niederösterreich, 17. 5. 2021, LVwG-AV-1194/001-2020, ECLI:AT:LVWGNI:2021:LVwG.AV.1194.001.2020):
-  Ein nur befristet eingeräumtes Recht genügt nicht, denn das Gesetz verlangt es auf Dauer.
+  Ein nur befristet eingeräumtes Recht genügt nicht, denn das Gesetz verlangt es auf Dauer (in der Begründung der Behebung
+  eines Zurückweisungsbescheids).
 * **Nachweis fehlt** (LVwG Niederösterreich, 11. 4. 2022, LVwG-AV-169/001-2022, ECLI:AT:LVWGNI:2022:LVwG.AV.169.001.2022):
   Ein fehlender Nachweis nach § 21 Abs 5 Z 4 ist ein Formgebrechen nach § 13 Abs 3 AVG und damit zur Verbesserung aufzutragen.
 * **Naturbestattungsanlage ohne Bewilligung** (VwGH 23. 9. 2026, Ro 2023/11/0017, ECLI:AT:VWGH:2026:RO2023110017.J00, Rz 48
@@ -121,7 +122,7 @@ def grundrechtGenuegt (a : Anlage) : Grundrecht → Bool
   | .keines => false
 
 /-- § 21 Abs 2 und 4: Ist die Bewilligung zu erteilen? `sanitaer`: entspricht den sanitätspolizeilichen Erfordernissen;
-`grabstellen` zählt bei privaten Begräbnisstätten. Feststehende Mängel gehen der offenen Wertung vor. -/
+`grabstellen` zählt bei privaten Begräbnisstätten. Wer betreiben darf (§§ 20, 20a: `betreiberZulaessig`), ist hier vorausgesetzt. Feststehende Mängel gehen der offenen Wertung vor. -/
 def bewilligungZuErteilen (stichtag : Datum) (a : Anlage) (r : Grundrecht) (grabstellen : Nat) (sanitaer : Wertung) :
     Option Wertung :=
   seit fassung21 stichtag <|

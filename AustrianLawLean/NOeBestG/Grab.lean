@@ -88,7 +88,7 @@ nicht modelliert. § 30 gilt seit 1. Jänner 2015. § 44 Abs 2 führt die Rechte
 * § 33 Abs 3 AVG (Tage des Postlaufs): `eingang` ist der Tag, der nach dem AVG zählt.
 * §§ 1 bis 10 (`NOeBestG.Totenbeschau`), §§ 13 bis 18 (`NOeBestG.Ueberfuehrung`), § 12 und § 17 Abs 2 (`NOeBestG.Bestimmung`).
 * § 11 Abs 1, 2 und 4 (Bestattungsfristen in `NOeBestG/Fristen.lean`; Rangfolge hier nur für den Eintritt).
-* § 19 Abs 5 und 7 (Auflagen, Bestattungsunternehmen), § 27 Abs 2 bis 4 (Mitbenützung). §§ 20 bis 25 stehen in
+* § 19 Abs 5 (Auflagen), § 27 Abs 2 bis 4 (Mitbenützung). §§ 20 bis 25 stehen in
   `NOeBestG.Anlagen`, § 26, § 29 Abs 3 bis 5, §§ 31 und 32 und § 33 Abs 3 und 4 in `NOeBestG.Grabstellen`, §§ 34 bis 39 in
   `NOeBestG.Gebuehren`.
 -/

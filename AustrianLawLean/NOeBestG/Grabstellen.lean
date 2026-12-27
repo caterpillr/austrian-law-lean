@@ -129,8 +129,8 @@ inductive Denkmal where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 29 Abs 4. `entfernt`: Tag der Entfernung (`none`: nicht entfernt); `uebertragen`: nachweisliche Eigentumsübertragung an eine
-neue berechtigte Person der Grabstelle. `none` vor dem 7. Juli 2015 oder bei Entfernung vor der Kundmachung. -/
+/-- § 29 Abs 4. `entfernt`: Tag der Entfernung (`none`: nicht entfernt); `uebertragen`: innerhalb der Frist des Abs 3 nachweislich an eine
+neue berechtigte Person der Grabstelle übertragen. `none` vor dem 7. Juli 2015 oder bei Entfernung vor der Kundmachung. -/
 def denkmalEigentum (kundmachung : Datum) (entfernt : Option Datum) (uebertragen : Bool) : Option Denkmal :=
   if (entfernt.any (fun t => Datum.lt t kundmachung)) then none
   else seit fassungJuli2015 kundmachung <|
@@ -156,7 +156,9 @@ def umbettungZulaessig (kundmachung tag : Datum) : Option Wertung :=
 
 /-- Ergebnis für eine weitere Leiche in der Grabstelle. -/
 inductive Belegung where
-  | zulaessig
+  /-- Der Höchstbelag steht nicht entgegen (§ 31 Abs 2). Anspruch oder Gestattung (§ 27 Abs 3, bei mehreren Berechtigten
+  Zustimmung aller) und die Anzeige der Bestattung (§ 31 Abs 1) sind damit nicht geprüft. -/
+  | hoechstbelagNichtEntgegen
   /-- § 31 Abs 3: Die Gemeinde hat eine freie Grabstelle anzubieten. -/
   | freieGrabstelleAnbieten
   | offen
@@ -166,9 +168,9 @@ inductive Belegung where
 Leichenresten möglich (nach Ablauf der Mindestruhefrist, § 27 Abs 4). Für Urnen regelt der Absatz nichts. -/
 def belegung (stichtag : Datum) (belegt hoechst : Nat) (zusammenlegung : Wertung) : Option Belegung :=
   seit fassung2015 stichtag <|
-    if belegt < hoechst then .zulaessig
+    if belegt < hoechst then .hoechstbelagNichtEntgegen
     else match zusammenlegung with
-      | .ja => .zulaessig
+      | .ja => .hoechstbelagNichtEntgegen
       | .nein => .freieGrabstelleAnbieten
       | .offen => .offen
 
@@ -260,8 +262,8 @@ theorem zuweisung_faelle :
 
 /-- § 31: Höchstbelag, Zusammenlegung, freie Grabstelle. -/
 theorem belegung_faelle :
-    belegung ⟨2026, 3, 1⟩ 1 2 .nein = some .zulaessig ∧ belegung ⟨2026, 3, 1⟩ 2 2 .nein = some .freieGrabstelleAnbieten ∧
-    belegung ⟨2026, 3, 1⟩ 2 2 .ja = some .zulaessig ∧ belegung ⟨2026, 3, 1⟩ 2 2 .offen = some .offen ∧
+    belegung ⟨2026, 3, 1⟩ 1 2 .nein = some .hoechstbelagNichtEntgegen ∧ belegung ⟨2026, 3, 1⟩ 2 2 .nein = some .freieGrabstelleAnbieten ∧
+    belegung ⟨2026, 3, 1⟩ 2 2 .ja = some .hoechstbelagNichtEntgegen ∧ belegung ⟨2026, 3, 1⟩ 2 2 .offen = some .offen ∧
     belegung ⟨2026, 3, 1⟩ 3 2 .nein = some .freieGrabstelleAnbieten ∧ belegung ⟨2014, 12, 31⟩ 0 2 .ja = none := by decide
 
 /-- § 32 Abs 2: Jeder der drei Gründe genügt. Vier Wochen nach dem 2. März 2026 ist der 30. März. -/

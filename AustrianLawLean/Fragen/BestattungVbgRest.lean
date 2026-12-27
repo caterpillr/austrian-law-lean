@@ -17,7 +17,8 @@ open AustrianLawLean.VbgBestG
 Tag zu Hause aufbahren, um Abschied zu nehmen?
 **Antwort:** Ja, wenn die Totenbeschau schon stattgefunden hat oder der Totenbeschauer zustimmt und der Bürgermeister die
 Aufbahrung nicht untersagt hat, aber nur bis höchstens 48 Stunden nach dem Tod. Während der Bestattungsfeier gilt die
-Stundengrenze nicht. -/
+Stundengrenze nicht. Außerdem darf die Aufbahrung weder die Gesundheit gefährden noch die Pietät verletzen (§ 16
+Abs 1; bei ansteckender Krankheit ordnet der Bürgermeister Maßnahmen an). -/
 theorem frage_vbg_aufbahrung_zuhause :
     Leiche.aufbahrungAusserhalb ⟨2026, 12, 1⟩ false true true false (47 * 60) = some .nichtGehindert ∧
     Leiche.aufbahrungAusserhalb ⟨2026, 12, 1⟩ false true true false (49 * 60) = some .unzulaessig := by decide
@@ -58,7 +59,7 @@ theorem frage_vbg_enteignung_kosten :
 /-- **Frage:** Die Gemeinde in Vorarlberg schickt Ihnen für die Aufbahrungshalle eine gewöhnliche Rechnung statt eines
 Bescheids. Darf sie das?
 **Antwort:** Nein. Die Aufbahrungsgebühr ist mit Bescheid vorzuschreiben; ein privatrechtliches Entgelt anstelle der Gebühr
-ist nicht erlaubt (§ 42 Abs 3; ebenso der VwGH 2006/15/0220 in einer Entscheidung zur Umsatzsteuer). -/
+ist nicht erlaubt (§ 50 Abs 1 und § 42 Abs 3; ebenso der VwGH 2006/15/0220 in einer Entscheidung zur Umsatzsteuer). -/
 theorem frage_vbg_rechnung_aufbahrung :
     Gebuehren.privatrechtlichesEntgeltZulaessig ⟨2026, 12, 1⟩ true = some .nein :=
   Gebuehren.privatEntgelt_nie _ (by decide)

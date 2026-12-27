@@ -77,7 +77,7 @@ diesem Gesetz; die Justiz-Entscheidungstexte sind nicht vollständig gelesen.
 * Totenbeschau und Obduktion (§§ 1 bis 16) stehen in `BgldLBG.Totenbeschau`; Aufbahrung, Bestattungspflicht, Urne,
   Überführung und Versargung (§§ 17 bis 26) in `BgldLBG.Ueberfuehrung`, die Frist in `BgldLBG.Fristen`.
 * §§ 30, 31, 33 und 34 stehen in `BgldLBG.Anlagen`.
-* § 28, § 31 Abs 1 und 4 bis 5, § 32.
+* § 28, § 31 Abs 1 und 4 bis 5, § 32 Abs 1 und 3.
 * § 36 (Übertragung), § 38 Abs 3 (erhaltungswürdige Grabstellen), §§ 39, 40 (Entgelte), § 43 Abs 1, 3 und 4.
 -/
 

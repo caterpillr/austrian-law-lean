@@ -45,6 +45,7 @@ Tirol, eine zu § 33 Bgld. LBwG, siehe `BgldLBG.Anlagen`); nach Norm bei Vwgh un
 * § 20 Abs 1 und 2 (Bestattungsarten: `BgldLBG.Grab`), Abs 4 (Bestätigung der Übernahme).
 * § 22 Abs 3 Sätze 3 und 4, Abs 4 (Vermerk, Verzeichnis), § 23 Abs 1 und 2 (Beisetzung außerhalb: `BgldLBG.Aussen`),
   § 24 Abs 2 Satz 2 und 3, Abs 3 Satz 3, § 25 Abs 5 (Auflagen der Gemeinde), § 29 (Ausnahmen der Bezirksverwaltungsbehörde für die Kriegsgräberfürsorge): Die Antworten zu §§ 24 bis 26 gelten ohne sie.
+* § 28, insbesondere Abs 2 (Gebeinekiste für Skelettreste abweichend von § 25 Abs 1).
 * Was ‚ausreichende Festigkeit‘, ‚dicht schließend‘ und ‚geeignet‘ heißt: Eingaben. § 25 Abs 2 Sätze 2 und 3 (Ausstattung,
   Hygienematerial).
 -/
@@ -92,7 +93,7 @@ inductive Gegenstand where
   | fehlgeburt
   deriving DecidableEq, Repr
 
-/-- § 19 Abs 1 und 3: `pflicht` muss, `aufWunsch` darf auf Wunsch der Eltern, `nein` nennt der Text keine Pflicht. -/
+/-- § 19 Abs 1 und 3: `pflicht` muss, `aufWunsch` darf auf Wunsch der Eltern, `keine`: Der Text nennt keine Pflicht. -/
 inductive Bestattungsrecht where
   | pflicht
   | aufWunsch
@@ -160,8 +161,9 @@ def einaescherungZulaessig (stichtag : Datum) (genehmigteAnlage befundVorher : B
     Option Wertung :=
   abInKraft stichtag (if genehmigteAnlage && befundVorher then fristenGewahrt else .nein)
 
-/-- § 22 Abs 3 Satz 2: Wer darf Implantate entnehmen? -/
-def implantatEntnahmeZulaessig (stichtag : Datum) (arzt thanatopraktikerBefaehigt : Bool) : Option Bool :=
+/-- § 22 Abs 3 Satz 2: Wer darf Implantate entnehmen? Nur die Person; der Anlass (Satz 1: Sicherheitsgründe) und das Verhältnis
+zu § 14 (operative Eingriffe) sind nicht geprüft. -/
+def implantatEntnahmeBerechtigtePerson (stichtag : Datum) (arzt thanatopraktikerBefaehigt : Bool) : Option Bool :=
   abInKraft stichtag (arzt || thanatopraktikerBefaehigt)
 
 /-- § 23 Abs 3 und 4: Genügt die Urne? `imErdreich`: direkt im Erdreich beigesetzt. -/
@@ -169,15 +171,23 @@ def urneZulaessig (stichtag : Datum) (imErdreich biologischAbbaubar luftUndWasse
     Option Bool :=
   abInKraft stichtag (gekennzeichnetMitNummer && (if imErdreich then biologischAbbaubar else luftUndWasserdicht))
 
-/-- § 23 Abs 5: Darf die Asche mehrerer Leichen vermischt werden? -/
+/-- § 23 Abs 5: Darf die Asche mehrerer Leichen vermischt werden? `sammelbestattung`: die Sammelbestattung nach § 20 Abs 5
+(Tot- und Fehlgeburten), nicht das Sammelgrab für Urnen (§ 38 Abs 4). -/
 def vermischenZulaessig (stichtag : Datum) (sammelbestattung totOderNeugeborenMitMutter : Bool) : Option Bool :=
   abInKraft stichtag (sammelbestattung || totOderNeugeborenMitMutter)
 
 /-! ## §§ 24 bis 26: Überführung, Sarg, Transportmittel -/
 
-/-- § 24 Abs 1: Darf überführt werden? -/
-def ueberfuehrungZulaessig (stichtag : Datum) (bestattungsunternehmen befundLiegtVor : Bool) : Option Bool :=
-  abInKraft stichtag (bestattungsunternehmen && befundLiegtVor)
+/-- § 24 Abs 1: Darf überführt werden? `zurBehoerdlichenObduktion`: Überführung in den Obduktionsraum zur behördlich
+angeordneten Obduktion. Der Befund darf dann erst nach der Freigabe ausgestellt werden (§ 8 Abs 2), und § 12 Abs 2 und § 24
+Abs 4 setzen diese Überführung voraus, während § 24 Abs 1 Satz 3 sie ohne Befund verbietet: ohne Befund `offen`. Der
+Abtransport zur Totenbeschau nach § 5 Abs 2 ist nicht Gegenstand dieser Funktion. -/
+def ueberfuehrungZulaessig (stichtag : Datum) (bestattungsunternehmen befundLiegtVor zurBehoerdlichenObduktion : Bool) :
+    Option Wertung :=
+  abInKraft stichtag <|
+    if !bestattungsunternehmen then .nein
+    else if befundLiegtVor then .ja
+    else if zurBehoerdlichenObduktion then .offen else .nein
 
 /-- Zweck eines Leichentransports. -/
 inductive Zweck where
@@ -230,14 +240,16 @@ def transportZulaessig (stichtag : Datum) (zugelassenesFahrzeug versargt abholun
 
 /-! ## Sätze -/
 
-/-- § 24 Abs 1: Ohne Totenbeschaubefund darf nicht überführt werden. -/
+/-- § 24 Abs 1: Ohne Totenbeschaubefund darf nicht überführt werden (außer der offenen Lage bei der behördlich angeordneten
+Obduktion). -/
 theorem keine_ueberfuehrung_vor_befund (stichtag : Datum) (h : Datum.le inKraft stichtag = true) (b : Bool) :
-    ueberfuehrungZulaessig stichtag b false = some false := by
-  simp [ueberfuehrungZulaessig, abInKraft, h]
+    ueberfuehrungZulaessig stichtag b false false = some .nein := by
+  cases b <;> simp [ueberfuehrungZulaessig, abInKraft, h]
 
-example : ueberfuehrungZulaessig ⟨2026, 1, 1⟩ true false = some false := keine_ueberfuehrung_vor_befund _ (by decide) _
+example : ueberfuehrungZulaessig ⟨2026, 1, 1⟩ true false false = some .nein := keine_ueberfuehrung_vor_befund _ (by decide) _
 
-/-- § 25 Abs 3: In der Gruft entscheidet allein der Metallsarg mit verlötbarem Innensarg. -/
+/-- § 25 Abs 3: In der Gruft entscheidet, wenn Festigkeit und Gefahrlosigkeit nach Abs 1 gegeben sind, allein der Metallsarg
+mit verlötbarem Innensarg. -/
 theorem gruft_nur_metall (stichtag : Datum) (h : Datum.le inKraft stichtag = true) (holz m dicht b z : Bool) :
     sargZulaessig stichtag .gruft true holz m dicht b z = some m := by
   simp [sargZulaessig, abInKraft, h]
@@ -308,19 +320,21 @@ theorem bestattung_orte_bgld :
     einaescherungZulaessig ⟨2026, 1, 1⟩ true true .ja = some .ja ∧ einaescherungZulaessig ⟨2026, 1, 1⟩ true true .offen = some .offen ∧
     einaescherungZulaessig ⟨2026, 1, 1⟩ false true .ja = some .nein ∧
     einaescherungZulaessig ⟨2026, 1, 1⟩ true false .ja = some .nein ∧
-    implantatEntnahmeZulaessig ⟨2026, 1, 1⟩ false true = some true ∧
-    implantatEntnahmeZulaessig ⟨2026, 1, 1⟩ false false = some false ∧
+    implantatEntnahmeBerechtigtePerson ⟨2026, 1, 1⟩ false true = some true ∧
+    implantatEntnahmeBerechtigtePerson ⟨2026, 1, 1⟩ false false = some false ∧
     urneZulaessig ⟨2026, 1, 1⟩ true true false true = some true ∧ urneZulaessig ⟨2026, 1, 1⟩ true false true true = some false ∧
     urneZulaessig ⟨2026, 1, 1⟩ false false true true = some true ∧
     urneZulaessig ⟨2026, 1, 1⟩ false true false true = some false ∧
     urneZulaessig ⟨2026, 1, 1⟩ true true true false = some false := by decide
 
 theorem transport_faelle_bgld :
-    ueberfuehrungZulaessig ⟨2026, 1, 1⟩ true true = some true ∧ ueberfuehrungZulaessig ⟨2026, 1, 1⟩ false true = some false ∧
+    ueberfuehrungZulaessig ⟨2026, 1, 1⟩ true true false = some .ja ∧
+    ueberfuehrungZulaessig ⟨2026, 1, 1⟩ false true false = some .nein ∧
+    ueberfuehrungZulaessig ⟨2026, 1, 1⟩ true false true = some .offen ∧
     anzeigeNoetig ⟨2026, 1, 1⟩ .bestattung = some true ∧ anzeigeNoetig ⟨2026, 1, 1⟩ .wissenschaft = some false ∧
     anzeigeNoetig ⟨2026, 1, 1⟩ .behoerdlicheObduktion = some false ∧ anzeigeNoetig ⟨2026, 1, 1⟩ .thanatopraxie = some false ∧
     anzeigeNoetig ⟨2026, 1, 1⟩ .einbalsamierung = some false ∧
     leichenpassNoetig ⟨2026, 1, 1⟩ true = some true ∧ leichenpassNoetig ⟨2026, 1, 1⟩ false = some false ∧
-    ueberfuehrungZulaessig ⟨2018, 12, 31⟩ true true = none := by decide
+    ueberfuehrungZulaessig ⟨2018, 12, 31⟩ true true false = none := by decide
 
 end AustrianLawLean.BgldLBG.Ueberfuehrung

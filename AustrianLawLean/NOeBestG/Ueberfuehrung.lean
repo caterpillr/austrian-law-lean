@@ -118,7 +118,7 @@ def erdbestattungOrtZulaessig (stichtag : Datum) (o : Erdort) : Option Bool :=
     | .sonst => false
 
 /-- § 15 Abs 3: Die Beisetzung in einer privaten Begräbnisstätte ist der Gemeinde im Vorhinein anzuzeigen; diese untersagt, wenn
-der Zustand nicht dem Bewilligungsbescheid entspricht. `true`: zu untersagen. -/
+der Zustand nicht dem Bewilligungsbescheid entspricht. `ja`: zu untersagen. -/
 def privatUntersagen (stichtag : Datum) (entsprichtBescheid : Wertung) : Option Wertung :=
   seit fassung2015 stichtag (Wertung.nicht entsprichtBescheid)
 

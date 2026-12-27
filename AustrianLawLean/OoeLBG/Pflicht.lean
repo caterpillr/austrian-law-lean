@@ -38,7 +38,8 @@ Tirol, eine zu § 33 Bgld. LBwG, siehe `BgldLBG.Anlagen`); nach Norm bei Vwgh un
 
 ## Nicht modelliert
 
-* § 15 Abs 1 Satz 1 und 2 (Fristen: `OoeLBG.Fristen`), Satz 5 (Auflagen der Bewilligung), Abs 4 (Rangfolge der Angehörigen:
+* § 15 Abs 1 Satz 1 und 2 (Fristen: `OoeLBG.Fristen`), Satz 5 (Inhalt der Auflagen der Bewilligung), Abs 2 Satz 3 (Verständigung des anatomischen Instituts), Abs 6 (Bestattungspflicht
+  für Tot- und Fehlgeburten, Leichen- und Körperteile; Übergabe an das Bestattungsunternehmen), Abs 4 (Rangfolge der Angehörigen:
   `OoeLBG.Grab.festlegungsberechtigt`).
 * § 16 Abs 2 Satz 3 (Bedingungen und Auflagen für religiöse Aufbahrungen).
 * Ob Pietät verletzt wird und ob sanitätspolizeiliche oder sonstige ernste Bedenken bestehen: Wertungen.
@@ -53,10 +54,11 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.OoeLBG.Grab (ab inKraft)
 
-/-- § 15 Abs 1 Satz 3 und 4: Ist die Bewilligung einer späteren Bestattung zu erteilen? Erteilt wird, wenn weder
-sanitätspolizeiliche Bedenken bestehen noch die Pietät verletzt wird. -/
+/-- § 15 Abs 1 Satz 3 bis 5: Ist die Bewilligung einer späteren Bestattung zu erteilen? Sie ist zu erteilen, wenn weder
+sanitätspolizeiliche Bedenken bestehen noch die Pietät verletzt wird (Satz 4, `ja`). Sonst ist das Ergebnis `offen`: Satz 5
+verlangt die Bewilligung mit Auflagen, soweit Gefahren und Pietätsverletzungen so vermieden werden. -/
 def spaeteBestattungZuBewilligen (stichtag : Datum) (bedenken pietaetVerletzt : Wertung) : Option Wertung :=
-  ab inKraft stichtag (Wertung.und (Wertung.nicht bedenken) (Wertung.nicht pietaetVerletzt))
+  ab inKraft stichtag (if bedenken == .nein && pietaetVerletzt == .nein then .ja else .offen)
 
 /-- Wer für die Bestattung Sorge trägt (§ 15 Abs 2). -/
 inductive Sorge where
@@ -117,40 +119,42 @@ inductive Ort where
   | sonst
   deriving DecidableEq, Repr
 
-/-- § 16 Abs 1 und 2. `stunden`: seit dem Tod; `zugestimmt`: Zustimmung der Totenbeschauerin oder des Totenbeschauers oder,
-nach Versagung, Entscheidung des Bürgermeisters auf Antrag, dass keine Bedenken entgegenstehen; `bedenken`: sanitätspolizeiliche
-oder sonstige ernste Bedenken; `kirchlich`: Aufbahrung in der Weise, die eine anerkannte Kirche oder Religionsgesellschaft für
-bestimmte Angehörige vorschreibt (Abs 2; die Anzeige nach `anzeigeNoetig` kommt dazu); `beschauErfolgt`: Vor der
-Totenbeschau verlangt § 5 Abs 2 die Zustimmung, § 16 Abs 1 Satz 5 nennt die 24 Stunden ohne Vorbehalt: `offen`. -/
+/-- § 16 Abs 1 und 2 mit § 5 Abs 2. `stunden`: seit dem Tod; `zugestimmt`: Zustimmung der Totenbeschauerin oder des
+Totenbeschauers (vor der Totenbeschau auch der Ärztin oder des Arztes nach § 5 Abs 1 Z 2) oder, nach Versagung, Entscheidung
+des Bürgermeisters auf Antrag, dass keine Bedenken entgegenstehen; `bedenken`: sanitätspolizeiliche oder sonstige ernste
+Bedenken; `kirchlich`: Aufbahrung in der Weise, die eine anerkannte Kirche oder Religionsgesellschaft für bestimmte Angehörige
+vorschreibt (Abs 2; die Anzeige nach `anzeigeNoetig` kommt dazu). Im Sterbehaus ist die Aufbahrung bis 24 Stunden nach dem Tod
+ohne Zustimmung zulässig (Abs 1 Satz 5). Vor der Totenbeschau verlangt § 5 Abs 2 für jede Aufbahrung eine Zustimmung; ob Satz 5
+das für die ersten 24 Stunden im Sterbehaus durchbricht, ist `offen`. -/
 def aufbahrungZulaessig (stichtag : Datum) (ort : Ort) (stunden : Nat) (beschauErfolgt zugestimmt kirchlich : Bool)
     (bedenken : Wertung) : Option Wertung :=
   ab inKraft stichtag <|
-    if kirchlich then .ja
+    if ort == .sterbehaus && decide (stunden ≤ 24) then (if beschauErfolgt || zugestimmt then .ja else .offen)
+    else if !beschauErfolgt && !zugestimmt then .nein
+    else if kirchlich then .ja
     else match ort with
     | .leichenhalle => .ja
-    | .sterbehaus =>
-      if zugestimmt then Wertung.nicht bedenken
-      else if stunden ≤ 24 then (if beschauErfolgt then .ja else .offen)
-      else .nein
-    | .sonst => if zugestimmt then Wertung.nicht bedenken else .nein
+    | _ => if zugestimmt then Wertung.nicht bedenken else .nein
 
-/-- § 16 Abs 2: Abs 2 Satz 2: Eine religiös vorgeschriebene Aufbahrung, die nicht nach Abs 1 erfolgt,, ist dem Bürgermeister vorher anzuzeigen. -/
+/-- § 16 Abs 2 Satz 2: Eine religiös vorgeschriebene Aufbahrung, die nicht nach Abs 1 erfolgt, ist dem Bürgermeister vorher
+anzuzeigen. -/
 def anzeigeNoetig (stichtag : Datum) (religioeseVorschrift nachAbs1 : Bool) : Option Bool :=
   ab inKraft stichtag (religioeseVorschrift && !nachAbs1)
 
 /-! ## Sätze -/
 
-/-- § 15 Abs 1 Satz 4 bindet: Ohne Bedenken und ohne Pietätsverletzung ist zu bewilligen; steht eines fest, nicht. -/
+/-- § 15 Abs 1 Satz 4 bindet: Ohne Bedenken und ohne Pietätsverletzung ist zu bewilligen; bestehen Bedenken, sagt Satz 4
+allein nichts (Satz 5: Auflagen). -/
 theorem bewilligung_ohne_bedenken (stichtag : Datum) (h : Datum.le inKraft stichtag = true) (p : Wertung) :
     spaeteBestattungZuBewilligen stichtag .nein .nein = some .ja ∧
-    spaeteBestattungZuBewilligen stichtag .ja p = some .nein := by
-  cases p <;> simp [spaeteBestattungZuBewilligen, ab, h, Wertung.und, Wertung.nicht]
+    spaeteBestattungZuBewilligen stichtag .ja p = some .offen := by
+  cases p <;> simp [spaeteBestattungZuBewilligen, ab, h] <;> decide
 
-example : spaeteBestattungZuBewilligen ⟨2026, 1, 1⟩ .ja .offen = some .nein :=
+example : spaeteBestattungZuBewilligen ⟨2026, 1, 1⟩ .ja .offen = some .offen :=
   (bewilligung_ohne_bedenken _ (by decide) _).2
 
 theorem bewilligung_faelle :
-    spaeteBestattungZuBewilligen ⟨2026, 1, 1⟩ .nein .ja = some .nein ∧
+    spaeteBestattungZuBewilligen ⟨2026, 1, 1⟩ .nein .ja = some .offen ∧
     spaeteBestattungZuBewilligen ⟨2026, 1, 1⟩ .nein .offen = some .offen ∧
     spaeteBestattungZuBewilligen ⟨2024, 4, 18⟩ .nein .nein = none := by decide
 
@@ -184,7 +188,11 @@ theorem sterbehaus_grenze :
     aufbahrungZulaessig ⟨2026, 1, 1⟩ .sterbehaus 25 true true false .offen = some .offen ∧
     aufbahrungZulaessig ⟨2026, 1, 1⟩ .sonst 1 true false false .nein = some .nein ∧
     aufbahrungZulaessig ⟨2026, 1, 1⟩ .sonst 1 true true false .nein = some .ja ∧
+    aufbahrungZulaessig ⟨2026, 1, 1⟩ .sterbehaus 24 true true false .ja = some .ja ∧
     aufbahrungZulaessig ⟨2026, 1, 1⟩ .leichenhalle 100 true false false .ja = some .ja ∧
+    aufbahrungZulaessig ⟨2026, 1, 1⟩ .leichenhalle 2 false false false .nein = some .nein ∧
+    aufbahrungZulaessig ⟨2026, 1, 1⟩ .leichenhalle 2 false true false .nein = some .ja ∧
+    aufbahrungZulaessig ⟨2026, 1, 1⟩ .sonst 2 false false true .nein = some .nein ∧
     aufbahrungZulaessig ⟨2026, 1, 1⟩ .sterbehaus 2 false false false .nein = some .offen ∧
     aufbahrungZulaessig ⟨2026, 1, 1⟩ .sonst 30 true false true .nein = some .ja ∧
     anzeigeNoetig ⟨2026, 1, 1⟩ true false = some true ∧ anzeigeNoetig ⟨2026, 1, 1⟩ true true = some false ∧

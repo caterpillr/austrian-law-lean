@@ -36,13 +36,13 @@ Abgefragt: Vwgh-Rechtssätze zu „GelverkG 1996 §14“ (keine Treffer zu den T
 * **Die Beförderungspflicht reicht über die Standortgemeinde hinaus nur mit einem Standplatz im verbindlichen Tarifgebiet (`befoerderungspflichtNOe`):** Außerhalb der Standortgemeinde zählt die Fahrt nur, wenn der Fahrgast in ein dort auf dem Standplatz bereitgehaltenes Taxi einsteigt.
 * **Eine Schiebetür mit 999 mm Öffnung ist keine Ersatztür (`schiebetuer_1000`):** Die Mindestöffnung von 1000 mm und die Zählung „anstelle zweier Türen“ gelten gemeinsam.
 * **Der Wechselgeldbetrag hängt an der Herausgabe, nicht an einem Festbetrag (`wechselgeld_50_euro`):** Bei 30 Euro Fahrpreis und einer 50-Euro-Note genügen 20 Euro Wechselgeld.
-* **Schweigen ist nicht „nein“ (`standplatz_nicht_geregelt`):** Außerhalb eines Standorts mit Standplätzen entscheidet § 15 nichts; dort gibt es `none`, kein Verbot.
+* **Schweigen ist nicht „nein“ (`auffahren_schweigt`):** Außerhalb eines Standorts mit Standplätzen entscheidet § 15 nichts; dort gibt es `none`, kein Verbot.
 
-**Lesarten (Annahmen):** (1) Die Herausgabe nach § 6 Abs 1 ist 50 Euro abzüglich des Fahrpreises; die Verordnung nennt keinen Fahrpreis, deshalb ist der Fahrpreis eine Eingabe. (2) „Anstelle zweier Türen“ zählt die Schiebetür als zwei Türen (wie in Oberösterreich). (3) Die fünf Sitzplätze des § 2 Abs 2 zählen den Lenker mit. (4) § 18 Abs 1 nennt Fälle, in denen das Halten gestattet ist („wenn“), keine ausschließlichen; sonst schweigt die Vorschrift (`none`).
+**Lesarten (Annahmen):** (1) Die Herausgabe nach § 6 Abs 1 ist 50 Euro abzüglich des Fahrpreises; die Verordnung nennt keinen Fahrpreis, deshalb ist der Fahrpreis eine Eingabe. (2) „Anstelle zweier Türen“ zählt die Schiebetür als zwei Türen (wie in Oberösterreich). (3) Die fünf Sitzplätze des § 2 Abs 2 zählen den Lenker mit. (4) § 4 Z 5 lässt Fahrzeuge, die beim Inkrafttreten schon im Gewerbe waren, beim bisherigen Zulassungsinhaber „weiterhin“ zu; ob das auch Türen, Länge und Kofferraum (§§ 2, 3) deckt, ist offen und hier nicht modelliert: Die Maße gelten im Modell ohne Bestandsschutz. (5) § 18 Abs 1 nennt Fälle, in denen das Halten gestattet ist („wenn“), keine ausschließlichen; sonst schweigt die Vorschrift (`none`).
 
 ## Nicht modelliert
 
-§ 2 Abs 1 Satz 1 und § 2 Abs 2 im Einzelnen über die Verschiebbarkeit, § 4 (Ausstattung: Innenbeleuchtung, Verbandszeug, Verständigung, Euro 6 nach Z 4 mit den Ausnahmen Z 5, digitale Navigation Z 6), § 5 (Kennzeichnung, Tarifsätze am Armaturenbrett), § 7 (Pflichten der Fahrgäste), § 8 bis 10 (Schülertransporte), § 11a (Taxilenkerausweis), § 12 Abs 1 bis 3 (Eichung, Beleuchtung, Tarifpflicht ohne Gebiet), § 13 (kürzester Weg), § 16 (Verhalten auf Standplätzen, Reihung, telefonische Bestellungen), § 17 (Ankündigungen), § 19 (Rauchverbot), § 20 (Gästewagen), § 21 (Informationsverfahren), § 6 Abs 1 im Übrigen (Auskunft, Beleg, Sitzplätze), § 6 Abs 2 (Ausschluss wegen Rauchens).
+§ 2 Abs 1 Satz 1 (bequemer Ein- und Ausstieg), § 4 (Ausstattung: Innenbeleuchtung, Verbandszeug, Verständigung, Euro 6 nach Z 4 mit den Ausnahmen Z 5, digitale Navigation Z 6), § 5 (Kennzeichnung, Tarifsätze am Armaturenbrett), § 7 (Pflichten der Fahrgäste), § 8 bis 10 (Schülertransporte), § 11a (Taxilenkerausweis), § 12 Abs 1 bis 3 (Eichung, Beleuchtung, Tarifpflicht ohne Gebiet), § 13 (kürzester Weg), § 16 (Verhalten auf Standplätzen, Reihung, telefonische Bestellungen), § 17 (Ankündigungen), § 19 (Rauchverbot), § 20 (Gästewagen), § 21 (Informationsverfahren), § 6 Abs 1 im Übrigen (Auskunft, Beleg, Sitzplätze), § 6 Abs 2 (Ausschluss wegen Rauchens).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -55,15 +55,15 @@ open AustrianLawLean.Grundlagen (Datum)
 
 /-! ## Türen, Kofferraum und Länge (§ 2 Abs 1 und 2, § 3) -/
 
-/-- § 2 Abs 1: mindestens vier Türen. Eine Schiebetüre mit lichter Öffnung von mindestens 1000 mm darf anstelle zweier Türen angebracht werden (Lesart: sie zählt als zwei Türen). `schiebetuer` ist die lichte Öffnung in mm, falls eine Schiebetür vorhanden ist. -/
+/-- § 2 Abs 1: mindestens vier Türen. Eine Schiebetüre mit lichter Öffnung von mindestens 1000 mm darf anstelle zweier Türen angebracht werden (Lesart: sie zählt als zwei Türen). Eine schmälere Schiebetür ersetzt keine zwei Türen, zählt aber als eine (Lesart). `drehtueren` sind die übrigen Türen, `schiebetuer` die lichte Öffnung in mm, falls eine Schiebetür vorhanden ist. -/
 def tuerenGenuegen (drehtueren : Nat) (schiebetuer : Option Nat) : Bool :=
   match schiebetuer with
   | none => 4 ≤ drehtueren
-  | some oeffnungMm => 4 ≤ drehtueren || (1000 ≤ oeffnungMm && 4 ≤ drehtueren + 2)
+  | some oeffnungMm => 4 ≤ drehtueren + (if 1000 ≤ oeffnungMm then 2 else 1)
 
 theorem schiebetuer_1000 :
     tuerenGenuegen 2 (some 1000) = true ∧ tuerenGenuegen 2 (some 999) = false ∧
-      tuerenGenuegen 4 (some 999) = true ∧
+      tuerenGenuegen 3 (some 999) = true ∧
       tuerenGenuegen 4 none = true ∧ tuerenGenuegen 3 none = false := by
   decide
 
@@ -138,13 +138,13 @@ theorem tier_beispiel :
 
 /-! ## Standplatz, Halten und Parken (§ 15, § 18) -/
 
-/-- § 15 Abs 1 und 2: Wo Standplätze vorgesehen sind, fahren Taxis nur auf diesen auf; bei Großveranstaltungen auch außerhalb (Eingabe). Ohne vorgesehene Standplätze schweigt die Vorschrift (`none`). -/
-def auffahrenNOe (standplatzVorgesehen grossveranstaltung aufStandplatz : Bool) : Option Bool :=
-  if standplatzVorgesehen then some (grossveranstaltung || aufStandplatz) else none
+/-- § 15 Abs 1 und 2, wo Standplätze vorgesehen sind: außerhalb eines Standplatzes darf nicht aufgefahren werden (`some false`), bei Großveranstaltungen schon (`some true`, Abs 2). Auf dem Standplatz selbst, ohne vorgesehene Standplätze oder bei besonderen straßenpolizeilichen Anordnungen (Abs 1) entscheidet die Funktion nichts (`none`). -/
+def auffahrenNOe (standplatzVorgesehen besondereAnordnung grossveranstaltung aufStandplatz : Bool) : Option Bool :=
+  if !standplatzVorgesehen || besondereAnordnung || aufStandplatz then none else some grossveranstaltung
 
 theorem auffahren_schweigt :
-    auffahrenNOe false false false = none ∧ auffahrenNOe true false false = some false ∧
-      auffahrenNOe true true false = some true := by
+    auffahrenNOe false false false false = none ∧ auffahrenNOe true false false false = some false ∧
+      auffahrenNOe true false true false = some true ∧ auffahrenNOe true true false false = none := by
   decide
 
 /-- § 18 Abs 1: außerhalb der Standplätze darf ein Taxi halten oder parken, wenn der Fahrpreisanzeiger eingeschaltet ist, das Taxi als besetzt oder bestellt gekennzeichnet ist oder eine Tafel ‚außer Dienst‘ trägt. „Wenn“ nennt hinreichende Fälle; sonst schweigt die Vorschrift. -/
@@ -155,13 +155,13 @@ theorem halten_schweigt :
     haltenNOe false false false = none ∧ haltenNOe false false true = some true := by
   decide
 
-/-- § 18 Abs 2: ein Taxi, das außer Dienst oder besetzt ist, darf nicht auf Standplätze auffahren. -/
-def aufStandplatzZulaessig (ausserDienst besetzt : Bool) : Bool :=
-  !(ausserDienst || besetzt)
+/-- § 18 Abs 2: ein Taxi, das außer Dienst oder besetzt ist, darf nicht auf Standplätze auffahren (`some false`); sonst sagt der Satz nichts (`none`). -/
+def aufStandplatzZulaessig (ausserDienst besetzt : Bool) : Option Bool :=
+  if ausserDienst || besetzt then some false else none
 
 theorem auffahren_verbot :
-    aufStandplatzZulaessig true false = false ∧ aufStandplatzZulaessig false true = false ∧
-      aufStandplatzZulaessig false false = true := by
+    aufStandplatzZulaessig true false = some false ∧ aufStandplatzZulaessig false true = some false ∧
+      aufStandplatzZulaessig false false = none := by
   decide
 
 end AustrianLawLean.TaxiNOe.Betrieb

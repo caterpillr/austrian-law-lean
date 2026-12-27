@@ -44,7 +44,7 @@ gilt die Bestimmung des § 28 Abs. 2 vorläufig nicht.“
 
 Jede Funktion rechnet nur ab dem Inkrafttreten der heutigen Fassung der angewendeten Bestimmung und sagt für frühere Tage
 nichts (`none`): §§ 4 und 37 ab 1. Jänner 2014, §§ 28, 29, 36, 56 ab 14. August 2009, §§ 30, 32, 34, 52, 53, 54, 57 ab
-31. Dezember 1969, § 59 ab 1. Juli 2022, § 66 ab 1. Jänner 2014 (deshalb rechnet `aufbahrungsraumPflicht`, die § 66 Abs 7 anwendet, erst ab diesem
+31. Dezember 1969 (`pruefungInDerZeit` rechnet auch für § 57 erst ab 14. August 2009, dem Stand des § 36), § 59 ab 1. Juli 2022, § 66 ab 1. Jänner 2014 (deshalb rechnet `aufbahrungsraumPflicht`, die § 66 Abs 7 anwendet, erst ab diesem
 Tag). Bei Anzeigefristen und Entschädigungsfristen ist der Tag
 der auslösenden Handlung maßgebend.
 
@@ -59,7 +59,9 @@ der auslösenden Handlung maßgebend.
 * **§ 59 Abs 1:** Die Genehmigung ist zu erteilen, wenn alle Buchstaben a bis f vorliegen; fehlt einer, besteht kein
   Anspruch (`keinAnspruch`). Die Dauer des Verfügungsrechts in ganzen Jahren (lit b: mindestens 30).
 * **§ 36 Abs 1 und § 57 Abs 1:** „in Abständen von höchstens drei Jahren“: die letzte Prüfung plus drei Jahre ist der letzte
-  zulässige Tag.
+  zulässige Tag; fällt er auf einen freien Tag, ist das Ergebnis für die folgenden Tage bis zum nächsten Werktag `offen`.
+* **§§ 29 Abs 4, 30, 32 Abs 1, 34:** gelten für gemeindliche Bestattungsanlagen; für konfessionelle und private Anlagen
+  sagen `obduktionsraumPflicht`, `verwendungZulaessig`, `aufnahmePflicht` und `stilllegungBeschliessbar` nichts.
 * **§ 37 Abs 6:** Die Vergütung wird als Bruchteil eines Cents geführt (`Rat`), weil das Gesetz keine Rundung nennt.
 
 ## Rechtsprechung
@@ -77,7 +79,7 @@ Bestimmungen keine Rechtssätze außer VwGH 4. 2. 2009, 2006/15/0220, zur Gebüh
   eine Anzeige an die Gemeinde; beides ist nicht modelliert.
 -/
 
--- Modultabelle: §§ 4, 28, 29, 30, 34, 36, 37, 52, 53, 56, 59, 66 Vorarlberger Bestattungsgesetz (Anlagen, Fristen) | `friedhofPflicht_faelle`, `urnenstaette_alle_noetig`, `pauschale_grenzen`
+-- Modultabelle: §§ 4, 28, 29, 30, 32, 34, 36, 37, 52, 53, 54, 56, 57, 59, 66 Vorarlberger Bestattungsgesetz (Anlagen, Fristen) | `friedhofPflicht_faelle`, `urnenstaette_alle_noetig`, `pauschale_grenzen`
 
 namespace AustrianLawLean.VbgBestG.Anlagen
 
@@ -152,7 +154,8 @@ inductive Anlage where
 /-- § 29 Abs 3, § 52 Satz 2 und § 66 Abs 7: Braucht die Anlage eine Leichenhalle oder Leichenkammer? Nur Friedhof und
 Feuerbestattungsanlage nennt § 29 Abs 3; die Urnenstätte ist ausgenommen, ebenso der Friedhof nur für Mitglieder eines
 Ordens und ein Friedhof, in dessen unmittelbarer Nähe ein solcher Raum beim Inkrafttreten der Novelle LGBl.Nr. 43/2009
-schon vorhanden war. -/
+schon vorhanden war. Lesart: § 66 Abs 7 ist eine Übergangsbestimmung („Fehlt in einem Friedhof ein Raum“); die Eingabe
+`raumSeit2009InNaehe` ist nur für Friedhöfe gedacht, die damals schon bestanden. -/
 def aufbahrungsraumPflicht (stichtag : Datum) (a : Anlage) (nurOrdensfriedhof raumSeit2009InNaehe : Bool) : Option Bool :=
   ab inKraft2014 stichtag
     (match a with
@@ -160,23 +163,24 @@ def aufbahrungsraumPflicht (stichtag : Datum) (a : Anlage) (nurOrdensfriedhof ra
      | .feuerbestattung => true
      | .urnenstaette | .begraebnisstaette => false)
 
-/-- § 29 Abs 4: Bei Errichtung oder Erweiterung einer Leichenhalle ist ein Obduktionsraum einzurichten, wenn der Gemeinde in
+/-- § 29 Abs 4 (gemeindliche Anlagen): Bei Errichtung oder Erweiterung einer Leichenhalle ist ein Obduktionsraum einzurichten, wenn der Gemeinde in
 angemessener Entfernung keiner zur Verfügung steht. -/
 def obduktionsraumPflicht (stichtag : Datum) (errichtungOderErweiterung : Bool) (inNaeheVorhanden : Wertung) :
     Option Wertung :=
   ab inKraft2009 stichtag (Wertung.und (Wertung.ofBool errichtungOderErweiterung) (Wertung.nicht inNaeheVorhanden))
 
-/-- § 30 Abs 2: Steht einer Verwendung eine der drei Voraussetzungen entgegen (`nein`)? Sind alle erfüllt, bleibt `offen`,
+/-- § 30 Abs 2 (gemeindliche Bestattungsanlage; konfessionelle: § 54): Steht einer Verwendung eine der drei Voraussetzungen entgegen (`nein`)? Sind alle erfüllt, bleibt `offen`,
 weil § 30 Abs 1 noch einen Beschluss des Gemeindevorstandes verlangt. -/
 def verwendungZulaessig (stichtag : Datum) (entsprichtPar29 einrichtungen ordnung : Bool) : Option Wertung :=
   ab Grab.inKraft stichtag (if entsprichtPar29 && einrichtungen && ordnung then .offen else .nein)
 
-/-- § 34 Abs 2: Ohne einen der beiden Gründe darf die Stilllegung nicht beschlossen werden (`nein`); mit ihm ist sie noch
+/-- § 34 Abs 2 (gemeindliche Bestattungsanlage): Ohne einen der beiden Gründe darf die Stilllegung nicht beschlossen werden (`nein`); mit ihm ist sie noch
 nicht geboten (`offen`). -/
 def stilllegungBeschliessbar (stichtag : Datum) (keinBedarf anforderungenNichtErfuellt : Bool) : Option Wertung :=
   ab Grab.inKraft stichtag (if keinBedarf || anforderungenNichtErfuellt then .offen else .nein)
 
-/-- § 32 Abs 1: Muss die Anlage die Leiche aufnehmen? Wenn sie nach der Ordnung für sie bestimmt ist und kein Gesetz
+/-- § 32 Abs 1: Muss die gemeindliche Bestattungsanlage die Leiche aufnehmen? Für konfessionelle und private Anlagen sagt
+    die Funktion nichts (§§ 52, 58 verweisen auf § 32 Abs 1 nicht). Wenn sie nach der Ordnung für sie bestimmt ist und kein Gesetz
 entgegensteht. -/
 def aufnahmePflicht (stichtag : Datum) (bestimmt gesetzSteht : Bool) : Option Bool :=
   ab Grab.inKraft stichtag (bestimmt && !gesetzSteht)
