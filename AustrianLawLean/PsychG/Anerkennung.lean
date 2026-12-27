@@ -320,8 +320,7 @@ theorem einstellung_beispiele :
     einzustellen ⟨2026, 3, 2⟩ (some ⟨2028, 3, 3⟩) ⟨2029, 1, 1⟩ = some .ja ∧
     einzustellen ⟨2026, 3, 2⟩ (some ⟨2026, 3, 1⟩) ⟨2029, 1, 1⟩ = none ∧
     einzustellen ⟨2024, 3, 2⟩ none ⟨2029, 1, 1⟩ = none ∧
-    einzustellen ⟨2026, 3, 2⟩ none ⟨2026, 3, 1⟩ = none ∧
-    aerztlichesZeugnisAktuell ⟨1999, 3, 2⟩ ⟨2026, 3, 2⟩ = none := by decide +kernel
+    einzustellen ⟨2026, 3, 2⟩ none ⟨2026, 3, 1⟩ = none := by decide +kernel
 
 /-- § 12b Abs 6: Die Berechtigung entsteht erst mit der Eintragung in die Berufsliste, nicht schon mit der erfüllten
 Ausgleichsmaßnahme.
@@ -454,7 +453,8 @@ theorem zeugnis_drei_monate :
     strafregisterAktuell ⟨2026, 5, 2⟩ ⟨2026, 8, 3⟩ = some .offen ∧
     strafregisterAktuell ⟨2026, 5, 2⟩ ⟨2026, 8, 4⟩ = some .nein ∧
     strafregisterAktuell ⟨2026, 5, 2⟩ ⟨2026, 5, 1⟩ = none ∧
-    aerztlichesZeugnisAktuell ⟨2024, 10, 1⟩ ⟨2024, 12, 31⟩ = none := by decide +kernel
+    aerztlichesZeugnisAktuell ⟨2024, 10, 1⟩ ⟨2024, 12, 31⟩ = none ∧
+    aerztlichesZeugnisAktuell ⟨1999, 3, 2⟩ ⟨2026, 3, 2⟩ = none := by decide +kernel
 
 /-- § 12f Abs 2: die vier Ausnahmen vom Sprachnachweis. -/
 structure Sprachausnahmen where
