@@ -112,3 +112,7 @@ für die Miete (ein Cent darüber: `nein`, Ausnahmen `offen`); § 9 Abs 2; § 16
 | 15 | Dritte Bedingung in der Antwort. |
 | 16 | Berichtigt. |
 | 17 | Neuer Satz `anteil_zu_gross`. |
+
+## Nachtrag
+
+Das Gate verlangte den Geltungsbeginn als Eingabe: Die Funktionen mit Rechtsfolge liefern nun für Fälle vor 2018 (Antragstag bzw. Wohnbauprogramm nach § 50 Abs 7) keine Antwort, mit Beispielen beiderseits. Die Dauer nach § 10 Abs 1 steht in Monaten. Diese Änderungen sind nach dem Review entstanden.
