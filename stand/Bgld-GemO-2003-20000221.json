@@ -309,6 +309,133 @@
       "historisch": [
         "LBG40004130"
       ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "gesetzesnummer": "20000221",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LBG40004119",
+      "hash": "sha256:145955ae77661f90f1d3d33e471734eb00a3f20bb5a4f548a1be45941a4bf5c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Mandate.lean",
+        "AustrianLawLean/BgldGO/Kontrolle.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "gesetzesnummer": "20000221",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "LBG40018460",
+      "hash": "sha256:8109d90f957c1e29cfd53fe1c777ca4b7b354643f086189f846c4d13ae030177",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "gesetzesnummer": "20000221",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LBG40018416",
+      "hash": "sha256:fe89ab55177bb7735e7cc5659f421a549bfc618a3f404eb29f6271ac7bdc7792",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "gesetzesnummer": "20000221",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LBG40018418",
+      "hash": "sha256:c443a464ca5341edb5de112c0f8d506136a09e6e292423ad1e7b03ab0107410e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "gesetzesnummer": "20000221",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LBG40028813",
+      "hash": "sha256:66662832cd61911fa9f06755b2a536e3e9e647bc4f6a9a02d6528f3ce82543ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "gesetzesnummer": "20000221",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "LBG40018435",
+      "hash": "sha256:969c28dfa9c253b202905cc48f479f026d7f5318da9470630b3af79b285c8193",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Kontrolle.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "gesetzesnummer": "20000221",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "LBG40028818",
+      "hash": "sha256:2e69eb9a2124f4f178875e09c39f3923aaa9b5b152ef8a99f3f4d3b5d120db9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Kontrolle.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "gesetzesnummer": "20000221",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "92a",
+      "dokumentnummer": "LBG40021533",
+      "hash": "sha256:1d990f5b65e1649affc8b1386741a31d185d591e4bbeac7e4fcd0eb646f13b50",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Kontrolle.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "gesetzesnummer": "20000221",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "LBG40018454",
+      "hash": "sha256:8fed3460612b484ef61db94b2d3e6b546f55b5ce9af80f0d6871522237d6dc3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Kontrolle.lean"
+      ]
     }
   ]
 }
