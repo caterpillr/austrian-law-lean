@@ -268,6 +268,7 @@ DIAGRAMM_SEITEN = [
     ("site/oelunfall-diagramm.md", "diagramme/oelunfall.html"),
     ("site/fristlos-diagramm.md", "diagramme/fristlos.html"),
     ("site/polizeikontrolle-diagramm.md", "diagramme/polizeikontrolle.html"),
+    ("site/krank-im-urlaub-diagramm.md", "diagramme/krank-im-urlaub.html"),
     ("site/fingerabdruecke-diagramm.md", "diagramme/fingerabdruecke.html"),
 ]
 # Unterseiten unter „Verwandte Projekte“ (je Projekt oder Gruppe eine Seite): (Quelle, Ausgabe). Navigation „Verwandte Projekte“.
@@ -1828,6 +1829,7 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "UrlaubImAlltag": 2,  # AustrianLawLean/Fragen/UrlaubImAlltag.lean (UrlG, EFZG)
     "AngestellteProvisionUndZeugnis": 2,  # AustrianLawLean/Fragen/AngestellteProvisionUndZeugnis.lean (AngG)
     "WasserrechtsverfahrenUndEntschaedigung": 4,  # AustrianLawLean/Fragen/WasserrechtsverfahrenUndEntschaedigung.lean (§§ 102 bis 117 WRG)
     "GewaesserReinhalten": 4,  # AustrianLawLean/Fragen/GewaesserReinhalten.lean (§§ 30 bis 33 WRG)

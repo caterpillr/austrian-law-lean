@@ -42,6 +42,19 @@
       "dateien": [
         "AustrianLawLean/BAG/Lehrvertrag.lean"
       ]
+    },
+    {
+      "kurz": "BAG",
+      "gesetzesnummer": "10006276",
+      "art": "§",
+      "nummer": "17a",
+      "dokumentnummer": "NOR40221643",
+      "hash": "sha256:a26f3a36bb8a1b959fd839b4aebc4e0f0f9a48831cb9abec36c5d86d3a042056",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/EFZG/GeltungWiederholung1.lean"
+      ]
     }
   ]
 }
