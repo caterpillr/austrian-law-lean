@@ -29,6 +29,7 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 
 ## Auslegung
 
+* **Munition:** Die Ausnahmen für das Verkaufsgespräch und die Reparatur gelten nach § 6 Abs 2 nur für Waffen. Wer im Geschäft Patronen in der Hand hält, besitzt sie nach dem Wortlaut. Das Modell rechnet nur Waffen.
 * **Bei sich haben:** Nach der Regierungsvorlage 1996 (ErläutRV 457 BlgNR XX. GP) am Körper oder so nahe, dass man die Waffe ‚jederzeit‘ einsetzen kann. Das ist eine Eingabe.
 * **Mehrere Berechtigte:** Dieselbe Vorlage verlangt für den Hauseingang eines Mietshauses ‚die Zustimmung aller‘. Das Modell verlangt sie an jedem Ort.
 * **Geschlossenes Behältnis:** Nach der Vorlage ist das auch die Originalverpackung. Versperrt muss es nach § 7 nicht sein.
@@ -57,7 +58,7 @@ open Grundlagen.WertungSchnittstelle
 
 /-! ### Besitz und Erwerb (§ 6) -/
 
-/-- Wie jemand zu einer Waffe oder zu Munition steht. -/
+/-- Wie jemand zu einer Waffe steht. Für Munition gilt dasselbe, aber ohne die Ausnahmen für Verkaufsgespräch und Reparatur; die nennt § 6 Abs 2 nur für Waffen. -/
 inductive Lage where
   /-- Hat sie nicht in der Hand und nicht in der eigenen Gewalt. -/
   | keinZugriff
