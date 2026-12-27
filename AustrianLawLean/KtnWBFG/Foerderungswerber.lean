@@ -104,8 +104,8 @@ angegeben). Es gibt deshalb hier keinen Rechtsprechungssatz zu den modellierten 
 * § 14 Abs 1 Z 2 und 3 (Gruppenwohnbau, Aufbauten), § 14 Abs 2 (zweite Wohnung für nahestehende Personen): nicht modelliert.
 * § 22 Abs 1 Z 12 (die förderbare Nutzfläche „entspricht“ § 15 Abs 3): nicht modelliert, der Wortlaut lässt die Bedeutung offen.
 * § 15 Abs 1 (Förderung unabhängig von der Nutzfläche der Wohnung) ist als Nicht-Begrenzung zu lesen und nicht gesondert geprüft.
-* § 22 Abs 1 Z 2, 3, 6 bis 11 (Eigentümer der Liegenschaft, Baubewilligung, Verkäufer, Kaufpreis, Kaufvertrag): nicht modelliert.
-* § 22 Abs 2 (Zusage der grundsätzlichen Förderungsbereitschaft bei Wohnhäusern mit mehr als zwei Wohnungen): nicht modelliert.
+* § 22 Abs 1 Z 2, 3, 6 bis 11 (Eigentümer der Liegenschaft, Baubewilligung, Verkäufer, Kaufpreis, Kaufvertrag) und Abs 2 (Zusage
+  der grundsätzlichen Förderungsbereitschaft): hier nicht modelliert, gerechnet in `KtnWBFG.Ersterwerb`.
 * § 5 Z 1 bis 20 (Begriffe Wohnraum, Wohnung, Gesamtbaukosten, Nutzfläche): nicht modelliert; die Nutzfläche ist eine Zahl
   in m² im Modell.
 * Die Ausnahmen zu § 5 Z 21 lit d (Dienstnehmerwohnung, Zustimmung des Landes): hier eine Tatsache (`altwohnungAufgabe`); modelliert in `KtnWBFG.Nutzung.aufgabePflicht`.
