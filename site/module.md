@@ -905,6 +905,8 @@
 | [`BgldFwG/Mitglieder.lean`](AustrianLawLean/BgldFwG/Mitglieder.lean) | §§ 24, 41, 68, 69, 89 Bgld. FwG 2019 | `aufnahme_verurteilung_schlaegt_offen`, `kein_regelwahljahr_schaltjahr`, `periodenende_lesarten` |
 | [`BgldGO/Gemeinderat.lean`](AustrianLawLean/BgldGO/Gemeinderat.lean) | §§ 36 Abs 2 und 3, 41 Abs 1 und 2, 42 Abs 1 BgldGO (Burgenland) | `vorlauf_acht_tage`, `vorlauf_erschienen_heilt`, `beschluss_gleichstand_bescheid`, `beschluss_gleichstand_ohne_bescheid` |
 | [`BgldGO/Haushalt.lean`](AustrianLawLean/BgldGO/Haushalt.lean) | §§ 68, 70, 72, 74, 75 und 87 Bgld. GemO (Burgenland) | `nie_fuer_projekt`, `weiteres_darlehen_in_fuenf_jahren`, `verkauf_bis_fuenf_prozent_frei` |
+| [`BgldGO/Kontrolle.lean`](AustrianLawLean/BgldGO/Kontrolle.lean) | §§ 49, 78, 92a, 93 BgldGO (Burgenland) | `befangen_seitenlinie`, `obmann_opposition`, `aufloesung_pflicht_haelfte` |
+| [`BgldGO/Mandate.lean`](AustrianLawLean/BgldGO/Mandate.lean) | §§ 15, 15a, 16, 19, 32 BgldGO (Burgenland) | `gemeinderat_grenzen`, `ortsausschuss_grenzen`, `funktionsdauer_vorjahr` |
 | [`BgldGO/Sitzung.lean`](AustrianLawLean/BgldGO/Sitzung.lean) | §§ 36 Abs 2, 38, 45 Abs 4 und 5 Bgld GemO | `neue_frist_weiter`, `eine_gegenstimme_reicht` |
 | [`BgldGO/Volksrechte.lean`](AustrianLawLean/BgldGO/Volksrechte.lean) | §§ 52 bis 54, 56 Bgld GemO | `quorum_vierzig` |
 | [`BgldGO/Vorstand.lean`](AustrianLawLean/BgldGO/Vorstand.lean) | §§ 17 Abs 1, 26, 41 Abs 1 und 2 BgldGO 2003 | `bgld_absetzung_braucht_beteiligung`, `bgld_absetzung_grenzen_beispiel`, `bgld_vorstand_groesse`, `bgld_misstrauen_vorstandsmitglied_offen` |
@@ -3860,6 +3862,8 @@
 | [`StmkFwG/Pflichten.lean`](AustrianLawLean/StmkFwG/Pflichten.lean) | §§ 37, 39, 48 StFWG (Kostenersatz, Verdienstentgang, Strafrahmen) | `brand_grob_fahrlaessig` |
 | [`StmkGO/Gemeinderat.lean`](AustrianLawLean/StmkGO/Gemeinderat.lean) | §§ 51 Abs 2 bis 4, 56 Abs 1 bis 3, 57 Abs 1, 5, 6 StmkGO (Steiermark) | `stmk_vorlauf_woche`, `stmk_vorlauf_geheilt`, `beschlussfaehig_aufgerundet_beispiel`, `beschlussfaehig_istStand_beispiel`, `stmk_beschluss_gleichstand_abgelehnt` |
 | [`StmkGO/Haushalt.lean`](AustrianLawLean/StmkGO/Haushalt.lean) | §§ 77, 78, 80, 82, 89 und 90 Stmk. GemO (Steiermark) | `gewaehrung_nie_frei`, `zweites_viertel_rest`, `ueber_sechstel_nie_ab_2027` |
+| [`StmkGO/Kontrolle.lean`](AustrianLawLean/StmkGO/Kontrolle.lean) | §§ 86a, 101c, 103 StmkGO (Steiermark) | `obmann_stimmenschwaechste`, `strafe_amtspflicht`, `aufloesung_braucht_vertretenmuessen` |
+| [`StmkGO/Mandate.lean`](AustrianLawLean/StmkGO/Mandate.lean) | §§ 15, 20, 22, 23, 24, 29, 31, 32a StmkGO (Steiermark) | `vorstandssitze_beispiel`, `engere_wahl_gleichstand`, `verzicht_grenzen` |
 | [`StmkGO/Sitzung.lean`](AustrianLawLean/StmkGO/Sitzung.lean) | §§ 51 Abs 4 und 5, 54 Abs 2 bis 4, 58 Abs 1 bis 5, 60 Abs 3 und 6 Stmk GemO | `lebensgemeinschaft_beendet_offen` |
 | [`StmkGO/Vorstand.lean`](AustrianLawLean/StmkGO/Vorstand.lean) | §§ 17 Abs 2 und 3, 18, 36 StmkGO | `stmk_misstrauen_offen_beispiel`, `stmk_aufloesung_streng`, `stmk_vorstand_grenzen` |
 | [`StmkGVBG/Aufloesung.lean`](AustrianLawLean/StmkGVBG/Aufloesung.lean) | §§ 8 Abs 4, 30, 33, 35 Abs 2, 36 Abs 3, 37 GVBG (Steiermark) | `stmk_entlassung_dreistufig`, `stmk_staatsbuergerschaft` |
