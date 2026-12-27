@@ -32,8 +32,11 @@ Eingetragene Partnerinnen und Partner: §§ 13 bis 15 gelten nach § 1b sinngem�
 Die Funktionen mit dem Sterbetag entscheiden nach dem Tag des Todes (**Lesart**: Für die Bemessung gilt das Recht am
 Sterbetag). Der Prozentsatz des § 14 Abs 2 zählt seit 1. Jänner 2021 Teile von Prozentpunkten mit. Die Fassungen von 2006
 und 2020 zählten nur volle Prozentpunkte; `prozentsatz` rechnet Todesfälle von 2006 bis 2020 so und gibt vor 2006 `none`.
-§ 14 Abs 3 und 4 gelten in der heutigen Gestalt für Todesfälle ab 2006 (§ 60 Abs 10). §§ 13, 14e und 15 sind seit 2000
+§ 14 Abs 3 und 4 in der Fassung BGBl. I Nr. 129/2006 gelten für Todesfälle ab 2006 (§ 60 Abs 10). §§ 13, 14e und 15 sind seit 2000
 bzw. 2020 unverändert gelesen; `anspruch` gibt vor 2006 `offen`.
+
+**Lesarten:** Teile von Prozentpunkten werden auf Hundertstelprozent kaufmännisch gerundet; der Altersunterschied zählt
+auf den Tag.
 
 ## Rechtsprechung
 
@@ -50,7 +53,7 @@ Rechtsprechung zum gleichlautenden § 15 PG 1965 betrifft das Einkommen und ist 
 ## Nicht modelliert
 
 * Das Einkommen nach § 14 Abs 3 bis 5 (Berechnungsgrundlagen sind Eingaben) und wann die Verminderung auf Krankheit oder
-  Arbeitslosigkeit zurückgeht (Eingabe).
+  Arbeitslosigkeit zurückgeht oder die Erwerbstätigkeit eingeschränkt war (Eingabe).
 * § 14a (Versicherungsträger), § 14b Abs 2 und 3 (Beginn und Antrag der Erhöhung), § 14c Abs 2 und 3 (Beginn, Reihenfolge
   bei mehreren Bezügen), § 14d Abs 1 (Aufforderung), § 15 Abs 2.
 * Die jährliche Anpassung des Grenzbetrags des § 14b und die Höchstbeitragsgrundlage 2012: beide sind Eingaben.
@@ -88,9 +91,11 @@ structure Fall where
   geburtBeamter : Datum
   heirat : Datum
   ruhegenussAnspruch : Bool
+  /-- Tod an den Folgen eines Dienstunfalls oder einer Berufskrankheit. -/
   dienstunfallTod : Bool
   kindAusEhe : Bool
   kindLegitimiert : Bool
+  /-- Anderes Kind des Beamten im Haushalt, das Anspruch auf Waisenversorgung hat. -/
   kindImHaushalt : Bool
   eheImRuhestand : Bool
   wiederImDienststand : Bool
@@ -145,7 +150,9 @@ def prozentsatz (sterbetag : Datum) (ue v : Nat) : Option Nat :=
   else some (witwensatz ue v)
 
 /-- § 14 Abs 3 Satz 2: Die Berechnungsgrundlage des Verstorbenen aus vier Jahren tritt an die Stelle der aus zwei Jahren,
-wenn die Verminderung auf Krankheit oder Arbeitslosigkeit zurückgeht (`grund`) und das günstiger ist. -/
+wenn das günstiger ist und `grund` vorliegt: Die Verminderung geht auf Krankheit oder Arbeitslosigkeit zurück, oder die
+Erwerbstätigkeit war wegen Krankheit, Behinderung oder Schwäche eingeschränkt. Ohne Grundlage aus zwei Jahren bleibt es bei
+`none`. -/
 def prozentsatzMitVierJahren (sterbetag : Datum) (ue zwei vier : Nat) (grund : Bool) : Option Nat :=
   match prozentsatz sterbetag ue zwei, prozentsatz sterbetag ue vier with
   | some a, some b => some (if grund then max a b else a)
@@ -208,12 +215,25 @@ def nachzuzahlendeMonate (zurueckbehalten : Nat) : Nat := min zurueckbehalten 36
 /-- § 14e Abs 1: Höchstbetrag des Vorschusses (ohne Sonderzahlung). -/
 def vorschussHoechstens (bemessung : Nat) : Nat := genuss bemessung 4000
 
-/-- § 15 Abs 1: Übergangsbeitrag für die schwangere Witwe (anderer Elternteil nach § 144 ABGB), die nach § 13 Abs 2
-oder 3 keinen Anspruch hat: in der Höhe des Versorgungsbezugs, den sie sonst hätte. `none`, wenn die Voraussetzungen
-fehlen; `ohneAusschluss` ist der Anspruch nach § 13 Abs 2 und 3 (`und alterAusreichend ruhestandseheZulaesst`). -/
-def uebergangsbeitrag (schwanger andererElternteil : Bool) (ohneAusschluss : Wertung) (bezugOhneAusschluss : Nat) :
-    Option Nat :=
-  if schwanger && andererElternteil && ohneAusschluss == .nein then some bezugOhneAusschluss else none
+/-- Ergebnis eines einmaligen oder befristeten Anspruchs: Betrag in Cent, kein Anspruch, oder offen (eine Wertung ist
+nicht entschieden). -/
+inductive Ergebnis where
+  | betrag (cent : Nat)
+  | keiner
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 15 Abs 1: Übergangsbeitrag für die schwangere Witwe, die nach § 13 Abs 2 oder 3 keinen Anspruch hat, in der Höhe
+des Versorgungsbezugs, den sie sonst hätte. Ist eine Beamtin gestorben, muss sie nach § 144 ABGB anderer Elternteil sein
+(der Relativsatz „die … anderer Elternteil ist“ bezieht sich auf die Beamtin). `bedingungen` ist der Anspruch nach § 13
+Abs 2 und 3 (`und alterAusreichend ruhestandseheZulaesst`). -/
+def uebergangsbeitrag (schwanger verstorbeneBeamtin andererElternteil : Bool) (bedingungen : Wertung)
+    (bezugOhneAusschluss : Nat) : Ergebnis :=
+  if !(schwanger && (!verstorbeneBeamtin || andererElternteil)) then .keiner
+  else match bedingungen with
+    | .nein => .betrag bezugOhneAusschluss
+    | .ja => .keiner
+    | .offen => .offen
 
 /-- § 15 Abs 3: Worauf der Übergangsbeitrag angerechnet wird. -/
 inductive Anrechnung where
@@ -262,8 +282,9 @@ theorem betraege_beispiele :
     vermindert 200000 600000 846000 = 200000 ∧ ausgezahltOhneMeldung 120000 200000 4000 false = 80000 ∧
     ausgezahltOhneMeldung 120000 200000 4000 true = 120000 ∧ nachzuzahlendeMonate 40 = 36 ∧
     nachzuzahlendeMonate 12 = 12 ∧ vorschussHoechstens 200000 = 80000 ∧
-    uebergangsbeitrag true true .nein 80000 = some 80000 ∧ uebergangsbeitrag true true .offen 80000 = none ∧
-    uebergangsbeitrag false true .nein 80000 = none ∧ uebergangsbeitrag true false .nein 80000 = none ∧
+    uebergangsbeitrag true false false .nein 80000 = .betrag 80000 ∧ uebergangsbeitrag true true true .nein 80000 = .betrag 80000 ∧
+    uebergangsbeitrag true true false .nein 80000 = .keiner ∧ uebergangsbeitrag true false false .offen 80000 = .offen ∧
+    uebergangsbeitrag true false false .ja 80000 = .keiner ∧ uebergangsbeitrag false false false .nein 80000 = .keiner ∧
     anrechnungAuf true = .witwenversorgungsbezug ∧ anrechnungAuf false = .abfertigung := by decide
 
 end AustrianLawLean.BBPG.Witwen

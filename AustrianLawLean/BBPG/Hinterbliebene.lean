@@ -2,6 +2,7 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.GehG.Bezuege
 import AustrianLawLean.PG1965.Hinterbliebene
+import AustrianLawLean.BBPG.Witwen
 
 /-!
 # Bundesbahn-Pensionsgesetz (BB-PG): frühere Ehegatten, Wiederverehelichung und Abfertigung
@@ -23,8 +24,11 @@ Gesetzesnummer `20001457`, Fassung vom 27. Dezember 2026, RIS, CC BY 4.0. Dokume
 
 ## Geltungsbeginn
 
-§ 18 gilt in der heutigen Fassung seit 1. August 2013, § 22 seit 1. Jänner 2003, §§ 19 und 20 seit 1. Oktober 2000. `beginn18`
-und `abfertigungEhegatte` geben für Sterbetage davor `none`.
+§ 18 gilt in der heutigen Fassung seit 1. August 2013, § 22 seit 1. Jänner 2003, §§ 19 und 20 seit 1. Oktober 2000. `beginn18` gibt für Sterbetage davor
+`none`, `abfertigungEhegatte` `offen`.
+
+**Lesart:** Für das Ende der sechs Monate des § 18 Abs 2 ist offen, ob es sich verschiebt; der Rahmen ist der des
+`Fristende`-Bausteins (§ 33 Abs 2 AVG oder keine Verschiebung).
 
 ## Rechtsprechung
 
@@ -32,13 +36,14 @@ Abgefragt am 27. Dezember 2026: `ris.py judikatur "BB-PG §18"`, `§20` und `§2
 
 ## Befunde
 
-* **Die Gesamtdienstzeit unter einem Jahr zählt einfach, ab einem Jahr doppelt** (`abfertigung_beispiele`): Elf Monate
+* **Unter einem Jahr Dienstzeit gibt es die einfache Berechnungsgrundlage, darüber das Zweifache je Jahr** (`abfertigung_beispiele`): Elf Monate
   ergeben die einfache, zwölf Monate die doppelte Berechnungsgrundlage. Ab sechs Monaten rundete § 6 Abs 2 schon auf ein
   Jahr; der besondere Satz des § 22 Abs 4 geht im Modell vor (**Lesart**).
 * **Mehrere frühere Ehegatten erhalten zusammen höchstens 60 %** (`gekuerzt_hoechstens`).
 
 ## Nicht modelliert
 
+* § 13 Abs 2, 3 und 5 für frühere Ehegatten (§ 18 Abs 1): Eingabe `bedingungen13`.
 * § 18 Abs 1 (Unterhaltstitel: Eingabe `titel`), Abs 3 (befristeter Unterhalt), Abs 6 (Erhöhung im letzten Jahr), Abs 7
   (Unterhalt der Erben), Abs 8; die Ausnahmen der lit a und b von der Altersvoraussetzung des Abs 4a sind eine Eingabe.
 * § 20 Abs 1 und 2 (Verzicht, Ablösung, Verehelichung), Abs 6 (Anrechnung wie § 17 Abs 4); § 21 (Ablösung, Ermessen).
@@ -56,12 +61,16 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Datum
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.BBPG.Witwen (Ergebnis)
+open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- § 18 Abs 1 und 1a: Hat der frühere Ehegatte dem Grunde nach Anspruch? `titel`: Unterhalt auf Grund Urteils,
 gerichtlichen Vergleichs oder schriftlicher Verpflichtung vor der Auflösung; sonst Ehe mindestens zehn Jahre und
-nachweisliche regelmäßige Zahlungen im Zeitraum des Abs 1a Z 1 oder 2. -/
-def fruehererAnspruch (titel : Bool) (eheJahre : Nat) (gesetzlicherUnterhaltGezahlt : Bool) : Bool :=
-  titel || (decide (10 ≤ eheJahre) && gesetzlicherUnterhaltGezahlt)
+nachweisliche regelmäßige Zahlungen im Zeitraum des Abs 1a Z 1 oder 2. `bedingungen13`: die nach Abs 1 sinngemäß geltenden
+Voraussetzungen und Ausschlüsse des § 13 (Alter, Ehe im Ruhestand, Verurteilung), vom Aufrufer beurteilt. -/
+def fruehererAnspruch (titel : Bool) (eheJahre : Nat) (gesetzlicherUnterhaltGezahlt : Bool) (bedingungen13 : Wertung) :
+    Wertung :=
+  und (ofBool (titel || (decide (10 ≤ eheJahre) && gesetzlicherUnterhaltGezahlt))) bedingungen13
 
 /-- § 18 Abs 2: Tag, ab dem der Versorgungsgenuss gebührt. `none`, wenn offen ist, ob der Antrag binnen sechs Monaten
 kam, oder wenn der Sterbetag vor dem 1. August 2013 liegt. -/
@@ -78,9 +87,13 @@ nur, wenn alle drei Ziffern des Abs 4a vorliegen; `alterOderAusnahme` ist Z 3 sa
 def fruehererBezug (ausmass unterhalt : Nat) (ausspruch61 : Bool) (eheJahre : Nat) (alterOderAusnahme : Bool) : Nat :=
   if ausspruch61 && decide (15 ≤ eheJahre) && alterOderAusnahme then ausmass else min ausmass unterhalt
 
-/-- § 18 Abs 4: Ohne alle Voraussetzungen des Abs 4a nie mehr als der Unterhalt. -/
-theorem ohne_ausspruch_hoechstens_unterhalt (a u e : Nat) (g : Bool) : fruehererBezug a u false e g ≤ u := by
-  simp [fruehererBezug]; omega
+/-- § 18 Abs 4 und 4a: Fehlt eine der drei Voraussetzungen des Abs 4a, ist der Bezug nie höher als der Unterhalt. -/
+theorem ohne_abs4a_hoechstens_unterhalt (a u e : Nat) (s g : Bool) (h : (s && decide (15 ≤ e) && g) = false) :
+    fruehererBezug a u s e g ≤ u := by
+  unfold fruehererBezug
+  rw [h]
+  simp only [Bool.false_eq_true, ↓reduceIte]
+  omega
 
 /-- § 18 Abs 5: Kürzung mehrerer Bezüge im gleichen Verhältnis auf zusammen `grenze` (60 % des Ruhegenusses). Jeder Anteil
 wird auf den Cent abgerundet (**Lesart**). -/
@@ -149,21 +162,26 @@ def abfertigungBetrag (imDienststand : Bool) (dienstmonate bg : Nat) : Nat :=
     if dienstmonate < 12 then bg else min (2 * ((dienstmonate + 6) / 12)) 20 * bg
   else 7 * bg / 2
 
-/-- § 22 Abs 1 und 2: Anspruch des Ehegatten nur ohne Versorgungsanspruch und ohne wiederauflebende Versorgung aus
-früherer Ehe; `none` sonst und für Sterbetage vor 2003. -/
+/-- § 22 Abs 1 und 2: Abfertigung des Ehegatten, nur ohne Versorgungsanspruch und ohne wiederauflebende Versorgung aus
+früherer Ehe. Für Sterbetage vor 2003 `offen` (ältere Fassung nicht gelesen). -/
 def abfertigungEhegatte (sterbetag : Datum) (versorgungsanspruch : Wertung) (lebtAlteVersorgungAuf imDienststand : Bool)
-    (dienstmonate bg : Nat) : Option Nat :=
-  if lt sterbetag ⟨2003, 1, 1⟩ then none
-  else if versorgungsanspruch == .nein && !lebtAlteVersorgungAuf then some (abfertigungBetrag imDienststand dienstmonate bg)
-  else none
+    (dienstmonate bg : Nat) : Ergebnis :=
+  if lt sterbetag ⟨2003, 1, 1⟩ then .offen
+  else if lebtAlteVersorgungAuf then .keiner
+  else match versorgungsanspruch with
+    | .nein => .betrag (abfertigungBetrag imDienststand dienstmonate bg)
+    | .ja => .keiner
+    | .offen => .offen
 
-/-- § 22 Abs 5: Abfertigung der Waise: 20 % (Halbwaise) oder 50 % (Vollwaise) der des Ehegatten. Kein Anspruch bei
+/-- § 22 Abs 3 und 5: Abfertigung der Waise: 20 % (Halbwaise) oder 50 % (Vollwaise) der des Ehegatten. Kein Anspruch bei
 Versorgungsanspruch oder wenn sie nicht bei der Kinderzulage zu berücksichtigen war und nicht nachgeboren ist. -/
 def abfertigungWaise (versorgungsanspruch : Wertung) (kinderzulage nachgeboren vollwaise : Bool) (ehegattenbetrag : Nat) :
-    Option Nat :=
-  if versorgungsanspruch == .nein && (kinderzulage || nachgeboren) then
-    some (ehegattenbetrag * (if vollwaise then 50 else 20) / 100)
-  else none
+    Ergebnis :=
+  if !(kinderzulage || nachgeboren) then .keiner
+  else match versorgungsanspruch with
+    | .nein => .betrag (ehegattenbetrag * (if vollwaise then 50 else 20) / 100)
+    | .ja => .keiner
+    | .offen => .offen
 
 /-- § 22 Abs 4 lit a: Im Dienststand höchstens das Zwanzigfache. -/
 theorem abfertigung_dienststand_hoechstens (m bg : Nat) : abfertigungBetrag true m bg ≤ 20 * bg := by
@@ -178,18 +196,21 @@ theorem abfertigung_beispiele :
     abfertigungBetrag true 11 200000 = 200000 ∧ abfertigungBetrag true 12 200000 = 400000 ∧
     abfertigungBetrag true 119 200000 = 4000000 ∧ abfertigungBetrag true 240 200000 = 4000000 ∧
     abfertigungBetrag false 240 200000 = 700000 ∧
-    abfertigungEhegatte ⟨2026, 1, 1⟩ .nein false true 24 200000 = some 800000 ∧
-    abfertigungEhegatte ⟨2026, 1, 1⟩ .ja false true 24 200000 = none ∧
-    abfertigungEhegatte ⟨2026, 1, 1⟩ .nein true true 24 200000 = none ∧
-    abfertigungEhegatte ⟨2002, 12, 31⟩ .nein false true 24 200000 = none ∧
-    abfertigungWaise .nein true false false 800000 = some 160000 ∧ abfertigungWaise .nein false true true 800000 = some 400000 ∧
-    abfertigungWaise .nein false false true 800000 = none ∧ abfertigungWaise .offen true false true 800000 = none := by
+    abfertigungEhegatte ⟨2026, 1, 1⟩ .nein false true 24 200000 = .betrag 800000 ∧
+    abfertigungEhegatte ⟨2026, 1, 1⟩ .ja false true 24 200000 = .keiner ∧
+    abfertigungEhegatte ⟨2026, 1, 1⟩ .offen false true 24 200000 = .offen ∧
+    abfertigungEhegatte ⟨2026, 1, 1⟩ .nein true true 24 200000 = .keiner ∧
+    abfertigungEhegatte ⟨2002, 12, 31⟩ .nein false true 24 200000 = .offen ∧
+    abfertigungWaise .nein true false false 800000 = .betrag 160000 ∧ abfertigungWaise .nein false true true 800000 = .betrag 400000 ∧
+    abfertigungWaise .nein false false true 800000 = .keiner ∧ abfertigungWaise .offen true false true 800000 = .offen ∧
+    abfertigungWaise .ja true false true 800000 = .keiner := by
   decide
 
 /-- § 18 Abs 1 bis 5: Beispiele. Ein Antrag genau sechs Monate nach dem Tod ist rechtzeitig. -/
 theorem frueherer_beispiele :
-    fruehererAnspruch true 0 false = true ∧ fruehererAnspruch false 10 true = true ∧
-    fruehererAnspruch false 9 true = false ∧ fruehererAnspruch false 10 false = false ∧
+    fruehererAnspruch true 0 false .ja = .ja ∧ fruehererAnspruch false 10 true .ja = .ja ∧
+    fruehererAnspruch false 9 true .ja = .nein ∧ fruehererAnspruch false 10 false .ja = .nein ∧
+    fruehererAnspruch true 3 false .nein = .nein ∧ fruehererAnspruch true 3 false .offen = .offen ∧
     beginn18 ⟨2026, 3, 10⟩ ⟨2026, 9, 10⟩ = some ⟨2026, 4, 1⟩ ∧
     beginn18 ⟨2026, 3, 10⟩ ⟨2026, 9, 11⟩ = some ⟨2026, 10, 1⟩ ∧
     beginn18 ⟨2026, 3, 10⟩ ⟨2026, 10, 1⟩ = some ⟨2026, 10, 1⟩ ∧
