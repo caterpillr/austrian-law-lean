@@ -85,13 +85,16 @@ theorem urlaub_vor_den_ferien :
 /-! ## Widerspruch -/
 
 open SchUG.Widerspruch in
-/-- **Frage:** Die Klassenkonferenz hat entschieden, dass mein Kind nicht aufsteigen darf. Ich schicke am
+/-- **Frage:** Die Klassenkonferenz hat in Österreich entschieden, dass mein Kind nicht aufsteigen darf. Ich schicke am
     sechsten Tag danach einen schriftlichen Widerspruch an die Schule. Ist er rechtzeitig?
-    **Antwort:** Nein, die Frist beträgt fünf Tage ab der Verkündung (§ 71 Abs 1 SchUG); der Widerspruch
-    ist auch nicht per E-Mail möglich. -/
+    **Antwort:** Nein, meistens nicht: Sie haben fünf Tage ab der Verkündung oder Zustellung (§ 71 SchUG). Nur wenn der fünfte
+    Tag ein Samstag, Sonntag oder Feiertag ist, reicht noch der nächste Werktag (§ 74 SchUG). Der Widerspruch muss schriftlich an
+    die Schule gehen, eine E-Mail genügt nicht. -/
 theorem widerspruch_am_sechsten_tag :
-    zulaessigkeit .nichtAufsteigenKonferenz { tage := 6 } = .verfristet ∧
-    zulaessigkeit .nichtAufsteigenKonferenz { tage := 5 } = .zulaessig := by
-  decide
+    zulaessigkeit .nichtAufsteigenKonferenz ⟨⟨2026, 9, 9⟩, ⟨2026, 9, 15⟩, true, false, true⟩ = .verfristet ∧
+    zulaessigkeit .nichtAufsteigenKonferenz ⟨⟨2026, 9, 9⟩, ⟨2026, 9, 14⟩, true, false, true⟩ = .zulaessig ∧
+    zulaessigkeit .nichtAufsteigenKonferenz ⟨⟨2026, 9, 8⟩, ⟨2026, 9, 14⟩, true, false, true⟩ = .zulaessig ∧
+    zulaessigkeit .nichtAufsteigenKonferenz ⟨⟨2026, 9, 9⟩, ⟨2026, 9, 10⟩, true, true, true⟩ = .formfehler := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.Schule

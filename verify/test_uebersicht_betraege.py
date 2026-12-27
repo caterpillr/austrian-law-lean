@@ -25,7 +25,8 @@ KOPF = f"| Wofür | {JAHRE[0]} | {JAHRE[1]} | Quelle und Modell |"
 # Je Tabelle die Definitionen des Moduls in Seitenreihenfolge.
 TABELLEN = [
     ["geringfuegigkeit", "hoechstbeitragsgrundlage", "rezeptgebuehr", "wochengeldSelbstversichert", "selbstversicherung",
-     "serviceEntgelt", "teilzeitStellen"],
+     "serviceEntgelt", "teilzeitStellen",
+     "dienstgeberFreibetrag"],
     ["familienbeihilfe", "behinderungszuschlag", "kinderabsetzbetrag", "schulstartgeld", "mehrkindzuschlag", "kinderbetreuungsgeldKonto",
      "kinderbetreuungsgeldEinkommen", "familienzeitbonus", "schulbeihilfe", "heimbeihilfe", "freifahrtEigenanteil",
      "schulfahrtbeihilfe", "lehrlingsfahrten"],
@@ -40,7 +41,7 @@ TABELLEN = [
 ]
 
 SOLL_ZEILEN: list[str] = [
-    "39c83ead69", "9d6b42260c", "0e7930a6ec", "7b5b1ada2d", "2240778d6b", "ae60bc1f8e", "56da1c3c68", "081b384625", "aa08940b8b", "208b4016ff",
+    "39c83ead69", "9d6b42260c", "0e7930a6ec", "7b5b1ada2d", "2240778d6b", "ae60bc1f8e", "56da1c3c68", "82d2954963", "081b384625", "aa08940b8b", "208b4016ff",
     "08b3e626b1", "11895ea0bd", "b0f9d57c7c", "66463fb9f9", "58874b375d", "7518034072", "2a17896203", "f2bd98b539", "2190601534", "fda805ecfd", "236cb3f080", "351d81e15f",
     "60ae71b3fa", "be5d00d681", "44922f5790", "f55d95d4e0", "59da10bed0", "5ce01a88aa", "e355d6d2e4", "fcc89771ba", "7e062471cb",
     "ab95f29713", "c8ea1597ee", "166ceeaf1b", "8448d81f9f", "569dbb1e67", "0da7ad642f", "c68693f0b3", "9ed5929fb7", "622fe324f9",
