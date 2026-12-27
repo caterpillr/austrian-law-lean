@@ -220,3 +220,7 @@ Offen:
 * § 7 Abs 6: nur die Stunden über der Schwelle oder die ganze verlangte Überstundenarbeit (Wortlautfrage).
 * § 20 außer der Ausnahme nach Abs 1 (Paket 3).
 * Fassungen vor den Stichtagen werden nicht nachgerechnet.
+
+## Gate
+
+Volles Gate am 27. Dezember 2026 auf `3ad7d019f`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
