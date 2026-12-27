@@ -31,11 +31,14 @@ Die gelesenen Fassungen stehen im RIS ab 1. Jänner 2014. Die Funktionen mit ein
   Ausstände meinen: Für ein unverbundenes künstliches Gerinne ist offen, ob es
   einzuteilen ist; bei untergeordneter Bedeutung darf die Einbeziehung jedenfalls unterbleiben. Für ein unverbundenes Altwasser sagt Abs 1
   nichts; ist es selbst ein Fischwasser, ist es als solches einzugeben.
-* **§ 9 Abs 3, Ausnahme:** Verläuft die Stadtgrenze im Flusslauf, darf die Grenze entlang der Stadtgrenze gezogen werden. Ob dann
-  auch eine andere schräge Linie zulässig ist, sagt der Text nicht: offen.
+* **§ 9 Abs 3:** „nur senkrecht“ ist eine Schranke, keine Erlaubnis: `ja` heißt, Abs 3 steht nicht entgegen; die Reviere
+  müssen daneben die Erfordernisse des Abs 2 erfüllen. Verläuft die Stadtgrenze im Flusslauf, steht Abs 3 der Grenze entlang
+  der Stadtgrenze nicht entgegen. Ob dann auch eine andere schräge Linie in Betracht kommt, sagt der Text nicht: offen.
 * **§ 10 Abs 2:** „kann … anerkannt werden, wenn“ gibt eine Befugnis: Die Voraussetzungen sind notwendig, erfüllt führen sie nicht
   zu einem Anspruch.
 * **§ 10, § 12:** „Insolange“ (Fortdauer der Voraussetzungen) und die Androhung nach § 12 Abs 1 sind Eingaben.
+* **§ 16 und § 12 Abs 3:** § 16 nennt von § 12 nur Abs 2; für Pachtreviere gibt es nur diese eine Maßnahme, Abs 3 wertet das
+  Modell dort nicht aus.
 * **§ 12 Abs 3:** Welche Maßnahme ‚gelinder‘ ist, sagt das Gesetz nicht; `gelinderesGenuegt` ist eine Eingabe des Aufrufers.
 
 ## Rechtsprechung
@@ -134,22 +137,22 @@ inductive Grenzlinie where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 9 Abs 3: Darf die Grenze so gezogen werden? `none`, wenn das Gewässer nicht fließt (dazu sagt der Satz nichts) oder vor 2014.
+/-- § 9 Abs 3: Steht der Absatz der Grenzziehung nicht entgegen? `ja` heißt nicht, dass die Grenze zulässig ist (Abs 2). `none`, wenn das Gewässer nicht fließt (dazu sagt der Satz nichts) oder vor 2014.
 
 @key p9/abs3 -/
-def grenzeZulaessig (tag : Datum) (fliessend stadtgrenzeImFlusslauf : Bool) (linie : Grenzlinie) : Option Wertung :=
+def grenzeStehtNichtEntgegen (tag : Datum) (fliessend stadtgrenzeImFlusslauf : Bool) (linie : Grenzlinie) : Option Wertung :=
   if Datum.lt tag giltAb || !fliessend then none else
     some (match linie with
       | .senkrecht => ja
       | .entlangDerStadtgrenze => ofBool stadtgrenzeImFlusslauf
       | .sonstige => if stadtgrenzeImFlusslauf then offen else nein)
 
-example : grenzeZulaessig ⟨2026, 1, 1⟩ true false .senkrecht = some ja ∧
-    grenzeZulaessig ⟨2026, 1, 1⟩ true false .sonstige = some nein ∧
-    grenzeZulaessig ⟨2026, 1, 1⟩ true true .entlangDerStadtgrenze = some ja ∧
-    grenzeZulaessig ⟨2026, 1, 1⟩ true false .entlangDerStadtgrenze = some nein ∧
-    grenzeZulaessig ⟨2026, 1, 1⟩ true true .sonstige = some offen ∧
-    grenzeZulaessig ⟨2026, 1, 1⟩ false false .sonstige = none := by decide +kernel
+example : grenzeStehtNichtEntgegen ⟨2026, 1, 1⟩ true false .senkrecht = some ja ∧
+    grenzeStehtNichtEntgegen ⟨2026, 1, 1⟩ true false .sonstige = some nein ∧
+    grenzeStehtNichtEntgegen ⟨2026, 1, 1⟩ true true .entlangDerStadtgrenze = some ja ∧
+    grenzeStehtNichtEntgegen ⟨2026, 1, 1⟩ true false .entlangDerStadtgrenze = some nein ∧
+    grenzeStehtNichtEntgegen ⟨2026, 1, 1⟩ true true .sonstige = some offen ∧
+    grenzeStehtNichtEntgegen ⟨2026, 1, 1⟩ false false .sonstige = none := by decide +kernel
 
 /-! ## Anerkennung als Eigenrevier (§ 10) -/
 
@@ -215,17 +218,21 @@ example : anerkennung ⟨2026, 1, 1⟩ { beispielNoe with mitNoe := nein } = som
 
 /-! ## Mitbewirtschaftung benachbarter Wässer (§ 11) -/
 
-/-- § 11 Abs 1: Muss der Berechtigte eines Eigenreviers das benachbarte Wasser aufnehmen?
+/-- § 11 Abs 1 mit § 9 Abs 5: Muss der Berechtigte eines Eigenreviers das benachbarte Wasser aufnehmen? Eine künstliche
+Wasseransammlung (`kuenstlicheAnsammlung`) wird nie einbezogen.
 
 @key p11/abs1 -/
-def aufnahmePflicht (tag : Datum) (eigenrevier auftragDesMagistrats : Bool) (benachbart alleinUngeeignet : Wertung) :
-    Option Wertung :=
+def aufnahmePflicht (tag : Datum) (eigenrevier auftragDesMagistrats kuenstlicheAnsammlung : Bool)
+    (benachbart alleinUngeeignet : Wertung) : Option Wertung :=
   if Datum.lt tag giltAb then none else
-    some (und (ofBool (eigenrevier && auftragDesMagistrats)) (und benachbart alleinUngeeignet))
+    some (und (ofBool (eigenrevier && auftragDesMagistrats && !kuenstlicheAnsammlung)) (und benachbart alleinUngeeignet))
 
-example : aufnahmePflicht ⟨2026, 1, 1⟩ true true ja ja = some ja ∧ aufnahmePflicht ⟨2026, 1, 1⟩ true false ja ja = some nein ∧
-    aufnahmePflicht ⟨2026, 1, 1⟩ false true ja ja = some nein ∧ aufnahmePflicht ⟨2026, 1, 1⟩ true true ja nein = some nein ∧
-    aufnahmePflicht ⟨2026, 1, 1⟩ true true offen ja = some offen := by decide +kernel
+example : aufnahmePflicht ⟨2026, 1, 1⟩ true true false ja ja = some ja ∧
+    aufnahmePflicht ⟨2026, 1, 1⟩ true true true ja ja = some nein ∧
+    aufnahmePflicht ⟨2026, 1, 1⟩ true false false ja ja = some nein ∧
+    aufnahmePflicht ⟨2026, 1, 1⟩ false true false ja ja = some nein ∧
+    aufnahmePflicht ⟨2026, 1, 1⟩ true true false ja nein = some nein ∧
+    aufnahmePflicht ⟨2026, 1, 1⟩ true true false offen ja = some offen := by decide +kernel
 
 /-- § 11 Abs 2: die jährliche Entschädigung in Cent: das Übereinkommen, sonst die Festsetzung des Magistrats (`none`, solange es
 keines von beiden gibt).
@@ -265,7 +272,8 @@ def statthaft : Revier → Massnahme → Bool
   | .pachtrevier, .entzugDerNutzung => true
 
 /-- §§ 12, 16: Ist der Magistrat zur Maßnahme berechtigt? `verstoss`: die Pflichten dieses Gesetzes (insbesondere § 2) oder
-Anordnungen werden nicht befolgt; `angedroht`; `gelinderesGenuegt`: eine gelindere Maßnahme führt noch zum Ziel.
+Anordnungen werden nicht befolgt; `angedroht`; `gelinderesGenuegt`: eine gelindere Maßnahme führt noch zum Ziel (§ 12 Abs 3,
+nur für Eigenreviere ausgewertet, § 16 nennt Abs 3 nicht).
 
 @key p12/abs1
 @key p12/abs2/satz1
@@ -274,7 +282,8 @@ Anordnungen werden nicht befolgt; `angedroht`; `gelinderesGenuegt`: eine gelinde
 def befugt (tag : Datum) (revier : Revier) (m : Massnahme) (verstoss : Wertung) (angedroht : Bool)
     (gelinderesGenuegt : Wertung) : Option Wertung :=
   if Datum.lt tag giltAb then none else
-    some (und (ofBool (statthaft revier m && angedroht)) (und verstoss (nicht gelinderesGenuegt)))
+    some (und (ofBool (statthaft revier m && angedroht))
+      (und verstoss (if revier = .pachtrevier then ja else nicht gelinderesGenuegt)))
 
 /-- Länger als zehn Jahre kann nicht widerrufen werden. -/
 theorem widerruf_hoechstens_zehn_jahre (tag : Datum) (h : Datum.lt tag giltAb = false) (r : Revier) (m : Nat) (hm : 120 < m)
@@ -293,6 +302,8 @@ example : befugt ⟨2026, 1, 1⟩ .eigenrevier (.widerruf 120) ja true nein = so
     befugt ⟨2026, 1, 1⟩ .eigenrevier (.widerruf 12) nein true nein = some nein ∧
     befugt ⟨2026, 1, 1⟩ .pachtrevier (.widerruf 12) ja true nein = some nein ∧
     befugt ⟨2026, 1, 1⟩ .pachtrevier .entzugDerNutzung ja true nein = some ja ∧
+    befugt ⟨2026, 1, 1⟩ .pachtrevier .entzugDerNutzung ja true ja = some ja ∧
+    befugt ⟨2026, 1, 1⟩ .eigenrevier .entzugDerNutzung ja true ja = some nein ∧
     befugt ⟨2026, 1, 1⟩ .eigenrevier .entzugDerNutzung offen true nein = some offen ∧
     befugt ⟨2013, 1, 1⟩ .eigenrevier .entzugDerNutzung ja true nein = none := by decide +kernel
 

@@ -44,14 +44,17 @@ Wortlaut (Auszug):
 
 * **Zahlengrenzen:** „Mehr als“ und „mindestens“ werden mit Kreuzmultiplikation geprüft, ohne Rundung. Nutzungen werden als
   ganze Zahl in einer gemeinsamen Einheit eingegeben.
+* **§ 52 Abs 3 ‚nur zulässig, wenn‘:** Die drei Voraussetzungen sind notwendig, nicht hinreichend (daneben etwa § 53 Abs 2):
+  Sind sie erfüllt, ist das Ergebnis `offen`, `ja` kommt nur aus Abs 3a („ist zulässig, wenn“). Dasselbe gilt für den Text bis
+  31. August 2013.
 * **§ 59 Abs 1 Fünftel (Lesart):** Der Text nennt „mindestens“ ein Fünftel als Untergrenze der Abfindung der Ortsgemeinde.
   Die tatsächliche Nutzung wird als Geldwert in Cent eingegeben; das Fünftel wird auf ganze Cent aufgerundet.
 
 ## Befunde
 
-* Vor dem 1. September 2013 reichte für die Zulässigkeit, dass die Teilung nicht schadete; seither muss sie ohne
-  Übereinkommen (Abs 3a) zusätzlich der Agrarstruktur dienen und für die Stammsitzliegenschaften vorteilhafter sein
-  (`nicht_schaedlich_reicht_nicht`).
+* Vor dem 1. September 2013 schlossen nur eine Gefährdung der Bewirtschaftung oder ein Schaden für Volkswirtschaft oder
+  Landeskultur die Teilung aus; seither muss sie ohne Übereinkommen (Abs 3a) zusätzlich der Agrarstruktur dienen und für die
+  Stammsitzliegenschaften vorteilhafter sein (`nicht_schaedlich_reicht_nicht`).
 * Eine im Einvernehmen zulässige Teilung wird nicht deshalb eingestellt, weil die Voraussetzungen des Abs 3 fehlen
   (`einvernehmen_keine_einstellung`).
 
@@ -59,6 +62,8 @@ Wortlaut (Auszug):
 
 * § 66 (Antrag auf Einzelteilung): siehe `KtnFLG.Wirkungen.einzelteilungMehrheit`.
 * Die Wertungen selbst (Agrarstruktur, Landeskultur, Vorteilhaftigkeit, Bewirtschaftung): Eingaben als `Wertung`.
+* § 53 Abs 1 (Vorfragen), Abs 2 (Teilungsanträge sind zu begründen) und Abs 3 (Abweisung offenkundig aussichtsloser Anträge
+  schon vor der Einleitung).
 * § 55 Abs 4 (Einleitung von Amts wegen).
 * § 59 Abs 1 letzter Satz (größerer Anspruch der Ortsgemeinde aus besonderem Rechtstitel).
 * § 59 Abs 2 (Geldausgleich für „unerhebliche“ Unterschiede), §§ 60 bis 65 außer der Ortsgemeinde-Untergrenze, §§ 67
@@ -87,23 +92,38 @@ structure Voraussetzungen where
   /-- lit c: pflegliche Behandlung und zweckmäßige Bewirtschaftung der Teilflächen gewährleistet -/
   bewirtschaftung : Wertung := .offen
 
-/-- § 52 Abs 3 und 3a K-FLG in der seit 1. September 2013 geltenden Fassung: Alle drei Voraussetzungen, oder (Teilung im
-Einvernehmen) ein Übereinkommen, das nicht den allgemeinen volkswirtschaftlichen Interessen oder den Interessen der
+/-- § 52 Abs 3 lit a bis c K-FLG: alle drei Voraussetzungen. -/
+def abs3Erfuellt (v : Voraussetzungen) : Wertung :=
+  Wertung.und v.agrarstruktur (Wertung.und v.vorteilhafter v.bewirtschaftung)
+
+/-- § 52 Abs 3a K-FLG: ein Übereinkommen, das nicht den allgemeinen volkswirtschaftlichen Interessen oder den Interessen der
 Landeskultur widerspricht. -/
+def abs3aErfuellt (uebereinkommen : Bool) (widerspricht : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool uebereinkommen) widerspricht.nicht
+
+/-- § 52 Abs 3 und 3a K-FLG: Fehlt es an keiner Voraussetzung (des Abs 3 oder, im Einvernehmen, des Abs 3a)? Darauf stellt
+§ 83 Abs 2 und 3 ab. -/
+def voraussetzungenErfuellt (v : Voraussetzungen) (uebereinkommen : Bool) (widerspricht : Wertung) : Wertung :=
+  Wertung.oder (abs3Erfuellt v) (abs3aErfuellt uebereinkommen widerspricht)
+
+/-- § 52 Abs 3 und 3a K-FLG in der seit 1. September 2013 geltenden Fassung: Ist die Teilung zulässig? Abs 3 („nur zulässig,
+wenn“) nennt notwendige Voraussetzungen: Sind sie erfüllt, ist das Ergebnis `offen`; `ja` nur über Abs 3a („ist zulässig,
+wenn“). -/
 def teilungZulaessig (v : Voraussetzungen) (uebereinkommen : Bool) (widerspricht : Wertung) : Wertung :=
-  Wertung.oder (Wertung.und v.agrarstruktur (Wertung.und v.vorteilhafter v.bewirtschaftung))
-    (Wertung.und (Wertung.ofBool uebereinkommen) widerspricht.nicht)
+  Wertung.oder (Wertung.und (abs3Erfuellt v) .offen) (abs3aErfuellt uebereinkommen widerspricht)
 
 /-- Stichtagsfassung: vor der Stammfassung (8. August 1979) `offen`, bis 31. August 2013 die frühere Voraussetzung (nicht gefährdete Bewirtschaftung und nicht
-abträglich), danach `teilungZulaessig`. `gefaehrdet` und `abtraeglich` sind nur für den alten Text maßgeblich. -/
+abträglich; „nur zulässig, wenn“, erfüllt `offen`), danach `teilungZulaessig`. `gefaehrdet` und `abtraeglich` sind nur für den alten Text maßgeblich. -/
 def teilungZulaessigAm (stichtag : Nat) (v : Voraussetzungen) (uebereinkommen : Bool)
     (widerspricht gefaehrdet abtraeglich : Wertung) : Wertung :=
   if stichtag < 19790808 then .offen
-  else if stichtag < 20130901 then Wertung.und gefaehrdet.nicht abtraeglich.nicht
+  else if stichtag < 20130901 then Wertung.und (Wertung.und gefaehrdet.nicht abtraeglich.nicht) .offen
   else teilungZulaessig v uebereinkommen widerspricht
 
-theorem teilung_alle_drei :
-    teilungZulaessig ⟨.ja, .ja, .ja⟩ false .offen = .ja := by decide
+/-- Alle drei Voraussetzungen des Abs 3 allein tragen kein `ja`, das Übereinkommen nach Abs 3a schon. -/
+theorem teilung_alle_drei_offen :
+    teilungZulaessig ⟨.ja, .ja, .ja⟩ false .offen = .offen ∧
+    teilungZulaessig ⟨.ja, .ja, .ja⟩ true .nein = .ja := by decide
 
 theorem teilung_eine_fehlt :
     teilungZulaessig ⟨.ja, .nein, .ja⟩ false .offen = .nein := by decide
@@ -119,13 +139,14 @@ theorem teilung_ohne_uebereinkommen (v : Voraussetzungen) (w : Wertung)
   subst h
   cases a <;> cases c <;> cases w <;> rfl
 
-/-- **Befund:** Was nach dem alten Text zulässig war (nicht gefährdet, nicht abträglich), ist nach dem neuen ohne
+/-- **Befund:** Was nach dem alten Text nicht ausgeschlossen war (nicht gefährdet, nicht abträglich), ist nach dem neuen ohne
 Vorteil für die Stammsitzliegenschaften und ohne Übereinkommen unzulässig. -/
 theorem nicht_schaedlich_reicht_nicht :
-    teilungZulaessigAm 20130831 ⟨.ja, .nein, .ja⟩ false .offen .nein .nein = .ja ∧
+    teilungZulaessigAm 20130831 ⟨.ja, .nein, .ja⟩ false .offen .nein .nein = .offen ∧
     teilungZulaessigAm 20130901 ⟨.ja, .nein, .ja⟩ false .offen .nein .nein = .nein := by decide
 
-example : teilungZulaessigAm 20130831 ⟨.offen, .offen, .offen⟩ false .offen .offen .nein = .offen := by decide
+example : teilungZulaessigAm 20130831 ⟨.offen, .offen, .offen⟩ false .offen .offen .nein = .offen ∧
+    teilungZulaessigAm 20130831 ⟨.ja, .ja, .ja⟩ false .offen .ja .nein = .nein := by decide
 
 /-! ## § 55 Abs 3: Antrag auf Hauptteilung -/
 
@@ -147,7 +168,8 @@ inductive Antragsteller where
 /-- § 55 Abs 3 K-FLG: Der Antrag einer Partei genügt; bei Agrargemeinschaft und Rechtsnachfolgern braucht es die
 Unterschriften von mindestens einem Drittel der gemeinschaftlich Nutzungsberechtigten (Rechtsnachfolger).
 Der Antrag einer Ortsgemeinde muss auf einem Gemeindebeschluss beruhen (Satz 4). `none`: Stichtag vor 2014 (frühere
-Fassung nicht verglichen) oder unmögliche Zahlen. -/
+Fassung nicht verglichen) oder unmögliche Zahlen. `some true` heißt nur, dass Antragsteller und Unterschriften reichen; die
+Begründung des Antrags (§ 53 Abs 2) ist nicht geprüft. -/
 def antragHauptteilungGenuegt (stichtag : Nat) (wer : Antragsteller) (berechtigte unterschriften : Nat) :
     Option Bool :=
   if stichtag < 20140101 ∨ berechtigte < unterschriften then none
@@ -231,13 +253,16 @@ example : abfindungOrtsgemeinde true true 0 10004 = some 2001 := by decide
 /-! ## § 73 Abs 2 und § 75: Anteilsrechte und Gegenleistungen -/
 
 /-- § 73 Abs 2 Satz 2 K-FLG: Durchschnitt der (bereinigten) tatsächlichen Nutzung der letzten zehn Jahre vor der
-Entscheidung über die Einleitung. `none` vor dem 1. Jänner 2014, für ein nicht jährlich auszuübendes Recht (`jaehrlich = false`, dort zählen „alle hiefür maßgebenden
+Entscheidung über die Einleitung. Er gilt nur „In Ermangelung solcher Rechtstitel“ (`keinRechtstitel`: weder Übereinkommen
+noch Urkunden, behördliche Erkenntnisse oder erhobener rechtmäßiger Besitzstand). `none` sonst, vor dem 1. Jänner 2014, für ein nicht jährlich auszuübendes Recht (`jaehrlich = false`, dort zählen „alle hiefür maßgebenden
 Umstände“) und wenn nicht genau zehn Jahreswerte eingegeben werden; ob weniger Werte zu einem Durchschnitt genügen und die
 Ersatzermittlung (Haus- und Gutsbedarf oder alle Umstände) sind nicht modelliert. -/
-def durchschnittNutzung (stichtag : Nat) (jaehrlich : Bool) (jahreswerte : List Nat) : Option Rat :=
-  if 20140101 ≤ stichtag ∧ jaehrlich = true ∧ jahreswerte.length = 10 then some ((jahreswerte.sum : Rat) / 10) else none
+def durchschnittNutzung (stichtag : Nat) (keinRechtstitel jaehrlich : Bool) (jahreswerte : List Nat) : Option Rat :=
+  if 20140101 ≤ stichtag ∧ keinRechtstitel = true ∧ jaehrlich = true ∧ jahreswerte.length = 10 then
+    some ((jahreswerte.sum : Rat) / 10) else none
 
-theorem durchschnitt_konstant (x : Nat) : durchschnittNutzung 20260101 true (List.replicate 10 x) = some (x : Rat) := by
+theorem durchschnitt_konstant_ktn (x : Nat) :
+    durchschnittNutzung 20260101 true true (List.replicate 10 x) = some (x : Rat) := by
   unfold durchschnittNutzung
   rw [ite_eq_left (by simp)]
   congr 1
@@ -245,11 +270,13 @@ theorem durchschnitt_konstant (x : Nat) : durchschnittNutzung 20260101 true (Lis
   have h10 : ((10 : Nat) : Rat) = 10 := by rfl
   rw [h10, Rat.mul_comm, Rat.mul_div_cancel (by decide)]
 
-example : durchschnittNutzung 20260101 true [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] = some (11 / 2 : Rat) := by decide +kernel
-example : durchschnittNutzung 20260101 true [1, 2, 3] = none := by decide
-example : durchschnittNutzung 20260101 false (List.replicate 10 1) = none := by decide
-example : durchschnittNutzung 20131231 true (List.replicate 10 1) = none := by decide
-example : durchschnittNutzung 20140101 true (List.replicate 10 1) ≠ none := by decide +kernel
+example : durchschnittNutzung 20260101 true true [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] = some (11 / 2 : Rat) := by decide +kernel
+example : durchschnittNutzung 20260101 true true [1, 2, 3] = none := by decide
+example : durchschnittNutzung 20260101 true false (List.replicate 10 1) = none := by decide
+/-- Gibt es einen Rechtstitel (etwa eine Urkunde), zählt der Durchschnitt nicht. -/
+example : durchschnittNutzung 20260101 false true (List.replicate 10 1) = none := by decide
+example : durchschnittNutzung 20131231 true true (List.replicate 10 1) = none := by decide
+example : durchschnittNutzung 20140101 true true (List.replicate 10 1) ≠ none := by decide +kernel
 
 /-- § 75 Satz 1 K-FLG: Forderungsrechte (der geltende Text schreibt, offenkundig versehentlich, „Förderungsrechte“) auf Gegenleistungen sind mit dem zwanzigfachen Betrag des reinen Jahreswerts
 (Cent) zu bewerten. `none` vor dem 1. Jänner 2014. -/
@@ -274,13 +301,13 @@ rechtlichen Voraussetzungen fehlen. `none` vor dem 1. September 2013 (frühere F
 def einstellung (stichtag : Nat) (vonAmtsWegen : Bool) (undurchfuehrbar : Wertung) (v : Voraussetzungen)
     (uebereinkommen : Bool) (widerspricht wirtschaftlichRechtlich : Wertung) : Option Wertung :=
   if stichtag < 20130901 then none
-  else some (Wertung.oder (Wertung.oder undurchfuehrbar (teilungZulaessig v uebereinkommen widerspricht).nicht)
+  else some (Wertung.oder (Wertung.oder undurchfuehrbar (voraussetzungenErfuellt v uebereinkommen widerspricht).nicht)
     (Wertung.und (Wertung.ofBool vonAmtsWegen) wirtschaftlichRechtlich.nicht))
 
 theorem einstellung_bei_hindernis (a ue : Bool) (v : Voraussetzungen) (w x : Wertung) :
     einstellung 20260101 a .ja v ue w x = some .ja := by
   simp only [einstellung]
-  cases (teilungZulaessig v ue w) <;> cases a <;> cases x <;> rfl
+  cases (voraussetzungenErfuellt v ue w) <;> cases a <;> cases x <;> rfl
 
 theorem einvernehmen_keine_einstellung :
     einstellung 20260101 false .nein ⟨.nein, .nein, .nein⟩ true .nein .ja = some .nein ∧

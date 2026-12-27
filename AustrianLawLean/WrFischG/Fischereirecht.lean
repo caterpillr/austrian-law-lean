@@ -359,24 +359,36 @@ example : neuerBerechtigter ⟨2026, 1, 1⟩ (.natuerlicheAnsammlung true) = som
     neuerBerechtigter ⟨2013, 12, 31⟩ .teich = none := by decide +kernel
 
 /-- § 7 Abs 3: Entspricht der Anteil `neu` an der neuen Wasserfläche `neuGesamt` dem Anteil `alt` am Altwasser `altGesamt`?
-Flächen in ganzen Einheiten; die Reihenfolge („tunlichst“) ist nicht geprüft.
+Flächen in ganzen Einheiten; die Reihenfolge („tunlichst“) ist nicht geprüft. `none` bei einem Teil, der größer als das
+Ganze ist, oder einem Ganzen von null.
 
 @key p7/abs3 -/
-def flaechenverhaeltnisGewahrt (neu neuGesamt alt altGesamt : Nat) : Bool :=
-  decide (neu * altGesamt = alt * neuGesamt)
+def flaechenverhaeltnisGewahrt (neu neuGesamt alt altGesamt : Nat) : Option Bool :=
+  if neuGesamt < neu ∨ altGesamt < alt ∨ neuGesamt = 0 ∨ altGesamt = 0 then none
+  else some (decide (neu * altGesamt = alt * neuGesamt))
 
 /-- § 7 Abs 3: Sind die Anteile zweier Berechtigter verhältnisgerecht und machen ihre alten Flächen das ganze Altwasser aus, so ist
 damit die ganze neue Fläche verteilt. -/
-theorem verteilung_vollstaendig (n₁ n₂ N a₁ a₂ : Nat) (h₁ : flaechenverhaeltnisGewahrt n₁ N a₁ (a₁ + a₂) = true)
-    (h₂ : flaechenverhaeltnisGewahrt n₂ N a₂ (a₁ + a₂) = true) (hpos : 0 < a₁ + a₂) : n₁ + n₂ = N := by
-  simp only [flaechenverhaeltnisGewahrt, decide_eq_true_eq] at h₁ h₂
+theorem verteilung_vollstaendig (n₁ n₂ N a₁ a₂ : Nat) (h₁ : flaechenverhaeltnisGewahrt n₁ N a₁ (a₁ + a₂) = some true)
+    (h₂ : flaechenverhaeltnisGewahrt n₂ N a₂ (a₁ + a₂) = some true) : n₁ + n₂ = N := by
+  unfold flaechenverhaeltnisGewahrt at h₁ h₂
+  split at h₁
+  · cases h₁
+  rename_i hn
+  split at h₂
+  · cases h₂
+  simp only [Option.some.injEq, decide_eq_true_eq] at h₁ h₂
+  have hpos : 0 < a₁ + a₂ := by omega
   have h : (n₁ + n₂) * (a₁ + a₂) = N * (a₁ + a₂) := by
     rw [Nat.add_mul, h₁, h₂, ← Nat.add_mul, Nat.mul_comm]
   exact Nat.eq_of_mul_eq_mul_right hpos h
 
 /-- Zwei Berechtigte mit 300 und 100 m² Altwasser: 200 m² neue Fläche werden 150 zu 50 verteilt. -/
-example : flaechenverhaeltnisGewahrt 150 200 300 400 = true ∧ flaechenverhaeltnisGewahrt 50 200 100 400 = true ∧
-    flaechenverhaeltnisGewahrt 100 200 300 400 = false := by decide +kernel
+example : flaechenverhaeltnisGewahrt 150 200 300 400 = some true ∧ flaechenverhaeltnisGewahrt 50 200 100 400 = some true ∧
+    flaechenverhaeltnisGewahrt 100 200 300 400 = some false ∧ flaechenverhaeltnisGewahrt 201 200 300 400 = none ∧
+    flaechenverhaeltnisGewahrt 150 200 401 400 = none ∧ flaechenverhaeltnisGewahrt 0 0 300 400 = none ∧
+    flaechenverhaeltnisGewahrt 150 200 0 0 = none ∧ flaechenverhaeltnisGewahrt 200 200 400 400 = some true ∧
+    flaechenverhaeltnisGewahrt 0 200 0 400 = some true := by decide +kernel
 
 /-- Was mit dem Fischereirecht im Altarm geschieht. -/
 inductive Altarm where

@@ -20,8 +20,8 @@ Die Bestimmungen (Dokumentnummern `LNO…`):
   erlassenen Verordnung bei der Aufsichtsbehörde ist ihre Aufhebung nicht mehr zulässig.“
 * **§ 89 Abs 2** (`LNO40085271`): „Der Bürgermeister hat die aufgrund des Überprüfungsergebnisses getroffenen Maßnahmen innerhalb
   von drei Monaten der Aufsichtsbehörde mitzuteilen.“
-* **§ 90 Abs 5** (`LNO40085272`): „Die Genehmigung ist zu versagen, wenn:“ die Maßnahme dem Gesetz widerspricht und der Mangel
-  nicht fristgerecht behoben wird (Z 1), „die Maßnahme nicht im Voranschlag vorgesehen ist und die Folgebelastungen nicht in der
+* **§ 90 Abs 5** (`LNO40085272`): „Die Genehmigung ist zu versagen, wenn:“ die Maßnahme „einer Bestimmung dieses Gesetzes widerspricht“
+  und die Rechtswidrigkeit nicht fristgerecht behoben wird (Z 1), „die Maßnahme nicht im Voranschlag vorgesehen ist und die Folgebelastungen nicht in der
   mittelfristigen Finanzplanung berücksichtigt wurden“ (Z 2), sie nach Abs 1 Z 1 die Gefahr einer dauernden Schmälerung des
   Gemeindevermögens (Z 3) oder nach Z 2 und 3 eine übermäßige Verschuldung mit sich bringt (Z 4).
 * **§ 91 Abs 2** (`LNO40001767`): „Nach fruchtlosem Ablauf der Frist (Abs. 1) oder bei Gefahr im Verzuge kann die
@@ -205,6 +205,7 @@ inductive Massnahme where
 /-- Die Umstände des § 90 Abs 5. -/
 structure Genehmigungslage where
   art : Massnahme
+  /-- Widerspruch zu einer Bestimmung der NÖ Gemeindeordnung, nicht fristgerecht behoben (Z 1) -/
   widerspruchUnbehoben : Wertung := .offen
   nichtImVoranschlag : Bool
   folgenNichtImFinanzplan : Bool

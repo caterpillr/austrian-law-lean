@@ -64,7 +64,9 @@ Abgefragt am 27. Dezember 2026 in den Rechtssätzen (VwGH, VfGH) zu `GdO Stmk 19
 
 ## Lesarten
 
-* **Unschriftliche Beschwerde:** § 98a Abs 3 nennt sie nicht; `offen`.
+* **Unschriftliche oder nicht so eingebrachte Beschwerde:** § 98a Abs 1 verlangt die schriftliche Einbringung bei der
+  Aufsichtsbehörde und gilt für Beschwerden über die Amtsführung von Gemeindeorganen; Abs 3 nennt beides nicht als
+  Ausschlussgrund; `offen`.
 * **Sechs Monate „soll“ (§ 98a):** Die Funktion sagt nur, ob die Frist gewahrt ist, nichts über die Folge.
 * **Verhältnismäßigkeit** ist eine Wertung der Aufsichtsbehörde (`verhaeltnismaessig`) bei der Aufhebung von Bescheiden und
   Beschlüssen und bei der Auflösung als Ermessensentscheidung, nicht dort, wo das Gesetz die Aufhebung oder Auflösung vorschreibt.
@@ -75,7 +77,8 @@ Abgefragt am 27. Dezember 2026 in den Rechtssätzen (VwGH, VfGH) zu `GdO Stmk 19
 
 ## Befunde
 
-* **Nach drei Jahren hebt § 100a keinen Beschluss mehr auf (`beschluss_nach_drei_jahren_nicht_nach_100a`);** in Niederösterreich
+* **Nach drei Jahren hebt § 100a keinen Beschluss mehr auf, der weder Bescheid noch Verordnung betrifft
+  (`beschluss_nach_drei_jahren_nicht_nach_100a`);** in Niederösterreich
   nennt § 92 keine Frist. Die Ungültigkeit nach § 58a Stmk. GemO bleibt unberührt.
 * **Bescheide nach drei Jahren gar nicht mehr (`bescheid_nach_drei_jahren_gesperrt`)**, auch bei Nichtigkeitsgründen.
 * **Anonym oder pseudonym heißt nie weiter behandeln (`anonym_nie_stmk`).**
@@ -103,17 +106,20 @@ open AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
 /-- Die Angaben, von denen § 98a Abs 1 und 3 abhängen. -/
 structure Beschwerde where
   schriftlich : Bool
+  /-- Abs 1: bei der Aufsichtsbehörde eingebracht und über die Amtsführung von Gemeindeorganen. -/
+  beiAufsichtUeberAmtsfuehrung : Bool
   anonymOderPseudonym : Bool
   vonDerselbenPersonErledigt : Bool
   offenbarMutwillig : Wertung := .offen
   genehmigungspflichtigeAngelegenheit : Bool
   verfahrenAnhaengig : Bool
 
-/-- § 98a: Ist die Beschwerde weiter zu behandeln? Unschriftlich: `offen` (Abs 3 nennt das nicht). -/
+/-- § 98a: Ist die Beschwerde weiter zu behandeln? Unschriftlich oder nicht bei der Aufsichtsbehörde über die Amtsführung:
+`offen` (Abs 3 nennt das nicht). -/
 def weiterBehandeln (b : Beschwerde) (stichtag : Datum) : Option Wertung :=
   seit ⟨2019, 12, 3⟩ stichtag
     ((Wertung.ofBool (!b.anonymOderPseudonym && !b.vonDerselbenPersonErledigt && !b.genehmigungspflichtigeAngelegenheit &&
-        !b.verfahrenAnhaengig)).und (b.offenbarMutwillig.nicht.und (if b.schriftlich then .ja else .offen)))
+        !b.verfahrenAnhaengig)).und (b.offenbarMutwillig.nicht.und (if b.schriftlich && b.beiAufsichtUeberAmtsfuehrung then .ja else .offen)))
 
 /-- Eine anonyme oder pseudonyme Beschwerde wird nie weiter behandelt. -/
 theorem anonym_nie_stmk (b : Beschwerde) (h : b.anonymOderPseudonym = true) (s : Datum) : weiterBehandeln b s ≠ some .ja := by
@@ -123,14 +129,15 @@ theorem anonym_nie_stmk (b : Beschwerde) (h : b.anonymOderPseudonym = true) (s :
   · simp [Wertung.ofBool, Wertung.und]
   · simp
 
-example : weiterBehandeln ⟨true, false, false, .nein, false, false⟩ ⟨2026, 1, 1⟩ = some .ja ∧
-    weiterBehandeln ⟨false, false, false, .nein, false, false⟩ ⟨2026, 1, 1⟩ = some .offen ∧
-    weiterBehandeln ⟨true, true, false, .nein, false, false⟩ ⟨2026, 1, 1⟩ = some .nein ∧
-    weiterBehandeln ⟨true, false, true, .nein, false, false⟩ ⟨2026, 1, 1⟩ = some .nein ∧
-    weiterBehandeln ⟨true, false, false, .nein, true, false⟩ ⟨2026, 1, 1⟩ = some .nein ∧
-    weiterBehandeln ⟨true, false, false, .nein, false, true⟩ ⟨2026, 1, 1⟩ = some .nein ∧
-    weiterBehandeln ⟨true, false, false, .ja, false, false⟩ ⟨2026, 1, 1⟩ = some .nein ∧
-    weiterBehandeln ⟨true, false, false, .nein, false, false⟩ ⟨2019, 12, 2⟩ = none := by decide +kernel
+example : weiterBehandeln ⟨true, true, false, false, .nein, false, false⟩ ⟨2026, 1, 1⟩ = some .ja ∧
+    weiterBehandeln ⟨false, true, false, false, .nein, false, false⟩ ⟨2026, 1, 1⟩ = some .offen ∧
+    weiterBehandeln ⟨true, false, false, false, .nein, false, false⟩ ⟨2026, 1, 1⟩ = some .offen ∧
+    weiterBehandeln ⟨true, true, true, false, .nein, false, false⟩ ⟨2026, 1, 1⟩ = some .nein ∧
+    weiterBehandeln ⟨true, true, false, true, .nein, false, false⟩ ⟨2026, 1, 1⟩ = some .nein ∧
+    weiterBehandeln ⟨true, true, false, false, .nein, true, false⟩ ⟨2026, 1, 1⟩ = some .nein ∧
+    weiterBehandeln ⟨true, true, false, false, .nein, false, true⟩ ⟨2026, 1, 1⟩ = some .nein ∧
+    weiterBehandeln ⟨true, true, false, false, .ja, false, false⟩ ⟨2026, 1, 1⟩ = some .nein ∧
+    weiterBehandeln ⟨true, true, false, false, .nein, false, false⟩ ⟨2019, 12, 2⟩ = none := by decide +kernel
 
 /-- § 98a Abs 2 Z 2: Äußerung des beschwerdeführenden Gemeinderates binnen zwei Wochen ab Zustellung der Stellungnahme. -/
 def aeusserungRechtzeitig (zustellung tag stichtag : Datum) : Option Wertung :=
@@ -182,32 +189,37 @@ example : verordnungsPruefung .ja true ⟨2026, 1, 1⟩ = some .aufzuheben ∧
     verordnungsPruefung .offen true ⟨2026, 1, 1⟩ = some .offen ∧
     verordnungsPruefung .ja true ⟨2010, 4, 30⟩ = none := by decide +kernel
 
-/-- § 100a Abs 1: Kann der Beschluss (nicht Bescheid oder Verordnung) aufgehoben werden? Er muss der Behörde zur Kenntnis
+/-- § 100a Abs 1: Kann der Beschluss aufgehoben werden? Für Beschlüsse, die Bescheide oder Verordnungen zum Gegenstand haben
+(`bescheidOderVerordnung`), gilt § 100a nicht: `offen` (dafür §§ 100 und 101). Sonst muss er muss der Behörde zur Kenntnis
 gelangt sein und gegen Gesetz oder Verordnung verstoßen; weder die drei Jahre ab Beschlussfassung dürfen abgelaufen sein noch ein
 gutgläubiger Erwerb aus dem vollzogenen Beschluss vorliegen.
 `verhaeltnismaessig`: Schonung erworbener Rechte und gelindestes Mittel (§ 97 Abs 2) sind gewahrt. -/
-def beschlussAufhebbar (zurKenntnisGelangt : Bool) (verletzt : Wertung) (vollzogen dritterGutglaeubigErworben : Bool)
+def beschlussAufhebbar (bescheidOderVerordnung zurKenntnisGelangt : Bool) (verletzt : Wertung) (vollzogen dritterGutglaeubigErworben : Bool)
     (verhaeltnismaessig : Wertung) (beschlossen tag : Datum) : Option Wertung :=
   seit ⟨2010, 5, 1⟩ tag
-    ((Wertung.ofBool (zurKenntnisGelangt && !(vollzogen && dritterGutglaeubigErworben))).und
+    (if bescheidOderVerordnung then .offen
+     else (Wertung.ofBool (zurKenntnisGelangt && !(vollzogen && dritterGutglaeubigErworben))).und
       (verletzt.und (verhaeltnismaessig.und (binnenMonaten beschlossen tag 36))))
 
 /-- Nach den drei Jahren (und dem nächsten Werktag) ist die Aufhebung ausgeschlossen. -/
-theorem beschluss_nach_drei_jahren_nicht_nach_100a (z v d : Bool) (w : Wertung) (b t : Datum) (h : binnenMonaten b t 36 = .nein) :
-    beschlussAufhebbar z w v d .ja b t ≠ some .ja := by
+theorem beschluss_nach_drei_jahren_nicht_nach_100a (bv z v d : Bool) (w : Wertung) (b t : Datum)
+    (h : binnenMonaten b t 36 = .nein) : beschlussAufhebbar bv z w v d .ja b t ≠ some .ja := by
   unfold beschlussAufhebbar seit
   rw [h]
   split
-  · cases z <;> cases v <;> cases d <;> cases w <;> simp [Wertung.ofBool, Wertung.und]
+  · cases bv <;> cases z <;> cases v <;> cases d <;> cases w <;> simp [Wertung.ofBool, Wertung.und]
   · simp
 
-example : beschlussAufhebbar true .ja false false .ja ⟨2027, 1, 4⟩ ⟨2030, 1, 4⟩ = some .ja ∧
-    beschlussAufhebbar true .ja false false .ja ⟨2027, 1, 4⟩ ⟨2030, 1, 8⟩ = some .nein ∧
-    beschlussAufhebbar false .ja false false .ja ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = some .nein ∧
-    beschlussAufhebbar true .ja true true .ja ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = some .nein ∧
-    beschlussAufhebbar true .ja true false .ja ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = some .ja ∧
-    beschlussAufhebbar true .offen false false .ja ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = some .offen ∧
-    beschlussAufhebbar true .ja false false .ja ⟨2007, 1, 4⟩ ⟨2010, 4, 30⟩ = none := by decide +kernel
+example : beschlussAufhebbar false true .ja false false .ja ⟨2027, 1, 4⟩ ⟨2030, 1, 4⟩ = some .ja ∧
+    beschlussAufhebbar false true .ja false false .ja ⟨2027, 1, 4⟩ ⟨2030, 1, 8⟩ = some .nein ∧
+    beschlussAufhebbar false false .ja false false .ja ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = some .nein ∧
+    beschlussAufhebbar false true .ja true true .ja ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = some .nein ∧
+    beschlussAufhebbar false true .ja true false .ja ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = some .ja ∧
+    beschlussAufhebbar false true .offen false false .ja ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = some .offen ∧
+    beschlussAufhebbar false true .ja false false .ja ⟨2007, 1, 4⟩ ⟨2010, 4, 30⟩ = none := by decide +kernel
+
+/-- Ein Verordnungsbeschluss läuft nicht in die drei Jahre des § 100a. -/
+example : beschlussAufhebbar true true .ja false false .ja ⟨2027, 1, 4⟩ ⟨2030, 1, 8⟩ = some .offen := by decide +kernel
 
 /-! ## § 101: Rechtskräftige Bescheide -/
 

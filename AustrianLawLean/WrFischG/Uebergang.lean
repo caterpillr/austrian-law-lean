@@ -37,6 +37,7 @@ selbst ist nicht gelesen). Für frühere Tage antworten die Übergangsfunktionen
 * **§ 66 Abs 2:** ab dem 14. Dezember 2024 außer Kraft (die geltende Fassung des § 28a führt Abs 3 seit diesem Tag als außer
   Kraft).
 * **§ 66 Abs 3, ein Jahr:** bis 13. Dezember 2022 jedenfalls, am 14. Dezember 2022 je nach Zählweise: offen.
+* **§ 62 Abs 3:** Der Satz ordnet die Anzeige dienstlich wahrgenommener Übertretungen an. Zu anderen sagt er nichts: `none`.
 * **§ 36 Abs 2:** Entspricht die Satzung dem Gesetz nicht, sagt der Text nicht ausdrücklich, was geschieht: offen.
 
 ## Rechtsprechung
@@ -160,15 +161,15 @@ inductive Vorschrift where
   deriving DecidableEq, Repr
 
 /-- § 62 Abs 3 Satz 1: Muss die Landespolizeidirektion eine dienstlich wahrgenommene Übertretung anzeigen? Für andere Vorschriften
-ordnet der Satz nichts an (`none`).
+ordnet der Satz nichts an (`none`), ebenso für nicht dienstlich wahrgenommene: Er sagt nicht, dass sie nicht anzuzeigen sind.
 
 @key p62/abs3/satz1 -/
 def polizeiMussAnzeigen (tag : Datum) (dienstlichWahrgenommen : Bool) : Vorschrift → Option Bool
   | .andere => none
-  | _ => if Datum.lt tag giltAb then none else some dienstlichWahrgenommen
+  | _ => if Datum.lt tag giltAb then none else if dienstlichWahrgenommen then some true else none
 
 example : polizeiMussAnzeigen ⟨2026, 1, 1⟩ true .p27abs1satz2 = some true ∧ polizeiMussAnzeigen ⟨2026, 1, 1⟩ true .p27abs2 = some true ∧
-    polizeiMussAnzeigen ⟨2026, 1, 1⟩ true .p28abs2 = some true ∧ polizeiMussAnzeigen ⟨2026, 1, 1⟩ false .p28abs2 = some false ∧
+    polizeiMussAnzeigen ⟨2026, 1, 1⟩ true .p28abs2 = some true ∧ polizeiMussAnzeigen ⟨2026, 1, 1⟩ false .p28abs2 = none ∧
     polizeiMussAnzeigen ⟨2026, 1, 1⟩ true .andere = none := by decide +kernel
 
 end AustrianLawLean.WrFischG.Uebergang

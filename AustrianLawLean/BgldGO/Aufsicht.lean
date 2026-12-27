@@ -77,8 +77,9 @@ Abgefragt am 27. Dezember 2026 in den Rechtssätzen (VwGH, VfGH) zu `GdO Bgld 20
   Beschlüssen und bei der Auflösung als Ermessensentscheidung, nicht dort, wo das Gesetz die Aufhebung oder Auflösung vorschreibt.
 
 * **Drei Jahre (§ 91 Abs 2):** Endet die Frist an einem freien Tag, ist der Zeitraum bis zum nächsten Werktag `offen`.
-* **Unschriftliche Beschwerde:** § 86b Abs 1 Z 1 verlangt Schriftform, Abs 3 nennt sie nicht als Ausschlussgrund; das Modell gibt
-  `offen`.
+* **Unschriftliche oder nicht so eingebrachte Beschwerde:** § 86b Abs 1 verlangt die schriftliche Einbringung bei der
+  Aufsichtsbehörde und gilt für Beschwerden über die Amtsführung von Gemeindeorganen; Abs 3 nennt beides nicht als
+  Ausschlussgrund; das Modell gibt `offen`.
 * **Ordnungswidrigkeiten:** Der Katalog des § 92a Abs 1 wird als Liste geführt; ob anderes Verhalten darunter fallen kann, lässt
   das Modell `offen`.
 * **Zweidrittelmehrheit (§ 93 Abs 2):** Der Satz sagt nicht, wovon; reichen die Ja-Stimmen für zwei Drittel aller Mitglieder, ist
@@ -148,29 +149,33 @@ example : aufsichtsbehoerde .gemeindeverband false ⟨2026, 3, 2⟩ = some .land
 /-- Eine Aufsichtsbeschwerde über die Amtsführung von Gemeindeorganen. -/
 structure Beschwerde where
   schriftlich : Bool
+  /-- Abs 1: bei der Aufsichtsbehörde eingebracht und über die Amtsführung von Gemeindeorganen. -/
+  beiAufsichtUeberAmtsfuehrung : Bool
   vonDerselbenPersonErledigt : Bool
   offenbarMutwillig : Wertung := .offen
 
-/-- § 86b Abs 1 und 3: Ist die Beschwerde weiter zu behandeln? Bereits erledigt oder offenbar mutwillig: nein. Unschriftlich:
-`offen` (Lesart). -/
+/-- § 86b Abs 1 und 3: Ist die Beschwerde weiter zu behandeln? Bereits erledigt oder offenbar mutwillig: nein. Unschriftlich
+oder nicht bei der Aufsichtsbehörde über die Amtsführung: `offen` (Lesart). -/
 def weiterBehandeln (b : Beschwerde) (stichtag : Datum) : Option Wertung :=
   seit ⟨2017, 10, 2⟩ stichtag
     ((Wertung.und (Wertung.ofBool (!b.vonDerselbenPersonErledigt)) b.offenbarMutwillig.nicht).und
-      (if b.schriftlich then .ja else .offen))
+      (if b.schriftlich && b.beiAufsichtUeberAmtsfuehrung then .ja else .offen))
 
 /-- Eine bereits erledigte Beschwerde wird nie weiter behandelt, gleich wie die übrigen Angaben sind. -/
 theorem erledigt_nie (b : Beschwerde) (h : b.vonDerselbenPersonErledigt = true) (s : Datum) : weiterBehandeln b s ≠ some .ja := by
   unfold weiterBehandeln seit
   rw [h]
   split
-  · cases b.offenbarMutwillig <;> cases b.schriftlich <;> simp [Wertung.und, Wertung.nicht, Wertung.ofBool]
+  · cases b.offenbarMutwillig <;> cases b.schriftlich <;> cases b.beiAufsichtUeberAmtsfuehrung <;>
+      simp [Wertung.und, Wertung.nicht, Wertung.ofBool]
   · simp
 
-example : weiterBehandeln ⟨true, false, .nein⟩ ⟨2026, 3, 2⟩ = some .ja ∧
-    weiterBehandeln ⟨false, false, .nein⟩ ⟨2026, 3, 2⟩ = some .offen ∧
-    weiterBehandeln ⟨true, true, .nein⟩ ⟨2026, 3, 2⟩ = some .nein ∧
-    weiterBehandeln ⟨true, false, .ja⟩ ⟨2026, 3, 2⟩ = some .nein ∧
-    weiterBehandeln ⟨true, false, .nein⟩ ⟨2017, 10, 1⟩ = none := by decide +kernel
+example : weiterBehandeln ⟨true, true, false, .nein⟩ ⟨2026, 3, 2⟩ = some .ja ∧
+    weiterBehandeln ⟨false, true, false, .nein⟩ ⟨2026, 3, 2⟩ = some .offen ∧
+    weiterBehandeln ⟨true, false, false, .nein⟩ ⟨2026, 3, 2⟩ = some .offen ∧
+    weiterBehandeln ⟨true, true, true, .nein⟩ ⟨2026, 3, 2⟩ = some .nein ∧
+    weiterBehandeln ⟨true, true, false, .ja⟩ ⟨2026, 3, 2⟩ = some .nein ∧
+    weiterBehandeln ⟨true, true, false, .nein⟩ ⟨2017, 10, 1⟩ = none := by decide +kernel
 
 /-- § 86b Abs 2 Z 2: Äußerung eines beschwerdeführenden Gemeinderatsmitglieds binnen zwei Wochen ab Zustellung der Mitteilung. -/
 def aeusserungRechtzeitig (zustellung tag stichtag : Datum) : Option Wertung :=

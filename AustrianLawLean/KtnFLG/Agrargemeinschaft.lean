@@ -123,7 +123,7 @@ theorem versagung_sperrt (z : Ziel) (u b a : Wertung) : absonderungBewilligbar z
 theorem ohne_ueberschuss (z : Ziel) (b s a : Wertung) : absonderungBewilligbar z .nein b s a = .nein := by
   cases z <;> cases b <;> cases s <;> cases a <;> rfl
 
-theorem beschluss_grenze :
+theorem beschluss_grenze_ktn :
     beschlussGueltig 10 6 100 51 = some true ∧ beschlussGueltig 10 5 100 90 = some false ∧
     beschlussGueltig 10 9 100 50 = some false ∧ beschlussGueltig 10 11 100 1 = none := by decide
 
@@ -255,8 +255,10 @@ theorem ablehnung_nur_berechtigter (k : Bool) :
     beschwerderecht 20260101 k .ablehnung .antragsteller = antragsberechtigt 20260101 k .antragsteller := by
   cases k <;> decide
 
-theorem kein_beschwerderecht_gegen_genehmigten_beschluss :
-    beschwerderecht 20260101 true .genehmigung .anteilsberechtigter = some false ∧
+theorem kein_beschwerderecht_gegen_genehmigten_beschluss_mit_koerperschaft :
+    beschwerderecht 20260101 true .genehmigung .anteilsberechtigter = some false := by decide
+
+theorem beschwerderecht_genehmigung_ohne_koerperschaft :
     beschwerderecht 20260101 false .genehmigung .anteilsberechtigter = some true := by decide
 
 theorem antrag_nur_obmann :
