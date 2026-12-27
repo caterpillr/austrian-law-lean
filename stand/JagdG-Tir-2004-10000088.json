@@ -259,6 +259,133 @@
         "AustrianLawLean/TirJagdG/Grund.lean"
       ],
       "land": "Tirol"
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40053949",
+      "hash": "sha256:7d9891878f50561fb2ddbf5fd9d73756d0de9d664d4514d924b2b4c4aaaaf281",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Verbote.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LTI40047632",
+      "hash": "sha256:1fa5c858da7f443760bb33f3e659daf28f810ee74c1f346941527bceaac65b42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "37a",
+      "dokumentnummer": "LTI40051035",
+      "hash": "sha256:18eac753e429b55a1d8b742e7c8469d79d891848337deb6af163ac1f19180aa6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "37b",
+      "dokumentnummer": "LTI40051036",
+      "hash": "sha256:9076001d94b44c1d21231c6c08e2ea81480bf6f4b53958330004183795d53019",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "37c",
+      "dokumentnummer": "LTI40051037",
+      "hash": "sha256:fb035c296f155e705bea267d9c6a3c0cef3d00a9e664a2ce77e3e1a5f145cd34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LTI40051038",
+      "hash": "sha256:33c9231c2c7aa2806dd00e2db5fa384d86dff16f545d5528a4b4c4bb1464f1e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LTI40051039",
+      "hash": "sha256:eefa29105b7cc0f74d3d8d2d87aec17b9f3050ab4b5bf1197ac7d9f851beca64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LTI40051040",
+      "hash": "sha256:403d41417b4ae0f4c6ae0e2eb2977bbcd599d83cd3a7a526925d5787209dba44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Verbote.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "LTI40053961",
+      "hash": "sha256:16ce39b571e04cb17adc47bf19b82a29718b446df486898ea28337373dc803b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Abschuss.lean",
+        "AustrianLawLean/TirJagdG/Verbote.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -276,6 +403,22 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/TirJagdG/Pacht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG Tir 2004 §37a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG Tir 2004 §40",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Verbote.lean"
       ]
     }
   ]

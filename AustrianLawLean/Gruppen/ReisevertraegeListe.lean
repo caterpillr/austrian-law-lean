@@ -119,7 +119,7 @@ structure Vertrag where
   ungleich : Bool
   deriving DecidableEq, Repr
 
-/-- Die 151 Einträge, nach Staat und Spalte geordnet. -/
+/-- Die 154 Einträge, nach Staat und Spalte geordnet. -/
 def vertraege : List Vertrag := [
   ⟨.aegypten, .arbeit, 10000121, "BGBl. Nr. 362/1929", false, false, false⟩,
   ⟨.aegypten, .visumDienstpaesse, 20008770, "BGBl. III Nr. 19/2014", false, false, false⟩,
@@ -153,6 +153,7 @@ def vertraege : List Vertrag := [
   ⟨.deutschland, .arbeit, 10008171, "BGBl. Nr. 122/1958", false, false, false⟩,
   ⟨.deutschland, .grenzuebertritt, 10005343, "BGBl. Nr. 329/1969", false, false, false⟩,
   ⟨.deutschland, .grenzuebertritt, 10005653, "BGBl. Nr. 167/1988", false, false, false⟩,
+  ⟨.deutschland, .grenzuebertritt, 20003373, "BGBl. III Nr. 40/2004", false, false, false⟩,
   ⟨.deutschland, .rueckuebernahme, 10006066, "BGBl. III Nr. 19/1998", false, false, false⟩,
   ⟨.ecuador, .visumDienstpaesse, 20002798, "BGBl. III Nr. 79/2003", false, false, false⟩,
   ⟨.elSalvador, .visumAllePaesse, 10005264, "BGBl. Nr. 189/1960", false, false, false⟩,
@@ -216,6 +217,7 @@ def vertraege : List Vertrag := [
   ⟨.polen, .rueckuebernahme, 20004040, "BGBl. III Nr. 56/2005", false, false, false⟩,
   ⟨.polen, .rueckuebernahme, 20004623, "BGBl. III Nr. 39/2006", true, false, false⟩,
   ⟨.polen, .sonstiges, 10006111, "BGBl. III Nr. 122/1999", true, false, false⟩,
+  ⟨.rumaenien, .arbeit, 20006476, "BGBl. III Nr. 107/2009", false, false, false⟩,
   ⟨.rumaenien, .rueckuebernahme, 20001837, "BGBl. III Nr. 27/2002", false, false, false⟩,
   ⟨.russland, .rueckuebernahme, 20007456, "BGBl. III Nr. 140/2011", true, false, false⟩,
   ⟨.russland, .sonstiges, 10005426, "BGBl. Nr. 178/1976", false, false, false⟩,
@@ -225,6 +227,7 @@ def vertraege : List Vertrag := [
   ⟨.schweiz, .arbeit, 10000241, "BGBl. Nr. 204/1951", false, false, false⟩,
   ⟨.schweiz, .arbeit, 10001489, "BGBl. III Nr. 180/1997", true, false, false⟩,
   ⟨.schweiz, .arbeit, 10008160, "BGBl. Nr. 141/1956", false, false, false⟩,
+  ⟨.schweiz, .arbeit, 10008427, "BGBl. Nr. 620/1978", true, false, false⟩,
   ⟨.schweiz, .grenzuebertritt, 10003815, "BGBl. Nr. 116/1948", false, false, false⟩,
   ⟨.schweiz, .grenzuebertritt, 10005251, "BGBl. Nr. 159/1957", false, false, false⟩,
   ⟨.schweiz, .grenzuebertritt, 10005399, "BGBl. Nr. 164/1974", false, false, false⟩,

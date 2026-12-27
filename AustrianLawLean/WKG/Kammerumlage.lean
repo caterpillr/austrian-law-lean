@@ -337,10 +337,11 @@ theorem teilung_summe (auf : Nat) (sz : Saetze) : (teilung auf sz).1 + (teilung 
 
 /-- **Die Umlage 2 hat die Grundlage des Dienstgeberbeitrags** (Definitionssatz, ausgewiesen; § 122 Abs 8, VwGH Ra 2024/15/0044 L02): Der Dienstgeberbeitrag ist die
     Beitragsgrundlage mal dem Beitragssatz; die Beitragsgrundlage ist die der Umlage 2. -/
-theorem ku2_grundlage_wie_db (jahr lohn : Nat) (b : Bool) :
-    FLAG.Dienstgeberbeitrag.beitrag jahr lohn b = ku2Grundlage jahr lohn b * FLAG.Dienstgeberbeitrag.satz jahr / 1000 := by
+theorem ku2_grundlage_wie_db (jahr lohn : Nat) (b : Bool) (f : Option Bool) (s : Nat)
+    (hs : FLAG.Dienstgeberbeitrag.satz jahr f = some s) :
+    FLAG.Dienstgeberbeitrag.beitrag jahr lohn b f = some (ku2Grundlage jahr lohn b * s / 1000) := by
   unfold FLAG.Dienstgeberbeitrag.beitrag ku2Grundlage
-  by_cases h : (b && decide (jahr < 2028)) = true <;> simp [h]
+  by_cases h : (b && decide (jahr < 2028)) = true <;> simp [h, hs]
 
 /-- Bis 2027 fällt für Personen ab dem 60. Lebensjahr keine Umlage 2 an (Grundlage null, § 41 Abs 4 lit f FLAG; Definitionssatz, ausgewiesen: entfaltet `ku2Grundlage`). -/
 theorem ku2_bis_2027_alter (jahr lohn : Nat) (h : jahr < 2028) : ku2Grundlage jahr lohn true = 0 := by

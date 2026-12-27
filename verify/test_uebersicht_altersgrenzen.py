@@ -14,7 +14,8 @@ AB_WANN = {"vorGeburt": "schon vor der Geburt", "geburtstag": "am Geburtstag", "
            "schuljahr": "1. September", "monatsende": "Monatsende", "stichtag": "Monatserster danach",
            "umGeburtstag": "um den Geburtstag", "september": "im September",
            "monatsbeginn": "ab Monatsbeginn", "jahresbeginn": "zu Jahresbeginn", "eintragungsende": "am letzten Eintragungstag",
-           "betriebsversammlung": "am Tag der Betriebsversammlung", "ausschreibung": "am Tag der Ausschreibung"}
+           "betriebsversammlung": "am Tag der Betriebsversammlung", "halbesJahrDanach": "ein halbes Jahr danach",
+           "achtMonateDanach": "acht Monate danach", "ausschreibung": "am Tag der Ausschreibung"}
 fehler: list[str] = []
 
 # Je Zeile: Kennung, Linktexte (Paragraph), Dokumentnummern (bei Unionsrecht CELEX), Modulpfad(e) und Prüfsumme der ganzen Zeile samt
@@ -106,7 +107,10 @@ SOLL = [
     ("hundHalten", "§ 3 Oö. Hundehaltegesetz + § 5a Wiener Tierhaltegesetz", "LOO40025292 LWI40016668", "OoeHHG/Hundehaltung WrTHG/Hundefuehrschein", "a5df9e2a4c"),
     ("schilehrerSalzburg", "§ 17 + § 18 + § 18a Salzburger Schischulgesetz", "LSB40015422 LSB12013342 LSB40015437", "SbgSSchG/Ausbildung", "a62f484b5b"),
     ("waffeMitBewilligung", "§ 11 Waffengesetz", "NOR40271899", "WaffG/Jugendliche", "84f0194691"),
+    ("lehrlingFahrschule", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter6", "f41e01ece5"),
     ("l17", "§ 19 Führerscheingesetz", "NOR40277409", "FSG/Mindestalter", "6bda9f8b4a"),
+    ("lehrlingTheorie", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter6", "08b831113b"),
+    ("lehrlingPraxis", "§ 6 Führerscheingesetz + § 13 Führerscheingesetz", "NOR40188561 NOR40277339", "FSG/Mindestalter6", "93dea9d379"),
     ("wehrpflicht", "§ 10 Wehrgesetz", "NOR40218180", "WG/Wehrpflicht", "75d68ad211"),
     ("privatpilot", "Pilotenverordnung (EU) + § 3 ZLPV", "02011R1178-20260430 NOR40180637", "ZLPV/Mindestalter", "71c2476c93"),
     ("sozialjahr", "§ 7 Freiwilligengesetz", "NOR40254763", "FreiwG/Sozialjahr", "3ece6ec7a0"),
@@ -151,6 +155,7 @@ SOLL = [
     ("bestattung", "§ 13 + § 14 Kärntner Bestattungsgesetz + § 15 Salzburger + § 17 Steiermärkisches Leichenbestattungsgesetz", "LKT40013037 LKT40017354 LSB40020416 LST40000218", "KtnBStG/Bestimmung SbgLBG/Bestimmung StmkLBG/Angehoerige", "5ffcc3bfee"),
     ("berufsreife", "§ 4 Berufsreifeprüfungsgesetz", "NOR40192070", "BRPG/Zugang", "501d19c6aa"),
     ("motorradAVorbesitz", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "6f2a068578"),
+    ("alkoholKlasseF", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter6", "a8094c6ec3"),
     ("studienberechtigungFH", "§ 5 Fachhochschulgesetz", "NOR40196358", "FHG/Studienberechtigung", "036822d8f6"),
     ("jungerErwachsenerEnde", "§ 1 Jugendgerichtsgesetz", "NOR40221713", "JGG/Strafmuendigkeit", "72832d14f3"),
     ("lkw", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "fbdfb21eb1"),
@@ -181,6 +186,7 @@ SOLL = [
     ("grundwehrdienstEnde", "§ 20 Wehrgesetz", "NOR40218184", "WG/Wehrpflicht", "b0dea981c9"),
     ("schulbeihilfe", "§ 2 Schülerbeihilfengesetz", "NOR40153546", "SchBG/Anspruch", "4c5315e148"),
     ("jungfamilieTirol", "§ 2 Tiroler Wohnbauförderungsgesetz", "LTI40051020", "TirWFG/Gleichstellung", "feedf8cf65"),
+    ("jungfamilieWien", "§ 2 Wiener Wohnbauförderungsgesetz", "LWI40017738", "WWFSG/Grundbegriffe", "082c156cba"),
     ("arbeitslos39", "§ 18 Arbeitslosenversicherungsgesetz", "NOR40262564", "AlVG/Arbeitslosengeld", "0ee3a17300"),
     ("ivfFrau", "§ 4 IVF-Fonds-Gesetz", "NOR40235176", "IVFFondsG/Anspruch", "53801099bf"),
     ("eizellenDritter", "§ 3 Fortpflanzungsmedizingesetz", "NOR40168491", "FMedG/Zulaessigkeit", "aa15d7ead1"),
@@ -202,7 +208,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "2a60b964487df00c"
+REST = "954e0c277ffc6fff"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),

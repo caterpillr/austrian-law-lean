@@ -112,3 +112,7 @@ Siehe die Erledigung im Review (Zahlen nach den Änderungen).
 
 * Ob § 6 Abs 3 Satz 2 außerhalb des Bundes gilt (Spannung, RS0125125).
 * Vorfassungen vor den Stichtagen sind nicht gelesen.
+
+## Gate
+
+Volles Gate am 27. Dezember 2026 auf `1992e2724`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).

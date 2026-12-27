@@ -14,9 +14,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/FSG/Geltung1.lean",
         "AustrianLawLean/FSG/Mindestalter.lean",
-        "AustrianLawLean/Faelle/Lehrling.lean",
-        "AustrianLawLean/FSG/Geltung1.lean"
+        "AustrianLawLean/FSG/Mindestalter6.lean",
+        "AustrianLawLean/Faelle/Lehrling.lean"
       ]
     },
     {
@@ -79,6 +80,7 @@
         "AustrianLawLean/FSG/Entziehung.lean",
         "AustrianLawLean/FSG/Vormerksystem.lean",
         "AustrianLawLean/FSG/VormerksystemAllaussagen.lean",
+        "AustrianLawLean/FSG/Zuverlaessigkeit7.lean",
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
         "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
         "AustrianLawLean/Fragen/Geschwindigkeit.lean",
@@ -101,11 +103,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
-        "AustrianLawLean/StVO/Alkohol.lean",
+        "AustrianLawLean/FSG/Fuehrerschein13.lean",
         "AustrianLawLean/FSG/Meldungen.lean",
+        "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
         "AustrianLawLean/Meldepflichten/Uebersicht.lean",
-        "AustrianLawLean/SPG/DiagrammAusweis.lean"
+        "AustrianLawLean/SPG/DiagrammAusweis.lean",
+        "AustrianLawLean/StVO/Alkohol.lean"
       ]
     },
     {
@@ -240,6 +243,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/FSG/Antrag5.lean",
         "AustrianLawLean/FSG/Erteilung.lean",
         "AustrianLawLean/Faelle/FuehrerscheinNachKrankheit.lean"
       ]
@@ -254,6 +258,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/FSG/Gesundheit8.lean",
         "AustrianLawLean/FSG/Gutachten.lean",
         "AustrianLawLean/Faelle/FuehrerscheinNachKrankheit.lean"
       ]
@@ -268,6 +273,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/FSG/Gesundheit8.lean",
         "AustrianLawLean/FSG/Gutachten.lean"
       ]
     },
@@ -281,6 +287,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/FSG/Fahrpruefung10.lean",
         "AustrianLawLean/FSG/Pruefung.lean",
         "AustrianLawLean/FSG/PruefungAllaussagen.lean"
       ],
@@ -300,6 +307,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/FSG/Fahrpruefung10.lean",
         "AustrianLawLean/FSG/Pruefung.lean",
         "AustrianLawLean/FSG/PruefungAllaussagen.lean"
       ],
@@ -323,6 +331,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/FSG/Fahrpruefung10.lean",
         "AustrianLawLean/FSG/Pruefung.lean",
         "AustrianLawLean/FSG/PruefungAllaussagen.lean",
         "AustrianLawLean/FSGPV/Pruefungsfahrzeug.lean"
@@ -342,12 +351,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/FSG/Fuehrerschein13.lean",
+        "AustrianLawLean/FSG/Mehrphasen4a.lean",
+        "AustrianLawLean/FSG/Meldungen.lean",
+        "AustrianLawLean/FSG/Probezeit4.lean",
         "AustrianLawLean/FSG/Pruefung.lean",
         "AustrianLawLean/FSG/PruefungAllaussagen.lean",
-        "AustrianLawLean/FSG/Meldungen.lean",
-        "AustrianLawLean/Meldepflichten/Uebersicht.lean",
-        "AustrianLawLean/FSG/Probezeit4.lean",
-        "AustrianLawLean/FSG/Mehrphasen4a.lean"
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ],
       "historisch": [
         "NOR40030449",
@@ -447,6 +457,45 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/FSG/Mehrphasen4a.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40277408",
+      "hash": "sha256:6ae3d73ba7e8b8a2df04c7cbe5b0b66ff7e5910a79e6526595eb089e15118903",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Mindestalter6.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "18a",
+      "dokumentnummer": "NOR40216164",
+      "hash": "sha256:e30f08a41923a2e1dd73f9eb785aeca2f8384258e91c7d73d45816e131e6622c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Mindestalter6.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "NOR40245589",
+      "hash": "sha256:870d16f50689bed898f2c4c8bdaf39a182233f98f0ca1df7ff76fd2f20fdccc1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Fahrpruefungsverwaltung.lean"
       ]
     }
   ],

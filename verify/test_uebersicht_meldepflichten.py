@@ -13,8 +13,8 @@ SEITE = (ROOT / "site/meldepflichten.md").read_text(encoding="utf-8")
 MODUL = (ROOT / "AustrianLawLean/Meldepflichten/Uebersicht.lean").read_text(encoding="utf-8")
 KOPF = "| Was ist passiert | Wem melden | Bis wann | Wer muss | Gesetz und Modell |"
 ABSCHNITTE = ["Umzug", "Kind", "Heirat, Scheidung, Name", "Arbeit und Krankheit", "Änderungen bei Leistungen", "Todesfall",
-              "Fund, Schenkung, Verlust"]
-ZEILEN_JE_ABSCHNITT = [9, 10, 7, 7, 6, 7, 22]
+              "Fund, Schenkung, Verlust", "Jagd"]
+ZEILEN_JE_ABSCHNITT = [9, 10, 7, 7, 6, 7, 22, 2]
 
 # (Abschnitt, Zeile in diesem Abschnitt ab 1) → (Satz des Moduls, was er enthalten muss, was in „Bis wann“ stehen muss).
 # Zeilen ohne Eintrag stützen sich nur auf den RIS-Verweis (siehe SOLL_NUR_RIS).
@@ -86,6 +86,8 @@ AUS_MODUL = {
     (6, 20): ("waffe_weitergegeben", "geborgt 4).pflicht = .beideMelden", "schriftlich"),
     (6, 21): ("waffe_weitergegeben", "aufReise.melden = .nein", "Für eine Reise melden Sie nichts"),
     (6, 22): ("waffe_griffstueck", "⟨2027, 4, 29⟩ = .nein", "bis 28. April 2027"),
+    (7, 1): ("jagd_abschuss_stmk", "⟨2026, 11, 5⟩ = some .nein", "sieben Werktagen"),
+    (7, 2): ("jagd_abschuss_tirol", "⟨2026, 10, 13⟩ = some .nein", "zehn Tagen"),
 }
 # Zeilen ohne Satz im Übersichtsmodul: nur der RIS-Verweis, ohne Modell.
 SOLL_NUR_RIS = {(5, 2)}
@@ -150,12 +152,14 @@ SOLL_SAETZE = {
     "waffe_griffstueck": "WaffG.AlteWaffenBehalten.teilRechtzeitig ⟨2027, 4, 28⟩ = .ja ∧ WaffG.AlteWaffenBehalten.teilRechtzeitig ⟨2027, 4, 29⟩ = .nein ∧ WaffG.AlteWaffenBehalten.Teil.kategorieB.meldestelle = .waffenbehoerde ∧ WaffG.AlteWaffenBehalten.Teil.kategorieC.meldestelle = .haendler ∧ WaffG.AlteWaffenBehalten.Teil.kriegsmaterial.meldestelle = .verteidigungsminister",
     "fund_passverlust": "PassG.Meldung.verlustSchritt false = .verlustBekanntgeben ∧ PassG.Meldung.verlustSchritt true = .anzeigebestaetigungVorlegen",
     "verlust_unverzueglich": "FSG.Meldungen.verlustFrist = .unverzueglich ∧ KFG.Meldungen.verlustFrist = .unverzueglich ∧ PassG.Meldung.wiederfindenFrist ⟨.gewoehnlicherReisepass, ⟨2030, 1, 1⟩⟩ ⟨2027, 1, 1⟩ = some .unverzueglich ∧ PassG.Meldung.vorlageZurEntwertung true = true ∧ NAG.Meldungen.verlustFrist = .unverzueglich ∧ WaffG.Meldungen.verlustFrist = .unverzueglich",
+    "jagd_abschuss_stmk": "StmkJagdG.Abschuss.meldungRechtzeitig ⟨2026, 10, 23⟩ ⟨2026, 11, 2⟩ = some .ja ∧ StmkJagdG.Abschuss.meldungRechtzeitig ⟨2026, 10, 23⟩ ⟨2026, 11, 3⟩ = some .offen ∧ StmkJagdG.Abschuss.meldungRechtzeitig ⟨2026, 10, 23⟩ ⟨2026, 11, 5⟩ = some .nein",
+    "jagd_abschuss_tirol": "TirJagdG.Abschuss.meldungRechtzeitig ⟨2026, 10, 1⟩ ⟨2026, 10, 11⟩ = some .ja ∧ TirJagdG.Abschuss.meldungRechtzeitig ⟨2026, 10, 1⟩ ⟨2026, 10, 13⟩ = some .nein",
 }
 
 # SHA-256 (10 Stellen) je Tabellenzeile in Seitenreihenfolge. Wer eine Zeile ändert, ändert sie hier mit (nach neuem Lesen).
-SOLL_ZEILEN: list[str] = ["d904e5c57b", "2ec30970c0", "a3bc44c180", "441ae91afb", "1dd3119597", "3dc5bcec56", "c7082c88a2", "a1f524109a", "d4bfe4b3d4", "bdc849ad14", "d9f0a6b8a4", "5cc1e9a8a7", "cc82314d76", "369fa77755", "c1e5bdb39b", "4d5c71ee2c", "23ddac8a70", "aa5180a0ec", "d835f8ed85", "01aa3c137e", "9e6a22ab77", "1c2ec8adc7", "78483890fc", "99684e5262", "b8344f016c", "0fed6e0af9", "00a8e8fb8a", "3861d8ac55", "eb722d772c", "8ea0fe411c", "f65828ae64", "f1138c623a", "1691afa48c", "694b0192ba", "0d4ee66c58", "1d18a51169", "cb65f34e68", "354a9d4bf5", "150604934e", "2803ff97b1", "63c56956b0", "4aeccc3311", "3e038eaf50", "92025e55b2", "9556515eb5", "2e615041b2", "d7a7ac5b10", "aecab24930", "380fa1cd18", "a1a9580a6f", "8bb65e9a3e", "b15e8b7059", "ff909230d1", "c452d7bade", "654fc5f180", "67e2e18f0a", "4cedf0c2bb", "53e5779079", "711acfcc5f", "58bcfecd1f", "0881ee1823", "741cd3efe5", "914b6e08c9", "52c99e6623", "19e20aefd9", "ae2b53e6f0", "6872a792bf", "33ac823a13"]
+SOLL_ZEILEN: list[str] = ["d904e5c57b", "2ec30970c0", "a3bc44c180", "441ae91afb", "1dd3119597", "3dc5bcec56", "c7082c88a2", "a1f524109a", "d4bfe4b3d4", "bdc849ad14", "d9f0a6b8a4", "5cc1e9a8a7", "cc82314d76", "369fa77755", "c1e5bdb39b", "4d5c71ee2c", "23ddac8a70", "aa5180a0ec", "d835f8ed85", "01aa3c137e", "9e6a22ab77", "1c2ec8adc7", "78483890fc", "99684e5262", "b8344f016c", "0fed6e0af9", "00a8e8fb8a", "3861d8ac55", "eb722d772c", "8ea0fe411c", "f65828ae64", "f1138c623a", "1691afa48c", "694b0192ba", "0d4ee66c58", "1d18a51169", "cb65f34e68", "354a9d4bf5", "150604934e", "2803ff97b1", "63c56956b0", "4aeccc3311", "3e038eaf50", "92025e55b2", "9556515eb5", "2e615041b2", "d7a7ac5b10", "aecab24930", "380fa1cd18", "a1a9580a6f", "8bb65e9a3e", "b15e8b7059", "ff909230d1", "c452d7bade", "654fc5f180", "67e2e18f0a", "4cedf0c2bb", "53e5779079", "711acfcc5f", "58bcfecd1f", "0881ee1823", "741cd3efe5", "914b6e08c9", "52c99e6623", "19e20aefd9", "ae2b53e6f0", "6872a792bf", "33ac823a13", "258c5ba0ab", "aa1068b957"]
 # SHA-256 des Textes außerhalb der Tabellen (Einleitung, Hinweise, Verweise, Zahlen).
-SOLL_REST = "64803e2301"
+SOLL_REST = "8dbdc5b787"
 
 
 def summe(s: str) -> str:
@@ -220,11 +224,11 @@ def main() -> None:
             fehler.append(f"Satz {name}: Aussage weicht von SOLL_SAETZE ab")
     stand = {e["dokumentnummer"] for p in (ROOT / "stand").glob("*.json")
              for e in json.loads(p.read_text(encoding="utf-8")).get("normen", [])}
-    for url, nor1, nor2 in re.findall(r"\((https://www\.ris\.bka\.gv\.at/Dokumente/Bundesnormen/(NOR\d+)/(NOR\d+)\.html)\)", SEITE):
+    for url, nor1, nor2 in re.findall(r"\((https://www\.ris\.bka\.gv\.at/Dokumente/(?:Bundes|Landes)normen/((?:NOR|L[A-Z]{2})\d+)/((?:NOR|L[A-Z]{2})\d+)\.html)\)", SEITE):
         if nor1 != nor2 or nor1 not in stand:
             fehler.append(f"RIS-Adresse: {url} (nicht in stand/ oder Nummern verschieden)")
     for url in re.findall(r"\]\((https?://[^)]*)\)", SEITE):
-        if not re.fullmatch(r"https://www\.ris\.bka\.gv\.at/Dokumente/Bundesnormen/NOR\d+/NOR\d+\.html", url):
+        if not re.fullmatch(r"https://www\.ris\.bka\.gv\.at/Dokumente/(?:Bundesnormen/NOR\d+/NOR\d+|Landesnormen/L[A-Z]{2}\d+/L[A-Z]{2}\d+)\.html", url):
             fehler.append(f"fremde oder unvollständige Adresse: {url}")
     for pfad in re.findall(r"\]\((AustrianLawLean/[^)]*)\)", SEITE):
         if not (ROOT / pfad).is_file():
