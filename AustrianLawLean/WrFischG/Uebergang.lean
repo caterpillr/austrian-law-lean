@@ -30,6 +30,8 @@ selbst ist nicht gelesen). Für frühere Tage antworten die Übergangsfunktionen
 
 ## Lesarten
 
+* **§ 28a Abs 3, maßgeblicher Tag:** der Tag, an dem über die Ausstellung entschieden wird. Was für einen vor dem 14. Dezember 2024
+  gestellten, danach erledigten Antrag gilt, regelt § 66 nicht ausdrücklich; das Modell nimmt das am Entscheidungstag geltende Recht.
 * **§ 28a Abs 3, „innerhalb der letzten drei Jahre vor Inkrafttreten“:** ausgestellt vom 14. Dezember 2018 bis zum 13. Dezember
   2021. Ob der 14. Dezember 2018 selbst noch dazugehört, hängt von der Zählweise ab: offen.
 * **§ 66 Abs 2:** ab dem 14. Dezember 2024 außer Kraft (die geltende Fassung des § 28a führt Abs 3 seit diesem Tag als außer
@@ -43,8 +45,9 @@ Abfragen am 27. Dezember 2026 wie in `WrFischG.Fischereirecht`; kein Rechtssatz 
 
 ## Befunde
 
-* **Die alte Karte hilft nicht mehr (`alte_karte_seit_ende_2024_ohne_wirkung`):** Seit dem 14. Dezember 2024 erspart eine vor 2021
-  ausgestellte Fischerkarte den Eignungsnachweis nicht mehr auf diesem Weg; offen bleiben die Wege des § 28a Abs 2 und 4.
+* **Die Übergangsregel ist ausgelaufen (`alte_karte_seit_ende_2024_ohne_wirkung`):** Seit dem 14. Dezember 2024 kann sich niemand
+  mehr auf § 28a Abs 3 berufen. Ob jemand mit früherer Karte überhaupt eine Prüfung braucht, ist damit nicht gesagt: Abs 2 verlangt
+  sie bei der erstmaligen Bewerbung; Abs 4 ist nicht geprüft.
 
 ## Nicht modelliert
 
@@ -77,14 +80,14 @@ def ausserKraft28a3 : Datum := ⟨2024, 12, 14⟩
 
 /-! ## Alte Fischerkarten (§ 28a Abs 3, § 66) -/
 
-/-- § 28a Abs 3 (bis 13. Dezember 2024): Ersetzt eine Karte, die am Tag `ausgestellt` ausgestellt wurde, beim Antrag am Tag `antrag`
-den Eignungsnachweis? Verweigerungsgründe (§ 30) sind nicht geprüft. `none`: Antrag vor dem 14. Dezember 2021.
+/-- § 28a Abs 3 (bis 13. Dezember 2024): Ersetzt eine Karte, die am Tag `ausgestellt` ausgestellt wurde, bei der Entscheidung am Tag
+`entscheidung` den Eignungsnachweis? Verweigerungsgründe (§ 30) sind nicht geprüft. `none`: Entscheidung vor dem 14. Dezember 2021.
 
 @key p28a/abs3
 @key p66/abs2 -/
-def karteErsetztNachweis (antrag ausgestellt : Datum) : Option Wertung :=
-  if Datum.lt antrag inkraft2021 then none else
-    some (if Datum.le ausserKraft28a3 antrag then nein
+def karteErsetztNachweis (entscheidung ausgestellt : Datum) : Option Wertung :=
+  if Datum.lt entscheidung inkraft2021 then none else
+    some (if Datum.le ausserKraft28a3 entscheidung then nein
       else if Datum.lt ausgestellt ⟨2018, 12, 14⟩ || Datum.le inkraft2021 ausgestellt then nein
       else if ausgestellt = ⟨2018, 12, 14⟩ then offen else ja)
 
@@ -95,8 +98,9 @@ theorem alte_karte_im_uebergang :
     karteErsetztNachweis ⟨2021, 12, 13⟩ ⟨2019, 3, 1⟩ = none := by decide +kernel
 
 /-- Ab dem 14. Dezember 2024 hilft keine alte Karte mehr, gleich wann sie ausgestellt wurde. -/
-theorem alte_karte_seit_ende_2024_ohne_wirkung (antrag ausgestellt : Datum) (h : Datum.le ausserKraft28a3 antrag = true)
-    (h' : Datum.lt antrag inkraft2021 = false) : karteErsetztNachweis antrag ausgestellt = some nein := by
+theorem alte_karte_seit_ende_2024_ohne_wirkung (entscheidung ausgestellt : Datum)
+    (h : Datum.le ausserKraft28a3 entscheidung = true) (h' : Datum.lt entscheidung inkraft2021 = false) :
+    karteErsetztNachweis entscheidung ausgestellt = some nein := by
   simp [karteErsetztNachweis, h, h']
 
 example : karteErsetztNachweis ⟨2024, 12, 14⟩ ⟨2019, 3, 1⟩ = some nein ∧
