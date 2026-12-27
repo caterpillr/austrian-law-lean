@@ -2088,6 +2088,7 @@ FRAGEN_GRUPPE = {
     "StrassenEnteignung": 3,  # AustrianLawLean/Fragen/StrassenEnteignung.lean (Enteignung für Landesstraßen)
     "StrassenKtnVbg": 3,  # AustrianLawLean/Fragen/StrassenKtnVbg.lean (Straßen in Kärnten und Vorarlberg)
     "Heime": 2,  # AustrianLawLean/Fragen/Heime.lean (Landes-Heimrecht: Anzeigen, Fristen, Anwendungsbereich)
+    "KtnHeimAufsicht": 2,  # AustrianLawLean/Fragen/KtnHeimAufsicht.lean (K-HG §§ 14, 14a, 15, 18a, 19, 22)
     "HeimeVertiefung": 2,  # AustrianLawLean/Fragen/HeimeVertiefung.lean (wie Heime)
     # Wiener Garagengesetz (Stellplätze, Ladepunkte, Aufstiegshilfe): wie Parken
     "Garagen": 6,

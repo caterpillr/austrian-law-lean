@@ -2268,6 +2268,7 @@ import AustrianLawLean.Fragen.Kriegsopfer
 import AustrianLawLean.Fragen.KriegsopferHinterbliebene
 import AustrianLawLean.Fragen.KriegsopferVerfahren
 import AustrianLawLean.Fragen.Krypto
+import AustrianLawLean.Fragen.KtnHeimAufsicht
 import AustrianLawLean.Fragen.KtnSHGVerfahren
 import AustrianLawLean.Fragen.KuendigungDauerschuld
 import AustrianLawLean.Fragen.Kuendigungsverfahren
@@ -3555,9 +3556,13 @@ import AustrianLawLean.KtnFwG.Pflichten
 import AustrianLawLean.KtnGBWO.Wahlrecht
 import AustrianLawLean.KtnHG.Aenderungen
 import AustrianLawLean.KtnHG.Anwendungsbereich
+import AustrianLawLean.KtnHG.Aufsicht
+import AustrianLawLean.KtnHG.Betriebspflichten
 import AustrianLawLean.KtnHG.Bewilligung
 import AustrianLawLean.KtnHG.Bewohner
+import AustrianLawLean.KtnHG.Innovativ
 import AustrianLawLean.KtnHG.Strafen
+import AustrianLawLean.KtnHG.Uebergang
 import AustrianLawLean.KtnJG.Abschuss
 import AustrianLawLean.KtnJG.Grund
 import AustrianLawLean.KtnJG.Jagdkarte

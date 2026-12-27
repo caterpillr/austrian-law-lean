@@ -60,8 +60,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/KtnHG/Anwendungsbereich.lean",
         "AustrianLawLean/KtnHG/Bewilligung.lean",
-        "AustrianLawLean/KtnHG/Anwendungsbereich.lean"
+        "AustrianLawLean/KtnHG/Uebergang.lean"
       ]
     },
     {
@@ -72,8 +73,11 @@
       "nummer": "1",
       "dokumentnummer": "LKT40019530",
       "dateien": [
+        "AustrianLawLean/KtnHG/Anwendungsbereich.lean",
+        "AustrianLawLean/KtnHG/Aufsicht.lean",
+        "AustrianLawLean/KtnHG/Betriebspflichten.lean",
         "AustrianLawLean/KtnHG/Bewilligung.lean",
-        "AustrianLawLean/KtnHG/Anwendungsbereich.lean"
+        "AustrianLawLean/KtnHG/Uebergang.lean"
       ]
     },
     {
@@ -119,6 +123,122 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/KtnHG/Bewohner.lean"
+      ]
+    },
+    {
+      "kurz": "K-HG",
+      "gesetzesnummer": "10000206",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT12003931",
+      "hash": "sha256:7ef8518727e4ac8669ac3e0995ee047852a848071968e8020bdc54c19b52e319",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnHG/Betriebspflichten.lean"
+      ]
+    },
+    {
+      "kurz": "K-HG",
+      "gesetzesnummer": "10000206",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40017107",
+      "hash": "sha256:ad5c28aba7891f89992c672ce72aff334f6ab8f415b05598c514ce2bd2990e5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnHG/Betriebspflichten.lean"
+      ],
+      "historisch": [
+        "LKT40011761"
+      ]
+    },
+    {
+      "kurz": "K-HG",
+      "gesetzesnummer": "10000206",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "14a",
+      "dokumentnummer": "LKT40019529",
+      "hash": "sha256:29d1f5f884852cdcc3d3e8afd295006cbdfac89ad89dd4a35c85c54768e25f86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnHG/Betriebspflichten.lean"
+      ],
+      "historisch": [
+        "LKT40017102"
+      ]
+    },
+    {
+      "kurz": "K-HG",
+      "gesetzesnummer": "10000206",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40007475",
+      "hash": "sha256:040e42680109e7686867ec45a01fca078a849536da573e0e157314f6513d8a36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnHG/Betriebspflichten.lean"
+      ],
+      "historisch": [
+        "LKT12003942"
+      ]
+    },
+    {
+      "kurz": "K-HG",
+      "gesetzesnummer": "10000206",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "18a",
+      "dokumentnummer": "LKT40017111",
+      "hash": "sha256:15dbf7c8858bc0a0bc106369bfdea25cefef439dc3198ec093ca4af07fa811e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnHG/Innovativ.lean"
+      ],
+      "historisch": [
+        "LKT40011763"
+      ]
+    },
+    {
+      "kurz": "K-HG",
+      "gesetzesnummer": "10000206",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LKT40017112",
+      "hash": "sha256:904c76f88ad8ea0facf58f6fe79057a60624e3d16b23b096b0d04b6b90b261c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnHG/Aufsicht.lean"
+      ],
+      "historisch": [
+        "LKT40011764"
+      ]
+    },
+    {
+      "kurz": "K-HG",
+      "gesetzesnummer": "10000206",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "19a",
+      "dokumentnummer": "LKT40017113",
+      "hash": "sha256:e51f89f5b22e2450709c1fc92f40b6566ae5f27173bcf37ef7b6849d88e562d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnHG/Aufsicht.lean"
+      ],
+      "historisch": [
+        "LKT40011765"
       ]
     }
   ]
