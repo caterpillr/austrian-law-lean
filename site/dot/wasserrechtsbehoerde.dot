@@ -1,0 +1,35 @@
+digraph "Welche Behörde entscheidet\nüber mein Wasserprojekt?\n(§§ 98, 99, 100 WRG)" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Welche Behörde entscheidet\nüber mein Wasserprojekt?\n(§§ 98, 99, 100 WRG)"; labelloc=t; fontname="Helvetica";
+  "projekt" [label="Welches Wasserprojekt\nhaben Sie vor?", URL="docs/AustrianLawLean/WRG/Zustaendigkeit98.html#AustrianLawLean.WRG.Zustaendigkeit98.behoerde", tooltip="Welches Wasserprojekt haben Sie vor?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151473/NOR40151473.html", fillcolor="#dbe9f7"];
+  "werke" [label="Kraftwerk an der Donau, als\nGroßkraftwerk erklärtes Kraftwerk\noder Sperre über 30 m Höhe oder\nmit mehr als 5 Millionen m³ Wasser?\n§ 100 Abs 1 lit b bis d WRG", URL="docs/AustrianLawLean/WRG/Zustaendigkeit98.html#AustrianLawLean.WRG.Zustaendigkeit98.bmWerke", tooltip="Kraftwerk an der Donau, als Großkraftwerk erklärtes Kraftwerk oder Sperre über 30 m Höhe oder mit mehr als 5 Millionen m³ Wasser? § 100 Abs 1 lit b bis d WRG", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40191817/NOR40191817.html", fillcolor="#f2f2f2"];
+  "versorgungBM" [label="Wasserversorgung für mehr als\n1 000 000 Einwohner (nicht nur\nVerteilungsanlagen)?\n§ 100 Abs 1 lit f WRG", URL="docs/AustrianLawLean/WRG/Zustaendigkeit98.html#AustrianLawLean.WRG.Zustaendigkeit98.bmVersorgung", tooltip="Wasserversorgung für mehr als 1 000 000 Einwohner (nicht nur Verteilungsanlagen)? § 100 Abs 1 lit f WRG", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40191817/NOR40191817.html", fillcolor="#f2f2f2"];
+  "raum" [label="Erhebliche Auswirkungen auf\nGewässer anderer Staaten, oder\ngroßräumige Verbesserung des Wasser-\nhaushalts oder Zwangsverband,\njeweils über zwei oder mehr Länder?\n§ 100 Abs 1 lit e, g, h WRG", URL="docs/AustrianLawLean/WRG/Zustaendigkeit98.html#AustrianLawLean.WRG.Zustaendigkeit98.bmRaum", tooltip="Erhebliche Auswirkungen auf Gewässer anderer Staaten, oder großräumige Verbesserung des Wasser- haushalts oder Zwangsverband, jeweils über zwei oder mehr Länder? § 100 Abs 1 lit e, g, h WRG", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40191817/NOR40191817.html", fillcolor="#f2f2f2"];
+  "zugewiesenBM" [label="Nennt eine andere Stelle des\nGesetzes dafür ausdrücklich den\nBundesminister?\n§ 100 Abs 1 lit a WRG", URL="docs/AustrianLawLean/WRG/Zustaendigkeit98.html#AustrianLawLean.WRG.Zustaendigkeit98.bmListe", tooltip="Nennt eine andere Stelle des Gesetzes dafür ausdrücklich den Bundesminister? § 100 Abs 1 lit a WRG", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40191817/NOR40191817.html", fillcolor="#f2f2f2"];
+  "kraft" [label="Wasserkraftanlage mit mehr als\n500 kW Höchstleistung?\n§ 99 Abs 1 lit b WRG", URL="docs/AustrianLawLean/WRG/Zustaendigkeit98.html#AustrianLawLean.WRG.Zustaendigkeit98.lhListe", tooltip="Wasserkraftanlage mit mehr als 500 kW Höchstleistung? § 99 Abs 1 lit b WRG", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40152040/NOR40152040.html", fillcolor="#f2f2f2"];
+  "versorgungLH" [label="Wasserversorgung für mehr als\n15 000 Einwohner? Oder (nicht bei\nBewässerung) Entnahme von mehr als\n300 l/min aus Grundwasser oder Quellen\nbzw. 1 000 l/min aus Flüssen und Seen?\n§ 99 Abs 1 lit c WRG", URL="docs/AustrianLawLean/WRG/Zustaendigkeit98.html#AustrianLawLean.WRG.Zustaendigkeit98.lhVersorgung", tooltip="Wasserversorgung für mehr als 15 000 Einwohner? Oder (nicht bei Bewässerung) Entnahme von mehr als 300 l/min aus Grundwasser oder Quellen bzw. 1 000 l/min aus Flüssen und Seen? § 99 Abs 1 lit c WRG", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40152040/NOR40152040.html", fillcolor="#f2f2f2"];
+  "abwasser" [label="Abwasser aus Siedlungsgebieten,\nKläranlage mit mehr als\n20 000 EW60?\n§ 99 Abs 1 lit d WRG", URL="docs/AustrianLawLean/WRG/Zustaendigkeit98.html#AustrianLawLean.WRG.Zustaendigkeit98.lhListe", tooltip="Abwasser aus Siedlungsgebieten, Kläranlage mit mehr als 20 000 EW60? § 99 Abs 1 lit d WRG", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40152040/NOR40152040.html", fillcolor="#f2f2f2"];
+  "zuordnungLH" [label="Grenzgewässer zum Ausland, vom\nGesetz dem Landeshauptmann zugewiesen\noder Angelegenheit eines Wasserverbands\noder einer Zwangsgenossenschaft\n(nicht deren Anlagen)?\n§ 99 Abs 1 lit a, e WRG", URL="docs/AustrianLawLean/WRG/Zustaendigkeit98.html#AustrianLawLean.WRG.Zustaendigkeit98.lhListe", tooltip="Grenzgewässer zum Ausland, vom Gesetz dem Landeshauptmann zugewiesen oder Angelegenheit eines Wasserverbands oder einer Zwangsgenossenschaft (nicht deren Anlagen)? § 99 Abs 1 lit a, e WRG", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40152040/NOR40152040.html", fillcolor="#f2f2f2"];
+  "bundesminister" [label="BUNDESMINISTER\n(Land- und Forstwirtschaft,\nUmwelt und Wasserwirtschaft)\n§ 100 WRG", URL="docs/AustrianLawLean/WRG/Zustaendigkeit98.html#AustrianLawLean.WRG.Zustaendigkeit98.bmZustaendig", tooltip="BUNDESMINISTER (Land- und Forstwirtschaft, Umwelt und Wasserwirtschaft) § 100 WRG", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40191817/NOR40191817.html", fillcolor="#c7e9c0", peripheries=2];
+  "landeshauptmann" [label="LANDESHAUPTMANN\n§ 99 WRG", URL="docs/AustrianLawLean/WRG/Zustaendigkeit98.html#AustrianLawLean.WRG.Zustaendigkeit98.lhListe", tooltip="LANDESHAUPTMANN § 99 WRG", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40152040/NOR40152040.html", fillcolor="#c7e9c0", peripheries=2];
+  "bvb" [label="BEZIRKSVERWALTUNGSBEHÖRDE\n(Bezirkshauptmannschaft oder\nMagistrat)\n§ 98 Abs 1 WRG", URL="docs/AustrianLawLean/WRG/Zustaendigkeit98.html#AustrianLawLean.WRG.Zustaendigkeit98.behoerde", tooltip="BEZIRKSVERWALTUNGSBEHÖRDE (Bezirkshauptmannschaft oder Magistrat) § 98 Abs 1 WRG", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151473/NOR40151473.html", fillcolor="#d0d0d0", peripheries=2];
+  "projekt" -> "werke" [label=""];
+  "werke" -> "bundesminister" [label="ja"];
+  "werke" -> "versorgungBM" [label="nein"];
+  "versorgungBM" -> "bundesminister" [label="ja"];
+  "versorgungBM" -> "raum" [label="nein"];
+  "raum" -> "bundesminister" [label="ja"];
+  "raum" -> "zugewiesenBM" [label="nein"];
+  "zugewiesenBM" -> "bundesminister" [label="ja"];
+  "zugewiesenBM" -> "kraft" [label="nein"];
+  "kraft" -> "landeshauptmann" [label="ja"];
+  "kraft" -> "versorgungLH" [label="nein"];
+  "versorgungLH" -> "landeshauptmann" [label="ja"];
+  "versorgungLH" -> "abwasser" [label="nein"];
+  "abwasser" -> "landeshauptmann" [label="ja"];
+  "abwasser" -> "zuordnungLH" [label="nein"];
+  "zuordnungLH" -> "landeshauptmann" [label="ja"];
+  "zuordnungLH" -> "bvb" [label="nein"];
+}
