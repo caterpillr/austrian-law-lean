@@ -67,7 +67,7 @@ Abgefragt am 27. Dezember 2026 in den Rechtssätzen (VwGH, VfGH) zu `GdO Stmk 19
 * **Unschriftliche Beschwerde:** § 98a Abs 3 nennt sie nicht; `offen`.
 * **Sechs Monate „soll“ (§ 98a):** Die Funktion sagt nur, ob die Frist gewahrt ist, nichts über die Folge.
 * **Verhältnismäßigkeit** ist eine Wertung der Aufsichtsbehörde (`verhaeltnismaessig`) bei der Aufhebung von Bescheiden und
-  Beschlüssen und bei der Auflösung als Ermessensentscheidung, nicht dort, wo das Gesetz sie vorschreibt.
+  Beschlüssen und bei der Auflösung als Ermessensentscheidung, nicht dort, wo das Gesetz die Aufhebung oder Auflösung vorschreibt.
 
 * **Drei Jahre, sechs Monate:** Endet die Frist an einem freien Tag, ist der Zeitraum bis zum nächsten Werktag `offen`.
 * **§ 101 Abs 1 zweiter Satz:** Die zusätzliche Behebung bei Dienstverhältnissen verlangt, dass das Organ den Verstoß kannte oder
@@ -83,7 +83,8 @@ Abgefragt am 27. Dezember 2026 in den Rechtssätzen (VwGH, VfGH) zu `GdO Stmk 19
 ## Nicht modelliert
 
 * § 58a (Ungültigkeit bestimmter Beschlüsse ohne Aufhebungsbescheid).
-* § 97 (Aufsichtsbehörde), § 98 (Auskunfts- und Prüfungsrecht), § 99 (Genehmigungsvorbehalte nach anderen Gesetzen), § 101c
+* § 97 (Aufsichtsbehörde), § 98 (Auskunfts- und Prüfungsrecht), § 99 (Genehmigungsvorbehalte nach anderen Gesetzen; nach Abs 2 werden
+  genehmigungsbedürftige Maßnahmen erst mit der Genehmigung rechtswirksam), § 101c
   (Verwaltungsstrafen), § 101d (Widmung der Geldstrafen), § 103 Abs 2, 3, 5 und 6 (Regierungskommissär), § 104 (Verfahren,
   AVG-Ausschluss), § 105 (Parteistellung). § 90 steht in `StmkGO/Haushalt.lean`.
 -/

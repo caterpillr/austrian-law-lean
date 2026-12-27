@@ -34,7 +34,7 @@ Wortlaut (Auszug):
 
 §§ 43, 44 und 91 gelten laut RIS seit der Stammfassung. § 85 gilt in dieser Fassung seit dem 1. Jänner 2014; Abs 3 und 6
 lauteten am 31. Dezember 2013 (`LKT40007435`) gleich. § 73 Abs 4a steht auch in der Fassung bis 31. Dezember 2013
-(`LKT40007434`) in diesem Wortlaut. Frühere Fassungen sind nicht verglichen: Die
+(`LKT40007434`) in diesem Wortlaut. Fassungen vor der bis 31. Dezember 2013 geltenden sind nicht verglichen: Die
 Funktionen zu § 73 Abs 4a und § 85 geben deshalb vor dem 1. Jänner 2014 `none`; die zu §§ 43, 44 und 91 haben keinen Stichtag.
 
 ## Lesarten
@@ -170,32 +170,37 @@ inductive Verhaeltnis where
   | sonstige
 
 /-- § 73 Abs 4a: Zählt die Person zum Haushalt der Familie? Sie muss im gemeinsamen Haushalt leben.
-`none` vor dem 1. Jänner 2014. -/
+`none` vor dem 1. Jänner 2014. `v` ist eine andere Person als die Partei; für `sonstige` mit gemeinsamem Haushalt `none`,
+weil der Text die Aufzählung nicht ausdrücklich abschließt. -/
 def haushaltsmitglied (stichtag : Nat) (gemeinsamerHaushalt : Bool) (v : Verhaeltnis) : Option Bool :=
-  if stichtag < 20140101 then none else some <| gemeinsamerHaushalt && match v with
+  if stichtag < 20140101 then none
+  else if gemeinsamerHaushalt = false then some false
+  else match v with
     | .ehegatte | .eingetragenerPartner | .wahlOderPflege | .lebensgefaehrte
-    | .kindOderEnkelDesLebensgefaehrten => true
-    | .verwandtGerade g => decide (1 ≤ g)
-    | .verwandtSeite g => decide (2 ≤ g ∧ g ≤ 4)
-    | .verschwaegertGerade g => decide (1 ≤ g)
-    | .verschwaegertSeite g => decide (g = 2)
-    | .sonstige => false
+    | .kindOderEnkelDesLebensgefaehrten => some true
+    | .verwandtGerade g => some (decide (1 ≤ g))
+    | .verwandtSeite g => some (decide (2 ≤ g ∧ g ≤ 4))
+    | .verschwaegertGerade g => some (decide (1 ≤ g))
+    | .verschwaegertSeite g => some (decide (g = 2))
+    | .sonstige => none
 
 theorem seitenlinie_bis_vierten_grad :
     haushaltsmitglied 20260101 true (.verwandtSeite 4) = some true ∧ haushaltsmitglied 20260101 true (.verwandtSeite 5) = some false ∧
     haushaltsmitglied 20260101 true (.verschwaegertSeite 2) = some true ∧ haushaltsmitglied 20260101 true (.verschwaegertSeite 3) = some false ∧
-    haushaltsmitglied 20260101 true (.verwandtGerade 7) = some true ∧ haushaltsmitglied 20260101 true .sonstige = some false := by decide
+    haushaltsmitglied 20260101 true (.verwandtGerade 7) = some true ∧ haushaltsmitglied 20260101 true .sonstige = none := by decide
 
 theorem ohne_gemeinsamen_haushalt (v : Verhaeltnis) : haushaltsmitglied 20260101 false v = some false := by
   simp [haushaltsmitglied]
 
 example : haushaltsmitglied 20260101 false .ehegatte = some false := ohne_gemeinsamen_haushalt .ehegatte
 example : haushaltsmitglied 20131231 true .ehegatte = none := by decide
+example : haushaltsmitglied 20140101 true .ehegatte = some true := by decide
 
 /-! ## §§ 43 und 44: Waldzusammenlegung und Flurbereinigung -/
 
 /-- § 43 Abs 2: Braucht die Änderung des Flächenausmaßes des Wirtschaftswaldes die Zustimmung der Partei? `altAr`, `neuAr`
-in Ar. `none` ohne früheres Ausmaß. -/
+in Ar; gemeint ist nur Wirtschaftswald (ohne besondere forstrechtliche Beschränkungen, kein Waldboden außer Ertrag, § 43 Abs 2
+Satz 2). `none` ohne früheres Ausmaß. -/
 def waldAenderungZustimmungNoetig (altAr neuAr : Nat) : Option Bool :=
   if altAr = 0 then none
   else some (decide (altAr < 2 * (neuAr - altAr) ∨ altAr < 2 * (altAr - neuAr)))

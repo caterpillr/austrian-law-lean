@@ -43,18 +43,18 @@ Die Bestimmungen (Dokumentnummern `LBG…`):
   Landesregierung auszuschreiben.“
 * **§ 86 Abs 6** (`LBG40028819`): „Das Aufsichtsrecht ist unter möglichster Bedachtnahme auf die Eigenverantwortlichkeit der
   Gemeinde und unter möglichster Schonung erworbener Rechte Dritter auszuüben.“
+* **§ 43** (`LBG40010439`): Beschlüsse unter Nichtbeachtung der §§ 37, 38 Abs 2 und 41 Abs 1 und 2 „sind mit Nichtigkeit
+  bedroht und von der Aufsichtsbehörde innerhalb von drei Jahren nach Beschlussfassung als nichtig zu erklären“.
 
 ## Annahme zum Anwendungsbereich
 
 Alle Funktionen setzen eine Angelegenheit des eigenen Wirkungsbereichs aus dem Bereich der Landesvollziehung voraus
 (§ 86 Abs 1 Bgld. GemO, `LBG40028819`). Das Aufsichtsrecht sichert die Gesetzmäßigkeit „bei Besorgung des eigenen Wirkungsbereichs aus dem Bereich der
 Landesvollziehung“.
-* **§ 43** (`LBG40010439`): Beschlüsse unter Nichtbeachtung der §§ 37, 38 Abs 2 und 41 Abs 1 und 2 „sind mit Nichtigkeit
-  bedroht und von der Aufsichtsbehörde innerhalb von drei Jahren nach Beschlussfassung als nichtig zu erklären“.
 
 ## Geltungsbeginn
 
-§ 86 ab dem 12. Dezember 2025, § 86b und § 90 ab dem 2. Oktober 2017, § 87 ab dem 1. Jänner 2020, § 89 ab dem 13. August 2003,
+§ 86 ab dem 12. Dezember 2025, § 86b und § 90 ab dem 2. Oktober 2017, § 87 ab dem 1. Jänner 2020, § 43 ab dem 29. Mai 2010, § 89 ab dem 13. August 2003,
 § 91 ab dem 1. Jänner 2014, §§ 92 und 92a ab dem 1. Jänner 2020, § 93 ab dem 2. Oktober 2017. Die Funktionen nehmen den Tag der
 Aufsichtsmaßnahme und geben für einen früheren Tag `none`. Ältere Fassungen sind nicht gelesen.
 
@@ -64,11 +64,9 @@ Abgefragt am 27. Dezember 2026 in den Rechtssätzen (VwGH, VfGH) zu `GdO Bgld 20
 
 * **VwGH 10. April 2012, 2011/06/0213** (`ECLI:AT:VWGH:2012:2011060213.X04`): Die Nichtigerklärung ist eine
   Ermessensentscheidung; die nachteiligen Wirkungen des Bescheids sind gegen die Rechtssicherheit abzuwägen. `ja` von
-  `bescheidAufhebbar` heißt deshalb nur, dass die Aufhebung zulässig sein kann, nie dass sie zu erfolgen hat.
-* §§ 90 und 93: keine weitere Entscheidung verarbeitet; zu § 93 ohne Treffer.
-
-* **VwGH 10. April 2012, 2011/06/0213** (`ECLI:AT:VWGH:2012:2011060213.X04`): »Für eine Nichtigerklärung auf Grund ihres
+  `bescheidAufhebbar` heißt deshalb nur, dass die Aufhebung zulässig sein kann, nie dass sie zu erfolgen hat. »Für eine Nichtigerklärung auf Grund ihres
   Charakters als Ermessensentscheidung reicht es nicht aus, dass die Tatbestandsmerkmale des § 68 Abs. 4 AVG erfüllt sind.«
+* §§ 90 und 93: keine weitere Entscheidung verarbeitet; zu § 93 ohne Treffer.
 
 * **VwGH 1. Dezember 2015, Ra 2015/06/0107** (`ECLI:AT:VWGH:2015:RA2015060107.L01`, Beschluss über die aufschiebende Wirkung):
   Befristungen der Nichtigerklärung im verwiesenen Gesetz gelten »auch in den Fällen des § 91 Abs. 1 Z 4«.
@@ -76,7 +74,7 @@ Abgefragt am 27. Dezember 2026 in den Rechtssätzen (VwGH, VfGH) zu `GdO Bgld 20
 ## Lesarten
 
 * **Verhältnismäßigkeit** ist eine Wertung der Aufsichtsbehörde (`verhaeltnismaessig`) bei der Aufhebung von Bescheiden und
-  Beschlüssen und bei der Auflösung als Ermessensentscheidung, nicht dort, wo das Gesetz sie vorschreibt.
+  Beschlüssen und bei der Auflösung als Ermessensentscheidung, nicht dort, wo das Gesetz die Aufhebung oder Auflösung vorschreibt.
 
 * **Drei Jahre (§ 91 Abs 2):** Endet die Frist an einem freien Tag, ist der Zeitraum bis zum nächsten Werktag `offen`.
 * **Unschriftliche Beschwerde:** § 86b Abs 1 Z 1 verlangt Schriftform, Abs 3 nennt sie nicht als Ausschlussgrund; das Modell gibt
@@ -263,7 +261,8 @@ example : verordnungsPruefung .ja true ⟨2026, 1, 1⟩ = some .aufzuheben ∧
     verordnungsPruefung .ja true ⟨2003, 8, 12⟩ = none := by decide +kernel
 
 /-- § 90 Abs 2: Kann die Aufsichtsbehörde den Beschluss (nicht Verordnung oder Bescheid) aufheben? Sie „kann“, muss nicht.
-`verhaeltnismaessig`: Schonung erworbener Rechte Dritter ist gewahrt (§ 86 Abs 6). -/
+`verhaeltnismaessig`: Schonung erworbener Rechte Dritter ist gewahrt (§ 86 Abs 6). Nicht für die Verfahrensverstöße des § 43,
+die zur Nichtigerklärung verpflichten: siehe `nichtigerklaerungPflicht`. -/
 def beschlussAufhebbar (verletztGesetzOderVerordnung verhaeltnismaessig : Wertung) (stichtag : Datum) : Option Wertung :=
   seit ⟨2017, 10, 2⟩ stichtag (verletztGesetzOderVerordnung.und verhaeltnismaessig)
 
@@ -324,21 +323,34 @@ example :
 
 /-- § 92 Abs 2: Kann die Aufsichtsbehörde anstelle der Gemeinde handeln? Die Gemeinde erfüllt eine Verpflichtung nicht, und
 entweder ist die mit Bescheid gesetzte Frist fruchtlos abgelaufen oder es ist Gefahr im Verzug. Für Bescheide anstelle säumiger
-Organe (Abs 3) nie. -/
-def ersatzvornahmeZulaessig (pflichtNichtErfuellt fristFruchtlosAbgelaufen gefahrImVerzug : Wertung) (bescheidAnstelle : Bool)
-    (stichtag : Datum) : Option Wertung :=
+Organe (Abs 3) nie. `unbedingtNotwendig`: § 92 nennt diese Schranke nicht, sie folgt aus Art 119a Abs 7 Satz 2 B-VG
+(`NOR40139689`): „Die Zulässigkeit der Ersatzvornahme als Aufsichtsmittel ist auf die Fälle unbedingter Notwendigkeit zu
+beschränken.“ -/
+def ersatzvornahmeZulaessig (pflichtNichtErfuellt fristFruchtlosAbgelaufen gefahrImVerzug unbedingtNotwendig : Wertung)
+    (bescheidAnstelle : Bool) (stichtag : Datum) : Option Wertung :=
   seit ⟨2020, 1, 1⟩ stichtag
-    (if bescheidAnstelle then .nein else pflichtNichtErfuellt.und (fristFruchtlosAbgelaufen.oder gefahrImVerzug))
+    (if bescheidAnstelle then .nein
+     else pflichtNichtErfuellt.und ((fristFruchtlosAbgelaufen.oder gefahrImVerzug).und unbedingtNotwendig))
+
+/-- Ohne unbedingte Notwendigkeit nie, auch bei abgelaufener Frist oder Gefahr im Verzug. -/
+theorem ersatzvornahme_nie_ohne_notwendigkeit (a b c : Wertung) (d : Bool) (s : Datum) :
+    ersatzvornahmeZulaessig a b c .nein d s ≠ some .ja := by
+  unfold ersatzvornahmeZulaessig seit
+  split
+  · cases d <;> cases a <;> cases b <;> cases c <;> simp [Wertung.und, Wertung.oder]
+  · simp
 
 /-- Bei Gefahr im Verzug braucht es keinen Fristablauf. -/
 theorem gefahr_ersetzt_frist (s : Datum) (h : Datum.le ⟨2020, 1, 1⟩ s = true) :
-    ersatzvornahmeZulaessig .ja .nein .ja false s = some .ja := by
+    ersatzvornahmeZulaessig .ja .nein .ja .ja false s = some .ja := by
   simp [ersatzvornahmeZulaessig, seit, h, Wertung.und, Wertung.oder]
 
-example : ersatzvornahmeZulaessig .ja .ja .nein false ⟨2026, 1, 1⟩ = some .ja ∧
-    ersatzvornahmeZulaessig .ja .nein .nein false ⟨2026, 1, 1⟩ = some .nein ∧
-    ersatzvornahmeZulaessig .ja .ja .ja true ⟨2026, 1, 1⟩ = some .nein ∧
-    ersatzvornahmeZulaessig .nein .ja .ja false ⟨2026, 1, 1⟩ = some .nein := by decide +kernel
+example : ersatzvornahmeZulaessig .ja .ja .nein .ja false ⟨2026, 1, 1⟩ = some .ja ∧
+    ersatzvornahmeZulaessig .ja .nein .nein .ja false ⟨2026, 1, 1⟩ = some .nein ∧
+    ersatzvornahmeZulaessig .ja .ja .ja .ja true ⟨2026, 1, 1⟩ = some .nein ∧
+    ersatzvornahmeZulaessig .nein .ja .ja .ja false ⟨2026, 1, 1⟩ = some .nein ∧
+    ersatzvornahmeZulaessig .ja .ja .nein .nein false ⟨2026, 1, 1⟩ = some .nein ∧
+    ersatzvornahmeZulaessig .ja .ja .nein .offen false ⟨2026, 1, 1⟩ = some .offen := by decide +kernel
 
 /-- Die Ordnungswidrigkeiten des § 92a Abs 1. -/
 inductive Ordnungswidrigkeit where

@@ -64,3 +64,44 @@ Klassen: 1 falsches Ergebnis, 2 zu fest oder Voraussetzung fehlt, 3 Ungenauigkei
 | 11 | Lesart zu § 4 Abs 1 neu gefasst. |
 | 12 | `frage_gartenteich` nennt „künstlich angelegt“. |
 | Prüfblatt | § 2 wirkt über §§ 12 und 16 (Eingabe `verstoss`). |
+
+## Zweite Durchsicht
+
+Unabhängige zweite Gegenprüfung am 27. Dezember 2026: erst die RIS-Texte (samt §§ 2, 8, 13, 14, 16 bis 21, 26 bis 29, 68), dann das
+Modell. Nicht gebaut. Kein Fund der Klasse 1.
+
+### Funde
+
+1. **Kl. 2, `WrFischG.Fischereirecht.berechtigter`, `Fragen.WienFischereirecht.frage_stadt`.** Die Antwort nennt als Ausnahmen nur
+   alte Rechte und den Durchstich (§§ 4 und 7 Abs 2). Bei neuen künstlichen Wasseransammlungen steht das Recht aber „dem Eigentümer
+   der Anlage“ zu (§ 7 Abs 6), auch wenn das Bett öffentliches Gut ohne eingetragenen Eigentümer ist; für neue künstliche Gerinne gilt
+   § 7 Abs 5, für den verbundenen Altarm § 7 Abs 4. `berechtigter ⟨2026, 6, 1⟩ (.oeffentlichErsichtlich false) false` sagt für einen
+   solchen Teich `stadtWien`, `neuerBerechtigter … .teich` dagegen `eigentuemerDerAnlage`. Vorschlag: Docstring von `ausnahmeRecht`
+   und Antwort auf „§§ 4 und 7 (etwa Durchstich oder neu angelegter Teich)“ erweitern.
+2. **Kl. 4, `Fischereirecht.Entnahme.nichtEntgegen` (Behebung zu Fund 3).** „er nennt nur eine notwendige Bedingung (Abs 4 lässt
+   Ausnahmen durch Verordnung zu)“: Die Verordnung nach § 1 Abs 4 nimmt von der sinngemäßen Anwendung der Fischereiregeln aus, nicht
+   von Abs 3. Vorschlag: „(Abs 4 erstreckt die übrigen Regeln des Gesetzes sinngemäß auf diese Tiere, Ausnahmen durch Verordnung)“.
+3. **Kl. 4, `WrFischG.Uebergang`, Befund ‚Die Übergangsregel ist ausgelaufen‘.** „kann sich niemand mehr auf § 28a Abs 3 berufen“ gilt
+   nur nach der Lesart zum Entscheidungstag; für Anträge von vor dem 14. Dezember 2024 regelt § 66 nichts ausdrücklich. Vorschlag:
+   „Wird seit dem 14. Dezember 2024 entschieden, hilft § 28a Abs 3 nach der Lesart oben nicht mehr.“
+4. **Kl. 4, `WrFischG.Revierbildung`, Lesart zu § 9 Abs 1.** „Für ein unverbundenes künstliches Gerinne ist das Ergebnis offen“:
+   `einbeziehung` gibt bei `untergeordnet = ja` `darfUnterbleiben`. Vorschlag: „… ist offen, ob es einzuteilen ist; bei
+   untergeordneter Bedeutung darf die Einbeziehung jedenfalls unterbleiben.“
+
+### Bestätigt
+
+* Die übrigen Behebungen (Funde 1, 2, 4 bis 12) führen keinen neuen Fehler ein; § 15 Abs 1 Sätze 1 und 2 lauten in `LWI40008645`
+  wie in der geltenden Fassung.
+* Grenztage: Vorlage nach Aufforderung am 7. April 2026 bis 5. Mai 2026; Aufforderung am 27. November 2026 bis 28. Dezember 2026;
+  Vermutung 31. Dezember 1918 / 1. Jänner 1919; alte Karte 14. Dezember 2018 und 14. Dezember 2024; alte Anlagen 14. Dezember 2022.
+* Nachgelesen: §§ 2, 8 und 14 (ohne eigene Folge für die modellierten Fragen; § 14 ist als nicht modelliert ausgewiesen).
+* Die Rechtsprechungsabfrage ist lokal nicht zwischengespeichert und wurde nicht wiederholt.
+
+### Erledigung der zweiten Durchsicht
+
+| Fund | Erledigung |
+|---|---|
+| 1 | Docstring und Antwort nennen auch neue Gewässer (§ 7). |
+| 2 | Klammer neu gefasst. |
+| 3 | Befund nennt die Lesart zum Entscheidungstag. |
+| 4 | Lesart berichtigt. |

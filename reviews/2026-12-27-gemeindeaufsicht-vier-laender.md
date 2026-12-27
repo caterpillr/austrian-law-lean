@@ -122,3 +122,41 @@ Grenztage § 98a (18./19. 1. 2027), § 103 Abs 4 (1./2. 9. 2027), 750-Euro-Grenz
 | 9 | behoben: Gegenstand `genehmigung87`, Docstring zu § 86 Abs 5 |
 | 10 | behoben: Lesarten |
 | 11 | behoben: §§ 43 und 58a im Prüfblatt, Grenztag berichtigt |
+
+## Zweite Durchsicht
+
+Ablauf: erst Gesetzestext und Signaturen, dann die Module. Klassen: 1 falsches Rechtsergebnis, 2 fehlende Bedingung oder irreführend, 3 kleiner, 4 Text.
+
+1. **Klasse 1, `BgldGO/Aufsicht.lean`, `ersatzvornahmeZulaessig`: Die unbedingte Notwendigkeit fehlt.** Art 119a Abs 7 Satz 2 B-VG (`NOR40139689`): „Die Zulässigkeit der Ersatzvornahme als Aufsichtsmittel ist auf die Fälle unbedingter Notwendigkeit zu beschränken.“ § 92 Abs 2 Bgld. GemO wiederholt das nicht, die Schranke gilt aber von Verfassungs wegen. Das Modell gibt bei abgelaufener Frist ohne jede Notwendigkeit `ja` (Beispiel `.ja .ja .nein false`). Vorschlag: Eingabe `unbedingtNotwendig : Wertung`, mit `und` verknüpft, B-VG im Kopf und Docstring nennen (vgl. `BVG.Gemeindeaufsicht`), Satz „ohne Notwendigkeit nie“. Im Prüfblatt steht zu Art 119a „eine Abweichung davon wurde nicht geprüft“.
+
+2. **Klasse 1, `NOeGO/Aufsicht.lean`, `aufloesung` (Folge der Korrektur zu Teil A Nr. 3):** Ohne Organwahlen, unterbesetzt **und** mit Gründen nach Abs 1 kommt `.nicht` (Beispiel `⟨.ja, .ja, .ja, 21, 13, false⟩`). Docstring und Lesart sagen, ob § 94 Abs 2 Satz 2 („Eine Auflösung des Gemeinderates ist nicht zulässig bevor die Wahlen …“) auch Abs 1 sperrt, sei offen. Dann ist auch in diesem Fall `.offen` richtig; jetzt ist der schlechter besetzte Gemeinderat strenger geschützt als der voll besetzte (dort `.offen`). Vorschlag: ohne Organwahlen bei Gründen `.nein` → `.nicht`, sonst `.offen`, unabhängig von der Besetzung; `vor_organwahlen_unterbesetzt_nicht` braucht die Voraussetzung, dass beide Gründe `.nein` sind; Beispiel und Lesart anpassen.
+
+3. **Klasse 3, `NOeGO/Aufsicht.lean`, Befund „Beschlüsse müssen aufgehoben werden“:** „Anders als im Burgenland … ist es eine Pflicht“ ist zu weit: § 43 Bgld. GemO verlangt bei Verfahrensverstößen die Nichtigerklärung („sind … als nichtig zu erklären“). Vorschlag: „Anders als bei § 90 Abs 2 Bgld. GemO und § 103 Oö. GemO; das Burgenland kennt die Pflicht nur bei den Verfahrensverstößen des § 43.“
+
+4. **Klasse 3, `BgldGO.Aufsicht.beschlussAufhebbar`:** Der Docstring verweist nicht auf § 43. Wer einen Beschluss mit Verstoß gegen §§ 37, 38 Abs 2 oder 41 mit `verhaeltnismaessig = .nein` prüft, bekommt `nein`, obwohl binnen drei Jahren für nichtig zu erklären ist. Vorschlag: Satz im Docstring („nicht für die Fälle des § 43, siehe `nichtigerklaerungPflicht`“).
+
+5. **Klasse 4, Kopf `BgldGO/Aufsicht.lean`:** Der Punkt zu § 43 samt dem halben Satz „Das Aufsichtsrecht sichert …“ ist unter „Annahme zum Anwendungsbereich“ geraten (gehört zur Liste der Bestimmungen); 2011/06/0213 steht zweimal; § 43 fehlt unter „Geltungsbeginn“, obwohl `nichtigerklaerungPflicht` vor dem 2. Oktober 2017 `none` gibt (Fassung laut RIS ab 29. Mai 2010).
+
+6. **Klasse 4, Lesart „Verhältnismäßigkeit“ in den vier Aufsichtsmodulen:** „nicht dort, wo das Gesetz sie vorschreibt“ meint „wo das Gesetz die Aufhebung oder Auflösung vorschreibt“. In Niederösterreich nennt der Satz zudem Beschlüsse, obwohl `beschlussAufzuheben` (§ 92 Abs 1, Pflicht) keine solche Wertung hat.
+
+7. **Klasse 4, `NOeGO.Aufsicht.abhilfeZulaessig`:** § 91 Abs 1 betrifft nur eine „durch Gesetz auferlegte Verpflichtung zur Erbringung einer Leistung“. Docstring und Eingabe `pflichtNichtErfuellt` sollten das sagen.
+
+8. **Klasse 4, Oö. und Provisorium:** Im Kopf von `OoeGO/Aufsicht.lean` steht die Lesart zu den vier Wochen zweimal. Der Docstring von `Provisorium.Lage` ist verstümmelt („in Oberösterreich geregelt, sonst `offen`, `provisoriumDesGemeinderats` nur im Burgenland“).
+
+9. **Klasse 4, Prüfblatt, § 99 Stmk. GemO:** „keine Wirkung: Verweis“ trifft Abs 2 nicht: Genehmigungsbedürftige Maßnahmen „werden erst mit der Genehmigung rechtswirksam“. Das steht in keinem der Aufsichtsfunktionen; wenn es auch `StmkGO/Haushalt.lean` nicht abbildet, unter „Nicht modelliert“ nennen.
+
+Nachgelesen ohne Wirkung: § 106g Stmk. GemO (Berufungsverfahren, alte Energiegemeinschaften) und § 97 Bgld. GemO (Übergangsbestimmungen). Die Rechtssätze wurden nicht erneut abgerufen.
+
+### Erledigung der zweiten Durchsicht
+
+| Fund | Erledigung |
+|---|---|
+| 1 | Eingabe `unbedingtNotwendig` in `BgldGO.Aufsicht.ersatzvornahmeZulaessig`, B-VG zitiert, Satz `ersatzvornahme_nie_ohne_notwendigkeit`. |
+| 2 | Ohne Organwahlen: ohne Gründe nach Abs 1 `nicht`, sonst `offen`, unabhängig von der Besetzung; Satz, Beispiel und Lesart angepasst. |
+| 3 | Befund eingeschränkt. |
+| 4 | Verweis auf § 43 im Docstring. |
+| 5 | Kopf geordnet, doppelten Eintrag zusammengeführt, Geltungsbeginn § 43 ergänzt. |
+| 6 | Satz zur Verhältnismäßigkeit in vier Modulen neu gefasst. |
+| 7 | Docstring nennt die Leistungspflicht nach § 91 Abs 1. |
+| 8 | Doppelte Lesart entfernt, Docstring `Lage` neu. |
+| 9 | § 99 Abs 2 Stmk. GemO unter „Nicht modelliert“. |

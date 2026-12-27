@@ -77,9 +77,8 @@ Abgefragt am 27. Dezember 2026 in den Rechtssätzen (VwGH, VfGH) zu `GdO OÖ 199
   an einem freien Ende bleibt `offen`.
 
 * **Verhältnismäßigkeit** ist eine Wertung der Aufsichtsbehörde (`verhaeltnismaessig`) bei der Aufhebung von Bescheiden und
-  Beschlüssen und bei der Auflösung als Ermessensentscheidung, nicht dort, wo das Gesetz sie vorschreibt.
+  Beschlüssen und bei der Auflösung als Ermessensentscheidung, nicht dort, wo das Gesetz die Aufhebung oder Auflösung vorschreibt.
 
-* **Vier Wochen (§ 101 Abs 2):** An einem freien Ende bleibt bis zum nächsten Werktag `offen`, ob die Anhörung schon gilt.
 * **Unbedingte Notwendigkeit (§ 104 Abs 2):** „jedenfalls“ nennt Beispiele, keine abschließende Liste; ohne eines davon ist es
   `offen`.
 * **Drei Jahre (§ 103 Abs 2):** ab Zustellung der Ausfertigung, bei bloß mündlicher Verkündung ab dieser.

@@ -59,7 +59,7 @@ Wortlaut (Auszug):
 
 * § 66 (Antrag auf Einzelteilung): siehe `KtnFLG.Wirkungen.einzelteilungMehrheit`.
 * Die Wertungen selbst (Agrarstruktur, Landeskultur, Vorteilhaftigkeit, Bewirtschaftung): Eingaben als `Wertung`.
-* § 55 Abs 4 (Einleitung von Amts wegen) und der Gemeindebeschluss nach § 55 Abs 3 Satz 4.
+* § 55 Abs 4 (Einleitung von Amts wegen).
 * § 59 Abs 1 letzter Satz (größerer Anspruch der Ortsgemeinde aus besonderem Rechtstitel).
 * § 59 Abs 2 (Geldausgleich für „unerhebliche“ Unterschiede), §§ 60 bis 65 außer der Ortsgemeinde-Untergrenze, §§ 67
   bis 72, 74, 76 bis 82, 84.
@@ -185,7 +185,8 @@ example : antragHauptteilungGenuegt 20260101 .agrargemeinschaft 30 12 = some tru
 
 /-- § 56 K-FLG: Beschwerde einer Agrargemeinschaft oder der Rechtsnachfolger ehemaliger Untertanen. Bestehen
 Verwaltungssatzungen, muss sie ihnen entsprechen (`entsprichtSatzung`); sonst muss sie die Mehrheit der Berechtigten
-unterfertigen, die mehr als die Hälfte der Nutzungen bezogen hat. -/
+unterfertigen, die mehr als die Hälfte der Nutzungen bezogen hat. Das sind nur Formerfordernisse: `ja` heißt nicht, dass die
+Beschwerde auch sonst wirksam ist (Frist und übrige Voraussetzungen sind nicht geprüft). -/
 def beschwerdeHauptteilungWirksam (stichtag : Nat) (satzungen : Bool) (entsprichtSatzung : Wertung)
     (berechtigte unterfertiger nutzungGesamt nutzungUnterfertiger : Nat) : Option Wertung :=
   if stichtag < 20140101 ∨ berechtigte < unterfertiger ∨ nutzungGesamt < nutzungUnterfertiger then none
@@ -230,12 +231,13 @@ example : abfindungOrtsgemeinde true true 0 10004 = some 2001 := by decide
 /-! ## § 73 Abs 2 und § 75: Anteilsrechte und Gegenleistungen -/
 
 /-- § 73 Abs 2 Satz 2 K-FLG: Durchschnitt der (bereinigten) tatsächlichen Nutzung der letzten zehn Jahre vor der
-Entscheidung über die Einleitung. `none` vor dem 1. Jänner 2014 und wenn nicht genau zehn Jahreswerte eingegeben werden; ob weniger Werte zu einem Durchschnitt genügen und die
+Entscheidung über die Einleitung. `none` vor dem 1. Jänner 2014, für ein nicht jährlich auszuübendes Recht (`jaehrlich = false`, dort zählen „alle hiefür maßgebenden
+Umstände“) und wenn nicht genau zehn Jahreswerte eingegeben werden; ob weniger Werte zu einem Durchschnitt genügen und die
 Ersatzermittlung (Haus- und Gutsbedarf oder alle Umstände) sind nicht modelliert. -/
-def durchschnittNutzung (stichtag : Nat) (jahreswerte : List Nat) : Option Rat :=
-  if 20140101 ≤ stichtag ∧ jahreswerte.length = 10 then some ((jahreswerte.sum : Rat) / 10) else none
+def durchschnittNutzung (stichtag : Nat) (jaehrlich : Bool) (jahreswerte : List Nat) : Option Rat :=
+  if 20140101 ≤ stichtag ∧ jaehrlich = true ∧ jahreswerte.length = 10 then some ((jahreswerte.sum : Rat) / 10) else none
 
-theorem durchschnitt_konstant (x : Nat) : durchschnittNutzung 20260101 (List.replicate 10 x) = some (x : Rat) := by
+theorem durchschnitt_konstant (x : Nat) : durchschnittNutzung 20260101 true (List.replicate 10 x) = some (x : Rat) := by
   unfold durchschnittNutzung
   rw [ite_eq_left (by simp)]
   congr 1
@@ -243,11 +245,13 @@ theorem durchschnitt_konstant (x : Nat) : durchschnittNutzung 20260101 (List.rep
   have h10 : ((10 : Nat) : Rat) = 10 := by rfl
   rw [h10, Rat.mul_comm, Rat.mul_div_cancel (by decide)]
 
-example : durchschnittNutzung 20260101 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] = some (11 / 2 : Rat) := by decide +kernel
-example : durchschnittNutzung 20260101 [1, 2, 3] = none := by decide
-example : durchschnittNutzung 20131231 (List.replicate 10 1) = none := by decide
+example : durchschnittNutzung 20260101 true [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] = some (11 / 2 : Rat) := by decide +kernel
+example : durchschnittNutzung 20260101 true [1, 2, 3] = none := by decide
+example : durchschnittNutzung 20260101 false (List.replicate 10 1) = none := by decide
+example : durchschnittNutzung 20131231 true (List.replicate 10 1) = none := by decide
+example : durchschnittNutzung 20140101 true (List.replicate 10 1) ≠ none := by decide +kernel
 
-/-- § 75 Satz 1 K-FLG: Forderungsrechte auf Gegenleistungen sind mit dem zwanzigfachen Betrag des reinen Jahreswerts
+/-- § 75 Satz 1 K-FLG: Forderungsrechte (der geltende Text schreibt, offenkundig versehentlich, „Förderungsrechte“) auf Gegenleistungen sind mit dem zwanzigfachen Betrag des reinen Jahreswerts
 (Cent) zu bewerten. `none` vor dem 1. Jänner 2014. -/
 def gegenleistungswert (stichtag jahreswertCent : Nat) : Option Nat :=
   if stichtag < 20140101 then none else some (20 * jahreswertCent)
@@ -259,6 +263,7 @@ theorem gegenleistung_zwanzigfach_monoton (a b : Nat) (h : a < b) :
 
 example : gegenleistungswert 20260101 12050 = some 241000 := by decide
 example : gegenleistungswert 20131231 12050 = none := by decide
+example : gegenleistungswert 20140101 12050 = some 241000 := by decide
 
 /-! ## § 83 Abs 2 und 3: Einstellung des Einzelteilungsverfahrens -/
 

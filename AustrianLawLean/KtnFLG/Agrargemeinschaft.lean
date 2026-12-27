@@ -100,7 +100,8 @@ def beschlussGueltig (mitglieder zustimmende anteile anteileZustimmende : Nat) :
 
 /-- § 49 Abs 4 und 5: Darf die Absonderung bewilligt werden? `ueberschussNutzung`: die Nutzungen übersteigen den
 ordentlichen Bedarf der Stammsitzliegenschaft. `zersplitterung` (Abs 5 lit a) und `anderweitig` (Abs 5 lit b) sind
-Versagungsgründe. `beschluss` ist nur bei lit c maßgeblich. „wenn und insoweit“: Der Umfang der Bewilligung (nur der
+Versagungsgründe (beim Erwerb durch die Gemeinschaft gibt es keine neue Liegenschaft; `anderweitig` ist dort `.nein`).
+`beschluss` ist nur bei lit c maßgeblich. „wenn und insoweit“: Der Umfang der Bewilligung (nur der
 überschießende Teil) ist nicht Teil des Ergebnisses. „kann … bewilligt werden“: `ja` heißt, die Voraussetzungen sind
 erfüllt, nicht dass die Behörde muss. -/
 def absonderungBewilligbar (ziel : Ziel) (ueberschussNutzung : Wertung) (beschluss : Wertung)

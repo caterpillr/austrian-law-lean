@@ -22,7 +22,8 @@ theorem frage_ufer : rechtstitel .uferEigentum = false := by decide +kernel
 
 open AustrianLawLean.WrFischG.Fischereirecht in
 /-- **Frage:** Gehört in Wien das Fischereirecht in einem Gewässer, dessen Bett öffentliches Gut ohne eingetragenen Eigentümer ist,
-der Stadt Wien? **Antwort:** Ja, außer es ist ein altes Recht oder ein Recht an einem Durchstich (§§ 4 und 7 Abs 2). -/
+der Stadt Wien? **Antwort:** Ja, außer es besteht ein altes Recht oder das Gewässer ist neu entstanden (etwa Durchstich oder neu angelegter
+Teich); dann kann es anderen zustehen (§§ 4 und 7). -/
 theorem frage_stadt : berechtigter ⟨2026, 6, 1⟩ (.oeffentlichErsichtlich false) false = some .stadtWien := by decide +kernel
 
 open AustrianLawLean.WrFischG.Fischereirecht in

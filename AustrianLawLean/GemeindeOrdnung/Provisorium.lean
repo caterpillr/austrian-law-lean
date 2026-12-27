@@ -79,8 +79,8 @@ def Land.beginn : Land → Datum
   | .noe | .ooe => ⟨2020, 1, 1⟩
   | .bgld => ⟨2003, 8, 13⟩
 
-/-- Stand des Haushaltsjahres, in dem der Stichtag liegt. `aufgehoben`: in Oberösterreich geregelt, sonst `offen`, `provisoriumDesGemeinderats`
-nur im Burgenland. -/
+/-- Stand des Haushaltsjahres, in dem der Stichtag liegt. `aufgehoben`: nur Oberösterreich regelt diesen Fall, sonst ist das Ergebnis `offen`.
+`provisoriumDesGemeinderats` zählt nur im Burgenland. -/
 structure Lage where
   voranschlagBeschlossen : Bool
   aufgehoben : Bool

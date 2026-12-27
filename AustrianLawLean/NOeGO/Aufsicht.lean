@@ -67,14 +67,15 @@ Abgefragt am 27. Dezember 2026 in den Rechtssätzen (VwGH, VfGH) zu `GdO NÖ 197
 ## Lesarten
 
 * **Organwahlen (§ 94 Abs 2 Satz 2):** Der Satz steht im Absatz über die Pflicht, spricht aber von „Eine Auflösung“. Ohne
-  Wahlen gibt das Modell bei Unterbesetzung `nicht`, bei Gründen nach Abs 1 allein `offen`.
+  Wahlen gibt das Modell ohne Gründe nach Abs 1 `nicht`, mit Gründen `offen`, gleich wie viele Mandate besetzt sind.
 * **Zwei Drittel (§ 121):** 23 Mandate ergeben 15.
 * **Frist des § 89 Abs 2:** Der Text nennt keinen Beginn; gerechnet ab Übermittlung nur `ja` oder `offen`.
 * **§ 90 Abs 5 Z 3 Satz 2** (keine Schmälerung bei Einnahmesteigerungen und anderen Vorteilen) ist Teil der Wertung
   `gefahrDauernderSchmaelerung`.
 
 * **Verhältnismäßigkeit** ist eine Wertung der Aufsichtsbehörde (`verhaeltnismaessig`) bei der Aufhebung von Bescheiden und
-  Beschlüssen und bei der Auflösung als Ermessensentscheidung, nicht dort, wo das Gesetz sie vorschreibt.
+  bei der Auflösung als Ermessensentscheidung, nicht dort, wo das Gesetz die Aufhebung oder Auflösung vorschreibt. In Niederösterreich ist die
+  Aufhebung von Beschlüssen Pflicht und kennt diese Wertung nicht.
 
 * **Sechs Monate (§ 88 Abs 3), drei Jahre (§ 93 Abs 2), drei Monate (§ 92 Abs 3):** Endet die Frist an einem freien Tag, ist
   der Zeitraum bis zum nächsten Werktag `offen`.
@@ -84,8 +85,8 @@ Abgefragt am 27. Dezember 2026 in den Rechtssätzen (VwGH, VfGH) zu `GdO NÖ 197
 
 ## Befunde
 
-* **Beschlüsse müssen aufgehoben werden (`beschluss_muss`).** Anders als im Burgenland und in Oberösterreich ist es eine
-  Pflicht, außer ein gutgläubiger Dritter hat aus dem vollzogenen Beschluss Rechte erworben.
+* **Beschlüsse müssen aufgehoben werden (`beschluss_muss`).** Anders als bei § 90 Abs 2 Bgld. GemO und in Oberösterreich ist es eine
+  Pflicht (das Burgenland kennt sie nur bei den Verfahrensverstößen des § 43), außer ein gutgläubiger Dritter hat aus dem vollzogenen Beschluss Rechte erworben.
 * **Innehalten schon bei einem (`innehalten_eines_genuegt`).**
 * **Nach sechs Monaten hebt die Aufsichtsbehörde die Verordnung nicht mehr auf (`nach_sechs_monaten_sicher`).** Das Recht
   des Verfassungsgerichtshofs bleibt davon unberührt.
@@ -232,7 +233,8 @@ example : versagungPflicht ⟨.liegenschaft, .nein, true, true, .nein, .nein⟩ 
 
 /-! ## § 91: Abhilfe bei Nichterfüllung von Leistungspflichten -/
 
-/-- § 91 Abs 2: Kann die Aufsichtsbehörde die Maßnahmen selbst treffen? Nach fruchtlosem Fristablauf oder bei Gefahr im Verzug,
+/-- § 91 Abs 2: Kann die Aufsichtsbehörde die Maßnahmen selbst treffen? Nur bei einer durch Gesetz auferlegten Verpflichtung
+zur Erbringung einer Leistung, die die Gemeinde nicht erfüllt (§ 91 Abs 1; `pflichtNichtErfuellt`). Nach fruchtlosem Fristablauf oder bei Gefahr im Verzug,
 jeweils nur „in Fällen unbedingter Notwendigkeit“. `bescheidAnstelle`: Die Maßnahme wäre ein Bescheid an Stelle säumiger
 Organe; dazu ist die Behörde „nicht berufen“ (Abs 3). -/
 def abhilfeZulaessig (pflichtNichtErfuellt fristFruchtlos gefahrImVerzug unbedingtNotwendig : Wertung) (bescheidAnstelle : Bool)
@@ -353,31 +355,34 @@ def zweiDrittelGerundet (mandate : Nat) : Nat := (2 * mandate + 1) / 3
 example : zweiDrittelGerundet 21 = 14 ∧ zweiDrittelGerundet 22 = 15 ∧ zweiDrittelGerundet 23 = 15 := by decide
 
 /-- § 94 Abs 1 und 2: Weniger als zwei Drittel (gerundet, § 121) besetzt und die Organwahlen erfolgt: muss. Sonst darf aus Abs 1.
-Ohne Organwahlen: im Fall des Abs 2 nicht; ob der Satz auch Abs 1 sperrt, ist `offen`. -/
+Ohne Organwahlen: aus Abs 2 nicht; ob der Satz auch Abs 1 sperrt, ist `offen`, gleich wie viele Mandate besetzt sind. -/
 def aufloesung (l : Aufloesungslage) (stichtag : Datum) : Option Aufloesung :=
   seit ⟨2015, 1, 1⟩ stichtag
     (if l.mandate < l.besetzt then .offen
      else if !l.organwahlenErfolgt then
-       (if l.besetzt < zweiDrittelGerundet l.mandate then .nicht
-        else match l.wiederholtOffensichtlichGegenVorhalt.oder l.aufgabenNachVorhaltNichtErfuellt with
-          | .nein => .nicht
-          | _ => .offen)
+       (match (l.wiederholtOffensichtlichGegenVorhalt.oder l.aufgabenNachVorhaltNichtErfuellt).und l.verhaeltnismaessig with
+        | .nein => .nicht
+        | _ => .offen)
      else if l.besetzt < zweiDrittelGerundet l.mandate then .muss
      else match (l.wiederholtOffensichtlichGegenVorhalt.oder l.aufgabenNachVorhaltNichtErfuellt).und l.verhaeltnismaessig with
        | .ja => .darf
        | .nein => .nicht
        | .offen => .offen)
 
-/-- Ohne Organwahlen wird eine unterbesetzte Vertretung nicht aufgelöst (§ 94 Abs 2 Satz 2). -/
+/-- Ohne Organwahlen und ohne Gründe nach Abs 1 wird eine unterbesetzte Vertretung nicht aufgelöst (§ 94 Abs 2 Satz 2). -/
 theorem vor_organwahlen_unterbesetzt_nicht (l : Aufloesungslage) (h : l.organwahlenErfolgt = false) (hm : l.besetzt ≤ l.mandate)
-    (hu : l.besetzt < zweiDrittelGerundet l.mandate) (s : Datum) (hs : Datum.le ⟨2015, 1, 1⟩ s = true) :
+    (hv : l.wiederholtOffensichtlichGegenVorhalt = .nein) (ha : l.aufgabenNachVorhaltNichtErfuellt = .nein)
+    (s : Datum) (hs : Datum.le ⟨2015, 1, 1⟩ s = true) :
     aufloesung l s = some .nicht := by
   have h1 : ¬ l.mandate < l.besetzt := by omega
-  simp [aufloesung, seit, hs, h1, h, hu]
+  have h2 : ∀ x : Wertung, Wertung.und .nein x = .nein := fun x => by cases x <;> rfl
+  have h3 : Wertung.oder .nein .nein = .nein := rfl
+  simp [aufloesung, seit, hs, h1, h, hv, ha, h2, h3]
 
 example : aufloesung ⟨.nein, .nein, .ja, 21, 13, true⟩ ⟨2026, 1, 1⟩ = some .muss ∧
     aufloesung ⟨.nein, .nein, .ja, 21, 14, true⟩ ⟨2026, 1, 1⟩ = some .nicht ∧
-    aufloesung ⟨.ja, .ja, .ja, 21, 13, false⟩ ⟨2026, 1, 1⟩ = some .nicht ∧
+    aufloesung ⟨.ja, .ja, .ja, 21, 13, false⟩ ⟨2026, 1, 1⟩ = some .offen ∧
+    aufloesung ⟨.nein, .nein, .ja, 21, 13, false⟩ ⟨2026, 1, 1⟩ = some .nicht ∧
     aufloesung ⟨.ja, .nein, .ja, 21, 21, true⟩ ⟨2026, 1, 1⟩ = some .darf ∧
     aufloesung ⟨.nein, .offen, .ja, 21, 21, true⟩ ⟨2026, 1, 1⟩ = some .offen ∧
     aufloesung ⟨.nein, .nein, .ja, 21, 22, true⟩ ⟨2026, 1, 1⟩ = some .offen ∧

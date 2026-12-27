@@ -45,8 +45,8 @@ Abfragen am 27. Dezember 2026 wie in `WrFischG.Fischereirecht`; kein Rechtssatz 
 
 ## Befunde
 
-* **Die Übergangsregel ist ausgelaufen (`alte_karte_seit_ende_2024_ohne_wirkung`):** Seit dem 14. Dezember 2024 kann sich niemand
-  mehr auf § 28a Abs 3 berufen. Ob jemand mit früherer Karte überhaupt eine Prüfung braucht, ist damit nicht gesagt: Abs 2 verlangt
+* **Die Übergangsregel ist ausgelaufen (`alte_karte_seit_ende_2024_ohne_wirkung`):** Wird seit dem 14. Dezember 2024 entschieden,
+  hilft § 28a Abs 3 nach der Lesart zum Entscheidungstag nicht mehr. Ob jemand mit früherer Karte überhaupt eine Prüfung braucht, ist damit nicht gesagt: Abs 2 verlangt
   sie bei der erstmaligen Bewerbung; Abs 4 ist nicht geprüft.
 
 ## Nicht modelliert

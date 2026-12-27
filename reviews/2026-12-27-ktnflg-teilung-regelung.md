@@ -122,3 +122,72 @@ verlangt in einem Teil dieser Fälle einen Beschluss, der Rechtssatz sollte dahe
 | K3-11 | Beide nicht genannten Fälle `none`. |
 
 **Nachtrag nach dem Review:** Die Funktionen zu § 73 Abs 2 und Abs 4a, § 75 und § 85 haben nun einen Stichtag und geben vor dem 1. Jänner 2014 `none`, weil noch frühere Fassungen nicht verglichen sind. Diese Änderung wurde nicht nachgeprüft.
+
+## Zweite Durchsicht
+
+Frische Gegenprüfung: zuerst Gesetzestext, Fragen und Signaturen mit eigenen Antworten und Grenzfällen, dann die Rümpfe.
+Geprüft wurden die Erledigungen oben und der nachträglich eingefügte Stichtag zu §§ 73, 75 und 85. Kein Build, kein Gate,
+kein RIS-Abruf; alles am Code und am gespeicherten Gesetzestext gelesen.
+
+Die Erledigungen K1-1 bis K3-11 sind im Code vorhanden. Der Stichtag (31. 12. 2013 `none`, 1. 1. 2014 Ergebnis) steht in
+allen fünf Funktionen richtig herum. Klasse 1 und 2: keine Funde.
+
+### Klasse 3 (klein)
+
+* **Z3-1. `Teilung.durchschnittNutzung` (`KtnFLG/Teilung.lean`): Voraussetzung fehlt.** § 73 Abs 2: „Fehlen aus diesen zehn
+  Jahren die zu einem Durchschnitt genügenden Nachweisungen oder war das Nutzungsrecht nicht jährlich auszuüben, so ist
+  die gebührende Nutzung im ersten Fall mit Rücksicht auf den Haus- und Gutsbedarf, im zweiten Fall mit Rücksicht auf alle
+  hiefür maßgebenden Umstände … festzusetzen.“ Die Funktion liefert auch für ein nicht jährlich auszuübendes Recht den
+  Zehnjahresschnitt (zehn Werte mit Nullen in den Zwischenjahren). Vorschlag: Eingabe `jaehrlich : Bool` (`false` →
+  `none`) oder die Annahme im Docstring ausdrücklich nennen.
+* **Z3-2. `Regelung.haushaltsmitglied`, Fall `.sonstige` (`KtnFLG/Regelung.lean`): sicheres Nein aus einer Aufzählung, die
+  nicht als abschließend formuliert ist.** § 73 Abs 4a: „Zu den Mitgliedern eines Haushaltes einer Familie … sind die im
+  gemeinsamen Haushalt lebenden [lit a bis f] zu zählen.“ Die Partei selbst steht nicht in der Liste und gehört doch zum
+  Haushalt. Vorschlag: `.sonstige` mit gemeinsamem Haushalt `none`, oder die Lesart „abschließend“ unter „Lesarten“ nennen
+  und dazusagen, dass `v` eine andere Person als die Partei meint. Die Gradgrenzen der Seitenlinie bleiben davon unberührt.
+
+### Klasse 4 (Text)
+
+* **Z4-1. `KtnFLG/Teilung.lean`, „Nicht modelliert“:** „§ 55 Abs 4 … und der Gemeindebeschluss nach § 55 Abs 3 Satz 4.“
+  Der Beschluss ist seit K2-4 modelliert (`Antragsteller.ortsgemeinde`). Vorschlag: den zweiten Halbsatz streichen.
+* **Z4-2. `Teilung.beschwerdeHauptteilungWirksam`:** § 56 nennt nur notwendige Formerfordernisse („muss … entsprechen“,
+  „muss … gefertigt sein“); `some .ja` heißt nicht, dass die Beschwerde auch sonst wirksam ist (Frist und übrige
+  Voraussetzungen nach dem VwGVG sind nicht geprüft). Vorschlag: diesen Satz in den Docstring.
+* **Z4-3. `Fragen/FlurTeilungKtn.lean`:** Nur die erste Frage nennt Kärnten; die übrigen neun lesen sich wie Bundesrecht.
+  Die Antwort zur zweiten Frage ist nur „Nein.“. Vorschlag: „in Kärnten“ in jede Frage; Antwort 2: „Nein. Soll das Recht an
+  eine bisher nicht beteiligte Liegenschaft gehen, braucht es den zustimmenden Beschluss der Vollversammlung
+  (§ 49 Abs 4 K-FLG).“
+* **Z4-4. Geltungsbeginn (`Regelung.lean`, `Teilung.lean`):** „Frühere Fassungen sind nicht verglichen“ steht direkt nach dem
+  Hinweis, dass die Fassung bis 31. 12. 2013 gleich lautet. Gemeint ist: Ab wann diese galt, ist nicht festgestellt. Bei
+  § 75 spricht die Dokumentnummer (`LKT12000624`) für die Stammfassung (nicht am RIS bestätigt); dann wäre `none` vor 2014
+  nur vorsichtig, nicht nötig. Vorschlag: „Fassungen vor der bis 31. 12. 2013 geltenden sind nicht verglichen“.
+* **Z4-5. `Teilung.gegenleistungswert`:** Der geltende Text des § 75 schreibt „Förderungsrechte“, die Fassung bis 2013
+  „Forderungsrechte“; der Docstring übernimmt still das zweite. Vorschlag: als offenkundigen Schreibfehler vermerken.
+* **Z4-6. `Regelung.waldAenderungZustimmungNoetig`:** § 43 Abs 2 Satz 2 (Wirtschaftswald: ohne besondere forstrechtliche
+  Beschränkungen, kein Waldboden außer Ertrag) fehlt am Parameter; `altAr` und `neuAr` meinen nur solche Flächen.
+* **Z4-7. `Agrargemeinschaft.absonderungBewilligbar`:** § 49 Abs 5 lit b spricht von der Liegenschaft, an die das Recht
+  „in Hinkunft gebunden werden soll“; beim Erwerb durch die Gemeinschaft (lit b des Abs 4) gibt es keine. Vorschlag: im
+  Docstring sagen, dass `anderweitig` dort `.nein` ist.
+* **Z4-8. Grenztag:** `haushaltsmitglied`, `durchschnittNutzung` und `gegenleistungswert` prüfen nur den 31. 12. 2013;
+  ein `example` für den 1. 1. 2014 fehlt.
+
+### Prüfblatt: selbst nachgelesen
+
+§ 101, § 118 und § 119 ohne Wirkung auf die Funktionen, bestätigt. Art II LGBl 60/2013 betrifft nach seinem Wortlaut nur die
+Anpassung bestehender Satzungen an § 93 Abs 2; eine Übergangsregel für anhängige Teilungsverfahren zu § 52 steht in den
+abgedruckten Übergangsartikeln nicht.
+
+### Erledigung der zweiten Durchsicht
+
+| Fund | Erledigung |
+|---|---|
+| Z3-1 | Eingabe `jaehrlich`; `false` gibt `none`. |
+| Z3-2 | `sonstige` mit gemeinsamem Haushalt gibt `none`. |
+| Z4-1 | Halbsatz gestrichen. |
+| Z4-2 | Im Docstring ergänzt. |
+| Z4-3 | Fragen nennen Kärnten; Antwort 2 begründet. |
+| Z4-4 | Wortlaut berichtigt. |
+| Z4-5 | Schreibfehler vermerkt. |
+| Z4-6 | Wirtschaftswald im Docstring erklärt. |
+| Z4-7 | Im Docstring ergänzt. |
+| Z4-8 | Beispiele zum 1. Jänner 2014 ergänzt. |

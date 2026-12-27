@@ -101,7 +101,8 @@ def ausgenommen (tag : Datum) (fall : Ausnahmefall) : Option Wertung :=
 
 /-- Ausgang der Frage nach der Entnahme. -/
 inductive Entnahme where
-  /-- § 1 Abs 3 steht nicht entgegen; er nennt nur eine notwendige Bedingung (Abs 4 lässt Ausnahmen durch Verordnung zu). -/
+  /-- § 1 Abs 3 steht nicht entgegen; er nennt nur eine notwendige Bedingung (Abs 4 erstreckt die übrigen Regeln des Gesetzes sinngemäß auf diese Tiere,
+  Ausnahmen durch Verordnung). -/
   | nichtEntgegen
   | verboten
   /-- Das Gesetz ist nicht anwendbar (Abs 5); es sagt dazu nichts. -/
@@ -155,6 +156,7 @@ inductive Grundbuchslage where
   deriving DecidableEq, Repr
 
 /-- § 3 Abs 1: Wem steht das Fischereirecht zu? `none`: vor 2014 oder ein Recht nach § 4 oder § 7 Abs 2, das diese Regel ausnimmt.
+`ausnahmeRecht` umfasst auch die Rechte an neuen Gewässern nach § 7 Abs 4 bis 6 (etwa am neuen Teich der Eigentümer der Anlage).
 
 @key p3/abs1 -/
 def berechtigter (tag : Datum) (lage : Grundbuchslage) (ausnahmeRecht : Bool) : Option Berechtigter :=
