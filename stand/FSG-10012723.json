@@ -109,6 +109,9 @@
         "AustrianLawLean/Meldepflichten/Uebersicht.lean",
         "AustrianLawLean/SPG/DiagrammAusweis.lean",
         "AustrianLawLean/StVO/Alkohol.lean"
+      ],
+      "historisch": [
+        "NOR40229706"
       ]
     },
     {
@@ -496,6 +499,95 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/FSG/Fahrpruefungsverwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40277403",
+      "hash": "sha256:24f15b745f51bf7ba1b76733776473502d0a092b328e93f4086646467ccf1e54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Duplikat15.lean"
+      ],
+      "historisch": [
+        "NOR40188562",
+        "NOR40277340"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40277341",
+      "hash": "sha256:5a6dab0b80c1f378fa29b4e147241d865e24f5c8c32392312e8f5bd49e2949c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Fuehrerscheinregister16.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "NOR40277404",
+      "hash": "sha256:e0ca0a3e1b7aec469fdcfa7f0d642f2c48de595ed2f918c5339abb0d87001419",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Fuehrerscheinregister16.lean"
+      ],
+      "historisch": [
+        "NOR40277342"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "16b",
+      "dokumentnummer": "NOR40277405",
+      "hash": "sha256:3a24e8695085edc15049f963989d999e7e4dcc6811ac66eeac9160d4467b684f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Fuehrerscheinregister16.lean"
+      ],
+      "historisch": [
+        "NOR40129858",
+        "NOR40277343"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "NOR40229710",
+      "hash": "sha256:0a0dfbdf6c72984517a56d8dca1003786aec7c98fdd1b2fa2e8d902cc880226f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/DigitalerFuehrerschein15a.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "17a",
+      "dokumentnummer": "NOR40277407",
+      "hash": "sha256:b0a13c2c9c0c0f4ed2e3315d4037c2f195369b931258793ad6b20987f748e768",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Duplikat15.lean"
       ]
     }
   ],
