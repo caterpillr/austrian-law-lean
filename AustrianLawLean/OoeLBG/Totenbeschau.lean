@@ -34,14 +34,15 @@ sind nicht modelliert.
 
 * **§ 6 Abs 1:** ‚binnen 24 Stunden‘ in ganzen Stunden ab Erhalt der Anzeige; die 24. Stunde ist noch rechtzeitig.
 * **§ 8 Abs 5:** Der Beginn der zehn Jahre ist nicht genannt. Das Modell rechnet ab der Ausstellung; davor darf der Schein nicht
-  vernichtet werden, am Jahrestag und danach gibt es `offen`, wenn seither höchstens ein Jahr vergangen ist, sonst steht der
-  Vernichtung nach dieser Mindestfrist nichts entgegen.
+  vernichtet werden, am zehnten Jahrestag ist das Ergebnis `offen`, danach steht der Vernichtung nach dieser Mindestfrist nichts
+  entgegen.
 * **§ 10 Abs 4:** Der Wortlaut nennt die letztwillige Anordnung als Grundlage und lässt das Verlangen der Angehörigen zu, wenn
   „eine solche nicht“ vorliegt. Ob eine letztwillige Untersagung die Angehörigen bindet, sagt er nicht: `offen`.
 * **§ 10 Abs 5:** Die Rangfolge ist Ehegattin, Ehegatte, Partnerin oder Partner; dann Nachkommen (samt deren Ehegatten) nach
   dem Grad; dann Vorfahren nach dem Grad; dann Geschwister und deren Kinder. Zwischen einem Geschwister und einem Kind eines
   Geschwisters ordnet der Wortlaut nichts an (verschiedener Grad, eine Gruppe): Widersprechen sie einander, ist das Ergebnis
-  `offen`. Verschwägerte, die nicht Ehegatten von Nachkommen sind, haben keinen genannten Rang: sind nur sie da, `offen`.
+  `offen`. Verschwägerte haben im Modell keinen Rang: Stimmen sie anders als die übrigen oder untereinander verschieden, ist das
+  Ergebnis `offen`.
 
 ## Rechtsprechung
 
@@ -54,7 +55,8 @@ Tirol, eine zu § 33 Bgld. LBwG, siehe `BgldLBG.Anlagen`); nach Norm bei Vwgh un
 
 * § 1 Abs 2 (Zweck), § 2 Abs 2, 3, 6 (Bestellung, Angelobung, kriminalpolizeiliche Leichenbeschau), § 3 Abs 4 und 5, § 4
   (Auskunfts- und Befolgungspflicht), § 6 Abs 2 (Inhalt der Feststellungen), § 7 Abs 3, § 8 Abs 1, 3 und 4 (Inhalt und Verteilung des Scheins),
-  § 9, § 11 Abs 3 bis 6 (Niederschrift, Verordnung).
+  § 8 Abs 5 Satz 2 (Einsicht), § 9, § 11 Abs 1 Sätze 1 und 2 (Raum, Person des Obduzenten, Verständigung), Abs 2 Satz 3
+  (fremde Einrichtungen), Abs 3 bis 6 (Niederschrift, Verordnung), § 14 Satz 2 (Meldung der Thanatopraxie).
 * Was ‚in der Lage‘, ‚Verdacht‘, ‚zwingende Gründe‘, ‚wichtige Gründe‘ und ‚ohne Schaden für das Ergebnis‘ heißen: Eingaben.
 * Strafen (§ 39): siehe `OoeLBG.Strafen`.
 -/
@@ -163,14 +165,13 @@ def anzeigeStelleZulaessig (stichtag : Datum) (stelle : Stelle) (leicheAufgefund
 /-- § 5 Abs 1 und 3: Darf die Leiche vor der Totenbeschau an einen anderen geeigneten Ort gebracht werden? `bedenken`: Die
 den Tod feststellende Person äußert konkrete Bedenken gegen einen natürlichen Tod; `zwingend`: Die Änderung der Lage ist aus
 zwingenden Gründen geboten. `beschauerStimmtZu`: Zustimmung ohne Zweifel nach Z 1; `arztBescheinigt`: Todesfeststellung,
-keine Zweifel, Zustimmung und Bescheinigung nach Z 2. -/
+keine Zweifel, Zustimmung und Bescheinigung nach Z 2. Ohne Z 1 oder Z 2 nie; bei Bedenken nur, wenn zwingend. -/
 def verbringungZulaessig (stichtag : Datum) (beschauerStimmtZu arztBescheinigt bedenken zwingend : Bool) : Option Bool :=
-  ab inKraft stichtag <|
-    if bedenken then zwingend else beschauerStimmtZu || arztBescheinigt
+  ab inKraft stichtag ((beschauerStimmtZu || arztBescheinigt) && (!bedenken || zwingend))
 
 /-- § 5 Abs 2 und 3: Reinigen, Umkleiden, Aufbahren, Einsargen vor der Totenbeschau. -/
-def veraenderungZulaessig (stichtag : Datum) (zustimmung bedenken : Bool) : Option Bool :=
-  ab inKraft stichtag (zustimmung && !bedenken)
+def veraenderungZulaessig (stichtag : Datum) (zustimmung bedenken zwingend : Bool) : Option Bool :=
+  ab inKraft stichtag (zustimmung && (!bedenken || zwingend))
 
 /-- § 6 Abs 1. `stunden`: vom Erhalt der Todesfallsanzeige bis zur Totenbeschau. -/
 def beschauRechtzeitig (stichtag : Datum) (stunden : Nat) : Option Bool :=
@@ -201,12 +202,12 @@ def scheinAusstellbar (stichtag : Datum) (m : Meldung) (keinAnlassErklaert : Boo
     | .keine => true
     | _ => keinAnlassErklaert
 
-/-- § 8 Abs 5: Steht die Mindestaufbewahrung von zehn Jahren der Vernichtung noch entgegen (Lesart im Kopf)? `ja`: Die
-Gemeinde muss noch aufbewahren; `nein`: Die Mindestfrist ist um mehr als ein Jahr überschritten; `offen`: dazwischen. -/
+/-- § 8 Abs 5: Steht die Mindestaufbewahrung von zehn Jahren der Vernichtung noch entgegen (Lesart im Kopf)? `ja`: vor dem
+zehnten Jahrestag; `offen`: am Jahrestag; `nein`: danach. -/
 def mussAufbewahren (stichtag ausgestellt tag : Datum) : Option Wertung :=
   ab inKraft stichtag <|
     if Datum.lt tag (ausgestellt.plusJahre 10) then .ja
-    else if Datum.lt (ausgestellt.plusJahre 11) tag then .nein
+    else if Datum.lt (ausgestellt.plusJahre 10) tag then .nein
     else .offen
 
 /-! ## §§ 10 bis 14: Obduktion, Eingriffe, Thanatopraxie -/
@@ -255,16 +256,24 @@ def berufene (l : List Angehoeriger) : List Angehoeriger :=
 
 /-- § 10 Abs 4 Satz 2 und Abs 5: Gilt die Einwilligung der nächsten Angehörigen als gegeben? Ohne Angehörige `nein`. -/
 def einwilligung (l : List Angehoeriger) : Wertung :=
-  let b := berufene l
-  if b.isEmpty then .nein
-  else if b.any (fun a => a.stellung == .verschwaegert) then .offen
-  else if b.all (·.willigtEin) then .ja
-  else if b.all (fun a => !a.willigtEin) then .nein
-  else if b.any (fun a => a.stellung == .geschwister) && b.any (fun a => a.stellung == .geschwisterKind) then
-    -- Verschiedener Grad in einer Gruppe: nur wenn auch ein Grad in sich uneins ist, steht das Nein fest.
-    if uneins .geschwister b || uneins .geschwisterKind b then .nein else .offen
-  else .nein
+  let v := l.filter (·.stellung != .verschwaegert)
+  let s := l.filter (·.stellung == .verschwaegert)
+  if s.isEmpty then ohneRanglose v
+  else if v.isEmpty then
+    (if s.all (·.willigtEin) then .ja else if s.all (fun a => !a.willigtEin) then .nein else .offen)
+  else
+    let r := ohneRanglose v
+    if (r == .ja && s.all (·.willigtEin)) || (r == .nein && s.all (fun a => !a.willigtEin)) then r else .offen
 where
+  ohneRanglose (l : List Angehoeriger) : Wertung :=
+    let b := berufene l
+    if b.isEmpty then .nein
+    else if b.all (·.willigtEin) then .ja
+    else if b.all (fun a => !a.willigtEin) then .nein
+    else if b.any (fun a => a.stellung == .geschwister) && b.any (fun a => a.stellung == .geschwisterKind) then
+      -- Verschiedener Grad in einer Gruppe: nur wenn auch ein Grad in sich uneins ist, steht das Nein fest.
+      if uneins .geschwister b || uneins .geschwisterKind b then .nein else .offen
+    else .nein
   uneins (s : Stellung) (b : List Angehoeriger) : Bool :=
     b.any (fun a => a.stellung == s && a.willigtEin) && b.any (fun a => a.stellung == s && !a.willigtEin)
 
@@ -381,13 +390,14 @@ theorem beschauer_faelle :
 Veränderung. -/
 theorem vor_der_beschau :
     verbringungZulaessig ⟨2026, 1, 1⟩ true true true false = some false ∧
-    verbringungZulaessig ⟨2026, 1, 1⟩ false false true true = some true ∧
+    verbringungZulaessig ⟨2026, 1, 1⟩ false false true true = some false ∧
+    verbringungZulaessig ⟨2026, 1, 1⟩ false true true true = some true ∧
     verbringungZulaessig ⟨2026, 1, 1⟩ true false false false = some true ∧
     verbringungZulaessig ⟨2026, 1, 1⟩ false true false false = some true ∧
     verbringungZulaessig ⟨2026, 1, 1⟩ false false false false = some false ∧
-    veraenderungZulaessig ⟨2026, 1, 1⟩ true false = some true ∧
-    veraenderungZulaessig ⟨2026, 1, 1⟩ true true = some false ∧
-    veraenderungZulaessig ⟨2026, 1, 1⟩ false false = some false := by decide
+    veraenderungZulaessig ⟨2026, 1, 1⟩ true false false = some true ∧
+    veraenderungZulaessig ⟨2026, 1, 1⟩ true true false = some false ∧
+    veraenderungZulaessig ⟨2026, 1, 1⟩ false false false = some false := by decide
 
 /-- § 6 Abs 1 beiderseits der Grenze. -/
 theorem beschau_grenze :
@@ -414,7 +424,7 @@ theorem meldung_faelle :
 theorem aufbewahrung_grenzen :
     mussAufbewahren ⟨2040, 1, 1⟩ ⟨2025, 3, 10⟩ ⟨2035, 3, 9⟩ = some .ja ∧
     mussAufbewahren ⟨2040, 1, 1⟩ ⟨2025, 3, 10⟩ ⟨2035, 3, 10⟩ = some .offen ∧
-    mussAufbewahren ⟨2040, 1, 1⟩ ⟨2025, 3, 10⟩ ⟨2036, 3, 10⟩ = some .offen ∧
+    mussAufbewahren ⟨2040, 1, 1⟩ ⟨2025, 3, 10⟩ ⟨2035, 3, 11⟩ = some .nein ∧
     mussAufbewahren ⟨2040, 1, 1⟩ ⟨2025, 3, 10⟩ ⟨2036, 3, 11⟩ = some .nein ∧
     mussAufbewahren ⟨2040, 1, 1⟩ ⟨2028, 2, 29⟩ ⟨2038, 2, 27⟩ = some .ja := by decide +kernel
 
@@ -453,8 +463,10 @@ theorem rangfolge_obduktion :
     einwilligung [⟨.geschwisterKind, true⟩, ⟨.geschwisterKind, false⟩, ⟨.geschwister, true⟩] = .nein ∧
     einwilligung [⟨.geschwister, false⟩, ⟨.geschwisterKind, false⟩] = .nein ∧
     einwilligung [⟨.geschwisterKind, true⟩] = .ja ∧
-    einwilligung [⟨.verschwaegert, true⟩] = .offen ∧
-    einwilligung [⟨.verschwaegert, true⟩, ⟨.geschwister, false⟩] = .nein ∧
+    einwilligung [⟨.verschwaegert, true⟩] = .ja ∧
+    einwilligung [⟨.verschwaegert, true⟩, ⟨.verschwaegert, false⟩] = .offen ∧
+    einwilligung [⟨.verschwaegert, true⟩, ⟨.geschwister, false⟩] = .offen ∧
+    einwilligung [⟨.verschwaegert, false⟩, ⟨.geschwister, false⟩] = .nein ∧
     einwilligung [] = .nein := by decide
 
 /-- § 10 Abs 4: letztwillige Anordnung, Angehörige und die offene Lage bei einer Untersagung. -/

@@ -6,7 +6,8 @@ import AustrianLawLean.BgldLBG.Grab
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Burgenländisches Leichen- und Bestattungswesengesetz 2019, Gesetzesnummer 20001189, Fassung vom 27. Dezember
-2026, CC BY 4.0. §§ 30, 31, 33, 34 (`LBG40020413`, `LBG40020414`, `LBG40020416`, `LBG40020417`), in Kraft seit 1. Jänner 2019.
+2026, CC BY 4.0. §§ 30, 31, 32 Abs 2, 33, 34 (`LBG40020413`, `LBG40020414`,
+`LBG40020415`, `LBG40020416`, `LBG40020417`), in Kraft seit 1. Jänner 2019.
 
 **§ 31 Abs 2 Satz 3:** „Die Freigabe eines Grundstückes zu anderweitiger Verwendung darf hierbei frühestens 30 Jahre nach der
 letzten Bestattung erfolgen.“
@@ -32,7 +33,7 @@ Alle Bestimmungen gelten seit 1. Jänner 2019. Jede Funktion sagt für Tage davo
 
 ## Rechtsprechung
 
-LVwG Burgenland 2. 7. 2026, E 202/15/2026.001/008 (ECLI:AT:LVWGBU:2026:E.202.15.2026.001.008), zu § 33 Abs 5 Z 4: »Daraus ergibt sich, dass Normadressat derjenige ist, der die gewerblichen Arbeiten durchführt.« Wer eine Firma nur beauftragt, erfüllt den Tatbestand nicht (`auftraggeber_nicht_erfasst`). Eine Entscheidung eines Verwaltungsgerichts, keine Höchstgerichts-Rechtsprechung.
+LVwG Burgenland 2. 7. 2026, E 202/15/2026.001/008 (ECLI:AT:LVWGBU:2026:E.202.15.2026.001.008), zu § 33 Abs 5 Z 4: »Daraus ergibt sich, dass Normadressat derjenige ist, der die gewerblichen Arbeiten durchführt.« Wer eine Firma nur beauftragt, erfüllt den Tatbestand nicht; strafbar ist er nur, wenn er die Übertretung vorsätzlich veranlasst (§ 7 VStG; `auftraggeber_ohne_vorsatz_nicht`). Eine Entscheidung eines Verwaltungsgerichts, keine Höchstgerichts-Rechtsprechung.
 
 Abfragen am 27. Dezember 2026: Suchworte ‚Leichenbestattungsgesetz‘ und ‚Bestattungswesengesetz Burgenland‘ bei Vwgh, Justiz und
 Vfgh (Rechtssätze; die Treffer des Vfgh betreffen die Steiermark, Wien und das B-VG) und beim Lvwg (Entscheidungstexte: zwei zu
@@ -41,12 +42,12 @@ Tirol, eine zu § 33 Bgld. LBwG, siehe oben); nach Norm bei Vwgh und Lvwg zu §�
 
 ## Nicht modelliert
 
-* § 31 Abs 1 (sanitätspolizeiliche Erfordernisse im Widmungsverfahren), Abs 4 und 5 (Verfahren der Enteignung), § 32.
+* § 31 Abs 1 (sanitätspolizeiliche Erfordernisse im Widmungsverfahren), Abs 4 und 5 (Verfahren der Enteignung), § 32 Abs 1 und 3.
 * § 33 Abs 3 Z 1, 3, 4, 7 und 8, Abs 4 (Kundmachung), § 34 Abs 3 Satz 1 (Größe) und Abs 5.
 * Was ‚unbedingt erforderlich‘ und ‚in ausreichendem Maße‘ heißt: Eingaben.
 -/
 
--- Modultabelle: §§ 30, 31, 33, 34 Bgld. LBwG 2019, LVwG Burgenland | `ruhefrist_nie_unter_zehn`, `familiengrab_offen_fuer_alle`, `auftraggeber_nicht_erfasst`
+-- Modultabelle: §§ 30, 31, 33, 34 Bgld. LBwG 2019, LVwG Burgenland | `ruhefrist_nie_unter_zehn`, `familiengrab_offen_fuer_alle`, `auftraggeber_ohne_vorsatz_nicht`
 
 namespace AustrianLawLean.BgldLBG.Anlagen
 
@@ -79,9 +80,11 @@ def gemeindeFriedhofPflicht (stichtag : Datum) (anderswoAusreichend : Bool) : Op
 def bestattungNachSchliessung (stichtag : Datum) (geschlossen : Bool) : Option Bool :=
   abInKraft stichtag (!geschlossen)
 
-/-- § 31 Abs 3 und § 32 Abs 2: Enteignung nur auf Antrag des Betreibers und wenn unbedingt erforderlich. -/
-def enteignungMoeglich (stichtag : Datum) (antragDesBetreibers unbedingtErforderlich : Bool) : Option Bool :=
-  abInKraft stichtag (antragDesBetreibers && unbedingtErforderlich)
+/-- § 31 Abs 3 und § 32 Abs 2: Enteignung (gegen angemessene Entschädigung), wenn unbedingt erforderlich; der Betreiber darf
+sie beantragen. Ob die Behörde auch ohne Antrag enteignen darf, sagt der Text nicht (`offen`). -/
+def enteignungMoeglich (stichtag : Datum) (antragDesBetreibers unbedingtErforderlich : Bool) : Option Wertung :=
+  abInKraft stichtag <|
+    if !unbedingtErforderlich then .nein else if antragDesBetreibers then .ja else .offen
 
 /-- Wer die Friedhofsordnung erlässt (§ 33 Abs 1 und 2). -/
 inductive Erlass where
@@ -126,34 +129,39 @@ def verboten (stichtag : Datum) (h : Handlung) : Option (Option Bool) :=
     | .trauerdrucksortenSterbefall | .gewerblicheArbeitAngemeldet => some false
     | .sonstiges => none
 
-/-- § 33 Abs 5 Z 4 in der Auslegung des LVwG Burgenland (E 202/15/2026.001/008): Trifft das Verbot diese Person?
-`fuehrtAus`: sie verrichtet die gewerbliche Arbeit an der Grabstelle selbst (nicht: sie hat sie nur beauftragt). -/
-def grabarbeitVerbotTrifft (stichtag : Datum) (fuehrtAus angemeldet : Bool) : Option Bool :=
-  abInKraft stichtag (fuehrtAus && !angemeldet)
+/-- § 33 Abs 5 Z 4 in der Auslegung des LVwG Burgenland (E 202/15/2026.001/008) und § 7 VStG: Ist diese Person wegen der
+unterbliebenen Anmeldung strafbar? `fuehrtAus`: sie verrichtet die gewerbliche Arbeit an der Grabstelle selbst;
+`vorsaetzlichVeranlasst`: sie hat die Übertretung eines anderen vorsätzlich veranlasst oder erleichtert (§ 7 VStG,
+`NOR12063089`; dazu äußert sich die Entscheidung nicht). -/
+def grabarbeitStrafbar (stichtag : Datum) (fuehrtAus angemeldet vorsaetzlichVeranlasst : Bool) : Option Bool :=
+  abInKraft stichtag (!angemeldet && (fuehrtAus || vorsaetzlichVeranlasst))
 
-/-- **Rechtsprechung (LVwG Burgenland):** Wer nur beauftragt, ist nicht erfasst, auch wenn nicht angemeldet wurde. -/
-theorem auftraggeber_nicht_erfasst (stichtag : Datum) (h : Datum.le inKraft stichtag = true) (angemeldet : Bool) :
-    grabarbeitVerbotTrifft stichtag false angemeldet = some false := by
-  simp [grabarbeitVerbotTrifft, abInKraft, h]
+/-- **Rechtsprechung (LVwG Burgenland), mit dem Vorbehalt des § 7 VStG:** Wer nur beauftragt und die Übertretung nicht
+vorsätzlich veranlasst, ist nicht strafbar. -/
+theorem auftraggeber_ohne_vorsatz_nicht (stichtag : Datum) (h : Datum.le inKraft stichtag = true) (angemeldet : Bool) :
+    grabarbeitStrafbar stichtag false angemeldet false = some false := by
+  simp [grabarbeitStrafbar, abInKraft, h]
 
-example : grabarbeitVerbotTrifft ⟨2025, 11, 21⟩ false false = some false := auftraggeber_nicht_erfasst _ (by decide) _
+example : grabarbeitStrafbar ⟨2025, 11, 21⟩ false false false = some false := auftraggeber_ohne_vorsatz_nicht _ (by decide) _
 
 theorem grabarbeit_faelle :
-    grabarbeitVerbotTrifft ⟨2026, 1, 1⟩ true false = some true ∧ grabarbeitVerbotTrifft ⟨2026, 1, 1⟩ true true = some false ∧
-    grabarbeitVerbotTrifft ⟨2018, 12, 31⟩ true false = none := by decide
+    grabarbeitStrafbar ⟨2026, 1, 1⟩ true false false = some true ∧ grabarbeitStrafbar ⟨2026, 1, 1⟩ true true false = some false ∧
+    grabarbeitStrafbar ⟨2026, 1, 1⟩ false false true = some true ∧
+    grabarbeitStrafbar ⟨2018, 12, 31⟩ true false false = none := by decide
 
 /-- § 33 Abs 6: Muss die Friedhofsordnung einer Kirche (oder juristischen Person) die Beerdigung Nichtangehöriger zulassen?
 Bei Familiengrab oder wenn in der Ortsgemeinde weder ein Friedhof seiner Kirche noch eine Anlage der Gemeinde ist. -/
 def fremdeZuzulassen (stichtag : Datum) (familiengrab eigenerFriedhofOderGemeindeanlage : Bool) : Option Bool :=
   abInKraft stichtag (familiengrab || !eigenerFriedhofOderGemeindeanlage)
 
-/-- § 34 Abs 2: Wer eine Aufbahrungshalle errichten und erhalten muss. `gemeindeHalle`: die Gemeinde errichtet oder erhält
-eine. -/
-def halleVerpflichtet (stichtag : Datum) (t : Traeger) (gemeindeHalle : Bool) : Option (Option Bool) :=
+/-- § 34 Abs 2: Wer eine Aufbahrungshalle errichten und erhalten muss. `krematorium`: Feuerbestattungsanlage statt Friedhof;
+`gemeindeHalle`: die Gemeinde, in der der Friedhof liegt, errichtet oder erhält eine. Befreit werden Kirchen und juristische
+Personen nur für ihre Friedhöfe. -/
+def halleVerpflichtet (stichtag : Datum) (t : Traeger) (krematorium gemeindeHalle : Bool) : Option (Option Bool) :=
   abInKraft stichtag <|
     match t with
     | .gemeinde => some true
-    | .kirche | .juristischePerson => some (!gemeindeHalle)
+    | .kirche | .juristischePerson => some (krematorium || !gemeindeHalle)
     | .sonst => none
 
 /-- § 34 Abs 3 Satz 2: Die Halle braucht einen Obduktionsraum, außer ein anderer gleichartiger ist benützbar. -/
@@ -190,8 +198,8 @@ theorem anlagen_faelle_bgld :
     traegerZulaessig ⟨2026, 1, 1⟩ .juristischePerson = some true ∧ traegerZulaessig ⟨2026, 1, 1⟩ .sonst = some false ∧
     gemeindeFriedhofPflicht ⟨2026, 1, 1⟩ false = some true ∧ gemeindeFriedhofPflicht ⟨2026, 1, 1⟩ true = some false ∧
     bestattungNachSchliessung ⟨2026, 1, 1⟩ true = some false ∧ bestattungNachSchliessung ⟨2026, 1, 1⟩ false = some true ∧
-    enteignungMoeglich ⟨2026, 1, 1⟩ true true = some true ∧ enteignungMoeglich ⟨2026, 1, 1⟩ false true = some false ∧
-    enteignungMoeglich ⟨2026, 1, 1⟩ true false = some false ∧
+    enteignungMoeglich ⟨2026, 1, 1⟩ true true = some .ja ∧ enteignungMoeglich ⟨2026, 1, 1⟩ false true = some .offen ∧
+    enteignungMoeglich ⟨2026, 1, 1⟩ true false = some .nein ∧
     friedhofsordnungVon ⟨2026, 1, 1⟩ .gemeinde = some (some .gemeinderat) ∧
     friedhofsordnungVon ⟨2026, 1, 1⟩ .kirche = some (some .friedhofsverwaltung) ∧
     friedhofsordnungVon ⟨2026, 1, 1⟩ .sonst = some none ∧
@@ -201,9 +209,10 @@ theorem anlagen_faelle_bgld :
     verboten ⟨2026, 1, 1⟩ .gewerblicheArbeitAngemeldet = some (some false) ∧
     verboten ⟨2026, 1, 1⟩ .sonstiges = some none ∧
     fremdeZuzulassen ⟨2026, 1, 1⟩ false false = some true ∧ fremdeZuzulassen ⟨2026, 1, 1⟩ false true = some false ∧
-    halleVerpflichtet ⟨2026, 1, 1⟩ .gemeinde true = some (some true) ∧
-    halleVerpflichtet ⟨2026, 1, 1⟩ .kirche true = some (some false) ∧
-    halleVerpflichtet ⟨2026, 1, 1⟩ .juristischePerson false = some (some true) ∧
+    halleVerpflichtet ⟨2026, 1, 1⟩ .gemeinde false true = some (some true) ∧
+    halleVerpflichtet ⟨2026, 1, 1⟩ .kirche false true = some (some false) ∧
+    halleVerpflichtet ⟨2026, 1, 1⟩ .juristischePerson false false = some (some true) ∧
+    halleVerpflichtet ⟨2026, 1, 1⟩ .juristischePerson true true = some (some true) ∧
     obduktionsraumNoetig ⟨2026, 1, 1⟩ false = some true ∧ obduktionsraumNoetig ⟨2026, 1, 1⟩ true = some false ∧
     mehrkostenTraegtGemeinde ⟨2026, 1, 1⟩ true = some true ∧ mehrkostenTraegtGemeinde ⟨2026, 1, 1⟩ false = some false := by
   decide

@@ -44,8 +44,9 @@ Tirol, eine zu § 33 Bgld. LBwG, siehe `BgldLBG.Anlagen`); nach Norm bei Vwgh un
   des Willens: `BgldLBG.Grab.bestattungsart`).
 * § 20 Abs 1 und 2 (Bestattungsarten: `BgldLBG.Grab`), Abs 4 (Bestätigung der Übernahme).
 * § 22 Abs 3 Sätze 3 und 4, Abs 4 (Vermerk, Verzeichnis), § 23 Abs 1 und 2 (Beisetzung außerhalb: `BgldLBG.Aussen`),
-  § 24 Abs 2 Satz 2 und 3, Abs 3 Satz 3, § 25 Abs 5 (Auflagen der Gemeinde), § 26 Abs 3 Satz 2.
-* Was ‚ausreichende Festigkeit‘, ‚dicht schließend‘ und ‚geeignet‘ heißt: Eingaben.
+  § 24 Abs 2 Satz 2 und 3, Abs 3 Satz 3, § 25 Abs 5 (Auflagen der Gemeinde), § 29 (Ausnahmen der Bezirksverwaltungsbehörde für die Kriegsgräberfürsorge): Die Antworten zu §§ 24 bis 26 gelten ohne sie.
+* Was ‚ausreichende Festigkeit‘, ‚dicht schließend‘ und ‚geeignet‘ heißt: Eingaben. § 25 Abs 2 Sätze 2 und 3 (Ausstattung,
+  Hygienematerial).
 -/
 
 -- Modultabelle: §§ 17 bis 26 Bgld. LBwG 2019 | `keine_ueberfuehrung_vor_befund`, `gruft_nur_metall`, `mischen_nur_ausnahmen`
@@ -144,14 +145,20 @@ def abholungRechtzeitig (stichtag : Datum) (stunden : Nat) : Option Bool :=
 
 /-! ## §§ 21 bis 23: Erd- und Feuerbestattung, Urne -/
 
-/-- § 21 Abs 1: Erdbestattung auf dem Friedhof mit vorher beigebrachter Kopie des Befunds. Eine früher bewilligte
-Begräbnisstätte außerhalb des Friedhofs bleibt nach Abs 2 unberührt. -/
-def erdbestattungZulaessig (stichtag : Datum) (friedhof altBewilligteStaette befundVorher : Bool) : Option Bool :=
-  abInKraft stichtag ((friedhof || altBewilligteStaette) && befundVorher)
+/-- § 21: Erdbestattung nur auf Friedhöfen, mit vorher beigebrachter Kopie des Totenbeschaubefundes (Abs 1). Bewilligte
+Begräbnisstätten außerhalb bleiben unberührt (Abs 2); ob dort die Befundpflicht gegenüber der Friedhofsverwaltung gilt, sagt
+der Text nicht (`offen` ohne Befund). -/
+def erdbestattungZulaessig (stichtag : Datum) (friedhof altBewilligteStaette befundVorher : Bool) : Option Wertung :=
+  abInKraft stichtag <|
+    if friedhof then Wertung.ofBool befundVorher
+    else if altBewilligteStaette then (if befundVorher then .ja else .offen)
+    else .nein
 
-/-- § 22 Abs 1 und 2. -/
-def einaescherungZulaessig (stichtag : Datum) (genehmigteAnlage befundVorher : Bool) : Option Bool :=
-  abInKraft stichtag (genehmigteAnlage && befundVorher)
+/-- § 22 Abs 1 und 2. `fristenGewahrt`: die nach Abs 2 Satz 2 sinngemäß geltenden Bestattungsfristen des § 19
+(`BgldLBG.Fristen`). -/
+def einaescherungZulaessig (stichtag : Datum) (genehmigteAnlage befundVorher : Bool) (fristenGewahrt : Wertung) :
+    Option Wertung :=
+  abInKraft stichtag (if genehmigteAnlage && befundVorher then fristenGewahrt else .nein)
 
 /-- § 22 Abs 3 Satz 2: Wer darf Implantate entnehmen? -/
 def implantatEntnahmeZulaessig (stichtag : Datum) (arzt thanatopraktikerBefaehigt : Bool) : Option Bool :=
@@ -199,20 +206,27 @@ inductive Art where
   | feuer
   deriving DecidableEq, Repr
 
-/-- § 25 Abs 2 bis 4: Ist der Sarg nach Material und Ausführung zulässig? `holz`: Holzsarg; `metallInnensargLoetbar`: Metallsarg
-mit luftdicht verlötbarem Innensarg; `dicht`; `vonAnlageZugelassen`. -/
-def sargZulaessig (stichtag : Datum) (art : Art) (holz metallInnensargLoetbar dicht vonAnlageZugelassen : Bool) :
-    Option Bool :=
+/-- § 25 Abs 1 bis 4. `festUndGefahrlos`: ausreichende Festigkeit und keine Gefahr für Mensch, Umwelt oder
+Feuerbestattungsanlage (Abs 1, für jeden Sarg); `behindertZerfall`: nur bei der Erdbestattung (Abs 2). Ohne die Ausnahmen
+nach § 29. -/
+def sargZulaessig (stichtag : Datum) (art : Art) (festUndGefahrlos holz metallInnensargLoetbar dicht behindertZerfall
+    vonAnlageZugelassen : Bool) : Option Bool :=
   abInKraft stichtag <|
+    festUndGefahrlos &&
     match art with
-    | .erde => holz && dicht
+    | .erde => holz && dicht && !behindertZerfall
     | .gruft => metallInnensargLoetbar
     | .feuer => holz && vonAnlageZugelassen
 
-/-- § 26: Transport nur versargt mit zugelassenem Kraftfahrzeug; bei Abholung aus Haus oder Heim zur Kühlung genügt die
-Bergetransporttrage bis zur Halle oder zum Kühlraum. -/
-def transportZulaessig (stichtag : Datum) (zugelassenesFahrzeug versargt abholungZurKuehlung bergetrage : Bool) : Option Bool :=
-  abInKraft stichtag (zugelassenesFahrzeug && (versargt || (abholungZurKuehlung && bergetrage)))
+/-- § 26: Transport nur versargt mit zugelassenem Kraftfahrzeug (Abs 1). Ausnahmen: Abholung aus Haus oder Heim zur Kühlung in
+der Bergetransporttrage (Abs 2); Überführung zur Einbalsamierung oder Thanatopraxie im Sanitätssarg (§ 15 Abs 3, § 16 Abs 4);
+Bergung aus unwegsamem Gelände im Sanitätssarg oder in der Trage in einem anderen Transportmittel bis zum Übergabepunkt, und
+nach einem Tod im Rettungsfahrzeug darin bis zur nächsten Aufbahrungshalle (Abs 3). Ohne die Ausnahmen nach § 29. -/
+def transportZulaessig (stichtag : Datum) (zugelassenesFahrzeug versargt abholungZurKuehlung bergetrage sanitaetssarg
+    zurBehandlung bergungBisUebergabepunkt imRettungsfahrzeugVerstorbenBisHalle : Bool) : Option Bool :=
+  abInKraft stichtag <|
+    (zugelassenesFahrzeug && (versargt || (abholungZurKuehlung && bergetrage) || (zurBehandlung && sanitaetssarg))) ||
+    (bergungBisUebergabepunkt && (bergetrage || sanitaetssarg)) || imRettungsfahrzeugVerstorbenBisHalle
 
 /-! ## Sätze -/
 
@@ -224,24 +238,32 @@ theorem keine_ueberfuehrung_vor_befund (stichtag : Datum) (h : Datum.le inKraft 
 example : ueberfuehrungZulaessig ⟨2026, 1, 1⟩ true false = some false := keine_ueberfuehrung_vor_befund _ (by decide) _
 
 /-- § 25 Abs 3: In der Gruft entscheidet allein der Metallsarg mit verlötbarem Innensarg. -/
-theorem gruft_nur_metall (stichtag : Datum) (h : Datum.le inKraft stichtag = true) (holz m dicht z : Bool) :
-    sargZulaessig stichtag .gruft holz m dicht z = some m := by
+theorem gruft_nur_metall (stichtag : Datum) (h : Datum.le inKraft stichtag = true) (holz m dicht b z : Bool) :
+    sargZulaessig stichtag .gruft true holz m dicht b z = some m := by
   simp [sargZulaessig, abInKraft, h]
 
-example : sargZulaessig ⟨2026, 1, 1⟩ .gruft true false true true = some false := gruft_nur_metall _ (by decide) _ _ _ _
+example : sargZulaessig ⟨2026, 1, 1⟩ .gruft true true false true false true = some false :=
+  gruft_nur_metall _ (by decide) _ _ _ _ _
 
 theorem sarg_faelle_bgld :
-    sargZulaessig ⟨2026, 1, 1⟩ .erde true false true false = some true ∧
-    sargZulaessig ⟨2026, 1, 1⟩ .erde true false false false = some false ∧
-    sargZulaessig ⟨2026, 1, 1⟩ .erde false true true true = some false ∧
-    sargZulaessig ⟨2026, 1, 1⟩ .feuer true false false true = some true ∧
-    sargZulaessig ⟨2026, 1, 1⟩ .feuer true false true false = some false ∧
-    sargZulaessig ⟨2026, 1, 1⟩ .feuer false true true true = some false ∧
-    transportZulaessig ⟨2026, 1, 1⟩ true true false false = some true ∧
-    transportZulaessig ⟨2026, 1, 1⟩ true false true true = some true ∧
-    transportZulaessig ⟨2026, 1, 1⟩ true false true false = some false ∧
-    transportZulaessig ⟨2026, 1, 1⟩ true false false true = some false ∧
-    transportZulaessig ⟨2026, 1, 1⟩ false true false false = some false := by decide
+    sargZulaessig ⟨2026, 1, 1⟩ .erde true true false true false false = some true ∧
+    sargZulaessig ⟨2026, 1, 1⟩ .erde true true false false false false = some false ∧
+    sargZulaessig ⟨2026, 1, 1⟩ .erde true false true true false true = some false ∧
+    sargZulaessig ⟨2026, 1, 1⟩ .erde true true false true true false = some false ∧
+    sargZulaessig ⟨2026, 1, 1⟩ .erde false true false true false false = some false ∧
+    sargZulaessig ⟨2026, 1, 1⟩ .feuer true true false false false true = some true ∧
+    sargZulaessig ⟨2026, 1, 1⟩ .feuer true true false true false false = some false ∧
+    sargZulaessig ⟨2026, 1, 1⟩ .feuer true false true true false true = some false ∧
+    transportZulaessig ⟨2026, 1, 1⟩ true true false false false false false false = some true ∧
+    transportZulaessig ⟨2026, 1, 1⟩ true false true true false false false false = some true ∧
+    transportZulaessig ⟨2026, 1, 1⟩ true false true false false false false false = some false ∧
+    transportZulaessig ⟨2026, 1, 1⟩ true false false true false false false false = some false ∧
+    transportZulaessig ⟨2026, 1, 1⟩ true false false false true true false false = some true ∧
+    transportZulaessig ⟨2026, 1, 1⟩ false true false false false false false false = some false ∧
+    transportZulaessig ⟨2026, 1, 1⟩ false false false true false false true false = some true ∧
+    transportZulaessig ⟨2026, 1, 1⟩ false false false false true false true false = some true ∧
+    transportZulaessig ⟨2026, 1, 1⟩ false false false false false false true false = some false ∧
+    transportZulaessig ⟨2026, 1, 1⟩ false false false false false false false true = some true := by decide
 
 /-- § 23 Abs 5: nur die zwei genannten Ausnahmen. -/
 theorem mischen_nur_ausnahmen (stichtag : Datum) (h : Datum.le inKraft stichtag = true) (a b : Bool) :
@@ -278,12 +300,14 @@ theorem bestattung_orte_bgld :
     aufbahrungZulaessig ⟨2026, 1, 1⟩ .sonst true false = some false ∧
     fremderSargZulaessig ⟨2026, 1, 1⟩ true true = some true ∧ fremderSargZulaessig ⟨2026, 1, 1⟩ true false = some false ∧
     fremderSargZulaessig ⟨2026, 1, 1⟩ false true = some false ∧
-    erdbestattungZulaessig ⟨2026, 1, 1⟩ true false true = some true ∧
-    erdbestattungZulaessig ⟨2026, 1, 1⟩ false true true = some true ∧
-    erdbestattungZulaessig ⟨2026, 1, 1⟩ false false true = some false ∧
-    erdbestattungZulaessig ⟨2026, 1, 1⟩ true false false = some false ∧
-    einaescherungZulaessig ⟨2026, 1, 1⟩ true true = some true ∧ einaescherungZulaessig ⟨2026, 1, 1⟩ false true = some false ∧
-    einaescherungZulaessig ⟨2026, 1, 1⟩ true false = some false ∧
+    erdbestattungZulaessig ⟨2026, 1, 1⟩ true false true = some .ja ∧
+    erdbestattungZulaessig ⟨2026, 1, 1⟩ false true true = some .ja ∧
+    erdbestattungZulaessig ⟨2026, 1, 1⟩ false true false = some .offen ∧
+    erdbestattungZulaessig ⟨2026, 1, 1⟩ false false true = some .nein ∧
+    erdbestattungZulaessig ⟨2026, 1, 1⟩ true false false = some .nein ∧
+    einaescherungZulaessig ⟨2026, 1, 1⟩ true true .ja = some .ja ∧ einaescherungZulaessig ⟨2026, 1, 1⟩ true true .offen = some .offen ∧
+    einaescherungZulaessig ⟨2026, 1, 1⟩ false true .ja = some .nein ∧
+    einaescherungZulaessig ⟨2026, 1, 1⟩ true false .ja = some .nein ∧
     implantatEntnahmeZulaessig ⟨2026, 1, 1⟩ false true = some true ∧
     implantatEntnahmeZulaessig ⟨2026, 1, 1⟩ false false = some false ∧
     urneZulaessig ⟨2026, 1, 1⟩ true true false true = some true ∧ urneZulaessig ⟨2026, 1, 1⟩ true false true true = some false ∧

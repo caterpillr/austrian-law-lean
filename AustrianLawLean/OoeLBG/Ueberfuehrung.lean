@@ -26,7 +26,8 @@ Jede Funktion gibt vor dem Inkrafttreten der genannten Fassung `none`.
 
 * **§ 23 Abs 1** gilt für „jede im Sinne des § 22 bewilligungspflichtige Überführung“; für bewilligungsfreie nennt das Gesetz
   keine Sargart (`none` in `sargVorschrift`).
-* **§ 27 Satz 1** verlangt für die enterdigte Leiche eine Bewilligung ohne Rücksicht auf Gemeindegrenze und Vermerk.
+* **§ 27 Satz 1** verlangt für die enterdigte Leiche eine Bewilligung ohne Rücksicht auf den Vermerk; innerhalb der Gemeinde
+  ist das Ergebnis `offen` (§ 22 Abs 1 Satz 1).
 
 ## Rechtsprechung
 
@@ -37,14 +38,16 @@ Tirol, eine zu § 33 Bgld. LBwG, siehe `BgldLBG.Anlagen`); nach Norm bei Vwgh un
 
 ## Nicht modelliert
 
-* § 18 Abs 4 (Anordnung der Beisetzung in bewilligter Begräbnisstätte), § 19 Abs 2 und 3 (Material, Verordnung).
+* § 18 Abs 4 Bedingungen und Auflagen des Bescheids, § 19 Abs 2 und 3 (Material, Verordnung).
+* § 29: Die Bestimmungen des Abschnitts gelten sinngemäß auch für Leichenteile, Totgeburten und Leichenreste; keine eigene
+  Funktion.
 * § 20 Abs 4 (Kennzeichnung bei Sammelbestattungen nicht nötig), Abs 5 (`OoeLBG.Grab.teilascheZulaessig`).
 * § 22 Abs 2 Satz 2 (Überführung einer beigesetzten Urne: § 21 Abs 1 sinngemäß), Abs 5 und 6 (Auslands- und Verkehrsrecht).
 * § 23 Abs 2 (weitere Auflagen), § 24 Satz 2 und 3, § 25 Abs 4 (Inhalt des Leichenpasses).
 * Was ‚zwingende sanitätspolizeiliche Rücksichten‘ sind: Wertung.
 -/
 
--- Modultabelle: §§ 18 bis 20, 22 bis 25, 27, 29 Oö. Leichenbestattungsgesetz 1985 | `versagen_nur_zwingend`, `ueberfuehrung_bewilligung`, `gebeine_frei`
+-- Modultabelle: §§ 18 bis 20, 22 bis 25, 27, 29 Oö. Leichenbestattungsgesetz 1985 | `ueberfuehrung_bewilligung`, `gebeine_frei`
 
 namespace AustrianLawLean.OoeLBG.Ueberfuehrung
 
@@ -65,12 +68,13 @@ inductive Ort where
   | sonst
   deriving DecidableEq, Repr
 
-/-- § 18 Abs 1 bis 3: Steht der Ort der Erdbestattung dem Gesetz nicht entgegen? -/
-def erdbestattungsortZulaessig (stichtag : Datum) (ort : Ort) : Option Bool :=
+/-- § 18 Abs 1 bis 4: Steht der Ort der Erdbestattung dem Gesetz nicht entgegen? In einer bewilligten Begräbnisstätte nur, wenn
+die angezeigte Beisetzung mit Bescheid zugelassen ist (Abs 4, `beisetzungBescheid`). -/
+def erdbestattungsortZulaessig (stichtag : Datum) (ort : Ort) (beisetzungBescheid : Bool) : Option Bool :=
   ab inKraft stichtag <|
     match ort with
     | .friedhof => true
-    | .bewilligteStaette => true
+    | .bewilligteStaette => beisetzungBescheid
     | .sonst => false
 
 /-- § 18 Abs 2: Der Friedhofsinhaber darf nur bei vorher beigebrachtem Totenbeschauschein zulassen. -/
@@ -79,11 +83,11 @@ def beerdigungZulassen (stichtag : Datum) (scheinVorher : Bool) : Option Bool :=
 
 /-- § 18 Abs 3 Satz 2 bis 4: Ist die Begräbnisstätte außerhalb eines Friedhofs zu bewilligen? Grund ist die Bedeutung der
 Persönlichkeit im öffentlichen Interesse oder eine Vorschrift einer anerkannten Kirche; `voraussetzungen31` sind die
-sinngemäß geltenden § 31 Abs 2 und Abs 3 Z 1 bis 6. `nein` heißt: keine gebundene Bewilligung nach diesem Satz. -/
+sinngemäß geltenden § 31 Abs 2 und Abs 3 Z 1 bis 6. Liegt keiner der zwei Gründe vor, sagt der Satz nichts (`offen`). -/
 def staetteZuBewilligen (stichtag : Datum) (oeffentlichesInteresse kirchlichVorgeschrieben : Bool) (voraussetzungen31 : Wertung) :
     Option Wertung :=
   ab inKraft stichtag <|
-    if oeffentlichesInteresse || kirchlichVorgeschrieben then voraussetzungen31 else .nein
+    if oeffentlichesInteresse || kirchlichVorgeschrieben then voraussetzungen31 else .offen
 
 /-- § 19 Abs 1: Leichen dürfen nur in Särgen befördert, aufgebahrt und bestattet werden. -/
 def sargNoetigErfuellt (stichtag : Datum) (inSarg : Bool) : Option Bool :=
@@ -93,7 +97,8 @@ def sargNoetigErfuellt (stichtag : Datum) (inSarg : Bool) : Option Bool :=
 def einaescherungZulaessig (stichtag : Datum) (bewilligteAnstalt feuerbestattungBestimmt schein : Bool) : Option Bool :=
   ab inKraft stichtag (bewilligteAnstalt && feuerbestattungBestimmt && schein)
 
-/-- § 20 Abs 3: Die gesamte Asche in eine Urne; gekennzeichnet (außer in den Fällen des Abs 4). -/
+/-- § 20 Abs 3: Die gesamte Asche in eine Urne; gekennzeichnet (außer in den Fällen des Abs 4). `gesamteAsche`: alles außer
+einer nach Abs 5 zulässig entnommenen Teilmenge (`OoeLBG.Grab.teilascheZulaessig`). -/
 def urneOrdnungsgemaess (stichtag : Datum) (gesamteAsche gekennzeichnet sammelOderTeile : Bool) : Option Bool :=
   ab inKraft stichtag (gesamteAsche && (gekennzeichnet || sammelOderTeile))
 
@@ -104,7 +109,7 @@ inductive Was where
   | leiche
   /-- Urne mit Asche. -/
   | urne
-  /-- Leiche aus einem anderen Bundesland nach Oberösterreich, Vorschriften dort eingehalten. -/
+  /-- Leiche, auch enterdigt, aus einem anderen Bundesland nach Oberösterreich, Vorschriften dort eingehalten. -/
   | ausAnderemLand
   /-- Enterdigte Leiche oder Leichenreste. -/
   | enterdigt
@@ -113,15 +118,17 @@ inductive Was where
   deriving DecidableEq, Repr
 
 /-- § 22 Abs 1, 2, 4 und § 27: Ist für die Beförderung eine Bewilligung nötig? `ausGemeindeHinaus`: Ziel außerhalb der
-Gemeinde des Sterbeorts; `vermerk`: sanitätspolizeiliche Bedenken im Totenbeschauschein. -/
-def bewilligungNoetig (stichtag : Datum) (was : Was) (ausGemeindeHinaus vermerk : Bool) : Option Bool :=
+Gemeinde des Sterbeorts; `vermerk`: sanitätspolizeiliche Bedenken im Totenbeschauschein. Die enterdigte Leiche braucht sie
+außerhalb der Gemeinde immer; innerhalb ist fraglich, ob das eine Überführung ist (`offen`). Kommt sie unter Einhaltung der
+dortigen Vorschriften aus einem anderen Bundesland, ist keine weitere nötig (§ 27 mit § 22 Abs 4: `ausAnderemLand`). -/
+def bewilligungNoetig (stichtag : Datum) (was : Was) (ausGemeindeHinaus vermerk : Bool) : Option Wertung :=
   ab inKraft stichtag <|
     match was with
-    | .leiche => ausGemeindeHinaus && vermerk
-    | .urne => false
-    | .ausAnderemLand => false
-    | .enterdigt => true
-    | .gebeine => false
+    | .leiche => Wertung.ofBool (ausGemeindeHinaus && vermerk)
+    | .urne => .nein
+    | .ausAnderemLand => .nein
+    | .enterdigt => if ausGemeindeHinaus then .ja else .offen
+    | .gebeine => .nein
 
 /-- § 22 Abs 1 Satz 3: Darf die Bewilligung versagt werden? Nur aus zwingenden sanitätspolizeilichen Rücksichten. -/
 def versagungZulaessig (stichtag : Datum) (zwingendeRuecksichten : Wertung) : Option Wertung :=
@@ -130,7 +137,10 @@ def versagungZulaessig (stichtag : Datum) (zwingendeRuecksichten : Wertung) : Op
 /-- Die Särge des § 23 Abs 1. -/
 inductive Sarg where
   | metallVerloetet
+  /-- Holzsarg mit undurchlässiger Einlage, luftdicht abgedichtet. -/
   | holzMitDichterEinlage
+  /-- Holzsarg mit Einlage, nicht luftdicht abgedichtet. -/
+  | holzNichtAbgedichtet
   | sonst
   deriving DecidableEq, Repr
 
@@ -142,6 +152,7 @@ def sargVorschrift (stichtag : Datum) (bewilligungspflichtig : Bool) (s : Sarg) 
       some (match s with
         | .metallVerloetet => true
         | .holzMitDichterEinlage => true
+        | .holzNichtAbgedichtet => false
         | .sonst => false)
     else none
 
@@ -159,40 +170,39 @@ inductive Pflicht where
   | anlageVerstaendigen
   deriving DecidableEq, Repr
 
-/-- Die Pflichten des Bestattungsunternehmens bei einer Überführung zu einer Bestattungsanlage. -/
-def unternehmerPflichten (stichtag : Datum) (bewilligungspflichtig zurBestattungsanlage : Bool) : Option (List Pflicht) :=
+/-- Die Pflichten des Bestattungsunternehmens. `enterdigt`: § 27 verweist auf § 25 Abs 2 und 3, nicht auf Abs 1. -/
+def unternehmerPflichten (stichtag : Datum) (bewilligungspflichtig enterdigt zurBestattungsanlage : Bool) :
+    Option (List Pflicht) :=
   ab inKraft stichtag <|
-    (if bewilligungspflichtig then [.scheinBeilegen, .passUebermitteln] else []) ++
+    (if bewilligungspflichtig && !enterdigt then [.scheinBeilegen] else []) ++
+    (if bewilligungspflichtig then [.passUebermitteln] else []) ++
     (if zurBestattungsanlage then [.anlageVerstaendigen] else [])
-
-/-- § 29: Die Bestimmungen dieses Abschnitts gelten sinngemäß auch für Leichenteile, Totgeburten und Leichenreste. -/
-def abschnittGiltSinngemaess (stichtag : Datum) : Option Bool :=
-  ab ⟨1985, 4, 20⟩ stichtag true
 
 /-! ## Sätze -/
 
 /-- § 22 Abs 1: Ohne Vermerk im Totenbeschauschein oder innerhalb der Gemeinde braucht die Leiche keine Bewilligung. -/
 theorem ueberfuehrung_bewilligung (stichtag : Datum) (h : Datum.le inKraft stichtag = true) (g v : Bool) :
-    bewilligungNoetig stichtag .leiche g v = some true ↔ g = true ∧ v = true := by
-  simp [bewilligungNoetig, ab, h]
+    bewilligungNoetig stichtag .leiche g v = some .ja ↔ g = true ∧ v = true := by
+  cases g <;> cases v <;> simp [bewilligungNoetig, ab, h, Wertung.ofBool]
 
-example : bewilligungNoetig ⟨2026, 1, 1⟩ .leiche true true = some true :=
+example : bewilligungNoetig ⟨2026, 1, 1⟩ .leiche true true = some .ja :=
   (ueberfuehrung_bewilligung _ (by decide) _ _).2 ⟨rfl, rfl⟩
 
 theorem ueberfuehrung_faelle :
-    bewilligungNoetig ⟨2026, 1, 1⟩ .leiche false true = some false ∧
-    bewilligungNoetig ⟨2026, 1, 1⟩ .leiche true false = some false ∧
-    bewilligungNoetig ⟨2026, 1, 1⟩ .urne true true = some false ∧
-    bewilligungNoetig ⟨2026, 1, 1⟩ .ausAnderemLand true true = some false ∧
-    bewilligungNoetig ⟨2026, 1, 1⟩ .enterdigt false false = some true ∧
+    bewilligungNoetig ⟨2026, 1, 1⟩ .leiche false true = some .nein ∧
+    bewilligungNoetig ⟨2026, 1, 1⟩ .leiche true false = some .nein ∧
+    bewilligungNoetig ⟨2026, 1, 1⟩ .urne true true = some .nein ∧
+    bewilligungNoetig ⟨2026, 1, 1⟩ .ausAnderemLand true true = some .nein ∧
+    bewilligungNoetig ⟨2026, 1, 1⟩ .enterdigt true false = some .ja ∧
+    bewilligungNoetig ⟨2026, 1, 1⟩ .enterdigt false false = some .offen ∧
     bewilligungNoetig ⟨2024, 4, 18⟩ .leiche true true = none := by decide
 
-/-- § 27 Satz 3: Gebeine brauchen keine Bewilligung, die übrige enterdigte Leiche immer. -/
+/-- § 27 Satz 3: Gebeine brauchen keine Bewilligung, die übrige enterdigte Leiche außerhalb der Gemeinde schon. -/
 theorem gebeine_frei (stichtag : Datum) (h : Datum.le inKraft stichtag = true) (g v : Bool) :
-    bewilligungNoetig stichtag .gebeine g v = some false ∧ bewilligungNoetig stichtag .enterdigt g v = some true := by
+    bewilligungNoetig stichtag .gebeine g v = some .nein ∧ bewilligungNoetig stichtag .enterdigt true v = some .ja := by
   simp [bewilligungNoetig, ab, h]
 
-example : bewilligungNoetig ⟨2026, 1, 1⟩ .gebeine true true = some false := (gebeine_frei _ (by decide) _ _).1
+example : bewilligungNoetig ⟨2026, 1, 1⟩ .gebeine true true = some .nein := (gebeine_frei _ (by decide) true true).1
 
 /-- § 22 Abs 1 Satz 3: Versagt werden darf nur aus zwingenden Rücksichten; steht keine fest, nicht. -/
 theorem versagen_nur_zwingend :
@@ -203,22 +213,24 @@ theorem sarg_und_unternehmen :
     sargVorschrift ⟨2026, 1, 1⟩ true .metallVerloetet = some (some true) ∧
     sargVorschrift ⟨2026, 1, 1⟩ true .holzMitDichterEinlage = some (some true) ∧
     sargVorschrift ⟨2026, 1, 1⟩ true .sonst = some (some false) ∧
+    sargVorschrift ⟨2026, 1, 1⟩ true .holzNichtAbgedichtet = some (some false) ∧
     sargVorschrift ⟨2026, 1, 1⟩ false .sonst = some none ∧
     ueberfuehrerBerechtigt ⟨2026, 1, 1⟩ true true = some true ∧ ueberfuehrerBerechtigt ⟨2026, 1, 1⟩ false true = some false ∧
     ueberfuehrerBerechtigt ⟨2026, 1, 1⟩ true false = some false ∧
-    unternehmerPflichten ⟨2026, 1, 1⟩ true true = some [.scheinBeilegen, .passUebermitteln, .anlageVerstaendigen] ∧
-    unternehmerPflichten ⟨2026, 1, 1⟩ true false = some [.scheinBeilegen, .passUebermitteln] ∧
-    unternehmerPflichten ⟨2026, 1, 1⟩ false true = some [.anlageVerstaendigen] ∧
-    abschnittGiltSinngemaess ⟨2026, 1, 1⟩ = some true := by decide
+    unternehmerPflichten ⟨2026, 1, 1⟩ true false true = some [.scheinBeilegen, .passUebermitteln, .anlageVerstaendigen] ∧
+    unternehmerPflichten ⟨2026, 1, 1⟩ true false false = some [.scheinBeilegen, .passUebermitteln] ∧
+    unternehmerPflichten ⟨2026, 1, 1⟩ false false true = some [.anlageVerstaendigen] ∧
+    unternehmerPflichten ⟨2026, 1, 1⟩ true true false = some [.passUebermitteln] := by decide
 
 theorem erdbestattung_und_einaescherung :
-    erdbestattungsortZulaessig ⟨2026, 1, 1⟩ .friedhof = some true ∧
-    erdbestattungsortZulaessig ⟨2026, 1, 1⟩ .bewilligteStaette = some true ∧
-    erdbestattungsortZulaessig ⟨2026, 1, 1⟩ .sonst = some false ∧
+    erdbestattungsortZulaessig ⟨2026, 1, 1⟩ .friedhof false = some true ∧
+    erdbestattungsortZulaessig ⟨2026, 1, 1⟩ .bewilligteStaette true = some true ∧
+    erdbestattungsortZulaessig ⟨2026, 1, 1⟩ .bewilligteStaette false = some false ∧
+    erdbestattungsortZulaessig ⟨2026, 1, 1⟩ .sonst true = some false ∧
     beerdigungZulassen ⟨2026, 1, 1⟩ true = some true ∧ beerdigungZulassen ⟨2026, 1, 1⟩ false = some false ∧
     staetteZuBewilligen ⟨2026, 1, 1⟩ true false .ja = some .ja ∧
     staetteZuBewilligen ⟨2026, 1, 1⟩ false true .offen = some .offen ∧
-    staetteZuBewilligen ⟨2026, 1, 1⟩ false false .ja = some .nein ∧
+    staetteZuBewilligen ⟨2026, 1, 1⟩ false false .ja = some .offen ∧
     sargNoetigErfuellt ⟨2026, 1, 1⟩ false = some false ∧ sargNoetigErfuellt ⟨2002, 7, 31⟩ true = none ∧
     einaescherungZulaessig ⟨2026, 1, 1⟩ true true true = some true ∧
     einaescherungZulaessig ⟨2026, 1, 1⟩ false true true = some false ∧

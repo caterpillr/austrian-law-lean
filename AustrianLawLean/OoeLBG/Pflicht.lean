@@ -117,21 +117,24 @@ inductive Ort where
   | sonst
   deriving DecidableEq, Repr
 
-/-- § 16 Abs 1: Ist die Aufbahrung zulässig? `stunden` seit dem Eintritt des Todes; `zugestimmt`: der Totenbeschauer hat
-zugestimmt; `bedenken`: sanitätspolizeiliche oder sonstige ernste Bedenken. Außerhalb der Halle braucht es die Zustimmung,
-und bei Bedenken darf sie nicht erteilt werden; im Sterbehaus gehen die ersten 24 Stunden ohne Zustimmung. -/
-def aufbahrungZulaessig (stichtag : Datum) (ort : Ort) (stunden : Nat) (zugestimmt : Bool) (bedenken : Wertung) :
-    Option Wertung :=
+/-- § 16 Abs 1 und 2. `stunden`: seit dem Tod; `zugestimmt`: Zustimmung der Totenbeschauerin oder des Totenbeschauers oder,
+nach Versagung, Entscheidung des Bürgermeisters auf Antrag, dass keine Bedenken entgegenstehen; `bedenken`: sanitätspolizeiliche
+oder sonstige ernste Bedenken; `kirchlich`: Aufbahrung in der Weise, die eine anerkannte Kirche oder Religionsgesellschaft für
+bestimmte Angehörige vorschreibt (Abs 2; die Anzeige nach `anzeigeNoetig` kommt dazu); `beschauErfolgt`: Vor der
+Totenbeschau verlangt § 5 Abs 2 die Zustimmung, § 16 Abs 1 Satz 5 nennt die 24 Stunden ohne Vorbehalt: `offen`. -/
+def aufbahrungZulaessig (stichtag : Datum) (ort : Ort) (stunden : Nat) (beschauErfolgt zugestimmt kirchlich : Bool)
+    (bedenken : Wertung) : Option Wertung :=
   ab inKraft stichtag <|
-    match ort with
+    if kirchlich then .ja
+    else match ort with
     | .leichenhalle => .ja
     | .sterbehaus =>
-      if stunden ≤ 24 then .ja
-      else if !zugestimmt then .nein
-      else Wertung.nicht bedenken
-    | .sonst => if !zugestimmt then .nein else Wertung.nicht bedenken
+      if zugestimmt then Wertung.nicht bedenken
+      else if stunden ≤ 24 then (if beschauErfolgt then .ja else .offen)
+      else .nein
+    | .sonst => if zugestimmt then Wertung.nicht bedenken else .nein
 
-/-- § 16 Abs 2: Jede Aufbahrung, die nicht nach Abs 1 erfolgt, ist dem Bürgermeister vorher anzuzeigen. -/
+/-- § 16 Abs 2: Abs 2 Satz 2: Eine religiös vorgeschriebene Aufbahrung, die nicht nach Abs 1 erfolgt,, ist dem Bürgermeister vorher anzuzeigen. -/
 def anzeigeNoetig (stichtag : Datum) (religioeseVorschrift nachAbs1 : Bool) : Option Bool :=
   ab inKraft stichtag (religioeseVorschrift && !nachAbs1)
 
@@ -174,14 +177,16 @@ theorem sorge_und_rueckgriff :
 
 /-- § 16 Abs 1: im Sterbehaus 24 Stunden ohne Zustimmung, danach nur mit Zustimmung; anderswo immer nur mit Zustimmung. -/
 theorem sterbehaus_grenze :
-    aufbahrungZulaessig ⟨2026, 1, 1⟩ .sterbehaus 24 false .ja = some .ja ∧
-    aufbahrungZulaessig ⟨2026, 1, 1⟩ .sterbehaus 25 false .nein = some .nein ∧
-    aufbahrungZulaessig ⟨2026, 1, 1⟩ .sterbehaus 25 true .nein = some .ja ∧
-    aufbahrungZulaessig ⟨2026, 1, 1⟩ .sterbehaus 25 true .ja = some .nein ∧
-    aufbahrungZulaessig ⟨2026, 1, 1⟩ .sterbehaus 25 true .offen = some .offen ∧
-    aufbahrungZulaessig ⟨2026, 1, 1⟩ .sonst 1 false .nein = some .nein ∧
-    aufbahrungZulaessig ⟨2026, 1, 1⟩ .sonst 1 true .nein = some .ja ∧
-    aufbahrungZulaessig ⟨2026, 1, 1⟩ .leichenhalle 100 false .ja = some .ja ∧
+    aufbahrungZulaessig ⟨2026, 1, 1⟩ .sterbehaus 24 true false false .ja = some .ja ∧
+    aufbahrungZulaessig ⟨2026, 1, 1⟩ .sterbehaus 25 true false false .nein = some .nein ∧
+    aufbahrungZulaessig ⟨2026, 1, 1⟩ .sterbehaus 25 true true false .nein = some .ja ∧
+    aufbahrungZulaessig ⟨2026, 1, 1⟩ .sterbehaus 25 true true false .ja = some .nein ∧
+    aufbahrungZulaessig ⟨2026, 1, 1⟩ .sterbehaus 25 true true false .offen = some .offen ∧
+    aufbahrungZulaessig ⟨2026, 1, 1⟩ .sonst 1 true false false .nein = some .nein ∧
+    aufbahrungZulaessig ⟨2026, 1, 1⟩ .sonst 1 true true false .nein = some .ja ∧
+    aufbahrungZulaessig ⟨2026, 1, 1⟩ .leichenhalle 100 true false false .ja = some .ja ∧
+    aufbahrungZulaessig ⟨2026, 1, 1⟩ .sterbehaus 2 false false false .nein = some .offen ∧
+    aufbahrungZulaessig ⟨2026, 1, 1⟩ .sonst 30 true false true .nein = some .ja ∧
     anzeigeNoetig ⟨2026, 1, 1⟩ true false = some true ∧ anzeigeNoetig ⟨2026, 1, 1⟩ true true = some false ∧
     anzeigeNoetig ⟨2026, 1, 1⟩ false false = some false := by decide
 

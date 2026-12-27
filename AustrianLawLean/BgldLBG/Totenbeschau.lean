@@ -42,6 +42,9 @@ Tirol, eine zu § 33 Bgld. LBwG, siehe `BgldLBG.Anlagen`); nach Norm bei Vwgh un
 * § 1 Abs 2 (Zweck), § 2 Abs 2, 3, 5 und 6 (Stellvertretung, Bestellung, Gelöbnis), § 4 (Auskunftspflicht), § 6 Abs 2 (Inhalt der
   Feststellungen), § 7 Abs 3, § 8 Abs 1, § 9 Abs 2, § 10 (Aufsicht), § 11 Abs 1 (Verhältnis zu Bundes- und Anstaltsrecht),
   § 12 Abs 3 (Niederschrift).
+* § 2 Abs 4 (Aushilfsbeschauer), § 15 Abs 1 und § 16 Abs 3 (Vermerk und Meldung), § 15 Abs 3 und § 16 Abs 4 (keine Anzeige;
+  Sanitätssarg: `BgldLBG.Ueberfuehrung.transportZulaessig`), § 13 sinngemäß für §§ 15 und 16, § 16 Abs 3 Satz 1 (keine
+  behördliche Bewilligung).
 * Wann jemand ‚in der Lage‘ ist, was ‚notwendige Fälle‘ und ‚zwingende Gründe‘ sind: Eingaben.
 * Strafen: siehe `BgldLBG.Strafen`.
 -/
@@ -90,6 +93,8 @@ def berufen (stichtag : Datum) (krankenhaus prosektur freistadt nurPrivateAerzte
 /-- Wo der Tod eingetreten ist (§ 3 Abs 1). -/
 inductive Sterbeort where
   | wohnung
+  /-- § 3 Abs 1 Z 2: eine in die Anstalt aufgenommene oder eingewiesene Person, die dort stirbt. Stirbt dort jemand anderer,
+  etwa ein Besucher, gilt `sonst`. -/
   | anstalt
   | sonst
   deriving DecidableEq, Repr
@@ -146,16 +151,27 @@ def anzeigeWegZulaessig (stichtag : Datum) (w : Weg) (leicheAufgefunden : Bool) 
     | .gemeindeamt => leicheAufgefunden
     | .polizei => leicheAufgefunden
 
-/-- § 5 Abs 1 bis 3: Darf die Leiche vor der Totenbeschau vom Sterbeort abtransportiert werden? `verdacht`: gewaltsam
-herbeigeführter Tod oder Verdacht auf fremdes Verschulden; `zwingend`: Wiederbelebung oder andere zwingende Gründe;
-`notwendig` und `todFestgestellt`: die Voraussetzungen des Abs 2. -/
-def abtransportZulaessig (stichtag : Datum) (verdacht zwingend notwendig todFestgestellt : Bool) : Option Bool :=
+/-- § 5: Darf die Leiche vor der Totenbeschau abtransportiert werden? Nach Abs 1 bleibt sie am Sterbeort, außer in
+notwendigen Fällen nach ärztlicher Todesfeststellung (Abs 2). Bei gewaltsamem Tod oder Verdacht auf fremdes Verschulden
+(`verdacht`) kommt Abs 3 dazu: bis zum Ende der behördlichen Erhebungen keine Veränderung der Lage, außer aus zwingenden
+Gründen. Ob zwingende Gründe einen Abtransport auch ohne die Voraussetzungen des Abs 2 tragen, sagt der Text nicht
+(`offen`). -/
+def abtransportZulaessig (stichtag : Datum) (verdacht erhebungenBeendet zwingend notwendig todFestgestellt : Bool) :
+    Option Wertung :=
   abInKraft stichtag <|
-    if verdacht then zwingend else notwendig && todFestgestellt
+    let abs3 := !verdacht || erhebungenBeendet || zwingend
+    if notwendig && todFestgestellt && abs3 then .ja
+    else if verdacht && zwingend then .offen
+    else .nein
 
-/-- § 6 Abs 1: `werktage` nach dem Todestag bis einschließlich des Tags der Beschau. -/
-def beschauRechtzeitig (stichtag : Datum) (werktage : Nat) : Option Bool :=
-  abInKraft stichtag (decide (werktage ≤ 1))
+/-- § 6 Abs 1, nur die späteste Grenze (‚ehestmöglich‘ ist nicht modelliert). `nachTod`: Werktage nach dem Todestag bis
+einschließlich des Tags der Beschau; `nachAnzeige`: ebenso nach Erhalt der Todesfallsanzeige; `abtransportiert`: Fall des § 5
+Abs 2. Dort lässt der Satz offen, ob ‚am nächsten Werktag‘ vom Tod oder vom Erhalt der Anzeige zählt. -/
+def beschauRechtzeitig (stichtag : Datum) (abtransportiert : Bool) (nachTod nachAnzeige : Nat) : Option Wertung :=
+  abInKraft stichtag <|
+    if nachTod ≤ 1 then .ja
+    else if abtransportiert && decide (nachAnzeige ≤ 1) then .offen
+    else .nein
 
 /-- Die Anzeige nach der Beschau (§ 7). -/
 inductive Meldung where
@@ -200,24 +216,27 @@ def grundlage (w : Wille) (angehoerige : Wertung) : Wertung :=
   | .keiner => angehoerige
   | .dagegen => if angehoerige == .nein then .nein else .offen
 
-/-- § 11 Abs 2: Darf obduziert werden? Die behördliche Anordnung braucht weder Wille noch Einverständnis, aber die
-Totenbeschau und eine berechtigte Ärztin oder einen Arzt braucht jede Obduktion. -/
-def obduktionZulaessig (stichtag : Datum) (beschauErfolgt aerztlichBerechtigt behoerdlichAngeordnet : Bool) (w : Wille)
-    (angehoerige : Wertung) : Option Wertung :=
+/-- § 11 Abs 2 und 4, § 12 Abs 1: Darf obduziert werden? `ausgenommen`: Obduktion in einer öffentlichen Heil- und
+Pflegeanstalt oder dem Bund vorbehalten (Abs 1); dafür gilt dieses Gesetz nicht (`some none`). Die behördliche Anordnung braucht
+weder Wille noch Einverständnis; die Totenbeschau, eine berechtigte Person, die nicht unmittelbar vor dem Tod behandelt hat, und
+ein geeigneter Raum sind immer nötig. -/
+def obduktionZulaessig (stichtag : Datum) (ausgenommen beschauErfolgt aerztlichBerechtigt behandeltVorTod geeigneterRaum
+    behoerdlichAngeordnet : Bool) (w : Wille) (angehoerige : Wertung) : Option (Option Wertung) :=
   abInKraft stichtag <|
-    if !beschauErfolgt || !aerztlichBerechtigt then .nein
-    else if behoerdlichAngeordnet then .ja
-    else grundlage w angehoerige
+    if ausgenommen then none
+    else if !beschauErfolgt || !aerztlichBerechtigt || behandeltVorTod || !geeigneterRaum then some .nein
+    else if behoerdlichAngeordnet then some .ja
+    else some (grundlage w angehoerige)
 
 /-- § 11 Abs 4 Satz 3: Wer unmittelbar vor dem Tod behandelt hat, darf nicht obduzieren. `true`: dieses Verbot greift
 nicht. -/
 def obduzentNichtAusgeschlossen (stichtag : Datum) (unmittelbarVorTodBehandelt : Bool) : Option Bool :=
   abInKraft stichtag (!unmittelbarVorTodBehandelt)
 
-/-- § 12 Abs 2: Trägt die Gemeinde die Kosten der Überführung und der Raumnutzung? Nur bei behördlich angeordneter
-Obduktion und ohne eigenen geeigneten Raum. -/
-def gemeindeTraegtUeberfuehrung (stichtag : Datum) (behoerdlich eigenerRaum : Bool) : Option Bool :=
-  abInKraft stichtag (behoerdlich && !eigenerRaum)
+/-- § 12 Abs 2: Trägt die Gemeinde die Kosten der Überführung und der Raumnutzung? Der Absatz regelt nur die behördlich
+angeordnete Obduktion in einer Gemeinde ohne geeigneten Raum; sonst sagt er nichts (`some none`). -/
+def gemeindeTraegtUeberfuehrung (stichtag : Datum) (behoerdlich eigenerRaum : Bool) : Option (Option Bool) :=
+  abInKraft stichtag (if behoerdlich && !eigenerRaum then some true else none)
 
 /-- § 13: Muss unterbrochen und die Behörde verständigt werden? -/
 def unterbrechenPflicht (stichtag : Datum) (andereObduktionGeboten : Bool) : Option Bool :=
@@ -289,12 +308,15 @@ theorem beschau_faelle_bgld :
     berufen ⟨2026, 1, 1⟩ false false true true = some .stadtarzt ∧
     berufen ⟨2026, 1, 1⟩ false false false true = some .bestellt ∧
     berufen ⟨2026, 1, 1⟩ false false false false = some .gemeindearzt ∧
-    abtransportZulaessig ⟨2026, 1, 1⟩ true false true true = some false ∧
-    abtransportZulaessig ⟨2026, 1, 1⟩ true true false false = some true ∧
-    abtransportZulaessig ⟨2026, 1, 1⟩ false false true true = some true ∧
-    abtransportZulaessig ⟨2026, 1, 1⟩ false true true false = some false ∧
-    abtransportZulaessig ⟨2026, 1, 1⟩ false true false true = some false ∧
-    beschauRechtzeitig ⟨2026, 1, 1⟩ 1 = some true ∧ beschauRechtzeitig ⟨2026, 1, 1⟩ 2 = some false ∧
+    abtransportZulaessig ⟨2026, 1, 1⟩ true false false true true = some .nein ∧
+    abtransportZulaessig ⟨2026, 1, 1⟩ true true false true true = some .ja ∧
+    abtransportZulaessig ⟨2026, 1, 1⟩ true false true true true = some .ja ∧
+    abtransportZulaessig ⟨2026, 1, 1⟩ true false true false false = some .offen ∧
+    abtransportZulaessig ⟨2026, 1, 1⟩ false false false true true = some .ja ∧
+    abtransportZulaessig ⟨2026, 1, 1⟩ false false true true false = some .nein ∧
+    abtransportZulaessig ⟨2026, 1, 1⟩ false false true false true = some .nein ∧
+    beschauRechtzeitig ⟨2026, 1, 1⟩ false 1 1 = some .ja ∧ beschauRechtzeitig ⟨2026, 1, 1⟩ false 2 0 = some .nein ∧
+    beschauRechtzeitig ⟨2026, 1, 1⟩ true 2 1 = some .offen ∧ beschauRechtzeitig ⟨2026, 1, 1⟩ true 3 2 = some .nein ∧
     beschaukosten ⟨2026, 1, 1⟩ "Oberwart" = some "Oberwart" := by decide
 
 /-- § 7 und § 8 Abs 2: Nach jeder Anzeige wartet der Befund auf die Freigabe. -/
@@ -313,29 +335,32 @@ theorem meldung_faelle_bgld :
     befundAusstellbar ⟨2026, 1, 1⟩ .keine false = some true := by decide
 
 /-- § 11 Abs 2: Ohne Willenserklärung und ohne Einverständnis darf nicht obduziert werden, wenn keine Behörde anordnet. -/
-theorem ohne_willen_und_einverstaendnis_nie (stichtag : Datum) (h : Datum.le inKraft stichtag = true) (b a : Bool) :
-    obduktionZulaessig stichtag b a false .keiner .nein = some .nein := by
-  cases b <;> cases a <;> simp [obduktionZulaessig, abInKraft, h, grundlage]
+theorem ohne_willen_und_einverstaendnis_nie (stichtag : Datum) (h : Datum.le inKraft stichtag = true) (b a c d : Bool) :
+    obduktionZulaessig stichtag false b a c d false .keiner .nein = some (some .nein) := by
+  cases b <;> cases a <;> cases c <;> cases d <;> simp [obduktionZulaessig, abInKraft, h, grundlage]
 
-example : obduktionZulaessig ⟨2026, 1, 1⟩ true true false .keiner .nein = some .nein :=
-  ohne_willen_und_einverstaendnis_nie _ (by decide) _ _
+example : obduktionZulaessig ⟨2026, 1, 1⟩ false true true false true false .keiner .nein = some (some .nein) :=
+  ohne_willen_und_einverstaendnis_nie _ (by decide) _ _ _ _
 
 theorem obduktion_faelle_bgld :
-    obduktionZulaessig ⟨2026, 1, 1⟩ true true true .dagegen .nein = some .ja ∧
-    obduktionZulaessig ⟨2026, 1, 1⟩ false true true .dafuer .ja = some .nein ∧
-    obduktionZulaessig ⟨2026, 1, 1⟩ true false true .dafuer .ja = some .nein ∧
-    obduktionZulaessig ⟨2026, 1, 1⟩ true true false .dafuer .nein = some .ja ∧
-    obduktionZulaessig ⟨2026, 1, 1⟩ true true false .keiner .ja = some .ja ∧
-    obduktionZulaessig ⟨2026, 1, 1⟩ true true false .keiner .offen = some .offen ∧
-    obduktionZulaessig ⟨2026, 1, 1⟩ true true false .dagegen .ja = some .offen ∧
-    obduktionZulaessig ⟨2026, 1, 1⟩ true true false .dagegen .nein = some .nein := by decide
+    obduktionZulaessig ⟨2026, 1, 1⟩ false true true false true true .dagegen .nein = some (some .ja) ∧
+    obduktionZulaessig ⟨2026, 1, 1⟩ true true true false true true .dafuer .ja = some none ∧
+    obduktionZulaessig ⟨2026, 1, 1⟩ false false true false true true .dafuer .ja = some (some .nein) ∧
+    obduktionZulaessig ⟨2026, 1, 1⟩ false true false false true true .dafuer .ja = some (some .nein) ∧
+    obduktionZulaessig ⟨2026, 1, 1⟩ false true true true true false .dafuer .ja = some (some .nein) ∧
+    obduktionZulaessig ⟨2026, 1, 1⟩ false true true false false false .dafuer .ja = some (some .nein) ∧
+    obduktionZulaessig ⟨2026, 1, 1⟩ false true true false true false .dafuer .nein = some (some .ja) ∧
+    obduktionZulaessig ⟨2026, 1, 1⟩ false true true false true false .keiner .ja = some (some .ja) ∧
+    obduktionZulaessig ⟨2026, 1, 1⟩ false true true false true false .keiner .offen = some (some .offen) ∧
+    obduktionZulaessig ⟨2026, 1, 1⟩ false true true false true false .dagegen .ja = some (some .offen) ∧
+    obduktionZulaessig ⟨2026, 1, 1⟩ false true true false true false .dagegen .nein = some (some .nein) := by decide
 
 /-- §§ 11 bis 16 an Beispielen. -/
 theorem eingriffe_faelle_bgld :
     obduzentNichtAusgeschlossen ⟨2026, 1, 1⟩ true = some false ∧ obduzentNichtAusgeschlossen ⟨2026, 1, 1⟩ false = some true ∧
-    gemeindeTraegtUeberfuehrung ⟨2026, 1, 1⟩ true false = some true ∧
-    gemeindeTraegtUeberfuehrung ⟨2026, 1, 1⟩ true true = some false ∧
-    gemeindeTraegtUeberfuehrung ⟨2026, 1, 1⟩ false false = some false ∧
+    gemeindeTraegtUeberfuehrung ⟨2026, 1, 1⟩ true false = some (some true) ∧
+    gemeindeTraegtUeberfuehrung ⟨2026, 1, 1⟩ true true = some none ∧
+    gemeindeTraegtUeberfuehrung ⟨2026, 1, 1⟩ false false = some none ∧
     unterbrechenPflicht ⟨2026, 1, 1⟩ true = some true ∧ unterbrechenPflicht ⟨2026, 1, 1⟩ false = some false ∧
     obduktionsrechtGilt ⟨2026, 1, 1⟩ .obduktion = some true ∧ obduktionsrechtGilt ⟨2026, 1, 1⟩ .teilEingriff = some true ∧
     obduktionsrechtGilt ⟨2026, 1, 1⟩ .einbalsamierung = some false ∧

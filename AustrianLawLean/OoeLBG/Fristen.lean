@@ -27,7 +27,7 @@ anatomisches Universitätsinstitut oder mit Bewilligung der Bürgermeisterin bzw
   Feiertag nach § 903 Satz 3 ABGB rückt, ist ebenfalls offen. Ungeklärt ist auch, ob Art 5 EuFrÜb gilt, der auch den Samstag erfasst (`Regel.art5`); die Beispiele mit
   § 903 Satz 3 ABGB sagen nichts über ein Ende am Samstag. `obergrenzeMitKuehlungW` hält das fest: `ja` bis zum neunten Tag,
   `offen` bis zum (verschobenen) zehnten, `nein` danach (nur die Obergrenze des Regelfalls).
-* **Ausnahmen (nicht modelliert):** Die Abgabe an ein anatomisches Universitätsinstitut und die Bewilligung der Bürgermeisterin
+* **Ausnahmen (nicht hier, siehe `OoeLBG.Pflicht`):** Die Abgabe an ein anatomisches Universitätsinstitut und die Bewilligung der Bürgermeisterin
   bzw. des Bürgermeisters (Wertung, Auflagen) machen eine spätere Bestattung zulässig. Das Modell sagt deshalb nur, ob die
   Bestattung im **Regelfall** zulässig ist; `false` heißt „nicht im Regelfall“. Die Ausnahmen des Satzes 3 betreffen nur eine
   „spätere“ Bestattung, nicht die Untergrenze von 48 Stunden.
