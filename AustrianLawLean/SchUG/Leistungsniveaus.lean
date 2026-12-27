@@ -167,4 +167,6 @@ theorem antrag_vier_wochen_vor_schulschluss :
 example : andereStufeErlaubt .naechstniedrigere .ja .ja = .ja ∧ andereStufeErlaubt .naechstniedrigere .ja .nein = .nein ∧ andereStufeErlaubt .naechsthoehere .ja .nein = .ja ∧
     andereStufeErlaubt .naechsthoehere .nein .ja = .nein := by decide
 
+example : beobachtungErlaubt ⟨2027, 9, 6⟩ ⟨2027, 9, 6⟩ = true := by decide +kernel
+
 end AustrianLawLean.SchUG.Leistungsniveaus

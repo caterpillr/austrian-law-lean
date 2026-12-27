@@ -244,4 +244,6 @@ theorem betreuungsbeitrag_nicht_bezahlt :
     betreuungEndet ⟨2027, 10, 1⟩ none ⟨2028, 6, 1⟩ = .nein ∧ betreuungEndet ⟨2027, 10, 1⟩ (some ⟨2028, 3, 1⟩) ⟨2028, 2, 28⟩ = .nein ∧
     bleibtImUnterricht .verschraenkt .ja = .nein ∧ bleibtImUnterricht .getrennt .ja = .ja ∧ bleibtImUnterricht .verschraenkt .nein = .ja := by decide +kernel
 
+example : betreuungEndet ⟨2027, 10, 1⟩ (some ⟨2028, 3, 1⟩) ⟨2028, 3, 1⟩ = .offen := by decide +kernel
+
 end AustrianLawLean.SchUG.Schuldauer

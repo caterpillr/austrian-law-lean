@@ -254,4 +254,8 @@ theorem festlegung_hoechstens_zwei :
     semestriertMitFestlegung [(2, 0)] = .nein ∧ semestriertMitFestlegung [(1, 1)] = .offen ∧ semestriertMitFestlegung [(1, 0), (0, 1)] = .ja ∧
     semestriertMitFestlegung [(1, 0), (1, 0), (0, 1)] = .offen := by decide
 
+example : zaehltNichtFuerFuenfte = ["Musik", "Kunst und Gestaltung", "Technik und Design", "Ernährung und Haushalt", "Bewegung und Sport"] ∧
+    semestriert [⟨false, false, false, true⟩, beispielSommerNegativ] .nein false = .ja ∧
+    sonderschule false false [pg "Deutsch" .genuegend, { pg "Mathematik" .nichtGenuegend with inHoehererStufe := false }] true = .nichtBerechtigt := by decide
+
 end AustrianLawLean.SchUG.AufsteigenSonderfaelle

@@ -456,4 +456,8 @@ example : [Note.sehrGut, .gut, .befriedigend, .genuegend, .nichtGenuegend].map N
       [some true, some true, some true, some false, none] ∧
     aufsteigenMitVerfahren true ahs einFuenfer true = .berechtigtMitEinemNG ∧ aufsteigenMitVerfahren true ahs einFuenfer false = .nichtBerechtigt := by decide
 
+example : lauterGenuegend.map (·.note) = [some .genuegend, some .gut, some .befriedigend] ∧ einFuenfer.length = 2 ∧
+    zweiFuenfer.length = 3 ∧ anzahlNG zweiFuenfer = 2 ∧ anzahlNG dreiFuenfer = 3 ∧
+    (nachPruefung einFuenfer [("Mathematik", .genuegend)]).map (·.note) = [some .genuegend, some .genuegend] := by decide
+
 end AustrianLawLean.SchUG.Aufsteigen
