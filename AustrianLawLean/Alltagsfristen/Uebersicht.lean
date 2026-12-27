@@ -58,6 +58,10 @@ import AustrianLawLean.BMSVG.AuszahlungFaellig15
 import AustrianLawLean.SchUG.Gegenstaende
 import AustrianLawLean.SchUG.Schulveranstaltungen
 import AustrianLawLean.SchUG.Widerspruch
+import AustrianLawLean.TNRSG.Jugendliche
+import AustrianLawLean.SchUG.Jahresbeurteilung
+import AustrianLawLean.SchUG.Noten
+import AustrianLawLean.SchUG.Wiederholungspruefung
 import AustrianLawLean.FSG.Mehrphasen4a
 import AustrianLawLean.FLAG.Lehrlingsfahrten
 import AustrianLawLean.FLAG.Schulfahrtbeihilfe
@@ -1282,6 +1286,22 @@ theorem nachmittagsbetreuung_hinweis :
 /-- **Satz:** Der Hinweis zu einer Reihe von Veranstaltungen: Ist die nächste am Montag, 8. März 2027, geht die Abmeldung bis Montag, 8. Februar. -/
 theorem veranstaltungsreihe_hinweis :
     SchUG.Schulveranstaltungen.abmeldungVonReiheBis ⟨2027, 3, 8⟩ = .am (tagNr 2027 2 8) := by
+  decide +kernel
+
+/-- **Satz:** Die Hinweise zu Prüfungen in der Schule: Wiederholungsprüfungen 2027 am 6. und 7. September in Burgenland, Niederösterreich und Wien,
+    sonst am 13. und 14. September. Nach einer Nachtragsprüfung am Donnerstag, 3. Juni 2027, geht der Antrag auf Wiederholung bis Montag, 7. Juni.
+    Die Semesterprüfung ist spätestens an den Tagen der Wiederholungsprüfungen, ihre Wiederholung 2027 in Wien bis 5. Oktober, in Tirol bis 12. Oktober. Noten in der Volksschule verlangt man im ersten Semester. -/
+theorem schulpruefungen_hinweis :
+    (TNRSG.Jugendliche.alleLaender.map fun bl => SchUG.Wiederholungspruefung.pruefungstage bl 2027 .keiner) =
+      TNRSG.Jugendliche.alleLaender.map (fun bl => if bl = .burgenland ∨ bl = .niederoesterreich ∨ bl = .wien
+        then [⟨2027, 9, 6⟩, ⟨2027, 9, 7⟩] else [⟨2027, 9, 13⟩, ⟨2027, 9, 14⟩]) ∧
+    SchUG.Jahresbeurteilung.antragsende ⟨2027, 6, 3⟩ = .am (Grundlagen.Datum.mk 2027 6 7).toTag ∧
+    SchUG.Jahresbeurteilung.wiederholungZuzulassen .semestrierteOberstufe ⟨2027, 6, 3⟩ ⟨2027, 6, 7⟩ = .nein ∧
+    SchUG.Wiederholungspruefung.semesterpruefungRechtzeitig false ⟨2027, 9, 7⟩ ⟨2027, 9, 7⟩ = .ja ∧ SchUG.Wiederholungspruefung.semesterpruefungRechtzeitig false ⟨2027, 9, 7⟩ ⟨2027, 9, 8⟩ = .nein ∧
+    [20, 21].map (fun t => SchUG.Wiederholungspruefung.wiederholungsterminErlaubt false ⟨2027, 9, 7⟩ ⟨2027, 9, 7⟩ ⟨2027, 9, t⟩) = [.nein, .ja] ∧
+    [5, 6].map (fun t => SchUG.Wiederholungspruefung.wiederholungsterminErlaubt false ⟨2027, 9, 7⟩ ⟨2027, 9, 7⟩ ⟨2027, 10, t⟩) = [.ja, .nein] ∧
+    [12, 13].map (fun t => SchUG.Wiederholungspruefung.wiederholungsterminErlaubt false ⟨2027, 9, 14⟩ ⟨2027, 9, 14⟩ ⟨2027, 10, t⟩) = [.ja, .nein] ∧
+    SchUG.Noten.notenAufVerlangen true true = .ja ∧ SchUG.Noten.notenAufVerlangen true false = .offen := by
   decide +kernel
 
 /-- **Satz:** Die Hinweise zum Fahrtgeld: Schulfahrtbeihilfe für das Schuljahr 2025/26 bis Mittwoch, 30. Juni 2027, Fahrtenbeihilfe für Lehrlinge
