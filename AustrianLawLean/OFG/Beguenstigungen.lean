@@ -51,7 +51,8 @@ Teil zu Z 4 und 5); Justiz `OFG §5a` 16 Treffer (10 gelesen), `§6` 10, `§7` 2
   Gewinn (`gesellschaft_grenze`).**
 * **Doppelte Haftzeit fällt für den Ruhegenuss weg, wenn eine höhere Anrechnung besteht; für die Vorrückung nicht
   (`haft_doppelt_nur_fuer_vorrueckung`).**
-* **Das Viertel des § 7 Abs 1 ist bei nicht durch vier teilbarer Zahl nicht bestimmt (`viertel_nicht_teilbar`).**
+* **Das Viertel des § 7 Abs 1 ist offen, wenn die Zahl nicht durch vier teilbar ist und mehr Anbote vorliegen als ganze
+  Viertel (`viertel_nicht_teilbar`).**
 
 **Annahmen:** (1) Die Personengruppen des § 3 Abs 1 Z 1 bis 6 BPGG, die Auswanderung nach § 500 ASVG und die Unwürdigkeit
 sind Eingaben. (2) „doppeltes Ausmaß“ zählt die Haftmonate zweimal, auch bei angefangenen Monaten (Zählweise Eingabe).
@@ -60,6 +61,8 @@ sind Eingaben. (2) „doppeltes Ausmaß“ zählt die Haftmonate zweimal, auch b
 
 * §§ 5, 8, 9 Abs 1 und 3, 10, 13 und 13e: Verweise auf andere Gesetze oder Bevorzugungen ohne Zahl.
 * § 6 Z 2 bis 4 (Vorrang und Vermittlung), § 6 Z 5 (Fondsbetrag: `OFG.Anpassung`), § 7 Abs 2 (Trafiken nach § 29 TabMG).
+* § 6 Z 1 Satz 3 (Lokalbedarfsprüfung nur, wenn im Bezirk schon ein Inhaber einer Amtsbescheinigung eine gleiche
+  Berechtigung hat) und die Vermerke auf dem Gewerbeschein.
 * § 9 Abs 2 (der besondere Freibetrag nur einmal) und dessen Höhe (EStG).
 
 Keine Rechtsauskunft. Siehe README.
@@ -122,19 +125,17 @@ theorem gesellschaft_grenze :
     gesellschaftZulaessig true 50 = true ∧ gesellschaftZulaessig true 49 = false ∧ gesellschaftZulaessig false 100 = false := by
   decide
 
-/-- § 6 Z 1 OFG: gewerbliche Begünstigung kann nur einmal und nur beansprucht werden, wenn der Lebensunterhalt nicht in anderer
-Weise ausreichend gesichert erscheint (Wertung `gesichert`). `ausweis`: Amtsbescheinigung oder Opferausweis. -/
-def gewerbeBeguenstigung (ausweis schonBeansprucht : Bool) (gesichert : Wertung) : Wertung :=
-  if !ausweis || schonBeansprucht then .nein else gesichert.nicht
+/-- § 6 Z 1 OFG: gewerbliche Begünstigung: nur einmal; nicht, wenn der Lebensunterhalt in anderer Weise ausreichend gesichert
+erscheint (`gesichert`) oder zwingende gesetzliche Bestimmungen oder das öffentliche Interesse die Nachsicht ausschließen
+(`ausgeschlossen`). `ausweis`: Amtsbescheinigung oder Opferausweis. -/
+def gewerbeBeguenstigung (ausweis schonBeansprucht : Bool) (gesichert ausgeschlossen : Wertung) : Wertung :=
+  if !ausweis || schonBeansprucht then .nein else Wertung.und gesichert.nicht ausgeschlossen.nicht
 
-theorem nur_einmal (g : Wertung) : gewerbeBeguenstigung true true g = .nein := rfl
+theorem nur_einmal (g a : Wertung) : gewerbeBeguenstigung true true g a = .nein := rfl
 
-example : gewerbeBeguenstigung true false .nein = .ja ∧ gewerbeBeguenstigung false false .nein = .nein ∧
-    gewerbeBeguenstigung true false .offen = .offen := by decide
-
-/-- § 6 Z 1 Satz 3 OFG: Eine Prüfung des Lokalbedarfs findet nur statt, wenn im selben Bezirk bereits ein Inhaber einer
-Amtsbescheinigung eine gleiche oder ähnliche Gewerbeberechtigung besitzt. -/
-def lokalbedarfsPruefung (inhaberImBezirk : Bool) : Bool := inhaberImBezirk
+example : gewerbeBeguenstigung true false .nein .nein = .ja ∧ gewerbeBeguenstigung false false .nein .nein = .nein ∧
+    gewerbeBeguenstigung true false .offen .nein = .offen ∧ gewerbeBeguenstigung true false .nein .ja = .nein ∧
+    gewerbeBeguenstigung true false .nein .offen = .offen := by decide
 
 /-- Zweck einer Anrechnung nach § 6 Z 6. -/
 inductive Zweck where
@@ -142,12 +143,15 @@ inductive Zweck where
   | ruhegenuss
   deriving DecidableEq, Repr
 
-/-- § 6 Z 6 OFG: Haftmonate, die angerechnet werden. `erfasst`: Haft aus den in Z 6 genannten Gründen in 1933 bis 1938 oder
-1938 bis 1945 (nicht NSDAP, nicht Heimatschutz Kammerhofer) durch Gericht oder Polizei und anrechenbar; `unwuerdig`: die Haft
+/-- § 6 Z 6 OFG: Haftmonate, die angerechnet werden. `anrechenbar`: die Zeit ist nach den geltenden Vorschriften
+anrechenbar (RS0071009; sonst `none`, Z 6 ordnet dafür nichts an); `erfasst`: Haft aus den in Z 6 genannten Gründen in 1933 bis
+1938 oder 1938 bis 1945 (nicht NSDAP, nicht Heimatschutz Kammerhofer) durch Gericht oder Polizei; `unwuerdig`: die Haft
 geht auf Handlungen zurück, die den Betroffenen der Begünstigung unwürdig erscheinen lassen; `hoehere`: höhere Anrechnung wegen
 Dienstunfähigkeit oder Tod durch die Haft. `none`: Unwürdigkeit nicht entschieden. -/
-def haftAnrechnung (zweck : Zweck) (erfasst : Bool) (unwuerdig : Wertung) (hoehere : Bool) (monate : Nat) : Option Nat :=
-  if !erfasst then some monate
+def haftAnrechnung (zweck : Zweck) (anrechenbar erfasst : Bool) (unwuerdig : Wertung) (hoehere : Bool) (monate : Nat) :
+    Option Nat :=
+  if !anrechenbar then none
+  else if !erfasst then some monate
   else match unwuerdig with
     | .ja => some monate
     | .nein => some (if zweck = .ruhegenuss ∧ hoehere = true then monate else 2 * monate)
@@ -155,11 +159,14 @@ def haftAnrechnung (zweck : Zweck) (erfasst : Bool) (unwuerdig : Wertung) (hoehe
 
 /-- Die höhere Anrechnung schaltet nur die doppelte Anrechnung für den Ruhegenuss aus. -/
 theorem haft_doppelt_nur_fuer_vorrueckung (m : Nat) :
-    haftAnrechnung .vorrueckung true .nein true m = some (2 * m) ∧ haftAnrechnung .ruhegenuss true .nein true m = some m ∧
-    haftAnrechnung .ruhegenuss true .nein false m = some (2 * m) := ⟨rfl, rfl, rfl⟩
+    haftAnrechnung .vorrueckung true true .nein true m = some (2 * m) ∧
+    haftAnrechnung .ruhegenuss true true .nein true m = some m ∧
+    haftAnrechnung .ruhegenuss true true .nein false m = some (2 * m) := ⟨rfl, rfl, rfl⟩
 
-example : haftAnrechnung .vorrueckung true .offen false 12 = none ∧ haftAnrechnung .vorrueckung false .nein false 12 = some 12 ∧
-    haftAnrechnung .vorrueckung true .ja false 12 = some 12 := by decide
+example : haftAnrechnung .vorrueckung true true .offen false 12 = none ∧
+    haftAnrechnung .vorrueckung true false .nein false 12 = some 12 ∧
+    haftAnrechnung .vorrueckung true true .ja false 12 = some 12 ∧
+    haftAnrechnung .vorrueckung false true .nein false 12 = none := by decide
 
 /-- § 7 Abs 1 OFG: Zahl der an Bewerber mit Amtsbescheinigung zu vergebenden Geschäftsstellen: ein Viertel, höchstens die Zahl
 der zu berücksichtigenden Anbote geeigneter Bewerber. `none`, wenn die Zahl nicht durch vier teilbar ist und die Anbote über die
@@ -181,7 +188,5 @@ theorem viertel_nie_mehr_als_anbote (s a n : Nat) (h : viertel s a = some n) : n
 theorem viertel_nicht_teilbar :
     viertel 8 5 = some 2 ∧ viertel 8 1 = some 1 ∧ viertel 10 2 = some 2 ∧ viertel 10 3 = none ∧ viertel 3 1 = none := by
   decide
-
-example : lokalbedarfsPruefung false = false ∧ lokalbedarfsPruefung true = true := by decide
 
 end AustrianLawLean.OFG.Beguenstigungen

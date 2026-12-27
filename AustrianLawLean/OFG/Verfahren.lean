@@ -52,7 +52,8 @@ antragstellenden Person (nicht gerechnet).
   Zuständigkeit ohne Rechenregel.
 * § 11b (Pfändung und Abtretung: die Frist der Zustimmungsfiktion ist sprachlich nicht eindeutig), § 16 Abs 1 und 2 (Verweis
   auf das KOVG, Nichtigkeit).
-* § 18 Abs 1 bis 5, 7 bis 9, 11, 13, 15 bis 21 (Übergang alter Bescheide, Zuständigkeitswechsel 2012).
+* § 18 Abs 1 bis 5, 7 bis 9, 11, 16 bis 21 (Übergang alter Bescheide, Zuständigkeitswechsel 2012) und die Rückwirkungsregeln
+  des § 18 Abs 13 Satz 3 und Abs 15.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -80,12 +81,18 @@ theorem einbringung_werte :
 
 /-- § 16 Abs 3 OFG: Ist der Antrag auf den Neubemessungsbescheid am Tag `antrag` noch innerhalb von zwei Monaten nach der
 Auszahlung? Ende nach § 32 Abs 2 AVG (gleiche Tageszahl) und § 33 Abs 2 AVG. `none`: Auszahlung vor dem 1. 1. 2014 (frühere
-Fassung nicht gelesen). `offen`, wenn die Frist in die COVID-19-Fristenunterbrechung (22. März bis 30. April 2020) reicht; ob sie
-diese Antragsfrist erfasst, ist nicht geprüft. **Lesart:** Die Frist rechnet ab dem Auszahlungstag. -/
+Fassung nicht gelesen). Bis zum unverlängerten Ende ist der Antrag jedenfalls rechtzeitig; danach `offen`, wenn das verschobene Ende
+in die COVID-19-Fristenunterbrechung (22. März bis 30. April 2020) reicht (ob sie diese Antragsfrist erfasst, ist nicht
+geprüft). Ein Antrag vor der Auszahlung ist `offen` (‚nach der Auszahlung‘). **Lesart:** Die Frist rechnet ab dem Auszahlungstag. -/
 def neubemessungRechtzeitig (k : Fristkalender) (auszahlung antrag : Datum) : Option Wertung :=
   if Datum.lt auszahlung ⟨2014, 1, 1⟩ then none
-  else if Datum.le auszahlung ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (auszahlung.plusMonate 2) then some .offen
-  else some ((Regel.avg33.ende k (Datum.toTag (auszahlung.plusMonate 2))).rechtzeitig (Datum.toTag antrag))
+  else if Datum.lt antrag auszahlung then some .offen
+  else
+    let ende := Regel.avg33.ende k (Datum.toTag (auszahlung.plusMonate 2))
+    match ende.rechtzeitig (Datum.toTag antrag) with
+    | .ja => some .ja
+    | e =>
+      if Datum.le auszahlung ⟨2020, 4, 30⟩ && decide (Datum.toTag ⟨2020, 3, 22⟩ ≤ ende.spaet) then some .offen else some e
 
 /-- Rechnerisches Ende Sonntag, 3. Jänner 2027: bis Montag, 4. Jänner 2027, rechtzeitig. -/
 theorem neubemessung_wochenende :
@@ -93,6 +100,9 @@ theorem neubemessung_wochenende :
     neubemessungRechtzeitig {} ⟨2026, 11, 3⟩ ⟨2027, 1, 5⟩ = some .nein ∧
     neubemessungRechtzeitig {} ⟨2013, 12, 31⟩ ⟨2014, 1, 5⟩ = none ∧
     neubemessungRechtzeitig {} ⟨2020, 2, 3⟩ ⟨2020, 5, 1⟩ = some .offen ∧
+    neubemessungRechtzeitig {} ⟨2020, 2, 3⟩ ⟨2020, 2, 4⟩ = some .ja ∧
+    neubemessungRechtzeitig {} ⟨2020, 1, 21⟩ ⟨2020, 3, 24⟩ = some .offen ∧
+    neubemessungRechtzeitig {} ⟨2026, 11, 3⟩ ⟨2026, 11, 2⟩ = some .offen ∧
     neubemessungRechtzeitig {} ⟨2020, 1, 21⟩ ⟨2020, 3, 23⟩ = some .ja ∧
     neubemessungRechtzeitig {} ⟨2020, 5, 4⟩ ⟨2020, 7, 6⟩ = some .ja := by decide +kernel
 

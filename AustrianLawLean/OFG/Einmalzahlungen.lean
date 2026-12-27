@@ -54,7 +54,7 @@ kein Treffer, Justiz zu §§ 17b, 17d und 17f keiner.
 * **Die Einmalzahlung 2022 kann knapp über 500 € liegen und danach wieder sinken (`sprung_772a_1200`):** 41,67 % von
   1 199,99 € sind 500,04 €, ab 1 200 € sind es 500 €. Lesart: die Prozentsätze steigen und fallen linear zwischen den
   Endwerten jeder Zeile (960 € bis 1 199,99 € und 1 800 € bis 2 250 €).
-* **Die Zahlung 2023 hat keinen Sprung bei 2 000 € und 2 500 € (`direktzahlung_grenzen`).**
+* **Die Zahlung 2023 springt bei 2 000 € und 2 500 € nicht (`direktzahlung_grenzen`).**
 * **Haben beide Ehegatten Anspruch, gibt es im gemeinsamen Haushalt nur eine Zahlung (`paar_nur_einmal`):** §§ 17b bis 17d
   ordnen sie der höheren Leistung zu; bei gleich hohen Leistungen sagt der Text nichts (`offen_bei_gleicher_hoehe`).
 
@@ -82,7 +82,7 @@ namespace AustrianLawLean.OFG.Einmalzahlungen
 structure Haushaltslage where
   /-- Bezieht im Stichmonat eine vom Einkommen abhängige Leistung nach dem OFG. -/
   bezug : Bool
-  /-- Lebt mit dem Ehegatten im gemeinsamen Haushalt (§ 17a Abs 2: auch eingetragene Partner). -/
+  /-- Lebt mit dem Ehegatten im gemeinsamen Haushalt (§ 17a Abs 2 nennt die §§ 17b ff. nicht). -/
   gemeinsamerHaushalt : Bool
   /-- Anspruch auf eine zusätzliche Ausgleichszulage (selbst oder im Haushalt lebender Ehegatte). -/
   ausgleichszulage : Bool
@@ -144,14 +144,18 @@ theorem paar_nur_einmal :
 
 theorem offen_bei_gleicher_hoehe : zusatz2001 { paar with andere := 50000 } = none := by decide
 
-/-- § 17f OFG mit § 638 Abs 1 ASVG: 210 € im November 2008 für Bezieher einer einkommensabhängigen Leistung nach dem OFG, wenn
-weder sie noch ihr Ehegatte eine Ausgleichszulage oder eine einkommensabhängige Leistung nach dem KOVG hat. -/
-def energiezuschuss (bezug ausgleichszulageOderKovg : Bool) : Nat :=
-  if bezug && !ausgleichszulageOderKovg then 21000 else 0
+/-- § 17f OFG mit § 638 Abs 1 ASVG: 210 € im November 2008. `l.bezug`: einkommensabhängige Leistung nach dem OFG;
+`l.ausgleichszulage`: die Person oder ihr Ehegatte hat eine Ausgleichszulage oder eine einkommensabhängige Leistung nach dem
+KOVG. Haben beide Ehegatten im gemeinsamen Haushalt Anspruch, gebührt der Zuschuss nur zur höheren Leistung (§ 638 Abs 1 Satz 3,
+entsprechend angewendet). -/
+def energiezuschuss (l : Haushaltslage) : Option Nat := zusatz 21000 21000 l
 
 /-- § 17f mit § 638 Abs 2 ASVG: 30 € je Monat ab dem erstmaligen Bezug (Dezember 2008 bis April 2009) bis April 2009.
-`monat`: 12 für Dezember 2008, 1 bis 4 für 2009. Andere Monate: `none`. -/
-def energiezuschussErstmals : Nat → Option Nat
+`monat`: 12 für Dezember 2008, 1 bis 4 für 2009. `ausgeschlossen`: Ausgleichszulage oder KOVG-Leistung der Person oder des
+Ehegatten (§ 17f). Andere Monate: `none`. -/
+def energiezuschussErstmals (ausgeschlossen : Bool) (monat : Nat) : Option Nat :=
+  if ausgeschlossen then some 0
+  else match monat with
   | 12 => some (5 * 3000)
   | 1 => some (4 * 3000)
   | 2 => some (3 * 3000)
@@ -160,8 +164,10 @@ def energiezuschussErstmals : Nat → Option Nat
   | _ => none
 
 theorem energiezuschuss_werte :
-    energiezuschuss true false = 21000 ∧ energiezuschuss true true = 0 ∧ energiezuschussErstmals 12 = some 15000 ∧
-    energiezuschussErstmals 4 = some 3000 ∧ energiezuschussErstmals 11 = none := by decide
+    energiezuschuss alleinstehend = some 21000 ∧ energiezuschuss { alleinstehend with ausgleichszulage := true } = some 0 ∧
+    energiezuschuss paar = some 21000 ∧ energiezuschuss { paar with eigene := 40000, andere := 50000 } = some 0 ∧
+    energiezuschussErstmals false 12 = some 15000 ∧ energiezuschussErstmals false 4 = some 3000 ∧
+    energiezuschussErstmals true 12 = some 0 ∧ energiezuschussErstmals false 11 = none := by decide
 
 /-- § 17h Abs 1 OFG: 150 € für 2008 bei gewöhnlichem Aufenthalt im Inland, Anspruch im November 2008, ohne Pension und ohne
 Einmalzahlung nach dem KOVG. @key 10008113/p17h/abs1 -/
@@ -223,7 +229,7 @@ theorem sprung_772a_1200 :
     (tabelle772a 119999).1 / (tabelle772a 119999).2 = 50003 ∧ tabelle772a 120000 = (50000, 1) ∧
     tabelle772a 225000 = (0, 450000000) ∧ tabelle772a 225001 = (0, 1) := by decide
 
-/-- 2023: an beiden Grenzen derselbe Betrag (30 % von 1 666,66 € sind 499,998 €, abgerundet 499,99 €). -/
+/-- 2023: Bei 1 666,66 € sind es 499,998 € (30 %), ab 1 666,67 € 500 €; bei 2 000 € beide Zeilen 500 €. -/
 theorem direktzahlung_grenzen :
     tabelle776 166666 = (4999980, 100) ∧ tabelle776 166667 = (50000, 1) ∧ tabelle776 200000 = (50000, 1) ∧
     tabelle776 250000 = (0, 50000) ∧ tabelle776 225000 = (1250000000, 50000) ∧ tabelle776 250001 = (0, 1) := by decide
