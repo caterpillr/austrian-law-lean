@@ -38,8 +38,8 @@ theorem frage_salzburg_sommer :
   decide
 
 open AustrianLawLean.SbgKBBG.Betrieb in
-/-- **Frage:** Ihr Kind wurde in Salzburg für zwei Wochen vom Besuch ausgeschlossen. Darf die erste Suspendierung sechs Wochen
-    dauern?
+/-- **Frage:** Ihr Kind soll in Salzburg vorübergehend vom Besuch ausgeschlossen werden (Suspendierung). Darf das beim ersten Mal
+    sechs Wochen dauern?
     **Antwort:** Nein. Eine erstmalige Suspendierung dauert höchstens vier Wochen. -/
 theorem frage_salzburg_suspendierung :
     suspendierungDauer ⟨2026, 12, 27⟩ true false 42 = some false ∧
@@ -67,7 +67,7 @@ theorem frage_steiermark_allein :
 
 open AustrianLawLean.StmkKBBG.Betrieb in
 /-- **Frage:** Ihr Kind ist in der Steiermark besuchspflichtig, und es gibt einen kostenlosen Halbtagsplatz. Können Sie
-    bestraft werden, wenn Sie es nicht hinschicken?
+    bestraft werden, wenn Sie es ohne Rechtfertigungsgrund nicht hinschicken?
     **Antwort:** Ja. Die Geldstrafe reicht von 110 bis 440 Euro. -/
 theorem frage_steiermark_strafe :
     elternStrafbar ⟨2026, 12, 27⟩ true true = some true ∧ strafrahmen ⟨2026, 12, 27⟩ .eltern = some (11000, 44000) := by

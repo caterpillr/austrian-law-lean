@@ -62,11 +62,13 @@ theorem frage_ohne_ausspruch :
     ausschluss true (AVG.Fristen.tagNr 2023 3 1) false .verbotsgesetz ⟨24, 24⟩ = .nein := by decide
 
 open NRWO.Wahlhandlung in
-/-- **Frage:** Sie haben am Wahltag keinen Ausweis und keine Wahlkarte dabei, aber die Mehrheit der Wahlbehörde kennt Sie.
-    Dürfen Sie in Ihrem Wahllokal wählen? **Antwort:** Ja, wenn niemand Einspruch erhebt. Mit Wahlkarte brauchen Sie immer
-    einen Ausweis. -/
+/-- **Frage:** Sie haben keine Wahlkarte beantragt und am Wahltag keinen Ausweis dabei, aber die Mehrheit der Wahlbehörde kennt
+    Sie. Dürfen Sie in Ihrem Wahllokal wählen? **Antwort:** Ja, wenn niemand Einspruch erhebt. Der Text meint Personen, die
+    einen solchen Ausweis nicht besitzen; bloßes Vergessen regelt er nicht ausdrücklich. Wer eine Wahlkarte bekommen hat,
+    muss sie mitbringen und sich zusätzlich ausweisen. -/
 theorem frage_ohne_ausweis :
-    identitaetZugelassen false true false = .ja ∧ identitaetZugelassen false true true = .nein := by decide
+    identitaetZugelassen false true false = .ja ∧ identitaetZugelassen false true true = .nein ∧
+    wahlkartenwaehlerZugelassen (AVG.Fristen.tagNr 2024 9 29) true false = some false := by decide
 
 open NRWO.Wahlhandlung in
 /-- **Frage:** Dürfen Sie jemanden mit in die Wahlzelle nehmen, weil Sie den Stimmzettel wegen einer Behinderung nicht

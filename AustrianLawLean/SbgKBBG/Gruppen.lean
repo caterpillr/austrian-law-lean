@@ -185,7 +185,8 @@ def schulkindZeit (stichtag : Datum) (nachmittag ieErstesJahrSchonBetreut volkss
 
 /-- § 19c Abs 3 Z 2: höchstens sieben andere volksschulpflichtige Kinder ab Mittag, gezählt über alle Kindergartengruppen
 der Einrichtung, wenn das Organisationskonzept es vorsieht. An schulfreien Tagen und in den Hauptferien dürfen es mehr sein,
-wenn das Konzept die Aufnahme von Volksschulkindern während des Jahres vorsieht (`ferienMitKonzept`, Abs 6 Z 2). -/
+wenn das Konzept die Aufnahme von Volksschulkindern während des Jahres vorsieht (`ferienMitKonzept`, Abs 6 Z 2). Lesart: An diesen Tagen gilt auch die Beschränkung auf
+die Zeit ab Mittag nicht, weil kein Unterricht ist; Abs 6 Z 2 nennt nur die Zahl. -/
 def schulkinderImKindergarten (stichtag : Datum) (ferienMitKonzept konzept abMittag : Bool) (anzahlInEinrichtung : Nat) :
     Option Bool :=
   if !Datum.le ⟨2026, 1, 1⟩ stichtag then none else some <|

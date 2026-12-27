@@ -151,6 +151,7 @@ def sechsMonateNach (t : Nat) : Nat :=
 /-- § 22 Abs 2 Satz 1: Besteht der Ausschluss am Tag `tag`? `urteil`: Rechtskraft; `erledigt`: der Tag, an dem Strafe
     vollstreckt und Maßnahmen vollzogen oder weggefallen sind (`none`: noch nicht); `nurVorhaft`: die Strafe ist nur durch
     Anrechnung der Vorhaft verbüßt, dann endet der Ausschluss mit Rechtskraft (auch wenn noch eine Maßnahme läuft: Lesart).
+    Vorausgesetzt ist, dass das Gericht den Ausschluss ausgesprochen hat (`ausschluss` ergibt für das Urteil `ja`).
     Bei Urteilen vor dem 1. Oktober 2011 ist in den sechs Monaten nach dem Ende (alte Fassung) offen, ob er noch besteht.
     @key 10001199/p22/abs2/satz1 -/
 def besteht (urteil : Nat) (erledigt : Option Nat) (nurVorhaft : Bool) (tag : Nat) : Wertung :=
@@ -169,14 +170,15 @@ def besteht (urteil : Nat) (erledigt : Option Nat) (nurVorhaft : Bool) (tag : Na
 /-- § 22 Abs 2 Satz 2: Kann am Tag `tag` noch die Aufnahme in das Wählerverzeichnis begehrt werden, weil das Ende des
     Ausschlusses nach dem Stichtag liegt? `none` in `erledigt`: Der Ausschluss dauert an. `ja`: Ende nach dem Stichtag,
     schon eingetreten, Begehren bis zum Ende des Einsichtszeitraums. `offen`: Das Ende liegt noch nach `tag`.
-    `offen` auch, wenn kein Ende eingegeben ist. `nein`, wenn das Ende vor dem Stichtag oder am Stichtag liegt (dann ist die Person nach Satz 1 nicht mehr
-    ausgeschlossen und über das Berichtigungsverfahren zu erfassen).
+    `offen` auch, wenn kein Ende eingegeben ist, und bei einem Ende am Stichtag selbst (der Text sagt „nach dem Stichtag“,
+    und `besteht` lässt diesen Tag offen). `nein`, wenn das Ende vor dem Stichtag liegt: Dann ist die Person nach Satz 1 nicht
+    mehr ausgeschlossen; der Berichtigungsantrag (§ 28) bleibt.
     @key 10001199/p22/abs2/satz2 -/
 def aufnahmeBegehrbar (stichtag einsichtsEnde : Nat) (erledigt : Option Nat) (tag : Nat) : Wertung :=
   if einsichtsEnde < tag then .nein
   else match erledigt with
     | none => .offen
-    | some e => if e ≤ stichtag then .nein else if e ≤ tag then .ja else .offen
+    | some e => if e < stichtag then .nein else if e == stichtag then .offen else if e ≤ tag then .ja else .offen
 
 /-- Beide Schwellen beidseitig: zwölf Monate bei Katalogtaten, mehr als fünf Jahre sonst. -/
 theorem schwellen :
@@ -248,7 +250,7 @@ example : besteht 10 (some 20) false 9 = .nein := by decide
 /-- Die Aufnahme nach dem Stichtag (100) bis zum Ende des Einsichtszeitraums (130). -/
 theorem aufnahme_faelle :
     aufnahmeBegehrbar 100 130 (some 101) 130 = .ja ∧ aufnahmeBegehrbar 100 130 (some 101) 131 = .nein ∧
-    aufnahmeBegehrbar 100 130 (some 100) 120 = .nein ∧ aufnahmeBegehrbar 100 130 (some 125) 120 = .offen ∧
+    aufnahmeBegehrbar 100 130 (some 100) 120 = .offen ∧ aufnahmeBegehrbar 100 130 (some 99) 120 = .nein ∧ aufnahmeBegehrbar 100 130 (some 125) 120 = .offen ∧
     aufnahmeBegehrbar 100 130 none 120 = .offen := by decide
 
 end AustrianLawLean.NRWO.Ausschluss

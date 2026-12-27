@@ -86,3 +86,39 @@ Normtext beantwortet, dann mit dem Modell verglichen. Keine Datei außer diesem 
 | 10 | Z 5 nur bei ausschließlich Bundeslisten-Bewerbern, Beispiel ergänzt. |
 | 11 | Umbenannt in `einspruchFristOffen`, Grenze im Docstring. |
 | 12 bis 15 | Docstring, Kopf zu WIV1/2016, Lesart zur Vorhaft, Befund auf das Landesfeld eingeschränkt. |
+
+## Zweite Durchsicht vor dem PR
+
+Zuerst wurden Fragen und Signaturen am Normtext beantwortet, dann mit dem Modell verglichen; das obige Review wurde erst
+danach gelesen. Geprüft ohne neuen Build und ohne RIS-Abruf (nur `.ris-cache/`).
+
+1. **Klasse 1, `Fragen.frage_ohne_ausweis`.** Die Frage sagt „keinen Ausweis und keine Wahlkarte dabei“, die Antwort „Ja“.
+   Wer eine Wahlkarte ausgestellt bekommen und zu Hause gelassen hat, fällt darunter und darf so nicht wählen: § 70 Abs 1
+   „Wähler, denen eine Wahlkarte ausgestellt wurde, haben neben der Wahlkarte auch noch eine der … Urkunden … vorzuweisen“.
+   Vorschlag: „Sie haben keine Wahlkarte beantragt und am Wahltag keinen Ausweis dabei“. Dazu nennen, dass § 67 Abs 3 nach
+   dem Wortlaut für Wähler gilt, die eine solche Urkunde nicht „besitzen“ (Vergessen ist nicht ausdrücklich geregelt).
+2. **Klasse 3, `Fragen.frage_ohne_ausweis`.** Der Satz „Mit Wahlkarte brauchen Sie immer einen Ausweis“ ist nicht bewiesen:
+   Das zweite Konjunkt `identitaetZugelassen false true true = .nein` setzt das dritte Argument `einspruch`, nicht die
+   Wahlkarte. Vorschlag: `wahlkartenwaehlerZugelassen (…2024 9 29) true false = some false` als Konjunkt aufnehmen und
+   den Einspruch in der Antwort eigens nennen.
+3. **Klasse 2, `Ausschluss.aufnahmeBegehrbar`.** Bei `erledigt = some stichtag` kommt sicher `.nein`, mit der Begründung im
+   Docstring, die Person sei dann „nicht mehr ausgeschlossen“. `besteht` gibt für denselben Tag `.offen` (§ 22 Abs 2
+   „sobald“), und der Stichtag ist nach § 21 Abs 2 maßgeblich. Vorschlag: `e = stichtag` ergibt `.offen`, `e < stichtag`
+   bleibt `.nein`; im Docstring sagen, dass dann der Berichtigungsantrag (§ 28) bleibt.
+4. **Klasse 2, `Ausschluss.besteht`.** Die Funktion kennt weder Ausspruch noch Delikt und gibt ohne `erledigt` `.ja`, auch
+   für ein Urteil, das nach `ausschluss` niemanden ausschließt (§ 22 Abs 1 „kann vom Gericht … ausgeschlossen werden“).
+   Vorschlag: im Docstring voraussetzen, dass `ausschluss` für dieses Urteil `.ja` ergibt (oder als Eingabe verlangen).
+5. **Klasse 4, Kopf `Wahlhandlung` und `Waehlerverzeichnis`, Geltungsbeginn.** §§ 29 und 61 sind in Fassungen vom
+   1. September 2025 zitiert (BGBl. I Nr. 50/2025); der Abschnitt nennt das nicht, `wahlzeugeZulaessig` und
+   `einwendungRechtzeitig` antworten auch für Wahltage davor. Vorschlag: nennen, was geändert wurde, oder dass es
+   ungeprüft ist.
+
+### Erledigung der zweiten Durchsicht
+
+| Befund | Was geschah |
+|---|---|
+| 1 | Frage `frage_ohne_ausweis` neu gefasst: keine Wahlkarte beantragt; Besitz und Vergessen genannt. |
+| 2 | Wahlkartenwähler ohne Ausweis als Konjunkt bewiesen. |
+| 3 | `aufnahmeBegehrbar`: Ende am Stichtag ist `offen`. |
+| 4 | Docstring von `besteht` nennt den Ausspruch des Gerichts als Voraussetzung. |
+| 5 | Köpfe: §§ 29 und 61 in der Fassung ab 1. September 2025, früher nicht verglichen. |

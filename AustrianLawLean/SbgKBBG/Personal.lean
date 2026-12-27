@@ -69,14 +69,17 @@ Abgefragt am 27. 12. 2026 (Norm ‚Kinderbildungs- und -betreuungsgesetz‘ und 
 
 ## Befunde
 
-* Bei sieben Kleinkindgruppen braucht es mindestens vier zusätzliche Personen.
-* Im Kindergarten mit sechs Gruppen zu je 19 Kindern genügen drei zusätzliche Personen, mit je 20 Kindern sechs.
+* Bei sieben Kleinkindgruppen mit je mindestens fünf anwesenden Kindern braucht es mindestens vier zusätzliche Personen.
+* Im Kindergarten mit sechs Gruppen zu je 19 Kindern genügen drei zusätzliche Personen, mit je 20 Kindern sechs (jeweils ohne Schulkinder).
 
 ## Nicht modelliert
 
 * Abweichungen in genehmigten Pilotprojekten (§ 12) und durch Verordnung in Krisenzeiten (§ 65a); ob eine solche
   Verordnung gilt, ist nicht geprüft.
 * Die Verordnungsermächtigung bei Fachkräftemangel (§ 26 Abs 5 letzter Satz).
+* § 25 Abs 1 bis 3, § 25a Abs 3 (etwa die durchgehende Betreuung durch mindestens eine pädagogische Fachkraft) und Abs 5,
+  § 32a Abs 2 und 3.
+* § 16a Abs 1: beim Widerruf die Rücksicht auf Kindeswohl und pädagogische Qualität.
 * §§ 27, 27a bis 31 (persönliche und fachliche Anstellungserfordernisse), § 32 (gruppenarbeitsfreie Dienstzeit).
 * § 26 Abs 5 Z 1, 2 und 4 (Fachkräfte bei Schulkindern, Schlüssel in den Ferien), § 26 Abs 5 Z 5 über die Schwelle
   hinaus (Qualifikation der Kraft für Lernzeiten).
@@ -119,21 +122,22 @@ def waldZusatz (stichtag : Datum) (angemeldet : Nat) : Option Nat :=
 
 /-- § 26 Abs 4: Kindergartengruppen mit gleich vielen (gewichtet gezählten, Kinder unter drei und mit IE-Bedarf doppelt)
 angemeldeten Kindern je Gruppe: bis 16 kann die Person entfallen (`0`), bis 19 gilt die Staffel, ab 20 eine Person je
-Gruppe. -/
+Gruppe. `0` heißt nur: nach Abs 4 kann die Person entfallen; Abs 5 kann trotzdem mehr verlangen (Z 4: jüngere Kinder an
+Ferientagen, Z 5: `lernzeitFachkraft`). -/
 def kindergartenZusatz (stichtag : Datum) (gruppen kinderJeGruppe : Nat) : Option Nat :=
   if !par26Gilt stichtag then none
   else some (if kinderJeGruppe ≤ 16 then 0 else if 20 ≤ kinderJeGruppe then gruppen else staffel gruppen)
 
 /-- § 26 Abs 5 Z 3: Mindestzahl pädagogischer Fachkräfte unter dem zusätzlichen Personal ab zwei Gruppen (die Hälfte,
-aufgerundet); für eine Gruppe sagt Z 3 nichts (`none`). -/
+aufgerundet) im Kindergarten, beim Einsatz zusätzlicher Personen nach Abs 4; für eine Gruppe sagt Z 3 nichts (`none`). -/
 def mindestFachkraefte (stichtag : Datum) (gruppen zusatz : Nat) : Option Nat :=
   if !par26Gilt stichtag || gruppen < 2 then none else some ((zusatz + 1) / 2)
 
 /-- § 26 Abs 5 Z 5: In Kindergartengruppen mit Schulkindern ist für die Lernzeiten schon ab sieben Kindern, davon
-mindestens drei Schulkinder, eine zusätzliche pädagogische Fachkraft einzusetzen. -/
+mindestens drei Schulkinder, eine zusätzliche pädagogische Fachkraft einzusetzen. Mehr Schulkinder als Kinder: `none`. -/
 def lernzeitFachkraft (stichtag : Datum) (kinder schulkinder : Nat) : Option Bool :=
-  if !par26Gilt stichtag then none else some <|
-    decide (7 ≤ kinder ∧ 3 ≤ schulkinder ∧ schulkinder ≤ kinder)
+  if !par26Gilt stichtag || kinder < schulkinder then none else some <|
+    decide (7 ≤ kinder ∧ 3 ≤ schulkinder)
 
 /-- Ergebnis nach § 26a für Kinder, die eine sonderpädagogische Fachkraft brauchen. -/
 inductive Sonderpaedagogik where
@@ -166,20 +170,23 @@ inductive Vertretene where
   deriving DecidableEq, Repr
 
 /-- Darf die Zusatzkraft von `beginn` bis einschließlich `ende` vertreten? Voraussetzungen: keine pädagogische Fachkraft
-verfügbar, die Zusatzkraft erfüllt § 29 (mit Genehmigung bei geringer Größe auch ohne § 29) und hat die Dienstzeit; bei
+verfügbar, die zur Vertretung bestimmte Kraft (Bestimmung vorausgesetzt, § 25 Abs 4 Z 2, § 25a Abs 4 Z 2) erfüllt § 29 (mit Genehmigung bei geringer Größe auch ohne § 29) und hat die Dienstzeit; bei
 der Zusatzkraft nach Z 2 Volljährigkeit, bei geringer Größe nicht (Kopf).
 Dauer höchstens sechs Wochen (42 Tage); bei der Fachkraft mit rechtzeitig dargelegten Gründen ohne Widerspruch der
-Landesregierung (`verlaengert`) höchstens vier Monate. -/
+Landesregierung (`verlaengert`) höchstens vier Monate. Bei geringer Größe mit verfügbarer Fachkraft ist das Ergebnis offen (`none`), außer
+Dienstzeit oder Dauer fehlen ohnehin. -/
 def vertretung (stichtag : Datum) (v : Vertretene) (z : Zusatzkraft) (fachkraftVerfuegbar verlaengert : Bool)
     (beginn ende : Datum) : Option Bool :=
-  if !ab2026 stichtag || !ab2026 beginn || Datum.lt ende beginn || (z.kleineGenehmigt && fachkraftVerfuegbar) then none
+  if !ab2026 stichtag || !ab2026 beginn || Datum.lt ende beginn then none
   else
   let dienst := match v with | .leitung => 6 | .fachkraft => 3
   let geeignet := (z.volljaehrig && z.erfuellt29) || z.kleineGenehmigt
   let dauer :=
     if v = .fachkraft && verlaengert then Datum.lt ende (Datum.plusMonate beginn 4)
     else decide (Datum.toTag ende < Datum.toTag beginn + 42)
-  some (!fachkraftVerfuegbar && geeignet && decide (dienst ≤ z.monate) && dauer)
+  if z.kleineGenehmigt && fachkraftVerfuegbar then
+    if decide (dienst ≤ z.monate) && dauer then none else some false
+  else some (!fachkraftVerfuegbar && geeignet && decide (dienst ≤ z.monate) && dauer)
 
 /-- Leitungsstunden je Woche. -/
 inductive Leitungszeit where
@@ -189,7 +196,7 @@ inductive Leitungszeit where
   deriving DecidableEq, Repr
 
 /-- § 32a Abs 1: Freistellung der Leitung nach der Zahl der Gruppen; `none` für private Rechtsträger (nicht in diesem
-Unterabschnitt), ohne Gruppen und vor 2026. -/
+Unterabschnitt; § 25 Abs 2 verweist für alle Rechtsträger auf dieses Ausmaß, was hier nicht gerechnet ist), ohne Gruppen und vor 2026. -/
 def leitungsstunden (stichtag : Datum) (oeffentlich : Bool) (gruppen : Nat) : Option Leitungszeit :=
   if !ab2026 stichtag || !oeffentlich || gruppen = 0 then none
   else some <|

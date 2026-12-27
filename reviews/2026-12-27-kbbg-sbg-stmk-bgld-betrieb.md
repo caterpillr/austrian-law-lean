@@ -53,3 +53,55 @@ Jeder Befund wurde am Gesetzestext geprüft.
 | 11 | letzter Tag der drei Monate `none` |
 | 14 | Befund mit Vorbehalt, LGBl. Nr. 51/2026 im Kopf |
 | auffrischung | keine Änderung: § 33 Abs 5 nennt alle institutionellen Einrichtungen |
+
+## Zweite Durchsicht vor dem PR
+
+Salzburg erneut gegengeprüft, zuerst Normtext und Signaturen, dann Code; die Korrekturen aus der Erledigung besonders.
+Kein Build, kein RIS-Abruf. Kein Befund der Klasse 1.
+
+### Klasse 2
+
+1. `SbgKBBG/Gruppen.lean`, `schulkinderImKindergarten`: `ferienMitKonzept` hebt auch „ab Mittag“ auf (8 Kinder, `abMittag = false`
+   ergibt `true`). § 19c Abs 6 Z 2 sagt nur: „Es können mehr als sieben volksschulpflichtige Kinder betreut werden“. Ob das „ab
+   Mittag“ des Abs 3 Z 2 an Ferientagen entfällt, steht dort nicht. Vorschlag: bei `ferienMitKonzept && !abMittag` `none`, oder
+   als Lesart ausweisen.
+2. `SbgKBBG/Personal.lean`, `kindergartenZusatz`: `some 0` bis 16 Kinder auch dort, wo § 26 Abs 5 mehr verlangt. Z 4 (jüngere
+   Kinder an schulfreien Tagen: „ist der Betreuungsschlüssel gemäß Abs 2 anzuwenden“) und Z 5 (ab sieben Kindern, davon drei
+   Schulkinder, „eine zusätzliche pädagogische Fachkraft“). Vorschlag: im Docstring „ohne Schulkinder (Z 5: `lernzeitFachkraft`)
+   und ohne den Ferienfall der Z 4“.
+3. `SbgKBBG/Personal.lean`, `vertretung`: `kleineGenehmigt && fachkraftVerfuegbar` ergibt `none` auch dann, wenn die Vertretung nach
+   jeder Lesart unzulässig ist (zu kurze Dienstzeit oder zu lange Dauer; „mindestens eine … Dienstzeit“, „höchstens für die Dauer
+   von sechs Wochen“). Vorschlag: zuerst Dienstzeit und Dauer prüfen (`some false`), dann erst `none`.
+
+### Klasse 3
+
+4. `SbgKBBG/Personal.lean`, `vertretung`: § 25 Abs 4 Z 2 und § 25a Abs 4 Z 2 verlangen „eine zur Vertretung bestimmte“ Zusatzkraft.
+   Es gibt dafür weder Eingabe noch Annahme. Vorschlag: im Docstring als Annahme nennen.
+5. `SbgKBBG/Betrieb.lean`, `widerruf`: `some true` ohne „Dabei ist auf das Kindeswohl und die pädagogische Qualität zu achten“
+   (§ 16a Abs 1). Vorschlag: im Docstring und unter „Nicht modelliert“ nennen.
+6. `SbgKBBG/Personal.lean`, `lernzeitFachkraft`: mehr Schulkinder als Kinder ergibt `some false` statt `none` (anders `aegZusatz`).
+
+### Klasse 4
+
+7. `SbgKBBG/Personal.lean`, `mindestFachkraefte`: § 26 Abs 5 gilt nur „für den Einsatz von zusätzlichen Personen gemäß Abs 4“
+   (Kindergartengruppen); der Docstring nennt das nicht.
+8. `SbgKBBG/Personal.lean`, `## Befunde`: „Bei sieben Kleinkindgruppen …“ fehlt „bei mindestens fünf anwesenden Kindern (alle da)“;
+   der Kindergarten-Befund gilt nur ohne Schulkinder.
+9. `SbgKBBG/Personal.lean`, `leitungsstunden`: § 25 Abs 2 (für alle Rechtsträger) verweist bei übertragenen Leitungsaufgaben auf das
+   „Ausmaß der gruppenarbeitsfreien Leitungsstunden gemäß § 32a Abs 1“; die Lesart „für private `none`“ sollte das nennen.
+10. `SbgKBBG/Personal.lean`, `## Nicht modelliert`: es fehlen § 25 Abs 1 bis 3, § 25a Abs 3 (in jeder Gruppe durchgehend eine
+    pädagogische Fachkraft) und Abs 5 (Randzeiten), § 32a Abs 2 und 3.
+11. `Fragen/KinderbetreuungBetrieb.lean`, `frage_salzburg_suspendierung`: „für zwei Wochen ausgeschlossen. Darf die erste
+    Suspendierung sechs Wochen dauern?“ widerspricht sich für Laien. Vorschlag: „Ihr Kind soll in Salzburg vorübergehend vom Besuch
+    ausgeschlossen werden (Suspendierung). Darf das beim ersten Mal sechs Wochen dauern?“
+
+### Erledigung der zweiten Durchsicht
+
+| Befund | Was geschah |
+|---|---|
+| 1 | Lesart im Docstring von `schulkinderImKindergarten` ausgewiesen. |
+| 2 | Vorbehalt Abs 5 im Docstring von `kindergartenZusatz`. |
+| 3 | `vertretung`: fehlende Dienstzeit oder Dauer ergibt `some false` auch bei offener Geeignetheit. |
+| 4, 5, 7, 9 | In den Docstrings genannt. |
+| 6 | `lernzeitFachkraft`: mehr Schulkinder als Kinder ergibt `none`. |
+| 8, 10, 11 | Befunde, „Nicht modelliert“ und Frage ergänzt bzw. neu gefasst. |

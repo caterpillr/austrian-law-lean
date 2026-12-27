@@ -46,6 +46,7 @@ werden in die Frist eingerechnet.“
 Die §§ 24, 25, 26, 27, 30 und 33 wurden mit dem Wahlrechtsänderungsgesetz 2023 geändert (§ 129 Abs 14); `einsichtszeitraum`,
 `datenAusfolgung`, `einsichtZulaessig`, `aenderungZulaessig`, `wahlbeobachterEinsicht` und `nachtragAusfolgung` geben für Stichtage bzw. Wahltage vor dem 1. Jänner 2024 `none`. Die §§ 28 und 32 gelten in der
 heutigen Fassung seit früher (§ 129 Abs 11 und 6); ihre Funktionen und die übrigen sind Rechenschritte ohne Datumsgrenze.
+§ 29 ist in der Fassung ab 1. September 2025 wiedergegeben; was davor galt, ist nicht verglichen.
 
 ## Lesarten
 

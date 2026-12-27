@@ -72,7 +72,8 @@ inductive Einrichtung where
 
 /-- Mindestausmaß der Assistenz- oder Hilfskraft in Wochenminuten für die Gruppe Nummer `gruppe` (1 bis `gruppen`) bei
 `oeffnung` Minuten Wochenöffnung (`gruppe = 1` ist die eine Gruppe der Z 2; halbe Minuten aufgerundet). `none` für eine
-unmögliche Gruppennummer und vor der Fassung. -/
+unmögliche Gruppennummer und vor der Fassung. Lesart: Gerechnet werden nur die halbe Öffnungszeit und die Wochenstunden;
+§ 14 Abs 7 Satz 1 (Einsatz „jedenfalls für die gesamte Kernzeit“) kann mehr verlangen und ist nicht gerechnet. -/
 def assistenzMinuten (stichtag : Datum) (e : Einrichtung) (gruppen gruppe oeffnung : Nat) : Option Nat :=
   if !ab2024 stichtag || gruppe = 0 || gruppen < gruppe then none
   else some <|
@@ -93,7 +94,8 @@ inductive Kraft where
 
 /-- § 14 Abs 12: Darf die Kraft auf Anordnung die pädagogische Betreuung für `tage` aufeinander folgende Tage übernehmen?
 Hilfskraft höchstens zwölf, Assistenzkraft höchstens 40. In den Ferienzeiten (`ferien`) kann statt der Fachkraft eine
-Assistenz- oder Hilfskraft eingesetzt werden (Abs 7 Satz 2). -/
+Assistenz- oder Hilfskraft eingesetzt werden (Abs 7 Satz 2). Vorausgesetzt ist eine Abwesenheit „infolge Krankheit oder
+sonstiger triftiger Gründe“; ob sie vorliegt, wird nicht geprüft. -/
 def vertretungZulaessig (stichtag : Datum) (angeordnet ferien : Bool) (k : Kraft) (tage : Nat) : Option Bool :=
   if !ab2024 stichtag then none
   else some (ferien || (angeordnet && decide (tage ≤ match k with | .hilfskraft => 12 | .assistenzkraft => 40)))

@@ -98,17 +98,20 @@ inductive Art where
 /-- § 17 Abs 1 und 3 lit. b bis e: Sind `paedagogen` Fachpersonen und `hilfen` Hilfspersonen in der Gruppe ausreichend?
 Kinderhaus: mindestens eine Fachperson und zwei Hilfspersonen. Sonst je eine, oder bei höchstens sieben Kindern eine
 Fachperson; im Kindergarten über der Höchstzahl ohne Genehmigung (`ueberOhneGenehmigung`) eine weitere Hilfsperson;
-`bewilligt` nach Abs 6. -/
+Ist die Regel nicht erfüllt, aber eine Abweichung nach Abs 6 `bewilligt`, ist
+das Ergebnis `none`: Wie weit sie reicht, steht im Bescheid. -/
 def gruppePersonal (stichtag : Datum) (art : Art) (aeltere unterDrei paedagogen hilfen : Nat)
     (ueberOhneGenehmigung bewilligt : Bool) : Option Bool :=
   if !ab2023 stichtag then none
-  else some <| bewilligt ||
+  else
+  let regel :=
     match art with
     | .kinderhaus => decide (1 ≤ paedagogen ∧ 2 ≤ hilfen)
     | .kindergarten =>
       if ueberOhneGenehmigung then decide (1 ≤ paedagogen ∧ 2 ≤ hilfen)
       else decide (1 ≤ paedagogen ∧ 1 ≤ hilfen) || (decide (1 ≤ paedagogen) && decide (aeltere + 2 * unterDrei ≤ 7))
     | _ => decide (1 ≤ paedagogen ∧ 1 ≤ hilfen) || (decide (1 ≤ paedagogen) && decide (aeltere + 2 * unterDrei ≤ 7))
+  if regel then some true else if bewilligt then none else some false
 
 /-- § 17 Abs 3 lit. a: Mindestzahl Hilfspersonen in der Krippe zur Pädagogin: nach der gewichteten Kinderzahl keine bis drei,
 ab dem vierten Kind eine, ab dem zwölften zwei. -/
@@ -116,18 +119,21 @@ def krippenHilfen (aeltere klein : Nat) : Nat :=
   if krippenZahl aeltere klein ≤ 3 then 0 else if krippenZahl aeltere klein ≤ 11 then 1 else 2
 
 /-- § 17 Abs 3 lit. a mit Abs 1: Personal der Krippe ausreichend? Mindestens zwei Personen (Abs 1), eine Pädagogin und die
-Hilfskräfte nach lit. a. -/
+Hilfskräfte nach lit. a. Nicht erfüllt, aber `bewilligt` (Abs 6): `none`. -/
 def krippePersonalGenug (stichtag : Datum) (aeltere klein paedagogen hilfen : Nat) (bewilligt : Bool) : Option Bool :=
   if !ab2023 stichtag then none
-  else some (bewilligt || decide (1 ≤ paedagogen ∧ 1 ≤ hilfen ∧ krippenHilfen aeltere klein ≤ hilfen))
+  else if decide (1 ≤ paedagogen ∧ 1 ≤ hilfen ∧ krippenHilfen aeltere klein ≤ hilfen) then some true
+  else if bewilligt then none else some false
 
 /-- § 19 Abs 1: Bestellung als Leiterin mit mindestens zwei Jahren (24 Monaten) im Fachdienst, außer die Landesregierung
-bewilligt eine Unterschreitung; `none` vor dem 14. September 2026. -/
+bewilligt eine Unterschreitung. Geprüft werden nur die Monate; dass die Person „aus dem Stand des Gruppen führenden
+Personals“ kommt, ist vorausgesetzt. `none` vor dem 14. September 2026. -/
 def leiterEignung (stichtag : Datum) (fachdienstMonate : Nat) (unterschreitungBewilligt : Bool) : Option Bool :=
   if Datum.lt stichtag ⟨2026, 9, 14⟩ then none
   else some (decide (24 ≤ fachdienstMonate) || unterschreitungBewilligt)
 
-/-- § 19 Abs 4: Wochenstunden Freistellung der Leitung: zwei je Halbtagsgruppe, vier je Ganztagsgruppe, höchstens ein
+/-- § 19 Abs 4: Wochenstunden Freistellung der Leitung: zwei je Halbtagsgruppe, vier je Ganztags- oder erweiterter Ganztagsgruppe
+(beide in `ganztag`), höchstens ein
 Vollzeitbeschäftigungsverhältnis (`vollzeit` Stunden). -/
 def freistellungStunden (stichtag : Datum) (halbtag ganztag vollzeit : Nat) : Option Nat :=
   if Datum.lt stichtag ⟨2026, 9, 14⟩ then none else some (min (2 * halbtag + 4 * ganztag) vollzeit)
@@ -159,7 +165,7 @@ theorem krippe_personal :
     krippePersonalGenug ⟨2026, 12, 27⟩ 0 10 1 2 false = some true ∧
     krippePersonalGenug ⟨2026, 12, 27⟩ 0 10 1 1 false = some false ∧
     krippePersonalGenug ⟨2026, 12, 27⟩ 3 0 1 0 false = some false ∧
-    krippePersonalGenug ⟨2026, 12, 27⟩ 0 10 1 0 true = some true := by
+    krippePersonalGenug ⟨2026, 12, 27⟩ 0 10 1 0 true = none := by
   decide
 
 /-- Sieben errechnete Kinder erlauben eine Pädagogin, acht nicht; in Krippe und Kinderhaus nie. Über der Höchstzahl ohne

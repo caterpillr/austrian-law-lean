@@ -51,6 +51,7 @@ Die §§ 52, 61, 62, 65, 66, 68, 70, 71 und 73 wurden mit dem Wahlrechtsänderun
 1. Jänner 2024). Die Funktionen mit `wahltag` oder `stichtag` geben für die Zeit davor `none`; die übrigen (§§ 53, 58,
 67) sind Rechenschritte der heutigen Fassung. § 52 Abs 6 gilt ab 1. Jänner 2028 in neuer Fassung; `barrierefreiheit`
 unterscheidet das.
+§ 61 ist in der Fassung ab 1. September 2025 wiedergegeben; was davor galt, ist nicht verglichen.
 
 ## Lesarten
 

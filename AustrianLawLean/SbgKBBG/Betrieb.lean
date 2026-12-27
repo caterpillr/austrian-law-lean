@@ -107,7 +107,8 @@ def ferienErfuellt (stichtag : Datum) (ganzjaehrig ausnahme : Bool) (wochen amSt
 
 /-- § 16a Abs 1: Widerruf der Aufnahme: nur bei einem Kind, das zu Beginn des Betreuungsjahres nicht vier war
 (`alterZuBeginn`), aufgrund der Reihungskriterien aufgenommen wurde, deren Umstände weggefallen sind, und innerhalb der
-ersten drei Monate der Betreuung (letzter Tag offen, Kopf). -/
+ersten drei Monate der Betreuung (letzter Tag offen, Kopf). Nicht geprüft: Beim Widerruf ist auch „auf das Kindeswohl und die pädagogische Qualität zu achten“
+(§ 16a Abs 1). -/
 def widerruf (stichtag : Datum) (alterZuBeginn : Nat) (reihung weggefallen : Bool) (beginn erklaert : Datum) : Option Bool :=
   if !ab2026 stichtag || !ab2026 erklaert || Datum.lt erklaert beginn then none
   else if !(decide (alterZuBeginn < 4) && reihung && weggefallen) then some false

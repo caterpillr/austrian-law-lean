@@ -111,29 +111,35 @@ def kindergartenZulaessig (stichtag : Datum) (eingeschrieben : Nat) (zusatz erho
   if ausnahmeBewilligt then none else
   (kindergartenHoechst stichtag).map fun h =>
     match bescheid with
-    | some g => decide (eingeschrieben ≤ g)
+    | some g => decide (eingeschrieben ≤ min g h)
     | none => decide (eingeschrieben ≤ h) ||
         (zusatz && (decide (eingeschrieben ≤ 25) || (erhoeht && decide (eingeschrieben ≤ 27))))
 
 /-- Kinderkrippe: höchstens 14 errechnete Kinder, in begründeten Fällen mit Zustimmung der Leitung (`erhoeht`) 15; ein
-Bescheid mit niedrigerer Zahl (`bescheid`) ist die Grenze. -/
-def krippeZulaessig (stichtag : Datum) (aeltere klein : Nat) (erhoeht : Bool) (bescheid : Option Nat) : Option Bool :=
-  if !ab2026 stichtag then none
-  else some (decide (krippenZahl aeltere klein ≤ bescheid.getD (if erhoeht then 15 else 14)))
+Bescheid mit niedrigerer Zahl (`bescheid`) ist die Grenze. Bei einer bewilligten Ausnahme (§ 68c Abs 2:
+`ausnahmeBewilligt`) kennt das Modell die Grenze nicht (`none`). -/
+def krippeZulaessig (stichtag : Datum) (aeltere klein : Nat) (erhoeht : Bool) (bescheid : Option Nat)
+    (ausnahmeBewilligt : Bool) : Option Bool :=
+  if ausnahmeBewilligt || !ab2026 stichtag then none
+  else some (decide (krippenZahl aeltere klein ≤
+    match bescheid with | some g => min g 14 | none => if erhoeht then 15 else 14))
 
-/-- Hort: höchstens 20 Kinder, in begründeten Fällen 22; ein Bescheid (`bescheid`) ist die Grenze. -/
-def hortZulaessig (stichtag : Datum) (kinder : Nat) (erhoeht : Bool) (bescheid : Option Nat) : Option Bool :=
-  if !ab2026 stichtag then none
-  else some (decide (kinder ≤ bescheid.getD (if erhoeht then 22 else 20)))
+/-- Hort: höchstens 20 Kinder, in begründeten Fällen 22; ein Bescheid mit niedrigerer Zahl (`bescheid`) ist die Grenze. Bei einer
+bewilligten Ausnahme (§ 14 Abs 11, § 68c Abs 2: `ausnahmeBewilligt`) ist das Ergebnis `none`. -/
+def hortZulaessig (stichtag : Datum) (kinder : Nat) (erhoeht : Bool) (bescheid : Option Nat)
+    (ausnahmeBewilligt : Bool) : Option Bool :=
+  if ausnahmeBewilligt || !ab2026 stichtag then none
+  else some (decide (kinder ≤ match bescheid with | some g => min g 20 | none => if erhoeht then 22 else 20))
 
 /-- Alterserweiterte Gruppe mit `aeltere` Kindern ab drei ohne Volksschule, `unterDrei` (18 Monate bis drei Jahre,
 doppelt) und `schueler` Volksschulkindern. Regel: höchstens 20 errechnete Kinder, höchstens drei unter drei, unter drei und
 Volksschüler zusammen höchstens sieben (in den Ferien nicht für Volksschüler). In begründeten Fällen (`erhoeht`): 22
 errechnete Kinder, oder, bei höchstens 20 errechneten, bis vier unter drei oder bis acht Volksschüler. `offen`, wo nur eine
-Lesart zur Summe von sieben die Überschreitung trägt (Kopf). -/
-def aegZulaessig (stichtag : Datum) (aeltere unterDrei schueler : Nat) (ferien erhoeht : Bool) (bescheid : Option Nat) :
-    Option Wertung :=
-  if !ab2026 stichtag then none else
+Lesart zur Summe von sieben die Überschreitung trägt (Kopf). Bei einer bewilligten Ausnahme (§ 14 Abs 11, § 68c Abs 2:
+`ausnahmeBewilligt`) `none`. -/
+def aegZulaessig (stichtag : Datum) (aeltere unterDrei schueler : Nat) (ferien erhoeht : Bool) (bescheid : Option Nat)
+    (ausnahmeBewilligt : Bool) : Option Wertung :=
+  if ausnahmeBewilligt || !ab2026 stichtag then none else
   let errechnet := aeltere + 2 * unterDrei + schueler
   let regelSumme := ferien || decide (unterDrei + schueler ≤ 7)
   let imBescheid := match bescheid with | some g => decide (errechnet ≤ g) | none => true
@@ -171,9 +177,9 @@ def nachmittagBetreuer (stichtag : Datum) (kinder : Nat) : Option Nat :=
 /-- Kinderkrippe: neun Kinder von 0 bis 2 sind 14 errechnete (13,5 aufgerundet), zehn sind 15; mit erhöhtem Bedarf passt
 die 15, gegen einen Bescheid mit 12 nicht. -/
 theorem krippe_grenzen :
-    krippenZahl 0 9 = 14 ∧ krippenZahl 0 10 = 15 ∧ krippeZulaessig ⟨2026, 12, 27⟩ 0 9 false none = some true ∧
-    krippeZulaessig ⟨2026, 12, 27⟩ 0 10 false none = some false ∧ krippeZulaessig ⟨2026, 12, 27⟩ 0 10 true none = some true ∧
-    krippeZulaessig ⟨2026, 12, 27⟩ 0 9 true (some 12) = some false ∧ krippeZulaessig ⟨2026, 9, 13⟩ 0 1 false none = none := by
+    krippenZahl 0 9 = 14 ∧ krippenZahl 0 10 = 15 ∧ krippeZulaessig ⟨2026, 12, 27⟩ 0 9 false none false = some true ∧
+    krippeZulaessig ⟨2026, 12, 27⟩ 0 10 false none false = some false ∧ krippeZulaessig ⟨2026, 12, 27⟩ 0 10 true none false = some true ∧
+    krippeZulaessig ⟨2026, 12, 27⟩ 0 9 true (some 12) false = some false ∧ krippeZulaessig ⟨2026, 9, 13⟩ 0 1 false none false = none := by
   decide
 
 /-- Zweiter Montag im September: 2026 der 14., 2028 der 11., 2031 der 8. -/
@@ -207,26 +213,26 @@ theorem kiga_zulaessig :
 /-- Alterserweiterte Gruppe: drei unter drei sind die Grenze; vier nur bei erhöhtem Bedarf; die Summe mit Volksschülern
 höchstens sieben außer in den Ferien; 22 errechnete nur bei erhöhtem Bedarf. -/
 theorem aeg_grenzen :
-    aegZulaessig ⟨2026, 12, 27⟩ 14 3 0 false false none = some .ja ∧
-    aegZulaessig ⟨2026, 12, 27⟩ 12 4 0 false false none = some .nein ∧
-    aegZulaessig ⟨2026, 12, 27⟩ 12 4 0 false true none = some .ja ∧
-    aegZulaessig ⟨2026, 12, 27⟩ 10 2 4 false false none = some .ja ∧
-    aegZulaessig ⟨2026, 12, 27⟩ 10 2 6 false false none = some .nein ∧
-    aegZulaessig ⟨2026, 12, 27⟩ 10 2 6 true false none = some .ja ∧
-    aegZulaessig ⟨2026, 12, 27⟩ 12 0 8 false true none = some .ja ∧
-    aegZulaessig ⟨2026, 12, 27⟩ 10 2 6 false true none = some .offen ∧
-    aegZulaessig ⟨2026, 12, 27⟩ 6 4 4 false true none = some .offen ∧
-    aegZulaessig ⟨2026, 12, 27⟩ 3 4 9 false true none = some .nein ∧
-    aegZulaessig ⟨2026, 12, 27⟩ 12 0 9 false true none = some .nein ∧
-    aegZulaessig ⟨2026, 12, 27⟩ 16 3 0 false false none = some .nein ∧
-    aegZulaessig ⟨2026, 12, 27⟩ 16 3 0 false true none = some .ja ∧
-    aegZulaessig ⟨2026, 12, 27⟩ 16 3 0 false true (some 18) = some .nein := by
+    aegZulaessig ⟨2026, 12, 27⟩ 14 3 0 false false none false = some .ja ∧
+    aegZulaessig ⟨2026, 12, 27⟩ 12 4 0 false false none false = some .nein ∧
+    aegZulaessig ⟨2026, 12, 27⟩ 12 4 0 false true none false = some .ja ∧
+    aegZulaessig ⟨2026, 12, 27⟩ 10 2 4 false false none false = some .ja ∧
+    aegZulaessig ⟨2026, 12, 27⟩ 10 2 6 false false none false = some .nein ∧
+    aegZulaessig ⟨2026, 12, 27⟩ 10 2 6 true false none false = some .ja ∧
+    aegZulaessig ⟨2026, 12, 27⟩ 12 0 8 false true none false = some .ja ∧
+    aegZulaessig ⟨2026, 12, 27⟩ 10 2 6 false true none false = some .offen ∧
+    aegZulaessig ⟨2026, 12, 27⟩ 6 4 4 false true none false = some .offen ∧
+    aegZulaessig ⟨2026, 12, 27⟩ 3 4 9 false true none false = some .nein ∧
+    aegZulaessig ⟨2026, 12, 27⟩ 12 0 9 false true none false = some .nein ∧
+    aegZulaessig ⟨2026, 12, 27⟩ 16 3 0 false false none false = some .nein ∧
+    aegZulaessig ⟨2026, 12, 27⟩ 16 3 0 false true none false = some .ja ∧
+    aegZulaessig ⟨2026, 12, 27⟩ 16 3 0 false true (some 18) false = some .nein := by
   decide
 
 /-- Hort 20 bzw. 22, Sammelgruppe 8 und 18, zehn Zusammenlegungstage, Nachmittagsbetreuung zehn errechnete Kinder. -/
 theorem weitere_grenzen :
-    hortZulaessig ⟨2026, 12, 27⟩ 20 false none = some true ∧ hortZulaessig ⟨2026, 12, 27⟩ 21 false none = some false ∧
-    hortZulaessig ⟨2026, 12, 27⟩ 22 true none = some true ∧ hortZulaessig ⟨2026, 12, 27⟩ 23 true none = some false ∧
+    hortZulaessig ⟨2026, 12, 27⟩ 20 false none false = some true ∧ hortZulaessig ⟨2026, 12, 27⟩ 21 false none false = some false ∧
+    hortZulaessig ⟨2026, 12, 27⟩ 22 true none false = some true ∧ hortZulaessig ⟨2026, 12, 27⟩ 23 true none false = some false ∧
     sammelZulaessig ⟨2026, 12, 27⟩ true 8 = some true ∧ sammelZulaessig ⟨2026, 12, 27⟩ true 9 = some false ∧
     sammelZulaessig ⟨2026, 12, 27⟩ false 18 = some true ∧ sammelZulaessig ⟨2026, 12, 27⟩ false 19 = some false ∧
     zusammenlegungsTage ⟨2026, 12, 27⟩ 10 = some true ∧ zusammenlegungsTage ⟨2026, 12, 27⟩ 11 = some false ∧
@@ -256,5 +262,16 @@ theorem krippe_monoton (a k k' : Nat) (h : k ≤ k') : krippenZahl a k ≤ kripp
   omega
 
 example : krippenZahl 2 3 ≤ krippenZahl 2 4 := krippe_monoton 2 3 4 (by decide)
+
+/-- § 14 Abs 2: Ein Bescheid senkt die Höchstzahl nur; eine höhere Zahl im Bescheid hebt die gesetzliche nicht an. Mit
+bewilligter Ausnahme sagt das Modell nichts. -/
+theorem bescheid_hebt_nicht :
+    kindergartenZulaessig ⟨2026, 12, 27⟩ 23 false false (some 25) false = some false ∧
+    krippeZulaessig ⟨2026, 12, 27⟩ 0 10 false (some 20) false = some false ∧
+    hortZulaessig ⟨2026, 12, 27⟩ 23 false (some 25) false = some false ∧
+    krippeZulaessig ⟨2026, 12, 27⟩ 0 20 false none true = none ∧
+    hortZulaessig ⟨2026, 12, 27⟩ 30 false none true = none ∧
+    aegZulaessig ⟨2026, 12, 27⟩ 25 0 0 false false none true = none := by
+  decide
 
 end AustrianLawLean.StmkKBBG.Gruppen

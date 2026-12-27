@@ -64,3 +64,56 @@ Jeder Befund wurde am Gesetzestext geprüft.
 | 19 | mehr als zehn Kinder `none` |
 | 21 | Befund ergänzt |
 | 23 | Prüfblatt berichtigt |
+
+## Zweite Durchsicht vor dem PR
+
+Geprüft gegen den Normtext im Zwischenspeicher, auch die Korrekturen der ersten Durchsicht. Kein Build; die genannten Werte sind
+aus den Definitionen abgelesen. Inoffiziell, keine Rechtsauskunft.
+
+### Klasse 1
+
+1. `S/Gruppen.lean`, `kindergartenZulaessig`, `krippeZulaessig`, `hortZulaessig` (aus Befund 7 entstanden): `bescheid` ersetzt die
+   gesetzliche Höchstzahl, statt sie nur zu senken. `kindergartenZulaessig … 23 false false (some 25) false` ergibt `some true`, ebenso
+   Hort 23 bei `some 25` und Krippe 20 bei `some 20`. § 14 Abs 2 spricht von „bescheidmäßiger Einschränkung“. Vorschlag: Grenze
+   `min g h` (Kindergarten), `min g 14` (Krippe), `min g 20` (Hort); Grenzsätze mit Bescheid über der Höchstzahl.
+
+### Klasse 2
+
+2. `S/Personal.lean`, `gruppePersonal`, `krippePersonalGenug`: `bewilligt = true` ergibt auch ohne jedes Personal `some true`. § 17 Abs 6
+   erlaubt „Abweichungen … erforderlichenfalls mit Befristung und Auflagen“; der Umfang steht im Bescheid. Vorschlag: `none`, wo die
+   Regel nicht schon erfüllt ist.
+3. `Fragen/KinderbetreuungBetrieb.lean`, `frage_steiermark_strafe`: „wenn Sie es nicht hinschicken?“ – „Ja“. § 61 Abs 2 verlangt, dass
+   entgegen § 36 nicht für die Erfüllung der Besuchspflicht gesorgt wird; gerechtfertigtes Fernbleiben (§ 38 Abs 2) ist kein Verstoß.
+   Vorschlag: „ohne Rechtfertigungsgrund“ in die Frage.
+
+### Klasse 3
+
+4. `S/Gruppen.lean`, `krippeZulaessig`, `hortZulaessig`, `aegZulaessig`: keine Eingabe für Ausnahmebewilligungen (§ 68c Abs 2 für
+   2026/27; § 14 Abs 11 für Hort und alterserweiterte Gruppe), daher sicheres „nein“. Vorschlag: `ausnahmeBewilligt` mit `none` wie im
+   Kindergarten.
+5. `S/Personal.lean`, `leiterEignung`: § 19 Abs 1 verlangt auch „aus dem Stand des Gruppen führenden Personals“; `true` beruht nur auf
+   den Monaten. Vorschlag: Eingabe oder im Doc-Kommentar als nur eine Voraussetzung ausweisen.
+6. `B/Personal.lean`, `vertretungZulaessig`: § 14 Abs 12 setzt Abwesenheit „infolge Krankheit oder sonstiger triftiger Gründe“ voraus;
+   die Eingabe fehlt.
+7. `B/Personal.lean`, `assistenzMinuten`: § 14 Abs 7 Satz 1 („Der Personaleinsatz gemäß Abs. 3 bis 6 gilt jedenfalls für die gesamte
+   Kernzeit“) steht neben der halben Öffnungszeit und den Wochenstunden. Vorschlag: als offene Lesart in den Kopf.
+
+### Klasse 4
+
+8. `S/Personal.lean`, `freistellungStunden`: § 19 Abs 4 nennt „Ganztags- und erweiterter Ganztagsgruppe“; Doc-Kommentar und Parameter
+   `ganztag` nennen die erweiterte nicht.
+
+### Ohne Fund
+
+§ 54 gilt: § 70 Abs 3 ist laut § 69a Abs 3 (LGBl. Nr. 63/2022) außer Kraft, die Anmerkungen bei §§ 13 und 14 sind überholt. Korrekturen
+zu den Befunden 1 bis 5 und 17 bis 19, alterserweiterte Gruppe, Burgenland (Gruppen, Schließtage, Kündigung, Strafrahmen).
+
+### Erledigung der zweiten Durchsicht
+
+| Befund | Was geschah |
+|---|---|
+| 1 | Bescheid senkt die Höchstzahl nur noch (`min`); Satz `bescheid_hebt_nicht`. |
+| 2 | `gruppePersonal`, `krippePersonalGenug`: nicht erfüllt, aber bewilligt ergibt `none`. |
+| 3 | Frage nennt „ohne Rechtfertigungsgrund“. |
+| 4 | Eingabe `ausnahmeBewilligt` bei Krippe, Hort und alterserweiterter Gruppe. |
+| 5 bis 8 | Annahmen und Lesart in den Docstrings genannt. |
