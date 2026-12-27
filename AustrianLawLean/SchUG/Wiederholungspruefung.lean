@@ -466,7 +466,7 @@ theorem nirgends_moeglich (l : List Wertung) (h : ∀ x ∈ l, x = .nein) : l.fo
 theorem drei_nicht_genuegend_keine_wh (ctx : Kontext) (z : Zeugnis) (hf : ctx.gedeckt = true) (h : 3 ≤ anzahlNG z) :
     darfWiederholungspruefung ctx z = .nein := by
   have hs : ctx.sonderfall = .keiner := by
-    simp only [Kontext.gedeckt, Bool.and_eq_true, beq_iff_eq] at hf
+    simp only [Kontext.gedeckt, Bool.and_eq_true, decide_eq_true_eq] at hf
     exact hf.2
   have hz : ∀ g, pruefungImFach ctx z g = .nein := by
     intro g
@@ -483,7 +483,7 @@ theorem drei_nicht_genuegend_keine_wh (ctx : Kontext) (z : Zeugnis) (hf : ctx.ge
       simp only [zulassung, hl]
       simp [h1, h2, h0]
     unfold pruefungImFach
-    simp only [hs, ne_eq, not_true_eq_false, if_false]
+    simp only [hs, ne_eq, not_true_eq_false, ite_false]
     split
     · rfl
     · cases hform : ctx.form

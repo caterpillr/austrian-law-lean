@@ -46,12 +46,14 @@ import AustrianLawLean.VersVG.Unfall
 import AustrianLawLean.VersVG.UnfallInvaliditaet
 import AustrianLawLean.VersVG.Veraeusserung
 import AustrianLawLean.MRG.Eintritt
+import AustrianLawLean.StmkJagdG.Abschuss
+import AustrianLawLean.TirJagdG.Abschuss
 
 /-!
 # Meldepflichten im Überblick: die Zeilen der Übersichtsseite
 
 Die Seite `meldepflichten.html` ordnet nach dem Ereignis (Umzug, Geburt, Heirat, Arbeit, Leistungen, Todesfall, Fund und
-Verlust), wem was bis wann zu melden ist. Dieses Modul rechnet nichts neu: Jeder Satz wertet die Funktion des Gesetzesmoduls
+Verlust, Jagd), wem was bis wann zu melden ist. Dieses Modul rechnet nichts neu: Jeder Satz wertet die Funktion des Gesetzesmoduls
 an den Grenzen aus, auf die sich die Zelle „Bis wann“ stützt. Quellen mit Wortlaut und RIS-Nummer stehen in den
 Gesetzesmodulen. Ohne Satz bleiben nur Zeilen, deren Inhalt ein RIS-Verweis ist (Abmeldung nach einem Tod).
 
@@ -417,5 +419,18 @@ theorem waffe_weitergegeben :
 theorem waffe_griffstueck :
     WaffG.AlteWaffenBehalten.teilRechtzeitig ⟨2027, 4, 28⟩ = .ja ∧ WaffG.AlteWaffenBehalten.teilRechtzeitig ⟨2027, 4, 29⟩ = .nein ∧
     WaffG.AlteWaffenBehalten.Teil.kategorieB.meldestelle = .waffenbehoerde ∧ WaffG.AlteWaffenBehalten.Teil.kategorieC.meldestelle = .haendler ∧ WaffG.AlteWaffenBehalten.Teil.kriegsmaterial.meldestelle = .verteidigungsminister := by decide +kernel
+
+/-! ## Jagd -/
+
+/-- Abschussmeldung in der Steiermark: sieben Werktage; ob Samstag und Karfreitag zählen, ist offen (§ 56 Abs 4 Stmk JagdG). -/
+theorem jagd_abschuss_stmk :
+    StmkJagdG.Abschuss.meldungRechtzeitig ⟨2026, 10, 23⟩ ⟨2026, 11, 2⟩ = some .ja ∧
+    StmkJagdG.Abschuss.meldungRechtzeitig ⟨2026, 10, 23⟩ ⟨2026, 11, 3⟩ = some .offen ∧
+    StmkJagdG.Abschuss.meldungRechtzeitig ⟨2026, 10, 23⟩ ⟨2026, 11, 5⟩ = some .nein := by decide +kernel
+
+/-- Abschussmeldung in Tirol: zehn Tage (§ 37b Abs 8 TJG). -/
+theorem jagd_abschuss_tirol :
+    TirJagdG.Abschuss.meldungRechtzeitig ⟨2026, 10, 1⟩ ⟨2026, 10, 11⟩ = some .ja ∧
+    TirJagdG.Abschuss.meldungRechtzeitig ⟨2026, 10, 1⟩ ⟨2026, 10, 13⟩ = some .nein := by decide +kernel
 
 end AustrianLawLean.Meldepflichten.Uebersicht

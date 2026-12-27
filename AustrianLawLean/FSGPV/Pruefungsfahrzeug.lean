@@ -99,7 +99,7 @@ ansagte; ausdrücklich entscheidet das Gericht diese Frage nicht.
 ## Nicht modelliert
 
 * § 7 Abs 2 Z 2.1, 3.1, 3.3, 4.1, 4.3 (Fahrzeuge mit Anhänger: BE, CE, C1E, DE, D1E) und § 17 Abs 3, soweit er diese Klassen nennt.
-* § 12 Abs 1 FSG (Beistellung, Zustimmung des Zulassungsbesitzers, Ausgleichkraftfahrzeug), Abs 2 Z 1 und 2 (Schulfahrzeug nach § 112 Abs 3 KFG, Übungs- und Ausbildungsfahrten): `kraftwagenGenuegt` prüft nur die Werte des § 7.
+* § 12 Abs 1 FSG (Beistellung, Zustimmung des Zulassungsbesitzers, Ausgleichkraftfahrzeug), Abs 2 Z 1 und 2 (Schulfahrzeug nach § 112 Abs 3 KFG, Übungs- und Ausbildungsfahrten): `kraftwagenGenuegt` prüft nur die Werte des § 7; diese Stellen stehen in `FSG/Fahrpruefung10`.
 * Ob das Kontrollgerät der Verordnung (EWG) Nr. 3821/85 entspricht, ob der Frachtraum die Sicht nach hinten verdeckt und ob die Bremsanlage § 6 Abs 10 erster Satz KFG entspricht, sind Eingaben.
 * Ob ein Motorrad mit Verbrennungs- und Elektromotor unter die Elektroregel fällt; die Eingabe `elektro` entscheidet es.
 * Ob eine Prüfung mit Schaltgetriebe in einer Klasse die Einschränkung einer anderen Klasse beseitigt (Abs 1 Satz 4 nennt keine Klasse): `einschraenkungEntfaellt` gibt dort `offen`.

@@ -262,7 +262,7 @@ structure Kontext where
   deriving DecidableEq, Repr
 
 /-- Rechnet das Modell diesen Fall nach § 25 Abs 1 und 2? -/
-def Kontext.gedeckt (ctx : Kontext) : Bool := ctx.gedeckt && ctx.sonderfall == .keiner
+def Kontext.gedeckt (ctx : Kontext) : Bool := ctx.form.gedeckt && decide (ctx.sonderfall = .keiner)
 
 /-- Das Ergebnis der Entscheidung über das Aufsteigen. -/
 inductive Aufstieg where

@@ -127,7 +127,7 @@ structure Vertrag where
   eingeschraenkt : Bool
   deriving DecidableEq, Repr
 
-/-- Die 268 Einträge, nach Staat und Spalte geordnet. -/
+/-- Die 270 Einträge, nach Staat und Spalte geordnet. -/
 def vertraege : List Vertrag := [
   ⟨.aegypten, .handel, 10007001, "BGBl. Nr. 202/1989", false, false⟩,
   ⟨.aegypten, .handel, 20001207, "BGBl. III Nr. 43/2001", false, false⟩,
@@ -220,6 +220,7 @@ def vertraege : List Vertrag := [
   ⟨.italien, .handel, 10006235, "BGBl. Nr. 125/1957", false, false⟩,
   ⟨.italien, .handel, 20004702, "BGBl. Nr. 371/1923", false, false⟩,
   ⟨.italien, .kredit, 10003873, "BGBl. Nr. 129/1956", false, false⟩,
+  ⟨.italien, .pruefung, 10010281, "BGBl. Nr. 43/1957", false, false⟩,
   ⟨.italien, .rechtsschutz, 10001927, "BGBl. Nr. 235/1954", false, false⟩,
   ⟨.italien, .rechtsschutz, 10002232, "BGBl. Nr. 348/1972", true, false⟩,
   ⟨.italien, .sonstiges, 10006628, "BGBl. Nr. 290/1979", false, false⟩,
@@ -311,6 +312,7 @@ def vertraege : List Vertrag := [
   ⟨.russland, .sonstiges, 20007326, "BGBl. III Nr. 98/2011", false, false⟩,
   ⟨.sambia, .entwicklung, 10000515, "BGBl. Nr. 369/1972", false, false⟩,
   ⟨.sambia, .kredit, 10004198, "BGBl. Nr. 591/1975", false, false⟩,
+  ⟨.sambia, .kredit, 10004335, "BGBl. Nr. 372/1981", false, false⟩,
   ⟨.saudiArabien, .handel, 20004378, "BGBl. III Nr. 182/2005", false, false⟩,
   ⟨.saudiArabien, .investitionsschutz, 20002840, "BGBl. III Nr. 85/2003", false, false⟩,
   ⟨.schweden, .handel, 10006130, "BGBl. Nr. 433/1924", true, false⟩,

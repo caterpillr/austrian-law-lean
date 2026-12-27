@@ -12,11 +12,13 @@ inductive Staat where
   | benin
   | bosnienUndHerzegowina
   | bulgarien
+  | china
   | deutschland
   | estland
   | finnland
   | frankreich
   | georgien
+  | ghana
   | griechenland
   | italien
   | jordanien
@@ -73,7 +75,7 @@ structure Vertrag where
   eingeschraenkt : Bool
   deriving DecidableEq, Repr
 
-/-- Die 115 Einträge, nach Staat und Spalte geordnet. -/
+/-- Die 118 Einträge, nach Staat und Spalte geordnet. -/
 def vertraege : List Vertrag := [
   ⟨.albanien, .katastrophenhilfe, 20007357, "BGBl. III Nr. 107/2011", false, false⟩,
   ⟨.albanien, .polizei, 20005586, "BGBl. III Nr. 134/2007", false, false⟩,
@@ -85,6 +87,7 @@ def vertraege : List Vertrag := [
   ⟨.bosnienUndHerzegowina, .polizei, 20005456, "BGBl. III Nr. 99/2007", false, false⟩,
   ⟨.bulgarien, .geheimschutz, 20006068, "BGBl. III Nr. 159/2008", false, false⟩,
   ⟨.bulgarien, .polizei, 20002215, "BGBl. III Nr. 206/2002", false, false⟩,
+  ⟨.china, .kriminalitaet, 20010715, "BGBl. III Nr. 97/2019", false, false⟩,
   ⟨.deutschland, .geheimschutz, 20005327, "BGBl. III Nr. 54/2007", false, false⟩,
   ⟨.deutschland, .katastrophenhilfe, 10005818, "BGBl. Nr. 489/1992", false, false⟩,
   ⟨.deutschland, .militaer, 20006501, "BGBl. III Nr. 113/2009", false, false⟩,
@@ -101,11 +104,13 @@ def vertraege : List Vertrag := [
   ⟨.georgien, .geheimschutz, 20007467, "BGBl. III Nr. 147/2011", false, false⟩,
   ⟨.georgien, .katastrophenhilfe, 20012723, "BGBl. III Nr. 174/2024", false, false⟩,
   ⟨.georgien, .polizei, 20006975, "BGBl. III Nr. 124/2010", false, false⟩,
+  ⟨.ghana, .militaer, 20010015, "BGBl. III Nr. 175/2017", false, false⟩,
   ⟨.griechenland, .militaer, 20000320, "BGBl. III Nr. 7/2000", false, false⟩,
   ⟨.italien, .geheimschutz, 20012028, "BGBl. III Nr. 145/2022", false, false⟩,
   ⟨.italien, .polizei, 20000519, "BGBl. III Nr. 52/2000", false, false⟩,
   ⟨.italien, .polizei, 20009838, "BGBl. III Nr. 47/2017", false, false⟩,
   ⟨.jordanien, .katastrophenhilfe, 20004215, "BGBl. III Nr. 119/2005", false, false⟩,
+  ⟨.jordanien, .kriminalitaet, 20010779, "BGBl. III Nr. 179/2019", false, false⟩,
   ⟨.jordanien, .militaer, 20013219, "BGBl. III Nr. 85/2026", false, false⟩,
   ⟨.jordanien, .polizei, 20003367, "BGBl. III Nr. 33/2004", false, false⟩,
   ⟨.kosovo, .polizei, 20006838, "BGBl. III Nr. 65/2010", false, false⟩,
