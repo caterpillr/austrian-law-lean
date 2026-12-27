@@ -270,9 +270,10 @@ example : gastlehreZulaessig musterGastlehre = true ∧
 
 /-- § 12j Abs 2 Satz 1: Die Bekanntgabe hat bis längstens eine Woche vor Aufnahme der Tätigkeit zu erfolgen. Zurückgerechnet:
 bis zum vorangehenden Werktag sicher, nach dem rechnerischen Tag zu spät, dazwischen offen. `none` vor dem
-1. Jänner 2025.
+1. Jänner 2025 und bei einer Bekanntgabe vor 2000 (dort rechnet der Kalender nicht).
 @key 20008552/p12j/abs2 -/
 def ankuendigungRechtzeitig (bekanntgabe aufnahme : Datum) : Option Wertung :=
+  if bekanntgabe.jahr < 2000 then none else
   abStichtag inkraft aufnahme
     ((Fristende.Fristfunktion.rueckwaertsBehoerde.ende Fristende.argKalender (aufnahme.toTag - 7)).rechtzeitig
       bekanntgabe.toTag)
@@ -292,7 +293,8 @@ theorem ankuendigung_grenzen :
     ankuendigungRechtzeitig ⟨2026, 3, 7⟩ ⟨2026, 3, 15⟩ = some .offen ∧
     ankuendigungRechtzeitig ⟨2026, 3, 8⟩ ⟨2026, 3, 15⟩ = some .offen ∧
     ankuendigungRechtzeitig ⟨2026, 3, 9⟩ ⟨2026, 3, 15⟩ = some .nein ∧
-    ankuendigungRechtzeitig ⟨2024, 12, 1⟩ ⟨2024, 12, 16⟩ = none := by decide +kernel
+    ankuendigungRechtzeitig ⟨2024, 12, 1⟩ ⟨2024, 12, 16⟩ = none ∧
+    ankuendigungRechtzeitig ⟨1999, 3, 1⟩ ⟨2026, 3, 16⟩ = none := by decide +kernel
 
 example : verstaendigungOrdentlich true true true true true true = true ∧
     verstaendigungOrdentlich false true true true true true = false ∧

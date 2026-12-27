@@ -297,9 +297,11 @@ Handlung, sein Ende rückt nach § 33 Abs 2 AVG. -/
 def fortsetzungsfrist (aussetzungsantrag : Datum) : Fristende.Ende := behoerdenfrist aussetzungsantrag 24
 
 /-- § 12b Abs 5 Satz 4: Ist das Verfahren am Tag `tag` formlos einzustellen? Ein Fortsetzungsantrag bis zum Fristende
-verhindert das. `none` vor dem 1. Jänner 2025 und bei einem Fortsetzungsantrag vor dem Aussetzungsantrag.
+verhindert das. `none` vor dem 1. Jänner 2025 und wenn der Fortsetzungsantrag oder der Tag `tag` vor dem
+Aussetzungsantrag liegt.
 @key 20008552/p12b/abs5/satz4 -/
 def einzustellen (aussetzungsantrag : Datum) (fortsetzungsantrag : Option Datum) (tag : Datum) : Option Wertung :=
+  if Datum.lt tag aussetzungsantrag then none else
   match fortsetzungsantrag with
   | some f =>
     if Datum.lt f aussetzungsantrag then none else
@@ -317,7 +319,9 @@ theorem einstellung_beispiele :
     einzustellen ⟨2026, 3, 2⟩ (some ⟨2028, 3, 2⟩) ⟨2029, 1, 1⟩ = some .nein ∧
     einzustellen ⟨2026, 3, 2⟩ (some ⟨2028, 3, 3⟩) ⟨2029, 1, 1⟩ = some .ja ∧
     einzustellen ⟨2026, 3, 2⟩ (some ⟨2026, 3, 1⟩) ⟨2029, 1, 1⟩ = none ∧
-    einzustellen ⟨2024, 3, 2⟩ none ⟨2029, 1, 1⟩ = none := by decide +kernel
+    einzustellen ⟨2024, 3, 2⟩ none ⟨2029, 1, 1⟩ = none ∧
+    einzustellen ⟨2026, 3, 2⟩ none ⟨2026, 3, 1⟩ = none ∧
+    aerztlichesZeugnisAktuell ⟨1999, 3, 2⟩ ⟨2026, 3, 2⟩ = none := by decide +kernel
 
 /-- § 12b Abs 6: Die Berechtigung entsteht erst mit der Eintragung in die Berufsliste, nicht schon mit der erfüllten
 Ausgleichsmaßnahme.
@@ -427,12 +431,13 @@ example : weitererAntrittZulaessig 0 = true ∧ weitererAntrittZulaessig 2 = tru
 /-- Höchstalter eines Nachweises bei Vorlage: `ja` bis zum rechnerischen Ende, `nein` nach dem nach § 33 Abs 2 AVG
 verschobenen, dazwischen offen. -/
 def nichtAelterAls (monate : Nat) (ausgestellt vorlage : Datum) : Option Wertung :=
-  if Datum.lt vorlage ausgestellt then none else
+  if ausgestellt.jahr < 2000 || Datum.lt vorlage ausgestellt then none else
   abStichtag inkraft vorlage
     (Fristende.rechtzeitigMitOderOhneVerschiebung (ausgestellt.plusMonate monate) vorlage)
 
 /-- § 12f Abs 1 Z 1: ärztliches Zeugnis, bei Vorlage nicht älter als drei Monate; auch eines aus dem Herkunftsstaat
-genügt. `none` vor dem 1. Jänner 2025 und bei Ausstellung nach der Vorlage.
+genügt. `none` vor dem 1. Jänner 2025, bei Ausstellung nach der Vorlage und bei Ausstellung vor 2000 (dort rechnet der
+Kalender nicht).
 @key 20008552/p12f/abs1 -/
 def aerztlichesZeugnisAktuell (ausgestellt vorlage : Datum) : Option Wertung := nichtAelterAls 3 ausgestellt vorlage
 
