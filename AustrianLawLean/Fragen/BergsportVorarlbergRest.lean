@@ -101,7 +101,7 @@ theorem frage_eignungspruefung_versaeumt :
 
 open AustrianLawLean.VbgBergfG.Verband in
 /-- **Frage:** Kann eine Wanderführerin am 1. Jänner 2026 Obfrau des Vorarlberger Bergführerverbandes werden?
-    **Antwort:** Als Wanderführerin allein nicht: In Vorarlberg kann nur ein Bergführer zum Obmann gewählt werden (§ 40 Abs 2). Ist sie auch
+    **Antwort:** Nein, als Wanderführerin allein nicht: In Vorarlberg kann nur ein Bergführer zum Obmann gewählt werden (§ 40 Abs 2). Ist sie auch
     Bergführerin, ist sie nicht deshalb ausgeschlossen. -/
 theorem frage_obfrau :
     ausschussZulaessig ⟨2026, 1, 1⟩ .wanderfuehrer [.bergfuehrer, .canyoningfuehrer, .sportkletterlehrer, .wanderfuehrer]

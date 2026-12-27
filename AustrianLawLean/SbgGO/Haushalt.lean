@@ -51,6 +51,8 @@ Entscheidungstexte wurden nicht durchsucht.
 * **Einsichtswoche (§ 57 Abs 1).** Beschluss vor dem siebten Tag nach der Kundmachung: nein; nach dem Ende der Woche, an
   freien Tagen nach dem verschobenen Ende: ja; dazwischen offen (zählt der Tag der Kundmachung mit?).
 * **Fristen an freien Tagen** wie in `GemeindeOrdnung/Sitzungsfristen.lean`.
+* **Vorlage des Voranschlages (§ 55 Abs 6).** Ob der Monat „nach Beginn des Finanzjahres“ am 31. Jänner oder am 1. Februar
+  endet, sagt der Text nicht: Der 1. Februar ist `offen`.
 * **Ausgabe im Provisorium.** Eine Mittelverwendung, die nicht „erforderlich“ ist, ist von § 58 Z 1 nicht gedeckt.
 
 ## Befunde
@@ -146,18 +148,24 @@ def nachtragNachAbs5 (gefaehrdet : Wertung) : Wertung :=
 example : nachtragNachAbs5 .ja = .ja ∧ nachtragNachAbs5 .nein = .offen ∧ nachtragNachAbs5 .offen = .offen := by decide
 
 /-- § 55 Abs 6 letzter Satz: Vorlage des Voranschlages an die Landesregierung bis spätestens einen Monat nach Beginn des
-Finanzjahres (Kalenderjahr, Abs 1). Eine Vorlage vor Beginn ist rechtzeitig. -/
+Finanzjahres (Kalenderjahr, Abs 1). Eine Vorlage vor Beginn ist rechtzeitig. Ob der Monat ab dem 1. Jänner mit dem 31. Jänner
+oder erst mit dem 1. Februar endet, sagt der Text nicht: Bis 31. Jänner ist die Antwort `ja`, am 1. Februar (und bis zu einem
+verschobenen Fristende) `offen`, danach `nein`. -/
 def voranschlagVorlageRechtzeitig (finanzjahr : Nat) (vorlage : Datum) : Option Wertung :=
   if finanzjahr < 2020 then none
-  else if Datum.lt vorlage ⟨finanzjahr, 1, 1⟩ then some .ja
-  else some (binnenMonaten ⟨finanzjahr, 1, 1⟩ vorlage 1)
+  else if Datum.lt vorlage ⟨finanzjahr, 2, 1⟩ then some .ja
+  else some (match binnenMonaten ⟨finanzjahr, 1, 1⟩ vorlage 1 with
+    | .nein => .nein
+    | _ => .offen)
 
-/-- Beispiel: Der 1. Februar 2027 ist ein Montag. -/
+/-- Beispiel: Der 1. Februar 2027 ist ein Montag, der 1. Februar 2026 ein Sonntag. -/
 example : voranschlagVorlageRechtzeitig 2027 ⟨2026, 12, 20⟩ = some .ja ∧
-    voranschlagVorlageRechtzeitig 2027 ⟨2027, 2, 1⟩ = some .ja ∧
+    voranschlagVorlageRechtzeitig 2027 ⟨2027, 1, 31⟩ = some .ja ∧
+    voranschlagVorlageRechtzeitig 2027 ⟨2027, 2, 1⟩ = some .offen ∧
     voranschlagVorlageRechtzeitig 2027 ⟨2027, 2, 2⟩ = some .nein ∧
-    voranschlagVorlageRechtzeitig 2026 ⟨2026, 2, 1⟩ = some .ja ∧
+    voranschlagVorlageRechtzeitig 2026 ⟨2026, 2, 1⟩ = some .offen ∧
     voranschlagVorlageRechtzeitig 2026 ⟨2026, 2, 2⟩ = some .offen ∧
+    voranschlagVorlageRechtzeitig 2026 ⟨2026, 2, 3⟩ = some .nein ∧
     voranschlagVorlageRechtzeitig 2019 ⟨2019, 1, 2⟩ = none := by decide +kernel
 
 /-! ## § 56: Mittelfristiger Finanzplan -/
