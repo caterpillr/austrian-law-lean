@@ -8,12 +8,16 @@ import AustrianLawLean.ZPO.DiagrammAblauf
 import AustrianLawLean.ZPO.DiagrammVerfahrensgang
 import AustrianLawLean.ZPO.DiagrammVerweise
 import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
+import AustrianLawLean.SPG.DiagrammAusweis
+import AustrianLawLean.UrlG.DiagrammKrankImUrlaub
+import AustrianLawLean.SPG.DiagrammFingerabdruecke
 import AustrianLawLean.StPO.DiagrammAblauf
 import AustrianLawLean.StPO.DiagrammHaft
 import AustrianLawLean.StPO.DiagrammRechtsmittel
 import AustrianLawLean.StPO.DiagrammVerweise
 import AustrianLawLean.StPO.DiagrammZustaendigkeit
 import AustrianLawLean.WrBO.DiagrammKurzzeitvermietung
+import AustrianLawLean.AngG.DiagrammFristlos26
 import AustrianLawLean.WRG.DiagrammBauenAmWasser38
 import AustrianLawLean.WRG.DiagrammZustaendigkeit98
 import AustrianLawLean.WRG.DiagrammBewilligung
@@ -73,6 +77,7 @@ def beispiele : List (String × Diagramm) :=
     ("bauen-am-wasser", WRG.DiagrammBauenAmWasser38.diagramm),
     ("wasserrechtsbehoerde", WRG.DiagrammZustaendigkeit98.diagramm),
     ("oelunfall", WRG.DiagrammOelunfall31.diagramm),
+    ("fristlos", AngG.DiagrammFristlos26.diagramm),
     ("ohne-bewilligung-am-wasser", WRG.DiagrammOhneBewilligung138.diagramm),
     ("pflichtexemplare", MedienG.DiagrammPflichtexemplare.diagramm),
     ("pflichtexemplare-stellen", MedienG.DiagrammPflichtexemplare.stellenDiagramm),
@@ -80,6 +85,10 @@ def beispiele : List (String × Diagramm) :=
     ("hund-land", Hundehaltung.DiagrammAnschaffung.landDiagramm),
     ("urne-zuhause", Bestattung.Diagramm.diagramm),
     ("wahlen-gemeinde", Wahlen.DiagrammGemeinde.diagramm),
+    ("polizeikontrolle", SPG.DiagrammAusweis.diagramm),
+    ("krank-im-urlaub", UrlG.DiagrammKrankImUrlaub.diagramm),
+    ("fingerabdruecke-pflicht", SPG.DiagrammFingerabdruecke.pflichtDiagramm),
+    ("fingerabdruecke-loeschung", SPG.DiagrammFingerabdruecke.loeschDiagramm),
     ("gericht-welches", Gerichte.Diagramm.gerichtDiagramm) ]
 
 def main (args : List String) : IO Unit := do

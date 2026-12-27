@@ -1,7 +1,7 @@
 /-!
 # Meldeverpflichtung zur Normverdeutlichung (§ 38b SPG)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. SPG § 38b (`NOR40185376`).
+Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), § 38b (`NOR40185376`).
 
 Zitate:
 * **§ 38b Abs 1 Satz 1 SPG:** „Die Sicherheitsbehörden sind ermächtigt, einem Menschen, der einen
@@ -28,7 +28,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine. Abgefragt wurde `ris.py judikatur "SPG §38b" --gericht Vwgh` (0 Treffer am 4. Dezember 2026);
+Keine. Gesucht in der Judikatur des VwGH (4. Dezember 2026) und des VfGH (27. Dezember 2026) nach § 38b SPG;
 das Modell setzt nur den Wortlaut um.
 
 ## Befunde
@@ -38,9 +38,15 @@ das Modell setzt nur den Wortlaut um.
 * **Wiederholung nur nach Störung oder neuem Angriff (`wiederholung_nur_nach_stoerung`).**
 * **Vorführung nur, wenn angedroht und kein Hindernis (`vorfuehrung_nur_wenn_angedroht`).**
 * **Bescheid nicht nötig, wenn ohnehin angehalten oder vernommen (`bescheid_entfaellt_bei_anhaltung`).**
+* **Verweis ins Leere:** § 38b Abs 4 Satz 2 sagt „§ 49e Abs. 2 gilt“. § 49e SPG ist seit 1. Dezember 2021 aufgehoben. Die
+  letzte Fassung (`NOR40185378`) verlangte in Abs 2, bei Zeitpunkt und Dienststelle „die persönlichen Lebensumstände und
+  Bedürfnisse des Betroffenen zu berücksichtigen“. Ob das weiter gilt, sagt das Gesetz nicht. Außer Kraft gesetzt hat § 49e BGBl. I Nr. 148/2021
+  (§ 94 Abs 52 SPG).
 
 ## Nicht modelliert
 
+* @nicht-modelliert p38b/abs1/satz2, p38b/abs2/satz1, p38b/abs2/satz2: Inhalt der Belehrung und Zustellung.
+* @nicht-modelliert p38b/abs4/satz2: Verweis auf den aufgehobenen § 49e Abs 2 (siehe Befunde).
 * „Gefährlicher Angriff“, „bestimmte Tatsachen“ und die Prognose sind Parameter. Der Inhalt der
   Belehrung (Abs 1 Satz 2, Rahmenbedingungen nach § 31 NAG), die Zustellung zu eigenen Handen,
   Rechtsschutz, die Verweisung auf § 49e Abs 2 (Abs 4 Satz 2) und die Verwaltungsübertretung bei
@@ -65,21 +71,25 @@ structure Lage where
   deriving DecidableEq, Repr
 
 /-- § 38b Abs 1 Satz 1 SPG: Die Sicherheitsbehörde darf die Meldeverpflichtung mit Bescheid
-    auferlegen. -/
+    auferlegen.
+    * @key p38b/abs1/satz1 -/
 def darfAuferlegen (l : Lage) : Bool := l.angriffBegangen && l.prognose
 
 /-- § 38b Abs 3 SPG: Ein Bescheid ist nötig, außer der Betroffene wird aus dem maßgeblichen Grund
-    angehalten oder ist zur Vernehmung nach der StPO bereits in der Dienststelle. -/
+    angehalten oder ist zur Vernehmung nach der StPO bereits in der Dienststelle.
+    * @key p38b/abs3 -/
 def bescheidNoetig (angehalten schonVernommen : Bool) : Bool := !(angehalten || schonVernommen)
 
 /-- § 38b Abs 2 Satz 3 SPG: Vorführung zur Erfüllung der Meldeverpflichtung: nur, wenn sie im
     Bescheid angedroht ist und der Betroffene nicht durch Krankheit oder sonstige begründete
-    Hindernisse abgehalten ist. -/
+    Hindernisse abgehalten ist.
+    * @key p38b/abs2/satz3 -/
 def vorfuehrbar (angedroht hindernis : Bool) : Bool := angedroht && !hindernis
 
 /-- § 38b Abs 4 Satz 1 SPG: Mehrere Meldungen innerhalb von längstens sechs Monaten können auferlegt
     werden, wenn der Betroffene die Belehrung stört, behindert oder unmöglich macht oder nach
-    durchgeführter Belehrung erneut einen gefährlichen Angriff begeht. -/
+    durchgeführter Belehrung erneut einen gefährlichen Angriff begeht.
+    * @key p38b/abs4/satz1 -/
 def wiederholteMeldung (stoert neuerAngriff : Bool) (zeitraumMonate : Nat) : Bool :=
   (stoert || neuerAngriff) && decide (zeitraumMonate ≤ 6)
 

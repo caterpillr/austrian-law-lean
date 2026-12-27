@@ -1,9 +1,9 @@
 import AustrianLawLean.SPG.GefaehrlicherAngriff
 
 /-!
-# Schutz, bevor etwas geschieht (§§ 22, 25, 26 SPG)
+# Schutz, bevor etwas geschieht (§§ 22, 26 SPG)
 
-Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fassung am 26. Dezember 2026. § 22 (`NOR40217787`) in Kraft ab 1. Jänner 2020, § 25 (`NOR40229126`), § 26 (`NOR12063328`) in Kraft ab 1. Mai 1993.
+Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fassung am 26. Dezember 2026. § 22 (`NOR40217787`) in Kraft ab 1. Jänner 2020, § 26 (`NOR12063328`) in Kraft ab 1. Mai 1993.
 
 * **Vorbeugen:** Die Polizei muss wahrscheinlichen Angriffen auf Leben, Gesundheit, Freiheit, Sittlichkeit, Vermögen oder Umwelt vorbeugen.
 * **Warnen:** Rechnet sie mit einem Angriff auf jemanden, muss sie ihn nach Möglichkeit warnen, und wenn er sich nicht selbst schützen kann, muss sie ihn schützen.
@@ -12,9 +12,11 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Rechtsprechung
 
-Gesucht in der Judikatur des OGH und des VwGH nach §§ 22 und 26 SPG; zu § 26 gab es keinen Treffer.
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 22 und 26 SPG; zu § 26 gab es keinen Treffer.
 
 * **VwGH Ra 2016/01/0008** (`ECLI:AT:VWGH:2016:RA2016010008.L02`), zu Personenschutz für einen später Ermordeten: Es kommt darauf an, ob die Behörden von der Lebensbedrohung einer bestimmten Person »wussten bzw. hätten wissen müssen«.
+* **VfGH B567/11 ua** (Dokumentnummer `JFR_09878799_11B00567_01`), zu einem ermordeten Flüchtling: Dass der Bedrohte nicht selbst um Schutz ersucht hat, »entbindet die Behörden dabei nicht von ihren Verpflichtungen«. Verlangt wird, was vernünftigerweise erwartet werden kann.
+* VfGH G105/2023 ua, G590/2023 ua und G3063/2023 ua nennen § 22, betreffen aber das Betretungsverbot. Siehe `SPG.Betretungsverbot` und `SPG.BetretungsverbotAblauf`.
 
 ## Befunde
 
@@ -36,15 +38,13 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 22 und 26 SPG; zu § 26 
 * @nicht-modelliert p22/abs1a: siehe `SPG.Behoerden`; Fundsachen.
 * @nicht-modelliert p22/abs2/satz3: Bezeichnung „Sicherheitspolizeiliche Fallkonferenz“.
 * @nicht-modelliert p22/abs3: siehe `SPG.Gefahrenabwehr`; Aufgaben nach dem Angriff.
-* @nicht-modelliert p25/abs1, p25/abs2: Beratung der Bevölkerung, Sicherheitsforen und Förderung von Vorhaben.
-* @nicht-modelliert p25/abs3: Verträge mit Interventionsstellen zum Opferschutz.
-* @nicht-modelliert p25/abs4: siehe `SPG.Betretungsverbot`; Beratungsstellen für Gewaltprävention.
+* Beratung, Interventionsstellen und Beratungsstellen für Gewaltprävention (§ 25): siehe `SPG.Betretungsverbot`.
 * Ob ein Mensch, eine Vertretung oder eine Anlage unter § 22 Abs 1 fällt, ist weitgehend Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 22, 25, 26 SPG, VwGH Ra 2016/01/0008 | `spg_besonderer_schutz`, `spg_vorbeugen`, `spg_fallkonferenz`, `spg_warnen_und_schuetzen`, `spg_streit_schlichten`
+-- Modultabelle: §§ 22, 26 SPG, VwGH Ra 2016/01/0008 | `spg_besonderer_schutz`, `spg_vorbeugen`, `spg_fallkonferenz`, `spg_warnen_und_schuetzen`, `spg_streit_schlichten`
 
 namespace AustrianLawLean.SPG.VorbeugenderSchutz
 

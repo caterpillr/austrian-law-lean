@@ -44,6 +44,19 @@ Abläufe und Zusammenhänge als Bild. Die Diagramme zeigen, was das Modell rechn
     <b>Öl ausgelaufen</b>
     <span>Wer muss was tun und wer zahlt, wenn Öl oder ein anderer Stoff ein Gewässer bedroht? Entscheidungsbaum zum § 31 WRG.</span>
   </a>
+  <a class="entry-card" href="diagramme/fristlos.html">
+    <b>Fristlos entlassen oder ausgetreten</b>
+    <span>Was steht mir nach dem Angestelltengesetz zu, und bis wann muss ich klagen? Entscheidungsbaum zu den §§ 26 bis 34 AngG.</span>
+  </a>
+  <a class="entry-card" href="diagramme/polizeikontrolle.html">
+    <b>Polizeikontrolle</b>
+    <span>Muss ich mich ausweisen? Entscheidungsbaum zum § 35 des Sicherheitspolizeigesetzes.</span>
+  </a>
+  <a class="entry-card" href="diagramme/krank-im-urlaub.html"><b>Krank oder verunglückt im Urlaub</b><span>Bekomme ich die Urlaubstage zurück? § 5 Urlaubsgesetz, Schritt für Schritt.</span></a>
+  <a class="entry-card" href="diagramme/fingerabdruecke.html">
+    <b>Fingerabdrücke und DNA bei der Polizei</b>
+    <span>Muss ich sie abgeben, und wann werden sie gelöscht? Zwei Entscheidungsbäume zu den §§ 65, 67, 73 und 77 des Sicherheitspolizeigesetzes.</span>
+  </a>
   <a class="entry-card" href="diagramme/kurzzeitvermietung.html">
     <b>Kurzzeitvermietung der Eigentumswohnung</b>
     <span>Darf ich meine Wohnung in Wien über Airbnb vermieten? Entscheidungsbaum mit den Fragen zum Haus und zur Bauordnung.</span>

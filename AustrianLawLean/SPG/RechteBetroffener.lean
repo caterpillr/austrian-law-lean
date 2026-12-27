@@ -13,7 +13,7 @@ Dazu die Richtlinien-Verordnung (RLV, Gesetzesnummer `10005857`): § 4 (`NOR1206
 
 ## Rechtsprechung
 
-Gesucht in der Judikatur des OGH und des VwGH nach §§ 30 und 31 SPG; die neuesten und die meistzitierten Rechtssätze gelesen.
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 30 und 31 SPG; die neuesten und die meistzitierten Rechtssätze gelesen.
 
 * **VwGH Ra 2024/01/0035** (`ECLI:AT:VWGH:2025:RA2024010035.L06`): Der Vorbehalt »betrifft jedoch nur den Zeitpunkt, in welchem dem Verlangen entsprochen werden muss. Den Anspruch als solchen lässt sie unberührt.«
 * **VwGH Ra 2024/01/0035** (`ECLI:AT:VWGH:2025:RA2024010035.L13`): Ob der Einsatz gefährdet wäre, beurteilen zuerst die Beamten; überprüft wird aus ihrer Sicht zum Zeitpunkt des Einschreitens.
@@ -21,6 +21,10 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 30 und 31 SPG; die neues
 * **VwGH Ro 2021/01/0008** (`ECLI:AT:VWGH:2021:RO2021010008.J07`): Wird die Nummer anders bekannt gegeben, muss sie »ein Gutwilliger« ausreichend verstehen können.
 * **VwGH Ra 2024/01/0035** (`ECLI:AT:VWGH:2025:RA2024010035.L03`): Die Beschwerde wegen verletzter Richtlinien ist »auch auf Amtshandlungen anwendbar, die nicht unter den Begriff der Sicherheitsverwaltung fallen«, wenn die Richtlinien-Verordnung sie erfasst.
 * **VwGH Ra 2022/01/0226** (`ECLI:AT:VWGH:2022:RA2022010226.L02`): Kann sich die Polizei ohnehin auf eine gesetzliche Ermächtigung stützen, nimmt sie keine Freiwilligkeit in Anspruch.
+* **VfGH B1128/02 ua** (Dokumentnummer `JFR_09968991_02B01128_01`): Wer vorbringt, nur wegen der Hautfarbe durchsucht worden zu sein, dessen Vorwurf muss geprüft werden. § 5 Abs 1 der Richtlinien-Verordnung verbietet, was »den Eindruck von Voreingenommenheit« erwecken kann.
+* **VfGH B251/09** (Dokumentnummer `JFR_09889691_09B00251_01`), Telefonierverbot bei einer Verkehrskontrolle: Dass den Polizisten in einem Punkt geglaubt wurde und in einem anderen nicht, war »nicht nachvollziehbar« begründet.
+* **VfGH G26/07 ua** (Dokumentnummer `JFR_09919379_07G00026_01`): Die Ermächtigung zur Richtlinien-Verordnung in § 31 ist verfassungsgemäß, wenn man sie einschränkend auslegt.
+* **VfGH G533/2023 ua** (`ECLI:AT:VFGH:2024:G533.2023`): § 89 Abs 4 wurde aufgehoben, weil nicht immer die Landesverwaltungsgerichte über Beschwerden wegen verletzter Richtlinien entscheiden dürfen. Die Entscheidungen G193/2014 ua und G363/2020 betreffen ebenfalls nur das Verfahren nach § 89.
 
 ## Befunde
 

@@ -67,7 +67,8 @@
         "AustrianLawLean/UIG/Zugang.lean",
         "AustrianLawLean/VbgFLG/Verfahren.lean",
         "AustrianLawLean/VersG/Anzeige.lean",
-        "AustrianLawLean/ZustG/Uebersendung.lean"
+        "AustrianLawLean/ZustG/Uebersendung.lean",
+        "AustrianLawLean/SPG/Sicherstellung.lean"
       ],
       "historisch": [
         "NOR12063020",

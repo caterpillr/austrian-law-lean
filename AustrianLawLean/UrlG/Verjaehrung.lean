@@ -134,7 +134,8 @@ def mitTeilUeberZehnMonate (k : Fristkalender) (ende klage : Datum) (z : Karenz)
       letzterTagMonate ende (z.monate - 10), letzterTagMonate ende (z.monateAufgerundet - 10)])
 
 /-- § 4 Abs 5 Satz 2 UrlG nach der maßgeblichen Fassung. Endete das Urlaubsjahr ab dem 28. 3. 2012, verlängert die ganze Karenz. Davor: War die Frist
-    nach der alten Regel am 28. 3. 2012 schon abgelaufen, bleibt es dabei; sonst antwortet die Funktion nur, wenn beide Regeln gleich ausgehen (Annahme 6). -/
+    nach der alten Regel am 28. 3. 2012 schon abgelaufen, bleibt es dabei; sonst antwortet die Funktion nur, wenn beide Regeln gleich ausgehen (Annahme 6).
+@key 10008376/p4/abs5/satz2 -/
 def nachFassung (k : Fristkalender) (ende klage : Datum) (hemmungBehauptet : Bool) (z : Karenz) : Wertung :=
   if Datum.lt ende ⟨2012, 3, 28⟩ then
     if mitTeilUeberZehnMonate k ende ⟨2012, 3, 28⟩ z hemmungBehauptet = .ja then mitTeilUeberZehnMonate k ende klage z hemmungBehauptet
@@ -158,7 +159,8 @@ def mitKarenz (k : Fristkalender) (ende klage : Datum) (karenz : Option Karenz) 
 
 /-- § 4 Abs 5 UrlG: Ist der Urlaubsanspruch aus dem Urlaubsjahr, das am `ende` endet, verjährt, wenn am Tag `klage` geklagt wird? Zwei Jahre, verlängert
     um eine Karenz (`none`: keine) nach der maßgeblichen Fassung (`nachFassung`). Bei behaupteter Hemmung oder Unterbrechung ist es nach dem Ende
-    `offen`. Ob der Arbeitgeber auf die Verjährung hingewiesen hat, fragt diese Funktion nicht (`AngG.Arbeitsvertrag.unionsrechtlicherUrlaubVerjaehrt`). -/
+    `offen`. Ob der Arbeitgeber auf die Verjährung hingewiesen hat, fragt diese Funktion nicht (`AngG.Arbeitsvertrag.unionsrechtlicherUrlaubVerjaehrt`).
+@key 10008376/p4/abs5/satz1 -/
 def verjaehrt (k : Fristkalender) (ende klage : Datum) (karenz : Option Karenz) (hemmungBehauptet : Bool) : Wertung :=
   mitKarenz k ende klage karenz hemmungBehauptet (nachFassung k ende klage hemmungBehauptet)
 

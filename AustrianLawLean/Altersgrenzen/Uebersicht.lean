@@ -44,6 +44,8 @@ import AustrianLawLean.PyroTG.Altersgrenzen
 import AustrianLawLean.SbgFischG.Fischkarte
 import AustrianLawLean.SbgFwG.Mitglieder
 import AustrianLawLean.SbgJagdG.Jagdkarte
+import AustrianLawLean.SPG.ErkennungsdienstLoeschung
+import AustrianLawLean.SPG.Festnahme
 import AustrianLawLean.SchBG.Anspruch
 import AustrianLawLean.StGB.Gefaehrdung
 import AustrianLawLean.StGB.Verjaehrungsablauf
@@ -141,7 +143,7 @@ Hunden, Bestattung und Jugendhilfe sind am 26. Dezember 2026 gegen den Stand abg
 Schulstartgeld, eigenem Antrag auf Familienbeihilfe, Online-Einwilligung, Aufenthaltstitel und Deutschnachweis sind am
 26. Dezember 2026 am RIS-Text gelesen (FLAG §§ 8 und 10, DSG § 4 `NOR40212006`, NAG §§ 19 und 21a `NOR40277981`; TMSG § 29
 `LTI40039855`). Die Zeilen zu Schilehrern, Fachhochschule und alter Abfertigung stützen sich auf die am 26. Dezember 2026 gelesenen
-Fassungen der Einzelmodule. Die Wortlaute stehen in den jeweils importierten Modulen. Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+Fassungen der Einzelmodule, die Zeilen zum Heimbringen durch die Polizei (§ 45 SPG, `NOR40245809`) und zum Löschen von Fingerabdrücken (§ 73 SPG, `NOR40202144`) auf die am 27. Dezember 2026 gelesenen. Die Wortlaute stehen in den jeweils importierten Modulen. Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Jede Zeile der Tabelle „Altersgrenzen“ der Webseite ist ein Wert von `Zeile`. Das Alter steht einmal (`alter`), der Zeitpunkt einmal
 (`beginn`); zu jeder Zeile beweist ein Satz, dass die Fachfunktion des jeweiligen Moduls genau an diesem Alter wechselt (`wirkt_ab`
@@ -231,6 +233,8 @@ inductive Zeile
   | onlineEinwilligung
   | aufenthaltstitelAusfolgung
   | deutschVorZuzug
+  | polizeiHeimbringen
+  | fingerabdruckLoeschungKind
   | schutzUnmuendige
   | alleinflugSegel
   | verfahrenSelbst
@@ -361,6 +365,7 @@ inductive Zeile
   | regelpensionMaenner
   | geschworeneEnde
   | beamteRuhestand
+  | fingerabdruckLoeschungAlter
   deriving DecidableEq, Repr
 
 /-- Das Alter jeder Zeile in vollendeten Jahren (bei einer Spanne der früheste Wert). -/
@@ -401,6 +406,9 @@ def alter : Zeile → Nat
   | .onlineEinwilligung => 14
   | .aufenthaltstitelAusfolgung => 14
   | .deutschVorZuzug => 14
+  | .polizeiHeimbringen => 14
+  | .fingerabdruckLoeschungKind => 14
+  | .fingerabdruckLoeschungAlter => 80
   | .schutzUnmuendige => 14
   | .alleinflugSegel => 14
   | .verfahrenSelbst => 14
@@ -558,6 +566,7 @@ def beginn : Zeile → Beginn
   | .schulbeginn => .schuljahr
   | .schulpflichtEnde => .schuljahr
   | .strafmuendig => .tagDanach
+  | .fingerabdruckLoeschungKind => .tagDanach
   | .verwaltungsstraf => .tagDanach
   | .schutzUnmuendige => .umGeburtstag
   | .jugendlich => .umGeburtstag
@@ -623,7 +632,7 @@ def nurAlter : Zeile → Bool
   | .ungeboren | .kindergartenpflicht | .schulbeginn | .grundwehrdienstEnde | .behandlung | .schutz207b | .wehrpflicht | .schulpflichtEnde | .ausbildungspflichtEnde
   | .alkohol | .waehlenEU | .waehlenLandtag | .gemeindeWaehlen | .gemeindeWaehlbar | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
   | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte
-  | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radKindersitz | .tretrollerAllein | .radfahrausweis | .pflegeSpital | .radAllein | .rollschuheAllein | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat => false
+  | .polizeiHeimbringen | .fingerabdruckLoeschungKind | .fingerabdruckLoeschungAlter | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radKindersitz | .tretrollerAllein | .radfahrausweis | .pflegeSpital | .radAllein | .rollschuheAllein | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat => false
   | _ => true
 
 /-- Ein Kind im Alter `n` in Ausbildung, ohne Hochschule. -/
@@ -844,7 +853,7 @@ def alleZeilen : List Zeile :=
    .fingerabdruck, .radAllein, .rollschuheAllein, .feuerwerkF1, .pflegeKind, .radhelm, .fuhrwerkHof, .reitenHof, .leichteArbeit, .eigenesGeld, .dienstvertrag,
    .notarTestament, .religionSelbst, .behandlung, .deliktsfaehig, .strafmuendig, .verwaltungsstraf, .passSelbst,
    .onlineEinwilligung, .aufenthaltstitelAusfolgung, .deutschVorZuzug,
-   .schutzUnmuendige, .alleinflugSegel, .verfahrenSelbst, .mindestsicherungTirol, .abstammungAuskunft, .idAustria, .piercing, .kindersitz,
+   .polizeiHeimbringen, .fingerabdruckLoeschungKind, .schutzUnmuendige, .alleinflugSegel, .verfahrenSelbst, .mindestsicherungTirol, .abstammungAuskunft, .idAustria, .piercing, .kindersitz,
    .staatsbuergerschaft, .ebikeHelm, .moped, .jugendlich, .schulpflichtEnde, .paragleiter, .feuerwehr,
    .integrationskurs, .schilehrerKaernten, .waehlenNR, .waehlenEU, .waehlenLandtag, .gemeindeWaehlen, .motorradA1, .traktor,
    .vergehenPrivileg, .schutz207b, .alkohol, .segelschein, .fernpilot, .jagdkarte, .tattoo, .schoenheit, .feuerwerkF2,
@@ -859,7 +868,7 @@ def alleZeilen : List Zeile :=
    .arbeitslosUnter25, .geschworene, .sterilisation, .mitversicherungEnde, .waisenpensionEnde, .mediator, .verjaehrung,
    .studienbeihilfe, .bundespraesident, .zivildienstEnde, .grundwehrdienstEnde, .schulbeihilfe, .jungfamilieTirol, .arbeitslos39,
    .ivfFrau, .eizellenDritter, .wehrpflichtEnde, .arbeitslos52, .ivfPartner, .schwerarbeit, .regelpensionFrauen, .abfertigungSelbstkuendigung,
-   .korridor, .regelpensionMaenner, .geschworeneEnde, .beamteRuhestand]
+   .korridor, .regelpensionMaenner, .geschworeneEnde, .beamteRuhestand, .fingerabdruckLoeschungAlter]
 
 /-- Jede Zeile steht in `alleZeilen`, und zwar genau einmal. -/
 theorem alleZeilen_vollstaendig (z : Zeile) : z ∈ alleZeilen := by cases z <;> decide
@@ -895,7 +904,7 @@ def zeilenIn (a : Abschnitt) : List Zeile := alleZeilen.filter fun z => abschnit
 theorem anzahl_bis13 : (zeilenIn .bis13).length = 24 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_mit14 : (zeilenIn .mit14).length = 22 := by decide +kernel
+theorem anzahl_mit14 : (zeilenIn .mit14).length = 24 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
 theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 40 := by decide +kernel
@@ -907,7 +916,7 @@ theorem anzahl_mit18 : (zeilenIn .mit18).length = 37 := by decide +kernel
 theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 24 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_ab30 : (zeilenIn .ab30).length = 19 := by decide +kernel
+theorem anzahl_ab30 : (zeilenIn .ab30).length = 20 := by decide +kernel
 
 /-- Die Abschnitte hintereinander sind genau die Tabelle: Jede Grenze steht in genau einem Abschnitt, keine fehlt, und die
 Reihenfolge bleibt. -/
@@ -928,7 +937,7 @@ inductive Thema
 /-- Das Thema jeder Zeile (jede Zeile ist einzeln zugeordnet). -/
 def thema : Zeile → Thema
   | .ungeboren | .genehmigtesGeschaeft | .religionAnhoeren | .religionNichtGegenWillen | .eigenesGeld |
-    .notarTestament | .religionSelbst | .deliktsfaehig | .strafmuendig | .verwaltungsstraf | .schutzUnmuendige |
+    .notarTestament | .religionSelbst | .deliktsfaehig | .strafmuendig | .verwaltungsstraf | .polizeiHeimbringen | .fingerabdruckLoeschungKind | .fingerabdruckLoeschungAlter | .schutzUnmuendige |
     .verfahrenSelbst | .abstammungAuskunft | .vergehenPrivileg | .schutz207b | .volljaehrig | .eigenhaendigTestament |
     .ehe | .bestattung | .jungerErwachsenerEnde | .jugendhilfeEnde | .adoption | .verjaehrung | .onlineEinwilligung => .familieRecht
   | .kindergartenpflicht | .schulbeginn | .schulpflichtEnde | .integrationskurs | .lehrvertrag |
@@ -995,6 +1004,21 @@ theorem leichteArbeit_zustimmung :
       ⟨13, false, true, 1, 5, false, Grundlagen.Uhrzeit.um 15 0, false⟩ = false ∧
     KJBG.Altersgrenzen.Beschaeftigung.zulaessig
       ⟨13, false, true, 1, 5, false, Grundlagen.Uhrzeit.um 15 0, true⟩ = true := by decide
+
+/-- § 73 Abs 1 Z 2 SPG: Sind Fingerabdrücke oder Fotos eines Verdächtigen seit mindestens drei Jahren gespeichert, sind sie genau dann als Daten eines Kindes zu löschen, wenn die Abnahme nicht nach dem 14. Geburtstag war. -/
+theorem fingerabdruckLoeschungKind_bis (d : SPG.ErkennungsdienstLoeschung.Daten) (tag : Datum) (hd : d.dna = false) (h3 : Datum.le (Datum.plusJahre d.zuletzt 3) tag = true) :
+    d.vomKind tag = ja ↔ Datum.vollendetNachAblauf d.geboren d.zuletzt (alter .fingerabdruckLoeschungKind) = false := by
+  simp only [SPG.ErkennungsdienstLoeschung.Daten.vomKind, hd, h3, alter]
+  cases Datum.vollendetNachAblauf d.geboren d.zuletzt 14 <;> decide
+
+/-- § 73 Abs 1 Z 1 SPG: Liegt die letzte Abnahme fünf Jahre zurück, sind die Daten eines Lebenden genau ab dem 80. Geburtstag wegen des Alters zu löschen. -/
+theorem fingerabdruckLoeschungAlter_ab (d : SPG.ErkennungsdienstLoeschung.Daten) (tag : Datum) (hg : d.gestorben = none) (h5 : Datum.le (Datum.plusJahre d.zuletzt 5) tag = true) :
+    d.alterOderTod tag = Datum.vollendetAmAnfang d.geboren tag (alter .fingerabdruckLoeschungAlter) := by
+  simp [SPG.ErkennungsdienstLoeschung.Daten.alterOderTod, hg, h5, alter]
+
+/-- § 45 Abs 2 Z 2 SPG: Ein Kind, das um 2 Uhr früh ohne Aufsicht an einem öffentlichen Ort ist und dort gefährlichen Angriffen besonders ausgesetzt wäre, muss die Polizei genau unter 14 heimbringen. -/
+theorem polizeiHeimbringen_bis (n : Nat) : SPG.Festnahme.nachtsHeimbringen n 120 true true ja = ja ↔ n < alter .polizeiHeimbringen := by
+  by_cases h : n < 14 <;> simp [SPG.Festnahme.nachtsHeimbringen, SPG.Festnahme.unmuendig, alter, und, ofBool, h]
 
 /-- § 207 StGB: Auch sonstige geschlechtliche Handlungen an Unmündigen erfasst das Strafrecht genau bis 14. -/
 theorem schutzUnmuendige207_ab (n : Nat) :

@@ -1,0 +1,31 @@
+digraph "Fristlos entlassen oder ausgetreten:\nWas steht Ihnen zu,\nbis wann klagen Sie?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Fristlos entlassen oder ausgetreten:\nWas steht Ihnen zu,\nbis wann klagen Sie?"; labelloc=t; fontname="Helvetica";
+  "wer" [label="Hat Ihr Dienstgeber Sie\nfristlos entlassen?\n(Sonst: Sie sind selbst\nfristlos ausgetreten)", URL="docs/AustrianLawLean/AngG/Aufloesung19.html#AustrianLawLean.AngG.Aufloesung19.dienstgeberErsatz", tooltip="Hat Ihr Dienstgeber Sie fristlos entlassen? (Sonst: Sie sind selbst fristlos ausgetreten)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12092397/NOR12092397.html", fillcolor="#dbe9f7"];
+  "grund27" [label="Gab es einen wichtigen Grund, und\nhat der Dienstgeber ohne Zögern\nentlassen, als er davon erfuhr?", URL="docs/AustrianLawLean/AngG/Aufloesung19.html#AustrianLawLean.AngG.Aufloesung19.kuendigungsentschaedigung", tooltip="Gab es einen wichtigen Grund, und hat der Dienstgeber ohne Zögern entlassen, als er davon erfuhr?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12092396/NOR12092396.html", fillcolor="#f2f2f2"];
+  "schuld28" [label="Haben Sie die Entlassung\nselbst verschuldet?", URL="docs/AustrianLawLean/AngG/Aufloesung19.html#AustrianLawLean.AngG.Aufloesung19.dienstgeberErsatz", tooltip="Haben Sie die Entlassung selbst verschuldet?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12092397/NOR12092397.html", fillcolor="#f2f2f2"];
+  "mit32e" [label="Haben Sie die Entlassung mit ausgelöst,\nund zwar durch etwas Zusätzliches\nneben dem genannten Grund?", URL="docs/AustrianLawLean/AngG/Aufloesung19.html#AustrianLawLean.AngG.Aufloesung19.richterErmessen", tooltip="Haben Sie die Entlassung mit ausgelöst, und zwar durch etwas Zusätzliches neben dem genannten Grund?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12092401/NOR12092401.html", fillcolor="#f2f2f2"];
+  "grund26" [label="Gab es für Ihren Austritt\neinen wichtigen Grund?", URL="docs/AustrianLawLean/AngG/Aufloesung19.html#AustrianLawLean.AngG.Aufloesung19.dienstgeberErsatz", tooltip="Gab es für Ihren Austritt einen wichtigen Grund?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12092395/NOR12092395.html", fillcolor="#f2f2f2"];
+  "dg29" [label="Ist der Dienstgeber an\nIhrem Austritt schuld?", URL="docs/AustrianLawLean/AngG/Aufloesung19.html#AustrianLawLean.AngG.Aufloesung19.kuendigungsentschaedigung", tooltip="Ist der Dienstgeber an Ihrem Austritt schuld?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12092398/NOR12092398.html", fillcolor="#f2f2f2"];
+  "mit32a" [label="War Ihr eigenes Verhalten so schwer,\ndass es auch eine Trennung\ngerechtfertigt hätte?", URL="docs/AustrianLawLean/AngG/Aufloesung19.html#AustrianLawLean.AngG.Aufloesung19.richterErmessen", tooltip="War Ihr eigenes Verhalten so schwer, dass es auch eine Trennung gerechtfertigt hätte?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12092401/NOR12092401.html", fillcolor="#f2f2f2"];
+  "entschaedigung" [label="Kündigungsentschädigung bis zum\nordentlichen Ende, erste 3 Monate\nohne Abzug. Klage binnen 6 Monaten.\nEntlassung bekämpfen: nur 2 Wochen\n(siehe unter dem Bild)", URL="docs/AustrianLawLean/AngG/Aufloesung19.html#AustrianLawLean.AngG.Aufloesung19.kuendigungsentschaedigung", tooltip="Kündigungsentschädigung bis zum ordentlichen Ende, erste 3 Monate ohne Abzug. Klage binnen 6 Monaten. Entlassung bekämpfen: nur 2 Wochen (siehe unter dem Bild)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12092398/NOR12092398.html", fillcolor="#c7e9c0", peripheries=2];
+  "ermessen" [label="Der Richter entscheidet,\nob und wie viel.\nKlage binnen 6 Monaten.\nEntlassung bekämpfen: nur 2 Wochen\n(siehe unter dem Bild)", URL="docs/AustrianLawLean/AngG/Aufloesung19.html#AustrianLawLean.AngG.Aufloesung19.richterErmessen", tooltip="Der Richter entscheidet, ob und wie viel. Klage binnen 6 Monaten. Entlassung bekämpfen: nur 2 Wochen (siehe unter dem Bild)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12092401/NOR12092401.html", fillcolor="#d0d0d0", peripheries=2];
+  "dgErsatz" [label="Sie haften für den Schaden.\nNoch nicht fälliges Entgelt nur,\nsoweit die Arbeit ihm nicht\n(großteils) wertlos wurde.", URL="docs/AustrianLawLean/AngG/Aufloesung19.html#AustrianLawLean.AngG.Aufloesung19.dienstgeberErsatz", tooltip="Sie haften für den Schaden. Noch nicht fälliges Entgelt nur, soweit die Arbeit ihm nicht (großteils) wertlos wurde.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12092397/NOR12092397.html", fillcolor="#f4b6b6", peripheries=2];
+  "keine" [label="Keine Entschädigung.", URL="docs/AustrianLawLean/AngG/Aufloesung19.html#AustrianLawLean.AngG.Aufloesung19.kuendigungsentschaedigung", tooltip="Keine Entschädigung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12092398/NOR12092398.html", fillcolor="#d0d0d0", peripheries=2];
+  "wer" -> "grund27" [label="ja"];
+  "wer" -> "grund26" [label="nein"];
+  "grund27" -> "schuld28" [label="ja"];
+  "grund27" -> "mit32e" [label="nein"];
+  "schuld28" -> "dgErsatz" [label="ja"];
+  "schuld28" -> "keine" [label="nein"];
+  "mit32e" -> "ermessen" [label="ja"];
+  "mit32e" -> "entschaedigung" [label="nein"];
+  "grund26" -> "dg29" [label="ja"];
+  "grund26" -> "dgErsatz" [label="nein"];
+  "dg29" -> "mit32a" [label="ja"];
+  "dg29" -> "keine" [label="nein"];
+  "mit32a" -> "ermessen" [label="ja"];
+  "mit32a" -> "entschaedigung" [label="nein"];
+}
