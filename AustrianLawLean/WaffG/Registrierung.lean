@@ -90,8 +90,8 @@ Abfragen: `ris.py judikatur "WaffG §33" --gericht Vwgh --text` (zwei Treffer) u
 zählt nicht mit; „nach Ablauf“ heißt, dass die Überlassung ab dem Tag nach dem 28. Tag zulässig ist.
 Ob die Fristregeln des AVG hier gelten, ist nicht entschieden. (2) „Verdoppelt“ in § 16 Abs 1 Satz 2
 heißt: mindestens das Doppelte der zuletzt gemeldeten Anzahl. (3) Ob eine „entsprechende Bewilligung
-zum Besitz“ (§ 33 Abs 5 Z 2) vorliegt, ist ein Parameter; für Kategorie C genügt nach § 11 Abs 1
-regelmäßig die Volljährigkeit (nicht modelliert). (4) „Geeignet“ in § 31 Abs 2 (Munition für die
+zum Besitz“ (§ 33 Abs 5 Z 2) vorliegt, ist ein Parameter; welches Papier für Kategorie C seit
+28. April 2026 genügt (§ 34 Abs 1), rechnet `WaffG.GewehreKategorieC`. (4) „Geeignet“ in § 31 Abs 2 (Munition für die
 entsprechende Schusswaffe) wird als technische Passung gelesen (Tatsache, `munitionGeeignet : Bool`), nicht als Wertung; eine
 einschlägige Rechtsprechung des VwGH dazu gibt es nach der Abfrage oben nicht. Alle vier Felder von `MunitionErwerber` sind
 Pflichtfelder ohne Voreinstellung (Paket H1, Entscheidung 13. 12. 2026, #848), damit »nicht angegeben« nicht wie »nicht geeignet«
