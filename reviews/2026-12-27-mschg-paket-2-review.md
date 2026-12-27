@@ -183,3 +183,7 @@ Danach Grenzfälle ergänzt und `teilzeitAnkuendigung`, `nachBekanntgabe` und `k
 * Vertauschte Argumente von `Wertung.und`, von `&&` und der Schalter in `Karenzfall.hoechstEnde`, die alle 24 ergeben.
 
 `vorEndeStichtage` und `massgeblicherTag` haben keinen gültigen Mutanten; beide sind durch Beispiele gebunden.
+
+## Gate
+
+Volles Gate am 27. Dezember 2026 auf `5d33bebcc`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
