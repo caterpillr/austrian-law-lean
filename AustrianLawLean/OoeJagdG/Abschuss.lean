@@ -1,0 +1,194 @@
+import AustrianLawLean.Grundlagen.Fristende
+
+/-!
+# Oö. Jagdgesetz 2024: Abschussplan, Meldepflicht und Strafen (§§ 45, 46, 89)
+
+Fassung: RIS, Landesrecht Oberösterreich, Oö. Jagdgesetz 2024, Gesetzesnummer 20001285, abgefragt am 27. Dezember 2026:
+§ 45 (`LOO40024769`), § 46 (`LOO40024770`), § 89 (`LOO40024813`), § 90 (`LOO40024814`).
+
+Zitate:
+* **§ 45 Abs 1:** „Der Abschuss von Schalenwild (mit Ausnahme des Schwarzwildes) ist nur auf Grund und im Rahmen eines Abschussplans
+  zulässig. Die Abschussplanzahlen gelten als Mindestabschuss“
+* **§ 45 Abs 2:** „dass ein Hirsch der Klasse I bzw. II erst dann entnommen werden darf, wenn innerhalb der letzten drei Jahre drei Stück
+  Kahlwild bzw. Schmalspießer, davon mindestens ein Alttier, entnommen wurden. Wird kein Alttier erlegt, muss ein weiteres Stück Kahlwild
+  bzw. Schmalspießer erlegt werden.“
+* **§ 45 Abs 3:** „hat den Abschussplan längstens bis zum 15. April jeden Jahres bei der Bezirksverwaltungsbehörde anzuzeigen.“
+* **§ 45 Abs 3:** „Erfolgt die Festsetzung nicht binnen acht Wochen ab Ablauf der Frist, gilt der Abschussplan des vorangegangenen
+  Jagdjahres.“
+* **§ 45 Abs 4:** „Erfolgt die Festsetzung nicht binnen acht Wochen ab Einlangen bei der Bezirksverwaltungsbehörde, gilt der angezeigte
+  Abschussplan.“
+* **§ 46 Abs 1:** „innerhalb von zwei Wochen nach dessen Abschuss bzw. Auffinden der Bezirksverwaltungsbehörde zu melden. Hinsichtlich der
+  sonstigen Wildarten ist der Abschuss und das Auffinden von toten Stücken jeweils am 15. des Folgemonats der Bezirksverwaltungsbehörde zu
+  melden.“
+* **§ 89 Abs 1 Z 12:** „der Anzeigepflicht gemäß § 45 Abs. 3 oder der Meldepflicht gemäß § 46 Abs. 1 nicht oder nicht rechtzeitig
+  nachkommt,“
+* **§ 89 Abs 2 Z 10:** „den Bestimmungen über den Abschussplan (§§ 45 und 46) bzw. einer auf Grund des § 45 Abs. 7 erlassenen Verordnung“
+* **§ 90 Abs 14:** „Abschusspläne, die zum Zeitpunkt des Inkrafttretens dieses Landesgesetzes aufrecht sind, gelten bis zu deren Ablauf
+  weiter.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abgefragt am 27. Dezember 2026 (VwGH, Rechtssätze, ‚JagdG OÖ 1964 §50‘, die Vorgängerbestimmung): 5 Treffer zur Anhörung der
+Sachverständigen und zur Parteistellung; keiner zu den hier gerechneten Fristen und Zahlen. Zum Gesetz von 2024: ‚JagdG OÖ 2024‘ 11 Treffer (10 gelesen: §§ 9, 43, 84),
+‚§ 45‘ ein Treffer (Ra 2025/03/0022, Berner Konvention beim Rotwild); keiner entscheidet eine hier gerechnete Frist oder Zahl.
+
+## Befunde
+
+* **Hirschfreigabe ohne Alttier (`vier_stueck_reichen_ohne_alttier`):** Drei Stück Kahlwild oder Schmalspießer mit einem Alttier
+  genügen; ohne Alttier braucht es vier.
+* **Zwei Strafrahmen für die Fristen:** Die versäumte Anzeige (§ 45 Abs 3) oder Meldung (§ 46 Abs 1) steht in § 89 Abs 1 Z 12 (bis
+  10 000 Euro) und fällt zugleich unter den Wortlaut des Abs 2 Z 10 (bis 20 000 Euro). Das Modell wendet die besondere Z 12 an
+  (**Lesart**).
+
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* Ob die Meldefrist des § 46 Abs 1 und die Anzeigefrist des § 45 Abs 3 an freien Tagen verschoben werden (beide Enden, dazwischen
+  `offen`).
+
+## Geltungsbeginn
+
+Das Gesetz gilt seit 1. April 2024 (§ 91 Abs 1); für frühere Tage geben die Funktionen `none`. Pläne, die an diesem Tag aufrecht
+waren, gelten bis zum Ablauf weiter (§ 90 Abs 14, nicht gerechnet).
+
+## Nicht modelliert
+
+* § 45 Abs 3 Satz 2 (verspätete Begehung wegen Witterung) wird nur als `spaetestens1Juni` geführt; Abs 4 Satz 1 (Bedenken),
+  Abs 5 (mehrere Bezirke), Abs 6 (Änderungen), Abs 7 (Verordnung), § 46 Abs 2 bis 8 (Verantwortung, Zwangsabschuss durch Dritte,
+  Trophäen), § 44 (Abschusssperre).
+* Die Form der Meldung: seit dem Jagdjahr 2025/2026 nur über die Jagddatenbank (§ 90 Abs 15).
+* Verschulden, Strafbemessung, Verfall, Verjährung.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 45, 46, 89 Oö. Jagdgesetz 2024: Abschussplan bis 15. April, Fiktion nach acht Wochen, Meldung binnen zwei Wochen, Hirschfreigabe | `vier_stueck_reichen_ohne_alttier`
+
+namespace AustrianLawLean.OoeJagdG.Abschuss
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+
+/-- Inkrafttreten (§ 91 Abs 1). -/
+def geltungAb : Datum := ⟨2024, 4, 1⟩
+
+/-- § 45 Abs 1: Braucht der Abschuss einen Abschussplan? Schalenwild außer Schwarzwild. -/
+def planNoetig (schalenwild schwarzwild : Bool) : Bool := schalenwild && !schwarzwild
+
+/-- § 45 Abs 2: Darf in einem Wechselwild- oder Außenbereich ein Hirsch der Klasse I oder II ohne Plan entnommen werden? `stueck`
+    sind Kahlwild und Schmalspießer der letzten drei Jahre, `alttiere` die darin enthaltenen Alttiere. -/
+def hirschFrei (stueck alttiere : Nat) : Bool :=
+  (decide (3 ≤ stueck) && decide (1 ≤ alttiere)) || decide (4 ≤ stueck)
+
+/-- § 45 Abs 3 Satz 1: Anzeige bis 15. April. -/
+def anzeigeRechtzeitig (jahr : Nat) (tag : Datum) : Option Wertung :=
+  if Datum.le geltungAb tag then some (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 4, 15⟩ tag) else none
+
+/-- § 45 Abs 3 Satz 2: Bei verspäteter Begehung längstens bis 1. Juni. -/
+def spaetestens1Juni (jahr : Nat) (tag : Datum) : Option Wertung :=
+  if Datum.le geltungAb tag then some (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 6, 1⟩ tag) else none
+
+/-- Ausgang der Acht-Wochen-Regeln. -/
+inductive Geltung where
+  /-- Der Plan der Behörde. -/
+  | behoerde
+  /-- § 45 Abs 3 Satz 4: der Plan des Vorjahres. -/
+  | vorjahr
+  /-- § 45 Abs 4 Satz 3: der angezeigte Plan. -/
+  | angezeigt
+  /-- Die acht Wochen laufen noch. -/
+  | nochOffen
+  deriving DecidableEq, Repr
+
+/-- Tage einer Acht-Wochen-Frist. -/
+def achtWochen : Nat := 56
+
+/-- § 45 Abs 3 Satz 3 und 4 und Abs 4 Satz 3: Die Frist läuft `beginn` (Ablauf der Anzeigefrist bzw. Einlangen), die Behörde hat
+    acht Wochen. `festsetzung` ist der Tag des Bescheids (`none`: keiner), `sonst` die Fiktion (`vorjahr` oder `angezeigt`). Das
+    Ende der Behördenfrist wird nicht verschoben (**Lesart**: kein Handeln der Partei), ein Bescheid am 57. Tag kommt zu spät. -/
+def planGeltung (beginn heute : Datum) (festsetzung : Option Datum) (sonst : Geltung) : Option Geltung :=
+  if !Datum.le geltungAb beginn then none
+  else
+    let ende := Datum.plusTage beginn achtWochen
+    match festsetzung with
+    | some f => some (if Datum.le f ende then .behoerde else sonst)
+    | none => some (if Datum.le heute ende then .nochOffen else sonst)
+
+/-- § 46 Abs 1: Meldefrist für Schalenwild (einschließlich Schwarzwild): zwei Wochen ab Abschuss oder Auffinden. -/
+def meldungSchalenwild (ereignis meldung : Datum) : Option Wertung :=
+  if Datum.le geltungAb ereignis then
+    some (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage ereignis 14) meldung)
+  else none
+
+/-- Der 15. des Folgemonats. -/
+def fuenfzehnterFolgemonat (d : Datum) : Datum :=
+  if d.monat = 12 then ⟨d.jahr + 1, 1, 15⟩ else ⟨d.jahr, d.monat + 1, 15⟩
+
+/-- § 46 Abs 1 Satz 2: Sonstige Wildarten bis zum 15. des Folgemonats. -/
+def meldungSonstige (ereignis meldung : Datum) : Option Wertung :=
+  if Datum.le geltungAb ereignis then
+    some (rechtzeitigMitOderOhneVerschiebung (fuenfzehnterFolgemonat ereignis) meldung)
+  else none
+
+/-- Verstöße im Sinn des § 89, soweit hier gerechnet. -/
+inductive Tat where
+  /-- Anzeige (§ 45 Abs 3) oder Meldung (§ 46 Abs 1) nicht oder verspätet (Abs 1 Z 12). -/
+  | fristversaeumnis
+  /-- Sonst gegen §§ 45, 46 (Abs 2 Z 10). -/
+  | planverstoss
+  deriving DecidableEq, Repr
+
+/-- § 89: Höchststrafe in Euro und Ersatzfreiheitsstrafe in Tagen (eine bzw. zwei Wochen). -/
+def strafrahmen : Tat → Nat × Nat
+  | .fristversaeumnis => (10000, 7)
+  | .planverstoss => (20000, 14)
+
+/-- § 45 Abs 2: Ohne Alttier genügen vier Stück, drei nicht. -/
+theorem vier_stueck_reichen_ohne_alttier :
+    hirschFrei 4 0 = true ∧ hirschFrei 3 0 = false ∧ hirschFrei 3 1 = true ∧ hirschFrei 2 2 = false := by
+  decide
+
+/-- § 45 Abs 2: Mehr erlegtes Kahlwild nimmt die Freigabe nie. -/
+theorem hirschFrei_monoton (s a s' a' : Nat) (hs : s ≤ s') (ha : a ≤ a') (h : hirschFrei s a = true) : hirschFrei s' a' = true := by
+  simp only [hirschFrei, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h ⊢
+  omega
+
+/-- § 45 Abs 3 und 4: Ein Bescheid ist nur innerhalb der acht Wochen wirksam. -/
+theorem spaeter_bescheid_weicht_der_fiktion (b h f : Datum) (s : Geltung) (hb : Datum.le geltungAb b = true)
+    (hf : Datum.le f (Datum.plusTage b achtWochen) = false) : planGeltung b h (some f) s = some s := by
+  simp [planGeltung, hb, hf]
+
+/-- Fristen an der Grenze: 15. April 2028 ist ein Samstag. -/
+example :
+    anzeigeRechtzeitig 2028 ⟨2028, 4, 15⟩ = some .ja ∧ anzeigeRechtzeitig 2028 ⟨2028, 4, 18⟩ = some .offen ∧
+    anzeigeRechtzeitig 2028 ⟨2028, 4, 19⟩ = some .nein ∧ anzeigeRechtzeitig 2024 ⟨2024, 3, 31⟩ = none ∧
+    spaetestens1Juni 2027 ⟨2027, 6, 1⟩ = some .ja ∧ spaetestens1Juni 2027 ⟨2027, 6, 2⟩ = some .nein := by
+  decide +kernel
+
+/-- Acht Wochen ab 15. April 2027 enden am 10. Juni 2027. -/
+example :
+    Datum.plusTage ⟨2027, 4, 15⟩ achtWochen = ⟨2027, 6, 10⟩ ∧
+    planGeltung ⟨2027, 4, 15⟩ ⟨2027, 6, 10⟩ none .vorjahr = some .nochOffen ∧
+    planGeltung ⟨2027, 4, 15⟩ ⟨2027, 6, 11⟩ none .vorjahr = some .vorjahr ∧
+    planGeltung ⟨2027, 4, 15⟩ ⟨2027, 7, 1⟩ (some ⟨2027, 6, 10⟩) .angezeigt = some .behoerde ∧
+    planGeltung ⟨2027, 4, 15⟩ ⟨2027, 7, 1⟩ (some ⟨2027, 6, 11⟩) .angezeigt = some .angezeigt ∧
+    planGeltung ⟨2024, 3, 1⟩ ⟨2024, 7, 1⟩ none .vorjahr = none := by
+  decide +kernel
+
+/-- Meldefristen. -/
+example :
+    meldungSchalenwild ⟨2027, 10, 1⟩ ⟨2027, 10, 15⟩ = some .ja ∧
+    meldungSchalenwild ⟨2027, 10, 1⟩ ⟨2027, 10, 16⟩ = some .nein ∧
+    meldungSchalenwild ⟨2027, 10, 2⟩ ⟨2027, 10, 18⟩ = some .offen ∧
+    fuenfzehnterFolgemonat ⟨2027, 12, 3⟩ = ⟨2028, 1, 15⟩ ∧ fuenfzehnterFolgemonat ⟨2027, 3, 31⟩ = ⟨2027, 4, 15⟩ ∧
+    meldungSonstige ⟨2027, 3, 31⟩ ⟨2027, 4, 15⟩ = some .ja ∧ meldungSonstige ⟨2027, 3, 31⟩ ⟨2027, 4, 16⟩ = some .nein ∧
+    meldungSonstige ⟨2024, 3, 31⟩ ⟨2024, 4, 16⟩ = none ∧
+    strafrahmen .fristversaeumnis = (10000, 7) ∧ strafrahmen .planverstoss = (20000, 14) ∧
+    planNoetig true false = true ∧ planNoetig true true = false ∧ planNoetig false false = false := by
+  decide +kernel
+
+end AustrianLawLean.OoeJagdG.Abschuss

@@ -1,0 +1,291 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# NÖ Jagdgesetz 1974: Verbote sachlicher Art (§ 95, Strafen § 135)
+
+Fassung: RIS, Landesrecht Niederösterreich, NÖ Jagdgesetz 1974, Gesetzesnummer 20000559, abgefragt am 27. Dezember 2026:
+§ 95 (`LNO40085812`), § 135 (`LNO40085859`).
+
+Zitate:
+* **§ 95 Abs 1 Z 1:** „ferner die Verwendung von halbautomatischen Waffen, deren Magazin mehr als zwei Patronen aufnehmen kann, sowie von
+  automatischen Waffen;“
+* **§ 95 Abs 1 Z 2:** „Schalenwild, Murmeltiere und Trapphahnen mit Schrot, Posten und gehacktem Blei sowie mit Randfeuerpatronen und mit
+  Zentralfeuerpatronen, deren Hülsen kürzer als 40 mm sind oder deren Kaliberdurchmesser unter 5,5 mm liegt, zu beschießen; ausgenommen von
+  diesem Verbot ist die Abgabe von Fangschüssen auf Schalenwild mit Schrot“
+* **§ 95 Abs 1 Z 3:** „die Ausübung der Jagd zur Nachtzeit, das ist die Zeit von 60 Minuten nach Sonnenuntergang bis 60 Minuten vor
+  Sonnenaufgang; ausgenommen von diesem Verbot ist die Ausübung der Jagd auf Schwarzwild, Raubwild und Raubzeug, den Auer- und Birkhahn,
+  Wildgänse, Wildenten und Schnepfen;“
+* **§ 95 Abs 1 Z 4:** „Dieses Verbot gilt nicht im festgestellten Seuchenfall bei Schwarzwild“
+* **§ 95 Abs 1 Z 5:** „in der Zeit vom 1. Februar bis 30. September Brackierjagden durchzuführen;“
+* **§ 95 Abs 1 Z 6:** „Treibjagden im Sinne dieses Gesetzes sind Jagden, an denen mindestens zehn Personen teilnehmen“
+* **§ 95 Abs 1 Z 7:** „in der Zeit der Wildfütterung (§ 87 Abs. 3) Schalenwild mit Ausnahme von Schwarzwild im Umkreis von 200 m an
+  Futterstellen zu beschießen;“
+* **§ 95 Abs 2:** „sofern für Schalenwild die Geschoßenergie (E0) mindestens 250 Joule, der Kaliberdurchmesser bei Faustfeuerwaffen
+  mindestens 8,5 mm betragen.“
+* **§ 95 Abs 4:** „mindestens in den letzten drei Jahren durchgehend im Besitz einer solchen Jagdkarte waren“
+* **§ 135 Abs 2a:** „sind mit einer Geldstrafe von mindestens € 2.000“ und „bis zu € 20.000“, „im Falle der Uneinbringlichkeit mit
+  Freiheitsstrafe bis zu 6 Wochen zu bestrafen.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+VwGH 17. 12. 2004, 2002/03/0113 (ECLI:AT:VWGH:2004:2002030113.X01): »Auch eine nach § 95 Abs. 1 Z 3 legcit nicht ausdrücklich
+verbotene Schussabgabe kann infolge des Gebotes des § 2 Abs. 2 legcit, die Jagd in einer allgemein als weidgerecht anerkannten Weise
+auszuüben, unzulässig sein« (zur damaligen Nachtzeit von 90 Minuten). Die Funktionen sagen daher nur, ob ein Verbot des § 95 greift;
+`false` oder `nein` heißt nicht, dass die Schussabgabe erlaubt ist.
+
+Abgefragt am 27. Dezember 2026 (VwGH, Rechtssätze, ‚JagdG NÖ 1974 §95‘): 5 Treffer, keiner zu den Grenzwerten.
+
+## Befunde
+
+* **Nachtzeit (`nachtverbot_grenze`):** Seit der geltenden Fassung beginnt die Nacht 60 Minuten nach Sonnenuntergang; die
+  Entscheidung 2002/03/0113 zitiert noch 90 Minuten.
+* **Am Grenzzeitpunkt** („von … bis“) lässt der Wortlaut offen, ob die 60. Minute schon zur Nacht gehört; dort `offen`.
+
+## Geltungsbeginn
+
+Gerechnet wird die seit 3. Februar 2026 geltende Fassung; für frühere Tage `none`.
+
+## Nicht modelliert
+
+* § 95 Abs 1 Z 1 (welche Waffen ‚nicht bestimmt‘ oder ‚unzureichend‘ sind), Z 4 (Geräteliste der Verordnung), Z 8 und 9 (Lockmittel,
+  Fangmittel), § 95 Abs 3 (Verordnungen über Mindestenergie, Narkosewaffen).
+* Die weiteren Tatbestände des § 135, Verjährung und Verschulden.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 95 und 135 NÖ Jagdgesetz 1974: Nachtjagd, Schrot auf Schalenwild, Treibjagd, Fütterung 200 m, Nachtzielhilfen | `nachtverbot_grenze`, `nachtzielhilfe_braucht_zustimmung`
+
+namespace AustrianLawLean.NOeJagdG.Verbote
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- Tag, seit dem die verwendete Fassung des § 95 gilt. -/
+def geltungAb : Datum := ⟨2026, 2, 3⟩
+
+/-- Wildarten, soweit § 95 sie unterscheidet. -/
+inductive Wild where
+  | rehwild
+  /-- Anderes Schalenwild als Reh- und Schwarzwild. -/
+  | sonstSchalenwild
+  | schwarzwild
+  /-- Haarraubwild, ohne Arten nach Anhang V lit a der FFH-Richtlinie. -/
+  | haarraubwild
+  /-- Sonstiges Raubwild und Raubzeug. -/
+  | raubwildSonst
+  | auerBirkhahn
+  /-- Wildgänse, Wildenten, Schnepfen. -/
+  | gansEnteSchnepfe
+  | murmeltier
+  | trapphahn
+  | sonstiges
+  deriving DecidableEq, Repr
+
+/-- § 95 Abs 1 Z 3 letzter Halbsatz: Wildarten, für die das Nachtjagdverbot nicht gilt. -/
+def nachtAusgenommen : Wild → Bool
+  | .schwarzwild | .haarraubwild | .raubwildSonst | .auerBirkhahn | .gansEnteSchnepfe => true
+  | _ => false
+
+/-- Schalenwild. -/
+def schalenwild : Wild → Bool
+  | .rehwild | .sonstSchalenwild | .schwarzwild => true
+  | _ => false
+
+/-- Nachtzeit ‚von `g` Minuten nach Sonnenuntergang bis `g` Minuten vor Sonnenaufgang‘, für einen Zeitpunkt zwischen beiden;
+    `seitUntergang` und `bisAufgang` in vollen Minuten. Weniger als `g` auf einer Seite: nein; beide über `g`: ja; genau `g`:
+    offen. Auch für die Nachtzeiten anderer Jagdgesetze (Oberösterreich 60, Burgenland 90 Minuten). -/
+def nachtzeitAb (g seitUntergang bisAufgang : Nat) : Wertung :=
+  if decide (seitUntergang < g) || decide (bisAufgang < g) then .nein
+  else if decide (seitUntergang = g) || decide (bisAufgang = g) then .offen
+  else .ja
+
+/-- § 95 Abs 1 Z 3: Nachtzeit mit 60 Minuten. -/
+def nachtzeit (seitUntergang bisAufgang : Nat) : Wertung := nachtzeitAb 60 seitUntergang bisAufgang
+
+/-- § 95 Abs 1 Z 3: Greift das Nachtjagdverbot? -/
+def nachtverbot (w : Wild) (seitUntergang bisAufgang : Nat) : Wertung :=
+  if nachtAusgenommen w then .nein else nachtzeit seitUntergang bisAufgang
+
+/-- Munition einer Schussabgabe. -/
+structure Schuss where
+  /-- Schrot, Posten oder gehacktes Blei. -/
+  schrot : Bool
+  /-- Randfeuerpatrone. -/
+  randfeuer : Bool
+  /-- Hülsenlänge der Zentralfeuerpatrone in Zehntelmillimetern. -/
+  huelseZehntelMm : Nat
+  /-- Kaliberdurchmesser in Zehntelmillimetern. -/
+  kaliberZehntelMm : Nat
+  /-- Fangschuss. -/
+  fangschuss : Bool
+  /-- Schrotstärke in Zehntelmillimetern (nur bei Schrot). -/
+  schrotZehntelMm : Nat
+  /-- Die Bezirksverwaltungsbehörde hat das Erlegen mit Schrot für zulässig erklärt. -/
+  schrotBewilligt : Bool
+
+/-- § 95 Abs 1 Z 2 zweiter Teil: Die Behörde kann Schrot ab 4 mm für Rehwild und Nachwuchsstücke des Schwarzwildes zulassen. -/
+def schrotBewilligungGreift (w : Wild) (nachwuchs : Bool) (s : Schuss) : Bool :=
+  s.schrotBewilligt && decide (40 ≤ s.schrotZehntelMm) && (w == .rehwild || (w == .schwarzwild && nachwuchs))
+
+/-- § 95 Abs 1 Z 2: Greift das Munitionsverbot? -/
+def munitionVerbot (w : Wild) (nachwuchs : Bool) (s : Schuss) : Bool :=
+  if !(schalenwild w || w == .murmeltier || w == .trapphahn) then false
+  else if s.schrot then
+    !(s.fangschuss && schalenwild w) && !schrotBewilligungGreift w nachwuchs s
+  else s.randfeuer || decide (s.huelseZehntelMm < 400) || decide (s.kaliberZehntelMm < 55)
+
+/-- § 95 Abs 2: Fangschuss mit der Faustfeuerwaffe auf Schalenwild oder Haarraubwild ist von den Verboten ausgenommen; bei
+    Schalenwild nur mit mindestens 250 Joule (E0) und 8,5 mm Kaliber (**Lesart**: beide Grenzen gelten nur für Schalenwild). -/
+def faustfeuerFangschussAusgenommen (w : Wild) (e0Joule kaliberZehntelMm : Nat) : Bool :=
+  if schalenwild w then decide (250 ≤ e0Joule) && decide (85 ≤ kaliberZehntelMm)
+  else w == .haarraubwild
+
+/-- § 95 Abs 1 Z 1: Halbautomatische Waffe mit Magazin für mehr als zwei Patronen oder automatische Waffe. -/
+def waffeVerboten (halbautomatisch automatisch : Bool) (magazin : Nat) : Bool :=
+  automatisch || (halbautomatisch && decide (2 < magazin))
+
+/-- Wer mit künstlicher Nachtzielhilfe jagen will (§ 95 Abs 4). -/
+structure Schuetze where
+  /-- Gültige niederösterreichische Jagdkarte. -/
+  jagdkarte : Bool
+  /-- Vollendete Jahre durchgehenden Besitzes. -/
+  jahreDurchgehend : Nat
+  /-- Schulungskurs des NÖ Landesjagdverbandes besucht. -/
+  kurs : Bool
+  /-- Schriftliche Zustimmung des Jagdausübungsberechtigten bzw. Jagdleiters. -/
+  zustimmung : Bool
+
+/-- § 95 Abs 4: Darf diese Person künstliche Nachtzielhilfen nach Abs 1 Z 4 verwenden? -/
+def nachtzielhilfePerson (p : Schuetze) : Bool :=
+  p.jagdkarte && (decide (3 ≤ p.jahreDurchgehend) || p.kurs) && p.zustimmung
+
+/-- § 95 Abs 1 Z 4: Verwendung von Beleuchtung (`nachtzielhilfe := false`) oder Nachtzielhilfe während der Nachtzeit. Kein Verbot im
+    festgestellten Seuchenfall bei Schwarzwild; erlaubt bei Schwarzwild und Haarraubwild, Nachtzielhilfen dort nur nach Abs 4. -/
+def jagdhilfeVerboten (w : Wild) (seuchenfall nachtzielhilfe : Bool) (p : Schuetze) : Bool :=
+  if seuchenfall && w == .schwarzwild then false
+  else if w == .schwarzwild || w == .haarraubwild then nachtzielhilfe && !nachtzielhilfePerson p
+  else true
+
+/-- § 95 Abs 1 Z 6 letzter Satz: Treibjagd ab zehn Teilnehmern. -/
+def treibjagd (teilnehmer : Nat) : Bool := decide (10 ≤ teilnehmer)
+
+/-- § 95 Abs 1 Z 5: Brackierjagd vom 1. Februar bis 30. September verboten (Monat 2 bis 9). -/
+def brackierVerboten (monat : Nat) : Bool := decide (2 ≤ monat) && decide (monat ≤ 9)
+
+/-- § 95 Abs 1 Z 6 erster Anstrich: Treibjagd (außer auf Schwarzwild) vom 1. Februar bis 15. September verboten. -/
+def treibjagdSperrzeit (w : Wild) (monat tag : Nat) : Bool :=
+  w != .schwarzwild && (decide (2 ≤ monat ∧ monat ≤ 8) || decide (monat = 9 ∧ tag ≤ 15))
+
+/-- Eine Treibjagd (§ 95 Abs 1 Z 6). -/
+structure Treiben where
+  wild : Wild
+  monat : Nat
+  tag : Nat
+  /-- Alter des jüngsten Treibers in vollendeten Jahren. -/
+  juengsterTreiber : Nat
+  /-- Sonn- oder Feiertag während des vormittägigen Gottesdienstes, Störung nicht ausgeschlossen. -/
+  gottesdienstStoerung : Bool
+  /-- Wievielte Treibjagd auf der gleichen Fläche im Jagdjahr. -/
+  tagAufFlaeche : Nat
+  /-- Treibjagd mit Hunden in einem Wildgehege. -/
+  hundeImGehege : Bool
+
+/-- § 95 Abs 1 Z 6, für eine Treibjagd im Sinn des Gesetzes (`treibjagd`, Voraussetzung): Greift eines der Treibjagdverbote? Unmündig ist, wer das 14. Lebensjahr nicht vollendet hat (§ 21 Abs 2 ABGB). -/
+def treibenVerboten (t : Treiben) : Bool :=
+  treibjagdSperrzeit t.wild t.monat t.tag || decide (t.juengsterTreiber < 14) || t.gottesdienstStoerung ||
+    decide (8 < t.tagAufFlaeche) || t.hundeImGehege
+
+/-- § 95 Abs 1 Z 7: In der Fütterungszeit Schalenwild (außer Schwarzwild) im Umkreis von 200 m um Futterstellen. -/
+def fuetterungsVerbot (w : Wild) (fuetterungszeit : Bool) (meter : Nat) : Bool :=
+  fuetterungszeit && schalenwild w && w != .schwarzwild && decide (meter ≤ 200)
+
+/-- § 95 Abs 1 Z 10: Jagd aus Luftfahrzeugen, fahrenden Kraftfahrzeugen oder Booten mit mehr als 5 km/h Antriebsgeschwindigkeit. -/
+def fahrzeugVerbot (luftfahrzeug fahrendesKfz : Bool) (bootKmh : Nat) : Bool :=
+  luftfahrzeug || fahrendesKfz || decide (5 < bootKmh)
+
+/-- § 95 Abs 1 Z 11: Drohnen sind verboten, außer mit Zustimmung zur Jungwildrettung, Wildstands- oder Wildschadenserhebung. -/
+def drohneVerboten (zustimmung zweckRettungOderErhebung : Bool) : Bool := !(zustimmung && zweckRettungOderErhebung)
+
+/-- Verbote, für die § 135 Abs 2a eine Mindeststrafe vorsieht (Z 24a: Z 4 und Abs 4; Z 24c: Z 11); die übrigen haben nur eine
+    Höchststrafe (§ 135 Abs 2). -/
+def strafrahmenEuro (mitMindeststrafe : Bool) : Nat × Nat := (if mitMindeststrafe then 2000 else 0, 20000)
+
+/-- § 95 Abs 1 Z 3: bis zur 59. Minute nach Untergang keine Nacht, ab der 61. (und mehr als 60 vor Aufgang) Nacht, die 60.
+    Minute offen. -/
+theorem nachtverbot_grenze :
+    nachtverbot .rehwild 59 600 = .nein ∧ nachtverbot .rehwild 60 600 = .offen ∧ nachtverbot .rehwild 61 600 = .ja ∧
+    nachtverbot .rehwild 600 59 = .nein ∧ nachtverbot .rehwild 600 60 = .offen ∧ nachtverbot .schwarzwild 300 300 = .nein := by
+  decide
+
+/-- § 95 Abs 1 Z 3: Für die ausgenommenen Arten greift das Verbot zu keiner Zeit. -/
+theorem ausgenommene_ohne_nachtverbot (w : Wild) (h : nachtAusgenommen w = true) (a b : Nat) : nachtverbot w a b = .nein := by
+  simp [nachtverbot, h]
+
+/-- § 95 Abs 4: Ohne schriftliche Zustimmung keine Nachtzielhilfe. -/
+theorem nachtzielhilfe_braucht_zustimmung (p : Schuetze) (h : p.zustimmung = false) : nachtzielhilfePerson p = false := by
+  simp [nachtzielhilfePerson, h]
+
+/-- § 95 Abs 1 Z 4: Außer Schwarz- und Haarraubwild gibt es keine Ausnahme vom Verbot künstlicher Jagdhilfen in der Nacht. -/
+theorem jagdhilfe_auf_rehwild_immer_verboten (s n : Bool) (p : Schuetze) : jagdhilfeVerboten .rehwild s n p = true := by
+  simp [jagdhilfeVerboten]
+
+/-- Grenzfälle der Munition und Waffen. -/
+example :
+    munitionVerbot .rehwild false ⟨true, false, 0, 0, false, 40, false⟩ = true ∧
+    munitionVerbot .rehwild false ⟨true, false, 0, 0, true, 40, false⟩ = false ∧
+    munitionVerbot .rehwild false ⟨true, false, 0, 0, false, 40, true⟩ = false ∧
+    munitionVerbot .rehwild false ⟨true, false, 0, 0, false, 39, true⟩ = true ∧
+    munitionVerbot .schwarzwild true ⟨true, false, 0, 0, false, 40, true⟩ = false ∧
+    munitionVerbot .schwarzwild false ⟨true, false, 0, 0, false, 40, true⟩ = true ∧
+    munitionVerbot .murmeltier false ⟨true, false, 0, 0, true, 40, false⟩ = true ∧
+    munitionVerbot .rehwild false ⟨false, false, 400, 55, false, 0, false⟩ = false ∧
+    munitionVerbot .rehwild false ⟨false, false, 399, 55, false, 0, false⟩ = true ∧
+    munitionVerbot .rehwild false ⟨false, false, 400, 54, false, 0, false⟩ = true ∧
+    munitionVerbot .rehwild false ⟨false, true, 400, 55, false, 0, false⟩ = true ∧
+    munitionVerbot .sonstiges false ⟨true, true, 0, 0, false, 0, false⟩ = false ∧
+    faustfeuerFangschussAusgenommen .rehwild 250 85 = true ∧ faustfeuerFangschussAusgenommen .rehwild 249 85 = false ∧
+    faustfeuerFangschussAusgenommen .rehwild 250 84 = false ∧ faustfeuerFangschussAusgenommen .haarraubwild 100 60 = true ∧
+    faustfeuerFangschussAusgenommen .sonstiges 500 90 = false ∧
+    waffeVerboten true false 2 = false ∧ waffeVerboten true false 3 = true ∧ waffeVerboten false true 1 = true ∧
+    waffeVerboten false false 5 = false := by
+  decide
+
+/-- Jagdhilfen, Treibjagd, Fütterung, Fahrzeuge, Drohnen. -/
+example :
+    nachtzielhilfePerson ⟨true, 3, false, true⟩ = true ∧ nachtzielhilfePerson ⟨true, 2, false, true⟩ = false ∧
+    nachtzielhilfePerson ⟨true, 0, true, true⟩ = true ∧ nachtzielhilfePerson ⟨false, 5, true, true⟩ = false ∧
+    jagdhilfeVerboten .schwarzwild false true ⟨true, 2, false, true⟩ = true ∧
+    jagdhilfeVerboten .schwarzwild true true ⟨false, 0, false, false⟩ = false ∧
+    jagdhilfeVerboten .haarraubwild false false ⟨false, 0, false, false⟩ = false ∧
+    jagdhilfeVerboten .haarraubwild true true ⟨false, 0, false, false⟩ = true ∧
+    treibjagd 9 = false ∧ treibjagd 10 = true ∧
+    brackierVerboten 1 = false ∧ brackierVerboten 2 = true ∧ brackierVerboten 9 = true ∧ brackierVerboten 10 = false ∧
+    treibjagdSperrzeit .rehwild 9 15 = true ∧ treibjagdSperrzeit .rehwild 9 16 = false ∧
+    treibjagdSperrzeit .rehwild 1 31 = false ∧ treibjagdSperrzeit .rehwild 2 1 = true ∧
+    treibjagdSperrzeit .schwarzwild 5 1 = false ∧
+    treibenVerboten ⟨.rehwild, 10, 1, 14, false, 8, false⟩ = false ∧ treibenVerboten ⟨.rehwild, 10, 1, 13, false, 8, false⟩ = true ∧
+    treibenVerboten ⟨.rehwild, 10, 1, 14, false, 9, false⟩ = true ∧ treibenVerboten ⟨.rehwild, 10, 1, 14, true, 1, false⟩ = true ∧
+    treibenVerboten ⟨.rehwild, 10, 1, 14, false, 1, true⟩ = true ∧
+    fuetterungsVerbot .rehwild true 200 = true ∧ fuetterungsVerbot .rehwild true 201 = false ∧
+    fuetterungsVerbot .rehwild false 10 = false ∧ fuetterungsVerbot .schwarzwild true 10 = false ∧
+    fahrzeugVerbot false false 5 = false ∧ fahrzeugVerbot false false 6 = true ∧ fahrzeugVerbot true false 0 = true ∧
+    drohneVerboten true true = false ∧ drohneVerboten true false = true ∧ drohneVerboten false true = true ∧
+    strafrahmenEuro true = (2000, 20000) ∧ strafrahmenEuro false = (0, 20000) := by
+  decide
+
+/-- Ab wann gerechnet wird: § 95 in der Fassung seit 3. Februar 2026; frühere Tage sind nicht modelliert. -/
+def modelliert (tattag : Datum) : Bool := Datum.le geltungAb tattag
+
+/-- Die Nachtverbots-Antwort für einen Tattag. -/
+def nachtverbotAm (tattag : Datum) (w : Wild) (seitUntergang bisAufgang : Nat) : Option Wertung :=
+  if modelliert tattag then some (nachtverbot w seitUntergang bisAufgang) else none
+
+/-- Grenztag der Fassung. -/
+example : nachtverbotAm ⟨2026, 2, 3⟩ .rehwild 100 100 = some .ja ∧ nachtverbotAm ⟨2026, 2, 2⟩ .rehwild 100 100 = none := by
+  decide
+
+end AustrianLawLean.NOeJagdG.Verbote
