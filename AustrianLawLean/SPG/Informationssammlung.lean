@@ -21,7 +21,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 57 und 58 SPG.
 
 ## Befunde
 
-* **Eine Lücke bei Verfügungen des Pflegschaftsgerichts** (`spg_ekis_luecke`): § 57 Abs 1 Z 8a erlaubt den Eintrag, wenn ein Gericht zum Wohl eines Menschen verfügt hat (§ 259 Abs 4 ABGB). In der Liste der Sperrfristen des § 58 Abs 1 fehlt dieser Fall. Es bleibt die allgemeine Pflicht des § 63 zu löschen, was nicht mehr benötigt wird.
+* **Eine Lücke bei Verfügungen des Pflegschaftsgerichts** (`spg_ekis_luecke`): § 57 Abs 1 Z 8a erlaubt den Eintrag, wenn ein Gericht zum Wohl eines Menschen verfügt hat (§ 259 Abs 4 ABGB). In der Liste der Sperrfristen des § 58 Abs 1 fehlt dieser Fall. Die Erläuterungen zur Regierungsvorlage (1103 BlgNR XXVII. GP) sagen dazu nichts. Es bleibt die allgemeine Pflicht des § 63 zu löschen, was nicht mehr benötigt wird.
 * **Ein Freispruch löscht nicht alles sofort** (`spg_ekis_sperre`): Gesperrt wird, wenn kein Verdacht mehr besteht. Auch dann bleiben die Daten zwei Jahre lang gesperrt gespeichert.
 * **Früher löschen** (`spg_ekis_vorzeitig`): Wer das beantragt, hat Anspruch darauf, dass die Behörde seinen Fall abwägt.
 * **Sperren nach einem Haftbefehl** (`spg_ekis_sperre`): Er bleibt nach dem Widerruf noch zwei Jahre sichtbar.
