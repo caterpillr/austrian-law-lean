@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Gemeinde-Vertragsbedienstetengesetz 2012 Tirol (G-VBG 2012): Herabsetzung der Wochendienstzeit (§§ 31 bis 34)
@@ -38,6 +39,8 @@ bis zwei Jahre nach einem Jahr Dienstverhältnis; in Teilen zu je mindestens vie
 höchstens halb so lang wie der nicht ausgeschöpfte Teil.
 **§ 32e (LTI40053737, seit 1. Jänner 2026).** Pensionsteilzeit „um mindestens 25 v.H. und höchstens 70 v.H.“; wirksam nur mit Anspruch
 auf Teilpension; daneben keine Herabsetzung nach § 32a oder § 32d (Abs 6).
+**§ 33 (LTI40041539).** Abs 3: Über die herabgesetzte Zeit hinaus nur, wenn „zur Vermeidung eines Schadens unverzüglich notwendig“ und
+niemand mit voller Zeit „zur Verfügung steht“.
 **§ 34 (LTI40041540).** Abs 2: Eine Teilzeit nach Mutterschutz- oder Karenzrecht beendet die Herabsetzung nach §§ 31, 32 und 32a.
 
 **Besondere Gruppen.** Für das Schema Gesundheit und Sozialbetreuung (§ 115) ändert § 120 nur, wann nach § 31 Abs 4 lit c ein
@@ -45,7 +48,9 @@ Arbeitsplatz der Stellung entspricht (Wertung `verwendbar`).
 
 ## Geltungsbeginn
 
-Jede Funktion nimmt den Tag des Beginns der Herabsetzung als `stichtag` und gibt vor dem Beginn der gelesenen Fassung `none`. Frühere
+Die Funktionen mit `stichtag` oder `beginn` geben vor dem Beginn der gelesenen Fassung `none` (§ 33, LTI40041539: seit 1. Jänner 2019).
+`abweichendZulaessig`, `verlaengerungZulaessig`, `pflegeBeendbar`, `bildungUnwirksam` und `aenderungVereinbar` rechnen ohne Datum
+die geltende Fassung. Frühere
 Fassungen sind nicht modelliert. § 155: Auf vor dem 1. Jänner 2026 begonnene
 Altersteilzeit ist § 32a Abs 1 und 3 in der alten Fassung weiter anzuwenden (`none`). Art. 9 Abs 3 LGBl. Nr. 62/2025 (Entgeltausgleich)
 und § 157 Abs 8 betreffen ältere Vereinbarungen.
@@ -75,19 +80,20 @@ Suche in den Entscheidungstexten der Justiz (RIS, 27. 12. 2026): ‚G-VBG 2012 T
 ## Nicht modelliert
 
 * § 30a Abs 2 und § 31 Abs 1 Satz 3 (Verhältnis zu sonstiger Teilzeit), § 31 Abs 3 Satz 3 (welche früheren Zeiten zählen: in
-  `bisherJahre`), § 34 Abs 1 (Änderung auf Ansuchen); die Berechnung des nach § 34 Abs 3 gewahrten Rests (Eingaben
+  `bisherJahre`); die Berechnung des nach § 34 Abs 3 gewahrten Rests (Eingaben
   `bruchteil`, `bisherJahre`).
-* § 32a Abs 2 (Inhalt der Vereinbarung), § 32b Abs 2, 4, 5 Satz 1 und 7, § 32c Abs 4 und 5, § 32d Abs 2 und 8, § 32e Abs 2 und 5,
-  § 33 (Lage der Dienstzeit, Mehrdienstleistung).
+* Inhalt der Vereinbarungen (§ 32a Abs 2, § 32b Abs 2 Satz 1, § 32d Abs 2, § 32e Abs 2), Lage der Dienstzeit (§ 32b Abs 2 Satz 2,
+  3 und 5, § 33 Abs 1), § 32b Abs 4 Satz 3 und Abs 7, § 33 Abs 2.
 * Ob wichtige dienstliche Interessen entgegenstehen, ob eine Maßnahme zur Verwendung passt: Wertungen.
 -/
 
--- Modultabelle: §§ 31 bis 32e, 34 Abs 2 G-VBG 2012 (Tirol) | `tir_unter_30_nur_mit_kbg`, `atz_hoechstdauer_faellt`, `pflege_grenze`
+-- Modultabelle: §§ 31 bis 34 G-VBG 2012 (Tirol) | `tir_unter_30_nur_mit_kbg`, `atz_hoechstdauer_faellt`, `pflege_grenze`
 
 namespace AustrianLawLean.TirGVBG.Herabsetzung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Fristende
 
 /-- Die verbleibende Wochendienstzeit beträgt mindestens 30 v. H. der Vollbeschäftigung. -/
 def mindestens30 (voll neu : Nat) : Bool := decide (30 * voll ≤ 100 * neu)
@@ -160,7 +166,8 @@ die Bedingungen des Abs 3 gelten auch während des Kinderbetreuungsgeldes.
 @key 20000488/p32/abs3
 @key 20000488/p32/abs4
 @key 20000488/p32/abs5
-@key 20000488/p32/abs6 -/
+@key 20000488/p32/abs6
+@key 20000488/p32/abs7 -/
 def kind (stichtag : Datum) (k : Kind) : Option Wertung :=
   if Datum.lt stichtag ⟨2025, 1, 1⟩ then none
   else
@@ -180,7 +187,8 @@ def kind (stichtag : Datum) (k : Kind) : Option Wertung :=
 /-- § 32a Abs 1 und 1a: Höchstdauer in Monaten bei Beginn `beginn`. `regelalter`: Mit dem Ende wird das Regelpensionsalter
 vollendet (Voraussetzung des Abs 1a). `none` vor 2026.
 @key 20000488/p32a/abs1/lita
-@key 20000488/p32a/abs1a -/
+@key 20000488/p32a/abs1a
+@nicht-modelliert 20000488/p32a/abs2: Inhalt der Vereinbarung; der Text nennt keine Folge eines fehlenden Punkts. -/
 def hoechstdauerMonate (beginn : Datum) (regelalter : Bool) : Option Nat :=
   if Datum.lt beginn ⟨2026, 1, 1⟩ then none
   else some <|
@@ -261,15 +269,55 @@ def wiedereingliederung (beginn : Datum) (w : Wiedereingliederung) : Option Bool
     w.ohneAtz)
 
 /-- § 32b Abs 3: In einer Woche weicht die Dienstzeit höchstens um zehn Prozent vom vereinbarten Ausmaß ab.
-@key 20000488/p32b/abs3 -/
+@key 20000488/p32b/abs3
+@nicht-modelliert 20000488/p32b/abs2/satz1: Inhalt der Vereinbarung ohne genannte Rechtsfolge.
+@nicht-modelliert 20000488/p32b/abs2/satz2-3: Abwägung der Interessen und unveränderter Arbeitsplatz; Vorgaben ohne genannte Folge.
+@nicht-modelliert 20000488/p32b/abs2/satz5: ausnahmsloses Verbot ohne Voraussetzungen (keine Änderung der Lage auf Verlangen). -/
 def wocheZulaessig (vereinbart woche : Nat) : Bool :=
   decide (10 * woche ≤ 11 * vereinbart) && decide (9 * vereinbart ≤ 10 * woche)
 
 /-- § 32b Abs 5 Satz 3: Verlängerung nur nach ausgeschöpfter Höchstdauer, wenn aus ärztlicher Sicht weiterhin zweckmäßig
-(`zweckmaessig`), einmal, für ein bis drei Monate. -/
+(`zweckmaessig`), einmal, für ein bis drei Monate.
+@key 20000488/p32b/abs5/satz3 -/
 def verlaengerungZulaessig (ausgeschoepft bereitsVerlaengert : Bool) (monate : Nat) (zweckmaessig : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool (ausgeschoepft && !bereitsVerlaengert && decide (1 ≤ monate) && decide (monate ≤ 3)))
     zweckmaessig
+
+/-- § 32b Abs 4: Abweichende Monate. `stunden` sind die Wochenstunden je Monat. Kein Monat unter 30 v. H. (ob der eigenen Zeit
+`bisher` oder der Vollbeschäftigung `voll`, ist eine Lesart: dazwischen `offen`); der Durchschnitt nicht unter der Hälfte von
+`bisher`, sonst `nein`; liegt er über drei Vierteln, ist offen, ob er den „Rahmen für die Herabsetzung“ unterschreitet.
+@key 20000488/p32b/abs4/satz1
+@nicht-modelliert 20000488/p32b/abs4/satz3: Übergenüsse sind nie zurückzufordern; eine Regel ohne Voraussetzung außer dem vorzeitigen
+Ende. -/
+def abweichendZulaessig (voll bisher : Nat) (stunden : List Nat) : Wertung :=
+  let summe := stunden.foldl (· + ·) 0
+  let n := stunden.length
+  let monat : Wertung := if stunden.all (fun h => decide (30 * voll ≤ 100 * h)) then .ja
+    else if stunden.all (fun h => decide (30 * bisher ≤ 100 * h)) then .offen else .nein
+  let schnitt : Wertung := if n = 0 ∨ 2 * summe < n * bisher then .nein
+    else if 3 * n * bisher < 4 * summe then .offen else .ja
+  Wertung.und monat schnitt
+
+/-- § 32b Abs 4 Satz 2: Monatsentgelt bei abweichenden Monaten nach dem durchschnittlich vereinbarten Ausmaß; `entgelt` gehört zu
+`bisher` Wochenstunden. Abgerundet.
+@key 20000488/p32b/abs4/satz2 -/
+def durchschnittsEntgelt (entgelt bisher : Nat) (stunden : List Nat) : Nat :=
+  entgelt * stunden.foldl (· + ·) 0 / (stunden.length * bisher)
+
+/-- § 32b Abs 5 Satz 1: Kann am `antritt` begonnen werden? Frühestens am Tag nach Zustellung der Mitteilung über das
+Wiedereingliederungsgeld, spätestens ein Monat nach Ende des Anlassfalls (Ende verschoben wie nach § 903 ABGB, Lesart). `none`
+vor dem 4. Jänner 2020.
+@key 20000488/p32b/abs5/satz1 -/
+def antrittZulaessig (antritt zustellung anlassEnde : Datum) (k : Fristkalender := argKalender) : Option Wertung :=
+  if Datum.lt antritt ⟨2020, 1, 4⟩ then none
+  else some (Wertung.und (Wertung.ofBool (Datum.lt zustellung antritt))
+    ((Regel.ende Regel.zivilrecht k (Datum.plusMonate anlassEnde 1).toTag).rechtzeitig antritt.toTag))
+
+/-- § 32b Abs 5 Satz 2: Nach dem Antritt darf die Vereinbarung höchstens zweimal geändert werden.
+@key 20000488/p32b/abs5/satz2
+@nicht-modelliert 20000488/p32b/abs7: Bemessungsgrundlage des Ersatzanspruchs nach § 50 Abs 3 ist das Entgelt ohne die
+Vereinbarung; welcher Betrag einzusetzen ist, steckt in der Eingabe `monatsentgelt` dort. -/
+def weitereAenderung (bisherige : Nat) : Bool := decide (bisherige < 2)
 
 /-- § 32b Abs 6 Satz 2: frühester Tag der Rückkehr nach der schriftlichen Bekanntgabe.
 @key 20000488/p32b/abs6 -/
@@ -307,6 +355,12 @@ def pflege (stichtag : Datum) (p : Pflege) : Option Wertung :=
       decide (p.neu < p.bisher)
     some (Wertung.und (Wertung.ofBool fest) p.keinInteresse)
 
+/-- § 32c Abs 5: Auf Ansuchen kann die Pflegeteilzeit vorzeitig beendet werden, wenn die Person stationär aufgenommen wird (lit a),
+nicht nur vorübergehend von anderen betreut wird (lit b) oder stirbt (lit c). Ohne diese Gründe regelt Abs 5 nichts (`none`).
+@key 20000488/p32c/abs5 -/
+def pflegeBeendbar (stationaer anderePerson tod : Bool) : Option Bool :=
+  if stationaer || anderePerson || tod then some true else none
+
 /-! ## § 32d: Bildungsteilzeit -/
 
 /-- Angaben zu § 32d. -/
@@ -333,7 +387,8 @@ das Modell prüft den Beginn (Lesart: Vereinbarung und Beginn fallen zusammen). 
 `teileZulaessig`. `none` vor dem 1. September 2026.
 @key 20000488/p32d/abs1
 @key 20000488/p32d/abs3
-@key 20000488/p32d/abs6 -/
+@key 20000488/p32d/abs6
+@nicht-modelliert 20000488/p32d/abs2: Inhalt der Vereinbarung ohne genannte Rechtsfolge. -/
 def bildungsteilzeit (beginn : Datum) (b : Bildung) : Option Wertung :=
   if Datum.lt beginn ⟨2026, 9, 1⟩ then none
   else
@@ -360,13 +415,20 @@ def karenzWechselZulaessig (genutzt karenz rahmenRest : Nat) (schonGewechselt : 
   decide (genutzt < 24) && decide (2 ≤ karenz) && decide (2 * karenz ≤ 24 - genutzt) && decide (karenz ≤ rahmenRest) &&
     !schonGewechselt
 
+/-- § 32d Abs 8 mit § 85 Abs 2: Für die Dauer eines Beschäftigungsverbots oder Karenzurlaubs nach Mutterschutz- oder
+Elternkarenzrecht, eines Präsenz-, Ausbildungs- oder Zivildienstes ist die Vereinbarung unwirksam.
+@key 20000488/p32d/abs8 -/
+def bildungUnwirksam (beschaeftigungsverbot karenz wehrdienst zivildienst : Bool) : Bool :=
+  beschaeftigungsverbot || karenz || wehrdienst || zivildienst
+
 /-! ## § 32e: Pensionsteilzeit, § 34 Abs 2 -/
 
 /-- § 32e Abs 1, 3, 4 und 6. `anderes`: Es läuft eine Herabsetzung nach § 32a oder § 32d. `none` vor 2026.
 @key 20000488/p32e/abs1
 @key 20000488/p32e/abs3
 @key 20000488/p32e/abs4
-@key 20000488/p32e/abs6 -/
+@key 20000488/p32e/abs6
+@nicht-modelliert 20000488/p32e/abs2: Inhalt der Vereinbarung ohne genannte Rechtsfolge. -/
 def pensionsteilzeit (beginn : Datum) (voll bisher neu : Nat) (teilpension anderes : Bool) (keinInteresse : Wertung) :
     Option Wertung :=
   if Datum.lt beginn ⟨2026, 1, 1⟩ then none
@@ -384,6 +446,38 @@ inductive Art where
 @key 20000488/p34/abs2 -/
 def durchElternteilzeitBeendet : Art → Option Bool
   | .beliebig | .kind | .alter => some true
+  | .wiedereingliederung | .pflege | .bildung | .pension => none
+
+/-- Darf über die herabgesetzte Zeit hinaus zum Dienst herangezogen werden? Wiedereingliederung: nie (§ 32b Abs 2 Satz 4). Sonst nur,
+wenn die Leistung zur Vermeidung eines Schadens unverzüglich notwendig ist (`schaden`) und niemand mit voller Zeit zur Verfügung
+steht (`vollerVerfuegbar`): §§ 32c Abs 4, 32d Abs 4, 32e Abs 5, für §§ 31, 32, 32a § 33 Abs 3. Die Abweichung zur Wahrung des
+ganzen Stundenausmaßes (§ 33 Abs 2) ist nicht erfasst. `none` vor der gelesenen Fassung: § 33 ab 2019, sonst ab dem Beginn der
+jeweiligen Bestimmung (§§ 32b bis 32e).
+@key 20000488/p32b/abs2/satz4
+@key 20000488/p32c/abs4
+@key 20000488/p32d/abs4
+@key 20000488/p32e/abs5
+@key 20000488/p33/abs3
+@nicht-modelliert 20000488/p33/abs1: Rücksicht bei der Lage der Dienstzeit; Abwägung ohne genannte Folge.
+@nicht-modelliert 20000488/p33/abs2: Überschreiten, um ein Unterschreiten zu vermeiden; das Ausmaß folgt aus dem Dienst. -/
+def mehrdienstZulaessig (stichtag : Datum) (art : Art) (schaden vollerVerfuegbar : Wertung) : Option Wertung :=
+  let ab : Datum := match art with
+    | .beliebig | .kind | .alter => ⟨2019, 1, 1⟩
+    | .wiedereingliederung => ⟨2020, 1, 4⟩
+    | .pflege => ⟨2022, 8, 1⟩
+    | .bildung => ⟨2026, 9, 1⟩
+    | .pension => ⟨2026, 1, 1⟩
+  if Datum.lt stichtag ab then none
+  else some (match art with
+    | .wiedereingliederung => .nein
+    | _ => Wertung.und schaden vollerVerfuegbar.nicht)
+
+/-- § 34 Abs 1: Kann die Änderung des Ausmaßes oder die vorzeitige Beendigung vereinbart werden? Nur für §§ 31, 32 und 32a und nur,
+wenn keine wichtigen dienstlichen Interessen entgegenstehen; dann „kann“ sie vereinbart werden, ein Anspruch ist es nicht.
+@key 20000488/p34/abs1 -/
+def aenderungVereinbar (art : Art) (keinInteresse : Wertung) : Option Wertung :=
+  match art with
+  | .beliebig | .kind | .alter => some (if keinInteresse = .nein then .nein else .offen)
   | .wiedereingliederung | .pflege | .bildung | .pension => none
 
 /-! ## Sätze -/
@@ -532,5 +626,31 @@ theorem pension_grenze :
       pensionsteilzeit ⟨2026, 1, 1⟩ 40 40 20 true true .ja = some .nein ∧
       pensionsteilzeit ⟨2025, 12, 31⟩ 40 40 20 true false .ja = none ∧
       durchElternteilzeitBeendet .kind = some true ∧ durchElternteilzeitBeendet .pflege = none := by decide
+
+theorem tir_mehrdienst :
+    mehrdienstZulaessig ⟨2026, 1, 1⟩ .wiedereingliederung .ja .nein = some .nein ∧
+      mehrdienstZulaessig ⟨2026, 1, 1⟩ .pflege .ja .nein = some .ja ∧ mehrdienstZulaessig ⟨2026, 1, 1⟩ .kind .ja .ja = some .nein ∧
+      mehrdienstZulaessig ⟨2026, 1, 1⟩ .bildung .nein .nein = some .nein ∧
+      mehrdienstZulaessig ⟨2026, 1, 1⟩ .alter .offen .nein = some .offen ∧
+      mehrdienstZulaessig ⟨2018, 12, 31⟩ .alter .ja .nein = none ∧
+      mehrdienstZulaessig ⟨2026, 8, 31⟩ .bildung .ja .nein = none ∧
+      mehrdienstZulaessig ⟨2025, 12, 31⟩ .pension .ja .nein = none := by decide
+
+theorem tir_wiedereingliederung_monate :
+    abweichendZulaessig 40 40 [20, 28, 30] = .ja ∧ abweichendZulaessig 40 40 [12, 28, 30] = .ja ∧
+      abweichendZulaessig 40 40 [11, 30, 30] = .nein ∧ abweichendZulaessig 40 20 [8, 14, 14] = .offen ∧
+      abweichendZulaessig 40 40 [19, 20, 20] = .nein ∧ abweichendZulaessig 40 40 [30, 31, 30] = .offen ∧
+      abweichendZulaessig 40 40 [] = .nein ∧ durchschnittsEntgelt 300000 40 [20, 30] = 187500 ∧
+      weitereAenderung 1 = true ∧ weitereAenderung 2 = false := by decide
+
+theorem tir_antritt_und_enden :
+    antrittZulaessig ⟨2026, 3, 11⟩ ⟨2026, 3, 10⟩ ⟨2026, 3, 1⟩ = some .ja ∧
+      antrittZulaessig ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ ⟨2026, 3, 1⟩ = some .nein ∧
+      antrittZulaessig ⟨2026, 4, 2⟩ ⟨2026, 3, 10⟩ ⟨2026, 3, 1⟩ = some .nein ∧
+      antrittZulaessig ⟨2019, 4, 2⟩ ⟨2019, 3, 10⟩ ⟨2019, 3, 1⟩ = none ∧
+      pflegeBeendbar false false true = some true ∧ pflegeBeendbar false false false = none ∧
+      bildungUnwirksam false false false true = true ∧ bildungUnwirksam false false false false = false ∧
+      aenderungVereinbar .kind .ja = some .offen ∧ aenderungVereinbar .alter .nein = some .nein ∧
+      aenderungVereinbar .pflege .ja = none := by decide +kernel
 
 end AustrianLawLean.TirGVBG.Herabsetzung
