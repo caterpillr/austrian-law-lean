@@ -29,6 +29,7 @@ import AustrianLawLean.ABGB.DienstvertragAufloesung
 import AustrianLawLean.AussStrG.Rekurs
 import AustrianLawLean.UGB.OffenlegungJahresabschluss
 import AustrianLawLean.AZG.Zeitguthaben19e
+import AustrianLawLean.AZG.Aufzeichnungen25
 import AustrianLawLean.MSchG.KarenzErsatzAustritt15m
 import AustrianLawLean.VStG.GeldstrafenKosten54b
 import AustrianLawLean.KFG.Lenkerauskunft
@@ -1113,13 +1114,20 @@ theorem beispiel_firma :
     UGB.OffenlegungJahresabschluss.einreichungRechtzeitig (beispiel .firma).1 (beispiel .firma).2 = .ja := by decide +kernel
 
 /-- **Satz:** Die Hinweise zum Arbeitsrecht: zwei Wochen (14 Tage, nicht 13) für den neuen Dienstplan und sechs Monate für den
-    Zeitausgleich; danach bestimmt man mit vier Wochen Vorankündigung. -/
+    Zeitausgleich; danach bestimmt man mit vier Wochen Vorankündigung. Stundenaufzeichnungen: einmal im Monat; solange sie verwehrt sind,
+    läuft die Verfallsfrist nicht weiter, eine abgelaufene bleibt abgelaufen. -/
 theorem arbeitszeit_hinweise :
     AZG.Dienstplan19b.rechtzeitigMitgeteilt ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = true ∧
     AZG.Dienstplan19b.rechtzeitigMitgeteilt ⟨2027, 3, 2⟩ ⟨2027, 3, 15⟩ = false ∧
     AZG.Zeitguthaben19e.fristAusgleich (.kalendermonat 2027 3) = .am (Grundlagen.Datum.mk 2027 9 30).toTag ∧
     AZG.Zeitguthaben19e.zeitpunktWirksam ⟨2027, 1, 1⟩ AZG.Dienstplan19b.muster ⟨2027, 10, 1⟩ ⟨2027, 10, 29⟩ .nein = .ja ∧
-    AZG.Zeitguthaben19e.zeitpunktWirksam ⟨2027, 1, 1⟩ AZG.Dienstplan19b.muster ⟨2027, 10, 1⟩ ⟨2027, 10, 28⟩ .nein = .nein := by
+    AZG.Zeitguthaben19e.zeitpunktWirksam ⟨2027, 1, 1⟩ AZG.Dienstplan19b.muster ⟨2027, 10, 1⟩ ⟨2027, 10, 28⟩ .nein = .nein ∧
+    AZG.Aufzeichnungen25.uebermittlungGeschuldet ⟨2027, 1, 1⟩ true false = some true ∧
+    AZG.Aufzeichnungen25.uebermittlungGeschuldet ⟨2027, 1, 1⟩ true true = some false ∧
+    AZG.Aufzeichnungen25.hemmungZ1 argKalender ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 3, 20⟩ (some ⟨2027, 4, 10⟩) =
+      some (.am (Grundlagen.Datum.mk 2027 4 21).toTag) ∧
+    AZG.Aufzeichnungen25.hemmungZ1 argKalender ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 4, 10⟩) =
+      some (.am (Grundlagen.Datum.mk 2027 3 31).toTag) := by
   decide +kernel
 
 end AustrianLawLean.Alltagsfristen.Uebersicht

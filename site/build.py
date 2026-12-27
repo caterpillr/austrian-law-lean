@@ -1850,6 +1850,7 @@ FRAGEN_GRUPPE = {
     "ArbeitszeitImAlltag": 2,  # AustrianLawLean/Fragen/ArbeitszeitImAlltag.lean (§§ 1 bis 12d AZG)
     "AmSteuerArbeiten": 2,  # AustrianLawLean/Fragen/AmSteuerArbeiten.lean (§§ 13 bis 17c AZG)
     "TeilzeitUndDienstplan": 2,  # AustrianLawLean/Fragen/TeilzeitUndDienstplan.lean (§§ 19b bis 19g AZG)
+    "RufbereitschaftUndStundenaufzeichnung": 2,  # AustrianLawLean/Fragen/RufbereitschaftUndStundenaufzeichnung.lean (§§ 20a, 20b, 26, 28 AZG)
     "UrlaubImAlltag": 2,  # AustrianLawLean/Fragen/UrlaubImAlltag.lean (UrlG, EFZG)
     "AngestellteProvisionUndZeugnis": 2,  # AustrianLawLean/Fragen/AngestellteProvisionUndZeugnis.lean (AngG)
     "WasserrechtsverfahrenUndEntschaedigung": 4,  # AustrianLawLean/Fragen/WasserrechtsverfahrenUndEntschaedigung.lean (§§ 102 bis 117 WRG)
