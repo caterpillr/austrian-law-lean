@@ -63,7 +63,7 @@ genannt, nicht als Rechtssatz.
 
 * Die Todesbescheinigung (§ 6 Abs 3 und 4), die Form des Totenbeschauscheins und seine Voraussetzungen (§ 10 Abs 2). Die
   Todesfallanzeige (§ 5) steht in `VbgBestG/Leiche.lean`, die Bestattungsanlagen in `VbgBestG/Anlagen.lean`.
-* Das Verfahren der Genehmigung selbst (Auflagen, Bedingungen) und die Überführung in ein anderes Bundesland.
+* Das Verfahren der Genehmigung selbst (Auflagen, Bedingungen). Die Überführung steht in `VbgBestG/Leiche.lean`.
 * Die Pflicht, die Leiche bis zur Totenbeschau am Sterbeort zu belassen (§ 6 Abs 3); die Aufbahrung nach § 16 Abs 3 steht
   in `VbgBestG/Leiche.lean`.
 * Die Bestattungspflicht für abgetrennte Körperteile (§ 22 Abs 2) und für Leichen, die Einrichtungen der Forschung,

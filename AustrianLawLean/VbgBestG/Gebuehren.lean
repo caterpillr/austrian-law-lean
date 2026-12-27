@@ -40,7 +40,8 @@ vorhanden, so sind bis zur Einantwortung der Nachlass nach dem Bestatteten, dana
 ## Geltungsbeginn
 
 Jede Funktion rechnet nur ab dem Inkrafttreten der heutigen Fassung und sagt für frühere Tage nichts (`none`): §§ 38 bis 41
-und 50, 51 ab 31. Dezember 1969, §§ 42 und 46 bis 49 ab 14. August 2009 (davor etwa § 42 in `LVB40024496`).
+und 50, 51 ab 31. Dezember 1969 (die Fälligkeit erst ab 1. Jänner 2010, weil erst seit dann die
+Bundesabgabenordnung für Gemeindeabgaben gilt, § 323a Abs 1 Z 1 BAO), §§ 42 und 46 bis 49 ab 14. August 2009 (davor etwa § 42 in `LVB40024496`).
 
 ## Lesarten
 
@@ -71,8 +72,8 @@ diesen Bestimmungen.
 
 ## Befunde
 
-* Eine Verwaltung, die die Aufbahrungshalle mit Rechnung statt mit Bescheid verrechnet, handelt nach dem VwGH gegen § 42
-  Abs 3 (`privatEntgelt_nie`).
+* Anstelle der Aufbahrungsgebühr darf kein privatrechtliches Entgelt verlangt werden (§ 42 Abs 3, `privatEntgelt_nie`); der
+  VwGH hat das in einer Entscheidung zur Umsatzsteuer bestätigt, die noch zu § 42 in der Fassung ohne den heutigen Abs 2 erging.
 
 ## Nicht modelliert
 
@@ -95,10 +96,12 @@ def inKraft2009 : Datum := ⟨2009, 8, 14⟩
 /-! ## Benützungsrecht -/
 
 /-- § 38 Abs 1 Satz 3: Dem Antrag auf Zuweisung ist stattzugeben, wenn die Grabstätte für eine Leiche in Anspruch genommen
-wird, für deren Bestattung der Friedhof bestimmt ist. Auf eine bestimmte Grabstättenart besteht kein Anspruch. -/
-def zuweisungAnspruch (stichtag : Datum) (leicheFuerFriedhofBestimmt bestimmteArtVerlangt : Bool) : Option Wertung :=
-  ab inKraft stichtag
-    (if !leicheFuerFriedhofBestimmt then .offen else if bestimmteArtVerlangt then .nein else .ja)
+wird, für deren Bestattung der Friedhof bestimmt ist. Der Antrag hat die gewünschte Grabstättenart zu nennen (Satz 4). -/
+def zuweisungAnspruch (stichtag : Datum) (leicheFuerFriedhofBestimmt : Bool) : Option Wertung :=
+  ab inKraft stichtag (if leicheFuerFriedhofBestimmt then .ja else .offen)
+
+/-- § 38 Abs 1 Satz 6: Auf die Zuweisung einer bestimmten Grabstättenart besteht kein Rechtsanspruch. -/
+def bestimmteArtAnspruch (stichtag : Datum) : Option Wertung := ab inKraft stichtag .nein
 
 /-- § 39 Abs 1 (VwGH Ro 2020/11/0019): Ist das Recht an andere Personen zu übertragen? Es braucht den Antrag der (aller)
 Berechtigten und die weitere Nutzung für eine bestattungsberechtigte Person. -/
@@ -125,8 +128,10 @@ def erlischt (stichtag : Datum) (g : Erloeschensgrund) : Option Bool :=
 def entzugZulaessig (stichtag : Datum) (vernachlaessigt angedrohtMitFrist fristVerstrichen : Bool) : Option Wertung :=
   ab inKraft stichtag (if vernachlaessigt && angedrohtMitFrist && fristVerstrichen then .offen else .nein)
 
-/-- § 41: Ab der Stilllegung bleiben nur Ausgestaltung und Instandhaltung; eine Bestattung ist nicht mehr möglich. -/
-def bestattungInGrabMoeglich (stichtag : Datum) (stillgelegt : Bool) : Option Bool := ab inKraft stichtag (!stillgelegt)
+/-- § 41: Ab der Stilllegung bleiben nur Ausgestaltung und Instandhaltung; eine Bestattung ist nicht mehr möglich. Ohne
+Stilllegung sagt die Bestimmung nichts (`offen`). -/
+def bestattungInGrabMoeglich (stichtag : Datum) (stillgelegt : Bool) : Option Wertung :=
+  ab inKraft stichtag (if stillgelegt then .nein else .offen)
 
 /-! ## Gebühren -/
 
@@ -155,9 +160,12 @@ def enterdigungsgebuehrErmaechtigt (stichtag : Datum) (behoerdlichAngeordnet : B
 def aufbahrungstage (stichtag : Datum) (tage behoerdlich : Nat) : Option Nat :=
   if behoerdlich ≤ tage then ab inKraft2009 stichtag (tage - behoerdlich) else none
 
-/-- § 50 Abs 1: Fälligkeit einen Monat nach der Zustellung des Bescheids (Lesart § 108 BAO). -/
+/-- Seit diesem Tag gilt die Bundesabgabenordnung auch für Gemeindeabgaben (§ 323a Abs 1 Z 1 BAO). -/
+def baoFuerGemeinden : Datum := ⟨2010, 1, 1⟩
+
+/-- § 50 Abs 1: Fälligkeit einen Monat nach der Zustellung des Bescheids (Lesart § 108 BAO); vor 2010 `none`. -/
 def faellig (zustellung : Datum) : Option Fristende.Ende :=
-  ab inKraft zustellung (Fristende.Regel.bao108.ende (Fristende.argKalender .offen) (zustellung.plusMonate 1).toTag)
+  ab baoFuerGemeinden zustellung (Fristende.Regel.bao108.ende (Fristende.argKalender .offen) (zustellung.plusMonate 1).toTag)
 
 /-- Gebührenarten im Sinne von § 50 Abs 2. -/
 inductive Gebuehr where
@@ -194,14 +202,14 @@ def schuldner (stichtag : Datum) (g : Gebuehr) (vorhanden eingeantwortet : Bool)
 theorem uebertragung_faelle :
     uebertragung ⟨2026, 1, 1⟩ true true = some true ∧ uebertragung ⟨2026, 1, 1⟩ false true = some false ∧
     uebertragung ⟨2026, 1, 1⟩ true false = some false ∧
-    zuweisungAnspruch ⟨2026, 1, 1⟩ true false = some .ja ∧ zuweisungAnspruch ⟨2026, 1, 1⟩ true true = some .nein ∧
-    zuweisungAnspruch ⟨2026, 1, 1⟩ false false = some .offen ∧
+    zuweisungAnspruch ⟨2026, 1, 1⟩ true = some .ja ∧ zuweisungAnspruch ⟨2026, 1, 1⟩ false = some .offen ∧
+    bestimmteArtAnspruch ⟨2026, 1, 1⟩ = some .nein ∧
     erlischt ⟨2026, 1, 1⟩ (.verzicht true) = some true ∧ erlischt ⟨2026, 1, 1⟩ (.verzicht false) = some false ∧
     erlischt ⟨2026, 1, 1⟩ .zeitablauf = some true ∧ erlischt ⟨2026, 1, 1⟩ .entzug = some true ∧
     erlischt ⟨2026, 1, 1⟩ .auflassung = some true ∧
     entzugZulaessig ⟨2026, 1, 1⟩ true true true = some .offen ∧ entzugZulaessig ⟨2026, 1, 1⟩ false true true = some .nein ∧
     entzugZulaessig ⟨2026, 1, 1⟩ true false true = some .nein ∧ entzugZulaessig ⟨2026, 1, 1⟩ true true false = some .nein ∧
-    bestattungInGrabMoeglich ⟨2026, 1, 1⟩ true = some false ∧ bestattungInGrabMoeglich ⟨2026, 1, 1⟩ false = some true := by
+    bestattungInGrabMoeglich ⟨2026, 1, 1⟩ true = some .nein ∧ bestattungInGrabMoeglich ⟨2026, 1, 1⟩ false = some .offen := by
   decide
 
 /-- Kein privatrechtliches Entgelt anstelle einer Gebühr, gleich an welchem Tag ab dem 14. August 2009. -/
@@ -238,6 +246,6 @@ theorem schuldner_faelle :
 Karfreitag, fällig also erst am 7. April (Dienstag nach Ostern). -/
 theorem faellig_faelle :
     faellig ⟨2026, 3, 2⟩ = some (.am (⟨2026, 4, 2⟩ : Datum).toTag) ∧
-    faellig ⟨2026, 3, 3⟩ = some (.am (⟨2026, 4, 7⟩ : Datum).toTag) := by decide +kernel
+    faellig ⟨2026, 3, 3⟩ = some (.am (⟨2026, 4, 7⟩ : Datum).toTag) ∧ faellig ⟨2009, 12, 31⟩ = none := by decide +kernel
 
 end AustrianLawLean.VbgBestG.Gebuehren

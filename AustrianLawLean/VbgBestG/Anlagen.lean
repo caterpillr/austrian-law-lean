@@ -44,14 +44,16 @@ gilt die Bestimmung des § 28 Abs. 2 vorläufig nicht.“
 
 Jede Funktion rechnet nur ab dem Inkrafttreten der heutigen Fassung der angewendeten Bestimmung und sagt für frühere Tage
 nichts (`none`): §§ 4 und 37 ab 1. Jänner 2014, §§ 28, 29, 36, 56 ab 14. August 2009, §§ 30, 32, 34, 52, 53, 54, 57 ab
-31. Dezember 1969, § 59 ab 1. Juli 2022, § 66 ab 1. Jänner 2014. Bei Anzeigefristen und Entschädigungsfristen ist der Tag
+31. Dezember 1969, § 59 ab 1. Juli 2022, § 66 ab 1. Jänner 2014 (deshalb rechnet `aufbahrungsraumPflicht`, die § 66 Abs 7 anwendet, erst ab diesem
+Tag). Bei Anzeigefristen und Entschädigungsfristen ist der Tag
 der auslösenden Handlung maßgebend.
 
 ## Lesarten
 
 * **Fristen nach Jahren (§ 4 Abs 5, § 36 Abs 1, § 57 Abs 1):** Ob das Ende auf den nächsten Werktag rückt, sagt das Gesetz
   nicht; dazwischen ist das Ergebnis `offen`. Berührt die Antragsfrist des § 4 Abs 5 die Zeit vom 22. März bis 30. April 2020
-  (Unterbrechung nach dem COVID-19-Verwaltungsrechtlichen Begleitgesetz), ist das Ergebnis `offen`.
+  (Unterbrechung nach dem COVID-19-Verwaltungsrechtlichen Begleitgesetz), kann sie höchstens länger sein: nach dem
+  gewöhnlichen Ende und bis zum Ende einer am 30. April 2020 neu begonnenen Frist ist das Ergebnis `offen`.
 * **‚Mindestens … vorher anzeigen‘:** `BgldLBG.Grab.mindestensMonateVor`.
 * **§ 34 Abs 2 und § 37 Abs 1:** notwendige Bedingungen: fehlt sie, darf nicht beschlossen oder enteignet werden.
 * **§ 59 Abs 1:** Die Genehmigung ist zu erteilen, wenn alle Buchstaben a bis f vorliegen; fehlt einer, besteht kein
@@ -70,7 +72,9 @@ Bestimmungen keine Rechtssätze außer VwGH 4. 2. 2009, 2006/15/0220, zur Gebüh
 * § 4 Abs 1, 2, 4 und 6 (Verordnung, Inanspruchnahme, Entschädigungshöhe), § 28 Abs 1, 4 bis 7, § 29 Abs 1, 2, 5 und 6 (Lage,
   Beschlüsse, Augenschein), § 31 (Inhalt der Friedhofsordnung), § 33 (Bücher), § 34 Abs 3, § 37 Abs 2 bis 5 und 7
   (Entschädigung nach dem Eisenbahn-Enteignungsentschädigungsgesetz), § 37a, § 55, § 58, § 59 Abs 2 und 4, § 60, § 61 (Verweis
-  auf § 59: dieselbe Funktion), § 62, § 66 Abs 4 bis 8.
+  auf § 59: dieselbe Funktion), § 62, § 66 Abs 4 bis 6.
+* § 37a Abs 6 erklärt die §§ 56 und 57 für private Feuerbestattungsanlagen sinngemäß anwendbar, § 37a Abs 2 lit b verlangt
+  eine Anzeige an die Gemeinde; beides ist nicht modelliert.
 -/
 
 -- Modultabelle: §§ 4, 28, 29, 30, 34, 36, 37, 52, 53, 56, 59, 66 Vorarlberger Bestattungsgesetz (Anlagen, Fristen) | `friedhofPflicht_faelle`, `urnenstaette_alle_noetig`, `pauschale_grenzen`
@@ -94,10 +98,14 @@ def inKraft2022 : Datum := ⟨2022, 7, 1⟩
 def beruehrtUnterbrechung (beginn ende : Datum) : Bool :=
   Datum.le beginn ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende
 
-/-- Frist in Jahren: `offen`, wenn die Unterbrechung 2020 berührt ist oder die Verschiebung offen ist. -/
+/-- Frist in Jahren. Berührt sie die Unterbrechung 2020, kann sie nur länger sein: Was schon nach dem gewöhnlichen Ende
+rechtzeitig ist, bleibt es; was auch nach einem Neubeginn am 30. April 2020 zu spät wäre, bleibt zu spät; dazwischen
+`offen`. -/
 def fristJahre (n : Nat) (beginn tag : Datum) : Wertung :=
-  if beruehrtUnterbrechung beginn (beginn.plusJahre n) then .offen
-  else Fristende.rechtzeitigMitOderOhneVerschiebung (beginn.plusJahre n) tag
+  let regulaer := Fristende.rechtzeitigMitOderOhneVerschiebung (beginn.plusJahre n) tag
+  if beruehrtUnterbrechung beginn (beginn.plusJahre n) && regulaer != .ja then
+    if Fristende.rechtzeitigMitOderOhneVerschiebung ((⟨2020, 4, 30⟩ : Datum).plusJahre n) tag = .nein then .nein else .offen
+  else regulaer
 
 /-- § 4 Abs 5 Satz 1: Antrag auf Entschädigung oder Einlösung binnen zwei Jahren nach der tatsächlichen Inanspruchnahme. -/
 def entschaedigungRechtzeitig (inanspruchnahme antrag : Datum) : Option Wertung :=
@@ -117,11 +125,12 @@ inductive Aufhebung where
   | nochNicht
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 3. -/
+/-- § 4 Abs 3. Satz 2 (Flächen mit Bestattungen) nennt den Wegfall der Verhältnisse nicht; er knüpft an Umbettung oder
+Ruhezeit. -/
 def aufhebung (stichtag : Datum) (verhaeltnisseWeggefallen bestattungen : Bool) : Option Aufhebung :=
   ab inKraft2014 stichtag <|
-    if !verhaeltnisseWeggefallen then .nochNicht
-    else if bestattungen then .nachUmbettungOderRuhezeit else .unverzueglich
+    if bestattungen then .nachUmbettungOderRuhezeit
+    else if verhaeltnisseWeggefallen then .unverzueglich else .nochNicht
 
 /-! ## §§ 28, 29, 30, 34 Anlagen -/
 
@@ -140,12 +149,14 @@ inductive Anlage where
   | begraebnisstaette
   deriving DecidableEq, Repr
 
-/-- § 29 Abs 3 und § 52 Satz 2: Braucht die Anlage eine Leichenhalle oder Leichenkammer? Nicht die Urnenstätte, nicht die
-Begräbnisstätte (keine Anlage im Sinne der Z 3 des § 29) und nicht der Friedhof nur für Mitglieder eines Ordens. -/
-def aufbahrungsraumPflicht (stichtag : Datum) (a : Anlage) (nurOrdensfriedhof : Bool) : Option Bool :=
-  ab inKraft2009 stichtag
+/-- § 29 Abs 3, § 52 Satz 2 und § 66 Abs 7: Braucht die Anlage eine Leichenhalle oder Leichenkammer? Nur Friedhof und
+Feuerbestattungsanlage nennt § 29 Abs 3; die Urnenstätte ist ausgenommen, ebenso der Friedhof nur für Mitglieder eines
+Ordens und ein Friedhof, in dessen unmittelbarer Nähe ein solcher Raum beim Inkrafttreten der Novelle LGBl.Nr. 43/2009
+schon vorhanden war. -/
+def aufbahrungsraumPflicht (stichtag : Datum) (a : Anlage) (nurOrdensfriedhof raumSeit2009InNaehe : Bool) : Option Bool :=
+  ab inKraft2014 stichtag
     (match a with
-     | .friedhof => !nurOrdensfriedhof
+     | .friedhof => !nurOrdensfriedhof && !raumSeit2009InNaehe
      | .feuerbestattung => true
      | .urnenstaette | .begraebnisstaette => false)
 
@@ -155,13 +166,15 @@ def obduktionsraumPflicht (stichtag : Datum) (errichtungOderErweiterung : Bool) 
     Option Wertung :=
   ab inKraft2009 stichtag (Wertung.und (Wertung.ofBool errichtungOderErweiterung) (Wertung.nicht inNaeheVorhanden))
 
-/-- § 30 Abs 2: Darf die Anlage in Verwendung genommen werden? Alle drei Voraussetzungen. -/
-def verwendungZulaessig (stichtag : Datum) (entsprichtPar29 einrichtungen ordnung : Bool) : Option Bool :=
-  ab Grab.inKraft stichtag (entsprichtPar29 && einrichtungen && ordnung)
+/-- § 30 Abs 2: Steht einer Verwendung eine der drei Voraussetzungen entgegen (`nein`)? Sind alle erfüllt, bleibt `offen`,
+weil § 30 Abs 1 noch einen Beschluss des Gemeindevorstandes verlangt. -/
+def verwendungZulaessig (stichtag : Datum) (entsprichtPar29 einrichtungen ordnung : Bool) : Option Wertung :=
+  ab Grab.inKraft stichtag (if entsprichtPar29 && einrichtungen && ordnung then .offen else .nein)
 
-/-- § 34 Abs 2: Darf die Stilllegung beschlossen werden? -/
-def stilllegungBeschliessbar (stichtag : Datum) (keinBedarf anforderungenNichtErfuellt : Bool) : Option Bool :=
-  ab Grab.inKraft stichtag (keinBedarf || anforderungenNichtErfuellt)
+/-- § 34 Abs 2: Ohne einen der beiden Gründe darf die Stilllegung nicht beschlossen werden (`nein`); mit ihm ist sie noch
+nicht geboten (`offen`). -/
+def stilllegungBeschliessbar (stichtag : Datum) (keinBedarf anforderungenNichtErfuellt : Bool) : Option Wertung :=
+  ab Grab.inKraft stichtag (if keinBedarf || anforderungenNichtErfuellt then .offen else .nein)
 
 /-- § 32 Abs 1: Muss die Anlage die Leiche aufnehmen? Wenn sie nach der Ordnung für sie bestimmt ist und kein Gesetz
 entgegensteht. -/
@@ -208,14 +221,18 @@ def zwangsStilllegung (stichtag : Datum) (schwereMaengel : Wertung) (angedrohtMi
 /-! ## § 37 Enteignung -/
 
 /-- § 37 Abs 1: Darf enteignet werden? Nur für Errichtung oder Erweiterung, notwendig und bei Bedarf. -/
-def enteignungZulaessig (stichtag : Datum) (friedhofOderKrematorium : Bool) (notwendig bedarf : Wertung) :
+def enteignungZulaessig (stichtag : Datum) (antragGemeinde friedhofOderKrematorium : Bool) (notwendig bedarf : Wertung) :
     Option Wertung :=
-  ab inKraft2014 stichtag (Wertung.und (Wertung.ofBool friedhofOderKrematorium) (Wertung.und notwendig bedarf))
+  ab inKraft2014 stichtag
+    (Wertung.und (Wertung.ofBool (antragGemeinde && friedhofOderKrematorium)) (Wertung.und notwendig bedarf))
 
 /-- § 37 Abs 6 letzter Satz: Kostenersatz des Enteignungsgegners. -/
 inductive Kostenersatz where
   /-- Voller Ersatz der notwendigen Kosten. -/
   | voll
+  /-- Teilweise ab- oder zurückgewiesen oder zurückgezogen: voller Ersatz, soweit dies der Fall ist; wie sich der Rest
+  bemisst, sagt der Text nicht weiter. -/
+  | vollSoweit
   /-- Pauschalvergütung in Cent. -/
   | pauschale (cent : Rat)
   deriving DecidableEq, Repr
@@ -225,10 +242,25 @@ def pauschaleCent (entschaedigung : Nat) : Rat :=
   let anteil : Rat := (entschaedigung : Rat) * 3 / 200
   if anteil < 50000 then 50000 else if 750000 < anteil then 750000 else anteil
 
-/-- § 37 Abs 6: `abgewiesenOderZurueckgezogen`: der Antrag ist ab- oder zurückgewiesen oder in nicht nur geringfügigem Umfang
-zurückgezogen. -/
-def kostenersatz (stichtag : Datum) (abgewiesenOderZurueckgezogen : Bool) (entschaedigung : Nat) : Option Kostenersatz :=
-  ab inKraft2014 stichtag (if abgewiesenOderZurueckgezogen then .voll else .pauschale (pauschaleCent entschaedigung))
+/-- Wie es dem Enteignungsantrag ergangen ist. -/
+inductive Antragsausgang where
+  | erfolg
+  /-- Zur Gänze ab- oder zurückgewiesen. -/
+  | abgewiesen
+  /-- Teils ab- oder zurückgewiesen, oder in nicht nur geringfügigem Umfang zurückgezogen. -/
+  | teilweise
+  deriving DecidableEq, Repr
+
+/-- § 37 Abs 6. `anhaengig2013`: Verfahren am 31. Dezember 2013 beim ordentlichen Gericht anhängig (§ 66 Abs 8): dann gilt das
+alte Recht (`none`). -/
+def kostenersatz (stichtag : Datum) (anhaengig2013 : Bool) (ausgang : Antragsausgang) (entschaedigung : Nat) :
+    Option Kostenersatz :=
+  if anhaengig2013 then none else
+  ab inKraft2014 stichtag <|
+    match ausgang with
+    | .erfolg => .pauschale (pauschaleCent entschaedigung)
+    | .abgewiesen => .voll
+    | .teilweise => .vollSoweit
 
 /-! ## § 59 Private Urnenstätte -/
 
@@ -240,6 +272,7 @@ structure Urnenstaettenantrag where
   innerhalbSiedlungsraender : Bool
   eigentuemer : Bool
   verfuegungsrechtJahre : Nat
+  /-- Lit c: längerfristig und zur Beisetzung einer größeren Anzahl von Urnen. -/
   laengerfristigGlaubhaft : Bool
   oeffentlichZugaenglich : Bool
   pietaet : Wertung
@@ -278,11 +311,12 @@ theorem friedhofPflicht_faelle :
 
 /-- Aufbahrungsraum und Obduktionsraum. -/
 theorem raum_faelle :
-    aufbahrungsraumPflicht ⟨2026, 1, 1⟩ .friedhof false = some true ∧
-    aufbahrungsraumPflicht ⟨2026, 1, 1⟩ .friedhof true = some false ∧
-    aufbahrungsraumPflicht ⟨2026, 1, 1⟩ .feuerbestattung true = some true ∧
-    aufbahrungsraumPflicht ⟨2026, 1, 1⟩ .urnenstaette false = some false ∧
-    aufbahrungsraumPflicht ⟨2026, 1, 1⟩ .begraebnisstaette false = some false ∧
+    aufbahrungsraumPflicht ⟨2026, 1, 1⟩ .friedhof false false = some true ∧
+    aufbahrungsraumPflicht ⟨2026, 1, 1⟩ .friedhof true false = some false ∧
+    aufbahrungsraumPflicht ⟨2026, 1, 1⟩ .friedhof false true = some false ∧
+    aufbahrungsraumPflicht ⟨2026, 1, 1⟩ .feuerbestattung true true = some true ∧
+    aufbahrungsraumPflicht ⟨2026, 1, 1⟩ .urnenstaette false false = some false ∧
+    aufbahrungsraumPflicht ⟨2026, 1, 1⟩ .begraebnisstaette false false = some false ∧
     obduktionsraumPflicht ⟨2026, 1, 1⟩ true .nein = some .ja ∧
     obduktionsraumPflicht ⟨2026, 1, 1⟩ true .ja = some .nein ∧
     obduktionsraumPflicht ⟨2026, 1, 1⟩ false .nein = some .nein ∧
@@ -290,25 +324,31 @@ theorem raum_faelle :
 
 /-- Verwendung, Stilllegung, Aufnahme, Enteignung, Zwangsstilllegung, Aufhebung. -/
 theorem anlage_faelle :
-    verwendungZulaessig ⟨2026, 1, 1⟩ true true true = some true ∧ verwendungZulaessig ⟨2026, 1, 1⟩ false true true = some false ∧
-    verwendungZulaessig ⟨2026, 1, 1⟩ true false true = some false ∧ verwendungZulaessig ⟨2026, 1, 1⟩ true true false = some false ∧
-    stilllegungBeschliessbar ⟨2026, 1, 1⟩ false false = some false ∧ stilllegungBeschliessbar ⟨2026, 1, 1⟩ true false = some true ∧
-    stilllegungBeschliessbar ⟨2026, 1, 1⟩ false true = some true ∧
+    verwendungZulaessig ⟨2026, 1, 1⟩ true true true = some .offen ∧ verwendungZulaessig ⟨2026, 1, 1⟩ false true true = some .nein ∧
+    verwendungZulaessig ⟨2026, 1, 1⟩ true false true = some .nein ∧ verwendungZulaessig ⟨2026, 1, 1⟩ true true false = some .nein ∧
+    stilllegungBeschliessbar ⟨2026, 1, 1⟩ false false = some .nein ∧ stilllegungBeschliessbar ⟨2026, 1, 1⟩ true false = some .offen ∧
+    stilllegungBeschliessbar ⟨2026, 1, 1⟩ false true = some .offen ∧
     aufnahmePflicht ⟨2026, 1, 1⟩ true false = some true ∧ aufnahmePflicht ⟨2026, 1, 1⟩ true true = some false ∧
     aufnahmePflicht ⟨2026, 1, 1⟩ false false = some false ∧
-    enteignungZulaessig ⟨2026, 1, 1⟩ true .ja .ja = some .ja ∧ enteignungZulaessig ⟨2026, 1, 1⟩ false .ja .ja = some .nein ∧
-    enteignungZulaessig ⟨2026, 1, 1⟩ true .ja .nein = some .nein ∧ enteignungZulaessig ⟨2026, 1, 1⟩ true .offen .ja = some .offen ∧
+    enteignungZulaessig ⟨2026, 1, 1⟩ true true .ja .ja = some .ja ∧
+    enteignungZulaessig ⟨2026, 1, 1⟩ true false .ja .ja = some .nein ∧
+    enteignungZulaessig ⟨2026, 1, 1⟩ false true .ja .ja = some .nein ∧
+    enteignungZulaessig ⟨2026, 1, 1⟩ true true .ja .nein = some .nein ∧
+    enteignungZulaessig ⟨2026, 1, 1⟩ true true .offen .ja = some .offen ∧
     zwangsStilllegung ⟨2026, 1, 1⟩ .ja true true = some .ja ∧ zwangsStilllegung ⟨2026, 1, 1⟩ .ja false true = some .nein ∧
     zwangsStilllegung ⟨2026, 1, 1⟩ .offen true true = some .offen ∧
-    aufhebung ⟨2026, 1, 1⟩ false true = some .nochNicht ∧ aufhebung ⟨2026, 1, 1⟩ true true = some .nachUmbettungOderRuhezeit ∧
+    aufhebung ⟨2026, 1, 1⟩ false false = some .nochNicht ∧
+    aufhebung ⟨2026, 1, 1⟩ false true = some .nachUmbettungOderRuhezeit ∧ aufhebung ⟨2026, 1, 1⟩ true true = some .nachUmbettungOderRuhezeit ∧
     aufhebung ⟨2026, 1, 1⟩ true false = some .unverzueglich := by decide
 
 /-- Entschädigung: am 3. März 2026 beansprucht, Antrag am 3. März 2028 rechtzeitig, am 4. März nicht; die Unterbrechung 2020
-lässt offen. -/
+kann nur verlängern. -/
 theorem entschaedigung_grenze :
     entschaedigungRechtzeitig ⟨2026, 3, 3⟩ ⟨2028, 3, 3⟩ = some .ja ∧
     entschaedigungRechtzeitig ⟨2026, 3, 3⟩ ⟨2028, 3, 4⟩ = some .nein ∧
-    entschaedigungRechtzeitig ⟨2019, 1, 1⟩ ⟨2021, 1, 1⟩ = some .offen ∧
+    entschaedigungRechtzeitig ⟨2019, 1, 1⟩ ⟨2019, 6, 1⟩ = some .ja ∧
+    entschaedigungRechtzeitig ⟨2019, 1, 1⟩ ⟨2021, 2, 1⟩ = some .offen ∧
+    entschaedigungRechtzeitig ⟨2019, 1, 1⟩ ⟨2023, 1, 1⟩ = some .nein ∧
     bhAntragRechtzeitig ⟨2026, 3, 3⟩ ⟨2027, 3, 3⟩ = some .ja ∧
     bhAntragRechtzeitig ⟨2026, 3, 3⟩ ⟨2027, 3, 4⟩ = some .nein ∧
     entschaedigungRechtzeitig ⟨2013, 12, 31⟩ ⟨2014, 1, 1⟩ = none := by decide +kernel
@@ -324,8 +364,10 @@ theorem fristen_grenzen :
 /-- Die Pauschale an ihren Grenzen: unter 500 Euro nie, über 7.500 Euro nie; dazwischen 1,5 %. -/
 theorem pauschale_grenzen :
     pauschaleCent 1000000 = 50000 ∧ pauschaleCent 10000000 = 150000 ∧ pauschaleCent 100000000 = 750000 ∧
-    kostenersatz ⟨2026, 1, 1⟩ false 10000000 = some (.pauschale 150000) ∧
-    kostenersatz ⟨2026, 1, 1⟩ true 10000000 = some .voll := by
+    kostenersatz ⟨2026, 1, 1⟩ false .erfolg 10000000 = some (.pauschale 150000) ∧
+    kostenersatz ⟨2026, 1, 1⟩ false .abgewiesen 10000000 = some .voll ∧
+    kostenersatz ⟨2026, 1, 1⟩ false .teilweise 10000000 = some .vollSoweit ∧
+    kostenersatz ⟨2026, 1, 1⟩ true .erfolg 10000000 = none := by
   decide +kernel
 
 /-- Für jede Entschädigung liegt die Pauschale zwischen 500 und 7.500 Euro. -/
