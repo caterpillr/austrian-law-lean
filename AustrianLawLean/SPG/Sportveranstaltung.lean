@@ -43,7 +43,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 49a, 49b und 4
 * @nicht-modelliert p49a/abs1/satz3, p49a/abs1/satz5: Inhalt und Kundmachung der Verordnung.
 * @nicht-modelliert p49c/abs1/s1/satz2: Inhalt der Belehrung.
 * @nicht-modelliert p49b/t1/satz2: § 19 AVG gilt für die Ladung.
-* Strafen (§ 84 SPG): nur im Text genannt, nicht gerechnet.
+* Die Strafen (§ 84 SPG); siehe `SPG.Verwaltungsstrafen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

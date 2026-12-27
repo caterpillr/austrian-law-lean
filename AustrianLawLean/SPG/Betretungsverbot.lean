@@ -135,7 +135,7 @@ einschließlich dem Endtag.
   Verfügung: keine Treffer), RIS Lvwg (46 Treffer, die 12 neuesten ab 2022 im Volltext gelesen: nur
   Wiedergabe des Wortlauts; das LVwG Niederösterreich nennt das Verbot beiläufig eine „vorläufige (maximal vier Wochen
   wirksame) Maßnahme“, nicht bindend und ohne Bezug zur Zurückziehung). Die Frage bleibt offen.
-* Rechtsschutz (Maßnahmenbeschwerde, § 88 SPG) und Zuständigkeit.
+* Rechtsschutz (Maßnahmenbeschwerde, § 88 SPG; siehe `SPG.Beschwerde`) und Zuständigkeit.
 * Die Zählung „während der ersten drei Tage seiner Geltung“ (Abs 5 Satz 2) ist im Modell der Zeitraum
   vom Tag der Anordnung bis einschließlich drei Tage danach (großzügig; die genaue Zählung ist nicht
   durch Rechtsprechung belegt).

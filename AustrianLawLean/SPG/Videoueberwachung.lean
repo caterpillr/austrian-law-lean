@@ -33,7 +33,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 53 und 54 SPG.
 
 ## Nicht modelliert
 
-* Die Prüfung durch den Rechtsschutzbeauftragten (§ 91c SPG).
+* Die Prüfung durch den Rechtsschutzbeauftragten (§ 91c SPG); siehe `SPG.Rechtsschutzbeauftragter`.
 * Körperkameras (§ 13a SPG, `SPG/Aufzeichnungen`) und verdecktes Filmen (`SPG/VerdeckteErmittlung`).
 
 Keine Rechtsauskunft. Siehe README.

@@ -37,7 +37,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach § 38 SPG.
 
 ## Nicht modelliert
 
-* Die Strafen für Ordnungsstörung und Behinderung von Helfern (§ 81 SPG) und das gelindere Mittel statt der Festnahme (§ 81 Abs 3 SPG).
+* Die Strafen für Ordnungsstörung und Behinderung von Helfern und das gelindere Mittel statt der Festnahme (§ 81 SPG); siehe `SPG.Ordnungsstoerung`.
 * Wegweisung nach Landesgesetzen, etwa wegen Bettelns.
 
 Keine Rechtsauskunft. Siehe README.
