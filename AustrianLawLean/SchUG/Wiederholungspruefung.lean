@@ -324,9 +324,10 @@ def klasse : Schulform → Option Klasse
 /-- Ein „Nicht genügend“ aus dem Zeugnis: ohne Leistungsniveaus und ohne geplanten Übertritt. -/
 def alsFuenfer (g : Pflichtgegenstand) : Fuenfer := ⟨false, g.beruhtAufNachtragspruefung, false⟩
 
-/-- § 23 Abs 1 und 1d Satz 2: Ist in diesem Fach des Zeugnisses eine Wiederholungsprüfung möglich? -/
+/-- § 23 Abs 1 und 1d Satz 2: Ist in diesem Fach des Zeugnisses eine Wiederholungsprüfung möglich? In einem Sonderfall des § 25 (`Kontext.sonderfall`) ist es hier offen. -/
 def pruefungImFach (ctx : Kontext) (z : Zeugnis) (g : Pflichtgegenstand) : Wertung :=
   if !istNG g then .nein
+  else if ctx.sonderfall ≠ .keiner then .offen
   else match klasse ctx.form with
     | some k => fachMoeglich false (zulassung k false false ((nichtGenuegend z).map alsFuenfer)) (alsFuenfer g)
     | none => .offen
@@ -462,8 +463,11 @@ theorem nirgends_moeglich (l : List Wertung) (h : ∀ x ∈ l, x = .nein) : l.fo
   | cons a l ih => simp [h a (by simp), ih fun x hx => h x (by simp [hx]), oder]
 
 /-- **Drei oder mehr Fünfer:** In den Schulformen, die `SchUG.Aufsteigen` rechnet, gibt es keine Wiederholungsprüfung nach § 23 Abs 1. -/
-theorem drei_nicht_genuegend_keine_wh (ctx : Kontext) (z : Zeugnis) (hf : ctx.form.gedeckt = true) (h : 3 ≤ anzahlNG z) :
+theorem drei_nicht_genuegend_keine_wh (ctx : Kontext) (z : Zeugnis) (hf : ctx.gedeckt = true) (h : 3 ≤ anzahlNG z) :
     darfWiederholungspruefung ctx z = .nein := by
+  have hs : ctx.sonderfall = .keiner := by
+    simp only [Kontext.gedeckt, Bool.and_eq_true, decide_eq_true_eq] at hf
+    exact hf.2
   have hz : ∀ g, pruefungImFach ctx z g = .nein := by
     intro g
     have hl : (((nichtGenuegend z).map alsFuenfer).filter (Fuenfer.zaehlt false)).length = anzahlNG z := by
@@ -479,13 +483,14 @@ theorem drei_nicht_genuegend_keine_wh (ctx : Kontext) (z : Zeugnis) (hf : ctx.fo
       simp only [zulassung, hl]
       simp [h1, h2, h0]
     unfold pruefungImFach
+    simp only [hs, ne_eq, not_true_eq_false, ite_false]
     split
     · rfl
     · cases hform : ctx.form
       · simp [klasse, zulassung, fachMoeglich]; cases (alsFuenfer g).ausNachtragspruefung <;> rfl
       · simp only [klasse, hzul, fachMoeglich]; cases (alsFuenfer g).ausNachtragspruefung <;> rfl
       · simp [klasse, zulassung, fachMoeglich]; cases (alsFuenfer g).ausNachtragspruefung <;> rfl
-      · simp [hform, Schulform.gedeckt] at hf
+      · simp [Kontext.gedeckt, hform, Schulform.gedeckt] at hf
   exact nirgends_moeglich _ fun x hx => by
     obtain ⟨g, _, rfl⟩ := List.mem_map.mp hx
     exact hz g
@@ -504,6 +509,7 @@ def beispielNachtrag : Zeugnis :=
 theorem aufsteigen_nach_wh :
     darfWiederholungspruefung ahs zweiFuenfer = .ja ∧ darfWiederholungspruefung ahs dreiFuenfer = .nein ∧ darfWiederholungspruefung ahs lauterGenuegend = .nein ∧
     darfWiederholungspruefung { ahs with form := .grundschule } zweiFuenfer = .nein ∧ darfWiederholungspruefung { ahs with form := .semestrierteOberstufe } zweiFuenfer = .nein ∧
+    darfWiederholungspruefung { ahs with sonderfall := .hoeheresNiveau } zweiFuenfer = .offen ∧
     darfWiederholungspruefung { ahs with form := .andere } zweiFuenfer = .offen ∧ darfWiederholungspruefung { ahs with form := .andere } lauterGenuegend = .nein ∧
     darfWiederholungspruefung ahs [{ pg "Mathematik" .nichtGenuegend with beruhtAufNachtragspruefung := true }] = .nein ∧
     beispielNachtrag.map (pruefungImFach ahs beispielNachtrag) = [.nein, .nein, .ja] ∧ darfWiederholungspruefung ahs beispielNachtrag = .ja ∧
