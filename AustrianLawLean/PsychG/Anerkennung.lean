@@ -4,10 +4,10 @@ import AustrianLawLean.PsychG.Berufsliste
 /-!
 # Anerkennung ausländischer Qualifikationen in Gesundheitspsychologie und Klinischer Psychologie (§§ 12a bis 12g, 12i PlG 2013)
 
-Fassung: RIS, geltende Fassung am 27. Dezember 2026. BGBl. I Nr. 182/2013 (PlG 2013), Gesetzesnummer 20008552.
-Dokumentnummern: § 12a `NOR40261883`, § 12b `NOR40261884`, § 12c `NOR40261885`, § 12d `NOR40261886`, § 12e
-`NOR40261887`, § 12f `NOR40261888`, § 12g `NOR40261889`, § 12i `NOR40261891`; dazu § 12 `NOR40155198` und § 50
-`NOR40271123`, § 51 `NOR40261899`. Die §§ 12h und 12j stehen in `PsychG.Dienstleistung`.
+Fassung: RIS, geltende Fassung am 27. Dezember 2026. BGBl. I Nr. 182/2013 (PlG 2013), Gesetzesnummer `20008552`.
+Dokumentnummern: § 12a (`NOR40261883`), § 12b (`NOR40261884`), § 12c (`NOR40261885`), § 12d (`NOR40261886`), § 12e
+(`NOR40261887`), § 12f (`NOR40261888`), § 12g (`NOR40261889`), § 12i (`NOR40261891`); dazu § 12 (`NOR40155198`) und § 50
+(`NOR40271123`), § 51 (`NOR40261899`). Die §§ 12h und 12j stehen in `PsychG.Dienstleistung`.
 
 ## Geltungsbeginn
 

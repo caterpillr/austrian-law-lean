@@ -2385,6 +2385,7 @@ import AustrianLawLean.Fragen.ProstitutionBetrieb
 import AustrianLawLean.Fragen.ProstitutionLaender
 import AustrianLawLean.Fragen.ProstitutionVerfahren
 import AustrianLawLean.Fragen.Pruefungsfahrzeug
+import AustrianLawLean.Fragen.PsychologenAnerkennung
 import AustrianLawLean.Fragen.Psychologenberuf
 import AustrianLawLean.Fragen.PsychotherapieAusbildung
 import AustrianLawLean.Fragen.PsychotherapiePatienten
@@ -4246,10 +4247,12 @@ import AustrianLawLean.PStG.Eheschliessung
 import AustrianLawLean.PStG.Urkunden
 import AustrianLawLean.PStG.Vornamen
 import AustrianLawLean.PStG.Zustaendigkeit
+import AustrianLawLean.PsychG.Anerkennung
 import AustrianLawLean.PsychG.Ausbildung
 import AustrianLawLean.PsychG.Berechtigung
 import AustrianLawLean.PsychG.Berufsliste
 import AustrianLawLean.PsychG.Berufspflichten
+import AustrianLawLean.PsychG.Dienstleistung
 import AustrianLawLean.PsychG.Strafen
 import AustrianLawLean.PsychThG.Ausbildung
 import AustrianLawLean.PsychThG.AusbildungUebergang

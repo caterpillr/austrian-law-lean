@@ -3,8 +3,8 @@ import AustrianLawLean.PsychG.Anerkennung
 /-!
 # Vorübergehende Dienstleistungen, Lehre auf Zeit und Bescheinigungen (§§ 12a Abs 8, 12h, 12j PlG 2013)
 
-Fassung: RIS, geltende Fassung am 27. Dezember 2026. BGBl. I Nr. 182/2013 (PlG 2013), Gesetzesnummer 20008552.
-Dokumentnummern: § 12a `NOR40261883`, § 12h `NOR40261890`, § 12j `NOR40261892`.
+Fassung: RIS, geltende Fassung am 27. Dezember 2026. BGBl. I Nr. 182/2013 (PlG 2013), Gesetzesnummer `20008552`.
+Dokumentnummern: § 12a (`NOR40261883`), § 12h (`NOR40261890`), § 12j (`NOR40261892`).
 
 ## Geltungsbeginn
 
