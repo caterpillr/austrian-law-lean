@@ -156,7 +156,7 @@ theorem bewilligung_invasiv (w : Wertung) : bewilligungMoeglich true w = nein �
 
 /-! ## Zurückgerechnete Fristen -/
 
-/-- „Mindestens `tage` Tage vor“ einem `ereignis`: rechnerisch spätestens am `tage`-ten Tag davor. Ob ein solcher Termin an
+/-- ‚Mindestens `tage` Tage vor‘ einem `ereignis`: rechnerisch spätestens am `tage`-ten Tag davor. Ob ein solcher Termin an
 einem freien Tag auf den vorangehenden Werktag rückt, sagt der Text nicht (Lesart): bis zum Werktag davor `ja`, nach dem
 rechnerischen Tag `nein`, dazwischen `offen`. Für Ereignisse bis 2000 `offen` (keine Tageszählung). -/
 def rueckwaertsRechtzeitig (ereignis : Datum) (tage : Nat) (tag : Datum) : Wertung :=
