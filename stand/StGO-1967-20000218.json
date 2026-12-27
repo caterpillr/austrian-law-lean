@@ -16,6 +16,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-18",
       "dateien": [
+        "AustrianLawLean/StmkGO/Mandate.lean",
         "AustrianLawLean/StmkGWO/Wahlrecht.lean"
       ]
     },
@@ -256,6 +257,146 @@
       ],
       "historisch": [
         "LST40032545"
+      ]
+    },
+    {
+      "kurz": "StGO 1967",
+      "gesetzesnummer": "20000218",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LST40034818",
+      "hash": "sha256:a0bc069f083e0b4c4825536c408c1eef0adb29984f2a058387e653b96083b035",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkGO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "StGO 1967",
+      "gesetzesnummer": "20000218",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LST40003420",
+      "hash": "sha256:82445fa65b385250eb0e8d16377e1c106fe753464b33f38c0f85bbaeaea51b99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkGO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "StGO 1967",
+      "gesetzesnummer": "20000218",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LST40003422",
+      "hash": "sha256:46f5659f6ebf8c2760b15441c7276d661056b0c241666fc8d28f3142b28d0921",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkGO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "StGO 1967",
+      "gesetzesnummer": "20000218",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LST40024924",
+      "hash": "sha256:119cbd7309bcf0944e406dff1e0c0ceb51d8df0c6163e533c3e7c43ba09ffff1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkGO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "StGO 1967",
+      "gesetzesnummer": "20000218",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LST40033285",
+      "hash": "sha256:79920a6bc1ae228f3af1b753e6b7c1d1cf531d51a8e104e36251cffc283ec0a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkGO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "StGO 1967",
+      "gesetzesnummer": "20000218",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LST40033286",
+      "hash": "sha256:90f94799f34b2aaf6bf3f5d0e5150382941748f73bd9e0f4f5437617f96ae0ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkGO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "StGO 1967",
+      "gesetzesnummer": "20000218",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "32a",
+      "dokumentnummer": "LST40033289",
+      "hash": "sha256:6586bed1cc322d367369144a12fa5c199435ace5fcf74bddb7bcf9da1989d405",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkGO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "StGO 1967",
+      "gesetzesnummer": "20000218",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "86a",
+      "dokumentnummer": "LST40027565",
+      "hash": "sha256:9c0a287bc3dfdde8296c9b50a4a7c29edc8b71f8e763676abf453991650569c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkGO/Kontrolle.lean"
+      ]
+    },
+    {
+      "kurz": "StGO 1967",
+      "gesetzesnummer": "20000218",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "101c",
+      "dokumentnummer": "LST40034821",
+      "hash": "sha256:83a9ba260390d8b987dc4d01863aca909f2b1b28db218f741875c2524c85b143",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkGO/Kontrolle.lean"
+      ]
+    },
+    {
+      "kurz": "StGO 1967",
+      "gesetzesnummer": "20000218",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "103",
+      "dokumentnummer": "LST40024960",
+      "hash": "sha256:a6373d9bb3496bbe13eddbaf4076b89e2b6914757913ab5da4b275410881504d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/StmkGO/Kontrolle.lean"
       ]
     }
   ]

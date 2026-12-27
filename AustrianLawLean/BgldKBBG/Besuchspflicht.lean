@@ -93,7 +93,8 @@ Besuchspflicht‘ Vwgh 0, Vfgh 1 Treffer (G75/11, Steiermark). Unter diesen Abfr
   Abs 6 Z 2 und 3 (Behinderung, Entfernung) im Einzelnen, Abs 8 (Benachrichtigung der Gemeinde), Abs 10 (schulfreie Tage nach
   § 2 Schulzeitgesetz), Abs 11 (Aufforderung, Informationsgespräch, Fernbleiben).
 * § 24 Abs 7 Satz 2 (späterer Antrag in begründeten Fällen, bis vor Beginn des Kindergartenjahres).
-* § 16 Abs 2 und 3 (Schließtage, Ferienbetreuung) und die Folgen eines Verstoßes gegen die Besuchspflicht.
+* Schließtage und Strafrahmen stehen in `BgldKBBG.Betrieb`; Gruppen und Personal in `BgldKBBG.Gruppen` und
+  `BgldKBBG.Personal`. § 16 Abs 3 (Ferienbetreuung) ist nicht modelliert.
 * Die Übergangsbestimmungen des Gesetzes (§ 35) betreffen den Stand von 2009 (Einrichtungen, die bei Inkrafttreten bestanden);
   nicht angewendet.
 

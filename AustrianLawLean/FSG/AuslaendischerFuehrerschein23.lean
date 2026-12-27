@@ -7,7 +7,8 @@ Wer mit einem Führerschein aus einem Nicht-EWR-Staat nach Österreich zieht, da
 EWR-Führerscheine stehen in `FSG/Geltung1`, die Umschreibung in `FSG/Umschreibung23`.
 
 Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0: § 23 (`NOR40277411`), § 1 (`NOR40277397`), Gesetzesnummer `10012723`. Gerechnet wird ab dem 1. September 2023 (§ 43 Abs 34 FSG: Abs 1 und 5 in der
-Fassung BGBl. I Nr. 90/2023); davor ist die Antwort `offen`.
+Fassung BGBl. I Nr. 90/2023); davor ist die Antwort `offen`. Die beiden Funktionen zum Nachweis (Abs 6) und `fristVerstrichen` nehmen keine Fassungsgrenze und gelten für den heutigen Text (§ 43 Abs 36: Abs 6 seit
+1. September 2026).
 
 § 23 Abs 1 FSG (Schlussteil, Satz 1): „in einem Nicht-EWR-Staat erteilten Lenkberechtigung durch Personen mit Wohnsitz (§ 5 Abs. 1 Z 1) im Bundesgebiet ist zulässig, wenn seit dessen Begründung nicht mehr als sechs
 Monate verstrichen sind und der Besitzer der Lenkberechtigung das 18. Lebensjahr (16. Lebensjahr im Fall der Klasse A1) vollendet hat.“
@@ -33,6 +34,8 @@ Abgefragt am 27. 12. 2026: VwGH zur Norm „FSG 1997 §23“ (38 Rechtssätze, d
 
 * VwGH 23. 4. 2013, 2013/02/0010 (ECLI:AT:VWGH:2013:2013020010.X02): »Der Sachverhalt des Lenkens eines Fahrzeuges mit einer mehr als sechs Monate nach Begründung des Wohnsitzes in Österreich erworbenen ausländischen
   Lenkberechtigung findet im Tatbestand des § 23 Abs. 1 FSG 1997 keine Deckung.«
+* VwGH 15. 9. 2026, Ra 2025/11/0188 (ECLI:AT:VWGH:2026:RA2025110188.L07): Die Erteilung nach § 23 Abs 3 lässt die ausländische Berechtigung im Ausstellungsstaat unberührt; eine österreichische Entziehung bringt sie nicht
+  zum Erlöschen.
 * VwGH 23. 4. 2013, 2013/02/0010 (ECLI:AT:VWGH:2013:2013020010.X01): Abs 1 hat nach den Erläuterungen jene Fälle im Auge, in denen die Berechtigung bei der Begründung des Wohnsitzes schon besessen wurde.
 * LVwG Vorarlberg 24. 10. 2024, LVwG-411-77/2024-R19 (ECLI:AT:LVWGVO:2024:LVwG.411.77.2024.R19, Volltext): Wer nach den sechs Monaten weder Umschreibung noch Verlängerung beantragt hat, darf nicht mehr lenken;
   die ausländische Lenkberechtigung erlischt dadurch nicht.
@@ -62,13 +65,16 @@ Abgefragt am 27. 12. 2026: VwGH zur Norm „FSG 1997 §23“ (38 Rechtssätze, d
 
 ## Nicht modelliert
 
-* Ob vorübergehender Schutz besteht und wann er endet; die Verordnung (EU) 2022/1280 gilt nur solange dieser Schutz andauert (Art 9 Abs 2), das Ende wurde nicht geprüft.
+* Ob jemand vorübergehenden Schutz hat (Eingabe). Die Verordnung (EU) 2022/1280 gilt nur, solange der Schutz dauert (Art 9 Abs 2); nach dem Durchführungsbeschluss (EU) 2025/1460 (CELEX `32025D1460`) ist er bis 4. März 2027
+  verlängert, spätere Änderungen sind nicht erfasst.
+* § 30 FSG (Entziehung einer ausländischen Berechtigung, Abs 2 etwa bei Wohnsitz in Österreich oder Erwerb während einer österreichischen Entziehung): hier nicht gerechnet. Die Funktionen nehmen nur an, dass die
+  Berechtigung gültig ist.
 * Übertretungen nach § 14 (Mitführen) und bilaterale Staatsverträge.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 23 Abs 1, 2, 5, 6 FSG (ausländischer Führerschein: sechs Monate, zwölf Monate, Verlängerung, Übersetzung) | `fsg_sechs_monate_grenze`, `fsg_ohne_abkommen`, `fsg_ohne_wohnsitz_grenze`, `fsg_nachweis_faelle`
+-- Modultabelle: § 23 Abs 1, 2, 5, 6 FSG (ausländischer Führerschein: sechs Monate, zwölf Monate, Verlängerung, Übersetzung) | `fsg_sechs_monate_grenze`, `fsg_sechs_monate_monatsende`, `fsg_ohne_abkommen`, `fsg_ohne_wohnsitz_grenze`, `fsg_nachweis_faelle`
 
 set_option autoImplicit false
 
@@ -134,8 +140,9 @@ def darfMitWohnsitz (l : MitWohnsitz) (tag : Datum) : Wertung :=
     (und l.abkommen (und l.gueltig (und (erwerbPasst l.begruendung l.erworben)
       (ofBool (Datum.le tag (letzterTag l.begruendung l.verlaengert) && Datum.vollendetAmAnfang l.geburt tag (mindestalterJahre l.klasseA1))))))
 
-/-- § 23 Abs 1 Satz 4: Lenken nach dem Ende der Fristen ist eine Verwaltungsübertretung nach § 37 Abs 1 (Geldstrafe nach § 37). -/
-def nachFristUebertretung (l : MitWohnsitz) (tag : Datum) : Bool := Datum.lt (letzterTag l.begruendung l.verlaengert) tag
+/-- § 23 Abs 1 Satz 4: Sind die Fristen am `tag` verstrichen? Dann ist das Lenken eine Verwaltungsübertretung nach § 37 Abs 1. `false` sagt nicht, dass das Lenken erlaubt ist: Abkommen, Gültigkeit, Alter und Zeitpunkt
+    des Erwerbs prüft `darfMitWohnsitz`. -/
+def fristVerstrichen (l : MitWohnsitz) (tag : Datum) : Bool := Datum.lt (letzterTag l.begruendung l.verlaengert) tag
 
 /-- § 23 Abs 2: Diplomaten, Konsularbeamte, Verwaltungs- und technisches Personal der Vertretungen und Angestellte internationaler Organisationen mit gültiger Legitimationskarte dürfen während des ganzen
     Aufenthaltes fahren. `ohneKarte`: keine Aussage (`offen`).
@@ -202,9 +209,15 @@ def beispiel : MitWohnsitz := ⟨.ja, .ja, ⟨1990, 1, 1⟩, false, ⟨2026, 3, 
 /-- Sechs Monate ab Begründung: am 10. September 2026 noch ja, am 11. nein; verlängert bis 10. März 2027. -/
 theorem fsg_sechs_monate_grenze :
     darfMitWohnsitz beispiel ⟨2026, 9, 10⟩ = .ja ∧ darfMitWohnsitz beispiel ⟨2026, 9, 11⟩ = .nein ∧
-    nachFristUebertretung beispiel ⟨2026, 9, 10⟩ = false ∧ nachFristUebertretung beispiel ⟨2026, 9, 11⟩ = true ∧
+    fristVerstrichen beispiel ⟨2026, 9, 10⟩ = false ∧ fristVerstrichen beispiel ⟨2026, 9, 11⟩ = true ∧
     darfMitWohnsitz { beispiel with verlaengert := true } ⟨2027, 3, 10⟩ = .ja ∧ darfMitWohnsitz { beispiel with verlaengert := true } ⟨2027, 3, 11⟩ = .nein ∧
     darfMitWohnsitz { beispiel with begruendung := ⟨2023, 1, 1⟩ } ⟨2023, 8, 31⟩ = .offen := by
+  decide +kernel
+
+/-- Begründung am 31. August: sechs Monate enden am 28. Februar (im Schaltjahr am 29.), verlängert am 31. August. -/
+theorem fsg_sechs_monate_monatsende :
+    darfMitWohnsitz { beispiel with begruendung := ⟨2026, 8, 31⟩ } ⟨2027, 2, 28⟩ = .ja ∧ darfMitWohnsitz { beispiel with begruendung := ⟨2026, 8, 31⟩ } ⟨2027, 3, 1⟩ = .nein ∧
+    letzterTag ⟨2027, 8, 31⟩ false = ⟨2028, 2, 29⟩ ∧ letzterTag ⟨2026, 8, 31⟩ true = ⟨2027, 8, 31⟩ := by
   decide +kernel
 
 /-- Ohne Abkommen oder ohne gültige Berechtigung nein, unbekannt offen; Alter 18, bei A1 16; später erworben nein, dazwischen offen. -/

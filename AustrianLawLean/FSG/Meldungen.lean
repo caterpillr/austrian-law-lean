@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Meldefrist
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.FSG.Stichtag
 
 /-!
 # Führerscheingesetz: verlorener Führerschein (§ 14 Abs 3 FSG)
@@ -16,6 +17,7 @@ Zitate:
 * **§ 14 Abs 3 Satz 2 FSG, Fassung bis 31. August 2026** (`NOR40229706`): „Die Bestätigung über diese Anzeige berechtigt zum Lenken von
   Kraftfahrzeugen bis zur Ausstellung des neuen Dokumentes, jedoch nicht länger als vier Wochen, gerechnet vom Tage des
   Abhandenkommens.“ Die acht Wochen gelten nach § 43 Abs 36 mit 1. September 2026.
+  Die Vorfassung steht seit 1. Jänner 2021 in Kraft; für Verluste davor antwortet das Modul `offen`.
 * **§ 13 Abs 5 letzter Satz FSG** (`NOR40277339`): „Für die Durchführung weiterer Ergänzungen, wie etwa Änderung des Namens
   oder des Wohnsitzes, ist von der Behörde auf Antrag unter Vorlage der erforderlichen Dokumente die Herstellung eines neuen
   Führerscheines zu veranlassen.“
@@ -29,7 +31,7 @@ hier gerechnete Frist ausgewertet; das Modul setzt den Wortlaut um.
 
 ## Befunde
 
-* **Befund:** Die Anzeigebestätigung ersetzt den Führerschein höchstens acht Wochen ab dem Abhandenkommen (`fsg_bestaetigung_grenzen`).
+* **Befund:** Wer den Führerschein ab dem 1. September 2026 verliert, darf mit der Anzeigebestätigung höchstens acht Wochen ab dem Verlust fahren (`fsg_bestaetigung_grenzen`).
 * Eine Änderung von Name oder Wohnsitz ist nur auf Antrag im Führerschein nachzutragen (§ 13 Abs 5); eine Meldepflicht
   dafür enthält die gelesene Stelle nicht.
 
@@ -71,32 +73,32 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
     @key p14/abs3/satz1 -/
 def verlustFrist : Meldefrist := .unverzueglich
 
-/-- § 14 Abs 3 Satz 2: Berechtigt die Anzeigebestätigung noch zum Lenken? `tage`: Tage seit dem Abhandenkommen; höchstens
-    acht Wochen (56 Tage), und nur bis der neue Führerschein ausgestellt ist.
-    @key p14/abs3/satz2 -/
-def bestaetigungGilt (tage : Nat) (neuerAusgestellt : Bool) : Bool :=
-  !neuerAusgestellt && decide (tage ≤ 56)
+/-- § 14 Abs 3 Satz 2 mit § 43 Abs 36: Berechtigt die Anzeigebestätigung noch zum Lenken? `verlust`: Tag des Abhandenkommens, `tage`: Tage seit diesem Tag. Ist der neue
+    Führerschein ausgestellt oder sind mehr als acht Wochen (56 Tage) vergangen: nein. Bei einem Verlust vor dem 1. September 2026 galten bis 31. August 2026 vier Wochen; ob die längere Frist auf alte
+    Verluste wirkt, sagt das Gesetz nicht (`offen`). Für Verluste vor dem 1. Jänner 2021 antwortet das Modul nicht (`offen`).
 
-/-- § 14 Abs 3 Satz 2 mit § 43 Abs 36: Dasselbe nach dem Tag des Verlusts. Ab dem 1. September 2026 gelten acht Wochen (`bestaetigungGilt`); bei einem Verlust davor galten
-    bis 31. August 2026 vier Wochen, und ob die längere Frist auf alte Verluste wirkt, sagt das Gesetz nicht (`offen`). -/
+    @key p14/abs3/satz2 -/
 def bestaetigungGiltAm (verlust : Datum) (tage : Nat) (neuerAusgestellt : Bool) : Wertung :=
-  if !bestaetigungGilt tage neuerAusgestellt then .nein
-  else if Datum.lt verlust ⟨2026, 9, 1⟩ && decide (28 < tage) then
-    (if Datum.lt (Datum.plusTage verlust tage) ⟨2026, 9, 1⟩ then .nein else .offen)
-  else .ja
+  Stichtag.seit ⟨2021, 1, 1⟩ verlust
+    (if neuerAusgestellt || decide (56 < tage) then .nein
+     else if Datum.lt verlust ⟨2026, 9, 1⟩ && decide (28 < tage) then
+       (if Datum.lt (Datum.plusTage verlust tage) ⟨2026, 9, 1⟩ then .nein else .offen)
+     else .ja)
 
 theorem fsg_bestaetigung_nach_verlusttag :
     bestaetigungGiltAm ⟨2026, 9, 1⟩ 56 false = .ja ∧ bestaetigungGiltAm ⟨2026, 9, 1⟩ 57 false = .nein ∧
     bestaetigungGiltAm ⟨2026, 9, 1⟩ 29 false = .ja ∧ bestaetigungGiltAm ⟨2026, 9, 1⟩ 10 true = .nein ∧
     bestaetigungGiltAm ⟨2026, 8, 31⟩ 28 false = .ja ∧ bestaetigungGiltAm ⟨2026, 8, 31⟩ 29 false = .offen ∧
     bestaetigungGiltAm ⟨2026, 8, 3⟩ 29 false = .offen ∧ bestaetigungGiltAm ⟨2026, 8, 2⟩ 29 false = .nein ∧
-    bestaetigungGiltAm ⟨2026, 7, 1⟩ 40 false = .nein := by
+    bestaetigungGiltAm ⟨2026, 7, 1⟩ 40 false = .nein ∧ bestaetigungGiltAm ⟨2020, 12, 31⟩ 10 false = .offen ∧
+    bestaetigungGiltAm ⟨2021, 1, 1⟩ 10 false = .ja := by
   decide +kernel
 
 theorem fsg_verlust_frist : verlustFrist = .unverzueglich := by decide
 
+/-- Verlust am 1. September 2026: am Tag 56 gilt die Bestätigung noch, am Tag 57 nicht; mit dem neuen Führerschein nie mehr. -/
 theorem fsg_bestaetigung_grenzen :
-    bestaetigungGilt 56 false = true ∧ bestaetigungGilt 57 false = false ∧ bestaetigungGilt 10 true = false := by
-  decide
+    bestaetigungGiltAm ⟨2026, 9, 1⟩ 56 false = .ja ∧ bestaetigungGiltAm ⟨2026, 9, 1⟩ 57 false = .nein ∧ bestaetigungGiltAm ⟨2026, 9, 1⟩ 10 true = .nein := by
+  decide +kernel
 
 end AustrianLawLean.FSG.Meldungen
