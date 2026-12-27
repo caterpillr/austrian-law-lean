@@ -65,6 +65,10 @@ Abläufe und Zusammenhänge als Bild. Die Diagramme zeigen, was das Modell rechn
     <b>Beruflich am Steuer</b>
     <span>Wann muss ich eine Pause machen? Entscheidungsbaum zum Arbeitszeitgesetz und zu den EU-Lenkzeiten.</span>
   </a>
+  <a class="entry-card" href="diagramme/dienstplan.html">
+    <b>Mein Dienstplan wurde geändert</b>
+    <span>Muss ich das hinnehmen? Entscheidungsbaum zu den §§ 19b und 19c des Arbeitszeitgesetzes.</span>
+  </a>
   <a class="entry-card" href="diagramme/krank-im-urlaub.html"><b>Krank oder verunglückt im Urlaub</b><span>Bekomme ich die Urlaubstage zurück? § 5 Urlaubsgesetz, Schritt für Schritt.</span></a>
   <a class="entry-card" href="diagramme/fingerabdruecke.html">
     <b>Fingerabdrücke und DNA bei der Polizei</b>

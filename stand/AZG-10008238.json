@@ -332,6 +332,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
+        "AustrianLawLean/AZG/Dienstplan19b.lean",
         "AustrianLawLean/AZG/Ueberstunden7.lean"
       ]
     },
@@ -580,6 +581,266 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/AZG/EinsatzUndKontrolle16.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "19b",
+      "dokumentnummer": "NOR40243246",
+      "hash": "sha256:466af924c03063ed126b5d2f0d9baaad128600e1d66d4b9bdcde2c53021b4e24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Dienstplan19b.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "19c",
+      "dokumentnummer": "NOR12113709",
+      "hash": "sha256:952f692e3d7abde42609620491b80ed95172c52ba38cbdc2bb7b9d35f2053cfa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Dienstplan19b.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "19g",
+      "dokumentnummer": "NOR12113713",
+      "hash": "sha256:e2297721e3f73509d98e0e05eda7eac8904361ce2de77a41e1c06e971712d435",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Dienstplan19b.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "19d",
+      "dokumentnummer": "NOR40259173",
+      "hash": "sha256:4fc5dbdf0d8ee5c230994e41623279c2357e7aede4baada51cd570b9e9c82400",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Teilzeit19d.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "19e",
+      "dokumentnummer": "NOR12113711",
+      "hash": "sha256:23a1bf15b568c2f15f184661050d64f49ca6f2cf18066013bb905ca9983bc79b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Zeitguthaben19e.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "19f",
+      "dokumentnummer": "NOR40243247",
+      "hash": "sha256:ecaea62354ed8df3e8dcabbfb5b963dd8d891c0e3d72f4122c081df8d5a7e21d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Zeitguthaben19e.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40206204",
+      "hash": "sha256:d8793e4286d31234fcfe66d2634e7ba99a285783260c1d41fdf7b04800fd7730",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/OeffentlicherVerkehr18.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "18a",
+      "dokumentnummer": "NOR40188871",
+      "hash": "sha256:771560763d924f9217af1a83e38e220c8d75c885a317369581cc1312a56f92d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/OeffentlicherVerkehr18.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "18b",
+      "dokumentnummer": "NOR40188872",
+      "hash": "sha256:53d6d60d79b97a9d8f1d81f3cb1d26084e706f437b82c1b116b373560a207d29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/OeffentlicherVerkehr18.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "18c",
+      "dokumentnummer": "NOR40051218",
+      "hash": "sha256:7e08e0b0a3e5de1c85cc8ff518410f605defcdf873a8b62f49c8b3f1c7362c11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/OeffentlicherVerkehr18.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "18d",
+      "dokumentnummer": "NOR40051219",
+      "hash": "sha256:773a71ec6049f01e1efbdc1c1c954aef25bcee220927beb2583db35b1dcabc1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/OeffentlicherVerkehr18.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "18e",
+      "dokumentnummer": "NOR40243244",
+      "hash": "sha256:cb87a3d93ab1017cb1a3bae22050414e1c8c1e0a81ac7f0c4ada827619398fb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/OeffentlicherVerkehr18.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "18f",
+      "dokumentnummer": "NOR40101163",
+      "hash": "sha256:2a1e4bb45f67f0126af23dcd49bbe1a6c62c576c1a458e6a98e6521a35af73b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Zugpersonal18f.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "18g",
+      "dokumentnummer": "NOR40101164",
+      "hash": "sha256:1ea6562e38b331c22bb90cc6d2b1b0d417960e471d3223d5b3ea3cad2587036e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Zugpersonal18f.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "18h",
+      "dokumentnummer": "NOR40101165",
+      "hash": "sha256:271d98dac04247793be5d5431838d34abae8b625bab4d0e32415d7b928d7969d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Zugpersonal18f.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "18i",
+      "dokumentnummer": "NOR40101166",
+      "hash": "sha256:22211efdb900a13cdade618763a6f211cf4f25928d3e62a3c3526a36ccbf576d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Zugpersonal18f.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "18j",
+      "dokumentnummer": "NOR40101167",
+      "hash": "sha256:b2386b2e305fcd14bf5a46e6f3897633034651746d294cf29f3233955c790969",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Zugpersonal18f.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "18k",
+      "dokumentnummer": "NOR40101168",
+      "hash": "sha256:d3bccf6f616e9ab21b9258998d390684ba26e706bc532163c7fee03b8b114075",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Zugpersonal18f.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40008474",
+      "hash": "sha256:123c9d6324072216fe6d38e1c9a64dff9355a8beb09bc4df7955609f36fe1720",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/HausbetreuungApotheken19.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "19a",
+      "dokumentnummer": "NOR40243245",
+      "hash": "sha256:256ba1068a3ae8d30b17c5c8a9549303dd871217afb924a0ace67712e9009398",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/HausbetreuungApotheken19.lean"
       ]
     }
   ],
