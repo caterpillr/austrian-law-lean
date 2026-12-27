@@ -25,8 +25,8 @@ theorem frage_grosser_einsatz :
   decide
 
 open WrWettG.Sorgfalt in
-/-- **Frage:** Mein Bruder war bis vor zwei Jahren Minister. Behandelt ein Wiener Wettanbieter ihn noch als politisch exponierte Person?
-    **Antwort:** Offen: Mindestens zwölf Monate nach dem Ausscheiden gelten die Maßnahmen sicher, danach nur so lange, bis davon
+/-- **Frage:** Mein Bruder war bis vor zwei Jahren Minister. Muss ein Wiener Wettanbieter bei ihm noch besondere Maßnahmen wegen dieses Amtes treffen?
+    **Antwort:** Offen: Mindestens zwölf Monate nach dem Ausscheiden sind angemessene Maßnahmen sicher zu treffen, danach nur so lange, bis davon
     auszugehen ist, dass er kein solches Risiko mehr darstellt (§ 21f Abs 10). Ein Datum dafür nennt das Gesetz nicht. -/
 theorem frage_ehemaliger_minister :
     pepMassnahmen ⟨2024, 3, 1⟩ ⟨2026, 3, 1⟩ .offen = some .offen ∧
@@ -39,23 +39,26 @@ open WrWettG.Sorgfalt in
     **Antwort:** Nein, ohne genügenden Nachweis dürfen keine Gewinne ausgezahlt und keine weiteren Wetten angenommen werden, und die
     Behörde ist zu informieren (§ 21g Abs 2). Vorausgesetzt ist ein begründeter Verdacht, dass Sie nicht auf eigene Rechnung handeln. -/
 theorem frage_strohmann :
-    treuhand ⟨2026, 3, 1⟩ true false .nein = some ⟨false, false, false, true⟩ := by
+    treuhand ⟨2026, 3, 1⟩ true false .nein = some (.folge ⟨false, false, false, true⟩) := by
   decide
 
 open WrWettG.Geldwaesche in
 /-- **Frage:** Ein Wiener Wettanbieter meldet mich wegen Geldwäscheverdachts. Muss er mir das sagen?
-    **Antwort:** Nein, er darf weder Sie noch Dritte über die Meldung in Kenntnis setzen (§ 21b Abs 7). -/
+    **Antwort:** Nein, er darf weder Sie noch eine sonstige dritte Person über die Meldung in Kenntnis setzen (§ 21b Abs 7; die Ausnahmen des
+    § 20 FM-GwG für Unternehmen untereinander sind nicht geprüft). -/
 theorem frage_meldung_erfahren : meldungOffenlegen ⟨2026, 3, 1⟩ = some false := by decide
 
 open WrWettG.Geldwaesche in
-/-- **Frage:** Der Wettanbieter hat meine Ausweisdaten geprüft, und ich wette seit 2021 nicht mehr bei ihm. Darf er sie im Jahr 2030
-    noch aufheben?
-    **Antwort:** Ja, die Unterlagen nach den Sorgfaltspflichten sind zehn Jahre nach Ende der Geschäftsbeziehung aufzubewahren
-    (§ 21c Wiener Wettengesetz mit § 21 Abs 1 FM-GwG), also bis zum zehnten Jahrestag im Jahr 2031; danach sind sie zu löschen,
-    wenn kein Bundesgesetz und kein bekanntes Strafverfahren entgegensteht. -/
+/-- **Frage:** Der Wettanbieter in Wien hat Unterlagen über mich nur zur Geldwäscheprüfung angelegt, und ich wette seit dem 30. Juni 2021
+    nicht mehr bei ihm. Darf er sie im Jahr 2030 noch aufheben?
+    **Antwort:** Ja, sie sind zehn Jahre nach Ende der Geschäftsbeziehung aufzubewahren (§ 21c Wiener Wettengesetz mit § 21 Abs 1
+    FM-GwG), also bis zum zehnten Jahrestag im Jahr 2031; danach sind sie zu löschen, wenn kein Bundesgesetz und kein bekanntes
+    Strafverfahren entgegensteht. Für Daten, die auch anderen Zwecken dienen (etwa die Ausweisdaten nach § 19 Abs 3), ordnet § 21
+    Abs 2 FM-GwG keine Löschung an. -/
 theorem frage_daten_loeschen :
-    unterlagen ⟨2021, 6, 30⟩ ⟨2030, 1, 1⟩ false false = some .aufbewahren ∧
-    unterlagen ⟨2021, 6, 30⟩ ⟨2031, 7, 1⟩ false false = some .loeschen := by
+    unterlagen ⟨2021, 6, 30⟩ ⟨2030, 1, 1⟩ false false true = some .aufbewahren ∧
+    unterlagen ⟨2021, 6, 30⟩ ⟨2031, 7, 1⟩ false false true = some .loeschen ∧
+    unterlagen ⟨2021, 6, 30⟩ ⟨2031, 7, 1⟩ false false false = some .keinLoeschauftrag := by
   decide
 
 open WrWettG.Verbote in
@@ -68,7 +71,7 @@ theorem frage_hunderennen :
 open WrWettG.Verbote in
 /-- **Frage:** Ist in Wien eine Wette auf einen Boxkampf verboten, weil sich die Kämpfer dabei verletzen können?
     **Antwort:** Offen: Verboten sind Wetten auf Ereignisse, die die Verletzung von Menschen „zum Inhalt haben“ (§ 25 Abs 1 Z 2); ob
-    das bei einem sportlichen Kampf zutrifft, entscheidet der Wortlaut nicht, und eine Entscheidung dazu ist nicht gefunden. -/
+    das bei einem sportlichen Kampf zutrifft, entscheidet der Wortlaut nicht; unter den gelesenen Rechtssätzen (10 von 32) ist keiner dazu. -/
 theorem frage_boxen :
     verboten ⟨2026, 3, 1⟩ { musterEreignis with toetungOderVerletzungInhalt := .offen } = some .offen := by
   decide
@@ -76,7 +79,7 @@ theorem frage_boxen :
 open WrWettG.Verbote in
 /-- **Frage:** Ich betreibe ein Café in Wien und lasse zu, dass ein Gast dort verbotene Wetten gewerbsmäßig annimmt. Ist das für mich strafbar?
     **Antwort:** Ja, als Inhaber eines allgemein zugänglichen Betriebsraums, der das duldet (§ 24 Abs 1 Z 17); die Strafe beträgt
-    mindestens 2 200 und höchstens 22 000 Euro (§ 24 Abs 1 und 3). -/
+    mindestens 2 200 und höchstens 22 000 Euro (§ 24 Abs 1 und 3), sofern die Tat nicht ohnehin gerichtlich strafbar ist. -/
 theorem frage_dulden :
     ziffer ⟨2026, 3, 1⟩ .duldetImLokal true false = some 17 ∧ WrWettG.Spielerschutz.mindeststrafeCent 17 = 220000 := by
   decide
@@ -96,9 +99,10 @@ open WrWettG.Aufsicht in
 theorem frage_beratung : beratungStattStrafe ⟨2026, 3, 1⟩ = some false := by decide
 
 open WrWettG.Aufsicht in
-/-- **Frage:** Ich habe mich in Wien für Wetten selbst sperren lassen. Bekommt der Wettanbieter auch meine Telefonnummer und Adresse?
+/-- **Frage:** Ich habe mich in Wien für Wetten selbst sperren lassen. Gibt der Magistrat auch meine Telefonnummer und Adresse an die Wettanbieter weiter?
     **Antwort:** Nein, der Magistrat gibt an die Bewilligungsinhaberinnen Name, Geschlecht, Geburtsdatum und Staatsangehörigkeit
-    weiter (§ 26 Abs 5), nicht die Kontaktdaten. -/
+    weiter (§ 26 Abs 5), nicht die Kontaktdaten. Wenn Sie die Sperre selbst beim Anbieter erklären, teilen Sie ihm auch die
+    Kontaktdaten mit (§ 19 Abs 5). -/
 theorem frage_selbstsperre_daten :
     weitergegeben ⟨2026, 3, 1⟩ .kontaktdaten = some false ∧ weitergegeben ⟨2026, 3, 1⟩ .geburtsdatum = some true := by
   decide

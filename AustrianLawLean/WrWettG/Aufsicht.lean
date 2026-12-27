@@ -53,7 +53,8 @@ Abfrage zu § 26.
 * § 23 Abs 1 (Zutritt, Auskünfte, Probewetten) und Abs 7 (Zwang) als Befugnisse ohne Maß; Abs 4 in `Betrieb.bescheidRechtzeitig`; Abs 9
   (Anzeigepflicht anderer Behörden).
 * § 26 Abs 6 und 7 (Übermittlungen an Finanzpolizei, Polizei und Finanzamt), Abs 9 Z 1 bis 3 (organisatorische Vorkehrungen ohne
-  Maß, außer dem Vieraugenprinzip).
+  Maß), Abs 8 (periodische Überprüfung und Löschung, wenn nicht mehr erforderlich: Wertung).
+* § 26a (Anwendung des WiEReG auf Bewilligungsinhaber: Verweis).
 * § 24 Abs 2 im Übrigen (Ermessen der Behörde); die Verjährung.
 
 Keine Rechtsauskunft. Siehe README.
@@ -85,9 +86,11 @@ inductive Verdacht where
   deriving DecidableEq, Repr
 
 /-- § 23 Abs 3 Satz 1: Gibt Abs 3 die Befugnis zur Schließung ohne vorausgehendes Verfahren? Der Verstoß nur gegen eine Anzeige ist
-    im Wortlaut des Abs 3 nicht genannt (`offen`, Wortlautfrage). `none` vor dem 7. Juli 2018. -/
-def schliessungMoeglich (stichtag : Datum) (verdacht : Verdacht) : Option Wertung :=
+    im Wortlaut des Abs 3 nicht genannt (`offen`, Wortlautfrage). Geschlossen werden können nur Betriebsstätten, „die der
+    Durchführung von Sportwetten dienen“. `none` vor dem 7. Juli 2018. -/
+def schliessungMoeglich (stichtag : Datum) (verdacht : Verdacht) (dientSportwetten : Bool) : Option Wertung :=
   if Datum.lt stichtag ⟨2018, 7, 7⟩ then none
+  else if !dientSportwetten then some .nein
   else some (match verdacht with
     | .keiner => .nein
     | .bewilligung => .ja
@@ -97,8 +100,27 @@ example : beschlagnahmeMoeglich ⟨2026, 3, 1⟩ .ja .ja = some .ja ∧ beschlag
     beschlagnahmeMoeglich ⟨2026, 3, 1⟩ .nein .ja = some .nein ∧ beschlagnahmeMoeglich ⟨2026, 3, 1⟩ .ja .offen = some .offen ∧
     beschlagnahmeMoeglich ⟨2018, 7, 6⟩ .ja .ja = none := by decide
 
-example : schliessungMoeglich ⟨2026, 3, 1⟩ .bewilligung = some .ja ∧ schliessungMoeglich ⟨2026, 3, 1⟩ .keiner = some .nein ∧
-    schliessungMoeglich ⟨2026, 3, 1⟩ .nurAnzeige = some .offen ∧ schliessungMoeglich ⟨2017, 1, 1⟩ .bewilligung = none := by decide
+example : schliessungMoeglich ⟨2026, 3, 1⟩ .bewilligung true = some .ja ∧ schliessungMoeglich ⟨2026, 3, 1⟩ .keiner true = some .nein ∧
+    schliessungMoeglich ⟨2026, 3, 1⟩ .nurAnzeige true = some .offen ∧ schliessungMoeglich ⟨2017, 1, 1⟩ .bewilligung true = none ∧
+    schliessungMoeglich ⟨2026, 3, 1⟩ .bewilligung false = some .nein := by decide
+
+/-- Wie die Bescheinigung nach einer vorläufigen Beschlagnahme zukommt. -/
+inductive Bescheinigung where
+  | ausstellen
+  /-- Eigentümerin oder Eigentümer nicht anwesend: am Aufstellungsort hinterlassen. -/
+  | hinterlassen
+  deriving DecidableEq, Repr
+
+/-- § 23 Abs 2 Satz 2 und 3: Organe der öffentlichen Aufsicht können vorläufig beschlagnahmen, um sicherzustellen, dass die
+    Übertretungen nicht fortgesetzt oder wiederholt werden (`zurVerhinderung`); dann ist die Bescheinigung sofort auszustellen oder
+    zu hinterlassen und die Anzeige an die Behörde zu erstatten. `none`: keine vorläufige Beschlagnahme oder vor dem 7. Juli 2018. -/
+def vorlaeufigeBeschlagnahme (stichtag : Datum) (zurVerhinderung eigentuemerAnwesend : Bool) : Option Bescheinigung :=
+  if Datum.lt stichtag ⟨2018, 7, 7⟩ || !zurVerhinderung then none
+  else some (if eigentuemerAnwesend then .ausstellen else .hinterlassen)
+
+example : vorlaeufigeBeschlagnahme ⟨2026, 3, 1⟩ true true = some .ausstellen ∧
+    vorlaeufigeBeschlagnahme ⟨2026, 3, 1⟩ true false = some .hinterlassen ∧
+    vorlaeufigeBeschlagnahme ⟨2026, 3, 1⟩ false true = none ∧ vorlaeufigeBeschlagnahme ⟨2017, 1, 1⟩ true true = none := by decide
 
 /-- § 23 Abs 5: Ist die Schließung auf Antrag unverzüglich zu widerrufen? Nur auf Antrag, wenn zu erwarten ist, dass die Vorschriften,
     deren Nichteinhaltung bestimmend war, künftig eingehalten werden. `ja`: Pflicht. Ohne Antrag sagt Abs 5 nichts (`none`). -/
@@ -231,13 +253,21 @@ inductive Datenart where
   | insolvenzdaten
   | vollmachten
   | firmenbuchUndVereinsregister
+  /-- Abs 1 Z 8: Beginn, Dauer und Erlöschen der Bewilligungen. -/
+  | bewilligungsdaten
+  /-- Abs 1 Z 9: Standorte der Betriebsstätten. -/
+  | standortdaten
   deriving DecidableEq, Repr
 
 /-- § 26 Abs 1 bis 4: Nennt der Absatz diese Datenart? Abs 4 kennt weder Strafen noch Vollmachten. -/
 def datenartZulaessig : Zweck → Datenart → Bool
   | .bewilligung, _ => true
+  | .zuverlaessigkeit, .bewilligungsdaten => false
+  | .zuverlaessigkeit, .standortdaten => false
   | .zuverlaessigkeit, _ => true
   | .aufsicht, .insolvenzdaten => false
+  | .aufsicht, .bewilligungsdaten => false
+  | .aufsicht, .standortdaten => false
   | .aufsicht, _ => true
   | .kundenschutz, .identitaet => true
   | .kundenschutz, .firmenbuchUndVereinsregister => true
@@ -265,6 +295,8 @@ example : verarbeitungErmaechtigt ⟨2026, 3, 1⟩ .aufsicht .wettkunde .strafge
     verarbeitungErmaechtigt ⟨2026, 3, 1⟩ .aufsicht .vertragspartner .identitaet = some false ∧
     verarbeitungErmaechtigt ⟨2026, 3, 1⟩ .aufsicht .wettunternehmer .insolvenzdaten = some false ∧
     verarbeitungErmaechtigt ⟨2026, 3, 1⟩ .kundenschutz .antragsteller .identitaet = some false ∧
+    verarbeitungErmaechtigt ⟨2026, 3, 1⟩ .bewilligung .wettunternehmer .standortdaten = some true ∧
+    verarbeitungErmaechtigt ⟨2026, 3, 1⟩ .aufsicht .wettunternehmer .standortdaten = some false ∧
     verarbeitungErmaechtigt ⟨2019, 1, 1⟩ .aufsicht .wettkunde .identitaet = none := by decide
 
 /-- § 26 Abs 5 mit § 19 Abs 5: die Angaben, die der Magistrat bei einer Selbstsperre an die Bewilligungsinhaberinnen weitergibt:
