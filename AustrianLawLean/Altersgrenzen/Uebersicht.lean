@@ -141,6 +141,7 @@ import AustrianLawLean.FHG.Studienberechtigung
 import AustrianLawLean.OoeLVBG.Abfertigung
 import AustrianLawLean.SbgLVBG.Abfertigung
 import AustrianLawLean.FSG.Anhaenger2
+import AustrianLawLean.FSG.Mindestalter6
 
 /-!
 # Was gilt ab welchem Geburtstag: die Zeilen der Übersichtsseite
@@ -336,6 +337,7 @@ inductive Zeile
   | bestattung
   | berufsreife
   | motorradAVorbesitz
+  | alkoholKlasseF
   | studienberechtigungFH
   | jungerErwachsenerEnde
   | lkw
@@ -517,6 +519,7 @@ def alter : Zeile → Nat
   | .bestattung => 18
   | .berufsreife => 19
   | .motorradAVorbesitz => 20
+  | .alkoholKlasseF => 20
   | .studienberechtigungFH => 20
   | .jungerErwachsenerEnde => 21
   | .lkw => 21
@@ -698,6 +701,7 @@ def wirkt : Zeile → Nat → Bool
   | .mitversicherungOhneGrund, n =>
       decide (ASVG.Kindeseigenschaft.angehoerig (ASVG.Kindeseigenschaft.ohneGrund n) nein 0 nein = some nein)
   | .motorradAVorbesitz, n => Altersgrenzen.erreicht .fuehrerscheinAMitVorbesitz n
+  | .alkoholKlasseF, n => !FSG.Mindestalter6.alkoholGrenzeGilt false true ⟨2000, 1, 1⟩ ⟨2000 + n, 1, 1⟩
   | .jungerErwachsenerEnde, n => Altersgrenzen.erreicht .nichtMehrJungerErwachsenerJGG n
   | .lkw, n => Altersgrenzen.erreicht .fuehrerscheinC n
   | .traktor, n => FSG.Mindestalter.alterGenuegt .F n { landwirtschaftlichBeschraenkt := true }
@@ -820,7 +824,11 @@ theorem wirkt_ab (z : Zeile) (h : nurAlter z = true) (n : Nat) : wirkt z n = tru
   · subst hw
     have hs : Datum.lt ⟨2026, 12, 26⟩ WrFischG.Ausschuss.stand32 = false := by decide
     by_cases h24 : 24 ≤ n <;> simp [wirkt, alter, WrFischG.Ausschuss.waehlbar, hs, und, ofBool, h24]
-  cases z <;> (try exact absurd rfl hw) <;> simp [nurAlter] at h <;> simp [istFlug] at hf <;> simp [istNachgetragen] at hn <;> simp only [wirkt, alter] <;> (try exact Altersgrenzen.erreicht_iff_schwelle _ n)
+  by_cases hk : z = .alkoholKlasseF
+  · subst hk
+    simp [wirkt, alter, FSG.Mindestalter6.alkoholGrenzeGilt, Datum.vollendetAmAnfang, Datum.geburtstag, Datum.le, Datum.tageImMonat]
+    omega
+  cases z <;> (try exact absurd rfl hw) <;> (try exact absurd rfl hk) <;> simp [nurAlter] at h <;> simp [istFlug] at hf <;> simp [istNachgetragen] at hn <;> simp only [wirkt, alter] <;> (try exact Altersgrenzen.erreicht_iff_schwelle _ n)
   · simp [RelKEG.Kindererziehung.anzuhoeren]
   · simp [RelKEG.Kindererziehung.umerziehungNurMitWillen]
   · simp [PassG.Ausstellung.ohnePapillarlinien]
@@ -896,7 +904,7 @@ def alleZeilen : List Zeile :=
    .betriebsratWaehlbar, .gewerbe, .beamte, .wanderfuehrerVbg, .bergsportfuehrerSbg, .assistenzKinderbetreuungVbg, .lebendspende, .sterbeverfuegung, .keimzellspende, .spitalsbeitrag,
    .feuerwerkF3, .solarium, .landtagWaehlbar, .gemeindeWaehlbar, .wetten, .bordellZutritt, .ausbildungspflichtEnde, .arbeitsschutzEnde,
    .familienbeihilfeGrund, .familienbeihilfeKonto, .mitversicherungOhneGrund, .nachtruhe, .unterhaltsvorschuss, .hundGefaehrlich, .bestattung,
-   .berufsreife, .motorradAVorbesitz, .studienberechtigungFH, .jungerErwachsenerEnde, .lkw, .dreiradB, .waffenKategorieC, .linienpilot, .jugendhilfeEnde, .schischuleKaernten, .jugendvertrauensrat,
+   .berufsreife, .motorradAVorbesitz, .alkoholKlasseF, .studienberechtigungFH, .jungerErwachsenerEnde, .lkw, .dreiradB, .waffenKategorieC, .linienpilot, .jugendhilfeEnde, .schischuleKaernten, .jugendvertrauensrat,
    .motorradADirekt, .bus, .familienbeihilfeEnde, .freifahrtEnde, .fischereiausschussWien, .familienbeihilfeBehindert, .waffenbesitzkarte, .adoption,
    .arbeitslosUnter25, .geschworene, .sterilisation, .mitversicherungEnde, .waisenpensionEnde, .mediator, .verjaehrung,
    .studienbeihilfe, .bundespraesident, .zivildienstEnde, .grundwehrdienstEnde, .schulbeihilfe, .jungfamilieTirol, .arbeitslos39,
@@ -946,7 +954,7 @@ theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 42 := by decide +ker
 theorem anzahl_mit18 : (zeilenIn .mit18).length = 38 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 26 := by decide +kernel
+theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 27 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
 theorem anzahl_ab30 : (zeilenIn .ab30).length = 21 := by decide +kernel
@@ -980,7 +988,7 @@ def thema : Zeile → Thema
     .betriebsratWaehlen | .sozialjahr | .kinderbetreuungTirol | .berufspilot | .betriebsratWaehlbar | .jugendvertrauensrat | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .arbeitsschutzEnde |
     .nachtruhe | .linienpilot | .mediator | .nachtarbeitUntersuchung => .arbeit
   | .radKindersitz | .tretrollerAllein | .radfahrausweis | .radAllein | .rollschuheAllein | .radhelm | .kindersitz | .ebikeHelm | .moped | .motorradA1 | .traktor | .langsamFahrzeug | .dreiradB | .rollerHelm |
-    .aufsichtRad | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .l17 | .auto | .motorradA2 | .lkwC1 | .motorradAVorbesitz | .lkw | .motorradADirekt | .bus => .verkehr
+    .aufsichtRad | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .l17 | .auto | .motorradA2 | .lkwC1 | .motorradAVorbesitz | .alkoholKlasseF | .lkw | .motorradADirekt | .bus => .verkehr
   | .behandlung | .piercing | .tattoo | .schoenheit | .tabak | .lebendspende | .sterbeverfuegung | .keimzellspende |
     .spitalsbeitrag | .solarium | .sterilisation | .ivfFrau | .eizellenDritter | .ivfPartner => .gesundheitKoerper
   | .fingerabdruck | .passSelbst | .aufenthaltstitelAusfolgung | .deutschVorZuzug | .idAustria | .staatsbuergerschaft | .waehlenNR | .waehlenEU | .waehlenLandtag |

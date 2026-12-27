@@ -151,6 +151,7 @@ SOLL = [
     ("bestattung", "§ 13 + § 14 Kärntner Bestattungsgesetz + § 15 Salzburger + § 17 Steiermärkisches Leichenbestattungsgesetz", "LKT40013037 LKT40017354 LSB40020416 LST40000218", "KtnBStG/Bestimmung SbgLBG/Bestimmung StmkLBG/Angehoerige", "5ffcc3bfee"),
     ("berufsreife", "§ 4 Berufsreifeprüfungsgesetz", "NOR40192070", "BRPG/Zugang", "501d19c6aa"),
     ("motorradAVorbesitz", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "6f2a068578"),
+    ("alkoholKlasseF", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter6", "d00e4a17c6"),
     ("studienberechtigungFH", "§ 5 Fachhochschulgesetz", "NOR40196358", "FHG/Studienberechtigung", "036822d8f6"),
     ("jungerErwachsenerEnde", "§ 1 Jugendgerichtsgesetz", "NOR40221713", "JGG/Strafmuendigkeit", "72832d14f3"),
     ("lkw", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "fbdfb21eb1"),
@@ -202,7 +203,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "2a60b964487df00c"
+REST = "89dfb6fff2ffd505"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),

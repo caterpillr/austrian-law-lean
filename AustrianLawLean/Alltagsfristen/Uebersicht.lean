@@ -52,6 +52,9 @@ import AustrianLawLean.EheG.Aufteilung
 import AustrianLawLean.SPG.Betretungsverbot
 import AustrianLawLean.UStG.Veranlagung
 import AustrianLawLean.FSG.Mehrphasen4a
+import AustrianLawLean.FSG.Gesundheit8
+import AustrianLawLean.FSG.Zuverlaessigkeit7
+import AustrianLawLean.FSG.Pruefung
 import AustrianLawLean.FLAG.Lehrlingsfahrten
 import AustrianLawLean.FLAG.Schulfahrtbeihilfe
 import AustrianLawLean.FLAG.Familienbeihilfe
@@ -145,6 +148,11 @@ inductive Zeile
   | zweitePhaseB
   | zweitePhaseMotorrad
   | stufenAnordnung
+  | vorlaeufigerFuehrerschein
+  | feststellungsbescheid
+  | weiterfahrenBefristung
+  | gutachtenAlter
+  | kontrollbefund
   | zahlungsbefehl
   | klagebeantwortung
   | versaeumungWiderspruch
@@ -267,6 +275,11 @@ def dauer : Zeile → Dauer
   | .zweitePhaseB => .monate 12
   | .zweitePhaseMotorrad => .monate 14
   | .stufenAnordnung => .monate 4
+  | .vorlaeufigerFuehrerschein => .wochen 4
+  | .feststellungsbescheid => .wochen 2
+  | .weiterfahrenBefristung => .monate 3
+  | .gutachtenAlter => .monate 18
+  | .kontrollbefund => .wochen 1
   | .versaeumungWiderspruch => .tage 14
   | .exekutionEinspruch => .tage 14
   | .exekutionRekurs => .tage 14
@@ -355,6 +368,11 @@ inductive Beginn
   | aufforderungAbholen
   | anordnungNachschulung
   | anordnungStufen
+  | aushaendigung
+  | praktischePruefung
+  | ablaufBefristung
+  | ausfertigungGutachten
+  | ablaufBefundfrist
   | erteilung
   | aufforderungPraemie
   | mahnung
@@ -411,6 +429,11 @@ def beginn : Zeile → Beginn
   | .nachschulung => .anordnungNachschulung
   | .zweitePhaseB | .zweitePhaseMotorrad => .erteilung
   | .stufenAnordnung => .anordnungStufen
+  | .vorlaeufigerFuehrerschein => .aushaendigung
+  | .feststellungsbescheid => .praktischePruefung
+  | .weiterfahrenBefristung => .ablaufBefristung
+  | .gutachtenAlter => .ausfertigungGutachten
+  | .kontrollbefund => .ablaufBefundfrist
   | .versaeumungWiderspruch => .zustellung
   | .exekutionEinspruch => .zustellung
   | .exekutionRekurs => .zustellung
@@ -463,9 +486,9 @@ def frei : Zeile → Frei
   | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt => .offen
   | .geldstrafeZahlen | .steuerNachzahlung | .finanzAufhebung => .auchHeiligabend
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
-  | .betretungsverbot | .beihilfeRueckwirkend => .keine
+  | .betretungsverbot | .beihilfeRueckwirkend | .vorlaeufigerFuehrerschein | .weiterfahrenBefristung | .gutachtenAlter => .keine
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .grundverkehrAntrag => .offen
+  | .lenkerauskunft | .abschleppen | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -475,6 +498,21 @@ theorem wirkt_fuehrerschein (k : Grundlagen.Fristende.Fristkalender) (a e t : Da
     FSG.Mehrphasen4a.stichtag .b e = (dauer .zweitePhaseB).ab e ∧ FSG.Mehrphasen4a.stichtag .motorrad e = (dauer .zweitePhaseMotorrad).ab e ∧
     FSG.Mehrphasen4a.anordnungsFristEnde a = (dauer .stufenAnordnung).ab a := by
   exact ⟨rfl, rfl, rfl, rfl⟩
+
+/-- Führerschein: vorläufiger Führerschein, Weiterfahren, Alter des Gutachtens und Befundfrist rechnen mit der Dauer der Tabelle. -/
+theorem wirkt_fuehrerschein_papiere (a antrag t : Datum) (ov : Grundlagen.Wertung.Wertung) :
+    FSG.Pruefung.vorlaeufigLetzterTag a = (dauer .vorlaeufigerFuehrerschein).ab a ∧
+    FSG.Gutachten.weiterlenken a antrag t ov false = Grundlagen.Wertung.Wertung.und
+      (Grundlagen.Wertung.Wertung.ofBool (Datum.le antrag a && Datum.lt a t && Datum.le t ((dauer .weiterfahrenBefristung).ab a) && !false)) ov ∧
+    FSG.Gutachten.gutachtenAktuell a t = Datum.le t ((dauer .gutachtenAlter).ab a) ∧
+    FSG.Zuverlaessigkeit7.befundRechtzeitig a t =
+      Grundlagen.MaterielleFrist.inFristVerschiebungOffen Grundlagen.Fristende.argKalender ((dauer .kontrollbefund).ab a) t := by
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+/-- Feststellungsbescheid: Am letzten Tag der zwei Wochen ist der Antrag rechtzeitig. -/
+theorem feststellung_zwei_wochen :
+    FSG.Pruefung.feststellungsantragRechtzeitig true ⟨2026, 12, 9⟩ ((dauer .feststellungsbescheid).ab ⟨2026, 12, 9⟩) = .ja := by
+  decide +kernel
 
 /-- Verwaltung: die Funktionen verwenden die Dauer der Tabelle (für Ausfertigung und Übergabe nach dem 30. April 2020;
     zum Frühjahr 2020 siehe `VStG.Strafverfahren`). -/

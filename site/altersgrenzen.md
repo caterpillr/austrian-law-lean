@@ -7,7 +7,7 @@ Geburt bis zur Pension. Das Alter allein genügt oft nicht: Wer etwas darf, muss
 <b>Inoffiziell, keine Rechtsauskunft.</b> Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
 </div>
 
-**Nach Alter:** [Bis 13 (24)](#bis-13-jahre) · [14 (24)](#14-jahre) · [15 bis 17 (42)](#15-bis-17-jahre) · [18 (38)](#18-jahre) · [19 bis 28 (26)](#19-bis-28-jahre) · [Ab 30 (21)](#ab-30-jahren)
+**Nach Alter:** [Bis 13 (24)](#bis-13-jahre) · [14 (24)](#14-jahre) · [15 bis 17 (42)](#15-bis-17-jahre) · [18 (38)](#18-jahre) · [19 bis 28 (27)](#19-bis-28-jahre) · [Ab 30 (21)](#ab-30-jahren)
 
 **Weiter unten:** [Außerdem wissen](#was-sie-auerdem-wissen-sollten) · [Feuerwehr, Jagd, Fischerei](#feuerwehr-jagd-und-fischerei) · [„Mit 18“](#was-heit-mit-18) · [Pensionsalter der Frauen](#regelpensionsalter-der-frauen) · [Alkohol und Tabak](#jugendschutz-alkohol-und-tabak)
 
@@ -169,6 +169,7 @@ Mit 18 sind Sie volljährig; viele Gesetze knüpfen daran an.
 |---|---|---|---|---|
 | 19 | Schule und Ausbildung | Die letzte Teilprüfung der Berufsreifeprüfung ist möglich. | am Geburtstag | [§ 4 Berufsreifeprüfungsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192070/NOR40192070.html) · [Modell](AustrianLawLean/BRPG/Zugang.lean) |
 | 20 | Verkehr | Großes Motorrad (Klasse A), wenn Sie A2 zwei Jahre hatten. | am Geburtstag | [§ 6 Führerscheingesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40188561/NOR40188561.html) · [Modell](AustrianLawLean/FSG/Mindestalter.lean) |
+| 20 | Verkehr | Mit dem Führerschein für Traktoren (Klasse F) endet die 0,1-Promille-Grenze des Führerscheingesetzes; andere Alkoholgrenzen gelten weiter. | am Geburtstag | [§ 6 Führerscheingesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40188561/NOR40188561.html) · [Modell](AustrianLawLean/FSG/Mindestalter6.lean) |
 | 20 | Schule und Ausbildung | An einer Fachhochschule zur Studienberechtigungsprüfung antreten, wenn Sie passende Vorbildung nachweisen. | am Geburtstag | [§ 5 Fachhochschulgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40196358/NOR40196358.html) · [Modell](AustrianLawLean/FHG/Studienberechtigung.lean) |
 | 21 | Familie und Recht | Sie sind vor Gericht kein „junger Erwachsener“ mehr. | um den Geburtstag | [§ 1 Jugendgerichtsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40221713/NOR40221713.html) · [Modell](AustrianLawLean/JGG/Strafmuendigkeit.lean) |
 | 21 | Verkehr | Lkw-Führerschein (Klasse C); den kleineren C1 gibt es schon mit 18. | am Geburtstag | [§ 6 Führerscheingesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40188561/NOR40188561.html) · [Modell](AustrianLawLean/FSG/Mindestalter.lean) |

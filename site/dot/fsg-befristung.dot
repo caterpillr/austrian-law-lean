@@ -1,0 +1,31 @@
+digraph "Meine Befristung läuft ab: Darf ich weiterfahren?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Meine Befristung läuft ab: Darf ich weiterfahren?"; labelloc=t; fontname="Helvetica";
+  "abgelaufen" [label="Ist Ihre Befristung\nschon abgelaufen?", URL="docs/AustrianLawLean/FSG/Gesundheit8.html#AustrianLawLean.FSG.Gesundheit8.weiterfahrRecht", tooltip="Ist Ihre Befristung schon abgelaufen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277336/NOR40277336.html", fillcolor="#dbe9f7"];
+  "rechtzeitig" [label="Haben Sie die Verlängerung\nnoch vor dem Ablauf beantragt?", URL="docs/AustrianLawLean/FSG/Gesundheit8.html#AustrianLawLean.FSG.Gesundheit8.weiterfahrRecht", tooltip="Haben Sie die Verlängerung noch vor dem Ablauf beantragt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277336/NOR40277336.html", fillcolor="#f2f2f2"];
+  "abgewiesen" [label="Hat die Behörde Ihren Antrag\nschon mit Bescheid abgewiesen?", URL="docs/AustrianLawLean/FSG/Gesundheit8.html#AustrianLawLean.FSG.Gesundheit8.weiterfahrRecht", tooltip="Hat die Behörde Ihren Antrag schon mit Bescheid abgewiesen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277336/NOR40277336.html", fillcolor="#f2f2f2"];
+  "monate" [label="Sind seit dem Ablauf\nmehr als drei Monate vergangen?", URL="docs/AustrianLawLean/FSG/Gesundheit8.html#AustrianLawLean.FSG.Gesundheit8.weiterfahrRecht", tooltip="Sind seit dem Ablauf mehr als drei Monate vergangen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277336/NOR40277336.html", fillcolor="#f2f2f2"];
+  "verschulden" [label="Lag es nicht an Ihnen, dass die\nVerlängerung nicht rechtzeitig kam?", URL="docs/AustrianLawLean/FSG/Gesundheit8.html#AustrianLawLean.FSG.Gesundheit8.weiterfahrRecht", tooltip="Lag es nicht an Ihnen, dass die Verlängerung nicht rechtzeitig kam?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277336/NOR40277336.html", fillcolor="#f2f2f2"];
+  "ort" [label="Fahren Sie in Österreich, in Ihrer\nbisherigen Klasse, und wurde Ihnen\ndie Berechtigung nicht entzogen?", URL="docs/AustrianLawLean/FSG/Gesundheit8.html#AustrianLawLean.FSG.Gesundheit8.weiterfahrRecht", tooltip="Fahren Sie in Österreich, in Ihrer bisherigen Klasse, und wurde Ihnen die Berechtigung nicht entzogen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277336/NOR40277336.html", fillcolor="#f2f2f2"];
+  "b-gilt" [label="Ja. Bis zum letzten Tag der\nBefristung gilt Ihre Lenkberechtigung,\nsolange sie Ihnen nicht entzogen wird.", URL="docs/AustrianLawLean/FSG/Gesundheit8.html#AustrianLawLean.FSG.Gesundheit8.weiterfahrRecht", tooltip="Ja. Bis zum letzten Tag der Befristung gilt Ihre Lenkberechtigung, solange sie Ihnen nicht entzogen wird.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277336/NOR40277336.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-spaet" [label="Nein. Ohne Antrag vor dem Ablauf\ngibt es kein Weiterfahren.", URL="docs/AustrianLawLean/FSG/Gesundheit8.html#AustrianLawLean.FSG.Gesundheit8.weiterfahrRecht", tooltip="Nein. Ohne Antrag vor dem Ablauf gibt es kein Weiterfahren.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277336/NOR40277336.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-abgewiesen" [label="Nein. Mit dem abweisenden Bescheid\nendet die Berechtigung.", URL="docs/AustrianLawLean/FSG/Gesundheit8.html#AustrianLawLean.FSG.Gesundheit8.weiterfahrRecht", tooltip="Nein. Mit dem abweisenden Bescheid endet die Berechtigung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277336/NOR40277336.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-monate" [label="Nein. Länger als drei Monate\nnach dem Ablauf geht es nicht.", URL="docs/AustrianLawLean/FSG/Gesundheit8.html#AustrianLawLean.FSG.Gesundheit8.weiterfahrRecht", tooltip="Nein. Länger als drei Monate nach dem Ablauf geht es nicht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277336/NOR40277336.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-verschuldet" [label="Nein. Sie dürfen nur weiterfahren,\nwenn die Verspätung nicht\nan Ihnen liegt.", URL="docs/AustrianLawLean/FSG/Gesundheit8.html#AustrianLawLean.FSG.Gesundheit8.weiterfahrRecht", tooltip="Nein. Sie dürfen nur weiterfahren, wenn die Verspätung nicht an Ihnen liegt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277336/NOR40277336.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-ort" [label="Nein. Die Berechtigung gilt nur in\nÖsterreich, in Ihrer Klasse und\nnicht nach einer Entziehung.", URL="docs/AustrianLawLean/FSG/Gesundheit8.html#AustrianLawLean.FSG.Gesundheit8.weiterfahrRecht", tooltip="Nein. Die Berechtigung gilt nur in Österreich, in Ihrer Klasse und nicht nach einer Entziehung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277336/NOR40277336.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-weiter" [label="Ja. Nehmen Sie die Bestätigung\nder Behörde über Ihren Antrag mit.", URL="docs/AustrianLawLean/FSG/Gesundheit8.html#AustrianLawLean.FSG.Gesundheit8.weiterfahrRecht", tooltip="Ja. Nehmen Sie die Bestätigung der Behörde über Ihren Antrag mit.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277336/NOR40277336.html", fillcolor="#d0d0d0", peripheries=2];
+  "abgelaufen" -> "rechtzeitig" [label="ja"];
+  "abgelaufen" -> "b-gilt" [label="nein"];
+  "rechtzeitig" -> "abgewiesen" [label="ja"];
+  "rechtzeitig" -> "b-spaet" [label="nein"];
+  "abgewiesen" -> "b-abgewiesen" [label="ja"];
+  "abgewiesen" -> "monate" [label="nein"];
+  "monate" -> "b-monate" [label="ja"];
+  "monate" -> "verschulden" [label="nein"];
+  "verschulden" -> "ort" [label="ja"];
+  "verschulden" -> "b-verschuldet" [label="nein"];
+  "ort" -> "b-weiter" [label="ja"];
+  "ort" -> "b-ort" [label="nein"];
+}
