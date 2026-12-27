@@ -51,7 +51,7 @@ kein Praxisfall (kein gefestigter Rechtssatz mit Zahlen).
 ## Nicht modelliert
 
 * Lehrlinge (§ 21a Abs 3 Satz 2, Verordnung § 1 Abs 3: für sie ist der Stundenlohn ohne den Zuschlag von 20 % zugrunde zu legen; das Modell rechnet immer mit dem um 20 % erhöhten Stundenlohn und gilt daher nicht für Lehrlinge), Teilzeit (§ 21a Abs 4: Stundenlohn mal vereinbarte Stunden durch regelmäßige Wochenstunden der übrigen Arbeitnehmer), fallweise Beschäftigte (Abs 4a), Akkord (Abs 5, 6), Zuschläge für die Zeiten, die die Kasse selbst zu leisten hat (Abs 7), überlassene Arbeitnehmer (Abs 9).
-* Die Zuschläge für Schichturlaub, Winterfeiertage und Abfertigung (Verordnung §§ 3a, 4, 5), die Nebenleistungen (§ 3 der Verordnung), die Anwartschaft für den Zusatzurlaub, die Auszahlung (§ 8 Abs 5 bis 8: besonderes Konto, Zinsen), der Anspruchsverlust nach § 4a (acht Zuschlagszeiträume).
+* Die Zuschläge für Schichturlaub, Winterfeiertage und Abfertigung (Verordnung §§ 3a, 4, 5) stehen in `BUAG.Zuschlaege`. Nicht modelliert: die Nebenleistungen (§ 3 der Verordnung), die Anwartschaft für den Zusatzurlaub, die Auszahlung (§ 8 Abs 5 bis 8: besonderes Konto, Zinsen), der Anspruchsverlust nach § 4a (acht Zuschlagszeiträume).
 * Die Höhe des Urlaubsentgelts bei einer Lohnerhöhung in der Anwartschaftsperiode (§ 8 Abs 1 Satz 3), Auszahlungstermin der Ersatzleistung (§ 9 Abs 5: der 10. des Folgemonats), das Teilabfindungsrecht (§ 10 Abs 1a), die Höhe der Abfindung selbst (im Ausmaß der Anwartschaften, hier nur der Anspruch).
 
 Keine Rechtsauskunft. Siehe README.
