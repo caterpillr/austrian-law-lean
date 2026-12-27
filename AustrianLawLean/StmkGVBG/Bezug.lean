@@ -48,9 +48,9 @@ Jede Funktion mit Stichtag gibt vor dem Tag der genannten Fassung `none`: §§ 2
 * **Arbeitstag (§ 20 Abs 1):** nicht Samstag, Sonntag oder gesetzlicher Feiertag. Ein Dienstplan mit anderen Arbeitstagen
   ist nicht berücksichtigt.
 * **Binnen einem Monat (§ 20 Abs 2):** Fällt das Ende auf einen freien Tag, rückt es nach § 903 ABGB.
-* **Verjährung (§ 21e):** Die Frist läuft ab dem Tag der Leistung; ihr Ende rückt nach § 903 ABGB. Überlappt sie die Zeit vom
-  22. März bis 30. April 2020, ist eine sonst abgelaufene Frist `offen` (Fristenhemmung des 1. COVID-19-JuBG, nicht gerechnet).
-  Behauptete Hemmung oder Unterbrechung ebenso.
+* **Verjährung (§ 21e):** Die Frist läuft ab dem Tag der Leistung. Ob ihr Ende auf den nächsten Werktag rückt, sagt die Stelle
+  nicht (`offen`). Die Fristenhemmung 2020 (1. COVID-19-JuBG) wird nicht gerechnet; in den 40 Tagen nach dem Ende `offen`.
+* **§ 41a:** Die Zeit ab dem 11. November 2014 zählt nicht; wer an diesem Tag noch nicht verjährt war, kann weiter geltend machen.
 
 ## Befunde
 
@@ -91,11 +91,18 @@ vorhergehende Arbeitstag (Samstag, Sonntag und Feiertage sind keine). -/
 def arbeitstagBis (k : Fristende.Fristkalender) (tag : Datum) : AustrianLawLean.AVG.Fristen.Tag :=
   Fristende.rueckVerschiebeP (Fristende.Regel.art5.frei k false) AustrianLawLean.AVG.Fristen.maxVerschiebung tag.toTag
 
-/-- § 20 Abs 1: Auszahlungstag des Monatsentgelts eines Monats. `none` vor August 2002.
+/-- § 20 Abs 1: Auszahlungstag des Monatsentgelts eines Monats: am 15. oder am vorhergehenden Arbeitstag, spätestens aber am
+Ende des Dienstverhältnisses (`dienstende`, `none` wenn keines bevorsteht). `none` vor August 2002.
 
 @key 20001642/p20/abs1 -/
-def auszahlungMonat (k : Fristende.Fristkalender) (jahr monat : Nat) : Option AustrianLawLean.AVG.Fristen.Tag :=
-  if Datum.lt ⟨jahr, monat, 15⟩ seit2002 then none else some (arbeitstagBis k ⟨jahr, monat, 15⟩)
+def auszahlungMonat (k : Fristende.Fristkalender) (jahr monat : Nat) (dienstende : Option Datum) :
+    Option AustrianLawLean.AVG.Fristen.Tag :=
+  if Datum.lt ⟨jahr, monat, 15⟩ seit2002 then none
+  else
+    let t := arbeitstagBis k ⟨jahr, monat, 15⟩
+    match dienstende with
+    | none => some t
+    | some e => some (if e.toTag < t then e.toTag else t)
 
 /-- § 20 Abs 2: Monat, an dessen 15. die Sonderzahlung eines Kalendervierteljahres auszuzahlen ist. Das vierte Vierteljahr
 im November, nicht im Dezember. `none` ohne das Vierteljahr 1 bis 4.
@@ -113,7 +120,7 @@ def sonderzahlungMonat (vierteljahr : Nat) : Option Nat :=
 
 @key 20001642/p20/abs2 -/
 def auszahlungSonderzahlung (k : Fristende.Fristkalender) (jahr vierteljahr : Nat) : Option AustrianLawLean.AVG.Fristen.Tag :=
-  (sonderzahlungMonat vierteljahr).bind fun m => auszahlungMonat k jahr m
+  (sonderzahlungMonat vierteljahr).bind fun m => auszahlungMonat k jahr m none
 
 /-- § 20 Abs 2 Satz 3: Ist die Sonderzahlung eines vor Quartalsende Ausgeschiedenen am `tag` noch rechtzeitig (binnen einem
 Monat nach der Beendigung `ende`)? `none` vor dem 20. August 2002.
@@ -139,12 +146,14 @@ def teilmonat (jahr monatNr : Nat) (monatCent tage : Nat) : Option Nat :=
   else if Datum.tageImMonat jahr monatNr ≤ tage then some monatCent
   else some ((monatCent * tage + 150) / 300 * 10)
 
-/-- § 21c Abs 3: Entgelt für den `n`-ten Monat (ab 1) nach einem vom Dienstgeber verschuldeten vorzeitigen Austritt: in den
-ersten drei Monaten ungekürzt, danach unter Einrechnung des Ersparten oder Erworbenen.
+/-- § 21c Abs 3: Entgelt für den `n`-ten Monat (ab 1) nach einem vom Dienstgeber verschuldeten vorzeitigen Austritt. Der
+Zeitraum reicht `zeitraum` Monate (bis zum Vertragsablauf oder zur ordnungsgemäßen Kündigung); in den ersten drei Monaten
+ungekürzt, danach unter Einrechnung des Ersparten oder Erworbenen.
 
 @key 20001642/p21c/abs3 -/
-def entgeltNachAustritt (austritt : Datum) (n monatCent erspartCent : Nat) : Option Nat :=
-  if Datum.lt austritt seit2002 then none else some (if n ≤ 3 then monatCent else monatCent - erspartCent)
+def entgeltNachAustritt (austritt : Datum) (zeitraum n monatCent erspartCent : Nat) : Option Nat :=
+  if Datum.lt austritt seit2002 then none
+  else some (if n = 0 || zeitraum < n then 0 else if n ≤ 3 then monatCent else monatCent - erspartCent)
 
 /-! ## Übergenuss (§ 21d) -/
 
@@ -155,39 +164,58 @@ def entgeltNachAustritt (austritt : Datum) (n monatCent erspartCent : Nat) : Opt
 def ersatzpflichtig (stichtag : Datum) (guterGlaube : Wertung) : Option Wertung :=
   if Datum.lt stichtag ⟨2015, 3, 1⟩ then none else some (Wertung.nicht guterGlaube)
 
-/-- § 21d Abs 2: Frühester Tag des Abzugs: ein Monat nach der schriftlichen Verständigung am `verstaendigt`.
+/-- § 21d Abs 2: Darf am `tag` abgezogen werden? Erst nach Ablauf der einmonatigen Frist ab der Verständigung `verstaendigt`; am
+letzten Tag der Frist `offen`. `none` vor dem 1. März 2015.
 
 @key 20001642/p21d/abs2 -/
-def abzugAb (verstaendigt : Datum) : Option Datum :=
-  if Datum.lt verstaendigt ⟨2015, 3, 1⟩ then none else some (Datum.plusMonate verstaendigt 1)
+def abzugZulaessig (verstaendigt tag : Datum) : Option Wertung :=
+  if Datum.lt verstaendigt ⟨2015, 3, 1⟩ then none
+  else
+    let ende := Datum.plusMonate verstaendigt 1
+    some (if Datum.lt tag ende then .nein else if tag = ende then .offen else .ja)
 
 /-! ## Verjährung (§ 21e, § 41a) -/
 
-/-- § 21e mit § 41a: Ist ein Anspruch auf eine Leistung, die am `leistung` erbracht wurde, am `tag` noch geltend zu machen
-(drei Jahre)? `vorrueckung18` ist der Fall des § 41a (Vorrückung wegen Zeiten vor dem 18. Geburtstag): Der Zeitraum ab dem
-11. November 2014 zählt nicht, das Modell gibt dann `offen` statt `nein`. Hemmung und die Fristenhemmung 2020 ebenso. `none`
-vor dem 11. November 2014.
+/-- Ende einer Verjährungsfrist `ende`, gesehen am `tag`: Bis zum rechnerischen Tag `ja`. Eine Verschiebung des Endes auf den
+nächsten Werktag ordnet die Stelle nicht an (`offen`). Überlappt die Frist die Hemmung vom 22. März bis 30. April 2020
+(`ueberlappt`), ist bis 40 Tage danach `offen`. Eine behauptete Hemmung oder Unterbrechung ergibt nach dem Ende `offen`. -/
+def verjaehrungsStand (k : Fristende.Fristkalender) (ende tag : Datum) (hemmung ueberlappt : Bool) : Wertung :=
+  if Datum.le tag ende then .ja
+  else if hemmung then .offen
+  else
+    let grenze := if ueberlappt then Datum.plusTage ende 40 else ende
+    match MaterielleFrist.inFrist k grenze tag with
+    | .nein => .nein
+    | _ => .offen
+
+/-- Überlappt die Frist von `leistung` bis `ende` die Fristenhemmung 2020? -/
+def ueberlappt2020 (leistung ende : Datum) : Bool :=
+  Datum.lt leistung ⟨2020, 5, 1⟩ && Datum.le ⟨2020, 3, 22⟩ ende
+
+/-- § 21e Abs 1 mit § 41a: Ist ein Anspruch auf eine Leistung, die am `leistung` erbracht wurde, am `tag` noch geltend zu machen
+(drei Jahre)? `vorrueckung18` ist der Fall des § 41a (Vorrückung wegen Zeiten vor dem 18. Geburtstag): Die Zeit ab dem
+11. November 2014 zählt nicht; was an diesem Tag noch nicht verjährt war, bleibt geltend zu machen, auch wenn die Leistung
+davor liegt. Ohne § 41a `none` vor dem 11. November 2014.
 
 @key 20001642/p21e/abs1
 @key 20001642/p41a -/
 def anspruchNichtVerjaehrt (k : Fristende.Fristkalender) (leistung tag : Datum) (hemmung vorrueckung18 : Bool) :
     Option Wertung :=
-  if Datum.lt leistung ⟨2014, 11, 11⟩ then none
-  else
-    let ende := Datum.plusJahre leistung 3
-    let ueberlappt2020 := Datum.lt leistung ⟨2020, 5, 1⟩ && Datum.le ⟨2020, 3, 22⟩ ende
-    some (MaterielleFrist.inFristMitHemmung k ende tag (hemmung || ueberlappt2020 || vorrueckung18))
+  let ende := Datum.plusJahre leistung 3
+  if vorrueckung18 then
+    some (if Datum.le ⟨2014, 11, 11⟩ ende || Datum.le tag ende then .ja else if hemmung then .offen else .nein)
+  else if Datum.lt leistung ⟨2014, 11, 11⟩ then none
+  else some (verjaehrungsStand k ende tag hemmung (ueberlappt2020 leistung ende))
 
 /-- § 21e Abs 2: Ist das Recht auf Rückforderung einer am `entrichtet` entrichteten Leistung am `tag` noch nicht verjährt (drei
-Jahre)? Behauptete Hemmung und die Fristenhemmung 2020 ergeben `offen`. `none` vor dem 11. November 2014.
+Jahre)? Offene Fälle wie in `verjaehrungsStand`. `none` vor dem 11. November 2014.
 
 @key 20001642/p21e/abs2 -/
 def rueckforderungNichtVerjaehrt (k : Fristende.Fristkalender) (entrichtet tag : Datum) (hemmung : Bool) : Option Wertung :=
   if Datum.lt entrichtet ⟨2014, 11, 11⟩ then none
   else
     let ende := Datum.plusJahre entrichtet 3
-    let ueberlappt2020 := Datum.lt entrichtet ⟨2020, 5, 1⟩ && Datum.le ⟨2020, 3, 22⟩ ende
-    some (MaterielleFrist.inFristMitHemmung k ende tag (hemmung || ueberlappt2020))
+    some (verjaehrungsStand k ende tag hemmung (ueberlappt2020 entrichtet ende))
 
 /-! ## Beginn und Ende des Anspruchs (§ 21c Abs 1 und 3) -/
 
@@ -211,17 +239,18 @@ def kontoVorsorgePflicht (stichtag : Datum) (voruebergehenderBedarf : Bool) : Op
 /-! ## Vorschuss (§ 32) -/
 
 /-- § 32 Abs 1 bis 3: Ist ein Vorschuss in Höhe `betrag` mit Rückzahlung in `monate` Monaten im Rahmen? Höchstens das
-Dreifache des Monatsentgelts, bei besonders berücksichtigungswürdigen Fällen mehr; höchstens 30 Monate; nicht bei
+Dreifache des Monatsentgelts, bei besonders berücksichtigungswürdigen Fällen mehr; nur bei unverschuldeter Notlage oder
+sonst berücksichtigungswürdigen Gründen (`grund`); höchstens 30 Monate; nicht bei
 befristetem oder Probeverhältnis ohne Gemeinderat. `ja` heißt nur: zulässig („kann“).
 
 @key 20001642/p32/abs1
 @key 20001642/p32/abs2
 @key 20001642/p32/abs3 -/
-def vorschussImRahmen (betrag monatsentgelt monate : Nat) (besonders : Wertung)
+def vorschussImRahmen (betrag monatsentgelt monate : Nat) (grund besonders : Wertung)
     (befristetOderProbe gemeinderat : Bool) : Wertung :=
   if 30 < monate || (befristetOderProbe && !gemeinderat) then .nein
-  else if betrag ≤ 3 * monatsentgelt then .ja
-  else besonders
+  else if betrag ≤ 3 * monatsentgelt then grund
+  else Wertung.und grund besonders
 
 /-! ## Grenzfälle und Sätze -/
 
@@ -239,42 +268,56 @@ theorem stmk_dreissigstel :
 
 theorem stmk_rundung_und_austritt :
     aufZehnCent 104 = 100 ∧ aufZehnCent 105 = 110 ∧ aufZehnCent 0 = 0 ∧
-    entgeltNachAustritt ⟨2027, 1, 1⟩ 1 200000 50000 = some 200000 ∧
-    entgeltNachAustritt ⟨2027, 1, 1⟩ 3 200000 50000 = some 200000 ∧
-    entgeltNachAustritt ⟨2027, 1, 1⟩ 4 200000 50000 = some 150000 ∧
-    entgeltNachAustritt ⟨2027, 1, 1⟩ 4 200000 250000 = some 0 ∧
-    entgeltNachAustritt ⟨2002, 8, 19⟩ 4 200000 50000 = none := by decide +kernel
+    entgeltNachAustritt ⟨2027, 1, 1⟩ 6 1 200000 50000 = some 200000 ∧
+    entgeltNachAustritt ⟨2027, 1, 1⟩ 6 3 200000 50000 = some 200000 ∧
+    entgeltNachAustritt ⟨2027, 1, 1⟩ 6 4 200000 50000 = some 150000 ∧
+    entgeltNachAustritt ⟨2027, 1, 1⟩ 6 4 200000 250000 = some 0 ∧
+    entgeltNachAustritt ⟨2027, 1, 1⟩ 6 6 200000 0 = some 200000 ∧
+    entgeltNachAustritt ⟨2027, 1, 1⟩ 6 7 200000 0 = some 0 ∧
+    entgeltNachAustritt ⟨2027, 1, 1⟩ 6 0 200000 0 = some 0 ∧
+    entgeltNachAustritt ⟨2002, 8, 19⟩ 6 4 200000 50000 = none := by decide +kernel
 
 /-- 15. Mai 2027 ist ein Samstag, der 14. Mai Arbeitstag; der 15. November 2027 ist ein Montag. Im August 2027 ist der 15.
 Sonntag und Feiertag, ausgezahlt wird am Freitag, dem 13. -/
 theorem stmk_auszahlungstag :
-    auszahlungMonat Fristende.argKalender 2027 5 = some (Datum.toTag ⟨2027, 5, 14⟩) ∧
-    auszahlungMonat Fristende.argKalender 2027 8 = some (Datum.toTag ⟨2027, 8, 13⟩) ∧
-    auszahlungMonat Fristende.argKalender 2027 9 = some (Datum.toTag ⟨2027, 9, 15⟩) ∧
+    auszahlungMonat Fristende.argKalender 2027 5 none = some (Datum.toTag ⟨2027, 5, 14⟩) ∧
+    auszahlungMonat Fristende.argKalender 2027 8 none = some (Datum.toTag ⟨2027, 8, 13⟩) ∧
+    auszahlungMonat Fristende.argKalender 2027 9 none = some (Datum.toTag ⟨2027, 9, 15⟩) ∧
     auszahlungSonderzahlung Fristende.argKalender 2027 1 = some (Datum.toTag ⟨2027, 3, 15⟩) ∧
     auszahlungSonderzahlung Fristende.argKalender 2027 4 = some (Datum.toTag ⟨2027, 11, 15⟩) ∧
     auszahlungSonderzahlung Fristende.argKalender 2027 5 = none ∧
-    auszahlungMonat Fristende.argKalender 2002 8 = none ∧
+    auszahlungMonat Fristende.argKalender 2002 8 none = none ∧
+    auszahlungMonat Fristende.argKalender 2027 5 (some ⟨2027, 5, 10⟩) = some (Datum.toTag ⟨2027, 5, 10⟩) ∧
+    auszahlungMonat Fristende.argKalender 2027 5 (some ⟨2027, 5, 20⟩) = some (Datum.toTag ⟨2027, 5, 14⟩) ∧
     sonderzahlungMonat 2 = some 6 ∧ sonderzahlungMonat 3 = some 9 := by decide +kernel
 
 theorem stmk_verjaehrung_grenze :
     anspruchNichtVerjaehrt Fristende.argKalender ⟨2027, 3, 1⟩ ⟨2030, 3, 1⟩ false false = some .ja ∧
     anspruchNichtVerjaehrt Fristende.argKalender ⟨2027, 3, 1⟩ ⟨2030, 3, 2⟩ false false = some .nein ∧
     anspruchNichtVerjaehrt Fristende.argKalender ⟨2027, 3, 1⟩ ⟨2030, 3, 2⟩ true false = some .offen ∧
-    anspruchNichtVerjaehrt Fristende.argKalender ⟨2027, 3, 1⟩ ⟨2030, 3, 2⟩ false true = some .offen ∧
-    anspruchNichtVerjaehrt Fristende.argKalender ⟨2018, 3, 1⟩ ⟨2021, 6, 1⟩ false false = some .offen ∧
+    anspruchNichtVerjaehrt Fristende.argKalender ⟨2027, 3, 1⟩ ⟨2030, 3, 2⟩ false true = some .ja ∧
+    anspruchNichtVerjaehrt Fristende.argKalender ⟨2018, 3, 1⟩ ⟨2021, 4, 1⟩ false false = some .offen ∧
+    anspruchNichtVerjaehrt Fristende.argKalender ⟨2018, 3, 1⟩ ⟨2021, 6, 1⟩ false false = some .nein ∧
     anspruchNichtVerjaehrt Fristende.argKalender ⟨2014, 11, 10⟩ ⟨2015, 1, 1⟩ false false = none ∧
+    anspruchNichtVerjaehrt Fristende.argKalender ⟨2012, 1, 1⟩ ⟨2027, 1, 1⟩ false true = some .ja ∧
+    anspruchNichtVerjaehrt Fristende.argKalender ⟨2011, 11, 10⟩ ⟨2027, 1, 1⟩ false true = some .nein ∧
+    anspruchNichtVerjaehrt Fristende.argKalender ⟨2011, 11, 11⟩ ⟨2027, 1, 1⟩ false true = some .ja ∧
+    anspruchNichtVerjaehrt Fristende.argKalender ⟨2027, 5, 1⟩ ⟨2030, 5, 2⟩ false false = some .offen ∧
+    anspruchNichtVerjaehrt Fristende.argKalender ⟨2018, 3, 1⟩ ⟨2029, 1, 1⟩ false false = some .nein ∧
     ersatzpflichtig ⟨2027, 1, 1⟩ .ja = some .nein ∧ ersatzpflichtig ⟨2027, 1, 1⟩ .nein = some .ja ∧
     ersatzpflichtig ⟨2015, 2, 28⟩ .nein = none ∧
-    abzugAb ⟨2027, 1, 31⟩ = some ⟨2027, 2, 28⟩ ∧ abzugAb ⟨2015, 2, 28⟩ = none := by decide +kernel
+    abzugZulaessig ⟨2027, 1, 15⟩ ⟨2027, 2, 14⟩ = some .nein ∧ abzugZulaessig ⟨2027, 1, 15⟩ ⟨2027, 2, 15⟩ = some .offen ∧
+    abzugZulaessig ⟨2027, 1, 15⟩ ⟨2027, 2, 16⟩ = some .ja ∧ abzugZulaessig ⟨2015, 2, 28⟩ ⟨2015, 4, 1⟩ = none := by decide +kernel
 
 theorem stmk_vorschuss_grenze :
-    vorschussImRahmen 900000 300000 30 .nein false false = .ja ∧
-    vorschussImRahmen 900001 300000 30 .nein false false = .nein ∧
-    vorschussImRahmen 900001 300000 30 .offen false false = .offen ∧
-    vorschussImRahmen 900000 300000 31 .ja false false = .nein ∧
-    vorschussImRahmen 100 300000 10 .ja true false = .nein ∧
-    vorschussImRahmen 100 300000 10 .ja true true = .ja ∧
+    vorschussImRahmen 900000 300000 30 .ja .nein false false = .ja ∧
+    vorschussImRahmen 900001 300000 30 .ja .nein false false = .nein ∧
+    vorschussImRahmen 900001 300000 30 .ja .offen false false = .offen ∧
+    vorschussImRahmen 900000 300000 31 .ja .ja false false = .nein ∧
+    vorschussImRahmen 100 300000 10 .ja .ja true false = .nein ∧
+    vorschussImRahmen 100 300000 10 .ja .ja true true = .ja ∧
+    vorschussImRahmen 100 300000 10 .nein .ja false false = .nein ∧
+    vorschussImRahmen 100 300000 10 .offen .ja false false = .offen ∧
     nachAusscheidenRechtzeitig Fristende.argKalender ⟨2027, 3, 2⟩ ⟨2027, 4, 2⟩ = some .ja ∧
     nachAusscheidenRechtzeitig Fristende.argKalender ⟨2027, 3, 2⟩ ⟨2027, 4, 3⟩ = some .nein := by decide +kernel
 
@@ -282,7 +325,8 @@ theorem stmk_rueckforderung_und_anspruch :
     rueckforderungNichtVerjaehrt Fristende.argKalender ⟨2027, 3, 1⟩ ⟨2030, 3, 1⟩ false = some .ja ∧
     rueckforderungNichtVerjaehrt Fristende.argKalender ⟨2027, 3, 1⟩ ⟨2030, 3, 2⟩ false = some .nein ∧
     rueckforderungNichtVerjaehrt Fristende.argKalender ⟨2027, 3, 1⟩ ⟨2030, 3, 2⟩ true = some .offen ∧
-    rueckforderungNichtVerjaehrt Fristende.argKalender ⟨2018, 3, 1⟩ ⟨2021, 6, 1⟩ false = some .offen ∧
+    rueckforderungNichtVerjaehrt Fristende.argKalender ⟨2018, 3, 1⟩ ⟨2021, 4, 1⟩ false = some .offen ∧
+    rueckforderungNichtVerjaehrt Fristende.argKalender ⟨2018, 3, 1⟩ ⟨2021, 6, 1⟩ false = some .nein ∧
     rueckforderungNichtVerjaehrt Fristende.argKalender ⟨2014, 11, 10⟩ ⟨2015, 1, 1⟩ false = none ∧
     anspruchAm ⟨2027, 2, 1⟩ ⟨2027, 6, 30⟩ ⟨2027, 1, 31⟩ = some false ∧
     anspruchAm ⟨2027, 2, 1⟩ ⟨2027, 6, 30⟩ ⟨2027, 2, 1⟩ = some true ∧
