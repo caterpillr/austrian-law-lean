@@ -602,7 +602,7 @@ theorem mschg_bandbreite_lehrperson :
     let k := fun s n => bandbreiteLehrperson .bund s g none 2000 n
     k .vertragslehrperson 1600 = .regel true ∧ k .vertragslehrperson 1601 = .regel false ∧
     k .landesvertragslehrperson 600 = .regel true ∧ k .landesvertragslehrperson 599 = .regel false ∧
-    k .landeslehrerin 1000 = .nichtErfasst ∧
+    k .landeslehrerin 1000 = .nichtErfasst ∧ k .unbekannt 1000 = .stellungOffen ∧
     bandbreiteLehrperson .bund .vertragslehrperson ⟨2015, 12, 31⟩ none 2000 1000 = .vorStichtag ∧
     bandbreiteLehrperson .bund .vertragslehrperson ⟨2016, 1, 1⟩ none 2000 1000 = .regel true := by decide +kernel
 
@@ -768,6 +768,14 @@ theorem mschg_uebrige_bedienstete :
       = .regel (.nachParagraph15h .nurVereinbarung) ∧
     uebrigeBedienstete .bund .vertragslehrperson am .ja .nein 20 { l with stundenNeu := 20 }
       = .regel (.nachParagraph15h .ausgeschlossen) ∧
+    uebrigeBedienstete .bund .vertragslehrperson am .ja .nein 20 { l with dienstverhaeltnisMonate := 36 }
+      = .regel (.nachParagraph15h .rechtsanspruch) ∧
+    uebrigeBedienstete .bund .vertragslehrperson am .ja .nein 20 { l with dienstverhaeltnisMonate := 35 }
+      = .regel (.nachParagraph15h .nurVereinbarung) ∧
+    uebrigeBedienstete .bund .vertragslehrperson am .ja .nein 20 { l with dienstnehmerImBetrieb := 21 }
+      = .regel (.nachParagraph15h .rechtsanspruch) ∧
+    uebrigeBedienstete .bund .vertragslehrperson am .ja .nein 20 { l with dienstnehmerImBetrieb := 20 }
+      = .regel (.nachParagraph15h .nurVereinbarung) ∧
     uebrigeBedienstete .bund .bundesbeamtin am .ja .nein 0 z = .nichtErfasst ∧
     uebrigeBedienstete .bund .richterin am .ja .nein 0 z = .nichtErfasst ∧
     uebrigeBedienstete .bund .unbekannt am .ja .nein 0 z = .stellungOffen ∧
@@ -834,6 +842,8 @@ theorem mschg_mehrdienst :
     m .richterin .ja .nein 2000 = .nichtErfasst ∧
     m .sonstigeBeamtin .ja .nein 2000 = .nichtErfasst ∧
     ausgleich .art14Abs2 .landeslehrerin 2000 1000 = .regel .nurBezahlung ∧
+    ausgleich .bund .vertragsbedienstete 4000 2000 = .regel .freizeitOderBezahlung ∧
+    ausgleich .bund .bundesbeamtin 4000 0 = .regel .keineTeilzeit ∧
     ausgleich .bund .bundesbeamtin 4000 2000 = .regel .freizeitOderBezahlung ∧
     ausgleich .bund .bundesbeamtin 4000 4000 = .regel .keineTeilzeit ∧
     ausgleich .bund .richterin 4000 2000 = .nichtErfasst ∧

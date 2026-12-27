@@ -151,3 +151,53 @@ Vorschlag: „Voraussetzung: Ihr Kind ist unter acht, lebt bei Ihnen oder Sie ha
 * Eigene Suche: BVwG (ein Treffer W246 2290926-1, nicht gelesen, ohne MSchG in den Normen), VwGH und OGH zu § 23 und zum Bundesdienst: nichts Widersprechendes. OLG, VfGH, LVwG nicht abgefragt; OGH zu § 27 nicht erneut.
 * Nicht im Volltext gelesen: VwGH 90/19/0250, 88/08/0154, 86/08/0073, VfGH G379/2021, OGH RS0071209 (Zitate nur durch `zitate.py`). **Bitte prüfen:** `StrafenUebergang35.lean:67` nennt „außerordentliche Milde nach § 21 VStG“; die außerordentliche Milderung steht in § 20 VStG, § 21 war das Absehen von der Strafe.
 * BGBl I 103/2001 selbst, BDG, LDG, RStDG, VBG nicht gelesen.
+
+## Erledigung
+
+Jeder Befund wurde am Normtext nachgeprüft (RIS, 27. Dezember 2026). Ein Hilfsbaustein `pruefe` (Träger nach § 18,
+Stellung, Stichtag) trägt jetzt alle Regeln des § 23; das Ergebnis ist `Fall`.
+
+| Befund | Erledigung |
+| --- | --- |
+| K1.1 | Umgesetzt. `uebrigeBedienstete` kennt die Stellung: Vertrags- und Landesvertragslehrpersonen (Abs 9a nennt beide) rechnen mit der Bandbreite des Abs 9a (mindestens 20 vH weniger, mindestens 30 vH der vollen Verpflichtung), § 15h Z 1 und 2 bleiben. Öffentlich-rechtliche ohne Anspruch: `ohneVereinbarungsweg` (Abs 16). Beispiel: 20 auf 10 Stunden ist ein Anspruch, 20 auf 17 oder 5 nicht. |
+| K1.2 | Umgesetzt. `genauNichtMoeglich`; ein gemeinsamer Kern `ueberschreiten`; Einheit Hundertstelstunden. Beispiel: 20,5 Stunden sind ohne die Ausnahme `nein`, mit ihr `ja`. |
+| K2.1 | Frage neu: Ablehnungsgrund, halbe Verpflichtung und Kinderbetreuungsgeld, Höchstausmaß. |
+| K2.2 | Nachmeldung in die Frage aufgenommen (§ 10 Abs 2). Beispiel: ohne Kenntnis, mit Nachmeldung `rechtsunwirksam`, ohne `wirksamOhneKenntnis`. |
+| K2.3 | Umgesetzt. `meldungNachRechtskraft` prüft Träger, Stellung, Ablehnung. Beispiel: Vertragsbedienstete `nichtErfasst`. |
+| K2.4 | Nur teilweise. Abs 8 nennt Klassenlehrerinnen „diese Beamtinnen“; das trägt Abs 8 bis 10, dort sind sie schon `ja` (`beamtinNachAbs8`). Für Abs 2, 13a, 16 und § 18a sagt der Text die Rechtsform nicht (‚Klassenlehrerin‘ ist eine Funktion); `oeffentlichRechtlich` bleibt `offen`, die Begründung im Docstring ist berichtigt. |
+| K2.5 | Umgesetzt: `sonstigeBeamtin` ist `nein`, Abs 12 greift. Beispiel: Anspruch `nachAbs12`. Schulaufsicht und Evaluation bleiben `offen` (können Bundesbeamtinnen sein). |
+| K2.6 | Umgesetzt: Stichtage nach § 40 Abs 26, 31, 32, 33, 35; wo § 40 keinen nennt, steht im Kopf ‚geltendes Recht‘. Beispiel: Beweislast am 31. 10. 2023 `vorStichtag`, am 1. 11. `dienstgeber`. |
+| K2.7 | Umgesetzt mit `massgeblicherTag`. Beispiel: Geburt 31. 10. 2023, Aufnahme 1. 11. 2023 wird beantwortet. |
+| K2.8 | Umgesetzt: `ausgleich` über `von10Erfasst`; ohne Herabsetzung `keineTeilzeit`. Beispiel: Richterin `nichtErfasst`, Vollzeit `keineTeilzeit`. |
+| K2.9 | Umgesetzt: alle Regeln von § 23 und `definitivstellung` prüfen Träger und Stellung; die Kopfsätze nennen die Hilfen ohne Prüfung. |
+| K2.10 | Befunde-Punkt ergänzt. |
+| K3.1 | Umgesetzt: Höchstausmaß aus `Mutterschutz.hoechstdauerMonate` (Verbot, Karenz, Schuleintritt), dazu § 15j Abs 2 (einmal je Kind, mindestens zwei Monate), den § 23 nicht ausnimmt. |
+| K3.2 | Beide Lesarten im Kopf als Wortlautfrage, Hinweis auf der Fristen-Seite ohne ‚sicher ist nur‘ (Satz 2 gibt eine zweite Gelegenheit). |
+| K3.3 | `@key` an Definitionen: `vereinbarungWohnung`, `austrittsrecht23`, `paragraph12Ueber15n`, `anwendbar31` (§ 31 Abs 1). |
+| K3.4 | Befund auf den Fall des Abs 3 beschränkt; Abs 4 `offen` (`zustimmungErteilbar27`). Zustimmung ohne Grund: `kuendigungHaushalt` gibt `none`, wenn es darauf ankommt. |
+| K4.1 | Umbenannt: `mschg_oeffentlich_austritt_ausgeschlossen`, `mschg_beamtin_karenz_statt_teilzeit`, `frage_mutterschutz_strafe`. |
+| K4.2 | Ergänzt. |
+| K4.3 | Berichtigt. |
+| K4.4 | Gekürzt. |
+| K4.5 | Zeile nennt die Gruppen und das Karenzalter; Test nachgezogen. |
+| K4.6 | Grenze 23. Juni 2004: Inkrafttreten der Fassung `NOR40052581` laut RIS. |
+
+Aus den Antworten auf die Zusatzfragen: § 22a hat einen Rechenkern (`ruhtNach22a`); Landeslehrerinnen sind jetzt `ja`
+(Beamtinnen), Richterinnen, Klassenlehrerinnen und Landesvertragslehrpersonen `offen`. Kein Ergebnis auf main ändert sich,
+daher keine Zeile in `CORRECTIONS.md`.
+
+Aus ‚Nicht geprüft‘: VwGH 86/08/0073 X02 am Rechtssatz gelesen; er betrifft das Absehen von der Strafe (§ 21 Abs 1 VStG
+damaliger Fassung), nicht die außerordentliche Milderung. Der Modulkopf ist berichtigt. BVwG W246 2290926-1 nennt in den
+Normen BDG und VBG, nicht das MSchG, und wurde nicht gelesen.
+
+**Mutation** (`tools/mutiere.py -j 1`): `OeffentlicherDienst23` 285 Mutanten, 260 gültig, 247 getötet, 13 überlebt. Die
+Grenzen in `lehrpersonTeilzeit`, `ausgleich` und `lehrperson9a` sind danach durch Beispiele geschlossen (Nachlauf 26 von 26
+getötet). Übrig sind die vertauschten Argumente von `Wertung.oder` und `Wertung.und` in `uebrigeKreis`, `ablehnung`,
+`uebrigeBedienstete`, `mehrdienst` (gleichwertig). `gilt23` ohne gültigen Mutanten. `OeffentlicherDienst18` (geänderte
+Definitionen) 32 von 32; `StrafenUebergang35.folge37` 21 von 21; `HaushaltHeimarbeit24` 22 von 23 (vertauschtes `oder`,
+gleichwertig); `BefristungEntgelt10` 20 von 21: `ruhtNach22a` mit `offen` statt `nein` fällt nur den Sätzen in
+`OeffentlicherDienst18` auf, die der Lauf je Datei nicht sieht.
+
+**Offen:** Gate und Vollbau nicht gelaufen (Auftrag), `site/build.py` nicht ausgeführt. § 15j Abs 5 und 6 bleiben nicht
+modelliert. § 40 Abs 26 (Geburten ab 2016) wird in `uebrigeBedienstete` nicht gesondert geprüft; betroffen wären nur Kinder
+aus dem Herbst 2015.

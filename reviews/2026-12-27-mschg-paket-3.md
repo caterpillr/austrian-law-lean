@@ -43,7 +43,7 @@ Test, drei Punkte in `site/befunde.md`, zwei Fehlerseiten, ein Eintrag in `site/
 | `definitivGesperrt`, `definitivstellung` | § 20 Abs 2 bis 3 | „vier Monaten“, „rückwirkend“ |
 | `einvernehmlich21` | § 21 | „schriftlich“, „Minderjährigen“, „Gerichtes, der Personalvertretung oder des Betriebsrates“ |
 | `paragraph12Anwendbar`, `erschleichung22` | § 22 | „Disziplinarkommission“, „kraft Gesetzes“, „erschlichen“ |
-| `ruht22a` | § 22a | „§ 13d GehG“, „§ 24b VBG“ |
+| `ruht22a` (Rechenkern `BefristungEntgelt10.ruhtNach22a`) | § 22a | „Beamtinnen und Vertragsbedienstete“, „§ 13d GehG“, „§ 24b VBG“ |
 | `karenzNachFristablauf` | § 23 Abs 1 | „gewährt werden kann“, „zwingende dienstliche Gründe“ |
 | `aufgeschobeneZeitpunkt`, `verfahren15bAnwendbar` | § 23 Abs 2, 3 | „zu dem von ihr gewünschten Zeitpunkt“, „nicht anzuwenden“ |
 | `nichtImSchuljahresEnde` | § 23 Abs 4 | „in den letzten vier Monaten des Schuljahres“ |
@@ -51,15 +51,15 @@ Test, drei Punkte in `site/befunde.md`, zwei Fehlerseiten, ein Eintrag in `site/
 | `anrechnung` | § 23 Abs 5 | „soweit … nicht anderes bestimmen“ |
 | `wochen13Anwendbar`, `andererDienstgeber` | § 23 Abs 6, 7, 14 | „Leitungsfunktion“, „Schulaufsichtsfunktion“, „Genehmigung durch die Dienstbehörde“ |
 | `teilzeitAnspruch` | § 23 Abs 8 S 1, Abs 11 S 1 | „einen Anspruch auf Teilzeitbeschäftigung“, „erster bis dritter Satz“ |
-| `ausmass`, `ueberschreiten` | § 23 Abs 8 Z 1, 2, Abs 9 | „bis auf die Hälfte“, „Kinderbetreuungsgeld“, „ganzzahliges Stundenausmaß“, „zu überschreiten“ |
+| `ausmass`, `ueberschreiten` (gemeinsamer Kern) | § 23 Abs 8 Z 1, 2, Abs 9 | „bis auf die Hälfte“, „Kinderbetreuungsgeld“, „ganzzahliges Stundenausmaß“, „zu überschreiten“ |
 | `teilauslastungAusmass`, `bandbreiteLehrperson` | § 23 Abs 11 Z 1, Abs 9a | „bis auf die Hälfte“, „mindestens 20 vH“, „30 vH nicht unterschreitet“ |
 | `ablehnung`, `uebrigeBedienstete` | § 23 Abs 8 Z 3, Abs 12 | „nur dann abgelehnt werden“, „jedenfalls nicht zulässig“ |
 | `schutzBesteht`, `lageDerStunden`, `aenderung` | § 23 Abs 8 Z 4, 6, 7 | „auch während eines Rechtsmittelverfahrens“, „so weit Rücksicht“, „kann … verfügen“ |
 | `mehrdienst`, `ausgleich` | § 23 Abs 10, 10a | „nur herangezogen werden, wenn“, „um höchstens 25%“, „Freizeitausgleich unzulässig“ |
 | `karenzNachAufhebung`, `vorzeitigesEnde`, `vorschriftenAnwendbar16` | § 23 Abs 13, 13a, 16 | „beurlaubt“, „nicht gewährt werden kann“, „nicht anzuwenden“ |
 | `karenzStattTeilzeit`, `meldungNachRechtskraft` | § 23 Abs 17 | „an Stelle der Teilzeitbeschäftigung“, „binnen einer Woche nach Rechtskraft“, „längstens“ |
-| `haushaltsregeln`, `anwendbar25` | §§ 24, 25 | „in die Hausgemeinschaft … aufgenommen“, „Hausgemeinschaft aufgelöst“ |
-| `zustimmungsgrund27`, `kuendigungHaushalt` | § 27 | „nur dann zu erteilen“, „rechtsunwirksam“ |
+| `haushaltsregeln`, `anwendbar25`, `anwendbar31` | §§ 24, 25, 31 Abs 1 | „in die Hausgemeinschaft … aufgenommen“, „Hausgemeinschaft aufgelöst“ |
+| `zustimmungsgrund27`, `zustimmungErteilbar27`, `kuendigungHaushalt` | § 27, § 10 Abs 4 | „nur dann zu erteilen“, „rechtsunwirksam“ |
 | `mengeZulaessig`, `lieferfristZulaessig`, `mitteilungErfuellt` | § 31 Abs 2 | „achtstündigen“, „zwischen zwanzig Uhr und sechs Uhr“, „jedem ihrer Auftraggeber“ |
 | `benachteiligungsverbot`, `klageMoeglich`, `berechnungsgrundlagen` | § 31 Abs 4, 5 | „vier Monaten“, „nicht benachteiligt“, „dreizehn Wochen“ |
 | `aufsichtsbehoerde`, `zuBefristen`, `aufschiebendeWirkung`, `gebuehrenfrei`, `zustaendig36` | §§ 35, 36 | „zu befristen“, „keine aufschiebende Wirkung“, „befreit“ |
@@ -70,8 +70,9 @@ Test, drei Punkte in `site/befunde.md`, zwei Fehlerseiten, ein Eintrag in `site/
 
 ## Geänderte Ergebnisse und Signaturen
 
-Keine an veröffentlichten Ergebnissen; `CORRECTIONS.md` unverändert. Kein bestehendes Modul außer
-`Alltagsfristen.Uebersicht` (eine Zeile mehr) wurde geändert.
+Keine an veröffentlichten Ergebnissen; `CORRECTIONS.md` unverändert. Von den bestehenden Modulen wurden
+`Alltagsfristen.Uebersicht` (eine Zeile mehr) und `MSchG.BefristungEntgelt10` geändert: Die Regel des § 22a steht dort
+jetzt als `ruhtNach22a`, `entgeltAnspruch` antwortet gleich wie zuvor.
 
 ## Übersichtsseiten
 
@@ -95,21 +96,17 @@ gemeldet.
 
 ## Mutation
 
-`tools/mutiere.py -j 1`: 547 Mutanten, 493 gültig, 487 getötet, 6 überlebt, 54 ungültig. Der erste Durchgang hatte 33
-Überlebende; 27 sind durch Grenzfälle in den Sätzen geschlossen (und ein unerreichbarer Zweig in `wochen13Anwendbar`
-entfernt). Die 6 verbleibenden vertauschen nur die Argumente von `Wertung.und` oder `Wertung.oder` und sind damit
-gleichwertig (`erschleichung22`, `ablehnung`, `uebrigeBedienstete`, `mehrdienst`, `haushaltsregeln`,
-`zustimmungsgrund27`).
-
-Ohne gültigen Mutanten: `vorschriftenAnwendbar16`, `begruendungNachMschg`, `paragraph10Ueber15n`. Ohne brechenden
-Mutanten: `mschg_austritt_oeffentlich` (prüft `austrittsrecht` aus Paket 2 und eine dieser drei Definitionen).
+Erster Durchgang (vor dem Review) siehe Verlauf. Nach der Erledigung des Reviews: siehe
+`2026-12-27-mschg-paket-3-review.md`, Abschnitt „Erledigung“.
 
 ## Offene Punkte und was nicht geprüft wurde
 
 * Kein Gate, kein Vollbau, kein Lauf von `site/build.py`; Links der neuen Seiten prüft erst das Gate.
 * Verweise in § 23: § 8 Abs 1 und § 56 Abs 4 BDG 1979, §§ 47 und 55 LDG 1984 und § 76c RStDG bestehen; § 56 LLDG 1985,
   § 47 Abs 3a LDG sowie LVG und LLVG sind nicht geprüft.
-* Ob Richterinnen unter die „Beamtin“ des § 23 Abs 2 fallen, ob Klassenlehrerinnen und Bedienstete der Schulevaluation
-  öffentlich-rechtlich sind und ob die Schulaufsicht unter Abs 3 fällt: `offen`.
-* § 23 vor den Stichtagen (ältere Fassungen) und § 37 vor dem 30. Juni 2004 werden nicht beantwortet.
+* Ob Richterinnen unter die „Beamtin“ des § 23 Abs 2 fallen, ob Klassenlehrerinnen (außerhalb der Abs 8 bis 10) und
+  Bedienstete der Schulevaluation öffentlich-rechtlich sind und ob die Schulaufsicht unter Abs 3 oder 8 fällt: `offen`.
+* Ob die Wochenfrist des § 15m Abs 1 für die noch nicht rechtskräftige Ablehnung gilt, ob § 10 Abs 4 im Haushalt neben
+  § 27 gilt und was ein Urteil ohne Grund nach § 27 bewirkt: offen (Modulköpfe).
+* § 23 vor den Stichtagen (ältere Fassungen) und § 37 vor dem 23. Juni 2004 werden nicht beantwortet.
 * § 40 hat weiterhin Stellen ohne Nennung (Modul `KarenzSchutz`, nicht Teil dieses Pakets).
