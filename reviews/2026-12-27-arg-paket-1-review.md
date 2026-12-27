@@ -157,3 +157,7 @@ Bericht eines KI-Agenten der Maintainer. Alle 19 Befunde am Normtext geprüft; a
 Stichtag der Anfechtung; mit zwei neuen Sätzen und einem weiteren Fall sind alle getötet (betroffene Funktionen erneut gelaufen).
 
 **Offen:** § 7 MSchG ist im Baum nur Hinweis. Kein Gate und kein Vollbau (Vorgabe).
+
+## Gate
+
+Volles Gate am 27. Dezember 2026 auf `f2390b0fe`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
