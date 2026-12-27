@@ -118,6 +118,6 @@ und ordnet keine Weitergewährung an. Kandidat für eine Prüfung der Fassungsge
 | F5 | Docstring von `bestattungAnteilLand`: `dritte` nur zusätzlich zum Vermögen. |
 | F6 | Köpfe unterscheiden Funktionen mit und ohne Datum. |
 | F7 | Kopf: Die ältere Fassung des § 21 Abs 2 wich nicht nur in lit. c ab. |
-| F8 | Lesarten bei `oertlich` und § 44 Abs 1 (mit Gegenlesart) benannt, § 39 eingegrenzt, `jahresbeitrag` präzisiert, Antwort zum Heizgerät ergänzt. `alleNeuBemessen` bleibt: Der Docstring sagt, was `false` heißt. |
+| F8 | Lesarten bei `oertlich` und § 44 Abs 1 (mit Gegenlesart) benannt, § 39 eingegrenzt, `jahresbeitrag` präzisiert, Antwort zum Heizgerät ergänzt. `alleNeuBemessen` bleibt: Der Docstring sagt, was `false` heißt. Modultabellen: als Schlüsselsätze stehen keine bloß entfaltenden Sätze mehr; diese sind als ausgewiesen gekennzeichnet. |
 | Gate | `@nicht-modelliert` für § 18 Abs 1, § 19 Abs 3, § 20 Abs 3, § 41 Abs 3, § 43; Stand, Importe und Modultabelle mit der Integration. |
 | Prüfblatt | § 24 berichtigt. |
