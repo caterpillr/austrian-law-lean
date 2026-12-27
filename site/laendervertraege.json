@@ -1,5 +1,5 @@
 {
- "hinweis": "Daten der Seiten vertraege.html, rechtshilfe.html, steuervertraege.html und sozialvertraege.html (tools/laendervertraege.py). Titel und Typ kommen aus site/umfang.json, Fundstellen aus den Kopfdaten des RIS (Abruf 27. 12. 2026).",
+ "hinweis": "Daten der Seiten vertraege.html, rechtshilfe.html, steuervertraege.html, sozialvertraege.html und reisevertraege.html (tools/laendervertraege.py). Titel und Typ kommen aus site/umfang.json, Fundstellen aus den Kopfdaten des RIS (Abruf 27. 12. 2026).",
  "stand": "2026-12-27",
  "laender": {
   "BRD": {
@@ -867,13 +867,15 @@
    "id": "reisen",
    "name": "Reisen, Visum und Aufenthalt",
    "worum": "Sichtvermerke, Grenzübertritt, Rückübernahme",
-   "muster": "Sichtvermerk|(?i:visum|visa)|Abkommen über den Personenverkehr|Visen|Aufenthalt(?!sabkommen)|Rückübernahme|Übernahme von (Personen|illegal)|Rücknahme|Reisepass|Reisepäss|Reisedokument|Reiseverkehr|Grenzübertritt|Grenzverkehr|Personalausweis|Mobilitätspartnerschaft|Migration|Einreise|Niederlassung|Flüchtling|Schubabkommen|Durchbeförderung|Ausflugsverkehr|Touristenverkehr|Pa(ß|ss)zwang|343/2003|Asyl|Einbürgerung|Staatsangehörigkeits|touristischen Wegen"
+   "muster": "Sichtvermerk|(?i:visum|visa)|Abkommen über den Personenverkehr|Visen|Aufenthalt(?!sabkommen)|Rückübernahme|Übernahme von (Personen|illegal)|Rücknahme|Reisepass|Reisepäss|Reisedokument|Reiseverkehr|Grenzübertritt|Grenzverkehr|Personalausweis|Mobilitätspartnerschaft|Migration|Einreise|Niederlassung|Flüchtling|Schubabkommen|Durchbeförderung|Ausflugsverkehr|Touristenverkehr|Pa(ß|ss)zwang|343/2003|Asyl|Einbürgerung|Staatsangehörigkeits|touristischen Wegen",
+   "seite": "reisen"
   },
   {
    "id": "arbeit",
    "name": "Arbeit und Jugendaustausch",
    "worum": "Gastarbeit, Praktika, Ferienarbeit junger Menschen",
-   "muster": "Gastarbeit|Praktikant|Arbeitskräfte|Beschäftigung|Jugendaustausch|Working Holiday|Ferialarbeit|Arbeitsprogramm für junge|Jugendmobilität|Austausch junger|Erwerbstätigkeit|Arbeitnehmer|Anwerbung|Ferien-Arbeit|Urlaubsarbeit|Arbeitsaufnahme|Schwarzarbeit"
+   "muster": "Gastarbeit|Praktikant|Arbeitskräfte|Beschäftigung|Jugendaustausch|Working Holiday|Ferialarbeit|Arbeitsprogramm für junge|Jugendmobilität|Austausch junger|Erwerbstätigkeit|Arbeitnehmer|Anwerbung|Ferien-Arbeit|Urlaubsarbeit|Arbeitsaufnahme|Schwarzarbeit",
+   "auf_seite": "reisen"
   },
   {
    "id": "luft",
@@ -971,7 +973,31 @@
   "20004556": "diplomaten",
   "20004187": "diplomaten",
   "10005436": "grenze",
-  "10005368": "grenze"
+  "10005368": "grenze",
+  "20000929": "diplomaten",
+  "20009800": "polizei",
+  "10008137": "arbeit",
+  "10008149": "arbeit",
+  "10008159": "arbeit",
+  "10008160": "arbeit",
+  "10008148": "arbeit",
+  "10008198": "arbeit",
+  "10008171": "arbeit",
+  "10008089": "arbeit",
+  "10009135": "arbeit",
+  "20004103": "arbeit",
+  "10006064": "arbeit",
+  "20004172": "arbeit",
+  "10006065": "arbeit",
+  "20008419": "arbeit",
+  "10008176": "arbeit",
+  "10009038": "arbeit",
+  "10009039": "arbeit",
+  "10009040": "arbeit",
+  "10009041": "arbeit",
+  "10009054": "arbeit",
+  "10009055": "arbeit",
+  "10009094": "arbeit"
  },
  "partner_abweichend": {
   "10002535": "Bahamas"
@@ -5571,6 +5597,2089 @@
      "arbeitslosengeld": "Art. 2 nennt in Österreich das Arbeitslosengeld oder die Arbeitslosenversicherung für die Leistungen (nur bei Staaten außerhalb von EU, EWR und Schweiz geprüft)"
     }
    }
+  },
+  "reisen": {
+   "datei": "reisevertraege.html",
+   "spalten": [
+    {
+     "id": "visum",
+     "name": "Visum (auch gewöhnliche Pässe)"
+    },
+    {
+     "id": "diplomaten",
+     "name": "Visum (nur Diplomaten- und Dienstpässe)"
+    },
+    {
+     "id": "rueck",
+     "name": "Rückübernahme"
+    },
+    {
+     "id": "arbeit",
+     "name": "Arbeiten und Aufenthalt"
+    },
+    {
+     "id": "grenze",
+     "name": "Grenzübertritt"
+    },
+    {
+     "id": "sonstiges",
+     "name": "Sonstiges"
+    }
+   ],
+   "lean": {
+    "modul": "Reisevertraege",
+    "seite": "Reisen, Visum und Aufenthalt",
+    "arten": {
+     "visum": "visumAllePaesse",
+     "diplomaten": "visumDienstpaesse",
+     "rueck": "rueckuebernahme",
+     "arbeit": "arbeit",
+     "grenze": "grenzuebertritt",
+     "sonstiges": "sonstiges"
+    },
+    "merkmale": {
+     "nachtrag": "Änderung, Protokoll, Durchführung, Teilkündigung oder sonst ein Nachtrag",
+     "eingeschraenkt": "teilweise gekündigt, aufgehoben oder ausgesetzt",
+     "ungleich": "gilt für die beiden Richtungen verschieden (Text oder Teilkündigung)"
+    }
+   },
+   "eintraege": {
+    "20012344": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 126/2023",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20013178": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 60/2026",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20013099": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 16/2026",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005816": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 434/1992",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005697": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 18/1990",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20000047": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 141/1999",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10006032": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 34/1997",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005574": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 298/1985",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005757": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 122/1991",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005702": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 110/1990",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20005256": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 20/2007",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20006041": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 146/2008",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20002798": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 79/2003",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20002214": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 205/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005974": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 2/1996",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20005573": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 4/2006",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20004539": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 4/2006",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005512": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 246/1982",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005263": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 53/1960",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005276": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 34/1964",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20012897": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 68/2025",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20007111": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 145/2010",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20006705": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 18/2010",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20008770": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 19/2014",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005266": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 216/1960",
+     "zusatz": null,
+     "vor": "",
+     "nach": "geändert: BGBl. III Nr. 47/2007",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005952": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 687/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20013331": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 153/2026",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20005912": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 74/2008",
+     "zusatz": null,
+     "vor": "Aussetzung aufgehoben",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005229": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 27/1952",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005237": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 173/1955",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005240": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 192/1955",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005241": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 47/1956",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005234": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 194/1955",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005255": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 85/1958",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005259": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 44/1959",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005265": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 215/1960",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005290": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 254/1965",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005317": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 64/1968",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005319": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 135/1968",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005320": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 438/1968",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005336": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 344/1968",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005342": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 92/1969",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005387": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 259/1972",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005441": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 435/1977",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005465": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 212/1979",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005488": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 320/1981",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005535": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 155/1983",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005536": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 193/1983",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005750": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 47/1990",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005914": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 487/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10006100": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 36/1999",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20001328": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 83/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20001395": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 223/1959",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005260": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 29/1959",
+     "zusatz": null,
+     "vor": "Änderung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005261": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 31/1959",
+     "zusatz": null,
+     "vor": "Änderung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005264": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 189/1960",
+     "zusatz": null,
+     "vor": "gewöhnliche Pässe",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005304": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 332/1967",
+     "zusatz": null,
+     "vor": "gewöhnliche Pässe",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005272": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 223/1963",
+     "zusatz": null,
+     "vor": "gewöhnliche Pässe",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005510": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 23/1982",
+     "zusatz": null,
+     "vor": "",
+     "nach": "für bahamische gewöhnliche Pässe 1998 gekündigt",
+     "nachtrag": false,
+     "eingeschraenkt": true,
+     "ungleich": true
+    },
+    "10006072": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 126/1998",
+     "zusatz": null,
+     "vor": "Teilkündigung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": true,
+     "ungleich": true
+    },
+    "10005392": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 248/1973",
+     "zusatz": null,
+     "vor": "",
+     "nach": "für barbadische gewöhnliche Pässe 1997 gekündigt",
+     "nachtrag": false,
+     "eingeschraenkt": true,
+     "ungleich": true
+    },
+    "10006015": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 215/1997",
+     "zusatz": null,
+     "vor": "Teilkündigung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": true,
+     "ungleich": true
+    },
+    "10005572": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 355/1984",
+     "zusatz": null,
+     "vor": "",
+     "nach": "für gewöhnliche Pässe der Seychellen 1997 gekündigt",
+     "nachtrag": false,
+     "eingeschraenkt": true,
+     "ungleich": true
+    },
+    "10006063": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 28/1998",
+     "zusatz": null,
+     "vor": "Teilkündigung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": true,
+     "ungleich": true
+    },
+    "10005430": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 197/1976",
+     "zusatz": null,
+     "vor": "",
+     "nach": "für gewöhnliche Pässe aus Trinidad und Tobago aufgehoben, BGBl. III Nr. 12/1998",
+     "nachtrag": false,
+     "eingeschraenkt": true,
+     "ungleich": true
+    },
+    "10005442": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 573/1977",
+     "zusatz": null,
+     "vor": "",
+     "nach": "Art. 1 und 2 (Visumfreiheit) vorübergehend ausgesetzt, BGBl. Nr. 405/1981",
+     "nachtrag": false,
+     "eingeschraenkt": true,
+     "ungleich": false
+    },
+    "10005357": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 306/1970",
+     "zusatz": null,
+     "vor": "",
+     "nach": "visumfrei: Österreicher mit allen Pässen, Jamaikaner nur mit Diplomaten- oder Dienstpass",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": true
+    },
+    "10005243": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 146/1956",
+     "zusatz": null,
+     "vor": "",
+     "nach": "Australier visumfrei; Österreicher: Visum ohne Gebühr",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": true
+    },
+    "10005242": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 124/1956",
+     "zusatz": null,
+     "vor": "",
+     "nach": "Kanadier visumfrei; Österreicher: Visum ohne Gebühr",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": true
+    },
+    "10005257": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 230/1958",
+     "zusatz": null,
+     "vor": "",
+     "nach": "Neuseeländer visumfrei; Österreicher: Visum ohne Gebühr",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": true
+    },
+    "10006111": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 122/1999",
+     "zusatz": null,
+     "vor": "Änderung einer Visumbefreiung (Passarten: siehe Text)",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005415": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 489/1975",
+     "zusatz": null,
+     "vor": "Visumgebühren",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005426": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 178/1976",
+     "zusatz": null,
+     "vor": "Visa für Journalisten",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005427": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 178/1976",
+     "zusatz": null,
+     "vor": "Visa für Journalisten",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005429": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 178/1976",
+     "zusatz": null,
+     "vor": "Visa für Journalisten",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20009024": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 217/2014",
+     "zusatz": null,
+     "vor": "Visa für Flugpersonal",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20013165": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 47/2026",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20007952": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 116/2012",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20007175": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 21/2011",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20003438": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 66/2004",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20005571": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 66/2004",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20005523": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 117/2007",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20002258": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 227/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20005245": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 11/2007",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20004040": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 56/2005",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20007248": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 55/2011",
+     "zusatz": null,
+     "vor": "Protokoll zum EU-Abkommen",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20001586": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 202/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20004384": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 187/2005",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20005457": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 100/2007",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20006978": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 128/2010",
+     "zusatz": null,
+     "vor": "Protokoll zum EU-Abkommen",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20013109": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 24/2026",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10006076": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 189/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10006089": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 160/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20000330": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 12/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20000861": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 144/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20001837": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 27/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20001126": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 1/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20007274": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 60/2011",
+     "zusatz": null,
+     "vor": "Protokoll zum EU-Abkommen",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20007463": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 146/2011",
+     "zusatz": null,
+     "vor": "Protokoll",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20008757": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 318/2013",
+     "zusatz": null,
+     "vor": "Protokoll zum EU-Abkommen",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20009075": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 9/2015",
+     "zusatz": null,
+     "vor": "Protokoll zum EU-Abkommen",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20012566": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 59/2024",
+     "zusatz": null,
+     "vor": "Protokoll zum EU-Abkommen",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20007456": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 140/2011",
+     "zusatz": null,
+     "vor": "Protokoll zum EU-Abkommen",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20007717": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 50/2012",
+     "zusatz": null,
+     "vor": "Protokoll zum EU-Abkommen",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10006066": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 19/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20004623": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 39/2006",
+     "zusatz": null,
+     "vor": "Protokoll",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005865": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 623/1993",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005934": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 315/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005280": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 255/1965",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10006083": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 177/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20008348": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 99/2013",
+     "zusatz": null,
+     "vor": "Durchführung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005343": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 329/1969",
+     "zusatz": null,
+     "vor": "Personenverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005453": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 308/1978",
+     "zusatz": null,
+     "vor": "Personenverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005410": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 263/1975",
+     "zusatz": null,
+     "vor": "Personenverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005547": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 404/1983",
+     "zusatz": null,
+     "vor": "Personenverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005451": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 127/1978",
+     "zusatz": null,
+     "vor": "Personenverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10003829": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 253/1951",
+     "zusatz": null,
+     "vor": "Grenzverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10003815": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 116/1948",
+     "zusatz": null,
+     "vor": "Grenzverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005653": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 167/1988",
+     "zusatz": null,
+     "vor": "Grenzverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005399": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 164/1974",
+     "zusatz": null,
+     "vor": "Grenzverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10004046": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 379/1968",
+     "zusatz": null,
+     "vor": "Grenzverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20004745": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 85/2006",
+     "zusatz": null,
+     "vor": "Touristen an der Grenze",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20004746": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 86/2006",
+     "zusatz": null,
+     "vor": "Touristen an der Grenze",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005596": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 43/1985",
+     "zusatz": null,
+     "vor": "Touristen an der Grenze",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005600": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 43/1985",
+     "zusatz": null,
+     "vor": "Touristen an der Grenze",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20000923": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 160/2000",
+     "zusatz": null,
+     "vor": "Touristen an der Grenze",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005251": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 159/1957",
+     "zusatz": null,
+     "vor": "Passzwang aufgehoben",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20009405": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 184/2015",
+     "zusatz": null,
+     "vor": "Grenzübergänge",
+     "nach": "geändert: BGBl. III Nr. 48/2026",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20012341": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 127/2023",
+     "zusatz": null,
+     "vor": "Migration und Mobilität",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20013332": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 152/2026",
+     "zusatz": null,
+     "vor": "Migration und Mobilität",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10008137": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 10/1953",
+     "zusatz": null,
+     "vor": "Gastarbeitnehmer",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10008149": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 176/1955",
+     "zusatz": null,
+     "vor": "Gastarbeitnehmer",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10008159": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 117/1956",
+     "zusatz": null,
+     "vor": "Gastarbeitnehmer",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10008160": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 141/1956",
+     "zusatz": null,
+     "vor": "Gastarbeitnehmer",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10008148": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 74/1955",
+     "zusatz": null,
+     "vor": "Zusatz",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10008198": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 164/1964",
+     "zusatz": null,
+     "vor": "Anwerbung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10008171": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 122/1958",
+     "zusatz": null,
+     "vor": "Arbeitsaufnahme",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10008089": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 259/1930",
+     "zusatz": null,
+     "vor": "Fortbildung im Beruf",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10009135": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 175/1998",
+     "zusatz": null,
+     "vor": "junge Arbeitskräfte",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20004103": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 71/2005",
+     "zusatz": null,
+     "vor": "Praktikum",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10006064": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 27/1998",
+     "zusatz": null,
+     "vor": "Praktikum",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20004172": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 83/2005",
+     "zusatz": null,
+     "vor": "Beschäftigung in Grenzzonen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10006065": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 26/1998",
+     "zusatz": null,
+     "vor": "Beschäftigung in Grenzzonen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10000422": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 45/1966",
+     "zusatz": null,
+     "vor": "Niederlassung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10000075": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 392/1924",
+     "zusatz": null,
+     "vor": "Niederlassung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10000121": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 362/1929",
+     "zusatz": null,
+     "vor": "Niederlassung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10000008": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "RGBl. Nr. 70/1876",
+     "zusatz": null,
+     "vor": "Niederlassung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10000091": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 55/1926",
+     "zusatz": null,
+     "vor": "Niederlassung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10000241": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 204/1951",
+     "zusatz": null,
+     "vor": "Niederlassung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10001489": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 180/1997",
+     "zusatz": null,
+     "vor": "Niederlassung, Zusatz",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    }
+   },
+   "weitere": {
+    "20006740": "Vertretung bei Visa",
+    "20008268": "Vertretung bei Visa",
+    "20007811": "Vertretung bei Visa",
+    "20008302": "Vertretung bei Visa",
+    "20009086": "Vertretung bei Visa",
+    "20005328": "Vertretung bei Visa",
+    "20006543": "Vertretung bei Visa",
+    "20007360": "Vertretung bei Visa",
+    "20006061": "Vertretung bei Visa",
+    "20007316": "Vertretung bei Visa",
+    "20008909": "Vertretung bei Visa",
+    "20006443": "Vertretung bei Visa",
+    "20006748": "Vertretung bei Visa",
+    "20006749": "Vertretung bei Visa",
+    "20007101": "Vertretung bei Visa",
+    "20007185": "Vertretung bei Visa",
+    "20007250": "Vertretung bei Visa",
+    "20007301": "Vertretung bei Visa",
+    "20007313": "Vertretung bei Visa",
+    "20007359": "Vertretung bei Visa",
+    "20008519": "Vertretung bei Visa",
+    "20009072": "Vertretung bei Visa",
+    "20009617": "Vertretung bei Visa",
+    "20009994": "Vertretung bei Visa",
+    "20010144": "Vertretung bei Visa",
+    "20007109": "Vertretung bei Visa",
+    "20007965": "Vertretung bei Visa",
+    "20008947": "Vertretung bei Visa",
+    "20009023": "Vertretung bei Visa",
+    "20009154": "Vertretung bei Visa",
+    "20009563": "Vertretung bei Visa",
+    "20005702": "Vertretung bei Visa",
+    "20004857": "Vertretung bei Visa",
+    "20004262": "Zuständigkeit im Asylverfahren",
+    "20004743": "Zuständigkeit im Asylverfahren",
+    "20005505": "Zuständigkeit im Asylverfahren",
+    "20005534": "Datenaustausch zu Migration und Asyl",
+    "20005762": "Zuständigkeit im Asylverfahren",
+    "20008457": "Datenaustausch zu Migration und Asyl",
+    "20006837": "Zuständigkeit im Asylverfahren",
+    "20003785": "Datenaustausch zu Migration und Asyl",
+    "20003916": "Datenaustausch zu Migration und Asyl",
+    "10005258": "Mitteilungen über Einbürgerungen",
+    "10005274": "Mitteilungen über Einbürgerungen",
+    "10005405": "Flüchtlinge",
+    "10006068": "Exekutive und Häftlinge",
+    "20008419": "Schwarzarbeit und Leiharbeit",
+    "10008176": "Beschäftigte bei einem Unternehmen",
+    "10009038": "Kundmachung: Abkommen erloschen",
+    "10009039": "Kundmachung: Abkommen erloschen",
+    "10009040": "Kundmachung: Abkommen erloschen",
+    "10009041": "Kundmachung: Abkommen erloschen",
+    "10009054": "Kundmachung: Abkommen erloschen",
+    "10009055": "Kundmachung: Abkommen erloschen",
+    "10009094": "Kundmachung: Abkommen erloschen",
+    "10006098": "Kündigung (Gebühren für Visa)",
+    "10005198": "alte Visumbefreiung von 1931; ob sie noch angewendet wird, ist offen"
+   },
+   "mehrseitig": [
+    {
+     "nr": "10006040",
+     "spalte": "grenze",
+     "name": "Schengener Übereinkommen",
+     "fundstelle": "BGBl. III Nr. 90/1997"
+    },
+    {
+     "nr": "10006037",
+     "spalte": "grenze",
+     "name": "Beitritt Österreichs zum Durchführungsübereinkommen von Schengen",
+     "fundstelle": "BGBl. III Nr. 90/1997"
+    },
+    {
+     "nr": "10005253",
+     "spalte": "grenze",
+     "name": "Europäisches Abkommen über die Regelung des Personenverkehrs zwischen den Mitgliedsstaaten des Europarates",
+     "fundstelle": "BGBl. Nr. 175/1958"
+    },
+    {
+     "nr": "10005279",
+     "spalte": "rueck",
+     "name": "Übernahme von Personen an der Grenze (Österreich, Belgien, Luxemburg, Niederlande)",
+     "fundstelle": "BGBl. Nr. 51/1965"
+    }
+   ]
   }
  }
 }
