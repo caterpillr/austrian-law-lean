@@ -32,6 +32,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/AZG/Arbeitszeit.lean",
+        "AustrianLawLean/AZG/Ueberstunden7.lean",
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
         "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
@@ -54,6 +55,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/AZG/Arbeitszeit.lean",
+        "AustrianLawLean/AZG/Ueberstunden7.lean",
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
         "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
@@ -73,6 +75,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/AZG/Ruhepausen11.lean",
         "AustrianLawLean/AZG/Ruhezeiten.lean",
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
         "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
@@ -94,6 +97,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/AZG/Ruhepausen11.lean",
         "AustrianLawLean/AZG/Ruhezeiten.lean",
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
         "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
@@ -116,6 +120,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/AZG/Arbeitszeit.lean",
+        "AustrianLawLean/AZG/Normalarbeitszeit4.lean",
+        "AustrianLawLean/AZG/Ueberstunden7.lean",
         "AustrianLawLean/Faelle/UrlaubUeberstunden.lean"
       ]
     },
@@ -129,9 +135,218 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/AZG/Geltungsbereich1.lean",
         "AustrianLawLean/HBeG/Betreuung.lean"
       ],
       "notiz": "Abs 2 Z 4 (Arbeitnehmer nach dem HGHAG ausgenommen) zitiert"
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "NOR40090331",
+      "hash": "sha256:1ac7a42d9436e44fef320c4f3f79985d7a56fa61abec09ca82452974eea02f9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Geltungsbereich1.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40114800",
+      "hash": "sha256:45cded6f345604259bfb9a71ce02d07006cb67684001e01334bdfb21ff77a9cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Geltungsbereich1.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40206198",
+      "hash": "sha256:7313ba023e88089393935defed1c91d51fa3803104799cb8d0fcf732b855ec28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Normalarbeitszeit4.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "NOR40090333",
+      "hash": "sha256:9551f63c4bfa43577f300001f2792b64c989764936a737f7b01b0943776b80aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Normalarbeitszeit4.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "4b",
+      "dokumentnummer": "NOR40206199",
+      "hash": "sha256:dbaa108a88ca0c9eee7b6bf7e9cbcb9a9c9d3f9aa8b5ca65567a6cb8054249fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Normalarbeitszeit4.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "4c",
+      "dokumentnummer": "NOR12095956",
+      "hash": "sha256:55981b1f7d5ff318088341bc03021441212d8124a64f9a7acb18b49b9b03b1b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Normalarbeitszeit4.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12113692",
+      "hash": "sha256:8d23afb6916486691cf1d0f89d820b8807bd6524d05c4c2e56cb9251937dfee2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Normalarbeitszeit4.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40090335",
+      "hash": "sha256:7a2b2bc46a10b588143aff30eb5fb6770e69ddb1915b8caa132350c907a32743",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Normalarbeitszeit4.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40206200",
+      "hash": "sha256:45a65f1d422f6eee6f598ad249af201ff5efded97f0931562be7758dcae56f49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Ueberstunden7.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40206213",
+      "hash": "sha256:a350e75dbc41a728e7b4bc7e59df84a8baa07bd8c761d3d78e59ecfe870140da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Ueberstunden7.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "NOR40144626",
+      "hash": "sha256:e9ee70851e3d0b6239ef71d319c863a61f12ca5fc0ed8c6659cf44e35ff3248f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Nachtarbeit12a.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "12b",
+      "dokumentnummer": "NOR40034220",
+      "hash": "sha256:f87b8d7617a14f449315fc2b2dc95e7006970ad98b92a27a563ac7d83e0d4650",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Nachtarbeit12a.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "12c",
+      "dokumentnummer": "NOR40034221",
+      "hash": "sha256:a6c801757b29a269a864130c71e42944cbf4f25d52ab7f16ef965af97d0bc4d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Nachtarbeit12a.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "12d",
+      "dokumentnummer": "NOR40034222",
+      "hash": "sha256:775a37ce8a10d53cf50bf2b6ff6c77bac1276c865535a4ebe2f25e879f582a0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Nachtarbeit12a.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40243248",
+      "hash": "sha256:f716fb397e17aaef9acb0cc33dc57f2a2ecb00ed1a9adaf7b7265026f5a9d13d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Ueberstunden7.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "32c",
+      "dokumentnummer": "NOR40206211",
+      "hash": "sha256:6055317b07f381631b2327ba9dae7c91d5d692ffeabd285a558efc8a71e8e01d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Normalarbeitszeit4.lean"
+      ]
     }
   ],
   "judikatur": [

@@ -269,6 +269,7 @@ DIAGRAMM_SEITEN = [
     ("site/fristlos-diagramm.md", "diagramme/fristlos.html"),
     ("site/polizeikontrolle-diagramm.md", "diagramme/polizeikontrolle.html"),
     ("site/sonntagsarbeit-diagramm.md", "diagramme/sonntagsarbeit.html"),
+    ("site/ueberstunden-diagramm.md", "diagramme/ueberstunden.html"),
     ("site/krank-im-urlaub-diagramm.md", "diagramme/krank-im-urlaub.html"),
     ("site/fingerabdruecke-diagramm.md", "diagramme/fingerabdruecke.html"),
     ("site/polizei-beschwerde-diagramm.md", "diagramme/polizei-beschwerde.html"),
@@ -1831,6 +1832,7 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "ArbeitszeitImAlltag": 2,  # AustrianLawLean/Fragen/ArbeitszeitImAlltag.lean (§§ 1 bis 12d AZG)
     "UrlaubImAlltag": 2,  # AustrianLawLean/Fragen/UrlaubImAlltag.lean (UrlG, EFZG)
     "AngestellteProvisionUndZeugnis": 2,  # AustrianLawLean/Fragen/AngestellteProvisionUndZeugnis.lean (AngG)
     "WasserrechtsverfahrenUndEntschaedigung": 4,  # AustrianLawLean/Fragen/WasserrechtsverfahrenUndEntschaedigung.lean (§§ 102 bis 117 WRG)
