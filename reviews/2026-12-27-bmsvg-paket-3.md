@@ -130,3 +130,7 @@ Reviewbericht unter „Erledigung“.
   `hash_gate.py`, `kernlogik.py`, `test_uebersicht_fristen.py`: grün.
 * Nicht gelaufen (Auftrag): Vollbau, Gate. Damit auch nicht: `verify/ApiIndex.lean` und die Prüfungen, die ihn
   brauchen (Satznamen und Links der Webseite).
+
+## Gate
+
+Volles Gate am 27. Dezember 2026 auf `09999d7a9`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
