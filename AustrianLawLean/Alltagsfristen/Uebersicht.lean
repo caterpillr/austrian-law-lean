@@ -77,6 +77,8 @@ import AustrianLawLean.FLAG.Schulfahrtbeihilfe
 import AustrianLawLean.FLAG.Familienbeihilfe
 import AustrianLawLean.FLAG.Rueckforderung
 import AustrianLawLean.BglGVG.Verfahren
+import AustrianLawLean.NRWO.Waehlerverzeichnis
+import AustrianLawLean.NRWO.Wahlkarte
 import AustrianLawLean.KGVG.Verfahren
 import AustrianLawLean.NoeGVG.Verfahren
 import AustrianLawLean.OoeGVG.Verfahren
@@ -138,7 +140,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `dauer_passt_spital_tirol`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -178,6 +180,9 @@ inductive Zeile
   | gutachtenAlter
   | kontrollbefund
   | spitalRueckstandTirol
+  | waehlerverzeichnisBerichtigung
+  | waehlerverzeichnisBeschwerde
+  | wahlkarteAntrag
   | zahlungsbefehl
   | klagebeantwortung
   | versaeumungWiderspruch
@@ -305,6 +310,9 @@ def dauer : Zeile → Dauer
   | .jahresabschlussEinreichen => .monate 9
   | .geldstrafeZahlen => .wochen 2
   | .spitalRueckstandTirol => .wochen 2
+  | .waehlerverzeichnisBerichtigung => .tage 30
+  | .waehlerverzeichnisBeschwerde => .tage 2
+  | .wahlkarteAntrag => .tage 4
   | .lenkerauskunft => .wochen 2
   | .abschleppen => .monate 6
   | .steuerNachzahlung => .monate 1
@@ -439,6 +447,9 @@ inductive Beginn
   | todAnwartschaft
   | antragsmonat
   | bekanntwerden
+  | stichtag
+  /-- Rückwärts vom Wahltag gerechnet. -/
+  | rueckwaertsWahltag
   deriving DecidableEq, Repr
 
 def beginn : Zeile → Beginn
@@ -491,6 +502,9 @@ def beginn : Zeile → Beginn
   | .gutachtenAlter => .ausfertigungGutachten
   | .kontrollbefund => .ablaufBefundfrist
   | .spitalRueckstandTirol => .zustellung
+  | .waehlerverzeichnisBerichtigung => .stichtag
+  | .waehlerverzeichnisBeschwerde => .zustellung
+  | .wahlkarteAntrag => .rueckwaertsWahltag
   | .versaeumungWiderspruch => .zustellung
   | .exekutionEinspruch => .zustellung
   | .exekutionRekurs => .zustellung
@@ -550,6 +564,7 @@ def frei : Zeile → Frei
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
   | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod => .ohneHeiligabend
   | .betretungsverbot | .beihilfeRueckwirkend | .vorlaeufigerFuehrerschein | .weiterfahrenBefristung | .gutachtenAlter => .keine
+  | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag => .keine
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
   | .lenkerauskunft | .abschleppen | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden => .offen
@@ -1134,6 +1149,21 @@ theorem dauer_passt_spital_tirol :
       Grundlagen.Fristende.kalender2026 = .ja ∧
     TirKAG.Gebuehren.einspruchRechtzeitig .oeffentlich ⟨2027, 1, 11⟩ ⟨2027, 1, 26⟩ Grundlagen.Fristende.kalender2026 = .nein ∧
     (frei .spitalRueckstandTirol).nachHeiligabend = none := by decide +kernel
+
+/-- Nationalratswahl 2024 (Stichtag 9. Juli): Berichtigung bis zum 30. Tag danach, Beschwerde zwei Tage ab Zustellung,
+    Wahlkarte schriftlich bis zum vierten Tag vor dem Wahltag; kein freier Tag verschiebt das Ende. -/
+theorem dauer_passt_wahl (t : Nat) :
+    (NRWO.Waehlerverzeichnis.einsichtszeitraum (tagNr 2024 7 9) true true).map (·.ende) =
+      some (tagNr 2024 7 9 + (dauer .waehlerverzeichnisBerichtigung).zahl) ∧
+    NRWO.Waehlerverzeichnis.beschwerdeZulaessig true true t (t + (dauer .waehlerverzeichnisBeschwerde).zahl) = true ∧
+    NRWO.Waehlerverzeichnis.beschwerdeZulaessig true true t (t + (dauer .waehlerverzeichnisBeschwerde).zahl + 1) = false ∧
+    NRWO.Wahlkarte.antragRechtzeitig NRWO.Wahlkarte.beispielWahltag 0 .schriftlich
+      ⟨NRWO.Wahlkarte.beispielWahltag - (dauer .wahlkarteAntrag).zahl, 1439⟩ false false = some true ∧
+    NRWO.Wahlkarte.antragRechtzeitig NRWO.Wahlkarte.beispielWahltag 0 .schriftlich
+      ⟨NRWO.Wahlkarte.beispielWahltag - (dauer .wahlkarteAntrag).zahl + 1, 0⟩ false false = some false ∧
+    (frei .waehlerverzeichnisBeschwerde).nachHeiligabend = none := by
+  refine ⟨by decide, ?_, ?_, by decide, by decide, rfl⟩ <;>
+    simp [NRWO.Waehlerverzeichnis.beschwerdeZulaessig, dauer, Dauer.zahl, EuWO.Waehlerverzeichnis.innerhalb]
 
 /-- Versicherung: Rücktritt 14 Tage (§ 5c Abs 1), Erstprämie 14 Tage (§ 38), Folgeprämie zwei Wochen (§ 39), Klage ein Jahr (§ 12 Abs 3,
     nur bis 31. Mai 2027), Verjährung drei Jahre (§ 12 Abs 1). -/

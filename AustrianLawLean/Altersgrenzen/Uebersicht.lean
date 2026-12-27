@@ -46,6 +46,7 @@ import AustrianLawLean.PyroTG.Altersgrenzen
 import AustrianLawLean.SbgFischG.Fischkarte
 import AustrianLawLean.SbgFwG.Mitglieder
 import AustrianLawLean.SbgJagdG.Jagdkarte
+import AustrianLawLean.SbgKBBG.Gruppen
 import AustrianLawLean.SPG.ErkennungsdienstLoeschung
 import AustrianLawLean.SPG.Festnahme
 import AustrianLawLean.SchBG.Anspruch
@@ -210,6 +211,7 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 /-- Die Zeilen der Tabelle. -/
 inductive Zeile
   | ungeboren
+  | kleinkindgruppeSbg
   | karenz
   | familienbeihilfeStufe
   | kindergartenpflicht
@@ -398,6 +400,7 @@ inductive Zeile
 /-- Das Alter jeder Zeile in vollendeten Jahren (bei einer Spanne der früheste Wert). -/
 def alter : Zeile → Nat
   | .ungeboren => 0
+  | .kleinkindgruppeSbg => 1
   | .karenz => 2
   | .familienbeihilfeStufe => 3
   | .kindergartenpflicht => 5
@@ -679,7 +682,7 @@ def nurAlter : Zeile → Bool
   | .alkohol | .waehlenEU | .waehlenLandtag | .gemeindeWaehlen | .gemeindeWaehlbar | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
   | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte | .waffeMitBewilligung
   | .lehrlingFahrschule | .lehrlingTheorie | .lehrlingPraxis
-  | .polizeiHeimbringen | .fingerabdruckLoeschungKind | .fingerabdruckLoeschungAlter | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .tirHerabsetzungKind | .radKindersitz | .tretrollerAllein | .radfahrausweis | .pflegeSpital | .radAllein | .rollschuheAllein | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .jungfamilieWien | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .nachtarbeitUntersuchung | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat => false
+  | .polizeiHeimbringen | .fingerabdruckLoeschungKind | .fingerabdruckLoeschungAlter | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .tirHerabsetzungKind | .radKindersitz | .tretrollerAllein | .radfahrausweis | .pflegeSpital | .radAllein | .rollschuheAllein | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .jungfamilieWien | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .nachtarbeitUntersuchung | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat | .kleinkindgruppeSbg => false
   | _ => true
 
 /-- Ein Kind im Alter `n` in Ausbildung, ohne Hochschule. -/
@@ -925,7 +928,7 @@ theorem wirkt_ab (z : Zeile) (h : nurAlter z = true) (n : Nat) : wirkt z n = tru
 
 /-- Alle Zeilen der Tabelle in der Reihenfolge der Seite. -/
 def alleZeilen : List Zeile :=
-  [.ungeboren, .karenz, .familienbeihilfeStufe, .kindergartenpflicht, .schulbeginn, .familienbeihilfeSchulstart, .genehmigtesGeschaeft,
+  [.ungeboren, .kleinkindgruppeSbg, .karenz, .familienbeihilfeStufe, .kindergartenpflicht, .schulbeginn, .familienbeihilfeSchulstart, .genehmigtesGeschaeft,
    .fischerkarte, .elternteilzeit, .tirHerabsetzungKind, .radKindersitz, .tretrollerAllein, .radfahrausweis, .religionAnhoeren, .pflegeSpital, .religionNichtGegenWillen,
    .fingerabdruck, .radAllein, .rollschuheAllein, .feuerwerkF1, .pflegeKind, .radhelm, .fuhrwerkHof, .reitenHof, .leichteArbeit, .eigenesGeld, .dienstvertrag,
    .notarTestament, .religionSelbst, .behandlung, .deliktsfaehig, .strafmuendig, .verwaltungsstraf, .passSelbst,
@@ -977,8 +980,16 @@ def abschnitt (z : Zeile) : Abschnitt :=
 /-- Die Zeilen eines Abschnitts in der Reihenfolge der Seite. -/
 def zeilenIn (a : Abschnitt) : List Zeile := alleZeilen.filter fun z => abschnitt z == a
 
+/-- Salzburg, Kleinkind- und alterserweiterte Gruppe (§§ 19a, 19b S.KBBG): mit zwölf Monaten immer, mit elf nur, wenn es
+    notwendig ist. -/
+theorem kleinkindgruppeSbg_ab (klein : Bool) :
+    SbgKBBG.Gruppen.mindestalterKlein ⟨2026, 12, 27⟩ klein (12 * alter .kleinkindgruppeSbg) .nein = some .ja ∧
+    SbgKBBG.Gruppen.mindestalterKlein ⟨2026, 12, 27⟩ klein (12 * alter .kleinkindgruppeSbg - 1) .nein = some .nein ∧
+    SbgKBBG.Gruppen.mindestalterKlein ⟨2026, 12, 27⟩ klein 10 .ja = some .ja := by
+  cases klein <;> decide
+
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_bis13 : (zeilenIn .bis13).length = 25 := by decide +kernel
+theorem anzahl_bis13 : (zeilenIn .bis13).length = 26 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
 theorem anzahl_mit14 : (zeilenIn .mit14).length = 24 := by decide +kernel
@@ -1017,7 +1028,7 @@ def thema : Zeile → Thema
     .notarTestament | .religionSelbst | .deliktsfaehig | .strafmuendig | .verwaltungsstraf | .polizeiHeimbringen | .fingerabdruckLoeschungKind | .fingerabdruckLoeschungAlter | .schutzUnmuendige |
     .verfahrenSelbst | .abstammungAuskunft | .vergehenPrivileg | .schutz207b | .volljaehrig | .eigenhaendigTestament |
     .ehe | .bestattung | .jungerErwachsenerEnde | .jugendhilfeEnde | .adoption | .verjaehrung | .onlineEinwilligung => .familieRecht
-  | .kindergartenpflicht | .schulbeginn | .schulpflichtEnde | .integrationskurs | .lehrvertrag |
+  | .kleinkindgruppeSbg | .kindergartenpflicht | .schulbeginn | .schulpflichtEnde | .integrationskurs | .lehrvertrag |
     .ausbildungspflichtEnde | .freiwilligesJahrOhneAbschluss | .berufsreife | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH |
     .schischuleKaernten => .schuleAusbildung
   | .karenz | .elternteilzeit | .tirHerabsetzungKind | .pflegeSpital | .pflegeKind | .leichteArbeit | .dienstvertrag | .jugendlich |

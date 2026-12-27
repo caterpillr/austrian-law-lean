@@ -32,9 +32,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Nicht modelliert
 
 * Der Ausschluss vom Wahlrecht (§ 22 NRWO) ist eine Entscheidung des Gerichts „unter
-  Zugrundelegung der Umstände des Einzelfalls“, also Ermessen. Hier ist er ein Parameter.
+  Zugrundelegung der Umstände des Einzelfalls“, also Ermessen. Hier ist er ein Parameter; Voraussetzungen und Dauer
+  rechnet `NRWO.Ausschluss`.
 * Ein eigener Ausschluss von der Wählbarkeit (Art 26 Abs 5 B-VG), die Eintragung ins
-  Wählerverzeichnis, die Festlegung von Stichtag und Wahltag (§ 1 NRWO), die Berechnung des
+  Wählerverzeichnis (siehe `NRWO.Waehlerverzeichnis`), die Festlegung von Stichtag und Wahltag (§ 1 NRWO), die Berechnung des
   Lebensalters aus dem Geburtsdatum.
 
 Keine Rechtsauskunft. Siehe README.

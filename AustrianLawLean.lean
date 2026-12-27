@@ -913,6 +913,9 @@ import AustrianLawLean.BgldJagdG.Pacht
 import AustrianLawLean.BgldJagdG.Wildschaden
 import AustrianLawLean.BgldJSchG.Querschnitt
 import AustrianLawLean.BgldKBBG.Besuchspflicht
+import AustrianLawLean.BgldKBBG.Betrieb
+import AustrianLawLean.BgldKBBG.Gruppen
+import AustrianLawLean.BgldKBBG.Personal
 import AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
 import AustrianLawLean.BgldLBG.Aussen
 import AustrianLawLean.BgldLBG.Fristen
@@ -2211,6 +2214,7 @@ import AustrianLawLean.Fragen.Kfzsteuern
 import AustrianLawLean.Fragen.KfzsteuernAllaussagen
 import AustrianLawLean.Fragen.Kfzversicherung
 import AustrianLawLean.Fragen.Kinderbetreuung
+import AustrianLawLean.Fragen.KinderbetreuungBetrieb
 import AustrianLawLean.Fragen.KinderbetreuungsgeldAllaussagen
 import AustrianLawLean.Fragen.KinderbetreuungVorarlberg
 import AustrianLawLean.Fragen.Kinderbildung
@@ -2305,6 +2309,7 @@ import AustrianLawLean.Fragen.Namensrecht
 import AustrianLawLean.Fragen.Nationalrat
 import AustrianLawLean.Fragen.NationalratAblauf
 import AustrianLawLean.Fragen.NationalratAnfragen
+import AustrianLawLean.Fragen.NationalratswahlVorgang
 import AustrianLawLean.Fragen.Naturabgaben
 import AustrianLawLean.Fragen.NOeLandesbedienstete
 import AustrianLawLean.Fragen.NotarAmt
@@ -3939,9 +3944,13 @@ import AustrianLawLean.NotariatsaktsG.Pflicht
 import AustrianLawLean.NoVAG.Abgabe
 import AustrianLawLean.NoVAG.Tarif
 import AustrianLawLean.NoVAG.TarifAllaussagen
+import AustrianLawLean.NRWO.Ausschluss
 import AustrianLawLean.NRWO.Mandatsverteilung
 import AustrianLawLean.NRWO.Nachruecken
+import AustrianLawLean.NRWO.Stimmzettel
 import AustrianLawLean.NRWO.Vorzugsstimmen
+import AustrianLawLean.NRWO.Waehlerverzeichnis
+import AustrianLawLean.NRWO.Wahlhandlung
 import AustrianLawLean.NRWO.Wahlkarte
 import AustrianLawLean.NRWO.Wahlrecht
 import AustrianLawLean.NRWO.Wahlvorschlag
@@ -4244,6 +4253,9 @@ import AustrianLawLean.SbgJagdG.Grund
 import AustrianLawLean.SbgJagdG.Jagdkarte
 import AustrianLawLean.SbgJagdG.Wildschaden
 import AustrianLawLean.SbgKBBG.Besuchspflicht
+import AustrianLawLean.SbgKBBG.Betrieb
+import AustrianLawLean.SbgKBBG.Gruppen
+import AustrianLawLean.SbgKBBG.Personal
 import AustrianLawLean.SbgLBG.Bestimmung
 import AustrianLawLean.SbgLBG.Fristen
 import AustrianLawLean.SbgLBG.Grab
@@ -4664,6 +4676,9 @@ import AustrianLawLean.StmkJagdG.Pacht
 import AustrianLawLean.StmkJagdG.Verbote
 import AustrianLawLean.StmkJagdG.Wildschaden
 import AustrianLawLean.StmkKBBG.Besuchspflicht
+import AustrianLawLean.StmkKBBG.Betrieb
+import AustrianLawLean.StmkKBBG.Gruppen
+import AustrianLawLean.StmkKBBG.Personal
 import AustrianLawLean.StmkLBG.Angehoerige
 import AustrianLawLean.StmkLBG.Fristen
 import AustrianLawLean.StmkLBG.Grab
