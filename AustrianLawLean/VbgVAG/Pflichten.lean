@@ -66,7 +66,7 @@ Gesucht am 25. Dezember 2026 im RIS (Rechtssätze VwGH, Suchworte ‚Vorarlberge
 
 ## Nicht modelliert
 
-* § 2 Abs 1, Abs 3 (Pflichtenkatalog der Sicherheit), Abs 4 Satz 2 (Ordnerdienste) und Abs 5, § 3 Abs 3, § 4, § 6 (Sicherheitsleistung), § 10 Abs 1 bis 3 und 6, §§ 11 bis 13.
+* § 2 Abs 1, Abs 3 (Pflichtenkatalog der Sicherheit), Abs 4 Satz 2 (Ordnerdienste) und Abs 5, § 10 Abs 3 und 6, §§ 12 und 13; § 3 Abs 3, §§ 4, 6, 10 Abs 1 und 2 und 11 stehen in `VbgVAG.Verfahren`.
 * § 14 Abs 4: ob die Gegenstände tatsächlich für verfallen erklärt werden (Ermessen); § 14 Abs 1 lit a bis h.
 * Das Maß der Geldstrafe (bis 2.000 Euro in `VbgVAG.Bewilligung`).
 

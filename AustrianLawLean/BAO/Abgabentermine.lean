@@ -253,7 +253,7 @@ end AustrianLawLean.BAO.Lohntermine
 
 namespace AustrianLawLean.BAO.Lohnabgaben
 open AustrianLawLean.Energieabgaben.Gemeinsam (inCentGerundet)
-open AustrianLawLean.FLAG.Dienstgeberbeitrag (satz grundlage befreitAlter)
+open AustrianLawLean.FLAG.Dienstgeberbeitrag (satzAbs5 grundlage befreitAlter)
 
 /-- Die Bemessungsgrundlage nach dem Freibetrag (§ 9 Satz 2 KommStG): Übersteigt sie im Kalendermonat nicht 1 460 Euro (146 000 Cent),
     werden 1 095 Euro (109 500 Cent) abgezogen; der Abzug macht sie nicht negativ (ein Freibetrag, kein Verlust). Dieselben
@@ -318,16 +318,16 @@ def beitragMonat (zeit : Kalendermonat) (posten : List Bezug) : Option Nat :=
   if zeit.jahr < 2025 || !zeit.gueltig then none
   else if !(posten.all (fun p => p.monat60.gueltig)) then none
   else if 2028 ≤ zeit.jahr then
-    some (inCentGerundet (grundlage (posten.map Bezug.lohnCent).sum * satz zeit.jahr))
+    some (inCentGerundet (grundlage (posten.map Bezug.lohnCent).sum * satzAbs5 zeit.jahr))
   else
     let aktiv := posten.filter fun p => !befreitAlter (index p.monat60) (index zeit)
-    some (inCentGerundet (grundlage (aktiv.map Bezug.lohnCent).sum * satz zeit.jahr))
+    some (inCentGerundet (grundlage (aktiv.map Bezug.lohnCent).sum * satzAbs5 zeit.jahr))
 
 /-- Ab 2028 gilt der Satz 2,7 % auf die ganze Summe, unabhängig vom Alter (lit f ist außer Kraft). -/
 theorem ab2028 (m : Kalendermonat) (ps : List Bezug) (h : 2028 ≤ m.jahr) (g : m.gueltig = true)
     (gp : ps.all (fun p => p.monat60.gueltig) = true) :
     beitragMonat m ps = some (inCentGerundet (grundlage (ps.map Bezug.lohnCent).sum * 27)) := by
-  simp [beitragMonat, satz, h, g, gp, show ¬ m.jahr < 2025 by omega]
+  simp [beitragMonat, satzAbs5, h, g, gp, show ¬ m.jahr < 2025 by omega]
 
 /-- Beispiele zur Kommunalsteuer: Grenzen 109 516 und 109 517 Cent, die Sprungstelle bei 1 460 Euro. -/
 example : steuerSelbstberechnet 2026 109517 = some 1 ∧ steuerSelbstberechnet 2026 109516 = some 0 ∧
