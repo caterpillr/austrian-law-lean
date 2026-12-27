@@ -83,7 +83,7 @@ theorem frage_tir_euro6 :
   decide
 
 open AustrianLawLean.TaxiTirol.Betrieb in
-/-- **Frage:** Nach einem Unfall fahre ich in Tirol mit einem Ersatzauto. Wie lange darf ich es einsetzen, wenn es ein Schadensfall ist? **Antwort:** Höchstens 30 Kalendertage (§ 4 Abs 1 TPBBO 2020; der erste Tag zählt als Tag 1). Am 31. Tag ist es nicht mehr erlaubt. -/
+/-- **Frage:** Nach einem Unfall fahre ich in Tirol mit einem Ersatzauto. Darf ich es im Schadensfall länger als 30 Kalendertage einsetzen? **Antwort:** Nein, höchstens 30 Kalendertage (§ 4 Abs 1 TPBBO 2020; der erste Tag zählt als Tag 1). Am 31. Tag ist es nicht mehr erlaubt. -/
 theorem frage_tir_ersatz :
     ersatzTirolInFrist true 30 = some true ∧ ersatzTirolInFrist true 31 = some false := by
   decide
