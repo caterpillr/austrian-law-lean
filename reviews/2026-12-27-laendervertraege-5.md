@@ -51,3 +51,7 @@ im Langtitel überein.
 * Sanktionen (Russland, Belarus): in den RIS-Kopfvermerken dieser Verträge nichts vermerkt.
 * Die meisten Verträge sind nicht durchgelesen.
 * Kein Vollbau, kein Gate, kein Webseitenbau, keine Linkprüfung, keine Sichtprüfung am Handy.
+
+## Gate
+
+Volles Gate am 27. Dezember 2026 auf `9d6ab5d54`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
