@@ -61,3 +61,7 @@ Langtitel (Ausnahme 20001146, siehe unten).
 
 Bei den Organisationen stand „Sitz: Wien“ auch bei Interpol, Patentorganisation, Welttourismusorganisation und IOM. Der Ort
 meint nur die Einrichtung oder Tagung in Österreich; die Seite sagt das jetzt so.
+
+## Gate
+
+Volles Gate am 27. Dezember 2026 auf `75f8eb8ec`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
