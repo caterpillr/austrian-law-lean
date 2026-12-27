@@ -30,6 +30,10 @@ auch am Karfreitag), endet sie erst am nächsten Werktag. Ob der 24. Dezember da
 | Abgeschlepptes Auto abholen (ohne Kennzeichen, weggeworfen oder aus der Abschleppzone: nur 2 Monate) | 6 Monate | Zustellung der Aufforderung zum Abholen | nicht sicher, früher handeln | Das Auto kann dem Straßenerhalter gehören | [§ 89a StVO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245692/NOR40245692.html) · [Modell](AustrianLawLean/StVO/Abschleppen.lean) |
 | Nachzahlung aus einem Steuerbescheid | 1 Monat | Bekanntgabe | nächster Werktag, auch nach dem 24.12. | Säumniszuschlag | [§ 210 BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40013957/NOR40013957.html) · [Modell](AustrianLawLean/BAO/Saeumnis.lean) |
 | Falschen Finanzamtsbescheid ohne Beschwerde aufheben lassen (Antrag) | 1 Jahr | Bekanntgabe | nächster Werktag, auch nach dem 24.12. | Die Aufhebung ist in der Regel nicht mehr möglich | [§ 299 BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40145131/NOR40145131.html), [§ 302](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40145133/NOR40145133.html) · [Modell](AustrianLawLean/BAO/Aufhebung299.lean) |
+| In der Probezeit angeordnete Nachschulung machen | 4 Monate | Anordnung der Nachschulung | nicht sicher, früher handeln | Die Lenkberechtigung wird bis zur Nachschulung entzogen | [§ 4 FSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277333/NOR40277333.html) · [Modell](AustrianLawLean/FSG/Probezeit4.lean) |
+| Alle Stufen der zweiten Ausbildungsphase machen (B) | 12 Monate | Erteilung der Lenkberechtigung | nicht sicher, früher handeln | Verständigung; nach 4 Monaten Nachfrist Anordnung und ein Jahr mehr Probezeit | [§ 4c FSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277400/NOR40277400.html) · [Modell](AustrianLawLean/FSG/Mehrphasen4a.lean) |
+| Alle Stufen der zweiten Ausbildungsphase machen (Motorrad) | 14 Monate | Erteilung der Lenkberechtigung | nicht sicher, früher handeln | Verständigung; nach 4 Monaten Nachfrist Anordnung und ein Jahr mehr Probezeit | [§ 4c FSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277400/NOR40277400.html) · [Modell](AustrianLawLean/FSG/Mehrphasen4a.lean) |
+| Fehlende Stufen der zweiten Ausbildungsphase nach der Anordnung machen | 4 Monate | Anordnung, die fehlenden Stufen zu machen | nicht sicher, früher handeln | Die Lenkberechtigung wird bis zur Absolvierung entzogen | [§ 4c FSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277400/NOR40277400.html) · [Modell](AustrianLawLean/FSG/Mehrphasen4a.lean) |
 
 | Steuererklärung | Bis wann | Beispiel | Freie Tage | Versäumt? | Paragraph und Modell |
 |---|---|---|---|---|---|
@@ -53,6 +57,12 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
   Waffenpapier, beantragen Sie bis 28. April 2028 eine Waffenbesitzkarte oder geben das Gewehr einem Berechtigten. Dasselbe gilt für ältere
   Gewehre, wenn Sie am 28. April 2026 noch nicht 21 waren. Griffstücke und andere Teile, die erst seither zählen, melden Sie bis
   28. April 2027 ([§ 58 WaffG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271965/NOR40271965.html), [Modell](AustrianLawLean/WaffG/AlteWaffenBehalten.lean)).
+
+* **Probeführerschein:** Die Probezeit dauert drei Jahre ab der Erteilung; wer vor dem 1. Juli 2017 den Führerschein bekommen hat, hatte zwei.
+  Jede Nachschulung verlängert sie um ein Jahr ([§ 4 FSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277333/NOR40277333.html), [Modell](AustrianLawLean/FSG/Probezeit4.lean)).
+  Die Stufen der zweiten Ausbildungsphase haben jede ihren eigenen Zeitraum; die Tabelle nennt nur das Ende, ab dem die Folgen beginnen
+  ([§ 4b](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277399/NOR40277399.html)). Die vier Monate für die Nachschulung gelten nicht, wenn sie bei einer Entziehung angeordnet wird: Dann gilt die Frist im
+  Bescheid, und die Entziehung endet nicht vor der Nachschulung ([§ 24](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277349/NOR40277349.html)).
 
 **Beispiel:** Eine Strafverfügung wird Ihnen am Donnerstag, 10. Dezember 2026, zugestellt. Die zwei Wochen enden rechnerisch am
 24. Dezember; der Einspruch ist noch bis Montag, 28. Dezember 2026, rechtzeitig, am 29. Dezember nicht mehr.
