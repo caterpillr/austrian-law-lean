@@ -21,7 +21,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Die Abgeltung nach § 13m gebührt Arbeitnehmern (und für sie) ab dem Geburtsjahrgang 1957 (§ 40 Abs 25). Die Sätze 50 und 30 Prozent stehen seit 1. April 2021 (`NOR40232188`); davor waren es 35 und 20 Prozent (`NOR40194417`), das Modell gibt dort `none`. § 13n Abs 4 und 5 mit zwölf Monaten und Sonderruhegeld gilt seit 1. April 2021 (die Vorfassung `NOR40185921` ließ sechs Monate zu). § 13q gilt für Antragstellungen nach dem 31. Dezember 2016 (§ 40 Abs 32). § 13m Abs 3 in der Fassung
-BGBl. I Nr. 73/2022 verlangt nicht mehr, dass die Berufsunfähigkeit vor dem 58. Lebensjahr eintrat; Anträge vor dessen Inkrafttreten richten sich nach der Vorfassung (§ 40 Abs 48), das Modell beantwortet sie nicht: `invaliditaetsAbgeltungCent` hat ein Feld `antragNachNeufassung`. Die Kürzung nach § 19 Abs 9 gilt seit 1. Jänner 2018 (§ 40 Abs 34).
+BGBl. I Nr. 73/2022 verlangt nicht mehr, dass die Berufsunfähigkeit vor dem 58. Lebensjahr eintrat; Anträge vor dessen Inkrafttreten richten sich nach der Vorfassung (§ 40 Abs 48), das Modell beantwortet sie nicht: `invaliditaetsAbgeltungCent` nimmt den Tag der Antragstellung (ab 11. Juni 2022). Die Kürzung nach § 19 Abs 9 gilt seit 1. Jänner 2018 (§ 40 Abs 34).
 
 ## Rechtsprechung
 
@@ -85,7 +85,7 @@ theorem kuerzung_hoechstens (b h : Nat) : kuerzung b h ≤ b := by
 /-- § 13m Abs 1 und 2 mit § 40 Abs 25: Die Abgeltung in Cent für `monate` nicht bezogene Monate (höchstens 18). `anspruchstag` ist der Antritt der Alterspension oder der Beginn des Sonderruhegelds; `none` davor vor dem 1. April 2021 (damals 35 und 20 Prozent) und für Jahrgänge vor 1957.
     Die Voraussetzungen des Abs 1 (BUAG-Arbeitsverhältnis, § 13l Abs 1, kein Bezug in diesen Monaten) sind angenommen. Der Arbeitgeber bekommt nichts, wenn er in den letzten fünf Jahren mindestens zweimal wegen § 33 ASVG bestraft wurde (`strafen`). -/
 def abgeltungCent (anspruchstag : Datum) (geburtsjahr monatsbetrag monate strafen : Nat) (e : Empfaenger) (verspaetet : Bool) : Option Nat :=
-  if AustrianLawLean.Grundlagen.Datum.lt anspruchstag fassungAb || geburtsjahr < 1957 then none
+  if AustrianLawLean.Grundlagen.Datum.lt anspruchstag giltAb || geburtsjahr < 1957 then none
   else if e = .arbeitgeber ∧ 2 ≤ strafen then some 0
   else some ((2 * (monatsbetrag * min monate 18 * prozent e verspaetet) + 100) / 200)
 
@@ -122,23 +122,26 @@ inductive Zeitraum where
   | verordnung
   deriving DecidableEq, Repr
 
-/-- § 13m Abs 3: Abgeltung bei dauernder Invaliditätspension: 50% des fiktiven Betrags über den Zeitraum des § 13l Abs 3, wenn mindestens 520 Beschäftigungswochen nach dem 40. Lebensjahr vorliegen (Abs 1 Z 1); `none` für Anträge vor BGBl. I Nr. 73/2022 und für Jahrgänge vor 1957 (§ 40 Abs 25 nennt § 13m im Ganzen: Lesart für den später eingefügten Abs 3). -/
-def invaliditaetsAbgeltungCent (geburtsjahr wochenNach40 monatsbetrag : Nat) (antragNachNeufassung dauerhaft : Bool) (z : Zeitraum) : Option Nat :=
-  if !antragNachNeufassung || geburtsjahr < 1957 then none
+/-- Inkrafttreten des § 13m Abs 3 in der Fassung BGBl. I Nr. 73/2022 (§ 40 Abs 48: der Tag nach der Kundmachung; Inkrafttretensdatum von `NOR40244527`). -/
+def giltAbInvaliditaet : Datum := ⟨2022, 6, 11⟩
+
+/-- § 13m Abs 3: Abgeltung bei dauernder Invaliditätspension: 50% des fiktiven Betrags über den Zeitraum des § 13l Abs 3, wenn mindestens 520 Beschäftigungswochen nach dem 40. Lebensjahr vorliegen (Abs 1 Z 1); `none` für Anträge vor dem 11. Juni 2022 (§ 40 Abs 48) und für Jahrgänge vor 1957 (§ 40 Abs 25 nennt § 13m im Ganzen: Lesart für den später eingefügten Abs 3). -/
+def invaliditaetsAbgeltungCent (geburtsjahr wochenNach40 monatsbetrag : Nat) (antragstellung : Datum) (dauerhaft : Bool) (z : Zeitraum) : Option Nat :=
+  if AustrianLawLean.Grundlagen.Datum.lt antragstellung giltAbInvaliditaet || geburtsjahr < 1957 then none
   else some (if 520 ≤ wochenNach40 && dauerhaft then (monatsbetrag * (if z = .wortlaut then 12 else 18) + 1) / 2 else 0)
 
 /-- Befund (Lesarten): Die Verordnungslesart bringt das Anderthalbfache; das Ergebnis hängt an ihr. -/
 theorem lesarten_invaliditaet :
-    invaliditaetsAbgeltungCent 1964 520 305100 true true .wortlaut = some 1830600 ∧ invaliditaetsAbgeltungCent 1964 520 305100 true true .verordnung = some 2745900 ∧
-    invaliditaetsAbgeltungCent 1964 519 305100 true true .wortlaut = some 0 ∧ invaliditaetsAbgeltungCent 1964 520 305100 true false .wortlaut = some 0 ∧ invaliditaetsAbgeltungCent 1964 520 305100 false true .wortlaut = none ∧
-    invaliditaetsAbgeltungCent 1956 520 305100 true true .wortlaut = none := by
+    invaliditaetsAbgeltungCent 1964 520 305100 ⟨2026, 3, 2⟩ true .wortlaut = some 1830600 ∧ invaliditaetsAbgeltungCent 1964 520 305100 ⟨2026, 3, 2⟩ true .verordnung = some 2745900 ∧
+    invaliditaetsAbgeltungCent 1964 519 305100 ⟨2026, 3, 2⟩ true .wortlaut = some 0 ∧ invaliditaetsAbgeltungCent 1964 520 305100 ⟨2022, 6, 11⟩ false .wortlaut = some 0 ∧ invaliditaetsAbgeltungCent 1964 520 305100 ⟨2022, 6, 10⟩ true .wortlaut = none ∧
+    invaliditaetsAbgeltungCent 1956 520 305100 ⟨2026, 3, 2⟩ true .wortlaut = none := by
   decide
 
 /-! ## § 13n Abs 4 und 5: Antragsfristen -/
 
 /-- § 13n Abs 4 und 5: Ist der Anspruch durch den Antrag am Tag `eingang` gewahrt, zwölf Monate ab `anlass` (Antritt der Pension, Beginn des Sonderruhegelds oder Zuerkennung der Invaliditätspension)? Hat bei Abs 4 der andere Teil (Arbeitnehmer oder Arbeitgeber) rechtzeitig beantragt (`andererRechtzeitig`), gewährt die Kasse unabhängig von einem eigenen Antrag (Abs 4 letzter Satz); für Abs 5 ist `false` zu setzen. `none` für Anlässe vor dem 1. April 2021 (Vorfassung). -/
 def antragFristWertung (anlass eingang : Datum) (andererRechtzeitig : Bool) (k : Fristkalender := argKalender) : Option Wertung :=
-  if AustrianLawLean.Grundlagen.Datum.lt anlass fassungAb then none
+  if AustrianLawLean.Grundlagen.Datum.lt anlass giltAb || !zaehlbar eingang then none
   else if andererRechtzeitig then some .ja
   else some ((Regel.zivilrecht.ende k (AustrianLawLean.Grundlagen.Datum.plusJahre anlass 1).toTag).rechtzeitig eingang.toTag)
 
@@ -154,7 +157,7 @@ theorem beispiel_antragFrist :
 
 /-- § 13q Abs 1: Der letzte Tag des Arbeitsverhältnisses (als Tageszahl): der Tag vor dem tatsächlichen Beginn des Bezugs, außer es wird früher gelöst (`fruehereLoesung`). `none` für Anträge bis 31. Dezember 2016. -/
 def letzterArbeitstag (antragstellung tatsaechlicherBeginn : Datum) (fruehereLoesung : Option Tag) : Option Tag :=
-  if AustrianLawLean.Grundlagen.Datum.lt antragstellung ⟨2017, 1, 1⟩ then none
+  if AustrianLawLean.Grundlagen.Datum.lt antragstellung ⟨2017, 1, 1⟩ || !zaehlbar tatsaechlicherBeginn then none
   else
     let fiktiv := tatsaechlicherBeginn.toTag - 1
     some (match fruehereLoesung with

@@ -89,9 +89,12 @@ theorem beispiel_tage :
 def verguetungCent (stundenlohnCent wochenMinuten tage : Nat) : Nat :=
   (2 * (stundenlohnCent * wochenMinuten * tage) + 250) / 500
 
+/-- Der erste Winter (Jahr der Dezembertage), für den das Modell antwortet. -/
+def giltAbWinter : Nat := 2015
+
 /-- § 13i Abs 4 Satz 2: Der Pauschbetrag für Nebenleistungen in Zehntelprozent: 30,1% seit 1. Dezember 2020, davor 17%; `none` vor dem Winter 2015/16. -/
 def pauschPromille (winterBeginn : Nat) : Option Nat :=
-  if winterBeginn < 2015 then none else if winterBeginn < 2020 then some 170 else some 301
+  if winterBeginn < giltAbWinter then none else if winterBeginn < 2020 then some 170 else some 301
 
 /-- § 13i Abs 4: Die Refundierung samt Pauschbetrag, `none` vor dem Winter 2015/16. -/
 def refundierungCent (winterBeginn stundenlohnCent wochenMinuten : Nat) (kvTage : List Tag) : Option Nat :=
@@ -132,9 +135,10 @@ structure Ersatzfall where
   tageOhneRefundierung : Nat
   deriving Repr
 
-/-- § 13j Abs 1: Der ersatzweise Anspruch in Cent: Vergütung der nicht refundierten Tage, um 30% gekürzt, davon der Anteil nach den Wochen; ohne Anspruchsvoraussetzungen 0. -/
-def ersatzCent (stundenlohnCent wochenMinuten : Nat) (f : Ersatzfall) : Nat :=
-  if f.beendetVorOderWaehrend && !f.anderesFeiertagsentgelt then
+/-- § 13j Abs 1: Der ersatzweise Anspruch in Cent: Vergütung der nicht refundierten Tage, um 30% gekürzt, davon der Anteil nach den Wochen; ohne Anspruchsvoraussetzungen 0; `none` vor dem Winter 2015/16. -/
+def ersatzCent (winterBeginn stundenlohnCent wochenMinuten : Nat) (f : Ersatzfall) : Option Nat :=
+  if winterBeginn < giltAbWinter then none
+  else some <| if f.beendetVorOderWaehrend && !f.anderesFeiertagsentgelt then
     (2 * (verguetungCent stundenlohnCent wochenMinuten f.tageOhneRefundierung * 70 * anteilProzent f.anwartschaftswochen) + 10000) / 20000
   else 0
 
@@ -145,13 +149,17 @@ theorem ersatz_monoton_wochen {w w' : Nat} (h : w ≤ w') : anteilProzent w ≤ 
   all_goals omega
 
 /-- § 13j Abs 1 Z 2: Der Anspruch ist nie höher als 70% der Vergütung derselben Tage. -/
-theorem ersatz_hoechstens_siebzig_prozent (s m : Nat) (f : Ersatzfall) :
-    100 * ersatzCent s m f ≤ 70 * verguetungCent s m f.tageOhneRefundierung + 50 := by
+theorem ersatz_hoechstens_siebzig_prozent (j s m : Nat) (f : Ersatzfall) (x : Nat) (h : ersatzCent j s m f = some x) :
+    100 * x ≤ 70 * verguetungCent s m f.tageOhneRefundierung + 50 := by
   have ha : anteilProzent f.anwartschaftswochen ≤ 100 := by
     unfold anteilProzent
     repeat' split
     all_goals omega
-  unfold ersatzCent
+  unfold ersatzCent at h
+  split at h
+  · simp at h
+  replace h := Option.some.inj h
+  subst h
   split
   · have hb : verguetungCent s m f.tageOhneRefundierung * 70 * anteilProzent f.anwartschaftswochen ≤
         verguetungCent s m f.tageOhneRefundierung * 70 * 100 := Nat.mul_le_mul_left _ ha
@@ -164,14 +172,15 @@ def beispielErsatzfall : Ersatzfall :=
 
 /-- Beispiele (Grenzen auf beiden Seiten): 26 Wochen geben 471,74 Euro, 25 Wochen 353,81, 20 Wochen 353,81, 19 Wochen 235,87, 14 Wochen 235,87, 13 Wochen nichts; mit anderem Feiertagsentgelt nichts. -/
 theorem beispiel_ersatz :
-    ersatzCent 1800 2340 beispielErsatzfall = 47174 ∧
-    ersatzCent 1800 2340 { beispielErsatzfall with anwartschaftswochen := 25 } = 35381 ∧
-    ersatzCent 1800 2340 { beispielErsatzfall with anwartschaftswochen := 20 } = 35381 ∧
-    ersatzCent 1800 2340 { beispielErsatzfall with anwartschaftswochen := 19 } = 23587 ∧
-    ersatzCent 1800 2340 { beispielErsatzfall with anwartschaftswochen := 14 } = 23587 ∧
-    ersatzCent 1800 2340 { beispielErsatzfall with anwartschaftswochen := 13 } = 0 ∧
-    ersatzCent 1800 2340 { beispielErsatzfall with anderesFeiertagsentgelt := true } = 0 ∧
-    ersatzCent 1800 2340 { beispielErsatzfall with beendetVorOderWaehrend := false } = 0 := by
+    ersatzCent 2025 1800 2340 beispielErsatzfall = some 47174 ∧
+    ersatzCent 2025 1800 2340 { beispielErsatzfall with anwartschaftswochen := 25 } = some 35381 ∧
+    ersatzCent 2025 1800 2340 { beispielErsatzfall with anwartschaftswochen := 20 } = some 35381 ∧
+    ersatzCent 2025 1800 2340 { beispielErsatzfall with anwartschaftswochen := 19 } = some 23587 ∧
+    ersatzCent 2025 1800 2340 { beispielErsatzfall with anwartschaftswochen := 14 } = some 23587 ∧
+    ersatzCent 2025 1800 2340 { beispielErsatzfall with anwartschaftswochen := 13 } = some 0 ∧
+    ersatzCent 2025 1800 2340 { beispielErsatzfall with anderesFeiertagsentgelt := true } = some 0 ∧
+    ersatzCent 2025 1800 2340 { beispielErsatzfall with beendetVorOderWaehrend := false } = some 0 ∧
+    ersatzCent 2014 1800 2340 beispielErsatzfall = none := by
   decide
 
 /-! ## § 13j Abs 2: Auszahlung und Verfall -/
@@ -181,7 +190,7 @@ def auszahlungBis (winterBeginn : Nat) : Datum := ⟨winterBeginn + 1, 3, 15⟩
 
 /-- § 13j Abs 2 Satz 2: Ist der Anspruch am Tag `heute` verfallen? Drei Jahre nach dem Auszahlungstermin, ein freier letzter Tag wird verschoben (`Regel.zivilrecht`, Anwendung); `none` vor dem Winter 2015/16. -/
 def verfallen (winterBeginn : Nat) (heute : Tag) (k : Fristkalender := argKalender) : Option Wertung :=
-  if winterBeginn < 2015 then none
+  if winterBeginn < giltAbWinter then none
   else
     let ende := Regel.zivilrecht.ende k (tagNr (winterBeginn + 4) 3 15)
     some (Wertung.nicht (ende.rechtzeitig heute))

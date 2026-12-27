@@ -31,7 +31,7 @@ theorem frage_betrag : Ueberbrueckungsgeld.monatsbetragCent 1800 = 305100 := by 
 
 /-- **Frage:** Ich habe neben dem Überbrückungsgeld ein kleines Nebeneinkommen genau in Höhe der Geringfügigkeitsgrenze. Ruht das Überbrückungsgeld dann?
     **Antwort:** Nein. Es ruht nur in Monaten, in denen das Einkommen die Grenze übersteigt (§ 13l Abs 7 Z 2 BUAG). Angenommen ist: Sie sind angemeldet und kein anderer Ruhensgrund liegt vor. -/
-theorem frage_nebeneinkommen : Ueberbrueckungsgeld.ruht { Ueberbrueckungsgeld.beispielMonat with andereEinkuenfteCent := 55122 } = false := by decide
+theorem frage_nebeneinkommen : Ueberbrueckungsgeld.ruht ⟨2026, 3, 2⟩ { Ueberbrueckungsgeld.beispielMonat with andereEinkuenfteCent := 55122 } = some false := by decide
 
 /-- **Frage:** Ich nehme das Überbrückungsgeld nicht und arbeite weiter. Bekomme ich beim Pensionsantritt etwas dafür?
     **Antwort:** Ja. Sie bekommen die Hälfte dessen, was Sie sonst bekommen hätten, Ihr Arbeitgeber 30 Prozent. Bei 3 051 Euro im Monat und zwölf Monaten sind das 18 306 Euro für Sie (§ 13m Abs 1 und 2 BUAG). Angenommen ist: Sie gehen am 1. Juli 2026 in Pension, sind Jahrgang 1964, erfüllen die Voraussetzungen des Überbrückungsgeldes und haben keine geförderte Vereinbarung über eine verkürzte Arbeitszeit (§ 19 BUAG). -/
@@ -47,7 +47,7 @@ theorem frage_abgeltungsfrist : UeberbrueckungsAbgeltung.antragFristWertung ⟨2
 /-- **Frage:** Mein Arbeitsverhältnis endete Mitte Dezember 2025 und ich habe im Jahr 25 Anwartschaftswochen gesammelt. Bekomme ich die Winterfeiertage trotzdem voll abgegolten?
     **Antwort:** Nein. Mit 20 bis 25 Wochen sind es 75 Prozent, und vom Feiertagsentgelt werden vorher 30 Prozent abgezogen (§ 13j Abs 1 Z 2 und 4 BUAG). Bei 18 Euro, 39 Wochenstunden und vier Tagen sind das 353,81 Euro. Angenommen ist: Sie haben aus keinem anderen Arbeitsverhältnis Anspruch auf Feiertagsentgelt. -/
 theorem frage_winterfeiertage :
-    Winterfeiertage.ersatzCent 1800 2340 { Winterfeiertage.beispielErsatzfall with anwartschaftswochen := 25 } = 35381 := by decide
+    Winterfeiertage.ersatzCent 2025 1800 2340 { Winterfeiertage.beispielErsatzfall with anwartschaftswochen := 25 } = some 35381 := by decide
 
 /-- **Frage:** Zahlt der Arbeitgeber auch im Jänner den Zuschlag für die Winterfeiertage?
     **Antwort:** Nein. Der Zuschlag fällt nur von April bis November an (§ 13k Abs 1 BUAG). -/
