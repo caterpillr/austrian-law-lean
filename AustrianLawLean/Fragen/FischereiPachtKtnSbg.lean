@@ -49,7 +49,7 @@ theorem frage_ktn_mindestbeitrag : revierbeitragCent 2026 1500 = some 2200 := by
 
 open AustrianLawLean.KtnFischG.Bewirtschaftung in
 /-- **Frage:** Sie sind Fischereiausübungsberechtigter. Dürfen Sie in Kärnten in einen 12 Hektar großen künstlichen Speichersee mit Zustimmung des Fischereiberechtigten fangfähige Fische setzen?
-**Antwort:** Ja, eine Genehmigung brauchen Sie nicht, weil der See größer als 10 Hektar ist. Die Fische müssen aber von standortgerechten Arten desselben Einzugsgebietes stammen, Sie müssen den Besatz vorher schriftlich mitteilen, und ein Bescheid kann ihn beschränken. -/
+**Antwort:** Ja, eine Genehmigung brauchen Sie nicht, weil der See größer als 10 Hektar ist. Die Fische müssen aber von standortgerechten Arten desselben Einzugsgebietes stammen und dem ursprünglichen Fischbestand im Revier genetisch entsprechen, Sie müssen den Besatz vorher schriftlich mitteilen, und ein Bescheid kann ihn beschränken. -/
 theorem frage_ktn_speichersee : fangfaehigeFischeOhneGenehmigung true false 1200 true = true := by decide
 
 open AustrianLawLean.KtnFischG.Bewirtschaftung in

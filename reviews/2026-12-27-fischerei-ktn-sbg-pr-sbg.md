@@ -60,3 +60,11 @@ der Funde). § 16 (im Prüfblatt ‚kein Ergebnis hier‘) wirkt auf `karteFehlt
 | 13 | Entscheidungsfähigkeit in die Frage aufgenommen. |
 | 14 | Antwort neu gefasst. |
 | 15 | Unter „Nicht modelliert“ ergänzt. |
+
+## Nachprüfung
+
+Funde 1 bis 15 sind gelöst (gegen den Gesetzestext gelesen, nicht gebaut). Offen:
+
+* **K4** `Verbote`, Befund ‚Die Halbbreite-Ausnahme hat zwei Wege‘: „Reicht die Absperrung höchstens bis zur Mitte, ist sie
+  nicht verboten“ gilt nach der Korrektur nicht mehr allgemein: In Wehren, Durchlässen, Fischaufstiegen oder Schleusen verbietet
+  § 23 Abs 5 Z 1 sie außer zu den dort genannten Zwecken. Vorschlag: ‚Außerhalb von Wehren … ist sie nach Z 2 nicht verboten‘.

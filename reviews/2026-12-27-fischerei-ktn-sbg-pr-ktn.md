@@ -39,3 +39,9 @@ Grenztage (§§ 9, 10, 12, 15, 16, 21 bis 23, 35, 52, 63) stimmen mit dem Wortla
 | 8 | `elektroBefristungZulaessig` liefert `Option Bool` mit Geltungsbeginn. |
 | 9 | Land in allen vier Fragen ergänzt. |
 | 10 | Befund auf § 7 Abs 1 beschränkt. |
+
+## Nachprüfung
+
+Geprüft: nur die Kärntner Teile der Korrekturen, gegen den Wortlaut gelesen (nicht gebaut). Funde 1 bis 4 und 6 bis 10 sind gelöst; neue Rechenfehler sah ich nicht.
+
+* **Offen, K4** (Rest zu Fund 5), `frage_ktn_speichersee`: Die Antwort nennt aus § 22 Abs 4 nicht, dass nur Fische eingesetzt werden dürfen, „welche dem ursprünglichen Fischbestand in dem betroffenen Fischereirevier genetisch entsprechen“. Vorschlag: „… desselben Einzugsgebietes stammen und dem ursprünglichen Bestand genetisch entsprechen“.

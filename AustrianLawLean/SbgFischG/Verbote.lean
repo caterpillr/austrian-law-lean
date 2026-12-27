@@ -46,7 +46,7 @@ ist zitiert.
 * **Lebende Wirbeltiere nur mit Gestattung (`koeder_wirbeltier`):** Die Landesregierung kann Bewirtschaftern das befristet
   gestatten; Krebse (Decapoden) sind als Köder nie erlaubt (`koeder_decapoden`).
 * **Die Halbbreite-Ausnahme hat zwei Wege (`absperrungErlaubt`):** Reicht die Absperrung höchstens bis zur Mitte, ist sie
-  nicht verboten; „so weit entfernt, wie die halbe Wasserbreite beträgt“ liest das Modell für einen größeren Abstand als
+  außerhalb von Wehren, Durchlässen, Fischaufstiegen und Schleusen (§ 23 Abs 5 Z 1) nicht verboten; „so weit entfernt, wie die halbe Wasserbreite beträgt“ liest das Modell für einen größeren Abstand als
   `offen`.
 
 ## Nicht modelliert

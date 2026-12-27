@@ -66,3 +66,12 @@ Grenztage zu `wechselZulaessig`, `verstaendigungRechtzeitig`, `kostenpflicht` (4
 | 9 | Behoben: Die Antwort nennt die Annahme und den ungeprüften Fall. |
 | 10, 11, 12 | Behoben in den Fragen. |
 | 13 | Behoben: Lesart neu gefasst. |
+
+## Nachprüfung
+
+Funde 1 bis 13 sind in der Sache gelöst; `Fragen.Feuerpolizei` mit den Importen baut mit `--wfail`. Offen sind zwei Textfehler:
+
+* **K4** `NOeFwG/Feuerbeschau.lean`, Lesart ‚Zehn Jahre‘: Der neue Satz zur Errichtung steht vor „Fällt dieser Tag auf einen Samstag ...“,
+  „dieser Tag“ hat damit keinen Bezug mehr. Vorschlag: den Errichtungssatz ans Ende des Punkts stellen.
+* **K4** `Fragen/Feuerpolizei.lean`, `rauch_ohne_einsatz`: „Nein, wenn Sie keinen Feuerwehreinsatz auslösen wollten“ passt nicht zum
+  Folgesatz (auch Inkaufnehmen genügt). Vorschlag: „Nein, wenn Sie einen Einsatz weder wollten noch in Kauf genommen haben“.

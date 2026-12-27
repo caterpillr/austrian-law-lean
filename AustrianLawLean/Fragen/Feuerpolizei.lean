@@ -95,7 +95,7 @@ theorem schliefbarer_rauchfang :
 open VbgFwG.Strafen in
 /-- **Frage:** Ich habe in Vorarlberg im Garten ein stark rauchendes Feuer gemacht, ohne die Feuerwehr zu informieren. Die
     Feuerwehr ist aber nicht ausgerückt. Ist das eine Übertretung nach der Feuerpolizeiordnung wegen der Rauchentwicklung?
-    **Antwort:** Nein, wenn Sie keinen Feuerwehreinsatz auslösen wollten: § 58 Abs 1 lit e verlangt, dass unnötig
+    **Antwort:** Nein, wenn Sie einen Feuerwehreinsatz weder auslösen wollten noch in Kauf genommen haben: § 58 Abs 1 lit e verlangt, dass unnötig
     Feuerwehrmaßnahmen ausgelöst werden. Wer einen Einsatz vorsätzlich auslösen will oder das in Kauf nimmt, kann schon für
     den Versuch bestraft werden (§ 58 Abs 3). Andere Verbote (§ 58 Abs 1 lit a mit § 1, Luftreinhalterecht) sind nicht
     geprüft. -/

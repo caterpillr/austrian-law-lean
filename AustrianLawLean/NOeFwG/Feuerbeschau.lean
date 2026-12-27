@@ -28,11 +28,11 @@ Verhinderung 48 Stunden vor dem Beschautermin beim Rauchfangkehrer einlangte.“
 ## Lesarten
 
 * **Zehn Jahre:** gezählt ab der letzten Überprüfung (ab 1. Jänner 2011, wenn es seither keine gab) bis zum gleich
-  bezeichneten Tag zehn Jahre später. Für ein nach dem 1. Jänner 2011 errichtetes Bauwerk ohne Überprüfung sagt der Text
-  nicht, ob der Zeitraum 2011 oder mit der Errichtung beginnt: bis 31. Dezember 2020 `ja`, nach zehn Jahren ab Errichtung
-  `nein`, dazwischen `offen`. Fällt dieser Tag auf einen Samstag, Sonntag oder Feiertag, ist offen, ob die Frist auf
+  bezeichneten Tag zehn Jahre später. Fällt dieser Tag auf einen Samstag, Sonntag oder Feiertag, ist offen, ob die Frist auf
   den nächsten Werktag rückt (der Text ordnet für diese Überprüfungsfrist keine Verfahrensregel an;
-  `Fristende.rechtzeitigMitOderOhneVerschiebung`).
+  `Fristende.rechtzeitigMitOderOhneVerschiebung`). Für ein nach dem 1. Jänner 2011 errichtetes Bauwerk ohne Überprüfung sagt der Text
+  nicht, ob der Zeitraum 2011 oder mit der Errichtung beginnt: bis 31. Dezember 2020 `ja`, nach zehn Jahren ab Errichtung
+  `nein`, dazwischen `offen`.
 * **Zwei Monate** (Rückwärtsfrist): vorwärts und rückwärts gezählt; gehen die Ergebnisse auseinander (Monatsende) oder
   hängt es an einem freien Tag, ist die Antwort `offen` (`rueckwaertsGewahrt`).
 * **Vier Wochen** (Wechselsperre): ein bloßer Zeitablauf, ab dem 28. Tag vor dem Termin, ohne Verschiebung; die Gegenlesart

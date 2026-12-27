@@ -58,3 +58,11 @@ Die Rechtsprechungszitate wurden nicht nachgeprüft.
 | 7 | Behoben: Eingabe `fristAbgelaufen` in `mangelAnzeige`. |
 | 8 | Behoben: Ausgang `keine`; `none` nur noch vor dem 2. Jänner 2005. |
 | 9, 10 | Behoben in den Fragen. |
+
+## Nachprüfung
+
+Funde 1 bis 8 und 10 sind gelöst; in den geänderten Modulen kein neues festes Ja oder Nein aus Schweigen gefunden (ohne Build).
+
+* **Offen, K4** (Fund 9), `Fragen/Feuerpolizei.lean`, `rauch_ohne_einsatz`: „Nein, wenn Sie keinen Feuerwehreinsatz auslösen
+  wollten“ widerspricht dem nächsten Satz („oder das in Kauf nimmt“). Vorschlag: „Nein, wenn Sie einen Einsatz weder auslösen
+  wollten noch in Kauf genommen haben: …“.
