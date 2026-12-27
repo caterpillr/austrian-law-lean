@@ -193,12 +193,12 @@ def verfolgungVerjaehrt (k : AVG.Fristen.Kalender) (tatEnde ersteVerfolgung : Da
 
 /-! ### COVID-Regel (§ 15) -/
 
-/-- § 15 Abs 1: Galt der Anspruch in diesem Monat weiter? `letzterMonat`: letzter Monat mit Anspruch, Jahr und Monat. Er muss zwischen März 2020 und Februar 2021 liegen. Die Regel wirkt nur für die Monate danach, bis März 2021.
+/-- § 15 Abs 1: Galt der Anspruch in diesem Monat weiter? `letzterMonat`: letzter Monat mit Anspruch, Jahr und Monat. Er muss ab März 2020 liegen. Die Regel wirkt nur für die Monate danach, bis März 2021; damit liegt er spätestens im Februar 2021.
     * @key 10008220/p15/abs1 -/
 def covidVerlaengert (letzterMonat : Nat × Nat) (anderePersonBerechtigt : Bool) (jahr monat : Nat) : Bool :=
   let nr (j m : Nat) : Nat := 12 * j + m
   let letzter := nr letzterMonat.1 letzterMonat.2
-  !anderePersonBerechtigt && decide (nr 2020 3 ≤ letzter) && decide (letzter ≤ nr 2021 2) && decide (letzter < nr jahr monat) && decide (nr jahr monat ≤ nr 2021 3)
+  !anderePersonBerechtigt && decide (nr 2020 3 ≤ letzter) && decide (letzter < nr jahr monat) && decide (nr jahr monat ≤ nr 2021 3)
 
 /-! ### Sätze -/
 
@@ -252,7 +252,7 @@ theorem flag_strafe_verjaehrt :
 /-- Die COVID-Regel verlängerte den Anspruch ab dem Monat nach seinem Ende, bis einschließlich März 2021. Für frühere Monate brachte sie nichts. -/
 theorem flag_covid_verlaengerung :
     covidVerlaengert (2020, 3) false 2020 4 = true ∧ covidVerlaengert (2020, 3) false 2020 3 = false ∧ covidVerlaengert (2020, 2) false 2020 3 = false ∧ covidVerlaengert (2021, 2) false 2021 3 = true ∧ covidVerlaengert (2021, 2) false 2020 3 = false ∧
-    covidVerlaengert (2020, 9) false 2021 3 = true ∧ covidVerlaengert (2020, 9) false 2021 4 = false ∧ covidVerlaengert (2021, 3) false 2021 4 = false ∧ covidVerlaengert (2020, 9) true 2020 10 = false := by
+    covidVerlaengert (2020, 12) false 2021 1 = true ∧ covidVerlaengert (2020, 9) false 2021 3 = true ∧ covidVerlaengert (2020, 9) false 2021 4 = false ∧ covidVerlaengert (2021, 3) false 2021 4 = false ∧ covidVerlaengert (2020, 9) true 2020 10 = false := by
   decide
 
 end AustrianLawLean.FLAG.Auszahlung
