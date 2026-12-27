@@ -60,7 +60,9 @@ import AustrianLawLean.SchUG.Schulveranstaltungen
 import AustrianLawLean.SchUG.Widerspruch
 import AustrianLawLean.TNRSG.Jugendliche
 import AustrianLawLean.SchUG.Jahresbeurteilung
+import AustrianLawLean.SchUG.Leistungsniveaus
 import AustrianLawLean.SchUG.Noten
+import AustrianLawLean.SchUG.Schulwechsel
 import AustrianLawLean.SchUG.Wiederholungspruefung
 import AustrianLawLean.FSG.Mehrphasen4a
 import AustrianLawLean.FLAG.Lehrlingsfahrten
@@ -1291,6 +1293,18 @@ theorem schulpruefungen_hinweis :
     [5, 6].map (fun t => SchUG.Wiederholungspruefung.wiederholungsterminErlaubt false ⟨2027, 9, 7⟩ ⟨2027, 9, 7⟩ ⟨2027, 10, t⟩) = [.ja, .nein] ∧
     [12, 13].map (fun t => SchUG.Wiederholungspruefung.wiederholungsterminErlaubt false ⟨2027, 9, 14⟩ ⟨2027, 9, 14⟩ ⟨2027, 10, t⟩) = [.ja, .nein] ∧
     SchUG.Noten.notenAufVerlangen true true = .ja ∧ SchUG.Noten.notenAufVerlangen true false = .offen := by
+  decide +kernel
+
+/-- **Satz:** Die Hinweise zum Schulwechsel und zu den Leistungsniveaus: Antrag für das höhere Niveau 2027 in Burgenland, Niederösterreich und Wien sicher bis Freitag,
+    4. Juni, sonst bis Freitag, 11. Juni. Anmeldung zur Aufnahmsprüfung nach der Bekanntgabe am Mittwoch, 22. September 2027, bis Montag, 27. September. In die
+    Polytechnische Schule bis Freitag, 31. Dezember 2027. Ausgleichsprüfung bis Dienstag, 30. November 2027. -/
+theorem schulwechsel_hinweise :
+    (TNRSG.Jugendliche.alleLaender.map fun bl => (SchUG.Leistungsniveaus.antragsschluss bl 2027).frueh) =
+      TNRSG.Jugendliche.alleLaender.map (fun bl => if bl = .burgenland ∨ bl = .niederoesterreich ∨ bl = .wien then tagNr 2027 6 4 else tagNr 2027 6 11) ∧
+    SchUG.Leistungsniveaus.anmeldeschluss false ⟨2027, 9, 22⟩ = .am (tagNr 2027 9 27) ∧
+    SchUG.Schulwechsel.inDiePolytechnische 2027 ⟨2027, 12, 31⟩ = .ja ∧ SchUG.Schulwechsel.inDiePolytechnische 2027 ⟨2028, 1, 3⟩ = .nein ∧
+    SchUG.Schulwechsel.ausgleichspruefungRechtzeitig false ⟨2027, 9, 6⟩ ⟨2027, 11, 30⟩ = .ja ∧
+    SchUG.Schulwechsel.ausgleichspruefungRechtzeitig false ⟨2027, 9, 6⟩ ⟨2027, 12, 1⟩ = .nein := by
   decide +kernel
 
 /-- **Satz:** Die Hinweise zum Fahrtgeld: Schulfahrtbeihilfe für das Schuljahr 2025/26 bis Mittwoch, 30. Juni 2027, Fahrtenbeihilfe für Lehrlinge

@@ -2392,6 +2392,7 @@ import AustrianLawLean.Fragen.SchuelerbeihilfeEinkommen
 import AustrianLawLean.Fragen.SchuelerbeihilfeVerfahren
 import AustrianLawLean.Fragen.Schuelervertretung
 import AustrianLawLean.Fragen.Schulalltag
+import AustrianLawLean.Fragen.SchulAufsteigen
 import AustrianLawLean.Fragen.Schulden
 import AustrianLawLean.Fragen.Schule
 import AustrianLawLean.Fragen.SchulfahrtSchulbuecher
