@@ -2502,6 +2502,155 @@
       "dateien": [
         "AustrianLawLean/NOeSHAG/Leistungen.lean"
       ]
+    },
+    {
+      "gesichtet": [
+        "JFR_20240304_23G00250_01@2026-12-27"
+      ],
+      "norm": "SchulunterrichtsG §71",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Widerspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JFR_09909382_08B00815_01@2026-12-27"
+      ],
+      "norm": "SchulunterrichtsG §3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Aufnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §4",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/AusserordentlicheAufnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §5",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Aufnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §6",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Aufnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §8",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Aufnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JFR_20220623_20A00084_01@2026-12-27",
+        "JFR_20220623_20A00085_01@2026-12-27"
+      ],
+      "norm": "SchulunterrichtsG §9",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Unterricht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §10",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Unterricht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §11",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Gegenstaende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §12",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Gegenstaende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §12a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Gegenstaende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §13",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Schulveranstaltungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §13a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Schulveranstaltungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §13b",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Schulveranstaltungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §14",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Unterricht.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JFR_20131122_13G00084_01@2026-12-27",
+        "JFR_20210617_20G00391_01@2026-12-27"
+      ],
+      "norm": "SchulunterrichtsG §16",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Unterricht.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JFR_10149072_85V00012_01@2026-12-27",
+        "JFR_20210608_21G00039_01@2026-12-27"
+      ],
+      "norm": "SchulunterrichtsG §17",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Unterricht.lean"
+      ]
     }
   ]
 }

@@ -54,6 +54,9 @@ import AustrianLawLean.UStG.Veranlagung
 import AustrianLawLean.BMSVG.Abfertigung
 import AustrianLawLean.BMSVG.KassenAuswahl9
 import AustrianLawLean.BMSVG.AuszahlungFaellig15
+import AustrianLawLean.SchUG.Gegenstaende
+import AustrianLawLean.SchUG.Schulveranstaltungen
+import AustrianLawLean.SchUG.Widerspruch
 import AustrianLawLean.FSG.Mehrphasen4a
 import AustrianLawLean.FLAG.Lehrlingsfahrten
 import AustrianLawLean.FLAG.Schulfahrtbeihilfe
@@ -116,7 +119,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -144,6 +147,7 @@ inductive Zeile
   | abschleppen
   | steuerNachzahlung
   | finanzAufhebung
+  | schulwiderspruch
   | nachschulung
   | zweitePhaseB
   | zweitePhaseMotorrad
@@ -269,6 +273,7 @@ def dauer : Zeile → Dauer
   | .abschleppen => .monate 6
   | .steuerNachzahlung => .monate 1
   | .finanzAufhebung => .jahre 1
+  | .schulwiderspruch => .tage 5
   | .nachschulung => .monate 4
   | .zweitePhaseB => .monate 12
   | .zweitePhaseMotorrad => .monate 14
@@ -420,6 +425,7 @@ def beginn : Zeile → Beginn
   | .abschleppen => .aufforderungAbholen
   | .steuerNachzahlung => .bekanntgabe
   | .finanzAufhebung => .bekanntgabe
+  | .schulwiderspruch => .zustellungOderVerkuendung
   | .nachschulung => .anordnungNachschulung
   | .zweitePhaseB | .zweitePhaseMotorrad => .erteilung
   | .stufenAnordnung => .anordnungStufen
@@ -480,6 +486,7 @@ def frei : Zeile → Frei
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
   | .abfertigungErklaerung | .bvKasseBeitritt | .abfertigungTod => .ohneHeiligabend
   | .betretungsverbot | .beihilfeRueckwirkend => .keine
+  | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
   | .lenkerauskunft | .abschleppen | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .grundverkehrAntrag => .offen
 
@@ -1083,6 +1090,13 @@ theorem dauer_passt_familienbeihilfe :
     FLAG.Rueckforderung.meldefristEnde AVG.Fristen.kalender2026 ⟨2027, 1, 11⟩ = some ((dauer .beihilfeMelden).ab ⟨2027, 1, 11⟩).toTag ∧
     FLAG.Rueckforderung.meldefristEnde AVG.Fristen.kalender2026 ⟨2026, 11, 24⟩ = (frei .beihilfeMelden).nachHeiligabend := by decide +kernel
 
+/-- Widerspruch gegen eine Entscheidung der Schule (§§ 71, 74 SchUG): fünf Tage, von Mittwoch, 13., bis Montag, 18. Jänner 2027; fällt der
+    fünfte Tag auf Samstag, 16. Jänner, ist es derselbe Montag. Der 24. Dezember bleibt der letzte Tag. -/
+theorem dauer_passt_schulwiderspruch :
+    SchUG.Widerspruch.fristende ⟨2027, 1, 13⟩ = .am ((dauer .schulwiderspruch).ab ⟨2027, 1, 13⟩).toTag ∧
+    SchUG.Widerspruch.fristende ⟨2027, 1, 11⟩ = .am (tagNr 2027 1 18) ∧
+    some (SchUG.Widerspruch.fristende ⟨2026, 12, 19⟩) = (frei .schulwiderspruch).nachHeiligabend.map .am := by decide +kernel
+
 /-- Endet die Antragsfrist rechnerisch am 24. Dezember 2026, ist der 28. in allen vier Ländern offen. -/
 theorem frei_passt_grundverkehr :
     (frei .grundverkehrAntrag).nachHeiligabend = none ∧
@@ -1241,6 +1255,21 @@ theorem arbeitszeit_hinweise :
       some (.am (Grundlagen.Datum.mk 2027 4 21).toTag) ∧
     AZG.Aufzeichnungen25.hemmungZ1 argKalender ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 4, 10⟩) =
       some (.am (Grundlagen.Datum.mk 2027 3 31).toTag) := by
+  decide +kernel
+
+/-- **Satz:** Der Hinweis zur Nachmittagsbetreuung: Sicher rechtzeitig ist die Abmeldung in Niederösterreich und Wien bis Freitag, 8. Jänner 2027, in
+    Oberösterreich und der Steiermark bis Freitag, 22. Jänner, in den anderen Ländern bis Freitag, 15. Jänner. Danach geht es bald nur mit besonderen Gründen. -/
+theorem nachmittagsbetreuung_hinweis :
+    [Grundlagen.Bundesland.niederoesterreich, .wien, .burgenland, .kaernten, .salzburg, .tirol, .vorarlberg, .oberoesterreich, .steiermark].map
+      (fun bl => (SchUG.Gegenstaende.abmeldenBis (SchUG.Gegenstaende.letzterTagErstesSemester bl 2027)).frueh) =
+      [8, 8, 15, 15, 15, 15, 15, 22, 22].map (tagNr 2027 1 ·) ∧
+    SchUG.Gegenstaende.betreuungAbmelden true ⟨2027, 1, 31⟩ ⟨2027, 1, 12⟩ .nein = .nein ∧
+    SchUG.Gegenstaende.betreuungAbmelden true ⟨2027, 1, 31⟩ ⟨2027, 1, 12⟩ .ja = .ja := by
+  decide +kernel
+
+/-- **Satz:** Der Hinweis zu einer Reihe von Veranstaltungen: Ist die nächste am Montag, 8. März 2027, geht die Abmeldung bis Montag, 8. Februar. -/
+theorem veranstaltungsreihe_hinweis :
+    SchUG.Schulveranstaltungen.abmeldungVonReiheBis ⟨2027, 3, 8⟩ = .am (tagNr 2027 2 8) := by
   decide +kernel
 
 /-- **Satz:** Die Hinweise zum Fahrtgeld: Schulfahrtbeihilfe für das Schuljahr 2025/26 bis Mittwoch, 30. Juni 2027, Fahrtenbeihilfe für Lehrlinge
