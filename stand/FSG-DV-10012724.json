@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "10012724",
+  "indizes": [
+    "90/02 Kraftfahrrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "FSG-DV",
+      "gesetzesnummer": "10012724",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40268439",
+      "hash": "sha256:a36ff16e7d250f62709234c1fc079180e7ff2a59f6d5bd63e29e5552c7223cc4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Umschreibung23.lean"
+      ]
+    }
+  ]
+}
