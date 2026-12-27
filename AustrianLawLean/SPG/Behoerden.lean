@@ -15,7 +15,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Rechtsprechung
 
-Gesucht in der Judikatur des OGH und des VwGH nach §§ 1 bis 10, 14 und 14a SPG; die neuesten und die meistzitierten Rechtssätze gelesen. Zu §§ 11, 12, 13 und 15 wurde nicht gesucht.
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 1 bis 10, 14 und 14a SPG; die neuesten und die meistzitierten Rechtssätze gelesen. Zu §§ 11, 12 und 15 wurde nicht gesucht, zu § 13 nur beim VfGH.
 
 * **VwGH 2003/01/0596** (Dokumentnummer `JWR_2003010596_20060321X02`): »Behördenhandeln im Rahmen der Straßenpolizei und im Dienste der Strafjustiz gehört nicht zur Sicherheitspolizei und damit nicht zur "Sicherheitsverwaltung"«.
   Eine Amtshandlung kann aber beides zugleich sein.
@@ -23,6 +23,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 1 bis 10, 14 und 14a SPG
 * **VwGH Ro 2025/01/0005** (`ECLI:AT:VWGH:2026:RO2025010005.J02`): Kommen mehrere Behörden in Betracht, zählt ein Betretungsverbot zu jener, in deren Gebiet »die Ausübung von Befehlsgewalt begonnen wurde«.
 * **VwGH 2013/01/0059** (Dokumentnummer `JWR_2013010059_20130529X02`): Für die örtliche Zuständigkeit bei Bescheiden gelten »die subsidiär heranzuziehenden Bestimmungen des § 3 AVG«.
 * **VwGH Ra 2025/03/0051** (`ECLI:AT:VWGH:2026:RA2025030051.L01`), zum Waffengesetz: »Polizeischüler, die noch nicht die zwölfmonatige Basisausbildung absolviert haben«, zählen noch nicht zu den Organen, die § 22 Abs 2 Z 2 WaffG beim Waffenpass begünstigt.
+* **VfGH B1590/03 ua** (Dokumentnummer `JFR_09948785_03B01590_01`), zu § 13: Karteien über Anzeigen gehören nicht bloß zum inneren Dienst. Es gelten die Regeln der §§ 51 ff über personenbezogene Daten.
 
 ## Befunde
 

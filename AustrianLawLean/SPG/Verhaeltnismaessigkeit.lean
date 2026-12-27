@@ -13,12 +13,14 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Rechtsprechung
 
-Gesucht in der Judikatur des OGH und des VwGH nach §§ 28, 28a und 29 SPG; die neuesten und die meistzitierten Rechtssätze gelesen.
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 28, 28a und 29 SPG; die neuesten und die meistzitierten Rechtssätze gelesen.
 
 * **VwGH 97/01/0448** (Dokumentnummer `JWR_1997010448_19980729X04`), zur früheren, wortgleichen Regel in § 28 Abs 2: Ohne Befugnis bleibt es bei »nicht eingreifenden Mitteln«.
 * **VwGH 97/01/0793** (Dokumentnummer `JWR_1997010793_19981216X03`), zu Fingerabdrücken und Fotos: Der Eingriff setzt voraus, »dass andere Mittel nicht ausreichen oder ihr Einsatz unverhältnismäßig wäre und dass die Verhältnismäßigkeit zum Anlass und zum angestrebten Erfolg gewahrt bleibt«.
 * **VwGH Ra 2023/01/0304** (`ECLI:AT:VWGH:2024:RA2023010304.L07`): Beurteilt wird das »aus dem Blickwinkel der einschreitenden Exekutivbeamten«, nicht im Nachhinein.
 * **VwGH Ra 2023/01/0304** (`ECLI:AT:VWGH:2024:RA2023010304.L08`), zum Ausziehen bei der Durchsuchung: »mit abnehmendem Gefährdungspotenzial« wird eine solche Maßnahme unverhältnismäßig.
+* **VfGH B835/07** (Dokumentnummer `JFR_09928795_07B00835_01`): Auch eine fremdenpolizeiliche Überprüfung in einer Wohnung um 1.20 Uhr ist an der Verhältnismäßigkeit zu messen. Die Annahme, es gebe »keine Vorschriften« dagegen, war falsch.
+* **VfGH G76/12** (Dokumentnummer `JFR_20130312_13G00076_01`): §§ 28a, 29 und 51 schreiben »die Verhältnismäßigkeit als einen allgemeinen und stets zu beachtenden Grundsatz« fest.
 
 ## Befunde
 

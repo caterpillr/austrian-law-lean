@@ -14,7 +14,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Rechtsprechung
 
-Gesucht in der Judikatur des OGH und des VwGH nach §§ 16 bis 18 SPG; die neuesten Rechtssätze gelesen.
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 16 bis 18 SPG; die neuesten Rechtssätze gelesen.
 
 * **VwGH Ra 2025/01/0020** (`ECLI:AT:VWGH:2026:RA2025010020.L01`): Die Polizei darf einen Angriff schon beenden, wenn sie das Verhalten »zumindest vertretbar« dafür halten konnte. Siehe `SPG.Gefahrenabwehr`.
 * **VwGH 98/01/0096** (Dokumentnummer `JWR_1998010096_19990308X01`), zur früheren Fassung: Ob wirklich eine Straftat begangen wurde, »ist im darauffolgenden Strafverfahren zu klären«.
@@ -22,6 +22,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 16 bis 18 SPG; die neues
 * **VwGH Ra 2024/01/0037** (`ECLI:AT:VWGH:2025:RA2024010037.L09`): »Insbesondere ist ein "Bandenführer" nicht erforderlich.«
 * **VwGH Ra 2024/01/0037** (`ECLI:AT:VWGH:2025:RA2024010037.L11`): Eine Vereinigung, die nur ein einziges Verbrechen plant, genügt nicht. Die Mitglieder müssen mehrere Taten vorhaben.
 * **VwGH 2003/01/0596** (Dokumentnummer `JWR_2003010596_20060321X03`): Dem Lenker war nach seinem Vorbringen vorgeworfen worden, er sei ein »Drogenhändler«. Bei der Suche in seinem Auto ging es dann nicht bloß um Suchtgift für den eigenen Gebrauch.
+* **VfGH V119/2024** (`ECLI:AT:VFGH:2025:V119.2024`), Platzverbot in Ischgl: Die Furcht, »Klimaaktivisten könnten sich während der Veranstaltung auf der Bühne festkleben«, reichte mit den übrigen Gründen der Behörde nicht aus, um eine allgemeine Gefahr darzutun. Siehe `SPG.Platzverbot`.
 
 ## Befunde
 

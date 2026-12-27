@@ -12,9 +12,11 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Rechtsprechung
 
-Gesucht in der Judikatur des OGH und des VwGH nach §§ 22 und 26 SPG; zu § 26 gab es keinen Treffer.
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 22 und 26 SPG; zu § 26 gab es keinen Treffer.
 
 * **VwGH Ra 2016/01/0008** (`ECLI:AT:VWGH:2016:RA2016010008.L02`), zu Personenschutz für einen später Ermordeten: Es kommt darauf an, ob die Behörden von der Lebensbedrohung einer bestimmten Person »wussten bzw. hätten wissen müssen«.
+* **VfGH B567/11 ua** (Dokumentnummer `JFR_09878799_11B00567_01`), zu einem ermordeten Flüchtling: Dass der Bedrohte nicht selbst um Schutz ersucht hat, »entbindet die Behörden dabei nicht von ihren Verpflichtungen«. Verlangt wird, was vernünftigerweise erwartet werden kann.
+* VfGH G105/2023 ua, G590/2023 ua und G3063/2023 ua nennen § 22, betreffen aber das Betretungsverbot. Siehe `SPG.Betretungsverbot` und `SPG.BetretungsverbotAblauf`.
 
 ## Befunde
 

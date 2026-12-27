@@ -52,6 +52,10 @@ Abläufe und Zusammenhänge als Bild. Die Diagramme zeigen, was das Modell rechn
     <b>Polizeikontrolle</b>
     <span>Muss ich mich ausweisen? Entscheidungsbaum zum § 35 des Sicherheitspolizeigesetzes.</span>
   </a>
+  <a class="entry-card" href="diagramme/fingerabdruecke.html">
+    <b>Fingerabdrücke und DNA bei der Polizei</b>
+    <span>Muss ich sie abgeben, und wann werden sie gelöscht? Zwei Entscheidungsbäume zu den §§ 65, 67, 73 und 77 des Sicherheitspolizeigesetzes.</span>
+  </a>
   <a class="entry-card" href="diagramme/kurzzeitvermietung.html">
     <b>Kurzzeitvermietung der Eigentumswohnung</b>
     <span>Darf ich meine Wohnung in Wien über Airbnb vermieten? Entscheidungsbaum mit den Fragen zum Haus und zur Bauordnung.</span>
