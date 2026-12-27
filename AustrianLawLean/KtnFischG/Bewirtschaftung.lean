@@ -129,16 +129,16 @@ def hoechstdauerJahre : Besatzgrund → Nat
   | .veraendert => 5
   | .katastrophe => 3
 
-/-- Ist eine Genehmigung für `jahre` Jahre zulässig? -/
-def besatzdauerZulaessig (g : Besatzgrund) (jahre : Nat) (antrag : Datum) : Option Bool :=
-  abGeltung antrag (decide (jahre ≤ hoechstdauerJahre g))
+/-- Ist eine Genehmigung vom `beginn` bis zum `letzterTag` zulässig? -/
+def besatzdauerZulaessig (g : Besatzgrund) (beginn letzterTag : Datum) : Option Bool :=
+  abGeltung beginn (Datum.le letzterTag (beginn.plusJahre (hoechstdauerJahre g)).vortag)
 
 theorem besatzdauer_grenzen :
-    besatzdauerZulaessig .veraendert 5 ⟨2026, 3, 1⟩ = some true ∧
-    besatzdauerZulaessig .veraendert 6 ⟨2026, 3, 1⟩ = some false ∧
-    besatzdauerZulaessig .katastrophe 3 ⟨2026, 3, 1⟩ = some true ∧
-    besatzdauerZulaessig .katastrophe 4 ⟨2026, 3, 1⟩ = some false ∧
-    besatzdauerZulaessig .katastrophe 3 ⟨2024, 6, 30⟩ = none := by decide
+    besatzdauerZulaessig .veraendert ⟨2026, 1, 1⟩ ⟨2030, 12, 31⟩ = some true ∧
+    besatzdauerZulaessig .veraendert ⟨2026, 1, 1⟩ ⟨2031, 1, 1⟩ = some false ∧
+    besatzdauerZulaessig .katastrophe ⟨2026, 1, 1⟩ ⟨2028, 12, 31⟩ = some true ∧
+    besatzdauerZulaessig .katastrophe ⟨2026, 1, 1⟩ ⟨2029, 1, 1⟩ = some false ∧
+    besatzdauerZulaessig .katastrophe ⟨2024, 6, 30⟩ ⟨2027, 6, 29⟩ = none := by decide +kernel
 
 /-- § 23 Abs 2: Dürfen Wassertiere ausgesetzt werden? Standortgerecht und im Gewässer heimisch ohne Bewilligung, andere nur
 mit Bewilligung. -/
@@ -179,9 +179,12 @@ theorem nur_elektro_bewilligbar (m : Mittel) (h : m ≠ .elektrofanggeraet) : ni
 example : nichtWeidgerecht .elektrofanggeraet true = false ∧ nichtWeidgerecht .elektrofanggeraet false = true := by decide
 
 /-- § 35 Abs 12 Satz 2: Befristung der Bewilligung für fischereiwirtschaftliche Zwecke auf höchstens drei Jahre. -/
-def elektroBefristungZulaessig (jahre : Nat) : Bool := decide (jahre ≤ 3)
+def elektroBefristungZulaessig (beginn letzterTag : Datum) : Bool :=
+  Datum.le letzterTag (beginn.plusJahre 3).vortag
 
-theorem elektroBefristung_grenze : elektroBefristungZulaessig 3 = true ∧ elektroBefristungZulaessig 4 = false := by decide
+theorem elektroBefristung_grenze :
+    elektroBefristungZulaessig ⟨2026, 1, 1⟩ ⟨2028, 12, 31⟩ = true ∧
+    elektroBefristungZulaessig ⟨2026, 1, 1⟩ ⟨2029, 1, 1⟩ = false := by decide +kernel
 
 /-! ## Überflutung (§ 45 Abs 2) -/
 
@@ -193,13 +196,13 @@ der Woche wird nicht auf den nächsten Werktag verschoben (Lesart: materielle Fr
 def grundeigentuemerDuerfenFangen (abgelaufen : Datum) (ausgeuebt : Option Datum) (heute : Datum)
     (unnoetigerAufschub : Wertung) : Option Wertung :=
   abGeltung abgelaufen
-    (if heute.toTag < abgelaufen.toTag then nein
+    (if Datum.lt heute abgelaufen then nein
      else
-      let ohne := if abgelaufen.toTag + 7 < heute.toTag then ja else unnoetigerAufschub
+      let ohne := if Datum.lt (abgelaufen.plusTage 7) heute then ja else unnoetigerAufschub
       match ausgeuebt with
       | some a =>
-        if heute.toTag < a.toTag then ohne
-        else if a.toTag ≤ abgelaufen.toTag + 7 then unnoetigerAufschub else ja
+        if Datum.lt heute a then ohne
+        else if Datum.le a (abgelaufen.plusTage 7) then unnoetigerAufschub else ja
       | none => ohne)
 
 theorem ueberflutung_grenze :
@@ -239,7 +242,7 @@ theorem hundertsatz_grenze : hundertsatzZulaessig 30 = true ∧ hundertsatzZulae
 
 /-- Der Mindestbeitrag in Cent nach der K-RMBV 2026 (seit 1. Jänner 2026); davor `none` (frühere Verordnungen nicht
 gelesen). -/
-def mindestbeitragCent (jahr : Nat) : Option Nat := if 2026 ≤ jahr then some 2200 else none
+def mindestbeitragCent (jahr : Nat) : Option Nat := if Datum.le ⟨2026, 1, 1⟩ ⟨jahr, 1, 1⟩ then some 2200 else none
 
 /-- § 52 Abs 5: Der vorzuschreibende Revierbeitrag in Cent: der berechnete, mindestens der Mindestbeitrag. -/
 def revierbeitragCent (jahr berechnetCent : Nat) : Option Nat :=

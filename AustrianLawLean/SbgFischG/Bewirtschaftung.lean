@@ -154,6 +154,19 @@ def bewilligungMoeglich (invasiv : Bool) (ohneNachteil : Wertung) : Wertung :=
 
 theorem bewilligung_invasiv (w : Wertung) : bewilligungMoeglich true w = nein ∧ bewilligungMoeglich false w = w := ⟨rfl, rfl⟩
 
+/-! ## Zurückgerechnete Fristen -/
+
+/-- „Mindestens `tage` Tage vor“ einem `ereignis`: rechnerisch spätestens am `tage`-ten Tag davor. Ob ein solcher Termin an
+einem freien Tag auf den vorangehenden Werktag rückt, sagt der Text nicht (Lesart): bis zum Werktag davor `ja`, nach dem
+rechnerischen Tag `nein`, dazwischen `offen`. Für Ereignisse bis 2000 `offen` (keine Tageszählung). -/
+def rueckwaertsRechtzeitig (ereignis : Datum) (tage : Nat) (tag : Datum) : Wertung :=
+  if ereignis.jahr ≤ 2000 then offen
+  else
+    let spaetester := ereignis.toTag - tage
+    if Datum.lt (Datum.ofTag spaetester) tag then nein
+    else if Datum.le tag (Datum.ofTag (Fristende.vorangehenderWerktag (Fristende.argKalender .offen) spaetester)) then ja
+    else offen
+
 /-! ## Verständigung bei Trockenlegung, Räumung, Spülung (§ 14 Abs 1 und 3) -/
 
 /-- § 14 Abs 1: Hat der Betreiber rechtzeitig verständigt? Außer im Notstandsfall „zeitgerecht“ (Wertung), mindestens aber drei Wochen
@@ -162,7 +175,7 @@ def verstaendigungRechtzeitig (verstaendigt ausfuehrung : Datum) (notstand : Boo
     Option Wertung :=
   abGeltung ausfuehrung
     (if notstand then unverzueglich
-     else if verstaendigt.toTag + 21 ≤ ausfuehrung.toTag then zeitgerecht else nein)
+     else Wertung.und (rueckwaertsRechtzeitig ausfuehrung 21 verstaendigt) zeitgerecht)
 
 /-- 20 Tage davor genügt nie; bei 21 Tagen entscheidet noch „zeitgerecht“. -/
 theorem verstaendigung_grenze :
@@ -179,7 +192,7 @@ example : verstaendigungRechtzeitig ⟨2026, 3, 20⟩ ⟨2026, 3, 21⟩ true ja 
 
 /-- § 14 Abs 3: Information des Verbandes und des Bewirtschafters mindestens eine Woche vor der Fischbestandsuntersuchung. -/
 def informationRechtzeitig (information massnahme : Datum) : Option Wertung :=
-  abGeltung massnahme (ofBool (information.toTag + 7 ≤ massnahme.toTag))
+  abGeltung massnahme (rueckwaertsRechtzeitig massnahme 7 information)
 
 theorem information_grenze :
     informationRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 9⟩ = some ja ∧
