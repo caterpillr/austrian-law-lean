@@ -34,7 +34,7 @@ für das behinderte Kind mit erhöhter Familienbeihilfe. Abs 5: Bei Änderung de
 auch ohne gemeinsamen Haushalt; Abs 8a: erkrankter Elternteil, Ehepartnerin oder Ehepartner, eingetragene Partnerin oder
 eingetragener Partner auch ohne gemeinsamen Haushalt.
 
-**§ 30c GVBG (LST40027529, Fassung seit 14. Oktober 2020).** Abs 1: Sterbebegleitung für „einen bestimmten, drei Monate nicht
+**§ 30c GVBG (LST40027529, Text seit 25. September 2010).** Abs 1: Sterbebegleitung für „einen bestimmten, drei Monate nicht
 übersteigenden Zeitraum“; Verlängerung, „wobei die Gesamtdauer der Maßnahmen pro Anlassfall sechs Monate nicht überschreiten
 darf.“ Abs 3: Entscheidung binnen fünf, über die Verlängerung binnen zehn Arbeitstagen. Abs 4: schwerst erkrankte Kinder im
 gemeinsamen Haushalt: zunächst „fünf Monate nicht übersteigend“, Gesamtdauer nicht über „neun Monate“.
@@ -52,8 +52,8 @@ zwei Monate vor dem voraussichtlichen Geburtstermin bzw. spätestens am Tag der 
 ## Geltungsbeginn
 
 Jede Funktion mit Stichtag gibt vor dem Tag, seit dem die oben genannte Fassung gilt, `none`: §§ 30 ab 1. März 2015 (§ 43 Abs 15
-Z 1 GVBG), § 30a ab 20. August 2002 (§ 43 Abs 11), § 30b ab 16. Juni 2023 (§ 43 Abs 20), § 30c ab 14. Oktober 2020 (§ 43
-Abs 17), § 31a ab 16. Juni 2023 (§ 43 Abs 20). Frühere Fassungen sind nicht modelliert.
+Z 1 GVBG), § 30a ab 20. August 2002 (§ 43 Abs 11), § 30b ab 16. Juni 2023 (§ 43 Abs 20), § 30c ab 25. September 2010 (§ 43
+Abs 14; seither unveränderter Text), § 31a ab 16. Juni 2023 (§ 43 Abs 20). Frühere Fassungen sind nicht modelliert.
 
 ## Lesarten
 
@@ -112,25 +112,31 @@ open AustrianLawLean.Grundlagen.Wertung
 /-- § 30 Abs 2 mit Abs 4: Sonderurlaub zur Pflege eines behinderten Kindes. `tage` sind die begehrten Arbeitstage,
 `bereits` die schon im Kalenderjahr gewährten. `nein`, wenn das Kind nicht im Haushalt lebt, keine erhöhte Familienbeihilfe
 bezogen wird oder mehr als fünf Arbeitstage zusammenkommen; stehen zwingende dienstliche Erfordernisse entgegen, `offen`
-(Lesart). `none` vor dem 1. März 2015.
+(Lesart). `angemessen`: die dem Anlass angemessene Dauer ist nicht überschritten (Abs 4). `none` vor dem 1. März 2015.
 
 @key 20001642/p30/abs2
 @key 20001642/p30/abs4 -/
-def sonderurlaubPflege (stichtag : Datum) (haushalt erhoehteFbh : Bool) (bereits tage : Nat) (zwingend : Wertung) :
-    Option Wertung :=
+def sonderurlaubPflege (stichtag : Datum) (haushalt erhoehteFbh : Bool) (bereits tage : Nat)
+    (zwingend angemessen : Wertung) : Option Wertung :=
   if Datum.lt stichtag ⟨2015, 3, 1⟩ then none
   else if !haushalt || !erhoehteFbh || 5 < bereits + tage then some .nein
-  else some (match zwingend with
+  else some (Wertung.und angemessen (match zwingend with
     | .nein => .ja
-    | _ => .offen)
+    | _ => .offen))
+
+/-- Liegt `ende` mindestens drei Monate nach `beginn` (also „mehr als drei Monate“, wenn `ende` der letzte Tag ist)? Gibt es den
+Monatstag drei Monate später nicht und ist `ende` das dafür eingesetzte Monatsende, ist es `offen`. -/
+def mehrAlsDreiMonate (beginn ende : Datum) : Wertung :=
+  let d := Datum.plusMonate beginn 3
+  if d.tag < beginn.tag && ende = d then .offen else Wertung.ofBool (Datum.le d ende)
 
 /-- § 30 Abs 5: Braucht die Gewährung die Zustimmung des Gemeinderates? Ja, wenn der Sonderurlaub ununterbrochen mehr als drei
 Monate dauern soll (Ende nach dem Tag, der drei Monate nach dem Beginn liegt). `none` vor dem 1. März 2015.
 
 @key 20001642/p30/abs5 -/
-def sonderurlaubGemeinderat (beginn ende : Datum) : Option Bool :=
+def sonderurlaubGemeinderat (beginn ende : Datum) : Option Wertung :=
   if Datum.lt beginn ⟨2015, 3, 1⟩ then none
-  else some (Datum.le (Datum.plusMonate beginn 3) ende)
+  else some (mehrAlsDreiMonate beginn ende)
 
 /-! ## Karenzurlaub (§ 30a) -/
 
@@ -142,11 +148,8 @@ drei Monate dauern soll und der Gemeinderat nicht zustimmt; `ja` heißt nur: die
 @key 20001642/p30a/abs4 -/
 def karenzurlaubZulaessig (beginn ende : Datum) (zwingend : Wertung) (gemeinderatStimmtZu : Bool) : Option Wertung :=
   if Datum.lt beginn ⟨2002, 8, 20⟩ then none
-  else if Datum.le (Datum.plusMonate beginn 3) ende && !gemeinderatStimmtZu then some .nein
-  else some (match zwingend with
-    | .ja => .nein
-    | .nein => .ja
-    | .offen => .offen)
+  else some (Wertung.und (Wertung.nicht zwingend)
+    (Wertung.oder (Wertung.ofBool gemeinderatStimmtZu) (Wertung.nicht (mehrAlsDreiMonate beginn ende))))
 
 /-- § 30a Abs 5 Satz 2: Ab welchem Tag die Anrechnung wirkt: der Monatserste, der auf die Antragstellung folgt (auch bei einem
 Antrag am Ersten der nächste Monatserste). `none` vor dem 20. August 2002.
@@ -255,12 +258,13 @@ für das eigene erkrankte Kind (Wahl- oder Pflegekind) entfällt der Haushalt (A
 
 @key 20001642/p30b/abs4
 @key 20001642/p30b/abs8 -/
-def zweiteWocheGrund (stichtag : Datum) (krank behindertMitFbh haushalt eigenesKind : Bool) (alter : Nat) : Option Wertung :=
+def zweiteWocheGrund (stichtag : Datum) (krank behindertMitFbh haushalt eigenesKind : Bool) (alter : Nat)
+    (notwendig : Wertung) : Option Wertung :=
   if Datum.lt stichtag seit2023 then none
-  else some (
+  else some (Wertung.und notwendig (
     if behindertMitFbh && (haushalt || (krank && eigenesKind)) then .ja
     else if krank && (haushalt || eigenesKind) then zwoelftesNichtUeberschritten alter
-    else .nein)
+    else .nein))
 
 /-- § 30b Abs 6: Darf bei erschöpfter Pflegefreistellung (zwei Wochenausmaße verbraucht) zu einem Zweck des Abs 4 noch offener
 Erholungsurlaub ohne kalendermäßige Festlegung angetreten werden? `none` vor dem 16. Juni 2023.
@@ -292,7 +296,7 @@ def dienstzeitWirksam (stichtag : Datum) (mschgOderEkug gemeinderatVerfuegt : Bo
 @key 20001642/p30c/abs1
 @key 20001642/p30c/abs4 -/
 def hospizDauerZulaessig (stichtag : Datum) (kind : Bool) (erste gesamt : Nat) : Option Bool :=
-  if Datum.lt stichtag ⟨2020, 10, 14⟩ then none
+  if Datum.lt stichtag ⟨2010, 9, 25⟩ then none
   else some (decide (erste ≤ (if kind then 5 else 3) ∧ gesamt ≤ (if kind then 9 else 6) ∧ erste ≤ gesamt))
 
 /-! ## Frühkarenzurlaub (§ 31a) -/
@@ -317,10 +321,14 @@ def fruehkarenz (geburt verbotsEnde beginn : Datum) (tage : Nat) (lebensgemeinsc
 aufeinanderfolgende Tage zwischen Geburt und Vollendung des dritten Lebensmonats. `none` vor dem 16. Juni 2023.
 
 @key 20001642/p31a/abs2 -/
-def fruehkarenzPartnerschaft (geburt beginn : Datum) (tage : Nat) (haushalt schonBeansprucht : Bool) : Option Bool :=
+def fruehkarenzPartnerschaft (geburt beginn : Datum) (tage : Nat) (haushalt schonBeansprucht : Bool) : Option Wertung :=
   if Datum.lt beginn seit2023 then none
-  else some (!schonBeansprucht && haushalt && decide (28 ≤ tage) && decide (tage ≤ 31) && Datum.le geburt beginn
-    && Datum.lt (Datum.plusTage beginn (tage - 1)) (Datum.plusMonate geburt 3))
+  else
+    let grenze := Datum.plusMonate geburt 3
+    let letzter := Datum.plusTage beginn (tage - 1)
+    some (Wertung.und (Wertung.ofBool (!schonBeansprucht && haushalt && decide (28 ≤ tage) && decide (tage ≤ 31)
+        && Datum.le geburt beginn))
+      (if grenze.tag < geburt.tag && letzter = grenze then .offen else Wertung.ofBool (Datum.lt letzter grenze)))
 
 /-- § 31a Abs 3: Frühkarenzurlaub bei Annahme an Kindes statt oder unentgeltlicher Pflege: Kind unter zwei Jahren,
 vier Wochen ab dem Tag der Übernahme. `none` vor dem 16. Juni 2023.
@@ -332,13 +340,14 @@ def fruehkarenzAdoption (geburt uebernahme beginn : Datum) (tage : Nat) (haushal
   else some (!schonBeansprucht && haushalt && decide (tage = 28) && decide (beginn = uebernahme)
     && Datum.lt uebernahme (Datum.plusJahre geburt 2))
 
-/-- § 31a Abs 4: Ist die Bekanntgabe am `tag` für die Geburt mit voraussichtlichem Termin `termin` rechtzeitig? Bis zum
-vorangehenden Werktag vor dem rechnerischen Tag `ja`, nach dem rechnerischen Tag `nein`, dazwischen und bei fehlendem
-Monatstag `offen`. Kalenderrechnung ohne Geltungsbeginn; die Fassungen prüfen die aufrufenden Funktionen. -/
+/-- § 31a Abs 4: Ist die Bekanntgabe am `tag` für die Geburt mit voraussichtlichem Termin `termin` rechtzeitig? Sei `d` der Tag
+zwei Monate davor. Nach `d` `nein`. Bis zum letzten Werktag bis `d` `ja`. Gibt es den Monatstag nicht (`d` ist dann das
+Monatsende), ist `d` selbst `offen`; ebenso die freien Tage zwischen dem letzten Werktag und `d`. Kalenderrechnung ohne
+Geltungsbeginn; die Fassungen prüfen die aufrufenden Funktionen. -/
 def bekanntgabeRechtzeitig (k : Fristende.Fristkalender) (termin tag : Datum) : Wertung :=
   let d := DatumZurueck.monateZurueck termin 2
   if Datum.lt d tag then .nein
-  else if d.tag < termin.tag then .offen
+  else if d.tag < termin.tag && tag = d then .offen
   else if tag.toTag ≤ Fristende.vorangehenderWerktag k d.toTag then .ja
   else .offen
 
@@ -349,6 +358,17 @@ def bekanntgabeRechtzeitig (k : Fristende.Fristkalender) (termin tag : Datum) : 
 def fruehkarenzBekanntgabe (k : Fristende.Fristkalender) (termin tag : Datum) : Option Wertung :=
   if Datum.lt tag seit2023 then none else some (bekanntgabeRechtzeitig k termin tag)
 
+/-- § 31a Abs 4: Bei Annahme an Kindes statt oder Übernahme in unentgeltliche Pflege ist spätestens am Tag `ereignis` bekannt zu
+geben. `none` vor dem 16. Juni 2023.
+
+@key 20001642/p31a/abs4 -/
+def bekanntgabeAnnahme (ereignis tag : Datum) : Option Bool :=
+  if Datum.lt ereignis seit2023 then none else some (Datum.le tag ereignis)
+
+theorem stmk_bekanntgabe_annahme :
+    bekanntgabeAnnahme ⟨2027, 4, 1⟩ ⟨2027, 4, 1⟩ = some true ∧ bekanntgabeAnnahme ⟨2027, 4, 1⟩ ⟨2027, 4, 2⟩ = some false ∧
+    bekanntgabeAnnahme ⟨2023, 6, 15⟩ ⟨2023, 6, 1⟩ = none := by decide +kernel
+
 /-! ## Grenzfälle und Sätze -/
 
 /-- Beispiel: erkranktes eigenes Kind von 11 Jahren im gemeinsamen Haushalt, notwendige Pflege. -/
@@ -357,16 +377,17 @@ def beispielFall : Fall :=
     naherAngehoeriger := true, alter := 11, notwendig := .ja }
 
 theorem stmk_sonderurlaub_grenze :
-    sonderurlaubPflege ⟨2027, 1, 1⟩ true true 0 5 .nein = some .ja ∧
-    sonderurlaubPflege ⟨2027, 1, 1⟩ true true 0 6 .nein = some .nein ∧
-    sonderurlaubPflege ⟨2027, 1, 1⟩ true true 3 3 .nein = some .nein ∧
-    sonderurlaubPflege ⟨2027, 1, 1⟩ false true 0 1 .nein = some .nein ∧
-    sonderurlaubPflege ⟨2027, 1, 1⟩ true false 0 1 .nein = some .nein ∧
-    sonderurlaubPflege ⟨2027, 1, 1⟩ true true 0 1 .ja = some .offen ∧
-    sonderurlaubPflege ⟨2015, 2, 28⟩ true true 0 1 .nein = none ∧
-    sonderurlaubPflege ⟨2015, 3, 1⟩ true true 0 1 .nein = some .ja ∧
-    sonderurlaubGemeinderat ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ = some false ∧
-    sonderurlaubGemeinderat ⟨2027, 1, 1⟩ ⟨2027, 4, 1⟩ = some true := by decide +kernel
+    sonderurlaubPflege ⟨2027, 1, 1⟩ true true 0 5 .nein .ja = some .ja ∧
+    sonderurlaubPflege ⟨2027, 1, 1⟩ true true 0 6 .nein .ja = some .nein ∧
+    sonderurlaubPflege ⟨2027, 1, 1⟩ true true 3 3 .nein .ja = some .nein ∧
+    sonderurlaubPflege ⟨2027, 1, 1⟩ false true 0 1 .nein .ja = some .nein ∧
+    sonderurlaubPflege ⟨2027, 1, 1⟩ true false 0 1 .nein .ja = some .nein ∧
+    sonderurlaubPflege ⟨2027, 1, 1⟩ true true 0 1 .ja .ja = some .offen ∧
+    sonderurlaubPflege ⟨2015, 2, 28⟩ true true 0 1 .nein .ja = none ∧
+    sonderurlaubPflege ⟨2015, 3, 1⟩ true true 0 1 .nein .ja = some .ja ∧
+    sonderurlaubGemeinderat ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ = some .nein ∧
+    sonderurlaubGemeinderat ⟨2027, 11, 30⟩ ⟨2028, 2, 29⟩ = some .offen ∧
+    sonderurlaubGemeinderat ⟨2027, 1, 1⟩ ⟨2027, 4, 1⟩ = some .ja := by decide +kernel
 
 theorem stmk_karenzurlaub_grenze :
     karenzurlaubZulaessig ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ .nein false = some .ja ∧
@@ -439,8 +460,8 @@ theorem stmk_hospiz_grenze :
     hospizDauerZulaessig ⟨2027, 1, 1⟩ true 6 9 = some false ∧
     hospizDauerZulaessig ⟨2027, 1, 1⟩ true 5 10 = some false ∧
     hospizDauerZulaessig ⟨2027, 1, 1⟩ true 4 3 = some false ∧
-    hospizDauerZulaessig ⟨2020, 10, 13⟩ false 1 1 = none ∧
-    hospizDauerZulaessig ⟨2020, 10, 14⟩ false 1 1 = some true := by decide +kernel
+    hospizDauerZulaessig ⟨2010, 9, 24⟩ false 1 1 = none ∧
+    hospizDauerZulaessig ⟨2010, 9, 25⟩ false 1 1 = some true := by decide +kernel
 
 /-- Frühkarenz nach Abs 1 endet spätestens mit dem Beschäftigungsverbot der Mutter. -/
 theorem stmk_fruehkarenz_nach_verbot :
@@ -455,18 +476,19 @@ theorem stmk_fruehkarenz_nach_verbot :
     fruehkarenz ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ ⟨2027, 3, 1⟩ 28 true true .offen false = some .offen ∧
     fruehkarenz ⟨2023, 5, 1⟩ ⟨2023, 6, 26⟩ ⟨2023, 6, 15⟩ 7 true true .nein false = none ∧
     fruehkarenz ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ ⟨2027, 3, 1⟩ 28 true true .nein true = some .nein ∧
-    fruehkarenzPartnerschaft ⟨2027, 1, 10⟩ ⟨2027, 1, 10⟩ 28 true true = some false ∧
+    fruehkarenzPartnerschaft ⟨2027, 1, 10⟩ ⟨2027, 1, 10⟩ 28 true true = some .nein ∧
     fruehkarenzAdoption ⟨2026, 1, 1⟩ ⟨2027, 4, 1⟩ ⟨2027, 4, 1⟩ 28 true true = some false := by decide +kernel
 
 theorem stmk_fruehkarenz_partnerschaft_und_adoption :
-    fruehkarenzPartnerschaft ⟨2027, 1, 10⟩ ⟨2027, 3, 10⟩ 31 true false = some true ∧
-    fruehkarenzPartnerschaft ⟨2027, 1, 10⟩ ⟨2027, 3, 11⟩ 31 true false = some false ∧
-    fruehkarenzPartnerschaft ⟨2027, 1, 10⟩ ⟨2027, 1, 10⟩ 27 true false = some false ∧
-    fruehkarenzPartnerschaft ⟨2027, 1, 10⟩ ⟨2027, 1, 10⟩ 28 true false = some true ∧
-    fruehkarenzPartnerschaft ⟨2027, 1, 10⟩ ⟨2027, 1, 10⟩ 32 true false = some false ∧
-    fruehkarenzPartnerschaft ⟨2027, 1, 10⟩ ⟨2027, 1, 9⟩ 28 true false = some false ∧
-    fruehkarenzPartnerschaft ⟨2027, 1, 10⟩ ⟨2027, 1, 10⟩ 28 false false = some false ∧
+    fruehkarenzPartnerschaft ⟨2027, 1, 10⟩ ⟨2027, 3, 10⟩ 31 true false = some .ja ∧
+    fruehkarenzPartnerschaft ⟨2027, 1, 10⟩ ⟨2027, 3, 11⟩ 31 true false = some .nein ∧
+    fruehkarenzPartnerschaft ⟨2027, 1, 10⟩ ⟨2027, 1, 10⟩ 27 true false = some .nein ∧
+    fruehkarenzPartnerschaft ⟨2027, 1, 10⟩ ⟨2027, 1, 10⟩ 28 true false = some .ja ∧
+    fruehkarenzPartnerschaft ⟨2027, 1, 10⟩ ⟨2027, 1, 10⟩ 32 true false = some .nein ∧
+    fruehkarenzPartnerschaft ⟨2027, 1, 10⟩ ⟨2027, 1, 9⟩ 28 true false = some .nein ∧
+    fruehkarenzPartnerschaft ⟨2027, 1, 10⟩ ⟨2027, 1, 10⟩ 28 false false = some .nein ∧
     fruehkarenzPartnerschaft ⟨2023, 1, 1⟩ ⟨2023, 1, 1⟩ 28 true false = none ∧
+    fruehkarenzPartnerschaft ⟨2027, 11, 30⟩ ⟨2028, 1, 30⟩ 31 true false = some .offen ∧
     fruehkarenzAdoption ⟨2025, 4, 2⟩ ⟨2027, 4, 1⟩ ⟨2027, 4, 1⟩ 28 true false = some true ∧
     fruehkarenzAdoption ⟨2025, 4, 1⟩ ⟨2027, 4, 1⟩ ⟨2027, 4, 1⟩ 28 true false = some false ∧
     fruehkarenzAdoption ⟨2026, 1, 1⟩ ⟨2027, 4, 1⟩ ⟨2027, 4, 2⟩ 28 true false = some false ∧
@@ -478,22 +500,25 @@ ist noch `ja`, der 16. `nein`. -/
 theorem stmk_bekanntgabe_grenze :
     bekanntgabeRechtzeitig (Fristende.argKalender) ⟨2027, 7, 15⟩ ⟨2027, 5, 15⟩ = .ja ∧
     bekanntgabeRechtzeitig (Fristende.argKalender) ⟨2027, 7, 15⟩ ⟨2027, 5, 16⟩ = .nein ∧
-    bekanntgabeRechtzeitig (Fristende.argKalender) ⟨2027, 4, 30⟩ ⟨2027, 2, 27⟩ = .offen ∧
+    bekanntgabeRechtzeitig (Fristende.argKalender) ⟨2027, 4, 30⟩ ⟨2027, 2, 27⟩ = .ja ∧
+    bekanntgabeRechtzeitig (Fristende.argKalender) ⟨2027, 4, 30⟩ ⟨2027, 2, 28⟩ = .offen ∧
+    bekanntgabeRechtzeitig (Fristende.argKalender) ⟨2027, 4, 30⟩ ⟨2027, 1, 4⟩ = .ja ∧
     bekanntgabeRechtzeitig (Fristende.argKalender) ⟨2027, 4, 30⟩ ⟨2027, 3, 1⟩ = .nein ∧
     fruehkarenzBekanntgabe Fristende.argKalender ⟨2027, 7, 15⟩ ⟨2027, 5, 15⟩ = some .ja ∧
     fruehkarenzBekanntgabe Fristende.argKalender ⟨2023, 7, 15⟩ ⟨2023, 5, 15⟩ = none := by decide +kernel
 
 theorem stmk_zweite_woche_grund_und_urlaub :
-    zweiteWocheGrund ⟨2027, 1, 1⟩ true false true false 11 = some .ja ∧
-    zweiteWocheGrund ⟨2027, 1, 1⟩ true false true false 12 = some .offen ∧
-    zweiteWocheGrund ⟨2027, 1, 1⟩ true false true false 13 = some .nein ∧
-    zweiteWocheGrund ⟨2027, 1, 1⟩ true false false true 7 = some .ja ∧
-    zweiteWocheGrund ⟨2027, 1, 1⟩ true false false false 7 = some .nein ∧
-    zweiteWocheGrund ⟨2027, 1, 1⟩ false true true false 30 = some .ja ∧
-    zweiteWocheGrund ⟨2027, 1, 1⟩ false true false true 30 = some .nein ∧
-    zweiteWocheGrund ⟨2027, 1, 1⟩ true true false true 30 = some .ja ∧
-    zweiteWocheGrund ⟨2027, 1, 1⟩ false false true true 3 = some .nein ∧
-    zweiteWocheGrund ⟨2023, 6, 15⟩ true false true true 3 = none ∧
+    zweiteWocheGrund ⟨2027, 1, 1⟩ true false true false 11 .ja = some .ja ∧
+    zweiteWocheGrund ⟨2027, 1, 1⟩ true false true false 12 .ja = some .offen ∧
+    zweiteWocheGrund ⟨2027, 1, 1⟩ true false true false 13 .ja = some .nein ∧
+    zweiteWocheGrund ⟨2027, 1, 1⟩ true false false true 7 .ja = some .ja ∧
+    zweiteWocheGrund ⟨2027, 1, 1⟩ true false false false 7 .ja = some .nein ∧
+    zweiteWocheGrund ⟨2027, 1, 1⟩ false true true false 30 .ja = some .ja ∧
+    zweiteWocheGrund ⟨2027, 1, 1⟩ false true false true 30 .ja = some .nein ∧
+    zweiteWocheGrund ⟨2027, 1, 1⟩ true true false true 30 .ja = some .ja ∧
+    zweiteWocheGrund ⟨2027, 1, 1⟩ false false true true 3 .ja = some .nein ∧
+    zweiteWocheGrund ⟨2023, 6, 15⟩ true false true true 3 .ja = none ∧
+    zweiteWocheGrund ⟨2027, 1, 1⟩ true false true false 7 .offen = some .offen ∧
     urlaubOhneFestlegung ⟨2027, 1, 1⟩ 40 79 .ja = some .nein ∧
     urlaubOhneFestlegung ⟨2027, 1, 1⟩ 40 80 .ja = some .ja ∧
     urlaubOhneFestlegung ⟨2027, 1, 1⟩ 40 80 .offen = some .offen ∧

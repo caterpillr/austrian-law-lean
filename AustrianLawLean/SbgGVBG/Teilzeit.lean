@@ -38,9 +38,13 @@ einen Monat und höchstens drei Monate“. Abs 4: Ansuchen „spätestens zwei M
 ## Geltungsbeginn
 
 Jede Funktion mit Stichtag gibt vor der genannten Fassung `none`: §§ 24 und 53 ab 1. Jänner 2016 (§ 130 Abs 9), § 27a ab
-1. April 2022 (§ 130 Abs 17), § 37a ab 8. Juli 2023 (§ 130 Abs 23). Frühere Fassungen sind nicht modelliert.
+1. April 2022 (§ 130 Abs 17), § 37a in der Fassung ab 8. Juli 2023 (Abs 1a, § 130 Abs 23;
+die Stelle besteht seit 2016, § 130 Abs 9). Frühere Fassungen sind nicht modelliert.
 
 ## Lesarten
+
+* **Pflegekarenz nach Z 3 (§ 53 Abs 1):** „Person gemäß Z 2“ kann die häusliche Umgebung und die gänzliche Beanspruchung
+  mitmeinen; ohne festgestellte Beanspruchung ist die Antwort `offen`.
 
 * **Ein Monat (§ 27a Abs 5):** Ende einen Monat nach dem Anlassfall; auf einem freien Tag rückt es nach § 903 ABGB.
 * **18 Monate (§ 27a Abs 3):** Am Tag, an dem 18 Monate nach dem Ende erreicht sind, ist `offen`.
@@ -52,7 +56,7 @@ Jede Funktion mit Stichtag gibt vor der genannten Fassung `none`: §§ 24 und 53
 
 * **Meldung ohne Schwelle (`sbg_meldung_ohne_schwelle`):** In Salzburg ist jede erwerbsmäßige Nebenbeschäftigung zu melden, in
   der Steiermark erst ab mehr als vier Wochen.
-* **Pflegekind bis 30 (`sbg_kind_bis_dreissig`):** Die Altersgrenze für das behinderte Kind liegt in Salzburg bei 30, in der
+* **Behindertes Kind bis 30 (`sbg_kind_bis_dreissig`):** Die Altersgrenze für das behinderte Kind liegt in Salzburg bei 30, in der
   Steiermark bei 40 Jahren.
 
 ## Rechtsprechung
@@ -89,6 +93,13 @@ Karenzurlaub nach § 53)? `none` vor 2016.
 @key 20000153/p24/abs4 -/
 def zustimmungNoetig (stichtag : Datum) (erwerbsmaessig elternTeilzeitOderPflegekarenz : Bool) : Option Bool :=
   if Datum.lt stichtag ⟨2016, 1, 1⟩ then none else some (erwerbsmaessig && elternTeilzeitOderPflegekarenz)
+
+/-- § 24 Abs 4 Satz 2: Darf die Zustimmung erteilt werden? Nein, wenn die Nebenbeschäftigung dem Grund der Maßnahme
+widerspricht. `none` vor 2016.
+
+@key 20000153/p24/abs4 -/
+def zustimmungErteilbar (stichtag : Datum) (widerspricht : Wertung) : Option Wertung :=
+  if Datum.lt stichtag ⟨2016, 1, 1⟩ then none else some (Wertung.nicht widerspricht)
 
 /-- § 24 Abs 2: Verbotene Nebenbeschäftigung.
 
@@ -135,26 +146,34 @@ def vereinbar (stichtag : Datum) (w : Wiedereingliederung) : Option Wertung :=
   else some (Wertung.nicht w.interessen)
 
 /-- § 27a Abs 5: Ist der Antritt am `antritt` rechtzeitig: frühestens am Tag nach der Zustellung `zustellung` der Bewilligung,
-spätestens einen Monat nach dem Ende `anlassEnde` des Anlassfalls.
+spätestens einen Monat nach dem Ende `anlassEnde` des Anlassfalls. Rückt das Ende nach § 903 ABGB, ist der verschobene Tag
+`offen` (die Stelle ordnet keine Verschiebung an).
 
 @key 20000153/p27a/abs5 -/
 def antrittZulaessig (k : Fristende.Fristkalender) (zustellung anlassEnde antritt : Datum) : Option Wertung :=
   if Datum.lt antritt ⟨2022, 4, 1⟩ then none
   else some (if Datum.le antritt zustellung then .nein
-    else MaterielleFrist.inFrist k (Datum.plusMonate anlassEnde 1) antritt)
+    else if Datum.lt (Datum.plusMonate anlassEnde 1) antritt then
+      (match MaterielleFrist.inFrist k (Datum.plusMonate anlassEnde 1) antritt with
+        | .nein => .nein
+        | _ => .offen)
+    else .ja)
 
-/-- § 27a Abs 5: Verlängerung einmalig von einem bis drei Monaten.
+/-- § 27a Abs 5: Verlängerung einmalig von einem bis drei Monaten, solange sie arbeitsmedizinisch zweckmäßig ist.
 
 @key 20000153/p27a/abs5 -/
-def verlaengerungZulaessig (stichtag : Datum) (schonVerlaengert : Bool) (monate : Nat) : Option Bool :=
+def verlaengerungZulaessig (stichtag : Datum) (schonVerlaengert : Bool) (monate : Nat) (zweckmaessig : Wertung) :
+    Option Wertung :=
   if Datum.lt stichtag ⟨2022, 4, 1⟩ then none
-  else some (!schonVerlaengert && decide (1 ≤ monate) && decide (monate ≤ 3))
+  else some (Wertung.und (Wertung.ofBool (!schonVerlaengert && decide (1 ≤ monate) && decide (monate ≤ 3))) zweckmaessig)
 
-/-- § 27a Abs 5: Frühester Tag der vorzeitigen Rückkehr: drei Wochen nach der schriftlichen Bekanntgabe.
+/-- § 27a Abs 5: Kann am `tag` vorzeitig zurückgekehrt werden? Nur wenn die Zweckmäßigkeit weggefallen ist (`entfallen`), und
+frühestens drei Wochen nach der schriftlichen Bekanntgabe.
 
 @key 20000153/p27a/abs5 -/
-def fruehesteRueckkehr (bekanntgabe : Datum) : Option Datum :=
-  if Datum.lt bekanntgabe ⟨2022, 4, 1⟩ then none else some (Datum.plusTage bekanntgabe 21)
+def rueckkehrZulaessig (bekanntgabe tag : Datum) (entfallen : Wertung) : Option Wertung :=
+  if Datum.lt bekanntgabe ⟨2022, 4, 1⟩ then none
+  else some (if Datum.lt tag (Datum.plusTage bekanntgabe 21) then .nein else entfallen)
 
 /-- § 27a Abs 3 letzter Satz: Kann nach dem Ende `ende` am `neu` eine weitere vereinbart werden (nach 18 Monaten)?
 
@@ -167,7 +186,8 @@ def neuerlich (ende neu : Datum) : Option Wertung :=
 
 /-! ## Pflegeteilzeit und Pflegekarenz (§§ 37a, 53) -/
 
-/-- § 37a Abs 1 und 2: Kommt die Pflegeteilzeit in Frage? Anders als in der Steiermark verlangt der Text keine Mindestdauer des
+/-- § 37a Abs 1 und 2: Kommt die Pflegeteilzeit in Frage? `voraussetzungen` sind die des § 53 Abs 1 Z 2 oder 3; `erhoehung` heißt höhere
+Pflegestufe, und die einmalige neuerliche Gewährung ist noch offen. Anders als in der Steiermark verlangt der Text keine Mindestdauer des
 Dienstverhältnisses. `none` vor dem 8. Juli 2023.
 
 @key 20000153/p37a/abs1
@@ -175,7 +195,8 @@ Dienstverhältnisses. `none` vor dem 8. Juli 2023.
 def pflegeteilzeit (stichtag : Datum) (voraussetzungen : Wertung) (dauerMonate neuMinuten vollMinuten : Nat)
     (schonGewaehrt erhoehung : Bool) (interessen : Wertung) : Option Wertung :=
   if Datum.lt stichtag ⟨2023, 7, 8⟩ then none
-  else if dauerMonate < 1 || 3 < dauerMonate || 4 * neuMinuten < vollMinuten || (schonGewaehrt && !erhoehung) then some .nein
+  else if dauerMonate < 1 || 3 < dauerMonate || 4 * neuMinuten < vollMinuten
+      || vollMinuten ≤ neuMinuten || (schonGewaehrt && !erhoehung) then some .nein
   else some (Wertung.und voraussetzungen (Wertung.nicht interessen))
 
 /-- § 53 Abs 1: Anspruch auf Pflegekarenz. `none` vor 2016.
@@ -188,7 +209,10 @@ def pflegekarenz (stichtag : Datum) (f : StmkGVBG.Teilzeit.Pflegefall) (haushalt
   else some (match f with
     | .kind alter => if !haushalt || 30 ≤ alter then .nein else gaenzlich
     | .angehoeriger stufe => if stufe < 3 then .nein else gaenzlich
-    | .demenzOderMinderjaehrig stufe => if stufe < 1 then .nein else .ja)
+    | .demenzOderMinderjaehrig stufe => if stufe < 1 then .nein else
+        (match gaenzlich with
+          | .ja => .ja
+          | _ => .offen))
 
 /-- § 53 Abs 2: Dauer nach Z 3 ein bis drei Monate, je Angehörigem einmal, bei höherer Stufe einmal mehr; für Z 1 und 2 nennt
 der Satz nichts (`none`).
@@ -217,6 +241,8 @@ theorem sbg_meldung_ohne_schwelle :
     meldepflichtig ⟨2027, 1, 1⟩ false false = some false ∧
     meldepflichtig ⟨2027, 1, 1⟩ false true = some true ∧
     meldepflichtig ⟨2015, 12, 31⟩ true true = none ∧
+    zustimmungErteilbar ⟨2027, 1, 1⟩ .ja = some .nein ∧ zustimmungErteilbar ⟨2027, 1, 1⟩ .nein = some .ja ∧
+    zustimmungErteilbar ⟨2015, 12, 31⟩ .nein = none ∧
     zustimmungNoetig ⟨2027, 1, 1⟩ true true = some true ∧
     zustimmungNoetig ⟨2027, 1, 1⟩ true false = some false ∧
     zustimmungNoetig ⟨2027, 1, 1⟩ false true = some false ∧
@@ -232,7 +258,8 @@ theorem sbg_kind_bis_dreissig :
     pflegekarenz ⟨2027, 1, 1⟩ (.kind 10) false .ja = some .nein ∧
     pflegekarenz ⟨2027, 1, 1⟩ (.angehoeriger 2) true .ja = some .nein ∧
     pflegekarenz ⟨2027, 1, 1⟩ (.angehoeriger 3) true .offen = some .offen ∧
-    pflegekarenz ⟨2027, 1, 1⟩ (.demenzOderMinderjaehrig 1) false .nein = some .ja ∧
+    pflegekarenz ⟨2027, 1, 1⟩ (.demenzOderMinderjaehrig 1) false .nein = some .offen ∧
+    pflegekarenz ⟨2027, 1, 1⟩ (.demenzOderMinderjaehrig 1) false .ja = some .ja ∧
     pflegekarenz ⟨2027, 1, 1⟩ (.demenzOderMinderjaehrig 0) true .ja = some .nein ∧
     pflegekarenz ⟨2015, 12, 31⟩ (.angehoeriger 3) true .ja = none ∧
     dauerZulaessig ⟨2027, 1, 1⟩ (.demenzOderMinderjaehrig 1) 3 false false = some true ∧
@@ -273,10 +300,12 @@ theorem sbg_wiedereingliederung_fristen :
     antrittZulaessig Fristende.argKalender ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ ⟨2027, 4, 2⟩ = some .ja ∧
     antrittZulaessig Fristende.argKalender ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ ⟨2027, 4, 3⟩ = some .nein ∧
     antrittZulaessig Fristende.argKalender ⟨2022, 3, 1⟩ ⟨2022, 3, 2⟩ ⟨2022, 3, 31⟩ = none ∧
-    verlaengerungZulaessig ⟨2027, 1, 1⟩ false 3 = some true ∧ verlaengerungZulaessig ⟨2027, 1, 1⟩ false 4 = some false ∧
-    verlaengerungZulaessig ⟨2027, 1, 1⟩ false 0 = some false ∧ verlaengerungZulaessig ⟨2027, 1, 1⟩ true 1 = some false ∧
-    verlaengerungZulaessig ⟨2022, 3, 31⟩ false 1 = none ∧
-    fruehesteRueckkehr ⟨2027, 3, 1⟩ = some ⟨2027, 3, 22⟩ ∧ fruehesteRueckkehr ⟨2022, 3, 31⟩ = none ∧
+    verlaengerungZulaessig ⟨2027, 1, 1⟩ false 3 .ja = some .ja ∧ verlaengerungZulaessig ⟨2027, 1, 1⟩ false 4 .ja = some .nein ∧
+    verlaengerungZulaessig ⟨2027, 1, 1⟩ false 0 .ja = some .nein ∧ verlaengerungZulaessig ⟨2027, 1, 1⟩ true 1 .ja = some .nein ∧
+    verlaengerungZulaessig ⟨2022, 3, 31⟩ false 1 .ja = none ∧
+    rueckkehrZulaessig ⟨2027, 3, 1⟩ ⟨2027, 3, 21⟩ .ja = some .nein ∧ rueckkehrZulaessig ⟨2027, 3, 1⟩ ⟨2027, 3, 22⟩ .ja = some .ja ∧
+    rueckkehrZulaessig ⟨2027, 3, 1⟩ ⟨2027, 3, 22⟩ .nein = some .nein ∧ rueckkehrZulaessig ⟨2022, 3, 31⟩ ⟨2022, 5, 1⟩ .ja = none ∧
+    antrittZulaessig Fristende.argKalender ⟨2027, 3, 1⟩ ⟨2027, 3, 25⟩ ⟨2027, 4, 26⟩ = some .offen ∧
     neuerlich ⟨2027, 1, 31⟩ ⟨2028, 7, 30⟩ = some .nein ∧
     neuerlich ⟨2027, 1, 31⟩ ⟨2028, 7, 31⟩ = some .offen ∧
     neuerlich ⟨2027, 1, 31⟩ ⟨2028, 8, 1⟩ = some .ja ∧

@@ -130,6 +130,8 @@ def genehmigungsbeduerftig (stichtag : Datum) (n : Nebenjob) : Option Bool :=
 structure PflegeAntrag where
   /-- Die Pflegevoraussetzungen nach § 31 Abs 1 Z 2 oder 3 liegen vor. -/
   pflegevoraussetzung : Wertung
+  /-- Der Fall des § 31 Abs 1 Z 3 (demenziell erkrankt oder minderjährig), sonst Z 2. -/
+  z3 : Bool
   /-- Die in Z 2 verlangte gänzliche Beanspruchung der Arbeitskraft, soweit sie für die Teilzeit gelten soll (Lesart). -/
   beanspruchungGanz : Wertung
   /-- Bisherige Dauer des Dienstverhältnisses in Monaten. -/
@@ -142,7 +144,8 @@ structure PflegeAntrag where
   vollMinuten : Nat
   /-- Für diese Person war schon eine Pflegeteilzeit gewährt. -/
   schonGewaehrt : Bool
-  /-- Die Pflegestufe hat sich seither um mindestens eine erhöht, und die neuerliche Gewährung ist noch nicht verbraucht. -/
+  /-- Die Pflegestufe hat sich seither um mindestens eine erhöht, und die einmalige neuerliche Gewährung ist noch nicht
+  verbraucht. -/
   erhoehung : Bool
   /-- Wichtige dienstliche Interessen stehen entgegen. -/
   interessen : Wertung
@@ -155,21 +158,26 @@ ist („kann“), `offen` bei offener Wertung. `none` vor dem 1. März 2015.
 def pflegeteilzeit (stichtag : Datum) (a : PflegeAntrag) : Option Wertung :=
   if Datum.lt stichtag seit2015 then none
   else if a.dienstmonate < 3 || a.dauerMonate < 1 || 3 < a.dauerMonate || 4 * a.wochenMinuten < a.vollMinuten
+      || a.vollMinuten ≤ a.wochenMinuten
       || (a.schonGewaehrt && !a.erhoehung) then some .nein
-  else some (Wertung.und a.pflegevoraussetzung (Wertung.und a.beanspruchungGanz (Wertung.nicht a.interessen)))
+  else some (Wertung.und a.pflegevoraussetzung
+    (Wertung.und (if a.z3 then .ja else Wertung.oder a.beanspruchungGanz .offen) (Wertung.nicht a.interessen)))
 
 /-! ## Bildungsteilzeit (§ 30f) -/
 
-/-- § 30f Abs 1: Sind Herabsetzung, Restzeit und Dauer zulässig? Herabsetzung um ein Viertel bis die Hälfte der bisherigen
+/-- § 30f Abs 1: Kommt die Bildungsteilzeit in Frage (Herabsetzung, Restzeit, Dauer, Dienstzeit, keine zwingenden dienstlichen
+Gründe, Weiterbildungsnachweis)? Herabsetzung um ein Viertel bis die Hälfte der bisherigen
 Wochendienstzeit `bisher` auf `neu` (Minuten), Rest mindestens zehn Stunden, Dauer 4 bis 24 Monate, sechs Monate
 Dienstverhältnis.
 
 @key 20001642/p30f/abs1/satz1
 @key 20001642/p30f/abs1 -/
-def bildungsteilzeitRahmen (stichtag : Datum) (bisher neu dauerMonate dienstmonate : Nat) : Option Bool :=
+def bildungsteilzeitRahmen (stichtag : Datum) (bisher neu dauerMonate dienstmonate : Nat) (zwingend : Wertung)
+    (weiterbildung : Bool) : Option Wertung :=
   if Datum.lt stichtag seit2015 then none
-  else some (decide (bisher ≤ 4 * (bisher - neu)) && decide (2 * (bisher - neu) ≤ bisher) && decide (600 ≤ neu)
-    && decide (4 ≤ dauerMonate) && decide (dauerMonate ≤ 24) && decide (6 ≤ dienstmonate))
+  else some (Wertung.und (Wertung.ofBool (decide (bisher ≤ 4 * (bisher - neu)) && decide (2 * (bisher - neu) ≤ bisher)
+    && decide (600 ≤ neu) && decide (4 ≤ dauerMonate) && decide (dauerMonate ≤ 24) && decide (6 ≤ dienstmonate)
+    && weiterbildung)) (Wertung.nicht zwingend))
 
 /-- § 30f Abs 1 Satz 3: Kann nach einer Bildungsteilzeit mit Antritt `letzter` eine neue ab `neu` vereinbart werden? Vor dem
 vierten Jahrestag `nein`, danach `ja`, am Jahrestag `offen`.
@@ -189,12 +197,12 @@ def teileZulaessig (stichtag : Datum) (teile : List Nat) : Option Bool :=
   else some (teile.all (fun m => decide (4 ≤ m)) && decide (teile.sum ≤ 24))
 
 /-- § 30f Abs 3: Kann statt des Restes eine Bildungskarenz von `karenz` Monaten vereinbart werden, wenn `genutzt` Monate
-Bildungsteilzeit verbraucht sind? Mindestens zwei Monate, höchstens die Hälfte des Restes; bei ausgeschöpften 24 Monaten nie.
+Bildungsteilzeit verbraucht sind? Mindestens zwei Monate, höchstens die Hälfte des Restes; bei ausgeschöpften 24 Monaten nie. Der Wechsel ist einmalig.
 
 @key 20001642/p30f/abs3 -/
-def wechselZurKarenz (stichtag : Datum) (genutzt karenz : Nat) : Option Bool :=
+def wechselZurKarenz (stichtag : Datum) (genutzt karenz : Nat) (schonGewechselt : Bool) : Option Bool :=
   if Datum.lt stichtag seit2015 then none
-  else some (decide (genutzt < 24) && decide (2 ≤ karenz) && decide (2 * karenz ≤ 24 - genutzt))
+  else some (!schonGewechselt && decide (genutzt < 24) && decide (2 ≤ karenz) && decide (2 * karenz ≤ 24 - genutzt))
 
 /-! ## Pflegekarenz (§ 31) -/
 
@@ -222,6 +230,7 @@ def pflegekarenz (stichtag : Datum) (f : Pflegefall) (haushalt : Bool) (gaenzlic
 
 /-- § 31 Abs 2: Zulässige Dauer in Monaten nach Z 3: ein bis drei Monate, einmal je Person, bei höherer Pflegestufe einmal mehr.
 Für Z 1 und 2 nennt Abs 2 nichts (`none`).
+`erhoehung` heißt: höhere Stufe seit der letzten Gewährung, und die einmalige neuerliche Gewährung ist noch offen.
 
 @key 20001642/p31/abs2 -/
 def dauerZulaessig (stichtag : Datum) (f : Pflegefall) (monate : Nat) (schonGewaehrt erhoehung : Bool) : Option Bool :=
@@ -254,7 +263,7 @@ def wegfallMeldung (k : Fristende.Fristkalender) (wegfall tag : Datum) : Option 
 
 /-- Beispiel eines Antrags: Voraussetzungen erfüllt, halbe Vollzeit für zwei Monate. -/
 def beispielAntrag : PflegeAntrag :=
-  { pflegevoraussetzung := .ja, beanspruchungGanz := .ja, dienstmonate := 12, dauerMonate := 2, wochenMinuten := 1200,
+  { pflegevoraussetzung := .ja, z3 := false, beanspruchungGanz := .ja, dienstmonate := 12, dauerMonate := 2, wochenMinuten := 1200,
     vollMinuten := 2400, schonGewaehrt := false, erhoehung := false, interessen := .nein }
 
 /-- Stehen wichtige dienstliche Interessen entgegen, ist die Pflegeteilzeit nie `ja`; die Pflegekarenz kennt diese Schranke
@@ -269,7 +278,7 @@ theorem stmk_karenz_anspruch_teilzeit_nicht (tag : Datum) (a : PflegeAntrag) (h 
   · split
     · simp
     · rw [h]
-      cases a.pflegevoraussetzung <;> cases a.beanspruchungGanz <;> simp [Wertung.und, Wertung.nicht]
+      cases a.z3 <;> cases a.pflegevoraussetzung <;> cases a.beanspruchungGanz <;> simp [Wertung.und, Wertung.oder, Wertung.nicht]
 
 example : pflegeteilzeit ⟨2027, 1, 1⟩ { beispielAntrag with interessen := .ja } ≠ some .ja :=
   (stmk_karenz_anspruch_teilzeit_nicht ⟨2027, 1, 1⟩ { beispielAntrag with interessen := .ja } rfl).1
@@ -288,28 +297,36 @@ theorem stmk_pflegeteilzeit_grenze :
     pflegeteilzeit ⟨2027, 1, 1⟩ { beispielAntrag with schonGewaehrt := true } = some .nein ∧
     pflegeteilzeit ⟨2027, 1, 1⟩ { beispielAntrag with schonGewaehrt := true, erhoehung := true } = some .ja ∧
     pflegeteilzeit ⟨2027, 1, 1⟩ { beispielAntrag with beanspruchungGanz := .offen } = some .offen ∧
+    pflegeteilzeit ⟨2027, 1, 1⟩ { beispielAntrag with beanspruchungGanz := .nein } = some .offen ∧
+    pflegeteilzeit ⟨2027, 1, 1⟩ { beispielAntrag with beanspruchungGanz := .nein, z3 := true } = some .ja ∧
+    pflegeteilzeit ⟨2027, 1, 1⟩ { beispielAntrag with wochenMinuten := 2399 } = some .ja ∧
+    pflegeteilzeit ⟨2027, 1, 1⟩ { beispielAntrag with wochenMinuten := 2400 } = some .nein ∧
     pflegeteilzeit ⟨2027, 1, 1⟩ { beispielAntrag with pflegevoraussetzung := .nein } = some .nein := by decide +kernel
 
 theorem stmk_bildungsteilzeit_grenzen :
-    bildungsteilzeitRahmen ⟨2027, 1, 1⟩ 2400 1800 4 6 = some true ∧
-    bildungsteilzeitRahmen ⟨2027, 1, 1⟩ 2400 1801 4 6 = some false ∧
-    bildungsteilzeitRahmen ⟨2027, 1, 1⟩ 2400 1200 24 6 = some true ∧
-    bildungsteilzeitRahmen ⟨2027, 1, 1⟩ 2400 1199 24 6 = some false ∧
-    bildungsteilzeitRahmen ⟨2027, 1, 1⟩ 1200 600 4 6 = some true ∧
-    bildungsteilzeitRahmen ⟨2027, 1, 1⟩ 1100 599 4 6 = some false ∧
-    bildungsteilzeitRahmen ⟨2027, 1, 1⟩ 2400 1200 3 6 = some false ∧
-    bildungsteilzeitRahmen ⟨2027, 1, 1⟩ 2400 1200 25 6 = some false ∧
-    bildungsteilzeitRahmen ⟨2027, 1, 1⟩ 2400 1200 4 5 = some false ∧
-    bildungsteilzeitRahmen ⟨2015, 2, 28⟩ 2400 1200 4 6 = none ∧
+    bildungsteilzeitRahmen ⟨2027, 1, 1⟩ 2400 1800 4 6 .nein true = some .ja ∧
+    bildungsteilzeitRahmen ⟨2027, 1, 1⟩ 2400 1801 4 6 .nein true = some .nein ∧
+    bildungsteilzeitRahmen ⟨2027, 1, 1⟩ 2400 1200 24 6 .nein true = some .ja ∧
+    bildungsteilzeitRahmen ⟨2027, 1, 1⟩ 2400 1199 24 6 .nein true = some .nein ∧
+    bildungsteilzeitRahmen ⟨2027, 1, 1⟩ 1200 600 4 6 .nein true = some .ja ∧
+    bildungsteilzeitRahmen ⟨2027, 1, 1⟩ 1100 599 4 6 .nein true = some .nein ∧
+    bildungsteilzeitRahmen ⟨2027, 1, 1⟩ 2400 1200 3 6 .nein true = some .nein ∧
+    bildungsteilzeitRahmen ⟨2027, 1, 1⟩ 2400 1200 25 6 .nein true = some .nein ∧
+    bildungsteilzeitRahmen ⟨2027, 1, 1⟩ 2400 1200 4 5 .nein true = some .nein ∧
+    bildungsteilzeitRahmen ⟨2015, 2, 28⟩ 2400 1200 4 6 .nein true = none ∧
     neuerlicheBildungsteilzeit ⟨2022, 3, 1⟩ ⟨2026, 2, 28⟩ = some .nein ∧
     neuerlicheBildungsteilzeit ⟨2022, 3, 1⟩ ⟨2026, 3, 1⟩ = some .offen ∧
     neuerlicheBildungsteilzeit ⟨2022, 3, 1⟩ ⟨2026, 3, 2⟩ = some .ja ∧
     neuerlicheBildungsteilzeit ⟨2010, 1, 1⟩ ⟨2015, 2, 28⟩ = none ∧
     teileZulaessig ⟨2027, 1, 1⟩ [4, 8, 12] = some true ∧ teileZulaessig ⟨2027, 1, 1⟩ [3, 8] = some false ∧
     teileZulaessig ⟨2027, 1, 1⟩ [12, 13] = some false ∧ teileZulaessig ⟨2015, 2, 28⟩ [4] = none ∧
-    wechselZurKarenz ⟨2027, 1, 1⟩ 14 5 = some true ∧ wechselZurKarenz ⟨2027, 1, 1⟩ 14 6 = some false ∧
-    wechselZurKarenz ⟨2027, 1, 1⟩ 14 1 = some false ∧ wechselZurKarenz ⟨2027, 1, 1⟩ 14 2 = some true ∧
-    wechselZurKarenz ⟨2027, 1, 1⟩ 24 2 = some false ∧ wechselZurKarenz ⟨2015, 2, 28⟩ 14 2 = none := by
+    wechselZurKarenz ⟨2027, 1, 1⟩ 14 5 false = some true ∧ wechselZurKarenz ⟨2027, 1, 1⟩ 14 6 false = some false ∧
+    wechselZurKarenz ⟨2027, 1, 1⟩ 14 1 false = some false ∧ wechselZurKarenz ⟨2027, 1, 1⟩ 14 2 false = some true ∧
+    wechselZurKarenz ⟨2027, 1, 1⟩ 24 2 false = some false ∧ wechselZurKarenz ⟨2015, 2, 28⟩ 14 2 false = none ∧
+    wechselZurKarenz ⟨2027, 1, 1⟩ 14 2 true = some false ∧
+    bildungsteilzeitRahmen ⟨2027, 1, 1⟩ 2400 1200 4 6 .ja true = some .nein ∧
+    bildungsteilzeitRahmen ⟨2027, 1, 1⟩ 2400 1200 4 6 .offen true = some .offen ∧
+    bildungsteilzeitRahmen ⟨2027, 1, 1⟩ 2400 1200 4 6 .nein false = some .nein := by
   decide +kernel
 
 theorem stmk_pflegekarenz_grenze :

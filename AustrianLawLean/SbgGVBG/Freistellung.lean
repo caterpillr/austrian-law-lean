@@ -109,12 +109,12 @@ def seit2026 : Datum := ⟨2026, 7, 16⟩
 
 /-! ## Sonderurlaub und Karenzurlaub (§§ 49, 50) -/
 
-/-- § 49 Abs 3: Ist die Gewährung eines Sonderurlaubs zulässig? `nein` bei zwingenden dienstlichen Erfordernissen; `ja` heißt nur
+/-- § 49 Abs 3: Ist die Gewährung eines Sonderurlaubs zulässig? `nein` bei zwingenden dienstlichen Erfordernissen oder unangemessener Dauer; `ja` heißt nur
 zulässig („kann“). `none` vor 2023.
 
 @key 20000153/p49/abs3 -/
-def sonderurlaubZulaessig (stichtag : Datum) (zwingend : Wertung) : Option Wertung :=
-  if Datum.lt stichtag ⟨2023, 1, 1⟩ then none else some (Wertung.nicht zwingend)
+def sonderurlaubZulaessig (stichtag : Datum) (zwingend angemessen : Wertung) : Option Wertung :=
+  if Datum.lt stichtag ⟨2023, 1, 1⟩ then none else some (Wertung.und angemessen (Wertung.nicht zwingend))
 
 /-- § 50 Abs 1: Ist ein Karenzurlaub zulässig? `none` vor dem 8. Juli 2023.
 
@@ -122,17 +122,29 @@ def sonderurlaubZulaessig (stichtag : Datum) (zwingend : Wertung) : Option Wertu
 def karenzurlaubZulaessig (stichtag : Datum) (zwingend : Wertung) : Option Wertung :=
   if Datum.lt stichtag ⟨2023, 7, 8⟩ then none else some (Wertung.nicht zwingend)
 
+/-- Ergebnis der Zehnjahresgrenze des § 50 Abs 3. -/
+inductive Grenze where
+  /-- Keine Grenze (Ausnahme des Abs 4). -/
+  | keine
+  /-- Die zehn Jahre sind schon erreicht. -/
+  | erreicht
+  /-- Der Karenzurlaub endet spätestens mit diesem Tag. -/
+  | bis (tag : Datum)
+  deriving DecidableEq, Repr
+
 /-- § 50 Abs 3 und 4: Spätestes Ende eines am `beginn` angetretenen Karenzurlaubs, wenn früher schon `fruehere` volle Monate
-Karenzurlaub verbraucht sind: Ende des Kalendermonats, in dem zusammen 120 Monate erreicht werden. `none`, wenn die Ausnahme des
-Abs 4 greift, wenn die Grenze schon erreicht ist oder vor dem 8. Juli 2023.
+Karenzurlaub verbraucht sind: Ende des Kalendermonats, in dem zusammen 120 Monate erreicht werden; keine Grenze, wenn die
+Ausnahme des Abs 4 greift; `erreicht`, wenn die zehn Jahre schon verbraucht sind. `none` vor dem 8. Juli 2023.
 
 @key 20000153/p50/abs3
 @key 20000153/p50/abs4 -/
-def spaetestesEnde (beginn : Datum) (fruehere : Nat) (ausgenommen : Bool) : Option Datum :=
-  if Datum.lt beginn ⟨2023, 7, 8⟩ || ausgenommen || 120 ≤ fruehere then none
+def spaetestesEnde (beginn : Datum) (fruehere : Nat) (ausgenommen : Bool) : Option Grenze :=
+  if Datum.lt beginn ⟨2023, 7, 8⟩ then none
+  else if ausgenommen then some .keine
+  else if 120 ≤ fruehere then some .erreicht
   else
     let d := Datum.vortag (Datum.plusMonate beginn (120 - fruehere))
-    some ⟨d.jahr, d.monat, Datum.tageImMonat d.jahr d.monat⟩
+    some (.bis ⟨d.jahr, d.monat, Datum.tageImMonat d.jahr d.monat⟩)
 
 /-- § 51 Abs 3: Für die Vorrückung wirksame halbe Tage von `tage` Tagen sonstigen Karenzurlaubs: ab dem Wiederantritt alle,
 also `2 * tage` halbe Tage. `none` vor dem 16. Juli 2026.
@@ -156,16 +168,25 @@ def fruehkarenz (geburt verbotsEnde beginn : Datum) (tage : Nat) (lebensgemeinsc
   else some lebensgemeinschaft
 
 /-- § 52a Abs 2 und 3: Frühkarenzurlaub ab der Begründung des gemeinsamen Haushalts (gleichgeschlechtliche
-Lebensgemeinschaft) oder ab der Annahme: höchstens 31 Tage, Kind unter zwei Jahren am Beginn. `none` vor dem 16. Juli 2026.
+Lebensgemeinschaft) oder ab der Annahme: höchstens 31 Tage, Kind unter zwei Jahren am Beginn, gemeinsamer Haushalt mit dem
+Kind. Ob die Lebensgemeinschaft bzw. bei Pflege die Adoptionsabsicht vorliegt, ist vorausgesetzt. `none` vor dem 16. Juli 2026.
 
 @key 20000153/p52a/abs2
 @key 20000153/p52a/abs3 -/
-def fruehkarenzAnnahme (geburt ereignis beginn : Datum) (tage : Nat) : Option Bool :=
+def fruehkarenzAnnahme (geburt ereignis beginn : Datum) (tage : Nat) (haushalt : Bool) : Option Bool :=
   if Datum.lt beginn seit2026 then none
-  else some (decide (beginn = ereignis) && decide (1 ≤ tage) && decide (tage ≤ 31)
+  else some (haushalt && decide (beginn = ereignis) && decide (1 ≤ tage) && decide (tage ≤ 31)
     && Datum.lt ereignis (Datum.plusJahre geburt 2))
 
-/-- § 52a Abs 4: Ist die Meldung am `tag` für einen Antritt am `antritt` rechtzeitig (eine Woche vorher)?
+/-- § 52a Abs 4: Bei Annahme an Kindes statt oder Übernahme in unentgeltliche Pflege ist spätestens am Tag `ereignis` zu melden.
+`none` vor dem 16. Juli 2026.
+
+@key 20000153/p52a/abs4 -/
+def meldungAnnahme (ereignis tag : Datum) : Option Bool :=
+  if Datum.lt ereignis seit2026 then none else some (Datum.le tag ereignis)
+
+/-- § 52a Abs 4: Ist die Meldung am `tag` für einen Antritt am `antritt` rechtzeitig (eine Woche vorher)? Für Annahme und
+Übernahme siehe `meldungAnnahme`.
 
 @key 20000153/p52a/abs4 -/
 def meldungRechtzeitig (k : Fristende.Fristkalender) (antritt tag : Datum) : Option Wertung :=
@@ -188,18 +209,19 @@ inductive Grund where
   | begleitung
   deriving DecidableEq, Repr
 
-/-- § 55 Abs 1: Trägt der Grund die Pflegefreistellung? `naherAngehoeriger` nach Abs 2 bzw. eigenes Kind, `alter` in vollendeten
+/-- § 55 Abs 1: Trägt der Grund die Pflegefreistellung? `naherAngehoeriger` nach Abs 2 (nur Z 1), `eigenesKind`: eigenes Kind,
+Wahl- oder Pflegekind oder Kind der eingetragenen Partnerin oder des Partners (Z 2 und 3), `alter` in vollendeten
 Jahren. `none` vor dem 16. Juli 2026.
 
 @key 20000153/p55/abs1/satz1
 @key 20000153/p55/abs1 -/
-def grundTraegt (stichtag : Datum) (g : Grund) (naherAngehoeriger : Bool) (alter : Nat) (notwendig : Wertung) :
+def grundTraegt (stichtag : Datum) (g : Grund) (naherAngehoeriger eigenesKind : Bool) (alter : Nat) (notwendig : Wertung) :
     Option Wertung :=
   if Datum.lt stichtag seit2026 then none
   else some (match g with
     | .pflege => if naherAngehoeriger then notwendig else .nein
-    | .betreuungsausfall => if naherAngehoeriger then notwendig else .nein
-    | .begleitung => if naherAngehoeriger && alter < 14 then notwendig else .nein)
+    | .betreuungsausfall => if eigenesKind then notwendig else .nein
+    | .begleitung => if eigenesKind && alter < 14 then notwendig else .nein)
 
 /-- § 55 Abs 4 mit Abs 8: Trägt die Pflege die zweite Woche? Nur das erkrankte Kind, das das 12. Lebensjahr noch nicht
 überschritten hat (bei erhöhter Familienbeihilfe ohne Altersgrenze), im gemeinsamen Haushalt; für das eigene erkrankte Kind
@@ -207,10 +229,11 @@ def grundTraegt (stichtag : Datum) (g : Grund) (naherAngehoeriger : Bool) (alter
 
 @key 20000153/p55/abs4
 @key 20000153/p55/abs8 -/
-def zweiteWocheGrund (kindKrank haushalt eigenesKind erhoehteFbh : Bool) (alter : Nat) : Wertung :=
-  if !kindKrank || !(haushalt || eigenesKind) then .nein
-  else if erhoehteFbh then .ja
-  else StmkGVBG.Freistellung.zwoelftesNichtUeberschritten alter
+def zweiteWocheGrund (kindKrank haushalt eigenesKind erhoehteFbh : Bool) (alter : Nat) (notwendig : Wertung) : Wertung :=
+  Wertung.und notwendig (
+    if !kindKrank || !(haushalt || eigenesKind) then .nein
+    else if erhoehteFbh then .ja
+    else StmkGVBG.Freistellung.zwoelftesNichtUeberschritten alter)
 
 /-- § 55 Abs 3 und 4: Reicht der Anspruch für `begehrt` Stunden bei `verbraucht` Stunden und `wochenstunden` Stunden
 Wochendienstzeit?
@@ -240,19 +263,19 @@ def urlaubOhneVereinbarung (stichtag : Datum) (wochenstunden verbraucht : Nat) (
 /-! ## Rechte aus der Dienstzeit (§ 51 Abs 1 und 2) -/
 
 /-- § 51 Abs 1 und 2: Zählt die Zeit des Karenzurlaubs für Rechte, die von der Dauer des Dienstverhältnisses abhängen? Nur bei
-einer Karenz nach MSchG oder VKG; die Vorrückung regelt Abs 3 gesondert. `none` vor dem 16. Juli 2026.
+Zeiten, die wie eine Karenz nach MSchG oder VKG zu behandeln sind (`gleichgestellt`: Karenz nach MSchG oder VKG,
+Frühkarenzurlaub nach § 52a Abs 6, gänzliche Hospizfreistellung nach § 55a Abs 2); die Vorrückung regelt Abs 3 gesondert. `none` vor dem 16. Juli 2026.
 
 @key 20000153/p51/abs1
 @key 20000153/p51/abs2 -/
-def dienstzeitWirksam (stichtag : Datum) (mschgOderVkg : Bool) : Option Bool :=
-  if Datum.lt stichtag seit2026 then none else some mschgOderVkg
+def dienstzeitWirksam (stichtag : Datum) (gleichgestellt : Bool) : Option Bool :=
+  if Datum.lt stichtag seit2026 then none else some gleichgestellt
 
 /-! ## Familienhospiz, Rehabilitation und Kur (§§ 55a, 55b, 56) -/
 
 /-- § 55a Abs 1: Zulässige Dauer: zunächst höchstens drei Monate, mit Verlängerung sechs, bei schwerst erkrankten Kindern zwölf.
 `none` vor dem 16. Juli 2026.
 
-@key 20000153/p55a/abs1/satz1
 @key 20000153/p55a/abs1 -/
 def hospizDauerZulaessig (stichtag : Datum) (kind : Bool) (erste gesamt : Nat) : Option Bool :=
   if Datum.lt stichtag seit2026 then none
@@ -260,23 +283,39 @@ def hospizDauerZulaessig (stichtag : Datum) (kind : Bool) (erste gesamt : Nat) :
 
 /-- § 55b Abs 1 und 2: Freistellung zur Begleitung beim Rehabilitationsaufenthalt: höchstens vier Wochen im Jahr
 (`bereitsWochen` schon genommen, gemeinsam mit dem anderen Elternteil bei gleichzeitiger Inanspruchnahme), ein Teil mindestens
-eine Woche, gleichzeitig nur bei therapeutischer Notwendigkeit. `none` vor dem 16. Juli 2026.
+eine Woche (ganze Wochen als Eingabe), gleichzeitig nur bei therapeutischer Notwendigkeit; nur zur notwendigen Begleitung
+des eigenen, Wahl- oder Pflegekindes oder des leiblichen Kindes der Partnerin oder des Partners (`kind`). `none` vor dem 16. Juli 2026.
 
 @key 20000153/p55b/abs1
 @key 20000153/p55b/abs2 -/
-def rehaBegleitung (stichtag : Datum) (alter : Nat) (bewilligt : Bool) (bereitsWochen wochen : Nat)
+def rehaBegleitung (stichtag : Datum) (alter : Nat) (kind bewilligt : Bool) (notwendig : Wertung) (bereitsWochen wochen : Nat)
     (gleichzeitig : Bool) (therapeutisch : Wertung) : Option Wertung :=
   if Datum.lt stichtag seit2026 then none
-  else if 14 ≤ alter || !bewilligt || wochen < 1 || 4 < bereitsWochen + wochen then some .nein
-  else some (if gleichzeitig then therapeutisch else .ja)
+  else if 14 ≤ alter || !kind || !bewilligt || wochen < 1 || 4 < bereitsWochen + wochen then some .nein
+  else some (Wertung.und notwendig (if gleichzeitig then therapeutisch else .ja))
+
+/-- § 55a Abs 1 Satz 1: Anlass der Familienhospizfreistellung: Sterbebegleitung eines nahen Angehörigen oder der Schwiegereltern
+oder -kinder, oder Betreuung eines schwerst erkrankten Kindes im gemeinsamen Haushalt. `none` vor dem 16. Juli 2026.
+
+@key 20000153/p55a/abs1/satz1 -/
+def hospizAnlass (stichtag : Datum) (sterbebegleitung kindSchwerstkrankImHaushalt : Bool) : Option Bool :=
+  if Datum.lt stichtag seit2026 then none else some (sterbebegleitung || kindSchwerstkrankImHaushalt)
+
+/-- § 55b Abs 2: Neben der Reha-Freistellung ist für denselben Anlassfall keine Pflegefreistellung zulässig. `none` vor dem
+16. Juli 2026. Der weitere Satz des Absatzes zu § 113 Abs. 7 ist ein Verweis und nicht modelliert.
+
+@key 20000153/p55b/abs2 -/
+def pflegefreistellungNebenReha (stichtag : Datum) (gleicherAnlass : Bool) : Option Bool :=
+  if Datum.lt stichtag seit2026 then none else some (!gleicherAnlass)
 
 /-- § 56 Abs 1: Ist bei einer Kur Dienstbefreiung zu gewähren? `none` vor dem 16. Juli 2026.
 
-@key 20000153/p56/abs1 -/
-def kurDienstbefreiung (stichtag : Datum) (kostenGetragen angeordnetUndUeberwacht : Bool) (zwingend : Wertung) :
-    Option Wertung :=
+@key 20000153/p56/abs1
+@key 20000153/p56/abs3 -/
+def kurDienstbefreiung (stichtag : Datum) (kostenGetragen angeordnetUndUeberwacht auslandMitGutachten : Bool)
+    (zwingend : Wertung) : Option Wertung :=
   if Datum.lt stichtag seit2026 then none
-  else if !kostenGetragen || !angeordnetUndUeberwacht then some .nein
+  else if !((kostenGetragen && angeordnetUndUeberwacht) || auslandMitGutachten) then some .nein
   else some (Wertung.nicht zwingend)
 
 /-- § 56 Abs 2 und 3: Dienstbefreiung für die Unterbringung in einem Rehabilitationszentrum: Einweisung nach Eingriff oder
@@ -306,22 +345,23 @@ example : vorrueckungHalbeTage ⟨2027, 1, 1⟩ 200 = some 400 :=
 
 /-- Die Begleitung eines 12-jährigen Kindes trägt in Salzburg die Freistellung, in der Steiermark nicht. -/
 theorem sbg_begleitung_bis_vierzehn :
-    grundTraegt ⟨2027, 1, 1⟩ .begleitung true 12 .ja = some .ja ∧
+    grundTraegt ⟨2027, 1, 1⟩ .begleitung true true 12 .ja = some .ja ∧
     StmkGVBG.Freistellung.grundTraegt ⟨2027, 1, 1⟩
       { StmkGVBG.Freistellung.beispielFall with grund := .begleitung, alter := 12 } = some .nein ∧
-    grundTraegt ⟨2027, 1, 1⟩ .begleitung true 13 .ja = some .ja ∧
-    grundTraegt ⟨2027, 1, 1⟩ .begleitung true 14 .ja = some .nein := by decide +kernel
+    grundTraegt ⟨2027, 1, 1⟩ .begleitung true true 13 .ja = some .ja ∧
+    grundTraegt ⟨2027, 1, 1⟩ .begleitung true true 14 .ja = some .nein := by decide +kernel
 
 theorem sbg_freistellung_grenzen :
-    sonderurlaubZulaessig ⟨2023, 1, 1⟩ .nein = some .ja ∧
-    sonderurlaubZulaessig ⟨2022, 12, 31⟩ .nein = none ∧
-    sonderurlaubZulaessig ⟨2027, 1, 1⟩ .ja = some .nein ∧
+    sonderurlaubZulaessig ⟨2023, 1, 1⟩ .nein .ja = some .ja ∧
+    sonderurlaubZulaessig ⟨2022, 12, 31⟩ .nein .ja = none ∧
+    sonderurlaubZulaessig ⟨2027, 1, 1⟩ .ja .ja = some .nein ∧
+    sonderurlaubZulaessig ⟨2027, 1, 1⟩ .nein .offen = some .offen ∧
     karenzurlaubZulaessig ⟨2023, 7, 8⟩ .offen = some .offen ∧
     karenzurlaubZulaessig ⟨2023, 7, 7⟩ .nein = none ∧
-    spaetestesEnde ⟨2027, 3, 15⟩ 108 false = some ⟨2028, 3, 31⟩ ∧
-    spaetestesEnde ⟨2027, 3, 1⟩ 108 false = some ⟨2028, 2, 29⟩ ∧
-    spaetestesEnde ⟨2027, 3, 1⟩ 108 true = none ∧
-    spaetestesEnde ⟨2027, 3, 1⟩ 120 false = none ∧
+    spaetestesEnde ⟨2027, 3, 15⟩ 108 false = some (.bis ⟨2028, 3, 31⟩) ∧
+    spaetestesEnde ⟨2027, 3, 1⟩ 108 false = some (.bis ⟨2028, 2, 29⟩) ∧
+    spaetestesEnde ⟨2027, 3, 1⟩ 108 true = some .keine ∧
+    spaetestesEnde ⟨2027, 3, 1⟩ 120 false = some .erreicht ∧
     spaetestesEnde ⟨2023, 7, 7⟩ 0 false = none ∧
     vorrueckungHalbeTage ⟨2026, 7, 15⟩ 10 = none := by decide +kernel
 
@@ -335,11 +375,14 @@ theorem sbg_fruehkarenz_grenzen :
     fruehkarenz ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ ⟨2027, 3, 1⟩ 7 .ja false = some .nein ∧
     fruehkarenz ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ ⟨2027, 3, 1⟩ 7 .offen true = some .offen ∧
     fruehkarenz ⟨2026, 6, 1⟩ ⟨2026, 7, 27⟩ ⟨2026, 7, 15⟩ 7 .ja true = none ∧
-    fruehkarenzAnnahme ⟨2025, 4, 2⟩ ⟨2027, 4, 1⟩ ⟨2027, 4, 1⟩ 31 = some true ∧
-    fruehkarenzAnnahme ⟨2025, 4, 1⟩ ⟨2027, 4, 1⟩ ⟨2027, 4, 1⟩ 31 = some false ∧
-    fruehkarenzAnnahme ⟨2026, 1, 1⟩ ⟨2027, 4, 1⟩ ⟨2027, 4, 2⟩ 10 = some false ∧
-    fruehkarenzAnnahme ⟨2026, 1, 1⟩ ⟨2027, 4, 1⟩ ⟨2027, 4, 1⟩ 32 = some false ∧
-    fruehkarenzAnnahme ⟨2026, 1, 1⟩ ⟨2027, 4, 1⟩ ⟨2027, 4, 1⟩ 0 = some false := by decide +kernel
+    fruehkarenzAnnahme ⟨2025, 4, 2⟩ ⟨2027, 4, 1⟩ ⟨2027, 4, 1⟩ 31 true = some true ∧
+    fruehkarenzAnnahme ⟨2025, 4, 1⟩ ⟨2027, 4, 1⟩ ⟨2027, 4, 1⟩ 31 true = some false ∧
+    fruehkarenzAnnahme ⟨2026, 1, 1⟩ ⟨2027, 4, 1⟩ ⟨2027, 4, 2⟩ 10 true = some false ∧
+    fruehkarenzAnnahme ⟨2026, 1, 1⟩ ⟨2027, 4, 1⟩ ⟨2027, 4, 1⟩ 32 true = some false ∧
+    fruehkarenzAnnahme ⟨2026, 1, 1⟩ ⟨2027, 4, 1⟩ ⟨2027, 4, 1⟩ 0 true = some false ∧
+    fruehkarenzAnnahme ⟨2026, 1, 1⟩ ⟨2027, 4, 1⟩ ⟨2027, 4, 1⟩ 31 false = some false ∧
+    meldungAnnahme ⟨2027, 4, 19⟩ ⟨2027, 4, 19⟩ = some true ∧ meldungAnnahme ⟨2027, 4, 19⟩ ⟨2027, 4, 20⟩ = some false ∧
+    meldungAnnahme ⟨2026, 7, 15⟩ ⟨2026, 7, 1⟩ = none := by decide +kernel
 
 /-- Antritt Montag, 19. April 2027: eine Woche vorher ist Montag, der 12.; bei Antritt Montag, 22. März 2027, liegt der Stichtag
 (Montag, 15.) ebenso auf einem Werktag. -/
@@ -351,15 +394,19 @@ theorem sbg_meldung_grenze :
     meldungRechtzeitig Fristende.argKalender ⟨2026, 7, 15⟩ ⟨2026, 7, 1⟩ = none := by decide +kernel
 
 theorem sbg_pflege_grenzen :
-    grundTraegt ⟨2027, 1, 1⟩ .pflege true 70 .ja = some .ja ∧
-    grundTraegt ⟨2027, 1, 1⟩ .pflege false 7 .ja = some .nein ∧
-    grundTraegt ⟨2027, 1, 1⟩ .betreuungsausfall true 3 .offen = some .offen ∧
-    grundTraegt ⟨2027, 1, 1⟩ .betreuungsausfall false 3 .ja = some .nein ∧
-    grundTraegt ⟨2027, 1, 1⟩ .begleitung false 3 .ja = some .nein ∧
-    grundTraegt ⟨2026, 7, 15⟩ .pflege true 3 .ja = none ∧
-    zweiteWocheGrund true true false false 11 = .ja ∧ zweiteWocheGrund true true false false 13 = .nein ∧
-    zweiteWocheGrund true true false true 30 = .ja ∧ zweiteWocheGrund true false true false 7 = .ja ∧
-    zweiteWocheGrund true false false true 3 = .nein ∧ zweiteWocheGrund false true true true 3 = .nein ∧
+    grundTraegt ⟨2027, 1, 1⟩ .pflege true true 70 .ja = some .ja ∧
+    grundTraegt ⟨2027, 1, 1⟩ .pflege false false 7 .ja = some .nein ∧
+    grundTraegt ⟨2027, 1, 1⟩ .betreuungsausfall true true 3 .offen = some .offen ∧
+    grundTraegt ⟨2027, 1, 1⟩ .betreuungsausfall false false 3 .ja = some .nein ∧
+    grundTraegt ⟨2027, 1, 1⟩ .begleitung false false 3 .ja = some .nein ∧
+    grundTraegt ⟨2027, 1, 1⟩ .begleitung true false 3 .ja = some .nein ∧
+    grundTraegt ⟨2027, 1, 1⟩ .betreuungsausfall true false 3 .ja = some .nein ∧
+    grundTraegt ⟨2027, 1, 1⟩ .begleitung false true 3 .ja = some .ja ∧
+    grundTraegt ⟨2026, 7, 15⟩ .pflege true true 3 .ja = none ∧
+    zweiteWocheGrund true true false false 11 .ja = .ja ∧ zweiteWocheGrund true true false false 13 .ja = .nein ∧
+    zweiteWocheGrund true true false true 30 .ja = .ja ∧ zweiteWocheGrund true false true false 7 .ja = .ja ∧
+    zweiteWocheGrund true false false true 3 .ja = .nein ∧ zweiteWocheGrund false true true true 3 .ja = .nein ∧
+    zweiteWocheGrund true true false false 7 .nein = .nein ∧
     anspruchStunden ⟨2027, 1, 1⟩ 40 0 40 .nein = some .ja ∧
     anspruchStunden ⟨2027, 1, 1⟩ 40 40 40 .ja = some .ja ∧
     anspruchStunden ⟨2027, 1, 1⟩ 40 40 41 .ja = some .nein ∧
@@ -374,19 +421,26 @@ theorem sbg_hospiz_reha_kur :
     hospizDauerZulaessig ⟨2027, 1, 1⟩ true 3 13 = some false ∧
     hospizDauerZulaessig ⟨2027, 1, 1⟩ false 3 2 = some false ∧
     hospizDauerZulaessig ⟨2026, 7, 15⟩ false 1 1 = none ∧
-    rehaBegleitung ⟨2027, 1, 1⟩ 13 true 0 4 false .nein = some .ja ∧
-    rehaBegleitung ⟨2027, 1, 1⟩ 14 true 0 4 false .nein = some .nein ∧
-    rehaBegleitung ⟨2027, 1, 1⟩ 13 false 0 4 false .nein = some .nein ∧
-    rehaBegleitung ⟨2027, 1, 1⟩ 13 true 0 0 false .nein = some .nein ∧
-    rehaBegleitung ⟨2027, 1, 1⟩ 13 true 2 3 false .nein = some .nein ∧
-    rehaBegleitung ⟨2027, 1, 1⟩ 13 true 2 2 true .nein = some .nein ∧
-    rehaBegleitung ⟨2027, 1, 1⟩ 13 true 2 2 true .offen = some .offen ∧
-    rehaBegleitung ⟨2026, 7, 15⟩ 13 true 0 1 false .nein = none ∧
-    kurDienstbefreiung ⟨2027, 1, 1⟩ true true .nein = some .ja ∧
-    kurDienstbefreiung ⟨2027, 1, 1⟩ false true .nein = some .nein ∧
-    kurDienstbefreiung ⟨2027, 1, 1⟩ true false .nein = some .nein ∧
-    kurDienstbefreiung ⟨2027, 1, 1⟩ true true .ja = some .nein ∧
-    kurDienstbefreiung ⟨2026, 7, 15⟩ true true .nein = none := by decide +kernel
+    rehaBegleitung ⟨2027, 1, 1⟩ 13 true true .ja 0 4 false .nein = some .ja ∧
+    rehaBegleitung ⟨2027, 1, 1⟩ 14 true true .ja 0 4 false .nein = some .nein ∧
+    rehaBegleitung ⟨2027, 1, 1⟩ 13 true false .ja 0 4 false .nein = some .nein ∧
+    rehaBegleitung ⟨2027, 1, 1⟩ 13 true true .ja 0 0 false .nein = some .nein ∧
+    rehaBegleitung ⟨2027, 1, 1⟩ 13 true true .ja 2 3 false .nein = some .nein ∧
+    rehaBegleitung ⟨2027, 1, 1⟩ 13 true true .ja 2 2 true .nein = some .nein ∧
+    rehaBegleitung ⟨2027, 1, 1⟩ 13 true true .ja 2 2 true .offen = some .offen ∧
+    rehaBegleitung ⟨2027, 1, 1⟩ 13 false true .ja 0 1 false .nein = some .nein ∧
+    rehaBegleitung ⟨2027, 1, 1⟩ 13 true true .nein 0 1 false .nein = some .nein ∧
+    hospizAnlass ⟨2027, 1, 1⟩ false false = some false ∧ hospizAnlass ⟨2027, 1, 1⟩ true false = some true ∧
+    hospizAnlass ⟨2027, 1, 1⟩ false true = some true ∧ hospizAnlass ⟨2026, 7, 15⟩ true true = none ∧
+    pflegefreistellungNebenReha ⟨2027, 1, 1⟩ true = some false ∧ pflegefreistellungNebenReha ⟨2027, 1, 1⟩ false = some true ∧
+    pflegefreistellungNebenReha ⟨2026, 7, 15⟩ false = none ∧
+    rehaBegleitung ⟨2026, 7, 15⟩ 13 true true .ja 0 1 false .nein = none ∧
+    kurDienstbefreiung ⟨2027, 1, 1⟩ true true false .nein = some .ja ∧
+    kurDienstbefreiung ⟨2027, 1, 1⟩ false true false .nein = some .nein ∧
+    kurDienstbefreiung ⟨2027, 1, 1⟩ true false false .nein = some .nein ∧
+    kurDienstbefreiung ⟨2027, 1, 1⟩ true true false .ja = some .nein ∧
+    kurDienstbefreiung ⟨2027, 1, 1⟩ false false true .nein = some .ja ∧
+    kurDienstbefreiung ⟨2026, 7, 15⟩ true true false .nein = none := by decide +kernel
 
 theorem sbg_umrechnung_urlaub_reha :
     umgerechnet ⟨2027, 1, 1⟩ 40 20 15 = some 8 ∧ umgerechnet ⟨2027, 1, 1⟩ 0 20 15 = none ∧

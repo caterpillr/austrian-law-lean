@@ -33,9 +33,10 @@ theorem frage_stmk_spital_zehn :
 
 /-- **Frage:** Dieselbe Frage bei einer Salzburger Gemeinde: Ihr 10-jähriges Kind kommt ins Spital, die Begleitung ist ärztlich
 geboten. Haben Sie Anspruch auf Pflegefreistellung?
-**Antwort:** Ja. In Salzburg gilt die Begleitung bis zum vollendeten 14. Lebensjahr. -/
+**Antwort:** Ja, solange die eine Woche Pflegefreistellung im Kalenderjahr nicht verbraucht ist: Die Begleitung des eigenen Kindes
+gilt in Salzburg bis zum vollendeten 14. Lebensjahr. -/
 theorem frage_sbg_spital_zehn :
-    SbgGVBG.Freistellung.grundTraegt ⟨2027, 3, 1⟩ .begleitung true 10 .ja = some .ja := by decide +kernel
+    SbgGVBG.Freistellung.grundTraegt ⟨2027, 3, 1⟩ .begleitung true true 10 .ja = some .ja := by decide +kernel
 
 /-- **Frage:** Sie pflegen eine Angehörige mit Pflegegeld der Stufe 3 und arbeiten bei einer steirischen Gemeinde. Darf die
 Gemeinde eine Pflegeteilzeit wegen wichtiger dienstlicher Interessen ablehnen?
@@ -50,8 +51,8 @@ steirische Gemeinde sie mit dienstlichen Interessen ablehnen?
 theorem frage_stmk_pflegekarenz_anspruch :
     StmkGVBG.Teilzeit.pflegekarenz ⟨2027, 3, 1⟩ (.angehoeriger 3) true .ja = some .ja := by decide +kernel
 
-/-- **Frage:** Sie arbeiten bei einer Salzburger Gemeinde und verdienen nebenbei seit einer Woche mit einem kleinen Nebenjob
-Geld. Müssen Sie das melden?
+/-- **Frage:** Sie arbeiten bei einer Salzburger Gemeinde und haben seit einer Woche einen Nebenjob, mit dem Sie nennenswerte
+Einkünfte erzielen wollen. Müssen Sie das melden?
 **Antwort:** Ja. Jede erwerbsmäßige Nebenbeschäftigung ist unverzüglich zu melden, ohne Mindestdauer. -/
 theorem frage_sbg_nebenjob_meldung :
     SbgGVBG.Teilzeit.meldepflichtig ⟨2027, 3, 1⟩ true false = some true := by decide
@@ -59,7 +60,7 @@ theorem frage_sbg_nebenjob_meldung :
 /-- **Frage:** Sie arbeiten bei einer steirischen Gemeinde und haben einen erwerbsmäßigen Nebenjob, der voraussichtlich vier
 Wochen dauert. Müssen Sie ihn nach § 13 Abs 3 melden?
 **Antwort:** Nein. Die Meldepflicht setzt voraus, dass er vier Wochen überschreitet (28 Tage genau reichen nicht). Eine
-Genehmigung kann trotzdem nötig sein, wenn Sie eine herabgesetzte Arbeitszeit oder eine Karenz haben. -/
+Genehmigung kann trotzdem nötig sein, wenn Ihre Wochendienstzeit nach § 22a herabgesetzt ist oder Sie in Teilzeit nach dem St. MSchKG oder in Karenz nach § 31 sind. -/
 theorem frage_stmk_nebenjob_vier_wochen :
     StmkGVBG.Teilzeit.meldepflichtig ⟨2027, 3, 1⟩ ⟨true, 28, false, false⟩ = some false := by decide
 
@@ -80,6 +81,6 @@ theorem frage_stmk_verjaehrung :
 /-- **Frage:** Ihre steirische Gemeinde überweist das Gehalt am 15. Mai 2027, einem Samstag. Darf sie erst am Montag zahlen?
 **Antwort:** Nein. Ist der 15. kein Arbeitstag, ist am vorhergehenden Arbeitstag auszuzahlen, also am 14. Mai. -/
 theorem frage_stmk_gehaltstag :
-    StmkGVBG.Bezug.auszahlungMonat Fristende.argKalender 2027 5 = some (Datum.toTag ⟨2027, 5, 14⟩) := by decide +kernel
+    StmkGVBG.Bezug.auszahlungMonat Fristende.argKalender 2027 5 none = some (Datum.toTag ⟨2027, 5, 14⟩) := by decide +kernel
 
 end AustrianLawLean.Fragen.GemeindedienstZeitTeilzeit
