@@ -86,7 +86,8 @@ inductive Gruppe where
 
 /-- **§ 7 Abs 2**: Muss die Fläche im Eigentum des Straßenerhalters stehen? Nur bei Landes- und Gemeindestraßen, nicht bei deren Tunnels.
     `false` heißt: § 7 Abs 2 verlangt es nicht. Zum Eigentum an alten Gehsteigen siehe § 64 Abs 3 (dort bleibt fremdes Eigentum unberührt).
-    @key 20000752/p7/abs2 -/
+    @key 20000752/p7/abs2
+    @key 20000752/p64/abs3 -/
 def eigentumDesErhaltersNoetig (tag : Datum) (g : Gruppe) (tunnel altGehsteig : Bool) : Option Bool :=
   seit ab7 tag ((g == .landesstrasse || g == .gemeindestrasse) && !tunnel && !altGehsteig)
 
@@ -137,11 +138,11 @@ def istBau (tag : Datum) (m : Massnahme) : Option Bool := seit ab2014 tag (m != 
 def vorkehrungenPflicht (tag : Datum) (betroffen zumutbar : Wertung) : Option Wertung :=
   seit ab2014 tag (Wertung.und betroffen zumutbar)
 
-/-- **§ 38 Abs 6 Satz 2**: Ist angemessen zu entschädigen? Wenn die Vorkehrungen nicht getroffen werden und eine zweckmäßige
+/-- **§ 38 Abs 6 Satz 2**: Ist angemessen zu entschädigen? Wenn geeignete Vorkehrungen (Satz 1: „solche“) nicht getroffen werden und eine zweckmäßige
     Bewirtschaftung nicht mehr möglich ist (`unmoeglich`). Die Fristen rechnet `VbgStrG.Pflichten.bauEntschaedigungRechtzeitig`.
     @key 20000752/p38/abs6/satz2 -/
-def entschaedigungBau (tag : Datum) (vorkehrungenGetroffen : Bool) (unmoeglich : Wertung) : Option Wertung :=
-  seit ab2014 tag (if vorkehrungenGetroffen then .nein else unmoeglich)
+def entschaedigungBau (tag : Datum) (geeigneteVorkehrungenGetroffen : Bool) (unmoeglich : Wertung) : Option Wertung :=
+  seit ab2014 tag (if geeigneteVorkehrungenGetroffen then .nein else unmoeglich)
 
 /-! ## Einfriedungen (§ 44) -/
 
@@ -168,11 +169,14 @@ def entfernungskostenErsatz (tag : Datum) (berechtigtVerlangt entfernt : Bool) :
 
 /-! ## Anrainer (§ 46) -/
 
-/-- **§ 46 Abs 2 Satz 5**: Muss der Straßenerhalter den früheren Zustand wiederherstellen? Nach Materiallagerung (Abs 1 lit a), unabhängig
-    von einer Ertragseinbuße. Für die anderen Maßnahmen sagt der Satz nichts (`some none`).
+/-- **§ 46 Abs 2 Satz 5**: Muss der Straßenerhalter den früheren Zustand wiederherstellen? Nach Materiallagerung im Rahmen des Abs 1 lit a (höchstens
+    2 m, Ablagerung auf der Straße nicht möglich, vorübergehend), unabhängig von einer Ertragseinbuße. Sonst sagt der Satz nichts
+    (`some none`).
     @key 20000752/p46/abs2/satz5 -/
 def wiederherstellungNoetig (tag : Datum) (d : VbgStrG.Pflichten.Duldung) : Option (Option Bool) :=
-  seit ab46 tag (match d with | .material .. => some true | _ => none)
+  seit ab46 tag (match d with
+    | .material breite ungeeignet voruebergehend => if breite ≤ 200 && ungeeignet && voruebergehend then some true else none
+    | _ => none)
 
 /-- **§ 46 Abs 5**: Hat die Behörde die Beseitigung auf Kosten des Betroffenen anzuordnen? Bei einem durch vorschriftswidriges Verhalten
     nach Abs 3 oder 4 herbeigeführten Zustand und nur auf Antrag des Straßenerhalters. `false` heißt: Abs 5 verpflichtet nicht.
@@ -215,7 +219,8 @@ example : einfriedungAnspruchRechtzeitig beispielKalender true ⟨2024, 5, 6⟩ 
 example : entfernungskostenErsatz ⟨2026, 1, 1⟩ true true = some (some true) ∧ entfernungskostenErsatz ⟨2026, 1, 1⟩ true false = some none ∧
     entfernungskostenErsatz ⟨2026, 1, 1⟩ false true = some none := by decide
 example : wiederherstellungNoetig ⟨2026, 1, 1⟩ (.material 200 true true) = some (some true) ∧
-    wiederherstellungNoetig ⟨2026, 1, 1⟩ .schnee = some none ∧ wiederherstellungNoetig ⟨2014, 9, 9⟩ .schnee = none ∧
+    wiederherstellungNoetig ⟨2026, 1, 1⟩ .schnee = some none ∧
+    wiederherstellungNoetig ⟨2026, 1, 1⟩ (.material 201 true true) = some none ∧ wiederherstellungNoetig ⟨2014, 9, 9⟩ .schnee = none ∧
     beseitigungAnzuordnen ⟨2026, 1, 1⟩ true true = some true ∧ beseitigungAnzuordnen ⟨2026, 1, 1⟩ true false = some false ∧
     beseitigungAnzuordnen ⟨2026, 1, 1⟩ false true = some false := by decide
 example : entschaedigungBau ⟨2026, 3, 1⟩ false .ja = some .ja := (unzumutbar_aber_entschaedigt _ (by decide) .ja).2

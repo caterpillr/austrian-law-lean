@@ -18,7 +18,7 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.NOeStrG.Enteignung (beispielKalender)
 
 /-- **Frage:** Sie kaufen in Vorarlberg ein Haus, für dessen Zufahrt die Gemeinde dem Vorbesitzer die Gebrauchserlaubnis gegeben hat.
-Brauchen Sie eine neue?
+Brauchen Sie eine neue, wenn an der Zufahrt und ihrer Benützung nichts Wesentliches geändert wird?
 **Antwort:** Nein, im Modell nicht: Die Gebrauchserlaubnis hat dingliche Wirkung und gilt (als Lesart) auch für Sie, solange sie
 aufrecht ist. -/
 theorem frage_vbg_zufahrt_kauf :
@@ -41,7 +41,7 @@ theorem frage_vbg_zaun_frist :
 /-- **Frage:** Sie werden am 2. 3. 2026 schriftlich verständigt, dass ein zerstörter Wanderweg in Vorarlberg am 11. 5. 2026 über Ihr
 Grundstück verlegt werden soll. Ist Ihre schriftliche Weigerung am 20. 4. 2026 noch rechtzeitig?
 **Antwort:** Offen. Sechs Wochen ab der Verständigung sind vorbei, die Verlegung steht aber noch bevor; der Text sagt nicht, welches
-Ende „dieser Frist“ gemeint ist. Verweigern Sie besser innerhalb der ersten sechs Wochen. -/
+Ende „dieser Frist“ gemeint ist. Sicher gewesen wäre eine Verweigerung bis zum 13. 4. 2026. -/
 theorem frage_vbg_wanderweg :
     AustrianLawLean.VbgStrG.Zustimmung.verweigerungRechtzeitig beispielKalender ⟨2026, 3, 2⟩ ⟨2026, 5, 11⟩ ⟨2026, 4, 20⟩ =
       some .offen := by decide +kernel
@@ -51,8 +51,8 @@ theorem frage_vbg_wanderweg :
 theorem frage_vbg_beschraenkung :
     AustrianLawLean.VbgStrG.Zustimmung.beschraenkungVerfuegbar ⟨2026, 6, 1⟩ 34 .wirtschaft .ja = some .ja := by decide
 
-/-- **Frage:** Ein Grundstück steht in Kärnten im Grundbuch als öffentliches Gut, wird aber nur vom Nachbarn befahren. Ist es eine
-öffentliche Straße?
+/-- **Frage:** Ein Grundstück steht in Kärnten im Grundbuch als öffentliches Gut, wurde nie durch Erklärung zur Straße gemacht und dient
+nicht dem allgemeinen öffentlichen Verkehr. Ist es eine öffentliche Straße?
 **Antwort:** Nein. Ohne allgemeinen öffentlichen Verkehr macht die Eintragung keine öffentliche Straße. -/
 theorem frage_ktn_oeffentliches_gut :
     AustrianLawLean.KtnStrG.Rechte.oeffentlichesGutIstStrasse ⟨2026, 6, 1⟩ false = some .nein := by decide

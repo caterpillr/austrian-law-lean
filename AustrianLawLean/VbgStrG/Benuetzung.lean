@@ -65,13 +65,11 @@ Zuordnung der übrigen Stellen:
 * @nicht-modelliert 20000752/p7/abs5: Rechtsfolge ohne eigene Voraussetzung
 * @nicht-modelliert 20000752/p39/abs1: Erhaltungsmaßstab (Wertung)
 * @nicht-modelliert 20000752/p39/abs2: Verordnungsermächtigung
-* @nicht-modelliert 20000752/p64/abs2: Übergangsbestimmung zu älteren Verfahren, Verordnungen oder Eigentum
-* @nicht-modelliert 20000752/p64/abs3: Übergangsbestimmung zu älteren Verfahren, Verordnungen oder Eigentum
-* @nicht-modelliert 20000752/p64/abs4: Übergangsbestimmung zu älteren Verfahren, Verordnungen oder Eigentum
-* @nicht-modelliert 20000752/p64/abs5: Übergangsbestimmung zu älteren Verfahren, Verordnungen oder Eigentum
-* @nicht-modelliert 20000752/p64/abs6: Übergangsbestimmung zu älteren Verfahren, Verordnungen oder Eigentum
+* @nicht-modelliert 20000752/p64/abs4: betrifft nur vor 2013 eingeleitete UVP- und Naturschutzverfahren
+* @nicht-modelliert 20000752/p64/abs5: Anpassungsfrist für alte Verordnungen, 2015 abgelaufen
+* @nicht-modelliert 20000752/p64/abs6: Anpassungsfrist für alte Verordnungen, 2013 abgelaufen
 * @nicht-modelliert 20000752/p64/abs7: alte Ausnahmen nach dem Bundesstraßengesetz (siehe `VbgStrG.Bauabstand`)
-* @nicht-modelliert 20000752/p64/abs8: Übergangsbestimmung zu älteren Verfahren, Verordnungen oder Eigentum
+* @nicht-modelliert 20000752/p64/abs8: betrifft nur vor 2013 eingeleitete Verfahren
 -/
 
 -- Modultabelle: §§ 4 bis 7, 39, 64 Vorarlberger Straßengesetz (Gemeingebrauch und Beschränkung, Sondergebrauch, Zufahrten, Gefahren- und Räumpflicht) | `alte_zustimmung_genuegt`, `fussweg_keine_gefahrenpflicht`
@@ -147,7 +145,8 @@ inductive Sonder where
     begründet werden könnte (§ 63 Abs 6).
     @key 20000752/p5/abs1
     @key 20000752/p5/abs5
-    @key 20000752/p64/abs1 -/
+    @key 20000752/p64/abs1
+    @key 20000752/p64/abs2 -/
 def sondergebrauch (tag : Datum) (uebersGemeingebrauch koerperschaft zustimmung altZustimmung : Bool) : Option Sonder :=
   seit ab2013 tag (
     if !uebersGemeingebrauch || koerperschaft then .keineZustimmungNoetig
