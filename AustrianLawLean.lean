@@ -5591,6 +5591,7 @@ import AustrianLawLean.WaffG.AnzahlStufen
 import AustrianLawLean.WaffG.AusnahmenVomWaffengesetz
 import AustrianLawLean.WaffG.BesitzUndFuehren
 import AustrianLawLean.WaffG.Besitzverbot
+import AustrianLawLean.WaffG.DiagrammWaffe
 import AustrianLawLean.WaffG.Dokumente
 import AustrianLawLean.WaffG.Drittstaatsangehoerige
 import AustrianLawLean.WaffG.DurchsuchungUndVerfall

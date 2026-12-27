@@ -276,6 +276,7 @@ DIAGRAMM_SEITEN = [
     ("site/fingerabdruecke-diagramm.md", "diagramme/fingerabdruecke.html"),
     ("site/polizei-beschwerde-diagramm.md", "diagramme/polizei-beschwerde.html"),
     ("site/polizei-schuss-diagramm.md", "diagramme/polizei-schuss.html"),
+    ("site/waffe-diagramm.md", "diagramme/waffe.html"),
 ]
 # Unterseiten unter „Verwandte Projekte“ (je Projekt oder Gruppe eine Seite): (Quelle, Ausgabe). Navigation „Verwandte Projekte“.
 VERWANDTE_SEITEN = [
