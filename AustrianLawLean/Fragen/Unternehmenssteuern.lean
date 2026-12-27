@@ -1,3 +1,4 @@
+import AustrianLawLean.FLAG.BeitragsAusnahmen
 import AustrianLawLean.KStG.Koerperschaftsteuer
 import AustrianLawLean.KStG.Vergleich
 import AustrianLawLean.EStG.Kapitalertraege
@@ -131,5 +132,13 @@ theorem frage_gf_lohnnebenkosten :
     FLAG.Dienstgeberbeitrag.istDienstnehmer (.beteiligt 5000) = true ∧
     beitrag 2026 400000 false = 14800 ∧ beitrag 2028 400000 false = 10800 := by
   decide
+
+/-- **Frage:** Unsere Firma hat zwei Angestellte mit je 1 000 € im Monat. Wird die Beitragsgrundlage beim Dienstgeberbeitrag um
+    1 095 € verringert?
+    **Antwort:** Nein. Die Freigrenze von 1 460 € misst die Summe aller Arbeitslöhne des Monats (§ 41 Abs 3 und 4 FLAG); 2 000 €
+    liegen darüber. Der Beitrag 2026 ist 74 €. -/
+theorem frage_zwei_angestellte :
+    FLAG.BeitragsAusnahmen.beitragCent 2026
+      [⟨[(.lohn, 100000)], false, false, true⟩, ⟨[(.lohn, 100000)], false, false, true⟩] .nein = some 7400 := by decide
 
 end AustrianLawLean.Fragen.Unternehmenssteuern
