@@ -27,8 +27,10 @@ Bestimmungen (Dokumentnummern `LTI…`):
 ## Geltungsbeginn
 
 Die modellierten Fassungen stützen sich auf die Voranschlags- und Rechnungsabschlussverordnung 2015; für Finanzjahre vor
-2020 antwortet das Modell mit `none` (ab wann LGBl. zur Anpassung an die VRV 2015 für einzelne Jahre gilt, wurde nicht
-geprüft). § 94 Abs 2 (Vereinigung) gilt seit dem 20. November 2021 (`LTI40046612`, davor `LTI40042535` ohne diesen Absatz).
+2020 antwortet das Modell mit `none`: Nach Art. II Abs 3 des Gesetzes LGBl. Nr. 82/2019 gelten die an die VRV 2015
+angepassten Haushaltsregeln ab dem Finanzjahr 2020. Wo eine Grenze an den Erträgen hängt (§ 84 Abs 3, § 95 Abs 4), sind in den
+Finanzjahren 2020 und 2021 nach Art. II Abs 4 statt der Erträge die Einnahmen nach Abschnitt 92 der VRV 1997 im
+Rechnungsabschluss des zweitvorangegangenen Jahres einzusetzen; die Eingabe `ertraege` steht dann für sie. § 94 Abs 2 (Vereinigung) gilt seit dem 20. November 2021 (`LTI40046612`, davor `LTI40042535` ohne diesen Absatz).
 § 96 Abs 4 (Verfügungs- und Repräsentationsmittel) ist seit dem 14. November 2026 neu (`LTI40056182`, davor `LTI40050185`
 ohne Abs 4); für frühere Tage `none`. Sonderregelungen zu Fristen in der COVID-19-Pandemie wurden nicht geprüft: Für die
 Finanzjahre bis 2021 ergibt ein verspäteter Tag `offen`, nicht `nein`. Funktionen ohne Finanzjahr und ohne Datum
@@ -98,7 +100,7 @@ example : darlehenVoraussetzungen 2027 .ja .ja .ja = some .ja ∧ darlehenVoraus
     darlehenHoechstbetrag 500 200 = 300 ∧ darlehenHoechstbetrag 500 700 = 0 := by decide
 
 /-- § 84 Abs 3: Kassenstärker. `summe` alle zusammen, `ertraege` die Erträge nach Abschnitt 92 im Rechnungsabschluss des
-zweitvorangegangenen Jahres; `begruendeterAusnahmefall` wertend. Geprüft wird nur die Höhe. Bis zu einem Zehntel ist die Höhe zulässig; darüber ohne
+zweitvorangegangenen Jahres (2020 und 2021: die Einnahmen, siehe Geltungsbeginn); `begruendeterAusnahmefall` wertend. Geprüft wird nur die Höhe. Bis zu einem Zehntel ist die Höhe zulässig; darüber ohne
 Ausnahmefall nicht, mit ihm sagt der Satz nur, dass es nicht ausgeschlossen ist. -/
 def kassenstaerkerHoehe (finanzjahr summe ertraege : Nat) (begruendeterAusnahmefall : Wertung) : Option Wertung :=
   if finanzjahr < 2020 then none

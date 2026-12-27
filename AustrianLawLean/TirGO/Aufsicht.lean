@@ -24,10 +24,12 @@ Bestimmungen (Dokumentnummern `LTI…`):
 
 ## Geltungsbeginn
 
-Die Fassungen stützen sich auf die VRV 2015; für Beschlüsse vor dem 1. Jänner 2020 antwortet das Modell mit `none`. Die
+Die Fassungen stützen sich auf die VRV 2015; für Beschlüsse vor dem 1. Jänner 2020 antwortet das Modell mit `none`. In den
+Finanzjahren 2020 und 2021 sind für die Zehntelgrenze bei gewährten Darlehen statt der Erträge die Einnahmen nach Abschnitt 92
+der VRV 1997 einzusetzen (Art. II Abs 4 des Gesetzes LGBl. Nr. 82/2019); die Eingabe `ertraege` steht dann für sie. Die
 Baurechtsverträge und damit verbundenen Mietverträge stehen erst seit dem 14. November 2026 in § 123 Abs 1 lit a
 (`LTI40056185`, davor `LTI40042548`); für frühere Beschlüsse gibt § 123 dafür keinen Genehmigungsvorbehalt. Maßgeblich ist im
-Modell der Tag des Beschlusses (Lesart: eine Übergangsregel wurde nicht gefunden). Funktionen ohne Datum
+Modell der Tag des Beschlusses (Lesart: Art. II des Gesetzes LGBl. Nr. 92/2026 enthält dazu keine Übergangsregel). Funktionen ohne Datum
 (`darfImAusschuss`, `zuErteilen`, `wirksam`, `aufzuloesen`) bilden nur den Wortlaut der heutigen Fassung ab.
 
 ## Rechtsprechung
@@ -139,7 +141,7 @@ def pflicht (b : Beschluss) (stichtag : Datum) : Option Pflicht :=
        | .offen => .offen
      | .unternehmenAuflassung | .anteilVeraeusserung => .anzeige)
 
-/-- Ein Darlehen über einem Zehntel der Erträge ist genehmigungspflichtig, eines darunter nicht. -/
+/-- Ein Darlehen über einem Zehntel der Erträge ist genehmigungspflichtig, eines bis zu einem Zehntel nicht. -/
 theorem darlehenGewaehrung_genau (betrag ertraege : Nat) (t : Datum) (ht : Datum.le beginn t = true) :
     pflicht (.darlehenGewaehrung betrag ertraege) t = some .genehmigung ↔ ertraege < betrag * 10 := by
   by_cases h : betrag * 10 ≤ ertraege

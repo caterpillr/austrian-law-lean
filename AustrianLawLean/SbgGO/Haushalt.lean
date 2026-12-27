@@ -51,7 +51,7 @@ Entscheidungstexte wurden nicht durchsucht.
 * **Einsichtswoche (§ 57 Abs 1).** Beschluss vor dem siebten Tag nach der Kundmachung: nein; nach dem Ende der Woche, an
   freien Tagen nach dem verschobenen Ende: ja; dazwischen offen (zählt der Tag der Kundmachung mit?).
 * **Fristen an freien Tagen** wie in `GemeindeOrdnung/Sitzungsfristen.lean`.
-* **Vorlage des Voranschlages (§ 55 Abs 6).** Ob der Monat „nach Beginn des Finanzjahres“ am 31. Jänner oder am 1. Februar
+* **Vorlage des Voranschlages (§ 55 Abs 6).** Ob der Monat „nach Beginn des neuen Finanzjahres“ am 31. Jänner oder am 1. Februar
   endet, sagt der Text nicht: Der 1. Februar ist `offen`.
 * **Ausgabe im Provisorium.** Eine Mittelverwendung, die nicht „erforderlich“ ist, ist von § 58 Z 1 nicht gedeckt.
 
