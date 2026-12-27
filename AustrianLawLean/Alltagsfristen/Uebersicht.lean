@@ -57,15 +57,22 @@ import AustrianLawLean.UStG.Veranlagung
 import AustrianLawLean.BMSVG.Abfertigung
 import AustrianLawLean.BMSVG.KassenAuswahl9
 import AustrianLawLean.BMSVG.AuszahlungFaellig15
+import AustrianLawLean.BMSVG.Selbstaendigenvorsorge49
+import AustrianLawLean.BMSVG.SelbstaendigenAuszahlung55
 import AustrianLawLean.SchUG.AbschliessendePruefung
+import AustrianLawLean.SchUG.Entscheidungsfristen
 import AustrianLawLean.SchUG.Externistenpruefung
 import AustrianLawLean.SchUG.Fernbleiben
 import AustrianLawLean.SchUG.Gegenstaende
+import AustrianLawLean.SchUG.Handlungsfaehigkeit
+import AustrianLawLean.SchUG.Schulpartner
+import AustrianLawLean.SchUG.Suspendierung
 import AustrianLawLean.SchUG.Schulveranstaltungen
 import AustrianLawLean.SchUG.Widerspruch
 import AustrianLawLean.TNRSG.Jugendliche
 import AustrianLawLean.SchUG.Jahresbeurteilung
 import AustrianLawLean.SchUG.Leistungsniveaus
+import AustrianLawLean.SchUG.Nostrifikation
 import AustrianLawLean.SchUG.Noten
 import AustrianLawLean.SchUG.Schulwechsel
 import AustrianLawLean.SchUG.Wiederholungspruefung
@@ -82,6 +89,8 @@ import AustrianLawLean.FLAG.Schulfahrtbeihilfe
 import AustrianLawLean.FLAG.Familienbeihilfe
 import AustrianLawLean.FLAG.Rueckforderung
 import AustrianLawLean.BglGVG.Verfahren
+import AustrianLawLean.NRWO.Waehlerverzeichnis
+import AustrianLawLean.NRWO.Wahlkarte
 import AustrianLawLean.KGVG.Verfahren
 import AustrianLawLean.NoeGVG.Verfahren
 import AustrianLawLean.OoeGVG.Verfahren
@@ -143,7 +152,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `dauer_passt_spital_tirol`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -172,6 +181,7 @@ inductive Zeile
   | steuerNachzahlung
   | finanzAufhebung
   | schulwiderspruch
+  | schulbeschwerde
   | nachschulung
   | zweitePhaseB
   | zweitePhaseMotorrad
@@ -190,6 +200,9 @@ inductive Zeile
   | lenkberechtigungLkw
   | heeresFuehrerschein
   | spitalRueckstandTirol
+  | waehlerverzeichnisBerichtigung
+  | waehlerverzeichnisBeschwerde
+  | wahlkarteAntrag
   | zahlungsbefehl
   | klagebeantwortung
   | versaeumungWiderspruch
@@ -236,6 +249,10 @@ inductive Zeile
   | bvKasseBeitritt
   | bvKasseAufforderung
   | abfertigungTod
+  | selbstKasseWaehlen
+  | selbstBeitragWeiter
+  | selbstFreiwillig
+  | selbstErklaerung
   | pflichtteil
   | scheidungVerschulden
   | anfechtungIrrtum
@@ -317,11 +334,15 @@ def dauer : Zeile → Dauer
   | .jahresabschlussEinreichen => .monate 9
   | .geldstrafeZahlen => .wochen 2
   | .spitalRueckstandTirol => .wochen 2
+  | .waehlerverzeichnisBerichtigung => .tage 30
+  | .waehlerverzeichnisBeschwerde => .tage 2
+  | .wahlkarteAntrag => .tage 4
   | .lenkerauskunft => .wochen 2
   | .abschleppen => .monate 6
   | .steuerNachzahlung => .monate 1
   | .finanzAufhebung => .jahre 1
   | .schulwiderspruch => .tage 5
+  | .schulbeschwerde => .tage 5
   | .nachschulung => .monate 4
   | .zweitePhaseB => .monate 12
   | .zweitePhaseMotorrad => .monate 14
@@ -359,6 +380,10 @@ def dauer : Zeile → Dauer
   | .bvKasseBeitritt => .monate 6
   | .bvKasseAufforderung => .monate 3
   | .abfertigungTod => .monate 3
+  | .selbstKasseWaehlen => .monate 6
+  | .selbstBeitragWeiter => .monate 1
+  | .selbstFreiwillig => .jahre 1
+  | .selbstErklaerung => .monate 6
   | .aufteilung => .jahre 1
   | .betretungsverbot => .wochen 2
   | .beihilfeRueckwirkend => .jahre 5
@@ -448,6 +473,10 @@ inductive Beginn
   | erteilung
   | aufforderungPraemie
   | zusendungSchreibenKasse
+  | beginnPflichtversicherung
+  | verstaendigungBeitragsende
+  | erstmaligerBeginn
+  | verfuegbarkeitSelbstaendige
   | mahnung
   | ablehnung
   | faelligkeit
@@ -463,6 +492,9 @@ inductive Beginn
   | todAnwartschaft
   | antragsmonat
   | bekanntwerden
+  | stichtag
+  /-- Rückwärts vom Wahltag gerechnet. -/
+  | rueckwaertsWahltag
   deriving DecidableEq, Repr
 
 def beginn : Zeile → Beginn
@@ -505,6 +537,7 @@ def beginn : Zeile → Beginn
   | .steuerNachzahlung => .bekanntgabe
   | .finanzAufhebung => .bekanntgabe
   | .schulwiderspruch => .zustellungOderVerkuendung
+  | .schulbeschwerde => .zustellung
   | .nachschulung => .anordnungNachschulung
   | .zweitePhaseB | .zweitePhaseMotorrad => .erteilung
   | .stufenAnordnung => .anordnungStufen
@@ -522,6 +555,9 @@ def beginn : Zeile → Beginn
   | .lenkberechtigungLkw => .behoerdlicheEntscheidung
   | .heeresFuehrerschein => .ausscheiden
   | .spitalRueckstandTirol => .zustellung
+  | .waehlerverzeichnisBerichtigung => .stichtag
+  | .waehlerverzeichnisBeschwerde => .zustellung
+  | .wahlkarteAntrag => .rueckwaertsWahltag
   | .versaeumungWiderspruch => .zustellung
   | .exekutionEinspruch => .zustellung
   | .exekutionRekurs => .zustellung
@@ -544,6 +580,10 @@ def beginn : Zeile → Beginn
   | .bvKasseBeitritt => .beginnErstesArbeitsverhaeltnis
   | .bvKasseAufforderung => .zusendungSchreibenKasse
   | .abfertigungTod => .todAnwartschaft
+  | .selbstKasseWaehlen => .beginnPflichtversicherung
+  | .selbstBeitragWeiter => .verstaendigungBeitragsende
+  | .selbstFreiwillig => .erstmaligerBeginn
+  | .selbstErklaerung => .verfuegbarkeitSelbstaendige
   | .beihilfeRueckwirkend => .antragsmonat
   | .beihilfeMelden => .bekanntwerden
 
@@ -579,11 +619,12 @@ def frei : Zeile → Frei
   | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt => .offen
   | .geldstrafeZahlen | .steuerNachzahlung | .finanzAufhebung => .auchHeiligabend
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
+  | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod | .selbstKasseWaehlen | .selbstBeitragWeiter | .selbstFreiwillig | .selbstErklaerung => .ohneHeiligabend
   | .betretungsverbot | .beihilfeRueckwirkend | .vorlaeufigerFuehrerschein | .verlustBestaetigung | .weiterfahrenBefristung | .gutachtenAlter | .auslandsFuehrerschein | .auslandsFuehrerscheinEinreise | .auslandsFuehrerscheinLkw | .fuehrerscheinAblauf | .lenkberechtigungLkw => .keine
-  | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod => .ohneHeiligabend
+  | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag => .keine
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .heeresFuehrerschein | .spitalRueckstandTirol | .vbgBauschaden => .offen
+  | .lenkerauskunft | .abschleppen | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .heeresFuehrerschein | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -630,11 +671,18 @@ theorem wirkt_einreise :
   decide +kernel
 
 /-- Führerschein: Die Bestätigung der Verlustanzeige (Abhandenkommen ab dem 1. September 2026) trägt das Fahren bis zum letzten Tag der Frist der
-    Tabelle, am Tag danach nicht mehr. -/
+    Tabelle, am Tag danach nicht mehr. Ob die Bestätigung im Ausland genügt, sagt § 14 Abs 3 nicht. -/
 theorem wirkt_verlustbestaetigung (v : Datum) (h : Datum.lt v ⟨2026, 9, 1⟩ = false) :
     (dauer .verlustBestaetigung).ab v = Datum.plusTage v 56 ∧
     FSG.Meldungen.bestaetigungGiltAm v 56 false = .ja ∧ FSG.Meldungen.bestaetigungGiltAm v 57 false = .nein := by
-  refine ⟨rfl, ?_, ?_⟩ <;> simp [FSG.Meldungen.bestaetigungGiltAm, FSG.Meldungen.bestaetigungGilt, h]
+  have hj : 2026 ≤ v.jahr := by
+    simp [Datum.lt] at h
+    omega
+  have h' : Datum.lt v ⟨2021, 1, 1⟩ = false := by
+    have a : ¬ v.jahr < 2021 := by omega
+    have b : v.jahr ≠ 2021 := by omega
+    simp [Datum.lt, a, b]
+  refine ⟨rfl, ?_, ?_⟩ <;> simp [FSG.Meldungen.bestaetigungGiltAm, FSG.Stichtag.seit, h, h']
 
 /-- Feststellungsbescheid: Am letzten Tag der zwei Wochen ist der Antrag rechtzeitig. -/
 theorem feststellung_zwei_wochen :
@@ -888,6 +936,29 @@ theorem wirkt_abfertigung :
     BMSVG.AuszahlungFaellig15.anspruchRechtzeitig argKalender ⟨2027, 1, 12⟩ ((dauer .abfertigungTod).ab ⟨2027, 1, 12⟩) true = .ja ∧
     BMSVG.AuszahlungFaellig15.anspruchRechtzeitig argKalender ⟨2027, 1, 12⟩
       (Datum.ofTag (((dauer .abfertigungTod).ab ⟨2027, 1, 12⟩).toTag + 1)) true = .nein := by
+  decide +kernel
+
+/-- Selbständigenvorsorge: Kassenwahl, Weiterzahlen neben der Pension, freiwilliger Beitritt und die Erklärung
+    nach Ruhen oder Ende rechnen mit der Dauer der Tabelle; der Tag danach ist zu spät. -/
+theorem wirkt_selbstaendigenvorsorge :
+    BMSVG.Selbstaendigenvorsorge49.zuweisungNoetig argKalender .selbstWaehlen ⟨2027, 1, 12⟩
+      ((dauer .selbstKasseWaehlen).ab ⟨2027, 1, 12⟩) none = .nein ∧
+    BMSVG.Selbstaendigenvorsorge49.zuweisungNoetig argKalender .selbstWaehlen ⟨2027, 1, 12⟩
+      (Datum.ofTag (((dauer .selbstKasseWaehlen).ab ⟨2027, 1, 12⟩).toTag + 1)) none = .ja ∧
+    BMSVG.Selbstaendigenvorsorge49.weiterzahlenRechtzeitig argKalender ⟨2027, 1, 11⟩
+      ((dauer .selbstBeitragWeiter).ab ⟨2027, 1, 11⟩) true = .ja ∧
+    BMSVG.Selbstaendigenvorsorge49.weiterzahlenRechtzeitig argKalender ⟨2027, 1, 11⟩
+      (Datum.ofTag (((dauer .selbstBeitragWeiter).ab ⟨2027, 1, 11⟩).toTag + 1)) true = .nein ∧
+    BMSVG.Selbstaendigenvorsorge49.beitrittMoeglich argKalender .freiberuflerFsvg ⟨2027, 1, 11⟩
+      ((dauer .selbstFreiwillig).ab ⟨2027, 1, 11⟩) = .ja ∧
+    BMSVG.Selbstaendigenvorsorge49.beitrittMoeglich argKalender .freiberuflerFsvg ⟨2027, 1, 11⟩
+      (Datum.ofTag (((dauer .selbstFreiwillig).ab ⟨2027, 1, 11⟩).toTag + 1)) = .nein ∧
+    BMSVG.SelbstaendigenAuszahlung55.weiterveranlagt argKalender .ruhenOderEnde ⟨2027, 1, 12⟩
+      ((dauer .selbstErklaerung).ab ⟨2027, 1, 12⟩) none = .offen ∧
+    BMSVG.SelbstaendigenAuszahlung55.weiterveranlagt argKalender .ruhenOderEnde ⟨2027, 1, 12⟩
+      (Datum.ofTag (((dauer .selbstErklaerung).ab ⟨2027, 1, 12⟩).toTag + 1)) none = .ja ∧
+    BMSVG.SelbstaendigenAuszahlung55.weiterveranlagt argKalender .ruhenOderEnde ⟨2027, 1, 12⟩ ⟨2027, 12, 1⟩
+      (some ((dauer .selbstErklaerung).ab ⟨2027, 1, 12⟩, .auszahlung)) = .nein := by
   decide +kernel
 
 /-- Die neuen Zeilen, Beginn am Montag, 11. Jänner 2027: Die Frist endet genau nach Zahl und Einheit der Tabelle. -/
@@ -1191,6 +1262,21 @@ theorem dauer_passt_spital_tirol :
     TirKAG.Gebuehren.einspruchRechtzeitig .oeffentlich ⟨2027, 1, 11⟩ ⟨2027, 1, 26⟩ Grundlagen.Fristende.kalender2026 = .nein ∧
     (frei .spitalRueckstandTirol).nachHeiligabend = none := by decide +kernel
 
+/-- Nationalratswahl 2024 (Stichtag 9. Juli): Berichtigung bis zum 30. Tag danach, Beschwerde zwei Tage ab Zustellung,
+    Wahlkarte schriftlich bis zum vierten Tag vor dem Wahltag; kein freier Tag verschiebt das Ende. -/
+theorem dauer_passt_wahl (t : Nat) :
+    (NRWO.Waehlerverzeichnis.einsichtszeitraum (tagNr 2024 7 9) true true).map (·.ende) =
+      some (tagNr 2024 7 9 + (dauer .waehlerverzeichnisBerichtigung).zahl) ∧
+    NRWO.Waehlerverzeichnis.beschwerdeZulaessig true true t (t + (dauer .waehlerverzeichnisBeschwerde).zahl) = true ∧
+    NRWO.Waehlerverzeichnis.beschwerdeZulaessig true true t (t + (dauer .waehlerverzeichnisBeschwerde).zahl + 1) = false ∧
+    NRWO.Wahlkarte.antragRechtzeitig NRWO.Wahlkarte.beispielWahltag 0 .schriftlich
+      ⟨NRWO.Wahlkarte.beispielWahltag - (dauer .wahlkarteAntrag).zahl, 1439⟩ false false = some true ∧
+    NRWO.Wahlkarte.antragRechtzeitig NRWO.Wahlkarte.beispielWahltag 0 .schriftlich
+      ⟨NRWO.Wahlkarte.beispielWahltag - (dauer .wahlkarteAntrag).zahl + 1, 0⟩ false false = some false ∧
+    (frei .waehlerverzeichnisBeschwerde).nachHeiligabend = none := by
+  refine ⟨by decide, ?_, ?_, by decide, by decide, rfl⟩ <;>
+    simp [NRWO.Waehlerverzeichnis.beschwerdeZulaessig, dauer, Dauer.zahl, EuWO.Waehlerverzeichnis.innerhalb]
+
 /-- Versicherung: Rücktritt 14 Tage (§ 5c Abs 1), Erstprämie 14 Tage (§ 38), Folgeprämie zwei Wochen (§ 39), Klage ein Jahr (§ 12 Abs 3,
     nur bis 31. Mai 2027), Verjährung drei Jahre (§ 12 Abs 1). -/
 theorem dauer_passt_versicherung :
@@ -1246,6 +1332,15 @@ theorem dauer_passt_schulwiderspruch :
     SchUG.Widerspruch.fristende ⟨2027, 1, 13⟩ = .am ((dauer .schulwiderspruch).ab ⟨2027, 1, 13⟩).toTag ∧
     SchUG.Widerspruch.fristende ⟨2027, 1, 11⟩ = .am (tagNr 2027 1 18) ∧
     some (SchUG.Widerspruch.fristende ⟨2026, 12, 19⟩) = (frei .schulwiderspruch).nachHeiligabend.map .am := by decide +kernel
+
+/-- Beschwerde beim Gericht nach einer nicht bestandenen Wiederholungsprüfung (§ 73 Abs 5 SchUG): fünf Tage, von Mittwoch, 13., bis Montag, 18. Jänner 2027. Ob nach
+    dem 24. Dezember noch Zeit ist, ist offen. In den anderen Fällen des Nichtaufsteigens, bei nicht geschaffter letzter Klasse (nicht Matura) und nach häuslichem Unterricht sind es zwei Wochen, sonst vier. -/
+theorem dauer_passt_schulbeschwerde :
+    SchUG.Entscheidungsfristen.beschwerdeBis (.schule .nichtAufsteigenNachWH) ⟨2027, 1, 13⟩ = some (.am ((dauer .schulbeschwerde).ab ⟨2027, 1, 13⟩).toTag) ∧
+    SchUG.Entscheidungsfristen.beschwerdeBis (.schule .nichtAufsteigenNachWH) ⟨2026, 12, 19⟩ = some (.offen (tagNr 2026 12 24) (tagNr 2026 12 28)) ∧
+    frei .schulbeschwerde = .offen ∧ SchUG.Entscheidungsfristen.beschwerdefrist (.schule .nichtAufsteigenKonferenz) = .wochen 2 ∧
+    SchUG.Entscheidungsfristen.beschwerdefrist .haeuslicherUnterricht = .wochen 2 ∧ SchUG.Entscheidungsfristen.beschwerdefrist (.schule .abschlusspruefungNichtBestanden) = .wochen 4 := by
+  decide +kernel
 
 /-- Endet die Antragsfrist rechnerisch am 24. Dezember 2026, ist der 28. in allen vier Ländern offen. -/
 theorem frei_passt_grundverkehr :
@@ -1496,6 +1591,29 @@ theorem fernbleiben_hinweis :
     SchUG.Fernbleiben.abgemeldetAm ⟨2027, 3, 1⟩ true true false { zusammenhaengend := 6 } = false ∧
     SchUG.Fernbleiben.abgemeldetAm ⟨2027, 9, 1⟩ false true false { zusammenhaengend := 6, mitteilungBinnenWoche := true } = true ∧
     [(⟨2027, 8, 31⟩ : Grundlagen.Datum), ⟨2027, 9, 1⟩].map (SchUG.Fernbleiben.abgemeldetAm · false false true { zusammenhaengend := 6 }) = [false, true] := by
+  decide +kernel
+
+/-- **Satz:** Die Hinweise zu Suspendierung und Klassenforum: vier Wochen, mit Antrag auf Ausschluss höchstens sechs; Begleitung bei vier Tagen, offen bei weniger als vier
+    Schultagen, Mitteilung bis zum vierten Schultag; Vorstellung binnen zwei, Beschwerde binnen vier Wochen, beide ohne Aufschub. Das Klassenforum verlangen die Eltern von acht der 24 Kinder, die Einladung geht zwei Wochen vorher hinaus. -/
+theorem suspendierung_klassenforum_hinweise :
+    SchUG.Suspendierung.dauerErlaubt ⟨2027, 1, 11⟩ 28 [] false = some true ∧ SchUG.Suspendierung.dauerErlaubt ⟨2027, 1, 11⟩ 29 [] true = some false ∧
+    SchUG.Suspendierung.dauerErlaubt ⟨2027, 1, 11⟩ 28 [14] true = some true ∧ SchUG.Suspendierung.dauerErlaubt ⟨2027, 1, 11⟩ 28 [15] true = some false ∧ SchUG.Suspendierung.dauerErlaubt ⟨2027, 1, 11⟩ 28 [14] false = some false ∧
+    SchUG.Suspendierung.begleitung ⟨2027, 1, 11⟩ 4 4 false = .ja ∧ SchUG.Suspendierung.begleitung ⟨2027, 1, 11⟩ 5 3 false = .offen ∧ SchUG.Suspendierung.begleitung ⟨2027, 1, 11⟩ 3 3 false = .nein ∧ SchUG.Suspendierung.mitteilungBis (fun _ => false) ⟨2027, 1, 14⟩ = some ⟨2027, 1, 20⟩ ∧
+    SchUG.Suspendierung.rechtsmittel true = .vorstellung ∧ SchUG.Suspendierung.rechtsmittel false = .beschwerde ∧
+    dauer .vorstellung = .wochen SchUG.Suspendierung.Rechtsmittel.vorstellung.wochen ∧ dauer .bescheidbeschwerde = .wochen SchUG.Suspendierung.Rechtsmittel.beschwerde.wochen ∧ SchUG.Suspendierung.darfInDieSchule .rechtsmittelOffen ⟨2027, 1, 11⟩ ⟨2027, 2, 7⟩ ⟨2027, 2, 7⟩ = false ∧
+    [7, 8].map (fun n => SchUG.Schulpartner.einzuberufen .klassenforum 24 n true) = [false, true] ∧
+    SchUG.Schulpartner.einberufungBis .klassenforum ⟨2027, 1, 14⟩ = some (SchUG.Rueckwaertsfrist.mitOderOhneVerlaengerung ((⟨2027, 1, 14⟩ : Grundlagen.Datum).toTag + 7)) ∧
+    SchUG.Schulpartner.einladungFruehGenug .klassenforum ⟨2027, 1, 14⟩ ⟨2027, 1, 28⟩ false = some .ja ∧
+    SchUG.Schulpartner.einladungFruehGenug .klassenforum ⟨2027, 1, 15⟩ ⟨2027, 1, 28⟩ false = some .nein := by
+  decide +kernel
+
+/-- **Satz:** Die Hinweise zu Ansuchen an die Schule und zu ausländischen Zeugnissen: Die Schule hat vier Wochen, für die Aufnahme zwei, die Semesterferien zählen nicht mit, die
+    Herbstferien schon. Eine schriftliche Ausfertigung gibt es auf Verlangen binnen einer Woche. Die Eltern haben drei Werktage nach der Frist des Schülers. Das Ministerium hat vier Monate. -/
+theorem schulverfahren_hinweise :
+    SchUG.Entscheidungsfristen.schuleBis (fun _ => none) false ⟨2027, 4, 5⟩ = some (.am (tagNr 2027 5 3)) ∧ SchUG.Entscheidungsfristen.schuleBis (fun _ => none) true ⟨2027, 4, 5⟩ = some (.am (tagNr 2027 4 19)) ∧
+    SchUG.Entscheidungsfristen.hemmt .semester = true ∧ SchUG.Entscheidungsfristen.hemmt .herbst = false ∧
+    SchUG.Entscheidungsfristen.ausfertigungBis ⟨2027, 4, 5⟩ = .am (tagNr 2027 4 12) ∧ SchUG.Handlungsfaehigkeit.elternBis ⟨2027, 1, 11⟩ = .am (tagNr 2027 1 14) ∧
+    SchUG.Nostrifikation.ministeriumBis ⟨2027, 1, 11⟩ = some ⟨2027, 5, 11⟩ := by
   decide +kernel
 
 /-- **Satz:** Die Hinweise zum Fahrtgeld: Schulfahrtbeihilfe für das Schuljahr 2025/26 bis Mittwoch, 30. Juni 2027, Fahrtenbeihilfe für Lehrlinge

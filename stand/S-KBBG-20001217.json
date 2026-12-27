@@ -38,6 +38,244 @@
       "dateien": [
         "AustrianLawLean/SbgKBBG/Besuchspflicht.lean"
       ]
+    },
+    {
+      "kurz": "S. KBBG",
+      "gesetzesnummer": "20001217",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "LSB40030199",
+      "hash": "sha256:78dbdbd8ff9b6db27cbb44201f0f6f4325d0a79ada0b85124be5193c715631f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgKBBG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "S. KBBG",
+      "gesetzesnummer": "20001217",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LSB40030200",
+      "hash": "sha256:571e2ddc0cc1abed9b7386e3ef579908f6200f8fad9f5902070adcc4b50d9689",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgKBBG/Gruppen.lean"
+      ]
+    },
+    {
+      "kurz": "S. KBBG",
+      "gesetzesnummer": "20001217",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "19a",
+      "dokumentnummer": "LSB40030581",
+      "hash": "sha256:cd70c35a62c6df9ad74e2e834593a6283394d3702f385ad67b5ad5bc7772e194",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgKBBG/Gruppen.lean"
+      ]
+    },
+    {
+      "kurz": "S. KBBG",
+      "gesetzesnummer": "20001217",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "19b",
+      "dokumentnummer": "LSB40030204",
+      "hash": "sha256:33464f8bbc71992bbd88feee3c3c822d1d4950ffecf6b914e05c1355f715e971",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgKBBG/Gruppen.lean"
+      ]
+    },
+    {
+      "kurz": "S. KBBG",
+      "gesetzesnummer": "20001217",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "19c",
+      "dokumentnummer": "LSB40030205",
+      "hash": "sha256:fad2572708f5bbb6fe91507917c281d5ad875a83243fb82b2c3a8df40a839aa4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgKBBG/Gruppen.lean"
+      ]
+    },
+    {
+      "kurz": "S. KBBG",
+      "gesetzesnummer": "20001217",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "19d",
+      "dokumentnummer": "LSB40030206",
+      "hash": "sha256:e58c6458b188910f30931d9d5c4b930adf8c9e9f72c9a1b6e651d81b65a376d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgKBBG/Gruppen.lean"
+      ]
+    },
+    {
+      "kurz": "S. KBBG",
+      "gesetzesnummer": "20001217",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "19e",
+      "dokumentnummer": "LSB40030207",
+      "hash": "sha256:fae608eb7f315a733745ff47899de9580ed89cb9804fe46419499aaafefced2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgKBBG/Gruppen.lean"
+      ]
+    },
+    {
+      "kurz": "S. KBBG",
+      "gesetzesnummer": "20001217",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LSB40030201",
+      "hash": "sha256:025100f78f9728fb6c1e3c4a76165a89f575c35223ef7745639947d8e8bec85c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgKBBG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "S. KBBG",
+      "gesetzesnummer": "20001217",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LSB40030211",
+      "hash": "sha256:a66b7d3cb732a83be0afe24d894a6adc2a386147bd75d5e352a216c09243f650",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgKBBG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "S. KBBG",
+      "gesetzesnummer": "20001217",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "25a",
+      "dokumentnummer": "LSB40030213",
+      "hash": "sha256:17195ee270c40cd2111ec8c09d1fa379d9e43c6cb6c600913039d6802f8b3993",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgKBBG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "S. KBBG",
+      "gesetzesnummer": "20001217",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LSB40030214",
+      "hash": "sha256:cfa72bd5a175f290cc773f4756ab8e89db6aeb8cd811d16c2f842c20be783631",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgKBBG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "S. KBBG",
+      "gesetzesnummer": "20001217",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "26a",
+      "dokumentnummer": "LSB40030216",
+      "hash": "sha256:6c9a6139c7fa9ead8b312bf5c26248befaf6599604b9fa20e9ece0103844ce97",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgKBBG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "S. KBBG",
+      "gesetzesnummer": "20001217",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "32a",
+      "dokumentnummer": "LSB40030224",
+      "hash": "sha256:9bae1745fd5202ffa8c4bd6a1caf1604fdbd41a55180b6b89e14edbdae970ebd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgKBBG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "S. KBBG",
+      "gesetzesnummer": "20001217",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LSB40030225",
+      "hash": "sha256:15ab2852d1b57e969aa542e6e085f78a1d2d35c655358c611d2d6513869e159e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgKBBG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "S. KBBG",
+      "gesetzesnummer": "20001217",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "LSB40030593",
+      "hash": "sha256:d3f403412164b43d0419f51f24212d4f6875232ee4e99f7f7b665a4163879bbe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgKBBG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "S. KBBG",
+      "gesetzesnummer": "20001217",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "LSB40030694",
+      "hash": "sha256:4cc56d4275e34a22ce9c3a76a7425957fbe9b42c6a551f334f272bfdf24858d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgKBBG/Gruppen.lean"
+      ]
+    },
+    {
+      "kurz": "S. KBBG",
+      "gesetzesnummer": "20001217",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LSB40032046",
+      "hash": "sha256:4f02504beb0e33fbdf1df00b13745303455d8ec80152935cfd08a1d75929cd6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgKBBG/Gruppen.lean"
+      ]
     }
   ]
 }

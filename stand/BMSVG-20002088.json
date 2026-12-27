@@ -80,7 +80,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
-        "AustrianLawLean/BMSVG/DiagrammAbfertigung.lean"
+        "AustrianLawLean/BMSVG/DiagrammAbfertigung.lean",
+        "AustrianLawLean/BMSVG/Uebertritt47.lean"
       ],
       "notiz": "Abs 2 (eingefrorene Altabfertigung)"
     },
@@ -94,9 +95,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BMSVG/Selbstaendigenvorsorge49.lean",
         "AustrianLawLean/PKG/Standardprodukt.lean"
       ],
-      "notiz": "nur Abs 43 zitiert (Inkrafttreten von § 17 Abs 4 BMSVG am 1. 1. 2028, keine Übergangsregel)"
+      "notiz": "Abs 23 (Altpensionen, Selbstaendigenvorsorge49) und Abs 43 zitiert (Inkrafttreten von § 17 Abs 4 BMSVG am 1. 1. 2028, keine Übergangsregel)"
     },
     {
       "kurz": "BMSVG",
@@ -685,6 +687,550 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/KassenInsolvenz34.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40195791",
+      "hash": "sha256:73b9f7d4a193264a38c4599239b9df128d6006e14d39da1b9e17d8787fd1241f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Uebertritt47.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "45a",
+      "dokumentnummer": "NOR40153744",
+      "hash": "sha256:f498f8148c658960a2288bdb5957b101b8e40efea197e71eebc645122bd8a76f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Uebertritt47.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40033064",
+      "hash": "sha256:ea3913796c9f0a8c6036030f07bd7935dda2a15d579b3712ae53dc3ba1fad6f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Uebertritt47.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40094130",
+      "hash": "sha256:ab69d21da0e6d311798215fdf0cbd0d49f53a1e74838c6b92ae431886fb198f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Selbstaendigenvorsorge49.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40210215",
+      "hash": "sha256:ad09d58d6e9545db44e74ff4f69e254d0090cfb37483e694a1627ef6d5fb06bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Selbstaendigenvorsorge49.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40280885",
+      "hash": "sha256:a2051c6a7b6df7437f0d500dacb2b10b5e80b4b08a89fad8ef3cfff6d4871e8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Selbstaendigenvorsorge49.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40210216",
+      "hash": "sha256:2d1ece4927e2f1df4fd1c737e8a5d4ccdb8dc751c91513537e36ec0b41baa48d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Selbstaendigenvorsorge49.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40263094",
+      "hash": "sha256:df410375cd6abe39eef3e294acf894ed028266d6d29effabfae54451878cd3be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Selbstaendigenvorsorge49.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40094135",
+      "hash": "sha256:f8a6cf5b6b152b1049680634c1476c51a96c510d8c0d5618edd3df7b60b216f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Selbstaendigenvorsorge49.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40094140",
+      "hash": "sha256:f27bd15bb62feeee5a0383102cfd1d9712635be2e846cf0fa43144d0180c68a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Selbstaendigenvorsorge49.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40263095",
+      "hash": "sha256:18e267ff34eae7408073c5bc0193adfd2b04d4fe55a8afa532a4a9ee74137a67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Selbstaendigenvorsorge49.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40094142",
+      "hash": "sha256:4ac7ee8f2bffd59f126f6aa6bfcbd07dcf65496d99efbb16d80704de0aa2a196",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Selbstaendigenvorsorge49.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40210219",
+      "hash": "sha256:7deb778463c0b7a0d99d8c81b9f6dcebd59ad5de882cbe110ba2966acc48dc6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Selbstaendigenvorsorge49.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40280886",
+      "hash": "sha256:a8f4c68653ac64b859dc969d7ac11f95309d20ea44cde8fd8b8d733d0c03f8f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Selbstaendigenvorsorge49.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40210220",
+      "hash": "sha256:400cdfc21a561cd41796531296f4ec07939ee775e9012578c5fbe93ab2854744",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Selbstaendigenvorsorge49.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40263097",
+      "hash": "sha256:0a593d57cfaff531cf1f0fb6e7561d07c1c0d95c5143e18e55df02ca36701f56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Selbstaendigenvorsorge49.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40094147",
+      "hash": "sha256:f8a6cf5b6b152b1049680634c1476c51a96c510d8c0d5618edd3df7b60b216f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Selbstaendigenvorsorge49.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40227697",
+      "hash": "sha256:6ed38975aaf47c9b0071052d17314425500ff40115529179e768e9ef1aac9bcb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/SelbstaendigenAuszahlung55.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40227698",
+      "hash": "sha256:9cc94dc59e4b31ce7e3a0657baa50bb3b325befe3a20e967b79284ab3747f7b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/SelbstaendigenAuszahlung55.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40227699",
+      "hash": "sha256:5f2cdbeb12a8ee218b470f1cc96585f57b99775aec5871532f9c852a92e39758",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/SelbstaendigenAuszahlung55.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40094139",
+      "hash": "sha256:d0f320f50e8f679ed61fdc38ca1e4060de36406e55dc76fcd70150537980ac53",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/SelbstaendigenAuszahlung55.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40144761",
+      "hash": "sha256:ec225dfef6a1368097b8e2ef83d11e9f7e116bbfd238c1b3e37e87db226e8971",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/SelbstaendigenAuszahlung55.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40094149",
+      "hash": "sha256:5832625491617b7ef0435197b83a3f7352961c0fd32088742cdb5070d5ef360f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/SelbstaendigenKonto68.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR40263098",
+      "hash": "sha256:93b4b0970d024aadc011081885c1216049400fa34bfa6c777b03558249c1058f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/SelbstaendigenKonto68.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR40144762",
+      "hash": "sha256:17a9648d27d2a780ad585266847e3659e80d23ef1c3ab5617d4c786fb9aecef6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/SelbstaendigenKonto68.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR40094152",
+      "hash": "sha256:93eca28e9558f2592ed1e26486e8922f6d1eccb49e915c4a30e0ba4957d8f976",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/SelbstaendigenKonto68.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "71a",
+      "dokumentnummer": "NOR40210222",
+      "hash": "sha256:d5cb684e5bd49362efbc815cd4d1ac491098b69362100d2a87f896450ce51d33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/SelbstaendigenKonto68.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR40116307",
+      "hash": "sha256:21280b6fd7be5a6f2f5ae3c98f0a102c08ea255484dd3afadbb03873331b2a24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/SelbstaendigenKonto68.lean"
+      ],
+      "bekannt": [
+        "NOR40280922"
+      ],
+      "notiz": "NOR40280922 (ab 2028-01-01, BGBl. I Nr. 88/2026): Zuständigkeiten nach Aufgabengebiet, §§ 27b, 27c, 33a ergänzt; Vollziehungsklausel, nicht gerechnet"
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40094155",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Anl.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40094156",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Art.",
+      "nummer": "16",
+      "dokumentnummer": "NOR40213476",
+      "hash": "sha256:18f5a7e0da6b14162ef810b9dd98883c5f3e54c1d40e82457542e51bfad7bab3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40062850",
+      "hash": "sha256:0b9290ccf988de521ceed321d7a17458584aa836c57e9b1a1d656fcff4deeeca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40080985",
+      "hash": "sha256:ea5a4a5c83dc850947f30fd3eac5a04d5feab47e4b0651354ccb01becd8ae98a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40120653",
+      "hash": "sha256:e45ad5e63c633ec097a4f3c96a4141d3e125d702e43331a72b78c11bc8975a1a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40131014",
+      "hash": "sha256:a38c4c45276d7ccf71158b1fc5ad4dc506b324da69abbb95429720616073ba78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Art. 8 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40061645",
+      "hash": "sha256:54bc8d262b1d2502599befe7d75d8bd05610a6fb84e6228c03b006c2c1d2d24f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40189863",
+      "hash": "sha256:1ba7adb5435287400d97046a2ff7509aa2013fdad19917c61d3ffb8a6c8cadf0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40195793",
+      "hash": "sha256:0e21ad11d3319cd4b2516657c9da5b16a082d75be741dcb83d9e988c769b6b46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40153745",
+      "hash": "sha256:91af746a5241df97206640a9632934e1dc9401bd586447014dcba56ad8963991",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40155847",
+      "hash": "sha256:acf3aeeec17d424adab719e8fe72ef04cd106f245dafe6152bec5694bc3be416",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40168639",
+      "hash": "sha256:5f0cf490cecee279fcc1b0a90cdea926d5ded6290b2d64a7b956d93c2270c024",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Art.",
+      "nummer": "79",
+      "dokumentnummer": "NOR40114708",
+      "hash": "sha256:c301b74e11250a9b7db80c114e66889cc051b2ae609a523495c2f51d7280861d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
       ]
     }
   ]

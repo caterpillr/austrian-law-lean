@@ -2,7 +2,6 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.FSG.Fuehrerschein13
 import AustrianLawLean.FSG.Meldungen
-import AustrianLawLean.FSG.Pruefung
 import AustrianLawLean.FSG.Stichtag
 
 /-!
@@ -126,17 +125,19 @@ def abhandenGlaubhaft (glaubhaft : Wertung) (imAuslandAbgenommen wegenBestimmter
 def neuAuszustellen (antrag : Bool) (abhanden ungueltig : Wertung) (antragstag : Datum) : Wertung :=
   Stichtag.seit ⟨2022, 8, 1⟩ antragstag (if antrag && (abhanden.oder ungueltig == .ja) then .ja else .offen)
 
-/-- § 15 Abs 1 Satz 5 und Abs 2: Darf ein neuer vorläufiger Führerschein ausgestellt werden? Ohne Antrag, formlos und kostenlos, von jeder Behörde, in denselben zwei Fällen.
+/-- § 15 Abs 1 Satz 5 und Abs 2: Kommt ein neuer vorläufiger Führerschein in Betracht? Nach Abs 2 ist in den zwei Fällen ein neuer Führerschein oder ein vorläufiger auszustellen; nach Abs 1 Satz 5
+darf jede Behörde den vorläufigen dabei auch ohne Antrag, formlos und kostenlos ausstellen.
 
 * @key 10012723/p15/abs1/satz5 -/
 def vorlaeufigerAuszustellen (abhanden ungueltig : Wertung) (tag : Datum) : Wertung :=
   Stichtag.seit ⟨2022, 8, 1⟩ tag (if abhanden.oder ungueltig == .ja then .ja else .offen)
 
-/-- § 15 Abs 1 Satz 6: Darf der neue vorläufige Führerschein bis `neuesEnde` gelten? Höchstens so lange wie der zuvor ausgestellte (§ 13 Abs 2: vier Wochen ab dessen Aushändigung, `FSG/Pruefung`).
+/-- § 15 Abs 1 Satz 6: Wie lange darf der neue vorläufige Führerschein gelten? Nicht länger als der frühere vorläufige, und wie jeder vorläufige höchstens vier Wochen (§ 13 Abs 2). Verglichen wird die
+Dauer in Tagen, nicht das Enddatum.
 
 * @key 10012723/p15/abs1/satz6 -/
-def vorlaeufigDauerZulaessig (alteAushaendigung neuesEnde : Datum) : Bool :=
-  Datum.le neuesEnde (Pruefung.vorlaeufigLetzterTag alteAushaendigung)
+def vorlaeufigDauerZulaessig (alteDauerTage neueDauerTage : Nat) : Bool :=
+  decide (neueDauerTage ≤ alteDauerTage) && decide (neueDauerTage ≤ 28)
 
 /-- § 15 Abs 3 Satz 1: Kann der Umtausch eines EWR-Führerscheins beantragt werden? Wer die Lenkberechtigung in einem EWR-Staat hat und den Wohnsitz nach Österreich verlegt hat. Ein ‚kann‘, keine Pflicht aus diesem Satz; § 23 Abs 3a bleibt unberührt.
 
@@ -244,10 +245,11 @@ theorem fsg_neuer_fuehrerschein_faelle :
     neuAuszustellen true .ja .nein ⟨2022, 8, 1⟩ = .ja ∧ vorlaeufigerAuszustellen .ja .nein ⟨2022, 8, 1⟩ = .ja := by
   decide
 
-/-- Der neue vorläufige Führerschein endet spätestens am 28. Tag nach der Aushändigung des alten. -/
+/-- Der neue vorläufige Führerschein darf so lange gelten wie der frühere, höchstens vier Wochen, auch wenn er erst Monate später ausgestellt wird. -/
 theorem fsg_vorlaeufig_dauer_grenze :
-    vorlaeufigDauerZulaessig ⟨2026, 9, 2⟩ ⟨2026, 9, 30⟩ = true ∧ vorlaeufigDauerZulaessig ⟨2026, 9, 2⟩ ⟨2026, 10, 1⟩ = false := by
-  decide +kernel
+    vorlaeufigDauerZulaessig 28 28 = true ∧ vorlaeufigDauerZulaessig 28 29 = false ∧ vorlaeufigDauerZulaessig 14 14 = true ∧
+    vorlaeufigDauerZulaessig 14 15 = false ∧ vorlaeufigDauerZulaessig 40 29 = false := by
+  decide
 
 /-- Umtausch: Ein EWR-Führerschein nach einem Zuzug kann umgetauscht werden; aus einem Nicht-EWR-Staat gilt § 23; verweigert wird bei fehlender Lenkberechtigung oder Gründen, nie auf `nein` entschieden. -/
 theorem fsg_umtausch_faelle :
