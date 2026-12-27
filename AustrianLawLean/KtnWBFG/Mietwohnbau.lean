@@ -116,6 +116,12 @@ inductive Werber where
   | sonstige
   deriving DecidableEq, Repr
 
+/-- § 50 Abs 7: Geltungsbeginn für Bauvorhaben nach dem III. Abschnitt ist das Wohnbauprogramm 2018. -/
+def vorGeltungsbeginn (programmJahr : Nat) : Bool := decide (programmJahr < 2018)
+
+/-- Tage, mit denen die Frist des § 19 gerechnet wird: ab dem Geltungsbeginn (1. Jänner 2018). -/
+def zaehlbar (d : Datum) : Bool := !Datum.lt d ⟨2018, 1, 1⟩
+
 /-- § 16 Abs 1: Wer für welches Vorhaben gefördert werden darf. -/
 def werberErlaubt : Vorhaben → Werber → Bool
   | .mietwohnungen, w => decide (w = .bauvereinigung ∨ w = .gemeinde)
@@ -177,10 +183,12 @@ def tatsachenErfuellt (a : Antrag) : Bool :=
   && (!a.gross || a.vergabeGesichert)
   && (!(decide (a.werber = .bauvereinigung)) || !a.offeneMaengel)
 
-/-- §§ 16, 17: darf gefördert werden? Feststehende Mängel gehen vor offenen Wertungen. `ja` heißt nur, dass das Gesetz nicht entgegensteht. -/
-def foerderfaehig (a : Antrag) : Wertung :=
-  Wertung.und (Wertung.ofBool (tatsachenErfuellt a))
-    (Wertung.und (flaechePasst a.flaecheM2 a.personen a.besondereWohnform) a.qualitaet)
+/-- §§ 16, 17: darf gefördert werden? `none`: Wohnbauprogramm vor 2018 (§ 50 Abs 7). Feststehende Mängel gehen vor offenen Wertungen. `ja`
+    heißt nur, dass die gerechneten Voraussetzungen nicht entgegenstehen. -/
+def foerderfaehig (programmJahr : Nat) (a : Antrag) : Option Wertung :=
+  if vorGeltungsbeginn programmJahr then none
+  else some (Wertung.und (Wertung.ofBool (tatsachenErfuellt a))
+    (Wertung.und (flaechePasst a.flaecheM2 a.personen a.besondereWohnform) a.qualitaet))
 
 /-- Wozu die Geschäftsräume dienen (§ 16 Abs 2). -/
 inductive Geschaeftszweck where
@@ -212,19 +220,23 @@ def uebertragung (anNatuerlichePerson bauvereinigung zuschussGewaehrt : Bool) : 
   { einstellen := anNatuerlichePerson && zuschussGewaehrt,
     rueckzahlen := anNatuerlichePerson && zuschussGewaehrt && bauvereinigung }
 
-/-- § 19 Abs 1: letzter Tag der Vorlage der Endabrechnung (zwölf Monate nach der Meldung der Vollendung) nach der Regel `r`. -/
-def endabrechnungBis (r : Regel) (k : Fristkalender) (meldung : Datum) : Ende :=
-  r.ende k (Datum.plusMonate meldung 12).toTag
+/-- § 19 Abs 1: letzter Tag der Vorlage der Endabrechnung (zwölf Monate nach der Meldung der Vollendung) nach der Regel `r`; `none` für eine
+    Meldung vor dem Geltungsbeginn. -/
+def endabrechnungBis (r : Regel) (k : Fristkalender) (meldung : Datum) : Option Ende :=
+  if zaehlbar meldung then some (r.ende k (Datum.plusMonate meldung 12).toTag) else none
 
 /-- § 19 Abs 1 und 2 Satz 1: Kann der Kredit gekündigt werden? `verlaengert` ist eine schriftlich genehmigte Verlängerung bis zu diesem Tag,
     `ohneVerzug` die Wertung, ob ohne Verzug vorgelegt wurde, `vollstaendig`, ob die Abrechnung den verlangten Inhalt hat. Kündbar ist er, wenn
-    eine der Pflichten des Abs 1 verletzt ist. -/
+    eine der Pflichten des Abs 1 verletzt ist. `none`: Meldung oder Vorlage vor dem Geltungsbeginn. -/
 def kuendbarWegenEndabrechnung (r : Regel) (k : Fristkalender) (meldung vorgelegt : Datum) (verlaengert : Option Datum)
-    (ohneVerzug : Wertung) (vollstaendig : Bool) : Wertung :=
-  let fristgerecht := match verlaengert with
-    | some bis => (r.ende k bis.toTag).rechtzeitig vorgelegt.toTag
-    | none => (endabrechnungBis r k meldung).rechtzeitig vorgelegt.toTag
-  (Wertung.und fristgerecht (Wertung.und ohneVerzug (Wertung.ofBool vollstaendig))).nicht
+    (ohneVerzug : Wertung) (vollstaendig : Bool) : Option Wertung :=
+  if zaehlbar meldung && zaehlbar vorgelegt then
+    let ende := match verlaengert with
+      | some bis => if zaehlbar bis then some (r.ende k bis.toTag) else none
+      | none => endabrechnungBis r k meldung
+    ende.map fun e =>
+      (Wertung.und (e.rechtzeitig vorgelegt.toTag) (Wertung.und ohneVerzug (Wertung.ofBool vollstaendig))).nicht
+  else none
 
 /-- § 21 Abs 2 Satz 1: reichen die Eigenmittel der gemeinnützigen Bauvereinigung (mindestens 5 % der Herstellungskosten)? -/
 def eigenmittelReichen (eigenCent herstellungCent : Nat) : Bool := decide (herstellungCent ≤ 20 * eigenCent)
@@ -244,7 +256,7 @@ inductive Option21 where
 /-- § 21 Abs 2 Satz 2: die Kaufoption. `programmJahr` ist das Jahr des Wohnbauprogramms, das das Bauvorhaben ausweist (§ 50 Abs 7), `antrag` der
     Tag des Förderungsantrags. Vor 2023 ist zwischen alter und neuer Frist nicht entschieden (keine Übergangsbestimmung). -/
 def kaufoption (programmJahr : Nat) (antrag : Datum) (eigenCent herstellungCent : Nat) : Option21 :=
-  if programmJahr < 2018 then .altesRecht
+  if vorGeltungsbeginn programmJahr then .altesRecht
   else if eigenmittelReichen eigenCent herstellungCent then .keine
   else if Datum.lt antrag ⟨2023, 1, 1⟩ then .fuenfOderZehn else .nachJahren 5
 
@@ -260,26 +272,27 @@ def beispielAntrag : Antrag :=
     fuerBeguenstigte := true,
     liegenschaftGesichert := true, qualitaet := .ja, gross := true, vergabeGesichert := true, offeneMaengel := false }
 
-example : foerderfaehig beispielAntrag = .ja := by decide
-example : foerderfaehig { beispielAntrag with flaecheM2 := 131 } = .nein := by decide
-example : foerderfaehig { beispielAntrag with flaecheM2 := 150, personen := 6 } = .ja := by decide
-example : foerderfaehig { beispielAntrag with flaecheM2 := 151, personen := 6, besondereWohnform := true } = .offen := by decide
-example : foerderfaehig { beispielAntrag with offeneMaengel := true } = .nein := by decide
-example : foerderfaehig { beispielAntrag with werber := .gemeinde, offeneMaengel := true } = .nein := by decide
-example : foerderfaehig { beispielAntrag with werber := .gemeinde, offeneMaengel := true, mietzinsVerpflichtung := true } = .ja := by decide
-example : foerderfaehig { beispielAntrag with werber := .gemeindeverband, mietzinsVerpflichtung := true } = .nein := by decide
-example : foerderfaehig { beispielAntrag with vorhaben := .wohnheim, werber := .gemeindeverband, mietzinsVerpflichtung := true } = .ja := by
+example : foerderfaehig 2026 beispielAntrag = some .ja := by decide
+example : foerderfaehig 2026 { beispielAntrag with flaecheM2 := 131 } = some .nein := by decide
+example : foerderfaehig 2026 { beispielAntrag with flaecheM2 := 150, personen := 6 } = some .ja := by decide
+example : foerderfaehig 2026 { beispielAntrag with flaecheM2 := 151, personen := 6, besondereWohnform := true } = some .offen := by decide
+example : foerderfaehig 2026 { beispielAntrag with offeneMaengel := true } = some .nein := by decide
+example : foerderfaehig 2026 { beispielAntrag with werber := .gemeinde, offeneMaengel := true } = some .nein := by decide
+example : foerderfaehig 2026 { beispielAntrag with werber := .gemeinde, offeneMaengel := true, mietzinsVerpflichtung := true } = some .ja := by decide
+example : foerderfaehig 2026 { beispielAntrag with werber := .gemeindeverband, mietzinsVerpflichtung := true } = some .nein := by decide
+example : foerderfaehig 2026 { beispielAntrag with vorhaben := .wohnheim, werber := .gemeindeverband, mietzinsVerpflichtung := true } = some .ja := by
   decide
-example : foerderfaehig { beispielAntrag with vergabeGesichert := false } = .nein := by decide
-example : foerderfaehig { beispielAntrag with vergabeGesichert := false, gross := false } = .ja := by decide
-example : foerderfaehig { beispielAntrag with kostenEingehalten := false } = .nein := by decide
-example : foerderfaehig { beispielAntrag with kostenEingehalten := false, ueberschreitungEmpfohlen := true } = .ja := by decide
-example : foerderfaehig { beispielAntrag with imWohnbauprogramm := false } = .nein := by decide
-example : foerderfaehig { beispielAntrag with liegenschaftGesichert := false } = .nein := by decide
-example : foerderfaehig { beispielAntrag with qualitaet := .offen } = .offen := by decide
-example : foerderfaehig { beispielAntrag with fuerBeguenstigte := false } = .nein := by decide
+example : foerderfaehig 2026 { beispielAntrag with vergabeGesichert := false } = some .nein := by decide
+example : foerderfaehig 2026 { beispielAntrag with vergabeGesichert := false, gross := false } = some .ja := by decide
+example : foerderfaehig 2026 { beispielAntrag with kostenEingehalten := false } = some .nein := by decide
+example : foerderfaehig 2026 { beispielAntrag with kostenEingehalten := false, ueberschreitungEmpfohlen := true } = some .ja := by decide
+example : foerderfaehig 2026 { beispielAntrag with imWohnbauprogramm := false } = some .nein := by decide
+example : foerderfaehig 2026 { beispielAntrag with liegenschaftGesichert := false } = some .nein := by decide
+example : foerderfaehig 2026 { beispielAntrag with qualitaet := .offen } = some .offen := by decide
+example : foerderfaehig 2026 { beispielAntrag with fuerBeguenstigte := false } = some .nein := by decide
 example : geschaeftsraeumeFoerderbar .aerztlich .ja = .ja ∧ geschaeftsraeumeFoerderbar .taeglicherBedarf .offen = .offen ∧
     geschaeftsraeumeFoerderbar .sonstiger .ja = .nein := by decide
+example : foerderfaehig 2017 beispielAntrag = none := by decide
 example : hoechstKreditCent 100000000 90000000 = 72000000 := by decide
 example : hoechstKreditCent 80000000 90000000 = 64000000 := by decide
 example : uebertragung true true true = ⟨true, true⟩ := by decide
@@ -293,14 +306,17 @@ example : kaufoption 2023 ⟨2023, 1, 1⟩ 500000 10000000 = .keine := by decide
 
 /-- § 19 Abs 1: Meldung der Vollendung am 2. März 2026, Vorlage am 2. März 2027 rechtzeitig, einen Tag später nicht (Dienstag, kein
     Feiertag). -/
-example : kuendbarWegenEndabrechnung .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ none .ja true = .nein ∧
-    kuendbarWegenEndabrechnung .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ none .ja true = .ja ∧
-    kuendbarWegenEndabrechnung .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ none .offen true = .offen ∧
-    kuendbarWegenEndabrechnung .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ none .ja false = .ja := by decide +kernel
+example : kuendbarWegenEndabrechnung .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ none .ja true = some .nein ∧
+    kuendbarWegenEndabrechnung .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ none .ja true = some .ja ∧
+    kuendbarWegenEndabrechnung .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ none .offen true = some .offen ∧
+    kuendbarWegenEndabrechnung .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ none .ja false = some .ja := by decide +kernel
 
 /-- Eine genehmigte Verlängerung bis 1. Juni 2027 macht die Vorlage am 3. März 2027 rechtzeitig. -/
-example : kuendbarWegenEndabrechnung .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ (some ⟨2027, 6, 1⟩) .ja true = .nein := by
+example : kuendbarWegenEndabrechnung .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ (some ⟨2027, 6, 1⟩) .ja true = some .nein := by
   decide +kernel
+
+/-- Meldung vor 2018: keine Antwort. -/
+example : kuendbarWegenEndabrechnung .art5 kalender2026 ⟨2017, 3, 2⟩ ⟨2018, 3, 3⟩ none .ja true = none := by decide +kernel
 
 /-! ## Sätze -/
 
@@ -319,14 +335,15 @@ theorem kredit_deckel (t a : Nat) : 5 * hoechstKreditCent t a ≤ 4 * t ∧ 5 * 
 example : 5 * hoechstKreditCent 100000000 90000000 ≤ 4 * 90000000 := (kredit_deckel 100000000 90000000).2
 
 /-- § 17 Abs 1 Z 1: Ohne besondere Wohnform scheitert jede Fläche über der Grenze, gleich wie die Qualität bewertet wird. -/
-theorem flaeche_ueber_grenze_versagt (a : Antrag) (h : flaecheGrenzeM2 a.personen < a.flaecheM2) (hw : a.besondereWohnform = false) :
-    foerderfaehig a = .nein := by
+theorem flaeche_ueber_grenze_versagt (j : Nat) (hj : 2018 ≤ j) (a : Antrag) (h : flaecheGrenzeM2 a.personen < a.flaecheM2) (hw : a.besondereWohnform = false) :
+    foerderfaehig j a = some .nein := by
+  have hg : vorGeltungsbeginn j = false := by simp [vorGeltungsbeginn]; omega
   have h' : ¬ a.flaecheM2 ≤ flaecheGrenzeM2 a.personen := by omega
-  simp only [foerderfaehig, flaechePasst, h', hw, ite_false]
+  simp only [foerderfaehig, flaechePasst, hg, h', hw, Bool.false_eq_true, ite_false]
   cases a.qualitaet <;> cases tatsachenErfuellt a <;> rfl
 
-example : foerderfaehig { beispielAntrag with flaecheM2 := 131 } = .nein :=
-  flaeche_ueber_grenze_versagt _ (by decide) rfl
+example : foerderfaehig 2026 { beispielAntrag with flaecheM2 := 131 } = some .nein :=
+  flaeche_ueber_grenze_versagt 2026 (by decide) _ (by decide) rfl
 
 /-- § 21 Abs 2: derselbe Fall mit Antrag am 31. Dezember 2022 (fünf oder zehn Jahre) und am 1. Jänner 2023 (fünf Jahre). -/
 theorem option_2022_2023 :

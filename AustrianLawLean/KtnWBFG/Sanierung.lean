@@ -113,11 +113,11 @@ inductive Fassung where
   | f2023
   deriving DecidableEq, Repr
 
-/-- Die Fassung am Tag `d`; `none` vor dem 1. Jänner 2018. -/
-def fassung (d : Datum) : Option Fassung :=
-  if Datum.lt d ⟨2018, 1, 1⟩ then none
-  else if Datum.lt d ⟨2019, 12, 10⟩ then some .f2018
-  else if Datum.lt d ⟨2023, 1, 1⟩ then some .f2019
+/-- Die Fassung am Tag `stichtag` (Antrag); `none` vor dem Geltungsbeginn am 1. Jänner 2018. -/
+def fassung (stichtag : Datum) : Option Fassung :=
+  if Datum.lt stichtag ⟨2018, 1, 1⟩ then none
+  else if Datum.lt stichtag ⟨2019, 12, 10⟩ then some .f2018
+  else if Datum.lt stichtag ⟨2023, 1, 1⟩ then some .f2019
   else some .f2023
 
 /-- Wer den Antrag stellt (§ 27). -/
@@ -239,9 +239,10 @@ def tatsachen (f : Fassung) (v : Vorhaben) : Bool :=
 def foerderfaehig (v : Vorhaben) : Option Wertung :=
   (fassung v.antrag).map fun f => Wertung.und (Wertung.ofBool (tatsachen f v)) v.bausubstanz
 
-/-- § 28 Abs 2: Braucht die Förderung die Auflage einheitlicher Vergabevorschriften (ohne bundesrechtliche Vergaberegeln)? -/
-def vergabeauflage (bundesvergaberecht : Bool) (wohnungen schlafstellen : Nat) : Bool :=
-  !bundesvergaberecht && (decide (18 ≤ wohnungen) || decide (18 ≤ schlafstellen))
+/-- § 28 Abs 2: Braucht die Förderung die Auflage einheitlicher Vergabevorschriften (ohne bundesrechtliche Vergaberegeln)? `none` vor 2018. Vor
+    2018 eingeleitete Vergabeverfahren laufen nach altem Recht (§ 50 Abs 8). -/
+def vergabeauflage (stichtag : Datum) (bundesvergaberecht : Bool) (wohnungen schlafstellen : Nat) : Option Bool :=
+  (fassung stichtag).map fun _ => !bundesvergaberecht && (decide (18 ≤ wohnungen) || decide (18 ≤ schlafstellen))
 
 /-- § 29: Förderungsarten der Sanierung. -/
 inductive Art where
@@ -304,8 +305,9 @@ example : foerderfaehig { beispielVorhaben with befugteUnternehmer := false } = 
 example : foerderfaehig { beispielVorhaben with richtlinienVerlangenBeratung := true } = some .nein ∧
     foerderfaehig { beispielVorhaben with richtlinienVerlangenBeratung := true, beratungDurchgefuehrt := true } = some .ja ∧
     foerderfaehig { beispielVorhaben with richtlinienVerlangenBeratung := true, energierelevant := false } = some .ja := by decide +kernel
-example : vergabeauflage false 18 0 = true ∧ vergabeauflage false 17 17 = false ∧ vergabeauflage false 0 18 = true ∧
-    vergabeauflage true 30 0 = false := by decide
+example : vergabeauflage ⟨2026, 1, 1⟩ false 18 0 = some true ∧ vergabeauflage ⟨2026, 1, 1⟩ false 17 17 = some false ∧
+    vergabeauflage ⟨2026, 1, 1⟩ false 0 18 = some true ∧ vergabeauflage ⟨2026, 1, 1⟩ true 30 0 = some false ∧
+    vergabeauflage ⟨2017, 12, 31⟩ false 30 0 = none := by decide
 example : artZulaessig .zuschuss = true ∧ artZulaessig .kredit = true ∧ artZulaessig .annuitaetenzuschuss = true ∧
     artZulaessig .sonstige = false := by decide
 

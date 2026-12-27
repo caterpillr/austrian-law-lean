@@ -1,4 +1,5 @@
 import AustrianLawLean.KtnWBFG.Foerderungswerber
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # K-WBFG 2017: Eigenmittelersatzkredit für Mieter (§§ 23, 24 K-WBFG 2017)
@@ -27,7 +28,7 @@ Keine Rechtsauskunft. Siehe README.
 ## Geltungsbeginn
 
 Seit 1. Jänner 2018, für Vorhaben nach diesem Gesetz (§ 50 Abs 6 und 7). Die Einkommensgrenze ist die der jeweiligen Verordnung nach § 5 Z 22
-(Eingabe `g`, heute `Foerderungswerber.geltend`).
+(Eingabe `g`, heute `Foerderungswerber.geltend`). Vor dem 1. Jänner 2018 beantragt: `none`.
 
 ## Rechtsprechung
 
@@ -58,16 +59,21 @@ Abgefragt am 27. Dezember 2026: `ris.py judikatur --suchworte "K-WBFG Eigenmitte
 
 namespace AustrianLawLean.KtnWBFG.Eigenmittelersatz
 
+open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.KtnWBFG.Foerderungswerber
+
+/-- § 50 Abs 1 und 6: Geltungsbeginn am 1. Jänner 2018; `stichtag` ist der Tag des Förderungsantrags. -/
+def vorGeltungsbeginn (stichtag : Datum) : Bool := Datum.lt stichtag ⟨2018, 1, 1⟩
 
 /-- § 24: Bis zu zwei Dritteln des höchstzulässigen Jahreseinkommens (ganzzahlig gerechnet). -/
 def bisZweiDrittel (g : Grenzen) (personen einkommenCent : Nat) : Bool :=
   decide (3 * einkommenCent ≤ 2 * hoechstEinkommenCent g personen)
 
 /-- § 24: Ist die Aufbringung des auf die angemessene Nutzfläche entfallenden Anteils zumutbar? `nein` bis zwei Drittel, sonst `offen`. -/
-def aufbringungZumutbar (g : Grenzen) (personen einkommenCent : Nat) : Wertung :=
-  if bisZweiDrittel g personen einkommenCent then .nein else .offen
+def aufbringungZumutbar (stichtag : Datum) (g : Grenzen) (personen einkommenCent : Nat) : Option Wertung :=
+  if vorGeltungsbeginn stichtag then none
+  else some (if bisZweiDrittel g personen einkommenCent then .nein else .offen)
 
 /-- Der auf die angemessene Nutzfläche (§ 15 Abs 3) entfallende Anteil des Grund- oder Baukostenanteils in Cent. Eine Wohnung ohne Fläche gibt es
     nicht; `0` m² ergibt 0 (Lesart). -/
@@ -76,8 +82,9 @@ def anteilAngemessenCent (betragCent flaecheM2 personen : Nat) : Nat :=
 
 /-- § 23 Abs 2: Der Teil, den der Eigenmittelersatzkredit sicher abdecken darf: der Anteil auf die angemessene Fläche bei einem Einkommen bis zwei
     Drittel. Darüber `none` (die Richtlinien legen das zumutbare Ausmaß fest). -/
-def sicherUnzumutbarCent (g : Grenzen) (personen einkommenCent betragCent flaecheM2 : Nat) : Option Nat :=
-  if bisZweiDrittel g personen einkommenCent then some (anteilAngemessenCent betragCent flaecheM2 personen) else none
+def sicherUnzumutbarCent (stichtag : Datum) (g : Grenzen) (personen einkommenCent betragCent flaecheM2 : Nat) : Option Nat :=
+  if vorGeltungsbeginn stichtag then none
+  else if bisZweiDrittel g personen einkommenCent then some (anteilAngemessenCent betragCent flaecheM2 personen) else none
 
 /-- Wer den Kredit erhalten kann (§ 23 Abs 1): der Bauträger. -/
 inductive Bautraeger where
@@ -88,11 +95,12 @@ inductive Bautraeger where
 
 /-- § 23 Abs 1: Darf ein Kredit gewährt werden? `ganzZumutbar` sagt, ob dem Mieter die Aufbringung zur Gänze zumutbar ist (Wertung;
     bei einem Einkommen bis zwei Drittel ist sie es nicht, soweit ein Anteil auf angemessene Fläche entfällt). -/
-def kreditZulaessig (traeger : Bautraeger) (mietetGefoerdert ersetztEigenmittel : Bool) (ganzZumutbar uebrigeVoraussetzungen : Wertung) :
-    Wertung :=
-  Wertung.und
+def kreditZulaessig (stichtag : Datum) (traeger : Bautraeger) (mietetGefoerdert ersetztEigenmittel : Bool)
+    (ganzZumutbar uebrigeVoraussetzungen : Wertung) : Option Wertung :=
+  if vorGeltungsbeginn stichtag then none
+  else some (Wertung.und
     (Wertung.ofBool (mietetGefoerdert && ersetztEigenmittel && decide (traeger ≠ .sonstige)))
-    (Wertung.und ganzZumutbar.nicht uebrigeVoraussetzungen)
+    (Wertung.und ganzZumutbar.nicht uebrigeVoraussetzungen))
 
 /-- § 23 Abs 3 Satz 2 und § 13: Die Umstände, unter denen sofort fällig gestellt werden kann (Befugnis, keine Pflicht). -/
 structure Faelligkeit where
@@ -109,31 +117,36 @@ structure Faelligkeit where
   deriving Repr
 
 /-- § 23 Abs 3 Satz 2: kann der Kredit sofort fällig gestellt werden? -/
-def faelligstellbar (f : Faelligkeit) : Bool :=
-  f.rechtVerloren || f.zuUnrecht || f.hauptkreditBeendet || f.anteilZurueck || f.insolvenz
+def faelligstellbar (stichtag : Datum) (f : Faelligkeit) : Option Bool :=
+  if vorGeltungsbeginn stichtag then none
+  else some (f.rechtVerloren || f.zuUnrecht || f.hauptkreditBeendet || f.anteilZurueck || f.insolvenz)
 
 /-! ## Beispiele -/
 
 /-- Eine Person: die Grenze ist 53 000 Euro, zwei Drittel sind 35 333,33… Euro. -/
 example : bisZweiDrittel geltend 1 3533333 = true ∧ bisZweiDrittel geltend 1 3533334 = false := by decide
-example : aufbringungZumutbar geltend 1 3533333 = .nein ∧ aufbringungZumutbar geltend 1 3533334 = .offen := by decide
+example : aufbringungZumutbar ⟨2026, 1, 1⟩ geltend 1 3533333 = some .nein ∧ aufbringungZumutbar ⟨2026, 1, 1⟩ geltend 1 3533334 = some .offen := by decide
 example : anteilAngemessenCent 1000000 100 1 = 500000 := by decide
 example : anteilAngemessenCent 1000000 50 1 = 1000000 ∧ anteilAngemessenCent 1000000 40 1 = 1000000 ∧
     anteilAngemessenCent 1000000 0 1 = 0 := by decide
-example : sicherUnzumutbarCent geltend 1 3000000 1000000 100 = some 500000 ∧
-    sicherUnzumutbarCent geltend 1 4000000 1000000 100 = none := by decide
-example : kreditZulaessig .gemeinde true true .nein .ja = .ja ∧ kreditZulaessig .sonstige true true .nein .ja = .nein ∧
-    kreditZulaessig .bauvereinigung true true .offen .ja = .offen ∧ kreditZulaessig .bauvereinigung false true .nein .ja = .nein ∧
-    kreditZulaessig .bauvereinigung true false .nein .ja = .nein ∧ kreditZulaessig .gemeinde true true .ja .ja = .nein := by decide
-example : faelligstellbar ⟨false, false, false, false, false⟩ = false ∧ faelligstellbar ⟨true, false, false, false, false⟩ = true ∧
-    faelligstellbar ⟨false, false, false, true, false⟩ = true := by decide
+example : sicherUnzumutbarCent ⟨2026, 1, 1⟩ geltend 1 3000000 1000000 100 = some 500000 ∧
+    sicherUnzumutbarCent ⟨2026, 1, 1⟩ geltend 1 4000000 1000000 100 = none := by decide
+example : kreditZulaessig ⟨2026, 1, 1⟩ .gemeinde true true .nein .ja = some .ja ∧ kreditZulaessig ⟨2026, 1, 1⟩ .sonstige true true .nein .ja = some .nein ∧
+    kreditZulaessig ⟨2026, 1, 1⟩ .bauvereinigung true true .offen .ja = some .offen ∧ kreditZulaessig ⟨2026, 1, 1⟩ .bauvereinigung false true .nein .ja = some .nein ∧
+    kreditZulaessig ⟨2026, 1, 1⟩ .bauvereinigung true false .nein .ja = some .nein ∧ kreditZulaessig ⟨2026, 1, 1⟩ .gemeinde true true .ja .ja = some .nein := by decide
+example : faelligstellbar ⟨2026, 1, 1⟩ ⟨false, false, false, false, false⟩ = some false ∧ faelligstellbar ⟨2026, 1, 1⟩ ⟨true, false, false, false, false⟩ = some true ∧
+    faelligstellbar ⟨2026, 1, 1⟩ ⟨false, false, false, true, false⟩ = some true := by decide
+
+example : aufbringungZumutbar ⟨2017, 12, 31⟩ geltend 1 0 = none ∧ sicherUnzumutbarCent ⟨2017, 12, 31⟩ geltend 1 0 100 50 = none ∧
+    kreditZulaessig ⟨2017, 12, 31⟩ .gemeinde true true .nein .ja = none ∧
+    faelligstellbar ⟨2017, 12, 31⟩ ⟨true, false, false, false, false⟩ = none := by decide
 
 /-! ## Sätze -/
 
 /-- § 24: die Schwelle ist auf den Cent scharf; für eine und zwei Personen. -/
 theorem schwelle_scharf :
-    aufbringungZumutbar geltend 1 3533333 = .nein ∧ aufbringungZumutbar geltend 1 3533334 = .offen ∧
-    aufbringungZumutbar geltend 2 5466666 = .nein ∧ aufbringungZumutbar geltend 2 5466667 = .offen := by decide
+    aufbringungZumutbar ⟨2026, 1, 1⟩ geltend 1 3533333 = some .nein ∧ aufbringungZumutbar ⟨2026, 1, 1⟩ geltend 1 3533334 = some .offen ∧
+    aufbringungZumutbar ⟨2026, 1, 1⟩ geltend 2 5466666 = some .nein ∧ aufbringungZumutbar ⟨2026, 1, 1⟩ geltend 2 5466667 = some .offen := by decide
 
 /-- § 23 Abs 2: Der gesicherte Anteil übersteigt nie den Grund- oder Baukostenanteil. -/
 theorem anteil_hoechstens_betrag (b f n : Nat) : anteilAngemessenCent b f n ≤ b := by
