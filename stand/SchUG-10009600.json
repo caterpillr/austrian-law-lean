@@ -120,8 +120,8 @@
       "nummer": "45",
       "dokumentnummer": "NOR40245011",
       "dateien": [
-        "AustrianLawLean/SchUG/Fernbleiben.lean",
-        "AustrianLawLean/Aenderungen.lean"
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/SchUG/Fernbleiben.lean"
       ],
       "bekannt": [
         "NOR40282000"
@@ -206,13 +206,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/SchUG/Kopftuchverbot.lean",
         "AustrianLawLean/BVG/Individualantrag.lean",
         "AustrianLawLean/BVG/SchuleNeutralitaet.lean",
-        "AustrianLawLean/Fragen/Kopftuchverbot.lean",
         "AustrianLawLean/Faelle/SchuleKopftuchRechtsweg.lean",
+        "AustrianLawLean/Fragen/Kopftuchverbot.lean",
+        "AustrianLawLean/Praxisfaelle/KopftuchverbotIndividualantrag.lean",
         "AustrianLawLean/Praxisfaelle/KopftuchverbotVolksschule.lean",
-        "AustrianLawLean/Praxisfaelle/KopftuchverbotIndividualantrag.lean"
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean"
       ],
       "notiz": "Kopftuchverbot für Schülerinnen bis zur Vollendung des 14. Lebensjahrs (Abs 1 bis 4 vollständig), BGBl. I Nr. 117/2025, in Kraft 1. 9. 2026, anzuwenden ab Beginn des Schuljahres 2026/27; Verfassungsmäßigkeit offen, der VfGH hat sie nicht geprüft (G76/2026 ua: Zurückweisung); der frühere § 43a (BGBl. I Nr. 54/2019) wurde mit G4/2020 aufgehoben (andere Fassung)"
     },

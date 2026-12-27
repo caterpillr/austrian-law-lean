@@ -1459,17 +1459,18 @@ theorem fernbleiben_hinweis :
     [(⟨2027, 8, 31⟩ : Grundlagen.Datum), ⟨2027, 9, 1⟩].map (SchUG.Fernbleiben.abgemeldetAm · false false true { zusammenhaengend := 6 }) = [false, true] := by
   decide +kernel
 
-/-- **Satz:** Die Hinweise zu Suspendierung und Klassenforum: vier Wochen, mit Antrag auf Ausschluss höchstens sechs; Begleitung ab vier Schultagen, Mitteilung bis zum
-    vierten Schultag; Beschwerde binnen vier Wochen ohne Aufschub. Das Klassenforum verlangen die Eltern von acht der 24 Kinder, die Einladung geht zwei Wochen vorher hinaus. -/
+/-- **Satz:** Die Hinweise zu Suspendierung und Klassenforum: vier Wochen, mit Antrag auf Ausschluss höchstens sechs; Begleitung bei vier Tagen, offen bei weniger als vier
+    Schultagen, Mitteilung bis zum vierten Schultag; Vorstellung binnen zwei, Beschwerde binnen vier Wochen, beide ohne Aufschub. Das Klassenforum verlangen die Eltern von acht der 24 Kinder, die Einladung geht zwei Wochen vorher hinaus. -/
 theorem suspendierung_klassenforum_hinweise :
-    SchUG.Suspendierung.dauerErlaubt 28 [] false = true ∧ SchUG.Suspendierung.dauerErlaubt 29 [] true = false ∧
-    SchUG.Suspendierung.dauerErlaubt 28 [14] true = true ∧ SchUG.Suspendierung.dauerErlaubt 28 [15] true = false ∧ SchUG.Suspendierung.dauerErlaubt 28 [14] false = false ∧
-    SchUG.Suspendierung.begleitung 4 4 false = .ja ∧ SchUG.Suspendierung.mitteilungBis (fun _ => false) ⟨2027, 1, 14⟩ = some ⟨2027, 1, 20⟩ ∧
-    VwGVG.Beschwerde.beschwerdefristWochen .bescheid = 4 ∧ SchUG.Suspendierung.darfInDieSchule .rechtsmittelOffen ⟨2027, 2, 7⟩ ⟨2027, 2, 7⟩ = false ∧
+    SchUG.Suspendierung.dauerErlaubt ⟨2027, 1, 11⟩ 28 [] false = some true ∧ SchUG.Suspendierung.dauerErlaubt ⟨2027, 1, 11⟩ 29 [] true = some false ∧
+    SchUG.Suspendierung.dauerErlaubt ⟨2027, 1, 11⟩ 28 [14] true = some true ∧ SchUG.Suspendierung.dauerErlaubt ⟨2027, 1, 11⟩ 28 [15] true = some false ∧ SchUG.Suspendierung.dauerErlaubt ⟨2027, 1, 11⟩ 28 [14] false = some false ∧
+    SchUG.Suspendierung.begleitung ⟨2027, 1, 11⟩ 4 4 false = .ja ∧ SchUG.Suspendierung.begleitung ⟨2027, 1, 11⟩ 5 3 false = .offen ∧ SchUG.Suspendierung.begleitung ⟨2027, 1, 11⟩ 3 3 false = .nein ∧ SchUG.Suspendierung.mitteilungBis (fun _ => false) ⟨2027, 1, 14⟩ = some ⟨2027, 1, 20⟩ ∧
+    SchUG.Suspendierung.rechtsmittel true = .vorstellung ∧ SchUG.Suspendierung.rechtsmittel false = .beschwerde ∧
+    dauer .vorstellung = .wochen SchUG.Suspendierung.Rechtsmittel.vorstellung.wochen ∧ dauer .bescheidbeschwerde = .wochen SchUG.Suspendierung.Rechtsmittel.beschwerde.wochen ∧ SchUG.Suspendierung.darfInDieSchule .rechtsmittelOffen ⟨2027, 1, 11⟩ ⟨2027, 2, 7⟩ ⟨2027, 2, 7⟩ = false ∧
     [7, 8].map (fun n => SchUG.Schulpartner.einzuberufen .klassenforum 24 n true) = [false, true] ∧
     SchUG.Schulpartner.einberufungBis .klassenforum ⟨2027, 1, 14⟩ = some (SchUG.Rueckwaertsfrist.mitOderOhneVerlaengerung ((⟨2027, 1, 14⟩ : Grundlagen.Datum).toTag + 7)) ∧
-    SchUG.Schulpartner.einladungFruehGenug .klassenforum ⟨2027, 1, 14⟩ ⟨2027, 1, 28⟩ false = some true ∧
-    SchUG.Schulpartner.einladungFruehGenug .klassenforum ⟨2027, 1, 15⟩ ⟨2027, 1, 28⟩ false = some false := by
+    SchUG.Schulpartner.einladungFruehGenug .klassenforum ⟨2027, 1, 14⟩ ⟨2027, 1, 28⟩ false = some .ja ∧
+    SchUG.Schulpartner.einladungFruehGenug .klassenforum ⟨2027, 1, 15⟩ ⟨2027, 1, 28⟩ false = some .nein := by
   decide +kernel
 
 /-- **Satz:** Die Hinweise zu Ansuchen an die Schule und zu ausländischen Zeugnissen: Die Schule hat vier Wochen, für die Aufnahme zwei, die Semesterferien zählen nicht mit, die

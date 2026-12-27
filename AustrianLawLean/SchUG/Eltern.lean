@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Meldefrist
 Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), geltende Fassung am 27. Dezember 2026. § 60 (`NOR12121790`), § 61 (`NOR40273732`), § 62 (`NOR40130087`), § 63 (`NOR40212110`).
 
 * **Wer zählt:** Erziehungsberechtigt ist, wer nach bürgerlichem Recht mit der Erziehung betraut ist, meist also mit der Obsorge.
-* **Zwei Elternteile:** Jeder darf allein handeln, auch mit Wirkung für den anderen. Er kann auch einen Antrag des anderen zurückziehen.
+* **Zwei Elternteile:** Jeder Erziehungsberechtigte darf allein handeln, auch mit Wirkung für den anderen. Er kann auch einen Antrag des anderen zurückziehen.
 * **Änderungen:** Neue Adresse oder andere Angaben müssen die Eltern der Schule unverzüglich mitteilen, wenn die Änderung erheblich ist.
 * **Klassenelternberatung:** in der 1. Stufe jeder Schulart außer der Berufsschule, sonst auf Verlangen der Eltern eines Drittels der Kinder.
 
@@ -22,7 +22,8 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 
 * **Zwei Eltern sind uneins (§ 60 Abs 2):** Das Modell folgt der Entscheidung aus 2021: Es gilt die letzte Erklärung vor der Entscheidung der Schule. Ob das auch für die Einwilligung oder die Abmeldung vom Unterricht gilt, hat das Gericht nicht gesagt.
 * **Erhebliche Änderung (§ 61 Abs 3):** Das Gesetz nennt keine Beispiele. Gemeint sind die Angaben für die Akten der Schule. Ob eine Änderung erheblich ist, ist eine Eingabe.
-* **Volljährige Schüler:** Ab 18 handeln sie selbst (§ 68), die Regeln hier gelten dann nicht mehr.
+* **Erklärungen des Kindes:** Gerechnet sind hier nur Erklärungen der Eltern. Ab der 9. Schulstufe kann ein minderjähriger Schüler in den Fällen des § 68 selbst handeln, etwa eine Befreiung oder das Wiederholen beantragen, wenn er entscheidungsfähig ist und die Eltern nachweislich davon wissen. Tut er das nicht, dürfen die Eltern handeln (§ 69). Das rechnet `SchUG.Handlungsfaehigkeit`.
+* **Volljährige Schüler:** Sie handeln selbst. § 68 gilt nur für Minderjährige, und Erziehungsberechtigte haben Volljährige nicht mehr.
 
 ## Nicht modelliert
 
@@ -54,7 +55,7 @@ open AustrianLawLean.Grundlagen (Meldefrist)
 
 /-! ### Wer handeln darf (§ 60) -/
 
-/-- Eine Erklärung gegenüber der Schule zu einem Antrag. -/
+/-- Eine Erklärung eines Elternteils gegenüber der Schule zu einem Antrag. Erklärungen des Schülers selbst (§ 68) gehören nicht dazu. -/
 structure Erklaerung where
   /-- Wer sie abgibt, steht nach bürgerlichem Recht das Erziehungsrecht zu. -/
   erziehungsberechtigt : Bool
@@ -62,7 +63,7 @@ structure Erklaerung where
   stellt : Bool
   deriving DecidableEq, Repr
 
-/-- § 60: Liegt ein wirksamer Antrag vor? `es`: alle Erklärungen vor der Entscheidung der Schule, die älteste zuerst. Es zählt die letzte Erklärung eines Erziehungsberechtigten, gleich welches.
+/-- § 60: Liegt nach den Erklärungen der Eltern ein wirksamer Antrag vor? Ein eigener Antrag des Schülers (§ 68) ist damit nicht ausgeschlossen. `es`: alle Erklärungen der Eltern vor der Entscheidung der Schule, die älteste zuerst. Es zählt die letzte Erklärung eines Erziehungsberechtigten, gleich welches.
     * @key 10009600/p60/abs1
     * @key 10009600/p60/abs2 -/
 def antragLiegtVor (es : List Erklaerung) : Bool :=
@@ -100,7 +101,7 @@ def klassenelternberatungPflicht (berufsschule ersteStufe : Bool) (schueler kind
 
 /-! ### Sätze -/
 
-/-- **Ein Elternteil genügt:** Stellt eine erziehungsberechtigte Person den Antrag, liegt er vor. Ohne Erziehungsrecht bewirkt niemand etwas. -/
+/-- **Ein Elternteil genügt:** Stellt eine erziehungsberechtigte Person den Antrag, liegt er vor. Ein Elternteil ohne Erziehungsrecht bewirkt nichts. -/
 theorem ein_elternteil_genuegt :
     antragLiegtVor [⟨true, true⟩] = true ∧ antragLiegtVor [⟨false, true⟩] = false ∧ antragLiegtVor [] = false := by decide
 
@@ -113,7 +114,7 @@ theorem antrag_zurueckgezogen :
 theorem letzte_erklaerung_zaehlt (es : List Erklaerung) (stellt : Bool) : antragLiegtVor (es ++ [⟨true, stellt⟩]) = stellt := by
   simp [antragLiegtVor]
 
-/-- Erklärungen ohne Erziehungsrecht ändern nie etwas. -/
+/-- Erklärungen eines Elternteils ohne Erziehungsrecht ändern nie etwas. -/
 theorem ohne_erziehungsrecht_wirkungslos (es : List Erklaerung) (stellt : Bool) : antragLiegtVor (es ++ [⟨false, stellt⟩]) = antragLiegtVor es := by
   simp [antragLiegtVor]
 

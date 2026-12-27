@@ -90,7 +90,7 @@ theorem frage_klassenbuch :
 
 /-- **Frage:** Ihr 15-jähriger Sohn bricht die HTL ab. Sie versäumen das Perspektivengespräch, zu dem die Schule geladen hat. Droht Ihnen in Österreich eine Strafe? **Antwort:** Noch nicht. Dann lädt die Schulbehörde zu einem weiteren Termin. Kommt auch dort ohne guten Grund kein Elternteil, droht eine Geldstrafe von 150 bis 800 Euro. Es genügt, wenn einer von Ihnen hingeht. Ist Ihr Kind volljährig, müssen Sie nicht kommen. -/
 theorem frage_perspektivengespraech_strafe :
-    Suspendierung.perspektivengespraech true 9 .abmeldung = .pflicht ∧ Elternpflichten.gespraechStrafbar .pflicht true .schule false ja = nein ∧
+    Suspendierung.perspektivengespraech ⟨2027, 1, 11⟩ true 9 .abmeldung = some .pflicht ∧ Elternpflichten.gespraechStrafbar .pflicht true .schule false ja = nein ∧
     Elternpflichten.gespraechStrafbar .pflicht true .behoerde false ja = ja ∧ Elternpflichten.gespraechStrafbar .pflicht true .behoerde false nein = nein ∧
     Elternpflichten.gespraechStrafbar .pflicht true .behoerde true ja = nein ∧ Elternpflichten.gespraechStrafbar .pflicht false .behoerde false ja = nein ∧
     Kopftuchverbot.imStrafrahmen 15000 = true ∧ Kopftuchverbot.imStrafrahmen 80000 = true := by

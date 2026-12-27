@@ -9,15 +9,18 @@ Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), geltende Fassu
 
 * **Sammlungen:** nur mit Bewilligung, höchstens zwei von der Schule und zwei von der Behörde je Klasse und Schuljahr.
 * **Aufsicht:** ab 15 Minuten vor dem Unterricht, in den Pausen und beim Verlassen der Schule, nicht in der Mittagspause. Wie genau, hängt von Alter und Reife ab.
-* **Schülerkarte:** Die digitale Karte ist gratis. Für Kinder unter 14 beantragen sie die Eltern.
+* **Schülerkarte:** Die digitale Karte ist gratis. Für Kinder unter 14 beantragen sie die Eltern. Für den Antrag braucht man die ID Austria, und es gibt die Karte erst, wenn die Technik so weit ist (§ 82 Abs 26 Z 1).
 * **Schularzt:** Einmal im Schuljahr ist die Untersuchung Pflicht. Impfungen gibt es nur mit Zustimmung.
 * **Medikamente durch Lehrer:** Übertragene ärztliche Tätigkeiten übernehmen Lehrer nur freiwillig.
 
 ## Rechtsprechung
 
-Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim VwGH, `SchulunterrichtsG §…` beim VfGH, `SchUG §…` beim BVwG; nur Rechtssätze, beim BVwG Entscheidungen). § 46: beim VwGH 5 Treffer zur Fassung 1974. § 51: 17 und 15, beim BVwG 4. § 66: beim BVwG einer. Zu den §§ 44a, 57b, 66a und 66b keiner.
+Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim VwGH, `SchulunterrichtsG §…` beim VfGH, `SchUG §…` beim BVwG; nur Rechtssätze, beim BVwG Entscheidungen). § 46: beim VwGH 5 Treffer zur Fassung 1974. § 51: 17 und 15, beim BVwG 4. § 66: beim BVwG einer. Zu den §§ 44a, 57b, 66a und 66b keiner. Beim OGH am selben Tag zu § 51: ein Rechtssatz (Norm `SchUG §51`), in den Entscheidungstexten 11 Treffer (`"§ 51 Abs 3 SchUG"`) und 16 (`Aufsichtspflicht SchUG Schüler`). Ganz oder in den tragenden Teilen gelesen sind vier aus den Jahren 2021 bis 2026, vier weitere nur an den Stellen zur Aufsicht.
 
 * **VwGH 2013/09/0040, 19. 3. 2014** (`ECLI:AT:VWGH:2014:2013090040.X06`): Wie genau zu beaufsichtigen ist, richtet sich »nach dem Alter und der geistigen Reife der Schüler«. Stimmen die Eltern zu, dass ihr Kind allein geht, befreit das den Lehrer nicht. Es ist nur ein Hinweis darauf, dass das Kind reif genug ist.
+* **OGH 1 Ob 23/24z, 5. 3. 2024** (`ECLI:AT:OGH0002:2024:0010OB00023.24Z.0305.000`): Im Betreuungsteil einer Ganztagsschule gilt die Aufsichtspflicht »sowohl für die Lernzeit als auch für die Freizeit«. Verletzt sich dort ein Kind, ist das wie ein Arbeitsunfall versichert, und der Bund haftet daneben nur bei Vorsatz.
+* **OGH 1 Ob 126/26z, 4. 11. 2026** (`ECLI:AT:OGH0002:2026:0010OB00126.26Z.1104.000`): Zur Aufsicht gehören »eine Erkundigungspflicht, eine Informations- und Warnpflicht, eine Kontrollpflicht und auch eine Eingreifpflicht«. Lehrer handeln dabei hoheitlich für den Bund.
+* **OGH 1 Ob 54/24h, 27. 5. 2024** (`ECLI:AT:OGH0002:2024:0010OB00054.24H.0527.000`): Beim Schulskikurs schuldet die Schule »nur deren Ausbildung und Beaufsichtigung«, nicht die Unterkunft. Aussuchen muss sie eine geeignete.
 
 ## Zweifel
 
@@ -48,7 +51,6 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 * @nicht-modelliert 10009600/p57b/abs1/satz3: Inhalt der Karte.
 * @nicht-modelliert 10009600/p57b/abs2: Karte im Scheckkartenformat und ihre Verknüpfungen.
 * @nicht-modelliert 10009600/p57b/abs3/satz1: Die digitale Karte gilt höchstens ein Schuljahr.
-* @nicht-modelliert 10009600/p57b/abs3/satz3: Antrag mit elektronischem Identitätsnachweis.
 * @nicht-modelliert 10009600/p57b/abs3/satz4: Technische Form der digitalen Karte.
 * @nicht-modelliert 10009600/p57b/abs3/satz5: Inhalt der digitalen Karte.
 * @nicht-modelliert 10009600/p57b/abs4/satz2: Anzeige der letzten Aktualisierung.
@@ -106,11 +108,11 @@ def bewilligungNoetig (a : Sammlungsart) : Wertung := if a = .schuelervertreterA
     * @key 10009600/p46/abs1/satz2 -/
 def zustaendig (a : Sammlungsart) : Stelle := if a = .mehrereSchulen then .schulbehoerde else .schulpartner
 
-/-- § 46 Abs 1 Satz 3 und 4: Darf die Sammlung in dieser Klasse bewilligt werden? `bisher`: wie viele Sammlungen dieselbe Seite (Schule oder Behörde) in diesem Schuljahr in der Klasse schon bewilligt hat.
+/-- § 46 Abs 1 Satz 3 und 4: Darf die Sammlung in dieser Klasse bewilligt werden? `bisher`: wie viele Sammlungen dieselbe Seite (Schule oder Behörde) in diesem Schuljahr in der Klasse schon bewilligt hat. Für Sammlungen der Schülervertreter aus besonderem Anlass liest das Modell Satz 4 so: Zahl, Zweck und Zusammenhang mit der Schule sind gleich, bei Druck ist es `offen`. Ob sie überhaupt eine Bewilligung brauchen, sagt `bewilligungNoetig`.
     * @key 10009600/p46/abs1/satz3
     * @key 10009600/p46/abs1/satz4 -/
 def sammlungErlaubt (a : Sammlungsart) (bisher : Nat) (ohneDruck : Bool) (erzieherischWertvoll mitSchuleImZusammenhang : Wertung) : Wertung :=
-  if a = .schuelervertreterAnlass then .ja
+  if a = .schuelervertreterAnlass then (if ohneDruck then .ja else .offen)
   else und (ofBool (decide (bisher < 2) && ohneDruck)) (und erzieherischWertvoll mitSchuleImZusammenhang)
 
 /-- § 46 Abs 2 Satz 1, 2 und 4: Darf die Teilnahme an einer schulfremden Veranstaltung in der Schule organisiert werden? `bewilligt`: durch Forum, Schulgemeinschaftsausschuss oder Schulbehörde. `elternSchriftlich`: schriftliche Zustimmung der Eltern jedes teilnehmenden Kindes.
@@ -174,6 +176,10 @@ def kostetGeld (k : Karte) : Bool := k == .gedruckt
     * @key 10009600/p57b/abs3/satz2 -/
 def digicardSelbst (geburt tag : Datum) : Bool := decide (14 ≤ Datum.lebensalter geburt tag)
 
+/-- § 57b Abs 3 Satz 3 und § 82 Abs 26 Z 1: Kann der Antrag gestellt werden? Nur mit dem elektronischen Identitätsnachweis (ID Austria) und nur, wenn es die digitale Karte technisch schon gibt.
+    * @key 10009600/p57b/abs3/satz3 -/
+def digicardMoeglich (idAustria technischVerfuegbar : Bool) : Bool := idAustria && technischVerfuegbar
+
 /-- § 57b Abs 4 Satz 1: Bis wann dürfen die Daten höchstens beim elektronischen Identitätsnachweis gespeichert bleiben? 14 Monate.
     * @key 10009600/p57b/abs4/satz1 -/
 def speicherungBis (gespeichert : Datum) : Datum := gespeichert.plusMonate 14
@@ -235,11 +241,11 @@ def lehrerDarf (h : Handgriff) (voraussetzungen freiwillig : Bool) (zustimmung :
 
 /-! ### Sätze -/
 
-/-- **Zwei Sammlungen je Klasse und Schuljahr:** Die dritte ist nicht mehr erlaubt, außer die Schülervertreter sammeln aus besonderem Anlass. Druck macht jede andere Sammlung unzulässig. -/
+/-- **Zwei Sammlungen je Klasse und Schuljahr:** Die dritte ist nicht mehr erlaubt, außer die Schülervertreter sammeln aus besonderem Anlass. Druck macht jede andere Sammlung unzulässig, bei den Schülervertretern ist es dann offen. -/
 theorem sammlung_hoechstens_zwei :
     [0, 1, 2].map (fun n => sammlungErlaubt .nurDieseSchule n true .ja .ja) = [.ja, .ja, .nein] ∧ sammlungErlaubt .mehrereSchulen 2 true .ja .ja = .nein ∧
     sammlungErlaubt .nurDieseSchule 0 false .ja .ja = .nein ∧ sammlungErlaubt .nurDieseSchule 0 true .ja .nein = .nein ∧ sammlungErlaubt .nurDieseSchule 0 true .nein .ja = .nein ∧
-    sammlungErlaubt .schuelervertreterAnlass 2 true .ja .ja = .ja := by decide
+    sammlungErlaubt .schuelervertreterAnlass 2 true .nein .nein = .ja ∧ sammlungErlaubt .schuelervertreterAnlass 0 false .ja .ja = .offen := by decide
 
 /-- **Wer bewilligt:** für die eigene Schule die Schulpartner, für mehrere Schulen die Behörde. -/
 theorem sammlung_zustaendig :
@@ -262,10 +268,10 @@ theorem aufsicht_durch_andere_beispiele :
     aufsichtDurchAndere .ja .ja .nein .nein = .ja ∧ aufsichtDurchAndere .ja .nein .ja .ja = .ja ∧ aufsichtDurchAndere .ja .nein .ja .nein = .nein ∧
     aufsichtDurchAndere .ja .nein .nein .ja = .nein ∧ aufsichtDurchAndere .nein .ja .ja .ja = .nein := by decide
 
-/-- **Digitale Schülerkarte:** Wer am 10. März 2013 geboren ist, beantragt sie ab 10. März 2027 selbst. Sie ist gratis. -/
+/-- **Digitale Schülerkarte:** Wer am 10. März 2013 geboren ist, beantragt sie ab 10. März 2027 selbst. Sie ist gratis. Ohne ID Austria oder vor dem technischen Start geht es nicht. -/
 theorem digicard_ab_vierzehn :
     digicardSelbst ⟨2013, 3, 10⟩ ⟨2027, 3, 9⟩ = false ∧ digicardSelbst ⟨2013, 3, 10⟩ ⟨2027, 3, 10⟩ = true ∧ kostetGeld .digital = false ∧ kostetGeld .gedruckt = true ∧
-    speicherungBis ⟨2026, 9, 15⟩ = ⟨2027, 11, 15⟩ := by decide +kernel
+    digicardMoeglich true true = true ∧ digicardMoeglich false true = false ∧ digicardMoeglich true false = false ∧ speicherungBis ⟨2026, 9, 15⟩ = ⟨2027, 11, 15⟩ := by decide +kernel
 
 /-- **Schularzt:** Zur Untersuchung muss man einmal im Schuljahr, zu Impfung und Stichprobe nie. -/
 theorem schularzt_pflicht : [Massnahme.jahresuntersuchung false, .jahresuntersuchung true, .impfung, .stichprobe].map pflicht = [true, false, false, false] := by decide
