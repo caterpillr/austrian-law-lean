@@ -48,15 +48,15 @@ open AustrianLawLean.KtnFischG.Bewirtschaftung in
 theorem frage_ktn_mindestbeitrag : revierbeitragCent 2026 1500 = some 2200 := by decide
 
 open AustrianLawLean.KtnFischG.Bewirtschaftung in
-/-- **Frage:** Dürfen Sie in einen 12 Hektar großen künstlichen Speichersee mit Zustimmung des Fischereiberechtigten fangfähige Fische setzen?
+/-- **Frage:** Sie sind Fischereiausübungsberechtigter. Dürfen Sie in einen 12 Hektar großen künstlichen Speichersee mit Zustimmung des Fischereiberechtigten fangfähige Fische setzen?
 **Antwort:** Ja. Der See überschreitet 10 Hektar. -/
-theorem frage_ktn_speichersee : fangfaehigeFischeOhneGenehmigung false 1200 true = true := by decide
+theorem frage_ktn_speichersee : fangfaehigeFischeOhneGenehmigung true false 1200 true = true := by decide
 
 open AustrianLawLean.KtnFischG.Bewirtschaftung in
-/-- **Frage:** Ein Fischereiausübungsberechtigter holt nach einer Überschwemmung die auf Ihrem Feld gebliebenen Fische erst am neunten Tag. Durften Sie sie vorher fangen?
+/-- **Frage:** Nach einer Überschwemmung liegen Fische auf Ihrem Feld. Das Wasser ist seit neun Tagen abgelaufen und der Fischereiausübungsberechtigte hat nichts getan. Dürfen Sie sie jetzt fangen?
 **Antwort:** Ja. Nach einer Woche dürfen Sie als Eigentümer die Fische nehmen. -/
 theorem frage_ktn_ueberflutung :
-    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ (some ⟨2026, 6, 10⟩) ⟨2026, 6, 10⟩ nein = ja := by decide +kernel
+    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ none ⟨2026, 6, 10⟩ nein = some ja := by decide +kernel
 
 open AustrianLawLean.KtnFischG.Bewirtschaftung in
 /-- **Frage:** Ein Kraftwerksbetreiber in Kärnten verständigt vor einer Stauraumspülung so spät, dass die Fische nicht mehr geborgen werden können. Ist das strafbar?

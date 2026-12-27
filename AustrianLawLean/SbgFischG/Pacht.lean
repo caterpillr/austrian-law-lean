@@ -36,7 +36,7 @@ Zitate (Wortlaut aus dem RIS-Text):
 ## Geltungsbeginn
 
 Die modellierten Fassungen der §§ 4, 5 und 8 gelten seit 24. März 2020 (`inkraft`). Frühere Fassungen sind nicht
-gelesen: Jede Funktion, die ein Datum erhält, gibt davor `none`.
+gelesen: Jede Funktion mit Stichtag gibt davor `none` (`unterpachtDauerPasst` vergleicht nur zwei Enddaten).
 
 ## Rechtsprechung
 
@@ -71,7 +71,7 @@ namespace AustrianLawLean.SbgFischG.Pacht
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
-open AustrianLawLean.Grundlagen.Fristende (rechtzeitigAvgOderArt5)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigAvgOderArt5 rechtzeitigMitOderOhneVerschiebung)
 
 /-- Ab diesem Tag gelten die modellierten Fassungen der §§ 4, 5 und 8. -/
 def inkraft : Datum := ⟨2020, 3, 24⟩
@@ -162,14 +162,20 @@ theorem uebermittlung_grenze :
     uebermittlungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ = some nein := by decide +kernel
 
 /-- § 4 Abs 4 Satz 3: Kann der Verband an diesem Tag noch eine Änderung auftragen? Nach sechs Wochen ab Vorlage „kann
-ein solcher Auftrag nicht mehr ergehen“. -/
+ein solcher Auftrag nicht mehr ergehen“. Höchstfrist der Behörde: Ob ein Ende am freien Tag verschoben wird, ist offen. -/
 def auftragNochZulaessig (vorlage auftrag : Datum) : Option Wertung :=
-  abGeltung vorlage (rechtzeitigAvgOderArt5 (vorlage.plusTage 42) auftrag)
+  abGeltung vorlage (rechtzeitigMitOderOhneVerschiebung (vorlage.plusTage 42) auftrag)
 
 /-- Am 42. Tag ja, am 43. nicht mehr; dann gilt der Vertrag als zur Kenntnis genommen. -/
 theorem auftrag_grenze :
     auftragNochZulaessig ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ = some ja ∧
     auftragNochZulaessig ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ = some nein := by decide +kernel
+
+/-- Fristende am Samstag, 18. April 2026: Am Montag ist es offen. -/
+theorem auftrag_wochenende :
+    auftragNochZulaessig ⟨2026, 3, 7⟩ ⟨2026, 4, 18⟩ = some ja ∧
+    auftragNochZulaessig ⟨2026, 3, 7⟩ ⟨2026, 4, 20⟩ = some offen ∧
+    auftragNochZulaessig ⟨2026, 3, 7⟩ ⟨2026, 4, 21⟩ = some nein := by decide +kernel
 
 /-- § 4 Abs 4 Satz 2 und 4: Frist von drei Monaten, den geänderten Vertrag vorzulegen oder den Bewirtschafter bekannt zu
 geben; sonst wird der Vertrag für unwirksam erklärt. -/
@@ -240,7 +246,7 @@ def karteFehlt (karteSeit : Option Datum) (jahr : Nat) (stichtag : Datum) : Opti
     (if Datum.le stichtag ⟨jahr, 4, 30⟩ then nein
      else match karteSeit with
        | none => ja
-       | some s => Wertung.nicht (rechtzeitigAvgOderArt5 ⟨jahr, 4, 30⟩ s))
+       | some s => Wertung.nicht (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 4, 30⟩ s))
 
 /-- Mit Karte vom 30. April liegt nichts vor, mit Karte ab 1. Mai 2026 schon (der 30. April 2026 ist ein Donnerstag). -/
 theorem karteFehlt_grenze :
@@ -249,10 +255,11 @@ theorem karteFehlt_grenze :
     karteFehlt none 2026 ⟨2026, 4, 30⟩ = some nein ∧
     karteFehlt none 2026 ⟨2026, 5, 1⟩ = some ja := by decide +kernel
 
-/-- Fällt der 30. April auf einen Sonntag (2028, der 1. Mai ist Feiertag), genügt eine Karte ab Dienstag, 2. Mai, noch;
-ab 3. Mai nicht mehr (Verschiebung wie bei § 33 Abs 2 AVG und Art 5 EuFrÜb, Lesart). -/
+/-- Fällt der 30. April auf einen Sonntag (2028, der 1. Mai ist Feiertag), sagt der Text nicht, ob eine Karte ab Dienstag,
+2. Mai, noch genügt (`offen`, Lesart); ab 3. Mai fehlt sie jedenfalls. -/
 theorem karteFehlt_sonntag :
-    karteFehlt (some ⟨2028, 5, 2⟩) 2028 ⟨2028, 6, 1⟩ = some nein ∧
+    karteFehlt (some ⟨2028, 4, 30⟩) 2028 ⟨2028, 6, 1⟩ = some nein ∧
+    karteFehlt (some ⟨2028, 5, 2⟩) 2028 ⟨2028, 6, 1⟩ = some offen ∧
     karteFehlt (some ⟨2028, 5, 3⟩) 2028 ⟨2028, 6, 1⟩ = some ja := by decide +kernel
 
 /-! ## Bewirtschafter (§ 8) -/
@@ -289,12 +296,17 @@ theorem pflichtentraeger_faelle :
     pflichtentraeger true false = .bewirtschafter ∧ pflichtentraeger true true = .bewirtschafter := by decide
 
 /-- § 8 Abs 3 letzter Satz: Kann die Bestellung noch für unwirksam erklärt werden? Drei Monate ab Einlangen der
-Anzeige. -/
+Anzeige. Höchstfrist der Behörde: Ob ein Ende am freien Tag verschoben wird, ist offen. -/
 def unwirksamErklaerbar (einlangen bescheid : Datum) : Option Wertung :=
-  abGeltung einlangen (rechtzeitigAvgOderArt5 (einlangen.plusMonate 3) bescheid)
+  abGeltung einlangen (rechtzeitigMitOderOhneVerschiebung (einlangen.plusMonate 3) bescheid)
 
 theorem unwirksam_grenze :
     unwirksamErklaerbar ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = some ja ∧
     unwirksamErklaerbar ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ = some nein := by decide +kernel
+
+/-- Fristende am Samstag, 4. Juli 2026: Am Montag ist es offen. -/
+theorem unwirksam_wochenende :
+    unwirksamErklaerbar ⟨2026, 4, 4⟩ ⟨2026, 7, 4⟩ = some ja ∧ unwirksamErklaerbar ⟨2026, 4, 4⟩ ⟨2026, 7, 6⟩ = some offen ∧
+    unwirksamErklaerbar ⟨2026, 4, 4⟩ ⟨2026, 7, 7⟩ = some nein := by decide +kernel
 
 end AustrianLawLean.SbgFischG.Pacht

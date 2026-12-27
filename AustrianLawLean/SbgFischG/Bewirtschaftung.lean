@@ -146,8 +146,9 @@ theorem besatz_faelle :
     besatzZulaessig .heimisch true false false false true true = nein ∧
     besatzZulaessig .heimisch true false false false true false = offen := by decide
 
-/-- § 11 Abs 2 Satz 2: die Bewilligung. `nein` bei invasiver Art, sonst die Wertung, ob nachteilige Folgen auszuschließen
-sind. -/
+/-- § 11 Abs 2 Satz 2: die Bewilligung. `nein` bei invasiver Art, sonst die Wertung, ob weder eine wesentliche Beeinträchtigung
+der fischereiwirtschaftlichen Verhältnisse noch sonst abträgliche Folgen zu erwarten sind und den Zielen des § 1 nicht
+widersprochen wird. -/
 def bewilligungMoeglich (invasiv : Bool) (ohneNachteil : Wertung) : Wertung :=
   if invasiv then nein else ohneNachteil
 
@@ -155,24 +156,26 @@ theorem bewilligung_invasiv (w : Wertung) : bewilligungMoeglich true w = nein �
 
 /-! ## Verständigung bei Trockenlegung, Räumung, Spülung (§ 14 Abs 1 und 3) -/
 
-/-- § 14 Abs 1: Hat der Betreiber rechtzeitig verständigt? Außer im Notstandsfall mindestens drei Wochen (21 Tage) vor
-der Ausführung; im Notstandsfall „unverzüglich“ (Wertung). -/
-def verstaendigungRechtzeitig (verstaendigt ausfuehrung : Datum) (notstand : Bool) (unverzueglich : Wertung) : Option Wertung :=
+/-- § 14 Abs 1: Hat der Betreiber rechtzeitig verständigt? Außer im Notstandsfall „zeitgerecht“ (Wertung), mindestens aber drei Wochen
+(21 Tage) vor der Ausführung; im Notstandsfall „unverzüglich“ (Wertung). -/
+def verstaendigungRechtzeitig (verstaendigt ausfuehrung : Datum) (notstand : Bool) (unverzueglich zeitgerecht : Wertung) :
+    Option Wertung :=
   abGeltung ausfuehrung
     (if notstand then unverzueglich
-     else ofBool (verstaendigt.toTag + 21 ≤ ausfuehrung.toTag))
+     else if verstaendigt.toTag + 21 ≤ ausfuehrung.toTag then zeitgerecht else nein)
 
-/-- 21 Tage davor genügt, 20 Tage davor nicht. -/
+/-- 20 Tage davor genügt nie; bei 21 Tagen entscheidet noch „zeitgerecht“. -/
 theorem verstaendigung_grenze :
-    verstaendigungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 23⟩ false offen = some ja ∧
-    verstaendigungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 3, 23⟩ false offen = some nein := by decide +kernel
+    verstaendigungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 23⟩ false offen ja = some ja ∧
+    verstaendigungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 23⟩ false offen offen = some offen ∧
+    verstaendigungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 3, 23⟩ false offen ja = some nein := by decide +kernel
 
 /-- Im Notstandsfall zählt die Frist nicht. -/
-theorem verstaendigung_notstand (v a : Datum) (w : Wertung) (h : Datum.lt a inkraft = false) :
-    verstaendigungRechtzeitig v a true w = some w := by
+theorem verstaendigung_notstand (v a : Datum) (w z : Wertung) (h : Datum.lt a inkraft = false) :
+    verstaendigungRechtzeitig v a true w z = some w := by
   simp [verstaendigungRechtzeitig, abGeltung, h]
 
-example : verstaendigungRechtzeitig ⟨2026, 3, 20⟩ ⟨2026, 3, 21⟩ true ja = some ja := by decide
+example : verstaendigungRechtzeitig ⟨2026, 3, 20⟩ ⟨2026, 3, 21⟩ true ja offen = some ja := by decide
 
 /-- § 14 Abs 3: Information des Verbandes und des Bewirtschafters mindestens eine Woche vor der Fischbestandsuntersuchung. -/
 def informationRechtzeitig (information massnahme : Datum) : Option Wertung :=

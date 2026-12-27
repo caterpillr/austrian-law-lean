@@ -46,7 +46,7 @@ LVwG vier Entscheidungen (zu §§ 39, 49, 51, 52; keine zu den hier gerechneten 
 früheren Fassung (Regeldauer zehn, verkürzt mindestens fünf Jahre):
 
 * VwGH 19. 12. 2006, 2006/03/0167, ECLI:AT:VWGH:2006:2006030167.X02: Unzulässig sei eine Abrede, »etwa einer unbestimmten Pachtdauer mit jährlichem Kündigungsrecht«.
-  Auf die geltende Mindestdauer übertragen ist das eine **Analogie**; das Modell sagt für einen unbefristeten Vertrag
+  Auf die geltende Mindestdauer übertragen wäre das eine **Analogie**; das Modell sagt für jeden unbefristeten Vertrag
   `offen` (`pachtdauer_unbefristet`).
 
 ## Befunde
@@ -73,7 +73,7 @@ namespace AustrianLawLean.KtnFischG.Pacht
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
-open AustrianLawLean.Grundlagen.Fristende (rechtzeitigAvgOderArt5)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigAvgOderArt5 rechtzeitigMitOderOhneVerschiebung)
 
 /-- Die jüngste der gelesenen Fassungen (§ 17). -/
 def inkraft : Datum := ⟨2022, 9, 23⟩
@@ -110,13 +110,18 @@ theorem verwalter_faelle :
     verwalterNoetig (.einzelperson true) false = false ∧ verwalterNoetig (.einzelperson false) false = true ∧
     verwalterNoetig .mehrheit false = true ∧ verwalterNoetig .juristisch false = true := by decide
 
-/-- § 12 Abs 3 Satz 4: Kann die Bestellung noch für unwirksam erklärt werden (drei Monate ab Einlangen der Anzeige)? -/
+/-- § 12 Abs 3 Satz 4: Kann die Bestellung noch für unwirksam erklärt werden (drei Monate ab Einlangen der Anzeige)? Höchstfrist der Behörde: Ob ein Ende am freien Tag verschoben wird, ist offen. -/
 def verwalterUnwirksamErklaerbar (einlangen bescheid : Datum) : Option Wertung :=
-  abGeltung einlangen (rechtzeitigAvgOderArt5 (einlangen.plusMonate 3) bescheid)
+  abGeltung einlangen (rechtzeitigMitOderOhneVerschiebung (einlangen.plusMonate 3) bescheid)
 
 theorem verwalter_frist_grenze :
     verwalterUnwirksamErklaerbar ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = some ja ∧
     verwalterUnwirksamErklaerbar ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ = some nein := by decide +kernel
+
+/-- Fristende am Samstag, 4. Juli 2026: Am Montag ist es offen. -/
+theorem verwalter_frist_wochenende :
+    verwalterUnwirksamErklaerbar ⟨2026, 4, 4⟩ ⟨2026, 7, 4⟩ = some ja ∧ verwalterUnwirksamErklaerbar ⟨2026, 4, 4⟩ ⟨2026, 7, 6⟩ = some offen ∧
+    verwalterUnwirksamErklaerbar ⟨2026, 4, 4⟩ ⟨2026, 7, 7⟩ = some nein := by decide +kernel
 
 /-! ## Vertrag, Anzeige und Nichtigkeit (§§ 15, 16) -/
 
@@ -137,13 +142,18 @@ theorem vertragsanzeige_grenze :
     vertragsanzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = some ja ∧
     vertragsanzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = some nein := by decide +kernel
 
-/-- § 15 Abs 3 Satz 2: Kann die Behörde die Mängel noch feststellen (drei Monate nach der Anzeige)? -/
+/-- § 15 Abs 3 Satz 2: Kann die Behörde die Mängel noch feststellen (drei Monate nach der Anzeige)? Höchstfrist der Behörde: Ob ein Ende am freien Tag verschoben wird, ist offen. -/
 def feststellungNochMoeglich (anzeige bescheid : Datum) : Option Wertung :=
-  abGeltung anzeige (rechtzeitigAvgOderArt5 (anzeige.plusMonate 3) bescheid)
+  abGeltung anzeige (rechtzeitigMitOderOhneVerschiebung (anzeige.plusMonate 3) bescheid)
 
 theorem feststellung_grenze :
     feststellungNochMoeglich ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = some ja ∧
     feststellungNochMoeglich ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ = some nein := by decide +kernel
+
+/-- Fristende am Samstag, 4. Juli 2026: Am Montag ist es offen. -/
+theorem feststellung_wochenende :
+    feststellungNochMoeglich ⟨2026, 4, 4⟩ ⟨2026, 7, 4⟩ = some ja ∧ feststellungNochMoeglich ⟨2026, 4, 4⟩ ⟨2026, 7, 6⟩ = some offen ∧
+    feststellungNochMoeglich ⟨2026, 4, 4⟩ ⟨2026, 7, 7⟩ = some nein := by decide +kernel
 
 /-- § 16 Abs 1: Die Pachtdauer beträgt mindestens fünf Jahre: Der letzte Tag liegt frühestens am Tag vor dem fünften
 Jahrestag des Beginns. `letzterTag = none`: auf unbestimmte Zeit, `offen` (Analogie zu VwGH 2006/03/0167, Dateikopf). -/
@@ -157,8 +167,9 @@ theorem pachtdauer_grenze :
     pachtdauerGenuegt ⟨2026, 1, 1⟩ (some ⟨2030, 12, 31⟩) = some ja ∧
     pachtdauerGenuegt ⟨2026, 1, 1⟩ (some ⟨2030, 12, 30⟩) = some nein := by decide +kernel
 
-/-- Rechtsprechungssatz (Analogie zu VwGH 2006/03/0167, ECLI:AT:VWGH:2006:2006030167.X02): Ein unbefristeter Vertrag erfüllt
-die Mindestdauer nicht ohne Weiteres. -/
+/-- Lesart des Modells: Ein unbefristeter Vertrag ist `offen`. Der Rechtssatz zur früheren Fassung (Dateikopf) hält eine
+unbestimmte Dauer mit jährlichem Kündigungsrecht für unzulässig; als harte Bedingung des geltenden Textes rechnet das
+Modell das nicht. -/
 theorem pachtdauer_unbefristet : pachtdauerGenuegt ⟨2026, 1, 1⟩ none = some offen := by decide
 
 /-! ## Eignung des Pächters (§ 17) -/
@@ -191,14 +202,16 @@ theorem paechterEignung_herkunft :
     geeignet { musterPaechter with eigenverantwortlich := false } = false := by decide
 
 /-- § 17 Abs 2 lit a und b: Ist die Genehmigung zu versagen? Ohne eigenverantwortliche Ausübung oder ohne drei Jahre Karte;
-lit c (sonstige öffentliche Interessen) ist eine Wertung. `karteMonate` zählt die
-ununterbrochene Zeit mit Karte oder gleichartiger Bescheinigung. -/
-def genehmigungZuVersagen (p : Paechter) (oeffentlicheInteressen : Wertung) : Wertung :=
-  if !p.eigenverantwortlich || decide (p.karteMonate < 36) then ja else oeffentlicheInteressen
+lit c (sonstige öffentliche Interessen) ist eine Wertung. `karteMonateJederStaat` zählt die ununterbrochene Zeit mit
+Karte oder gleichartiger Bescheinigung irgendeines Staates (lit b). Abs 1 lit b verlangt für `geeignet` trotzdem die Karte
+eines österreichischen Landes oder eines EU- oder EWR-Staates (`karteMonate`): Die beiden Absätze zählen verschieden. -/
+def genehmigungZuVersagen (p : Paechter) (karteMonateJederStaat : Nat) (oeffentlicheInteressen : Wertung) : Wertung :=
+  if !p.eigenverantwortlich || decide (karteMonateJederStaat < 36) then ja else oeffentlicheInteressen
 
 theorem versagen_faelle :
-    genehmigungZuVersagen musterPaechter nein = nein ∧ genehmigungZuVersagen musterPaechter offen = offen ∧
-    genehmigungZuVersagen { musterPaechter with karteMonate := 35 } nein = ja := by decide
+    genehmigungZuVersagen musterPaechter 36 nein = nein ∧ genehmigungZuVersagen musterPaechter 36 offen = offen ∧
+    genehmigungZuVersagen musterPaechter 35 nein = ja ∧
+    genehmigungZuVersagen { musterPaechter with karteMonate := 0 } 48 nein = nein := by decide
 
 /-- § 17 Abs 4: Darf an einen Verein verpachtet werden? Zweck und Sicherung der Pflichten (lit a), Verwalter nach Abs 1
 (lit b), gesetzesgemäße Ausübung nach der Satzung (lit c). -/
@@ -210,10 +223,10 @@ theorem verein_gdw (a b c d : Bool) :
   cases a <;> cases b <;> cases c <;> cases d <;> decide
 
 /-- § 17 Abs 5: Mitpächter: jede Person muss die Voraussetzungen erfüllen. -/
-def mitpachtZulaessig (p : List Paechter) : Bool := p.all geeignet
+def mitpachtZulaessig (p : List Paechter) : Bool := !p.isEmpty && p.all geeignet
 
 theorem mitpacht_einer_reicht_nicht :
-    mitpachtZulaessig [musterPaechter, musterPaechter] = true ∧
+    mitpachtZulaessig [musterPaechter, musterPaechter] = true ∧ mitpachtZulaessig [] = false ∧
     mitpachtZulaessig [musterPaechter, { musterPaechter with karteMonate := 12 }] = false := by decide
 
 /-! ## Unterverpachtung und Auflösung (§§ 18, 19) -/

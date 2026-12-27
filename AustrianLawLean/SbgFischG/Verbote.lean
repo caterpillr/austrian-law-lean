@@ -49,8 +49,8 @@ ist zitiert.
 
 * § 23 Abs 1 und 2 (sachgemäß und weidgerecht im Übrigen: Wertungen), Abs 4 (Verordnung), Abs 5 Z 1 (Reusen in Wehren mit
   den Ausnahmen für Untersuchungen).
-* § 23 Abs 5 Z 2 letzter Satz (Fangnetze während des Abfischens), § 24 Abs 6 (Befreiung von der Bewilligung: nur die
-  Informationsfristen).
+* § 23 Abs 5 Z 2 letzter Satz (Fangnetze während des Abfischens); § 24 Abs 6: Anforderungen an bewilligungsfreie
+  Befischungen.
 * § 24 Abs 2 (Parteien), Abs 3 Z 3 bis 5 (Eignung des Geräts, Hilfseinrichtungen, Zielverträglichkeit: als Wertung
   `uebrige`), Abs 5 Satz 2 (Mitführen), Abs 7 (Neubesatz nach gänzlichem Ausfang).
 * § 25 (Schutz vor freilebenden Tieren).
@@ -86,9 +86,19 @@ inductive Mittel where
   | ausFahrzeug
   deriving DecidableEq, Repr
 
-/-- § 23 Abs 3: Ist der Fang so nicht weidgerecht? `elektroBewilligt` betrifft nur den Strom (§ 24), `wirbeltierGestattet`
+/-- § 24 Abs 1 und 6: Lässt § 24 den Strom zu? Mit Bewilligung, oder ohne sie bei wiederkehrenden Untersuchungen nach der
+Wasserrahmenrichtlinie und zur Vermeidung ernster Schäden durch den Bewirtschafter oder dessen Beauftragte. Die nach
+Abs 6 sinngemäß geltenden Anforderungen (Abs 3 Z 2 bis 5, Abs 5 Satz 2) sind nicht gerechnet. -/
+def stromNachParagraph24 (bewilligt wrrlUntersuchung schadensabwehrBewirtschafter : Bool) : Bool :=
+  bewilligt || wrrlUntersuchung || schadensabwehrBewirtschafter
+
+theorem strom_bewilligungsfrei :
+    stromNachParagraph24 false true false = true ∧ stromNachParagraph24 false false true = true ∧
+    stromNachParagraph24 false false false = false := by decide
+
+/-- § 23 Abs 3: Ist der Fang so nicht weidgerecht? `stromNach24` (siehe `stromNachParagraph24`) betrifft nur den Strom, `wirbeltierGestattet`
 nur den Köder. Andere Mittel sind damit nicht erlaubt, sie stehen nur nicht in dieser Aufzählung. -/
-def nichtWeidgerecht : Mittel → (elektroBewilligt wirbeltierGestattet : Bool) → Bool
+def nichtWeidgerecht : Mittel → (stromNach24 wirbeltierGestattet : Bool) → Bool
   | .elektrischerStrom, b, _ => !b
   | .lebendesWirbeltierAlsKoeder, _, g => !g
   | _, _, _ => true
