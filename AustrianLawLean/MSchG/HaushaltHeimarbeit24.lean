@@ -39,11 +39,22 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 27. Dezember 2026: `Justiz` `MuttSchG §27` und `§31`, `MSchG 1979 §24`, `§25`, `§27`, `§31` (je
 0 Treffer).
 
+## Offene Fragen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* § 27 Satz 1 weicht „von § 10 Abs. 3“ ab und sagt „nur dann“; § 10 Abs 4 lässt bei Karenz im zweiten und Teilzeit im
+  zweiten bis vierten Lebensjahr weitere Gründe zu. Eine Lesart: § 27 ersetzt nur Abs 3, Abs 4 bleibt. Andere Lesart:
+  „nur dann“ schließt auch Abs 4 aus. Das Modell antwortet in diesem Fall `offen`.
+* Ein rechtskräftiges Urteil, das ohne Grund des § 27 zustimmt: § 27 Satz 2 erklärt nur die Kündigung „entgegen diesen
+  Vorschriften“ für unwirksam und sagt zum Urteil nichts. `kuendigungHaushalt` antwortet dann nicht (`none`).
+
 ## Befunde
 
-* **Im Haushalt nur drei Gründe (`mschg_haushalt_kuendigung`):** Wirtschaftliche Verhältnisse, Wegfall des
-  Beschäftigungsgrundes oder Einverständnis in der Tagsatzung nach Belehrung; ohne einen davon ist eine Kündigung mit
-  Zustimmung nicht zu haben.
+* **Im Haushalt andere Gründe als sonst (`mschg_haushalt_kuendigung`):** Statt der Gründe des § 10 Abs 3 gibt es nur drei:
+  Die Familie kann sich keine Hilfe mehr leisten, der Grund der Anstellung ist weg, oder die Dienstnehmerin stimmt vor
+  Gericht nach Belehrung zu.
+* **Offen bei Karenz im zweiten Jahr (`mschg_haushalt_kuendigung`):** Ob daneben die Gründe des § 10 Abs 4 gelten,
+  entscheidet der Text nicht.
 * **Heimarbeit zählt zusammen (`mschg_heimarbeit_menge`):** Die acht Stunden gelten für alle Auftraggeber zusammen.
 
 ## Annahmen
@@ -54,7 +65,8 @@ Abgefragt am 27. Dezember 2026: `Justiz` `MuttSchG §27` und `§31`, `MSchG 1979
 ## Nicht modelliert
 
 * Ob eine Dienstnehmerin unter das Hausgehilfen- und Hausangestelltengesetz fällt (Eingabe).
-* Verfahren vor dem Arbeitsinspektorat (§ 31 Abs 2 Satz 5) und die Klage nach Abs 5.
+* Verfahren vor dem Arbeitsinspektorat (§ 31 Abs 2 Satz 5) und das Verfahren der Klage nach Abs 5 (ob geklagt werden
+  kann und wonach gerechnet wird, steht in `klageMoeglich` und `berechnungsgrundlagen`).
 * Welcher der beiden Maßstäbe des § 31 Abs 5 Satz 2 bei Gesamtvertrag oder Tarif vorgeht: Der Text sagt „oder“.
 
 Keine Rechtsauskunft. Siehe README.
@@ -103,20 +115,33 @@ def anwendbar25 (v : Vorschrift25) (hausgemeinschaftAufgeloest : Bool) : Bool :=
 def zustimmungsgrund27 (kannNichtBeschaeftigen grundWeggefallen einverstandenNachBelehrung : Wertung) : Wertung :=
   Wertung.oder (Wertung.oder kannNichtBeschaeftigen grundWeggefallen) einverstandenNachBelehrung
 
-/-- § 27: Folge einer Kündigung im Haushalt. Eine Zustimmung ohne Grund nach § 27 gibt es nicht zu erteilen; ohne
-    wirksame Zustimmung ist die Kündigung rechtsunwirksam (Satz 2), außer bei Unkenntnis (§ 10 Abs 2).
+/-- § 27 Satz 1 mit § 10 Abs 4: Darf das Gericht zustimmen? `abs4Gruende`: die Voraussetzungen des § 10 Abs 4 (Karenz im
+    zweiten Lebensjahr oder Teilzeit, Klage nach dem ersten, personen- oder betriebsbezogene Gründe) liegen vor. Ob sie im
+    Haushalt neben § 27 zählen, lässt der Text offen. -/
+def zustimmungErteilbar27 (grund27 abs4Gruende : Wertung) : Wertung :=
+  Wertung.oder grund27 (Wertung.und abs4Gruende .offen)
+
+/-- § 27: Folge einer Kündigung im Haushalt. Ohne Zustimmung ist sie rechtsunwirksam (Satz 2), außer bei Unkenntnis
+    (§ 10 Abs 2). Hat das Gericht rechtskräftig zugestimmt, obwohl kein Grund vorlag, sagt § 27 nicht, ob das Urteil
+    gilt: `none`, wenn es darauf ankommt.
     @key 10008464/p27/t1/satz2 -/
-def kuendigungHaushalt (lage : Lage) (kenntnis nachgemeldet grund zustimmungErteilt : Bool) : Kuendigung :=
-  kuendigung lage kenntnis nachgemeldet (grund && zustimmungErteilt)
+def kuendigungHaushalt (lage : Lage) (kenntnis nachgemeldet grund zustimmungErteilt : Bool) : Option Kuendigung :=
+  if zustimmungErteilt && !grund && kuendigung lage kenntnis nachgemeldet false == .rechtsunwirksam then none
+  else some (kuendigung lage kenntnis nachgemeldet (grund && zustimmungErteilt))
 
 theorem mschg_haushalt_kuendigung :
     zustimmungsgrund27 .nein .nein .nein = .nein ∧ zustimmungsgrund27 .ja .nein .nein = .ja ∧
     zustimmungsgrund27 .nein .ja .nein = .ja ∧ zustimmungsgrund27 .nein .nein .ja = .ja ∧
     zustimmungsgrund27 .nein .offen .nein = .offen ∧
-    kuendigungHaushalt .schwanger true false false true = .rechtsunwirksam ∧
-    kuendigungHaushalt .schwanger false false false false = .wirksamOhneKenntnis ∧
-    kuendigungHaushalt .schwanger true false true false = .rechtsunwirksam ∧
-    kuendigungHaushalt .schwanger true false true true = .wirksamMitGerichtszustimmung ∧
+    zustimmungErteilbar27 .ja .nein = .ja ∧ zustimmungErteilbar27 .nein .nein = .nein ∧
+    zustimmungErteilbar27 .nein .ja = .offen ∧ zustimmungErteilbar27 .offen .nein = .offen ∧
+    kuendigungHaushalt .schwanger true false false true = none ∧
+    kuendigungHaushalt .schwanger false false false true = some .wirksamOhneKenntnis ∧
+    kuendigungHaushalt .schwanger false false false false = some .wirksamOhneKenntnis ∧
+    kuendigungHaushalt .schwanger true false true false = some .rechtsunwirksam ∧
+    kuendigungHaushalt .schwanger true false false false = some .rechtsunwirksam ∧
+    kuendigungHaushalt .schwanger true false true true = some .wirksamMitGerichtszustimmung ∧
+    kuendigungHaushalt (.nachEntbindung 4) true false false true = some .keinSonderschutz ∧
     haushaltsregeln .ja .ja .ja = .ja ∧ haushaltsregeln .ja .ja .nein = .nein ∧
     haushaltsregeln .ja .nein .ja = .nein ∧ haushaltsregeln .nein .ja .ja = .nein ∧
     haushaltsregeln .offen .ja .ja = .offen ∧
@@ -125,10 +150,42 @@ theorem mschg_haushalt_kuendigung :
 
 /-! ## Heimarbeit (§ 31) -/
 
-/-- § 31 Abs 1: Auf die Beschäftigung mit Heimarbeit sind die Abschnitte 2 bis 7 mit den Abweichungen der Abs 2 und 3
-    anzuwenden: Die §§ 6 bis 8 werden zur Mengen- und Lieferfristregel (Abs 2), Kündigung und Entlassung umfassen den
-    Ausschluss von der Ausgabe (Abs 3). Hier die Gleichstellung.
-    @key 10008464/p31/abs1, 10008464/p31/abs3 -/
+/-- Welche Bestimmung der Abschnitte 2 bis 7 gemeint ist. -/
+inductive Vorschrift31 where
+  /-- §§ 6 bis 8. -/
+  | p6bis8
+  /-- §§ 10 und 12. -/
+  | p10und12
+  | andere
+  deriving DecidableEq, Repr
+
+/-- Wie sie auf eine Heimarbeiterin wirkt. -/
+inductive Fassung31 where
+  | unveraendert
+  /-- Mengen- und Lieferfristregel des Abs 2. -/
+  | mengeUndFrist
+  /-- Der Ausschluss von der Ausgabe steht Kündigung und Entlassung gleich (Abs 3). -/
+  | ausschlussGleich
+  /-- § 31 sagt dazu nichts. -/
+  | nichtNach31
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 31 Abs 1: Die Abschnitte 2 bis 7 gelten für Heimarbeiterinnen „hinsichtlich ihrer Beschäftigung mit Heimarbeit“,
+    mit den Abweichungen der Abs 2 und 3.
+    @key 10008464/p31/abs1 -/
+def anwendbar31 (heimarbeiterin : Wertung) (betrifftHeimarbeit : Bool) (v : Vorschrift31) : Fassung31 :=
+  match heimarbeiterin with
+  | .nein => .nichtNach31
+  | .offen => .offen
+  | .ja => if !betrifftHeimarbeit then .nichtNach31
+    else match v with
+      | .p6bis8 => .mengeUndFrist
+      | .p10und12 => .ausschlussGleich
+      | .andere => .unveraendert
+
+/-- § 31 Abs 3: Der Ausschluss von der Ausgabe von Heimarbeit ist einer Kündigung gleichzuhalten.
+    @key 10008464/p31/abs3 -/
 def kuendigungHeimarbeit (lage : Lage) (kenntnis nachgemeldet ausschlussMitZustimmung : Bool) : Kuendigung :=
   kuendigung lage kenntnis nachgemeldet ausschlussMitZustimmung
 
@@ -154,6 +211,9 @@ theorem mschg_heimarbeit_menge :
     mengeZulaessig [300, 181] = false ∧
     lieferfristZulaessig [6, 19] false = true ∧ lieferfristZulaessig [20] false = false ∧
     lieferfristZulaessig [5] false = false ∧ lieferfristZulaessig [10] true = false ∧
+    anwendbar31 .ja true .p6bis8 = .mengeUndFrist ∧ anwendbar31 .ja true .p10und12 = .ausschlussGleich ∧
+    anwendbar31 .ja true .andere = .unveraendert ∧ anwendbar31 .ja false .p10und12 = .nichtNach31 ∧
+    anwendbar31 .nein true .p10und12 = .nichtNach31 ∧ anwendbar31 .offen true .andere = .offen ∧
     mitteilungErfuellt 2 2 = some true ∧ mitteilungErfuellt 2 1 = some false ∧ mitteilungErfuellt 1 0 = none ∧
     kuendigungHeimarbeit .schwanger true false false = .rechtsunwirksam ∧
     kuendigungHeimarbeit .schwanger false false false = .wirksamOhneKenntnis ∧

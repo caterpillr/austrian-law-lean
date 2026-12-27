@@ -580,15 +580,18 @@ theorem wirkt_karenzaustritt (beginn letzter erklaerung : Datum) (h1 : Datum.lt 
     Dauer.zahl]
   rfl
 
-/-- Karenz nach abgelehnter Elternteilzeit (§ 23 Abs 17 MSchG): die Wochenfrist der Tabelle ab der Rechtskraft. -/
+/-- Karenz nach abgelehnter Elternteilzeit (§ 23 Abs 17 MSchG): die Wochenfrist der Tabelle ab der Rechtskraft, für die
+    Bundesbeamtin. -/
 theorem wirkt_karenz_ablehnung (r : Grundlagen.Fristende.Regel) (rk meldung ende : Datum)
     (k : MSchG.AdoptionKarenzRechte15c.Karenzfall) (h1 : Datum.lt meldung rk = false)
-    (h2 : Datum.lt k.geburt ⟨2023, 11, 1⟩ = false) :
-    MSchG.OeffentlicherDienst23.meldungNachRechtskraft r rk meldung ende k =
-      some (Grundlagen.Wertung.Wertung.und (k.reichtBis ende)
+    (h2 : MSchG.OeffentlicherDienst23.ab2023
+      (MSchG.AdoptionKarenzRechte15c.massgeblicherTag k.geburt k.aufnahme) = true) :
+    MSchG.OeffentlicherDienst23.meldungNachRechtskraft .bund .bundesbeamtin true r rk meldung ende k =
+      .regel (.bekanntgabe (Grundlagen.Wertung.Wertung.und (k.reichtBis ende)
         ((r.ende (argKalender .offen) (rk.plusTage (7 * (dauer .karenzNachAblehnung).zahl)).toTag).rechtzeitig
-          meldung.toTag)) := by
-  simp [MSchG.OeffentlicherDienst23.meldungNachRechtskraft, h1, h2, dauer, Dauer.zahl]
+          meldung.toTag))) := by
+  simp [MSchG.OeffentlicherDienst23.meldungNachRechtskraft, MSchG.OeffentlicherDienst23.pruefe,
+    MSchG.OeffentlicherDienst18.erfasst18, MSchG.OeffentlicherDienst23.beamtinNachAbs8, h1, h2, dauer, Dauer.zahl]
 
 /-! ## Zahl und Einheit der Tabelle an den Fachfunktionen, an festen Tagen -/
 

@@ -53,15 +53,15 @@ inductive Wohnung where
   deriving DecidableEq, Repr
 
 /-- § 16: Vereinbarungen, die den Anspruch auf die Dienst(Werks)wohnung berühren, brauchen während des
-    Schutzes das Gericht (§ 92 ASGG) und die Rechtsbelehrung. -/
+    Schutzes das Gericht (§ 92 ASGG) und die Rechtsbelehrung.
+    @key 10008464/p16/t1 -/
 def vereinbarungWohnung (inHausgemeinschaft beruehrtAnspruch imSchutz vorGericht belehrt : Bool) : Wohnung :=
   if inHausgemeinschaft then .nichtAnwendbar
   else if !(beruehrtAnspruch && imSchutz) then .nichtGeregelt
   else if vorGericht && belehrt then .formErfuellt
   else .unwirksam
 
-/-- @key 10008464/p16/t1
-    Ohne Gericht oder ohne Belehrung unwirksam, außerhalb der Schutzzeit nicht geregelt, im Haushalt nicht
+/-- Ohne Gericht oder ohne Belehrung unwirksam, außerhalb der Schutzzeit nicht geregelt, im Haushalt nicht
     anwendbar. -/
 theorem mschg_wohnung :
     vereinbarungWohnung false true true false true = .unwirksam ∧

@@ -2,6 +2,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.DatumZurueck
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.MSchG.Aufloesung
+import AustrianLawLean.MSchG.BefristungEntgelt10
 import AustrianLawLean.MSchG.Mutterschutz
 
 /-!
@@ -12,7 +13,8 @@ Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0. Mutterschutzgese
 § 22 (`NOR12099233`), § 22a (`NOR40146721`).
 
 Die Sonderregeln gelten nur im Dienstverhältnis des § 18; wer dort nicht steht (etwa bei Land oder Gemeinde außerhalb
-eines Betriebs), wird nach anderem Recht (Landesrecht) beurteilt. Jede Funktion hier prüft das zuerst.
+eines Betriebs), wird nach anderem Recht (Landesrecht) beurteilt. Jede Sonderregel hier prüft das zuerst (`unter18`);
+`erfasst18`, `oeffentlichRechtlich`, `gilt10`, `gilt12` und `nach21Zulaessig` sind die Hilfen dafür.
 
 Zitate:
 * **§ 18 MSchG 1979:**
@@ -130,7 +132,8 @@ inductive Stellung where
   | klassenlehrerin
   | richterin
   | richteramtsanwaerterin
-  /-- Öffentlich-rechtliche Dienstnehmerin, die keinem der anderen Fälle zugeordnet ist (etwa Gemeindebeamtin). -/
+  /-- Öffentlich-rechtliche Dienstnehmerin, die keinem der anderen Fälle zugeordnet ist, also keine der in § 23 Abs 8
+      aufgezählten (etwa Gemeindebeamtin). -/
   | sonstigeBeamtin
   /-- Vertragsbedienstete ohne Lehrverpflichtung. -/
   | vertragsbedienstete
@@ -145,8 +148,9 @@ inductive Stellung where
   | unbekannt
   deriving DecidableEq, Repr
 
-/-- Ist die Dienstnehmerin öffentlich-rechtlich (Beamtin, Richterin, Landeslehrerin)? Bei Klassenlehrerinnen und
-    Bediensteten der Schulevaluation sagt der Text die Rechtsform nicht: offen. -/
+/-- Ist die Dienstnehmerin öffentlich-rechtlich (Beamtin, Richterin, Landeslehrerin)? § 23 Abs 8 nennt
+    Klassenlehrerinnen unter „diese Beamtinnen“; das trägt Abs 8 bis 10. ‚Klassenlehrerin‘ ist aber eine Funktion, die
+    Rechtsform für die übrigen Absätze sagt § 23 nicht. Bei Bediensteten der Schulevaluation ebenso: offen. -/
 def oeffentlichRechtlich : Stellung → Wertung
   | .bundesbeamtin | .bundesbeamtinLehrerin | .landeslehrerin | .luFLandeslehrerin | .richterin
   | .richteramtsanwaerterin | .sonstigeBeamtin | .schulaufsichtBeamtin => .ja
@@ -257,10 +261,13 @@ theorem mschg_dienststellen :
 
 /-! ## Kündigung und Definitivstellung (§ 20) -/
 
+/-- Die Absätze des § 10, die § 20 Abs 1 nicht ausschließt. -/
+def gilt10 (absatz : Nat) : Bool := !(decide (3 ≤ absatz) && decide (absatz ≤ 7))
+
 /-- § 20 Abs 1: Gilt ein Absatz des § 10? Die Abs 3 bis 7 gelten nicht.
     @key 10008464/p20/abs1 -/
 def paragraph10Anwendbar (t : Traeger) (absatz : Nat) : Nach18 Bool :=
-  unter18 t (!(decide (3 ≤ absatz) && decide (absatz ≤ 7)))
+  unter18 t (gilt10 absatz)
 
 /-- Kündigung in der Schutzzeit im Dienst nach § 18: Die Abs 1, 1a und 2 des § 10 gelten, der Weg über die
     gerichtliche Zustimmung (Abs 3, 4) nicht (§ 20 Abs 1). Eine eingeholte Zustimmung ändert daher nichts. -/
@@ -328,20 +335,22 @@ inductive Definitiv where
 /-- § 20 Abs 3: `ohneAufschiebung` ist der Tag, an dem sie ohne Sperre eingetreten wäre, `sperreBeginn` und
     `sperreEnde` sind der erste und letzte Tag der Sperre; die Voraussetzungen und der Antrag (VwGH 2009/12/0137) werden nicht geprüft.
     @key 10008464/p20/abs3 -/
-def definitivstellung (sperreBeginn sperreEnde ohneAufschiebung heute : Datum) : Definitiv :=
-  if Datum.lt heute ohneAufschiebung then .nochNichtEingetreten
-  else if Datum.le sperreBeginn ohneAufschiebung && Datum.le ohneAufschiebung sperreEnde &&
-      Datum.le heute sperreEnde then .nochGesperrt
-  else .rueckwirkendAb ohneAufschiebung
+def definitivstellung (t : Traeger) (sperreBeginn sperreEnde ohneAufschiebung heute : Datum) : Nach18 Definitiv :=
+  unter18 t
+    (if Datum.lt heute ohneAufschiebung then .nochNichtEingetreten
+    else if Datum.le sperreBeginn ohneAufschiebung && Datum.le ohneAufschiebung sperreEnde &&
+        Datum.le heute sperreEnde then .nochGesperrt
+    else .rueckwirkendAb ohneAufschiebung)
 
 theorem mschg_definitivstellung_rueckwirkung :
-    definitivstellung ⟨2025, 1, 1⟩ ⟨2026, 7, 1⟩ ⟨2026, 1, 1⟩ ⟨2026, 7, 1⟩ = .nochGesperrt ∧
-    definitivstellung ⟨2025, 1, 1⟩ ⟨2026, 7, 1⟩ ⟨2025, 1, 1⟩ ⟨2025, 1, 1⟩ = .nochGesperrt ∧
-    definitivstellung ⟨2025, 1, 1⟩ ⟨2026, 7, 1⟩ ⟨2026, 7, 1⟩ ⟨2026, 7, 1⟩ = .nochGesperrt ∧
-    definitivstellung ⟨2025, 1, 1⟩ ⟨2026, 7, 1⟩ ⟨2026, 1, 1⟩ ⟨2026, 7, 2⟩ = .rueckwirkendAb ⟨2026, 1, 1⟩ ∧
-    definitivstellung ⟨2025, 1, 1⟩ ⟨2026, 7, 1⟩ ⟨2024, 1, 1⟩ ⟨2026, 1, 1⟩ = .rueckwirkendAb ⟨2024, 1, 1⟩ ∧
-    definitivstellung ⟨2025, 1, 1⟩ ⟨2026, 7, 1⟩ ⟨2026, 9, 1⟩ ⟨2026, 8, 31⟩ = .nochNichtEingetreten ∧
-    definitivstellung ⟨2025, 1, 1⟩ ⟨2026, 7, 1⟩ ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ = .rueckwirkendAb ⟨2026, 9, 1⟩ := by
+    definitivstellung .bund ⟨2025, 1, 1⟩ ⟨2026, 7, 1⟩ ⟨2026, 1, 1⟩ ⟨2026, 7, 1⟩ = .nach .nochGesperrt ∧
+    definitivstellung .bund ⟨2025, 1, 1⟩ ⟨2026, 7, 1⟩ ⟨2025, 1, 1⟩ ⟨2025, 1, 1⟩ = .nach .nochGesperrt ∧
+    definitivstellung .bund ⟨2025, 1, 1⟩ ⟨2026, 7, 1⟩ ⟨2026, 7, 1⟩ ⟨2026, 7, 1⟩ = .nach .nochGesperrt ∧
+    definitivstellung .bund ⟨2025, 1, 1⟩ ⟨2026, 7, 1⟩ ⟨2026, 1, 1⟩ ⟨2026, 7, 2⟩ = .nach (.rueckwirkendAb ⟨2026, 1, 1⟩) ∧
+    definitivstellung .bund ⟨2025, 1, 1⟩ ⟨2026, 7, 1⟩ ⟨2024, 1, 1⟩ ⟨2026, 1, 1⟩ = .nach (.rueckwirkendAb ⟨2024, 1, 1⟩) ∧
+    definitivstellung .bund ⟨2025, 1, 1⟩ ⟨2026, 7, 1⟩ ⟨2026, 9, 1⟩ ⟨2026, 8, 31⟩ = .nach .nochNichtEingetreten ∧
+    definitivstellung .bund ⟨2025, 1, 1⟩ ⟨2026, 7, 1⟩ ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ = .nach (.rueckwirkendAb ⟨2026, 9, 1⟩) ∧
+    definitivstellung .privat ⟨2025, 1, 1⟩ ⟨2026, 7, 1⟩ ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ = .nichtNach18 := by
   decide +kernel
 
 /-! ## Einvernehmliche Lösung (§ 21) -/
@@ -390,11 +399,14 @@ inductive Beendigungsart where
   | entlassung
   deriving DecidableEq, Repr
 
+/-- § 22 Abs 1: Nur die Entlassung bleibt unter § 12. -/
+def gilt12 (a : Beendigungsart) : Bool := a == .entlassung
+
 /-- § 22 Abs 1: Gilt § 12 (Entlassungsschutz)? Nicht beim rechtskräftigen Disziplinarerkenntnis und beim Erlöschen
     kraft Gesetzes.
     @key 10008464/p22/abs1 -/
 def paragraph12Anwendbar (t : Traeger) (a : Beendigungsart) : Nach18 Bool :=
-  unter18 t (a == .entlassung)
+  unter18 t (gilt12 a)
 
 /-- Was § 22 Abs 2 dem Gericht gibt. -/
 inductive Erschleichung where
@@ -420,17 +432,19 @@ def erschleichung22 (t : Traeger) (s : Stellung) (nachtraeglich erschlichen haet
     | .landesvertragslehrperson | .klassenlehrerin | .sqmOderEvaluation | .unbekannt => .offen
     | _ => .nichtDieserGrund)
 
+/-- Ist die Stellung eine der in § 22a genannten (Beamtin oder Vertragsbedienstete)? Landeslehrerinnen sind
+    Beamtinnen. Bei Richterinnen, Klassenlehrerinnen und Landesvertragslehrpersonen ist offen, ob sie gemeint sind. -/
+def beamtinOderVb22a : Stellung → Wertung
+  | .bundesbeamtin | .bundesbeamtinLehrerin | .landeslehrerin | .luFLandeslehrerin | .sonstigeBeamtin
+  | .schulaufsichtBeamtin | .vertragsbedienstete | .vertragslehrperson => .ja
+  | _ => .offen
+
 /-- § 22a: Ruht der Anspruch nach § 14 Abs 2 für die Zeit eines Anspruchs nach § 13d GehG oder § 24b VBG? Gilt für
-    Beamtinnen und Vertragsbedienstete, die nach § 3 Abs 3 nicht beschäftigt werden dürfen.
+    Beamtinnen und Vertragsbedienstete, die nach § 3 Abs 3 nicht beschäftigt werden dürfen. Rechnet wie
+    `BefristungEntgelt10.entgeltAnspruch` mit `BefristungEntgelt10.ruhtNach22a`.
     @key 10008464/p22a/t1 -/
 def ruht22a (t : Traeger) (s : Stellung) (freistellung3Abs3 anspruch13dOder24b : Bool) : Nach18 Wertung :=
-  unter18 t
-    (if freistellung3Abs3 && anspruch13dOder24b then
-      match s with
-      | .bundesbeamtin | .bundesbeamtinLehrerin | .sonstigeBeamtin | .schulaufsichtBeamtin | .vertragsbedienstete
-      | .vertragslehrperson => .ja
-      | _ => .offen
-    else .nein)
+  unter18 t (BefristungEntgelt10.ruhtNach22a (beamtinOderVb22a s) freistellung3Abs3 anspruch13dOder24b)
 
 theorem mschg_entlassung_oeffentlich :
     paragraph12Anwendbar .bund .disziplinarRechtskraeftig = .nach false ∧
@@ -447,6 +461,9 @@ theorem mschg_entlassung_oeffentlich :
     ruht22a .bund .vertragsbedienstete true false = .nach .nein ∧
     ruht22a .bund .vertragsbedienstete false true = .nach .nein ∧
     ruht22a .bund .richterin true true = .nach .offen ∧
+    ruht22a .bund .landeslehrerin true true = .nach .ja ∧
+    ruht22a .bund .luFLandeslehrerin true true = .nach .ja ∧
+    ruht22a .bund .klassenlehrerin true true = .nach .offen ∧
     bGlBGAnspruchUnberuehrt .bund true = .nach (some true) ∧
     bGlBGAnspruchUnberuehrt .bund false = .nach none := by decide
 

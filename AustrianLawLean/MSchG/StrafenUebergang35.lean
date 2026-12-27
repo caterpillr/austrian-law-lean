@@ -54,7 +54,7 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-§ 37 wird ab dem 30. Juni 2004 beantwortet (älteste gelesene Fassung); seit 1. Jänner 2002 gelten die Euro-Beträge
+§ 37 wird ab dem 23. Juni 2004 beantwortet, dem Inkrafttreten der heutigen Fassung (`NOR40052581`); seit 1. Jänner 2002 gelten die Euro-Beträge
 (§ 40 Abs 12). § 32 ist mit 1. Juli 2017 entfallen (BGBl I 40/2017, § 40 Abs 27).
 
 ## Rechtsprechung
@@ -64,7 +64,9 @@ Abgefragt am 27. Dezember 2026: `Justiz` `MuttSchG §37` und `MSchG 1979 §35` b
 * **VwGH 90/19/0250** (ECLI:AT:VWGH:1990:1990190250.X01): »Ein Verstoß gegen § 12 MSchG 1979 fällt nicht unter die Strafsanktion des § 37 Abs 1 dieses Gesetzes.«
 * **VwGH 90/19/0250** (ECLI:AT:VWGH:1990:1990190250.X02): § 37 Abs 1 erfasst den Inhalt des Gesetzes »nur insoweit«, »als dieses eine übertretbare Norm enthält, was auf § 12 MSchG 1979 nicht zutrifft«.
 * **VwGH 88/08/0154** (ECLI:AT:VWGH:1990:1988080154.X02): Dass die Schwangere selbst zur verbotenen Arbeit drängt, macht die Gefährdung nicht unerheblich (Strafbemessung).
-* **VwGH 86/08/0073** (ECLI:AT:VWGH:1988:1986080073.X02): Keine außerordentliche Milde nach § 21 VStG, wenn die Schwangere auf eigenen Wunsch am Feiertag arbeitete.
+* **VwGH 86/08/0073** (ECLI:AT:VWGH:1988:1986080073.X02): Wird eine werdende Mutter nur auf ihren Wunsch am Feiertag beschäftigt, bleibt
+  das Verhalten nicht erheblich hinter dem typischen Unrechts- und Schuldgehalt zurück: kein Absehen von der Strafe nach
+  § 21 Abs 1 VStG (damalige Fassung).
 
 ## Befunde
 
@@ -216,10 +218,10 @@ inductive Folge where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 37: Rechtsfolge einer Zuwiderhandlung (beim Organ: des Verdachts) am Tag `am`. Vor dem 30. Juni 2004 `none`.
+/-- § 37: Rechtsfolge einer Zuwiderhandlung (beim Organ: des Verdachts) am Tag `am`. Vor dem 23. Juni 2004 `none`.
     @key 10008464/p37/abs1, 10008464/p37/abs2/satz1, 10008464/p37/abs2/satz2 -/
 def folge37 (v : Verstoss) (am : Datum) (t : Taeter) (strengereStrafe : Wertung) (wiederholung : Bool) : Option Folge :=
-  if Datum.lt am ⟨2004, 6, 30⟩ then none
+  if Datum.lt am ⟨2004, 6, 23⟩ then none
   else some
     (if !genannt v am then .keineNachParagraph37
     else match t with
@@ -239,8 +241,8 @@ theorem mschg_strafe_hoehe :
     folge37 .p6 ⟨2026, 1, 1⟩ .organBundOderLand .nein false = some .anzeigeOberstesOrgan ∧
     folge37 .p6 ⟨2026, 1, 1⟩ .organAndereKoerperschaft .nein true = some .anzeigeAufsichtsbehoerde ∧
     folge37 .p6 ⟨2026, 1, 1⟩ .andere .nein false = some .keineNachParagraph37 ∧
-    folge37 .p6 ⟨2004, 6, 30⟩ .dienstgeber .nein false = some (.geldstrafe 7000 182000) ∧
-    folge37 .p6 ⟨2004, 6, 29⟩ .dienstgeber .nein false = none := by decide +kernel
+    folge37 .p6 ⟨2004, 6, 23⟩ .dienstgeber .nein false = some (.geldstrafe 7000 182000) ∧
+    folge37 .p6 ⟨2004, 6, 22⟩ .dienstgeber .nein false = none := by decide +kernel
 
 theorem mschg_strafe_verstoesse :
     folge37 .p10 ⟨2026, 1, 1⟩ .dienstgeber .nein false = some .keineNachParagraph37 ∧

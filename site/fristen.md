@@ -183,7 +183,7 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
 | Elternteilzeit ankündigen (Beginn mindestens drei Monate nach der Schutzfrist) | 3 Monate | rückwärts vom gewünschten Beginn | nicht sicher, früher handeln | Der gewünschte Beginn ist nicht gesichert | [§ 15j MSchG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178140/NOR40178140.html) · [Modell](AustrianLawLean/MSchG/Mutterschutz.lean) |
 | Nach der Karenz wegen der Geburt vorzeitig austreten | 3 Monate | rückwärts vom Ende der Karenz | nicht sicher, früher handeln | Das besondere Austrittsrecht ist weg | [§ 15r MSchG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40111599/NOR40111599.html) · [Modell](AustrianLawLean/MSchG/KarenzErsatzAustritt15m.lean) |
 | Karenz als Mutter melden (Früh-, Mehrlings- oder Kaiserschnittgeburt: 12 Wochen) | 8 Wochen | Geburt | nicht sicher, früher handeln | Karenz vielleicht nur noch mit Einverständnis des Arbeitgebers | [§ 15 MSchG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40255811/NOR40255811.html) · [Modell](AustrianLawLean/MSchG/Meldungen.lean) |
-| Als Beamtin nach rechtskräftiger Ablehnung der Elternteilzeit Karenz melden | 1 Woche | Eintritt der Rechtskraft | nicht sicher, früher handeln | Die Karenz statt der Teilzeit ist nicht gesichert | [§ 23 MSchG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274675/NOR40274675.html) · [Modell](AustrianLawLean/MSchG/OeffentlicherDienst23.lean) |
+| Als Beamtin an einer Bundesstelle, Landes- oder Klassenlehrerin nach rechtskräftiger Ablehnung der Elternteilzeit Karenz melden (nur, solange das Kind im Karenzalter ist) | 1 Woche | Eintritt der Rechtskraft | nicht sicher, früher handeln | Die Karenz statt der Teilzeit ist nicht gesichert | [§ 23 MSchG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274675/NOR40274675.html) · [Modell](AustrianLawLean/MSchG/OeffentlicherDienst23.lean) |
 | Papamonat beim Arbeitgeber ankündigen | 3 Monate | rückwärts vom errechneten Geburtstermin | nicht sicher, früher handeln | Der Anspruch ist nicht gesichert | [§ 1a VKG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40216903/NOR40216903.html) · [Modell](AustrianLawLean/VKG/Meldungen.lean) |
 
 * **Kündigung anfechten:** Die zwei Wochen gelten, wenn der Betriebsrat geschwiegen oder zugestimmt hat, und auch, wenn es keinen gibt,
@@ -196,6 +196,8 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
   aufgefordert und auf die Folge hingewiesen hat. Die Verschiebung an freien Tagen ist eine Auslegung.
 * **Elternteilzeit:** Liegen zwischen dem Ende der Schutzfrist und dem gewünschten Beginn weniger als drei Monate, reicht die
   schriftliche Ankündigung bis zum Ende der Schutzfrist.
+* **Karenz statt Teilzeit als Beamtin:** Ob schon nach der ersten, noch nicht rechtskräftigen Ablehnung eine Wochenfrist läuft, ist
+  offen. Wollen Sie in dieser Zeit Karenz, melden Sie sie besser innerhalb einer Woche.
 * **Austritt:** Bei einer Karenz unter drei Monaten reichen zwei Monate. Gilt für private Dienstverhältnisse; gewöhnlich
   kündigen können Sie auch danach.
 * **Schwanger und gekündigt:** Weiß der Arbeitgeber noch nichts, teilen Sie ihm die Schwangerschaft sofort schriftlich mit Bestätigung mit,
