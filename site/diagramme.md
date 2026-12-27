@@ -52,6 +52,7 @@ Abläufe und Zusammenhänge als Bild. Die Diagramme zeigen, was das Modell rechn
     <b>Polizeikontrolle</b>
     <span>Muss ich mich ausweisen? Entscheidungsbaum zum § 35 des Sicherheitspolizeigesetzes.</span>
   </a>
+  <a class="entry-card" href="diagramme/schwanger-arbeit.html"><b>Schwanger: Darf ich diese Arbeit noch machen?</b><span>Heben, Nachtdienst, Überstunden: Was ist in der Schwangerschaft verboten? Entscheidungsbaum zum Mutterschutzgesetz.</span></a>
   <a class="entry-card" href="diagramme/krank-im-urlaub.html"><b>Krank oder verunglückt im Urlaub</b><span>Bekomme ich die Urlaubstage zurück? § 5 Urlaubsgesetz, Schritt für Schritt.</span></a>
   <a class="entry-card" href="diagramme/fingerabdruecke.html">
     <b>Fingerabdrücke und DNA bei der Polizei</b>
