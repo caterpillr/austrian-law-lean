@@ -95,10 +95,14 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/OeZG/Offenhaltezeiten.lean",
-        "AustrianLawLean/Faelle/Adventsgeschaeft.lean"
+        "AustrianLawLean/ARG/StrafenUndUebergang27.lean",
+        "AustrianLawLean/Faelle/Adventsgeschaeft.lean",
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
       ],
-      "notiz": "nur Abs 1 (Auszug) zitiert"
+      "notiz": "nur Abs 1 (Auszug) zitiert",
+      "historisch": [
+        "NOR40177212"
+      ]
     },
     {
       "kurz": "ARG",
@@ -345,6 +349,324 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/ARG/MaerkteMessen16.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40188880",
+      "hash": "sha256:e8a370b083863339799880e73fd465eee69d9a30a911cdf2e5fa6ae0f8ed214a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/KollektivvertragRuhezeit19.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "19a",
+      "dokumentnummer": "NOR40101187",
+      "hash": "sha256:7accd19b0c18bfed54a0427b3cf035ed717bbc2286864261efa958ba10999c21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/KollektivvertragRuhezeit19.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40196100",
+      "hash": "sha256:fc38f1092b1ba8259bc3b8f6e2de8e19c1b370ab5b7b10961bb254a500da35be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/KollektivvertragRuhezeit19.lean"
+      ],
+      "historisch": [
+        "NOR12117227"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40042428",
+      "hash": "sha256:622fa61aacd99b92bd61e56d204c7f4f43c6cfd264ac9f61a7efea7d83bb8daf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/KollektivvertragRuhezeit19.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "22a",
+      "dokumentnummer": "NOR40081021",
+      "hash": "sha256:72322649190289bc4db26a4cd0cf228cc98bbe7bcc8f75f8698f4013a1b66e7c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/LenkerWochenruhe22a.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "22b",
+      "dokumentnummer": "NOR40269390",
+      "hash": "sha256:5433d6b2459290393757d357902af55b451a38b812597df6bbf933092217c34d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/LenkerWochenruhe22a.lean"
+      ],
+      "historisch": [
+        "NOR12108825"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "22c",
+      "dokumentnummer": "NOR40166250",
+      "hash": "sha256:57b4a99b14d5059ea00ca4471cc8901ee55dd7b69d791ad4d8490d980204f223",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/LenkerWochenruhe22a.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "22d",
+      "dokumentnummer": "NOR40192204",
+      "hash": "sha256:a604738d64d911c8e3dc5abe76f05b004f4dde785fd632e87ca59a88f5168a56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/LenkerWochenruhe22a.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "22e",
+      "dokumentnummer": "NOR40081024",
+      "hash": "sha256:507d9e292a2859779ae296cd33ce4cb5cacefc219db0f2eb3276d9dead1b6800",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/LenkerWochenruhe22a.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "22f",
+      "dokumentnummer": "NOR40081029",
+      "hash": "sha256:9e0da59e2eb1291c248b08fb2527bb3a430bc03cf97537b096a34f9a7ebf994e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/SamstagUndAufzeichnungen22f.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40193303",
+      "hash": "sha256:7497cc3d73f1bba516b9dcc5e2eff33061c2231d3c32ec5aaf783ef97caf9847",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/SamstagUndAufzeichnungen22f.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40196097",
+      "hash": "sha256:cf564f682b3a9408942f5e6c9a818d6827178dd5911f84f15a18428555440209",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/SamstagUndAufzeichnungen22f.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "25a",
+      "dokumentnummer": "NOR40051229",
+      "hash": "sha256:fa57e49b7604099c6c65e350204b2c649384141c2e912ad89234b6a4d8f17d4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/SamstagUndAufzeichnungen22f.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40243261",
+      "hash": "sha256:6adef4b7028382a69fa8dc0c060ce585e844061e293341eae2e3bc503072dc22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/SamstagUndAufzeichnungen22f.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR12100016",
+      "hash": "sha256:b6d903af26341dbaa54e49f5c3c425043d1d9c19a354b837682fb5b36bfd8dbe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/StrafenUndUebergang27.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR12100017",
+      "hash": "sha256:8e218b63b754b735ed0e0920a90fdfea3d62b3f19e392314181b4761fa89fc09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/StrafenUndUebergang27.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR12100018",
+      "hash": "sha256:53f3d772cec114676e52b426f1726d5f07c6bf9eaa3700f1896da9fa4ed84d6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/StrafenUndUebergang27.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR12113615",
+      "hash": "sha256:f5c2cd87590ddac3b06104b1dc8b8d86fb3c4f483ae131e7f7aec72a0a436cfc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/StrafenUndUebergang27.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40042433",
+      "hash": "sha256:e5b425348f8fcd8532d3e4b7ec49b6ee2122a74a9aebf5af479a3c4c7e3ba9c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/StrafenUndUebergang27.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "32a",
+      "dokumentnummer": "NOR12113682",
+      "hash": "sha256:42352a83f65b37f19db8bb116724ca631410b03ab0f29b1612c5bfd5cfec9fb7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/StrafenUndUebergang27.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "32b",
+      "dokumentnummer": "NOR40269391",
+      "hash": "sha256:d35efec585a56d4fae478c5c038fabe779f75675cb3b9e434b319aeb0ebf054d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/StrafenUndUebergang27.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40206218",
+      "hash": "sha256:b96ba720c3471cd97ac0c0f7142911a88af004361ba9ebcc4932f39bef2a10e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/StrafenUndUebergang27.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "33a",
+      "dokumentnummer": "NOR40269392",
+      "hash": "sha256:7ea0a7ae00070857e3021bb6c361243df5658d995edbe89e52ea7695cfb5f946",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/StrafenUndUebergang27.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40243265",
+      "hash": "sha256:9d677d52733528fe1e64e14567b303b24e702af1e58a0d1d8feb43f4d11fa374",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/StrafenUndUebergang27.lean"
       ]
     }
   ],

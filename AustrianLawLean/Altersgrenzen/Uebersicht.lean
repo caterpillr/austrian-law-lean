@@ -101,6 +101,7 @@ import AustrianLawLean.StGB.SexuelleIntegritaet
 import AustrianLawLean.TNRSG.Jugendliche
 import AustrianLawLean.WG.Wehrpflicht
 import AustrianLawLean.WaffG.Dokumente
+import AustrianLawLean.WaffG.Jugendliche
 import AustrianLawLean.Jugendschutz
 import AustrianLawLean.ZDG.Dauer
 import AustrianLawLean.ZLPV.Mindestalter
@@ -281,6 +282,7 @@ inductive Zeile
   | tierAbgabe
   | hundHalten
   | schilehrerSalzburg
+  | waffeMitBewilligung
   | l17
   | wehrpflicht
   | privatpilot
@@ -456,6 +458,7 @@ def alter : Zeile → Nat
   | .tierAbgabe => 16
   | .hundHalten => 16
   | .schilehrerSalzburg => 16
+  | .waffeMitBewilligung => 16
   | .l17 => 17
   | .wehrpflicht => 17
   | .privatpilot => 17
@@ -634,7 +637,7 @@ def beginn : Zeile → Beginn
 def nurAlter : Zeile → Bool
   | .ungeboren | .kindergartenpflicht | .schulbeginn | .grundwehrdienstEnde | .behandlung | .schutz207b | .wehrpflicht | .schulpflichtEnde | .ausbildungspflichtEnde
   | .alkohol | .waehlenEU | .waehlenLandtag | .gemeindeWaehlen | .gemeindeWaehlbar | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
-  | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte
+  | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte | .waffeMitBewilligung
   | .polizeiHeimbringen | .fingerabdruckLoeschungKind | .fingerabdruckLoeschungAlter | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radKindersitz | .tretrollerAllein | .radfahrausweis | .pflegeSpital | .radAllein | .rollschuheAllein | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .nachtarbeitUntersuchung | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat => false
   | _ => true
 
@@ -861,7 +864,7 @@ def alleZeilen : List Zeile :=
    .integrationskurs, .schilehrerKaernten, .waehlenNR, .waehlenEU, .waehlenLandtag, .gemeindeWaehlen, .motorradA1, .traktor,
    .vergehenPrivileg, .schutz207b, .alkohol, .segelschein, .fernpilot, .jagdkarte, .tattoo, .schoenheit, .feuerwerkF2,
    .betriebsratWaehlen, .volksbegehren, .familienbeihilfeAntrag, .rollerHelm, .aufsichtRad, .zugmaschineLangsam, .reitenAllein, .fuhrwerkLenken, .ausgehzeiten, .naechtigung, .tierAbgabe,
-   .hundHalten, .schilehrerSalzburg, .l17, .wehrpflicht, .privatpilot, .sozialjahr, .kinderbetreuungTirol, .volljaehrig, .lehrvertrag, .eigenhaendigTestament,
+   .hundHalten, .schilehrerSalzburg, .waffeMitBewilligung, .l17, .wehrpflicht, .privatpilot, .sozialjahr, .kinderbetreuungTirol, .volljaehrig, .lehrvertrag, .eigenhaendigTestament,
    .ehe, .waehlbarNR, .auto, .motorradA2, .lkwC1, .spielbank, .tabak, .schusswaffe, .drohneBetreiber, .berufspilot,
    .betriebsratWaehlbar, .gewerbe, .beamte, .wanderfuehrerVbg, .bergsportfuehrerSbg, .assistenzKinderbetreuungVbg, .lebendspende, .sterbeverfuegung, .keimzellspende, .spitalsbeitrag,
    .feuerwerkF3, .solarium, .landtagWaehlbar, .gemeindeWaehlbar, .wetten, .bordellZutritt, .ausbildungspflichtEnde, .arbeitsschutzEnde,
@@ -910,7 +913,7 @@ theorem anzahl_bis13 : (zeilenIn .bis13).length = 24 := by decide +kernel
 theorem anzahl_mit14 : (zeilenIn .mit14).length = 24 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 40 := by decide +kernel
+theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 41 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
 theorem anzahl_mit18 : (zeilenIn .mit18).length = 37 := by decide +kernel
@@ -959,7 +962,7 @@ def thema : Zeile → Thema
   | .fischerkarte | .feuerwerkF1 | .alleinflugSegel | .paragleiter | .feuerwehr | .alkohol | .segelschein | .fernpilot |
     .jagdkarte | .feuerwerkF2 | .ausgehzeiten | .naechtigung | .tierAbgabe | .hundHalten | .privatpilot | .spielbank |
     .schusswaffe | .drohneBetreiber | .feuerwerkF3 | .wetten | .bordellZutritt | .hundGefaehrlich | .waffenKategorieC |
-    .waffenbesitzkarte => .freizeit
+    .waffenbesitzkarte | .waffeMitBewilligung => .freizeit
   | .familienbeihilfeStufe | .familienbeihilfeSchulstart | .familienbeihilfeAntrag | .familienbeihilfeGrund | .mitversicherungOhneGrund | .unterhaltsvorschuss |
     .familienbeihilfeEnde | .familienbeihilfeBehindert | .arbeitslosUnter25 | .mitversicherungEnde |
     .waisenpensionEnde | .studienbeihilfe | .schulbeihilfe | .arbeitslos39 | .arbeitslos52 | .schwerarbeit | .jungfamilieTirol |
@@ -1195,6 +1198,11 @@ theorem waffenbesitzkarteB_frueher :
     WaffG.Dokumente.waffenbesitzkarte
       { alter := 18, verlaesslich := true, ewr := true, selbstverteidigungDaheim := true, verfassungsgefaehrdung := .nein,
         berufErforderlich := .ja } = .ermessen := by decide
+
+/-- § 11 Abs 2 WaffG: Sind alle anderen Voraussetzungen erfüllt, kommt die Bewilligung für eine Schusswaffe der Kategorie C oder ein Luftdruckgewehr genau ab 16 in Frage. -/
+theorem waffeMitBewilligung_ab (n : Nat) (zweck : WaffG.Jugendliche.Zweck) (h : zweck.zulaessig = true) (s : WaffG.Jugendliche.Sache) (hs : s.ausnahmefaehig = .ja) :
+    ({ alter := n, vomGesetzlichenVertreter := true, zweck := zweck, verlaesslich := .ja, reif := .ja } : WaffG.Jugendliche.Antrag).voraussetzungen s = .ja ↔ alter .waffeMitBewilligung ≤ n := by
+  by_cases h16 : 16 ≤ n <;> simp [WaffG.Jugendliche.Antrag.voraussetzungen, h, hs, h16, alter, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.und]
 
 /-- § 21 Abs 1 WaffG: Waffenbesitzkarte ab 25, mit Jagdkarte und jagdlichem Bedarf ab 21. -/
 theorem waffenbesitzkarte_alter (a : WaffG.Dokumente.Antragsteller) :
