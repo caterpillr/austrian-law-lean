@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Seiten „Verträge mit anderen Ländern“ (vertraege.html) und ihre Themenseiten (rechtshilfe.html).
+"""Seiten „Verträge mit anderen Ländern“ (vertraege.html) und ihre Themenseiten (rechtshilfe.html, steuervertraege.html).
 
 Daten: `site/umfang.json` (alle Vorschriften des Bundes mit Titel und Typ, daraus die zweiseitigen Verträge) und
 `site/laendervertraege.json` (RIS-Bezeichnung → Name, Themen mit Titelmustern, Einzelkorrekturen und je Themenseite Spalten,
@@ -8,12 +8,13 @@ Markdown-Quellen ein. Nur Standardbibliothek.
 
 Eine weitere Themenseite braucht nur Daten: beim Thema `"seite": "<id>"`, unter `seiten.<id>` Spalten und Einträge, eine
 Markdown-Datei mit `<!-- THEMA_TABELLE <id> -->` (und `<!-- THEMA_MEHRSEITIG <id> -->`, `<!-- THEMA_WEITERE <id> -->`) und die
-Zeile in `UEBERSICHT_GRUPPEN` von `site/build.py`. Zugeordnet ist einem Thema mit Seite genau, was dort eingetragen ist.
+Zeile in `UEBERSICHT_GRUPPEN` von `site/build.py`; für die Lean-Daten `seiten.<id>.lean` (Modulname, Spaltennamen, Merkmale).
+Ein Eintrag kann `vor` (steht vor der Fundstelle, etwa „Protokoll“) und `nach` (Klammerhinweis dahinter) tragen. Zugeordnet ist einem Thema mit Seite genau, was dort eingetragen ist.
 
 Aufruf:
 
     python3 tools/laendervertraege.py --pruefen   # Daten gegen umfang.json, Lean-Datei aktuell
-    python3 tools/laendervertraege.py --lean      # AustrianLawLean/Gruppen/RechtshilfevertraegeDaten.lean neu schreiben
+    python3 tools/laendervertraege.py --lean      # je Themenseite AustrianLawLean/Gruppen/<Modul>Liste.lean neu schreiben
     python3 tools/laendervertraege.py             # Zahlen je Thema ausgeben
 """
 import argparse
@@ -27,7 +28,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RIS = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer={}"
-LEAN_DATEI = ROOT / "AustrianLawLean" / "Gruppen" / "RechtshilfevertraegeDaten.lean"
 MEHRSEITIG = re.compile(r"ultilateral|Mutli")
 
 
@@ -228,9 +228,11 @@ def _zelle(spalte: str, eintraege: list[tuple[str, dict]]) -> str:
     for nr, e in eintraege:
         text = link(nr, e["fundstelle"])
         # In der Spalte „Zivilsachen“ sagt die Art, worum es geht; sonst steht davor nur, was von der Spalte abweicht:
-        # der Zusatz in Klammern („Protokoll“) oder die Ausdehnung auf ein Gebiet.
+        # der Zusatz in Klammern („Protokoll“) oder die Ausdehnung auf ein Gebiet. `vor` geht vor.
         klammer = re.search(r"\((.*)\)$", e["art"])
-        if spalte == "zivil" or e["art"].startswith("Ausdehnung"):
+        if "vor" in e:
+            vor = e["vor"]
+        elif spalte == "zivil" or e["art"].startswith("Ausdehnung"):
             vor = e["art"]
         else:
             vor = klammer[1] if klammer else ""
@@ -238,6 +240,8 @@ def _zelle(spalte: str, eintraege: list[tuple[str, dict]]) -> str:
             text = f"{html.escape(vor)}: {text}"
         if e["zusatz"]:
             text += " (Zusatz zum Haager Übereinkommen)" if e["zusatz"].startswith("Haager") else " (Zusatz)"
+        if e.get("nach"):
+            text += f" ({html.escape(e['nach'])})"
         teile.append(text)
     return "<br>".join(teile)
 
@@ -307,9 +311,7 @@ def einsetzen(text: str) -> str:
     return re.sub(r"<!-- THEMA_(TABELLE|MEHRSEITIG|WEITERE) ([a-z]+) -->", lambda m: mit[m[1]](m[2]), text)
 
 
-# --- Lean: die Einträge der Seite Rechtshilfe als Daten ---------------------------------------------
-
-ART_LEAN = {"straf": "rechtshilfeStraf", "auslieferung": "auslieferung", "ueberstellung": "ueberstellung", "zivil": "zivil"}
+# --- Lean: die Einträge jeder Themenseite als Daten -------------------------------------------------
 
 
 def lean_name(name: str) -> str:
@@ -319,48 +321,55 @@ def lean_name(name: str) -> str:
     return teile[0] + "".join(t.capitalize() for t in teile[1:])
 
 
-def lean() -> str:
-    s = daten()["seiten"]["rechtshilfe"]
+def lean_datei(seite: str) -> Path:
+    return ROOT / "AustrianLawLean" / "Gruppen" / f"{daten()['seiten'][seite]['lean']['modul']}Liste.lean"
+
+
+def lean(seite: str) -> str:
+    """Die Einträge einer Themenseite als Lean-Datei; Namen, Spalten und Merkmale stehen unter `seiten.<id>.lean`."""
+    s = daten()["seiten"][seite]
+    c = s["lean"]
     vertraege = {g["gesetzesnummer"]: g for g in zweiseitige()}
     zeilen = []
     for nr, e in s["eintraege"].items():
         for name in partner(vertraege[nr]):
             for spalte in e["spalten"]:
-                zeilen.append((sortierung(name), ART_LEAN[spalte], nr, name, e["fundstelle"], e["zusatz"] is not None))
+                merkmale = tuple(bool(e.get(m)) for m in c["merkmale"])
+                zeilen.append((sortierung(name), c["arten"][spalte], int(nr), name, e["fundstelle"], merkmale))
     zeilen.sort()
     staaten = list(dict.fromkeys(z[3] for z in zeilen))
     aus = [
         "/- erzeugt von tools/laendervertraege.py, nicht von Hand ändern. Quelle: RIS (Rechtsinformationssystem des Bundes),",
         f"CC BY 4.0, Abruf {datum(daten()['stand'])}. Keine Rechtsauskunft. Siehe README. -/",
         "",
-        "namespace AustrianLawLean.Gruppen.Rechtshilfevertraege",
+        f"namespace AustrianLawLean.Gruppen.{c['modul']}",
         "",
         "/-- Die Partnerstaaten der Liste (auch frühere Staaten). -/",
         "inductive Staat where",
         *[f"  | {lean_name(n)}" for n in staaten],
         "  deriving DecidableEq, Repr",
         "",
-        "/-- Die vier Spalten der Seite „Rechtshilfe und Auslieferung“. -/",
+        f"/-- Die Spalten der Seite „{c['seite']}“. -/",
         "inductive Art where",
-        *[f"  | {a}" for a in ART_LEAN.values()],
+        *[f"  | {a}" for a in c["arten"].values()],
         "  deriving DecidableEq, Repr",
         "",
-        "/-- Ein Vertrag in einer Spalte. `zusatz`: ergänzt ein Europäisches oder das Haager Übereinkommen. -/",
+        "/-- Ein Vertrag in einer Spalte. " + "; ".join(f"`{m}`: {t}" for m, t in c["merkmale"].items()) + ". -/",
         "structure Vertrag where",
         "  staat : Staat",
         "  art : Art",
         "  gesetzesnummer : Nat",
         "  fundstelle : String",
-        "  zusatz : Bool",
+        *[f"  {m} : Bool" for m in c["merkmale"]],
         "  deriving DecidableEq, Repr",
         "",
         f"/-- Die {len(zeilen)} Einträge, nach Staat und Spalte geordnet. -/",
         "def vertraege : List Vertrag := [",
-        ",\n".join(f"  ⟨.{lean_name(n)}, .{a}, {nr}, {json.dumps(f, ensure_ascii=False)}, {str(z).lower()}⟩"
-                   for _, a, nr, n, f, z in zeilen),
+        ",\n".join(f"  ⟨.{lean_name(n)}, .{a}, {nr}, {json.dumps(f, ensure_ascii=False)}, "
+                   f"{', '.join(str(x).lower() for x in m)}⟩" for _, a, nr, n, f, m in zeilen),
         "]",
         "",
-        "end AustrianLawLean.Gruppen.Rechtshilfevertraege",
+        f"end AustrianLawLean.Gruppen.{c['modul']}",
     ]
     return "\n".join(aus) + "\n"
 
@@ -386,8 +395,10 @@ def pruefe() -> list[str]:
         fehler += [f"{name}: weitere {nr} unbekannt oder doppelt" for nr in s.get("weitere", {})
                    if nr not in nummern or nr in s["eintraege"]]
         fehler += [f"{name}: mehrseitig {m['nr']} mit unbekannter Spalte" for m in s["mehrseitig"] if m["spalte"] not in spalten]
-    if not LEAN_DATEI.is_file() or LEAN_DATEI.read_text(encoding="utf-8") != lean():
-        fehler.append(f"{LEAN_DATEI.relative_to(ROOT)} ist veraltet: python3 tools/laendervertraege.py --lean")
+    for name in d["seiten"]:
+        datei = lean_datei(name)
+        if not datei.is_file() or datei.read_text(encoding="utf-8") != lean(name):
+            fehler.append(f"{datei.relative_to(ROOT)} ist veraltet: python3 tools/laendervertraege.py --lean")
     return fehler
 
 
@@ -397,7 +408,8 @@ def main(argv: list[str]) -> int:
     p.add_argument("--lean", action="store_true")
     a = p.parse_args(argv)
     if a.lean:
-        LEAN_DATEI.write_text(lean(), encoding="utf-8")
+        for name in daten()["seiten"]:
+            lean_datei(name).write_text(lean(name), encoding="utf-8")
     if a.pruefen:
         fehler = pruefe()
         for f in fehler:

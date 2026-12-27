@@ -52,7 +52,7 @@ inductive Staat where
   | vereinigtesKoenigreich
   deriving DecidableEq, Repr
 
-/-- Die vier Spalten der Seite „Rechtshilfe und Auslieferung“. -/
+/-- Die Spalten der Seite „Rechtshilfe und Auslieferung“. -/
 inductive Art where
   | rechtshilfeStraf
   | auslieferung
