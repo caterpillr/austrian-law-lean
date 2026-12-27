@@ -2380,6 +2380,7 @@ import AustrianLawLean.Fragen.SchuelerbeihilfeBezuege
 import AustrianLawLean.Fragen.SchuelerbeihilfeEinkommen
 import AustrianLawLean.Fragen.SchuelerbeihilfeVerfahren
 import AustrianLawLean.Fragen.Schuelervertretung
+import AustrianLawLean.Fragen.Schulalltag
 import AustrianLawLean.Fragen.Schulden
 import AustrianLawLean.Fragen.Schule
 import AustrianLawLean.Fragen.SchulfahrtSchulbuecher
@@ -2981,6 +2982,8 @@ import AustrianLawLean.Gruppen.GemeindewappenPruefung
 import AustrianLawLean.Gruppen.Kaufkraftzulagen
 import AustrianLawLean.Gruppen.KaufkraftzulagenDaten
 import AustrianLawLean.Gruppen.KaufkraftzulagenPruefung
+import AustrianLawLean.Gruppen.Kulturvertraege
+import AustrianLawLean.Gruppen.KulturvertraegeListe
 import AustrianLawLean.Gruppen.MarktStadt
 import AustrianLawLean.Gruppen.MarktStadtDaten
 import AustrianLawLean.Gruppen.MarktStadtPruefung
@@ -3000,6 +3003,8 @@ import AustrianLawLean.Gruppen.ScheidemuenzenPruefung
 import AustrianLawLean.Gruppen.SectionControl
 import AustrianLawLean.Gruppen.SectionControlDaten
 import AustrianLawLean.Gruppen.SectionControlPruefung
+import AustrianLawLean.Gruppen.Sicherheitsvertraege
+import AustrianLawLean.Gruppen.SicherheitsvertraegeListe
 import AustrianLawLean.Gruppen.Sozialvertraege
 import AustrianLawLean.Gruppen.SozialvertraegeListe
 import AustrianLawLean.Gruppen.Steuervertraege
@@ -4278,9 +4283,15 @@ import AustrianLawLean.SchOG.SchulversucheAllaussagen
 import AustrianLawLean.SchOG.Uebertritt
 import AustrianLawLean.SchOG.Zugang
 import AustrianLawLean.SchPflG.Schulpflicht
+import AustrianLawLean.SchUG.Aufnahme
 import AustrianLawLean.SchUG.Aufsteigen
+import AustrianLawLean.SchUG.AusserordentlicheAufnahme
 import AustrianLawLean.SchUG.Fernbleiben
+import AustrianLawLean.SchUG.Gegenstaende
 import AustrianLawLean.SchUG.Kopftuchverbot
+import AustrianLawLean.SchUG.Rueckwaertsfrist
+import AustrianLawLean.SchUG.Schulveranstaltungen
+import AustrianLawLean.SchUG.Unterricht
 import AustrianLawLean.SchUG.Verstaendigung
 import AustrianLawLean.SchUG.Widerspruch
 import AustrianLawLean.SchUGBKV.Dauer
