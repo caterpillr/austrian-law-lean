@@ -1,4 +1,4 @@
-import AustrianLawLean.WaffG.Besitzverbot
+import AustrianLawLean.WaffG.AusnahmenVomWaffengesetz
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
@@ -9,7 +9,7 @@ Fassung: RIS, Waffengesetz 1996 (Gesetzesnummer `10006016`), geltende Fassung am
 * **Schusswaffe oder verbotene Waffe gefunden:** sofort der Polizei anzeigen und abliefern, spätestens binnen zwei Tagen. So lange darf man sie ohne Bewilligung haben.
 * **Kriegsmaterial gesehen,** etwa eine Granate: nicht angreifen, sofort der Polizei oder dem Bundesheer melden.
 * **Meldet sich ein Jahr lang niemand,** bekommt der Finder die Waffe, wenn er sie haben darf. Sonst wird sie verkauft, und er bekommt den Erlös.
-* **Unbrauchbar machen:** Als deaktiviert gilt eine Schusswaffe erst, wenn alle wesentlichen Teile endgültig unbrauchbar sind und ein ermächtigter Betrieb sie gekennzeichnet hat.
+* **Unbrauchbar machen:** Als deaktiviert gilt eine Schusswaffe in der Regel erst, wenn alle wesentlichen Teile endgültig unbrauchbar sind und ein ermächtigter Betrieb sie gekennzeichnet hat.
 
 Die allgemeinen Regeln über Fundsachen stehen in `ABGB.Fund`, das Fundamt in `SPG.Fundamt`.
 
@@ -26,25 +26,28 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 
 * **Pistole abliefern, Granate liegen lassen** (`waffg_fund_pflicht`).
 * **Luftdruckgewehr gefunden:** Unter 6 mm gelten die gewöhnlichen Regeln über Fundsachen (`waffg_fund_pflicht`), weil § 45 den § 42 nicht nennt.
-* **Der Fund genügt als Grund** für eine Waffenbesitzkarte (`waffg_fund_besitzkarte`). Der Finder muss EWR-Bürger, verlässlich und alt genug sein: in der Regel 25 für Pistolen, 21 für Gewehre der Kategorie C.
+* **Der Fund genügt als Grund** für eine Waffenbesitzkarte (`waffg_fund_besitzkarte`). Der Finder muss EWR-Bürger, verlässlich und alt genug sein und in der Regel ein gutes psychologisches Gutachten haben. Das Alter ist meist 25 für Pistolen und 21 für Gewehre der Kategorie C, für Sportschützen 21 und 18.
 * **Unbrauchbar ist noch nicht deaktiviert** (`waffg_deaktiviert`): Ohne Kennzeichnung bleibt es eine Schusswaffe.
 
 ## Auslegung
 
 * **Zwei Tage:** Man muss „unverzüglich“ anzeigen, die zwei Tage sind nur die Grenze. Endet die Frist an einem Samstag, Sonntag oder Feiertag, ist unklar, ob der nächste Werktag noch reicht; das Modell sagt `offen`. Die Polizei nimmt Anzeigen jeden Tag entgegen.
+* **Wer in den zwei Tagen trödelt:** „innerhalb dieser Frist“ könnte auch die vollen zwei Tage meinen. Das Modell erlaubt den Besitz nur, solange der Finder nicht unnötig wartet. So sagt es die Regierungsvorlage 1996 (ErläutRV 457 BlgNR XX. GP): ‚Bis zur unverzüglichen Anzeige – aber höchstens für zwei Tage – ist dem Finder der Besitz der gefundenen Waffe erlaubt.‘
+* **Mindestalter für den Finder:** § 42 Abs 3 verlangt „das entsprechende Mindestalter“. Das Modell zählt die niedrigeren Alter für Sportschützen, Soldaten und Jäger dazu. Wer die Waffe für den Beruf braucht, bekommt die Karte sonst schon ab 18, aber nur nach Ermessen; ob das hier genügt, ist `offen`.
+* **Gutachten:** § 42 Abs 3 ersetzt nur den Grund. Das Gutachten nach § 41 Abs 1 verlangt das Modell auch vom Finder.
 * **Finder unter 18 oder mit Waffenverbot:** § 42 Abs 2 erlaubt den Besitz „ohne behördliche Bewilligung“. Ob das auch die Verbote der §§ 11 und 12 für den Weg zur Polizei aufhebt, sagt er nicht. Die Regierungsvorlage 1996 (ErläutRV 457 BlgNR XX. GP) will dem Finder ermöglichen, seine Pflicht zu erfüllen, ‚ohne selbst straffällig zu werden‘. Das Modell sagt `offen`. Wer die Waffe liegen lässt und die Polizei ruft, vermeidet die Frage.
 * **Verbotene Waffen:** § 42 Abs 3 nennt für den Finder nur die Waffenbesitzkarte. Ob sie auch eine Ausnahme nach § 17 Abs 3 ersetzt, sagt er nicht; das Modell sagt `offen`. Der Ausschussbericht 2025 (AB 204 BlgNR XXVIII. GP) spricht von den Mindestaltern für Kategorie A, B und C.
 * **Kriegsmaterial liegen lassen:** Nach der Regierungsvorlage 1996 soll man den Gegenstand ‚nicht an sich nehmen‘.
+* **Ausnahmen beim Deaktivieren:** Früheres Heeresgut können auch Fachorgane des Verteidigungsministeriums kennzeichnen (§ 42b Abs 3). Für manche vor dem Inkrafttreten des BGBl I 63/2012 unbrauchbar gemachte Schusswaffen gilt § 58 Abs 5. Beides rechnet das Modell nicht.
 * **Drei Jahre:** Kriegsmaterial geht ohne Zutun auf den Bund über. Das Modell zählt Kalenderjahre ohne Verschiebung.
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung ab 28. April 2026 wieder. Davor lag das Mindestalter für den Finder nach der Regierungsvorlage 2018 (ErläutRV 379 BlgNR XXVI. GP) bei 21 Jahren.
+* Das Modell gibt die geltende Fassung ab 28. April 2026 wieder. Davor lag das Mindestalter für den Finder nach der Regierungsvorlage 2018 (ErläutRV 379 BlgNR XXVI. GP) bei 21 Jahren. Für Funde vor dem 28. April 2026 sagt das Modell bei der Anzeige und beim Besitz `offen`.
 
 ## Nicht modelliert
 
 * Die Jahresfrist des § 395 ABGB und der Finderlohn; siehe `ABGB.Fund`.
-* Niedrigere Mindestalter für Jäger, Sportschützen und Soldaten.
 * Was das Bundesheer mit eigenen Waffen macht (§ 42a), und die technischen Vorgaben für das Deaktivieren (EU-Verordnung 2015/2403 und Verordnung nach § 42b Abs 2).
 
 @nicht-modelliert p42/abs4/satz2: Befugnis der Polizei zur Sicherstellung
@@ -65,7 +68,7 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 42, 42a, 42b WaffG, VwGH 2007/11/0091, 2013/03/0103, VfGH A 4/09, LVwG Steiermark 70.3-751/2015 | `waffg_fund_pflicht`, `waffg_fund_zwei_tage`, `waffg_fund_nach_einem_jahr`, `waffg_fund_besitzkarte`, `waffg_fund_kriegsmaterial`, `waffg_deaktiviert`
+-- Modultabelle: §§ 42, 42a, 42b WaffG, VwGH 2007/11/0091, 2013/03/0103, VfGH A 4/09, LVwG Steiermark 70.3-751/2015 | `waffg_fund_pflicht`, `waffg_fund_zwei_tage`, `waffg_fund_nach_einem_jahr`, `waffg_fund_besitzkarte`, `waffg_fund_mindestalter`, `waffg_fund_kriegsmaterial`, `waffg_deaktiviert`
 
 namespace AustrianLawLean.WaffG.WaffenFinden
 
@@ -75,7 +78,9 @@ open Grundlagen.Wertung.Wertung
 open Grundlagen.WertungSchnittstelle
 open Grundlagen.Fristende (rechtzeitigAvgOderArt5 rechtzeitigMitOderOhneVerschiebung)
 open Kategorien (Kategorie)
-open Besitzverbot (Mensch erwachsen)
+open Besitzverbot (Mensch erwachsen nachNeuerFassung)
+open AusnahmenVomWaffengesetz (Bewerber bewerberin)
+open GewehreKategorieC (Gruppe)
 
 /-! ### Finden (§ 42 Abs 1, 2 und 4) -/
 
@@ -113,11 +118,11 @@ def Fund.pflicht : Fund → Pflicht
   | .minderwirksam | .anderes => .allgemeineRegeln
 
 /-- § 42 Abs 2: Ist die Anzeige noch rechtzeitig? `ohneVerzug`: Der Finder hat nicht unnötig gewartet. Auch wer in den zwei Tagen kommt, darf nicht trödeln.
-    Endet die Frist an einem freien Tag, ist der nächste Werktag `offen` (siehe „Auslegung“). -/
+    Endet die Frist an einem freien Tag, ist der nächste Werktag `offen` (siehe „Auslegung“), ebenso alles bei Funden vor dem 28. April 2026. -/
 def anzeigeRechtzeitig (gefundenAm heute : Datum) (ohneVerzug : Wertung) : Wertung :=
-  und ohneVerzug (rechtzeitigMitOderOhneVerschiebung (gefundenAm.plusTage 2) heute)
+  nachNeuerFassung gefundenAm (und ohneVerzug (rechtzeitigMitOderOhneVerschiebung (gefundenAm.plusTage 2) heute))
 
-/-- § 42 Abs 2 Satz 2: Darf der Finder die Schusswaffe oder verbotene Waffe ohne Bewilligung bei sich haben, um sie abzuliefern?
+/-- § 42 Abs 2 Satz 2: Darf der Finder die Schusswaffe oder verbotene Waffe ohne Bewilligung bei sich haben, um sie abzuliefern? Nur, solange er nicht unnötig wartet (siehe „Auslegung“).
     Unter 18 oder mit einem Waffenverbot ist es `offen` (siehe „Auslegung“).
     * @key p42/abs2/satz2 -/
 def besitzErlaubt (finder : Mensch) (gefundenAm heute : Datum) (ohneVerzug : Wertung) : Wertung :=
@@ -148,14 +153,22 @@ inductive Ausgang where
 def NachEinemJahr.ausgang (n : NachEinemJahr) : Ausgang :=
   if n.benannterBerechtigt then .waffeAnBenannten else if n.finderBerechtigt then .waffeAnFinder else .erloesAnFinder
 
-/-- Ab welchem Alter man eine Waffe dieser Kategorie in der Regel haben kann (§§ 17, 21, 35). -/
-def mindestalter : Kategorie → Nat
-  | .a | .b => 25
-  | .c => 21
+/-- Ab welchem Alter man eine Waffe dieser Kategorie in der Regel haben kann (§§ 17, 21, 35, § 47 Abs 4b und 4c). Für verbotene Waffen hilft es nicht, Sportschütze zu sein. -/
+def mindestalter : Kategorie → Gruppe → Nat
+  | .a, .militaer => 18
+  | .a, _ => 25
+  | .b, g => AusnahmenVomWaffengesetz.besitzkarteBAb g
+  | .c, g => g.anspruchAb
 
-/-- § 42 Abs 3 Z 1: Muss die Behörde dem Finder auf Antrag eine passende Waffenbesitzkarte geben? Einen weiteren Grund braucht er nicht. Für verbotene Waffen ist es `offen` (siehe „Auslegung“). -/
-def finderBekommtBesitzkarte (k : Kategorie) (verlaesslich ewrBuerger : Bool) (alter : Nat) : Wertung :=
-  und (ofBool (verlaesslich && ewrBuerger && mindestalter k ≤ alter)) (if k = .a then offen else ja)
+/-- § 42 Abs 3 Z 1: Hat der Finder „das entsprechende Mindestalter“ erreicht? Mit Jagdkarte sind es für Kategorie B 21, wenn er die Waffe für die Jagd braucht. Beim beruflichen Bedarf ab 18 ist es `offen` (siehe „Auslegung“). -/
+def mindestalterErreicht (k : Kategorie) (b : Bewerber) : Wertung :=
+  oder (ofBool (decide (mindestalter k b.gruppe ≤ b.alter)))
+    (oder (und (ofBool (k = .b && b.jagdkarte && decide (21 ≤ b.alter))) b.fuerJagd)
+      (und (ofBool (k ≠ .a && decide (18 ≤ b.alter))) (und b.fuerBeruf offen)))
+
+/-- § 42 Abs 3 Z 1: Muss die Behörde dem Finder auf Antrag eine passende Waffenbesitzkarte geben? Einen weiteren Grund braucht er nicht, in der Regel aber ein gutes Gutachten. Für verbotene Waffen ist es `offen` (siehe „Auslegung“). -/
+def finderBekommtBesitzkarte (k : Kategorie) (b : Bewerber) : Wertung :=
+  und (ofBool (b.verlaesslich && b.ewr && b.gutachten)) (und (mindestalterErreicht k b) (if k = .a then offen else ja))
 
 /-- § 42 Abs 8: Muss der Finder das Gewehr registrieren lassen? Erst, wenn es ihm gehört.
     * @key p42/abs8 -/
@@ -176,7 +189,7 @@ def hoechstbetrag : Nat := 72600
     * @key p42/abs5/satz2 -/
 def ersatzInEuro (schaden : Nat) : Nat := min schaden hoechstbetrag
 
-/-- § 42 Abs 7: Gehört das Kriegsmaterial jetzt dem Bund? Nur, wenn es nicht zu vernichten und niemandem auszufolgen war.
+/-- § 42 Abs 7: Gehört das Kriegsmaterial jetzt dem Bund, weil drei Jahre vorbei sind? `vernichten`: Es war zu vernichten. `berechtigter`: Es war jemandem auszufolgen.
     * @key p42/abs7 -/
 def gehoertDemBund (sichergestelltAm heute : Datum) (vernichten berechtigter : Bool) : Bool := !vernichten && !berechtigter && Datum.lt (sichergestelltAm.plusMonate 36) heute
 
@@ -211,7 +224,7 @@ theorem waffg_fund_pflicht :
 theorem waffg_fund_zwei_tage :
     anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 3⟩ ja = ja ∧ anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 4⟩ ja = nein ∧ anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 3⟩ nein = nein ∧
     anzeigeRechtzeitig ⟨2027, 3, 4⟩ ⟨2027, 3, 6⟩ ja = ja ∧ anzeigeRechtzeitig ⟨2027, 3, 4⟩ ⟨2027, 3, 8⟩ ja = offen ∧ anzeigeRechtzeitig ⟨2027, 3, 4⟩ ⟨2027, 3, 9⟩ ja = nein ∧
-    besitzErlaubt erwachsen ⟨2027, 3, 1⟩ ⟨2027, 3, 3⟩ ja = ja ∧ besitzErlaubt erwachsen ⟨2027, 3, 1⟩ ⟨2027, 3, 4⟩ ja = nein ∧ besitzErlaubt { erwachsen with alter := 17 } ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ja = offen ∧
+    besitzErlaubt erwachsen ⟨2027, 3, 1⟩ ⟨2027, 3, 3⟩ ja = ja ∧ besitzErlaubt erwachsen ⟨2027, 3, 1⟩ ⟨2027, 3, 4⟩ ja = nein ∧ besitzErlaubt erwachsen ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ nein = nein ∧ besitzErlaubt erwachsen ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ offen = offen ∧ besitzErlaubt erwachsen ⟨2026, 4, 27⟩ ⟨2026, 4, 27⟩ ja = offen ∧ besitzErlaubt { erwachsen with alter := 17 } ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ja = offen ∧
     besitzErlaubt { erwachsen with waffenverbot := true } ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ja = offen ∧ besitzErlaubt { erwachsen with waffenverbot := true } ⟨2027, 3, 1⟩ ⟨2027, 3, 4⟩ ja = nein := by
   decide +kernel
 
@@ -220,11 +233,19 @@ theorem waffg_fund_nach_einem_jahr :
     NachEinemJahr.ausgang ⟨true, false⟩ = .waffeAnFinder ∧ NachEinemJahr.ausgang ⟨false, true⟩ = .waffeAnBenannten ∧ NachEinemJahr.ausgang ⟨true, true⟩ = .waffeAnBenannten ∧ NachEinemJahr.ausgang ⟨false, false⟩ = .erloesAnFinder := by
   decide
 
-/-- Befund: Ein verlässlicher Finder aus dem EWR bekommt im richtigen Alter eine Waffenbesitzkarte, ohne einen weiteren Grund zu nennen. -/
+/-- Befund: Ein verlässlicher Finder aus dem EWR bekommt im richtigen Alter mit gutem Gutachten eine Waffenbesitzkarte, ohne einen weiteren Grund zu nennen. -/
 theorem waffg_fund_besitzkarte :
-    finderBekommtBesitzkarte .b true true 25 = ja ∧ finderBekommtBesitzkarte .b true true 24 = nein ∧ finderBekommtBesitzkarte .c true true 21 = ja ∧ finderBekommtBesitzkarte .c true true 20 = nein ∧
-    finderBekommtBesitzkarte .b false true 40 = nein ∧ finderBekommtBesitzkarte .b true false 40 = nein ∧ finderBekommtBesitzkarte .a true true 25 = offen ∧ finderBekommtBesitzkarte .a true true 24 = nein ∧
+    finderBekommtBesitzkarte .b bewerberin = ja ∧ finderBekommtBesitzkarte .b { bewerberin with alter := 24 } = nein ∧ finderBekommtBesitzkarte .c { bewerberin with alter := 21 } = ja ∧ finderBekommtBesitzkarte .c { bewerberin with alter := 20 } = nein ∧
+    finderBekommtBesitzkarte .b { bewerberin with verlaesslich := false } = nein ∧ finderBekommtBesitzkarte .b { bewerberin with ewr := false } = nein ∧ finderBekommtBesitzkarte .b { bewerberin with gutachten := false } = nein ∧ finderBekommtBesitzkarte .a bewerberin = offen ∧ finderBekommtBesitzkarte .a { bewerberin with alter := 24 } = nein ∧
     finderRegistriert .c true = true ∧ finderRegistriert .c false = false ∧ finderRegistriert .b true = false := by
+  decide
+
+/-- Befund: Für Sportschützen, Soldaten und Jäger gilt auch beim Fund das niedrigere Mindestalter. -/
+theorem waffg_fund_mindestalter :
+    finderBekommtBesitzkarte .b { bewerberin with alter := 21, gruppe := .sportschuetze } = ja ∧ finderBekommtBesitzkarte .b { bewerberin with alter := 20, gruppe := .sportschuetze } = nein ∧ finderBekommtBesitzkarte .b { bewerberin with alter := 18, gruppe := .militaer } = ja ∧ finderBekommtBesitzkarte .c { bewerberin with alter := 18, gruppe := .sportschuetze } = ja ∧
+    finderBekommtBesitzkarte .b { bewerberin with alter := 21, jagdkarte := true, fuerJagd := ja } = ja ∧ finderBekommtBesitzkarte .b { bewerberin with alter := 20, jagdkarte := true, fuerJagd := ja } = nein ∧ finderBekommtBesitzkarte .b { bewerberin with alter := 22, jagdkarte := true } = nein ∧ finderBekommtBesitzkarte .b { bewerberin with alter := 22, fuerJagd := ja } = nein ∧ finderBekommtBesitzkarte .c { bewerberin with alter := 20, jagdkarte := true, fuerJagd := ja } = nein ∧
+    finderBekommtBesitzkarte .b { bewerberin with alter := 18, fuerBeruf := ja } = offen ∧ finderBekommtBesitzkarte .b { bewerberin with alter := 17, fuerBeruf := ja } = nein ∧
+    mindestalterErreicht .a { bewerberin with alter := 18, gruppe := .militaer } = ja ∧ mindestalterErreicht .a { bewerberin with alter := 17, gruppe := .militaer } = nein ∧ mindestalterErreicht .a { bewerberin with alter := 24, gruppe := .sportschuetze } = nein ∧ mindestalterErreicht .a { bewerberin with alter := 24, fuerBeruf := ja } = nein := by
   decide
 
 /-- § 42 Abs 4 bis 7: Der Bund ersetzt höchstens 72 600 Euro. Nicht abgeholtes Kriegsmaterial gehört ihm nach drei Jahren. -/
@@ -235,7 +256,7 @@ theorem waffg_fund_kriegsmaterial :
     gehoertDemBund ⟨2027, 5, 1⟩ ⟨2031, 5, 1⟩ true false = false ∧ gehoertDemBund ⟨2027, 5, 1⟩ ⟨2031, 5, 1⟩ false true = false := by
   decide +kernel
 
-/-- Befund: Unbrauchbar allein genügt nicht. Deaktiviert ist eine Waffe erst mit der Kennzeichnung durch einen ermächtigten Betrieb. -/
+/-- Befund: Unbrauchbar allein genügt nicht. Nach § 42b Abs 1 ist eine Waffe erst mit der Kennzeichnung deaktiviert. -/
 theorem waffg_deaktiviert :
     deaktiviert true true = true ∧ deaktiviert true false = false ∧ deaktiviert false true = false ∧
     darfKennzeichnen false true false true false = true ∧ darfKennzeichnen false true false false true = true ∧ darfKennzeichnen false true false false false = false ∧ darfKennzeichnen false false true true true = false ∧

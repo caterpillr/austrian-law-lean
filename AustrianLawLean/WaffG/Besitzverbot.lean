@@ -1,4 +1,5 @@
 import AustrianLawLean.WaffG.Jugendliche
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Wer darf gar keine Waffe haben? (§§ 11, 11a, 12 WaffG zusammen)
@@ -23,10 +24,11 @@ Dieses Modul fasst die drei Verbote zusammen, die vor jeder Berechtigung zu prü
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 11, 11a, 12 WaffG zusammen | `waffg_besitzverbot`
+-- Modultabelle: §§ 11, 11a, 12 WaffG zusammen | `waffg_besitzverbot`, `waffg_neue_fassung`
 
 namespace AustrianLawLean.WaffG.Besitzverbot
 
+open Grundlagen (Datum)
 open Grundlagen.Wertung (Wertung)
 open Grundlagen.Wertung.Wertung
 open Grundlagen.WertungSchnittstelle
@@ -49,6 +51,12 @@ def Mensch.verboten (m : Mensch) (s : Jugendliche.Sache) : Wertung :=
 /-- Ein Mensch von 30 Jahren, den kein Verbot trifft. -/
 def erwachsen : Mensch := { alter := 30, ausnahme := none, waffenverbot := false, verbot11a := nein }
 
+/-- Seit diesem Tag gilt die Fassung des BGBl I 56/2025, mit der diese Module rechnen. -/
+def neueFassungSeit : Datum := ⟨2026, 4, 28⟩
+
+/-- Ergebnis nach der neuen Fassung. Begann der Fall vor dem 28. April 2026, ist es `offen`: Das alte Recht rechnet das Modell nicht. -/
+def nachNeuerFassung (beginn : Datum) (ergebnis : Wertung) : Wertung := if Datum.le neueFassungSeit beginn then ergebnis else offen
+
 /-- Befund: Unter 18 ist der Besitz verboten, außer die Behörde hat ab 16 eine Ausnahme bewilligt. Ein Waffenverbot gilt in jedem Alter. -/
 theorem waffg_besitzverbot :
     erwachsen.verboten (.schusswaffe .c) = nein ∧ { erwachsen with alter := 18 }.verboten (.schusswaffe .c) = nein ∧ { erwachsen with alter := 17 }.verboten (.schusswaffe .c) = ja ∧
@@ -56,6 +64,11 @@ theorem waffg_besitzverbot :
     { erwachsen with alter := 16, ausnahme := some .schuetzenvereinigung }.verboten (.schusswaffe .c) = nein ∧ { erwachsen with alter := 16, ausnahme := some .jagd }.verboten (.schusswaffe .b) = ja ∧
     { erwachsen with waffenverbot := true }.verboten (.schusswaffe .c) = ja ∧ { erwachsen with alter := 16, ausnahme := some .jagd, waffenverbot := true }.verboten (.schusswaffe .c) = ja ∧
     { erwachsen with verbot11a := ja }.verboten (.schusswaffe .c) = ja ∧ { erwachsen with verbot11a := offen }.verboten (.schusswaffe .c) = offen := by
+  decide
+
+/-- Was vor dem 28. April 2026 begann, bleibt offen. -/
+theorem waffg_neue_fassung :
+    nachNeuerFassung ⟨2026, 4, 28⟩ ja = ja ∧ nachNeuerFassung ⟨2026, 4, 28⟩ nein = nein ∧ nachNeuerFassung ⟨2026, 4, 27⟩ ja = offen ∧ nachNeuerFassung ⟨2026, 4, 27⟩ nein = offen := by
   decide
 
 end AustrianLawLean.WaffG.Besitzverbot

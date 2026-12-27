@@ -17,7 +17,7 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 * **VwGH Ra 2018/11/0205** (`ECLI:AT:VWGH:2020:RA2018110205.L01`): Ob eine Schusswaffe zur Kategorie B gehört, stellt die Bezirksverwaltungsbehörde oder die Landespolizeidirektion fest, nicht das Verteidigungsministerium.
 * **VfGH G 46/2017** (`ECLI:AT:VFGH:2017:G46.2017`): Die Zuständigkeit des Verteidigungsministers für Kriegsmaterial ist bestimmt genug geregelt.
 * **VwGH Ra 2018/03/0042** (`ECLI:AT:VWGH:2018:RA2018030042.L01`): Für Menschen ohne Wohnsitz in Österreich trifft § 48 »keine Regelung«. Dann gilt § 3 Z 3 AVG: zuerst der letzte Aufenthalt im Inland, sonst der Anlass.
-* **LVwG Kärnten KLVwG-48/12/2019** (`ECLI:AT:LVWGKA:2019:KLVwG.48.12.2019`): Schalldämpfer für die Jäger eines Forstbetriebs bewilligt die Behörde am Sitz des Arbeitgebers.
+* **LVwG Kärnten KLVwG-48/12/2019** (`ECLI:AT:LVWGKA:2019:KLVwG.48.12.2019`): Schalldämpfer für die Jäger eines Forstbetriebs bewilligt die Behörde am Sitz des Arbeitgebers. Das Gericht wendet § 48 dafür nur sinngemäß an.
 * **VwGH 98/20/0454** (Dokumentnummer `JWR_1998200454_19990916X03`): § 48 Abs 2 gilt nicht für Verwaltungsstrafen. Dort richtet sich die Behörde nach dem Verwaltungsstrafgesetz.
 * **Verwaltungsgericht Wien VGW-001/016/5174/2022** (`ECLI:AT:LVWGWI:2022:VGW.001.016.5174.2022`): Wer sich über das Waffengesetz erkundigen will, muss die Waffenbehörde fragen. Eine Auskunft des Landesjagdverbands entschuldigt nicht.
 

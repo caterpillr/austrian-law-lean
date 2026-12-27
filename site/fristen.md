@@ -179,7 +179,10 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
 * **Erbantritt:** Eine gesetzliche Frist gibt es so nicht; das Gericht setzt eine Frist von mindestens vier Wochen
   ([§ 157 AußStrG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204947/NOR40204947.html)).
 * **Geerbte Pistole oder geerbtes Gewehr:** Ab dem Tag, an dem die Waffe Ihnen gehört, haben Sie zwölf Monate, um eine Berechtigung
-  nachzuweisen, etwa eine Waffenbesitzkarte. Ein Antrag in dieser Zeit genügt, bis darüber entschieden ist
+  nachzuweisen, etwa eine Waffenbesitzkarte, oder jemanden zu nennen, der die Waffe haben darf. Ein Antrag in dieser Zeit genügt, bis
+  darüber entschieden ist. Sonst fällt eine Waffe, die die Behörde sichergestellt hat, an den Bund. Liegt die Waffe bei Ihnen und bekommen
+  Sie keine Bewilligung, müssen Sie sie spätestens nach zwölf Monaten abgeben, nach einer Ablehnung binnen zwei Wochen. Für Waffen, die
+  Ihnen schon vor dem 28. April 2026 gehört haben, ist das hier nicht geprüft
   ([§ 43 WaffG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271925/NOR40271925.html), [Modell](AustrianLawLean/WaffG/WaffenErben.lean)).
 
 **Beispiel:** Ein Angehöriger ist am 12. März 2026 gestorben, Sie haben die nötigen Tatsachen bald gewusst. Die drei Jahre für den Pflichtteil

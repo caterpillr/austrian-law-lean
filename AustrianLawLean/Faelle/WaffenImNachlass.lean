@@ -11,7 +11,7 @@ import AustrianLawLean.WaffG.AusnahmenVomWaffengesetz
 
 Hermann stirbt im Oktober 2026. Seine Witwe Gerda findet am 12. Oktober 2026 in der Wohnung in Linz eine Pistole, eine Repetierbüchse der Kategorie C und ein Luftdruckgewehr mit 4,5 mm. Hermann durfte alle drei Waffen haben. Gerda ruft einen Bekannten an, der sich darum kümmern will, und hört nichts mehr. Erst am 19. Oktober meldet sie die Waffen selbst.
 Die Behörde stellt Pistole und Büchse sicher. Das Luftdruckgewehr bleibt in der Wohnung.
-Alle drei Waffen gehören seit 1. Februar 2027 den Enkeln: die Pistole Lukas, 23, die Büchse Marie, 28, und das Luftdruckgewehr Jonas, 16. Lukas und Marie sind Österreicher und verlässlich, eine Jagdkarte hat niemand.
+Alle drei Waffen gehören seit 1. Februar 2027 den Enkeln: die Pistole Lukas, 23, die Büchse Marie, 28, und das Luftdruckgewehr Jonas, 16. Lukas und Marie sind Österreicher und verlässlich. Eine Jagdkarte hat niemand, und niemand schießt im Verein oder ist beim Bundesheer.
 
 ## Was der Fall zeigt
 
@@ -42,6 +42,7 @@ namespace AustrianLawLean.Faelle.WaffenImNachlass
 open Grundlagen (Datum)
 open Grundlagen.Wertung.Wertung
 open WaffG
+open AusnahmenVomWaffengesetz (bewerberin)
 
 /-- Seit diesem Tag gehören die Waffen den Enkeln. -/
 def eigentumSeit : Datum := ⟨2027, 2, 1⟩
@@ -57,17 +58,17 @@ theorem gerda_meldet :
 
 /-- Mit 23 bekommt Lukas die Waffenbesitzkarte für Kategorie B nicht, mit 25 hätte er Anspruch. Nennt er einen Berechtigten, bekommt der die Pistole. -/
 theorem lukas_und_die_pistole :
-    WaffenErben.besitzkarteFuerErben .kategorieB true 23 true true nein = .versagt ∧ WaffenErben.besitzkarteFuerErben .kategorieB true 25 true true nein = .anspruch ∧ WaffenErben.ausfolgen false true true = .anBenanntePerson := by
+    WaffenErben.besitzkarteFuerErben .kategorieB true { bewerberin with alter := 23 } = .versagt ∧ WaffenErben.besitzkarteFuerErben .kategorieB true bewerberin = .anspruch ∧ WaffenErben.ausfolgen false true true = .anBenanntePerson := by
   decide
 
 /-- Marie hat mit 28 Anspruch auf die Waffenbesitzkarte für Kategorie C. Ohne Jagdkarte braucht sie das Gutachten. -/
 theorem marie_und_die_buechse :
-    WaffenErben.besitzkarteFuerErben .kategorieC true 28 true true nein = .anspruch ∧ PruefungUndUrkunden.ersterAntrag.gutachtenNoetig = ja := by
+    WaffenErben.besitzkarteFuerErben .kategorieC true { bewerberin with alter := 28 } = .anspruch ∧ PruefungUndUrkunden.ersterAntrag.gutachtenNoetig = ja ∧ WaffenErben.besitzkarteFuerErben .kategorieC true { bewerberin with alter := 28, gutachten := false } = .versagt := by
   decide +kernel
 
 /-- Ohne Antrag endet Maries Frist am 1. Februar 2028. Mit einem Antrag im Jänner 2028 läuft sie weiter. -/
 theorem marie_frist :
-    WaffenErben.nachweisMoeglich eigentumSeit ⟨2028, 2, 1⟩ none none = ja ∧ WaffenErben.nachweisMoeglich eigentumSeit ⟨2028, 2, 2⟩ none none = nein ∧ WaffenErben.nachweisMoeglich eigentumSeit ⟨2028, 4, 3⟩ (some ⟨2028, 1, 10⟩) none = ja := by
+    WaffenErben.nachweisMoeglich .kategorieC eigentumSeit ⟨2028, 2, 1⟩ none none = ja ∧ WaffenErben.nachweisMoeglich .kategorieC eigentumSeit ⟨2028, 2, 2⟩ none none = nein ∧ WaffenErben.nachweisMoeglich .kategorieC eigentumSeit ⟨2028, 4, 3⟩ (some ⟨2028, 1, 10⟩) none = ja := by
   decide +kernel
 
 /-- Mit 16 ist auch das Luftdruckgewehr verboten, mit einer Bewilligung für Sport oder ab 18 erlaubt. -/
