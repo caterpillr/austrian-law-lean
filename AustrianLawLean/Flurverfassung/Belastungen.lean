@@ -92,7 +92,8 @@ def schicksal (art : Lastart) (titel480 : Bool) (notwendig : Wertung) : Schicksa
 /-- Ein Ausgedinge bleibt, gleich wie Titel und Notwendigkeit sind. Ausgewiesen: entfaltet im Wesentlichen nur die Definition. -/
 theorem ausgedinge_bleibt (t : Bool) (w : Wertung) : schicksal .ausgedinge t w = .bleibt := rfl
 
-/-- Ohne Pflicht zur Aufrechterhaltung erlischt eine Last genau dann, wenn sie eine Dienstbarkeit oder Reallast auf einem Titel des § 480 ABGB beruht und nicht notwendig ist. -/
+/-- Eine Last erlischt genau dann, wenn sie eine Dienstbarkeit oder Reallast ist, auf einem Titel des § 480 ABGB beruht und feststeht, dass
+sie nicht notwendig ist. -/
 theorem erlischt_gdw (a : Lastart) (t : Bool) (w : Wertung) :
     schicksal a t w = .erlischt ↔ a = .dienstbarkeitOderReallast ∧ t = true ∧ w = .nein := by
   cases a <;> cases t <;> cases w <;> decide

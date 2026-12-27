@@ -20,7 +20,7 @@ Wortlaut (Auszug):
   gestellt werden.“
 * § 68 Abs 3: „wenn mindestens ein Viertel der gemeinschaftlich Nutzungsberechtigten den Antrag stellt.“
 
-§ 105 (`LOO40014282`), dazu § 22 Abs 1 VStG (`NOR40147707`).
+Zu § 105 (`LOO40014282`) gehört § 22 Abs 1 VStG (`NOR40147707`).
 
 ## Geltungsbeginn
 
@@ -212,7 +212,7 @@ def ausscheidungAntrag (stichtag : Datum) (satzung organStimmtZu : Bool) (uebrig
 /-! ## § 68 Abs 3: Regulierung auf Antrag -/
 
 /-- § 68 Abs 3 Oö. FLG: Liegen die wirtschaftlichen Voraussetzungen vor, ist das Regulierungsverfahren über Antrag einzuleiten, wenn
-mindestens ein Viertel der gemeinschaftlich Nutzungsberechtigten den Antrag stellt. `true` heißt: Pflicht zur Einleitung. Ohne die
+mindestens ein Viertel der gemeinschaftlich Nutzungsberechtigten den Antrag stellt. `ja` heißt: Pflicht zur Einleitung. Ohne die
 Voraussetzungen ist nicht einzuleiten (Abs 1). Bei weniger Antragstellern sagt der Satz nichts über Abs 4 (von Amts wegen), daher `none`.
 `none` auch vor dem 13. September 1979 und bei unmöglichen Zahlen. -/
 def regulierungPflicht (stichtag : Datum) (voraussetzungen : Wertung) (berechtigte antragsteller : Nat) : Option Wertung :=
