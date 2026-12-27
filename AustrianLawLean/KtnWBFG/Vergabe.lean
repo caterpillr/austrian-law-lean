@@ -29,9 +29,8 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Geltungsbeginn
 
-Stichtag der Funktionen ist der Tag der Überlassung nach dem geltenden Gesetz (seit 1. Jänner 2018; § 50 Abs 6 und 7: nur für Vorhaben, deren
-Förderung nach diesem Tag beantragt wurde, bzw. nach dem Wohnbauprogramm 2018). Ältere Vorhaben fallen unter das alte Recht; dafür sagt das
-Modell nichts.
+Maßgeblich ist das Wohnbauprogramm, das das Bauvorhaben ausweist (§ 50 Abs 7): Für Programme vor 2018 gilt das alte Recht, die Funktionen
+liefern `none`. Das Modell rechnet die heutige Fassung der Überlassung.
 
 ## Rechtsprechung
 
@@ -67,6 +66,9 @@ namespace AustrianLawLean.KtnWBFG.Vergabe
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.KtnWBFG.Foerderungswerber
 
+/-- § 50 Abs 7: Geltungsbeginn für Wohnungen aus dem III. Abschnitt ist das Wohnbauprogramm 2018. -/
+def vorGeltungsbeginn (programmJahr : Nat) : Bool := decide (programmJahr < 2018)
+
 /-- § 5 Z 21 lit a bis f, wobei lit e und f weggelassen werden können (`ohneE`, `ohneF`). § 5a (Kürzung bei Überschreitung) gilt für Mietwohnungen
     nicht. `g` sind die Einkommensgrenzen. -/
 def beguenstigt (g : Grenzen) (ohneE ohneF : Bool) (p : Person) : Wertung :=
@@ -93,15 +95,16 @@ def abs4 (a : Ausnahmen) : Wertung :=
 
 /-- § 20 Abs 3 Z 1 mit Abs 4 und 5: Vermietung an die Person. `ja`: die Person ist begünstigt; `offen`: nur im Ermessen (Ausnahme) oder bei offenen
     Wertungen; `nein`: nicht zulässig. -/
-def vermietungZulaessig (g : Grenzen) (p : Person) (a : Ausnahmen) : Wertung :=
+def vermietungZulaessig (programmJahr : Nat) (g : Grenzen) (p : Person) (a : Ausnahmen) : Option Wertung :=
+  if vorGeltungsbeginn programmJahr then none else
   let regel := beguenstigt g false false p
   let mitAbs4 := Wertung.und (abs4 a) (beguenstigt g true true p)
   let mitAbs5 := Wertung.und (Wertung.ofBool a.ersatzwohnung) (beguenstigt g true false p)
   -- Die Ausnahmen sind Ermessen („kann“): Sie heben das Ergebnis höchstens auf `offen`.
-  match regel, Wertung.oder mitAbs4 mitAbs5 with
-  | .ja, _ => .ja
-  | .nein, .nein => .nein
-  | _, _ => .offen
+  some (match regel, Wertung.oder mitAbs4 mitAbs5 with
+    | .ja, _ => .ja
+    | .nein, .nein => .nein
+    | _, _ => .offen)
 
 /-- Wem eine geförderte Wohnung überlassen werden darf (§ 20 Abs 3 Z 1 bis 4). -/
 inductive Empfaenger where
@@ -140,11 +143,13 @@ inductive Erwerber where
 /-- § 20 Abs 1 und 6: Übertragung in das Wohnungseigentum. `begBeiBezug` sagt, ob die Person beim Abschluss des Miet- oder Nutzungsvertrages das
     Einkommen einhielt und durch einen Grund- oder Baukostenbeitrag die Kaufoption erworben hat (Abs 6: dann wird das Einkommen nicht neuerlich
     geprüft, die anderen Voraussetzungen der Begünstigung schon; Lesart). -/
-def uebertragungZulaessig (g : Grenzen) (e : Erwerber) (p : Person) (optionMitEinkommenBeiBezug : Bool) : Wertung :=
-  match e with
-  | .person => beguenstigt g optionMitEinkommenBeiBezug false p
-  | .zurWeitergabe => .ja
-  | .sonstige => .nein
+def uebertragungZulaessig (programmJahr : Nat) (g : Grenzen) (e : Erwerber) (p : Person) (optionMitEinkommenBeiBezug : Bool) :
+    Option Wertung :=
+  if vorGeltungsbeginn programmJahr then none else
+  some (match e with
+    | .person => beguenstigt g optionMitEinkommenBeiBezug false p
+    | .zurWeitergabe => .ja
+    | .sonstige => .nein)
 
 /-! ## Beispiele -/
 
@@ -155,22 +160,24 @@ def beispielKeine : Ausnahmen := { monateLeer := 0, volkszahlAbnehmend := false,
 def beispielLeerstand : Ausnahmen :=
   { monateLeer := 3, volkszahlAbnehmend := true, keineVermietungInSicht := .ja, ersatzwohnung := false }
 
-example : vermietungZulaessig geltend beispielPerson beispielKeine = .ja := by decide
-example : vermietungZulaessig geltend beispielPersonCentUeber beispielKeine = .nein := by decide
-example : vermietungZulaessig geltend beispielPersonCentUeber beispielLeerstand = .offen := by decide
-example : vermietungZulaessig geltend beispielPersonCentUeber { beispielLeerstand with monateLeer := 2 } = .nein := by decide
-example : vermietungZulaessig geltend beispielPersonCentUeber { beispielLeerstand with volkszahlAbnehmend := false } = .nein := by decide
-example : vermietungZulaessig geltend beispielPersonCentUeber { beispielLeerstand with keineVermietungInSicht := .nein } = .nein := by decide
-example : vermietungZulaessig geltend beispielOhneStaatsbuerger beispielLeerstand = .offen := by decide
-example : vermietungZulaessig geltend beispielPersonCentUeber { beispielKeine with ersatzwohnung := true } = .offen := by decide
-example : vermietungZulaessig geltend beispielOhneStaatsbuerger { beispielKeine with ersatzwohnung := true } = .nein := by decide
-example : vermietungZulaessig geltend { beispielPerson with bedarf := .nein } beispielLeerstand = .nein := by decide
+example : vermietungZulaessig 2026 geltend beispielPerson beispielKeine = some .ja := by decide
+example : vermietungZulaessig 2026 geltend beispielPersonCentUeber beispielKeine = some .nein := by decide
+example : vermietungZulaessig 2026 geltend beispielPersonCentUeber beispielLeerstand = some .offen := by decide
+example : vermietungZulaessig 2026 geltend beispielPersonCentUeber { beispielLeerstand with monateLeer := 2 } = some .nein := by decide
+example : vermietungZulaessig 2026 geltend beispielPersonCentUeber { beispielLeerstand with volkszahlAbnehmend := false } = some .nein := by decide
+example : vermietungZulaessig 2026 geltend beispielPersonCentUeber { beispielLeerstand with keineVermietungInSicht := .nein } = some .nein := by decide
+example : vermietungZulaessig 2026 geltend beispielOhneStaatsbuerger beispielLeerstand = some .offen := by decide
+example : vermietungZulaessig 2026 geltend beispielPersonCentUeber { beispielKeine with ersatzwohnung := true } = some .offen := by decide
+example : vermietungZulaessig 2026 geltend beispielOhneStaatsbuerger { beispielKeine with ersatzwohnung := true } = some .nein := by decide
+example : vermietungZulaessig 2026 geltend { beispielPerson with bedarf := .nein } beispielLeerstand = some .nein := by decide
+example : vermietungZulaessig 2017 geltend beispielPerson beispielKeine = none ∧
+    uebertragungZulaessig 2017 geltend .person beispielPerson false = none := by decide
 example : mittlerZulaessig .dienstgeber .ja false = .ja ∧ mittlerZulaessig .sonstige .ja true = .nein ∧
     mittlerZulaessig .betreuungstraeger .nein true = .ja := by decide
-example : uebertragungZulaessig geltend .person beispielPersonCentUeber false = .nein ∧
-    uebertragungZulaessig geltend .person beispielPersonCentUeber true = .ja ∧
-    uebertragungZulaessig geltend .zurWeitergabe beispielPersonCentUeber false = .ja ∧
-    uebertragungZulaessig geltend .sonstige beispielPerson true = .nein := by decide
+example : uebertragungZulaessig 2026 geltend .person beispielPersonCentUeber false = some .nein ∧
+    uebertragungZulaessig 2026 geltend .person beispielPersonCentUeber true = some .ja ∧
+    uebertragungZulaessig 2026 geltend .zurWeitergabe beispielPersonCentUeber false = some .ja ∧
+    uebertragungZulaessig 2026 geltend .sonstige beispielPerson true = some .nein := by decide
 
 /-! ## Sätze -/
 
@@ -178,13 +185,14 @@ example : uebertragungZulaessig geltend .person beispielPersonCentUeber false = 
     ist ohne Ausnahme ausgeschlossen. -/
 theorem miete_ohne_toleranz :
     ausgang geltend beispielPersonCentUeber = .gefoerdert 25 ∧
-    vermietungZulaessig geltend beispielPersonCentUeber beispielKeine = .nein := by decide
+    vermietungZulaessig 2026 geltend beispielPersonCentUeber beispielKeine = some .nein := by decide
 
 /-- § 20 Abs 4 und 5: Fehlt der Bedarf, die Nutzungsabsicht oder die Verpflichtung zur Aufgabe der alten Wohnung, ist die Vermietung mit
     keiner Ausnahme zulässig. -/
-theorem ausnahme_nie_bedarf (g : Grenzen) (p : Person) (a : Ausnahmen)
+theorem ausnahme_nie_bedarf (j : Nat) (hj : 2018 ≤ j) (g : Grenzen) (p : Person) (a : Ausnahmen)
     (h : p.bedarf = .nein ∨ p.hauptwohnsitzAbsicht = .nein ∨ p.altwohnungAufgabe = false) :
-    vermietungZulaessig g p a = .nein := by
+    vermietungZulaessig j g p a = some .nein := by
+  have hg : vorGeltungsbeginn j = false := by simp [vorGeltungsbeginn]; omega
   have hb : ∀ e f, beguenstigt g e f p = .nein := by
     intro e f
     unfold beguenstigt persoenlicheWertung
@@ -197,10 +205,10 @@ theorem ausnahme_nie_bedarf (g : Grenzen) (p : Person) (a : Ausnahmen)
           && (e || decide (p.einkommenCent ≤ hoechstEinkommenCent g p.haushalt))) <;> rfl
     · cases p.volljaehrigOderAusnahme <;> cases p.bedarf <;> cases p.hauptwohnsitzAbsicht <;> rfl
   unfold vermietungZulaessig
-  rw [hb false false, hb true true, hb true false]
+  simp only [hg, Bool.false_eq_true, ite_false, hb false false, hb true true, hb true false]
   cases abs4 a <;> cases a.ersatzwohnung <;> rfl
 
-example : vermietungZulaessig geltend { beispielPerson with bedarf := .nein } beispielLeerstand = .nein :=
-  ausnahme_nie_bedarf _ _ _ (Or.inl rfl)
+example : vermietungZulaessig 2026 geltend { beispielPerson with bedarf := .nein } beispielLeerstand = some .nein :=
+  ausnahme_nie_bedarf 2026 (by decide) _ _ _ (Or.inl rfl)
 
 end AustrianLawLean.KtnWBFG.Vergabe

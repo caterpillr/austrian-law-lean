@@ -24,8 +24,8 @@ open AustrianLawLean.KtnWBFG
     einer schrumpfenden Gemeinde, wenn auch in absehbarer Zeit keine Vermietung zu erwarten ist, oder bei einer Ersatzwohnung, kann davon
     abgesehen werden. -/
 theorem frage_miete_einen_cent_darueber :
-    Vergabe.vermietungZulaessig Foerderungswerber.geltend Foerderungswerber.beispielPersonCentUeber Vergabe.beispielKeine = .nein ∧
-    Vergabe.vermietungZulaessig Foerderungswerber.geltend Foerderungswerber.beispielPersonCentUeber Vergabe.beispielLeerstand = .offen := by
+    Vergabe.vermietungZulaessig 2026 Foerderungswerber.geltend Foerderungswerber.beispielPersonCentUeber Vergabe.beispielKeine = some .nein ∧
+    Vergabe.vermietungZulaessig 2026 Foerderungswerber.geltend Foerderungswerber.beispielPersonCentUeber Vergabe.beispielLeerstand = some .offen := by
   decide
 
 /-- **Frage:** Sie verdienen in Kärnten allein 53 000,01 Euro, kaufen eine neue Eigentumswohnung vom Bauträger und wollen dafür eine Förderung.
@@ -62,8 +62,8 @@ theorem frage_kaufoption :
     **Antwort:** Ja. Bis zu zwei Dritteln der Einkommensgrenze (rund 35 300 Euro für eine Person) gilt der Anteil für die angemessene Fläche als
     nicht zumutbar; dafür darf das Land dem Bauträger einen Eigenmittelersatzkredit gewähren. -/
 theorem frage_baukostenanteil :
-    Eigenmittelersatz.aufbringungZumutbar Foerderungswerber.geltend 1 3500000 = .nein ∧
-    Eigenmittelersatz.sicherUnzumutbarCent Foerderungswerber.geltend 1 3500000 1000000 100 = some 500000 := by decide
+    Eigenmittelersatz.aufbringungZumutbar ⟨2026, 1, 1⟩ Foerderungswerber.geltend 1 3500000 = some .nein ∧
+    Eigenmittelersatz.sicherUnzumutbarCent ⟨2026, 1, 1⟩ Foerderungswerber.geltend 1 3500000 1000000 100 = some 500000 := by decide
 
 /-- **Frage:** Sie haben in Kärnten ein Haus, das vor zehn Jahren bewilligt wurde, und wollen die Außenwände dämmen. Gibt es eine
     Sanierungsförderung?

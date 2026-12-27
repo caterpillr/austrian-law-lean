@@ -129,6 +129,9 @@ structure Kauf where
   vollendungstermin : Datum
   deriving Repr
 
+/-- § 50 Abs 1: Geltungsbeginn am 1. Jänner 2018; `stichtag` ist der Tag des Förderungsantrags. -/
+def vorGeltungsbeginn (stichtag : Datum) : Bool := Datum.lt stichtag ⟨2018, 1, 1⟩
+
 /-- § 22 Abs 1 Z 6: liegt die Baubewilligung beim Antrag nicht länger als fünf Jahre zurück? -/
 def bewilligungJung (bewilligung antrag : Datum) : Bool := Datum.le antrag (Datum.plusJahre bewilligung 5)
 
@@ -158,7 +161,7 @@ def tatsachen (k : Kauf) (haushalt : Nat) : Bool :=
     Einkommensüberschreitung (§ 5a) kommt von der Person (`KtnWBFG.Foerderungswerber.ausgang`); ein feststehender Mangel des Kaufs geht vor offenen
     Wertungen. -/
 def ersterwerb (g : Grenzen) (p : Person) (k : Kauf) : Option Ausgang :=
-  if Datum.lt k.antrag ⟨2018, 1, 1⟩ || k.alteZusage then none
+  if vorGeltungsbeginn k.antrag || k.alteZusage then none
   else some (
     if tatsachen k p.haushalt = false then .versagt
     else
@@ -185,13 +188,15 @@ structure Zuschuss where
   kreditGetilgt : Bool
   deriving Repr
 
-/-- § 9 Abs 2: Ist der Annuitätenzuschuss einzustellen? -/
-def einzustellen (z : Zuschuss) : Bool :=
-  (!z.bewohnt && !z.abwesenheitBerechtigt) || z.gekuendigt || z.anderenUeberlassen || z.eigentumUebertragen || z.kreditGetilgt
+/-- § 9 Abs 2: Ist der Annuitätenzuschuss einzustellen? `none` für eine vor 2018 beantragte Förderung (`stichtag`). -/
+def einzustellen (stichtag : Datum) (z : Zuschuss) : Option Bool :=
+  if vorGeltungsbeginn stichtag then none
+  else some ((!z.bewohnt && !z.abwesenheitBerechtigt) || z.gekuendigt || z.anderenUeberlassen || z.eigentumUebertragen || z.kreditGetilgt)
 
 /-- § 9 Abs 2 letzter Satz: Bei Kündigung sind die seit dem Bestehen des Kündigungsgrundes ausgezahlten Zuschüsse zurückzuzahlen. `monatlich`
     sind die Zuschüsse je Monat in Cent, `seit` die Monate seit dem Entstehen des Grundes. -/
-def rueckzuerstattenWegenKuendigung (gekuendigt : Bool) (monatlich seit : Nat) : Nat := if gekuendigt then monatlich * seit else 0
+def rueckzuerstattenWegenKuendigung (stichtag : Datum) (gekuendigt : Bool) (monatlich seit : Nat) : Option Nat :=
+  if vorGeltungsbeginn stichtag then none else some (if gekuendigt then monatlich * seit else 0)
 
 /-! ## Beispiele -/
 
@@ -228,12 +233,15 @@ example : ersterwerb geltend beispielPerson { beispielKauf with objekt := .grupp
       some (.gefoerdert 0) := by decide +kernel
 /-- Eigenheim: Bewilligung am 4. Mai 2021, Antrag am 4. Mai 2026 noch innerhalb, am 5. Mai 2026 nicht mehr. -/
 example : bewilligungJung ⟨2021, 5, 4⟩ ⟨2026, 5, 4⟩ = true ∧ bewilligungJung ⟨2021, 5, 4⟩ ⟨2026, 5, 5⟩ = false := by decide
-example : einzustellen ⟨true, false, false, false, false, false⟩ = false := by decide
-example : einzustellen ⟨false, true, false, false, false, false⟩ = false := by decide
-example : einzustellen ⟨false, false, false, false, false, false⟩ = true := by decide
-example : einzustellen ⟨true, false, true, false, false, false⟩ = true ∧ einzustellen ⟨true, false, false, true, false, false⟩ = true ∧
-    einzustellen ⟨true, false, false, false, true, false⟩ = true := by decide
-example : rueckzuerstattenWegenKuendigung true 10000 7 = 70000 ∧ rueckzuerstattenWegenKuendigung false 10000 7 = 0 := by decide
+example : einzustellen ⟨2026, 1, 1⟩ ⟨true, false, false, false, false, false⟩ = some false := by decide
+example : einzustellen ⟨2026, 1, 1⟩ ⟨false, true, false, false, false, false⟩ = some false := by decide
+example : einzustellen ⟨2026, 1, 1⟩ ⟨false, false, false, false, false, false⟩ = some true := by decide
+example : einzustellen ⟨2026, 1, 1⟩ ⟨true, false, true, false, false, false⟩ = some true ∧ einzustellen ⟨2026, 1, 1⟩ ⟨true, false, false, true, false, false⟩ = some true ∧
+    einzustellen ⟨2026, 1, 1⟩ ⟨true, false, false, false, true, false⟩ = some true := by decide
+example : rueckzuerstattenWegenKuendigung ⟨2026, 1, 1⟩ true 10000 7 = some 70000 ∧
+    rueckzuerstattenWegenKuendigung ⟨2026, 1, 1⟩ false 10000 7 = some 0 := by decide
+example : einzustellen ⟨2017, 12, 31⟩ ⟨false, false, false, false, false, false⟩ = none ∧
+    rueckzuerstattenWegenKuendigung ⟨2017, 12, 31⟩ true 10000 7 = none := by decide
 
 /-! ## Sätze -/
 
@@ -249,10 +257,12 @@ example : ersterwerb geltend beispielPerson { beispielKauf with baubewilligung :
   bewilligung_nicht_bei_wohnung _ _ _ _ rfl
 
 /-- § 9 Abs 2 Z 5: Ein zur Gänze getilgter Kredit beendet den Zuschuss, gleich was sonst gilt. -/
-theorem zuschuss_endet (z : Zuschuss) (h : z.kreditGetilgt = true ∨ z.anderenUeberlassen = true ∨ z.eigentumUebertragen = true) :
-    einzustellen z = true := by
-  rcases h with h | h | h <;> simp [einzustellen, h]
+theorem zuschuss_endet (d : Datum) (hd : vorGeltungsbeginn d = false) (z : Zuschuss)
+    (h : z.kreditGetilgt = true ∨ z.anderenUeberlassen = true ∨ z.eigentumUebertragen = true) :
+    einzustellen d z = some true := by
+  rcases h with h | h | h <;> simp [einzustellen, hd, h]
 
-example : einzustellen ⟨true, false, false, false, false, true⟩ = true := zuschuss_endet _ (Or.inl rfl)
+example : einzustellen ⟨2026, 1, 1⟩ ⟨true, false, false, false, false, true⟩ = some true :=
+  zuschuss_endet _ (by decide) _ (Or.inl rfl)
 
 end AustrianLawLean.KtnWBFG.Ersterwerb
