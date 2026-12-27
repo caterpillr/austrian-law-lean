@@ -8,6 +8,7 @@ import AustrianLawLean.ZPO.DiagrammAblauf
 import AustrianLawLean.ZPO.DiagrammVerfahrensgang
 import AustrianLawLean.ZPO.DiagrammVerweise
 import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
+import AustrianLawLean.SPG.DiagrammAusweis
 import AustrianLawLean.StPO.DiagrammAblauf
 import AustrianLawLean.StPO.DiagrammHaft
 import AustrianLawLean.StPO.DiagrammRechtsmittel
@@ -16,8 +17,10 @@ import AustrianLawLean.StPO.DiagrammZustaendigkeit
 import AustrianLawLean.WrBO.DiagrammKurzzeitvermietung
 import AustrianLawLean.AngG.DiagrammFristlos26
 import AustrianLawLean.WRG.DiagrammBauenAmWasser38
+import AustrianLawLean.WRG.DiagrammZustaendigkeit98
 import AustrianLawLean.WRG.DiagrammBewilligung
 import AustrianLawLean.WRG.DiagrammOelunfall31
+import AustrianLawLean.WRG.DiagrammOhneBewilligung138
 import AustrianLawLean.Aufbewahrung.DiagrammDarfDasWeg
 import AustrianLawLean.Draussen.DiagrammBaum
 import AustrianLawLean.Formvorschriften.DiagrammTestament
@@ -70,14 +73,17 @@ def beispiele : List (String × Diagramm) :=
     ("kurzzeitvermietung", WrBO.DiagrammKurzzeitvermietung.diagramm),
     ("wasserbewilligung", WRG.DiagrammBewilligung.diagramm),
     ("bauen-am-wasser", WRG.DiagrammBauenAmWasser38.diagramm),
+    ("wasserrechtsbehoerde", WRG.DiagrammZustaendigkeit98.diagramm),
     ("oelunfall", WRG.DiagrammOelunfall31.diagramm),
     ("fristlos", AngG.DiagrammFristlos26.diagramm),
+    ("ohne-bewilligung-am-wasser", WRG.DiagrammOhneBewilligung138.diagramm),
     ("pflichtexemplare", MedienG.DiagrammPflichtexemplare.diagramm),
     ("pflichtexemplare-stellen", MedienG.DiagrammPflichtexemplare.stellenDiagramm),
     ("hund-bundeskurs", Hundehaltung.DiagrammAnschaffung.kursDiagramm),
     ("hund-land", Hundehaltung.DiagrammAnschaffung.landDiagramm),
     ("urne-zuhause", Bestattung.Diagramm.diagramm),
     ("wahlen-gemeinde", Wahlen.DiagrammGemeinde.diagramm),
+    ("polizeikontrolle", SPG.DiagrammAusweis.diagramm),
     ("gericht-welches", Gerichte.Diagramm.gerichtDiagramm) ]
 
 def main (args : List String) : IO Unit := do

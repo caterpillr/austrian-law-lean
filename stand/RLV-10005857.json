@@ -1,0 +1,73 @@
+{
+  "gesetzesnummer": "10005857",
+  "indizes": [
+    "41/01 Sicherheitsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "RLV",
+      "gesetzesnummer": "10005857",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12064329",
+      "hash": "sha256:e9fcaae49155e94b43607e3c1bae822f570fe7838f2c460ab5781b59196aa662",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SPG/RechteBetroffener.lean"
+      ]
+    },
+    {
+      "kurz": "RLV",
+      "gesetzesnummer": "10005857",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12064331",
+      "hash": "sha256:5f0afcf402d90c9d1a782b3586d80976e7df44a1d85a72e3b5b6ec267c088eb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SPG/RechteBetroffener.lean"
+      ]
+    },
+    {
+      "kurz": "RLV",
+      "gesetzesnummer": "10005857",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12064333",
+      "hash": "sha256:02acaac611520205d40c8f1c3190991e6ac51869ac96db83d52e151eb4825ddc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SPG/RechteBetroffener.lean"
+      ]
+    },
+    {
+      "kurz": "RLV",
+      "gesetzesnummer": "10005857",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12064334",
+      "hash": "sha256:ed946030255833d1d028bfd61d86cee66fa85f82b2f2dc86ab1b3e2ef32c75b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SPG/RechteBetroffener.lean"
+      ]
+    },
+    {
+      "kurz": "RLV",
+      "gesetzesnummer": "10005857",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12064330",
+      "hash": "sha256:8fa98da1044edbc76016728644259907fed68cd5e63bf4480a8fee22e8566bec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Durchsuchung.lean"
+      ]
+    }
+  ]
+}

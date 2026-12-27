@@ -28,9 +28,17 @@ Abläufe und Zusammenhänge als Bild. Die Diagramme zeigen, was das Modell rechn
     <b>Wasser nutzen</b>
     <span>Brauche ich eine wasserrechtliche Bewilligung für Bach, Teich oder Brunnen? Entscheidungsbaum zu den §§ 8 bis 10 WRG.</span>
   </a>
+  <a class="entry-card" href="diagramme/wasserrechtsbehoerde.html">
+    <b>Wasserrechtsbehörde</b>
+    <span>Welche Behörde entscheidet über mein Wasserprojekt: Bezirkshauptmannschaft, Landeshauptmann oder Minister? Entscheidungsbaum zu den §§ 98 bis 100 WRG.</span>
+  </a>
   <a class="entry-card" href="diagramme/bauen-am-wasser.html">
     <b>Bauen am Wasser</b>
     <span>Brauche ich für Steg, Zaun, Ufersicherung oder Drainage eine wasserrechtliche Bewilligung? Entscheidungsbaum zu den §§ 38, 40 und 41 WRG.</span>
+  </a>
+  <a class="entry-card" href="diagramme/ohne-bewilligung-am-wasser.html">
+    <b>Ohne Bewilligung am Wasser gebaut</b>
+    <span>Muss das weg, darf man nachträglich ansuchen, und haftet, wer das Grundstück später hat? Entscheidungsbaum zum § 138 WRG.</span>
   </a>
   <a class="entry-card" href="diagramme/oelunfall.html">
     <b>Öl ausgelaufen</b>
@@ -39,6 +47,10 @@ Abläufe und Zusammenhänge als Bild. Die Diagramme zeigen, was das Modell rechn
   <a class="entry-card" href="diagramme/fristlos.html">
     <b>Fristlos entlassen oder ausgetreten</b>
     <span>Was steht mir nach dem Angestelltengesetz zu, und bis wann muss ich klagen? Entscheidungsbaum zu den §§ 26 bis 34 AngG.</span>
+  </a>
+  <a class="entry-card" href="diagramme/polizeikontrolle.html">
+    <b>Polizeikontrolle</b>
+    <span>Muss ich mich ausweisen? Entscheidungsbaum zum § 35 des Sicherheitspolizeigesetzes.</span>
   </a>
   <a class="entry-card" href="diagramme/kurzzeitvermietung.html">
     <b>Kurzzeitvermietung der Eigentumswohnung</b>

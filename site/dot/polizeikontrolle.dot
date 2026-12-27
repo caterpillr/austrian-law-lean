@@ -1,0 +1,32 @@
+digraph "Muss ich mich ausweisen?\nUnsicher bei einer Frage? Fragen Sie: Muss ich? Aus welchem Grund?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Muss ich mich ausweisen?\nUnsicher bei einer Frage? Fragen Sie: Muss ich? Aus welchem Grund?"; labelloc=t; fontname="Helvetica";
+  "bitte" [label="Ist es nur eine Bitte,\ndie Sie ablehnen dürfen?\n(Fragen Sie nach.)", URL="docs/AustrianLawLean/SPG/Identitaet.html#AustrianLawLean.SPG.Identitaet.Grund.traegt", tooltip="Ist es nur eine Bitte, die Sie ablehnen dürfen? (Fragen Sie nach.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40239008/NOR40239008.html", fillcolor="#dbe9f7"];
+  "lenkt" [label="Lenken Sie gerade\nein Kraftfahrzeug?", URL="docs/AustrianLawLean/SPG/Identitaet.html#AustrianLawLean.SPG.Identitaet.Grund.traegt", tooltip="Lenken Sie gerade ein Kraftfahrzeug?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277402/NOR40277402.html", fillcolor="#f2f2f2"];
+  "aufenthalt" [label="Prüft die Polizei Ihr Recht auf Aufenthalt?\n(Nein bei Pass aus EU, EWR oder\nSchweiz und bei begünstigten\nAngehörigen dieser Bürger.)", URL="docs/AustrianLawLean/SPG/Identitaet.html#AustrianLawLean.SPG.Identitaet.Grund.traegt", tooltip="Prüft die Polizei Ihr Recht auf Aufenthalt? (Nein bei Pass aus EU, EWR oder Schweiz und bei begünstigten Angehörigen dieser Bürger.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278232/NOR40278232.html", fillcolor="#f2f2f2"];
+  "verdacht" [label="Sollen Sie Verdächtiger oder\nZeuge einer Straftat sein?", URL="docs/AustrianLawLean/SPG/Identitaet.html#AustrianLawLean.SPG.Identitaet.Grund.traegt", tooltip="Sollen Sie Verdächtiger oder Zeuge einer Straftat sein?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40050577/NOR40050577.html", fillcolor="#f2f2f2"];
+  "ort" [label="Besteht für diesen Ort dringender Verdacht\nauf Straftaten mit mehr als einem Jahr\nStrafdrohung, versteckte Täter oder\nFremde ohne Aufenthaltsrecht?", URL="docs/AustrianLawLean/SPG/Identitaet.html#AustrianLawLean.SPG.Identitaet.Grund.traegt", tooltip="Besteht für diesen Ort dringender Verdacht auf Straftaten mit mehr als einem Jahr Strafdrohung, versteckte Täter oder Fremde ohne Aufenthaltsrecht?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40239008/NOR40239008.html", fillcolor="#f2f2f2"];
+  "grenze" [label="Reisen Sie gerade über die Grenze, oder\nsind die Umstände auf einer internationalen\nRoute verdächtig? (Nein, wenn einfach\njeder kontrolliert wird.)", URL="docs/AustrianLawLean/SPG/Identitaet.html#AustrianLawLean.SPG.Identitaet.Grund.traegt", tooltip="Reisen Sie gerade über die Grenze, oder sind die Umstände auf einer internationalen Route verdächtig? (Nein, wenn einfach jeder kontrolliert wird.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40239008/NOR40239008.html", fillcolor="#f2f2f2"];
+  "schutz" [label="Brauchen Sie Hilfe, geht es um ein\nBetretungsverbot, oder hält man Sie\nfür eine gesuchte Person?\n(Liste unter dem Bild)", URL="docs/AustrianLawLean/SPG/Identitaet.html#AustrianLawLean.SPG.Identitaet.Grund.traegt", tooltip="Brauchen Sie Hilfe, geht es um ein Betretungsverbot, oder hält man Sie für eine gesuchte Person? (Liste unter dem Bild)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40239008/NOR40239008.html", fillcolor="#f2f2f2"];
+  "b-nichts" [label="Nein.\nSie müssen nichts sagen.", URL="docs/AustrianLawLean/SPG/Identitaet.html#AustrianLawLean.SPG.Identitaet.Grund.traegt", tooltip="Nein. Sie müssen nichts sagen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40239008/NOR40239008.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-fahrzeugpapiere" [label="Ja. Führerschein und\nZulassungsschein zeigen.", URL="docs/AustrianLawLean/SPG/Identitaet.html#AustrianLawLean.SPG.Identitaet.Grund.traegt", tooltip="Ja. Führerschein und Zulassungsschein zeigen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277402/NOR40277402.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-reisedokument" [label="Ja. Reisepass zeigen oder binnen etwa\neiner Stunde holen. Haben Sie den\nAufenthaltstitel dabei, genügt er.", URL="docs/AustrianLawLean/SPG/Identitaet.html#AustrianLawLean.SPG.Identitaet.Grund.traegt", tooltip="Ja. Reisepass zeigen oder binnen etwa einer Stunde holen. Haben Sie den Aufenthaltstitel dabei, genügt er.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278232/NOR40278232.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-mitwirken" [label="Ja. Name, Geburtsdatum und Adresse\nnennen. Einen Ausweis schreibt das\nSicherheitspolizeigesetz nicht vor.", URL="docs/AustrianLawLean/SPG/Identitaet.html#AustrianLawLean.SPG.Identitaet.Grund.traegt", tooltip="Ja. Name, Geburtsdatum und Adresse nennen. Einen Ausweis schreibt das Sicherheitspolizeigesetz nicht vor.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40239008/NOR40239008.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-keingrund" [label="Hier fehlt meist ein Grund.\nOb Sie trotzdem müssen, ist offen.\nBeschwerde: sechs Wochen.", URL="docs/AustrianLawLean/SPG/Identitaet.html#AustrianLawLean.SPG.Identitaet.Grund.traegt", tooltip="Hier fehlt meist ein Grund. Ob Sie trotzdem müssen, ist offen. Beschwerde: sechs Wochen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40239008/NOR40239008.html", fillcolor="#d0d0d0", peripheries=2];
+  "bitte" -> "b-nichts" [label="ja"];
+  "bitte" -> "lenkt" [label="nein"];
+  "lenkt" -> "b-fahrzeugpapiere" [label="ja"];
+  "lenkt" -> "aufenthalt" [label="nein"];
+  "aufenthalt" -> "b-reisedokument" [label="ja"];
+  "aufenthalt" -> "verdacht" [label="nein"];
+  "verdacht" -> "b-mitwirken" [label="ja"];
+  "verdacht" -> "ort" [label="nein"];
+  "ort" -> "b-mitwirken" [label="ja"];
+  "ort" -> "grenze" [label="nein"];
+  "grenze" -> "b-mitwirken" [label="ja"];
+  "grenze" -> "schutz" [label="nein"];
+  "schutz" -> "b-mitwirken" [label="ja"];
+  "schutz" -> "b-keingrund" [label="nein"];
+}

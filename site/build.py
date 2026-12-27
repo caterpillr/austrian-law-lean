@@ -263,8 +263,11 @@ DIAGRAMM_SEITEN = [
     ("site/kurzzeitvermietung-diagramm.md", "diagramme/kurzzeitvermietung.html"),
     ("site/wasserbewilligung-diagramm.md", "diagramme/wasserbewilligung.html"),
     ("site/bauen-am-wasser-diagramm.md", "diagramme/bauen-am-wasser.html"),
+    ("site/wasserrechtsbehoerde-diagramm.md", "diagramme/wasserrechtsbehoerde.html"),
+    ("site/ohne-bewilligung-am-wasser-diagramm.md", "diagramme/ohne-bewilligung-am-wasser.html"),
     ("site/oelunfall-diagramm.md", "diagramme/oelunfall.html"),
     ("site/fristlos-diagramm.md", "diagramme/fristlos.html"),
+    ("site/polizeikontrolle-diagramm.md", "diagramme/polizeikontrolle.html"),
 ]
 # Unterseiten unter „Verwandte Projekte“ (je Projekt oder Gruppe eine Seite): (Quelle, Ausgabe). Navigation „Verwandte Projekte“.
 VERWANDTE_SEITEN = [
@@ -1825,7 +1828,9 @@ def sortier_schluessel(titel: str) -> tuple:
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "AngestellteProvisionUndZeugnis": 2,  # AustrianLawLean/Fragen/AngestellteProvisionUndZeugnis.lean (AngG)
+    "WasserrechtsverfahrenUndEntschaedigung": 4,  # AustrianLawLean/Fragen/WasserrechtsverfahrenUndEntschaedigung.lean (§§ 102 bis 117 WRG)
     "GewaesserReinhalten": 4,  # AustrianLawLean/Fragen/GewaesserReinhalten.lean (§§ 30 bis 33 WRG)
+    "IllegalGebautWasserbuchUndStrafe": 4,  # AustrianLawLean/Fragen/IllegalGebautWasserbuchUndStrafe.lean (§§ 124 bis 138 WRG)
     "ZwangsrechteUndWassergenossenschaft": 3,  # AustrianLawLean/Fragen/ZwangsrechteUndWassergenossenschaft.lean (§§ 60 bis 86 WRG)
     "MitbestimmungImKonzern": 2,  # AustrianLawLean/Fragen/MitbestimmungImKonzern.lean (ArbVG §§ 244 bis 271)
     "BetriebsratInDerPraxis": 2,  # AustrianLawLean/Fragen/BetriebsratInDerPraxis.lean (§§ 43 bis 75 ArbVG)
@@ -2012,6 +2017,8 @@ FRAGEN_GRUPPE = {
     "BausparkassenAufsicht": 4,  # AustrianLawLean/Fragen/BausparkassenAufsicht.lean
     "WildschadenSbgKtnWien": 4,  # AustrianLawLean/Fragen/WildschadenSbgKtnWien.lean
     "Jagdpacht": 4,  # AustrianLawLean/Fragen/Jagdpacht.lean
+    "PolizeiAufgaben": 6,  # AustrianLawLean/Fragen/PolizeiAufgaben.lean
+    "PolizeiBefugnisse": 6,  # AustrianLawLean/Fragen/PolizeiBefugnisse.lean
     "StrafregisterAuskunft": 6,  # AustrianLawLean/Fragen/StrafregisterAuskunft.lean
     "WaldBegriff": 4, "WaldFlaechen": 4, "DienstgeberabgabeAllgemein": 5, "NationalratAnfragen": 7, "NationalratAblauf": 7, "Kriegsopfer": 2, "KriegsopferHinterbliebene": 2, "KriegsopferVerfahren": 2, "Heimopfer": 2, "HeimopferVerfahren": 2,
     "Buschenschank": 5,  # AustrianLawLean/Fragen/Buschenschank.lean

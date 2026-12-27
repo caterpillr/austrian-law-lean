@@ -1,0 +1,38 @@
+digraph "Ohne Bewilligung am Wasser gebaut:\nWas droht? (§ 138 WRG)" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Ohne Bewilligung am Wasser gebaut:\nWas droht? (§ 138 WRG)"; labelloc=t; fontname="Helvetica";
+  "was" [label="Ein Bauwerk am Wasser\nohne die nötige Bewilligung\n(sehr alte Anlagen können als\nbewilligt gelten; dazu\ndroht Strafe, § 137)", URL="docs/AustrianLawLean/WRG/Herstellung138.html#AustrianLawLean.WRG.Herstellung138.auftrag", tooltip="Ein Bauwerk am Wasser ohne die nötige Bewilligung (sehr alte Anlagen können als bewilligt gelten; dazu droht Strafe, § 137)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12143823/NOR12143823.html", fillcolor="#dbe9f7"];
+  "selbst" [label="Haben Sie selbst gebaut\noder bauen lassen?\n§ 138 Abs 1 und 4 WRG", URL="docs/AustrianLawLean/WRG/Herstellung138.html#AustrianLawLean.WRG.Herstellung138.auftrag", tooltip="Haben Sie selbst gebaut oder bauen lassen? § 138 Abs 1 und 4 WRG", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12143823/NOR12143823.html", fillcolor="#f2f2f2"];
+  "verlangt" [label="Verlangt das öffentliche Interesse\ndie Beseitigung, oder verlangt\nsie jemand mit einem bestehenden\nRecht, Fischerei- oder\nEinforstungsrecht?\n§ 138 Abs 1 und 6 WRG", URL="docs/AustrianLawLean/WRG/Herstellung138.html#AustrianLawLean.WRG.Herstellung138.auftrag", tooltip="Verlangt das öffentliche Interesse die Beseitigung, oder verlangt sie jemand mit einem bestehenden Recht, Fischerei- oder Einforstungsrecht? § 138 Abs 1 und 6 WRG", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12143823/NOR12143823.html", fillcolor="#f2f2f2"];
+  "gefahr" [label="Droht Gefahr für Leben oder\nGesundheit von Menschen oder\nfür die Umwelt?\n§ 138 Abs 3 WRG", URL="docs/AustrianLawLean/WRG/Herstellung138.html#AustrianLawLean.WRG.Herstellung138.sofortmassnahme", tooltip="Droht Gefahr für Leben oder Gesundheit von Menschen oder für die Umwelt? § 138 Abs 3 WRG", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12143823/NOR12143823.html", fillcolor="#f2f2f2"];
+  "ausgeschlossen" [label="Ist eine nachträgliche\nBewilligung von vornherein\nausgeschlossen?", URL="docs/AustrianLawLean/WRG/Herstellung138.html#AustrianLawLean.WRG.Herstellung138.auftrag", tooltip="Ist eine nachträgliche Bewilligung von vornherein ausgeschlossen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12143823/NOR12143823.html", fillcolor="#f2f2f2"];
+  "nutzt" [label="Nutzen oder erhalten Sie die\nAnlage selbst?\nNur stehen lassen: nein\n§ 138 Abs 1 WRG", URL="docs/AustrianLawLean/WRG/Herstellung138.html#AustrianLawLean.WRG.Herstellung138.uebertreter", tooltip="Nutzen oder erhalten Sie die Anlage selbst? Nur stehen lassen: nein § 138 Abs 1 WRG", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12143823/NOR12143823.html", fillcolor="#f2f2f2"];
+  "greifbar" [label="Kann die Behörde den Erbauer\nheranziehen oder die Kosten\nvon ihm verlangen?\n§ 138 Abs 4 WRG", URL="docs/AustrianLawLean/WRG/Herstellung138.html#AustrianLawLean.WRG.Herstellung138.eigentuemerHaftung138", tooltip="Kann die Behörde den Erbauer heranziehen oder die Kosten von ihm verlangen? § 138 Abs 4 WRG", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12143823/NOR12143823.html", fillcolor="#f2f2f2"];
+  "oeffentlich4" [label="Verlangt das öffentliche\nInteresse die Beseitigung?\n§ 138 Abs 4 WRG", URL="docs/AustrianLawLean/WRG/Herstellung138.html#AustrianLawLean.WRG.Herstellung138.eigentuemerHaftung138", tooltip="Verlangt das öffentliche Interesse die Beseitigung? § 138 Abs 4 WRG", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12143823/NOR12143823.html", fillcolor="#f2f2f2"];
+  "gestattet" [label="Haben Sie die Neuerung\nausdrücklich gestattet?\n§ 138 Abs 4 WRG", URL="docs/AustrianLawLean/WRG/Herstellung138.html#AustrianLawLean.WRG.Herstellung138.voraussetzung", tooltip="Haben Sie die Neuerung ausdrücklich gestattet? § 138 Abs 4 WRG", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12143823/NOR12143823.html", fillcolor="#f2f2f2"];
+  "beseitigen" [label="BESEITIGEN auf eigene\nKosten, ohne Wahl\n(§ 138 Abs 1)", URL="docs/AustrianLawLean/WRG/Herstellung138.html#AustrianLawLean.WRG.Herstellung138.auftrag", tooltip="BESEITIGEN auf eigene Kosten, ohne Wahl (§ 138 Abs 1)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12143823/NOR12143823.html", fillcolor="#f4b6b6", peripheries=2];
+  "sofort" [label="BESEITIGEN, und die Behörde\nordnet Sofortmaßnahmen an\n(§ 138 Abs 1 und 3)", URL="docs/AustrianLawLean/WRG/Herstellung138.html#AustrianLawLean.WRG.Herstellung138.sofortmassnahme", tooltip="BESEITIGEN, und die Behörde ordnet Sofortmaßnahmen an (§ 138 Abs 1 und 3)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12143823/NOR12143823.html", fillcolor="#f4b6b6", peripheries=2];
+  "alternativ" [label="WAHL in angemessener Frist:\nBewilligung beantragen oder\nbeseitigen (§ 138 Abs 2)", URL="docs/AustrianLawLean/WRG/Herstellung138.html#AustrianLawLean.WRG.Herstellung138.auftrag", tooltip="WAHL in angemessener Frist: Bewilligung beantragen oder beseitigen (§ 138 Abs 2)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12143823/NOR12143823.html", fillcolor="#c7e9c0", peripheries=2];
+  "keinAlternativ" [label="KEINE WAHL: eine Bewilligung\nscheidet von vornherein aus;\nes läuft auf die\nBeseitigung hinaus", URL="docs/AustrianLawLean/WRG/Herstellung138.html#AustrianLawLean.WRG.Herstellung138.auftrag", tooltip="KEINE WAHL: eine Bewilligung scheidet von vornherein aus; es läuft auf die Beseitigung hinaus", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12143823/NOR12143823.html", fillcolor="#d0d0d0", peripheries=2];
+  "ersatz" [label="SIE können ersatzweise\nden Auftrag oder die Kosten\nbekommen (§ 138 Abs 4)", URL="docs/AustrianLawLean/WRG/Herstellung138.html#AustrianLawLean.WRG.Herstellung138.eigentuemerHaftung138", tooltip="SIE können ersatzweise den Auftrag oder die Kosten bekommen (§ 138 Abs 4)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12143823/NOR12143823.html", fillcolor="#f4b6b6", peripheries=2];
+  "nichtSie" [label="KEIN Auftrag an Sie nach\n§ 138 Abs 4; der Erbauer\nbleibt verpflichtet", URL="docs/AustrianLawLean/WRG/Herstellung138.html#AustrianLawLean.WRG.Herstellung138.eigentuemerHaftung138", tooltip="KEIN Auftrag an Sie nach § 138 Abs 4; der Erbauer bleibt verpflichtet", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12143823/NOR12143823.html", fillcolor="#d0d0d0", peripheries=2];
+  "was" -> "selbst" [label=""];
+  "selbst" -> "verlangt" [label="ja"];
+  "selbst" -> "nutzt" [label="nein"];
+  "verlangt" -> "gefahr" [label="ja"];
+  "verlangt" -> "ausgeschlossen" [label="nein"];
+  "gefahr" -> "sofort" [label="ja"];
+  "gefahr" -> "beseitigen" [label="nein"];
+  "ausgeschlossen" -> "keinAlternativ" [label="ja"];
+  "ausgeschlossen" -> "alternativ" [label="nein"];
+  "nutzt" -> "verlangt" [label="ja"];
+  "nutzt" -> "greifbar" [label="nein"];
+  "greifbar" -> "nichtSie" [label="ja"];
+  "greifbar" -> "oeffentlich4" [label="nein"];
+  "oeffentlich4" -> "gestattet" [label="ja"];
+  "oeffentlich4" -> "nichtSie" [label="nein"];
+  "gestattet" -> "ersatz" [label="ja"];
+  "gestattet" -> "nichtSie" [label="nein"];
+}
