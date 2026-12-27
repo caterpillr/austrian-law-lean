@@ -16,7 +16,7 @@ Fassung: RIS, Familienlastenausgleichsgesetz 1967 (Gesetzesnummer `10008220`), g
 
 Gesucht in der Judikatur des VwGH (Norm `FamLAG 1967 §3`) und des VfGH (`FamilienlastenausgleichsG §3`). Zur Fassung seit 17. Oktober 2026 gibt es noch keine Entscheidung.
 
-* **VwGH Ra 2024/16/0082** (`ECLI:AT:VWGH:2025:RA2024160082.L01`), zur früheren Fassung: Der Anspruch verlangt »einerseits«, dass die Person die Voraussetzungen erfüllt, »zudem muss aber auch das Kind« seine erfüllen.
+* **VwGH Ra 2024/16/0082** (`ECLI:AT:VWGH:2025:RA2024160082.L01`), zur früheren Fassung: Die Person muss ihre Voraussetzungen erfüllen. »Zudem muss aber auch das Kind« seine erfüllen.
 * **VwGH Ro 2014/16/0067** (`ECLI:AT:VWGH:2016:RO2014160067.J02`): Für Personen, für die die Verordnung (EG) 883/2004 gilt, finden § 3 Abs 1 und 2 »keine Anwendung«.
 * **VwGH 2009/16/0253** (Dokumentnummer `JWR_2009160253_20121121X01`): Auch der Beschluss ARB 3/80 »verdrängt insoweit § 3 Abs. 1 und 2 FLAG«. Er stellt türkische Staatsangehörige, für die er gilt, österreichischen Staatsbürgern gleich.
 * **VwGH Ra 2021/16/0040** (`ECLI:AT:VWGH:2024:RA2021160040.L01`): Das Aufenthaltsrecht von EU-Bürgern wird »nicht verliehen«, sondern »lediglich dokumentiert«. Eine unrichtige Bescheinigung hilft daher nicht zwingend.
