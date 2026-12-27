@@ -243,3 +243,7 @@ Stand: 27. Dezember 2026. Gebaut wurden nur die geänderten Module und ihre Aufr
 ### Nicht geprüft
 
 Gate, Vollbau, Negativkontrollen und `verify/check_snapshots.sh` liefen nicht. `stellen.py --streng`, `zitate_gate`, `hinweise`, `kernlogik`, `hash_gate`, `test_ris`, `test_gesetze`, `check_sources.sh --ohne-tests` liefen ohne Fehler.
+
+## Gate
+
+Volles Gate am 27. Dezember 2026 auf `e1e6a6277`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
