@@ -38,7 +38,7 @@ Dienstverhältnisse ab dem 1. September 2026 gilt die neue Anrechnung (§ 157 Ab
 
 ## Lesarten
 
-* **Ganze Cent:** § 51 Abs 4: Beträge sind „nötigenfalls auf ganze Cent kaufmännisch zu runden“ (`cent`).
+* **Ganze Cent:** § 51 Abs 4 (LTI40055644; gleichlautend seit 2012, LTI40032237): Beträge sind „nötigenfalls auf ganze Cent kaufmännisch zu runden“ (`cent`).
 * **Basis der Jubiläumszuwendung:** Die Hundertsätze werden auf die Summe aus Monatsentgelt und Kinderzulage angewendet.
 * **Anteil nach § 38 Satz 2:** im Verhältnis des zustehenden zum vollen Entgelt (bei ganzen Ausfallstagen nach Kalendertagen).
 * **§ 50 Abs 4:** Nenner sind die Kalendertage des Monats.
