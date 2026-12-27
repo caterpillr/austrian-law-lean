@@ -1,0 +1,254 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Gemeinde-Vertragsbedienstetengesetz 2012 Tirol: Sonderzahlung, Monatsentgelt, Jubiläum, Treueabgeltung, Sterbegeld
+
+Keine Rechtsauskunft. Siehe README.
+
+Quelle: RIS, Tiroler Gemeinde-Vertragsbedienstetengesetz 2012 (Gesetzesnummer 20000488), Abfrage vom 27. Dezember 2026. Gilt für
+Gemeinden außer der Stadt Innsbruck und für Gemeindeverbände. Beträge in Cent. Die Höhe von Monatsentgelt, Kinderzulage und
+Gehalt ist Eingabe.
+
+**§ 38 (LTI40032224).** Für jedes Kalendervierteljahr „eine Sonderzahlung in der Höhe von 50 v. H. des Monatsentgelts und der
+Kinderzulage“ des Auszahlungsmonats; ohne ununterbrochenen Anspruch auf das volle Entgelt „nur der entsprechende Teil“; bei
+Beendigung im Monat des Ausscheidens fällig.
+**§ 50 (LTI40032236).** Abs 1: Anspruch ab „dem Tag des Dienstantrittes“. Abs 3: endet mit dem Dienstverhältnis; bei Verschulden
+des Dienstgebers am Austritt Fortzahlung bis zum Ablauf der Zeit, „ohne“ Einrechnung anderer Einkünfte in den ersten drei Monaten.
+Abs 4: für einen Teil des Monats „auf jeden Kalendertag der verhältnismäßige Teil“. Abs 5: gilt für die Kinderzulage.
+**§ 65 (LTI40055645, seit 1. September 2026).** „kann“ aus Anlass der Vollendung von 25, 35 und 45 Dienstjahren gewährt werden:
+„200 v. H.“, „400 v. H.“ und „100 v. H.“ des Monatsentgelts und der Kinderzulage; die für 45 Jahre auch beim Ausscheiden „nach
+einer Dienstzeit von mindestens 40 Jahren“; bei Teilzeit nach dem durchschnittlichen Beschäftigungsausmaß. Die frühere Fassung
+(LTI40045377, LTI40041547) hat dieselben Hundertsätze; sie unterscheidet sich in den anrechenbaren Zeiten.
+**§ 65a (LTI40053710, seit 1. Jänner 2026).** Wer die Alterspension „nicht zum frühest möglichen Zeitpunkt zur Gänze“ in Anspruch
+nimmt und „ein Jahr länger“ bleibt, erhält bei Kündigung durch den Bediensteten oder einvernehmlicher Auflösung 150 v. H. des
+Gehalts eines Beamten der Gehaltsstufe 2 der Dienstklasse V, je weiterem Monat 5 v. H. mehr, höchstens 300 v. H.
+**§ 99 (LTI40051663, seit 1. Jänner 2025).** Endet das Dienstverhältnis durch Tod, gebührt dem Ehegatten, eingetragenen Partner
+oder Lebensgefährten „bzw.“ den Vollwaisen, für deren Unterhalt zu sorgen war, ein Restbetrag auf Monatsentgelt, Kinderzulage und
+Sonderzahlung als Sterbegeld. **Frühere Fassung (LTI40032286):** nur Ehegatte und Vollwaisen; nicht modelliert.
+
+**Besondere Gruppen.** Für das Schema Gesundheit und Sozialbetreuung (§ 115) gelten §§ 38, 50, 65, 65a und 99; bei § 65 zählen
+nach § 137 die Zeiten bei der Gemeinde (Eingabe `jahre`).
+
+## Geltungsbeginn
+
+§§ 38 und 50 sind seit 1. Jänner 2012 unverändert (`stichtag` davor: `none`). § 65: gelesen sind die Fassungen ab dem Stand
+1. Juni 2019; `jubilaeumsProzent` gibt davor `none`. Die Anrechnung der Zeiten nach § 65 Abs 2 ist Eingabe `jahre`; für
+Dienstverhältnisse ab dem 1. September 2026 gilt die neue Anrechnung (§ 157 Abs 9). § 65a: `none` vor 2026. § 99: `none` vor 2025.
+
+## Lesarten
+
+* **Halbe Cent:** Wie zu runden ist, sagt der Text nicht; die Funktionen runden ab.
+* **Basis der Jubiläumszuwendung:** Die Hundertsätze werden auf die Summe aus Monatsentgelt und Kinderzulage angewendet.
+* **Anteil nach § 38 Satz 2:** nach Kalendertagen des Vierteljahres.
+* **§ 50 Abs 4:** Nenner sind die Kalendertage des Monats.
+* **§ 65a, weitere Monate:** Sie zählen ab dem zwölften Monat nach dem frühestmöglichen Zeitpunkt; unter zwölf Monaten besteht
+  kein Anspruch.
+* **§ 99, „bzw.“:** Gibt es eine Person der ersten Gruppe, gehen die Vollwaisen leer aus; gibt es beide, ist offen, ob sie
+  nebeneinander stehen.
+
+## Rechtsprechung
+
+* OGH 27. 11. 2012, 8 ObA 67/12d (ECLI:AT:OGH0002:2012:008OBA00067.12D.1127.000), zu § 65 G-VBG 2012 und § 17 G-VBG 2001
+  (35-jähriges Dienstjubiläum): Der Dienstgeber darf die Zuwendung trotz „kann“ nur verweigern, wenn objektive Gründe einen
+  Vertrauensverlust rechtfertigen, der den Bediensteten einer Belohnung für treue Dienste unwürdig macht; »Die Gewährung fällt
+  daher nicht in das freie Ermessen des Dienstgebers.« (Entscheidungstext, Punkt 5.1).
+* RS0038209 (zuletzt 8 ObA 67/12d): »Die Nebengebühren der Jubiläumszuwendung sind nach freiem Ermessen zu gewähren ("Kann").«
+  Der Rechtssatz nennt auch den Anspruch aus Gleichbehandlung. Zu § 65 G-VBG folgt das Modell dem jüngeren Entscheidungstext.
+* Zu §§ 38, 50, 65a und 99: Suche in den Entscheidungstexten (27. 12. 2026) ohne einschlägigen Treffer.
+
+## Spannungen
+
+### „kann“ gewährt werden, aber kein freies Ermessen
+**Art:** Höchstgericht
+
+**Wortlaut:** § 65 Abs 1 G-VBG: „Dem Vertragsbediensteten kann aus Anlass der Vollendung einer Dienstzeit von 25, 35 und 45
+Jahren eine Jubiläumszuwendung für treue Dienste gewährt werden.“
+
+**Rechtsprechung:** OGH 8 ObA 67/12d (27. 11. 2012): »Die Gewährung fällt daher nicht in das freie Ermessen des Dienstgebers.«;
+RS0038209 nennt dagegen freies Ermessen mit Anspruch nur aus Gleichbehandlung.
+
+**Modell:** `jubilaeumsAnspruch` folgt 8 ObA 67/12d für die Jubiläen 25, 35 und 45 (die Anwendung auf 25 und 45 ist
+**Analogie**); für das Ausscheiden nach 40 bis 44 Jahren ist das Ergebnis `offen`, solange keine Unwürdigkeit feststeht.
+
+## Befunde
+
+* **Deckel bei 42 Monaten (`treue_deckel_grenze`):** Ab 42 Monaten längerem Verbleib steigt die Treueabgeltung nicht mehr.
+* **45 Jahre schon nach 40 (`tir_jubilaeum_45_bei_ausscheiden`).**
+* **„kann“ ist kein freies Ermessen (`tir_jubilaeum_anspruch`):** Nach 8 ObA 67/12d gebührt die Zuwendung zum 35. Jubiläum,
+  wenn der Bedienstete ihrer nicht unwürdig ist.
+
+## Nicht modelliert
+
+* Die Höhe des Sterbegelds (der „Restbetrag“ ist nicht näher bestimmt), § 50 Abs 2 (Tag des Wirksamwerdens von Änderungen), die
+  Einrechnung anderweitigen Erwerbs der Höhe nach.
+* § 65 Abs 3 und 4 (Doppelanrechnung, Zahlung an Hinterbliebene), die Zeiten des Abs 2.
+* § 66 (einmalige Sonderzahlung durch Verordnung der Gemeinde).
+-/
+
+-- Modultabelle: §§ 38, 50, 65, 65a, 99 G-VBG 2012 (Tirol), OGH 8 ObA 67/12d | `tir_jubilaeum_anspruch`, `treue_deckel_grenze`, `tir_jubilaeum_45_bei_ausscheiden`
+
+namespace AustrianLawLean.TirGVBG.Zuwendungen
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+
+/-! ## § 38 -/
+
+/-- § 38 Satz 1 und 2: Sonderzahlung für ein Vierteljahr mit `quartalstage` Kalendertagen, davon `tage` mit vollem Anspruch;
+abgerundet. `none` vor 2012.
+@key 20000488/p38 -/
+def sonderzahlung (stichtag : Datum) (monatsentgelt kinderzulage tage quartalstage : Nat) : Option Nat :=
+  if Datum.lt stichtag ⟨2012, 1, 1⟩ then none
+  else some ((monatsentgelt + kinderzulage) * min tage quartalstage / (2 * quartalstage))
+
+/-- § 38 Satz 3: Fälligkeitsmonat bei Beendigung ist der Monat des Ausscheidens. -/
+def faelligBeiEnde (austritt : Datum) : Nat × Nat := (austritt.jahr, austritt.monat)
+
+/-! ## § 50 -/
+
+/-- § 50 Abs 1, 3, 4: Monatsentgelt für den Monat (`jahr`, `monat`) bei Dienstantritt `antritt` und Ende `ende` des
+Dienstverhältnisses (letzter Tag). `none` vor 2012.
+@key 20000488/p50/abs1
+@key 20000488/p50/abs4 -/
+def monatsanteil (monatsentgelt jahr monat : Nat) (antritt ende : Datum) : Option Nat :=
+  if jahr < 2012 ∨ monat < 1 ∨ 12 < monat then none
+  else
+    let n := Datum.tageImMonat jahr monat
+    let von := if Datum.le antritt ⟨jahr, monat, 1⟩ then 1
+      else if antritt.jahr = jahr ∧ antritt.monat = monat then antritt.tag else n + 1
+    let bis := if Datum.le ⟨jahr, monat, n⟩ ende then n
+      else if ende.jahr = jahr ∧ ende.monat = monat then ende.tag else 0
+    some (monatsentgelt * (bis + 1 - von) / n)
+
+/-- § 50 Abs 3 Satz 3 und 4: Wird der anderweitige Erwerb im `monatDanach`-ten Monat nach dem Austritt (ab 1) eingerechnet?
+Nicht in den ersten drei.
+@key 20000488/p50/abs3 -/
+def einrechnung (monatDanach : Nat) : Bool := decide (3 < monatDanach)
+
+/-! ## § 65 -/
+
+/-- § 65 Abs 1: Hundertsatz der Jubiläumszuwendung bei `jahre` vollendeten Dienstjahren (Zeiten nach Abs 2); `ausscheiden`: Der
+Bedienstete scheidet aus dem Dienststand aus. `some 0`: kein Jubiläum. Die Zuwendung „kann“ gewährt werden.
+@key 20000488/p65/abs1 -/
+def jubilaeumsProzent (monat : Datum) (jahre : Nat) (ausscheiden : Bool) : Option Nat :=
+  if Datum.lt monat ⟨2019, 6, 1⟩ then none
+  else some <|
+    if jahre = 25 then 200
+    else if jahre = 35 then 400
+    else if jahre = 45 then 100
+    else if ausscheiden && decide (40 ≤ jahre) && decide (jahre < 45) then 100
+    else 0
+
+/-- § 65 Abs 1: Betrag, abgerundet, aus Hundertsatz, Monatsentgelt, Kinderzulage und dem Beschäftigungsausmaß in v. H.
+(Teilzeit: Durchschnitt des bisherigen Dienstverhältnisses; Vollzeit 100). -/
+def jubilaeumsBetrag (prozent monatsentgelt kinderzulage ausmass : Nat) : Nat :=
+  prozent * (monatsentgelt + kinderzulage) * ausmass / 10000
+
+/-- § 65 Abs 1 mit OGH 8 ObA 67/12d: Besteht ein Anspruch? `unwuerdig`: objektive Gründe eines Vertrauensverlusts, die den
+Bediensteten einer Belohnung für treue Dienste unwürdig machen. `ja` für die Jubiläen 25, 35, 45, wenn das feststehend nicht so
+ist; beim Ausscheiden nach 40 bis 44 Jahren entscheidet die Rechtsprechung nicht. -/
+def jubilaeumsAnspruch (monat : Datum) (jahre : Nat) (ausscheiden : Bool) (unwuerdig : Wertung) : Option Wertung :=
+  (jubilaeumsProzent monat jahre ausscheiden).map fun p =>
+    if p = 0 then .nein
+    else if jahre = 25 ∨ jahre = 35 ∨ jahre = 45 then unwuerdig.nicht
+    else if unwuerdig = .ja then .nein else .offen
+
+/-! ## § 65a -/
+
+/-- § 65a: Hundertsatz der Treueabgeltung: `monate` späterer Inanspruchnahme nach dem frühestmöglichen Zeitpunkt,
+`durchVbOderEinvernehmen`: Ende durch Kündigung des Bediensteten oder einvernehmliche Auflösung. `none` vor 2026.
+@key 20000488/p65a -/
+def treueProzent (ende : Datum) (monate : Nat) (durchVbOderEinvernehmen : Bool) : Option Nat :=
+  if Datum.lt ende ⟨2026, 1, 1⟩ then none
+  else some (if durchVbOderEinvernehmen && decide (12 ≤ monate) then min 300 (150 + 5 * (monate - 12)) else 0)
+
+/-! ## § 99 -/
+
+/-- Wer Anspruch auf das Sterbegeld hat. -/
+inductive Empfaenger where
+  | partner | vollwaisen | offen | niemand
+  deriving DecidableEq, Repr
+
+/-- § 99: Empfänger beim Tod. `partner`: Ehegatte, eingetragener Partner oder Lebensgefährte; `waisen`: Vollwaisen, für deren
+Unterhalt zu sorgen war. `none` vor 2025.
+@key 20000488/p99 -/
+def sterbegeld (tod : Datum) (partner waisen : Bool) : Option Empfaenger :=
+  if Datum.lt tod ⟨2025, 1, 1⟩ then none
+  else some (match partner, waisen with
+    | true, false => .partner
+    | false, true => .vollwaisen
+    | true, true => .offen
+    | false, false => .niemand)
+
+/-! ## Sätze -/
+
+/-- Mit durchgehendem Anspruch ist die Sonderzahlung die Hälfte von Monatsentgelt und Kinderzulage. -/
+theorem sonderzahlung_voll (s : Datum) (hs : Datum.lt s ⟨2012, 1, 1⟩ = false) (m k t : Nat) (ht : 0 < t) :
+    sonderzahlung s m k t t = some ((m + k) / 2) := by
+  simp only [sonderzahlung, hs, Bool.false_eq_true, ite_false, Nat.min_self, Option.some.injEq]
+  exact Nat.mul_div_mul_right (m + k) 2 ht
+
+example : sonderzahlung ⟨2026, 12, 1⟩ 300000 20000 92 92 = some 160000 :=
+  sonderzahlung_voll _ (by decide) 300000 20000 92 (by decide)
+example : sonderzahlung ⟨2026, 9, 1⟩ 300000 20000 46 92 = some 80000 ∧
+    sonderzahlung ⟨2026, 9, 1⟩ 300000 20000 100 92 = some 160000 ∧
+    sonderzahlung ⟨2011, 12, 1⟩ 300000 20000 92 92 = none := by decide
+
+/-- Dienstantritt am 16. September: die Hälfte des Monats; am 1.: alles; Ende am 15.: die Hälfte. -/
+theorem monatsanteil_grenze :
+    monatsanteil 300000 2026 9 ⟨2026, 9, 16⟩ ⟨2030, 1, 1⟩ = some 150000 ∧
+      monatsanteil 300000 2026 9 ⟨2026, 9, 1⟩ ⟨2030, 1, 1⟩ = some 300000 ∧
+      monatsanteil 300000 2026 9 ⟨2020, 1, 1⟩ ⟨2026, 9, 15⟩ = some 150000 ∧
+      monatsanteil 300000 2026 10 ⟨2020, 1, 1⟩ ⟨2026, 9, 15⟩ = some 0 ∧
+      monatsanteil 300000 2026 8 ⟨2026, 9, 1⟩ ⟨2030, 1, 1⟩ = some 0 := by decide +kernel
+
+example : einrechnung 3 = false ∧ einrechnung 4 = true := by decide
+
+/-- Vor 40 Jahren gibt es beim Ausscheiden nichts, ab 40 die Zuwendung für 45 Jahre. -/
+theorem tir_jubilaeum_45_bei_ausscheiden :
+    jubilaeumsProzent ⟨2026, 9, 1⟩ 39 true = some 0 ∧ jubilaeumsProzent ⟨2026, 9, 1⟩ 40 true = some 100 ∧
+      jubilaeumsProzent ⟨2026, 9, 1⟩ 40 false = some 0 ∧ jubilaeumsProzent ⟨2026, 9, 1⟩ 25 false = some 200 ∧
+      jubilaeumsProzent ⟨2026, 9, 1⟩ 35 false = some 400 ∧ jubilaeumsProzent ⟨2026, 9, 1⟩ 45 false = some 100 ∧
+      jubilaeumsProzent ⟨2026, 9, 1⟩ 46 true = some 0 ∧ jubilaeumsProzent ⟨2019, 5, 31⟩ 25 false = none := by decide
+
+example : jubilaeumsBetrag 200 300000 20000 100 = 640000 ∧ jubilaeumsBetrag 200 300000 20000 50 = 320000 := by decide
+
+/-- Bei Kündigung durch den Bediensteten: 150 v. H. ab zwölf Monaten, 300 v. H. ab 42. -/
+theorem treue_deckel_grenze :
+    treueProzent ⟨2026, 1, 1⟩ 11 true = some 0 ∧ treueProzent ⟨2026, 1, 1⟩ 12 true = some 150 ∧
+      treueProzent ⟨2026, 1, 1⟩ 13 true = some 155 ∧ treueProzent ⟨2026, 1, 1⟩ 41 true = some 295 ∧
+      treueProzent ⟨2026, 1, 1⟩ 42 true = some 300 ∧ treueProzent ⟨2026, 1, 1⟩ 43 true = some 300 ∧
+      treueProzent ⟨2026, 1, 1⟩ 42 false = some 0 ∧ treueProzent ⟨2025, 12, 31⟩ 42 true = none := by decide
+
+/-- Mehr Monate bringen nie weniger. -/
+theorem treue_monoton (e : Datum) (b : Bool) (m n x y : Nat) (h : m ≤ n) (hx : treueProzent e m b = some x)
+    (hy : treueProzent e n b = some y) : x ≤ y := by
+  unfold treueProzent at hx hy
+  split at hx
+  · simp at hx
+  · rename_i he
+    rw [ite_eq_right he] at hy
+    simp only [Option.some.injEq] at hx hy
+    subst hx hy
+    cases b
+    · simp
+    · simp only [Bool.true_and, decide_eq_true_eq]
+      split <;> split <;> omega
+
+example : 155 ≤ 300 :=
+  treue_monoton ⟨2026, 1, 1⟩ true 13 50 155 300 (by omega) (by decide) (by decide)
+
+/-- Ohne Unwürdigkeit besteht zum 35. Jubiläum ein Anspruch, mit ihr keiner; beim Ausscheiden nach 40 Jahren ist es offen. -/
+theorem tir_jubilaeum_anspruch :
+    jubilaeumsAnspruch ⟨2026, 9, 1⟩ 35 false .nein = some .ja ∧ jubilaeumsAnspruch ⟨2026, 9, 1⟩ 35 false .ja = some .nein ∧
+      jubilaeumsAnspruch ⟨2026, 9, 1⟩ 35 false .offen = some .offen ∧ jubilaeumsAnspruch ⟨2026, 9, 1⟩ 40 true .nein = some .offen ∧
+      jubilaeumsAnspruch ⟨2026, 9, 1⟩ 40 true .ja = some .nein ∧ jubilaeumsAnspruch ⟨2026, 9, 1⟩ 30 false .nein = some .nein ∧
+      jubilaeumsAnspruch ⟨2019, 5, 31⟩ 25 false .nein = none := by decide
+
+theorem sterbegeld_faelle :
+    sterbegeld ⟨2025, 1, 1⟩ true false = some .partner ∧ sterbegeld ⟨2025, 1, 1⟩ false true = some .vollwaisen ∧
+      sterbegeld ⟨2025, 1, 1⟩ true true = some .offen ∧ sterbegeld ⟨2025, 1, 1⟩ false false = some .niemand ∧
+      sterbegeld ⟨2024, 12, 31⟩ true false = none ∧ faelligBeiEnde ⟨2026, 3, 15⟩ = (2026, 3) := by decide
+
+end AustrianLawLean.TirGVBG.Zuwendungen
