@@ -2454,6 +2454,7 @@ import AustrianLawLean.Fragen.Tierversuche
 import AustrianLawLean.Fragen.Tilgung
 import AustrianLawLean.Fragen.TimesharingDokument
 import AustrianLawLean.Fragen.TirGemeindedienst
+import AustrianLawLean.Fragen.TirGVBGBesoldung
 import AustrianLawLean.Fragen.TirMindestsicherungVerfahren
 import AustrianLawLean.Fragen.Todeserklaerung
 import AustrianLawLean.Fragen.Tourismusabgaben
@@ -5003,14 +5004,18 @@ import AustrianLawLean.TirGO.Sitzung
 import AustrianLawLean.TirGO.Volksrechte
 import AustrianLawLean.TirGO.Vorstand
 import AustrianLawLean.TirGSDG.Bestattung
+import AustrianLawLean.TirGVBG.Anfall
 import AustrianLawLean.TirGVBG.Arbeitszeit
 import AustrianLawLean.TirGVBG.Ausscheiden
 import AustrianLawLean.TirGVBG.Dienstverhaeltnis
 import AustrianLawLean.TirGVBG.Ende
 import AustrianLawLean.TirGVBG.Entgeltfortzahlung
+import AustrianLawLean.TirGVBG.Fahrtkosten
 import AustrianLawLean.TirGVBG.Freistellung
 import AustrianLawLean.TirGVBG.Karenz
 import AustrianLawLean.TirGVBG.Urlaub
+import AustrianLawLean.TirGVBG.Vorrueckung
+import AustrianLawLean.TirGVBG.Zulagen
 import AustrianLawLean.TirGWO.Wahlrecht
 import AustrianLawLean.TirHPG.Anwendungsbereich
 import AustrianLawLean.TirHPG.Anzeige
