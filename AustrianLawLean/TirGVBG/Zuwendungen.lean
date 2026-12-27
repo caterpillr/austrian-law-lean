@@ -81,9 +81,8 @@ RS0038209 nennt dagegen freies Ermessen mit Anspruch nur aus Gleichbehandlung.
 
 ## Nicht modelliert
 
-* Die Höhe des Sterbegelds (der „Restbetrag“ ist nicht näher bestimmt), § 50 Abs 2 (Tag des Wirksamwerdens von Änderungen), die
-  Einrechnung anderweitigen Erwerbs der Höhe nach.
-* § 65 Abs 3 und 4 (Doppelanrechnung, Zahlung an Hinterbliebene), die Zeiten des Abs 2.
+* Die Höhe des Sterbegelds (der „Restbetrag“ ist nicht näher bestimmt), die Einrechnung anderweitigen Erwerbs der Höhe nach.
+* Welche Zeiten vorrückungswirksam oder angerechnet sind (§§ 44 ff; Eingaben von `dienstzeit`).
 * § 66 (einmalige Sonderzahlung durch Verordnung der Gemeinde).
 -/
 
@@ -114,7 +113,8 @@ Tag des Anspruchs: das Ende des Dienstverhältnisses, bei Verschulden des Dienst
 dem es durch Zeitablauf oder Kündigung hätte dauern müssen. `monatsentgelt` ist bei Teilzeit schon der Teil nach § 49. `none`
 vor 2012.
 @key 20000488/p50/abs1
-@key 20000488/p50/abs4 -/
+@key 20000488/p50/abs4
+@key 20000488/p50/abs5 -/
 def monatsanteil (monatsentgelt jahr monat : Nat) (antritt ende : Datum) : Option Nat :=
   if jahr < 2012 ∨ monat < 1 ∨ 12 < monat then none
   else
@@ -125,10 +125,18 @@ def monatsanteil (monatsentgelt jahr monat : Nat) (antritt ende : Datum) : Optio
       else if ende.jahr = jahr ∧ ende.monat = monat then ende.tag else 0
     some (monatsentgelt * (bis + 1 - von) / n)
 
-/-- § 50 Abs 3 Satz 3 und 4: Wird der anderweitige Erwerb im `monatDanach`-ten Monat nach dem Austritt (ab 1) eingerechnet?
-Nicht in den ersten drei.
+/-- § 50 Abs 3 Satz 3 und 4: Wird anderweitiger Erwerb vom Tag `erwerb` eingerechnet, wenn das Dienstverhältnis mit `austritt`
+endete? Nicht in den ersten drei Monaten danach.
 @key 20000488/p50/abs3 -/
-def einrechnung (monatDanach : Nat) : Bool := decide (3 < monatDanach)
+def einrechnung (austritt erwerb : Datum) : Bool := Datum.lt (Datum.plusMonate austritt 3) erwerb
+
+/-- § 50 Abs 2 und 4: Monatsentgelt eines vollen Monats, in dem sich die Höhe am Tag `wirksam` (Tag im Monat) von `alt` auf `neu`
+ändert: je Kalendertag der verhältnismäßige Teil. Abgerundet. `none` vor 2012 oder wenn `wirksam` nicht in den Monat fällt.
+@key 20000488/p50/abs2 -/
+def monatMitAenderung (alt neu : Nat) (wirksam : Datum) : Option Nat :=
+  let n := Datum.tageImMonat wirksam.jahr wirksam.monat
+  if Datum.lt wirksam ⟨2012, 1, 1⟩ ∨ wirksam.tag < 1 ∨ n < wirksam.tag then none
+  else some ((alt * (wirksam.tag - 1) + neu * (n + 1 - wirksam.tag)) / n)
 
 /-! ## § 65 -/
 
@@ -157,6 +165,23 @@ def jubilaeumsAnspruch (monat : Datum) (jahre : Nat) (ausscheiden : Bool) (unwue
     if p = 0 then .nein
     else if jahre = 25 ∨ jahre = 35 ∨ jahre = 45 then unwuerdig.nicht
     else if unwuerdig = .ja then .nein else .offen
+
+/-- § 65 Abs 2 und 3: Dienstzeit in Monaten aus der vorrückungswirksamen Zeit im Dienstverhältnis (`bestehend`, lit a), den
+angerechneten Zeiten nach § 44 Abs 2 (`angerechnet`, lit b) und der Zeit in einem übernommenen Unternehmen (lit c). Besteht
+gleichzeitig ein weiteres solches Dienstverhältnis, bleibt von lit b weg, was dort schon für eine Zuwendung zählt
+(`dortBeruecksichtigt`). `none` für Dienstverhältnisse vor dem 1. September 2026 (§ 157 Abs 9).
+@key 20000488/p65/abs2
+@key 20000488/p65/abs3 -/
+def dienstzeit (dienstBeginn : Datum) (bestehend angerechnet uebernommen dortBeruecksichtigt : Nat) (gleichzeitig : Bool) :
+    Option Nat :=
+  if Datum.lt dienstBeginn ⟨2026, 9, 1⟩ then none
+  else some (bestehend + (if gleichzeitig then angerechnet - dortBeruecksichtigt else angerechnet) + uebernommen)
+
+/-- § 65 Abs 4: Ist der Bedienstete nach Erfüllung der Voraussetzung und vor der Auszahlung gestorben, „kann“ an die
+versorgungsberechtigten Hinterbliebenen gezahlt werden (`offen`: Ermessen). Sonst regelt Abs 4 nichts (`none`).
+@key 20000488/p65/abs4 -/
+def anHinterbliebene (erfuellt vorAuszahlungGestorben : Bool) : Option Wertung :=
+  if erfuellt && vorAuszahlungGestorben then some .offen else none
 
 /-! ## § 65a -/
 
@@ -215,7 +240,16 @@ theorem monatsanteil_grenze :
       monatsanteil 300000 2026 10 ⟨2020, 1, 1⟩ ⟨2026, 9, 15⟩ = some 0 ∧
       monatsanteil 300000 2026 8 ⟨2026, 9, 1⟩ ⟨2030, 1, 1⟩ = some 0 := by decide +kernel
 
-example : einrechnung 3 = false ∧ einrechnung 4 = true := by decide
+theorem tir_einrechnung_und_aenderung :
+    einrechnung ⟨2026, 3, 31⟩ ⟨2026, 6, 30⟩ = false ∧ einrechnung ⟨2026, 3, 31⟩ ⟨2026, 7, 1⟩ = true ∧
+      monatMitAenderung 300000 330000 ⟨2026, 9, 16⟩ = some 315000 ∧ monatMitAenderung 300000 330000 ⟨2026, 9, 1⟩ = some 330000 ∧
+      monatMitAenderung 300000 330000 ⟨2026, 9, 31⟩ = none ∧ monatMitAenderung 300000 330000 ⟨2011, 9, 1⟩ = none := by
+  decide +kernel
+
+theorem tir_dienstzeit_nicht_doppelt :
+    dienstzeit ⟨2026, 9, 1⟩ 240 60 12 24 true = some 288 ∧ dienstzeit ⟨2026, 9, 1⟩ 240 60 12 24 false = some 312 ∧
+      dienstzeit ⟨2026, 8, 31⟩ 240 60 12 24 true = none ∧ anHinterbliebene true true = some .offen ∧
+      anHinterbliebene true false = none ∧ anHinterbliebene false true = none := by decide
 
 /-- Vor 40 Jahren gibt es beim Ausscheiden nichts, ab 40 die Zuwendung für 45 Jahre. -/
 theorem tir_jubilaeum_45_bei_ausscheiden :
