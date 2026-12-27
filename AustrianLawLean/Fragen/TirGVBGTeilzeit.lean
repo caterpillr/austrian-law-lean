@@ -61,7 +61,7 @@ theorem frage_tir_bildungsteilzeit :
     Herabsetzung.bildungsteilzeit ⟨2026, 10, 1⟩ Herabsetzung.musterBildung = some .ja := by decide +kernel
 
 /-- **Frage:** Ich habe 40 Dienstjahre und gehe in Pension. Kann die Tiroler Gemeinde mir die Jubiläumszuwendung für 45 Jahre
-geben? **Antwort:** Ja, beim Ausscheiden nach mindestens 40 Dienstjahren kann die Tiroler Gemeinde Ihnen 100 v. H. von Monatsentgelt und
+geben? **Antwort:** Ja, beim Ausscheiden nach mindestens 40 Dienstjahren kann die Tiroler Gemeinde Ihnen 100 Prozent von Monatsentgelt und
 Kinderzulage zahlen (§ 65 Abs 1 G-VBG). Ob Sie beim Ausscheiden nach 40 Jahren einen Anspruch darauf haben, ist offen. -/
 theorem frage_tir_jubilaeum_40 :
     Zuwendungen.jubilaeumsProzent ⟨2026, 12, 1⟩ 40 true = some 100 ∧
@@ -76,7 +76,7 @@ theorem frage_tir_jubilaeum_kann :
       Zuwendungen.jubilaeumsAnspruch ⟨2026, 12, 1⟩ 35 false .ja = some .nein := by decide
 
 /-- **Frage:** Ich habe meine Alterspension um 50 Monate hinausgeschoben und kündige jetzt bei der Tiroler Gemeinde. Bekomme ich 340
-Prozent Treueabgeltung? Ich bin so lange im Dienst geblieben. **Antwort:** Nein, die Tiroler Treueabgeltung beträgt höchstens 300 v. H. des Gehalts der Gehaltsstufe 2 der Dienstklasse V
+Prozent Treueabgeltung? Ich bin so lange im Dienst geblieben. **Antwort:** Nein, die Tiroler Treueabgeltung beträgt höchstens 300 Prozent des Gehalts der Gehaltsstufe 2 der Dienstklasse V
 (§ 65a G-VBG; bei Teilzeit nur der Anteil, § 49). Das erreichen Sie schon nach 42 Monaten; das gilt für Beendigungen seit 2026. -/
 theorem frage_tir_treueabgeltung :
     Zuwendungen.treueProzent ⟨2026, 12, 31⟩ 50 50 true = some 300 ∧ Zuwendungen.treueProzent ⟨2026, 12, 31⟩ 42 42 true = some 300 := by
