@@ -189,3 +189,7 @@ geänderten AZG-Module, `hinweise.py`, `stellen.py --streng`, `kernlogik.py`, `h
 
 **Mutation** (`tools/mutiere.py -j 1`, geänderte und neue Definitionen): 346 gültige Mutanten, 326 getötet, 20 überlebt. Der erste
 Lauf zeigte fünf fehlende Grenzfälle, die ergänzt sind. Die Überlebenden ändern kein Ergebnis (Tabelle im Paketbericht).
+
+## Gate
+
+Volles Gate am 27. Dezember 2026 auf `c5b44cfcd`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
