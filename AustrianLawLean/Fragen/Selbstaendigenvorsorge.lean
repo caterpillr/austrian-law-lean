@@ -1,3 +1,4 @@
+import AustrianLawLean.BMSVG.SelbstaendigenKonto68
 import AustrianLawLean.BMSVG.Uebertritt47
 import AustrianLawLean.BMSVG.Selbstaendigenvorsorge49
 import AustrianLawLean.BMSVG.SelbstaendigenAuszahlung55
@@ -81,5 +82,23 @@ theorem frage_selbst_ohne_erklaerung :
     SelbstaendigenAuszahlung55.weiterveranlagt argKalender .ruhenOderEnde ⟨2026, 1, 15⟩ ⟨2026, 7, 16⟩ none = .ja ∧
     SelbstaendigenAuszahlung55.weiterveranlagt argKalender .ruhenOderEnde ⟨2026, 1, 15⟩ ⟨2026, 7, 15⟩ none = .offen := by
   decide +kernel
+
+/-- **Frage:** Ich zahle in Österreich freiwillig in die Selbständigenvorsorge ein: Muss die Kasse die
+    Kontonachricht bis Ende März schicken?
+    **Antwort:** Nein. Die drei Monate beginnen erst, wenn die Kasse die Daten hat, vom Dachverband, mit
+    Ihrer Zustimmung von Ihrer Kammer oder von Ihnen selbst. -/
+theorem frage_selbst_kontonachricht_frist :
+    SelbstaendigenKonto68.kontonachrichtRechtzeitig argKalender .anwartschaftsberechtigter ⟨2026, 5, 4⟩
+      ⟨2026, 8, 4⟩ = .ja ∧
+    SelbstaendigenKonto68.kontonachrichtRechtzeitig argKalender .dachverband ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = .nein := by
+  decide +kernel
+
+/-- **Frage:** Ich bin Rechtsanwältin in Österreich: Darf meine Vorsorgekasse bei mir einen höheren
+    Prozentsatz Verwaltungskosten abziehen als bei anderen Anwälten im selben Rahmenvertrag?
+    **Antwort:** Nein. Der Rahmenvertrag zwischen Rechtsanwaltskammertag und Kasse muss für alle erfassten
+    Rechtsanwälte denselben Prozentsatz vorsehen. -/
+theorem frage_selbst_anwalt_gleicher_satz :
+    SelbstaendigenKonto68.rahmenvertragErfuellt ⟨2026, 1, 1⟩ true [200, 250] = .nein ∧
+    SelbstaendigenKonto68.rahmenvertragErfuellt ⟨2026, 1, 1⟩ true [200, 200] = .ja := by decide
 
 end AustrianLawLean.Fragen.Selbstaendigenvorsorge

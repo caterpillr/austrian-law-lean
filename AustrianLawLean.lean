@@ -962,6 +962,7 @@ import AustrianLawLean.BMSVG.Abfertigung
 import AustrianLawLean.BMSVG.AuszahlungFaellig15
 import AustrianLawLean.BMSVG.BesondereBeitraege7
 import AustrianLawLean.BMSVG.DiagrammAbfertigung
+import AustrianLawLean.BMSVG.FormblaetterUebergang
 import AustrianLawLean.BMSVG.GeltungBegriffe2
 import AustrianLawLean.BMSVG.KassenAuswahl9
 import AustrianLawLean.BMSVG.KassenInsolvenz34
@@ -969,6 +970,7 @@ import AustrianLawLean.BMSVG.Kassenkosten26
 import AustrianLawLean.BMSVG.KassenZuweisung27a
 import AustrianLawLean.BMSVG.Kontonachricht25
 import AustrianLawLean.BMSVG.SelbstaendigenAuszahlung55
+import AustrianLawLean.BMSVG.SelbstaendigenKonto68
 import AustrianLawLean.BMSVG.Selbstaendigenvorsorge49
 import AustrianLawLean.BMSVG.Uebertritt47
 import AustrianLawLean.BMSVG.Veranlagung28

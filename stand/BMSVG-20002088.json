@@ -974,6 +974,264 @@
       "dateien": [
         "AustrianLawLean/BMSVG/SelbstaendigenAuszahlung55.lean"
       ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40094149",
+      "hash": "sha256:5832625491617b7ef0435197b83a3f7352961c0fd32088742cdb5070d5ef360f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/SelbstaendigenKonto68.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR40263098",
+      "hash": "sha256:93b4b0970d024aadc011081885c1216049400fa34bfa6c777b03558249c1058f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/SelbstaendigenKonto68.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR40144762",
+      "hash": "sha256:17a9648d27d2a780ad585266847e3659e80d23ef1c3ab5617d4c786fb9aecef6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/SelbstaendigenKonto68.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR40094152",
+      "hash": "sha256:93eca28e9558f2592ed1e26486e8922f6d1eccb49e915c4a30e0ba4957d8f976",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/SelbstaendigenKonto68.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "71a",
+      "dokumentnummer": "NOR40210222",
+      "hash": "sha256:d5cb684e5bd49362efbc815cd4d1ac491098b69362100d2a87f896450ce51d33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/SelbstaendigenKonto68.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR40116307",
+      "hash": "sha256:21280b6fd7be5a6f2f5ae3c98f0a102c08ea255484dd3afadbb03873331b2a24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/SelbstaendigenKonto68.lean"
+      ],
+      "bekannt": [
+        "NOR40280922"
+      ],
+      "notiz": "NOR40280922 (ab 2028-01-01, BGBl. I Nr. 88/2026): Zuständigkeiten nach Aufgabengebiet, §§ 27b, 27c, 33a ergänzt; Vollziehungsklausel, nicht gerechnet"
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40094155",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Anl.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40094156",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Art.",
+      "nummer": "16",
+      "dokumentnummer": "NOR40213476",
+      "hash": "sha256:18f5a7e0da6b14162ef810b9dd98883c5f3e54c1d40e82457542e51bfad7bab3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40062850",
+      "hash": "sha256:0b9290ccf988de521ceed321d7a17458584aa836c57e9b1a1d656fcff4deeeca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40080985",
+      "hash": "sha256:ea5a4a5c83dc850947f30fd3eac5a04d5feab47e4b0651354ccb01becd8ae98a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40120653",
+      "hash": "sha256:e45ad5e63c633ec097a4f3c96a4141d3e125d702e43331a72b78c11bc8975a1a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40131014",
+      "hash": "sha256:a38c4c45276d7ccf71158b1fc5ad4dc506b324da69abbb95429720616073ba78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Art. 8 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40061645",
+      "hash": "sha256:54bc8d262b1d2502599befe7d75d8bd05610a6fb84e6228c03b006c2c1d2d24f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40189863",
+      "hash": "sha256:1ba7adb5435287400d97046a2ff7509aa2013fdad19917c61d3ffb8a6c8cadf0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40195793",
+      "hash": "sha256:0e21ad11d3319cd4b2516657c9da5b16a082d75be741dcb83d9e988c769b6b46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40153745",
+      "hash": "sha256:91af746a5241df97206640a9632934e1dc9401bd586447014dcba56ad8963991",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40155847",
+      "hash": "sha256:acf3aeeec17d424adab719e8fe72ef04cd106f245dafe6152bec5694bc3be416",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40168639",
+      "hash": "sha256:5f0cf490cecee279fcc1b0a90cdea926d5ded6290b2d64a7b956d93c2270c024",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "Art.",
+      "nummer": "79",
+      "dokumentnummer": "NOR40114708",
+      "hash": "sha256:c301b74e11250a9b7db80c114e66889cc051b2ae609a523495c2f51d7280861d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/FormblaetterUebergang.lean"
+      ]
     }
   ]
 }
