@@ -154,6 +154,8 @@ example : grenzeStehtNichtEntgegen ⟨2026, 1, 1⟩ true false .senkrecht = some
     grenzeStehtNichtEntgegen ⟨2026, 1, 1⟩ true true .sonstige = some offen ∧
     grenzeStehtNichtEntgegen ⟨2026, 1, 1⟩ false false .sonstige = none := by decide +kernel
 
+example : grenzeStehtNichtEntgegen ⟨2014, 1, 1⟩ true false .senkrecht = some ja := by decide +kernel
+
 /-! ## Anerkennung als Eigenrevier (§ 10) -/
 
 /-- Ausgang des Antrags. -/
@@ -233,6 +235,8 @@ example : aufnahmePflicht ⟨2026, 1, 1⟩ true true false ja ja = some ja ∧
     aufnahmePflicht ⟨2026, 1, 1⟩ false true false ja ja = some nein ∧
     aufnahmePflicht ⟨2026, 1, 1⟩ true true false ja nein = some nein ∧
     aufnahmePflicht ⟨2026, 1, 1⟩ true true false offen ja = some offen := by decide +kernel
+
+example : aufnahmePflicht ⟨2014, 1, 1⟩ true true false ja ja = some ja := by decide +kernel
 
 /-- § 11 Abs 2: die jährliche Entschädigung in Cent: das Übereinkommen, sonst die Festsetzung des Magistrats (`none`, solange es
 keines von beiden gibt).

@@ -172,4 +172,8 @@ example : polizeiMussAnzeigen ⟨2026, 1, 1⟩ true .p27abs1satz2 = some true �
     polizeiMussAnzeigen ⟨2026, 1, 1⟩ true .p28abs2 = some true ∧ polizeiMussAnzeigen ⟨2026, 1, 1⟩ false .p28abs2 = none ∧
     polizeiMussAnzeigen ⟨2026, 1, 1⟩ true .andere = none := by decide +kernel
 
+example : polizeiMussAnzeigen ⟨2014, 1, 1⟩ true .p28abs2 = some true ∧
+    polizeiMussAnzeigen ⟨2013, 12, 31⟩ true .p28abs2 = none ∧
+    polizeiMussAnzeigen ⟨2013, 12, 31⟩ false .p28abs2 = none := by decide +kernel
+
 end AustrianLawLean.WrFischG.Uebergang

@@ -139,6 +139,8 @@ example : weiterBehandeln ⟨true, true, false, false, .nein, false, false⟩ �
     weiterBehandeln ⟨true, true, false, false, .ja, false, false⟩ ⟨2026, 1, 1⟩ = some .nein ∧
     weiterBehandeln ⟨true, true, false, false, .nein, false, false⟩ ⟨2019, 12, 2⟩ = none := by decide +kernel
 
+example : weiterBehandeln ⟨true, true, false, false, .nein, false, false⟩ ⟨2019, 12, 3⟩ = some .ja := by decide +kernel
+
 /-- § 98a Abs 2 Z 2: Äußerung des beschwerdeführenden Gemeinderates binnen zwei Wochen ab Zustellung der Stellungnahme. -/
 def aeusserungRechtzeitig (zustellung tag stichtag : Datum) : Option Wertung :=
   seit ⟨2019, 12, 3⟩ stichtag (binnenTagen zustellung tag 14)
@@ -220,6 +222,8 @@ example : beschlussAufhebbar false true .ja false false .ja ⟨2027, 1, 4⟩ ⟨
 
 /-- Ein Verordnungsbeschluss läuft nicht in die drei Jahre des § 100a. -/
 example : beschlussAufhebbar true true .ja false false .ja ⟨2027, 1, 4⟩ ⟨2030, 1, 8⟩ = some .offen := by decide +kernel
+
+example : beschlussAufhebbar false true .ja false false .ja ⟨2010, 1, 4⟩ ⟨2010, 5, 1⟩ = some .ja := by decide +kernel
 
 /-! ## § 101: Rechtskräftige Bescheide -/
 

@@ -177,6 +177,8 @@ example : weiterBehandeln ⟨true, true, false, .nein⟩ ⟨2026, 3, 2⟩ = some
     weiterBehandeln ⟨true, true, false, .ja⟩ ⟨2026, 3, 2⟩ = some .nein ∧
     weiterBehandeln ⟨true, true, false, .nein⟩ ⟨2017, 10, 1⟩ = none := by decide +kernel
 
+example : weiterBehandeln ⟨true, true, false, .nein⟩ ⟨2017, 10, 2⟩ = some .ja := by decide +kernel
+
 /-- § 86b Abs 2 Z 2: Äußerung eines beschwerdeführenden Gemeinderatsmitglieds binnen zwei Wochen ab Zustellung der Mitteilung. -/
 def aeusserungRechtzeitig (zustellung tag stichtag : Datum) : Option Wertung :=
   seit ⟨2017, 10, 2⟩ stichtag (binnenTagen zustellung tag 14)

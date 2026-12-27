@@ -148,6 +148,11 @@ theorem nicht_schaedlich_reicht_nicht :
 example : teilungZulaessigAm 20130831 ⟨.offen, .offen, .offen⟩ false .offen .offen .nein = .offen ∧
     teilungZulaessigAm 20130831 ⟨.ja, .ja, .ja⟩ false .offen .ja .nein = .nein := by decide
 
+/-- Grenztage: die Stammfassung (8. August 1979), der 1. September 2013 und das geltende Recht ohne `ja` aus Abs 3. -/
+example : teilungZulaessigAm 19790807 ⟨.ja, .ja, .ja⟩ false .offen .ja .nein = .offen ∧
+    teilungZulaessigAm 19790808 ⟨.ja, .ja, .ja⟩ false .offen .ja .nein = .nein ∧
+    teilungZulaessigAm 20260101 ⟨.ja, .ja, .ja⟩ false .offen .nein .nein = .offen := by decide
+
 /-! ## § 55 Abs 3: Antrag auf Hauptteilung -/
 
 /-- Wer den Antrag stellt (§ 55 Abs 2 und 3 K-FLG). -/
@@ -318,5 +323,7 @@ theorem einstellung_amtswegig :
     einstellung 20260101 false .nein ⟨.ja, .ja, .ja⟩ false .offen .nein = some .nein ∧
     einstellung 20260101 false .nein ⟨.offen, .ja, .ja⟩ false .offen .ja = some .offen ∧
     einstellung 20130831 false .ja ⟨.ja, .ja, .ja⟩ false .offen .ja = none := by decide
+
+example : einstellung 20130901 false .nein ⟨.ja, .ja, .ja⟩ false .offen .nein = some .nein := by decide
 
 end AustrianLawLean.KtnFLG.Teilung
