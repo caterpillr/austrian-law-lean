@@ -85,19 +85,19 @@ class Test(unittest.TestCase):
     def test_alle_themenseiten(self):
         """Je Themenseite steht jeder Vertrag des Themas genau einmal in der Tabelle oder unter „Weitere“, mit gültiger Spalte,
         Fundstelle und Link auf der Seite."""
-        seiten = {"rechtshilfe": "rechtshilfe", "steuern": "steuervertraege", "sozial": "sozialvertraege"}
+        seiten = {"rechtshilfe": "rechtshilfe", "steuern": "steuervertraege", "sozial": "sozialvertraege", "reisen": "reisevertraege"}
         self.assertEqual(set(seiten), set(l.daten()["seiten"]))
         for name, datei in seiten.items():
             with self.subTest(name):
                 s = l.daten()["seiten"][name]
-                themen = {t["id"] for t in l.daten()["themen"] if t.get("seite") == name}
+                themen = {t["id"] for t in l.daten()["themen"] if name in (t.get("seite"), t.get("auf_seite"))}
                 thema = {g["gesetzesnummer"] for g in l.zweiseitige() if l.thema_von(g) in themen}
                 self.assertEqual(set(s["eintraege"]) | set(s["weitere"]), thema)
                 self.assertEqual(set(s["eintraege"]) & set(s["weitere"]), set())
                 # Was nach dem Titelmuster zum Thema gehört, ist eingetragen oder ausdrücklich umgehängt.
                 ids = [t["id"] for t in l.daten()["themen"]]
                 for t in l.daten()["themen"]:
-                    if t["id"] in themen and "muster" in t:
+                    if t.get("seite") == name and "muster" in t:
                         vorne = set(ids[:ids.index(t["id"])])
                         for g in l.zweiseitige():
                             if (re.search(t["muster"], g["titel"]) and g["gesetzesnummer"] not in l.daten()["zuordnung"]
@@ -163,6 +163,24 @@ class Test(unittest.TestCase):
         for nr in thema:
             self.assertGreaterEqual(links[nr], 1, nr)
         for text in ("Hongkong: <a", "Jersey: <a", "suspendiert seit 6. 12. 2023"):
+            self.assertIn(text, seite)
+
+    def test_reiseseite(self):
+        s = l.daten()["seiten"]["reisen"]
+        for nr, spalte, fundstelle in [("10005266", "diplomaten", "BGBl. Nr. 216/1960"), ("10005357", "visum", "BGBl. Nr. 306/1970"),
+                                       ("10005229", "visum", "BGBl. Nr. 27/1952"), ("20007952", "rueck", "BGBl. III Nr. 116/2012"),
+                                       ("10008198", "arbeit", "BGBl. Nr. 164/1964"), ("20009405", "grenze", "BGBl. III Nr. 184/2015")]:
+            self.assertEqual((s["eintraege"][nr]["spalten"], s["eintraege"][nr]["fundstelle"]), ([spalte], fundstelle), nr)
+        self.assertIn("10005198", s["weitere"])
+        for nr in ("10005442", "10005430", "10005392"):
+            self.assertTrue(s["eintraege"][nr]["eingeschraenkt"], nr)
+        # In der Spalte für Diplomaten- und Dienstpässe steht kein Vertrag, dessen Titel gewöhnliche Pässe nennt.
+        v = {g["gesetzesnummer"]: g for g in l.zweiseitige()}
+        for nr, e in s["eintraege"].items():
+            if e["spalten"] == ["diplomaten"]:
+                self.assertNotIn("ewöhnlich", v[nr]["titel"], nr)
+        seite = l.einsetzen((ROOT / "site" / "reisevertraege.md").read_text(encoding="utf-8"))
+        for text in ("ob jemand ein Visum braucht", "BGBl. Nr. 405/1981", "Protokoll zum EU-Abkommen", "Frühere Staaten"):
             self.assertIn(text, seite)
 
     def test_gekuerzter_titel(self):

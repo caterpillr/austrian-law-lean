@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Seiten „Verträge mit anderen Ländern“ (vertraege.html) und ihre Themenseiten (rechtshilfe.html, steuervertraege.html, sozialvertraege.html).
+"""Seiten „Verträge mit anderen Ländern“ (vertraege.html) und ihre Themenseiten (rechtshilfe.html, steuervertraege.html, sozialvertraege.html, reisevertraege.html).
 
 Daten: `site/umfang.json` (alle Vorschriften des Bundes mit Titel und Typ, daraus die zweiseitigen Verträge) und
 `site/laendervertraege.json` (RIS-Bezeichnung → Name, Themen mit Titelmustern, Einzelkorrekturen und je Themenseite Spalten,
@@ -9,7 +9,8 @@ Markdown-Quellen ein. Nur Standardbibliothek.
 Eine weitere Themenseite braucht nur Daten: beim Thema `"seite": "<id>"`, unter `seiten.<id>` Spalten und Einträge, eine
 Markdown-Datei mit `<!-- THEMA_TABELLE <id> -->` (und `<!-- THEMA_MEHRSEITIG <id> -->`, `<!-- THEMA_WEITERE <id> -->`) und die
 Zeile in `UEBERSICHT_GRUPPEN` von `site/build.py`; für die Lean-Daten `seiten.<id>.lean` (Modulname, Spaltennamen, Merkmale).
-Eine Seite kann eine `zusatzspalte` haben (Feld der Einträge, Name, Spalte davor). Ein Eintrag kann `vor` (steht vor der Fundstelle, etwa „Protokoll“) und `nach` (Klammerhinweis dahinter) tragen. Zugeordnet ist einem Thema mit Seite genau, was dort eingetragen ist.
+Eine Seite kann eine `zusatzspalte` haben (Feld der Einträge, Name, Spalte davor). Ein Eintrag kann `vor` (steht vor der Fundstelle, etwa „Protokoll“) und `nach` (Klammerhinweis dahinter) tragen. Zugeordnet ist einem Thema mit Seite genau, was dort eingetragen ist. Eine Seite kann ein zweites Thema mitführen (`"auf_seite": "<id>"` beim Thema,
+die Verträge stehen dann in `zuordnung`).
 
 Aufruf:
 
@@ -161,8 +162,9 @@ def themen_tabelle() -> str:
     reihen = []
     for t in d["themen"]:
         name = html.escape(t["name"])
-        if "seite" in t:
-            name = f'<a href="{d["seiten"][t["seite"]]["datei"]}">{name}</a>'
+        seite = t.get("seite") or t.get("auf_seite")
+        if seite:
+            name = f'<a href="{d["seiten"][seite]["datei"]}">{name}</a>'
         laender, vertraege = z[t["id"]]
         reihen.append(f"<tr><td>{name}</td><td>{zahl(laender)}</td><td>{zahl(vertraege)}</td>"
                       f"<td>{html.escape(t['worum'])}</td></tr>")
