@@ -47,37 +47,29 @@ Zustimmungen nach dem Bundesstraßengesetz 1971 und die nach § 63 Abs 6 weiterg
 
 * § 4 Abs 3 bis 5: Verfahren (nur der Kern von Abs 3 ist `rueckgaengigAnzuordnen`; Feststellung der Widmung und Aufhebung für Flächen).
 * Die Höhe von Kostenbeitrag (§ 4 Abs 6), Kostenersatz und Entgelt (§ 5 Abs 4, § 6 Abs 4).
-* Bedingungen, Befristung und Widerruf der Zustimmung (§ 5 Abs 2 Sätze 2 bis 4, § 6 Abs 1 Sätze 3 bis 5) und die Beseitigung nach § 6
-  Abs 3; straßenpolizeiliche und kraftfahrrechtliche Bewilligungen.
+* Bedingungen und Befristung der Zustimmung (§ 5 Abs 2 Satz 2, § 6 Abs 1 Satz 3); Widerruf, Wirkung und Beseitigung stehen in
+  `VbgStrG.Zustimmung`, Eigentum und Grundbuch (§ 7 Abs 2 und 3) in `VbgStrG.Erhaltung`.
 * § 39 Abs 1 und 2 (Erhaltungszustand, Verordnung); § 93 StVO selbst.
 
 Zuordnung der übrigen Stellen:
-* @nicht-modelliert 20000752/p4/abs3/satz2: Zuständigkeit und Parteistellung, Verfahrensablauf, in diesem Paket nicht modelliert
-* @nicht-modelliert 20000752/p4/abs4: Zuständigkeit und Parteistellung, Verfahrensablauf, in diesem Paket nicht modelliert
-* @nicht-modelliert 20000752/p4/abs5: Zuständigkeit und Parteistellung, Verfahrensablauf, in diesem Paket nicht modelliert
-* @nicht-modelliert 20000752/p7/abs1: Zuständigkeit und Parteistellung, Verfahrensablauf, in diesem Paket nicht modelliert
+* @nicht-modelliert 20000752/p4/abs3/satz2: Zuständigkeit und Parteistellung, Verfahrensablauf
+* @nicht-modelliert 20000752/p4/abs4: Zuständigkeit und Parteistellung, Verfahrensablauf
+* @nicht-modelliert 20000752/p4/abs5: Zuständigkeit und Parteistellung, Verfahrensablauf
+* @nicht-modelliert 20000752/p7/abs1: Zuständigkeit und Parteistellung, Verfahrensablauf
 * @nicht-modelliert 20000752/p4/abs6/satz2: Höhe von Entgelt und Kostenersatz sowie Rechtsweg, nicht modelliert
 * @nicht-modelliert 20000752/p4/abs6/satz3: Höhe von Entgelt und Kostenersatz sowie Rechtsweg, nicht modelliert
 * @nicht-modelliert 20000752/p5/abs4: Höhe von Entgelt und Kostenersatz sowie Rechtsweg, nicht modelliert
-* @nicht-modelliert 20000752/p5/abs2/satz2: Bedingungen, Widerruf, Wirkung, Beseitigung und Kosten der Zustimmung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p5/abs2/satz3: Bedingungen, Widerruf, Wirkung, Beseitigung und Kosten der Zustimmung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p6/abs1/satz3: Bedingungen, Widerruf, Wirkung, Beseitigung und Kosten der Zustimmung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p6/abs1/satz4: Bedingungen, Widerruf, Wirkung, Beseitigung und Kosten der Zustimmung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p6/abs1/satz5: Bedingungen, Widerruf, Wirkung, Beseitigung und Kosten der Zustimmung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p6/abs3: Bedingungen, Widerruf, Wirkung, Beseitigung und Kosten der Zustimmung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p6/abs4: Bedingungen, Widerruf, Wirkung, Beseitigung und Kosten der Zustimmung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p7/abs2: Pflichten des Straßenerhalters zu Eigentum, Grundbuch und Kosten; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p7/abs3: Pflichten des Straßenerhalters zu Eigentum, Grundbuch und Kosten; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p7/abs5: Pflichten des Straßenerhalters zu Eigentum, Grundbuch und Kosten; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p39/abs1: Erhaltungsmaßstab und Verordnungsermächtigung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p39/abs2: Erhaltungsmaßstab und Verordnungsermächtigung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p64/abs2: Übergangsbestimmungen zu übernommenen Bundesstraßen, Gehsteigeigentum und älteren Verfahren; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p64/abs3: Übergangsbestimmungen zu übernommenen Bundesstraßen, Gehsteigeigentum und älteren Verfahren; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p64/abs4: Übergangsbestimmungen zu übernommenen Bundesstraßen, Gehsteigeigentum und älteren Verfahren; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p64/abs5: Übergangsbestimmungen zu übernommenen Bundesstraßen, Gehsteigeigentum und älteren Verfahren; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p64/abs6: Übergangsbestimmungen zu übernommenen Bundesstraßen, Gehsteigeigentum und älteren Verfahren; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p64/abs7: Übergangsbestimmungen zu übernommenen Bundesstraßen, Gehsteigeigentum und älteren Verfahren; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p64/abs8: Übergangsbestimmungen zu übernommenen Bundesstraßen, Gehsteigeigentum und älteren Verfahren; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p5/abs2/satz2: Bedingungen und Befristung ohne Maß
+* @nicht-modelliert 20000752/p6/abs1/satz3: Bedingungen ohne Maß
+* @nicht-modelliert 20000752/p6/abs4: wer die Kosten trägt, ohne Bedingung
+* @nicht-modelliert 20000752/p7/abs5: Rechtsfolge ohne eigene Voraussetzung
+* @nicht-modelliert 20000752/p39/abs1: Erhaltungsmaßstab (Wertung)
+* @nicht-modelliert 20000752/p39/abs2: Verordnungsermächtigung
+* @nicht-modelliert 20000752/p64/abs4: betrifft nur vor 2013 eingeleitete UVP- und Naturschutzverfahren
+* @nicht-modelliert 20000752/p64/abs5: Anpassungsfrist für alte Verordnungen, 2015 abgelaufen
+* @nicht-modelliert 20000752/p64/abs6: Anpassungsfrist für alte Verordnungen, 2013 abgelaufen
+* @nicht-modelliert 20000752/p64/abs7: alte Ausnahmen nach dem Bundesstraßengesetz (siehe `VbgStrG.Bauabstand`)
+* @nicht-modelliert 20000752/p64/abs8: betrifft nur vor 2013 eingeleitete Verfahren
 -/
 
 -- Modultabelle: §§ 4 bis 7, 39, 64 Vorarlberger Straßengesetz (Gemeingebrauch und Beschränkung, Sondergebrauch, Zufahrten, Gefahren- und Räumpflicht) | `alte_zustimmung_genuegt`, `fussweg_keine_gefahrenpflicht`
@@ -148,12 +140,15 @@ inductive Sonder where
 
 /-- **§ 5 Abs 1 und 5 mit § 64 Abs 1**: Sondergebrauch. `uebersGemeingebrauch`: die Benützung geht über den Gemeingebrauch hinaus und
     ist kein Anschluss und keine Zu- oder Abfahrt (dafür § 6, `zufahrt`). `koerperschaft`: Bund, Land, Gemeinde oder Gemeindeverband in
-    Vollziehung der Gesetze. `zustimmung`: Zustimmung nach § 5; `altZustimmung`: nach § 3 der Fassung vor LGBl. Nr. 72/2012 erteilt. Beide nur, wenn sie noch
+    Vollziehung der Gesetze. `zustimmung`: Zustimmung nach § 5; `altZustimmung`: nach § 3 der Fassung vor LGBl. Nr. 72/2012 erteilt (§ 64 Abs 1)
+    oder nach § 28 BStG 1971 für eine übernommene Bundesstraße (§ 64 Abs 2 Satz 1). Beide nur, wenn sie noch
     gelten: nicht widerrufen, eine Befristung nicht abgelaufen (§ 5 Abs 2); ein Recht aus der Zeit vor 1969 nur, soweit es heute neu
     begründet werden könnte (§ 63 Abs 6).
     @key 20000752/p5/abs1
     @key 20000752/p5/abs5
-    @key 20000752/p64/abs1 -/
+    @key 20000752/p64/abs1
+    @key 20000752/p64/abs2/satz1
+    @key 20000752/p64/abs2/satz2 -/
 def sondergebrauch (tag : Datum) (uebersGemeingebrauch koerperschaft zustimmung altZustimmung : Bool) : Option Sonder :=
   seit ab2013 tag (
     if !uebersGemeingebrauch || koerperschaft then .keineZustimmungNoetig
@@ -181,11 +176,13 @@ inductive Vorhaben where
   | geaenderteBenuetzung (wesentlich : Bool)
   deriving DecidableEq, Repr
 
-/-- **§ 6 Abs 1 und 2 mit § 64 Abs 1**: Braucht das Vorhaben eine (neuerliche) Zustimmung, und liegt sie vor? `zustimmung`: Zustimmung für
-    genau dieses Vorhaben; `altZustimmung`: eine alte Zustimmung für die bestehende Zufahrt, die nur für die unveränderte Zufahrt trägt.
+/-- **§ 6 Abs 1 und 2 mit § 64 Abs 1 und 2 Satz 2**: Braucht das Vorhaben eine (neuerliche) Zustimmung, und liegt sie vor? `zustimmung`: Zustimmung für
+    genau dieses Vorhaben; `altZustimmung`: eine alte Zustimmung für die bestehende Zufahrt (§ 64 Abs 1, oder nach § 26 BStG 1971 für den
+    Anschluss, § 64 Abs 2 Satz 2), die nur für die unveränderte Zufahrt trägt.
     Eine unwesentlich geänderte Benützung verlangt keine neuerliche Zustimmung.
     @key 20000752/p6/abs1/satz1
-    @key 20000752/p6/abs2 -/
+    @key 20000752/p6/abs2
+    @key 20000752/p64/abs2/satz3 -/
 def zufahrt (tag : Datum) (v : Vorhaben) (zustimmung altZustimmung : Bool) : Option Sonder :=
   seit ab2013 tag (match v with
     | .geaenderteBenuetzung false =>

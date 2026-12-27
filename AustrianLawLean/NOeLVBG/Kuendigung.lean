@@ -129,21 +129,14 @@ Abs 10 für die Kündigungsfrist auslegen.
 
 ## Nicht modelliert
 
-* § 61 Abs 2 lit a bis i: die einzelnen Kündigungsgründe, außer dem allgemeinen Grund (Wertung).
+* Die Kündigungsgründe (§ 61 Abs 2), die Entlassung samt Folgen (§ 60 Abs 4 und 5, § 63), die Anfechtung (§ 61 Abs 3, § 63 Abs 6), das Ende
+  der Kündigungsfrist und der Sonderurlaub (§ 62) sowie das Ende nach Alter (§ 60 Abs 1 lit f) stehen in `NOeLVBG.Beendigung`.
 * Besonderer Kündigungsschutz (zusätzlich zu § 61; Eingabe `besondererSchutz`): Mutterschutz nach § 9 des NÖ Mutterschutz-Landesgesetzes
   (das MSchG gilt für Landesbedienstete außerhalb von Betrieben nicht, § 1 Abs 2 Z 2 MSchG; sonst `MSchG.Mutterschutz`); Väterkarenz nach dem
   NÖ Vater-Karenzurlaubsgesetz 2000 (das VKG gilt nicht, § 1 Abs 2 Z 2 VKG; dessen Kündigungsschutz ist nicht geprüft); begünstigte
   Behinderte nach § 8 BEinstG (`BEinstG.Kuendigung`); Präsenz- und Zivildienst: § 1 Abs 2 APSG nimmt Landesbedienstete aus, ein Landesgesetz
   dazu ist nicht geprüft; Personalvertretung ist nicht geprüft.
-* § 63 Abs 2 letzter Satz (Unterbrechung der Fünf-Werktage-Frist durch Ermittlungen und Verhandlungen) und § 63 Abs 6 (Anfechtung der Entlassung).
-* § 60 Abs 4 Satz 2 (Umdeutung einer unwirksamen Entlassung in eine Kündigung) und § 60 Abs 5 (Anerkennung durch Entschädigung).
-* § 61 Abs 3 und § 63 Abs 6 (Anfechtung binnen eines Monats nach Zugang): Fristberechnung mit dem Kalender (`Grundlagen/Fristende`),
-  nicht in diesem Modul; das Ergebnis `anfechtbar` steht dafür.
-* § 62 Abs 1 Satz 2: das Ende der Kündigungsfrist mit dem Ablauf einer Woche oder eines Kalendermonates und eine Verschiebung an
-  freien Tagen werden nicht gerechnet.
-* § 62 Abs 2 (Sonderurlaub während der Kündigungsfrist, mindestens ein Fünftel der Wochenarbeitszeit): ein Anspruch in Stunden, nicht hier.
-* § 63 Abs 3 (strafgerichtliches Urteil, Rechtskraft) und § 63 Abs 4 (Verlust der Staatsbürgerschaft): Ereignisse mit eigener Feststellung.
-* § 60 Abs 1 lit a bis g (einverständliche Lösung, Pensionsalter, Tod): nur die Kündigung ist hier modelliert.
+* § 63 Abs 2 letzter Satz (Unterbrechung der Fünf-Werktage-Frist durch Ermittlungen und Verhandlungen).
 * § 57 (Übernahme in das unkündbare Dienstverhältnis): in `NOeLVBG.Laufbahn`; hier nimmt das Modell die Lage als Eingabe (`unkuendbar`).
 * § 60a (Ersatz der Aus- und Weiterbildungskosten): in `NOeLVBG.Ausbildungskosten`.
 * § 40 Abs 1 bis 9 (Entgelt bei Dienstverhinderung): in `NOeLVBG.Dienstverhinderung`. § 25 Abs 3 (Entschädigung nach unwirksamer

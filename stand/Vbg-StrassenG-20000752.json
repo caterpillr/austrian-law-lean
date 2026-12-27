@@ -32,6 +32,7 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/VbgStrG/Bauabstand.lean",
+        "AustrianLawLean/VbgStrG/Erhaltung.lean",
         "AustrianLawLean/VbgStrG/Pflichten.lean"
       ]
     },
@@ -61,6 +62,7 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/VbgStrG/Enteignung.lean",
+        "AustrianLawLean/VbgStrG/Erhaltung.lean",
         "AustrianLawLean/VbgStrG/Pflichten.lean"
       ],
       "land": "Vorarlberg"
@@ -161,7 +163,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/VbgStrG/Benuetzung.lean"
+        "AustrianLawLean/VbgStrG/Benuetzung.lean",
+        "AustrianLawLean/VbgStrG/Zustimmung.lean"
       ]
     },
     {
@@ -175,7 +178,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/VbgStrG/Benuetzung.lean"
+        "AustrianLawLean/VbgStrG/Benuetzung.lean",
+        "AustrianLawLean/VbgStrG/Zustimmung.lean"
       ]
     },
     {
@@ -189,7 +193,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/VbgStrG/Benuetzung.lean"
+        "AustrianLawLean/VbgStrG/Benuetzung.lean",
+        "AustrianLawLean/VbgStrG/Erhaltung.lean"
       ]
     },
     {
@@ -217,7 +222,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/VbgStrG/Wegefreiheit.lean"
+        "AustrianLawLean/VbgStrG/Wegefreiheit.lean",
+        "AustrianLawLean/VbgStrG/Zustimmung.lean"
       ]
     },
     {
@@ -245,7 +251,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/VbgStrG/Wegefreiheit.lean"
+        "AustrianLawLean/VbgStrG/Wegefreiheit.lean",
+        "AustrianLawLean/VbgStrG/Zustimmung.lean"
       ]
     },
     {
@@ -273,7 +280,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/VbgStrG/Wegefreiheit.lean"
+        "AustrianLawLean/VbgStrG/Wegefreiheit.lean",
+        "AustrianLawLean/VbgStrG/Zustimmung.lean"
       ]
     },
     {
@@ -301,6 +309,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/VbgStrG/Erhaltung.lean",
         "AustrianLawLean/VbgStrG/Pflichten.lean"
       ]
     },
