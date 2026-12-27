@@ -55,10 +55,13 @@ Treffer. Die Entscheidungstexte wurden nicht durchsucht.
 
 ## Nicht modelliert
 
-* §§ 82 und 83 (Vorhaben, Zahlungsmittelreserve: Nachweise und Pflichten ohne Frist), § 84 Abs 2 (fiktive Annuität für
+* § 82 (Nachweis für Vorhaben), § 83 (Zahlungsmittelreserve, auch die Rückführung entnommener Mittel „jedenfalls aber im
+  Folgejahr“), § 84 Abs 3 „soweit Auszahlungen des Haushaltes nicht rechtzeitig geleistet werden können“ und die
+  Rückzahlung „nach Möglichkeit innerhalb eines Jahres“, § 84 Abs 2 (fiktive Annuität für
   endfällige Darlehen), §§ 85 bis 87 (Gewährung von Darlehen, Haftungen, Verpfändung: Wertungen), § 88 (Finanzplan:
   vier Folgejahre), § 90 Abs 2 und 4, §§ 91, 93 Abs 2, 3, 5 und 6 (Übermittlung, Kundmachung), § 95 Abs 1 bis 3, Abs 4 Satz 1 und 2 (Beschluss und Bedeckung) und Abs 5,
-  § 96 Abs 1 bis 3, §§ 99 bis 107 (Buchführung), § 108 Abs 2 bis 6, §§ 110 bis 113 (Kassenprüfung: ‚in jedem dritten
+  § 96 Abs 1 bis 3, §§ 99 bis 107 (Buchführung, auch der Vergleich des Kassenbestandes „mindestens wöchentlich“ nach § 99 Abs 4), § 108
+  Abs 2 bis 4 und 6, § 108a (Eröffnungsbilanz bei Vereinigung, Beschluss „längstens bis 30. Juni“), §§ 110 bis 113 (Kassenprüfung: ‚in jedem dritten
   Monat‘ lässt offen, wie die Abstände zu zählen sind).
 
 -/
@@ -95,7 +98,7 @@ example : darlehenVoraussetzungen 2027 .ja .ja .ja = some .ja ∧ darlehenVoraus
     darlehenHoechstbetrag 500 200 = 300 ∧ darlehenHoechstbetrag 500 700 = 0 := by decide
 
 /-- § 84 Abs 3: Kassenstärker. `summe` alle zusammen, `ertraege` die Erträge nach Abschnitt 92 im Rechnungsabschluss des
-zweitvorangegangenen Jahres; `begruendeterAusnahmefall` wertend. Bis zu einem Zehntel ist die Höhe zulässig; darüber ohne
+zweitvorangegangenen Jahres; `begruendeterAusnahmefall` wertend. Geprüft wird nur die Höhe. Bis zu einem Zehntel ist die Höhe zulässig; darüber ohne
 Ausnahmefall nicht, mit ihm sagt der Satz nur, dass es nicht ausgeschlossen ist. -/
 def kassenstaerkerHoehe (finanzjahr summe ertraege : Nat) (begruendeterAusnahmefall : Wertung) : Option Wertung :=
   if finanzjahr < 2020 then none
@@ -106,7 +109,8 @@ def kassenstaerkerHoehe (finanzjahr summe ertraege : Nat) (begruendeterAusnahmef
        | .nein => .nein
        | _ => .offen)
 
-/-- Über einem Zehntel und ohne begründeten Ausnahmefall: nein. -/
+/-- Über einem Zehntel und ohne begründeten Ausnahmefall: nein. Ausgewiesen: Der Satz entfaltet nur
+`kassenstaerkerHoehe`. -/
 theorem kassenstaerker_nein_ohne_grund (j s e : Nat) (hj : 2020 ≤ j) (h : e < s * 10) :
     kassenstaerkerHoehe j s e .nein = some .nein := by
   have h1 : imAnteil s e 1 10 = false := by unfold imAnteil; simp; omega
@@ -141,7 +145,8 @@ def auflageRechtzeitig (finanzjahr : Nat) (beginn : Datum) : Option Wertung :=
        | .nein => .nein
        | _ => .offen)
 
-/-- § 93 Abs 1: Einwendungen innerhalb der zweiwöchigen Auflagefrist. -/
+/-- § 93 Abs 1: Einwendungen innerhalb der zweiwöchigen Auflagefrist. Für den Rechnungsabschluss gilt § 93 nach § 108 Abs 5
+sinngemäß. -/
 def einwendungRechtzeitig (auflageBeginn einwendung : Datum) : Option Wertung :=
   if auflageBeginn.jahr < 2019 then none else some (binnenTagen auflageBeginn einwendung 14)
 
@@ -161,7 +166,9 @@ example : auflageRechtzeitig 2027 ⟨2026, 11, 16⟩ = some .ja ∧ auflageRecht
     auflageRechtzeitig 2019 ⟨2018, 11, 1⟩ = none ∧
     einwendungRechtzeitig ⟨2026, 11, 3⟩ ⟨2026, 11, 17⟩ = some .ja ∧
     einwendungRechtzeitig ⟨2026, 11, 3⟩ ⟨2026, 11, 18⟩ = some .nein ∧
-    einwendungRechtzeitig ⟨2018, 11, 3⟩ ⟨2018, 11, 4⟩ = none := by decide +kernel
+    einwendungRechtzeitig ⟨2018, 11, 3⟩ ⟨2018, 11, 4⟩ = none ∧
+    -- Rechnungsabschluss (§ 108 Abs 5)
+    einwendungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .ja := by decide +kernel
 
 /-- Beispiel: Der 31. Dezember 2027 ist ein Freitag. -/
 example : voranschlagRechtzeitigBeschlossen 2028 ⟨2027, 12, 31⟩ = some .ja ∧
@@ -209,11 +216,12 @@ example : provisoriumLaeuft 2027 false false ⟨2027, 3, 31⟩ = some true ∧
 
 /-! ## §§ 95 bis 98: Ausführung, Nachtrag und Dringlichkeit -/
 
-/-- § 95 Abs 4 Satz 3: Darf die Beschlussfassung bis zum Höchstbetrag `hoechstbetrag` übertragen werden? -/
-def uebertragungZulaessig (finanzjahr hoechstbetrag ertraege : Nat) : Option Bool :=
+/-- § 95 Abs 4 Satz 3: Hält der Höchstbetrag `hoechstbetrag` der Übertragung die Grenze von 10 v. H. ein? An wen übertragen
+werden darf, prüft die Funktion nicht. -/
+def uebertragungImHoechstmass (finanzjahr hoechstbetrag ertraege : Nat) : Option Bool :=
   if finanzjahr < 2020 then none else some (imAnteil hoechstbetrag ertraege 1 10)
 
-/-- § 96 Abs 4 (seit 14. November 2026): Verfügungsmittel in Summe höchstens 5 ‰. `none`: vorher ohne diese Grenze. -/
+/-- § 96 Abs 4 (seit 14. November 2026): Verfügungsmittel in Summe höchstens 5 ‰. `none`: in der TGO vorher nicht geregelt. -/
 def verfuegungsmittelImRahmen (stichtag : Datum) (summe ertraege : Nat) : Option Bool :=
   if Datum.lt stichtag ⟨2026, 11, 14⟩ then none else some (imAnteil summe ertraege 5 1000)
 
@@ -222,8 +230,8 @@ def repraesentationsmittelImRahmen (stichtag : Datum) (summe ertraege : Nat) : O
   if Datum.lt stichtag ⟨2026, 11, 14⟩ then none else some (imAnteil summe ertraege 1 100)
 
 /-- Beispiel: Bei 1 000 000 Erträgen: 100 000 Übertragung, 5 000 Verfügungs- und 10 000 Repräsentationsmittel. -/
-example : uebertragungZulaessig 2027 100000 1000000 = some true ∧ uebertragungZulaessig 2027 100001 1000000 = some false ∧
-    uebertragungZulaessig 2019 1 1000 = none ∧
+example : uebertragungImHoechstmass 2027 100000 1000000 = some true ∧ uebertragungImHoechstmass 2027 100001 1000000 = some false ∧
+    uebertragungImHoechstmass 2019 1 1000 = none ∧
     verfuegungsmittelImRahmen ⟨2026, 11, 14⟩ 5000 1000000 = some true ∧
     verfuegungsmittelImRahmen ⟨2027, 1, 1⟩ 5001 1000000 = some false ∧
     verfuegungsmittelImRahmen ⟨2026, 11, 13⟩ 5001 1000000 = none ∧
@@ -239,7 +247,8 @@ def nachtragPflicht (ausgleichNurDurchAenderung erheblicheUnveranschlagt : Wertu
   | _ => .offen
 
 /-- § 98: Darf der Bürgermeister ohne vorherigen Beschluss leisten? Nötig: besondere Dringlichkeit, vorheriger Beschluss
-nicht möglich, Abwehr eines schweren Schadens, und nur „im unerlässlichen Ausmaß“. -/
+nicht möglich, Abwehr eines schweren Schadens, und nur „im unerlässlichen Ausmaß“. Vorausgesetzt ist eine „im Voranschlag
+nicht oder nicht in ausreichender Höhe vorgesehene Mittelverwendung“; über veranschlagte Ausgaben sagt die Funktion nichts. -/
 def buergermeisterDarfLeisten (besondersDringlich beschlussNichtMoeglich schwererSchadenAbgewehrt
     imUnerlaesslichenAusmass : Wertung) : Wertung :=
   Wertung.und besondersDringlich

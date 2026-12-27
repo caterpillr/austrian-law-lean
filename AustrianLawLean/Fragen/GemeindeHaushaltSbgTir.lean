@@ -23,23 +23,25 @@ theorem frage_sbg_defizit :
 
 /-- **Frage:** Ein einziges von acht Mitgliedern des Salzburger Überprüfungsausschusses verlangt am 4. Jänner 2027 eine
 Sitzung. Muss der Ausschuss einberufen werden?
-**Antwort:** Nein, seit dem 23. Dezember 2026 braucht es ein Viertel der Mitglieder, also zwei (§ 61 Abs 3 Z 4). -/
+**Antwort:** Nein, seit dem 23. Dezember 2026 braucht es ein Viertel der Mitglieder, also zwei (§ 61 Abs 3 Z 4 Sbg. GdO 2019). -/
 theorem frage_sbg_ein_mitglied :
     SbgGO.Haushalt.einberufungsPflicht 1 8 ⟨2027, 1, 4⟩ = some false := by decide +kernel
 
-/-- **Frage:** Wäre es am 4. März 2026 anders gewesen?
-**Antwort:** Ja, damals genügte das Verlangen eines Mitglieds. -/
+/-- **Frage:** Musste ein Salzburger Überprüfungsausschuss mit acht Mitgliedern am 4. März 2026 einberufen werden, wenn nur ein
+Mitglied eine Sitzung verlangte?
+**Antwort:** Ja, damals genügte nach § 61 der Salzburger Gemeindeordnung das Verlangen eines Mitglieds. -/
 theorem frage_sbg_ein_mitglied_frueher :
     SbgGO.Haushalt.einberufungsPflicht 1 8 ⟨2026, 3, 4⟩ = some true := by decide +kernel
 
 /-- **Frage:** Eine Salzburger Gemeinde mit 1 000 000 Euro Einzahlungen aus der operativen Gebarung (abzüglich der
-Interessentenbeiträge) will Kassenkredite von zusammen 50 000 Euro. Braucht sie dafür eine Genehmigung nach § 69?
-**Antwort:** Nein, bis 5 % ist nach Z 3 keine nötig; weitergehende Genehmigungsvorbehalte bleiben unberührt. -/
+Interessentenbeiträge) will Kassenkredite von zusammen 50 000 Euro. Braucht sie dafür eine Genehmigung nach der Schwelle für Kassenkredite?
+**Antwort:** Nein, bis 5 % ist nach § 69 Abs 1 Z 3 der Salzburger Gemeindeordnung keine nötig; weitergehende
+Genehmigungsvorbehalte bleiben unberührt. -/
 theorem frage_sbg_kassenkredit :
-    SbgGO.Aufsicht.genehmigungNoetig (.kassenkredit 5000000 5000000 100000000) .nein ⟨2027, 1, 4⟩ = some .nein := by decide +kernel
+    SbgGO.Aufsicht.genehmigungZ3 5000000 5000000 100000000 = .nein := by decide +kernel
 
 /-- **Frage:** Eine Salzburger Gemeinde schließt ohne Genehmigung einen Baurechtsvertrag mit Generalmietvertrag. Wirkt er?
-**Antwort:** Nein, ohne beurkundete Genehmigung der Landesregierung hat er keine Rechtswirkung (§ 69 Abs 2). -/
+**Antwort:** Nein, ohne beurkundete Genehmigung der Landesregierung hat er keine Rechtswirkung (§ 69 Abs 2 Sbg. GdO 2019). -/
 theorem frage_sbg_baurecht_ohne_genehmigung :
     (SbgGO.Aufsicht.genehmigungNoetig .baurecht .nein ⟨2027, 1, 4⟩).map (fun n => SbgGO.Aufsicht.rechtswirksam n false) =
       some .nein := by decide +kernel
@@ -52,7 +54,7 @@ theorem frage_sbg_beschwerde_verfahren :
 
 /-- **Frage:** In einer Salzburger Gemeinde mit 1 200 Einwohnern sind nur noch sechs von dreizehn Gemeindevertretern übrig.
 Muss die Landesregierung die Gemeindevertretung auflösen?
-**Antwort:** Ja, unter der Hälfte von 13 ist aufzulösen (§ 72 Abs 1). -/
+**Antwort:** Ja, unter der Hälfte von 13 ist aufzulösen (§ 72 Abs 1 Sbg. GdO 2019). -/
 theorem frage_sbg_aufloesung : SbgGO.Aufsicht.aufloesung 6 1200 .nein = .muss := by decide +kernel
 
 /-- **Frage:** Eine Tiroler Gemeinde hat im Rechnungsabschluss 2025 Erträge von 3 Millionen Euro und will 2027
@@ -72,7 +74,7 @@ Kann die Aufsicht das trotzdem genehmigen?
 **Antwort:** Nein, dann ist die Genehmigung jedenfalls zu versagen (§ 123 Abs 2 TGO; VwGH Ro 2016/01/0012). -/
 theorem frage_tirol_darlehen_gefaehrdung : TirGO.Aufsicht.zuErteilen .nein .nein .ja = .nein := by decide
 
-/-- **Frage:** Liegt kein Versagungsgrund vor: Hat eine Tiroler Gemeinde Anspruch auf die Genehmigung?
+/-- **Frage:** Liegt kein Versagungsgrund vor: Ist das Geschäft einer Tiroler Gemeinde zu genehmigen?
 **Antwort:** Ja, dann ist sie zu erteilen (§ 123 Abs 3 TGO). -/
 theorem frage_tirol_ohne_grund : TirGO.Aufsicht.zuErteilen .nein .nein .nein = .ja := by decide
 

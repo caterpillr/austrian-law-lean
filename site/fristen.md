@@ -127,6 +127,13 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
   ([§ 4b](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277399/NOR40277399.html)). Die vier Monate für die Nachschulung gelten nicht, wenn sie bei einer Entziehung angeordnet wird: Dann gilt die Frist im
   Bescheid, und die Entziehung endet nicht vor der Nachschulung ([§ 24](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277349/NOR40277349.html)).
 
+* **Gemeindebudget in Salzburg und Tirol:** In Salzburg liegen der Entwurf des Voranschlags und der Rechnungsabschluss je eine Woche zur
+  Einsicht auf; in dieser Woche können Gemeindemitglieder schriftlich Anregungen zum Entwurf oder Einwendungen gegen den Abschluss
+  einbringen ([§ 57](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40032160/LSB40032160.html) und
+  [§ 60 Sbg. GdO](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40032161/LSB40032161.html)). In Tirol sind es je zwei Wochen:
+  Gemeindebewohner können schriftlich Einwendungen erheben ([§ 93](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40056181/LTI40056181.html), für den
+  Rechnungsabschluss [§ 108 Abs 5 TGO](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050188/LTI40050188.html)). Für die Städte mit eigenem Statut gilt das nicht.
+
 **Beispiel:** Eine Strafverfügung wird Ihnen am Donnerstag, 10. Dezember 2026, zugestellt. Die zwei Wochen enden rechnerisch am
 24. Dezember; der Einspruch ist noch bis Montag, 28. Dezember 2026, rechtzeitig, am 29. Dezember nicht mehr.
 

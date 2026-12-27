@@ -23,7 +23,8 @@ CC BY 4.0. Die Gemeindeordnung gilt nicht für die Stadt Salzburg (§ 1 Abs 1). 
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit dem 1. Jänner 2020 (§ 76 Abs 1); für einen früheren Stichtag antwortet das Modell mit `none`. Im Jahr
+Das Gesetz gilt seit dem 1. Jänner 2020 (§ 76 Abs 1); für einen früheren Stichtag antworten die Funktionen mit einem Datum `none`; Funktionen ohne Datum bilden nur den
+Wortlaut der heutigen Fassung ab. Im Jahr
 2020 gilt als letzter Rechnungsabschluss nach § 69 Abs 1 die Jahresrechnung 2019 (§ 76 Abs 3); welche Zahlen das sind, ist
 Eingabe. § 68 Abs 1 Z 5 lit d gilt seit dem 23. Dezember 2026 (LGBl. Nr. 132/2026, § 76 Abs 10). Ob er auch Beschwerden
 erfasst, die vorher eingebracht wurden, sagt keine Übergangsregel; das Modell nimmt den Tag der Behandlung (Lesart).
@@ -41,6 +42,9 @@ Treffer bei VwGH und LVwG, beide zu § 44. Die Entscheidungstexte wurden nicht d
   sinken kann: `offen`.
 * **§ 69 Abs 1 Z 3.** Ob die 5 % für den einzelnen Vertrag oder für alle Barvorlagen und Kredite zusammen gelten, sagt der
   Text nicht. Überschreitet schon der neue Vertrag, ist es ja; überschreitet erst die Summe, `offen`.
+* **§ 69 Abs 1 Z 3 neben Z 2.** Für Kontokorrent- und Kassenkredite wendet das Modell nur die Z 3 (und die Z 5) an, als
+  besondere Regel vor den ‚sonstigen Fremdfinanzierungsverträgen‘ und den endfälligen Kreditverhältnissen der Z 2. Dass die
+  Z 3 die Z 2 verdrängt, sagt der Text nicht.
 * **§ 69 Abs 3 Satz 2.** Kommt die Aufforderung später als vier Wochen nach dem Antrag, nennt der Satz keine Folge; das
   Modell lässt die Frist ab dem Einlangen des Antrags laufen.
 * **§ 69 Abs 3 Satz 3** (Versagung „nur dann“): fehlen alle vier Gründe, ist die Versagung unzulässig (vorbehaltlich
@@ -58,7 +62,7 @@ Treffer bei VwGH und LVwG, beide zu § 44. Die Entscheidungstexte wurden nicht d
 
 * §§ 65 und 66 (Zweck der Aufsicht, Behörde), § 67 Abs 1, 2 und Abs 3 Satz 1 bis 3 Z 1 (Auskunft, Vorlage des Berichts),
   § 70 Abs 4 (Sistierung, ein Ermessen).
-* § 68 Abs 1 Z 1 bis 3 (Schriftform, Stellungnahme, Information), Abs 2 Z 1 (Übermittlung).
+* § 68 Abs 1 Z 1 bis 3 (Schriftform, Stellungnahme, Information), Z 4 ‚ohne Verzug‘ (geprüft wird nur die Höchstfrist), Abs 2 Z 1 (Übermittlung).
 * § 69 Abs 2 Satz 2 (Vollzugsverbot), § 70 Abs 2 im Einzelnen (Anhörung), Abs 3 (Parteistellung und Kosten im
   Gerichtsverfahren), § 71 (Ersatzvornahme: ‚angemessene Frist‘), § 72 Abs 3 und 4 (Gemeindeverwalter, Beirat), §§ 73
   und 74.
@@ -95,8 +99,9 @@ example : massnahmenMitgeteilt ⟨2027, 1, 15⟩ ⟨2027, 4, 15⟩ = some .ja �
 
 /-! ## § 68: Aufsichtsbeschwerde -/
 
-/-- § 68 Abs 1 Z 4: Erledigung spätestens sechs Monate nach dem Einlangen. -/
-def erledigungRechtzeitig (einlangen erledigung : Datum) : Option Wertung :=
+/-- § 68 Abs 1 Z 4: die Höchstfrist, sechs Monate nach dem Einlangen. Daneben ist „ohne Verzug“ zu erledigen; das prüft die
+Funktion nicht. -/
+def erledigungBinnenSechsMonaten (einlangen erledigung : Datum) : Option Wertung :=
   seit beginn einlangen (binnenMonaten einlangen erledigung 6)
 
 /-- Die Tatsachen des § 68 Abs 1 Z 5. `mutwillig` ist eine Wertung, `verwaltungsverfahren` heißt: die Angelegenheit ist
@@ -136,8 +141,8 @@ example : nichtWeiterZuBehandeln ⟨false, false, .nein, true, true⟩ ⟨2026, 
     nichtWeiterZuBehandeln ⟨false, false, .offen, false, false⟩ ⟨2027, 1, 4⟩ = some .offen ∧
     nichtWeiterZuBehandeln ⟨false, true, .offen, false, false⟩ ⟨2027, 1, 4⟩ = some .ja ∧
     nichtWeiterZuBehandeln ⟨true, false, .nein, false, false⟩ ⟨2019, 1, 4⟩ = none ∧
-    erledigungRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 7, 12⟩ = some .ja ∧
-    erledigungRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 7, 13⟩ = some .nein ∧
+    erledigungBinnenSechsMonaten ⟨2027, 1, 12⟩ ⟨2027, 7, 12⟩ = some .ja ∧
+    erledigungBinnenSechsMonaten ⟨2027, 1, 12⟩ ⟨2027, 7, 13⟩ = some .nein ∧
     aeusserungRechtzeitig true ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .ja ∧
     aeusserungRechtzeitig true ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = some .nein ∧
     aeusserungRechtzeitig false ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = none := by decide +kernel
@@ -249,7 +254,8 @@ def rechtswirksam (noetig : Wertung) (beurkundet : Bool) : Wertung :=
   | .ja, false => .nein
   | _, _ => .offen
 
-/-- Ein genehmigungspflichtiges Geschäft ohne beurkundete Genehmigung hat keine Rechtswirkung. -/
+/-- Ein genehmigungspflichtiges Geschäft ohne beurkundete Genehmigung hat keine Rechtswirkung. Ausgewiesen: Der Satz entfaltet
+nur `rechtswirksam`. -/
 theorem ohne_genehmigung_keine_wirkung (g : Geschaeft) (z : Wertung) (t : Datum) (h : genehmigungNoetig g z t = some .ja) :
     (genehmigungNoetig g z t).map (fun n => rechtswirksam n false) = some .nein := by
   rw [h]; rfl

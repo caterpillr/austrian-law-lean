@@ -30,7 +30,8 @@ CC BY 4.0. Die Gemeindeordnung gilt nicht für die Stadt Salzburg (§ 1 Abs 1). 
 ## Geltungsbeginn
 
 Das Gesetz gilt seit dem 1. Jänner 2020 (§ 76 Abs 1, `LSB40032164`). Für die Jahresrechnung 2019 gilt die Gemeindeordnung
-1994 weiter (§ 76 Abs 3); für Finanzjahre vor 2020 antwortet das Modell mit `none`. § 60 Abs 6 gilt seit dem 4. April 2020
+1994 weiter (§ 76 Abs 3); für Finanzjahre vor 2020 antwortet das Modell mit `none`. Funktionen ohne Finanzjahr und ohne Datum bilden nur den Wortlaut
+der heutigen Fassung ab. § 60 Abs 6 gilt seit dem 4. April 2020
 (LGBl. Nr. 32/2020, § 76 Abs 5). In § 61 Abs 3 Z 3 steht die Einschränkung „sofern die Gemeindevertretung aus mehr als einer
 Fraktion besteht“ seit dem 9. Februar 2024 (LGBl. Nr. 19/2024); davor galt das Verbot immer (`LSB40023476`). Seit dem
 23. Dezember 2026 (LGBl. Nr. 132/2026, § 76 Abs 10) verlangt § 61 Abs 3 Z 4 ein Viertel der Mitglieder statt eines Mitglieds,
@@ -70,7 +71,8 @@ Entscheidungstexte wurden nicht durchsucht.
   Personenwechsel).
 * § 60 Abs 4 (Mängelbehebung), Abs 6 Satz 2 bis 5 (provisorischer Abschluss: Zeitpunkt ‚in aussagekräftiger Form‘).
 * § 61 Abs 1, Abs 3 Z 5, Abs 4, 5 und 7 (Prüfungsmaßstab, Niederschrift, Unterstützung durch das Amt), Abs 3 Z 4 Satz 1
-  (mindestens halbjährlich: ob je Kalenderhalbjahr oder in Abständen von sechs Monaten, sagt der Text nicht).
+  (mindestens halbjährlich: ob je Kalenderhalbjahr oder in Abständen von sechs Monaten, sagt der Text nicht), Abs 8 Satz 1,
+  2, 4 und 5 (Tagesordnung und Ergänzungsverlangen der Fraktionen).
 * §§ 62 bis 64 (Verordnung, Abgaben, Gemeindeeigentum).
 
 -/
@@ -99,7 +101,8 @@ def ausgeglichen (einzahlungen auszahlungen mittel : Int) (finanzjahr : Nat) : O
      else if auszahlungen < einzahlungen then .offen
      else if auszahlungen - einzahlungen ≤ mittel then .ja else .nein)
 
-/-- Ein negativer Saldo bis zur Höhe der verfügbaren Mittel ist ausgeglichen. -/
+/-- Ein negativer Saldo bis zur Höhe der verfügbaren Mittel ist ausgeglichen. Ausgewiesen: Der Satz entfaltet nur
+`ausgeglichen`. -/
 theorem defizit_gedeckt_ausgeglichen (e a m : Int) (j : Nat) (hj : 2020 ≤ j) (hd : e < a) (hm : a - e ≤ m) :
     ausgeglichen e a m j = some .ja := by
   unfold ausgeglichen

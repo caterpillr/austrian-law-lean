@@ -49,8 +49,8 @@ Modell der Tag des Beschlusses (Lesart: eine Übergangsregel wurde nicht gefunde
 
 * **Gefährdung des Haushaltsgleichgewichtes versagt jedenfalls (`TirGO.Aufsicht.gefaehrdung_versagt`).** Dann hilft keine
   Abwägung.
-* **Ohne Versagungsgrund ist zu genehmigen (`TirGO.Aufsicht.ohne_grund_zu_erteilen`).** Tirol gibt der Gemeinde dann einen
-  Anspruch auf die Genehmigung.
+* **Ohne Versagungsgrund ist zu genehmigen (`TirGO.Aufsicht.ohne_grund_zu_erteilen`).** Das sagt § 123 Abs 3. § 116 Abs 2 verneint einen
+  Rechtsanspruch auf die Ausübung des Aufsichtsrechts; das Verhältnis der beiden Sätze beurteilt das Modell nicht.
 
 ## Nicht modelliert
 
@@ -170,7 +170,7 @@ def zuErteilen (rechtsverletzung belastungUnverhaeltnismaessig gleichgewichtOder
 theorem gefaehrdung_versagt (r b : Wertung) : zuErteilen r b .ja = .nein := by
   cases r <;> cases b <;> rfl
 
-/-- Liegt kein Grund vor, ist zu erteilen. -/
+/-- Liegt kein Grund vor, ist zu erteilen. Ausgewiesen: Der Satz entfaltet nur `zuErteilen`. -/
 theorem ohne_grund_zu_erteilen : zuErteilen .nein .nein .nein = .ja := by decide
 
 /-- § 123 Abs 4: Wirksamkeit eines genehmigungspflichtigen Geschäfts. Ohne Genehmigungspflicht regelt Abs 4 nichts. -/
