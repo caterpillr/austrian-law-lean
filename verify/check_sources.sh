@@ -214,6 +214,7 @@ selbsttest test_laendervertraege.py
 # 10. Seiten „Gesetze“ (offline, Konzept abdeckung-grosse-gesetze.md): site/gesetze/*.json (Gliederung und Überschriften aus dem RIS,
 #    tools/gesetze_gliederung.py) und die erzeugten Seiten gegen stand.json: Zahlen, jede Norm auf einer Seite, Seitengröße.
 #    Dazu die Gruppen kleiner Gesetze (tools/gesetzesgruppen.py): Regel, höchstens eine Gruppe je Eintrag, Zahlen, Orte der Karte.
+selbsttest test_argv_anlage.py
 selbsttest test_gesetze.py
 selbsttest test_gesetzesgruppen.py
 # Zahlen der Seite Pflichtexemplare gegen die Tabelle im Modul.

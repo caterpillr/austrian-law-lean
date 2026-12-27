@@ -117,7 +117,8 @@ Wahl des Grundes an. Unbestimmte Begriffe sind Wertungen.
 
 ## Nicht modelliert
 
-* Die ARG-Verordnung (BGBl. Nr. 149/1984) mit ihrem Ausnahmenkatalog: eigenes Paket; hier ist sie nur ein Grund, dessen Deckung der Aufrufer angibt.
+* Die ARG-Verordnung (BGBl. Nr. 149/1984) mit ihrem Ausnahmenkatalog rechnen die Module `ARGV`; hier ist sie ein Grund
+  (`Grund.zugelassen`), dessen Deckung der Aufrufer angibt.
 * @nicht-modelliert p11/abs3: Bereitschaftsdienst und Rufbereitschaft zur Sicherstellung der Arbeiten nach Abs 1 ‚können‘ eingerichtet werden;
   die Bestimmung setzt keine weitere Bedingung.
 * @nicht-modelliert p12/abs2/satz1: Inhaltsgebot an den Verordnungsgeber (‚soweit zweckmäßig‘); es entscheidet über keinen Einzelfall.

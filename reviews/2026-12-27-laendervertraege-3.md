@@ -54,3 +54,7 @@ Neue Seite `sozialvertraege.html` („Pension und Krankenversicherung mit andere
 * Verhältnis des Abkommens mit dem Vereinigten Königreich zum Protokoll nach dem Brexit.
 * Mehrseitig ist eine Auswahl; maßgeblich war nur, dass das RIS die Übereinkommen am 27. 12. 2026 führt.
 * Kein Vollbau, kein Gate, keine Linkprüfung der gebauten Webseite, keine Sichtprüfung am Handy.
+
+## Gate
+
+Volles Gate am 27. Dezember 2026 auf `783ca432f`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
