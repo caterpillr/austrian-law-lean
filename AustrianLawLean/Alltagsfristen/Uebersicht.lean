@@ -601,7 +601,7 @@ theorem frei_passt_privatrecht :
 /-- Die neuen Zeilen der Gerichte, des Wohnens und des Arbeitens am letzten Tag und am Tag danach. Besitzstörung: Kenntnis am 5. November 2026,
     dreißig Tage enden am Samstag, 5. Dezember, also am Montag, 7. Dezember. Strafurteil: verkündet am Mittwoch, 23. Dezember, drei Tage enden
     am Samstag, 26. Dezember, also am Montag, 28. Dezember. Wohnungszusage am 28. November, eine Woche endet am Samstag, 5. Dezember, also am
-    Montag, 7. Dezember. Kündigungsentschädigung: Anspruch am 11. Jänner 2027 (ohne Kalender). Außerstreit: Zustellung am 10. Dezember,
+    Montag, 7. Dezember. Kündigungsentschädigung: Anspruch am 11. Jänner 2027, der letzte Tag ist der Sonntag, 11. Juli, also Montag, 12. Juli. Außerstreit: Zustellung am 10. Dezember,
     vierzehn Tage enden am 24. Dezember, der 24. bleibt. -/
 theorem grenze_neue_zeilen :
     ZPO.Besitzstoerung454.klageFristgerecht Grundlagen.Fristende.Regel.zivilrecht argKalender (tagNr 2026 11 5) (tagNr 2026 12 7) = .ja ∧
@@ -612,8 +612,8 @@ theorem grenze_neue_zeilen :
       (tagNr 2026 12 29) = some false ∧
     KSchG.Immobiliengeschaefte.kannErklaeren ⟨⟨2026, 11, 28⟩, ⟨2026, 11, 28⟩, some ⟨2026, 11, 28⟩⟩ ⟨2026, 12, 7⟩ = .ja ∧
     KSchG.Immobiliengeschaefte.kannErklaeren ⟨⟨2026, 11, 28⟩, ⟨2026, 11, 28⟩, some ⟨2026, 11, 28⟩⟩ ⟨2026, 12, 8⟩ = .nein ∧
-    ABGB.DienstvertragAufloesung.rechtzeitig1162d (ABGB.DienstvertragAufloesung.fristendeA ⟨2027, 1, 11⟩) ⟨2027, 7, 11⟩ = true ∧
-    ABGB.DienstvertragAufloesung.rechtzeitig1162d (ABGB.DienstvertragAufloesung.fristendeA ⟨2027, 1, 11⟩) ⟨2027, 7, 12⟩ = false ∧
+    ABGB.DienstvertragAufloesung.rechtzeitig1162d ⟨2027, 1, 11⟩ ⟨2027, 7, 12⟩ = some .ja ∧
+    ABGB.DienstvertragAufloesung.rechtzeitig1162d ⟨2027, 1, 11⟩ ⟨2027, 7, 13⟩ = some .nein ∧
     AussStrG.Rekurs.rekursfristEnde46 Grundlagen.Fristende.kalender2026 (tagNr 2026 12 10) = tagNr 2026 12 24 := by decide +kernel
 
 /-- Bürgerliches Recht an einem freien Endtag (Art 5 EuFrÜb): Die Frist endet rechnerisch am Samstag, 5. Dezember 2026, also am Montag, 7.

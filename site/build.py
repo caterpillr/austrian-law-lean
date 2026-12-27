@@ -266,6 +266,7 @@ DIAGRAMM_SEITEN = [
     ("site/wasserrechtsbehoerde-diagramm.md", "diagramme/wasserrechtsbehoerde.html"),
     ("site/ohne-bewilligung-am-wasser-diagramm.md", "diagramme/ohne-bewilligung-am-wasser.html"),
     ("site/oelunfall-diagramm.md", "diagramme/oelunfall.html"),
+    ("site/fristlos-diagramm.md", "diagramme/fristlos.html"),
     ("site/polizeikontrolle-diagramm.md", "diagramme/polizeikontrolle.html"),
     ("site/krank-im-urlaub-diagramm.md", "diagramme/krank-im-urlaub.html"),
 ]
@@ -1828,6 +1829,7 @@ def sortier_schluessel(titel: str) -> tuple:
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "UrlaubImAlltag": 2,  # AustrianLawLean/Fragen/UrlaubImAlltag.lean (UrlG, EFZG)
+    "AngestellteProvisionUndZeugnis": 2,  # AustrianLawLean/Fragen/AngestellteProvisionUndZeugnis.lean (AngG)
     "WasserrechtsverfahrenUndEntschaedigung": 4,  # AustrianLawLean/Fragen/WasserrechtsverfahrenUndEntschaedigung.lean (§§ 102 bis 117 WRG)
     "GewaesserReinhalten": 4,  # AustrianLawLean/Fragen/GewaesserReinhalten.lean (§§ 30 bis 33 WRG)
     "IllegalGebautWasserbuchUndStrafe": 4,  # AustrianLawLean/Fragen/IllegalGebautWasserbuchUndStrafe.lean (§§ 124 bis 138 WRG)

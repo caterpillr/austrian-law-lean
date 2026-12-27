@@ -15,6 +15,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/AngG/Austritt26.lean",
         "AustrianLawLean/Faelle/KrankenstandKuendigung.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
@@ -62,6 +63,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/AngG/Austritt26.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
       ]
     },
@@ -76,6 +78,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/AngG/Austritt26.lean",
         "AustrianLawLean/AngG/Entlassung.lean",
         "AustrianLawLean/Faelle/KritikAmDienstgeber.lean",
         "AustrianLawLean/Fragen/Meinung.lean",
@@ -93,6 +96,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/AngG/Austritt26.lean",
         "AustrianLawLean/AngG/Entgeltfortzahlung.lean",
         "AustrianLawLean/EFZG/Krankenstand.lean",
         "AustrianLawLean/Faelle/Krankengeldbezug.lean",
@@ -109,6 +113,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/AngG/Austritt26.lean",
         "AustrianLawLean/AngG/Entgeltfortzahlung.lean",
         "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
       ]
@@ -123,6 +128,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/AngG/Abfertigung23a.lean",
         "AustrianLawLean/AngG/AbfertigungAlt.lean",
         "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
       ]
@@ -137,6 +143,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/AngG/Abfertigung23a.lean",
         "AustrianLawLean/AngG/AbfertigungAlt.lean"
       ],
       "notiz": "nur Abs 1 Z 1 lit a und Abs 3 Satz 1 zitiert"
@@ -184,6 +191,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/AngG/Aufloesung19.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
       ]
     },
@@ -200,6 +208,487 @@
         "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
       ],
       "notiz": "Mäßigungsrecht, nur genannt"
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "21",
+      "dokumentnummer": "NOR12092390",
+      "hash": "sha256:3368b96c2fb47dc276865ab522231e0d07783699eaacb524871ba1f1181b38ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Aufloesung19.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "24",
+      "dokumentnummer": "NOR12092393",
+      "hash": "sha256:328307b46687673f5f3c1479200239070e76e3286d387ef2bf60a2abb6c5120c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Aufloesung19.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "28",
+      "dokumentnummer": "NOR12092397",
+      "hash": "sha256:7651edd460b1761d9b6f4eaa49763400275bdbddb15d61b2fbb36e2a48d122d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Aufloesung19.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "29",
+      "dokumentnummer": "NOR12092398",
+      "hash": "sha256:5551d86c0d17cf975186ec645e6a665d324e4a096f5b3faa7037290d36b9aff2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Aufloesung19.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "30",
+      "dokumentnummer": "NOR40119877",
+      "hash": "sha256:4288952c4f42d0e9c666660a81e6bf2e59643d154efd063aa7ca1189b1f153ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Aufloesung19.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "31",
+      "dokumentnummer": "NOR40119878",
+      "hash": "sha256:410dbc52c197bc3f795913c94e7d80fe16a562ce86b3e1dc11250322b2c7c31e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Aufloesung19.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "32",
+      "dokumentnummer": "NOR12092401",
+      "hash": "sha256:3319eb5078fde0e122417c3e21d640cadfdfccb395d624e70b3d19af0bdba428",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Aufloesung19.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "34",
+      "dokumentnummer": "NOR12092403",
+      "hash": "sha256:3b3ef8d8aaee71c45db4a1b4b32f7c6364cc0710ef0e119fd832eaad80068e4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Aufloesung19.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR12092412",
+      "hash": "sha256:f31e13c13879c5febe1cd13a0d15a40997e799b5e81c9f5dca0b0c9bbd450419",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Geltung1.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR12092370",
+      "hash": "sha256:5f3cfa539def8a1404784a666c55e9bce64d54a28bcb583593ddba92305ce01f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Geltung1.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR12111760",
+      "hash": "sha256:b9b2d901454cde4cdc5d25f9d0dac3aa1f298b51caf41c6517d5c5b64e27a84e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Geltung1.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "3",
+      "dokumentnummer": "NOR12092372",
+      "hash": "sha256:dd71923ba22fea1eeb1bf0baab7f635834332195003242016de1f2a2885df6c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Geltung1.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "4",
+      "dokumentnummer": "NOR12092373",
+      "hash": "sha256:b82378524108ce26f888a1c6c8963acb2f7e014189d9064efcb6595c89655f5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Geltung1.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "5",
+      "dokumentnummer": "NOR40047756",
+      "hash": "sha256:718db9d1139c4783da4b66d0af697bd18af1cce75a2520771c323fe755a42446",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Geltung1.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "41",
+      "dokumentnummer": "NOR12092410",
+      "hash": "sha256:be4b0ea6c0754cef2134f236b66bc311cb7f45ca2efdfb9a1f81f1ad05805c12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Geltung1.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "42",
+      "dokumentnummer": "NOR40047757",
+      "hash": "sha256:c624bd3c8685ffca4eee36eddb8ab3a8829563f4f0dbd1d9f627f06f9f13d187",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Geltung1.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12092413",
+      "hash": "sha256:8a635cff1e5468c08e1359cffff2f1e0dda5a91499d0f9e987050f3e8865f673",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Geltung1.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art.",
+      "nummer": "3",
+      "dokumentnummer": "NOR12092414",
+      "hash": "sha256:7b98905282e86002125f3f3b9521381f52c7e07c6e1a469e09d0a49cdd063add",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Geltung1.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "NOR12092415",
+      "hash": "sha256:8db98fc538abea995a2022be087d2e4c67bf5f05eb3df2548b1ea6c7fa3af46b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Geltung1.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art.",
+      "nummer": "5",
+      "dokumentnummer": "NOR12092416",
+      "hash": "sha256:eaefee890bbc09d36f34678cc3b3475229c91d1eacb95de158613d0660dc8a7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Geltung1.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art.",
+      "nummer": "7",
+      "dokumentnummer": "NOR12092418",
+      "hash": "sha256:59f081446e5dd8e5f2d42452e3dc29b9840974b177f0a2fa0ff7ed81387df438",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Geltung1.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art.",
+      "nummer": "10",
+      "dokumentnummer": "NOR40260831",
+      "hash": "sha256:1457554c5f1de4c7a3c8a6219f2234ee655be064f753735314139854e4d9e717",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Geltung1.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art.",
+      "nummer": "11",
+      "dokumentnummer": "NOR40009492",
+      "hash": "sha256:e3041c2aa400f0b5ba432e8a06b6d6897fc891e7a978c6831327ecdc6b1ac067",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Geltung1.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "6",
+      "dokumentnummer": "NOR12092375",
+      "hash": "sha256:c99cd6855aa2ce1ff718a38d9f61ad5f13ac237c763c9cc4289598702decca4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Pflichten6.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "13",
+      "dokumentnummer": "NOR12092382",
+      "hash": "sha256:18f77a96834c50e05860bd6b2b99d11d3d0036656afde98ec40adc71ee2fcc05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Pflichten6.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "17",
+      "dokumentnummer": "NOR12092386",
+      "hash": "sha256:6d50638718fcad3573a554102ede501c9a54390d86d4ed0a8299a4f873d41805",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Pflichten6.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "18",
+      "dokumentnummer": "NOR12092387",
+      "hash": "sha256:e03544c9d6fe2eb5d7782d11c3494aec1224a54238fb723136ff7261a1b944a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Pflichten6.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "10",
+      "dokumentnummer": "NOR12092379",
+      "hash": "sha256:94fcb4e28791c7709f249cbd13649c2fd098d52576194e70b6b1418b6e180940",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Provision10.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "11",
+      "dokumentnummer": "NOR12092380",
+      "hash": "sha256:181abe28c1819889a82097f520efa6c939f507ffa9e9d4534d1a514342c35244",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Provision10.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "12",
+      "dokumentnummer": "NOR12092381",
+      "hash": "sha256:a3c6a44d81f9715559a6cd6c6138d74bc3bdd40f311b833f48eef96c142fcd63",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Provision10.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "14",
+      "dokumentnummer": "NOR12092383",
+      "hash": "sha256:07d19c6b329d9d8f813a752468c19715d984196dc8c8bf539d2c56806e3b9c37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Provision10.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "15",
+      "dokumentnummer": "NOR12092384",
+      "hash": "sha256:d7f7410bf17098bbe3f670102daa450ac5c0e4354a76f29ef3e9f8f95ee8e696",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Provision10.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "39",
+      "dokumentnummer": "NOR12092408",
+      "hash": "sha256:52285442392e0ba0db7ae9705cfa51f3cb8066e63d24645e67e78558d7c69e38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Zeugnis39.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "7",
+      "dokumentnummer": "NOR40260830",
+      "hash": "sha256:64879c982308952906fba7ec3c40a3aa9bc2453219b2739ebb2fc389c3aa1a79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Pflichten6.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "9a",
+      "dokumentnummer": "NOR40255839",
+      "hash": "sha256:1ac21e04d6235ec6fb227eab1710e4a702215b13989fc4ab2c43d2afb4b02991",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Pflichten6.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "16",
+      "dokumentnummer": "NOR40210628",
+      "hash": "sha256:e03261b495cfedcc0d62461108e71e010026d2e80e7af63c0da2dd258c70b51c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Provision10.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "40",
+      "dokumentnummer": "NOR12092409",
+      "hash": "sha256:5c4c802a43a0cc1396cc0b8757f81dcdfbb741d54d7ac96463d0118f4c975d5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AngG/Zeugnis39.lean"
+      ]
     }
   ],
   "judikatur": [
