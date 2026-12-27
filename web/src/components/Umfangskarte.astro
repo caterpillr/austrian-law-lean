@@ -12,7 +12,7 @@ const legende = stufen.map((s) => `<span class="lg" style="background:${farbe(s)
 ---
 <div id="umfang-karte" class="umfang" data-daten={ziel(daten)}>
 <style is:inline>
-.umfang{--zelle:light-dark(#e4e6ea,#2b3038);--rand:light-dark(#fff,#14171c);--text:light-dark(#1c1f24,#e8eaee);--sub:light-dark(#555b66,#a4abb8);--kreis:light-dark(#2a2f38,#d6dae2);margin:1rem 0}
+.umfang{--zelle:light-dark(#e4e6ea,#2b3038);--liste:light-dark(#b7cdee,#38557d);--rand:light-dark(#fff,#14171c);--text:light-dark(#1c1f24,#e8eaee);--sub:light-dark(#555b66,#a4abb8);--kreis:light-dark(#2a2f38,#d6dae2);margin:1rem 0}
 .umfang .leiste{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.5rem}
 .umfang button,.umfang input{font:inherit;padding:.25rem .6rem}
 .umfang svg{width:100%;height:auto;display:block;border:1px solid var(--zelle)}
@@ -29,7 +29,8 @@ const legende = stufen.map((s) => `<span class="lg" style="background:${farbe(s)
 <svg id="uk-svg" viewBox="0 0 1200 720"></svg>
 <p class="uk-legende" style="margin:.4rem 0;font-size:.9rem"><b>Erfasster Anteil:</b>
 <Fragment set:html={legende} />.
-<b>Gestrichelter Rand</b> = gehört zu einer <a href={ziel('gesetze/gruppen.html')}>Gruppe kleiner Vorschriften</a>.</p>
+<b>Gestrichelter Rand</b> = gehört zu einer <a href={ziel('gesetze/gruppen.html')}>Gruppe kleiner Vorschriften</a>.
+<span class="lg" style="background:var(--liste);color:var(--text)">Blau</span> = wird nicht nachgebaut und zählt nicht mit (<a href={ziel('vertraege.html')}>Verträge mit anderen Ländern</a>, Lehrpläne).</p>
 <div id="uk-info" class="info">Ein Klick auf ein Land vergrößert es, ein Klick auf einen Kasten zeigt das Gesetz.</div>
 <div class="tip" id="uk-tip"></div>
 </div>
