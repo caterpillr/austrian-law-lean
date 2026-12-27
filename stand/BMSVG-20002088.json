@@ -111,10 +111,11 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/BMSVG/Abfertigung.lean",
+        "AustrianLawLean/BMSVG/AlteAbfertigung46.lean",
         "AustrianLawLean/BMSVG/DiagrammAbfertigung.lean",
         "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
       ],
-      "notiz": "nur Abs 1 Satz 1 zitiert"
+      "notiz": "Abs 1 bis 4 in BMSVG.AlteAbfertigung46; Abs 1 Satz 2 (Verordnung) nicht modelliert"
     },
     {
       "kurz": "BMSVG",

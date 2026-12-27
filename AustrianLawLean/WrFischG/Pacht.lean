@@ -90,7 +90,8 @@ diesen Bestimmungen gefunden.
 * @nicht-modelliert 20000446/p21/abs1: Verteilung des Pachtzinses nach Ausdehnung oder Billigkeit.
 * @nicht-modelliert 20000446/p21/abs2: Übereinkommen der Berechtigten.
 * @nicht-modelliert 20000446/p21/abs3: Aufforderung des Magistrats mit vierwöchiger Vorlagefrist und behördliche Bemessung.
-* §§ 10 bis 12, 14 bis 16 (Revierbildung, Verpachtung der Pachtreviere, Zwangsmaßnahmen), § 22 (entfallen), §§ 23 bis 25.
+* § 14 (Bildung der Pachtreviere), § 22 (entfallen). §§ 10 bis 12 und 16 stehen in `WrFischG.Revierbildung`, §§ 15 und 23 bis 25 in
+  `WrFischG.Bewirtschafter`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
