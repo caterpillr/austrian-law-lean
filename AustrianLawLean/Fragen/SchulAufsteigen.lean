@@ -68,11 +68,11 @@ theorem frage_freiwillig_wiederholen :
     ({ Wiederholen.beispielFreiwillig with semestrierteOberstufe := true, schonFreiwilligWiederholt := true, letzteStufe := true }).bewilligen = .ja := by
   decide
 
-/-- **Frage:** Ihr Sohn hat die erste Klasse HTL mit vier Fünfern abgeschlossen. Darf er sie in Österreich wiederholen? **Antwort:** Nein, sein Schulbesuch dort ist zu Ende. Auch eine andere Schule derselben Fachrichtung darf ihn nicht aufnehmen. Eine Schule mit anderer Fachrichtung, etwa eine Handelsakademie, darf es. Mit drei Fünfern dürfte er die Klasse einmal wiederholen. Ist er noch schulpflichtig, läuft die Schulpflicht weiter, und er muss in eine andere Schule. -/
+/-- **Frage:** Ihr Sohn hat die erste Klasse HTL mit vier Fünfern abgeschlossen. Darf er sie in Österreich wiederholen? **Antwort:** Nur, wenn an seiner Schule alle Bewerber für die erste Klasse einen Platz bekommen (§ 82a SchUG). Fragen Sie deshalb in der Schule nach. Sonst ist sein Schulbesuch dort zu Ende, und keine andere Schule derselben Fachrichtung darf ihn aufnehmen, eine mit anderer Fachrichtung, etwa eine Handelsakademie, schon. Mit drei Fünfern dürfte er die Klasse einmal wiederholen. Ist er noch schulpflichtig, läuft die Schulpflicht weiter. -/
 theorem frage_vier_fuenfer_htl :
-    Schuldauer.endetNachErsterStufe true true 4 = true ∧ Schuldauer.aufnahmeAnderswo ⟨2027, 7, 5⟩ .vierFuenferInDerErsten (.berufsbildend true) = false ∧
+    Schuldauer.endetNachErsterStufe true true 4 .ja = .nein ∧ Schuldauer.endetNachErsterStufe true true 4 .nein = .ja ∧ Schuldauer.aufnahmeAnderswo ⟨2027, 7, 5⟩ .vierFuenferInDerErsten (.berufsbildend true) = false ∧
     Schuldauer.aufnahmeAnderswo ⟨2027, 7, 5⟩ .vierFuenferInDerErsten (.berufsbildend false) = true ∧
-    Schuldauer.endetNachErsterStufe true true 3 = false ∧ Schuldauer.ersteStufeNochmals true 1 = true ∧ Schuldauer.ersteStufeNochmals true 2 = false := by
+    Schuldauer.endetNachErsterStufe true true 3 .nein = .nein ∧ Schuldauer.ersteStufeNochmals true 1 = true ∧ Schuldauer.ersteStufeNochmals true 2 = false := by
   decide
 
 /-- **Frage:** Ihre Tochter ist seit sechs Jahren in der HTL und hat die vierte Klasse nicht geschafft. Darf sie die Klasse in Österreich wiederholen? **Antwort:** Nein, außer der Schulleiter bewilligt ihr ein weiteres Jahr. Für die fünf Klassen hat sie höchstens sieben Jahre, und mit der Wiederholung wären es acht. Das weitere Jahr gibt es auf Ansuchen, wenn der Grund Krankheit, eine freiwillige Wiederholung oder etwas Gleichwertiges ist. -/
