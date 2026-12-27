@@ -2004,6 +2004,7 @@ import AustrianLawLean.Fragen.BestattungNoeRest
 import AustrianLawLean.Fragen.BestattungOoeBgldRest
 import AustrianLawLean.Fragen.BestattungRest
 import AustrianLawLean.Fragen.BestattungUebersicht
+import AustrianLawLean.Fragen.BestattungVbgRest
 import AustrianLawLean.Fragen.BetraegeDesJahres
 import AustrianLawLean.Fragen.Betriebsrat
 import AustrianLawLean.Fragen.BetriebsratInDerPraxis
@@ -5669,9 +5670,12 @@ import AustrianLawLean.VbgBergfG.Schulen
 import AustrianLawLean.VbgBergfG.Strafen
 import AustrianLawLean.VbgBergfG.Verband
 import AustrianLawLean.VbgBergfG.Wanderfuehrer
+import AustrianLawLean.VbgBestG.Anlagen
 import AustrianLawLean.VbgBestG.Bestimmung
 import AustrianLawLean.VbgBestG.Fristen
+import AustrianLawLean.VbgBestG.Gebuehren
 import AustrianLawLean.VbgBestG.Grab
+import AustrianLawLean.VbgBestG.Leiche
 import AustrianLawLean.VbgBestG.Strafen
 import AustrianLawLean.VbgBZG.Bienenstand
 import AustrianLawLean.VbgBZG.Strafen
