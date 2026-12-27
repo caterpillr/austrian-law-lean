@@ -50,7 +50,7 @@ mit Datum `none`. Die Funktionen zu §§ 24, 33 und 34 haben kein Datum und besc
 * § 3 Abs 1, 4 bis 8 (Begriff, Verhandlung, Bescheid, Behebung von Behinderungen, Ersitzungsverbot).
 * § 24 Abs 1 bis 3 und 5 (Voraussetzungen der Verordnung, Anhörung, Beseitigung) und die Ausnahmen innerhalb der Frist von Abs 4 außer der
   Zulassungspflicht.
-* § 34 Abs 6 Satz 1 und Abs 7, die Höhe jeder Entschädigung (§ 30), § 35 Abs 2 und 3, § 36 (Betriebe) außer der Frist.
+* § 34 Abs 6 Satz 1 und Abs 7, die Höhe jeder Entschädigung (§ 30), § 35 Abs 2 außer den Änderungskosten (siehe `BgldStrG.Benuetzung`) und Abs 3, § 36 (Betriebe) außer der Frist.
 * Die Vorrangregel des § 41 gegenüber Gerichten und Straßenpolizei ist Eingabe; Verschulden, Verjährung (§ 31 VStG) und Strafbemessung.
 -/
 

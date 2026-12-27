@@ -1,0 +1,92 @@
+import AustrianLawLean.BgldStrG.Baulast
+import AustrianLawLean.BgldStrG.Benuetzung
+import AustrianLawLean.BgldStrG.Gueterweg
+import AustrianLawLean.NOeStrG.Kosten
+import AustrianLawLean.NOeStrG.Sondernutzung
+import AustrianLawLean.SbgStrG.Benuetzung
+import AustrianLawLean.SbgStrG.Genossenschaft
+import AustrianLawLean.StmkStrG.Beitraege
+import AustrianLawLean.StmkStrG.Kosten
+
+/-!
+# Fragen: Straßen in Burgenland, Niederösterreich, Salzburg und der Steiermark (Benützung und Kosten)
+
+Beispielfragen an die Module zu den vier Straßengesetzen der Länder. Die Antworten gelten im Modell und für die angegebenen Tage (Stand der
+Texte: 27. Dezember 2026). Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.StrassengesetzeRest
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- **Frage:** Im Burgenland wird am 14. Juni 2026 gewählt. Dürfen Sie ohne Zustimmung der Straßenverwaltung am 1. Mai 2026 einen Ständer mit Wahlwerbung auf dem Gehsteig aufstellen?
+**Antwort:** Ja, das Straßengesetz verlangt dafür keine Zustimmung, von zehn Wochen vor bis zwei Wochen nach dem Wahltag. Die Straßenverkehrsordnung und das Kraftfahrrecht gelten trotzdem. -/
+theorem frage_bgld_wahlplakat :
+    BgldStrG.Benuetzung.zustimmungsbedarf true .politischeWerbung (some ⟨2026, 6, 14⟩) ⟨2026, 5, 1⟩ = some .ausgenommen := by
+  decide +kernel
+
+/-- **Frage:** Sie bilden im Burgenland eine Interessentengemeinschaft für einen Güterweg und haben sie am 2. März 2026 der Gemeinde angezeigt. Die Gemeinde schweigt. Gilt die Gemeinschaft am 15. April 2026 als genehmigt?
+**Antwort:** Ja, die Bildung gilt als genehmigt, wenn die Gemeinde nicht binnen vier Wochen ab Einlangen untersagt. -/
+theorem frage_bgld_gueterweg :
+    BgldStrG.Gueterweg.genehmigt Grundlagen.Fristende.Regel.zivilrecht Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 4, 15⟩ none
+      = some .ja := by
+  decide +kernel
+
+/-- **Frage:** Sie sind eine Gemeinde im Burgenland. Müssen Sie den Oberbau eines 2026 neu gebauten Gehsteigs an einer Landesstraße im Ortsgebiet bezahlen?
+**Antwort:** Ja. Den Unterbau zahlt das Land, den Oberbau ab der ungebundenen Tragschicht die Gemeinde. -/
+theorem frage_bgld_gehsteig :
+    BgldStrG.Baulast.ortsgebietBaukosten ⟨2026, 3, 1⟩ (.oberbauNebenanlage ⟨2026, 2, 1⟩) = some .gemeinde ∧
+      BgldStrG.Baulast.ortsgebietBaukosten ⟨2026, 3, 1⟩ .unterbauNebenanlage = some .land := by
+  decide
+
+/-- **Frage:** Sie stellen in Niederösterreich die Ausfahrt Ihres Hauses im Einvernehmen mit der Straßenverwaltung her, diese verzichtet aber nicht auf eine Vereinbarung. Geht es trotzdem ohne schriftliche Vereinbarung?
+**Antwort:** Nein. Die Ausnahme braucht beides: die Herstellung im Einvernehmen und den Verzicht der Straßenverwaltung. -/
+theorem frage_noe_ausfahrt :
+    NOeStrG.Sondernutzung.vereinbarungsbedarf ⟨.ja, true, true, false⟩ = .vereinbarungNoetig := by
+  decide
+
+/-- **Frage:** Ihr Betrieb in Niederösterreich fährt eine Zeit lang mit schweren Lastwagen über eine bestehende Straße, die Erhaltungskosten steigen aber nicht erheblich. Müssen Sie Mehrkosten zahlen?
+**Antwort:** Nein, bei einer bestehenden Straße müssen die Erhaltungskosten erheblich steigen. -/
+theorem frage_noe_lastwagen :
+    NOeStrG.Kosten.unternehmenTraegtMehrkosten .ja (.bestehend .ja .nein) = .nein := by
+  decide
+
+/-- **Frage:** Sie sind eine Gemeinde in der Steiermark und wollen von einem Linienbusunternehmen einen Beitrag zur Erhaltung Ihrer Gemeindestraße verlangen. Geht das?
+**Antwort:** Nein. Unternehmen mit linienmäßigem Autobusverkehr sind von der Beitragsleistung ausgenommen. Für schuldhaft verursachte Schäden haben sie trotzdem Ersatz zu leisten. -/
+theorem frage_stmk_bus :
+    StmkStrG.Beitraege.heranziehung { StmkStrG.Beitraege.beispiel with wer := .linienbus } = .nicht := by
+  decide
+
+/-- **Frage:** Sie sind eine Gemeinde in der Steiermark und haben von einem Unternehmen eine Sicherheit für den Beitrag verlangt. Die Frist ist verstrichen, aber Sie haben nichts angedroht. Dürfen Sie jetzt den Fahrzeugverkehr untersagen?
+**Antwort:** Nein, erst nach vorheriger Androhung. -/
+theorem frage_stmk_verbot :
+    StmkStrG.Beitraege.verkehrsverbotZulaessig .ja false = .nein := by
+  decide
+
+/-- **Frage:** In der Steiermark ist ein Kostenbeitrag der Gemeinde für eine Ortsdurchfahrt am 2. März 2026 ermittelt worden. Sie bringen Ihre Einwendungen am 31. März 2026 ein, gerechnet ab dem 2. März. Ist das rechtzeitig?
+**Antwort:** Nein, die vier Wochen enden am 30. März 2026. Ab wann die Frist läuft, sagt das Gesetz nicht; hier ist es der 2. März. -/
+theorem frage_stmk_einwendung :
+    StmkStrG.Kosten.einwendungRechtzeitig Grundlagen.Fristende.Regel.zivilrecht Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩
+      = some .nein := by
+  decide +kernel
+
+/-- **Frage:** Ihre Zufahrt in Salzburg wird seit 25 Jahren von allen benützt, weil es dringend nötig ist. Dürfen Sie sie 2026 einfach für den öffentlichen Verkehr absperren?
+**Antwort:** Nein. Nach zwanzig Jahren allgemeiner Benützung wegen eines dringenden Verkehrsbedürfnisses darf nicht ausgeschlossen werden, außer bei Bringungsanlagen. -/
+theorem frage_sbg_zufahrt :
+    SbgStrG.Benuetzung.ausschlussUnzulaessig ⟨2026, 9, 1⟩ false
+      { SbgStrG.Benuetzung.beispiel with uebung := some (⟨2001, 9, 1⟩, ⟨2026, 9, 1⟩) } = some true := by
+  decide +kernel
+
+/-- **Frage:** In Salzburg stimmen drei von fünf Interessenten der Bildung einer Straßengenossenschaft zu, sie halten aber nur 40 Prozent der Beitragsanteile. Muss die Behörde sie bilden?
+**Antwort:** Nein, die Zustimmenden müssen mehr als 50 Prozent der Beitragsanteile halten. Ob die Behörde von Amts wegen bilden kann, ist eine andere Frage. -/
+theorem frage_sbg_genossenschaft :
+    SbgStrG.Genossenschaft.bildungPflicht ⟨.ja, 5, 3, 400⟩ = some .nein := by
+  decide
+
+/-- **Frage:** Sie und Ihre Schwester sind Miteigentümer eines Grundstücks an einer Salzburger Interessentenstraße und stimmen verschieden ab; die Satzung sagt dazu nichts. Zählt das Grundstück als Zustimmung?
+**Antwort:** Nein, verschiedene Stimmen der Miteigentümer zählen als Ablehnung. -/
+theorem frage_sbg_miteigentum :
+    SbgStrG.Genossenschaft.grundstuecksStimme false [true, false] = some false := by
+  decide
+
+end AustrianLawLean.Fragen.StrassengesetzeRest

@@ -1,0 +1,169 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Steiermärkisches Landes-Straßenverwaltungsgesetz 1964: wer Ortsdurchfahrten, Winterdienst und Sonderstraßen zahlt (§§ 28 bis 33 und 36)
+
+Fassung: RIS, Landesrecht Steiermark, Stichtag 27. Dezember 2026 (CC BY 4.0), Gesetzesnummer 20000068.
+Geltende Dokumente, alle seit 5. 7. 2008: § 28 `LST40000935`, § 29 `LST40000936`, § 30 `LST40000937`, § 31 `LST40000938`,
+§ 32 `LST40000939`, § 33 `LST40000940`, § 36 `LST40000943`.
+Zitate (RIS, Landesrecht Steiermark, Gesetzesnummer 20000068):
+* **§ 28 Abs 1 Satz 2:** „Die Gemeinde hat für die Mehrkosten aufzukommen, die infolge Anwendung einer besonderen Ausführung der Straße und der Nebenanlagen (Gehsteige, Übergänge, Kanalisierung u. dgl.) sowie infolge von Maßnahmen der Reinigung und Freihaltung von Straßenstaub entstehen, und zwar dann, wenn dies in den besonderen Bedürfnissen der Ortsbewohner seinen Grund hat und im unverbauten Gebiet entbehrlich wäre.“
+* **§ 28 Abs 2 Satz 2:** „Die Straßenverwaltung kann, sei es auch nur für einzelne Gemeinden, den Zeitraum, für den der jährliche Kostenbetrag festgesetzt wird, bis auf fünf Jahre erweitern.“
+* **§ 28 Abs 4 Satz 1:** „Einwendungen gegen die Ermittlung des Kostenbeitrages durch die Straßenverwaltung sind binnen vier Wochen einzubringen.“
+* **§ 29:** „Die zur Aufrechterhaltung des Verkehrs unbedingt notwendige Schneeräumung, die Kennzeichnung des Straßenrandes mittels Schneezeichen und das erforderliche Aufstreuen von Sand obliegt der zuständigen Straßenverwaltung.“
+* **§ 30 Abs 1:** „Die Kosten der Neuanlage, der Verlegung, des Umbaues, der Verbreiterung und sonstiger Verbesserungen von Landesstraßen sowie der Neuherstellungen von Straßenbauwerken trägt das Land.“
+* **§ 31 Abs 2:** „Die Kosten der Instandsetzung hat die Gemeinde auch dann zu tragen, wenn die erforderlichen Arbeiten nicht durch eigene Organe der Gemeinde durchgeführt werden.“
+* **§ 32 Abs 2:** „Die Kosten der Erhaltung trägt das Land allein.“
+* **§ 33 Abs 2 Satz 1 und 2:** „Zu den Kosten der Herstellung neuer Eisenbahn-Zufahrtstraßen oder der Umwandlung einer bestehenden Straße in eine Eisenbahn-Zufahrtstraße hat die Bahnunternehmung ein Drittel und das Land zwei Drittel beizutragen. Falls jedoch die Eisenbahn-Zufahrtstraße lediglich einer Gemeinde oder mehreren Gemeinden zugute kommt, haben zu diesen Herstellungs- oder Umwandlungskosten die Bahnunternehmung, das Land und die Gemeinde (die Gemeinden) je ein Drittel beizutragen.“
+* **§ 36 Abs 2:** „Zu den Kosten der Erhaltung trägt ein Drittel die Bahnunternehmung bei. In jenen Fällen, wo derzeit der Beitrag der Bahnunternehmung bereits rechtskräftig festgesetzt ist, bleibt dieser aufrecht.“
+
+Keine Rechtsauskunft. Siehe README.
+
+## Geltungsbeginn
+
+Die modellierten Bestimmungen gelten in dieser Fassung seit 5. 7. 2008 (LGBl. Nr. 60/2008). `einwendungRechtzeitig` nimmt den Tag des
+Fristbeginns und sagt `none` davor; die übrigen Funktionen geben die Fassung ohne Stichtag wieder. Frühere Fassungen nennt der Fußtext des RIS
+(LGBl. Nr. 195/1969); ihr Wortlaut ist nicht gelesen.
+
+## Lesarten
+
+* **§ 28 Abs 1 Satz 2:** Beide Bedingungen (‚in den besonderen Bedürfnissen der Ortsbewohner seinen Grund‘ **und** ‚im unverbauten Gebiet
+  entbehrlich‘) müssen vorliegen.
+* **§ 28 Abs 4:** Womit die vier Wochen beginnen, sagt das Gesetz nicht (etwa Kundmachung oder Zustellung der Kostenberechnung). Der Beginn ist
+  Eingabe; das Ende wird mit der Regel des Aufrufers verschoben.
+* **§ 33 Abs 2:** Die Anteile sind Drittel; wie auf Cent gerundet wird, sagt das Gesetz nicht, daher rechnet das Modell in Dritteln.
+
+## Nicht modelliert
+
+* @nicht-modelliert 20000068/p28/abs3/satz1: Übertragung der Erhaltung an die Gemeinde (‚kann‘) gegen Widerruf; die Vergütung im Einheitsausmaß hat keinen Satz im Gesetz
+* @nicht-modelliert 20000068/p30/abs2: Beteiligung der Gemeinden nur durch Vereinbarung
+* @nicht-modelliert 20000068/p31/abs3: Übernahme durch das Land bei besonderer Bedeutung (‚kann‘)
+* @nicht-modelliert 20000068/p31/abs1: Bedingung der Einbeziehung (‚grundsätzlich‘), mit Ausnahmen ohne Maß
+* @nicht-modelliert 20000068/p33/abs2/satz3: Aufteilung zwischen mehreren Gemeinden durch Entscheidung der Landesregierung
+* §§ 34 und 35 (Ausführung, Vorschüsse), §§ 37 und 38 (Zufahrtstraßen und Konkurrenzstraßen).
+-/
+
+-- Modultabelle: §§ 28 bis 33, 36 Stmk. Landes-Straßenverwaltungsgesetz 1964 (Ortsdurchfahrten, Winterdienst, Kostentragung, Eisenbahn-Zufahrt) | `mehrkosten_braucht_beides`, `drittel_summe`
+
+namespace AustrianLawLean.StmkStrG.Kosten
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel Ende)
+
+/-! ## § 28: Durchzugsstrecken in Ortschaften -/
+
+/-- **§ 28 Abs 1 Satz 2**: Muss die Gemeinde für die Mehrkosten einer besonderen Ausführung oder der Reinigung aufkommen? Nur wenn sie in den
+    besonderen Bedürfnissen der Ortsbewohner begründet **und** im unverbauten Gebiet entbehrlich wären.
+    @key 20000068/p28/abs1/satz2 -/
+def gemeindeTraegtMehrkosten (beduerfnisseDerOrtsbewohner imUnverbautenEntbehrlich : Wertung) : Wertung :=
+  Wertung.und beduerfnisseDerOrtsbewohner imUnverbautenEntbehrlich
+
+/-- **Eine Bedingung allein genügt nie.** -/
+theorem mehrkosten_braucht_beides (a b : Wertung) : gemeindeTraegtMehrkosten a b = ja ↔ a = ja ∧ b = ja := by
+  cases a <;> cases b <;> decide
+
+example : gemeindeTraegtMehrkosten ja ja = ja ∧ gemeindeTraegtMehrkosten ja nein = nein ∧ gemeindeTraegtMehrkosten nein offen = nein
+    ∧ gemeindeTraegtMehrkosten offen ja = offen := by decide
+example : gemeindeTraegtMehrkosten ja ja = ja := (mehrkosten_braucht_beides ja ja).2 ⟨rfl, rfl⟩
+
+/-- **§ 28 Abs 2 Satz 2**: Ist der Festsetzungszeitraum von `jahre` Jahren zulässig? Ein Jahr ist die Regel; die Straßenverwaltung kann bis auf
+    fünf erweitern.
+    @key 20000068/p28/abs2/satz2 -/
+def festsetzungsZeitraumZulaessig (jahre : Nat) : Bool := decide (1 ≤ jahre) && decide (jahre ≤ 5)
+
+/-- Beginn der modellierten Fassung. -/
+def geltung : Datum := ⟨2008, 7, 5⟩
+
+/-- Die vier Wochen des § 28 Abs 4 in Tagen. -/
+def einwendungTage : Nat := 28
+
+/-- Ende der vier Wochen: frühestens rechnerisch, spätestens nach der Regel `r` verschoben. -/
+def einwendungEnde (r : Regel) (k : Fristkalender) (beginn : Datum) : Ende :=
+  Ende.aus (beginn.toTag + einwendungTage) (max (beginn.toTag + einwendungTage) (r.ende k (beginn.toTag + einwendungTage)).spaet)
+
+/-- **§ 28 Abs 4 Satz 1**: Ist eine Einwendung am Tag `eingebracht` rechtzeitig? `none` für einen Fristbeginn vor dem 5. 7. 2008.
+    @key 20000068/p28/abs4/satz1 -/
+def einwendungRechtzeitig (r : Regel) (k : Fristkalender) (beginn eingebracht : Datum) : Option Wertung :=
+  if beginn.lt geltung then none
+  else some ((einwendungEnde r k beginn).rechtzeitig eingebracht.toTag)
+
+example : einwendungRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = some ja
+    ∧ einwendungRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ = some nein
+    ∧ einwendungRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2008, 7, 4⟩ ⟨2008, 7, 5⟩ = none
+    ∧ festsetzungsZeitraumZulaessig 1 = true ∧ festsetzungsZeitraumZulaessig 5 = true ∧ festsetzungsZeitraumZulaessig 6 = false
+    ∧ festsetzungsZeitraumZulaessig 0 = false := by decide +kernel
+
+/-! ## §§ 29 bis 32: wer zahlt und räumt -/
+
+/-- Wer eine Aufgabe trägt. -/
+inductive Traeger where
+  /-- Das Land. -/
+  | land
+  /-- Die Gemeinde. -/
+  | gemeinde
+  /-- Die zuständige Straßenverwaltung. -/
+  | strassenverwaltung
+  deriving DecidableEq, Repr
+
+/-- Die Aufgaben. -/
+inductive Aufgabe where
+  /-- Notwendige Schneeräumung, Schneezeichen und Sandstreuen (§ 29). -/
+  | winterdienst
+  /-- Neuanlage, Verlegung, Umbau, Verbreiterung, Verbesserung und neue Bauwerke an Landesstraßen (§ 30 Abs 1). -/
+  | landesstrasseBau
+  /-- Erhaltung der Landesstraßen (§ 32 Abs 2). -/
+  | landesstrasseErhaltung
+  /-- Instandsetzung einer Gemeindestraße vor der Übernahme ins Landesstraßennetz (§ 31 Abs 2). -/
+  | uebernahmeInstandsetzung
+  deriving DecidableEq, Repr
+
+/-- **§§ 29, 30 Abs 1, 31 Abs 2 und 32 Abs 2**: Wer die Aufgabe trägt, soweit nichts anderes vereinbart ist.
+    @key 20000068/p29
+    @key 20000068/p30/abs1
+    @key 20000068/p31/abs2
+    @key 20000068/p32/abs2 -/
+def traeger : Aufgabe → Traeger
+  | .winterdienst => .strassenverwaltung
+  | .landesstrasseBau | .landesstrasseErhaltung => .land
+  | .uebernahmeInstandsetzung => .gemeinde
+
+example : traeger .winterdienst = .strassenverwaltung ∧ traeger .landesstrasseBau = .land ∧ traeger .landesstrasseErhaltung = .land
+    ∧ traeger .uebernahmeInstandsetzung = .gemeinde := by decide
+
+/-! ## §§ 33 und 36: Eisenbahn-Zufahrtstraßen -/
+
+/-- Anteile in Dritteln: Bahnunternehmung, Land, Gemeinde(n). -/
+structure Drittel where
+  /-- Drittel der Bahnunternehmung. -/
+  bahn : Nat
+  /-- Drittel des Landes. -/
+  land : Nat
+  /-- Drittel der Gemeinde oder Gemeinden. -/
+  gemeinde : Nat
+  deriving DecidableEq, Repr
+
+/-- **§ 33 Abs 2**: die Herstellungs- oder Umwandlungskosten. `nurGemeinden` gilt, wenn die Straße nur einer oder mehreren Gemeinden zugute
+    kommt oder der Bahnhof nur ihnen dienen soll (Satz 2 und 3 des Abs).
+    @key 20000068/p33/abs2/satz1
+    @key 20000068/p33/abs2/satz2 -/
+def herstellung (nurGemeinden : Bool) : Drittel := if nurGemeinden then ⟨1, 1, 1⟩ else ⟨1, 2, 0⟩
+
+/-- **§ 36 Abs 2**: Der Anteil der Bahnunternehmung an der Erhaltung in Dritteln; ein bereits rechtskräftig festgesetzter Beitrag bleibt
+    aufrecht, dann `none`. Die übrigen zwei Drittel besorgt das Land (Abs 1).
+    @key 20000068/p36/abs2 -/
+def erhaltungBahnDrittel (frueherRechtskraeftig : Bool) : Option Nat := if frueherRechtskraeftig then none else some 1
+
+/-- **Die Anteile an der Herstellung ergeben immer das Ganze, und die Bahn trägt stets ein Drittel.** -/
+theorem drittel_summe (n : Bool) :
+    (herstellung n).bahn + (herstellung n).land + (herstellung n).gemeinde = 3 ∧ (herstellung n).bahn = 1 := by
+  cases n <;> decide
+
+example : herstellung true = ⟨1, 1, 1⟩ ∧ herstellung false = ⟨1, 2, 0⟩ ∧ erhaltungBahnDrittel false = some 1
+    ∧ erhaltungBahnDrittel true = none := by decide
+example : (herstellung false).bahn = 1 := (drittel_summe false).2
+
+end AustrianLawLean.StmkStrG.Kosten
