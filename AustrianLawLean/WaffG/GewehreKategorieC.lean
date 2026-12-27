@@ -13,7 +13,7 @@ Fassung: RIS, Waffengesetz 1996 (Gesetzesnummer `10006016`), geltende Fassung am
 
 Welche Waffe zu Kategorie C gehört, steht in `WaffG.Kategorien`.
 
-Herangezogen: § 58 Abs 31 bis 36 (alte Gewehre), § 44c Abs 4 (zwei Wochen nach einem abgelehnten Antrag).
+Herangezogen: § 47 Abs 4b, 4c und 4e (Ausnahmen für bestimmte Personen), § 58 Abs 31 bis 36 (alte Gewehre), § 44c Abs 4 (zwei Wochen nach einem abgelehnten Antrag).
 
 ## Rechtsprechung
 
@@ -26,6 +26,8 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 ## Befunde
 
 * **Die Jagdkarte genügt** (`waffg_c_papier`), ebenso eine Waffenbesitzkarte für Pistolen.
+* **Traditionelle Schützen brauchen kein Papier** (`waffg_c_schuetzen`): Ab 18 genügt es, wenn ihre Vereinigung bestätigt, dass das Gewehr für das feierliche Ausrücken verwendet wird. Die Vereinigung ist dann für die sichere Verwahrung verantwortlich (§ 47 Abs 4e).
+* **Waffenbesitzkarte schon ab 18** (`waffg_c_mindestalter`): Sportschützen nach § 11b und Berufssoldaten haben mit einer Rechtfertigung schon ab 18 Anspruch, andere erst ab 21 (§ 47 Abs 4b und 4c).
 * **Kein privater Verkauf ohne Händler** (`waffg_c_weitergabe`), auch nicht an die eigenen Kinder.
 * **Nichtig beim Händler** (`waffg_c_weitergabe`): Zeigt die Abfrage ein Waffenverbot gegen den Käufer, ist der Kauf beim Händler nichtig. Für Kategorie B und für den Verkauf unter Privaten steht das so nicht im Gesetz.
 * **Die Waffenbesitzkarte erlaubt nicht das Führen** (`waffg_c_fuehren`). Für den Weg zur genehmigten Schießstätte genügt es, dass das Gewehr ungeladen ist.
@@ -36,6 +38,7 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 * **Verschenken melden:** Nach § 34 Abs 8 meldet, wer den Besitz „anders als durch Veräußerung“ aufgibt. Eine Schenkung kann man als Veräußerung verstehen. Die Regierungsvorlage 2018 (ErläutRV 379 BlgNR XXVI. GP) zählt aber ‚insbesondere Fälle der unentgeltlichen Überlassung‘ zu den meldepflichtigen. Deshalb rechnet das Modell hier `offen`. Wer meldet, ist auf der sicheren Seite.
 * **Alte Gewehre:** Wer am 28. April 2026 mindestens 21 war oder eine gültige Jagdkarte hatte und sein Gewehr schon mehr als zwei Jahre vor der Kundmachung der Novelle 2025 registriert hat, darf es ohne Papier behalten (§ 58 Abs 31). Neue Gewehre darf man ihm nach dem Ausschussbericht (AB 204 BlgNR XXVIII. GP) nicht überlassen. Für andere Besitzer gibt es Übergangsfristen. Das Modell rechnet ohne diese Ausnahmen.
 * **Frist nach der Jagdkarte:** Das Modell zählt Kalendermonate ab dem Tag, an dem die Jagdkarte endet oder entzogen ist. Der letzte Tag gehört noch dazu.
+* **Mindestalter nach § 47 Abs 4b und 4c:** Dort gilt für § 35 Abs 1 das vollendete 18. Lebensjahr. Im Ermessen steht die Karte ohnehin allen ab 18 offen. Das Modell bezieht die Ausnahme deshalb auf den Anspruch, der sonst mit 21 beginnt.
 * **Beruflicher Bedarf unter 21:** Auch eine Polizistin mit 20 bekommt den Waffenpass für Kategorie C nur nach Ermessen, weil der Anspruch erst mit 21 beginnt.
 
 ## Zeitlicher Bereich
@@ -47,6 +50,8 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 * Die Registrierung und die Wartefrist (§§ 33, 41f) sowie Munition für Kategorie C (§ 31); siehe `WaffG.Registrierung`. Wer ein Gewehr länger als drei Werktage borgt, muss es auf sich registrieren lassen.
 * Was der Händler beim privaten Verkauf prüft (§ 34 Abs 4 Satz 2 bis 4). Es ist dasselbe wie bei Kategorie B, siehe `WaffG.UeberlassenKategorieB`.
 * Luftdruckgewehre unter 6 mm und andere Waffen nach § 45: Für sie gilt § 34 nur beim Führen.
+* Jugendliche ab 16 mit Bewilligung (§ 11 Abs 2); siehe `WaffG.Jugendliche`.
+* Die übrigen Ausnahmen des § 47: Behörden und Dienstwaffen, Waffengewerbe, Lehre und Ausbildung.
 * Übergangsregeln (§ 58) und Strafen (§§ 50, 51).
 
 @nicht-modelliert p33a/abs3: Einsicht der Behörde in das Register
@@ -62,7 +67,7 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 33a, 34, 35 WaffG, VwGH Ra 2020/03/0035, 2007/06/0198, LVwG Tirol 2014/45/2937-2 | `waffg_c_papier`, `waffg_c_ueberlassen`, `waffg_c_weitergabe`, `waffg_c_fuehren`, `waffg_c_fuehren_dann_besitz`, `waffg_c_verbleib`, `waffg_vereinsregister`, `waffg_waffenbesitzkarte_c`, `waffg_waffenpass_c`, `waffg_jagdkarte_weg`
+-- Modultabelle: §§ 33a, 34, 35 WaffG, VwGH Ra 2020/03/0035, 2007/06/0198, LVwG Tirol 2014/45/2937-2 | `waffg_c_papier`, `waffg_c_schuetzen`, `waffg_c_mindestalter`, `waffg_besitzkarte_allgemein`, `waffg_c_ueberlassen`, `waffg_c_weitergabe`, `waffg_c_fuehren`, `waffg_c_fuehren_dann_besitz`, `waffg_c_verbleib`, `waffg_vereinsregister`, `waffg_waffenbesitzkarte_c`, `waffg_waffenpass_c`, `waffg_jagdkarte_weg`
 
 namespace AustrianLawLean.WaffG.GewehreKategorieC
 
@@ -96,6 +101,10 @@ def Papier.besitz : Papier → Bool
 
 /-- § 34 Abs 1: Hat jemand ein Papier, das genügt? -/
 def darfBesitzen (papiere : List Papier) : Bool := papiere.any Papier.besitz
+
+/-- § 47 Abs 4e: Darf ein Angehöriger einer traditionellen Schützenvereinigung das Gewehr auch ohne Papier erwerben, besitzen und bekommen?
+    `bestaetigt`: Die Vereinigung bestätigt, dass es für das Ausrücken aus feierlichem oder festlichem Anlass verwendet wird. -/
+def schuetzeOhnePapier (alter : Nat) (angehoeriger bestaetigt : Bool) : Bool := 18 ≤ alter && angehoeriger && bestaetigt
 
 /-- Wo der Empfänger lebt und was er dem Überlasser vorlegt. -/
 inductive Lebt where
@@ -206,6 +215,25 @@ def vereinsmeldungMonate : Nat := 6
 
 /-! ### Waffenpass und Ende der Jagdkarte (§ 35) -/
 
+/-- Für wen beim Anspruch auf die Waffenbesitzkarte ein eigenes Mindestalter gilt. -/
+inductive Gruppe where
+  | allgemein
+  /-- Soldaten im Dienstverhältnis, Offiziere und Unteroffiziere der Miliz (§ 47 Abs 4b). -/
+  | militaer
+  /-- Sportschützen nach § 11b, siehe `WaffG.SportschuetzeUndSchiessstaette` (§ 47 Abs 4c). -/
+  | sportschuetze
+  deriving DecidableEq, Repr
+
+/-- § 35 Abs 1 mit § 47 Abs 4b und 4c: Ab welchem Alter besteht Anspruch auf die Waffenbesitzkarte für Kategorie C? -/
+def Gruppe.anspruchAb : Gruppe → Nat
+  | .allgemein => 21
+  | .militaer | .sportschuetze => 18
+
+/-- § 35 Abs 1 mit § 47 Abs 4b und 4c: Waffenbesitzkarte für Kategorie C. Ohne Anspruch bleibt das Ermessen wie in `WaffG.Dokumente`. -/
+def besitzkarteC (gruppe : Gruppe) (alter : Nat) (verlaesslich rechtfertigt : Bool) (erforderlich : Wertung) : Entscheidung :=
+  if verlaesslich && rechtfertigt && gruppe.anspruchAb ≤ alter then .anspruch
+  else Dokumente.waffenbesitzkarteC alter verlaesslich rechtfertigt erforderlich
+
 /-- § 35 Abs 2: Waffenpass für Kategorie C. `berufsgruppe`: Bedarf nach § 22 Abs 2 Z 2 bis 4, etwa Polizei. `beruflicherBedarf`: anderer nachgewiesener Bedarf im Beruf.
     * @key p35/abs2/satz1
     * @key p35/abs2/satz2 -/
@@ -249,6 +277,22 @@ theorem waffg_c_papier :
     darfBesitzen [] = false ∧ darfBesitzen [.jagdkarte true] = true ∧ darfBesitzen [.jagdkarte false] = false ∧ darfBesitzen [.waffenbesitzkarte false] = true ∧
     darfBesitzen [.waffenpass true] = true ∧ darfBesitzen [.kriegsmaterialbewilligung] = true ∧ darfBesitzen [.jagdkarte false, .waffenbesitzkarte true] = true := by
   decide
+
+/-- Befund: Wer einer traditionellen Schützenvereinigung angehört, darf ab 18 mit ihrer Bestätigung ein Gewehr der Kategorie C auch ohne Papier haben. -/
+theorem waffg_c_schuetzen :
+    schuetzeOhnePapier 18 true true = true ∧ schuetzeOhnePapier 17 true true = false ∧ schuetzeOhnePapier 40 true false = false ∧ schuetzeOhnePapier 40 false true = false ∧ darfBesitzen [] = false := by
+  decide
+
+/-- Befund: Sportschützen und Berufssoldaten haben schon ab 18 Anspruch auf die Waffenbesitzkarte für Kategorie C, wenn sie verlässlich sind und eine Rechtfertigung haben. -/
+theorem waffg_c_mindestalter :
+    besitzkarteC .sportschuetze 18 true true nein = .anspruch ∧ besitzkarteC .militaer 18 true true nein = .anspruch ∧ besitzkarteC .allgemein 20 true true nein = .versagt ∧ besitzkarteC .allgemein 21 true true nein = .anspruch ∧
+    besitzkarteC .sportschuetze 17 true true ja = .versagt ∧ besitzkarteC .sportschuetze 18 false true ja = .versagt ∧ besitzkarteC .sportschuetze 18 true false ja = .ermessen := by
+  decide
+
+/-- Ohne besondere Gruppe ist es dieselbe Regel wie in `WaffG.Dokumente`. -/
+theorem waffg_besitzkarte_allgemein (alter : Nat) (v r : Bool) (e : Wertung) :
+    besitzkarteC .allgemein alter v r e = Dokumente.waffenbesitzkarteC alter v r e := by
+  cases v <;> cases r <;> by_cases h : 21 ≤ alter <;> simp [besitzkarteC, Dokumente.waffenbesitzkarteC, Gruppe.anspruchAb, h]
 
 /-- Befund: Wer in einem anderen EU-Staat lebt, muss zusätzlich etwas erklären oder glaubhaft machen. -/
 theorem waffg_c_ueberlassen :

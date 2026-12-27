@@ -117,7 +117,8 @@ Abfrage: `ris.py judikatur "WaffG §21" --gericht Vwgh --text` (die ersten zehn 
 ## Befunde
 
 * **Kategorie C (`waffenbesitzkarteC_alter`):** Wer verlässlich ist und einen Grund hat, bekommt die Karte für Gewehre der Kategorie C ab 21;
-  zwischen 18 und 20 nur im Ermessen, mit Nachweis für Beruf, Sport oder Jagd.
+  zwischen 18 und 20 nur im Ermessen, mit Nachweis für Beruf, Sport oder Jagd. Sportschützen nach § 11b und Berufssoldaten haben den
+  Anspruch schon ab 18 (§ 47 Abs 4b und 4c); das rechnet `WaffG.GewehreKategorieC`.
 * **Ermessen ist kein Anspruch (`ermessen_ist_kein_anspruch`):** Wer das Mindestalter nicht erreicht,
   keinen EWR-Bezug hat oder keine Rechtfertigung vorbringt, hat keinen Anspruch auf die Waffenbesitzkarte;
   das Modell gibt in diesen Fällen `Entscheidung.ermessen` oder `Entscheidung.versagt` aus, nie

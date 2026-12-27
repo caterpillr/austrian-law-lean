@@ -27,10 +27,10 @@ theorem frage_gewehr_privat_verkaufen :
     GewehreKategorieC.Weitergabe.privatUebereignet.brauchtHaendler = true ∧ GewehreKategorieC.darfUeberlassen [.jagdkarte true] .inOesterreich = ja ∧ UeberlassenKategorieB.Weg.privatUebereignet.pflicht = .haendlerPrueftUndMeldet := by
   decide
 
-/-- **Frage:** Dürfen Sie Ihrer erwachsenen Tochter Ihr Gewehr schenken? **Antwort:** Ja, wenn sie eine gültige Jagdkarte, eine Waffenbesitzkarte oder einen Waffenpass hat. Auch in der Familie muss in Österreich ein ermächtigter Waffenhändler mitwirken. Ohne so ein Papier dürfen Sie ihr das Gewehr nicht geben, nicht einmal geborgt. -/
+/-- **Frage:** Dürfen Sie Ihrer erwachsenen Tochter Ihr Gewehr schenken? **Antwort:** Ja, wenn sie eine gültige Jagdkarte, eine Waffenbesitzkarte oder einen Waffenpass hat. Auch in der Familie muss in Österreich ein ermächtigter Waffenhändler mitwirken. Ohne so ein Papier dürfen Sie ihr das Gewehr in der Regel nicht geben, nicht einmal geborgt. Eine Ausnahme gilt, wenn sie einer traditionellen Schützenvereinigung angehört und diese bestätigt, dass das Gewehr für das feierliche Ausrücken verwendet wird. -/
 theorem frage_gewehr_tochter :
     GewehreKategorieC.darfUeberlassen [.jagdkarte true] .inOesterreich = ja ∧ GewehreKategorieC.darfUeberlassen [.waffenbesitzkarte true] .inOesterreich = ja ∧ GewehreKategorieC.darfUeberlassen [] .inOesterreich = nein ∧
-    GewehreKategorieC.Weitergabe.privatUebereignet.brauchtHaendler = true := by
+    GewehreKategorieC.schuetzeOhnePapier 18 true true = true ∧ GewehreKategorieC.Weitergabe.privatUebereignet.brauchtHaendler = true := by
   decide
 
 /-- **Frage:** Bekommen Sie mit einer Jagdkarte Pistolenmunition? **Antwort:** Ja, seit 28. April 2026 genügt dafür in Österreich eine gültige Jagdkarte. Die Pistole selbst bekommen Sie damit nicht, dafür brauchen Sie eine Waffenbesitzkarte oder einen Waffenpass. -/
