@@ -230,14 +230,14 @@ theorem anna_abfertigung_neu :
     BMSVG.Abfertigung.systemFuer 2020 = .abfertigungNeu ∧
     BMSVG.Abfertigung.beitragspflichtig 1 true false = false ∧
     BMSVG.Abfertigung.laufenderBeitrag 350000 = 5355 ∧
-    BMSVG.Abfertigung.ergebnis { beendigung := .kuendigungDurchArbeitgeber, beitragsmonate := 83 }
+    BMSVG.Abfertigung.ergebnis { beendigung := .kuendigungDurchArbeitgeber, beitragsmonate := 83, pensionsfall := .keiner }
       = .verfuegungMoeglich ∧
     (BMSVG.Abfertigung.moeglicheVerfuegungen
-      { beendigung := .kuendigungDurchArbeitgeber, beitragsmonate := 83 }).length = 4 ∧
-    BMSVG.Abfertigung.ergebnis { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 83 }
+      { beendigung := .kuendigungDurchArbeitgeber, beitragsmonate := 83, pensionsfall := .keiner }).length = 4 ∧
+    BMSVG.Abfertigung.ergebnis { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 83, pensionsfall := .keiner }
       = .nurWeiterveranlagung ∧
     BMSVG.Abfertigung.moeglicheVerfuegungen
-      { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 83 } = [] := by
+      { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 83, pensionsfall := .keiner } = [] := by
   decide
 
 /-- Teil 5 (Variante): Seit 1. Oktober 2001: Abfertigung alt. Bei 25 Dienstjahren 12 Monatsentgelte

@@ -60,11 +60,11 @@ theorem frage_kuendigung_im_krankenstand :
     fünf Jahren ohne Beitrag oder bei Kündigung in der Elternteilzeit. -/
 theorem frage_selbstkuendigung_abfertigung_neu :
     BMSVG.Abfertigung.systemFuer 2022 = .abfertigungNeu ∧
-    BMSVG.Abfertigung.ergebnis { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 47 }
+    BMSVG.Abfertigung.ergebnis { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 47, pensionsfall := .keiner }
       = .nurWeiterveranlagung ∧
     BMSVG.Abfertigung.moeglicheVerfuegungen
-      { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 47 } = [] ∧
-    BMSVG.Abfertigung.ergebnis { beendigung := .kuendigungDurchArbeitgeber, beitragsmonate := 47 }
+      { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 47, pensionsfall := .keiner } = [] ∧
+    BMSVG.Abfertigung.ergebnis { beendigung := .kuendigungDurchArbeitgeber, beitragsmonate := 47, pensionsfall := .keiner }
       = .verfuegungMoeglich := by
   decide
 

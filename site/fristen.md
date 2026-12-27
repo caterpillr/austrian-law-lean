@@ -206,11 +206,19 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
 | Karenz als Mutter melden (Früh-, Mehrlings- oder Kaiserschnittgeburt: 12 Wochen) | 8 Wochen | Geburt | nicht sicher, früher handeln | Karenz vielleicht nur noch mit Einverständnis des Arbeitgebers | [§ 15 MSchG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40255811/NOR40255811.html) · [Modell](AustrianLawLean/MSchG/Meldungen.lean) |
 | Als Beamtin an einer Bundesstelle, Landes- oder Klassenlehrerin nach rechtskräftiger Ablehnung der Elternteilzeit Karenz melden (nur, solange das Kind im Karenzalter ist) | 1 Woche | Eintritt der Rechtskraft | nicht sicher, früher handeln | Die Karenz statt der Teilzeit ist nicht gesichert | [§ 23 MSchG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274675/NOR40274675.html) · [Modell](AustrianLawLean/MSchG/OeffentlicherDienst23.lean) |
 | Papamonat beim Arbeitgeber ankündigen | 3 Monate | rückwärts vom errechneten Geburtstermin | nicht sicher, früher handeln | Der Anspruch ist nicht gesichert | [§ 1a VKG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40216903/NOR40216903.html) · [Modell](AustrianLawLean/VKG/Meldungen.lean) |
+| Abfertigung neu: sagen, was mit dem Geld geschehen soll | 6 Monate | Ende des Arbeitsverhältnisses | nächster Werktag, der 24.12. zählt | Das Geld bleibt veranlagt; bei Pension zahlt die Kasse selbst aus | [§ 17 BMSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168637/NOR40168637.html) · [Modell](AustrianLawLean/BMSVG/Abfertigung.lean) |
+| Als Arbeitgeber den Vertrag mit einer Vorsorgekasse abschließen | 6 Monate | Beginn des ersten beitragspflichtigen Arbeitsverhältnisses | nächster Werktag, der 24.12. zählt | Die Kasse wird zugewiesen | [§ 10 BMSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40094091/NOR40094091.html) · [Modell](AustrianLawLean/BMSVG/KassenAuswahl9.lean) |
+| Als Ehegatte, eingetragener Partner oder Kind mit Familienbeihilfe die Abfertigung verlangen (schriftlich) | 3 Monate | Tod der versicherten Person | nächster Werktag, der 24.12. zählt | Meldet sich niemand, fällt es in die Verlassenschaft; sonst nur noch Forderung gegen die, die bekommen haben | [§ 14 BMSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270655/NOR40270655.html) · [Modell](AustrianLawLean/BMSVG/AuszahlungFaellig15.lean) |
 
 * **Kündigung anfechten:** Die zwei Wochen gelten, wenn der Betriebsrat geschwiegen oder zugestimmt hat, und auch, wenn es keinen gibt,
   obwohl einer zu wählen wäre ([§ 107 ArbVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40123098/NOR40123098.html)). Hat er widersprochen, verlangen Sie sofort, dass er anfechtet; tut er
   es nicht, haben Sie danach zwei Wochen. In sehr kleinen Betrieben ohne Pflicht zu einem Betriebsrat gibt es diese Anfechtung nicht. Für die
   Entlassung gilt Ähnliches ([§ 106 ArbVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12097081/NOR12097081.html)).
+* **Abfertigung neu:** Die sechs Monate gelten für die Erklärung, was mit dem Geld geschehen soll. Wer nichts sagt, verliert nichts,
+  das Geld bleibt veranlagt. Anders bei Pension: Dann zahlt die Kasse von selbst aus, wenn Sie nichts anderes verlangen. In
+  manchen Fällen beginnt die Frist später (etwa mit dem Alter für die frühe Pension oder nach fünf Jahren ohne Beitrag). Wird
+  innerhalb der Frist ein Arbeitsgerichtsverfahren über Umstände eingeleitet, die für die Abfertigung wichtig sind, kann man auch
+  binnen sechs Monaten nach der Rechtskraft des Urteils entscheiden ([§ 17 BMSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168637/NOR40168637.html)).
 * **Entschädigung:** Für Angestellte steht dieselbe Frist in [§ 34 AngG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12092403/NOR12092403.html); sie beginnt nach dem Tag der Entlassung oder des
   Austritts.
 * **Urlaub:** Der im EU-Recht gesicherte Teil verjährt nach der Rechtsprechung nicht, wenn der Arbeitgeber Sie nicht zum Verbrauch
