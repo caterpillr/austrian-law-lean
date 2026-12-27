@@ -2522,6 +2522,7 @@ import AustrianLawLean.Fragen.WMGZeitreihe
 import AustrianLawLean.Fragen.WohnbauAusnahmen
 import AustrianLawLean.Fragen.WohnbauBestand
 import AustrianLawLean.Fragen.Wohnbaufoerderung
+import AustrianLawLean.Fragen.WohnbaufoerderungKaernten
 import AustrianLawLean.Fragen.WohnbaufoerderungLaender
 import AustrianLawLean.Fragen.WohnbaufoerderungSalzburg
 import AustrianLawLean.Fragen.Wohnbaufoerderungsbeitrag
@@ -3505,10 +3506,15 @@ import AustrianLawLean.KtnVbegG.Ergebnis
 import AustrianLawLean.KtnVbegG.Volksbegehren
 import AustrianLawLean.KtnVergRSG.Gebuehren
 import AustrianLawLean.KtnVergRSG.Nachpruefung
+import AustrianLawLean.KtnWBFG.Eigenmittelersatz
+import AustrianLawLean.KtnWBFG.Ersterwerb
 import AustrianLawLean.KtnWBFG.Foerderungswerber
 import AustrianLawLean.KtnWBFG.Kuendigung
+import AustrianLawLean.KtnWBFG.Mietwohnbau
 import AustrianLawLean.KtnWBFG.Nutzung
 import AustrianLawLean.KtnWBFG.Rueckzahlung
+import AustrianLawLean.KtnWBFG.Sanierung
+import AustrianLawLean.KtnWBFG.Vergabe
 import AustrianLawLean.LAG.Abfertigung
 import AustrianLawLean.LAG.Arbeitszeit
 import AustrianLawLean.LAG.Dienstwohnung
