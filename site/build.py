@@ -176,6 +176,8 @@ UEBERSICHT_GRUPPEN = [
         ("site/sozialvertraege.md", "sozialvertraege.html", "Pension und Krankenversicherung mit anderen Ländern", "Mit welchem Land es Abkommen über Pension, Krankheit, Unfall und Arbeitslosigkeit gibt."),
         ("site/reisevertraege.md", "reisevertraege.html", "Reisen, Visum und Aufenthalt: Verträge mit anderen Ländern", "Welche Verträge es mit einem Land über Visum, Rückübernahme, Grenzübertritt und Arbeit gibt."),
         ("site/verkehrsvertraege.md", "verkehrsvertraege.html", "Flug, Bahn, Straße und Schiff: Verträge mit anderen Ländern", "Welche Verträge es mit einem Land über Flüge, Lkw, Busse, Bahn und Schiffe gibt."),
+        ("site/kulturvertraege.md", "kulturvertraege.html", "Schule, Studium, Kultur und Wissenschaft: Verträge mit anderen Ländern", "Welche Verträge es mit einem Land über Zeugnisse, Studium, Kultur, Forschung und Film gibt."),
+        ("site/sicherheitsvertraege.md", "sicherheitsvertraege.html", "Polizei, Sicherheit und Katastrophenhilfe: Verträge mit anderen Ländern", "Welche Verträge es mit einem Land über Polizei, Militär, Rettung und Strahlenschutz gibt."),
     ]),
     ("Beruf und Organisationen", [
         (None, "koerperschaften.html", "Kammern und Gesellschaften", "Was Gesetze gründen: Kammern, Universitäten, Fonds, GmbHs, mit Anzahl und Gesetz."),

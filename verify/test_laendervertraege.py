@@ -86,7 +86,8 @@ class Test(unittest.TestCase):
         """Je Themenseite steht jeder Vertrag des Themas genau einmal in der Tabelle oder unter „Weitere“, mit gültiger Spalte,
         Fundstelle und Link auf der Seite."""
         seiten = {"rechtshilfe": "rechtshilfe", "steuern": "steuervertraege", "sozial": "sozialvertraege", "reisen": "reisevertraege",
-                  "verkehr": "verkehrsvertraege"}
+                  "verkehr": "verkehrsvertraege",
+                  "kultur": "kulturvertraege", "sicherheit": "sicherheitsvertraege"}
         self.assertEqual(set(seiten), set(l.daten()["seiten"]))
         for name, datei in seiten.items():
             with self.subTest(name):
@@ -200,6 +201,39 @@ class Test(unittest.TestCase):
         seite = l.einsetzen((ROOT / "site" / "verkehrsvertraege.md").read_text(encoding="utf-8"))
         for text in ("Art. 15 Abs. 4", "Fluggastrechte", "nur Ausnahmen für ein Flugplatzfest 2026", "Frühere Staaten",
                      "Grenzübergang Aach", "Montrealer"):
+            self.assertIn(text, seite)
+
+    def test_kulturseite(self):
+        s = l.daten()["seiten"]["kultur"]
+        for nr, spalte, fundstelle in [("10009306", ["zeugnisse"], "BGBl. Nr. 3/1969"), ("20003247", ["zeugnisse"], "BGBl. III Nr. 6/2004"),
+                                       ("20005129", ["allgemein"], "BGBl. III Nr. 164/2006"), ("20009459", ["film"], "BGBl. III Nr. 8/2016"),
+                                       ("10009774", ["schulen"], "BGBl. Nr. 665/1991"), ("20008494", ["kulturgut"], "BGBl. III Nr. 166/2013")]:
+            self.assertEqual((s["eintraege"][nr]["spalten"], s["eintraege"][nr]["fundstelle"]), (spalte, fundstelle), nr)
+        self.assertIn("20008586", s["weitere"])  # internationale Einrichtung
+        v = {g["gesetzesnummer"]: g for g in l.zweiseitige()}
+        for nr, thema in [("10009297", "kultur"), ("10010055", "kultur"), ("20012032", "kultur"), ("10000090", "sonstiges")]:
+            self.assertEqual(l.thema_von(v[nr]), thema, nr)
+        # Die Länder im Hinweis oben sind genau die der Spalte Zeugnisse mit diesem Inhalt.
+        matura = {l.partner(v[nr])[0] for nr, e in s["eintraege"].items() if e["vor"].startswith("Matura")}
+        self.assertEqual(matura, {"Bulgarien", "Finnland", "Kosovo", "Kroatien", "Liechtenstein", "Montenegro", "Nordmazedonien",
+                                  "Rumänien", "Slowenien", "Ungarn", "Jugoslawien", "Bundesrepublik Jugoslawien"})
+        seite = l.einsetzen((ROOT / "site" / "kulturvertraege.md").read_text(encoding="utf-8"))
+        for text in ("Nostrifikation", "Lissabonner", "UNESCO-Welterbe", "Liste durch den Notenwechsel 1996 ersetzt",
+                     "Frühere Staaten", "Art. VI.3"):
+            self.assertIn(text, seite)
+
+    def test_sicherheitsseite(self):
+        s = l.daten()["seiten"]["sicherheit"]
+        for nr, spalte, fundstelle in [("20004503", ["polizei"], "BGBl. III Nr. 210/2005"), ("20007867", ["kriminal"], "BGBl. III Nr. 89/2012"),
+                                       ("20011257", ["geheim"], "BGBl. III Nr. 118/2020"), ("20006501", ["militaer"], "BGBl. III Nr. 113/2009"),
+                                       ("10005818", ["katastrophe"], "BGBl. Nr. 489/1992"), ("20001014", ["strahlen"], "BGBl. III Nr. 201/2000")]:
+            self.assertEqual((s["eintraege"][nr]["spalten"], s["eintraege"][nr]["fundstelle"]), (spalte, fundstelle), nr)
+        self.assertIn("20010209", s["weitere"])
+        v = {g["gesetzesnummer"]: g for g in l.zweiseitige()}
+        for nr, thema in [("20004503", "polizei"), ("10005818", "katastrophe"), ("20004858", "rechtshilfe")]:
+            self.assertEqual(l.thema_von(v[nr]), thema, nr)
+        seite = l.einsetzen((ROOT / "site" / "sicherheitsvertraege.md").read_text(encoding="utf-8"))
+        for text in ("Art. 15", "Vertrag von Prüm", "Schengener", "frühzeitige Benachrichtigung", "rechtshilfe.html"):
             self.assertIn(text, seite)
 
     def test_gekuerzter_titel(self):
