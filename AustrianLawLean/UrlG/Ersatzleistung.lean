@@ -149,7 +149,8 @@ def basis (b : Beendigung) (u : Urlaubsjahr) : Nat :=
   if b = .unberechtigterAustritt then min u.ausmass 24 else u.ausmass
 
 /-- § 10 Abs 1 Satz 1 und 2: Ersatzleistung für das laufende Urlaubsjahr in Werktagen mal `jahrestage`
-    (Zähler des Bruchs): aliquotes Ausmaß abzüglich des schon verbrauchten Jahresurlaubs, nie unter 0. -/
+    (Zähler des Bruchs): aliquotes Ausmaß abzüglich des schon verbrauchten Jahresurlaubs, nie unter 0.
+@key 10008376/p10/abs1/satz1, 10008376/p10/abs1/satz2, 10008376/p10/abs2 -/
 def ersatzZaehler (b : Beendigung) (u : Urlaubsjahr) : Nat :=
   basis b u * u.dienstTage - u.verbraucht * u.jahrestage
 
@@ -163,7 +164,8 @@ def ueberverbrauchZaehler (u : Urlaubsjahr) : Nat :=
   u.verbraucht * u.jahrestage - u.ausmass * u.dienstTage
 
 /-- § 10 Abs 1 Satz 3 und 4: Rückzuzahlen ist das zu viel erhaltene Urlaubsentgelt (Tagessatz zur Zeit des
-    Verbrauchs, Cent) nur bei unberechtigtem vorzeitigem Austritt und verschuldeter Entlassung. -/
+    Verbrauchs, Cent) nur bei unberechtigtem vorzeitigem Austritt und verschuldeter Entlassung.
+@key 10008376/p10/abs1/s1, 10008376/p10/abs1/satz3, 10008376/p10/abs1/z1, 10008376/p10/abs1/z2 -/
 def rueckzahlungCent (b : Beendigung) (u : Urlaubsjahr) (tagessatz : Nat) : Nat :=
   if b = .unberechtigterAustritt ∨ b = .verschuldeteEntlassung then
     ueberverbrauchZaehler u * tagessatz / u.jahrestage
@@ -194,7 +196,8 @@ structure Rest where
   deriving DecidableEq, Repr
 
 /-- § 10 Abs 3: Ersatzleistung für Urlaub aus vorangegangenen Urlaubsjahren, in Werktagen: die am Tag der `beendigung` noch nicht
-    verjährten Reste. `hemmungBehauptet` wie in `UrlG.Verjaehrung.verjaehrt`, für alle Reste gleich. `none`: Ob ein Rest verjährt ist, ist offen. Gilt bei jeder Beendigungsart. -/
+    verjährten Reste. `hemmungBehauptet` wie in `UrlG.Verjaehrung.verjaehrt`, für alle Reste gleich. `none`: Ob ein Rest verjährt ist, ist offen. Gilt bei jeder Beendigungsart.
+@key 10008376/p10/abs3 -/
 def vorjahreWerktage (k : Grundlagen.Fristende.Fristkalender) (reste : List Rest) (beendigung : Grundlagen.Datum) (hemmungBehauptet : Bool) :
     Option Nat :=
   summeBeitraege (reste.map (fun r => beitragRest (UrlG.Verjaehrung.verjaehrt k r.ende beendigung r.karenz hemmungBehauptet) r.werktage 0))
@@ -210,7 +213,8 @@ def vorjahreWerktageUnion (k : Grundlagen.Fristende.Fristkalender) (reste : List
   summeBeitraege (reste.map (fun (r, gesichert) =>
     beitragRest (UrlG.Verjaehrung.verjaehrt k r.ende beendigung r.karenz hemmungBehauptet) r.werktage (if hinweisErfolgt then 0 else min gesichert r.werktage)))
 
-/-- § 10 Abs 5: Die Ersatzleistung gebührt den Erben, wenn das Arbeitsverhältnis durch Tod endet. -/
+/-- § 10 Abs 5: Die Ersatzleistung gebührt den Erben, wenn das Arbeitsverhältnis durch Tod endet.
+@key 10008376/p10/abs5 -/
 def gebuehrtErben (b : Beendigung) : Bool := decide (b = .tod)
 
 /-- Frühere Fassung des § 10 Abs 2 (bis 31. Oktober 2022), nur ihr **Wortlaut**: Bei Austritt ohne wichtigen

@@ -140,7 +140,8 @@ def summe : List Nat → Nat
   | [] => 0
   | x :: xs => x + summe xs
 
-/-- Nur die Einzelzeiten, die mindestens sechs Monate gedauert haben (§ 3 Abs 2 Z 1 und Z 6). -/
+/-- Nur die Einzelzeiten, die mindestens sechs Monate gedauert haben (§ 3 Abs 2 Z 1 und Z 6).
+@key 10008376/p3/abs2/z1 -/
 def zeitenAb6 (zeiten : List Nat) : Nat := summe (zeiten.filter (fun z => decide (6 ≤ z)))
 
 /-- Die anrechenbaren Zeiten nach § 3 Abs 2 UrlG, in ganzen Monaten. -/
@@ -161,13 +162,15 @@ structure Anrechnung where
   haft : Nat := 0
   deriving DecidableEq, Repr
 
-/-- § 3 Abs 3 Satz 1: Zeiten nach Z 1, 5 und 6 zusammen, vor der Höchstgrenze von fünf Jahren. -/
+/-- § 3 Abs 3 Satz 1: Zeiten nach Z 1, 5 und 6 zusammen, vor der Höchstgrenze von fünf Jahren.
+@key 10008376/p3/abs3/satz1 -/
 def Anrechnung.einsFuenfSechs (a : Anrechnung) : Nat :=
   zeitenAb6 a.anderesArbeitsverhaeltnis + a.entwicklungshilfe + zeitenAb6 a.selbstaendig
 
 /-- Angerechnete Monate nach § 3 Abs 2 und 3 (Lesart des Modells, siehe Annahmen): Z 1, 5, 6 bis 60
     Monate; Schulzeit (Z 2, bis 48 Monate) füllt den Rest bis 60 Monate, darüber bis zu 24 Monate
-    weitere; dazu Hochschulstudium (Z 3, bis 60 Monate) und Haftzeit (Z 4). -/
+    weitere; dazu Hochschulstudium (Z 3, bis 60 Monate) und Haftzeit (Z 4).
+@key 10008376/p3/abs2/satz1, 10008376/p3/abs2/z2/satz1, 10008376/p3/abs2/z3, 10008376/p3/abs2/z4/satz1, 10008376/p3/abs2/z5, 10008376/p3/abs2/z6, 10008376/p3/abs3/satz2 -/
 def Anrechnung.monate (a : Anrechnung) : Nat :=
   let x := min a.einsFuenfSechs 60
   let z := min a.schule 48
@@ -175,7 +178,8 @@ def Anrechnung.monate (a : Anrechnung) : Nat :=
 
 /-- § 3 Abs 1: Dienstzeiten bei demselben Arbeitgeber werden zusammengerechnet, wenn die Unterbrechung
     höchstens drei Monate dauerte und nicht vom Arbeitnehmer verursacht wurde (Kündigung durch ihn,
-    Austritt ohne wichtigen Grund, von ihm verschuldete Entlassung). -/
+    Austritt ohne wichtigen Grund, von ihm verschuldete Entlassung).
+@key 10008376/p3/abs1/satz1, 10008376/p3/abs1/satz2 -/
 def zusammenrechnung (unterbrechungMonate : Nat) (vomArbeitnehmerVerursacht : Bool) : Bool :=
   decide (unterbrechungMonate ≤ 3) && !vomArbeitnehmerVerursacht
 
@@ -184,12 +188,14 @@ def zusammenrechnung (unterbrechungMonate : Nat) (vomArbeitnehmerVerursacht : Bo
 def dienstzeitMonate (beimArbeitgeber : Nat) (a : Anrechnung) : Nat := beimArbeitgeber + a.monate
 
 /-- § 2 Abs 1: Urlaubsausmaß in Werktagen bei `monate` Dienstzeit zu Beginn des Urlaubsjahres:
-    30 Werktage, nach Vollendung des 25. Jahres (300 Monate) 36 Werktage. -/
+    30 Werktage, nach Vollendung des 25. Jahres (300 Monate) 36 Werktage.
+@key 10008376/p2/abs1/satz1, 10008376/p2/abs1/satz2 -/
 def ausmass (monate : Nat) : Nat := jahresurlaubWerktage (monate / 12)
 
 /-- § 2 Abs 2: Anspruch im ersten Arbeitsjahr als Bruch (Zähler, Nenner) in Werktagen: in den ersten
     sechs Monaten im Verhältnis der zurückgelegten Dienstzeit (`tage` von `jahrestage`), nach sechs
-    Monaten in voller Höhe (`wartezeitErfuellt`). -/
+    Monaten in voller Höhe (`wartezeitErfuellt`).
+@key 10008376/p2/abs2/satz1, 10008376/p2/abs2/satz2 -/
 def anspruchErstesJahr (ausmassWerktage tage jahrestage : Nat) (wartezeitErfuellt : Bool) : Nat × Nat :=
   if wartezeitErfuellt then (ausmassWerktage * jahrestage, jahrestage)
   else (ausmassWerktage * tage, jahrestage)
@@ -198,20 +204,23 @@ def anspruchErstesJahr (ausmassWerktage tage jahrestage : Nat) (wartezeitErfuell
 def bruchLe (p q : Nat × Nat) : Bool := decide (p.1 * q.2 ≤ q.1 * p.2)
 
 /-- § 4 Abs 3: Der Urlaub kann in zwei Teilen verbraucht werden, ein Teil mindestens sechs Werktage.
-    `teile` sind die Teile in Werktagen (ein ungeteilter Urlaub ist ein Teil). -/
+    `teile` sind die Teile in Werktagen (ein ungeteilter Urlaub ist ein Teil).
+@key 10008376/p4/abs3 -/
 def teilungZulaessig (teile : List Nat) : Bool :=
   decide (teile.length ≤ 2) && (decide (teile.length < 2) || teile.any (fun t => decide (6 ≤ t)))
 
 /-- § 4 Abs 2: Wurde der Urlaub für einen Zeitraum vereinbart, in dem der Arbeitnehmer ohnehin verhindert
     war (Krankheit, Pflegefreistellung, sonstiger Entgeltfortzahlungsgrund) und war das bei der
-    Vereinbarung bekannt, gilt der Zeitraum nicht als Urlaub. -/
+    Vereinbarung bekannt, gilt der Zeitraum nicht als Urlaub.
+@key 10008376/p4/abs2/satz1, 10008376/p4/abs2/satz2 -/
 def zaehltAlsUrlaub (verhinderungBeiVereinbarungBekannt : Bool) : Bool := !verhinderungBeiVereinbarungBekannt
 
 /-- § 4 Abs 4: Der Arbeitnehmer darf den Urlaub zum vorgeschlagenen Zeitpunkt antreten, wenn (1) ein
     zuständiger Betriebsrat errichtet ist, (2) der Urlaub oder Urlaubsteil mindestens zwölf Werktage
     dauert, (3) er den Wunsch mindestens drei Monate vorher bekanntgegeben hat, (4) auch nach
     Verhandlungen mit dem Betriebsrat keine Einigung zustande kam und (5) der Arbeitgeber nicht sechs bis
-    acht Wochen vor dem Antritt Klage erhoben hat (`klageWochenVorAntritt`: `none` keine Klage). -/
+    acht Wochen vor dem Antritt Klage erhoben hat (`klageWochenVorAntritt`: `none` keine Klage).
+@key 10008376/p4/abs4/satz1 -/
 def selbstantrittMoeglich (betriebsratErrichtet : Bool) (teilWerktage monateVorher : Nat)
     (keineEinigung : Bool) (klageWochenVorAntritt : Option Nat) : Bool :=
   betriebsratErrichtet && decide (12 ≤ teilWerktage) && decide (3 ≤ monateVorher) && keineEinigung &&
@@ -221,7 +230,8 @@ def selbstantrittMoeglich (betriebsratErrichtet : Bool) (teilWerktage monateVorh
 
 /-- § 5 Abs 1: Von `urlaubWerktage` Urlaub gelten nach einer Erkrankung während des Urlaubs so viele als
     verbraucht: Die Krankheitswerktage werden nicht angerechnet, wenn die Voraussetzungen des § 5 Abs 1
-    bis 3 vorliegen (Entscheidung: `AngG.Arbeitsvertrag.pruefeKrankheitImUrlaub`). -/
+    bis 3 vorliegen (Entscheidung: `AngG.Arbeitsvertrag.pruefeKrankheitImUrlaub`).
+@key 10008376/p5/abs1, 10008376/p5/abs2 -/
 def urlaubstageAngerechnet (urlaubWerktage krankheitWerktage krankheitsKalendertage : Nat)
     (vorsatzOderGrobeFahrlaessigkeit erwerbstaetigkeitAbs2 meldeUndNachweisErfuellt : Bool) : Nat :=
   match pruefeKrankheitImUrlaub krankheitsKalendertage vorsatzOderGrobeFahrlaessigkeit

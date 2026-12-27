@@ -1079,6 +1079,7 @@ import AustrianLawLean.EAVG.Strafe
 import AustrianLawLean.EAVG.Uebergang
 import AustrianLawLean.EAVG.Vorlage
 import AustrianLawLean.ECG.Informationspflichten
+import AustrianLawLean.EFZG.GeltungWiederholung1
 import AustrianLawLean.EFZG.Krankenstand
 import AustrianLawLean.EFZG.Meldung
 import AustrianLawLean.EGovG.Identifikation
@@ -2369,6 +2370,7 @@ import AustrianLawLean.Fragen.Unternehmensabgaben
 import AustrianLawLean.Fragen.Unternehmenssteuern
 import AustrianLawLean.Fragen.Urheberrecht
 import AustrianLawLean.Fragen.Urlaub
+import AustrianLawLean.Fragen.UrlaubImAlltag
 import AustrianLawLean.Fragen.Urlaubskarenz
 import AustrianLawLean.Fragen.UStGSonderregelungenAllaussagen
 import AustrianLawLean.Fragen.VeranlagungAllaussagen
@@ -5171,8 +5173,13 @@ import AustrianLawLean.UrhG.Nutzung
 import AustrianLawLean.UrhG.Schutzdauer
 import AustrianLawLean.UrhG.Werk
 import AustrianLawLean.UrlG.Anspruch
+import AustrianLawLean.UrlG.Antritt2
+import AustrianLawLean.UrlG.DiagrammKrankImUrlaub
 import AustrianLawLean.UrlG.Ersatzleistung
+import AustrianLawLean.UrlG.Geltung1
+import AustrianLawLean.UrlG.Nachtschwerarbeit10a
 import AustrianLawLean.UrlG.Pflegefreistellung
+import AustrianLawLean.UrlG.Pflegeurlaub16
 import AustrianLawLean.UrlG.Urlaubsentgelt
 import AustrianLawLean.UrlG.Verjaehrung
 import AustrianLawLean.UStG.Anlagegold
