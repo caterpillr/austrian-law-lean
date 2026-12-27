@@ -20,7 +20,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 91a, 91b, 91c 
 ## Befunde
 
 * **Bei Observationen genügt die Meldung** (`spg_rsb_meldung`): Eine Zustimmung des Rechtsschutzbeauftragten verlangt das SPG nicht.
-* **Kameras an öffentlichen Plätzen dürfen erst nach drei Werktagen filmen** (`spg_rsb_start`), außer er äußert sich früher. Samstage zählen nicht mit. Auch eine ablehnende Äußerung hält den Einsatz nach diesem Wortlaut nicht auf.
+* **Kameras an öffentlichen Plätzen dürfen erst nach drei Werktagen filmen** (`spg_rsb_start`), außer er äußert sich früher zustimmend. Samstage zählen nicht mit. Nach Ablauf der Frist hält nach dem Wortlaut auch eine ablehnende Äußerung den Einsatz nicht auf.
 * **Kein Geheimnis vor ihm** (`spg_rsb_einsicht`), mit einer Ausnahme: Die Identität bestimmter Zeugen, die nach § 162 StPO geschützt sind, erfährt er nicht.
 * **Seine Rechte sind besonders geschützt** (`spg_rsb_zweidrittel`): Der Nationalrat kann sie nur mit Zweidrittelmehrheit einschränken.
 * **Wer im Dienst Richter, Staatsanwalt oder eingetragener Rechtsanwalt ist, kann es nicht werden** (`spg_rsb_bestellung`).
@@ -28,12 +28,13 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 91a, 91b, 91c 
 ## Auslegung
 
 * **In Kenntnis setzen:** Bei Observation und verdeckter Ermittlung nennt § 91c Abs 1 Satz 1 keinen Zeitpunkt, bei Handyortung und Netzbetreibern verlangt Satz 2 die Meldung ehestmöglich.
+* **Ablehnende Äußerung vor Ablauf der Frist:** Das Gesetz verlangt eine »entsprechende« Äußerung. Ob damit nur eine zustimmende gemeint ist, sagt es nicht; das Modell antwortet `offen`.
 * **Drei Werktage:** Das Modell zählt nur volle Werktage, die schon vergangen sind.
 * **Zwei Drittel:** Gerechnet wird mit 183 Abgeordneten (§ 1 Abs 1 NRWO).
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder, in dieser Zusammensetzung seit 30. September 2025. Die Bestellung ohne Wiederbestellung gilt nur für Bestellungen nach dem Inkrafttreten von BGBl. I Nr. 148/2021 (§ 96 Abs 10).
+* Das Modell gibt die geltende Fassung wieder, in dieser Zusammensetzung seit 30. September 2025. Die Bestellung ohne Wiederbestellung gilt nur für Bestellungen nach dem Inkrafttreten von BGBl. I Nr. 148/2021 (§ 96 Abs 10). Für frühere Tage sind die Antworten nicht geprüft.
 
 ## Nicht modelliert
 
@@ -191,13 +192,25 @@ def Massnahme.mussPruefen (m : Massnahme) : Bool := match m.einbindung with
   | .inKenntnis | .ehestmoeglichInformieren => true
   | _ => false
 
-/-- § 91c Abs 2 Satz 3, Abs 3 Satz 2: Darf die Polizei schon beginnen? `geaeussert`: Seine Äußerung liegt vor. `werktage`, `tage`: volle Werktage ohne Samstag und volle Tage seit der Gelegenheit zur Äußerung.
+/-- Was der Rechtsschutzbeauftragte bisher gesagt hat. -/
+inductive Aeusserung where
+  | keine
+  | zustimmend
+  | ablehnend
+  deriving DecidableEq, Repr
+
+/-- § 91c Abs 2 Satz 3, Abs 3 Satz 2: Darf die Polizei schon beginnen, soweit es auf seine Einbindung ankommt? `werktage`, `tage`: volle Werktage ohne Samstag und volle Tage seit der Gelegenheit zur Äußerung.
     * @key p91c/abs2/satz3
     * @key p91c/abs3/satz2 -/
-def Massnahme.darfBeginnen (m : Massnahme) (geaeussert : Bool) (werktage tage : Nat) : Bool := match m.einbindung with
-  | .inKenntnis | .ehestmoeglichInformieren => true
-  | .vorherWerktage n => geaeussert || decide (n ≤ werktage)
-  | .vorherTage n => geaeussert || decide (n ≤ tage)
+def Massnahme.darfBeginnen (m : Massnahme) (a : Aeusserung) (werktage tage : Nat) : Wertung :=
+  let vorFristende : Wertung := match a with
+    | .keine => nein
+    | .zustimmend => ja
+    | .ablehnend => offen
+  match m.einbindung with
+  | .inKenntnis | .ehestmoeglichInformieren => ja
+  | .vorherWerktage n => if n ≤ werktage then ja else vorFristende
+  | .vorherTage n => if n ≤ tage then ja else vorFristende
 
 /-! ## Was er darf und muss -/
 
@@ -269,10 +282,11 @@ theorem spg_rsb_meldung :
     Massnahme.kennzeichenErstmals.einbindung = .vorherTage 14 ∧ Massnahme.observation.mussPruefen = true ∧ Massnahme.handyortung.mussPruefen = true ∧ Massnahme.kameraOeffentlicherOrt.mussPruefen = false ∧ Massnahme.kennzeichenErstmals.mussPruefen = false := by
   decide
 
-/-- Befund: Eine Observation darf sofort beginnen. Eine Kamera am Platz erst nach seiner Äußerung oder nach drei Werktagen, die erste Kennzeichenerfassung nach zwei Wochen. -/
+/-- Befund: Eine Observation darf sofort beginnen. Eine Kamera am Platz erst, wenn er zustimmt oder drei Werktage vorbei sind, die erste Kennzeichenerfassung nach zwei Wochen. Lehnt er vorher ab, ist es bis dahin `offen`. -/
 theorem spg_rsb_start :
-    Massnahme.observation.darfBeginnen false 0 0 = true ∧ Massnahme.handyortung.darfBeginnen false 0 0 = true ∧ Massnahme.kameraOeffentlicherOrt.darfBeginnen false 2 4 = false ∧ Massnahme.kameraOeffentlicherOrt.darfBeginnen false 3 3 = true ∧
-    Massnahme.kameraOeffentlicherOrt.darfBeginnen true 0 0 = true ∧ Massnahme.kennzeichenErstmals.darfBeginnen false 9 13 = false ∧ Massnahme.kennzeichenErstmals.darfBeginnen false 9 14 = true ∧ Massnahme.kennzeichenErstmals.darfBeginnen true 0 1 = true := by
+    Massnahme.observation.darfBeginnen .keine 0 0 = ja ∧ Massnahme.handyortung.darfBeginnen .keine 0 0 = ja ∧ Massnahme.kameraOeffentlicherOrt.darfBeginnen .keine 2 4 = nein ∧ Massnahme.kameraOeffentlicherOrt.darfBeginnen .keine 3 3 = ja ∧
+    Massnahme.kameraOeffentlicherOrt.darfBeginnen .zustimmend 0 0 = ja ∧ Massnahme.kameraOeffentlicherOrt.darfBeginnen .ablehnend 2 4 = offen ∧ Massnahme.kameraOeffentlicherOrt.darfBeginnen .ablehnend 3 5 = ja ∧
+    Massnahme.kennzeichenErstmals.darfBeginnen .keine 9 13 = nein ∧ Massnahme.kennzeichenErstmals.darfBeginnen .keine 9 14 = ja ∧ Massnahme.kennzeichenErstmals.darfBeginnen .zustimmend 0 1 = ja ∧ Massnahme.kennzeichenErstmals.darfBeginnen .ablehnend 9 13 = offen := by
   decide
 
 /-- Befund: Er bekommt alles, was er für seine Aufgabe braucht, außer der geschützten Identität eines Zeugen. -/

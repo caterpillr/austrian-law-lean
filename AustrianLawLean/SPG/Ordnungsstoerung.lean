@@ -45,7 +45,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 81 und 85 SPG.
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder. Die Fassung mit dem berechtigten Ärgernis gilt seit 1. August 2016 (BGBl. I Nr. 61/2016), Abs 1a seit 15. August 2018, die Obergrenze von 750 Euro seit 1. August 2026 (BGBl. I Nr. 62/2026). Für frühere Taten nennt das Modell keine Strafe.
+* Das Modell gibt die geltende Fassung wieder. Die Fassung mit dem berechtigten Ärgernis gilt seit 1. August 2016 (BGBl. I Nr. 61/2016), Abs 1a seit 15. August 2018, die Obergrenze von 750 Euro seit 1. August 2026 (BGBl. I Nr. 62/2026). Für frühere Taten nennt das Modell keine Strafe; auch die übrigen Antworten sind für frühere Tage nicht geprüft.
 
 ## Nicht modelliert
 
@@ -153,9 +153,9 @@ def Anspruchsteller.bekommtSie (a : Anspruchsteller) (verlangt : Bool) : Wertung
   | .stoerer w => nicht w
   | .anderer n k => und n k)
 
-/-- § 81 Abs 5: Darf man die Sache direkt bei den Polizisten verlangen, die sie verwahren? Dieses Recht nennt das Gesetz nur für den, dem sie abgenommen wurde.
+/-- § 81 Abs 5: Darf man die Sache direkt bei den Polizisten verlangen, die sie verwahren? Dieses Recht nennt das Gesetz für den, dem sie abgenommen wurde; zu anderen schweigt es.
     * @key p81/abs5 -/
-def verlangenBeiPolizisten (selbstAbgenommen schonBeiBehoerde : Bool) : Bool := selbstAbgenommen && !schonBeiBehoerde
+def verlangenBeiPolizisten (selbstAbgenommen schonBeiBehoerde : Bool) : Wertung := if schonBeiBehoerde then nein else if selbstAbgenommen then ja else offen
 
 /-- § 81 Abs 6 Satz 1: Gilt eine nicht ausgefolgte Sache am Tag `tag` als verfallen? `verlangt`: Tag, an dem sie verlangt wurde. `aufgefordertUndNichtGeholt`: Der Berechtigte wurde innerhalb der sechs Monate nachweislich aufgefordert und hat das Abholen unterlassen.
     * @key p81/abs6/satz1 -/
@@ -200,7 +200,7 @@ theorem spg_ordnungsstoerung_festnahme :
 theorem spg_stoerung_sachen :
     (Anspruchsteller.stoerer nein).bekommtSie true = ja ∧ (Anspruchsteller.stoerer ja).bekommtSie true = nein ∧ (Anspruchsteller.stoerer nein).bekommtSie false = nein ∧
     (Anspruchsteller.anderer ja ja).bekommtSie true = ja ∧ (Anspruchsteller.anderer nein ja).bekommtSie true = nein ∧ (Anspruchsteller.anderer ja nein).bekommtSie true = nein ∧
-    verlangenBeiPolizisten true false = true ∧ verlangenBeiPolizisten true true = false ∧ verlangenBeiPolizisten false false = false := by
+    verlangenBeiPolizisten true false = ja ∧ verlangenBeiPolizisten true true = nein ∧ verlangenBeiPolizisten false false = offen := by
   decide
 
 /-- Befund: Abgenommen am 10. Jänner 2026: Ohne Verlangen ist die Sache ab 11. Juli verfallen. Rechtzeitig verlangt bleibt sie dem Berechtigten, außer er holt sie trotz Aufforderung nicht ab. Endet die Frist am Samstag, ist der Montag danach `offen`. -/

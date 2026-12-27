@@ -40,7 +40,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 92 und 92a SPG
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder: § 92 seit 1. September 2013, § 92a seit 23. Juli 2024.
+* Das Modell gibt die geltende Fassung wieder: § 92 seit 1. September 2013, § 92a seit 23. Juli 2024. Für frühere Tage sind die Antworten nicht geprüft.
 
 ## Nicht modelliert
 
@@ -118,7 +118,7 @@ inductive Einsatzgrund where
   | notmeldung (falsch vorsaetzlich : Wertung)
   /-- Er hat sich selbst einer Gefahr für Leben oder Gesundheit ausgesetzt. -/
   | selbstInGefahr (grobFahrlaessigOderVorsaetzlich : Wertung)
-  /-- Ein anderer hat ihn gerufen oder in Gefahr gebracht. -/
+  /-- Etwas anderes, etwa hat ein anderer ihn in Gefahr gebracht. -/
   | andere
   deriving DecidableEq, Repr
 

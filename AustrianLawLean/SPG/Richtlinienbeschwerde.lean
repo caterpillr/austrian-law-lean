@@ -38,7 +38,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach § 89 SPG.
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder, ab 1. September 2025. Für Verlangen bis 31. August 2025 nennt es zusätzlich den alten Abs 4.
+* Das Modell gibt die geltende Fassung wieder, ab 1. September 2025. Für Verlangen bis 31. August 2025 nennt es zusätzlich den alten Abs 4. Im Übrigen sind die Antworten für frühere Tage nicht geprüft.
 
 ## Nicht modelliert
 

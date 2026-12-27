@@ -40,7 +40,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 83a, 83b, 84 u
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder: § 84 seit 1. Dezember 2021, die Obergrenze von 750 Euro in §§ 83a und 83b seit 1. August 2026, vorher 500 Euro.
+* Das Modell gibt die geltende Fassung wieder: § 84 seit 1. Dezember 2021, die Obergrenze von 750 Euro in §§ 83a und 83b seit 1. August 2026, vorher 500 Euro. Für frühere Tage sind die Antworten nicht geprüft.
 
 ## Nicht modelliert
 

@@ -48,7 +48,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 82 und 83 SPG.
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder. § 82 ohne die Behinderung der Amtshandlung gilt seit 1. August 2016 (BGBl. I Nr. 61/2016), die Obergrenze von 750 Euro seit 1. August 2026 (BGBl. I Nr. 62/2026).
+* Das Modell gibt die geltende Fassung wieder. § 82 ohne die Behinderung der Amtshandlung gilt seit 1. August 2016 (BGBl. I Nr. 61/2016), die Obergrenze von 750 Euro seit 1. August 2026 (BGBl. I Nr. 62/2026). Für frühere Tage sind die Antworten nicht geprüft.
 
 ## Nicht modelliert
 

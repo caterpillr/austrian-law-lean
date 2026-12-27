@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 # Kameras an öffentlichen Orten und Schlussbestimmungen: Was müssen Betreiber der Behörde melden? (§§ 93 bis 98 SPG)
 
 Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fassung am 27. Dezember 2026. § 93 (`NOR40135066`) in Kraft ab 1. Juli 2012, § 93a (`NOR40202154`) in Kraft ab 1. März 2019, § 94 (`NOR40279871`) in Kraft ab 30. Juli 2026,
-§ 95 (`NOR12063397`) in Kraft ab 1. Mai 1993, § 96 (`NOR40271549`) in Kraft ab 30. September 2025, § 97 (`NOR40217795`) und § 98 (`NOR40217796`) in Kraft ab 1. Jänner 2020; § 94a (`NOR40243228`) in Kraft ab DAT94A.
+§ 95 (`NOR12063397`) in Kraft ab 1. Mai 1993, § 96 (`NOR40271549`) in Kraft ab 30. September 2025, § 97 (`NOR40217795`) und § 98 (`NOR40217796`) in Kraft ab 1. Jänner 2020; § 94a (`NOR40243228`) in Kraft ab 14. April 2022.
 
 * **Kameras melden:** Gemeinden, Verkehrsbetriebe und andere Unternehmen mit öffentlichem Versorgungsauftrag müssen der Sicherheitsbehörde sagen, dass sie einen öffentlichen Ort filmen.
 * **Aufheben:** Die Behörde kann mit Bescheid verlangen, dass sie die Aufnahmen aufbewahren, höchstens vier Wochen lang.
@@ -29,7 +29,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 93 bis 98 SPG.
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder; § 93a gilt so seit 1. März 2019.
+* Das Modell gibt die geltende Fassung wieder; § 93a gilt so seit 1. März 2019. Für frühere Tage sind die Antworten nicht geprüft.
 
 ## Nicht modelliert
 

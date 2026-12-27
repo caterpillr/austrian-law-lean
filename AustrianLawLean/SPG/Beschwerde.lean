@@ -42,7 +42,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 87, 88, 90 und
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder: §§ 88 und 91 seit 1. Jänner 2014, § 90 seit 25. Mai 2018. Die Fristen sind mit den Feiertagen der Jahre des Kalenders `AVG.Fristen.kalender2026` gerechnet.
+* Das Modell gibt die geltende Fassung wieder: §§ 88 und 91 seit 1. Jänner 2014, § 90 seit 25. Mai 2018. Die Fristen sind mit den Feiertagen der Jahre des Kalenders `AVG.Fristen.kalender2026` gerechnet. Für frühere Tage sind die Antworten nicht geprüft.
 
 ## Nicht modelliert
 
