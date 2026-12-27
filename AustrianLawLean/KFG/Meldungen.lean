@@ -50,33 +50,15 @@ Keine Entscheidung wurde für die hier gerechneten Regeln ausgewertet; das Modul
 
 ## Nicht modelliert
 
-* Änderungen der Genehmigungsdaten, Motortausch (Abs 2), Ersatztafel und Überstellungsfahrten (§ 51 Abs 3).
+* Änderungen der Genehmigungsdaten.
 
 ## Stellen
 
-Nur die genannten Fristen sind modelliert.
+Nur die genannten Fristen sind modelliert. Motortausch (§ 42 Abs 2 und 3) rechnet `KFG.Zulassungsschein`, Abmeldung (§ 43) `KFG.Abmeldung`, Verlust der Tafeln (§ 51) `KFG.Kennzeichentafeln`.
 
 @nicht-modelliert p42/abs1/satz2: keine Meldefrist dieses Moduls
 @nicht-modelliert p42/abs1a/satz2: keine Meldefrist dieses Moduls
 @nicht-modelliert p42/abs1a/satz3: keine Meldefrist dieses Moduls
-@nicht-modelliert p42/abs2: keine Meldefrist dieses Moduls
-@nicht-modelliert p42/abs3: keine Meldefrist dieses Moduls
-@nicht-modelliert p43/abs1: keine Meldefrist dieses Moduls
-@nicht-modelliert p43/abs1a: keine Meldefrist dieses Moduls
-@nicht-modelliert p43/abs1b: keine Meldefrist dieses Moduls
-@nicht-modelliert p43/abs2: keine Meldefrist dieses Moduls
-@nicht-modelliert p43/abs2a: keine Meldefrist dieses Moduls
-@nicht-modelliert p43/abs3: keine Meldefrist dieses Moduls
-@nicht-modelliert p43/abs4/lita: keine Meldefrist dieses Moduls
-@nicht-modelliert p43/abs4/litc: keine Meldefrist dieses Moduls
-@nicht-modelliert p43/abs4/litd: keine Meldefrist dieses Moduls
-@nicht-modelliert p43/abs4/satz1: keine Meldefrist dieses Moduls
-@nicht-modelliert p43/abs5: keine Meldefrist dieses Moduls
-@nicht-modelliert p43/abs7: keine Meldefrist dieses Moduls
-@nicht-modelliert p43/abs8: keine Meldefrist dieses Moduls
-@nicht-modelliert p51/abs2: keine Meldefrist dieses Moduls
-@nicht-modelliert p51/abs3: keine Meldefrist dieses Moduls
-@nicht-modelliert p51/abs4: keine Meldefrist dieses Moduls
 
 Keine Rechtsauskunft. Siehe README.
 -/
