@@ -167,6 +167,7 @@
         "AustrianLawLean/BAO/Abgabentermine.lean",
         "AustrianLawLean/FLAG/Anpassung.lean",
         "AustrianLawLean/FLAG/Dienstgeberbeitrag.lean",
+        "AustrianLawLean/FLAG/Lehrlingsfahrten.lean",
         "AustrianLawLean/FLAG/Staatsbuergerschaft.lean"
       ],
       "notiz": "Abs 72 Z 2 zitiert (Außerkrafttreten § 41 Abs 4 lit f mit 2028-01-01)"

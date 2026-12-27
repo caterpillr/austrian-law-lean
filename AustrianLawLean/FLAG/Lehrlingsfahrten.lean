@@ -3,7 +3,7 @@ import AustrianLawLean.BAO.Fristen
 /-!
 # Freifahrt und Fahrtenbeihilfe für Lehrlinge (§§ 30j bis 30q FLAG 1967)
 
-Fassung: RIS, Familienlastenausgleichsgesetz 1967 (Gesetzesnummer `10008220`), geltende Fassung am 27. Dezember 2026. § 30j (`NOR40269651`), § 30k (`NOR40143525`), § 30l (`NOR12095407`), § 30m (`NOR40124762`), § 30n (`NOR40269652`), § 30o (`NOR40269653`), § 30p (`NOR40217817`), § 30q (`NOR12109686`). § 30n Abs 1 gilt ab 1. Jänner 2026 (§ 55 Abs 69 Z 2).
+Fassung: RIS, Familienlastenausgleichsgesetz 1967 (Gesetzesnummer `10008220`), geltende Fassung am 27. Dezember 2026. § 30j (`NOR40269651`), § 30k (`NOR40143525`), § 30l (`NOR12095407`), § 30m (`NOR40124762`), § 30n (`NOR40269652`), § 30o (`NOR40269653`), § 30p (`NOR40217817`), § 30q (`NOR12109686`), § 55 (`NOR40280955`). § 30n Abs 1 gilt ab 1. Jänner 2026 (§ 55 Abs 69 Z 2).
 
 * **Freifahrt:** zwischen Wohnung und Lehrbetrieb, solange Familienbeihilfe zusteht, längstens bis zum Ende des Monats, in dem der Lehrling 24 wird. Eigenanteil: 29,60 Euro je Lehrjahr.
 * **Fahrtenbeihilfe:** Geld, wenn keine Freifahrt möglich ist. Ab 2 km Weg und mindestens drei Fahrten pro Woche 24 Euro im Monat, über 10 km 36 Euro, für höchstens neun Monate im Jahr.
