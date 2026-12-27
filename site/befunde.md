@@ -29,6 +29,8 @@ im Modell, keine Rechtsauskunft.
 
 ## 2. Ausbildung, Arbeit und Soziales
 
+- **Nicht immer: Mit einem kleinen Lieferwagen im Inland sind es nur acht Stunden Lenkzeit am Tag, außer Kollektivvertrag oder, wo keiner gilt, Betriebsvereinbarung lassen mehr zu.** Dann sind es neun und zweimal in der Woche zehn Stunden. Die neun Stunden der EU-Regeln gelten für große Fahrzeuge und im Ausland schon ab über 2,5 Tonnen (§ 14a AZG).
+- **Nicht sicher: Ob Verstöße des Arbeitgebers gegen die EU-Lenkzeiten den Ersatz mindern, den ein Fahrer nach einem Unfall schuldet.** Das Arbeitszeitgesetz verweist dafür noch auf eine alte Zählung der Strafbestimmung. Ein Mitverschulden des Arbeitgebers kann den Ersatz trotzdem mindern (§ 15f AZG).
 - **Nein: Am 8. Dezember müssen Erwachsene nicht im gewöhnlichen Verkauf mitarbeiten, wenn sie nicht wollen.** An einem Werktag darf man sie dort beschäftigen, aber sie können ohne Angabe von Gründen ablehnen und dürfen deswegen nicht benachteiligt werden. Für Jugendliche und für Notfälle gelten andere Regeln (§ 13a ARG).
 - **Nicht immer: Die vier zusätzlichen Arbeitswochenenden im Jahr können Sie nicht in jedem Fall ablehnen.** Sicher geht es, wenn es keinen Betriebsrat gibt und Sie selbst schriftlich zugestimmt haben. Gibt es eine Betriebsvereinbarung, sagt das Gesetz über ein Ablehnungsrecht nichts (§ 12b ARG).
 - **Nein: Auf der Großbaustelle und bei Tageszeitungen gilt nicht dasselbe.** Ein Kollektivvertrag kann die wöchentliche Ruhe auf im öffentlichen Interesse betriebenen Großbaustellen in einzelnen Wochen ganz entfallen lassen, solange im Schnitt von vier Wochen 36 Stunden bleiben. Bei Zeitungen darf er sie bei demselben Schnitt nur bis auf 24 Stunden kürzen (§ 5 Abs 5 und 6 ARG).
