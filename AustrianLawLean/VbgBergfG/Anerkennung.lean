@@ -38,6 +38,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   zusammengerechnet (Lesart: „eines Bergführers oder eines Sportkletterlehrers“, bei nur zusammen ausreichend `offen`).
 
 * § 11 Abs 4 gilt nach § 20 Abs 3 nicht für die Anerkennung der Anwärter; `anerkennungBesteht` ist für sie nicht gedacht.
+* Die auflösende Bedingung wirkt durch den Bescheid; das Modell nimmt an, dass er sie ausspricht (§ 11 Abs 4).
+* Fristende: § 902 Abs 2 ABGB, für behördliche Fristen auch § 32 Abs 2 AVG (hier dasselbe Ergebnis).
 
 ## Befunde
 
@@ -48,12 +50,14 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * § 8 Abs 1 Satz 2, 4 und 5 (Vertreter des Landes, Bestellung auf fünf Jahre, Befangenheit nach § 7 Abs 1 AVG), Abs 3 (Abberufung),
   Abs 4 (Prüfungsverordnung, nicht gelesen).
-* §§ 5 bis 7 (Prüfungsgegenstände), § 9 (Ausbildungskurse durch Verordnung), § 10 (Ersatz durch Verordnung oder Bescheid), § 11 Abs 1,
+* §§ 5 bis 7 (Prüfungsgegenstände; die Zulassungsregeln in Abs 2, Teilnahme an der Ausbildung und Versagung mit Bescheid, sind nicht
+  gerechnet), § 9 (Ausbildungskurse durch Verordnung; Zulassung nach Abs 3 nicht gerechnet), § 10 (Ersatz durch Verordnung oder
+  Bescheid; Abs 4, Nachholen nur der nicht anerkannten Gegenstände, nicht gerechnet), § 11 Abs 1,
   2, 6 und 7, § 24 Abs 1 bis 4; § 24 Abs 5 lit b (Wahlrecht des Wanderführers zwischen Prüfung und Lehrgang) ohne eigene Funktion.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 8, 11, 44 Vbg. Bergführergesetz | `vier_jahre`, `anpassungslehrgang_offen`
+-- Modultabelle: §§ 8, 11, 44 Vbg. Bergführergesetz | `vier_jahre`, `sechs_monate`
 
 namespace AustrianLawLean.VbgBergfG.Anerkennung
 
@@ -111,7 +115,8 @@ inductive Ausgleich where
   | anpassungslehrgang
   deriving DecidableEq, Repr
 
-/-- § 11 Abs 4: Besteht die Anerkennung am Tag `tag` noch? `abgelegt`: Tag der erfolgreichen Eignungsprüfung. -/
+/-- § 11 Abs 4: Besteht die Anerkennung am Tag `tag` noch? `abgelegt`: Tag der erfolgreichen Eignungsprüfung. Annahme: Der Bescheid
+    hat die auflösende Bedingung ausgesprochen. -/
 def anerkennungBesteht (anerkannt tag : Datum) (a : Ausgleich) (abgelegt : Option Datum) : Option Wertung :=
   if Datum.lt tag anerkannt then none else
   ab geltungsbeginn2016 anerkannt <|
@@ -132,7 +137,7 @@ theorem vier_jahre :
     anerkennungBesteht ⟨2022, 3, 2⟩ ⟨2027, 1, 1⟩ .eignungspruefung (some ⟨2026, 3, 3⟩) = some .nein ∧
     anerkennungBesteht ⟨2022, 3, 2⟩ ⟨2022, 3, 1⟩ .eignungspruefung none = none := by decide +kernel
 
-/-- § 11 Abs 4 nennt für den Anpassungslehrgang keine Bedingung. -/
+/-- § 11 Abs 4 nennt für den Anpassungslehrgang keine Bedingung (entfaltet nur die Definition). -/
 theorem anpassungslehrgang_offen (anerkannt tag : Datum) (g : Option Datum) (h : Datum.lt tag anerkannt = false)
     (hb : Datum.le geltungsbeginn2016 anerkannt = true) :
     anerkennungBesteht anerkannt tag .anpassungslehrgang g = some .offen := by

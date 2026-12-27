@@ -42,13 +42,15 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * **Auslagenersatz im Freundeskreis:** lit a verlangt „ohne jede Art von Entgelt“; lit e, f und h lassen Entgelt bis zur Höhe der
   Auslagen zu (`freundeskreis_auslagen_offen`).
-* **Haftpflicht entscheidet:** Ein Verein, der ohne Haftpflichtversicherung führt, ist nicht ausgenommen, auch wenn er nur die
-  Auslagen verlangt (`verein_ohne_versicherung`).
+* **Haftpflicht entscheidet bei lit e bis i:** Ein Verein, der ohne Haftpflichtversicherung führt, ist nicht nach lit f ausgenommen,
+  auch wenn er nur die Auslagen verlangt (`verein_ohne_versicherung`). Andere Ausnahmen, etwa lit j (leicht begehbare Wege) oder
+  lit k (Kletterwände), brauchen keine Versicherung und bleiben möglich.
 
 ## Nicht modelliert
 
 * lit d (Rahmen der Berechtigung nach dem Schischulgesetz) und lit i (ob die Tätigkeit der Ausbildung entspricht) nur als
-  Eingabe des Merkmals; lit b und c nur als Eingabe, ob der Rahmen vorliegt; lit g ebenso, ob befugte Höhlenführer führen.
+  Eingabe des Merkmals; lit b und c nur als Eingabe, ob der Rahmen vorliegt; lit g ebenso, ob befugte Höhlenführer führen
+  und ob es in oder auf dem Weg zu Höhlen geschieht.
 * § 1 Abs 3 Satz 1 und 3 (Ausweisen gegenüber Beauftragten) ohne eigene Rechnung; die Übertretung nach § 46
   Abs 1 lit b ist nicht gerechnet.
 
@@ -69,7 +71,7 @@ inductive Ausnahme where
   /-- lit b, c, d: dienstlich, Schule oder Kindergarten, Schischule. -/
   | sonstigerRahmen (liegtVor : Wertung)
   /-- lit g: befugte Höhlenführer. -/
-  | hoehlenfuehrer (befugt : Wertung)
+  | hoehlenfuehrer (befugt : Wertung) (inOderZurHoehle : Bool)
   /-- lit e: gemeinnützige Jugendorganisation für ihre Mitglieder. -/
   | jugendorganisation (gemeinnuetzig : Wertung) (mitglieder : Bool) (befaehigt : Wertung) (entgelt auslagen : Nat)
   /-- lit f: alpiner Verein oder Kletterverein, Mitglieder, satzungsmäßige Tätigkeit. -/
@@ -86,7 +88,7 @@ inductive Ausnahme where
 
 /-- lit e bis i (samt lit g, Höhlenführer) brauchen die Haftpflichtversicherung nach § 16. -/
 def brauchtVersicherung : Ausnahme → Bool
-  | .jugendorganisation .. | .verein .. | .einrichtung .. | .naturvermittlung _ | .hoehlenfuehrer _ => true
+  | .jugendorganisation .. | .verein .. | .einrichtung .. | .naturvermittlung _ | .hoehlenfuehrer .. => true
   | .sonstigerRahmen _ => false
   | _ => false
 
@@ -95,7 +97,7 @@ def merkmale : Ausnahme → Wertung
   | .familieFreunde g e a =>
     if e = 0 then g else if e ≤ a then g.und .offen else .nein
   | .sonstigerRahmen v => v
-  | .hoehlenfuehrer w => w
+  | .hoehlenfuehrer w inZur => if inZur then w else .nein
   | .jugendorganisation gn m b e a => if m && decide (e ≤ a) then gn.und b else .nein
   | .verein gn m s wk b e a =>
     if m && s && (wk || decide (e ≤ a)) then gn.und b else .nein
@@ -105,7 +107,8 @@ def merkmale : Ausnahme → Wertung
   | .kletterwand kuenstlich punkte automat hoehe =>
     if kuenstlich && ((!punkte && hoehe) || (punkte && automat)) then .ja else .nein
 
-/-- § 1 Abs 2: Ist die Tätigkeit vom Geltungsbereich ausgenommen? `versichert`: Haftpflichtversicherung im Sinn des § 16. -/
+/-- § 1 Abs 2: Ist die Tätigkeit nach dem angerufenen Buchstaben vom Geltungsbereich ausgenommen? `nein` schließt andere Buchstaben
+    nicht aus. `versichert`: Haftpflichtversicherung im Sinn des § 16. -/
 def ausgenommen (tag : Datum) (a : Ausnahme) (versichert : Bool) : Option Wertung :=
   ab geltungsbeginn2020 tag <|
     if brauchtVersicherung a && !versichert then .nein else merkmale a
@@ -144,8 +147,9 @@ example : ausgenommen ⟨2026, 7, 1⟩ (.leichterWeg .ja) false = ausgenommen �
 
 /-- lit e, h, i: beide Seiten. -/
 theorem jugend_einrichtung_natur :
-    ausgenommen ⟨2026, 7, 1⟩ (.hoehlenfuehrer .ja) false = some .nein ∧
-    ausgenommen ⟨2026, 7, 1⟩ (.hoehlenfuehrer .ja) true = some .ja ∧
+    ausgenommen ⟨2026, 7, 1⟩ (.hoehlenfuehrer .ja true) false = some .nein ∧
+    ausgenommen ⟨2026, 7, 1⟩ (.hoehlenfuehrer .ja true) true = some .ja ∧
+    ausgenommen ⟨2026, 7, 1⟩ (.hoehlenfuehrer .ja false) true = some .nein ∧
     ausgenommen ⟨2026, 7, 1⟩ (.jugendorganisation .nein true .ja 0 0) true = some .nein ∧
     ausgenommen ⟨2026, 7, 1⟩ (.jugendorganisation .ja false .ja 0 0) true = some .nein ∧
     ausgenommen ⟨2026, 7, 1⟩ (.verein .nein true true false .ja 0 0) true = some .nein ∧

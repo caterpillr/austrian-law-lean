@@ -38,12 +38,13 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   strafbar (`nein`); Übertretungen nach anderen Gesetzen und lit p (Verordnungen) bleiben unberührt.
 * lit n: Sicher erfasst sind Führer mit § 21 Abs 7, Wanderführer mit § 23 Abs 6 und Betreiber mit § 34 Abs 3; andere Zuordnungen
   und die übrigen Pflichten im Ausflugsverkehr bleiben `offen`.
+  Ebenso `offen` ist § 34 Abs 3 für Lehrkräfte: Er bindet auch sie, lit n nennt sie nur, soweit sie Führer oder Wanderführer sind.
 * Ein Bewilligungsinhaber, der zugleich als Führer tätig ist, wird nur nach der angegebenen Rolle beurteilt.
 
 ## Befunde
 
 * **§ 14 Abs 1 ist für Führer nicht unter Strafe:** lit d bis f nennen § 14 Abs 2 und 3, nicht Abs 1 (vor allem für die Sicherheit zu
-  sorgen); für Lehrkräfte von Schulen nennt lit l den ganzen § 14 (`sicherheitspflicht_abs1`).
+  sorgen); für Lehrkräfte von Schulen nennt lit l beim Unterricht (§ 30 Abs 1) den ganzen § 14 (`sicherheitspflicht_abs1`).
 * **Persönliche Führung ohne Strafe:** § 13 Abs 3 steht in keinem der Buchstaben (`persoenlich_ohne_strafe`).
 * **Anwärter und Versicherung:** § 20 Abs 6 erstreckt die Versicherungspflicht des § 16 auf Anwärter, lit g nennt nur § 20 Abs 5
   (`anwaerter_versicherung_ohne_strafe`).
@@ -119,6 +120,7 @@ def genannt : Rolle → Pflicht → Wertung
   | .lehrkraft, p =>
     match p with
     | .p30Abs3 | .p13Abs1 | .p13Abs5 | .p14Abs1 | .p14Abs2 | .p14Abs3 | .p15Abs2bis4 => .ja
+    | .p34Abs3 => .offen
     | _ => .nein
   | .ausflugFuehrer, p =>
     match p with
@@ -201,7 +203,8 @@ theorem ausflug_ausweisen :
     strafbar ⟨2026, 7, 1⟩ .ausflugWanderfuehrer .p23Abs6 = some .ja ∧
     strafbar ⟨2026, 7, 1⟩ .ausflugBetreiber .p34Abs3 = some .ja ∧
     strafbar ⟨2026, 7, 1⟩ .ausflugFuehrer .p23Abs6 = some .offen ∧
-    strafbar ⟨2026, 7, 1⟩ .ausflugBetreiber .p21Abs7 = some .offen := by decide
+    strafbar ⟨2026, 7, 1⟩ .ausflugBetreiber .p21Abs7 = some .offen ∧
+    strafbar ⟨2026, 7, 1⟩ .lehrkraft .p34Abs3 = some .offen := by decide
 
 /-- Der Buchstabe des § 46 Abs 1, soweit es für die Mitwirkung der Bundespolizei darauf ankommt. -/
 inductive Delikt where

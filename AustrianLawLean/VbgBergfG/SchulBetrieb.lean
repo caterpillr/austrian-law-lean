@@ -1,7 +1,7 @@
 import AustrianLawLean.VbgBergfG.Befugnis
 
 /-!
-# Vorarlberger Bergführergesetz: Betrieb der Schulen (§§ 27 Abs 3 und 6, 28, 29 Abs 1 bis 3, 31, 33 Abs 1 und 4)
+# Vorarlberger Bergführergesetz: Betrieb der Schulen (§§ 27 Abs 3 und 6, 28, 29 Abs 1 bis 3, 31, 33 Abs 4)
 
 Fassung: RIS, Landesrecht Vorarlberg, Gesetzesnummer `20000436` (Abruf 27. Dezember 2026). Dokumentnummern: § 27 `LVB40039725`,
 § 28 `LVB40039726`, § 29 `LVB40039727`, § 30 `LVB40039728`, § 33 `LVB40039730` (je ab 1. März 2020), § 31 `LVB40011850` (ab 13. Mai
@@ -43,7 +43,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * § 28 Abs 2 und 3 (Anzeigen ohne Frist), § 30 Abs 1 (Verweis auf §§ 13 bis 15, nicht gerechnet), § 30 Abs 2
   (Anzeige ohne Frist, ohne Funktion), § 30 Abs 3 (Ausweisen), § 31 Abs 2 und 3 (Mindestsumme durch Verordnung, Überwachung), § 32
-  (Lehrstoff: Katalog).
+  (Lehrstoff: Katalog), § 33 Abs 1 (Verzicht auf die Bewilligung).
 * Die fachliche Befähigung selbst (§§ 5 bis 11, 24) ist Eingabe (Teile in `VbgBergfG.Anerkennung`); die Gehilfen an Kletterwänden mit ihrer
   Anzeigefrist in `VbgBergfG.Schulen`.
 

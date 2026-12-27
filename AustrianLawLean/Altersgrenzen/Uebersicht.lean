@@ -13,6 +13,8 @@ import AustrianLawLean.AesthOpG.Altersgrenze
 import AustrianLawLean.BDG.Ernennung
 import AustrianLawLean.BDG.Ruhestand
 import AustrianLawLean.VbgBergfG.Wanderfuehrer
+import AustrianLawLean.VbgBergfG.Bergfuehrer
+import AustrianLawLean.VbgBergfG.Befugnis
 import AustrianLawLean.SbgBSFG.Ausbildung
 import AustrianLawLean.BgldFwG.Mitglieder
 import AustrianLawLean.BgldJagdG.Jagdkarte
@@ -319,6 +321,7 @@ inductive Zeile
   | privatpilot
   | sozialjahr
   | kinderbetreuungTirol
+  | anwaerterVbg
   | volljaehrig
   | lehrvertrag
   | eigenhaendigTestament
@@ -338,6 +341,7 @@ inductive Zeile
   | gewerbe
   | beamte
   | wanderfuehrerVbg
+  | konzessionBergfuehrerVbg
   | assistenzKinderbetreuungVbg
   | bergsportfuehrerSbg
   | lebendspende
@@ -535,6 +539,8 @@ def alter : Zeile → Nat
   | .gewerbe => 18
   | .beamte => 18
   | .wanderfuehrerVbg => 18
+  | .konzessionBergfuehrerVbg => 18
+  | .anwaerterVbg => 17
   | .assistenzKinderbetreuungVbg => 18
   | .bergsportfuehrerSbg => 18
   | .lebendspende => 18
@@ -711,7 +717,7 @@ def nurAlter : Zeile → Bool
   | .alkohol | .waehlenEU | .waehlenLandtag | .gemeindeWaehlen | .gemeindeWaehlbar | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
   | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte | .waffeMitBewilligung
   | .lehrlingFahrschule | .lehrlingTheorie | .lehrlingPraxis
-  | .treiberJagd | .polizeiHeimbringen | .fingerabdruckLoeschungKind | .fingerabdruckLoeschungAlter | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .tirHerabsetzungKind | .radKindersitz | .tretrollerAllein | .radfahrausweis | .pflegeSpital | .spitalSteiermarkGemeinde | .spitalSalzburgGemeinde | .radAllein | .rollschuheAllein | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .schuelerkarte | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .jungfamilieWien | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .nachtarbeitUntersuchung | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat | .kleinkindgruppeSbg => false
+  | .treiberJagd | .polizeiHeimbringen | .fingerabdruckLoeschungKind | .fingerabdruckLoeschungAlter | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .tirHerabsetzungKind | .radKindersitz | .tretrollerAllein | .radfahrausweis | .pflegeSpital | .spitalSteiermarkGemeinde | .spitalSalzburgGemeinde | .radAllein | .rollschuheAllein | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .schuelerkarte | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .konzessionBergfuehrerVbg | .anwaerterVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .jungfamilieWien | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .nachtarbeitUntersuchung | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat | .kleinkindgruppeSbg => false
   | _ => true
 
 /-- Ein Kind im Alter `n` in Ausbildung, ohne Hochschule. -/
@@ -1030,9 +1036,9 @@ def alleZeilen : List Zeile :=
    .integrationskurs, .schilehrerKaernten, .waehlenNR, .waehlenEU, .waehlenLandtag, .gemeindeWaehlen, .motorradA1, .mopedOhneEinwilligung, .traktor, .langsamFahrzeug,
    .vergehenPrivileg, .schutz207b, .alkohol, .segelschein, .fernpilot, .jagdkarte, .tattoo, .schoenheit, .feuerwerkF2,
    .betriebsratWaehlen, .volksbegehren, .familienbeihilfeAntrag, .rollerHelm, .aufsichtRad, .zugmaschineLangsam, .reitenAllein, .fuhrwerkLenken, .ausgehzeiten, .naechtigung, .tierAbgabe,
-   .hundHalten, .schilehrerSalzburg, .waffeMitBewilligung, .lehrlingFahrschule, .l17, .lehrlingTheorie, .lehrlingPraxis, .wehrpflicht, .privatpilot, .sozialjahr, .kinderbetreuungTirol, .volljaehrig, .lehrvertrag, .eigenhaendigTestament,
+   .hundHalten, .schilehrerSalzburg, .waffeMitBewilligung, .lehrlingFahrschule, .l17, .lehrlingTheorie, .lehrlingPraxis, .wehrpflicht, .privatpilot, .sozialjahr, .kinderbetreuungTirol, .anwaerterVbg, .volljaehrig, .lehrvertrag, .eigenhaendigTestament,
    .ehe, .waehlbarNR, .auto, .motorradA2, .auslandsFuehrerschein, .lkwC1, .feuerwehrFuehrerschein, .spielbank, .tabak, .schusswaffe, .drohneBetreiber, .berufspilot,
-   .betriebsratWaehlbar, .gewerbe, .beamte, .wanderfuehrerVbg, .bergsportfuehrerSbg, .assistenzKinderbetreuungVbg, .lebendspende, .sterbeverfuegung, .keimzellspende, .spitalsbeitrag,
+   .betriebsratWaehlbar, .gewerbe, .beamte, .wanderfuehrerVbg, .konzessionBergfuehrerVbg, .bergsportfuehrerSbg, .assistenzKinderbetreuungVbg, .lebendspende, .sterbeverfuegung, .keimzellspende, .spitalsbeitrag,
    .feuerwerkF3, .solarium, .landtagWaehlbar, .gemeindeWaehlbar, .wetten, .bordellZutritt, .ausbildungspflichtEnde, .freiwilligesJahrOhneAbschluss, .arbeitsschutzEnde,
    .familienbeihilfeGrund, .familienbeihilfeKonto, .mitversicherungOhneGrund, .nachtruhe, .unterhaltsvorschuss, .hundGefaehrlich, .bestattung,
    .berufsreife, .motorradAVorbesitz, .alkoholKlasseF, .mopedGutachten, .mopedAlkohol, .studienberechtigungFH, .jungerErwachsenerEnde, .lkw, .dreiradB, .waffenKategorieC, .linienpilot, .jugendhilfeEnde, .schischuleKaernten, .jugendvertrauensrat,
@@ -1087,10 +1093,10 @@ theorem anzahl_bis13 : (zeilenIn .bis13).length = 27 := by decide +kernel
 theorem anzahl_mit14 : (zeilenIn .mit14).length = 27 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 46 := by decide +kernel
+theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 47 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_mit18 : (zeilenIn .mit18).length = 41 := by decide +kernel
+theorem anzahl_mit18 : (zeilenIn .mit18).length = 42 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
 theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 29 := by decide +kernel
@@ -1124,7 +1130,7 @@ def thema : Zeile → Thema
     .ausbildungspflichtEnde | .freiwilligesJahrOhneAbschluss | .berufsreife | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH |
     .schischuleKaernten => .schuleAusbildung
   | .karenz | .elternteilzeit | .tirHerabsetzungKind | .pflegeSpital | .spitalSteiermarkGemeinde | .spitalSalzburgGemeinde | .pflegeKind | .leichteArbeit | .dienstvertrag | .jugendlich |
-    .betriebsratWaehlen | .sozialjahr | .kinderbetreuungTirol | .berufspilot | .betriebsratWaehlbar | .jugendvertrauensrat | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .arbeitsschutzEnde |
+    .betriebsratWaehlen | .sozialjahr | .kinderbetreuungTirol | .berufspilot | .betriebsratWaehlbar | .jugendvertrauensrat | .gewerbe | .beamte | .wanderfuehrerVbg | .konzessionBergfuehrerVbg | .anwaerterVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .arbeitsschutzEnde |
     .nachtruhe | .linienpilot | .mediator | .nachtarbeitUntersuchung => .arbeit
   | .radKindersitz | .tretrollerAllein | .radfahrausweis | .radAllein | .rollschuheAllein | .radhelm | .kindersitz | .ebikeHelm | .moped | .motorradA1 | .traktor | .langsamFahrzeug | .dreiradB | .rollerHelm |
     .aufsichtRad | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .lehrlingFahrschule | .l17 | .lehrlingTheorie | .lehrlingPraxis | .auto | .motorradA2 | .lkwC1 | .feuerwehrFuehrerschein | .motorradAVorbesitz | .alkoholKlasseF | .lkw | .motorradADirekt | .bus | .mopedOhneEinwilligung | .auslandsFuehrerschein | .mopedGutachten | .mopedAlkohol => .verkehr
@@ -1950,6 +1956,22 @@ theorem wanderfuehrerVbg_ab (geburt aufnahme : Datum) (anzeige : Option Datum)
     VbgBergfG.Wanderfuehrer.alterUndAnzeige geburt aufnahme anzeige ≠ some true := by
   simp only [alter] at h
   simp [VbgBergfG.Wanderfuehrer.alterUndAnzeige, VbgBergfG.Wanderfuehrer.ab, h]
+
+/-- § 4 Abs 1 lit b Vorarlberger Bergführergesetz: Vor dem 18. Geburtstag wird keine Konzession erteilt. -/
+theorem konzessionBergfuehrerVbg_ab (a : VbgBergfG.Bergfuehrer.Antrag)
+    (h : Datum.le (a.geburt.plusJahre (alter .konzessionBergfuehrerVbg)) a.pruefung = false) :
+    VbgBergfG.Bergfuehrer.konzession a ≠ some .ja := by
+  simp only [alter] at h
+  simp only [VbgBergfG.Bergfuehrer.konzession, VbgBergfG.Bergfuehrer.geltend, VbgBergfG.Bergfuehrer.achtzehnVollendet, h]
+  split <;> simp
+
+/-- § 20 Abs 1 lit b Vorarlberger Bergführergesetz: Vor dem 17. Geburtstag wird niemand als Anwärter anerkannt. -/
+theorem anwaerterVbg_ab (a : VbgBergfG.Befugnis.Anwaerterantrag)
+    (h : Datum.le (a.geburt.plusJahre (alter .anwaerterVbg)) a.tag = false) :
+    VbgBergfG.Befugnis.anwaerter a ≠ some .ja := by
+  simp only [alter] at h
+  simp only [VbgBergfG.Befugnis.anwaerter, VbgBergfG.Befugnis.ab, h]
+  split <;> simp
 
 /-- § 14 Abs 3 Vorarlberger Kinderbildungs- und -betreuungsgesetz: Unter 18 ist eine Assistenzkraft nur mit abgeschlossener
 berufsspezifischer Ausbildung zulässig. -/

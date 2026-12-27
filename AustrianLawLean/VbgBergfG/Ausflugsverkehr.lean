@@ -39,8 +39,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   weiter tätig sein, wer sie braucht (**Lesart**).
 * Der „wesentliche Unterschied“ ist der nicht durch Berufspraxis oder Eignungsprüfung ausgeglichene (Abs 4).
 * „gelegentlicher Ausflüge vorübergehend“ ist eine Wertung.
-* Ob bis zur Entscheidung des Bergführerverbandes nach der Anzeige tätig sein darf, sagt der Wortlaut nicht ausdrücklich; das Modell
-  verlangt keinen Bescheid (**Lesart**).
+* Ob nach der Anzeige schon vor Ablauf der Monatsfrist für einen Bescheid der Landesregierung (§ 21 Abs 4) tätig sein darf, sagt der
+  Wortlaut nicht ausdrücklich; das Modell verlangt keinen Bescheid (**Lesart**).
 
 ## Befunde
 
@@ -59,7 +59,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 21, 34 Vbg. Bergführergesetz | `lit_a_ohne_anzeige`, `praxis_grenze`
+-- Modultabelle: §§ 21, 34 Vbg. Bergführergesetz | `praxis_grenze`, `anzeige_erneuern_grenze`
 
 namespace AustrianLawLean.VbgBergfG.Ausflugsverkehr
 
@@ -117,7 +117,7 @@ theorem anzeige_im_vorhinein :
     fuehrerDarf ⟨2026, 7, 2⟩ (.reglementiert true .nein) .ja (some ⟨2026, 7, 3⟩) = some .nein ∧
     fuehrerDarf ⟨2026, 7, 2⟩ (.reglementiert true .nein) .ja none = some .nein := by decide
 
-/-- § 21 Abs 1 lit a: Die Anzeige spielt keine Rolle. -/
+/-- § 21 Abs 1 lit a: Die Anzeige spielt keine Rolle (entfaltet nur die Definition). -/
 theorem lit_a_ohne_anzeige (tag : Datum) (w g : Wertung) (a b : Option Datum) :
     fuehrerDarf tag (.befaehigt w) g a = fuehrerDarf tag (.befaehigt w) g b := by
   simp [fuehrerDarf, anzeigepflichtig]
@@ -138,8 +138,8 @@ theorem anzeige_erneuern_grenze :
     fuehrerDarf ⟨2026, 3, 1⟩ (.reglementiert true .nein) .ja (some ⟨2024, 3, 1⟩) = some .ja ∧
     fuehrerDarf ⟨2026, 3, 2⟩ (.reglementiert true .nein) .ja (some ⟨2024, 3, 1⟩) = some .nein := by decide +kernel
 
-/-- § 21 Abs 4 Satz 5: Hat der Bergführerverband den wesentlichen Unterschied fristgerecht (ein Monat ab Einlangen der vollständigen
-    Anzeige) mit Bescheid festgestellt? -/
+/-- § 21 Abs 4: Hat die Landesregierung den wesentlichen Unterschied fristgerecht (ein Monat ab Einlangen der vollständigen Anzeige)
+    beim Bergführerverband mit Bescheid festgestellt? -/
 def bescheidRechtzeitig (einlangen bescheid : Datum) : Option Wertung :=
   if Datum.lt bescheid einlangen then none else
   ab geltungsbeginn2016 einlangen

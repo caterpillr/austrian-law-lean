@@ -53,7 +53,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 36–42 Vbg. Bergführergesetz | `aufsicht_wirkungsbereich`, `wahlantrag_grenzen`
+-- Modultabelle: §§ 36–42 Vbg. Bergführergesetz | `wahlantrag_grenzen`
 
 namespace AustrianLawLean.VbgBergfG.Verband
 
@@ -84,7 +84,7 @@ theorem mitgliedschaft_faelle :
     mitgliedschaftBeendet ⟨2026, 1, 1⟩ .erloschen = some .ja ∧ mitgliedschaftBeendet ⟨2026, 1, 1⟩ .ruht = some .nein ∧
     mitgliedschaftBeendet ⟨2026, 1, 1⟩ .keines = some .nein ∧ mitgliedschaftBeendet ⟨2020, 2, 29⟩ .erloschen = none := by decide
 
-/-- § 36 Abs 3 sagt zu Verzicht und Widerruf nichts Eindeutiges. -/
+/-- § 36 Abs 3 sagt zu Verzicht und Widerruf nichts Eindeutiges (entfaltet nur die Definition). -/
 theorem verzicht_offen :
     mitgliedschaftBeendet ⟨2026, 1, 1⟩ .verzicht = some .offen ∧ mitgliedschaftBeendet ⟨2026, 1, 1⟩ .widerruf = some .offen := by
   decide
@@ -123,7 +123,7 @@ def bereich : Aufgabe → Wirkungsbereich
 def aufsicht (tag : Datum) (a : Aufgabe) : Option Bool :=
   ab geltungsbeginn2020 tag (decide (bereich a = .eigen))
 
-/-- Überwachung und Übertragenes sind weisungsgebunden, alles andere steht unter Aufsicht. -/
+/-- Überwachung und Übertragenes sind weisungsgebunden, alles andere steht unter Aufsicht (entfaltet nur die Definition). -/
 theorem aufsicht_wirkungsbereich :
     aufsicht ⟨2026, 1, 1⟩ .ueberwachung = some false ∧ aufsicht ⟨2026, 1, 1⟩ .uebertrageneAngelegenheit = some false ∧
     aufsicht ⟨2026, 1, 1⟩ .satzung = some true ∧ aufsicht ⟨2026, 1, 1⟩ .wahl = some true ∧

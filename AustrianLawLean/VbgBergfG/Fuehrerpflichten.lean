@@ -35,8 +35,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 VwGH 20. 12. 2024, Ra 2024/08/0138 (Entscheidungstext, ergangen zur Pflichtversicherung einer Canyoning-Führerin nach § 4 Abs 2 ASVG):
 
-* ECLI:AT:VWGH:2024:RA2024080138.L00 zu § 13 Abs 3: »Dass die Touren gemäß § 13 Abs. 3 des Vorarlberger Bergführergesetzes persönlich durchzuführen sind, bedeutet zwar, dass für Bergführer stets die persönliche Arbeitspflicht zu bejahen ist.« Persönliche Abhängigkeit folgt daraus für sich noch nicht. Modelliert in
-  `persoenlicheArbeitspflicht`; die Abhängigkeit selbst ist nicht gerechnet. Zu § 14 sagt der VwGH, die Bestimmung regle nur, wie für die Sicherheit zu sorgen ist, und schließe
+* ECLI:AT:VWGH:2024:RA2024080138.L00 zu § 13 Abs 3: »Dass die Touren gemäß § 13 Abs. 3 des Vorarlberger Bergführergesetzes persönlich durchzuführen sind, bedeutet zwar, dass für Bergführer stets die persönliche Arbeitspflicht zu bejahen ist.« Persönliche Abhängigkeit folgt daraus für sich noch nicht. Quelle zu
+  § 13 Abs 3 (`gilt` mit `persoenlichFuehren`); die Abhängigkeit selbst ist nicht gerechnet. Zu § 14 sagt der VwGH, die Bestimmung regle nur, wie für die Sicherheit zu sorgen ist, und schließe
   Weisungsgebundenheit nicht aus.
 
 Suche im RIS am 27. 12. 2026 (‚Bergführergesetz UND Vorarlberg‘, Volltext der Entscheidungen): Justiz 0, VwGH 1 (diese), LVwG 1
@@ -70,7 +70,8 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.VbgBergfG.Befugnis (ab geltungsbeginn2016 geltungsbeginn2020)
 
-/-- § 13 Abs 1: Muss die Führung dieser Person abgelehnt werden? -/
+/-- § 13 Abs 1 Satz 2: Muss die Führung dieser Person nach Satz 2 abgelehnt werden? Die Grenze nach eigenem Können (Satz 1) ist nicht
+    gerechnet. -/
 def ablehnen (tag : Datum) (offensichtlichUeberfordert offensichtlichMangelhaftAusgeruestet : Wertung) : Option Wertung :=
   ab geltungsbeginn2016 tag (offensichtlichUeberfordert.oder offensichtlichMangelhaftAusgeruestet)
 
@@ -209,18 +210,5 @@ theorem ausweisfolge_faelle :
     ausweisfolge ⟨2026, 1, 1⟩ .verzicht = some .zurueckgeben ∧ ausweisfolge ⟨2026, 1, 1⟩ .widerruf = some .zurueckgeben ∧
     ausweisfolge ⟨2026, 1, 1⟩ .ruhen = some .hinterlegen ∧ ausweisfolge ⟨2020, 2, 29⟩ .widerruf = none ∧
     ausweisfolge ⟨2016, 5, 13⟩ .ruhen = some .hinterlegen := by decide
-
-/-- VwGH Ra 2024/08/0138: § 13 Abs 3 begründet die persönliche Arbeitspflicht. Für Wanderführer (§ 25 verweist nicht auf § 13 Abs 3)
-    antwortet das Modell mit `none`. Ob persönliche Abhängigkeit im Sinn des § 4 Abs 2 ASVG vorliegt, folgt daraus allein nicht und wird
-    nicht gerechnet. -/
-def persoenlicheArbeitspflicht (tag : Datum) (a : Art) : Option Bool :=
-  if a = .wanderfuehrer then none else ab geltungsbeginn2016 tag true
-
-/-- Ein Fall je Art. -/
-theorem arbeitspflicht_faelle :
-    persoenlicheArbeitspflicht ⟨2019, 7, 1⟩ .canyoningfuehrer = some true ∧
-    persoenlicheArbeitspflicht ⟨2019, 7, 1⟩ .bergfuehrer = some true ∧
-    persoenlicheArbeitspflicht ⟨2019, 7, 1⟩ .wanderfuehrer = none ∧
-    persoenlicheArbeitspflicht ⟨2016, 5, 12⟩ .bergfuehrer = none := by decide
 
 end AustrianLawLean.VbgBergfG.Fuehrerpflichten
