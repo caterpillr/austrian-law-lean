@@ -34,7 +34,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 91a, 91b, 91c 
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder, in dieser Zusammensetzung seit 30. September 2025. Die Bestellung ohne Wiederbestellung gilt nur für Bestellungen nach dem Inkrafttreten von BGBl. I Nr. 148/2021 (§ 96 Abs 10). Für frühere Tage sind die Antworten nicht geprüft.
+* Das Modell gibt die geltende Fassung wieder, in dieser Zusammensetzung seit 30. September 2025. Die Bestellung ohne Wiederbestellung gilt nur für Bestellungen nach dem Inkrafttreten von BGBl. I Nr. 148/2021 (§ 96 Abs 10), die Vertrauenswürdigkeitsprüfung nur für Bestellungen ab 30. September 2025 (§ 96 Abs 11). Für frühere Tage sind die Antworten nicht geprüft.
 
 ## Nicht modelliert
 
@@ -81,9 +81,9 @@ structure Kandidat where
 def Kandidat.darfBestelltWerden (k : Kandidat) : Wertung :=
   und k.kenntnisse (ofBool (decide (5 ≤ k.juristischeJahre) && !k.aktiverJurist && !k.vomSchoeffenamtAusgeschlossen && !k.schonBestellt))
 
-/-- § 91b Abs 1a: Darf er die Tätigkeit beginnen oder fortsetzen? `letztePruefung`: Tag der letzten Vertrauenswürdigkeitsprüfung.
+/-- § 91b Abs 1a, § 96 Abs 11: Darf er die Tätigkeit beginnen oder fortsetzen, soweit es auf die Vertrauenswürdigkeitsprüfung ankommt? Die Prüfpflicht gilt erst für Bestellungen ab 30. September 2025, dem Inkrafttreten von BGBl. I Nr. 54/2025. `letztePruefung`: Tag der letzten Prüfung.
     * @key p91b/abs1a/satz1 -/
-def pruefungAktuell (letztePruefung : Option Datum) (tag : Datum) : Bool := match letztePruefung with
+def pruefungAktuell (bestellt : Datum) (letztePruefung : Option Datum) (tag : Datum) : Bool := lt bestellt ⟨2025, 9, 30⟩ || match letztePruefung with
   | some d => le d tag && le tag (plusJahre d 5)
   | none => false
 
@@ -132,9 +132,9 @@ def Ereignis.folge : Ereignis → Folge
     * @key p91a/abs1 -/
 def weisungBindet (inSeinenAufgaben : Bool) : Wertung := if inSeinenAufgaben then nein else offen
 
-/-- § 91a Abs 3: Kann der Nationalrat seine Befugnisse einschränken? Die Hälfte der 183 Abgeordneten muss da sein, zwei Drittel der abgegebenen Stimmen müssen dafür sein.
+/-- § 91a Abs 3: Kann der Nationalrat seine Befugnisse einschränken? Die Hälfte der 183 Abgeordneten muss da sein, zwei Drittel der abgegebenen Stimmen müssen dafür sein. Unmögliche Zahlen (mehr Stimmen als Anwesende, mehr als 183 Anwesende) ergeben `false`.
     * @key p91a/abs3 -/
-def einschraenkungBeschlossen (anwesend dafuer dagegen : Nat) : Bool := decide (183 ≤ 2 * anwesend) && decide (2 * (dafuer + dagegen) ≤ 3 * dafuer) && decide (0 < dafuer)
+def einschraenkungBeschlossen (anwesend dafuer dagegen : Nat) : Bool := decide (dafuer + dagegen ≤ anwesend) && decide (anwesend ≤ 183) && decide (183 ≤ 2 * anwesend) && decide (2 * (dafuer + dagegen) ≤ 3 * dafuer) && decide (0 < dafuer)
 
 /-! ## Wann ihn die Polizei einschalten muss -/
 
@@ -186,11 +186,11 @@ def Massnahme.einbindung : Massnahme → Einbindung
   | .kameraOeffentlicherOrt | .analysedatei => .vorherWerktage 3
   | .kennzeichenErstmals => .vorherTage 14
 
-/-- § 91c Abs 1 Satz 3: Muss er die Meldung prüfen? Das ordnet das Gesetz für die Meldungen nach Abs 1 an.
+/-- § 91c Abs 1 Satz 3: Muss er die Meldung prüfen? Das ordnet das Gesetz für die Meldungen nach Abs 1 an. Zu den Fällen der Abs 2 und 3 schweigt der Satz; überwachen darf er sie nach § 91d Abs 2.
     * @key p91c/abs1/satz3 -/
-def Massnahme.mussPruefen (m : Massnahme) : Bool := match m.einbindung with
-  | .inKenntnis | .ehestmoeglichInformieren => true
-  | _ => false
+def Massnahme.mussPruefen (m : Massnahme) : Wertung := match m.einbindung with
+  | .inKenntnis | .ehestmoeglichInformieren => ja
+  | _ => offen
 
 /-- Was der Rechtsschutzbeauftragte bisher gesagt hat. -/
 inductive Aeusserung where
@@ -248,18 +248,19 @@ inductive Pflicht where
 def pflichtBeiVerletzung (verletzt weissDavon informationMoeglich : Bool) : Pflicht :=
   if verletzt && !weissDavon then (if informationMoeglich then .betroffenenInformieren else .beschwerdeAnDatenschutzbehoerde) else .keine
 
-/-- § 91d Abs 4 Satz 1: Ist der Bericht über das Jahr `jahr` rechtzeitig beim Bundesminister?
+/-- § 91d Abs 4 Satz 1: Ist der Bericht über das Jahr `jahr` rechtzeitig beim Bundesminister? Gerechnet wird mit dem 31. März selbst; ob sich der Tag verschiebt, wenn er auf ein Wochenende fällt, sagt das Gesetz nicht.
     * @key p91d/abs4/satz1 -/
 def berichtRechtzeitig (jahr : Nat) (erstattet : Datum) : Bool := le erstattet ⟨jahr + 1, 3, 31⟩
 
 /-! ## Sätze -/
 
-/-- Befund: Nötig sind Kenntnisse und fünf Jahre in einem juristischen Beruf. Wer im Dienst Richter ist oder schon einmal bestellt war, scheidet aus. Die Prüfung ist alle fünf Jahre zu wiederholen. -/
+/-- Befund: Nötig sind Kenntnisse und fünf Jahre in einem juristischen Beruf. Wer im Dienst Richter ist oder schon einmal bestellt war, scheidet aus. Die Prüfung ist alle fünf Jahre zu wiederholen; wer vor dem 30. September 2025 bestellt wurde, braucht sie nicht. -/
 theorem spg_rsb_bestellung :
     let k : Kandidat := ⟨ja, 5, false, false, false⟩
     k.darfBestelltWerden = ja ∧ { k with juristischeJahre := 4 }.darfBestelltWerden = nein ∧ { k with aktiverJurist := true }.darfBestelltWerden = nein ∧ { k with vomSchoeffenamtAusgeschlossen := true }.darfBestelltWerden = nein ∧
     { k with schonBestellt := true }.darfBestelltWerden = nein ∧ { k with kenntnisse := offen }.darfBestelltWerden = offen ∧
-    pruefungAktuell (some ⟨2026, 1, 15⟩) ⟨2031, 1, 15⟩ = true ∧ pruefungAktuell (some ⟨2026, 1, 15⟩) ⟨2031, 1, 16⟩ = false ∧ pruefungAktuell (some ⟨2026, 1, 15⟩) ⟨2026, 1, 14⟩ = false ∧ pruefungAktuell none ⟨2026, 1, 15⟩ = false ∧
+    pruefungAktuell ⟨2026, 1, 15⟩ (some ⟨2026, 1, 15⟩) ⟨2031, 1, 15⟩ = true ∧ pruefungAktuell ⟨2026, 1, 15⟩ (some ⟨2026, 1, 15⟩) ⟨2031, 1, 16⟩ = false ∧ pruefungAktuell ⟨2026, 1, 15⟩ (some ⟨2026, 1, 15⟩) ⟨2026, 1, 14⟩ = false ∧
+    pruefungAktuell ⟨2025, 9, 30⟩ none ⟨2026, 1, 15⟩ = false ∧ pruefungAktuell ⟨2025, 9, 29⟩ none ⟨2026, 1, 15⟩ = true ∧
     besetzungPasst [0, 10] = true ∧ besetzungPasst [9, 0] = false ∧ besetzungPasst [] = false := by
   decide +kernel
 
@@ -271,7 +272,8 @@ theorem spg_rsb_ende :
 
 /-- Befund: Ohne 92 anwesende Abgeordnete oder ohne zwei Drittel der Stimmen bleiben seine Rechte, wie sie sind. -/
 theorem spg_rsb_zweidrittel :
-    einschraenkungBeschlossen 92 60 30 = true ∧ einschraenkungBeschlossen 91 91 0 = false ∧ einschraenkungBeschlossen 183 121 62 = false ∧ einschraenkungBeschlossen 183 122 61 = true ∧ einschraenkungBeschlossen 183 0 0 = false ∧ einschraenkungBeschlossen 183 1 0 = true := by
+    einschraenkungBeschlossen 92 60 30 = true ∧ einschraenkungBeschlossen 91 91 0 = false ∧ einschraenkungBeschlossen 183 121 62 = false ∧ einschraenkungBeschlossen 183 122 61 = true ∧ einschraenkungBeschlossen 183 0 0 = false ∧ einschraenkungBeschlossen 183 1 0 = true ∧
+    einschraenkungBeschlossen 92 100 0 = false ∧ einschraenkungBeschlossen 92 80 20 = false ∧ einschraenkungBeschlossen 100 100 0 = true ∧ einschraenkungBeschlossen 184 184 0 = false := by
   decide
 
 /-- Befund: Verdeckte Maßnahmen muss die Polizei melden, Handyortung und Netzbetreiber ehestmöglich. Bei Kameras an öffentlichen Orten hat er vorher drei Werktage. -/
@@ -279,7 +281,7 @@ theorem spg_rsb_meldung :
     Massnahme.observation.einbindung = .inKenntnis ∧ Massnahme.verdeckteErmittlung.einbindung = .inKenntnis ∧ Massnahme.verdeckteAufnahme.einbindung = .inKenntnis ∧ Massnahme.fremdeAufnahmen.einbindung = .inKenntnis ∧
     Massnahme.netzbetreiber.einbindung = .ehestmoeglichInformieren ∧ Massnahme.informationBetroffener.einbindung = .ehestmoeglichInformieren ∧ Massnahme.handyortung.einbindung = .ehestmoeglichInformieren ∧
     Massnahme.kennzeichenStationaer.einbindung = .ehestmoeglichInformieren ∧ Massnahme.kameraOeffentlicherOrt.einbindung = .vorherWerktage 3 ∧ Massnahme.analysedatei.einbindung = .vorherWerktage 3 ∧
-    Massnahme.kennzeichenErstmals.einbindung = .vorherTage 14 ∧ Massnahme.observation.mussPruefen = true ∧ Massnahme.handyortung.mussPruefen = true ∧ Massnahme.kameraOeffentlicherOrt.mussPruefen = false ∧ Massnahme.kennzeichenErstmals.mussPruefen = false := by
+    Massnahme.kennzeichenErstmals.einbindung = .vorherTage 14 ∧ Massnahme.observation.mussPruefen = ja ∧ Massnahme.handyortung.mussPruefen = ja ∧ Massnahme.kameraOeffentlicherOrt.mussPruefen = offen ∧ Massnahme.kennzeichenErstmals.mussPruefen = offen := by
   decide
 
 /-- Befund: Eine Observation darf sofort beginnen. Eine Kamera am Platz erst, wenn er zustimmt oder drei Werktage vorbei sind, die erste Kennzeichenerfassung nach zwei Wochen. Lehnt er vorher ab, ist es bis dahin `offen`. -/

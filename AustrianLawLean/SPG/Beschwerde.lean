@@ -1,3 +1,5 @@
+import AustrianLawLean.StPO.EinspruchRechtsverletzung
+import AustrianLawLean.StPO.Beschluesse
 import AustrianLawLean.VwGVG.Beschwerde
 
 /-!
@@ -8,8 +10,9 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 * **Recht:** Jeder kann verlangen, dass die Polizei ihm gegenüber nur tut, was das Gesetz erlaubt.
 * **Wohin:** Gegen Zwang und Befehle, aber auch gegen anderes Verhalten der Polizei, beschwert man sich beim Landesverwaltungsgericht. Geht es darum, dass sie Daten rechtswidrig verarbeitet, ist die Datenschutzbehörde zuständig.
-* **Bis wann:** Beim Gericht sechs Wochen ab dem Tag, an dem man von der Rechtsverletzung erfährt. War man durch den Zwang an der Beschwerde gehindert, etwa in Haft, ab dem Ende der Behinderung.
-* **In Haft** kann man die Beschwerde gegen die Festnahme bei der Behörde abgeben; sie muss sie sofort weiterleiten.
+* **Anders bei einer Anordnung der Staatsanwaltschaft,** etwa einem Haftbefehl: Gegen die gerichtliche Bewilligung hat man nur 14 Tage für eine Beschwerde. Gibt es keine Bewilligung, ist binnen sechs Wochen Einspruch möglich. Beides bringt man bei der Staatsanwaltschaft ein.
+* **Bis wann:** Beim Gericht sechs Wochen ab dem Tag, an dem man von der Rechtsverletzung erfährt. War man durch den Zwang an der Beschwerde gehindert, etwa in Haft, ab dem Ende der Behinderung. Bei der Datenschutzbehörde hat man ein Jahr ab Kenntnis, längstens drei Jahre ab dem Vorfall (§ 24 Abs 4 DSG, siehe `DSG.Grundrecht`).
+* **In Haft** kann man die Beschwerde auch bei der Behörde abgeben, die einen festhält, wenn sich die Haft auf das Sicherheitspolizeigesetz stützt. Sie muss sie sofort weiterleiten.
 
 ## Rechtsprechung
 
@@ -22,7 +25,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 87, 88, 90 und
 * **VfGH G10/2022** (`ECLI:AT:VFGH:2022:G10.2022`): Sechs Wochen auch für die Beschwerde gegen anderes Verhalten sind verfassungsgemäß, obwohl das allgemeine Verfahrensgesetz nur vier vorsieht.
 * **VwGH Ra 2017/01/0160** (Dokumentnummer `JWR_2017010160_20170919L02`): § 90 geht § 88 Abs 2 vor, »schon dann, wenn in Rede steht, ob überhaupt eine (behauptete) Datenverwendung« vorliegt.
 * **VfGH B489/2012** (`ECLI:AT:VFGH:2013:B489.2012`): Gegen eine verdeckte Ermittlerin entscheidet das Gericht. Daran »ändert auch der Umstand nichts, dass durch derartige Eingriffe im Ergebnis auch Daten ermittelt werden«.
-* **OGH 15 Os 152/12k** (Dokumentnummer `JJR_20121212_OGH0002_0150OS00152_12K0000_001`): Handelt die Polizei auf Anordnung der Staatsanwaltschaft, ist »ein Einspruch gemäß § 106 StPO zulässig«, nicht die Beschwerde nach § 88.
+* **OGH 15 Os 152/12k** (Dokumentnummer `JJR_20121212_OGH0002_0150OS00152_12K0000_001`): Zwangsakte der Kriminalpolizei ohne Anordnung gehören nach § 88 vor das Verwaltungsgericht. Handelt die Polizei auf Anordnung der Staatsanwaltschaft, ist »ein Einspruch gemäß § 106 StPO zulässig«, nicht die Beschwerde nach § 88.
 * **VwGH Ro 2024/01/0008** (`ECLI:AT:VWGH:2025:RO2024010008.J08`): Das Gericht prüft nach der Rechtslage »im Zeitpunkt der Setzung des Verwaltungsaktes«.
 
 ## Befunde
@@ -31,13 +34,17 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 87, 88, 90 und
 * **Nur für sich selbst** (`spg_beschwerde_eigenes_recht`): Wer bloß zusieht, wie die Polizei mit anderen umgeht, hat keine eigene Beschwerde.
 * **Sechs statt vier Wochen** (`spg_beschwerde_frist`): Für anderes Verhalten der Polizei ist die Frist länger als sonst im Verwaltungsrecht.
 * **Haft verschiebt den Beginn** (`spg_beschwerde_frist`): Solange man gehindert ist, läuft die Frist nicht.
+* **Achtung bei Haftbefehlen** (`spg_beschwerde_fristen_je_weg`): Die Frist gegen die gerichtliche Bewilligung ist mit 14 Tagen viel kürzer als die sechs Wochen beim Landesverwaltungsgericht.
 * **Bei Daten zwei Wege** (`spg_beschwerde_wohin`): Hat die Polizei sie mit Zwang ermittelt, prüft das Gericht, ob sie das durfte.
 
 ## Auslegung
 
+* **Festnahme auf Anordnung:** Sie braucht immer eine gerichtliche Bewilligung (§ 171 Abs 1 StPO). Gegen die Bewilligung geht die Beschwerde (§ 171 Abs 4 Z 2 lit b, §§ 87, 88 StPO). Ein Einspruch gegen Anordnung oder Durchführung ist mit ihr zu verbinden (§ 106 Abs 2 StPO).
+* **Festnahme durch die Kriminalpolizei ohne Anordnung:** Ob daneben auch der Einspruch offensteht, beurteilen Rechtssätze des OGH verschieden (RS0128498, RS0125168); siehe `StPO.EinspruchRechtsverletzung`.
 * **Straßenverkehr und andere Gesetze:** § 88 gilt für die Sicherheitsverwaltung. Gegen Zwang in anderen Verwaltungssachen gibt es die Beschwerde nach Art 130 Abs 1 Z 2 B-VG mit derselben Frist von sechs Wochen (§ 7 Abs 4 VwGVG).
 * **Unhöflichkeit:** Verletzt der Polizist nur eine Richtlinie für das Einschreiten, gibt es die Aufsichtsbeschwerde (`SPG.Richtlinienbeschwerde`).
-* **Letzter Tag:** Fällt er auf Samstag, Sonntag oder Feiertag, endet die Frist am nächsten Werktag (§ 33 Abs 2 AVG).
+* **Letzter Tag:** Fällt er auf Samstag, Sonntag, Feiertag, Karfreitag oder den 24. Dezember, endet die Frist am nächsten Werktag (§ 33 Abs 2 AVG).
+* **Post:** Es genügt, die Beschwerde am letzten Tag aufzugeben. Die Tage bei der Post zählen nicht mit (§ 33 Abs 3 AVG).
 * **Revision des Ministers:** Er kann Entscheidungen auch zum Nachteil des Betroffenen bekämpfen.
 
 ## Zeitlicher Bereich
@@ -53,7 +60,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 87, 88, 90 und
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 87, 88, 90, 91 SPG, VfGH E3119/2025, G10/2022, B489/2012, VwGH Ra 2026/03/0018, 2007/21/0321, Ra 2015/01/0037, Ra 2017/01/0160, Ro 2024/01/0008, OGH 15 Os 152/12k | `spg_beschwerde_eigenes_recht`, `spg_beschwerde_wohin`, `spg_beschwerde_einbringen`, `spg_beschwerde_frist`, `spg_minister_revision`
+-- Modultabelle: §§ 87, 88, 90, 91 SPG, VfGH E3119/2025, G10/2022, B489/2012, VwGH Ra 2026/03/0018, 2007/21/0321, Ra 2015/01/0037, Ra 2017/01/0160, Ro 2024/01/0008, OGH 15 Os 152/12k | `spg_beschwerde_eigenes_recht`, `spg_beschwerde_wohin`, `spg_beschwerde_fristen_je_weg`, `spg_beschwerde_einbringen`, `spg_beschwerde_frist`, `spg_minister_revision`
 
 namespace AustrianLawLean.SPG.Beschwerde
 
@@ -62,6 +69,7 @@ open Grundlagen.Wertung.Wertung
 open Grundlagen.WertungSchnittstelle
 open AVG.Fristen (Tag tagNr Kalender kalender2026 fristEndeWochen)
 open VwGVG.Beschwerde (Behinderung fristbeginn)
+open Grundlagen.Fristende (Fristkalender argKalender)
 
 /-- § 87: Ist das Recht dieses Menschen verletzt? `ihmGegenueber`: Die Maßnahme greift unmittelbar in seine Rechte ein. `gesetzmaessig`: Das SPG sieht sie in diesem Fall und in dieser Art vor.
     * @key p87/t1 -/
@@ -76,8 +84,8 @@ inductive Gegenstand where
   | bescheid
   /-- Verarbeiten personenbezogener Daten gegen das Datenschutzgesetz. `ermitteltMitZwang`: Es geht darum, ob die Polizei sie mit Zwang ermitteln durfte. -/
   | daten (ermitteltMitZwang : Bool)
-  /-- Die Polizei handelt auf Anordnung der Staatsanwaltschaft und überschreitet sie nicht offenkundig. -/
-  | anordnungStaatsanwaltschaft
+  /-- Die Polizei handelt auf Anordnung der Staatsanwaltschaft und überschreitet sie nicht offenkundig. `gerichtlichBewilligt`: Ein Gericht hat die Anordnung bewilligt, wie es bei jeder angeordneten Festnahme nötig ist. -/
+  | anordnungStaatsanwaltschaft (gerichtlichBewilligt : Bool)
   deriving DecidableEq, Repr
 
 inductive Rechtsweg where
@@ -86,8 +94,10 @@ inductive Rechtsweg where
   | datenschutzbehoerde
   /-- Bescheidbeschwerde nach den allgemeinen Regeln (Frist vier Wochen). -/
   | bescheidbeschwerde
-  /-- Einspruch wegen Rechtsverletzung an das Strafgericht (§ 106 StPO). -/
-  | einspruchStrafgericht
+  /-- Beschwerde gegen die gerichtliche Bewilligung, binnen 14 Tagen bei der Staatsanwaltschaft einzubringen (§§ 87, 88 StPO). -/
+  | beschwerdeGegenBewilligung
+  /-- Einspruch wegen Rechtsverletzung, binnen sechs Wochen bei der Staatsanwaltschaft einzubringen (§ 106 StPO). -/
+  | einspruch
   deriving DecidableEq, Repr
 
 /-- § 88 Abs 1 und 2, § 90: Wohin wendet man sich?
@@ -99,7 +109,15 @@ def Gegenstand.rechtsweg : Gegenstand → Rechtsweg
   | .zwang | .anderesVerhalten => .landesverwaltungsgericht
   | .bescheid => .bescheidbeschwerde
   | .daten mitZwang => if mitZwang then .landesverwaltungsgericht else .datenschutzbehoerde
-  | .anordnungStaatsanwaltschaft => .einspruchStrafgericht
+  | .anordnungStaatsanwaltschaft bewilligt => if bewilligt then .beschwerdeGegenBewilligung else .einspruch
+
+/-- Letzter Tag für diesen Rechtsweg, wenn die Frist am Tag `beginn` zu laufen beginnt (Kenntnis, Zustellung oder Ende der Behinderung) und die Kalender `kv` und `ks` dieselben Feiertage kennen. `none`: Für die Datenschutzbehörde gilt § 24 Abs 4 DSG (`DSG.Grundrecht.beschwerdeRechtzeitig`). -/
+def Rechtsweg.letzterTag (kv : Kalender) (ks : Fristkalender) (beginn : Tag) : Rechtsweg → Option Tag
+  | .landesverwaltungsgericht => some (VwGVG.Beschwerde.beschwerdefristEnde kv .zwangsgewalt beginn)
+  | .bescheidbeschwerde => some (VwGVG.Beschwerde.beschwerdefristEnde kv .bescheid beginn)
+  | .beschwerdeGegenBewilligung => some (StPO.Beschluesse.beschwerdefristEnde ks beginn)
+  | .einspruch => some (StPO.EinspruchRechtsverletzung.einspruchsfristEnde ks beginn)
+  | .datenschutzbehoerde => none
 
 /-- Wo man die Beschwerde nach § 88 abgeben kann. -/
 inductive Einbringungsstelle where
@@ -120,7 +138,7 @@ def einbringen (gegenFreiheitsentzug nochAngehalten : Bool) : List Einbringungss
     * @key p88/abs4/satz2 -/
 def fristende (k : Kalender) (kenntnis : Option Tag) (behinderung : Behinderung) : Option Tag := (fristbeginn (.z3 kenntnis behinderung)).map (fristEndeWochen k · 6)
 
-/-- Ist die Beschwerde an diesem Tag rechtzeitig? Läuft die Frist noch nicht, ist sie jedenfalls nicht verspätet. -/
+/-- Ist die Beschwerde rechtzeitig? `eingebracht`: Tag, an dem sie beim Gericht einlangt oder zur Post gegeben wird (§ 33 Abs 3 AVG). Läuft die Frist noch nicht, ist sie jedenfalls nicht verspätet. -/
 def rechtzeitig (k : Kalender) (kenntnis : Option Tag) (behinderung : Behinderung) (eingebracht : Tag) : Bool := match fristende k kenntnis behinderung with
   | some e => decide (eingebracht ≤ e)
   | none => true
@@ -164,8 +182,16 @@ theorem spg_beschwerde_eigenes_recht :
 /-- Befund: Zwang und anderes Verhalten gehen zum Landesverwaltungsgericht, Datenverarbeitung zur Datenschutzbehörde, außer die Daten wurden mit Zwang ermittelt. -/
 theorem spg_beschwerde_wohin :
     Gegenstand.zwang.rechtsweg = .landesverwaltungsgericht ∧ Gegenstand.anderesVerhalten.rechtsweg = .landesverwaltungsgericht ∧ Gegenstand.bescheid.rechtsweg = .bescheidbeschwerde ∧
-    (Gegenstand.daten false).rechtsweg = .datenschutzbehoerde ∧ (Gegenstand.daten true).rechtsweg = .landesverwaltungsgericht ∧ Gegenstand.anordnungStaatsanwaltschaft.rechtsweg = .einspruchStrafgericht := by
+    (Gegenstand.daten false).rechtsweg = .datenschutzbehoerde ∧ (Gegenstand.daten true).rechtsweg = .landesverwaltungsgericht ∧
+    (Gegenstand.anordnungStaatsanwaltschaft true).rechtsweg = .beschwerdeGegenBewilligung ∧ (Gegenstand.anordnungStaatsanwaltschaft false).rechtsweg = .einspruch := by
   decide
+
+/-- Befund: Wer am Freitag, 4. Dezember 2026 davon erfährt, hat gegen eine gerichtliche Bewilligung nur bis 18. Dezember Zeit, für den Einspruch und für die Beschwerde beim Landesverwaltungsgericht bis 15. Jänner 2027, gegen einen Bescheid bis 4. Jänner. -/
+theorem spg_beschwerde_fristen_je_weg :
+    let ende := Rechtsweg.letzterTag kalender2026 argKalender (tagNr 2026 12 4)
+    ende .beschwerdeGegenBewilligung = some (tagNr 2026 12 18) ∧ ende .einspruch = some (tagNr 2027 1 15) ∧ ende .landesverwaltungsgericht = some (tagNr 2027 1 15) ∧
+    ende .bescheidbeschwerde = some (tagNr 2027 1 4) ∧ ende .datenschutzbehoerde = none := by
+  decide +kernel
 
 /-- Wer noch angehalten wird, kann die Beschwerde gegen die Festnahme auch der Behörde geben. -/
 theorem spg_beschwerde_einbringen :

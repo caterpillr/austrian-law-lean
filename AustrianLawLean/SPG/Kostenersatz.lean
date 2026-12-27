@@ -66,7 +66,7 @@ inductive Schadensgrund where
   | aufschub (bewusst verhinderbar : Wertung)
   /-- Die Polizei hat eine fremde Sache in Anspruch genommen. `fuerHilfeOderAbwehr`: für die erste allgemeine Hilfeleistung oder zur Abwehr eines gefährlichen Angriffs. `anDerSache`: Der Schaden entstand beim Gebrauch an dieser Sache. -/
   | sacheBenuetzt (fuerHilfeOderAbwehr anDerSache : Wertung)
-  /-- Jemand hat im Rechtsverkehr einer Urkunde vertraut, die über die Identität eines Menschen täuscht (§ 54a). -/
+  /-- Eine Urkunde, die über die Identität eines Menschen täuscht (§ 54a), wurde im Rechtsverkehr verwendet. -/
   | tarnurkunde (dadurchEntstanden : Wertung)
   deriving DecidableEq, Repr
 
@@ -135,7 +135,7 @@ def Einsatzgrund.kostet (g : Einsatzgrund) (polizeiKam : Bool) : Wertung := und 
 /-- Angefangene Stunden zählen voll. -/
 def angefangeneStunden (minuten : Nat) : Nat := (minuten + 59) / 60
 
-/-- § 92a Abs 1a Schlussteil Satz 1, § 4a Sicherheitsgebühren-Verordnung: Pauschalbetrag in Euro, abhängig von den eingesetzten Mitteln. `minutenJePolizist`: Einsatzdauer jedes Polizisten außerhalb des Luftfahrzeugs. `flugminuten`: Einsatz des Luftfahrzeugs mit Besatzung.
+/-- § 92a Abs 1a Schlussteil Satz 1, § 4a Sicherheitsgebühren-Verordnung: Pauschalbetrag in Euro, abhängig von den eingesetzten Mitteln. `minutenJePolizist`: Einsatzdauer jedes Polizisten außerhalb des Luftfahrzeugs. `flugminuten`: Einsatz des Luftfahrzeugs mit Besatzung. Das ist der Betrag für den ganzen Einsatz; bei mehreren Geretteten ist er aufzuteilen, soweit das möglich ist (VwGH Ro 2021/01/0022).
     * @key p92a/abs1a/s1/satz1 -/
 def einsatzbetrag (minutenJePolizist : List Nat) (flugminuten : Nat) : Nat := 34 * (minutenJePolizist.map angefangeneStunden).sum + 53 * flugminuten
 

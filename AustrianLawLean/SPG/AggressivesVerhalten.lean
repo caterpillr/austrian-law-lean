@@ -111,11 +111,13 @@ structure Rauschtat where
   schuldhaftBerauscht : Wertung
   /-- Nüchtern wäre die Tat eine Verwaltungsübertretung. -/
   sonstStrafbar : Wertung
+  /-- Die Berauschung mit dieser Tat ist zugleich gerichtlich strafbar (§ 85), etwa nach § 287 StGB. -/
+  gerichtlichStrafbar : Wertung
   deriving DecidableEq, Repr
 
-/-- § 83 Abs 1, VwGH 2005/11/0185: Wird er wegen des Vollrausches bestraft?
+/-- § 83 Abs 1, § 85, VwGH 2005/11/0185: Wird er wegen des Vollrausches bestraft?
     * @key p83/abs1 -/
-def Rauschtat.strafbar (r : Rauschtat) : Wertung := und r.unzurechnungsfaehig (und r.schuldhaftBerauscht r.sonstStrafbar)
+def Rauschtat.strafbar (r : Rauschtat) : Wertung := Ordnungsstoerung.verwaltungsstrafe (und r.unzurechnungsfaehig (und r.schuldhaftBerauscht r.sonstStrafbar)) r.gerichtlichStrafbar
 
 /-- § 83 Abs 1 und Abs 2 Satz 2: Höchste Geldstrafe in Euro. `drohtFuerTat`: was das Gesetz für die Tat selbst androht.
     * @key p83/abs2/satz2 -/
@@ -152,9 +154,9 @@ theorem spg_aggressiv_oder_stoerung :
 
 /-- Strafbar ist der Vollrausch nur, wenn man sich schuldhaft berauscht hat und die Tat sonst strafbar wäre. Wer noch zurechnungsfähig ist, haftet für die Tat selbst. -/
 theorem spg_vollrausch :
-    let r : Rauschtat := ⟨ja, ja, ja⟩
+    let r : Rauschtat := ⟨ja, ja, ja, nein⟩
     r.strafbar = ja ∧ { r with unzurechnungsfaehig := nein }.strafbar = nein ∧ { r with schuldhaftBerauscht := nein }.strafbar = nein ∧ { r with sonstStrafbar := nein }.strafbar = nein ∧
-    { r with schuldhaftBerauscht := offen }.strafbar = offen := by
+    { r with schuldhaftBerauscht := offen }.strafbar = offen ∧ { r with gerichtlichStrafbar := ja }.strafbar = nein := by
   decide
 
 /-- Befund: Droht für die Tat 5 900 Euro, bleibt es im Vollrausch bei 750. Drohen nur 90 Euro, sind auch im Vollrausch höchstens 90 möglich. Haft gibt es nur, wenn sie auch für die Tat droht. -/

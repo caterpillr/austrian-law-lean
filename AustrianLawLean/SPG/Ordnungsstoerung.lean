@@ -36,11 +36,14 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 81 und 85 SPG.
 
 ## Auslegung
 
-* **Ärgernis erregen:** Nach dem Wortlaut genügt, dass das Verhalten dazu geeignet ist. Der Ausschussbericht (1229 der Beilagen, XXV. GP) verlangt, es müsse ‚konkret auch ein solches Ärgernis erregt haben‘. Hat niemand Anstoß genommen, antwortet das Modell `offen`.
-* **Geeignet** ist ein Verhalten nach dem Ausschussbericht nach dem Gefühl eines Durchschnittsmenschen. Als Beispiele nennt er ‚das aufdringliche Nachgehen bzw. Verfolgen einer Person oder das Verstellen von Geschäftspassagen‘.
+* **Ärgernis erregen:** Nach dem Wortlaut genügt, dass das Verhalten dazu geeignet ist. Der Ausschussbericht (1229 der Beilagen, XXV. GP) verlangt, es müsse ‚konkret auch ein solches Ärgernis erregt haben‘. Den Bericht zitiert der VwGH zur neuen Fassung (Ra 2021/01/0411, `ECLI:AT:VWGH:2022:RA2021010411.L00`), ohne diese Frage zu entscheiden. Hat niemand Anstoß genommen, antwortet das Modell `offen`.
+* **Geeignet** ist ein Verhalten nach dem Ausschussbericht nach dem Gefühl eines Durchschnittsmenschen.
+* **Gestört** ist die Ordnung nach demselben Bericht, wenn sich der Ablauf des Zusammenlebens wahrnehmbar ändert, etwa weil Leute ausweichen. Als Beispiele nennt er ‚das aufdringliche Nachgehen bzw. Verfolgen einer Person oder das Verstellen von Geschäftspassagen‘.
+* **Gaffen:** § 81 Abs 1a spricht von jemandem, der ‚die öffentliche Ordnung stört, indem er‘ Hilfe behindert oder die Privatsphäre beeinträchtigt. Das Modell liest das so, dass die Störung in diesem Verhalten liegt und nicht zusätzlich zu prüfen ist.
 * **Wiederholungsfall:** Die Erläuterungen von 1991 (148 der Beilagen, XVIII. GP) meinen damit, dass der Täter neuerlich unter erschwerenden Umständen handelt. Das Modell folgt dem.
 * **Gerichtlich strafbar:** Erfüllt die Tat auch einen Tatbestand des gerichtlichen Strafrechts, etwa eine Körperverletzung, gibt es nach § 85 keine Verwaltungsstrafe nach den §§ 81 bis 84.
 * **Abholen:** Wie lange man nach der Aufforderung Zeit hat, eine Sache abzuholen, sagt § 81 Abs 6 nicht. Ob jemand das Abholen unterlassen hat, ist daher eine Eingabe.
+* **Beginn der sechs Monate:** § 81 Abs 6 nennt ihn nicht. Das Modell rechnet ab dem Tag, an dem die Sache abgenommen wurde.
 * **Fristende am Wochenende:** Ob sich die sechs Monate dann verlängern, sagt das Gesetz nicht; das Modell antwortet `offen`.
 
 ## Zeitlicher Bereich
@@ -102,7 +105,7 @@ structure AmUnfallort where
   gerichtlichStrafbar : Wertung
   deriving DecidableEq, Repr
 
-/-- § 81 Abs 1a Satz 1, § 85: Ist das strafbar? Bloß dazustehen kann genügen, wenn es die Hilfe behindert.
+/-- § 81 Abs 1a Satz 1, § 85: Ist das strafbar? Bloß dazustehen kann genügen, wenn es die Hilfe behindert. Lesart: Die Störung der öffentlichen Ordnung liegt in der Behinderung oder Beeinträchtigung selbst.
     * @key p81/abs1a/satz1 -/
 def AmUnfallort.strafbar (a : AmUnfallort) : Wertung :=
   verwaltungsstrafe (und a.dortOderNahe (und (ofBool a.abgemahnt) (oder a.behindertHilfe a.stoertPrivatsphaere))) a.gerichtlichStrafbar
@@ -157,11 +160,11 @@ def Anspruchsteller.bekommtSie (a : Anspruchsteller) (verlangt : Bool) : Wertung
     * @key p81/abs5 -/
 def verlangenBeiPolizisten (selbstAbgenommen schonBeiBehoerde : Bool) : Wertung := if schonBeiBehoerde then nein else if selbstAbgenommen then ja else offen
 
-/-- § 81 Abs 6 Satz 1: Gilt eine nicht ausgefolgte Sache am Tag `tag` als verfallen? `verlangt`: Tag, an dem sie verlangt wurde. `aufgefordertUndNichtGeholt`: Der Berechtigte wurde innerhalb der sechs Monate nachweislich aufgefordert und hat das Abholen unterlassen.
+/-- § 81 Abs 6 Satz 1: Gilt eine nicht ausgefolgte Sache am Tag `tag` als verfallen? Lesart: Die sechs Monate laufen ab der Abnahme. `verlangt`: Tag, an dem sie verlangt wurde. `aufgefordertUndNichtGeholt`: Der Berechtigte wurde innerhalb der sechs Monate nachweislich aufgefordert und hat das Abholen bis `tag` unterlassen. Vor der Abnahme ist nichts verfallen.
     * @key p81/abs6/satz1 -/
 def verfallen (abgenommen tag : Datum) (verlangt : Option Datum) (aufgefordertUndNichtGeholt : Wertung) : Wertung :=
   let frist := inFristVerschiebungOffen {} (plusMonate abgenommen 6)
-  oder aufgefordertUndNichtGeholt (match verlangt with
+  if lt tag abgenommen then nein else oder aufgefordertUndNichtGeholt (match verlangt with
     | some d => if le d tag then nicht (frist d) else nicht (frist tag)
     | none => nicht (frist tag))
 
@@ -208,7 +211,8 @@ theorem spg_stoerung_verfall :
     let a : Datum := ⟨2026, 1, 10⟩
     verfallen a ⟨2026, 7, 10⟩ none nein = nein ∧ verfallen a ⟨2026, 7, 11⟩ none nein = ja ∧ verfallen a ⟨2026, 9, 1⟩ (some ⟨2026, 7, 10⟩) nein = nein ∧
     verfallen a ⟨2026, 9, 1⟩ (some ⟨2026, 7, 11⟩) nein = ja ∧ verfallen a ⟨2026, 9, 1⟩ (some ⟨2026, 7, 10⟩) ja = ja ∧ verfallen a ⟨2026, 7, 1⟩ (some ⟨2026, 8, 1⟩) nein = nein ∧
-    verfallen ⟨2026, 1, 11⟩ ⟨2026, 7, 13⟩ none nein = offen ∧ verfallen ⟨2026, 1, 11⟩ ⟨2026, 7, 14⟩ none nein = ja := by
+    verfallen ⟨2026, 1, 11⟩ ⟨2026, 7, 13⟩ none nein = offen ∧ verfallen ⟨2026, 1, 11⟩ ⟨2026, 7, 14⟩ none nein = ja ∧
+    verfallen a ⟨2026, 1, 9⟩ none ja = nein ∧ verfallen a ⟨2026, 1, 10⟩ none ja = ja := by
   decide +kernel
 
 end AustrianLawLean.SPG.Ordnungsstoerung

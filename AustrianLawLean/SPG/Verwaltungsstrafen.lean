@@ -10,7 +10,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 * **Betretungsverbot nach Gewalt:** Wer weggewiesen wurde und zurückkommt, sich dem Opfer nähert oder die Beratung nicht macht, zahlt bis 2 500 Euro, im Wiederholungsfall bis 5 000.
 * **Gesperrte Orte:** Wer gegen ein Platzverbot, ein Verbot in der Schutzzone oder ein Waffenverbot verstößt, zahlt bis 1 000 Euro, im Wiederholungsfall bis 4 600.
-* **Polizeiuniform:** An öffentlichen Orten darf man sie nur auf der Bühne oder im Film tragen, sonst droht eine Strafe bis 750 Euro. Das gilt auch für täuschend ähnliche Kleidung.
+* **Polizeiuniform:** An öffentlichen Orten dürfen sie nur Befugte tragen und wer sie für szenische Zwecke braucht, etwa beim Theater oder Film, sonst droht eine Strafe bis 750 Euro. Das gilt auch für täuschend ähnliche Kleidung.
 * **Polizeilogo:** Verboten ist, es so zu verwenden, dass es eine amtliche Berechtigung vortäuschen kann.
 * **Strafen** verhängt die Bezirksverwaltungsbehörde, in Städten mit Landespolizeidirektion als erster Instanz diese.
 
@@ -114,6 +114,9 @@ def Verstoss.tatbestand : Verstoss → Wertung
   | .meldung g gekommen stoert => und g (oder (nicht gekommen) stoert)
   | .beratung g kontakt teil => und g (nicht (und kontakt teil))
 
+/-- §§ 84, 85: Wird der Verstoß als Verwaltungsübertretung bestraft? Nicht, wenn die Tat zugleich gerichtlich strafbar ist. -/
+def Verstoss.strafbar (v : Verstoss) (gerichtlichStrafbar : Wertung) : Wertung := verwaltungsstrafe v.tatbestand gerichtlichStrafbar
+
 /-- Höchststrafen, Geld in Euro. -/
 structure Strafrahmen where
   geldErstesMal : Nat
@@ -206,7 +209,8 @@ theorem spg_strafe_verbotszonen :
 theorem spg_strafe_gefaehrder :
     (Verstoss.rueckkehr ja ja).tatbestand = ja ∧ (Verstoss.rueckkehr nein ja).tatbestand = nein ∧ (Verstoss.annaeherung ja ja).tatbestand = ja ∧ (Verstoss.annaeherung ja nein).tatbestand = nein ∧
     (Verstoss.beratung ja ja ja).tatbestand = nein ∧ (Verstoss.beratung ja nein nein).tatbestand = ja ∧ (Verstoss.beratung ja ja nein).tatbestand = ja ∧ (Verstoss.beratung nein nein nein).tatbestand = nein ∧
-    (Verstoss.beratung ja nein nein).rahmen = (Verstoss.rueckkehr ja ja).rahmen := by
+    (Verstoss.beratung ja nein nein).rahmen = (Verstoss.rueckkehr ja ja).rahmen ∧
+    (Verstoss.rueckkehr ja ja).strafbar nein = ja ∧ (Verstoss.rueckkehr ja ja).strafbar ja = nein ∧ (Verstoss.rueckkehr nein ja).strafbar nein = nein := by
   decide
 
 /-- Befund: 1 000 und 4 600 Euro bei Abs 1 und 1a, 2 500 und 5 000 Euro bei Verstößen gegen ein Betretungs- oder Annäherungsverbot nach Gewalt. -/

@@ -8,7 +8,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 § 95 (`NOR12063397`) in Kraft ab 1. Mai 1993, § 96 (`NOR40271549`) in Kraft ab 30. September 2025, § 97 (`NOR40217795`) und § 98 (`NOR40217796`) in Kraft ab 1. Jänner 2020; § 94a (`NOR40243228`) in Kraft ab 14. April 2022.
 
 * **Kameras melden:** Gemeinden, Verkehrsbetriebe und andere Unternehmen mit öffentlichem Versorgungsauftrag müssen der Sicherheitsbehörde sagen, dass sie einen öffentlichen Ort filmen.
-* **Aufheben:** Die Behörde kann mit Bescheid verlangen, dass sie die Aufnahmen aufbewahren, höchstens vier Wochen lang.
+* **Aufheben:** Ergibt eine Risikoanalyse, dass es nötig ist, schreibt die Behörde mit Bescheid vor, dass sie die Aufnahmen aufbewahren, höchstens vier Wochen lang.
 * **Private Hausbesitzer und gewöhnliche Geschäfte** trifft diese Pflicht nicht.
 * **Der Rest** regelt den jährlichen Sicherheitsbericht, das Inkrafttreten und die Übergänge.
 
@@ -18,7 +18,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 93 bis 98 SPG.
 
 ## Befunde
 
-* **Die Behörde kann das Aufheben verlangen, aber nicht auf Vorrat für überall** (`spg_kamera_aufbewahren`): Nötig ist eine Risikoanalyse für den Ort, und nach vier Wochen ist Schluss.
+* **Das Aufheben schreibt die Behörde nur für bestimmte Orte vor** (`spg_kamera_aufbewahren`): Nötig ist eine Risikoanalyse für den Ort, und nach vier Wochen ist Schluss.
 * **Auch das Ende ist zu melden** (`spg_kamera_ende`), aber nur, wenn es einen Bescheid zum Aufbewahren gibt.
 
 ## Auslegung

@@ -57,6 +57,10 @@ Abläufe und Zusammenhänge als Bild. Die Diagramme zeigen, was das Modell rechn
     <b>Fingerabdrücke und DNA bei der Polizei</b>
     <span>Muss ich sie abgeben, und wann werden sie gelöscht? Zwei Entscheidungsbäume zu den §§ 65, 67, 73 und 77 des Sicherheitspolizeigesetzes.</span>
   </a>
+  <a class="entry-card" href="diagramme/polizei-beschwerde.html">
+    <b>Ärger mit der Polizei</b>
+    <span>Wo kann ich mich beschweren, und bis wann? Entscheidungsbaum zu den §§ 88 bis 90 des Sicherheitspolizeigesetzes.</span>
+  </a>
   <a class="entry-card" href="diagramme/kurzzeitvermietung.html">
     <b>Kurzzeitvermietung der Eigentumswohnung</b>
     <span>Darf ich meine Wohnung in Wien über Airbnb vermieten? Entscheidungsbaum mit den Fragen zum Haus und zur Bauordnung.</span>

@@ -23,6 +23,8 @@ Der VfGH hat diesen Absatz aufgehoben (G533/2023 ua, `ECLI:AT:VFGH:2024:G533.202
 
 Sagt die Behörde, dass keine Richtlinie verletzt wurde, oder antwortet sie gar nicht, steht nicht im Gesetz, wie ein Gericht das überprüfen kann. Verletzt das Verhalten zugleich ein eigenes Recht, etwa bei einer Beschimpfung, bleibt die Beschwerde nach § 88 Abs 2 SPG an das Landesverwaltungsgericht.
 
+Zwei Gerichte haben seither so entschieden: Das Landesverwaltungsgericht Niederösterreich wies am 24. September 2025 Verlangen zurück, die noch im August 2025 eingelangt waren (LVwG-M-31/001-2025, `ECLI:AT:LVWGNI:2025:LVwG.M.31.001.2025`). Es fehle »zum Zeitpunkt dieser Entscheidung« eine Norm, die es zuständig macht. Ebenso das Landesverwaltungsgericht Kärnten am 30. November 2026 (KLVwG-1533/68/2025, `ECLI:AT:LVWGKA:2026:KLVwG.1533.68.2025`).
+
 ## Was das Modell tut
 
-`SPG.Richtlinienbeschwerde` antwortet auf die Frage nach dem Gericht ab 1. September 2025 mit `offen` (`spg_richtlinie_gericht`). Eine Entscheidung eines Höchstgerichts zur Lage danach fand sich nicht.
+`SPG.Richtlinienbeschwerde` antwortet mit `offen`, wenn das Gericht ab 1. September 2025 zu entscheiden hätte, auch wenn die Entscheidung vorher verlangt wurde (`spg_richtlinie_gericht`). Eine Entscheidung eines Höchstgerichts zur Lage danach fand sich nicht.

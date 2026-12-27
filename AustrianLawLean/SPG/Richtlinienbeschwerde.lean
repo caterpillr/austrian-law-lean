@@ -10,14 +10,16 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 * **Worum es geht:** Für das Einschreiten gelten Richtlinien, etwa dass Polizisten höflich sind und auf Verlangen ihre Dienstnummer nennen (siehe `SPG.RechteBetroffener`).
 * **Beschwerde:** Wer betroffen war, kann sich binnen sechs Wochen bei der Dienstaufsicht beschweren, auch über das Landesverwaltungsgericht.
 * **Antwort:** Die Behörde muss mitteilen, was sie als erwiesen annimmt und ob eine Richtlinie verletzt wurde.
-* **Aussprache:** Sie kann stattdessen ein Gespräch mit dem Polizisten ermöglichen. Die Antwort darf nur entfallen, wenn der Betroffene schriftlich erklärt, dass die Sache für ihn erledigt ist.
+* **Aussprache:** Sie kann ein Gespräch mit dem Polizisten ermöglichen. Die Antwort schuldet sie trotzdem, außer soweit der Betroffene schriftlich oder zu Protokoll erklärt, dass die Sache für ihn erledigt ist.
 * **Gericht:** Früher konnte man danach das Landesverwaltungsgericht entscheiden lassen. Seit 1. September 2025 steht das nicht mehr im Gesetz.
 
 ## Rechtsprechung
 
-Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach § 89 SPG.
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach § 89 SPG, bei den Landesverwaltungsgerichten nach Entscheidungsverlangen und Richtlinienbeschwerde.
 
 * **VfGH G533/2023 ua** (`ECLI:AT:VFGH:2024:G533.2023`): § 89 Abs 4 ist als verfassungswidrig aufgehoben; die Aufhebung wirkt mit Ablauf des 31. August 2025 (BGBl. I Nr. 10/2024). Eine Ersatzregelung gibt es nicht.
+* **LVwG Niederösterreich, LVwG-M-31/001-2025, 24. September 2025** (`ECLI:AT:LVWGNI:2025:LVwG.M.31.001.2025`): Betroffene hatten noch im August 2025 eine Entscheidung verlangt. Das Gericht wies das zurück, weil im Zeitpunkt der Entscheidung »keine zuständigkeitsbegründende Norm« mehr bestand; »Eine Neuregelung folgte seitens des Gesetzgebers nicht«.
+* **LVwG Kärnten, KLVwG-1533/68/2025, 30. November 2026** (`ECLI:AT:LVWGKA:2026:KLVwG.1533.68.2025`): ebenso für eine Beschwerde vom 4. September 2025 wegen der nicht genannten Dienstnummer.
 * **VwGH Ra 2021/01/0116** (`ECLI:AT:VWGH:2023:RA2021010116.L03`): Das Recht des Beschwerdeführers »besteht alleine darin, dass festgestellt wird, dass eine Richtlinie« »verletzt wurde«.
 * **VwGH Ra 2022/01/0002** (Dokumentnummer `JWR_2022010002_20230329L02`): Es war »eine besondere Rechtsschutzmöglichkeit« »in einem zweistufigen Verfahren«: zuerst die Dienstaufsicht, dann das Gericht.
 * **OGH 17 Os 51/14z** (Dokumentnummer `JJR_20150409_OGH0002_0170OS00051_14Z0000_002`): § 89 »gewährt kein subjektives Recht auf Einhaltung« der Richtlinien.
@@ -33,12 +35,12 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach § 89 SPG.
 
 * **Beginn der sechs Wochen:** § 89 Abs 2 nennt ihn nicht. Das Modell rechnet ab dem Einschreiten. Wer erst später von der Verletzung erfährt und danach binnen sechs Wochen kommt, erhält `offen`.
 * **Letzter Tag am Wochenende:** Ob sich die Frist verlängert, sagt § 89 nicht; das Modell antwortet `offen`.
-* **Nach dem 31. August 2025:** Ob ein Gericht ohne den aufgehobenen Abs 4 noch entscheiden darf, hat nach der Suche noch kein Höchstgericht gesagt.
+* **Nach dem 31. August 2025:** Ob ein Gericht ohne den aufgehobenen Abs 4 noch entscheiden darf, hat nach der Suche noch kein Höchstgericht gesagt. Zwei Landesverwaltungsgerichte verneinen es. Für Fälle von vorher könnte Art 140 Abs 7 B-VG sprechen, wonach ein aufgehobenes Gesetz auf früher verwirklichte Tatbestände weiter anzuwenden ist.
 * **Wer beschwert ist:** Nur wer vom Einschreiten selbst betroffen war, hat Anspruch auf die Mitteilung.
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder, ab 1. September 2025. Für Verlangen bis 31. August 2025 nennt es zusätzlich den alten Abs 4. Im Übrigen sind die Antworten für frühere Tage nicht geprüft.
+* Das Modell gibt die geltende Fassung wieder, ab 1. September 2025. Für Entscheidungen des Gerichts bis 31. August 2025 nennt es zusätzlich den alten Abs 4; es zählt der Tag der Entscheidung, nicht der des Verlangens. Im Übrigen sind die Antworten für frühere Tage nicht geprüft.
 
 ## Nicht modelliert
 
@@ -48,7 +50,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach § 89 SPG.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 89 SPG, VfGH G533/2023, VwGH Ra 2021/01/0116, Ra 2022/01/0002, OGH 17 Os 51/14z | `spg_richtlinie_mitteilung`, `spg_richtlinie_weiterleiten`, `spg_richtlinie_aussprache`, `spg_richtlinie_gericht`
+-- Modultabelle: § 89 SPG, VfGH G533/2023, LVwG NÖ LVwG-M-31/001-2025, LVwG Kärnten KLVwG-1533/68/2025, VwGH Ra 2021/01/0116, Ra 2022/01/0002, OGH 17 Os 51/14z | `spg_richtlinie_mitteilung`, `spg_richtlinie_weiterleiten`, `spg_richtlinie_aussprache`, `spg_richtlinie_gericht`
 
 namespace AustrianLawLean.SPG.Richtlinienbeschwerde
 
@@ -75,8 +77,8 @@ structure Aufsichtsbeschwerde where
 /-- Letzter Tag von sechs Wochen ab `d`. -/
 def sechsWochen (d : Datum) : Datum := plusTage d 42
 
-/-- Rechtzeitig eingebracht? Zählt nur die spätere Kenntnis, ist es `offen`. -/
-def Aufsichtsbeschwerde.rechtzeitig (a : Aufsichtsbeschwerde) : Wertung := match inFristVerschiebungOffen {} (sechsWochen a.einschreiten) a.eingebracht with
+/-- Rechtzeitig eingebracht? Zählt nur die spätere Kenntnis, ist es `offen`. Eine Beschwerde oder Kenntnis vor dem Einschreiten kann es nicht geben: `nein`. -/
+def Aufsichtsbeschwerde.rechtzeitig (a : Aufsichtsbeschwerde) : Wertung := if lt a.eingebracht a.einschreiten || lt a.kenntnis a.einschreiten then nein else match inFristVerschiebungOffen {} (sechsWochen a.einschreiten) a.eingebracht with
   | .nein => und offen (inFristVerschiebungOffen {} (sechsWochen a.kenntnis) a.eingebracht)
   | w => w
 
@@ -92,9 +94,9 @@ def gerichtLeitetWeiter (beimGerichtEingebracht behauptetRichtlinie : Bool) : Bo
     * @key p89/abs3/satz1 -/
 def darfAusspracheErmoeglichen (dientDemBetroffenen : Wertung) (nurRichtlinie : Bool) : Wertung := und dientDemBetroffenen (ofBool nurRichtlinie)
 
-/-- § 89 Abs 3 Satz 2: Darf sie die Mitteilung weglassen? `erklaertErledigt`: Der Betroffene hat schriftlich oder zu Protokoll erklärt, klaglos gestellt zu sein.
+/-- § 89 Abs 3 Satz 2: Darf sie die Mitteilung zu einem Punkt weglassen? Nur insoweit, als der Betroffene erklärt, klaglos gestellt zu sein. `schriftlichOderNiederschriftlich`: Die Erklärung ist geschrieben oder zu Protokoll genommen. Eine Aussprache verlangt der Satz nicht.
     * @key p89/abs3/satz2 -/
-def mitteilungDarfEntfallen (aussprache erklaertErledigt : Bool) : Bool := aussprache && erklaertErledigt
+def mitteilungDarfEntfallen (erklaertKlaglos schriftlichOderNiederschriftlich : Bool) : Bool := erklaertKlaglos && schriftlichOderNiederschriftlich
 
 /-- Was die Behörde geantwortet hat. -/
 inductive Antwort where
@@ -104,19 +106,19 @@ inductive Antwort where
   | dreiMonateKeine
   deriving DecidableEq, Repr
 
-/-- § 89 Abs 4 bis 31. August 2025, § 88 Abs 2: Kann er ein Gericht entscheiden lassen? `verlangtAm`: Tag des Verlangens, nach altem Recht binnen 14 Tagen nach der Mitteilung. `eigenesRechtVerletzt`: Das Verhalten verletzt zugleich ein eigenes Recht; dann gibt es die Beschwerde nach § 88. -/
-def Antwort.gericht (a : Antwort) (verlangtAm : Datum) (binnen14Tagen : Bool) (eigenesRechtVerletzt : Wertung) : Wertung :=
+/-- § 89 Abs 4 bis 31. August 2025, § 88 Abs 2: Kann er ein Gericht entscheiden lassen? `entschiedenAm`: Tag, an dem das Gericht entscheidet. Ab 1. September 2025 ist es `offen`, auch wenn die Entscheidung vorher verlangt wurde. `binnen14Tagen`: verlangt binnen 14 Tagen nach der Mitteilung, wie es das alte Recht vorsah. `eigenesRechtVerletzt`: Das Verhalten verletzt zugleich ein eigenes Recht; dann gibt es die Beschwerde nach § 88. -/
+def Antwort.gericht (a : Antwort) (entschiedenAm : Datum) (binnen14Tagen : Bool) (eigenesRechtVerletzt : Wertung) : Wertung :=
   oder eigenesRechtVerletzt (match a with
     | .richtlinieVerletzt => nein
-    | .nichtVerletzt => if lt verlangtAm ⟨2025, 9, 1⟩ then ofBool binnen14Tagen else offen
-    | .dreiMonateKeine => if lt verlangtAm ⟨2025, 9, 1⟩ then ja else offen)
+    | .nichtVerletzt => if lt entschiedenAm ⟨2025, 9, 1⟩ then ofBool binnen14Tagen else offen
+    | .dreiMonateKeine => if lt entschiedenAm ⟨2025, 9, 1⟩ then ja else offen)
 
 /-- Sechs Wochen: Nach einem Vorfall am 5. Oktober 2026 muss die Beschwerde bis 16. November eingebracht sein. Wer zu spät kommt, aber erst später davon erfuhr, bekommt `offen`. -/
 theorem spg_richtlinie_mitteilung :
     let a : Aufsichtsbeschwerde := ⟨⟨2026, 10, 5⟩, ⟨2026, 10, 5⟩, ⟨2026, 11, 16⟩, ja, true⟩
     a.anspruchAufMitteilung = ja ∧ { a with eingebracht := ⟨2026, 11, 17⟩ }.anspruchAufMitteilung = nein ∧ { a with eingebracht := ⟨2026, 11, 17⟩, kenntnis := ⟨2026, 10, 20⟩ }.anspruchAufMitteilung = offen ∧
     { a with eingebracht := ⟨2026, 12, 15⟩, kenntnis := ⟨2026, 10, 20⟩ }.anspruchAufMitteilung = nein ∧
-    { a with einschreiten := ⟨2026, 10, 3⟩, kenntnis := ⟨2026, 10, 3⟩ }.anspruchAufMitteilung = offen ∧ { a with betroffen := nein }.anspruchAufMitteilung = nein ∧ { a with behauptetRichtlinie := false }.anspruchAufMitteilung = nein := by
+    { a with einschreiten := ⟨2026, 10, 3⟩, kenntnis := ⟨2026, 10, 3⟩ }.anspruchAufMitteilung = offen ∧ { a with betroffen := nein }.anspruchAufMitteilung = nein ∧ { a with eingebracht := ⟨2026, 10, 4⟩ }.anspruchAufMitteilung = nein ∧ { a with eingebracht := ⟨2026, 10, 5⟩ }.anspruchAufMitteilung = ja ∧ { a with kenntnis := ⟨2026, 10, 4⟩ }.anspruchAufMitteilung = nein ∧ { a with behauptetRichtlinie := false }.anspruchAufMitteilung = nein := by
   decide +kernel
 
 /-- Befund: Das Gericht leitet weiter, was die Richtlinie betrifft. -/
@@ -124,13 +126,13 @@ theorem spg_richtlinie_weiterleiten :
     gerichtLeitetWeiter true true = true ∧ gerichtLeitetWeiter true false = false ∧ gerichtLeitetWeiter false true = false := by
   decide
 
-/-- Befund: Ein Gespräch ist möglich, wenn es dem Betroffenen dient. Die Mitteilung entfällt erst mit seiner Erklärung. -/
+/-- Befund: Ein Gespräch ist möglich, wenn es dem Betroffenen dient. Die Mitteilung entfällt erst mit seiner Erklärung, und nur wenn sie schriftlich oder niederschriftlich ist. -/
 theorem spg_richtlinie_aussprache :
     darfAusspracheErmoeglichen ja true = ja ∧ darfAusspracheErmoeglichen nein true = nein ∧ darfAusspracheErmoeglichen ja false = nein ∧
     mitteilungDarfEntfallen true true = true ∧ mitteilungDarfEntfallen true false = false ∧ mitteilungDarfEntfallen false true = false := by
   decide
 
-/-- Befund: Bis 31. August 2025 konnte man das Gericht verlangen, seither ist es `offen`. Ist ein eigenes Recht verletzt, bleibt die Beschwerde nach § 88. -/
+/-- Befund: Bis 31. August 2025 entschied auf Verlangen das Gericht, seither ist es `offen`. Ist ein eigenes Recht verletzt, bleibt die Beschwerde nach § 88. -/
 theorem spg_richtlinie_gericht :
     Antwort.nichtVerletzt.gericht ⟨2025, 8, 31⟩ true nein = ja ∧ Antwort.nichtVerletzt.gericht ⟨2025, 8, 31⟩ false nein = nein ∧ Antwort.nichtVerletzt.gericht ⟨2025, 9, 1⟩ true nein = offen ∧
     Antwort.dreiMonateKeine.gericht ⟨2025, 8, 31⟩ false nein = ja ∧ Antwort.dreiMonateKeine.gericht ⟨2025, 9, 1⟩ true nein = offen ∧ Antwort.richtlinieVerletzt.gericht ⟨2026, 9, 1⟩ true nein = nein ∧

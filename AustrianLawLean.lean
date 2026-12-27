@@ -4223,6 +4223,7 @@ import AustrianLawLean.SPG.Bewachung
 import AustrianLawLean.SPG.Datenuebermittlung
 import AustrianLawLean.SPG.Datenverarbeitung
 import AustrianLawLean.SPG.DiagrammAusweis
+import AustrianLawLean.SPG.DiagrammBeschwerde
 import AustrianLawLean.SPG.DiagrammFingerabdruecke
 import AustrianLawLean.SPG.DnaUntersuchung
 import AustrianLawLean.SPG.Durchsuchung
