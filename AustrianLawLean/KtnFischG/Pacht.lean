@@ -51,7 +51,7 @@ früheren Fassung (Regeldauer zehn, verkürzt mindestens fünf Jahre):
 
 ## Befunde
 
-* **Drei Karteijahre müssen ununterbrochen sein (`paechterEignung_karte`):** 36 Monate genügen, 35 nicht.
+* **Drei Karteijahre müssen ununterbrochen sein (`paechterEignung_karte`):** Am dritten Jahrestag genügt es, am Tag davor nicht.
 * **Die Auflösung ist Pflicht (`aufloesungPflicht`):** „hat … aufzulösen“, anders als in Salzburg, wo der Verband
   auflösen kann.
 * **Die Feststellung der Nichtigkeit hat eine Frist (`feststellungNochMoeglich`):** drei Monate nach der Anzeige.
@@ -177,9 +177,9 @@ theorem pachtdauer_unbefristet : pachtdauerGenuegt ⟨2026, 1, 1⟩ none = some 
 /-- Die Voraussetzungen des § 17 Abs 1 und 2 für eine natürliche Person. -/
 structure Paechter where
   eigenverantwortlich : Bool
-  /-- Monate, während deren ununterbrochen eine Jahresfischerkarte (oder gleichartige Bescheinigung im EU/EWR-Raum)
-  besessen wurde. -/
-  karteMonate : Nat
+  /-- Tag, seit dem ununterbrochen eine Jahresfischerkarte (oder gleichartige Bescheinigung im EU/EWR-Raum) besessen
+  wird. -/
+  karteSeit : Datum
   /-- Österreicher oder Staatsangehöriger eines EU-Mitgliedstaats, EWR-Vertragsstaats oder gleichgestellt (Abs 1a). -/
   euEwr : Bool
   genehmigung : Bool
@@ -187,31 +187,36 @@ structure Paechter where
 
 /-- § 17 Abs 1: lit a (eigenverantwortliche Ausübung), lit b (drei Jahre ununterbrochen), lit c (Staatsangehörigkeit oder
 Genehmigung). -/
-def geeignet (p : Paechter) : Bool :=
-  p.eigenverantwortlich && decide (36 ≤ p.karteMonate) && (p.euEwr || p.genehmigung)
+def geeignet (p : Paechter) (tag : Datum) : Option Bool :=
+  abGeltung tag (p.eigenverantwortlich && Datum.le (p.karteSeit.plusJahre 3) tag && (p.euEwr || p.genehmigung))
 
-/-- Ein musterhafter Pächter. -/
-def musterPaechter : Paechter := ⟨true, 36, true, false⟩
+/-- Ein musterhafter Pächter, Karte seit 2. März 2023. -/
+def musterPaechter : Paechter := ⟨true, ⟨2023, 3, 2⟩, true, false⟩
 
 theorem paechterEignung_karte :
-    geeignet musterPaechter = true ∧ geeignet { musterPaechter with karteMonate := 35 } = false := by decide
+    geeignet musterPaechter ⟨2026, 3, 2⟩ = some true ∧ geeignet musterPaechter ⟨2026, 3, 1⟩ = some false := by
+  decide +kernel
 
 theorem paechterEignung_herkunft :
-    geeignet { musterPaechter with euEwr := false } = false ∧
-    geeignet { musterPaechter with euEwr := false, genehmigung := true } = true ∧
-    geeignet { musterPaechter with eigenverantwortlich := false } = false := by decide
+    geeignet { musterPaechter with euEwr := false } ⟨2026, 3, 2⟩ = some false ∧
+    geeignet { musterPaechter with euEwr := false, genehmigung := true } ⟨2026, 3, 2⟩ = some true ∧
+    geeignet { musterPaechter with eigenverantwortlich := false } ⟨2026, 3, 2⟩ = some false := by decide +kernel
 
 /-- § 17 Abs 2 lit a und b: Ist die Genehmigung zu versagen? Ohne eigenverantwortliche Ausübung oder ohne drei Jahre Karte;
-lit c (sonstige öffentliche Interessen) ist eine Wertung. `karteMonateJederStaat` zählt die ununterbrochene Zeit mit
-Karte oder gleichartiger Bescheinigung irgendeines Staates (lit b). Abs 1 lit b verlangt für `geeignet` trotzdem die Karte
-eines österreichischen Landes oder eines EU- oder EWR-Staates (`karteMonate`): Die beiden Absätze zählen verschieden. -/
-def genehmigungZuVersagen (p : Paechter) (karteMonateJederStaat : Nat) (oeffentlicheInteressen : Wertung) : Wertung :=
-  if !p.eigenverantwortlich || decide (karteMonateJederStaat < 36) then ja else oeffentlicheInteressen
+lit c (sonstige öffentliche Interessen) ist eine Wertung. `seitJederStaat` ist der Tag, seit dem ununterbrochen eine
+Karte oder gleichartige Bescheinigung irgendeines Staates besessen wird (lit b). Abs 1 lit b verlangt für `geeignet` trotzdem die Karte
+eines österreichischen Landes oder eines EU- oder EWR-Staates (`karteSeit`): Die beiden Absätze zählen verschieden. -/
+def genehmigungZuVersagen (p : Paechter) (seitJederStaat tag : Datum) (oeffentlicheInteressen : Wertung) :
+    Option Wertung :=
+  abGeltung tag
+    (if !p.eigenverantwortlich || Datum.lt tag (seitJederStaat.plusJahre 3) then ja else oeffentlicheInteressen)
 
 theorem versagen_faelle :
-    genehmigungZuVersagen musterPaechter 36 nein = nein ∧ genehmigungZuVersagen musterPaechter 36 offen = offen ∧
-    genehmigungZuVersagen musterPaechter 35 nein = ja ∧
-    genehmigungZuVersagen { musterPaechter with karteMonate := 0 } 48 nein = nein := by decide
+    genehmigungZuVersagen musterPaechter ⟨2023, 3, 2⟩ ⟨2026, 3, 2⟩ nein = some nein ∧
+    genehmigungZuVersagen musterPaechter ⟨2023, 3, 2⟩ ⟨2026, 3, 2⟩ offen = some offen ∧
+    genehmigungZuVersagen musterPaechter ⟨2023, 3, 3⟩ ⟨2026, 3, 2⟩ nein = some ja ∧
+    genehmigungZuVersagen { musterPaechter with karteSeit := ⟨2026, 3, 1⟩ } ⟨2022, 1, 1⟩ ⟨2026, 3, 2⟩ nein =
+      some nein := by decide +kernel
 
 /-- § 17 Abs 4: Darf an einen Verein verpachtet werden? Zweck und Sicherung der Pflichten (lit a), Verwalter nach Abs 1
 (lit b), gesetzesgemäße Ausübung nach der Satzung (lit c). -/
@@ -223,11 +228,14 @@ theorem verein_gdw (a b c d : Bool) :
   cases a <;> cases b <;> cases c <;> cases d <;> decide
 
 /-- § 17 Abs 5: Mitpächter: jede Person muss die Voraussetzungen erfüllen. -/
-def mitpachtZulaessig (p : List Paechter) : Bool := !p.isEmpty && p.all geeignet
+def mitpachtZulaessig (p : List Paechter) (tag : Datum) : Option Bool :=
+  abGeltung tag (!p.isEmpty && p.all (fun x => geeignet x tag == some true))
 
 theorem mitpacht_einer_reicht_nicht :
-    mitpachtZulaessig [musterPaechter, musterPaechter] = true ∧ mitpachtZulaessig [] = false ∧
-    mitpachtZulaessig [musterPaechter, { musterPaechter with karteMonate := 12 }] = false := by decide
+    mitpachtZulaessig [musterPaechter, musterPaechter] ⟨2026, 3, 2⟩ = some true ∧
+    mitpachtZulaessig [] ⟨2026, 3, 2⟩ = some false ∧
+    mitpachtZulaessig [musterPaechter, { musterPaechter with karteSeit := ⟨2025, 3, 2⟩ }] ⟨2026, 3, 2⟩ = some false := by
+  decide +kernel
 
 /-! ## Unterverpachtung und Auflösung (§§ 18, 19) -/
 

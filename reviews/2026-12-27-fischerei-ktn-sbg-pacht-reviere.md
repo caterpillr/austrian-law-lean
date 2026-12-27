@@ -57,3 +57,6 @@ und das Prüfblatt. Zuerst eigene Antworten aus K-FG und Sbg FischereiG 2002, da
 | 9 | Stichtag bei `grundeigentuemerDuerfenFangen`; Kopf nennt die Ausnahme `unterpachtDauerPasst`. |
 | 10 | Leere Mitpächterliste `false`; Doc zu `bewilligungMoeglich` und `uebertretung46` berichtigt. |
 | 11 | Prüfblatt: Einordnung der genannten Paragraphen berichtigt. |
+
+Nach dem Review, aus der Zeit- und Kalenderprüfung: Die Vorankündigungsfristen (§ 14, § 24 Sbg) sind an freien Tagen `offen`;
+Dauern und Karteijahre werden aus Daten statt aus ganzen Jahren oder Monaten gerechnet. Diese Änderungen hat der Reviewer nicht gelesen.

@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.SbgFischG.Bewirtschaftung
 
 /-!
 # Salzburger Fischereigesetz 2002: verbotene Fangarten und Elektrobefischung (§§ 23, 24)
@@ -26,6 +27,9 @@ Zitate (Wortlaut aus dem RIS-Text):
   genauen Zeitpunkt der Elektrobefischung eine Woche im Voraus mitzuteilen.“
 * **§ 24 Abs 6:** „Der Landesfischereiverband ist von Maßnahmen gemäß dem ersten Satz mindestens eine Woche im Voraus, von
   solchen gemäß dem zweiten Satz spätestens am Vortag zu informieren.“
+
+**Lesart:** Die Vorankündigungsfristen des § 24 sind zurückgerechnet (`rueckwaertsRechtzeitig` aus
+`SbgFischG.Bewirtschaftung`); an freien Tagen ist offen, ob sie auf den Werktag davor rücken.
 
 ## Geltungsbeginn
 
@@ -63,6 +67,7 @@ namespace AustrianLawLean.SbgFischG.Verbote
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.SbgFischG.Bewirtschaftung (rueckwaertsRechtzeitig)
 
 /-- Ab diesem Tag gelten die modellierten Fassungen. -/
 def inkraft : Datum := ⟨2020, 3, 24⟩
@@ -151,37 +156,41 @@ def zustimmungNoetig (antragstellerBewirtschafter vorgeschriebeneUntersuchung : 
 
 /-- § 24 Abs 1 und 3: Darf die Bewilligung erteilt werden? Feststehende Mängel gehen vor offenen Wertungen: Dauer über
 fünf Jahre, fehlende Zustimmung, fehlende Kenntnisse führen zu `nein`. -/
-def elektroBewilligung (bestimmtesWasser : Bool) (jahre : Nat) (zustimmung antragstellerBewirtschafter
+def elektroBewilligung (bestimmtesWasser : Bool) (beginn letzterTag : Datum) (zustimmung antragstellerBewirtschafter
     vorgeschriebeneUntersuchung kenntnisse : Bool) (uebrige : Wertung) : Wertung :=
-  if !bestimmtesWasser || decide (5 < jahre) || !kenntnisse
+  if !bestimmtesWasser || !Datum.le letzterTag (beginn.plusJahre 5).vortag || !kenntnisse
       || (zustimmungNoetig antragstellerBewirtschafter vorgeschriebeneUntersuchung && !zustimmung) then nein
   else uebrige
 
 /-- Fünf Jahre sind das Höchstmaß. -/
 theorem elektro_dauer :
-    elektroBewilligung true 5 true false false true ja = ja ∧
-    elektroBewilligung true 6 true false false true ja = nein := by decide
+    elektroBewilligung true ⟨2026, 1, 1⟩ ⟨2030, 12, 31⟩ true false false true ja = ja ∧
+    elektroBewilligung true ⟨2026, 1, 1⟩ ⟨2031, 1, 1⟩ true false false true ja = nein := by decide +kernel
 
 /-- Ohne Zustimmung geht es nur beim Bewirtschafter selbst oder bei vorgeschriebenen Untersuchungen. -/
 theorem elektro_zustimmung :
-    elektroBewilligung true 3 false false false true ja = nein ∧
-    elektroBewilligung true 3 false true false true ja = ja ∧
-    elektroBewilligung true 3 false false true true ja = ja ∧
-    elektroBewilligung true 3 true false false false ja = nein ∧
-    elektroBewilligung false 3 true false false true ja = nein ∧
-    elektroBewilligung true 3 true false false true offen = offen := by decide
+    elektroBewilligung true ⟨2026, 1, 1⟩ ⟨2028, 12, 31⟩ false false false true ja = nein ∧
+    elektroBewilligung true ⟨2026, 1, 1⟩ ⟨2028, 12, 31⟩ false true false true ja = ja ∧
+    elektroBewilligung true ⟨2026, 1, 1⟩ ⟨2028, 12, 31⟩ false false true true ja = ja ∧
+    elektroBewilligung true ⟨2026, 1, 1⟩ ⟨2028, 12, 31⟩ true false false false ja = nein ∧
+    elektroBewilligung false ⟨2026, 1, 1⟩ ⟨2028, 12, 31⟩ true false false true ja = nein ∧
+    elektroBewilligung true ⟨2026, 1, 1⟩ ⟨2028, 12, 31⟩ true false false true offen = offen := by decide +kernel
 
 /-- § 24 Abs 5 Satz 1 und Abs 6 erster Fall: Mitteilung mindestens eine Woche (7 Tage) im Voraus. -/
 def eineWocheVoraus (mitteilung befischung : Datum) : Option Wertung :=
-  abGeltung befischung (ofBool (mitteilung.toTag + 7 ≤ befischung.toTag))
+  abGeltung befischung (rueckwaertsRechtzeitig befischung 7 mitteilung)
 
 /-- § 24 Abs 6 zweiter Fall (Vermeidung ernster Schäden durch den Bewirtschafter): spätestens am Vortag. -/
 def spaetestensAmVortag (mitteilung befischung : Datum) : Option Wertung :=
-  abGeltung befischung (ofBool (mitteilung.toTag + 1 ≤ befischung.toTag))
+  abGeltung befischung (rueckwaertsRechtzeitig befischung 1 mitteilung)
 
 theorem mitteilung_grenzen :
     eineWocheVoraus ⟨2026, 6, 1⟩ ⟨2026, 6, 8⟩ = some ja ∧ eineWocheVoraus ⟨2026, 6, 2⟩ ⟨2026, 6, 8⟩ = some nein ∧
-    spaetestensAmVortag ⟨2026, 6, 7⟩ ⟨2026, 6, 8⟩ = some ja ∧
     spaetestensAmVortag ⟨2026, 6, 8⟩ ⟨2026, 6, 8⟩ = some nein := by decide +kernel
+
+/-- Der Vortag, 7. Juni 2026, ist ein Sonntag: Bis Freitag ist es rechtzeitig, am Wochenende offen. -/
+theorem vortag_wochenende :
+    spaetestensAmVortag ⟨2026, 6, 5⟩ ⟨2026, 6, 8⟩ = some ja ∧
+    spaetestensAmVortag ⟨2026, 6, 7⟩ ⟨2026, 6, 8⟩ = some offen := by decide +kernel
 
 end AustrianLawLean.SbgFischG.Verbote

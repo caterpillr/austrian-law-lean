@@ -25,9 +25,9 @@ open AustrianLawLean.KtnFischG.Reviere in
 theorem frage_ktn_eigenrevier_zwei_personen : eigenrevierA musterGewaesser 1 2 = ja := by decide
 
 open AustrianLawLean.KtnFischG.Pacht in
-/-- **Frage:** Sie wollen ein Kärntner Fischereirevier pachten und haben seit 35 Monaten ununterbrochen eine Jahresfischerkarte. Genügt das?
+/-- **Frage:** Sie wollen ein Kärntner Fischereirevier pachten und haben seit 2. März 2023 ununterbrochen eine Jahresfischerkarte und wollen am 1. März 2026 pachten. Genügt das?
 **Antwort:** Nein. Es braucht mindestens drei Jahre ununterbrochen. -/
-theorem frage_ktn_pacht_35_monate : geeignet { musterPaechter with karteMonate := 35 } = false := by decide
+theorem frage_ktn_pacht_drei_jahre : geeignet musterPaechter ⟨2026, 3, 1⟩ = some false := by decide +kernel
 
 open AustrianLawLean.KtnFischG.Pacht in
 /-- **Frage:** Ein Pachtvertrag soll in Kärnten vom 1. Jänner 2026 bis 31. Dezember 2030 laufen. Ist das lange genug?
