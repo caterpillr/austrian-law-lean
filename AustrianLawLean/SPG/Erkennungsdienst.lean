@@ -42,7 +42,7 @@ Unionsrecht: Art 10 der Richtlinie (EU) 2016/680 erlaubt biometrische und geneti
 
 **Wortlaut:** § 65 Abs 1 SPG lässt genügen, dass der Verdächtige „im Rahmen einer kriminellen Verbindung tätig wurde“ (`NOR40239009`). § 51 Abs 1 SPG und § 39 DSG (`NOR40195935`) verlangen bei biometrischen Daten, dass die Verarbeitung unbedingt erforderlich ist.
 
-**Rechtsprechung:** VwGH Ra 2024/01/0037 (Dokumentnummer `JWR_2024010037_20251211L18`): Es bedarf »keiner separaten Prüfung der Straffälligkeitsgefahr«. EuGH C-371/24 (Rn 41, 54, 75): Der Verdacht allein macht die Abnahme noch nicht unbedingt erforderlich; die Behörde muss das in jedem Einzelfall prüfen und begründen.
+**Rechtsprechung:** VwGH Ra 2024/01/0037 (Dokumentnummer JWR_2024010037_20251211L18): Es bedarf »keiner separaten Prüfung der Straffälligkeitsgefahr«. EuGH C-371/24 (Rn 41, 54, 75): Der Verdacht allein macht die Abnahme noch nicht unbedingt erforderlich; die Behörde muss das in jedem Einzelfall prüfen und begründen.
 
 **Modell:** `Anlass.traegt` folgt dem Gesetz und dem VwGH: Eine Rückfallprognose braucht es hier nicht. `darfBehandeln` verlangt aber in jedem Fall `unbedingtErforderlich`. Prüft die Behörde das nicht, trägt auch die kriminelle Verbindung die Abnahme nicht (`spg_ed_unbedingt_erforderlich`).
 
