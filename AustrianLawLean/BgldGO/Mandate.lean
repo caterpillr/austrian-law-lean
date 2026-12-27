@@ -44,6 +44,11 @@ Wahltags der nächsten allgemeinen Wahlen durch die Fassung LGBl. Nr. 97/2025; d
 Abgefragt am 27. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH, ‚GdO Bgld 2003‘ §§ 15a, 16, 19, 32, sowie Suchworte
 ‚Burgenländische Gemeindeordnung UND Mandatsverlust‘): kein Treffer.
 
+## Befunde
+
+* **§ 15a hat ein Ablaufdatum, das am Wahltag hängt.** § 99 Abs 15 ersetzt ihn mit Ablauf des Wahltags; das RIS führt die
+  gelesene Fassung bis 30. Juni 2027. Danach antwortet das Modell nicht.
+
 ## Nicht modelliert
 
 * § 15 Abs 2 und 3 und § 11 Abs 3 (Wahlrecht, Gebietsänderungen), § 15a Abs 1 Reihung nach Wahlpunkten (Eingabe),

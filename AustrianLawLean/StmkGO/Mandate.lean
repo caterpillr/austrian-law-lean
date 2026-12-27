@@ -76,6 +76,12 @@ Abgefragt am 27. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH, ‚GdO Stmk 1
   Gemeinderat gewählt; nichts zur Mehrheit des § 23.
 * VwGH 30. 5. 1988, 87/12/0046 (ECLI:AT:VWGH:1988:1987120046.X01): Ruhebezug des Bürgermeisters; nichts zu § 29.
 
+## Befunde
+
+* **Die absolute Mehrheit hat zwei mögliche Bezugsgrößen.** § 23 Abs 1 sagt nicht, ob der Anwesenden oder der abgegebenen
+  Stimmen. Das Modell antwortet nur dort, wo beide Lesarten gleich ausgehen.
+* **Fünf Sitze nach d'Hondt** (`vorstandssitze_beispiel`): 600, 400 und 100 Stimmen ergeben 3, 2 und 0 Sitze.
+
 ## Nicht modelliert
 
 * § 22 Abs 5 (Losziehung), § 23 Abs 1 Satz 3 und Abs 5, 6 (Zurückziehen, Losziehung, Anrechnung), § 24 Abs 1, 3 und 4
