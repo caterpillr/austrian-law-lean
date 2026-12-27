@@ -11,6 +11,7 @@ import AustrianLawLean.EO.Existenzminimum
 import AustrianLawLean.EStG.Absetzbetraege
 import AustrianLawLean.EStG.Kinderzuschlag
 import AustrianLawLean.EStG.Tarif
+import AustrianLawLean.FLAG.Dienstgeberbeitrag
 import AustrianLawLean.FLAG.Familienbeihilfe
 import AustrianLawLean.FLAG.Mehrkindzuschlag
 import AustrianLawLean.FLAG.Lehrlingsfahrten
@@ -75,6 +76,10 @@ inductive Jahr where
   | j2026
   | j2027
   deriving DecidableEq, Repr
+
+/-- Dienstgeberbeitrag (§ 41 Abs 4 letzter Satz FLAG): die Lohnsumme eines Monats, bis zu der abgezogen wird, und der Abzug, in Cent. -/
+def dienstgeberFreibetrag : Jahr → List Nat
+  | _ => [146000, 146000 - FLAG.Dienstgeberbeitrag.grundlage 146000]
 
 /-- Schadenersatz bei unterbliebener Information über eine Stelle mit mehr Stunden (§ 19d Abs 2b AZG), in Cent. -/
 def teilzeitStellen : Jahr → List Nat
@@ -350,6 +355,7 @@ theorem zeileRezeptgebuehr : rezeptgebuehr .j2026 = [755] ∧ rezeptgebuehr .j20
 theorem zeileWochengeldSelbstversichert : wochengeldSelbstversichert .j2026 = [1219] ∧ wochengeldSelbstversichert .j2027 = [1260] := by decide
 theorem zeileSelbstversicherung : selbstversicherung .j2026 = [8349] ∧ selbstversicherung .j2027 = [8733] := by decide
 theorem zeileServiceEntgelt : serviceEntgelt .j2026 = [2685] ∧ serviceEntgelt .j2027 = [2810] := by decide
+theorem zeileDienstgeberFreibetrag : dienstgeberFreibetrag .j2026 = [146000, 109500] ∧ dienstgeberFreibetrag .j2027 = [146000, 109500] := by decide
 theorem zeileTeilzeitStellen : teilzeitStellen .j2026 = [10000] ∧ teilzeitStellen .j2027 = [10000] := by decide
 theorem zeileFamilienbeihilfe : familienbeihilfe .j2026 = [13840, 14800, 17180, 20040] ∧ familienbeihilfe .j2027 = [13840, 14800, 17180, 20040] := by decide
 theorem zeileKinderabsetzbetrag : kinderabsetzbetrag .j2026 = [7090] ∧ kinderabsetzbetrag .j2027 = [7090] := by decide

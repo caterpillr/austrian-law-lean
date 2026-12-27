@@ -184,6 +184,8 @@ Dienstag, 5. März 2030, möglich.
   ([§ 29 MRG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273695/NOR40273695.html)); dort steht auch die Mindestdauer einer
   Befristung.
 * Diese Regeln des Mietrechtsgesetzes gelten nicht für jede Wohnung.
+* **Wiener Sanierungsförderung:** Rechnungen, die Sie beilegen, dürfen bei der Antragstellung höchstens 6 Monate alt sein; für die
+  Hauptmietzinsabrechnung gilt das nicht ([§ 53 WWFSG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40016687/LWI40016687.html)).
 
 **Beispiel:** Sie wollen zum 31. Jänner 2027 aufkündigen. Die Aufkündigung muss spätestens am Donnerstag, 31. Dezember 2026, zugestellt sein.
 

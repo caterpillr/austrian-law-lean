@@ -467,10 +467,10 @@ Beitragsgrundlage. Fassung ab 1. Jänner 2028 (`NOR40279691`): lit f ist aufgeho
     108 Euro (2,7 % des Bezugs, lit f weggefallen); bei einer Person unter 60 sinkt er von 148 Euro (2027:
     3,7 %) auf 108 Euro (2028). -/
 theorem test_flag_41_lit_f_2028 :
-    FLAG.Dienstgeberbeitrag.beitrag 2027 400000 true = 0 ∧
-    FLAG.Dienstgeberbeitrag.beitrag 2028 400000 true = 10800 ∧
-    FLAG.Dienstgeberbeitrag.beitrag 2027 400000 false = 14800 ∧
-    FLAG.Dienstgeberbeitrag.beitrag 2028 400000 false = 10800 := by
+    FLAG.Dienstgeberbeitrag.beitrag 2027 400000 true none = some 0 ∧
+    FLAG.Dienstgeberbeitrag.beitrag 2028 400000 true none = some 10800 ∧
+    FLAG.Dienstgeberbeitrag.beitrag 2027 400000 false none = some 14800 ∧
+    FLAG.Dienstgeberbeitrag.beitrag 2028 400000 false none = some 10800 := by
   decide
 
 /-! ## EStG § 16 Abs 1 Z 7a (Mobiliar für den Arbeitsplatz in der Wohnung, ab 1. Jänner 2027, BGBl. I Nr. 62/2026)

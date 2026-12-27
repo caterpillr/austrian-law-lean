@@ -2275,6 +2275,15 @@
     },
     {
       "gesichtet": [],
+      "norm": "FamLAG 1967 §41 Abs4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/BeitragsAusnahmen.lean"
+      ],
+      "notiz": "17 Treffer (26.12.2026), 10 Rechtssätze gelesen"
+    },
+    {
+      "gesichtet": [],
       "norm": "BuschenschankG Wr §7",
       "gericht": "Vwgh",
       "land": "Wien",

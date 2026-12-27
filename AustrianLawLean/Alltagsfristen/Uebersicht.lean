@@ -28,6 +28,7 @@ import AustrianLawLean.KSchG.Immobiliengeschaefte
 import AustrianLawLean.ABGB.DienstvertragAufloesung
 import AustrianLawLean.AussStrG.Rekurs
 import AustrianLawLean.UGB.OffenlegungJahresabschluss
+import AustrianLawLean.WWFSG.Sanierung
 import AustrianLawLean.AZG.Zeitguthaben19e
 import AustrianLawLean.AZG.Aufzeichnungen25
 import AustrianLawLean.MSchG.KarenzErsatzAustritt15m
@@ -1279,6 +1280,14 @@ theorem fahrtgeld_hinweise :
     FLAG.Lehrlingsfahrten.antragsfristEnde AVG.Fristen.kalender2026 2026 = tagNr 2027 12 31 ∧
     FLAG.Lehrlingsfahrten.antragOrdentlich AVG.Fristen.kalender2026 2026 (some (tagNr 2027 1 1)) true = true ∧
     FLAG.Lehrlingsfahrten.antragOrdentlich AVG.Fristen.kalender2026 2026 (some (tagNr 2026 12 31)) true = false := by
+  decide +kernel
+
+/-- **Satz:** Der Hinweis zur Wiener Sanierungsförderung: Eine Rechnung vom 10. Jänner 2026 darf noch am 10. Juli beigelegt werden, am
+    11. Juli nicht mehr; bei der Hauptmietzinsabrechnung gilt die Grenze nicht. -/
+theorem sanierungsrechnung_hinweis :
+    WWFSG.Sanierung.rechnungJungGenug ⟨2026, 9, 1⟩ ⟨2026, 1, 10⟩ ⟨2026, 7, 10⟩ false = some .ja ∧
+    WWFSG.Sanierung.rechnungJungGenug ⟨2026, 9, 1⟩ ⟨2026, 1, 10⟩ ⟨2026, 7, 11⟩ false = some .nein ∧
+    WWFSG.Sanierung.rechnungJungGenug ⟨2026, 9, 1⟩ ⟨2026, 1, 10⟩ ⟨2026, 7, 11⟩ true = some .ja := by
   decide +kernel
 
 end AustrianLawLean.Alltagsfristen.Uebersicht
