@@ -123,7 +123,8 @@ def anDritte (f : Feld) : Weitergabe :=
 
 * @key 10012723/p15a/abs4/satz1 -/
 def speicherungZulaessig (zumNachweisDerLenkberechtigung : Bool) (gespeichertAm loeschTag : Datum) : Wertung :=
-  if zumNachweisDerLenkberechtigung then .offen else if Datum.le loeschTag (gespeichertAm.plusMonate 3) then .ja else .nein
+  Stichtag.seit ⟨2022, 10, 18⟩ gespeichertAm
+    (if zumNachweisDerLenkberechtigung then .offen else if Datum.le loeschTag (gespeichertAm.plusMonate 3) then .ja else .nein)
 
 /-- § 15a Abs 4 Satz 2: Die Applikation muss den Aktualisierungsstand zeigen und klarstellen, dass es kein Nachweis der Lenkberechtigung ist.
 
@@ -176,6 +177,7 @@ theorem fsg_digital_dritte :
 theorem fsg_digital_speicherdauer :
     speicherungZulaessig false ⟨2026, 9, 1⟩ ⟨2026, 12, 1⟩ = .ja ∧ speicherungZulaessig false ⟨2026, 9, 1⟩ ⟨2026, 12, 2⟩ = .nein ∧
     speicherungZulaessig true ⟨2026, 9, 1⟩ ⟨2026, 9, 2⟩ = .offen ∧
+    speicherungZulaessig false ⟨2022, 10, 17⟩ ⟨2022, 10, 18⟩ = .offen ∧ speicherungZulaessig false ⟨2022, 10, 18⟩ ⟨2022, 10, 19⟩ = .ja ∧
     applikationKennzeichnungVollstaendig true true = true ∧ applikationKennzeichnungVollstaendig true false = false ∧
     applikationKennzeichnungVollstaendig false true = false := by
   decide +kernel

@@ -48,8 +48,6 @@ Abgefragt am 27. 12. 2026: VwGH zu „FSG 1997 §16“ (1 Treffer), „§16a“ 
 
 **Befund:** Die Fahrschule sieht Befristung, Beschränkung und Auflage, aber nach § 16b Abs 1 nicht den Grund (`fsg_fahrschule_zugriff`).
 
-**Befund:** Seit 1. September 2026 nennt § 16b keine Stelle mehr, die die Daten nach § 16a Abs 1 Z 5 lit f (Bestrafungen wegen Delikten nach § 30a Abs 2) einträgt: Abs 2 Z 4 nennt nur lit a bis e, Abs 3 Z 3a nur lit g (`fsg_z5_litf_ohne_eintragung`).
-
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
@@ -59,16 +57,17 @@ Abgefragt am 27. 12. 2026: VwGH zu „FSG 1997 §16“ (1 Treffer), „§16a“ 
 
 ## Annahmen
 
-Ein Feld ist durch Ziffer und Buchstabe des § 16a Abs 1 bestimmt. Einschränkungen (‚soweit es … betrifft‘) gibt das Modell nur als ‚eingeschränkt‘ aus, nicht den Umfang.
+Ein Feld ist durch Ziffer und Buchstabe des § 16a Abs 1 bestimmt. Einschränkungen (‚soweit es … betrifft‘, Zweckbindung) gibt das Modell nur als ‚eingeschränkt‘ aus, nicht den Umfang.
+
+Protokolldaten: Den dritten Jahrestag der Entstehung rechnet das Modell noch zur Speicherzeit (wie beim Mopedausweis); die Gegenlesart, dass schon an diesem Tag zu löschen ist, ist auch vertretbar.
+
+Die Vormerkung wegen eines Delikts nach § 30a Abs 2 trägt nach § 30a Abs 1 die Behörde des Verwaltungsstrafverfahrens ein, bei gerichtlicher Verurteilung die des Hauptwohnsitzes; § 30a ist nicht Teil dieses Moduls.
 
 ## Nicht modelliert
 
 * @nicht-modelliert 10012723/p16/abs1/satz1: Organisationsnorm: Verfahren und Verwaltung laufen über das Register.
 * @nicht-modelliert 10012723/p16/abs1/satz2: Führung bei der Bundesrechenzentrum GmbH nach Datenschutzrecht.
 * @nicht-modelliert 10012723/p16/abs2/satz3: Technische Einrichtung der eingeschränkten Bereiche.
-* @nicht-modelliert 10012723/p16/abs3/satz1: Behördenpflicht zur Übermittlung, die Voraussetzungen liegen in Z 1 und 2.
-* @nicht-modelliert 10012723/p16/abs3/z1: Voraussetzung ‚soweit diese sie benötigen‘ liegt außerhalb des Führerscheinrechts.
-* @nicht-modelliert 10012723/p16/abs3/z2: Verpflichtung aus Unionsrecht oder Abkommen, außerhalb dieses Moduls.
 * @nicht-modelliert 10012723/p16/abs3a/satz1: Technischer Weg der Auskünfte über das europäische System.
 * @nicht-modelliert 10012723/p16/abs4: Weiterführen der Daten durch die neu zuständige Behörde.
 * @nicht-modelliert 10012723/p16a/abs1/satz1: Zweck der Datenverarbeitung; die Daten selbst stehen in der Tabelle.
@@ -91,7 +90,7 @@ Ein Feld ist durch Ziffer und Buchstabe des § 16a Abs 1 bestimmt. Einschränkun
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 16 bis 16b FSG (Führerscheinregister: Daten, Einsicht, Eintragung) | `fsg_fahrschule_zugriff`, `fsg_z5_litf_ohne_eintragung`, `fsg_mopedausweis_frist`, `fsg_zugriffstabelle_ausbildung`, `fsg_zugriffstabelle_beteiligte`, `fsg_zugriffstabelle_behoerden`, `fsg_zugriffstabelle_qualitaet`, `fsg_behoerden_einsicht`
+-- Modultabelle: §§ 16 bis 16b FSG (Führerscheinregister: Daten, Einsicht, Eintragung) | `fsg_fahrschule_zugriff`, `fsg_uebermittlung`, `fsg_mopedausweis_frist`, `fsg_zugriffstabelle_ausbildung`, `fsg_zugriffstabelle_beteiligte`, `fsg_zugriffstabelle_behoerden`, `fsg_zugriffstabelle_qualitaet`, `fsg_behoerden_einsicht`
 
 set_option autoImplicit false
 
@@ -249,7 +248,8 @@ private def z2Alle : List String := ["a", "b", "c", "d", "e", "f", "g", "h", "i"
 private def z3Alle : List String := ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n"]
 private def z11Alle : List String := ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k"]
 
-/-- § 16b Abs 1 bis 5: die Zugriffe. `private` Buchstabenlisten sind die Aufzählungen des Gesetzes. Beim Verein und bei der Schule nur, soweit es für die Klasse AM erforderlich ist.
+/-- § 16b Abs 1 bis 5: die Zugriffe. `private` Buchstabenlisten sind die Aufzählungen des Gesetzes. Beim Verein und bei der Schule die Einsicht nur, soweit es für die Klasse AM erforderlich ist, beim Eintragen nur
+die Z 2 soweit sie diese Klasse betrifft. Bundesministerium (Abs 4a) und Landeshauptmann (Abs 4b) sehen ihre Daten zur Qualitätssicherung der Fahrprüfung (‚eingeschränkt‘).
 
 * @key 10012723/p16/abs2/satz2
 * @key 10012723/p16b/abs1/satz1
@@ -337,8 +337,8 @@ def rechte : List Recht := [
   -- Abs 3a, 4a, 4b: Landeshauptmann und Bundesministerium
   ⟨.landeshauptmann, .eintragung, "11", ["b", "c", "d", "e", "f", "g", "h", "i", "j", "k"], false⟩,
   ⟨.bundesministerium, .eintragung, "11", ["i", "j"], true⟩,
-  ⟨.bundesministerium, .einsicht, "1", z1Alle, false⟩,
-  ⟨.bundesministerium, .einsicht, "11", z11Alle, false⟩,
+  ⟨.bundesministerium, .einsicht, "1", z1Alle, true⟩,
+  ⟨.bundesministerium, .einsicht, "11", z11Alle, true⟩,
   ⟨.landeshauptmann, .einsicht, "1", z1Alle, true⟩,
   ⟨.landeshauptmann, .einsicht, "11", z11Alle, true⟩,
   -- Abs 5: Behörde im Sprengel des Sitzes
@@ -361,9 +361,10 @@ def istBehoerde : Stelle → Bool
   | .wohnsitzbehoerde | .verfahrensbehoerde | .sprengelbehoerde => true
   | _ => false
 
-/-- § 16b: Was darf `stelle` (Einsicht oder Eintragung) beim Feld `ziffer`, `lit` am Tag `tag`? Beim Verein und bei der Schule zählt `fuerKlasseAM` (nur soweit für die Klasse AM erforderlich);
-beim Eintragen durch die Schule sagt Abs 1a Satz 2 nichts (`offen`). Behörden dürfen nach § 16 Abs 2 Satz 1 die Daten des § 16a im Register verarbeiten: Einsicht daher `ja`; eine in § 16b nicht genannte Eintragung bleibt `offen`, ebenso
-beim Landeshauptmann und beim Bundesministerium alles, was § 16b nicht nennt. Vor dem 1. September 2026 `offen`.
+/-- § 16b: Was darf `stelle` (Einsicht oder Eintragung) beim Feld `ziffer`, `lit` am Tag `tag`? `fuerKlasseAM` (nur Verein und Schule) zählt bei der Einsicht und beim Eintragen der Z 2: Erforderlich für die Klasse AM
+beziehungsweise diese betreffend. Beim Eintragen durch die Schule sagt Abs 1a Satz 2 nichts (`offen`). Behörden dürfen nach § 16 Abs 2 Satz 1 die Daten des § 16a im Register verarbeiten, und zwar zur Erteilung oder
+Ausdehnung der Lenkberechtigung oder in sonstigen behördlichen Verfahren (§ 16a Abs 1 Satz 1): Einsicht daher `eingeschraenkt`. Eine in § 16b nicht genannte Eintragung bleibt `offen`, ebenso beim Landeshauptmann und
+beim Bundesministerium alles, was § 16b nicht nennt. Vor dem 1. September 2026 `offen`.
 
 * @key 10012723/p16/abs2/satz1 -/
 def zugriff (stelle : Stelle) (art : Art) (ziffer lit : String) (fuerKlasseAM : Wertung) (tag : Datum) : Zugriff :=
@@ -373,18 +374,40 @@ def zugriff (stelle : Stelle) (art : Art) (ziffer lit : String) (fuerKlasseAM : 
     let treffer := rechte.filter fun r => r.stelle == stelle && r.art == art && r.ziffer == ziffer && r.lits.contains lit
     if treffer.isEmpty then
       (if !felder.any fun f => f.ziffer == ziffer && f.lit == lit then .nichtEingeraeumt
-       else if istBehoerde stelle then (if art = .einsicht then .ja else .offen)
+       else if istBehoerde stelle then (if art = .einsicht then .eingeschraenkt else .offen)
        else if stelle = .landeshauptmann ∨ stelle = .bundesministerium then .offen
        else .nichtEingeraeumt)
-    else if (stelle = .verein ∨ stelle = .schule) ∧ fuerKlasseAM ≠ .ja then
+    else if (stelle = .verein ∨ stelle = .schule) ∧ (art = .einsicht ∨ ziffer = "2") ∧ fuerKlasseAM ≠ .ja then
       (if fuerKlasseAM = .nein then .nichtEingeraeumt else .offen)
     else if treffer.all (·.eingeschraenkt) then .eingeschraenkt
     else .ja
 
-/-- § 16b Abs 1 Satz 2: Die Zahlencodes dürfen nur für den vorläufigen Führerschein und nicht in Worten abgerufen werden.
+/-- § 16b Abs 1 Satz 2: Darf die Fahrschule die Zahlencodes so abrufen? Nur wenn die Lenkberechtigung nach dem ärztlichen Gutachten durch Zahlencodes einzuschränken ist, nur für den vorläufigen Führerschein und
+nicht in Worten.
 
 * @key 10012723/p16b/abs1/satz2 -/
-def zahlencodeAbruf (fuerVorlaeufigen inWorten : Bool) : Wertung := if fuerVorlaeufigen && !inWorten then .offen else .nein
+def zahlencodeAbruf (fuerVorlaeufigen inWorten : Bool) (durchCodesEinzuschraenken : Wertung) : Wertung :=
+  if fuerVorlaeufigen && !inWorten then (if durchCodesEinzuschraenken = .ja then .ja else .offen) else .nein
+
+/-- Wem soll die Behörde Daten übermitteln, mit der Voraussetzung des Gesetzes. -/
+inductive Empfaenger where
+  /-- Organ von Bund, Land oder Gemeinde; braucht es die Daten für seine gesetzlichen Aufgaben? -/
+  | organInland (benoetigtSie : Wertung)
+  /-- Behörde eines anderen Staats; ergibt sich die Verpflichtung aus FSG, Unionsrecht oder Abkommen? -/
+  | behoerdeAndererStaat (verpflichtungErgibtSich : Wertung)
+  deriving DecidableEq, Repr
+
+/-- § 16 Abs 3: Muss die Behörde die Daten des § 16a (möglichst per Datenfernübertragung) übermitteln? An Organe von Bund, Ländern und Gemeinden, soweit diese sie für ihre Aufgaben brauchen, und an Behörden anderer Staaten,
+sofern sich die Verpflichtung aus dem FSG, aus Unionsrecht oder aus Abkommen ergibt. Vor dem 1. September 2026 `offen`.
+
+* @key 10012723/p16/abs3/satz1
+* @key 10012723/p16/abs3/z1
+* @key 10012723/p16/abs3/z2 -/
+def uebermittlungsPflicht (empfaenger : Empfaenger) (tag : Datum) : Wertung :=
+  Stichtag.seit ⟨2026, 9, 1⟩ tag
+    (match empfaenger with
+     | .organInland w => w
+     | .behoerdeAndererStaat w => w)
 
 /-- Wer ist wofür datenschutzrechtlich zuständig? -/
 inductive Rolle where
@@ -420,10 +443,11 @@ def auslandssucheEingabeVollstaendig (vorname zuname geburtsdatum : Bool) : Bool
 def wohnsitzbehoerdeZuVerstaendigen (bestraftNachGenannten rechtskraeftig wohnsitzImSprengel : Bool) : Bool :=
   bestraftNachGenannten && rechtskraeftig && !wohnsitzImSprengel
 
-/-- § 16a Abs 1 Z 1 lit o: Darf Telefonnummer oder E-Mail-Adresse erfasst und verwendet werden? Nur mit Zustimmung und nur für führerscheinrechtliche Verfahren.
+/-- § 16a Abs 1 Z 1 lit o: Darf Telefonnummer oder E-Mail-Adresse erfasst und verwendet werden? Nur mit Zustimmung und nur für führerscheinrechtliche Verfahren; lit o gilt seit 1. September 2026, davor `offen`.
 
 * @key 10012723/p16a/abs1/z1/lito -/
-def kontaktdatenZulaessig (zustimmung zweckFuehrerscheinverfahren : Bool) : Bool := zustimmung && zweckFuehrerscheinverfahren
+def kontaktdatenZulaessig (zustimmung zweckFuehrerscheinverfahren : Bool) (tag : Datum) : Wertung :=
+  Stichtag.seit ⟨2026, 9, 1⟩ tag (if zustimmung && zweckFuehrerscheinverfahren then .ja else .nein)
 
 /-- § 16a Abs 2: Sind die Daten eines Mopedausweises noch aufzubewahren? Bis zur Mitteilung über das Ableben, längstens 100 Jahre ab der erstmaligen Ausstellung.
 
@@ -444,10 +468,10 @@ def suchkriterienGenuegen (vorname zuname geburtsdatum antragsnummer : Bool) : B
 * @key 10012723/p16b/abs6/s1/satz2 -/
 def verarbeitungZulaessig (fuerAufgabenNachFsg : Bool) : Wertung := if fuerAufgabenNachFsg then .offen else .nein
 
-/-- § 16b Abs 7 Satz 2: Protokolldaten sind zu speichern und drei Jahre nach der Entstehung zu löschen; vor diesem Tag noch nicht.
+/-- § 16b Abs 7 Satz 2: Protokolldaten sind zu speichern und drei Jahre nach der Entstehung zu löschen; bis einschließlich des dritten Jahrestags sind sie noch zu speichern.
 
 * @key 10012723/p16b/abs7/satz2 -/
-def protokollNochZuSpeichern (entstanden heute : Datum) : Bool := Datum.lt heute (entstanden.plusJahre 3)
+def protokollNochZuSpeichern (entstanden heute : Datum) : Bool := Datum.le heute (entstanden.plusJahre 3)
 
 /-- Die Fahrschule sieht Befristung nur eingeschränkt, nicht den Wohnsitz im Ausland, nicht die Bestrafungen; vor dem 1. September 2026 keine Antwort. -/
 theorem fsg_fahrschule_zugriff :
@@ -462,7 +486,9 @@ theorem fsg_verein_schule :
     zugriff .verein .einsicht "1" "a" .ja ⟨2026, 12, 1⟩ = .ja ∧ zugriff .verein .einsicht "1" "a" .nein ⟨2026, 12, 1⟩ = .nichtEingeraeumt ∧
     zugriff .verein .einsicht "1" "a" .offen ⟨2026, 12, 1⟩ = .offen ∧ zugriff .verein .einsicht "2" "d" .ja ⟨2026, 12, 1⟩ = .nichtEingeraeumt ∧
     zugriff .schule .einsicht "2" "c" .ja ⟨2026, 12, 1⟩ = .eingeschraenkt ∧ zugriff .schule .eintragung "1" "a" .ja ⟨2026, 12, 1⟩ = .offen ∧
-    zugriff .verein .eintragung "2" "h" .ja ⟨2026, 12, 1⟩ = .eingeschraenkt ∧ zugriff .verein .eintragung "2" "i" .ja ⟨2026, 12, 1⟩ = .nichtEingeraeumt := by
+    zugriff .verein .eintragung "2" "h" .ja ⟨2026, 12, 1⟩ = .eingeschraenkt ∧ zugriff .verein .eintragung "2" "i" .ja ⟨2026, 12, 1⟩ = .nichtEingeraeumt ∧
+    zugriff .verein .eintragung "1" "a" .nein ⟨2026, 12, 1⟩ = .ja ∧ zugriff .verein .eintragung "3" "m" .nein ⟨2026, 12, 1⟩ = .ja ∧
+    zugriff .verein .eintragung "2" "a" .nein ⟨2026, 12, 1⟩ = .nichtEingeraeumt ∧ zugriff .verein .eintragung "2" "a" .offen ⟨2026, 12, 1⟩ = .offen := by
   decide +kernel
 
 /-- Die übrigen Stellen: Fahrprüfer und Aufsicht tragen die Prüfungsangaben ein, der Hersteller den Stand der Herstellung. -/
@@ -472,17 +498,15 @@ theorem fsg_uebrige_stellen :
     zugriff .hersteller .einsicht "1" "j" .offen ⟨2026, 12, 1⟩ = .nichtEingeraeumt ∧ zugriff .wohnsitzbehoerde .eintragung "1" "n" .offen ⟨2026, 12, 1⟩ = .ja ∧
     zugriff .verfahrensbehoerde .eintragung "3" "n" .offen ⟨2026, 12, 1⟩ = .ja ∧ zugriff .sprengelbehoerde .eintragung "14" "" .offen ⟨2026, 12, 1⟩ = .ja ∧
     zugriff .landeshauptmann .eintragung "11" "a" .offen ⟨2026, 12, 1⟩ = .offen ∧ zugriff .landeshauptmann .einsicht "11" "a" .offen ⟨2026, 12, 1⟩ = .eingeschraenkt ∧
-    zugriff .bundesministerium .einsicht "11" "k" .offen ⟨2026, 12, 1⟩ = .ja := by
+    zugriff .bundesministerium .einsicht "11" "k" .offen ⟨2026, 12, 1⟩ = .eingeschraenkt := by
   decide +kernel
 
-/-- Seit 1. September 2026 nennt § 16b keine Stelle, die § 16a Abs 1 Z 5 lit f einträgt; das Feld steht aber in § 16a. Private Stellen haben das Recht nicht; ob eine Behörde nach § 16 Abs 2 eintragen darf, ist offen. -/
-theorem fsg_z5_litf_ohne_eintragung :
-    (∃ f ∈ felder, f.ziffer = "5" ∧ f.lit = "f") ∧
-    (rechte.filter fun r => r.art == .eintragung && r.ziffer == "5" && r.lits.contains "f").length = 0 ∧
-    zugriff .fahrschule .eintragung "5" "f" .ja ⟨2026, 12, 1⟩ = .nichtEingeraeumt ∧ zugriff .hersteller .eintragung "5" "f" .ja ⟨2026, 12, 1⟩ = .nichtEingeraeumt ∧
-    zugriff .wohnsitzbehoerde .eintragung "5" "f" .ja ⟨2026, 12, 1⟩ = .offen ∧ zugriff .verfahrensbehoerde .eintragung "5" "f" .ja ⟨2026, 12, 1⟩ = .offen ∧
-    zugriff .wohnsitzbehoerde .einsicht "5" "f" .ja ⟨2026, 12, 1⟩ = .ja ∧ zugriff .fahrschule .einsicht "99" "" .ja ⟨2026, 12, 1⟩ = .nichtEingeraeumt := by
-  decide +kernel
+/-- § 16 Abs 3: Übermittlungspflicht nur, soweit die Voraussetzung vorliegt; seit 1. September 2026. -/
+theorem fsg_uebermittlung :
+    uebermittlungsPflicht (.organInland .ja) ⟨2026, 9, 1⟩ = .ja ∧ uebermittlungsPflicht (.organInland .nein) ⟨2026, 9, 1⟩ = .nein ∧
+    uebermittlungsPflicht (.organInland .offen) ⟨2026, 9, 1⟩ = .offen ∧ uebermittlungsPflicht (.behoerdeAndererStaat .ja) ⟨2026, 9, 1⟩ = .ja ∧
+    uebermittlungsPflicht (.behoerdeAndererStaat .nein) ⟨2026, 9, 1⟩ = .nein ∧ uebermittlungsPflicht (.organInland .ja) ⟨2026, 8, 31⟩ = .offen := by
+  decide
 
 /-- Was eine Stelle (bei der Klasse AM) sehen oder eintragen darf, als Liste der Felder; `*` heißt eingeschränkt. -/
 private def zeile16b (s : Stelle) (a : Art) : String :=
@@ -522,13 +546,13 @@ theorem fsg_zugriffstabelle_behoerden :
 theorem fsg_zugriffstabelle_qualitaet :
     zeile16b .landeshauptmann .einsicht = "1a* 1b* 1c* 1d* 1e* 1f* 1g* 1h* 1i* 1j* 1k* 1l* 1m* 1n* 1o* 11a* 11b* 11c* 11d* 11e* 11f* 11g* 11h* 11i* 11j* 11k*" ∧
     zeile16b .landeshauptmann .eintragung = "11b 11c 11d 11e 11f 11g 11h 11i 11j 11k" ∧
-    zeile16b .bundesministerium .einsicht = "1a 1b 1c 1d 1e 1f 1g 1h 1i 1j 1k 1l 1m 1n 1o 11a 11b 11c 11d 11e 11f 11g 11h 11i 11j 11k" ∧
+    zeile16b .bundesministerium .einsicht = "1a* 1b* 1c* 1d* 1e* 1f* 1g* 1h* 1i* 1j* 1k* 1l* 1m* 1n* 1o* 11a* 11b* 11c* 11d* 11e* 11f* 11g* 11h* 11i* 11j* 11k*" ∧
     zeile16b .bundesministerium .eintragung = "11i* 11j*" := by
   decide +kernel
 
-/-- § 16 Abs 2 Satz 1: Die Behörden sehen jedes Feld. -/
+/-- § 16 Abs 2 Satz 1: Die Behörden sehen jedes Feld, aber nur für ihre Verfahren. -/
 theorem fsg_behoerden_einsicht :
-    (felder.all fun f => [Stelle.wohnsitzbehoerde, .verfahrensbehoerde, .sprengelbehoerde].all fun s => zugriff s .einsicht f.ziffer f.lit .offen ⟨2026, 9, 1⟩ == .ja) = true ∧
+    (felder.all fun f => [Stelle.wohnsitzbehoerde, .verfahrensbehoerde, .sprengelbehoerde].all fun s => zugriff s .einsicht f.ziffer f.lit .offen ⟨2026, 9, 1⟩ == .eingeschraenkt) = true ∧
     zugriff .landeshauptmann .einsicht "4" "a" .offen ⟨2026, 9, 1⟩ = .offen ∧ zugriff .bundesministerium .eintragung "1" "a" .offen ⟨2026, 9, 1⟩ = .offen ∧
     zugriff .wohnsitzbehoerde .einsicht "99" "" .offen ⟨2026, 9, 1⟩ = .nichtEingeraeumt := by
   decide +kernel
@@ -547,20 +571,22 @@ theorem fsg_register_suche :
     suchkriterienGenuegen false true true false = false ∧ suchkriterienGenuegen false false false true = true ∧
     auslandssucheEingabeVollstaendig true true true = true ∧ auslandssucheEingabeVollstaendig true true false = false ∧
     auslandssucheEingabeVollstaendig false true true = false ∧ auslandssucheEingabeVollstaendig true false true = false ∧
-    zahlencodeAbruf true false = .offen ∧ zahlencodeAbruf true true = .nein ∧ zahlencodeAbruf false false = .nein ∧
+    zahlencodeAbruf true false .ja = .ja ∧ zahlencodeAbruf true false .offen = .offen ∧ zahlencodeAbruf true false .nein = .offen ∧
+    zahlencodeAbruf true true .ja = .nein ∧ zahlencodeAbruf false false .ja = .nein ∧
     verarbeitungZulaessig true = .offen ∧ verarbeitungZulaessig false = .nein ∧ dritteVerarbeitbar true = .nein ∧ dritteVerarbeitbar false = .offen := by
   decide
 
 theorem fsg_register_verstaendigung_und_kontakt :
     wohnsitzbehoerdeZuVerstaendigen true true false = true ∧ wohnsitzbehoerdeZuVerstaendigen false true false = false ∧
     wohnsitzbehoerdeZuVerstaendigen true false false = false ∧ wohnsitzbehoerdeZuVerstaendigen true true true = false ∧
-    kontaktdatenZulaessig true true = true ∧ kontaktdatenZulaessig false true = false ∧ kontaktdatenZulaessig true false = false := by
+    kontaktdatenZulaessig true true ⟨2026, 9, 1⟩ = .ja ∧ kontaktdatenZulaessig false true ⟨2026, 9, 1⟩ = .nein ∧ kontaktdatenZulaessig true false ⟨2026, 9, 1⟩ = .nein ∧
+    kontaktdatenZulaessig true true ⟨2026, 8, 31⟩ = .offen := by
   decide
 
 theorem fsg_mopedausweis_frist :
     mopedausweisAufbewahren ⟨1990, 5, 1⟩ ⟨2090, 5, 1⟩ false = true ∧ mopedausweisAufbewahren ⟨1990, 5, 1⟩ ⟨2090, 5, 2⟩ false = false ∧
     mopedausweisAufbewahren ⟨1990, 5, 1⟩ ⟨2026, 1, 1⟩ true = false ∧
-    protokollNochZuSpeichern ⟨2023, 6, 15⟩ ⟨2026, 6, 14⟩ = true ∧ protokollNochZuSpeichern ⟨2023, 6, 15⟩ ⟨2026, 6, 15⟩ = false := by
+    protokollNochZuSpeichern ⟨2023, 6, 15⟩ ⟨2026, 6, 15⟩ = true ∧ protokollNochZuSpeichern ⟨2023, 6, 15⟩ ⟨2026, 6, 16⟩ = false := by
   decide +kernel
 
 end AustrianLawLean.FSG.Fuehrerscheinregister16

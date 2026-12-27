@@ -586,11 +586,18 @@ theorem wirkt_fuehrerschein_papiere (a antrag t : Datum) (ov : Grundlagen.Wertun
   exact ⟨rfl, rfl, rfl, rfl⟩
 
 /-- Führerschein: Die Bestätigung der Verlustanzeige (Abhandenkommen ab dem 1. September 2026) trägt das Fahren bis zum letzten Tag der Frist der
-    Tabelle, am Tag danach nicht mehr. -/
+    Tabelle, am Tag danach nicht mehr. Ob die Bestätigung im Ausland genügt, sagt § 14 Abs 3 nicht. -/
 theorem wirkt_verlustbestaetigung (v : Datum) (h : Datum.lt v ⟨2026, 9, 1⟩ = false) :
     (dauer .verlustBestaetigung).ab v = Datum.plusTage v 56 ∧
     FSG.Meldungen.bestaetigungGiltAm v 56 false = .ja ∧ FSG.Meldungen.bestaetigungGiltAm v 57 false = .nein := by
-  refine ⟨rfl, ?_, ?_⟩ <;> simp [FSG.Meldungen.bestaetigungGiltAm, FSG.Meldungen.bestaetigungGilt, h]
+  have hj : 2026 ≤ v.jahr := by
+    simp [Datum.lt] at h
+    omega
+  have h' : Datum.lt v ⟨2021, 1, 1⟩ = false := by
+    have a : ¬ v.jahr < 2021 := by omega
+    have b : v.jahr ≠ 2021 := by omega
+    simp [Datum.lt, a, b]
+  refine ⟨rfl, ?_, ?_⟩ <;> simp [FSG.Meldungen.bestaetigungGiltAm, FSG.Stichtag.seit, h, h']
 
 /-- Feststellungsbescheid: Am letzten Tag der zwei Wochen ist der Antrag rechtzeitig. -/
 theorem feststellung_zwei_wochen :

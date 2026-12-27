@@ -123,3 +123,36 @@ Gelesen und gedeckt: LVwG NÖ AV-276 (beide Rechtssätze), AV-212 (Rechtssatz 1)
 * OLG, OGH-Entscheidungstexte, VwGH 2004/11/0139 (im Modul als nicht ausgewertet bezeichnet).
 * Kurztexte der Feldertabelle nicht Feld für Feld. § 15 Abs 3 bei Klasse F: § 17a Abs 1 nennt F nicht, `fristweg false` gibt 15 Jahre.
 * Kein Build, keine Mutation, kein Gate; die Sätze wurden nicht kompiliert.
+
+## Erledigung
+
+Alle 16 Befunde am Normtext nachgeprüft (§§ 14 [auch Vorfassung], 16, 16b [auch zum 1. Februar 2024], 20, 30a FSG); keiner wurde verworfen.
+
+| Befund | Erledigung | Beispiel |
+|---|---|---|
+| K1-1 | Fehlerseite gelöscht, Befund, Satz `fsg_z5_litf_ohne_eintragung` und Angaben im Paketbericht entfernt. § 30a Abs 1 (Eintragung der Vormerkung durch die Strafbehörde) steht im Modulkopf unter „Annahmen“; § 30a ist kein `@key`, die Antwort für die Eintragung von Z 5 lit f durch Behörden bleibt `offen`. | § 16b Abs 2 Z 4 nannte schon zum 1. Februar 2024 nur lit a bis e. |
+| K1-2 | `vorlaeufigDauerZulaessig` vergleicht Dauern in Tagen, höchstens 28. | Erster am 1. 6. ausgehändigt, Verlust am 5. 10.: ein neuer mit 28 Tagen ist zulässig (früher `false`), 29 Tage nicht. |
+| K2-1 | `bestaetigungGilt` entfernt; Aufrufer und `fsg_bestaetigung_grenzen` rechnen mit Verlusttag; Zeile in `CORRECTIONS.md`. | Verlust am 1. 8. 2026, Tag 40: früher `true`, jetzt `nein`. |
+| K2-2 | Fristenzeile, Antwort und Satz im Übersichtsmodul nennen Österreich und die offene Frage zum Ausland. | Wer mit der Bestätigung nach Italien fährt, wird nicht mehr in Sicherheit gewiegt. |
+| K2-3 | Vertretungsbehörde im Punkt genannt. | Wegzug in die Schweiz: Antrag auch bei der Vertretungsbehörde. |
+| K2-4 | Frage neu (Umtausch und Lkw-/Busklassen), Antwort mit § 20 Abs 5 nach dem Wortlaut, „verweigert allenfalls“, beide Staaten. Kein eigenes Modell zu § 20. | Alter deutscher Führerschein mit C1: Ende spätestens fünf Jahre nach dem Zuzug. |
+| K2-5 | Behörden: Einsicht `eingeschraenkt` (Zweck im Doc-Text); Bundesministerium Z 1 und Z 11 `eingeschraenkt`. Keine neue Eingabe. | `zugriff .wohnsitzbehoerde .einsicht "1" "a"`: früher `ja`, jetzt `eingeschraenkt`. |
+| K2-6 | `fuerKlasseAM` bindet beim Verein die Einsicht und das Eintragen der Z 2, nicht Z 1 und Z 3 (§ 16b Abs 1a). | `zugriff .verein .eintragung "1" "a" .nein`: früher nicht eingeräumt, jetzt `ja`. |
+| K3-1 | Stichtage: `kontaktdatenZulaessig` 1. 9. 2026 (neue Eingabe `tag`), `speicherungZulaessig` 18. 10. 2022 (Tag der Speicherung), `bestaetigungGiltAm` 1. 1. 2021 (Verlusttag; die Vorfassung `NOR40229706` gilt laut RIS seit diesem Tag). | |
+| K3-2 | `protokollNochZuSpeichern` rechnet den Jahrestag mit; Gegenlesart im Kopf. | Entstanden 15. 6. 2023: am 15. 6. 2026 noch zu speichern. |
+| K3-3 | `zahlencodeAbruf` hat die Voraussetzung als Eingabe und kann `ja`. | |
+| K3-4 | Neu `uebermittlungsPflicht` (§ 16 Abs 3, seit 1. 9. 2026), drei `@nicht-modelliert` entfallen. | |
+| K4-1 | Satz mit Verb, in kurze Sätze geteilt. | |
+| K4-2 | „Wohnen Sie außerhalb des EWR, stellt ihn nur die letzte Ausstellungsbehörde aus.“ | |
+| K4-3 | Doc-Text von `vorlaeufigerAuszustellen` trennt Abs 2 („ist auszustellen“) und Abs 1 Satz 5 („darf“ ohne Antrag); Name unverändert. | |
+| K4-4 | Paketbericht berichtigt. | |
+
+**Zitat LVwG-AV-724/001-2020:** Rechtssatz 1 geladen. Er sagt dasselbe wie LVwG-AV-212/001-2020 (Zuständigkeit unabhängig vom Wohnsitz nur in den Fällen des Abs 2) und verweist darauf. Das „ebenso“ trägt und bleibt.
+
+**Geänderte Signaturen:** `Meldungen.bestaetigungGilt` entfällt; `Duplikat15.vorlaeufigDauerZulaessig (alteDauerTage neueDauerTage : Nat)`; `Fuehrerscheinregister16.zahlencodeAbruf` mit `durchCodesEinzuschraenken : Wertung`; `kontaktdatenZulaessig` mit `tag`, Ergebnis `Wertung`; neu `Empfaenger` und `uebermittlungsPflicht`. Umbenannt wurde nichts; neu ist der Satz `fsg_uebermittlung`.
+
+**Prüfungen:** `lake build --wfail` der geänderten Module und ihrer Aufrufer (892 Jobs) fehlerfrei; kein Gate, kein Vollbau. `module_erzeugen.py --pruefen`, `check_sources.sh --ohne-tests`, `zitate_gate.py`, `hinweise.py --nur-fehler`, `stellen.py --streng` (30/30 Absätze, 217/217 Sätze), `kernlogik.py`, `hash_gate.py`, `test_ris.py`, `test_gesetze.py`, `test_uebersicht_fristen.py`, `doppelte-saetze.py` und `mehrdeutig.py` durchgelaufen.
+
+**Offen:** Die Erläuterungen RV 406 BlgNR 28. GP wurden bei der Erledigung nicht selbst gelesen (K1-1 stützt sich auf § 30a Abs 1 und die alte Fassung). Ob RS0093468 das FSG betrifft, ist weiter nicht geprüft.
+
+**Mutation** (`-j 1`, nur geänderte Definitionen): `bestaetigungGiltAm` 30/30 getötet, `vorlaeufigDauerZulaessig` 5/5, `speicherungZulaessig` 13/13; im Register `zugriff`, `zahlencodeAbruf`, `uebermittlungsPflicht`, `kontaktdatenZulaessig`, `protokollNochZuSpeichern` 61/61 gültige (2 ungültig), `rechte` 233/234. Der eine Überlebende ersetzt bei der verfahrensführenden Behörde die Buchstabenliste der Z 2 durch die der Z 3: Sie wächst nur um l, m, n, die es bei Z 2 nicht gibt (gleichwertig).
