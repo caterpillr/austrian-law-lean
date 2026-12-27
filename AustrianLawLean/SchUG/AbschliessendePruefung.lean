@@ -18,19 +18,64 @@ Die Noten und das Gesamtergebnis rechnet `SchUG.Pruefungsbeurteilung`, die Prüf
 
 ## Rechtsprechung
 
-@@RSPR@@
+Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim VwGH, `SchulunterrichtsG §…` beim VfGH, `SchUG §…` beim BVwG; nur Rechtssätze, beim BVwG Entscheidungen). § 34: beim VwGH je 9 Treffer, beim BVwG 13. § 36: je einer, beim BVwG 2. § 36a: je 4, beim BVwG 6. § 40: je einer, beim BVwG 3. § 41: je einer, beim BVwG keiner. Beim VfGH bei keinem dieser Paragrafen ein Treffer.
+
+* **BVwG W227 2256437-2, 17. 3. 2023** (`ECLI:AT:BVWG:2023:W227.2256437.2.00`): Zur Hauptprüfung sind die »Prüfungskandidaten berechtigt, die die letzte lehrplanmäßig vorgesehene Schulstufe im Sinne des § 25 Abs. 1 oder Abs. 10 leg. cit. erfolgreich abgeschlossen haben«. Ohne diesen Abschluss gibt es keine Zulassung.
+* **BVwG W203 2153466-2, 5. 7. 2017** (`ECLI:AT:BVWG:2017:W203.2153466.2.00`): Wer die abschließende Arbeit nicht bis zum verordneten Tag in der verlangten Form abgibt, ist zu diesem Termin nicht zuzulassen. Die Frist kann nicht verlängert werden.
+* **VwGH 92/10/0071, 30. 9. 1992** (`ECLI:AT:VWGH:1992:1992100071.X01`, zur alten Fassung des § 41): Zusatzprüfungen sind »nur in jenen Gegenständen zulässig, die in der Universitätsberechtigungsverordnung vorgesehen sind«. Für Spanisch traf das damals nicht zu.
 
 ## Zweifel
 
 * **Gleich beim ersten Termin gefehlt (§ 36a Abs 3, § 40 Abs 1):** Das kostet eine von drei Wiederholungen. Ob der nächste Antritt selbst schon als Wiederholung zählt, sagt das Gesetz nicht. Beim letzten möglichen Antritt ist es deshalb `offen`.
 * **Nicht beurteilt aus anderen Gründen (§ 40 Abs 1):** Bis 31. August 2027 nennt der Text nur vorgetäuschte Leistungen. Ob auch andere Gründe eine Wiederholung erlauben, ist bis dahin `offen`.
+* **Drei Jahre für die abschließende Arbeit (§ 38 Abs 2):** Der Satz gilt für Prüfungen ab dem Haupttermin 2027 (§ 82 Abs 31, § 82b Abs 3). Lag der erste mögliche Abgabetermin vor Februar 2027, ist das Ergebnis `offen`.
 * **Vier Wochen vor dem Termin (§ 40 Abs 4):** Fällt der Tag auf ein Wochenende oder einen Feiertag, ist offen, ob der Werktag davor oder danach gilt.
 * **Haupttermin (§ 36 Abs 2 Z 2):** neun Wochen vor dem Ende des Unterrichtsjahres, zehn nur, „wenn es die Terminorganisation erfordert“. Die zehnte Woche ist `offen`.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10009600/p34/abs1/satz1: Einleitung der Aufzählung.
+* @nicht-modelliert 10009600/p34/abs1/z1: Prüfung mit Vorprüfung und Hauptprüfung.
+* @nicht-modelliert 10009600/p34/abs1/z2: Prüfung nur mit Hauptprüfung.
 * @nicht-modelliert 10009600/p34/abs2: Woraus die Vorprüfung besteht.
-@@NM@@
+* @nicht-modelliert 10009600/p34/abs3/satz1: Einleitung der Aufzählung.
+* @nicht-modelliert 10009600/p34/abs3/z2: Klausurprüfung als Teil der Hauptprüfung.
+* @nicht-modelliert 10009600/p34/abs3/z3: Mündliche Prüfung als Teil der Hauptprüfung.
+* @nicht-modelliert 10009600/p34/abs4/satz1: Prüfungsordnung, durch Verordnung.
+* @nicht-modelliert 10009600/p34/abs4/satz2: Prüfungsordnung bei Übergangslehrplänen.
+* @nicht-modelliert 10009600/p34/abs5/satz2: Meldung der Anmeldezahlen.
+* @nicht-modelliert 10009600/p36/abs1/satz1: Zeit der Vorprüfungen.
+* @nicht-modelliert 10009600/p36/abs1/satz2: Termine der Vorprüfung legt die Schulleitung fest.
+* @nicht-modelliert 10009600/p36/abs2/satz1: Einleitung der Aufzählung.
+* @nicht-modelliert 10009600/p36/abs2/z1: Erste Abgabe der abschließenden Arbeit; den Tag bestimmt eine Verordnung.
+* @nicht-modelliert 10009600/p36/abs2/z1a: Zeitraum für Präsentation und Diskussion.
+* @nicht-modelliert 10009600/p36/abs2/z3/satz1: Einleitung der Aufzählung.
+* @nicht-modelliert 10009600/p36/abs2/z3/lita: Herbsttermin.
+* @nicht-modelliert 10009600/p36/abs2/z3/litb: Wintertermin.
+* @nicht-modelliert 10009600/p36/abs2/z3/litc: Sommertermin; der Zeitraum ist derselbe wie beim Haupttermin.
+* @nicht-modelliert 10009600/p36/abs2/s1: Andere Zeiträume wegen des Lehrplans.
+* @nicht-modelliert 10009600/p36/abs3/s1/satz1: Termin der vorgezogenen Teilprüfung.
+* @nicht-modelliert 10009600/p36/abs3/s1/satz2: Kundmachung der Verordnung der Schule.
+* @nicht-modelliert 10009600/p36/abs4/satz1: Festlegung der Termine.
+* @nicht-modelliert 10009600/p36/abs4/z1: Abgabetermin durch Verordnung.
+* @nicht-modelliert 10009600/p36/abs4/z2: Termine der standardisierten Klausuren durch Verordnung.
+* @nicht-modelliert 10009600/p36/abs4/z3: Termine der Kompensationsprüfungen durch Verordnung.
+* @nicht-modelliert 10009600/p36/abs4/s1: Festlegung der übrigen Termine durch die Schulbehörde.
+* @nicht-modelliert 10009600/p36/abs4a/satz1: Ersatz, wenn die Klausur nicht stattfinden kann.
+* @nicht-modelliert 10009600/p36/abs4a/satz2: Neuer Termin nach dem Wegfall des Hindernisses.
+* @nicht-modelliert 10009600/p36/abs5: Nachholen nach gerechtfertigter Verhinderung.
+* @nicht-modelliert 10009600/p36a/abs1a/s1/satz1: Abschließende Arbeit und vorgezogene Teilprüfungen bleiben ausgenommen.
+* @nicht-modelliert 10009600/p36a/abs1a/s1/satz2: Die Festlegung gilt für alle Klassen.
+* @nicht-modelliert 10009600/p36a/abs1a/s1/satz3: Aufhebung der Festlegung.
+* @nicht-modelliert 10009600/p36a/abs1a/s1/satz4: Die Festlegung gilt nur aufsteigend.
+* @nicht-modelliert 10009600/p40/abs2/satz1: Neues Thema oder andere Form bei der Wiederholung der abschließenden Arbeit.
+* @nicht-modelliert 10009600/p40/abs2/satz2: Gleiche Art der Prüfung bei der Wiederholung.
+* @nicht-modelliert 10009600/p40/abs3/satz2: Übergang bei geänderten standardisierten Prüfungsgebieten.
+* @nicht-modelliert 10009600/p40/abs3/satz3: Neue Vorschriften nach drei Jahren.
+* @nicht-modelliert 10009600/p41/abs1/satz3: Kommission bei der Zusatzprüfung.
+* @nicht-modelliert 10009600/p41/abs1/satz4: Kein Einfluss auf das Gesamtergebnis; das rechnet `SchUG.Pruefungsbeurteilung`.
+* @nicht-modelliert 10009600/p41/abs2/satz2: Zusatzprüfung außerhalb der Termine.
+* @nicht-modelliert 10009600/p41/abs3: Sinngemäße Anwendung der §§ 35 bis 40.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -72,10 +117,10 @@ def abschliessendeArbeit : Schulart → Arbeit
   | .berufsbildendeHoehere => .noetig
   | .berufsbildendeMittlere => .nichtVorgesehen
 
-/-- § 38 Abs 2 Satz 2: Ist die abschließende Arbeit noch rechtzeitig abgegeben oder präsentiert? Spätestens drei Jahre nach dem ersten möglichen Termin, sonst gilt sie als nicht beurteilt.
+/-- § 38 Abs 2 Satz 2: Ist die abschließende Arbeit noch rechtzeitig abgegeben oder präsentiert? Spätestens drei Jahre nach dem ersten möglichen Termin, sonst gilt sie als nicht beurteilt. Das gilt ab dem Haupttermin 2027, die Arbeit dafür ist im zweiten Semester abzugeben, also frühestens im Februar 2027.
     * @key 10009600/p38/abs2/satz2 -/
 def arbeitRechtzeitig (ersterTermin tag : Datum) : Wertung :=
-  (Regel.art5.ende argKalender (ersterTermin.plusJahre 3).toTag).rechtzeitig tag.toTag
+  if Datum.lt ersterTermin ⟨2027, 2, 1⟩ then .offen else (Regel.art5.ende argKalender (ersterTermin.plusJahre 3).toTag).rechtzeitig tag.toTag
 
 /-! ### Zulassung (§ 36a) -/
 
@@ -241,9 +286,10 @@ theorem antrag_vier_wochen_vorher :
     antragRechtzeitig ⟨2027, 9, 22⟩ ⟨2027, 8, 25⟩ = .ja ∧ antragRechtzeitig ⟨2027, 9, 22⟩ ⟨2027, 8, 26⟩ = .nein ∧ antragRechtzeitig ⟨2027, 9, 27⟩ ⟨2027, 8, 30⟩ = .ja ∧
     antragRechtzeitig ⟨2027, 11, 29⟩ ⟨2027, 11, 1⟩ = .offen ∧ antragRechtzeitig ⟨2027, 11, 29⟩ ⟨2027, 10, 29⟩ = .ja ∧ antragRechtzeitig ⟨2027, 11, 29⟩ ⟨2027, 11, 3⟩ = .nein := by decide +kernel
 
-/-- **Drei Jahre für die abschließende Arbeit:** Erster Termin am 19. Februar 2027, also bis Dienstag, 19. Februar 2030. -/
+/-- **Drei Jahre für die abschließende Arbeit:** Erster Termin am 19. Februar 2027, also bis Dienstag, 19. Februar 2030. Für Prüfungen vor dem Haupttermin 2027 ist es offen. -/
 theorem drei_jahre_fuer_die_arbeit :
-    arbeitRechtzeitig ⟨2027, 2, 19⟩ ⟨2030, 2, 19⟩ = .ja ∧ arbeitRechtzeitig ⟨2027, 2, 19⟩ ⟨2030, 2, 20⟩ = .nein := by decide +kernel
+    arbeitRechtzeitig ⟨2027, 2, 19⟩ ⟨2030, 2, 19⟩ = .ja ∧ arbeitRechtzeitig ⟨2027, 2, 19⟩ ⟨2030, 2, 20⟩ = .nein ∧
+    arbeitRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 2, 1⟩ = .ja ∧ arbeitRechtzeitig ⟨2027, 1, 31⟩ ⟨2027, 2, 1⟩ = .offen := by decide +kernel
 
 /-- **Haupttermin 2027 in Wien:** Der 1. Mai liegt in der neunten Woche vor den Ferien, die Woche davor ist offen. Am Ferienbeginn ist er vorbei. -/
 theorem haupttermin_wien :
