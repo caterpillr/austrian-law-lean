@@ -178,6 +178,9 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
   geprüft.
 * **Erbantritt:** Eine gesetzliche Frist gibt es so nicht; das Gericht setzt eine Frist von mindestens vier Wochen
   ([§ 157 AußStrG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204947/NOR40204947.html)).
+* **Geerbte Pistole oder geerbtes Gewehr:** Ab dem Tag, an dem die Waffe Ihnen gehört, haben Sie zwölf Monate, um eine Berechtigung
+  nachzuweisen, etwa eine Waffenbesitzkarte. Ein Antrag in dieser Zeit genügt, bis darüber entschieden ist
+  ([§ 43 WaffG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271925/NOR40271925.html), [Modell](AustrianLawLean/WaffG/WaffenErben.lean)).
 
 **Beispiel:** Ein Angehöriger ist am 12. März 2026 gestorben, Sie haben die nötigen Tatsachen bald gewusst. Die drei Jahre für den Pflichtteil
 beginnen am 12. März 2027 und enden am Dienstag, 12. März 2030.

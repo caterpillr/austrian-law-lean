@@ -22,6 +22,8 @@ import AustrianLawLean.StudFG.Meldung
 import AustrianLawLean.PassG.Versagung
 import AustrianLawLean.PassG.Meldung
 import AustrianLawLean.WaffG.Meldungen
+import AustrianLawLean.WaffG.WaffenFinden
+import AustrianLawLean.WaffG.GewehreKategorieC
 import AustrianLawLean.NAG.Meldungen
 import AustrianLawLean.ABGB.Fund
 import AustrianLawLean.BAO.Schenkungsmeldung
@@ -390,5 +392,16 @@ theorem verlust_unverzueglich :
     PassG.Meldung.wiederfindenFrist ⟨.gewoehnlicherReisepass, ⟨2030, 1, 1⟩⟩ ⟨2027, 1, 1⟩ = some .unverzueglich ∧
     PassG.Meldung.vorlageZurEntwertung true = true ∧
     NAG.Meldungen.verlustFrist = .unverzueglich ∧ WaffG.Meldungen.verlustFrist = .unverzueglich := by decide
+
+/-- Gefundene Waffe: spätestens am zweiten Tag bei der Polizei; Kriegsmaterial wird nur gemeldet (WaffG § 42 Abs 1 und 4). -/
+theorem fund_waffe :
+    WaffG.WaffenFinden.anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 3⟩ .ja = .ja ∧ WaffG.WaffenFinden.anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 4⟩ .ja = .nein ∧
+    (WaffG.WaffenFinden.Fund.schusswaffe .b).pflicht = .anzeigenUndAbliefern ∧ WaffG.WaffenFinden.Fund.kriegsmaterial.pflicht = .nurMelden := by decide +kernel
+
+/-- Waffe verborgt oder aufgegeben: Kategorie B melden beide erst über drei Werktagen (WaffG § 28 Abs 1 und 2), Kategorie C meldet, wer sie ins
+    Ausland gibt oder vernichtet, nicht aber bei einer Reise (§ 34 Abs 8 und 9). -/
+theorem waffe_weitergegeben :
+    (WaffG.UeberlassenKategorieB.Weg.geborgt 4).pflicht = .beideMelden ∧ (WaffG.UeberlassenKategorieB.Weg.geborgt 3).pflicht = .beideHebenDatenAuf ∧
+    WaffG.GewehreKategorieC.Verbleib.insAusland.melden = .ja ∧ WaffG.GewehreKategorieC.Verbleib.vernichtet.melden = .ja ∧ WaffG.GewehreKategorieC.Verbleib.aufReise.melden = .nein := by decide
 
 end AustrianLawLean.Meldepflichten.Uebersicht
