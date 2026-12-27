@@ -5,9 +5,10 @@ import AustrianLawLean.Grundlagen.Datum
 # Kärntner Jagdgesetz 2000: sachliche Jagdverbote (§ 68)
 
 Fassung: RIS, Landesrecht Kärnten, geltende Fassung am 27. Dezember 2026. Kärntner Jagdgesetz 2000, Gesetzesnummer 20000013.
-Dokumentnummern: § 68 (`LKT40020208`).
+Dokumentnummern: § 61a (`LKT40012046`), § 68 (`LKT40020208`).
 
 Zitate (wörtlich, gekürzt mit „[…]“):
+* **§ 61a Abs 3 (Auszug):** „Werden in Bescheiden nach Abs. 2 Fütterungsaufträge für einen vor dem 1. Jänner liegenden Zeitraum erteilt, darf – unabhängig von Jagdgebietsgrenzen – im Umkreis von 400 m um die Rotwildfütterung nur Wild erlegt oder gefangen werden, das infolge einer Verletzung großen Qualen oder Siechtum ausgesetzt oder krank oder seuchenverdächtig ist.“
 * **§ 68 Abs 1 Z 1 (Auszug):** „halbautomatische Kugel- oder Schrotjagdwaffen, deren Magazin mehr als zwei Patronen aufnehmen kann“
 * **§ 68 Abs 1 Z 2 (Auszug):** „auf Schalenwild und Murmeltiere ist darüber hinaus auch der Schrotschuß verboten; der Fangschuß mit der
   Faustfeuerwaffe und der Fangschuß mit Schrot im besiedelten Gebiet sind erlaubt“
@@ -65,12 +66,17 @@ Zustandes aufgetragen wurde«.
 
 ## Nicht modelliert
 
+* § 61a außer Abs 3 Satz 1 (Fütterungsaufträge und ihr Verfahren).
 * § 68 Abs 1 Z 4 bis 7, 14, 15, 19, 20, 25 (Fanggeräte, Gift, Gefährdungsverbote, Baustoffe); die übrigen Absätze stehen unten.
 
 Keine Rechtsauskunft. Siehe README.
 
 ## Nicht modellierte Stellen
 
+* @nicht-modelliert 20000013/p61a/abs1: Art des Futters (nicht Gegenstand).
+* @nicht-modelliert 20000013/p61a/abs2: Fütterungsaufträge durch Bescheid samt Verfahren.
+* @nicht-modelliert 20000013/p61a/abs3/satz2-2: Verfahren für andere Jagdgebiete im 400-m-Umkreis.
+* @nicht-modelliert 20000013/p61a/abs4: nicht Gegenstand.
 * @nicht-modelliert 20000013/p68/abs1/satz1: Einleitungssatz der Verbotsliste.
 * @nicht-modelliert 20000013/p68/abs1/z4: Fanggeräte; welche zulässig sind, bestimmt die Verordnung nach Abs 6.
 * @nicht-modelliert 20000013/p68/abs1/z5: Gefährdung durch aufgestellte Fanggeräte (reine Wertung).
@@ -235,11 +241,18 @@ def abzugeisenDauerZulaessig (d : Datum) (jahre : Nat) : Option Bool :=
 def abzugeisenWiderruf (d : Datum) (anderesTier nichtSofortGetoetet gefaehrdung : Bool) : Option Bool :=
   if ¬ giltAb68 d then none else some (anderesTier || nichtSofortGetoetet || gefaehrdung)
 
-/-- § 68 Abs 1 Z 13: Schalenwild im Umkreis von 200 m (einschließlich) um eine beschickte Fütterung, außer § 61a Abs 3 gilt.
-    `none` vor dem 18. März 2025.
-    @key 20000013/p68/abs1/z13 -/
-def fuetterungVerboten (d : Datum) (schalenwild beschickt ausnahme61a : Bool) (meter : Nat) : Option Bool :=
-  if ¬ giltAb68 d then none else some (schalenwild && beschickt && !ausnahme61a && decide (meter ≤ 200))
+/-- § 68 Abs 1 Z 13 mit § 61a Abs 3: Ist das Erlegen wegen der Nähe zu einer Fütterung verboten? Ohne Auftrag nach § 61a Abs 3:
+    Schalenwild im Umkreis von 200 m (einschließlich) um eine beschickte Fütterung. `auftragVorJaenner`: Ein Bescheid erteilt einen
+    Fütterungsauftrag für einen vor dem 1. Jänner liegenden Zeitraum, und `meter` misst von dieser Rotwildfütterung; dann darf im
+    Umkreis von 400 m nur krankes, leidendes oder seuchenverdächtiges Wild (`krank`) erlegt werden, gleich welcher Art. `false` heißt
+    nur: nach diesen Sätzen nicht verboten. `none` vor dem 18. März 2025.
+    @key 20000013/p68/abs1/z13
+    @key 20000013/p61a/abs3/satz1 -/
+def fuetterungVerboten (d : Datum) (schalenwild beschickt auftragVorJaenner krank : Bool) (meter : Nat) : Option Bool :=
+  if ¬ giltAb68 d then none
+  else some <|
+    if auftragVorJaenner then !krank && decide (meter ≤ 400)
+    else schalenwild && beschickt && decide (meter ≤ 200)
 
 /-- Wild, soweit § 68 Abs 1 Z 16 es unterscheidet. -/
 inductive Nachtwild where
@@ -358,8 +371,9 @@ theorem abzugeisen_beispiele :
     giltFuerJedermann 24 false = false := by decide
 
 theorem umkreis_und_zone :
-    fuetterungVerboten ⟨2026, 1, 1⟩ true true false 200 = some true ∧ fuetterungVerboten ⟨2026, 1, 1⟩ true true false 201 = some false ∧
-    fuetterungVerboten ⟨2026, 1, 1⟩ true true true 10 = some false ∧ fuetterungVerboten ⟨2026, 1, 1⟩ false true false 10 = some false ∧
+    fuetterungVerboten ⟨2026, 1, 1⟩ true true false false 200 = some true ∧ fuetterungVerboten ⟨2026, 1, 1⟩ true true false false 201 = some false ∧
+    fuetterungVerboten ⟨2026, 1, 1⟩ true true true false 400 = some true ∧ fuetterungVerboten ⟨2026, 1, 1⟩ false false true false 401 = some false ∧
+    fuetterungVerboten ⟨2026, 1, 1⟩ true true true true 10 = some false ∧ fuetterungVerboten ⟨2026, 1, 1⟩ false true false false 10 = some false ∧
     ansitzVerboten ⟨2026, 1, 1⟩ 100 false = some true ∧ ansitzVerboten ⟨2026, 1, 1⟩ 101 false = some false ∧
     ansitzVerboten ⟨2026, 1, 1⟩ 5 true = some false ∧ flugbahnVerboten ⟨2026, 1, 1⟩ true = some true ∧
     schussAusFahrzeugVerboten ⟨2026, 1, 1⟩ false = some false := by decide

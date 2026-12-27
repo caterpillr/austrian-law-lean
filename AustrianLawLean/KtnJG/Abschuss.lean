@@ -164,12 +164,13 @@ def rahmenBeiBeschwerde (d : Datum) (beschwerdeOffen : Bool) (angefochtenerAbsch
 
 /-- § 57a Abs 1 und 3: Darf planpflichtiges Wild erlegt werden? Im Rahmen des Abschussplans, in der Freizone beim Rotwild jedes Stück
     (unter Beachtung der Schonzeit, die hier nicht geprüft ist); außerdem mit einer Erlaubnis zum zusätzlichen Abschuss nach § 57b
-    (`zusatzErlaubnis`), oder auf Grund eines Abschussauftrags nach § 72 oder einer Freihaltung nach § 72a (`auftrag`). `false` heißt
+    (`zusatzErlaubnis`), krankes, verletzt leidendes oder seuchenverdächtiges Wild auch über den Plan hinaus (§ 52 Abs 4, `notfall`;
+    die Anzeigepflicht danach ist nicht erfasst), oder auf Grund eines Abschussauftrags nach § 72 oder einer Freihaltung nach § 72a (`auftrag`). `false` heißt
     nur: nach § 57a Abs 1 nicht gedeckt; `true` heißt nicht, dass der Abschuss auch sonst erlaubt ist. Die Einschränkung durch Bescheid nach Abs 2 ist nicht erfasst. `none` vor dem 23. Jänner 2021.
     @key 20000013/p57a/abs1
     @key 20000013/p57a/abs3 -/
-def vomAbschussrechtGedeckt (d : Datum) (imPlan rotwildInFreizone zusatzErlaubnis auftrag : Bool) : Option Bool :=
-  if ¬ giltAb ⟨2021, 1, 23⟩ d then none else some (imPlan || rotwildInFreizone || zusatzErlaubnis || auftrag)
+def vomAbschussrechtGedeckt (d : Datum) (imPlan rotwildInFreizone zusatzErlaubnis auftrag notfall : Bool) : Option Bool :=
+  if ¬ giltAb ⟨2021, 1, 23⟩ d then none else some (imPlan || rotwildInFreizone || zusatzErlaubnis || auftrag || notfall)
 
 /-! ## Meldung und Abschussliste (§§ 58, 59) -/
 
@@ -179,12 +180,12 @@ def vomAbschussrechtGedeckt (d : Datum) (imPlan rotwildInFreizone zusatzErlaubni
 def meldepflichtig (d : Datum) (planpflicht schwarzOderDam : Bool) : Option Bool :=
   if ¬ giltAb ⟨2025, 3, 18⟩ d then none else some (planpflicht || schwarzOderDam)
 
-/-- § 58 Abs 1 und 2: Frist eine Woche; bei zusätzlicher Erlaubnis für mehrere Jagdgebiete unverzüglich (am selben Tag ja,
+/-- § 58 Abs 1 und 2 (`none` für eine Meldung vor der Erlegung): Frist eine Woche; bei zusätzlicher Erlaubnis für mehrere Jagdgebiete unverzüglich (am selben Tag ja,
     später offen, nach Ablauf der Wochenfrist nein). `none` vor dem 18. März 2025.
     @key 20000013/p58/abs1
     @key 20000013/p58/abs2 -/
 def meldungRechtzeitig (erlegt gemeldet : Datum) (zusatzErlaubnis : Bool) : Option Wertung :=
-  if ¬ giltAb ⟨2025, 3, 18⟩ erlegt then none
+  if ¬ giltAb ⟨2025, 3, 18⟩ erlegt ∨ Datum.lt gemeldet erlegt then none
   else some <|
     if zusatzErlaubnis then
       (if gemeldet = erlegt then ja else (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage erlegt 7) gemeldet).und offen)
@@ -253,9 +254,10 @@ theorem plan_beispiele :
     planpflichtig ⟨2026, 1, 1⟩ true false false false = some true ∧ planpflichtig ⟨2026, 1, 1⟩ true true false false = some false ∧
     planpflichtig ⟨2026, 1, 1⟩ false false true false = some true ∧ geltungsJahre 2027 = [2027, 2028] ∧
     antragRechtzeitig 2026 ⟨2026, 3, 1⟩ = some ja ∧ antragRechtzeitig 2026 ⟨2026, 3, 3⟩ = some nein ∧
-    vomAbschussrechtGedeckt ⟨2026, 1, 1⟩ false true false false = some true ∧ vomAbschussrechtGedeckt ⟨2026, 1, 1⟩ false false false false = some false ∧
-    vomAbschussrechtGedeckt ⟨2026, 1, 1⟩ false false true false = some true ∧
-    vomAbschussrechtGedeckt ⟨2026, 1, 1⟩ false false false true = some true := by
+    vomAbschussrechtGedeckt ⟨2026, 1, 1⟩ false true false false false = some true ∧ vomAbschussrechtGedeckt ⟨2026, 1, 1⟩ false false false false false = some false ∧
+    vomAbschussrechtGedeckt ⟨2026, 1, 1⟩ false false true false false = some true ∧
+    vomAbschussrechtGedeckt ⟨2026, 1, 1⟩ false false false false true = some true ∧
+    vomAbschussrechtGedeckt ⟨2026, 1, 1⟩ false false false true false = some true := by
   decide +kernel
 
 /-- Der 1. März 2026 ist ein Sonntag: am Montag, 2. März, ist der Antrag nach der einen Lesart noch rechtzeitig. -/

@@ -48,6 +48,9 @@ Abgefragt am 27. 12. 2026 (VwGH, Rechtssätze, Normen „JagdG Slbg 1993 §61“
 * **VwGH Ra 2015/03/0008** (24. 3. 2015, ECLI:AT:VWGH:2015:RA2015030008.L01): Augenscheinlich kranker Bock in der Schonzeit: Die Pflicht zum
   Erlegen rechtfertigt, die Meldepflicht ist eigens strafbar (ECLI:AT:VWGH:2015:RA2015030008.L03). Die Prüfung eines Irrtums über die
   Krankheit (ex ante) ist nicht modelliert.
+* **VwGH Ra 2025/03/0105** (3. 9. 2026, ECLI:AT:VWGH:2026:RA2025030105.L03): Hat der Jagdinhaber bei der Besprechung zugestimmt oder
+  nicht binnen einer Woche Einwände erhoben, wird sein Einvernehmen unwiderleglich angenommen (`einvernehmen`). Die Niederschrift darf an
+  den bestellten Jagdleiter gehen (ECLI:AT:VWGH:2026:RA2025030105.L01); die Zustellung selbst ist nicht modelliert.
 
 ## Befunde
 
@@ -149,7 +152,7 @@ def schonart (d : Datum) (a : Wildart) : Option Schonart :=
 
 /-- § 54 Abs 1 Satz 2 mit § 56 Abs 1: Ist das Verfolgen, Fangen oder Erlegen am Tag `d` ein Verstoß gegen die Schonzeit?
     `inSchonzeit` sagt, ob der Tag in der verordneten Schonzeit liegt (samt Anfangs- und Schlusstag), `ausnahme` eine der im Satz
-    genannten anderen Ausnahmen, `notfall` die Pflicht zum Erlegen nach § 56. `none` vor dem 1. August 2025 oder wenn die Regel
+    genannten anderen Ausnahmen (auch eine Bewilligung nach § 56 Abs 2), `notfall` die Pflicht zum Erlegen nach § 56. `none` vor dem 1. August 2025 oder wenn die Regel
     des § 56 noch nicht galt.
     @key 10000930/p54/abs1 -/
 def schonzeitVerstoss (d : Datum) (a : Wildart) (inSchonzeit ausnahme notfall : Bool) : Option Bool :=
@@ -221,14 +224,16 @@ def behoerdenPlanRechtzeitig (jahr : Nat) (erlassen : Datum) : Option Wertung :=
   else some (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 6, 15⟩ erlassen)
 
 /-- § 60 Abs 4 Satz 3: Muss der Bezirksjägermeister mitteilen, dass das Einvernehmen bis 15. April nicht erzielt wurde?
-    `einvernehmenAm = none`: gar nicht erzielt. `none` vor dem 1. Jänner 2026.
+    `einvernehmenAm = none`: (noch) nicht erzielt. Die Pflicht entsteht erst, wenn der 15. April vorbei ist (`offen`, solange das
+    Ende offen ist). `none` vor dem 1. Jänner 2026.
     @key 10000930/p60/abs4 -/
 def mitteilungNoetig (jahr : Nat) (stichtag : Datum) (einvernehmenAm : Option Datum) : Option Wertung :=
   if ¬ giltAb ⟨2026, 1, 1⟩ stichtag then none
   else some <|
+    let abgelaufen := (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 4, 15⟩ stichtag).nicht
     match einvernehmenAm with
-    | none => ja
-    | some t => (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 4, 15⟩ t).nicht
+    | none => abgelaufen
+    | some t => abgelaufen.und (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 4, 15⟩ t).nicht
 
 /-- § 60 Abs 4 Satz 2: Gilt das Einvernehmen mit dem Jagdinhaber als hergestellt? Zustimmung bei der Besprechung oder keine Einwände
     binnen einer Woche ab Erhalt des Niederschriftsteils; `einwand` ist der Tag, an dem Einwände erhoben wurden (`none`: keine).
@@ -278,10 +283,12 @@ def angerechnet (d : Datum) : Abgang → Option Wertung
       | .gerissen nachweis => if nachweis then ja else offen
 
 /-- § 61 Abs 1: Ist bis zum 15. April kein neuer Jahresabschussplan erlassen, dürfen Abschüsse im Ausmaß der Mindestabschüsse
-    des letztgültigen Plans vorgenommen werden. `none` vor dem 16. Oktober 2019.
+    des letztgültigen Plans vorgenommen werden. `d`: ein Tag im Kalenderjahr des Plans. `none`, solange der 15. April nicht
+    vorbei ist, wenn der Plan rechtzeitig erlassen ist, und vor dem 16. Oktober 2019.
     @key 10000930/p61/abs1 -/
 def freiOhnePlan (d : Datum) (planBis15April : Bool) (letzterMindest : Nat) : Option Nat :=
-  if ¬ giltAb ⟨2019, 10, 16⟩ d ∨ planBis15April then none else some letzterMindest
+  if ¬ giltAb ⟨2019, 10, 16⟩ d ∨ planBis15April ∨ rechtzeitigMitOderOhneVerschiebung ⟨d.jahr, 4, 15⟩ d ≠ nein then none
+  else some letzterMindest
 
 /-- § 62 Satz 1: Ist der Höchstabschuss überschritten? `none` vor dem 1. Jänner 1996.
     @key 10000930/p62/t1 -/
@@ -306,10 +313,11 @@ def meldepflichtig (d : Datum) (a : Wildart) (planpflicht fallwild schalenwild :
     if fallwild then schalenwild
     else planpflicht || a = .schwarz || a = .muffel || a = .goldschakal
 
-/-- § 64 Abs 1: Meldung binnen fünf Tagen. Ob das Ende an einem freien Tag rückt, ist offen. `none` vor dem 1. Jänner 2026.
+/-- § 64 Abs 1: Meldung binnen fünf Tagen. Ob das Ende an einem freien Tag rückt, ist offen. `none` vor dem 1. Jänner 2026 und
+    für eine Meldung, die vor der Erlegung liegt.
     @key 10000930/p64/abs1 -/
 def meldungRechtzeitig (erlegt gemeldet : Datum) : Option Wertung :=
-  if ¬ giltAb ⟨2026, 1, 1⟩ erlegt then none
+  if ¬ giltAb ⟨2026, 1, 1⟩ erlegt ∨ Datum.lt gemeldet erlegt then none
   else some (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage erlegt 5) gemeldet)
 
 /-- Rotwild im Sinne des § 64 Abs 1a. -/
@@ -324,10 +332,10 @@ inductive RotStueck where
 /-- § 64 Abs 1a: Ist die Grünvorlage (ganzes Stück, binnen fünf Tagen) nötig? Ab 1. Jänner 2027 auch bei Jährlingen. `kernOderRand`: in einer
     Rotwildkern- oder -randzone; `entbunden`: Entbindung durch den Bezirksjägermeister; `app`: Meldung über die Applikation der
     Jägerschaft, mit Tag. Keine Vorlage, wenn die App-Meldung binnen fünf Tagen erfolgte (`offen`, wenn das Ende offen ist).
-    `none` vor dem 1. Jänner 2026.
+    `none` vor dem 1. Jänner 2026 und bei einer App-Meldung vor der Erlegung.
     @key 10000930/p64/abs1a -/
 def gruenvorlageNoetig (erlegt : Datum) (s : RotStueck) (kernOderRand entbunden : Bool) (app : Option Datum) : Option Wertung :=
-  if ¬ giltAb ⟨2026, 1, 1⟩ erlegt then none
+  if ¬ giltAb ⟨2026, 1, 1⟩ erlegt ∨ app.any (fun t => Datum.lt t erlegt) then none
   else some <|
     let erfasst := match s with
       | .tier | .kalb => true

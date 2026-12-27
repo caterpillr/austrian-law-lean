@@ -29,13 +29,13 @@ theorem frage_sbg_reh_leicht : mindestStrafbar ⟨2026, 9, 1⟩ .leicht false �
 open SbgJagdG.Abschuss in
 /-- **Frage:** Sie finden in Salzburg am 1. Mai, in der Schonzeit, ein augenscheinlich krankes Reh. Verstoßen Sie gegen die Schonzeit, wenn
     Sie es erlegen?
-    **Antwort:** Nein. Augenscheinlich krankes Wild ist auch in der Schonzeit zu erlegen. Die Meldung an den Hegemeister bleibt Pflicht. -/
+    **Antwort:** Nein. Augenscheinlich krankes Wild ist auch in der Schonzeit zu erlegen. -/
 theorem frage_sbg_krankes_reh :
     mussErlegen ⟨2026, 5, 1⟩ ⟨false, false, true⟩ = some true ∧ schonzeitVerstoss ⟨2026, 5, 1⟩ .reh true false true = some false := by
   decide
 
 open SbgJagdG.Abschuss in
-/-- **Frage:** Müssen Sie 2026 in einer Rotwild-Kernzone einen Jährling (einjährigen Rothirsch) als Grünvorlage zeigen?
+/-- **Frage:** Müssen Sie 2026 in Salzburg in einer Rotwild-Kernzone einen Jährling (einjährigen Rothirsch) als Grünvorlage zeigen?
     **Antwort:** Nein. Die Jährlinge kommen erst mit 1. Jänner 2027 dazu. -/
 theorem frage_sbg_jaehrling_2026 :
     gruenvorlageNoetig ⟨2026, 10, 1⟩ .jaehrling true false none = some nein ∧

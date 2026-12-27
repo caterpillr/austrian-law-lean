@@ -167,21 +167,21 @@ def treiberUnmuendigVerboten (d geburt : Datum) (treibjagd : Bool) : Option Bool
   if ¬ giltAb ⟨2014, 1, 1⟩ d then none else some (treibjagd && !Datum.vollendetAmAnfang geburt d 14)
 
 /-- § 87 Satz 2: keine Treibjagd an Sonn- und Feiertagen während des vormittägigen Gottesdienstes, außer eine Störung ist
-    ausgeschlossen. `none` vor 2014.
+    ausgeschlossen. **Annahme:** es ist eine Treibjagd nach § 87 Abs 3 (`istTreibjagd`). `none` vor 2014.
     @key 20000437/p87/abs2/satz1 -/
 def treibjagdGottesdienstVerboten (d : Datum) (sonnOderFeiertag waehrendVormittagsGottesdienst : Bool)
     (stoerungAusgeschlossen : Wertung) : Option Wertung :=
   if ¬ giltAb ⟨2014, 1, 1⟩ d then none
   else some ((Wertung.ofBool (sonnOderFeiertag && waehrendVormittagsGottesdienst)).und stoerungAusgeschlossen.nicht)
 
-/-- § 87 Satz 3: keine Treibjagd vor dem 15. September, ausgenommen Streifen auf Rebhühner und Wachteln. Ob ein Tag im Jänner „vor
-    dem 15. September“ liegt, hängt am Bezugsjahr, das der Satz nicht nennt: `offen`. `none` vor 2014.
+/-- § 87 Satz 3: keine Treibjagd vor dem 15. September, ausgenommen Streifen auf Rebhühner und Wachteln. Gemeint ist der
+    15. September des Jagdjahres; das Jagdjahr läuft vom 1. Jänner bis zum 31. Dezember (Wiener Jagdgesetz), auch ein Tag im Jänner
+    liegt also davor. Ob eine Treibjagd nach § 87 Abs 3 vorliegt, prüft `istTreibjagd`. `none` vor 2014.
     @key 20000437/p87/abs2/satz2 -/
 def treibjagdZuFrueh (d : Datum) (streifeRebhuhnWachtel : Bool) : Option Wertung :=
   if ¬ giltAb ⟨2014, 1, 1⟩ d then none
   else some <|
     if streifeRebhuhnWachtel then nein
-    else if d.monat = 1 then offen
     else Wertung.ofBool (decide (d.monat < 9) || (decide (d.monat = 9) && decide (d.tag < 15)))
 
 /-! ## Waffen (§ 88) -/
@@ -193,11 +193,11 @@ inductive Waffe where
   | gewehr (huelseMm : Nat)
   | schnellfeuer
   /-- halbautomatisches Gewehr; kann es ein Magazin für mehr als zwei Patronen aufnehmen? -/
-  | halbautomat (grossesMagazinMoeglich : Bool)
+  | halbautomat (grossesMagazinMoeglich : Bool) (huelseMm : Nat)
   | luftdruck | abschraubstutzen | getarnt
 
 /-- § 88: Ist die Waffe für dieses Wild verboten? Faustfeuer-, Randfeuerwaffen und Gewehre mit Hülsen unter 40 mm nur beim
-    Schalenwild; die übrigen genannten überhaupt. `gutZustand`: Schusswaffen müssen in gutem Zustande sein. `none` vor dem
+    Schalenwild (die Hülsenlänge auch bei Halbautomaten); die übrigen genannten überhaupt. `gutZustand`: Schusswaffen müssen in gutem Zustande sein. `none` vor dem
     14. Dezember 2019.
     @key 20000437/p88/abs1
     @key 20000437/p88/abs2/satz2
@@ -209,7 +209,7 @@ def waffeVerboten (d : Datum) (schalenwild gutZustand : Bool) (w : Waffe) : Opti
       match w with
       | .faustfeuer | .randfeuer => schalenwild
       | .gewehr mm => schalenwild && decide (mm < 40)
-      | .halbautomat gross => gross
+      | .halbautomat gross mm => gross || (schalenwild && decide (mm < 40))
       | .schnellfeuer | .luftdruck | .abschraubstutzen | .getarnt => true
 
 /-- § 88 Satz 2: Schalenwild darf nur mit der Kugel erlegt werden. `none` vor dem 14. Dezember 2019.
@@ -222,8 +222,9 @@ def geschossVerboten (d : Datum) (schalenwild kugel : Bool) : Option Bool :=
 theorem waffen_und_kugel :
     waffeVerboten ⟨2026, 7, 1⟩ true true (.gewehr 39) = some true ∧ waffeVerboten ⟨2026, 7, 1⟩ true true (.gewehr 40) = some false ∧
     waffeVerboten ⟨2026, 7, 1⟩ false true .faustfeuer = some false ∧ waffeVerboten ⟨2026, 7, 1⟩ true true .randfeuer = some true ∧
-    waffeVerboten ⟨2026, 7, 1⟩ false true (.halbautomat true) = some true ∧
-    waffeVerboten ⟨2026, 7, 1⟩ false true (.halbautomat false) = some false ∧
+    waffeVerboten ⟨2026, 7, 1⟩ false true (.halbautomat true 50) = some true ∧
+    waffeVerboten ⟨2026, 7, 1⟩ false true (.halbautomat false 50) = some false ∧
+    waffeVerboten ⟨2026, 7, 1⟩ true true (.halbautomat false 39) = some true ∧ waffeVerboten ⟨2026, 7, 1⟩ true true (.halbautomat false 40) = some false ∧
     waffeVerboten ⟨2026, 7, 1⟩ false false (.gewehr 50) = some true ∧
     geschossVerboten ⟨2026, 7, 1⟩ true false = some true ∧ geschossVerboten ⟨2026, 7, 1⟩ false false = some false := by decide
 
@@ -232,7 +233,7 @@ theorem treibjagd_grenzen :
     treiberUnmuendigVerboten ⟨2026, 10, 31⟩ ⟨2012, 11, 1⟩ true = some true ∧
     treiberUnmuendigVerboten ⟨2026, 11, 1⟩ ⟨2012, 11, 1⟩ true = some false ∧
     treibjagdZuFrueh ⟨2026, 9, 14⟩ false = some ja ∧ treibjagdZuFrueh ⟨2026, 9, 15⟩ false = some nein ∧
-    treibjagdZuFrueh ⟨2026, 1, 10⟩ false = some offen ∧ treibjagdZuFrueh ⟨2026, 8, 1⟩ true = some nein ∧
+    treibjagdZuFrueh ⟨2026, 1, 10⟩ false = some ja ∧ treibjagdZuFrueh ⟨2026, 8, 1⟩ true = some nein ∧
     treibjagdGottesdienstVerboten ⟨2026, 11, 1⟩ true true nein = some ja ∧
     treibjagdGottesdienstVerboten ⟨2026, 11, 1⟩ true true ja = some nein := by decide +kernel
 

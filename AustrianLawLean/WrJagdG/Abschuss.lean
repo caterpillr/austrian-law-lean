@@ -23,7 +23,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-§§ 69, 71, 72, 75 und 76 gelten in der gelesenen Fassung ab 1. Jänner 2014, § 129 ab 14. Dezember 2019. Davor geben die Funktionen mit
+§§ 69, 71, 72, 74, 75, 76 und 77 gelten in der gelesenen Fassung ab 1. Jänner 2014, § 129 ab 14. Dezember 2019. Davor geben die Funktionen mit
 Tag `none`. § 134 enthält nur das Inkrafttreten von 1948 und Übergangsregeln dazu.
 
 ## Rechtsprechung
@@ -152,10 +152,10 @@ def planVerstoss (d : Datum) (abgewichen begruendet : Bool) : Option Bool :=
 
 /-- § 74 Satz 1: Überschreitet der Pächter einer Gemeindejagd in einem der letzten zwei Jagdjahre der Jagdperiode den Durchschnitt der
     vorangegangenen Jagdjahre (`summeVorher` in `jahreVorher` Jahren)? Nicht, wenn der Magistrat den höheren Abschuss bewilligt oder
-    angeordnet hat. `none` vor 2014.
+    angeordnet hat. `none` vor 2014 und ohne ein vorangegangenes Jagdjahr.
     @key 20000437/p74/abs1 -/
 def pachtAbschussUeberschritten (d : Datum) (letzteZweiJahre bewilligt : Bool) (summeVorher jahreVorher abschuss : Nat) : Option Bool :=
-  if ¬ giltAb ⟨2014, 1, 1⟩ d then none
+  if ¬ giltAb ⟨2014, 1, 1⟩ d ∨ jahreVorher = 0 then none
   else some (letzteZweiJahre && !bewilligt && decide (summeVorher < abschuss * jahreVorher))
 
 /-- § 77: Ist ein vom Magistrat festgesetzter Höchstabschuss überschritten? Ohne Festsetzung (`none`) gibt es keine Grenze nach § 77.

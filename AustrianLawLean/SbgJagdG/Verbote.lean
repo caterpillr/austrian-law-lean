@@ -48,8 +48,7 @@ sonst ist `SbgJagdG.Abschuss.imMassnahmengebiet` anzuwenden.
 ## Nicht modelliert
 
 * § 72 (Fangbewilligung), die Munitionsverordnung; die übrigen Stellen sind unten mit Grund genannt.
-* Die Strafen (§ 158 Abs 1 Z 17 bis 19: bis 10 000 Euro) stehen in `SbgJagdG.Abschuss` nicht als eigener Verstoß; sie sind hier nur
-  im Dateikopf genannt.
+* Die Strafen (§ 158) stehen in `SbgJagdG.Abschuss` (`Verstoss`).
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -190,7 +189,8 @@ def treibjagdVerboten (d : Datum) (sonnOderFeiertag waehrendGottesdienst : Bool)
     (Wertung.ofBool (sonnOderFeiertag && waehrendGottesdienst)).und stoerungAusgeschlossen.nicht
 
 /-- § 71 Abs 2: Darf eine minderjährige Person als Treiber eingesetzt werden? Für Volljährige regelt der Satz nichts (`none`). Vor dem 14. Geburtstag nein; vom 14. bis zum
-    15. Geburtstag offen, ob „über 14 Jahre alt“ erfüllt ist; danach nach Einsicht und Aufsicht. `none` vor 1994.
+    15. Geburtstag offen, ob „über 14 Jahre alt“ erfüllt ist; danach nach Einsicht und Aufsicht. `ja` heißt nur: Nach diesem Satz
+    besteht kein Hindernis. `none` vor 1994.
     @key 10000930/p71/abs2 -/
 def treiberZulaessig (d geburt : Datum) (erkenntGefahren : Wertung) (aufsichtErwachsener : Bool) : Option Wertung :=
   if ¬ Datum.le ⟨1994, 1, 1⟩ d ∨ Datum.vollendetAmAnfang geburt d 18 then none
@@ -207,7 +207,8 @@ def mitBewilligung {α : Type} (bewilligtJso : Bool) (erlaubt : α) (verbot : Op
   verbot.map (fun v => if bewilligtJso then erlaubt else v)
 
 /-- § 72a Abs 1: Darf die Vorrichtung zum Fangen verwendet werden? Sie muss einwandfrei sein und, außer im Fall des Abs 2
-    (`toetungBewilligt`), durch ihre Konstruktion den unverletzten Fang gewährleisten. `none` vor dem 16. Oktober 2019.
+    (`toetungBewilligt`), durch ihre Konstruktion den unverletzten Fang gewährleisten. `ja` heißt nur: Nach diesem Absatz besteht kein Hindernis.
+    `none` vor dem 16. Oktober 2019.
     @key 10000930/p72a/abs1 -/
 def falleZulaessig (d : Datum) (einwandfrei unverletztGewaehrleistet : Wertung) (toetungBewilligt : Bool) : Option Wertung :=
   if ¬ Datum.le ⟨2019, 10, 16⟩ d then none
