@@ -317,8 +317,7 @@ example : weitergegeben ⟨2026, 3, 1⟩ .name = some true ∧ weitergegeben ⟨
     weitergegeben ⟨2026, 3, 1⟩ .kontaktdaten = some false ∧ weitergegeben ⟨2019, 1, 1⟩ .name = none := by decide
 
 /-- § 26 Abs 9 Z 4: Sind Protokolldaten über Zugriffe noch aufzubewahren? Drei Jahre ab dem Tag des Protokolls (**Lesart:** der
-    dritte Jahrestag zählt noch). Was danach geschieht, sagt Z 4 nicht (`offen`). `none` für Tage vor dem Protokoll und vor dem
-    7. August 2019. -/
+    dritte Jahrestag zählt noch). Was danach geschieht, sagt Z 4 nicht (`offen`). `none`, wenn `tag` früher als das Protokoll oder als der 7. August 2019 ist. -/
 def protokollAufbewahren (protokoll tag : Datum) : Option Wertung :=
   if Datum.lt tag ⟨2019, 8, 7⟩ || Datum.lt tag protokoll then none
   else some (if Datum.le tag (Datum.plusJahre protokoll 3) then .ja else .offen)

@@ -177,7 +177,7 @@ example : zusammenhangNaheliegend ⟨2026, 3, 1⟩ true false = some .ja ∧ zus
 /-- § 21f Abs 10: Sind noch angemessene, risikoorientierte Maßnahmen gegen das besondere Risiko einer politisch exponierten Person zu treffen (nicht notwendig die des Abs 7), wenn die Person ihr Amt an `ende` abgegeben hat?
     Bis zwölf Monate danach `ja` („mindestens zwölf Monate“), danach, „bis davon auszugehen ist, dass diese Person kein Risiko
     mehr darstellt“: `keinRisikoMehr` (Wertung). **Lesart:** der Jahrestag zählt noch zur Mindestzeit. `none` vor dem 7. August
-    2019 und für Tage vor dem Ausscheiden. -/
+    2019, und wenn `tag` früher als das Ausscheiden ist. -/
 def pepMassnahmen (ende tag : Datum) (keinRisikoMehr : Wertung) : Option Wertung :=
   if Datum.lt tag geltungAb || Datum.lt tag ende then none
   else some (if Datum.le tag (Datum.plusMonate ende 12) then .ja else Wertung.nicht keinRisikoMehr)
