@@ -174,6 +174,7 @@ UEBERSICHT_GRUPPEN = [
         ("site/rechtshilfe.md", "rechtshilfe.html", "Rechtshilfe und Auslieferung", "Auf welchen Vertrag sich Österreich mit einem Land bei Auslieferung und Rechtshilfe beruft."),
         ("site/steuervertraege.md", "steuervertraege.html", "Steuern und Zoll mit anderen Ländern", "Welche Verträge es mit einem Land über Einkommen, Erbschaft, Auskünfte und Zoll gibt."),
         ("site/sozialvertraege.md", "sozialvertraege.html", "Pension und Krankenversicherung mit anderen Ländern", "Mit welchem Land es Abkommen über Pension, Krankheit, Unfall und Arbeitslosigkeit gibt."),
+        ("site/reisevertraege.md", "reisevertraege.html", "Reisen, Visum und Aufenthalt: Verträge mit anderen Ländern", "Welche Verträge es mit einem Land über Visum, Rückübernahme, Grenzübertritt und Arbeit gibt."),
     ]),
     ("Beruf und Organisationen", [
         (None, "koerperschaften.html", "Kammern und Gesellschaften", "Was Gesetze gründen: Kammern, Universitäten, Fonds, GmbHs, mit Anzahl und Gesetz."),
@@ -287,6 +288,7 @@ DIAGRAMM_SEITEN = [
     ("site/polizei-beschwerde-diagramm.md", "diagramme/polizei-beschwerde.html"),
     ("site/polizei-schuss-diagramm.md", "diagramme/polizei-schuss.html"),
     ("site/waffe-diagramm.md", "diagramme/waffe.html"),
+    ("site/familienbeihilfe-diagramm.md", "diagramme/familienbeihilfe.html"),
 ]
 # Unterseiten unter „Verwandte Projekte“ (je Projekt oder Gruppe eine Seite): (Quelle, Ausgabe). Navigation „Verwandte Projekte“.
 VERWANDTE_SEITEN = [
@@ -1848,9 +1850,11 @@ FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "SchwangerArbeiten": 2,  # AustrianLawLean/Fragen/SchwangerArbeiten.lean (MSchG §§ 4 bis 14)
     "KarenzUndElternteilzeit": 2,  # AustrianLawLean/Fragen/KarenzUndElternteilzeit.lean (MSchG §§ 15c bis 15r)
+    "MutterschutzOeffentlicherDienst": 2,  # AustrianLawLean/Fragen/MutterschutzOeffentlicherDienst.lean (MSchG §§ 16 bis 37)
     "ArbeitszeitImAlltag": 2,  # AustrianLawLean/Fragen/ArbeitszeitImAlltag.lean (§§ 1 bis 12d AZG)
     "AmSteuerArbeiten": 2,  # AustrianLawLean/Fragen/AmSteuerArbeiten.lean (§§ 13 bis 17c AZG)
     "TeilzeitUndDienstplan": 2,  # AustrianLawLean/Fragen/TeilzeitUndDienstplan.lean (§§ 19b bis 19g AZG)
+    "RufbereitschaftUndStundenaufzeichnung": 2,  # AustrianLawLean/Fragen/RufbereitschaftUndStundenaufzeichnung.lean (§§ 20a, 20b, 26, 28 AZG)
     "UrlaubImAlltag": 2,  # AustrianLawLean/Fragen/UrlaubImAlltag.lean (UrlG, EFZG)
     "AngestellteProvisionUndZeugnis": 2,  # AustrianLawLean/Fragen/AngestellteProvisionUndZeugnis.lean (AngG)
     "WasserrechtsverfahrenUndEntschaedigung": 4,  # AustrianLawLean/Fragen/WasserrechtsverfahrenUndEntschaedigung.lean (§§ 102 bis 117 WRG)
@@ -1886,6 +1890,7 @@ FRAGEN_GRUPPE = {
     "Aufzugsbetrieb": 2,  # AustrianLawLean/Fragen/Aufzugsbetrieb.lean (Landesrecht: Betrieb von Aufzügen)
     "AufzuegeVerfahren": 2,  # AustrianLawLean/Fragen/AufzuegeVerfahren.lean (Landesrecht: Einbau und Umbau von Aufzügen)
     "FamilienbeihilfeAnspruch": 1,  # AustrianLawLean/Fragen/FamilienbeihilfeAnspruch.lean
+    "FamilienbeihilfeAntrag": 1,  # AustrianLawLean/Fragen/FamilienbeihilfeAntrag.lean
     "GewaesserUndWasserrecht": 4,  # AustrianLawLean/Fragen/GewaesserUndWasserrecht.lean
     "WasserPlanungUndHochwasserkarten": 4,  # AustrianLawLean/Fragen/WasserPlanungUndHochwasserkarten.lean
     "WasserschutzUndHochwasser": 4,  # AustrianLawLean/Fragen/WasserschutzUndHochwasser.lean

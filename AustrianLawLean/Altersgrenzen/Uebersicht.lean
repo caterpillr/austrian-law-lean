@@ -80,6 +80,7 @@ import AustrianLawLean.APG.Pension
 import AustrianLawLean.ASVG.Kindeseigenschaft
 import AustrianLawLean.BPraesWG.Wahlvorschlag
 import AustrianLawLean.EuWO.Wahlrecht
+import AustrianLawLean.FLAG.Auszahlung
 import AustrianLawLean.FLAG.Familienbeihilfe
 import AustrianLawLean.NAG.Titel
 import AustrianLawLean.DSG.Grundrecht
@@ -324,6 +325,8 @@ inductive Zeile
   | ausbildungspflichtEnde
   | arbeitsschutzEnde
   | familienbeihilfeGrund
+  /-- Familienbeihilfe auf das eigene Konto beantragen (§ 14 FLAG 1967). -/
+  | familienbeihilfeKonto
   | mitversicherungOhneGrund
   | nachtruhe
   | unterhaltsvorschuss
@@ -502,6 +505,7 @@ def alter : Zeile → Nat
   | .ausbildungspflichtEnde => 18
   | .arbeitsschutzEnde => 18
   | .familienbeihilfeGrund => 18
+  | .familienbeihilfeKonto => 18
   | .mitversicherungOhneGrund => 18
   | .nachtruhe => 18
   | .unterhaltsvorschuss => 18
@@ -730,6 +734,7 @@ def wirkt : Zeile → Nat → Bool
   | .aufenthaltstitelAusfolgung, n => NAG.Titel.persoenlicheAusfolgung n
   | .deutschVorZuzug, n => !NAG.Titel.unmuendigVomDeutschnachweisBefreit n
   | .familienbeihilfeAntrag, n => FLAG.Familienbeihilfe.ohneEinwilligungDesVertreters n
+  | .familienbeihilfeKonto, n => FLAG.Auszahlung.aufKontoDesKindes (.kind n true) false
   | .jugendhilfeEnde, n => decide (18 ≤ n) && !StKJHG.JungeErwachsene.jungerErwachsener n &&
       !TKJHG.JungeErwachsene.jungerErwachsener n && !KKJHG.JungeErwachsene.jungerErwachsener n &&
       !WKJHG.JungeErwachsene.jungerErwachsener n
@@ -758,14 +763,14 @@ theorem flug_ab (z : Zeile) (h : istFlug z = true) (n : Nat) : wirkt z n = true 
 /-- Die am 26. 12. 2026 ergänzten Zeilen mit eigener Altersfunktion. -/
 def istNachgetragen : Zeile → Bool
   | .ausgehzeiten | .naechtigung | .tierAbgabe | .hundHalten | .hundGefaehrlich | .jugendhilfeEnde
-  | .onlineEinwilligung | .aufenthaltstitelAusfolgung | .deutschVorZuzug | .familienbeihilfeAntrag | .langsamFahrzeug | .dreiradB => true
+  | .onlineEinwilligung | .aufenthaltstitelAusfolgung | .deutschVorZuzug | .familienbeihilfeAntrag | .familienbeihilfeKonto | .langsamFahrzeug | .dreiradB => true
   | _ => false
 
-/-- Online-Einwilligung, Aufenthaltstitel, Deutschnachweis, Familienbeihilfe-Antrag, Ausgehzeiten, Übernachten, Haustiere, Hunde und Jugendhilfe wechseln an dem Alter, das die Tabelle nennt. -/
+/-- Online-Einwilligung, Aufenthaltstitel, Deutschnachweis, Familienbeihilfe-Antrag und eigenes Konto, Ausgehzeiten, Übernachten, Haustiere, Hunde und Jugendhilfe wechseln an dem Alter, das die Tabelle nennt. -/
 theorem nachgetragen_ab (z : Zeile) (h : istNachgetragen z = true) (n : Nat) : wirkt z n = true ↔ alter z ≤ n := by
   cases z <;> simp [istNachgetragen] at h <;> simp only [wirkt, alter]
   all_goals (try (simp [FSG.Klassen.ohneLenkberechtigungErlaubt, FSG.Anhaenger2.dreiradMitB, DSG.Grundrecht.einwilligungKindDienste, NAG.Titel.persoenlicheAusfolgung,
-    NAG.Titel.unmuendigVomDeutschnachweisBefreit, FLAG.Familienbeihilfe.ohneEinwilligungDesVertreters]; done))
+    NAG.Titel.unmuendigVomDeutschnachweisBefreit, FLAG.Familienbeihilfe.ohneEinwilligungDesVertreters, FLAG.Auszahlung.aufKontoDesKindes]; done))
   · have e : ∀ l, Jugendschutz.erlaubteZeit l n (Grundlagen.Uhrzeit.um 3 0) = decide (16 ≤ n) := by
       intro l
       rw [Jugendschutz.Uebersicht.ausgehzeit_tabelle]
@@ -877,7 +882,7 @@ def alleZeilen : List Zeile :=
    .ehe, .waehlbarNR, .auto, .motorradA2, .lkwC1, .spielbank, .tabak, .schusswaffe, .drohneBetreiber, .berufspilot,
    .betriebsratWaehlbar, .gewerbe, .beamte, .wanderfuehrerVbg, .bergsportfuehrerSbg, .assistenzKinderbetreuungVbg, .lebendspende, .sterbeverfuegung, .keimzellspende, .spitalsbeitrag,
    .feuerwerkF3, .solarium, .landtagWaehlbar, .gemeindeWaehlbar, .wetten, .bordellZutritt, .ausbildungspflichtEnde, .arbeitsschutzEnde,
-   .familienbeihilfeGrund, .mitversicherungOhneGrund, .nachtruhe, .unterhaltsvorschuss, .hundGefaehrlich, .bestattung,
+   .familienbeihilfeGrund, .familienbeihilfeKonto, .mitversicherungOhneGrund, .nachtruhe, .unterhaltsvorschuss, .hundGefaehrlich, .bestattung,
    .berufsreife, .motorradAVorbesitz, .studienberechtigungFH, .jungerErwachsenerEnde, .lkw, .dreiradB, .waffenKategorieC, .linienpilot, .jugendhilfeEnde, .schischuleKaernten, .jugendvertrauensrat,
    .motorradADirekt, .bus, .familienbeihilfeEnde, .fischereiausschussWien, .familienbeihilfeBehindert, .waffenbesitzkarte, .adoption,
    .arbeitslosUnter25, .geschworene, .sterilisation, .mitversicherungEnde, .waisenpensionEnde, .mediator, .verjaehrung,
@@ -925,7 +930,7 @@ theorem anzahl_mit14 : (zeilenIn .mit14).length = 24 := by decide +kernel
 theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 42 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_mit18 : (zeilenIn .mit18).length = 37 := by decide +kernel
+theorem anzahl_mit18 : (zeilenIn .mit18).length = 38 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
 theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 25 := by decide +kernel
@@ -972,7 +977,7 @@ def thema : Zeile → Thema
     .jagdkarte | .feuerwerkF2 | .ausgehzeiten | .naechtigung | .tierAbgabe | .hundHalten | .privatpilot | .spielbank |
     .schusswaffe | .drohneBetreiber | .feuerwerkF3 | .wetten | .bordellZutritt | .hundGefaehrlich | .waffenKategorieC |
     .waffenbesitzkarte | .waffeMitBewilligung => .freizeit
-  | .familienbeihilfeStufe | .familienbeihilfeSchulstart | .familienbeihilfeAntrag | .familienbeihilfeGrund | .mitversicherungOhneGrund | .unterhaltsvorschuss |
+  | .familienbeihilfeStufe | .familienbeihilfeSchulstart | .familienbeihilfeAntrag | .familienbeihilfeGrund | .familienbeihilfeKonto | .mitversicherungOhneGrund | .unterhaltsvorschuss |
     .familienbeihilfeEnde | .familienbeihilfeBehindert | .arbeitslosUnter25 | .mitversicherungEnde |
     .waisenpensionEnde | .studienbeihilfe | .schulbeihilfe | .arbeitslos39 | .arbeitslos52 | .schwerarbeit | .jungfamilieTirol |
     .regelpensionFrauen | .korridor | .regelpensionMaenner | .beamteRuhestand | .mindestsicherungTirol |

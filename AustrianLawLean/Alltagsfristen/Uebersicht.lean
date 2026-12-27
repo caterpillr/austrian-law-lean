@@ -29,6 +29,7 @@ import AustrianLawLean.ABGB.DienstvertragAufloesung
 import AustrianLawLean.AussStrG.Rekurs
 import AustrianLawLean.UGB.OffenlegungJahresabschluss
 import AustrianLawLean.AZG.Zeitguthaben19e
+import AustrianLawLean.AZG.Aufzeichnungen25
 import AustrianLawLean.MSchG.KarenzErsatzAustritt15m
 import AustrianLawLean.VStG.GeldstrafenKosten54b
 import AustrianLawLean.KFG.Lenkerauskunft
@@ -45,11 +46,14 @@ import AustrianLawLean.WEG.Minderheit
 import AustrianLawLean.MRG.VeraenderungErsatz
 import AustrianLawLean.ABGB.BestandGebrauch
 import AustrianLawLean.MSchG.Meldungen
+import AustrianLawLean.MSchG.OeffentlicherDienst23
 import AustrianLawLean.VKG.Meldungen
 import AustrianLawLean.EheG.Aufteilung
 import AustrianLawLean.SPG.Betretungsverbot
 import AustrianLawLean.UStG.Veranlagung
 import AustrianLawLean.FSG.Mehrphasen4a
+import AustrianLawLean.FLAG.Familienbeihilfe
+import AustrianLawLean.FLAG.Rueckforderung
 
 /-!
 # Fristen im Alltag: die Zeilen der Übersichtsseite
@@ -103,7 +107,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -170,6 +174,7 @@ inductive Zeile
   | teilzeitAnkuendigen
   | karenzAustritt
   | karenzMelden
+  | karenzNachAblehnung
   | papamonat
   | pflichtteil
   | scheidungVerschulden
@@ -177,6 +182,8 @@ inductive Zeile
   | rekursAusserstreit
   | aufteilung
   | betretungsverbot
+  | beihilfeRueckwirkend
+  | beihilfeMelden
   | schadenersatz
   | rechnungen
   | allgemeineVerjaehrung
@@ -263,9 +270,12 @@ def dauer : Zeile → Dauer
   | .mieterAufwand => .monate 6
   | .vermieterSchaden => .jahre 1
   | .karenzMelden => .wochen 8
+  | .karenzNachAblehnung => .wochen 1
   | .papamonat => .monate 3
   | .aufteilung => .jahre 1
   | .betretungsverbot => .wochen 2
+  | .beihilfeRueckwirkend => .jahre 5
+  | .beihilfeMelden => .monate 1
 
 /-- Der rechnerische letzte Tag der Dauer ab dem Tag `s` (ohne Verschiebung an freien Tagen). -/
 def Dauer.ab (s : Datum) : Dauer → Datum
@@ -345,6 +355,8 @@ inductive Beginn
   | geburtstermin
   | rechtskraftScheidung
   | anordnung
+  | antragsmonat
+  | bekanntwerden
   deriving DecidableEq, Repr
 
 def beginn : Zeile → Beginn
@@ -400,9 +412,12 @@ def beginn : Zeile → Beginn
   | .mieterAufwand => .rueckstellung
   | .vermieterSchaden => .rueckstellung
   | .karenzMelden => .entbindung
+  | .karenzNachAblehnung => .rechtskraft
   | .papamonat => .geburtstermin
   | .aufteilung => .rechtskraftScheidung
   | .betretungsverbot => .anordnung
+  | .beihilfeRueckwirkend => .antragsmonat
+  | .beihilfeMelden => .bekanntwerden
 
 /-- Was mit dem Ende geschieht, wenn es auf einen freien Tag fällt. -/
 inductive Frei
@@ -435,8 +450,9 @@ def frei : Zeile → Frei
   | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt => .offen
   | .geldstrafeZahlen | .steuerNachzahlung | .finanzAufhebung => .auchHeiligabend
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
-  | .betretungsverbot => .keine
-  | .lenkerauskunft | .abschleppen | .karenzMelden | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad => .offen
+  | .betretungsverbot | .beihilfeRueckwirkend => .keine
+  | .beihilfeMelden => .auchHeiligabend
+  | .lenkerauskunft | .abschleppen | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -591,6 +607,19 @@ theorem wirkt_karenzaustritt (beginn letzter erklaerung : Datum) (h1 : Datum.lt 
   simp [MSchG.KarenzErsatzAustritt15m.austrittKarenz, MSchG.KarenzErsatzAustritt15m.austrittsrecht, h1, h2, dauer,
     Dauer.zahl]
   rfl
+
+/-- Karenz nach abgelehnter Elternteilzeit (§ 23 Abs 17 MSchG): die Wochenfrist der Tabelle ab der Rechtskraft, für die
+    Bundesbeamtin. -/
+theorem wirkt_karenz_ablehnung (r : Grundlagen.Fristende.Regel) (rk meldung ende : Datum)
+    (k : MSchG.AdoptionKarenzRechte15c.Karenzfall) (h1 : Datum.lt meldung rk = false)
+    (h2 : MSchG.OeffentlicherDienst23.ab2023
+      (MSchG.AdoptionKarenzRechte15c.massgeblicherTag k.geburt k.aufnahme) = true) :
+    MSchG.OeffentlicherDienst23.meldungNachRechtskraft .bund .bundesbeamtin true r rk meldung ende k =
+      .regel (.bekanntgabe (Grundlagen.Wertung.Wertung.und (k.reichtBis ende)
+        ((r.ende (argKalender .offen) (rk.plusTage (7 * (dauer .karenzNachAblehnung).zahl)).toTag).rechtzeitig
+          meldung.toTag))) := by
+  simp [MSchG.OeffentlicherDienst23.meldungNachRechtskraft, MSchG.OeffentlicherDienst23.pruefe,
+    MSchG.OeffentlicherDienst18.erfasst18, MSchG.OeffentlicherDienst23.beamtinNachAbs8, h1, h2, dauer, Dauer.zahl]
 
 /-! ## Zahl und Einheit der Tabelle an den Fachfunktionen, an festen Tagen -/
 
@@ -994,6 +1023,14 @@ theorem dauer_passt_arbeit_familie :
     EheG.Aufteilung.inJahresfrist95 argKalender ⟨2027, 1, 11⟩ (Datum.ofTag (((dauer .aufteilung).ab ⟨2027, 1, 11⟩).toTag + 1)) false = .nein ∧
     SPG.Betretungsverbot.ende (tagNr 2027 1 11) .keinAntrag = ((dauer .betretungsverbot).ab ⟨2027, 1, 11⟩).toTag := by decide +kernel
 
+/-- Familienbeihilfe: Die fünf Jahre rückwirkend sind 60 Monate vor dem Antragsmonat (§ 10 Abs 3 FLAG). Die Meldung an das Finanzamt ist binnen eines
+    Monats fällig (§ 25 FLAG); endet er am 24. Dezember, zählt der 28. -/
+theorem dauer_passt_familienbeihilfe :
+    FLAG.Familienbeihilfe.ersterBezugsmonat (12 * 2027 + 1) 0 + 12 * (dauer .beihilfeRueckwirkend).zahl = 12 * 2027 + 1 ∧
+    (frei .beihilfeRueckwirkend).nachHeiligabend = none ∧
+    FLAG.Rueckforderung.meldefristEnde AVG.Fristen.kalender2026 ⟨2027, 1, 11⟩ = some ((dauer .beihilfeMelden).ab ⟨2027, 1, 11⟩).toTag ∧
+    FLAG.Rueckforderung.meldefristEnde AVG.Fristen.kalender2026 ⟨2026, 11, 24⟩ = (frei .beihilfeMelden).nachHeiligabend := by decide +kernel
+
 /-- Der 24. Dezember bei den Behördenfristen des Nachholpakets: Er rückt das Ende auf den 28. Dezember. -/
 theorem frei_passt_nachhol_behoerde :
     VStG.GeldstrafenKosten54b.zahlungsfristEnde AVG.Fristen.kalender2026 (tagNr 2026 12 10) = (frei .geldstrafeZahlen).nachHeiligabend ∧
@@ -1130,13 +1167,20 @@ theorem beispiel_firma :
     UGB.OffenlegungJahresabschluss.einreichungRechtzeitig (beispiel .firma).1 (beispiel .firma).2 = .ja := by decide +kernel
 
 /-- **Satz:** Die Hinweise zum Arbeitsrecht: zwei Wochen (14 Tage, nicht 13) für den neuen Dienstplan und sechs Monate für den
-    Zeitausgleich; danach bestimmt man mit vier Wochen Vorankündigung. -/
+    Zeitausgleich; danach bestimmt man mit vier Wochen Vorankündigung. Stundenaufzeichnungen: einmal im Monat; solange sie verwehrt sind,
+    läuft die Verfallsfrist nicht weiter, eine abgelaufene bleibt abgelaufen. -/
 theorem arbeitszeit_hinweise :
     AZG.Dienstplan19b.rechtzeitigMitgeteilt ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = true ∧
     AZG.Dienstplan19b.rechtzeitigMitgeteilt ⟨2027, 3, 2⟩ ⟨2027, 3, 15⟩ = false ∧
     AZG.Zeitguthaben19e.fristAusgleich (.kalendermonat 2027 3) = .am (Grundlagen.Datum.mk 2027 9 30).toTag ∧
     AZG.Zeitguthaben19e.zeitpunktWirksam ⟨2027, 1, 1⟩ AZG.Dienstplan19b.muster ⟨2027, 10, 1⟩ ⟨2027, 10, 29⟩ .nein = .ja ∧
-    AZG.Zeitguthaben19e.zeitpunktWirksam ⟨2027, 1, 1⟩ AZG.Dienstplan19b.muster ⟨2027, 10, 1⟩ ⟨2027, 10, 28⟩ .nein = .nein := by
+    AZG.Zeitguthaben19e.zeitpunktWirksam ⟨2027, 1, 1⟩ AZG.Dienstplan19b.muster ⟨2027, 10, 1⟩ ⟨2027, 10, 28⟩ .nein = .nein ∧
+    AZG.Aufzeichnungen25.uebermittlungGeschuldet ⟨2027, 1, 1⟩ true false = some true ∧
+    AZG.Aufzeichnungen25.uebermittlungGeschuldet ⟨2027, 1, 1⟩ true true = some false ∧
+    AZG.Aufzeichnungen25.hemmungZ1 argKalender ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 3, 20⟩ (some ⟨2027, 4, 10⟩) =
+      some (.am (Grundlagen.Datum.mk 2027 4 21).toTag) ∧
+    AZG.Aufzeichnungen25.hemmungZ1 argKalender ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 4, 10⟩) =
+      some (.am (Grundlagen.Datum.mk 2027 3 31).toTag) := by
   decide +kernel
 
 end AustrianLawLean.Alltagsfristen.Uebersicht

@@ -143,6 +143,7 @@ SOLL = [
     ("ausbildungspflichtEnde", "§ 3 Ausbildungspflichtgesetz", "NOR40262640", "APflG/Ausbildungspflicht", "ecddad03a1"),
     ("arbeitsschutzEnde", "§ 3 Kinder- und Jugendbeschäftigungsgesetz", "NOR12113234", "KJBG/Altersgrenzen", "d84f4dd2ab"),
     ("familienbeihilfeGrund", "§ 2 Familienlastenausgleichsgesetz", "NOR40280887", "FLAG/Familienbeihilfe", "c1fd3af79b"),
+    ("familienbeihilfeKonto", "§ 14 Familienlastenausgleichsgesetz", "NOR40246367", "FLAG/Auszahlung", "c99bd598c7"),
     ("mitversicherungOhneGrund", "§ 123 + § 260 ASVG", "NOR40275019 NOR40276438", "ASVG/Kindeseigenschaft", "76df6e105e"),
     ("nachtruhe", "§ 17 Kinder- und Jugendbeschäftigungsgesetz", "NOR40044560", "KJBG/Altersgrenzen", "14626d6682"),
     ("unterhaltsvorschuss", "§ 2 Unterhaltsvorschussgesetz", "NOR40047133", "UVG/Voraussetzungen", "bac5ae9021"),
@@ -200,7 +201,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "8f10422ca4bfe841"
+REST = "fc62a26aace97fa8"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),

@@ -19,6 +19,7 @@ import AustrianLawLean.AZG.DiagrammDienstplan
 import AustrianLawLean.SPG.DiagrammBeschwerde
 import AustrianLawLean.WaffGG.DiagrammSchuss
 import AustrianLawLean.WaffG.DiagrammWaffe
+import AustrianLawLean.FLAG.DiagrammFamilienbeihilfe
 import AustrianLawLean.UrlG.DiagrammKrankImUrlaub
 import AustrianLawLean.SPG.DiagrammFingerabdruecke
 import AustrianLawLean.StPO.DiagrammAblauf
@@ -109,6 +110,7 @@ def beispiele : List (String × Diagramm) :=
     ("polizei-beschwerde", SPG.DiagrammBeschwerde.diagramm),
     ("polizei-schuss", WaffGG.DiagrammSchuss.diagramm),
     ("waffe", WaffG.DiagrammWaffe.diagramm),
+    ("familienbeihilfe", FLAG.DiagrammFamilienbeihilfe.diagramm),
     ("gericht-welches", Gerichte.Diagramm.gerichtDiagramm) ]
 
 def main (args : List String) : IO Unit := do

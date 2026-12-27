@@ -7,7 +7,7 @@ Geburt bis zur Pension. Das Alter allein genügt oft nicht: Wer etwas darf, muss
 <b>Inoffiziell, keine Rechtsauskunft.</b> Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
 </div>
 
-**Nach Alter:** [Bis 13 (24)](#bis-13-jahre) · [14 (24)](#14-jahre) · [15 bis 17 (42)](#15-bis-17-jahre) · [18 (37)](#18-jahre) · [19 bis 28 (25)](#19-bis-28-jahre) · [Ab 30 (21)](#ab-30-jahren)
+**Nach Alter:** [Bis 13 (24)](#bis-13-jahre) · [14 (24)](#14-jahre) · [15 bis 17 (42)](#15-bis-17-jahre) · [18 (38)](#18-jahre) · [19 bis 28 (25)](#19-bis-28-jahre) · [Ab 30 (21)](#ab-30-jahren)
 
 **Weiter unten:** [Außerdem wissen](#was-sie-auerdem-wissen-sollten) · [Feuerwehr, Jagd, Fischerei](#feuerwehr-jagd-und-fischerei) · [„Mit 18“](#was-heit-mit-18) · [Pensionsalter der Frauen](#regelpensionsalter-der-frauen) · [Alkohol und Tabak](#jugendschutz-alkohol-und-tabak)
 
@@ -156,6 +156,7 @@ Mit 18 sind Sie volljährig; viele Gesetze knüpfen daran an.
 | 18 | Schule und Ausbildung | Die Ausbildungspflicht endet. | um den Geburtstag | [§ 3 Ausbildungspflichtgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40262640/NOR40262640.html) · [Modell](AustrianLawLean/APflG/Ausbildungspflicht.lean) |
 | 18 | Arbeit | Der besondere Arbeitsschutz für Jugendliche endet. | um den Geburtstag | [§ 3 Kinder- und Jugendbeschäftigungsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12113234/NOR12113234.html) · [Modell](AustrianLawLean/KJBG/Altersgrenzen.lean) |
 | 18 | Geld und Pension | Familienbeihilfe gibt es nur mehr aus besonderem Grund, etwa bei Berufsausbildung. | Monatsende | [§ 2 Familienlastenausgleichsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280887/NOR40280887.html) · [Modell](AustrianLawLean/FLAG/Familienbeihilfe.lean) |
+| 18 | Geld und Pension | Sie können beantragen, dass die Familienbeihilfe für Sie auf Ihr eigenes Konto kommt. Der Elternteil, dem sie zusteht, muss zustimmen. | am Geburtstag | [§ 14 Familienlastenausgleichsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40246367/NOR40246367.html) · [Modell](AustrianLawLean/FLAG/Auszahlung.lean) |
 | 18 | Geld und Pension | Mitversichert bleiben und Waisenpension bekommen Sie nur noch mit Grund, etwa Ausbildung. Die Waisenpension gibt es dann nur auf Antrag. | um den Geburtstag | [§ 123](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275019/NOR40275019.html), [§ 260 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40276438/NOR40276438.html) · [Modell](AustrianLawLean/ASVG/Kindeseigenschaft.lean) |
 | 18 | Arbeit | Bis 18 dürfen Sie als Jugendlicher in der Regel von 20 bis 6 Uhr nicht arbeiten. Im Gastgewerbe geht es ab 16 bis 23 Uhr; weitere Ausnahmen gibt es. | um den Geburtstag | [§ 17 Kinder- und Jugendbeschäftigungsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40044560/NOR40044560.html) · [Modell](AustrianLawLean/KJBG/Altersgrenzen.lean) |
 | 18 | Geld und Pension | Unterhaltsvorschuss bekommt Ihr Kind nur, solange es minderjährig ist. Es gelten weitere Voraussetzungen. | um den Geburtstag | [§ 2 Unterhaltsvorschussgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40047133/NOR40047133.html) · [Modell](AustrianLawLean/UVG/Voraussetzungen.lean) |
