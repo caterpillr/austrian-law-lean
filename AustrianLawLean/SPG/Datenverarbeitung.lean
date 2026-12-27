@@ -20,12 +20,14 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 51, 52, 53 und
 
 ## Befunde
 
-* **Kein Zweck, keine Daten** (`spg_daten_zweck`, `spg_daten_verarbeiten`): Dass Daten einmal nützlich sein könnten, steht nicht unter den Zwecken.
+* **Ohne Zweck keine Daten** (`spg_daten_zweck`, `spg_daten_verarbeiten`): § 53 Abs 1 zählt sechs Zwecke auf. Ein Vorrat für später steht nicht darunter; für andere Zwecke braucht es eine eigene Erlaubnis.
 * **Ämter müssen der Polizei meist antworten** (`spg_daten_amtsauskunft`): Verweigern dürfen sie nur, wenn andere öffentliche Interessen überwiegen oder ein besonderes Gesetz Geheimhaltung verlangt.
 * **Rasterfahndung bleibt verboten** (`spg_daten_eigene`): Den automatischen Datenabgleich im Sinn des § 141 StPO dürfen Sicherheitsbehörden nach diesem Gesetz nicht machen.
 
 ## Auslegung
 
+* **Andere Zwecke:** Das SPG erlaubt an anderen Stellen weitere Zwecke, etwa in § 53a Abs 1 die Leitung von Einsätzen und in Abs 1a den Personen- und Objektschutz (`SPG/Polizeidateien`). Für einen Zweck außerhalb des § 53 Abs 1 antwortet das Modell deshalb `offen`.
+* **Vorkehrungen bei heiklen Daten:** Nach § 51 Abs 1 sind sie „dabei“ zu treffen. § 39 DSG (`NOR40195935`) lässt die Verarbeitung aber nur zu, wenn wirksame Schutzmaßnahmen getroffen werden. Das Modell behandelt sie daher als Voraussetzung.
 * **Andere Gesetze:** `darfVerarbeiten` antwortet nur für das SPG. Nach § 52 bleiben Ermächtigungen anderer Bundesgesetze daneben bestehen, etwa der StPO.
 * **Vorbeugung:** Der erste Fall des § 53 Abs 1 Z 4 nennt Leben, Gesundheit, Sittlichkeit, Freiheit, Vermögen und Umwelt. Der zweite, die Kriminalitätsanalyse, verlangt dafür, dass Wiederholung wahrscheinlich ist.
 
@@ -69,11 +71,11 @@ inductive Zweck where
   | fahndung
   /-- Öffentliche Ordnung. `bestimmtesEreignis`: bei einem bestimmten Ereignis. -/
   | ordnung (bestimmtesEreignis : Bool)
-  /-- Etwas anderes, zum Beispiel ein Vorrat für später. -/
+  /-- Etwas, das § 53 Abs 1 nicht nennt. -/
   | anderer
   deriving DecidableEq, Repr
 
-/-- § 53 Abs 1: Ist das ein Zweck, für den die Polizei Daten verarbeiten darf?
+/-- § 53 Abs 1: Ist das ein Zweck, für den die Polizei Daten verarbeiten darf? Nennt § 53 Abs 1 ihn nicht, kann ihn eine andere Bestimmung erlauben, etwa § 53a; das bleibt `offen`.
     * @key p53/abs1/satz1
     * @key p53/abs1/z1
     * @key p53/abs1/z2
@@ -85,7 +87,7 @@ def Zweck.zulaessig : Zweck → Wertung
   | .hilfeleistung | .kriminelleVerbindungAbwehren | .angriffAbwehren | .fahndung => ja
   | .vorbeugung w | .kriminalitaetsanalyse w => w
   | .ordnung e => ofBool e
-  | .anderer => nein
+  | .anderer => offen
 
 /-- Wie heikel die Daten sind. -/
 inductive Datenart where
@@ -137,16 +139,16 @@ inductive Antrag where
 def antragBeiGemeinsamen (hatDatenUrspruenglichVerarbeitet fall43Abs4 : Bool) : Antrag :=
   if hatDatenUrspruenglichVerarbeitet then .erledigen else if fall43Abs4 then .nichtVerweisen else .verweisen
 
-/-- Zulässige Zwecke; Vorrat für später gehört nicht dazu. -/
+/-- Die sechs Zwecke des § 53 Abs 1. Ob ein anderer Zweck erlaubt ist, sagt er nicht. -/
 theorem spg_daten_zweck :
     Zweck.hilfeleistung.zulaessig = ja ∧ Zweck.kriminelleVerbindungAbwehren.zulaessig = ja ∧ Zweck.angriffAbwehren.zulaessig = ja ∧ Zweck.fahndung.zulaessig = ja ∧
     (Zweck.vorbeugung ja).zulaessig = ja ∧ (Zweck.vorbeugung nein).zulaessig = nein ∧ (Zweck.kriminalitaetsanalyse nein).zulaessig = nein ∧ (Zweck.kriminalitaetsanalyse offen).zulaessig = offen ∧
-    (Zweck.ordnung true).zulaessig = ja ∧ (Zweck.ordnung false).zulaessig = nein ∧ Zweck.anderer.zulaessig = nein := by
+    (Zweck.ordnung true).zulaessig = ja ∧ (Zweck.ordnung false).zulaessig = nein ∧ Zweck.anderer.zulaessig = offen := by
   decide
 
-/-- Befund: Ohne Zweck, Erforderlichkeit und Verhältnismäßigkeit geht nichts; bei heiklen Daten muss es unbedingt erforderlich sein. -/
+/-- Befund: Ohne Erforderlichkeit und Verhältnismäßigkeit geht nichts; ein Zweck außerhalb der Liste ist offen; bei heiklen Daten muss es unbedingt erforderlich sein. -/
 theorem spg_daten_verarbeiten :
-    darfVerarbeiten .fahndung ja ja .gewoehnlich = ja ∧ darfVerarbeiten .anderer ja ja .gewoehnlich = nein ∧ darfVerarbeiten .fahndung nein ja .gewoehnlich = nein ∧
+    darfVerarbeiten .fahndung ja ja .gewoehnlich = ja ∧ darfVerarbeiten .anderer ja ja .gewoehnlich = offen ∧ darfVerarbeiten .anderer nein ja .gewoehnlich = nein ∧ darfVerarbeiten .fahndung nein ja .gewoehnlich = nein ∧
     darfVerarbeiten .fahndung ja nein .gewoehnlich = nein ∧ darfVerarbeiten .fahndung ja ja (.besonders nein ja) = nein ∧ darfVerarbeiten .fahndung ja ja (.besonders ja nein) = nein ∧
     darfVerarbeiten .fahndung ja ja (.besonders ja ja) = ja ∧ darfVerarbeiten .fahndung ja offen .gewoehnlich = offen := by
   decide

@@ -17,7 +17,7 @@ Varianten: (B) Es ist Lenas erster Vorfall, nichts deutet auf weitere hin. (C) D
 
 ## Was der Fall zeigt
 
-* **Fingerabdrücke und Fotos ja, DNA nein** (`fingerabdruecke_oder_dna`): Für die DNA muss der Tat mindestens ein Jahr Haft drohen. Bei einer einfachen Sachbeschädigung sind es sechs Monate.
+* **Fingerabdrücke und Fotos ja, DNA nein** (`fingerabdruecke_oder_dna`): Für die DNA muss die Höchststrafe mindestens ein Jahr betragen. Bei einer einfachen Sachbeschädigung sind es sechs Monate.
 * **Variante B: keines von beiden** (`fingerabdruecke_oder_dna`). Ein Verdacht allein genügt nicht.
 * **Erst die Aufforderung, dann der Bescheid** (`fingerabdruecke_ablauf`).
 * **Beschwerde** (`fingerabdruecke_beschwerde`): Lena hat bis Montag, 2. November 2026, Zeit.
@@ -51,7 +51,7 @@ def fingerabdruecke (weitere : Grundlagen.Wertung.Wertung) : Grundlagen.Wertung.
 /-- DNA: höchstens sechs Monate Haft (§ 125 StGB). Sprühen hinterlässt vielleicht Spuren; angenommen wird ja. -/
 def dna (weitere : Grundlagen.Wertung.Wertung) : Grundlagen.Wertung.Wertung := DnaUntersuchung.darfErmitteln (.verdacht ⟨lena, nein, some 6, weitere, ja⟩) ja
 
-/-- **Angenommen:** Drei frühere Vorfälle lassen weitere befürchten, in Variante B nichts. Beides wäre verhältnismäßig. -/
+/-- **Angenommen:** Drei frühere Vorfälle lassen weitere befürchten, in Variante B nichts. Beides wäre unbedingt erforderlich und verhältnismäßig. -/
 theorem fingerabdruecke_oder_dna : fingerabdruecke ja = ja ∧ dna ja = nein ∧ fingerabdruecke nein = nein ∧ dna nein = nein := by
   decide
 

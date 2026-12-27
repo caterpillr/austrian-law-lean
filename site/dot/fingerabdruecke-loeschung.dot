@@ -1,0 +1,21 @@
+digraph "Fingerabdrücke, Fotos, DNA: Wann wird gelöscht?\nUnsicher bei einer Frage? Verlangen Sie Auskunft bei der Landespolizeidirektion." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Fingerabdrücke, Fotos, DNA: Wann wird gelöscht?\nUnsicher bei einer Frage? Verlangen Sie Auskunft bei der Landespolizeidirektion."; labelloc=t; fontname="Helvetica";
+  "verdaechtiger" [label="Hat die Polizei die Daten genommen,\nweil Sie verdächtigt wurden?", URL="docs/AustrianLawLean/SPG/ErkennungsdienstLoeschung.html#AustrianLawLean.SPG.ErkennungsdienstLoeschung.Daten.vonAmtsWegenLoeschen", tooltip="Hat die Polizei die Daten genommen, weil Sie verdächtigt wurden?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40202144/NOR40202144.html", fillcolor="#dbe9f7"];
+  "frist" [label="Trifft eines davon zu?\n• Abnahme spätestens am 14. Geburtstag,\nseither drei Jahre lang keine weitere\n(ob das auch für DNA gilt, ist offen)\n• Sie sind 80, letzte Abnahme vor fünf Jahren", URL="docs/AustrianLawLean/SPG/ErkennungsdienstLoeschung.html#AustrianLawLean.SPG.ErkennungsdienstLoeschung.Daten.vonAmtsWegenLoeschen", tooltip="Trifft eines davon zu? • Abnahme spätestens am 14. Geburtstag, seither drei Jahre lang keine weitere (ob das auch für DNA gilt, ist offen) • Sie sind 80, letzte Abnahme vor fünf Jahren", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40202144/NOR40202144.html", fillcolor="#f2f2f2"];
+  "besteht" [label="Besteht der Verdacht noch? (Ja auch\nnach einer Verurteilung. Er kann auch\nnach einer Einstellung bleiben.)", URL="docs/AustrianLawLean/SPG/ErkennungsdienstLoeschung.html#AustrianLawLean.SPG.ErkennungsdienstLoeschung.Daten.vonAmtsWegenLoeschen", tooltip="Besteht der Verdacht noch? (Ja auch nach einer Verurteilung. Er kann auch nach einer Einstellung bleiben.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40202144/NOR40202144.html", fillcolor="#f2f2f2"];
+  "gefahr" [label="Ist wegen konkreter Umstände\nzu befürchten, dass Sie gefährliche\nAngriffe begehen?", URL="docs/AustrianLawLean/SPG/ErkennungsdienstLoeschung.html#AustrianLawLean.SPG.ErkennungsdienstLoeschung.Daten.vonAmtsWegenLoeschen", tooltip="Ist wegen konkreter Umstände zu befürchten, dass Sie gefährliche Angriffe begehen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40202144/NOR40202144.html", fillcolor="#f2f2f2"];
+  "b-nachgebrauch" [label="Zu löschen, sobald die Polizei sie\nnicht mehr braucht. Haben Sie die Daten\nfreiwillig abgegeben: auf Ihren Antrag.", URL="docs/AustrianLawLean/SPG/ErkennungsdienstLoeschung.html#AustrianLawLean.SPG.ErkennungsdienstLoeschung.Daten.vonAmtsWegenLoeschen", tooltip="Zu löschen, sobald die Polizei sie nicht mehr braucht. Haben Sie die Daten freiwillig abgegeben: auf Ihren Antrag.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40202144/NOR40202144.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-loeschen" [label="Die Polizei muss\nvon sich aus löschen.", URL="docs/AustrianLawLean/SPG/ErkennungsdienstLoeschung.html#AustrianLawLean.SPG.ErkennungsdienstLoeschung.Daten.vonAmtsWegenLoeschen", tooltip="Die Polizei muss von sich aus löschen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40202144/NOR40202144.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-selbst" [label="Nicht von selbst. Sie können die\nLöschung verlangen, wenn das Speichern\nnicht mehr verhältnismäßig ist.", URL="docs/AustrianLawLean/SPG/ErkennungsdienstLoeschung.html#AustrianLawLean.SPG.ErkennungsdienstLoeschung.Daten.vonAmtsWegenLoeschen", tooltip="Nicht von selbst. Sie können die Löschung verlangen, wenn das Speichern nicht mehr verhältnismäßig ist.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40201411/NOR40201411.html", fillcolor="#d0d0d0", peripheries=2];
+  "verdaechtiger" -> "frist" [label="ja"];
+  "verdaechtiger" -> "b-nachgebrauch" [label="nein"];
+  "frist" -> "b-loeschen" [label="ja"];
+  "frist" -> "besteht" [label="nein"];
+  "besteht" -> "b-selbst" [label="ja"];
+  "besteht" -> "gefahr" [label="nein"];
+  "gefahr" -> "b-selbst" [label="ja"];
+  "gefahr" -> "b-loeschen" [label="nein"];
+}

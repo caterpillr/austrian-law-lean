@@ -52,6 +52,36 @@
         "AustrianLawLean/DSG/Grundrecht.lean"
       ],
       "notiz": "Art. 2 § 24, Abs 1, 4, 7, 8 zitiert"
+    },
+    {
+      "kurz": "DSG",
+      "gesetzesnummer": "10001597",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40195935",
+      "hash": "sha256:9bacb642319a715413eab95f762da2660368beeac58f77d8c7c30a19e6845b04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Datenverarbeitung.lean",
+        "AustrianLawLean/SPG/Erkennungsdienst.lean"
+      ],
+      "notiz": "Art. 2 § 39"
+    },
+    {
+      "kurz": "DSG",
+      "gesetzesnummer": "10001597",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40201411",
+      "hash": "sha256:4e9c7308c143281b1f198da8ae9dc15b16e1026a12004dbbae2675161fd787ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/DiagrammFingerabdruecke.lean",
+        "AustrianLawLean/SPG/ErkennungsdienstLoeschung.lean"
+      ],
+      "notiz": "Art. 2 § 45"
     }
   ],
   "judikatur": [

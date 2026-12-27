@@ -23,7 +23,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 59, 61 und 63 
 
 * **Einstellung und Freispruch gehören in die Datei** (`spg_verfahrensende`): Fehlt die Anmerkung, sind die Daten unrichtig.
 * **Nach sechs Jahren nachsehen** (`spg_daten_pruefen`): Hat sich so lange nichts geändert, muss die Behörde prüfen, ob sie die Daten noch braucht.
-* **Kennzeichenabfragen ohne Treffer hinterlassen keine Spur** (`spg_protokoll`): Nur ein Treffer wird protokolliert.
+* **Automatischer Abgleich von Kennzeichen** (`spg_protokoll`): Beim Abgleich durch Kennzeichengeräte (§ 54 Abs 4b) wird nur ein Treffer protokolliert. Fragt ein Polizist ein Kennzeichen selbst ab, gilt diese Ausnahme nicht.
 
 ## Auslegung
 
@@ -105,7 +105,7 @@ inductive Behoerde where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 59 Abs 1 Satz 1 bis 3: Darf die Behörde in einer gemeinsamen Datei berichtigen? `angabeZurPerson`: Name, Geschlecht, Staatsangehörigkeit, Geburtsdatum, Geburtsort, Anschrift, Eltern oder Aliasdaten. Zweiter Wert: Muss sie die ursprüngliche Behörde informieren?
+/-- § 59 Abs 1 Satz 1 bis 3: Darf die Behörde in einer gemeinsamen Datei berichtigen? `angabeZurPerson`: Name, frühere Namen, Geschlecht, Staatsangehörigkeit, Geburtsdatum, Geburtsort, Anschrift, Eltern oder Aliasdaten. Zweiter Wert: Muss sie die ursprüngliche Behörde informieren?
     * @key p59/abs1/satz1
     * @key p59/abs1/satz2
     * @key p59/abs1/satz3 -/

@@ -28,9 +28,28 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 64, 65, 65a, 6
 * **VwGH Ro 2020/01/0010** (Dokumentnummer `JWR_2020010010_20200907J06`): Eine Untersuchung »allein mit dem Zweck, an der Aufklärung von (gerichtlich) strafbaren Handlungen mitzuwirken«, richtet sich nach der Strafprozessordnung und nicht nach §§ 65 und 77.
 * **VwGH 2011/01/0184** (Dokumentnummer `JWR_2011010184_20130919X01`): Den Bescheid erlassen »die Bezirksverwaltungsbehörden«, nicht die damaligen Sicherheitsdirektionen.
 
+Unionsrecht: Art 10 der Richtlinie (EU) 2016/680 erlaubt biometrische und genetische Daten nur, wenn sie unbedingt erforderlich sind. Dazu der EuGH (CELLAR, abgefragt am 27. Dezember 2026):
+
+* **EuGH 26. 1. 2023, C-205/21 (Ministerstvo na vatreshnite raboti), ECLI:EU:C:2023:49:** Die Polizei darf nicht von allen Beschuldigten einer vorsätzlichen Offizialstraftat systematisch Fingerabdrücke, Fotos und DNA nehmen, ohne zu prüfen und nachzuweisen, dass das unbedingt erforderlich ist und nichts Milderes genügt.
+* **EuGH 28. 11. 2024, C-80/23 (Ministerstvo na vatreshnite raboti II), ECLI:EU:C:2024:991:** Diese Prüfung muss die Behörde selbst machen. Das Gericht kann sie nicht nachholen.
+* **EuGH 20. 11. 2025, C-57/23 (Policejní prezidium), ECLI:EU:C:2025:905:** Ein Gesetz darf die Abnahme bei allen Verdächtigen einer Vorsatztat erlauben, wenn die Behörden nach dem Gesetz oder der Rechtsprechung alle Anforderungen der Richtlinie einhalten müssen.
+* **EuGH 19. 3. 2026, C-371/24 (Comdribus), ECLI:EU:C:2026:219:** Der bloße Verdacht genügt nicht. Die Behörde muss in jedem Einzelfall prüfen und begründen, dass die Abnahme unbedingt erforderlich ist.
+
+## Spannungen
+
+### Kriminelle Verbindung: Der VwGH verlangt keine eigene Prognose, der EuGH eine Prüfung in jedem Einzelfall
+**Art:** Unionsrecht
+
+**Wortlaut:** § 65 Abs 1 SPG lässt genügen, dass der Verdächtige „im Rahmen einer kriminellen Verbindung tätig wurde“ (`NOR40239009`). § 51 Abs 1 SPG und § 39 DSG (`NOR40195935`) verlangen bei biometrischen Daten, dass die Verarbeitung unbedingt erforderlich ist.
+
+**Rechtsprechung:** VwGH Ra 2024/01/0037 (Dokumentnummer `JWR_2024010037_20251211L18`): Es bedarf »keiner separaten Prüfung der Straffälligkeitsgefahr«. EuGH C-371/24 (Rn 41, 54, 75): Der Verdacht allein macht die Abnahme noch nicht unbedingt erforderlich; die Behörde muss das in jedem Einzelfall prüfen und begründen.
+
+**Modell:** `Anlass.traegt` folgt dem Gesetz und dem VwGH: Eine Rückfallprognose braucht es hier nicht. `darfBehandeln` verlangt aber in jedem Fall `unbedingtErforderlich`. Prüft die Behörde das nicht, trägt auch die kriminelle Verbindung die Abnahme nicht (`spg_ed_unbedingt_erforderlich`).
+
 ## Befunde
 
 * **Kriminelle Verbindung** (`spg_ed_verdacht`): Hier fragt das Gesetz nicht eigens, ob weitere Taten drohen. Sonst muss die Behörde das begründen.
+* **Immer eine Prüfung im Einzelfall** (`spg_ed_unbedingt_erforderlich`): Die Behörde muss für diesen Menschen begründen, dass die Abnahme unbedingt erforderlich ist. Das gilt auch bei einer kriminellen Verbindung.
 * **Fahrlässige Taten und Verwaltungsübertretungen reichen nicht** (`spg_ed_verdacht`).
 * **Nach einer Verurteilung** (`spg_ed_verurteilt`): Der Verdacht gilt als fortbestehend. Die Polizei darf also auch danach noch Fingerabdrücke nehmen.
 * **Bescheid oder nicht** (`spg_ed_ablauf`): Wer nur wegen etwas anderem festgehalten wird, hat Anspruch auf einen Bescheid.
@@ -39,12 +58,13 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 64, 65, 65a, 6
 
 * **Zweck der Wiedererkennung** (§ 64 Abs 2): Das Modell bezieht ihn auf alle genannten Verfahren, nicht nur auf die Schriftprobe.
 * **Grundlos aufgefordert:** Das Modell sagt nur, dass die Behandlung dann nicht erlaubt ist (`nichtErlaubt`). Ob man trotzdem mitwirken muss, regelt das Gesetz nicht.
-* **Verhältnismäßigkeit** (§ 29 SPG) ist eine eigene Voraussetzung jeder Behandlung.
+* **Unbedingt erforderlich:** Der Parameter fasst zwei Prüfungen zusammen, die Verhältnismäßigkeit (§ 29 SPG) und die unbedingte Erforderlichkeit bei biometrischen Daten (§ 51 Abs 1 SPG, § 39 DSG, Art 10 der Richtlinie). Das Modell verlangt sie bei jeder Behandlung.
+* **Bescheid ohne Anzeige:** § 77 Abs 3 sagt nur, dass nach einer Anzeige an die Staatsanwaltschaft keine eigenen Ermittlungen nötig sind. Sonst bleibt `eigeneErmittlungen` offen.
 * **Mundhöhlenabstrich mit Zwang:** Ob er in die körperliche Integrität eingreift, ist im SPG nicht geregelt und bleibt eine Eingabe.
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder. Alle Bestimmungen zusammen gelten so seit 7. März 2023.
+* Das Modell gibt die geltende Fassung wieder. Alle Bestimmungen zusammen gelten so seit 7. März 2023; für frühere Tage sind die Antworten nicht geprüft.
 
 ## Nicht modelliert
 
@@ -57,7 +77,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 64, 65, 65a, 6
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 64 bis 66, 77, 78 SPG; VwGH Ra 2024/01/0037, Ro 2020/01/0010; VfGH G148/2014, B924/11, G90/2013 | `spg_ed_begriff`, `spg_ed_personsfeststellung`, `spg_ed_verurteilt`, `spg_ed_verdacht`, `spg_ed_unverdaechtig`, `spg_ed_mitspeichern`, `spg_ed_vermisst`, `spg_ed_leiche`, `spg_ed_ablauf`, `spg_ed_vorfuehrung_zwang`, `spg_ed_beschwerde`
+-- Modultabelle: §§ 64 bis 66, 77, 78 SPG; VwGH Ra 2024/01/0037, Ro 2020/01/0010; VfGH G148/2014, B924/11, G90/2013; EuGH C-205/21, C-80/23, C-57/23, C-371/24 | `spg_ed_begriff`, `spg_ed_personsfeststellung`, `spg_ed_verurteilt`, `spg_ed_verdacht`, `spg_ed_unbedingt_erforderlich`, `spg_ed_unverdaechtig`, `spg_ed_mitspeichern`, `spg_ed_vermisst`, `spg_ed_leiche`, `spg_ed_ablauf`, `spg_ed_vorfuehrung_zwang`, `spg_ed_beschwerde`
 
 namespace AustrianLawLean.SPG.Erkennungsdienst
 
@@ -111,7 +131,7 @@ structure Verdachtslage where
   verdacht : Wertung
   /-- Wegen dieser Tat rechtskräftig verurteilt. -/
   verurteilt : Bool
-  /-- Die Tat ist nur vorsätzlich strafbar und mit gerichtlicher Strafe bedroht. -/
+  /-- Es geht um eine vorsätzliche Handlung, die gerichtlich strafbar ist. -/
   gerichtlichVorsaetzlich : Wertung
   deriving DecidableEq, Repr
 
@@ -140,8 +160,8 @@ def Anlass.traegt : Anlass → Wertung
   | .spurenAussortieren vorsatztat gelegenheit notwendig => und vorsatztat (und gelegenheit notwendig)
   | .identitaet grund andersMoeglich => und grund.traegt (nicht andersMoeglich)
 
-/-- §§ 65, 29: Darf die Polizei diesen Menschen erkennungsdienstlich behandeln? -/
-def darfBehandeln (a : Anlass) (verhaeltnismaessig : Wertung) : Wertung := und a.traegt verhaeltnismaessig
+/-- §§ 65, 29, 51 Abs 1: Darf die Polizei diesen Menschen erkennungsdienstlich behandeln? `unbedingtErforderlich`: Die Behörde hat für diesen Fall geprüft und begründet, dass die Behandlung unbedingt erforderlich und verhältnismäßig ist. -/
+def darfBehandeln (a : Anlass) (unbedingtErforderlich : Wertung) : Wertung := und a.traegt unbedingtErforderlich
 
 inductive Angabe where
   /-- Namen, Geschlecht, Geburtsdatum und Geburtsort, Staatsangehörigkeit, Eltern, Aliasdaten, Ausweisdaten samt Kopie. -/
@@ -240,15 +260,15 @@ def naechsterSchritt (darf : Wertung) (aufgefordertMitGrund machtMit : Bool) (wo
 
 structure Bescheidweg where
   /-- Die Behörde muss selbst ermitteln. -/
-  eigeneErmittlungen : Bool
+  eigeneErmittlungen : Wertung
   /-- Der Bescheid darf zugleich eine Ladung enthalten. -/
   mitLadung : Wertung
   deriving DecidableEq, Repr
 
-/-- § 77 Abs 3: Wie kommt der Bescheid zustande, wenn wegen des Verdachts schon Anzeige an die Staatsanwaltschaft erstattet wurde? Ohne Anzeige sagt dieser Absatz zur Ladung nichts.
+/-- § 77 Abs 3: Wie kommt der Bescheid zustande, wenn wegen des Verdachts schon Anzeige an die Staatsanwaltschaft erstattet wurde? Ohne Anzeige sagt dieser Absatz nichts.
     * @key p77/abs3/satz1
     * @key p77/abs3/satz2 -/
-def bescheidweg (anzeigeErstattet : Bool) : Bescheidweg := if anzeigeErstattet then ⟨false, ja⟩ else ⟨true, offen⟩
+def bescheidweg (anzeigeErstattet : Bool) : Bescheidweg := if anzeigeErstattet then ⟨nein, ja⟩ else ⟨offen, offen⟩
 
 /-- § 77 Abs 4: Darf die Polizei den Betroffenen zur Behandlung vorführen? `pflichtStehtFest`: Der Bescheid gilt oder es ist keiner nötig. Der Absatz erlaubt es bei Angehaltenen; für andere sagt er nichts.
     * @key p77/abs4 -/
@@ -293,6 +313,11 @@ theorem spg_ed_verdacht :
     darfBehandeln (.verdacht beispielVerdacht nein ja nein) nein = nein ∧ darfBehandeln (.verdacht beispielVerdacht nein offen nein) ja = offen := by
   decide
 
+/-- Befund: Auch bei einer kriminellen Verbindung und auch bei Unverdächtigen muss die Abnahme im Einzelfall unbedingt erforderlich sein. Ist das nicht geprüft, bleibt das Ergebnis offen. -/
+theorem spg_ed_unbedingt_erforderlich :
+    darfBehandeln (.verdacht beispielVerdacht ja nein nein) nein = nein ∧ darfBehandeln (.verdacht beispielVerdacht ja nein nein) offen = offen ∧ darfBehandeln (.spurenAussortieren ja ja ja) nein = nein ∧ darfBehandeln (.spurenAussortieren ja ja ja) offen = offen := by
+  decide
+
 /-- Befund: Auch Unverdächtige kann es treffen, wenn man Spuren aussortieren muss oder die Identität anders nicht klären kann. -/
 theorem spg_ed_unverdaechtig :
     darfBehandeln (.spurenAussortieren ja ja ja) ja = ja ∧ darfBehandeln (.spurenAussortieren nein ja ja) ja = nein ∧ darfBehandeln (.spurenAussortieren ja nein ja) ja = nein ∧ darfBehandeln (.spurenAussortieren ja ja nein) ja = nein ∧
@@ -320,7 +345,7 @@ theorem spg_ed_ablauf :
     naechsterSchritt ja false false .inFreiheit = .auffordern ∧ naechsterSchritt ja false false .angehaltenDeswegen = .auffordern ∧ naechsterSchritt ja true true .inFreiheit = .durchfuehren ∧
     naechsterSchritt ja true false .inFreiheit = .bescheid ∧ naechsterSchritt ja true false .angehaltenAndererGrund = .bescheid ∧
     naechsterSchritt ja true false .angehaltenDeswegen = .pflichtOhneBescheid ∧ naechsterSchritt ja true false .zurVernehmungDa = .pflichtOhneBescheid ∧
-    naechsterSchritt nein true false .angehaltenDeswegen = .nichtErlaubt ∧ naechsterSchritt offen true false .inFreiheit = .offen ∧ bescheidweg true = ⟨false, ja⟩ ∧ bescheidweg false = ⟨true, offen⟩ := by
+    naechsterSchritt nein true false .angehaltenDeswegen = .nichtErlaubt ∧ naechsterSchritt offen true false .inFreiheit = .offen ∧ bescheidweg true = ⟨nein, ja⟩ ∧ bescheidweg false = ⟨offen, offen⟩ := by
   decide
 
 /-- Vorführen darf die Polizei Angehaltene, deren Pflicht feststeht. Zwang endet an der körperlichen Integrität. -/
@@ -329,7 +354,7 @@ theorem spg_ed_vorfuehrung_zwang :
     zwangErlaubt ja ja nein = ja ∧ zwangErlaubt ja ja ja = nein ∧ zwangErlaubt ja nein nein = nein ∧ zwangErlaubt nein ja nein = nein ∧ zwangErlaubt ja ja offen = offen := by
   decide
 
-/-- Gegen den Bescheid gibt es vier Wochen Zeit für eine Beschwerde. Eine kürzere Frist hat der VfGH 2014 aufgehoben. -/
+/-- Gegen den Bescheid gibt es vier Wochen Zeit für eine Beschwerde. -/
 theorem spg_ed_beschwerde : VwGVG.Beschwerde.beschwerdefristWochen .bescheid = 4 := by
   decide
 

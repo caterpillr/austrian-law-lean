@@ -7,6 +7,7 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fassung am 27. Dezember 2026. § 68 (`NOR40202140`), § 69 (`NOR40202141`), § 71 (`NOR40202143`), § 76 (`NOR40202146`) und § 80 (`NOR40202147`) in Kraft ab 25. Mai 2018, § 72 (`NOR12063374`) ab 1. Mai 1993, § 75 (`NOR40263026`) ab 23. Juli 2024, § 79 (`NOR40032770`) ab 1. Oktober 2002.
 
 * **Zentral gespeichert:** Fingerabdrücke, Fotos und DNA von Verdächtigen stehen allen Sicherheitsbehörden gemeinsam zur Verfügung.
+* **DNA:** Ob sie an Medien oder Zeugen gehen darf, sagt § 71 nicht. Behörden dürfen sie aus der gemeinsamen Datei zum Wiedererkennen abfragen.
 * **An die Zeitung:** Fahndungsfotos nur in drei Fällen: Identität anders kaum zu klären, weitere Angriffe zu verhindern, Flucht vor der Festnahme.
 * **Auf eigenen Wunsch:** Wer Fingerabdrücke zum Beispiel für ein Visum braucht, kann sie bei der Behörde nehmen lassen. Dafür muss man sich ausweisen.
 * **Auskunft:** Man kann fragen, was gespeichert ist. Bei Spuren ohne Namen muss man zum Vergleich eigene Daten abgeben.
@@ -23,16 +24,20 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 68, 69, 71, 72
 * **Ein veraltetes Wort** (§ 71 Abs 3 Z 1 lit c): Das Gesetz spricht noch vom ‚Haftbefehl‘. Die Strafprozessordnung kennt seit 2008 nur noch die Festnahme auf Anordnung der Staatsanwaltschaft.
 * **Strafdrohung bei Flucht** (`spg_ed_medien`): Bei einem Vergehen muss die Höchststrafe über einem Jahr liegen. Genau ein Jahr genügt nicht.
 * **Unverdächtige kommen nicht in die zentrale Evidenz** (`spg_ed_zentral`): Wer nur Spuren hinterlassen haben könnte, wird dort nicht gespeichert.
+* **DNA von Toten schon** (`spg_ed_zentral`): Wurde die DNA einer Leiche mit Tatortspuren verglichen, darf sie in die zentrale Evidenz. Fingerabdrücke aus demselben Anlass nennt § 75 Abs 1 nicht.
 
 ## Auslegung
 
 * **‚Haftbefehl‘** steht im Modell für jede angeordnete Festnahme.
+* **DNA:** § 67 regelt ihre Ermittlung eigens. § 73 Abs 1 und § 75 Abs 1 nennen diesen Paragraphen, § 69 Abs 1 und § 71 nicht. Das Modell antwortet dort für DNA `offen`. Liegt sie rechtmäßig in der zentralen Evidenz, dürfen Behörden sie nach § 75 Abs 2 Satz 2 abfragen und bekommen, soweit es zum Wiedererkennen nötig ist (`Zweck.abfrage`).
+* **Daten auf eigenen Antrag** (§ 68 Abs 1): In die zentrale Evidenz kommen sie nur mit Einwilligung.
+* **Ein Jahr für Vergleichsdaten** (§ 80 Abs 1 Satz 3): „Innerhalb eines Zeitraums von einem Jahr“ darf nicht vernichtet werden. Der Jahrestag gehört noch dazu.
 * **Andere Herkunft der Daten:** Nennt § 71 oder § 75 eine Herkunft nicht, antwortet das Modell `nein`. Das heißt nur: Dieser Paragraph erlaubt es nicht.
 * **Auskunft und Beschwerde** (§ 80 Abs 1 Satz 3): Endet das Verfahren vor der Datenschutzbehörde schon vor Ablauf des Jahres, ist offen, ob das Jahr weiterläuft.
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder. Alle Bestimmungen zusammen gelten so seit 23. Juli 2024.
+* Das Modell gibt die geltende Fassung wieder. Alle Bestimmungen zusammen gelten so seit 23. Juli 2024; für frühere Tage sind die Antworten nicht geprüft.
 
 ## Nicht modelliert
 
@@ -55,7 +60,7 @@ open Grundlagen.Wertung (Wertung)
 open Grundlagen.Wertung.Wertung
 open Grundlagen.WertungSchnittstelle
 
-/-- Nach welcher Bestimmung die Daten ermittelt wurden. -/
+/-- Nach welcher Bestimmung die Daten ermittelt wurden. Ob es DNA ist, sagt bei den Funktionen der Parameter `dna`. -/
 inductive Herkunft where
   /-- §§ 65 Abs 1, 67 Abs 1 Satz 1: Verdächtiger. -/
   | verdacht
@@ -69,8 +74,8 @@ inductive Herkunft where
   | leicheIdentitaet
   /-- § 66 Abs 2: Leiche, Vergleich mit Spuren eines Angriffs. -/
   | leicheSpuren
-  /-- § 68 Abs 1: auf eigenen Antrag. -/
-  | antrag
+  /-- § 68 Abs 1: auf eigenen Antrag. `speichernErlaubt`: Er hat eingewilligt, dass die Behörde die Daten speichert. -/
+  | antrag (speichernErlaubt : Bool)
   /-- § 68 Abs 3 und 4: zur Vorsorge, weil er ein Verbrechen oder einen Unfall fürchtet. -/
   | vorsorge
   deriving DecidableEq, Repr
@@ -122,11 +127,10 @@ def Furcht.vorsorge (f : Furcht) (einwilligung ausgewiesen : Bool) : Bool := mat
 
 /-! ## Verwechslung -/
 
-/-- § 69 Abs 1: Muss die Behörde die anderen Stellen verständigen, die die Daten haben? Der Absatz betrifft Daten von Verdächtigen.
+/-- § 69 Abs 1: Muss die Behörde die anderen Stellen verständigen, die die Daten haben? Der Absatz betrifft Daten von Verdächtigen nach § 65 Abs 1. Für andere Daten und für DNA sagt er nichts.
     * @key p69/abs1 -/
-def Herkunft.verwechslungMelden (h : Herkunft) (zuordnungFraglich : Wertung) : Wertung := match h with
-  | .verdacht => zuordnungFraglich
-  | _ => und zuordnungFraglich offen
+def Herkunft.verwechslungMelden (h : Herkunft) (dna : Bool) (zuordnungFraglich : Wertung) : Wertung :=
+  if h = .verdacht ∧ dna = false then zuordnungFraglich else und zuordnungFraglich offen
 
 /-- § 69 Abs 2 Satz 2: Darf die Behörde Daten eines Menschen verarbeiten, der mit dem Betroffenen verwechselt werden kann?
     * @key p69/abs2/satz2 -/
@@ -134,11 +138,11 @@ def datenDesDoppelgaengers (nurGegenVerwechslung einwilligung : Bool) : Bool := 
 
 /-! ## Weitergabe -/
 
-/-- § 71 Abs 1: Erlaubt dieser Absatz die Weitergabe an Behörden für Sicherheitspolizei, Strafverfolgung und andere Sicherheitsverwaltung? `zurWiedererkennungNoetig`: soweit sie dafür erforderlich ist.
+/-- § 71 Abs 1: Erlaubt dieser Absatz die Weitergabe an Behörden für Sicherheitspolizei, Strafverfolgung und andere Sicherheitsverwaltung? `zurWiedererkennungNoetig`: soweit sie dafür erforderlich ist. DNA nennt er nicht; für sie bleibt es `offen`.
     * @key p71/abs1/satz1 -/
-def Herkunft.anBehoerde (h : Herkunft) (zurWiedererkennungNoetig : Wertung) : Wertung := match h with
+def Herkunft.anBehoerde (h : Herkunft) (dna : Bool) (zurWiedererkennungNoetig : Wertung) : Wertung := if dna then und zurWiedererkennungNoetig offen else match h with
   | .verdacht | .vermisst | .leicheIdentitaet | .vorsorge => zurWiedererkennungNoetig
-  | .spurenAussortieren | .identitaet _ | .leicheSpuren | .antrag => nein
+  | .spurenAussortieren | .identitaet _ | .leicheSpuren | .antrag _ => nein
 
 /-- Warum das Foto in die Medien soll. -/
 inductive Medienfall where
@@ -174,14 +178,14 @@ inductive Empfaenger where
   | tatzeuge (hilftWohl : Wertung)
   deriving DecidableEq, Repr
 
-/-- § 71 Abs 3 bis 5: Darf die Polizei die Daten so weitergeben oder veröffentlichen? `erforderlichUndVerhaeltnismaessig`: Umfang und Eingriff in das Privat- und Familienleben stehen im richtigen Verhältnis zum Ziel.
+/-- § 71 Abs 3 bis 5: Darf die Polizei die Daten so weitergeben oder veröffentlichen? `erforderlichUndVerhaeltnismaessig`: Umfang und Eingriff in das Privat- und Familienleben stehen im richtigen Verhältnis zum Ziel. DNA nennt der Paragraph nicht; für sie bleibt es `offen`.
     * @key p71/abs3/satz1
     * @key p71/abs3/z2
     * @key p71/abs3/z3
     * @key p71/abs4
     * @key p71/abs5 -/
-def Herkunft.weitergabe (h : Herkunft) (e : Empfaenger) (erforderlichUndVerhaeltnismaessig : Wertung) : Wertung :=
-  let anlass := match e with
+def Herkunft.weitergabe (h : Herkunft) (dna : Bool) (e : Empfaenger) (erforderlichUndVerhaeltnismaessig : Wertung) : Wertung :=
+  let anlass := if dna then offen else match e with
     | .medien f | .eigeneVeroeffentlichung f => f.traegt h
     | .identitaetszeuge => match h with
       | .verdacht | .identitaet _ | .leicheIdentitaet => ja
@@ -195,13 +199,15 @@ def fuerForschung (berechtigt nichtPersonenbezogen : Bool) (vereinbar : Wertung)
 
 /-! ## Zentrale Evidenz -/
 
-/-- § 75 Abs 1 Satz 1 und 2: Dürfen die Daten in die Zentrale erkennungsdienstliche Evidenz? Bei hilflosen Menschen nur, solange sie gebraucht werden (`funktionErfuellt = nein`).
+/-- § 75 Abs 1 Satz 1 und 2: Dürfen die Daten in die Zentrale erkennungsdienstliche Evidenz? DNA von Leichen auch dann, wenn sie nur mit Spuren verglichen wurde (§ 67 Abs 1a). Bei hilflosen Menschen nur, solange sie gebraucht werden (`funktionErfuellt = nein`).
     * @key p75/abs1/satz1
     * @key p75/abs1/satz2 -/
-def Herkunft.zentral (h : Herkunft) (funktionErfuellt : Wertung) : Wertung := match h with
-  | .verdacht | .vermisst | .leicheIdentitaet | .antrag | .vorsorge => ja
+def Herkunft.zentral (h : Herkunft) (dna : Bool) (funktionErfuellt : Wertung) : Wertung := match h with
+  | .verdacht | .vermisst | .leicheIdentitaet | .vorsorge => ja
+  | .antrag speichernErlaubt => ofBool speichernErlaubt
+  | .leicheSpuren => ofBool dna
   | .identitaet true => nicht funktionErfuellt
-  | .identitaet false | .spurenAussortieren | .leicheSpuren => nein
+  | .identitaet false | .spurenAussortieren => nein
 
 /-- § 75 Abs 1 Satz 3: Dürfen Daten aus anderen Ermittlungen hinein?
     * @key p75/abs1/satz3 -/
@@ -312,10 +318,10 @@ inductive Beschwerdestand where
   | beendet (rechtskraeftig : Datum)
   deriving DecidableEq, Repr
 
-/-- § 80 Abs 1 Satz 3: Darf die Behörde die Vergleichsdaten an diesem Tag schon vernichten?
+/-- § 80 Abs 1 Satz 3: Darf die Behörde die Vergleichsdaten an diesem Tag schon vernichten? Der letzte Tag des Jahres ist noch gesperrt.
     * @key p80/abs1/satz3 -/
 def darfVernichten (ermittelt : Datum) (b : Beschwerdestand) (tag : Datum) : Wertung :=
-  let jahrUm := le (plusJahre ermittelt 1) tag
+  let jahrUm := lt (plusJahre ermittelt 1) tag
   match b with
   | .keine => ofBool jahrUm
   | .laeuft => nein
@@ -334,42 +340,44 @@ theorem spg_ed_vorsorge :
     Furcht.verbrechen.vorsorge true true = true ∧ Furcht.unfall.vorsorge true true = true ∧ Furcht.unfall.vorsorge false true = false ∧ Furcht.verbrechen.vorsorge true false = false ∧ Furcht.anderes.vorsorge true true = false := by
   decide
 
-/-- Droht eine Verwechslung, müssen alle Stellen es erfahren. Daten eines Doppelgängers nur mit dessen Einwilligung. -/
+/-- Droht bei Daten eines Verdächtigen eine Verwechslung, müssen alle Stellen es erfahren. Daten eines Doppelgängers nur mit dessen Einwilligung. -/
 theorem spg_ed_verwechslung :
-    Herkunft.verdacht.verwechslungMelden ja = ja ∧ Herkunft.antrag.verwechslungMelden ja = offen ∧ Herkunft.antrag.verwechslungMelden nein = nein ∧
+    Herkunft.verdacht.verwechslungMelden false ja = ja ∧ Herkunft.verdacht.verwechslungMelden true ja = offen ∧ (Herkunft.antrag true).verwechslungMelden false ja = offen ∧ (Herkunft.antrag true).verwechslungMelden false nein = nein ∧
     datenDesDoppelgaengers true true = true ∧ datenDesDoppelgaengers true false = false ∧ datenDesDoppelgaengers false true = false := by
   decide
 
-/-- Daten von Verdächtigen, Vermissten, unbekannten Toten und zur Vorsorge dürfen an Behörden gehen. -/
+/-- Fotos und Fingerabdrücke von Verdächtigen, Vermissten, unbekannten Toten und zur Vorsorge dürfen an Behörden gehen. Für DNA lässt § 71 es offen. -/
 theorem spg_ed_an_behoerden :
-    ([Herkunft.verdacht, .vermisst, .leicheIdentitaet, .vorsorge].all fun h => h.anBehoerde ja == ja && h.anBehoerde nein == nein) = true ∧
-    ([Herkunft.spurenAussortieren, .identitaet true, .identitaet false, .leicheSpuren, .antrag].all fun h => h.anBehoerde ja == nein) = true := by
+    ([Herkunft.verdacht, .vermisst, .leicheIdentitaet, .vorsorge].all fun h => h.anBehoerde false ja == ja && h.anBehoerde false nein == nein && h.anBehoerde true ja == offen && h.anBehoerde true nein == nein) = true ∧
+    ([Herkunft.spurenAussortieren, .identitaet true, .identitaet false, .leicheSpuren, .antrag true].all fun h => h.anBehoerde false ja == nein) = true := by
   decide
 
 /-- Befund: In die Medien bei Flucht nur wegen eines Verbrechens oder eines vorsätzlichen Vergehens mit mehr als einem Jahr Höchststrafe. -/
 theorem spg_ed_medien :
-    Herkunft.verdacht.weitergabe (.medien (.flucht true true false 0)) ja = ja ∧ Herkunft.verdacht.weitergabe (.medien (.flucht true false true 13)) ja = ja ∧ Herkunft.verdacht.weitergabe (.medien (.flucht true false true 12)) ja = nein ∧
-    Herkunft.verdacht.weitergabe (.medien (.flucht true false false 24)) ja = nein ∧ Herkunft.verdacht.weitergabe (.medien (.flucht false true true 24)) ja = nein ∧
-    Herkunft.vermisst.weitergabe (.medien (.flucht true true true 24)) ja = nein ∧
-    Herkunft.verdacht.weitergabe (.medien (.weitereAngriffe ja)) ja = ja ∧ (Herkunft.identitaet true).weitergabe (.medien (.weitereAngriffe ja)) ja = nein ∧
-    (Herkunft.identitaet true).weitergabe (.medien (.identitaetKlaeren ja)) ja = ja ∧ Herkunft.leicheIdentitaet.weitergabe (.eigeneVeroeffentlichung (.identitaetKlaeren ja)) ja = ja ∧
-    Herkunft.verdacht.weitergabe (.medien (.identitaetKlaeren ja)) ja = nein ∧ Herkunft.verdacht.weitergabe (.eigeneVeroeffentlichung (.weitereAngriffe ja)) nein = nein := by
+    Herkunft.verdacht.weitergabe false (.medien (.flucht true true false 0)) ja = ja ∧ Herkunft.verdacht.weitergabe false (.medien (.flucht true false true 13)) ja = ja ∧ Herkunft.verdacht.weitergabe false (.medien (.flucht true false true 12)) ja = nein ∧
+    Herkunft.verdacht.weitergabe false (.medien (.flucht true false false 24)) ja = nein ∧ Herkunft.verdacht.weitergabe false (.medien (.flucht false true true 24)) ja = nein ∧
+    Herkunft.vermisst.weitergabe false (.medien (.flucht true true true 24)) ja = nein ∧
+    Herkunft.verdacht.weitergabe false (.medien (.weitereAngriffe ja)) ja = ja ∧ (Herkunft.identitaet true).weitergabe false (.medien (.weitereAngriffe ja)) ja = nein ∧
+    (Herkunft.identitaet true).weitergabe false (.medien (.identitaetKlaeren ja)) ja = ja ∧ Herkunft.leicheIdentitaet.weitergabe false (.eigeneVeroeffentlichung (.identitaetKlaeren ja)) ja = ja ∧
+    Herkunft.verdacht.weitergabe false (.medien (.identitaetKlaeren ja)) ja = nein ∧ Herkunft.verdacht.weitergabe false (.eigeneVeroeffentlichung (.weitereAngriffe ja)) nein = nein := by
   decide
 
-/-- Zeugen dürfen die Daten sehen, Tatzeugen nur die von Verdächtigen und nur, wenn es wohl hilft. -/
+/-- Zeugen dürfen Fotos und Fingerabdrücke sehen, Tatzeugen nur die von Verdächtigen und nur, wenn es wohl hilft. Für DNA ist es offen. -/
 theorem spg_ed_zeugen :
-    Herkunft.verdacht.weitergabe .identitaetszeuge ja = ja ∧ Herkunft.leicheIdentitaet.weitergabe .identitaetszeuge ja = ja ∧ Herkunft.vorsorge.weitergabe .identitaetszeuge ja = nein ∧
-    Herkunft.verdacht.weitergabe (.tatzeuge ja) ja = ja ∧ Herkunft.verdacht.weitergabe (.tatzeuge nein) ja = nein ∧ (Herkunft.identitaet false).weitergabe (.tatzeuge ja) ja = nein := by
+    Herkunft.verdacht.weitergabe false .identitaetszeuge ja = ja ∧ Herkunft.leicheIdentitaet.weitergabe false .identitaetszeuge ja = ja ∧ Herkunft.vorsorge.weitergabe false .identitaetszeuge ja = nein ∧
+    Herkunft.verdacht.weitergabe false (.tatzeuge ja) ja = ja ∧ Herkunft.verdacht.weitergabe false (.tatzeuge nein) ja = nein ∧ (Herkunft.identitaet false).weitergabe false (.tatzeuge ja) ja = nein ∧
+    Herkunft.verdacht.weitergabe true .identitaetszeuge ja = offen ∧ Herkunft.verdacht.weitergabe true (.medien (.weitereAngriffe ja)) ja = offen ∧ Herkunft.verdacht.weitergabe true (.medien (.weitereAngriffe ja)) nein = nein := by
   decide
 
 /-- Für die Forschung nur an inländische Universitäten und Ministerien und nur für Arbeiten ohne Personenbezug. -/
 theorem spg_ed_wissenschaft : fuerForschung true true ja = ja ∧ fuerForschung false true ja = nein ∧ fuerForschung true false ja = nein ∧ fuerForschung true true nein = nein := by
   decide
 
-/-- Befund: Daten Unverdächtiger, die nur Spuren hinterlassen haben könnten, kommen nicht in die zentrale Evidenz. -/
+/-- Befund: Daten Unverdächtiger, die nur Spuren hinterlassen haben könnten, kommen nicht in die zentrale Evidenz. DNA von Leichen darf hinein, Daten auf eigenen Antrag nur mit Einwilligung. -/
 theorem spg_ed_zentral :
-    ([Herkunft.verdacht, .vermisst, .leicheIdentitaet, .antrag, .vorsorge].all fun h => h.zentral nein == ja) = true ∧ ([Herkunft.identitaet false, .spurenAussortieren, .leicheSpuren].all fun h => h.zentral nein == nein) = true ∧
-    (Herkunft.identitaet true).zentral nein = ja ∧ (Herkunft.identitaet true).zentral ja = nein ∧ andereDaten ja ja = ja ∧ andereDaten nein ja = nein ∧ andereDaten ja nein = nein := by
+    ([Herkunft.verdacht, .vermisst, .leicheIdentitaet, .antrag true, .vorsorge].all fun h => h.zentral false nein == ja && h.zentral true nein == ja) = true ∧
+    ([Herkunft.identitaet false, .spurenAussortieren, .antrag false].all fun h => h.zentral false nein == nein && h.zentral true nein == nein) = true ∧ Herkunft.leicheSpuren.zentral false nein = nein ∧ Herkunft.leicheSpuren.zentral true nein = ja ∧
+    (Herkunft.identitaet true).zentral false nein = ja ∧ (Herkunft.identitaet true).zentral false ja = nein ∧ andereDaten ja ja = ja ∧ andereDaten nein ja = nein ∧ andereDaten ja nein = nein := by
   decide
 
 /-- Tatortspuren dürfen gespeichert werden, bis der Verdacht wegfällt oder der Strafakt zu löschen ist. -/
@@ -394,9 +402,9 @@ theorem spg_ed_zustaendig :
 /-- Kopien gibt es nie, Einsicht nur im Löschungsverfahren. Über Spuren nur, wenn man beim Vergleich mitmacht. Die Vergleichsdaten bleiben ein Jahr, bei Beschwerde bis zum Ende des Verfahrens. -/
 theorem spg_ed_auskunft :
     akteneinsicht true = .ohneKopie ∧ akteneinsicht false = .keine ∧ auskunftUeberSpur true true = true ∧ auskunftUeberSpur true false = false ∧ auskunftUeberSpur false false = true ∧
-    darfVernichten ⟨2026, 3, 1⟩ .keine ⟨2027, 2, 28⟩ = nein ∧ darfVernichten ⟨2026, 3, 1⟩ .keine ⟨2027, 3, 1⟩ = ja ∧ darfVernichten ⟨2026, 3, 1⟩ .laeuft ⟨2028, 3, 1⟩ = nein ∧
+    darfVernichten ⟨2026, 3, 1⟩ .keine ⟨2027, 3, 1⟩ = nein ∧ darfVernichten ⟨2026, 3, 1⟩ .keine ⟨2027, 3, 2⟩ = ja ∧ darfVernichten ⟨2026, 3, 1⟩ .laeuft ⟨2028, 3, 1⟩ = nein ∧
     darfVernichten ⟨2026, 3, 1⟩ (.beendet ⟨2027, 6, 1⟩) ⟨2027, 5, 31⟩ = nein ∧ darfVernichten ⟨2026, 3, 1⟩ (.beendet ⟨2027, 6, 1⟩) ⟨2027, 6, 1⟩ = ja ∧
-    darfVernichten ⟨2026, 3, 1⟩ (.beendet ⟨2026, 9, 1⟩) ⟨2026, 10, 1⟩ = offen := by
+    darfVernichten ⟨2026, 3, 1⟩ (.beendet ⟨2026, 9, 1⟩) ⟨2027, 3, 1⟩ = offen ∧ darfVernichten ⟨2026, 3, 1⟩ (.beendet ⟨2026, 9, 1⟩) ⟨2027, 3, 2⟩ = ja := by
   decide +kernel
 
 end AustrianLawLean.SPG.ErkennungsdienstDaten

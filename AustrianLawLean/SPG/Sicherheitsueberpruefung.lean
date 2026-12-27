@@ -17,7 +17,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 55 bis 55c SPG
 
 ## Befunde
 
-* **Einwilligen muss man auch in die Weitergabe des Ergebnisses** (`spg_su_einwilligung`): Erst dann erfährt es der Dienstgeber.
+* **Einwilligen muss man auch in die Weitergabe des Ergebnisses** (`spg_su_einwilligung`): Erst dann erfährt es der Dienstgeber. Das gilt nicht in den zwei Fällen, in denen schon die Überprüfung keine Einwilligung braucht.
 * **Zwei Fälle ohne Einwilligung** (`spg_su_einwilligung`): Menschen im räumlichen Umfeld geschützter Politiker und Staatsgäste, und Leiter ausländischer Botschaften und Konsulate vor ihrer Zulassung.
 * **Mitbewohner werden mitgeprüft** (`spg_su_faelle`): Hat jemand Zugang zu streng geheimer Information, betrifft das auch Volljährige im gemeinsamen Haushalt.
 * **Das Unternehmen zahlt** (`spg_su_kosten`): Verlangt es die Überprüfung, trägt es die Kosten.
@@ -26,6 +26,8 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 55 bis 55c SPG
 
 * **Folgen einer Weigerung:** Das SPG sagt nur, dass ohne Einwilligung nicht überprüft wird. Ob man die Stelle dann bekommt oder behält, regelt es nicht.
 * **Nach drei Jahren:** Das Modell zählt die Frist ab der letzten Überprüfung.
+* **Weitergabe ohne Einwilligung:** § 55b Abs 1 Satz 2 verlangt, dass die Einwilligung „auch“ die Weitergabe umfasst. Das Modell bezieht ihn auf die Fälle, in denen Satz 1 eine Einwilligung verlangt.
+* **Andere Anlässe:** § 55a Abs 2 und 3 sagen, wann überprüft werden muss. Nach Abs 1 Z 1 darf die Polizei auch sonst überprüfen, wenn es gesetzmäßige Amtsausübung oder vertrauliche Information sichert. Fehlt in einem dieser Fälle etwas, zum Beispiel das Ersuchen, antwortet das Modell deshalb `offen`.
 * **Mitbewohner:** Auch für sie verlangt § 55b Abs 1 die eigene Einwilligung; ausgenommen sind nur die zwei genannten Fälle.
 
 ## Zeitlicher Bereich
@@ -101,13 +103,11 @@ inductive Fall where
   | mitbewohner (volljaehrig : Bool)
   /-- Tätigkeit bei der EU oder einer anderen internationalen Organisation mit Zugang zu vertraulicher Information. `oesterreichbezug`: österreichischer Staatsbürger oder Hauptwohnsitz in Österreich. -/
   | internationaleOrganisation (ersuchen oesterreichbezug : Bool)
+  /-- Ein Job, der mit behördlicher Amtsausübung, vertraulicher Information und dem Umfeld geschützter Menschen nichts zu tun hat. -/
   | andererJob
   deriving DecidableEq, Repr
 
-/-- § 55a Abs 1 bis 3: Sieht das Gesetz hier eine Überprüfung vor?
-    * @key p55a/abs1/satz1
-    * @key p55a/abs1/z1
-    * @key p55a/abs1/z2
+/-- § 55a Abs 2 und 3: Muss die Polizei hier überprüfen? `nein` heißt: nicht nach diesen Absätzen.
     * @key p55a/abs2/satz1
     * @key p55a/abs2/z1
     * @key p55a/abs2/z2
@@ -116,14 +116,23 @@ inductive Fall where
     * @key p55a/abs2/z4
     * @key p55a/abs2/z5
     * @key p55a/abs3 -/
-def Fall.vorgesehen : Fall → Wertung
-  | .umfeldGeschuetzter | .ueberwachungsergebnisse => ja
+def Fall.mussErfolgen : Fall → Wertung
+  | .ueberwachungsergebnisse => ja
   | .behoerde e w => und (ofBool e) w
   | .diplomat e => ofBool e
   | .unternehmen b v i => und (ofBool b) (oder v i)
   | .mitbewohner v => ofBool v
   | .internationaleOrganisation e o => ofBool (e && o)
+  | .umfeldGeschuetzter | .andererJob => nein
+
+/-- § 55a Abs 1 bis 3: Lässt das Gesetz hier eine Überprüfung zu? Ist sie nicht vorgeschrieben, kommt es darauf an, ob sie nach Abs 1 Z 1 gesetzmäßige Amtsausübung oder vertrauliche Information sichert; das bleibt `offen`.
+    * @key p55a/abs1/satz1
+    * @key p55a/abs1/z1
+    * @key p55a/abs1/z2 -/
+def Fall.vorgesehen : Fall → Wertung
+  | .umfeldGeschuetzter => ja
   | .andererJob => nein
+  | f => oder f.mussErfolgen offen
 
 /-- § 55b Abs 1: Ist die Einwilligung mit Sicherheitserklärung nötig?
     * @key p55b/abs1/satz1 -/
@@ -134,9 +143,10 @@ def Fall.brauchtEinwilligung : Fall → Bool
 /-- Darf die Polizei überprüfen? `einwilligung`: mit ausgefüllter Sicherheitserklärung. -/
 def Fall.darfPruefen (f : Fall) (einwilligung : Bool) : Wertung := und f.vorgesehen (ofBool (!f.brauchtEinwilligung || einwilligung))
 
-/-- § 55b Abs 1 Satz 2: Darf das Ergebnis an Dienstgeber oder anfragende Behörde gehen?
+/-- § 55b Abs 1 Satz 2: Darf das Ergebnis an Dienstgeber oder anfragende Behörde gehen? In den Fällen, die Satz 1 ausnimmt, auch ohne Einwilligung.
     * @key p55b/abs1/satz2 -/
-def darfErgebnisWeitergeben (geprueft : Wertung) (einwilligungInWeitergabe : Bool) : Wertung := und geprueft (ofBool einwilligungInWeitergabe)
+def Fall.darfErgebnisWeitergeben (f : Fall) (geprueft : Wertung) (einwilligungInWeitergabe : Bool) : Wertung :=
+  und geprueft (ofBool (!f.brauchtEinwilligung || einwilligungInWeitergabe))
 
 /-- § 55b Abs 1 Satz 4: Muss die Sicherheitserklärung auch die Volljährigen im Haushalt erfassen?
     * @key p55b/abs1/satz4 -/
@@ -160,7 +170,7 @@ inductive Wiederholung where
   | verpflichtend
   deriving DecidableEq, Repr
 
-/-- § 55a Abs 4: Was gilt an diesem Tag für eine neue Überprüfung? `voraussetzungen`: Die Voraussetzungen bestehen weiter. `zweifel`: Anhaltspunkte, dass jemand nicht mehr vertrauenswürdig ist.
+/-- § 55a Abs 4: Was gilt an diesem Tag für eine neue Überprüfung? `voraussetzungen`: Die Voraussetzungen bestehen weiter; dazu gehört die Einwilligung, wo § 55b Abs 1 sie verlangt. `zweifel`: Anhaltspunkte, dass jemand nicht mehr vertrauenswürdig ist.
     * @key p55a/abs4/satz1
     * @key p55a/abs4/satz2
     * @key p55a/abs4/satz3
@@ -196,20 +206,23 @@ theorem spg_su_stufen :
     [Stufe.keine, .vertraulich, .geheim, .strengGeheim].map Stufe.rang = [0, 1, 2, 3] := by
   decide
 
-/-- Befund: Wer überprüft werden kann. Ein gewöhnlicher Job gehört nicht dazu. -/
+/-- Befund: Wer überprüft werden muss und wer überprüft werden kann. Ein gewöhnlicher Job gehört nicht dazu. -/
 theorem spg_su_faelle :
-    Fall.umfeldGeschuetzter.vorgesehen = ja ∧ Fall.ueberwachungsergebnisse.vorgesehen = ja ∧ (Fall.behoerde true ja).vorgesehen = ja ∧ (Fall.behoerde false ja).vorgesehen = nein ∧ (Fall.behoerde true nein).vorgesehen = nein ∧
-    (Fall.diplomat true).vorgesehen = ja ∧ (Fall.diplomat false).vorgesehen = nein ∧ (Fall.unternehmen true ja nein).vorgesehen = ja ∧ (Fall.unternehmen true nein ja).vorgesehen = ja ∧ (Fall.unternehmen true nein nein).vorgesehen = nein ∧
-    (Fall.unternehmen false ja ja).vorgesehen = nein ∧ (Fall.mitbewohner true).vorgesehen = ja ∧ (Fall.mitbewohner false).vorgesehen = nein ∧ (Fall.internationaleOrganisation true true).vorgesehen = ja ∧
-    (Fall.internationaleOrganisation true false).vorgesehen = nein ∧ (Fall.internationaleOrganisation false true).vorgesehen = nein ∧ Fall.andererJob.vorgesehen = nein ∧
+    Fall.ueberwachungsergebnisse.mussErfolgen = ja ∧ (Fall.behoerde true ja).mussErfolgen = ja ∧ (Fall.behoerde false ja).mussErfolgen = nein ∧ (Fall.behoerde true nein).mussErfolgen = nein ∧
+    (Fall.diplomat true).mussErfolgen = ja ∧ (Fall.diplomat false).mussErfolgen = nein ∧ (Fall.unternehmen true ja nein).mussErfolgen = ja ∧ (Fall.unternehmen true nein ja).mussErfolgen = ja ∧ (Fall.unternehmen true nein nein).mussErfolgen = nein ∧
+    (Fall.unternehmen false ja ja).mussErfolgen = nein ∧ (Fall.mitbewohner true).mussErfolgen = ja ∧ (Fall.mitbewohner false).mussErfolgen = nein ∧ (Fall.internationaleOrganisation true true).mussErfolgen = ja ∧
+    (Fall.internationaleOrganisation true false).mussErfolgen = nein ∧ (Fall.internationaleOrganisation false true).mussErfolgen = nein ∧ Fall.andererJob.mussErfolgen = nein ∧ Fall.umfeldGeschuetzter.mussErfolgen = nein ∧
+    Fall.umfeldGeschuetzter.vorgesehen = ja ∧ (Fall.behoerde true ja).vorgesehen = ja ∧ (Fall.behoerde false ja).vorgesehen = offen ∧ (Fall.unternehmen false ja ja).vorgesehen = offen ∧ Fall.andererJob.vorgesehen = nein ∧
     haushaltMitpruefen .strengGeheim = true ∧ haushaltMitpruefen .geheim = false := by
   decide
 
-/-- Befund: Ohne Einwilligung keine Überprüfung, außer in zwei Fällen; auch die Weitergabe braucht eine Einwilligung. -/
+/-- Befund: Ohne Einwilligung keine Überprüfung und keine Weitergabe des Ergebnisses, außer in zwei Fällen. -/
 theorem spg_su_einwilligung :
     (Fall.unternehmen true ja nein).darfPruefen false = nein ∧ (Fall.unternehmen true ja nein).darfPruefen true = ja ∧ (Fall.behoerde true ja).darfPruefen false = nein ∧ (Fall.mitbewohner true).darfPruefen false = nein ∧
     Fall.umfeldGeschuetzter.darfPruefen false = ja ∧ (Fall.diplomat true).darfPruefen false = ja ∧ Fall.andererJob.darfPruefen true = nein ∧ Fall.ueberwachungsergebnisse.darfPruefen false = nein ∧
-    (Fall.internationaleOrganisation true true).darfPruefen false = nein ∧ darfErgebnisWeitergeben ja false = nein ∧ darfErgebnisWeitergeben ja true = ja ∧ darfErgebnisWeitergeben nein true = nein := by
+    (Fall.internationaleOrganisation true true).darfPruefen false = nein ∧ 
+    (Fall.behoerde true ja).darfErgebnisWeitergeben ja false = nein ∧ (Fall.behoerde true ja).darfErgebnisWeitergeben ja true = ja ∧ (Fall.behoerde true ja).darfErgebnisWeitergeben nein true = nein ∧
+    Fall.umfeldGeschuetzter.darfErgebnisWeitergeben ja false = ja ∧ (Fall.diplomat true).darfErgebnisWeitergeben ja false = ja := by
   decide
 
 /-- Bei geheimer Information darf die Polizei weiter ermitteln, aber nur die Angaben der Erklärung prüfen. -/

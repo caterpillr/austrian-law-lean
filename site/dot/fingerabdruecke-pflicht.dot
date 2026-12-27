@@ -1,0 +1,26 @@
+digraph "Fingerabdrücke, Fotos, DNA: Muss ich?\nUnsicher bei einer Frage? Fragen Sie die Polizei nach dem Grund." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Fingerabdrücke, Fotos, DNA: Muss ich?\nUnsicher bei einer Frage? Fragen Sie die Polizei nach dem Grund."; labelloc=t; fontname="Helvetica";
+  "verdacht" [label="Werden Sie einer vorsätzlichen Straftat\nverdächtigt? (Nein bei Unachtsamkeit\noder bei einem bloßen Strafzettel.)", URL="docs/AustrianLawLean/SPG/Erkennungsdienst.html#AustrianLawLean.SPG.Erkennungsdienst.darfBehandeln", tooltip="Werden Sie einer vorsätzlichen Straftat verdächtigt? (Nein bei Unachtsamkeit oder bei einem bloßen Strafzettel.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40239009/NOR40239009.html", fillcolor="#dbe9f7"];
+  "dna" [label="Geht es um DNA,\netwa einen Abstrich im Mund?", URL="docs/AustrianLawLean/SPG/Erkennungsdienst.html#AustrianLawLean.SPG.Erkennungsdienst.darfBehandeln", tooltip="Geht es um DNA, etwa einen Abstrich im Mund?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40202139/NOR40202139.html", fillcolor="#f2f2f2"];
+  "schwer" [label="Beträgt die Höchststrafe für diese Tat\nmindestens ein Jahr Haft, oder geht\nes um ein Sexualdelikt?", URL="docs/AustrianLawLean/SPG/Erkennungsdienst.html#AustrianLawLean.SPG.Erkennungsdienst.darfBehandeln", tooltip="Beträgt die Höchststrafe für diese Tat mindestens ein Jahr Haft, oder geht es um ein Sexualdelikt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40202139/NOR40202139.html", fillcolor="#f2f2f2"];
+  "begruendet" [label="Begründet die Behörde für Ihren Fall,\nwarum die Abnahme unbedingt nötig ist?\n(Was sie zeigen muss,\nsteht unter dem Bild.)", URL="docs/AustrianLawLean/SPG/Erkennungsdienst.html#AustrianLawLean.SPG.Erkennungsdienst.darfBehandeln", tooltip="Begründet die Behörde für Ihren Fall, warum die Abnahme unbedingt nötig ist? (Was sie zeigen muss, steht unter dem Bild.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40239009/NOR40239009.html", fillcolor="#f2f2f2"];
+  "bescheid" [label="Haben Sie einen Bescheid bekommen? Oder\nhält man Sie deswegen fest, oder sind Sie zur\nVernehmung schon in der Dienststelle?", URL="docs/AustrianLawLean/SPG/Erkennungsdienst.html#AustrianLawLean.SPG.Erkennungsdienst.darfBehandeln", tooltip="Haben Sie einen Bescheid bekommen? Oder hält man Sie deswegen fest, oder sind Sie zur Vernehmung schon in der Dienststelle?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40185367/NOR40185367.html", fillcolor="#f2f2f2"];
+  "b-ohneverdacht" [label="Meist nein.\nAusnahmen stehen\nunter dem Bild.", URL="docs/AustrianLawLean/SPG/Erkennungsdienst.html#AustrianLawLean.SPG.Erkennungsdienst.darfBehandeln", tooltip="Meist nein. Ausnahmen stehen unter dem Bild.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40239009/NOR40239009.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-keinedna" [label="Nein, keine DNA zur Vorbeugung.\nFingerabdrücke und Fotos\nsind extra zu prüfen.", URL="docs/AustrianLawLean/SPG/Erkennungsdienst.html#AustrianLawLean.SPG.Erkennungsdienst.darfBehandeln", tooltip="Nein, keine DNA zur Vorbeugung. Fingerabdrücke und Fotos sind extra zu prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40202139/NOR40202139.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-keinepflicht" [label="Nein, zur Vorbeugung\nnicht.", URL="docs/AustrianLawLean/SPG/Erkennungsdienst.html#AustrianLawLean.SPG.Erkennungsdienst.darfBehandeln", tooltip="Nein, zur Vorbeugung nicht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40239009/NOR40239009.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-aufforderung" [label="Noch nicht. Folgen Sie der\nAufforderung nicht, kommt meist\nein Bescheid. Die Polizei muss\nIhnen den Grund nennen.", URL="docs/AustrianLawLean/SPG/Erkennungsdienst.html#AustrianLawLean.SPG.Erkennungsdienst.darfBehandeln", tooltip="Noch nicht. Folgen Sie der Aufforderung nicht, kommt meist ein Bescheid. Die Polizei muss Ihnen den Grund nennen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40185367/NOR40185367.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-pflicht" [label="Ja, Sie müssen mitmachen.\nGegen einen Bescheid: Beschwerde\nbinnen vier Wochen.", URL="docs/AustrianLawLean/SPG/Erkennungsdienst.html#AustrianLawLean.SPG.Erkennungsdienst.darfBehandeln", tooltip="Ja, Sie müssen mitmachen. Gegen einen Bescheid: Beschwerde binnen vier Wochen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40185367/NOR40185367.html", fillcolor="#d0d0d0", peripheries=2];
+  "verdacht" -> "dna" [label="ja"];
+  "verdacht" -> "b-ohneverdacht" [label="nein"];
+  "dna" -> "schwer" [label="ja"];
+  "dna" -> "begruendet" [label="nein"];
+  "schwer" -> "begruendet" [label="ja"];
+  "schwer" -> "b-keinedna" [label="nein"];
+  "begruendet" -> "bescheid" [label="ja"];
+  "begruendet" -> "b-keinepflicht" [label="nein"];
+  "bescheid" -> "b-pflicht" [label="ja"];
+  "bescheid" -> "b-aufforderung" [label="nein"];
+}

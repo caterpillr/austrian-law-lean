@@ -47,7 +47,7 @@ open Grundlagen.Wertung (Wertung)
 open Grundlagen.Wertung.Wertung
 open Grundlagen.WertungSchnittstelle
 
-/-- Wo und warum die Polizei filmt. Gefährliche Angriffe meint jeweils solche gegen Leben, Gesundheit oder Eigentum von Menschen. -/
+/-- Wo und warum die Polizei filmt. Bei Zusammenkünften und an öffentlichen Orten (Abs 5 und 6) geht es um gefährliche Angriffe gegen Leben, Gesundheit oder Eigentum von Menschen, beim geschützten Objekt (Abs 7a) um Angriffe gegen dieses. -/
 inductive Anlass where
   /-- § 54 Abs 5: Zusammenkunft zahlreicher Menschen. `angriffeZuBefuerchten`: dabei oder im Zusammenhang damit. -/
   | zusammenkunft (angriffeZuBefuerchten : Wertung)
@@ -59,7 +59,7 @@ inductive Anlass where
   | geschuetztesObjekt (erforderlich begrenzt : Wertung)
   deriving DecidableEq, Repr
 
-/-- § 54 Abs 5, 6, 7 und 7a: Darf die Polizei mit Aufzeichnung filmen? `angekuendigt`: so, dass es ein möglichst weiter Kreis erfährt.
+/-- § 54 Abs 5, 6, 7 und 7a: Darf die Polizei mit Aufzeichnung filmen? `angekuendigt`: so, dass es ein möglichst weiter Kreis erfährt. `verhaeltnismaessig`: Der Eingriff in die Privatsphäre steht im richtigen Verhältnis zum Anlass (Abs 4a Satz 2, § 29).
     * @key p54/abs5/satz1
     * @key p54/abs6/satz1
     * @key p54/abs6/satz2
@@ -67,36 +67,39 @@ inductive Anlass where
     * @key p54/abs7/satz2
     * @key p54/abs7a/satz1
     * @key p54/abs7a/satz2 -/
-def Anlass.darfFilmen (angekuendigt : Wertung) : Anlass → Wertung
-  | .zusammenkunft w | .oeffentlicherOrt w => und w angekuendigt
-  | .staatsgaeste g z => und (und g z) angekuendigt
-  | .geschuetztesObjekt e b => und (und e b) angekuendigt
+def Anlass.darfFilmen (angekuendigt verhaeltnismaessig : Wertung) (a : Anlass) : Wertung :=
+  let anlass := match a with
+    | .zusammenkunft w | .oeffentlicherOrt w => w
+    | .staatsgaeste g z => und g z
+    | .geschuetztesObjekt e b => und e b
+  und anlass (und angekuendigt verhaeltnismaessig)
 
 /-- Wofür die Bilder später noch verwendet werden. -/
 inductive Zweck where
-  /-- Abwehr gefährlicher Angriffe. -/
-  | angriffAbwehren
-  /-- Aufklärung oder Verfolgung gefährlicher Angriffe. -/
-  | angriffAufklaeren
+  /-- Abwehr gefährlicher Angriffe. `dort`: Sie ereignen sich an diesem öffentlichen Ort, bei Zusammenkünften während oder im Zusammenhang damit. -/
+  | angriffAbwehren (dort : Bool)
+  /-- Aufklärung oder Verfolgung gefährlicher Angriffe. `dort` wie oben. -/
+  | angriffAufklaeren (dort : Bool)
   | kriminelleVerbindungAbwehren
   | fahndung
-  /-- Verwaltungsübertretungen, die § 54 Abs 5 nennt: Sicherheitsverwaltung, Verbreiten nationalsozialistischen Gedankenguts, verbotene Abzeichen und Symbole. -/
-  | verwaltungsuebertretung
+  /-- Verwaltungsübertretungen, die § 54 Abs 5 nennt: Sicherheitsverwaltung, Verbreiten nationalsozialistischen Gedankenguts, verbotene Abzeichen und Symbole. `dort`: während der Zusammenkunft oder im Zusammenhang damit. -/
+  | verwaltungsuebertretung (dort : Bool)
   deriving DecidableEq, Repr
 
-/-- § 54 Abs 5 bis 7a, jeweils vorletzter oder letzter Satz: Nennt das Gesetz diesen weiteren Zweck?
+/-- § 54 Abs 5 bis 7a, jeweils vorletzter oder letzter Satz: Nennt das Gesetz diesen weiteren Zweck? Nur bei Staatsgästen (Abs 7) kommt es nicht darauf an, wo sich der Angriff ereignet.
     * @key p54/abs5/satz2
     * @key p54/abs6/satz3
     * @key p54/abs7/satz3
     * @key p54/abs7a/satz3 -/
 def Anlass.weitererZweck : Anlass → Zweck → Bool
-  | _, .angriffAbwehren | _, .angriffAufklaeren => true
+  | .staatsgaeste .., .angriffAbwehren _ | .staatsgaeste .., .angriffAufklaeren _ => true
+  | _, .angriffAbwehren dort | _, .angriffAufklaeren dort => dort
   | .staatsgaeste .., .kriminelleVerbindungAbwehren => true
   | _, .kriminelleVerbindungAbwehren => false
   | .zusammenkunft _, .fahndung => false
   | _, .fahndung => true
-  | .zusammenkunft _, .verwaltungsuebertretung => true
-  | _, .verwaltungsuebertretung => false
+  | .zusammenkunft _, .verwaltungsuebertretung dort => dort
+  | _, .verwaltungsuebertretung _ => false
 
 /-- § 54 Abs 6, 7 und 7a: So viele Stunden dürfen Bilder höchstens bleiben, die niemand zur Verfolgung braucht. `none`: Das Gesetz nennt keine Frist in Stunden. -/
 def Anlass.hoechstensStunden : Anlass → Option Nat
@@ -138,28 +141,30 @@ def Betreiber.mussHerausgeben (oeffentlicherOrt einzelfall : Bool) : Betreiber �
 def Betreiber.darfNochLoeschen (b : Betreiber) (oeffentlicherOrt einzelfall kenntVerlangen : Bool) : Option Bool :=
   if b.mussHerausgeben oeffentlicherOrt einzelfall && kenntVerlangen then some false else none
 
-/-- § 53 Abs 5 Satz 1, 2 und 5: Darf die Polizei fremde Aufnahmen verarbeiten? `rechtmaessigAufgenommen`: Der Betreiber hat sie rechtmäßig aufgenommen. `uebergeben`: freiwillig übermittelt oder nach Satz 3 herausgegeben. `nichtoeffentlich`: Sie zeigen nichtöffentliches Verhalten.
+/-- § 53 Abs 5 Satz 1, 2 und 5: Darf die Polizei fremde Aufnahmen verarbeiten? `einzelfall`: Es geht um einen bestimmten Fall. `rechtmaessigAufgenommen`: Der Betreiber hat sie rechtmäßig aufgenommen. `uebergeben`: freiwillig übermittelt oder nach Satz 3 herausgegeben. `bild`: Es sind Bilder, nicht nur Ton. `nichtoeffentlich`: Sie betreffen nichtöffentliches Verhalten; das verbietet Satz 2 nur für Bilder.
     * @key p53/abs5/satz1
     * @key p53/abs5/satz2
     * @key p53/abs5/satz5 -/
-def darfFremdeVerarbeiten (zweckNachAbs1 rechtmaessigAufgenommen : Wertung) (uebergeben : Bool) (nichtoeffentlich verhaeltnismaessig : Wertung) : Wertung :=
-  und (und zweckNachAbs1 rechtmaessigAufgenommen) (und (ofBool uebergeben) (und (nicht nichtoeffentlich) verhaeltnismaessig))
+def darfFremdeVerarbeiten (zweckNachAbs1 rechtmaessigAufgenommen : Wertung) (einzelfall uebergeben bild : Bool) (nichtoeffentlich verhaeltnismaessig : Wertung) : Wertung :=
+  und (und zweckNachAbs1 rechtmaessigAufgenommen) (und (ofBool (einzelfall && uebergeben)) (und (nicht (und (ofBool bild) nichtoeffentlich)) verhaeltnismaessig))
 
-/-- Ohne Anlass oder ohne Ankündigung darf die Polizei nicht aufzeichnen. -/
+/-- Ohne Anlass, ohne Ankündigung oder unverhältnismäßig darf die Polizei nicht aufzeichnen. -/
 theorem spg_video_erlaubt :
-    (Anlass.zusammenkunft ja).darfFilmen ja = ja ∧ (Anlass.zusammenkunft nein).darfFilmen ja = nein ∧ (Anlass.zusammenkunft ja).darfFilmen nein = nein ∧
-    (Anlass.oeffentlicherOrt ja).darfFilmen ja = ja ∧ (Anlass.oeffentlicherOrt nein).darfFilmen ja = nein ∧ (Anlass.oeffentlicherOrt ja).darfFilmen nein = nein ∧
-    (Anlass.staatsgaeste ja ja).darfFilmen ja = ja ∧ (Anlass.staatsgaeste nein ja).darfFilmen ja = nein ∧ (Anlass.staatsgaeste ja nein).darfFilmen ja = nein ∧ (Anlass.staatsgaeste ja ja).darfFilmen nein = nein ∧
-    (Anlass.geschuetztesObjekt ja ja).darfFilmen ja = ja ∧ (Anlass.geschuetztesObjekt nein ja).darfFilmen ja = nein ∧ (Anlass.geschuetztesObjekt ja nein).darfFilmen ja = nein ∧
-    (Anlass.geschuetztesObjekt ja ja).darfFilmen nein = nein ∧ (Anlass.oeffentlicherOrt offen).darfFilmen ja = offen := by
+    (Anlass.zusammenkunft ja).darfFilmen ja ja = ja ∧ (Anlass.zusammenkunft nein).darfFilmen ja ja = nein ∧ (Anlass.zusammenkunft ja).darfFilmen nein ja = nein ∧
+    (Anlass.oeffentlicherOrt ja).darfFilmen ja ja = ja ∧ (Anlass.oeffentlicherOrt nein).darfFilmen ja ja = nein ∧ (Anlass.oeffentlicherOrt ja).darfFilmen nein ja = nein ∧
+    (Anlass.staatsgaeste ja ja).darfFilmen ja ja = ja ∧ (Anlass.staatsgaeste nein ja).darfFilmen ja ja = nein ∧ (Anlass.staatsgaeste ja nein).darfFilmen ja ja = nein ∧ (Anlass.staatsgaeste ja ja).darfFilmen nein ja = nein ∧
+    (Anlass.geschuetztesObjekt ja ja).darfFilmen ja ja = ja ∧ (Anlass.geschuetztesObjekt nein ja).darfFilmen ja ja = nein ∧ (Anlass.geschuetztesObjekt ja nein).darfFilmen ja ja = nein ∧
+    (Anlass.geschuetztesObjekt ja ja).darfFilmen nein ja = nein ∧ (Anlass.oeffentlicherOrt offen).darfFilmen ja ja = offen ∧ (Anlass.oeffentlicherOrt ja).darfFilmen ja nein = nein ∧ (Anlass.oeffentlicherOrt ja).darfFilmen ja offen = offen := by
   decide
 
 /-- Befund: Bilder von Zusammenkünften dürfen auch bestimmten Verwaltungsstrafen dienen, dafür nennt das Gesetz dort keine Fahndung. -/
 theorem spg_video_zwecke :
-    (Anlass.zusammenkunft ja).weitererZweck .verwaltungsuebertretung = true ∧ (Anlass.zusammenkunft ja).weitererZweck .fahndung = false ∧ (Anlass.zusammenkunft ja).weitererZweck .angriffAufklaeren = true ∧
-    (Anlass.zusammenkunft ja).weitererZweck .angriffAbwehren = true ∧ (Anlass.zusammenkunft ja).weitererZweck .kriminelleVerbindungAbwehren = false ∧
-    (Anlass.oeffentlicherOrt ja).weitererZweck .verwaltungsuebertretung = false ∧ (Anlass.oeffentlicherOrt ja).weitererZweck .fahndung = true ∧ (Anlass.oeffentlicherOrt ja).weitererZweck .kriminelleVerbindungAbwehren = false ∧
-    (Anlass.staatsgaeste ja ja).weitererZweck .kriminelleVerbindungAbwehren = true ∧ (Anlass.staatsgaeste ja ja).weitererZweck .fahndung = true ∧ (Anlass.geschuetztesObjekt ja ja).weitererZweck .fahndung = true := by
+    (Anlass.zusammenkunft ja).weitererZweck (.verwaltungsuebertretung true) = true ∧ (Anlass.zusammenkunft ja).weitererZweck .fahndung = false ∧ (Anlass.zusammenkunft ja).weitererZweck (.angriffAufklaeren true) = true ∧
+    (Anlass.zusammenkunft ja).weitererZweck (.angriffAbwehren true) = true ∧ (Anlass.zusammenkunft ja).weitererZweck .kriminelleVerbindungAbwehren = false ∧
+    (Anlass.oeffentlicherOrt ja).weitererZweck (.verwaltungsuebertretung true) = false ∧ (Anlass.oeffentlicherOrt ja).weitererZweck .fahndung = true ∧ (Anlass.oeffentlicherOrt ja).weitererZweck .kriminelleVerbindungAbwehren = false ∧
+    (Anlass.staatsgaeste ja ja).weitererZweck .kriminelleVerbindungAbwehren = true ∧ (Anlass.staatsgaeste ja ja).weitererZweck .fahndung = true ∧ (Anlass.geschuetztesObjekt ja ja).weitererZweck .fahndung = true ∧
+    (Anlass.oeffentlicherOrt ja).weitererZweck (.angriffAufklaeren true) = true ∧ (Anlass.oeffentlicherOrt ja).weitererZweck (.angriffAufklaeren false) = false ∧ (Anlass.oeffentlicherOrt ja).weitererZweck (.angriffAbwehren false) = false ∧
+    (Anlass.staatsgaeste ja ja).weitererZweck (.angriffAufklaeren false) = true ∧ (Anlass.staatsgaeste ja ja).weitererZweck (.angriffAbwehren false) = true ∧ (Anlass.zusammenkunft ja).weitererZweck (.verwaltungsuebertretung false) = false := by
   decide
 
 /-- Befund: 48 Stunden an öffentlichen Orten; bei Zusammenkünften nennt § 54 keine Frist, dort zählt nur, ob die Bilder noch benötigt werden. -/
@@ -179,8 +184,9 @@ theorem spg_video_fremde :
     Betreiber.oeffentlich.mussHerausgeben true true = true ∧ Betreiber.privatMitVersorgungsauftrag.mussHerausgeben true true = true ∧ Betreiber.privat.mussHerausgeben true true = false ∧
     Betreiber.oeffentlich.mussHerausgeben false true = false ∧ Betreiber.oeffentlich.mussHerausgeben true false = false ∧
     Betreiber.oeffentlich.darfNochLoeschen true true true = some false ∧ Betreiber.oeffentlich.darfNochLoeschen true true false = none ∧ Betreiber.privat.darfNochLoeschen true true true = none ∧
-    darfFremdeVerarbeiten ja ja true nein ja = ja ∧ darfFremdeVerarbeiten ja ja true ja ja = nein ∧ darfFremdeVerarbeiten ja nein true nein ja = nein ∧
-    darfFremdeVerarbeiten ja ja false nein ja = nein ∧ darfFremdeVerarbeiten nein ja true nein ja = nein ∧ darfFremdeVerarbeiten ja ja true nein nein = nein := by
+    darfFremdeVerarbeiten ja ja true true true nein ja = ja ∧ darfFremdeVerarbeiten ja ja true true true ja ja = nein ∧ darfFremdeVerarbeiten ja ja true true false ja ja = ja ∧
+    darfFremdeVerarbeiten ja nein true true true nein ja = nein ∧ darfFremdeVerarbeiten ja ja true false true nein ja = nein ∧ darfFremdeVerarbeiten ja ja false true true nein ja = nein ∧
+    darfFremdeVerarbeiten nein ja true true true nein ja = nein ∧ darfFremdeVerarbeiten ja ja true true true nein nein = nein := by
   decide
 
 end AustrianLawLean.SPG.Videoueberwachung
