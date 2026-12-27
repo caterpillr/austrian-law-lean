@@ -35,6 +35,10 @@ Einkommens bei den Leistungen der §§ 12 bis 20). Er betrifft die Bemessung lau
 
 ## Nicht modelliert
 
+* Ob die Person anspruchsberechtigt ist (§§ 4 und 5, `NOeSHAG.Berechtigung`): vorausgesetzt.
+* @nicht-modelliert 20001239/p18/abs1: Umfang der Leistungen durch Verweis auf die Ausgleichszulagenbezieher.
+* @nicht-modelliert 20001239/p19/abs3: Gewährung im Rahmen des Privatrechts; keiner der Ausgänge ist ein Anspruch.
+* @nicht-modelliert 20001239/p20/abs3: Übernahme im Rahmen des Privatrechts, ohne eigene Rechnung.
 * Welche Sachleistungen und Vergünstigungen Ausgleichszulagenbezieher bekommen (§ 18 Abs 1) und die Höhe der Beiträge (Abs 2,
   Verweis auf das ASVG); § 9 ASVG selbst (wer einbezogen ist): Eingaben.
 * Das Ermessen, ob eine Zusatzleistung oder eine Überführung gewährt wird.
@@ -196,7 +200,8 @@ theorem zusatzleistung_beispiele :
 /-! ## § 20: Bestattungskosten -/
 
 /-- § 20 Abs 1: Der Anteil des Landes an den erforderlichen Kosten einer einfachen Bestattung (Cent): was weder aus dem
-    Vermögen der verstorbenen Person bestritten werden kann noch Dritte zu tragen verpflichtet sind. `none` vor 2020
+    Vermögen der verstorbenen Person bestritten werden kann noch Dritte zu tragen verpflichtet sind. `dritte` ist der Betrag,
+    den Dritte **zusätzlich** zum Vermögen zu tragen haben (was Erben aus dem Nachlass zahlen, steht nur in `vermoegen`). `none` vor 2020
     (maßgeblich ist der Todestag).
     @key 20001239/p20/abs1 -/
 def bestattungAnteilLand (todestag : Datum) (kosten vermoegen dritte : Nat) : Option Nat :=

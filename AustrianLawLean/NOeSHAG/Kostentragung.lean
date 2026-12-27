@@ -18,8 +18,8 @@ Zitate (wörtlich, Auszüge):
 
 ## Geltungsbeginn
 
-Beide Paragraphen gelten seit dem 1. Jänner 2020 (§ 51 Abs 1); für frühere Aufwände geben die Funktionen `none` (§ 50 Abs 4: für
-Kostenersatz aus der Zeit davor gilt das NÖ Mindestsicherungsgesetz). Vom 22. März bis 30. April 2020 waren Fristen unterbrochen;
+Beide Paragraphen gelten seit dem 1. Jänner 2020 (§ 51 Abs 1); die Funktionen mit einem Datum geben für frühere Tage `none`,
+`abrechnen` hat keines. Vom 22. März bis 30. April 2020 waren Fristen unterbrochen;
 eine Antragsfrist, die diese Zeit berührt, rechnet das Modul nicht.
 
 ## Rechtsprechung
@@ -33,6 +33,8 @@ Abgefragt am 27. Dezember 2026: `ris.py judikatur "SHG AusführungsG NÖ 2020 §
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20001239/p43/abs1: Grundsatz, dass das Land die Kosten zunächst trägt; ohne eigene Rechnung.
+* @nicht-modelliert 20001239/p43/abs2: Begriff der Kosten; `kosten` ist Eingabe.
 * Die Aufteilung des Beitrags auf die Gemeinden nach der Finanzkraft (§ 44 Abs 4): ob anteilig, sagt der Text nicht; die
   Ermittlung der Finanzkraft.
 * Die Kostenbeitragspflicht für Menschen mit besonderen Bedürfnissen geht als Tatsache ein (§ 26 NÖ SHG ist ein anderes Gesetz).
@@ -61,7 +63,8 @@ structure Fall where
 
 /-- § 44 Abs 1: Beitrag der Hauptwohnsitzgemeinde zum Aufwand (Cent): die Hälfte, außer bei den ausgenommenen Personen und wo
     nur der stationäre Aufenthalt die Gemeinde verbindet (*Lesart* des zweiten Satzes: er schließt die Pflicht dieser Gemeinde
-    aus). `none` vor 2020.
+    aus; die Gegenlesart, nach der er nur die Gemeinde des Heims entlastet und eine frühere Wohnsitzgemeinde weiter zahlt, ist
+    durch `nurStationaer` nicht erfasst). `none` vor 2020.
     @key 20001239/p44/abs1 -/
 def beitragHauptwohnsitzgemeinde (stichtag : Datum) (f : Fall) (aufwandCent : Nat) : Option Rat :=
   if !gilt stichtag then none
@@ -80,7 +83,8 @@ theorem beitrag_beispiele :
       beitragHauptwohnsitzgemeinde ⟨2019, 1, 1⟩ ⟨false, false, false⟩ 100000 = none := by decide +kernel
 
 /-- § 44 Abs 3 und 4: Der jährliche Beitrag der Gemeinden an das Land neben den Beiträgen nach Abs 1: die Hälfte der nicht durch
-    Beiträge, Ersatz und Zuschüsse gedeckten Kosten, abzüglich der Beiträge nach Abs 1. Übersteigen diese die Hälfte, sagt
+    Kostenbeitrags- und Ersatzleistungen und Zuschüsse gedeckten Kosten (`deckung`, ohne die Gemeindebeiträge nach Abs 1),
+    abzüglich der Beiträge nach Abs 1 (`beitraegeAbs1`). Übersteigen diese die Hälfte, sagt
     das Gesetz nichts (`none`), ebenso vor 2020.
     @key 20001239/p44/abs3
     @key 20001239/p44/abs4 -/
