@@ -3,7 +3,7 @@ import AustrianLawLean.AngG.Arbeitsvertrag
 /-!
 # Ruhepausen und Ruhezeiten (§§ 11, 12 AZG)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026, Arbeitszeitgesetz (AZG) § 11 (`NOR40196082`), § 12
+Fassung: RIS, geltende Fassung am 4. Dezember 2026, Arbeitszeitgesetz (AZG, Gesetzesnummer `10008238`) § 11 (`NOR40196082`), § 12
 (`NOR40206203`), CC BY 4.0.
 
 Zitate:
@@ -108,14 +108,21 @@ structure Pausenregelung where
   deriving DecidableEq, Repr
 
 /-- § 11 Abs 1 Satz 1: Eine Ruhepause ist nötig, wenn die Tagesarbeitszeit (ohne Pausen) mehr als sechs
-    Stunden, also mehr als 360 Minuten beträgt. -/
+    Stunden, also mehr als 360 Minuten beträgt.
+    @key p11/abs1/satz1 -/
 def pauseErforderlich (tagesarbeitszeitMinuten : Nat) : Bool := decide (360 < tagesarbeitszeitMinuten)
 
 /-- § 11 Abs 1 und 5: Genügen die gewährten Pausen (jeweils in Minuten) bei einer Tagesarbeitszeit von
     `tagesarbeitszeitMinuten` Minuten? Zulässig sind (1) eine Pause von mindestens 30 Minuten, (2) bei
     `teilungImInteresse` zweimal mindestens 15 oder dreimal mindestens 10 Minuten, (3) bei `andereTeilung`
     mindestens 30 Minuten insgesamt mit einem Teil von mindestens 10 Minuten und (4) bei `verkuerzung` mindestens
-    15 Minuten insgesamt, bei mehreren Teilen mit einem Teil von mindestens 15 Minuten. -/
+    15 Minuten insgesamt, bei mehreren Teilen mit einem Teil von mindestens 15 Minuten.
+    @key p11/abs1/satz3
+    @key p11/abs1/satz4
+    @key p11/abs5/satz1
+    @key p11/abs5/satz2
+    @key p11/abs1/satz2
+    @key p11/abs2 -/
 def pausenOk (tagesarbeitszeitMinuten : Nat) (r : Pausenregelung) (pausen : List Nat) : Bool :=
   !pauseErforderlich tagesarbeitszeitMinuten ||
   (decide (pausen.length = 1) && decide (30 ≤ summe pausen)) ||
@@ -144,7 +151,10 @@ def Ruhezeit.rang : Ruhezeit → Nat
 
 /-- § 12 Abs 1 und 2: Beurteilung der täglichen Ruhezeit in Stunden. `kvVerkuerzung`: Der Kollektivvertrag
     lässt eine Verkürzung auf mindestens acht Stunden zu; `kvWeitereMassnahmen`: Er sieht für eine
-    Verkürzung auf weniger als zehn Stunden weitere Maßnahmen zur Sicherstellung der Erholung vor. -/
+    Verkürzung auf weniger als zehn Stunden weitere Maßnahmen zur Sicherstellung der Erholung vor.
+    @key p12/abs2/satz1
+    @key p12/abs1
+    @key p12/abs2/satz3 -/
 def taeglicheRuhezeit (stunden : Nat) (kvVerkuerzung kvWeitereMassnahmen : Bool) : Ruhezeit :=
   if 11 ≤ stunden then .voll
   else if kvVerkuerzung && (decide (10 ≤ stunden) || (decide (8 ≤ stunden) && kvWeitereMassnahmen)) then
@@ -152,7 +162,8 @@ def taeglicheRuhezeit (stunden : Nat) (kvVerkuerzung kvWeitereMassnahmen : Bool)
   else .unzulaessig
 
 /-- § 12 Abs 2 Satz 2: Die Verkürzung ist durch eine entsprechende Verlängerung einer anderen täglichen
-    oder wöchentlichen Ruhezeit auszugleichen: um so viele Stunden, wie auf elf fehlen. -/
+    oder wöchentlichen Ruhezeit auszugleichen: um so viele Stunden, wie auf elf fehlen.
+    @key p12/abs2/satz2 -/
 def ausgleichStunden (stunden : Nat) : Nat := 11 - stunden
 
 /-- § 12 Abs 2 Satz 2: Der Ausgleich erfolgt innerhalb der nächsten zehn Kalendertage nach der Verkürzung
@@ -160,7 +171,8 @@ def ausgleichStunden (stunden : Nat) : Nat := 11 - stunden
 def ausgleichRechtzeitig (verkuerzungTag ausgleichTag : Nat) : Bool :=
   decide (verkuerzungTag ≤ ausgleichTag) && decide (ausgleichTag ≤ verkuerzungTag + 10)
 
-/-- § 12 Abs 3 Satz 1: Die wöchentliche ununterbrochene Wochenruhe beträgt mindestens 36 Stunden. -/
+/-- § 12 Abs 3 Satz 1: Die wöchentliche ununterbrochene Wochenruhe beträgt mindestens 36 Stunden.
+    @key p12/abs3/satz1 -/
 def wochenruheOk (stunden : Nat) : Bool := decide (36 ≤ stunden)
 
 /-! ### Beispiele -/

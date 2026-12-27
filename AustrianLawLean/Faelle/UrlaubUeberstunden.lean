@@ -184,7 +184,7 @@ def woche : AZG.Arbeitszeit.Woche := [10, 11, 9, 8, 12, 4, 0]
     Wahlrecht für 7 Stunden; die Höchstgrenzen sind eingehalten. -/
 theorem nora_woche :
     AZG.Arbeitszeit.summe woche = 54 ∧
-    AZG.Arbeitszeit.normalarbeitszeitZulaessig 8 40 false = true ∧
+    AZG.Arbeitszeit.normalarbeitszeitImGrundfall 8 40 false = true ∧
     AZG.Arbeitszeit.ueberstunden 8 40 woche = 14 ∧
     AZG.Arbeitszeit.zuschlagCent 1800 14 = 12600 ∧
     AZG.Arbeitszeit.zeitausgleichMinuten 14 = 1260 ∧

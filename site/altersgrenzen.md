@@ -7,7 +7,7 @@ Geburt bis zur Pension. Das Alter allein genügt oft nicht: Wer etwas darf, muss
 <b>Inoffiziell, keine Rechtsauskunft.</b> Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
 </div>
 
-**Nach Alter:** [Bis 13 (24)](#bis-13-jahre) · [14 (24)](#14-jahre) · [15 bis 17 (40)](#15-bis-17-jahre) · [18 (37)](#18-jahre) · [19 bis 28 (24)](#19-bis-28-jahre) · [Ab 30 (20)](#ab-30-jahren)
+**Nach Alter:** [Bis 13 (24)](#bis-13-jahre) · [14 (24)](#14-jahre) · [15 bis 17 (40)](#15-bis-17-jahre) · [18 (37)](#18-jahre) · [19 bis 28 (24)](#19-bis-28-jahre) · [Ab 30 (21)](#ab-30-jahren)
 
 **Weiter unten:** [Außerdem wissen](#was-sie-auerdem-wissen-sollten) · [Feuerwehr, Jagd, Fischerei](#feuerwehr-jagd-und-fischerei) · [„Mit 18“](#was-heit-mit-18) · [Pensionsalter der Frauen](#regelpensionsalter-der-frauen) · [Alkohol und Tabak](#jugendschutz-alkohol-und-tabak)
 
@@ -204,6 +204,7 @@ Mit 18 sind Sie volljährig; viele Gesetze knüpfen daran an.
 | 45 | Gesundheit und Körper | Eizellen einer Spenderin bekommt eine Frau nur, solange sie noch keine 45 ist. | um den Geburtstag | [§ 3 Fortpflanzungsmedizingesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168491/NOR40168491.html) · [Modell](AustrianLawLean/FMedG/Zulaessigkeit.lean) |
 | 50 | Wählen und Staat | Die Wehrpflicht endet im Regelfall. | um den Geburtstag | [§ 10 Wehrgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218180/NOR40218180.html) · [Modell](AustrianLawLean/WG/Wehrpflicht.lean) |
 | 50 | Geld und Pension | Mit 468 Wochen Arbeit in 15 Jahren gibt es 52 Wochen Arbeitslosengeld. | am Geburtstag | [§ 18 Arbeitslosenversicherungsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40262564/NOR40262564.html) · [Modell](AustrianLawLean/AlVG/Arbeitslosengeld.lean) |
+| 50 | Arbeit | Wer regelmäßig nachts arbeitet, hat jedes Jahr statt alle zwei Jahre Anspruch auf eine unentgeltliche Gesundheitsuntersuchung (nach zehn Jahren Nachtarbeit auch schon früher). | am Geburtstag | [§ 12b Arbeitszeitgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40034220/NOR40034220.html) · [Modell](AustrianLawLean/AZG/Nachtarbeit12a.lean) |
 | 50 | Gesundheit und Körper | Für die Kinderwunsch-Förderung muss auch der Partner oder die Partnerin noch keine 50 sein. | um den Geburtstag | [§ 4 IVF-Fonds-Gesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235176/NOR40235176.html) · [Modell](AustrianLawLean/IVFFondsG/Anspruch.lean) |
 | 60 | Geld und Pension | Schwerarbeitspension ist frühestens möglich. | Monatserster danach | [§ 4 Pensionsgesetz (APG)](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269794/NOR40269794.html) · [Modell](AustrianLawLean/APG/Pension.lean) |
 | 60 | Geld und Pension | Regelpension der Frauen: je nach Geburtsdatum mit 60 bis 65 ([Tabelle](#regelpensionsalter-der-frauen)). | Monatserster danach | [§ 16 Abs 6 APG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274909/NOR40274909.html) · [Modell](AustrianLawLean/APG/Pension.lean) |
