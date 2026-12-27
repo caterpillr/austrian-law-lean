@@ -1,6 +1,7 @@
 import AustrianLawLean.AngG.Arbeitsvertrag
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Dienstvertrag: Freizeit in der Kündigungsfrist, vorzeitige Auflösung und ihre Folgen (§§ 1160 bis 1162d ABGB)
@@ -26,9 +27,9 @@ Abfragen am 14. 12. 2026, jeweils Justiz, mit Text, `ris.py judikatur "ABGB §<N
 * **§ 1161, OGH RS0021530** (`ECLI:AT:OGH0002:1991:RS0021530`, zuletzt 8 ObS 4/24g): § 1162b und der durch § 1161 verwiesene § 25 KO gingen nicht von der persönlichen Abhängigkeit des Dienstnehmers aus und seien nicht am Schutz des sozial Schwächeren orientiert. **RS0021734** (`ECLI:AT:OGH0002:1991:RS0021734`): »§ 25 KO und die zu ihm ergangene Rechtsprechung ist auch auf den freien Dienstvertrag anzuwenden.«
 * **§ 1162, OGH RS0031799** (`ECLI:AT:OGH0002:1973:RS0031799`, zuletzt 2025): »Gründe für die vorzeitige Lösung eines Dienstverhältnisses sind bei sonstiger Verwirkung des Entlassungsrechtes unverzüglich, dass heißt ohne schuldhaftes Zögern, geltend zu machen.« **RS0031587** (`ECLI:AT:OGH0002:1956:RS0031587`): »Der Grundsatz, dass Entlassungsgründe unverzüglich geltend zu machen sind, darf nicht überspannt werden.« **RS0031571** (`ECLI:AT:OGH0002:1955:RS0031571`): Ob eine Entlassung rechtzeitig war, lasse sich nur nach den Umständen des einzelnen Falles beurteilen; die Unterlassung der sofortigen Geltendmachung führe nicht zur Verwirkung, wenn das Zögern in der Sachlage begründet war (Wortlaut gekürzt). **RS0028612** (`ECLI:AT:OGH0002:1976:RS0028612`): Die Auflösungserklärung sei so zu beurteilen, wie sie der Empfänger nach Wortlaut und Geschäftszweck bei objektiver Betrachtung verstehen konnte (Anfang des Rechtssatzes).
 * **§ 1162a, OGH RS0110350** (`ECLI:AT:OGH0002:1998:RS0110350`, 9 ObA 127/98m): »Der aus seinem Verschulden entlassene Arbeitnehmer ist nur für jenen Zeitraum ersatzpflichtig, den er unter Beachtung von Kündigungsterminen unter Einhaltung der gebotenen Kündigungsfrist oder bis zum Ablauf einer Befristung des Arbeitsverhältnisses beim Arbeitgeber noch hätte verbringen müssen.« **RS0028158** (`ECLI:AT:OGH0002:1934:RS0028158`): Bei einem unter das AngG fallenden Dienstverhältnis stehe dem Dienstgeber gegen den vertragsbrüchigen Dienstnehmer »nur ein Anspruch auf Schadenersatz und nicht auf Leistung der vertragsmäßigen Dienste« zu. **RS0028194** (`ECLI:AT:OGH0002:1974:RS0028194`): Dem AngG sei eine § 1162a entsprechende Regelung fremd; § 1162a sei auf die zeitwidrige Kündigung eines Angestellten durch den Arbeitgeber nicht analog anzuwenden. **RS0021614** (`ECLI:AT:OGH0002:1978:RS0021614`): War das Dienstverhältnis nicht auf bestimmte Zeit geschlossen, liege im Austritt jedenfalls die Willenserklärung, das Dienstverhältnis zum nächstmöglichen Zeitpunkt zu lösen.
-* **§ 1162b, OGH RS0119684** (`ECLI:AT:OGH0002:2004:RS0119684`, zuletzt 2025): Der nach § 25 Abs 1 KO austretende Arbeitnehmer leite seine Ansprüche aus § 29 AngG (§ 1162b) ab und sei auf den Zeitraum beschränkt, der bis zur Beendigung durch ordnungsgemäße Kündigung hätte verstreichen müssen (Wortlaut gekürzt). **RS0120259** (`ECLI:AT:OGH0002:2005:RS0120259`): Der Anrechnungsausschluss des § 1162b letzter Satz beziehungsweise § 29 Abs 2 AngG komme zur Anwendung (Wortlaut gekürzt). **RS0021543** (`ECLI:AT:OGH0002:1975:RS0021543`): Die anzurechnende Ersparnis oder den anrechnungspflichtigen Erwerb müsse der Dienstgeber behaupten und beweisen. **RS0028233** (`ECLI:AT:OGH0002:1992:RS0028233`): Der Fortsetzungsanspruch, der die Leistungsbereitschaft des Arbeitnehmers voraussetzt, könne nicht zeitlich unbegrenzt geltend gemacht werden.
+* **§ 1162b, OGH RS0119684** (`ECLI:AT:OGH0002:2004:RS0119684`, zuletzt 2025): Der nach § 25 Abs 1 KO austretende Arbeitnehmer leite seine Ansprüche aus § 29 AngG (§ 1162b) ab und sei auf den Zeitraum beschränkt, der bis zur Beendigung durch ordnungsgemäße Kündigung hätte verstreichen müssen (Wortlaut gekürzt). **RS0120259** (`ECLI:AT:OGH0002:2005:RS0120259`): Der Anrechnungsausschluss des § 1162b letzter Satz beziehungsweise § 29 Abs 2 AngG komme zur Anwendung (Wortlaut gekürzt). **RS0021543** (`ECLI:AT:OGH0002:1975:RS0021543`): Die anzurechnende Ersparnis oder den anrechnungspflichtigen Erwerb müsse der Dienstgeber behaupten und beweisen. **RS0028233** (`ECLI:AT:OGH0002:1992:RS0028233`): Der Fortsetzungsanspruch, der die Leistungsbereitschaft des Arbeitnehmers voraussetzt, könne nicht zeitlich unbegrenzt geltend gemacht werden. **RS0028317** (`ECLI:AT:OGH0002:1991:RS0028317`, abgefragt am 27. Dezember 2026): nennt für § 1162b ABGB und § 29 AngG den Ausschluss der Anrechnung für die ersten drei Monate; das spricht für Lesart B (für das AngG ebenso RS0028296, `AngG.Aufloesung19`).
 * **§ 1162c, OGH RS0116864** (`ECLI:AT:OGH0002:2002:RS0116864`, zuletzt 2024): »Die Mitverschuldensregel des § 1162c ABGB beziehungsweise des § 32 AngG ist grundsätzlich nur bei berechtigter vorzeitiger Auflösung - insbesondere dann, wenn beide Teile ein Verschulden trifft, das als so schwerwiegend zu beurteilen ist, dass auf beiden Seiten jeweils ein Austrittsgrund bzw ein Entlassungsgrund verwirklicht wird (vergleiche zum Beispiel 8 ObA 202/95 = Arb 11.427) - anwendbar, und zwar unabhängig davon, ob der Erklärende Arbeitgeber oder Arbeitnehmer ist. Soweit ganz vereinzelt auch bei ungerechtfertigter vorzeitiger Auflösung die Mitverschuldensregel angewendet wurde, muss ein zusätzliches für den vorzeitigen Beendigungsausspruch kausales schuldhaftes Verhalten des anderen Teiles vorliegen.« **RS0021719** (`ECLI:AT:OGH0002:1991:RS0021719`): »§ 1162 c ABGB dient nicht dazu, im Falle einer ungerechtfertigten Entlassung die den Arbeitgeber aus diesem Grund treffenden Rechtsfolgen zu mindern.« **RS0028246** (`ECLI:AT:OGH0002:1983:RS0028246`): Der zweite mögliche Fall der Kulpakompensation liege vor, wenn sich die vorzeitige Auflösung als ungerechtfertigt erweist, der Erklärungsempfänger aber ein schuldhaftes Verhalten eingenommen hat, das im Zusammenwirken mit einem ebenfalls schuldhaften Verhalten des Erklärenden für die Auflösung ursächlich war.
-* **§ 1162d, OGH RS0029680** (`ECLI:AT:OGH0002:1982:RS0029680`): »Die Ausschlussfrist des § 1162d ABGB beziehungsweise § 34 AngG gilt für die sogenannte Kündigungsentschädigung, nicht jedoch für Ansprüche auf Abfertigung, Wohnungsbeihilfe und Urlaubsentgelt (§ 6 UrlG).« **RS0021731** (`ECLI:AT:OGH0002:1986:RS0021731`): »Die Frist des § 1162 d ABGB darf nicht durch Einzelvertrag oder Kollektivvertrag zum Nachteil des Dienstnehmers verkürzt werden.« **RS0029720** (`ECLI:AT:OGH0002:1958:RS0029720`): Die Frist könne für den Dienstnehmer verlängert werden. **RS0029697** (`ECLI:AT:OGH0002:1954:RS0029697`): Die Fristen des § 34 AngG und § 1162d seien Ausschlussfristen oder Präklusivfristen, auf die das Fristengesetz 1947 Anwendung finde (Wortlaut gekürzt). **RS0122371** (`ECLI:AT:OGH0002:2007:RS0122371`): Ansprüche auf Entgeltfortzahlung nach § 5 EFZG wegen unberechtigter Entlassung im Krankenstand unterlägen der sechsmonatigen Fallfrist des § 1162d.
+* **§ 1162d, OGH RS0029680** (`ECLI:AT:OGH0002:1982:RS0029680`): »Die Ausschlussfrist des § 1162d ABGB beziehungsweise § 34 AngG gilt für die sogenannte Kündigungsentschädigung, nicht jedoch für Ansprüche auf Abfertigung, Wohnungsbeihilfe und Urlaubsentgelt (§ 6 UrlG).« **RS0021731** (`ECLI:AT:OGH0002:1986:RS0021731`): »Die Frist des § 1162 d ABGB darf nicht durch Einzelvertrag oder Kollektivvertrag zum Nachteil des Dienstnehmers verkürzt werden.« **RS0029720** (`ECLI:AT:OGH0002:1958:RS0029720`): Die Frist könne für den Dienstnehmer verlängert werden. **RS0029697** (`ECLI:AT:OGH0002:1954:RS0029697`, zuletzt 9 ObA 77/23y): »Die Fristen des § 34 AngG, § 34 GutsAngG, § 44 SchSpG, § 1162 d ABGB sind gesetzlich Ausschlußfristen oder Präklusivfristen, auf die § 1 des Fristengesetzes vom 02.07.1947, BGBl Nr 193, Anwendung findet.« (`rechtzeitig1162d`). **RS0122371** (`ECLI:AT:OGH0002:2007:RS0122371`): Ansprüche auf Entgeltfortzahlung nach § 5 EFZG wegen unberechtigter Entlassung im Krankenstand unterlägen der sechsmonatigen Fallfrist des § 1162d.
 
 ## Spannungen
 
@@ -53,7 +54,7 @@ Abfragen am 14. 12. 2026, jeweils Justiz, mit Text, `ris.py judikatur "ABGB §<N
 **Wortlautfragen ohne Rechtssatz, die das Modell offenlässt oder nach dem Wortlaut entscheidet** (nicht als Spannung geführt):
 * § 1160 Abs 1 setzt die „Kündigung durch den Dienstgeber“ voraus; RS0028274 sagt, es sei gleichgültig, ob Dienstgeber oder Dienstnehmer kündigt. Das Modell folgt dem Wortlaut (Dienstgeberkündigung), weil mir der Zusammenhang der Entscheidung nicht bekannt ist; die Eingabe `kuendigungDurchDienstgeber` macht die andere Lesart sichtbar.
 * § 1160 Abs 1 verlangt „mindestens ein Fünftel“ der regelmäßigen wöchentlichen Arbeitszeit; ob aufgerundet wird, sagt der Wortlaut nicht. Das Modell prüft das Fünftel ohne Rundung (`5 * Freizeit ≥ Arbeitszeit`) und führt die aufgerundete Mindestdauer getrennt.
-* § 1162b Satz 2 sagt, soweit der Zeitraum drei Monate „nicht übersteigt“, könne der Dienstnehmer das ganze Entgelt ohne Abzug sofort fordern. Ob das nur bei einem Gesamtzeitraum bis zu drei Monaten gilt (Lesart A) oder für die ersten drei Monate eines längeren Zeitraums (Lesart B), sagt der Wortlaut nicht; das Modell führt beide (`entschaedigungA`, `entschaedigungB`) und beweist, wann sie übereinstimmen.
+* § 1162b Satz 2 sagt, soweit der Zeitraum drei Monate „nicht übersteigt“, könne der Dienstnehmer das ganze Entgelt ohne Abzug sofort fordern. Ob das nur bei einem Gesamtzeitraum bis zu drei Monaten gilt (Lesart A) oder für die ersten drei Monate eines längeren Zeitraums (Lesart B), sagt der Wortlaut nicht; das Modell führt beide (`entschaedigungA`, `entschaedigungB`) und beweist, wann sie übereinstimmen. Die Rechtsprechung folgt Lesart B (RS0028317).
 * § 1162d knüpft den Fristbeginn an den „Ablauf des Tages“, an dem die Ansprüche erhoben werden konnten. Ob der Tag selbst oder der Folgetag das Ereignis im Sinn des § 902 Abs 2 ist, sagt der Wortlaut nicht; das Modell führt beide Lesarten (`fristendeA`, `fristendeB`).
 * § 1162a Satz 1 spricht vom Austritt ‚ohne wichtigen Grund‘, Satz 2 von Entlassung „wegen eines Verschuldens“; Satz 3 knüpft an die „vorzeitige Auflösung“ an. Der Wortlaut sagt nicht, ob „ganz oder zum größten Teil“ eingebüßt mehr als die Hälfte meint; das Modell führt es als Wertung.
 * § 1162 sagt nicht, wer den wichtigen Grund beweist und welche Gründe es gibt (die Beispiele nennen das AngG, §§ 26, 27); das Modell nimmt den Grund als Wertung.
@@ -67,7 +68,7 @@ Abfragen am 14. 12. 2026, jeweils Justiz, mit Text, `ris.py judikatur "ABGB §<N
 * **§ 1162c: Der Wortlaut verlangt Verschulden beider Teile, die Rechtsprechung schränkt auf berechtigte Auflösungen und zusätzliches kausales Verhalten ein (`lesarten_1162c_weichen_ab`, `berechtigt_beide_verschulden`).**
 * **§ 1162d: Die Ausschlussfrist läuft sechs Monate; am letzten Tag ist die Klage noch rechtzeitig, am folgenden nicht, und die beiden Lesarten zum Fristbeginn unterscheiden sich am Monatsende um einen Tag (`frist_grenzen`, `lesarten_fristbeginn`).**
 
-**Annahmen:** (1) Alle Tatsachen (Verlangen, Kündigender, Pensionsbescheinigung, Befristung, Entgeltbeträge in Cent, Tage) sind Eingaben. (2) „Wichtiger Grund“, „unverzüglich“, „Verschulden“, „Wert ganz oder zum größten Teil eingebüßt“ und „berechtigte Auflösung“ sind Wertungen (`ja`, `nein`, `offen`; Kleene-Verknüpfung). (3) Die Mindestfreizeit nach § 1160 wird in Minuten je Woche gerechnet. (4) Die Dauer von drei Monaten und die Frist von sechs Monaten werden mit `Datum.plusMonate` gerechnet (§ 902 Abs 2: Der Tag, der nach Zahl dem Ereignistag entspricht, bei Fehlen der letzte Tag des Monats); der letzte Tag der Frist gehört noch zur Frist (§ 903 Satz 2). Ein Fristende an einem Samstag, Sonntag oder Feiertag (§ 903 Satz 3) ist nicht modelliert (siehe `Grundlagen.Fristende`). (5) Geld in ganzen Cent; die Anrechnung ist bei null abgeschnitten.
+**Annahmen:** (1) Alle Tatsachen (Verlangen, Kündigender, Pensionsbescheinigung, Befristung, Entgeltbeträge in Cent, Tage) sind Eingaben. (2) „Wichtiger Grund“, „unverzüglich“, „Verschulden“, „Wert ganz oder zum größten Teil eingebüßt“ und „berechtigte Auflösung“ sind Wertungen (`ja`, `nein`, `offen`; Kleene-Verknüpfung). (3) Die Mindestfreizeit nach § 1160 wird in Minuten je Woche gerechnet. (4) Die Dauer von drei Monaten und die Frist von sechs Monaten werden mit `Datum.plusMonate` gerechnet (§ 902 Abs 2: Der Tag, der nach Zahl dem Ereignistag entspricht, bei Fehlen der letzte Tag des Monats); der letzte Tag der Frist gehört noch zur Frist (§ 903 Satz 2). Bei § 1162d rückt ein Fristende an einem freien Tag auf den nächsten Werktag (RS0029697); beim Zeitraum des § 1162b wird nicht verschoben. (5) Geld in ganzen Cent; die Anrechnung ist bei null abgeschnitten.
 
 ## Nicht modelliert
 
@@ -77,7 +78,7 @@ Abfragen am 14. 12. 2026, jeweils Justiz, mit Text, `ris.py judikatur "ABGB §<N
 * § 1162a: die Höhe des Schadenersatzes (RS0110350 begrenzt den Zeitraum auf die Dauer der Kündigungsfrist oder Befristung), Konventionalstrafe, der Anwendungsbereich gegenüber dem AngG (RS0028158, RS0028194), der Austritt als Wille, zum nächstmöglichen Zeitpunkt zu lösen (RS0021614).
 * § 1162b: die Anrechnung im Einzelnen und ihre Beweislast (RS0021543), der Anrechnungsausschluss in der Insolvenz (RS0120259) und die Ansprüche im Insolvenzverfahren (RS0119684).
 * § 1162c: die Höhe des Ersatzes nach freiem Ermessen und die Fälle der Kulpakompensation im Einzelnen (RS0028246).
-* § 1162d: der Umfang der Ansprüche, die unter die Frist fallen (RS0029680, RS0122371), die analoge Anwendung des § 1497 (RS0029716) und das Fristengesetz (RS0029697); die Zwingendstellung (RS0021731, RS0029720) steht in `ABGB.DienstvertragPflichten`.
+* § 1162d: der Umfang der Ansprüche, die unter die Frist fallen (RS0029680, RS0122371), die analoge Anwendung des § 1497 (RS0029716); die Zwingendstellung (RS0021731, RS0029720) steht in `ABGB.DienstvertragPflichten`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -88,6 +89,7 @@ namespace AustrianLawLean.ABGB.DienstvertragAufloesung
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (argKalender Regel)
 
 /-! ## Freizeit während der Kündigungsfrist (§ 1160) -/
 
@@ -282,13 +284,27 @@ def fristendeA (anspruchTag : Datum) : Datum := Datum.plusMonate anspruchTag 6
 /-- Lesart B zu § 1162d: Das Ereignis ist der „Ablauf des Tages“, also der Beginn des Folgetags. -/
 def fristendeB (anspruchTag : Datum) : Datum := Datum.plusMonate (Datum.folgetag anspruchTag) 6
 
-/-- § 1162d: Die Klage ist rechtzeitig, wenn sie spätestens am letzten Tag der Frist erhoben wird. -/
-def rechtzeitig1162d (fristende klageTag : Datum) : Bool := Datum.le klageTag fristende
+/-- § 1162d ABGB (und § 34 AngG, `AngG.Aufloesung19.rechtzeitig34`): Ist die Klage am `klage` rechtzeitig, wenn die sechs Monate am Tag `ereignis` begonnen haben
+    (Lesart A; für Lesart B übergibt man den Folgetag)? Fällt der letzte Tag auf einen freien Tag, gilt der nächste Werktag (RS0029697, Fristengesetz), für den
+    Karfreitag bleibt das offen; die Hemmung im Frühjahr 2020 wird nach beiden Zählweisen gerechnet. `none`: Daten vor 2000. -/
+def rechtzeitig1162d (ereignis klage : Datum) : Option Wertung :=
+  if ereignis.jahr < 2000 then none
+  else
+    let k := argKalender .offen
+    let p := Grundlagen.HemmungFruehjahr2020.endenMonate k ereignis (·.plusMonate 6)
+    let test := fun e : Datum => (Regel.zivilrecht.ende k e.toTag).rechtzeitig klage.toTag
+    some (Grundlagen.HemmungFruehjahr2020.beideEnden p test)
 
-/-- **Befund (§ 1162d, Grenze):** Konnte der Anspruch am 15. 3. 2027 erhoben werden, endet die Frist nach Lesart A am 15. 9. 2027: Die Klage am 15. 9. ist rechtzeitig, am 16. 9. nicht. -/
+/-- **Befund (§ 1162d, Grenze):** Konnte der Anspruch am 15. 3. 2027 erhoben werden, ist die Klage am 15. 9. rechtzeitig, am 16. 9. nicht. Fällt das Ende auf
+    einen Samstag (4. 3. 2027, rechnerisch 4. 9.), ist die Klage am Montag, 6. 9., noch rechtzeitig. -/
 theorem frist_grenzen :
-    rechtzeitig1162d (fristendeA ⟨2027, 3, 15⟩) ⟨2027, 9, 15⟩ = true ∧
-    rechtzeitig1162d (fristendeA ⟨2027, 3, 15⟩) ⟨2027, 9, 16⟩ = false := by
+    rechtzeitig1162d ⟨2027, 3, 15⟩ ⟨2027, 9, 15⟩ = some .ja ∧
+    rechtzeitig1162d ⟨2027, 3, 15⟩ ⟨2027, 9, 16⟩ = some .nein ∧
+    rechtzeitig1162d ⟨2027, 3, 4⟩ ⟨2027, 9, 6⟩ = some .ja ∧
+    rechtzeitig1162d ⟨2027, 3, 4⟩ ⟨2027, 9, 7⟩ = some .nein ∧
+    rechtzeitig1162d ⟨1999, 3, 15⟩ ⟨1999, 9, 15⟩ = none ∧
+    rechtzeitig1162d ⟨2000, 1, 14⟩ ⟨2000, 7, 14⟩ = some .ja ∧
+    rechtzeitig1162d ⟨2026, 9, 26⟩ ⟨2027, 3, 29⟩ = some .offen := by
   decide +kernel
 
 /-- **Lesarten (§ 1162d, Wortlautfrage):** Am Monatsende unterscheiden sich die Lesarten um einen Tag: Konnte der Anspruch am 31. 8. 2027 erhoben werden, endet die Frist nach Lesart A am 28. 2. 2028, nach Lesart B am 1. 3. 2028 (Schaltjahr 2028: 29. 2.); am 15. 3. 2027 enden beide am 15. bzw. 16. 9. 2027. -/

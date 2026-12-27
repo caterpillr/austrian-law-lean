@@ -3,8 +3,8 @@ import AustrianLawLean.BMSVG.Abfertigung
 /-!
 # Abfertigung alt für Angestellte (§§ 23, 23a AngG)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026. Angestelltengesetz (AngG) § 23
-(`NOR40052739`), § 23a (`NOR40210630`). Gilt für Dienstverhältnisse mit vereinbartem Beginn vor
+Fassung: RIS, geltende Fassung am 4. Dezember 2026. Angestelltengesetz (AngG, Gesetzesnummer `10008069`) Art. 1 § 23
+(`NOR40052739`), Art. 1 § 23a (`NOR40210630`). Gilt für Dienstverhältnisse mit vereinbartem Beginn vor
 dem 1. Jänner 2003 (`BMSVG.Abfertigung.systemFuer`); danach gilt die Abfertigung neu.
 
 Zitate:
@@ -67,14 +67,12 @@ ganzzahlig abgerundet. Das Entgelt für den letzten Monat ist ein Parameter (§ 
 
 ## Nicht modelliert
 
-* Auflösung des Unternehmens und Unzumutbarkeit (§ 23 Abs 2), Unternehmensübergang (Abs 3),
-  Anrechnung von Versicherungsleistungen (Abs 5), geringfügige Beschäftigung (Abs 1a), Teilzeit nach
-  MSchG und VKG (Abs 8, § 23a Abs 4a).
-* Von § 23a: Nur Abs 1 Z 1 lit a (Selbstkündigung nach Altersgrenze, `selbstkuendigungMitAnspruch`)
-  und Abs 3 (Mutterschaft) sind gerechnet. Nicht modelliert sind Pension und Invalidität (Abs 1 Z 1
-  lit b bis d, Z 2 bis 4), Ratenzahlung (Abs 2), Väter (Abs 4 und 5), Anrechnung von Versorgungsleistungen
-  (Abs 6).
+* Auflösung des Unternehmens und Unzumutbarkeit (§ 23 Abs 2).
+* Anrechnung von Versorgungsleistungen (§ 23a Abs 6).
 * Der Übertritt in die Abfertigung neu nach § 47 BMSVG.
+
+Unternehmensübergang, Anrechnung von Versicherungsleistungen, geringfügige Beschäftigung und Teilzeit (§ 23 Abs 1a, 3, 5, 8) sowie die übrigen Fälle
+des § 23a (Pension, Invalidität, Raten, Väter, Teilzeitkündigung) rechnet `AngG.Abfertigung23a`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -86,7 +84,8 @@ namespace AustrianLawLean.AngG.AbfertigungAlt
 open BMSVG.Abfertigung (Beendigung)
 
 /-- § 23 Abs 1 Satz 1 und 2: Zahl der Monatsentgelte nach vollendeten Dienstjahren. 0 heißt: unter
-    drei Jahren kein Anspruch nach Abs 1. -/
+    drei Jahren kein Anspruch nach Abs 1.
+    @key 10008069/art1p23/abs1/satz1, 10008069/art1p23/abs1/satz2 -/
 def monatsentgelte (dienstjahre : Nat) : Nat :=
   if 25 ≤ dienstjahre then 12
   else if 20 ≤ dienstjahre then 9
@@ -98,7 +97,8 @@ def monatsentgelte (dienstjahre : Nat) : Nat :=
 
 /-- § 23 Abs 1 Satz 3 und 4: Anrechenbare Dienstjahre aus Angestellten-, Arbeiter- und Lehrzeit
     beim selben Dienstgeber. Lehrzeiten zählen nur, wenn das Dienstverhältnis einschließlich der
-    Lehrzeit mindestens sieben Jahre gedauert hat; Lehrzeit allein begründet nichts. -/
+    Lehrzeit mindestens sieben Jahre gedauert hat; Lehrzeit allein begründet nichts.
+    @key 10008069/art1p23/abs1/satz3, 10008069/art1p23/abs1/satz4 -/
 def anrechenbareJahre (angestellt arbeiter lehre : Nat) : Nat :=
   if angestellt + arbeiter = 0 then 0
   else if 7 ≤ angestellt + arbeiter + lehre then angestellt + arbeiter + lehre
@@ -119,8 +119,9 @@ inductive Anspruch where
 /-- § 23 Abs 1, 6 und 7: Anspruch nach der Art der Beendigung (ohne die Fälle des § 23a). Bei
     Tod die Hälfte an bestimmte Erben (Abs 6). Selbstkündigung, unberechtigter Austritt und
     verschuldete Entlassung schließen den Anspruch aus (Abs 7), vorbehaltlich § 23a. Der Wert für
-    die Kündigung bei Teilzeit nach MSchG oder VKG ist wie die Selbstkündigung angesetzt (§ 23a
-    Abs 4a nicht modelliert). -/
+    die Kündigung bei Teilzeit nach MSchG oder VKG ist wie die Selbstkündigung angesetzt (den
+    Anspruch nach § 23a Abs 4a rechnet `AngG.Abfertigung23a`).
+    @key 10008069/art1p23/abs6, 10008069/art1p23/abs7 -/
 def anspruch : Beendigung → Anspruch
   | .tod => .halbeAnGesetzlicheErben
   | .kuendigungDurchArbeitnehmer => .ausgeschlossenVorbehalt23a
@@ -129,7 +130,8 @@ def anspruch : Beendigung → Anspruch
   | .entlassungVerschuldet => .ausgeschlossenVorbehalt23a
   | _ => .gebuehrt
 
-/-- § 23 Abs 4: Der Teil bis zum Dreifachen des Monatsentgelts wird sofort fällig (Cent). -/
+/-- § 23 Abs 4: Der Teil bis zum Dreifachen des Monatsentgelts wird sofort fällig (Cent).
+    @key 10008069/art1p23/abs4 -/
 def sofortFaellig (gesamt monatsentgeltCent : Nat) : Nat :=
   min gesamt (3 * monatsentgeltCent)
 

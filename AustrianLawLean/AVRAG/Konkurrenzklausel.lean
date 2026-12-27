@@ -98,13 +98,13 @@ Ob eine Klausel überhaupt eine Konkurrenzklausel ist, entscheidet der Inhalt, n
   20 mal 231 Euro, also 4 620 Euro. Das ASVG nennt die Höchstbeitragsgrundlage „auf den Kalendertag“
   (§ 45 Abs 1); das Modell nimmt diese Tagesgrenze mal 20 (Wortlaut von § 45 Abs 1; **bestätigt durch die Materialien**:
   ErläutRV 903 BlgNR XXV. GP, Vorblatt, `https://www.parlament.gv.at/dokument/XXV/I/903/fname_488275.pdf`:
-  „Diese sollen nur für Arbeitnehmer/innen, deren letztes Monatsentgelt über dem 20-fachen der täglichen
+  ‚Diese sollen nur für Arbeitnehmer/innen, deren letztes Monatsentgelt über dem 20-fachen der täglichen
   ASVG-Höchstbeitragsgrundlage liegt erlaubt sein (bisher betrug die Entgeltgrenze das 17-fache der
-  täglichen ASVG-Höchstbeitragsgrundlage).“ Zu Z 4 (§ 2c AVRAG) ebenda: „[…] wird der Multiplikator für die
+  täglichen ASVG-Höchstbeitragsgrundlage).‘ Zu Z 4 (§ 2c AVRAG) ebenda: ‚[…] wird der Multiplikator für die
   Berechnung der Entgeltgrenze auf das 20-fache der ASVG-Höchstbeitragsgrundlage angehoben; die
-  Entgeltgrenze beträgt damit für das Jahr 2016 € 3.240.“ Das sind 20 mal 162 Euro; die 162 Euro nennt die
-  Kundmachung BGBl. II Nr. 417/2015, Art 1 § 1 Z 2: „die tägliche Höchstbeitragsgrundlage auf Grund des § 108
-  Abs. 3 ASVG mit 162,00 €“. Zu §§ 36 Abs 2 und 37 Abs 3 AngG verweisen die Erläuterungen
+  Entgeltgrenze beträgt damit für das Jahr 2016 € 3.240.‘ Das sind 20 mal 162 Euro; die 162 Euro nennt die
+  Kundmachung BGBl. II Nr. 417/2015, Art 1 § 1 Z 2: ‚die tägliche Höchstbeitragsgrundlage auf Grund des § 108
+  Abs. 3 ASVG mit 162,00 €‘. Zu §§ 36 Abs 2 und 37 Abs 3 AngG verweisen die Erläuterungen
   auf § 2c AVRAG. Eine Rechtsprechungsstelle zur Höhe wurde nicht gefunden; die monatliche
   Höchstbeitragsgrundlage kennt § 45 Abs 3 nur für freie Dienstnehmer). Die Kundmachung BGBl. II
   Nr. 263/2025 nennt in Art 1 § 1 Z 2 die tägliche Höchstbeitragsgrundlage mit 231,00 €. Wer im letzten Monat 4 620 Euro oder weniger verdient,
@@ -215,7 +215,8 @@ def entgeltgrenze2026 : Nat := entgeltgrenze ASVG.Beitragsgrundlage.hbgTag2026
 /-- Prüfung nach § 2c Abs 1 und 2 AVRAG, gleichlautend § 36 Abs 1 und 2 AngG. Die Reihenfolge der
     Hürden ist nur für die Meldung des ersten Mangels wichtig: Minderjährigkeit, Entgeltgrenze,
     Geschäftszweig, unbillige Erschwerung; erst dann die Dauer. Die harten Hürden (Tatsachen) kommen vor der Wertung:
-    Was feststeht, schlägt eine offene Unbilligkeit. Ist nur die Unbilligkeit offen, ist das Ergebnis `offen`. -/
+    Was feststeht, schlägt eine offene Unbilligkeit. Ist nur die Unbilligkeit offen, ist das Ergebnis `offen`.
+    Gerechnet: § 36 Abs 1 Satz 1, § 36 Abs 2 Satz 1, § 36 Abs 2 Satz 2 AngG. -/
 def pruefe (hbgTag : Nat) (k : Klausel) : Ergebnis :=
   if k.minderjaehrigBeiAbschluss then .unwirksamMinderjaehrig
   else if k.entgeltLetzterMonat ≤ entgeltgrenze hbgTag then .unwirksamEntgeltgrenze
@@ -404,7 +405,9 @@ theorem ag_kuendigung_mit_entgeltzusage (b : Beendigung) (h1 : b.agGabAnlass = f
 /-! ## Konventionalstrafe (§ 2c Abs 5, § 37 Abs 3 AngG) -/
 
 /-- Der wirksame Teil einer vereinbarten Konventionalstrafe (Cent): höchstens das Sechsfache des
-    Nettomonatsentgelts des letzten Monats (ohne Sonderzahlungen), `nettoMonat` in Cent. -/
+    Nettomonatsentgelts des letzten Monats (ohne Sonderzahlungen), `nettoMonat` in Cent. § 37 Abs 3 Satz 3 und 4 AngG (nur die
+    verwirkte Strafe, weder Erfüllung noch weiterer Schaden) rechnet `AngG.Austritt26.verlangbar37`.
+    Gerechnet: § 37 Abs 3 Satz 1, § 37 Abs 3 Satz 2 AngG. -/
 def wirksameStrafe (nettoMonat vereinbart : Nat) : Nat := min vereinbart (6 * nettoMonat)
 
 /-- Die wirksame Strafe ist nie höher als das Sechsfache des Nettomonatsentgelts und nie höher als

@@ -44,6 +44,10 @@ Abläufe und Zusammenhänge als Bild. Die Diagramme zeigen, was das Modell rechn
     <b>Öl ausgelaufen</b>
     <span>Wer muss was tun und wer zahlt, wenn Öl oder ein anderer Stoff ein Gewässer bedroht? Entscheidungsbaum zum § 31 WRG.</span>
   </a>
+  <a class="entry-card" href="diagramme/fristlos.html">
+    <b>Fristlos entlassen oder ausgetreten</b>
+    <span>Was steht mir nach dem Angestelltengesetz zu, und bis wann muss ich klagen? Entscheidungsbaum zu den §§ 26 bis 34 AngG.</span>
+  </a>
   <a class="entry-card" href="diagramme/polizeikontrolle.html">
     <b>Polizeikontrolle</b>
     <span>Muss ich mich ausweisen? Entscheidungsbaum zum § 35 des Sicherheitspolizeigesetzes.</span>
