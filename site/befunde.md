@@ -1095,3 +1095,4 @@ im Modell, keine Rechtsauskunft.
 - **Tirol: Anstaltsordnung.** Ein grober Verstoß gegen die Anstaltsordnung eines Spitals wird seit 10. Mai 2025 nicht mehr bestraft. Das gilt auch für frühere Fälle, über die noch nicht entschieden ist.
 - **Tirol: Honorare im Spital.** Behält das Spital genau 20 Prozent der Arzthonorare als Hausanteil, bleiben den mitwirkenden Ärzten und Akademikern zusammen mindestens 36 Prozent der Honorare.
 - **Nacht ist nicht gleich Nacht.** Das Nachtjagdverbot beginnt in der Steiermark eine Stunde, in Tirol erst neunzig Minuten nach Sonnenuntergang (mit Ausnahmen).
+- **Pädagogische Hochschule: letzte Prüfung, ein Antritt mehr.** Ist die letzte Prüfung des Studiums auch in der letzten Wiederholung negativ, darf man sie noch einmal wiederholen; nach vier Antritten steht das fest, ohne dass man die Satzung der Hochschule kennen muss (`HG.Pruefungen.letzte_pruefung_vierter_antritt`).

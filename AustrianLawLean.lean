@@ -2324,6 +2324,7 @@ import AustrianLawLean.Fragen.Organspende
 import AustrianLawLean.Fragen.Ortsbild
 import AustrianLawLean.Fragen.OrtsbildVerfahren
 import AustrianLawLean.Fragen.PaedagogischeHochschule
+import AustrianLawLean.Fragen.PaedagogischeHochschuleStudium
 import AustrianLawLean.Fragen.Paketsteuer
 import AustrianLawLean.Fragen.Parken
 import AustrianLawLean.Fragen.Parteienfinanzierung
@@ -3112,8 +3113,11 @@ import AustrianLawLean.HeizKG.Verfahren
 import AustrianLawLean.HeizKG.Verhaeltnis
 import AustrianLawLean.HeizKG.WechselGrundbuch
 import AustrianLawLean.HG.Anerkennung
+import AustrianLawLean.HG.Beitrag
+import AustrianLawLean.HG.Beurlaubung
 import AustrianLawLean.HG.Erloeschen
 import AustrianLawLean.HG.Fristen
+import AustrianLawLean.HG.Pruefungen
 import AustrianLawLean.HG.Zulassung
 import AustrianLawLean.HGG.Besoldung
 import AustrianLawLean.HGG.Bezuege
