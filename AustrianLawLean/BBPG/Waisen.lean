@@ -83,7 +83,7 @@ structure Kind where
   erwerbsunfaehig : Wertung
   /-- Tag der Rechtskraft einer Verurteilung nach § 13 Abs 5 (nach § 16 Abs 13 sinngemäß: Tod des Beamten vorsätzlich
   herbeigeführt), falls es eine gibt. -/
-  toetungsurteil : Option Datum := none
+  toetungsurteil : Option Datum
 
 /-- § 16 Abs 1 bis 9: Anspruch auf Waisenversorgungsgenuss am Tag `tag` (ohne Ruhen). Ab dem 18. Geburtstag nur auf
 Antrag; Ausbildung, Familienbeihilfe und Freiwilligendienst reichen nur bis zum 27. Geburtstag, Erwerbsunfähigkeit
@@ -166,7 +166,7 @@ theorem parallel_doppelt (n : Nat) :
 /-- Beispielkind: 2004 geboren, in Ausbildung, mit Antrag. -/
 def musterkind : Kind :=
   { geburt := ⟨2004, 3, 1⟩, ruhegenussAnspruch := true, stiefkind := false, kinderzulage := true, antrag := true,
-    ausbildung := .ja, familienbeihilfe := false, freiwilligendienst := false, erwerbsunfaehig := .nein }
+    ausbildung := .ja, familienbeihilfe := false, freiwilligendienst := false, erwerbsunfaehig := .nein, toetungsurteil := none }
 
 /-- § 16: Grenzen am 18. und 27. Geburtstag und die einzelnen Wege. -/
 theorem anspruch_beispiele :

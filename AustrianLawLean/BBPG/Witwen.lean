@@ -105,7 +105,7 @@ structure Fall where
   toetungsurteil : Option Datum
   /-- Tag, an dem der Anspruch nach § 20 Abs 1 oder 2 erloschen ist (Verzicht, Ablösung, Wiederverehelichung). Ein
   Wiederaufleben nach § 20 Abs 5 rechnet `anspruch` nicht. -/
-  erloschenAm : Option Datum := none
+  erloschenAm : Option Datum
 
 /-- Dauer der Ehe mit Zusammenrechnung (§ 13 Abs 4): Reicht die letzte Ehe allein nicht und gab es eine frühere mit
 demselben Ehegatten, ist das Ergebnis `offen`, weil die Zählweise der Summe nicht genannt ist. -/
@@ -273,7 +273,7 @@ def musterfall : Fall :=
   { sterbetag := ⟨2026, 6, 1⟩, geburtUeberlebend := ⟨1996, 3, 1⟩, geburtBeamter := ⟨1990, 3, 1⟩, heirat := ⟨2024, 5, 1⟩,
     ruhegenussAnspruch := true, dienstunfallTod := false, kindAusEhe := false, kindLegitimiert := false,
     kindImHaushalt := false, eheImRuhestand := false, wiederImDienststand := false, fruehereEhe := false,
-    toetungsurteil := none }
+    toetungsurteil := none, erloschenAm := none }
 
 /-- § 13 Abs 2: Grenzen am 35. Geburtstag und am zehnten Jahrestag; mit Kind, Dienstunfall und früherer Ehe. -/
 theorem anspruch_beispiele :
