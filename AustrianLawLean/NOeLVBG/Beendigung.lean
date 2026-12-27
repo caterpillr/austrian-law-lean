@@ -38,6 +38,12 @@ Zitate:
 * **§ 63 Abs 6** (`LNO40058432`): „Eine Entlassung nach Abs. 2 kann nur binnen eines Monats nach Zugang der Entlassung bei Gericht angefochten
   werden.“
 
+## Rechtsprechung
+
+Am 27. 12. 2026 im RIS (Justiz, Rechtssätze) nach „Landes-Vertragsbedienstetengesetz UND Entlassung“ und „… UND Kündigung“ gesucht: kein
+Treffer. RS0029273 (Unverzüglichkeit der Kündigung von Vertragsbediensteten) ist im oberösterreichischen Modul zitiert und hier nicht
+gerechnet.
+
 ## Geltungsbeginn
 
 § 60 gilt in dieser Fassung seit 6. 1. 2026, in Abs 1 und 4 gleichlautend seit 16. 6. 2025; § 61 seit 17. 6. 2025 (lit i neu),
@@ -59,6 +65,8 @@ Zitate:
 
 ## Nicht modelliert
 
+* Vertragslehrer des Entlohnungsschemas II L: § 69 Abs 5 NÖ LVBG nimmt sie von § 61 Abs 2 lit f und § 62 aus. Die Funktionen setzen voraus,
+  dass die Person nicht darunter fällt.
 * § 60 Abs 1 lit a bis e und g (Einvernehmen, Übernahme, Dienstverhinderung von einem Jahr, nicht angenommenes Angebot, Tod), Abs 2 und 3.
 * § 63 Abs 2 Satz 3 (Unterbrechung der Fünf-Werktage-Frist), § 25 Abs 3 (Höhe der Entschädigung).
 
@@ -164,10 +172,10 @@ inductive Folge where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 60 Abs 4 Satz 2. `stichtag` = Tag der Entlassung; vor dem 17. 8. 2021 `none`. -/
-def entlassungFolge (stichtag : Datum) (entlassungsgrund kuendigungsgrund : Wertung) : Option Folge :=
+/-- § 60 Abs 4 Satz 2; es zählt nur der **angeführte** Entlassungsgrund. `stichtag` = Tag der Entlassung; vor dem 17. 8. 2021 `none`. -/
+def entlassungFolge (stichtag : Datum) (entlassungsgrund angefuehrtIstKuendigungsgrund : Wertung) : Option Folge :=
   if Datum.lt stichtag ⟨2021, 8, 17⟩ then none else some <|
-    match entlassungsgrund, kuendigungsgrund with
+    match entlassungsgrund, angefuehrtIstKuendigungsgrund with
     | .ja, _ => .entlassung
     | .nein, .ja => .alsKuendigung
     | .nein, .nein => .unwirksam
@@ -186,10 +194,11 @@ def anfechtungsEnde (zugang : Datum) : Option Ende :=
   if Datum.lt zugang ⟨2021, 8, 17⟩ then none else some (monatsfrist zugang 1)
 
 /-- Wirkt die Beendigung endgültig? Nicht angefochten bis zum Ende: ja, auch wenn sie rechtsunwirksam war; die Entschädigung nach
-§ 25 Abs 3 entfällt dann. `nein` = noch nicht endgültig. -/
-def endgueltigWirksam (zugang : Datum) (angefochten : Bool) (heute : Datum) : Option Wertung :=
+§ 25 Abs 3 entfällt dann. `nein` = noch nicht endgültig. Gilt für die Kündigung nach § 61 Abs 1 und die Entlassung nach § 63 Abs 2;
+`rechtzeitigAngefochten` heißt: innerhalb der Frist bei Gericht. -/
+def endgueltigWirksam (zugang : Datum) (rechtzeitigAngefochten : Bool) (heute : Datum) : Option Wertung :=
   (anfechtungsEnde zugang).map fun e =>
-    if angefochten then .nein
+    if rechtzeitigAngefochten then .nein
     else match e.rechtzeitig (Datum.toTag heute) with
       | .ja => .nein
       | .nein => .ja

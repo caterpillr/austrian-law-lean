@@ -61,14 +61,16 @@ Die Kündigungsgründe prüft `grundAusAm` erst ab 1. 8. 2021. § 51 und § 53 g
 * **Die Kündigungsgründe sind nur Beispiele.** Trägt keine Ziffer, ist der Grund `offen`, nicht „nein“ (`ziffer_nie_nein_allein`).
 * **Befristung mit bestimmter Arbeit unter sechs Monaten: die zwei Bestimmungen decken sich nicht.** § 53 Abs 4 erlaubt die
   Vereinbarung, § 51 Abs 1 Z 7 nennt für die Kündigung nur die Dauer über sechs Monate und die Vertretung (`bestimmte_arbeit_offen`).
-* **Entlassung ohne Entlassungsgrund.** Liegt ein Kündigungsgrund vor, wirkt sie als Kündigung, sonst ist sie rechtsunwirksam, beides
+* **Entlassung ohne Entlassungsgrund.** Ist der angeführte Grund ein Kündigungsgrund, wirkt sie als Kündigung, sonst ist sie rechtsunwirksam, beides
   aber erst mit der Feststellung durch das Gericht.
 
 ## Nicht modelliert
 
+* Vertragslehrpersonen der Entlohnungsschemata II L: § 71 Oö. LVBG weicht ab (§ 53 Abs 2 Z 7 gilt nicht für Teilbeschäftigte, Frist ein Monat,
+  keine freie Zeit zur Stellensuche). Die Funktionen gelten für sie nicht.
 * § 51 Abs 1 Z 1 bis 4 und 6, 9 (Tod, Einvernehmen, Übernahme, Richteramt, Abberufung) und § 51 Abs 4, § 51a.
 * § 55 Abs 1 (vorzeitige Auflösung befristeter Verhältnisse, vereinbarte Kündigungsmöglichkeit), die Unverzüglichkeit der Entlassung.
-* § 51 Abs 6 Satz 3 (Rückversetzung) und die Verjährung der Ansprüche.
+* § 51 Abs 6 Satz 2 (Fristbeginn mit der Fälligkeit späterer Ansprüche), Satz 3 (Rückversetzung) und die Verjährung der Ansprüche.
 * Ob eine „Woche“ ab dem Zugang oder die Kalenderwoche gemeint ist: `Grundlagen.Kuendigungstermin` rechnet beide.
 
 -/
@@ -169,9 +171,10 @@ def befristetKuendbar (stichtag : Datum) (b : Befristet) : Option Wertung :=
     else if b.bestimmteArbeit then .offen else .nein
 
 /-- § 53 Abs 4 Satz 2: Ist die Vereinbarung getroffen (und zulässig), kann auch die bzw. der Bedienstete ohne Angabe von Gründen kündigen.
-Ohne zulässige Vereinbarung sagt der Text dazu nichts (`none`). -/
+Ohne zulässige Vereinbarung sagt der Text dazu nichts (`none`); ebenso `none` nur bei bestimmter Arbeit bis sechs Monate, weil § 51
+Abs 1 Z 7 die Kündigung dort nicht nennt. -/
 def bediensteteOhneGrund (stichtag : Datum) (b : Befristet) : Option Bool :=
-  if Datum.le ⟨2021, 8, 1⟩ stichtag && b.gruendeVereinbart && (b.vertretung || b.bestimmteArbeit || b.ueberSechsMonate) then some true else none
+  if Datum.le ⟨2021, 8, 1⟩ stichtag && b.gruendeVereinbart && (b.vertretung || b.ueberSechsMonate) then some true else none
 
 /-! ## § 55 Abs 2 und § 51 Abs 3: Entlassung -/
 
@@ -214,10 +217,11 @@ inductive Folge where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 51 Abs 3 Satz 2: erst der Entlassungsgrund, dann der Kündigungsgrund. `stichtag` ist der Tag der Entlassung; vor dem 1. 8. 2021 `none`. -/
-def entlassungFolge (stichtag : Datum) (entlassungsgrund kuendigungsgrund : Wertung) : Option Folge :=
+/-- § 51 Abs 3 Satz 2: erst der Entlassungsgrund, dann die Frage, ob der in der Entlassung
+**angeführte** Auflösungsgrund ein Kündigungsgrund ist (ein anderer, nicht angeführter Grund zählt nicht). `stichtag` ist der Tag der Entlassung; vor dem 1. 8. 2021 `none`. -/
+def entlassungFolge (stichtag : Datum) (entlassungsgrund angefuehrtIstKuendigungsgrund : Wertung) : Option Folge :=
   if Datum.lt stichtag ⟨2021, 8, 1⟩ then none else some <|
-    match entlassungsgrund, kuendigungsgrund with
+    match entlassungsgrund, angefuehrtIstKuendigungsgrund with
     | .ja, _ => .entlassung
     | .nein, .ja => .alsKuendigung
     | .nein, .nein => .unwirksam
@@ -235,10 +239,12 @@ def fristende (zugang : Datum) (f : OoeLVBG.Kuendigung.Frist) : Option Ende :=
 /-- § 54 Abs 1a: Wer im Anschluss an eine Karenz kündigt, muss die Frist des Abs 1 nicht einhalten, wenn die Kündigung zwei Monate vor
 Ablauf der Karenz erklärt wird (`karenzende` = letzter Karenztag; zurückgerechnet wird vom Tag danach). Lesart für zurückgerechnete
 Fristen: Fällt der letzte Tag auf einen freien Tag, ist nach dem vorangehenden Werktag bis zum Tag nach dem rechnerischen Ende `offen`.
-Verzichtet der Dienstgeber, gilt sie jedenfalls. Vor dem 1. 1. 2015 `none`. -/
-def karenzKuendigungOhneFrist (erklaert karenzende : Datum) (verzichtet : Bool) : Option Wertung :=
+`anschlussAnKarenz`: das Dienstverhältnis soll mit Wirksamkeit unmittelbar im Anschluss an eine Karenz nach dem (Oö.) MSchG, (Oö.) VKG
+oder § 48 Abs 4 Z 1 enden. Verzichtet der Dienstgeber, gilt die Ausnahme auch bei späterer Erklärung. Vor dem 1. 1. 2015 `none`. -/
+def karenzKuendigungOhneFrist (anschlussAnKarenz : Bool) (erklaert karenzende : Datum) (verzichtet : Bool) : Option Wertung :=
   if Datum.lt erklaert ⟨2015, 1, 1⟩ then none else some <|
-    if verzichtet then .ja
+    if !anschlussAnKarenz then .nein
+    else if verzichtet then .ja
     else
       let letzter := Datum.toTag (monateZurueck karenzende.folgetag 2).vortag
       let e := Fristfunktion.rueckwaerts.ende argKalender letzter
@@ -251,7 +257,7 @@ Gleitpension. -/
 def stellensucheMinuten (durchDienstgeber verlangt pensionsanspruch bescheinigung gleitpension : Bool) (stunden vollzeit : Nat) : Nat :=
   if !durchDienstgeber || !verlangt then 0
   else if pensionsanspruch && bescheinigung && !gleitpension then 0
-  else 8 * 60 * stunden / vollzeit
+  else (8 * 60 * stunden + vollzeit - 1) / vollzeit
 
 /-! ## § 55 Abs 3 und 4: Auflösung kraft Gesetzes -/
 
@@ -277,14 +283,18 @@ def verlustLoestAuf (verlorenAt : Bool) (rest : Staat) (nachsichtVorher inlaende
 /-! ## § 51 Abs 5 bis 7: Verlängerung und Klagefristen -/
 
 /-- § 51 Abs 5: Verlängerung über den 780. Lebensmonat hinaus. Vereinbart spätestens sechs Monate vor dem bisherigen Ende, um höchstens
-zwölf Monate, aus wichtigem dienstlichem Interesse, längstens bis zum 840. Lebensmonat. Vereinbarungen vor dem 1. 8. 2021: `none`. -/
+zwölf Monate, aus wichtigem dienstlichem Interesse, längstens bis zum 840. Lebensmonat. Vereinbarungen vor dem 1. 8. 2021: `none`. Endet die Verlängerung genau am 70. Geburtstag, ist es `offen`: Der 840. Lebensmonat ist mit
+dessen Beginn vollendet (§ 903 ABGB). -/
 def verlaengerungZulaessig (geburt bisherEnde neuEnde vereinbartAm : Datum) (interesse : Wertung) : Option Wertung :=
   if Datum.lt vereinbartAm ⟨2021, 8, 1⟩ then none else some <|
     if Datum.le (vereinbartAm.plusMonate 6) bisherEnde && Datum.le neuEnde (bisherEnde.plusMonate 12)
-        && Datum.le neuEnde (geburt.plusMonate 840) then interesse else .nein
+        && Datum.le neuEnde (geburt.plusMonate 840) then
+      if neuEnde = geburt.plusMonate 840 then (match interesse with | .nein => .nein | _ => .offen) else interesse
+    else .nein
 
 /-- § 51 Abs 6 und 7: letzter Tag der Klagefrist. Allgemein sechs Monate ab dem Zugang der Beendigungserklärung; die Unwirksamkeit einer
-Entlassung binnen einem Monat nach dem Ende. `none` vor dem 1. 8. 2021. -/
+Entlassung binnen einem Monat nach dem Ende. `none` vor dem 1. 8. 2021. Nur für Ansprüche, die nicht erst später fällig werden
+(Abs 6 Satz 2: sonst ab der Fälligkeit, hier nicht gerechnet). -/
 def klageEnde (entlassungUnwirksam : Bool) (zugang beendigung : Datum) : Option Ende :=
   if Datum.lt zugang ⟨2021, 8, 1⟩ then none
   else some (if entlassungUnwirksam then monatsfrist beendigung 1 else monatsfrist zugang 6)
@@ -314,7 +324,8 @@ theorem bestimmte_arbeit_offen :
     befristetKuendbar ⟨2027, 1, 1⟩ ⟨false, true, false, true⟩ = some .offen ∧ befristetKuendbar ⟨2027, 1, 1⟩ ⟨true, false, false, true⟩ = some .ja ∧
     befristetKuendbar ⟨2021, 8, 1⟩ ⟨false, false, true, true⟩ = some .ja ∧ befristetKuendbar ⟨2027, 1, 1⟩ ⟨true, true, true, false⟩ = some .nein ∧
     befristetKuendbar ⟨2021, 7, 31⟩ ⟨true, false, false, true⟩ = none ∧
-    bediensteteOhneGrund ⟨2027, 1, 1⟩ ⟨false, true, false, true⟩ = some true ∧ bediensteteOhneGrund ⟨2027, 1, 1⟩ ⟨true, true, true, false⟩ = none ∧
+    bediensteteOhneGrund ⟨2027, 1, 1⟩ ⟨false, true, false, true⟩ = none ∧
+    bediensteteOhneGrund ⟨2027, 1, 1⟩ ⟨true, false, false, true⟩ = some true ∧ bediensteteOhneGrund ⟨2027, 1, 1⟩ ⟨true, true, true, false⟩ = none ∧
     bediensteteOhneGrund ⟨2021, 7, 31⟩ ⟨true, false, false, true⟩ = none := by decide
 
 /-- Die Tafel des § 51 Abs 3 an den vier entschiedenen und offenen Kombinationen und vor der Geltung. -/
@@ -337,14 +348,15 @@ theorem fristende_beispiele :
 /-- § 54 Abs 1a an der Grenze (Karenz bis 31. August 2027: letzter Tag 30. Juni, ein Mittwoch), mit Verzicht, und bei Karenz bis
 31. Juli 2027 (letzter Tag 31. Mai, ein Montag) sowie bis 26. Februar 2027 (letzter Tag 26. Dezember 2026, ein Feiertag am Samstag). -/
 theorem karenz_grenzen :
-    karenzKuendigungOhneFrist ⟨2027, 6, 30⟩ ⟨2027, 8, 31⟩ false = some .ja ∧
-    karenzKuendigungOhneFrist ⟨2027, 7, 1⟩ ⟨2027, 8, 31⟩ false = some .offen ∧
-    karenzKuendigungOhneFrist ⟨2027, 7, 2⟩ ⟨2027, 8, 31⟩ false = some .nein ∧
-    karenzKuendigungOhneFrist ⟨2027, 8, 20⟩ ⟨2027, 8, 31⟩ true = some .ja ∧
-    karenzKuendigungOhneFrist ⟨2027, 5, 31⟩ ⟨2027, 7, 31⟩ false = some .ja ∧
-    karenzKuendigungOhneFrist ⟨2026, 12, 24⟩ ⟨2027, 2, 26⟩ false = some .ja ∧
-    karenzKuendigungOhneFrist ⟨2026, 12, 26⟩ ⟨2027, 2, 26⟩ false = some .offen ∧
-    karenzKuendigungOhneFrist ⟨2014, 12, 31⟩ ⟨2015, 8, 31⟩ true = none := by decide +kernel
+    karenzKuendigungOhneFrist true ⟨2027, 6, 30⟩ ⟨2027, 8, 31⟩ false = some .ja ∧
+    karenzKuendigungOhneFrist true ⟨2027, 7, 1⟩ ⟨2027, 8, 31⟩ false = some .offen ∧
+    karenzKuendigungOhneFrist true ⟨2027, 7, 2⟩ ⟨2027, 8, 31⟩ false = some .nein ∧
+    karenzKuendigungOhneFrist true ⟨2027, 8, 20⟩ ⟨2027, 8, 31⟩ true = some .ja ∧
+    karenzKuendigungOhneFrist true ⟨2027, 5, 31⟩ ⟨2027, 7, 31⟩ false = some .ja ∧
+    karenzKuendigungOhneFrist true ⟨2026, 12, 24⟩ ⟨2027, 2, 26⟩ false = some .ja ∧
+    karenzKuendigungOhneFrist true ⟨2026, 12, 26⟩ ⟨2027, 2, 26⟩ false = some .offen ∧
+    karenzKuendigungOhneFrist true ⟨2014, 12, 31⟩ ⟨2015, 8, 31⟩ true = none ∧
+    karenzKuendigungOhneFrist false ⟨2027, 6, 1⟩ ⟨2027, 8, 31⟩ true = some .nein := by decide +kernel
 
 /-- Vollzeit acht Stunden, halbe Stelle vier, und die Ausnahme des Abs 3 mit ihrer Rückausnahme. -/
 theorem stellensuche_beispiele :
@@ -368,10 +380,11 @@ theorem verlust_beispiele :
 
 /-- § 51 Abs 5: sechs Monate Vorlauf, höchstens zwölf Monate, höchstens 840 Lebensmonate. -/
 theorem verlaengerung_grenzen :
+    verlaengerungZulaessig ⟨1958, 1, 15⟩ ⟨2027, 1, 15⟩ ⟨2028, 1, 15⟩ ⟨2026, 7, 15⟩ .ja = some .offen ∧
     verlaengerungZulaessig ⟨1962, 1, 15⟩ ⟨2027, 1, 15⟩ ⟨2028, 1, 15⟩ ⟨2026, 7, 15⟩ .ja = some .ja ∧
     verlaengerungZulaessig ⟨1962, 1, 15⟩ ⟨2027, 1, 15⟩ ⟨2028, 1, 15⟩ ⟨2026, 7, 16⟩ .ja = some .nein ∧
     verlaengerungZulaessig ⟨1962, 1, 15⟩ ⟨2027, 1, 15⟩ ⟨2028, 1, 16⟩ ⟨2026, 7, 15⟩ .ja = some .nein ∧
-    verlaengerungZulaessig ⟨1958, 1, 15⟩ ⟨2027, 1, 15⟩ ⟨2028, 1, 15⟩ ⟨2026, 7, 15⟩ .ja = some .ja ∧
+    verlaengerungZulaessig ⟨1958, 1, 16⟩ ⟨2027, 1, 15⟩ ⟨2028, 1, 15⟩ ⟨2026, 7, 15⟩ .ja = some .ja ∧
     verlaengerungZulaessig ⟨1957, 12, 15⟩ ⟨2027, 1, 15⟩ ⟨2028, 1, 15⟩ ⟨2026, 7, 15⟩ .ja = some .nein ∧
     verlaengerungZulaessig ⟨1962, 1, 15⟩ ⟨2027, 1, 15⟩ ⟨2028, 1, 15⟩ ⟨2021, 7, 31⟩ .ja = none := by decide
 
