@@ -102,6 +102,7 @@ from markdown.extensions.toc import slugify as toc_slugify  # Anker wie im Inhal
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import rechtsprechung_seite  # noqa: E402  (Rechtsprechung als Tabelle und Detailseiten)
+import laendervertraege  # noqa: E402  (Verträge mit anderen Ländern)
 from koerperschaften import (KOERPER_GRUPPEN, koerper_ist_mindestens, koerper_laden, koerper_summen, koerper_zahl,
                              link_zahlen, ziele, zuordnung)  # noqa: E402
 REPO = "https://github.com/haraldschilly/austrian-law-lean"
@@ -167,6 +168,10 @@ UEBERSICHT_GRUPPEN = [
         ("site/zelten-baeume.md", "zelten-baeume.html", "Zelten und Bäume fällen", "Zelten, Wohnmobil, Baumschutz: die neun Länder nebeneinander."),
         ("site/schutzgebiete.md", "schutzgebiete.html", "Nationalparks und Schutzgebiete", "Was darf man in Nationalparks und Naturschutzgebieten? Die Länder nebeneinander."),
         ("site/jagd-fischerei.md", "jagd-fischerei.html", "Jagen und Fischen", "Welche Karte, ab welchem Alter, Jagd auf eigenem Grund: die neun Länder nebeneinander."),
+    ]),
+    ("Andere Länder", [
+        ("site/vertraege.md", "vertraege.html", "Verträge mit anderen Ländern", "Mit welchem Land hat Österreich worüber einen Vertrag, nach Thema und Land."),
+        ("site/rechtshilfe.md", "rechtshilfe.html", "Rechtshilfe und Auslieferung", "Auf welchen Vertrag sich Österreich mit einem Land bei Auslieferung und Rechtshilfe beruft."),
     ]),
     ("Beruf und Organisationen", [
         (None, "koerperschaften.html", "Kammern und Gesellschaften", "Was Gesetze gründen: Kammern, Universitäten, Fonds, GmbHs, mit Anzahl und Gesetz."),
@@ -294,7 +299,7 @@ LESER_SEITEN = [
 ]
 MIT_INHALTSVERZEICHNIS = ("inhalt.html", "gesetze.html", "grundrechte.html", "befunde.html", "spannungen.html", "fehler.html", "ris-abweichungen.html", "fragen.html", "faelle.html",
                           "praxisfaelle.html", "steuern.html", "koerperschaften.html", "richtlinien.html", "pruefungen.html", "ausprobieren.html", "plan.html",
-                          "verwandte.html", "ueber.html")
+                          "verwandte.html", "ueber.html", "vertraege.html")
 
 
 def link(href: str, basis: str = "") -> str:
@@ -3363,6 +3368,7 @@ def main() -> None:
                 text = text.replace(f"<!-- {name} -->", erzeugen())
         text = text.replace("<!-- KENNZAHLEN -->", kennzahlen())
         text = text.replace("<!-- STAND -->", rechtsstand())
+        text = laendervertraege.einsetzen(text)
         if "<!-- SPANNUNGEN -->" in text:
             text = text.replace("<!-- SPANNUNGEN -->", spannungen_md(spannung_liste, spannung_uebersichten))
         if "<!-- FEHLER -->" in text:

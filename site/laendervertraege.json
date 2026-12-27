@@ -1,0 +1,2356 @@
+{
+ "hinweis": "Daten der Seiten vertraege.html und rechtshilfe.html (tools/laendervertraege.py). Titel und Typ kommen aus site/umfang.json, Fundstellen aus den Kopfdaten des RIS (Abruf 27. 12. 2026).",
+ "stand": "2026-12-27",
+ "laender": {
+  "BRD": {
+   "art": "land",
+   "name": "Deutschland"
+  },
+  "IAEO": {
+   "art": "org",
+   "name": "Internationale Atomenergie-Organisation (IAEO)"
+  },
+  "Russische Föderation": {
+   "art": "land",
+   "name": "Russland"
+  },
+  "Polen": {
+   "art": "land",
+   "name": "Polen"
+  },
+  "Ägypten": {
+   "art": "land",
+   "name": "Ägypten"
+  },
+  "UNO": {
+   "art": "org",
+   "name": "Vereinte Nationen (UNO)"
+  },
+  "UNIDO": {
+   "art": "org",
+   "name": "UNIDO"
+  },
+  "Liechtenstein": {
+   "art": "land",
+   "name": "Liechtenstein"
+  },
+  "Heiliger Stuhl": {
+   "art": "land",
+   "name": "Heiliger Stuhl (Vatikan)"
+  },
+  "Bulgarien": {
+   "art": "land",
+   "name": "Bulgarien"
+  },
+  "Slowakei": {
+   "art": "land",
+   "name": "Slowakei"
+  },
+  "Ungarn": {
+   "art": "land",
+   "name": "Ungarn"
+  },
+  "Tschechische R": {
+   "art": "land",
+   "name": "Tschechien"
+  },
+  "Vereinigtes Königreich": {
+   "art": "land",
+   "name": "Vereinigtes Königreich"
+  },
+  "Belgien": {
+   "art": "land",
+   "name": "Belgien"
+  },
+  "Spanien": {
+   "art": "land",
+   "name": "Spanien"
+  },
+  "OSZE": {
+   "art": "org",
+   "name": "OSZE"
+  },
+  "Frankreich": {
+   "art": "land",
+   "name": "Frankreich"
+  },
+  "Deutschland": {
+   "art": "land",
+   "name": "Deutschland"
+  },
+  "Italien": {
+   "art": "land",
+   "name": "Italien"
+  },
+  "Griechenland": {
+   "art": "land",
+   "name": "Griechenland"
+  },
+  "BR Jugoslawien": {
+   "art": "frueher",
+   "name": "Bundesrepublik Jugoslawien"
+  },
+  "Jugoslawien": {
+   "art": "frueher",
+   "name": "Jugoslawien"
+  },
+  "Slowenien": {
+   "art": "land",
+   "name": "Slowenien"
+  },
+  "Kroatien": {
+   "art": "land",
+   "name": "Kroatien"
+  },
+  "Nordmazedonien": {
+   "art": "land",
+   "name": "Nordmazedonien"
+  },
+  "Montenegro": {
+   "art": "land",
+   "name": "Montenegro"
+  },
+  "Kosovo": {
+   "art": "land",
+   "name": "Kosovo"
+  },
+  "Bosnien-Herzegowina": {
+   "art": "land",
+   "name": "Bosnien und Herzegowina"
+  },
+  "Serbien": {
+   "art": "land",
+   "name": "Serbien"
+  },
+  "Usbekistan": {
+   "art": "land",
+   "name": "Usbekistan"
+  },
+  "Finnland": {
+   "art": "land",
+   "name": "Finnland"
+  },
+  "Schweiz": {
+   "art": "land",
+   "name": "Schweiz"
+  },
+  "Dänemark": {
+   "art": "land",
+   "name": "Dänemark"
+  },
+  "Rumänien": {
+   "art": "land",
+   "name": "Rumänien"
+  },
+  "Norwegen": {
+   "art": "land",
+   "name": "Norwegen"
+  },
+  "Estland": {
+   "art": "land",
+   "name": "Estland"
+  },
+  "Türkei": {
+   "art": "land",
+   "name": "Türkei"
+  },
+  "OPEC": {
+   "art": "org",
+   "name": "OPEC"
+  },
+  "Niederlande": {
+   "art": "land",
+   "name": "Niederlande"
+  },
+  "Brasilien": {
+   "art": "land",
+   "name": "Brasilien"
+  },
+  "UdSSR": {
+   "art": "frueher",
+   "name": "Sowjetunion (UdSSR)"
+  },
+  "Korea/R": {
+   "art": "land",
+   "name": "Südkorea"
+  },
+  "Israel": {
+   "art": "land",
+   "name": "Israel"
+  },
+  "Tunesien": {
+   "art": "land",
+   "name": "Tunesien"
+  },
+  "San Marino": {
+   "art": "land",
+   "name": "San Marino"
+  },
+  "Pakistan": {
+   "art": "land",
+   "name": "Pakistan"
+  },
+  "Luxemburg": {
+   "art": "land",
+   "name": "Luxemburg"
+  },
+  "Portugal": {
+   "art": "land",
+   "name": "Portugal"
+  },
+  "Kanada": {
+   "art": "land",
+   "name": "Kanada"
+  },
+  "Zypern": {
+   "art": "land",
+   "name": "Zypern"
+  },
+  "China": {
+   "art": "land",
+   "name": "China"
+  },
+  "Südafrika": {
+   "art": "land",
+   "name": "Südafrika"
+  },
+  "Indien": {
+   "art": "land",
+   "name": "Indien"
+  },
+  "Kuwait": {
+   "art": "land",
+   "name": "Kuwait"
+  },
+  "Vereinigte Arabische Emirate": {
+   "art": "land",
+   "name": "Vereinigte Arabische Emirate"
+  },
+  "Mongolei": {
+   "art": "land",
+   "name": "Mongolei"
+  },
+  "Georgien": {
+   "art": "land",
+   "name": "Georgien"
+  },
+  "Barbados": {
+   "art": "land",
+   "name": "Barbados"
+  },
+  "Vietnam": {
+   "art": "land",
+   "name": "Vietnam"
+  },
+  "Chile": {
+   "art": "land",
+   "name": "Chile"
+  },
+  "Albanien": {
+   "art": "land",
+   "name": "Albanien"
+  },
+  "Japan": {
+   "art": "land",
+   "name": "Japan"
+  },
+  "Québec": {
+   "art": "land",
+   "name": "Kanada"
+  },
+  "Argentinien": {
+   "art": "land",
+   "name": "Argentinien"
+  },
+  "Schweden": {
+   "art": "land",
+   "name": "Schweden"
+  },
+  "Thailand": {
+   "art": "land",
+   "name": "Thailand"
+  },
+  "Indonesien": {
+   "art": "land",
+   "name": "Indonesien"
+  },
+  "USA": {
+   "art": "land",
+   "name": "USA"
+  },
+  "Ukraine": {
+   "art": "land",
+   "name": "Ukraine"
+  },
+  "Mexiko": {
+   "art": "land",
+   "name": "Mexiko"
+  },
+  "Aserbaidschan": {
+   "art": "land",
+   "name": "Aserbaidschan"
+  },
+  "Armenien": {
+   "art": "land",
+   "name": "Armenien"
+  },
+  "Litauen": {
+   "art": "land",
+   "name": "Litauen"
+  },
+  "Kasachstan": {
+   "art": "land",
+   "name": "Kasachstan"
+  },
+  "Kuba": {
+   "art": "land",
+   "name": "Kuba"
+  },
+  "Venezuela": {
+   "art": "land",
+   "name": "Venezuela"
+  },
+  "Lettland": {
+   "art": "land",
+   "name": "Lettland"
+  },
+  "Neuseeland": {
+   "art": "land",
+   "name": "Neuseeland"
+  },
+  "Katar": {
+   "art": "land",
+   "name": "Katar"
+  },
+  "Island": {
+   "art": "land",
+   "name": "Island"
+  },
+  "Irland": {
+   "art": "land",
+   "name": "Irland"
+  },
+  "Malta": {
+   "art": "land",
+   "name": "Malta"
+  },
+  "Philippinen": {
+   "art": "land",
+   "name": "Philippinen"
+  },
+  "Malaysia": {
+   "art": "land",
+   "name": "Malaysia"
+  },
+  "Belarus": {
+   "art": "land",
+   "name": "Belarus"
+  },
+  "Singapur": {
+   "art": "land",
+   "name": "Singapur"
+  },
+  "Kirgisistan": {
+   "art": "land",
+   "name": "Kirgisistan"
+  },
+  "Iran": {
+   "art": "land",
+   "name": "Iran"
+  },
+  "Algerien": {
+   "art": "land",
+   "name": "Algerien"
+  },
+  "Saudi-Arabien": {
+   "art": "land",
+   "name": "Saudi-Arabien"
+  },
+  "Tadschikistan": {
+   "art": "land",
+   "name": "Tadschikistan"
+  },
+  "Ruanda": {
+   "art": "land",
+   "name": "Ruanda"
+  },
+  "Nepal": {
+   "art": "land",
+   "name": "Nepal"
+  },
+  "Belize": {
+   "art": "land",
+   "name": "Belize"
+  },
+  "Moldau": {
+   "art": "land",
+   "name": "Moldau"
+  },
+  "Marokko": {
+   "art": "land",
+   "name": "Marokko"
+  },
+  "Bahrain": {
+   "art": "land",
+   "name": "Bahrain"
+  },
+  "Turkmenistan": {
+   "art": "land",
+   "name": "Turkmenistan"
+  },
+  "Australien": {
+   "art": "land",
+   "name": "Australien"
+  },
+  "Russische F": {
+   "art": "land",
+   "name": "Russland"
+  },
+  "Libanon": {
+   "art": "land",
+   "name": "Libanon"
+  },
+  "Jemen": {
+   "art": "land",
+   "name": "Jemen"
+  },
+  "Namibia": {
+   "art": "land",
+   "name": "Namibia"
+  },
+  "Bangladesch": {
+   "art": "land",
+   "name": "Bangladesch"
+  },
+  "Jordanien": {
+   "art": "land",
+   "name": "Jordanien"
+  },
+  "Guatemala": {
+   "art": "land",
+   "name": "Guatemala"
+  },
+  "Vorb. Komm. für CTBTO": {
+   "art": "org",
+   "name": "Vorbereitende Kommission der Atomteststopp-Organisation (CTBTO)"
+  },
+  "Libyen": {
+   "art": "land",
+   "name": "Libyen"
+  },
+  "Äthiopien": {
+   "art": "land",
+   "name": "Äthiopien"
+  },
+  "ICPO-Interpol": {
+   "art": "org",
+   "name": "Interpol"
+  },
+  "Dominikanische R": {
+   "art": "land",
+   "name": "Dominikanische Republik"
+  },
+  "Nigeria": {
+   "art": "land",
+   "name": "Nigeria"
+  },
+  "Mauritius": {
+   "art": "land",
+   "name": "Mauritius"
+  },
+  "Joint Vienna Institut": {
+   "art": "org",
+   "name": "Joint Vienna Institute"
+  },
+  "Internationale Kommission": {
+   "art": "org",
+   "name": "Internationale Kommission zum Schutz der Donau"
+  },
+  "Ständiges Sekretariat": {
+   "art": "org",
+   "name": "Sekretariat der Alpenkonvention"
+  },
+  "Energiegemeinschaft": {
+   "art": "org",
+   "name": "Energiegemeinschaft"
+  },
+  "IACA": {
+   "art": "org",
+   "name": "Internationale Anti-Korruptionsakademie (IACA)"
+  },
+  "IOM": {
+   "art": "org",
+   "name": "Internationale Organisation für Migration (IOM)"
+  },
+  "Togo": {
+   "art": "land",
+   "name": "Togo"
+  },
+  "Bahamas": {
+   "art": "land",
+   "name": "Bahamas"
+  },
+  "Europäische Patentorganisation": {
+   "art": "org",
+   "name": "Europäische Patentorganisation"
+  },
+  "ICMPD": {
+   "art": "org",
+   "name": "Internationales Zentrum für Migrationspolitik (ICMPD)"
+  },
+  "Uruguay": {
+   "art": "land",
+   "name": "Uruguay"
+  },
+  "Sri Lanka": {
+   "art": "land",
+   "name": "Sri Lanka"
+  },
+  "Senegal": {
+   "art": "land",
+   "name": "Senegal"
+  },
+  "Internationaler Strafgerichtshof": {
+   "art": "org",
+   "name": "Internationaler Strafgerichtshof"
+  },
+  "Panama": {
+   "art": "land",
+   "name": "Panama"
+  },
+  "Laos": {
+   "art": "land",
+   "name": "Laos"
+  },
+  "WIPO": {
+   "art": "org",
+   "name": "Weltorganisation für geistiges Eigentum (WIPO)"
+  },
+  "Macau": {
+   "art": "land",
+   "name": "Macau"
+  },
+  "Serbien/Montenegro": {
+   "art": "frueher",
+   "name": "Serbien und Montenegro"
+  },
+  "Oman": {
+   "art": "land",
+   "name": "Oman"
+  },
+  "Kenia": {
+   "art": "land",
+   "name": "Kenia"
+  },
+  "Gambia": {
+   "art": "land",
+   "name": "Gambia"
+  },
+  "Malediven": {
+   "art": "land",
+   "name": "Malediven"
+  },
+  "Brunei": {
+   "art": "land",
+   "name": "Brunei"
+  },
+  "Syrien": {
+   "art": "land",
+   "name": "Syrien"
+  },
+  "Korea/DVR": {
+   "art": "land",
+   "name": "Nordkorea"
+  },
+  "Seychellen": {
+   "art": "land",
+   "name": "Seychellen"
+  },
+  "Uganda": {
+   "art": "land",
+   "name": "Uganda"
+  },
+  "Tansania": {
+   "art": "land",
+   "name": "Tansania"
+  },
+  "Myanmar": {
+   "art": "land",
+   "name": "Myanmar"
+  },
+  "Bahrein": {
+   "art": "land",
+   "name": "Bahrain"
+  },
+  "UNESCO": {
+   "art": "org",
+   "name": "UNESCO"
+  },
+  "Irak": {
+   "art": "land",
+   "name": "Irak"
+  },
+  "Ghana": {
+   "art": "land",
+   "name": "Ghana"
+  },
+  "Mazdeonien": {
+   "art": "land",
+   "name": "Nordmazedonien"
+  },
+  "CERN": {
+   "art": "org",
+   "name": "CERN"
+  },
+  "Afghanistan": {
+   "art": "land",
+   "name": "Afghanistan"
+  },
+  "Schweiz, Liechtenstein": {
+   "art": "mehrere",
+   "partner": [
+    "Schweiz",
+    "Liechtenstein"
+   ]
+  },
+  "Bangladesh": {
+   "art": "land",
+   "name": "Bangladesch"
+  },
+  "Europ. Agentur f. d. Betriebsmanagement von IT-Großsystemen": {
+   "art": "eu",
+   "name": "Europäische Agentur für IT-Großsysteme"
+  },
+  "Bolivien": {
+   "art": "land",
+   "name": "Bolivien"
+  },
+  "Bhutan": {
+   "art": "land",
+   "name": "Bhutan"
+  },
+  "Agentur der EU für Grundrechte": {
+   "art": "eu",
+   "name": "Agentur der EU für Grundrechte"
+  },
+  "Europ. Weltraumorg.": {
+   "art": "org",
+   "name": "Europäische Weltraumorganisation (ESA)"
+  },
+  "Jugoslawien/BR": {
+   "art": "frueher",
+   "name": "Bundesrepublik Jugoslawien"
+  },
+  "OPCW": {
+   "art": "org",
+   "name": "Organisation für das Verbot chemischer Waffen (OPCW)"
+  },
+  "NATO, FYROM": {
+   "art": "mehrere",
+   "partner": [
+    "NATO",
+    "Nordmazedonien"
+   ]
+  },
+  "WHO": {
+   "art": "org",
+   "name": "Weltgesundheitsorganisation (WHO)"
+  },
+  "Monaco": {
+   "art": "land",
+   "name": "Monaco"
+  },
+  "Andorra": {
+   "art": "land",
+   "name": "Andorra"
+  },
+  "St. Vincent/Grenadinen": {
+   "art": "land",
+   "name": "St. Vincent und die Grenadinen"
+  },
+  "Paraguay": {
+   "art": "land",
+   "name": "Paraguay"
+  },
+  "ESO": {
+   "art": "org",
+   "name": "Europäische Südsternwarte (ESO)"
+  },
+  "ICPO-INTERPOL": {
+   "art": "org",
+   "name": "Interpol"
+  },
+  "DDR": {
+   "art": "frueher",
+   "name": "DDR"
+  },
+  "Burkina Faso": {
+   "art": "land",
+   "name": "Burkina Faso"
+  },
+  "Malteser Ritterorden": {
+   "art": "org",
+   "name": "Malteserorden"
+  },
+  "Honduras": {
+   "art": "land",
+   "name": "Honduras"
+  },
+  "UNO, IAEO": {
+   "art": "mehrere",
+   "partner": [
+    "Vereinte Nationen (UNO)",
+    "Internationale Atomenergie-Organisation (IAEO)"
+   ]
+  },
+  "Rwanda": {
+   "art": "land",
+   "name": "Ruanda"
+  },
+  "Nicaragua": {
+   "art": "land",
+   "name": "Nicaragua"
+  },
+  "Mosambik": {
+   "art": "land",
+   "name": "Mosambik"
+  },
+  "Cabo Verde": {
+   "art": "land",
+   "name": "Kap Verde"
+  },
+  "Serbien-Montenegro": {
+   "art": "frueher",
+   "name": "Serbien und Montenegro"
+  },
+  "Sambia": {
+   "art": "land",
+   "name": "Sambia"
+  },
+  "Ecuador": {
+   "art": "land",
+   "name": "Ecuador"
+  },
+  "Burundi": {
+   "art": "land",
+   "name": "Burundi"
+  },
+  "El Salvador": {
+   "art": "land",
+   "name": "El Salvador"
+  },
+  "Costa Rica": {
+   "art": "land",
+   "name": "Costa Rica"
+  },
+  "Peru": {
+   "art": "land",
+   "name": "Peru"
+  },
+  "Zaire": {
+   "art": "land",
+   "name": "Kongo (früher Zaire)"
+  },
+  "USA, Ungarn": {
+   "art": "mehrere",
+   "partner": [
+    "USA",
+    "Ungarn"
+   ]
+  },
+  "Kommission der EG": {
+   "art": "eu",
+   "name": "Kommission der Europäischen Gemeinschaften"
+  },
+  "EG": {
+   "art": "eu",
+   "name": "Europäische Gemeinschaften"
+  },
+  "IBRD": {
+   "art": "org",
+   "name": "Weltbank (IBRD)"
+  },
+  "EUMETSAT": {
+   "art": "org",
+   "name": "EUMETSAT (Wettersatelliten)"
+  },
+  "Welt-Fremdenverkorg.": {
+   "art": "org",
+   "name": "Welttourismusorganisation"
+  },
+  "Kolumbien": {
+   "art": "land",
+   "name": "Kolumbien"
+  },
+  "Macao": {
+   "art": "land",
+   "name": "Macau"
+  },
+  "China VR": {
+   "art": "land",
+   "name": "China"
+  },
+  "ESA": {
+   "art": "org",
+   "name": "Europäische Weltraumorganisation (ESA)"
+  },
+  "NATO": {
+   "art": "org",
+   "name": "NATO"
+  },
+  "Europ. Zentrum für mittelfristige Wettervorhersage": {
+   "art": "org",
+   "name": "Europäisches Zentrum für mittelfristige Wettervorhersage"
+  },
+  "UNO, IAEO, UNIDO": {
+   "art": "mehrere",
+   "partner": [
+    "Vereinte Nationen (UNO)",
+    "Internationale Atomenergie-Organisation (IAEO)",
+    "UNIDO"
+   ]
+  },
+  "Jamaika": {
+   "art": "land",
+   "name": "Jamaika"
+  },
+  "Trinidad/Tobago": {
+   "art": "land",
+   "name": "Trinidad und Tobago"
+  },
+  "Elfenbeinküste": {
+   "art": "land",
+   "name": "Elfenbeinküste"
+  },
+  "Ecudaor": {
+   "art": "land",
+   "name": "Ecuador"
+  },
+  "Eu. Hochschulinstitut": {
+   "art": "eu",
+   "name": "Europäisches Hochschulinstitut"
+  },
+  "UNO, IAEO, u.a.": {
+   "art": "mehrere",
+   "partner": [
+    "Vereinte Nationen (UNO)",
+    "Internationale Atomenergie-Organisation (IAEO)"
+   ]
+  },
+  "Benin": {
+   "art": "land",
+   "name": "Benin"
+  }
+ },
+ "themen": [
+  {
+   "id": "rechtshilfe",
+   "name": "Rechtshilfe und Auslieferung",
+   "worum": "Hilfe zwischen Gerichten, Auslieferung, Strafvollstreckung, Urkunden und Urteile",
+   "seite": "rechtshilfe"
+  },
+  {
+   "id": "steuern",
+   "name": "Steuern und Zoll",
+   "worum": "Doppelbesteuerung, Auskünfte in Steuersachen, Zollhilfe",
+   "muster": "(?i:steuer)|Zoll|Abgaben|Finanzsachen|zollamtlich|FATCA|Versandverfahren|Gemeinschaftszoll"
+  },
+  {
+   "id": "soziales",
+   "name": "Soziale Sicherheit",
+   "worum": "Pensions-, Kranken- und Unfallversicherung, Fürsorge",
+   "muster": "(?i:soziale[nr]? sicherheit)|Sozialversicherung|Sozialhilfe|Fürsorge|Jugendwohlfahrt|Arbeitslosen|Unfallversicherung|Pension|Rentenversicherung|Krankenversicherung|Kriegsopfer|Versicherungszeiten|Familienbeihilfe|Kriegsbeschädigte|Sachleistungen|Gesundheitswesen"
+  },
+  {
+   "id": "reisen",
+   "name": "Reisen, Visum und Aufenthalt",
+   "worum": "Sichtvermerke, Grenzübertritt, Rückübernahme",
+   "muster": "Sichtvermerk|(?i:visum|visa)|Visen|Aufenthalt(?!sabkommen)|Rückübernahme|Übernahme von (Personen|illegal)|Rücknahme|Reisepass|Reisepäss|Reisedokument|Reiseverkehr|Grenzübertritt|Grenzverkehr|Personalausweis|Mobilitätspartnerschaft|Migration|Einreise|Niederlassung|Flüchtling|Schubabkommen|Durchbeförderung|Ausflugsverkehr|Touristenverkehr|Pa(ß|ss)zwang|343/2003|Asyl|Einbürgerung|Staatsangehörigkeits|touristischen Wegen"
+  },
+  {
+   "id": "arbeit",
+   "name": "Arbeit und Jugendaustausch",
+   "worum": "Gastarbeit, Praktika, Ferienarbeit junger Menschen",
+   "muster": "Gastarbeit|Praktikant|Arbeitskräfte|Beschäftigung|Jugendaustausch|Working Holiday|Ferialarbeit|Arbeitsprogramm für junge|Jugendmobilität|Austausch junger|Erwerbstätigkeit|Arbeitnehmer|Anwerbung|Ferien-Arbeit|Urlaubsarbeit|Arbeitsaufnahme|Schwarzarbeit"
+  },
+  {
+   "id": "luft",
+   "name": "Luftverkehr",
+   "worum": "Fluglinien und Luftraum",
+   "muster": "Luftverkehr|(?i:luftfahrt)|Luftfahr|Flug(?!linien)|Flüge|Luftraum|Lufttüchtig|Flughafen"
+  },
+  {
+   "id": "verkehr",
+   "name": "Straße, Bahn und Schifffahrt",
+   "worum": "Güter- und Personenverkehr, Grenzbahnhöfe, Brücken",
+   "muster": "Straßenverkehr|(?i:straße)|Güterverkehr|Personenverkehr|Personen- und Güter|Beförderung|Eisenbahn|Bahn\\b|Bahnhof|Schiffahrt|Schifffahrt|Schiffs|Binnenschiff|Binnenwasserstraßen|Kraftfahr|Führerschein|Verkehr auf der|Durchgangsverkehr|Transit(?!ursprung)|Autobahn|Brücke|(?i:tunnel)|Hafens|Verkehrsunfäll|Postdienste|Amateurfunk"
+  },
+  {
+   "id": "handel",
+   "name": "Investitionen und Handel",
+   "worum": "Investitionsschutz, Handel, Darlehen, Entwicklung, Tourismus",
+   "muster": "Investition|Kapitalanlagen|Finanzhilfe|Handel|(?i:wirtschaft)|Zahlungs|Waren|GATT|Clearing|Kredit|Gewerblicher Rechtsschutz|Marken|Ursprungsbezeichn|Herkunftsbezeich|(?i:urheber)|Schutzfrist|Patent|Versicherungsunternehm|Privatversicherung|Eich|Ursprungszeugnis|Lebensmittel|Veterinär|Tier|Pflanze|Entwicklungshilfe|Entwicklungszusammenarbeit|(?<![Ww]issenschaftlich-)(?<![Ww]issenschaftliche und )technische (und finanzielle )?Zusammenarbeit|finanzielle (und technische )?(Kooperation|Zusammenarbeit)|Garantieabkommen|Bürgschaft|Darlehen|Anleihe|Obligation|Auslandstitel|Schulden|Meistbegünstigung|Export|Import|Textil|Getreide|Erdgas|Erdöl|Gasversorgung|Fremdenverkehr|Tourismus|touristische|ERP|Punzen|Meßgeräte|Wettbewerb|EG - Abkommen"
+  },
+  {
+   "id": "kultur",
+   "name": "Kultur, Bildung und Forschung",
+   "worum": "Schulen, Universitäten, akademische Grade, Wissenschaft",
+   "muster": "(?i:kultur)|(?i:wissenschaftlich(?!.*wirtschaft))|Bildung|Erziehung|Hochschul|Universität|akademische|Studien|Schul(?!den)|Forschung|Jugend|Sport|Archiv|Denkmal|Gleichwertigkeit|Reifezeugnis|Facharzt|Ärzte|Museum|(?i:film)|audiovisuel|Lycée|Raumflug|ASTP|Satelliten|Büchersammlung|geistige Zusammenarbeit|Geologische"
+  },
+  {
+   "id": "polizei",
+   "name": "Polizei und Sicherheit",
+   "worum": "Polizeiliche Zusammenarbeit, Geheimschutz, Militär",
+   "muster": "(?i:polizei)|Kriminalität|Terror|Sicherheit|Suchtmittel|Suchtgift|Drogen|Menschenhandel|Verbrechen|Straftaten|Erträge aus|Militär|militär|Streitkräfte|Truppen|Verteidigung|Verschlusssachen|klassifizierte|Geheim|Schutz von Informationen|Rüstung|Bundesheer|BMLV|NATO|KFOR|United Nations Interim|Resolute|RECAMP|Gefängnispersonal|Häftlinge|Kontaktdienststelle|Gemeinsamen? Zentrum|chemischer Waffen"
+  },
+  {
+   "id": "katastrophe",
+   "name": "Katastrophenhilfe",
+   "worum": "Hilfe bei Katastrophen, Rettungsdienst, Atomunfälle",
+   "muster": "(?i:katastroph)|Unglücksfäll|Zivilschutz|Rettung|Ambulanz|(?i:nuklear)|Strahlen|kerntechnisch|Kerntechnisch"
+  },
+  {
+   "id": "grenze",
+   "name": "Grenze und Gewässer",
+   "worum": "Verlauf der Staatsgrenze, Grenzabfertigung, Flüsse, Umwelt",
+   "muster": "Grenz|(?i:grenz)|Gewässer|Wasser|Donau|\\bRhein|Inn\\b|\\bMur|March|Thaya|Fischerei|Bodensee|Umwelt|Jagd|Forst|Kraftwerk|Salzach|Einforstung"
+  },
+  {
+   "id": "diplomaten",
+   "name": "Diplomaten und Konsulate",
+   "worum": "Konsularverträge, Amtssitze, Vorrechte",
+   "muster": "Amtssitz|(?i:konsular|konsul)|Diplomat|diplomat|Botschaft|Privilegien|Immunität|Vorrechte|Kulturinstitut|Generalkonsul|Sitz |UNO-City|Vertretung"
+  },
+  {
+   "id": "sonstiges",
+   "name": "Sonstiges",
+   "worum": "Was sich nicht sicher zuordnen lässt"
+  }
+ ],
+ "zuordnung": {
+  "10005694": "rechtshilfe",
+  "20004398": "rechtshilfe",
+  "20000056": "rechtshilfe",
+  "10002980": "sonstiges",
+  "20002217": "diplomaten",
+  "20006784": "kultur"
+ },
+ "partner_abweichend": {
+  "10002535": "Bahamas"
+ },
+ "seiten": {
+  "rechtshilfe": {
+   "datei": "rechtshilfe.html",
+   "spalten": [
+    {
+     "id": "straf",
+     "name": "Rechtshilfe in Strafsachen"
+    },
+    {
+     "id": "auslieferung",
+     "name": "Auslieferung"
+    },
+    {
+     "id": "ueberstellung",
+     "name": "Überstellung und Strafvollstreckung"
+    },
+    {
+     "id": "zivil",
+     "name": "Zivilsachen"
+    }
+   ],
+   "eintraege": {
+    "10001738": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urkunden",
+     "fundstelle": "RGBl. Nr. 340/1917",
+     "zusatz": null
+    },
+    "10001757": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urkunden",
+     "fundstelle": "BGBl. Nr. 139/1924",
+     "zusatz": null
+    },
+    "10001772": {
+     "spalten": [
+      "straf",
+      "auslieferung"
+     ],
+     "art": "Auslieferung und Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 158/1928",
+     "zusatz": null
+    },
+    "10001803": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 45/1932",
+     "zusatz": null
+    },
+    "10001932": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 224/1955",
+     "zusatz": null
+    },
+    "10001936": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 224/1955",
+     "zusatz": null
+    },
+    "10001937": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 224/1955",
+     "zusatz": null
+    },
+    "10001938": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 224/1955",
+     "zusatz": null
+    },
+    "10001944": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 224/1955",
+     "zusatz": null
+    },
+    "10001951": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 213/1956",
+     "zusatz": null
+    },
+    "10001953": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 99/1968",
+     "zusatz": null
+    },
+    "10001954": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Unterhalt",
+     "fundstelle": "BGBl. Nr. 212/1956",
+     "zusatz": null
+    },
+    "10001991": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 27/1960",
+     "zusatz": "Haager Übereinkommen"
+    },
+    "10001993": {
+     "spalten": [
+      "auslieferung"
+     ],
+     "art": "Auslieferung",
+     "fundstelle": "BGBl. Nr. 56/1960",
+     "zusatz": null
+    },
+    "10001995": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urteile",
+     "fundstelle": "BGBl. Nr. 105/1960",
+     "zusatz": null
+    },
+    "10001996": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Unterhalt",
+     "fundstelle": "BGBl. Nr. 141/1960",
+     "zusatz": null
+    },
+    "10002005": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Schiedssprüche",
+     "fundstelle": "BGBl. Nr. 115/1961",
+     "zusatz": null
+    },
+    "10002006": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Schiedssprüche",
+     "fundstelle": "BGBl. Nr. 115/1961",
+     "zusatz": null
+    },
+    "10002011": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Schiedssprüche",
+     "fundstelle": "BGBl. Nr. 115/1961",
+     "zusatz": null
+    },
+    "10002012": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Schiedssprüche",
+     "fundstelle": "BGBl. Nr. 115/1961",
+     "zusatz": null
+    },
+    "10002014": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urteile",
+     "fundstelle": "BGBl. Nr. 287/1961",
+     "zusatz": null
+    },
+    "10002022": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Schiedssprüche",
+     "fundstelle": "BGBl. Nr. 115/1961",
+     "zusatz": null
+    },
+    "10002026": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Unterhalt",
+     "fundstelle": "BGBl. Nr. 310/1962",
+     "zusatz": null
+    },
+    "10002027": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 309/1962",
+     "zusatz": null
+    },
+    "10002034": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Unterhalt",
+     "fundstelle": "BGBl. Nr. 310/1962",
+     "zusatz": null
+    },
+    "10002035": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Unterhalt",
+     "fundstelle": "BGBl. Nr. 310/1962",
+     "zusatz": null
+    },
+    "10002036": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urteile",
+     "fundstelle": "BGBl. Nr. 125/1962",
+     "zusatz": null
+    },
+    "10002037": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urteile",
+     "fundstelle": "BGBl. Nr. 224/1962",
+     "zusatz": null
+    },
+    "10002038": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Unterhalt",
+     "fundstelle": "BGBl. Nr. 310/1962",
+     "zusatz": null
+    },
+    "10002042": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Unterhalt",
+     "fundstelle": "BGBl. Nr. 310/1962",
+     "zusatz": null
+    },
+    "10002043": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 309/1962",
+     "zusatz": null
+    },
+    "10002072": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 267/1965",
+     "zusatz": "Haager Übereinkommen"
+    },
+    "10002083": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urteile",
+     "fundstelle": "BGBl. Nr. 37/1966",
+     "zusatz": null
+    },
+    "10002097": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 305/1967",
+     "zusatz": null
+    },
+    "10002099": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urteile",
+     "fundstelle": "BGBl. Nr. 288/1967",
+     "zusatz": null
+    },
+    "10002121": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urteile",
+     "fundstelle": "BGBl. Nr. 349/1968",
+     "zusatz": null
+    },
+    "10002146": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 354/1969",
+     "zusatz": "Haager Übereinkommen"
+    },
+    "10002147": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 112/1969",
+     "zusatz": null
+    },
+    "10002148": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 268/1969",
+     "zusatz": null
+    },
+    "10002184": {
+     "spalten": [
+      "auslieferung"
+     ],
+     "art": "Auslieferung",
+     "fundstelle": "BGBl. Nr. 168/1970",
+     "zusatz": null
+    },
+    "10002187": {
+     "spalten": [
+      "auslieferung"
+     ],
+     "art": "Auslieferung (Protokoll)",
+     "fundstelle": "BGBl. Nr. 169/1970",
+     "zusatz": null
+    },
+    "10002208": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 2/1971",
+     "zusatz": null
+    },
+    "10002209": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urteile",
+     "fundstelle": "BGBl. Nr. 453/1971",
+     "zusatz": null
+    },
+    "10002221": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 112/1972",
+     "zusatz": null
+    },
+    "10002231": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 112/1972",
+     "zusatz": null
+    },
+    "10002235": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 112/1972",
+     "zusatz": null
+    },
+    "10002236": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 112/1972",
+     "zusatz": null
+    },
+    "10002238": {
+     "spalten": [
+      "auslieferung"
+     ],
+     "art": "Auslieferung (Ergänzung)",
+     "fundstelle": "BGBl. Nr. 354/1972",
+     "zusatz": null
+    },
+    "10002303": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 123/1974",
+     "zusatz": null
+    },
+    "10002304": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 79/1974",
+     "zusatz": null
+    },
+    "10002308": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 716/1974",
+     "zusatz": "Europäisches Rechtshilfeübereinkommen"
+    },
+    "10002309": {
+     "spalten": [
+      "auslieferung"
+     ],
+     "art": "Auslieferung",
+     "fundstelle": "BGBl. Nr. 717/1974",
+     "zusatz": "Europäisches Auslieferungsübereinkommen"
+    },
+    "10002311": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 79/1974",
+     "zusatz": null
+    },
+    "10002312": {
+     "spalten": [
+      "auslieferung"
+     ],
+     "art": "Auslieferung",
+     "fundstelle": "BGBl. Nr. 718/1974",
+     "zusatz": null
+    },
+    "10002313": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urteile",
+     "fundstelle": "BGBl. Nr. 521/1974",
+     "zusatz": null
+    },
+    "10002341": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 217/1975",
+     "zusatz": "Haager Übereinkommen"
+    },
+    "10002345": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urteile",
+     "fundstelle": "BGBl. Nr. 114/1975",
+     "zusatz": null
+    },
+    "10002346": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urteile",
+     "fundstelle": "BGBl. Nr. 610/1975",
+     "zusatz": null
+    },
+    "10002348": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Insolvenz",
+     "fundstelle": "BGBl. Nr. 385/1975",
+     "zusatz": null
+    },
+    "10002369": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 339/1976",
+     "zusatz": null
+    },
+    "10002370": {
+     "spalten": [
+      "auslieferung"
+     ],
+     "art": "Auslieferung",
+     "fundstelle": "BGBl. Nr. 340/1976",
+     "zusatz": null
+    },
+    "10002394": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 433/1977",
+     "zusatz": "Haager Übereinkommen"
+    },
+    "10002399": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 36/1977",
+     "zusatz": "Europäisches Rechtshilfeübereinkommen"
+    },
+    "10002400": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 558/1977",
+     "zusatz": "Europäisches Rechtshilfeübereinkommen"
+    },
+    "10002495": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 236/1980",
+     "zusatz": "Haager Übereinkommen"
+    },
+    "10002496": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 222/1980",
+     "zusatz": null
+    },
+    "10002498": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 304/1980",
+     "zusatz": null
+    },
+    "10002499": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urteile",
+     "fundstelle": "BGBl. Nr. 305/1980",
+     "zusatz": null
+    },
+    "10002502": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 145/1980",
+     "zusatz": null
+    },
+    "10002503": {
+     "spalten": [
+      "auslieferung"
+     ],
+     "art": "Auslieferung",
+     "fundstelle": "BGBl. Nr. 146/1980",
+     "zusatz": null
+    },
+    "10002507": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Insolvenz",
+     "fundstelle": "BGBl. Nr. 237/1980",
+     "zusatz": null
+    },
+    "10002525": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 41/1981",
+     "zusatz": "Haager Übereinkommen"
+    },
+    "10002526": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 280/1981",
+     "zusatz": "Haager Übereinkommen"
+    },
+    "10002535": {
+     "spalten": [
+      "auslieferung"
+     ],
+     "art": "Auslieferung (Weiteranwendung)",
+     "fundstelle": "BGBl. Nr. 125/1981",
+     "zusatz": null
+    },
+    "10002572": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 225/1982",
+     "zusatz": "Haager Übereinkommen"
+    },
+    "10002581": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 226/1982",
+     "zusatz": "Europäisches Rechtshilfeübereinkommen"
+    },
+    "10002598": {
+     "spalten": [
+      "auslieferung"
+     ],
+     "art": "Auslieferung",
+     "fundstelle": "BGBl. Nr. 546/1983",
+     "zusatz": null
+    },
+    "10002599": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 542/1983",
+     "zusatz": null
+    },
+    "10002600": {
+     "spalten": [
+      "ueberstellung"
+     ],
+     "art": "Strafvollstreckung",
+     "fundstelle": "BGBl. Nr. 547/1983",
+     "zusatz": null
+    },
+    "10002615": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 352/1983",
+     "zusatz": "Europäisches Rechtshilfeübereinkommen"
+    },
+    "10002622": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 542/1983",
+     "zusatz": null
+    },
+    "10002623": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 542/1983",
+     "zusatz": null
+    },
+    "10002624": {
+     "spalten": [
+      "auslieferung"
+     ],
+     "art": "Auslieferung",
+     "fundstelle": "BGBl. Nr. 546/1983",
+     "zusatz": null
+    },
+    "10002625": {
+     "spalten": [
+      "auslieferung"
+     ],
+     "art": "Auslieferung",
+     "fundstelle": "BGBl. Nr. 546/1983",
+     "zusatz": null
+    },
+    "10002626": {
+     "spalten": [
+      "ueberstellung"
+     ],
+     "art": "Strafvollstreckung",
+     "fundstelle": "BGBl. Nr. 547/1983",
+     "zusatz": null
+    },
+    "10002627": {
+     "spalten": [
+      "ueberstellung"
+     ],
+     "art": "Strafvollstreckung",
+     "fundstelle": "BGBl. Nr. 547/1983",
+     "zusatz": null
+    },
+    "10002632": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 542/1983",
+     "zusatz": null
+    },
+    "10002633": {
+     "spalten": [
+      "auslieferung"
+     ],
+     "art": "Auslieferung",
+     "fundstelle": "BGBl. Nr. 546/1983",
+     "zusatz": null
+    },
+    "10002634": {
+     "spalten": [
+      "auslieferung"
+     ],
+     "art": "Auslieferung",
+     "fundstelle": "BGBl. Nr. 353/1983",
+     "zusatz": "Europäisches Auslieferungsübereinkommen"
+    },
+    "10002635": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 555/1983",
+     "zusatz": "Haager Übereinkommen"
+    },
+    "10002637": {
+     "spalten": [
+      "ueberstellung"
+     ],
+     "art": "Strafvollstreckung",
+     "fundstelle": "BGBl. Nr. 547/1983",
+     "zusatz": null
+    },
+    "10002638": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urteile",
+     "fundstelle": "BGBl. Nr. 556/1983",
+     "zusatz": null
+    },
+    "10002651": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 542/1983",
+     "zusatz": null
+    },
+    "10002652": {
+     "spalten": [
+      "auslieferung"
+     ],
+     "art": "Auslieferung",
+     "fundstelle": "BGBl. Nr. 546/1983",
+     "zusatz": null
+    },
+    "10002653": {
+     "spalten": [
+      "ueberstellung"
+     ],
+     "art": "Strafvollstreckung",
+     "fundstelle": "BGBl. Nr. 547/1983",
+     "zusatz": null
+    },
+    "10002694": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Insolvenz",
+     "fundstelle": "BGBl. Nr. 233/1985",
+     "zusatz": null
+    },
+    "10002697": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 331/1985",
+     "zusatz": "Europäisches Rechtshilfeübereinkommen"
+    },
+    "10002712": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 455/1985",
+     "zusatz": "Haager Übereinkommen"
+    },
+    "10002714": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urteile",
+     "fundstelle": "BGBl. Nr. 373/1985",
+     "zusatz": null
+    },
+    "10002715": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urteile",
+     "fundstelle": "BGBl. Nr. 406/1985",
+     "zusatz": null
+    },
+    "10002751": {
+     "spalten": [
+      "ueberstellung"
+     ],
+     "art": "Strafvollstreckung",
+     "fundstelle": "BGBl. Nr. 535/1986",
+     "zusatz": null
+    },
+    "10002753": {
+     "spalten": [
+      "auslieferung"
+     ],
+     "art": "Auslieferung (Protokoll)",
+     "fundstelle": "BGBl. Nr. 661/1986",
+     "zusatz": null
+    },
+    "10002850": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 244/1988",
+     "zusatz": "Haager Übereinkommen"
+    },
+    "10002861": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urteile",
+     "fundstelle": "BGBl. Nr. 118/1988",
+     "zusatz": null
+    },
+    "10002883": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urteile (Ergänzung)",
+     "fundstelle": "BGBl. Nr. 472/1989",
+     "zusatz": null
+    },
+    "10002925": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Insolvenz",
+     "fundstelle": "BGBl. Nr. 44/1990",
+     "zusatz": null
+    },
+    "10002972": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 659/1990",
+     "zusatz": null
+    },
+    "10002999": {
+     "spalten": [
+      "ueberstellung"
+     ],
+     "art": "Strafvollstreckung",
+     "fundstelle": "BGBl. Nr. 44/1991",
+     "zusatz": null
+    },
+    "10003027": {
+     "spalten": [
+      "ueberstellung"
+     ],
+     "art": "Strafvollstreckung",
+     "fundstelle": "BGBl. Nr. 54/1992",
+     "zusatz": null
+    },
+    "10003064": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 570/1992",
+     "zusatz": "Haager Übereinkommen"
+    },
+    "10003065": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urteile",
+     "fundstelle": "BGBl. Nr. 571/1992",
+     "zusatz": null
+    },
+    "10003082": {
+     "spalten": [
+      "ueberstellung"
+     ],
+     "art": "Strafvollstreckung",
+     "fundstelle": "BGBl. Nr. 54/1992",
+     "zusatz": null
+    },
+    "10003249": {
+     "spalten": [
+      "ueberstellung"
+     ],
+     "art": "Überstellung",
+     "fundstelle": "BGBl. Nr. 443/1994",
+     "zusatz": null
+    },
+    "10003261": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 801/1994",
+     "zusatz": "Europäisches Rechtshilfeübereinkommen"
+    },
+    "10003262": {
+     "spalten": [
+      "auslieferung"
+     ],
+     "art": "Auslieferung",
+     "fundstelle": "BGBl. Nr. 802/1994",
+     "zusatz": "Europäisches Auslieferungsübereinkommen"
+    },
+    "10003279": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urteile (Ergänzung)",
+     "fundstelle": "BGBl. Nr. 949/1994",
+     "zusatz": null
+    },
+    "10003348": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 744/1995",
+     "zusatz": "Europäisches Rechtshilfeübereinkommen"
+    },
+    "10003349": {
+     "spalten": [
+      "auslieferung"
+     ],
+     "art": "Auslieferung",
+     "fundstelle": "BGBl. Nr. 745/1995",
+     "zusatz": "Europäisches Auslieferungsübereinkommen"
+    },
+    "10003358": {
+     "spalten": [
+      "auslieferung"
+     ],
+     "art": "Auslieferung",
+     "fundstelle": "BGBl. Nr. 847/1995",
+     "zusatz": "Europäisches Auslieferungsübereinkommen"
+    },
+    "10003380": {
+     "spalten": [
+      "auslieferung"
+     ],
+     "art": "Auslieferung",
+     "fundstelle": "BGBl. Nr. 27/1996",
+     "zusatz": "Europäisches Auslieferungsübereinkommen"
+    },
+    "10003381": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 28/1996",
+     "zusatz": "Europäisches Rechtshilfeübereinkommen"
+    },
+    "10003492": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. III Nr. 185/1997",
+     "zusatz": null
+    },
+    "10003578": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. III Nr. 115/1998",
+     "zusatz": "Haager Übereinkommen"
+    },
+    "10003596": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. III Nr. 107/1998",
+     "zusatz": null
+    },
+    "10005179": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urkunden",
+     "fundstelle": "RGBl. Nr. 2/1893",
+     "zusatz": null
+    },
+    "10005186": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urkunden",
+     "fundstelle": "BGBl. Nr. 118/1922",
+     "zusatz": null
+    },
+    "10005188": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urkunden",
+     "fundstelle": "BGBl. Nr. 52/1925",
+     "zusatz": null
+    },
+    "10005269": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urkunden",
+     "fundstelle": "BGBl. Nr. 320/1962",
+     "zusatz": null
+    },
+    "10005275": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urkunden",
+     "fundstelle": "BGBl. Nr. 241/1964",
+     "zusatz": null
+    },
+    "10005490": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urkunden",
+     "fundstelle": "BGBl. Nr. 112/1981",
+     "zusatz": null
+    },
+    "10005513": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urkunden",
+     "fundstelle": "BGBl. Nr. 127/1982",
+     "zusatz": null
+    },
+    "10005802": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Urkunden",
+     "fundstelle": "BGBl. Nr. 126/1992",
+     "zusatz": null
+    },
+    "20000118": {
+     "spalten": [
+      "auslieferung"
+     ],
+     "art": "Auslieferung",
+     "fundstelle": "BGBl. III Nr. 216/1999",
+     "zusatz": null
+    },
+    "20000925": {
+     "spalten": [
+      "auslieferung"
+     ],
+     "art": "Auslieferung",
+     "fundstelle": "BGBl. III Nr. 159/2000",
+     "zusatz": null
+    },
+    "20001588": {
+     "spalten": [
+      "ueberstellung"
+     ],
+     "art": "Strafvollstreckung",
+     "fundstelle": "BGBl. III Nr. 203/2001",
+     "zusatz": null
+    },
+    "20001800": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Ausdehnung auf die Insel Man",
+     "fundstelle": "BGBl. III Nr. 22/2002",
+     "zusatz": "Europäisches Rechtshilfeübereinkommen"
+    },
+    "20002942": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 348/1968",
+     "zusatz": null
+    },
+    "20003616": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Ausdehnung auf Guernsey",
+     "fundstelle": "BGBl. III Nr. 107/2004",
+     "zusatz": "Europäisches Rechtshilfeübereinkommen"
+    },
+    "20003994": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. III Nr. 39/2005",
+     "zusatz": "Europäisches Rechtshilfeübereinkommen"
+    },
+    "20004858": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. III Nr. 121/2006",
+     "zusatz": "Europäisches Rechtshilfeübereinkommen"
+    },
+    "20005547": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 224/1955",
+     "zusatz": null
+    },
+    "20005552": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Schiedssprüche",
+     "fundstelle": "BGBl. Nr. 115/1961",
+     "zusatz": null
+    },
+    "20005553": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Unterhalt",
+     "fundstelle": "BGBl. Nr. 310/1962",
+     "zusatz": null
+    },
+    "20005563": {
+     "spalten": [
+      "ueberstellung"
+     ],
+     "art": "Strafvollstreckung",
+     "fundstelle": "BGBl. Nr. 547/1983",
+     "zusatz": null
+    },
+    "20005565": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 542/1983",
+     "zusatz": null
+    },
+    "20005567": {
+     "spalten": [
+      "auslieferung"
+     ],
+     "art": "Auslieferung",
+     "fundstelle": "BGBl. Nr. 546/1983",
+     "zusatz": null
+    },
+    "20006374": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. III Nr. 67/2009",
+     "zusatz": "Europäisches Rechtshilfeübereinkommen"
+    },
+    "20006722": {
+     "spalten": [
+      "auslieferung"
+     ],
+     "art": "Auslieferung (Protokoll)",
+     "fundstelle": "BGBl. III Nr. 5/2010",
+     "zusatz": null
+    },
+    "20006724": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Rechtshilfe (Protokoll)",
+     "fundstelle": "BGBl. III Nr. 7/2010",
+     "zusatz": null
+    },
+    "20007133": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Unterhalt",
+     "fundstelle": "BGBl. Nr. 310/1962",
+     "zusatz": null
+    },
+    "20007139": {
+     "spalten": [
+      "ueberstellung"
+     ],
+     "art": "Strafvollstreckung",
+     "fundstelle": "BGBl. Nr. 547/1983",
+     "zusatz": null
+    },
+    "20007146": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 224/1955",
+     "zusatz": null
+    },
+    "20007151": {
+     "spalten": [
+      "auslieferung"
+     ],
+     "art": "Auslieferung",
+     "fundstelle": "BGBl. Nr. 546/1983",
+     "zusatz": null
+    },
+    "20007157": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 542/1983",
+     "zusatz": null
+    },
+    "20007158": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Schiedssprüche",
+     "fundstelle": "BGBl. Nr. 115/1961",
+     "zusatz": null
+    },
+    "20011572": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Ausdehnung auf Gibraltar",
+     "fundstelle": "BGBl. III Nr. 97/2021",
+     "zusatz": "Europäisches Rechtshilfeübereinkommen"
+    },
+    "20012191": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 224/1955",
+     "zusatz": null
+    },
+    "20012194": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Schiedssprüche",
+     "fundstelle": "BGBl. Nr. 115/1961",
+     "zusatz": null
+    },
+    "20012197": {
+     "spalten": [
+      "zivil"
+     ],
+     "art": "Unterhalt",
+     "fundstelle": "BGBl. Nr. 310/1962",
+     "zusatz": null
+    },
+    "20012198": {
+     "spalten": [
+      "straf"
+     ],
+     "art": "Rechtshilfe",
+     "fundstelle": "BGBl. Nr. 542/1983",
+     "zusatz": null
+    },
+    "20012200": {
+     "spalten": [
+      "auslieferung"
+     ],
+     "art": "Auslieferung",
+     "fundstelle": "BGBl. Nr. 546/1983",
+     "zusatz": null
+    },
+    "20012202": {
+     "spalten": [
+      "ueberstellung"
+     ],
+     "art": "Strafvollstreckung",
+     "fundstelle": "BGBl. Nr. 547/1983",
+     "zusatz": null
+    },
+    "20012575": {
+     "spalten": [
+      "auslieferung"
+     ],
+     "art": "Auslieferung",
+     "fundstelle": "BGBl. III Nr. 60/2024",
+     "zusatz": null
+    }
+   },
+   "weitere": {
+    "10005694": "Amtshilfe in Verwaltungssachen",
+    "20004398": "Strafen des Internationalen Strafgerichtshofs",
+    "20000056": "Strafen des UN-Gerichts für das ehemalige Jugoslawien"
+   },
+   "mehrseitig": [
+    {
+     "nr": "10002151",
+     "spalte": "auslieferung",
+     "name": "Europäisches Auslieferungsübereinkommen",
+     "fundstelle": "BGBl. Nr. 320/1969"
+    },
+    {
+     "nr": "10002631",
+     "spalte": "auslieferung",
+     "name": "Europäisches Auslieferungsübereinkommen - 2. Zusatzprotokoll",
+     "fundstelle": "BGBl. Nr. 297/1983"
+    },
+    {
+     "nr": "20009197",
+     "spalte": "auslieferung",
+     "name": "Europäisches Auslieferungsübereinkommen – 3. Zusatzprotokoll",
+     "fundstelle": "BGBl. III Nr. 70/2015"
+    },
+    {
+     "nr": "20009489",
+     "spalte": "auslieferung",
+     "name": "Europäisches Auslieferungsübereinkommen – 4. Zusatzprotokoll",
+     "fundstelle": "BGBl. III Nr. 42/2016"
+    },
+    {
+     "nr": "20001438",
+     "spalte": "auslieferung",
+     "name": "Übereinkommen über die Auslieferung zwischen den Mitgliedstaaten der Europäischen Union",
+     "fundstelle": "BGBl. III Nr. 143/2001"
+    },
+    {
+     "nr": "20000945",
+     "spalte": "auslieferung",
+     "name": "Übereinkommen über das vereinfachte Auslieferungsverfahren zwischen den Mitgliedstaaten in der Europäischen Union",
+     "fundstelle": "BGBl. III Nr. 169/2000"
+    },
+    {
+     "nr": "10002150",
+     "spalte": "straf",
+     "name": "Europäisches Übereinkommen über die Rechtshilfe in Strafsachen",
+     "fundstelle": "BGBl. Nr. 41/1969"
+    },
+    {
+     "nr": "10002614",
+     "spalte": "straf",
+     "name": "Europäisches Übereinkommen über die Rechtshilfe in Strafsachen – Zusatzprotokoll",
+     "fundstelle": "BGBl. Nr. 296/1983"
+    },
+    {
+     "nr": "20010146",
+     "spalte": "straf",
+     "name": "Europäisches Übereinkommen über die Rechtshilfe in Strafsachen – Zweites Zusatzprotokoll",
+     "fundstelle": "BGBl. III Nr. 22/2018"
+    },
+    {
+     "nr": "20004101",
+     "spalte": "straf",
+     "name": "Übereinkommen über die Rechtshilfe in Strafsachen zwischen den Mitgliedstaaten der Europäischen Union",
+     "fundstelle": "BGBl. III Nr. 65/2005"
+    },
+    {
+     "nr": "20004086",
+     "spalte": "straf",
+     "name": "Übereinkommen über die Rechtshilfe in Strafsachen zwischen den Mitgliedstaaten der Europäischen Union – Protokoll",
+     "fundstelle": "BGBl. III Nr. 66/2005"
+    },
+    {
+     "nr": "10002750",
+     "spalte": "ueberstellung",
+     "name": "Übereinkommen über die Überstellung verurteilter Personen",
+     "fundstelle": "BGBl. Nr. 524/1986"
+    },
+    {
+     "nr": "20001143",
+     "spalte": "ueberstellung",
+     "name": "Übereinkommen über die Überstellung verurteilter Personen – Zusatzprotokoll",
+     "fundstelle": "BGBl. III Nr. 26/2001"
+    }
+   ]
+  }
+ }
+}
