@@ -6,10 +6,10 @@ Fassung: RIS, geltende Fassung am 10. Dezember 2026 (CC BY 4.0). Schulunterricht
 (`NOR40275507`), § 23 (`NOR40281990`, seit 3. Dezember 2026), § 25 (`NOR40275512`), § 27
 (`NOR40245004`). BGBl. I Nr. 105/2026 (Kundmachung 2. Dezember 2026) hat die zitierten Absätze nicht geändert:
 Für §§ 18 und 20 gilt ab 1. September 2027 eine schon kundgemachte neue Fassung (`NOR40281988`, `NOR40281989`;
-Inkrafttreten § 82 Abs 31 Z 3, `NOR40282004`), die nur § 18 Abs 1 und 4 und § 20 Abs 2 ändert (nicht modelliert; § 18
+Inkrafttreten § 82 Abs 31 Z 3, `NOR40282004`), die nur § 18 Abs 1 und 4 und § 20 Abs 2 ändert (gerechnet in `SchUG.Noten` und `SchUG.Jahresbeurteilung`; § 18
 Abs 2 und § 20 Abs 6 sind wörtlich gleich). In § 23 hat die Novelle am 3. Dezember 2026 in Abs 1a Satz 2 „einem
 Pflichtgegenstand“ durch „zwei Pflichtgegenständen“ ersetzt (Wiederholungsprüfung in der letzten Stufe von Schulen mit
-abschließender Prüfung, § 82 Abs 31 Z 1; nicht modelliert); Abs 1, Abs 1a Satz 1 und Abs 1d sind unverändert.
+abschließender Prüfung, § 82 Abs 31 Z 1; gerechnet in `SchUG.Wiederholungspruefung`); Abs 1, Abs 1a Satz 1 und Abs 1d sind unverändert.
 
 Zitate:
 * **§ 18 Abs 2 Satz 1 SchUG:** „Für die Beurteilung der Leistungen der Schüler sind folgende
@@ -111,7 +111,7 @@ Abgefragt: VwGH zu § 25 SchUG (79 Treffer am 4. 12. 2026, die ersten zehn geles
   Klassenkonferenz zustimmen würde (ohne Wiederholen der Schulstufe).
 * **Wiederholungsprüfung (`drei_nicht_genuegend_keine_wh`):** Bis zu zwei „Nicht genügend“ im Jahreszeugnis
   einer ganzjährigen Sekundarstufe berechtigen zur Wiederholungsprüfung, bei drei oder mehr gibt es keine
-  (die Sonderregel für den Übertritt in eine andere Schulart nach Abs 2 ist nicht modelliert). Die
+  (die Sonderregel für den Übertritt in eine andere Schulart nach Abs 2 steht in `SchUG.Wiederholungspruefung`). Die
   Wiederholungsprüfung bringt ein neues Jahreszeugnis (§ 22 Abs 6): Bestehen beide, ist die Stufe
   erfolgreich; besteht nur eine, bleibt ein „Nicht genügend“ und es kommt auf § 25 Abs 2 an
   (`aufsteigen_nach_wh`).
@@ -138,12 +138,11 @@ dort § 25 Abs 5 SchUG: Aufsteigen trotz „Nicht genügend“ im höheren Nivea
   Schulstufe (Abs 3), Sonderschulen (Abs 4, 5a, 5b, 6), leistungsdifferenzierte Pflichtgegenstände (Abs 5),
   Deutschförderklassen und -kurse (Abs 5c, 5d), Pflichtpraktika (Abs 8), Auslandsaufenthalt (Abs 9). Das
   Modell gibt hier `ausserhalbDesModells` zurück und sagt nicht „berechtigt“ oder „nicht berechtigt“.
-* Die Wiederholungsprüfung beim Übertritt in eine andere Schulart (§ 23 Abs 2 und 3), in Freigegenständen
-  (Abs 4), Termine, Prüfer und Beisitzer, Prüfungsform (Abs 1a bis 1c, 5, 6), insbesondere die Wiederholungsprüfung in
-  höchstens zwei Pflichtgegenständen in der letzten Stufe von Schulen mit abschließender Prüfung (Abs 1a Satz 2, geändert
-  seit 3. Dezember 2026).
+* Die Wiederholungsprüfung beim Übertritt in eine andere Schulart, in Freigegenständen, mit Leistungsniveaus und ihre
+  Termine (§ 23 Abs 1a bis 4): Das rechnet `SchUG.Wiederholungspruefung`.
 * Höchstdauer des Schulbesuches (§ 32) und Beendigung des Schulbesuchs (§ 33): nur als Parameter.
-* Den Inhalt der Leistungsbeurteilung (§ 18 Abs 1 und 3 bis 6, § 20 Abs 1 bis 5): Noten sind Eingabe.
+* Die Leistungsbeurteilung (§§ 18, 20): Noten sind hier Eingabe, siehe `SchUG.Noten` und `SchUG.Jahresbeurteilung`. Wen die
+  Schule bei einer Frühwarnung verständigt (§ 19 Abs 3a), rechnet `SchUG.Zeugnisse`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -361,10 +360,6 @@ def aufsteigenMitVerfahren (_fruehwarnungErfolgt : Bool) (ctx : Kontext) (z : Ze
 
 theorem fruehwarnung_ohne_einfluss (a b : Bool) (ctx : Kontext) (z : Zeugnis) (k : Bool) :
     aufsteigenMitVerfahren a ctx z k = aufsteigenMitVerfahren b ctx z k := rfl
-
-/-- § 19 Abs 3a: Eine Frühwarnung (unverzügliche Mitteilung und Gespräch) ist nötig, wenn die
-    Leistungen zum Semesterende mit „Nicht genügend“ zu beurteilen wären (Prognose: Parameter). -/
-def fruehwarnungNoetig (prognoseNichtGenuegend : Bool) : Bool := prognoseNichtGenuegend
 
 /-! ## Wiederholungsprüfung (§ 23, § 22 Abs 6) -/
 

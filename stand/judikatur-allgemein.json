@@ -2651,6 +2651,118 @@
       "dateien": [
         "AustrianLawLean/SchUG/Unterricht.lean"
       ]
+    },
+    {
+      "gesichtet": [
+        "JFR_20131122_13G00084_01@2026-12-27"
+      ],
+      "norm": "SchulunterrichtsG §18",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Noten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §18a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Noten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §18b",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Noten.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JFR_20210608_21G00039_01@2026-12-27"
+      ],
+      "norm": "SchulunterrichtsG §19",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Zeugnisse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §20",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Jahresbeurteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §21",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Noten.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JFR_20211130_21V00185_01@2026-12-27"
+      ],
+      "norm": "SchulunterrichtsG §22",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Zeugnisse.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JFR_20211130_21V00185_01@2026-12-27"
+      ],
+      "norm": "SchulunterrichtsG §22a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Zeugnisse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §22b",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Zeugnisse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §23",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Wiederholungspruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §23a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Wiederholungspruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §23b",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Wiederholungspruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §24",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Zeugnisse.lean"
+      ]
     }
   ]
 }

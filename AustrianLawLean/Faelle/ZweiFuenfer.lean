@@ -1,5 +1,7 @@
 import AustrianLawLean.SchUG.Aufsteigen
 import AustrianLawLean.SchUG.Widerspruch
+import AustrianLawLean.SchUG.Jahresbeurteilung
+import AustrianLawLean.SchUG.Zeugnisse
 import AustrianLawLean.SchPflG.Schulpflicht
 import AustrianLawLean.APflG.Ausbildungspflicht
 
@@ -157,7 +159,7 @@ theorem teil5_drei :
     aufsteigen ahs juniDrei true = .nichtBerechtigt ∧
     wiederholung (aufsteigen ahs juniDrei true) false = .darfWiederholen ∧
     zulaessigkeit .nichtAufsteigenKonferenz ⟨⟨2026, 7, 2⟩, ⟨2026, 7, 6⟩, true, false, true⟩ = .zulaessig ∧
-    bekanntgabeRechtzeitig 1 = true ∧
+    SchUG.Jahresbeurteilung.bekanntgabeRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 7, 2⟩ = .ja ∧
     darfWiederholungspruefung ahs (ersetze juniDrei "Deutsch" .genuegend) = true ∧
     nachWiderspruch ahs juniDrei "Deutsch" (.berichtigt .genuegend) true = .nichtBerechtigt := by
   decide +kernel
@@ -185,9 +187,9 @@ theorem teil6_pflichten :
     Ausbildungspflicht.verletzung .nichts false 3 false = false := by
   decide
 
-/-- Teil 7: Eine Frühwarnung wäre nötig gewesen, ändert aber am Aufsteigen nichts (§ 19 Abs 7). -/
+/-- Teil 7: Die Eltern hätten eine Frühwarnung bekommen müssen (§ 19 Abs 3a), das ändert aber am Aufsteigen nichts (§ 19 Abs 7). -/
 theorem teil7_fruehwarnung :
-    fruehwarnungNoetig true = true ∧ fruehwarnungNoetig false = false ∧
+    SchUG.Zeugnisse.empfaenger .nichtGenuegendDroht .andere false = ⟨true, false, false⟩ ∧
     aufsteigenMitVerfahren false ahs herbst true = aufsteigenMitVerfahren true ahs herbst true := by
   decide
 

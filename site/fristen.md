@@ -50,9 +50,13 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
   geht sie verloren, haben Sie keine Auskunft erteilt. Werden Sie mündlich gefragt, antworten Sie sofort.
 * **Schule:** Der Widerspruch geht schriftlich an die Schule, nicht per E-Mail. Begründen müssen Sie ihn nicht. Schicken Sie ihn mit der Post, zählt
   der Tag der Aufgabe. Ist der fünfte Tag der Karfreitag, handeln Sie bis dahin: Ob die Frist dann länger dauert, ist offen.
-* **Wiederholungsprüfung:** Sie findet in der Regel an den ersten beiden Unterrichtstagen des neuen Schuljahres statt. Die Schule kann sie auf Donnerstag oder
+* **Wiederholungsprüfung:** Sie findet in der Regel an den ersten beiden Unterrichtstagen des neuen Schuljahres statt. 2027 ist das in Burgenland,
+  Niederösterreich und Wien der 6. und 7. September, sonst der 13. und 14. September. Die Schule kann sie auf Donnerstag oder
   Freitag der letzten Ferienwoche vorziehen. Für Berufsschulen gelten eigene Termine, in der semestrierten Oberstufe gibt es sie ab der 10. Schulstufe nicht ([§ 23 SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40281990/NOR40281990.html)). Sind Sie mit der Entscheidung vom Juni
-  nicht einverstanden, erheben Sie schon dagegen Widerspruch und warten Sie nicht auf die Prüfung.
+  nicht einverstanden, erheben Sie schon dagegen Widerspruch und warten Sie nicht auf die Prüfung ([Modell](AustrianLawLean/SchUG/Wiederholungspruefung.lean)).
+* **Nachtragsprüfung nicht bestanden:** Wer sie wiederholen will, muss das spätestens am dritten Tag nach der Prüfung beantragen. Ist das ein Samstag,
+  Sonntag oder Feiertag, reicht der nächste Werktag. In der semestrierten Oberstufe gibt es diese Wiederholung nicht
+  ([§ 20 SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247612/NOR40247612.html), [Modell](AustrianLawLean/SchUG/Jahresbeurteilung.lean)).
 * **Sozialversicherung:** Gegen einen Bescheid etwa über Pension oder Krankengeld klagen Sie beim Arbeits- und Sozialgericht, binnen vier
   Wochen ab Zustellung, bei Pension und Pflegegeld binnen drei Monaten ([§ 67 ASGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html)).
 * **Waffen nach der Reform 2026:** Haben Sie Ihr erstes Gewehr der Kategorie C erst ab 16. Oktober 2023 registriert und weder Jagdkarte noch

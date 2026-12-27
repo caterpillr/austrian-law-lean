@@ -53,6 +53,9 @@ import AustrianLawLean.SPG.Betretungsverbot
 import AustrianLawLean.UStG.Veranlagung
 import AustrianLawLean.SchUG.Gegenstaende
 import AustrianLawLean.SchUG.Widerspruch
+import AustrianLawLean.TNRSG.Jugendliche
+import AustrianLawLean.SchUG.Jahresbeurteilung
+import AustrianLawLean.SchUG.Wiederholungspruefung
 import AustrianLawLean.FLAG.Lehrlingsfahrten
 import AustrianLawLean.FLAG.Schulfahrtbeihilfe
 import AustrianLawLean.FLAG.Familienbeihilfe
@@ -1187,6 +1190,16 @@ theorem nachmittagsbetreuung_hinweis :
     SchUG.Gegenstaende.abmeldenBis ⟨2027, 2, 5⟩ = ⟨2027, 1, 15⟩ ∧
     SchUG.Gegenstaende.betreuungAbmelden true ⟨2027, 2, 5⟩ ⟨2027, 1, 16⟩ .nein = .nein ∧
     SchUG.Gegenstaende.betreuungAbmelden true ⟨2027, 2, 5⟩ ⟨2027, 1, 16⟩ .ja = .ja := by
+  decide +kernel
+
+/-- **Satz:** Die Hinweise zu Prüfungen in der Schule: Wiederholungsprüfungen 2027 am 6. und 7. September in Burgenland, Niederösterreich und Wien,
+    sonst am 13. und 14. September. Nach einer Nachtragsprüfung am Donnerstag, 3. Juni 2027, geht der Antrag auf Wiederholung bis Montag, 7. Juni. -/
+theorem schulpruefungen_hinweis :
+    (TNRSG.Jugendliche.alleLaender.map fun bl => SchUG.Wiederholungspruefung.pruefungstage bl 2027 .keiner) =
+      TNRSG.Jugendliche.alleLaender.map (fun bl => if bl = .burgenland ∨ bl = .niederoesterreich ∨ bl = .wien
+        then [⟨2027, 9, 6⟩, ⟨2027, 9, 7⟩] else [⟨2027, 9, 13⟩, ⟨2027, 9, 14⟩]) ∧
+    SchUG.Jahresbeurteilung.antragsende ⟨2027, 6, 3⟩ = .am (Grundlagen.Datum.mk 2027 6 7).toTag ∧
+    SchUG.Jahresbeurteilung.wiederholungZuzulassen .semestrierteOberstufe ⟨2027, 6, 3⟩ ⟨2027, 6, 7⟩ = .nein := by
   decide +kernel
 
 /-- **Satz:** Die Hinweise zum Fahrtgeld: Schulfahrtbeihilfe für das Schuljahr 2025/26 bis Mittwoch, 30. Juni 2027, Fahrtenbeihilfe für Lehrlinge

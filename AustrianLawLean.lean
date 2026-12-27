@@ -2379,6 +2379,7 @@ import AustrianLawLean.Fragen.Schulden
 import AustrianLawLean.Fragen.Schule
 import AustrianLawLean.Fragen.SchulfahrtSchulbuecher
 import AustrianLawLean.Fragen.SchulNebengesetze
+import AustrianLawLean.Fragen.SchulNoten
 import AustrianLawLean.Fragen.Schulorganisation
 import AustrianLawLean.Fragen.Schulversuche
 import AustrianLawLean.Fragen.Schutzgebiete
@@ -4254,11 +4255,15 @@ import AustrianLawLean.SchUG.Aufsteigen
 import AustrianLawLean.SchUG.AusserordentlicheAufnahme
 import AustrianLawLean.SchUG.Fernbleiben
 import AustrianLawLean.SchUG.Gegenstaende
+import AustrianLawLean.SchUG.Jahresbeurteilung
 import AustrianLawLean.SchUG.Kopftuchverbot
+import AustrianLawLean.SchUG.Noten
 import AustrianLawLean.SchUG.Schulveranstaltungen
 import AustrianLawLean.SchUG.Unterricht
 import AustrianLawLean.SchUG.Verstaendigung
 import AustrianLawLean.SchUG.Widerspruch
+import AustrianLawLean.SchUG.Wiederholungspruefung
+import AustrianLawLean.SchUG.Zeugnisse
 import AustrianLawLean.SchUGBKV.Dauer
 import AustrianLawLean.Schutzgebiete.Beispiele
 import AustrianLawLean.Schutzgebiete.Formen
