@@ -52,6 +52,9 @@ Abgefragt am 26. Dezember 2026 (Suche in den Entscheidungstexten): ‚Tiroler Kr
 * Das LVwG Tirol verneint für die Gebühren eine Verjährung mangels Anordnung (Entscheidungen vom 29. Jänner und 24. Februar 2026 zu
   § 43). Eine zweitinstanzliche Rechtsprechung, die hier nicht modelliert ist.
 
+* VwGH 2011/08/0349 (12. 9. 2012, § 41 Abs 6, Schlichtungsstelle für eine Betriebsvereinbarung) und 2011/12/0131 (23. 4. 2012, § 41
+  Abs 5 und 7, Poolgelder im Dienstrecht) betreffen Arbeits- und Dienstrecht; nicht modelliert.
+
 ## Befunde
 
 * **Hausanteil und Pool:** Bei genau 20 vH Hausanteil bleiben 80 vH der Honorare, davon mindestens 45 vH für den Pool, also
@@ -122,10 +125,11 @@ inductive Erklaerung where
   deriving DecidableEq, Repr
 
 /-- § 30 Satz 2 (mit VwGH Ra 2018/11/0021): Ob die schriftliche Erklärung den Patienten zu LKF-Gebühren und Sondergebühren
-verpflichtet. Ohne Erklärung sagt § 30 nicht, was gilt: `offen`.
+verpflichtet. Ohne Erklärung sagt § 30 nicht, was gilt: `offen`. `platzmangel`: die Person liegt nach § 33 Abs 5 ohne Mehrkosten in
+der Sonderklasse; dann ist aus der Erklärung nichts zu beantworten (`offen`).
 @key 20000190/p30/t1/satz2 -/
-def verpflichtetAusErklaerung (stichtag : Datum) (art : Anstaltsart) (e : Erklaerung) : Wertung :=
-  if Datum.lt stichtag stichtagAb || !nurOeffentlich art then .offen
+def verpflichtetAusErklaerung (stichtag : Datum) (art : Anstaltsart) (e : Erklaerung) (platzmangel : Bool) : Wertung :=
+  if Datum.lt stichtag stichtagAb || !nurOeffentlich art || platzmangel then .offen
   else match e with
     | .patient | .vertreterMitMacht => .ja
     | .angehoerigerOhneMacht => .nein
@@ -134,9 +138,9 @@ def verpflichtetAusErklaerung (stichtag : Datum) (art : Anstaltsart) (e : Erklae
 theorem sonderklasse_faelle :
     sonderklasseAufnahme ⟨2026, 1, 7⟩ .oeffentlich true false = .ja ∧ sonderklasseAufnahme ⟨2026, 1, 7⟩ .oeffentlich false true = .ja ∧
       sonderklasseAufnahme ⟨2026, 1, 7⟩ .oeffentlich false false = .nein ∧ sonderklasseAufnahme ⟨2019, 1, 7⟩ .oeffentlich true false = .offen ∧
-      verpflichtetAusErklaerung ⟨2026, 1, 7⟩ .oeffentlich .patient = .ja ∧ verpflichtetAusErklaerung ⟨2026, 1, 7⟩ .oeffentlich .vertreterMitMacht = .ja ∧
-      verpflichtetAusErklaerung ⟨2026, 1, 7⟩ .oeffentlich .angehoerigerOhneMacht = .nein ∧ verpflichtetAusErklaerung ⟨2026, 1, 7⟩ .oeffentlich .keine = .offen ∧
-      verpflichtetAusErklaerung ⟨2019, 1, 7⟩ .oeffentlich .patient = .offen := by
+      verpflichtetAusErklaerung ⟨2026, 1, 7⟩ .oeffentlich .patient false = .ja ∧ verpflichtetAusErklaerung ⟨2026, 1, 7⟩ .oeffentlich .vertreterMitMacht false = .ja ∧
+      verpflichtetAusErklaerung ⟨2026, 1, 7⟩ .oeffentlich .angehoerigerOhneMacht false = .nein ∧ verpflichtetAusErklaerung ⟨2026, 1, 7⟩ .oeffentlich .keine false = .offen ∧
+      verpflichtetAusErklaerung ⟨2019, 1, 7⟩ .oeffentlich .patient false = .offen := by
   decide +kernel
 
 /-! ## Begleitperson (§ 40a) -/
@@ -160,23 +164,26 @@ theorem begleitgebuehr_faelle :
 
 /-- § 41 Abs 2: Anzahl der Tage, für die die Anstalt die Anstaltsgebühr verrechnet, vom Aufnahme- bis zum Entlassungstag
 einschließlich; bei Überstellung am Entlassungstag zählt dieser nur bei der aufnehmenden Anstalt. `none`: Entlassung vor Aufnahme
-oder vor dem 1. Jänner 2020.
+vor dem 1. Jänner 2020, für eine nicht
+erfasste Anstaltsart oder bei Aufnahme in die Sonderklasse wegen Platzmangels (`platzmangel`, § 33 Abs 5: ohne Mehrkosten; diese Tage
+rechnet das Modell nicht).
 @key 20000190/p41/abs2 -/
-def anstaltsgebuehrTage (art : Anstaltsart) (aufnahme entlassung : Datum) (ueberstellt : Bool) : Option Nat :=
-  if Datum.lt aufnahme stichtagAb || !auchGemeinnuetzig art || Datum.lt entlassung aufnahme then none
+def anstaltsgebuehrTage (art : Anstaltsart) (aufnahme entlassung : Datum) (ueberstellt platzmangel : Bool) : Option Nat :=
+  if platzmangel || Datum.lt aufnahme stichtagAb || !auchGemeinnuetzig art || Datum.lt entlassung aufnahme then none
   else some (entlassung.toTag + 1 - aufnahme.toTag - (if ueberstellt then 1 else 0))
 
 theorem anstaltsgebuehrTage_faelle :
-    anstaltsgebuehrTage .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ false = some 1 ∧ anstaltsgebuehrTage .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 5⟩ false = some 4 ∧
-      anstaltsgebuehrTage .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 5⟩ true = some 3 ∧ anstaltsgebuehrTage .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ false = none ∧
-      anstaltsgebuehrTage .oeffentlich ⟨2019, 12, 31⟩ ⟨2020, 1, 3⟩ false = none := by
+    anstaltsgebuehrTage .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ false false = some 1 ∧ anstaltsgebuehrTage .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 5⟩ false false = some 4 ∧
+      anstaltsgebuehrTage .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 5⟩ true false = some 3 ∧ anstaltsgebuehrTage .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ false false = none ∧
+      anstaltsgebuehrTage .oeffentlich ⟨2019, 12, 31⟩ ⟨2020, 1, 3⟩ false false = none := by
   decide +kernel
 
 /-- § 41 Abs 6: Hausanteil mindestens 20 vH der Honorare und davon für Sozialleistungen mindestens 3,33 vH der Honorare. Beträge in
-Cent. `none`: vor dem 1. Jänner 2020.
+Cent. `none`: vor dem 1. Jänner 2020 oder unmögliche Beträge (Sozialanteil über dem Hausanteil, Hausanteil über den Honoraren).
 @key 20000190/p41/abs6 -/
 def hausanteilGenuegt (stichtag : Datum) (art : Anstaltsart) (honorarCent hausanteilCent sozialCent : Nat) : Option Bool :=
   if Datum.lt stichtag stichtagAb || !auchGemeinnuetzig art then none
+  else if honorarCent < hausanteilCent || hausanteilCent < sozialCent then none
   else some (decide (20 * honorarCent ≤ 100 * hausanteilCent) && decide (333 * honorarCent ≤ 10000 * sozialCent))
 
 /-- § 41 Abs 7 lit a: der Pool beträgt nach Abzug des Hausanteils mindestens 45 vH der verbleibenden Honorare, mit mindestens einem
@@ -217,7 +224,7 @@ theorem entgelt_faelle :
 
 /-! ## Einbringung (§ 43) -/
 
-/-- § 43 Abs 2 letzter Satz: Ob am Tag `tag` gesetzliche Verzugszinsen verrechnet werden dürfen (Vorschreibung am `faellig`).
+/-- § 43 Abs 2 letzter Satz: Ob am Tag `tag` gesetzliche Verzugszinsen verrechnet werden dürfen (Vorschreibung am `faellig`), für eine noch offene Gebühr; ob bezahlt ist, prüft die Funktion nicht.
 @key 20000190/p43/abs2 -/
 def verzugszinsenZulaessig (art : Anstaltsart) (faellig tag : Datum) : Wertung :=
   if Datum.lt faellig stichtagAb || !auchGemeinnuetzig art then .offen else .ofBool (decide (faellig.toTag + 42 < tag.toTag))
@@ -227,16 +234,16 @@ theorem verzugszinsen_grenze_tir :
       verzugszinsenZulaessig .oeffentlich ⟨2019, 3, 2⟩ ⟨2026, 4, 14⟩ = .offen := by
   decide +kernel
 
-/-- § 43 Abs 3: Ob am Tag `tag` ein Rückstandsausweis ausgefertigt werden kann: die Gebühren sind fällig seit `faellig`, unbezahlt.
+/-- § 43 Abs 3: Ob am Tag `tag` ein Rückstandsausweis ausgefertigt werden kann: die Gebühren sind fällig seit `faellig`, unbezahlt. Gegen andere als den Patienten ist nach Abs 7 der ordentliche Rechtsweg zu beschreiten: `nein`.
 @key 20000190/p43/abs3 -/
-def rueckstandsausweisZulaessig (art : Anstaltsart) (faellig tag : Datum) (bezahlt : Bool) : Wertung :=
-  if Datum.lt faellig stichtagAb || !auchGemeinnuetzig art then .offen else .ofBool (!bezahlt && decide (faellig.toTag + 28 < tag.toTag))
+def rueckstandsausweisZulaessig (art : Anstaltsart) (faellig tag : Datum) (schuldnerIstPatient bezahlt : Bool) : Wertung :=
+  if Datum.lt faellig stichtagAb || !auchGemeinnuetzig art then .offen else .ofBool (schuldnerIstPatient && !bezahlt && decide (faellig.toTag + 28 < tag.toTag))
 
 theorem rueckstandsausweis_grenze :
-    rueckstandsausweisZulaessig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ false = .nein ∧
-      rueckstandsausweisZulaessig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ false = .ja ∧
-      rueckstandsausweisZulaessig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ true = .nein ∧
-      rueckstandsausweisZulaessig .oeffentlich ⟨2019, 3, 2⟩ ⟨2026, 3, 31⟩ false = .offen := by
+    rueckstandsausweisZulaessig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ true false = .nein ∧
+      rueckstandsausweisZulaessig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ true false = .ja ∧
+      rueckstandsausweisZulaessig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ true true = .nein ∧
+      rueckstandsausweisZulaessig .oeffentlich ⟨2019, 3, 2⟩ ⟨2026, 3, 31⟩ true false = .offen := by
   decide +kernel
 
 /-- § 43 Abs 4: Ob der Einspruch am Tag `tag` rechtzeitig ist (Zustellung des Rückstandsausweises am `zustellung`). Berührt die Frist die Zeit vom 22. März bis 30. April 2020, ist das Ergebnis
@@ -276,7 +283,7 @@ theorem einbringung_faelle :
 
 /-- § 44 Abs 1: Ob eine Person ohne Wohnsitz in Österreich aufzunehmen ist, die die voraussichtlichen Gebühren nicht erlegt oder
 sicherstellt: beschränkt auf Unabweisbarkeit (§ 33 Abs 4). `ja`: nur dann aufzunehmen; `nein`: die Beschränkung greift nicht zu
-Lasten dieser Person.
+Lasten dieser Person. `nein` heißt nur: nicht nach Abs 1; die Ablehnung nach Abs 2 (Gefahr für den Versorgungsauftrag) bleibt möglich.
 @key 20000190/p44/abs1 -/
 def aufnahmeBeschraenkt (stichtag : Datum) (art : Anstaltsart) (wohnsitzInOesterreich sichergestellt unabweisbar : Bool) : Wertung :=
   if Datum.lt stichtag stichtagAb || !nurOeffentlich art then .offen else .ofBool (!wohnsitzInOesterreich && !sichergestellt && !unabweisbar)

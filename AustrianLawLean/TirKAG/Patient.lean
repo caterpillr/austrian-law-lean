@@ -52,8 +52,8 @@ Anstaltsordnung ergingen und nichts zur Aufbewahrungsdauer oder Aufnahme sagen).
 
 ## Befunde
 
-* **Kein Hausordnungsverstoß als Entlassungsgrund** (`hausordnung_kein_grund_tir`): § 35 nennt ihn nicht, anders als § 56 Abs 1 SKAG.
-  Das Modell sagt nur, dass § 35 keinen Grund gibt.
+* **Anstaltsordnung:** § 35 nennt den Verstoß gegen die Anstaltsordnung nicht als Entlassungsgrund, anders als § 56 Abs 1 SKAG. Die
+  Anstaltsordnung kann nach § 10 Abs 1 lit h Näheres zu Aufnahme und Entlassung regeln; sie ist nicht modelliert.
 * **Unheilbarkeit:** § 35 Abs 3 ordnet die Entlassung an, auch wenn der Patient noch Anstaltspflege braucht (Wortlaut; `entlassung_faelle_tir`).
 
 **Annahmen (Lesarten):** (1) Die Aufbewahrungsfrist endet am gleichen Tag 10 oder 30 Jahre nach dem Beginn, den der Aufrufer angibt; § 15
@@ -227,7 +227,8 @@ theorem erste_hilfe_nie_verweigerbar :
   decide +kernel
 
 /-- § 34 Abs 2 und 3. `gemeinsamNoetig`: Säugling und Mutter (Begleitperson) können nur gemeinsam aufgenommen werden; `interesse`: die
-Aufnahme liegt im Interesse des Patienten; `raeumlichMoeglich`. Für private Anstalten sagt § 59 nichts: `offen`.
+Aufnahme liegt im Interesse des Patienten; `raeumlichMoeglich`. Abs 3 sagt ‚zulässig … wenn‘, nicht ‚nur wenn‘: Ohne Interesse oder Platz ist das Ergebnis `offen` (Lesart). Für private Anstalten
+sagt § 59 nichts: `offen`.
 @key 20000190/p34/abs2
 @key 20000190/p34/abs3 -/
 def begleitperson (stichtag : Datum) (art : Anstaltsart) (gemeinsamNoetig : Bool) (interesse : Wertung) (raeumlichMoeglich : Bool) :
@@ -236,14 +237,14 @@ def begleitperson (stichtag : Datum) (art : Anstaltsart) (gemeinsamNoetig : Bool
   else if gemeinsamNoetig then .muss
   else match Wertung.und interesse (.ofBool raeumlichMoeglich) with
     | .ja => .zulaessig
-    | .nein => .nichtZulaessig
+    | .nein => .offen
     | .offen => .offen
 
 theorem begleitung_faelle_tir :
     begleitperson ⟨2026, 1, 7⟩ .oeffentlich true .nein false = .muss ∧
       begleitperson ⟨2026, 1, 7⟩ .oeffentlich false .ja true = .zulaessig ∧
-      begleitperson ⟨2026, 1, 7⟩ .oeffentlich false .ja false = .nichtZulaessig ∧
-      begleitperson ⟨2026, 1, 7⟩ .oeffentlich false .nein true = .nichtZulaessig ∧
+      begleitperson ⟨2026, 1, 7⟩ .oeffentlich false .ja false = .offen ∧
+      begleitperson ⟨2026, 1, 7⟩ .oeffentlich false .nein true = .offen ∧
       begleitperson ⟨2026, 1, 7⟩ .oeffentlich false .offen true = .offen ∧
       begleitperson ⟨2026, 1, 7⟩ .privat true .ja true = .offen ∧ begleitperson ⟨2019, 12, 31⟩ .oeffentlich true .ja true = .offen := by
   decide +kernel
@@ -260,7 +261,7 @@ inductive Entlassung where
 /-- § 35 Abs 1 und 3. `beduerftigNichtMehr`: der Patient braucht keine Anstaltspflege mehr; `ueberstellung`: die Überstellung in eine
 andere Anstalt ist notwendig und sichergestellt; `unheilbar`: Unheilbarkeit hat sich ergeben, oder ein unheilbar Kranker, der wegen
 einer anderen Krankheit aufgenommen wurde, braucht wegen dieser keine Anstaltspflege mehr. Für private Anstalten gilt nach § 59 lit c
-von Abs 1 nur der zweite Satz (Überstellung).
+von Abs 1 nur der zweite Satz (Überstellung); ohne Überstellung gibt § 35 ihnen keinen Grund.
 @key 20000190/p35/abs1/satz1
 @key 20000190/p35/abs1/satz2
 @key 20000190/p35/abs3
@@ -268,8 +269,7 @@ von Abs 1 nur der zweite Satz (Überstellung).
 def entlassung (stichtag : Datum) (art : Anstaltsart) (beduerftigNichtMehr : Wertung) (ueberstellung unheilbar : Bool) : Entlassung :=
   if Datum.lt stichtag stichtagAb then .offen
   else if ueberstellung then .zuEntlassen
-  else if art != .oeffentlich then
-    (if beduerftigNichtMehr == .nein && !unheilbar then .keinGrundInP35 else .offen)
+  else if art != .oeffentlich then .keinGrundInP35
   else match Wertung.oder beduerftigNichtMehr (.ofBool unheilbar) with
     | .ja => .zuEntlassen
     | .nein => .keinGrundInP35
@@ -280,14 +280,15 @@ theorem entlassung_faelle_tir :
       entlassung ⟨2026, 1, 7⟩ .oeffentlich .nein false true = .zuEntlassen ∧
       entlassung ⟨2026, 1, 7⟩ .oeffentlich .nein true false = .zuEntlassen ∧
       entlassung ⟨2026, 1, 7⟩ .oeffentlich .offen false false = .offen ∧
-      entlassung ⟨2026, 1, 7⟩ .privat .ja false false = .offen ∧ entlassung ⟨2026, 1, 7⟩ .privat .nein false true = .offen ∧
+      entlassung ⟨2026, 1, 7⟩ .privat .ja false false = .keinGrundInP35 ∧
+      entlassung ⟨2026, 1, 7⟩ .privat .nein false true = .keinGrundInP35 ∧
       entlassung ⟨2026, 1, 7⟩ .privatGemeinnuetzig .ja true false = .zuEntlassen ∧
       entlassung ⟨2019, 12, 31⟩ .oeffentlich .ja true true = .offen := by
   decide +kernel
 
-/-- Ein Verstoß gegen die Anstaltsordnung ist in § 35 kein Grund: Mit Anstaltsbedürftigkeit und ohne Überstellung oder Unheilbarkeit
+/-- § 35 nennt nur seine eigenen Gründe: Mit Anstaltsbedürftigkeit und ohne Überstellung oder Unheilbarkeit
 gibt § 35 keinen Grund. -/
-theorem hausordnung_kein_grund_tir :
+theorem anstaltsbeduerftig_kein_grund_in_p35 :
     entlassung ⟨2026, 1, 7⟩ .oeffentlich .nein false false = .keinGrundInP35 := by
   decide +kernel
 
@@ -372,8 +373,7 @@ inductive Ambulanzgrund where
 
 /-- § 38 Abs 1: Ob eine nicht aufnahmebedürftige Person ambulant zu untersuchen oder zu behandeln ist. Gilt für öffentliche allgemeine
 und Sonderkrankenanstalten (`spitalsambulanzPflicht`: die Anstalt ist eine solche). `offen`, wo § 38 keine Pflicht nennt.
-@key 20000190/p38/abs1
-@key 20000190/p59/lite -/
+@key 20000190/p38/abs1 -/
 def ambulantZuBehandeln (stichtag : Datum) (spitalsambulanzPflicht : Bool) (grund : Ambulanzgrund) : Wertung :=
   if Datum.lt stichtag stichtagAb || !spitalsambulanzPflicht then .offen
   else match grund with
@@ -388,7 +388,8 @@ theorem ambulanz_faelle_tir :
   decide +kernel
 
 /-- § 38 Abs 5: Beginn angezeigter Behandlungen außerhalb der Anstalt am Tag `beginn`, nach Anzeige mit Einlangen am `einlangen`;
-`untersagt`: die Landesregierung hat untersagt. Binnen sechs Wochen (42 Tage) kann noch untersagt werden; erst danach ist der Beginn
+`untersagt`: die Landesregierung hat binnen der sechs Wochen untersagt (eine spätere Untersagung ist nicht Gegenstand dieser
+Funktion). Binnen sechs Wochen (42 Tage) kann noch untersagt werden; erst danach ist der Beginn
 gedeckt (*Lesart*: der Wortlaut ‚kann begonnen werden, soweit dies ... nicht binnen sechs Wochen ... untersagt wird‘ lässt auch den
 Beginn vor Fristende zu, deshalb dort `offen`). Fällt der 42. Tag auf einen freien Tag, ist auch die Zeit bis nach dem verschobenen
 Tag `offen`.
@@ -396,7 +397,7 @@ Tag `offen`.
 @key 20000190/p59/lite -/
 def beginnAusserhalb (angezeigt untersagt : Bool) (einlangen beginn : Datum) (k : Fristkalender) : Wertung :=
   if Datum.lt einlangen stichtagAb then .offen
-  else if !angezeigt || untersagt then .nein
+  else if !angezeigt || untersagt || Datum.lt beginn einlangen then .nein
   else if handlungRechtzeitig (Datum.plusTage einlangen 42) beginn none k == .nein then .ja else .offen
 
 theorem beginn_ausserhalb_faelle :
@@ -405,7 +406,8 @@ theorem beginn_ausserhalb_faelle :
       beginnAusserhalb true false ⟨2026, 2, 28⟩ ⟨2026, 4, 13⟩ kalender2026 = .offen ∧
       beginnAusserhalb false false ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ kalender2026 = .nein ∧
       beginnAusserhalb true true ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ kalender2026 = .nein ∧
-      beginnAusserhalb true false ⟨2019, 1, 7⟩ ⟨2019, 6, 1⟩ kalender2026 = .offen := by
+      beginnAusserhalb true false ⟨2019, 1, 7⟩ ⟨2019, 6, 1⟩ kalender2026 = .offen ∧
+      beginnAusserhalb true false ⟨2026, 3, 2⟩ ⟨2026, 1, 1⟩ kalender2026 = .nein := by
   decide +kernel
 
 end AustrianLawLean.TirKAG.Patient
