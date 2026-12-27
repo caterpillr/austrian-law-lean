@@ -82,6 +82,10 @@ Abläufe und Zusammenhänge als Bild. Die Diagramme zeigen, was das Modell rechn
     <b>Ausländischer Führerschein</b>
     <span>Darf ich damit in Österreich fahren? Entscheidungsbaum zum § 23 des Führerscheingesetzes.</span>
   </a>
+  <a class="entry-card" href="diagramme/fsg-zurueck.html">
+    <b>Mein Führerschein ist weg</b>
+    <span>Wann bekomme ich ihn zurück? Entscheidungsbaum zu den §§ 24 bis 30 des Führerscheingesetzes.</span>
+  </a>
   <a class="entry-card" href="diagramme/dienstplan.html">
     <b>Mein Dienstplan wurde geändert</b>
     <span>Muss ich das hinnehmen? Entscheidungsbaum zu den §§ 19b und 19c des Arbeitszeitgesetzes.</span>

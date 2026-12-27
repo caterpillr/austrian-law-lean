@@ -563,7 +563,7 @@ theorem schneller_nie_kuerzer (s : Strassenart) (u₁ u₂ : Nat) (umst : Umstae
 
 /-- **Grenze des Modells:** Mit einer früheren Übertretung nach § 7 Abs 3 Z 3 FSG binnen vier Jahren gibt das
     Modell bei 61 km/h zu schnell im Ortsgebiet mindestens drei Monate aus, bei 81 km/h aber keine Dauer: Die
-    wiederholte Übertretung nach Z 3 regelt § 26 nicht (§ 25 FSG mit Wertung nach § 7 Abs 4, nicht modelliert).
+    wiederholte Übertretung nach Z 3 regelt § 26 nicht (§ 25 FSG mit Wertung nach § 7 Abs 4, hier nicht gerechnet).
     Der Satz `schneller_nie_kuerzer` lässt sich daher für diese Vorgeschichte im Modell nicht aussprechen; das
     sagt nichts darüber, ob die Behörde dann kürzer entziehen dürfte. -/
 theorem wiederholung_z3_grenze_des_modells :

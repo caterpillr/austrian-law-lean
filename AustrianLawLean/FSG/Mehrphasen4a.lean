@@ -66,7 +66,7 @@ Abgefragt am 27. Dezember 2026: VwGH (Rechtssätze zur Norm FSG 1997 § 4a: 2 Tr
 ## Nicht modelliert
 
 * Die Führerscheingesetz-Durchführungsverordnung (§§ 13a ff: Dauer und Inhalt der Stufen) und das Gebührenrecht.
-* Die Entziehung selbst (§ 24 Abs 3 achter Satz) und die Gründe für das Absehen davon.
+* Die Entziehung selbst (§ 24 Abs 3 achter Satz, siehe `FSG/Massnahmen24`) und die Gründe für das Absehen davon.
 
 Keine Rechtsauskunft. Siehe README.
 -/

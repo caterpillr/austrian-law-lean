@@ -47,8 +47,8 @@ einer Entziehung für einen längeren Zeitraum« nicht entgegen und wendet das i
 zweiter Satz (Wiederholung binnen vier Jahren) an (Praxisfall 11, `Praxisfaelle/EntziehungMindestdauer.lean`).
 Für diese Mindestdauer ist die Verlängerung durch die Prognose also belegt (so geprüft beim Review von AP 111).
 Dass dasselbe für die Mindestdauer nach § 26 Abs 2a und die übrigen Mindestdauern des Abs 3 gilt, ist im
-Modell weiter eine **Analogie** (alle verweisen auf die allgemeine Regel des § 25 Abs 3 FSG, die hier nicht
-modelliert ist). Eine fixe Dauer („für die Dauer von einem Monat“, „ein Monat“) wird im Modell
+Modell weiter eine **Analogie** (alle verweisen auf die allgemeine Regel des § 25 Abs 3 FSG, die in
+`FSG/EntziehungEnde27` steht; dieses Modul rechnet sie nicht). Eine fixe Dauer („für die Dauer von einem Monat“, „ein Monat“) wird im Modell
 weder verkürzt noch verlängert; das folgt aus dem Wortlaut „für die Dauer von“, nicht aus dem
 Rechtssatz.
 
@@ -62,10 +62,10 @@ Rechtssatz.
 
 ## Nicht modelliert
 
-* Die allgemeine Entziehung nach §§ 24, 25 FSG (Prognose der Verkehrsunzuverlässigkeit, § 7 Abs 4
-  FSG): Die Prognose ist ein **Parameter** (`prognoseMonate`), sie wird nicht berechnet.
-* Begleitende Maßnahmen (§ 24 Abs 3 FSG), Lenkverbote, Fristberechnung ab Abnahme des
-  Führerscheins.
+* Die Prognose der Verkehrsunzuverlässigkeit (§ 7 Abs 4 FSG): Sie ist ein **Parameter** (`prognoseMonate`) und wird
+  nicht berechnet.
+* Die allgemeine Entziehung und die begleitenden Maßnahmen stehen in `FSG/Massnahmen24`, Dauer, Ende und
+  Ausfolgung in `FSG/EntziehungEnde27`, die Lenkverbote in `FSG/EntziehungAusland30`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -81,7 +81,7 @@ inductive EntziehungsDauer where
   /-- Mindestdauer („mindestens … Monate“, § 26 Abs 1 Z 1 und 2, Abs 2, Abs 2a, Abs 3). -/
   | mindestens (monate : Nat)
   /-- Der Fall ist in § 26 nicht geregelt; die Dauer richtet sich nach der allgemeinen Regel des
-      § 25 FSG mit Wertung nach § 7 Abs 4 FSG (nicht modelliert). Ein Alkoholdelikt, das wegen gerichtlicher
+      § 25 FSG mit Wertung nach § 7 Abs 4 FSG (hier nicht gerechnet). Ein Alkoholdelikt, das wegen gerichtlicher
       Strafbarkeit keine Verwaltungsübertretung ist (§ 99 Abs 6 lit c StVO), gehört nach VwGH Ra 2019/11/0061
       nicht hierher: § 26 Abs 2 gilt auch dann (siehe `StGB/Verkehrsunfall.lean`,
       `entziehungNachGerichtsdelikt`). -/
@@ -99,7 +99,7 @@ def EntziehungsDauer.untergrenze : EntziehungsDauer → Option Nat
     * Mindestdauer: die Mindestdauer, verlängert nur so weit, wie die Behörde im
       Entscheidungszeitpunkt eine darüber hinausreichende Verkehrsunzuverlässigkeit prognostiziert
       (`prognoseMonate`, Parameter; für § 26 Abs 2a und Abs 3 außer dem zweiten Satz Analogie, siehe Dateikopf);
-    * außerhalb des § 26: `none` (§ 25 FSG, nicht modelliert). -/
+    * außerhalb des § 26: `none` (§ 25 FSG, hier nicht gerechnet). -/
 def ausgesprocheneDauer (d : EntziehungsDauer) (prognoseMonate : Nat) : Option Nat :=
   match d with
   | .fix n => some n

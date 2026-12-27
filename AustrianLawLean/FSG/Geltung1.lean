@@ -60,7 +60,7 @@ Zu § 1 Abs 1a, Abs 3 (Feuerwehr) und Abs 4 wurde im Paket 1 keine Entscheidung 
 
 ## Nicht modelliert
 
-* Der Feuerwehrführerschein (§ 32a), die Regeln der EWR-Staaten; Führerscheine aus Nicht-EWR-Staaten stehen in `FSG/AuslaendischerFuehrerschein23`, die Fünfjahresgrenze für ausländische C und D in `FSG/Lastwagen20`.
+* Die Ausstellung des Feuerwehrführerscheins (§ 32a, siehe `FSG/AndereDokumente32`) und die Regeln der EWR-Staaten; Führerscheine aus Nicht-EWR-Staaten stehen in `FSG/AuslaendischerFuehrerschein23`, die Fünfjahresgrenze für ausländische C und D in `FSG/Lastwagen20`.
 * Die Bestimmungen, die trotz Ausnahme gelten (§§ 22, 37, 37a, 38), selbst.
 
 Keine Rechtsauskunft. Siehe README.

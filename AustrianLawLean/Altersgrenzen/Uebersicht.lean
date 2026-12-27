@@ -146,6 +146,7 @@ import AustrianLawLean.SbgLVBG.Abfertigung
 import AustrianLawLean.FSG.Anhaenger2
 import AustrianLawLean.FSG.Mindestalter6
 import AustrianLawLean.FSG.Moped18
+import AustrianLawLean.FSG.AndereDokumente32
 import AustrianLawLean.FSG.AuslaendischerFuehrerschein23
 
 /-!
@@ -315,6 +316,7 @@ inductive Zeile
   | motorradA2
   | auslandsFuehrerschein
   | lkwC1
+  | feuerwehrFuehrerschein
   | spielbank
   | tabak
   | schusswaffe
@@ -506,6 +508,7 @@ def alter : Zeile → Nat
   | .auto => 18
   | .motorradA2 => 18
   | .lkwC1 => 18
+  | .feuerwehrFuehrerschein => 18
   | .spielbank => 18
   | .tabak => 18
   | .schusswaffe => 18
@@ -743,6 +746,7 @@ def wirkt : Zeile → Nat → Bool
   | .dreiradB, n => FSG.Anhaenger2.dreiradMitB true n
   | .motorradA2, n => FSG.Mindestalter.alterGenuegt .A2 n
   | .lkwC1, n => FSG.Mindestalter.alterGenuegt .C1 n
+  | .feuerwehrFuehrerschein, n => decide (FSG.AndereDokumente32.feuerwehrAusstellbar ⟨2026, 1, 1⟩ ⟨true, true, n, true, .ja⟩ = ja)
   | .waffenKategorieC, n => decide (WaffG.Dokumente.waffenbesitzkarteC n true true .nein = .anspruch)
   | .arbeitsschutzEnde, n => decide (KJBG.Altersgrenzen.status n true = .volljaehrig)
   | .studienbeihilfe, n => !StudFG.Beihilfe.altersgrenzeEingehalten {} n none
@@ -813,14 +817,21 @@ theorem flug_ab (z : Zeile) (h : istFlug z = true) (n : Nat) : wirkt z n = true 
 /-- Die am 26. 12. 2026 ergänzten Zeilen mit eigener Altersfunktion. -/
 def istNachgetragen : Zeile → Bool
   | .ausgehzeiten | .naechtigung | .tierAbgabe | .hundHalten | .hundGefaehrlich | .jugendhilfeEnde
-  | .onlineEinwilligung | .aufenthaltstitelAusfolgung | .deutschVorZuzug | .familienbeihilfeAntrag | .familienbeihilfeKonto | .freifahrtEnde | .langsamFahrzeug | .dreiradB => true
+  | .onlineEinwilligung | .aufenthaltstitelAusfolgung | .deutschVorZuzug | .familienbeihilfeAntrag | .familienbeihilfeKonto | .freifahrtEnde | .langsamFahrzeug | .dreiradB | .feuerwehrFuehrerschein => true
   | _ => false
+
+/-- § 32a Abs 2 Z 3 FSG: Sind die übrigen Voraussetzungen erfüllt, hängt der Feuerwehrführerschein am 18. Geburtstag. -/
+private theorem feuerwehr_ab18 (n : Nat) :
+    FSG.AndereDokumente32.feuerwehrAusstellbar ⟨2026, 1, 1⟩ ⟨true, true, n, true, .ja⟩ = ja ↔ 18 ≤ n := by
+  have h : (⟨2026, 1, 1⟩ : Datum).lt FSG.AndereDokumente32.stand2015 = false := by decide
+  by_cases h18 : 18 ≤ n <;> simp [FSG.AndereDokumente32.feuerwehrAusstellbar, h, h18]
 
 /-- Online-Einwilligung, Aufenthaltstitel, Deutschnachweis, Familienbeihilfe-Antrag und eigenes Konto, Freifahrt, Ausgehzeiten, Übernachten, Haustiere, Hunde und Jugendhilfe wechseln an dem Alter, das die Tabelle nennt. -/
 theorem nachgetragen_ab (z : Zeile) (h : istNachgetragen z = true) (n : Nat) : wirkt z n = true ↔ alter z ≤ n := by
   cases z <;> simp [istNachgetragen] at h <;> simp only [wirkt, alter]
   all_goals (try (simp [FSG.Klassen.ohneLenkberechtigungErlaubt, FSG.Anhaenger2.dreiradMitB, DSG.Grundrecht.einwilligungKindDienste, NAG.Titel.persoenlicheAusfolgung,
     NAG.Titel.unmuendigVomDeutschnachweisBefreit, FLAG.Familienbeihilfe.ohneEinwilligungDesVertreters, FLAG.Auszahlung.aufKontoDesKindes, FLAG.Schuelerfreifahrt.bestaetigungMoeglich]; done))
+  all_goals (try (exact decide_eq_true_iff.trans (feuerwehr_ab18 n)))
   · have e : ∀ l, Jugendschutz.erlaubteZeit l n (Grundlagen.Uhrzeit.um 3 0) = decide (16 ≤ n) := by
       intro l
       rw [Jugendschutz.Uebersicht.ausgehzeit_tabelle]
@@ -982,7 +993,7 @@ def alleZeilen : List Zeile :=
    .vergehenPrivileg, .schutz207b, .alkohol, .segelschein, .fernpilot, .jagdkarte, .tattoo, .schoenheit, .feuerwerkF2,
    .betriebsratWaehlen, .volksbegehren, .familienbeihilfeAntrag, .rollerHelm, .aufsichtRad, .zugmaschineLangsam, .reitenAllein, .fuhrwerkLenken, .ausgehzeiten, .naechtigung, .tierAbgabe,
    .hundHalten, .schilehrerSalzburg, .waffeMitBewilligung, .lehrlingFahrschule, .l17, .lehrlingTheorie, .lehrlingPraxis, .wehrpflicht, .privatpilot, .sozialjahr, .kinderbetreuungTirol, .volljaehrig, .lehrvertrag, .eigenhaendigTestament,
-   .ehe, .waehlbarNR, .auto, .motorradA2, .auslandsFuehrerschein, .lkwC1, .spielbank, .tabak, .schusswaffe, .drohneBetreiber, .berufspilot,
+   .ehe, .waehlbarNR, .auto, .motorradA2, .auslandsFuehrerschein, .lkwC1, .feuerwehrFuehrerschein, .spielbank, .tabak, .schusswaffe, .drohneBetreiber, .berufspilot,
    .betriebsratWaehlbar, .gewerbe, .beamte, .wanderfuehrerVbg, .bergsportfuehrerSbg, .assistenzKinderbetreuungVbg, .lebendspende, .sterbeverfuegung, .keimzellspende, .spitalsbeitrag,
    .feuerwerkF3, .solarium, .landtagWaehlbar, .gemeindeWaehlbar, .wetten, .bordellZutritt, .ausbildungspflichtEnde, .freiwilligesJahrOhneAbschluss, .arbeitsschutzEnde,
    .familienbeihilfeGrund, .familienbeihilfeKonto, .mitversicherungOhneGrund, .nachtruhe, .unterhaltsvorschuss, .hundGefaehrlich, .bestattung,
@@ -1033,7 +1044,7 @@ theorem anzahl_mit14 : (zeilenIn .mit14).length = 24 := by decide +kernel
 theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 46 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_mit18 : (zeilenIn .mit18).length = 40 := by decide +kernel
+theorem anzahl_mit18 : (zeilenIn .mit18).length = 41 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
 theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 29 := by decide +kernel
@@ -1070,7 +1081,7 @@ def thema : Zeile → Thema
     .betriebsratWaehlen | .sozialjahr | .kinderbetreuungTirol | .berufspilot | .betriebsratWaehlbar | .jugendvertrauensrat | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .arbeitsschutzEnde |
     .nachtruhe | .linienpilot | .mediator | .nachtarbeitUntersuchung => .arbeit
   | .radKindersitz | .tretrollerAllein | .radfahrausweis | .radAllein | .rollschuheAllein | .radhelm | .kindersitz | .ebikeHelm | .moped | .motorradA1 | .traktor | .langsamFahrzeug | .dreiradB | .rollerHelm |
-    .aufsichtRad | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .lehrlingFahrschule | .l17 | .lehrlingTheorie | .lehrlingPraxis | .auto | .motorradA2 | .lkwC1 | .motorradAVorbesitz | .alkoholKlasseF | .lkw | .motorradADirekt | .bus | .mopedOhneEinwilligung | .auslandsFuehrerschein | .mopedGutachten | .mopedAlkohol => .verkehr
+    .aufsichtRad | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .lehrlingFahrschule | .l17 | .lehrlingTheorie | .lehrlingPraxis | .auto | .motorradA2 | .lkwC1 | .feuerwehrFuehrerschein | .motorradAVorbesitz | .alkoholKlasseF | .lkw | .motorradADirekt | .bus | .mopedOhneEinwilligung | .auslandsFuehrerschein | .mopedGutachten | .mopedAlkohol => .verkehr
   | .behandlung | .piercing | .tattoo | .schoenheit | .tabak | .lebendspende | .sterbeverfuegung | .keimzellspende |
     .spitalsbeitrag | .solarium | .sterilisation | .ivfFrau | .eizellenDritter | .ivfPartner => .gesundheitKoerper
   | .fingerabdruck | .passSelbst | .aufenthaltstitelAusfolgung | .deutschVorZuzug | .idAustria | .staatsbuergerschaft | .waehlenNR | .waehlenEU | .waehlenLandtag |

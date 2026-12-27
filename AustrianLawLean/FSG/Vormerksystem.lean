@@ -90,7 +90,8 @@ Abfrage im RIS (Webseite, Stichtag 18. Dezember 2026): VwGH, Norm „FSG § 30a�
 2012/11/0014 und 2013/11/0101; kein gelesener Rechtssatz äußert sich zur Rechnung von „innerhalb von zwei Jahren“
 (Jahrestag, Beginn, Tatzeitpunkt). Nicht gelesen sind die Entscheidungstexte und die Beschlüsse Ra 2018/02/0001,
 Ra 2015/11/0069 und Ra 2015/11/0055. Das Modell setzt deshalb nur den Wortlaut um. Für die Entziehung, die aus § 7 Abs 3
-Z 14 oder 15 folgt, gilt die allgemeine Regel des § 25 FSG (nicht modelliert).
+Z 14 oder 15 folgt, gilt die allgemeine Regel des § 25 FSG (hier nicht gerechnet, die Dauer
+steht in `FSG/EntziehungEnde27`).
 
 ## Befunde
 

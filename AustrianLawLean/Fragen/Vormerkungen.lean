@@ -35,7 +35,7 @@ theorem frage_vierundzwanzig_monate :
   decide
 
 /-- **Frage:** Ich hatte am 15. Jänner 2027 zwei Vormerkdelikte. Bis wann kann ein drittes noch die Verkehrsunzuverlässigkeit als bestimmte Tatsache
-    (§ 7 Abs 3 Z 14 FSG; die Entziehung nach § 25 ist nicht modelliert) auslösen, wenn ich deswegen rechtskräftig bestraft werde und die beiden früheren
+    (§ 7 Abs 3 Z 14 FSG) auslösen, wenn ich deswegen rechtskräftig bestraft werde und die beiden früheren
     Eintragungen zu berücksichtigen sind?
     **Antwort:** Sicher bis einschließlich 14. Jänner 2030: Weil das zweite Delikt innerhalb der ersten zwei Jahre lag, verlängert sich der Zeitraum
     auf drei Jahre (§ 30a Abs 4 Satz 2 FSG). Am dritten Jahrestag, dem 15. Jänner 2030, ist es offen, danach nicht mehr. Dass der Zeitraum mit dem
