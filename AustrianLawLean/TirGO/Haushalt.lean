@@ -55,8 +55,8 @@ Treffer. Die Entscheidungstexte wurden nicht durchsucht.
 
 ## Nicht modelliert
 
-* § 82 (Nachweis für Vorhaben), § 83 (Zahlungsmittelreserve, auch die Rückführung entnommener Mittel „jedenfalls aber im
-  Folgejahr“), § 84 Abs 3 „soweit Auszahlungen des Haushaltes nicht rechtzeitig geleistet werden können“ und die
+* § 82 (Nachweis für Vorhaben), § 83 (Zahlungsmittelreserve, auch die Rückführung entnommener Mittel ‚jedenfalls aber im
+  Folgejahr‘), § 84 Abs 3 „soweit Auszahlungen des Haushaltes nicht rechtzeitig geleistet werden können“ und die
   Rückzahlung „nach Möglichkeit innerhalb eines Jahres“, § 84 Abs 2 (fiktive Annuität für
   endfällige Darlehen), §§ 85 bis 87 (Gewährung von Darlehen, Haftungen, Verpfändung: Wertungen), § 88 (Finanzplan:
   vier Folgejahre), § 90 Abs 2 und 4, §§ 91, 93 Abs 2, 3, 5 und 6 (Übermittlung, Kundmachung), § 95 Abs 1 bis 3, Abs 4 Satz 1 und 2 (Beschluss und Bedeckung) und Abs 5,
