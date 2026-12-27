@@ -190,7 +190,7 @@ def entziehen (versagungsgrund andererMissbrauch : Wertung) (weisungTrotzAbmahnu
 /-- Befund: Mit einer Jagdkarte bekommt man Pistolenmunition, aber keine Pistole. -/
 theorem waffg_jagdkarte_nur_munition (b : Bool) :
     Papier.jagdkarte.munitionB b = true ∧ Papier.jagdkarte.schusswaffeB = false ∧ Papier.kriegsmaterialbewilligung.munitionB b = true ∧ Papier.kriegsmaterialbewilligung.schusswaffeB = false ∧
-    Papier.keines.munitionB b = false ∧ Papier.keines.schusswaffeB = false := by
+    Papier.keines.munitionB b = false ∧ Papier.keines.schusswaffeB = false ∧ Papier.waffenpassB.schusswaffeB = true ∧ Papier.waffenbesitzkarteB.schusswaffeB = true := by
   cases b <;> decide
 
 /-- Befund: Wer nur Papiere für Kategorie C hat, bekommt Pistolenmunition, wenn sie auch in sein Gewehr passt. -/
