@@ -48,35 +48,28 @@ Die Funktionen nehmen den Tag (`tag`) und sagen davor `none` (Daten oben); früh
 
 ## Nicht modelliert
 
-* § 23 Abs 1, 3, 4, 6, 7 Satz 2 (Ermächtigung, Beitragspflichtige, dingliche Wirkung; die Verordnung selbst), Abs 8 Zinssatz im Einzelnen.
-* § 41 Abs 2 Satz 1 (Erforderlichkeit als Wertung), Abs 3, 4 und 6 (Auflage sechs Wochen, Kundmachung, Beseitigung).
+* § 23 Abs 1, 6, 7 Satz 2 (Ermächtigung, Bemessung, dingliche Wirkung; die Verordnung selbst), Abs 8 Zinssatz im Einzelnen; Abs 3, 4 und 8
+  Satz 2 stehen in `KtnStrG.Rechte`.
+* § 41 Abs 3 und 4 (Auflage sechs Wochen, Kundmachung); Abs 2 und 6 stehen in `KtnStrG.Schutz`.
 * §§ 43 und 44 (Befugnisse der Straßenverwaltung, Grundstreifen und Pflanzungen der Anrainer zu benützen; § 43 nennt einen Streifen von
-  1 m); § 42 Abs 2 und 3; § 45 Abs 1 Sätze 1, 2 und 4, Abs 2 und 3 im Einzelnen (nur die Entbehrlichkeit und die Preisbedingung).
+  1 m); § 42 Abs 2 und 3; § 45 Abs 1 Sätze 1, 2 und 4 und Abs 2 im Einzelnen (nur die Entbehrlichkeit und die Preisbedingung); Abs 3 steht in `KtnStrG.Schutz`.
 * § 46 Abs 1 (Festsetzung der Vergütung) und Abs 2 Sätze 3 bis 5; die Höhe aller Entschädigungen.
-* § 51 Abs 1 Satz 3 (hochwüchsige Kulturpflanzen), Abs 2 Satz 5 (fachgerechter Schnitt), Abs 3 Sätze 2 und 3 (Forstrecht).
+* § 51 Abs 2 Satz 5 (fachgerechter Schnitt), Abs 3 Sätze 2 und 3 (Forstrecht, Entschädigung); Abs 1 Satz 3 steht in `KtnStrG.Schutz`.
 
 Zuordnung der übrigen Stellen:
 * @nicht-modelliert 20000303/p23/abs1: Ermächtigung der Gemeinde zur Erhebung; die Verordnung selbst ist nicht modelliert
-* @nicht-modelliert 20000303/p23/abs3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000303/p23/abs4: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000303/p23/abs8/satz2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000303/p41/abs2/satz2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000303/p41/abs6: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000303/p45/abs1/satz2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000303/p45/abs3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p45/abs1/satz2: Arbeitsverhältnis zur Straßenverwaltung, ohne weitere Voraussetzung
 * @nicht-modelliert 20000303/p23/abs7/satz2: dingliche Wirkung, keine eigene Rechtsfolge im Modell
-* @nicht-modelliert 20000303/p41/abs2/satz1: Erlassungsvoraussetzungen der Verordnung (Wertungen); in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000303/p41/abs3: Verfahrensablauf, in diesem Paket nicht modelliert
-* @nicht-modelliert 20000303/p41/abs4: Verfahrensablauf, in diesem Paket nicht modelliert
+* @nicht-modelliert 20000303/p41/abs3: Verfahrensablauf
+* @nicht-modelliert 20000303/p41/abs4: Verfahrensablauf
 * @nicht-modelliert 20000303/p42/abs1/satz2: Zuständigkeit für die Entscheidung über Gegenstand und Umfang, nicht modelliert
 * @nicht-modelliert 20000303/p42/abs2: Vereinbarung mehrerer Straßenerhalter bzw. Verweis auf Eisenbahn- und Luftfahrtrecht, nicht modelliert
 * @nicht-modelliert 20000303/p42/abs3: Vereinbarung mehrerer Straßenerhalter bzw. Verweis auf Eisenbahn- und Luftfahrtrecht, nicht modelliert
 * @nicht-modelliert 20000303/p45/abs1/satz1: Verpflichtung zu Hand- und Zugdiensten, Geräten und Liegenschaften; modelliert sind nur Entbehrlichkeit und Preisbedingung
 * @nicht-modelliert 20000303/p45/abs1/satz4: Verpflichtung zu Hand- und Zugdiensten, Geräten und Liegenschaften; modelliert sind nur Entbehrlichkeit und Preisbedingung
 * @nicht-modelliert 20000303/p45/abs2/satz2: Verpflichtung zu Hand- und Zugdiensten, Geräten und Liegenschaften; modelliert sind nur Entbehrlichkeit und Preisbedingung
-* @nicht-modelliert 20000303/p51/abs1/satz3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000303/p51/abs2/satz5: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000303/p51/abs3/satz2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p51/abs2/satz5: fachgemäßer Beschnitt, ohne eigene Rechtsfolge
+* @nicht-modelliert 20000303/p51/abs3/satz2: Beachtung des Forstrechts, ohne eigene Rechtsfolge
 * @nicht-modelliert 20000303/p51/abs2/satz4: Verweis auf die Entschädigungsregeln der §§ 37 und 38, hier nicht gerechnet
 * @nicht-modelliert 20000303/p51/abs3/satz3: Verweis auf die Entschädigungsregeln der §§ 37 und 38, hier nicht gerechnet
 -/
