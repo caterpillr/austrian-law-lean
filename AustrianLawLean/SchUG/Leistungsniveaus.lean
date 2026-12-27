@@ -92,7 +92,7 @@ def nachAnmeldung (zugeordnet : Niveau) (ergebnis : Option Bool) : Niveau :=
 
 /-! ### Wechsel des Niveaus (§ 31b Abs 4, 5 und 7) -/
 
-/-- § 31b Abs 4 und 5: In welches Niveau gehört der Schüler nach dieser Note? Im höheren Niveau führt „Nicht genügend“ ins niedrigere, an der Berufsschule kann das mit Zustimmung des Schülers (`wechselMitZustimmung`) auch „Genügend“. Im niedrigeren führt die Erwartung, dass er die höheren Anforderungen erfüllt, ins höhere; ist sie offen, ist es auch das Ergebnis (`none`).
+/-- § 31b Abs 4 und 5: In welches Niveau gehört der Schüler nach dieser Note? Im höheren Niveau führt „Nicht genügend“ ins niedrigere, an der Berufsschule kann die Schule mit Zustimmung des Schülers (`wechselMitZustimmung`) auch bei „Genügend“ wechseln; ob sie es tut, ist offen (`none`). Im niedrigeren führt die Erwartung, dass er die höheren Anforderungen erfüllt, ins höhere; ist sie offen, ist es auch das Ergebnis (`none`).
     * @key 10009600/p31b/abs4
     * @key 10009600/p31b/abs5/satz1
     * @key 10009600/p31b/abs5/satz2
@@ -100,7 +100,9 @@ def nachAnmeldung (zugeordnet : Niveau) (ergebnis : Option Bool) : Niveau :=
 def niveauNachNote (jetzt : Niveau) (note : Note) (berufsschule wechselMitZustimmung : Bool) (erfuelltHoehereAnforderungen : Wertung) : Option Niveau :=
   match jetzt with
   | .hoeheres =>
-    some (if note = .nichtGenuegend ∨ (note = .genuegend ∧ berufsschule = true ∧ wechselMitZustimmung = true) then .niedrigeres else .hoeheres)
+    if note = .nichtGenuegend then some .niedrigeres
+    else if note = .genuegend ∧ berufsschule = true ∧ wechselMitZustimmung = true then none
+    else some .hoeheres
   | .niedrigeres =>
     match erfuelltHoehereAnforderungen with
     | .ja => some .hoeheres
@@ -112,9 +114,11 @@ def antragsschluss (bl : Bundesland) (jahr : Nat) : Ende :=
   let samstag := (Jahresbeurteilung.ferienbeginn bl jahr).toTag
   Rueckwaertsfrist.ende (samstag - 1 - 28) (samstag - 28)
 
-/-- § 31b Abs 7 Satz 1: Kommt der Antrag rechtzeitig?
+/-- § 31b Abs 7 Satz 1: Kommt der Antrag rechtzeitig? Er gilt für das laufende Unterrichtsjahr. Ab dem Beginn der Hauptferien zählt schon das nächste.
     * @key 10009600/p31b/abs7/satz1 -/
-def antragRechtzeitig (bl : Bundesland) (antrag : Datum) : Wertung := (antragsschluss bl antrag.jahr).rechtzeitig antrag.toTag
+def antragRechtzeitig (bl : Bundesland) (antrag : Datum) : Wertung :=
+  let endjahr := if Datum.lt antrag (Jahresbeurteilung.ferienbeginn bl antrag.jahr) then antrag.jahr else antrag.jahr + 1
+  (antragsschluss bl endjahr).rechtzeitig antrag.toTag
 
 /-! ### Allgemeine Sonderschule (§ 31c) -/
 
@@ -152,10 +156,10 @@ theorem anmeldung_fuenf_tage :
 theorem niveau_bis_zum_ergebnis :
     nachAnmeldung .niedrigeres none = .hoeheres ∧ nachAnmeldung .niedrigeres (some true) = .hoeheres ∧ nachAnmeldung .niedrigeres (some false) = .niedrigeres := by decide
 
-/-- **Ein Fünfer im höheren Niveau** führt ins niedrigere, ein Vierer nur an der Berufsschule und mit Zustimmung. -/
+/-- **Ein Fünfer im höheren Niveau** führt ins niedrigere, ein Vierer nicht. An der Berufsschule kann die Schule mit Zustimmung des Schülers auch bei einem Vierer wechseln, sie muss nicht. -/
 theorem fuenfer_wechselt_niveau :
     niveauNachNote .hoeheres .nichtGenuegend false false .nein = some .niedrigeres ∧ niveauNachNote .hoeheres .genuegend false true .nein = some .hoeheres ∧
-    niveauNachNote .hoeheres .genuegend true true .nein = some .niedrigeres ∧ niveauNachNote .hoeheres .genuegend true false .nein = some .hoeheres ∧
+    niveauNachNote .hoeheres .genuegend true true .nein = none ∧ niveauNachNote .hoeheres .genuegend true false .nein = some .hoeheres ∧
     niveauNachNote .hoeheres .befriedigend true true .nein = some .hoeheres ∧ niveauNachNote .niedrigeres .gut false false .ja = some .hoeheres ∧
     niveauNachNote .niedrigeres .genuegend false false .nein = some .niedrigeres ∧ niveauNachNote .niedrigeres .gut false false .offen = none := by decide
 
@@ -163,6 +167,11 @@ theorem fuenfer_wechselt_niveau :
 theorem antrag_vier_wochen_vor_schulschluss :
     [4, 5, 7, 8].map (fun t => antragRechtzeitig .wien ⟨2027, 6, t⟩) = [.ja, .offen, .offen, .nein] ∧
     [11, 14, 15].map (fun t => antragRechtzeitig .tirol ⟨2027, 6, t⟩) = [.ja, .offen, .nein] := by decide +kernel
+
+/-- **Antrag im Herbst:** Wer ihn im September oder Dezember 2027 stellt, ist für das Schuljahr 2027/28 rechtzeitig dran. Am letzten Schultag im Juli ist es für das alte Schuljahr zu spät. -/
+theorem antrag_im_herbst_rechtzeitig :
+    [(⟨2027, 7, 2⟩ : Datum), ⟨2027, 7, 3⟩, ⟨2027, 9, 10⟩, ⟨2027, 12, 31⟩, ⟨2028, 1, 1⟩].map (antragRechtzeitig .wien) = [.nein, .ja, .ja, .ja, .ja] ∧
+    [(⟨2027, 7, 9⟩ : Datum), ⟨2027, 7, 10⟩].map (antragRechtzeitig .tirol) = [.nein, .ja] := by decide +kernel
 
 example : andereStufeErlaubt .naechstniedrigere .ja .ja = .ja ∧ andereStufeErlaubt .naechstniedrigere .ja .nein = .nein ∧ andereStufeErlaubt .naechsthoehere .ja .nein = .ja ∧
     andereStufeErlaubt .naechsthoehere .nein .ja = .nein := by decide

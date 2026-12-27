@@ -30,6 +30,7 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 * **Zwei „Nicht genügend“ beim Wiederholen (§ 29 Abs 2):** Eines darf der Schüler haben, wenn das Fach vor der Wiederholung mindestens „Befriedigend“ war. Ob das auch gilt, wenn ein weiteres „Nicht genügend“ den Übertritt ohnehin nicht hindert oder eine Note fehlt, ist `offen`.
 * **Besuchte Freigegenstände (§ 29 Abs 5):** Nur § 29 Abs 5b und § 31 Abs 1 stellen sie Pflichtgegenständen gleich. Ob ein besuchter Freigegenstand sonst die Aufnahmsprüfung erspart, ist `offen`.
 * **Fristen an freien Tagen (§ 29 Abs 5a und 8, § 30 Abs 2):** Ob § 74 Abs 4 hier den nächsten Werktag gibt, ist `offen`.
+* **Beginn der zwei Monate (§ 29 Abs 5a):** Das Gesetz nennt den Beginn nicht. Annahme: der Tag der nicht bestandenen Prüfung.
 * **Ausgleichsprüfung wiederholen (§ 30 Abs 3):** Das Gesetz erlaubt es, wenn es noch keine Semesterprüfung im Fach gab. Für den anderen Fall sagt es nichts: `offen`.
 
 ## Nicht modelliert
@@ -76,7 +77,7 @@ open AustrianLawLean.SchUG.Aufsteigen
     * @key 10009600/p28/abs1/satz1
     * @key 10009600/p28/abs6 -/
 def abgeschlossen (wiederholt : Bool) (z : Zeugnis) : Bool :=
-  (alleBeurteilt z && decide (anzahlNG z = 0)) || abs1Satz3 ⟨.grundschule, wiederholt, false⟩ z
+  (alleBeurteilt z && decide (anzahlNG z = 0)) || abs1Satz3 ⟨.grundschule, wiederholt, false, .keiner⟩ z
 
 /-- Eine Aufnahme nach der 4. Klasse Volksschule. -/
 structure NachVolksschule where
@@ -162,20 +163,20 @@ def ausnahmeBeimWiederholen (wiederholt : Bool) (fs : List Wechselfach) : Bool :
     | [f] => f.vorWiederholungMindestensBefriedigend
     | _ => false
 
-/-- § 29 Abs 2: Darf der Schüler in eine höhere Stufe einer anderen Schulart wechseln? Kein Fach, das an der neuen Schule schon vorkam, darf „Nicht genügend“ sein. In die Allgemeine Sonderschule geht es immer. Für die 11. und höhere Stufen mit semestrierter Oberstufe gilt Abs 2a, nicht diese Funktion.
+/-- § 29 Abs 2: Erlauben die Noten den Wechsel in eine höhere Stufe einer anderen Schulart? Kein Fach, das an der neuen Schule schon vorkam, darf „Nicht genügend“ sein. Beim Wechsel in die Allgemeine Sonderschule gilt diese Bedingung nicht. Eine Aufnahmsprüfung nach Abs 5 kommt dazu (`aufnahmspruefungNoetig`). Für die 11. und höhere Stufen mit semestrierter Oberstufe gilt Abs 2a, nicht diese Funktion.
     * @key 10009600/p29/abs2/satz1
     * @key 10009600/p29/abs2/satz2 -/
-def hoehereStufe (inAllgemeineSonderschule wiederholt : Bool) (fs : List Wechselfach) : Wertung :=
+def notenFuerHoehereStufe (inAllgemeineSonderschule wiederholt : Bool) (fs : List Wechselfach) : Wertung :=
   let ohneAusnahme := (fs.map fun f => nicht f.hindert).foldr und .ja
   let hindernde := fs.filter fun f => f.hindert == .ja
   if inAllgemeineSonderschule || ausnahmeBeimWiederholen wiederholt fs then .ja
   else if wiederholt && hindernde.length == 1 && hindernde.all (·.vorWiederholungMindestensBefriedigend) then .offen
   else ohneAusnahme
 
-/-- § 29 Abs 3: Darf der Schüler in die gleiche Stufe einer anderen Schulart wechseln? Ja, wenn er die Stufe mit diesem Zeugnis wiederholen dürfte: weil er nicht aufsteigen darf, oder freiwillig (`freiwillig`: Ergebnis von `SchUG.Wiederholen`, auch für die semestrierte Oberstufe).
+/-- § 29 Abs 3: Ist die Voraussetzung für den Wechsel in die gleiche Stufe einer anderen Schulart erfüllt? Ja, wenn er die Stufe mit diesem Zeugnis wiederholen dürfte: weil er nicht aufsteigen darf, oder freiwillig (`freiwillig`: Ergebnis von `SchUG.Wiederholen`, auch für die semestrierte Oberstufe). Eine Aufnahmsprüfung nach Abs 5 kommt dazu.
     * @key 10009600/p29/abs3/satz1
     * @key 10009600/p29/abs3/satz2 -/
-def gleicheStufe (w : Wiederholung) (freiwillig : Wertung) : Wertung :=
+def voraussetzungGleicheStufe (w : Wiederholung) (freiwillig : Wertung) : Wertung :=
   match w with
   | .darfWiederholen => .ja
   | .verbotenHoechstdauer => .nein
@@ -207,7 +208,7 @@ inductive Wechselart where
   | mittlereInHoehere
   deriving DecidableEq, Repr
 
-/-- § 29 Abs 5 und 5b, § 31 Abs 1: Ist aus diesem Fach eine Aufnahmsprüfung nötig? Ein besuchter Freigegenstand genügt sicher bei den beiden besonderen Wechseln, sonst ist es offen.
+/-- § 29 Abs 5 und 5b, § 31 Abs 1: Ist aus diesem Fach grundsätzlich eine Aufnahmsprüfung nötig? Bei guter Mitarbeit kann sie entfallen (Abs 5 Satz 4). Ein besuchter Freigegenstand genügt sicher bei den beiden besonderen Wechseln, sonst ist es offen.
     * @key 10009600/p29/abs5/satz1
     * @key 10009600/p29/abs5b
     * @key 10009600/p31/abs1 -/
@@ -223,20 +224,20 @@ def aufnahmspruefungNoetig (w : Wechselart) (f : Aufnahmefach) : Wertung :=
     * @key 10009600/p29/abs5/satz3 -/
 def aufschubErlaubt (nachzuholendeStufen halbeUnterrichtsjahre : Nat) : Bool := decide (halbeUnterrichtsjahre ≤ nachzuholendeStufen)
 
-/-- § 29 Abs 5a: Liegt die Wiederholung der nicht bestandenen Aufnahmsprüfung in der Frist? Der Schulleiter muss den Schüler innerhalb von zwei Monaten zulassen.
+/-- § 29 Abs 5a: Liegt die Wiederholung der nicht bestandenen Aufnahmsprüfung in der Frist? Der Schulleiter muss den Schüler innerhalb von zwei Monaten zulassen. Annahme: Sie laufen ab dem Tag der nicht bestandenen Prüfung.
     * @key 10009600/p29/abs5a/satz1
     * @key 10009600/p29/abs5a/satz2 -/
 def wiederholungInDerFrist (nichtBestandenAm termin : Datum) : Wertung :=
   (Rueckwaertsfrist.mitOderOhneVerlaengerung (nichtBestandenAm.plusMonate 2).toTag).rechtzeitig termin.toTag
 
-/-- § 29 Abs 8: Darf der Schüler im laufenden Schuljahr aus einer mittleren oder höheren Schule in die Polytechnische Schule wechseln? `beginnjahr`: das Jahr, in dem das Schuljahr begonnen hat.
+/-- § 29 Abs 8: Ist an diesem Tag der Wechsel aus einer mittleren oder höheren Schule in die Polytechnische Schule im laufenden Schuljahr noch möglich? Geprüft ist nur der Tag. `beginnjahr`: das Jahr, in dem das Schuljahr begonnen hat.
     * @key 10009600/p29/abs8 -/
-def inDiePolytechnische (beginnjahr : Nat) (tag : Datum) : Wertung :=
+def polytechnischeNochMoeglich (beginnjahr : Nat) (tag : Datum) : Wertung :=
   (Rueckwaertsfrist.mitOderOhneVerlaengerung (Datum.toTag ⟨beginnjahr, 12, 31⟩)).rechtzeitig tag.toTag
 
 /-! ### Wechsel mit semestrierter Oberstufe (§§ 30 und 30a) -/
 
-/-- § 30 Abs 2 Satz 1: Kommt die Ausgleichsprüfung an der neuen Schule rechtzeitig? Bis 30. November des Jahres, in dem der Schüler gewechselt hat. `letzteStufe`: Er wechselt während der letzten Schulstufe; dann gilt der eigene Termin des Abs 4 und das Ergebnis ist offen.
+/-- § 30 Abs 2 Satz 1: Liegt die Ausgleichsprüfung an der neuen Schule in der Frist? Geprüft ist nur der Tag. Der Schüler muss außerdem aus der semestrierten Oberstufe kommen und dort zur Semesterprüfung berechtigt gewesen sein. Bis 30. November des Jahres, in dem der Schüler gewechselt hat. `letzteStufe`: Er wechselt während der letzten Schulstufe; dann gilt der eigene Termin des Abs 4 und das Ergebnis ist offen.
     * @key 10009600/p30/abs2/satz1 -/
 def ausgleichspruefungRechtzeitig (letzteStufe : Bool) (wechsel pruefung : Datum) : Wertung :=
   if letzteStufe then .offen else (Rueckwaertsfrist.mitOderOhneVerlaengerung (Datum.toTag ⟨wechsel.jahr, 11, 30⟩)).rechtzeitig pruefung.toTag
@@ -306,19 +307,19 @@ def beispielHindernd : Wechselfach := ⟨some .nichtGenuegend, true, false, fals
 
 /-- **Übertritt in eine höhere Stufe:** Ein Fünfer schadet nicht, wenn es das Fach an der neuen Schule bisher nicht gab, die Prüfung bestanden ist oder er im höheren Leistungsniveau steht. -/
 theorem uebertritt_hoehere_stufe :
-    hoehereStufe false false [beispielHindernd] = .nein ∧ hoehereStufe false false [{ beispielHindernd with anNeuerSchuleVorgesehen := false }] = .ja ∧
-    hoehereStufe false false [{ beispielHindernd with hoeheresNiveau := true }] = .ja ∧ hoehereStufe false false [{ beispielHindernd with pruefungBestanden := true }] = .ja ∧
-    hoehereStufe true false [beispielHindernd] = .ja ∧ hoehereStufe false false [{ beispielHindernd with note := some .genuegend }] = .ja ∧
-    hoehereStufe false false [{ beispielHindernd with note := none }] = .offen ∧ hoehereStufe false false [{ beispielHindernd with note := none }, beispielHindernd] = .nein ∧
-    hoehereStufe false true [{ beispielHindernd with vorWiederholungMindestensBefriedigend := true }, { beispielHindernd with note := some .gut }] = .ja ∧
-    hoehereStufe false true [beispielHindernd] = .nein ∧ hoehereStufe false false [{ beispielHindernd with vorWiederholungMindestensBefriedigend := true }] = .nein ∧
-    hoehereStufe false true [{ beispielHindernd with vorWiederholungMindestensBefriedigend := true }, { beispielHindernd with note := none }] = .offen ∧
-    hoehereStufe false true [{ beispielHindernd with vorWiederholungMindestensBefriedigend := true }, { beispielHindernd with anNeuerSchuleVorgesehen := false }] = .offen ∧
-    hoehereStufe false true [beispielHindernd, { beispielHindernd with anNeuerSchuleVorgesehen := false }] = .nein ∧ hoehereStufe false true [{ beispielHindernd with note := some .gut }, { beispielHindernd with note := some .gut }] = .ja ∧
-    hoehereStufe false true [{ beispielHindernd with vorWiederholungMindestensBefriedigend := true }, { beispielHindernd with vorWiederholungMindestensBefriedigend := true }] = .nein := by decide
+    notenFuerHoehereStufe false false [beispielHindernd] = .nein ∧ notenFuerHoehereStufe false false [{ beispielHindernd with anNeuerSchuleVorgesehen := false }] = .ja ∧
+    notenFuerHoehereStufe false false [{ beispielHindernd with hoeheresNiveau := true }] = .ja ∧ notenFuerHoehereStufe false false [{ beispielHindernd with pruefungBestanden := true }] = .ja ∧
+    notenFuerHoehereStufe true false [beispielHindernd] = .ja ∧ notenFuerHoehereStufe false false [{ beispielHindernd with note := some .genuegend }] = .ja ∧
+    notenFuerHoehereStufe false false [{ beispielHindernd with note := none }] = .offen ∧ notenFuerHoehereStufe false false [{ beispielHindernd with note := none }, beispielHindernd] = .nein ∧
+    notenFuerHoehereStufe false true [{ beispielHindernd with vorWiederholungMindestensBefriedigend := true }, { beispielHindernd with note := some .gut }] = .ja ∧
+    notenFuerHoehereStufe false true [beispielHindernd] = .nein ∧ notenFuerHoehereStufe false false [{ beispielHindernd with vorWiederholungMindestensBefriedigend := true }] = .nein ∧
+    notenFuerHoehereStufe false true [{ beispielHindernd with vorWiederholungMindestensBefriedigend := true }, { beispielHindernd with note := none }] = .offen ∧
+    notenFuerHoehereStufe false true [{ beispielHindernd with vorWiederholungMindestensBefriedigend := true }, { beispielHindernd with anNeuerSchuleVorgesehen := false }] = .offen ∧
+    notenFuerHoehereStufe false true [beispielHindernd, { beispielHindernd with anNeuerSchuleVorgesehen := false }] = .nein ∧ notenFuerHoehereStufe false true [{ beispielHindernd with note := some .gut }, { beispielHindernd with note := some .gut }] = .ja ∧
+    notenFuerHoehereStufe false true [{ beispielHindernd with vorWiederholungMindestensBefriedigend := true }, { beispielHindernd with vorWiederholungMindestensBefriedigend := true }] = .nein := by decide
 
-example : gleicheStufe .darfWiederholen .nein = .ja ∧ gleicheStufe .verbotenHoechstdauer .ja = .nein ∧ gleicheStufe .nichtErforderlich .ja = .ja ∧
-    gleicheStufe .nichtErforderlich .nein = .nein ∧ gleicheStufe .ausserhalbDesModells .ja = .offen := by decide
+example : voraussetzungGleicheStufe .darfWiederholen .nein = .ja ∧ voraussetzungGleicheStufe .verbotenHoechstdauer .ja = .nein ∧ voraussetzungGleicheStufe .nichtErforderlich .ja = .ja ∧
+    voraussetzungGleicheStufe .nichtErforderlich .nein = .nein ∧ voraussetzungGleicheStufe .ausserhalbDesModells .ja = .offen := by decide
 
 /-- Beispiel, fünf Fächer der neuen Schule: Mathematik gehabt, Latein nie, Informatik als Freigegenstand, Werken nie, Englisch viel weniger Stunden. -/
 def beispielFaecher : List Aufnahmefach :=
@@ -340,8 +341,8 @@ theorem aufnahmspruefung_wiederholen :
 
 /-- **In die Polytechnische Schule** kann man im Schuljahr 2027/28 bis Freitag, 31. Dezember 2027, wechseln. Im Jahr 2028 ist der 31. Dezember ein Sonntag; der 2. Jänner 2029 ist offen. -/
 theorem poly_bis_jahresende :
-    inDiePolytechnische 2027 ⟨2027, 12, 31⟩ = .ja ∧ inDiePolytechnische 2027 ⟨2028, 1, 3⟩ = .nein ∧
-    inDiePolytechnische 2028 ⟨2029, 1, 2⟩ = .offen ∧ inDiePolytechnische 2028 ⟨2029, 1, 3⟩ = .nein := by decide +kernel
+    polytechnischeNochMoeglich 2027 ⟨2027, 12, 31⟩ = .ja ∧ polytechnischeNochMoeglich 2027 ⟨2028, 1, 3⟩ = .nein ∧
+    polytechnischeNochMoeglich 2028 ⟨2029, 1, 2⟩ = .offen ∧ polytechnischeNochMoeglich 2028 ⟨2029, 1, 3⟩ = .nein := by decide +kernel
 
 /-- **Ausgleichsprüfung:** bis 30. November. Wiederholen darf man sie einmal, wenn es an der alten Schule noch keine Semesterprüfung im Fach gab. -/
 theorem ausgleichspruefung_bis_november :

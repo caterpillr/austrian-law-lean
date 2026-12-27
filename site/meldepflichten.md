@@ -13,7 +13,8 @@ versäumt, muss je nach Gesetz mit einer Strafe, einer Rückforderung oder dem V
 </div>
 
 [Umzug](#umzug) · [Kind](#kind) · [Heirat, Scheidung, Name](#heirat-scheidung-name) · [Arbeit und Krankheit](#arbeit-und-krankheit) ·
-[Änderungen bei Leistungen](#anderungen-bei-leistungen) · [Todesfall](#todesfall) · [Fund, Schenkung, Verlust](#fund-schenkung-verlust)
+[Änderungen bei Leistungen](#anderungen-bei-leistungen) · [Todesfall](#todesfall) · [Fund, Schenkung, Verlust](#fund-schenkung-verlust) ·
+[Jagd](#jagd)
 
 ## Umzug
 
@@ -158,6 +159,13 @@ Personen liegt die Grenze bei 15 000 Euro, zusammengerechnet über fünf Jahre. 
 Hausrat sind ausgenommen. Die Pflicht besteht nur bei Bezug zu Österreich (Wohnsitz, Aufenthalt oder Sitz im Inland). Reicht erst das Zusammenzählen, laufen die drei Monate ab dem Geschenk,
 mit dem die Grenze zum ersten Mal überschritten wird. Grundstücke zählen hier nicht dazu; für sie gilt die Grunderwerbsteuer
 ([§ 1 GrEStG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269926/NOR40269926.html); Anzeige hier: [§ 121a BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217477/NOR40217477.html), [Modell](AustrianLawLean/BAO/Schenkungsmeldung.lean)).
+
+## Jagd
+
+| Was ist passiert | Wem melden | Bis wann | Wer muss | Gesetz und Modell |
+|---|---|---|---|---|
+| Sie haben in der Steiermark Schalen-, Auer- oder Birkwild oder ein Murmeltier erlegt oder ein solches verendetes Tier gefunden. | Bezirksjägermeisterin oder Bezirksjägermeister | Pflicht: binnen sieben Werktagen, elektronisch oder mit Abschussmeldekarte. Ob Samstag und Karfreitag zählen, sagt das Gesetz nicht; zählen Sie sie mit. | – | [§ 56 Abs 4 Stmk JagdG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40036280/LST40036280.html) · [Modell](AustrianLawLean/StmkJagdG/Abschuss.lean) |
+| Sie haben als Jagdausübungsberechtigte in Tirol ein Stück Wild abgeschossen. | Bezirksverwaltungsbehörde | Pflicht: binnen zehn Tagen. Fällt der letzte Tag auf ein Wochenende oder einen Feiertag, melden Sie vorher. | Jagdausübungsberechtigte | [§ 37b Abs 8 TJG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40051036/LTI40051036.html) · [Modell](AustrianLawLean/TirJagdG/Abschuss.lean) |
 
 Weitere Antworten: [Meldepflicht](fragen/besuch-hotel-und-anmeldung.html), [Geburt, Tod und Namen](fragen/personenstandsgesetz-2013.html),
 [Was Sie melden müssen](fragen/was-sie-melden-muessen.html).

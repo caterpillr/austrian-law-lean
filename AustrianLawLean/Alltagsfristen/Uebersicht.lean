@@ -57,6 +57,7 @@ import AustrianLawLean.BMSVG.KassenAuswahl9
 import AustrianLawLean.BMSVG.AuszahlungFaellig15
 import AustrianLawLean.SchUG.AbschliessendePruefung
 import AustrianLawLean.SchUG.Externistenpruefung
+import AustrianLawLean.SchUG.Fernbleiben
 import AustrianLawLean.SchUG.Gegenstaende
 import AustrianLawLean.SchUG.Schulveranstaltungen
 import AustrianLawLean.SchUG.Widerspruch
@@ -67,6 +68,9 @@ import AustrianLawLean.SchUG.Noten
 import AustrianLawLean.SchUG.Schulwechsel
 import AustrianLawLean.SchUG.Wiederholungspruefung
 import AustrianLawLean.FSG.Mehrphasen4a
+import AustrianLawLean.FSG.Gesundheit8
+import AustrianLawLean.FSG.Zuverlaessigkeit7
+import AustrianLawLean.FSG.Pruefung
 import AustrianLawLean.FLAG.Lehrlingsfahrten
 import AustrianLawLean.FLAG.Schulfahrtbeihilfe
 import AustrianLawLean.FLAG.Familienbeihilfe
@@ -75,6 +79,7 @@ import AustrianLawLean.BglGVG.Verfahren
 import AustrianLawLean.KGVG.Verfahren
 import AustrianLawLean.NoeGVG.Verfahren
 import AustrianLawLean.OoeGVG.Verfahren
+import AustrianLawLean.TirKAG.Gebuehren
 
 /-!
 # Fristen im Alltag: die Zeilen der Übersichtsseite
@@ -128,7 +133,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `dauer_passt_spital_tirol`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -161,6 +166,13 @@ inductive Zeile
   | zweitePhaseB
   | zweitePhaseMotorrad
   | stufenAnordnung
+  | theoriepruefung
+  | vorlaeufigerFuehrerschein
+  | feststellungsbescheid
+  | weiterfahrenBefristung
+  | gutachtenAlter
+  | kontrollbefund
+  | spitalRueckstandTirol
   | zahlungsbefehl
   | klagebeantwortung
   | versaeumungWiderspruch
@@ -278,6 +290,7 @@ def dauer : Zeile → Dauer
   | .jahresabschlussVersammlung => .monate 8
   | .jahresabschlussEinreichen => .monate 9
   | .geldstrafeZahlen => .wochen 2
+  | .spitalRueckstandTirol => .wochen 2
   | .lenkerauskunft => .wochen 2
   | .abschleppen => .monate 6
   | .steuerNachzahlung => .monate 1
@@ -287,6 +300,12 @@ def dauer : Zeile → Dauer
   | .zweitePhaseB => .monate 12
   | .zweitePhaseMotorrad => .monate 14
   | .stufenAnordnung => .monate 4
+  | .theoriepruefung => .monate 18
+  | .vorlaeufigerFuehrerschein => .wochen 4
+  | .feststellungsbescheid => .wochen 2
+  | .weiterfahrenBefristung => .monate 3
+  | .gutachtenAlter => .monate 18
+  | .kontrollbefund => .wochen 1
   | .versaeumungWiderspruch => .tage 14
   | .exekutionEinspruch => .tage 14
   | .exekutionRekurs => .tage 14
@@ -378,6 +397,12 @@ inductive Beginn
   | aufforderungAbholen
   | anordnungNachschulung
   | anordnungStufen
+  | bestandeneTheorie
+  | aushaendigung
+  | praktischePruefung
+  | ablaufBefristung
+  | ausfertigungGutachten
+  | ablaufBefundfrist
   | erteilung
   | aufforderungPraemie
   | mahnung
@@ -438,6 +463,13 @@ def beginn : Zeile → Beginn
   | .nachschulung => .anordnungNachschulung
   | .zweitePhaseB | .zweitePhaseMotorrad => .erteilung
   | .stufenAnordnung => .anordnungStufen
+  | .theoriepruefung => .bestandeneTheorie
+  | .vorlaeufigerFuehrerschein => .aushaendigung
+  | .feststellungsbescheid => .praktischePruefung
+  | .weiterfahrenBefristung => .ablaufBefristung
+  | .gutachtenAlter => .ausfertigungGutachten
+  | .kontrollbefund => .ablaufBefundfrist
+  | .spitalRueckstandTirol => .zustellung
   | .versaeumungWiderspruch => .zustellung
   | .exekutionEinspruch => .zustellung
   | .exekutionRekurs => .zustellung
@@ -493,11 +525,11 @@ def frei : Zeile → Frei
   | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt => .offen
   | .geldstrafeZahlen | .steuerNachzahlung | .finanzAufhebung => .auchHeiligabend
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
+  | .betretungsverbot | .beihilfeRueckwirkend | .vorlaeufigerFuehrerschein | .weiterfahrenBefristung | .gutachtenAlter => .keine
   | .abfertigungErklaerung | .bvKasseBeitritt | .abfertigungTod => .ohneHeiligabend
-  | .betretungsverbot | .beihilfeRueckwirkend => .keine
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .grundverkehrAntrag => .offen
+  | .lenkerauskunft | .abschleppen | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -507,6 +539,28 @@ theorem wirkt_fuehrerschein (k : Grundlagen.Fristende.Fristkalender) (a e t : Da
     FSG.Mehrphasen4a.stichtag .b e = (dauer .zweitePhaseB).ab e ∧ FSG.Mehrphasen4a.stichtag .motorrad e = (dauer .zweitePhaseMotorrad).ab e ∧
     FSG.Mehrphasen4a.anordnungsFristEnde a = (dauer .stufenAnordnung).ab a := by
   exact ⟨rfl, rfl, rfl, rfl⟩
+
+/-- Führerschein: Nach mehr als zwölf Monaten seit der bestandenen Theorieprüfung rechnet `theorieGiltNoch` mit der Dauer der Tabelle
+    (Theorieprüfung ab dem 1. Oktober 2006). -/
+theorem wirkt_theoriepruefung (b t : Datum) (h1 : Datum.le t (Datum.plusMonate b 12) = false)
+    (h2 : Datum.lt t ⟨2002, 10, 1⟩ = false) (h3 : Datum.lt t ⟨2006, 10, 1⟩ = false) (h4 : Datum.lt b ⟨2006, 10, 1⟩ = false) :
+    FSG.Pruefung.theorieGiltNoch b t = FSG.Pruefung.fristVerschiebungOffen b ((dauer .theoriepruefung).ab b) t := by
+  simp [FSG.Pruefung.theorieGiltNoch, h1, h2, h3, h4, dauer, Dauer.ab]
+
+/-- Führerschein: vorläufiger Führerschein, Weiterfahren, Alter des Gutachtens und Befundfrist rechnen mit der Dauer der Tabelle. -/
+theorem wirkt_fuehrerschein_papiere (a antrag t : Datum) (ov : Grundlagen.Wertung.Wertung) :
+    FSG.Pruefung.vorlaeufigLetzterTag a = (dauer .vorlaeufigerFuehrerschein).ab a ∧
+    FSG.Gutachten.weiterlenken a antrag t ov false = Grundlagen.Wertung.Wertung.und
+      (Grundlagen.Wertung.Wertung.ofBool (Datum.le antrag a && Datum.lt a t && Datum.le t ((dauer .weiterfahrenBefristung).ab a) && !false)) ov ∧
+    FSG.Gutachten.gutachtenAktuell a t = Datum.le t ((dauer .gutachtenAlter).ab a) ∧
+    FSG.Zuverlaessigkeit7.befundRechtzeitig a t =
+      Grundlagen.MaterielleFrist.inFristVerschiebungOffen Grundlagen.Fristende.argKalender ((dauer .kontrollbefund).ab a) t := by
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+/-- Feststellungsbescheid: Am letzten Tag der zwei Wochen ist der Antrag rechtzeitig. -/
+theorem feststellung_zwei_wochen :
+    FSG.Pruefung.feststellungsantragRechtzeitig true ⟨2026, 12, 9⟩ ((dauer .feststellungsbescheid).ab ⟨2026, 12, 9⟩) = .ja := by
+  decide +kernel
 
 /-- Verwaltung: die Funktionen verwenden die Dauer der Tabelle (für Ausfertigung und Übergabe nach dem 30. April 2020;
     zum Frühjahr 2020 siehe `VStG.Strafverfahren`). -/
@@ -1050,6 +1104,13 @@ theorem dauer_passt_behoerde_gericht :
     EO.Rekurs65.rekursfristEnde65 .wortlaut Grundlagen.Fristende.kalender2026 .anderer (ZPO.UebergangRegel.kt 2027 1 11) =
       ((dauer .exekutionRekurs).ab ⟨2027, 1, 11⟩).toTag := by decide +kernel
 
+/-- Tiroler Spital (§ 43 Abs 4 Tir KAG): Der Einspruch gegen den Rückstandsausweis ist am Ende der Dauer rechtzeitig, am Tag danach nicht. -/
+theorem dauer_passt_spital_tirol :
+    TirKAG.Gebuehren.einspruchRechtzeitig .oeffentlich ⟨2027, 1, 11⟩ ((dauer .spitalRueckstandTirol).ab ⟨2027, 1, 11⟩)
+      Grundlagen.Fristende.kalender2026 = .ja ∧
+    TirKAG.Gebuehren.einspruchRechtzeitig .oeffentlich ⟨2027, 1, 11⟩ ⟨2027, 1, 26⟩ Grundlagen.Fristende.kalender2026 = .nein ∧
+    (frei .spitalRueckstandTirol).nachHeiligabend = none := by decide +kernel
+
 /-- Versicherung: Rücktritt 14 Tage (§ 5c Abs 1), Erstprämie 14 Tage (§ 38), Folgeprämie zwei Wochen (§ 39), Klage ein Jahr (§ 12 Abs 3,
     nur bis 31. Mai 2027), Verjährung drei Jahre (§ 12 Abs 1). -/
 theorem dauer_passt_versicherung :
@@ -1304,7 +1365,7 @@ theorem schulwechsel_hinweise :
     (TNRSG.Jugendliche.alleLaender.map fun bl => (SchUG.Leistungsniveaus.antragsschluss bl 2027).frueh) =
       TNRSG.Jugendliche.alleLaender.map (fun bl => if bl = .burgenland ∨ bl = .niederoesterreich ∨ bl = .wien then tagNr 2027 6 4 else tagNr 2027 6 11) ∧
     SchUG.Leistungsniveaus.anmeldeschluss false ⟨2027, 9, 22⟩ = .am (tagNr 2027 9 27) ∧
-    SchUG.Schulwechsel.inDiePolytechnische 2027 ⟨2027, 12, 31⟩ = .ja ∧ SchUG.Schulwechsel.inDiePolytechnische 2027 ⟨2028, 1, 3⟩ = .nein ∧
+    SchUG.Schulwechsel.polytechnischeNochMoeglich 2027 ⟨2027, 12, 31⟩ = .ja ∧ SchUG.Schulwechsel.polytechnischeNochMoeglich 2027 ⟨2028, 1, 3⟩ = .nein ∧
     SchUG.Schulwechsel.ausgleichspruefungRechtzeitig false ⟨2027, 9, 6⟩ ⟨2027, 11, 30⟩ = .ja ∧
     SchUG.Schulwechsel.ausgleichspruefungRechtzeitig false ⟨2027, 9, 6⟩ ⟨2027, 12, 1⟩ = .nein := by
   decide +kernel
@@ -1318,6 +1379,19 @@ theorem matura_hinweise :
       [.ja, .ja, .ja, .nein] ∧
     (TNRSG.Jugendliche.alleLaender.map fun bl => (SchUG.Externistenpruefung.endeZweiteWoche bl 2027).frueh) =
       TNRSG.Jugendliche.alleLaender.map (fun bl => if bl = .burgenland ∨ bl = .niederoesterreich ∨ bl = .wien then tagNr 2027 9 17 else tagNr 2027 9 24) := by
+  decide +kernel
+
+/-- **Satz:** Der Hinweis zum unentschuldigten Fehlen: Wer an einer mittleren oder höheren Schule sechs Schultage hintereinander, sechs einzelne Schultage oder 31 Stunden
+    unentschuldigt fehlt und auf die Aufforderung nicht binnen einer Woche antwortet, gilt als abgemeldet; Schulpflichtige nie. Ab 1. September 2027 muss die Antwort eine
+    Rechtfertigung angeben, und auch das freiwillige zehnte oder elfte Schuljahr ist erfasst. -/
+theorem fernbleiben_hinweis :
+    SchUG.Fernbleiben.abgemeldetAm ⟨2027, 3, 1⟩ false true false { zusammenhaengend := 6 } = true ∧
+    SchUG.Fernbleiben.abgemeldetAm ⟨2027, 3, 1⟩ false true false { zusammenhaengend := 1, nichtZusammenhaengend := 6 } = true ∧
+    SchUG.Fernbleiben.abgemeldetAm ⟨2027, 3, 1⟩ false true false { zusammenhaengend := 1, stunden := 31 } = true ∧
+    SchUG.Fernbleiben.abgemeldetAm ⟨2027, 3, 1⟩ false true false { zusammenhaengend := 6, mitteilungBinnenWoche := true } = false ∧
+    SchUG.Fernbleiben.abgemeldetAm ⟨2027, 3, 1⟩ true true false { zusammenhaengend := 6 } = false ∧
+    SchUG.Fernbleiben.abgemeldetAm ⟨2027, 9, 1⟩ false true false { zusammenhaengend := 6, mitteilungBinnenWoche := true } = true ∧
+    [(⟨2027, 8, 31⟩ : Grundlagen.Datum), ⟨2027, 9, 1⟩].map (SchUG.Fernbleiben.abgemeldetAm · false false true { zusammenhaengend := 6 }) = [false, true] := by
   decide +kernel
 
 /-- **Satz:** Die Hinweise zum Fahrtgeld: Schulfahrtbeihilfe für das Schuljahr 2025/26 bis Mittwoch, 30. Juni 2027, Fahrtenbeihilfe für Lehrlinge

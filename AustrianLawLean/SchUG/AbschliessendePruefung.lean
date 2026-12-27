@@ -260,7 +260,7 @@ theorem zulassung_nur_ohne_fuenfer :
     zurHauptpruefung (.semestriert 0) (some ⟨true, false, true⟩) = false ∧ zurHauptpruefung (.semestriert 0) (some ⟨true, true, false⟩) = false := by decide
 
 /-- **Antrag:** Das erste Mal ist keiner nötig. Für einen späteren ersten Antritt braucht man einen wichtigen Grund, die Kompensationsprüfung gibt es nur im selben Termin. -/
-theorem antrag_noetig :
+theorem matura_antrag_noetig :
     zuzulassen .erstmalsHaupttermin false = .ja ∧ zuzulassen (.erstmalsSpaeter .ja) true = .ja ∧ zuzulassen (.erstmalsSpaeter .ja) false = .nein ∧
     zuzulassen (.erstmalsSpaeter .nein) true = .nein ∧ zuzulassen (.kompensation true) true = .ja ∧ zuzulassen (.kompensation false) true = .nein ∧
     zuzulassen (.kompensation true) false = .nein ∧ zuzulassen .wiederholung true = .ja ∧ zuzulassen .wiederholung false = .nein := by decide

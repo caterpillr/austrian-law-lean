@@ -136,6 +136,8 @@ structure Freiwillig where
   /-- Der Rückstand kommt aus der Entwicklung, dem Umfeld oder der Gesundheit. -/
   grundAnerkannt : Wertung
   einordnungZuErwarten : Wertung
+  /-- Der Schüler kann dem Unterricht der Stufe folgen, die er wiederholen will (VwGH 82/10/0126). -/
+  kannUnterrichtFolgen : Wertung
   /-- Letzte Stufe einer Schulart, ausgenommen die 4. Klasse Volksschule und die letzte Stufe einer Sonderschule. -/
   letzteStufe : Bool
   schonFreiwilligWiederholt : Bool
@@ -143,7 +145,7 @@ structure Freiwillig where
   nachAbs3Ausgeschlossen : Bool
   deriving DecidableEq, Repr
 
-/-- § 27 Abs 2 und 2a: Muss die Klassenkonferenz die freiwillige Wiederholung bewilligen?
+/-- § 27 Abs 2 und 2a: Muss die Klassenkonferenz die freiwillige Wiederholung bewilligen? Der Verwaltungsgerichtshof verlangt zusätzlich, dass der Schüler dem Unterricht folgen kann.
     * @key 10009600/p27/abs2/satz1
     * @key 10009600/p27/abs2/satz2
     * @key 10009600/p27/abs2/satz3
@@ -154,7 +156,7 @@ structure Freiwillig where
 def Freiwillig.bewilligen (f : Freiwillig) : Wertung :=
   let grenzen := f.berechtigtAufzusteigen && !f.nachAbs3Ausgeschlossen &&
     (f.semestrierteOberstufe || (!f.letzteStufe && !f.schonFreiwilligWiederholt))
-  und (ofBool grenzen) (und f.rueckstandAufholen (und (if f.semestrierteOberstufe then .ja else f.grundAnerkannt) f.einordnungZuErwarten))
+  und (ofBool grenzen) (und f.rueckstandAufholen (und (if f.semestrierteOberstufe then .ja else f.grundAnerkannt) (und f.einordnungZuErwarten f.kannUnterrichtFolgen)))
 
 /-! ### Sätze -/
 
@@ -188,13 +190,14 @@ theorem nahtstelle_mit_auszeichnung :
     frueherWechsel (.hoehereStufeAlsAlter false) [] .ja .nein = .ja := by decide
 
 /-- Beispiel: Der Schüler darf aufsteigen, war länger krank und will das Jahr deshalb wiederholen. -/
-def beispielFreiwillig : Freiwillig := ⟨true, false, .ja, .ja, .ja, false, false, false⟩
+def beispielFreiwillig : Freiwillig := ⟨true, false, .ja, .ja, .ja, .ja, false, false, false⟩
 
 /-- **Freiwillig wiederholen:** einmal in der ganzen Schulzeit und nicht in der letzten Klasse einer Schulart. In der semestrierten Oberstufe gilt beides nicht, und der Grund für den Rückstand ist egal. -/
 theorem freiwillig_wiederholen_einmal :
     beispielFreiwillig.bewilligen = .ja ∧ ({ beispielFreiwillig with schonFreiwilligWiederholt := true }).bewilligen = .nein ∧
     ({ beispielFreiwillig with letzteStufe := true }).bewilligen = .nein ∧ ({ beispielFreiwillig with grundAnerkannt := .nein }).bewilligen = .nein ∧
     ({ beispielFreiwillig with rueckstandAufholen := .nein }).bewilligen = .nein ∧ ({ beispielFreiwillig with einordnungZuErwarten := .nein }).bewilligen = .nein ∧
+    ({ beispielFreiwillig with kannUnterrichtFolgen := .nein }).bewilligen = .nein ∧ ({ beispielFreiwillig with kannUnterrichtFolgen := .offen }).bewilligen = .offen ∧
     ({ beispielFreiwillig with nachAbs3Ausgeschlossen := true }).bewilligen = .nein ∧ ({ beispielFreiwillig with berechtigtAufzusteigen := false }).bewilligen = .nein ∧
     ({ beispielFreiwillig with semestrierteOberstufe := true, schonFreiwilligWiederholt := true, letzteStufe := true, grundAnerkannt := .nein }).bewilligen = .ja ∧
     ({ beispielFreiwillig with semestrierteOberstufe := true, nachAbs3Ausgeschlossen := true }).bewilligen = .nein := by decide

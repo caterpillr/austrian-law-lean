@@ -180,6 +180,8 @@ UEBERSICHT_GRUPPEN = [
         ("site/sicherheitsvertraege.md", "sicherheitsvertraege.html", "Polizei, Sicherheit und Katastrophenhilfe: Verträge mit anderen Ländern", "Welche Verträge es mit einem Land über Polizei, Militär, Rettung und Strahlenschutz gibt."),
         ("site/wirtschaftsvertraege.md", "wirtschaftsvertraege.html", "Investitionen, Handel und Wirtschaft: Verträge mit anderen Ländern", "Mit welchem Land es Abkommen über Investitionsschutz, Handel, Marken, Entwicklung und Kredite gibt."),
         ("site/grenzvertraege.md", "grenzvertraege.html", "Grenze, Flüsse und Umwelt: Verträge mit anderen Ländern", "Welche Verträge es mit den Nachbarn über Staatsgrenze, Grenzübergänge, Flüsse und Umwelt gibt."),
+        ("site/konsularvertraege.md", "konsularvertraege.html", "Botschaften, Konsulate und internationale Organisationen", "Konsularverträge je Land und Verträge mit UNO, OPEC und anderen Organisationen."),
+        ("site/weiterevertraege.md", "weiterevertraege.html", "Freundschaft, Kirche, Kriegsfolgen und anderes", "Konkordat, Entschädigung nach den Kriegen, alte Verträge, Amateurfunk und mehr."),
     ]),
     ("Beruf und Organisationen", [
         (None, "koerperschaften.html", "Kammern und Gesellschaften", "Was Gesetze gründen: Kammern, Universitäten, Fonds, GmbHs, mit Anzahl und Gesetz."),
@@ -288,6 +290,7 @@ DIAGRAMM_SEITEN = [
     ("site/ueberstunden-diagramm.md", "diagramme/ueberstunden.html"),
     ("site/amsteuer-diagramm.md", "diagramme/amsteuer.html"),
     ("site/probefuehrerschein-diagramm.md", "diagramme/probefuehrerschein.html"),
+    ("site/fsg-befristung-diagramm.md", "diagramme/fsg-befristung.html"),
     ("site/dienstplan-diagramm.md", "diagramme/dienstplan.html"),
     ("site/krank-im-urlaub-diagramm.md", "diagramme/krank-im-urlaub.html"),
     ("site/fingerabdruecke-diagramm.md", "diagramme/fingerabdruecke.html"),
@@ -1927,7 +1930,7 @@ FRAGEN_GRUPPE = {
     "VolksrechteLaender": 7,  # AustrianLawLean/Fragen/VolksrechteLaender.lean (Kärnten, Salzburg, Wien)
     "LandesOeffnungszeiten": 2,  # AustrianLawLean/Fragen/LandesOeffnungszeiten.lean (Landesrecht: Öffnungszeiten)
     "BergsportSalzburg": 2,  # AustrianLawLean/Fragen/BergsportSalzburg.lean
-    "Bergfuehrer": 2, "BergwanderSchulen": 2, "Ortsbild": 2, "OrtsbildVerfahren": 2, "Rettungsdienst3": 2, "RettungsdienstVertiefung": 2, "Rettungsdienst4": 2, "Krankenanstalten": 1, "KrankenanstaltenPatienten": 1, "KrankenanstaltenOoe": 1, "SchischulenPflichten": 2, "SchischulenBegleiter": 2,  # Landesrecht: Bergführer, Ortsbildschutz, Rettungsdienst; Spital wie KAKuG
+    "Bergfuehrer": 2, "BergwanderSchulen": 2, "Ortsbild": 2, "OrtsbildVerfahren": 2, "Rettungsdienst3": 2, "RettungsdienstVertiefung": 2, "Rettungsdienst4": 2, "Krankenanstalten": 1, "KrankenanstaltenPatienten": 1, "KrankenanstaltenOoe": 1, "KrankenanstaltenTirol": 1, "SchischulenPflichten": 2, "SchischulenBegleiter": 2,  # Landesrecht: Bergführer, Ortsbildschutz, Rettungsdienst; Spital wie KAKuG
     "LandesOeffnungszeitenWoche": 2,  # AustrianLawLean/Fragen/LandesOeffnungszeitenWoche.lean (Landesrecht: Wochenzeit)
     "OoeKinderbetreuung": 2,  # AustrianLawLean/Fragen/OoeKinderbetreuung.lean
     "Kinderbetreuung": 2,  # AustrianLawLean/Fragen/Kinderbetreuung.lean (Besuchspflicht Salzburg, Steiermark, Burgenland)
@@ -2046,7 +2049,7 @@ FRAGEN_GRUPPE = {
     "Verkehrszeichen": 6,  # AustrianLawLean/Fragen/Verkehrszeichen.lean
     "RadUndFuss": 6,  # AustrianLawLean/Fragen/RadUndFuss.lean
     "StrasseUndStrafe": 6,  # AustrianLawLean/Fragen/StrasseUndStrafe.lean
-    "Unfall": 6, "Fahrregeln": 6, "Parken": 6, "HaltenParkenAllgemein": 6, "Lenkberechtigung": 6, "Vormerkungen": 6, "FuehrerscheinKlassen": 6, "ProbefuehrerscheinMehrphasen": 6, "Fahrpruefung": 6, "Geschwindigkeit": 6, "Gleichheit": 7,
+    "Unfall": 6, "Fahrregeln": 6, "Parken": 6, "HaltenParkenAllgemein": 6, "Lenkberechtigung": 6, "Vormerkungen": 6, "FuehrerscheinKlassen": 6, "ProbefuehrerscheinMehrphasen": 6, "Fahrpruefung": 6, "FuehrerscheinMachen": 6, "Geschwindigkeit": 6, "Gleichheit": 7,
     "Pflichten": 4, "FischereiLaender": 4, "FischereiVertiefung": 4, "FischereiReviere": 4, "Baumschutz": 3, "Wohnbaufoerderung": 3, "WohnbaufoerderungLaender": 3, "Grundverkehr4": 3, "GrundverkehrAuslaender": 3, "GrundverkehrVerfahren": 3, "GrundverkehrAusbau": 3, "Wetten": 6, "Bausparen": 4, "JagdLaender": 4, "Bestattung": 1, "BestattungLaender": 1, "BestattungRest": 1, "VerwaltungspraxisWohnung": 5, "VerwaltungspraxisWertpapiere": 5, "VerwaltungspraxisWegzug": 5,
     "WettenBewilligung": 6,  # AustrianLawLean/Fragen/WettenBewilligung.lean
     "BestattungUebersicht": 1,  # AustrianLawLean/Fragen/BestattungUebersicht.lean
@@ -2058,6 +2061,7 @@ FRAGEN_GRUPPE = {
     "BausparkassenAufsicht": 4,  # AustrianLawLean/Fragen/BausparkassenAufsicht.lean
     "WildschadenSbgKtnWien": 4,  # AustrianLawLean/Fragen/WildschadenSbgKtnWien.lean
     "Jagdpacht": 4,  # AustrianLawLean/Fragen/Jagdpacht.lean
+    "JagdAbschuss": 4,  # AustrianLawLean/Fragen/JagdAbschuss.lean
     "PolizeiAufgaben": 6,  # AustrianLawLean/Fragen/PolizeiAufgaben.lean
     "PolizeiBefugnisse": 6,  # AustrianLawLean/Fragen/PolizeiBefugnisse.lean
     "PolizeiDaten": 6,  # AustrianLawLean/Fragen/PolizeiDaten.lean
