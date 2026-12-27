@@ -50,6 +50,13 @@ Abgefragt am 27. Dezember 2026: `ris.py judikatur "ZDG §4" --gericht Vwgh --tex
   einmalige Pflichtverletzung kann bei entsprechender Gravität ausnahmsweise einen Widerruf rechtfertigen.« Die Gesamtbetrachtung ist darum
   eine Wertung. Ebenso **VwGH 16. 12. 2025, Ra 2024/11/0112** (`ECLI:AT:VWGH:2025:RA2024110112.L01`).
 
+## Geltungsbeginn
+
+Gelesen in `NOR40270926` (§ 76c ZDG): § 4 Abs 1 Z 2 gilt in der Fassung seit 1. Oktober 2013 (Abs 31), § 4 Abs 4a seit 1. Jänner 2019
+(Abs 37), § 4 Abs 3 Z 2 und 3, Abs 4 Z 5 und § 38 Abs 5a seit 1. Juli 2019 (Abs 38; Übergang in § 76b Abs 13), § 4 Abs 5 und § 39 Abs 1 Z 1
+in der Fassung BGBl. I Nr. 104/2024 (Abs 39, Tag dort als ‚XX. XXXX 202X‘; Annahme 19. Juli 2024). Für frühere Tage geben die Funktionen
+mit Stichtag `none`. `inBetracht`, `keineBedarfsanmeldung` und `unterSiebzigProzent` sind Bausteine ohne eigenen Stichtag.
+
 ## Befunde
 
 * **Gewinnorientierte Firmen kommen nicht in Betracht** (`gewinnorientiert_nein`): eine sonstige juristische Person nur, wenn sie nicht auf
@@ -148,12 +155,14 @@ example : inBetracht .gebietskoerperschaft = true ∧ inBetracht .koerperschaftO
     @key 10005603/p4/abs3/z3
 
     @key 10005603/p4/abs3/satz1 -/
-def anerkennungsfaehig (r : Traeger) (ueberwiegend betreuung : Wertung) (infrastruktur : Bool) : Wertung :=
-  ((Wertung.ofBool (inBetracht r && infrastruktur)).und ueberwiegend).und betreuung
+def anerkennungsfaehig (r : Traeger) (ueberwiegend betreuung : Wertung) (infrastruktur : Bool) (stichtag : Datum) : Option Wertung :=
+  if Datum.lt stichtag abJuli2019 then none
+  else some (((Wertung.ofBool (inBetracht r && infrastruktur)).und ueberwiegend).und betreuung)
 
-example : anerkennungsfaehig .gebietskoerperschaft .ja .ja true = .ja ∧ anerkennungsfaehig .gebietskoerperschaft .ja .ja false = .nein ∧
-    anerkennungsfaehig .gebietskoerperschaft .offen .ja true = .offen ∧ anerkennungsfaehig .keineJuristischePerson .ja .ja true = .nein ∧
-    anerkennungsfaehig .gebietskoerperschaft .ja .nein true = .nein := by decide
+example : anerkennungsfaehig .gebietskoerperschaft .ja .ja true ⟨2027, 1, 4⟩ = some .ja ∧ anerkennungsfaehig .gebietskoerperschaft .ja .ja false ⟨2027, 1, 4⟩ = some .nein ∧
+    anerkennungsfaehig .gebietskoerperschaft .offen .ja true ⟨2027, 1, 4⟩ = some .offen ∧ anerkennungsfaehig .keineJuristischePerson .ja .ja true ⟨2027, 1, 4⟩ = some .nein ∧
+    anerkennungsfaehig .gebietskoerperschaft .ja .nein true ⟨2027, 1, 4⟩ = some .nein ∧
+    anerkennungsfaehig .gebietskoerperschaft .ja .ja true ⟨2019, 6, 30⟩ = none := by decide
 
 /-! ## Plätze: die Überschreitung (§ 4 Abs 1 Z 2) -/
 
@@ -161,13 +170,15 @@ example : anerkennungsfaehig .gebietskoerperschaft .ja .ja true = .ja ∧ anerke
     Monate ab `von` enden am Tag vor dem gleich bezeichneten Tag. Nur, wenn der Bescheid
     das (auf Antrag) zulässt.
     @key 10005603/p4/abs1/z2 -/
-def ueberschreitungZulaessig (imBescheid : Bool) (mehr : Nat) (von bis_ : Datum) : Bool :=
-  imBescheid && decide (mehr ≤ 2) && Datum.lt bis_ (von.plusMonate 2)
+def ueberschreitungZulaessig (imBescheid : Bool) (mehr : Nat) (von bis_ : Datum) : Option Bool :=
+  if Datum.lt von ⟨2013, 10, 1⟩ then none
+  else some (imBescheid && decide (mehr ≤ 2) && Datum.lt bis_ (von.plusMonate 2))
 
 /-- Beispiele: zwei Plätze für zwei Monate ja (1. März bis 30. April), drei Plätze oder einen Tag länger nein, ohne Zulassung im Bescheid nein. -/
 example :
-    ueberschreitungZulaessig true 2 ⟨2027, 3, 1⟩ ⟨2027, 4, 30⟩ = true ∧ ueberschreitungZulaessig true 2 ⟨2027, 3, 1⟩ ⟨2027, 5, 1⟩ = false ∧ ueberschreitungZulaessig true 3 ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = false ∧
-     ueberschreitungZulaessig false 1 ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = false := by
+    ueberschreitungZulaessig true 2 ⟨2027, 3, 1⟩ ⟨2027, 4, 30⟩ = some true ∧ ueberschreitungZulaessig true 2 ⟨2027, 3, 1⟩ ⟨2027, 5, 1⟩ = some false ∧ ueberschreitungZulaessig true 3 ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = some false ∧
+     ueberschreitungZulaessig false 1 ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = some false ∧
+    ueberschreitungZulaessig true 1 ⟨2013, 9, 30⟩ ⟨2013, 10, 30⟩ = none := by
   decide
 
 /-! ## Widerruf der Anerkennung (§ 4 Abs 4) -/
@@ -176,15 +187,15 @@ example :
     des letzten Nachweises. Vor Juli 2019 `none`. Für Einrichtungen, die vor dem 1. Juli 2019 anerkannt waren, ist der erste Nachweis erst
     bis 30. Juni 2020 zu erbringen (§ 76b Abs 13).
     @key 10005603/p4/abs4/z5 -/
-def keinModulnachweis (anerkannt : Datum) (letzter : Option Datum) (t : Datum) : Option Wertung :=
-  if Datum.lt t abJuli2019 then none
+def keinModulnachweis (anerkannt : Datum) (letzter : Option Datum) (stichtag : Datum) : Option Wertung :=
+  if Datum.lt stichtag abJuli2019 then none
   else some (
-    if Datum.lt anerkannt abJuli2019 && Datum.le t ⟨2020, 6, 30⟩ then .nein
+    if Datum.lt anerkannt abJuli2019 && Datum.le stichtag ⟨2020, 6, 30⟩ then .nein
     else match letzter with
-      | some n => (rechtzeitigMitOderOhneVerschiebung (n.plusJahre 3) t).nicht
+      | some n => (rechtzeitigMitOderOhneVerschiebung (n.plusJahre 3) stichtag).nicht
       | none =>
         if Datum.lt anerkannt abJuli2019 then .ja
-        else if Datum.lt (anerkannt.plusJahre 3) t then .ja else .offen)
+        else if Datum.lt (anerkannt.plusJahre 3) stichtag then .ja else .offen)
 
 /-- § 4 Abs 4 Z 6: Wurden drei Jahre lang keine Zivildienstpflichtigen angemeldet? `seit`: letzte Bedarfsanmeldung, sonst die Anerkennung.
     @key 10005603/p4/abs4/z6 -/
@@ -212,8 +223,8 @@ structure Gruende where
     @key 10005603/p4/abs4/z4
 
     @key 10005603/p4/abs4/satz1 -/
-def widerrufen (g : Gruende) (t : Datum) : Option Wertung :=
-  if Datum.lt t abJuli2019 then none
+def widerrufen (g : Gruende) (stichtag : Datum) : Option Wertung :=
+  if Datum.lt stichtag abJuli2019 then none
   else some ((Wertung.ofBool g.antrag).oder
     (g.voraussetzungenFehlen.oder (g.pflichtenVerletzt.oder (g.arbeitsrechtWiederholt.oder (g.keinNachweis.oder g.keineAnmeldung)))))
 
@@ -248,39 +259,45 @@ example :
 
 /-! ## Kürzung der Plätze (§ 4 Abs 4a) und Sperre neuer Plätze (Abs 5) -/
 
+/-- Liegt der Durchschnitt der Bedarfsmeldungen dreier Jahre (`summe3` geteilt durch drei) unter 70 Prozent der `plaetze`? -/
+def unterSiebzigProzent (summe3 plaetze : Nat) : Bool := decide (summe3 * 100 < 70 * (3 * plaetze))
+
 /-- § 4 Abs 4a Satz 1: Darf der Landeshauptmann die Zahl der Plätze kürzen? `summe3`: angemeldeter Bedarf der drei vorangegangenen Jahre,
     zusammengezählt; `plaetze`: zugelassene Plätze (Lesart: unverändert in den drei Jahren). Weniger als 70 Prozent im Jahresdurchschnitt.
     @key 10005603/p4/abs4a/satz1 -/
-def kuerzungErlaubt (summe3 plaetze : Nat) : Bool := decide (summe3 * 100 < 70 * (3 * plaetze))
+def kuerzungErlaubt (summe3 plaetze : Nat) (stichtag : Datum) : Option Bool :=
+  if Datum.lt stichtag ⟨2019, 1, 1⟩ then none else some (unterSiebzigProzent summe3 plaetze)
 
 /-- § 4 Abs 4a Satz 2: Auf welche Zahl darf gekürzt werden? Auf den Durchschnitt der Bedarfsmeldungen. `none`: Eine Kürzung ist nicht
     erlaubt, oder der Durchschnitt ist keine ganze Zahl und der Text sagt nicht, wie gerundet wird.
     @key 10005603/p4/abs4a/satz2 -/
-def gekuerztAuf (summe3 plaetze : Nat) : Option Nat :=
-  if kuerzungErlaubt summe3 plaetze && summe3 % 3 == 0 then some (summe3 / 3) else none
+def gekuerztAuf (summe3 plaetze : Nat) (stichtag : Datum) : Option Nat :=
+  if kuerzungErlaubt summe3 plaetze stichtag == some true && summe3 % 3 == 0 then some (summe3 / 3) else none
 
 /-- Befund: Bei genau 70 Prozent ist keine Kürzung erlaubt. -/
-theorem siebzig_prozent_genau_keine_kuerzung (s p : Nat) (h : s * 100 = 70 * (3 * p)) : kuerzungErlaubt s p = false := by
-  simp [kuerzungErlaubt, h]
+theorem siebzig_prozent_genau_keine_kuerzung (s p : Nat) (h : s * 100 = 70 * (3 * p)) : unterSiebzigProzent s p = false := by
+  simp [unterSiebzigProzent, h]
 
-example : kuerzungErlaubt 21 10 = false := siebzig_prozent_genau_keine_kuerzung 21 10 (by decide)
+example : unterSiebzigProzent 21 10 = false := siebzig_prozent_genau_keine_kuerzung 21 10 (by decide)
 
 /-- Befund: Je höher der angemeldete Bedarf, desto eher bleibt es bei den Plätzen. -/
-theorem kuerzung_antiton (s₁ s₂ p : Nat) (h : s₁ ≤ s₂) (hk : kuerzungErlaubt s₂ p = true) : kuerzungErlaubt s₁ p = true := by
-  simp only [kuerzungErlaubt, decide_eq_true_eq] at hk ⊢
+theorem kuerzung_antiton (s₁ s₂ p : Nat) (h : s₁ ≤ s₂) (hk : unterSiebzigProzent s₂ p = true) : unterSiebzigProzent s₁ p = true := by
+  simp only [unterSiebzigProzent, decide_eq_true_eq] at hk ⊢
   omega
 
-example : kuerzungErlaubt 15 10 = true := kuerzung_antiton 15 20 10 (by decide) (by decide)
+example : unterSiebzigProzent 15 10 = true := kuerzung_antiton 15 20 10 (by decide) (by decide)
 
 /-- Beispiele bei 10 Plätzen: 20 angemeldete Plätze in drei Jahren erlauben die Kürzung, 21 nicht; 18 werden auf 6 gekürzt, 20 ist keine
     ganze Zahl. -/
-example : kuerzungErlaubt 20 10 = true ∧ kuerzungErlaubt 21 10 = false ∧ gekuerztAuf 18 10 = some 6 ∧ gekuerztAuf 20 10 = none ∧ gekuerztAuf 60 10 = none := by decide
+example : unterSiebzigProzent 20 10 = true ∧ unterSiebzigProzent 21 10 = false ∧ kuerzungErlaubt 18 10 ⟨2027, 1, 4⟩ = some true ∧
+    kuerzungErlaubt 18 10 ⟨2018, 12, 31⟩ = none ∧ gekuerztAuf 18 10 ⟨2019, 1, 1⟩ = some 6 ∧ gekuerztAuf 18 10 ⟨2018, 12, 31⟩ = none ∧
+    gekuerztAuf 20 10 ⟨2027, 1, 4⟩ = none ∧ gekuerztAuf 60 10 ⟨2027, 1, 4⟩ = none := by decide
 
 /-- § 4 Abs 5: Sind neue Einrichtungen oder Plätze außerhalb der Sparten des § 8 Abs 1 gesperrt? `deckungPromille`: Bedarfsdeckung im
     Bundesgebiet im vorangegangenen Jahr in Promille. `ja` heißt gesperrt. `nein` heißt nur: diese Sperre greift nicht. Vor 2024 `none`.
     @key 10005603/p4/abs5 -/
-def neuePlaetzeGesperrt (deckungPromille : Nat) (inSparte8Abs1 : Bool) (t : Datum) : Option Bool :=
-  if Datum.lt t abNovelle2024 then none else some (decide (deckungPromille < 900) && !inSparte8Abs1)
+def neuePlaetzeGesperrt (deckungPromille : Nat) (inSparte8Abs1 : Bool) (stichtag : Datum) : Option Bool :=
+  if Datum.lt stichtag abNovelle2024 then none else some (decide (deckungPromille < 900) && !inSparte8Abs1)
 
 /-- Befund: Bei genau 90 Prozent Bedarfsdeckung sperrt nichts. -/
 theorem neunzig_prozent_genau_offen (s : Bool) (t : Datum) (ht : Datum.lt t abNovelle2024 = false) :
@@ -294,14 +311,14 @@ example : neuePlaetzeGesperrt 899 false ⟨2027, 1, 4⟩ = some true ∧ neuePla
 
 /-! ## Vorgesetzte (§ 38 Abs 5a) und Meldepflicht (§ 39 Abs 1 Z 1) -/
 
-/-- § 38 Abs 5a: Darf die Person am Tag `t` die Vorgesetztenfunktion ausüben? `letzte`: Tag der letzten positiven, nachgewiesenen
+/-- § 38 Abs 5a: Darf die Person am Tag `stichtag` die Vorgesetztenfunktion ausüben? `letzte`: Tag der letzten positiven, nachgewiesenen
     Absolvierung des Moduls. Vor Juli 2019 `none`.
     @key 10005603/p38/abs5a/satz2
     @key 10005603/p38/abs5a/satz3 -/
-def vorgesetztenfunktionZulaessig (letzte : Option Datum) (t : Datum) : Option Wertung :=
-  if Datum.lt t abJuli2019 then none
+def vorgesetztenfunktionZulaessig (letzte : Option Datum) (stichtag : Datum) : Option Wertung :=
+  if Datum.lt stichtag abJuli2019 then none
   else some (match letzte with
-    | some d => rechtzeitigMitOderOhneVerschiebung (d.plusJahre 3) t
+    | some d => rechtzeitigMitOderOhneVerschiebung (d.plusJahre 3) stichtag
     | none => .offen)
 
 /-- Beispiele: Modul am 10. März 2024: bis 10. März 2027 zulässig, ab 11. März nicht mehr. -/
@@ -315,8 +332,8 @@ example :
     Z 2 vernachlässigt; `dienstunfaehigTage`: aus gesundheitlichen Gründen insgesamt dienstunfähige Kalendertage; `aenderungsgrund`: ein Grund
     der §§ 17 oder 18 ist eingetreten. Vor dem 19. Juli 2024 `none`.
     @key 10005603/p39/abs1/z1 -/
-def meldepflicht (vernachlaessigt : Bool) (dienstunfaehigTage : Nat) (aenderungsgrund : Wertung) (t : Datum) : Option Wertung :=
-  if Datum.lt t abNovelle2024 then none
+def meldepflicht (vernachlaessigt : Bool) (dienstunfaehigTage : Nat) (aenderungsgrund : Wertung) (stichtag : Datum) : Option Wertung :=
+  if Datum.lt stichtag abNovelle2024 then none
   else some ((Wertung.ofBool (vernachlaessigt || decide (24 ≤ dienstunfaehigTage))).oder aenderungsgrund)
 
 /-- Befund: Ab dem 24. Tag der Dienstunfähigkeit muss gemeldet werden. -/

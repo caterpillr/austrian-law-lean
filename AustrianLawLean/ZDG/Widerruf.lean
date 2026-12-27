@@ -27,7 +27,7 @@ Zitate:
 
 Frühere Fassungen: Bis 31. Dezember 2018 (`NOR40202747`) verlangte Abs 3 Z 1 eine Verurteilung zu einer Freiheitsstrafe von mehr als sechs
 Monaten; bis zur Novelle 2005 (`NOR12067040`) war der Widerruf schon zwei Wochen nach der Zustellung eines Zuweisungsbescheides
-ausgeschlossen. Die Funktionen geben für Tage vor dem 1. Jänner 2019 `none`.
+ausgeschlossen. Die Funktionen geben für einen Stichtag vor dem 1. Jänner 2019 `none`.
 
 ## Rechtsprechung
 
@@ -37,6 +37,12 @@ Abgefragt am 27. Dezember 2026: `ris.py judikatur "ZDG §6" --gericht Vwgh --tex
   abgegeben und ein Erlöschen der Zivildienstpflicht nicht bewirkt werden kann« (zur Fassung nach der Novelle 2005).
 * **VwGH 20. 3. 2001, 99/11/0219** (Rechtssatz, `ECLI:AT:VWGH:2001:1999110219.X01`): »Von sich aus kann der Zivildienstpflichtige nur die
   Zivildiensterklärung widerrufen«; die Aufhebung nach Abs 3 erfolgt von Amts wegen (zur damaligen Zuständigkeit des Zivildienstrates).
+
+## Geltungsbeginn
+
+Modelliert ist § 6 in der seit 1. Jänner 2019 geltenden Fassung (BGBl. I Nr. 107/2018; § 76c Abs 37 ZDG, gelesen in `NOR40270926`); Abs 1
+und Abs 3 Z 3 stammen aus der Novelle BGBl. I Nr. 106/2005 (§ 76c Abs 21). Für frühere Stichtage geben `widerrufMoeglich`,
+`aufhebungGeboten` und `neueErklaerungRuht` `none`. Die übrigen Funktionen sind Bausteine dieser Fassung ohne eigenen Stichtag.
 
 ## Befunde
 
@@ -95,22 +101,22 @@ structure Lage where
   /-- Der ordentliche Zivildienst wurde vollständig geleistet. -/
   vollstaendigGeleistet : Bool
 
-/-- § 6 Abs 1 letzter Satz: Kann am Tag `t` wirksam widerrufen werden? `none` vor 2019.
+/-- § 6 Abs 1 letzter Satz: Kann am Tag `stichtag` wirksam widerrufen werden? `none` vor 2019.
     @key 10005603/p6/abs1/satz4
 
     @key 10005603/p6/abs1/satz1 -/
-def widerrufMoeglich (l : Lage) (t : Datum) : Option Wertung :=
-  if Datum.lt t abNovelle2019 then none
+def widerrufMoeglich (l : Lage) (stichtag : Datum) : Option Wertung :=
+  if Datum.lt stichtag abNovelle2019 then none
   else if l.vollstaendigGeleistet then some .nein
   else match l.zustellung with
     | none => some .ja
     | some z =>
       match l.beendet with
       | some e =>
-        if Datum.lt e t then some .ja
-        else if e = t then some ((rechtzeitigMitOderOhneVerschiebung (z.plusTage 14) t).oder .offen)
-        else some (rechtzeitigMitOderOhneVerschiebung (z.plusTage 14) t)
-      | none => some (rechtzeitigMitOderOhneVerschiebung (z.plusTage 14) t)
+        if Datum.lt e stichtag then some .ja
+        else if e = stichtag then some ((rechtzeitigMitOderOhneVerschiebung (z.plusTage 14) stichtag).oder .offen)
+        else some (rechtzeitigMitOderOhneVerschiebung (z.plusTage 14) stichtag)
+      | none => some (rechtzeitigMitOderOhneVerschiebung (z.plusTage 14) stichtag)
 
 /-- Befund: Nach vollständiger Ableistung ist der Widerruf ausgeschlossen, gleich wann. -/
 theorem nach_ableistung_nein (l : Lage) (t : Datum) (h : l.vollstaendigGeleistet = true) (ht : Datum.lt t abNovelle2019 = false) :
@@ -249,15 +255,15 @@ def verstossZaehlt : Waffenverstoss → Bool
   | .erwerbOderBesitz konform => !konform
   | .fuehren => true
 
-/-- § 6 Abs 3: Ist die Zivildienstpflicht am Tag `t` aufzuheben? `none` vor 2019 (damals engere Z 1).
+/-- § 6 Abs 3: Ist die Zivildienstpflicht am Tag `stichtag` aufzuheben? `none` vor 2019 (damals engere Z 1).
     @key 10005603/p6/abs3/z1
     @key 10005603/p6/abs3/z2
     @key 10005603/p6/abs3/z3
     @key 10005603/p6/abs3/s1
 
     @key 10005603/p6/abs3/satz1 -/
-def aufhebungGeboten (l : Aufhebungslage) (t : Datum) : Option Bool :=
-  if Datum.lt t abNovelle2019 then none
+def aufhebungGeboten (l : Aufhebungslage) (stichtag : Datum) : Option Bool :=
+  if Datum.lt stichtag abNovelle2019 then none
   else some (l.verurteilt || l.wachkoerper || verstossZaehlt l.waffen)
 
 /-- Befund: Wer entgegen dem Verbot eine Schusswaffe führt, dessen Zivildienstpflicht ist aufzuheben; die Ausnahme hilft ihm nicht. -/
@@ -308,12 +314,12 @@ example : grundwehrdienstRest 6 3 ≤ grundwehrdienstRest 6 1 := grundwehrdienst
 example : grundwehrdienstRest 6 0 = 6 ∧ grundwehrdienstRest 6 1 = 5 ∧ grundwehrdienstRest 6 2 = 4 ∧ grundwehrdienstRest 6 3 = 4 ∧
     grundwehrdienstRest 6 9 = 4 := by decide
 
-/-- § 6 Abs 6: Ruht am Tag `t` das Recht, wieder eine Zivildiensterklärung abzugeben? `ab`: Tag der Einbringung der Widerrufserklärung oder
+/-- § 6 Abs 6: Ruht am Tag `stichtag` das Recht, wieder eine Zivildiensterklärung abzugeben? `ab`: Tag der Einbringung der Widerrufserklärung oder
     der Aufhebung. `none` vor 2019.
     @key 10005603/p6/abs6 -/
-def neueErklaerungRuht (ab t : Datum) : Option Bool :=
-  if Datum.lt t abNovelle2019 then none
-  else some (Datum.le ab t && Datum.le t (ab.plusJahre 1))
+def neueErklaerungRuht (ab stichtag : Datum) : Option Bool :=
+  if Datum.lt stichtag abNovelle2019 then none
+  else some (Datum.le ab stichtag && Datum.le stichtag (ab.plusJahre 1))
 
 /-- Beispiele: Widerruf am 10. Februar 2027: Das Recht ruht bis einschließlich 10. Februar 2028, am 11. Februar nicht mehr; vor dem
     Widerruf ruht es nach Abs 6 nicht. -/

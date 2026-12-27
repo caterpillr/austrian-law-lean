@@ -27,12 +27,18 @@ Zitate:
 * **§ 6b Abs 5 Satz 1:** „Von Wehrpflichtigen nach Abs. 3 ist kein Grundwehrdienst zu leisten.“
 
 Frühere Fassung: Bis 31. Dezember 2018 (`NOR40141477`) war der Antrag nur „einmalig“ möglich, und die Frist war auf Antrag um bis zu zwölf
-Monate zu verlängern, wenn die Aufnahme aus nicht zu vertretenden Gründen unterblieb. Die Funktionen geben für Tage vor dem 1. Jänner 2019
+Monate zu verlängern, wenn die Aufnahme aus nicht zu vertretenden Gründen unterblieb. Die Funktionen geben für einen Stichtag, der vor dem 1. Jänner 2019 liegt,
 `none`.
 
 ## Rechtsprechung
 
 Abgefragt am 27. Dezember 2026: `ris.py judikatur "ZDG §6b" --gericht Vwgh` (0 Treffer).
+
+## Geltungsbeginn
+
+Modelliert ist § 6b in der seit 1. Jänner 2019 geltenden Fassung (Abs 1 und 4: § 76c Abs 37 ZDG; Abs 2, 3 und 5: BGBl. I Nr. 83/2010,
+§ 76c Abs 26; gelesen in `NOR40270926`). Für frühere Stichtage geben `voraussetzungen` und `wiederZivildienstpflichtig` `none`. Die übrigen
+Funktionen sind Bausteine dieser Fassung ohne eigenen Stichtag.
 
 ## Befunde
 
@@ -123,8 +129,8 @@ structure Antrag where
     @key 10005603/p6b/abs1/satz1
     @key 10005603/p6b/abs2/satz1
     @key 10005603/p6b/abs3/satz1 -/
-def voraussetzungen (a : Antrag) (t : Datum) : Option Wertung :=
-  if Datum.lt t abNovelle2019 then none
+def voraussetzungen (a : Antrag) (stichtag : Datum) : Option Wertung :=
+  if Datum.lt stichtag abNovelle2019 then none
   else some (((Wertung.ofBool (a.abgeleistet && decide (a.bisher < 2) && erfasst a.verwendung && a.erklaerung && a.schriftlich &&
     (!eignungserklaerungNoetig a.verwendung || a.eignungserklaerung))).und a.nurWegenZivildienst).und
     (if a.bisher + a.abgelehnt < 2 then .ja else .offen))
