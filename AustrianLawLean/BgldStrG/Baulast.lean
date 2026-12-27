@@ -14,7 +14,9 @@ Zitate (RIS, Landesrecht Burgenland, Gesetzesnummer 20000352):
 * **§ 11 Abs 2:** „Werden neben den Landesstraßen im Freiland Begleitwege, Gehsteige, Gehwege oder Radwege auf Wunsch der Gemeinde errichtet, sind die Kosten der Asphaltierung von den Gemeinden zu tragen.“
 * **§ 12 Abs 2 (Schluss):** „Für die unter lit. c) bis e) genannten Bestandteile haben die Gemeinden die Kosten aber nur zu tragen, wenn diese Bestandteile im Einvernehmen mit der Gemeinde errichtet wurden.“
 * **§ 12 Abs 5:** „Das Land (die Landesstraßenverwaltung) kann für den Bau von Über- und Unterführungen für Fußgänger und Radfahrer nach Maßgabe der für den Durchzugsverkehr erzielbaren Vorteile oder allfällig ersparter sonstiger Aufwendungen einen Beitrag bis höchstens 50 von Hundert der Baukosten einer einfachen Bauausführung leisten.“
-* **§ 13 Abs 2:** „Die Straßenbaulast für den Bau und die Erhaltung von Gemeindestraßen, die die Grenze zwischen zwei Gemeinden bilden, sowie von Brücken über solche Gewässer, obliegt beiden Gemeinden zu gleichen Teilen.“
+* **§ 13 Abs 2:** „Die Straßenbaulast für den Bau und die Erhaltung von Gemeindestraßen, die die Grenze zwischen zwei Gemeinden bilden, sowie von Brücken über solche Gewässer, obliegt beiden Gemeinden zu gleichen Teilen.“ „Bei einem auffallenden Missverhältnis der Benützung dieser Grenzstraßen bzw. Grenzbrücken hat die Landesregierung die Kosten nach Maßgabe der Benützung und des Verkehrsaufkommens bescheidmäßig aufzuteilen.“
+* **§ 12 Abs 2 lit a:** „für alle baulichen Maßnahmen, die über die in Abs. 1 angeführten Maßnahmen hinausgehen“
+* **§ 12 Abs 5 Satz 2:** „Soweit bestehende Anlagen durch Baumaßnahmen an Landesstraßen erweitert oder wiederhergestellt werden müssen, obliegt die Kostentragung für die Baumaßnahmen zur Gänze dem Land (der Landesstraßenverwaltung).“
 * **§ 14 Abs 1 (Schluss):** „so hat das Unternehmen oder der Verkehrsinteressent dem Straßenerhalter die Mehrkosten zu vergüten.“
 * **§ 42 Abs 2:** „Die Kostenbeitragsverpflichtung gemäß § 12 Abs. 2 lit. b gilt nur für nach dem Inkrafttreten dieses Gesetzes fertiggestellte Straßenbestandteile (Gehsteige, Gehwege, Parkplätze etc).“
 
@@ -23,7 +25,7 @@ Keine Rechtsauskunft. Siehe README.
 ## Geltungsbeginn
 
 § 12 wird in der Fassung ab 23. 5. 2025 modelliert (LGBl. Nr. 34/2025 ließ Abs 3 entfallen): `ortsgebietBaukosten` und `ortsgebietErhaltung`
-sagen für frühere Tage `none`. Die §§ 7, 10, 11, 13 und 14 werden ohne Stichtag in der Fassung am Stichtag 27. 12. 2026 wiedergegeben.
+sagen für frühere Tage `none`. Die §§ 7, 10, 11, 13 und 14 gelten in der modellierten Fassung seit 1. 10. 2005 (§ 7 siehe unten).
 § 7 gilt in dieser Fassung seit 23. 5. 2025; die Vorfassung (`LBG40007623`, gelesen zum 1. 1. 2025) hat in Abs 5 und 6
 denselben Wortlaut.
 
@@ -36,6 +38,13 @@ modellierten Fassung wieder und sind nicht für frühere Fälle gedacht.
   Bestandteile zu. Gelesen wird ‚nach dem Inkrafttreten‘ als ab dem 2. 10. 2005; der 1. 10. 2005 selbst bleibt `none`. Für ältere Bestandteile
   sagt das Modell nicht, wer zahlt (`nichtGeregelt`).
 * **§ 12 Abs 2 letzter Satz:** Die Einschränkung nennt lit c bis e, nicht lit a, b und f.
+* **§ 12 Abs 2 lit a und f:** Die von lit f ausgenommene Beleuchtung von Schutzwegen und Verkehrsanlagen nennt Abs 1 nicht. Sie kann unter den
+  Auffangtatbestand der lit a fallen, oder die Ausnahme in lit f will sie der Gemeinde gerade abnehmen. Beides ist vertretbar; das Modell sagt `none`.
+* **§ 12 Abs 5 Satz 2:** Für Fahrbahn, Unterbau und Über- und Unterführungen gilt bei der durch Baumaßnahmen an der Landesstraße nötigen Erweiterung
+  oder Wiederherstellung: Das Land zahlt. Ob ‚bestehende Anlagen‘ auch die übrigen Anlagen des Abs 2 meint, obwohl der Satz im Absatz über die
+  Unterführungen steht, bleibt `none`.
+* **§ 42 Abs 2 und Parkplätze:** Der Satz verweist auf § 12 Abs 2 lit b, seine Klammer nennt aber auch Parkplätze, die heute in lit d stehen. Für vor
+  dem 2. 10. 2005 fertiggestellte Parkplätze sagt das Modell `none`.
 
 ## Rechtsprechung
 
@@ -67,7 +76,7 @@ inductive Traeger where
   | gemeinde
   /-- Der jeweilige Straßenerhalter (§ 10). -/
   | strassenerhalter
-  /-- § 12 sagt für diesen Fall nichts. -/
+  /-- Die modellierte Bestimmung sagt für diesen Fall nicht, wer zahlt. -/
   | nichtGeregelt
   deriving DecidableEq, Repr
 
@@ -83,56 +92,74 @@ inductive Anlage where
   | oberbauNebenanlage (fertig : Datum)
   /-- Abs 2 lit c: Nebenfahrbahn. -/
   | nebenfahrbahn (einvernehmen : Bool)
-  /-- Abs 2 lit d: Parkplatz. -/
-  | parkplatz (einvernehmen : Bool)
+  /-- Abs 2 lit d: Parkplatz; `fertig` ist der Tag der Fertigstellung (§ 42 Abs 2). -/
+  | parkplatz (einvernehmen : Bool) (fertig : Datum)
   /-- Abs 2 lit e: Über- oder Unterführung für Fußgänger und Radfahrer. -/
   | unterfuehrung (einvernehmen : Bool)
   /-- Abs 2 lit f: Straßenbeleuchtung; `verkehrsanlage` für die Beleuchtung von Schutzwegen und anderen Einrichtungen zur Regelung und
       Sicherung des Verkehrs, die lit f ausnimmt. -/
   | beleuchtung (verkehrsanlage : Bool)
+  /-- Abs 2 lit a: jede bauliche Maßnahme, die über die des Abs 1 hinausgeht und in lit b bis f nicht genannt ist. -/
+  | sonstigeMassnahme
   deriving DecidableEq, Repr
 
-/-- **§ 12 Abs 1 und 2**: Wer die Baukosten eines Anlagenteils einer Landesstraße im Ortsgebiet trägt, am Tag `stichtag`. Ohne Einvernehmen
-    (lit c bis e) trägt sie die Gemeinde nicht; wer sie dann trägt, sagt § 12 nicht. Die ausgenommene Verkehrsbeleuchtung bleibt ebenso offen.
-    `none` vor dem 23. 5. 2025 und beim Oberbau, der am 1. 10. 2005 fertig wurde.
+/-- **§ 12 Abs 1, 2 und 5 Satz 2**: Wer die Baukosten eines Anlagenteils einer Landesstraße im Ortsgebiet trägt, am Tag `stichtag`.
+    `durchLandMassnahme`: Eine bestehende Anlage muss wegen Baumaßnahmen an der Landesstraße erweitert oder wiederhergestellt werden. Ohne
+    Einvernehmen (lit c bis e) trägt die Gemeinde nicht; wer dann zahlt, sagt § 12 nicht. `none`: vor dem 23. 5. 2025 und bei offenen Lesarten.
     @key 20000352/p12/abs1
     @key 20000352/p12/abs2
+    @key 20000352/p12/abs5/satz2
     @key 20000352/p42/abs2 -/
-def ortsgebietBaukosten (stichtag : Datum) (a : Anlage) : Option Traeger :=
+def ortsgebietBaukosten (stichtag : Datum) (a : Anlage) (durchLandMassnahme : Bool) : Option Traeger :=
   if stichtag.lt geltungP12 then none
   else match a with
     | .fahrbahn => some .land
     | .unterbauNebenanlage => some .land
-    | .oberbauNebenanlage fertig =>
-        if Datum.lt ⟨2005, 10, 1⟩ fertig then some .gemeinde
-        else if fertig = ⟨2005, 10, 1⟩ then none else some .nichtGeregelt
-    | .nebenfahrbahn e | .parkplatz e | .unterfuehrung e => some (if e then .gemeinde else .nichtGeregelt)
-    | .beleuchtung v => some (if v then .nichtGeregelt else .gemeinde)
+    | .unterfuehrung e => some (if durchLandMassnahme then .land else if e then .gemeinde else .nichtGeregelt)
+    | a =>
+      if durchLandMassnahme then none
+      else match a with
+        | .oberbauNebenanlage fertig =>
+            if Datum.lt ⟨2005, 10, 1⟩ fertig then some .gemeinde
+            else if fertig = ⟨2005, 10, 1⟩ then none else some .nichtGeregelt
+        | .parkplatz e fertig =>
+            if !e then some .nichtGeregelt else if Datum.lt ⟨2005, 10, 1⟩ fertig then some .gemeinde else none
+        | .nebenfahrbahn e => some (if e then .gemeinde else .nichtGeregelt)
+        | .beleuchtung v => if v then none else some .gemeinde
+        | _ => some .gemeinde
 
 /-- **§ 12 Abs 2 letzter Satz: Ohne Einvernehmen mit der Gemeinde zahlt sie den Parkplatz nicht.** -/
-theorem ohne_einvernehmen_nicht_gemeinde (d : Datum) :
-    ortsgebietBaukosten d (.parkplatz false) ≠ some .gemeinde := by
+theorem ohne_einvernehmen_nicht_gemeinde (d f : Datum) (m : Bool) :
+    ortsgebietBaukosten d (.parkplatz false f) m ≠ some .gemeinde := by
   unfold ortsgebietBaukosten
-  split <;> simp
+  split
+  · simp
+  · cases m <;> simp
 
-/-- **§ 12 Abs 1 lit f und Abs 2 lit b: Beim selben Gehsteig zahlt das Land den Unterbau, die Gemeinde den Oberbau** (ab der modellierten
-    Fassung, bei Fertigstellung nach dem 1. 10. 2005). -/
+/-- **§ 12 Abs 1 lit f und Abs 2 lit b: Beim selben neuen Gehsteig zahlt das Land den Unterbau, die Gemeinde den Oberbau** (ab der modellierten
+    Fassung, bei Fertigstellung nach dem 1. 10. 2005, nicht bei Wiederherstellung). -/
 theorem gehsteig_geteilt (d f : Datum) (hd : d.lt geltungP12 = false) (hf : Datum.lt ⟨2005, 10, 1⟩ f = true) :
-    ortsgebietBaukosten d .unterbauNebenanlage = some .land
-      ∧ ortsgebietBaukosten d (.oberbauNebenanlage f) = some .gemeinde := by
+    ortsgebietBaukosten d .unterbauNebenanlage false = some .land
+      ∧ ortsgebietBaukosten d (.oberbauNebenanlage f) false = some .gemeinde := by
   simp [ortsgebietBaukosten, hd, hf]
 
-example : ortsgebietBaukosten ⟨2026, 3, 1⟩ (.oberbauNebenanlage ⟨2005, 10, 2⟩) = some .gemeinde
-    ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.oberbauNebenanlage ⟨2005, 10, 1⟩) = none
-    ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.oberbauNebenanlage ⟨2005, 9, 30⟩) = some .nichtGeregelt
-    ∧ ortsgebietBaukosten ⟨2025, 5, 22⟩ .fahrbahn = none ∧ ortsgebietBaukosten ⟨2025, 5, 23⟩ .fahrbahn = some .land
-    ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.nebenfahrbahn true) = some .gemeinde
-    ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.unterfuehrung false) = some .nichtGeregelt
-    ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.beleuchtung false) = some .gemeinde
-    ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.beleuchtung true) = some .nichtGeregelt := by decide
-example : ortsgebietBaukosten ⟨2026, 3, 1⟩ (.oberbauNebenanlage ⟨2010, 6, 1⟩) = some .gemeinde :=
+example : ortsgebietBaukosten ⟨2026, 3, 1⟩ (.oberbauNebenanlage ⟨2005, 10, 2⟩) false = some .gemeinde
+    ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.oberbauNebenanlage ⟨2005, 10, 1⟩) false = none
+    ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.oberbauNebenanlage ⟨2005, 9, 30⟩) false = some .nichtGeregelt
+    ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.oberbauNebenanlage ⟨2010, 6, 1⟩) true = none
+    ∧ ortsgebietBaukosten ⟨2025, 5, 22⟩ .fahrbahn false = none ∧ ortsgebietBaukosten ⟨2025, 5, 23⟩ .fahrbahn false = some .land
+    ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.nebenfahrbahn true) false = some .gemeinde
+    ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.parkplatz true ⟨2005, 10, 2⟩) false = some .gemeinde
+    ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.parkplatz true ⟨2005, 10, 1⟩) false = none
+    ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.unterfuehrung false) false = some .nichtGeregelt
+    ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.unterfuehrung false) true = some .land
+    ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.beleuchtung false) false = some .gemeinde
+    ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ (.beleuchtung true) false = none
+    ∧ ortsgebietBaukosten ⟨2026, 3, 1⟩ .sonstigeMassnahme false = some .gemeinde := by decide
+example : ortsgebietBaukosten ⟨2026, 3, 1⟩ (.oberbauNebenanlage ⟨2010, 6, 1⟩) false = some .gemeinde :=
   (gehsteig_geteilt ⟨2026, 3, 1⟩ ⟨2010, 6, 1⟩ (by decide) (by decide)).2
-example : ortsgebietBaukosten ⟨2026, 3, 1⟩ (.parkplatz false) ≠ some .gemeinde := ohne_einvernehmen_nicht_gemeinde _
+example : ortsgebietBaukosten ⟨2026, 3, 1⟩ (.parkplatz false ⟨2020, 1, 1⟩) false ≠ some .gemeinde :=
+  ohne_einvernehmen_nicht_gemeinde _ _ _
 
 /-- Die Anlagenteile, deren Erhaltung § 12 Abs 6 Satz 1 nennt. -/
 inductive Erhaltungsteil where
@@ -159,20 +186,18 @@ example : ortsgebietErhaltung ⟨2026, 1, 1⟩ .nebenanlage = some .gemeinde
     ∧ ortsgebietErhaltung ⟨2026, 1, 1⟩ .schneeabfuhr = some .gemeinde
     ∧ ortsgebietErhaltung ⟨2025, 5, 22⟩ .nebenanlage = none := by decide
 
-/-- **§ 12 Abs 5 Satz 1 und 2**: der höchstmögliche Beitrag des Landes zu einer Fußgänger- oder Radfahrerunterführung in Cent. Beim Neubau
-    höchstens 50 von Hundert der Baukosten einer einfachen Bauausführung (abgerundet: ‚höchstens‘); bei der durch Baumaßnahmen des Landes
-    nötigen Erweiterung oder Wiederherstellung trägt das Land die Baumaßnahmen zur Gänze.
-    @key 20000352/p12/abs5 -/
-def landesbeitragHoechstensCent (wiederherstellung : Bool) (einfacheBaukostenCent : Nat) : Nat :=
-  if wiederherstellung then einfacheBaukostenCent else einfacheBaukostenCent / 2
+/-- **§ 12 Abs 5 Satz 1**: der höchste freiwillige Beitrag des Landes zum Bau einer Über- oder Unterführung für Fußgänger und Radfahrer in Cent:
+    50 von Hundert der Baukosten einer einfachen Bauausführung, abgerundet (‚höchstens‘). Die Wiederherstellung durch Baumaßnahmen des Landes ist
+    kein Beitrag: dann zahlt das Land die Baumaßnahmen (`ortsgebietBaukosten`).
+    @key 20000352/p12/abs5/satz1 -/
+def landesbeitragHoechstensCent (einfacheBaukostenCent : Nat) : Nat := einfacheBaukostenCent / 2
 
-/-- **Beim Neubau gibt das Land nie mehr als die Hälfte.** -/
-theorem beitrag_hoechstens_haelfte (k : Nat) : 2 * landesbeitragHoechstensCent false k ≤ k := by
-  simp only [landesbeitragHoechstensCent, Bool.false_eq_true, ite_false]
-  omega
+/-- **Das Land gibt als Beitrag nie mehr als die Hälfte der einfachen Baukosten.** -/
+theorem beitrag_hoechstens_haelfte (k : Nat) : 2 * landesbeitragHoechstensCent k ≤ k := by
+  simp only [landesbeitragHoechstensCent]; omega
 
-example : landesbeitragHoechstensCent false 10000001 = 5000000 ∧ landesbeitragHoechstensCent true 10000001 = 10000001 := by decide
-example : 2 * landesbeitragHoechstensCent false 9 ≤ 9 := beitrag_hoechstens_haelfte 9
+example : landesbeitragHoechstensCent 10000001 = 5000000 := by decide
+example : 2 * landesbeitragHoechstensCent 9 ≤ 9 := beitrag_hoechstens_haelfte 9
 
 /-! ## §§ 10, 11 Abs 2, 13 Abs 2 und 14 -/
 
@@ -187,24 +212,30 @@ def allgemeineBaulast (sonderbestimmung dritterMitTitel : Bool) : Traeger :=
 def asphaltierungFreiland (wunschDerGemeinde : Bool) : Traeger :=
   if wunschDerGemeinde then .gemeinde else .nichtGeregelt
 
-/-- **§ 13 Abs 2**: Anteil einer von zwei Gemeinden an einer Grenzstraße in Cent, `(erste, zweite)`; der Cent bei ungeradem Betrag wird
-    der ersten zugeschlagen (Lesart: die Teilung in ganze Cent regelt das Gesetz nicht).
+/-- **§ 13 Abs 2**: Anteile der beiden Gemeinden an einer Grenzstraße in Cent, `(erste, zweite)`; der Cent bei ungeradem Betrag wird der ersten
+    zugeschlagen (Lesart: die Teilung in ganze Cent regelt das Gesetz nicht). Bei auffallendem Missverhältnis der Benützung teilt die
+    Landesregierung mit Bescheid auf; dann, und solange das offen ist, `none`.
     @key 20000352/p13/abs2 -/
-def grenzstrasseAnteileCent (kostenCent : Nat) : Nat × Nat := (kostenCent - kostenCent / 2, kostenCent / 2)
+def grenzstrasseAnteileCent (missverhaeltnis : Wertung) (kostenCent : Nat) : Option (Nat × Nat) :=
+  match missverhaeltnis with
+  | .nein => some (kostenCent - kostenCent / 2, kostenCent / 2)
+  | .ja | .offen => none
 
-/-- **Die beiden Anteile ergeben die Kosten und unterscheiden sich um höchstens einen Cent.** -/
-theorem grenzstrasse_haelften (k : Nat) :
-    (grenzstrasseAnteileCent k).1 + (grenzstrasseAnteileCent k).2 = k
-      ∧ (grenzstrasseAnteileCent k).1 - (grenzstrasseAnteileCent k).2 ≤ 1 := by
-  simp only [grenzstrasseAnteileCent]; omega
+/-- **Ohne auffallendes Missverhältnis ergeben die Anteile die Kosten und unterscheiden sich um höchstens einen Cent.** -/
+theorem grenzstrasse_haelften (k : Nat) (p : Nat × Nat) (h : grenzstrasseAnteileCent nein k = some p) :
+    p.1 + p.2 = k ∧ p.1 - p.2 ≤ 1 := by
+  simp only [grenzstrasseAnteileCent, Option.some.injEq] at h
+  subst h
+  simp only []; omega
 
 /-- **§ 14 Abs 1**: Muss die Straße wegen besonderer Art oder Häufigkeit der Benützung durch ein Unternehmen oder einen Verkehrsinteressenten
     (samt Kundschaften und Zulieferern) aufwändiger gebaut oder erhalten werden, als der allgemeine Verkehr verlangt, so sind die Mehrkosten zu
-    vergüten. `aufwaendiger` und `durchSie` sind Tatsachen der Lage.
+    vergüten. `aufwaendiger` und `durchSie` sind Tatsachen der Lage. `none` auch bei unmöglichen Zahlen (aufwändiger, aber nicht teurer). Die
+    Aufteilung auf mehrere nach Abs 2 rechnet das Modell nicht.
     @key 20000352/p14/abs1 -/
 def mehrkostenZuVerguetenCent (stichtag : Datum) (durchSie aufwaendiger : Wertung) (aufwaendigCent ueblichCent : Nat) : Option Nat :=
   if stichtag.lt ⟨2005, 10, 1⟩ then none else match Wertung.und durchSie aufwaendiger with
-  | .ja => some (aufwaendigCent - ueblichCent)
+  | .ja => if aufwaendigCent ≤ ueblichCent then none else some (aufwaendigCent - ueblichCent)
   | .nein => some 0
   | .offen => none
 
@@ -212,12 +243,13 @@ example : mehrkostenZuVerguetenCent ⟨2026, 1, 1⟩ ja ja 500000 300000 = some 
     ∧ mehrkostenZuVerguetenCent ⟨2026, 1, 1⟩ nein offen 500000 300000 = some 0
     ∧ mehrkostenZuVerguetenCent ⟨2026, 1, 1⟩ ja nein 500000 300000 = some 0
     ∧ mehrkostenZuVerguetenCent ⟨2026, 1, 1⟩ offen ja 500000 300000 = none
-    ∧ mehrkostenZuVerguetenCent ⟨2026, 1, 1⟩ ja ja 300000 500000 = some 0
+    ∧ mehrkostenZuVerguetenCent ⟨2026, 1, 1⟩ ja ja 300000 500000 = none
     ∧ allgemeineBaulast false false = .strassenerhalter ∧ allgemeineBaulast true false = .nichtGeregelt
     ∧ allgemeineBaulast false true = .nichtGeregelt
     ∧ asphaltierungFreiland true = .gemeinde ∧ asphaltierungFreiland false = .nichtGeregelt
-    ∧ grenzstrasseAnteileCent 101 = (51, 50) := by decide
-example : (grenzstrasseAnteileCent 101).1 + (grenzstrasseAnteileCent 101).2 = 101 := (grenzstrasse_haelften 101).1
+    ∧ grenzstrasseAnteileCent nein 101 = some (51, 50) ∧ grenzstrasseAnteileCent ja 101 = none
+    ∧ grenzstrasseAnteileCent offen 101 = none := by decide
+example : 51 + 50 = 101 := (grenzstrasse_haelften 101 (51, 50) (by decide)).1
 
 /-! ## § 7 Abs 5 und 6: Winterdienst -/
 
@@ -256,7 +288,8 @@ def allgemeineBaulastAm (stichtag : Datum) (sonderbestimmung dritterMitTitel : B
 def asphaltierungFreilandAm (stichtag : Datum) (wunschDerGemeinde : Bool) : Option (Traeger) := amStichtag stichtag (asphaltierungFreiland wunschDerGemeinde)
 
 /-- **§ 13 Abs 2**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
-def grenzstrasseAnteileAm (stichtag : Datum) (kostenCent : Nat) : Option (Nat × Nat) := amStichtag stichtag (grenzstrasseAnteileCent kostenCent)
+def grenzstrasseAnteileAm (stichtag : Datum) (missverhaeltnis : Wertung) (kostenCent : Nat) : Option (Nat × Nat) :=
+  (amStichtag stichtag (grenzstrasseAnteileCent missverhaeltnis kostenCent)).join
 
 /-- **§ 7 Abs 6**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
 def winterdienstEntfallAm (stichtag : Datum) (untergeordnet : Wertung) (bewohnteGebaeude : Bool) : Option (Wertung) := amStichtag stichtag (winterdienstEntfallMoeglich untergeordnet bewohnteGebaeude)
@@ -264,6 +297,7 @@ def winterdienstEntfallAm (stichtag : Datum) (untergeordnet : Wertung) (bewohnte
 example : winterdienstEntfallAm ⟨2005, 9, 30⟩ .ja false = none ∧ winterdienstEntfallAm ⟨2005, 10, 1⟩ .ja false = some (Wertung.ja) := by decide
 example : allgemeineBaulastAm ⟨2005, 9, 30⟩ false false = none ∧ allgemeineBaulastAm ⟨2005, 10, 1⟩ false false = some (Traeger.strassenerhalter) := by decide
 example : asphaltierungFreilandAm ⟨2005, 9, 30⟩ true = none ∧ asphaltierungFreilandAm ⟨2005, 10, 1⟩ true = some (Traeger.gemeinde) := by decide
-example : grenzstrasseAnteileAm ⟨2005, 9, 30⟩ 2 = none ∧ grenzstrasseAnteileAm ⟨2005, 10, 1⟩ 2 = some ((1, 1)) := by decide
+example : grenzstrasseAnteileAm ⟨2005, 9, 30⟩ .nein 2 = none ∧ grenzstrasseAnteileAm ⟨2005, 10, 1⟩ .nein 2 = some (1, 1)
+    ∧ grenzstrasseAnteileAm ⟨2005, 10, 1⟩ .ja 2 = none := by decide
 
 end AustrianLawLean.BgldStrG.Baulast

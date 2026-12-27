@@ -28,15 +28,15 @@ theorem frage_bgld_wahlplakat :
 /-- **Frage:** Sie bilden im Burgenland eine Interessentengemeinschaft für einen Güterweg und haben sie am 2. März 2026 der Gemeinde angezeigt. Die Gemeinde schweigt. Gilt die Gemeinschaft am 15. April 2026 als genehmigt?
 **Antwort:** Ja, die Bildung gilt als genehmigt, wenn die Gemeinde nicht binnen vier Wochen ab Einlangen untersagt. -/
 theorem frage_bgld_gueterweg :
-    BgldStrG.Gueterweg.genehmigt Grundlagen.Fristende.Regel.zivilrecht Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 4, 15⟩ none
+    BgldStrG.Gueterweg.genehmigt Grundlagen.Fristende.Regel.zivilrecht Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 4, 15⟩ none none
       = some .ja := by
   decide +kernel
 
 /-- **Frage:** Sie sind eine Gemeinde im Burgenland. Müssen Sie den Oberbau eines 2026 neu gebauten Gehsteigs an einer Landesstraße im Ortsgebiet bezahlen?
 **Antwort:** Ja. Den Unterbau zahlt das Land, den Oberbau ab der ungebundenen Tragschicht die Gemeinde. -/
 theorem frage_bgld_gehsteig :
-    BgldStrG.Baulast.ortsgebietBaukosten ⟨2026, 3, 1⟩ (.oberbauNebenanlage ⟨2026, 2, 1⟩) = some .gemeinde ∧
-      BgldStrG.Baulast.ortsgebietBaukosten ⟨2026, 3, 1⟩ .unterbauNebenanlage = some .land := by
+    BgldStrG.Baulast.ortsgebietBaukosten ⟨2026, 3, 1⟩ (.oberbauNebenanlage ⟨2026, 2, 1⟩) false = some .gemeinde ∧
+      BgldStrG.Baulast.ortsgebietBaukosten ⟨2026, 3, 1⟩ .unterbauNebenanlage false = some .land := by
   decide
 
 /-- **Frage:** Sie stellen in Niederösterreich die Ausfahrt Ihres Hauses im Einvernehmen mit der Straßenverwaltung her, diese verzichtet aber nicht auf eine Vereinbarung. Geht es trotzdem ohne schriftliche Vereinbarung?
@@ -52,7 +52,7 @@ theorem frage_noe_lastwagen :
   decide
 
 /-- **Frage:** Sie sind eine Gemeinde in der Steiermark und wollen von einem Linienbusunternehmen einen Beitrag zur Erhaltung Ihrer Gemeindestraße verlangen. Geht das?
-**Antwort:** Nein. Unternehmen mit linienmäßigem Autobusverkehr sind von der Beitragsleistung ausgenommen. Für schuldhaft verursachte Schäden haben sie trotzdem Ersatz zu leisten. -/
+**Antwort:** Nein. Unternehmen mit linienmäßigem Autobusverkehr sind von der Beitragsleistung ausgenommen. -/
 theorem frage_stmk_bus :
     StmkStrG.Beitraege.heranziehungAm ⟨2026, 6, 1⟩ { StmkStrG.Beitraege.beispiel with wer := .linienbus } = some .nicht := by
   decide
@@ -70,8 +70,8 @@ theorem frage_stmk_einwendung :
       = some .nein := by
   decide +kernel
 
-/-- **Frage:** Ihre Zufahrt in Salzburg wird seit 25 Jahren von allen benützt, weil es dringend nötig ist. Dürfen Sie sie 2026 einfach für den öffentlichen Verkehr absperren?
-**Antwort:** Nein. Nach zwanzig Jahren allgemeiner Benützung wegen eines dringenden Verkehrsbedürfnisses darf nicht ausgeschlossen werden, außer bei Bringungsanlagen. -/
+/-- **Frage:** Ihre Zufahrt in Salzburg wird seit 25 Jahren von allen ungehindert benützt, weil es dringend nötig ist, und nicht bloß auf Grund von Wegerechten. Dürfen Sie sie 2026 einfach für den öffentlichen Verkehr absperren?
+**Antwort:** Nein. Nach zwanzig Jahren allgemeiner Benützung wegen eines dringenden Verkehrsbedürfnisses darf nicht ausgeschlossen werden, außer bei Bringungsanlagen. Nach der Rechtsprechung kann das durch eine spätere Hinderung wieder verloren gehen; hier ist keine angenommen. -/
 theorem frage_sbg_zufahrt :
     SbgStrG.Benuetzung.ausschlussUnzulaessig ⟨2026, 9, 1⟩ false
       { SbgStrG.Benuetzung.beispiel with uebung := some (⟨2001, 9, 1⟩, ⟨2026, 9, 1⟩) } = some .ja := by
@@ -80,7 +80,7 @@ theorem frage_sbg_zufahrt :
 /-- **Frage:** In Salzburg stimmen drei von fünf Interessenten der Bildung einer Straßengenossenschaft zu, sie halten aber nur 40 Prozent der Beitragsanteile. Muss die Behörde sie bilden?
 **Antwort:** Nein, die Zustimmenden müssen mehr als 50 Prozent der Beitragsanteile halten. Ob die Behörde von Amts wegen bilden kann, ist eine andere Frage. -/
 theorem frage_sbg_genossenschaft :
-    SbgStrG.Genossenschaft.bildungPflichtAm ⟨2026, 6, 1⟩ ⟨.ja, 5, 3, 400⟩ = some (some .nein) := by
+    SbgStrG.Genossenschaft.bildungPflichtAm ⟨2026, 6, 1⟩ ⟨.ja, 5, 3, 400, 1000⟩ = some (some .nein) := by
   decide
 
 /-- **Frage:** Sie und Ihre Schwester sind Miteigentümer eines Grundstücks an einer Salzburger Interessentenstraße und stimmen verschieden ab; die Satzung sagt dazu nichts. Zählt das Grundstück als Zustimmung?

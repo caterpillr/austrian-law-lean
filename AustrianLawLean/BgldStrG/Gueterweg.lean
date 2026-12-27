@@ -29,6 +29,10 @@ Anzeigen.
 
 * **§ 20 Abs 6:** Die beiden Erfordernisse stehen nebeneinander: die einfache Mehrheit wird nach Stimmen (Beitragsanteilen) gezählt, das
   Drittel nach anwesenden Mitgliedern (Köpfen). ‚Einfache Mehrheit der abgegebenen Stimmen‘ heißt mehr Ja als Nein; Enthaltungen zählen nicht.
+* **Fristen mit Handlung (§ 20 Abs 2, § 22 Abs 2):** Fällt das rechnerische Ende auf einen freien Tag, ist die Handlung bis zum verschobenen Ende
+  `offen`; die Regel der Verschiebung ist Eingabe.
+* **§ 22 Abs 2 Satz 2:** `ende` ist der letzte Auflagetag. Endet die Auflage genau am Tag vor dem Tag, der drei Monate nach dem Beginn liegt, hängt
+  das Ergebnis davon ab, ob der erste Tag mitzählt: `offen`.
 * **§ 19 Abs 4:** Das Ende der vier Wochen wird mit der Regel des Aufrufers verschoben; welches Verfahrensrecht für das Untersagen gilt, sagt das
   Gesetz nicht. Zwischen dem rechnerischen und dem verschobenen Ende ist die Genehmigung `offen`.
 
@@ -58,10 +62,10 @@ def geltung : Datum := ⟨2005, 10, 1⟩
 
 /-! ## § 18 Abs 1 und § 19 Abs 2: Herstellung und Interessenten -/
 
-/-- **§ 18 Abs 1**: Darf die Interessentengemeinschaft den Güterweg herstellen? Nur im Einvernehmen mit der Gemeinde; `ja` heißt: dieses
-    Erfordernis ist erfüllt.
+/-- **§ 18 Abs 1**: Ist die notwendige Bedingung der Herstellung erfüllt (‚nur im Einvernehmen mit der Gemeinde‘)? `ja` heißt nur das; die
+    Herstellung braucht außerdem die Gemeinschaft nach § 19.
     @key 20000352/p18/abs1/satz1 -/
-def herstellungImEinvernehmen (einvernehmen : Bool) : Wertung := Wertung.ofBool einvernehmen
+def einvernehmenErfuellt (einvernehmen : Bool) : Wertung := Wertung.ofBool einvernehmen
 
 /-- **§ 19 Abs 2**: Ist jemand Interessent? Eigentümer aufgeschlossener Betriebe oder Grundstücke (Z 1) sind es; sonstige Personen mit
     besonderem verkehrsmäßigen Vorteil nur, wenn sie beitreten wollen (Z 2).
@@ -70,7 +74,7 @@ def istInteressent (aufgeschlossenerEigentuemer : Bool) (besondererVorteil : Wer
   Wertung.oder (Wertung.ofBool aufgeschlossenerEigentuemer) (Wertung.und besondererVorteil (Wertung.ofBool willBeitreten))
 
 example : istInteressent true nein false = ja ∧ istInteressent false ja true = ja ∧ istInteressent false ja false = nein
-    ∧ istInteressent false offen true = offen ∧ herstellungImEinvernehmen false = nein := by decide
+    ∧ istInteressent false offen true = offen ∧ einvernehmenErfuellt false = nein := by decide
 
 /-! ## § 19 Abs 4: Genehmigungsfiktion -/
 
@@ -82,11 +86,12 @@ def fristEnde (r : Regel) (k : Fristkalender) (einlangen : Datum) : Ende :=
   Ende.aus (einlangen.toTag + fristTage) (max (einlangen.toTag + fristTage) (r.ende k (einlangen.toTag + fristTage)).spaet)
 
 /-- **§ 19 Abs 4** (ebenso die Satzungsänderung nach § 21 Abs 2 Satz 3): Gilt die Bildung am Stichtag als genehmigt? Nach einer rechtzeitigen
-    Untersagung nie; sonst `ja` nach Ablauf der vier Wochen, vorher `nein`, dazwischen `offen`. `untersagtAm` ist der Tag, an dem die
+    Untersagung nie; nach ausdrücklicher Genehmigung (§ 19 Abs 3, Tag `genehmigtAm`) `ja`; sonst `ja` nach Ablauf der vier Wochen, vorher `nein`,
+    dazwischen `offen`. `untersagtAm` ist der Tag, an dem die
     Untersagung erging. Eine Untersagung nach Fristablauf hindert die Fiktion nicht. `none` für ein Einlangen vor dem 1. 10. 2005.
     @key 20000352/p19/abs4
     @key 20000352/p21/abs2/satz3 -/
-def genehmigt (r : Regel) (k : Fristkalender) (einlangen stichtag : Datum) (untersagtAm : Option Datum) : Option Wertung :=
+def genehmigt (r : Regel) (k : Fristkalender) (einlangen stichtag : Datum) (untersagtAm genehmigtAm : Option Datum) : Option Wertung :=
   if einlangen.lt geltung then none
   else
     let e := fristEnde r k einlangen
@@ -96,18 +101,22 @@ def genehmigt (r : Regel) (k : Fristkalender) (einlangen stichtag : Datum) (unte
       match untersagtAm with
       | none => nein
       | some u => e.rechtzeitig u.toTag
-    some (Wertung.und abgelaufen (Wertung.nicht untersagtRechtzeitig))
+    let ausdruecklich : Wertung :=
+      match genehmigtAm with
+      | none => nein
+      | some g => Wertung.ofBool (!Datum.lt stichtag g)
+    some (Wertung.und (Wertung.oder ausdruecklich abgelaufen) (Wertung.nicht untersagtRechtzeitig))
 
 /-- **Ohne Untersagung ist die Gemeinschaft nach dem spätesten Fristende genehmigt.** -/
 theorem genehmigt_nach_fristablauf (r : Regel) (k : Fristkalender) (e s : Datum) (hg : e.lt geltung = false)
-    (h : (fristEnde r k e).spaet < s.toTag) : genehmigt r k e s none = some ja := by
+    (h : (fristEnde r k e).spaet < s.toTag) : genehmigt r k e s none none = some ja := by
   have hf : (fristEnde r k e).frueh ≤ (fristEnde r k e).spaet := by
     unfold fristEnde Ende.aus
     split
     · exact Nat.le_refl _
     · exact Nat.le_max_left _ _
   have h1 : ¬ s.toTag ≤ (fristEnde r k e).frueh := Nat.not_le.mpr (Nat.lt_of_le_of_lt hf h)
-  simp [genehmigt, hg, h1, h, Wertung.und, Wertung.nicht]
+  simp [genehmigt, hg, h1, h, Wertung.und, Wertung.oder, Wertung.nicht]
 
 /-! ## § 20 Abs 6: Mehrheiten -/
 
@@ -145,21 +154,32 @@ example : beschlossen ⟨90, 10, 6, 2⟩ ≠ some true := beschluss_braucht_drit
 
 /-! ## § 20 Abs 2, § 22 Abs 2 und § 23 Abs 2 -/
 
-/-- **§ 20 Abs 2 Satz 1**: Der Tag, bis zu dem die erste Mitgliederversammlung einzuberufen ist (zwei Monate ab Erhalt der
-    Rechtspersönlichkeit, rechnerisch nach § 902 Abs 2 ABGB, ohne Verschiebung eines freien Tages).
+/-- Ende einer Frist mit Handlung: rechnerisch der Tag `d`, verschoben nach der Regel `r`. -/
+def handlungsEnde (r : Regel) (k : Fristkalender) (d : Datum) : Ende := Ende.aus d.toTag (max d.toTag (r.ende k d.toTag).spaet)
+
+/-- **§ 20 Abs 2 Satz 1**: Wurde die erste Mitgliederversammlung rechtzeitig (binnen zwei Monaten ab Erhalt der Rechtspersönlichkeit)
+    einberufen? Rechnerisches Ende nach § 902 Abs 2 ABGB.
     @key 20000352/p20/abs2/satz1 -/
-def ersteVersammlungBis (rechtspersoenlichkeit : Datum) : Datum := rechtspersoenlichkeit.plusMonate 2
+def ersteVersammlungRechtzeitig (r : Regel) (k : Fristkalender) (rechtspersoenlichkeit einberufen : Datum) : Wertung :=
+  (handlungsEnde r k (rechtspersoenlichkeit.plusMonate 2)).rechtzeitig einberufen.toTag
 
-/-- **§ 22 Abs 2 Satz 1**: Der Tag, bis zu dem die Endabrechnung durchzuführen ist (ein Jahr ab Abschluss des Baus).
+/-- **§ 22 Abs 2 Satz 1**: Wurde die Endabrechnung rechtzeitig (binnen einem Jahr ab Abschluss des Baus) durchgeführt?
     @key 20000352/p22/abs2/satz1 -/
-def endabrechnungBis (bauabschluss : Datum) : Datum := bauabschluss.plusJahre 1
+def endabrechnungRechtzeitig (r : Regel) (k : Fristkalender) (bauabschluss durchgefuehrt : Datum) : Wertung :=
+  (handlungsEnde r k (bauabschluss.plusJahre 1)).rechtzeitig durchgefuehrt.toTag
 
-/-- **§ 22 Abs 2 Satz 2**: Genügt die Auflage zur Einsicht? Mindestens drei Monate.
+/-- **§ 22 Abs 2 Satz 2**: Genügt die Auflage zur Einsicht vom `beginn` bis einschließlich `ende`? Mindestens drei Monate.
     @key 20000352/p22/abs2/satz2 -/
-def auflageGenuegt (beginn ende : Datum) : Bool := !Datum.lt ende (beginn.plusMonate 3)
+def auflageGenuegt (beginn ende : Datum) : Wertung :=
+  let soll := (beginn.plusMonate 3).toTag
+  if soll ≤ ende.toTag then ja else if ende.toTag + 1 = soll then offen else nein
 
-example : ersteVersammlungBis ⟨2026, 12, 31⟩ = ⟨2027, 2, 28⟩ ∧ endabrechnungBis ⟨2028, 2, 29⟩ = ⟨2029, 2, 28⟩
-    ∧ auflageGenuegt ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = true ∧ auflageGenuegt ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ = false := by decide
+example : ersteVersammlungRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 1, 2⟩ ⟨2026, 3, 2⟩ = ja
+    ∧ ersteVersammlungRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 1, 2⟩ ⟨2026, 3, 3⟩ = nein
+    ∧ endabrechnungRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2025, 3, 2⟩ ⟨2026, 3, 2⟩ = ja
+    ∧ endabrechnungRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2025, 3, 2⟩ ⟨2026, 3, 3⟩ = nein
+    ∧ auflageGenuegt ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = ja ∧ auflageGenuegt ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ = offen
+    ∧ auflageGenuegt ⟨2026, 3, 2⟩ ⟨2026, 5, 31⟩ = nein := by decide +kernel
 
 /-- **§ 23 Abs 2**: Gilt die Gemeinschaft als aufgelöst? Herstellung abgeschlossen, Erfüllung aller Verpflichtungen bei der Kollaudierung
     festgestellt und Weg zum Güterweg erklärt.

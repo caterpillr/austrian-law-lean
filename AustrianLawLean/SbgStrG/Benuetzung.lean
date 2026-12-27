@@ -24,7 +24,8 @@ Keine Rechtsauskunft. Siehe README.
 
 § 40 wird in der Fassung ab 1. 8. 2025 (LGBl. Nr. 78/2025) modelliert; `ausschlussUnzulaessig` sagt `none` für frühere Tage und für Verfahren,
 die damals anhängig waren (§ 47 Abs 10). §§ 7, 8, 10 und 28 gelten in diesen Fassungen seit den oben genannten Tagen und werden ohne
-Stichtagseingabe wiedergegeben. Die frühere Fassung des § 40 ist nicht gelesen.
+Stichtagseingabe wiedergegeben. Die frühere Fassung des § 40 (`LSB40002911`, bis 31. 7. 2025) hat in Abs 1 Satz 1 und 2 samt lit a und b denselben Wortlaut; der Satz
+über die Bringungsanlagen fehlt dort.
 
 ## Lesarten
 
@@ -33,14 +34,27 @@ Stichtagseingabe wiedergegeben. Die frühere Fassung des § 40 ist nicht gelesen
   Text nicht, daher nimmt das Modell den Tag, an dem die Übung endet, als Eingabe `bis`.
 * **§ 40 Abs 1 letzter Satz:** Für Bringungsanlagen nach dem Güter- und Seilwegegesetz oder dem Forstgesetz gelten lit a und b nicht; dann ist
   die Ausschließung nicht an diesen Bedingungen gehindert.
-* **§ 28 Abs 2:** Der Beitrag ist ‚bis zur Höhe‘ der genannten Kosten eine Obergrenze, kein fester Betrag.
+* **§ 28 Abs 2:** Der Beitrag ist ‚bis zur Höhe‘ der genannten Kosten eine Obergrenze, kein fester Betrag. Gedeckelt sind Zufuhr des Materials und
+  die Erhaltungsarbeit mit ihm, nicht der Preis des Materials.
+
+## Spannungen
+
+### Die durch Übung erworbene Öffentlichkeit kann wieder verloren gehen
+**Art:** Analogie
+
+**Wortlaut:** § 40 Abs 1: „Eine solche Ausschließung darf soweit nicht erfolgen, als“ (`LSB40029694`)
+
+**Rechtsprechung:** VwGH 22. 11. 2017, Ra 2014/06/0038: für Hinderungshandlungen nach Ablauf der zwanzig Jahre ist § 1488 ABGB analog
+heranzuziehen.
+
+**Modell:** folgt der Rechtsprechung über die Wertung `verlorenDurchHinderung`; `spannung_verlust` zeigt den Unterschied.
 
 ## Rechtsprechung
 
 Abfrage vom 27. 12. 2026 (nur Rechtssätze; die Zählung ist die des RIS): VwGH zu ‚LStG Slbg 1972‘ § 7: 11 Treffer, § 8: 1, § 10: 0,
 § 28: 2, § 32: 0, § 33: 0, § 40: 76 (die ersten zehn gelesen); Justiz zu allen sieben: 0. Die Treffer zu § 7 betreffen Abs 3 (nicht
 modelliert) oder die Parteistellung, § 8 die Vertretung der Stadt Salzburg, § 28 ein Feststellungsverfahren. Zu § 40 (ergangen zur
-Fassung vor LGBl. Nr. 78/2025, die nicht gelesen ist):
+Fassung vor LGBl. Nr. 78/2025, lit a und b wortgleich):
 
 * VwGH 2017-11-22, Ro 2014/06/0080 (ECLI:AT:VWGH:2017:RO2014060080.J02): Benützung auf Grund von Servituten zählt nicht zur Übung.
   Die Eingabe `uebung` meint daher nur die allgemeine Benützung.
@@ -100,10 +114,12 @@ example : zustimmungsbedarf true false false = .verkehr ∧ zustimmungsbedarf fa
 
 /-! ## § 7 Abs 4 bis 7: Beiträge von Unternehmen -/
 
-/-- **§ 7 Abs 5**: Wann eine Unternehmung oder ein Bauherr auf Verlangen beitragen muss: die außergewöhnliche Abnützung liegt vor, wird von
-    ihnen verursacht, es gibt keine besondere Vereinbarung, und die Straßenverwaltung verlangt den Beitrag. -/
-def erhaltungsbeitragGeschuldet (aussergewoehnlicheAbnuetzung dadurchVerursacht : Wertung) (vereinbarung verlangt : Bool) : Wertung :=
-  Wertung.und (Wertung.ofBool (!vereinbarung && verlangt)) (Wertung.und aussergewoehnlicheAbnuetzung dadurchVerursacht)
+/-- **§ 7 Abs 5**: Besteht nach diesem Absatz die Pflicht zum Beitrag? Außergewöhnliche Abnützung, von der Unternehmung oder dem Bauherrn
+    verursacht, und Verlangen der Straßenverwaltung. Gibt es eine besondere Vereinbarung, richtet sich alles nach ihr (`none`). Entstanden ist
+    die Pflicht erst nach Abs 7. -/
+def erhaltungsbeitragGeschuldet (aussergewoehnlicheAbnuetzung dadurchVerursacht : Wertung) (vereinbarung verlangt : Bool) : Option Wertung :=
+  if vereinbarung then none
+  else some (Wertung.und (Wertung.ofBool verlangt) (Wertung.und aussergewoehnlicheAbnuetzung dadurchVerursacht))
 
 /-- **§ 7 Abs 7**: Ist die Verpflichtung zur Beitragsleistung schon entstanden? Ohne Streit mit der Vorschreibung, im Streit erst mit der
     Rechtskraft der Entscheidung. -/
@@ -117,8 +133,8 @@ theorem beitrag_entsteht_erst_mit_vorschreibung (r : Bool) : beitragEntstanden f
 /-- **§ 7 Abs 4**: Die Mehrkosten sind spätestens bei Beginn der Benützung zu vergüten (`gezahlt` und `beginn` als laufende Tage). -/
 def mehrkostenRechtzeitig (gezahlt beginn : Nat) : Bool := decide (gezahlt ≤ beginn)
 
-example : erhaltungsbeitragGeschuldet ja ja false true = ja ∧ erhaltungsbeitragGeschuldet ja ja true true = nein
-    ∧ erhaltungsbeitragGeschuldet ja ja false false = nein ∧ erhaltungsbeitragGeschuldet ja offen false true = offen
+example : erhaltungsbeitragGeschuldet ja ja false true = some ja ∧ erhaltungsbeitragGeschuldet ja ja true true = none
+    ∧ erhaltungsbeitragGeschuldet ja ja false false = some nein ∧ erhaltungsbeitragGeschuldet ja offen false true = some offen
     ∧ beitragEntstanden true false false = true ∧ beitragEntstanden true true true = true
     ∧ mehrkostenRechtzeitig 4 4 = true ∧ mehrkostenRechtzeitig 5 4 = false := by decide
 
@@ -130,11 +146,15 @@ example : erhaltungsbeitragGeschuldet ja ja false true = ja ∧ erhaltungsbeitra
 def grabenEntschaedigung (enteignungsrechtFlaeche : Bool) (wesentlichBeeintraechtigt : Wertung) : Option Wertung :=
   if enteignungsrechtFlaeche then none else some wesentlichBeeintraechtigt
 
-/-- **§ 28 Abs 2 Satz 2**: Ein Beitrag von `betrag` Cent ist nicht höher als die Kosten für Zufuhr und Einbau des Materials. -/
-def beitragZulaessig (betragCent materialKostenCent : Nat) : Bool := decide (betragCent ≤ materialKostenCent)
+/-- **§ 28 Abs 2 Satz 2**: Darf ein Beitrag von `betragCent` (alle Beiträge zusammen) verlangt werden? Nur für Gemeindestraßen II. Klasse
+    (sonst `none`), nur nach einem Beschluss der Gemeindevertretung und nur bis zu den Kosten für die Zufuhr des Materials und die Erhaltung
+    mit ihm. Wer Anrainer oder Interessent ist, setzt die Funktion voraus. -/
+def beitragImRahmen (zweiteKlasse beschluss : Bool) (betragCent zufuhrUndErhaltungCent : Nat) : Option Bool :=
+  if !zweiteKlasse then none else some (beschluss && decide (betragCent ≤ zufuhrUndErhaltungCent))
 
-example : grabenEntschaedigung false ja = some ja ∧ grabenEntschaedigung true ja = none ∧ beitragZulaessig 100 100 = true
-    ∧ beitragZulaessig 101 100 = false := by decide
+example : grabenEntschaedigung false ja = some ja ∧ grabenEntschaedigung true ja = none ∧ beitragImRahmen true true 100 100 = some true
+    ∧ beitragImRahmen true true 101 100 = some false ∧ beitragImRahmen true false 100 100 = some false
+    ∧ beitragImRahmen false true 100 100 = none := by decide
 
 /-! ## § 40 Abs 1: Privatstraßen, die dem öffentlichen Verkehr dienen -/
 
@@ -162,9 +182,9 @@ def zwanzigJahre : Option (Datum × Datum) → Bool
 
 /-- **§ 40 Abs 1 Satz 2**: Darf der öffentliche Verkehr nicht ausgeschlossen werden? Bei dauernder Widmung, oder bei zwanzigjähriger Übung,
     soweit sie nicht wieder verloren ging (Analogie zu § 1488 ABGB nach der Rechtsprechung, nicht Wortlaut); nie bei Bringungsanlagen.
-    `none` vor dem 1. 8. 2025 und für ein damals anhängiges Verfahren. -/
+    `none` vor dem 1. 8. 2025, für ein damals anhängiges Verfahren und wenn die Übung erst nach dem Stichtag endet. -/
 def ausschlussUnzulaessig (stichtag : Datum) (damalsAnhaengig : Bool) (s : Privatstrasse) : Option Wertung :=
-  if stichtag.lt geltung40 || damalsAnhaengig then none
+  if stichtag.lt geltung40 || damalsAnhaengig || (s.uebung.any fun u => stichtag.lt u.2) then none
   else some (Wertung.und (Wertung.ofBool (!s.bringungsanlage))
     (Wertung.oder (Wertung.ofBool s.dauerndGewidmet)
       (Wertung.und (Wertung.ofBool (zwanzigJahre s.uebung)) (Wertung.nicht s.verlorenDurchHinderung))))
@@ -179,9 +199,9 @@ def dientOeffentlichemVerkehr (stichtag : Datum) (damalsAnhaengig : Bool) (s : P
 /-- **Zwanzigjährige Übung sperrt die Ausschließung**, wenn sie nicht wieder verloren ging (keine Bringungsanlage, ab der modellierten
     Fassung). -/
 theorem privatstrasse_nach_20_jahren (d seit bis : Datum) (s : Privatstrasse) (hg : d.lt geltung40 = false)
-    (hb : s.bringungsanlage = false) (hu : s.uebung = some (seit, bis)) (h : Datum.lt bis (seit.plusJahre 20) = false)
+    (hb : s.bringungsanlage = false) (hu : s.uebung = some (seit, bis)) (h : Datum.lt bis (seit.plusJahre 20) = false) (hs : d.lt bis = false)
     (hv : s.verlorenDurchHinderung = nein) : ausschlussUnzulaessig d false s = some ja := by
-  cases hd : s.dauerndGewidmet <;> simp [ausschlussUnzulaessig, hg, hb, hu, zwanzigJahre, h, hv, hd, Wertung.ofBool, Wertung.und, Wertung.oder, Wertung.nicht]
+  cases hd : s.dauerndGewidmet <;> simp [ausschlussUnzulaessig, hg, hb, hu, hs, zwanzigJahre, h, hv, hd, Wertung.ofBool, Wertung.und, Wertung.oder, Wertung.nicht]
 
 /-- Eine gesperrte Zufahrt ohne Widmung, 19 Jahre benützt (Beispiel). -/
 def beispiel : Privatstrasse :=
@@ -193,12 +213,21 @@ example : ausschlussUnzulaessig ⟨2026, 8, 1⟩ false beispiel = some nein
     ∧ ausschlussUnzulaessig ⟨2026, 8, 2⟩ false { beispiel with uebung := some (⟨2006, 8, 2⟩, ⟨2026, 8, 2⟩), verlorenDurchHinderung := offen } = some offen
     ∧ ausschlussUnzulaessig ⟨2026, 8, 1⟩ false { beispiel with dauerndGewidmet := true, verlorenDurchHinderung := ja } = some ja
     ∧ ausschlussUnzulaessig ⟨2026, 8, 1⟩ false { beispiel with dauerndGewidmet := true, bringungsanlage := true } = some nein
+    ∧ ausschlussUnzulaessig ⟨2025, 8, 1⟩ false { beispiel with uebung := some (⟨2006, 8, 2⟩, ⟨2030, 1, 1⟩) } = none
     ∧ ausschlussUnzulaessig ⟨2025, 7, 31⟩ false beispiel = none ∧ ausschlussUnzulaessig ⟨2026, 8, 1⟩ true beispiel = none
     ∧ dientOeffentlichemVerkehr ⟨2026, 8, 1⟩ false beispiel = some nein
     ∧ dientOeffentlichemVerkehr ⟨2026, 8, 1⟩ false { beispiel with gesperrt := false } = some ja
     ∧ dientOeffentlichemVerkehr ⟨2026, 8, 1⟩ false { beispiel with dauerndGewidmet := true } = some offen
     ∧ dientOeffentlichemVerkehr ⟨2025, 7, 31⟩ false beispiel = none := by decide +kernel
 example : ausschlussUnzulaessig ⟨2026, 9, 1⟩ false { beispiel with uebung := some (⟨2000, 1, 1⟩, ⟨2026, 9, 1⟩) } = some ja :=
-  privatstrasse_nach_20_jahren _ ⟨2000, 1, 1⟩ ⟨2026, 9, 1⟩ _ (by decide) rfl rfl (by decide +kernel) rfl
+  privatstrasse_nach_20_jahren _ ⟨2000, 1, 1⟩ ⟨2026, 9, 1⟩ _ (by decide) rfl rfl (by decide +kernel) (by decide +kernel) rfl
+
+/-- **Der Unterschied zum Wortlaut**: Nach zwanzig Jahren Übung bliebe die Ausschließung nach dem Wortlaut gesperrt; mit dem Verlust nach der
+    Rechtsprechung ist sie es nicht. -/
+theorem spannung_verlust :
+    ausschlussUnzulaessig ⟨2026, 9, 1⟩ false { beispiel with uebung := some (⟨2000, 1, 1⟩, ⟨2026, 9, 1⟩) } = some ja ∧
+      ausschlussUnzulaessig ⟨2026, 9, 1⟩ false
+        { beispiel with uebung := some (⟨2000, 1, 1⟩, ⟨2026, 9, 1⟩), verlorenDurchHinderung := ja } = some nein := by
+  decide +kernel
 
 end AustrianLawLean.SbgStrG.Benuetzung

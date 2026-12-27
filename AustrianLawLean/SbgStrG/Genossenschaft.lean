@@ -19,7 +19,8 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Geltungsbeginn
 
-Die modellierten Bestimmungen gelten in diesen Fassungen seit 1. 10. 2001 (§ 33 seit 18. 10. 2002); die Funktionen nehmen keinen Stichtag.
+Die modellierten Bestimmungen gelten in diesen Fassungen seit 1. 10. 2001 (§ 33 seit 18. 10. 2002); die Funktionen mit Stichtag beginnen
+einheitlich am 18. 10. 2002.
 § 47 Abs 5 bis 7 lassen für Weggenossenschaften und Konkurrenzstraßen, die am 1. 10. 2001 bestanden, Übergangsrecht gelten; § 47 Abs 6 wendet
 das alte Recht auf damals beschlossene Satzungen an. Für solche Altfälle sagt das Modell nichts.
 
@@ -30,6 +31,7 @@ modellierten Fassung wieder und sind nicht für frühere Fälle gedacht.
 
 * **§ 32 Abs 5 Satz 1:** Gelesen werden zwei Erfordernisse: mehr als die Hälfte der Interessenten (Köpfe) und die Zustimmenden halten mehr als
   50 % der Beitragsanteile. Miteigentümer eines Grundstücks zählen als ein Interessent (§ 33 Abs 3 Satz 1).
+* **§ 33 Abs 3:** Was gilt, wenn ein Miteigentümer gar nicht abstimmt, sagt das Gesetz nicht; `stimmen` enthält nur abgegebene Stimmen.
 * **§ 32 Abs 3 und 5:** Wer als Interessent in Betracht kommt, ist eine Vorfrage; das Modell nimmt die Zahlen.
 
 ## Nicht modelliert
@@ -41,10 +43,12 @@ modellierten Fassung wieder und sind nicht für frühere Fälle gedacht.
 * § 34 Abs 4: Einbringung im Verwaltungsweg
 * § 35 Abs 1: der Nachfolger tritt ein und hat dies unverzüglich mitzuteilen; ohne Eingaben, nicht gerechnet
 * § 35 Abs 2: Gesamtschuld von Vorgänger und Nachfolger für Rückstände; keine eigene Rechnung
-* §§ 36 bis 39 (Organe, Aufsicht, Auflösung).
+* §§ 36 und 37 (nachträgliche Einbeziehung und Ausscheiden): darunter rechenbar der nachträgliche Beitrag nach dem Zeitwert (§ 36 Abs 4) und die
+  Erstattung beim Ausscheiden innerhalb von zehn Jahren mit zehn Prozent Abschreibung je begonnenem Jahr (§ 37 Abs 4), offen für ein weiteres Paket
+* §§ 38 und 39 (nicht gerechnet).
 -/
 
--- Modultabelle: §§ 32 bis 35 Sbg. Landesstraßengesetz 1972 (Straßengenossenschaft: Bildung, Miteigentümer, Beitragsschlüssel) | `zwangsbildung_braucht_anteile`, `miteigentuemer_uneinig_ist_nein`
+-- Modultabelle: §§ 32 bis 34 Sbg. Landesstraßengesetz 1972 (Straßengenossenschaft: Bildung, Miteigentümer, Beitragsschlüssel) | `zwangsbildung_braucht_anteile`, `miteigentuemer_uneinig_ist_nein`
 
 namespace AustrianLawLean.SbgStrG.Genossenschaft
 
@@ -54,7 +58,7 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-! ## § 32: Bildung -/
 
-/-- Ein Antrag auf Bildung: Interessenten nach Köpfen und Beitragsanteile in Promille. -/
+/-- Ein Antrag auf Bildung: Interessenten nach Köpfen und Beitragsanteile als Bruch. -/
 structure Antrag where
   /-- Die Straße hat eine Verkehrsbedeutung nach § 31 Abs 1. -/
   verkehrsbedeutung : Wertung
@@ -62,33 +66,37 @@ structure Antrag where
   interessenten : Nat
   /-- Zahl der zustimmenden Interessenten. -/
   zustimmend : Nat
-  /-- Beitragsanteile der Zustimmenden in Promille. -/
-  anteilPromille : Nat
+  /-- Beitragsanteile der Zustimmenden (Zähler). -/
+  anteil : Nat
+  /-- Summe aller Beitragsanteile (Nenner). -/
+  gesamt : Nat
 
 /-- **§ 32 Abs 5 Satz 1**: Hat die Straßenrechtsbehörde auf Antrag eine Genossenschaft zu bilden? `none`, wenn die Zahlen nicht möglich sind.
     `ja`: Sie muss; `nein`: eine Pflicht besteht nicht. -/
 def bildungPflicht (a : Antrag) : Option Wertung :=
-  if a.interessenten < a.zustimmend || 1000 < a.anteilPromille then none
+  if a.interessenten < a.zustimmend || a.gesamt == 0 || a.gesamt < a.anteil
+      || (a.zustimmend == a.interessenten && a.anteil < a.gesamt) then none
   else some (Wertung.und a.verkehrsbedeutung
-    (Wertung.ofBool (decide (a.interessenten < 2 * a.zustimmend) && decide (500 < a.anteilPromille))))
+    (Wertung.ofBool (decide (a.interessenten < 2 * a.zustimmend) && decide (a.gesamt < 2 * a.anteil))))
 
 /-- **Mit höchstens der Hälfte der Anteile ist die Behörde nie verpflichtet**, so viele Köpfe auch zustimmen. -/
-theorem zwangsbildung_braucht_anteile (a : Antrag) (h : a.anteilPromille ≤ 500) : bildungPflicht a ≠ some ja := by
+theorem zwangsbildung_braucht_anteile (a : Antrag) (h : 2 * a.anteil ≤ a.gesamt) : bildungPflicht a ≠ some ja := by
   unfold bildungPflicht
   split
   · simp
-  · have h500 : decide (500 < a.anteilPromille) = false := by simp; omega
-    simp only [h500, Bool.and_false]
+  · have hh : decide (a.gesamt < 2 * a.anteil) = false := by simp; omega
+    simp only [hh, Bool.and_false]
     cases a.verkehrsbedeutung <;> simp [Wertung.und, Wertung.ofBool]
 
 /-- Drei von fünf Interessenten mit 60 % (Beispiel). -/
-def beispiel : Antrag := ⟨ja, 5, 3, 600⟩
+def beispiel : Antrag := ⟨ja, 5, 3, 600, 1000⟩
 
-example : bildungPflicht beispiel = some ja ∧ bildungPflicht { beispiel with anteilPromille := 500 } = some nein
-    ∧ bildungPflicht { beispiel with anteilPromille := 501 } = some ja ∧ bildungPflicht { beispiel with zustimmend := 2 } = some nein
-    ∧ bildungPflicht ⟨ja, 4, 2, 900⟩ = some nein ∧ bildungPflicht { beispiel with verkehrsbedeutung := offen } = some offen
-    ∧ bildungPflicht { beispiel with zustimmend := 6 } = none ∧ bildungPflicht { beispiel with anteilPromille := 1001 } = none := by decide
-example : bildungPflicht ⟨ja, 5, 5, 500⟩ ≠ some ja := zwangsbildung_braucht_anteile _ (by decide)
+example : bildungPflicht beispiel = some ja ∧ bildungPflicht { beispiel with anteil := 500 } = some nein
+    ∧ bildungPflicht { beispiel with anteil := 5004, gesamt := 10000 } = some ja ∧ bildungPflicht { beispiel with zustimmend := 2 } = some nein
+    ∧ bildungPflicht ⟨ja, 4, 2, 900, 1000⟩ = some nein ∧ bildungPflicht { beispiel with verkehrsbedeutung := offen } = some offen
+    ∧ bildungPflicht { beispiel with zustimmend := 6 } = none ∧ bildungPflicht { beispiel with anteil := 1001 } = none
+    ∧ bildungPflicht { beispiel with zustimmend := 5 } = none ∧ bildungPflicht { beispiel with gesamt := 0 } = none := by decide
+example : bildungPflicht ⟨ja, 5, 3, 500, 1000⟩ ≠ some ja := zwangsbildung_braucht_anteile _ (by decide)
 
 /-- **§ 32 Abs 4**: Darf die Behörde von Amts wegen bilden? Verkehrsbedeutung **und** Vorteil für alle einzubeziehenden Interessenten. -/
 def vonAmtsWegenZulaessig (verkehrsbedeutung vorteilFuerAlle : Wertung) : Wertung := Wertung.und verkehrsbedeutung vorteilFuerAlle

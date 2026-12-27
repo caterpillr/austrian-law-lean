@@ -18,8 +18,7 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Geltungsbeginn
 
-§§ 18 bis 20 gelten in dieser Fassung seit 5. 7. 2008 (LGBl. Nr. 60/2008), § 23 seit 1. 1. 2014. Die Funktionen nehmen keinen Stichtag und
-geben diese Fassung wieder. Die Vorfassung des § 23 (`LST40000929`, gelesen zum 1. 6. 2013) gab in Abs 3 dieselbe Zuständigkeit und dazu
+§§ 18 bis 20 gelten in dieser Fassung seit 5. 7. 2008 (LGBl. Nr. 60/2008), § 23 seit 1. 1. 2014. Die Vorfassung des § 23 (`LST40000929`, gelesen zum 1. 6. 2013) gab in Abs 3 dieselbe Zuständigkeit und dazu
 eine Berufung an die Landesregierung; über andere frühere Fassungen sagt das Modell nichts.
 
 Die Funktionen mit dem Namen `…Am` nehmen den Stichtag; die gleichnamigen ohne `Am` geben nur den Inhalt der
@@ -39,6 +38,9 @@ Abfrage vom 27. 12. 2026 (nur Rechtssätze). VwGH zu ‚LStVwG Stmk 1964‘ §§
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20000068/p18/abs2: Abschlagszahlungen und Sicherstellung auf Verlangen, ohne Maß
+* @nicht-modelliert 20000068/p19/abs3: Ersatz schuldhaft verursachter Schäden nach allgemeinem Schadenersatzrecht
+* @nicht-modelliert 20000068/p23/abs2: Fortbestand alter Verpflichtungen bei Umreihung, außer bei abweichender Anordnung oder Vereinbarung
 * @nicht-modelliert 20000068/p20/abs1: gütliche Vereinbarung, sonst Entscheidung der Gemeinde; Verfahrensgang ohne Frist
 * @nicht-modelliert 20000068/p20/abs5: Verordnungsermächtigung für Bemessung und Höhe
 * @nicht-modelliert 20000068/p20/abs4: Bemessung nach Menge oder Gewicht (‚kann‘), ohne Satz
@@ -69,8 +71,8 @@ inductive Strasse where
 inductive Benuetzer where
   /-- Eine gewöhnliche Unternehmung. -/
   | unternehmung
-  /-- Eine Eisenbahnunternehmung; `bahnbau`: die besonders starke Benützung durch Verfrachtungen für einen Bahnbau. -/
-  | eisenbahn (bahnbau : Bool)
+  /-- Eine Eisenbahnunternehmung; `bahnbau`: die besonders starke Benützung durch Verfrachtungen für einen Bahnbau (Wertung). -/
+  | eisenbahn (bahnbau : Wertung)
   /-- Eine Unternehmung mit linienmäßigem Autobusverkehr. -/
   | linienbus
   /-- Fahrzeuge der Militärverwaltung. -/
@@ -101,26 +103,26 @@ inductive Heranziehung where
   deriving DecidableEq, Repr
 
 /-- Ist die Gruppe des Benützers ausgenommen (§ 19 Abs 2 Sätze 2 bis 4)? -/
-def ausgenommen : Benuetzer → Bool
-  | .unternehmung => false
-  | .eisenbahn bahnbau => !bahnbau
-  | .linienbus | .militaer => true
+def ausgenommen : Benuetzer → Wertung
+  | .unternehmung => nein
+  | .eisenbahn bahnbau => Wertung.nicht bahnbau
+  | .linienbus | .militaer => ja
 
 /-- **§ 19 Abs 1 und 2**: Kann die Unternehmung zu einem Erhaltungsbeitrag herangezogen werden?
     @key 20000068/p19/abs1
     @key 20000068/p19/abs2 -/
 def heranziehung (l : Lage) : Heranziehung :=
   if l.strasse = .andere then .nicht
-  else if ausgenommen l.wer then .nicht
   else
-    match Wertung.und (Wertung.oder l.groessereAbnuetzung l.starkeDrittbenuetzung) (Wertung.nicht l.konkurrenzDeckt) with
+    match Wertung.und (Wertung.nicht (ausgenommen l.wer))
+        (Wertung.und (Wertung.oder l.groessereAbnuetzung l.starkeDrittbenuetzung) (Wertung.nicht l.konkurrenzDeckt)) with
     | .ja => .heranziehbar
     | .nein => .nicht
     | .offen => .offen
 
 /-- **Militärfahrzeuge und Linienbusunternehmungen werden nie herangezogen**, wie stark sie die Straße auch benützen. -/
 theorem militaer_und_linienbus_frei (l : Lage) (h : l.wer = .militaer ∨ l.wer = .linienbus) : heranziehung l = .nicht := by
-  rcases h with h | h <;> simp [heranziehung, ausgenommen, h]
+  rcases h with h | h <;> simp [heranziehung, ausgenommen, h, Wertung.nicht, Wertung.und]
 
 /-- Eine gewöhnliche Unternehmung auf der Gemeindestraße (Beispiel). -/
 def beispiel : Lage :=
@@ -134,25 +136,28 @@ example : heranziehung beispiel = .heranziehbar
     ∧ heranziehung { beispiel with groessereAbnuetzung := offen } = .offen
     ∧ heranziehung { beispiel with konkurrenzDeckt := ja } = .nicht
     ∧ heranziehung { beispiel with konkurrenzDeckt := offen } = .offen
-    ∧ heranziehung { beispiel with wer := .eisenbahn false } = .nicht
-    ∧ heranziehung { beispiel with wer := .eisenbahn true } = .heranziehbar := by decide
+    ∧ heranziehung { beispiel with wer := .eisenbahn nein } = .nicht
+    ∧ heranziehung { beispiel with wer := .eisenbahn offen } = .offen
+    ∧ heranziehung { beispiel with wer := .eisenbahn ja } = .heranziehbar := by decide
 example : heranziehung { beispiel with wer := .militaer } = .nicht := militaer_und_linienbus_frei _ (.inl rfl)
 
 /-! ## § 18: Mehrkosten beim Neubau -/
 
 /-- **§ 18 Abs 1**: die Mehrkosten in Cent, die eine Unternehmung zu vergüten hat, wenn die Straße im Einvernehmen mit ihr und zu ihrem Vorteil
-    kostspieliger ausgeführt wird, als der allgemeine Verkehr verlangt. `none`, wenn das offen ist.
+    kostspieliger ausgeführt wird, als der allgemeine Verkehr verlangt. `none`, wenn das offen ist oder die Zahlen nicht möglich sind
+    (kostspieliger, aber nicht teurer).
     @key 20000068/p18/abs1/satz1 -/
 def mehrkostenNeubauCent (einvernehmen : Bool) (zuVorteil kostspieliger : Wertung) (kostenCent notwendigCent : Nat) : Option Nat :=
   match Wertung.und (Wertung.ofBool einvernehmen) (Wertung.und zuVorteil kostspieliger) with
-  | .ja => some (kostenCent - notwendigCent)
+  | .ja => if kostenCent ≤ notwendigCent then none else some (kostenCent - notwendigCent)
   | .nein => some 0
   | .offen => none
 
-/-- **§ 18 Abs 1 Satz 2**: Trägt die Unternehmung die Mehrkosten der Erhaltung noch? Nur insolange und insoweit die Straße ihr zum Vorteil
-    dient.
+/-- **§ 18 Abs 1 Satz 2**: Belasten die Mehrkosten der Erhaltung die Unternehmung noch? Nur für eine nach Satz 1 kostspieliger ausgeführte Straße
+    (Einvernehmen, Vorteil) und insolange die Straße ihr zum Vorteil dient. Den Umfang (‚insoweit‘) rechnet das Modell nicht.
     @key 20000068/p18/abs1/satz2 -/
-def erhaltungsMehrkostenNochGeschuldet (dientNochZumVorteil : Wertung) : Wertung := dientNochZumVorteil
+def erhaltungsMehrkostenNochGeschuldet (einvernehmen : Bool) (zuVorteil kostspieliger dientNochZumVorteil : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool einvernehmen) (Wertung.und zuVorteil (Wertung.und kostspieliger dientNochZumVorteil))
 
 /-- **§ 18 Abs 1 Satz 1**: Ist die Vergütung am Tag `gezahlt` rechtzeitig? Spätestens bei der Freigabe der Straße; `gezahlt` und `freigabe`
     sind Tage als laufende Nummern.
@@ -162,7 +167,9 @@ def verguetungRechtzeitig (gezahlt freigabe : Nat) : Bool := decide (gezahlt ≤
 example : mehrkostenNeubauCent true ja ja 900000 700000 = some 200000 ∧ mehrkostenNeubauCent false ja ja 900000 700000 = some 0
     ∧ mehrkostenNeubauCent true offen ja 900000 700000 = none ∧ mehrkostenNeubauCent true offen nein 900000 700000 = some 0
     ∧ verguetungRechtzeitig 10 10 = true ∧ verguetungRechtzeitig 11 10 = false
-    ∧ erhaltungsMehrkostenNochGeschuldet nein = nein := by decide
+    ∧ mehrkostenNeubauCent true ja ja 700000 700000 = none
+    ∧ erhaltungsMehrkostenNochGeschuldet true ja ja ja = ja ∧ erhaltungsMehrkostenNochGeschuldet true ja ja nein = nein
+    ∧ erhaltungsMehrkostenNochGeschuldet false ja ja ja = nein ∧ erhaltungsMehrkostenNochGeschuldet true ja offen ja = offen := by decide
 
 /-! ## § 20 Abs 3 und § 23 Abs 3 -/
 
@@ -186,16 +193,18 @@ inductive Behoerde where
   deriving DecidableEq, Repr
 
 /-- **§ 23 Abs 3**: Wer über Verpflichtungen nach Abs 1 und 2 und die Mehrkosten nach § 18 entscheidet. `privatrechtstitelVorGericht`: die
-    Verpflichtung beruht auf einem privaten Rechtstitel und ist vor den ordentlichen Gerichten auszutragen; dann `none`.
+    Verpflichtung beruht auf einem privaten Rechtstitel und ist vor den ordentlichen Gerichten auszutragen; dann `none`. Der Vorbehalt gilt nur für
+    Abs 1 und 2, nicht für die Mehrkosten nach § 18 (`mehrkostenNach18`).
     @key 20000068/p23/abs3 -/
-def entscheidetUeberVerpflichtung (stichtag : Datum) (landesEisenbahnZufahrtOderKonkurrenz privatrechtstitelVorGericht : Bool) : Option Behoerde :=
-  if stichtag.lt ⟨2014, 1, 1⟩ || privatrechtstitelVorGericht then none
+def entscheidetUeberVerpflichtung (stichtag : Datum) (mehrkostenNach18 landesEisenbahnZufahrtOderKonkurrenz privatrechtstitelVorGericht : Bool) : Option Behoerde :=
+  if stichtag.lt ⟨2014, 1, 1⟩ || (!mehrkostenNach18 && privatrechtstitelVorGericht) then none
   else some (if landesEisenbahnZufahrtOderKonkurrenz then .landesregierung else .bezirksverwaltungsbehoerde)
 
 example : verkehrsverbotZulaessig ja true = ja ∧ verkehrsverbotZulaessig ja false = nein ∧ verkehrsverbotZulaessig offen true = offen
-    ∧ entscheidetUeberVerpflichtung ⟨2026, 1, 1⟩ true false = some .landesregierung
-    ∧ entscheidetUeberVerpflichtung ⟨2026, 1, 1⟩ false false = some .bezirksverwaltungsbehoerde
-    ∧ entscheidetUeberVerpflichtung ⟨2026, 1, 1⟩ true true = none := by decide
+    ∧ entscheidetUeberVerpflichtung ⟨2026, 1, 1⟩ false true false = some .landesregierung
+    ∧ entscheidetUeberVerpflichtung ⟨2026, 1, 1⟩ false false false = some .bezirksverwaltungsbehoerde
+    ∧ entscheidetUeberVerpflichtung ⟨2026, 1, 1⟩ false true true = none
+    ∧ entscheidetUeberVerpflichtung ⟨2026, 1, 1⟩ true true true = some .landesregierung := by decide
 example : verkehrsverbotZulaessig ja false = nein := verkehrsverbot_nur_nach_androhung ja
 
 /-! ## Mit Stichtag -/
