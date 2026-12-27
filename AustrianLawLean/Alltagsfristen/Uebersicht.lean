@@ -1,4 +1,5 @@
 import AustrianLawLean.VwGVG.Beschwerde
+import AustrianLawLean.BMSVG.KassenZuweisung27a
 import AustrianLawLean.VwGVG.Vorverfahren
 import AustrianLawLean.SPG.Beschwerde
 import AustrianLawLean.VStG.Strafverfahren
@@ -193,6 +194,7 @@ inductive Zeile
   | papamonat
   | abfertigungErklaerung
   | bvKasseBeitritt
+  | bvKasseAufforderung
   | abfertigungTod
   | pflichtteil
   | scheidungVerschulden
@@ -296,6 +298,7 @@ def dauer : Zeile → Dauer
   | .papamonat => .monate 3
   | .abfertigungErklaerung => .monate 6
   | .bvKasseBeitritt => .monate 6
+  | .bvKasseAufforderung => .monate 3
   | .abfertigungTod => .monate 3
   | .aufteilung => .jahre 1
   | .betretungsverbot => .wochen 2
@@ -371,6 +374,7 @@ inductive Beginn
   | anordnungStufen
   | erteilung
   | aufforderungPraemie
+  | zusendungSchreibenKasse
   | mahnung
   | ablehnung
   | faelligkeit
@@ -449,6 +453,7 @@ def beginn : Zeile → Beginn
   | .betretungsverbot => .anordnung
   | .abfertigungErklaerung => .endeArbeitsverhaeltnis
   | .bvKasseBeitritt => .beginnErstesArbeitsverhaeltnis
+  | .bvKasseAufforderung => .zusendungSchreibenKasse
   | .abfertigungTod => .todAnwartschaft
   | .beihilfeRueckwirkend => .antragsmonat
   | .beihilfeMelden => .bekanntwerden
@@ -484,7 +489,7 @@ def frei : Zeile → Frei
   | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt => .offen
   | .geldstrafeZahlen | .steuerNachzahlung | .finanzAufhebung => .auchHeiligabend
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
-  | .abfertigungErklaerung | .bvKasseBeitritt | .abfertigungTod => .ohneHeiligabend
+  | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod => .ohneHeiligabend
   | .betretungsverbot | .beihilfeRueckwirkend => .keine
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
@@ -742,6 +747,7 @@ theorem dauer_passt_vertrag :
 theorem wirkt_abfertigung :
     BMSVG.Abfertigung.weiterveranlagtWeilFristVersaeumt argKalender ⟨2027, 1, 11⟩ ((dauer .abfertigungErklaerung).ab ⟨2027, 1, 11⟩) none = .nein ∧
     BMSVG.KassenAuswahl9.beitrittsfristEnde ⟨2027, 1, 11⟩ = (dauer .bvKasseBeitritt).ab ⟨2027, 1, 11⟩ ∧
+    BMSVG.KassenZuweisung27a.aufforderungsFristEnde ⟨2027, 1, 11⟩ none = (dauer .bvKasseAufforderung).ab ⟨2027, 1, 11⟩ ∧
     BMSVG.AuszahlungFaellig15.anspruchRechtzeitig argKalender ⟨2027, 1, 12⟩ ((dauer .abfertigungTod).ab ⟨2027, 1, 12⟩) true = .ja ∧
     BMSVG.AuszahlungFaellig15.anspruchRechtzeitig argKalender ⟨2027, 1, 12⟩
       (Datum.ofTag (((dauer .abfertigungTod).ab ⟨2027, 1, 12⟩).toTag + 1)) true = .nein := by
