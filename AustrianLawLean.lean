@@ -851,7 +851,10 @@ import AustrianLawLean.BBG.Rehabilitation
 import AustrianLawLean.BBG.Unterstuetzungsfonds
 import AustrianLawLean.BBG.Verfahren
 import AustrianLawLean.BBG.Zusatzeintragungen
+import AustrianLawLean.BBPG.Hinterbliebene
 import AustrianLawLean.BBPG.Ruhegenuss
+import AustrianLawLean.BBPG.Waisen
+import AustrianLawLean.BBPG.Witwen
 import AustrianLawLean.BDG.Aufloesung
 import AustrianLawLean.BDG.Dienstpflichten
 import AustrianLawLean.BDG.Dienstzeit
@@ -1989,6 +1992,7 @@ import AustrianLawLean.Fragen.BlutEinrichtungen
 import AustrianLawLean.Fragen.BPGGAnspruchsuebergang
 import AustrianLawLean.Fragen.BPraesStimmabgabe
 import AustrianLawLean.Fragen.BPraesWahlTag
+import AustrianLawLean.Fragen.BundesbahnHinterbliebene
 import AustrianLawLean.Fragen.BundesbahnPensionen
 import AustrianLawLean.Fragen.Bundesgebuehren
 import AustrianLawLean.Fragen.Bundespraesidentenwahl
