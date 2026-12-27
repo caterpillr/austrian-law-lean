@@ -49,6 +49,32 @@ Abgefragt am 26. 12. 2026 (VwGH, Rechtssätze): „JagdG Tir 2004 §40“ (1 Tre
 * Verschulden, Verjährung und Verfall (§ 70 Abs 3).
 
 Keine Rechtsauskunft. Siehe README.
+
+## Nicht modellierte Stellen
+
+* @nicht-modelliert 10000088/p2/abs1: Jagdbare Tiere nach der Anlage; der Katalog ist nicht abgebildet.
+* @nicht-modelliert 10000088/p2/abs2: Begriff Haustiere; in diesem Paket nicht verwendet.
+* @nicht-modelliert 10000088/p2/abs3: Begriff Nutztiere; in diesem Paket nicht verwendet.
+* @nicht-modelliert 10000088/p2/abs4: Begriff Gehege; in diesem Paket nicht verwendet.
+* @nicht-modelliert 10000088/p2/abs5: Begriff Jagdschutz; in diesem Paket nicht verwendet.
+* @nicht-modelliert 10000088/p2/abs6: Begriff Ankirrung; ob eine Ankirrung vorliegt, ist Eingabe.
+* @nicht-modelliert 10000088/p2/abs7: Begriff Wildschaden; nicht Gegenstand dieses Pakets.
+* @nicht-modelliert 10000088/p2/abs8: Begriff Jagdschaden; nicht Gegenstand dieses Pakets.
+* @nicht-modelliert 10000088/p2/abs9: Jagdjahr vom 1. April bis 31. März; in diesem Modul nicht gebraucht.
+* @nicht-modelliert 10000088/p2/abs11: Begriff Erhaltungszustand einer Art; nicht Gegenstand dieses Pakets.
+* @nicht-modelliert 10000088/p2/abs12: Begriff Erhaltungszustand eines Lebensraumes; nicht Gegenstand dieses Pakets.
+* @nicht-modelliert 10000088/p2/abs13: Begriff Verjüngungsdynamik; nicht Gegenstand dieses Pakets.
+* @nicht-modelliert 10000088/p2/abs14: Begriff Wildbestandserhebung; nicht Gegenstand dieses Pakets.
+* @nicht-modelliert 10000088/p2/abs15: Begriff Fallwild; ob Fallwild vorliegt, ist Eingabe.
+* @nicht-modelliert 10000088/p2/abs16: Begriff anerkannte Umweltorganisation; nicht Gegenstand dieses Pakets.
+* @nicht-modelliert 10000088/p2/abs17: Begriff invasive gebietsfremde Arten; nicht Gegenstand dieses Pakets.
+* @nicht-modelliert 10000088/p2/abs18: Begriff Schadtiere (Großraubwild); nicht Gegenstand dieses Pakets.
+* @nicht-modelliert 10000088/p2/abs19: Begriff Risikotiere (Großraubwild); nicht Gegenstand dieses Pakets.
+* @nicht-modelliert 10000088/p40/abs2: Ausnahmen vom Nachtverbot durch Verordnung; nur als Eingabe ‚ausnahme‘.
+* @nicht-modelliert 10000088/p40/abs2a: Bewilligung von Ausnahmen vom Nachtverbot auf Antrag; nur als Eingabe ‚ausnahme‘.
+* @nicht-modelliert 10000088/p40/abs3: Bewilligung von Ausnahmen (Nachtzeit, Narkosegewehre); die Nachtausnahme nur als Eingabe ‚ausnahme‘, Narkosegewehre nicht formalisiert.
+* @nicht-modelliert 10000088/p40/abs4: Befristung, Auflagen und Bedingungen der Bewilligungen; in diesem Paket nicht formalisiert.
+* @nicht-modelliert 10000088/p40/abs6: Ermächtigung, die Mindestenergiewerte durch Verordnung festzulegen; in diesem Paket nicht formalisiert.
 -/
 
 -- Modultabelle: § 40 Tiroler Jagdgesetz 2004: Nachtzeit, Schrot, Fütterungsanlagen, Lappjagd, Boote, Hochstände, Ankirrung samt Anzeige | `nacht_grenze_tirol`, `ankirrung_auch_andere`
@@ -104,8 +130,8 @@ def tageszeit (sa su uhrzeit : Nat) : Tageszeit :=
 
 /-- § 40 Abs 1 lit e mit Abs 2, 2a, 3 und § 39 Abs 1: Ist das Nachstellen verboten? `ausnahme` sagt, ob eine Verordnung oder
     Bewilligung greift; kümmerndes und krankes Wild darf auch zur Nachtzeit erlegt werden. `none` vor dem 20. August 2024.
-    @key p40/abs1/litE
-    @key p39/abs1/satz1 -/
+    @key 10000088/p40/abs1/lite
+    @key 10000088/p39/abs1/satz1 -/
 def nachtjagdVerboten (d : Datum) (wild : Wild) (zeit : Tageszeit) (ausnahme : Bool) (kuemmerndOderKrank : Wertung) :
     Option Wertung :=
   if Datum.lt d giltAb then none
@@ -118,7 +144,7 @@ def nachtjagdVerboten (d : Datum) (wild : Wild) (zeit : Tageszeit) (ausnahme : B
 
 /-- § 40 Abs 1 lit c: Schrot, Posten oder gehacktes Blei auf Schalenwild oder Murmeltiere; der Fangschuss und der Hegeabschuss mit Schrot
     in weidgerechter Weise sind erlaubt (`fangOderHegeschussMitSchrot`, `weidgerecht`).
-    @key p40/abs1/litC -/
+    @key 10000088/p40/abs1/litc -/
 def schrotVerboten (d : Datum) (wild : Wild) (fangOderHegeschussMitSchrot : Bool) (weidgerecht : Wertung) : Option Wertung :=
   if Datum.lt d giltAb then none
   else some <|
@@ -135,7 +161,7 @@ def bootVerboten (d : Datum) (meterProStunde : Nat) : Option Bool :=
 
 /-- § 40 Abs 1 lit i: Schalenwild während der Fütterungszeit an der für die Art bestimmten Fütterungsanlage erlegen; kümmerndes und
     krankes Wild ist ausgenommen (§ 39 Abs 1).
-    @key p40/abs1/litI -/
+    @key 10000088/p40/abs1/liti -/
 def fuetterungVerboten (d : Datum) (wild : Wild) (anlageFuerArt fuetterungszeit : Bool) (kuemmerndOderKrank : Wertung) :
     Option Wertung :=
   if Datum.lt d giltAb then none
@@ -143,13 +169,13 @@ def fuetterungVerboten (d : Datum) (wild : Wild) (anlageFuerArt fuetterungszeit 
     if schalenwild wild && anlageFuerArt && fuetterungszeit then nicht kuemmerndOderKrank else nein
 
 /-- § 40 Abs 1 lit k: Hochstand in `abstandMeter` zur Grenze ohne schriftliches Einverständnis des Jagdnachbarn.
-    @key p40/abs1/litK -/
+    @key 10000088/p40/abs1/litk -/
 def hochstandVerboten (d : Datum) (abstandMeter : Nat) (einverstaendnisSchriftlich : Bool) : Option Bool :=
   if Datum.lt d giltAb then none else some (decide (abstandMeter ≤ 100) && !einverstaendnisSchriftlich)
 
 /-- § 40 Abs 1 lit m: Ankirrung außerhalb von Fütterungsanlagen. `kannAndereAnlocken`: Kann das ausgelegte Futter auch Schalenwild außer
     Schwarzwild anlocken (VwGH Ra 2017/03/0012)? `zulaessigNachAbs5`: eine nach Abs 5 zulässige Ankirrung von Rot- und Rehwild.
-    @key p40/abs1/litM -/
+    @key 10000088/p40/abs1/litm -/
 def ankirrungVerboten (d : Datum) (kannAndereAnlocken inFuetterungsanlage zulaessigNachAbs5 : Bool) : Option Bool :=
   if Datum.lt d giltAb then none
   else some (kannAndereAnlocken && !inFuetterungsanlage && !zulaessigNachAbs5)
@@ -164,7 +190,7 @@ inductive Behoerde where
 /-- § 40 Abs 5: Darf die angezeigte Ankirrung am Tag `am` ausgeführt werden, wenn die Anzeige am Tag `anzeige` vorlag? Zustimmung: ja;
     fristgerecht (14 Tage) untersagt: nein; sonst erst nach den 14 Tagen (bei freiem letztem Tag offen, **Lesart**). `none` vor dem
     20. August 2024.
-    @key p40/abs5/satz3-5 -/
+    @key 10000088/p40/abs5/satz3-5 -/
 def ankirrungDarf (anzeige am : Datum) (b : Behoerde) : Option Wertung :=
   if Datum.lt anzeige giltAb then none
   else
@@ -178,7 +204,7 @@ def ankirrungDarf (anzeige am : Datum) (b : Behoerde) : Option Wertung :=
 /-- § 40 Abs 5 Satz 1: Die Ankirrung ist „14 Tage vor der geplanten Durchführung“ anzuzeigen. Zurückberechnete Frist gegenüber einer
     Behörde: fällt der 14. Tag davor auf einen freien Tag, ist offen, ob er oder der vorangehende Tag gilt
     (`Fristfunktion.rueckwaertsBehoerde`, **Lesart**). `none` vor dem 20. August 2024.
-    @key p40/abs5/satz1 -/
+    @key 10000088/p40/abs5/satz1 -/
 def ankirrungAnzeigeRechtzeitig (anzeige durchfuehrung : Datum) : Option Wertung :=
   if Datum.lt anzeige giltAb then none
   else if Datum.lt durchfuehrung giltAb then none

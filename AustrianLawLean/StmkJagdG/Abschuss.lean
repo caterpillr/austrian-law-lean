@@ -53,6 +53,16 @@ Abgefragt am 26. 12. 2026 (VwGH, Rechtssätze, Norm „JagdG Stmk 1986 §56“):
   Liste der rotwildfreien Gebiete (Anlage A; die Lage ist Eingabe), der Lebendfang (Abs 4), § 56 Abs 1 (Ziele).
 
 Keine Rechtsauskunft. Siehe README.
+
+## Nicht modellierte Stellen
+
+* @nicht-modelliert 20000850/p56/abs1: Ziele der Abschussregelung und jährliche Besprechung zum Waldzustand; der Text nennt dafür keine Zahl, Frist oder Rechtsfolge im Einzelfall.
+* @nicht-modelliert 20000850/p56/abs2a: Rotwildfreies Gebiet nach Anlage A; geht nur als Eingabe ‚rotwildfrei‘ ein, die Grenzen des Gebiets sind nicht abgebildet.
+* @nicht-modelliert 20000850/p56/abs3: Genehmigung und Festlegung des Abschussplans (Einvernehmen, Zuständigkeit der Behörde); Verfahren, in diesem Paket nicht formalisiert.
+* @nicht-modelliert 20000850/p56/abs3b: Sonderregel für Reviere mit geringer Wilddichte (Höchstabschuss bei Hirschen der Klassen I und II); braucht eine Genehmigung, in diesem Paket nicht formalisiert, als Annahme bei `planArt` genannt.
+* @nicht-modelliert 20000850/p56/abs3c: Gemeinsame Freigabe für aneinandergrenzende Jagdgebiete als Höchstabschuss samt Meldepflicht; in diesem Paket nicht formalisiert, als Annahme bei `planArt` genannt.
+* @nicht-modelliert 20000850/p56/abs3e: Kontrolle der Abschusspläne, Vorlageverlangen und Meldung von Abweichungen bis Ende des Jagdjahres; in diesem Paket nicht formalisiert.
+* @nicht-modelliert 20000850/p56/abs5: Änderung des Pflichtabschusses bei Waldgefährdung durch die Behörde; in diesem Paket nicht formalisiert.
 -/
 
 -- Modultabelle: § 56 Steiermärkisches Jagdgesetz 1986: Pflicht-, Höchst- und Mindestabschuss, Ersatzabschüsse, Auer- und Birkwild (ein Prozent), Meldung in sieben Werktagen, Fallwild | `erfuellt_pflicht_gdw`, `ein_prozent_grenze`
@@ -122,7 +132,7 @@ inductive PlanArt where
     Höchstabschuss bei Hirschen I und II) oder Abs 3c und kein Höchstabschuss durch Bescheid nach § 57; diese ändern die Art.
     `none` außerhalb der gelesenen Fassung.
     @key 20000850/p56/abs2/satz1-3
-    @key p56/abs3d -/
+    @key 20000850/p56/abs3d -/
 def planArt (d : Datum) (rotwildfrei : Bool) (s : Stueck) : Option PlanArt :=
   if ¬ inFassung d then none
   else some <|
@@ -152,7 +162,7 @@ def erfuellt (d : Datum) (rotwildfrei : Bool) (s : Stueck) (soll ist : Nat) : Op
     Vertauschungen. **Lesart:** „Kälber“ sind Rotwildkälber, „Geißen“ sind Rehgeißen (Alt- und Schmalgeißen); „Hirsche der Klasse I“ ohne
     Altersangabe. Jährlingsböcke sind Rehböcke (Kitze und Geißen an ihrer Stelle erlaubt). Ob ein Jährlingsbock zu den Klassen
     I bis III zählt, sagt der Text nicht: bei diesen Vertauschungen `offen`. `none` außerhalb der gelesenen Fassung.
-    @key p56/abs3f -/
+    @key 20000850/p56/abs3f -/
 def ersatzErlaubt (d : Datum) (geplant erlegt : Stueck) : Option Wertung :=
   if ¬ inFassung d then none
   else some <|
@@ -179,7 +189,7 @@ def imFruehjahrsfenster (d : Datum) : Bool := decide (3 ≤ d.monat ∧ d.monat 
     `bestandAusreichend`; für den Zeitraum 1. März bis 30. September darf der Bezirk mit `bisher + neu` Stück höchstens ein Prozent der
     jährlichen Gesamtsterblichkeit `sterblichkeit` erreichen. **Lesart:** „1%“ wird ohne Rundung verglichen. `none` außerhalb der
     gelesenen Fassung.
-    @key p56/abs3a -/
+    @key 20000850/p56/abs3a -/
 def raufusshahnFreigabe (hahn zaehlung : Bool) (bestandAusreichend : Wertung) (abschussTag : Datum)
     (bisher neu sterblichkeit : Nat) : Option Wertung :=
   if ¬ inFassung abschussTag then none
@@ -200,7 +210,7 @@ def werktagNach (samstag : Bool) (feiertage : List Datum) : Nat → Nat → Datu
 /-- § 56 Abs 4 Satz 2: Anzeige binnen sieben Werktagen nach der Erlegung oder dem Fund. **Lesart:** Ob der Samstag ein Werktag ist, sagt
     der Text nicht; bei Unterschied ist das Ergebnis offen (ja bis zum Ende ohne Samstage nur, wenn beide Zählungen ja sagen).
     Die Feiertage gibt der Aufrufer. `none` außerhalb der gelesenen Fassung.
-    @key p56/abs4/satz2 -/
+    @key 20000850/p56/abs4/satz2 -/
 def meldungRechtzeitig (erlegt tag : Datum) (feiertage : List Datum) : Option Wertung :=
   if ¬ inFassung erlegt then none
   else
@@ -224,7 +234,7 @@ inductive Massnahme where
 
 /-- § 56 Abs 6: Welche Maßnahmen kommen in Betracht? `verpachtet` gilt für die Jagd, `eigenjagd` dafür, ob es eine Eigenjagd ist. Beim
     Höchstabschuss ist nichts zu verfügen. Die Behörde hat die Maßnahmen „einzeln oder nebeneinander“ zu verfügen.
-    @key p56/abs6 -/
+    @key 20000850/p56/abs6 -/
 def massnahmen (art : PlanArt) (planErfuellt verpachtet eigenjagd : Bool) : List Massnahme :=
   if art = .hoechst ∨ art = .ohnePlan ∨ planErfuellt then []
   else
