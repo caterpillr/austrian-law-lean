@@ -33,7 +33,7 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 
 ## Auslegung
 
-* **„mehr als zwei Jahre vor Kundmachung“:** Die Novelle BGBl I 56/2025 wurde am 16. Oktober 2025 kundgemacht. Der Stichtag ist daher der 16. Oktober 2023; die Registrierung muss davor liegen.
+* **„vor mehr als zwei Jahren vor Kundmachung“:** Die Novelle BGBl I 56/2025 wurde am 16. Oktober 2025 kundgemacht. Der Stichtag ist daher der 16. Oktober 2023; die Registrierung muss davor liegen.
 * **Ablehnung:** Das Gesetz lässt nach der Rechtskraft zwei Wochen Zeit, auch wenn die zwei Jahre noch laufen. Das Modell rechnet so.
 * **Fristende:** Das Modell zählt Kalenderjahre ab dem 28. April 2026, der letzte Tag gehört dazu.
 * **Zuerst Verlässlichkeit?** Nach dem Ausschussbericht prüft die Behörde bei Teilen immer, ‚ob die jeweiligen Voraussetzungen vorliegen‘. § 58 Abs 25 kennt auch den Fall, dass dem Antrag nicht stattgegeben wird. Bei Teilen der Kategorie A ohne jedes Papier sagt das Modell deshalb `offen`.

@@ -280,7 +280,9 @@ theorem waffg_strafe_gericht :
 theorem waffg_strafe_mehrere :
     { pistoleOhnePapier with waffenverbot := true }.ziffern50 = [1, 3] ∧ { pistoleOhnePapier with verbot11a := true }.ziffern50 = [1, 6] ∧ { pistoleOhnePapier with sache := .verboten, waffenverbot := true }.ziffern50 = [2, 3] ∧
     { pistoleOhnePapier with sache := .kriegsmaterial, waffenverbot := true }.ziffern50 = [4, 3] ∧ { pistoleOhnePapier with sache := .grossesMagazin, waffenverbot := true }.ziffern50 = [3] ∧ { pistoleOhnePapier with sache := .kategorieC, waffenverbot := true, verbot11a := true }.ziffern50 = [3, 6] ∧
-    { pistoleOhnePapier with handlung := .ueberlassen, waffenverbot := true, verbot11a := true }.ziffern50 = [5] ∧ { pistoleOhnePapier with sache := .kategorieC, handlung := .ueberlassen, waffenverbot := true, verbot11a := true }.ziffern50 = [] := by
+    { pistoleOhnePapier with handlung := .ueberlassen, waffenverbot := true, verbot11a := true }.ziffern50 = [5] ∧ { pistoleOhnePapier with sache := .kategorieC, handlung := .ueberlassen, waffenverbot := true, verbot11a := true }.ziffern50 = [] ∧
+    { pistoleOhnePapier with sache := .verboten, handlung := .ueberlassen, waffenverbot := true }.ziffern50 = [5] ∧ { pistoleOhnePapier with sache := .grossesMagazin, handlung := .ueberlassen }.ziffern50 = [5] ∧ { pistoleOhnePapier with sache := .kriegsmaterial, handlung := .ueberlassen, waffenverbot := true }.ziffern50 = [5] ∧
+    { pistoleOhnePapier with sache := .bestandteil .b, handlung := .ueberlassen }.ziffern50 = [5] ∧ { pistoleOhnePapier with sache := .minderwirksam, waffenverbot := true }.ziffern50 = [3] ∧ { pistoleOhnePapier with waffenverbot := true }.folge = .gericht 2 := by
   decide
 
 /-- Befund: Gewehr der Kategorie C und Munition ohne Papier kosten 900 bis 5 000 Euro, beim zweiten Mal 1 800 bis 7 000 Euro. Pfefferspray unter 18 kostet bis 3 600 Euro. -/
