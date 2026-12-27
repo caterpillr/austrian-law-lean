@@ -42,8 +42,8 @@ Die Verbote des § 60 Abs 1 sind ohne die Ausnahmen gerechnet, die ein Bescheid 
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit 1. April 2024 (§ 91 Abs 1). Die Funktionen haben kein Datum; der Aufrufer prüft den Tattag mit `modelliert`.
-
+Das Gesetz gilt seit 1. April 2024 (§ 91 Abs 1). Die Formen `…Am` geben für frühere Tage `none`; die Funktionen ohne Tag geben
+nur die Regel dieser Fassung wieder.
 
 ## Nicht modelliert
 
@@ -223,5 +223,65 @@ example :
     warnungRechtzeitig 3 = true ∧ warnungRechtzeitig 2 = false ∧ strafrahmen = (20000, 14) ∧
     modelliert ⟨2024, 4, 1⟩ = true ∧ modelliert ⟨2024, 3, 31⟩ = false := by
   decide
+
+/-! ## Antwort für einen bestimmten Tag
+
+Die Funktionen oben geben die Regel der gerechneten Fassung wieder. Für einen Fall nimmt man die Form `…Am`. -/
+
+/-- Ein Ergebnis gilt nur ab `geltungAb`; für frühere Tage `none`. -/
+def amStichtag {α : Type} (stichtag : Datum) (x : α) : Option α :=
+  if Datum.le geltungAb stichtag then some x else none
+
+/-- `nachtverbot` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def nachtverbotAm (stichtag : Datum) (w : Wild) (seitUntergang bisAufgang : Nat) : Option Wertung :=
+  amStichtag stichtag (nachtverbot w seitUntergang bisAufgang)
+
+/-- `schrotVerbot` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def schrotVerbotAm (stichtag : Datum) (w : Wild) (posten fangschuss : Bool) : Option Bool :=
+  amStichtag stichtag (schrotVerbot w posten fangschuss)
+
+/-- `kugelVerbot` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def kugelVerbotAm (stichtag : Datum) (w : Wild) (randfeuer fangschuss : Bool) (e100Joule : Nat) : Option Bool :=
+  amStichtag stichtag (kugelVerbot w randfeuer fangschuss e100Joule)
+
+/-- `halbautomatVerboten` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def halbautomatVerbotenAm (stichtag : Datum) (artDes43Abs5 : Bool) (magazin : Nat) : Option Bool :=
+  amStichtag stichtag (halbautomatVerboten artDes43Abs5 magazin)
+
+/-- `nachtzielhilfeErlaubt` für den Tag `stichtag`; `none` vor `geltungAb`. Der Monat kommt aus dem Stichtag. -/
+def nachtzielhilfeErlaubtAm (stichtag : Datum) (w : Wild) (aspAusbruch bewilligungZ5 : Bool) (p : Schuetze) : Option Bool :=
+  amStichtag stichtag (nachtzielhilfeErlaubt w stichtag.monat aspAusbruch bewilligungZ5 p)
+
+/-- `futterplatzVerbot` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def futterplatzVerbotAm (stichtag : Datum) (w : Wild) (meter : Nat) (ruhezone : Bool) : Option Bool :=
+  amStichtag stichtag (futterplatzVerbot w meter ruhezone)
+
+/-- `fahrzeugVerbot` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def fahrzeugVerbotAm (stichtag : Datum) (kraftfahrzeug anderesFahrzeugInBewegung : Bool) : Option Bool :=
+  amStichtag stichtag (fahrzeugVerbot kraftfahrzeug anderesFahrzeugInBewegung)
+
+/-- `bleischrotVerbot` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def bleischrotVerbotAm (stichtag : Datum) (bleiProzent meter : Nat) (verschiessen jagdOderWegDorthin nurAusserhalbDargelegt : Bool) : Option Bool :=
+  amStichtag stichtag (bleischrotVerbot bleiProzent meter verschiessen jagdOderWegDorthin nurAusserhalbDargelegt)
+
+/-- `fangVerboten` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def fangVerbotenAm (stichtag : Datum) (g : Geraet) (bewilligt ausnahme4344 : Bool) : Option Bool :=
+  amStichtag stichtag (fangVerboten g bewilligt ausnahme4344)
+
+/-- `taeglicheKontrolleNoetig` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def taeglicheKontrolleNoetigAm (stichtag : Datum) (elektronischGewaehrleistet : Bool) : Option Bool :=
+  amStichtag stichtag (taeglicheKontrolleNoetig elektronischGewaehrleistet)
+
+/-- `warnungRechtzeitig` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def warnungRechtzeitigAm (stichtag : Datum) (stundenVorher : Nat) : Option Bool :=
+  amStichtag stichtag (warnungRechtzeitig stundenVorher)
+
+/-- `strafrahmen` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def strafrahmenAm (stichtag : Datum) : Option (Nat × Nat) :=
+  amStichtag stichtag strafrahmen
+
+/-- 31. März und 1. April 2024. -/
+theorem stichtag_grenze :
+    warnungRechtzeitigAm ⟨2024, 3, 31⟩ 3 = none ∧ warnungRechtzeitigAm ⟨2024, 4, 1⟩ 3 = some true := by decide
 
 end AustrianLawLean.OoeJagdG.Verbote

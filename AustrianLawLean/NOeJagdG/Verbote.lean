@@ -46,9 +46,8 @@ Abgefragt am 27. Dezember 2026 (VwGH, Rechtssätze, ‚JagdG NÖ 1974 §95‘): 
 
 ## Geltungsbeginn
 
-Gerechnet wird die seit 3. Februar 2026 geltende Fassung. Nur `nachtverbotAm` gibt für frühere Tage `none`; für die übrigen
-Funktionen prüft der Aufrufer den Tattag mit `modelliert`.
-
+Gerechnet wird die seit 3. Februar 2026 geltende Fassung. Die Formen `…Am` geben für frühere Tage `none`; die Funktionen ohne
+Tag geben nur die Regel dieser Fassung wieder.
 
 ## Nicht modelliert
 
@@ -307,5 +306,74 @@ example :
     schussVerboten .rehwild false ⟨false, false, false, 190, 90, true, 0, false⟩ false 250 = true ∧
     schussVerboten .rehwild false ⟨false, false, false, 190, 90, true, 0, false⟩ true 249 = true := by
   decide
+
+/-! ## Antwort für einen bestimmten Tag
+
+Die Funktionen oben geben die Regel der gerechneten Fassung wieder. Für einen Fall nimmt man die Form `…Am`. -/
+
+/-- Ein Ergebnis gilt nur ab `geltungAb`; für frühere Tage `none`. -/
+def amStichtag {α : Type} (stichtag : Datum) (x : α) : Option α :=
+  if Datum.le geltungAb stichtag then some x else none
+
+/-- `schrotBewilligungGreift` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def schrotBewilligungGreiftAm (stichtag : Datum) (w : Wild) (nachwuchs : Bool) (s : Schuss) : Option Bool :=
+  amStichtag stichtag (schrotBewilligungGreift w nachwuchs s)
+
+/-- `munitionVerbot` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def munitionVerbotAm (stichtag : Datum) (w : Wild) (nachwuchs : Bool) (s : Schuss) : Option Bool :=
+  amStichtag stichtag (munitionVerbot w nachwuchs s)
+
+/-- `faustfeuerFangschussAusgenommen` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def faustfeuerFangschussAusgenommenAm (stichtag : Datum) (w : Wild) (e0Joule kaliberZehntelMm : Nat) : Option Bool :=
+  amStichtag stichtag (faustfeuerFangschussAusgenommen w e0Joule kaliberZehntelMm)
+
+/-- `schussVerboten` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def schussVerbotenAm (stichtag : Datum) (w : Wild) (nachwuchs : Bool) (s : Schuss) (faustfeuer : Bool) (e0Joule : Nat) : Option Bool :=
+  amStichtag stichtag (schussVerboten w nachwuchs s faustfeuer e0Joule)
+
+/-- `waffeVerboten` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def waffeVerbotenAm (stichtag : Datum) (halbautomatisch automatisch : Bool) (magazin : Nat) : Option Bool :=
+  amStichtag stichtag (waffeVerboten halbautomatisch automatisch magazin)
+
+/-- `jagdhilfeVerboten` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def jagdhilfeVerbotenAm (stichtag : Datum) (w : Wild) (seuchenfall nachtzielhilfe : Bool) (p : Schuetze) : Option Bool :=
+  amStichtag stichtag (jagdhilfeVerboten w seuchenfall nachtzielhilfe p)
+
+/-- `treibjagd` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def treibjagdAm (stichtag : Datum) (teilnehmer : Nat) : Option Bool :=
+  amStichtag stichtag (treibjagd teilnehmer)
+
+/-- `brackierVerboten` für den Tag `stichtag`; `none` vor `geltungAb`. Der Monat kommt aus dem Stichtag. -/
+def brackierVerbotenAm (stichtag : Datum) : Option Bool :=
+  amStichtag stichtag (brackierVerboten stichtag.monat)
+
+/-- `treibjagdSperrzeit` für den Tag `stichtag`; `none` vor `geltungAb`. Monat und Tag kommen aus dem Stichtag. -/
+def treibjagdSperrzeitAm (stichtag : Datum) (w : Wild) : Option Bool :=
+  amStichtag stichtag (treibjagdSperrzeit w stichtag.monat stichtag.tag)
+
+/-- `treibenVerboten` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def treibenVerbotenAm (stichtag : Datum) (t : Treiben) : Option Bool :=
+  amStichtag stichtag (treibenVerboten t)
+
+/-- `fuetterungsVerbot` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def fuetterungsVerbotAm (stichtag : Datum) (w : Wild) (fuetterungszeit : Bool) (meter : Nat) : Option Bool :=
+  amStichtag stichtag (fuetterungsVerbot w fuetterungszeit meter)
+
+/-- `fahrzeugVerbot` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def fahrzeugVerbotAm (stichtag : Datum) (luftfahrzeug fahrendesKfz : Bool) (bootKmh : Nat) : Option Bool :=
+  amStichtag stichtag (fahrzeugVerbot luftfahrzeug fahrendesKfz bootKmh)
+
+/-- `drohneVerboten` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def drohneVerbotenAm (stichtag : Datum) (zustimmung zweckRettungOderErhebung : Bool) : Option Bool :=
+  amStichtag stichtag (drohneVerboten zustimmung zweckRettungOderErhebung)
+
+/-- `strafrahmenEuro` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def strafrahmenEuroAm (stichtag : Datum) (mitMindeststrafe : Bool) : Option (Nat × Nat) :=
+  amStichtag stichtag (strafrahmenEuro mitMindeststrafe)
+
+/-- Letzter Tag davor und erster Tag der Fassung; der Monat für das Brackieren kommt aus dem Tattag. -/
+theorem stichtag_grenze :
+    brackierVerbotenAm ⟨2026, 2, 2⟩ = none ∧ brackierVerbotenAm ⟨2026, 2, 3⟩ = some true
+      ∧ brackierVerbotenAm ⟨2026, 10, 1⟩ = some false := by decide
 
 end AustrianLawLean.NOeJagdG.Verbote

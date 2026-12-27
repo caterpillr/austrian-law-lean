@@ -39,9 +39,8 @@ Alle Verbote sind ohne eine Ausnahme der Landesregierung im Einzelfall (§ 95 Ab
 
 ## Geltungsbeginn
 
-Gerechnet wird die seit 4. Juli 2024 geltende Fassung der §§ 95 und 162 (LGBl. Nr. 37/2024). Die Funktionen haben kein Datum;
-der Aufrufer prüft den Tattag mit `modelliert`.
-
+Gerechnet wird die seit 4. Juli 2024 geltende Fassung der §§ 95 und 162 (LGBl. Nr. 37/2024). Die Formen `…Am` geben für frühere
+Tage `none`; die Funktionen ohne Tag geben nur die Regel dieser Fassung wieder.
 
 ## Nicht modelliert
 
@@ -199,5 +198,49 @@ example :
     fallenVerbot .sonstige true true true 12 = true ∧ strafrahmen 17 = none ∧ strafrahmen 0 = none ∧
     modelliert ⟨2024, 7, 4⟩ = true ∧ modelliert ⟨2024, 7, 3⟩ = false := by
   decide
+
+/-! ## Antwort für einen bestimmten Tag
+
+Die Funktionen oben geben die Regel der gerechneten Fassung wieder. Für einen Fall nimmt man die Form `…Am`. -/
+
+/-- Ein Ergebnis gilt nur ab `geltungAb`; für frühere Tage `none`. -/
+def amStichtag {α : Type} (stichtag : Datum) (x : α) : Option α :=
+  if Datum.le geltungAb stichtag then some x else none
+
+/-- `nachtverbot` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def nachtverbotAm (stichtag : Datum) (w : Wild) (seitUntergang bisAufgang : Nat) : Option Wertung :=
+  amStichtag stichtag (nachtverbot w seitUntergang bisAufgang)
+
+/-- `waffeVerboten` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def waffeVerbotenAm (stichtag : Datum) (halbOderVollautomatisch : Bool) (magazin : Nat) : Option Bool :=
+  amStichtag stichtag (waffeVerboten halbOderVollautomatisch magazin)
+
+/-- `munitionVerbot` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def munitionVerbotAm (stichtag : Datum) (schalenwild vollmantel schrotPostenBlei buechsenpatrone : Bool) (huelseZehntelMm : Nat) : Option Bool :=
+  amStichtag stichtag (munitionVerbot schalenwild vollmantel schrotPostenBlei buechsenpatrone huelseZehntelMm)
+
+/-- `treiberVerboten` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def treiberVerbotenAm (stichtag : Datum) (alterJahre : Nat) : Option Bool :=
+  amStichtag stichtag (treiberVerboten alterJahre)
+
+/-- `fahrzeugVerbot` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def fahrzeugVerbotAm (stichtag : Datum) (ausKfzOderLuftfahrzeug ausFahrendemBoot federwild : Bool) : Option Bool :=
+  amStichtag stichtag (fahrzeugVerbot ausKfzOderLuftfahrzeug ausFahrendemBoot federwild)
+
+/-- `hochstandVerboten` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def hochstandVerbotenAm (stichtag : Datum) (h : Hochstand) : Option Bool :=
+  amStichtag stichtag (hochstandVerboten h)
+
+/-- `fallenVerbot` für den Tag `stichtag`; `none` vor `geltungAb`. Der Monat kommt aus dem Stichtag. -/
+def fallenVerbotAm (stichtag : Datum) (f : Falle) (einwandfrei bewilligt haarraubwild : Bool) : Option Bool :=
+  amStichtag stichtag (fallenVerbot f einwandfrei bewilligt haarraubwild stichtag.monat)
+
+/-- `strafrahmen` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def strafrahmenAm (stichtag : Datum) (ziffer : Nat) : Option (Option (Nat × Nat)) :=
+  amStichtag stichtag (strafrahmen ziffer)
+
+/-- 3. und 4. Juli 2024. -/
+theorem stichtag_grenze :
+    treiberVerbotenAm ⟨2024, 7, 3⟩ 13 = none ∧ treiberVerbotenAm ⟨2024, 7, 4⟩ 13 = some true := by decide
 
 end AustrianLawLean.BgldJagdG.Verbote

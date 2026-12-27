@@ -62,10 +62,8 @@ begründen für faktisch weiter umfriedete Gebiete keine Sonderbehandlung bei de
 ## Geltungsbeginn
 
 Gerechnet wird die seit 4. Juli 2024 geltende Fassung der §§ 82, 84 und 162 (LGBl. Nr. 37/2024). `vorlageRechtzeitig`,
-`verfuegung` und `listeRechtzeitig` geben für frühere Tage `none`; die übrigen Funktionen haben kein Datum oder nehmen den Beginn
-als Eingabe (`verfolgbar`), für sie prüft der Aufrufer, dass der Fall nach diesem Tag liegt. Vorher verfügte Abschusspläne nach
-§ 82 Abs 6 behalten ihre Gültigkeit (§ 171 Abs 16, nicht gerechnet).
-
+`verfuegung`, `listeRechtzeitig` und die Formen `…Am` geben für frühere Tage `none`; `verfolgbar` nimmt den Fristbeginn als
+Eingabe. Vorher verfügte Abschusspläne nach § 82 Abs 6 behalten ihre Gültigkeit (§ 171 Abs 16, nicht gerechnet).
 
 ## Nicht modelliert
 
@@ -265,5 +263,41 @@ example :
 /-- Ein Jahr (§ 162 Abs 6). -/
 example : verfolgbar ⟨2027, 1, 31⟩ ⟨2028, 1, 31⟩ = .ja ∧ verfolgbar ⟨2027, 1, 31⟩ ⟨2028, 2, 1⟩ = .nein := by
   decide +kernel
+
+/-! ## Antwort für einen bestimmten Tag
+
+Die Funktionen oben geben die Regel der gerechneten Fassung wieder. Für einen Fall nimmt man die Form `…Am`. -/
+
+/-- Ein Ergebnis gilt nur ab `geltungAb`; für frühere Tage `none`. -/
+def amStichtag {α : Type} (stichtag : Datum) (x : α) : Option α :=
+  if Datum.le geltungAb stichtag then some x else none
+
+/-- `planNoetig` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def planNoetigAm (stichtag : Datum) (w : Wild) : Option Bool :=
+  amStichtag stichtag (planNoetig w)
+
+/-- `rehwildVorlage` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def rehwildVorlageAm (stichtag : Datum) (jahrDerPeriode : Nat) : Option Bool :=
+  amStichtag stichtag (rehwildVorlage jahrDerPeriode)
+
+/-- `erfuellung` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def erfuellungAm (stichtag : Datum) (art : Art) (festgesetzt erlegt nachAbs3 : Nat) : Option Erfuellung :=
+  amStichtag stichtag (erfuellung art festgesetzt erlegt nachAbs3)
+
+/-- `begruendungNoetig` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def begruendungNoetigAm (stichtag : Datum) (festgesetzt erlegt : Nat) : Option Bool :=
+  amStichtag stichtag (begruendungNoetig festgesetzt erlegt)
+
+/-- `unterschreitungStrafbar` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def unterschreitungStrafbarAm (stichtag : Datum) (triftigerGrund : Wertung) : Option Wertung :=
+  amStichtag stichtag (unterschreitungStrafbar triftigerGrund)
+
+/-- `jagdleiterAendert` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def jagdleiterAendertAm (stichtag : Datum) (tageSeitEintragung : Nat) : Option Bool :=
+  amStichtag stichtag (jagdleiterAendert tageSeitEintragung)
+
+/-- 3. und 4. Juli 2024. -/
+theorem stichtag_grenze :
+    begruendungNoetigAm ⟨2024, 7, 3⟩ 5 4 = none ∧ begruendungNoetigAm ⟨2024, 7, 4⟩ 5 4 = some true := by decide
 
 end AustrianLawLean.BgldJagdG.Abschuss

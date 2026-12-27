@@ -51,10 +51,8 @@ Sachverständigen und zur Parteistellung; keiner zu den hier gerechneten Fristen
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit 1. April 2024 (§ 91 Abs 1). Die Funktionen mit Datum geben für frühere Tage `none`; `planNoetig`,
-`hirschEntnahmeSchranke` und `strafrahmen` haben keines. Pläne, die an diesem Tag aufrecht waren, gelten bis zum Ablauf weiter
-(§ 90 Abs 14, nicht gerechnet).
-
+Das Gesetz gilt seit 1. April 2024 (§ 91 Abs 1). Die Funktionen mit Datum und die Formen `…Am` geben für frühere Tage `none`.
+Pläne, die an diesem Tag aufrecht waren, gelten bis zum Ablauf weiter (§ 90 Abs 14, nicht gerechnet).
 
 ## Nicht modelliert
 
@@ -206,5 +204,29 @@ example :
     planNoetig true false false = true ∧ planNoetig true true false = false ∧ planNoetig false false false = false ∧
     planNoetig true false true = false := by
   decide +kernel
+
+/-! ## Antwort für einen bestimmten Tag
+
+Die Funktionen oben geben die Regel der gerechneten Fassung wieder. Für einen Fall nimmt man die Form `…Am`. -/
+
+/-- Ein Ergebnis gilt nur ab `geltungAb`; für frühere Tage `none`. -/
+def amStichtag {α : Type} (stichtag : Datum) (x : α) : Option α :=
+  if Datum.le geltungAb stichtag then some x else none
+
+/-- `planNoetig` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def planNoetigAm (stichtag : Datum) (schalenwild schwarzwild planfreiAbs2 : Bool) : Option Bool :=
+  amStichtag stichtag (planNoetig schalenwild schwarzwild planfreiAbs2)
+
+/-- `hirschEntnahmeSchranke` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def hirschEntnahmeSchrankeAm (stichtag : Datum) (stueck alttiere : Nat) : Option Bool :=
+  amStichtag stichtag (hirschEntnahmeSchranke stueck alttiere)
+
+/-- `strafrahmen` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def strafrahmenAm (stichtag : Datum) (x : Tat) : Option (Nat × Nat) :=
+  amStichtag stichtag (strafrahmen x)
+
+/-- 31. März und 1. April 2024. -/
+theorem stichtag_grenze :
+    planNoetigAm ⟨2024, 3, 31⟩ true false false = none ∧ planNoetigAm ⟨2024, 4, 1⟩ true false false = some true := by decide
 
 end AustrianLawLean.OoeJagdG.Abschuss

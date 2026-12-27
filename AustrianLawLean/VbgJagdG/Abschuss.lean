@@ -49,9 +49,9 @@ Abgefragt am 27. Dezember 2026 (VwGH, ‚JagdG Vlbg §38‘ 4 Treffer, ‚JagdG 
 ## Geltungsbeginn
 
 Gerechnet werden die geltenden Fassungen: §§ 39, 40 und 68 seit 22. April 2026, § 38 seit 16. Juli 2025, § 42 seit
-8. Dezember 2021. `planErlassRechtzeitig`, `listeRechtzeitig` und `meldungRechtzeitig` geben für frühere Tage `none`; die übrigen
-Funktionen haben kein Datum, für sie prüft der Aufrufer den Tag.
-
+8. Dezember 2021. `planErlassRechtzeitig`, `listeRechtzeitig`, `meldungRechtzeitig` und die Formen `…Am` geben für frühere Tage
+`none`; die Formen `…Am` nehmen dafür einheitlich den 22. April 2026. Die Funktionen ohne Tag geben nur die Regel dieser
+Fassungen wieder.
 
 ## Nicht modelliert
 
@@ -207,5 +207,44 @@ example :
     planErlassRechtzeitig 2027 false ⟨2027, 4, 30⟩ = some .ja ∧ planErlassRechtzeitig 2025 false ⟨2025, 4, 30⟩ = none ∧
     planErlassRechtzeitig 2027 true ⟨2027, 7, 30⟩ = some .ja ∧ meldungRechtzeitig ⟨2027, 10, 4⟩ ⟨2027, 10, 3⟩ = none := by
   decide +kernel
+
+/-! ## Antwort für einen bestimmten Tag
+
+Die Funktionen oben geben die Regel der gerechneten Fassung wieder. Für einen Fall nimmt man die Form `…Am`. -/
+
+/-- Beginn der jüngsten verwendeten Fassungen (§§ 39, 40 und 68); vorsichtshalber Schranke für alle Funktionen ohne eigenen Tag. -/
+def geltungAb39 : Datum := ⟨2026, 4, 22⟩
+
+/-- Ein Ergebnis gilt nur ab `geltungAb39`; für frühere Tage `none`. -/
+def amStichtag {α : Type} (stichtag : Datum) (x : α) : Option α :=
+  if Datum.le geltungAb39 stichtag then some x else none
+
+/-- `planNoetig` für den Tag `stichtag`; `none` vor `geltungAb39`. -/
+def planNoetigAm (stichtag : Datum) (w : Wild) (inFreizone perVerordnung : Bool) : Option Bool :=
+  amStichtag stichtag (planNoetig w inFreizone perVerordnung)
+
+/-- `unterschreitungZulaessig` für den Tag `stichtag`; `none` vor `geltungAb39`. -/
+def unterschreitungZulaessigAm (stichtag : Datum) (vorgabe neu : Nat) : Option Bool :=
+  amStichtag stichtag (unterschreitungZulaessig vorgabe neu)
+
+/-- `nichterfuellungStrafbar` für den Tag `stichtag`; `none` vor `geltungAb39`. -/
+def nichterfuellungStrafbarAm (stichtag : Datum) (mindest erlegt : Nat) (schonzeitBegonnen : Bool) (objektivUnmoeglich : Wertung) : Option Wertung :=
+  amStichtag stichtag (nichterfuellungStrafbar mindest erlegt schonzeitBegonnen objektivUnmoeglich)
+
+/-- `hegeabschussErlaubt` für den Tag `stichtag`; `none` vor `geltungAb39`. -/
+def hegeabschussErlaubtAm (stichtag : Datum) (krankOderVerletztOhneUeberleben notwendig verwaist grossraubwild : Bool) : Option Bool :=
+  amStichtag stichtag (hegeabschussErlaubt krankOderVerletztOhneUeberleben notwendig verwaist grossraubwild)
+
+/-- `vorzeigenNoetig` für den Tag `stichtag`; `none` vor `geltungAb39`. -/
+def vorzeigenNoetigAm (stichtag : Datum) (s : Stueck) : Option Bool :=
+  amStichtag stichtag (vorzeigenNoetig s)
+
+/-- `strafeMaxEuro` für den Tag `stichtag`; `none` vor `geltungAb39`. -/
+def strafeMaxEuroAm (stichtag : Datum) (x : Tat) : Option Nat :=
+  amStichtag stichtag (strafeMaxEuro x)
+
+/-- 21. und 22. April 2026. -/
+theorem stichtag_grenze :
+    unterschreitungZulaessigAm ⟨2026, 4, 21⟩ 100 95 = none ∧ unterschreitungZulaessigAm ⟨2026, 4, 22⟩ 100 95 = some true := by decide
 
 end AustrianLawLean.VbgJagdG.Abschuss
