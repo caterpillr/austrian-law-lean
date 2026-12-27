@@ -15,9 +15,9 @@ Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index
 * **Drei Jahre:** Auch frühere Arbeitsverhältnisse beim selben Arbeitgeber, die unmittelbar davor lagen, zählen. Die Karenz zählt mit.
 * **Kleine Betriebe:** In Betrieben mit bis zu 20 Beschäftigten kann eine Betriebsvereinbarung den Anspruch geben.
 * **Rechtzeitig ankündigen:** Die Meldefrist gilt auch, wenn die Teilzeit nur vereinbart oder eingeklagt werden kann: drei Monate vor dem Beginn, oder bis zum Ende der Schutzfrist, wenn dazwischen weniger Zeit liegt.
-* **Wenn er nicht antwortet:** Einigen Sie sich nicht binnen vier Wochen, dürfen Sie zu Ihren Bedingungen beginnen, wenn der Arbeitgeber nicht binnen zwei weiteren Wochen beim Gericht einen Antrag zur Einigung stellt. Danach hat er, wenn auch dort keine Einigung zustande kommt, eine Woche Zeit zu klagen. Mehr dazu in den [Fragen zu Karenz und Elternteilzeit](fragen/karenz-und-elternteilzeit.html).
+* **Wenn er nicht antwortet:** Einigen Sie sich nicht binnen vier Wochen, dürfen Sie zu Ihren Bedingungen beginnen, wenn der Arbeitgeber nicht binnen zwei weiteren Wochen beim Gericht einen Antrag zur Einigung stellt. Danach hat er, wenn auch dort keine Einigung zustande kommt, eine Woche Zeit zu klagen. Mehr dazu in den [Fragen zu Karenz und Elternteilzeit](fragen/karenz-und-elternteilzeit-15c-15e-15f-15k-15r-mschg.html).
 * **Öffentlicher Dienst:** Für Beamtinnen, Vertragsbedienstete und Lehrerinnen gelten eigene Regeln. Die Dienstbehörde kann aus wichtigen dienstlichen Gründen ablehnen.
-* **Kündigungsschutz:** Es gibt einen besonderen Schutz. Er dauert bis vier Wochen nach dem Ende der Teilzeit, längstens bis vier Wochen nach dem vierten Geburtstag. Dazu die [Fragen zum Kündigungsschutz](fragen/kuendigungsschutz-bei-karenz-und-elternteilzeit.html).
+* **Kündigungsschutz:** Es gibt einen besonderen Schutz. Er dauert bis vier Wochen nach dem Ende der Teilzeit, längstens bis vier Wochen nach dem vierten Geburtstag. Dazu die [Fragen zum Kündigungsschutz](fragen/kuendigungsschutz-bei-karenz-und-elternteilzeit-15-15n-mschg.html).
 
 ## Was bewiesen ist
 
