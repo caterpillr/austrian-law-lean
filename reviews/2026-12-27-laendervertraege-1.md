@@ -2,7 +2,7 @@
 
 Neue Seiten `vertraege.html` (Dachseite) und `rechtshilfe.html` (erste Themenseite), Gruppe „Andere Länder“ im Menü „Alltag“.
 Daten: `site/laendervertraege.json`; Erzeuger `tools/laendervertraege.py`; Test `verify/test_laendervertraege.py`.
-Lean: `AustrianLawLean/Gruppen/Rechtshilfevertraege.lean` und die erzeugte `…Daten.lean`.
+Lean: `AustrianLawLean/Gruppen/Rechtshilfevertraege.lean` und die erzeugte `…Liste.lean`.
 
 ## Regeln der Zuordnung
 
@@ -81,3 +81,4 @@ Rechtshilfeseite: 163 Verträge in vier Spalten (Zivil 91, Strafsachen 31, Ausli
   Amateurfunk nicht mehr bei „Straße, Bahn und Schifffahrt“.
 * Rechtshilfe: neun mehrseitige Übereinkommen zu Zivilsachen ergänzt (Fundstellen aus dem RIS), Hinweis auf EU-Verordnungen in Zivilsachen,
   Hinweis, warum Serbien nur bei den früheren Staaten steht, und auf den Vertrag mit der Sowjetunion.
+* Die erzeugte Lean-Datei heißt `…Liste.lean`: Die Verträge zählen nicht als formalisierte Gruppe, weil ihr Inhalt nicht erfasst ist.

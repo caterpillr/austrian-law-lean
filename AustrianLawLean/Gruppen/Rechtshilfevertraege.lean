@@ -1,10 +1,10 @@
-import AustrianLawLean.Gruppen.RechtshilfevertraegeDaten
+import AustrianLawLean.Gruppen.RechtshilfevertraegeListe
 
 /-!
 # Gruppe ‚Zweiseitige Rechtshilfe- und Auslieferungsverträge‘: Abfragen und Sätze
 
 Welche zweiseitigen Verträge über Rechtshilfe, Auslieferung, Überstellung und Zivilsachen führt das RIS mit einem Staat?
-Schema und Instanzen stehen in `AustrianLawLean/Gruppen/RechtshilfevertraegeDaten.lean` (erzeugt von
+Schema und Instanzen stehen in `AustrianLawLean/Gruppen/RechtshilfevertraegeListe.lean` (erzeugt von
 `tools/laendervertraege.py` aus `site/laendervertraege.json`, denselben Daten wie die Seite „Rechtshilfe und
 Auslieferung“). Die Liste gibt Titel und Fundstellen wieder, nicht den Inhalt der Verträge.
 

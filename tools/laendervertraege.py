@@ -13,7 +13,7 @@ Zeile in `UEBERSICHT_GRUPPEN` von `site/build.py`. Zugeordnet ist einem Thema mi
 Aufruf:
 
     python3 tools/laendervertraege.py --pruefen   # Daten gegen umfang.json, Lean-Datei aktuell
-    python3 tools/laendervertraege.py --lean      # AustrianLawLean/Gruppen/RechtshilfevertraegeDaten.lean neu schreiben
+    python3 tools/laendervertraege.py --lean      # AustrianLawLean/Gruppen/RechtshilfevertraegeListe.lean neu schreiben
     python3 tools/laendervertraege.py             # Zahlen je Thema ausgeben
 """
 import argparse
@@ -27,7 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RIS = "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer={}"
-LEAN_DATEI = ROOT / "AustrianLawLean" / "Gruppen" / "RechtshilfevertraegeDaten.lean"
+LEAN_DATEI = ROOT / "AustrianLawLean" / "Gruppen" / "RechtshilfevertraegeListe.lean"
 MEHRSEITIG = re.compile(r"ultilateral|Mutli")
 
 
@@ -309,6 +309,8 @@ def einsetzen(text: str) -> str:
 
 # --- Lean: die Einträge der Seite Rechtshilfe als Daten ---------------------------------------------
 
+# Die Datei heißt „…Liste“, nicht „…Daten“: „…Daten.lean“ unter Gruppen/ sind formalisierte Gruppen (tools/gruppen_formal.py), deren
+# Bestimmungen als erfasst zählen. Hier ist nur das Verzeichnis der Verträge erfasst, nicht ihr Inhalt.
 ART_LEAN = {"straf": "rechtshilfeStraf", "auslieferung": "auslieferung", "ueberstellung": "ueberstellung", "zivil": "zivil"}
 
 
