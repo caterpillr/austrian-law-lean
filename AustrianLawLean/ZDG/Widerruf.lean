@@ -71,7 +71,7 @@ Abgefragt am 27. Dezember 2026: `ris.py judikatur "ZDG §6" --gericht Vwgh --tex
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6 ZDG (Widerruf und Aufhebung der Zivildienstpflicht) | `widerruf_bis_vierzehnten_tag`, `fuehren_hebt_auf`, `grundwehrdienst_mindestens_vier`
+-- Modultabelle: § 6 ZDG (Widerruf und Aufhebung der Zivildienstpflicht) | `widerruf_bis_vierzehnten_tag`, `fuehren_hebt_auf`, `grundwehrdienst_mindestens_vier`
 
 namespace AustrianLawLean.ZDG.Widerruf
 
