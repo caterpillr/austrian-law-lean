@@ -8,8 +8,9 @@ import AustrianLawLean.Grundlagen.MaterielleFrist
 Wann gilt jemand nicht als verkehrszuverlässig? Drei Stufen, die man nicht vermengen darf: eine bestimmte Tatsache steht fest (Abs 3), sie wird gewertet (Abs 4), und erst daraus folgt, was die Behörde
 annehmen muss (Abs 1). Die Dauer einer Entziehung steht in `FSG/Entziehung`.
 
-Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0. § 7 (`NOR40236370`) FSG (in Kraft seit 1. September 2021), Gesetzesnummer `10012723`. Für Taten davor antwortet das Modell `offen`,
-außer die Tat ist nach Abs 5 ohnehin keine bestimmte Tatsache mehr.
+Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0. § 7 (`NOR40236370`) FSG (in Kraft seit 1. September 2021), Gesetzesnummer `10012723`. `bestimmteTatsache` antwortet für Taten davor
+`offen`, außer die Tat ist nach Abs 5 ohnehin keine bestimmte Tatsache mehr. Am selben Tag der Tat hängen auch Z 3 (in der heutigen Fassung seit 1. September 2021), die §§ 278b bis 278g in Z 10 (seit 1. August 2021) und die
+Verständigung nach Abs 7 (seit 1. September 2019). Die übrigen Funktionen geben die gelesene Fassung wieder; für frühere Zeiten sagt das Modell nichts.
 
 § 7 Abs 1 FSG: „Als verkehrszuverlässig gilt eine Person, wenn nicht auf Grund erwiesener bestimmter Tatsachen (Abs. 3) und ihrer Wertung (Abs. 4) angenommen werden muss, dass sie wegen ihrer
 Sinnesart beim Lenken von Kraftfahrzeugen 1. die Verkehrssicherheit insbesondere durch rücksichtsloses Verhalten im Straßenverkehr oder durch Trunkenheit oder einen durch Suchtmittel oder durch
@@ -68,6 +69,7 @@ VwGH, Rechtssätze zu § 7 FSG (Abs 5 147 Treffer, Z 3 75, Z 5 23, Z 6 13, Abs 6
 * **Lesart** zu Z 5: Wer weder anhält noch hilft, erfüllt die Ziffer; wer beides tut, nicht. Wird nur eines unterlassen, bleibt es offen.
 * **Lesart** zu Abs 6 Satz 1: „die zuletzt begangene Tat“ kann die jüngste überhaupt (also die neue) oder die jüngste frühere sein. Nur wo beide Lesarten dasselbe ergeben, antwortet das Modell.
 * **Lesart** zu Z 8: „§§ 201 bis 207“ umfasst die eingeschobenen Paragraphen dazwischen; ob §§ 207a, 207b dazugehören, bleibt offen.
+* Frühere Taten nach Abs 6 sind nur solche, die vor der neuen begangen wurden; eine am selben Tag lässt es offen, ebenso eine neue Tat, die nach dem Tag der Beurteilung liegt.
 * Welche Tat eine „strafbare Handlung“ im Sinne des Abs 5 ist (auch eine Verwaltungsübertretung), ist Eingabe.
 
 ## Nicht modelliert
@@ -133,8 +135,9 @@ structure Fahrverhalten where
 /-- § 7 Abs 3 Z 3 lit a: erheblich zu schnell an sensiblen Stellen, jedenfalls mehr als 80 km/h im Ortsgebiet oder 90 km/h außerhalb.
 
 * @key 10012723/p7/abs3/z3/lita -/
-def z3a (v : Fahrverhalten) : Wertung :=
-  oder (und (ofBool (v.anSensiblerStelle && 0 < v.ueberKmh)) v.erheblich) (ofBool (if v.ortsgebiet then 80 < v.ueberKmh else 90 < v.ueberKmh))
+def z3a (tat : Datum) (v : Fahrverhalten) : Wertung :=
+  FSG.Stichtag.seit ⟨2021, 9, 1⟩ tat
+    (oder (und (ofBool (v.anSensiblerStelle && 0 < v.ueberKmh)) v.erheblich) (ofBool (if v.ortsgebiet then 80 < v.ueberKmh else 90 < v.ueberKmh)))
 
 /-- § 7 Abs 3 Z 3 lit b: weniger als 0,2 Sekunden Abstand, mit technischem Messgerät festgestellt.
 
@@ -149,7 +152,7 @@ def z3c (v : Fahrverhalten) : Wertung := und (ofBool v.imUeberholverbot) v.sicht
 /-- § 7 Abs 3 Z 3 lit d: Beteiligung an einem unerlaubten Straßenrennen.
 
 * @key 10012723/p7/abs3/z3/litd -/
-def z3d (v : Fahrverhalten) : Bool := v.strassenrennen
+def z3d (tat : Datum) (v : Fahrverhalten) : Wertung := FSG.Stichtag.seit ⟨2021, 9, 1⟩ tat (ofBool v.strassenrennen)
 
 /-- § 7 Abs 3 Z 3 lit e: gegen die Fahrtrichtung auf der Autobahn.
 
@@ -159,8 +162,9 @@ def z3e (v : Fahrverhalten) : Bool := v.geisterfahrtAutobahn
 /-- § 7 Abs 3 Z 3: Die Übertretung ist Voraussetzung; dazu genügt jeder der Fälle oder ein anderes besonders gefährliches oder rücksichtsloses Verhalten.
 
 * @key 10012723/p7/abs3/z3/satz1 -/
-def z3 (v : Fahrverhalten) : Wertung :=
-  und (ofBool v.uebertretung) (oder (z3a v) (oder (ofBool (z3b v)) (oder (z3c v) (oder (ofBool (z3d v)) (oder (ofBool (z3e v)) v.sonstGefaehrlich)))))
+def z3 (tat : Datum) (v : Fahrverhalten) : Wertung :=
+  FSG.Stichtag.seit ⟨2021, 9, 1⟩ tat
+    (und (ofBool v.uebertretung) (oder (z3a tat v) (oder (ofBool (z3b v)) (oder (z3c v) (oder (z3d tat v) (oder (ofBool (z3e v)) v.sonstGefaehrlich))))))
 
 /-- § 7 Abs 3 Z 4: mehr als 40 km/h im Ortsgebiet oder 50 km/h außerhalb, mit technischem Hilfsmittel festgestellt.
 
@@ -218,10 +222,11 @@ def z9 (p : Paragraf) (wiederholt : Wertung) : Wertung :=
 /-- § 7 Abs 3 Z 10: §§ 102, 131, 142, 143 oder 278b bis 278g StGB.
 
 * @key 10012723/p7/abs3/z10 -/
-def z10 (p : Paragraf) : Bool :=
+def z10 (tat : Datum) (p : Paragraf) : Wertung :=
   match p.buchstabe with
-  | none => [102, 131, 142, 143].contains p.nummer
-  | some c => p.nummer == 278 && ['b', 'c', 'd', 'e', 'f', 'g'].contains c
+  | none => ofBool ([102, 131, 142, 143].contains p.nummer)
+  | some c =>
+    if p.nummer == 278 && ['b', 'c', 'd', 'e', 'f', 'g'].contains c then FSG.Stichtag.seit ⟨2021, 8, 1⟩ tat .ja else .nein
 
 /-- § 7 Abs 3 Z 11: § 28a oder § 31a Abs 2 bis 4 Suchtmittelgesetz (Paragraph, Buchstabe, Absatz).
 
@@ -266,34 +271,36 @@ def bestimmteTatsache (erfuellt : Wertung) (strafbareHandlung : Bool) (tat heute
 * @key 10012723/p7/abs4 -/
 def zeitUndVerhaltenZaehlen (vormerkTatsache : Bool) : Bool := !vormerkTatsache
 
-/-- § 7 Abs 6 Satz 1: Wurde wiederholt begangen? Frühere Taten gleicher Art (`fruehere`, Reihenfolge egal) zählen, außer die zuletzt begangene Tat liegt mehr als zehn Jahre zurück; welche das ist,
-    ist nicht klar.
+/-- § 7 Abs 6 Satz 1: Wurde wiederholt begangen? Vor der neuen begangene Taten gleicher Art (`fruehere`, Reihenfolge egal) zählen, außer die zuletzt begangene Tat liegt mehr als zehn Jahre zurück; welche das ist,
+    ist nicht klar. Liegt die neue Tat nach dem Tag der Beurteilung oder ist eine andere nur vom selben Tag, ist es `offen`.
 
 * @key 10012723/p7/abs6/satz1 -/
 def wiederholt (fruehere : List Datum) (neu heute : Datum) : Wertung :=
-  if fruehere.isEmpty then .nein
+  let vorher := fruehere.filter (fun d => Datum.lt d neu)
+  if Datum.lt heute neu then .offen
+  else if vorher.isEmpty then (if fruehere.any (fun d => d == neu) then .offen else .nein)
   else
     let innerhalb := fun d => !Datum.lt (Datum.plusJahre d 10) heute
     let lesartNeu := innerhalb neu
-    let lesartFrueher := fruehere.any innerhalb
+    let lesartFrueher := vorher.any innerhalb
     if lesartNeu == lesartFrueher then ofBool lesartNeu else .offen
 
-/-- § 7 Abs 7 Satz 1 und 2: Bei den Z 1 bis 13 verständigt die Behörde des Tatorts die Wohnsitzbehörde, die ins Führerscheinregister einträgt.
+/-- § 7 Abs 7 Satz 1 und 2: Bei den Z 1 bis 13 verständigt die Behörde des Tatorts die Wohnsitzbehörde, die ins Führerscheinregister einträgt. Vor dem 1. September 2019 (Tag der Tat) `offen`.
 
 * @key 10012723/p7/abs7/satz1
 * @key 10012723/p7/abs7/satz2 -/
-def verstaendigungNoetig (ziffer : Nat) : Bool := 1 ≤ ziffer && ziffer ≤ 13
+def verstaendigungNoetig (tat : Datum) (ziffer : Nat) : Wertung := FSG.Stichtag.seit ⟨2019, 9, 1⟩ tat (ofBool (1 ≤ ziffer && ziffer ≤ 13))
 
 /-- § 7 Abs 7 Satz 3: Eine zu Unrecht erfolgte Eintragung ist zu löschen.
 
 * @key 10012723/p7/abs7/satz3 -/
-def eintragungBleibt (zuUnrecht : Wertung) : Wertung := nicht zuUnrecht
+def eintragungBleibt (tat : Datum) (zuUnrecht : Wertung) : Wertung := FSG.Stichtag.seit ⟨2019, 9, 1⟩ tat (nicht zuUnrecht)
 
 /-- § 7 Abs 7 Satz 4: Für jede einzelne angezeigte Tat verständigen? Bei Z 6 lit b, 7, 9 (§ 83 StGB) und 13. `litBoder83`: bei Z 6 die lit b, bei Z 9 eine Tat nach § 83.
 
 * @key 10012723/p7/abs7/satz4 -/
-def jedeEinzelneTat (ziffer : Nat) (litBoder83 : Bool) : Bool :=
-  ziffer == 7 || ziffer == 13 || ((ziffer == 6 || ziffer == 9) && litBoder83)
+def jedeEinzelneTat (tat : Datum) (ziffer : Nat) (litBoder83 : Bool) : Wertung :=
+  FSG.Stichtag.seit ⟨2019, 9, 1⟩ tat (ofBool (ziffer == 7 || ziffer == 13 || ((ziffer == 6 || ziffer == 9) && litBoder83)))
 
 /-- Zuverlässig bleibt, wem keine Tatsache nachgewiesen ist oder wem weder Gefährdung noch schwere Straftaten zuzutrauen sind. -/
 theorem fsg_zuverlaessig_faelle :
@@ -314,20 +321,20 @@ def nurTempo (kmh : Nat) (ortsgebiet uebertretung : Bool) : Fahrverhalten :=
 /-- Tempo: Z 4 ab 41 km/h (Ortsgebiet) und 51 km/h (außerhalb) mit Messgerät; Z 3 lit a jedenfalls ab 81 und 91; ohne Übertretung nie Z 3. -/
 theorem fsg_tempo_grenzen :
     z4 40 true true = false ∧ z4 41 true true = true ∧ z4 50 false true = false ∧ z4 51 false true = true ∧ z4 80 true false = false ∧
-    z3 (nurTempo 80 true true) = .nein ∧ z3 (nurTempo 81 true true) = .ja ∧
-    z3 (nurTempo 90 false true) = .nein ∧ z3 (nurTempo 91 false true) = .ja ∧ z3 (nurTempo 91 false false) = .nein := by
+    z3 ⟨2026, 1, 1⟩ (nurTempo 80 true true) = .nein ∧ z3 ⟨2026, 1, 1⟩ (nurTempo 81 true true) = .ja ∧
+    z3 ⟨2026, 1, 1⟩ (nurTempo 90 false true) = .nein ∧ z3 ⟨2026, 1, 1⟩ (nurTempo 91 false true) = .ja ∧ z3 ⟨2026, 1, 1⟩ (nurTempo 91 false false) = .nein := by
   decide
 
 /-- Abstand: erst unter 0,2 Sekunden und nur mit Messgerät; jeder andere Fall der Z 3 genügt für sich. -/
 theorem fsg_z3_faelle :
-    z3 { nurTempo 0 false true with abstandMs := 199, mitMessgeraet := true } = .ja ∧
-    z3 { nurTempo 0 false true with abstandMs := 200, mitMessgeraet := true } = .nein ∧
-    z3 { nurTempo 0 false true with abstandMs := 100 } = .nein ∧
-    z3 { nurTempo 0 false true with imUeberholverbot := true, sichtSchlecht := .ja } = .ja ∧
-    z3 { nurTempo 0 false true with strassenrennen := true } = .ja ∧
-    z3 { nurTempo 0 false true with geisterfahrtAutobahn := true } = .ja ∧
-    z3 { nurTempo 20 true true with anSensiblerStelle := true, erheblich := .ja } = .ja ∧
-    z3 { nurTempo 20 true true with sonstGefaehrlich := .offen } = .offen := by
+    z3 ⟨2026, 1, 1⟩ { nurTempo 0 false true with abstandMs := 199, mitMessgeraet := true } = .ja ∧
+    z3 ⟨2026, 1, 1⟩ { nurTempo 0 false true with abstandMs := 200, mitMessgeraet := true } = .nein ∧
+    z3 ⟨2026, 1, 1⟩ { nurTempo 0 false true with abstandMs := 100 } = .nein ∧
+    z3 ⟨2026, 1, 1⟩ { nurTempo 0 false true with imUeberholverbot := true, sichtSchlecht := .ja } = .ja ∧
+    z3 ⟨2026, 1, 1⟩ { nurTempo 0 false true with strassenrennen := true } = .ja ∧
+    z3 ⟨2026, 1, 1⟩ { nurTempo 0 false true with geisterfahrtAutobahn := true } = .ja ∧
+    z3 ⟨2026, 1, 1⟩ { nurTempo 20 true true with anSensiblerStelle := true, erheblich := .ja } = .ja ∧
+    z3 ⟨2026, 1, 1⟩ { nurTempo 20 true true with sonstGefaehrlich := .offen } = .offen := by
   decide
 
 /-- Fahrerflucht und Lenken trotz Entziehung. -/
@@ -342,7 +349,7 @@ theorem fsg_z5_z6 :
 theorem fsg_delikte :
     z8 ⟨201, none⟩ = .ja ∧ z8 ⟨205, some 'a'⟩ = .ja ∧ z8 ⟨207, none⟩ = .ja ∧ z8 ⟨207, some 'a'⟩ = .offen ∧ z8 ⟨217, none⟩ = .ja ∧ z8 ⟨208, none⟩ = .nein ∧
     z9 ⟨75, none⟩ .nein = .ja ∧ z9 ⟨87, none⟩ .nein = .ja ∧ z9 ⟨83, none⟩ .nein = .nein ∧ z9 ⟨83, none⟩ .ja = .ja ∧ z9 ⟨88, none⟩ .ja = .nein ∧
-    z10 ⟨142, none⟩ = true ∧ z10 ⟨278, some 'b'⟩ = true ∧ z10 ⟨278, some 'a'⟩ = false ∧ z10 ⟨278, none⟩ = false ∧
+    z10 ⟨2026, 1, 1⟩ ⟨142, none⟩ = .ja ∧ z10 ⟨2026, 1, 1⟩ ⟨278, some 'b'⟩ = .ja ∧ z10 ⟨2026, 1, 1⟩ ⟨278, some 'a'⟩ = .nein ∧ z10 ⟨2026, 1, 1⟩ ⟨278, none⟩ = .nein ∧
     z11 ⟨28, some 'a'⟩ 1 = true ∧ z11 ⟨28, none⟩ 1 = false ∧ z11 ⟨31, some 'a'⟩ 1 = false ∧ z11 ⟨31, some 'a'⟩ 4 = true ∧ z11 ⟨31, some 'a'⟩ 5 = false := by
   decide
 
@@ -374,37 +381,54 @@ theorem fsg_kontrollbefund_grenzen :
 
 /-- Wer wird wann verständigt, und was zählt bei den Vormerkdelikten nicht. -/
 theorem fsg_verstaendigung :
-    verstaendigungNoetig 1 = true ∧ verstaendigungNoetig 13 = true ∧ verstaendigungNoetig 14 = false ∧ verstaendigungNoetig 0 = false ∧
-    jedeEinzelneTat 7 false = true ∧ jedeEinzelneTat 6 true = true ∧ jedeEinzelneTat 6 false = false ∧ jedeEinzelneTat 9 true = true ∧
-    jedeEinzelneTat 1 true = false ∧ zeitUndVerhaltenZaehlen true = false ∧ zeitUndVerhaltenZaehlen false = true ∧
-    eintragungBleibt .ja = .nein ∧ eintragungBleibt .nein = .ja := by
+    verstaendigungNoetig ⟨2026, 1, 1⟩ 1 = .ja ∧ verstaendigungNoetig ⟨2026, 1, 1⟩ 13 = .ja ∧ verstaendigungNoetig ⟨2026, 1, 1⟩ 14 = .nein ∧ verstaendigungNoetig ⟨2026, 1, 1⟩ 0 = .nein ∧
+    jedeEinzelneTat ⟨2026, 1, 1⟩ 7 false = .ja ∧ jedeEinzelneTat ⟨2026, 1, 1⟩ 6 true = .ja ∧ jedeEinzelneTat ⟨2026, 1, 1⟩ 6 false = .nein ∧ jedeEinzelneTat ⟨2026, 1, 1⟩ 9 true = .ja ∧
+    jedeEinzelneTat ⟨2026, 1, 1⟩ 1 true = .nein ∧ zeitUndVerhaltenZaehlen true = false ∧ zeitUndVerhaltenZaehlen false = true ∧
+    eintragungBleibt ⟨2026, 1, 1⟩ .ja = .nein ∧ eintragungBleibt ⟨2026, 1, 1⟩ .nein = .ja := by
   decide
 
 /-- Jedes Merkmal der lit a und lit c und der Z 7 ist nötig. -/
 theorem fsg_merkmale_einzeln :
-    z3a { nurTempo 0 true true with anSensiblerStelle := true, erheblich := .ja } = .nein ∧
-    z3a { nurTempo 1 true true with anSensiblerStelle := true, erheblich := .ja } = .ja ∧
-    z3a { nurTempo 10 true true with erheblich := .ja } = .nein ∧
+    z3a ⟨2026, 1, 1⟩ { nurTempo 0 true true with anSensiblerStelle := true, erheblich := .ja } = .nein ∧
+    z3a ⟨2026, 1, 1⟩ { nurTempo 1 true true with anSensiblerStelle := true, erheblich := .ja } = .ja ∧
+    z3a ⟨2026, 1, 1⟩ { nurTempo 10 true true with erheblich := .ja } = .nein ∧
     z3c { nurTempo 0 true true with imUeberholverbot := true } = .nein ∧ z3c { nurTempo 0 true true with sichtSchlecht := .ja } = .nein ∧
     z3c { nurTempo 0 true true with imUeberholverbot := true, sichtSchlecht := .ja } = .ja ∧
-    z7 false .ja = .nein ∧ z7 true .nein = .nein ∧ z7 true .ja = .ja ∧ z3 (nurTempo 10 true true) = .nein := by
+    z7 false .ja = .nein ∧ z7 true .nein = .nein ∧ z7 true .ja = .ja ∧ z3 ⟨2026, 1, 1⟩ (nurTempo 10 true true) = .nein := by
   decide
 
 /-- Jede Nummer der Kataloge und ihre Nachbarn. -/
 theorem fsg_kataloge_vollstaendig :
     z8 ⟨200, none⟩ = .nein ∧ z8 ⟨206, none⟩ = .ja ∧ z9 ⟨83, some 'a'⟩ .ja = .nein ∧
     ([74, 75, 76, 77, 84, 85, 86, 87, 88].map fun n => z9 ⟨n, none⟩ .nein) = [.nein, .ja, .ja, .nein, .ja, .ja, .ja, .ja, .nein] ∧
-    ([101, 102, 103, 130, 131, 132, 142, 143, 144].map fun n => z10 ⟨n, none⟩) = [false, true, false, false, true, false, true, true, false] ∧
-    (['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].map fun c => z10 ⟨278, some c⟩) = [false, true, true, true, true, true, true, false] ∧
+    ([101, 102, 103, 130, 131, 132, 142, 143, 144].map fun n => z10 ⟨2026, 1, 1⟩ ⟨n, none⟩) = [.nein, .ja, .nein, .nein, .ja, .nein, .ja, .ja, .nein] ∧
+    (['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].map fun c => z10 ⟨2026, 1, 1⟩ ⟨278, some c⟩) = [.nein, .ja, .ja, .ja, .ja, .ja, .ja, .nein] ∧
     z11 ⟨31, some 'a'⟩ 2 = true := by
   decide
 
 /-- Stichtag 1. 9. 2021, die zehn Jahre des Abs 6 am Tag genau und einen Tag danach, die Ziffern der Einzelverständigung. -/
 theorem fsg_zeitraender :
     bestimmteTatsache .ja false ⟨2021, 9, 1⟩ ⟨2026, 12, 27⟩ = .ja ∧
-    wiederholt [⟨2016, 6, 1⟩] ⟨2016, 6, 1⟩ ⟨2026, 6, 1⟩ = .ja ∧ wiederholt [⟨2016, 5, 31⟩] ⟨2016, 5, 31⟩ ⟨2026, 6, 1⟩ = .nein ∧
-    jedeEinzelneTat 7 false = true ∧ jedeEinzelneTat 13 false = true ∧ jedeEinzelneTat 12 true = false ∧ jedeEinzelneTat 14 true = false ∧
-    jedeEinzelneTat 8 true = false ∧ jedeEinzelneTat 6 true = true ∧ jedeEinzelneTat 6 false = false := by
+    wiederholt [⟨2016, 6, 1⟩] ⟨2016, 6, 2⟩ ⟨2026, 6, 1⟩ = .ja ∧ wiederholt [⟨2016, 5, 30⟩] ⟨2016, 5, 31⟩ ⟨2026, 6, 1⟩ = .nein ∧
+    jedeEinzelneTat ⟨2026, 1, 1⟩ 7 false = .ja ∧ jedeEinzelneTat ⟨2026, 1, 1⟩ 13 false = .ja ∧ jedeEinzelneTat ⟨2026, 1, 1⟩ 12 true = .nein ∧ jedeEinzelneTat ⟨2026, 1, 1⟩ 14 true = .nein ∧
+    jedeEinzelneTat ⟨2026, 1, 1⟩ 8 true = .nein ∧ jedeEinzelneTat ⟨2026, 1, 1⟩ 6 true = .ja ∧ jedeEinzelneTat ⟨2026, 1, 1⟩ 6 false = .nein := by
+  decide +kernel
+
+/-- Die Fassungen vor den Stichtagen: 85 km/h im Ortsgebiet, §§ 278b StGB, Straßenrennen und die Verständigung am Tag davor offen; § 142 schon immer in Z 10. -/
+theorem fsg_alte_fassungen_offen :
+    z3a ⟨2021, 8, 31⟩ (nurTempo 85 true true) = .offen ∧ z3a ⟨2021, 9, 1⟩ (nurTempo 85 true true) = .ja ∧
+    z3 ⟨2021, 8, 31⟩ (nurTempo 85 true true) = .offen ∧ z3d ⟨2021, 8, 31⟩ { nurTempo 0 true true with strassenrennen := true } = .offen ∧
+    z10 ⟨2021, 7, 31⟩ ⟨278, some 'b'⟩ = .offen ∧ z10 ⟨2021, 8, 1⟩ ⟨278, some 'b'⟩ = .ja ∧ z10 ⟨2000, 1, 1⟩ ⟨142, none⟩ = .ja ∧
+    verstaendigungNoetig ⟨2019, 8, 31⟩ 1 = .offen ∧ verstaendigungNoetig ⟨2019, 9, 1⟩ 1 = .ja ∧
+    jedeEinzelneTat ⟨2019, 8, 31⟩ 7 false = .offen ∧ eintragungBleibt ⟨2019, 8, 31⟩ .ja = .offen := by
+  decide +kernel
+
+/-- Spätere Taten zählen nicht als frühere; eine neue Tat nach dem Tag der Beurteilung oder eine zweite nur vom selben Tag bleibt offen. -/
+theorem fsg_wiederholt_nur_vorher :
+    wiederholt [⟨2026, 3, 1⟩] ⟨2026, 1, 1⟩ ⟨2026, 6, 1⟩ = .nein ∧
+    wiederholt [⟨2026, 1, 1⟩] ⟨2026, 1, 1⟩ ⟨2026, 6, 1⟩ = .offen ∧
+    wiederholt [⟨2025, 1, 1⟩] ⟨2027, 1, 1⟩ ⟨2026, 6, 1⟩ = .offen ∧
+    wiederholt [⟨2025, 1, 1⟩, ⟨2026, 3, 1⟩] ⟨2026, 1, 1⟩ ⟨2026, 6, 1⟩ = .ja := by
   decide +kernel
 
 end AustrianLawLean.FSG.Zuverlaessigkeit7

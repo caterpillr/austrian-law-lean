@@ -1,4 +1,6 @@
 import AustrianLawLean.FSG.Mindestalter
+import AustrianLawLean.FSG.Stichtag
+import AustrianLawLean.Grundlagen.DatumZurueck
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.StVO.Alkohol
@@ -9,7 +11,8 @@ import AustrianLawLean.StVO.Alkohol
 Ab wann darf man welchen Führerschein haben, ab wann mit der Fahrschule beginnen, und was gilt beim Alkohol? Die Altersstufen selbst stehen in `FSG/Mindestalter`; hier werden sie aus dem Geburtsdatum
 gerechnet, dazu der Ausbildungsbeginn, die Lehrlinge zum Berufskraftfahrer und die 0,1-Promille-Grenze.
 
-Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0. § 6 (`NOR40188561`) FSG, Gesetzesnummer `10012723`.
+Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0. § 6 (`NOR40188561`) FSG, Gesetzesnummer `10012723`. Gelesen ist § 6 in der Fassung seit 1. März 2017; für frühere Zeiten sagt das Modell nichts.
+Der Ausbildungsbeginn antwortet davor `offen`.
 
 Außerdem zitiert, ohne die Paragraphen abzudecken: § 18 (`NOR40277408`) und § 18a (`NOR40216164`) FSG.
 
@@ -32,6 +35,12 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Befunde
 
+**Befund:** Wer am 29. Februar geboren ist, kann an einem einzelnen Tag nicht sicher sagen, ob die Fahrschule schon beginnen darf: Vorwärts vom Geburtsdatum und rückwärts vom Geburtstag gezählt ergeben
+sich verschiedene Tage (`fsg_beginn_schaltjahr`).
+
+**Befund:** Mit 19 Jahren, Klasse F und 0,3 Promille ist die 0,1-Promille-Grenze des Führerscheingesetzes verletzt, obwohl die Stufen der Straßenverkehrsordnung keinen Verstoß zeigen
+(`fsg_klasse_f_alkohol_neben_stvo`).
+
 **Befund:** § 6 Abs 5 gilt nach dem Wortlaut „abweichend von den Abs. 2 und 4“, obwohl Abs 4 durch BGBl. I Nr. 152/2005 entfallen ist. Die Verweisung wurde nicht angepasst; sie geht heute ins
 Leere. An den Regeln für Lehrlinge ändert das nichts.
 
@@ -39,6 +48,7 @@ Leere. An den Regeln für Lehrlinge ändert das nichts.
 
 * „Vollendung“ eines Lebensjahres mit dem Anfang des Geburtstags (Konvention des Repositories, `Grundlagen/Lebensalter`).
 * Der zweijährige Besitz der Klasse A2 zählt ab der Erteilung ohne Unterbrechung.
+* **Lesart:** „frühestens sechs Monate vor Vollendung“ wird sowohl vom Geburtsdatum vorwärts als auch vom Geburtstag rückwärts gezählt; gehen die Tage auseinander, bleibt es `offen`.
 * **Lesart:** Die Alkoholgrenze gilt für Inhaber der Klasse F bis 20 bei allen Fahrten mit Kraftfahrzeugen; der Wortlaut nennt keine Einschränkung auf Fahrzeuge der Klasse F.
 
 ## Nicht modelliert
@@ -62,9 +72,12 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.FSG.Mindestalter (Klasse Ausnahmen mindestalter ausbildungsbeginnMonate)
 open AustrianLawLean.StVO.Alkohol (Messung uebersteigt)
 
-/-- Ist das Lebensalter von `monate` Monaten am `tag` erreicht? -/
-def monateErreicht (geb tag : Datum) (monate : Nat) : Bool :=
-  Datum.le (Datum.plusMonate geb monate) tag
+/-- Ist am `tag` der früheste Zeitpunkt ‚`davor` Monate vor Vollendung des `jahre`-ten Lebensjahres‘ erreicht? Gezählt wird vorwärts vom Geburtsdatum und rückwärts vom Geburtstag; gehen beide
+    auseinander (29. Februar), ist es `offen`. -/
+def vorVollendung (geb tag : Datum) (jahre davor : Nat) : Wertung :=
+  let vorwaerts := Datum.le (Datum.plusMonate geb (jahre * 12 - davor)) tag
+  let rueckwaerts := Datum.le (Grundlagen.DatumZurueck.monateZurueck (Datum.geburtstag geb jahre) davor) tag
+  if vorwaerts == rueckwaerts then ofBool vorwaerts else .offen
 
 /-- § 6 Abs 1: Ist am `tag` das Mindestalter für die Klasse erreicht? Die Ausnahmen wie in `FSG.Mindestalter`; die übrigen Voraussetzungen der Erteilung bleiben unberührt.
 
@@ -110,9 +123,11 @@ def beginnMonate (k : Klasse) (a : Ausnahmen) (lehrling : Bool) : Nat :=
   | .B | .C => if lehrling then min (ausbildungsbeginnMonate k a) (17 * 12 - 6) else ausbildungsbeginnMonate k a
   | _ => ausbildungsbeginnMonate k a
 
-/-- § 6 Abs 2: Darf die Ausbildung in der Fahrschule am `tag` beginnen? -/
-def ausbildungAlterErfuellt (geb tag : Datum) (k : Klasse) (a : Ausnahmen) (lehrling : Bool) : Bool :=
-  monateErreicht geb tag (beginnMonate k a lehrling)
+/-- § 6 Abs 2: Darf die Ausbildung in der Fahrschule am `tag` beginnen? Vor dem 1. März 2017 `offen`. -/
+def ausbildungAlterErfuellt (geb tag : Datum) (k : Klasse) (a : Ausnahmen) (lehrling : Bool) : Wertung :=
+  let monate := beginnMonate k a lehrling
+  let jahre := (monate + 11) / 12
+  FSG.Stichtag.seit ⟨2017, 3, 1⟩ tag (vorVollendung geb tag jahre (jahre * 12 - monate))
 
 /-- § 6 Abs 3 Satz 1 und 2: Gilt die Grenze von 0,1 Promille? Bei Fahrten im Zuge der Ausbildung und für Inhaber der Klasse F bis zur Vollendung des 20. Lebensjahres.
 
@@ -135,8 +150,8 @@ def lehrfahrtAlterErfuellt (geb tag : Datum) : Bool :=
 /-- § 6 Abs 5 Z 3: Alter des Lehrlings für die theoretische (ab 17) oder die praktische Fahrprüfung (ab vier Monaten vor 18).
 
 * @key 10012723/p6/abs5/z3 -/
-def lehrlingPruefungAlterErfuellt (praktisch : Bool) (geb tag : Datum) : Bool :=
-  monateErreicht geb tag (if praktisch then 18 * 12 - 4 else 17 * 12)
+def lehrlingPruefungAlterErfuellt (praktisch : Bool) (geb tag : Datum) : Wertung :=
+  if praktisch then vorVollendung geb tag 18 4 else ofBool (Datum.vollendetAmAnfang geb tag 17)
 
 /-- Klasse A: mit 20 und zwei Jahren A2 ja, ohne A2 oder mit zu kurzem Besitz erst mit 24. -/
 theorem fsg_alter_klasse_a :
@@ -168,12 +183,12 @@ theorem fsg_alter_klasse_f :
 
 /-- Fahrschulbeginn: B ab 17,5, L17 ab 15,5, AM zwei Monate vor 15, A2 bei L17 ab 16; je am Grenztag und am Tag davor. -/
 theorem fsg_beginn_grenzen :
-    ausbildungAlterErfuellt ⟨2009, 1, 15⟩ ⟨2026, 7, 15⟩ .B Mindestalter.standard false = true ∧
-    ausbildungAlterErfuellt ⟨2009, 1, 15⟩ ⟨2026, 7, 14⟩ .B Mindestalter.standard false = false ∧
-    ausbildungAlterErfuellt ⟨2011, 1, 15⟩ ⟨2026, 7, 15⟩ .B { l17 := true } false = true ∧
-    ausbildungAlterErfuellt ⟨2011, 1, 15⟩ ⟨2026, 7, 14⟩ .B { l17 := true } false = false ∧
-    ausbildungAlterErfuellt ⟨2012, 1, 15⟩ ⟨2026, 11, 15⟩ .AM Mindestalter.standard false = true ∧
-    ausbildungAlterErfuellt ⟨2012, 1, 15⟩ ⟨2026, 11, 14⟩ .AM Mindestalter.standard false = false ∧
+    ausbildungAlterErfuellt ⟨2009, 1, 15⟩ ⟨2026, 7, 15⟩ .B Mindestalter.standard false = .ja ∧
+    ausbildungAlterErfuellt ⟨2009, 1, 15⟩ ⟨2026, 7, 14⟩ .B Mindestalter.standard false = .nein ∧
+    ausbildungAlterErfuellt ⟨2011, 1, 15⟩ ⟨2026, 7, 15⟩ .B { l17 := true } false = .ja ∧
+    ausbildungAlterErfuellt ⟨2011, 1, 15⟩ ⟨2026, 7, 14⟩ .B { l17 := true } false = .nein ∧
+    ausbildungAlterErfuellt ⟨2012, 1, 15⟩ ⟨2026, 11, 15⟩ .AM Mindestalter.standard false = .ja ∧
+    ausbildungAlterErfuellt ⟨2012, 1, 15⟩ ⟨2026, 11, 14⟩ .AM Mindestalter.standard false = .nein ∧
     beginnMonate .A2 Mindestalter.standard false = 210 ∧ beginnMonate .A2 { l17 := true } false = 192 := by
   decide
 
@@ -189,10 +204,10 @@ theorem fsg_lehrling_frueher :
 /-- Lehrlinge: Lehrfahrten und Theorie ab 17, Praxis ab 17 Jahren und 8 Monaten. -/
 theorem fsg_lehrling_pruefung :
     lehrfahrtAlterErfuellt ⟨2009, 4, 1⟩ ⟨2026, 4, 1⟩ = true ∧ lehrfahrtAlterErfuellt ⟨2009, 4, 1⟩ ⟨2026, 3, 31⟩ = false ∧
-    lehrlingPruefungAlterErfuellt false ⟨2009, 4, 1⟩ ⟨2026, 4, 1⟩ = true ∧
-    lehrlingPruefungAlterErfuellt false ⟨2009, 4, 1⟩ ⟨2026, 3, 31⟩ = false ∧
-    lehrlingPruefungAlterErfuellt true ⟨2009, 4, 1⟩ ⟨2026, 12, 1⟩ = true ∧
-    lehrlingPruefungAlterErfuellt true ⟨2009, 4, 1⟩ ⟨2026, 11, 30⟩ = false := by
+    lehrlingPruefungAlterErfuellt false ⟨2009, 4, 1⟩ ⟨2026, 4, 1⟩ = .ja ∧
+    lehrlingPruefungAlterErfuellt false ⟨2009, 4, 1⟩ ⟨2026, 3, 31⟩ = .nein ∧
+    lehrlingPruefungAlterErfuellt true ⟨2009, 4, 1⟩ ⟨2026, 12, 1⟩ = .ja ∧
+    lehrlingPruefungAlterErfuellt true ⟨2009, 4, 1⟩ ⟨2026, 11, 30⟩ = .nein := by
   decide
 
 /-- Alkohol: genau 0,1 Promille oder 0,05 mg/l sind erlaubt, darüber nicht; für Klasse F nur bis zum 20. Geburtstag, ohne Ausbildungsfahrt und ohne F gilt diese Grenze nicht. -/
@@ -208,6 +223,38 @@ theorem fsg_alkohol_grenzen :
 
 /-- Mit 17 genügt ohne die drei Merkmale nichts; die Klasse F ohne Einschränkung gibt es erst mit 18. -/
 theorem fsg_klasse_f_siebzehn : klasseFErfuellt ⟨2009, 3, 1⟩ ⟨2026, 3, 1⟩ .nein .nein .nein = .nein := by
+  decide
+
+/-- Am 29. Februar Geborene: an den Tagen zwischen den beiden Zählungen offen, davor nein, danach ja. -/
+theorem fsg_beginn_schaltjahr :
+    ausbildungAlterErfuellt ⟨2008, 2, 29⟩ ⟨2025, 8, 27⟩ .B Mindestalter.standard false = .nein ∧
+    ausbildungAlterErfuellt ⟨2008, 2, 29⟩ ⟨2025, 8, 28⟩ .B Mindestalter.standard false = .offen ∧
+    ausbildungAlterErfuellt ⟨2008, 2, 29⟩ ⟨2025, 8, 29⟩ .B Mindestalter.standard false = .ja ∧
+    ausbildungAlterErfuellt ⟨2012, 2, 29⟩ ⟨2026, 12, 28⟩ .AM Mindestalter.standard false = .offen ∧
+    ausbildungAlterErfuellt ⟨2012, 2, 29⟩ ⟨2026, 12, 29⟩ .AM Mindestalter.standard false = .ja ∧
+    ausbildungAlterErfuellt ⟨2008, 2, 29⟩ ⟨2024, 8, 28⟩ .B Mindestalter.standard true = .offen ∧
+    lehrlingPruefungAlterErfuellt true ⟨2008, 2, 29⟩ ⟨2025, 10, 28⟩ = .offen ∧
+    lehrlingPruefungAlterErfuellt true ⟨2008, 2, 29⟩ ⟨2025, 10, 29⟩ = .ja := by
+  decide +kernel
+
+/-- Geburtstage am 31.: Beide Zählungen fallen auf denselben Tag. -/
+theorem fsg_beginn_monatsende :
+    ausbildungAlterErfuellt ⟨2008, 8, 31⟩ ⟨2026, 2, 27⟩ .B Mindestalter.standard false = .nein ∧
+    ausbildungAlterErfuellt ⟨2008, 8, 31⟩ ⟨2026, 2, 28⟩ .B Mindestalter.standard false = .ja ∧
+    ausbildungAlterErfuellt ⟨2008, 5, 31⟩ ⟨2025, 11, 29⟩ .B Mindestalter.standard false = .nein ∧
+    ausbildungAlterErfuellt ⟨2008, 5, 31⟩ ⟨2025, 11, 30⟩ .B Mindestalter.standard false = .ja := by
+  decide +kernel
+
+/-- Vor dem 1. März 2017 sagt das Modell nichts zum Ausbildungsbeginn. -/
+theorem fsg_beginn_stichtag :
+    ausbildungAlterErfuellt ⟨1990, 1, 15⟩ ⟨2017, 2, 28⟩ .B Mindestalter.standard false = .offen ∧
+    ausbildungAlterErfuellt ⟨1990, 1, 15⟩ ⟨2017, 3, 1⟩ .B Mindestalter.standard false = .ja := by
+  decide +kernel
+
+/-- § 6 Abs 3 Satz 2 neben den Stufen der StVO: 19 Jahre, Klasse F, 0,3 Promille. -/
+theorem fsg_klasse_f_alkohol_neben_stvo :
+    verletztAlkoholGrenze false true ⟨2007, 5, 1⟩ ⟨2026, 12, 1⟩ (.blut 30) = true ∧
+    AustrianLawLean.StVO.Alkohol.stufe {} (.blut 30) = .keinVerstoss := by
   decide
 
 end AustrianLawLean.FSG.Mindestalter6

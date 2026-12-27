@@ -1,5 +1,6 @@
 import AustrianLawLean.FSG.Erteilung
 import AustrianLawLean.FSG.Mindestalter6
+import AustrianLawLean.FSG.Stichtag
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -7,7 +8,9 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Wer darf in Österreich den Führerschein beantragen, wo wohnt man, wenn man zwischen zwei Staaten pendelt, und bei wem bringt man den Antrag ein?
 
-Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0. § 5 (`NOR40216159`) FSG (in Kraft seit 1. August 2019), Gesetzesnummer `10012723`.
+Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0. § 5 (`NOR40216159`) FSG (in Kraft seit 1. August 2019), Gesetzesnummer `10012723`. Gelesen ist diese Fassung; für frühere Zeiten sagt
+das Modell nichts (vor dem 1. August 2019 nannte Abs 1 für die Einbringung bei der Behörde nur den Zahlencode 111). `antragErlaubt` antwortet vor dem 1. März 2017 `offen`, weil erst seither § 6 Abs 2 so
+lautet.
 
 § 5 Abs 1 FSG: „Ein Antrag auf Erteilung einer Lenkberechtigung darf unbeschadet des Abs. 1a nur gestellt werden, wenn der Antragsteller 1. seinen Wohnsitz im Sinne des Art. 12 der Richtlinie
 2006/126/EG über den Führerschein […] in Österreich hat (Abs. 2), 2. das für die Absolvierung der Fahrausbildung erforderliche Mindestalter (§ 6 Abs. 2) erreicht hat und 3. noch keine
@@ -40,6 +43,12 @@ VwGH, Rechtssätze zur Norm „FSG 1997 §5 Abs2“ (8 Treffer am 27. Dezember 2
 
 Unionsrecht (CELLAR, CELEX 32006L0126, Art 7 Abs 1 lit e, abgerufen am 27. Dezember 2026): Der Führerschein darf an Bewerber ausgestellt werden, die im Staat ihren ordentlichen Wohnsitz haben
 'oder nachweisen können, dass sie während eines Mindestzeitraums von sechs Monaten dort studiert haben'.
+
+## Befunde
+
+**Befund:** Wer mindestens 185 Tage in Österreich eine Schule oder Universität besucht, darf den Antrag auch ohne Wohnsitz stellen; Alter und fehlende Klasse bleiben Voraussetzungen (`fsg_antrag_faelle`).
+
+**Befund:** Für die Erfassung am nächsten Arbeitstag bleibt offen, ob der Samstag zählt (`fsg_erfassung_grenzen`).
 
 ## Annahmen
 
@@ -131,8 +140,8 @@ def wohnsitzBeiStudium (nurStudium : Bool) (frueher jetzt : Wertung) : Wertung :
 * @key 10012723/p5/abs1/z3
 * @key 10012723/p5/abs1a -/
 def antragErlaubt (wohnsitzHier : Wertung) (schuleUniTage : Nat) (geb tag : Datum) (k : Klasse) (a : Ausnahmen) (lehrling besitztKlasse : Bool) : Wertung :=
-  und (oder (ofBool (185 ≤ schuleUniTage)) wohnsitzHier)
-    (ofBool (Mindestalter6.ausbildungAlterErfuellt geb tag k a lehrling && !besitztKlasse))
+  FSG.Stichtag.seit ⟨2017, 3, 1⟩ tag (und (oder (ofBool (185 ≤ schuleUniTage)) wohnsitzHier)
+    (und (Mindestalter6.ausbildungAlterErfuellt geb tag k a lehrling) (ofBool (!besitztKlasse))))
 
 /-- Bei wem wird der Antrag eingebracht? -/
 inductive Einbringung where
@@ -254,6 +263,12 @@ theorem fsg_erfassung_raender :
     erfasstRechtzeitig (fun _ => false) ⟨2026, 3, 7⟩ ⟨2026, 3, 9⟩ = .ja ∧
     erfasstRechtzeitig (fun d => d == ⟨2026, 3, 6⟩) ⟨2026, 3, 5⟩ ⟨2026, 3, 7⟩ = .ja ∧
     erfasstRechtzeitig (fun _ => true) ⟨2026, 3, 5⟩ ⟨2026, 3, 6⟩ = .offen := by
+  decide +kernel
+
+/-- Vor dem 1. März 2017 sagt das Modell nichts zum Antrag. -/
+theorem fsg_antrag_stichtag :
+    antragErlaubt .ja 0 ⟨1990, 1, 1⟩ ⟨2017, 2, 28⟩ .B Mindestalter.standard false false = .offen ∧
+    antragErlaubt .ja 0 ⟨1990, 1, 1⟩ ⟨2017, 3, 1⟩ .B Mindestalter.standard false false = .ja := by
   decide +kernel
 
 end AustrianLawLean.FSG.Antrag5

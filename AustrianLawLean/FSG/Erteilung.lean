@@ -344,4 +344,24 @@ theorem mindestalter_voraussetzung :
     pruefe { klasse := .B, alterJahre := 18, entscheidung := ⟨2026, 12, 10⟩ } .mindestalter = .ja := by
   decide
 
+/-- § 3 Abs 1a, für jede Klasse: die vorausgesetzte Grundklasse; die übrigen setzen nichts voraus. -/
+theorem grundklasse_alle :
+    FSG.Klassen.alleKlassen.map grundklasse =
+      [none, none, none, none, none, some .B, some .B, some .C1, some .B, some .C, some .B, some .D1, some .B, some .D, none] := by
+  decide
+
+/-- § 3 Abs 1, 1a und 2: die sieben Voraussetzungen in dieser Reihenfolge; fehlen alle, werden alle genannt, sind die vom Gutachten
+    und den Wertungen abhängigen nicht beurteilt, werden genau diese als offen genannt. -/
+theorem ergebnis_gruende :
+    ergebnis { klasse := .CE, alterJahre := 10, entscheidung := ⟨2026, 12, 10⟩, entziehungEnde := some ⟨2027, 1, 1⟩,
+               gutachten := some { ausfertigung := ⟨2026, 11, 1⟩, ausspruch := some .nichtGeeignet },
+               verkehrszuverlaessig := .nein, fachlichBefaehigt := .nein, unterweisung := .nein } =
+      .nichtErteilbar [.mindestalter, .verkehrszuverlaessigkeit, .gesundheit, .befaehigung, .unterweisung, .vorbesitz, .entziehungsdauer] ∧
+    ergebnis { klasse := .B, alterJahre := 18, entscheidung := ⟨2026, 12, 10⟩ } =
+      .offen [.verkehrszuverlaessigkeit, .gesundheit, .befaehigung, .unterweisung] ∧
+    ergebnis { klasse := .B, alterJahre := 18, entscheidung := ⟨2026, 12, 10⟩,
+               gutachten := some { ausfertigung := ⟨2026, 11, 1⟩, ausspruch := none },
+               verkehrszuverlaessig := .ja, fachlichBefaehigt := .ja, unterweisung := .ja } = .offen [.gesundheit] := by
+  decide
+
 end AustrianLawLean.FSG.Erteilung

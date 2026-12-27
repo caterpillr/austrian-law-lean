@@ -8,7 +8,8 @@ import AustrianLawLean.FSG.Pruefung
 Wer händigt den vorläufigen Führerschein aus, wo gilt er, wohin kommt der neue Führerschein, und was muss man beim Fahren dabeihaben? Wann die Lenkberechtigung als erteilt gilt, die vier Wochen und
 der Feststellungsantrag stehen in `FSG/Pruefung`, die Bestätigung nach einem Verlust in `FSG/Meldungen`, die Alkoholgrenze in `StVO/Alkohol`.
 
-Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0. § 13 (`NOR40277339`) FSG, § 14 (`NOR40277402`) FSG, Gesetzesnummer `10012723`.
+Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0. § 13 (`NOR40277339`) FSG, § 14 (`NOR40277402`) FSG, Gesetzesnummer `10012723`. Gelesen sind diese Fassungen; für frühere Zeiten sagt das
+Modell nichts.
 
 § 13 Abs 1 Satz 2 und 3 FSG: „Nach der Fahrprüfung hat der Fahrprüfer dem Kandidaten den vorläufigen Führerschein für die Klasse(n) auszuhändigen, für die er die praktische Fahrprüfung bestanden hat
 oder die er bereits besitzt. Für den Fall, dass der Kandidat zur praktischen Fahrprüfung für die Klasse B mit einem Fahrzeug mit automatischer Kraftübertragung antritt ohne dass dies der Behörde
@@ -31,6 +32,9 @@ einwandfrei erkennen läßt, oder Beschädigungen oder Merkmale seine Vollständ
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Befunde
+
+**Befund:** Legt ein Lehrling zum Berufskraftfahrer die Prüfung für die Klasse C vor 18 ab, berechtigt der vorläufige Führerschein nicht zum Lenken dieser Klasse, weil die Lenkberechtigung noch nicht
+erteilt ist (`fsg_vorlaeufig_lehrling`).
 
 **Befund:** Der vorläufige Führerschein berechtigt nur zum Fahren in Österreich. Wer in den vier Wochen ins Ausland fahren will, kann sich nicht auf ihn stützen.
 
@@ -68,6 +72,7 @@ namespace AustrianLawLean.FSG.Fuehrerschein13
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.FSG.Klassen (Klasse)
 
 /-- § 13 Abs 1 Satz 2: Für welche Klasse ist der vorläufige Führerschein auszustellen? Für die bestandene und für bereits besessene Klassen.
 
@@ -86,14 +91,17 @@ inductive Aushaendigend where
 def aushaendigendeStelle (klasseB automatik vorherMitgeteilt : Bool) : Aushaendigend :=
   if klasseB && automatik && !vorherMitgeteilt then .behoerde else .fahrpruefer
 
-/-- § 13 Abs 2: Berechtigt der vorläufige Führerschein am Tag `heute` zum Lenken? Höchstens vier Wochen (nicht verlängerbar), bis zur Zustellung, mit amtlichem Lichtbildausweis, nur in Österreich
-    und nur für die Klasse.
+/-- § 13 Abs 2: Berechtigt der vorläufige Führerschein am Tag `heute` zum Lenken der Klasse `k`? Höchstens vier Wochen (nicht verlängerbar), bis zur Zustellung, mit amtlichem Lichtbildausweis, nur in
+    Österreich und nur für eine Klasse, deren Lenkberechtigung besteht: eine schon besessene oder eine, die nach `Pruefung.giltAlsErteilt` mit der bestandenen Prüfung erteilt ist (`alterJahre`:
+    Alter bei der praktischen Prüfung).
 
 * @key 10012723/p13/abs2/satz1
 * @key 10012723/p13/abs2/satz2
 * @key 10012723/p13/abs2/satz3 -/
-def vorlaeufigBerechtigt (aushaendigung heute : Datum) (zugestellt lichtbildausweis inOesterreich fuerDieseKlasse : Bool) : Bool :=
-  Pruefung.vorlaeufigGilt aushaendigung heute zugestellt lichtbildausweis && inOesterreich && fuerDieseKlasse
+def vorlaeufigBerechtigt (aushaendigung heute : Datum) (zugestellt lichtbildausweis inOesterreich : Bool) (k : Klasse) (bestanden besitztSchon : Bool) (alterJahre : Nat)
+    (berufskraftfahrerLehrling andereAusnahme : Bool) : Bool :=
+  Pruefung.vorlaeufigGilt aushaendigung heute zugestellt lichtbildausweis && inOesterreich &&
+    (besitztSchon || Pruefung.giltAlsErteilt k bestanden alterJahre berufskraftfahrerLehrling andereAusnahme)
 
 /-- § 13 Abs 3: Sind die Prüfungsergebnisse rechtzeitig im Register eingetragen? Spätestens am nächsten Arbeitstag, gezählt wie beim Erfassen des Antrags (`FSG/Antrag5`).
 
@@ -164,7 +172,7 @@ inductive Dokument where
 structure Fahrt where
   /-- Ist der Führerschein schon angekommen? -/
   fuehrerscheinErhalten : Bool
-  /-- Feuerwehrfahrzeug der Klassen C bis DE1 mit Lenkberechtigung B oder BE. -/
+  /-- Feuerwehrfahrzeug der Klassen C(C1), D(D1), CE(C1E) oder DE(D1E) mit Lenkberechtigung B oder BE. -/
   feuerwehrGross : Bool
   /-- Feuerwehr- oder Rettungsfahrzeug bis 5 500 kg nach § 1 Abs 3 Z 3. -/
   einsatzBis5500 : Bool
@@ -221,12 +229,20 @@ def abzuliefernEwr (ausgestellt : List Datum) : List Datum :=
 
 /-- Der vorläufige Führerschein: am 28. Tag noch, am 29. nicht; im Ausland, ohne Ausweis, nach der Zustellung oder für eine andere Klasse nie. -/
 theorem fsg_vorlaeufig_nur_inland :
-    vorlaeufigBerechtigt ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ false true true true = true ∧
-    vorlaeufigBerechtigt ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ false true true true = false ∧
-    vorlaeufigBerechtigt ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ false true false true = false ∧
-    vorlaeufigBerechtigt ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ false false true true = false ∧
-    vorlaeufigBerechtigt ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ true true true true = false ∧
-    vorlaeufigBerechtigt ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ false true true false = false := by
+    vorlaeufigBerechtigt ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ false true true .B true false 18 false false = true ∧
+    vorlaeufigBerechtigt ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ false true true .B true false 18 false false = false ∧
+    vorlaeufigBerechtigt ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ false true false .B true false 18 false false = false ∧
+    vorlaeufigBerechtigt ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ false false true .B true false 18 false false = false ∧
+    vorlaeufigBerechtigt ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ true true true .B true false 18 false false = false ∧
+    vorlaeufigBerechtigt ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ false true true .B false false 18 false false = false := by
+  decide +kernel
+
+/-- Lehrling mit 17 und Klasse C: nein, mit 18 ja; die schon besessene Klasse B bleibt berechtigt; eine andere Ausnahme nach Abs 1 sperrt. -/
+theorem fsg_vorlaeufig_lehrling :
+    vorlaeufigBerechtigt ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ false true true .C true false 17 true false = false ∧
+    vorlaeufigBerechtigt ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ false true true .C true false 18 true false = true ∧
+    vorlaeufigBerechtigt ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ false true true .B false true 17 true false = true ∧
+    vorlaeufigBerechtigt ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ false true true .AM true false 16 false true = false := by
   decide +kernel
 
 /-- Aushändigung, Zustellung und Ablieferung. -/

@@ -1,12 +1,14 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.FSG.Stichtag
 
 /-!
 # Fahrprüfungsverwaltung: Daten der theoretischen Prüfung (§ 11a FSG)
 
 Wer legt die Kandidaten an, wer wertet die Theorieprüfung aus, welche Daten fallen an und wann werden sie gelöscht?
 
-Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0. § 11a (`NOR40245589`) FSG (in Kraft seit 1. August 2022), Gesetzesnummer `10012723`.
+Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0. § 11a (`NOR40245589`) FSG (in Kraft seit 1. August 2022), Gesetzesnummer `10012723`. Gelesen ist diese Fassung; für frühere Zeiten sagt
+das Modell nichts. `fahrschuleZuLoeschen` antwortet für Prüfungen davor `offen`, weil die Fahrschule die Daten damals nur zwei Wochen aufbewahren sollte.
 
 § 11a Abs 1 FSG: „Die Organisation und Abwicklung der theoretischen Fahrprüfung, das Erstellen von Prüflisten und die automatisierte Zuweisung von Prüfungsfragen an die Kandidaten ist mittels
 automationsunterstützter Datenverarbeitung in Form einer zentralen Anwendung, für die der Verantwortliche gemäß § 16 Abs. 1 Z 1 zuständig ist, von einem von diesem bestellten Auftragsverarbeiter
@@ -138,7 +140,8 @@ def pruefdaten : List Pruefdatum :=
 /-- § 11a Abs 6 Satz 1: Muss die Fahrschule die Daten am `heute` gelöscht haben? Aufbewahrt wird bis 18 Monate nach der theoretischen Prüfung.
 
 * @key 10012723/p11a/abs6/satz1 -/
-def fahrschuleZuLoeschen (pruefung heute : Datum) : Bool := Datum.lt (Datum.plusMonate pruefung 18) heute
+def fahrschuleZuLoeschen (pruefung heute : Datum) : Wertung :=
+  FSG.Stichtag.seit ⟨2022, 8, 1⟩ pruefung (Wertung.ofBool (Datum.lt (Datum.plusMonate pruefung 18) heute))
 
 /-- § 11a Abs 6 Satz 2: Muss die Behörde am `heute` anonymisiert haben? Drei Jahre nach der Prüfung; am Stichtag selbst offen.
 
@@ -175,7 +178,8 @@ theorem fsg_pruefdaten_vollstaendig : pruefdaten.length = 11 ∧ pruefdaten.Nodu
 
 /-- Löschung bei der Fahrschule und Anonymisierung an den Grenzen, mit einer Prüfung am 31. 8. -/
 theorem fsg_loeschfristen_grenzen :
-    fahrschuleZuLoeschen ⟨2026, 8, 31⟩ ⟨2028, 2, 29⟩ = false ∧ fahrschuleZuLoeschen ⟨2026, 8, 31⟩ ⟨2028, 3, 1⟩ = true ∧
+    fahrschuleZuLoeschen ⟨2026, 8, 31⟩ ⟨2028, 2, 29⟩ = .nein ∧ fahrschuleZuLoeschen ⟨2026, 8, 31⟩ ⟨2028, 3, 1⟩ = .ja ∧
+    fahrschuleZuLoeschen ⟨2022, 7, 31⟩ ⟨2024, 6, 1⟩ = .offen ∧ fahrschuleZuLoeschen ⟨2022, 8, 1⟩ ⟨2024, 2, 2⟩ = .ja ∧
     behoerdeZuAnonymisieren ⟨2026, 8, 31⟩ ⟨2029, 8, 30⟩ = .nein ∧ behoerdeZuAnonymisieren ⟨2026, 8, 31⟩ ⟨2029, 8, 31⟩ = .offen ∧
     behoerdeZuAnonymisieren ⟨2026, 8, 31⟩ ⟨2029, 9, 1⟩ = .ja ∧ statistikErlaubt true true = .ja ∧ statistikErlaubt false true = .offen ∧
     statistikErlaubt true false = .offen := by

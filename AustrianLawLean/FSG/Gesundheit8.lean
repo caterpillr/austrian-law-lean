@@ -1,17 +1,23 @@
 import AustrianLawLean.FSG.Gutachten
+import AustrianLawLean.FSG.Stichtag
 
 /-!
 # Gesundheitliche Eignung: Ausspruch, Weiterfahren nach Fristablauf, Beobachtungsfahrt (§§ 8, 9 FSG)
 
 Die befristete Lenkberechtigung läuft ab, die neue ist noch nicht da: Darf man weiterfahren? Dazu die Ergänzungen zum ärztlichen Gutachten, die `FSG/Gutachten` noch nicht rechnet.
 
-Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0. § 8 (`NOR40277336`) FSG (in Kraft seit 24. April 2026), § 9 (`NOR40129849`) FSG, Gesetzesnummer `10012723`.
+Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0. § 8 (`NOR40277336`) FSG (in Kraft seit 24. April 2026), § 9 (`NOR40129849`) FSG, Gesetzesnummer `10012723`. Gelesen sind diese Fassungen; für frühere Zeiten sagt das Modell nichts. Die
+militärärztliche Feststellung (in Kraft seit 19. Jänner 2013) und die Gebührenbefreiung des Abs 2a (seit 1. August 2022) antworten davor `offen`.
 
 § 8 Abs 1 Satz 3 FSG: „Die militärärztliche Feststellung der gesundheitlichen Eignung zum Lenken eines Kraftfahrzeuges einer oder mehrerer Gruppe(n) gilt für die Dauer von 18 Monaten ab ihrer
 Ausstellung auch als solches ärztliches Gutachten.“
 
 § 8 Abs 2 Satz 2 FSG: „Wenn im Rahmen der amtsärztlichen Untersuchung eine sichere Entscheidung im Hinblick auf die gesundheitliche Eignung nicht getroffen werden kann, so ist erforderlichenfalls eine
 Beobachtungsfahrt anzuordnen.“
+
+§ 9 Abs 2 FSG: „Wenn das ärztliche Gutachten eine Beobachtung des zu Begutachtenden beim Handhaben von Betätigungsvorrichtungen eines bestimmten, für den Ausgleich einer Körperbehinderung
+umgebauten Kraftfahrzeuges erfordert, ist vor Erstellung des ärztlichen Gutachtens eine Beobachtungsfahrt anzuordnen; die erforderlichen entsprechenden technischen Umbauten sind bei der Erteilung der
+Lenkberechtigung vorzuschreiben.“
 
 § 8 Abs 2a FSG: „Personen, die aufgrund einer gesundheitlichen Beeinträchtigung eine befristete Lenkberechtigung erhalten und zu deren Verlängerung ein ärztliches Gutachten erbringen müssen, sind
 hinsichtlich der zur Erlangung des ärztlichen Gutachtens erforderlichen Schriften und der Ausstellung des neuen Führerscheines im Zuge dieser Verlängerung von Stempelgebühren und Verwaltungsabgaben
@@ -41,7 +47,36 @@ VwGH, Rechtssätze zur Norm „FSG 1997 §8 Abs5“ (9 Treffer am 27. Dezember 2
 * **VwGH 2004/11/0203** (16. November 2004, `ECLI:AT:VWGH:2004:2004110203.X02`): Der rechtzeitige Verlängerungsantrag zählt für das Weiterfahren; über die Voraussetzungen, auch die Gesundheit, ist
   zum Zeitpunkt der Entscheidung zu befinden.
 * **LVwG Oberösterreich LVwG-653228/3/JP** (26. August 2024, `ECLI:AT:LVWGOB:2024:LVwG.653228.3.JP`): War die befristete Lenkberechtigung zum Entscheidungszeitpunkt des Gerichts schon erloschen, darf über ihre
-  Entziehung nicht mehr abgesprochen werden; der Entziehungsbescheid wurde aufgehoben. Die Bestätigung nach § 8 Abs 5 war bis 21. Juli 2024 gültig, die Befristung endete am 21. Juni 2024.
+  Entziehung nicht mehr abgesprochen werden; der Entziehungsbescheid wurde aufgehoben. Die Bestätigung nach § 8 Abs 5 war bis 21. Juli 2024 gültig, die Befristung endete am 21. Juni 2024. Die Entscheidung erörtert Abs 5 Satz 3 nicht.
+
+## Spannungen
+
+### Weiterfahren nach Ablauf: Gilt das auch für die gesetzliche Fünfjahresfrist der Klassen C und D?
+**Art:** Höchstgericht
+
+**Wortlaut:** § 8 Abs 5 FSG: „durch den Ablauf einer Befristung erloschen“ (`NOR40277336`); die Klassen C(C1), CE(C1E), D(D1) und DE(D1E) darf man nach § 17a Abs 2 FSG nur für fünf Jahre erteilen.
+
+**Rechtsprechung:** VwGH 2008/11/0068, 20. Mai 2008 (`ECLI:AT:VWGH:2008:2008110068.X00`), zu einer ausländischen Lenkberechtigung: »In dieser Bestimmung sind die Voraussetzungen geregelt, unter denen Personen,
+deren Lenkberechtigung durch den Ablauf einer aus gesundheitlichen Gründen verfügten Befristung erloschen ist, noch für eine bestimmte Zeit berechtigt sind, Kraftfahrzeuge weiter zu lenken.«
+
+**Modell:** `FSG.Gesundheit8.weiterfahrRecht` folgt dem Wortlaut und unterscheidet den Grund der Befristung nicht. Ob der Satz auch die gesetzliche Befristung der Klassen C und D meint, ist nicht entschieden.
+
+### Entziehung nach Ablauf der Befristung: Die Entscheidungen nennen Abs 5 Satz 3 nicht
+**Art:** Gerichte
+
+**Wortlaut:** § 8 Abs 5 Satz 3 FSG: „Auf die im ersten Satz genannte Berechtigung sind die Bestimmungen gemäß §§ 24 ff über die Entziehung der Lenkberechtigung sinngemäß anzuwenden.“ (`NOR40277336`)
+
+**Rechtsprechung:** LVwG Oberösterreich LVwG-653228/3/JP, 26. August 2024 (`ECLI:AT:LVWGOB:2024:LVwG.653228.3.JP`): Nach dem Ablauf wird über die Entziehung nicht mehr abgesprochen. VwGH 2001/11/0284, 28. Mai 2002
+(`ECLI:AT:VWGH:2002:2001110284.X00`), zur damaligen Fassung ohne diesen Satz: »Am Erlöschen der Lenkberechtigung durch Zeitablauf hat auch die rechtzeitige Einbringung eines Verlängerungsantrages gemäß § 8 Abs. 5 FSG nichts geändert.« VwGH Ra 2018/11/0018, 8. Juli 2020
+(`ECLI:AT:VWGH:2020:RA2018110018.L00`): Verbietet der Entziehungsbescheid auch die Neuerteilung, »besteht nach wie vor ein rechtliches Interesse der Revisionswerberin an einer meritorischen Entscheidung über den Entziehungsbescheid«.
+
+**Modell:** `FSG.Gesundheit8.weiterfahrRecht` nimmt „nicht entzogen“ als Eingabe (`fsg_weiterfahren_grenzen`); ob nach dem Ablauf noch entzogen werden kann, rechnet es nicht.
+
+## Befunde
+
+**Befund:** Ein Gutachten, das die Beobachtung am umgebauten Fahrzeug verlangt, führt zur Beobachtungsfahrt, auch wenn die Eignung sonst schon sicher beurteilt ist (`fsg_gebuehren_und_auflagen`).
+
+**Befund:** Wer nur für eine bestimmte Zeit geeignet ist, ist nur dann „bedingt geeignet“, wenn dazu amtsärztliche Nachuntersuchungen erforderlich sind (`fsg_ausspruch_befristet`).
 
 ## Annahmen
 
@@ -65,7 +100,7 @@ VwGH, Rechtssätze zur Norm „FSG 1997 §8 Abs5“ (9 Treffer am 27. Dezember 2
 * @nicht-modelliert 10012723/p8/abs6/z5: Verordnungsermächtigung.
 * @nicht-modelliert 10012723/p8/abs6/s1: Einvernehmensregel für die Verordnung.
 * @nicht-modelliert 10012723/p9/abs1: Ob das Gutachten eine technische Beurteilung voraussetzt, ist selbst die Bedingung; die Folge ist das Sachverständigengutachten.
-* @nicht-modelliert 10012723/p9/abs2: Anordnung der Beobachtungsfahrt und Vorschreibung der Umbauten durch die Behörde.
+* § 9 Abs 2 zweiter Halbsatz: Die technischen Umbauten schreibt die Behörde bei der Erteilung vor.
 * @nicht-modelliert 10012723/p9/abs3/satz1: Das Fahrzeug der Beobachtungsfahrt rechnet `FSG/Gutachten` (`beobachtungsfahrzeugErlaubt`).
 * @nicht-modelliert 10012723/p9/abs5/satz1: Nachtrag von Kennzeichen und Fahrgestellnummer im Gutachten und Vermerk im Führerschein.
 
@@ -84,34 +119,46 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.FSG.Gutachten (Ausspruch ausspruchVon)
 open AustrianLawLean.FSGGV.Eignung (Teil)
 
-/-- § 8 Abs 1 Satz 3: Gilt die militärärztliche Feststellung am `tag` noch als ärztliches Gutachten? 18 Monate ab der Ausstellung, gerechnet wie beim Gutachten.
+/-- § 8 Abs 1 Satz 3: Gilt die militärärztliche Feststellung am `tag` noch als ärztliches Gutachten? 18 Monate ab der Ausstellung, gerechnet wie beim Gutachten; vor dem 19. Jänner 2013 `offen`.
 
 * @key 10012723/p8/abs1/satz3 -/
-def militaerfeststellungGilt (ausstellung tag : Datum) : Bool := FSG.Gutachten.gutachtenAktuell ausstellung tag
+def militaerfeststellungGilt (ausstellung tag : Datum) : Wertung :=
+  FSG.Stichtag.seit ⟨2013, 1, 19⟩ tag (ofBool (FSG.Gutachten.gutachtenAktuell ausstellung tag))
 
-/-- § 8 Abs 2 Satz 2: Ist eine Beobachtungsfahrt anzuordnen? Wenn keine sichere Entscheidung möglich ist und die Fahrt erforderlich ist.
+/-- § 8 Abs 2 Satz 2 und § 9 Abs 2: Ist eine Beobachtungsfahrt anzuordnen? Wenn keine sichere Entscheidung möglich und die Fahrt erforderlich ist, oder wenn das ärztliche Gutachten die Beobachtung am
+    umgebauten Kraftfahrzeug erfordert (`umbauBeobachtung`).
 
-* @key 10012723/p8/abs2/satz2 -/
-def beobachtungsfahrtAnzuordnen (sichereEntscheidung erforderlich : Wertung) : Wertung := und (nicht sichereEntscheidung) erforderlich
+* @key 10012723/p8/abs2/satz2
+* @key 10012723/p9/abs2 -/
+def beobachtungsfahrtAnzuordnen (sichereEntscheidung erforderlich umbauBeobachtung : Wertung) : Wertung :=
+  oder (und (nicht sichereEntscheidung) erforderlich) umbauBeobachtung
 
-/-- § 8 Abs 2a: Befreiung von Stempelgebühren und Verwaltungsabgaben im Zuge der Verlängerung einer wegen der Gesundheit befristeten Lenkberechtigung, zu der ein Gutachten nötig ist. -/
+/-- § 8 Abs 2a: Trifft die Befreiung zu? Bei der Verlängerung einer wegen der Gesundheit befristeten Lenkberechtigung, zu der ein Gutachten nötig ist. Befreit sind nur die Schriften für das Gutachten
+    und die Ausstellung des neuen Führerscheins, nicht andere Gebühren. -/
 def gebuehrenfrei (befristetWegenGesundheit gutachtenZurVerlaengerung : Bool) : Bool := befristetWegenGesundheit && gutachtenZurVerlaengerung
 
-/-- § 8 Abs 2a Satz 1: Fallen Stempelgebühren an? In den befreiten Fällen nicht; sonst sagt der Absatz nichts.
+/-- § 8 Abs 2a Satz 1: Fallen für die Schriften zum Gutachten und die Ausstellung des neuen Führerscheins Stempelgebühren an? In den befreiten Fällen nicht; sonst sagt der Absatz nichts, ebenso vor dem
+    1. August 2022 (`verlaengerung`: Tag der Verlängerung).
 
 * @key 10012723/p8/abs2a/satz1 -/
-def stempelgebuehrPflicht (befristetWegenGesundheit gutachtenZurVerlaengerung : Bool) : Wertung :=
-  if gebuehrenfrei befristetWegenGesundheit gutachtenZurVerlaengerung then .nein else .offen
+def stempelgebuehrPflicht (befristetWegenGesundheit gutachtenZurVerlaengerung : Bool) (verlaengerung : Datum) : Wertung :=
+  FSG.Stichtag.seit ⟨2022, 8, 1⟩ verlaengerung (if gebuehrenfrei befristetWegenGesundheit gutachtenZurVerlaengerung then .nein else .offen)
 
 /-- § 8 Abs 2a Satz 2: Der Kostenersatz für den neuen Führerschein bleibt auch in den befreiten Fällen zu leisten.
 
 * @key 10012723/p8/abs2a/satz2 -/
-def kostenersatzPflicht (befristetWegenGesundheit gutachtenZurVerlaengerung : Bool) : Wertung :=
-  if gebuehrenfrei befristetWegenGesundheit gutachtenZurVerlaengerung then .ja else .offen
+def kostenersatzPflicht (befristetWegenGesundheit gutachtenZurVerlaengerung : Bool) (verlaengerung : Datum) : Wertung :=
+  FSG.Stichtag.seit ⟨2022, 8, 1⟩ verlaengerung (if gebuehrenfrei befristetWegenGesundheit gutachtenZurVerlaengerung then .ja else .offen)
 
-/-- § 8 Abs 3 Z 2 letzter Halbsatz: Wer nur für eine bestimmte Zeit geeignet ist und amtsärztlich nachuntersucht werden muss, ist „bedingt“ und nicht „geeignet“. -/
-def teilBeiBefristeterAnnahme (t : Teil) (nurFuerBestimmteZeit : Bool) : Teil :=
-  if t == .erfuellt && nurFuerBestimmteZeit then .unterBedingungen else t
+/-- § 8 Abs 3 Z 2 letzter Halbsatz: Wer nur für eine bestimmte Zeit geeignet ist und amtsärztlich nachuntersucht werden muss (`nachuntersuchung`), ist „bedingt“ und nicht „geeignet“; ist die
+    Nachuntersuchung nicht festgestellt, bleibt es offen. -/
+def teilBeiBefristeterAnnahme (t : Teil) (nurFuerBestimmteZeit : Bool) (nachuntersuchung : Wertung) : Teil :=
+  if t == .erfuellt && nurFuerBestimmteZeit then
+    match nachuntersuchung with
+    | .ja => .unterBedingungen
+    | .nein => t
+    | .offen => .offen
+  else t
 
 /-- § 8 Abs 3 Satz 2 Z 1 bis 4: der Ausspruch.
 
@@ -120,8 +167,8 @@ def teilBeiBefristeterAnnahme (t : Teil) (nurFuerBestimmteZeit : Bool) : Teil :=
 * @key 10012723/p8/abs3/z2
 * @key 10012723/p8/abs3/z3
 * @key 10012723/p8/abs3/z4 -/
-def ausspruch8 (t : Teil) (nurFuerBestimmteZeit nurBestimmtesFahrzeug : Bool) : Option Ausspruch :=
-  ausspruchVon (teilBeiBefristeterAnnahme t nurFuerBestimmteZeit) nurBestimmtesFahrzeug
+def ausspruch8 (t : Teil) (nurFuerBestimmteZeit : Bool) (nachuntersuchung : Wertung) (nurBestimmtesFahrzeug : Bool) : Option Ausspruch :=
+  ausspruchVon (teilBeiBefristeterAnnahme t nurFuerBestimmteZeit nachuntersuchung) nurBestimmtesFahrzeug
 
 /-- § 8 Abs 4: Werden beim Lenken die vorgeschriebenen Auflagen verletzt?
 
@@ -200,23 +247,27 @@ theorem fsg_weiterfahren_grenzen :
 
 /-- Militärärztliche Feststellung: am Tag nach 18 Monaten nicht mehr. -/
 theorem fsg_militaer_18_monate :
-    militaerfeststellungGilt ⟨2025, 6, 10⟩ ⟨2026, 12, 10⟩ = true ∧ militaerfeststellungGilt ⟨2025, 6, 10⟩ ⟨2026, 12, 11⟩ = false := by
+    militaerfeststellungGilt ⟨2025, 6, 10⟩ ⟨2026, 12, 10⟩ = .ja ∧ militaerfeststellungGilt ⟨2025, 6, 10⟩ ⟨2026, 12, 11⟩ = .nein ∧
+    militaerfeststellungGilt ⟨2012, 1, 1⟩ ⟨2013, 1, 18⟩ = .offen ∧ militaerfeststellungGilt ⟨2012, 1, 1⟩ ⟨2013, 1, 19⟩ = .ja := by
   decide
 
 /-- Nur befristet geeignet heißt „bedingt geeignet“; „nicht geeignet“ und offen bleiben. -/
 theorem fsg_ausspruch_befristet :
-    ausspruch8 .erfuellt true false = some .bedingtGeeignet ∧ ausspruch8 .erfuellt false false = some .geeignet ∧
-    ausspruch8 .unterBedingungen false true = some .beschraenktGeeignet ∧ ausspruch8 .nichtErfuellt true false = some .nichtGeeignet ∧
-    ausspruch8 .offen true false = none := by
+    ausspruch8 .erfuellt true .ja false = some .bedingtGeeignet ∧ ausspruch8 .erfuellt true .nein false = some .geeignet ∧
+    ausspruch8 .erfuellt true .offen false = none ∧ ausspruch8 .erfuellt false .ja false = some .geeignet ∧
+    ausspruch8 .unterBedingungen false .nein true = some .beschraenktGeeignet ∧ ausspruch8 .nichtErfuellt true .ja false = some .nichtGeeignet ∧
+    ausspruch8 .offen true .ja false = none := by
   decide
 
 /-- Gebühren, Auflagen, Bestätigung. -/
 theorem fsg_gebuehren_und_auflagen :
-    stempelgebuehrPflicht true true = .nein ∧ kostenersatzPflicht true true = .ja ∧ stempelgebuehrPflicht false true = .offen ∧
-    stempelgebuehrPflicht true false = .offen ∧ kostenersatzPflicht true false = .offen ∧ auflageVerletzt true true false = true ∧
+    stempelgebuehrPflicht true true ⟨2026, 1, 1⟩ = .nein ∧ kostenersatzPflicht true true ⟨2026, 1, 1⟩ = .ja ∧ stempelgebuehrPflicht false true ⟨2026, 1, 1⟩ = .offen ∧
+    stempelgebuehrPflicht true false ⟨2026, 1, 1⟩ = .offen ∧ kostenersatzPflicht true false ⟨2026, 1, 1⟩ = .offen ∧
+    stempelgebuehrPflicht true true ⟨2022, 7, 31⟩ = .offen ∧ kostenersatzPflicht true true ⟨2022, 8, 1⟩ = .ja ∧ auflageVerletzt true true false = true ∧
     auflageVerletzt true true true = false ∧ auflageVerletzt false true false = false ∧ auflageVerletzt true false false = false ∧
     bestaetigungAuszustellen ⟨2026, 7, 12⟩ ⟨2026, 7, 12⟩ = true ∧ bestaetigungAuszustellen ⟨2026, 7, 12⟩ ⟨2026, 7, 13⟩ = false ∧
-    beobachtungsfahrtAnzuordnen .nein .ja = .ja ∧ beobachtungsfahrtAnzuordnen .ja .ja = .nein ∧ beobachtungsfahrtAnzuordnen .nein .offen = .offen := by
+    beobachtungsfahrtAnzuordnen .nein .ja .nein = .ja ∧ beobachtungsfahrtAnzuordnen .ja .ja .nein = .nein ∧ beobachtungsfahrtAnzuordnen .nein .offen .nein = .offen ∧
+    beobachtungsfahrtAnzuordnen .ja .nein .ja = .ja ∧ beobachtungsfahrtAnzuordnen .ja .ja .offen = .offen := by
   decide
 
 /-- Beobachtungsfahrt: Begleitung, Sachverständiger, Ausgleichfahrzeug, Fahrzeugwechsel. -/

@@ -123,7 +123,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -156,6 +156,7 @@ inductive Zeile
   | zweitePhaseB
   | zweitePhaseMotorrad
   | stufenAnordnung
+  | theoriepruefung
   | vorlaeufigerFuehrerschein
   | feststellungsbescheid
   | weiterfahrenBefristung
@@ -287,6 +288,7 @@ def dauer : Zeile → Dauer
   | .zweitePhaseB => .monate 12
   | .zweitePhaseMotorrad => .monate 14
   | .stufenAnordnung => .monate 4
+  | .theoriepruefung => .monate 18
   | .vorlaeufigerFuehrerschein => .wochen 4
   | .feststellungsbescheid => .wochen 2
   | .weiterfahrenBefristung => .monate 3
@@ -383,6 +385,7 @@ inductive Beginn
   | aufforderungAbholen
   | anordnungNachschulung
   | anordnungStufen
+  | bestandeneTheorie
   | aushaendigung
   | praktischePruefung
   | ablaufBefristung
@@ -448,6 +451,7 @@ def beginn : Zeile → Beginn
   | .nachschulung => .anordnungNachschulung
   | .zweitePhaseB | .zweitePhaseMotorrad => .erteilung
   | .stufenAnordnung => .anordnungStufen
+  | .theoriepruefung => .bestandeneTheorie
   | .vorlaeufigerFuehrerschein => .aushaendigung
   | .feststellungsbescheid => .praktischePruefung
   | .weiterfahrenBefristung => .ablaufBefristung
@@ -512,7 +516,7 @@ def frei : Zeile → Frei
   | .abfertigungErklaerung | .bvKasseBeitritt | .abfertigungTod => .ohneHeiligabend
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund => .offen
+  | .lenkerauskunft | .abschleppen | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -522,6 +526,13 @@ theorem wirkt_fuehrerschein (k : Grundlagen.Fristende.Fristkalender) (a e t : Da
     FSG.Mehrphasen4a.stichtag .b e = (dauer .zweitePhaseB).ab e ∧ FSG.Mehrphasen4a.stichtag .motorrad e = (dauer .zweitePhaseMotorrad).ab e ∧
     FSG.Mehrphasen4a.anordnungsFristEnde a = (dauer .stufenAnordnung).ab a := by
   exact ⟨rfl, rfl, rfl, rfl⟩
+
+/-- Führerschein: Nach mehr als zwölf Monaten seit der bestandenen Theorieprüfung rechnet `theorieGiltNoch` mit der Dauer der Tabelle
+    (Theorieprüfung ab dem 1. Oktober 2006). -/
+theorem wirkt_theoriepruefung (b t : Datum) (h1 : Datum.le t (Datum.plusMonate b 12) = false)
+    (h2 : Datum.lt t ⟨2002, 10, 1⟩ = false) (h3 : Datum.lt t ⟨2006, 10, 1⟩ = false) (h4 : Datum.lt b ⟨2006, 10, 1⟩ = false) :
+    FSG.Pruefung.theorieGiltNoch b t = FSG.Pruefung.fristVerschiebungOffen b ((dauer .theoriepruefung).ab b) t := by
+  simp [FSG.Pruefung.theorieGiltNoch, h1, h2, h3, h4, dauer, Dauer.ab]
 
 /-- Führerschein: vorläufiger Führerschein, Weiterfahren, Alter des Gutachtens und Befundfrist rechnen mit der Dauer der Tabelle. -/
 theorem wirkt_fuehrerschein_papiere (a antrag t : Datum) (ov : Grundlagen.Wertung.Wertung) :

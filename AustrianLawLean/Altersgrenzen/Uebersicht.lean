@@ -292,7 +292,10 @@ inductive Zeile
   | hundHalten
   | schilehrerSalzburg
   | waffeMitBewilligung
+  | lehrlingFahrschule
   | l17
+  | lehrlingTheorie
+  | lehrlingPraxis
   | wehrpflicht
   | privatpilot
   | sozialjahr
@@ -476,7 +479,10 @@ def alter : Zeile → Nat
   | .hundHalten => 16
   | .schilehrerSalzburg => 16
   | .waffeMitBewilligung => 16
+  | .lehrlingFahrschule => 16
   | .l17 => 17
+  | .lehrlingTheorie => 17
+  | .lehrlingPraxis => 17
   | .wehrpflicht => 17
   | .privatpilot => 17
   | .sozialjahr => 17
@@ -585,10 +591,14 @@ inductive Beginn
   | eintragungsende
   | betriebsversammlung
   | ausschreibung
+  | halbesJahrDanach
+  | achtMonateDanach
   deriving DecidableEq, Repr
 
 /-- Der Zeitpunkt jeder Zeile. -/
 def beginn : Zeile → Beginn
+  | .lehrlingFahrschule => .halbesJahrDanach
+  | .lehrlingPraxis => .achtMonateDanach
   | .ungeboren => .vorGeburt
   | .kindergartenpflicht => .september
   | .schulbeginn => .schuljahr
@@ -661,6 +671,7 @@ def nurAlter : Zeile → Bool
   | .ungeboren | .kindergartenpflicht | .schulbeginn | .grundwehrdienstEnde | .behandlung | .schutz207b | .wehrpflicht | .schulpflichtEnde | .ausbildungspflichtEnde
   | .alkohol | .waehlenEU | .waehlenLandtag | .gemeindeWaehlen | .gemeindeWaehlbar | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
   | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte | .waffeMitBewilligung
+  | .lehrlingFahrschule | .lehrlingTheorie | .lehrlingPraxis
   | .polizeiHeimbringen | .fingerabdruckLoeschungKind | .fingerabdruckLoeschungAlter | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radKindersitz | .tretrollerAllein | .radfahrausweis | .pflegeSpital | .radAllein | .rollschuheAllein | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .jungfamilieWien | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .nachtarbeitUntersuchung | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat => false
   | _ => true
 
@@ -691,6 +702,9 @@ def wirkt : Zeile → Nat → Bool
   | .motorradA1, n => Altersgrenzen.erreicht .fuehrerscheinA1 n
   | .vergehenPrivileg, n => Altersgrenzen.erreicht .keinVergehensprivilegJGG n
   | .l17, n => Altersgrenzen.erreicht .fuehrerscheinL17 n
+  | .lehrlingFahrschule, n => decide (FSG.Mindestalter6.ausbildungAlterErfuellt ⟨2010, 1, 15⟩ ⟨2010 + n, 7, 15⟩ .B {} true = ja)
+  | .lehrlingTheorie, n => decide (FSG.Mindestalter6.lehrlingPruefungAlterErfuellt false ⟨2010, 1, 15⟩ ⟨2010 + n, 1, 15⟩ = ja)
+  | .lehrlingPraxis, n => decide (FSG.Mindestalter6.lehrlingPruefungAlterErfuellt true ⟨2010, 1, 15⟩ ⟨2010 + n, 9, 15⟩ = ja)
   | .volljaehrig, n => Altersgrenzen.erreicht .volljaehrig n
   | .lehrvertrag, n => Altersgrenzen.erreicht .lehrvertragSelbststaendig n
   | .eigenhaendigTestament, n => Altersgrenzen.erreicht .testamentEigenhaendig n
@@ -811,6 +825,18 @@ theorem nachgetragen_ab (z : Zeile) (h : istNachgetragen z = true) (n : Nat) : w
       KKJHG.JungeErwachsene.jungerErwachsener, WKJHG.JungeErwachsene.jungerErwachsener]
     omega
 
+/-- Zeilen ‚Lehrling zum Berufskraftfahrer‘ (§ 6 Abs 5 FSG), Geburtstag am 15. 1. 2010: Fahrschule ab 16½, Theorieprüfung ab dem
+    17. Geburtstag, praktische Prüfung ab 17 Jahren und 8 Monaten; einen Tag davor jeweils nicht. -/
+theorem lehrling_berufskraftfahrer_grenzen :
+    FSG.Mindestalter6.ausbildungAlterErfuellt ⟨2010, 1, 15⟩ ⟨2026, 7, 14⟩ .B {} true = nein ∧
+    FSG.Mindestalter6.ausbildungAlterErfuellt ⟨2010, 1, 15⟩ ⟨2026, 7, 15⟩ .B {} true = ja ∧
+    FSG.Mindestalter6.ausbildungAlterErfuellt ⟨2010, 1, 15⟩ ⟨2026, 7, 15⟩ .C {} true = ja ∧
+    FSG.Mindestalter6.lehrlingPruefungAlterErfuellt false ⟨2010, 1, 15⟩ ⟨2027, 1, 14⟩ = nein ∧
+    FSG.Mindestalter6.lehrlingPruefungAlterErfuellt false ⟨2010, 1, 15⟩ ⟨2027, 1, 15⟩ = ja ∧
+    FSG.Mindestalter6.lehrlingPruefungAlterErfuellt true ⟨2010, 1, 15⟩ ⟨2027, 9, 14⟩ = nein ∧
+    FSG.Mindestalter6.lehrlingPruefungAlterErfuellt true ⟨2010, 1, 15⟩ ⟨2027, 9, 15⟩ = ja := by
+  decide +kernel
+
 /-- Zeile „24: Freifahrt endet“: Lehrlinge fahren noch bis zum Ende des Monats frei, in dem sie 24 werden. In der Schule zählt das Alter am Beginn des Schuljahres: Mit 23 gibt es die Bestätigung noch, mit 24 nicht mehr. -/
 theorem freifahrtEnde_lehrlinge_und_schule :
     beginn .freifahrtEnde = .monatsende ∧ FLAG.Lehrlingsfahrten.bis24 ⟨2003, 5, 20⟩ 2027 5 = true ∧ FLAG.Lehrlingsfahrten.bis24 ⟨2003, 5, 20⟩ 2027 6 = false ∧
@@ -902,7 +928,7 @@ def alleZeilen : List Zeile :=
    .integrationskurs, .schilehrerKaernten, .waehlenNR, .waehlenEU, .waehlenLandtag, .gemeindeWaehlen, .motorradA1, .traktor, .langsamFahrzeug,
    .vergehenPrivileg, .schutz207b, .alkohol, .segelschein, .fernpilot, .jagdkarte, .tattoo, .schoenheit, .feuerwerkF2,
    .betriebsratWaehlen, .volksbegehren, .familienbeihilfeAntrag, .rollerHelm, .aufsichtRad, .zugmaschineLangsam, .reitenAllein, .fuhrwerkLenken, .ausgehzeiten, .naechtigung, .tierAbgabe,
-   .hundHalten, .schilehrerSalzburg, .waffeMitBewilligung, .l17, .wehrpflicht, .privatpilot, .sozialjahr, .kinderbetreuungTirol, .volljaehrig, .lehrvertrag, .eigenhaendigTestament,
+   .hundHalten, .schilehrerSalzburg, .waffeMitBewilligung, .lehrlingFahrschule, .l17, .lehrlingTheorie, .lehrlingPraxis, .wehrpflicht, .privatpilot, .sozialjahr, .kinderbetreuungTirol, .volljaehrig, .lehrvertrag, .eigenhaendigTestament,
    .ehe, .waehlbarNR, .auto, .motorradA2, .lkwC1, .spielbank, .tabak, .schusswaffe, .drohneBetreiber, .berufspilot,
    .betriebsratWaehlbar, .gewerbe, .beamte, .wanderfuehrerVbg, .bergsportfuehrerSbg, .assistenzKinderbetreuungVbg, .lebendspende, .sterbeverfuegung, .keimzellspende, .spitalsbeitrag,
    .feuerwerkF3, .solarium, .landtagWaehlbar, .gemeindeWaehlbar, .wetten, .bordellZutritt, .ausbildungspflichtEnde, .arbeitsschutzEnde,
@@ -951,7 +977,7 @@ theorem anzahl_bis13 : (zeilenIn .bis13).length = 24 := by decide +kernel
 theorem anzahl_mit14 : (zeilenIn .mit14).length = 24 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 42 := by decide +kernel
+theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 45 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
 theorem anzahl_mit18 : (zeilenIn .mit18).length = 38 := by decide +kernel
@@ -991,7 +1017,7 @@ def thema : Zeile → Thema
     .betriebsratWaehlen | .sozialjahr | .kinderbetreuungTirol | .berufspilot | .betriebsratWaehlbar | .jugendvertrauensrat | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .arbeitsschutzEnde |
     .nachtruhe | .linienpilot | .mediator | .nachtarbeitUntersuchung => .arbeit
   | .radKindersitz | .tretrollerAllein | .radfahrausweis | .radAllein | .rollschuheAllein | .radhelm | .kindersitz | .ebikeHelm | .moped | .motorradA1 | .traktor | .langsamFahrzeug | .dreiradB | .rollerHelm |
-    .aufsichtRad | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .l17 | .auto | .motorradA2 | .lkwC1 | .motorradAVorbesitz | .alkoholKlasseF | .lkw | .motorradADirekt | .bus => .verkehr
+    .aufsichtRad | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .lehrlingFahrschule | .l17 | .lehrlingTheorie | .lehrlingPraxis | .auto | .motorradA2 | .lkwC1 | .motorradAVorbesitz | .alkoholKlasseF | .lkw | .motorradADirekt | .bus => .verkehr
   | .behandlung | .piercing | .tattoo | .schoenheit | .tabak | .lebendspende | .sterbeverfuegung | .keimzellspende |
     .spitalsbeitrag | .solarium | .sterilisation | .ivfFrau | .eizellenDritter | .ivfPartner => .gesundheitKoerper
   | .fingerabdruck | .passSelbst | .aufenthaltstitelAusfolgung | .deutschVorZuzug | .idAustria | .staatsbuergerschaft | .waehlenNR | .waehlenEU | .waehlenLandtag |

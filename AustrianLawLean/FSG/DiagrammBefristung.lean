@@ -14,6 +14,7 @@ Der Baum folgt § 8 Abs 5 FSG (`NOR40277336`). Er stimmt nach dem Ablauf der Bef
 
 * Ein abweisender Bescheid, der erst am Tag der Fahrt erlassen wird: Dann ist offen, ob die Fahrt davor lag.
 * Ein gesundheitliches Fahrverbot nach § 58 StVO und das Fahren im Ausland: Sie stehen unter dem Bild.
+* Ob die Regel auch bei der gesetzlichen Befristung der Klassen C und D gilt (siehe Spannungen in `FSG/Gesundheit8`); unter dem Bild steht ein Hinweis.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -73,7 +74,7 @@ def fragAbgelaufen : Frage := ⟨"abgelaufen", "Ist Ihre Befristung\nschon abgel
 def fragRechtzeitig : Frage := ⟨"rechtzeitig", "Haben Sie die Verlängerung\nnoch vor dem Ablauf beantragt?", Lage.rechtzeitig⟩
 def fragAbgewiesen : Frage := ⟨"abgewiesen", "Hat die Behörde Ihren Antrag\nschon mit Bescheid abgewiesen?", Lage.abgewiesen⟩
 def fragDreiMonate : Frage := ⟨"monate", "Sind seit dem Ablauf\nmehr als drei Monate vergangen?", Lage.dreiMonateVorbei⟩
-def fragVerschulden : Frage := ⟨"verschulden", "Lag es nicht an Ihnen, dass die\nVerlängerung nicht rechtzeitig kam?", Lage.ohneVerschulden⟩
+def fragVerschulden : Frage := ⟨"verschulden", "War die Verspätung\nohne Ihre Schuld?", Lage.ohneVerschulden⟩
 def fragOrt : Frage := ⟨"ort", "Fahren Sie in Österreich, in Ihrer\nbisherigen Klasse, und wurde Ihnen\ndie Berechtigung nicht entzogen?", Lage.inlandKlasseNichtEntzogen⟩
 
 def ortTeil : Baum := .frage fragOrt (.blatt .weiter) (.blatt .nichtHierNichtSo)

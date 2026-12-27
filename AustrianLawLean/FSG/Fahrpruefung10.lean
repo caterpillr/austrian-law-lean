@@ -7,7 +7,8 @@ import AustrianLawLean.FSG.Gesundheit8
 Was entfällt bei der Fahrprüfung, was muss die praktische Prüfung umfassen, was passiert bei Schummeln, und mit welchem Fahrzeug darf man antreten? Zulassung, Wartefristen und Wiedererteilung
 ohne Gutachten rechnet `FSG/Pruefung`.
 
-Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0. § 10 (`NOR40172239`) FSG, § 11 (`NOR40277401`), § 12 (`NOR40277338`), Gesetzesnummer `10012723`.
+Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0. § 10 (`NOR40172239`) FSG, § 11 (`NOR40277401`), § 12 (`NOR40277338`), Gesetzesnummer `10012723`. Gelesen sind diese Fassungen; für frühere Zeiten sagt das Modell
+nichts. Ausgenommen ist die Wiederholung der Theorieprüfung: `wiederholungNachTheorie` rechnet über `FSG/Pruefung` auch die älteren Sperren.
 
 § 10 Abs 3 FSG: „Der Nachweis der in Abs. 2 genannten Schulung entfällt für Bewerber, 1. die gemäß § 119 (in Landwirtschaftsschulen), § 120 (bei öffentlichen Dienststellen) oder § 122a KFG 1967
 (als Lehrling zum Berufskraftfahrer) ausgebildet wurden oder 2. die eine in einem Nicht-EWR-Staat erteilte gültige Lenkberechtigung für die betreffende Klasse besitzen oder besessen haben.“
@@ -30,6 +31,11 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Befund:** Die lange Sperre von 18 Monaten nach dem Schummeln bei der Theorieprüfung verlangt alle drei Merkmale zugleich: Hilfsmittel, Hilfe von außen und Abbruch oder negative Bewertung deshalb.
 Fehlt eines, gilt für eine nicht bestandene Prüfung die Wartezeit von zwölf Tagen.
+
+## Rechtsprechung
+
+* **VwGH Ra 2015/11/0019** (10. Juni 2015, `ECLI:AT:VWGH:2015:RA2015110019.L05`): »Das Absehen vom Erfordernis der erfolgreichen Ablegung der theoretischen Fahrprüfung ist folglich auf die in § 10 Abs. 4 zweiter und dritter Satz
+  FSG 1997 genannten Fallkonstellationen beschränkt.« Darum antwortet `theorieAbsehen` außerhalb dieser Fälle nicht `ja`.
 
 ## Annahmen
 
