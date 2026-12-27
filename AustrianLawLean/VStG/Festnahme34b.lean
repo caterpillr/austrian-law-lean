@@ -88,7 +88,7 @@ Die 24 Stunden des § 36 Abs 1 Satz 4 sind die des Art 4 Abs 5 PersFrBVG; das Mo
 ## Nicht modelliert
 
 * Die besonders geregelten Fälle der Festnahme außerhalb des § 35, § 35 SPG (Identitätsfeststellung), § 36 Abs 2 (Haftbedingungen nach
-  § 53c, Paket 2) und das Waffengebrauchsgesetz.
+  § 53c, Paket 2) und das Waffengebrauchsgesetz (siehe `WaffGG.Waffengebrauch`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -375,7 +375,7 @@ inductive Befugnis where
     Befugnisse oder Personen sagt § 39a nichts (`offen`).
     * @key 10005770/p39a/t1/satz1
     * @key 10005770/p39a/t1/satz2
-    * @nicht-modelliert 10005770/p39a/t1/satz3: Verweis auf das Waffengebrauchsgesetz 1969 -/
+    * @nicht-modelliert 10005770/p39a/t1/satz3: Verweis auf das Waffengebrauchsgesetz 1969, siehe `WaffGG.Waffengebrauch` -/
 def zwangErlaubt (organOeffSicherheit : Bool) (b : Befugnis) (verhaeltnismaessig angemessen menschenwuerdeSchonung : Wertung) : Wertung :=
   if organOeffSicherheit && b != .andere then und verhaeltnismaessig (und angemessen menschenwuerdeSchonung) else .offen
 

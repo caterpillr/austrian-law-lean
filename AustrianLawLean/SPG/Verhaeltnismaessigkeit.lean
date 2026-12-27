@@ -40,7 +40,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 28, 28a und 29
 ## Nicht modelliert
 
 * @nicht-modelliert p28a/abs1: siehe `SPG.Gefahrenabwehr`; Gefahrenerforschung.
-* Der Einsatz von Waffen (Waffengebrauchsgesetz 1969) und die Regeln für unmittelbaren Zwang in § 50 SPG.
+* Der Einsatz von Waffen (Waffengebrauchsgesetz 1969, siehe `WaffGG.Waffengebrauch`) und die Regeln für unmittelbaren Zwang in § 50 SPG.
 
 Keine Rechtsauskunft. Siehe README.
 -/
