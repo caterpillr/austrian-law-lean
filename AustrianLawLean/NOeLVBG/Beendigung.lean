@@ -54,6 +54,8 @@ gerechnet.
 
 * „Lebensjahr vollendet“ in lit f: Das Kalenderjahr ist das des 65. (68.) Geburtstags. Wer am 1. Jänner geboren ist, vollendet das Lebensjahr
   nach § 903 ABGB mit Beginn des Geburtstags; ob dann das Vorjahr gemeint ist, bleibt offen.
+* § 61 Abs 2 lit f und g nennen den ‚(unkündbaren)‘ Vertragsbediensteten in Klammern. Ob sie nur für Unkündbare gelten oder auch für
+  sie, sagt der Text nicht: Bei Unkündbaren trägt der Grund, bei anderen ist er `offen`.
 * Zum 50. Lebensjahr am Ende eines Tages: am Vortag des Geburtstags `offen` (wie im oberösterreichischen Modul).
 
 ## Befunde
@@ -116,8 +118,8 @@ def traegt : Grund → Wertung
   | .c vereinbart ok => if vereinbart && !ok then .ja else .nein
   | .d h => if h then .ja else .nein
   | .e w en => if en then .nein else w
-  | .f unkuendbar anfall ende => if unkuendbar && Datum.le anfall ende then .ja else .nein
-  | .g unkuendbar alt pension => if unkuendbar && alt then pension else .nein
+  | .f unkuendbar anfall ende => if Datum.le anfall ende then (if unkuendbar then .ja else .offen) else .nein
+  | .g unkuendbar alt pension => if alt then (if unkuendbar then pension else Wertung.und .offen pension) else .nein
   | .h w geburt beginn ende =>
       if zehnJahreVoll beginn ende then
         match hat50 geburt ende with
@@ -260,10 +262,12 @@ def verlustLoestAuf (vorbehalten verlorenAt verlorenErfasst restAt restErfasst :
 /-- Ausgewiesen (folgt aus der Definition von `grundAus`): Kein Grund allein führt zu „nein“. -/
 theorem noeEnde_grund_nie_nein (g : Grund) : grundAus g ≠ .nein := by unfold grundAus; split <;> decide
 
-/-- lit f und g setzen die Unkündbarkeit voraus; lit h schließt mit 50 Jahren und zehn Dienstjahren aus; lit i nur nach Ermahnung. -/
+/-- lit f und g: bei Unkündbaren trägt der Grund, bei anderen ist er offen; lit h schließt mit 50 Jahren und zehn Dienstjahren aus; lit i nur nach Ermahnung. -/
 theorem noeEnde_gruende_beispiele :
-    traegt (.f false ⟨2020, 1, 1⟩ ⟨2027, 1, 31⟩) = .nein ∧ traegt (.f true ⟨2020, 1, 1⟩ ⟨2027, 1, 31⟩) = .ja ∧
-    traegt (.g false true .ja) = .nein ∧ traegt (.g true true .ja) = .ja ∧ traegt (.g true false .ja) = .nein ∧
+    traegt (.f false ⟨2020, 1, 1⟩ ⟨2027, 1, 31⟩) = .offen ∧ traegt (.f false ⟨2027, 2, 1⟩ ⟨2027, 1, 31⟩) = .nein ∧
+    traegt (.f true ⟨2020, 1, 1⟩ ⟨2027, 1, 31⟩) = .ja ∧
+    traegt (.g false true .ja) = .offen ∧ traegt (.g false true .nein) = .nein ∧
+    traegt (.g true true .ja) = .ja ∧ traegt (.g true false .ja) = .nein ∧
     traegt (.h .ja ⟨1970, 1, 1⟩ ⟨2010, 1, 1⟩ ⟨2027, 6, 30⟩) = .nein ∧
     traegt (.h .ja ⟨1985, 1, 1⟩ ⟨2010, 1, 1⟩ ⟨2027, 6, 30⟩) = .ja ∧
     traegt (.i .ja false ⟨2027, 1, 1⟩) = .nein ∧ traegt (.i .ja true ⟨2025, 6, 17⟩) = .ja ∧

@@ -106,3 +106,10 @@ Keine Funde der Klasse 1 (verdrehte Ungleichung).
 | 14 | Doc-Kommentar von `Ende64.entlassung` an die Verwendung angepasst. |
 | 15 | Satznamen mit Vorsatz je Land (`noeEnde_`, `ooeEnde_`, `sbgEnde_`, `termin_`). |
 | zusätzlich | Suchworte der Rechtsprechungsabfrage in ‚…‘ statt „…“ (NÖ, Salzburg). |
+
+## Abschließende Durchsicht
+
+* § 61 Abs 2 lit f und g NÖ LVBG: „(unkündbare)“ steht im Text in Klammern; für kündbare Bedienstete ist der Grund jetzt `offen` statt `nein`
+  (Lesart im Kopf, Beispiele in `noeEnde_gruende_beispiele`).
+* § 64 Abs 5 Salzburger L-VBG: Dass „Kündigung (§ 66)“ auch die eigene Kündigung meint, steht jetzt als Lesart mit Gegenlesart im Kopf und in
+  der Antwort von `frage_sbg_ausbildung`. Frage `frage_sbg_frau` sprachlich berichtigt.

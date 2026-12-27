@@ -67,3 +67,8 @@ beim Zaun) stimmen mit dem Modell überein, ausgenommen Fund 1. Klasse 1: kein F
 | 9 | Verweis auf die Eingabe `wanderweg` ersetzt. |
 | 10 | Beide Modultabellenzeilen berichtigt. |
 | 11 | § 7 Abs 5 VbgStrG eigens mit seinem Vorbehalt geführt. |
+
+## Abschließende Durchsicht
+
+* `frage_vbg_acker`: Die Antwort nennt jetzt die Frist von zwei Jahren ab Kenntnis (§ 38 Abs 7).
+* K-StrG §§ 73 und 74 (Verweise, Umsetzungshinweise) im RIS nachgelesen: ohne Wirkung auf die modellierten Bestimmungen.

@@ -73,14 +73,15 @@ theorem frage_noe_sonderurlaub :
 open AustrianLawLean.SbgLVBG.Beendigung in
 /-- **Frage:** Das Land Salzburg hat mir eine Weiterbildung um 4 800 € bezahlt (Schwelle: 2 100 €, Ausbildung nach der Novelle von 2020).
 Ich kündige selbst, und mein Dienstverhältnis endet zwölf volle Monate nach der Weiterbildung. Muss ich alles zurückzahlen?
-**Antwort:** Nein, drei Viertel: 3 600 €. Gezählt wird bis zum Ende des Dienstverhältnisses (nach der Kündigungsfrist), und je vollem Monat
-fällt ein Achtundvierzigstel weg (§ 64 Abs 5). -/
+**Antwort:** Nein, höchstens drei Viertel: 3 600 €. Gezählt wird bis zum Ende des Dienstverhältnisses (nach der Kündigungsfrist), und je vollem Monat
+fällt ein Achtundvierzigstel weg (§ 64 Abs 5). Dass auch die eigene Kündigung zum Ersatz führt, ist eine Lesart: Das Gesetz verweist auf
+§ 66, der nur die Kündigung durch das Land regelt. -/
 theorem frage_sbg_ausbildung :
     ausbildungskostenErsatz ⟨2027, 3, 1⟩ true 480000 300000 12 .sonstigeKuendigung = some 360000 := by decide
 
 open AustrianLawLean.SbgLVBG.Beendigung in
 /-- **Frage:** Ich bin in Salzburg eine Frau, noch nicht im Regelpensionsalter der Männer, und werde wegen Erreichens des Pensionsalters
-gekündigt. Die Pension ist noch nicht angefallen. Ende ich trotzdem mit dem Ablauf der Kündigungsfrist?
+gekündigt. Die Pension ist noch nicht angefallen. Endet mein Dienstverhältnis trotzdem mit dem Ablauf der Kündigungsfrist?
 **Antwort:** Nein, die Kündigung wirkt erst mit dem tatsächlichen Anfall der Pension (§ 66 Abs 2b). -/
 theorem frage_sbg_frau :
     wirksamAb ⟨2027, 1, 15⟩ ⟨2027, 3, 31⟩ true true true none = some .nochNicht := by decide

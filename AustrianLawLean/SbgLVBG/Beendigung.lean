@@ -48,6 +48,8 @@ für Ausbildungen nach dem Inkrafttreten von LGBl. Nr. 78/2020 (Eingabe `nachNov
 ## Lesarten
 
 * § 66 Abs 2b „Eine vor Erreichen … gestützte Kündigung“: maßgeblich ist das Alter beim Ausspruch (Eingabe `vorMaennlichemAlter`).
+* § 64 Abs 5 „Kündigung (§ 66)“: Das Modell liest darunter auch die Kündigung durch die Bediensteten (`sonstigeKuendigung`).
+  Gegenlesart: § 66 regelt nur die Kündigung durch den Dienstgeber, dann löst die eigene Kündigung keinen Ersatz aus.
 * Der Ersatz wird auf ganze Cent abgerundet (`ausbildungskostenErsatz`); das Gesetz sagt nichts zur Rundung.
 * „Ein Achtundvierzigstel für jeden Monat“: gezählt werden volle Monate (Eingabe).
 

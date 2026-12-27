@@ -29,8 +29,9 @@ theorem frage_vbg_zufahrt_kauf :
 
 /-- **Frage:** Der Straßenbau in Vorarlberg schneidet Ihren Acker so ab, dass Sie ihn nicht mehr sinnvoll bewirtschaften können, und
 Zufahrten wären dem Straßenerhalter nicht zumutbar. Bekommen Sie trotzdem Geld, wenn er keine baut?
-**Antwort:** Ja. Die Entschädigung hängt nur daran, dass keine Vorkehrungen getroffen werden und eine zweckmäßige Bewirtschaftung
-nicht mehr möglich ist. -/
+**Antwort:** Ja. Es kommt darauf an, dass keine Vorkehrungen getroffen werden und eine zweckmäßige Bewirtschaftung nicht mehr möglich
+ist, nicht auf die Zumutbarkeit. Der Anspruch geht aber verloren, wenn Sie ihn nicht innerhalb von zwei Jahren ab Kenntnis vom Schaden
+geltend machen (§ 38 Abs 7). -/
 theorem frage_vbg_acker :
     AustrianLawLean.VbgStrG.Erhaltung.entschaedigungBau ⟨2026, 6, 1⟩ false .ja = some .ja := by decide
 
