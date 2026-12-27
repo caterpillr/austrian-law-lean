@@ -119,8 +119,13 @@ def zielstrebig (ueberschritten verlaengerung : Nat) (covid frueherInZeit : Bool
   else .nein
 
 /-- § 16 Abs 3, zweiter Fall: Ausbildung mit vorgesehener Ausbildungszeit statt Studienabschnitten. `ueberschritten` zählt
-Ausbildungsjahre über der vorgesehenen Zeit, ohne die nach Abs 6 gehemmten Zeiten. -/
-def ausbildungZielstrebig (ueberschritten : Nat) : Bool := decide (ueberschritten ≤ 1)
+Ausbildungsjahre über der vorgesehenen Zeit, ohne die nach Abs 6 gehemmten Zeiten. `covid`: vor der Altersgrenze begonnen,
+Verlängerung um ein Ausbildungsjahr (Abs 8b Satz 2). `verlaengert`: Es gibt Zeiten nach Abs 5. Dort steht die Verlängerung nur
+in Semestern; wie sie auf Ausbildungsjahre wirkt, sagt der Text nicht (dann `offen`). -/
+def ausbildungZielstrebig (ueberschritten : Nat) (covid verlaengert : Bool) : Wertung :=
+  if ueberschritten ≤ 1 + (if covid then 1 else 0) then .ja
+  else if verlaengert then .offen
+  else .nein
 
 /-- § 16 Abs 5: Semester Verlängerung für eine Studienbehinderung von `monate` Monaten (je volle drei Monate eines). -/
 def verlaengerungSemester (monate : Nat) : Nat := monate / 3
@@ -183,7 +188,9 @@ theorem anspruch_beispiele :
     anspruch musterkind ⟨2021, 9, 30⟩ = .offen ∧
     anspruch { musterkind with toetungsurteil := some ⟨2022, 1, 1⟩ } ⟨2022, 1, 1⟩ = .nein ∧
     anspruch { musterkind with toetungsurteil := some ⟨2022, 1, 2⟩ } ⟨2022, 1, 1⟩ = .ja ∧
-    ausbildungZielstrebig 1 = true ∧ ausbildungZielstrebig 2 = false := by decide
+    ausbildungZielstrebig 1 false false = .ja ∧ ausbildungZielstrebig 2 false false = .nein ∧
+    ausbildungZielstrebig 2 true false = .ja ∧ ausbildungZielstrebig 3 true false = .nein ∧
+    ausbildungZielstrebig 2 false true = .offen := by decide
 
 /-- § 16 Abs 3 bis 5 und 10, § 17: Beispiele an den Grenzen. -/
 theorem weitere_beispiele :

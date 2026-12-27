@@ -75,7 +75,7 @@ Drei als wirkungslos geführte Zeilen nachgelesen:
 | Fund | Was getan wurde |
 |---|---|
 | 1 | behoben: Feld `erloschenAm` |
-| 2 | behoben: `ausbildungZielstrebig` |
+| 2 | behoben: `ausbildungZielstrebig`; bei der Schlussprüfung um die Verlängerungen nach Abs 5 (offen) und Abs 8b Satz 2 ergänzt |
 | 3, 4 | behoben: Fragen ergänzt |
 | 5 | behoben: Feld `toetungsurteil` bei der Waise; § 18 Abs 2 bleibt unter „Nicht modelliert“ |
 | 6 | behoben |
