@@ -82,3 +82,7 @@ Rechtshilfeseite: 163 Verträge in vier Spalten (Zivil 91, Strafsachen 31, Ausli
 * Rechtshilfe: neun mehrseitige Übereinkommen zu Zivilsachen ergänzt (Fundstellen aus dem RIS), Hinweis auf EU-Verordnungen in Zivilsachen,
   Hinweis, warum Serbien nur bei den früheren Staaten steht, und auf den Vertrag mit der Sowjetunion.
 * Die erzeugte Lean-Datei heißt `…Liste.lean`: Die Verträge zählen nicht als formalisierte Gruppe, weil ihr Inhalt nicht erfasst ist.
+
+## Gate
+
+Volles Gate am 27. Dezember 2026 auf `a89c872c3`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
