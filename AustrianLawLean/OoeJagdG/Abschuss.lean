@@ -76,7 +76,8 @@ open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 /-- Inkrafttreten (§ 91 Abs 1). -/
 def geltungAb : Datum := ⟨2024, 4, 1⟩
 
-/-- § 45 Abs 1 und 2: Braucht der Abschuss einen Abschussplan? Schalenwild außer Schwarzwild; `planfreiAbs2`: Schmalspießer,
+/-- § 45 Abs 1 und 2: Braucht der Abschuss nach diesen Absätzen einen Abschussplan? Eine Verordnung nach Abs 7 kann weitere
+    Wildarten erfassen (nicht gerechnet). Schalenwild außer Schwarzwild; `planfreiAbs2`: Schmalspießer,
     Kahlwild oder Hirsch der Klasse III in einem Jagdgebiet, in dem Rotwild nur Wechselwild ist, oder außerhalb der
     Rotwild-Kerngebiete. -/
 def planNoetig (schalenwild schwarzwild planfreiAbs2 : Bool) : Bool := schalenwild && !schwarzwild && !planfreiAbs2
@@ -89,12 +90,12 @@ def hirschEntnahmeSchranke (stueck alttiere : Nat) : Bool :=
 
 /-- § 45 Abs 3 Satz 1: Anzeige bis 15. April. -/
 def anzeigeRechtzeitig (jahr : Nat) (tag : Datum) : Option Wertung :=
-  if Datum.le geltungAb tag then some (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 4, 15⟩ tag) else none
+  if Datum.le geltungAb tag && Datum.le geltungAb ⟨jahr, 4, 15⟩ then some (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 4, 15⟩ tag) else none
 
 /-- § 45 Abs 3 Satz 2: Höchstgrenze bei verspäteter Begehung: längstens bis 1. Juni. Die Voraussetzung (Begehung wegen der Witterung
     nicht rechtzeitig möglich) und die Frist von drei Tagen nach der frühestmöglichen Begehung prüft die Funktion nicht. -/
 def spaetestens1Juni (jahr : Nat) (tag : Datum) : Option Wertung :=
-  if Datum.le geltungAb tag then some (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 6, 1⟩ tag) else none
+  if Datum.le geltungAb tag && Datum.le geltungAb ⟨jahr, 6, 1⟩ then some (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 6, 1⟩ tag) else none
 
 /-- Ausgang der Acht-Wochen-Regeln. -/
 inductive Geltung where
@@ -112,8 +113,8 @@ inductive Geltung where
 def achtWochen : Nat := 56
 
 /-- § 45 Abs 3 Satz 3 und 4 und Abs 4 Satz 3: Die Frist läuft `beginn` (Ablauf der Anzeigefrist bzw. Einlangen), die Behörde hat
-    acht Wochen. `festsetzung` ist der Tag des Bescheids (`none`: keiner), `sonst` die Fiktion (`vorjahr` oder `angezeigt`). Das
-    Ende der Behördenfrist wird nicht verschoben (**Lesart**: kein Handeln der Partei), ein Bescheid am 57. Tag kommt zu spät. -/
+    acht Wochen. `festsetzung` ist der Tag des Bescheids (`none`: keiner), `sonst` die Fiktion (`vorjahr` oder `angezeigt`). Ob
+    sich ein freies Ende der Behördenfrist verschiebt, ist offen (zwischen rechnerischem und verschobenem Ende `none`). -/
 def planGeltung (beginn heute : Datum) (festsetzung : Option Datum) (sonst : Geltung) : Option Geltung :=
   if !Datum.le geltungAb beginn then none
   else
@@ -131,7 +132,9 @@ def planGeltung (beginn heute : Datum) (festsetzung : Option Datum) (sonst : Gel
         | .offen => none
 
 /-- § 46 Abs 1: Meldefrist für Schalenwild: zwei Wochen ab Abschuss, bei tot aufgefundenem Schwarzwild (nur dieses Schalenwild
-    nennt der Satz) ab dem Auffinden. `none` auch für eine Meldung vor dem Ereignis. -/
+    nennt der Satz) ab dem Auffinden. `none` auch für eine Meldung vor dem Ereignis. Gilt nicht, wo das Gesetz die Meldung
+    unverzüglich verlangt: Abschuss nach § 46 Abs 4 (kümmerndes, verletztes, verwaistes Wild) und Abschuss in einer geschützten
+    Kulturfläche (§ 43 Abs 1). -/
 def meldungSchalenwild (ereignis meldung : Datum) : Option Wertung :=
   if Datum.le geltungAb ereignis && Datum.le ereignis meldung then
     some (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage ereignis 14) meldung)
@@ -226,7 +229,7 @@ def strafrahmenAm (stichtag : Datum) (x : Tat) : Option (Nat × Nat) :=
   amStichtag stichtag (strafrahmen x)
 
 /-- 31. März und 1. April 2024. -/
-theorem stichtag_grenze :
+theorem stichtag_grenze_ooe_abschuss :
     planNoetigAm ⟨2024, 3, 31⟩ true false false = none ∧ planNoetigAm ⟨2024, 4, 1⟩ true false false = some true := by decide
 
 end AustrianLawLean.OoeJagdG.Abschuss

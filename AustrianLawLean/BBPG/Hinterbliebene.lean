@@ -188,10 +188,12 @@ def abfertigungEhegatte (sterbetag : Datum) (versorgungsanspruch : Wertung) (leb
     | .offen => .offen
 
 /-- § 22 Abs 3 und 5: Abfertigung der Waise: 20 % (Halbwaise) oder 50 % (Vollwaise) der des Ehegatten. Kein Anspruch bei
-Versorgungsanspruch oder wenn sie nicht bei der Kinderzulage zu berücksichtigen war und nicht nachgeboren ist. -/
-def abfertigungWaise (versorgungsanspruch : Wertung) (kinderzulage nachgeboren vollwaise : Bool) (ehegattenbetrag : Nat) :
+Versorgungsanspruch oder wenn sie nicht bei der Kinderzulage zu berücksichtigen war und nicht nachgeboren ist. Für
+Sterbetage vor 2003 `offen`. -/
+def abfertigungWaise (sterbetag : Datum) (versorgungsanspruch : Wertung) (kinderzulage nachgeboren vollwaise : Bool) (ehegattenbetrag : Nat) :
     Ergebnis :=
-  if !(kinderzulage || nachgeboren) then .keiner
+  if lt sterbetag ⟨2003, 1, 1⟩ then .offen
+  else if !(kinderzulage || nachgeboren) then .keiner
   else match versorgungsanspruch with
     | .nein => .betrag (ehegattenbetrag * (if vollwaise then 50 else 20) / 100)
     | .ja => .keiner
@@ -215,9 +217,10 @@ theorem abfertigung_beispiele :
     abfertigungEhegatte ⟨2026, 1, 1⟩ .offen false true 24 200000 = .offen ∧
     abfertigungEhegatte ⟨2026, 1, 1⟩ .nein true true 24 200000 = .keiner ∧
     abfertigungEhegatte ⟨2002, 12, 31⟩ .nein false true 24 200000 = .offen ∧
-    abfertigungWaise .nein true false false 800000 = .betrag 160000 ∧ abfertigungWaise .nein false true true 800000 = .betrag 400000 ∧
-    abfertigungWaise .nein false false true 800000 = .keiner ∧ abfertigungWaise .offen true false true 800000 = .offen ∧
-    abfertigungWaise .ja true false true 800000 = .keiner := by
+    abfertigungWaise ⟨2026, 1, 1⟩ .nein true false false 800000 = .betrag 160000 ∧ abfertigungWaise ⟨2026, 1, 1⟩ .nein false true true 800000 = .betrag 400000 ∧
+    abfertigungWaise ⟨2026, 1, 1⟩ .nein false false true 800000 = .keiner ∧ abfertigungWaise ⟨2026, 1, 1⟩ .offen true false true 800000 = .offen ∧
+    abfertigungWaise ⟨2026, 1, 1⟩ .ja true false true 800000 = .keiner ∧
+    abfertigungWaise ⟨2002, 12, 31⟩ .nein true false false 800000 = .offen := by
   decide
 
 /-- § 18 Abs 1 bis 5: Beispiele. Ein Antrag genau sechs Monate nach dem Tod ist rechtzeitig. -/

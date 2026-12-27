@@ -106,9 +106,9 @@ def planNoetig (w : Wild) : Bool :=
 /-- § 82 Abs 2: Ist im Jagdjahr `jahrDerPeriode` der Rehwildplan vorzulegen? -/
 def rehwildVorlage (jahrDerPeriode : Nat) : Bool := jahrDerPeriode == 1 || jahrDerPeriode == 4 || jahrDerPeriode == 7
 
-/-- § 82 Abs 2: Vorlage bis 1. Februar im Kalenderjahr `jahr`. -/
+/-- § 82 Abs 2: Vorlage bis 1. Februar; `jahr` ist das Kalenderjahr des Fristtags. -/
 def vorlageRechtzeitig (jahr : Nat) (tag : Datum) : Option Wertung :=
-  if Datum.le geltungAb tag then some (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 2, 1⟩ tag) else none
+  if Datum.le geltungAb tag && Datum.le geltungAb ⟨jahr, 2, 1⟩ then some (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 2, 1⟩ tag) else none
 
 /-- Ausgang des § 82 Abs 4. -/
 inductive Verfuegung where
@@ -192,8 +192,12 @@ def erfuellung (art : Art) (festgesetzt erlegt nachAbs3 : Nat) : Erfuellung :=
 /-- § 84 Abs 1 Satz 2: „Jede Unterschreitung des Abschusses“ ist in der Abschussliste zu begründen. -/
 def begruendungNoetig (festgesetzt erlegt : Nat) : Bool := decide (erlegt < festgesetzt)
 
-/-- § 162 Abs 2 Z 14: Strafbar ist die Unterschreitung nur ohne triftigen Grund. -/
-def unterschreitungStrafbar (triftigerGrund : Wertung) : Wertung := triftigerGrund.nicht
+/-- § 162 Abs 2 Z 14: Die Unterschreitung eines Mindestabschusses ist nur ohne triftigen Grund strafbar. Gerechnet wird die Zahl,
+    nicht die Gliederung; `nein` heißt: keine Unterschreitung der Zahl. -/
+def unterschreitungStrafbar (art : Art) (festgesetzt erlegt : Nat) (triftigerGrund : Wertung) : Wertung :=
+  match art with
+  | .mindestabschuss => if erlegt < festgesetzt then triftigerGrund.nicht else .nein
+  | .hoechstabschuss => .nein
 
 /-- § 162 Abs 2: Geldstrafe von 36 bis 1 800 Euro, Ersatzfreiheitsstrafe von 24 Stunden bis vier Wochen (hier in Tagen). -/
 def strafrahmenEuro : Nat × Nat := (36, 1800)
@@ -201,16 +205,17 @@ def ersatzTage : Nat × Nat := (1, 28)
 
 /-- § 162 Abs 6: Wurde die Verfolgungshandlung binnen einem Jahr gesetzt? Woran der Beginn anknüpft, sagt der Absatz nicht:
     Eingabe `fristbeginn`. Ob sich ein freies Fristende verschiebt (der VwGH tut das bei § 31 VStG), ist für diesen Absatz nicht
-    entschieden: dazwischen `offen`. -/
+    entschieden: dazwischen `offen`. Die Jahresfrist des Abs 6 gilt nur für die dort genannten Übertretungen (§§ 78 bis 80, § 81
+    Abs 1 und 2, § 82 Abs 1, § 84 Abs 1, § 87). -/
 def verfolgbar (fristbeginn handlung : Datum) : Wertung :=
   rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre fristbeginn 1) handlung
 
 /-- § 85 Abs 3: Ändern darf die Jagdleitung nur binnen 14 Tagen ab der Eintragung; danach nur die Behörde. -/
 def jagdleiterAendert (tageSeitEintragung : Nat) : Bool := decide (tageSeitEintragung ≤ 14)
 
-/-- § 85 Abs 4: Übermittlung bis 1. Februar. -/
+/-- § 85 Abs 4: Übermittlung bis 1. Februar; `jahr` ist das Kalenderjahr des Fristtags, die Liste betrifft das Jagdjahr davor. -/
 def listeRechtzeitig (jahr : Nat) (tag : Datum) : Option Wertung :=
-  if Datum.le geltungAb tag then some (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 2, 1⟩ tag) else none
+  if Datum.le geltungAb tag && Datum.le geltungAb ⟨jahr, 2, 1⟩ then some (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 2, 1⟩ tag) else none
 
 /-- § 84 Abs 1: 20 % Toleranz, aufgerundet. -/
 theorem toleranz_aufgerundet : obergrenze 1 = 2 ∧ obergrenze 5 = 6 ∧ obergrenze 6 = 8 ∧ obergrenze 10 = 12 ∧ obergrenze 0 = 0 := by
@@ -242,7 +247,7 @@ example :
     verfuegung ⟨.rehwild, 2029, true, true, true, some ⟨2029, 4, 3⟩, ⟨2029, 5, 1⟩⟩ = none ∧
     verfuegung ⟨.rehwild, 2024, true, true, true, none, ⟨2024, 7, 3⟩⟩ = none ∧
     vorlageRechtzeitig 2028 ⟨2028, 2, 1⟩ = some .ja ∧ vorlageRechtzeitig 2028 ⟨2028, 2, 2⟩ = some .nein ∧
-    listeRechtzeitig 2028 ⟨2028, 2, 1⟩ = some .ja ∧ listeRechtzeitig 2024 ⟨2024, 2, 1⟩ = none := by
+    listeRechtzeitig 2028 ⟨2028, 2, 1⟩ = some .ja ∧ listeRechtzeitig 2024 ⟨2024, 2, 1⟩ = none ∧ listeRechtzeitig 2024 ⟨2024, 7, 10⟩ = none ∧ vorlageRechtzeitig 2024 ⟨2024, 7, 10⟩ = none := by
   decide +kernel
 
 /-- Pflichten, Erfüllung, Strafen. -/
@@ -255,7 +260,9 @@ example :
     erfuellung .hoechstabschuss 2 0 0 = .eingehalten ∧ erfuellung .hoechstabschuss 2 3 1 = .eingehalten ∧
     erfuellung .mindestabschuss 5 7 1 = .eingehalten ∧ erfuellung .mindestabschuss 5 8 1 = .ueberschritten ∧ erfuellung .hoechstabschuss 2 1 2 = .unmoeglich ∧
     begruendungNoetig 2 1 = true ∧ begruendungNoetig 2 2 = false ∧
-    unterschreitungStrafbar .ja = .nein ∧ unterschreitungStrafbar .nein = .ja ∧ unterschreitungStrafbar .offen = .offen ∧
+    unterschreitungStrafbar .mindestabschuss 5 4 .ja = .nein ∧ unterschreitungStrafbar .mindestabschuss 5 4 .nein = .ja ∧
+    unterschreitungStrafbar .mindestabschuss 5 4 .offen = .offen ∧ unterschreitungStrafbar .mindestabschuss 5 5 .nein = .nein ∧
+    unterschreitungStrafbar .hoechstabschuss 5 4 .nein = .nein ∧
     strafrahmenEuro = (36, 1800) ∧ ersatzTage = (1, 28) ∧
     jagdleiterAendert 14 = true ∧ jagdleiterAendert 15 = false := by
   decide
@@ -289,15 +296,15 @@ def begruendungNoetigAm (stichtag : Datum) (festgesetzt erlegt : Nat) : Option B
   amStichtag stichtag (begruendungNoetig festgesetzt erlegt)
 
 /-- `unterschreitungStrafbar` für den Tag `stichtag`; `none` vor `geltungAb`. -/
-def unterschreitungStrafbarAm (stichtag : Datum) (triftigerGrund : Wertung) : Option Wertung :=
-  amStichtag stichtag (unterschreitungStrafbar triftigerGrund)
+def unterschreitungStrafbarAm (stichtag : Datum) (art : Art) (festgesetzt erlegt : Nat) (triftigerGrund : Wertung) : Option Wertung :=
+  amStichtag stichtag (unterschreitungStrafbar art festgesetzt erlegt triftigerGrund)
 
 /-- `jagdleiterAendert` für den Tag `stichtag`; `none` vor `geltungAb`. -/
 def jagdleiterAendertAm (stichtag : Datum) (tageSeitEintragung : Nat) : Option Bool :=
   amStichtag stichtag (jagdleiterAendert tageSeitEintragung)
 
 /-- 3. und 4. Juli 2024. -/
-theorem stichtag_grenze :
+theorem stichtag_grenze_bgld_abschuss :
     begruendungNoetigAm ⟨2024, 7, 3⟩ 5 4 = none ∧ begruendungNoetigAm ⟨2024, 7, 4⟩ 5 4 = some true := by decide
 
 end AustrianLawLean.BgldJagdG.Abschuss

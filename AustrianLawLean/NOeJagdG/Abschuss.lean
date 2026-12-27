@@ -93,7 +93,9 @@ inductive Wild where
   deriving DecidableEq, Repr
 
 /-- § 81 Abs 1: Ist im Jahr `jahr` der Jagdperiode (1 = erstes Jahr) ein Abschussplan bis 31. März vorzulegen? Schalenwild außer
-    Schwarzwild im ersten, vierten und siebten Jahr, Auer- und Birkhahnen jährlich; nicht für Schalenwild in einem Wildgehege. -/
+    Schwarzwild im ersten, vierten und siebten Jahr, Auer- und Birkhahnen jährlich; nicht für Schalenwild in einem Wildgehege.
+    `false` heißt nur: nicht nach Abs 1. Die revierübergreifenden Abschüsse des Abs 1a (jährlich bis 31. März) sind nicht
+    gerechnet. -/
 def planPflicht (w : Wild) (jahr : Nat) (imWildgehege : Bool) : Bool :=
   match w with
   | .schalenwild => !imWildgehege && (jahr == 1 || jahr == 4 || jahr == 7)
@@ -103,7 +105,7 @@ def planPflicht (w : Wild) (jahr : Nat) (imWildgehege : Bool) : Bool :=
 /-- § 81 Abs 1: War die Vorlage am Tag `vorlage` im Kalenderjahr `jahr` rechtzeitig (bis längstens 31. März)? Ob sich ein freier 31. März
     verschiebt, sagt das Gesetz nicht: zwischen rechnerischem und verschobenem Ende `offen`. `none` vor der modellierten Fassung. -/
 def vorlageRechtzeitig (jahr : Nat) (vorlage : Datum) : Option Wertung :=
-  if Datum.le geltungAb vorlage then some (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 3, 31⟩ vorlage) else none
+  if Datum.le geltungAb vorlage && Datum.le geltungAb ⟨jahr, 3, 31⟩ then some (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 3, 31⟩ vorlage) else none
 
 /-- Ausgang des § 81 Abs 11 und 12. -/
 inductive Verfuegung where
@@ -159,9 +161,10 @@ def verfuegung (v : Vorlage) : Option Verfuegung :=
           | .nein => some .planGilt
           | .offen => none
 
-/-- § 83 Abs 1: Braucht der Abschuss dieser Wildart eine Abschussverfügung? (Wildgehege: Abs 7.) -/
+/-- § 83 Abs 1 und 7: Braucht der Abschuss dieser Wildart eine Abschussverfügung? Die Ausnahme des Abs 7 für Wildgehege nennt nur
+    Schalenwild. -/
 def verfuegungNoetig (w : Wild) (imWildgehege : Bool) : Bool :=
-  !imWildgehege && (w == .schalenwild || w == .auerBirkhahn)
+  w == .auerBirkhahn || (w == .schalenwild && !imWildgehege)
 
 /-- Ein Stück, das über die verfügte Zahl hinaus erlegt werden soll (§ 83 Abs 3 Z 1). -/
 structure Mehrstueck where
@@ -232,7 +235,7 @@ def ersatzMaxTage : Nat := 42
 /-- § 84 Abs 2 und 5: War die Abschussliste des Jagdjahres, das im Kalenderjahr `folgejahr - 1` endet, rechtzeitig eingetragen (bis
     15. Jänner)? `none` vor der modellierten Fassung. -/
 def listeRechtzeitig (folgejahr : Nat) (tag : Datum) : Option Wertung :=
-  if Datum.le geltungAb tag then some (rechtzeitigMitOderOhneVerschiebung ⟨folgejahr, 1, 15⟩ tag) else none
+  if Datum.le geltungAb tag && Datum.le geltungAb ⟨folgejahr, 1, 15⟩ then some (rechtzeitigMitOderOhneVerschiebung ⟨folgejahr, 1, 15⟩ tag) else none
 
 /-- § 81 Abs 11: Die Fiktion gibt es nur für Schalenwild. -/
 theorem plan_gilt_nur_schalenwild (v : Vorlage) (h : verfuegung v = some .planGilt) : v.wild = .schalenwild := by
@@ -298,7 +301,7 @@ example :
     planPflicht .schalenwild 1 true = false ∧ planPflicht .auerBirkhahn 2 false = true ∧
     planPflicht .schwarzwild 1 false = false ∧ planPflicht .sonstiges 1 false = false ∧
     verfuegungNoetig .schalenwild false = true ∧ verfuegungNoetig .auerBirkhahn false = true ∧
-    verfuegungNoetig .schwarzwild false = false ∧ verfuegungNoetig .schalenwild true = false := by
+    verfuegungNoetig .schwarzwild false = false ∧ verfuegungNoetig .schalenwild true = false ∧ verfuegungNoetig .auerBirkhahn true = true := by
   decide
 
 /-- Abweichungen und Verstöße, beide Seiten der Grenzen. -/
@@ -357,7 +360,7 @@ def abschussVerstossAm (stichtag : Datum) (verfuegt : Option Nat) (erlegt gedeck
   amStichtag stichtag (abschussVerstoss verfuegt erlegt gedeckt begruendet)
 
 /-- Letzter Tag davor und erster Tag der gerechneten Fassung. -/
-theorem stichtag_grenze :
+theorem stichtag_grenze_noe_abschuss :
     notabschussErlaubtAm ⟨2026, 2, 2⟩ true false = none ∧ notabschussErlaubtAm ⟨2026, 2, 3⟩ true false = some true := by decide
 
 end AustrianLawLean.NOeJagdG.Abschuss

@@ -43,7 +43,7 @@ Abgefragt am 27. Dezember 2026: `ris.py judikatur "BB-PG §16"` und `§17` (Just
 ## Nicht modelliert
 
 * § 16 Abs 6 (Hemmung durch Mutterschutz und Kinderbetreuung), Abs 7 (Vorbereitungszeit), Abs 11 und 12 (Einkünfte), Abs 13
-  (Verweis auf § 13 Abs 5 und § 18 Abs 2), Abs 14.
+  (nur § 13 Abs 5 gerechnet, § 18 Abs 2 Satz 2 und 3 nicht), Abs 14.
 * § 17 Abs 1 letzter Satz (§ 10 Abs 2 bis 4 sinngemäß: 75 % nach Verurteilung), Abs 2 (Wahlkinder, die nur der Beamte
   angenommen hat).
 * Ob die Einkünfte zum Lebensunterhalt ausreichen und ob die Ausbildung die Arbeitskraft überwiegend beansprucht: Eingaben.
@@ -81,14 +81,19 @@ structure Kind where
   freiwilligendienst : Bool
   /-- Erwerbsunfähig seit dem 18. Lebensjahr oder dem Ende der Ausbildungszeit (Abs 9). -/
   erwerbsunfaehig : Wertung
+  /-- Tag der Rechtskraft einer Verurteilung nach § 13 Abs 5 (nach § 16 Abs 13 sinngemäß: Tod des Beamten vorsätzlich
+  herbeigeführt), falls es eine gibt. -/
+  toetungsurteil : Option Datum := none
 
 /-- § 16 Abs 1 bis 9: Anspruch auf Waisenversorgungsgenuss am Tag `tag` (ohne Ruhen). Ab dem 18. Geburtstag nur auf
 Antrag; Ausbildung, Familienbeihilfe und Freiwilligendienst reichen nur bis zum 27. Geburtstag, Erwerbsunfähigkeit
-ohne Altersgrenze. -/
+ohne Altersgrenze. Mit § 16 Abs 13 in Verbindung mit § 13 Abs 5 kein Anspruch ab Rechtskraft des Urteils. `tag` liegt nach
+dem Sterbetag (Voraussetzung). -/
 def anspruch (k : Kind) (tag : Datum) : Wertung :=
   if lt tag fassungAb then .offen
   else
-    und (ofBool (k.ruhegenussAnspruch && (!k.stiefkind || k.kinderzulage)))
+    und (ofBool (k.ruhegenussAnspruch && (!k.stiefkind || k.kinderzulage)
+        && !(match k.toetungsurteil with | some r => le r tag | none => false)))
       (if vollendetAmAnfang k.geburt tag 18 = false then .ja
        else und (ofBool k.antrag)
         (oder k.erwerbsunfaehig
@@ -112,6 +117,10 @@ def zielstrebig (ueberschritten verlaengerung : Nat) (covid frueherInZeit : Bool
   if ueberschritten ≤ 1 + v then .ja
   else if frueherInZeit && decide (ueberschritten ≤ 2 + v) then .offen
   else .nein
+
+/-- § 16 Abs 3, zweiter Fall: Ausbildung mit vorgesehener Ausbildungszeit statt Studienabschnitten. `ueberschritten` zählt
+Ausbildungsjahre über der vorgesehenen Zeit, ohne die nach Abs 6 gehemmten Zeiten. -/
+def ausbildungZielstrebig (ueberschritten : Nat) : Bool := decide (ueberschritten ≤ 1)
 
 /-- § 16 Abs 5: Semester Verlängerung für eine Studienbehinderung von `monate` Monaten (je volle drei Monate eines). -/
 def verlaengerungSemester (monate : Nat) : Nat := monate / 3
@@ -146,7 +155,7 @@ theorem anrechnung_nie_unter_null (b u a : Nat) : nachAnrechnung b u a ≤ b ∧
   unfold nachAnrechnung; omega
 
 /-- Vergleich § 17 Abs 1 mit § 70 Abs 3 bei einer Gesamtpension von 83 % der Berechnungsgrundlage `10000 · n`: die
-Halbwaise erhält nach § 70 das Doppelte. -/
+Halbwaise erhält nach § 70 das Doppelte. Der Satz gilt für Berechnungsgrundlagen in vollen 100 Euro. -/
 theorem parallel_doppelt (n : Nat) :
     genussParallel ⟨2026, 1, 1⟩ (8300 * n) false = (genuss ⟨2026, 1, 1⟩ (10000 * n) false).map (2 * ·) := by
   have h : lt ⟨2026, 1, 1⟩ fassungAb = false := by decide
@@ -171,7 +180,10 @@ theorem anspruch_beispiele :
     anspruch { musterkind with ausbildung := .offen } ⟨2026, 1, 1⟩ = .offen ∧
     anspruch { musterkind with stiefkind := true, kinderzulage := false } ⟨2022, 1, 1⟩ = .nein ∧
     anspruch { musterkind with ruhegenussAnspruch := false } ⟨2022, 1, 1⟩ = .nein ∧
-    anspruch musterkind ⟨2021, 9, 30⟩ = .offen := by decide
+    anspruch musterkind ⟨2021, 9, 30⟩ = .offen ∧
+    anspruch { musterkind with toetungsurteil := some ⟨2022, 1, 1⟩ } ⟨2022, 1, 1⟩ = .nein ∧
+    anspruch { musterkind with toetungsurteil := some ⟨2022, 1, 2⟩ } ⟨2022, 1, 1⟩ = .ja ∧
+    ausbildungZielstrebig 1 = true ∧ ausbildungZielstrebig 2 = false := by decide
 
 /-- § 16 Abs 3 bis 5 und 10, § 17: Beispiele an den Grenzen. -/
 theorem weitere_beispiele :

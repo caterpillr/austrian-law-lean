@@ -54,6 +54,8 @@ import AustrianLawLean.StmkJagdG.Abschuss
 import AustrianLawLean.TirJagdG.Abschuss
 import AustrianLawLean.StmkGVBG.Freistellung
 import AustrianLawLean.SbgGVBG.Freistellung
+import AustrianLawLean.OoeJagdG.Abschuss
+import AustrianLawLean.VbgJagdG.Abschuss
 
 /-!
 # Meldepflichten im Überblick: die Zeilen der Übersichtsseite
@@ -475,5 +477,15 @@ theorem jagd_krankes_wild_sbg :
 /-- Krankes Wild in Kärnten: unverzüglich der Bezirksverwaltungsbehörde und dem Bezirksjägermeister (§ 52 Abs 4 K-JG). -/
 theorem jagd_krankes_wild_ktn :
     KtnJG.Abschuss.notfallAnzeigeStellen ⟨2026, 5, 1⟩ = some [.bezirksverwaltungsbehoerde, .bezirksjaegermeister] := by decide +kernel
+
+/-- Abschussmeldung in Oberösterreich: zwei Wochen (§ 46 Abs 1 Oö. Jagdgesetz 2024). -/
+theorem jagd_abschuss_ooe :
+    OoeJagdG.Abschuss.meldungSchalenwild ⟨2027, 10, 1⟩ ⟨2027, 10, 15⟩ = some .ja ∧
+    OoeJagdG.Abschuss.meldungSchalenwild ⟨2027, 10, 1⟩ ⟨2027, 10, 16⟩ = some .nein := by decide +kernel
+
+/-- Abschussmeldung in Vorarlberg: eine Woche (§ 42 Abs 2 Jagdgesetz). -/
+theorem jagd_abschuss_vbg :
+    VbgJagdG.Abschuss.meldungRechtzeitig ⟨2027, 10, 4⟩ ⟨2027, 10, 11⟩ = some .ja ∧
+    VbgJagdG.Abschuss.meldungRechtzeitig ⟨2027, 10, 4⟩ ⟨2027, 10, 12⟩ = some .nein := by decide +kernel
 
 end AustrianLawLean.Meldepflichten.Uebersicht

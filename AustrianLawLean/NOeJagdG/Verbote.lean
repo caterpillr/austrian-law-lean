@@ -151,7 +151,8 @@ def faustfeuerFangschussAusgenommen (w : Wild) (e0Joule kaliberZehntelMm : Nat) 
   else w == .haarraubwild || w == .haarraubwildAnhangV
 
 /-- § 95 Abs 1 Z 2 mit Abs 2: Ist der Schuss nach Z 2 verboten? Der Fangschuss mit der Faustfeuerwaffe nach Abs 2 ist
-    ausgenommen. -/
+    ausgenommen. Nicht gerechnet ist die Ausnahme des Abs 2 für Langwaffen auf in Kastenfallen gefangenes Schwarzwild: Dort
+    gilt das Ergebnis `true` nicht. -/
 def schussVerboten (w : Wild) (nachwuchs : Bool) (s : Schuss) (faustfeuer : Bool) (e0Joule : Nat) : Bool :=
   !(faustfeuer && s.fangschuss && faustfeuerFangschussAusgenommen w e0Joule s.kaliberZehntelMm) && munitionVerbot w nachwuchs s
 
@@ -233,7 +234,7 @@ theorem nachtverbot_grenze :
   decide
 
 /-- § 95 Abs 1 Z 3: Für die ausgenommenen Arten greift das Verbot zu keiner Zeit. -/
-theorem ausgenommene_ohne_nachtverbot (w : Wild) (h : nachtAusgenommen w = true) (a b : Nat) : nachtverbot w a b = .nein := by
+theorem ausgenommene_ohne_nachtverbot_noe (w : Wild) (h : nachtAusgenommen w = true) (a b : Nat) : nachtverbot w a b = .nein := by
   simp [nachtverbot, h]
 
 /-- § 95 Abs 4: Ohne schriftliche Zustimmung keine Nachtzielhilfe. -/
@@ -351,9 +352,9 @@ def brackierVerbotenAm (stichtag : Datum) : Option Bool :=
 def treibjagdSperrzeitAm (stichtag : Datum) (w : Wild) : Option Bool :=
   amStichtag stichtag (treibjagdSperrzeit w stichtag.monat stichtag.tag)
 
-/-- `treibenVerboten` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+/-- `treibenVerboten` für den Tag `stichtag`; `none` vor `geltungAb`. Monat und Tag der Treibjagd kommen aus dem Stichtag. -/
 def treibenVerbotenAm (stichtag : Datum) (t : Treiben) : Option Bool :=
-  amStichtag stichtag (treibenVerboten t)
+  amStichtag stichtag (treibenVerboten { t with monat := stichtag.monat, tag := stichtag.tag })
 
 /-- `fuetterungsVerbot` für den Tag `stichtag`; `none` vor `geltungAb`. -/
 def fuetterungsVerbotAm (stichtag : Datum) (w : Wild) (fuetterungszeit : Bool) (meter : Nat) : Option Bool :=
@@ -372,7 +373,7 @@ def strafrahmenEuroAm (stichtag : Datum) (mitMindeststrafe : Bool) : Option (Nat
   amStichtag stichtag (strafrahmenEuro mitMindeststrafe)
 
 /-- Letzter Tag davor und erster Tag der Fassung; der Monat für das Brackieren kommt aus dem Tattag. -/
-theorem stichtag_grenze :
+theorem stichtag_grenze_noe_verbote :
     brackierVerbotenAm ⟨2026, 2, 2⟩ = none ∧ brackierVerbotenAm ⟨2026, 2, 3⟩ = some true
       ∧ brackierVerbotenAm ⟨2026, 10, 1⟩ = some false := by decide
 

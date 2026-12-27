@@ -38,7 +38,8 @@ Keine zitiert. Abgefragt am 27. Dezember 2026 (VwGH, Rechtssätze): ‚JagdG OÖ
   schriftlicher Zustimmung ist die Verwendung auch ohne festgestellten Ausbruch der Afrikanischen Schweinepest erlaubt.
 
 Die Verbote des § 60 Abs 1 sind ohne die Ausnahmen gerechnet, die ein Bescheid (§ 60 Abs 3; Verordnung oder Bescheid nach §§ 43 und
-44, Abs 4) zulassen kann, und das Nachtverbot ohne die Bewilligung für Rotwild (Abs 1 Z 5).
+44, Abs 4) zulassen kann, und das Nachtverbot ohne die Bewilligung für Rotwild (Abs 1 Z 5). `false` oder `nein` heißt nur: nicht
+nach dieser Ziffer verboten, nicht erlaubt (Schonzeit, Abschussplan, §§ 42 und 61, § 56 Abs 5 und anderes bleiben).
 
 ## Geltungsbeginn
 
@@ -127,10 +128,11 @@ def nachtzielhilfePerson (p : Schuetze) : Bool :=
 
 /-- § 60 Abs 1 Z 3 und Z 5, Abs 2: Ist eine Waffe mit künstlicher Nachtzielhilfe erlaubt? Bei Schwarzwild bei festgestelltem
     Ausbruch der Afrikanischen Schweinepest oder nach Abs 2; bei Füchsen und Stein- und Baummardern im Jänner und Februar; sonst nur
-    bei Rotwild mit einer Bewilligung nach Z 5, die die Nachtzielhilfe erlaubt (nur für Jagdausübungsberechtigte und
-    Jagdschutzorgan: Voraussetzung). -/
-def nachtzielhilfeErlaubt (w : Wild) (monat : Nat) (aspAusbruch bewilligungZ5 : Bool) (p : Schuetze) : Bool :=
-  (bewilligungZ5 && w == .rotwild) || (w == .schwarzwild && (aspAusbruch || nachtzielhilfePerson p)) ||
+    bei Rotwild mit einer Bewilligung nach Z 5. `bewilligungFuerDiesesStueck`: Die Bewilligung erlaubt die Nachtzielhilfe und
+    erfasst dieses Stück; nach Z 5 ist sie auf Kahlwild einzuschränken, außer der Zweck wird so nicht erreicht. Der
+    Nachtabschuss nur durch Jagdausübungsberechtigte oder Jagdschutzorgan ist Voraussetzung. -/
+def nachtzielhilfeErlaubt (w : Wild) (monat : Nat) (aspAusbruch bewilligungFuerDiesesStueck : Bool) (p : Schuetze) : Bool :=
+  (bewilligungFuerDiesesStueck && w == .rotwild) || (w == .schwarzwild && (aspAusbruch || nachtzielhilfePerson p)) ||
     (w == .fuchsSteinBaummarder && (monat == 1 || monat == 2))
 
 /-- § 60 Abs 1 Z 11: Schalenwild in 100 m um die Fütterung oder in einer Ruhezone. -/
@@ -140,10 +142,13 @@ def futterplatzVerbot (w : Wild) (meter : Nat) (ruhezone : Bool) : Bool :=
 /-- § 60 Abs 1 Z 12: Jagd von Kraftfahrzeugen (auch stehenden) und sich bewegenden anderen Fahrzeugen aus. -/
 def fahrzeugVerbot (kraftfahrzeug anderesFahrzeugInBewegung : Bool) : Bool := kraftfahrzeug || anderesFahrzeugInBewegung
 
-/-- § 60 Abs 1 Z 15: Bleischrot (mindestens 1 % Blei) in oder bis 100 m um Feuchtgebiete: Verschießen verboten; das Mitführen während der
-    Jagd dort oder auf dem Weg dorthin ist verboten, wenn nicht dargelegt werden kann, dass die Munition nur außerhalb verwendet wird. `meter` ist der Abstand, 0 darin. -/
-def bleischrotVerbot (bleiProzent meter : Nat) (verschiessen jagdOderWegDorthin nurAusserhalbDargelegt : Bool) : Bool :=
-  decide (1 ≤ bleiProzent) && decide (meter ≤ 100) && (verschiessen || (jagdOderWegDorthin && !nurAusserhalbDargelegt))
+/-- § 60 Abs 1 Z 15: Bleischrot (mindestens 1 % Blei): Verschießen (lit a) und Mitführen während der Jagd (`jagdDort`, lit b) in oder
+    bis 100 m um Feuchtgebiete; Mitführen auf dem Weg zur Jagd in Feuchtgebieten (`wegDorthin`) ohne Rücksicht auf den Abstand. Das
+    Mitführen ist nicht verboten, wenn dargelegt werden kann, dass die Munition nur außerhalb verwendet wird. `meter` ist der
+    Abstand, 0 darin. -/
+def bleischrotVerbot (bleiProzent meter : Nat) (verschiessen jagdDort wegDorthin nurAusserhalbDargelegt : Bool) : Bool :=
+  decide (1 ≤ bleiProzent) &&
+    ((decide (meter ≤ 100) && (verschiessen || (jagdDort && !nurAusserhalbDargelegt))) || (wegDorthin && !nurAusserhalbDargelegt))
 
 /-- Fanggeräte nach § 56 Abs 1. -/
 inductive Geraet where
@@ -188,7 +193,7 @@ theorem fangschuss_ohne_energiegrenze (w : Wild) (r : Bool) (e : Nat) : kugelVer
   simp [kugelVerbot]
 
 /-- § 60 Abs 1 Z 5: Für die ausgenommenen Arten greift das Nachtverbot nicht. -/
-theorem ausgenommene_ohne_nachtverbot (w : Wild) (h : nachtAusgenommen w = true) (a b : Nat) : nachtverbot w a b = .nein := by
+theorem ausgenommene_ohne_nachtverbot_ooe (w : Wild) (h : nachtAusgenommen w = true) (a b : Nat) : nachtverbot w a b = .nein := by
   simp [nachtverbot, h]
 
 /-- Grenzfälle. -/
@@ -215,8 +220,9 @@ example :
     nachtzielhilfeErlaubt .rehwild 5 false true ⟨false, 0, false, false⟩ = false ∧
     nachtzielhilfeErlaubt .schwarzwild 5 true false ⟨false, 0, false, false⟩ = true ∧
     fahrzeugVerbot true false = true ∧ fahrzeugVerbot false true = true ∧ fahrzeugVerbot false false = false ∧
-    bleischrotVerbot 1 100 true true true = true ∧ bleischrotVerbot 1 101 true true false = false ∧ bleischrotVerbot 0 0 true true false = false ∧
-    bleischrotVerbot 1 0 false true true = false ∧ bleischrotVerbot 1 0 false true false = true ∧ bleischrotVerbot 1 0 false false false = false ∧
+    bleischrotVerbot 1 100 true true false true = true ∧ bleischrotVerbot 1 101 true true false false = false ∧ bleischrotVerbot 0 0 true true true false = false ∧
+    bleischrotVerbot 1 0 false true false true = false ∧ bleischrotVerbot 1 0 false true false false = true ∧ bleischrotVerbot 1 0 false false false false = false ∧
+    bleischrotVerbot 1 1000 false false true false = true ∧ bleischrotVerbot 1 1000 false false true true = false ∧ bleischrotVerbot 1 1000 false true false false = false ∧
     fangVerboten .tellereisen true false = true ∧ fangVerboten .tellereisen false true = false ∧ fangVerboten .schlinge false false = true ∧ fangVerboten .schlinge true false = false ∧
     fangVerboten .fangeisen true false = false ∧ fangVerboten .lebendfangfalle false false = false ∧
     taeglicheKontrolleNoetig false = true ∧ taeglicheKontrolleNoetig true = false ∧
@@ -249,8 +255,8 @@ def halbautomatVerbotenAm (stichtag : Datum) (artDes43Abs5 : Bool) (magazin : Na
   amStichtag stichtag (halbautomatVerboten artDes43Abs5 magazin)
 
 /-- `nachtzielhilfeErlaubt` für den Tag `stichtag`; `none` vor `geltungAb`. Der Monat kommt aus dem Stichtag. -/
-def nachtzielhilfeErlaubtAm (stichtag : Datum) (w : Wild) (aspAusbruch bewilligungZ5 : Bool) (p : Schuetze) : Option Bool :=
-  amStichtag stichtag (nachtzielhilfeErlaubt w stichtag.monat aspAusbruch bewilligungZ5 p)
+def nachtzielhilfeErlaubtAm (stichtag : Datum) (w : Wild) (aspAusbruch bewilligungFuerDiesesStueck : Bool) (p : Schuetze) : Option Bool :=
+  amStichtag stichtag (nachtzielhilfeErlaubt w stichtag.monat aspAusbruch bewilligungFuerDiesesStueck p)
 
 /-- `futterplatzVerbot` für den Tag `stichtag`; `none` vor `geltungAb`. -/
 def futterplatzVerbotAm (stichtag : Datum) (w : Wild) (meter : Nat) (ruhezone : Bool) : Option Bool :=
@@ -261,8 +267,8 @@ def fahrzeugVerbotAm (stichtag : Datum) (kraftfahrzeug anderesFahrzeugInBewegung
   amStichtag stichtag (fahrzeugVerbot kraftfahrzeug anderesFahrzeugInBewegung)
 
 /-- `bleischrotVerbot` für den Tag `stichtag`; `none` vor `geltungAb`. -/
-def bleischrotVerbotAm (stichtag : Datum) (bleiProzent meter : Nat) (verschiessen jagdOderWegDorthin nurAusserhalbDargelegt : Bool) : Option Bool :=
-  amStichtag stichtag (bleischrotVerbot bleiProzent meter verschiessen jagdOderWegDorthin nurAusserhalbDargelegt)
+def bleischrotVerbotAm (stichtag : Datum) (bleiProzent meter : Nat) (verschiessen jagdDort wegDorthin nurAusserhalbDargelegt : Bool) : Option Bool :=
+  amStichtag stichtag (bleischrotVerbot bleiProzent meter verschiessen jagdDort wegDorthin nurAusserhalbDargelegt)
 
 /-- `fangVerboten` für den Tag `stichtag`; `none` vor `geltungAb`. -/
 def fangVerbotenAm (stichtag : Datum) (g : Geraet) (bewilligt ausnahme4344 : Bool) : Option Bool :=
@@ -281,7 +287,7 @@ def strafrahmenAm (stichtag : Datum) : Option (Nat × Nat) :=
   amStichtag stichtag strafrahmen
 
 /-- 31. März und 1. April 2024. -/
-theorem stichtag_grenze :
+theorem stichtag_grenze_ooe_verbote :
     warnungRechtzeitigAm ⟨2024, 3, 31⟩ 3 = none ∧ warnungRechtzeitigAm ⟨2024, 4, 1⟩ 3 = some true := by decide
 
 end AustrianLawLean.OoeJagdG.Verbote

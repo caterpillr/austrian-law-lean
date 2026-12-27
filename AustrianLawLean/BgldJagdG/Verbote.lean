@@ -32,7 +32,7 @@ werden«; der Entfernungsauftrag ist nicht modelliert. Abgefragt am 27. Dezember
 
 * **Nachtzeit 90 Minuten (`nacht_90_minuten`):** Im Burgenland beginnt das Verbot eine halbe Stunde später als in Ober- und
   Niederösterreich; Auer- und Birkhahn sind hier nicht ausgenommen.
-* **Zwei Strafrahmen (`strafrahmen_je_ziffer`):** Die Ziffern 1, 6, 7, 10 und 14 des § 95 Abs 1 werden mit 360 bis 3 600 Euro bestraft,
+* **Zwei Strafrahmen (`strafrahmen_je_ziffer_bgld`):** Die Ziffern 1, 6, 7, 10 und 14 des § 95 Abs 1 werden mit 360 bis 3 600 Euro bestraft,
   die übrigen mit 36 bis 1 800 Euro.
 
 Alle Verbote sind ohne eine Ausnahme der Landesregierung im Einzelfall (§ 95 Abs 3) gerechnet.
@@ -52,7 +52,7 @@ Tage `none`; die Funktionen ohne Tag geben nur die Regel dieser Fassung wieder.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 93, 95, 162 Burgenländisches Jagdgesetz 2017: Nachtzeit 90 Minuten, Hochstände 100 m, Treibjagd ab 14, Lebendfangfallen, Strafrahmen | `nacht_90_minuten`, `strafrahmen_je_ziffer`
+-- Modultabelle: §§ 93, 95, 162 Burgenländisches Jagdgesetz 2017: Nachtzeit 90 Minuten, Hochstände 100 m, Treibjagd ab 14, Lebendfangfallen, Strafrahmen | `nacht_90_minuten`, `strafrahmen_je_ziffer_bgld`
 
 namespace AustrianLawLean.BgldJagdG.Verbote
 
@@ -88,17 +88,17 @@ def nachtAusgenommen : Wild → Bool
 def nachtverbot (w : Wild) (seitUntergang bisAufgang : Nat) : Wertung :=
   if nachtAusgenommen w then .nein else nachtzeitAb 90 seitUntergang bisAufgang
 
-/-- § 95 Abs 1 Z 1 lit c: halbautomatische oder automatische Waffe mit Magazin für mehr als zwei Patronen. -/
+/-- § 95 Abs 1 Z 1 lit c: halbautomatische oder automatische Waffe mit Magazin für mehr als zwei Patronen. `false` heißt nur: nicht nach dieser Ziffer. -/
 def waffeVerboten (halbOderVollautomatisch : Bool) (magazin : Nat) : Bool := halbOderVollautomatisch && decide (2 < magazin)
 
-/-- § 95 Abs 1 Z 3: Schalenwild mit Vollmantel, Schrot, Posten, gehacktem Blei oder kurzen Büchsenpatronen (Hülse unter 40 mm). -/
+/-- § 95 Abs 1 Z 3: Schalenwild mit Vollmantel, Schrot, Posten, gehacktem Blei oder kurzen Büchsenpatronen (Hülse unter 40 mm). `false` heißt nur: nicht nach dieser Ziffer. -/
 def munitionVerbot (schalenwild vollmantel schrotPostenBlei buechsenpatrone : Bool) (huelseZehntelMm : Nat) : Bool :=
   schalenwild && (vollmantel || schrotPostenBlei || (buechsenpatrone && decide (huelseZehntelMm < 400)))
 
 /-- § 95 Abs 1 Z 8: Unter 14 Jahren darf niemand zur Treibjagd verwendet werden. -/
 def treiberVerboten (alterJahre : Nat) : Bool := decide (alterJahre < 14)
 
-/-- § 95 Abs 1 Z 12 und 13: Schießen aus Kraft- oder Luftfahrzeugen; Federwild aus fahrenden Booten. -/
+/-- § 95 Abs 1 Z 12 und 13: Schießen aus Kraft- oder Luftfahrzeugen; Federwild aus fahrenden Booten. `false` heißt nur: nicht nach dieser Ziffer. -/
 def fahrzeugVerbot (ausKfzOderLuftfahrzeug ausFahrendemBoot federwild : Bool) : Bool :=
   ausKfzOderLuftfahrzeug || (ausFahrendemBoot && federwild)
 
@@ -160,7 +160,7 @@ theorem nacht_90_minuten :
   decide
 
 /-- § 162: Jede der sechzehn Ziffern hat genau einen Strafrahmen, die fünf genannten den höheren. -/
-theorem strafrahmen_je_ziffer :
+theorem strafrahmen_je_ziffer_bgld :
     (List.range 16).map (fun i => strafrahmen (i + 1)) =
       [some (360, 3600), some (36, 1800), some (36, 1800), some (36, 1800), some (36, 1800), some (360, 3600),
        some (360, 3600), some (36, 1800), some (36, 1800), some (360, 3600), some (36, 1800), some (36, 1800),
@@ -240,7 +240,7 @@ def strafrahmenAm (stichtag : Datum) (ziffer : Nat) : Option (Option (Nat × Nat
   amStichtag stichtag (strafrahmen ziffer)
 
 /-- 3. und 4. Juli 2024. -/
-theorem stichtag_grenze :
+theorem stichtag_grenze_bgld_verbote :
     treiberVerbotenAm ⟨2024, 7, 3⟩ 13 = none ∧ treiberVerbotenAm ⟨2024, 7, 4⟩ 13 = some true := by decide
 
 end AustrianLawLean.BgldJagdG.Verbote

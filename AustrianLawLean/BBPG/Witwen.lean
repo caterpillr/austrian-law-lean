@@ -58,6 +58,7 @@ Rechtsprechung zum gleichlautenden § 15 PG 1965 betrifft das Einkommen und ist 
   bei mehreren Bezügen), § 14d Abs 1 (Aufforderung), § 15 Abs 2.
 * Die jährliche Anpassung des Grenzbetrags des § 14b und die Höchstbeitragsgrundlage 2012: beide sind Eingaben.
 * § 65a Abs 2 (Todesfälle von Juni bis November 2004).
+* Die jährliche Anpassung der Bezüge (§ 37) und das Wiederaufleben (§ 20 Abs 5) bei `anspruch`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -102,6 +103,9 @@ structure Fall where
   fruehereEhe : Bool
   /-- Tag der Rechtskraft einer Verurteilung nach § 13 Abs 5, falls es eine gibt. -/
   toetungsurteil : Option Datum
+  /-- Tag, an dem der Anspruch nach § 20 Abs 1 oder 2 erloschen ist (Verzicht, Ablösung, Wiederverehelichung). Ein
+  Wiederaufleben nach § 20 Abs 5 rechnet `anspruch` nicht. -/
+  erloschenAm : Option Datum := none
 
 /-- Dauer der Ehe mit Zusammenrechnung (§ 13 Abs 4): Reicht die letzte Ehe allein nicht und gab es eine frühere mit
 demselben Ehegatten, ist das Ergebnis `offen`, weil die Zählweise der Summe nicht genannt ist. -/
@@ -126,12 +130,15 @@ def ruhestandseheZulaesst (f : Fall) : Wertung :=
   oder (ofBool (!f.eheImRuhestand || f.wiederImDienststand || f.kindAusEhe || f.kindLegitimiert || f.kindImHaushalt))
     (dauerUndAlter f)
 
-/-- § 13: Besteht am Tag `tag` Anspruch auf Witwen- oder Witwerversorgungsgenuss? -/
+/-- § 13 mit § 20 Abs 1 und 2: Besteht am Tag `tag` Anspruch auf Witwen- oder Witwerversorgungsgenuss? Vor dem Sterbetag
+nein. -/
 def anspruch (f : Fall) (tag : Datum) : Wertung :=
-  if lt f.sterbetag ⟨2006, 1, 1⟩ then .offen
+  if lt tag f.sterbetag then .nein
+  else if lt f.sterbetag ⟨2006, 1, 1⟩ then .offen
   else
     und (ofBool (f.ruhegenussAnspruch
-        && !(match f.toetungsurteil with | some r => le r tag | none => false)))
+        && !(match f.toetungsurteil with | some r => le r tag | none => false)
+        && !(match f.erloschenAm with | some r => le r tag | none => false)))
       (und (alterAusreichend f) (ruhestandseheZulaesst f))
 
 /-- § 14 Abs 2 in der Fassung von 2006 bis 2020: nur volle Prozentpunkte des Anteils, um die er von 100 abweicht. Ergebnis
@@ -151,12 +158,13 @@ def prozentsatz (sterbetag : Datum) (ue v : Nat) : Option Nat :=
 
 /-- § 14 Abs 3 Satz 2: Die Berechnungsgrundlage des Verstorbenen aus vier Jahren tritt an die Stelle der aus zwei Jahren,
 wenn das günstiger ist und `grund` vorliegt: Die Verminderung geht auf Krankheit oder Arbeitslosigkeit zurück, oder die
-Erwerbstätigkeit war wegen Krankheit, Behinderung oder Schwäche eingeschränkt. Ohne Grundlage aus zwei Jahren bleibt es bei
-`none`. -/
+Erwerbstätigkeit war wegen Krankheit, Behinderung oder Schwäche eingeschränkt. Ist aus zwei Jahren kein Anteil bildbar,
+zählt mit `grund` die Grundlage aus vier Jahren. -/
 def prozentsatzMitVierJahren (sterbetag : Datum) (ue zwei vier : Nat) (grund : Bool) : Option Nat :=
   match prozentsatz sterbetag ue zwei, prozentsatz sterbetag ue vier with
   | some a, some b => some (if grund then max a b else a)
-  | a, _ => a
+  | none, some b => if grund then some b else none
+  | a, none => a
 
 /-- § 14 Abs 3 Satz 2: Die vier Jahre schaden nie. -/
 theorem vier_jahre_nie_weniger (t : Datum) (ue zwei vier a b : Nat) (g : Bool)
@@ -240,7 +248,9 @@ inductive Ergebnis where
 /-- § 15 Abs 1: Übergangsbeitrag für die schwangere Witwe, die nach § 13 Abs 2 oder 3 keinen Anspruch hat, in der Höhe
 des Versorgungsbezugs, den sie sonst hätte. Ist eine Beamtin gestorben, muss sie nach § 144 ABGB anderer Elternteil sein
 (der Relativsatz „die … anderer Elternteil ist“ bezieht sich auf die Beamtin). `bedingungen` ist der Anspruch nach § 13
-Abs 2 und 3 (`und alterAusreichend ruhestandseheZulaesst`). -/
+Abs 2 und 3 (`und alterAusreichend ruhestandseheZulaesst`), ausgewertet ohne das erwartete Kind (**Lesart**: Sonst schlösse
+das „hervorgeht“ des § 13 Abs 2 lit c den Übergangsbeitrag aus). § 13 Abs 1 und 5 sind Voraussetzungen, die hier nicht
+geprüft werden. -/
 def uebergangsbeitrag (schwanger verstorbeneBeamtin andererElternteil : Bool) (bedingungen : Wertung)
     (bezugOhneAusschluss : Nat) : Ergebnis :=
   if !(schwanger && (!verstorbeneBeamtin || andererElternteil)) then .keiner
@@ -275,7 +285,12 @@ theorem anspruch_beispiele :
     anspruch { musterfall with heirat := ⟨2016, 6, 1⟩ } ⟨2026, 7, 1⟩ = .ja ∧
     anspruch { musterfall with heirat := ⟨2016, 6, 2⟩ } ⟨2026, 7, 1⟩ = .offen ∧
     anspruch { musterfall with heirat := ⟨2016, 6, 3⟩ } ⟨2026, 7, 1⟩ = .nein ∧
-    anspruch { musterfall with fruehereEhe := true } ⟨2026, 7, 1⟩ = .offen := by decide
+    anspruch { musterfall with fruehereEhe := true } ⟨2026, 7, 1⟩ = .offen ∧
+    anspruch { musterfall with kindAusEhe := true } ⟨2026, 5, 31⟩ = .nein ∧
+    anspruch { musterfall with kindAusEhe := true, erloschenAm := some ⟨2026, 7, 1⟩ } ⟨2026, 7, 1⟩ = .nein ∧
+    anspruch { musterfall with kindAusEhe := true, erloschenAm := some ⟨2026, 7, 2⟩ } ⟨2026, 7, 1⟩ = .ja ∧
+    prozentsatzMitVierJahren ⟨2026, 1, 1⟩ 100000 0 100000 true = some 4000 ∧
+    prozentsatzMitVierJahren ⟨2026, 1, 1⟩ 100000 0 100000 false = none := by decide
 
 /-- § 13 Abs 3: Ehe im Ruhestand, und Abs 5: Ausschluss ab Rechtskraft des Urteils. -/
 theorem ruhestandsehe_beispiele :
