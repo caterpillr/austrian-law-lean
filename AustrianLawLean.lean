@@ -1664,6 +1664,7 @@ import AustrianLawLean.Faelle.SchubhaftUndFolterverbot
 import AustrianLawLean.Faelle.Schulbeihilfe
 import AustrianLawLean.Faelle.SchuleKopftuchRechtsweg
 import AustrianLawLean.Faelle.Schulorganisation
+import AustrianLawLean.Faelle.SchulwegUndLehre
 import AustrianLawLean.Faelle.Sonnenbrot
 import AustrianLawLean.Faelle.SozialhilfeDritte
 import AustrianLawLean.Faelle.Spenderniere
@@ -1831,10 +1832,15 @@ import AustrianLawLean.FLAG.Dienstgeberbeitrag
 import AustrianLawLean.FLAG.ErhoehteBeihilfe
 import AustrianLawLean.FLAG.Familienbeihilfe
 import AustrianLawLean.FLAG.Freiwilligendienst
+import AustrianLawLean.FLAG.Haerteausgleich
 import AustrianLawLean.FLAG.Kalender
+import AustrianLawLean.FLAG.Lehrlingsfahrten
 import AustrianLawLean.FLAG.Mehrkindzuschlag
 import AustrianLawLean.FLAG.Rueckforderung
+import AustrianLawLean.FLAG.Schuelerfreifahrt
+import AustrianLawLean.FLAG.Schulbuecher
 import AustrianLawLean.FLAG.Schulfahrtbeihilfe
+import AustrianLawLean.FLAG.SchulfahrtKosten
 import AustrianLawLean.FLAG.Staatsbuergerschaft
 import AustrianLawLean.FLAG.Studienzeit
 import AustrianLawLean.FLAG.Ueberbrueckung
@@ -2374,6 +2380,7 @@ import AustrianLawLean.Fragen.SchuelerbeihilfeVerfahren
 import AustrianLawLean.Fragen.Schuelervertretung
 import AustrianLawLean.Fragen.Schulden
 import AustrianLawLean.Fragen.Schule
+import AustrianLawLean.Fragen.SchulfahrtSchulbuecher
 import AustrianLawLean.Fragen.SchulNebengesetze
 import AustrianLawLean.Fragen.Schulorganisation
 import AustrianLawLean.Fragen.Schulversuche

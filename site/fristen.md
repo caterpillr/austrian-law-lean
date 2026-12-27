@@ -246,6 +246,9 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
   geprüft.
 * **Erbantritt:** Eine gesetzliche Frist gibt es so nicht; das Gericht setzt eine Frist von mindestens vier Wochen
   ([§ 157 AußStrG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204947/NOR40204947.html)).
+* **Geld für den Schulweg:** Die Schulfahrtbeihilfe für das Schuljahr 2025/26 beantragen Sie bis Mittwoch, 30. Juni 2027, beim Finanzamt. Für
+  Lehrlinge läuft der Antrag nach Kalenderjahren: für 2026 von 1. Jänner bis Freitag, 31. Dezember 2027. Danach ist es zu spät
+  ([§ 30e](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217813/NOR40217813.html), [§ 30p FLAG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217817/NOR40217817.html), [Modell](AustrianLawLean/FLAG/Lehrlingsfahrten.lean)).
 * **Geerbte Pistole oder geerbtes Gewehr:** Ab dem Tag, an dem die Waffe Ihnen gehört, haben Sie zwölf Monate, um eine Berechtigung
   nachzuweisen, etwa eine Waffenbesitzkarte, oder jemanden zu nennen, der die Waffe haben darf. Ein Antrag in dieser Zeit genügt, bis
   darüber entschieden ist. Sonst fällt eine Waffe, die die Behörde sichergestellt hat, an den Bund. Liegt die Waffe bei Ihnen und bekommen
