@@ -30,19 +30,22 @@ Fassungen sind nicht ausgewertet.
 
 ## Befunde
 
-* **Für überregionale Radverkehrswege kann der Sichtabstand für Kulturpflanzen nicht verlangt werden (`radweg_kein_sichtabstand`).** § 50
-  dagegen gilt nach seinem Satz 3 auch für sie; `einfriedungEntspricht` unterscheidet nicht.
-* **Gemeindestraßen kennen keine Pflicht des Bürgermeisters zur Aufforderung auf Verlangen (`gemeindestrasse_keine_aufforderungspflicht`).**
+* **Für überregionale Radverkehrswege kann der Sichtabstand für Kulturpflanzen nicht verlangt werden (`radweg_kein_sichtabstand`).** Bei § 50 liest das
+  Modell Satz 3 („Dies gilt in gleicher Weise“) auch auf Satz 1 bezogen (**Lesart**; er kann auch nur den Stacheldraht meinen);
+  `einfriedungEntspricht` unterscheidet darum nicht.
+* **Zu Gemeinde- und Verbindungsstraßen sagt § 45 Abs 3 nichts (`gemeindestrasse_abs3_schweigt`);** ob nach Abs 1 aufgefordert werden
+  muss, ist damit nicht gesagt.
 
 ## Nicht modelliert
 
+* § 41 Abs 2 Satz 2 (Aufhebung, sobald der Grund wegfällt: die Rechtsfolge folgt allein aus dieser Voraussetzung).
 * § 41 Abs 3 und 4 (Auflage, Kundmachung), § 45 Abs 1 Satz 2 (Arbeitsverhältnis zur Straßenverwaltung) und die Vergütungen.
 * § 50 Sätze 2 und 3 (Stacheldraht: `KtnStrG.Anrainer.stacheldraht`).
 * § 51 Abs 2 Satz 5 (fachgemäßer Beschnitt) und Abs 3 Satz 2 (Forstrecht) ohne eigene Rechtsfolge; Abs 3 Satz 3 (§§ 37 und 38).
 * § 72 Abs 2 steht in `KtnStrG.Strafen`.
 -/
 
--- Modultabelle: §§ 41, 45, 50, 51, 54, 72 Kärntner Straßengesetz (Bausperre erlassen und aufheben, Einfriedungen, Kulturpflanzen, Lagerungen) | `gemeindestrasse_keine_aufforderungspflicht`, `radweg_kein_sichtabstand`
+-- Modultabelle: §§ 41, 45, 50, 51, 54, 72 Kärntner Straßengesetz (Bausperre erlassen und aufheben, Einfriedungen, Kulturpflanzen, Lagerungen) | `gemeindestrasse_abs3_schweigt`, `radweg_kein_sichtabstand`
 
 namespace AustrianLawLean.KtnStrG.Schutz
 
@@ -64,10 +67,6 @@ def ab2023 : Datum := ⟨2023, 7, 1⟩
     @key 20000303/p41/abs2/satz1 -/
 def verordnungNichtAusgeschlossen (tag : Datum) (genehmigungAbsehbar erschwerungBefuerchtet : Wertung) : Option Wertung :=
   seit ab2017 tag (Wertung.und genehmigungAbsehbar erschwerungBefuerchtet)
-
-/-- **§ 41 Abs 2 Satz 2**: Ist die Verordnung vor Ablauf aufzuheben? Sobald der Grund für ihre Erlassung weggefallen ist.
-    @key 20000303/p41/abs2/satz2 -/
-def aufzuheben (tag : Datum) (grundWeggefallen : Wertung) : Option Wertung := seit ab2017 tag grundWeggefallen
 
 /-- **§ 41 Abs 6**: Hat die Straßenbehörde die Beseitigung anzuordnen? Bei einem Abs 1 widersprechenden Zustand und auf Antrag der
     Straßenverwaltung. `false` heißt: Abs 6 verpflichtet nicht.
@@ -118,8 +117,8 @@ def imStraferkenntnisZuEntscheiden (tag : Datum) (straferkenntnis ausUebertretun
 
 /-! ## Sätze -/
 
-/-- **An Gemeinde- und Verbindungsstraßen begründet Abs 3 keine Pflicht des Bürgermeisters**, gleich was verlangt wird. -/
-theorem gemeindestrasse_keine_aufforderungspflicht (tag : Datum) (h : tag.lt ab2023 = false) (v n : Bool) :
+/-- **Zu Gemeinde- und Verbindungsstraßen sagt Abs 3 nichts**, gleich was verlangt wird. -/
+theorem gemeindestrasse_abs3_schweigt (tag : Datum) (h : tag.lt ab2023 = false) (v n : Bool) :
     aufforderungsPflicht tag .gemeindestrasse v n = some none ∧ aufforderungsPflicht tag .verbindungsstrasse v n = some none := by
   simp [aufforderungsPflicht, seit, h]
 
@@ -129,7 +128,7 @@ theorem radweg_kein_sichtabstand (tag : Datum) (h : tag.lt ab2017 = false) (ho :
   simp [abstandVerlangbar, seit, h]
 
 example : verordnungNichtAusgeschlossen ⟨2026, 1, 1⟩ .ja .ja = some .ja ∧ verordnungNichtAusgeschlossen ⟨2026, 1, 1⟩ .ja .nein = some .nein ∧
-    verordnungNichtAusgeschlossen ⟨2026, 1, 1⟩ .offen .ja = some .offen ∧ aufzuheben ⟨2026, 1, 1⟩ .ja = some .ja ∧
+    verordnungNichtAusgeschlossen ⟨2026, 1, 1⟩ .offen .ja = some .offen ∧
     verordnungNichtAusgeschlossen ⟨2017, 3, 9⟩ .ja .ja = none ∧
     beseitigungAnzuordnen ⟨2026, 1, 1⟩ true true = some true ∧ beseitigungAnzuordnen ⟨2026, 1, 1⟩ true false = some false ∧
     beseitigungAnzuordnen ⟨2026, 1, 1⟩ false true = some false := by decide
@@ -148,7 +147,7 @@ example : lagerungNichtAusgeschlossen ⟨2026, 1, 1⟩ .nein .nein .nein = some 
     imStraferkenntnisZuEntscheiden ⟨2026, 1, 1⟩ true true false = some none ∧
     imStraferkenntnisZuEntscheiden ⟨2026, 1, 1⟩ true false true = some none := by decide
 example : aufforderungsPflicht ⟨2026, 3, 1⟩ .gemeindestrasse true true = some none :=
-  (gemeindestrasse_keine_aufforderungspflicht _ (by decide) true true).1
+  (gemeindestrasse_abs3_schweigt _ (by decide) true true).1
 example : abstandVerlangbar ⟨2026, 3, 1⟩ true true 100 .ja = some .nein := radweg_kein_sichtabstand _ (by decide) _ _ _
 
 end AustrianLawLean.KtnStrG.Schutz

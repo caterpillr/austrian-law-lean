@@ -98,7 +98,7 @@ def giltFuerNachfolger (tag : Datum) (a : Art) : Option Wertung :=
 
 /-- **§ 6 Abs 3**: Kann der Straßenerhalter Beseitigung oder Änderung auf Kosten des Betroffenen verlangen? Bei einem ohne seine
     Zustimmung herbeigeführten Zustand. Wurde der Zustand mit Zustimmung hergestellt und diese später widerrufen, sagt Abs 3 nichts
-    (`some none`).
+    (`some none`). Die Abänderung nach § 5 Abs 3 bleibt daneben (`VbgStrG.Benuetzung.abaenderungVerlangbar`).
     @key 20000752/p6/abs3 -/
 def beseitigungVerlangbar (tag : Datum) (ohneZustimmungHergestellt spaeterWiderrufen : Bool) : Option (Option Bool) :=
   seit ab2013 tag (
@@ -183,7 +183,8 @@ theorem verweigerung_nach_verlegung_zu_spaet (k : Fristkalender) (v l t : Datum)
     (hf : fristWahrt k v (v.plusTage 42) t = .nein) : verweigerungRechtzeitig k v l t = some .nein := by
   simp [verweigerungRechtzeitig, hv, hl, ht, hf]
 
-/-- **Aus wirtschaftlichen Gründen gibt es keine Ausnahme am Bodenseeufer, wohl aber eine Beschränkung der Wegefreiheit nach § 34.** -/
+/-- **Die Wirtschaft als solche ist kein Grund für eine Ausnahme am Bodenseeufer** (die Ausübung eines Gewerbes schon), wohl aber für eine
+    Beschränkung der Wegefreiheit nach § 34. -/
 theorem wirtschaft_nur_bei_beschraenkung (tag : Datum) (h : tag.lt ab2021 = false) (h' : tag.lt ab2014 = false) (w : Wertung) :
     uferausnahmeBewilligbar tag .wirtschaft w = some .nein ∧ beschraenkungVerfuegbar tag 34 .wirtschaft w = some w := by
   simp [uferausnahmeBewilligbar, beschraenkungVerfuegbar, seit, h, h']

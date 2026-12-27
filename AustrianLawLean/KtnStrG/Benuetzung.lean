@@ -62,13 +62,16 @@ begonnen haben; gefragt wird nur, wie heute zu entscheiden ist.
 
 * § 2 Abs 2 und 7 (Begriff, Zuständigkeit); § 2 Abs 3 Satz 2 und Abs 5, § 6 Abs 1 Satz 2, Abs 2 und 3 stehen in `KtnStrG.Rechte`.
 * § 35 Abs 3 (Benachrichtigung, Hinweis); § 55 Abs 2 Weisungen über die Ausführung.
-* § 57 Abs 1 Satz 1; § 58 (Abgaben, Gebrauchsabgabengesetz). § 57 Abs 1 Sätze 2 und 3 und Abs 3 stehen in `KtnStrG.Rechte`.
+* § 58 (Abgaben, Gebrauchsabgabengesetz). § 57 Abs 1 Satz 1 und Abs 3 stehen in `KtnStrG.Rechte`; Abs 1 Sätze 2 und 3 stehen ohne
+  Voraussetzung fest.
 * Die Strafe: § 72 Abs 1 lit a erfasst Zuwiderhandlungen gegen die §§ 47 bis 56 (`KtnStrG.Strafen`); § 57 ist dort nicht genannt.
 
 Zuordnung der übrigen Stellen:
 * @nicht-modelliert 20000303/p2/abs2: Begriff: die Art der Benützung folgt der Widmung
 * @nicht-modelliert 20000303/p2/abs3: Satz 1 ohne eigene Rechtsfolge; Satz 2 in `KtnStrG.Rechte`
-* @nicht-modelliert 20000303/p57/abs1: Satz 1: Vereinbarungserfordernis; Sätze 2 und 3 in `KtnStrG.Rechte`
+* @nicht-modelliert 20000303/p6/abs2/satz1: Die Rechtsfolge (kostenlose Überlassung) folgt allein aus der Erklärung
+* @nicht-modelliert 20000303/p57/abs1/satz2: Bindung nach Umreihung folgt ohne weitere Voraussetzung
+* @nicht-modelliert 20000303/p57/abs1/satz3: kein dingliches Recht, ohne Voraussetzung
 * @nicht-modelliert 20000303/p35/abs3: Benachrichtigung und Hinweis ohne genannte Folge
 * @nicht-modelliert 20000303/p2/abs7: Zuständigkeit und Verfahren
 * @nicht-modelliert 20000303/p6/abs1: Satz 1: Verweis auf das Verfahren der Erklärung; Satz 2 in `KtnStrG.Rechte`

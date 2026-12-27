@@ -21,7 +21,8 @@ Keine Rechtsauskunft. Siehe README.
 ## Rechtsprechung
 
 VwGH-Rechtssätze, RIS-Normsuche vom 27. 12. 2026: `LStG Krnt 2017` §§ 6, 23 und 57 je 0 Treffer; § 2 ein Treffer (Ra 2018/06/0263,
-Parteistellung bei der Öffentlichkeitserklärung; hier nicht gerechnet). OGH-Entscheidungstexte, Suchworte zur Sonderbenützung nach dem
+Parteistellung bei der Öffentlichkeitserklärung; hier nicht gerechnet). Zur Vorgängerbestimmung `LStG Krnt 1991` § 2 30 Treffer; die
+Texte nach ‚öffentliches Gut‘, ‚Sonderbenützung‘ und Abs 3 oder 5 durchsucht: kein Treffer dazu. OGH-Entscheidungstexte, Suchworte zur Sonderbenützung nach dem
 Kärntner Straßengesetz: ein Treffer (1 Ob 544/89 von 1989, zum früheren Gesetz; nicht ausgewertet).
 
 ## Geltungsbeginn
@@ -45,6 +46,8 @@ Frühere Fassungen und das Straßengesetz vor 2017 sind nicht ausgewertet.
 ## Nicht modelliert
 
 * § 2 Abs 2 (Art der Benützung folgt der Widmung; Begriff) und Abs 7 (Zuständigkeit).
+* § 6 Abs 2 Satz 1 (kostenlose Überlassung), § 57 Abs 1 Sätze 2 und 3 (Bindung nach Umreihung, kein dingliches Recht): Die Rechtsfolge
+  steht ohne weitere Voraussetzung fest.
 * § 23 Abs 1 (Ermächtigung der Gemeinden); die Höhe und die Fristen stehen in `KtnStrG.Pflichten`.
 * § 57 Abs 4 Gebrauchsabgabe steht in `KtnStrG.Benuetzung.entgeltVerboten`; § 58.
 -/
@@ -99,14 +102,11 @@ def zustimmungNichtAusgeschlossen (tag : Datum) (beeintraechtigtVerkehr : Wertun
 
 /-! ## Vereinbarung über Einrichtungen (§ 57) -/
 
-/-- **§ 57 Abs 1 Satz 2**: Bindet die Vereinbarung die nach einer Umreihung zuständige Straßenverwaltung?
-    @key 20000303/p57/abs1/satz2 -/
-def bindetNachUmreihung (tag : Datum) (umgereiht : Bool) : Option (Option Bool) :=
-  seit ab2017 tag (if umgereiht then some true else none)
-
-/-- **§ 57 Abs 1 Satz 3**: Entsteht durch die Sonderbenützung ein dingliches oder verbücherungsfähiges Recht?
-    @key 20000303/p57/abs1/satz3 -/
-def dinglichesRecht (tag : Datum) : Option Bool := seit ab2017 tag false
+/-- **§ 57 Abs 1 Satz 1**: Darf die Straße durch Einrichtungen zweckfremd benützt werden? Nur auf Grund einer Vereinbarung: ohne sie
+    nein, mit ihr ist die Antwort hier `offen` („nur auf Grund“). Für andere Benützungen sagt der Satz nichts (`some none`).
+    @key 20000303/p57/abs1/satz1 -/
+def einrichtungErlaubt (tag : Datum) (einrichtung zweckfremd vereinbarung : Bool) : Option (Option Wertung) :=
+  seit ab2017 tag (if einrichtung && zweckfremd then some (if vereinbarung then .offen else .nein) else none)
 
 /-- Die Klauseln und Tatsachen, die § 57 Abs 3 verlangt. -/
 structure Vereinbarung where
@@ -146,15 +146,9 @@ def abschlussNichtAusgeschlossen (tag : Datum) (v : Vereinbarung) : Option Wertu
 def teilstueckAufzulassen (tag : Datum) (g : Gruppe) (entbehrlichDurchUmbau : Wertung) : Option (Option Wertung) :=
   seit ab2023 tag (if g == .landesstrasse then some entbehrlichDurchUmbau else none)
 
-/-- **§ 6 Abs 2 Satz 1**: Ist die aufgelassene Straße kostenlos zu überlassen? Wenn sie zur öffentlichen Straße einer anderen Gruppe
-    erklärt wird; sonst sagt der Satz nichts.
-    @key 20000303/p6/abs2 -/
-def kostenlosZuUeberlassen (tag : Datum) (andereGruppeErklaert : Bool) : Option (Option Bool) :=
-  seit ab2023 tag (if andereGruppeErklaert then some true else none)
-
 /-- **§ 6 Abs 2 Satz 2**: Ist der Teil in einem der künftigen Benützung entsprechenden Zustand zu übergeben? Wenn er als Landesstraße
     oder Eisenbahnzufahrtsstraße aufgelassen und an den Träger einer niedriger gereihten Straße übertragen wird; sonst nichts.
-    @key 20000303/p6/abs2 -/
+    @key 20000303/p6/abs2/satz2 -/
 def zustandBeiUebergabe (tag : Datum) (aufgelassenAls : Gruppe) (anNiedrigerGereihten : Bool) : Option (Option Bool) :=
   seit ab2023 tag (
     if (aufgelassenAls == .landesstrasse || aufgelassenAls == .eisenbahnzufahrtsstrasse) && anNiedrigerGereihten then some true
@@ -210,8 +204,9 @@ example : zustimmungNachAbs5 ⟨2026, 1, 1⟩ .ausdruecklich true false = some .
     zustimmungNachAbs5 ⟨2026, 1, 1⟩ .ausdruecklich false false = some .keineNoetig ∧
     zustimmungNachAbs5 ⟨2026, 1, 1⟩ .stillschweigend true false = some .nichtGeregelt ∧
     zustimmungNichtAusgeschlossen ⟨2026, 1, 1⟩ .ja = some .nein ∧ zustimmungNichtAusgeschlossen ⟨2026, 1, 1⟩ .nein = some .ja := by decide
-example : bindetNachUmreihung ⟨2026, 1, 1⟩ true = some (some true) ∧ bindetNachUmreihung ⟨2026, 1, 1⟩ false = some none ∧
-    dinglichesRecht ⟨2026, 1, 1⟩ = some false := by decide
+example : einrichtungErlaubt ⟨2026, 1, 1⟩ true true false = some (some .nein) ∧
+    einrichtungErlaubt ⟨2026, 1, 1⟩ true true true = some (some .offen) ∧
+    einrichtungErlaubt ⟨2026, 1, 1⟩ false true false = some none := by decide
 example : abschlussNichtAusgeschlossen ⟨2026, 1, 1⟩ musterVereinbarung = some .ja ∧
     abschlussNichtAusgeschlossen ⟨2026, 1, 1⟩ { musterVereinbarung with anzeigeklausel := false } = some .nein ∧
     abschlussNichtAusgeschlossen ⟨2026, 1, 1⟩ { musterVereinbarung with anzeigeklausel := false, gehoertZuLiegenschaft := false } = some .ja ∧
@@ -223,7 +218,6 @@ example : abschlussNichtAusgeschlossen ⟨2026, 1, 1⟩ musterVereinbarung = som
 example : teilstueckAufzulassen ⟨2026, 1, 1⟩ .landesstrasse .ja = some (some .ja) ∧
     teilstueckAufzulassen ⟨2026, 1, 1⟩ .gemeindestrasse .ja = some none ∧
     teilstueckAufzulassen ⟨2023, 6, 30⟩ .landesstrasse .ja = none ∧
-    kostenlosZuUeberlassen ⟨2026, 1, 1⟩ true = some (some true) ∧ kostenlosZuUeberlassen ⟨2026, 1, 1⟩ false = some none ∧
     zustandBeiUebergabe ⟨2026, 1, 1⟩ .eisenbahnzufahrtsstrasse true = some (some true) ∧
     zustandBeiUebergabe ⟨2026, 1, 1⟩ .gemeindestrasse true = some none ∧
     zustandBeiUebergabe ⟨2026, 1, 1⟩ .landesstrasse false = some none ∧

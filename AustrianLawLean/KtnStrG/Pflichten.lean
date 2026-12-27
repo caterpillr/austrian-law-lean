@@ -50,7 +50,7 @@ Die Funktionen nehmen den Tag (`tag`) und sagen davor `none` (Daten oben); früh
 
 * § 23 Abs 1, 6, 7 Satz 2 (Ermächtigung, Bemessung, dingliche Wirkung; die Verordnung selbst), Abs 8 Zinssatz im Einzelnen; Abs 3, 4 und 8
   Satz 2 stehen in `KtnStrG.Rechte`.
-* § 41 Abs 3 und 4 (Auflage sechs Wochen, Kundmachung); Abs 2 und 6 stehen in `KtnStrG.Schutz`.
+* § 41 Abs 3 und 4 (Auflage sechs Wochen, Kundmachung); Abs 2 Satz 1 und Abs 6 stehen in `KtnStrG.Schutz`, Abs 2 Satz 2 ist nicht gerechnet.
 * §§ 43 und 44 (Befugnisse der Straßenverwaltung, Grundstreifen und Pflanzungen der Anrainer zu benützen; § 43 nennt einen Streifen von
   1 m); § 42 Abs 2 und 3; § 45 Abs 1 Sätze 1, 2 und 4 und Abs 2 im Einzelnen (nur die Entbehrlichkeit und die Preisbedingung); Abs 3 steht in `KtnStrG.Schutz`.
 * § 46 Abs 1 (Festsetzung der Vergütung) und Abs 2 Sätze 3 bis 5; die Höhe aller Entschädigungen.
@@ -60,6 +60,7 @@ Zuordnung der übrigen Stellen:
 * @nicht-modelliert 20000303/p23/abs1: Ermächtigung der Gemeinde zur Erhebung; die Verordnung selbst ist nicht modelliert
 * @nicht-modelliert 20000303/p45/abs1/satz2: Arbeitsverhältnis zur Straßenverwaltung, ohne weitere Voraussetzung
 * @nicht-modelliert 20000303/p23/abs7/satz2: dingliche Wirkung, keine eigene Rechtsfolge im Modell
+* @nicht-modelliert 20000303/p41/abs2/satz2: Die Rechtsfolge (Aufhebung) folgt allein aus dem Wegfall des Grundes
 * @nicht-modelliert 20000303/p41/abs3: Verfahrensablauf
 * @nicht-modelliert 20000303/p41/abs4: Verfahrensablauf
 * @nicht-modelliert 20000303/p42/abs1/satz2: Zuständigkeit für die Entscheidung über Gegenstand und Umfang, nicht modelliert
