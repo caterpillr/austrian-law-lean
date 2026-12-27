@@ -710,13 +710,19 @@ import AustrianLawLean.AWG.Mehrweg
 import AustrianLawLean.AWG.Pfand
 import AustrianLawLean.AWG.Strafen
 import AustrianLawLean.AZG.Arbeitszeit
+import AustrianLawLean.AZG.DiagrammAmSteuer
 import AustrianLawLean.AZG.DiagrammUeberstunden
+import AustrianLawLean.AZG.EinsatzUndKontrolle16
+import AustrianLawLean.AZG.Fahrzeuge13
 import AustrianLawLean.AZG.Geltungsbereich1
+import AustrianLawLean.AZG.LenkerArbeitszeit13b
 import AustrianLawLean.AZG.Nachtarbeit12a
 import AustrianLawLean.AZG.Normalarbeitszeit4
 import AustrianLawLean.AZG.Ruhepausen11
 import AustrianLawLean.AZG.Ruhezeiten
+import AustrianLawLean.AZG.SonstigeFahrzeuge14a
 import AustrianLawLean.AZG.Ueberstunden7
+import AustrianLawLean.AZG.UnionsLenkzeiten13a
 import AustrianLawLean.BAG.Aufloesung
 import AustrianLawLean.BAG.Lehrvertrag
 import AustrianLawLean.BAO.Abaenderung300
@@ -1852,6 +1858,7 @@ import AustrianLawLean.Fragen.Alltagsfristen
 import AustrianLawLean.Fragen.AlterAbWann
 import AustrianLawLean.Fragen.Altersteilzeitgeld
 import AustrianLawLean.Fragen.AltersteilzeitUebergang
+import AustrianLawLean.Fragen.AmSteuerArbeiten
 import AustrianLawLean.Fragen.Amtshaftung
 import AustrianLawLean.Fragen.Angehoerigenbuergschaft
 import AustrianLawLean.Fragen.AngestellteProvisionUndZeugnis

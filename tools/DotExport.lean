@@ -10,6 +10,7 @@ import AustrianLawLean.ZPO.DiagrammVerweise
 import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
 import AustrianLawLean.SPG.DiagrammAusweis
 import AustrianLawLean.AZG.DiagrammUeberstunden
+import AustrianLawLean.AZG.DiagrammAmSteuer
 import AustrianLawLean.SPG.DiagrammBeschwerde
 import AustrianLawLean.UrlG.DiagrammKrankImUrlaub
 import AustrianLawLean.SPG.DiagrammFingerabdruecke
@@ -89,6 +90,7 @@ def beispiele : List (String × Diagramm) :=
     ("wahlen-gemeinde", Wahlen.DiagrammGemeinde.diagramm),
     ("polizeikontrolle", SPG.DiagrammAusweis.diagramm),
     ("ueberstunden", AZG.DiagrammUeberstunden.diagramm),
+    ("amsteuer", AZG.DiagrammAmSteuer.diagramm),
     ("krank-im-urlaub", UrlG.DiagrammKrankImUrlaub.diagramm),
     ("fingerabdruecke-pflicht", SPG.DiagrammFingerabdruecke.pflichtDiagramm),
     ("fingerabdruecke-loeschung", SPG.DiagrammFingerabdruecke.loeschDiagramm),

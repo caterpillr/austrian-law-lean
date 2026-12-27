@@ -29,6 +29,9 @@ im Modell, keine Rechtsauskunft.
 
 ## 2. Ausbildung, Arbeit und Soziales
 
+- **Nein: Mit einem kleinen Lieferwagen darf man ohne Kollektivvertrag nicht neun, sondern höchstens acht Stunden am Tag lenken.** Die neun Stunden der EU-Regeln gelten für große Fahrzeuge. Für die anderen sieht das Arbeitszeitgesetz acht Stunden vor; mehr braucht eine Zulassung durch Kollektivvertrag oder, ohne wirksamen Kollektivvertrag, durch Betriebsvereinbarung (§ 14a AZG). Die Arbeitszeit samt Laden kann länger sein.
+- **Nicht unbedingt: Verstößt der Arbeitgeber gegen die EU-Lenkzeiten, mindert das nicht sicher den Ersatz, den der Fahrer nach einem Unfall schuldet.** Das Arbeitszeitgesetz nennt als Grund für eine Minderung Verstöße nach einem Absatz der Strafbestimmung, in dem diese Verstöße seit 2010 nicht mehr stehen (§ 15f und § 28 AZG). Ob der Verweis weiter die EU-Regeln meint, ist offen.
+
 - **Ja: Wer vor der Fälligkeit geht, bekommt das Weihnachtsgeld anteilig, wenn es Vertrag oder Kollektivvertrag vorsehen.** Ist die Zahlung an keine besondere Leistung geknüpft, darf sie nicht davon abhängen, dass man an einem Stichtag noch beschäftigt ist (§ 16 AngG). Ob nach Tagen oder Monaten gerechnet wird, legt das Gesetz nicht fest.
 - **Nicht für alles: Sechs Monate nach einer fristlosen Entlassung kann ein Teil des Geldes noch zu holen sein.** Für sofort fällige Ansprüche läuft die Frist ab der Entlassung, für später fällige nach der Rechtsprechung erst ab der Fälligkeit. Sicher geht, wer binnen sechs Monaten ab der Entlassung klagt (§ 34 AngG).
 - **Nein: Von der Kündigungsentschädigung wird nicht gleich alles abgezogen, was Sie anderswo verdienen.** Die ersten drei Monate sind ohne Abzug sofort zu zahlen; erst vom vierten Monat an wird angerechnet (§ 29 AngG, so auch die Rechtsprechung).
