@@ -96,6 +96,7 @@ anderes ergibt).
 @nicht-modelliert 20000190/p38/abs4: Vereinbarungen mit anderen Trägern, Genehmigung.
 @nicht-modelliert 20000190/p59/lita: Maßgabe zur Arzneimittelkontrolle nach § 32, der nicht zu diesem Paket gehört.
 @nicht-modelliert 20000190/p59/litd/satz2: Niederschrift über jede Leichenöffnung.
+@nicht-modelliert 20000190/p59/lite: Private Anstalten können ambulant unter den Voraussetzungen des § 38 behandeln; das ist eine Erlaubnis ohne eigene Zahl oder Frist.
 @nicht-modelliert 20000190/p59/litg: Arzneimittelkommissionen nach § 31b, der nicht zu diesem Paket gehört.
 @nicht-modelliert 20000190/p59/lith/satz1: Gemeinnützigkeit nach § 24; sie ist im Modell die Anstaltsart, eine Eingabe.
 @nicht-modelliert 20000190/p59/lith/satz2: Zuständigkeit der Landesregierung für die Feststellung.
