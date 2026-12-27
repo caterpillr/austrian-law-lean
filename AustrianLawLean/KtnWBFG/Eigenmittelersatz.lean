@@ -28,7 +28,9 @@ Keine Rechtsauskunft. Siehe README.
 ## Geltungsbeginn
 
 Seit 1. Jänner 2018, für Vorhaben nach diesem Gesetz (§ 50 Abs 6 und 7). Die Einkommensgrenze ist die der jeweiligen Verordnung nach § 5 Z 22
-(Eingabe `g`, heute `Foerderungswerber.geltend`). Vor dem 1. Jänner 2018 beantragt: `none`.
+(Eingabe `g`, heute `Foerderungswerber.geltend`). Vor dem 1. Jänner 2018 beantragt: `none`. § 15 Abs 3, auf den §§ 23 und 24 verweisen, wurde
+mit 1. Jänner 2023 neu gefasst (`LKT40017392`); die frühere Fassung ist nicht gelesen. Die Flächen gelten deshalb nur für Anträge ab 2023:
+`sicherUnzumutbarCent` liefert davor `none`.
 
 ## Rechtsprechung
 
@@ -76,14 +78,15 @@ def aufbringungZumutbar (stichtag : Datum) (g : Grenzen) (personen einkommenCent
   else some (if bisZweiDrittel g personen einkommenCent then .nein else .offen)
 
 /-- Der auf die angemessene Nutzfläche (§ 15 Abs 3) entfallende Anteil des Grund- oder Baukostenanteils in Cent. Eine Wohnung ohne Fläche gibt es
-    nicht; `0` m² ergibt 0 (Lesart). -/
+    nicht; `0` m² ergibt 0 (Lesart). Flächen nach § 15 Abs 3 in der Fassung ab 1. Jänner 2023. -/
 def anteilAngemessenCent (betragCent flaecheM2 personen : Nat) : Nat :=
   betragCent * min flaecheM2 (foerderbareNutzflaecheM2 personen) / flaecheM2
 
 /-- § 23 Abs 2: Der Teil, den der Eigenmittelersatzkredit sicher abdecken darf: der Anteil auf die angemessene Fläche bei einem Einkommen bis zwei
-    Drittel. Darüber `none` (die Richtlinien legen das zumutbare Ausmaß fest). -/
+    Drittel. Darüber `none` (die Richtlinien legen das zumutbare Ausmaß fest). `none` auch für Anträge vor 2023 (alter § 15 Abs 3 nicht
+    gelesen). -/
 def sicherUnzumutbarCent (stichtag : Datum) (g : Grenzen) (personen einkommenCent betragCent flaecheM2 : Nat) : Option Nat :=
-  if vorGeltungsbeginn stichtag then none
+  if vorGeltungsbeginn stichtag || Datum.lt stichtag ⟨2023, 1, 1⟩ then none
   else if bisZweiDrittel g personen einkommenCent then some (anteilAngemessenCent betragCent flaecheM2 personen) else none
 
 /-- Wer den Kredit erhalten kann (§ 23 Abs 1): der Bauträger. -/
@@ -131,6 +134,8 @@ example : anteilAngemessenCent 1000000 50 1 = 1000000 ∧ anteilAngemessenCent 1
     anteilAngemessenCent 1000000 0 1 = 0 := by decide
 example : sicherUnzumutbarCent ⟨2026, 1, 1⟩ geltend 1 3000000 1000000 100 = some 500000 ∧
     sicherUnzumutbarCent ⟨2026, 1, 1⟩ geltend 1 4000000 1000000 100 = none := by decide
+example : sicherUnzumutbarCent ⟨2022, 12, 31⟩ geltend 1 3000000 1000000 100 = none ∧
+    sicherUnzumutbarCent ⟨2023, 1, 1⟩ geltend 1 3000000 1000000 100 = some 500000 := by decide
 example : kreditZulaessig ⟨2026, 1, 1⟩ .gemeinde true true .nein .ja = some .ja ∧ kreditZulaessig ⟨2026, 1, 1⟩ .sonstige true true .nein .ja = some .nein ∧
     kreditZulaessig ⟨2026, 1, 1⟩ .bauvereinigung true true .offen .ja = some .offen ∧ kreditZulaessig ⟨2026, 1, 1⟩ .bauvereinigung false true .nein .ja = some .nein ∧
     kreditZulaessig ⟨2026, 1, 1⟩ .bauvereinigung true false .nein .ja = some .nein ∧ kreditZulaessig ⟨2026, 1, 1⟩ .gemeinde true true .ja .ja = some .nein := by decide

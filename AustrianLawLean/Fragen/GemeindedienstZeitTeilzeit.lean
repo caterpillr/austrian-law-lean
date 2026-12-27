@@ -17,11 +17,12 @@ open AustrianLawLean
 open AustrianLawLean.Grundlagen
 
 /-- **Frage:** Sie sind Vertragsbedienstete einer steirischen Gemeinde und arbeiten 40 Stunden je Woche. Ihre Woche
-Pflegefreistellung ist 2027 verbraucht, nun ist Ihr 9-jähriges Kind wieder krank. Haben Sie Anspruch auf weitere Zeit?
+Pflegefreistellung ist 2027 verbraucht, nun ist Ihr 9-jähriges Kind, das bei Ihnen lebt, wieder krank und muss von Ihnen
+gepflegt werden. Haben Sie Anspruch auf weitere Zeit?
 **Antwort:** Ja. Für ein erkranktes Kind gibt es eine zweite Woche, wenn die erste verbraucht ist. -/
 theorem frage_stmk_zweite_pflegewoche :
-    StmkGVBG.Freistellung.anspruchStunden ⟨2027, 3, 1⟩ 40 40 8
-      (StmkGVBG.Freistellung.zwoelftesNichtUeberschritten 9) = some .ja := by decide +kernel
+    (StmkGVBG.Freistellung.zweiteWocheGrund ⟨2027, 3, 1⟩ true false true true 9 .ja).bind
+      (StmkGVBG.Freistellung.anspruchStunden ⟨2027, 3, 1⟩ 40 40 8) = some .ja := by decide +kernel
 
 /-- **Frage:** Sie arbeiten bei einer steirischen Gemeinde und wollen Ihr 10-jähriges Kind ins Spital begleiten. Trägt das die
 Pflegefreistellung?
@@ -45,8 +46,8 @@ theorem frage_stmk_pflegeteilzeit_ablehnung :
     StmkGVBG.Teilzeit.pflegeteilzeit ⟨2027, 3, 1⟩
       { StmkGVBG.Teilzeit.beispielAntrag with interessen := .ja } = some .nein := by decide +kernel
 
-/-- **Frage:** Dieselbe Angehörige, aber Sie beantragen Pflegekarenz, weil die Pflege Ihre Arbeitskraft ganz beansprucht. Darf die
-steirische Gemeinde sie mit dienstlichen Interessen ablehnen?
+/-- **Frage:** Dieselbe Person ist Ihre nahe Angehörige, und Sie beantragen Pflegekarenz, weil Sie sie in häuslicher Umgebung
+pflegen und das Ihre Arbeitskraft ganz beansprucht. Darf die steirische Gemeinde sie mit dienstlichen Interessen ablehnen?
 **Antwort:** Nein. Die Pflegekarenz ist zu gewähren; der Text nennt dienstliche Interessen dort nicht. -/
 theorem frage_stmk_pflegekarenz_anspruch :
     StmkGVBG.Teilzeit.pflegekarenz ⟨2027, 3, 1⟩ (.angehoeriger 3) true .ja = some .ja := by decide +kernel

@@ -55,7 +55,8 @@ zu den hier modellierten Regeln kein Rechtssatz.
   behandlungsbezogen entscheidungsfähig, genügt die Zustimmung der Eltern nie (`kind_faehig_ohne_eigene_einwilligung`); ab 14
   wird die Fähigkeit im Zweifel vermutet (`vermutung_ab_14`).
 * **Ohne umfassende Aufklärung zählt keine Einwilligung** (`ohne_aufklaerung_nie`), weder die der Eltern (Abs 3) noch die eigene
-  (Abs 4). Anders ist es nur bei Gefahr in Verzug und wenn das Gericht entschieden oder ersetzt hat.
+  (Abs 4). Anders ist es nur bei Gefahr in Verzug und wenn das Gericht bei Uneinigkeit entschieden oder die Einwilligung ersetzt
+  hat.
 * **Das Gericht kann eine fehlende Zustimmung ersetzen** (§ 181 Abs 1, § 254 Abs 2 ABGB), aber nicht die Einwilligung der
   entscheidungsfähigen Person selbst.
 * **Bei Uneinigkeit der Obsorgeberechtigten sagt das Gesetz nur die Fälle des § 181 ABGB.** Außerhalb davon gibt
@@ -86,6 +87,10 @@ Person verlangt und die Uneinigkeit nur für § 181 regelt.
   gerichtliche Genehmigung und Ersetzung sind Eingaben.
 * § 39 (Online-Psychotherapie: nur bei begründeter Notwendigkeit, im Einvernehmen, mit Dokumentation): eigene Voraussetzung der
   Erbringungsform, neben der Einwilligung in die Behandlung; nicht modelliert.
+* § 44 Abs 5 Satz 2, erster Teil: die Pflicht, über das Recht auf Löschung zu informieren (`aufnahmeDarfBleiben` prüft nur
+  das Verlangen und die Frist).
+* § 40 Abs 6 Satz 2: Rechnung im Sinn der Richtlinie 2011/24/EU nach objektiven, nichtdiskriminierenden Kriterien
+  (`preisUndRechnungGeschuldet` betrifft nur Satz 1).
 * § 46 Abs 5 Satz 1 ist nur für die Auskunft an die Vertretung berücksichtigt (`auskunft`), nicht für Mitteilungen der
   Obsorgeberechtigten oder Bezugspersonen gegenüber der oder dem Minderjährigen.
 
@@ -154,7 +159,8 @@ structure Minderjaehrigenfall where
   uneinig : Bool
   /-- Ein Fall des § 181 ABGB. -/
   fall181 : Wertung
-  /-- Das Gericht hat für die Behandlung entschieden. -/
+  /-- Bei Uneinigkeit der Obsorgeberechtigten in einem Fall des § 181 ABGB hat das Gericht für die Behandlung entschieden (§ 46
+  Abs 2 Satz 4). Das Feld wirkt nur in diesem Fall; ein anderer Beschluss, der die Einwilligung ersetzt, ist `gerichtErsetzt`. -/
   gerichtDafuer : Bool
   /-- Das Gericht hat eine fehlende Einwilligung der Obsorgeberechtigten ersetzt (§ 181 Abs 1 ABGB). -/
   gerichtErsetzt : Bool
@@ -165,14 +171,16 @@ def kindGueltig (f : Minderjaehrigenfall) : Bool := f.kindWilligtEin && f.kindAu
 /-- Eine wirksame Einwilligung der Obsorgeberechtigten setzt Aufklärung voraus (Abs 3). -/
 def elternGueltig (f : Minderjaehrigenfall) : Bool := f.elternWilligenEin && f.elternAufgeklaert
 
-/-- Wenn die Fähigkeit feststeht (nach der Vermutung des § 173 Abs 1 ABGB). -/
+/-- Wenn die Fähigkeit feststeht (nach der Vermutung des § 173 Abs 1 ABGB). Sind sich die Obsorgeberechtigten nicht einig und
+braucht es nach § 173 Abs 2 ABGB ihre Zustimmung, bleibt es `offen`, auch wenn eine Person zustimmt: Das Gesetz sagt dazu nichts
+(Lesart wie außerhalb des § 181 ABGB). -/
 def beiFaehig (f : Minderjaehrigenfall) : Wertung :=
   if !kindGueltig f then .nein
-  else if elternGueltig f || f.gerichtErsetzt then .ja
+  else if f.gerichtErsetzt then .ja
   else match f.schwer with
-    | .ja => .nein
     | .nein => .ja
-    | .offen => .offen
+    | .ja => if elternGueltig f then (if f.uneinig then .offen else .ja) else .nein
+    | .offen => if elternGueltig f && !f.uneinig then .ja else .offen
 
 /-- Wenn die Fähigkeit fehlt (§ 46 Abs 2 Sätze 3 und 4, § 181 Abs 1 ABGB): Hat das Gericht die Einwilligung ersetzt, genügt das.
 Sind sich die Obsorgeberechtigten nicht einig, ist außerhalb des § 181 ABGB ‚offen‘, ob eine aufgeklärte Einwilligung reicht; ohne
@@ -237,7 +245,7 @@ example : minderjaehrigReicht { muster with alter := 18 } = none := by decide
 example : minderjaehrigReicht { muster with alter := 17 } = some .ja := by decide
 
 /-- **Ohne Aufklärung zählt keine Einwilligung** (Abs 3 und 4), auch bei Uneinigkeit; anders nur bei Gefahr in Verzug und wenn das
-Gericht entschieden oder die Einwilligung ersetzt hat. -/
+Gericht bei Uneinigkeit entschieden oder die Einwilligung ersetzt hat. -/
 theorem ohne_aufklaerung_nie (f : Minderjaehrigenfall) (ha : f.alter < 18) (hd : f.dringend = .nein)
     (hg : f.gerichtDafuer = false) (hr : f.gerichtErsetzt = false)
     (hk : f.kindAufgeklaert = false) (he : f.elternAufgeklaert = false) : minderjaehrigReicht f = some .nein := by
@@ -277,6 +285,10 @@ example : minderjaehrigReicht { muster with schwer := .ja } = some .nein := by d
 example : minderjaehrigReicht { muster with schwer := .ja, elternWilligenEin := true, elternAufgeklaert := true } = some .ja := by
   decide
 example : minderjaehrigReicht { muster with schwer := .offen } = some .offen := by decide
+/-- Uneinigkeit bei fähigem Kind und schwerer Beeinträchtigung: offen. -/
+example : minderjaehrigReicht
+    { muster with schwer := .ja, uneinig := true, elternWilligenEin := true, elternAufgeklaert := true } = some .offen := by decide
+example : minderjaehrigReicht { muster with uneinig := true } = some .ja := by decide
 /-- Gefahr in Verzug: keine Einwilligung nötig; offene Dringlichkeit lässt ein ‚nein‘ offen. -/
 example : minderjaehrigReicht { muster with kindWilligtEin := false, dringend := .ja } = some .ja := by decide
 example : minderjaehrigReicht { muster with kindWilligtEin := false, dringend := .offen } = some .offen := by decide
@@ -362,7 +374,8 @@ def aufklaerungspunkte (direktVerrechnet : Bool) : List Punkt :=
   [.diagnostik, .methodeDauerFrequenz, .folgen, .alternativen] ++ (if direktVerrechnet then [] else [.preis])
     ++ [.absage, .abaenderungsgruende, .daten]
 
-/-- Der Preis gehört genau dann zur Aufklärung, wenn nicht direkt verrechnet wird. -/
+/-- Der Preis gehört genau dann zur Aufklärung, wenn nicht direkt verrechnet wird (ausgewiesen: folgt unmittelbar aus der
+Definition). -/
 theorem preis_gdw (d : Bool) : Punkt.preis ∈ aufklaerungspunkte d ↔ d = false := by
   cases d <;> decide
 
@@ -420,7 +433,7 @@ theorem vertretung_nur_ohne_gefaehrdung (g : Wertung) :
     auskunft (.gesetzlicheVertretung g false) = some .ja ↔ g = .nein := by
   cases g <;> decide
 
-/-- Geheimnisse bekommt die Vertretung nie, auch ohne Gefährdung. -/
+/-- Geheimnisse bekommt die Vertretung nie, auch ohne Gefährdung (ausgewiesen: folgt unmittelbar aus der Definition). -/
 theorem geheimnis_nie (g : Wertung) : auskunft (.gesetzlicheVertretung g true) = some .nein := by rfl
 
 example : auskunft .patientin = some .ja ∧ auskunft .benanntePerson = none
@@ -432,7 +445,7 @@ example : auskunft .patientin = some .ja ∧ auskunft .benanntePerson = none
 @key 20012578/p44/abs5/satz1 -/
 def aufnahmeZulaessig (vorher schriftlich einwilligung : Bool) : Bool := vorher && schriftlich && einwilligung
 
-/-- Die Einwilligung muss alle drei Merkmale haben. -/
+/-- Die Einwilligung muss alle drei Merkmale haben (ausgewiesen: folgt unmittelbar aus der Definition). -/
 theorem aufnahme_gdw (v s e : Bool) : aufnahmeZulaessig v s e = true ↔ v = true ∧ s = true ∧ e = true := by
   cases v <;> cases s <;> cases e <;> decide
 

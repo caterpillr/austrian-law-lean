@@ -140,6 +140,8 @@ structure PflegeAntrag where
   dauerMonate : Nat
   /-- Begehrte Wochendienstzeit. -/
   wochenMinuten : Nat
+  /-- Bisherige regelmäßige Wochendienstzeit (sie muss herabgesetzt werden). -/
+  bisherMinuten : Nat
   /-- Wochendienstzeit bei Vollbeschäftigung. -/
   vollMinuten : Nat
   /-- Für diese Person war schon eine Pflegeteilzeit gewährt. -/
@@ -158,7 +160,7 @@ ist („kann“), `offen` bei offener Wertung. `none` vor dem 1. März 2015.
 def pflegeteilzeit (stichtag : Datum) (a : PflegeAntrag) : Option Wertung :=
   if Datum.lt stichtag seit2015 then none
   else if a.dienstmonate < 3 || a.dauerMonate < 1 || 3 < a.dauerMonate || 4 * a.wochenMinuten < a.vollMinuten
-      || a.vollMinuten ≤ a.wochenMinuten
+      || a.bisherMinuten ≤ a.wochenMinuten || a.vollMinuten < a.bisherMinuten
       || (a.schonGewaehrt && !a.erhoehung) then some .nein
   else some (Wertung.und a.pflegevoraussetzung
     (Wertung.und (if a.z3 then .ja else Wertung.oder a.beanspruchungGanz .offen) (Wertung.nicht a.interessen)))
@@ -199,12 +201,55 @@ def teileZulaessig (stichtag : Datum) (teile : List Nat) : Option Bool :=
 /-- § 30f Abs 3: Kann statt des Restes eine Bildungskarenz von `karenz` Monaten vereinbart werden, wenn `genutzt` Monate
 Bildungsteilzeit verbraucht sind? Mindestens zwei Monate, höchstens die Hälfte des Restes; bei ausgeschöpften 24 Monaten nie. Der Wechsel ist einmalig.
 
-@key 20001642/p30f/abs3 -/
+@key 20001642/p30f/abs3/satz2
+@key 20001642/p30f/abs3/satz3
+@key 20001642/p30f/abs3/satz4 -/
 def wechselZurKarenz (stichtag : Datum) (genutzt karenz : Nat) (schonGewechselt : Bool) : Option Bool :=
   if Datum.lt stichtag seit2015 then none
   else some (!schonGewechselt && decide (genutzt < 24) && decide (2 ≤ karenz) && decide (2 * karenz ≤ 24 - genutzt))
 
+/-- § 30f Abs 3 Satz 1: Ist eine Vereinbarung über eine Bildungskarenz unwirksam? Ja während der Rahmenfrist, außer als
+Wechsel nach Satz 2. `none` vor dem 1. März 2015.
+
+@key 20001642/p30f/abs3/satz1 -/
+def bildungskarenzUnwirksam (stichtag : Datum) (inRahmenfrist zulaessigerWechsel : Bool) : Option Bool :=
+  if Datum.lt stichtag seit2015 then none else some (inRahmenfrist && !zulaessigerWechsel)
+
+theorem stmk_bildungskarenz_in_rahmenfrist :
+    bildungskarenzUnwirksam ⟨2027, 1, 1⟩ true false = some true ∧ bildungskarenzUnwirksam ⟨2027, 1, 1⟩ true true = some false ∧
+    bildungskarenzUnwirksam ⟨2027, 1, 1⟩ false false = some false ∧
+    bildungskarenzUnwirksam ⟨2015, 2, 28⟩ true false = none := by decide +kernel
+
 /-! ## Pflegekarenz (§ 31) -/
+
+/-- Lebensabschnitt des behinderten Kindes nach Abs 3 (die Altersobergrenze prüft `pflegekarenz`). -/
+inductive Lebensabschnitt where
+  /-- Z 1: Alter für den Beginn der Schulpflicht noch nicht erreicht. -/
+  | vorSchulpflicht
+  /-- Z 2: während der allgemeinen Schulpflicht. -/
+  | schulpflicht
+  /-- Z 3: nach Vollendung der Schulpflicht. -/
+  | danach
+  deriving DecidableEq, Repr
+
+/-- § 31 Abs 3: Wann beansprucht das behinderte Kind die Arbeitskraft gänzlich? `befreit` ist die Befreiung vom Schulbesuch,
+`pflege` der Bedarf an ständiger persönlicher Hilfe und Pflege.
+
+@key 20001642/p31/abs3 -/
+def gaenzlichBeansprucht (a : Lebensabschnitt) (befreit bettlaegerig pflege : Wertung) : Wertung :=
+  match a with
+  | .vorSchulpflicht => pflege
+  | .schulpflicht => Wertung.oder befreit pflege
+  | .danach => Wertung.oder bettlaegerig pflege
+
+theorem stmk_gaenzliche_beanspruchung :
+    gaenzlichBeansprucht .vorSchulpflicht .ja .ja .nein = .nein ∧
+    gaenzlichBeansprucht .vorSchulpflicht .nein .nein .ja = .ja ∧
+    gaenzlichBeansprucht .schulpflicht .ja .nein .nein = .ja ∧
+    gaenzlichBeansprucht .schulpflicht .nein .ja .nein = .nein ∧
+    gaenzlichBeansprucht .danach .nein .ja .nein = .ja ∧
+    gaenzlichBeansprucht .danach .ja .nein .nein = .nein ∧
+    gaenzlichBeansprucht .danach .nein .nein .ja = .ja := by decide +kernel
 
 /-- Die drei Fälle des § 31 Abs 1. -/
 inductive Pflegefall where
@@ -216,11 +261,10 @@ inductive Pflegefall where
   | demenzOderMinderjaehrig (stufe : Nat)
   deriving DecidableEq, Repr
 
-/-- § 31 Abs 1: Besteht der Anspruch auf Pflegekarenz? `haushalt` und `gaenzlich` (Abs 3 für Z 1) gelten, wo der Text sie
+/-- § 31 Abs 1: Besteht der Anspruch auf Pflegekarenz? `haushalt` und `gaenzlich` (Abs 3 für Z 1, `gaenzlichBeansprucht`) gelten, wo der Text sie
 verlangt. Dienstliche Interessen nennt der Text nicht. `none` vor dem 16. Juni 2023.
 
-@key 20001642/p31/abs1
-@key 20001642/p31/abs3 -/
+@key 20001642/p31/abs1 -/
 def pflegekarenz (stichtag : Datum) (f : Pflegefall) (haushalt : Bool) (gaenzlich : Wertung) : Option Wertung :=
   if Datum.lt stichtag seit2023 then none
   else some (match f with
@@ -264,7 +308,7 @@ def wegfallMeldung (k : Fristende.Fristkalender) (wegfall tag : Datum) : Option 
 /-- Beispiel eines Antrags: Voraussetzungen erfüllt, halbe Vollzeit für zwei Monate. -/
 def beispielAntrag : PflegeAntrag :=
   { pflegevoraussetzung := .ja, z3 := false, beanspruchungGanz := .ja, dienstmonate := 12, dauerMonate := 2, wochenMinuten := 1200,
-    vollMinuten := 2400, schonGewaehrt := false, erhoehung := false, interessen := .nein }
+    bisherMinuten := 2400, vollMinuten := 2400, schonGewaehrt := false, erhoehung := false, interessen := .nein }
 
 /-- Stehen wichtige dienstliche Interessen entgegen, ist die Pflegeteilzeit nie `ja`; die Pflegekarenz kennt diese Schranke
 nicht. -/
@@ -301,6 +345,9 @@ theorem stmk_pflegeteilzeit_grenze :
     pflegeteilzeit ⟨2027, 1, 1⟩ { beispielAntrag with beanspruchungGanz := .nein, z3 := true } = some .ja ∧
     pflegeteilzeit ⟨2027, 1, 1⟩ { beispielAntrag with wochenMinuten := 2399 } = some .ja ∧
     pflegeteilzeit ⟨2027, 1, 1⟩ { beispielAntrag with wochenMinuten := 2400 } = some .nein ∧
+    pflegeteilzeit ⟨2027, 1, 1⟩ { beispielAntrag with bisherMinuten := 1200, wochenMinuten := 1800 } = some .nein ∧
+    pflegeteilzeit ⟨2027, 1, 1⟩ { beispielAntrag with bisherMinuten := 1200, wochenMinuten := 1199 } = some .ja ∧
+    pflegeteilzeit ⟨2027, 1, 1⟩ { beispielAntrag with bisherMinuten := 2401 } = some .nein ∧
     pflegeteilzeit ⟨2027, 1, 1⟩ { beispielAntrag with pflegevoraussetzung := .nein } = some .nein := by decide +kernel
 
 theorem stmk_bildungsteilzeit_grenzen :

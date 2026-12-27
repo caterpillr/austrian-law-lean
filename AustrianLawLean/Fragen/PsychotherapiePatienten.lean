@@ -57,8 +57,9 @@ theorem frage_schweigen_nach_tod :
 
 /-- **Frage:** Ich bin Erwachsenenvertreterin meines Vaters, der nicht mehr entscheidungsfähig ist. Kann ich seine Therapeutin von der
 Schweigepflicht entbinden?
-**Antwort:** Ja, nach dem Wortlaut, unter den Voraussetzungen des § 250 ABGB (§ 45 Abs 3 Satz 2); die Materialien
-sagen das Gegenteil. Das Modell folgt dem Wortlaut. -/
+**Antwort:** Ja, nach dem Wortlaut, wenn alle Voraussetzungen des § 250 ABGB vorliegen (§ 45 Abs 3 Satz 2). Dazu gehört in
+wichtigen Angelegenheiten der Personensorge die Genehmigung des Gerichts, außer bei Gefahr im Verzug (§ 250 Abs 3 ABGB). Die
+Materialien sagen, die Vertretung könne gar nicht entbinden; das Modell folgt dem Wortlaut. -/
 theorem frage_erwachsenenvertretung :
     Entbindung.entbindung { Entbindung.muster with wer := .vertretungVolljaehrig, faehig := .nein } = .ja := by decide
 

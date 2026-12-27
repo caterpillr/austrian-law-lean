@@ -58,8 +58,8 @@ Abgefragt am 26. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH, ‚GdO Stmk 1
   nicht gerechnet; die Fristfunktionen rechnen auch für diese Tage mit den allgemeinen Fristen. Das Steiermärkische
   COVID-19-Fristengesetz (LGBl Nr 35/2020) unterbrach Fristen anhängiger Verfahren; ob es die Neuwahlfrist des § 36 Abs 2 erfasst,
   ist nicht geprüft.
-* Verteilung der Vorstandssitze auf die Wahlparteien (§ 22), die Wahlen (§§ 23, 24), Anfechtung (§ 27) und Besetzung erledigter
-  Stellen (§ 31).
+* Verteilung der Vorstandssitze (§ 22) und die Wahlen (§§ 23, 24): soweit modelliert, in `StmkGO.Mandate`. Anfechtung (§ 27)
+  und Besetzung erledigter Stellen (§ 31; §§ 31 Abs 1 und 4 in `StmkGO.Mandate`).
 * § 36 Abs 3 und 4 (Ersetzung der übrigen Vorstandsmitglieder, Ausschüsse), § 17 Abs 3 und 4 (Regierungskommissär und Neuwahlen nach einer
   Auflösung) und die Auflösung durch die Landesregierung (§ 103).
 

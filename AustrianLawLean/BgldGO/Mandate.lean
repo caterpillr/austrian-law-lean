@@ -116,9 +116,10 @@ def funktionsende (stichtag : Datum) (neuwahlJahr naechstesWahljahr : Nat) : Opt
 
 /-! ## § 19: Mandatsverlust -/
 
-/-- § 19 Abs 1 Z 5: drei aufeinanderfolgende unentschuldigte Fernbleiben (Gemeinderat, Vorstand oder Prüfungsausschuss)
-gelten als Weigerung. Der Grund der Z 5 verlangt außerdem eine Weigerung ‚trotz Aufforderung‘: ohne Aufforderung nein. Die
-gezählten Fernbleiben sind unentschuldigt. -/
+/-- § 19 Abs 1 Z 5: `ja` heißt, der Verlustgrund ist über die Fiktion erfüllt: Aufforderung und mindestens drei
+aufeinanderfolgende unentschuldigte Fernbleiben (Gemeinderat, Vorstand oder Prüfungsausschuss), die als Weigerung gelten.
+Die Fiktion selbst setzt keine Aufforderung voraus, der Grund verlangt aber eine Weigerung ‚trotz Aufforderung‘: ohne
+Aufforderung nein. Weniger als drei lässt eine Weigerung aus anderen Gründen offen. -/
 def weigerungFingiert (stichtag : Datum) (aufgefordert : Bool) (fernbleiben : Nat) : Option Wertung :=
   seit beginn19 stichtag (if !aufgefordert then .nein else if 3 ≤ fernbleiben then .ja else .offen)
 

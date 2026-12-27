@@ -92,7 +92,8 @@ def arbeitstagBis (k : Fristende.Fristkalender) (tag : Datum) : AustrianLawLean.
   Fristende.rueckVerschiebeP (Fristende.Regel.art5.frei k false) AustrianLawLean.AVG.Fristen.maxVerschiebung tag.toTag
 
 /-- § 20 Abs 1: Auszahlungstag des Monatsentgelts eines Monats: am 15. oder am vorhergehenden Arbeitstag, spätestens aber am
-Ende des Dienstverhältnisses (`dienstende`, `none` wenn keines bevorsteht). `none` vor August 2002.
+Ende des Dienstverhältnisses (`dienstende`, `none` wenn keines bevorsteht). `none` vor August 2002 und für Monate, die
+erst nach dem Ende beginnen.
 
 @key 20001642/p20/abs1 -/
 def auszahlungMonat (k : Fristende.Fristkalender) (jahr monat : Nat) (dienstende : Option Datum) :
@@ -102,7 +103,7 @@ def auszahlungMonat (k : Fristende.Fristkalender) (jahr monat : Nat) (dienstende
     let t := arbeitstagBis k ⟨jahr, monat, 15⟩
     match dienstende with
     | none => some t
-    | some e => some (if e.toTag < t then e.toTag else t)
+    | some e => if Datum.lt e ⟨jahr, monat, 1⟩ then none else some (if e.toTag < t then e.toTag else t)
 
 /-- § 20 Abs 2: Monat, an dessen 15. die Sonderzahlung eines Kalendervierteljahres auszuzahlen ist. Das vierte Vierteljahr
 im November, nicht im Dezember. `none` ohne das Vierteljahr 1 bis 4.
@@ -203,7 +204,7 @@ def anspruchNichtVerjaehrt (k : Fristende.Fristkalender) (leistung tag : Datum) 
     Option Wertung :=
   let ende := Datum.plusJahre leistung 3
   if vorrueckung18 then
-    some (if Datum.le ⟨2014, 11, 11⟩ ende || Datum.le tag ende then .ja else if hemmung then .offen else .nein)
+    some (if Datum.le ⟨2014, 11, 11⟩ ende then .ja else verjaehrungsStand k ende tag hemmung false)
   else if Datum.lt leistung ⟨2014, 11, 11⟩ then none
   else some (verjaehrungsStand k ende tag hemmung (ueberlappt2020 leistung ende))
 
@@ -289,6 +290,8 @@ theorem stmk_auszahlungstag :
     auszahlungMonat Fristende.argKalender 2002 8 none = none ∧
     auszahlungMonat Fristende.argKalender 2027 5 (some ⟨2027, 5, 10⟩) = some (Datum.toTag ⟨2027, 5, 10⟩) ∧
     auszahlungMonat Fristende.argKalender 2027 5 (some ⟨2027, 5, 20⟩) = some (Datum.toTag ⟨2027, 5, 14⟩) ∧
+    auszahlungMonat Fristende.argKalender 2027 5 (some ⟨2027, 5, 1⟩) = some (Datum.toTag ⟨2027, 5, 1⟩) ∧
+    auszahlungMonat Fristende.argKalender 2027 5 (some ⟨2027, 1, 10⟩) = none ∧
     sonderzahlungMonat 2 = some 6 ∧ sonderzahlungMonat 3 = some 9 := by decide +kernel
 
 theorem stmk_verjaehrung_grenze :

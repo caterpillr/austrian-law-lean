@@ -48,7 +48,9 @@ Keine Rechtsauskunft. Siehe README.
 
 Das Gesetz trat am 1. Jänner 2018 in Kraft (§ 50 Abs 1). Für Bauvorhaben nach dem III. Abschnitt entscheidet das Wohnbauprogramm (§ 50 Abs 7):
 Vorhaben in den Programmen 2018 und später fallen unter dieses Gesetz. §§ 10 und 16 bis 19 rechnen nur das geltende Recht für diese
-Vorhaben. Die Novelle LGBl. Nr. 115/2022 (in Kraft seit 1. Jänner 2023), die die Frist des § 21 Abs 2 von zehn auf fünf Jahre verkürzte, hat
+Vorhaben. Eine Ausnahme macht § 50 Abs 12 Satz 2: § 18 Abs 3 gilt auch für vor 2018 beantragte Förderungen und für Vorhaben früherer
+Programme; `uebertragung` hat deshalb keine Sperre. § 17 Abs 3 gilt nach § 50 Abs 8 nicht für schon vor dem 1. Jänner 2018 durch einen
+außenwirksamen Akt des Auftraggebers eingeleitete Vergabeverfahren (`Antrag.verfahrenVorInkrafttreten`). Die Novelle LGBl. Nr. 115/2022 (in Kraft seit 1. Jänner 2023), die die Frist des § 21 Abs 2 von zehn auf fünf Jahre verkürzte, hat
 dafür keine Übergangsbestimmung (`kaufoption`).
 
 ## Rechtsprechung
@@ -119,9 +121,6 @@ inductive Werber where
 /-- § 50 Abs 7: Geltungsbeginn für Bauvorhaben nach dem III. Abschnitt ist das Wohnbauprogramm 2018. -/
 def vorGeltungsbeginn (programmJahr : Nat) : Bool := decide (programmJahr < 2018)
 
-/-- Tage, mit denen die Frist des § 19 gerechnet wird: ab dem Geltungsbeginn (1. Jänner 2018). -/
-def zaehlbar (d : Datum) : Bool := !Datum.lt d ⟨2018, 1, 1⟩
-
 /-- § 16 Abs 1: Wer für welches Vorhaben gefördert werden darf. -/
 def werberErlaubt : Vorhaben → Werber → Bool
   | .mietwohnungen, w => decide (w = .bauvereinigung ∨ w = .gemeinde)
@@ -148,6 +147,9 @@ structure Antrag where
   besondereWohnform : Bool
   /-- § 17 Abs 1 Z 2: angemessene Gesamtbaukosten eingehalten (Eingabe aus den Richtlinien). -/
   kostenEingehalten : Bool
+  /-- § 17 Abs 1 Z 2: förderbare Abbruch- und Entsorgungskosten eingehalten (Eingabe; `true`, wenn keine anfallen). Der Beirat kann nur eine
+      Überschreitung der Gesamtbaukosten zulassen, nicht dieser Kosten. -/
+  abbruchkostenEingehalten : Bool
   /-- § 17 Abs 1 letzter Satz: berücksichtigungswürdiger Fall mit Empfehlung des Wohnbauförderungsbeirates. -/
   ueberschreitungEmpfohlen : Bool
   /-- § 17 Abs 1 Z 3: im Wohnbauprogramm ausgewiesen. -/
@@ -164,6 +166,8 @@ structure Antrag where
   gross : Bool
   /-- § 17 Abs 3: Auflage der einheitlichen Vergabevorschriften, oder Bundesvergaberecht gilt ohnehin. -/
   vergabeGesichert : Bool
+  /-- § 50 Abs 8: Vergabeverfahren schon vor dem 1. Jänner 2018 durch einen außenwirksamen Akt eingeleitet. -/
+  verfahrenVorInkrafttreten : Bool
   /-- § 17 Abs 4: offene, mit Bescheid befristete Mängel der gemeinnützigen Bauvereinigung. -/
   offeneMaengel : Bool
   deriving Repr
@@ -176,11 +180,12 @@ def mietzinsNoetig (w : Werber) : Bool :=
 def tatsachenErfuellt (a : Antrag) : Bool :=
   werberErlaubt a.vorhaben a.werber
   && (a.kostenEingehalten || a.ueberschreitungEmpfohlen)
+  && a.abbruchkostenEingehalten
   && a.imWohnbauprogramm
   && a.fuerBeguenstigte
   && (!mietzinsNoetig a.werber || a.mietzinsVerpflichtung)
   && a.liegenschaftGesichert
-  && (!a.gross || a.vergabeGesichert)
+  && (!(a.gross || decide (a.vorhaben = .wohnheim)) || a.vergabeGesichert || a.verfahrenVorInkrafttreten)
   && (!(decide (a.werber = .bauvereinigung)) || !a.offeneMaengel)
 
 /-- §§ 16, 17: darf gefördert werden? `none`: Wohnbauprogramm vor 2018 (§ 50 Abs 7). Feststehende Mängel gehen vor offenen Wertungen. `ja`
@@ -220,23 +225,21 @@ def uebertragung (anNatuerlichePerson bauvereinigung zuschussGewaehrt : Bool) : 
   { einstellen := anNatuerlichePerson && zuschussGewaehrt,
     rueckzahlen := anNatuerlichePerson && zuschussGewaehrt && bauvereinigung }
 
-/-- § 19 Abs 1: letzter Tag der Vorlage der Endabrechnung (zwölf Monate nach der Meldung der Vollendung) nach der Regel `r`; `none` für eine
-    Meldung vor dem Geltungsbeginn. -/
-def endabrechnungBis (r : Regel) (k : Fristkalender) (meldung : Datum) : Option Ende :=
-  if zaehlbar meldung then some (r.ende k (Datum.plusMonate meldung 12).toTag) else none
+/-- § 19 Abs 1: letzter Tag der Vorlage der Endabrechnung (zwölf Monate nach der Meldung der Vollendung) nach der Regel `r`. `programmJahr` ist
+    das Jahr des Wohnbauprogramms, das das Vorhaben ausweist; `none` vor 2018 (§ 50 Abs 7, altes Recht). -/
+def endabrechnungBis (programmJahr : Nat) (r : Regel) (k : Fristkalender) (meldung : Datum) : Option Ende :=
+  if vorGeltungsbeginn programmJahr then none else some (r.ende k (Datum.plusMonate meldung 12).toTag)
 
 /-- § 19 Abs 1 und 2 Satz 1: Kann der Kredit gekündigt werden? `verlaengert` ist eine schriftlich genehmigte Verlängerung bis zu diesem Tag,
     `ohneVerzug` die Wertung, ob ohne Verzug vorgelegt wurde, `vollstaendig`, ob die Abrechnung den verlangten Inhalt hat. Kündbar ist er, wenn
-    eine der Pflichten des Abs 1 verletzt ist. `none`: Meldung oder Vorlage vor dem Geltungsbeginn. -/
-def kuendbarWegenEndabrechnung (r : Regel) (k : Fristkalender) (meldung vorgelegt : Datum) (verlaengert : Option Datum)
+    eine der Pflichten des Abs 1 verletzt ist. `none`: Wohnbauprogramm vor 2018 (§ 50 Abs 7). -/
+def kuendbarWegenEndabrechnung (programmJahr : Nat) (r : Regel) (k : Fristkalender) (meldung vorgelegt : Datum) (verlaengert : Option Datum)
     (ohneVerzug : Wertung) (vollstaendig : Bool) : Option Wertung :=
-  if zaehlbar meldung && zaehlbar vorgelegt then
-    let ende := match verlaengert with
-      | some bis => if zaehlbar bis then some (r.ende k bis.toTag) else none
-      | none => endabrechnungBis r k meldung
-    ende.map fun e =>
-      (Wertung.und (e.rechtzeitig vorgelegt.toTag) (Wertung.und ohneVerzug (Wertung.ofBool vollstaendig))).nicht
-  else none
+  let ende := match verlaengert with
+    | some bis => if vorGeltungsbeginn programmJahr then none else some (r.ende k bis.toTag)
+    | none => endabrechnungBis programmJahr r k meldung
+  ende.map fun e =>
+    (Wertung.und (e.rechtzeitig vorgelegt.toTag) (Wertung.und ohneVerzug (Wertung.ofBool vollstaendig))).nicht
 
 /-- § 21 Abs 2 Satz 1: reichen die Eigenmittel der gemeinnützigen Bauvereinigung (mindestens 5 % der Herstellungskosten)? -/
 def eigenmittelReichen (eigenCent herstellungCent : Nat) : Bool := decide (herstellungCent ≤ 20 * eigenCent)
@@ -268,9 +271,9 @@ def annuitaetenDauerZulaessig (monate : Nat) : Bool := decide (monate ≤ 240)
 /-- Eine gemeinnützige Bauvereinigung baut Mietwohnungen, alles erfüllt. -/
 def beispielAntrag : Antrag :=
   { vorhaben := .mietwohnungen, werber := .bauvereinigung, flaecheM2 := 130, personen := 4, besondereWohnform := false,
-    kostenEingehalten := true, ueberschreitungEmpfohlen := false, imWohnbauprogramm := true, mietzinsVerpflichtung := false,
+    kostenEingehalten := true, abbruchkostenEingehalten := true, ueberschreitungEmpfohlen := false, imWohnbauprogramm := true, mietzinsVerpflichtung := false,
     fuerBeguenstigte := true,
-    liegenschaftGesichert := true, qualitaet := .ja, gross := true, vergabeGesichert := true, offeneMaengel := false }
+    liegenschaftGesichert := true, qualitaet := .ja, gross := true, vergabeGesichert := true, verfahrenVorInkrafttreten := false, offeneMaengel := false }
 
 example : foerderfaehig 2026 beispielAntrag = some .ja := by decide
 example : foerderfaehig 2026 { beispielAntrag with flaecheM2 := 131 } = some .nein := by decide
@@ -284,6 +287,9 @@ example : foerderfaehig 2026 { beispielAntrag with vorhaben := .wohnheim, werber
   decide
 example : foerderfaehig 2026 { beispielAntrag with vergabeGesichert := false } = some .nein := by decide
 example : foerderfaehig 2026 { beispielAntrag with vergabeGesichert := false, gross := false } = some .ja := by decide
+example : foerderfaehig 2026 { beispielAntrag with vorhaben := .wohnheim, vergabeGesichert := false, gross := false } = some .nein := by decide
+example : foerderfaehig 2018 { beispielAntrag with vergabeGesichert := false, verfahrenVorInkrafttreten := true } = some .ja := by decide
+example : foerderfaehig 2026 { beispielAntrag with abbruchkostenEingehalten := false, ueberschreitungEmpfohlen := true } = some .nein := by decide
 example : foerderfaehig 2026 { beispielAntrag with kostenEingehalten := false } = some .nein := by decide
 example : foerderfaehig 2026 { beispielAntrag with kostenEingehalten := false, ueberschreitungEmpfohlen := true } = some .ja := by decide
 example : foerderfaehig 2026 { beispielAntrag with imWohnbauprogramm := false } = some .nein := by decide
@@ -306,17 +312,18 @@ example : kaufoption 2023 ⟨2023, 1, 1⟩ 500000 10000000 = .keine := by decide
 
 /-- § 19 Abs 1: Meldung der Vollendung am 2. März 2026, Vorlage am 2. März 2027 rechtzeitig, einen Tag später nicht (Dienstag, kein
     Feiertag). -/
-example : kuendbarWegenEndabrechnung .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ none .ja true = some .nein ∧
-    kuendbarWegenEndabrechnung .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ none .ja true = some .ja ∧
-    kuendbarWegenEndabrechnung .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ none .offen true = some .offen ∧
-    kuendbarWegenEndabrechnung .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ none .ja false = some .ja := by decide +kernel
+example : kuendbarWegenEndabrechnung 2026 .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ none .ja true = some .nein ∧
+    kuendbarWegenEndabrechnung 2026 .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ none .ja true = some .ja ∧
+    kuendbarWegenEndabrechnung 2026 .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ none .offen true = some .offen ∧
+    kuendbarWegenEndabrechnung 2026 .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ none .ja false = some .ja := by decide +kernel
 
 /-- Eine genehmigte Verlängerung bis 1. Juni 2027 macht die Vorlage am 3. März 2027 rechtzeitig. -/
-example : kuendbarWegenEndabrechnung .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ (some ⟨2027, 6, 1⟩) .ja true = some .nein := by
+example : kuendbarWegenEndabrechnung 2026 .art5 kalender2026 ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ (some ⟨2027, 6, 1⟩) .ja true = some .nein := by
   decide +kernel
 
-/-- Meldung vor 2018: keine Antwort. -/
-example : kuendbarWegenEndabrechnung .art5 kalender2026 ⟨2017, 3, 2⟩ ⟨2018, 3, 3⟩ none .ja true = none := by decide +kernel
+/-- Vorhaben im Wohnbauprogramm 2016: keine Antwort, auch bei Meldung nach 2018. -/
+example : kuendbarWegenEndabrechnung 2016 .art5 kalender2026 ⟨2019, 3, 4⟩ ⟨2021, 3, 4⟩ none .ja true = none ∧
+    endabrechnungBis 2016 .art5 kalender2026 ⟨2019, 3, 4⟩ = none := by decide +kernel
 
 /-! ## Sätze -/
 

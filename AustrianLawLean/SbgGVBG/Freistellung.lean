@@ -71,7 +71,9 @@ Bildungskarenz oder Bildungsteilzeit gelten nach § 130 Abs 32 alte Regeln weite
 
 * **Vorrückung (`sbg_vorrueckung_voll`):** Ein sonstiger Karenzurlaub zählt nach der Rückkehr ganz, in der Steiermark nach § 30a
   Abs 5 nur auf Antrag und zur Hälfte.
-* **Begleitung eines Kindes (`sbg_begleitung_bis_vierzehn`):** Salzburg begleitet Kinder bis 14, die Steiermark bis 10 Jahre.
+* **Begleitung eines Kindes (`sbg_begleitung_bis_vierzehn`):** Ohne erhöhte Familienbeihilfe trägt die Begleitung in Salzburg bis
+  14, in der Steiermark bis 10 Jahre. Für ein behindertes Kind mit erhöhter Familienbeihilfe kennt die Steiermark (§ 30b Abs 1
+  Z 4 lit b) keine Altersgrenze, dort reicht sie also weiter als in Salzburg.
 
 ## Rechtsprechung
 
@@ -343,7 +345,8 @@ theorem sbg_vorrueckung_voll (t : Nat) (d : Datum) (h : Datum.lt d seit2026 = fa
 example : vorrueckungHalbeTage ⟨2027, 1, 1⟩ 200 = some 400 :=
   (sbg_vorrueckung_voll 200 ⟨2027, 1, 1⟩ (by decide) (by decide)).1
 
-/-- Die Begleitung eines 12-jährigen Kindes trägt in Salzburg die Freistellung, in der Steiermark nicht. -/
+/-- Die Begleitung eines 12-jährigen Kindes (ohne erhöhte Familienbeihilfe) trägt in Salzburg die Freistellung, in der
+Steiermark nicht. -/
 theorem sbg_begleitung_bis_vierzehn :
     grundTraegt ⟨2027, 1, 1⟩ .begleitung true true 12 .ja = some .ja ∧
     StmkGVBG.Freistellung.grundTraegt ⟨2027, 1, 1⟩

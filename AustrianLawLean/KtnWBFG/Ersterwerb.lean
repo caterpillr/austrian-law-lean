@@ -39,16 +39,20 @@ Keine Rechtsauskunft. Siehe README.
 Seit 1. Jänner 2018. Für Vorhaben nach dem IV. Abschnitt des alten Gesetzes, für die die Zusage der Förderungsbereitschaft vor diesem Tag erteilt
 wurde, gilt das alte Recht (§ 50 Abs 5): `ersterwerb` liefert dafür `none`, ebenso für Anträge vor 2018.
 
+Die Toleranz des § 5a steht seit 1. Jänner 2022 im Gesetz (LGBl. Nr. 99/2021). Die früheren Fassungen des § 5 sind nicht gelesen. Lesart: Bei
+einem Antrag vor 2022 mit Einkommen über der Grenze ist das Ergebnis `offen`; ein Mangel, der nicht am Einkommen hängt, versagt auch dort.
+
 ## Rechtsprechung
 
 Abgefragt am 27. Dezember 2026 (siehe `KtnWBFG.Mietwohnbau`): kein Rechtssatz zum K-WBFG.
 
 ## Befunde
 
-* **Die fünf Jahre gelten nicht für Eigentumswohnungen** (`bewilligung_nicht_bei_wohnung`): Dort ist eine ältere Baubewilligung kein
-  Hindernis.
-* **Ein getilgter Kredit beendet den Zuschuss** (`zuschuss_endet`): Schon die vollständige Tilgung (Z 5), ebenso jede Überlassung oder
-  Übertragung, beendet ihn, gleich ob dort noch gewohnt wird.
+* **Die fünf Jahre gelten nicht für Eigentumswohnungen** (`bewilligung_nicht_bei_wohnung`, ausgewiesen aus der Definition): Dort ist eine
+  ältere Baubewilligung kein Hindernis.
+* **Ein getilgter Kredit beendet den Zuschuss** (`zuschuss_endet`, ausgewiesen aus der Definition): Schon die vollständige Tilgung (Z 5),
+  ebenso jede Überlassung oder Übertragung, beendet ihn, gleich ob dort noch gewohnt wird. Liegt keiner der Gründe des § 9 Abs 2 vor, bleibt
+  `offen`, weil die Richtlinien weitere Gründe regeln dürfen (§ 9 Abs 1 Z 6).
 
 ## Lesarten
 
@@ -68,7 +72,7 @@ Abgefragt am 27. Dezember 2026 (siehe `KtnWBFG.Mietwohnbau`): kein Rechtssatz zu
 * § 9 Abs 1 (Höhe und Voraussetzungen der Zuschüsse nach den Richtlinien).
 -/
 
--- Modultabelle: §§ 9 Abs 2, 22 K-WBFG 2017 (Ersterwerb, Annuitätenzuschüsse) | `bewilligung_nicht_bei_wohnung`, `zuschuss_endet`
+-- Modultabelle: §§ 9 Abs 2, 22 K-WBFG 2017 (Ersterwerb, Annuitätenzuschüsse) | `zuschuss_endet`
 
 namespace AustrianLawLean.KtnWBFG.Ersterwerb
 
@@ -157,6 +161,15 @@ def tatsachen (k : Kauf) (haushalt : Nat) : Bool :=
   && k.verkaeuferBefugtUndEigentuemer && k.preisartZulaessig && k.vertragVorgelegt
   && (!zusageNoetig k.objekt k.wohnungen || (k.zusage && zusageGilt k.vollendungstermin k.antrag))
 
+/-- § 22 mit § 5a: der Ausgang aus der Person für einen Antrag vom Tag `antrag`. Vor 2022 ist bei Einkommen über der Grenze offen (die
+    Toleranz des § 5a gilt erst seit 1. Jänner 2022, der alte § 5 ist nicht gelesen), außer ein Mangel unabhängig vom Einkommen versagt. -/
+def personAusgang (g : Grenzen) (p : Person) (antrag : Datum) : Ausgang :=
+  if Datum.lt antrag ⟨2022, 1, 1⟩ && decide (hoechstEinkommenCent g p.haushalt < p.einkommenCent) then
+    match ausgang g { p with einkommenCent := 0 } with
+    | .versagt => .versagt
+    | _ => .offen
+  else ausgang g p
+
 /-- § 22: Ergebnis für die Förderung des Ersterwerbs. `none`: altes Recht (Antrag vor 2018 oder alte Zusage). Die Kürzung bei der
     Einkommensüberschreitung (§ 5a) kommt von der Person (`KtnWBFG.Foerderungswerber.ausgang`); ein feststehender Mangel des Kaufs geht vor offenen
     Wertungen. -/
@@ -165,7 +178,7 @@ def ersterwerb (g : Grenzen) (p : Person) (k : Kauf) : Option Ausgang :=
   else some (
     if tatsachen k p.haushalt = false then .versagt
     else
-      match ausgang g p, Wertung.und (bewilligungW k.objekt k.baubewilligung k.antrag)
+      match personAusgang g p k.antrag, Wertung.und (bewilligungW k.objekt k.baubewilligung k.antrag)
         (Wertung.und k.konsumentenschutz k.foerderflaecheEntspricht) with
       | .versagt, _ => .versagt
       | _, .nein => .versagt
@@ -188,10 +201,12 @@ structure Zuschuss where
   kreditGetilgt : Bool
   deriving Repr
 
-/-- § 9 Abs 2: Ist der Annuitätenzuschuss einzustellen? `none` für eine vor 2018 beantragte Förderung (`stichtag`). -/
-def einzustellen (stichtag : Datum) (z : Zuschuss) : Option Bool :=
+/-- § 9 Abs 2: Ist der Annuitätenzuschuss einzustellen? `ja`, wenn einer der Gründe des Abs 2 vorliegt; sonst `offen` (‚jedenfalls‘: die
+    Richtlinien dürfen nach § 9 Abs 1 Z 6 weitere Gründe regeln). `none` für eine vor 2018 beantragte Förderung (`stichtag`). -/
+def einzustellen (stichtag : Datum) (z : Zuschuss) : Option Wertung :=
   if vorGeltungsbeginn stichtag then none
-  else some ((!z.bewohnt && !z.abwesenheitBerechtigt) || z.gekuendigt || z.anderenUeberlassen || z.eigentumUebertragen || z.kreditGetilgt)
+  else some (if (!z.bewohnt && !z.abwesenheitBerechtigt) || z.gekuendigt || z.anderenUeberlassen || z.eigentumUebertragen || z.kreditGetilgt
+    then .ja else .offen)
 
 /-- § 9 Abs 2 letzter Satz: Bei Kündigung sind die seit dem Bestehen des Kündigungsgrundes ausgezahlten Zuschüsse zurückzuzahlen. `monatlich`
     sind die Zuschüsse je Monat in Cent, `seit` die Monate seit dem Entstehen des Grundes. -/
@@ -210,6 +225,10 @@ def beispielKauf : Kauf :=
 example : ersterwerb geltend beispielPerson beispielKauf = some (.gefoerdert 0) := by decide +kernel
 example : ersterwerb geltend beispielPersonCentUeber beispielKauf = some (.gefoerdert 25) := by decide +kernel
 example : ersterwerb geltend beispielDreissigProzentPlus beispielKauf = some .versagt := by decide +kernel
+/-- Die Toleranz gilt erst ab 2022: am 31. Dezember 2021 offen, am 1. Jänner 2022 gefördert mit 25 % Kürzung. -/
+example : ersterwerb geltend beispielPersonCentUeber { beispielKauf with antrag := ⟨2021, 12, 31⟩, baubewilligung := ⟨2020, 1, 1⟩ } = some .offen ∧
+    ersterwerb geltend beispielPersonCentUeber { beispielKauf with antrag := ⟨2022, 1, 1⟩ } = some (.gefoerdert 25) ∧
+    ersterwerb geltend beispielPerson { beispielKauf with antrag := ⟨2021, 12, 31⟩ } = some (.gefoerdert 0) := by decide +kernel
 example : ersterwerb geltend beispielPerson { beispielKauf with antrag := ⟨2017, 12, 31⟩ } = none := by decide +kernel
 example : ersterwerb geltend beispielPerson { beispielKauf with alteZusage := true } = none := by decide +kernel
 example : ersterwerb geltend beispielPerson { beispielKauf with flaecheM2 := 131 } = some .versagt := by decide +kernel
@@ -233,11 +252,11 @@ example : ersterwerb geltend beispielPerson { beispielKauf with objekt := .grupp
       some (.gefoerdert 0) := by decide +kernel
 /-- Eigenheim: Bewilligung am 4. Mai 2021, Antrag am 4. Mai 2026 noch innerhalb, am 5. Mai 2026 nicht mehr. -/
 example : bewilligungJung ⟨2021, 5, 4⟩ ⟨2026, 5, 4⟩ = true ∧ bewilligungJung ⟨2021, 5, 4⟩ ⟨2026, 5, 5⟩ = false := by decide
-example : einzustellen ⟨2026, 1, 1⟩ ⟨true, false, false, false, false, false⟩ = some false := by decide
-example : einzustellen ⟨2026, 1, 1⟩ ⟨false, true, false, false, false, false⟩ = some false := by decide
-example : einzustellen ⟨2026, 1, 1⟩ ⟨false, false, false, false, false, false⟩ = some true := by decide
-example : einzustellen ⟨2026, 1, 1⟩ ⟨true, false, true, false, false, false⟩ = some true ∧ einzustellen ⟨2026, 1, 1⟩ ⟨true, false, false, true, false, false⟩ = some true ∧
-    einzustellen ⟨2026, 1, 1⟩ ⟨true, false, false, false, true, false⟩ = some true := by decide
+example : einzustellen ⟨2026, 1, 1⟩ ⟨true, false, false, false, false, false⟩ = some .offen := by decide
+example : einzustellen ⟨2026, 1, 1⟩ ⟨false, true, false, false, false, false⟩ = some .offen := by decide
+example : einzustellen ⟨2026, 1, 1⟩ ⟨false, false, false, false, false, false⟩ = some .ja := by decide
+example : einzustellen ⟨2026, 1, 1⟩ ⟨true, false, true, false, false, false⟩ = some .ja ∧ einzustellen ⟨2026, 1, 1⟩ ⟨true, false, false, true, false, false⟩ = some .ja ∧
+    einzustellen ⟨2026, 1, 1⟩ ⟨true, false, false, false, true, false⟩ = some .ja := by decide
 example : rueckzuerstattenWegenKuendigung ⟨2026, 1, 1⟩ true 10000 7 = some 70000 ∧
     rueckzuerstattenWegenKuendigung ⟨2026, 1, 1⟩ false 10000 7 = some 0 := by decide
 example : einzustellen ⟨2017, 12, 31⟩ ⟨false, false, false, false, false, false⟩ = none ∧
@@ -245,7 +264,8 @@ example : einzustellen ⟨2017, 12, 31⟩ ⟨false, false, false, false, false, 
 
 /-! ## Sätze -/
 
-/-- § 22 Abs 1 Z 6: Bei Eigentumswohnungen hängt das Ergebnis nicht vom Tag der Baubewilligung ab. -/
+/-- § 22 Abs 1 Z 6: Bei Eigentumswohnungen hängt das Ergebnis nicht vom Tag der Baubewilligung ab (ausgewiesen aus der Definition von
+    `bewilligungW`). -/
 theorem bewilligung_nicht_bei_wohnung (g : Grenzen) (p : Person) (k : Kauf) (d : Datum) (h : k.objekt = .eigentumswohnung) :
     ersterwerb g p { k with baubewilligung := d } = ersterwerb g p k := by
   obtain ⟨objekt, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩ := k
@@ -256,13 +276,13 @@ example : ersterwerb geltend beispielPerson { beispielKauf with baubewilligung :
     ersterwerb geltend beispielPerson beispielKauf :=
   bewilligung_nicht_bei_wohnung _ _ _ _ rfl
 
-/-- § 9 Abs 2 Z 5: Ein zur Gänze getilgter Kredit beendet den Zuschuss, gleich was sonst gilt. -/
+/-- § 9 Abs 2 Z 3 bis 5: Tilgung, Überlassung oder Übertragung beenden den Zuschuss, gleich was sonst gilt (ausgewiesen aus der Definition). -/
 theorem zuschuss_endet (d : Datum) (hd : vorGeltungsbeginn d = false) (z : Zuschuss)
     (h : z.kreditGetilgt = true ∨ z.anderenUeberlassen = true ∨ z.eigentumUebertragen = true) :
-    einzustellen d z = some true := by
+    einzustellen d z = some .ja := by
   rcases h with h | h | h <;> simp [einzustellen, hd, h]
 
-example : einzustellen ⟨2026, 1, 1⟩ ⟨true, false, false, false, false, true⟩ = some true :=
+example : einzustellen ⟨2026, 1, 1⟩ ⟨true, false, false, false, false, true⟩ = some .ja :=
   zuschuss_endet _ (by decide) _ (Or.inl rfl)
 
 end AustrianLawLean.KtnWBFG.Ersterwerb

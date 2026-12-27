@@ -55,14 +55,14 @@ Abgefragt am 27. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH, ‚GdO Stmk 1
 
 ## Befunde
 
-* **Die Partei des Bürgermeisters stellt den Obmann des Prüfungsausschusses nie** (`obmann_stimmenschwaechste`, für die dort
-  gerechneten Beispiele).
+* **Sind mehrere Wahlparteien vertreten, hat die Partei des Bürgermeisters kein Vorschlagsrecht für den Obmann**
+  (`buergermeisterpartei_kein_vorschlagsrecht`); ist nur eine Wahlpartei vertreten, steht es auch ihr zu.
 * **Auflösung braucht eigenes Vertretenmüssen** (`aufloesung_braucht_vertretenmuessen`, VwGH 93/01/0670): Die Annahme der
   Handlungsunfähigkeit allein genügt nicht.
 
 ## Nicht modelliert
 
-* § 86 (Aufgaben, vierteljährliche Prüfung; der Ausschuss muss sie vornehmen, eine Rechtsfolge bei Verletzung steht in § 101c),
+* § 86 (Aufgaben, vierteljährliche Prüfung),
   § 86a Abs 1 Sätze 3 bis 5 (Verhältniswahl der weiteren Mitglieder), Abs 2 Satz 1 (Unvereinbarkeit mit Ämtern und
   Bedienstung), Abs 5 (Fortbildung); aus Abs 4 das Wiederwahlverbot und der Übergang des Vorschlagsrechts bei Verzicht oder Ausscheiden.
 * § 101d (Widmung), die Verjährung, Strafbemessung und das Verschulden nach dem VStG; § 101b (Ordnungsstrafen).
@@ -70,7 +70,7 @@ Abgefragt am 27. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH, ‚GdO Stmk 1
 * Befristete Sonderregeln zu Fristen während der COVID-19-Pandemie.
 -/
 
--- Modultabelle: §§ 86a, 101c, 103 StmkGO (Steiermark) | `obmann_stimmenschwaechste`, `strafe_amtspflicht`, `aufloesung_braucht_vertretenmuessen`
+-- Modultabelle: §§ 86a, 101c, 103 StmkGO (Steiermark) | `buergermeisterpartei_kein_vorschlagsrecht`, `strafe_amtspflicht`, `aufloesung_braucht_vertretenmuessen`
 
 namespace AustrianLawLean.StmkGO.Kontrolle
 
@@ -114,14 +114,16 @@ def vorschlagsrechtObmann (stichtag : Datum) (parteien : List Wahlpartei) : Opti
 
 /-- § 86a Abs 2: ausgeschlossen als Mitglied des Ausschusses ist, wer mit dem Bürgermeister oder dem Kassier bis zum zweiten
 Grad verwandt oder verschwägert ist (grad: gerade Linie oder Seitenlinie), oder in Ehe, eingetragener Partnerschaft oder
-Wahlkindschaft mit einer dieser Personen steht. `none` bei grad = some 0. -/
+Wahlkindschaft mit einer dieser Personen steht. Ehe, Partnerschaft und Wahlkindschaft schließen unabhängig vom Grad aus;
+sonst ist der unmögliche grad = some 0 `offen`. -/
 def ausgeschlossenVerwandtschaft (stichtag : Datum) (grad : Option Nat) (eheOderPartnerschaft wahlelternOderWahlkind : Bool) :
     Option Wertung :=
   seit beginn86a stichtag
-    (match grad with
-     | some 0 => .offen
-     | some g => Wertung.ofBool (decide (g ≤ 2) || eheOderPartnerschaft || wahlelternOderWahlkind)
-     | none => Wertung.ofBool (eheOderPartnerschaft || wahlelternOderWahlkind))
+    (if eheOderPartnerschaft || wahlelternOderWahlkind then .ja
+     else match grad with
+       | some 0 => .offen
+       | some g => Wertung.ofBool (decide (g ≤ 2))
+       | none => .nein)
 
 /-- § 86a Abs 4: Misstrauen gegen den Obmann, ‚der durch sein Verhalten Gesetze oder Verordnungen verletzt hat‘
 (gesetzesverletzung), mit Zweidrittelmehrheit (*Lesart* zur Bezugsgröße, siehe Kopf). -/
@@ -185,13 +187,35 @@ def sitzungsgeld (stichtag : Datum) (entschaedigungCent : Nat) : Option (Option 
 
 /-! ## Sätze -/
 
-/-- § 86a Abs 3: die stimmenschwächste Partei außerhalb des Vorstands; die Partei des Bürgermeisters nie; sitzen alle im
-Vorstand, die stimmenschwächste der übrigen. -/
+/-- § 86a Abs 3, Beispiele: die stimmenschwächste Partei außerhalb des Vorstands; sitzen alle im Vorstand, die
+stimmenschwächste der übrigen. -/
 theorem obmann_stimmenschwaechste :
     vorschlagsrechtObmann ⟨2026, 3, 1⟩ [⟨500, true, true⟩, ⟨300, false, false⟩, ⟨100, false, false⟩] = some [2] ∧
     vorschlagsrechtObmann ⟨2026, 3, 1⟩ [⟨100, true, true⟩, ⟨300, true, false⟩, ⟨200, true, false⟩] = some [2] ∧
     vorschlagsrechtObmann ⟨2026, 3, 1⟩ [⟨100, true, true⟩, ⟨200, false, false⟩, ⟨200, false, false⟩] = some [1, 2] := by
   decide +kernel
+
+/-- § 86a Abs 3: Sind mindestens zwei Wahlparteien vertreten, gehört jede Partei mit Vorschlagsrecht nicht dem
+Bürgermeister. -/
+theorem buergermeisterpartei_kein_vorschlagsrecht (stichtag : Datum) (parteien : List Wahlpartei) (r : List Nat)
+    (h : 2 ≤ parteien.length) (hr : vorschlagsrechtObmann stichtag parteien = some r) :
+    ∀ i ∈ r, ∃ p, (i, p) ∈ (List.range parteien.length).zip parteien ∧ p.buergermeister = false := by
+  intro i hi
+  have h1 : ¬ parteien.length ≤ 1 := by omega
+  unfold vorschlagsrechtObmann seit at hr
+  split at hr
+  case isFalse => simp at hr
+  case isTrue =>
+    simp only [Option.some.injEq] at hr
+    subst hr
+    simp only [schwaechste, List.mem_map, List.mem_filter] at hi
+    obtain ⟨⟨j, p⟩, ⟨hm, _⟩, rfl⟩ := hi
+    refine ⟨p, ?_⟩
+    split at hm
+    · rw [List.mem_filter] at hm
+      exact ⟨hm.1, by simpa using hm.2⟩
+    · rw [List.mem_filter, List.mem_filter] at hm
+      exact ⟨hm.1.1, by simpa using hm.1.2⟩
 
 /-- § 86a Abs 3 Satz 5: nur eine Partei vertreten, dann auch die des Bürgermeisters. -/
 example : vorschlagsrechtObmann ⟨2026, 3, 1⟩ [⟨500, true, true⟩] = some [0] := by decide +kernel
@@ -200,7 +224,8 @@ example : vorschlagsrechtObmann ⟨2026, 3, 1⟩ [⟨500, true, true⟩] = some 
 example : ausgeschlossenVerwandtschaft ⟨2026, 3, 1⟩ (some 2) false false = some .ja ∧
     ausgeschlossenVerwandtschaft ⟨2026, 3, 1⟩ (some 3) false false = some .nein ∧
     ausgeschlossenVerwandtschaft ⟨2026, 3, 1⟩ none true false = some .ja ∧
-    ausgeschlossenVerwandtschaft ⟨2026, 3, 1⟩ (some 0) false false = some .offen := by decide +kernel
+    ausgeschlossenVerwandtschaft ⟨2026, 3, 1⟩ (some 0) false false = some .offen ∧
+    ausgeschlossenVerwandtschaft ⟨2026, 3, 1⟩ (some 0) true false = some .ja := by decide +kernel
 
 /-- § 86a Abs 4: bei 5 Mitgliedern reichen 4; 3 von 4 Anwesenden lassen es offen, 2 von 4 nicht. -/
 example : misstrauenObmann ⟨2026, 3, 1⟩ .ja 4 5 5 = some .ja ∧ misstrauenObmann ⟨2026, 3, 1⟩ .ja 3 4 5 = some .offen ∧
@@ -221,7 +246,7 @@ theorem strafe_amtspflicht :
 example : zuPruefenderAbsatz ⟨2026, 3, 1⟩ true true = some 3 ∧ zuPruefenderAbsatz ⟨2026, 3, 1⟩ true false = some 4 ∧
     zuPruefenderAbsatz ⟨2026, 3, 1⟩ false true = some 4 := by decide +kernel
 
-/-- § 103 Abs 1: Die Annahme reicht (VwGH 93/01/0670), aber ohne eigenes Vertretenmüssen nicht. -/
+/-- Ausgewiesen (entfaltet nur `aufloesungZulaessig`). § 103 Abs 1: Die Annahme reicht (VwGH 93/01/0670), aber ohne eigenes Vertretenmüssen nicht. -/
 theorem aufloesung_braucht_vertretenmuessen :
     aufloesungZulaessig ⟨2026, 3, 1⟩ .ja .ja = some .ja ∧ aufloesungZulaessig ⟨2026, 3, 1⟩ .ja .nein = some .nein ∧
     aufloesungZulaessig ⟨2026, 3, 1⟩ .nein .offen = some .nein ∧ aufloesungZulaessig ⟨2026, 3, 1⟩ .ja .offen = some .offen := by

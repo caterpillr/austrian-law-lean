@@ -48,7 +48,8 @@ theorem frage_alte_bewilligung :
 
 /-- **Frage:** Sie mieten in Kärnten eine geförderte Wohnung, die eine gemeinnützige Bauvereinigung ohne den vorgeschriebenen Eigenanteil
     gebaut hat. Ab wann können Sie die Wohnung kaufen?
-    **Antwort:** Offen. Wurde die Förderung in Kärnten ab 2023 beantragt, sind es fünf Jahre Mietdauer. Bei einem Antrag davor sagt das Gesetz
+    **Antwort:** Offen. Steht das Haus in einem Wohnbauprogramm ab 2018 und wurde die Förderung in Kärnten ab 2023 beantragt, sind es fünf
+    Jahre Mietdauer. Bei einem Antrag davor sagt das Gesetz
     nicht, ob noch die alten zehn Jahre gelten oder schon die fünf. -/
 theorem frage_kaufoption :
     Mietwohnbau.kaufoption 2024 ⟨2024, 1, 1⟩ 0 10000000 = .nachJahren 5 ∧
@@ -67,13 +68,15 @@ theorem frage_baukostenanteil :
 
 /-- **Frage:** Sie haben in Kärnten ein Haus, das vor zehn Jahren bewilligt wurde, und wollen die Außenwände dämmen. Gibt es eine
     Sanierungsförderung?
-    **Antwort:** Nein. Für Wärmedämmung muss die Baubewilligung in Kärnten mindestens 20 Jahre alt sein. Für Barrierefreiheit oder einen
-    Fernwärmeanschluss gilt diese Grenze nicht, ebenso nicht bei außergewöhnlichen Unwetter- und Katastrophenschäden (ohne Schneedruck und
+    **Antwort:** Nein, außer die Dämmung dient den Wohnbedürfnissen eines Menschen mit Behinderung oder eines pflegebedürftigen Menschen. Sonst
+    muss die Baubewilligung für Wärmedämmung in Kärnten mindestens 20 Jahre alt sein. Für Barrierefreiheit oder einen Fernwärmeanschluss gilt
+    diese Grenze nicht, ebenso nicht bei außergewöhnlichen Unwetter- und Katastrophenschäden (ohne Schneedruck und
     Hagel). -/
 theorem frage_junges_haus :
     Sanierung.foerderfaehig { Sanierung.beispielVorhaben with baubewilligung := ⟨2016, 5, 4⟩ } = some .nein ∧
     Sanierung.foerderfaehig { Sanierung.beispielVorhaben with baubewilligung := ⟨2016, 5, 4⟩, bereich := .barrierefrei } = some .ja ∧
-    Sanierung.foerderfaehig { Sanierung.beispielVorhaben with baubewilligung := ⟨2016, 5, 4⟩, fernwaerme := true } = some .ja := by
+    Sanierung.foerderfaehig { Sanierung.beispielVorhaben with baubewilligung := ⟨2016, 5, 4⟩, fernwaerme := true } = some .ja ∧
+    Sanierung.foerderfaehig { Sanierung.beispielVorhaben with baubewilligung := ⟨2016, 5, 4⟩, behinderungOderPflege := true } = some .ja := by
   decide +kernel
 
 /-- **Frage:** Sie sind in Kärnten Mieterin und wollen in Ihrer Wohnung barrierefrei umbauen. Können Sie selbst den Antrag stellen?

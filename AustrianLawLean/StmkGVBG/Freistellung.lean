@@ -63,7 +63,7 @@ Abs 14; seither unveränderter Text), § 31a ab 16. Juni 2023 (§ 43 Abs 20). Fr
 * **Zwölftes Lebensjahr (§ 30b Abs 4):** „noch nicht überschritten“ ist nicht „noch nicht vollendet“. Bis zum Tag vor dem
   zwölften Geburtstag `ja`, ab dem dreizehnten Geburtstag `nein`, dazwischen `offen`.
 * **Nahe Angehörige (§ 30c Abs 1):** Der Text verweist auf „§ 30b Abs. 1“; umschrieben sind die nahen Angehörigen in § 30b
-  Abs 2. Das Modell nimmt die Zugehörigkeit als Eingabe.
+  Abs 2. Das Modell nimmt die Zugehörigkeit als Eingabe (`hospizAnlass`).
 * **Zweite Woche ohne Haushalt (§ 30b Abs 4 und 8):** Abs 8 gibt den Anspruch nach Abs 4 auch ohne gemeinsamen Haushalt, aber
   nur für das eigene erkrankte Kind; für das behinderte, nicht erkrankte Kind bleibt der Haushalt nötig.
 * **Vorrückung (§ 30a Abs 5):** Die Hälfte wird in halben Tagen gerechnet (`Nat` in Tagen; bei ungeraden Zeiten bleibt ein
@@ -92,10 +92,14 @@ Abfragen (RIS, 27. 12. 2026, Rechtssätze der Justiz): ‚Stmk GVBG §30‘, ‚
 Stundenausmaß: Wortlaut ohne erkennbaren Anwendungsbereich, offen.
 @nicht-modelliert 20001642/p30c/abs2: Glaubhaftmachung und Bescheinigung.
 @nicht-modelliert 20001642/p30c/abs3: Entscheidungsfristen der Behörde in Arbeitstagen.
-@nicht-modelliert 20001642/p30c/abs5: Kinder der eingetragenen Partnerin oder des Partners: Eingabe `kind` der Dauerprüfung.
+@nicht-modelliert 20001642/p30c/abs5: Kinder der eingetragenen Partnerin oder des Partners: Teil der Eingaben von `hospizAnlass`.
+@nicht-modelliert 20001642/p30c/abs1/z1: Form der Maßnahme (Diensttausch, Einarbeitung), von der antragstellenden Person gewählt.
+@nicht-modelliert 20001642/p30c/abs1/z2: Form der Maßnahme (Herabsetzung mit anteiliger Kürzung im beantragten Ausmaß).
+@nicht-modelliert 20001642/p30c/abs1/z3: Form der Maßnahme (Freistellung gegen Entfall der Bezüge).
+@nicht-modelliert 20001642/p30c/abs1/s1/satz4: Verweis auf die §§ 49 und 50 Stmk. L-DBR.
+@nicht-modelliert 20001642/p30c/abs1/s1/satz5: Verweis auf die Fundstelle des Stmk. L-DBR.
 @nicht-modelliert 20001642/p31a/abs5: Vorzeitiges Ende mit Aufhebung des gemeinsamen Haushalts, ohne weiteres Merkmal.
 @nicht-modelliert 20001642/p31a/abs6: Verweis auf die Behandlung der Karenz nach dem St. MSchKG.
-* Im Einzelnen nicht gerechnet: Form der Maßnahme und Dienstbetrieb bei der Familienhospiz (§ 30c Abs 1).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -199,12 +203,18 @@ structure Fall where
   naherAngehoeriger : Bool
   /-- Alter der gepflegten Person in vollendeten Jahren. -/
   alter : Nat
-  /-- Die Pflege oder Betreuung ist notwendig. -/
+  /-- Die gepflegte Person ist erkrankt, nicht bloß verunglückt (Abs 8 und 8a nennen nur die Erkrankung). -/
+  krank : Bool
+  /-- Eigenes Kind, Wahl-, Pflege-, Stiefkind, Kind der Person in Lebensgemeinschaft oder (Abs 9) der eingetragenen Partnerin
+  oder des Partners: der Kreis des Abs 1 Z 3 und 4. -/
+  kindImSinnDerZ3 : Bool
+  /-- Die Pflege oder Betreuung ist notwendig; für Z 3 samt dem Ausfall der Betreuungsperson aus den dort genannten Gründen. -/
   notwendig : Wertung
 
 /-- § 30b Abs 1, 2, 8 und 8a: Ob der Grund eine Pflegefreistellung trägt (noch ohne Höchstausmaß). Fehlt der gemeinsame
 Haushalt, trägt nur die Pflege eines eigenen erkrankten Kindes (Abs 8), eines Elternteils oder der Partnerin oder des Partners
-(Abs 8a); Z 2 und 3 verlangen den Haushalt bzw. Z 3 nichts dazu. Als Kind im Sinn des Abs 1 Z 1 gilt nur, wer unter 18 ist
+(Abs 8a), bei einer bloß verunglückten Person ohne Haushalt `offen`; Z 2 verlangt den Haushalt, Z 3 nennt ihn nicht. Z 3 und 4
+gelten nur für die dort genannten Kinder (`kindImSinnDerZ3`). Als Kind im Sinn des Abs 1 Z 1 gilt nur, wer unter 18 ist
 (Abs 2); ein erwachsenes Kind ist als Verwandter in gerader Linie Angehöriger. Für Kinder der eingetragenen Partnerin oder
 des eingetragenen Partners (Abs 9, im Rahmen der Abs 1 bis 6, also ohne Abs 8) wird `naherAngehoeriger` gesetzt, nicht
 `eigenesKind`. `none` vor dem 16. Juni 2023.
@@ -216,13 +226,16 @@ des eingetragenen Partners (Abs 9, im Rahmen der Abs 1 bis 6, also ohne Abs 8) w
 @key 20001642/p30b/abs9 -/
 def grundTraegt (stichtag : Datum) (f : Fall) : Option Wertung :=
   if Datum.lt stichtag seit2023 then none
-  else some (Wertung.und f.notwendig (Wertung.ofBool (match f.grund with
+  else some (Wertung.und f.notwendig (match f.grund with
     | .pflegeAngehoerige =>
-        f.naherAngehoeriger && (f.haushalt || (f.eigenesKind && f.alter < 18) || f.elternOderPartner)
-    | .pflegeSonstige => f.haushalt
-    | .betreuungsausfall => true
-    | .begleitung => f.alter < 10
-    | .begleitungBehindert => true)))
+        if !f.naherAngehoeriger then .nein
+        else if f.haushalt then .ja
+        else if (f.eigenesKind && f.alter < 18) || f.elternOderPartner then (if f.krank then .ja else .offen)
+        else .nein
+    | .pflegeSonstige => Wertung.ofBool f.haushalt
+    | .betreuungsausfall => Wertung.ofBool f.kindImSinnDerZ3
+    | .begleitung => Wertung.ofBool (f.kindImSinnDerZ3 && f.alter < 10)
+    | .begleitungBehindert => Wertung.ofBool f.kindImSinnDerZ3))
 
 /-- § 30b Abs 4 Z 2 lit a: Hat das erkrankte Kind das zwölfte Lebensjahr „noch nicht überschritten“? Vor dem zwölften
 Geburtstag `ja`, ab dem dreizehnten `nein`, dazwischen `offen` (siehe Lesarten).
@@ -290,14 +303,46 @@ def dienstzeitWirksam (stichtag : Datum) (mschgOderEkug gemeinderatVerfuegt : Bo
 
 /-- § 30c Abs 1 und 4: Ist eine Maßnahme von `erste` Monaten mit Verlängerungen auf `gesamt` Monate zulässig?
 `kind` ist die Betreuung eines schwerst erkrankten Kindes im Haushalt (Abs 4: 5 und 9 Monate), sonst Sterbebegleitung (3 und 6).
-`none` vor dem 14. Oktober 2020.
+`none` vor dem 25. September 2010.
 
 @key 20001642/p30c/abs1/satz1
-@key 20001642/p30c/abs1
-@key 20001642/p30c/abs4 -/
+@key 20001642/p30c/abs1/s1/satz6
+@key 20001642/p30c/abs4/satz2 -/
 def hospizDauerZulaessig (stichtag : Datum) (kind : Bool) (erste gesamt : Nat) : Option Bool :=
   if Datum.lt stichtag ⟨2010, 9, 25⟩ then none
   else some (decide (erste ≤ (if kind then 5 else 3) ∧ gesamt ≤ (if kind then 9 else 6) ∧ erste ≤ gesamt))
+
+/-- § 30c Abs 1 und 4: Liegt ein Anlass für die Familienhospiz vor? Sterbebegleitung eines nahen Angehörigen oder von
+Schwiegereltern, Schwiegerkindern, Wahl- und Pflegeeltern oder Kindern der Person in Lebensgemeinschaft (`erweiterterKreis`),
+oder Betreuung eines im Haushalt lebenden schwerst erkrankten Kindes. `none` vor dem 25. September 2010.
+
+@key 20001642/p30c/abs1/satz1
+@key 20001642/p30c/abs1/s1/satz1
+@key 20001642/p30c/abs1/s1/satz2
+@key 20001642/p30c/abs4/satz1 -/
+def hospizAnlass (stichtag : Datum) (sterbebegleitung naherAngehoeriger erweiterterKreis schwerstKrankesKindImHaushalt : Wertung) :
+    Option Wertung :=
+  if Datum.lt stichtag ⟨2010, 9, 25⟩ then none
+  else some (Wertung.oder (Wertung.und sterbebegleitung (Wertung.oder naherAngehoeriger erweiterterKreis))
+    schwerstKrankesKindImHaushalt)
+
+/-- § 30c Abs 1 Schlussteil Satz 3: Eine Dienstplanerleichterung darf den Dienstbetrieb nicht erheblich beeinträchtigen.
+`none` vor dem 25. September 2010.
+
+@key 20001642/p30c/abs1/s1/satz3 -/
+def dienstplanerleichterungZulaessig (stichtag : Datum) (erheblicheBeeintraechtigung : Wertung) : Option Wertung :=
+  if Datum.lt stichtag ⟨2010, 9, 25⟩ then none else some (Wertung.nicht erheblicheBeeintraechtigung)
+
+theorem stmk_hospiz_anlass :
+    hospizAnlass ⟨2027, 1, 1⟩ .ja .ja .nein .nein = some .ja ∧
+    hospizAnlass ⟨2027, 1, 1⟩ .ja .nein .ja .nein = some .ja ∧
+    hospizAnlass ⟨2027, 1, 1⟩ .ja .nein .nein .nein = some .nein ∧
+    hospizAnlass ⟨2027, 1, 1⟩ .nein .ja .ja .nein = some .nein ∧
+    hospizAnlass ⟨2027, 1, 1⟩ .nein .nein .nein .ja = some .ja ∧
+    hospizAnlass ⟨2010, 9, 24⟩ .ja .ja .ja .ja = none ∧
+    dienstplanerleichterungZulaessig ⟨2027, 1, 1⟩ .ja = some .nein ∧
+    dienstplanerleichterungZulaessig ⟨2027, 1, 1⟩ .nein = some .ja ∧
+    dienstplanerleichterungZulaessig ⟨2010, 9, 24⟩ .nein = none := by decide +kernel
 
 /-! ## Frühkarenzurlaub (§ 31a) -/
 
@@ -374,7 +419,7 @@ theorem stmk_bekanntgabe_annahme :
 /-- Beispiel: erkranktes eigenes Kind von 11 Jahren im gemeinsamen Haushalt, notwendige Pflege. -/
 def beispielFall : Fall :=
   { grund := .pflegeAngehoerige, haushalt := true, eigenesKind := true, elternOderPartner := false,
-    naherAngehoeriger := true, alter := 11, notwendig := .ja }
+    naherAngehoeriger := true, alter := 11, krank := true, kindImSinnDerZ3 := true, notwendig := .ja }
 
 theorem stmk_sonderurlaub_grenze :
     sonderurlaubPflege ⟨2027, 1, 1⟩ true true 0 5 .nein .ja = some .ja ∧
@@ -414,6 +459,11 @@ theorem stmk_pflegefreistellung_grund :
     grundTraegt ⟨2027, 1, 1⟩ { beispielFall with haushalt := false, eigenesKind := false, elternOderPartner := true, alter := 80 } = some .ja ∧
     grundTraegt ⟨2027, 1, 1⟩ { beispielFall with naherAngehoeriger := false } = some .nein ∧
     grundTraegt ⟨2027, 1, 1⟩ { beispielFall with notwendig := .offen } = some .offen ∧
+    grundTraegt ⟨2027, 1, 1⟩ { beispielFall with haushalt := false, krank := false } = some .offen ∧
+    grundTraegt ⟨2027, 1, 1⟩ { beispielFall with krank := false } = some .ja ∧
+    grundTraegt ⟨2027, 1, 1⟩ { beispielFall with grund := .betreuungsausfall, kindImSinnDerZ3 := false } = some .nein ∧
+    grundTraegt ⟨2027, 1, 1⟩ { beispielFall with grund := .begleitung, alter := 9, kindImSinnDerZ3 := false } = some .nein ∧
+    grundTraegt ⟨2027, 1, 1⟩ { beispielFall with grund := .begleitungBehindert, kindImSinnDerZ3 := false } = some .nein ∧
     grundTraegt ⟨2027, 1, 1⟩ { beispielFall with grund := .pflegeSonstige, haushalt := false } = some .nein ∧
     grundTraegt ⟨2027, 1, 1⟩ { beispielFall with grund := .pflegeSonstige, naherAngehoeriger := false } = some .ja ∧
     grundTraegt ⟨2027, 1, 1⟩ { beispielFall with grund := .betreuungsausfall, haushalt := false } = some .ja ∧

@@ -192,7 +192,7 @@ theorem befangen_seitenlinie :
     befangenheitsnaehe (.verwandtSeite 5) = false ∧ befangenheitsnaehe (.verschwaegertSeite 2) = true ∧
     befangenheitsnaehe (.verschwaegertSeite 3) = false ∧ befangenheitsnaehe .verwandtGerade = true := by decide
 
-/-- § 49 Abs 5: Bei Wahlen und Verordnungen gibt es keine Befangenheit, auch nicht für die eigene Person. -/
+/-- Ausgewiesen (entfaltet nur die Definition). § 49 Abs 5: Bei Wahlen und Verordnungen gibt es keine Befangenheit, auch nicht für die eigene Person. -/
 theorem keine_befangenheit_bei_wahlen (s : Wertung) (b : Beteiligter) (n : Bool) :
     befangen ⟨2026, 3, 1⟩ .wahl b n s = some .nein ∧ befangen ⟨2026, 3, 1⟩ .verordnung b n s = some .nein := by
   cases b <;> cases n <;> cases s <;> exact ⟨rfl, rfl⟩

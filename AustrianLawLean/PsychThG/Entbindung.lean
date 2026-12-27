@@ -98,7 +98,12 @@ Vertretung `nein`.
 
 ## Nicht modelliert
 
-* Ob eine Tatsache ein Geheimnis ist, ob sie in Ausübung des Berufs bekannt wurde und ob eine Rechtfertigung nach allgemeinem
+* Was ein Geheimnis ist, sagt § 4 Abs 1 Z 6 PThG 2024 (`NOR40261775`): wahre oder unwahre Informationen, nur einem begrenzten Kreis
+  bekannt, mit natürlichem Interesse an der Geheimhaltung, dazu Informationen aus der Sphäre Dritter. Diese Merkmale sind Wertungen
+  und nicht modelliert; das Modell geht davon aus, dass ein Geheimnis vorliegt, und entscheidet nichts über Geheimnisse Dritter (die
+  Entbindung durch die Patientin erfasst sie nach keiner Regel dieses Moduls). Auch ‚Hilfsperson‘ und ‚Patient:in‘ (Z 7 und 9) sind
+  nicht geprüft.
+* Ob eine Tatsache in Ausübung des Berufs bekannt wurde und ob eine Rechtfertigung nach allgemeinem
   Strafrecht greift, sind Wertungen oder ungeregelt; bei einer gegenwärtigen, unmittelbaren Gefahr für höherwertige Güter
   verlangen die Materialien eine Interessenabwägung, das Modell gibt dort `offen` (`notstandslage`).
 * Bei Paar-, Familien- und Gruppentherapie verlangen die Materialien die Entbindung durch alle Beteiligten; der Gesetzestext nennt
@@ -110,13 +115,14 @@ Vertretung `nein`.
 * @nicht-modelliert 10001622/p173/abs3: in `ABGB/KindEinwilligung.lean` modelliert, hier nur die Vermutung angewendet.
 * @nicht-modelliert 10001622/p250/abs1: Voraussetzungen als eine Wertung des Aufrufers (`voraussetzungen250`).
 * @nicht-modelliert 10001622/p250/abs2: Ablehnung durch die vertretene Person: Teil der Wertung `voraussetzungen250`.
-* @nicht-modelliert 10001622/p250/abs3: Genehmigung wichtiger Angelegenheiten der Personensorge: nicht angewendet.
+* @nicht-modelliert 10001622/p250/abs3: Genehmigung wichtiger Angelegenheiten der Personensorge: Teil der Wertung `voraussetzungen250`;
+  ob die Entbindung eine wichtige Angelegenheit ist, sagt kein gelesener Text.
 * @nicht-modelliert 10001622/p250/abs4: Kontakte und Schriftverkehr: nicht betroffen.
 
 ## Annahmen
 
 Die Entscheidungsfähigkeit ist eine Wertung; bei Minderjährigen wird sie nach den Materialien (Analogie zu § 173 ABGB) ab
-14 im Zweifel vermutet. Die Voraussetzungen des § 250 ABGB sind eine Wertung des Aufrufers.
+14 im Zweifel vermutet, bei Volljährigen nach § 24 Abs 2 ABGB (`NOR40193041`): „Dies wird im Zweifel bei Volljährigen vermutet.“ Die Voraussetzungen des § 250 ABGB sind eine Wertung des Aufrufers.
 -/
 
 -- Modultabelle: § 45 Abs 1 bis 4, 7, 8 PThG 2024, § 250 ABGB | `vertretung_pthg_und_psychologengesetz`, `rechtsnachfolger_nur_zwei_gruende`, `vertretung_bei_faehigkeit_nie`
@@ -152,18 +158,23 @@ structure Erklaerung where
   /-- Entscheidungsfähigkeit der Patientin. -/
   faehig : Wertung
   /-- Die Voraussetzungen des § 250 ABGB (Wirkungsbereich, keine ausgeschlossene Stellvertretung, Erforderlichkeit zum Wohl, keine
-  beachtliche Ablehnung durch die vertretene Person nach Abs 2) liegen vor. -/
+  beachtliche Ablehnung durch die vertretene Person nach Abs 2; beim Erwachsenenvertreter in wichtigen Angelegenheiten der
+  Personensorge die Genehmigung des Gerichts, außer bei Gefahr im Verzug, Abs 3) liegen vor. -/
   voraussetzungen250 : Wertung
   /-- Von der Erbschaft erfasste vermögensrechtliche Interessen sind betroffen. -/
   vermoegensinteresse : Wertung
   /-- Nur so kann der letzte Wille durchgesetzt werden. -/
   letzterWille : Wertung
 
+/-- Die Fähigkeit nach den Vermutungen: ab 18 nach § 24 Abs 2 Satz 2 ABGB, ab 14 nach § 173 Abs 1 ABGB. -/
+def faehigkeit (alter : Nat) (w : Wertung) : Wertung :=
+  if 18 ≤ alter ∧ w = .offen then .ja else ABGB.KindEinwilligung.entscheidungsfaehigkeit alter w
+
 /-- § 45 Abs 3: Ist die Erklärung eine wirksame Entbindung? Die Vertretung der Minderjährigen bleibt `offen`, soweit die
 Patientin nicht fähig ist (siehe Spannungen).
 @key 20012578/p45/abs3 -/
 def entbindung (e : Erklaerung) : Wertung :=
-  let f := ABGB.KindEinwilligung.entscheidungsfaehigkeit e.alter e.faehig
+  let f := faehigkeit e.alter e.faehig
   match e.wer with
   | .patientin => if e.tot then .nein else f
   | .vertretungVolljaehrig => if e.tot || decide (e.alter < 18) then .nein else f.nicht.und e.voraussetzungen250
@@ -184,6 +195,10 @@ example : entbindung muster = .ja := by decide
 example : entbindung { muster with tot := true } = .nein := by decide
 example : entbindung { muster with alter := 14, faehig := .offen } = .ja := by decide
 example : entbindung { muster with alter := 13, faehig := .offen } = .offen := by decide
+example : entbindung { muster with alter := 18, faehig := .offen } = .ja := by decide
+example : entbindung { muster with wer := .vertretungVolljaehrig, alter := 18, faehig := .offen } = .nein := by decide
+example : entbindung { muster with alter := 18, faehig := .nein } = .nein := by decide
+example : faehigkeit 17 .offen = .ja ∧ faehigkeit 13 .offen = .offen := by decide
 example : entbindung { muster with wer := .andere } = .nein := by decide
 example : entbindungAm ⟨2024, 12, 31⟩ muster = none := by decide +kernel
 example : entbindungAm ⟨2025, 1, 1⟩ muster = some .ja := by decide +kernel
@@ -196,10 +211,15 @@ example : entbindung { muster with wer := .vertretungMinderjaehrig, alter := 16,
 /-- **Ist die Patientin entscheidungsfähig, entbindet keine Vertretung.** -/
 theorem vertretung_bei_faehigkeit_nie (e : Erklaerung) (h : e.wer = .vertretungVolljaehrig ∨ e.wer = .vertretungMinderjaehrig)
     (hf : e.faehig = .ja) : entbindung e = .nein := by
-  have h1 : ABGB.KindEinwilligung.entscheidungsfaehigkeit e.alter e.faehig = .ja := by rw [hf]; rfl
+  have h1 : faehigkeit e.alter e.faehig = .ja := by rw [hf]; simp [faehigkeit]; rfl
   rcases h with h | h <;> simp only [entbindung, h, h1] <;> split <;> first | rfl | simp [Wertung.nicht, Wertung.und]
 
-/-- **Rechtsnachfolger** entbinden nur nach dem Tod und nur aus den zwei Gründen des Satzes 3. -/
+/-- Zu Lebzeiten der Patientin entbindet kein Rechtsnachfolger (Satz 3: ‚Nach dem Tod‘). -/
+theorem rechtsnachfolger_nur_nach_tod (e : Erklaerung) (h : e.wer = .rechtsnachfolger) (ht : e.tot = false) :
+    entbindung e = .nein := by
+  simp [entbindung, h, ht]
+
+/-- **Rechtsnachfolger** entbinden ohne einen der zwei Gründe des Satzes 3 nicht. -/
 theorem rechtsnachfolger_nur_zwei_gruende (e : Erklaerung) (h : e.wer = .rechtsnachfolger) (hv : e.vermoegensinteresse = .nein)
     (hl : e.letzterWille = .nein) : entbindung e = .nein := by
   cases ht : e.tot <;> simp [entbindung, h, ht, hv, hl, Wertung.oder]
@@ -213,7 +233,7 @@ example : entbindung { muster with wer := .rechtsnachfolger, tot := false, vermo
 theorem vertretung_pthg_und_psychologengesetz (e : Erklaerung) (h : e.wer = .vertretungVolljaehrig) (ht : e.tot = false)
     (ha : 18 ≤ e.alter) (hf : e.faehig = .nein) (hv : e.voraussetzungen250 = .ja) :
     entbindung e = .ja ∧ PsychG.Berufspflichten.entbindungWirksam false false = false := by
-  have h1 : ABGB.KindEinwilligung.entscheidungsfaehigkeit e.alter e.faehig = .nein := by rw [hf]; rfl
+  have h1 : faehigkeit e.alter e.faehig = .nein := by rw [hf]; simp [faehigkeit]; rfl
   have h2 : ¬ e.alter < 18 := by omega
   refine ⟨?_, by rfl⟩
   simp [entbindung, h, ht, h1, h2, hv, Wertung.nicht, Wertung.und]
@@ -236,9 +256,11 @@ structure Offenbarung where
   patientinTot : Bool
   /-- Wirksam entbunden (`entbindung`). -/
   entbunden : Wertung
-  /-- Abs 4 Z 1: die Anzeigepflicht nach Abs 5 besteht (`PsychThG.Pflichten.anzeigepflicht`). -/
+  /-- Abs 4 Z 1: Die Offenbarung ist die Anzeige selbst (gegenüber Kriminalpolizei oder Staatsanwaltschaft, nur soweit nötig), und
+  die Anzeigepflicht nach Abs 5 besteht (`PsychThG.Pflichten.anzeigepflicht`). -/
   anzeige : Wertung
-  /-- Abs 4 Z 2: Mitteilungspflicht nach § 37 B-KJHG 2013. -/
+  /-- Abs 4 Z 2: Die Offenbarung ist die Mitteilung nach § 37 B-KJHG 2013 selbst (an den Kinder- und Jugendhilfeträger), und die
+  Mitteilungspflicht besteht. -/
   mitteilungKJH : Wertung
   /-- Abs 7: an die Auftraggeberin eines Gutachtens, Thema der Begutachtung. -/
   gutachtenThema : Bool
@@ -255,7 +277,7 @@ structure Offenbarung where
   /-- Geschuldete Auskunft nach § 43 Abs 1 bis 3 an diese Person über die erbrachten Leistungen
   (`PsychThG.Einwilligung.auskunft`). -/
   auskunft : Wertung
-  /-- Fall des Abs 6 letzter Satz: Die Anzeige nach Abs 5 Z 2 ‚kann unterbleiben‘, und keine Ausnahme der Z 1 bis 3 greift. -/
+  /-- Die Offenbarung ist die Anzeige selbst. Fall des Abs 6 letzter Satz: Die Anzeige nach Abs 5 Z 2 ‚kann unterbleiben‘, und keine Ausnahme der Z 1 bis 3 greift. -/
   anzeigeWahlweise : Wertung
 
 /-- § 45 Abs 1, 4, 7 und 8: Trägt einer der Gründe die Offenbarung? Dazu zählen die geschuldete Auskunft
@@ -281,7 +303,8 @@ def musterOffen : Offenbarung :=
 /-- **Ohne Grund keine Offenbarung.** -/
 theorem ohne_grund_nie : offenbarenErlaubt musterOffen = .nein := by decide
 
-/-- **Die Verschwiegenheit dauert über den Tod hinaus** (Abs 1 Satz 2): Der Tod ändert das Ergebnis nie. -/
+/-- **Die Verschwiegenheit dauert über den Tod hinaus** (Abs 1 Satz 2): Der Tod ändert das Ergebnis nie (ausgewiesen: folgt
+unmittelbar aus der Definition, die `patientinTot` nicht liest, weil der Tod unerheblich ist). -/
 theorem tod_aendert_nichts (o : Offenbarung) (t : Bool) : offenbarenErlaubt { o with patientinTot := t } = offenbarenErlaubt o := by
   rfl
 

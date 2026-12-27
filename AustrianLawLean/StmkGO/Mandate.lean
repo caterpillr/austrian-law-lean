@@ -84,6 +84,9 @@ Abgefragt am 27. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH, ‚GdO Stmk 1
 
 ## Nicht modelliert
 
+* § 20 Abs 2, aus Abs 3 die neuerliche Einberufung binnen einer Woche, Abs 8 (Ausschluss der Öffentlichkeit macht die Wahlen
+  ungültig); § 23 Abs 1 Satz 2 (Wahlvorschlag nur von Wahlparteien mit Anspruch auf einen Vorstandssitz).
+* § 29 Abs 1 lit g, zweite Alternative: die Weigerung, das angenommene Amt fortzuführen.
 * § 22 Abs 5 (Losziehung), § 23 Abs 1 Satz 3 und Abs 5, 6 (Zurückziehen, Losziehung, Anrechnung), § 24 Abs 1, 3 und 4
   (Zuteilung der Vizebürgermeister, Wahl ohne Vorschlag).
 * § 29 Abs 1 lit c bis f und Abs 3 (Wählbarkeit, konstituierende Sitzung, Angelobung, nicht dem Gemeinderat angehörender
@@ -147,10 +150,12 @@ def konstituierendBeschlussfaehig (stichtag : Datum) (erschienen mitglieder : Na
 /-! ## § 22: Verteilung der Vorstandssitze -/
 
 /-- § 22 Abs 2, 3, 4 und 6: Verteilung der sitze Vorstandssitze auf die Parteisummen. Hat die Wahlpartei mit dem Index
-alleSitze alle Gemeinderatssitze, erhält sie alle Vorstandssitze (Abs 6). -/
+alleSitze alle Gemeinderatssitze, erhält sie alle Vorstandssitze (Abs 6). Eine Wahlzahl kennt Abs 2 nur bei drei, fünf und
+sieben Sitzen; andere Zahlen sind `ungueltigeEingabe`. -/
 def vorstandssitze (stichtag : Datum) (parteisummen : List Nat) (sitze : Nat) (alleSitze : Option Nat) : Option Verteilung :=
   seit beginn22 stichtag
-    (match alleSitze with
+    (if sitze ≠ 3 ∧ sitze ≠ 5 ∧ sitze ≠ 7 then .ungueltigeEingabe else
+     match alleSitze with
      | some i =>
        if i < parteisummen.length then .eindeutig ((List.range parteisummen.length).map (fun j => if j = i then sitze else 0))
        else .ungueltigeEingabe
@@ -196,8 +201,10 @@ def unterschriftenGenuegen (stichtag : Datum) (unterschriften parteiMandate : Na
 
 /-! ## § 29: Mandatsverlust und befristeter Verzicht -/
 
-/-- § 29 Abs 1 lit g: drei aufeinanderfolgende unentschuldigte Fernbleiben gelten als Weigerung. Der Grund verlangt eine
-Weigerung ‚trotz Aufforderung‘: ohne Aufforderung nein. -/
+/-- § 29 Abs 1 lit g: `ja` heißt, der Verlustgrund ist über die Fiktion erfüllt: Aufforderung und mindestens drei
+aufeinanderfolgende unentschuldigte Fernbleiben (Gemeinderat, Vorstand), die als Weigerung gelten.
+Die Fiktion selbst setzt keine Aufforderung voraus, der Grund verlangt aber eine Weigerung ‚trotz Aufforderung‘: ohne
+Aufforderung nein. Weniger als drei lässt eine Weigerung aus anderen Gründen offen. -/
 def weigerungFingiert (stichtag : Datum) (aufgefordert : Bool) (fernbleiben : Nat) : Option Wertung :=
   seit beginn29 stichtag (if !aufgefordert then .nein else if 3 ≤ fernbleiben then .ja else .offen)
 
@@ -273,6 +280,9 @@ theorem vorstandssitze_beispiel :
 /-- § 22 Abs 4: Bei gleichen Parteisummen und drei Sitzen entscheidet über den dritten das Los. -/
 theorem vorstandssitze_los :
     vorstandssitze ⟨2026, 3, 1⟩ [500, 500] 3 none = some (.los [1, 1] [0, 1] 1) := by decide +kernel
+
+/-- § 22 Abs 2: vier Vorstandssitze kennt das Gesetz nicht. -/
+example : vorstandssitze ⟨2026, 3, 1⟩ [600, 400] 4 none = some .ungueltigeEingabe := by decide +kernel
 
 /-- § 22 Abs 6: Alle Gemeinderatssitze bei einer Partei heißt alle Vorstandssitze, auch wenn die Stimmen es anders ergäben. -/
 example : vorstandssitze ⟨2026, 3, 1⟩ [600, 400] 5 (some 0) = some (.eindeutig [5, 0]) ∧

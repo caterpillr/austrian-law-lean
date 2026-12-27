@@ -46,7 +46,8 @@ die Stelle besteht seit 2016, § 130 Abs 9). Frühere Fassungen sind nicht model
 * **Pflegekarenz nach Z 3 (§ 53 Abs 1):** „Person gemäß Z 2“ kann die häusliche Umgebung und die gänzliche Beanspruchung
   mitmeinen; ohne festgestellte Beanspruchung ist die Antwort `offen`.
 
-* **Ein Monat (§ 27a Abs 5):** Ende einen Monat nach dem Anlassfall; auf einem freien Tag rückt es nach § 903 ABGB.
+* **Ein Monat (§ 27a Abs 5):** Ende einen Monat nach dem Anlassfall. Fällt es auf einen freien Tag, ist der nach § 903 ABGB
+  verschobene Tag `offen`, weil die Stelle keine Verschiebung anordnet.
 * **18 Monate (§ 27a Abs 3):** Am Tag, an dem 18 Monate nach dem Ende erreicht sind, ist `offen`.
 * **Antragsfrist (§ 53 Abs 2 und 4):** Abs 4 nennt die zwei Monate für jedes Ansuchen, Abs 2 für Karenzurlaube nach Z 1 und 2
   über drei Monate; das Modell prüft die Frist nach Abs 4 für jedes Ansuchen. Eine Rechtsfolge der Verspätung nennt der Text
@@ -130,6 +131,9 @@ structure Wiedereingliederung where
   ueberGeringfuegigkeit : Bool
   /-- Dauer in Monaten. -/
   dauerMonate : Nat
+  /-- Die Sperre von 18 Monaten nach einer früheren Wiedereingliederungsteilzeit steht nicht entgegen (`neuerlich`; ohne
+  frühere `ja`). -/
+  neuerlichZulaessig : Wertung
 
 /-- § 27a Abs 1 bis 3: Kann die Wiedereingliederungsteilzeit vereinbart werden? Sechs Wochen sind 42 Tage. `none` vor dem
 1. April 2022.
@@ -143,7 +147,7 @@ def vereinbar (stichtag : Datum) (w : Wiedereingliederung) : Option Wertung :=
       || w.dauerMonate < 1 || 6 < w.dauerMonate || !w.ueberGeringfuegigkeit
       || 4 * (w.bisherMinuten - w.neuMinuten) < w.bisherMinuten || w.bisherMinuten < 2 * (w.bisherMinuten - w.neuMinuten)
       || w.neuMinuten < 720 then some .nein
-  else some (Wertung.nicht w.interessen)
+  else some (Wertung.und w.neuerlichZulaessig (Wertung.nicht w.interessen))
 
 /-- § 27a Abs 5: Ist der Antritt am `antritt` rechtzeitig: frühestens am Tag nach der Zustellung `zustellung` der Bewilligung,
 spätestens einen Monat nach dem Ende `anlassEnde` des Anlassfalls. Rückt das Ende nach § 903 ABGB, ist der verschobene Tag
@@ -175,6 +179,16 @@ def rueckkehrZulaessig (bekanntgabe tag : Datum) (entfallen : Wertung) : Option 
   if Datum.lt bekanntgabe ⟨2022, 4, 1⟩ then none
   else some (if Datum.lt tag (Datum.plusTage bekanntgabe 21) then .nein else entfallen)
 
+/-- § 27a Abs 5 letzter Satz: Entfällt der Anspruch auf Wiedereingliederungsgeld, endet die Teilzeit mit dem der Entziehung
+`entziehung` folgenden Tag. `none` vor dem 1. April 2022.
+
+@key 20000153/p27a/abs5 -/
+def endeBeiEntzug (entziehung : Datum) : Option Datum :=
+  if Datum.lt entziehung ⟨2022, 4, 1⟩ then none else some (Datum.plusTage entziehung 1)
+
+theorem sbg_ende_bei_entzug :
+    endeBeiEntzug ⟨2027, 3, 31⟩ = some ⟨2027, 4, 1⟩ ∧ endeBeiEntzug ⟨2022, 3, 31⟩ = none := by decide +kernel
+
 /-- § 27a Abs 3 letzter Satz: Kann nach dem Ende `ende` am `neu` eine weitere vereinbart werden (nach 18 Monaten)?
 
 @key 20000153/p27a/abs3 -/
@@ -192,17 +206,27 @@ Dienstverhältnisses. `none` vor dem 8. Juli 2023.
 
 @key 20000153/p37a/abs1
 @key 20000153/p37a/abs2 -/
-def pflegeteilzeit (stichtag : Datum) (voraussetzungen : Wertung) (dauerMonate neuMinuten vollMinuten : Nat)
+def pflegeteilzeit (stichtag : Datum) (voraussetzungen : Wertung) (dauerMonate neuMinuten bisherMinuten vollMinuten : Nat)
     (schonGewaehrt erhoehung : Bool) (interessen : Wertung) : Option Wertung :=
   if Datum.lt stichtag ⟨2023, 7, 8⟩ then none
   else if dauerMonate < 1 || 3 < dauerMonate || 4 * neuMinuten < vollMinuten
-      || vollMinuten ≤ neuMinuten || (schonGewaehrt && !erhoehung) then some .nein
+      || bisherMinuten ≤ neuMinuten || vollMinuten < bisherMinuten || (schonGewaehrt && !erhoehung) then some .nein
   else some (Wertung.und voraussetzungen (Wertung.nicht interessen))
 
-/-- § 53 Abs 1: Anspruch auf Pflegekarenz. `none` vor 2016.
+/-- § 53 Abs 3: Gänzliche Beanspruchung wie in § 31 Abs 3 des steirischen Gesetzes (dieselben drei Lebensabschnitte; die
+Altersgrenze von 30 Jahren prüft `pflegekarenz`).
 
-@key 20000153/p53/abs1
 @key 20000153/p53/abs3 -/
+def gaenzlichBeansprucht (a : StmkGVBG.Teilzeit.Lebensabschnitt) (befreit bettlaegerig pflege : Wertung) : Wertung :=
+  StmkGVBG.Teilzeit.gaenzlichBeansprucht a befreit bettlaegerig pflege
+
+theorem sbg_gaenzliche_beanspruchung :
+    gaenzlichBeansprucht .schulpflicht .ja .nein .nein = .ja ∧ gaenzlichBeansprucht .vorSchulpflicht .ja .nein .nein = .nein := by
+  decide +kernel
+
+/-- § 53 Abs 1: Anspruch auf Pflegekarenz; `gaenzlich` für Z 1 aus `gaenzlichBeansprucht`. `none` vor 2016.
+
+@key 20000153/p53/abs1 -/
 def pflegekarenz (stichtag : Datum) (f : StmkGVBG.Teilzeit.Pflegefall) (haushalt : Bool) (gaenzlich : Wertung) :
     Option Wertung :=
   if Datum.lt stichtag ⟨2016, 1, 1⟩ then none
@@ -273,7 +297,8 @@ theorem sbg_kind_bis_dreissig :
 /-- Beispiel: sechs Wochen krank, halbe Zeit für sechs Monate. -/
 def beispiel : Wiedereingliederung :=
   { krankTage := 42, dienstMonate := 3, medizinischUndPlan := true, sperre := false, interessen := .nein,
-    bisherMinuten := 2400, neuMinuten := 1200, ueberGeringfuegigkeit := true, dauerMonate := 6 }
+    bisherMinuten := 2400, neuMinuten := 1200, ueberGeringfuegigkeit := true, dauerMonate := 6,
+    neuerlichZulaessig := .ja }
 
 theorem sbg_wiedereingliederung_grenzen :
     vereinbar ⟨2027, 1, 1⟩ beispiel = some .ja ∧
@@ -292,7 +317,9 @@ theorem sbg_wiedereingliederung_grenzen :
     vereinbar ⟨2027, 1, 1⟩ { beispiel with bisherMinuten := 1200, neuMinuten := 720 } = some .ja ∧
     vereinbar ⟨2027, 1, 1⟩ { beispiel with bisherMinuten := 1200, neuMinuten := 719 } = some .nein ∧
     vereinbar ⟨2027, 1, 1⟩ { beispiel with ueberGeringfuegigkeit := false } = some .nein ∧
-    vereinbar ⟨2027, 1, 1⟩ { beispiel with interessen := .offen } = some .offen := by decide +kernel
+    vereinbar ⟨2027, 1, 1⟩ { beispiel with interessen := .offen } = some .offen ∧
+    vereinbar ⟨2027, 1, 1⟩ { beispiel with neuerlichZulaessig := .nein } = some .nein ∧
+    vereinbar ⟨2027, 1, 1⟩ { beispiel with neuerlichZulaessig := .offen } = some .offen := by decide +kernel
 
 theorem sbg_wiedereingliederung_fristen :
     antrittZulaessig Fristende.argKalender ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = some .nein ∧
@@ -312,15 +339,18 @@ theorem sbg_wiedereingliederung_fristen :
     neuerlich ⟨2020, 1, 1⟩ ⟨2022, 3, 31⟩ = none := by decide +kernel
 
 theorem sbg_pflegeteilzeit_grenzen :
-    pflegeteilzeit ⟨2027, 1, 1⟩ .ja 1 600 2400 false false .nein = some .ja ∧
-    pflegeteilzeit ⟨2027, 1, 1⟩ .ja 1 599 2400 false false .nein = some .nein ∧
-    pflegeteilzeit ⟨2027, 1, 1⟩ .ja 0 600 2400 false false .nein = some .nein ∧
-    pflegeteilzeit ⟨2027, 1, 1⟩ .ja 4 600 2400 false false .nein = some .nein ∧
-    pflegeteilzeit ⟨2027, 1, 1⟩ .ja 3 600 2400 true false .nein = some .nein ∧
-    pflegeteilzeit ⟨2027, 1, 1⟩ .ja 3 600 2400 true true .nein = some .ja ∧
-    pflegeteilzeit ⟨2027, 1, 1⟩ .ja 3 600 2400 false false .ja = some .nein ∧
-    pflegeteilzeit ⟨2027, 1, 1⟩ .offen 3 600 2400 false false .nein = some .offen ∧
-    pflegeteilzeit ⟨2023, 7, 7⟩ .ja 1 600 2400 false false .nein = none ∧
+    pflegeteilzeit ⟨2027, 1, 1⟩ .ja 1 600 2400 2400 false false .nein = some .ja ∧
+    pflegeteilzeit ⟨2027, 1, 1⟩ .ja 1 599 2400 2400 false false .nein = some .nein ∧
+    pflegeteilzeit ⟨2027, 1, 1⟩ .ja 0 600 2400 2400 false false .nein = some .nein ∧
+    pflegeteilzeit ⟨2027, 1, 1⟩ .ja 4 600 2400 2400 false false .nein = some .nein ∧
+    pflegeteilzeit ⟨2027, 1, 1⟩ .ja 3 600 2400 2400 true false .nein = some .nein ∧
+    pflegeteilzeit ⟨2027, 1, 1⟩ .ja 3 600 2400 2400 true true .nein = some .ja ∧
+    pflegeteilzeit ⟨2027, 1, 1⟩ .ja 3 600 2400 2400 false false .ja = some .nein ∧
+    pflegeteilzeit ⟨2027, 1, 1⟩ .offen 3 600 2400 2400 false false .nein = some .offen ∧
+    pflegeteilzeit ⟨2027, 1, 1⟩ .ja 1 1800 1200 2400 false false .nein = some .nein ∧
+    pflegeteilzeit ⟨2027, 1, 1⟩ .ja 1 1199 1200 2400 false false .nein = some .ja ∧
+    pflegeteilzeit ⟨2027, 1, 1⟩ .ja 1 600 2401 2400 false false .nein = some .nein ∧
+    pflegeteilzeit ⟨2023, 7, 7⟩ .ja 1 600 2400 2400 false false .nein = none ∧
     antragRechtzeitig Fristende.argKalender ⟨2027, 7, 15⟩ ⟨2027, 5, 15⟩ = some .ja ∧
     antragRechtzeitig Fristende.argKalender ⟨2027, 7, 15⟩ ⟨2027, 5, 16⟩ = some .nein ∧
     antragRechtzeitig Fristende.argKalender ⟨2016, 3, 1⟩ ⟨2015, 12, 31⟩ = none := by decide +kernel
