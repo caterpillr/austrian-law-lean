@@ -21,9 +21,10 @@ Zitate (wörtlich, Auszüge):
 
 ## Geltungsbeginn
 
-§ 21 gilt in der modellierten Fassung seit dem 18. November 2020; die Fassung davor nannte in Abs 2 Z 2 zusätzlich eine lit. c (die
-Erwachsenenvertretung), für diese Tage gibt `antragsrecht` `none`. Die übrigen Funktionen rechnen seit dem 1. Jänner 2020 (§ 51
-Abs 1). Vom 22. März bis 30. April 2020 waren Fristen unterbrochen (COVID-19-VwBG); Fristen, die diese Zeit berühren, rechnet das
+§ 21 gilt in der modellierten Fassung seit dem 18. November 2020; die Fassung davor lautete in Abs 2 anders (unter anderem eine
+lit. c zur Erwachsenenvertretung), für diese Tage gibt `antragsrecht` `none`. Die Funktionen mit einem Datum rechnen seit dem
+1. Jänner 2020 (§ 51 Abs 1); die ohne Datum (Zustellung, Angaben, Haushalt, Zuständigkeit, Rechtsschutz) beschreiben die
+genannte Fassung. Vom 22. März bis 30. April 2020 waren Fristen unterbrochen (COVID-19-VwBG); Fristen, die diese Zeit berühren, rechnet das
 Modul nicht (`none`).
 
 ## Rechtsprechung
@@ -46,6 +47,9 @@ Niederösterreich (`--gericht Lvwg`); sie sind nicht gelesen.
 
 ## Nicht modelliert
 
+* Ob die Person überhaupt anspruchsberechtigt ist (§§ 4 und 5, `NOeSHAG.Berechtigung`): vorausgesetzt.
+* § 50 Abs 6 und 7 (Neubemessung und Einstellung alter Dauerleistungen bis 2021).
+* @nicht-modelliert 20001239/p41/abs3: Mitwirkungspflicht im Beschwerdeverfahren; die Folgen in `NOeSHAG.Kuerzung`.
 * § 21 Abs 1 (von Amts wegen, wenn der Behörde Umstände bekannt werden), Abs 5 bis 7 im Einzelnen (Nachweise, Registerabfrage).
 * §§ 22 bis 24 (Stellungnahme der Gemeinde, Information, Mitwirkung; die Folge der Nichtmitwirkung in `NOeSHAG.Kuerzung`), § 30
   (Kontrolle; keine Frist im Gesetz).
@@ -188,16 +192,22 @@ theorem soforthilfe_beispiele :
 
 /-! ## §§ 25 Abs 3 und 27: Neubemessung und Einstellung -/
 
-/-- Was sich geändert hat. -/
-inductive Aenderung where
-  /-- Die Voraussetzungen haben sich geändert (etwa das Einkommen). -/
-  | voraussetzungGeaendert
-  /-- Eine Voraussetzung ist weggefallen. -/
-  | voraussetzungWeggefallen
+/-- Woher die Änderung kommt. -/
+inductive Ursache where
   /-- Das Gesetz oder eine Verordnung darauf wurde geändert. -/
   | rechtsaenderung
   /-- Eine andere regelmäßige gesetzliche Leistung, die als Einkommen gilt, wurde angepasst. -/
   | leistungsanpassung
+  /-- Anderes, etwa ein neues Arbeitseinkommen. -/
+  | sonstige
+  deriving DecidableEq, Repr
+
+/-- Was die Änderung bewirkt. -/
+inductive Wirkung where
+  /-- Die Voraussetzungen haben sich geändert. -/
+  | geaendert
+  /-- Eine Voraussetzung ist weggefallen. -/
+  | weggefallen
   deriving DecidableEq, Repr
 
 /-- § 27 Abs 1: Was von Amts wegen rückwirkend zu geschehen hat. -/
@@ -206,48 +216,44 @@ inductive Folge where
   | einstellen
   deriving DecidableEq, Repr
 
-/-- § 27 Abs 1: Bei Wegfall einer Voraussetzung einstellen, sonst neu bemessen. Die Änderung von Gesetz, Verordnung oder einer
-    anderen Leistung gilt als Änderung der Voraussetzungen (*Lesart*, § 25 Abs 3 rechnet mit ihr als Neubemessung). `none` vor
-    2020.
+/-- § 27 Abs 1: Bei Wegfall einer Voraussetzung einstellen, bei Änderung neu bemessen, gleich woher die Änderung kommt.
+    `none` vor 2020.
     @key 20001239/p27/abs1 -/
-def folge (stichtag : Datum) : Aenderung → Option Folge
-  | a =>
+def folge (stichtag : Datum) : Wirkung → Option Folge
+  | w =>
     if !gilt stichtag then none
-    else some (match a with
-      | .voraussetzungWeggefallen => .einstellen
-      | _ => .neubemessen)
+    else some (match w with
+      | .weggefallen => .einstellen
+      | .geaendert => .neubemessen)
 
 /-- § 25 Abs 3 und § 27 Abs 1: Muss die Behörde einen Bescheid erlassen? Keine Pflicht bei Änderung oder Neubemessung einer
-    Dauerleistung wegen geänderten Rechts oder angepasster anderer Leistungen; sonst ja. Die Ausnahme gilt nur für
-    Dauerleistungen. `none` vor 2020.
+    Dauerleistung wegen geänderten Rechts oder angepasster anderer Leistungen. Die Einstellung nennt § 25 Abs 3 nicht: Fällt
+    eine Voraussetzung weg, bleibt es beim schriftlichen Bescheid des § 27 Abs 1. `none` vor 2020.
     @key 20001239/p25/abs3 -/
-def bescheidPflicht (stichtag : Datum) (a : Aenderung) (dauerleistung : Bool) : Option Bool :=
+def bescheidPflicht (stichtag : Datum) (u : Ursache) (w : Wirkung) (dauerleistung : Bool) : Option Bool :=
   if !gilt stichtag then none
-  else some (match a with
-    | .rechtsaenderung => !dauerleistung
-    | .leistungsanpassung => !dauerleistung
-    | _ => true)
+  else some (!(dauerleistung && w == .geaendert && (u == .rechtsaenderung || u == .leistungsanpassung)))
 
-/-- Ohne Bescheid bleibt nur die Dauerleistung bei Rechtsänderung oder Leistungsanpassung. -/
-theorem bescheidpflicht_dauerleistung (tag : Datum) (a : Aenderung) (d : Bool) (h : bescheidPflicht tag a d = some false) :
-    d = true ∧ (a = .rechtsaenderung ∨ a = .leistungsanpassung) := by
+/-- Ohne Bescheid bleibt nur die geänderte Dauerleistung bei Rechtsänderung oder Leistungsanpassung. -/
+theorem bescheidpflicht_dauerleistung (tag : Datum) (u : Ursache) (w : Wirkung) (d : Bool)
+    (h : bescheidPflicht tag u w d = some false) :
+    d = true ∧ w = .geaendert ∧ (u = .rechtsaenderung ∨ u = .leistungsanpassung) := by
   unfold bescheidPflicht at h
   split at h
   · contradiction
-  · cases a <;> simp_all
+  · cases u <;> cases w <;> cases d <;> simp_all
 
 theorem neubemessung_beispiele :
-    folge ⟨2026, 1, 1⟩ .voraussetzungGeaendert = some .neubemessen ∧
-      folge ⟨2026, 1, 1⟩ .voraussetzungWeggefallen = some .einstellen ∧
-      folge ⟨2026, 1, 1⟩ .rechtsaenderung = some .neubemessen ∧
-      folge ⟨2019, 1, 1⟩ .rechtsaenderung = none ∧
-      bescheidPflicht ⟨2026, 1, 1⟩ .voraussetzungGeaendert true = some true ∧
-      bescheidPflicht ⟨2026, 1, 1⟩ .voraussetzungWeggefallen true = some true ∧
-      bescheidPflicht ⟨2026, 1, 1⟩ .rechtsaenderung true = some false ∧
-      bescheidPflicht ⟨2026, 1, 1⟩ .leistungsanpassung true = some false ∧
-      bescheidPflicht ⟨2026, 1, 1⟩ .leistungsanpassung false = some true ∧
-      bescheidPflicht ⟨2026, 1, 1⟩ .rechtsaenderung false = some true ∧
-      bescheidPflicht ⟨2019, 1, 1⟩ .rechtsaenderung true = none := by decide +kernel
+    folge ⟨2026, 1, 1⟩ .geaendert = some .neubemessen ∧
+      folge ⟨2026, 1, 1⟩ .weggefallen = some .einstellen ∧
+      folge ⟨2019, 1, 1⟩ .geaendert = none ∧
+      bescheidPflicht ⟨2026, 1, 1⟩ .sonstige .geaendert true = some true ∧
+      bescheidPflicht ⟨2026, 1, 1⟩ .rechtsaenderung .geaendert true = some false ∧
+      bescheidPflicht ⟨2026, 1, 1⟩ .leistungsanpassung .geaendert true = some false ∧
+      bescheidPflicht ⟨2026, 1, 1⟩ .rechtsaenderung .weggefallen true = some true ∧
+      bescheidPflicht ⟨2026, 1, 1⟩ .leistungsanpassung .geaendert false = some true ∧
+      bescheidPflicht ⟨2026, 1, 1⟩ .rechtsaenderung .geaendert false = some true ∧
+      bescheidPflicht ⟨2019, 1, 1⟩ .rechtsaenderung .geaendert true = none := by decide +kernel
 
 /-- § 27 Abs 2: Ändert sich die Zahl der Personen der Haushaltsgemeinschaft, sind die Leistungen aller Personen neu zu bemessen.
     `false` heißt: Aus diesem Absatz folgt nichts.
@@ -271,7 +277,8 @@ inductive Behoerde where
   | landesregierung
   deriving DecidableEq, Repr
 
-/-- § 39: Die Bezirksverwaltungsbehörde, soweit nichts anderes bestimmt ist; die Landesregierung bei Streit zwischen Land und
+/-- § 39: Die Bezirksverwaltungsbehörde, soweit nichts anderes bestimmt ist (Aufgaben der Landesregierung an anderer Stelle, etwa
+    §§ 14 und 44, sind damit nicht erfasst); die Landesregierung bei Streit zwischen Land und
     Gemeinde über Kostenbeiträge. Andere Sonderzuständigkeiten sind nicht geprüft.
     @key 20001239/p39/abs1
     @key 20001239/p39/abs2 -/
@@ -283,7 +290,7 @@ theorem sachlich_beispiele : sachlich .leistung = .bezirksverwaltungsbehoerde �
   decide
 
 /-- § 40 Abs 1: Die örtliche Zuständigkeit richtet sich nach Hauptwohnsitz und dauerndem Aufenthalt (je als Bezirk). Stimmen sie
-    überein oder fehlt einer, gilt der bekannte; fallen sie auseinander, ist es offen (`none`), ebenso ohne beides.
+    überein oder fehlt einer, gilt der bekannte (*Lesart*: der Satz nennt beide); fallen sie auseinander, ist es offen (`none`), ebenso ohne beides.
     @key 20001239/p40/abs1 -/
 def oertlich (hauptwohnsitz aufenthalt : Option String) : Option String :=
   match hauptwohnsitz, aufenthalt with
@@ -292,15 +299,19 @@ def oertlich (hauptwohnsitz aufenthalt : Option String) : Option String :=
   | none, some a => some a
   | none, none => none
 
-/-- § 40 Abs 2: Bei Gefahr im Verzug hat jede Bezirksverwaltungsbehörde in ihrem örtlichen Wirkungsbereich die unaufschiebbaren
-    Maßnahmen zu treffen und die zuständige zu verständigen; sonst handelt nur die zuständige.
+/-- § 40 Abs 2: Zuständig handelt die Behörde ohnehin. Eine andere Bezirksverwaltungsbehörde hat bei Gefahr im Verzug nur die in
+    ihrem örtlichen Wirkungsbereich notwendigen und unaufschiebbaren Maßnahmen nach dem 3. Abschnitt zu treffen (und die
+    zuständige zu verständigen). `false` heißt: Aus Abs 1 und 2 folgt keine Befugnis.
     @key 20001239/p40/abs2 -/
-def darfHandeln (zustaendig gefahrImVerzug : Bool) : Bool := zustaendig || gefahrImVerzug
+def darfHandeln (zustaendig gefahrImVerzug imEigenenBereich unaufschiebbarNach3Abschnitt : Bool) : Bool :=
+  zustaendig || (gefahrImVerzug && imEigenenBereich && unaufschiebbarNach3Abschnitt)
 
 theorem oertlich_beispiele :
     oertlich (some "Baden") (some "Baden") = some "Baden" ∧ oertlich (some "Baden") (some "Tulln") = none ∧
       oertlich (some "Baden") none = some "Baden" ∧ oertlich none (some "Tulln") = some "Tulln" ∧ oertlich none none = none ∧
-      darfHandeln false true = true ∧ darfHandeln false false = false ∧ darfHandeln true false = true := by decide
+      darfHandeln false true true true = true ∧ darfHandeln false false true true = false ∧
+      darfHandeln false true false true = false ∧ darfHandeln false true true false = false ∧
+      darfHandeln true false false false = true := by decide
 
 /-- § 40 Abs 3: Für Bescheide über den Kostenersatz: der Hauptwohnsitz, in Ermangelung eines solchen der Aufenthalt, sonst der
     Bezirk, in dem Leistungen gewährt werden oder wurden.
