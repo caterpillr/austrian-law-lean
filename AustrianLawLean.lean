@@ -959,6 +959,7 @@ import AustrianLawLean.BKUVG.Leistungen
 import AustrianLawLean.BKUVG.Pflichtversicherung
 import AustrianLawLean.BKUVG.Versehrtenrente
 import AustrianLawLean.BMSVG.Abfertigung
+import AustrianLawLean.BMSVG.AlteAbfertigung46
 import AustrianLawLean.BMSVG.AuszahlungFaellig15
 import AustrianLawLean.BMSVG.BesondereBeitraege7
 import AustrianLawLean.BMSVG.DiagrammAbfertigung

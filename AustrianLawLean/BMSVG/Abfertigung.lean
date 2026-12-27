@@ -112,7 +112,8 @@ um.
   die Auszahlung oder die Überweisung verlangt werden, dafür ohne die Voraussetzungen des Abs 2.
 * **Alt oder neu (`system_nach_beginn`):** Maßgeblich ist der vertraglich vereinbarte Beginn: ab 1.
   Jänner 2003 gilt das BMSVG (Abfertigung neu), davor die Abfertigung alt (§ 23 AngG, Modul
-  `AngG.AbfertigungAlt`).
+  `AngG.AbfertigungAlt`). Ausnahmen für spätere Verhältnisse (§ 46 Abs 3 und 4) stehen in
+  `BMSVG.AlteAbfertigung46`.
 
 **Annahmen:** Beträge in Cent, der Beitrag wird ganzzahlig abgerundet (Rundungsregeln der
 Sozialversicherung nicht modelliert). Die Zahl der Beitragsmonate ist ein Parameter, ebenso ob die
@@ -131,7 +132,8 @@ Fristbeginn sechs Monate später entspricht, ein freier letzter Tag rückt ihn (
   nach der Beendigung und die Verfügungen, die die Zählung nicht neu beginnen, stehen in
   `BMSVG.AuszahlungFaellig15`.
 * Die Höhe der Abfertigung (Veranlagungserträge, Kosten der BV-Kasse), der Übertritt aus der
-  Abfertigung alt (§ 47) und die Einbeziehung durch Verordnung (§ 46 Abs 1 Satz 2).
+  Abfertigung alt (§ 47) und die Einbeziehung durch Verordnung (§ 46 Abs 1 Satz 2). § 46 Abs 2 bis 4
+  steht in `BMSVG.AlteAbfertigung46`.
 * Die Aufteilung der Abfertigung beim Tod (§ 14 Abs 5): siehe `BMSVG.AuszahlungFaellig15`.
 
 Keine Rechtsauskunft. Siehe README.
@@ -154,7 +156,8 @@ inductive System where
 
 /-- § 46 Abs 1 Satz 1: Das BMSVG gilt für Arbeitsverhältnisse, deren vertraglich vereinbarter
     Beginn nach dem 31. Dezember 2002 liegt, also ab dem Jahr 2003. Sonst gilt die Abfertigung alt.
-    (Übertritt nach § 47 und Einbeziehung durch Verordnung sind nicht modelliert.) -/
+    (Die Ausnahmen des § 46 Abs 3 und 4 rechnet `BMSVG.AlteAbfertigung46`, den Übertritt nach § 47
+    `BMSVG.Uebertritt47`; die Einbeziehung durch Verordnung ist nicht modelliert.) -/
 def systemFuer (vereinbarterBeginnJahr : Nat) : System :=
   if 2003 ≤ vereinbarterBeginnJahr then .abfertigungNeu else .abfertigungAlt
 

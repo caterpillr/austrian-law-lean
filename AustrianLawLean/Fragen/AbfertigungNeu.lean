@@ -1,4 +1,5 @@
 import AustrianLawLean.BMSVG.Abfertigung
+import AustrianLawLean.BMSVG.AlteAbfertigung46
 import AustrianLawLean.BMSVG.BesondereBeitraege7
 import AustrianLawLean.BMSVG.AuszahlungFaellig15
 
@@ -63,5 +64,32 @@ theorem frage_abfertigung_tod_lebensgefaehrte :
     AuszahlungFaellig15.direktBerechtigt ⟨2026, 3, 1⟩ .lebensgefaehrte false = .nein ∧
     AuszahlungFaellig15.direktBerechtigt ⟨2026, 3, 1⟩ .ehegatte false = .ja ∧
     AuszahlungFaellig15.nachTod ⟨2026, 3, 1⟩ false = .verlassenschaft := by decide
+
+/-- **Frage:** Ich arbeite seit 2000 jeden Sommer in derselben Firma und habe jedes Mal eine schriftliche Wiedereinstellungszusage. Habe ich noch die alte
+    Abfertigung?
+    **Antwort:** Nicht unbedingt. In Österreich geht das, wenn Sie bis Ende 2002 schon eine Anwartschaft hatten, Ihre früheren Zeiten angerechnet werden
+    und nichts zum Übertritt vereinbart ist. Ohne alte Anwartschaft ist es unsicher, ein Gericht hat dann nur einen Anspruch aus dem Kollektivvertrag
+    weiterlaufen lassen. War der Vertrag im Winter nur ausgesetzt und nicht beendet, zählt sein ursprünglicher Beginn. -/
+theorem frage_abfertigung_saison_wiedereinstellung :
+    AlteAbfertigung46.altGilt ⟨2027, 4, 1⟩
+      (AlteAbfertigung46.ausnahmeAbs3 (AlteAbfertigung46.wiedereinstellung .ja true true .ja .ja) .nein .nein false) false false = .ja ∧
+    AlteAbfertigung46.wiedereinstellung .ja true true .ja .nein = .offen ∧
+    AlteAbfertigung46.altGilt ⟨2000, 4, 1⟩ .nein false false = .ja := by decide
+
+/-- **Frage:** Ich wechsle 2027 zu einer anderen Firma desselben Konzerns. Mein Vertrag stammt von 1999, ich habe nicht selbst gekündigt, nichts wurde
+    ausbezahlt und nichts zum Übertritt unterschrieben. Behalte ich die alte Abfertigung?
+    **Antwort:** Ja. In Österreich läuft sie bei einem solchen Wechsel im Konzern weiter. Wäre die Abfertigung ausbezahlt worden oder durch Ihre eigene
+    Kündigung verfallen, gälte für den neuen Job die Abfertigung neu. Ob die beiden Firmen rechtlich ein Konzern sind, ist hier angenommen. -/
+theorem frage_abfertigung_konzernwechsel :
+    AlteAbfertigung46.altGilt ⟨2027, 3, 1⟩
+      (AlteAbfertigung46.ausnahmeAbs3 .nein (AlteAbfertigung46.konzernwechsel .ja true false false) .nein false) false false = .ja ∧
+    AlteAbfertigung46.konzernwechsel .ja true true false = .nein ∧ AlteAbfertigung46.konzernwechsel .ja true false true = .nein := by decide
+
+/-- **Frage:** Ich habe die alte Abfertigung und fange 2027 bei einer anderen Firma an, die mit meiner jetzigen nichts zu tun hat. Nehme ich das alte Recht
+    mit?
+    **Antwort:** Nein. In Österreich gilt für ein neues Arbeitsverhältnis, das nach 2002 beginnt, die Abfertigung neu. Ob Sie beim Ende des alten Jobs noch
+    etwas vom bisherigen Arbeitgeber bekommen, hängt davon ab, wie er endet. -/
+theorem frage_abfertigung_neuer_arbeitgeber :
+    AlteAbfertigung46.altGilt ⟨2027, 3, 1⟩ (AlteAbfertigung46.ausnahmeAbs3 .nein .nein .nein false) false false = .nein := by decide
 
 end AustrianLawLean.Fragen.AbfertigungNeu
