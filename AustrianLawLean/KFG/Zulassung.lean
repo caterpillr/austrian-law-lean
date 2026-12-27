@@ -152,6 +152,16 @@ Standort, verkehrs- und betriebssicherer Zustand) sind Parameter der Aufrufer.
 * Die Unternehmungen der befreiten Gebietskörperschaften (§ 59 Abs 2 Satz 1 „unter ihrer Haftung
   betriebenen Unternehmungen“), die Versicherung selbst (siehe `KHVG/Direktanspruch`, § 61 Abs 4 KFG)
   und die Abnahme von Zulassungsschein und Kennzeichentafeln (§ 61 Abs 5).
+* @nicht-modelliert 10011384/p59/abs1/litb: Versicherung für Probefahrten.
+* @nicht-modelliert 10011384/p59/abs1/litc: Versicherung für Überstellungsfahrten.
+* @nicht-modelliert 10011384/p59/abs3: Mitteilungen an die Europäische Kommission.
+* @nicht-modelliert 10011384/p37/abs1/satz2: Mit der Zulassung wird das Kennzeichen bestimmt.
+* @nicht-modelliert 10011384/p37/abs2/litd: Fahrzeuge für Diplomaten.
+* @nicht-modelliert 10011384/p37/abs2/litg: Legitimationskarte für Diplomaten.
+* @nicht-modelliert 10011384/p37/abs2/lith/satz2: Prüfnachweis aus einem anderen EU-Staat.
+* @nicht-modelliert 10011384/p37/abs2/lith/satz3: Gemietetes Fahrzeug aus einem anderen EU-Staat.
+* @nicht-modelliert 10011384/p37/abs2a/satz3: Zulassung auf Basis von Typendaten.
+* @nicht-modelliert 10011384/p37/abs2a/satz4: Fehlender Datensatz: Das Verfahren wird unterbrochen.
 * Tatort und Strafbarkeit der Unterlassung der Abmeldung (siehe `KFG/Strafen`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -182,18 +192,23 @@ inductive Besitzer where
   deriving DecidableEq, Repr
 
 /-- § 59 Abs 2 Satz 1 KFG: Ist der Besitzer von der Versicherungspflicht ausgenommen? Ortsgemeinden
-    nur bei mehr als 50 000 Einwohnern. -/
+    nur bei mehr als 50 000 Einwohnern.
+    * @key 10011384/p59/abs2/satz1 -/
 def ausgenommen : Besitzer → Bool
   | .privatOderUnternehmen => false
   | .bund | .land | .gemeindeverband | .bundesverkehrsunternehmen => true
   | .ortsgemeinde n => decide (50000 < n)
 
 /-- § 59 Abs 1 lit a und Abs 2 KFG: Muss für das zugelassene Fahrzeug eine
-    Kraftfahrzeug-Haftpflichtversicherung bestehen? -/
+    Kraftfahrzeug-Haftpflichtversicherung bestehen?
+    * @key 10011384/p59/abs1/satz1
+    * @key 10011384/p59/abs1/lita -/
 def versicherungspflichtig (b : Besitzer) : Bool := !ausgenommen b
 
 /-- § 59 Abs 2 Satz 2 und 3 KFG: Der befreite Besitzer muss wie ein Haftpflichtversicherer einstehen,
-    solange er keine Haftpflichtversicherung abgeschlossen hat. -/
+    solange er keine Haftpflichtversicherung abgeschlossen hat.
+    * @key 10011384/p59/abs2/satz2
+    * @key 10011384/p59/abs2/satz3 -/
 def stehtWieVersichererEin (b : Besitzer) (versicherungAbgeschlossen : Bool) : Bool :=
   ausgenommen b && !versicherungAbgeschlossen
 
@@ -285,7 +300,15 @@ inductive Mangel where
   deriving DecidableEq, Repr
 
 /-- § 37 Abs 2 und 2a KFG: Die Mängel eines Antrags, in der Reihenfolge der Bestimmung. Die
-    Versicherungsbestätigung entfällt für Fahrzeuge, die nach § 59 Abs 2 ausgenommen sind. -/
+    Versicherungsbestätigung entfällt für Fahrzeuge, die nach § 59 Abs 2 ausgenommen sind.
+    * @key 10011384/p37/abs2/satz1
+    * @key 10011384/p37/abs2/lita
+    * @key 10011384/p37/abs2/litb
+    * @key 10011384/p37/abs2/litc
+    * @key 10011384/p37/abs2/litf
+    * @key 10011384/p37/abs2/lith/satz1
+    * @key 10011384/p37/abs2a/satz1
+    * @key 10011384/p37/abs2a/satz2 -/
 def maengel (a : Antrag) : List Mangel :=
   (if a.besitzGlaubhaft then [] else [Mangel.besitzNichtGlaubhaft]) ++
   (if a.inlandsbezug then [] else [Mangel.keinInlandsbezug]) ++
@@ -300,7 +323,8 @@ def maengel (a : Antrag) : List Mangel :=
   (if a.zulassungssperre then [Mangel.zulassungssperre] else [])
 
 /-- § 37 Abs 1 und 2 KFG: Ist das Fahrzeug zuzulassen (Voraussetzungen erfüllt)? Auflagen
-    (§ 37 Abs 1) sind nicht modelliert. -/
+    (§ 37 Abs 1) sind nicht modelliert.
+    * @key 10011384/p37/abs1/satz1 -/
 def zuzulassen (a : Antrag) : Bool := (maengel a).isEmpty
 
 /-- Ein vollständiger Antrag einer Privatperson. -/
@@ -357,7 +381,10 @@ structure Lage where
 
 /-- § 43 Abs 4 KFG: Muss der Zulassungsbesitzer sein Fahrzeug abmelden? Lit c entfällt für den, der
     das Fahrzeug in Bestand gegeben und keine Zustimmung zu einer Zulassung des Bestandnehmers
-    abgegeben hat. -/
+    abgegeben hat.
+    * @key 10011384/p43/abs4/lita
+    * @key 10011384/p43/abs4/litc
+    * @key 10011384/p43/abs4/litd -/
 def abmeldepflichtig (l : Lage) : Bool :=
   l.nichtMehrFuerStrassenBestimmt || l.standortVerlegt ||
   (l.nichtMehrBesitzer &&
@@ -421,7 +448,23 @@ inductive Art where
   | ermessen
   deriving DecidableEq, Repr
 
-/-- § 44 Abs 1 („ist […] aufzuheben“) gegenüber Abs 2 („kann […] aufgehoben werden“). -/
+/-- § 44 Abs 1 („ist […] aufzuheben“) gegenüber Abs 2 („kann […] aufgehoben werden“).
+    * @key 10011384/p44/abs1/satz1
+    * @key 10011384/p44/abs1/lita
+    * @key 10011384/p44/abs1/litc
+    * @key 10011384/p44/abs1/litd
+    * @key 10011384/p44/abs1/lite
+    * @key 10011384/p44/abs2/satz1
+    * @key 10011384/p44/abs2/lita
+    * @key 10011384/p44/abs2/litb
+    * @key 10011384/p44/abs2/litc
+    * @key 10011384/p44/abs2/litd
+    * @key 10011384/p44/abs2/lite
+    * @key 10011384/p44/abs2/litf
+    * @key 10011384/p44/abs2/litg
+    * @key 10011384/p44/abs2/lith
+    * @key 10011384/p44/abs2/liti
+    * @key 10011384/p44/abs2/litj -/
 def Grund.art : Grund → Art
   | .unsicherOderZuVielEmission | .keinHaftenderVersicherer | .genehmigungsdokumentUngueltig
   | .normverbrauchsabgabe => .zwingend
@@ -454,12 +497,14 @@ def folge (gruende : List Grund) : Folge :=
   folgeAus (gruende.any (fun g => g.art == .zwingend)) gruende.isEmpty
 
 /-- § 44 Abs 3 KFG: Eine Beschwerde gegen die Aufhebung hat keine aufschiebende Wirkung bei Abs 1
-    lit a und lit c. -/
+    lit a und lit c.
+    * @key 10011384/p44/abs3 -/
 def ohneAufschiebendeWirkung (g : Grund) : Bool :=
   g == .unsicherOderZuVielEmission || g == .keinHaftenderVersicherer
 
 /-- § 44 Abs 3a KFG: Eine Zulassungssperre ist einzutragen bei Abs 1 lit a und lit d sowie Abs 2 lit a
-    und lit e. -/
+    und lit e.
+    * @key 10011384/p44/abs3a -/
 def zulassungssperreEintragen (g : Grund) : Bool :=
   g == .unsicherOderZuVielEmission || g == .genehmigungsdokumentUngueltig ||
   g == .vorfuehrungVerweigert || g == .dokumentNichtAbgeliefert

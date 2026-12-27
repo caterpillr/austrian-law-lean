@@ -1,3 +1,4 @@
+import AustrianLawLean.KFG.Zulassungskosten
 import AustrianLawLean.ASVG.Beitragsgrundlage
 import AustrianLawLean.ASVG.Pensionsanpassung2027
 import AustrianLawLean.ASVG.Pflichtversicherung
@@ -335,6 +336,11 @@ def vignettePkwEinTag : Jahr → List Nat
   | .j2026 => [BStMG.Vignette.preis BStMG.Vignette.preise2025 .mehrspurig .eintages]
   | .j2027 => []
 
+/-- Zulassung eines Autos: höchster Kostenersatz der Zulassungsstelle, in Cent. Er ändert sich mit einer Kundmachung während des Jahres. -/
+def zulassungKostenersatz : Jahr → List Nat
+  | .j2026 => (KFG.Zulassungskosten.kostenersatzCent .zulassung ⟨2026, 12, 27⟩).toList
+  | .j2027 => []
+
 /-- Reisepass: Gebühr ab 12 Jahren, unter 12 Jahren, in Cent. -/
 def reisepass : Jahr → List Nat
   | .j2026 => [GebG.Reisedokumente.Dokument.reisepass .normal false, .reisepass .normal true].filterMap (GebG.Reisedokumente.gebuehrImJahrCent 2026)
@@ -411,6 +417,7 @@ theorem zeileVignettePkwJahr : vignettePkwJahr .j2026 = [10680] ∧ vignettePkwJ
 theorem zeileVignetteMotorradJahr : vignetteMotorradJahr .j2026 = [4270] ∧ vignetteMotorradJahr .j2027 = [] := by decide
 theorem zeileVignettePkwZehnTage : vignettePkwZehnTage .j2026 = [1280] ∧ vignettePkwZehnTage .j2027 = [] := by decide
 theorem zeileVignettePkwEinTag : vignettePkwEinTag .j2026 = [960] ∧ vignettePkwEinTag .j2027 = [] := by decide
+theorem zeileZulassungKostenersatz : zulassungKostenersatz .j2026 = [6560] ∧ zulassungKostenersatz .j2027 = [] := by decide
 theorem zeileReisepass : reisepass .j2026 = [11200, 4400] ∧ reisepass .j2027 = [11200, 4400] := by decide
 theorem zeilePersonalausweis : personalausweis .j2026 = [9100, 3900] ∧ personalausweis .j2027 = [9100, 3900] := by decide
 theorem zeileOrfBeitrag : orfBeitrag .j2026 = [1530] ∧ orfBeitrag .j2027 = [1530] := by decide

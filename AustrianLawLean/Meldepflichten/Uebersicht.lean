@@ -1,6 +1,8 @@
 import AustrianLawLean.MeldeG.Meldepflicht
 import AustrianLawLean.MeldeG.Amtswege
 import AustrianLawLean.KFG.Meldungen
+import AustrianLawLean.KFG.Zulassungsschein
+import AustrianLawLean.KFG.AuslaendischesKennzeichen
 import AustrianLawLean.FSG.Meldungen
 import AustrianLawLean.ORFBeitrG.Meldung
 import AustrianLawLean.AlVG.KontrollmeldungAuszahlung
@@ -135,6 +137,11 @@ theorem umzug_versicherung : ASVG.Meldungen.meldeFrist .sonstige .wohnsitz = .wo
 
 /-- Schule: Eltern melden eine erhebliche Änderung der Angaben unverzüglich (SchUG § 61 Abs 3). -/
 theorem umzug_schule : SchUG.Eltern.meldung true true = some .unverzueglich := by decide
+
+/-- Auto mit ausländischem Kennzeichen: Fahren ohne Zulassung nur einen Monat ab der ersten Einbringung, hier am 10. März 2027 (KFG § 82 Abs 8). -/
+theorem umzug_auslandsauto :
+    KFG.AuslaendischesKennzeichen.darfFahren .wohntHier .nein KFG.AuslaendischesKennzeichen.auto false ⟨2027, 4, 10⟩ = some .ja ∧
+    KFG.AuslaendischesKennzeichen.darfFahren .wohntHier .nein KFG.AuslaendischesKennzeichen.auto false ⟨2027, 4, 11⟩ = some .nein := by decide +kernel
 
 /-! ## Kind -/
 
@@ -421,6 +428,10 @@ theorem verlust_unverzueglich :
     PassG.Meldung.wiederfindenFrist ⟨.gewoehnlicherReisepass, ⟨2030, 1, 1⟩⟩ ⟨2027, 1, 1⟩ = some .unverzueglich ∧
     PassG.Meldung.vorlageZurEntwertung true = true ∧
     NAG.Meldungen.verlustFrist = .unverzueglich ∧ WaffG.Meldungen.verlustFrist = .unverzueglich := by decide
+
+/-- Zulassungsschein verloren: unverzüglich einen neuen beantragen; taucht der alte wieder auf, ist er abzuliefern (KFG § 41 Abs 4). -/
+theorem verlust_zulassungsschein :
+    KFG.Zulassungsschein.neuBeantragen ⟨true, false, false⟩ = true ∧ KFG.Zulassungsschein.alterSchein true = .abliefern := by decide
 
 /-- Gefundene Waffe: spätestens am zweiten Tag bei der Polizei; Kriegsmaterial wird nur gemeldet (WaffG § 42 Abs 1 und 4). -/
 theorem fund_waffe :
