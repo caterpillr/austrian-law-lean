@@ -2947,12 +2947,16 @@ import AustrianLawLean.Gruppen.NotarstellenPruefung
 import AustrianLawLean.Gruppen.Rechnungsabschluesse
 import AustrianLawLean.Gruppen.RechnungsabschluesseDaten
 import AustrianLawLean.Gruppen.RechnungsabschluessePruefung
+import AustrianLawLean.Gruppen.Rechtshilfevertraege
+import AustrianLawLean.Gruppen.RechtshilfevertraegeListe
 import AustrianLawLean.Gruppen.Scheidemuenzen
 import AustrianLawLean.Gruppen.ScheidemuenzenDaten
 import AustrianLawLean.Gruppen.ScheidemuenzenPruefung
 import AustrianLawLean.Gruppen.SectionControl
 import AustrianLawLean.Gruppen.SectionControlDaten
 import AustrianLawLean.Gruppen.SectionControlPruefung
+import AustrianLawLean.Gruppen.Steuervertraege
+import AustrianLawLean.Gruppen.SteuervertraegeListe
 import AustrianLawLean.Gruppen.Strassenverlauf
 import AustrianLawLean.Gruppen.StrassenverlaufDaten
 import AustrianLawLean.Gruppen.StrassenverlaufPruefung
