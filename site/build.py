@@ -2057,6 +2057,7 @@ FRAGEN_GRUPPE = {
     "SteuererklaerungUndBetriebspruefung": 5,  # AustrianLawLean/Fragen/SteuererklaerungUndBetriebspruefung.lean
     "TendenzbetriebUndSchlichtung": 2,
     "SonntagsarbeitImAlltag": 2,  # AustrianLawLean/Fragen/SonntagsarbeitImAlltag.lean (Arbeitsruhegesetz)
+    "ArbeitAmSamstag": 2,  # AustrianLawLean/Fragen/ArbeitAmSamstag.lean (Arbeitsruhegesetz)
 }
 
 

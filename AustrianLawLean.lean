@@ -563,9 +563,13 @@ import AustrianLawLean.ARG.ArbeitsruheGeltung1
 import AustrianLawLean.ARG.BetriebsvereinbarungAusnahme12b
 import AustrianLawLean.ARG.DiagrammSonntagsarbeit
 import AustrianLawLean.ARG.Feiertage
+import AustrianLawLean.ARG.KollektivvertragRuhezeit19
+import AustrianLawLean.ARG.LenkerWochenruhe22a
 import AustrianLawLean.ARG.MaerkteMessen16
+import AustrianLawLean.ARG.SamstagUndAufzeichnungen22f
 import AustrianLawLean.ARG.SchichtUndErsatzruhe5
 import AustrianLawLean.ARG.SonntagsarbeitGruende10
+import AustrianLawLean.ARG.StrafenUndUebergang27
 import AustrianLawLean.ARG.Wochenruhe
 import AustrianLawLean.ASchG.Bildschirmarbeit
 import AustrianLawLean.ASchG.Gefahrenermittlung
@@ -1863,6 +1867,7 @@ import AustrianLawLean.Fragen.Amtshaftung
 import AustrianLawLean.Fragen.Angehoerigenbuergschaft
 import AustrianLawLean.Fragen.AngestellteProvisionUndZeugnis
 import AustrianLawLean.Fragen.AnhangAngabenAllaussagen
+import AustrianLawLean.Fragen.ArbeitAmSamstag
 import AustrianLawLean.Fragen.ArbeitgebererklaerungAllaussagen
 import AustrianLawLean.Fragen.Arbeitnehmerschutz
 import AustrianLawLean.Fragen.Arbeitslosenversicherung
