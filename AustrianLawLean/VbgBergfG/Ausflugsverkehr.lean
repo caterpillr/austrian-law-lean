@@ -59,7 +59,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 21, 34 Vbg. Bergführergesetz | `praxis_grenze`, `anzeige_erneuern_grenze`
+-- Modultabelle: §§ 21, 34 Vbg. Bergführergesetz | `ausflug_praxis_grenze`, `anzeige_erneuern_grenze`
 
 namespace AustrianLawLean.VbgBergfG.Ausflugsverkehr
 
@@ -102,7 +102,7 @@ def fuehrerDarf (tag : Datum) (g : Grundlage) (gelegentlich : Wertung) (angezeig
     ((befaehigung g).und gelegentlich).und meldung
 
 /-- § 21 Abs 1 lit c: ein Jahr Praxis in zehn Jahren, beide Seiten. -/
-theorem praxis_grenze :
+theorem ausflug_praxis_grenze :
     fuehrerDarf ⟨2026, 7, 2⟩ (.nichtReglementiert true 12 .nein) .ja (some ⟨2026, 7, 1⟩) = some .ja ∧
     fuehrerDarf ⟨2026, 7, 2⟩ (.nichtReglementiert true 11 .nein) .ja (some ⟨2026, 7, 1⟩) = some .nein ∧
     fuehrerDarf ⟨2026, 7, 2⟩ (.reglementiert true .ja) .ja (some ⟨2026, 7, 1⟩) = some .nein ∧

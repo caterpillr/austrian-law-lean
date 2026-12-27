@@ -4884,12 +4884,12 @@
 | [`VBG/Entlohnung.lean`](AustrianLawLean/VBG/Entlohnung.lean) | §§ 19, 21, 71, 77 VBG (Monatsentgelt Entlohnungsschema v, Vorrückung, Teilentgelt, besonderer Vorbildungsausgleich) | `monatsentgeltTabelle_steigend`, `vbg_stufe_wie_beamte`, `teilentgelt_nie_mehr_als_voll`, `hoehereVerwendungEntgelt_beispiele`, `ohne_hochschulbildung_eine_stufe_weniger`, `v1_unter_zwei_jahren_stufe_eins`, `v1_stufe3_gegen_stufe2` |
 | [`VbgBauG/Querschnitt.lean`](AustrianLawLean/VbgBauG/Querschnitt.lean) | §§ 18, 19, 20 Vbg. BauG | `gartenhaus_randfaelle`, `ohne_abstaende_bewilligung`, `pool_anzeige` |
 | [`VbgBergfG/Anerkennung.lean`](AustrianLawLean/VbgBergfG/Anerkennung.lean) | §§ 8, 11, 44 Vbg. Bergführergesetz | `vier_jahre`, `sechs_monate` |
-| [`VbgBergfG/Ausflugsverkehr.lean`](AustrianLawLean/VbgBergfG/Ausflugsverkehr.lean) | §§ 21, 34 Vbg. Bergführergesetz | `praxis_grenze`, `anzeige_erneuern_grenze` |
+| [`VbgBergfG/Ausflugsverkehr.lean`](AustrianLawLean/VbgBergfG/Ausflugsverkehr.lean) | §§ 21, 34 Vbg. Bergführergesetz | `ausflug_praxis_grenze`, `anzeige_erneuern_grenze` |
 | [`VbgBergfG/Befugnis.lean`](AustrianLawLean/VbgBergfG/Befugnis.lean) | §§ 17, 18, 19, 20, 44, 46, 47, 48 Vorarlberger Bergführergesetz | `vbg_erlischt_grenze`, `winterbergfuehrer_monate`, `vbg_strafe_hoechstens` |
 | [`VbgBergfG/Bergfuehrer.lean`](AustrianLawLean/VbgBergfG/Bergfuehrer.lean) | § 4 Abs 1, 3, 4 Vorarlberger Bergführergesetz | `vbg_ausschluss_schlaegt_offen`, `konzession_ja_nur_wenn`, `widerruf_grenze_beidseitig`, `achtzehn_grenze_beidseitig`, `vbg_geltungsbeginn_grenze` |
 | [`VbgBergfG/Fuehrerpflichten.lean`](AustrianLawLean/VbgBergfG/Fuehrerpflichten.lean) | §§ 12–16, 18, 19, 25 Vbg. Bergführergesetz, VwGH Ra 2024/08/0138 | `abbruch_faelle`, `wanderfuehrer_pflichten` |
 | [`VbgBergfG/Geltungsbereich.lean`](AustrianLawLean/VbgBergfG/Geltungsbereich.lean) | § 1 Vbg. Bergführergesetz (Ausnahmen) | `freundeskreis_auslagen_offen`, `verein_ohne_versicherung` |
-| [`VbgBergfG/SchulBetrieb.lean`](AustrianLawLean/VbgBergfG/SchulBetrieb.lean) | §§ 27–31, 33 Vbg. Bergführergesetz | `leitung_faelle`, `uebergang_faelle` |
+| [`VbgBergfG/SchulBetrieb.lean`](AustrianLawLean/VbgBergfG/SchulBetrieb.lean) | §§ 27–31, 33 Vbg. Bergführergesetz | `bergsteigerschule_leitung_faelle`, `uebergang_faelle` |
 | [`VbgBergfG/Schulen.lean`](AustrianLawLean/VbgBergfG/Schulen.lean) | §§ 27, 29 Abs 4, 33, 48 Abs 3 des Vorarlberger Bergführergesetzes (Schulen) | `ruhen_beendet_nicht_mehr` |
 | [`VbgBergfG/Strafen.lean`](AustrianLawLean/VbgBergfG/Strafen.lean) | §§ 45, 46 Vbg. Bergführergesetz | `sicherheitspflicht_abs1`, `persoenlich_ohne_strafe` |
 | [`VbgBergfG/Verband.lean`](AustrianLawLean/VbgBergfG/Verband.lean) | §§ 36–42 Vbg. Bergführergesetz | `wahlantrag_grenzen` |

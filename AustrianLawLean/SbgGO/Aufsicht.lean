@@ -351,7 +351,7 @@ def mitgliederzahl (einwohner : Nat) : Nat :=
   else 25
 
 /-- Mehr Einwohner, nie weniger Mitglieder. -/
-theorem mitgliederzahl_mono (a b : Nat) (h : a ≤ b) : mitgliederzahl a ≤ mitgliederzahl b := by
+theorem sbg_mitgliederzahl_mono (a b : Nat) (h : a ≤ b) : mitgliederzahl a ≤ mitgliederzahl b := by
   unfold mitgliederzahl
   repeat' split
   all_goals omega

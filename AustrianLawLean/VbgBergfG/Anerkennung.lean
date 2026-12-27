@@ -103,7 +103,7 @@ def kommissionVollzaehlig (tag : Datum) (vorsitz : Bool) (weitere : Nat) (alleGe
   ab geltungsbeginn2016 tag <| if vorsitz && decide (2 ≤ weitere) then alleGeeignet else .nein
 
 /-- Zwei weitere Mitglieder, beide Seiten. -/
-theorem kommission_grenzen :
+theorem pruefungskommission_vbg_grenzen :
     kommissionVollzaehlig ⟨2026, 1, 1⟩ true 2 .ja = some .ja ∧
     kommissionVollzaehlig ⟨2026, 1, 1⟩ true 1 .ja = some .nein ∧
     kommissionVollzaehlig ⟨2026, 1, 1⟩ false 3 .ja = some .nein ∧

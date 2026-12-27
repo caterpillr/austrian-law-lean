@@ -49,7 +49,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 27–31, 33 Vbg. Bergführergesetz | `leitung_faelle`, `uebergang_faelle`
+-- Modultabelle: §§ 27–31, 33 Vbg. Bergführergesetz | `bergsteigerschule_leitung_faelle`, `uebergang_faelle`
 
 namespace AustrianLawLean.VbgBergfG.SchulBetrieb
 
@@ -90,7 +90,7 @@ def leitungOrdnungsgemaess (tag : Datum) (leitetSelbst verhindert stellvertreter
     if (leitetSelbst || verhindert) && stellvertreterBestellt then stellvertreterErfuellt27 else .nein
 
 /-- Alle drei Voraussetzungen. -/
-theorem leitung_faelle :
+theorem bergsteigerschule_leitung_faelle :
     leitungOrdnungsgemaess ⟨2026, 1, 1⟩ false true true .ja = some .ja ∧
     leitungOrdnungsgemaess ⟨2026, 1, 1⟩ true false true .ja = some .ja ∧
     leitungOrdnungsgemaess ⟨2026, 1, 1⟩ false false true .ja = some .nein ∧

@@ -122,7 +122,7 @@ theorem freundeskreis_auslagen_offen :
     ausgenommen ⟨2020, 2, 29⟩ (.familieFreunde .ja 0 0) false = none := by decide
 
 /-- lit f: Entgelt bis zu den Auslagen; darüber nur im Wettkampfsport. -/
-theorem verein_entgelt_grenze :
+theorem bergsport_verein_entgelt_grenze :
     ausgenommen ⟨2026, 7, 1⟩ (.verein .ja true true false .ja 5000 5000) true = some .ja ∧
     ausgenommen ⟨2026, 7, 1⟩ (.verein .ja true true false .ja 5001 5000) true = some .nein ∧
     ausgenommen ⟨2026, 7, 1⟩ (.verein .ja true true true .ja 9000 5000) true = some .ja ∧

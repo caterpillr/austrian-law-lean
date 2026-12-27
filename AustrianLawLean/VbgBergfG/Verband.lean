@@ -80,7 +80,7 @@ def mitgliedschaftBeendet (tag : Datum) (e : Ende) : Option Wertung :=
     | .ruht | .keines => .nein
 
 /-- Erlöschen beendet, Ruhen nicht. -/
-theorem mitgliedschaft_faelle :
+theorem verbandsmitgliedschaft_faelle :
     mitgliedschaftBeendet ⟨2026, 1, 1⟩ .erloschen = some .ja ∧ mitgliedschaftBeendet ⟨2026, 1, 1⟩ .ruht = some .nein ∧
     mitgliedschaftBeendet ⟨2026, 1, 1⟩ .keines = some .nein ∧ mitgliedschaftBeendet ⟨2020, 2, 29⟩ .erloschen = none := by decide
 
@@ -162,7 +162,7 @@ def funktionsperiodeAbgelaufen (wahl tag : Datum) : Option Wertung :=
     if Datum.lt tag ende then .nein else if tag = ende then .offen else .ja
 
 /-- Vier Jahre, beide Seiten. -/
-theorem funktionsperiode_grenzen :
+theorem verbandswahl_periode_grenzen :
     funktionsperiodeAbgelaufen ⟨2022, 5, 5⟩ ⟨2026, 5, 4⟩ = some .nein ∧
     funktionsperiodeAbgelaufen ⟨2022, 5, 5⟩ ⟨2026, 5, 5⟩ = some .offen ∧
     funktionsperiodeAbgelaufen ⟨2022, 5, 5⟩ ⟨2026, 5, 6⟩ = some .ja ∧
