@@ -41,7 +41,7 @@ wo die Frage überhaupt eine Rolle spielt.
 
 * Welche Reihenfolge gilt: nicht entschieden (Issue #400); das Modul vergleicht nur.
 * Die Fälle mit Urkunde (14 Tage ab Übergabe, Nachholung) und die Verschiebung eines Fristendes auf einen Werktag.
-* Jahre vor 2000 (die Zählung hier beginnt am 1. 1. 2000).
+* Jahre vor 1600 (die Zählung hier beginnt am 1. 1. 1600).
 
 Keine Rechtsauskunft. Siehe README.
 -/

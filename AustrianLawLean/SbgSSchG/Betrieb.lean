@@ -149,8 +149,8 @@ def gruppeZulaessig (tag : Datum) (schueler : Nat) (nahePiste : Bool) (besondere
     else nein
 
 /-- § 13 Abs 2: Ist der Betrieb am `tag` aufrechtzuerhalten? Nur bei Schneelage und Nachfrage; 27. Dezember bis Ostersonntag
-    fest, 24. bis 26. Dezember und die Woche nach Ostern `offen`, sonst `nein`. `none` vor dem 1. Jänner 2000 (die Fassung gilt seit 1. 10. 1998, die
-    Das Modell rechnet aber erst ab 2000). -/
+    fest, 24. bis 26. Dezember und die Woche nach Ostern `offen`, sonst `nein`. `none` vor dem 1. Jänner 2000 (die Fassung gilt seit 1. 10. 1998, das
+    Modell rechnet aber erst ab 2000). -/
 def betriebspflicht (tag : Datum) (schneelage nachfrage : Wertung) : Option Wertung :=
   if Datum.lt tag ⟨2000, 1, 1⟩ then none
   else
