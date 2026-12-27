@@ -7,7 +7,7 @@ Zwei neue Seiten in der Gruppe „Andere Länder“: `kulturvertraege.html` („
 
 ## Regeln
 
-* Zugeordnet nach Titel und Kopfdaten des RIS. Am Text gelesen (ganz oder die ersten Artikel): 26 Verträge und
+* Zugeordnet nach Titel und Kopfdaten des RIS. Am Text gelesen (ganz oder die ersten Artikel): 25 Verträge und
   Notenwechsel über Zeugnisse, Grade und Ärzteausbildung bzw. das Lycée, das Lissabonner Übereinkommen, die Polizeiverträge
   mit Deutschland (Art. 11, 12, 17, 21, 27, 28), mit der Schweiz und Liechtenstein (Art. 15) und mit Tschechien
   (Nacheile), SDÜ Art. 41, § 90 UG, § 75 SchUG. Die Nachfolgekopien der Verträge mit Jugoslawien sind nach dem
@@ -30,7 +30,7 @@ Zwei neue Seiten in der Gruppe „Andere Länder“: `kulturvertraege.html` („
 
 * Kultur: 151 Verträge, 141 in der Tabelle, 10 unter „Weitere“, 15 mehrseitige (Auswahl).
 * Sicherheit: 135 Verträge (96 Polizei, 39 Katastrophenhilfe), 115 in der Tabelle, 20 unter „Weitere“, 6 mehrseitige.
-* RIS: 342 von 350 Abrufen, 8 s Pause.
+* RIS: 341 von 350 Abrufen, 8 s Pause.
 
 ## Stichprobe gegen das RIS (Land, Titel, Fundstelle)
 
