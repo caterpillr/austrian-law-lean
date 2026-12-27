@@ -11,7 +11,7 @@ Dokumentnummern: § 32 `NOR40261878`, § 32a `NOR40261897`, § 33 `NOR40155219`,
 
 ## Geltungsbeginn
 
-§ 32a und die geltende Fassung des § 37 (Abs 5 Z 1) gelten seit 1. 1. 2025 (§ 50 Abs 4 Z 9); für frühere Tage
+§ 32a und die geltende Fassung des § 37 (Abs 5 Z 1) gelten seit 1. 1. 2025 (§ 50 Abs 9); für frühere Tage
 geben die Funktionen dazu `offen`. §§ 35 und 36 gelten in der Fassung ab 25. 5. bzw. 1. 7. 2018, §§ 33, 39 seit
 1. 7. 2014 (§ 39 schon seit 25. 10. 2013).
 
