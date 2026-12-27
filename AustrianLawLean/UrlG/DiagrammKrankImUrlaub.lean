@@ -2,7 +2,7 @@ import AustrianLawLean.Grundlagen.DiagrammLinks
 import AustrianLawLean.UrlG.Antritt2
 
 /-!
-# Entscheidungsbaum ‚Krank im Urlaub: Bekomme ich die Tage zurück?‘
+# Entscheidungsbaum ‚Krank oder verunglückt im Urlaub: Bekomme ich die Tage zurück?‘
 
 Der Baum folgt § 5 UrlG (`NOR12097974`). Am Ende steht, ob die Werktage der Krankheit auf den Urlaub angerechnet werden. Er
 rechnet dasselbe wie `UrlG.Anspruch.urlaubstageAngerechnet` mit `UrlG.Antritt2.pflichtenErfuellt`
@@ -10,9 +10,11 @@ rechnet dasselbe wie `UrlG.Anspruch.urlaubstageAngerechnet` mit `UrlG.Antritt2.p
 
 ## Befunde
 
-* **Befund:** Es zählen nur Werktage, an denen man wegen der Krankheit arbeitsunfähig war; der Urlaub wird dadurch nicht länger
+* **Befund:** Es zählen nur Werktage, an denen man wegen der Krankheit arbeitsunfähig war (Krankheit oder Unfall); der Urlaub wird dadurch nicht länger
   (OGH RS0077534).
 * **Befund:** Drei Kalendertage reichen nicht; erst ab dem vierten (`krank_drei_tage_nicht`).
+* **Befund:** Die Bestätigung der Krankenkasse genügt; die behördliche Bestätigung braucht nur ein ärztliches Zeugnis aus dem
+  Ausland (`krank_kasse_genuegt`).
 
 ## Nicht modelliert
 
@@ -21,7 +23,7 @@ rechnet dasselbe wie `UrlG.Anspruch.urlaubstageAngerechnet` mit `UrlG.Antritt2.p
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 5 UrlG als Entscheidungsbaum | `krank_baum_wie_modell`, `krank_drei_tage_nicht`, `krank_jedes_blatt`, `krank_antwort_hat_pfeil`
+-- Modultabelle: § 5 UrlG als Entscheidungsbaum | `krank_baum_wie_modell`, `krank_drei_tage_nicht`, `krank_kasse_genuegt`, `krank_jedes_blatt`, `krank_antwort_hat_pfeil`
 
 set_option autoImplicit false
 
@@ -53,7 +55,9 @@ structure Lage where
   job : Wertung
   /-- rechtzeitig gemeldet, oder unverschuldet verhindert und sofort nachgeholt -/
   gemeldet : Wertung
-  /-- Zeugnis oder Bestätigung der Kasse bei Dienstantritt ohne schuldhaftes Zögern -/
+  /-- Bestätigung der Krankenkasse bei Dienstantritt ohne schuldhaftes Zögern -/
+  kasse : Wertung
+  /-- ärztliches Zeugnis bei Dienstantritt ohne schuldhaftes Zögern -/
   zeugnis : Wertung
   /-- Krankheit im Ausland ohne behördliche Bestätigung und ohne Bestätigung eines Spitals -/
   auslandOhneBestaetigung : Wertung
@@ -82,11 +86,12 @@ def auswerten (v : Lage) : Baum → Blatt
 
 def urlg5 : String := "NOR12097974"
 
-def fragLaenger : Frage := ⟨"laenger", "Waren Sie länger als\n3 Kalendertage krank?", Lage.laenger⟩
-def fragSelbst : Frage := ⟨"selbst", "Haben Sie die Krankheit\nvorsätzlich oder grob fahrlässig\nherbeigeführt?", Lage.selbst⟩
+def fragLaenger : Frage := ⟨"laenger", "Waren Sie länger als 3 Kalendertage\nkrank oder nach einem Unfall\narbeitsunfähig?", Lage.laenger⟩
+def fragSelbst : Frage := ⟨"selbst", "Haben Sie die Krankheit oder den\nUnfall vorsätzlich oder grob\nfahrlässig herbeigeführt?", Lage.selbst⟩
 def fragJob : Frage := ⟨"job", "Kommt sie von einem Job im Urlaub,\nder der Erholung widerspricht?", Lage.job⟩
 def fragGemeldet : Frage := ⟨"gemeldet", "Haben Sie nach 3 Krankheitstagen\nsofort Bescheid gegeben (oder, wenn\ndas unverschuldet nicht ging, sofort\ndanach)?", Lage.gemeldet⟩
-def fragZeugnis : Frage := ⟨"zeugnis", "Geben Sie beim Dienstantritt ohne\nZögern ein ärztliches Zeugnis oder eine\nBestätigung der Krankenkasse ab?", Lage.zeugnis⟩
+def fragKasse : Frage := ⟨"kasse", "Geben Sie beim Dienstantritt ohne\nZögern eine Bestätigung der\nKrankenkasse ab?", Lage.kasse⟩
+def fragZeugnis : Frage := ⟨"zeugnis", "Geben Sie stattdessen ohne Zögern\nein ärztliches Zeugnis ab?", Lage.zeugnis⟩
 def fragAusland : Frage := ⟨"ausland", "Waren Sie im Ausland krank und haben\nweder eine behördliche Bestätigung\nfür das Zeugnis noch eine\nBestätigung eines Spitals?", Lage.auslandOhneBestaetigung⟩
 
 def baum : Baum :=
@@ -94,9 +99,10 @@ def baum : Baum :=
     (.frage fragSelbst (.blatt .selbstHerbeigefuehrt)
       (.frage fragJob (.blatt .nebenjob)
         (.frage fragGemeldet
-          (.frage fragZeugnis
-            (.frage fragAusland (.blatt .keineBestaetigung) (.blatt .zurueck))
-            (.blatt .keinZeugnis))
+          (.frage fragKasse (.blatt .zurueck)
+            (.frage fragZeugnis
+              (.frage fragAusland (.blatt .keineBestaetigung) (.blatt .zurueck))
+              (.blatt .keinZeugnis)))
           (.blatt .nichtGemeldet))))
     (.blatt .zuKurz)
 
@@ -115,7 +121,7 @@ def Blatt.text : Blatt → String
 /-- Die Antworten auf die Fragen des Baums aus den Eingaben des Modells. -/
 def lageZu (kalendertage : Nat) (vorsatz erwerb : Bool) (m : Antritt2.Meldung) : Lage :=
   ⟨.ofBool (decide (3 < kalendertage)), .ofBool vorsatz, .ofBool erwerb,
-   .ofBool (m.unverzueglichGemeldet || (m.verhindert && m.nachgeholt)), .ofBool m.zeugnisVorgelegt,
+   .ofBool (m.unverzueglichGemeldet || (m.verhindert && m.nachgeholt)), .ofBool m.kassenBestaetigung, .ofBool m.aerztlichesZeugnis,
    .ofBool (m.ausland && !(m.behoerdlicheBestaetigung || m.anstaltBestaetigt))⟩
 
 /-- **Satz:** Der Baum sagt ‚zurück‘ genau dann, wenn das Modell die Krankheitstage nicht anrechnet. -/
@@ -124,11 +130,11 @@ theorem krank_baum_wie_modell (u k kt : Nat) (v e : Bool) (m : Antritt2.Meldung)
       Anspruch.urlaubstageAngerechnet u k kt v e (Antritt2.pflichtenErfuellt m) = u - k := by
   have h : ∀ (t v e : Bool) (m : Antritt2.Meldung),
       auswerten ⟨.ofBool t, .ofBool v, .ofBool e, .ofBool (m.unverzueglichGemeldet || (m.verhindert && m.nachgeholt)),
-        .ofBool m.zeugnisVorgelegt, .ofBool (m.ausland && !(m.behoerdlicheBestaetigung || m.anstaltBestaetigt))⟩ baum = .zurueck ↔
+        .ofBool m.kassenBestaetigung, .ofBool m.aerztlichesZeugnis, .ofBool (m.ausland && !(m.behoerdlicheBestaetigung || m.anstaltBestaetigt))⟩ baum = .zurueck ↔
         (t && !v && !e && Antritt2.pflichtenErfuellt m) = true := by
     intro t v e m
-    obtain ⟨a, b, c, d, f, g, i⟩ := m
-    revert t v e a b c d f g i
+    obtain ⟨a, b, c, d, f, g, i, j⟩ := m
+    revert t v e a b c d f g i j
     decide
   unfold lageZu Anspruch.urlaubstageAngerechnet AngG.Arbeitsvertrag.pruefeKrankheitImUrlaub
   rw [h]
@@ -138,11 +144,16 @@ theorem krank_baum_wie_modell (u k kt : Nat) (v e : Bool) (m : Antritt2.Meldung)
 theorem krank_drei_tage_nicht (v : Lage) (h : v.laenger = .nein) : auswerten v baum = .zuKurz := by
   simp [baum, auswerten, fragLaenger, h]
 
+/-- **Befund:** Mit der Bestätigung der Krankenkasse kommt es auf die Frage nach dem Ausland nicht an. -/
+theorem krank_kasse_genuegt (z a : Wertung) : auswerten ⟨.ja, .nein, .nein, .ja, .ja, z, a⟩ baum = .zurueck := by
+  cases z <;> cases a <;> rfl
+
 /-- **Satz:** Jedes Ergebnis ist erreichbar. -/
 theorem krank_jedes_blatt :
-    [(⟨.ja, .nein, .nein, .ja, .ja, .nein⟩ : Lage), ⟨.nein, .nein, .nein, .nein, .nein, .nein⟩, ⟨.ja, .ja, .nein, .nein, .nein, .nein⟩,
-      ⟨.ja, .nein, .ja, .nein, .nein, .nein⟩, ⟨.ja, .nein, .nein, .nein, .nein, .nein⟩, ⟨.ja, .nein, .nein, .ja, .nein, .nein⟩,
-      ⟨.ja, .nein, .nein, .ja, .ja, .ja⟩, ⟨.offen, .nein, .nein, .nein, .nein, .nein⟩].map (auswerten · baum) =
+    [(⟨.ja, .nein, .nein, .ja, .nein, .ja, .nein⟩ : Lage), ⟨.nein, .nein, .nein, .nein, .nein, .nein, .nein⟩,
+      ⟨.ja, .ja, .nein, .nein, .nein, .nein, .nein⟩, ⟨.ja, .nein, .ja, .nein, .nein, .nein, .nein⟩,
+      ⟨.ja, .nein, .nein, .nein, .nein, .nein, .nein⟩, ⟨.ja, .nein, .nein, .ja, .nein, .nein, .nein⟩,
+      ⟨.ja, .nein, .nein, .ja, .nein, .ja, .ja⟩, ⟨.offen, .nein, .nein, .nein, .nein, .nein, .nein⟩].map (auswerten · baum) =
       [.zurueck, .zuKurz, .selbstHerbeigefuehrt, .nebenjob, .nichtGemeldet, .keinZeugnis, .keineBestaetigung, .nachfragen] := by
   decide
 
@@ -178,7 +189,7 @@ def Baum.kanten : Baum → List Kante
     [{ von := f.id, nach := j.kennung, beschriftung := "ja" }, { von := f.id, nach := n.kennung, beschriftung := "nein" }] ++ j.kanten ++ n.kanten
 
 def diagramm : Diagramm where
-  titel := "Krank im Urlaub: Bekomme ich die Tage zurück?\nUnsicher bei einer Frage? Klären Sie sie zuerst."
+  titel := "Krank oder verunglückt im Urlaub: Bekomme ich die Tage zurück?\nUnsicher bei einer Frage? Klären Sie sie zuerst."
   richtung := .obenUnten
   knoten := baum.fragen.map (fun f => knoten f.id f.text (if f.id == "laenger" then .anfang else .zwischen)) ++
     blaetter.map (fun b => knoten (blattId b) b.text .ende)

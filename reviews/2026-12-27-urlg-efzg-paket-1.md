@@ -5,14 +5,13 @@ Branch `urlg-1`, 27. Dezember 2026.
 ## Umfang
 
 Neue Module: `UrlG.Geltung1`, `UrlG.Antritt2`, `UrlG.Nachtschwerarbeit10a`, `UrlG.Pflegeurlaub16`, `UrlG.DiagrammKrankImUrlaub`,
-`EFZG.GeltungWiederholung1`, `Fragen.UrlaubImAlltag`. In alten Modulen nur `@key`-Stellen und die entfallenen
-`@nicht-modelliert`-Zeilen (`Pflegefreistellung`, `Meldung`). Keine Signatur geändert, kein veröffentlichtes Ergebnis geändert,
-daher keine Zeile in `CORRECTIONS.md`.
+`EFZG.GeltungWiederholung1`, `Fragen.UrlaubImAlltag`, `Grundlagen.Ablaufhemmung`. In alten Modulen `@key`-Stellen, die
+entfallenen `@nicht-modelliert`-Zeilen und, nach dem Review, zwei geänderte Ergebnisse (`UrlG.Anspruch.zaehltAlsUrlaub`,
+`AngG.Pflichten6.fristendeNach9a`; beide in `CORRECTIONS.md`).
 
-`tools/stellen.py --streng` über die Module der beiden Gesetze: 131/131 Absätze, 274/274 Sätze zugeordnet, 0 Fehler,
-0 Warnungen.
+`tools/stellen.py --streng` (ganzes Repo, nach dem Review): 0 Fehler.
 
-Dazu: Diagramm „Krank im Urlaub: Bekomme ich die Tage zurück?“ (`site/krank-im-urlaub-diagramm.md`,
+Dazu: Diagramm ‚Krank oder verunglückt im Urlaub: Bekomme ich die Tage zurück?‘ (`site/krank-im-urlaub-diagramm.md`,
 `site/dot/krank-im-urlaub.*`), fünf Fragen, drei Punkte in `site/befunde.md`, eine RIS-Abweichung
 (`site/ris-abweichungen/bgbl-1976-390-15-landarbeitsgesetz.md`).
 
@@ -43,7 +42,7 @@ Dazu: Diagramm „Krank im Urlaub: Bekomme ich die Tage zurück?“ (`site/krank
 
 Je Stelle mit Grund in den Dateiköpfen: Inkrafttreten und Vollziehung (§ 19 UrlG, § 20 EFZG, Art. 2, 8, 10, 11), die
 Zuschüsse 1974 bis 1976 (Art. 7 EFZG), das Sammelgesetz in Art. 79 UrlG, die Überschrift „Pfändungsschutz“ in § 10a Abs 9
-Satz 2, § 4 Abs 1 Satz 2 (Leitlinie), § 16 Abs 5 Satz 2 und 6, § 105 Abs 5 ArbVG.
+Satz 2, § 4 Abs 1 Satz 2 (Leitlinie), § 16 Abs 5 Satz 6.
 
 ## Offene Punkte
 
@@ -55,7 +54,7 @@ Satz 2, § 4 Abs 1 Satz 2 (Leitlinie), § 16 Abs 5 Satz 2 und 6, § 105 Abs 5 Ar
 * Vertragliches Rücktrittsrecht vom vereinbarten Urlaub: nicht im Gesetz, nicht modelliert.
 * Ansprüche auf Zusatzurlaub bei unberechtigtem Austritt nach Unionsrecht: nicht entschieden.
 * Altersgrenzen „unter 10“ und „unter 12“ (§ 16) stehen schon auf `site/altersgrenzen.md`.
-* Branch `angg-1` (§ 9a AngG, Gegenstück zu § 18a UrlG) ist nicht verwendet.
+* § 9a AngG und § 18a UrlG rechnen mit demselben Kern (`Grundlagen.Ablaufhemmung.ende`).
 
 ## Prüfungen
 
@@ -66,18 +65,4 @@ ausgeführt, weil es alle Diagramm-Module bräuchte; nur das neue Bild wurde erz
 
 ## Mutation
 
-`tools/mutiere.py`, `-j 1`, nach den ergänzten Sätzen:
-
-| Modul | gültig | getötet | überlebt |
-|---|---|---|---|
-| `UrlG.Geltung1` | 53 | 53 | 0 |
-| `UrlG.Antritt2` | 120 | 115 | 5 |
-| `UrlG.Nachtschwerarbeit10a` | 117 | 116 | 1 |
-| `UrlG.Pflegeurlaub16` | 68 | 66 | 2 |
-| `UrlG.DiagrammKrankImUrlaub` | 39 | 39 | 0 |
-| `EFZG.GeltungWiederholung1` | 101 | 101 | 0 |
-
-Die acht Überlebenden ändern kein Ergebnis: Schwellenwerte, die nur gegen 3 Monate und 6 bis 8 Wochen verglichen werden
-(`antrittOhneEinigung`, vier), der Monat 0 statt 1 bei der Tageszählung, 61 statt 60 Monate Höchstausmaß vor der Division durch
-12, und in `fristEnde` ein um einen Tag verschobener oder einschließender Vergleich, der am Grenztag denselben Tag liefert.
-Der erste Lauf hatte 231 Überlebende.
+Der Stand nach dem Review steht im Abschnitt ‚Erledigung‘ des Reviewberichts.

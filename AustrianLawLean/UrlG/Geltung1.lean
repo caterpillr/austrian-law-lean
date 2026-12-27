@@ -8,6 +8,9 @@ Bauarbeiter und Theaterarbeit sind nur vom Erholungsurlaub ausgenommen, die Pfle
 Dazu die Aufzeichnungen und die Strafe (§§ 8, 13), günstigere alte Regelungen (§ 14), die Grenzen für Verträge (§§ 17, 18) und
 die Verlängerung im Gastgewerbe (Art. 9).
 
+**Befund:** Bauarbeiter und Theaterarbeit haben keinen Erholungsurlaub nach diesem Gesetz, aber die Pflegefreistellung
+(`bau_nur_pflege`).
+
 Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0, UrlG (Gesetzesnummer `10008376`): § 1 (`NOR40123059`),
 § 8 (`NOR12097977`), § 13 (`NOR40022536`), § 14 (`NOR12097984`), § 15 (`NOR12097985`), § 17 (`NOR12097987`),
 § 18 (`NOR12097988`), § 19 (`NOR40255836`), Art. 8 (`NOR40123061`), Art. 9 (`NOR40014739`), Art. 10 (`NOR40022538`),
@@ -246,7 +249,7 @@ theorem strafe_nie_neben_strengerer (v : Bool) : strafeNachUrlGCent v true = 0 :
 theorem strafe_hoechstens_218 (v s : Bool) : strafeNachUrlGCent v s ≤ 21800 := by
   cases v <;> cases s <;> decide
 
-theorem verlaengerung_beispiele :
+theorem urlg_verlaengerung_beispiele :
     verlaengerungHalbeTage true true 9 = 9 ∧ verlaengerungHalbeTage true true 14 = 14 ∧
     verlaengerungHalbeTage true true 30 = 14 ∧ verlaengerungHalbeTage true false 30 = 0 := by decide
 

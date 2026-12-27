@@ -185,3 +185,78 @@ Vorschlag: Die Lesart ausweisen (sonst `offen`), `p.1 ≤ urlaubsjahr` verlangen
 - Zweite Modelle (AngG, MSchG, VKG, GRC, Landesrecht) nur stichprobenweise per Textsuche.
 - Rechtsprechung: rund ein Dutzend Suchen (Rechtssätze) und ein Volltext (9 ObA 90/02d); OLG, VfGH und VwGH nicht durchsucht. Die Zitate »…« der Module nur über `hinweise.py`, nicht jeder Rechtssatz von Hand ganz gelesen.
 - Materialien und Richtlinien zu § 18a und § 16 neu; Rundung bei halben Werktagen.
+
+## Erledigung
+
+Alle 25 Befunde am Normtext geprüft; alle tragen und sind umgesetzt.
+
+* **K1-1** `abweichendeRegelungWirksam` trennt Entgeltbegriff (nur Kollektivvertrag nach § 18 Abs 4 ArbVG) und Berechnungsart
+  (jeder Kollektivvertrag), in UrlG und EFZG; RS0077541 aufgenommen (`abweichung_nach_gegenstand`).
+* **K1-2** `jahreMitNachtschwerarbeit` nimmt je fremder Zeit die Monate und ob das nicht volle Jahr die Voraussetzungen erfüllt;
+  hängt die Zahl an einer offenen Voraussetzung, `none`. Beispiel: vier eigene Jahre und elf fremde Monate ergeben Stufe 4 statt 2
+  (`nichtvolle_jahre_zaehlen`).
+* **K1-3** `gilt` antwortet mit ganz, nicht oder nur einzelnen Bestimmungen; die Liste je Gesetz (§ 11a HGHAG, § 14a HbG, § 17a
+  Abs 7 BAG, geltende Fassungen gelesen) liefert `verwiesen` (`verweise_je_gesetz`).
+* **K1-4** Antwort und Beispiel berichtigt: Schule und früherer Job ergeben 36 Werktage.
+* **K1-5** § 16 Abs 1 Z 1, Abs 5 und § 18a rechnen mit dem Tag; vor dem 1. November 2023 offen oder `none` (§ 19 Abs 14). Abs 2
+  bis 4 sagten davor dasselbe.
+* **K2-1** Frage nennt Elternteilzeit und das laufende Urlaubsjahr; neue Spannung zum Unionsrecht (EuGH C-486/08, OGH
+  9 ObA 20/14b) in `Antritt2`.
+* **K2-2** Eingabe `vereinbarungSiehtVor` (bei `neueintrittZwoelftel` auch die Begründung im laufenden Urlaubsjahr), sonst `none`.
+* **K2-3** `weitererTag`: Grundanspruch nur in einem früheren Jahr ergibt `none`; Nächte aus künftigen Jahren zählen nicht.
+* **K2-4** § 18a und § 9a AngG rechnen mit einem Kern, `Grundlagen.Ablaufhemmung.ende` (freier Tag: beide Enden); die
+  Dreimonatsfrist und die Klagefristen des § 4 Abs 4 rechnen rückwärts mit dem Kalender (`klagefrist_sechs_bis_acht_wochen`).
+  Geändertes Ergebnis bei § 9a in `CORRECTIONS.md`.
+* **K2-5** `beschraenkungWirksam` erlaubt auch die Betriebsvereinbarung, wo das Gesetz die Beschränkung zulässt.
+* **K2-6** Zweck und Bewilligung des Aufenthalts, mehrere Arbeitgeber und die Erkrankung des Kindes sind Eingaben; der Rest der
+  zweiten Woche wird gerechnet (`restZweiteWocheStunden`).
+* **K2-7** `verloreneTage` zieht die Überschneidung ab.
+* **K2-8** Vorlage am Antrittstag: offen.
+* **K2-9** Der Übergang am 1. Juni 1990 ist erfasst.
+* **K2-10** Ärztliches Zeugnis und Kassenbestätigung sind getrennte Eingaben; der Baum fragt getrennt
+  (`kassenbestaetigung_genuegt_im_ausland`, `krank_kasse_genuegt`); Bild neu erzeugt.
+* **K2-11** `zaehltAlsUrlaub` nimmt den Verhinderungsgrund und antwortet mit `Wertung`; ohne bekannte Verhinderung offen.
+  Zeile in `CORRECTIONS.md`.
+* **K3-1** `anspruchAbZweitemJahr` neu; `@key` von der Summe vor der Höchstgrenze und von der Fassung ohne Hinweispflicht an die
+  rechnenden Funktionen verschoben.
+* **K3-2** Neue datierte Funktionen `fortzahlungAm` und `volleWochenKrankheitIm`. Die veröffentlichten Funktionen in
+  `EFZG.Krankenstand` bleiben unverändert (undatiert, geltendes Recht), daher dafür keine Korrekturzeile.
+* **K3-3** `anfechtungErfolg` rechnet § 105 Abs 5 ArbVG über `ArbVG.Kuendigungsanfechtung.motivErfolgreich`.
+* **K3-4** Ungültiges Datum, unmögliche Reihenfolge und mehr als 366 Tage ergeben `none`; `giltFuerZusatzurlaub` sagt nur noch
+  bei den Ausschlüssen etwas.
+* **K4-1** Randnummern 13 und 21, nur Z 1.
+* **K4-2** Unfall in Diagramm und Seite genannt.
+* **K4-3** Seite sagt, dass der OGH die Dauer offenließ.
+* **K4-4** Befund ergänzt (Vereinbarung, Anrechnung des Verbrauchten).
+* **K4-5** Satznamen eindeutig; Parameter heißt `schaedlichBeendet`.
+
+Dazu RS0077523 und RS0077535 aufgenommen.
+
+Offen:
+
+* Ob das Unionsrecht bei Eigenkündigung nach Teilzeit mehr verlangt (Spannung in `Antritt2`).
+* Ob ein nur früher erworbener Zusatzurlaub für den weiteren Tag genügt, und wie angefangene Jahre aus mehreren
+  Arbeitsverhältnissen ohne erfüllte Voraussetzungen zusammenzurechnen sind (§ 10a).
+* Die offenen Punkte des Paketberichts, soweit oben nicht erledigt.
+* Die Rückwärtsfristen (`Fristfunktion.rueckwaerts`) behandeln den Karfreitag nicht als freien Tag, anders als die
+  Vorwärtsregel, die dort offen lässt. Nicht geändert (gemeinsame Grundlage).
+
+### Mutation
+
+`tools/mutiere.py`, `-j 1`, nur neue und geänderte Funktionen, gültige Mutanten nach den ergänzten Sätzen:
+
+| Modul | gültig | überlebt |
+|---|---|---|
+| `Grundlagen.Ablaufhemmung` | 12 | 3 |
+| `AngG.Pflichten6` | 10 | 0 |
+| `UrlG.Anspruch` | 12 | 0 |
+| `UrlG.Antritt2` | 115 | 4 |
+| `UrlG.Nachtschwerarbeit10a` | 85 | 0 |
+| `UrlG.Pflegeurlaub16` | 81 | 1 |
+| `UrlG.DiagrammKrankImUrlaub` | 10 | 0 |
+| `EFZG.GeltungWiederholung1` | 168 | 0 |
+
+Die Überlebenden: In `Ablaufhemmung` 15 statt 14 Tage in der Bedingung und `≤` statt `<` (am Grenztag derselbe Tag) sowie die
+Karfreitags-Wertung (das Ergebnis nimmt ohnehin das späte Ende). In `Antritt2` Monat 0 statt 1 bei der Tageszählung, die
+Karfreitags-Wertung der zwei Rückwärtsfristen und 4 statt 3 Monate als Eingabe in `selbstantrittMoeglich` (beides erfüllt die
+Schwelle). In `Pflegeurlaub16` die Beschäftigungsmonate, die `motivErfolgreich` nicht liest.

@@ -2819,6 +2819,7 @@ import AustrianLawLean.GrEStG.Verwertungsbefugnis
 import AustrianLawLean.GrStG.Befreiung
 import AustrianLawLean.GrStG.Steuer
 import AustrianLawLean.Grundlagen.Abgabenarten
+import AustrianLawLean.Grundlagen.Ablaufhemmung
 import AustrianLawLean.Grundlagen.Abwaegung
 import AustrianLawLean.Grundlagen.AbwaegungAusgleich
 import AustrianLawLean.Grundlagen.Aufschubgrenze

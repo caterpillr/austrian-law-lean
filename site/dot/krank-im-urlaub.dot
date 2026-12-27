@@ -1,13 +1,14 @@
-digraph "Krank im Urlaub: Bekomme ich die Tage zurück?\nUnsicher bei einer Frage? Klären Sie sie zuerst." {
+digraph "Krank oder verunglückt im Urlaub: Bekomme ich die Tage zurück?\nUnsicher bei einer Frage? Klären Sie sie zuerst." {
   rankdir=TB;
   node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
   edge [fontname="Helvetica", fontsize=10];
-  label="Krank im Urlaub: Bekomme ich die Tage zurück?\nUnsicher bei einer Frage? Klären Sie sie zuerst."; labelloc=t; fontname="Helvetica";
-  "laenger" [label="Waren Sie länger als\n3 Kalendertage krank?", URL="docs/AustrianLawLean/UrlG/Antritt2.html#AustrianLawLean.UrlG.Antritt2.pflichtenErfuellt", tooltip="Waren Sie länger als 3 Kalendertage krank?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12097974/NOR12097974.html", fillcolor="#dbe9f7"];
-  "selbst" [label="Haben Sie die Krankheit\nvorsätzlich oder grob fahrlässig\nherbeigeführt?", URL="docs/AustrianLawLean/UrlG/Antritt2.html#AustrianLawLean.UrlG.Antritt2.pflichtenErfuellt", tooltip="Haben Sie die Krankheit vorsätzlich oder grob fahrlässig herbeigeführt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12097974/NOR12097974.html", fillcolor="#f2f2f2"];
+  label="Krank oder verunglückt im Urlaub: Bekomme ich die Tage zurück?\nUnsicher bei einer Frage? Klären Sie sie zuerst."; labelloc=t; fontname="Helvetica";
+  "laenger" [label="Waren Sie länger als 3 Kalendertage\nkrank oder nach einem Unfall\narbeitsunfähig?", URL="docs/AustrianLawLean/UrlG/Antritt2.html#AustrianLawLean.UrlG.Antritt2.pflichtenErfuellt", tooltip="Waren Sie länger als 3 Kalendertage krank oder nach einem Unfall arbeitsunfähig?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12097974/NOR12097974.html", fillcolor="#dbe9f7"];
+  "selbst" [label="Haben Sie die Krankheit oder den\nUnfall vorsätzlich oder grob\nfahrlässig herbeigeführt?", URL="docs/AustrianLawLean/UrlG/Antritt2.html#AustrianLawLean.UrlG.Antritt2.pflichtenErfuellt", tooltip="Haben Sie die Krankheit oder den Unfall vorsätzlich oder grob fahrlässig herbeigeführt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12097974/NOR12097974.html", fillcolor="#f2f2f2"];
   "job" [label="Kommt sie von einem Job im Urlaub,\nder der Erholung widerspricht?", URL="docs/AustrianLawLean/UrlG/Antritt2.html#AustrianLawLean.UrlG.Antritt2.pflichtenErfuellt", tooltip="Kommt sie von einem Job im Urlaub, der der Erholung widerspricht?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12097974/NOR12097974.html", fillcolor="#f2f2f2"];
   "gemeldet" [label="Haben Sie nach 3 Krankheitstagen\nsofort Bescheid gegeben (oder, wenn\ndas unverschuldet nicht ging, sofort\ndanach)?", URL="docs/AustrianLawLean/UrlG/Antritt2.html#AustrianLawLean.UrlG.Antritt2.pflichtenErfuellt", tooltip="Haben Sie nach 3 Krankheitstagen sofort Bescheid gegeben (oder, wenn das unverschuldet nicht ging, sofort danach)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12097974/NOR12097974.html", fillcolor="#f2f2f2"];
-  "zeugnis" [label="Geben Sie beim Dienstantritt ohne\nZögern ein ärztliches Zeugnis oder eine\nBestätigung der Krankenkasse ab?", URL="docs/AustrianLawLean/UrlG/Antritt2.html#AustrianLawLean.UrlG.Antritt2.pflichtenErfuellt", tooltip="Geben Sie beim Dienstantritt ohne Zögern ein ärztliches Zeugnis oder eine Bestätigung der Krankenkasse ab?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12097974/NOR12097974.html", fillcolor="#f2f2f2"];
+  "kasse" [label="Geben Sie beim Dienstantritt ohne\nZögern eine Bestätigung der\nKrankenkasse ab?", URL="docs/AustrianLawLean/UrlG/Antritt2.html#AustrianLawLean.UrlG.Antritt2.pflichtenErfuellt", tooltip="Geben Sie beim Dienstantritt ohne Zögern eine Bestätigung der Krankenkasse ab?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12097974/NOR12097974.html", fillcolor="#f2f2f2"];
+  "zeugnis" [label="Geben Sie stattdessen ohne Zögern\nein ärztliches Zeugnis ab?", URL="docs/AustrianLawLean/UrlG/Antritt2.html#AustrianLawLean.UrlG.Antritt2.pflichtenErfuellt", tooltip="Geben Sie stattdessen ohne Zögern ein ärztliches Zeugnis ab?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12097974/NOR12097974.html", fillcolor="#f2f2f2"];
   "ausland" [label="Waren Sie im Ausland krank und haben\nweder eine behördliche Bestätigung\nfür das Zeugnis noch eine\nBestätigung eines Spitals?", URL="docs/AustrianLawLean/UrlG/Antritt2.html#AustrianLawLean.UrlG.Antritt2.pflichtenErfuellt", tooltip="Waren Sie im Ausland krank und haben weder eine behördliche Bestätigung für das Zeugnis noch eine Bestätigung eines Spitals?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12097974/NOR12097974.html", fillcolor="#f2f2f2"];
   "b-zurueck" [label="Ja. Die Werktage, an denen Sie\narbeitsunfähig waren, zählen nicht\nals Urlaub.", URL="docs/AustrianLawLean/UrlG/Antritt2.html#AustrianLawLean.UrlG.Antritt2.pflichtenErfuellt", tooltip="Ja. Die Werktage, an denen Sie arbeitsunfähig waren, zählen nicht als Urlaub.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12097974/NOR12097974.html", fillcolor="#d0d0d0", peripheries=2];
   "b-zukurz" [label="Nein. Bis zu 3 Tage Krankheit\nzählen als Urlaub.", URL="docs/AustrianLawLean/UrlG/Antritt2.html#AustrianLawLean.UrlG.Antritt2.pflichtenErfuellt", tooltip="Nein. Bis zu 3 Tage Krankheit zählen als Urlaub.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12097974/NOR12097974.html", fillcolor="#d0d0d0", peripheries=2];
@@ -22,8 +23,10 @@ digraph "Krank im Urlaub: Bekomme ich die Tage zurück?\nUnsicher bei einer Frag
   "selbst" -> "job" [label="nein"];
   "job" -> "b-job" [label="ja"];
   "job" -> "gemeldet" [label="nein"];
-  "gemeldet" -> "zeugnis" [label="ja"];
+  "gemeldet" -> "kasse" [label="ja"];
   "gemeldet" -> "b-meldung" [label="nein"];
+  "kasse" -> "b-zurueck" [label="ja"];
+  "kasse" -> "zeugnis" [label="nein"];
   "zeugnis" -> "ausland" [label="ja"];
   "zeugnis" -> "b-zeugnis" [label="nein"];
   "ausland" -> "b-ausland" [label="ja"];

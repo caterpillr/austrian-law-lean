@@ -52,7 +52,7 @@ Abläufe und Zusammenhänge als Bild. Die Diagramme zeigen, was das Modell rechn
     <b>Polizeikontrolle</b>
     <span>Muss ich mich ausweisen? Entscheidungsbaum zum § 35 des Sicherheitspolizeigesetzes.</span>
   </a>
-  <a class="entry-card" href="diagramme/krank-im-urlaub.html"><b>Krank im Urlaub</b><span>Bekomme ich die Urlaubstage zurück? § 5 Urlaubsgesetz, Schritt für Schritt.</span></a>
+  <a class="entry-card" href="diagramme/krank-im-urlaub.html"><b>Krank oder verunglückt im Urlaub</b><span>Bekomme ich die Urlaubstage zurück? § 5 Urlaubsgesetz, Schritt für Schritt.</span></a>
   <a class="entry-card" href="diagramme/kurzzeitvermietung.html">
     <b>Kurzzeitvermietung der Eigentumswohnung</b>
     <span>Darf ich meine Wohnung in Wien über Airbnb vermieten? Entscheidungsbaum mit den Fragen zum Haus und zur Bauordnung.</span>

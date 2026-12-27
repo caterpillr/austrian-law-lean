@@ -197,7 +197,7 @@ structure Rest where
 
 /-- § 10 Abs 3: Ersatzleistung für Urlaub aus vorangegangenen Urlaubsjahren, in Werktagen: die am Tag der `beendigung` noch nicht
     verjährten Reste. `hemmungBehauptet` wie in `UrlG.Verjaehrung.verjaehrt`, für alle Reste gleich. `none`: Ob ein Rest verjährt ist, ist offen. Gilt bei jeder Beendigungsart.
-@key 10008376/p10/abs3 -/
+    Ohne die Hinweispflicht des Arbeitgebers (RS0134421, EuGH C-120/21); mit ihr rechnet `vorjahreWerktageUnion`. -/
 def vorjahreWerktage (k : Grundlagen.Fristende.Fristkalender) (reste : List Rest) (beendigung : Grundlagen.Datum) (hemmungBehauptet : Bool) :
     Option Nat :=
   summeBeitraege (reste.map (fun r => beitragRest (UrlG.Verjaehrung.verjaehrt k r.ende beendigung r.karenz hemmungBehauptet) r.werktage 0))
@@ -207,7 +207,8 @@ def vorjahreWerktage (k : Grundlagen.Fristende.Fristkalender) (reste : List Rest
     zum Verbrauch aufgefordert und auf die drohende Verjährung hingewiesen hat (`hinweisErfolgt = false`).
     Je Eintrag: der Rest und wie viele seiner Werktage unionsrechtlich gesichert sind (höchstens
     vier Wochen je Jahr; Parameter des Aufrufers). Nicht verjährte Reste zählen voll; verjährte Reste nur mit dem
-    gesicherten Teil und nur ohne Hinweis. Ein einziger Hinweis-Schalter gilt für alle Reste. -/
+    gesicherten Teil und nur ohne Hinweis. Ein einziger Hinweis-Schalter gilt für alle Reste.
+@key 10008376/p10/abs3 -/
 def vorjahreWerktageUnion (k : Grundlagen.Fristende.Fristkalender) (reste : List (Rest × Nat)) (beendigung : Grundlagen.Datum)
     (hemmungBehauptet hinweisErfolgt : Bool) : Option Nat :=
   summeBeitraege (reste.map (fun (r, gesichert) =>
