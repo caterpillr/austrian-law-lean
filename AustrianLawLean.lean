@@ -2063,6 +2063,7 @@ import AustrianLawLean.Fragen.FirmenbuchGericht
 import AustrianLawLean.Fragen.Firmenkrise
 import AustrianLawLean.Fragen.Fischerei
 import AustrianLawLean.Fragen.FischereiLaender
+import AustrianLawLean.Fragen.FischereiPachtKtnSbg
 import AustrianLawLean.Fragen.FischereiReviere
 import AustrianLawLean.Fragen.FischereiSteiermark
 import AustrianLawLean.Fragen.FischereiVertiefung
@@ -3499,8 +3500,11 @@ import AustrianLawLean.KtnCPG.Betrieb
 import AustrianLawLean.KtnCPG.Bewilligung
 import AustrianLawLean.KtnCPG.Strafen
 import AustrianLawLean.KtnCPG.Verfahren
+import AustrianLawLean.KtnFischG.Bewirtschaftung
 import AustrianLawLean.KtnFischG.Eignung
 import AustrianLawLean.KtnFischG.Fischkarte
+import AustrianLawLean.KtnFischG.Pacht
+import AustrianLawLean.KtnFischG.Reviere
 import AustrianLawLean.KtnFLG.Abfindung
 import AustrianLawLean.KtnFLG.Verfahren
 import AustrianLawLean.KtnFLG.Wirkungen
@@ -4207,8 +4211,11 @@ import AustrianLawLean.SbgCampG.Begriff
 import AustrianLawLean.SbgCampG.Stellplatz
 import AustrianLawLean.SbgCampG.Strafen
 import AustrianLawLean.SbgCampG.Verfahren
+import AustrianLawLean.SbgFischG.Bewirtschaftung
 import AustrianLawLean.SbgFischG.Eignung
 import AustrianLawLean.SbgFischG.Fischkarte
+import AustrianLawLean.SbgFischG.Pacht
+import AustrianLawLean.SbgFischG.Verbote
 import AustrianLawLean.SbgFwG.Kosten
 import AustrianLawLean.SbgFwG.Mitglieder
 import AustrianLawLean.SbgGO.Gemeinderat

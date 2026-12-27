@@ -1090,3 +1090,4 @@ im Modell, keine Rechtsauskunft.
 - **Tirol: Anstaltsordnung.** Ein grober Verstoß gegen die Anstaltsordnung eines Spitals wird seit 10. Mai 2025 nicht mehr bestraft. Das gilt auch für frühere Fälle, über die noch nicht entschieden ist.
 - **Tirol: Honorare im Spital.** Behält das Spital genau 20 Prozent der Arzthonorare als Hausanteil, bleiben den mitwirkenden Ärzten und Akademikern zusammen mindestens 36 Prozent der Honorare.
 - **Nacht ist nicht gleich Nacht.** Das Nachtjagdverbot beginnt in der Steiermark eine Stunde, in Tirol erst neunzig Minuten nach Sonnenuntergang (mit Ausnahmen).
+- **Zweierlei Fischereipacht.** In Kärnten genügen fünf Jahre Pachtdauer und die Behörde muss bei Verstößen auflösen; in Salzburg sind es neun Kalenderjahre, und der Landesfischereiverband kann auflösen. Ob ein Salzburger Pächter mit Bewirtschafter die Jahresfischerkarte braucht, lässt das Gesetz offen.
