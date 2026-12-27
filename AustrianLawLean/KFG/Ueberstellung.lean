@@ -64,7 +64,7 @@ structure Fahrzeug where
   wechselkennzeichen : Bool
   /-- Kennzeichentafeln verloren oder gestohlen. -/
   tafelnVerloren : Bool
-  /-- Das letzte „Pickerl“-Gutachten ist nicht mehr gültig; bei einem Fahrzeug aus dem Ausland: Eine technische Überprüfung ist schon fällig geworden. -/
+  /-- Das letzte Pickerl-Gutachten ist nicht mehr gültig; bei einem Fahrzeug aus dem Ausland: Eine technische Überprüfung ist schon fällig geworden. -/
   pruefungAbgelaufen : Bool
   deriving DecidableEq, Repr
 

@@ -69,7 +69,7 @@ def kostenersatzCent (v : Vorgang) (tag : Datum) : Option Nat :=
 /-- Was man dazu bekommt. -/
 inductive Beigabe where
   | kennzeichentafeln
-  /-- Begutachtungsplakette, das „Pickerl“. -/
+  /-- Begutachtungsplakette, also das Pickerl. -/
   | plakette
   /-- Zulassungsschein als Scheckkarte. -/
   | scheckkarte
