@@ -559,7 +559,13 @@ import AustrianLawLean.ArbVG.Wirksamkeit272
 import AustrianLawLean.ArbVG.Wirtschaftseinspruch111
 import AustrianLawLean.ArbVG.ZentralbetriebsratGeschaeft83
 import AustrianLawLean.ArbVG.Zentralorgane76
+import AustrianLawLean.ARG.ArbeitsruheGeltung1
+import AustrianLawLean.ARG.BetriebsvereinbarungAusnahme12b
+import AustrianLawLean.ARG.DiagrammSonntagsarbeit
 import AustrianLawLean.ARG.Feiertage
+import AustrianLawLean.ARG.MaerkteMessen16
+import AustrianLawLean.ARG.SchichtUndErsatzruhe5
+import AustrianLawLean.ARG.SonntagsarbeitGruende10
 import AustrianLawLean.ARG.Wochenruhe
 import AustrianLawLean.ASchG.Bildschirmarbeit
 import AustrianLawLean.ASchG.Gefahrenermittlung
@@ -2326,6 +2332,7 @@ import AustrianLawLean.Fragen.Schulversuche
 import AustrianLawLean.Fragen.Schutzgebiete
 import AustrianLawLean.Fragen.SeBetriebsrat
 import AustrianLawLean.Fragen.Sonderabgaben
+import AustrianLawLean.Fragen.SonntagsarbeitImAlltag
 import AustrianLawLean.Fragen.Sozialbeitraege
 import AustrianLawLean.Fragen.Sozialhilfe
 import AustrianLawLean.Fragen.SozialhilfeAnsprueche
