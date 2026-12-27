@@ -74,7 +74,7 @@ Beispiel: Festnahme am 1. November 2025, Kenntnis am 1. Dezember 2033: Am 3. Nov
 
 * Die Dauer des Kostenersatzes („für die Dauer von drei Monaten ab Geltendmachung, längstens jedoch bis zum Schluss der mündlichen Streitverhandlung“), die Höhe nach § 45 ZPO, die Verfahrenshilfe (§ 9 Abs 1 Satz 2), die Verordnung nach § 9 Abs 3.
 * Die Verweise des § 7 Satz 2 auf §§ 3, 4, 5 und 6 Abs 2 AHG (Schranken und Verjährung des Rückersatzes: `befugt` heißt nur Befugnis dem Grunde nach) und des § 12 Abs 1 auf §§ 9, 10, 13, 14 AHG (die Rückersatzverjährung steht im `AHG.Haftung`-Modell nach § 6 Abs 2 AHG), die Zuständigkeit (§ 9 AHG), die Pflicht zur Verständigung der Finanzprokuratur (§ 11 Abs 1 Satz 2, Abs 3), der Aufschub von Erklärung und Zahlung (§ 11 Abs 1 Satz 1) und die Unterbrechung eines anhängigen Rechtsstreits (Satz 4).
-* Daten vor dem 1. Jänner 2000 und unmögliche Eingaben: `klagefrist` gibt `none` (die Tageszählung beginnt erst 2000).
+* Daten vor dem 1. Jänner 2000 und unmögliche Eingaben: `klagefrist` gibt `none` (gerechnet wird erst ab 2000).
 * Was „Verjährung“ im Streit bedeutet (Einwendung), das Verhältnis zu den allgemeinen Hemmungsgründen des ABGB, Zinsen.
 * § 12 Abs 2 (kein Anspruch gegen das Organ im ordentlichen Rechtsweg) und sein Verhältnis zum Amtshaftungsgesetz (§ 1 Abs 2 StEG); § 2 Abs 2 (das schädigende Organ haftet nicht).
 * Ob nach der Rechtskraft des wiederaufgenommenen Verfahrens überhaupt zurückzufordern ist (Ausgang des Verfahrens, § 11 Abs 2): `rueckforderungVoraussetzungenErfuellt` prüft nur den Verbrauch in gutem Glauben und die Verfahrenslage.

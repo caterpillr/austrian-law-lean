@@ -80,7 +80,7 @@ structure Oeffnung where
 /-- Dauer einer Öffnung in Minuten. -/
 def dauer (o : Oeffnung) : Nat := o.bis - o.von
 
-/-- Der Montag der Kalenderwoche eines Datums, als Tageszahl; `none` vor dem Jahr 2000, für das die Tageszählung nicht
+/-- Der Montag der Kalenderwoche eines Datums, als Tageszahl; `none` vor dem Jahr 2000, für das das Modul nicht
     gilt. -/
 def wochenbeginn (d : Datum) : Option Nat := if d.jahr < 2000 then none else some (d.toTag - d.wochentag)
 

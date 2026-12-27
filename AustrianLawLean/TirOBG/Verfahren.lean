@@ -428,7 +428,7 @@ example : let v (z : Datum) : Ansuchen := ⟨⟨2027, 2, 3⟩, false, none, some
     fristbeginn (v ⟨2027, 3, 20⟩) = .nochNicht ∧ fristbeginn (v ⟨2027, 3, 22⟩) = .offen ∧
     fristbeginn (v ⟨2027, 3, 23⟩) = .ab ⟨2027, 3, 20⟩ ⟨2027, 3, 22⟩ := by decide +kernel
 
-/-- Daten vor 2000 rechnet die Tageszählung nicht: offen. Eine Entscheidung am Tag des rechnerischen Endes (19. April) ist offen,
+/-- Daten vor 2000 rechnet das Modul nicht: offen. Eine Entscheidung am Tag des rechnerischen Endes (19. April) ist offen,
 ein nicht erfüllter Auftrag hält die Frist auch bei einer Entscheidung an (keine Fiktion). -/
 example :
     (⟨⟨2000, 1, 1⟩, false, some ⟨2000, 1, 1⟩, some ⟨⟨2000, 1, 1⟩, some ⟨2000, 1, 1⟩⟩⟩ : Ansuchen).vor2000 = false ∧

@@ -172,7 +172,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 355 (286 
 
 ## Befunde
 
-* **§ 355 gegen § 354 (`gesamt355_mindestens_gesamt354`):** Für jeden Beginn ab dem Jahr 2000 ist die Gesamtdauer der Haft nach § 355 nicht kürzer als die nach § 354.
+* **§ 355 gegen § 354 (`gesamt355_mindestens_gesamt354`):** Für jeden Beginn ab dem Jahr 1600 ist die Gesamtdauer der Haft nach § 355 nicht kürzer als die nach § 354.
 * **§ 358 Abs 1 Satz 2 gegen § 63b (`mutwillensstrafe358_wie_63b`):** Ab 100 Euro rechnen beide Mutwillensstrafen für alle Lesarten gleich; darunter lässt § 358 eine Strafe zu, § 63b nicht (`mutwillensstrafe358_grenzen`).
 * **§ 359 Abs 1 mit § 32a KSchG (`hoechstbetrag359_mindestens`):** Für alle Umsätze liegt der Höchstbetrag nie unter 100 000 Euro.
 * **§ 358 Abs 2 mit § 397 (`folge358_hemmt_nie`):** Der Widerspruch hemmt die Vollziehung nie, auch wenn er zusteht und rechtzeitig ist.
@@ -618,8 +618,8 @@ theorem strafe355_bewilligung_nie_haft (h : Nat) (d : Dauer354) (b : KalenderTag
   · cases gesamt355 b f <;> simp
   · simp
 
-/-- **§ 355 Abs 1 gegen § 354 (Höchstdauer, für jeden Beginn ab 2000):** Die Gesamtdauer nach § 355 (ein Jahr) ist nie kürzer als die nach § 354 (sechs Monate). -/
-theorem gesamt355_mindestens_gesamt354 (b : KalenderTag) (h : 2000 ≤ b.val.jahr) (x y : Nat)
+/-- **§ 355 Abs 1 gegen § 354 (Höchstdauer, für jeden Beginn ab 1600):** Die Gesamtdauer nach § 355 (ein Jahr) ist nie kürzer als die nach § 354 (sechs Monate). -/
+theorem gesamt355_mindestens_gesamt354 (b : KalenderTag) (h : 1600 ≤ b.val.jahr) (x y : Nat)
     (h1 : Handlung353.gesamt354 b 0 = some x) (h2 : gesamt355 b 0 = some y) : x ≤ y := by
   have hm := Datum.plusMonate_mono_monate b.val 6 12 b.property h (by omega)
   simp only [Handlung353.gesamt354, Vermoegensverzeichnis47.hoechstTage48, gesamt355, Datum.plusJahre] at h1 h2

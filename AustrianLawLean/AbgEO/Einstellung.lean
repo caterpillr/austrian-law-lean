@@ -120,7 +120,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.AbgEO.Einstellung
 
-/-- Ein Kalendertag als Zählung (wie `AVG.Fristen.Tag`: Tag 0 ist der 1. Jänner 2000). -/
+/-- Ein Kalendertag als Zählung (wie `AVG.Fristen.Tag`: Tag 0 ist der 1. Jänner 1600). -/
 abbrev Tag := Nat
 
 /-! ## Einwendungen: Weg und Wirkung (§§ 12, 13) -/

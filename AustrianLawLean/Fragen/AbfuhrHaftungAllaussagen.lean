@@ -15,10 +15,10 @@ open AustrianLawLean.EStG.AbfuhrHaftungAllaussagen
 
 /-- **Frage:** Ich zahle meinen Mitarbeitern den Lohn für den Vormonat regelmäßig am 15. des Folgemonats aus. Wird die Lohnsteuer dann je nach Auszahlungstag
 einmal früher fällig als die Auszahlung?
-**Antwort:** Nein. Im Modell (§ 79 Abs 1 Satz 2 EStG, Auszahlungsdaten ab 2000, hier ohne Verschiebung gerechnet; nach § 210 Abs 3 BAO kann der Tag bei freien Tagen nur später liegen) wird die Abfuhr für keine Auszahlung vor dem Tag der Auszahlung fällig,
+**Antwort:** Nein. Im Modell (§ 79 Abs 1 Satz 2 EStG, Auszahlungsdaten ab 1600, hier ohne Verschiebung gerechnet; nach § 210 Abs 3 BAO kann der Tag bei freien Tagen nur später liegen) wird die Abfuhr für keine Auszahlung vor dem Tag der Auszahlung fällig,
 auch nicht beim Vormonatsbezug: Wer am 15. Juni 2026 den Lohn für Mai zahlt, führt die Lohnsteuer für Mai spätestens am 15. Juni 2026 ab, also am selben Tag. -/
 theorem frage_abfuhr_nie_vor_auszahlung :
-    (∀ (z : Datum) (f : Bool), 2000 ≤ z.jahr → 1 ≤ z.monat → z.monat ≤ 12 →
+    (∀ (z : Datum) (f : Bool), 1600 ≤ z.jahr → 1 ≤ z.monat → z.monat ≤ 12 →
       Datum.le z (abfuhrFaelligkeit (einbehaltungsmonat z f).1 (einbehaltungsmonat z f).2) = true) ∧
     einbehaltungsmonat ⟨2026, 6, 15⟩ true = (2026, 5) ∧ abfuhrFaelligkeit 2026 5 = ⟨2026, 6, 15⟩ :=
   ⟨fun z f hj h1 h2 => einbehaltungsmonat_faelligkeit_nicht_vor_zahlung z f hj h1 h2, by decide, by decide⟩

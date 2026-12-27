@@ -70,7 +70,7 @@ Abgefragt am 23. und 24. Dezember 2026 (RIS). Rechtssätze: Justiz §§ 123 bis 
 * **Einzelhaft hat zwei Grenzen (`stvgEinzelhaftGrenzen`):** Gegen den Willen braucht es über vier Wochen eine Anordnung des Vollzugsgerichts; über sechs Monate nur mit Verlangen und Zustimmung des Anstaltsarztes.
 * **Erstvollzug (`stvgErstvollzugTrennung`):** Bei einer Strafzeit über drei Jahre kann mit Zustimmung von der Trennung abgesehen werden; andere Gründe regeln Abs 2 und 4.
 
-**Annahmen:** Tatfragen sind Eingaben. Die Zuständigkeit des Vollzugsgerichts für die Einzelhaft rechnet `StVG.Vollzugsgericht.gerichtBeiEinzelhaft` (mehr als 28 Tage). Die Tageszählung beginnt am 1. Jänner 2000; für frühere Daten gibt es keine Antwort. ‚Ausgeschlossen‘ gibt das Modul nur aus, wo der Text verbietet oder begrenzt; ordnet ein Satz etwas nur an oder räumt er es ein, ist der andere Fall ‚nicht geregelt‘.
+**Annahmen:** Tatfragen sind Eingaben. Die Zuständigkeit des Vollzugsgerichts für die Einzelhaft rechnet `StVG.Vollzugsgericht.gerichtBeiEinzelhaft` (mehr als 28 Tage). Gerechnet wird ab dem 1. Jänner 2000; für frühere Daten gibt es keine Antwort. ‚Ausgeschlossen‘ gibt das Modul nur aus, wo der Text verbietet oder begrenzt; ordnet ein Satz etwas nur an oder räumt er es ein, ist der andere Fall ‚nicht geregelt‘.
 
 ## Nicht modelliert
 

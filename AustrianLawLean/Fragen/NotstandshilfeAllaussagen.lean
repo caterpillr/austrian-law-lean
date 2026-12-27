@@ -15,10 +15,10 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- **Frage:** Die Notstandshilfe soll mir ab 1. 3. 2026 bis einschließlich 28. 2. 2027 gewährt werden. Geht das in einem Zuge?
     **Antwort:** Nein nach der Zählung des Modells: Der Zeitraum darf 52 Wochen nicht übersteigen (§ 35 AlVG); das Modell zählt 364 Tage einschließlich des Beginntags, also bis 27. 2. 2027. Zählt man
-    den Beginntag nicht mit, wäre der 28. 2. 2027 der letzte Tag; der Text sagt es nicht (Lesart). Das Modell-Ergebnis gilt für jeden Beginn ab 2000 (`zeitraum_letztes_ende`). Ein kürzerer Zeitraum geht immer, solange sein Ende nicht vor dem Beginn liegt. -/
+    den Beginntag nicht mit, wäre der 28. 2. 2027 der letzte Tag; der Text sagt es nicht (Lesart). Das Modell-Ergebnis gilt für jeden Beginn ab 1600 (`zeitraum_letztes_ende`). Ein kürzerer Zeitraum geht immer, solange sein Ende nicht vor dem Beginn liegt. -/
 theorem frage_zeitraum_52_wochen :
     gewaehrungszeitraumZulaessig ⟨2026, 3, 1⟩ ⟨2027, 2, 27⟩ = true ∧ gewaehrungszeitraumZulaessig ⟨2026, 3, 1⟩ ⟨2027, 2, 28⟩ = false ∧
-    (∀ beginn : Datum, beginn.gueltig = true → 2000 ≤ beginn.jahr →
+    (∀ beginn : Datum, beginn.gueltig = true → 1600 ≤ beginn.jahr →
       gewaehrungszeitraumZulaessig beginn (Datum.plusTage beginn 364) = false) :=
   ⟨by decide +kernel, by decide +kernel, fun b hb h2 => (zeitraum_letztes_ende b hb h2).2⟩
 

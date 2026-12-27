@@ -72,7 +72,7 @@ Entscheidung zu §§ 6, 8, 12 oder 14 AStG 2015.
 
 ## Befunde
 
-* **Neunzig Tage sind Tage (`ergebnisfristEnde_toTag`, `mitteilung_rechtzeitig_gdw`):** Für jedes Datum ab 2000 liegt das rechnerische Ende
+* **Neunzig Tage sind Tage (`ergebnisfristEnde_toTag`, `mitteilung_rechtzeitig_gdw`):** Für jedes Datum ab 1600 liegt das rechnerische Ende
   der Frist des § 14 Abs 1 genau 90 Tage nach dem Eingang; bis dahin ist eine Mitteilung feststehend rechtzeitig, später nie feststehend.
   Das Ende fällt auf den Wochentag, der dem des Eingangs vorangeht (`ergebnisfristEnde_wochentag`): Ein Eingang am Sonntag oder Montag gibt ein
   Ende am Samstag oder Sonntag.
@@ -84,7 +84,7 @@ Entscheidung zu §§ 6, 8, 12 oder 14 AStG 2015.
   (`ohne_verlaengerung_hochkomplex_egal`). Entscheidet man „hochkomplex“, verfeinert sich das Ergebnis (`ergebnislage_monoton`); nach dem verschobenen
   Ende ist der Offen-Ausgang exakt (`ergebnislage_exakt`).
 * **Ein Jahr ist das Minimum (`einreichfrist_ein_jahr_nie_abgelehnt`, `ablehnbar_mono_monate`):** Für jede zulässige Frist (mindestens
-  zwölf Monate) und jedes Vorbringen ab 2000 darf eine Beschwerde, die höchstens ein Jahr nach dem Vorbringen eingeht, nicht wegen
+  zwölf Monate) und jedes Vorbringen ab 1600 darf eine Beschwerde, die höchstens ein Jahr nach dem Vorbringen eingeht, nicht wegen
   Fristversäumnis abgelehnt werden; unter den zulässigen Fristen lehnt eine längere nie mehr ab als eine kürzere. Eine Frist unter
   zwölf Monaten trägt nach der Lesart des Modells in keinem Fall eine Ablehnung (`unzulaessige_frist_nie_ablehnbar`; ob eine zu kurze
   Frist der Verfahrensregeln stattdessen als Frist von einem Jahr gilt, sagt der Wortlaut nicht).
@@ -220,7 +220,7 @@ theorem ergebnislage_lesarten (eingang mitteilung : Datum) (v : Bool) (w : Wertu
     · have h3 : mitteilung.toTag ≤ verschobenesEnde (ergebnisfristEnde eingang) := Nat.le_of_not_lt h2
       cases v <;> cases w <;> simp [h1, h2, h3, lageNachFrist]
 
-/-- **Satz (neunzig Tage; ausgewiesen: Entfaltung der Definition):** Für jedes Datum ab 2000 liegt das Ende der Frist des § 14 Abs 1 genau 90 Tage nach dem Eingang
+/-- **Satz (neunzig Tage; ausgewiesen: Entfaltung der Definition):** Für jedes Datum ab 1600 liegt das Ende der Frist des § 14 Abs 1 genau 90 Tage nach dem Eingang
     (Tageszahlen, `Datum.toTag`). -/
 theorem ergebnisfristEnde_toTag (eingang : Datum) :
     Datum.toTag (ergebnisfristEnde eingang) = Datum.toTag eingang + 90 :=
@@ -333,15 +333,15 @@ def ablehnbarWegenFrist (vorgebracht eingereicht : Datum) (monate : Nat) : Bool 
   einreichfristZulaessig monate && decide (Datum.toTag (Datum.plusMonate vorgebracht monate) < Datum.toTag eingereicht)
 
 /-- **Satz (ein Jahr nie abgelehnt):** Ist die Einreichfrist zulässig, wird eine Beschwerde, die höchstens ein Jahr nach dem
-    Vorbringen eingeht, nicht wegen der Frist abgelehnt (Daten ab 2000). -/
+    Vorbringen eingeht, nicht wegen der Frist abgelehnt (Daten ab 1600). -/
 theorem einreichfrist_ein_jahr_nie_abgelehnt (vorgebracht eingereicht : Datum) (monate : Nat)
-    (hd : vorgebracht.gueltig = true) (h2000 : 2000 ≤ vorgebracht.jahr)
+    (hd : vorgebracht.gueltig = true) (h1600 : 1600 ≤ vorgebracht.jahr)
     (hz : einreichfristZulaessig monate = true)
     (hein : Datum.toTag eingereicht ≤ Datum.toTag (Datum.plusJahre vorgebracht 1)) :
     ablehnbarWegenFrist vorgebracht eingereicht monate = false := by
   unfold einreichfristZulaessig at hz
   have h12 : 12 ≤ monate := of_decide_eq_true hz
-  have hm := Datum.plusMonate_mono_monate vorgebracht 12 monate hd h2000 h12
+  have hm := Datum.plusMonate_mono_monate vorgebracht 12 monate hd h1600 h12
   unfold ablehnbarWegenFrist
   have hein' : Datum.toTag eingereicht ≤ Datum.toTag (Datum.plusMonate vorgebracht 12) := hein
   have hne : ¬ (Datum.toTag (Datum.plusMonate vorgebracht monate) < Datum.toTag eingereicht) := by omega
@@ -357,12 +357,12 @@ theorem unzulaessige_frist_nie_ablehnbar (vorgebracht eingereicht : Datum) (mona
   simp [ablehnbarWegenFrist, hz]
 
 /-- **Satz (längere Frist lehnt nie mehr ab):** Lehnt eine Frist von `m'` Monaten die Beschwerde ab, lehnt jede kürzere
-    zulässige Frist (`m` mindestens zwölf Monate) sie auch ab (Daten ab 2000). -/
+    zulässige Frist (`m` mindestens zwölf Monate) sie auch ab (Daten ab 1600). -/
 theorem ablehnbar_mono_monate (vorgebracht eingereicht : Datum) (m m' : Nat)
-    (hd : vorgebracht.gueltig = true) (h2000 : 2000 ≤ vorgebracht.jahr) (hz : einreichfristZulaessig m = true) (h : m ≤ m')
+    (hd : vorgebracht.gueltig = true) (h1600 : 1600 ≤ vorgebracht.jahr) (hz : einreichfristZulaessig m = true) (h : m ≤ m')
     (hab : ablehnbarWegenFrist vorgebracht eingereicht m' = true) :
     ablehnbarWegenFrist vorgebracht eingereicht m = true := by
-  have hm := Datum.plusMonate_mono_monate vorgebracht m m' hd h2000 h
+  have hm := Datum.plusMonate_mono_monate vorgebracht m m' hd h1600 h
   unfold ablehnbarWegenFrist at hab ⊢
   simp only [Bool.and_eq_true, decide_eq_true_eq] at hab ⊢
   exact ⟨hz, Nat.lt_of_le_of_lt hm hab.2⟩

@@ -94,7 +94,7 @@ def seit2024 : Datum := ⟨2024, 3, 28⟩
 /-- Gilt die Fassung am Stichtag? -/
 def gilt (ab stichtag : Datum) : Bool := Datum.le ab stichtag
 
-/-- Tageszahlen (`Datum.toTag`) stimmen erst ab 2000; für frühere Tage geben die Fristfunktionen `none`. -/
+/-- Die Fristen werden erst ab 2000 gerechnet (freie Tage davor nicht belegt); für frühere Tage geben die Fristfunktionen `none`. -/
 def zaehlbar (d : Datum) : Bool := Datum.le ⟨2000, 1, 1⟩ d
 
 /-! ## Inhalt der Meldung (§ 5 Abs 2 und 3) -/

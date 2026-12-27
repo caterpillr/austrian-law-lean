@@ -78,7 +78,7 @@ theorem fristende_beispiele :
 def innerhalb (start x : Tag) (n : Nat) : Bool :=
   start.hoechstens x && x.hoechstens (start.plusMonateRoh n)
 
-/-- Fortlaufende Tagesnummer: Tage ab dem 1. 1. 2000 (`Grundlagen.Datum.toTag`, gregorianische
+/-- Fortlaufende Tagesnummer: Tage ab dem 1. 1. 1600 (`Grundlagen.Datum.toTag`, gregorianische
     Schaltjahre nach den Regeln 4, 100, 400). Nur Unterschiede zweier Tage sind sinnvoll, und nur für
     Tage ab dem Jahr 2000: für frühere Jahre zählt `toTag` nur den Tag im Jahr (die Unterschiede stimmen dann nicht). -/
 def Tag.tagesnummer (t : Tag) : Nat := Grundlagen.Datum.toTag t

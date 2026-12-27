@@ -13,13 +13,8 @@ Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0. Urlaubsgesetz (G
 
 ## Nicht modelliert
 
-Die übrigen Gründe (Abs 1 Z 1 und 2), der gemeinsame Haushalt, der Verbrauch der ersten Woche und Abs 3 bis 5.
+Die übrigen Gründe und Absätze des § 16 rechnet `UrlG.Pflegeurlaub16`.
 
-* @nicht-modelliert 10008376/p16/abs1/z1: Pflege eines nahen Angehörigen, ohne eigene Altersgrenze
-* @nicht-modelliert 10008376/p16/abs1/z2: Betreuung des Kindes bei Ausfall der Betreuungsperson
-* @nicht-modelliert 10008376/p16/abs3: Verbrauch von Urlaub nach Erschöpfung des Anspruchs
-* @nicht-modelliert 10008376/p16/abs4: Anspruch des nicht im Haushalt lebenden Elternteils (nur zitiert)
-* @nicht-modelliert 10008376/p16/abs5: Kündigungsanfechtung
 
 Keine Rechtsauskunft. Siehe README.
 -/

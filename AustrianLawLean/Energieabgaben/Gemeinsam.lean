@@ -112,7 +112,7 @@ def antragEnde (verwendungsjahr : Nat) : Option Grundlagen.Datum :=
   if verwendungsjahr < 2024 then none
   else some (Grundlagen.Datum.ofTag (BAO.Fristen.fristEnde (antragKalender verwendungsjahr) (.tage 0) ⟨verwendungsjahr + 1, 12, 31⟩))
 
-/-- Ist der Antrag am Tag `tag` rechtzeitig? `none`: nicht modelliert (Verwendungsjahr vor 2024 oder `tag` vor dem Jahr 2000, für den die Tageszählung nicht gilt). -/
+/-- Ist der Antrag am Tag `tag` rechtzeitig? `none`: nicht modelliert (Verwendungsjahr vor 2024 oder `tag` vor dem Jahr 2000, für den das Modell nicht rechnet). -/
 def antragRechtzeitig (verwendungsjahr : Nat) (tag : Grundlagen.Datum) : Option Bool :=
   if tag.jahr < 2000 then none
   else (antragEnde verwendungsjahr).map (fun ende => decide (tag.toTag ≤ ende.toTag))

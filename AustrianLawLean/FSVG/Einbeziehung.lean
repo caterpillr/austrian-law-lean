@@ -82,7 +82,7 @@ nur Klagen, Anträge und Erklärungen bei Gericht).
 ist eine Eingabe in Tausendstel. (3) Ob das 50. Lebensjahr vor dem 1. August 1996 vollendet war, ist eine Eingabe.
 (4) Die Beträge des § 12 gelten nur „Bei Anwendung des § 127c GSVG“; ob er
 anzuwenden ist, prüft das Modell nicht. (5) § 33 Abs 5 gilt für Versicherte, die nach § 2 Abs 1 Z 3 mit 1. Jänner 2013
-einbezogen wurden; `antragVorlaeufigRechtzeitig` setzt das voraus. (6) Kalender und Verschiebungsregel der Fristen sind Parameter; die Tageszählung beginnt 2000, für frühere
+einbezogen wurden; `antragVorlaeufigRechtzeitig` setzt das voraus. (6) Kalender und Verschiebungsregel der Fristen sind Parameter; das Modul rechnet erst ab 2000, für frühere
 Ereignisse geben die Fristfunktionen keine Antwort (`none` bzw. `offen`).
 
 ## Nicht modelliert

@@ -18,7 +18,8 @@
         "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean",
-        "AustrianLawLean/UrlG/Anspruch.lean"
+        "AustrianLawLean/UrlG/Anspruch.lean",
+        "AustrianLawLean/UrlG/Antritt2.lean"
       ]
     },
     {
@@ -37,6 +38,7 @@
         "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean",
         "AustrianLawLean/UrlG/Anspruch.lean",
+        "AustrianLawLean/UrlG/Antritt2.lean",
         "AustrianLawLean/UrlG/Verjaehrung.lean"
       ],
       "historisch": [
@@ -57,7 +59,8 @@
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
         "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
-        "AustrianLawLean/UrlG/Anspruch.lean"
+        "AustrianLawLean/UrlG/Anspruch.lean",
+        "AustrianLawLean/UrlG/Antritt2.lean"
       ]
     },
     {
@@ -101,7 +104,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
-        "AustrianLawLean/UrlG/Anspruch.lean"
+        "AustrianLawLean/UrlG/Anspruch.lean",
+        "AustrianLawLean/UrlG/Antritt2.lean"
       ]
     },
     {
@@ -115,6 +119,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
+        "AustrianLawLean/UrlG/Antritt2.lean",
         "AustrianLawLean/UrlG/Urlaubsentgelt.lean"
       ]
     },
@@ -129,7 +134,9 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
-        "AustrianLawLean/UrlG/Ersatzleistung.lean"
+        "AustrianLawLean/UrlG/Antritt2.lean",
+        "AustrianLawLean/UrlG/Ersatzleistung.lean",
+        "AustrianLawLean/UrlG/Nachtschwerarbeit10a.lean"
       ],
       "historisch": [
         "NOR40031557"
@@ -146,7 +153,191 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/UrlG/Pflegefreistellung.lean"
+        "AustrianLawLean/UrlG/Pflegefreistellung.lean",
+        "AustrianLawLean/UrlG/Pflegeurlaub16.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40123059",
+      "hash": "sha256:fea921c2ce7f89421e8f375d2383496917889154d35c5bb53857307f5abf170c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/UrlG/Geltung1.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12097977",
+      "hash": "sha256:609b35262961806859cdb6486dda78a24ce5ac4a1a7e8d5cac6761312f591e52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/UrlG/Geltung1.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40022536",
+      "hash": "sha256:c48745832dd013bd62ab9f3364acea431093d8715be9a8192504248da906d666",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/UrlG/Geltung1.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12097984",
+      "hash": "sha256:cb009ee0058676244af34926f6ad5c9e16656fd3f595eadd9b3cec21ba7d207c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/UrlG/Geltung1.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12097985",
+      "hash": "sha256:972d6d4e38ad2e00e4dfbede6ae416668d80b1f80f07ae1ef99618641a91f904",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/UrlG/Geltung1.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12097987",
+      "hash": "sha256:42fce58ec30c01293f4f519726750f72d71217b309fd70d0818f81b5220b81e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/UrlG/Geltung1.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR12097988",
+      "hash": "sha256:1b5749316cb83b63f86102d1c40feffd80bdb8d23fe8a01762033b327f0b02c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/UrlG/Geltung1.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40255836",
+      "hash": "sha256:e2cbe6911ba04c23e93b1386261f36653ef373825374405fe69f45e219bb9789",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/UrlG/Geltung1.lean",
+        "AustrianLawLean/UrlG/Pflegeurlaub16.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "Art.",
+      "nummer": "8",
+      "dokumentnummer": "NOR40123061",
+      "hash": "sha256:9e82e90800a74aa1cfd5b11b9d9a2ff0067114771bc2c6289ec4fbce21c1ef21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/UrlG/Geltung1.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "Art.",
+      "nummer": "9",
+      "dokumentnummer": "NOR40014739",
+      "hash": "sha256:6463e535968481cb0a370f1295cd7b18017bf8094f816c6b6cc51737bad4bcea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/UrlG/Geltung1.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "Art.",
+      "nummer": "10",
+      "dokumentnummer": "NOR40022538",
+      "hash": "sha256:abaac02e91b8e3b2a6216d65bfcca0cdad3185cc5b22b6a830c9f101f0906211",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/UrlG/Geltung1.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "Art.",
+      "nummer": "79",
+      "dokumentnummer": "NOR40113052",
+      "hash": "sha256:c301b74e11250a9b7db80c114e66889cc051b2ae609a523495c2f51d7280861d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/UrlG/Geltung1.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "§",
+      "nummer": "10a",
+      "dokumentnummer": "NOR40144615",
+      "hash": "sha256:b95a347595cccb87017131f38f73ab6ce8a9af911b61776482e9abf6029dfe23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/UrlG/Nachtschwerarbeit10a.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "§",
+      "nummer": "18a",
+      "dokumentnummer": "NOR40255837",
+      "hash": "sha256:388ee2add4b6ba84654762facd1dc2b87cc8eceec194ac3acf006dcb10b8f23f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/UrlG/Pflegeurlaub16.lean"
       ]
     }
   ],

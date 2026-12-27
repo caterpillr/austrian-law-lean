@@ -55,7 +55,7 @@ Der VfGH wurde nicht abgefragt.
 * **Durchführungserlässe (`erlass_beispiele`):** Die Interessenvertretungen sind vor grundsätzlichen Durchführungserlässen anzuhören.
 * **Außerkrafttreten (`ausser_kraft_beispiele`):** Mit dem Inkrafttreten des Gesetzes sind das Arbeitslosenfürsorgegesetz und die Verordnung 1948 außer Kraft, reichsrechtliche Vorschriften nur, soweit sie Materien dieses Gesetzes regeln.
 
-**Annahmen:** (1) Alle Tatsachen sind Eingabe; „Bedachtnahme auf die Arbeitsmarktlage“, „grundsätzlich“ und die Materien des Gesetzes sind Wertungen ohne Voreinstellung. (2) Der Tag des Inkrafttretens des Gesetzes (§ 77) ist Eingabe, weil er nicht in diesem Paket steht. (3) Die Tage zählen als Tageszahlen ab dem 1. 1. 2000 (`AustrianLawLean.AVG.Fristen.Tag`).
+**Annahmen:** (1) Alle Tatsachen sind Eingabe; „Bedachtnahme auf die Arbeitsmarktlage“, „grundsätzlich“ und die Materien des Gesetzes sind Wertungen ohne Voreinstellung. (2) Der Tag des Inkrafttretens des Gesetzes (§ 77) ist Eingabe, weil er nicht in diesem Paket steht. (3) Die Tage zählen als Tageszahlen (`AustrianLawLean.AVG.Fristen.Tag`).
 
 ## Mutationstest
 
@@ -107,7 +107,7 @@ def antragFristEnde (k : Kalender) (jahr : Nat) : Tag := verschiebe k maxVerschi
 /-- Das Ende der Frist ohne Verschiebung: der 30. Juni selbst (Lesart: keine Verschiebung). -/
 def antragFristEndeOhneVerschiebung (jahr : Nat) : Tag := tagNr jahr 6 30
 
-/-- Rechtzeitigkeit des Antrags (`eingang`: Tag des Einlangens; die Tageszählung der Fristen beginnt erst im Jahr 2000, für frühere Jahre ist das Ergebnis `offen`, keine Rechnung; vor dem 1. Jänner des Jahres sagt § 75 zum Beginn nichts: `offen`): `ja` bis zum 30. Juni (ab 1. Jänner); `nein` nach dem verschobenen Fristende; dazwischen `offen`, weil § 75 nicht sagt, ob § 33 Abs 2 AVG gilt. -/
+/-- Rechtzeitigkeit des Antrags (`eingang`: Tag des Einlangens; das Modell rechnet erst ab 2000, für frühere Jahre ist das Ergebnis `offen`, keine Rechnung; vor dem 1. Jänner des Jahres sagt § 75 zum Beginn nichts: `offen`): `ja` bis zum 30. Juni (ab 1. Jänner); `nein` nach dem verschobenen Fristende; dazwischen `offen`, weil § 75 nicht sagt, ob § 33 Abs 2 AVG gilt. -/
 def antragRechtzeitig (k : Kalender) (jahr : Nat) (eingang : Tag) : Wertung :=
   if jahr < 2000 || eingang < tagNr jahr 1 1 then .offen
   else if eingang ≤ antragFristEndeOhneVerschiebung jahr then .ja

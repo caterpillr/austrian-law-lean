@@ -36,7 +36,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach § 53 SPG.
 
 ## Nicht modelliert
 
-* Die Verständigung des Rechtsschutzbeauftragten und des Betroffenen (§ 91c SPG).
+* Die Verständigung des Rechtsschutzbeauftragten (§ 91c SPG; siehe `SPG.Rechtsschutzbeauftragter`) und des Betroffenen.
 * Die Höhe des Kostenersatzes nach der Überwachungskostenverordnung.
 
 Keine Rechtsauskunft. Siehe README.

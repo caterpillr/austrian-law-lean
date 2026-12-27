@@ -53,7 +53,7 @@ zugeordnet; ob ein tatsächliches Verhalten diese Handlung ist, entscheidet der 
 * **Grenzen beidseitig (`letzter_tag_erfuellt`, `naechster_tag_verletzt`, `letzter_tag_ohne_handlung_offen`, `fristablauf_ohne_handlung_verletzt`):**
   Am letzten Tag der Frist ist die Handlung rechtzeitig; am Tag danach ist sie es nicht; am letzten Tag ohne Handlung ist die Pflicht
   noch offen. Für jede Eingabe, nicht nur an Beispielen.
-* **Monatsfrist (`monatsfrist_grenzen_allgemein`):** Für jedes gültige Beginndatum ab 2000 endet eine Frist von einem Monat nach
+* **Monatsfrist (`monatsfrist_grenzen_allgemein`):** Für jedes gültige Beginndatum ab 1600 endet eine Frist von einem Monat nach
   `Datum.plusMonate` 28 bis 31 Tage später (`Datum.monatsfrist_laenge`); am letzten Tag erfüllt, am Folgetag verletzt (Hinderungsgrund `nein`).
 * **Das Diagramm zeigt den Zustand (`diagramm_markiert_zustand`):** Genau ein Knoten ist als aktuell markiert, und zwar der, der zum
   Zustand gehört. Das Diagramm ist wohlgeformt (`diagramm_wohlgeformt`).
@@ -629,13 +629,13 @@ theorem tag_vor_beginn_offen [DecidableEq H] (p : Pflicht P H) (t : Datum) (h1 :
 
 /-! ### Fristen aus den Grundlagen -/
 
-theorem lt_iff_toTag (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (ha2 : 2000 ≤ a.jahr) (hb2 : 2000 ≤ b.jahr) :
+theorem lt_iff_toTag (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (ha2 : 1600 ≤ a.jahr) (hb2 : 1600 ≤ b.jahr) :
     Datum.lt a b = true ↔ Datum.toTag a < Datum.toTag b :=
   ⟨Datum.toTag_lt a b ha hb ha2, Datum.lt_of_toTag_lt a b ha hb hb2⟩
 
-/-- Für gültige Daten ab 2000 ist `le` der Vergleich der Tageszahlen. -/
-theorem le_iff_toTag (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (ha2 : 2000 ≤ a.jahr)
-    (hb2 : 2000 ≤ b.jahr) : Datum.le a b = true ↔ Datum.toTag a ≤ Datum.toTag b := by
+/-- Für gültige Daten ab 1600 ist `le` der Vergleich der Tageszahlen. -/
+theorem le_iff_toTag (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (ha2 : 1600 ≤ a.jahr)
+    (hb2 : 1600 ≤ b.jahr) : Datum.le a b = true ↔ Datum.toTag a ≤ Datum.toTag b := by
   have h1 := lt_iff_toTag b a hb ha hb2 ha2
   constructor
   · intro h
@@ -650,20 +650,20 @@ theorem le_iff_toTag (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = tru
       omega
     · rfl
 
-/-- **Satz (Monatsfrist aus den Grundlagen):** Für jedes gültige Beginndatum ab 2000 liegt das Ende einer Frist von einem Monat
+/-- **Satz (Monatsfrist aus den Grundlagen):** Für jedes gültige Beginndatum ab 1600 liegt das Ende einer Frist von einem Monat
     (`Datum.plusMonate`) 28 bis 31 Tage nach dem Beginn (`Datum.monatsfrist_laenge`); an diesem letzten Tag ist die Handlung rechtzeitig
     (erfüllt), am Tag danach ohne Handlung verletzt (Hinderungsgrund `nein`). -/
 theorem monatsfrist_grenzen_allgemein [DecidableEq H] (partei : P) (handlung : H) (d : Datum) (hd : d.gueltig = true)
-    (h2000 : 2000 ≤ d.jahr) :
+    (h1600 : 1600 ≤ d.jahr) :
     Datum.toTag d + 28 ≤ Datum.toTag (monatsfrist partei handlung d 1).ende ∧
     Datum.toTag (monatsfrist partei handlung d 1).ende ≤ Datum.toTag d + 31 ∧
     (monatsfrist partei handlung d 1).zustand
       [⟨(monatsfrist partei handlung d 1).ende, .handlung handlung⟩] (monatsfrist partei handlung d 1).ende = .ja ∧
     ({ monatsfrist partei handlung d 1 with hinderung := .nein } : Pflicht P H).zustand []
       (Datum.folgetag (monatsfrist partei handlung d 1).ende) = .nein := by
-  obtain ⟨hl1, hl2⟩ := Datum.monatsfrist_laenge d hd h2000
+  obtain ⟨hl1, hl2⟩ := Datum.monatsfrist_laenge d hd h1600
   have hg : (Datum.plusMonate d 1).gueltig = true := (Datum.plusMonate_klemmt d 1 hd).1
-  have hj : 2000 ≤ (Datum.plusMonate d 1).jahr := by simp [Datum.plusMonate]; omega
+  have hj : 1600 ≤ (Datum.plusMonate d 1).jahr := by simp [Datum.plusMonate]; omega
   have hlt : Datum.lt d (Datum.plusMonate d 1) = true := Datum.lt_of_toTag_lt d _ hd hg hj (by omega)
   have hle : Datum.le (monatsfrist partei handlung d 1).beginn (monatsfrist partei handlung d 1).ende = true :=
     le_of_lt hlt

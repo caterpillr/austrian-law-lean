@@ -132,8 +132,8 @@ die Rücktrittsfrist des TNG noch den Karfreitag (`ARG.Feiertage.karfreitag_kein
   die Frist in beiden Lesarten frühestens 14 Tage nach dem Beginn und spätestens 14 Tage nach der Grenze des § 9 Abs 2
   (`grenzeFormblatt`, in Kalenderdaten ein Jahr nach dem Beginn, `Fristlage.lage`); liegt ein
   Mangel vor, endet sie (bei mehr als null Tagen Nachholfrist) später als 14 Tage nach dem Beginn.
-* **In Kalenderdaten ist jede Lage ab 2000 geordnet (`Fristlage.lage_geordnet`, `Fristlage.lage_abstaende`; Issue #758):**
-  Für jede Fristlage, deren Zeitpunkt nach § 8 Abs 2 ein gültiges Datum ab 2000 ist, liegen die drei Monate 89 bis 92
+* **In Kalenderdaten ist jede Lage ab 1600 geordnet (`Fristlage.lage_geordnet`, `Fristlage.lage_abstaende`; Issue #758):**
+  Für jede Fristlage, deren Zeitpunkt nach § 8 Abs 2 ein gültiges Datum ab 1600 ist, liegen die drei Monate 89 bis 92
   und das Jahr 365 bis 366 Tage nach dem Beginn (alle vier Schranken erreicht, `lage_abstaende_erreicht`). Die Sätze
   über geordnete Lagen gelten damit für jede solche Fristlage: Die Frist endet in beiden Lesarten frühestens 14 und
   spätestens 380 Tage nach dem Beginn, beide Grenzen erreicht (`Fristlage.frist_grenzen`, `frist_grenzen_erreicht`;
@@ -733,27 +733,27 @@ theorem Fristlage.beginnDatum_toTag (f : Fristlage) :
   simp only [Fristlage.beginnDatum, beginn]
   split <;> omega
 
-/-- Hilfssatz: Sind Abschluss und Erhalt des Vertragsdokuments gültige Daten ab 2000, so auch `Fristlage.beginnDatum`
+/-- Hilfssatz: Sind Abschluss und Erhalt des Vertragsdokuments gültige Daten ab 1600, so auch `Fristlage.beginnDatum`
     (es ist einer der beiden Tage). -/
 theorem Fristlage.beginnDatum_gueltig (f : Fristlage) (ha : f.abschluss.gueltig = true)
-    (hd : f.dokument.gueltig = true) (ha2000 : 2000 ≤ f.abschluss.jahr) (hd2000 : 2000 ≤ f.dokument.jahr) :
-    f.beginnDatum.gueltig = true ∧ 2000 ≤ f.beginnDatum.jahr := by
+    (hd : f.dokument.gueltig = true) (ha2000 : 1600 ≤ f.abschluss.jahr) (hd2000 : 1600 ≤ f.dokument.jahr) :
+    f.beginnDatum.gueltig = true ∧ 1600 ≤ f.beginnDatum.jahr := by
   simp only [Fristlage.beginnDatum]
   split
   · exact ⟨hd, hd2000⟩
   · exact ⟨ha, ha2000⟩
 
 /-- **Satz (§ 9 Abs 1 und 2, Längen der Nachholfristen):** Für jede Fristlage, deren Zeitpunkt nach § 8 Abs 2 ein
-    gültiges Datum ab 2000 ist, liegt der letzte Tag der drei Monate (`grenzeInfo`) 89 bis 92 Tage und der letzte Tag
+    gültiges Datum ab 1600 ist, liegt der letzte Tag der drei Monate (`grenzeInfo`) 89 bis 92 Tage und der letzte Tag
     des Jahres (`grenzeFormblatt`) 365 bis 366 Tage nach dem Beginn (Monatsrechnung mit der Klemmregel des § 902 Abs 2
     ABGB, `Grundlagen.Datum.monate_laenge`; vor jeder Verschiebung über freie Tage). Alle vier Schranken werden erreicht
     (Beispiel `lage_abstaende_erreicht`). -/
 theorem Fristlage.lage_abstaende (f : Fristlage) (hd : f.beginnDatum.gueltig = true)
-    (h2000 : 2000 ≤ f.beginnDatum.jahr) :
+    (h1600 : 1600 ≤ f.beginnDatum.jahr) :
     f.lage.beginn + 89 ≤ f.lage.grenzeInfo ∧ f.lage.grenzeInfo ≤ f.lage.beginn + 92 ∧
     f.lage.beginn + 365 ≤ f.lage.grenzeFormblatt ∧ f.lage.grenzeFormblatt ≤ f.lage.beginn + 366 := by
-  have h3 := Datum.monate_laenge f.beginnDatum 3 hd h2000
-  have h12 := Datum.monate_laenge f.beginnDatum 12 hd h2000
+  have h3 := Datum.monate_laenge f.beginnDatum 3 hd h1600
+  have h12 := Datum.monate_laenge f.beginnDatum 12 hd h1600
   have u3 : Datum.monateUntergrenze 3 = 89 := by decide
   have o3 : Datum.monateObergrenze 3 = 92 := by decide
   have u12 : Datum.monateUntergrenze 12 = 365 := by decide
@@ -776,28 +776,28 @@ theorem lage_abstaende_erreicht :
     ({ sofort with abschluss := ⟨2027, 3, 1⟩, dokument := ⟨2027, 3, 1⟩ } : Fristlage).lage.grenzeFormblatt =
       tag 2027 3 1 + 366 := by decide
 
-/-- **Satz (Issue #758):** Für jede Fristlage, deren Zeitpunkt nach § 8 Abs 2 ein gültiges Datum ab 2000 ist, ist die
+/-- **Satz (Issue #758):** Für jede Fristlage, deren Zeitpunkt nach § 8 Abs 2 ein gültiges Datum ab 1600 ist, ist die
     Lage in Tageszahlen geordnet (`Lage.geordnet`: drei Monate nicht vor dem Beginn, ein Jahr nicht vor den drei
     Monaten). Damit gelten die Sätze, die `Lage.geordnet` annehmen, für jede solche Fristlage, nicht nur für Beispiele
     (`Fristlage.frist_grenzen`, `Fristlage.mangel_verlaengert_kalender`, `Fristlage.offen_nur_bei_beiden_maengeln_kalender`). -/
 theorem Fristlage.lage_geordnet (f : Fristlage) (hd : f.beginnDatum.gueltig = true)
-    (h2000 : 2000 ≤ f.beginnDatum.jahr) : f.lage.geordnet := by
-  have h := Fristlage.lage_abstaende f hd h2000
+    (h1600 : 1600 ≤ f.beginnDatum.jahr) : f.lage.geordnet := by
+  have h := Fristlage.lage_abstaende f hd h1600
   unfold Lage.geordnet
   omega
 
 /-- **Befund (Grenzen der Frist in Kalendertagen):** Für jede Fristlage, deren Zeitpunkt nach § 8 Abs 2 ein gültiges
-    Datum ab 2000 ist, endet die Rücktrittsfrist in beiden Lesarten des § 9 frühestens 14 und spätestens 380 Tage nach
+    Datum ab 1600 ist, endet die Rücktrittsfrist in beiden Lesarten des § 9 frühestens 14 und spätestens 380 Tage nach
     dem Beginn (ein Jahr von höchstens 366 Tagen und 14 Tage, § 9 Abs 2 Satz 2; nach der Rechnung des Modells, Lesarten
     im Kopf, vor jeder Verschiebung über freie Tage); `kumulativ` endet nie nach `getrennt`. Beide Grenzen werden
     erreicht: 14 Tage ohne Mangel (`sofort_grenze`), 380 Tage ohne Rücktrittsformular bei einem Jahr mit dem
     29. Februar (`frist_grenzen_erreicht`). -/
 theorem Fristlage.frist_grenzen (f : Fristlage) (hd : f.beginnDatum.gueltig = true)
-    (h2000 : 2000 ≤ f.beginnDatum.jahr) :
+    (h1600 : 1600 ≤ f.beginnDatum.jahr) :
     f.lage.beginn + 14 ≤ endeKumulativ f.lage ∧ endeKumulativ f.lage ≤ endeGetrennt f.lage ∧
     endeGetrennt f.lage ≤ f.lage.beginn + 380 := by
-  have h := frist_zwischen_14_tagen_und_jahr f.lage (Fristlage.lage_geordnet f hd h2000)
-  have a := Fristlage.lage_abstaende f hd h2000
+  have h := frist_zwischen_14_tagen_und_jahr f.lage (Fristlage.lage_geordnet f hd h1600)
+  have a := Fristlage.lage_abstaende f hd h1600
   omega
 
 /-- Beide Grenzen von `Fristlage.frist_grenzen` werden erreicht: Abschluss am 10. Juli 2027 mit allen Unterlagen: Ende
@@ -814,32 +814,32 @@ theorem frist_grenzen_erreicht :
     (89 und 92 Tage für die drei Monate, 365 und 366 für das Jahr, 14 bis 380 Tage für das Ende): Der Beweis dieser
     Sätze trägt auch eine gelockerte Schranke (etwa 88 statt 89), die Prosa und `lage_abstaende_erreicht` nicht mehr
     träfe; dieses Beispiel bricht dann. Die scharfe Seite (eine Schranke enger als nötig) bricht schon der Beweis. -/
-example (f : Fristlage) (hd : f.beginnDatum.gueltig = true) (h2000 : 2000 ≤ f.beginnDatum.jahr) :
+example (f : Fristlage) (hd : f.beginnDatum.gueltig = true) (h1600 : 1600 ≤ f.beginnDatum.jahr) :
     (f.lage.beginn + 89 ≤ f.lage.grenzeInfo ∧ f.lage.grenzeInfo ≤ f.lage.beginn + 92 ∧
       f.lage.beginn + 365 ≤ f.lage.grenzeFormblatt ∧ f.lage.grenzeFormblatt ≤ f.lage.beginn + 366) ∧
     (f.lage.beginn + 14 ≤ endeKumulativ f.lage ∧ endeKumulativ f.lage ≤ endeGetrennt f.lage ∧
       endeGetrennt f.lage ≤ f.lage.beginn + 380) :=
-  ⟨Fristlage.lage_abstaende f hd h2000, Fristlage.frist_grenzen f hd h2000⟩
+  ⟨Fristlage.lage_abstaende f hd h1600, Fristlage.frist_grenzen f hd h1600⟩
 
 /-- **Satz (ein Mangel verlängert, Kalenderdaten):** Für jede Fristlage, deren Zeitpunkt nach § 8 Abs 2 ein gültiges
-    Datum ab 2000 ist: Fehlten bei Fristbeginn die Informationen oder das Rücktrittsformular, endet die Frist in beiden
+    Datum ab 1600 ist: Fehlten bei Fristbeginn die Informationen oder das Rücktrittsformular, endet die Frist in beiden
     Lesarten später als 14 Tage nach dem Beginn (`mangel_verlaengert`, dessen Annahmen hier aus
     `Fristlage.lage_abstaende` folgen). -/
 theorem Fristlage.mangel_verlaengert_kalender (f : Fristlage) (hd : f.beginnDatum.gueltig = true)
-    (h2000 : 2000 ≤ f.beginnDatum.jahr) (hm : infoMangel f.lage = true ∨ formMangel f.lage = true) :
+    (h1600 : 1600 ≤ f.beginnDatum.jahr) (hm : infoMangel f.lage = true ∨ formMangel f.lage = true) :
     f.lage.beginn + 14 < endeKumulativ f.lage ∧ f.lage.beginn + 14 < endeGetrennt f.lage := by
-  have a := Fristlage.lage_abstaende f hd h2000
-  exact mangel_verlaengert f.lage (Fristlage.lage_geordnet f hd h2000)
+  have a := Fristlage.lage_abstaende f hd h1600
+  exact mangel_verlaengert f.lage (Fristlage.lage_geordnet f hd h1600)
     (by omega) hm
 
 /-- **Satz (offen nur im Zusammentreffen, Kalenderdaten):** Für jede Fristlage, deren Zeitpunkt nach § 8 Abs 2 ein
-    gültiges Datum ab 2000 ist, gibt das Modell nur dann kein festes Fristende aus, wenn beide Mängel vorlagen und das
+    gültiges Datum ab 1600 ist, gibt das Modell nur dann kein festes Fristende aus, wenn beide Mängel vorlagen und das
     Rücktrittsformular erst nach der Grenze der drei Monate kam oder nie (`offen_nur_bei_beiden_maengeln`). -/
 theorem Fristlage.offen_nur_bei_beiden_maengeln_kalender (f : Fristlage) (hd : f.beginnDatum.gueltig = true)
-    (h2000 : 2000 ≤ f.beginnDatum.jahr) (k g : Nat) (ho : fristende f.lage = .offen k g) :
+    (h1600 : 1600 ≤ f.beginnDatum.jahr) (k g : Nat) (ho : fristende f.lage = .offen k g) :
     infoMangel f.lage = true ∧ formMangel f.lage = true ∧
     f.lage.grenzeInfo < beginnNach f.lage.beginn f.lage.grenzeFormblatt f.lage.formblatt :=
-  offen_nur_bei_beiden_maengeln f.lage (Fristlage.lage_geordnet f hd h2000) k g ho
+  offen_nur_bei_beiden_maengeln f.lage (Fristlage.lage_geordnet f hd h1600) k g ho
 
 /-- `Fristlage.beginnDatum_toTag` am Beispiel: Abschluss 10. Juli, Dokument am 20. Juli 2027: Beginn ist der 20. Juli. -/
 example : ({ sofort with dokument := ⟨2027, 7, 20⟩ } : Fristlage).beginnDatum.toTag = tag 2027 7 20 := by

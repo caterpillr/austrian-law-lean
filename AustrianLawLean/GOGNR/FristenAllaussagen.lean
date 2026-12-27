@@ -5,7 +5,7 @@ import AustrianLawLean.GOGNR.Fristen
 
 Fassung: wie `GOGNR/Fristen.lean` (RIS, Fassung vom 9. Dezember 2026, GOG-NR, Gesetzesnummer 10000576; §§ 24, 26, 33, 46, 107). Dieses
 Modul fügt **nur Sätze** hinzu und ändert keine Definition. Die Sätze in `GOGNR/Fristen.lean` prüfen einzelne Daten (`decide`); hier
-stehen Aussagen **für alle gültigen Daten ab dem Jahr 2000** (`Datum.gueltig`, `2000 ≤ jahr`, wie in `Grundlagen/Datum.lean`).
+stehen Aussagen **für alle gültigen Daten ab dem Jahr 1600** (`Datum.gueltig`, `1600 ≤ jahr`, wie in `Grundlagen/Datum.lean`).
 
 Wortlaut, auf den sich die Sätze beziehen (Zitate und Dokumentnummern im Kopf von `GOGNR/Fristen.lean`): § 26 Abs 7 („binnen sechs
 Monaten nach Zuweisung“, „innerhalb von acht Wochen nach der Übergabe“), § 26 Abs 8 („innerhalb von sechs Monaten nach Zuweisung
@@ -97,8 +97,8 @@ theorem folgetag_jahr (d : Datum) : d.jahr ≤ (Datum.folgetag d).jahr := by
   split <;> try split
   all_goals simp
 
-/-- Ein gültiges Datum ab 2000 (Hilfsbegriff für die Sätze unten). -/
-def Brauchbar (d : Datum) : Prop := d.gueltig = true ∧ 2000 ≤ d.jahr
+/-- Ein gültiges Datum ab 1600 (Hilfsbegriff für die Sätze unten). -/
+def Brauchbar (d : Datum) : Prop := d.gueltig = true ∧ 1600 ≤ d.jahr
 
 theorem brauchbar_folgetag (d : Datum) (h : Brauchbar d) : Brauchbar (Datum.folgetag d) :=
   ⟨folgetag_gueltig d h.1, Nat.le_trans h.2 (folgetag_jahr d)⟩
@@ -109,7 +109,7 @@ theorem brauchbar_plusMonate (d : Datum) (n : Nat) (h : Brauchbar d) : Brauchbar
   simp only [Datum.plusMonate]
   omega
 
-/-- Das Zählen (`zaehleBis`) bleibt bei gültigen Daten ab 2000 (Hilfssatz). -/
+/-- Das Zählen (`zaehleBis`) bleibt bei gültigen Daten ab 1600 (Hilfssatz). -/
 theorem zaehleBis_brauchbar (frei : Datum → Bool) (rest : Nat) (f : Nat) :
     ∀ d : Datum, Brauchbar d → Brauchbar (zaehleBis frei d rest f) := by
   induction f generalizing rest with
@@ -190,12 +190,12 @@ theorem zaehleBis_frei_nur_am_deckel (frei : Datum → Bool) (rest f : Nat) :
       have := ih rest _ h1 hr hfr
       omega
 
-/-- `lt` ist bei gültigen Daten ab 2000 der Vergleich der Tageszahlen (Hilfssatz). -/
+/-- `lt` ist bei gültigen Daten ab 1600 der Vergleich der Tageszahlen (Hilfssatz). -/
 theorem lt_iff_toTag (a b : Datum) (ha : Brauchbar a) (hb : Brauchbar b) :
     Datum.lt a b = true ↔ Datum.toTag a < Datum.toTag b :=
   ⟨fun h => Datum.toTag_lt a b ha.1 hb.1 ha.2 h, fun h => Datum.lt_of_toTag_lt a b ha.1 hb.1 hb.2 h⟩
 
-/-- `le` ist bei gültigen Daten ab 2000 der Vergleich der Tageszahlen (Hilfssatz). -/
+/-- `le` ist bei gültigen Daten ab 1600 der Vergleich der Tageszahlen (Hilfssatz). -/
 theorem le_iff_toTag (a b : Datum) (ha : Brauchbar a) (hb : Brauchbar b) :
     Datum.le a b = true ↔ Datum.toTag a ≤ Datum.toTag b := by
   have h1 : Datum.le a b = true ↔ ¬ Datum.lt b a = true := by
@@ -220,7 +220,7 @@ theorem monate_tage_bis_25 (d : Datum) (n : Nat) (hd : Brauchbar d) (hn : n ≤ 
   have := hu n hn h1
   omega
 
-/-- **Ohne tagungsfreie Zeit ist die gehemmte Frist die Monatsfrist:** Für jedes gültige Datum ab 2000 und jede Frist von
+/-- **Ohne tagungsfreie Zeit ist die gehemmte Frist die Monatsfrist:** Für jedes gültige Datum ab 1600 und jede Frist von
     höchstens 25 Monaten ist `endeMitHemmung (fun _ => false) start monate = Datum.plusMonate start monate`. -/
 theorem endeMitHemmung_ohne_pause (start : Datum) (monate : Nat) (hs : Brauchbar start) (hm : monate ≤ 25) :
     endeMitHemmung (fun _ => false) start monate = Datum.plusMonate start monate := by
@@ -232,7 +232,7 @@ theorem endeMitHemmung_ohne_pause (start : Datum) (monate : Nat) (hs : Brauchbar
   unfold endeMitHemmung
   exact Datum.toTag_inj _ _ hr.1 hb.1 hr.2 hb.2 (by omega)
 
-/-- **Die Hemmung verkürzt nie:** Für jede tagungsfreie Zeit `frei`, jedes gültige Datum ab 2000 und jede Frist von höchstens
+/-- **Die Hemmung verkürzt nie:** Für jede tagungsfreie Zeit `frei`, jedes gültige Datum ab 1600 und jede Frist von höchstens
     25 Monaten liegt das gehemmte Ende nicht vor dem rechnerischen Ende ohne Hemmung. -/
 theorem endeMitHemmung_nicht_frueher (frei : Datum → Bool) (start : Datum) (monate : Nat) (hs : Brauchbar start)
     (hm : monate ≤ 25) :
@@ -295,7 +295,7 @@ example :
 
 /-! ## Verlangen nach § 26 Abs 7 und 8 für alle Daten -/
 
-/-- **Der erste Tag, an dem nach § 26 Abs 7 verlangt werden kann,** ist für jede Zuweisung (gültiges Datum ab 2000) und jede
+/-- **Der erste Tag, an dem nach § 26 Abs 7 verlangt werden kann,** ist für jede Zuweisung (gültiges Datum ab 1600) und jede
     tagungsfreie Zeit der Tag nach dem Ende der (gehemmten) Sechsmonatsfrist: Am Fristende selbst noch nicht, am Folgetag schon
     (jeweils ohne begonnene Vorberatung, `beginn = none`). Lesart des Moduls `Fristen` (der Tag der Zuweisung zählt nicht mit; das
     Fristende ist noch Teil der Frist). Das Fristende ist das von `endeMitHemmung`, also mit der Zählgrenze von 800 Schritten (bei so langen
@@ -317,7 +317,7 @@ theorem vorberatung_erster_tag (frei : Datum → Bool) (zuweisung : Datum) (hz :
       omega
 
 /-- **Ab wann nach § 26 Abs 7 verlangt werden kann, für jeden Tag:** Ohne begonnene Vorberatung (`beginn = none`) kann an einem Tag
-    `heute` (gültiges Datum ab 2000) genau dann verlangt werden, wenn er nach dem Ende der (gehemmten) Sechsmonatsfrist liegt. Mit
+    `heute` (gültiges Datum ab 1600) genau dann verlangt werden, wenn er nach dem Ende der (gehemmten) Sechsmonatsfrist liegt. Mit
     `vorberatung_erster_tag` ist der Tag nach dem Fristende damit der erste Tag. -/
 theorem vorberatung_verlangbar_gdw (frei : Datum → Bool) (zuweisung heute : Datum) (hz : Brauchbar zuweisung)
     (hh : Brauchbar heute) :
@@ -379,7 +379,7 @@ theorem berichtsverlangen_letzter_tag (zuweisung : Datum) (hz : Brauchbar zuweis
       omega
 
 /-- **Früher überreichen schadet nie:** Ist ein Berichtsverlangen an einem Tag zulässig, dann auch an jedem früheren Tag
-    (gültige Daten ab 2000), bei gleicher Zahl der Unterstützer. Grenze des Modells: `berichtsverlangenZulaessig` hat keine untere
+    (gültige Daten ab 1600), bei gleicher Zahl der Unterstützer. Grenze des Modells: `berichtsverlangenZulaessig` hat keine untere
     Grenze, auch Tage vor der Zuweisung gelten als rechtzeitig. Beispiel unten: am 29. Februar 2028 zulässig, also auch am 1. Februar 2028. -/
 theorem berichtsverlangen_frueher (zuweisung u u' : Datum) (n h : Nat) (hz : Brauchbar zuweisung) (hu : Brauchbar u)
     (hu' : Brauchbar u') (hle : Datum.toTag u' ≤ Datum.toTag u)
@@ -407,7 +407,7 @@ example :
     (`vorberatungSpaetestens`) genau 56 Tage danach, das Ende der vier Wochen für die Beratung des Geschäftsordnungsausschusses
     (`beratungBeginnSpaetestens`) 28 Tage, das Ende der weiteren vier Wochen (`berichtUASpaetestens`) 56 Tage nach der Zuweisung und
     das Ende der zwei Wochen für die außerordentliche Tagung (`ausserordentlicheTagungSpaetestens`) 14 Tage danach; alle enden auf
-    demselben Wochentag wie der Anfangstag (kalendarisch nur für gültige Daten ab 2000 sinnvoll, siehe `Datum.toTag_plusTage`). Das ist die Rechnung des Moduls `Fristen` (Wochen als Vielfache von sieben Tagen,
+    demselben Wochentag wie der Anfangstag (kalendarisch nur für gültige Daten ab 1600 sinnvoll, siehe `Datum.toTag_plusTage`). Das ist die Rechnung des Moduls `Fristen` (Wochen als Vielfache von sieben Tagen,
     Lesart), nicht eine Aussage des Gesetzes über Wochentage. Für die acht Wochen des § 26 Abs 7 gilt es nur ohne die Hemmung des § 107
     (`hemmung_wochentag_beispiel`); § 33 Abs 6 und § 46 Abs 2 nennt § 107 nicht. -/
 theorem wochenfrist_wochentag (d : Datum) :

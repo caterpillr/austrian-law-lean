@@ -41,7 +41,7 @@ Abgefragt (9. 12. 2026): `ris.py judikatur "GOG-NR §26" --gericht Vfgh`, `"GOG-
 * Die weiteren Fristen des GOG-NR (§ 28b, § 32e Abs 4, § 69 Abs 4, § 79 Abs 3, § 92 Abs 2: siehe `GOGNR/Anfragen.lean` für die Frist des § 92 Abs 2 und `GOGNR/Gesetzgebungsverfahren.lean` für § 69), die Fristen der VO-UA (Untersuchungsausschüsse selbst) und § 107 zweiter Satz (§ 7 Abs 1 Unvereinbarkeits- und Transparenz-Gesetz).
 * Die Fristsetzung nach § 43 selbst (der Nationalrat legt die Frist durch Beschluss fest; die Länge ist ein Parameter der Beschlussfassung, nicht des Gesetzes) und die Fristen für die Verteilung von Vorlagen.
 * Was geschieht, wenn der Ausschuss die Frist versäumt (§ 44 Abs 3: Verhandlung in der dem Fristablauf nachfolgenden Sitzung): hier nur als Hinweis; die Sitzungstermine sind nicht modelliert.
-* Die Zählung der Sitzungswoche und Samstage vor der Jahreszahl 2000 (die Tageszählung des Moduls `Grundlagen.Datum` beginnt im Jahr 2000).
+* Die Zählung der Sitzungswoche und Samstage vor der Jahreszahl 2000 (Sitzungspraxis und freie Tage dieser Zeit sind nicht belegt).
 
 Keine Rechtsauskunft. Siehe README.
 -/

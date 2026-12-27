@@ -70,7 +70,7 @@ theorem abstand_lesart_nur_an_der_grenze (grenze m : Nat) (l : Wertung) :
   · intro h; simp [abstandAusreichend, h]
 
 /-- Ist `tag` spätestens am rechnerischen Ende `ende` (mit offener Verschiebung auf den nächsten Werktag)? Bis zum rechnerischen Ende
-ist die Antwort `ja`. Die Tageszählung der Fristbausteine trägt erst ab dem Jahr 2000 (`Datum.toTag`); endet die Frist davor, wird
+ist die Antwort `ja`. Die Fristbausteine rechnen erst ab dem Jahr 2000; endet die Frist davor, wird
 nur mit dem Kalenderdatum verglichen: An den fünf Tagen nach dem Ende ist die Antwort `offen` (ob das Ende auf einen Werktag
 rückt, wird dort nicht gerechnet), danach `nein`. -/
 def bisFristende (ende tag : Datum) : Wertung :=

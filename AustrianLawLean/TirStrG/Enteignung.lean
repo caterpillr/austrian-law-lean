@@ -66,7 +66,7 @@ def giltAb74 : Datum := ⟨2015, 1, 1⟩
     Werktag (VwGH 95/18/0786). `offen` bleiben der Karfreitag (Notifikation offen) und der 24. Dezember (§ 33 Abs 2 AVG nennt ihn, Art 5
     nicht). -/
 def bisEnde (k : Fristkalender) (ende : Datum) (tag : Datum) : Wertung :=
-  if tag.jahr < 2000 then .ja -- liegt vor jedem Fristende; `Datum.toTag` zählt erst ab 2000
+  if tag.jahr < 2000 then .ja -- liegt vor jedem Fristende; gerechnet wird erst ab 2000
   else (Ende.aus (Regel.zivilrecht.ende k ende.toTag).frueh (Regel.avg33.ende k ende.toTag).spaet).rechtzeitig tag.toTag
 
 /-- Die drei Gründe des § 73 Abs 1 mit dem Tag, ab dem die Zweijahresfrist läuft. -/

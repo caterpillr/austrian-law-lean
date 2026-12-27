@@ -30,7 +30,7 @@ Abfrage am 23. Dezember 2026 nach Norm § 32: Justiz 4, VwGH 5 Treffer; in den R
 * **„in der Verjährungsfrist“ (Abs 2):** Die Frist beginnt mit der Rechtskraft; eine neue Strafe davor verlängert nicht. Hat die Frist nach einer Unterbrechung von neuem begonnen (Abs 4), zählt hier auch eine neue Strafe aus der Zeit zwischen Rechtskraft und Neubeginn. Gegenlesart: nur eine Strafe
   in der neuen Frist (`neue_strafe_vor_neubeginn`).
 
-**Annahmen:** Rechtskraft ab 1995 (die Tageszählung beginnt im Jahr 2000). Nicht eingerechnete Zeiten sind volle Tage ohne Überschneidung. Die Fassung vor 2008 zählt die Zeit beim Höchstgericht mit; ob lit e auch Zeiten vor 2008 erfasst, sagt § 265 nicht, der Parameter `recht` ist deshalb eine Eingabe.
+**Annahmen:** Rechtskraft ab 1995 (ein früheres Jahr braucht das Modul nicht). Nicht eingerechnete Zeiten sind volle Tage ohne Überschneidung. Die Fassung vor 2008 zählt die Zeit beim Höchstgericht mit; ob lit e auch Zeiten vor 2008 erfasst, sagt § 265 nicht, der Parameter `recht` ist deshalb eine Eingabe.
 
 ## Nicht modelliert
 

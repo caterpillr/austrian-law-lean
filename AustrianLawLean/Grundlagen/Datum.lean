@@ -3,7 +3,7 @@
 
 Dieses Modul enthält keine Gesetzeszitate. Es ist das reine Kalendermodul des Repositories (Issue #82):
 der Datumstyp `Grundlagen.Datum` (Jahr, Monat, Tag im gregorianischen Kalender), die Gültigkeit, die
-kalendarische Ordnung, `folgetag` und `vortag`, die Tageszählung `toTag` (Tage ab dem 1. 1. 2000, Tag 0, ein
+kalendarische Ordnung, `folgetag` und `vortag`, die Tageszählung `toTag` (Tage ab dem 1. 1. 1600, Tag 0, ein
 Samstag) samt Umkehrung `ofTag`, `wochentag`, `plusTage` und die Monatsrechnung mit Klemmregel
 (`plusMonate`, `plusJahre`: fehlt der Tag im Zielmonat, gilt der letzte Tag des Monats). Die Normen, die diese
 Rechnung verlangen, stehen in den Modulen, die sie verwenden: § 902 Abs 2 ABGB in `Grundlagen/Lebensalter.lean`,
@@ -15,7 +15,7 @@ monatsgenau verwendet.
 
 ## Befunde
 
-* **Streng monoton (`toTag_lt`):** Für gültige Daten ab dem Jahr 2000 folgt aus `lt a b` die Ungleichung
+* **Streng monoton (`toTag_lt`):** Für gültige Daten ab dem Jahr 1600 folgt aus `lt a b` die Ungleichung
   `toTag a < toTag b`. `toTag_folgetag`: Der Folgetag hat die nächste Tageszahl, über
   Monatsende und Jahreswechsel; `vortag_folgetag`: `vortag` macht `folgetag` rückgängig.
 * **Monatsfrist klemmt (`plusMonate_klemmt`):** Das Ergebnis von `plusMonate` ist für gültige Daten wieder
@@ -23,23 +23,23 @@ monatsgenau verwendet.
   Februar).
 * **Formel (`tageVorJahr`, `tageVorMonat`):** Die Tageszählung ist eine geschlossene Formel statt einer
   Summe über Jahre; das hält `decide` und Beweise klein.
-* **Umkehrung bewiesen (`ofTag_toTag`, `toTag_ofTag`, `ofTag_gueltig`):** Für jedes gültige Datum ab 2000 ist
-  `ofTag (toTag d) = d`, und für jede Tageszahl `t` ist `ofTag t` gültig, ab 2000 und hat die Tageszahl `t`.
-  Daraus: `toTag` ist auf gültigen Daten ab 2000 injektiv (`toTag_inj`), eine Frist von `n` Tagen endet genau
+* **Umkehrung bewiesen (`ofTag_toTag`, `toTag_ofTag`, `ofTag_gueltig`):** Für jedes gültige Datum ab 1600 ist
+  `ofTag (toTag d) = d`, und für jede Tageszahl `t` ist `ofTag t` gültig, ab 1600 und hat die Tageszahl `t`.
+  Daraus: `toTag` ist auf gültigen Daten ab 1600 injektiv (`toTag_inj`), eine Frist von `n` Tagen endet genau
   `n` Tageszahlen später (`toTag_plusTage`), und der Wochentag rückt um `n` weiter (`wochentag_plusTage`);
-  kalendarisch gilt beides für Daten ab 2000.
-* **Monatsfrist 28 bis 31 Tage (`monatsfrist_laenge`):** Für jedes gültige Datum ab 2000 liegt das
+  kalendarisch gilt beides für Daten ab 1600.
+* **Monatsfrist 28 bis 31 Tage (`monatsfrist_laenge`):** Für jedes gültige Datum ab 1600 liegt das
   rechnerische Ende einer Frist von einem Monat (`plusMonate d 1`, mit Klemmregel) mindestens 28 und
   höchstens 31 Tage später; beide Grenzen werden erreicht (`monatsfrist_grenzen`: 31. 1. 2023 bis 28. 2. 2023,
   16. 1. 2026 bis 16. 2. 2026). Nach der Verschiebung über freie Tage kann eine Monatsfrist länger sein
   (`BAO.Saeumnis.faelligkeit_beispiele`: Bekanntgabe 25. 11. 2026, Ende 28. 12. 2026, 33 Tage).
 * **Jahresfrist 365 oder 366 Tage (`jahresfrist_laenge`, `jahresfrist_grenzen`):** ebenso für `plusJahre d 1`
   (29. 2. 2024 bis 28. 2. 2025 sind 365 Tage, 1. 3. 2023 bis 1. 3. 2024 sind 366).
-* **Monatsrechnung monoton (`plusMonate_mono`):** Für gültige Daten ab 2000 und jede Zahl von Monaten endet die
+* **Monatsrechnung monoton (`plusMonate_mono`):** Für gültige Daten ab 1600 und jede Zahl von Monaten endet die
   Frist eines späteren Beginns rechnerisch nicht früher; wegen der Klemmregel nicht streng
   (`plusMonate_nicht_streng`: 30. und 31. Jänner 2023 plus ein Monat sind beide der 28. Februar 2023).
   Ebenso in der Zahl der Monate (`plusMonate_mono_monate`): Mehr Monate enden rechnerisch nicht früher.
-* **Frist von `n` Monaten, scharf bis 24 Monate (`monate_laenge`):** Für jedes gültige Datum ab 2000 und jedes `n` liegt das
+* **Frist von `n` Monaten, scharf bis 24 Monate (`monate_laenge`):** Für jedes gültige Datum ab 1600 und jedes `n` liegt das
   rechnerische Ende von `n` Monaten zwischen `monateUntergrenze n` und `monateObergrenze n` Tagen nach dem Beginn:
   zwei Monate 59 bis 62 Tage (nicht 56 bis 62, wie die einfache Schranke `28 · n` bis `31 · n` sagen würde), drei Monate
   89 bis 92, sechs Monate 181 bis 184. Die untere Schranke wird für jedes `n` bis 24 erreicht, die obere für jedes `n`
@@ -50,17 +50,17 @@ monatsgenau verwendet.
 
 ## Prüfung der Zählung
 
-* **Gegenüber der früheren Definition (Test, kein Beweis):** `AVG.Fristen.Datum.toTag` zählte mit einer
-  Summe über die Jahre (`List.foldl` über `List.range`). Ein einmaliger `#eval` in einer Testdatei
-  (inzwischen gelöscht) verglich beide Zählungen für alle 36 890 Tage der Jahre 2000 bis 2100: kein
-  Unterschied; ebenso für alle 182 987 Tage von 2000 bis 2500. Dasselbe `#eval` prüfte `ofTag (toTag d) = d`
-  für alle diese Tage und `toTag (ofTag t) = t` mit gültigem Ergebnis für die ersten 164 000 Tage ab 2000.
-* **Vor dem Jahr 2000:** `toTag` zählt dann nur den Tag im Jahr (die Jahre vor 2000 gehen mit 0 ein), wie
-  die frühere Definition auch (`toTag ⟨1999, 12, 31⟩ = 364`). Nicht streng monoton und `ofTag` ist dort nicht
-  die Umkehrung. Per `grep` über alle Datumsliterale mit Jahr vor 2000 sind das nur Geburtsdaten,
-  die an `lebensalter` und `geburtstag` gehen (die rechnen ohne `toTag`), nicht an Fristen.
+* **Gegenüber den früheren Definitionen (Test, kein Beweis):** `AVG.Fristen.Datum.toTag` zählte mit einer
+  Summe über die Jahre ab 2000. Ein einmaliger `#eval` in einer Testdatei (inzwischen gelöscht) verglich beide
+  Zählungen für alle Tage der Jahre 2000 bis 2500: kein Unterschied. Bis Dezember 2026 begann die Zählung am
+  1. 1. 2000 und schnitt frühere Jahre ab; seither beginnt sie am 1. 1. 1600. 1600 ist wie 2000 durch 400 teilbar,
+  und der 1. 1. 1600 ist wie der 1. 1. 2000 ein Samstag (146 097 Tage früher, durch 7 teilbar), die Formeln
+  blieben darum gleich.
+* **Vor dem Jahr 1600:** `toTag` zählt dann nur den Tag im Jahr (die Jahre vor 1600 gehen mit 0 ein); nicht streng
+  monoton und `ofTag` ist dort nicht die Umkehrung. Der gregorianische Kalender gilt in Österreich seit Oktober
+  1583, die Zählung ab 1600 ist daher unbedenklich.
 * **Umkehrung `ofTag`:** Allgemein bewiesen (`ofTag_toTag`, `ofTag_spec`; seit 10. 12. 2026, vorher nur an
-  Randfällen und mit dem `#eval` oben geprüft). Der Beweis gleicht die Jahresschätzung in `ofTag` (400 Jahre sind
+  Randfällen und mit einem `#eval` geprüft). Der Beweis gleicht die Jahresschätzung in `ofTag` (400 Jahre sind
   146 097 Tage) mit der Formel `tageVorJahr` ab: Diese weicht von `146097 * y / 400` um weniger als zwei Tage ab
   (`tageVorJahr_unten`, `tageVorJahr_oben`), darum liegt die Schätzung höchstens ein Jahr daneben, und die
   Berichtigung in `ofTag` trifft das richtige Jahr (`ofTagJahr_spec`). Die Beispiele an Randfällen unten
@@ -70,7 +70,8 @@ monatsgenau verwendet.
 
 * Uhrzeiten (siehe `Grundlagen/Uhrzeit.lean`), Zeitzonen, Kalenderwechsel vor dem gregorianischen Kalender,
   Sonn- und Feiertage (Kalender mit Feiertagen: `AVG/Fristen.lean`).
-* `plusTage` und `ofTag` gelten für Tageszahlen ab 2000, also für Daten ab dem 1. 1. 2000.
+* `plusTage` und `ofTag` gelten für Tageszahlen ab 0, also für Daten ab dem 1. 1. 1600. Daten davor (und der
+  julianische Kalender) sind nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -199,12 +200,12 @@ def vortag (d : Datum) : Datum :=
 
 /-! ## Tageszählung -/
 
-/-- Zahl der Tage vom 1. 1. 2000 bis zum 1. 1. des Jahres `j` (für `j ≥ 2000`; für frühere Jahre 0).
-    Geschlossene Formel der gregorianischen Schaltjahrregel. Sie zählt die Schaltjahre ab 2000 mit
-    `(y + 3) / 4 - (y + 99) / 100 + (y + 399) / 400` für `y = j - 2000`; das stimmt, weil 2000 durch 400
+/-- Zahl der Tage vom 1. 1. 1600 bis zum 1. 1. des Jahres `j` (für `j ≥ 1600`; für frühere Jahre 0).
+    Geschlossene Formel der gregorianischen Schaltjahrregel. Sie zählt die Schaltjahre ab 1600 mit
+    `(y + 3) / 4 - (y + 99) / 100 + (y + 399) / 400` für `y = j - 1600`; das stimmt, weil 1600 durch 400
     teilbar ist und die Schaltjahrregel sich alle 400 Jahre wiederholt. -/
 def tageVorJahr (j : Nat) : Nat :=
-  365 * (j - 2000) + (j - 2000 + 3) / 4 - (j - 2000 + 99) / 100 + (j - 2000 + 399) / 400
+  365 * (j - 1600) + (j - 1600 + 3) / 4 - (j - 1600 + 99) / 100 + (j - 1600 + 399) / 400
 
 /-- Zahl der Tage vom 1. Jänner bis zum Anfang des Monats `m` im Jahr `j` (für `m` von 1 bis 12;
     für größere `m` die Länge des ganzen Jahres). -/
@@ -224,27 +225,27 @@ def tageVorMonat (j m : Nat) : Nat :=
     | 12 => 334
     | _ => 365) + (if 3 ≤ m && schaltjahr j then 1 else 0)
 
-/-- Tageszahl ab dem 1. Jänner 2000 (Tag 0, ein Samstag). Für Jahre vor 2000 ist die Jahreszählung
+/-- Tageszahl ab dem 1. Jänner 1600 (Tag 0, ein Samstag). Für Jahre vor 1600 ist die Jahreszählung
     nach unten auf 0 abgeschnitten (es zählt nur der Tag im Jahr); sinnvoll ist `toTag` ab dem
-    Jahr 2000. -/
+    Jahr 1600. -/
 def toTag (d : Datum) : Nat :=
   tageVorJahr d.jahr + tageVorMonat d.jahr d.monat + d.tag - 1
 
-/-- Wochentag als Zahl: 0 Montag bis 6 Sonntag (Tag 0, der 1. Jänner 2000, war ein Samstag). -/
+/-- Wochentag als Zahl: 0 Montag bis 6 Sonntag (Tag 0, der 1. Jänner 1600, war ein Samstag). -/
 def wochentag (d : Datum) : Nat := (toTag d + 5) % 7
 
-/-- Das Kalenderdatum zur Tageszahl `t` ab dem 1. 1. 2000 (Umkehrung von `toTag` für Jahre ab 2000).
+/-- Das Kalenderdatum zur Tageszahl `t` ab dem 1. 1. 1600 (Umkehrung von `toTag` für Jahre ab 1600).
     Das Jahr wird aus dem Mittelwert von 146 097 Tagen je 400 Jahren geschätzt und um höchstens ein
     Jahr berichtigt, den Monat zählt `tageVorMonat` ab; keine Schleife, damit `decide` flach bleibt. -/
 def ofTag (t : Nat) : Datum :=
-  let j0 := 2000 + t * 400 / 146097
+  let j0 := 1600 + t * 400 / 146097
   let j := if tageVorJahr (j0 + 1) ≤ t then j0 + 1 else if t < tageVorJahr j0 then j0 - 1 else j0
   let dj := t - tageVorJahr j
   let z := fun k => if tageVorMonat j k ≤ dj then 1 else 0
   let m := 1 + z 2 + z 3 + z 4 + z 5 + z 6 + z 7 + z 8 + z 9 + z 10 + z 11 + z 12
   ⟨j, m, dj - tageVorMonat j m + 1⟩
 
-/-- Das Datum `n` Tage nach `d` (über die Tageszählung; für Jahre ab 2000). -/
+/-- Das Datum `n` Tage nach `d` (über die Tageszählung; für Jahre ab 1600). -/
 def plusTage (d : Datum) (n : Nat) : Datum := ofTag (toTag d + n)
 
 /-- Das Datum `n` Monate nach `d` mit Klemmregel: fehlt der Tag im Zielmonat, der letzte Tag dieses
@@ -259,6 +260,9 @@ def plusMonate (d : Datum) (n : Nat) : Datum :=
 def plusJahre (d : Datum) (n : Nat) : Datum := plusMonate d (12 * n)
 
 /-! ## Sätze zur Tageszählung -/
+
+/-- Ein Jahr ab 2000 ist erst recht ein Jahr ab 1600 (für Aufrufer, die ihre Aussagen ab 2000 führen). -/
+theorem ab1600 {j : Nat} (h : 2000 ≤ j) : 1600 ≤ j := Nat.le_trans (by decide) h
 
 theorem tageImMonat_pos (j m : Nat) (h1 : 1 ≤ m) (h2 : m ≤ 12) : 1 ≤ tageImMonat j m := by
   match m, h1, h2 with
@@ -290,7 +294,7 @@ theorem tageVorMonat_dezember (j : Nat) :
     tageVorMonat j 12 + 31 = if schaltjahr j then 366 else 365 := by
   cases h : schaltjahr j <;> simp [tageVorMonat, h]
 
-theorem tageVorJahr_succ (y : Nat) (hy : 2000 ≤ y) :
+theorem tageVorJahr_succ (y : Nat) (hy : 1600 ≤ y) :
     tageVorJahr (y + 1) = tageVorJahr y + (if schaltjahr y then 366 else 365) := by
   by_cases h : schaltjahr y = true
   · simp only [h, ↓reduceIte]
@@ -304,7 +308,7 @@ theorem tageVorJahr_succ (y : Nat) (hy : 2000 ≤ y) :
     simp at h'
     obtain ⟨h1 | h1, h2⟩ := h' <;> omega
 
-theorem tageVorJahr_mono (a b : Nat) (ha : 2000 ≤ a) (h : a ≤ b) :
+theorem tageVorJahr_mono (a b : Nat) (ha : 1600 ≤ a) (h : a ≤ b) :
     tageVorJahr a ≤ tageVorJahr b := by
   have key : ∀ k, tageVorJahr a ≤ tageVorJahr (a + k) := by
     intro k
@@ -333,10 +337,10 @@ theorem tageImJahr_le (d : Datum) (hd : d.gueltig = true) :
       omega
   omega
 
-/-- Die Tageszählung ist auf gültigen Daten ab 2000 streng monoton bezüglich der kalendarischen
+/-- Die Tageszählung ist auf gültigen Daten ab 1600 streng monoton bezüglich der kalendarischen
     Ordnung `lt`. -/
 theorem toTag_lt (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true)
-    (h2000 : 2000 ≤ a.jahr) (hlt : lt a b = true) : toTag a < toTag b := by
+    (h1600 : 1600 ≤ a.jahr) (hlt : lt a b = true) : toTag a < toTag b := by
   have hla := tageImJahr_le a ha
   have hlb := tageImJahr_le b hb
   have ha' := ha
@@ -346,7 +350,7 @@ theorem toTag_lt (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true)
   unfold toTag
   rcases hlt with hj | ⟨hj, hm | ⟨hm, ht⟩⟩
   · -- späteres Jahr
-    have h1 := tageVorJahr_succ a.jahr h2000
+    have h1 := tageVorJahr_succ a.jahr h1600
     have h2 := tageVorJahr_mono (a.jahr + 1) b.jahr (by omega) (by omega)
     have h4 : (if schaltjahr a.jahr then 366 else 365) = 366 ∨ (if schaltjahr a.jahr then 366 else 365) = 365 := by
       split <;> simp
@@ -361,8 +365,8 @@ theorem toTag_lt (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true)
   · rw [hj, hm]
     omega
 
-/-- Der Folgetag hat die nächste Tageszahl (für gültige Daten ab 2000). -/
-theorem toTag_folgetag (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+/-- Der Folgetag hat die nächste Tageszahl (für gültige Daten ab 1600). -/
+theorem toTag_folgetag (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     toTag (folgetag d) = toTag d + 1 := by
   have hl := tageImJahr_le d hd
   have hd' := hd
@@ -381,7 +385,7 @@ theorem toTag_folgetag (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.j
       omega
     · have hm' : d.monat = 12 := by omega
       simp only [ht, hm, ite_false, toTag]
-      have h5 := tageVorJahr_succ d.jahr h2000
+      have h5 := tageVorJahr_succ d.jahr h1600
       have h6 := tageVorMonat_dezember d.jahr
       have h8 : tageVorMonat (d.jahr + 1) 1 = 0 := by simp [tageVorMonat]
       rw [hm'] at ht'
@@ -437,48 +441,48 @@ Die Jahresschätzung in `ofTag` liegt nie mehr als ein Jahr daneben: Mit `y = t 
 (`tageVorJahr_unten`, `tageVorJahr_oben`). Daraus folgt, dass `ofTag` für jede Tageszahl das richtige Jahr
 wählt (`ofTagJahr_spec`), dann den richtigen Monat (`ofTagMonat_eq`, `monat_existiert`). -/
 
-/-- Untere Schranke der Jahreszählung: Nach `y` Jahren ab 2000 sind mindestens `146097 * y / 400 - 1` Tage
-    vergangen (in ganzen Zahlen: `146097 * y ≤ 400 * tageVorJahr (2000 + y) + 396`). -/
-theorem tageVorJahr_unten (y : Nat) : 146097 * y ≤ 400 * tageVorJahr (2000 + y) + 396 := by
+/-- Untere Schranke der Jahreszählung: Nach `y` Jahren ab 1600 sind mindestens `146097 * y / 400 - 1` Tage
+    vergangen (in ganzen Zahlen: `146097 * y ≤ 400 * tageVorJahr (1600 + y) + 396`). -/
+theorem tageVorJahr_unten (y : Nat) : 146097 * y ≤ 400 * tageVorJahr (1600 + y) + 396 := by
   simp only [tageVorJahr]
   omega
 
-/-- Obere Schranke der Jahreszählung: Nach `y` Jahren ab 2000 sind höchstens `146097 * y / 400 + 2` Tage
-    vergangen (in ganzen Zahlen: `400 * tageVorJahr (2000 + y) ≤ 146097 * y + 699`). -/
-theorem tageVorJahr_oben (y : Nat) : 400 * tageVorJahr (2000 + y) ≤ 146097 * y + 699 := by
+/-- Obere Schranke der Jahreszählung: Nach `y` Jahren ab 1600 sind höchstens `146097 * y / 400 + 2` Tage
+    vergangen (in ganzen Zahlen: `400 * tageVorJahr (1600 + y) ≤ 146097 * y + 699`). -/
+theorem tageVorJahr_oben (y : Nat) : 400 * tageVorJahr (1600 + y) ≤ 146097 * y + 699 := by
   simp only [tageVorJahr]
   omega
 
 /-- Das Jahr, das `ofTag` für die Tageszahl `t` wählt (dieselbe Rechnung wie in `ofTag`, als eigene
     Definition für die Beweise; `ofTag_eq`). -/
 def ofTagJahr (t : Nat) : Nat :=
-  let j0 := 2000 + t * 400 / 146097
+  let j0 := 1600 + t * 400 / 146097
   if tageVorJahr (j0 + 1) ≤ t then j0 + 1 else if t < tageVorJahr j0 then j0 - 1 else j0
 
 /-- Das von `ofTag` gewählte Jahr ist richtig: Es beginnt nicht nach dem Tag `t`, und das folgende Jahr
-    beginnt nach ihm; es ist nie vor 2000. Gilt für jede Tageszahl `t`. -/
+    beginnt nach ihm; es ist nie vor 1600. Gilt für jede Tageszahl `t`. -/
 theorem ofTagJahr_spec (t : Nat) :
-    2000 ≤ ofTagJahr t ∧ tageVorJahr (ofTagJahr t) ≤ t ∧ t < tageVorJahr (ofTagJahr t + 1) := by
+    1600 ≤ ofTagJahr t ∧ tageVorJahr (ofTagJahr t) ≤ t ∧ t < tageVorJahr (ofTagJahr t + 1) := by
   have hy1 : 146097 * (t * 400 / 146097) ≤ 400 * t := by omega
   have hy2 : 400 * t < 146097 * (t * 400 / 146097 + 1) := by omega
   generalize hy : t * 400 / 146097 = y at hy1 hy2
   simp only [ofTagJahr, hy]
-  by_cases h1 : tageVorJahr (2000 + y + 1) ≤ t
+  by_cases h1 : tageVorJahr (1600 + y + 1) ≤ t
   · simp only [h1, ↓reduceIte]
     have := tageVorJahr_unten (y + 2)
-    rw [show 2000 + (y + 2) = 2000 + y + 1 + 1 by omega] at this
+    rw [show 1600 + (y + 2) = 1600 + y + 1 + 1 by omega] at this
     exact ⟨by omega, trivial, by omega⟩
   · simp only [h1, ↓reduceIte]
-    by_cases h2 : t < tageVorJahr (2000 + y)
+    by_cases h2 : t < tageVorJahr (1600 + y)
     · simp only [h2, ↓reduceIte]
       have hy0 : 1 ≤ y := by
         rcases Nat.eq_zero_or_pos y with h | h
         · subst h; simp [tageVorJahr] at h2
         · exact h
       have := tageVorJahr_oben (y - 1)
-      rw [show 2000 + (y - 1) = 2000 + y - 1 by omega] at this
+      rw [show 1600 + (y - 1) = 1600 + y - 1 by omega] at this
       refine ⟨by omega, by omega, ?_⟩
-      rw [show 2000 + y - 1 + 1 = 2000 + y by omega]
+      rw [show 1600 + y - 1 + 1 = 1600 + y by omega]
       exact h2
     · simp only [h2, ↓reduceIte]
       omega
@@ -551,10 +555,10 @@ theorem ofTag_eq (t : Nat) :
         tageVorMonat (ofTagJahr t) (ofTagMonat (ofTagJahr t) (t - tageVorJahr (ofTagJahr t))) + 1⟩ := by
   rfl
 
-/-- **Umkehrung, erste Richtung:** Für jede Tageszahl `t` ist `ofTag t` ein gültiges Datum ab dem Jahr 2000,
+/-- **Umkehrung, erste Richtung:** Für jede Tageszahl `t` ist `ofTag t` ein gültiges Datum ab dem Jahr 1600,
     und seine Tageszahl ist wieder `t`. -/
 theorem ofTag_spec (t : Nat) :
-    (ofTag t).gueltig = true ∧ 2000 ≤ (ofTag t).jahr ∧ toTag (ofTag t) = t := by
+    (ofTag t).gueltig = true ∧ 1600 ≤ (ofTag t).jahr ∧ toTag (ofTag t) = t := by
   rw [ofTag_eq]
   obtain ⟨hj, hlo, hhi⟩ := ofTagJahr_spec t
   generalize ofTagJahr t = j at *
@@ -566,6 +570,25 @@ theorem ofTag_spec (t : Nat) :
   rw [ofTagMonat_eq j _ m h1 h2 h3 h4]
   simp only [gueltig, toTag, Bool.and_eq_true, decide_eq_true_eq]
   refine ⟨⟨⟨⟨h1, h2⟩, by omega⟩, by omega⟩, hj, by omega⟩
+
+/-- Liegt die Tageszahl nicht vor dem Anfang des Jahres `j`, so liegt `ofTag t` im Jahr `j` oder
+    später. -/
+theorem jahr_le_ofTag (t j : Nat) (h : tageVorJahr j ≤ t) : j ≤ (ofTag t).jahr := by
+  have e : (ofTag t).jahr = ofTagJahr t := rfl
+  obtain ⟨h0, _, hhi⟩ := ofTagJahr_spec t
+  rw [e]
+  rcases Nat.lt_or_ge (ofTagJahr t) j with hlt | hge
+  · have := tageVorJahr_mono (ofTagJahr t + 1) j (by omega) (by omega)
+    omega
+  · exact hge
+
+/-- `plusTage` führt nie in ein früheres Jahr (gültige Daten). -/
+theorem jahr_le_plusTage (d : Datum) (n : Nat) (hd : d.gueltig = true) :
+    d.jahr ≤ (plusTage d n).jahr := by
+  simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hd
+  refine jahr_le_ofTag _ _ ?_
+  simp only [toTag]
+  omega
 
 /-- Für jede Tageszahl `t`: `toTag (ofTag t) = t`. -/
 theorem toTag_ofTag (t : Nat) : toTag (ofTag t) = t := (ofTag_spec t).2.2
@@ -584,9 +607,9 @@ theorem tag_le_31 (d : Datum) (hd : d.gueltig = true) : d.tag ≤ 31 := by
   | 0 => omega
   | n + 13 => omega
 
-/-- Zwei gültige Daten ab 2000 mit derselben Tageszahl sind gleich: `toTag` ist dort injektiv. -/
+/-- Zwei gültige Daten ab 1600 mit derselben Tageszahl sind gleich: `toTag` ist dort injektiv. -/
 theorem toTag_inj (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true)
-    (ha2 : 2000 ≤ a.jahr) (hb2 : 2000 ≤ b.jahr) (h : toTag a = toTag b) : a = b := by
+    (ha2 : 1600 ≤ a.jahr) (hb2 : 1600 ≤ b.jahr) (h : toTag a = toTag b) : a = b := by
   have hta := tag_le_31 a ha
   have htb := tag_le_31 b hb
   have ha' := ha
@@ -608,17 +631,17 @@ theorem toTag_inj (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true)
   · have := toTag_lt b a hb ha hb2 ((lt_iff_schluessel b a hb ha).2 hgt)
     omega
 
-/-- **Umkehrung, zweite Richtung:** Für jedes gültige Datum ab dem Jahr 2000 gilt `ofTag (toTag d) = d`.
+/-- **Umkehrung, zweite Richtung:** Für jedes gültige Datum ab dem Jahr 1600 gilt `ofTag (toTag d) = d`.
     Damit ist die frühere Prüfung an Randfällen und mit `#eval` (siehe Dateikopf) durch einen Beweis ersetzt. -/
-theorem ofTag_toTag (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+theorem ofTag_toTag (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     ofTag (toTag d) = d := by
   obtain ⟨h1, h2, h3⟩ := ofTag_spec (toTag d)
-  exact toTag_inj _ _ h1 hd h2 h2000 h3
+  exact toTag_inj _ _ h1 hd h2 h1600 h3
 
-/-- **Gegenrichtung von `toTag_lt`:** Hat `a` eine kleinere Tageszahl als `b` (beide gültig, `b` ab 2000), so liegt
+/-- **Gegenrichtung von `toTag_lt`:** Hat `a` eine kleinere Tageszahl als `b` (beide gültig, `b` ab 1600), so liegt
     `a` kalendarisch vor `b`. Damit lassen sich Aussagen über Tageszahlen (etwa die Länge von Fristen) in Aussagen
     über `lt` übersetzen (verwendet in `LAG.Urlaub.rechnerisch_abgelaufen_gdw`). -/
-theorem lt_of_toTag_lt (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (hb2 : 2000 ≤ b.jahr)
+theorem lt_of_toTag_lt (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (hb2 : 1600 ≤ b.jahr)
     (h : toTag a < toTag b) : lt a b = true := by
   rcases Nat.lt_trichotomy a.schluessel b.schluessel with hlt | heq | hgt
   · exact (lt_iff_schluessel a b ha hb).2 hlt
@@ -651,31 +674,30 @@ example : lt ⟨2026, 2, 28⟩ ⟨2026, 3, 1⟩ = true :=
 
 /-- Eine Frist von `n` Tagen ab `d` endet genau `n` Tageszahlen später (auch über Monats-, Jahres- und
     Jahrhundertgrenzen). Als Aussage über Tageszahlen gilt das für jedes Datum `d`; kalendarisch sinnvoll ist es
-    nur für Daten ab 2000, weil `toTag` vorher nur den Tag im Jahr zählt (Kopf, „Vor dem Jahr 2000“): etwa ist
-    `plusTage ⟨1999, 12, 31⟩ 1` der 31. 12. 2000. -/
+    nur für Daten ab 1600, weil `toTag` vorher nur den Tag im Jahr zählt (Kopf, „Vor dem Jahr 1600“). -/
 theorem toTag_plusTage (d : Datum) (n : Nat) : toTag (plusTage d n) = toTag d + n :=
   toTag_ofTag _
 
-/-- `plusTage` liefert für jedes Datum und jedes `n` ein gültiges Datum (ab 2000; für Anfangsdaten vor 2000
+/-- `plusTage` liefert für jedes Datum und jedes `n` ein gültiges Datum (ab 1600; für Anfangsdaten vor 1600
     nicht das kalendarisch richtige, siehe `toTag_plusTage`). -/
 theorem plusTage_gueltig (d : Datum) (n : Nat) : (plusTage d n).gueltig = true :=
   ofTag_gueltig _
 
-/-- Null Tage nach einem gültigen Datum ab 2000 ist das Datum selbst. -/
-theorem plusTage_null (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+/-- Null Tage nach einem gültigen Datum ab 1600 ist das Datum selbst. -/
+theorem plusTage_null (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     plusTage d 0 = d := by
   simp only [plusTage, Nat.add_zero]
-  exact ofTag_toTag d hd h2000
+  exact ofTag_toTag d hd h1600
 
 /-- Der Wochentag rückt mit jedem Tag um eins weiter: `n` Tage nach `d` ist der Wochentag
     `(wochentag d + n) % 7`; insbesondere ist sieben Tage später derselbe Wochentag (Rechnung über Tageszahlen,
-    kalendarisch für Daten ab 2000, siehe `toTag_plusTage`). -/
+    kalendarisch für Daten ab 1600, siehe `toTag_plusTage`). -/
 theorem wochentag_plusTage (d : Datum) (n : Nat) :
     wochentag (plusTage d n) = (wochentag d + n) % 7 := by
   simp only [wochentag, toTag_plusTage]
   omega
 
-/-! ## Länge von Monats- und Jahresfristen (für alle Daten ab 2000) -/
+/-! ## Länge von Monats- und Jahresfristen (für alle Daten ab 1600) -/
 
 /-- Ein Monat hat 28 bis 31 Tage. -/
 theorem tageImMonat_28_31 (j m : Nat) (h1 : 1 ≤ m) (h2 : m ≤ 12) :
@@ -685,13 +707,13 @@ theorem tageImMonat_28_31 (j m : Nat) (h1 : 1 ≤ m) (h2 : m ≤ 12) :
   | 4, _, _ | 6, _, _ | 9, _, _ | 11, _, _ => simp [tageImMonat]
   | 2, _, _ => simp only [tageImMonat]; split <;> omega
 
-/-- **Eine Monatsfrist ist 28 bis 31 Tage lang.** Für jedes gültige Datum `d` ab 2000 liegt
+/-- **Eine Monatsfrist ist 28 bis 31 Tage lang.** Für jedes gültige Datum `d` ab 1600 liegt
     `plusMonate d 1` (der Tag gleicher Zahl im nächsten Monat, sonst dessen letzter Tag: § 902 Abs 2 ABGB,
     § 32 Abs 2 AVG, § 108 Abs 2 BAO, siehe dort) mindestens 28 und höchstens 31 Tage nach `d`. Gemeint ist das
     rechnerische Ende, vor der Verschiebung, wenn es auf einen Samstag, Sonntag, gesetzlichen Feiertag,
     Karfreitag oder 24. Dezember fällt (§ 33 Abs 2 AVG, § 108 Abs 3 BAO); danach kann die Frist länger sein als
     31 Tage. Beide Grenzen werden erreicht (`monatsfrist_grenzen`). -/
-theorem monatsfrist_laenge (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+theorem monatsfrist_laenge (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     toTag d + 28 ≤ toTag (plusMonate d 1) ∧ toTag (plusMonate d 1) ≤ toTag d + 31 := by
   have hd' := hd
   simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hd'
@@ -712,7 +734,7 @@ theorem monatsfrist_laenge (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤
     have hp : plusMonate d 1 = ⟨d.jahr + 1, 1, min d.tag 31⟩ := by
       simp [plusMonate, hm', tageImMonat]
     rw [hp]
-    have hs := tageVorJahr_succ d.jahr h2000
+    have hs := tageVorJahr_succ d.jahr h1600
     have hz := tageVorMonat_dezember d.jahr
     have h0 : tageVorMonat (d.jahr + 1) 1 = 0 := by simp [tageVorMonat]
     simp only [toTag, h0, hm']
@@ -738,12 +760,12 @@ theorem lt_of_monatsindex (a b : Datum) (ha : a.monat ≤ 12) (hb1 : 1 ≤ b.mon
     have h2 : a.monat < b.monat := by omega
     simp [h1, h2]
 
-/-- **Monotonie der Monatsrechnung:** Liegt `a` nicht nach `b` (beide gültig, `a` ab 2000), so liegt
+/-- **Monotonie der Monatsrechnung:** Liegt `a` nicht nach `b` (beide gültig, `a` ab 1600), so liegt
     `plusMonate a n` nicht nach `plusMonate b n`, für jede Zahl `n` von Monaten: Wer später beginnt, dessen
     Monatsfrist endet rechnerisch nicht früher. Wegen der Klemmregel kann sie gleich enden (31. und 30. Jänner
     plus ein Monat sind beide der 28. Februar 2023). -/
 theorem plusMonate_mono (a b : Datum) (n : Nat) (ha : a.gueltig = true) (hb : b.gueltig = true)
-    (h2000 : 2000 ≤ a.jahr) (hle : le a b = true) :
+    (h1600 : 1600 ≤ a.jahr) (hle : le a b = true) :
     toTag (plusMonate a n) ≤ toTag (plusMonate b n) := by
   have ha' := ha
   have hb' := hb
@@ -762,9 +784,9 @@ theorem plusMonate_mono (a b : Datum) (n : Nat) (ha : a.gueltig = true) (hb : b.
     have := toTag_lt _ _ hka hkb (by simp only [plusMonate]; omega) hlt
     omega
 
-/-- **Monotonie in der Zahl der Monate:** Für ein gültiges Datum `d` ab 2000 endet eine Frist von mehr Monaten
+/-- **Monotonie in der Zahl der Monate:** Für ein gültiges Datum `d` ab 1600 endet eine Frist von mehr Monaten
     rechnerisch nicht früher: Aus `n ≤ n'` folgt `toTag (plusMonate d n) ≤ toTag (plusMonate d n')`. -/
-theorem plusMonate_mono_monate (d : Datum) (n n' : Nat) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr)
+theorem plusMonate_mono_monate (d : Datum) (n n' : Nat) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr)
     (h : n ≤ n') : toTag (plusMonate d n) ≤ toTag (plusMonate d n') := by
   rcases Nat.eq_or_lt_of_le h with heq | hlt
   · rw [heq]; exact Nat.le_refl _
@@ -798,10 +820,10 @@ theorem tageImMonat_nicht_februar (j j' m : Nat) (h : m ≠ 2) : tageImMonat j m
   | 0, _ | 1, _ | 3, _ | 4, _ | 5, _ | 6, _ | 7, _ | 8, _ | 9, _ | 10, _ | 11, _ | 12, _ => rfl
   | n + 13, _ => rfl
 
-/-- **Eine Jahresfrist ist 365 oder 366 Tage lang.** Für jedes gültige Datum `d` ab 2000 liegt
+/-- **Eine Jahresfrist ist 365 oder 366 Tage lang.** Für jedes gültige Datum `d` ab 1600 liegt
     `plusJahre d 1` (derselbe Tag im nächsten Jahr, der 29. Februar wird zum 28. Februar) 365 oder 366 Tage
     nach `d` (rechnerisches Ende). Beide Grenzen werden erreicht (`jahresfrist_grenzen`). -/
-theorem jahresfrist_laenge (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+theorem jahresfrist_laenge (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     toTag d + 365 ≤ toTag (plusJahre d 1) ∧ toTag (plusJahre d 1) ≤ toTag d + 366 := by
   have hd' := hd
   simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hd'
@@ -812,7 +834,7 @@ theorem jahresfrist_laenge (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤
     rw [show d.jahr + (d.monat - 1 + 12 * 1) / 12 = d.jahr + 1 by omega,
       show (d.monat - 1 + 12 * 1) % 12 + 1 = d.monat by omega]
   rw [hp]
-  have hs := tageVorJahr_succ d.jahr h2000
+  have hs := tageVorJahr_succ d.jahr h1600
   simp only [toTag]
   have hx : ∀ x : Nat, (if 3 ≤ d.monat && schaltjahr x then 1 else 0) ≤ 1 := by
     intro x; split <;> omega
@@ -844,12 +866,12 @@ theorem jahresfrist_grenzen :
 `monatsfrist_laenge` und `jahresfrist_laenge` behandeln einen Monat und ein Jahr. Für `n` Monate ist die Schranke
 `28 · n` bis `31 · n` zwar richtig, aber ab zwei Monaten nicht scharf (zwei Monate sind 59 bis 62 Tage, nicht 56 bis 62).
 Die scharfen Schranken stehen in `monateUntergrenze` und `monateObergrenze`; `monate_laenge` beweist sie für jedes
-gültige Datum ab 2000 und jedes `n`, `monate_untergrenze_erreicht` und `monate_obergrenze_erreicht` zeigen, für welche
+gültige Datum ab 1600 und jedes `n`, `monate_untergrenze_erreicht` und `monate_obergrenze_erreicht` zeigen, für welche
 `n` sie erreicht werden. -/
 
-/-- Ein Jahr weiter im selben Monat (Jahr `j` ab 2000, Tag `t`, mit Klemmregel in beiden Jahren) sind es 365 oder 366 Tage, auch im Februar
+/-- Ein Jahr weiter im selben Monat (Jahr `j` ab 1600, Tag `t`, mit Klemmregel in beiden Jahren) sind es 365 oder 366 Tage, auch im Februar
     (29. Februar 2024 zum 28. Februar 2025: 365 Tage; 28. Februar 2023 mit `t = 29` zum 29. Februar 2024: 366 Tage). -/
-theorem jahr_weiter (j m t : Nat) (hj : 2000 ≤ j) (h1 : 1 ≤ m) (h2 : m ≤ 12) (ht : 1 ≤ t) :
+theorem jahr_weiter (j m t : Nat) (hj : 1600 ≤ j) (h1 : 1 ≤ m) (h2 : m ≤ 12) (ht : 1 ≤ t) :
     toTag ⟨j, m, min t (tageImMonat j m)⟩ + 365 ≤ toTag ⟨j + 1, m, min t (tageImMonat (j + 1) m)⟩ ∧
     toTag ⟨j + 1, m, min t (tageImMonat (j + 1) m)⟩ ≤ toTag ⟨j, m, min t (tageImMonat j m)⟩ + 366 := by
   have hs := tageVorJahr_succ j hj
@@ -862,11 +884,11 @@ theorem jahr_weiter (j m t : Nat) (hj : 2000 ≤ j) (h1 : 1 ≤ m) (h2 : m ≤ 1
     generalize schaltjahr (j + 1) = s2 at *
     cases s1 <;> cases s2 <;> simp at hs ⊢ <;> omega
 
-/-- **Zwölf Monate mehr sind 365 oder 366 Tage mehr.** Für jedes gültige Datum `d` ab 2000 und jedes `n` endet
+/-- **Zwölf Monate mehr sind 365 oder 366 Tage mehr.** Für jedes gültige Datum `d` ab 1600 und jedes `n` endet
     `plusMonate d (n + 12)` rechnerisch 365 oder 366 Tage nach `plusMonate d n`. Das gilt auch, wenn die Klemmregel in den
     beiden Zielmonaten verschieden greift (Beginn 29. Jänner 2023: plus ein Monat 28. Februar 2023, plus 13 Monate
     29. Februar 2024, 366 Tage später). -/
-theorem plusMonate_zwoelf_mehr (d : Datum) (n : Nat) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+theorem plusMonate_zwoelf_mehr (d : Datum) (n : Nat) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     toTag (plusMonate d n) + 365 ≤ toTag (plusMonate d (n + 12)) ∧
     toTag (plusMonate d (n + 12)) ≤ toTag (plusMonate d n) + 366 := by
   have hd' := hd
@@ -914,15 +936,15 @@ def monateObergrenze (n : Nat) : Nat := 366 * (n / 12) + monateObergrenzeRest (n
 
 /-- Die Schranken für weniger als zwölf Monate (Hilfssatz zu `monate_laenge`). Der Beweis geht alle Paare aus Monat des
     Beginns und Zahl der Monate durch, jeweils mit und ohne Schaltjahr im Beginn- und im Folgejahr. -/
-theorem monate_laenge_unter_zwoelf (d : Datum) (n : Nat) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr)
+theorem monate_laenge_unter_zwoelf (d : Datum) (n : Nat) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr)
     (hn : n < 12) :
     toTag d + monateUntergrenzeRest n ≤ toTag (plusMonate d n) ∧
     toTag (plusMonate d n) ≤ toTag d + monateObergrenzeRest n := by
   obtain ⟨j, m, t⟩ := d
   simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hd
   obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hd
-  simp only at h1 h2 h3 h4 h2000
-  have hs := tageVorJahr_succ j h2000
+  simp only at h1 h2 h3 h4 h1600
+  have hs := tageVorJahr_succ j h1600
   obtain rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl :
       m = 1 ∨ m = 2 ∨ m = 3 ∨ m = 4 ∨ m = 5 ∨ m = 6 ∨ m = 7 ∨ m = 8 ∨ m = 9 ∨ m = 10 ∨ m = 11 ∨ m = 12 := by
     omega
@@ -938,23 +960,23 @@ theorem monate_laenge_unter_zwoelf (d : Datum) (n : Nat) (hd : d.gueltig = true)
     cases s1 <;> cases s2 <;> simp at hs h4 ⊢ <;> omega
 
 /-- **Eine Frist von `n` Monaten ist `monateUntergrenze n` bis `monateObergrenze n` Tage lang.** Für jedes gültige
-    Datum `d` ab 2000 und jede Zahl `n` von Monaten liegt das rechnerische Ende `plusMonate d n` (Klemmregel, siehe
+    Datum `d` ab 1600 und jede Zahl `n` von Monaten liegt das rechnerische Ende `plusMonate d n` (Klemmregel, siehe
     `monatsfrist_laenge`; vor der Verschiebung über freie Tage) mindestens `monateUntergrenze n` und höchstens
     `monateObergrenze n` Tage nach `d`: zwei Monate 59 bis 62 Tage, drei Monate 89 bis 92, sechs Monate 181 bis 184,
     18 Monate 546 bis 550. Für `n = 1` und `n = 12` sind das die Schranken von `monatsfrist_laenge` und
     `jahresfrist_laenge`. Erreicht werden die Schranken für `n` bis 24 (untere) bzw. bis 23 (obere), siehe
     `monate_untergrenze_erreicht`, `monate_obergrenze_erreicht`; für 24 Monate scharf: `zwei_jahre_laenge`. -/
-theorem monate_laenge (d : Datum) (n : Nat) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+theorem monate_laenge (d : Datum) (n : Nat) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     toTag d + monateUntergrenze n ≤ toTag (plusMonate d n) ∧
     toTag (plusMonate d n) ≤ toTag d + monateObergrenze n := by
   induction n using Nat.strongRecOn with
   | ind n ih =>
     by_cases hn : n < 12
-    · have h := monate_laenge_unter_zwoelf d n hd h2000 hn
+    · have h := monate_laenge_unter_zwoelf d n hd h1600 hn
       simp only [monateUntergrenze, monateObergrenze, Nat.div_eq_of_lt hn, Nat.mod_eq_of_lt hn]
       omega
     · have h := ih (n - 12) (by omega)
-      have hz := plusMonate_zwoelf_mehr d (n - 12) hd h2000
+      have hz := plusMonate_zwoelf_mehr d (n - 12) hd h1600
       rw [show n - 12 + 12 = n by omega] at hz
       have hu : monateUntergrenze n = monateUntergrenze (n - 12) + 365 := by
         simp only [monateUntergrenze]
@@ -1000,17 +1022,17 @@ theorem schaltjahre_abstand (j : Nat) (h : schaltjahr j = true) :
   omega
 
 /-- **Eine Frist von zwei Jahren (24 Monaten) ist 730 oder 731 Tage lang**, scharf (die allgemeine Schranke
-    `monateObergrenze 24` sagt 732): Für jedes gültige Datum `d` ab 2000 liegt `plusMonate d 24` (rechnerisches Ende,
+    `monateObergrenze 24` sagt 732): Für jedes gültige Datum `d` ab 1600 liegt `plusMonate d 24` (rechnerisches Ende,
     Klemmregel) mindestens 730 und höchstens 731 Tage nach `d`, weil Schaltjahre mindestens vier Jahre auseinander
     liegen (`schaltjahre_abstand`) und die Frist daher höchstens einen 29. Februar umfasst. Beide Grenzen werden
     erreicht (`zwei_jahre_grenzen`). -/
-theorem zwei_jahre_laenge (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+theorem zwei_jahre_laenge (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     toTag d + 730 ≤ toTag (plusMonate d 24) ∧ toTag (plusMonate d 24) ≤ toTag d + 731 := by
   obtain ⟨j, m, t⟩ := d
   simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hd
   obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hd
-  simp only at h1 h2 h3 h4 h2000
-  have hs1 := tageVorJahr_succ j h2000
+  simp only at h1 h2 h3 h4 h1600
+  have hs1 := tageVorJahr_succ j h1600
   have hs2 := tageVorJahr_succ (j + 1) (by omega)
   have hp : plusMonate ⟨j, m, t⟩ 24 = ⟨j + 1 + 1, m, min t (tageImMonat (j + 1 + 1) m)⟩ := by
     simp only [plusMonate, mk.injEq]
@@ -1042,14 +1064,19 @@ theorem zwei_jahre_grenzen :
 /-! ## Randfälle -/
 
 -- Monats- und Jahresenden, Schalttage, Jahrhundertjahr 2100
-example : toTag ⟨2000, 1, 1⟩ = 0 ∧ toTag ⟨2000, 12, 31⟩ = 365 ∧ toTag ⟨2001, 1, 1⟩ = 366 := by decide
+example : toTag ⟨1600, 1, 1⟩ = 0 ∧ toTag ⟨1600, 12, 31⟩ = 365 ∧ toTag ⟨1601, 1, 1⟩ = 366 ∧
+    toTag ⟨2000, 1, 1⟩ = 146097 := by decide
 example : toTag ⟨2028, 3, 1⟩ = toTag ⟨2028, 2, 29⟩ + 1 ∧ toTag ⟨2027, 3, 1⟩ = toTag ⟨2027, 2, 28⟩ + 1 ∧
     toTag ⟨2100, 3, 1⟩ = toTag ⟨2100, 2, 28⟩ + 1 ∧ toTag ⟨2400, 3, 1⟩ = toTag ⟨2400, 2, 29⟩ + 1 := by decide
-example : wochentag ⟨2026, 12, 4⟩ = 4 ∧ wochentag ⟨2000, 1, 1⟩ = 5 := by decide
+example : wochentag ⟨2026, 12, 4⟩ = 4 ∧ wochentag ⟨2000, 1, 1⟩ = 5 ∧ wochentag ⟨1600, 1, 1⟩ = 5 := by decide
+
+-- Daten vor 2000: Jahreswechsel 1999/2000, der 1. Mai 1960 ist ein Sonntag, 1900 war kein Schaltjahr
+example : plusTage ⟨1999, 12, 31⟩ 1 = ⟨2000, 1, 1⟩ ∧ wochentag ⟨1960, 5, 1⟩ = 6 ∧
+    (⟨1900, 2, 29⟩ : Datum).gueltig = false ∧ plusTage ⟨1900, 2, 28⟩ 1 = ⟨1900, 3, 1⟩ := by decide +kernel
 
 -- Umkehrung `ofTag`, Folge- und Vortag, Monatsfristen mit Klemmregel (31. Jänner plus ein Monat,
 -- 29. Februar plus 12 Monate, 28. Februar 2100 plus ein Tag); Kernel-`decide`, nur wenige Fälle
-example : ofTag 0 = ⟨2000, 1, 1⟩ ∧ ofTag 59 = ⟨2000, 2, 29⟩ ∧ ofTag 60 = ⟨2000, 3, 1⟩ ∧
+example : ofTag 0 = ⟨1600, 1, 1⟩ ∧ ofTag 59 = ⟨1600, 2, 29⟩ ∧ ofTag 60 = ⟨1600, 3, 1⟩ ∧ ofTag 146097 = ⟨2000, 1, 1⟩ ∧
     ofTag (toTag ⟨2024, 2, 29⟩) = ⟨2024, 2, 29⟩ ∧ ofTag (toTag ⟨2100, 2, 28⟩ + 1) = ⟨2100, 3, 1⟩ ∧
     ofTag (toTag ⟨2100, 12, 31⟩) = ⟨2100, 12, 31⟩ ∧ ofTag (toTag ⟨2100, 12, 31⟩ + 1) = ⟨2101, 1, 1⟩ ∧
     ofTag (toTag ⟨2400, 2, 29⟩) = ⟨2400, 2, 29⟩ := by decide +kernel

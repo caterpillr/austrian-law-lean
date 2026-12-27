@@ -276,7 +276,7 @@ theorem stimmabgabe_grenze : stimmabgabeFristZulaessig 7 = true ∧ stimmabgabeF
 
 /-! ## Einwendungen gegen das Wahlverzeichnis (§ 9 Abs 3 SchVG) -/
 
-/-- Die Tageszählung der Fristen beginnt am 1. Jänner 2000: Für frühere Tage gibt es kein Ergebnis (`offen`). -/
+/-- Die Fristen werden ab dem 1. Jänner 2000 gerechnet: Für frühere Tage gibt es kein Ergebnis (`offen`). -/
 def unzaehlbar (stichtag : Datum) : Bool := Datum.lt stichtag ⟨2000, 1, 1⟩
 
 /-- Eine vorwärts laufende Frist, deren Verschiebung der Text nicht regelt: offen zwischen dem rechnerischen letzten Tag und dem

@@ -70,7 +70,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 360 (3 Tr
 
 ## Befunde
 
-* **§ 361 mit §§ 354 und 355 (`hoechstTage361_erste_verfuegung`):** Für jeden Beginn ab dem Jahr 2000 begrenzen bei der ersten Haft immer die zwei Monate; die Gesamtdauer von sechs Monaten oder einem Jahr wirkt erst nach früherer Haft.
+* **§ 361 mit §§ 354 und 355 (`hoechstTage361_erste_verfuegung`):** Für jeden Beginn ab dem Jahr 1600 begrenzen bei der ersten Haft immer die zwei Monate; die Gesamtdauer von sechs Monaten oder einem Jahr wirkt erst nach früherer Haft.
 * **§ 361 gegen § 48 Abs 2 Satz 3 (`hoechstTage361_wie_48`, `entlassung361_gdw_48`):** Die Obergrenze je Strafverfügung nach § 354 rechnet für alle Tage wie die Haft nach § 48 in der Lesart, die § 361 übernimmt; bei zwei Monaten Haft ist genau dann zu entlassen, wenn die Haft nach § 48 nicht mehr andauern darf.
 * **§ 361 Satz 1 (`verhaengung361_ohne_beweis`):** Ohne Beweis des Sachverhalts, der die Strafe trägt, gibt es in keiner Sicht und auf keiner Grundlage eine Haft.
 * **§ 365 Satz 1 (`verhaftung360_gefahr`):** Bei naher und erheblicher Gefahr für die Gesundheit ist jede Verhaftung ausgeschlossen, gleich welcher Haftbefehl vorliegt.
@@ -345,8 +345,8 @@ theorem hoechstTage361_wie_48 (b : KalenderTag) (f : Nat) : hoechstTage361 .p354
   simp only [hoechstTage361, gesamt354, hoechstTage48, Handlung353.verfuegungTage361]
   split <;> simp
 
-/-- **§ 361 Satz 1 (für jeden Beginn ab 2000):** Ohne frühere Haft binden in beiden Fällen die zwei Monate, nie die Gesamtdauer: Die Gesamtdauer des § 354 und des § 355 wirkt erst ab der zweiten oder einer späteren Strafverfügung. -/
-theorem hoechstTage361_erste_verfuegung (g : Grundlage361) (b : KalenderTag) (h : 2000 ≤ b.val.jahr) :
+/-- **§ 361 Satz 1 (für jeden Beginn ab 1600):** Ohne frühere Haft binden in beiden Fällen die zwei Monate, nie die Gesamtdauer: Die Gesamtdauer des § 354 und des § 355 wirkt erst ab der zweiten oder einer späteren Strafverfügung. -/
+theorem hoechstTage361_erste_verfuegung (g : Grundlage361) (b : KalenderTag) (h : 1600 ≤ b.val.jahr) :
     hoechstTage361 g b 0 = some ((Datum.plusMonate b.val 2).toTag - b.val.toTag) := by
   have h6 := Datum.plusMonate_mono_monate b.val 2 6 b.property h (by omega)
   have h12 := Datum.plusMonate_mono_monate b.val 2 12 b.property h (by omega)
@@ -354,8 +354,8 @@ theorem hoechstTage361_erste_verfuegung (g : Grundlage361) (b : KalenderTag) (h 
   · simp [hoechstTage361, gesamt354, hoechstTage48, Handlung353.verfuegungTage361]; omega
   · simp [hoechstTage361, gesamt355, Handlung353.verfuegungTage361, Datum.plusJahre]; omega
 
-/-- **§ 361 Satz 1 (für jeden Beginn ab 2000, jede Grundlage und jeden Ausgang der Grundlage):** Ohne frühere Haft ist eine Haft von zwei Monaten nie zu lang: Ist der Sachverhalt bewiesen, bleibt es in beiden Sichten beim Ergebnis der Grundlage. -/
-theorem verhaengung361_zwei_monate (s : Sicht5b) (g : Grundlage361) (x : Ausgang) (b : KalenderTag) (h : 2000 ≤ b.val.jahr) :
+/-- **§ 361 Satz 1 (für jeden Beginn ab 1600, jede Grundlage und jeden Ausgang der Grundlage):** Ohne frühere Haft ist eine Haft von zwei Monaten nie zu lang: Ist der Sachverhalt bewiesen, bleibt es in beiden Sichten beim Ergebnis der Grundlage. -/
+theorem verhaengung361_zwei_monate (s : Sicht5b) (g : Grundlage361) (x : Ausgang) (b : KalenderTag) (h : 1600 ≤ b.val.jahr) :
     verhaengungNach361 s g x ⟨.ja, .ja⟩ ⟨2, 0⟩ b 0 = some x := by
   have m : (Strafe354.haft ⟨2, 0⟩).moeglich = true := by decide
   have e : (Dauer354.mk 2 0).tageAb b = (Datum.plusMonate b.val 2).toTag - b.val.toTag := rfl
@@ -415,8 +415,8 @@ theorem entlassung361_monatsende :
     entlassung361 (kt 2026 12 1) ⟨0, 0⟩ (kt 2026 12 1) = none ∧
     entlassung361 (kt 2026 12 1) ⟨0, 7⟩ (kt 2026 12 1) = some .nichtGeregelt := by decide +kernel
 
-/-- **§ 361 Satz 2 gegen § 48 Abs 2 Satz 3 (für jeden Beginn ab 2000 und jeden Tag):** Bei einer Haft von zwei Monaten ohne frühere Haft ist genau an den Tagen zu entlassen, an denen die Haft nach § 48 in der Lesart mit § 361 nicht mehr andauern darf. -/
-theorem entlassung361_gdw_48 (b t : KalenderTag) (h : 2000 ≤ b.val.jahr) :
+/-- **§ 361 Satz 2 gegen § 48 Abs 2 Satz 3 (für jeden Beginn ab 1600 und jeden Tag):** Bei einer Haft von zwei Monaten ohne frühere Haft ist genau an den Tagen zu entlassen, an denen die Haft nach § 48 in der Lesart mit § 361 nicht mehr andauern darf. -/
+theorem entlassung361_gdw_48 (b t : KalenderTag) (h : 1600 ≤ b.val.jahr) :
     entlassung361 b ⟨2, 0⟩ t = some .besteht ↔ haftAmNach48 .mit361 b t 0 none = some .ausgeschlossen := by
   have e : hoechstTage48 .mit361 b 0 = some ((Dauer354.mk 2 0).tageAb b) := by
     rw [← hoechstTage361_wie_48, hoechstTage361_erste_verfuegung .p354 b h]; rfl

@@ -73,7 +73,7 @@ beide gelesen); `ris.py judikatur "Behindertenpass Neuerungsverbot" --gericht Vf
   4. Jänner 2027, die sechs Wochen am Freitag, 15. Jänner 2027 (`beschwerde_beispiel`).
 * **Die Frist für die Beschwerdevorentscheidung ist im BBG immer länger als zwei Monate (`bve_laenger_als_zwei_monate`):** Zwölf
   Wochen sind 84 Tage, zwei Monate höchstens 62 Tage; auch nach der Verschiebung auf einen Werktag endet die Frist des BBG später
-  als die des § 14 Abs 1 VwGVG (für Beginn ab dem Jahr 2000).
+  als die des § 14 Abs 1 VwGVG (für Beginn ab dem Jahr 1600).
 * **Die Sperrfrist (`sperrfrist_grenze`, Lesart):** Ein Antrag am Jahrestag der letzten rechtskräftigen Entscheidung ist noch
   zurückzuweisen, am Tag danach nicht mehr; vom 29. Februar gerechnet endet das Jahr am 28. Februar. Eine offenkundige Änderung
   öffnet die Sperre nur, wenn sie ohne Prüfung der individuellen Lage erkennbar ist (VwGH 2008/11/0083).
@@ -300,12 +300,12 @@ theorem beschwerde_beispiel :
     ¬ tagNr 2027 1 18 ≤ beschwerdefristEnde kalender2026 (tagNr 2026 12 4) := by
   decide
 
-/-- **Satz (länger als zwei Monate):** Für jeden gültigen Tag des Einlangens ab dem Jahr 2000 und jeden Feiertagskalender endet die
+/-- **Satz (länger als zwei Monate):** Für jeden gültigen Tag des Einlangens ab dem Jahr 1600 und jeden Feiertagskalender endet die
     Frist des § 46 Satz 2 BBG (zwölf Wochen) später als die Frist von zwei Monaten nach § 14 Abs 1 VwGVG, beide nach § 33 Abs 2 AVG
     verschoben. -/
-theorem bve_laenger_als_zwei_monate (k : Kalender) (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+theorem bve_laenger_als_zwei_monate (k : Kalender) (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     fristEndeMonate k d 2 < bveFristEnde k (Datum.toTag d) := by
-  have hm := (Datum.monate_laenge d 2 hd h2000).2
+  have hm := (Datum.monate_laenge d 2 hd h1600).2
   have h1 := verschiebe_hoechstens k maxVerschiebung (Datum.toTag (Datum.plusMonate d 2))
   have h2 := verschiebe_nie_frueher k maxVerschiebung (Datum.toTag d + 7 * 12)
   simp only [fristEndeMonate, bveFristEnde, fristEndeWochen]

@@ -179,7 +179,7 @@ example : altbewilligungGilt ⟨1993, 10, 31⟩ true = some .ja ∧ altbewilligu
     altbewilligungGilt ⟨1991, 1, 1⟩ false = some .nein := by decide
 
 /-- Ist `tag` noch innerhalb der Monatsfrist des § 17 Abs 4? Sie endet am Samstag, 1. Dezember 1990; ob das Ende auf Montag,
-3. Dezember, rückt, ist offen. Von Hand verglichen, weil die Tageszählung der Fristbausteine erst ab 2000 trägt. -/
+3. Dezember, rückt, ist offen. Von Hand verglichen, weil die Fristbausteine die freien Tage vor 2000 nicht belegen. -/
 def bisMonatsfrist (tag : Datum) : Wertung :=
   if Datum.le tag ⟨1990, 12, 1⟩ then .ja else if Datum.le tag ⟨1990, 12, 3⟩ then .offen else .nein
 

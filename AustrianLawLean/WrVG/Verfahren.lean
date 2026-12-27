@@ -46,7 +46,7 @@ Modul nicht.
 
 * **Drei Stufen der Entscheidungsfrist:** 14 Tage (vereinfacht), ein Monat (voll; vereinfacht bei mehr als 5 000 Personen), drei Monate
   (voll bei mehr als 5 000 Personen). Das rechnerische Ende des vereinfachten Verfahrens liegt nie nach dem des vollen
-  (`vereinfacht_nie_spaeter`, jeder gültige Anmeldetag ab 2000), auch nicht der früheste mögliche letzte Tag
+  (`vereinfacht_nie_spaeter`, jeder gültige Anmeldetag ab 1600), auch nicht der früheste mögliche letzte Tag
   (`vereinfacht_ende_nie_spaeter`).
 * **„Personenzahl“ hat mehrere Lesarten** (gleichzeitig, insgesamt, mit den sonst anwesenden Personen): Über 5 000 gleichzeitig ist die
   Veranstaltung nach jeder groß. Liegt nur eine weitere Zahl darüber, bleibt es offen (`gross_offen`, ausgewiesen), und die Entscheidungsfrist reicht vom
@@ -230,12 +230,12 @@ theorem frueh_aus (f s : Nat) : (Fristende.Ende.aus f s).frueh = f := by
   unfold Fristende.Ende.aus
   split <;> rfl
 
-/-- **Satz (§ 17 Abs 3 gegen § 16 Abs 5):** Für jede Personenzahl über oder unter 5 000 und jeden gültigen Tag des Einlangens ab 2000
+/-- **Satz (§ 17 Abs 3 gegen § 16 Abs 5):** Für jede Personenzahl über oder unter 5 000 und jeden gültigen Tag des Einlangens ab 1600
     liegt das rechnerische Ende des vereinfachten Verfahrens nie nach dem des vollen. -/
-theorem vereinfacht_nie_spaeter (mehr : Bool) (eingang : Datum) (hd : eingang.gueltig = true) (h2000 : 2000 ≤ eingang.jahr) :
+theorem vereinfacht_nie_spaeter (mehr : Bool) (eingang : Datum) (hd : eingang.gueltig = true) (h1600 : 1600 ≤ eingang.jahr) :
     toTag (entscheidungsTag .vereinfacht mehr eingang) ≤ toTag (entscheidungsTag .voll mehr eingang) := by
-  have h1 := monate_laenge eingang 1 hd h2000
-  have h3 := monate_laenge eingang 3 hd h2000
+  have h1 := monate_laenge eingang 1 hd h1600
+  have h3 := monate_laenge eingang 3 hd h1600
   have u1 : monateUntergrenze 1 = 28 := by decide
   have o1 : monateObergrenze 1 = 31 := by decide
   have u3 : monateUntergrenze 3 = 89 := by decide
@@ -248,10 +248,10 @@ theorem vereinfacht_nie_spaeter (mehr : Bool) (eingang : Datum) (hd : eingang.gu
     omega
 
 /-- **Satz:** Dasselbe für den frühesten möglichen letzten Tag der Frist, für jede Besucherzahl, auch wenn offen ist, ob sie groß ist. -/
-theorem vereinfacht_ende_nie_spaeter (b : Besucher) (eingang : Datum) (hd : eingang.gueltig = true) (h2000 : 2000 ≤ eingang.jahr) :
+theorem vereinfacht_ende_nie_spaeter (b : Besucher) (eingang : Datum) (hd : eingang.gueltig = true) (h1600 : 1600 ≤ eingang.jahr) :
     (entscheidungsEndeRegel .vereinfacht b eingang).frueh ≤ (entscheidungsEndeRegel .voll b eingang).frueh := by
-  have hf := vereinfacht_nie_spaeter false eingang hd h2000
-  have ht := vereinfacht_nie_spaeter true eingang hd h2000
+  have hf := vereinfacht_nie_spaeter false eingang hd h1600
+  have ht := vereinfacht_nie_spaeter true eingang hd h1600
   have h (d : Datum) : (fristEnde d).frueh = toTag d := frueh_aus _ _
   unfold entscheidungsEndeRegel
   split
@@ -263,11 +263,11 @@ theorem vereinfacht_ende_nie_spaeter (b : Besucher) (eingang : Datum) (hd : eing
     exact hf
 
 /-- **Satz (§ 16 Abs 5):** Die Dreimonatsfrist für Großveranstaltungen endet rechnerisch nie vor der Einmonatsfrist: für jedes gültige
-    Datum des Einlangens ab 2000 liegen zwischen beiden mindestens 58 Tage (89 gegenüber höchstens 31). -/
-theorem grossveranstaltung_nie_frueher (eingang : Datum) (hd : eingang.gueltig = true) (h2000 : 2000 ≤ eingang.jahr) :
+    Datum des Einlangens ab 1600 liegen zwischen beiden mindestens 58 Tage (89 gegenüber höchstens 31). -/
+theorem grossveranstaltung_nie_frueher (eingang : Datum) (hd : eingang.gueltig = true) (h1600 : 1600 ≤ eingang.jahr) :
     toTag (plusMonate eingang 1) + 58 ≤ toTag (plusMonate eingang 3) := by
-  have h1 := monate_laenge eingang 1 hd h2000
-  have h3 := monate_laenge eingang 3 hd h2000
+  have h1 := monate_laenge eingang 1 hd h1600
+  have h3 := monate_laenge eingang 3 hd h1600
   have o1 : monateObergrenze 1 = 31 := by decide
   have u3 : monateUntergrenze 3 = 89 := by decide
   rw [o1] at h1

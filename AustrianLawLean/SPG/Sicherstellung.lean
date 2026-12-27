@@ -42,7 +42,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 42 bis 44 SPG.
 
 * @nicht-modelliert p42/abs2/satz3: Beschlagnahmte Sachen folgen den Regeln des anderen Gesetzes.
 * @nicht-modelliert p43/abs2/satz1: Verwertung oder Vernichtung verfallener Sachen.
-* Ersatz für Schäden an der ausgeborgten Sache (§ 92 SPG).
+* Ersatz für Schäden an der ausgeborgten Sache (§ 92 SPG); siehe `SPG.Kostenersatz`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -3,7 +3,7 @@ import AustrianLawLean.EStG.KapitalertragsteuerAbfuhr
 /-!
 # Abfuhr der Kapitalertragsteuer (§ 96 EStG 1988): Allaussagen statt Einzelwerte
 
-Dieses Modul beweist Aussagen über `EStG.KapitalertragsteuerAbfuhr` für **alle** gültigen Tage der Einbehaltung ab 2000 und alle Beträge, wo das Ausgangsmodul einzelne
+Dieses Modul beweist Aussagen über `EStG.KapitalertragsteuerAbfuhr` für **alle** gültigen Tage der Einbehaltung ab 1600 und alle Beträge, wo das Ausgangsmodul einzelne
 Werte mit `decide` prüft. Es ändert keine Definition. Wortlaut, Dokumentnummer (§ 96: `NOR40254918`) und Fassungsdatum (geltende Fassung 15. Dezember 2026) stehen im Kopf von
 `EStG.KapitalertragsteuerAbfuhr`; neue wörtliche Zitate enthält dieses Modul nicht.
 
@@ -18,7 +18,7 @@ Rechtsprechungssätze.
 ## Befunde
 
 * **Abfuhr nach lit d und Z 2: Der Termin hängt nur vom Monat der Einbehaltung ab, ist immer ein 15.; der rechnerische Termin vor Verschiebung liegt 43 bis 76 Tage nach der Einbehaltung
-  (`termin_litd_fuenfzehnter`, `termin_litd_tage`, `termin_litd_tage_scharf`):** Für jeden gültigen Tag ab 2000 ist der Termin der 15. des übernächsten Monats; die Schranken 43 (Einbehaltung am
+  (`termin_litd_fuenfzehnter`, `termin_litd_tage`, `termin_litd_tage_scharf`):** Für jeden gültigen Tag ab 1600 ist der Termin der 15. des übernächsten Monats; die Schranken 43 (Einbehaltung am
   31. Jänner 2027) und 76 Tage (am 1. Dezember 2026) werden erreicht. Die Abfuhr ist also nie früher als sechs Wochen und einen Tag nach der Einbehaltung fällig.
 * **lit d ist für jeden Monat genau einen Monat später als § 101 Abs 1 (`termin_litd_ein_monat_nach_101`):** Der Satz `lit_d_einen_monat_nach_101` des Ausgangsmoduls zeigt das an zwei Monaten;
   hier gilt es für jeden Monat und jedes Jahr, einschließlich Dezember und November (Jahreswechsel).
@@ -36,7 +36,7 @@ Rechtsprechungssätze.
 * **Bescheinigung (`bescheinigungspflicht_entfaellt_gdw`):** Die Pflicht entfällt genau dann, wenn beide Voraussetzungen vorliegen (alle vier Fälle der beiden Eingaben, ausgewiesen:
   das Ausgangsmodul prüft sie als `decide`-Beispiel).
 
-**Annahmen:** Beträge in ganzen Cent; Tage ab 2000 (die Tageszählung `Datum.toTag` ist ab 2000 definiert); die Termine hier ohne Verschiebung gerechnet (§ 210 Abs 3 BAO).
+**Annahmen:** Beträge in ganzen Cent; Tage ab 1600 (die Sätze verlangen diese Schranke); die Termine hier ohne Verschiebung gerechnet (§ 210 Abs 3 BAO).
 
 ## Mutationstest
 
@@ -118,14 +118,14 @@ theorem termin_litd_ein_monat_nach_101 (j m t : Nat) (h1 : 1 ≤ m) (h2 : m ≤ 
 /-- **Beispiel zu `termin_litd_ein_monat_nach_101`:** Einbehaltung am 20. November 2026: § 101 Abs 1 nennt den 15. Dezember 2026, lit d den 15. Jänner 2027. -/
 example : abfuhrTermin .uebrigeUeberlassung ⟨2026, 11, 20⟩ = some ⟨2027, 1, 15⟩ := by decide +kernel
 
-/-- **Satz (lit d: 43 bis 76 Tage nach der Einbehaltung):** Für jeden gültigen Tag der Einbehaltung ab 2000 liegt der Termin nach lit d (und Z 2) mindestens 43 und höchstens 76 Tage nach diesem Tag. -/
-theorem termin_litd_tage (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+/-- **Satz (lit d: 43 bis 76 Tage nach der Einbehaltung):** Für jeden gültigen Tag der Einbehaltung ab 1600 liegt der Termin nach lit d (und Z 2) mindestens 43 und höchstens 76 Tage nach diesem Tag. -/
+theorem termin_litd_tage (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     ∃ t, abfuhrTermin .uebrigeUeberlassung d = some t ∧ toTag d + 43 ≤ toTag t ∧ toTag t ≤ toTag d + 76 := by
   have hd' := hd
   simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hd'
   obtain ⟨⟨⟨h1, h2⟩, h3⟩, _⟩ := hd'
   have hg := fuenfzehnter_gueltig d.jahr d.monat h1 h2
-  have hl := monate_laenge ⟨d.jahr, d.monat, 15⟩ 2 hg h2000
+  have hl := monate_laenge ⟨d.jahr, d.monat, 15⟩ 2 hg h1600
   have h31 := tag_le_31 d hd
   refine ⟨plusMonate ⟨d.jahr, d.monat, 15⟩ 2, rfl, ?_⟩
   simp only [monateUntergrenze, monateObergrenze, monateUntergrenzeRest, monateObergrenzeRest, toTag] at hl ⊢
@@ -137,13 +137,13 @@ theorem termin_litd_tage_scharf :
     (∃ t, abfuhrTermin .uebrigeUeberlassung ⟨2026, 12, 1⟩ = some t ∧ toTag t = toTag ⟨2026, 12, 1⟩ + 76) := by
   refine ⟨⟨⟨2027, 3, 15⟩, rfl, ?_⟩, ⟨⟨2027, 2, 15⟩, rfl, ?_⟩⟩ <;> decide +kernel
 
-/-- **Satz (lit c und Z 3: 46 bis 411 Tage nach der Einbehaltung):** Für jeden gültigen Tag der Einbehaltung ab 2000 liegt der Termin mindestens 46 und
+/-- **Satz (lit c und Z 3: 46 bis 411 Tage nach der Einbehaltung):** Für jeden gültigen Tag der Einbehaltung ab 1600 liegt der Termin mindestens 46 und
     höchstens 411 Tage nach diesem Tag. Dass er der 15. Februar des Folgejahres ist, folgt aus der Definition; die Aussage nennt nur die Schranken. -/
-theorem termin_jahresende_tage (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+theorem termin_jahresende_tage (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     (∃ t, abfuhrTermin .zinsenBeschraenkt d = some t ∧ toTag d + 46 ≤ toTag t ∧ toTag t ≤ toTag d + 411) ∧
     (∃ t, abfuhrTermin .krypto d = some t ∧ toTag d + 46 ≤ toTag t ∧ toTag t ≤ toTag d + 411) := by
   have hi := tageImJahr_le d hd
-  have hs := tageVorJahr_succ d.jahr h2000
+  have hs := tageVorJahr_succ d.jahr h1600
   have hd' := hd
   simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hd'
   obtain ⟨⟨⟨h1, _⟩, h3⟩, _⟩ := hd'
@@ -161,8 +161,8 @@ theorem termin_jahresende_tage_scharf :
     (∃ t, abfuhrTermin .krypto ⟨2028, 1, 1⟩ = some t ∧ toTag t = toTag ⟨2028, 1, 1⟩ + 411) := by
   refine ⟨⟨⟨2027, 2, 15⟩, rfl, ?_⟩, ⟨⟨2029, 2, 15⟩, rfl, ?_⟩⟩ <;> decide +kernel
 
-/-- Hilfssatz: Liegt `a` nicht nach `b` (beide gültig, `a` ab 2000), so liegt die Tageszahl von `a` nicht über der von `b`. -/
-theorem toTag_mono_le (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (h2000 : 2000 ≤ a.jahr)
+/-- Hilfssatz: Liegt `a` nicht nach `b` (beide gültig, `a` ab 1600), so liegt die Tageszahl von `a` nicht über der von `b`. -/
+theorem toTag_mono_le (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (h1600 : 1600 ≤ a.jahr)
     (hle : a.le b = true) : toTag a ≤ toTag b := by
   by_cases heq : a = b
   · rw [heq]; exact Nat.le_refl _
@@ -172,12 +172,12 @@ theorem toTag_mono_le (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = tr
       simp only [Datum.le, Datum.lt, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hle ⊢
       have : ¬ (j = j' ∧ m = m' ∧ t = t') := fun ⟨h1, h2, h3⟩ => heq (by subst h1 h2 h3; rfl)
       omega
-    exact Nat.le_of_lt (toTag_lt a b ha hb h2000 hlt)
+    exact Nat.le_of_lt (toTag_lt a b ha hb h1600 hlt)
 
 /-- **Satz (Monotonie der Termine):** Für jede Ertragsart mit einem einzelnen Termin gilt: Liegt der Tag der Einbehaltung (bei lit a: des Zufließens) von `a` nicht nach dem von `b`
-    (beide gültig, ab 2000), so liegt auch der Termin von `a` nicht nach dem von `b`. Gleich sein können die Termine (alle Tage eines Monats bei lit d). -/
+    (beide gültig, ab 1600), so liegt auch der Termin von `a` nicht nach dem von `b`. Gleich sein können die Termine (alle Tage eines Monats bei lit d). -/
 theorem termin_mono (e : Ertragsart) (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true)
-    (h2000 : 2000 ≤ a.jahr) (hle : a.le b = true) (ta tb : Datum)
+    (h1600 : 1600 ≤ a.jahr) (hle : a.le b = true) (ta tb : Datum)
     (hta : abfuhrTermin e a = some ta) (htb : abfuhrTermin e b = some tb) : toTag ta ≤ toTag tb := by
   have hab := hle
   simp only [Datum.le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hab
@@ -201,7 +201,7 @@ theorem termin_mono (e : Ertragsart) (a b : Datum) (ha : a.gueltig = true) (hb :
     simp only [abfuhrTermin, Option.some.injEq] at hta htb
     subst hta htb
     simp only [toTag_plusTage]
-    have := toTag_mono_le a b ha hb h2000 hle
+    have := toTag_mono_le a b ha hb h1600 hle
     omega
   | zinsenBeschraenkt => exact hmono _ (Or.inl rfl) hta htb
   | krypto => exact hmono _ (Or.inr rfl) hta htb
@@ -209,13 +209,13 @@ theorem termin_mono (e : Ertragsart) (a b : Datum) (ha : a.gueltig = true) (hb :
     simp only [abfuhrTermin, Option.some.injEq] at hta htb
     subst hta htb
     exact plusMonate_mono ⟨a.jahr, a.monat, 15⟩ ⟨b.jahr, b.monat, 15⟩ 2
-      (fuenfzehnter_gueltig _ _ ha'.1.1.1 ha'.1.1.2) (fuenfzehnter_gueltig _ _ hb'.1.1.1 hb'.1.1.2) h2000
+      (fuenfzehnter_gueltig _ _ ha'.1.1.1 ha'.1.1.2) (fuenfzehnter_gueltig _ _ hb'.1.1.1 hb'.1.1.2) h1600
       (by simp only [Datum.le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]; omega)
   | wertsteigerungDerivate =>
     simp only [abfuhrTermin, Option.some.injEq] at hta htb
     subst hta htb
     exact plusMonate_mono ⟨a.jahr, a.monat, 15⟩ ⟨b.jahr, b.monat, 15⟩ 2
-      (fuenfzehnter_gueltig _ _ ha'.1.1.1 ha'.1.1.2) (fuenfzehnter_gueltig _ _ hb'.1.1.1 hb'.1.1.2) h2000
+      (fuenfzehnter_gueltig _ _ ha'.1.1.1 ha'.1.1.2) (fuenfzehnter_gueltig _ _ hb'.1.1.1 hb'.1.1.2) h1600
       (by simp only [Datum.le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]; omega)
 
 /-- **Beispiel zu `termin_mono`:** Zufließen am 28. Februar und am 1. März 2027 (lit a): die Termine sind der 7. und der 8. März 2027. -/
