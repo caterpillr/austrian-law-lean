@@ -27,7 +27,7 @@ Die gelesenen Fassungen stehen im RIS ab 1. Jänner 2014. Die Funktionen mit ein
 
 ## Lesarten
 
-* **§ 9 Abs 1, „die … in Verbindung stehen“:** Der Nebensatz kann die künstlichen Gerinne mit erfassen oder nur Altwässer und
+* **§ 9 Abs 1, der Nebensatz zur Verbindung:** Der Nebensatz kann die künstlichen Gerinne mit erfassen oder nur Altwässer und
   Ausstände meinen: Für ein unverbundenes künstliches Gerinne ist das Ergebnis offen. Für ein unverbundenes Altwasser sagt Abs 1
   nichts; ist es selbst ein Fischwasser, ist es als solches einzugeben.
 * **§ 9 Abs 3, Ausnahme:** Verläuft die Stadtgrenze im Flusslauf, darf die Grenze entlang der Stadtgrenze gezogen werden. Ob dann
