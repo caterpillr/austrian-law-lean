@@ -80,3 +80,16 @@ Jeder Fund wurde gegen den Gesetzestext geprüft.
 | 10 | Docstrings nennen die Annahme bzw. `istTreibjagd`. |
 | 11 | Docstring von `schonzeitVerstoss` nennt die Bewilligung nach § 56 Abs 2. |
 | 12 bis 15 | Texte berichtigt. |
+
+## Nachtrag: letzte Durchsicht vor dem PR (27. 12. 2026)
+
+Alle Definitionen wurden noch einmal Satz für Satz mit den Gesetzestexten verglichen, die Rechtssätze zu Salzburg § 158 und Kärnten § 68 im RIS nachgelesen.
+
+| Fund | Erledigt durch |
+|---|---|
+| Wien: Die Ausnahme des § 89 Abs 2 (Zielbeleuchtung bei Schwarzwild) galt im Modell schon ab 2014, die Fassung aber erst ab 23. 7. 2020. | `WrJagdG.Verbote.methodeVerboten` gibt davor `none`; Grenztag in `nachtzielhilfe_schwarzwild`. |
+| Salzburg: VwGH Ra 2018/03/0133 erging zur früheren Fassung (Auffangtatbestand damals Z 8d, heute Z 8c); das stand nicht dabei. | Als Lesart gekennzeichnet, Gegenlesart `mindestStrafbarMitAuffang` mit `auffangtatbestand_unterschied`; Hinweis in der Frage. |
+| Salzburg: Zur Unmöglichkeit gibt es VwGH Ra 2025/03/0046 (11. 8. 2026), im RIS auch zu Z 8a geführt. | Im Kopf ergänzt. |
+| Salzburg: Der Rechtssatz zu Ra 2015/03/0008 betrifft den Höchstabschuss, nicht nur die Schonzeit. | Kopf und Docstring von `hoechstUeberschritten`. |
+| Wien: Treibjagd im Jänner beruht auf einer Lesart. | In `treibjagdZuFrueh` als Lesart mit Gegenlesart genannt. |
+| Befundzeile der Webseite war ungenau. | Ersetzt durch die Zustellgrenze 28. April in Kärnten (`zustellung_grenze`). |

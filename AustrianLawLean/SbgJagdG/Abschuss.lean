@@ -39,14 +39,17 @@ Ergebnis (nach § 163 gilt die Wildfallen-Verordnung 1996 als Verordnung nach §
 
 Abgefragt am 27. 12. 2026 (VwGH, Rechtssätze, Normen „JagdG Slbg 1993 §61“: 6 Treffer, „§158“: 18 Treffer, „§54“: 0 Treffer).
 * **VwGH Ra 2019/03/0153** (12. 5. 2020, ECLI:AT:VWGH:2020:RA2019030153.L01): Ein Verschulden an der Nichterfüllung des
-  Abschussplans ist nicht gegeben, wenn die Erfüllung objektiv unmöglich ist. Ergangen zu einer früheren Fassung des § 158; die
-  Anwendung auf die heutigen Mindestabschusstatbestände ist eine **Anwendung** (`mindestStrafbar`, Feld `unmoeglich`).
+  Abschussplans ist nicht gegeben, wenn die Erfüllung objektiv unmöglich ist. Ergangen zu einer früheren Fassung des § 158.
+* **VwGH Ra 2025/03/0046** (11. 8. 2026, ECLI:AT:VWGH:2026:RA2025030046.L03): Derselbe Satz, im RIS auch zu § 158 Abs 1 Z 8a geführt
+  (`mindestStrafbar`, Feld `unmoeglich`). Für die Z 8 (drei Jahre) wendet das Modell ihn ebenso an (**Analogie**).
 * **VwGH Ra 2021/03/0015** (17. 5. 2021, ECLI:AT:VWGH:2021:RA2021030015.L01): Dass ein höherer (aber nicht der ganze) Mindestabschuss
   möglich gewesen wäre, reicht nicht. Ebenfalls zur früheren Fassung; `unmoeglich` meint die volle Erfüllung.
 * **VwGH Ra 2018/03/0133** (20. 2. 2019, ECLI:AT:VWGH:2019:RA2018030133.L02): Die Nichterfüllung des Mindestabschusses fällt nicht unter den
-  Auffangtatbestand der sonstigen Verstöße gegen die §§ 59 bis 62.
-* **VwGH Ra 2015/03/0008** (24. 3. 2015, ECLI:AT:VWGH:2015:RA2015030008.L01): Augenscheinlich kranker Bock in der Schonzeit: Die Pflicht zum
-  Erlegen rechtfertigt, die Meldepflicht ist eigens strafbar (ECLI:AT:VWGH:2015:RA2015030008.L03). Die Prüfung eines Irrtums über die
+  Auffangtatbestand („sonst den §§ 59 bis 62“). Ergangen zur früheren Fassung, in der dieser als Z 8d stand; heute ist es die Z 8c. Das
+  Modell überträgt den Satz (**Lesart**); die Gegenlesart steht in `mindestStrafbarMitAuffang`, den Unterschied zeigt
+  `auffangtatbestand_unterschied`.
+* **VwGH Ra 2015/03/0008** (24. 3. 2015, ECLI:AT:VWGH:2015:RA2015030008.L01): Augenscheinlich krankes Wild: Die Pflicht zum
+  Erlegen rechtfertigt auch das Überschreiten des Höchstabschusses; die verletzte Meldepflicht ist eigens strafbar (ECLI:AT:VWGH:2015:RA2015030008.L03). Die Prüfung eines Irrtums über die
   Krankheit (ex ante) ist nicht modelliert.
 * **VwGH Ra 2025/03/0105** (3. 9. 2026, ECLI:AT:VWGH:2026:RA2025030105.L03): Hat der Jagdinhaber bei der Besprechung zugestimmt oder
   nicht binnen einer Woche Einwände erhoben, wird sein Einvernehmen unwiderleglich angenommen (`einvernehmen`). Die Niederschrift darf an
@@ -55,7 +58,7 @@ Abgefragt am 27. 12. 2026 (VwGH, Rechtssätze, Normen „JagdG Slbg 1993 §61“
 ## Befunde
 
 * **Leicht fahrlässig nur beim Rotwild (`leicht_nur_rotwild`):** Ein verfehlter Mindestabschuss anderer Arten ist bei leichter Fahrlässigkeit
-  nicht strafbar (soweit nur die Nichterfüllung in Rede steht); beim Rotwild erst über drei Jahre und wenn auch die Wildregion um mehr als 5 % zurückliegt.
+  nicht strafbar (soweit nur die Nichterfüllung in Rede steht und der Auffangtatbestand sie nicht erfasst, siehe Rechtsprechung); beim Rotwild erst über drei Jahre und wenn auch die Wildregion um mehr als 5 % zurückliegt.
 * **Unmöglichkeit schließt aus (`unmoeglich_nie_strafbar`):** War die Erfüllung objektiv unmöglich, ist nichts strafbar.
 * **Fünf Prozent (`fuenf_prozent_grenze`):** Der Plan des Bezirksjägermeisters darf den verordneten Mindestabschuss bei 100 Stück auf 95 senken,
   nicht auf 94.
@@ -291,7 +294,8 @@ def freiOhnePlan (d : Datum) (planBis15April : Bool) (letzterMindest : Nat) : Op
   if ¬ giltAb ⟨2019, 10, 16⟩ d ∨ planBis15April ∨ rechtzeitigMitOderOhneVerschiebung ⟨d.jahr, 4, 15⟩ d ≠ nein then none
   else some letzterMindest
 
-/-- § 62 Satz 1: Ist der Höchstabschuss überschritten? `none` vor dem 1. Jänner 1996.
+/-- § 62 Satz 1: Ist der Höchstabschuss überschritten? Das Erlegen augenscheinlich kranken Wildes kann das rechtfertigen (VwGH
+    Ra 2015/03/0008); hier wird nur gezählt. `none` vor dem 1. Jänner 1996.
     @key 10000930/p62/t1 -/
 def hoechstUeberschritten (d : Datum) (hoechst ist : Nat) : Option Bool :=
   if ¬ giltAb ⟨1996, 1, 1⟩ d then none else some (decide (hoechst < ist))
@@ -412,8 +416,9 @@ def dreiJahreVerfehlt (z : DreiJahre) : Wertung :=
 
 /-- § 158 Abs 1 Z 8 und 8a: Ist der verfehlte Mindestabschuss strafbar? Z 8a: grob fahrlässig oder vorsätzlich in der Schusszeit
     verfehlt (`saison`); Z 8: leicht fahrlässig nur beim Rotwild über drei Jahre (`drei = none`: nicht angegeben, dann `offen`).
-    `unmoeglich`: die volle Erfüllung war objektiv unmöglich (dann ohne Verschulden, VwGH Ra 2019/03/0153). Der Auffangtatbestand
-    Z 8c erfasst die Nichterfüllung nicht (VwGH Ra 2018/03/0133). `none` vor dem 4. Mai 2024.
+    `unmoeglich`: die volle Erfüllung war objektiv unmöglich (dann ohne Verschulden, VwGH Ra 2019/03/0153). **Lesart:** Der
+    Auffangtatbestand Z 8c erfasst die Nichterfüllung nicht (VwGH Ra 2018/03/0133 zur früheren Z 8d; Gegenlesart:
+    `mindestStrafbarMitAuffang`). `none` vor dem 4. Mai 2024.
     @key 10000930/p158/abs1 -/
 def mindestStrafbar (d : Datum) (v : Verschulden) (rotwild : Bool) (saison : Jahr) (drei : Option DreiJahre) (unmoeglich : Wertung) :
     Option Wertung :=
@@ -424,6 +429,12 @@ def mindestStrafbar (d : Datum) (v : Verschulden) (rotwild : Bool) (saison : Jah
       | .grob | .vorsatz => Wertung.ofBool (decide (saison.ist < saison.soll))
       | .leicht => if rotwild then (match drei with | some z => dreiJahreVerfehlt z | none => offen) else nein
     tatbestand.und unmoeglich.nicht
+
+/-- Gegenlesart zu `mindestStrafbar`: Fiele die Nichterfüllung des Mindestabschusses (§ 61 Abs 1) unter den Auffangtatbestand des § 158
+    Abs 1 Z 8c, genügte bei jeder Wildart leichte Fahrlässigkeit. `none` vor dem 4. Mai 2024. -/
+def mindestStrafbarMitAuffang (d : Datum) (v : Verschulden) (saison : Jahr) (unmoeglich : Wertung) : Option Wertung :=
+  if ¬ giltAb ⟨2024, 5, 4⟩ d then none
+  else some ((Wertung.ofBool (v != .keines && decide (saison.ist < saison.soll))).und unmoeglich.nicht)
 
 /-- § 158 Abs 4: Der Jagdinhaber ist neben dem Jagdleiter strafbar, wenn er die Übertretung wissentlich duldet oder bei der
     Auswahl des Jagdleiters die Sorgfalt fehlen ließ.
@@ -440,6 +451,15 @@ theorem unmoeglich_nie_strafbar (d : Datum) (v : Verschulden) (r : Bool) (s : Ja
     (h : giltAb ⟨2024, 5, 4⟩ d = true) : mindestStrafbar d v r s drei ja = some nein := by
   have hn : ∀ a : Wertung, a.und nein = nein := by intro a; cases a <;> rfl
   simp [mindestStrafbar, h, Wertung.nicht, hn]
+
+/-- Ein Reh zu wenig, leicht fahrlässig: nach dem Modell nicht strafbar, nach der Gegenlesart schon. Bei grober Fahrlässigkeit und ohne
+    Verschulden stimmen beide überein. -/
+theorem auffangtatbestand_unterschied :
+    mindestStrafbar ⟨2026, 12, 31⟩ .leicht false ⟨10, 9⟩ none nein = some nein ∧
+    mindestStrafbarMitAuffang ⟨2026, 12, 31⟩ .leicht ⟨10, 9⟩ nein = some ja ∧
+    mindestStrafbarMitAuffang ⟨2026, 12, 31⟩ .grob ⟨10, 9⟩ nein = some ja ∧
+    mindestStrafbarMitAuffang ⟨2026, 12, 31⟩ .keines ⟨10, 9⟩ nein = some nein ∧
+    mindestStrafbarMitAuffang ⟨2026, 12, 31⟩ .leicht ⟨10, 10⟩ nein = some nein := by decide
 
 /-- Ein Stück unter dem Soll, grob fahrlässig und möglich: strafbar. -/
 theorem grob_ein_stueck_darunter :

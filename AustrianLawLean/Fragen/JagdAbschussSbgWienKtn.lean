@@ -23,7 +23,8 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open SbgJagdG.Abschuss in
 /-- **Frage:** Sie sind in Salzburg Jagdinhaber und haben am Ende der Schusszeit leicht fahrlässig ein Reh weniger erlegt als vorgeschrieben.
     Ist das eine Verwaltungsübertretung?
-    **Antwort:** Nein. Bei leichter Fahrlässigkeit ist nach dem Gesetz beim verfehlten Mindestabschuss nur beim Rotwild und erst nach drei Jahren etwas strafbar. -/
+    **Antwort:** Nein. Bei leichter Fahrlässigkeit ist nach dem Gesetz beim verfehlten Mindestabschuss nur beim Rotwild und erst nach drei Jahren etwas strafbar.
+    Dass auch die allgemeine Strafbestimmung nicht greift, hat der Verwaltungsgerichtshof zu einer früheren Fassung gesagt. -/
 theorem frage_sbg_reh_leicht : mindestStrafbar ⟨2026, 12, 31⟩ .leicht false ⟨10, 9⟩ none nein = some nein := by decide
 
 open SbgJagdG.Abschuss in
