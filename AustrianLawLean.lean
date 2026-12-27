@@ -2936,6 +2936,8 @@ import AustrianLawLean.Gruppen.Fundstelle
 import AustrianLawLean.Gruppen.Gemeindewappen
 import AustrianLawLean.Gruppen.GemeindewappenDaten
 import AustrianLawLean.Gruppen.GemeindewappenPruefung
+import AustrianLawLean.Gruppen.Grenzvertraege
+import AustrianLawLean.Gruppen.GrenzvertraegeListe
 import AustrianLawLean.Gruppen.Kaufkraftzulagen
 import AustrianLawLean.Gruppen.KaufkraftzulagenDaten
 import AustrianLawLean.Gruppen.KaufkraftzulagenPruefung
@@ -2974,6 +2976,8 @@ import AustrianLawLean.Gruppen.VerkehrsvertraegeListe
 import AustrianLawLean.Gruppen.VfghKundmachungen
 import AustrianLawLean.Gruppen.VfghKundmachungenDaten
 import AustrianLawLean.Gruppen.VfghKundmachungenPruefung
+import AustrianLawLean.Gruppen.Wirtschaftsvertraege
+import AustrianLawLean.Gruppen.WirtschaftsvertraegeListe
 import AustrianLawLean.GSchG.Berufung
 import AustrianLawLean.GSchG.Listen
 import AustrianLawLean.GSG.Dokumentation
