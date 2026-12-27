@@ -16,8 +16,7 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Geltungsbeginn
 
-§ 18 gilt in dieser Fassung seit 1. 1. 2015, § 5 seit 9. 6. 2015. Die Funktionen nehmen keinen Stichtag und geben die Fassung am Stichtag 27. 12.
-2026 wieder; Die Vorfassung des § 5 (`LNO40007530`, gelesen zum 1. 5. 2015) hat in Abs 3
+§ 18 gilt in dieser Fassung seit 1. 1. 2015, § 5 seit 9. 6. 2015; die Funktionen mit Stichtag beginnen einheitlich am 9. 6. 2015. Die Vorfassung des § 5 (`LNO40007530`, gelesen zum 1. 5. 2015) hat in Abs 3
 dieselben drei Voraussetzungen. § 26 Abs 1 lässt Bescheide aus der Zeit vor dem Gesetz bestehen.
 
 Die Funktionen mit dem Namen `…Am` nehmen den Stichtag; die gleichnamigen ohne `Am` geben nur den Inhalt der
@@ -105,27 +104,29 @@ example : vereinbarungsbedarf beispiel = .ausgenommen
     ∧ vereinbarungsbedarf { beispiel with ueberGemeingebrauchHinaus := offen, verzichtet := false } = .offen := by decide
 example : vereinbarungsbedarf ⟨ja, true, true, false⟩ = .vereinbarungNoetig := hauszufahrt_braucht_beides true false (.inr rfl)
 
-/-- **§ 18 Abs 4**: Gehen Rechte und Pflichten aus der Vereinbarung auf den Rechtsnachfolger über? Ja, soweit nichts anderes vereinbart ist.
+/-- **§ 18 Abs 4**: Gehen Rechte und Pflichten aus der Vereinbarung auf den Rechtsnachfolger über? Ja, soweit nichts anderes vereinbart ist;
+    sonst sagt die Vereinbarung, was gilt (`none`).
     @key 20000791/p18/abs4 -/
-def gehtAufNachfolgerUeber (andersVereinbart : Bool) : Bool := !andersVereinbart
+def gehtAufNachfolgerUeber (andersVereinbart : Bool) : Option Bool := if andersVereinbart then none else some true
 
-example : gehtAufNachfolgerUeber false = true ∧ gehtAufNachfolgerUeber true = false := by decide
+example : gehtAufNachfolgerUeber false = some true ∧ gehtAufNachfolgerUeber true = none := by decide
 
 /-! ## § 5 Abs 3: Auflassung von Landesstraßen -/
 
-/-- **§ 5 Abs 3**: Ist die Auflassung zulässig? Mindestens eine der drei Voraussetzungen: kein Ortsbereich verliert seine direkte Verbindung,
+/-- **§ 5 Abs 3**: Liegt eine der Voraussetzungen vor, ohne die die Auflassung unzulässig ist (‚nur zulässig, wenn‘)? `ja` heißt nur das; die
+    Auflassung selbst verfügt die Verordnung nach Abs 1. Die Voraussetzungen: kein Ortsbereich verliert seine direkte Verbindung,
     oder ein anderer Straßenerhalter übernimmt, oder ein Verkehrsbedürfnis besteht nicht mehr.
     @key 20000791/p5/abs3 -/
-def auflassungZulaessig (keinOrtsbereichVerliert uebernimmtAndererErhalter keinVerkehrsbeduerfnis : Wertung) : Wertung :=
+def auflassungVoraussetzung (keinOrtsbereichVerliert uebernimmtAndererErhalter keinVerkehrsbeduerfnis : Wertung) : Wertung :=
   Wertung.oder keinOrtsbereichVerliert (Wertung.oder uebernimmtAndererErhalter keinVerkehrsbeduerfnis)
 
 /-- **Jede Voraussetzung genügt für sich.** -/
-theorem auflassung_eine_genuegt (a b c : Wertung) (h : a = ja ∨ b = ja ∨ c = ja) : auflassungZulaessig a b c = ja := by
+theorem auflassung_eine_genuegt (a b c : Wertung) (h : a = ja ∨ b = ja ∨ c = ja) : auflassungVoraussetzung a b c = ja := by
   cases a <;> cases b <;> cases c <;> first | rfl | (simp at h)
 
-example : auflassungZulaessig nein nein nein = nein ∧ auflassungZulaessig nein ja nein = ja ∧ auflassungZulaessig offen nein nein = offen
+example : auflassungVoraussetzung nein nein nein = nein ∧ auflassungVoraussetzung nein ja nein = ja ∧ auflassungVoraussetzung offen nein nein = offen
     := by decide
-example : auflassungZulaessig nein nein ja = ja := auflassung_eine_genuegt _ _ _ (.inr (.inr rfl))
+example : auflassungVoraussetzung nein nein ja = ja := auflassung_eine_genuegt _ _ _ (.inr (.inr rfl))
 
 /-! ## Mit Stichtag -/
 
@@ -143,13 +144,13 @@ theorem vorher_nichts {α : Type} (stichtag : Datum) (x : α) (h : stichtag.lt i
 def vereinbarungsbedarfAm (stichtag : Datum) (b : Benuetzung) : Option (Bedarf) := amStichtag stichtag (vereinbarungsbedarf b)
 
 /-- **§ 18 Abs 4**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
-def gehtAufNachfolgerUeberAm (stichtag : Datum) (andersVereinbart : Bool) : Option (Bool) := amStichtag stichtag (gehtAufNachfolgerUeber andersVereinbart)
+def gehtAufNachfolgerUeberAm (stichtag : Datum) (andersVereinbart : Bool) : Option (Bool) := (amStichtag stichtag (gehtAufNachfolgerUeber andersVereinbart)).join
 
 /-- **§ 5 Abs 3**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
-def auflassungZulaessigAm (stichtag : Datum) (keinOrtsbereichVerliert uebernimmtAndererErhalter keinVerkehrsbeduerfnis : Wertung) : Option (Wertung) := amStichtag stichtag (auflassungZulaessig keinOrtsbereichVerliert uebernimmtAndererErhalter keinVerkehrsbeduerfnis)
+def auflassungVoraussetzungAm (stichtag : Datum) (keinOrtsbereichVerliert uebernimmtAndererErhalter keinVerkehrsbeduerfnis : Wertung) : Option (Wertung) := amStichtag stichtag (auflassungVoraussetzung keinOrtsbereichVerliert uebernimmtAndererErhalter keinVerkehrsbeduerfnis)
 
 example : vereinbarungsbedarfAm ⟨2015, 6, 8⟩ beispiel = none ∧ vereinbarungsbedarfAm ⟨2015, 6, 9⟩ beispiel = some (Bedarf.ausgenommen) := by decide
 example : gehtAufNachfolgerUeberAm ⟨2015, 6, 8⟩ false = none ∧ gehtAufNachfolgerUeberAm ⟨2015, 6, 9⟩ false = some (true) := by decide
-example : auflassungZulaessigAm ⟨2015, 6, 8⟩ .ja .nein .nein = none ∧ auflassungZulaessigAm ⟨2015, 6, 9⟩ .ja .nein .nein = some (Wertung.ja) := by decide
+example : auflassungVoraussetzungAm ⟨2015, 6, 8⟩ .ja .nein .nein = none ∧ auflassungVoraussetzungAm ⟨2015, 6, 9⟩ .ja .nein .nein = some (Wertung.ja) := by decide
 
 end AustrianLawLean.NOeStrG.Sondernutzung

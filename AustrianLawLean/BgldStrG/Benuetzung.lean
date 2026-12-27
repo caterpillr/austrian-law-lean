@@ -19,7 +19,7 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Geltungsbeginn
 
-§§ 26 und 37 gelten in dieser Fassung seit 1. 10. 2005, § 35 seit 10. 2. 2007. `sondernutzungZustimmung` nimmt den Tag der Benützung und sagt
+§§ 26 und 37 gelten in dieser Fassung seit 1. 10. 2005, § 35 seit 10. 2. 2007. `zustimmungsbedarf` nimmt den Tag der Benützung und sagt
 `none` vor dem 1. 10. 2005; `anschlussAenderungKosten` sagt `none` vor dem 10. 2. 2007.
 
 Die Funktionen mit dem Namen `…Am` nehmen den Stichtag; die gleichnamigen ohne `Am` geben nur den Inhalt der
@@ -178,33 +178,43 @@ def anschlussBaukosten (t : Datum) (vonStrassenbauUnterbrochen : Bool) : Option 
   else if vonStrassenbauUnterbrochen then none
   else some .erhalterDesAngeschlossenen
 
-/-- **§ 35 Abs 2 letzter Satz**: Die Kosten einer Änderung wegen geänderter Benützung trägt der Anschlussberechtigte.
+/-- **§ 35 Abs 2 letzter Satz**: Wer eine Änderung des Anschlusses zahlt: der Anschlussberechtigte, wenn sie wegen geänderter Art oder
+    geändertem Ausmaß der Benützung nötig ist (Abs 2), sonst der Erhalter des Angeschlossenen (Abs 1 Satz 4).
     @key 20000352/p35/abs2/satz2 -/
-def anschlussAenderungKosten (t : Datum) : Option Kostentraeger :=
-  if t.lt ⟨2007, 2, 10⟩ then none else some .anschlussberechtigter
+def anschlussAenderungKosten (t : Datum) (wegenGeaenderterBenuetzung : Bool) : Option Kostentraeger :=
+  if t.lt ⟨2007, 2, 10⟩ then none
+  else some (if wegenGeaenderterBenuetzung then .anschlussberechtigter else .erhalterDesAngeschlossenen)
 
 example : anschlussBaukosten ⟨2026, 1, 1⟩ false = some .erhalterDesAngeschlossenen ∧ anschlussBaukosten ⟨2026, 1, 1⟩ true = none
-    ∧ anschlussBaukosten ⟨2007, 2, 9⟩ false = none ∧ anschlussAenderungKosten ⟨2007, 2, 10⟩ = some .anschlussberechtigter
-    ∧ anschlussAenderungKosten ⟨2007, 2, 9⟩ = none := by decide
+    ∧ anschlussBaukosten ⟨2007, 2, 9⟩ false = none ∧ anschlussAenderungKosten ⟨2007, 2, 10⟩ true = some .anschlussberechtigter
+    ∧ anschlussAenderungKosten ⟨2007, 2, 10⟩ false = some .erhalterDesAngeschlossenen
+    ∧ anschlussAenderungKosten ⟨2007, 2, 9⟩ true = none := by decide
 
 /-! ## § 26: Wege, die nur mit Fahrrad, zu Fuß oder durch Tiere benützt werden -/
 
-/-- **§ 26 Abs 1 und 4**: Muss der Grundeigentümer einer öffentlichen Privatstraße dulden, dass sie erhalten und markiert wird? Nur für Wege
-    dieser Art, für eine Gemeinde oder einen Verein, dessen Zweck auch Wandern oder Fremdenverkehr fördert, und nicht auf forstlich genutzten
-    Grundstücken. Die Duldung reicht im bisherigen Umfang.
+/-- **§ 26 Abs 1 und 4**: Muss der Grundeigentümer einer öffentlichen Privatstraße dulden, dass Wegweiser und Markierungen angebracht werden?
+    Nur an Wegen, die nur oder vorwiegend mit Fahrrad, zu Fuß oder durch Tiere benützt werden (`radFussTier`), für eine Gemeinde oder eine
+    Organisation, deren satzungsgemäßer Zweck auch Wandern oder Fremdenverkehr fördert, und nicht auf forstlich genutzten Grundstücken.
+    @key 20000352/p26/abs1
+    @key 20000352/p26/abs4 -/
+def markierungZuDulden (oeffentlichePrivatstrasse radFussTier gemeindeOderWanderverein forstlich : Bool) : Bool :=
+  oeffentlichePrivatstrasse && radFussTier && gemeindeOderWanderverein && !forstlich
+
+/-- **§ 26 Abs 1 und 4**: Dasselbe für die Erhaltung des Weges; sie ist nur im bisherigen Umfang zu dulden.
     @key 20000352/p26/abs1
     @key 20000352/p26/abs4 -/
 def wegeerhaltungZuDulden (oeffentlichePrivatstrasse radFussTier gemeindeOderWanderverein imBisherigenUmfang forstlich : Bool) : Bool :=
-  oeffentlichePrivatstrasse && radFussTier && gemeindeOderWanderverein && imBisherigenUmfang && !forstlich
+  markierungZuDulden oeffentlichePrivatstrasse radFussTier gemeindeOderWanderverein forstlich && imBisherigenUmfang
 
 /-- **Auf forstlich genutzten Grundstücken besteht die Duldungspflicht nie.** -/
-theorem forst_nie (a b c d : Bool) : wegeerhaltungZuDulden a b c d true = false := by
-  cases a <;> cases b <;> cases c <;> cases d <;> rfl
+theorem forst_nie (a b c d : Bool) : wegeerhaltungZuDulden a b c d true = false ∧ markierungZuDulden a b c true = false := by
+  cases a <;> cases b <;> cases c <;> cases d <;> exact ⟨rfl, rfl⟩
 
 example : wegeerhaltungZuDulden true true true true false = true ∧ wegeerhaltungZuDulden true true true true true = false
     ∧ wegeerhaltungZuDulden true false true true false = false ∧ wegeerhaltungZuDulden true true false true false = false
-    ∧ wegeerhaltungZuDulden true true true false false = false ∧ wegeerhaltungZuDulden false true true true false = false := by decide
-example : wegeerhaltungZuDulden true true true true true = false := forst_nie _ _ _ _
+    ∧ wegeerhaltungZuDulden true true true false false = false ∧ wegeerhaltungZuDulden false true true true false = false
+    ∧ markierungZuDulden true true true false = true ∧ markierungZuDulden true true false false = false := by decide
+example : wegeerhaltungZuDulden true true true true true = false := (forst_nie _ _ _ _).1
 
 /-! ## Mit Stichtag -/
 
@@ -223,6 +233,13 @@ def sondernutzungZustimmungAm (stichtag : Datum) (schaeden bauvorhabenErschwert 
 
 /-- **§ 37 Abs 3**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
 def aenderungVerlangbarAm (stichtag : Datum) (umbau verkehrsruecksichten : Wertung) (bedingungWidersprichtDem : Bool) : Option (Wertung) := amStichtag stichtag (aenderungVerlangbar umbau verkehrsruecksichten bedingungWidersprichtDem)
+
+/-- **§ 26 Abs 1 und 4**, Markierung. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
+def markierungZuDuldenAm (stichtag : Datum) (oeffentlichePrivatstrasse radFussTier gemeindeOderWanderverein forstlich : Bool) : Option Bool :=
+  amStichtag stichtag (markierungZuDulden oeffentlichePrivatstrasse radFussTier gemeindeOderWanderverein forstlich)
+
+example : markierungZuDuldenAm ⟨2005, 9, 30⟩ true true true false = none ∧ markierungZuDuldenAm ⟨2005, 10, 1⟩ true true true false = some true := by
+  decide
 
 /-- **§ 26 Abs 1 und 4**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
 def wegeerhaltungZuDuldenAm (stichtag : Datum) (oeffentlichePrivatstrasse radFussTier gemeindeOderWanderverein imBisherigenUmfang forstlich : Bool) : Option (Bool) := amStichtag stichtag (wegeerhaltungZuDulden oeffentlichePrivatstrasse radFussTier gemeindeOderWanderverein imBisherigenUmfang forstlich)

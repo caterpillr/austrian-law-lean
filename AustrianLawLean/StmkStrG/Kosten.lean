@@ -24,7 +24,7 @@ Keine Rechtsauskunft. Siehe README.
 ## Geltungsbeginn
 
 Die modellierten Bestimmungen gelten in dieser Fassung seit 5. 7. 2008 (LGBl. Nr. 60/2008). `einwendungRechtzeitig` nimmt den Tag des
-Fristbeginns und sagt `none` davor; die übrigen Funktionen geben die Fassung ohne Stichtag wieder. Frühere Fassungen nennt der Fußtext des RIS
+Fristbeginns und sagt `none` davor. Frühere Fassungen nennt der Fußtext des RIS
 (LGBl. Nr. 195/1969); ihr Wortlaut ist nicht gelesen.
 
 Die Funktionen mit dem Namen `…Am` nehmen den Stichtag; die gleichnamigen ohne `Am` geben nur den Inhalt der
@@ -49,6 +49,13 @@ Abfrage vom 27. 12. 2026 (nur Rechtssätze). VwGH zu ‚LStVwG Stmk 1964‘ §§
 * @nicht-modelliert 20000068/p31/abs3: Übernahme durch das Land bei besonderer Bedeutung (‚kann‘)
 * @nicht-modelliert 20000068/p31/abs1: Bedingung der Einbeziehung (‚grundsätzlich‘), mit Ausnahmen ohne Maß
 * @nicht-modelliert 20000068/p33/abs2/satz3: Aufteilung zwischen mehreren Gemeinden durch Entscheidung der Landesregierung
+* @nicht-modelliert 20000068/p28/abs1/satz1: Erhaltung der Durchzugsstrecken durch das Land, Verweis auf die allgemeine Regel
+* @nicht-modelliert 20000068/p28/abs2/satz1: jährliche Festsetzung des Kostenbetrags nach dem Aufwand, ohne Maß
+* @nicht-modelliert 20000068/p28/abs4/satz2: Entscheidung über Einwendungen, Verfahren
+* @nicht-modelliert 20000068/p32/abs1: Zuständigkeit für die Erhaltung der Landesstraßen
+* @nicht-modelliert 20000068/p32/abs3: Verfahren bei Auflassung oder Umlegung
+* @nicht-modelliert 20000068/p33/abs1: Begriff der Eisenbahn-Zufahrtstraße
+* @nicht-modelliert 20000068/p36/abs1: Besorgung der Erhaltung durch das Land, Zuständigkeit
 * §§ 34 und 35 (Ausführung, Vorschüsse), §§ 37 und 38 (Zufahrtstraßen und Konkurrenzstraßen).
 -/
 
@@ -101,6 +108,8 @@ def einwendungRechtzeitig (r : Regel) (k : Fristkalender) (beginn eingebracht : 
 example : einwendungRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = some ja
     ∧ einwendungRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ = some nein
     ∧ einwendungRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2008, 7, 4⟩ ⟨2008, 7, 5⟩ = none
+    ∧ einwendungRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 7⟩ ⟨2026, 4, 4⟩ = some ja
+    ∧ einwendungRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 7⟩ ⟨2026, 4, 8⟩ = some nein
     ∧ festsetzungsZeitraumZulaessig 1 = true ∧ festsetzungsZeitraumZulaessig 5 = true ∧ festsetzungsZeitraumZulaessig 6 = false
     ∧ festsetzungsZeitraumZulaessig 0 = false := by decide +kernel
 
@@ -128,7 +137,9 @@ inductive Aufgabe where
   | uebernahmeInstandsetzung
   deriving DecidableEq, Repr
 
-/-- **§§ 29, 30 Abs 1, 31 Abs 2 und 32 Abs 2**: Wer die Aufgabe trägt, soweit nichts anderes vereinbart ist.
+/-- **§§ 29, 30 Abs 1, 31 Abs 2 und 32 Abs 2**: Wer die Aufgabe im Grundsatz trägt. Beim Bau bleiben die Mehrkosten der Gemeinde in Ortschaften
+    (§ 28 Abs 1, `gemeindeTraegtMehrkosten`) und eine vereinbarte Beteiligung (§ 30 Abs 2) unberührt, nach der Übernahme ins Landesstraßennetz
+    auch § 31 Abs 3.
     @key 20000068/p29
     @key 20000068/p30/abs1
     @key 20000068/p31/abs2
@@ -153,25 +164,29 @@ structure Drittel where
   gemeinde : Nat
   deriving DecidableEq, Repr
 
-/-- **§ 33 Abs 2**: die Herstellungs- oder Umwandlungskosten. `nurGemeinden` gilt, wenn die Straße nur einer oder mehreren Gemeinden zugute
-    kommt oder der Bahnhof nur ihnen dienen soll (Satz 2 und 3 des Abs).
+/-- **§ 33 Abs 2**: die Herstellungs- oder Umwandlungskosten. `nurGemeinden` (Wertung) gilt, wenn die Straße nur einer oder mehreren Gemeinden
+    zugute kommt oder der Bahnhof nur ihnen dienen soll (Satz 2 und 3 des Abs); offen ergibt `none`.
     @key 20000068/p33/abs2/satz1
     @key 20000068/p33/abs2/satz2 -/
-def herstellung (nurGemeinden : Bool) : Drittel := if nurGemeinden then ⟨1, 1, 1⟩ else ⟨1, 2, 0⟩
+def herstellung (nurGemeinden : Wertung) : Option Drittel :=
+  match nurGemeinden with
+  | .ja => some ⟨1, 1, 1⟩
+  | .nein => some ⟨1, 2, 0⟩
+  | .offen => none
 
 /-- **§ 36 Abs 2**: Der Anteil der Bahnunternehmung an der Erhaltung in Dritteln; ein bereits rechtskräftig festgesetzter Beitrag bleibt
-    aufrecht, dann `none`. Die übrigen zwei Drittel besorgt das Land (Abs 1).
+    aufrecht, dann `none`. Abs 2 Satz 2 betrifft Beiträge, die bei Erlassung des Gesetzes bereits
+    rechtskräftig festgesetzt waren (‚derzeit‘).
     @key 20000068/p36/abs2 -/
 def erhaltungBahnDrittel (frueherRechtskraeftig : Bool) : Option Nat := if frueherRechtskraeftig then none else some 1
 
 /-- **Die Anteile an der Herstellung ergeben immer das Ganze, und die Bahn trägt stets ein Drittel.** -/
-theorem drittel_summe (n : Bool) :
-    (herstellung n).bahn + (herstellung n).land + (herstellung n).gemeinde = 3 ∧ (herstellung n).bahn = 1 := by
-  cases n <;> decide
+theorem drittel_summe (n : Wertung) (d : Drittel) (h : herstellung n = some d) : d.bahn + d.land + d.gemeinde = 3 ∧ d.bahn = 1 := by
+  cases n <;> simp [herstellung] at h <;> subst h <;> decide
 
-example : herstellung true = ⟨1, 1, 1⟩ ∧ herstellung false = ⟨1, 2, 0⟩ ∧ erhaltungBahnDrittel false = some 1
-    ∧ erhaltungBahnDrittel true = none := by decide
-example : (herstellung false).bahn = 1 := (drittel_summe false).2
+example : herstellung ja = some ⟨1, 1, 1⟩ ∧ herstellung nein = some ⟨1, 2, 0⟩ ∧ herstellung offen = none
+    ∧ erhaltungBahnDrittel false = some 1 ∧ erhaltungBahnDrittel true = none := by decide
+example : 1 = 1 := (drittel_summe nein ⟨1, 2, 0⟩ rfl).2
 
 /-! ## Mit Stichtag -/
 
@@ -192,14 +207,14 @@ def gemeindeTraegtMehrkostenAm (stichtag : Datum) (beduerfnisseDerOrtsbewohner i
 def traegerAm (stichtag : Datum) (a : Aufgabe) : Option (Traeger) := amStichtag stichtag (traeger a)
 
 /-- **§ 33 Abs 2**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
-def herstellungAm (stichtag : Datum) (nurGemeinden : Bool) : Option (Drittel) := amStichtag stichtag (herstellung nurGemeinden)
+def herstellungAm (stichtag : Datum) (nurGemeinden : Wertung) : Option (Drittel) := (amStichtag stichtag (herstellung nurGemeinden)).join
 
 /-- **§ 36 Abs 2**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
 def erhaltungBahnDrittelAm (stichtag : Datum) (frueherRechtskraeftig : Bool) : Option (Option Nat) := amStichtag stichtag (erhaltungBahnDrittel frueherRechtskraeftig)
 
 example : gemeindeTraegtMehrkostenAm ⟨2008, 7, 4⟩ .ja .ja = none ∧ gemeindeTraegtMehrkostenAm ⟨2008, 7, 5⟩ .ja .ja = some (Wertung.ja) := by decide
 example : traegerAm ⟨2008, 7, 4⟩ .winterdienst = none ∧ traegerAm ⟨2008, 7, 5⟩ .winterdienst = some (Traeger.strassenverwaltung) := by decide
-example : herstellungAm ⟨2008, 7, 4⟩ false = none ∧ herstellungAm ⟨2008, 7, 5⟩ false = some (⟨1, 2, 0⟩) := by decide
+example : herstellungAm ⟨2008, 7, 4⟩ .nein = none ∧ herstellungAm ⟨2008, 7, 5⟩ .nein = some (⟨1, 2, 0⟩) := by decide
 example : erhaltungBahnDrittelAm ⟨2008, 7, 4⟩ false = none ∧ erhaltungBahnDrittelAm ⟨2008, 7, 5⟩ false = some (some 1) := by decide
 
 end AustrianLawLean.StmkStrG.Kosten
