@@ -36,7 +36,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 30 und 31 SPG;
 ## Auslegung
 
 * **Wer Betroffener ist:** § 30 schützt den, gegen den sich die Befugnis richtet. Ob ein Zuschauer dazugehört, sagt das Gesetz nicht; ist es unklar, antwortet das Modell `offen`.
-* **Beschwerde:** Wird ein Recht nach § 30 verletzt, gibt es die Beschwerde nach § 88 Abs 2 SPG, bei einer Richtlinie die nach § 89.
+* **Beschwerde:** Wird ein Recht nach § 30 verletzt, gibt es die Beschwerde nach § 88 Abs 2 SPG an das Landesverwaltungsgericht (`SPG.Beschwerde`), bei einer Richtlinie die Aufsichtsbeschwerde nach § 89. Dass danach ein Gericht entscheidet, sieht § 89 seit 1. September 2025 nicht mehr vor (`SPG.Richtlinienbeschwerde`).
 
 ## Zeitlicher Bereich
 

@@ -271,6 +271,7 @@ DIAGRAMM_SEITEN = [
     ("site/ueberstunden-diagramm.md", "diagramme/ueberstunden.html"),
     ("site/krank-im-urlaub-diagramm.md", "diagramme/krank-im-urlaub.html"),
     ("site/fingerabdruecke-diagramm.md", "diagramme/fingerabdruecke.html"),
+    ("site/polizei-beschwerde-diagramm.md", "diagramme/polizei-beschwerde.html"),
 ]
 # Unterseiten unter „Verwandte Projekte“ (je Projekt oder Gruppe eine Seite): (Quelle, Ausgabe). Navigation „Verwandte Projekte“.
 VERWANDTE_SEITEN = [
@@ -2025,6 +2026,7 @@ FRAGEN_GRUPPE = {
     "PolizeiAufgaben": 6,  # AustrianLawLean/Fragen/PolizeiAufgaben.lean
     "PolizeiBefugnisse": 6,  # AustrianLawLean/Fragen/PolizeiBefugnisse.lean
     "PolizeiDaten": 6,  # AustrianLawLean/Fragen/PolizeiDaten.lean
+    "PolizeiStrafenBeschwerden": 6,  # AustrianLawLean/Fragen/PolizeiStrafenBeschwerden.lean
     "StrafregisterAuskunft": 6,  # AustrianLawLean/Fragen/StrafregisterAuskunft.lean
     "WaldBegriff": 4, "WaldFlaechen": 4, "DienstgeberabgabeAllgemein": 5, "NationalratAnfragen": 7, "NationalratAblauf": 7, "Kriegsopfer": 2, "KriegsopferHinterbliebene": 2, "KriegsopferVerfahren": 2, "Heimopfer": 2, "HeimopferVerfahren": 2,
     "Buschenschank": 5,  # AustrianLawLean/Fragen/Buschenschank.lean
