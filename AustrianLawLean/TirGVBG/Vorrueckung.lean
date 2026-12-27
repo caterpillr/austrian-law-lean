@@ -9,7 +9,8 @@ Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Tiroler Gemeinde-Vertragsbedienstetengesetz 2012 (Gesetzesnummer 20000488), Gesamtfassung vom
 27. Dezember 2026. § 43 `LTI40041585` (seit 1. Jänner 2020), § 44 `LTI40055642` und § 45 `LTI40055643` (beide seit
-1. September 2026), § 44a `LTI40051684` (seit 1. Jänner 2025), § 157 `LTI40055658`. Frühere Fassungen (nur zum
+1. September 2026), § 44a `LTI40051684` (seit 1. Jänner 2025), § 157 `LTI40055658`,
+§ 86 `LTI40045380`, § 115 `LTI40053716`, § 121 `LTI40052241`, § 149 `LTI40055657`. Frühere Fassungen (nur zum
 Vergleich gelesen): § 43 `LTI40038521` (bis Ende 2019, mit demselben Zeitraum) und `LTI40032229` (Fassung 2012: fünf
 Jahre für den zweiten Schritt), § 44 `LTI40049689`, `LTI40041541`, `LTI40032230`, § 45 `LTI40051789`.
 
@@ -29,6 +30,13 @@ voranzusetzen.“ Abs 8 „nicht innerhalb von drei Monaten nach dem Tag der im 
 bis zum Ablauf eines Jahres nach dem Tag der Belehrung zu erbringen.“
 
 **§ 44a G-VBG:** „um bis zu drei Entlohnungsstufen höher eingestuft werden“.
+
+**Andere Bestimmungen:** § 121: Für Gesundheits- und Sozialbetreuungsberufe an Krankenanstalten und in Heimen nach
+§ 115 (Dienstbeginn nach dem 31. Dezember 2019, Überführung oder Wechsel) gelten die §§ 43 bis 45 nicht. § 86 Abs 1:
+„Die Zeit eines Karenzurlaubes ist, soweit im Folgenden nichts anderes bestimmt wird, für Rechte, die von der Dauer des
+Dienstverhältnisses abhängen, nicht zu berücksichtigen.“ § 149 Abs 1: Bei Eintritt vor dem 1. Oktober 1995 in ein
+ununterbrochenes Dienstverhältnis zu Gebietskörperschaften gilt statt § 44 das VBG 1948. § 149 Abs 4: Bei Dienstbeginn
+vor dem 1. September 2026 gelten die §§ 44, 45 und 65 „in der am 31. August 2026 geltenden Fassung weiter“.
 
 **§ 45 G-VBG:** Abs 3 „eine nach Maßgabe des Erreichens eines höheren Monatsentgelts einzuziehende Ergänzungszulage“,
 Abs 4 „keine Ergänzungszulage“. Frühere Fassung (`LTI40051789`) Abs 3: bei Überstellung in die Entlohnungsgruppe a ist
@@ -69,6 +77,9 @@ Entlohnungsgruppe a ist für beide Fassungen gerechnet. Die Vorrückungstermine 
 * § 44 Abs 5 und 6 (nach früheren Vorschriften unwirksame und doppelt erfasste Zeiten): Die eingegebenen Zeiten sind
   darum schon bereinigt. Abs 7 und 9 (Belehrung, Eintrag im Dienstvertrag).
 * § 43 Abs 3 Satz 2 und § 157 Abs 3 (Stufen 9a und 13a für Verträge aus der Zeit vor 2012).
+* § 86 Abs 2 bis 5 (welche Karenzzeiten trotzdem zählen): `stufeAm` bekommt die nicht zählenden Monate als Eingabe.
+* § 149 Abs 1 (VBG 1948 § 26 statt § 44) und Abs 2 und 3.
+* Dass ein Stichtag an einem Tag, den der Monat nicht hat, auf den Monatsletzten fällt, ist eine **Lesart**.
 * § 45a (Wechsel in das Entlohnungsschema Gesundheit und Sozialbetreuung; §§ 122 bis 127 nicht modelliert).
 -/
 
@@ -79,6 +90,16 @@ namespace AustrianLawLean.TirGVBG.Vorrueckung
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Fristende
+
+/-! ## Wer dem 8. Abschnitt unterliegt (§§ 115, 121) -/
+
+/-- § 115: Gesundheits- oder Sozialbetreuungsberuf an einer Krankenanstalt oder in einem Altenwohn- oder Pflegeheim
+    (`berufInEinrichtung`), mit Dienstbeginn nach dem 31. Dezember 2019 oder Überführung nach § 158 oder Wechsel nach § 45a
+    (`uebergeleitet`). Für diese gelten nach § 121 die §§ 37, 39 bis 47, 54, 58, 60, 61, 63, 68 und 68a nicht.
+    @key 20000488/p115
+    @key 20000488/p121 -/
+def achterAbschnitt (berufInEinrichtung uebergeleitet : Bool) (dienstbeginn : Datum) : Bool :=
+  berufInEinrichtung && (Datum.lt ⟨2019, 12, 31⟩ dienstbeginn || uebergeleitet)
 
 /-! ## Vorrückung (§ 43) -/
 
@@ -106,10 +127,14 @@ def terminStufe (stichtag : Datum) (stufe : Nat) (ohneMatura : Bool) : Datum :=
   termin (stichtag.plusJahre (jahreBis stufe ohneMatura))
 
 /-- § 43: die am Tag `tag` erreichte Entlohnungsstufe (1 bis 20). Vor dem 1. Jänner 2020 ist die frühere Fassung maßgebend
-    und nicht modelliert (`none`). Die Stufe 3a der Gruppe b ohne Matura zählt hier als 3 (`inStufe3a`). -/
-def stufeAm (stichtag tag : Datum) (ohneMatura : Bool) : Option Nat :=
-  if Datum.lt tag ⟨2020, 1, 1⟩ then none
-  else some (1 + ((List.range' 2 19).filter fun k => Datum.le (terminStufe stichtag k ohneMatura) tag).length)
+    und nicht modelliert (`none`); im 8. Abschnitt gilt § 43 nicht (`none`). `nichtWirksam` sind die vor `tag` liegenden
+    Monate Karenzurlaub, die nach § 86 nicht zählen; sie verschieben den Stichtag (**Lesart**). Die Stufe 3a der Gruppe b ohne
+    Matura zählt hier als 3 (`inStufe3a`).
+    @key 20000488/p86/abs1 -/
+def stufeAm (abschnitt8 : Bool) (nichtWirksam : Nat) (stichtag tag : Datum) (ohneMatura : Bool) : Option Nat :=
+  if abschnitt8 || Datum.lt tag ⟨2020, 1, 1⟩ then none
+  else some (1 + ((List.range' 2 19).filter fun k =>
+    Datum.le (terminStufe (stichtag.plusMonate nichtWirksam) k ohneMatura) tag).length)
 
 /-- § 43 Abs 3: ob eine Person der Gruppe b ohne Reifeprüfung am Tag `tag` in der Zwischenstufe 3a ist: ab dem Termin nach
     sechs Jahren bis zum Termin in die Stufe 4.
@@ -123,18 +148,6 @@ def inStufe3a (stichtag tag : Datum) : Bool :=
     Herbst des Jahres `schuleintritt`.
     @key 20000488/p44/abs1 -/
 def zeitenAb (schuleintritt : Nat) : Datum := ⟨schuleintritt + 9, 7, 1⟩
-
-/-- Eine Zeit vor dem Dienstverhältnis in Monaten, nach der Art, in der § 44 sie behandelt. -/
-inductive Art where
-  /-- Abs 2 lit a: Dienstverhältnis zu Gebietskörperschaft, Gemeindeverband oder vergleichbarer Einrichtung. -/
-  | oeffentlich
-  /-- Abs 2 lit b: Präsenz-, Ausbildungs- oder Zivildienst, Entwicklungshilfe. -/
-  | praesenzZivil
-  /-- Abs 3 und 4: sonstige Tätigkeit oder Zeit. -/
-  | taetigkeit (bedeutung : Wertung) (vorherVollBerücksichtigt gleicheVerwendung : Bool)
-  /-- Abs 4: sonstige Zeit ohne Tätigkeit nach Abs 3. -/
-  | sonstige
-  deriving DecidableEq, Repr
 
 /-- § 44 Abs 3 lit a und b: Die Zeit ist zur Gänze voranzusetzen, weil sie im unmittelbar vorangegangenen
     Gemeinde-Dienstverhältnis schon voll berücksichtigt war und die maßgebende Verwendung weiter ausgeübt wird.
@@ -151,11 +164,13 @@ def sonstigeHalbmonate (monate : Nat) : Nat := 2 * min monate 36 + min (monate -
 /-- § 44 Abs 2 bis 4: angerechnete Halbmonate. `taetigkeit` ist die Zeit nach Abs 3 mit ihrer Wertung. Muss sie voll zählen,
     zählt sie voll; ist sie nicht von besonderer Bedeutung, zählt sie wie die übrigen Zeiten; steht die Bedeutung fest, ohne
     Pflicht zur vollen Anrechnung, oder ist sie offen, entscheidet die Gemeinde nach Abs 3 Satz 1 („können“): `none`.
-    Dienstverhältnisse vor dem 1. September 2026 fallen unter die frühere Fassung: `none`.
+    Dienstverhältnisse vor dem 1. September 2026 fallen unter die frühere Fassung (§ 149 Abs 4), `alt149` (Eintritt vor dem
+    1. Oktober 1995 ohne Unterbrechung) unter das VBG 1948, der 8. Abschnitt unter eigene Regeln: jeweils `none`.
+    @key 20000488/p149/abs4
     @key 20000488/p44/abs3/satz1 -/
-def angerechnetHalbmonate (dienstbeginn : Datum) (oeffentlich praesenz taetigkeit sonstige : Nat) (bedeutung : Wertung)
-    (vorher gleich : Bool) : Option Nat :=
-  if Datum.lt dienstbeginn ⟨2026, 9, 1⟩ then none
+def angerechnetHalbmonate (abschnitt8 alt149 : Bool) (dienstbeginn : Datum) (oeffentlich praesenz taetigkeit sonstige : Nat)
+    (bedeutung : Wertung) (vorher gleich : Bool) : Option Nat :=
+  if abschnitt8 || alt149 || Datum.lt dienstbeginn ⟨2026, 9, 1⟩ then none
   else
     let fest := 2 * (oeffentlich + praesenz)
     if taetigkeit == 0 then some (fest + sonstigeHalbmonate sonstige)
@@ -178,14 +193,16 @@ def vorrueckungsstichtag (anstellung : Datum) (halbmonate : Nat) : Option Datum 
 
 /-- § 44 Abs 8: ob eine Vordienstzeit noch angerechnet werden kann: Mitteilung binnen drei Monaten und Nachweis bis zum Ablauf
     eines Jahres nach dem Tag der Belehrung. Die Verschiebung eines Fristendes an einem freien Tag folgt der Regel des
-    Zivilrechts (**Lesart**); ist der Karfreitag erheblich, kann die Antwort `offen` sein.
+    Zivilrechts (**Lesart**); ist der Karfreitag erheblich, kann die Antwort `offen` sein. Bei Dienstbeginn vor dem
+    1. September 2026 gilt die frühere Fassung: `none`.
     @key 20000488/p44/abs8/satz1
     @key 20000488/p44/abs8/satz2
     @key 20000488/p44/abs8/satz3 -/
-def anrechenbar (belehrung mitteilung nachweis : Datum) : Wertung :=
+def anrechenbar (dienstbeginn belehrung mitteilung nachweis : Datum) : Option Wertung :=
+  if Datum.lt dienstbeginn ⟨2026, 9, 1⟩ then none else
   let m := Regel.zivilrecht.ende argKalender (belehrung.plusMonate 3).toTag
   let n := Regel.zivilrecht.ende argKalender (belehrung.plusJahre 1).toTag
-  Wertung.und (m.rechtzeitig mitteilung.toTag) (n.rechtzeitig nachweis.toTag)
+  some (Wertung.und (m.rechtzeitig mitteilung.toTag) (n.rechtzeitig nachweis.toTag))
 
 /-! ## Höhere Einstufung (§ 44a) -/
 
@@ -194,7 +211,8 @@ def anrechenbar (belehrung mitteilung nachweis : Datum) : Wertung :=
     Pflicht besteht nicht („kann“).
     @key 20000488/p44a -/
 def hoeherZulaessig (regulaer neu : Nat) (erforderlich geeignet : Wertung) : Wertung :=
-  if neu ≤ regulaer then .ja
+  if neu < regulaer then .nein
+  else if neu == regulaer then .ja
   else if regulaer + 3 < neu then .nein
   else Wertung.und erforderlich geeignet
 
@@ -292,23 +310,30 @@ example : ergaenzungszulage 300000 280000 true false false false = some 20000 �
 /-! ## Beispiele -/
 
 example : termin ⟨2028, 1, 1⟩ = ⟨2028, 1, 1⟩ := by decide
-example : stufeAm ⟨2020, 5, 1⟩ ⟨2022, 6, 30⟩ false = some 1 := by decide +kernel
-example : stufeAm ⟨2020, 5, 1⟩ ⟨2022, 7, 1⟩ false = some 2 := by decide +kernel
-example : stufeAm ⟨1980, 1, 1⟩ ⟨2026, 9, 1⟩ false = some 20 := by decide +kernel
-example : stufeAm ⟨1980, 1, 1⟩ ⟨2019, 12, 31⟩ false = none := by decide +kernel
+example : stufeAm false 0 ⟨2020, 5, 1⟩ ⟨2022, 6, 30⟩ false = some 1 := by decide +kernel
+example : stufeAm false 0 ⟨2020, 5, 1⟩ ⟨2022, 7, 1⟩ false = some 2 := by decide +kernel
+example : stufeAm false 0 ⟨1980, 1, 1⟩ ⟨2026, 9, 1⟩ false = some 20 := by decide +kernel
+example : stufeAm false 0 ⟨1980, 1, 1⟩ ⟨2019, 12, 31⟩ false = none := by decide +kernel
+example : stufeAm false 0 ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ false = some 4 ∧ stufeAm false 36 ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ false = some 2 ∧
+    stufeAm true 0 ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ false = none := by decide +kernel
+example : achterAbschnitt true false ⟨2020, 1, 1⟩ = true ∧ achterAbschnitt true false ⟨2019, 12, 31⟩ = false ∧
+    achterAbschnitt true true ⟨2019, 12, 31⟩ = true ∧ achterAbschnitt false true ⟨2026, 1, 1⟩ = false := by decide
 example : inStufe3a ⟨2020, 1, 15⟩ ⟨2026, 6, 1⟩ = true := by decide +kernel
 example : inStufe3a ⟨2020, 1, 15⟩ ⟨2027, 1, 1⟩ = false := by decide +kernel
 example : zeitenAb 2010 = ⟨2019, 7, 1⟩ := by decide
-example : angerechnetHalbmonate ⟨2026, 9, 1⟩ 12 6 0 48 .offen false false = some (36 + 72 + 12) := by decide
-example : angerechnetHalbmonate ⟨2026, 8, 31⟩ 12 6 0 48 .offen false false = none := by decide
-example : angerechnetHalbmonate ⟨2026, 9, 1⟩ 0 0 24 0 .offen true true = some 48 := by decide
-example : angerechnetHalbmonate ⟨2026, 9, 1⟩ 0 0 24 24 .nein false false = some 84 := by decide
-example : angerechnetHalbmonate ⟨2026, 9, 1⟩ 0 0 24 0 .ja false false = none := by decide
+example : angerechnetHalbmonate false false ⟨2026, 9, 1⟩ 12 6 0 48 .offen false false = some (36 + 72 + 12) := by decide
+example : angerechnetHalbmonate false false ⟨2026, 8, 31⟩ 12 6 0 48 .offen false false = none := by decide
+example : angerechnetHalbmonate false false ⟨2026, 9, 1⟩ 0 0 24 0 .offen true true = some 48 := by decide
+example : angerechnetHalbmonate false false ⟨2026, 9, 1⟩ 0 0 24 24 .nein false false = some 84 := by decide
+example : angerechnetHalbmonate false false ⟨2026, 9, 1⟩ 0 0 24 0 .ja false false = none := by decide
 example : vorrueckungsstichtag ⟨2026, 9, 1⟩ 120 = some ⟨2021, 9, 1⟩ := by decide
 example : vorrueckungsstichtag ⟨2026, 9, 1⟩ 121 = none := by decide
-example : anrechenbar ⟨2026, 9, 1⟩ ⟨2026, 12, 1⟩ ⟨2027, 9, 1⟩ = .ja := by decide +kernel
-example : anrechenbar ⟨2026, 9, 1⟩ ⟨2026, 12, 2⟩ ⟨2027, 9, 1⟩ = .nein := by decide +kernel
-example : anrechenbar ⟨2026, 9, 1⟩ ⟨2026, 12, 1⟩ ⟨2027, 9, 2⟩ = .nein := by decide +kernel
+example : anrechenbar ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2026, 12, 1⟩ ⟨2027, 9, 1⟩ = some .ja := by decide +kernel
+example : anrechenbar ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2026, 12, 2⟩ ⟨2027, 9, 1⟩ = some .nein := by decide +kernel
+example : anrechenbar ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2026, 12, 1⟩ ⟨2027, 9, 2⟩ = some .nein := by decide +kernel
+example : angerechnetHalbmonate false true ⟨2026, 9, 1⟩ 0 0 0 1 .nein false false = none := by decide
+example : anrechenbar ⟨2020, 1, 2⟩ ⟨2020, 1, 2⟩ ⟨2020, 5, 4⟩ ⟨2020, 6, 1⟩ = none := by decide +kernel
+example : hoeherZulaessig 5 2 .ja .ja = .nein ∧ hoeherZulaessig 5 5 .nein .nein = .ja := by decide
 example : hoeherZulaessig 2 5 .ja .ja = .ja ∧ hoeherZulaessig 2 6 .ja .ja = .nein ∧ hoeherZulaessig 2 4 .offen .ja = .offen := by
   decide
 example : ergaenzungszulage 300000 280000 false false false false = none := by decide

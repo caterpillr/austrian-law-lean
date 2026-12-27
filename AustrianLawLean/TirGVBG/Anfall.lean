@@ -77,6 +77,7 @@ namespace AustrianLawLean.TirGVBG.Anfall
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Fristende
 
 /-! ## Entgeltausgleich bei Altersteilzeit (§ 49a) -/
 
@@ -131,12 +132,13 @@ def letzterMonat (ende : Datum) (betragCent : Nat) : Rat :=
   (betragCent : Rat) * ende.tag / Datum.tageImMonat ende.jahr ende.monat
 
 /-- § 50 Abs 3 Sätze 2 bis 4: der Anspruch für den `monat`ten Monat (ab 1) nach einem Austritt, den der Dienstgeber
-    verschuldet hat: was durch anderweitige Beschäftigung erworben wurde, wird erst ab dem vierten Monat eingerechnet.
+    verschuldet hat, höchstens bis zum Monat `zeitraum`, in dem das Dienstverhältnis durch Zeitablauf oder Kündigung geendet
+    hätte: was durch anderweitige Beschäftigung erworben wurde, wird erst ab dem vierten Monat eingerechnet.
     @key 20000488/p50/abs3/satz2
     @key 20000488/p50/abs3/satz3
     @key 20000488/p50/abs3/satz4 -/
-def nachAustritt (verschuldenDienstgeber : Bool) (monat betragCent anderweitigCent : Nat) : Nat :=
-  if !verschuldenDienstgeber then 0
+def nachAustritt (verschuldenDienstgeber : Bool) (zeitraum monat betragCent anderweitigCent : Nat) : Nat :=
+  if !verschuldenDienstgeber || decide (zeitraum < monat) then 0
   else if monat ≤ 3 then betragCent
   else betragCent - anderweitigCent
 
@@ -162,9 +164,10 @@ def sonderzahlungstag (jahr quartal : Nat) : Option Datum :=
     | _ => none
 
 /-- § 51 Abs 2 Satz 2: endet das Dienstverhältnis vor dem Ablauf des Kalendervierteljahres, ist die Sonderzahlung bis zu einem
-    Monat nach der Beendigung auszuzahlen (letzter Tag der Frist ohne Verschiebung).
+    Monat nach der Beendigung auszuzahlen. Ein Fristende an einem freien Tag folgt der Regel des Zivilrechts (**Lesart**).
     @key 20000488/p51/abs2/satz2 -/
-def sonderzahlungNachEndeBis (dienstende : Datum) : Datum := dienstende.plusMonate 1
+def sonderzahlungNachEndeBis (dienstende : Datum) : Ende :=
+  Regel.zivilrecht.ende argKalender (dienstende.plusMonate 1).toTag
 
 /-- § 51 Abs 4: kaufmännische Rundung eines Betrages in Cent (ab einem halben Cent aufwärts).
     @key 20000488/p51/abs4 -/
@@ -245,10 +248,11 @@ example : ∃ x, entgeltausgleich ⟨2026, 3, 1⟩ false 500000 300000 550000 60
 theorem sonderzahlung_viertes_quartal : sonderzahlungstag 2027 4 = some ⟨2027, 11, 15⟩ := by decide
 
 /-- § 50 Abs 3: In den ersten drei Monaten wird nichts eingerechnet, egal was anderweitig verdient wird. -/
-theorem erste_drei_monate_ohne_einrechnung (m b a : Nat) (h : m ≤ 3) : nachAustritt true m b a = b := by
-  simp [nachAustritt, h]
+theorem erste_drei_monate_ohne_einrechnung (z m b a : Nat) (h : m ≤ 3) (hz : m ≤ z) : nachAustritt true z m b a = b := by
+  have n : ¬ z < m := by omega
+  simp [nachAustritt, h, n]
 
-example : nachAustritt true 3 200000 999999 = 200000 := erste_drei_monate_ohne_einrechnung _ _ _ (by decide)
+example : nachAustritt true 6 3 200000 999999 = 200000 := erste_drei_monate_ohne_einrechnung _ _ _ _ (by decide) (by decide)
 
 /-- § 52 Abs 5: am Grenztag der Monatsfrist ist offen, ob die Gebühr schon ruht. -/
 theorem ruht_grenztag_offen :
@@ -266,12 +270,14 @@ example : sabbaticalEntgelt ⟨2018, 12, 31⟩ 300000 = none := by decide
 example : nebengebuehrenImSabbatical .freistellung = false ∧ nebengebuehrenImSabbatical .dienstleistung = true := by decide
 example : ersterMonat ⟨2027, 2, 15⟩ 280000 = 140000 := by decide +kernel
 example : letzterMonat ⟨2027, 3, 31⟩ 310000 = 310000 ∧ letzterMonat ⟨2027, 3, 10⟩ 310000 = 100000 := by decide +kernel
-example : nachAustritt true 4 200000 150000 = 50000 ∧ nachAustritt false 1 200000 0 = 0 := by decide
+example : nachAustritt true 6 4 200000 150000 = 50000 ∧ nachAustritt false 6 1 200000 0 = 0 ∧
+    nachAustritt true 6 7 200000 0 = 0 := by decide
 example : zahltag 2027 3 (some ⟨2027, 3, 14⟩) = ⟨2027, 3, 14⟩ ∧ zahltag 2027 3 (some ⟨2027, 3, 15⟩) = ⟨2027, 3, 15⟩ ∧
     zahltag 2027 3 none = ⟨2027, 3, 15⟩ := by decide
 example : sonderzahlungstag 2027 1 = some ⟨2027, 3, 15⟩ ∧ sonderzahlungstag 2027 2 = some ⟨2027, 6, 15⟩ ∧
     sonderzahlungstag 2027 3 = some ⟨2027, 9, 15⟩ ∧ sonderzahlungstag 2027 5 = none ∧ sonderzahlungstag 2026 2 = none := by decide
-example : sonderzahlungNachEndeBis ⟨2027, 1, 31⟩ = ⟨2027, 2, 28⟩ := by decide
+-- 28. Februar 2027 ist ein Sonntag: die Frist endet am 1. März.
+example : sonderzahlungNachEndeBis ⟨2027, 1, 31⟩ = .am (Datum.toTag ⟨2027, 3, 1⟩) := by decide +kernel
 example : kaufmaennisch (5 / 2) = 3 ∧ kaufmaennisch (249 / 100) = 2 := by decide +kernel
 example : nebengebuehrRuht ⟨2026, 3, 10⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 1⟩ = some .nein := by decide +kernel
 example : nebengebuehrRuht ⟨2026, 3, 10⟩ ⟨2026, 6, 30⟩ ⟨2026, 7, 1⟩ = some .nein := by decide +kernel
