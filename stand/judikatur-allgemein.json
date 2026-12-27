@@ -2915,6 +2915,22 @@
       "dateien": [
         "AustrianLawLean/SchUG/Externistenpruefung.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö LeichenbestattungsG 1985 §31",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Anlagen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Bgld. LBwG 2019 §33",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Anlagen.lean"
+      ]
     }
   ]
 }

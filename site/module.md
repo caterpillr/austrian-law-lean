@@ -922,10 +922,13 @@
 | [`BgldKBBG/Gruppen.lean`](AustrianLawLean/BgldKBBG/Gruppen.lean) | § 13 Bgld. KBBG 2009 (Burgenland): Höchstzahlen je Gruppe mit eineinhalbfacher Zählung, drei unter drei, drei mit Förderbedarf, Überschreitung, Herabsetzung | `kiga_grenzen`, `bgld_ueberschreitung_grenzen` |
 | [`BgldKBBG/Personal.lean`](AustrianLawLean/BgldKBBG/Personal.lean) | §§ 14 und 32 Bgld. KBBG 2009 (Burgenland): Assistenzstunden je Gruppe, sechs Kinder in der Krippen-Randzeit, Vertretung der Fachkraft zwölf bzw. 40 Tage, Fortbildung | `assistenz_stunden`, `vertretung_tage` |
 | [`BgldKFBG/Kulturfoerderungsbeitrag.lean`](AustrianLawLean/BgldKFBG/Kulturfoerderungsbeitrag.lean) | §§ 1 bis 3 Bgld. KFBG 2024, VwGH Ra 2025/15/0014 | `rundung_hoechstens_fuenf_cent`, `abgabe_privat`, `monatsrundung_vs_jahr` |
+| [`BgldLBG/Anlagen.lean`](AustrianLawLean/BgldLBG/Anlagen.lean) | §§ 30, 31, 33, 34 Bgld. LBwG 2019, LVwG Burgenland | `ruhefrist_nie_unter_zehn`, `familiengrab_offen_fuer_alle`, `auftraggeber_ohne_vorsatz_nicht` |
 | [`BgldLBG/Aussen.lean`](AustrianLawLean/BgldLBG/Aussen.lean) | § 23 Burgenländisches Leichen- und Bestattungswesengesetz (Urne außerhalb des Friedhofs) | `nicht_in_gewaesser` |
 | [`BgldLBG/Fristen.lean`](AustrianLawLean/BgldLBG/Fristen.lean) | § 19 Abs 1 BgldLBG (Burgenland) | `untergrenze`, `obergrenze`, `anker_totenbeschau`, `achter_tag_offen` |
 | [`BgldLBG/Grab.lean`](AustrianLawLean/BgldLBG/Grab.lean) | §§ 20 Abs 2, 27, 31 Abs 2, 35, 37, 38 BgldLBG (Burgenland) | `ruhefrist_grenze`, `freigabe_grenze`, `bedenken_schliessen_aus` |
 | [`BgldLBG/Strafen.lean`](AustrianLawLean/BgldLBG/Strafen.lean) | § 41 BgldLBG (Burgenland), Verwaltungsstrafen | `gericht_geht_vor_bgld`, `versuch_strafbar` |
+| [`BgldLBG/Totenbeschau.lean`](AustrianLawLean/BgldLBG/Totenbeschau.lean) | §§ 1 bis 3, 5 bis 9, 11 bis 16 Bgld. LBwG 2019 | `angehoerige_zuerst`, `befund_wartet_auf_freigabe`, `ohne_willen_und_einverstaendnis_nie` |
+| [`BgldLBG/Ueberfuehrung.lean`](AustrianLawLean/BgldLBG/Ueberfuehrung.lean) | §§ 17 bis 26 Bgld. LBwG 2019 | `keine_ueberfuehrung_vor_befund`, `gruft_nur_metall`, `mischen_nur_ausnahmen` |
 | [`BgldLSG/Draussen.lean`](AustrianLawLean/BgldLSG/Draussen.lean) | Lärm (§ 3), Betteln (§ 5) und Verordnungen (§ 6) im Bgld. LSG | `bgld_stilles_betteln` |
 | [`BgldLSG/Hundehaltung.lean`](AustrianLawLean/BgldLSG/Hundehaltung.lean) | §§ 16, 19, 26 Bgld. Landessicherheitsgesetz | `bgld_keine_allgemeine_leinenpflicht` |
 | [`BgldLTWO/Wahlrecht.lean`](AustrianLawLean/BgldLTWO/Wahlrecht.lean) | §§ 20, 22, 24 LTWO Burgenland (Wahlrecht, Wohnsitz) | `weiterer_wohnsitz_reicht`, `ferienwohnung_reicht_nicht` |
@@ -3317,9 +3320,13 @@
 | [`OoeKBBG/Gruppen.lean`](AustrianLawLean/OoeKBBG/Gruppen.lean) | § 7 Oö. KBBG mit Übergangsrecht LGBl 56/2023, 45/2024 | `hoechst_fallend`, `mindest_le_hoechst`, `krabbelstube_teilung_grenzen`, `aufteilung_haelt_hoechstzahl`, `aufteilung_unter_mindest_formen` |
 | [`OoeKBBG/Kindergartenpflicht.lean`](AustrianLawLean/OoeKBBG/Kindergartenpflicht.lean) | §§ 3a, 3b, 3c Oö. KBBG | `beginn_lesarten_verschieden_gdw`, `kein_zugleich_pflichtig`, `kindergartenpflichtig_gdw`, `abmeldung_frist_grenze` |
 | [`OoeKWO/Wahlrecht.lean`](AustrianLawLean/OoeKWO/Wahlrecht.lean) | §§ 1, 2, 17, 24 Oö. KWO (Gemeindewahl OÖ) | `ooe_sechs_jahre`, `ooe_eu_buerger_waehlen` |
+| [`OoeLBG/Anlagen.lean`](AustrianLawLean/OoeLBG/Anlagen.lean) | §§ 30 bis 36 Oö. Leichenbestattungsgesetz 1985 | `fiktion_drei_monate`, `aufnahmepflicht_siedlungsgebiet`, `bewilligung_nach_anlage` |
 | [`OoeLBG/Fristen.lean`](AustrianLawLean/OoeLBG/Fristen.lean) | § 15 Abs 1 OoeLBG (Oberösterreich) | `untergrenze`, `obergrenze_mit_kuehlung`, `kuehlung_verlaengert`, `zehnter_tag_offen` |
 | [`OoeLBG/Grab.lean`](AustrianLawLean/OoeLBG/Grab.lean) | §§ 17, 20 Abs 5, 21, 21a, 26 Oö. Leichenbestattungsgesetz 1985 | `wasser_nur_am_ufer`, `enterdigung_gebunden` |
+| [`OoeLBG/Pflicht.lean`](AustrianLawLean/OoeLBG/Pflicht.lean) | §§ 15, 16 Oö. Leichenbestattungsgesetz 1985 | `bewilligung_ohne_bedenken`, `anatomie_ausgeschlossen`, `sterbehaus_grenze` |
 | [`OoeLBG/Strafen.lean`](AustrianLawLean/OoeLBG/Strafen.lean) | § 39 Oö. Leichenbestattungsgesetz 1985, Verwaltungsstrafen | `strengere_verdraengt`, `nur_groeblich` |
+| [`OoeLBG/Totenbeschau.lean`](AustrianLawLean/OoeLBG/Totenbeschau.lean) | §§ 2, 3, 5 bis 8, 10 bis 14 Oö. Leichenbestattungsgesetz 1985 | `frueher_genannte_entlasten`, `uneinigkeit_gleichen_grades`, `obduktion_erst_nach_beschau` |
+| [`OoeLBG/Ueberfuehrung.lean`](AustrianLawLean/OoeLBG/Ueberfuehrung.lean) | §§ 18 bis 20, 22 bis 25, 27, 29 Oö. Leichenbestattungsgesetz 1985 | `ueberfuehrung_bewilligung`, `gebeine_frei` |
 | [`OoeLTWO/Wahlrecht.lean`](AustrianLawLean/OoeLTWO/Wahlrecht.lean) | §§ 1, 20, 27 Oö. LWO (Wahlrecht, Stichtag) | `ooe_lt_ohne_hauptwohnsitz_nichts` |
 | [`OoeLVBG/Abfertigung.lean`](AustrianLawLean/OoeLVBG/Abfertigung.lean) | §§ 51 Abs 6 und 7, 56 OÖ LVBG, Abfertigung und Ausschlussfristen | `monatsbezuege_stufen`, `selbstkuendigung_mit_kind` |
 | [`OoeLVBG/Arbeitszeit.lean`](AustrianLawLean/OoeLVBG/Arbeitszeit.lean) | §§ 23a bis 23f Oö. LVBG (Höchstdienstzeit, Pausen, Ruhezeiten, Nachtarbeit, Ausnahmen) | `tagesgrenze`, `ruhe_verlaengerung`, `ooe_ausnahmen_dienstzeit` |
