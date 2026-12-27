@@ -1,5 +1,5 @@
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.SchUG.Rueckwaertsfrist
 
 /-!
 # Schulveranstaltungen: Ausflug, Skiwoche, Berufsorientierung (§§ 13, 13a, 13b SchUG)
@@ -9,8 +9,8 @@ Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), geltende Fassu
 * **Schulveranstaltungen ohne Übernachtung** sind Pflicht, auch außerhalb der Schule: Wandertag, Exkursion, Theaterbesuch.
 * **Mit Übernachtung außerhalb des Wohnortes** ist niemand zur Teilnahme verpflichtet, etwa bei Skiwoche oder Sprachwoche. Wer nicht mitfährt, geht nach Möglichkeit in eine andere Klasse.
 * **Auf die Beurteilung** wirkt es sich nicht aus, wenn das Kind aus diesem Grund nicht mitfährt oder ausgeschlossen ist.
-* **Schulbezogene Veranstaltungen** sind freiwillig. Nach der Anmeldung sind sie Pflicht.
-* **Berufsorientierung:** Ab dem achten Jahr der Schulpflicht kann die Schule bis zu fünf Tage im Unterrichtsjahr freigeben.
+* **Schulbezogene Veranstaltungen** sind freiwillig. Nach der Anmeldung sind sie Pflicht. Von einer Reihe kann man sich nach der ersten Veranstaltung wieder abmelden, spätestens vier Wochen vor einer weiteren.
+* **Berufsorientierung:** Ab dem achten Jahr der Schulpflicht kann die Schule bis zu fünf Tage im Unterrichtsjahr freigeben, etwa für Schnuppertage in der vierten Klasse Mittelschule. An der Berufsschule gibt es das nicht.
 
 ## Rechtsprechung
 
@@ -22,6 +22,9 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 
 * **Ersatzunterricht (§ 13 Abs 4):** Die andere Klasse gibt es „nach Möglichkeit“. Das Modell sagt nur, dass die Zuweisung vorgesehen ist, nicht, dass sie immer gelingt.
 * **Schule am Tag der Veranstaltung:** Wer nicht mitfährt, hat nicht frei, wenn er einer anderen Klasse zugewiesen ist. Das folgt aus der Zuweisung zum „ersatzweisen Schulbesuch“; ausdrücklich steht es nicht im Gesetz.
+
+* **Welche Schulen (§ 13b Abs 1)?** „allgemein bildender sowie berufsbildender mittlerer und höherer Schulen“ liest das Modell als: alle allgemein bildenden Schulen, dazu die berufsbildenden mittleren und höheren. Eine Mittelschule ist nach § 3 SchOG allgemein bildend, aber keine mittlere Schule. Nach der engeren Lesart wäre gerade der häufigste Fall ausgeschlossen.
+* **Vier Wochen vor einer weiteren Veranstaltung (§ 13a Abs 3):** 28 Tage vor dem Tag der Veranstaltung. An freien Tagen ist das Ende offen, siehe `SchUG.Rueckwaertsfrist`.
 
 ## Nicht modelliert
 
@@ -92,18 +95,29 @@ def Untersagung.geboten (u : Untersagung) : Wertung := oder u.voraussetzungenFeh
     * @key 10009600/p13a/abs3/satz1 -/
 def schulbezogenPflicht (angemeldet untersagt : Bool) (fernbleibenErlaubt : Wertung) : Wertung := und (ofBool (angemeldet && !untersagt)) (nicht fernbleibenErlaubt)
 
-/-- § 13a Abs 3: Darf man sich von einer Reihe von Veranstaltungen abmelden? Frühestens nach der ersten und spätestens vier Wochen vor einer weiteren.
+/-- § 13a Abs 3: Der letzte Tag, um sich vor der Veranstaltung `naechste` abzumelden: vier Wochen davor. -/
+def abmeldungVonReiheBis (naechste : Datum) : Fristende.Ende := Rueckwaertsfrist.ende (naechste.toTag - 28) (naechste.toTag - 28)
+
+/-- § 13a Abs 3: Darf man sich von einer Reihe von Veranstaltungen abmelden? Frühestens nach der ersten und spätestens vier Wochen vor einer weiteren. Fällt der letzte Tag auf einen freien Tag, ist er zum Teil `offen`.
     * @key 10009600/p13a/abs3/satz2 -/
-def abmeldungVonReihe (ersteVeranstaltung abmeldung naechste : Datum) : Bool :=
-  Datum.lt ersteVeranstaltung abmeldung && Datum.le (abmeldung.plusTage 28) naechste
+def abmeldungVonReihe (ersteVeranstaltung abmeldung naechste : Datum) : Wertung :=
+  und (ofBool (Datum.lt ersteVeranstaltung abmeldung)) ((abmeldungVonReiheBis naechste).rechtzeitig abmeldung.toTag)
 
 /-! ### Berufsorientierung (§ 13b) -/
+
+/-- Schulart, soweit sie für die Berufsorientierung zählt. -/
+inductive Schulart where
+  /-- Etwa Mittelschule, Polytechnische Schule, Sonderschule, AHS. -/
+  | allgemeinbildend
+  | berufsbildendeMittlereOderHoehere
+  | berufsschule
+  deriving DecidableEq, Repr
 
 /-- § 13b Abs 1: Darf die Schule freigeben? `schuljahrDerSchulpflicht`: das wievielte Jahr der Schulpflicht. `tageBisher`: schon freigegebene Tage in diesem Unterrichtsjahr. Der Klassenvorstand wägt ab, das Ergebnis ist deshalb nie `ja`.
     * @key 10009600/p13b/abs1/satz1
     * @key 10009600/p13b/abs1/satz2 -/
-def berufsorientierungFrei (ahsOderMittlereHoehereSchule ansuchen : Bool) (schuljahrDerSchulpflicht tageBisher tageNeu : Nat) : Wertung :=
-  und (ofBool (ahsOderMittlereHoehereSchule && ansuchen && decide (8 ≤ schuljahrDerSchulpflicht) && decide (tageBisher + tageNeu ≤ 5))) offen
+def berufsorientierungFrei (schulart : Schulart) (ansuchen : Bool) (schuljahrDerSchulpflicht tageBisher tageNeu : Nat) : Wertung :=
+  und (ofBool (schulart != .berufsschule && ansuchen && decide (8 ≤ schuljahrDerSchulpflicht) && decide (tageBisher + tageNeu ≤ 5))) offen
 
 /-! ### Sätze -/
 
@@ -133,15 +147,16 @@ theorem schulbezogen_untersagung :
     Untersagung.geboten ⟨nein, nein, nein⟩ = nein ∧ Untersagung.geboten ⟨ja, nein, nein⟩ = ja ∧ Untersagung.geboten ⟨nein, ja, nein⟩ = ja ∧ Untersagung.geboten ⟨nein, nein, ja⟩ = ja := by
   decide
 
-/-- Von einer Reihe kann man sich erst nach der ersten Veranstaltung abmelden und nur vier Wochen vor der nächsten. -/
+/-- Von einer Reihe kann man sich erst nach der ersten Veranstaltung abmelden und nur vier Wochen vor der nächsten. Ist diese am Montag, 8. März 2027, geht es bis Montag, 8. Februar. Ist sie am Samstag, 13. März, fällt der letzte Tag auf einen Samstag: Bis Freitag, 12. Februar, ist es sicher, bis Montag offen. -/
 theorem schulbezogen_abmeldung :
-    abmeldungVonReihe ⟨2027, 1, 11⟩ ⟨2027, 1, 12⟩ ⟨2027, 2, 9⟩ = true ∧ abmeldungVonReihe ⟨2027, 1, 11⟩ ⟨2027, 1, 12⟩ ⟨2027, 2, 8⟩ = false ∧ abmeldungVonReihe ⟨2027, 1, 11⟩ ⟨2027, 1, 11⟩ ⟨2027, 3, 1⟩ = false := by
-  decide
+    abmeldungVonReihe ⟨2027, 1, 11⟩ ⟨2027, 2, 8⟩ ⟨2027, 3, 8⟩ = ja ∧ abmeldungVonReihe ⟨2027, 1, 11⟩ ⟨2027, 2, 9⟩ ⟨2027, 3, 8⟩ = nein ∧ abmeldungVonReihe ⟨2027, 1, 11⟩ ⟨2027, 1, 11⟩ ⟨2027, 3, 8⟩ = nein ∧
+    [12, 13, 15, 16].map (fun t => abmeldungVonReihe ⟨2027, 1, 11⟩ ⟨2027, 2, t⟩ ⟨2027, 3, 13⟩) = [ja, offen, offen, nein] := by
+  decide +kernel
 
-/-- Für die Berufsorientierung kann die Schule bis zu fünf Tage freigeben, frühestens im achten Jahr der Schulpflicht. Ein Recht darauf besteht nicht. -/
+/-- Für die Berufsorientierung kann die Schule bis zu fünf Tage freigeben, frühestens im achten Jahr der Schulpflicht, auch an der Mittelschule. Ein Recht darauf besteht nicht. -/
 theorem berufsorientierung_fuenf_tage :
-    berufsorientierungFrei true true 8 0 5 = offen ∧ berufsorientierungFrei true true 8 3 3 = nein ∧ berufsorientierungFrei true true 7 0 1 = nein ∧ berufsorientierungFrei true false 8 0 1 = nein ∧
-    berufsorientierungFrei false true 8 0 1 = nein ∧ berufsorientierungFrei true true 9 3 2 = offen := by
+    berufsorientierungFrei .allgemeinbildend true 8 0 5 = offen ∧ berufsorientierungFrei .allgemeinbildend true 8 3 3 = nein ∧ berufsorientierungFrei .allgemeinbildend true 7 0 1 = nein ∧ berufsorientierungFrei .allgemeinbildend false 8 0 1 = nein ∧
+    berufsorientierungFrei .berufsbildendeMittlereOderHoehere true 8 0 5 = offen ∧ berufsorientierungFrei .berufsschule true 8 0 1 = nein ∧ berufsorientierungFrei .allgemeinbildend true 9 3 2 = offen := by
   decide
 
 end AustrianLawLean.SchUG.Schulveranstaltungen

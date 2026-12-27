@@ -4,13 +4,13 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Außerordentliche Schüler und Deutschförderung (§§ 4, 12 Abs 6a SchUG)
 
-Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), geltende Fassung am 27. Dezember 2026. § 4 (`NOR40270628`), § 12 (`NOR40275504`). § 4 gilt so seit 1. September 2025, § 12 Abs 6a seit 1. Oktober 2026. Vom 19. Februar bis 30. September 2026 galt § 12 in der Fassung `NOR40275503`.
+Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), geltende Fassung am 27. Dezember 2026. § 4 (`NOR40270628`), § 12 (`NOR40275504`). § 4 gilt so seit 1. September 2025, auch das Orientierungsgespräch und der Orientierungsunterricht, § 12 Abs 6a seit 1. Oktober 2026. Vom 19. Februar bis 30. September 2026 galt § 12 in der Fassung `NOR40275503`.
 
 * **Zu wenig Deutsch:** Ein Test entscheidet, ob ein schulpflichtiges Kind ordentlicher Schüler wird, einen Deutschförderkurs oder eine Deutschförderklasse besucht. In den beiden letzten Fällen ist es außerordentlicher Schüler.
-* **Höchstens zwölf Monate**, bei Deutschförderung höchstens weitere zwölf. Beginnt der Besuch im zweiten Semester, laufen die Monate erst ab dem folgenden 1. September.
+* **Höchstens zwölf Monate**, bei Deutschförderung höchstens weitere zwölf, wenn das Kind ohne eigenes Verschulden noch zu wenig Deutsch gelernt hat. Beginnt der Besuch im zweiten Semester, laufen die Monate erst ab dem folgenden 1. September.
 * **Danach** wird das Kind ordentlicher Schüler, egal wie gut es Deutsch kann.
 * **Orientierungsunterricht:** Kinder, die nie in einem Kindergarten oder kaum in einer Schule waren, können bis zu sechs Monate nur diesen Unterricht haben.
-* **Sommerschule:** Sie ist Pflicht, wenn das Kind am ersten Tag des zweiten Semesters Deutschförderung besucht oder im Sommersemester neu dazukommt.
+* **Sommerschule:** Sie ist Pflicht, wenn das Kind am ersten Tag des zweiten Semesters Deutschförderung besucht oder im Sommersemester wegen zu wenig Deutsch neu aufgenommen wird. An der Berufsschule gilt das nicht.
 
 Wie groß die Gruppen sind und wie lange eine Deutschförderklasse dauert, rechnet `SchOG.Mindestzahlen`.
 
@@ -18,12 +18,12 @@ Wie groß die Gruppen sind und wie lange eine Deutschförderklasse dauert, rechn
 
 Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim VwGH, `SchulunterrichtsG §…` beim VfGH, `SchUG §…` beim BVwG; nur Rechtssätze, beim BVwG Entscheidungen). Zu § 4 beim VwGH 6 Treffer, keiner zur Deutschförderung; beim VfGH 0; beim BVwG 26, meist zu Schulreife und Untersagung des häuslichen Unterrichts. Zu § 12: überall 0.
 
-* **BVwG W227 2354746-1, 1. 12. 2026** (`ECLI:AT:BVWG:2026:W227.2354746.1.00`): Es gibt § 4 Abs 2 lit a und Abs 3 im Wortlaut wieder und behandelt danach das Aufsteigen eines Kindes, das in keinem Pflichtgegenstand beurteilt war. Für die Dauer des außerordentlichen Schulbesuchs sagt es nichts, was über den Text hinausgeht.
+* **BVwG W227 2354746-1, 1. 12. 2026** (`ECLI:AT:BVWG:2026:W227.2354746.1.00`): Ein Kind wurde am 13. Februar 2023 als außerordentlicher Schüler aufgenommen. Die Frist begann am 1. September 2023, »Mit Ablauf des 31. August 2025 war somit die gesetzlich höchstzulässige Dauer des außerordentlichen Schulbesuches ausgeschöpft.« Danach ist ein Kind auch während des Unterrichtsjahres als ordentlicher Schüler aufzunehmen (`bvwg_hoechstdauer`).
 
 ## Zweifel
 
-* **Aufnahme im zweiten Semester (§ 4 Abs 3):** Das Modell lässt die zwölf Monate dann am folgenden 1. September beginnen. Die Monate davor zählen nicht mit.
-* **Meldung beim Schulwechsel (§ 4 Abs 4a Satz 2):** Der Satz steht im Absatz über den Orientierungsunterricht. Ob er für jeden außerordentlichen Schüler gilt, ist offen. Für ihn spricht, dass die Schule auch die Testergebnisse weitergeben muss.
+* **Aufnahme im zweiten Semester (§ 4 Abs 3):** Das Modell lässt die zwölf Monate dann am folgenden 1. September beginnen. Die Monate davor zählen nicht mit. So rechnet auch das BVwG (W227 2354746-1).
+* **Meldung beim Schulwechsel (§ 4 Abs 4a Satz 2):** Der Satz steht im Absatz über den Orientierungsunterricht. Ob er für jeden außerordentlichen Schüler gilt, ist offen. Dafür spricht, dass die Schule auch die Testergebnisse weitergeben muss. Für ordentliche Schüler sagt der Satz nichts, das Ergebnis ist auch dann `offen`.
 
 ## Nicht modelliert
 
@@ -39,7 +39,7 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 4, 12 Abs 6a SchUG: außerordentliche Schüler, Deutschförderung, Höchstdauer, Orientierungsunterricht, Sommerschule | `deutsch_test`, `ausserordentlich_dauer`, `orientierung`, `sommerschule_pflicht`
+-- Modultabelle: §§ 4, 12 Abs 6a SchUG: außerordentliche Schüler, Deutschförderung, Höchstdauer, Orientierungsunterricht, Sommerschule | `deutsch_test`, `ausserordentlich_dauer`, `bvwg_hoechstdauer`, `orientierung`, `sommerschule_pflicht`
 
 namespace AustrianLawLean.SchUG.AusserordentlicheAufnahme
 
@@ -112,20 +112,21 @@ def umfang (g : Grund) (inDeutschfoerderung ansuchen vorkenntnisseFehlen : Bool)
 
 /-! ### Orientierungsunterricht (§ 4 Abs 2b, 4a) -/
 
-/-- § 4 Abs 2b: Muss die Schule mit Kind und Eltern ein Orientierungsgespräch führen? `nachUnterrichtsjahr`: Die Aufnahme liegt nach dem Ende des vorigen Unterrichtsjahres.
+/-- § 4 Abs 2b: Muss die Schule mit Kind und Eltern ein Orientierungsgespräch führen? `none` vor 1. September 2025, diese Fassung ist nicht gelesen. `nachUnterrichtsjahr`: Die Aufnahme liegt nach dem Ende des vorigen Unterrichtsjahres.
     * @key 10009600/p4/abs2b/satz1
     * @key 10009600/p4/abs2b/satz2 -/
-def orientierungsgespraech (t : Test) (schulpflichtig nachUnterrichtsjahr ohneKindergarten : Bool) (schulbesuchUnzureichendOderUnklar : Wertung) : Wertung :=
-  und (ofBool (t == .foerderklasse && schulpflichtig && nachUnterrichtsjahr)) (oder (ofBool ohneKindergarten) schulbesuchUnzureichendOderUnklar)
+def orientierungsgespraech (stichtag : Datum) (t : Test) (schulpflichtig nachUnterrichtsjahr ohneKindergarten : Bool) (schulbesuchUnzureichendOderUnklar : Wertung) : Option Wertung :=
+  if Datum.lt stichtag ⟨2025, 9, 1⟩ then none
+  else some (und (ofBool (t == .foerderklasse && schulpflichtig && nachUnterrichtsjahr)) (oder (ofBool ohneKindergarten) schulbesuchUnzureichendOderUnklar))
 
-/-- § 4 Abs 4a: Darf die Schule das Kind so viele Monate nur im Orientierungsunterricht unterrichten? Sie muss es nicht.
+/-- § 4 Abs 4a, seit 1. September 2025: Darf die Schule das Kind so viele Monate nur im Orientierungsunterricht unterrichten? Sie muss es nicht.
     * @key 10009600/p4/abs4a/satz1 -/
 def nurOrientierungZulaessig (foerderbedarfOrientierung : Bool) (monate : Nat) : Bool := foerderbedarfOrientierung && decide (monate ≤ 6)
 
-/-- § 4 Abs 4a: Müssen die Eltern nach einem Schulwechsel der bisherigen Schule die neue nennen?
+/-- § 4 Abs 4a: Müssen die Eltern nach einem Schulwechsel der bisherigen Schule die neue nennen? Sicher ist das nur bei Kindern mit Förderbedarf im Orientierungsunterricht.
     * @key 10009600/p4/abs4a/satz2 -/
 def neueSchuleMelden (ausserordentlicherSchueler schulwechsel foerderbedarfOrientierung : Bool) : Wertung :=
-  if !(ausserordentlicherSchueler && schulwechsel) then nein else if foerderbedarfOrientierung then ja else offen
+  if !schulwechsel then nein else if ausserordentlicherSchueler && foerderbedarfOrientierung then ja else offen
 
 /-! ### Sommerschule (§ 12 Abs 6a) -/
 
@@ -182,6 +183,9 @@ theorem ausserordentlich_dauer :
     spaetestensVorbei .einstufungspruefung ⟨2026, 9, 7⟩ false true = ⟨2027, 9, 7⟩ := by
   decide
 
+/-- Der Fall des BVwG W227 2354746-1: Aufnahme am 13. Februar 2023 im zweiten Semester, mit Verlängerung vorbei am 1. September 2025. -/
+theorem bvwg_hoechstdauer : beginn ⟨2023, 2, 13⟩ true = ⟨2023, 9, 1⟩ ∧ spaetestensVorbei .sprache ⟨2023, 2, 13⟩ true true = ⟨2025, 9, 1⟩ := by decide
+
 /-- In der Deutschförderung entfallen die übrigen Pflichtgegenstände, danach sind alle zu besuchen. Vor einer Einstufungsprüfung ist eine Befreiung nur auf Ansuchen möglich. -/
 theorem ausserordentlich_umfang :
     umfang .sprache true false false = .deutschfoerderung ∧ umfang .sprache false true true = .allePflichtgegenstaende ∧ umfang .einstufungspruefung false true true = .teilbefreiungMoeglich ∧
@@ -190,9 +194,9 @@ theorem ausserordentlich_umfang :
 
 /-- Das Orientierungsgespräch gibt es nur bei Ergebnis Deutschförderklasse und wenn Kindergarten oder Schulbesuch fehlen. -/
 theorem orientierung :
-    orientierungsgespraech .foerderklasse true true true nein = ja ∧ orientierungsgespraech .foerderklasse true true false ja = ja ∧ orientierungsgespraech .foerderklasse true true false nein = nein ∧
-    orientierungsgespraech .foerderkurs true true true ja = nein ∧ orientierungsgespraech .foerderklasse false true true ja = nein ∧ orientierungsgespraech .foerderklasse true false true ja = nein ∧
-    orientierungsgespraech .foerderklasse true true false offen = offen := by
+    orientierungsgespraech ⟨2026, 9, 7⟩ .foerderklasse true true true nein = some ja ∧ orientierungsgespraech ⟨2026, 9, 7⟩ .foerderklasse true true false ja = some ja ∧ orientierungsgespraech ⟨2026, 9, 7⟩ .foerderklasse true true false nein = some nein ∧
+    orientierungsgespraech ⟨2026, 9, 7⟩ .foerderkurs true true true ja = some nein ∧ orientierungsgespraech ⟨2026, 9, 7⟩ .foerderklasse false true true ja = some nein ∧ orientierungsgespraech ⟨2026, 9, 7⟩ .foerderklasse true false true ja = some nein ∧
+    orientierungsgespraech ⟨2026, 9, 7⟩ .foerderklasse true true false offen = some offen ∧ orientierungsgespraech ⟨2025, 9, 1⟩ .foerderklasse true true true nein = some ja ∧ orientierungsgespraech ⟨2025, 8, 31⟩ .foerderklasse true true true nein = none := by
   decide
 
 /-- Nur Orientierungsunterricht geht höchstens sechs Monate lang. -/
@@ -200,7 +204,7 @@ theorem orientierung_sechs_monate : nurOrientierungZulaessig true 6 = true ∧ n
 
 /-- Nach einem Schulwechsel nennen die Eltern der bisherigen Schule die neue. Sicher gilt das beim Orientierungsunterricht. -/
 theorem schulwechsel_melden :
-    neueSchuleMelden true true true = ja ∧ neueSchuleMelden true true false = offen ∧ neueSchuleMelden false true true = nein ∧ neueSchuleMelden true false true = nein := by
+    neueSchuleMelden true true true = ja ∧ neueSchuleMelden true true false = offen ∧ neueSchuleMelden false true true = offen ∧ neueSchuleMelden true false true = nein := by
   decide
 
 /-- Befund: Wer am ersten Tag des zweiten Semesters in Deutschförderung ist, muss in die Sommerschule. Im Schuljahr 2026/27 zählt dafür erstmals auch der Deutschförderkurs. Berufsschulen sind ausgenommen. -/

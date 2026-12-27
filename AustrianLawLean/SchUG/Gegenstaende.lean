@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.SchUG.Rueckwaertsfrist
+import AustrianLawLean.SchZG.Schuljahr
 
 /-!
 # Pflichtgegenstände, Freigegenstände, Förderunterricht, Nachmittagsbetreuung (§§ 11, 12, 12a SchUG)
@@ -8,9 +9,9 @@ Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), geltende Fassu
 
 * **Wahl zwischen Pflichtgegenständen**, etwa zwischen zwei Fremdsprachen: bei der Aufnahme oder zu Beginn des zweiten Semesters davor, in einer Frist von drei Tagen bis einer Woche. Wer nicht wählt, bekommt einen Gegenstand zugewiesen.
 * **Befreiung vom Turnen oder einem anderen Pflichtgegenstand:** wenn die Teilnahme aus gesundheitlichen Gründen nicht möglich ist. Die Schule kann im Zweifel ein ärztliches Zeugnis verlangen.
-* **Freigegenstände** sind freiwillig, die Anmeldung gilt für ein Jahr.
-* **Förderunterricht** ist an Volksschulen, Mittelschulen, Polytechnischen Schulen und Berufsschulen Pflicht, wenn die Lehrkraft den Bedarf feststellt.
-* **Nachmittagsbetreuung abmelden:** nur zum Ende des ersten Semesters und spätestens drei Wochen davor. Sonst braucht es besonders berücksichtigungswürdige Gründe.
+* **Freigegenstände** sind freiwillig, die Anmeldung gilt für ein Jahr. Die Frist für die Anmeldung gilt an Berufsschulen nicht.
+* **Förderunterricht** ist an Volksschulen, Mittelschulen, Polytechnischen Schulen und Berufsschulen Pflicht, wenn die Lehrkraft den Bedarf feststellt. An anderen Schulen ist er freiwillig, die Sommerschule bei Deutschförderung aber nicht.
+* **Nachmittagsbetreuung abmelden:** nur zum Ende des ersten Semesters und spätestens drei Wochen davor. Das Semester endet mit dem Beginn der Semesterferien, also je nach Land an einem anderen Tag. Sonst braucht es besonders berücksichtigungswürdige Gründe.
 * **Pflichtpraktikum:** Es entfällt, wenn Sie glaubhaft machen, dass es keinen Platz gab. In der Höheren Lehranstalt für Pflege und Sozialbetreuung entfällt es nicht.
 
 Die Sommerschule bei Deutschförderung rechnet `SchUG.AusserordentlicheAufnahme`.
@@ -19,12 +20,13 @@ Die Sommerschule bei Deutschförderung rechnet `SchUG.AusserordentlicheAufnahme`
 
 Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim VwGH, `SchulunterrichtsG §…` beim VfGH, `SchUG §…` beim BVwG; nur Rechtssätze, beim BVwG Entscheidungen). Zu § 11 beim VwGH 12 Treffer, beim VfGH 0, beim BVwG 6; zu §§ 12 und 12a: überall 0.
 
-* **VwGH 93/18/0054, 27. 5. 1993** (`ECLI:AT:VWGH:1993:1993180054.X03`): Pflichtpraktika Jugendlicher sind »"sonstige Ausbildungsverhältnisse"«. Für sie gilt das Kinder- und Jugendlichen-Beschäftigungsgesetz.
+* **VwGH 93/18/0054, 27. 5. 1993** (`ECLI:AT:VWGH:1993:1993180054.X03`): Pflichtpraktika Jugendlicher sind »nicht von der Autorität der Schule getragene "sonstige Ausbildungsverhältnisse"«. Für sie gilt das Kinder- und Jugendlichen-Beschäftigungsgesetz.
 * **VwGH 90/10/0217, 28. 1. 1991** (`ECLI:AT:VWGH:1991:1990100217.X01`): Nach der damaligen Fassung entschied die Schulbehörde über die Befreiung nach § 11 Abs 7. Heute entscheidet der Schulleiter.
 
 ## Zweifel
 
-* **Drei Wochen vor Semesterende (§ 12a Abs 2):** Das Modell zählt 21 Tage vom letzten Tag des Semesters zurück. Dieser Tag selbst ist noch rechtzeitig.
+* **Drei Wochen vor Semesterende (§ 12a Abs 2):** Das Semester endet „mit dem Anfang der Semesterferien“ (§ 2 Abs 2 SchZG, `NOR40244978`), im Modell also am Sonntag davor und nicht am letzten Schultag. Ob man die 21 Tage vom Sonntag oder vom Montag zurück zählt, ist nicht geklärt, ebenso was gilt, wenn der letzte Tag frei ist (`SchUG.Rueckwaertsfrist`). Sicher ist die Abmeldung bis zum Freitag davor.
+* **Andere Termine:** Der Minister kann die Semesterferien um eine Woche verlegen (§ 2 Abs 2a SchZG), und in abschließenden Klassen kann das erste Semester früher enden (Abs 2b). Beides ist nicht gerechnet.
 * **Religionsunterricht:** Die Abmeldung regelt nicht das SchUG, sondern das Religionsunterrichtsgesetz. Sie ist hier nicht gerechnet.
 
 ## Nicht modelliert
@@ -47,7 +49,7 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 11, 12, 12a SchUG: Wahl und Befreiung bei Pflichtgegenständen, Praktikum, Freigegenstände, Förderunterricht, Nachmittagsbetreuung | `befreiung_gesundheit`, `praktikum_entfaellt`, `foerderunterricht_pflicht`, `betreuung_abmelden`
+-- Modultabelle: §§ 11, 12, 12a SchUG: Wahl und Befreiung bei Pflichtgegenständen, Praktikum, Freigegenstände, Förderunterricht, Nachmittagsbetreuung | `befreiung_gesundheit`, `praktikum_entfaellt`, `foerderunterricht_pflicht`, `semesterende_2027`, `betreuung_abmelden`
 
 namespace AustrianLawLean.SchUG.Gegenstaende
 
@@ -58,7 +60,7 @@ open Grundlagen.WertungSchnittstelle
 
 /-! ### Wahl eines Pflichtgegenstandes (§ 11 Abs 1 bis 5) -/
 
-/-- §§ 11 Abs 1, 12 Abs 1 und 12a Abs 1: Ist die Frist, die der Schulleiter für Wahl oder Anmeldung setzt, lang genug und nicht zu lang?
+/-- §§ 11 Abs 1 und 12 Abs 1: Ist die Frist, die der Schulleiter für Wahl oder Anmeldung setzt, lang genug und nicht zu lang? Für die Nachmittagsbetreuung siehe `betreuungsfristZulaessig`.
     * @key 10009600/p11/abs1/satz2 -/
 def fristZulaessig (tage : Nat) : Bool := decide (3 ≤ tage ∧ tage ≤ 7)
 
@@ -90,9 +92,9 @@ inductive NachSchulwechsel where
 def nachSchulwechsel (freigegenstandOderExternistenpruefung : Bool) : NachSchulwechsel :=
   if freigegenstandOderExternistenpruefung then .weiterfuehren else .wechselnUndNachholen
 
-/-- § 11 Abs 5: Ist der Lehrstoff rechtzeitig nachgeholt? Für jede versäumte Schulstufe höchstens ein halbes Unterrichtsjahr.
+/-- § 11 Abs 5: Darf der Schulleiter zum Nachholen eine so lange Frist setzen? Für jede versäumte Schulstufe höchstens ein halbes Unterrichtsjahr. Er kann auch weniger Zeit geben, wenn das angemessen ist.
     * @key 10009600/p11/abs5/satz3 -/
-def rechtzeitigNachgeholt (versaeumteSchulstufen halbeUnterrichtsjahre : Nat) : Bool := decide (halbeUnterrichtsjahre ≤ versaeumteSchulstufen)
+def nachholfristZulaessig (versaeumteSchulstufen halbeUnterrichtsjahre : Nat) : Bool := decide (halbeUnterrichtsjahre ≤ versaeumteSchulstufen)
 
 /-! ### Befreiung (§ 11 Abs 6 bis 8) -/
 
@@ -108,7 +110,7 @@ inductive Befreiungsgrund where
   | lehrabschluss (lehrstoffNachgewiesen : Bool)
   deriving DecidableEq, Repr
 
-/-- § 11 Abs 6 bis 8: Muss die Schule befreien? Aus gesundheitlichen Gründen auch ohne Antrag. In der Berufsschule gilt für die Gesundheit das Schulpflichtgesetz (§ 23), das Ergebnis ist hier dann `offen`.
+/-- § 11 Abs 6 bis 8: Muss die Schule befreien? Aus gesundheitlichen Gründen auch ohne Antrag. In der Berufsschule gilt für die Gesundheit das Schulpflichtgesetz (§ 23), das Ergebnis ist hier dann `offen`. Der Grund `lehrabschluss` gilt nur an berufsbildenden mittleren und höheren Schulen, nicht an der Berufsschule.
     * @key 10009600/p11/abs6/satz1
     * @key 10009600/p11/abs6a
     * @key 10009600/p11/abs7/satz1
@@ -117,7 +119,8 @@ inductive Befreiungsgrund where
 def befreiung (g : Befreiungsgrund) (berufsschule antrag : Bool) : Wertung :=
   match g with
   | .gesundheit unmoeglich => if berufsschule then offen else unmoeglich
-  | .schonHoeherwertig n | .uebertritt n | .lehrabschluss n => ofBool (antrag && n)
+  | .schonHoeherwertig n | .uebertritt n => ofBool (antrag && n)
+  | .lehrabschluss n => ofBool (antrag && n && !berufsschule)
 
 /-- § 11 Abs 6: Darf die Schule ein ärztliches Zeugnis verlangen? Nur im Zweifel, also wenn offen ist, ob die Teilnahme unmöglich ist.
     * @key 10009600/p11/abs6/satz2 -/
@@ -148,10 +151,10 @@ def praktikum (zurueckgelegt keinPlatzGlaubhaft verhinderungNachgewiesen pflegeH
 
 /-! ### Freigegenstände und Förderunterricht (§ 12) -/
 
-/-- § 12 Abs 1: Kann man sich zu einem Freigegenstand anmelden? Nach der Frist nur, wenn deshalb keine Gruppe geteilt werden muss. Die Anmeldung gilt nur für das nächste Unterrichtsjahr.
+/-- § 12 Abs 1: Kann man sich zu einem Freigegenstand anmelden? Nach der Frist nur, wenn deshalb keine Gruppe geteilt werden muss. An der Berufsschule gibt es diese Frist nicht. Die Anmeldung gilt nur für das nächste Unterrichtsjahr.
     * @key 10009600/p12/abs1/satz1
     * @key 10009600/p12/abs1/satz2 -/
-def freigegenstandAnmelden (fristgerecht teilungNoetig : Bool) : Bool := fristgerecht || !teilungNoetig
+def freigegenstandAnmelden (berufsschule fristgerecht teilungNoetig : Bool) : Bool := berufsschule || fristgerecht || !teilungNoetig
 
 /-- § 12 Abs 4 und 5: Darf man im nächsten Jahr die höhere Stufe des Freigegenstandes besuchen? Nach „Nicht genügend“ oder ohne Note nur wiederholen.
     * @key 10009600/p12/abs4
@@ -163,7 +166,7 @@ inductive Schulart where
   | volksschule | mittelschule | polytechnische | berufsschule | andere
   deriving DecidableEq, Repr
 
-/-- § 12 Abs 6: Muss das Kind in den Förderunterricht?
+/-- § 12 Abs 6: Muss das Kind in den Förderunterricht? Die Sommerschule nach Abs 6a ist eine eigene Pflicht, siehe `AusserordentlicheAufnahme.sommerschulePflicht`.
     * @key 10009600/p12/abs6 -/
 def foerderunterrichtPflicht (a : Schulart) (bedarfFestgestellt : Bool) : Bool := bedarfFestgestellt && a != .andere
 
@@ -204,19 +207,28 @@ def Betreuungsform.jaehrlichAnmelden : Betreuungsform → Bool
   | .getrennt => true
   | .verschraenkt => false
 
+/-- § 12a Abs 1: Ist die Anmeldefrist des Schulleiters für die Betreuung zulässig? Drei Tage bis eine Woche, und ein Sonntag muss dabei sein.
+    * @key 10009600/p12a/abs1/z1/lita
+    * @key 10009600/p12a/abs1/z2/lita -/
+def betreuungsfristZulaessig (tage : Nat) (sonntagEnthalten : Bool) : Bool := fristZulaessig tage && sonntagEnthalten
+
 /-- § 12a Abs 1: Ist die Anmeldung zulässig? Nach der Frist nur, wenn keine zusätzliche Gruppe nötig wird.
     * @key 10009600/p12a/abs1/z1/lita
     * @key 10009600/p12a/abs1/z2/lita -/
 def betreuungAnmelden (fristgerecht zusaetzlicheGruppeNoetig : Bool) : Bool := fristgerecht || !zusaetzlicheGruppeNoetig
 
-/-- § 12a Abs 2: Letzter Tag, um sich zum Ende des ersten Semesters abzumelden: drei Wochen vor dessen letztem Tag. -/
-def abmeldenBis (letzterTagErstesSemester : Datum) : Datum := Datum.ofTag (letzterTagErstesSemester.toTag - 21)
+/-- § 2 Abs 2 SchZG: Der letzte Tag des ersten Semesters im Februar des Jahres `jahr`, nämlich der Sonntag vor den Semesterferien. Eine Verlegung durch Verordnung ist nicht gerechnet. -/
+def letzterTagErstesSemester (bl : Bundesland) (jahr : Nat) : Datum :=
+  Datum.ofTag (Datum.toTag ⟨jahr, 2, 1⟩ + (7 - Datum.wochentag ⟨jahr, 2, 1⟩) % 7 + 7 * (SchZG.Schuljahr.semesterferienMontag bl - 1) - 1)
+
+/-- § 12a Abs 2: Letzter Tag, um sich zum Ende des ersten Semesters abzumelden: drei Wochen davor. Gezählt wird vom letzten Tag des Semesters (nicht vom letzten Schultag) und vom Tag danach; dazwischen ist es `offen`. -/
+def abmeldenBis (letzterTag : Datum) : Fristende.Ende := Rueckwaertsfrist.ende (letzterTag.toTag - 21) (letzterTag.toTag - 20)
 
 /-- § 12a Abs 2: Kann man das Kind während des Unterrichtsjahres von der Betreuung abmelden?
     * @key 10009600/p12a/abs2/satz1
     * @key 10009600/p12a/abs2/satz2 -/
-def betreuungAbmelden (zumEndeDesErstenSemesters : Bool) (letzterTagErstesSemester abmeldung : Datum) (besondereGruende : Wertung) : Wertung :=
-  oder (ofBool (zumEndeDesErstenSemesters && Datum.le abmeldung (abmeldenBis letzterTagErstesSemester))) besondereGruende
+def betreuungAbmelden (zumEndeDesErstenSemesters : Bool) (letzterTag abmeldung : Datum) (besondereGruende : Wertung) : Wertung :=
+  oder (und (ofBool zumEndeDesErstenSemesters) ((abmeldenBis letzterTag).rechtzeitig abmeldung.toTag)) besondereGruende
 
 /-- § 12a Abs 2: Muss man dafür die Schule wechseln? Ja, wenn es dort keine Klasse ohne Betreuung oder ohne verschränkte Form gibt.
     * @key 10009600/p12a/abs2/satz3 -/
@@ -230,15 +242,15 @@ theorem gegenstand_wahl :
     wechselBewilligen true ja = offen ∧ wechselBewilligen true nein = nein ∧ wechselBewilligen false ja = nein := by
   decide
 
-/-- Führt die neue Schule die Fremdsprache nicht, kann man sie weiterführen oder wechseln und nachholen: bei zwei versäumten Schulstufen höchstens ein Unterrichtsjahr. -/
-theorem gegenstand_schulwechsel : nachSchulwechsel true = .weiterfuehren ∧ nachSchulwechsel false = .wechselnUndNachholen ∧ rechtzeitigNachgeholt 2 2 = true ∧ rechtzeitigNachgeholt 2 3 = false := by decide
+/-- Führt die neue Schule die Fremdsprache nicht, kann man sie weiterführen oder wechseln und nachholen: bei zwei versäumten Schulstufen darf die Frist höchstens ein Unterrichtsjahr sein. -/
+theorem gegenstand_schulwechsel : nachSchulwechsel true = .weiterfuehren ∧ nachSchulwechsel false = .wechselnUndNachholen ∧ nachholfristZulaessig 2 2 = true ∧ nachholfristZulaessig 2 3 = false := by decide
 
 /-- Aus gesundheitlichen Gründen ist auch ohne Antrag zu befreien, in den anderen Fällen nur auf Antrag. -/
 theorem befreiung_gesundheit :
     befreiung (.gesundheit ja) false false = ja ∧ befreiung (.gesundheit nein) false true = nein ∧ befreiung (.gesundheit ja) true true = offen ∧
     [Befreiungsgrund.schonHoeherwertig true, .uebertritt true, .lehrabschluss true].map (befreiung · false true) = [ja, ja, ja] ∧
     [Befreiungsgrund.schonHoeherwertig true, .uebertritt true, .lehrabschluss true].map (befreiung · false false) = [nein, nein, nein] ∧
-    befreiung (.schonHoeherwertig false) false true = nein ∧ [ja, nein, offen].map attestVerlangen = [false, false, true] := by
+    befreiung (.schonHoeherwertig false) false true = nein ∧ befreiung (.lehrabschluss true) true true = nein ∧ befreiung (.uebertritt true) true true = ja ∧ [ja, nein, offen].map attestVerlangen = [false, false, true] := by
   decide
 
 /-- Befund: Wer glaubhaft keinen Praktikumsplatz fand, muss das Pflichtpraktikum nicht nachholen. In der Pflege-Lehranstalt gilt das nicht. -/
@@ -247,29 +259,39 @@ theorem praktikum_entfaellt :
     praktikum false false false false false = .nachholen ∧ praktikum false false false false true = .vorAbschlussDerLetztenStufe ∧ praktikum true false false false false = .erledigt := by
   decide
 
-/-- Freigegenstände sind freiwillig. Nach einem „Nicht genügend“ kann man sie nur wiederholen, außer Religion an der Berufsschule. -/
+/-- Freigegenstände sind freiwillig. Nach der Frist kann die Schule eine Anmeldung ablehnen, die eine zweite Gruppe nötig macht, an der Berufsschule nicht. Nach einem „Nicht genügend“ kann man sie nur wiederholen, außer Religion an der Berufsschule. -/
 theorem freigegenstand :
-    freigegenstandAnmelden true true = true ∧ freigegenstandAnmelden false true = false ∧ freigegenstandAnmelden false false = true ∧
+    freigegenstandAnmelden false true true = true ∧ freigegenstandAnmelden false false true = false ∧ freigegenstandAnmelden false false false = true ∧ freigegenstandAnmelden true false true = true ∧
     freigegenstandHoehereStufe false false = false ∧ freigegenstandHoehereStufe false true = true ∧ freigegenstandHoehereStufe true false = true := by
   decide
 
-/-- Befund: An der AHS ist Förderunterricht nie Pflicht, an der Mittelschule schon, wenn die Lehrkraft den Bedarf feststellt. -/
+/-- Befund: An der Mittelschule ist Förderunterricht Pflicht, wenn die Lehrkraft den Bedarf feststellt, an der AHS nach § 12 Abs 6 nicht. Die Pflicht zur Sommerschule nach Abs 6a gilt auch an der AHS. -/
 theorem foerderunterricht_pflicht :
     [Schulart.volksschule, .mittelschule, .polytechnische, .berufsschule, .andere].map (foerderunterrichtPflicht · true) = [true, true, true, true, false] ∧ foerderunterrichtPflicht .volksschule false = false ∧
     foerderunterrichtAnmelden .andere true = true ∧ foerderunterrichtAnmelden .volksschule true = false ∧
     foerderunterrichtAbmelden false false = true ∧ foerderunterrichtAbmelden true false = false ∧ foerderunterrichtAbmelden true true = true := by
   decide
 
-/-- Bei getrennter Betreuung wählt man die Tage und meldet jedes Jahr neu an. Bei der verschränkten Form geht beides nicht. -/
+/-- Bei getrennter Betreuung wählt man die Tage und meldet jedes Jahr neu an. Bei der verschränkten Form geht beides nicht. Die Anmeldefrist muss einen Sonntag enthalten. -/
 theorem betreuung_formen :
     [Betreuungsform.getrennt, .verschraenkt].map (·.einzelneTage) = [true, false] ∧ [Betreuungsform.getrennt, .verschraenkt].map (·.jaehrlichAnmelden) = [true, false] ∧
-    betreuungAnmelden true true = true ∧ betreuungAnmelden false true = false ∧ betreuungAnmelden false false = true := by
+    betreuungAnmelden true true = true ∧ betreuungAnmelden false true = false ∧ betreuungAnmelden false false = true ∧
+    betreuungsfristZulaessig 3 true = true ∧ betreuungsfristZulaessig 3 false = false ∧ betreuungsfristZulaessig 8 true = false := by
   decide
 
-/-- Endet das erste Semester am 5. Februar 2027, ist der 15. Jänner der letzte Tag zum Abmelden. Danach braucht es besondere Gründe. -/
+/-- Das erste Semester 2026/27 endet in Niederösterreich und Wien am 31. Jänner 2027, in Oberösterreich und der Steiermark am 14. Februar, sonst am 7. Februar. -/
+theorem semesterende_2027 :
+    [Bundesland.niederoesterreich, .wien, .burgenland, .kaernten, .salzburg, .tirol, .vorarlberg, .oberoesterreich, .steiermark].map (letzterTagErstesSemester · 2027) =
+      [⟨2027, 1, 31⟩, ⟨2027, 1, 31⟩, ⟨2027, 2, 7⟩, ⟨2027, 2, 7⟩, ⟨2027, 2, 7⟩, ⟨2027, 2, 7⟩, ⟨2027, 2, 7⟩, ⟨2027, 2, 14⟩, ⟨2027, 2, 14⟩] ∧
+    letzterTagErstesSemester .wien 2026 = ⟨2026, 2, 1⟩ ∧ letzterTagErstesSemester .wien 2028 = ⟨2028, 2, 6⟩ := by
+  decide +kernel
+
+/-- In Wien ist die Abmeldung bis Freitag, 8. Jänner 2027, sicher rechtzeitig. Bis Montag, 11. Jänner, ist es offen, danach braucht es besondere Gründe. Endet ein Semester an einem Freitag, 5. Februar 2027, ist der 15. Jänner der sichere Tag, der 18. der späteste mögliche. -/
 theorem betreuung_abmelden :
-    abmeldenBis ⟨2027, 2, 5⟩ = ⟨2027, 1, 15⟩ ∧ betreuungAbmelden true ⟨2027, 2, 5⟩ ⟨2027, 1, 15⟩ nein = ja ∧ betreuungAbmelden true ⟨2027, 2, 5⟩ ⟨2027, 1, 16⟩ nein = nein ∧
-    betreuungAbmelden true ⟨2027, 2, 5⟩ ⟨2027, 1, 16⟩ ja = ja ∧ betreuungAbmelden false ⟨2027, 2, 5⟩ ⟨2026, 11, 2⟩ nein = nein ∧ nurAbmeldungVonDerSchule false = true ∧ nurAbmeldungVonDerSchule true = false := by
+    abmeldenBis (letzterTagErstesSemester .wien 2027) = .offen (Datum.toTag ⟨2027, 1, 8⟩) (Datum.toTag ⟨2027, 1, 11⟩) ∧
+    abmeldenBis ⟨2027, 2, 5⟩ = .offen (Datum.toTag ⟨2027, 1, 15⟩) (Datum.toTag ⟨2027, 1, 18⟩) ∧
+    [8, 9, 11, 12].map (fun t => betreuungAbmelden true ⟨2027, 1, 31⟩ ⟨2027, 1, t⟩ nein) = [ja, offen, offen, nein] ∧
+    betreuungAbmelden true ⟨2027, 1, 31⟩ ⟨2027, 1, 12⟩ ja = ja ∧ betreuungAbmelden false ⟨2027, 1, 31⟩ ⟨2026, 11, 2⟩ nein = nein ∧ nurAbmeldungVonDerSchule false = true ∧ nurAbmeldungVonDerSchule true = false := by
   decide +kernel
 
 end AustrianLawLean.SchUG.Gegenstaende

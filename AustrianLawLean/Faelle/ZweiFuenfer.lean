@@ -55,13 +55,13 @@ Widerspruch), Schulpflichtgesetz (neun Schuljahre) und Ausbildungspflichtgesetz 
 
 RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen:
 SchUG § 18 (`NOR40275506`), § 19 (`NOR40244994`), § 20 (`NOR40247612`), § 22 (`NOR40275507`), § 23
-(`NOR40281990`), § 25 (`NOR40275512`), § 27 (`NOR40245004`), § 71 (`NOR40256599`); SchPflG § 2
+(`NOR40281990`), § 25 (`NOR40275512`), § 27 (`NOR40245004`), § 71 (`NOR40256599`), § 74 (`NOR12124161`); SchPflG § 2
 (`NOR40197105`), § 3 (`NOR12121401`); APflG § 3 (`NOR40262640`), § 4 (`NOR40259129`).
 
 ## Nicht modelliert
 
 * Die Entscheidung der Klassenkonferenz (Ermessen, Parameter), die Beurteilung der Wiederholungsprüfung und
-  die kommissionelle Prüfung (Eingabe), Termine und Fristberechnung nach dem AVG.
+  die kommissionelle Prüfung (Eingabe), Termine der Prüfungen. Die Widerspruchsfrist ist nach § 74 SchUG gerechnet.
 * Die semestrierte Oberstufe ab der 10. Schulstufe: Dort gelten § 25 Abs 10 und § 23 Abs 1 anders
   (keine Wiederholungsprüfung im Herbst, sondern Semesterprüfungen). Der Fall spielt deshalb in der
   9. Schulstufe.
