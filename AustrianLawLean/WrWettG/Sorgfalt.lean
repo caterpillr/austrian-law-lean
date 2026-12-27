@@ -38,25 +38,27 @@ Fälle und Schwellen blieben gleich. Vor dem 7. August 2019 geben alle Funktione
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "WettenG Wr §21" --gericht Vwgh` (0 Treffer). Keine Rechtsprechung zu diesen Bestimmungen.
+Abgefragt (VwGH): `ris.py judikatur "WettenG Wr §21"` und je `§21d`, `§21f`, `§21g` (0 Treffer). Keine Rechtsprechung gefunden.
 
 ## Befunde
 
-* **Die Schwellen sind nur einer von fünf Fällen** (§ 21d Abs 1): Bei Verdacht, bei Zweifeln an früheren Identitätsdaten und bei
-  Begründung einer Geschäftsbeziehung gelten die Sorgfaltspflichten auch bei einem Einsatz von einem Cent (`verdacht_reicht`).
-* **Vereinfachung ist eine Befugnis, keine Pflicht**, und sie lässt die Überwachung stehen (§ 21e Abs 1 und 2). Sobald die
+* **Die Schwellen sind nur ein Fall von mehreren** (§ 21d Abs 1 und 7): Bei Verdacht, bei Zweifeln an früheren Identitätsdaten, bei
+  Begründung einer Geschäftsbeziehung, bei geänderten Umständen und bei Kontaktpflichten (§ 21d Abs 7) gelten die Sorgfaltspflichten auch bei einem Einsatz von einem Cent (`verdacht_reicht`).
+* **Vereinfachung ist eine Befugnis, keine Pflicht**, und sie lässt die Überwachung stehen (§ 21e Abs 1 und 2, Wortlaut; nicht gerechnet). Sobald die
   vorliegenden Informationen auf ein nicht geringes Risiko schließen lassen, ist sie nach § 8 Abs 2 FM-GwG ausgeschlossen.
-* **Nach dem Ausscheiden aus dem Amt** gelten die Regeln für politisch exponierte Personen mindestens zwölf Monate weiter; danach
+* **Nach dem Ausscheiden aus dem Amt** sind mindestens zwölf Monate lang angemessene, risikoorientierte Maßnahmen zu treffen; danach
   entscheidet eine Wertung, kein Datum (`pep_nach_zwoelf_monaten_offen`).
 * **Die Sperre des § 21g Abs 2 trifft auch die Auszahlung:** Wer den geforderten Nachweis schuldig bleibt, darf nicht nur nicht
-  mehr wetten, es darf ihm auch kein Gewinn ausgezahlt werden (`ohne_nachweis_keine_auszahlung`).
+  mehr wetten, es darf der Person auch kein Gewinn ausgezahlt werden (`ohne_nachweis_keine_auszahlung`).
 
 ## Nicht modelliert
 
-* § 21d Abs 2 bis 8 (Inhalt der Sorgfaltspflichten, Überprüfung nach FM-GwG, Zeitpunkt, Ausführung durch Dritte): Verweise auf das
+* § 21f Abs 7 bis 9 (besondere Schritte bei politisch exponierten Personen, nachträgliches Bekanntwerden, Familie und
+  Nahestehende).
+* § 21d Abs 2 bis 6, Abs 7 im Übrigen und Abs 8 (Inhalt der Sorgfaltspflichten, Überprüfung nach FM-GwG, Zeitpunkt, Ausführung durch Dritte): Verweise auf das
   FM-GwG, dessen Bestimmungen hier nur für § 8 gelesen sind.
 * § 21f Abs 2 und 3 (besondere Aufmerksamkeit, Risikofaktoren der Richtlinie), Abs 6 (Beschränkung der Geschäfte ohne Maß), Abs 11.
-* § 21g Abs 1: die Art der Überprüfung der Vertretungsbefugnis; nur dass sie nötig ist.
+* § 21g Abs 1 (Identität und Befugnis vertretungsberechtigter Personen; Meldung von Änderungen).
 * Wer in einem ‚Drittland mit hohem Risiko‘ ist (§ 2 Z 19 mit Verweis auf § 16 FM-GwG): Tatsache (Eingabe).
 
 Keine Rechtsauskunft. Siehe README.
@@ -91,11 +93,17 @@ structure Vorgang where
   verdacht : Bool
   /-- lit e: Zweifel an früheren Identifikationsdaten. -/
   zweifel : Bool
+  /-- § 21d Abs 7: bei der Kundschaft ändern sich maßgebliche Umstände. -/
+  umstaendeGeaendert : Bool
+  /-- § 21d Abs 7: Die Wettunternehmerin ist rechtlich verpflichtet, die Kundschaft im Kalenderjahr zur Überprüfung von Angaben zum
+      wirtschaftlichen Eigentümer zu kontaktieren, oder nach der Richtlinie 2011/16/EU dazu verpflichtet. -/
+  kontaktpflicht : Bool
 
-/-- § 21d Abs 1: Sorgfaltspflichten sind „in folgenden Fällen“ anzuwenden; ein Fall genügt. `none` vor dem 7. August 2019. -/
+/-- § 21d Abs 1 und Abs 7 Satz 2: Sorgfaltspflichten sind „in folgenden Fällen“ und auch bei geänderten Umständen oder einer
+    Kontaktpflicht anzuwenden; ein Fall genügt. `none` vor dem 7. August 2019. -/
 def pflicht (stichtag : Datum) (v : Vorgang) : Option Wertung :=
   if Datum.lt stichtag geltungAb then none
-  else some (Wertung.oder (Wertung.ofBool (v.begruendung || v.verdacht || v.zweifel))
+  else some (Wertung.oder (Wertung.ofBool (v.begruendung || v.verdacht || v.zweifel || v.umstaendeGeaendert || v.kontaktpflicht))
     (Wertung.oder v.gelegentlich
       (Wertung.oder (Spielerschutz.sorgfaltspflicht Spielerschutz.schwelleEinsatzCent v.einsaetze v.zeitnah)
         (Spielerschutz.sorgfaltspflicht Spielerschutz.schwelleGewinnCent v.gewinne v.zeitnah))))
@@ -103,7 +111,7 @@ def pflicht (stichtag : Datum) (v : Vorgang) : Option Wertung :=
 /-- Ein gewöhnlicher kleiner Vorgang ohne Anlass. -/
 def musterVorgang : Vorgang :=
   { begruendung := false, einsaetze := [1000], gewinne := [], zeitnah := .nein, gelegentlich := .nein, verdacht := false,
-    zweifel := false }
+    zweifel := false, umstaendeGeaendert := false, kontaktpflicht := false }
 
 /-- Befund: Bei Verdacht gelten die Sorgfaltspflichten unabhängig von den Beträgen (lit d), für jeden Vorgang ab dem
     7. August 2019. -/
@@ -127,6 +135,8 @@ example :
     pflicht ⟨2026, 3, 1⟩ { musterVorgang with gewinne := [200001] } = some .ja ∧
     pflicht ⟨2026, 3, 1⟩ { musterVorgang with einsaetze := [60000, 60000], zeitnah := .offen } = some .offen ∧
     pflicht ⟨2026, 3, 1⟩ { musterVorgang with begruendung := true } = some .ja ∧
+    pflicht ⟨2026, 3, 1⟩ { musterVorgang with umstaendeGeaendert := true } = some .ja ∧
+    pflicht ⟨2026, 3, 1⟩ { musterVorgang with kontaktpflicht := true } = some .ja ∧
     pflicht ⟨2019, 8, 6⟩ { musterVorgang with verdacht := true } = none := by decide
 
 /-! ## § 21e: Vereinfachte Sorgfaltspflichten -/
@@ -164,7 +174,7 @@ def zusammenhangNaheliegend (stichtag : Datum) (sitzHochrisiko kontoRisikostaat 
 example : zusammenhangNaheliegend ⟨2026, 3, 1⟩ true false = some .ja ∧ zusammenhangNaheliegend ⟨2026, 3, 1⟩ false true = some .ja ∧
     zusammenhangNaheliegend ⟨2026, 3, 1⟩ false false = some .offen ∧ zusammenhangNaheliegend ⟨2018, 1, 1⟩ true true = none := by decide
 
-/-- § 21f Abs 10: Gelten die Maßnahmen für politisch exponierte Personen noch, wenn die Person ihr Amt an `ende` abgegeben hat?
+/-- § 21f Abs 10: Sind noch angemessene, risikoorientierte Maßnahmen gegen das besondere Risiko einer politisch exponierten Person zu treffen (nicht notwendig die des Abs 7), wenn die Person ihr Amt an `ende` abgegeben hat?
     Bis zwölf Monate danach `ja` („mindestens zwölf Monate“), danach, „bis davon auszugehen ist, dass diese Person kein Risiko
     mehr darstellt“: `keinRisikoMehr` (Wertung). **Lesart:** der Jahrestag zählt noch zur Mindestzeit. `none` vor dem 7. August
     2019 und für Tage vor dem Ausscheiden. -/
@@ -211,14 +221,15 @@ example : drittlandSchritteVollstaendig ⟨2026, 3, 1⟩ drittlandschritte = som
 
 /-- § 21f Abs 1: Sind verstärkte Sorgfaltspflichten anzuwenden? lit a (Fälle des Abs 2: verdächtige, komplexe, unüblich große oder
     ungewöhnliche Transaktionen und politisch exponierte Personen), lit b (Niederlassung in einem Drittland mit hohem Risiko),
+    Abs 6 Satz 1 (Transaktionen, an denen ein solches Drittland beteiligt ist),
     lit c (auf andere Weise festgestelltes erhöhtes Risiko). -/
-def verstaerkt (stichtag : Datum) (fallAbs2 drittlandNiederlassung : Bool) (erhoehtesRisiko : Wertung) : Option Wertung :=
+def verstaerkt (stichtag : Datum) (fallAbs2 drittlandNiederlassung drittlandBeteiligt : Bool) (erhoehtesRisiko : Wertung) : Option Wertung :=
   if Datum.lt stichtag geltungAb then none
-  else some (Wertung.oder (Wertung.ofBool (fallAbs2 || drittlandNiederlassung)) erhoehtesRisiko)
+  else some (Wertung.oder (Wertung.ofBool (fallAbs2 || drittlandNiederlassung || drittlandBeteiligt)) erhoehtesRisiko)
 
-example : verstaerkt ⟨2026, 3, 1⟩ false true .nein = some .ja ∧ verstaerkt ⟨2026, 3, 1⟩ false false .nein = some .nein ∧
-    verstaerkt ⟨2026, 3, 1⟩ false false .offen = some .offen ∧ verstaerkt ⟨2026, 3, 1⟩ true false .nein = some .ja ∧
-    verstaerkt ⟨2019, 1, 1⟩ true true .ja = none := by decide
+example : verstaerkt ⟨2026, 3, 1⟩ false true false .nein = some .ja ∧ verstaerkt ⟨2026, 3, 1⟩ false false true .nein = some .ja ∧
+    verstaerkt ⟨2026, 3, 1⟩ false false false .nein = some .nein ∧ verstaerkt ⟨2026, 3, 1⟩ false false false .offen = some .offen ∧
+    verstaerkt ⟨2026, 3, 1⟩ true false false .nein = some .ja ∧ verstaerkt ⟨2019, 1, 1⟩ true true true .ja = none := by decide
 
 /-! ## § 21g: Vertretung und Handeln auf fremde Rechnung -/
 
@@ -235,19 +246,29 @@ structure Treuhandfolge where
   behoerdeInformieren : Bool
   deriving DecidableEq, Repr
 
-/-- § 21g Abs 2: `nachweisErbracht` ist die Wertung, ob der Aufforderung nachgekommen wurde und der Nachweis genügt. Bei `offen`
-    keine Folge (`none`), ebenso ohne Verdacht oder vor dem 7. August 2019. -/
+/-- Ergebnis des § 21g Abs 2. -/
+inductive TreuhandErgebnis where
+  /-- Kein begründeter Verdacht: Abs 2 greift nicht. -/
+  | keinVerdacht
+  /-- Ob der Nachweis genügt, ist offen. -/
+  | offen
+  | folge (f : Treuhandfolge)
+  deriving DecidableEq, Repr
+
+/-- § 21g Abs 2: `nachweisErbracht` ist die Wertung, ob der Aufforderung nachgekommen wurde und der Nachweis genügt. `none` vor
+    dem 7. August 2019. -/
 def treuhand (stichtag : Datum) (verdachtFremdeRechnung treugeberJuristisch : Bool) (nachweisErbracht : Wertung) :
-    Option Treuhandfolge :=
-  if Datum.lt stichtag geltungAb || !verdachtFremdeRechnung then none
-  else match nachweisErbracht with
-    | .ja => some ⟨treugeberJuristisch, true, true, false⟩
-    | .nein => some ⟨treugeberJuristisch, false, false, true⟩
-    | .offen => none
+    Option TreuhandErgebnis :=
+  if Datum.lt stichtag geltungAb then none
+  else some (if !verdachtFremdeRechnung then .keinVerdacht
+    else match nachweisErbracht with
+      | .ja => .folge ⟨treugeberJuristisch, true, true, false⟩
+      | .nein => .folge ⟨treugeberJuristisch, false, false, true⟩
+      | .offen => .offen)
 
 /-- Befund: Ohne genügenden Nachweis darf kein Gewinn ausgezahlt werden, und die Behörde ist zu informieren. -/
 theorem ohne_nachweis_keine_auszahlung (s : Datum) (hs : Datum.lt s geltungAb = false) (j : Bool) (f : Treuhandfolge)
-    (h : treuhand s true j .nein = some f) : f.auszahlungErlaubt = false ∧ f.behoerdeInformieren = true := by
+    (h : treuhand s true j .nein = some (.folge f)) : f.auszahlungErlaubt = false ∧ f.behoerdeInformieren = true := by
   simp [treuhand, hs] at h
   subst h
   exact ⟨rfl, rfl⟩
@@ -256,9 +277,9 @@ example : (⟨false, false, false, true⟩ : Treuhandfolge).auszahlungErlaubt = 
   (ohne_nachweis_keine_auszahlung ⟨2026, 3, 1⟩ (by decide) false _ (by decide)).1
 
 /-- Beispiele: mit Nachweis bleibt alles erlaubt; bei einer juristischen Person als Treugeberin ist auch die Kontrollstruktur
-    nachzuweisen; ohne Verdacht greift § 21g Abs 2 nicht. -/
-example : treuhand ⟨2026, 3, 1⟩ true true .ja = some ⟨true, true, true, false⟩ ∧
-    treuhand ⟨2026, 3, 1⟩ false true .nein = none ∧ treuhand ⟨2026, 3, 1⟩ true false .offen = none ∧
+    nachzuweisen; offener Nachweis bleibt offen. -/
+example : treuhand ⟨2026, 3, 1⟩ true true .ja = some (.folge ⟨true, true, true, false⟩) ∧
+    treuhand ⟨2026, 3, 1⟩ false true .nein = some .keinVerdacht ∧ treuhand ⟨2026, 3, 1⟩ true false .offen = some .offen ∧
     treuhand ⟨2019, 1, 1⟩ true false .nein = none := by decide
 
 end AustrianLawLean.WrWettG.Sorgfalt
