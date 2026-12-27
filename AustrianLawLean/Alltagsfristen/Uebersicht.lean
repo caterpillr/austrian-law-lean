@@ -138,6 +138,7 @@ inductive Zeile
   | nachschulung
   | zweitePhaseB
   | zweitePhaseMotorrad
+  | stufenAnordnung
   | zahlungsbefehl
   | klagebeantwortung
   | versaeumungWiderspruch
@@ -256,6 +257,7 @@ def dauer : Zeile → Dauer
   | .nachschulung => .monate 4
   | .zweitePhaseB => .monate 12
   | .zweitePhaseMotorrad => .monate 14
+  | .stufenAnordnung => .monate 4
   | .versaeumungWiderspruch => .tage 14
   | .exekutionEinspruch => .tage 14
   | .exekutionRekurs => .tage 14
@@ -343,6 +345,7 @@ inductive Beginn
   | rechtskraft
   | aufforderungAbholen
   | anordnungNachschulung
+  | anordnungStufen
   | erteilung
   | aufforderungPraemie
   | mahnung
@@ -398,6 +401,7 @@ def beginn : Zeile → Beginn
   | .finanzAufhebung => .bekanntgabe
   | .nachschulung => .anordnungNachschulung
   | .zweitePhaseB | .zweitePhaseMotorrad => .erteilung
+  | .stufenAnordnung => .anordnungStufen
   | .versaeumungWiderspruch => .zustellung
   | .exekutionEinspruch => .zustellung
   | .exekutionRekurs => .zustellung
@@ -452,15 +456,16 @@ def frei : Zeile → Frei
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
   | .betretungsverbot | .beihilfeRueckwirkend => .keine
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad => .offen
+  | .lenkerauskunft | .abschleppen | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
 /-- Führerschein: Nachschulung und zweite Ausbildungsphase rechnen mit der Dauer der Tabelle. -/
 theorem wirkt_fuehrerschein (k : Grundlagen.Fristende.Fristkalender) (a e t : Datum) :
     FSG.Probezeit4.nachschulungRechtzeitig k a t = Grundlagen.MaterielleFrist.inFristVerschiebungOffen k ((dauer .nachschulung).ab a) t ∧
-    FSG.Mehrphasen4a.stichtag .b e = (dauer .zweitePhaseB).ab e ∧ FSG.Mehrphasen4a.stichtag .motorrad e = (dauer .zweitePhaseMotorrad).ab e := by
-  exact ⟨rfl, rfl, rfl⟩
+    FSG.Mehrphasen4a.stichtag .b e = (dauer .zweitePhaseB).ab e ∧ FSG.Mehrphasen4a.stichtag .motorrad e = (dauer .zweitePhaseMotorrad).ab e ∧
+    FSG.Mehrphasen4a.anordnungsFristEnde a = (dauer .stufenAnordnung).ab a := by
+  exact ⟨rfl, rfl, rfl, rfl⟩
 
 /-- Verwaltung: die Funktionen verwenden die Dauer der Tabelle (für Ausfertigung und Übergabe nach dem 30. April 2020;
     zum Frühjahr 2020 siehe `VStG.Strafverfahren`). -/

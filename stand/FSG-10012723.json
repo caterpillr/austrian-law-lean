@@ -15,7 +15,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/FSG/Mindestalter.lean",
-        "AustrianLawLean/Faelle/Lehrling.lean"
+        "AustrianLawLean/Faelle/Lehrling.lean",
+        "AustrianLawLean/FSG/Geltung1.lean"
       ]
     },
     {
@@ -344,13 +345,29 @@
         "AustrianLawLean/FSG/Pruefung.lean",
         "AustrianLawLean/FSG/PruefungAllaussagen.lean",
         "AustrianLawLean/FSG/Meldungen.lean",
-        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean",
+        "AustrianLawLean/FSG/Probezeit4.lean",
+        "AustrianLawLean/FSG/Mehrphasen4a.lean"
       ],
       "historisch": [
         "NOR40030449",
         "NOR40071521",
         "NOR40071522",
         "NOR40096157"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40277349",
+      "hash": "sha256:1a60dd75120a4d1b787f9fc083d7741c85642752f12990725ed91356f41d1c7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Probezeit4.lean",
+        "AustrianLawLean/FSG/DiagrammProbezeit.lean"
       ]
     },
     {

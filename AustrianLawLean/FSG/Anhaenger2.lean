@@ -1,4 +1,5 @@
 import AustrianLawLean.FSG.Klassen
+import AustrianLawLean.FSG.Erteilung
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -26,14 +27,15 @@ die Klassen BE, C1E, CE, D1E und/oder DE darf nur erteilt werden, wenn der Führ
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Befund:** Mit dem B-Führerschein darf man nicht jeden Anhänger ziehen: Ein schwererer als 750 kg nur bis 3 500 kg Kombination, mit sieben Unterrichtseinheiten bis 4 250 kg (`anhaenger_klasse_b`).
+
 ## Rechtsprechung
 
 Zu § 2 Abs 2 bis 4 wurde nur die in `FSG.Klassen` genannte VwGH-Rechtsprechung ausgewertet (VwGH 99/03/0001 zur Fassung von 1999).
 
 ## Annahmen
 
-1. § 3 Abs 1a Satz 2 nennt die Klassen mit „und/oder“: Das Modell liest, dass die passende Grundklasse nötig ist (BE: B, C1E: C1, CE: C, D1E: D1, DE: D). Wer keine der fünf Grundklassen besitzt, erfüllt
-   die Voraussetzung sicher nicht; wer eine andere besitzt, `offen`.
+1. § 3 Abs 1a ist in `FSG.Erteilung.vorbesitzErfuellt` gerechnet (dort die Lesart der zugehörigen Grundklasse); hier steht nur die Anwendung.
 
 ## Nicht modelliert
 
@@ -84,15 +86,16 @@ inductive FZugfahrzeug where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 2 Abs 2 Z 1, 3 und 4: Anhänger mit Motorrädern (ein Anhänger nach § 104 Abs 5 KFG), mit C1, C, D1, D (nur leichte) und mit F. `p104`: Der Anhänger entspricht § 104 Abs 5 KFG.
+/-- § 2 Abs 2 Z 1 und 3: Anhänger mit Motorrädern (ein Anhänger nach § 104 Abs 5 KFG) und mit C1, C, D1, D (nur leichte). `p104`: Der Anhänger entspricht § 104 Abs 5 KFG. Für die übrigen Klassen
+    (B, F, BE, CE …) sagen diese Ziffern nichts (`offen`; B und F sind `mitKlasseB` und `mitKlasseF`).
     * @key 10012723/p2/abs2/satz1
     * @key 10012723/p2/abs2/z1
     * @key 10012723/p2/abs2/z3 -/
-def mitAndererKlasse (k : Klasse) (p104 : Bool) (anhaengerKg anzahl : Nat) : Bool :=
+def mitAndererKlasse (k : Klasse) (p104 : Bool) (anhaengerKg anzahl : Nat) : Wertung :=
   match k with
-  | .AM | .A1 | .A2 | .A => anzahl == 1 && p104
-  | .C1 | .C | .D1 | .D => leichterAnhaenger anhaengerKg
-  | _ => false
+  | .AM | .A1 | .A2 | .A => Wertung.ofBool (anzahl == 1 && p104)
+  | .C1 | .C | .D1 | .D => Wertung.ofBool (leichterAnhaenger anhaengerKg)
+  | _ => .offen
 
 /-- § 2 Abs 2 Z 4: Klasse F.
     * @key 10012723/p2/abs2/z4 -/
@@ -103,8 +106,8 @@ def mitKlasseF (z : FZugfahrzeug) (anhaengerKg : Nat) : Bool :=
   | .sonstige => false
 
 theorem anhaenger_uebrige_klassen :
-    mitAndererKlasse .A2 true 100 1 = true ∧ mitAndererKlasse .A2 true 100 2 = false ∧ mitAndererKlasse .A false 100 1 = false ∧
-    mitAndererKlasse .C false 750 1 = true ∧ mitAndererKlasse .C false 751 1 = false ∧
+    mitAndererKlasse .A2 true 100 1 = .ja ∧ mitAndererKlasse .A2 true 100 2 = .nein ∧ mitAndererKlasse .A false 100 1 = .nein ∧
+    mitAndererKlasse .C false 750 1 = .ja ∧ mitAndererKlasse .C false 751 1 = .nein ∧ mitAndererKlasse .BE true 100 1 = .offen ∧
     mitKlasseF .zugmaschineMotorkarrenLandwirtschaft 20000 = true ∧ mitKlasseF .arbeitsmaschineOderSonderkfz 3500 = true ∧
     mitKlasseF .arbeitsmaschineOderSonderkfz 3501 = false ∧ mitKlasseF .sonstige 500 = false := by
   decide
@@ -130,29 +133,19 @@ theorem be_ohne_ausbildung :
 
 /-! ## Voraussetzungsklassen (§ 3 Abs 1a) -/
 
-/-- Die Grundklasse einer Klasse mit Anhänger oder einer C/D-Klasse. -/
-def grundklasse : Klasse → Option Klasse
-  | .C1 | .C | .D1 | .D | .BE => some .B
-  | .C1E => some .C1
-  | .CE => some .C
-  | .D1E => some .D1
-  | .DE => some .D
-  | _ => none
-
-/-- § 3 Abs 1a: Ist die Voraussetzung nach Abs 1a erfüllt? Für andere Klassen verlangt Abs 1a nichts (`ja`); die übrigen Voraussetzungen des § 3 sind gesondert zu prüfen.
+/-- § 3 Abs 1a: Ist die Vorbesitz-Voraussetzung erfüllt? Die Anwendung von `FSG.Erteilung.vorbesitzErfuellt` auf die angestrebte Klasse (Äquivalenzen des § 2 Abs 3 mitgerechnet). Die übrigen
+    Voraussetzungen des § 3 sind gesondert zu prüfen.
     * @key 10012723/p3/abs1a/satz1
     * @key 10012723/p3/abs1a/satz2 -/
-def vorbesitz (angestrebt : Klasse) (besitz : List Klasse) : Wertung :=
-  match grundklasse angestrebt with
-  | none => .ja
-  | some g =>
-    if besitz.contains g then .ja
-    else if [Klasse.C1E, .CE, .D1E, .DE].contains angestrebt && [Klasse.B, .C1, .C, .D1, .D].any besitz.contains then .offen
-    else .nein
+def vorbesitzNachAbs1a (angestrebt : Klasse) (besitz : List Klasse) : Bool := Erteilung.vorbesitzErfuellt besitz angestrebt
 
+/-- Die Anwendung ist die Funktion der Erteilung. -/
+theorem vorbesitzNachAbs1a_ist_erteilung (angestrebt : Klasse) (besitz : List Klasse) : vorbesitzNachAbs1a angestrebt besitz = Erteilung.vorbesitzErfuellt besitz angestrebt := rfl
+
+/-- C setzt B voraus, CE die Klasse C (B allein genügt nicht); die Klasse C umfasst C1, also genügt sie für C1E. -/
 theorem voraussetzungsklassen :
-    vorbesitz .C [.B] = .ja ∧ vorbesitz .C [] = .nein ∧ vorbesitz .BE [.B] = .ja ∧ vorbesitz .BE [.C1] = .nein ∧ vorbesitz .CE [.C] = .ja ∧
-    vorbesitz .CE [.B] = .offen ∧ vorbesitz .CE [] = .nein ∧ vorbesitz .A [] = .ja := by
+    vorbesitzNachAbs1a .C [.B] = true ∧ vorbesitzNachAbs1a .C [] = false ∧ vorbesitzNachAbs1a .BE [.B] = true ∧ vorbesitzNachAbs1a .CE [.C] = true ∧
+    vorbesitzNachAbs1a .CE [.B] = false ∧ vorbesitzNachAbs1a .C1E [.C] = true ∧ vorbesitzNachAbs1a .D1E [.D] = true ∧ vorbesitzNachAbs1a .A [] = true := by
   decide
 
 /-! ## Geltung außerhalb Österreichs (§ 2 Abs 4) und Dreirad mit B -/
@@ -180,11 +173,11 @@ def dreiradMitB (klasseB : Bool) (alter : Nat) : Bool := klasseB && 21 ≤ alter
 theorem dreirad_mit_b_ab_21 : dreiradMitB true 21 = true ∧ dreiradMitB true 20 = false ∧ dreiradMitB false 30 = false := by
   decide
 
-/-- Jede Klasse mit Anhänger hat ihre Grundklasse; bei einer anderen Grundklasse bleibt es offen; mit Klasse B allein sagt `mitAndererKlasse` nichts zu. -/
+/-- § 3 Abs 1a an den übrigen E-Klassen; mit Klasse B sagen Abs 2 Z 1 und 3 nichts (`offen`). -/
 theorem grundklassen_im_ganzen :
-    vorbesitz .C1E [.C1] = .ja ∧ vorbesitz .D1E [.D1] = .ja ∧ vorbesitz .DE [.D] = .ja ∧
-    vorbesitz .C1E [.B] = .offen ∧ vorbesitz .DE [.B] = .offen ∧ vorbesitz .CE [.D] = .offen ∧
-    mitAndererKlasse .B true 100 1 = false ∧ vorbesitz .D1E [] = .nein := by
+    vorbesitzNachAbs1a .C1E [.C1] = true ∧ vorbesitzNachAbs1a .D1E [.D1] = true ∧ vorbesitzNachAbs1a .DE [.D] = true ∧
+    vorbesitzNachAbs1a .C1E [.B] = false ∧ vorbesitzNachAbs1a .DE [.B] = false ∧ vorbesitzNachAbs1a .D1E [] = false ∧
+    mitAndererKlasse .B true 100 1 = .offen := by
   decide
 
 /-! ## Nicht gerechnet

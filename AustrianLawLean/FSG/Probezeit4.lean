@@ -13,7 +13,12 @@ darüber nichts.
 Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0. § 4 FSG: `NOR40277333`, Gesetzesnummer `10012723`. Für Taten vor dem 1. Jänner 2020 antwortet das
 Modell `offen` (frühere Stände nicht vollständig gelesen).
 
-Außerdem zitiert, ohne den Paragraphen abzudecken: § 41 Abs 12 FSG (`NOR40277419`).
+Außerdem zitiert, ohne den Paragraphen abzudecken: § 41 Abs 12 FSG (`NOR40277419`), § 24 Abs 3 FSG (`NOR40277349`) und § 13 Abs 1 FSG (`NOR40277339`).
+
+Als Erteilung zählt nach § 13 Abs 1 FSG grundsätzlich der Tag der erfolgreich bestandenen praktischen Fahrprüfung (dort: die Lenkberechtigung gilt mit ihrer Absolvierung als erteilt, mit den genannten Ausnahmen).
+
+**Befund:** Entzieht die Behörde in der Probezeit die Lenkberechtigung, ist nach § 24 Abs 3 Z 1 eine Nachschulung anzuordnen, auch ohne schweren Verstoß (`nachschulung_bei_entziehung`). Nach einem bezahlten Organmandat
+ist beim Handy eine Nachschulung möglich, bei anderen schweren Verstößen ist offen, ob sie noch kommt (`nachschulung_faelle`).
 
 § 4 Abs 1 FSG: „Lenkberechtigungen für alle Klassen mit Ausnahme der Klassen AM und F, die Personen erteilt werden, die vorher keine in- oder ausländische Lenkberechtigung für eine dieser Klassen
 besessen haben, unterliegen einer Probezeit von drei Jahren. Diese Probezeit ist in den Führerschein nicht einzutragen.“
@@ -40,6 +45,8 @@ sind nur mit der Anordnung einer Nachschulung (Abs. 3) zu ahnden, sofern nicht a
 § 4 Abs 8 FSG: „Die Kosten der Nachschulung sind vom Nachzuschulenden zu tragen. Kommt der Besitzer der Lenkberechtigung der Anordnung zur Nachschulung nicht innerhalb von vier Monaten nach, so
 ist gemäß § 24 Abs. 3 siebenter Satz vorzugehen.“
 
+§ 24 Abs 3 Satz 2 FSG (Auszug): „Die Behörde hat unbeschadet der Bestimmungen des Abs. 3a eine Nachschulung anzuordnen: 1. wenn die Entziehung in der Probezeit (§ 4) erfolgt“.
+
 § 41 Abs 12 FSG: Für Lenkberechtigungen, die vor dem 1. Juli 2017 erteilt wurden, gelten § 4 Abs 1 und 2 in der früheren Fassung: Probezeit von zwei Jahren.
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
@@ -51,7 +58,11 @@ VwGH (Rechtssätze zur Norm FSG 1997 § 4, 55 Treffer am 27. Dezember 2026, gele
 * **VwGH Ra 2025/11/0198** (13. Oktober 2026, `ECLI:AT:VWGH:2026:RA2025110198.L03`): »Mit der Anordnung der Nachschulung geht nach § 4 Abs. 3 vierter Satz FSG ex lege die Verlängerung der
   Probezeit um ein Jahr oder - im Fall des zwischenzeitigen Ablaufes der Probezeit - der Beginn einer neuerlichen einjährigen Probezeit einher.« Die neue Probezeit beginnt also mit der Anordnung; das Modell nimmt ihren Tag als Eingabe.
 * **VwGH Ra 2025/11/0198** (`ECLI:AT:VWGH:2026:RA2025110198.L01`): Außer bei Verstößen gegen Abs 7 und nach Z 2a ist eine Nachschulung erst nach rechtskräftiger Bestrafung anzuordnen.
-* **VwGH Ra 2023/11/0032** (29. Juni 2023, `ECLI:AT:VWGH:2023:RA2023110032.L04`): Nach einem bezahlten Organmandat ist keine Rechtskraft abzuwarten; nach einem nicht bezahlten läuft das ordentliche Verfahren.
+* **VwGH Ra 2023/11/0032** (29. Juni 2023, `ECLI:AT:VWGH:2023:RA2023110032.L04`): Die fristgerechte Bezahlung einer Organstrafverfügung beendet das Strafverfahren; »In solchen Fällen kann es mangels Bescheidqualität der Organstrafverfügung nicht (mehr) zu einer rechtskräftigen Bestrafung des Betroffenen kommen«. Der Gesetzgeber wollte auch dafür eine Grundlage
+  für die Nachschulung schaffen (§ 4 Abs 3 Satz 2, Handy); wird nicht fristgerecht bezahlt, gilt Satz 1 (Rechtskraft abwarten).
+* **VwGH Ra 2023/11/0032** (`ECLI:AT:VWGH:2023:RA2023110032.L05`): »nach der Ausstellung eines Organmandats« erfasst ausschließlich die bezahlten Organstrafverfügungen. **L03**: Diese Ausnahme ist im FSG einmalig und eng zu lesen.
+* Ob nach bezahltem Organmandat bei anderen schweren Verstößen als dem Handy eine Nachschulung kommt, hat die geprüfte Rechtsprechung nicht entschieden: `offen`.
+* **VwGH Ra 2021/11/0001** (24. Februar 2022, `ECLI:AT:VWGH:2022:RA2021110001.L02`, `…L04`): Entziehungen in der Probezeit führen immer, auch bei kurzer Dauer, zur Anordnung einer Nachschulung.
 * **VwGH Ra 2023/11/0173** (17. November 2025, `ECLI:AT:VWGH:2025:RA2023110173.L02`): Die Nachschulung ist zwingend anzuordnen, es gibt kein Ermessen, auch im Fall der Z 2a.
 
 ## Annahmen
@@ -63,13 +74,14 @@ VwGH (Rechtssätze zur Norm FSG 1997 § 4, 55 Treffer am 27. Dezember 2026, gele
 ## Nicht modelliert
 
 * Die Tatbestände der StVO, des KFG und des StGB selbst: Das Modell nimmt als gegeben, dass der Verstoß vorliegt.
-* Ob die Nachschulung wegen einer Entziehung nach § 24 Abs 3 Z 1 angeordnet wurde: Dann gilt Abs 8 nicht, sondern § 24 Abs 3 (VwGH Ra 2021/11/0001, `ECLI:AT:VWGH:2022:RA2021110001.L02`).
-* Das Vorgehen nach § 24 Abs 3 (Entziehung) und nach § 24 Abs 3 Z 1 bei Verstößen in der Probezeit: spätere Pakete.
+* Die vier Monate des Abs 8 gelten nicht für die bei einer Entziehung angeordnete Nachschulung; dafür gilt § 24 Abs 3 (VwGH Ra 2021/11/0001, `ECLI:AT:VWGH:2022:RA2021110001.L02`).
+* Ob die nach § 24 Abs 3 Z 1 angeordnete Nachschulung die Probezeit verlängert: nicht geklärt (nicht behauptet).
+* Wann die Behörde entzieht (§ 24 Abs 1, § 7): Eingabe. Das Vorgehen nach § 24 Abs 3 im Übrigen: spätere Pakete.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 4, § 41 Abs 12 FSG (Probeführerschein: Dauer, schwerer Verstoß, Nachschulung, Verlängerung) | `probezeit_grenzen`, `verstoss_grenzen`, `nachschulung_faelle`, `verlaengerung_faelle`, `gutachten_dritte_verlaengerung`
+-- Modultabelle: § 4, § 41 Abs 12 FSG (Probeführerschein: Dauer, schwerer Verstoß, Nachschulung, Verlängerung) | `probezeit_dauer_grenzen`, `verstoss_grenzen`, `nachschulung_faelle`, `nachschulung_bei_entziehung`, `probezeit_verlaengerung_faelle`, `gutachten_dritte_verlaengerung`
 
 set_option autoImplicit false
 
@@ -111,7 +123,7 @@ def probezeit (erteilt : Datum) : Zeitraum := ⟨erteilt, erteilt.plusJahre (dau
 
 /-- § 4 Abs 1 und § 41 Abs 12 an den Grenzen: erteilt am 1. Juli 2017 läuft drei Jahre, am 30. Juni 2017 zwei; der letzte Tag zählt noch, der nächste nicht. AM, F und wer schon einen Führerschein hat: keine
     Probezeit. Die ausländische Berechtigung zählt, wenn der Zuzug am letzten Tag der drei Jahre erfolgt, nicht am Tag danach. -/
-theorem probezeit_grenzen :
+theorem probezeit_dauer_grenzen :
     probezeit ⟨2026, 3, 15⟩ = ⟨⟨2026, 3, 15⟩, ⟨2029, 3, 15⟩⟩ ∧ (probezeit ⟨2026, 3, 15⟩).enthaelt ⟨2029, 3, 15⟩ = true ∧
     (probezeit ⟨2026, 3, 15⟩).enthaelt ⟨2029, 3, 16⟩ = false ∧ dauerJahre ⟨2017, 7, 1⟩ = 3 ∧ dauerJahre ⟨2017, 6, 30⟩ = 2 ∧
     unterliegtProbezeit .B false = true ∧ unterliegtProbezeit .A1 false = true ∧ unterliegtProbezeit .AM false = false ∧
@@ -211,36 +223,50 @@ inductive Folge where
   | abwarten
   /-- Z 2a mit bezahltem Organmandat: Die Nachschulung kann schon jetzt angeordnet werden. -/
   | sofortMoeglich
+  /-- Entziehung in der Probezeit: Die Nachschulung ist nach § 24 Abs 3 Z 1 anzuordnen; ob sie die Probezeit verlängert, ist nicht geklärt. -/
+  | nachEntziehung
   /-- Die Nachschulung ist anzuordnen. -/
   | anzuordnen
-  /-- Tat vor dem 1. Jänner 2020: vom Modell nicht beantwortet. -/
+  /-- Nicht beantwortet: Tat vor dem 1. Jänner 2020, oder ein anderer schwerer Verstoß als das Handy nach bezahltem Organmandat (keine rechtskräftige Bestrafung mehr möglich, § 4 Abs 3 Satz 2 nennt nur das Handy). -/
   | offen
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 3 Satz 1 und 2: Liegt die Tat innerhalb der Probezeit `z` (die Verlängerungen mitgerechnet), und ist der Verstoß nach Abs 6 oder 7 begangen, ist eine Nachschulung anzuordnen; bei schweren
-    Verstößen erst nach Rechtskraft, beim Handy auch schon nach bezahltem Organmandat.
+/-- § 4 Abs 3 Satz 1 und 2 mit § 24 Abs 3 Z 1: Liegt die Tat innerhalb der Probezeit `z` (die Verlängerungen mitgerechnet), und ist der Verstoß nach Abs 6 oder 7 begangen, ist eine Nachschulung anzuordnen; bei schweren
+    Verstößen erst nach Rechtskraft, beim Handy auch schon nach bezahltem Organmandat. `entziehungInProbezeit`: Die Behörde entzieht wegen dieses Verhaltens noch in der Probezeit die Lenkberechtigung; dann
+    ist nach § 24 Abs 3 Z 1 eine Nachschulung anzuordnen, auch wenn § 4 noch nicht oder gar nicht greift.
     * @key 10012723/p4/abs3/satz1
     * @key 10012723/p4/abs3/satz2 -/
-def nachschulung (z : Zeitraum) (tat : Datum) (v : Verstoss) (rechtskraeftig organmandatBezahlt : Bool) : Folge :=
+def nachschulung (z : Zeitraum) (tat : Datum) (v : Verstoss) (rechtskraeftig organmandatBezahlt entziehungInProbezeit : Bool) : Folge :=
   if tat.lt ⟨2020, 1, 1⟩ then .offen
   else if !z.enthaelt tat then .keine
   else if abs7Verletzt v then .anzuordnen
+  else if schwerVerstoss v && rechtskraeftig then .anzuordnen
+  else if entziehungInProbezeit then .nachEntziehung
   else if !schwerVerstoss v then .keine
-  else if rechtskraeftig then .anzuordnen
-  else if v == .handy && organmandatBezahlt then .sofortMoeglich
+  else if organmandatBezahlt then (if v == .handy then .sofortMoeglich else .offen)
   else .abwarten
 
-/-- Die Fälle: Alkohol ohne Rechtskraft anzuordnen; Tempo erst nach Rechtskraft; Handy mit bezahltem Organmandat sofort möglich; nach dem letzten Tag der Probezeit keine Nachschulung; das Organmandat hilft
-    beim Tempo nicht. -/
+/-- Die Fälle: Alkohol ohne Rechtskraft anzuordnen; Tempo erst nach Rechtskraft; Handy mit bezahltem Organmandat sofort möglich; Tempo mit bezahltem Organmandat offen; nach dem letzten Tag der Probezeit keine
+    Nachschulung. -/
 theorem nachschulung_faelle :
     let z := probezeit ⟨2026, 3, 15⟩
-    nachschulung z ⟨2027, 6, 1⟩ (.alkohol (.blut 30)) false false = .anzuordnen ∧
-    nachschulung z ⟨2027, 6, 1⟩ (.tempo .ortsgebiet 30 true) false false = .abwarten ∧
-    nachschulung z ⟨2027, 6, 1⟩ (.tempo .ortsgebiet 30 true) true false = .anzuordnen ∧
-    nachschulung z ⟨2027, 6, 1⟩ (.tempo .ortsgebiet 30 true) false true = .abwarten ∧
-    nachschulung z ⟨2027, 6, 1⟩ .handy false true = .sofortMoeglich ∧ nachschulung z ⟨2027, 6, 1⟩ .handy false false = .abwarten ∧
-    nachschulung z ⟨2029, 3, 15⟩ .handy true false = .anzuordnen ∧ nachschulung z ⟨2029, 3, 16⟩ .handy true false = .keine ∧
-    nachschulung z ⟨2027, 6, 1⟩ .anderes true true = .keine ∧ nachschulung z ⟨2019, 12, 31⟩ .handy true false = .offen := by
+    nachschulung z ⟨2027, 6, 1⟩ (.alkohol (.blut 30)) false false false = .anzuordnen ∧
+    nachschulung z ⟨2027, 6, 1⟩ (.tempo .ortsgebiet 30 true) false false false = .abwarten ∧
+    nachschulung z ⟨2027, 6, 1⟩ (.tempo .ortsgebiet 30 true) true false false = .anzuordnen ∧
+    nachschulung z ⟨2027, 6, 1⟩ (.tempo .ortsgebiet 30 true) false true false = .offen ∧
+    nachschulung z ⟨2027, 6, 1⟩ .handy false true false = .sofortMoeglich ∧ nachschulung z ⟨2027, 6, 1⟩ .handy false false false = .abwarten ∧
+    nachschulung z ⟨2029, 3, 15⟩ .handy true false false = .anzuordnen ∧ nachschulung z ⟨2029, 3, 16⟩ .handy true false false = .keine ∧
+    nachschulung z ⟨2027, 6, 1⟩ .anderes true true false = .keine ∧ nachschulung z ⟨2019, 12, 31⟩ .handy true false false = .offen := by
+  decide
+
+/-- Mit Entziehung in der Probezeit: Suchtgift oder verweigerter Alkotest (im Modell `anderes`) führen trotzdem zur Nachschulung; ein schwerer Verstoß ohne Rechtskraft ebenfalls; ein rechtskräftiger
+    bleibt bei § 4; nach der Probezeit nicht. -/
+theorem nachschulung_bei_entziehung :
+    let z := probezeit ⟨2026, 3, 15⟩
+    nachschulung z ⟨2027, 6, 1⟩ .anderes false false false = .keine ∧ nachschulung z ⟨2027, 6, 1⟩ .anderes false false true = .nachEntziehung ∧
+    nachschulung z ⟨2027, 6, 1⟩ (.tempo .ortsgebiet 60 true) false false true = .nachEntziehung ∧
+    nachschulung z ⟨2027, 6, 1⟩ (.tempo .ortsgebiet 60 true) true false true = .anzuordnen ∧
+    nachschulung z ⟨2029, 3, 16⟩ .anderes false false true = .keine := by
   decide
 
 /-! ## Verlängerung oder neue Probezeit (Abs 3 Satz 4) -/
@@ -252,7 +278,7 @@ def nachAnordnung (z : Zeitraum) (anordnung : Datum) : Zeitraum :=
   if anordnung.le z.bis then ⟨z.von, z.bis.plusJahre 1⟩ else ⟨anordnung, anordnung.plusJahre 1⟩
 
 /-- Am letzten Tag der Probezeit angeordnet: Verlängerung; am Tag danach: neue Probezeit ab der Anordnung. Dazwischen lag keine Probezeit (`enthaelt` ist am Tag vor der Anordnung falsch). -/
-theorem verlaengerung_faelle :
+theorem probezeit_verlaengerung_faelle :
     let z := probezeit ⟨2026, 3, 15⟩
     nachAnordnung z ⟨2029, 3, 15⟩ = ⟨⟨2026, 3, 15⟩, ⟨2030, 3, 15⟩⟩ ∧
     nachAnordnung z ⟨2029, 3, 16⟩ = ⟨⟨2029, 3, 16⟩, ⟨2030, 3, 16⟩⟩ ∧
@@ -261,10 +287,11 @@ theorem verlaengerung_faelle :
 
 /-! ## Dritte Verlängerung (Abs 5), Frist der Nachschulung (Abs 8) -/
 
-/-- § 4 Abs 5: Ist wegen eines Verstoßes gemäß Abs 6 oder 7 auch ein amtsärztliches Gutachten einzuholen? `verlaengerungen` ist die Zahl der Verlängerungen, in deren letzter die Tat liegt. Der Text nennt nur
+/-- § 4 Abs 5: Ist wegen eines Verstoßes gemäß Abs 6 oder 7 nach dieser Bestimmung ein amtsärztliches Gutachten einzuholen? `nein` heißt nur: nicht nach Abs 5; bestehen Bedenken an der gesundheitlichen
+    Eignung, kann die Behörde es nach § 24 Abs 4 trotzdem verlangen („Bestehen Bedenken …“). `verlaengerungen` ist die Zahl der Verlängerungen, in deren letzter die Tat liegt. Der Text nennt nur
     die dritte; ab der vierten ist es `offen`.
     * @key 10012723/p4/abs5 -/
-def gutachtenNoetig (verlaengerungen : Nat) (v : Verstoss) : Wertung :=
+def gutachtenNachAbs5 (verlaengerungen : Nat) (v : Verstoss) : Wertung :=
   if !loestNachschulungAus v then .nein
   else if verlaengerungen < 3 then .nein
   else if verlaengerungen = 3 then .ja
@@ -272,7 +299,7 @@ def gutachtenNoetig (verlaengerungen : Nat) (v : Verstoss) : Wertung :=
 
 /-- In der zweiten Verlängerung nein, in der dritten ja, ab der vierten offen; ohne Verstoß nach Abs 6 oder 7 nein. -/
 theorem gutachten_dritte_verlaengerung :
-    gutachtenNoetig 2 .handy = .nein ∧ gutachtenNoetig 3 .handy = .ja ∧ gutachtenNoetig 4 .handy = .offen ∧ gutachtenNoetig 3 .anderes = .nein := by
+    gutachtenNachAbs5 2 .handy = .nein ∧ gutachtenNachAbs5 3 .handy = .ja ∧ gutachtenNachAbs5 4 .handy = .offen ∧ gutachtenNachAbs5 3 .anderes = .nein := by
   decide
 
 /-- § 4 Abs 8 Satz 2: Wurde die Nachschulung bis zum Ablauf von vier Monaten nach der Anordnung absolviert? `nein` heißt: Es ist nach § 24 Abs 3 siebenter Satz vorzugehen. Ob das Ende an einem freien
@@ -290,8 +317,8 @@ theorem nachschulung_vier_monate :
 
 /-- Ab dem 1. Jänner 2020 antwortet das Modell; der Tag selbst zählt schon. -/
 theorem nachschulung_ab_2020 :
-    nachschulung (probezeit ⟨2019, 1, 1⟩) ⟨2020, 1, 1⟩ .handy true false = .anzuordnen ∧
-    nachschulung (probezeit ⟨2019, 1, 1⟩) ⟨2019, 12, 31⟩ .handy true false = .offen := by
+    nachschulung (probezeit ⟨2019, 1, 1⟩) ⟨2020, 1, 1⟩ .handy true false false = .anzuordnen ∧
+    nachschulung (probezeit ⟨2019, 1, 1⟩) ⟨2019, 12, 31⟩ .handy true false false = .offen := by
   decide
 
 /-! ## Nicht gerechnet

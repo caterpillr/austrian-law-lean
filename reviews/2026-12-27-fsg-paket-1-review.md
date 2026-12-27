@@ -117,3 +117,48 @@ Vorschlag: Tage aller früheren Stufen als Eingabe; fehlt eine oder liegt sie sp
 - Ob eine nach § 24 Abs 3 Z 1 angeordnete Nachschulung die Probezeit verlängert.
 - Verschiebung auf den Werktag bei den Fristen des § 4c; Volltexte von OGH und VfGH.
 - Zur Vorgabe bei den Abrufen: 14 für die eigene Suche, dazu einige zum Nachlesen der zitierten Stellen. Beim letzten Nachlesen (LVwG zu § 4b) wurde entgegen der Vorgabe einmal `--text` verwendet; das waren rund 20 zusätzliche Dokumentabrufe.
+
+## Erledigung
+
+Alle 23 Befunde wurden am Normtext geprüft (RIS); alle tragen. Gebaut wurden nur die geänderten Module und ihre Aufrufer, kein Gate, kein Vollbau.
+
+| Befund | Erledigung |
+|---|---|
+| K1-1 | Neue Eingabe `entziehungInProbezeit` in `nachschulung` mit Folge `nachEntziehung`; im Baum die Frage nach der Entziehung vor ‚keine Nachschulung‘ und auch bei noch nicht rechtskräftiger Strafe (sonst sagte das Blatt ‚erst nach Rechtskraft‘); Baum gleich Funktion bewiesen; Beispiel `nachschulung_bei_entziehung`; eigene Frage und Befund. Ob diese Nachschulung die Probezeit verlängert, bleibt offen (ein Suchlauf VwGH, ein Suchlauf LVwG-Entscheidungstexte, Rechtssätze L02 und L04 zu Ra 2021/11/0001: nichts dazu). |
+| K1-2 | `auslandsberechtigung` nimmt `Mindestalter.Ausnahmen` (`none`: offen zwischen dem Alter mit allen und ohne Ausnahmen); F mitgeprüft. Beispiel: 22 Jahre, Klasse A nach zwei Jahren A2 ergibt `ja` (`ewr_alter`). |
+| K1-3 | `vorbesitz` und die zweite `grundklasse` gestrichen; `vorbesitzNachAbs1a` ist die Anwendung von `FSG.Erteilung.vorbesitzErfuellt` (Satz, `@key` dort). C1E mit C gilt jetzt als erfüllt (`voraussetzungsklassen`). |
+| K1-4 | `zaehlt` nimmt die Tage der früheren Stufen; fehlt eine oder liegt sie später: `offen` (`reihenfolge_und_abstand`). |
+| K2-1 | Stichtage für §§ 4a bis 4c (19. Jänner 2013; § 4a Abs 3 1. Juli 2017; Zehnjahresfrist 1. September 2026); davor `offen`. |
+| K2-2 | Jede Regel des § 1 mit eigenem Stichtag (Modulkopf); ein Baustein `FSG.Stichtag.seit`. |
+| K2-3 | L03 bis L05 gelesen und im Kopf genau wiedergegeben (Ausnahme des Satz 2 nur für das Handy); Tempo nach bezahltem Organmandat: `offen`, im Baum eigenes Blatt. |
+| K2-4 | `mitAndererKlasse` ist eine `Wertung`; andere Klassen `offen`. |
+| K2-5 | `arbeitsgeraet` verlangt die bestimmungsgemäße Verwendung als `Wertung`. |
+| K2-6 | Umbenannt in `gutachtenNachAbs5`; Doc-Text: `nein` heißt nur nicht nach Abs 5, § 24 Abs 4 bleibt. |
+| K2-7 | `Wertung`: höchstens 18 Monate `offen`. |
+| K2-8 | `zweige`: Zuzug mit späterem Ersterwerb `none`. |
+| K2-9 | `probezeit_dauer_grenzen`, `probezeit_verlaengerung_faelle`. |
+| K3-1 | Zeile ‚Fehlende Stufen … nach der Anordnung‘ (4 Monate) samt `anordnungsFristEnde`, Satz und Test. |
+| K3-2 | Fahrzeugart und bestätigendes Ministerium sind Eingaben. |
+| K4-1, K4-5 | Altersgrenzen-Seite ergänzt; die zwei Prüfsummen (`langsamFahrzeug`, `dreiradB`) ändern sich nur durch diese Ergänzungen. |
+| K4-2, K4-6, K4-7 | Fragen neu: Ja/Nein, ‚oder beginnt neu‘, Feuerwehrführerschein klarer. |
+| K4-3, K4-8 | Diagrammseite und Zeichnung: Überholverbot nur mit Verkehrszeichen, ‚Halt‘ samt Rotlicht und Polizei, Atemluft und Fahrtpausen. |
+| K4-4 | Fristenzeile ‚bis zur Nachschulung‘; die vier Monate gelten nicht für die bei einer Entziehung angeordnete Nachschulung. |
+| Befunde-Seite, erster Punkt | ‚nach rechtskräftiger Strafe‘ ergänzt; alle Punkte gekürzt, ohne Lean-Namen. |
+| Nicht geprüft: Tag der Erteilung | § 13 Abs 1: mit der bestandenen praktischen Fahrprüfung (mit Ausnahmen); in den Köpfen und in der Frage zur Perfektionsfahrt. |
+
+Geänderte Signaturen (nur Module dieses Pakets): `nachschulung` und `lageZu` (eine Eingabe mehr), `gutachtenNoetig` → `gutachtenNachAbs5`, `gegenausnahmen` (Tag, `Option`), `mitFeuerwehrfuehrerschein`, `feuerwehrAnhaenger`, `mitFuenfeinhalbTonnen`, `anhaengerBisFuenfeinhalb`, `giltAlsOesterreichisch` (Tag, `Wertung`), `sicherheitsdienst`, `auslandsberechtigung`, `mindestalterEwr` → `alterEwr`, `Fall.arbeitsgeraet`, `vorbesitz` → `vorbesitzNachAbs1a`, `mitAndererKlasse`, `zweige`, `zaehlt`, `eignungBis`, `nachholenNachWiedererteilung`.
+
+Offen: Probezeit-Verlängerung durch die Nachschulung nach § 24 Abs 3 Z 1; Nachschulung nach bezahltem Organmandat außerhalb des Handys; § 4a Abs 2 bei späterem Ersterwerb; Fassungsstände zwischen den gelesenen sind nicht einzeln geprüft; `darfPerfektionsfahrten`, `behoerdeAnrufbar`, `darfSicherheitstraining`, `absehenMoeglich` und die reinen Datumsrechnungen (`fenster`, `lage`, `stichtag`, `nachfristEnde`) haben keinen Stichtag.
+
+Mutation (`tools/mutiere.py`, `-j 1`, nur die neuen und geänderten Definitionen):
+
+| Modul | Mutanten | gültig | getötet | überlebt |
+|---|---|---|---|---|
+| `Stichtag` | 2 | 2 | 2 | 0 |
+| `Geltung1` | 120 | 114 | 108 | 6 |
+| `Anhaenger2` | 7 | 6 | 6 | 0 |
+| `Mehrphasen4a` | 84 | 70 | 66 | 4 |
+| `Probezeit4` | 34 | 32 | 32 | 0 |
+| `DiagrammProbezeit` | 8 | 5 | 5 | 0 |
+
+Von den zehn Überlebenden waren acht vertauschte Stichtage ohne Beispiel am ersten Geltungstag; diese Beispiele sind ergänzt, der Nachlauf tötet sie. Zwei sind gleichwertig: in `alterEwr` die Angabe L17 (wirkt nur bei Klasse B, die vorher abgefangen ist) und in `zaehlt` der Zweig ‚frühere Stufe nicht gefunden‘ (unerreichbar, weil die Reihenfolgeprüfung vorher alle Stufen verlangt). Ohne gültigen Mutanten: `vorbesitzNachAbs1a`, `Blatt.folge`.

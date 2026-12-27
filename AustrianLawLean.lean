@@ -2562,6 +2562,7 @@ import AustrianLawLean.FSG.Mindestalter
 import AustrianLawLean.FSG.Probezeit4
 import AustrianLawLean.FSG.Pruefung
 import AustrianLawLean.FSG.PruefungAllaussagen
+import AustrianLawLean.FSG.Stichtag
 import AustrianLawLean.FSG.Vormerksystem
 import AustrianLawLean.FSG.VormerksystemAllaussagen
 import AustrianLawLean.FSGGV.Eignung

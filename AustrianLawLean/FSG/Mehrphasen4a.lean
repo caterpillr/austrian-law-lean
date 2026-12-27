@@ -1,4 +1,5 @@
 import AustrianLawLean.FSG.Probezeit4
+import AustrianLawLean.FSG.Stichtag
 
 /-!
 # Zweite Ausbildungsphase (§§ 4a bis 4c FSG): Wer muss, was bis wann, was bei Versäumnis
@@ -6,8 +7,16 @@ import AustrianLawLean.FSG.Probezeit4
 Nach dem ersten Führerschein der Klassen B, A1, A2 oder A folgen Perfektionsfahrten, Fahrsicherheitstraining und Gespräch. Wer sie versäumt, verlängert die Probezeit und verliert am Ende die
 Lenkberechtigung. Alle Fristen laufen ab der Erteilung.
 
-Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0. § 4a FSG: `NOR40277422`, § 4b FSG: `NOR40277399`, § 4c FSG: `NOR40277400`, Gesetzesnummer `10012723`. Für laufende Fälle ohne eigene
-Übergangsregel. Ausnahme: § 41a Abs 8 (Vorstufe A oder A, erteilt vor dem 19. Jänner 2013): alte Regeln; das Modell prüft diese Fälle nicht.
+Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0. § 4a FSG: `NOR40277422`, § 4b FSG: `NOR40277399`, § 4c FSG: `NOR40277400`, Gesetzesnummer `10012723`.
+
+**Stichtage** (davor antwortet das Modell `offen`): § 4a Abs 1, 2, § 4b, § 4c Abs 2 und 3 für Erteilungen ab 19. Jänner 2013 (§ 43 Abs 19 FSG; Stand dieses Tages gelesen; für die Vorstufe A oder A, erteilt
+früher, gilt nach § 41a Abs 8 das alte Recht); § 4a Abs 3 ab 1. Juli 2017 (ältester gelesener Stand mit diesem Wortlaut); § 4a Abs 6 zehn Jahre ab 1. September 2026 (§ 43 Abs 36 FSG).
+
+Als Erteilung zählt nach § 13 Abs 1 FSG (`NOR40277339`) grundsätzlich der Tag der erfolgreich bestandenen praktischen Fahrprüfung („Mit der erfolgreichen Absolvierung der praktischen Fahrprüfung gilt die
+Lenkberechtigung … als erteilt“, mit den Ausnahmen des Abs 7 und anderen dort genannten), nicht der Tag, an dem der Führerschein im Briefkasten liegt.
+
+**Befund:** Wer zwischen Stichtag und Ende der viermonatigen Nachfrist nachholt, hat keine Folge; danach muss die Behörde die Stufen anordnen (`folgen_zeitleiste`). Eine Stufe außer der Reihe zählt nicht sicher
+(`reihenfolge_und_abstand`).
 
 § 4a Abs 1 FSG (Auszug): „Anlässlich des erstmaligen Erwerbs einer Lenkberechtigung der Klassen A1, A2 oder A sowie anlässlich des erstmaligen Erwerbs einer Lenkberechtigung der Klasse B haben deren
 Besitzer unbeschadet der Bestimmungen des § 4c Abs. 3 innerhalb des in § 4b Abs. 1 bis 3 vorgesehenen Zeitraumes eine zweite Ausbildungsphase zu durchlaufen. […]“
@@ -62,7 +71,7 @@ Abgefragt am 27. Dezember 2026: VwGH (Rechtssätze zur Norm FSG 1997 § 4a: 2 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4a bis 4c FSG (zweite Ausbildungsphase: Pflicht, Stufen, Zeitfenster, Folgen) | `fenster_klasse_b`, `zu_frueh_offen`, `abstand_perfektionsfahrten`, `befreiung_lesarten`, `folgen_zeitleiste`, `entzug_ueber_18_monate`
+-- Modultabelle: §§ 4a bis 4c FSG (zweite Ausbildungsphase: Pflicht, Stufen, Zeitfenster, Folgen) | `fenster_klasse_b`, `reihenfolge_und_abstand`, `zu_frueh_offen`, `abstand_perfektionsfahrten`, `befreiung_lesarten`, `folgen_zeitleiste`, `entzug_ueber_18_monate`
 
 set_option autoImplicit false
 
@@ -73,6 +82,18 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
 open AustrianLawLean.Grundlagen.MaterielleFrist (inFristVerschiebungOffen)
 open AustrianLawLean.FSG.Probezeit4 (Zeitraum nachAnordnung probezeit)
+open AustrianLawLean.FSG.Stichtag (seit)
+
+/-! ## Stichtage -/
+
+/-- § 43 Abs 19 FSG: §§ 4a bis 4c in der Fassung BGBl. I Nr. 61/2011 gelten seit diesem Tag; ihr Stand dieses Tages ist gelesen. -/
+def stand2013 : Datum := ⟨2013, 1, 19⟩
+
+/-- Ältester gelesener Stand mit dem heutigen § 4a Abs 3. -/
+def standAbs3 : Datum := ⟨2017, 7, 1⟩
+
+/-- § 43 Abs 36 FSG: § 4a Abs 6 in der Fassung BGBl. I Nr. 18/2026. -/
+def standEignung : Datum := ⟨2026, 9, 1⟩
 
 /-! ## Wer muss (§ 4a Abs 1 bis 3) -/
 
@@ -85,24 +106,28 @@ inductive Zweig where
   | motorrad
   deriving DecidableEq, Repr
 
-/-- § 4a Abs 1 und 2: Welche Verläufe sind zu durchlaufen? `erstmalsB` und `erstmalsMotorrad` meinen den erstmaligen Erwerb (die Motorradphase nur einmal, auch bei späterem A2 oder A); wer mit einer ausländischen
-    Lenkberechtigung nach Österreich zuzieht (auch wenn eine österreichische nach § 23 Abs 3 erteilt wird), ist ausgenommen.
+/-- § 4a Abs 1 und 2: Welche Verläufe sind zu durchlaufen, bei Erteilung am `erteilt`? `erstmalsB` und `erstmalsMotorrad` meinen den erstmaligen Erwerb durch Ausbildung in Österreich (die Motorradphase nur einmal,
+    auch bei späterem A2 oder A); eine nur nach § 23 Abs 3 umgeschriebene Berechtigung zählt nicht dazu. Wer mit einer ausländischen Lenkberechtigung nach Österreich zuzieht, ist ausgenommen (auch bei
+    Umschreibung). Ob die Ausnahme auch für einen späteren erstmaligen Erwerb einer anderen Klasse in Österreich gilt, sagt Abs 2 nicht (`none`); ebenso bei Erteilungen vor dem 19. Jänner 2013.
     * @key 10012723/p4a/abs1/satz1
     * @key 10012723/p4a/abs1/satz2
     * @key 10012723/p4a/abs1/satz3
     * @key 10012723/p4a/abs2 -/
-def zweige (erstmalsB vorgezogeneB erstmalsMotorrad zuzugMitAuslandsberechtigung : Bool) : List Zweig :=
-  if zuzugMitAuslandsberechtigung then []
-  else (if erstmalsB then [if vorgezogeneB then .bVorgezogen else .b] else []) ++ (if erstmalsMotorrad then [.motorrad] else [])
+def zweige (erteilt : Datum) (erstmalsB vorgezogeneB erstmalsMotorrad zuzugMitAuslandsberechtigung : Bool) : Option (List Zweig) :=
+  if erteilt.lt stand2013 then none
+  else if zuzugMitAuslandsberechtigung then (if erstmalsB || erstmalsMotorrad then none else some [])
+  else some ((if erstmalsB then [if vorgezogeneB then .bVorgezogen else .b] else []) ++ (if erstmalsMotorrad then [.motorrad] else []))
 
-/-- § 4a Abs 1 und 2 als Fälle: nur B, gleichzeitig A und B (beides), ein zweiter Motorradschein (keine weitere Phase, weil `erstmalsMotorrad` dann `false` ist), Zuzug. -/
+/-- § 4a Abs 1 und 2 als Fälle: nur B, gleichzeitig A und B (beides), ein zweiter Motorradschein (keine weitere Phase, weil `erstmalsMotorrad` dann `false` ist), Zuzug ohne und mit späterem Ersterwerb. -/
 theorem wer_muss :
-    zweige true false false false = [.b] ∧ zweige true false true false = [.b, .motorrad] ∧ zweige false false false false = [] ∧
-    zweige true true false false = [.bVorgezogen] ∧ zweige true false true true = [] := by
+    let t : Datum := ⟨2027, 1, 15⟩
+    zweige t true false false false = some [.b] ∧ zweige t true false true false = some [.b, .motorrad] ∧ zweige t false false false false = some [] ∧
+    zweige t true true false false = some [.bVorgezogen] ∧ zweige t false false false true = some [] ∧ zweige t false false true true = none ∧
+    zweige t true false true true = none ∧ zweige ⟨2013, 1, 18⟩ true false false false = none ∧ zweige ⟨2013, 1, 19⟩ true false false false = some [.b] := by
   decide
 
 /-- § 4a Abs 3: Ist die Person befreit? `auslandswohnsitz`: Z 1; `auslandsschule`: Die Voraussetzungen der Z 2 (innerhalb eines Jahres, mindestens sechs Monate) liegen vor; `rueckkehr`: Tag der Wiederbegründung von Wohnsitz
-    oder Aufenthalt, falls es ihn gibt. Ob der Schlussteil auch für Z 1 gilt, ist nicht geklärt: Unterscheiden sich die beiden Lesarten, ist es `offen`.
+    oder Aufenthalt, falls es ihn gibt. Ob der Schlussteil auch für Z 1 gilt, ist nicht geklärt: Unterscheiden sich die beiden Lesarten, ist es `offen`. Bei Erteilung vor dem 1. Juli 2017 `offen`.
     * @key 10012723/p4a/abs3/satz1
     * @key 10012723/p4a/abs3/z1
     * @key 10012723/p4a/abs3/z2
@@ -113,13 +138,14 @@ def befreitAbs3 (auslandswohnsitz auslandsschule : Bool) (erteilt : Datum) (ruec
     | some r => (erteilt.plusMonate 12).lt r
   let nurZ2 := auslandswohnsitz || (auslandsschule && spaet)
   let beide := (auslandswohnsitz || auslandsschule) && spaet
-  if nurZ2 == beide then Wertung.ofBool beide else .offen
+  seit standAbs3 erteilt (if nurZ2 == beide then Wertung.ofBool beide else .offen)
 
 /-- Wegzug und Rückkehr nach mehr als zwölf Monaten: befreit; Rückkehr nach weniger: bei Z 1 `offen` (Lesartenfrage), bei Z 2 nicht befreit; ohne Wegzug und Schule nie; ohne Rückkehr befreit. -/
 theorem befreiung_lesarten :
     befreitAbs3 true false ⟨2026, 1, 10⟩ (some ⟨2027, 1, 11⟩) = .ja ∧ befreitAbs3 true false ⟨2026, 1, 10⟩ (some ⟨2027, 1, 10⟩) = .offen ∧
     befreitAbs3 false true ⟨2026, 1, 10⟩ (some ⟨2027, 1, 11⟩) = .ja ∧ befreitAbs3 false true ⟨2026, 1, 10⟩ (some ⟨2027, 1, 10⟩) = .nein ∧
-    befreitAbs3 false false ⟨2026, 1, 10⟩ (some ⟨2028, 1, 1⟩) = .nein ∧ befreitAbs3 true false ⟨2026, 1, 10⟩ none = .ja := by
+    befreitAbs3 false false ⟨2026, 1, 10⟩ (some ⟨2028, 1, 1⟩) = .nein ∧ befreitAbs3 true false ⟨2026, 1, 10⟩ none = .ja ∧
+    befreitAbs3 true false ⟨2017, 6, 30⟩ none = .offen ∧ befreitAbs3 true false ⟨2017, 7, 1⟩ none = .ja := by
   decide
 
 /-! ## Inhalte und Zeiträume (§ 4a Abs 4, § 4b Abs 1 bis 3) -/
@@ -222,25 +248,46 @@ theorem abstand_perfektionsfahrten :
     abstandEingehalten .bVorgezogen .letzteFahrt ⟨2027, 4, 1⟩ ⟨2027, 4, 1⟩ = true := by
   decide
 
-/-- Zählt die Stufe `s`, absolviert am `tag`, für § 4c (`vorher`: Tag der früheren Stufe, falls § 4b einen Abstand verlangt)? Vor dem Zeitraum oder ohne Abstand ist es nicht geklärt (`offen`); ein späterer Tag
-    zählt, weil nur § 4c Folgen an die 12 (14) Monate knüpft. Kennt der Zweig die Stufe nicht, `nein`. -/
-def zaehlt (z : Zweig) (s : Stufe) (erteilt tag : Datum) (vorher : Option Datum) : Wertung :=
-  match lage z s erteilt tag with
-  | none => .nein
-  | some .zuFrueh => .offen
-  | some _ =>
-    match mindestabstand z s with
-    | none => .ja
-    | some _ =>
-      match vorher with
-      | none => .offen
-      | some v => if abstandEingehalten z s v tag then .ja else .offen
+/-- Liegen alle Tage vor und sind sie nicht später als der nächste (der letzte nicht später als `tag`)? -/
+def inReihenfolge : List (Option Datum) → Datum → Bool
+  | [], _ => true
+  | none :: _, _ => false
+  | some d :: rest, tag => d.le (((rest.filterMap id).head?).getD tag) && inReihenfolge rest tag
 
-/-- Eine Stufe vor ihrem Zeitraum: nicht geklärt; im Zeitraum mit Abstand: zählt. -/
+/-- Zählt die Stufe `s`, absolviert am `tag`, für § 4c? `frueher`: die Tage der früher absolvierten Stufen (§ 4b: „in der genannten Reihenfolge“). Vor dem Zeitraum, ohne oder mit einer später liegenden
+    früheren Stufe oder ohne den Mindestabstand ist es nicht geklärt (`offen`), ebenso bei Erteilung vor dem 19. Jänner 2013; ein späterer Tag zählt, weil nur § 4c Folgen an die 12 (14) Monate knüpft.
+    Kennt der Zweig die Stufe nicht, `nein`. -/
+def zaehlt (z : Zweig) (s : Stufe) (erteilt tag : Datum) (frueher : List (Stufe × Datum)) : Wertung :=
+  seit stand2013 erteilt (match lage z s erteilt tag with
+    | none => .nein
+    | some .zuFrueh => .offen
+    | some _ =>
+      if !inReihenfolge ((((stufen z).map Prod.fst).takeWhile (· != s)).map (fun e => frueher.lookup e)) tag then .offen
+      else match mindestabstand z s with
+        | none => .ja
+        | some (e, _) =>
+          match frueher.lookup e with
+          | none => .offen
+          | some v => if abstandEingehalten z s v tag then .ja else .offen)
+
+/-- Eine Stufe vor ihrem Zeitraum: nicht geklärt; im Zeitraum in der Reihenfolge und mit Abstand: zählt. -/
 theorem zu_frueh_offen :
-    zaehlt .b .ersteFahrt ⟨2027, 1, 10⟩ ⟨2027, 2, 1⟩ none = .offen ∧ zaehlt .b .ersteFahrt ⟨2027, 1, 10⟩ ⟨2027, 4, 1⟩ none = .ja ∧
-    zaehlt .b .letzteFahrt ⟨2027, 1, 10⟩ ⟨2027, 9, 1⟩ (some ⟨2027, 4, 1⟩) = .ja ∧ zaehlt .b .letzteFahrt ⟨2027, 1, 10⟩ ⟨2027, 9, 1⟩ (some ⟨2027, 7, 1⟩) = .offen ∧
-    zaehlt .b .letzteFahrt ⟨2027, 1, 10⟩ ⟨2027, 9, 1⟩ none = .offen := by
+    zaehlt .b .ersteFahrt ⟨2027, 1, 10⟩ ⟨2027, 2, 1⟩ [] = .offen ∧ zaehlt .b .ersteFahrt ⟨2027, 1, 10⟩ ⟨2027, 4, 1⟩ [] = .ja ∧
+    zaehlt .b .ersteFahrt ⟨2013, 1, 18⟩ ⟨2013, 4, 1⟩ [] = .offen ∧ zaehlt .b .ersteFahrt ⟨2013, 1, 19⟩ ⟨2013, 4, 1⟩ [] = .ja := by
+  decide
+
+/-- § 4b: Das Training braucht die erste Fahrt davor, die letzte Fahrt beides in der Reihenfolge und mit drei Monaten Abstand zur ersten; bei der vorgezogenen B muss das Training vor der letzten Fahrt liegen.
+    Fehlt eine Stufe oder liegt sie später, `offen`. -/
+theorem reihenfolge_und_abstand :
+    let e : Datum := ⟨2027, 1, 10⟩
+    zaehlt .b .training e ⟨2027, 5, 1⟩ [] = .offen ∧ zaehlt .b .training e ⟨2027, 5, 1⟩ [(.ersteFahrt, ⟨2027, 6, 1⟩)] = .offen ∧
+    zaehlt .b .training e ⟨2027, 5, 1⟩ [(.ersteFahrt, ⟨2027, 4, 1⟩)] = .ja ∧
+    zaehlt .b .letzteFahrt e ⟨2027, 9, 1⟩ [(.ersteFahrt, ⟨2027, 4, 1⟩)] = .offen ∧
+    zaehlt .b .letzteFahrt e ⟨2027, 9, 1⟩ [(.ersteFahrt, ⟨2027, 4, 1⟩), (.training, ⟨2027, 5, 1⟩)] = .ja ∧
+    zaehlt .b .letzteFahrt e ⟨2027, 9, 1⟩ [(.ersteFahrt, ⟨2027, 5, 1⟩), (.training, ⟨2027, 4, 1⟩)] = .offen ∧
+    zaehlt .b .letzteFahrt e ⟨2027, 9, 1⟩ [(.ersteFahrt, ⟨2027, 7, 1⟩), (.training, ⟨2027, 8, 1⟩)] = .offen ∧
+    zaehlt .bVorgezogen .letzteFahrt e ⟨2027, 9, 1⟩ [] = .offen ∧ zaehlt .bVorgezogen .letzteFahrt e ⟨2027, 9, 1⟩ [(.training, ⟨2027, 5, 1⟩)] = .ja ∧
+    zaehlt .motorrad .letzteFahrt e ⟨2027, 9, 1⟩ [(.training, ⟨2027, 5, 1⟩)] = .ja := by
   decide
 
 /-! ## Folgen (§ 4c Abs 2 und 3) -/
@@ -266,11 +313,12 @@ inductive Stand where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 4c Abs 2: Stand am `heute`; `vollstaendig` ist der Tag, an dem die letzte Stufe absolviert wurde. Ein Wochenende am Ende der Zeiträume führt zu `offen`.
+/-- § 4c Abs 2: Stand am `heute`; `vollstaendig` ist der Tag, an dem die letzte Stufe absolviert wurde. Ein Wochenende am Ende der Zeiträume führt zu `offen`, ebenso eine Erteilung vor dem 19. Jänner 2013.
     * @key 10012723/p4c/abs2/satz3 -/
 def stand (k : Fristkalender) (z : Zweig) (erteilt : Datum) (vollstaendig : Option Datum) (heute : Datum) : Stand :=
   let ende := nachfristEnde z erteilt
-  match vollstaendig with
+  if erteilt.lt stand2013 then .offen
+  else match vollstaendig with
   | some d =>
     match inFristVerschiebungOffen k ende d with
     | .ja => .erledigt
@@ -287,7 +335,8 @@ theorem folgen_zeitleiste :
     stichtag .b ⟨2027, 1, 15⟩ = ⟨2028, 1, 15⟩ ∧ nachfristEnde .b ⟨2027, 1, 15⟩ = ⟨2028, 5, 15⟩ ∧ stichtag .motorrad ⟨2027, 1, 15⟩ = ⟨2028, 3, 15⟩ ∧
     stand argKalender .b ⟨2027, 1, 15⟩ none ⟨2028, 1, 15⟩ = .laeuft ∧ stand argKalender .b ⟨2027, 1, 15⟩ none ⟨2028, 1, 16⟩ = .nachfrist ∧
     stand argKalender .b ⟨2027, 1, 15⟩ none ⟨2028, 5, 15⟩ = .nachfrist ∧ stand argKalender .b ⟨2027, 1, 15⟩ none ⟨2028, 5, 16⟩ = .anordnung ∧
-    stand argKalender .b ⟨2027, 1, 15⟩ (some ⟨2028, 4, 1⟩) ⟨2028, 7, 1⟩ = .erledigt ∧ stand argKalender .b ⟨2027, 1, 15⟩ (some ⟨2028, 7, 1⟩) ⟨2028, 7, 2⟩ = .offen := by
+    stand argKalender .b ⟨2027, 1, 15⟩ (some ⟨2028, 4, 1⟩) ⟨2028, 7, 1⟩ = .erledigt ∧ stand argKalender .b ⟨2027, 1, 15⟩ (some ⟨2028, 7, 1⟩) ⟨2028, 7, 2⟩ = .offen ∧
+    stand argKalender .b ⟨2013, 1, 18⟩ none ⟨2014, 1, 1⟩ = .offen ∧ stand argKalender .b ⟨2013, 1, 19⟩ none ⟨2014, 1, 1⟩ = .laeuft := by
   decide
 
 /-- § 4c Abs 2 Satz 4: Mit der Anordnung verlängert sich die Probezeit sinngemäß nach § 4 Abs 3 (`Probezeit4.nachAnordnung`).
@@ -296,13 +345,17 @@ theorem anordnung_verlaengert_probezeit :
     nachAnordnung (probezeit ⟨2027, 1, 15⟩) ⟨2028, 6, 1⟩ = ⟨⟨2027, 1, 15⟩, ⟨2031, 1, 15⟩⟩ := by
   decide
 
-/-- § 4c Abs 2 Satz 5: Ist der Anordnung nicht innerhalb weiterer vier Monate nachgekommen, ist nach § 24 Abs 3 achter Satz vorzugehen. `ja`: Die Voraussetzung dafür ist eingetreten.
+/-- Das Ende der vier Monate nach der Anordnung (§ 4c Abs 2 Satz 5). -/
+def anordnungsFristEnde (anordnung : Datum) : Datum := anordnung.plusMonate 4
+
+/-- § 4c Abs 2 Satz 5: Ist der Anordnung nicht innerhalb weiterer vier Monate nachgekommen, ist nach § 24 Abs 3 achter Satz vorzugehen. `ja`: Die Voraussetzung dafür ist eingetreten. Bei Anordnung vor
+    dem 19. Jänner 2013 `offen`.
     * @key 10012723/p4c/abs2/satz5 -/
 def entziehungFaellig (k : Fristkalender) (anordnung : Datum) (absolviert : Option Datum) (heute : Datum) : Wertung :=
-  match inFristVerschiebungOffen k (anordnung.plusMonate 4) (absolviert.getD heute) with
-  | .ja => .nein
-  | .offen => .offen
-  | .nein => .ja
+  seit stand2013 anordnung (match inFristVerschiebungOffen k (anordnungsFristEnde anordnung) (absolviert.getD heute) with
+    | .ja => .nein
+    | .offen => .offen
+    | .nein => .ja)
 
 /-- § 4c Abs 2 Satz 6: Die Behörde kann auf Antrag für eine angemessene Zeit von der Entziehung absehen, wenn besonders berücksichtigungswürdige Gründe nachgewiesen sind. Ermessen: `offen`, ohne Antrag oder
     Gründe `nein`.
@@ -315,16 +368,21 @@ def absehenMoeglich (antrag gruendeNachgewiesen : Bool) : Wertung :=
 theorem entziehung_nach_anordnung :
     entziehungFaellig argKalender ⟨2028, 6, 1⟩ none ⟨2028, 9, 30⟩ = .nein ∧ entziehungFaellig argKalender ⟨2028, 6, 1⟩ none ⟨2028, 10, 2⟩ = .offen ∧
     entziehungFaellig argKalender ⟨2028, 6, 1⟩ none ⟨2028, 11, 1⟩ = .ja ∧ entziehungFaellig argKalender ⟨2028, 6, 1⟩ (some ⟨2028, 8, 1⟩) ⟨2028, 11, 1⟩ = .nein ∧
+    entziehungFaellig argKalender ⟨2013, 1, 18⟩ none ⟨2014, 1, 1⟩ = .offen ∧ entziehungFaellig argKalender ⟨2013, 1, 19⟩ none ⟨2014, 1, 1⟩ = .ja ∧
     absehenMoeglich true true = .offen ∧ absehenMoeglich false true = .nein ∧ absehenMoeglich true false = .nein := by
   decide
 
-/-- § 4c Abs 3: Nach einer Entziehung von mehr als 18 Monaten ist die zweite Phase nach der Wiedererteilung zu durchlaufen, wenn sie nicht schon bei der Ersterteilung absolviert wurde.
+/-- § 4c Abs 3: Ist die zweite Phase nach der Wiedererteilung am `wiedererteilung` zu durchlaufen? `ja` nach einer Entziehung von mehr als 18 Monaten, wenn sie nicht bei der Ersterteilung absolviert wurde;
+    `nein`, wenn sie dort absolviert wurde; bei höchstens 18 Monaten begründet Abs 3 die Pflicht nicht und sagt dazu nichts (`offen`). Vor dem 19. Jänner 2013 `offen`.
     * @key 10012723/p4c/abs3 -/
-def nachholenNachWiedererteilung (entziehungMonate : Nat) (schonAbsolviert : Bool) : Bool := 18 < entziehungMonate && !schonAbsolviert
+def nachholenNachWiedererteilung (wiedererteilung : Datum) (entziehungMonate : Nat) (schonAbsolviert : Bool) : Wertung :=
+  seit stand2013 wiedererteilung (if schonAbsolviert then .nein else if 18 < entziehungMonate then .ja else .offen)
 
-/-- 18 Monate genügen nicht, 19 schon; wer schon absolviert hat, nie. -/
+/-- Bei 18 Monaten `offen`, bei 19 ja; wer schon absolviert hat, nein. -/
 theorem entzug_ueber_18_monate :
-    nachholenNachWiedererteilung 18 false = false ∧ nachholenNachWiedererteilung 19 false = true ∧ nachholenNachWiedererteilung 30 true = false := by
+    let t : Datum := ⟨2027, 1, 15⟩
+    nachholenNachWiedererteilung t 18 false = .offen ∧ nachholenNachWiedererteilung t 19 false = .ja ∧ nachholenNachWiedererteilung t 30 true = .nein ∧
+    nachholenNachWiedererteilung ⟨2013, 1, 18⟩ 30 false = .offen ∧ nachholenNachWiedererteilung ⟨2013, 1, 19⟩ 30 false = .ja := by
   decide
 
 /-! ## Durchführende Stellen (§ 4a Abs 5 und 6) -/
@@ -363,12 +421,13 @@ theorem durchfuehrende :
     darfSicherheitstraining (.verein false) true = false := by
   decide
 
-/-- § 4a Abs 6 Schlussteil Satz 3 und 5: Die Eignung wird für zehn Jahre festgestellt; danach entscheidet die Kommission neu.
+/-- § 4a Abs 6 Schlussteil Satz 3 und 5: Die Eignung wird für zehn Jahre festgestellt; danach entscheidet die Kommission neu. `none` für Feststellungen vor dem 1. September 2026 (die Zehnjahresfrist gab es im
+    gelesenen früheren Stand nicht).
     * @key 10012723/p4a/abs6/s1/satz3
     * @key 10012723/p4a/abs6/s1/satz5 -/
-def eignungBis (festgestellt : Datum) : Datum := festgestellt.plusJahre 10
+def eignungBis (festgestellt : Datum) : Option Datum := if festgestellt.lt standEignung then none else some (festgestellt.plusJahre 10)
 
-theorem eignung_zehn_jahre : eignungBis ⟨2027, 2, 1⟩ = ⟨2037, 2, 1⟩ := by decide
+theorem eignung_zehn_jahre : eignungBis ⟨2027, 2, 1⟩ = some ⟨2037, 2, 1⟩ ∧ eignungBis ⟨2026, 8, 31⟩ = none ∧ eignungBis ⟨2026, 9, 1⟩ = some ⟨2036, 9, 1⟩ := by decide
 
 /-- § 4a Abs 6 Schlussteil Satz 7: Entscheidet die Kommission nicht innerhalb von sechs Monaten nach dem Ansuchen (oder verneint sie die Voraussetzungen), kann der Betreffende eine Entscheidung der Behörde
     verlangen. `verneint`: Die Kommission hat die Voraussetzungen verneint.
@@ -398,7 +457,7 @@ theorem stufen_im_ganzen :
 
 /-- Ränder: eine Stufe, die der Zweig nicht kennt, zählt nicht; wer keine Fahrschule und kein Verein ist, darf nichts davon; nach einer Entscheidung der Kommission ohne Verneinung gibt es keine Anrufung. -/
 theorem raender_stufen_und_stellen :
-    zaehlt .bVorgezogen .ersteFahrt ⟨2027, 1, 10⟩ ⟨2027, 4, 1⟩ none = .nein ∧
+    zaehlt .bVorgezogen .ersteFahrt ⟨2027, 1, 10⟩ ⟨2027, 4, 1⟩ [] = .nein ∧
     darfPerfektionsfahrten .sonstige true = false ∧ darfSicherheitstraining .sonstige true = false ∧
     behoerdeAnrufbar argKalender false ⟨2027, 1, 11⟩ ⟨2027, 9, 1⟩ true = .nein := by
   decide
