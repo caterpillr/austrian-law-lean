@@ -575,4 +575,19 @@ example :
     erklaerungRechtzeitig argKalender ⟨2025, 1, 31⟩ (some ⟨2025, 3, 3⟩) (some ⟨2026, 3, 2⟩) ⟨2026, 9, 3⟩ = .nein := by
   decide +kernel
 
+/-- Die Todesfall-Regeln gelten ab 1. Jänner 2010, nicht erst ab dem Stichtag von 2019. -/
+example :
+    anteilCent ⟨2010, 1, 1⟩ 100 3 = some 33 ∧ nachTod ⟨2010, 1, 1⟩ false = .verlassenschaft ∧
+    anspruchRechtzeitig argKalender ⟨2015, 3, 16⟩ ⟨2015, 4, 1⟩ true = .ja ∧
+    todAuszahlungBis argKalender [] ⟨2015, 3, 16⟩ ≠ none := by
+  decide +kernel
+
+/-- Verfahren: Erklärung am Tag der Rechtskraft; und eine Verfahrenseinleitung, deren Rechtzeitigkeit
+    offen ist (Fristende am Karfreitag, 3. April 2026). -/
+example :
+    erklaerungRechtzeitig argKalender ⟨2025, 1, 31⟩ (some ⟨2025, 3, 3⟩) (some ⟨2026, 3, 2⟩) ⟨2026, 3, 2⟩ = .ja ∧
+    erklaerungRechtzeitig argKalender ⟨2025, 10, 3⟩ (some ⟨2026, 4, 7⟩) none ⟨2025, 11, 3⟩ = .ja ∧
+    erklaerungRechtzeitig argKalender ⟨2025, 10, 3⟩ (some ⟨2026, 4, 7⟩) none ⟨2026, 5, 4⟩ = .offen := by
+  decide +kernel
+
 end AustrianLawLean.BMSVG.AuszahlungFaellig15

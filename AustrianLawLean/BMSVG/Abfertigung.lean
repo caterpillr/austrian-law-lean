@@ -362,4 +362,11 @@ theorem beitrag_monoton (m : Nat) (l w : Bool) (a b : Nat) (h : a ≤ b) :
   · exact Nat.div_le_div_right (Nat.mul_le_mul_right 153 h)
   · exact Nat.le_refl 0
 
+/-- Die vier Verfügungen des § 17 Abs 1 in voller Liste. -/
+example :
+    moeglicheVerfuegungen { beendigung := .kuendigungDurchArbeitgeber, beitragsmonate := 36,
+                            pensionsfall := .keiner }
+      = [.auszahlung, .weiterveranlagung, .uebertragung, .ueberweisungAnVersicherungOderPensionskasse] := by
+  decide
+
 end AustrianLawLean.BMSVG.Abfertigung

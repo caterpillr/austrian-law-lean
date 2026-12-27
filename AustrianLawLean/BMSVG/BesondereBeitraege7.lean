@@ -438,4 +438,14 @@ example :
     zahlungsweiseAenderbarZum ⟨2026, 12, 30⟩ = .nein := by
   decide
 
+/-- Versicherungsfall zwischen 1. September 2022 und 3. Juli 2024 ohne bewilligten Antrag: offen;
+    und die Division beim Wochengeld schneidet ab. -/
+example :
+    sonderzahlungenInBasis ⟨2023, 1, 1⟩ false false false = .offen ∧
+    sonderzahlungenInBasis ⟨2023, 1, 1⟩ true false false = .ja ∧
+    wochengeldBasis ⟨2023, 1, 1⟩ false 900000 150000 true = none ∧
+    wochengeldBasis ⟨2023, 1, 1⟩ true 900000 150000 true = some 350000 ∧
+    wochengeldBasis ⟨2026, 1, 1⟩ false 900002 0 false = some 300000 := by
+  decide
+
 end AustrianLawLean.BMSVG.BesondereBeitraege7

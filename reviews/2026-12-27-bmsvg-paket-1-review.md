@@ -142,3 +142,33 @@ Vorschlag: ‚Elternkarenz‘ in Frage und Antwort, dazu ein Satz zur Pflegekare
 * Die 26 VwGH-Treffer zu `BMSVG`; Entscheidungstexte.
 * Die alten KBGG-Tagesbeträge 14,53 und 26,60 Euro.
 * Materialien.
+
+## Erledigung
+
+Alle 24 Befunde wurden am Normtext geprüft, alle trugen. Die Befunde oben bleiben unverändert stehen.
+
+* **K1-1:** Behoben. `Lage.pensionsfall` ohne Voreinstellung; nach der Pension nur Auszahlung oder Überweisung. Zeile in `CORRECTIONS.md`.
+* **K1-2:** Behoben. Der Baum fragt zuerst nach dem Job nach der Pension und hat dafür ein eigenes Blatt.
+* **K1-3:** Behoben in Baum, Diagrammseite, Fristen-Seite und Frage: Bei Pension zahlt die Kasse selbst aus.
+* **K1-4:** Behoben. Beim Wiedereintritt gilt die Beitragspflicht ab dem ersten Tag. Zeile in `CORRECTIONS.md`.
+* **K1-5:** Behoben. Änderungen vor der Beendigung und am Tag selbst zählen nicht (Tag selbst: Lesart).
+* **K1-6:** Behoben. Eine Erklärung nach Fristablauf und vor Rechtskraft ist `offen`.
+* **K1-7:** Behoben. Die Frage nennt die Elternkarenz, die Antwort auch die Pflegekarenz.
+* **K2-1:** Behoben. Außerhalb des Bundes `offen`, Spannung im Modulkopf.
+* **K2-2:** Behoben. `spaetBerechtigt` verlangt die Anspruchsberechtigung als Eingabe.
+* **K2-3:** Behoben. Vor den Stichtagen `offen` bzw. `none` (neuer Baustein `Grundlagen.Fassungsstichtag`); beim Sonderwochengeld auch die Antragsbedingung.
+* **K2-4:** Behoben in der Fristen-Seite und im Doc-Text.
+* **K2-5:** Behoben. `geltung` nimmt die Vertragsart; `anwendbar` liest die Ausschlüsse für freie Dienstverhältnisse.
+* **K2-6:** Behoben. Die Auszahlung rechnet vom verschobenen Fristende.
+* **K3-1:** Behoben. Konstanten ohne Rechnung sind entfernt oder durch Prüfungen ersetzt; Anteil je Berechtigten, Ermittlungsstichtag und Zählbeginn werden gerechnet; § 14 Abs 3 und § 18 Abs 2 sind als nicht modelliert gekennzeichnet.
+* **K3-2:** Behoben. Die zwei Fälle des § 14 Abs 4a Satz 2 sind getrennt.
+* **K3-3:** Behoben. Die Lesart zum Kassenwechsel steht im Doc-Text mit dem Unterschied der Gegenlesart; die 14 Tage rechnen als Frist mit Verschiebung; die fehlenden Tests sind ergänzt. Die Lesart wurde beibehalten, nicht auf `offen` gestellt.
+* **K3-4:** Behoben. Abs 3 und 4 haben eigene Gründe („im Paket noch nicht gerechnet“).
+* **K4-1 bis K4-5, K4-7:** Texte geändert.
+* **K4-6:** Behoben. Beide Mindestbeträge werden aufgerundet.
+
+Zum Wortvergleich oben: Die Funktionen haben teils neue Signaturen; `fristNachBeschluss` heißt jetzt `vertragNachBeschlussRechtzeitig`.
+
+**Mutation** (`-j 1`, geänderte Funktionen): Erster Lauf 301 Mutanten, 276 gültig, 252 getötet, 24 überlebt. Danach Beispiele ergänzt und die betroffenen Funktionen erneut mutiert: 21 der 24 sind getötet. Die drei übrigen sind gleichwertig: vertauschte Faktoren in `freistellungBeitragCent`, der Austausch zweier gleicher Funktionen (`beitragAusTagsatzCent`, `kbgBeitragCent`) und der Aufrundungsbetrag 9998 statt 9999 in `eigenmittelMindestCent` (der Rest ist immer ein Vielfaches von 25).
+
+**Offen:** ob § 6 Abs 3 Satz 2 außerhalb des Bundes gilt; die Fassungen vor den Stichtagen sind nicht gelesen; § 14 Abs 3 und § 22a Abs 3 und 4 sind nicht gerechnet.

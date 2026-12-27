@@ -10,7 +10,7 @@ Stichtag und die Frage, welcher Tag zählt (Geburt, Todestag, Beitragszeitraum),
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Hilfsbaustein (Fassungsstichtage) | `vor_fassung_offen`
+-- Modultabelle: Hilfsbaustein (Fassungsstichtage) | `abStichtag_davor_offen`
 
 set_option autoImplicit false
 
@@ -26,7 +26,7 @@ def seit (stichtag tag : Datum) (w : Wertung) : Wertung := if tag.lt stichtag th
 def abStichtag {α : Type} (stichtag tag : Datum) (a : α) : Option α := if tag.lt stichtag then none else some a
 
 /-- Vor dem Stichtag ist jede Antwort offen, ab ihm die der Regel. -/
-theorem vor_fassung_offen :
+theorem abStichtag_davor_offen :
     seit ⟨2019, 1, 1⟩ ⟨2018, 12, 31⟩ .ja = .offen ∧ seit ⟨2019, 1, 1⟩ ⟨2019, 1, 1⟩ .nein = .nein ∧
     abStichtag ⟨2019, 1, 1⟩ ⟨2018, 12, 31⟩ 5 = none ∧ abStichtag ⟨2019, 1, 1⟩ ⟨2019, 1, 1⟩ 5 = some 5 := by
   decide

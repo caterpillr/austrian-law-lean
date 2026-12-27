@@ -310,4 +310,15 @@ example :
     erwerbOderVerkaufErlaubt .geschaeftsleiterOderAufsichtsratKasse false = .offen := by
   decide
 
+/-- Die Aufrundung auch bei großen Summen; die Pflichtangaben in voller Liste. -/
+example :
+    eigenmittelMindestCent 4000000 = 10000 ∧
+    zinsgarantiePflichtangaben true true =
+      [.berechnungsbasis, .berechnungsmethode, .verbuchungszeitpunkt, .auszahlungsvoraussetzungen,
+       .zinssatz, .hinweisNegativ, .einstellung, .beispielrechnung] ∧
+    fehlendeZinsangaben [] true false =
+      [.berechnungsbasis, .berechnungsmethode, .verbuchungszeitpunkt, .auszahlungsvoraussetzungen,
+       .zinssatz, .einstellung, .beispielrechnung] := by
+  decide
+
 end AustrianLawLean.BMSVG.Vorsorgekasse18
