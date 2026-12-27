@@ -586,7 +586,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
-        "AustrianLawLean/MSchG/DiagrammElternteilzeit.lean"
+        "AustrianLawLean/MSchG/DiagrammElternteilzeit.lean",
+        "AustrianLawLean/MSchG/OeffentlicherDienst23.lean"
       ]
     },
     {
@@ -605,6 +606,280 @@
         "NOR40022210",
         "NOR40215892",
         "NOR40255814"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40052570",
+      "hash": "sha256:10bcf7d7f202dfedb0dcb4141aec4255524bf68e6124cf27976c417f0904e63f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/Dienstwohnung16.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40192221",
+      "hash": "sha256:fdbf15b52335e8bdb4cad859629ed0c047b257d7759418c08f0fd4eb3764e366",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/Dienstwohnung16.lean",
+        "AustrianLawLean/MSchG/HaushaltHeimarbeit24.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40052572",
+      "hash": "sha256:3753473ae65fae30d74c4b101e762e57ad91f104692c2ce4d55cf0b11de5f48c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/OeffentlicherDienst18.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "18a",
+      "dokumentnummer": "NOR40052573",
+      "hash": "sha256:14bd11542f1238ca76b3ab5d51b0de283432fb6b6839c98ddb46cc89f535f220",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/OeffentlicherDienst18.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12117153",
+      "hash": "sha256:b06cd3b5b95beffd889c50f90f757ecf8e1f5beab7bee12a2db1c104d69e0cb6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/OeffentlicherDienst18.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40178143",
+      "hash": "sha256:082275343eacaacda7d20ce7c81d5f5242c89768dca456ed3e606775f498f7ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/OeffentlicherDienst18.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR12099232",
+      "hash": "sha256:7c364c4b52afe80edac56692b2915795bd62cbf9c44d4fc33e919fdf1bbeceac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/OeffentlicherDienst18.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR12099233",
+      "hash": "sha256:861ef138b6d5284bf260e0642653ee77ca55ef3d947d8496a03d88bf4ff9d65b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/OeffentlicherDienst18.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "22a",
+      "dokumentnummer": "NOR40146721",
+      "hash": "sha256:1c3b587ba9f945a7043ea3b667b8b35ac81249cdd7fffa1ccf28810d1b25f5b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/OeffentlicherDienst18.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40052575",
+      "hash": "sha256:a0ceb8af7f50b341c74405ebcb0aee06e96ae989bd7d71dabe401b27fa28952c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/HaushaltHeimarbeit24.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR12110941",
+      "hash": "sha256:4fa3b975f9d96d12186cca332c137f2fe1b0e66c3730ba5a156abb6d0a264389",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/HaushaltHeimarbeit24.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40052577",
+      "hash": "sha256:fa1a96d9af4dd5dec4aa30eaa7972514d1121da3d0e74a00b338e12135492330",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/HaushaltHeimarbeit24.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40149477",
+      "hash": "sha256:b1df159a23f6c320796d3a2d62c269ae3095348efadb145cf300dab02dcf6096",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/StrafenUebergang35.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40137999",
+      "hash": "sha256:a834bc56254960b146b841a115c8546116e4e34eadc805d4dccb23367f33b892",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/StrafenUebergang35.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40052581",
+      "hash": "sha256:e7ab5e43c9c656a1123c1aab581221c76aaaedb34bca27e5e7e9ca46c2320d9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/StrafenUebergang35.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR12099249",
+      "hash": "sha256:73e29dfafbb0c8866c7ac2b2a727eba3bb66c78e23272c52b869a5a760c16afc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/StrafenUebergang35.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "38a",
+      "dokumentnummer": "NOR12110946",
+      "hash": "sha256:42352a83f65b37f19db8bb116724ca631410b03ab0f29b1612c5bfd5cfec9fb7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/StrafenUebergang35.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "38b",
+      "dokumentnummer": "NOR12117716",
+      "hash": "sha256:7359fac6f03ef4b5ed671d5469808a3b8b361b1ad62b20b263885491de169142",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/StrafenUebergang35.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "38c",
+      "dokumentnummer": "NOR12110948",
+      "hash": "sha256:883a02fedc508b61a40475b119dac27fbd4a66725bb1db236badafa2646be268",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/StrafenUebergang35.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "38d",
+      "dokumentnummer": "NOR40022222",
+      "hash": "sha256:ce6e96c5a1ad360732cdadb98e775c892b4341b20d4493572acdb1e81fd63edb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/StrafenUebergang35.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40235155",
+      "hash": "sha256:181dce6bd511788d93e9883a1eaa290bc4a3ecd02870149f960ae5a956b82e5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/MSchG/StrafenUebergang35.lean"
       ]
     }
   ]

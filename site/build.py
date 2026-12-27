@@ -286,12 +286,14 @@ DIAGRAMM_SEITEN = [
     ("site/sonntagsarbeit-diagramm.md", "diagramme/sonntagsarbeit.html"),
     ("site/ueberstunden-diagramm.md", "diagramme/ueberstunden.html"),
     ("site/amsteuer-diagramm.md", "diagramme/amsteuer.html"),
+    ("site/probefuehrerschein-diagramm.md", "diagramme/probefuehrerschein.html"),
     ("site/dienstplan-diagramm.md", "diagramme/dienstplan.html"),
     ("site/krank-im-urlaub-diagramm.md", "diagramme/krank-im-urlaub.html"),
     ("site/fingerabdruecke-diagramm.md", "diagramme/fingerabdruecke.html"),
     ("site/polizei-beschwerde-diagramm.md", "diagramme/polizei-beschwerde.html"),
     ("site/polizei-schuss-diagramm.md", "diagramme/polizei-schuss.html"),
     ("site/waffe-diagramm.md", "diagramme/waffe.html"),
+    ("site/familienbeihilfe-diagramm.md", "diagramme/familienbeihilfe.html"),
 ]
 # Unterseiten unter „Verwandte Projekte“ (je Projekt oder Gruppe eine Seite): (Quelle, Ausgabe). Navigation „Verwandte Projekte“.
 VERWANDTE_SEITEN = [
@@ -1853,9 +1855,11 @@ FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "SchwangerArbeiten": 2,  # AustrianLawLean/Fragen/SchwangerArbeiten.lean (MSchG §§ 4 bis 14)
     "KarenzUndElternteilzeit": 2,  # AustrianLawLean/Fragen/KarenzUndElternteilzeit.lean (MSchG §§ 15c bis 15r)
+    "MutterschutzOeffentlicherDienst": 2,  # AustrianLawLean/Fragen/MutterschutzOeffentlicherDienst.lean (MSchG §§ 16 bis 37)
     "ArbeitszeitImAlltag": 2,  # AustrianLawLean/Fragen/ArbeitszeitImAlltag.lean (§§ 1 bis 12d AZG)
     "AmSteuerArbeiten": 2,  # AustrianLawLean/Fragen/AmSteuerArbeiten.lean (§§ 13 bis 17c AZG)
     "TeilzeitUndDienstplan": 2,  # AustrianLawLean/Fragen/TeilzeitUndDienstplan.lean (§§ 19b bis 19g AZG)
+    "RufbereitschaftUndStundenaufzeichnung": 2,  # AustrianLawLean/Fragen/RufbereitschaftUndStundenaufzeichnung.lean (§§ 20a, 20b, 26, 28 AZG)
     "UrlaubImAlltag": 2,  # AustrianLawLean/Fragen/UrlaubImAlltag.lean (UrlG, EFZG)
     "AngestellteProvisionUndZeugnis": 2,  # AustrianLawLean/Fragen/AngestellteProvisionUndZeugnis.lean (AngG)
     "WasserrechtsverfahrenUndEntschaedigung": 4,  # AustrianLawLean/Fragen/WasserrechtsverfahrenUndEntschaedigung.lean (§§ 102 bis 117 WRG)
@@ -1870,6 +1874,7 @@ FRAGEN_GRUPPE = {
     "SteuerbescheidUndBuecher": 5,  # AustrianLawLean/Fragen/SteuerbescheidUndBuecher.lean (wie Abgabenverfahren)
     "BPraesStimmabgabe": 7,
     "SchuelerbeihilfeEinkommen": 2,
+    "KKBBGFoerderung": 2,  # AustrianLawLean/Fragen/KKBBGFoerderung.lean (Förderung, Tagesbetreuung in Kärnten)
     "Gerichte": 7,  # AustrianLawLean/Fragen/Gerichte.lean (Welches Gericht?)
     "Formvorschriften": 4,  # AustrianLawLean/Fragen/Formvorschriften.lean
     "AbfallGemeinden": 4,
@@ -1891,6 +1896,7 @@ FRAGEN_GRUPPE = {
     "Aufzugsbetrieb": 2,  # AustrianLawLean/Fragen/Aufzugsbetrieb.lean (Landesrecht: Betrieb von Aufzügen)
     "AufzuegeVerfahren": 2,  # AustrianLawLean/Fragen/AufzuegeVerfahren.lean (Landesrecht: Einbau und Umbau von Aufzügen)
     "FamilienbeihilfeAnspruch": 1,  # AustrianLawLean/Fragen/FamilienbeihilfeAnspruch.lean
+    "FamilienbeihilfeAntrag": 1,  # AustrianLawLean/Fragen/FamilienbeihilfeAntrag.lean
     "GewaesserUndWasserrecht": 4,  # AustrianLawLean/Fragen/GewaesserUndWasserrecht.lean
     "WasserPlanungUndHochwasserkarten": 4,  # AustrianLawLean/Fragen/WasserPlanungUndHochwasserkarten.lean
     "WasserschutzUndHochwasser": 4,  # AustrianLawLean/Fragen/WasserschutzUndHochwasser.lean
@@ -2035,8 +2041,8 @@ FRAGEN_GRUPPE = {
     "Verkehrszeichen": 6,  # AustrianLawLean/Fragen/Verkehrszeichen.lean
     "RadUndFuss": 6,  # AustrianLawLean/Fragen/RadUndFuss.lean
     "StrasseUndStrafe": 6,  # AustrianLawLean/Fragen/StrasseUndStrafe.lean
-    "Unfall": 6, "Fahrregeln": 6, "Parken": 6, "HaltenParkenAllgemein": 6, "Lenkberechtigung": 6, "Vormerkungen": 6, "FuehrerscheinKlassen": 6, "Fahrpruefung": 6, "Geschwindigkeit": 6, "Gleichheit": 7,
-    "Pflichten": 4, "FischereiLaender": 4, "FischereiVertiefung": 4, "FischereiReviere": 4, "Baumschutz": 3, "Wohnbaufoerderung": 3, "WohnbaufoerderungLaender": 3, "Grundverkehr4": 3, "GrundverkehrAuslaender": 3, "GrundverkehrVerfahren": 3, "Wetten": 6, "Bausparen": 4, "JagdLaender": 4, "Bestattung": 1, "BestattungLaender": 1, "BestattungRest": 1, "VerwaltungspraxisWohnung": 5, "VerwaltungspraxisWertpapiere": 5, "VerwaltungspraxisWegzug": 5,
+    "Unfall": 6, "Fahrregeln": 6, "Parken": 6, "HaltenParkenAllgemein": 6, "Lenkberechtigung": 6, "Vormerkungen": 6, "FuehrerscheinKlassen": 6, "ProbefuehrerscheinMehrphasen": 6, "Fahrpruefung": 6, "Geschwindigkeit": 6, "Gleichheit": 7,
+    "Pflichten": 4, "FischereiLaender": 4, "FischereiVertiefung": 4, "FischereiReviere": 4, "Baumschutz": 3, "Wohnbaufoerderung": 3, "WohnbaufoerderungLaender": 3, "Grundverkehr4": 3, "GrundverkehrAuslaender": 3, "GrundverkehrVerfahren": 3, "GrundverkehrAusbau": 3, "Wetten": 6, "Bausparen": 4, "JagdLaender": 4, "Bestattung": 1, "BestattungLaender": 1, "BestattungRest": 1, "VerwaltungspraxisWohnung": 5, "VerwaltungspraxisWertpapiere": 5, "VerwaltungspraxisWegzug": 5,
     "WettenBewilligung": 6,  # AustrianLawLean/Fragen/WettenBewilligung.lean
     "BestattungUebersicht": 1,  # AustrianLawLean/Fragen/BestattungUebersicht.lean
     "BestattungGrabStrafen": 1,  # AustrianLawLean/Fragen/BestattungGrabStrafen.lean

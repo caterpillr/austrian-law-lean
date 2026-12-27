@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20011842",
+  "indizes": [
+    "41/02 Staatsbürgerschaft, Pass- und Melderecht, Fremdenrecht, Asylrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "VertriebenenVO",
+      "gesetzesnummer": "20011842",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40250753",
+      "hash": "sha256:30443c927211edc9365aebc9d2ea5412a02cddb2a338aaa2a9db148ab420f615",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Staatsbuergerschaft.lean"
+      ]
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import AustrianLawLean.AlVG.Ruhen
 import AustrianLawLean.ASVG.Meldungen
 import AustrianLawLean.PStG.Anzeige
 import AustrianLawLean.PStG.Vornamen
+import AustrianLawLean.FLAG.ErhoehteBeihilfe
 import AustrianLawLean.FLAG.Familienbeihilfe
 import AustrianLawLean.FLAG.Rueckforderung
 import AustrianLawLean.KBGG.PauschalesKinderbetreuungsgeldKonto
@@ -140,6 +141,12 @@ theorem kind_meldezettel :
 
 /-- Familienbeihilfe: rückwirkend höchstens fünf Jahre, als 60 Monate (FLAG § 10 Abs 3). -/
 theorem kind_familienbeihilfe : FLAG.Familienbeihilfe.ersterBezugsmonat 100 0 = 100 - 60 := by decide
+
+/-- Zuschlag zur Familienbeihilfe bei erheblicher Behinderung: eigener Antrag, rückwirkend höchstens fünf Jahre (FLAG § 8 Abs 6, § 10 Abs 1 und 3). -/
+theorem kind_erhoehte_beihilfe :
+    FLAG.ErhoehteBeihilfe.zuschlag ⟨2027, 1, 11⟩ true false .ja 12 60 .nein (.bescheinigung .ja) = some .nein ∧
+    FLAG.ErhoehteBeihilfe.zuschlag ⟨2027, 1, 11⟩ true true .ja 12 60 .nein (.bescheinigung .ja) = some .ja ∧
+    FLAG.Familienbeihilfe.ersterBezugsmonat 100 0 = 100 - 60 := by decide
 
 /-- Kinderbetreuungsgeld: rückwirkend höchstens 182 Tage, frühestens ab Geburt oder Pflegeaufnahme (KBGG § 4 Abs 1, 2). -/
 theorem kind_kbg :

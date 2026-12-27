@@ -52,3 +52,7 @@ Zwei neue Seiten in der Gruppe „Andere Länder“: `kulturvertraege.html` („
 * Die Polizeiverträge mit Italien, Slowenien, Ungarn, der Slowakei sind für den Abschnitt über ausländische Polizei nicht
   gelesen; die Seite sagt, dass andere Verträge anderes vorsehen können.
 * Kein Vollbau, kein Gate, kein Webseitenbau, keine Linkprüfung, keine Sichtprüfung am Handy.
+
+## Gate
+
+Volles Gate am 27. Dezember 2026 auf `df1dce915`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).

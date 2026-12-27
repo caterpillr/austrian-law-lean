@@ -2,6 +2,248 @@
   "judikatur": [
     {
       "gesichtet": [
+        "JWR_1982140007_19821109X01@2026-12-27",
+        "JWR_1992140004_19950919X02@2026-12-27",
+        "JWR_1993150145_19960118X02@2026-12-27",
+        "JWR_1997140149_19980623X01@2026-12-27",
+        "JWR_1997140149_19980623X03@2026-12-27",
+        "JWR_1997140149_19980623X04@2026-12-27"
+      ],
+      "norm": "FamLAG 1967 §30a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Schulfahrtbeihilfe.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_1982140050_19820504X01@2026-12-27",
+        "JWR_1990140070_19910416X01@2026-12-27",
+        "JWR_1990140070_19910416X02@2026-12-27",
+        "JWR_1992140004_19950919X01@2026-12-27",
+        "JWR_1992140004_19950919X02@2026-12-27",
+        "JWR_2003150134_20060126X01@2026-12-27"
+      ],
+      "norm": "FamLAG 1967 §30b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Schulfahrtbeihilfe.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_1982140007_19821109X01@2026-12-27",
+        "JWR_1982140050_19820504X01@2026-12-27",
+        "JWR_1990140070_19910416X01@2026-12-27",
+        "JWR_1992140004_19950919X02@2026-12-27",
+        "JWR_1992140004_19950919X03@2026-12-27",
+        "JWR_1997140149_19980623X01@2026-12-27",
+        "JWR_1997140149_19980623X02@2026-12-27",
+        "JWR_2003150134_20060126X02@2026-12-27"
+      ],
+      "norm": "FamLAG 1967 §30c",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/SchulfahrtKosten.lean",
+        "AustrianLawLean/FLAG/Schulfahrtbeihilfe.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_1982140050_19820504X01@2026-12-27",
+        "JWR_1990140070_19910416X01@2026-12-27",
+        "JWR_1992140004_19950919X01@2026-12-27",
+        "JWR_1992140004_19950919X02@2026-12-27",
+        "JWR_2003150134_20060126X01@2026-12-27",
+        "JWR_2003150134_20060126X02@2026-12-27"
+      ],
+      "norm": "FamLAG 1967 §30f",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Schuelerfreifahrt.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_1982140050_19820504X01@2026-12-27",
+        "JWR_2003150134_20060126X01@2026-12-27"
+      ],
+      "norm": "FamLAG 1967 §30h",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Schuelerfreifahrt.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_1995140012_19950425X01@2026-12-27",
+        "JWR_2004150008_20060126X01@2026-12-27",
+        "JWR_2004150008_20060126X02@2026-12-27"
+      ],
+      "norm": "FamLAG 1967 §30j",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Lehrlingsfahrten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §30m",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Lehrlingsfahrten.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2004150008_20060126X02@2026-12-27"
+      ],
+      "norm": "FamLAG 1967 §30n",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Lehrlingsfahrten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §30o",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Lehrlingsfahrten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §30p",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Lehrlingsfahrten.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2016100016_20160809J06@2026-12-27"
+      ],
+      "norm": "FamLAG 1967 §31",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Schulbuecher.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §31a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Schulbuecher.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_1974000554_19750424X01@2026-12-27",
+        "JWR_1974000554_19750424X03@2026-12-27",
+        "JWR_2016100016_20160809J06@2026-12-27"
+      ],
+      "norm": "FamLAG 1967 §31c",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Schulbuecher.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2016100016_20160809J06@2026-12-27"
+      ],
+      "norm": "FamLAG 1967 §31d",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Schulbuecher.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §31e",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Schulbuecher.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §38a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §38b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §38j",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JFR_10038874_96G00328_01@2026-12-27"
+      ],
+      "norm": "FamilienlastenausgleichsG §30a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Schulfahrtbeihilfe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamilienlastenausgleichsG §30f",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Schuelerfreifahrt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamilienlastenausgleichsG §31",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Schulbuecher.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamilienlastenausgleichsG §38a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamilienlastenausgleichsG §38b",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamilienlastenausgleichsG §38j",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "gesichtet": [
         "LVWGR_ST_20190122_LVwG_30_6_1804_2018_01@2026-12-26",
         "LVWGR_NI_20240102_LVwG_S_1814_001_2023_01@2026-12-26",
         "LVWGR_WI_20200409_VGW_001_076_12247_2019_01@2026-12-26",
@@ -1929,22 +2171,6 @@
     },
     {
       "gesichtet": [],
-      "norm": "FamLAG 1967 §30b",
-      "gericht": "Vwgh",
-      "dateien": [
-        "AustrianLawLean/FLAG/Schulfahrtbeihilfe.lean"
-      ]
-    },
-    {
-      "gesichtet": [],
-      "norm": "FamLAG 1967 §30c",
-      "gericht": "Vwgh",
-      "dateien": [
-        "AustrianLawLean/FLAG/Schulfahrtbeihilfe.lean"
-      ]
-    },
-    {
-      "gesichtet": [],
       "norm": "SchBeihG 1983 §14",
       "gericht": "Vwgh",
       "dateien": [
@@ -2275,6 +2501,155 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/NOeSHAG/Leistungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JFR_20240304_23G00250_01@2026-12-27"
+      ],
+      "norm": "SchulunterrichtsG §71",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Widerspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JFR_09909382_08B00815_01@2026-12-27"
+      ],
+      "norm": "SchulunterrichtsG §3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Aufnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §4",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/AusserordentlicheAufnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §5",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Aufnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §6",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Aufnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §8",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Aufnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JFR_20220623_20A00084_01@2026-12-27",
+        "JFR_20220623_20A00085_01@2026-12-27"
+      ],
+      "norm": "SchulunterrichtsG §9",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Unterricht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §10",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Unterricht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §11",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Gegenstaende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §12",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Gegenstaende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §12a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Gegenstaende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §13",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Schulveranstaltungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §13a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Schulveranstaltungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §13b",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Schulveranstaltungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §14",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Unterricht.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JFR_20131122_13G00084_01@2026-12-27",
+        "JFR_20210617_20G00391_01@2026-12-27"
+      ],
+      "norm": "SchulunterrichtsG §16",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Unterricht.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JFR_10149072_85V00012_01@2026-12-27",
+        "JFR_20210608_21G00039_01@2026-12-27"
+      ],
+      "norm": "SchulunterrichtsG §17",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Unterricht.lean"
       ]
     }
   ]
