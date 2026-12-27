@@ -1,0 +1,258 @@
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
+
+/-!
+# Kärntner Fischereigesetz (K-FG): Besatz, Fangverbote, Überflutung, Revierbeitrag und Strafrahmen (§§ 21 bis 23, 35, 45, 52, 63)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Landesrecht Kärnten, K-FG (Gesetzesnummer 20000023), geltende Fassung am 27. Dezember 2026: § 21
+(`LKT40001748`), § 22 (`LKT40001749`), § 23 (`LKT40019759`, ab 1. Juli 2024), § 35 (`LKT40001762`), § 45
+(`LKT40001772`), § 52 (`LKT40009250`), § 63 (`LKT40016982`, ab 23. September 2022). Kärntner
+Reviermindestbeitragsverordnung 2026 (K-RMBV 2026, LGBl Nr 79/2025, Gesetzesnummer 20001008), § 1 (`LKT40020752`), in
+Kraft seit 1. Jänner 2026.
+
+Zitate (Wortlaut aus dem RIS-Text):
+* **§ 21 Abs 2 Satz 1:** „In Aufzuchtgewässern darf der Fischfang nicht ausgeübt werden.“
+* **§ 22 Abs 2:** „In die Flussstaue der Drau von der Mauthbrücke (Draukilometer 69,5) flussabwärts bis zur Staatsgrenze
+  sowie in künstlichen Speicherseen, die eine Fläche von 10 ha überschreiten, dürfen vom Fischereiaus­übungsberechtigten
+  mit Zustimmung des Fischereiberechtigten auch fangfähige Fische besetzt werden.“
+* **§ 22 Abs 3 letzter Satz:** „Der Fischbesatz nach lit. a darf nur für einen Zeitraum von höchstens fünf Jahren, der
+  Fischbesatz nach lit. b nur für einen Zeitraum von höchstens drei Jahren genehmigt werden.“
+* **§ 23 Abs 2 Satz 1 und 2:** „In einem Fischgewässer dürfen nur solche Arten von Wassertieren ausgesetzt werden, die
+  gemäß der Verordnung nach Abs. 1 als standortgerecht gelten und im jeweiligen Fischgewässer heimisch sind. Das Aussetzen
+  anderer Arten von Wassertieren bedarf der Bewilligung der Landesregierung.“
+* **§ 35 Abs 4 lit a bis c:** „a) Explosivstoffe, Betäubungsmittel und Gifte; b) Schußwaffen; c) Fischstecher, Harpunen
+  oder Schlingen;“ Abs 5 lit e und f: „e) Verwendung künstlicher Lichtquellen oder chemischer Leuchtstoffe zum Anlocken
+  von Wassertieren; f) Verwendung lebender Wirbeltiere als Köder.“
+* **§ 35 Abs 12:** „Die Bewilligungen sind auf höchstens drei Jahre zu befristen.“
+* **§ 45 Abs 2 Satz 1:** „… sofern der Fischereiausübungsberechtigte seine Berechtigung nach Abs 1 nicht ohne unnötigen
+  Aufschub, längstens innerhalb einer Woche, ausübt.“
+* **§ 52 Abs 4 Satz 2:** „Der Hundertsatz darf drei vH nicht übersteigen.“
+* **§ 52 Abs 5 Satz 2:** „Soweit die Höhe des Revierbeitrages den Betrag von Euro 15 unterschreitet, ist ein
+  Mindestbetrag von Euro 15 vorzuschreiben.“
+* **§ 52 Abs 7:** „Die Entrichtung des Revierbeitrages hat bis 30. April jeden Jahres, im Fall der Neufestsetzung des
+  Revierbeitrages binnen vier Wochen nach Rechtskraft der Festsetzung des Revierbeitrages zu erfolgen.“
+* **§ 63 Abs 3:** „a) in den Fällen des Abs. 1 mit Geldstrafe bis zu 4000 Euro, b) in den Fällen des Abs. 2 mit
+  Geldstrafe bis zu 2000 Euro“.
+* **K-RMBV 2026 § 1:** „Die Höhe des Mindestbeitrages für Fischereireviere beträgt jährlich € 22,--.“
+
+## Geltungsbeginn
+
+Funktionen mit Datum gelten einheitlich ab 1. Juli 2024 (`inkraft`, die jüngste der gelesenen Fassungen), der Mindestbeitrag
+ab 1. Jänner 2026. Davor `none`. Der Mindestbeitrag nach der
+Reviermindestbeitragsverordnung 2023 ist nicht gelesen.
+
+## Rechtsprechung
+
+RIS-Abfragen am 27. Dezember 2026 (nur Rechtssätze): Norm ‚K-FG‘ §§ 22 und 52 (VwGH) und Suchwort ‚Fischereigesetz
+Kärnten‘ (Justiz): kein Treffer.
+
+## Befunde
+
+* **Der Gesetzestext nennt 15 Euro, verlangt werden heute 22 (`mindestbeitrag_2026`):** Die Verordnung nach § 52 Abs 6 hat
+  den Mindestbeitrag neu festgesetzt.
+* **Genau 10 ha reichen nicht (`fangfaehigeFische_flaeche`):** Der Speichersee muss 10 ha überschreiten.
+
+## Nicht modelliert
+
+* § 20 (ordnungsgemäße Bewirtschaftung, Wertungen), § 22 Abs 1, 4 bis 7 (Pflichtbesatz, Genetik, Mitteilung, Aufhebung).
+* § 23 Abs 2 Satz 3 und 4 (Voraussetzungen und Befristung der Bewilligung als Wertung der Behörde), Abs 3 (IAS-Verordnung).
+* § 35 Abs 4 lit d mit Abs 11 bis 13 nur als Bewilligung; Abs 6 bis 10 (Verordnungen).
+* § 52 Abs 2, 3, 5 (Bemessungsgrundlage, Angaben, Bescheid), Abs 8 (Vollstreckung).
+* § 63 Abs 4 bis 6 (Ersatzfreiheitsstrafe, Entzug der Karte, Versuch); die Tatbestände sind in `KtnFischG.Eignung` teils geführt.
+-/
+
+-- Modultabelle: K-FG §§ 21 bis 23, 35, 45, 52, 63 und K-RMBV 2026 (Besatz, Fangverbote, Revierbeitrag, Strafrahmen) | `mindestbeitrag_2026`, `fangfaehigeFische_flaeche`
+
+namespace AustrianLawLean.KtnFischG.Bewirtschaftung
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigAvgOderArt5)
+
+/-- Die jüngste der gelesenen Fassungen (§ 23). -/
+def inkraft : Datum := ⟨2024, 7, 1⟩
+
+/-- `none` vor dem Geltungsbeginn. -/
+def abGeltung {α : Type} (stichtag : Datum) (x : α) : Option α :=
+  if Datum.lt stichtag inkraft then none else some x
+
+/-! ## Aufzuchtgewässer und Besatz (§§ 21 bis 23) -/
+
+/-- § 21 Abs 2: Ist eine Tätigkeit in einem Aufzuchtgewässer zulässig? Der Fischfang nie; sonstige fischereiwirtschaftliche
+Tätigkeiten nur, wenn keine Gefährdung oder erhebliche Beunruhigung der Brut zu erwarten ist. -/
+def inAufzuchtgewaesserZulaessig (fischfang : Bool) (keineGefaehrdung : Wertung) : Wertung :=
+  if fischfang then nein else keineGefaehrdung
+
+theorem aufzuchtgewaesser_fischfang (w : Wertung) : inAufzuchtgewaesserZulaessig true w = nein := rfl
+
+example : inAufzuchtgewaesserZulaessig false ja = ja := by decide
+
+/-- § 22 Abs 2: Dürfen auch fangfähige Fische besetzt werden? `drauUnterKm695` heißt Flussstau der Drau unterhalb der
+Mauthbrücke; `speicherseeAr` die Fläche eines künstlichen Speichersees in Ar (0, wenn keiner). Die Zustimmung des
+Fischereiberechtigten ist in beiden Fällen nötig. -/
+def fangfaehigeFischeOhneGenehmigung (drauUnterKm695 : Bool) (speicherseeAr : Nat) (zustimmung : Bool) : Bool :=
+  zustimmung && (drauUnterKm695 || decide (1000 < speicherseeAr))
+
+/-- „überschreiten“: 10 ha (1000 Ar) genügen nicht, ein Ar mehr genügt. -/
+theorem fangfaehigeFische_flaeche :
+    fangfaehigeFischeOhneGenehmigung false 1000 true = false ∧
+    fangfaehigeFischeOhneGenehmigung false 1001 true = true ∧
+    fangfaehigeFischeOhneGenehmigung true 0 true = true ∧
+    fangfaehigeFischeOhneGenehmigung true 0 false = false := by decide
+
+/-- § 22 Abs 3: Der Grund der Genehmigung in anderen Revieren. -/
+inductive Besatzgrund where
+  /-- lit a: künstlich erheblich verändertes Gewässer. -/
+  | veraendert
+  /-- lit b: nach Katastrophenereignissen. -/
+  | katastrophe
+  deriving DecidableEq, Repr
+
+/-- § 22 Abs 3 letzter Satz: die längste Dauer der Genehmigung in Jahren. -/
+def hoechstdauerJahre : Besatzgrund → Nat
+  | .veraendert => 5
+  | .katastrophe => 3
+
+/-- Ist eine Genehmigung für `jahre` Jahre zulässig? -/
+def besatzdauerZulaessig (g : Besatzgrund) (jahre : Nat) (antrag : Datum) : Option Bool :=
+  abGeltung antrag (decide (jahre ≤ hoechstdauerJahre g))
+
+theorem besatzdauer_grenzen :
+    besatzdauerZulaessig .veraendert 5 ⟨2026, 3, 1⟩ = some true ∧
+    besatzdauerZulaessig .veraendert 6 ⟨2026, 3, 1⟩ = some false ∧
+    besatzdauerZulaessig .katastrophe 3 ⟨2026, 3, 1⟩ = some true ∧
+    besatzdauerZulaessig .katastrophe 4 ⟨2026, 3, 1⟩ = some false ∧
+    besatzdauerZulaessig .katastrophe 3 ⟨2024, 6, 30⟩ = none := by decide
+
+/-- § 23 Abs 2: Dürfen Wassertiere ausgesetzt werden? Standortgerecht und im Gewässer heimisch ohne Bewilligung, andere nur
+mit Bewilligung. -/
+def aussetzenZulaessig (standortgerecht heimisch bewilligt : Bool) (tag : Datum) : Option Bool :=
+  abGeltung tag ((standortgerecht && heimisch) || bewilligt)
+
+/-- Beide Merkmale sind nötig. -/
+theorem aussetzen_faelle :
+    aussetzenZulaessig true true false ⟨2026, 5, 1⟩ = some true ∧
+    aussetzenZulaessig true false false ⟨2026, 5, 1⟩ = some false ∧
+    aussetzenZulaessig false true false ⟨2026, 5, 1⟩ = some false ∧
+    aussetzenZulaessig false false true ⟨2026, 5, 1⟩ = some true := by decide
+
+/-! ## Nicht weidgerecht (§ 35 Abs 4 und 5) -/
+
+/-- Was § 35 Abs 4 und 5 aufzählen. -/
+inductive Mittel where
+  | explosivGiftBetaeubung
+  | schusswaffe
+  | fischstecherHarpuneSchlinge
+  | elektrofanggeraet
+  | stechen
+  | anreissen
+  | prellen
+  | keulen
+  | lichtquelleZumAnlocken
+  | lebendesWirbeltierAlsKoeder
+  deriving DecidableEq, Repr
+
+/-- § 35 Abs 4 und 5: Gilt die Ausübung so nicht als weidgerecht? Nur das Elektrofanggerät hat eine Bewilligung (Abs 11). -/
+def nichtWeidgerecht : Mittel → (elektroBewilligt : Bool) → Bool
+  | .elektrofanggeraet, b => !b
+  | _, _ => true
+
+theorem nur_elektro_bewilligbar (m : Mittel) (h : m ≠ .elektrofanggeraet) : nichtWeidgerecht m true = true := by
+  cases m <;> first | rfl | exact absurd rfl h
+
+example : nichtWeidgerecht .elektrofanggeraet true = false ∧ nichtWeidgerecht .elektrofanggeraet false = true := by decide
+
+/-- § 35 Abs 12 Satz 2: Befristung der Bewilligung für fischereiwirtschaftliche Zwecke auf höchstens drei Jahre. -/
+def elektroBefristungZulaessig (jahre : Nat) : Bool := decide (jahre ≤ 3)
+
+theorem elektroBefristung_grenze : elektroBefristungZulaessig 3 = true ∧ elektroBefristungZulaessig 4 = false := by decide
+
+/-! ## Überflutung (§ 45 Abs 2) -/
+
+/-- § 45 Abs 2: Dürfen die Grundeigentümer die zurückgebliebenen Wassertiere fangen? Nur wenn der
+Fischereiausübungsberechtigte seine Berechtigung nicht „ohne unnötigen Aufschub, längstens innerhalb einer Woche“ ausübt.
+Das Ende der Woche wird nicht auf den nächsten Werktag verschoben (Lesart: materielle
+Frist). `ausgeuebt` ist der Tag der Ausübung (`none`: noch nicht), `unnoetigerAufschub` eine Wertung für die Ausübung binnen der
+Woche. -/
+def grundeigentuemerDuerfenFangen (abgelaufen : Datum) (ausgeuebt : Option Datum) (heute : Datum)
+    (unnoetigerAufschub : Wertung) : Wertung :=
+  match ausgeuebt with
+  | some a => if a.toTag ≤ abgelaufen.toTag + 7 then unnoetigerAufschub else ja
+  | none => if abgelaufen.toTag + 7 < heute.toTag then ja else unnoetigerAufschub
+
+theorem ueberflutung_grenze :
+    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ (some ⟨2026, 6, 8⟩) ⟨2026, 6, 20⟩ nein = nein ∧
+    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ (some ⟨2026, 6, 9⟩) ⟨2026, 6, 20⟩ nein = ja ∧
+    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ none ⟨2026, 6, 8⟩ nein = nein ∧
+    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ none ⟨2026, 6, 9⟩ nein = ja := by decide +kernel
+
+/-! ## Revierbeitrag (§ 52) -/
+
+/-- § 52 Abs 4 Satz 2: Der Hundertsatz (in Zehntelprozent) darf 3 vH nicht übersteigen. -/
+def hundertsatzZulaessig (zehntelProzent : Nat) : Bool := decide (zehntelProzent ≤ 30)
+
+theorem hundertsatz_grenze : hundertsatzZulaessig 30 = true ∧ hundertsatzZulaessig 31 = false := by decide
+
+/-- Der Mindestbeitrag in Cent nach der K-RMBV 2026 (seit 1. Jänner 2026); davor `none` (frühere Verordnungen nicht
+gelesen). -/
+def mindestbeitragCent (jahr : Nat) : Option Nat := if 2026 ≤ jahr then some 2200 else none
+
+/-- § 52 Abs 5: Der vorzuschreibende Revierbeitrag in Cent: der berechnete, mindestens der Mindestbeitrag. -/
+def revierbeitragCent (jahr berechnetCent : Nat) : Option Nat :=
+  (mindestbeitragCent jahr).map (fun m => max berechnetCent m)
+
+/-- 2026 kommen auch für 15 Euro 22 Euro heraus, und ab 22 Euro der berechnete Betrag. -/
+theorem mindestbeitrag_2026 :
+    revierbeitragCent 2026 1500 = some 2200 ∧ revierbeitragCent 2026 2199 = some 2200 ∧
+    revierbeitragCent 2026 2201 = some 2201 ∧ revierbeitragCent 2025 1500 = none := by decide
+
+/-- Der vorgeschriebene Betrag ist nie kleiner als der berechnete. -/
+theorem revierbeitrag_nie_kleiner (jahr b r : Nat) (h : revierbeitragCent jahr b = some r) : b ≤ r := by
+  unfold revierbeitragCent at h
+  cases hm : mindestbeitragCent jahr with
+  | none => rw [hm] at h; cases h
+  | some m =>
+    simp [hm] at h
+    omega
+
+example : revierbeitragCent 2027 5000 = some 5000 := by decide
+
+/-- § 52 Abs 7 erster Fall: Entrichtung bis 30. April jedes Jahres. -/
+def beitragRechtzeitig (jahr : Nat) (eingang : Datum) : Option Wertung :=
+  abGeltung eingang (rechtzeitigAvgOderArt5 ⟨jahr, 4, 30⟩ eingang)
+
+/-- § 52 Abs 7 zweiter Fall: nach Neufestsetzung binnen vier Wochen nach Rechtskraft. -/
+def neufestsetzungRechtzeitig (rechtskraft eingang : Datum) : Option Wertung :=
+  abGeltung rechtskraft (rechtzeitigAvgOderArt5 (rechtskraft.plusTage 28) eingang)
+
+theorem beitrag_grenze :
+    beitragRechtzeitig 2026 ⟨2026, 4, 30⟩ = some ja ∧ beitragRechtzeitig 2026 ⟨2026, 5, 1⟩ = some nein ∧
+    neufestsetzungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = some ja ∧
+    neufestsetzungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ = some nein := by decide +kernel
+
+/-! ## Strafrahmen (§ 63 Abs 3) -/
+
+/-- Der Absatz, unter den die Übertretung fällt. -/
+inductive Strafabsatz where
+  | abs1
+  | abs2
+  deriving DecidableEq, Repr
+
+/-- § 63 Abs 3: Höchststrafe in Euro. -/
+def hoechststrafeEuro : Strafabsatz → Nat
+  | .abs1 => 4000
+  | .abs2 => 2000
+
+/-- Ist eine Geldstrafe in dieser Höhe zulässig? -/
+def geldstrafeImRahmen (a : Strafabsatz) (euro : Nat) (tat : Datum) : Option Bool :=
+  abGeltung tat (decide (euro ≤ hoechststrafeEuro a))
+
+theorem strafrahmen_grenzen :
+    geldstrafeImRahmen .abs1 4000 ⟨2026, 1, 1⟩ = some true ∧ geldstrafeImRahmen .abs1 4001 ⟨2026, 1, 1⟩ = some false ∧
+    geldstrafeImRahmen .abs2 2000 ⟨2026, 1, 1⟩ = some true ∧ geldstrafeImRahmen .abs2 2001 ⟨2026, 1, 1⟩ = some false := by
+  decide
+
+end AustrianLawLean.KtnFischG.Bewirtschaftung
