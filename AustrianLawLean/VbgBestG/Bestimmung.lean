@@ -36,8 +36,8 @@ Zu diesem Gesetz wurde keine Entscheidung ausgewertet; wer ohne Landesregel ents
 
 ## Nicht modelliert
 
-* Die Voraussetzungen des § 24 Abs 2 (lit b), Urnenbeschaffenheit und Ausfolgung (§ 25 Abs 3, 6), Überführung (§ 20, mit dem
-  Vorrang zwischenstaatlicher Vereinbarungen in Abs 8).
+* Die Voraussetzungen des § 24 Abs 2 (lit b), Urnenbeschaffenheit und Ausfolgung (§ 25 Abs 3, 6) und die Überführung (§ 20)
+  stehen in `VbgBestG/Leiche.lean`.
 * Eine Mindestzeit vor der Bestattung und eine Zahl zur Ruhezeit nennt das Gesetz nicht (Negativbefund; § 31 Abs 2 lit e
   lässt die Friedhofsordnung die Mindestruhezeit festlegen).
 -/
