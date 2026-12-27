@@ -50,3 +50,7 @@ Rechtshilfe heißt jetzt `RechtshilfevertraegeListe.lean` (`…Daten.lean` ist f
 * Andorra nach der nächsten Erneuerung von `umfang.json` eintragen und den Satz auf der Seite streichen.
 * Vertragstexte sonst nicht durchgelesen; Wirkung des MLI je Abkommen und Verdrängung durch Unionsrecht nicht geprüft.
 * Kein Vollbau, kein Gate, keine Linkprüfung der gebauten Webseite, keine Sichtprüfung am Handy.
+
+## Gate
+
+Volles Gate am 27. Dezember 2026 auf `a8f682000`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
