@@ -67,7 +67,7 @@ Abgefragt am 26. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH, ‚Bgld GdO 2
 * Die Wahl des Bürgermeisters und der Vorstandsmitglieder und der Anteil der Parteien (§ 17 Abs 3 bis 5, Gemeindewahlordnung),
   die Festlegung der Zahl der Vizebürgermeister in der konstituierenden Sitzung (§ 17 Abs 2 und 3a), die Funktionsperiode, die
   Tagesordnung (§ 26 Abs 5) und § 26 Abs 6.
-* Das Ende des Mandats nach § 19.
+* Das Ende des Mandats nach § 19 (in `BgldGO.Mandate`).
 
 -/
 
