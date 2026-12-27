@@ -49,8 +49,7 @@ Wahltag besondere Wahlbehörden einzurichten“.
 
 Die §§ 52, 61, 62, 65, 66, 68, 70, 71 und 73 wurden mit dem Wahlrechtsänderungsgesetz 2023 geändert (§ 129 Abs 14, ab
 1. Jänner 2024). Die Funktionen mit `wahltag` oder `stichtag` geben für die Zeit davor `none`; die übrigen (§§ 53, 57, 58,
-67) sind Rechenschritte der heutigen Fassung. § 52 Abs 6 und 7 (Barrierefreiheit, Daten) gelten in zwei Fassungen und sind
-nicht gerechnet.
+67) sind Rechenschritte der heutigen Fassung. Die Leitsysteme nach § 52 Abs 6 sind nicht gerechnet.
 
 ## Lesarten
 
@@ -59,6 +58,8 @@ nicht gerechnet.
 * § 57 Abs 1: die Mindestzahl von zwei Zellen gilt „bei Wahlsprengeln von mehr als 500 Wahlberechtigten“; sonst eine.
 * § 67 Abs 3 ist eine zusätzliche Zulassung; mit Ausweis kommt es auf die Bekanntheit nicht an. Ohne Ausweis setzt sie
   Mehrheit und fehlenden Einspruch voraus.
+* § 52 Abs 8 nennt die „gemäß Abs. 6“ übermittelten Daten; die Übermittlung steht in Abs 7. Gerechnet ist nur die Frist.
+* § 57 Abs 6: Für nicht barrierefreie Lokale sagt der Satz nichts (`none`).
 * § 66 Abs 2: wer als behindert gilt, ist eine Wertung (‚ohne fremde Hilfe nicht zugemutet‘).
 
 ## Rechtsprechung
@@ -80,13 +81,23 @@ Abgefragt am 27. Dezember 2026 beim VfGH (`NRWO §67`: 3 Treffer, `§71`: 2).
 
 ## Nicht modelliert
 
-* Die Einrichtung der Wahllokale und Wahlzellen (§§ 54, 55, 56, 57 Abs 2 bis 6), die Ordnungsgewalt (§ 62 Abs 4), die
-  Vermerke (§ 69) und die besonderen Sprengel (§§ 72, 74: Ermessen).
+* Die Einrichtung der Wahllokale (§§ 54 bis 56), die Vermerke (§ 69) und die besonderen Sprengel (§§ 72, 74: Ermessen).
+* @nicht-modelliert 10001199/p52/abs1: ‚Jede Gemeinde ist Wahlort‘, eine Begriffsbestimmung ohne Tatbestand.
+* @nicht-modelliert 10001199/p52/abs5: Zahl der besonderen Wahlbehörden zugleich mit den Sprengeln festsetzen (Ermessen).
+* @nicht-modelliert 10001199/p61/abs2: Rolle der Wahlzeugen: kein Einfluss auf die Wahlhandlung, keine Geheimhaltungspflicht.
+* @nicht-modelliert 10001199/p62/abs2: Pflicht des Wahlleiters, für Ruhe und Ordnung zu sorgen.
+* @nicht-modelliert 10001199/p62/abs4: Mitwirkung des öffentlichen Sicherheitsdienstes auf Ersuchen des Wahlleiters.
+* @nicht-modelliert 10001199/p63/abs2: Die Behörde überzeugt sich, dass die Urne leer ist; keine genannte Rechtsfolge.
+* @nicht-modelliert 10001199/p65/abs3: Einzeleinlass, soweit ‚erforderlich erscheint‘ (Ermessen des Wahlleiters).
+* @nicht-modelliert 10001199/p66/abs5: Verweis auf § 72, der nicht modelliert ist.
+* @nicht-modelliert 10001199/p66/abs6: Information in leicht lesbarer Form herstellen und verbreiten.
+* @nicht-modelliert 10001199/p73/abs2/satz1: sinngemäße Anwendung des § 72 Abs 3 und 4, die nicht modelliert sind.
 * Die Wahlwerbung außerhalb der Verbotszone und die Waffenverbote nach anderen Gesetzen.
 * @nicht-modelliert 10001199/p53/abs1: Einteilung so, dass höchstens „etwa siebzig“ Wähler in der Stunde abgefertigt werden.
 * @nicht-modelliert 10001199/p53/abs2: Einteilung in Streulagen (Ermessen).
 * @nicht-modelliert 10001199/p63/abs1: Übergabe der Verzeichnisse und Stimmzettel an die Behörde.
 * @nicht-modelliert 10001199/p65/abs2: Legitimation und Niederschrift der Wahlbeobachter.
+* @nicht-modelliert 10001199/p68/abs4: Vermerk im Abstimmungsverzeichnis, ohne genannte Rechtsfolge.
 * @nicht-modelliert 10001199/p68/abs5: Elektronisches Abstimmungsverzeichnis.
 
 Keine Rechtsauskunft. Siehe README.
@@ -165,7 +176,8 @@ theorem verbotszone_faelle :
 
 /-- §§ 58 Abs 3, 62 Abs 3, 64 Abs 2, 66 Abs 4 und 77 Abs 2: Geldstrafe bis 218 Euro, Ersatzfreiheitsstrafe bis zwei Wochen.
     @key 10001199/p58/abs3
-    @key 10001199/p62/abs3 -/
+    @key 10001199/p62/abs3
+    @key 10001199/p66/abs4 -/
 def strafeImRahmen (cent ersatzTage : Nat) : Bool := cent ≤ 21800 && ersatzTage ≤ 14
 
 example : strafeImRahmen 21800 14 = true ∧ strafeImRahmen 21801 14 = false ∧ strafeImRahmen 21800 15 = false := by
@@ -311,5 +323,182 @@ example : weitererStimmzettel true true = true ∧ weitererStimmzettel true fals
 def dienstleistendeStimmtHier (imEigenenSprengel wahlkarte : Bool) : Bool := imEigenenSprengel || wahlkarte
 
 example : dienstleistendeStimmtHier false false = false ∧ dienstleistendeStimmtHier false true = true := by decide
+
+/-! ## Wahllokale, Fristen und Wahlzelle (§§ 52 Abs 3, 4, 6 bis 8, 57 Abs 2 bis 6, 62 Abs 1) -/
+
+/-- Ein Wert der Fassung des Wahlrechtsänderungsgesetzes 2023: `none` für Wahltage davor. -/
+def ab2024 {α : Type} (wahltag : Nat) (x : α) : Option α := if wahltag < inkrafttreten then none else some x
+
+/-- § 52 Abs 3: Kundmachung ortsüblich und jedenfalls durch Anschlag am Gebäude des Wahllokals, mit Erinnerung an die
+    Verbote des § 58 und Hinweis auf die Strafe. Ob sie „unverzüglich“ kam, ist nicht geprüft.
+    @key 10001199/p52/abs3 -/
+def kundmachungVollstaendig (wahltag : Nat) (ortsueblich anschlag erinnertVerbote hinweisStrafe : Bool) : Option Bool :=
+  ab2024 wahltag (ortsueblich && anschlag && erinnertVerbote && hinweisStrafe)
+
+/-- § 52 Abs 4: ein Wahllokal in einer angrenzenden Gemeinde im Landeswahlkreis: nur, wenn es die Ausübung oder die
+    Bereitstellung „wesentlich erleichtert“, und im Einvernehmen beider Gemeindewahlbehörden. Auch dann „können“: offen.
+    @key 10001199/p52/abs4 -/
+def nachbarlokalZulaessig (wahltag : Nat) (angrenzendImWahlkreis einvernehmen : Bool) (erleichtert : Wertung) :
+    Option Wertung :=
+  ab2024 wahltag (if angrenzendImWahlkreis && einvernehmen then (if erleichtert == .nein then .nein else .offen) else .nein)
+
+/-- § 52 Abs 6: Jedes Gebäude mit Wahllokalen braucht mindestens ein barrierefrei erreichbares; „Bis spätestens 1. Jänner
+    2028“ müssen es alle sein. Davor „sollen“ es nach Maßgabe der technischen Möglichkeiten alle sein: offen.
+    @key 10001199/p52/abs6 -/
+def barrierefreiheit (wahltag lokale barrierefrei : Nat) : Option Wertung :=
+  ab2024 wahltag
+    (if lokale ≤ barrierefrei then .ja
+     else if barrierefrei == 0 || AVG.Fristen.tagNr 2028 1 1 ≤ wahltag then .nein
+     else .offen)
+
+/-- § 52 Abs 7 und 8: Daten an die Bundeswahlbehörde spätestens am 13. Tag, Weiterleitung an das Außenministerium
+    spätestens am 9. Tag vor der Wahl.
+    @key 10001199/p52/abs7
+    @key 10001199/p52/abs8 -/
+def datenWeiterleitung (wahltag anBundeswahlbehoerde anMinisterium : Nat) : Option (Bool × Bool) :=
+  ab2024 wahltag (decide (anBundeswahlbehoerde + 13 ≤ wahltag), decide (anMinisterium + 9 ≤ wahltag))
+
+/-- § 57 Abs 2 bis 5: unbeobachtet, mit Tisch und Stuhl oder Stehpult und Schreibunterlage, Schreibmaterial, den
+    Parteilisten samt Aufstellung nach § 106 Abs 7 und ausreichend beleuchtet. Eine feste Zelle ist nicht nötig (Abs 3).
+    @key 10001199/p57/abs2
+    @key 10001199/p57/abs3
+    @key 10001199/p57/abs4
+    @key 10001199/p57/abs5 -/
+def wahlzelleGeeignet (unbeobachtet moebelUndUnterlage schreibmaterial listen beleuchtet : Bool) : Bool :=
+  unbeobachtet && moebelUndUnterlage && schreibmaterial && listen && beleuchtet
+
+/-- § 57 Abs 6: Ein barrierefrei erreichbares Wahllokal braucht mindestens eine barrierefrei benutzbare Zelle.
+    @key 10001199/p57/abs6 -/
+def barrierefreieZelle (lokalBarrierefrei : Bool) (barrierefreieZellen : Nat) : Option Bool :=
+  if lokalBarrierefrei then some (decide (1 ≤ barrierefreieZellen)) else none
+
+/-- Die Behörde, die die Wahl leitet. -/
+inductive Leitung where
+  | gemeindewahlbehoerde
+  | sprengelwahlbehoerde
+  deriving DecidableEq, Repr
+
+/-- § 62 Abs 1: in Gemeinden mit Wahlsprengeln die Sprengelwahlbehörde, sonst die Gemeindewahlbehörde (§ 60 bleibt
+    unberührt und ist nicht gerechnet).
+    @key 10001199/p62/abs1 -/
+def leitung (wahltag : Nat) (inSprengelEingeteilt : Bool) : Option Leitung :=
+  ab2024 wahltag (if inSprengelEingeteilt then .sprengelwahlbehoerde else .gemeindewahlbehoerde)
+
+example : kundmachungVollstaendig inkrafttreten true true true true = some true ∧
+    kundmachungVollstaendig inkrafttreten true false true true = some false ∧
+    nachbarlokalZulaessig inkrafttreten true true .ja = some .offen ∧
+    nachbarlokalZulaessig inkrafttreten true false .ja = some .nein ∧
+    nachbarlokalZulaessig inkrafttreten true true .nein = some .nein ∧
+    barrierefreiheit (AVG.Fristen.tagNr 2027 12 31) 3 1 = some .offen ∧
+    barrierefreiheit (AVG.Fristen.tagNr 2028 1 1) 3 2 = some .nein ∧
+    barrierefreiheit (AVG.Fristen.tagNr 2028 1 1) 3 3 = some .ja ∧
+    barrierefreiheit (AVG.Fristen.tagNr 2024 9 29) 3 0 = some .nein ∧
+    datenWeiterleitung 0 0 0 = none := by decide
+
+example : datenWeiterleitung (AVG.Fristen.tagNr 2024 9 29) (AVG.Fristen.tagNr 2024 9 16) (AVG.Fristen.tagNr 2024 9 21) =
+      some (true, false) ∧
+    wahlzelleGeeignet true true true true true = true ∧ wahlzelleGeeignet true true true true false = false ∧
+    barrierefreieZelle true 0 = some false ∧ barrierefreieZelle false 0 = none ∧
+    leitung inkrafttreten true = some .sprengelwahlbehoerde ∧ leitung inkrafttreten false = some .gemeindewahlbehoerde ∧
+    leitung 0 true = none := by decide
+
+/-! ## Ausweis, Stimmzettel und Wahlkuverts (§§ 67 Abs 2, 68, 70, 73 Abs 2 bis 4) -/
+
+/-- § 67 Abs 2: Amtliche Lichtbildausweise kommen jedenfalls in Betracht; die Aufzählung ist nicht abschließend
+    („insbesondere“), bei anderen Urkunden zählt, ob die Identität einwandfrei ersichtlich ist.
+    @key 10001199/p67/abs2 -/
+def urkundeGenuegt (amtlicherLichtbildausweis : Bool) (identitaetEinwandfrei : Wertung) : Wertung :=
+  if amtlicherLichtbildausweis then .ja else identitaetEinwandfrei
+
+/-- Wer vor der Wahlbehörde wählt. -/
+inductive Waehler where
+  | imVerzeichnis
+  /-- Wahlkartenwähler vor der Behörde seiner ursprünglichen Eintragung (§ 70 Abs 2). -/
+  | wahlkarteEigeneBehoerde
+  | wahlkarteAndere
+  deriving DecidableEq, Repr
+
+/-- Was der Wahlleiter übergibt bzw. verwendet wird. -/
+inductive Unterlagen where
+  | leeresKuvertUndStimmzettel
+  | inhaltDesBriefumschlags
+  | beigesKuvert
+  deriving DecidableEq, Repr
+
+/-- § 68 Abs 1: die Unterlagen je nach Wähler.
+    @key 10001199/p68/abs1 -/
+def unterlagen (wahltag : Nat) : Waehler → Option Unterlagen
+  | .imVerzeichnis => ab2024 wahltag .leeresKuvertUndStimmzettel
+  | .wahlkarteEigeneBehoerde => ab2024 wahltag .inhaltDesBriefumschlags
+  | .wahlkarteAndere => ab2024 wahltag .beigesKuvert
+
+/-- Der Ersatzstimmzettel eines Wahlkartenwählers. -/
+inductive Ersatz where
+  | stimmzettelDesRegionalwahlkreises
+  | leererStimmzettel
+  deriving DecidableEq, Repr
+
+/-- § 68 Abs 1: Hat ein anderer Wahlkartenwähler den ausgefolgten Stimmzettel nicht mehr, erhält er den des
+    Regionalwahlkreises, wenn auch der Wahlort dort liegt, sonst einen leeren. `none`: Er hat ihn noch und muss ihn
+    verwenden, oder der Wahltag liegt vor 2024.
+    @key 10001199/p68/abs1 -/
+def ersatzStimmzettel (wahltag : Nat) (nochVorhanden gleicherRegionalwahlkreis : Bool) : Option Ersatz :=
+  if wahltag < inkrafttreten || nochVorhanden then none
+  else some (if gleicherRegionalwahlkreis then .stimmzettelDesRegionalwahlkreises else .leererStimmzettel)
+
+/-- § 68 Abs 2: Ein Wahlkartenwähler, ausgenommen der nach § 70 Abs 2, hat das Kuvert zu verschließen; für Wähler im
+    Verzeichnis ordnet Abs 2 das nicht an.
+    @key 10001199/p68/abs2 -/
+def kuvertZuVerschliessen (wahltag : Nat) (w : Waehler) : Option Bool := ab2024 wahltag (w == .wahlkarteAndere)
+
+/-- § 70 Abs 2: Vor der Behörde der ursprünglichen Eintragung mit dem schon ausgefolgten Stimmzettel und nach Übergabe
+    der Wahlkarte.
+    @key 10001199/p70/abs2 -/
+def abgabeEigeneBehoerde (wahltag : Nat) (ausgefolgterStimmzettel wahlkarteUebergeben : Bool) : Option Bool :=
+  ab2024 wahltag (ausgefolgterStimmzettel && wahlkarteUebergeben)
+
+/-- § 70 Abs 3: Zur Briefwahl verwendete Wahlkarten sind „während der Öffnungszeiten“ in jedem Wahllokal entgegenzunehmen.
+    `none`: außerhalb der Öffnungszeiten ordnet der Satz nichts an.
+    @key 10001199/p70/abs3 -/
+def briefwahlkarteEntgegenzunehmen (wahltag : Nat) (inOeffnungszeit : Bool) : Option Bool :=
+  if inOeffnungszeit then ab2024 wahltag true else none
+
+/-- § 73 Abs 2 Satz 2: Bei der Stimmabgabe vor der besonderen Wahlbehörde dürfen auch Wahlkartenstimmen anderer
+    Anwesender entgegengenommen werden. `none`: ohne diese Lage ordnet der Satz nichts an.
+    @key 10001199/p73/abs2/satz2 -/
+def mitabgabeZulaessig (wahltag : Nat) (beiBesondererBehoerde anwesend : Bool) : Option Bool :=
+  if beiBesondererBehoerde && anwesend then ab2024 wahltag true else none
+
+/-- Wer die vor der besonderen Wahlbehörde abgegebenen Kuverts erhält und wie. -/
+inductive Verbleib where
+  /-- Die bestimmte Wahlbehörde bezieht sie ununterscheidbar in ihr eigenes Ergebnis ein. -/
+  | zustaendigeBehoerdeEinbeziehen
+  /-- Gemeindewahlbehörde, Behandlung nach § 84 Abs 4 und § 85 Abs 3 lit g. -/
+  | gemeindewahlbehoerde
+  deriving DecidableEq, Repr
+
+/-- § 73 Abs 3 und 4: beige Kuverts aus anderen Gemeinden gehen „in jedem Fall“ an die Gemeindewahlbehörde.
+    @key 10001199/p73/abs3
+    @key 10001199/p73/abs4 -/
+def verbleib (wahltag : Nat) (beigeAusAndererGemeinde : Bool) : Option Verbleib :=
+  ab2024 wahltag (if beigeAusAndererGemeinde then .gemeindewahlbehoerde else .zustaendigeBehoerdeEinbeziehen)
+
+example : urkundeGenuegt true .nein = .ja ∧ urkundeGenuegt false .offen = .offen ∧ urkundeGenuegt false .nein = .nein ∧
+    unterlagen inkrafttreten .imVerzeichnis = some .leeresKuvertUndStimmzettel ∧
+    unterlagen inkrafttreten .wahlkarteAndere = some .beigesKuvert ∧
+    unterlagen inkrafttreten .wahlkarteEigeneBehoerde = some .inhaltDesBriefumschlags ∧
+    ersatzStimmzettel inkrafttreten false true = some .stimmzettelDesRegionalwahlkreises ∧
+    ersatzStimmzettel inkrafttreten false false = some .leererStimmzettel ∧
+    ersatzStimmzettel inkrafttreten true false = none ∧
+    kuvertZuVerschliessen inkrafttreten .wahlkarteAndere = some true ∧
+    kuvertZuVerschliessen inkrafttreten .wahlkarteEigeneBehoerde = some false := by decide
+
+example : abgabeEigeneBehoerde inkrafttreten true true = some true ∧
+    abgabeEigeneBehoerde inkrafttreten true false = some false ∧
+    briefwahlkarteEntgegenzunehmen inkrafttreten true = some true ∧
+    briefwahlkarteEntgegenzunehmen inkrafttreten false = none ∧ briefwahlkarteEntgegenzunehmen 0 true = none ∧
+    mitabgabeZulaessig inkrafttreten true true = some true ∧ mitabgabeZulaessig inkrafttreten false true = none ∧
+    verbleib inkrafttreten true = some .gemeindewahlbehoerde ∧
+    verbleib inkrafttreten false = some .zustaendigeBehoerdeEinbeziehen := by decide
 
 end AustrianLawLean.NRWO.Wahlhandlung

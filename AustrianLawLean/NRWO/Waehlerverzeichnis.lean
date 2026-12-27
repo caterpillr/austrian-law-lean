@@ -43,8 +43,8 @@ werden in die Frist eingerechnet.“
 
 ## Geltungsbeginn
 
-Die §§ 24, 25, 26, 27, 30 und 33 wurden mit dem Wahlrechtsänderungsgesetz 2023 geändert (§ 129 Abs 14); `einsichtszeitraum`
-und `datenAusfolgung` geben für Stichtage bzw. Wahltage vor dem 1. Jänner 2024 `none`. Die §§ 28 und 32 gelten in der
+Die §§ 24, 25, 26, 27, 30 und 33 wurden mit dem Wahlrechtsänderungsgesetz 2023 geändert (§ 129 Abs 14); `einsichtszeitraum`,
+`datenAusfolgung`, `einsichtZulaessig`, `aenderungZulaessig`, `wahlbeobachterEinsicht` und `nachtragAusfolgung` geben für Stichtage bzw. Wahltage vor dem 1. Jänner 2024 `none`. Die §§ 28 und 32 gelten in der
 heutigen Fassung seit früher (§ 129 Abs 11 und 6); ihre Funktionen und die übrigen sind Rechenschritte ohne Datumsgrenze.
 
 ## Lesarten
@@ -75,10 +75,13 @@ Abgefragt am 27. Dezember 2026 beim VfGH (`NRWO §25`: 0 Treffer; `§28`, `§30`
 
 ## Nicht modelliert
 
-* Die Anlegung der Verzeichnisse und ihre technische Form (§ 23), Änderungsverbot und Einsicht (§ 25 Abs 3 bis 5), die
-  Richtigstellung (§ 31 Abs 1), der Abschluss (§ 34).
+* Die Anlegung der Verzeichnisse und ihre technische Form (§ 23), der Abschluss (§ 34).
 * § 7 AVG (Befangenheit) bei der Entscheidung (§ 30 Abs 1) und das Verwaltungsstrafverfahren (VStG).
 * @nicht-modelliert 10001199/p24/abs3: Streichung bei mehrfacher Eintragung und Verständigung, „unverzüglich“.
+* @nicht-modelliert 10001199/p27/abs4: Ausdrucke ‚können‘ mit Hilfe des ZeWaeR hergestellt werden; keine Rechtsfolge.
+* @nicht-modelliert 10001199/p36/abs4: Datenimport aus einer Schnittstelle ‚können‘; keine Rechtsfolge.
+* @nicht-modelliert 10001199/p123/abs1/satz3: Vorsorge der Behörden für den Empfang an Wochenenden und Feiertagen;
+  Organisationspflicht ohne Tatbestand.
 * @nicht-modelliert 10001199/p28/abs3: Form, Belege und Begründung; mangelhaft belegte Anträge sind entgegenzunehmen.
 * @nicht-modelliert 10001199/p29/abs2: Geheimhaltung der Antragsteller.
 * @nicht-modelliert 10001199/p30/abs2: Mitteilung der Entscheidung „unverzüglich“.
@@ -262,6 +265,87 @@ def ausEvidenzZuErfassen (z : Zeitraum) (antragWahlberechtigter : Bool) (eintrag
 
 example : ausEvidenzZuErfassen ⟨10, 19⟩ true 19 = some true ∧ ausEvidenzZuErfassen ⟨10, 19⟩ true 20 = none ∧
     ausEvidenzZuErfassen ⟨10, 19⟩ false 15 = none := by decide
+
+/-! ## Einsicht, Änderungen, Nachträge, Richtigstellung (§§ 25 Abs 3 bis 5, 27 Abs 3, 31 Abs 1) -/
+
+/-- § 25 Abs 3: „Innerhalb des Einsichtszeitraums kann jedermann“ Einsicht nehmen; die Abfrage im Internet setzt dazu die
+    Identifizierung mit qualifizierter elektronischer Signatur voraus. `none` für Stichtage vor 2024.
+    @key 10001199/p25/abs3 -/
+def einsichtZulaessig (stichtag : Nat) (z : Zeitraum) (tag : Nat) (imInternet signatur : Bool) : Option Bool :=
+  if stichtag < inkrafttreten then none
+  else some (z.beginn ≤ tag && tag ≤ z.ende && (!imInternet || signatur))
+
+/-- Wodurch ein Wählerverzeichnis geändert werden soll. -/
+inductive Aenderungsgrund where
+  | berichtigungOderBeschwerde
+  | streichungMehrfach
+  | offenkundigeUnrichtigkeit
+  | formgebrechen
+  | sonstiger
+  deriving DecidableEq, Repr
+
+/-- § 25 Abs 4: „Vom ersten Tag der Auflegung an“ Änderungen nur im Berichtigungs- und Beschwerdeverfahren; ausgenommen
+    Streichungen nach § 24 Abs 3, offenkundige Unrichtigkeiten und Formgebrechen. `none`: vor der Auflegung regelt Abs 4
+    nichts (auch für Stichtage vor 2024).
+    @key 10001199/p25/abs4 -/
+def aenderungZulaessig (stichtag beginn tag : Nat) (grund : Aenderungsgrund) : Option Bool :=
+  if stichtag < inkrafttreten || tag < beginn then none
+  else some (grund != .sonstiger)
+
+/-- § 25 Abs 5: Wahlbeobachtern ist „auch nach Ende des Einsichtszeitraumes zu den Amtsstunden“ Einsicht zu gewähren.
+    `none`: bis zum Ende des Zeitraums gilt Abs 3; außerhalb der Amtsstunden gibt Abs 5 keinen Anspruch.
+    @key 10001199/p25/abs5 -/
+def wahlbeobachterEinsicht (stichtag : Nat) (z : Zeitraum) (tag : Nat) (amtsstunden : Bool) : Option Bool :=
+  if stichtag < inkrafttreten || tag ≤ z.ende then none else some amtsstunden
+
+/-- § 27 Abs 3: Nachträge sind „unter denselben Voraussetzungen“ auszufolgen: berechtigte Partei, Antrag spätestens zwei
+    Tage vor der Auflegung. Bis wann ein Nachtrag auszufolgen ist, sagt Abs 3 nicht.
+    @key 10001199/p27/abs3 -/
+def nachtragAusfolgung (stichtag : Nat) (imNationalrat willKandidieren : Bool) (beginn antrag : Nat) : Option Bool :=
+  if stichtag < inkrafttreten then none
+  else some ((imNationalrat || willKandidieren) && antragAusdruckRechtzeitig beginn antrag)
+
+/-- § 31 Abs 1: Was bei der Richtigstellung zu tun ist. -/
+structure Richtigstellung where
+  /-- Richtigstellung „unter Anführung der Entscheidungsdaten“. -/
+  durchzufuehren : Bool
+  /-- Neu aufgenommene Person am Schluss, mit Hinweis an der ursprünglichen Stelle. -/
+  nachtragAmSchlussMitHinweis : Bool
+  deriving DecidableEq, Repr
+
+/-- § 31 Abs 1: erst „nach Eintritt der Rechtskraft“; der Nachtrag am Schluss entfällt bei elektronisch erstellten und
+    richtiggestellten Verzeichnissen.
+    @key 10001199/p31/abs1 -/
+def richtigstellung (erforderlich rechtskraeftig neueAufnahme elektronisch : Bool) : Richtigstellung :=
+  let d := erforderlich && rechtskraeftig
+  ⟨d, d && neueAufnahme && !elektronisch⟩
+
+example : einsichtZulaessig inkrafttreten ⟨10, 19⟩ 19 false false = some true ∧
+    einsichtZulaessig inkrafttreten ⟨10, 19⟩ 20 false false = some false ∧
+    einsichtZulaessig inkrafttreten ⟨10, 19⟩ 15 true false = some false ∧
+    einsichtZulaessig 0 ⟨10, 19⟩ 15 false false = none ∧
+    aenderungZulaessig inkrafttreten 10 10 .sonstiger = some false ∧
+    aenderungZulaessig inkrafttreten 10 10 .formgebrechen = some true ∧
+    aenderungZulaessig inkrafttreten 10 9 .sonstiger = none ∧
+    wahlbeobachterEinsicht inkrafttreten ⟨10, 19⟩ 20 true = some true ∧
+    wahlbeobachterEinsicht inkrafttreten ⟨10, 19⟩ 19 true = none ∧
+    nachtragAusfolgung inkrafttreten false true 100 98 = some true ∧
+    nachtragAusfolgung inkrafttreten false true 100 99 = some false ∧
+    richtigstellung true true true false = ⟨true, true⟩ ∧ richtigstellung true true true true = ⟨true, false⟩ ∧
+    richtigstellung true false true false = ⟨false, false⟩ := by decide
+
+/-! ## Fristenlauf (§ 123) -/
+
+/-- § 123 Abs 1 und 2: Das Ende der Beschwerdefrist rückt nicht vom Sonntag auf den Montag, und gezählt wird das Einlangen
+    (der Postlauf läuft in der Frist). Zustellung Freitag, 16. August 2024: Das Ende ist Sonntag, der 18.; ein am Montag
+    einlangendes Schreiben ist verspätet, auch wenn es früher abgesendet wurde.
+    @key 10001199/p123/abs1/satz1
+    @key 10001199/p123/abs1/satz2
+    @key 10001199/p123/abs2 -/
+theorem sonntag_hindert_nicht :
+    AVG.Fristen.tagNr 2024 8 18 = AVG.Fristen.tagNr 2024 8 16 + 2 ∧
+    beschwerdeZulaessig true true (AVG.Fristen.tagNr 2024 8 16) (AVG.Fristen.tagNr 2024 8 18) = true ∧
+    beschwerdeZulaessig true true (AVG.Fristen.tagNr 2024 8 16) (AVG.Fristen.tagNr 2024 8 19) = false := by decide
 
 /-! ## Berichte und Teilnahme (§§ 35 bis 37) -/
 
