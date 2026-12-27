@@ -1,0 +1,302 @@
+import AustrianLawLean.BgldLBG.Grab
+
+/-!
+# Burgenländisches Leichen- und Bestattungswesengesetz 2019: Aufbahrung, Bestattungspflicht, Sarg, Urne und Überführung
+
+Keine Rechtsauskunft. Siehe README.
+
+Quelle: RIS, Burgenländisches Leichen- und Bestattungswesengesetz 2019, Gesetzesnummer 20001189, Fassung vom 27. Dezember
+2026, CC BY 4.0. §§ 17 bis 26 (`LBG40020400`, `LBG40020401`, `LBG40020402`, `LBG40020403`, `LBG40020404`, `LBG40020405`,
+`LBG40020406`, `LBG40020407`, `LBG40020408`, `LBG40020409`), alle in Kraft seit 1. Jänner 2019.
+
+**§ 19 Abs 3 Satz 3:** „Fehlgeburten können auf Wunsch der Eltern bestattet werden.“
+
+**§ 19 Abs 5:** „Wenn niemand zur Besorgung der Bestattung verpflichtet werden kann und die Leiche nicht gemäß § 20 Abs. 3 an
+ein anatomisches Institut übergeben wird, hat jene Gemeinde die Bestattung zu besorgen, in der die oder der Verstorbene den
+Hauptwohnsitz im Burgenland hatte. Besteht kein Hauptwohnsitz im Burgenland und kann auch kein anderer Hauptwohnsitz in
+Österreich ermittelt werden, hat jene Gemeinde die Bestattung zu besorgen, in der die Leiche aufgefunden wurde.“
+
+**§ 24 Abs 1 Satz 3:** „Eine Überführung vor Vorliegen des Totenbeschaubefundes ist unzulässig.“
+
+## Geltungsbeginn
+
+Alle Bestimmungen gelten seit 1. Jänner 2019. Jede Funktion sagt für Tage davor nichts (`none`).
+
+## Rechnung (Lesarten)
+
+* **§ 19 Abs 5:** Hatte die Person ihren Hauptwohnsitz nicht im Burgenland, aber in einem anderen Bundesland, nennt der Absatz
+  keine Gemeinde (`nichtGeregelt`).
+* **§ 20 Abs 3:** ‚binnen 48 Stunden ab Verständigung‘ in ganzen Stunden; die 48. Stunde ist noch rechtzeitig.
+* **§ 23 Abs 3:** Für die Beisetzung direkt im Erdreich ist eine biologisch abbaubare, sonst eine dauerhaft luft- und
+  wasserdicht verschlossene Urne zu verwenden.
+
+## Rechtsprechung
+
+Abfragen am 27. Dezember 2026: Suchworte ‚Leichenbestattungsgesetz‘ und ‚Bestattungswesengesetz Burgenland‘ bei Vwgh, Justiz und
+Vfgh (Rechtssätze; die Treffer des Vfgh betreffen die Steiermark, Wien und das B-VG) und beim Lvwg (Entscheidungstexte: zwei zu
+Tirol, eine zu § 33 Bgld. LBwG, siehe `BgldLBG.Anlagen`); nach Norm bei Vwgh und Lvwg zu §§ 10, 15 und 31 Oö. und §§ 11 und
+19 Bgld. (ein Treffer, zu § 31 Oö., siehe `OoeLBG.Anlagen`). Zu den hier modellierten Bestimmungen fand sich keine Entscheidung.
+
+## Nicht modelliert
+
+* Die Verständigung vor der Überführung einer Urne (§ 24 Abs 5) steht in `BgldLBG.Aussen.verstaendigt`.
+* § 17 Satz 1 (Zweck), § 18 Satz 3, § 19 Abs 1 und 2 (Frist und Ausnahmen: `BgldLBG.Fristen`), Abs 4 Satz 2 (Berücksichtigung
+  des Willens: `BgldLBG.Grab.bestattungsart`).
+* § 20 Abs 1 und 2 (Bestattungsarten: `BgldLBG.Grab`), Abs 4 (Bestätigung der Übernahme).
+* § 22 Abs 3 Sätze 3 und 4, Abs 4 (Vermerk, Verzeichnis), § 23 Abs 1 und 2 (Beisetzung außerhalb: `BgldLBG.Aussen`),
+  § 24 Abs 2 Satz 2 und 3, Abs 3 Satz 3, § 25 Abs 5 (Auflagen der Gemeinde), § 26 Abs 3 Satz 2.
+* Was ‚ausreichende Festigkeit‘, ‚dicht schließend‘ und ‚geeignet‘ heißt: Eingaben.
+-/
+
+-- Modultabelle: §§ 17 bis 26 Bgld. LBwG 2019 | `keine_ueberfuehrung_vor_befund`, `gruft_nur_metall`, `mischen_nur_ausnahmen`
+
+namespace AustrianLawLean.BgldLBG.Ueberfuehrung
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.BgldLBG.Grab (abInKraft inKraft)
+
+/-! ## §§ 17 bis 20: Aufbahrung, Sarg, Bestattungspflicht -/
+
+/-- Wo aufgebahrt wird (§ 17). -/
+inductive Aufbahrungsort where
+  | halle
+  /-- Kirche, die zum Ortsgebiet gehört. -/
+  | kircheImOrtsgebiet
+  /-- Bestattungsbetrieb mit gewerberechtlich genehmigter Betriebsanlage. -/
+  | bestattungsbetrieb
+  /-- Anderer Ort im Gemeindegebiet im Rahmen von Trauerfeierlichkeiten. -/
+  | andererOrtTrauerfeier
+  | sonst
+  deriving DecidableEq, Repr
+
+/-- § 17: `zugestimmt` ist die Zustimmung des Bürgermeisters (nach Anhörung der Totenbeschau); bei Bedenken ist sie zu
+versagen. -/
+def aufbahrungZulaessig (stichtag : Datum) (ort : Aufbahrungsort) (zugestimmt bedenken : Bool) : Option Bool :=
+  abInKraft stichtag <|
+    match ort with
+    | .halle | .kircheImOrtsgebiet | .bestattungsbetrieb => true
+    | .andererOrtTrauerfeier => zugestimmt && !bedenken
+    | .sonst => false
+
+/-- § 18 Satz 1 und 2: Darf die Leiche mit in einen fremden Sarg? Nur tot- oder neugeborenes Kind in den Sarg der Mutter. -/
+def fremderSargZulaessig (stichtag : Datum) (totOderNeugeboren sargDerMutter : Bool) : Option Bool :=
+  abInKraft stichtag (totOderNeugeboren && sargDerMutter)
+
+/-- Was zu bestatten sein kann (§ 19 Abs 3). -/
+inductive Gegenstand where
+  | leiche
+  | totgeburt
+  | koerperteil
+  | fehlgeburt
+  deriving DecidableEq, Repr
+
+/-- § 19 Abs 1 und 3: `pflicht` muss, `aufWunsch` darf auf Wunsch der Eltern, `nein` nennt der Text keine Pflicht. -/
+inductive Bestattungsrecht where
+  | pflicht
+  | aufWunsch
+  | keine
+  deriving DecidableEq, Repr
+
+/-- § 19 Abs 1 und 3. `hygienischBeseitigbar`: in Ordination oder Krankenanstalt hygienisch einwandfrei zu beseitigen. -/
+def bestattungsrecht (stichtag : Datum) (g : Gegenstand) (hygienischBeseitigbar : Bool) : Option Bestattungsrecht :=
+  abInKraft stichtag <|
+    match g with
+    | .leiche | .totgeburt => .pflicht
+    | .koerperteil => if hygienischBeseitigbar then .keine else .pflicht
+    | .fehlgeburt => .aufWunsch
+
+/-- Wo die verstorbene Person den Hauptwohnsitz hatte. -/
+inductive Wohnsitz (G : Type) where
+  | imBurgenland (gemeinde : G)
+  | anderswoInOesterreich
+  | nichtErmittelbar
+  deriving DecidableEq, Repr
+
+/-- Die Gemeinde, die nach § 19 Abs 5 besorgt. -/
+inductive Besorgung (G : Type) where
+  /-- Die Angehörigen oder andere Verpflichtete (kein Fall des Abs 5). -/
+  | verpflichtete
+  | anatomie
+  | gemeinde (g : G)
+  /-- Hauptwohnsitz in einem anderen Bundesland: Der Absatz nennt keine Gemeinde. -/
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
+/-- § 19 Abs 4 und 5. -/
+def besorgung {G : Type} (stichtag : Datum) (verpflichteteVorhanden anatomieUebergabe : Bool) (w : Wohnsitz G) (fundgemeinde : G) :
+    Option (Besorgung G) :=
+  abInKraft stichtag <|
+    if verpflichteteVorhanden then .verpflichtete
+    else if anatomieUebergabe then .anatomie
+    else match w with
+      | .imBurgenland g => .gemeinde g
+      | .nichtErmittelbar => .gemeinde fundgemeinde
+      | .anderswoInOesterreich => .nichtGeregelt
+
+/-- § 20 Abs 3: Darf die Leiche an ein anatomisches Institut übergeben werden? -/
+def anatomieUebergabeStehtNichtEntgegen (stichtag : Datum) (infektioes starkVerwest : Bool) : Option Bool :=
+  abInKraft stichtag (!infektioes && !starkVerwest)
+
+/-- § 20 Abs 3 Satz 2: Abholung binnen 48 Stunden ab Verständigung. -/
+def abholungRechtzeitig (stichtag : Datum) (stunden : Nat) : Option Bool :=
+  abInKraft stichtag (decide (stunden ≤ 48))
+
+/-! ## §§ 21 bis 23: Erd- und Feuerbestattung, Urne -/
+
+/-- § 21 Abs 1: Erdbestattung auf dem Friedhof mit vorher beigebrachter Kopie des Befunds. Eine früher bewilligte
+Begräbnisstätte außerhalb des Friedhofs bleibt nach Abs 2 unberührt. -/
+def erdbestattungZulaessig (stichtag : Datum) (friedhof altBewilligteStaette befundVorher : Bool) : Option Bool :=
+  abInKraft stichtag ((friedhof || altBewilligteStaette) && befundVorher)
+
+/-- § 22 Abs 1 und 2. -/
+def einaescherungZulaessig (stichtag : Datum) (genehmigteAnlage befundVorher : Bool) : Option Bool :=
+  abInKraft stichtag (genehmigteAnlage && befundVorher)
+
+/-- § 22 Abs 3 Satz 2: Wer darf Implantate entnehmen? -/
+def implantatEntnahmeZulaessig (stichtag : Datum) (arzt thanatopraktikerBefaehigt : Bool) : Option Bool :=
+  abInKraft stichtag (arzt || thanatopraktikerBefaehigt)
+
+/-- § 23 Abs 3 und 4: Genügt die Urne? `imErdreich`: direkt im Erdreich beigesetzt. -/
+def urneZulaessig (stichtag : Datum) (imErdreich biologischAbbaubar luftUndWasserdicht gekennzeichnetMitNummer : Bool) :
+    Option Bool :=
+  abInKraft stichtag (gekennzeichnetMitNummer && (if imErdreich then biologischAbbaubar else luftUndWasserdicht))
+
+/-- § 23 Abs 5: Darf die Asche mehrerer Leichen vermischt werden? -/
+def vermischenZulaessig (stichtag : Datum) (sammelbestattung totOderNeugeborenMitMutter : Bool) : Option Bool :=
+  abInKraft stichtag (sammelbestattung || totOderNeugeborenMitMutter)
+
+/-! ## §§ 24 bis 26: Überführung, Sarg, Transportmittel -/
+
+/-- § 24 Abs 1: Darf überführt werden? -/
+def ueberfuehrungZulaessig (stichtag : Datum) (bestattungsunternehmen befundLiegtVor : Bool) : Option Bool :=
+  abInKraft stichtag (bestattungsunternehmen && befundLiegtVor)
+
+/-- Zweck eines Leichentransports. -/
+inductive Zweck where
+  | bestattung
+  | wissenschaft
+  | behoerdlicheObduktion
+  | thanatopraxie
+  | einbalsamierung
+  deriving DecidableEq, Repr
+
+/-- §§ 15 Abs 3, 24 Abs 4: Muss die Überführung beim Bürgermeister angezeigt werden? -/
+def anzeigeNoetig (stichtag : Datum) (z : Zweck) : Option Bool :=
+  abInKraft stichtag <|
+    match z with
+    | .bestattung => true
+    | _ => false
+
+/-- § 24 Abs 3: Ins Ausland braucht es den Leichenpass der Bezirksverwaltungsbehörde. -/
+def leichenpassNoetig (stichtag : Datum) (insAusland : Bool) : Option Bool :=
+  abInKraft stichtag insAusland
+
+/-- Die Bestattungsart für den Sarg (§ 25). -/
+inductive Art where
+  | erde
+  | gruft
+  | feuer
+  deriving DecidableEq, Repr
+
+/-- § 25 Abs 2 bis 4: Ist der Sarg nach Material und Ausführung zulässig? `holz`: Holzsarg; `metallInnensargLoetbar`: Metallsarg
+mit luftdicht verlötbarem Innensarg; `dicht`; `vonAnlageZugelassen`. -/
+def sargZulaessig (stichtag : Datum) (art : Art) (holz metallInnensargLoetbar dicht vonAnlageZugelassen : Bool) :
+    Option Bool :=
+  abInKraft stichtag <|
+    match art with
+    | .erde => holz && dicht
+    | .gruft => metallInnensargLoetbar
+    | .feuer => holz && vonAnlageZugelassen
+
+/-- § 26: Transport nur versargt mit zugelassenem Kraftfahrzeug; bei Abholung aus Haus oder Heim zur Kühlung genügt die
+Bergetransporttrage bis zur Halle oder zum Kühlraum. -/
+def transportZulaessig (stichtag : Datum) (zugelassenesFahrzeug versargt abholungZurKuehlung bergetrage : Bool) : Option Bool :=
+  abInKraft stichtag (zugelassenesFahrzeug && (versargt || (abholungZurKuehlung && bergetrage)))
+
+/-! ## Sätze -/
+
+/-- § 24 Abs 1: Ohne Totenbeschaubefund darf nicht überführt werden. -/
+theorem keine_ueberfuehrung_vor_befund (stichtag : Datum) (h : Datum.le inKraft stichtag = true) (b : Bool) :
+    ueberfuehrungZulaessig stichtag b false = some false := by
+  simp [ueberfuehrungZulaessig, abInKraft, h]
+
+example : ueberfuehrungZulaessig ⟨2026, 1, 1⟩ true false = some false := keine_ueberfuehrung_vor_befund _ (by decide) _
+
+/-- § 25 Abs 3: In der Gruft entscheidet allein der Metallsarg mit verlötbarem Innensarg. -/
+theorem gruft_nur_metall (stichtag : Datum) (h : Datum.le inKraft stichtag = true) (holz m dicht z : Bool) :
+    sargZulaessig stichtag .gruft holz m dicht z = some m := by
+  simp [sargZulaessig, abInKraft, h]
+
+example : sargZulaessig ⟨2026, 1, 1⟩ .gruft true false true true = some false := gruft_nur_metall _ (by decide) _ _ _ _
+
+theorem sarg_faelle_bgld :
+    sargZulaessig ⟨2026, 1, 1⟩ .erde true false true false = some true ∧
+    sargZulaessig ⟨2026, 1, 1⟩ .erde true false false false = some false ∧
+    sargZulaessig ⟨2026, 1, 1⟩ .erde false true true true = some false ∧
+    sargZulaessig ⟨2026, 1, 1⟩ .feuer true false false true = some true ∧
+    sargZulaessig ⟨2026, 1, 1⟩ .feuer true false true false = some false ∧
+    sargZulaessig ⟨2026, 1, 1⟩ .feuer false true true true = some false ∧
+    transportZulaessig ⟨2026, 1, 1⟩ true true false false = some true ∧
+    transportZulaessig ⟨2026, 1, 1⟩ true false true true = some true ∧
+    transportZulaessig ⟨2026, 1, 1⟩ true false true false = some false ∧
+    transportZulaessig ⟨2026, 1, 1⟩ true false false true = some false ∧
+    transportZulaessig ⟨2026, 1, 1⟩ false true false false = some false := by decide
+
+/-- § 23 Abs 5: nur die zwei genannten Ausnahmen. -/
+theorem mischen_nur_ausnahmen (stichtag : Datum) (h : Datum.le inKraft stichtag = true) (a b : Bool) :
+    vermischenZulaessig stichtag a b = some true ↔ a = true ∨ b = true := by
+  simp [vermischenZulaessig, abInKraft, h]
+
+example : vermischenZulaessig ⟨2026, 1, 1⟩ false true = some true :=
+  (mischen_nur_ausnahmen _ (by decide) _ _).2 (Or.inr rfl)
+
+/-- § 19 Abs 3 und 5: Pflicht, Wunsch, keine Pflicht; bei Hauptwohnsitz in einem anderen Land nennt das Gesetz keine
+Gemeinde. -/
+theorem bestattung_faelle_bgld :
+    bestattungsrecht ⟨2026, 1, 1⟩ .leiche true = some .pflicht ∧ bestattungsrecht ⟨2026, 1, 1⟩ .totgeburt true = some .pflicht ∧
+    bestattungsrecht ⟨2026, 1, 1⟩ .koerperteil true = some .keine ∧
+    bestattungsrecht ⟨2026, 1, 1⟩ .koerperteil false = some .pflicht ∧
+    bestattungsrecht ⟨2026, 1, 1⟩ .fehlgeburt false = some .aufWunsch ∧
+    besorgung ⟨2026, 1, 1⟩ true false (.imBurgenland "Güssing") "Jennersdorf" = some .verpflichtete ∧
+    besorgung ⟨2026, 1, 1⟩ false true (.imBurgenland "Güssing") "Jennersdorf" = some .anatomie ∧
+    besorgung ⟨2026, 1, 1⟩ false false (.imBurgenland "Güssing") "Jennersdorf" = some (.gemeinde "Güssing") ∧
+    besorgung ⟨2026, 1, 1⟩ false false .nichtErmittelbar "Jennersdorf" = some (.gemeinde "Jennersdorf") ∧
+    besorgung ⟨2026, 1, 1⟩ false false (.anderswoInOesterreich : Wohnsitz String) "Jennersdorf" = some .nichtGeregelt ∧
+    abholungRechtzeitig ⟨2026, 1, 1⟩ 48 = some true ∧ abholungRechtzeitig ⟨2026, 1, 1⟩ 49 = some false ∧
+    anatomieUebergabeStehtNichtEntgegen ⟨2026, 1, 1⟩ false false = some true ∧
+    anatomieUebergabeStehtNichtEntgegen ⟨2026, 1, 1⟩ true false = some false ∧
+    anatomieUebergabeStehtNichtEntgegen ⟨2026, 1, 1⟩ false true = some false := by decide
+
+theorem bestattung_orte_bgld :
+    aufbahrungZulaessig ⟨2026, 1, 1⟩ .halle false true = some true ∧
+    aufbahrungZulaessig ⟨2026, 1, 1⟩ .kircheImOrtsgebiet false false = some true ∧
+    aufbahrungZulaessig ⟨2026, 1, 1⟩ .bestattungsbetrieb false false = some true ∧
+    aufbahrungZulaessig ⟨2026, 1, 1⟩ .andererOrtTrauerfeier true false = some true ∧
+    aufbahrungZulaessig ⟨2026, 1, 1⟩ .andererOrtTrauerfeier true true = some false ∧
+    aufbahrungZulaessig ⟨2026, 1, 1⟩ .andererOrtTrauerfeier false false = some false ∧
+    aufbahrungZulaessig ⟨2026, 1, 1⟩ .sonst true false = some false ∧
+    fremderSargZulaessig ⟨2026, 1, 1⟩ true true = some true ∧ fremderSargZulaessig ⟨2026, 1, 1⟩ true false = some false ∧
+    fremderSargZulaessig ⟨2026, 1, 1⟩ false true = some false ∧
+    erdbestattungZulaessig ⟨2026, 1, 1⟩ true false true = some true ∧
+    erdbestattungZulaessig ⟨2026, 1, 1⟩ false true true = some true ∧
+    erdbestattungZulaessig ⟨2026, 1, 1⟩ false false true = some false ∧
+    erdbestattungZulaessig ⟨2026, 1, 1⟩ true false false = some false ∧
+    einaescherungZulaessig ⟨2026, 1, 1⟩ true true = some true ∧ einaescherungZulaessig ⟨2026, 1, 1⟩ false true = some false ∧
+    einaescherungZulaessig ⟨2026, 1, 1⟩ true false = some false ∧
+    implantatEntnahmeZulaessig ⟨2026, 1, 1⟩ false true = some true ∧
+    implantatEntnahmeZulaessig ⟨2026, 1, 1⟩ false false = some false ∧
+    urneZulaessig ⟨2026, 1, 1⟩ true true false true = some true ∧ urneZulaessig ⟨2026, 1, 1⟩ true false true true = some false ∧
+    urneZulaessig ⟨2026, 1, 1⟩ false false true true = some true ∧
+    urneZulaessig ⟨2026, 1, 1⟩ false true false true = some false ∧
+    urneZulaessig ⟨2026, 1, 1⟩ true true true false = some false := by decide
+
+theorem transport_faelle_bgld :
+    ueberfuehrungZulaessig ⟨2026, 1, 1⟩ true true = some true ∧ ueberfuehrungZulaessig ⟨2026, 1, 1⟩ false true = some false ∧
+    anzeigeNoetig ⟨2026, 1, 1⟩ .bestattung = some true ∧ anzeigeNoetig ⟨2026, 1, 1⟩ .wissenschaft = some false ∧
+    anzeigeNoetig ⟨2026, 1, 1⟩ .behoerdlicheObduktion = some false ∧ anzeigeNoetig ⟨2026, 1, 1⟩ .thanatopraxie = some false ∧
+    anzeigeNoetig ⟨2026, 1, 1⟩ .einbalsamierung = some false ∧
+    leichenpassNoetig ⟨2026, 1, 1⟩ true = some true ∧ leichenpassNoetig ⟨2026, 1, 1⟩ false = some false ∧
+    ueberfuehrungZulaessig ⟨2018, 12, 31⟩ true true = none := by decide
+
+end AustrianLawLean.BgldLBG.Ueberfuehrung
