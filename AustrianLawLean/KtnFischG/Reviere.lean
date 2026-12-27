@@ -50,6 +50,8 @@ RIS-Abfragen am 27. Dezember 2026. Norm ‚FischereiG Krnt 2000‘ (VwGH, Rechts
 
 ## Nicht modelliert
 
+* § 2 Abs 2 (ausgenommene künstliche Wasseransammlungen für Zucht oder in eingefriedeten Gärten und Anlagen): Alle
+  Funktionen setzen ein Gewässer im Geltungsbereich voraus.
 * § 5 Abs 1, Abs 3 Satz 1 (Gerinne und Altarme), Abs 4 Beilagen nur gezählt (`beilagenVollstaendig`), Abs 5
   (Stellungnahmen), Abs 7 (Bescheid). § 6 Abs 1a (Festlegung von Amts wegen), Abs 2 (Teilung und Zusammenlegung), § 7 Abs 2 bis 4 (Einbeziehung, Anteile,
   Grenzen), § 9 Abs 1 bis 3 (Zuweisung: Ermessen).

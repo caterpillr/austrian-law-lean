@@ -58,6 +58,8 @@ früheren Fassung (Regeldauer zehn, verkürzt mindestens fünf Jahre):
 
 ## Nicht modelliert
 
+* § 2 Abs 2 (ausgenommene künstliche Wasseransammlungen für Zucht oder in eingefriedeten Gärten und Anlagen): Alle
+  Funktionen setzen ein Gewässer im Geltungsbereich voraus.
 * § 13 und § 14 (Ausübung in Eigen- und Gemeinschaftsrevieren, Versteigerung), § 15 Abs 2 (Inhalt nur als
   `schriftlich`), Abs 4 und 5, § 17 Abs 1a (Gleichstellung: Tatsache `euEwr`), Abs 2 Satz 1 und lit c (öffentliche
   Interessen), Abs 3 (juristische Person), § 19 Abs 2 (Fortsetzung durch Mitpächter).
