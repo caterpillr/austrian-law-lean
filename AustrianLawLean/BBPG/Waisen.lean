@@ -1,0 +1,183 @@
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.GehG.Bezuege
+
+/-!
+# Bundesbahn-Pensionsgesetz (BB-PG): Waisenversorgung
+
+Gesetzesnummer `20001457`, Fassung vom 27. Dezember 2026, RIS, CC BY 4.0. Dokumentnummern (NOR): § 16 `NOR40235236`
+(ab 2021-07-01), § 17 `NOR40229515` (ab 2020-12-24), § 66 `NOR40239109`, § 70 `NOR40058627`.
+
+## Zitate
+
+* **§ 16 Abs 1 BB-PG:** „Dem Kind eines verstorbenen Beamten, das das 18. Lebensjahr noch nicht vollendet hat, gebührt ein monatlicher Waisenversorgungsgenuss, wenn der Beamte am Sterbetag Anspruch auf Ruhegenuss gehabt hat oder im Fall der mit Ablauf dieses Tages erfolgten Versetzung in den Ruhestand gehabt hätte. Ein Stiefkind hat nur dann Anspruch auf Waisenversorgungsgenuss, wenn es am Sterbetag des Beamten bei der Bemessung der Kinderzulage zu berücksichtigen gewesen ist.“
+* **§ 16 Abs 2 BB-PG:** „Dem Kind eines verstorbenen Beamten, das das 18., aber noch nicht das 27. Lebensjahr vollendet hat, gebührt auf Antrag ein monatlicher Waisenversorgungsgenuss, solange es sich in einer Schul- oder Berufsausbildung befindet, die seine Arbeitskraft überwiegend beansprucht.“
+* **§ 16 Abs 3 BB-PG:** „Das Studium wird ernsthaft und zielstrebig betrieben, wenn das Kind die vorgesehene Studienzeit pro Studienabschnitt um nicht mehr als ein Semester oder die vorgesehene Ausbildungszeit um nicht mehr als ein Ausbildungsjahr überschreitet. Wird ein Studienabschnitt in der vorgesehenen Studienzeit absolviert, kann einem weiteren Studienabschnitt ein Semester zugerechnet werden.“
+* **§ 16 Abs 4 BB-PG:** „Anspruch ab dem zweiten Studienjahr besteht nur dann, wenn für das vorhergehende Studienjahr die Ablegung einer Teilprüfung einer Diplomprüfung oder eines Rigorosums oder von Prüfungen aus Pflicht- und Wahlfächern des betriebenen Studiums im Gesamtumfang von acht Semesterwochenstunden oder im Ausmaß von 16 ECTS-Punkten nachgewiesen wird.“
+* **§ 16 Abs 5 BB-PG:** „Eine Studienbehinderung von jeweils drei Monaten bewirkt dabei eine Verlängerung des Nachweiszeitraumes um ein Semester.“
+* **§ 16 Abs 8 BB-PG:** „so gelten die Voraussetzungen des Abs. 2 als erfüllt.“
+* **§ 16 Abs 8a BB-PG:** „längstens bis zur Vollendung des 27. Lebensjahres.“
+* **§ 16 Abs 9 BB-PG:** „Dem Kind eines verstorbenen Beamten, das das 18. Lebensjahr vollendet hat, gebührt auf Antrag ein monatlicher Waisenversorgungsgenuss, wenn es seit der Vollendung des 18. Lebensjahres oder seit dem Ablauf des im Abs. 2 genannten Zeitraumes infolge Krankheit oder Behinderung erwerbsunfähig ist.“
+* **§ 16 Abs 10 BB-PG:** „Der Anspruch auf Waisenversorgungsgenuss nach den Abs. 2 und 9 ruht, wenn das Kind a) Einkünfte bezieht, die zur Bestreitung seines angemessenen Lebensunterhaltes ausreichen,“
+* **§ 17 Abs 1 BB-PG:** „Der Waisenversorgungsgenuss beträgt a) für jede Halbwaise 9,96 vH, b) für jede Vollwaise 24,9 vH der sich gemäß § 4 ergebenden Ruhegenussberechnungsgrundlage des Beamten.“
+* **§ 17 Abs 3 BB-PG:** „Ein Stiefkind ist Vollwaise, wenn beide Elternteile aus der das Stiefverhältnis begründenden Ehe oder eingetragenen Partnerschaft gestorben sind; es ist Halbwaise, wenn nur einer dieser Elternteile gestorben ist.“
+* **§ 17 Abs 4 BB-PG:** „so ist auf den monatlichen Waisenversorgungsbezug ein Zwölftel des Betrages anzurechnen, der sich bei Annahme eines jährlichen Ertrages von 4 vH des Abfindungskapitals ergeben würde.“
+* **§ 70 Abs 3 BB-PG:** „Der Waisenversorgungsbezug beträgt für die Halbwaise 24% und für die Vollwaise 36% der Gesamtpension nach § 66 Abs. 5,“
+
+## Geltungsbeginn
+
+Die Funktionen rechnen Tage ab dem 1. Oktober 2021 (`fassungAb`): § 16 Abs 8b (COVID-19) lief am 30. September 2021 aus.
+Davor geben sie `offen` bzw. `none`. § 17 in der Fassung von 2020 (`NOR40020688`) hatte dieselben Sätze.
+
+## Rechtsprechung
+
+Abgefragt am 27. Dezember 2026: `ris.py judikatur "BB-PG §16"` und `§17` (Justiz, Vwgh und Vfgh): keine Rechtssätze.
+
+## Befunde
+
+* **Bei Parallelrechnung gilt ein anderer Satz** (`parallel_doppelt`): Ist die Gesamtpension 83 % der
+  Ruhegenussberechnungsgrundlage, erhält eine Halbwaise nach § 70 Abs 3 genau doppelt so viel wie nach § 17 Abs 1 aus
+  derselben Berechnungsgrundlage. Der Vergleich nimmt diese Höhe der Gesamtpension an; ihre wirkliche Höhe hängt vom
+  Einzelfall ab.
+
+## Nicht modelliert
+
+* § 16 Abs 6 (Hemmung durch Mutterschutz und Kinderbetreuung), Abs 7 (Vorbereitungszeit), Abs 11 und 12 (Einkünfte), Abs 13
+  (Verweis auf § 13 Abs 5 und § 18 Abs 2), Abs 14.
+* § 17 Abs 1 letzter Satz (§ 10 Abs 2 bis 4 sinngemäß: 75 % nach Verurteilung), Abs 2 (Wahlkinder, die nur der Beamte
+  angenommen hat).
+* Ob die Einkünfte zum Lebensunterhalt ausreichen und ob die Ausbildung die Arbeitskraft überwiegend beansprucht: Eingaben.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 16, 17, 70 Abs 3 BB-PG | `parallel_doppelt`, `anrechnung_nie_unter_null`
+
+namespace AustrianLawLean.BBPG.Waisen
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Datum
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.GehG.Bezuege (rundeKaufm)
+
+/-- Erster Tag, den dieses Modul beantwortet. -/
+def fassungAb : Datum := ⟨2021, 10, 1⟩
+
+/-- Sachverhalt für § 16. -/
+structure Kind where
+  geburt : Datum
+  /-- Der Beamte hatte am Sterbetag Anspruch auf Ruhegenuss oder hätte ihn gehabt. -/
+  ruhegenussAnspruch : Bool
+  stiefkind : Bool
+  /-- Am Sterbetag bei der Bemessung der Kinderzulage zu berücksichtigen. -/
+  kinderzulage : Bool
+  antrag : Bool
+  /-- Schul- oder Berufsausbildung, die die Arbeitskraft überwiegend beansprucht (bei Studium samt Abs 3 bis 5). -/
+  ausbildung : Wertung
+  /-- Anspruch auf Familienbeihilfe nach Abs 8. -/
+  familienbeihilfe : Bool
+  /-- Freiwilliges Sozial- oder Umweltschutzjahr, Gedenk-, Friedens- oder Sozialdienst im Ausland (Abs 8a). -/
+  freiwilligendienst : Bool
+  /-- Erwerbsunfähig seit dem 18. Lebensjahr oder dem Ende der Ausbildungszeit (Abs 9). -/
+  erwerbsunfaehig : Wertung
+
+/-- § 16 Abs 1 bis 9: Anspruch auf Waisenversorgungsgenuss am Tag `tag` (ohne Ruhen). Ab dem 18. Geburtstag nur auf
+Antrag; Ausbildung, Familienbeihilfe und Freiwilligendienst reichen nur bis zum 27. Geburtstag, Erwerbsunfähigkeit
+ohne Altersgrenze. -/
+def anspruch (k : Kind) (tag : Datum) : Wertung :=
+  if lt tag fassungAb then .offen
+  else
+    und (ofBool (k.ruhegenussAnspruch && (!k.stiefkind || k.kinderzulage)))
+      (if vollendetAmAnfang k.geburt tag 18 = false then .ja
+       else und (ofBool k.antrag)
+        (oder k.erwerbsunfaehig
+          (if vollendetAmAnfang k.geburt tag 27 then .nein
+           else oder (ofBool (k.familienbeihilfe || k.freiwilligendienst)) k.ausbildung)))
+
+/-- § 16 Abs 10: Ruht der Anspruch? Nur für Ansprüche ab dem 18. Geburtstag (Abs 2 und 9). `einkuenfte`: reichen zum
+angemessenen Lebensunterhalt; `stift`: ein Stift oder Kloster kommt für den Unterhalt auf; `ehegatte`: verheiratet, und
+die Einkünfte des Ehegatten reichen. -/
+def ruht (geburt tag : Datum) (einkuenfte : Wertung) (stift : Bool) (ehegatte : Wertung) : Wertung :=
+  und (ofBool (vollendetAmAnfang geburt tag 18)) (oder einkuenfte (oder (ofBool stift) ehegatte))
+
+/-- § 16 Abs 3: Wird ein Studienabschnitt ernsthaft und zielstrebig betrieben? `ueberschritten` zählt Semester über der
+vorgesehenen Studienzeit dieses Abschnitts, `verlaengerung` die Semester nach Abs 5. Wurde ein früherer Abschnitt in der
+Zeit absolviert, kann ein Semester zugerechnet werden (dann `offen`). -/
+def zielstrebig (ueberschritten verlaengerung : Nat) (frueherInZeit : Bool) : Wertung :=
+  if ueberschritten ≤ 1 + verlaengerung then .ja
+  else if frueherInZeit && decide (ueberschritten ≤ 2 + verlaengerung) then .offen
+  else .nein
+
+/-- § 16 Abs 5: Semester Verlängerung für eine Studienbehinderung von `monate` Monaten (je volle drei Monate eines). -/
+def verlaengerungSemester (monate : Nat) : Nat := monate / 3
+
+/-- § 16 Abs 4 Satz 2: Leistungsnachweis ab dem zweiten Studienjahr: Teilprüfung einer Diplomprüfung oder eines
+Rigorosums, oder Prüfungen im Umfang von acht Semesterwochenstunden oder 16 ECTS-Punkten. -/
+def studiennachweis (teilpruefung : Bool) (semesterwochenstunden ects : Nat) : Bool :=
+  teilpruefung || decide (8 ≤ semesterwochenstunden) || decide (16 ≤ ects)
+
+/-- § 17 Abs 1: Waisenversorgungsgenuss in Cent aus der Ruhegenussberechnungsgrundlage `bg`, kaufmännisch gerundet
+(**Lesart**). -/
+def genuss (bg : Nat) (vollwaise : Bool) : Nat := rundeKaufm (bg * (if vollwaise then 2490 else 996)) 10000
+
+/-- § 70 Abs 3: Bei Parallelrechnung 24 % oder 36 % der Gesamtpension. -/
+def genussParallel (gesamtpension : Nat) (vollwaise : Bool) : Nat :=
+  rundeKaufm (gesamtpension * (if vollwaise then 36 else 24)) 100
+
+/-- § 17 Abs 3: Ist ein Stiefkind Vollwaise? Beide Elternteile der Verbindung, die das Stiefverhältnis begründet, sind tot. -/
+def stiefkindVollwaise (ersterTot zweiterTot : Bool) : Bool := ersterTot && zweiterTot
+
+/-- § 17 Abs 4: Monatlich anzurechnender Betrag aus einer Kapitalabfindung von `kapital` Cent: ein Zwölftel von 4 %
+im Jahr, kaufmännisch gerundet. Er entfällt, wenn das Kapital ohne vorsätzliches Verschulden untergegangen ist. -/
+def kapitalAnteil (kapital : Nat) (ohneVerschuldenUntergegangen : Bool) : Nat :=
+  if ohneVerschuldenUntergegangen then 0 else rundeKaufm (kapital * 4) 1200
+
+/-- § 17 Abs 4: Bezug eines Wahl- oder Stiefkindes nach Anrechnung der wiederkehrenden Unterhaltsleistungen und des
+Kapitalanteils; nie unter null. -/
+def nachAnrechnung (bezug unterhalt anteil : Nat) : Nat := bezug - (unterhalt + anteil)
+
+theorem anrechnung_nie_unter_null (b u a : Nat) : nachAnrechnung b u a ≤ b ∧ (b ≤ u + a → nachAnrechnung b u a = 0) := by
+  unfold nachAnrechnung; omega
+
+/-- Vergleich § 17 Abs 1 mit § 70 Abs 3 bei einer Gesamtpension von 83 % der Berechnungsgrundlage `10000 · n`: die
+Halbwaise erhält nach § 70 das Doppelte. -/
+theorem parallel_doppelt (n : Nat) :
+    genussParallel (8300 * n) false = 2 * genuss (10000 * n) false := by
+  unfold genussParallel genuss rundeKaufm
+  simp only [Bool.false_eq_true, ↓reduceIte]
+  omega
+
+/-- Beispielkind: 2004 geboren, in Ausbildung, mit Antrag. -/
+def musterkind : Kind :=
+  { geburt := ⟨2004, 3, 1⟩, ruhegenussAnspruch := true, stiefkind := false, kinderzulage := true, antrag := true,
+    ausbildung := .ja, familienbeihilfe := false, freiwilligendienst := false, erwerbsunfaehig := .nein }
+
+/-- § 16: Grenzen am 18. und 27. Geburtstag und die einzelnen Wege. -/
+theorem anspruch_beispiele :
+    anspruch { musterkind with antrag := false, ausbildung := .nein } ⟨2022, 2, 28⟩ = .ja ∧
+    anspruch { musterkind with antrag := false } ⟨2022, 3, 1⟩ = .nein ∧
+    anspruch { musterkind with ausbildung := .nein } ⟨2022, 3, 1⟩ = .nein ∧
+    anspruch musterkind ⟨2031, 2, 28⟩ = .ja ∧ anspruch musterkind ⟨2031, 3, 1⟩ = .nein ∧
+    anspruch { musterkind with erwerbsunfaehig := .ja } ⟨2040, 1, 1⟩ = .ja ∧
+    anspruch { musterkind with ausbildung := .nein, familienbeihilfe := true } ⟨2026, 1, 1⟩ = .ja ∧
+    anspruch { musterkind with ausbildung := .nein, freiwilligendienst := true } ⟨2026, 1, 1⟩ = .ja ∧
+    anspruch { musterkind with ausbildung := .offen } ⟨2026, 1, 1⟩ = .offen ∧
+    anspruch { musterkind with stiefkind := true, kinderzulage := false } ⟨2022, 1, 1⟩ = .nein ∧
+    anspruch { musterkind with ruhegenussAnspruch := false } ⟨2022, 1, 1⟩ = .nein ∧
+    anspruch musterkind ⟨2021, 9, 30⟩ = .offen := by decide
+
+/-- § 16 Abs 3 bis 5 und 10, § 17: Beispiele an den Grenzen. -/
+theorem weitere_beispiele :
+    ruht ⟨2004, 3, 1⟩ ⟨2022, 2, 28⟩ .ja true .ja = .nein ∧ ruht ⟨2004, 3, 1⟩ ⟨2022, 3, 1⟩ .nein true .nein = .ja ∧
+    ruht ⟨2004, 3, 1⟩ ⟨2026, 1, 1⟩ .nein false .nein = .nein ∧ ruht ⟨2004, 3, 1⟩ ⟨2026, 1, 1⟩ .offen false .nein = .offen ∧
+    zielstrebig 1 0 false = .ja ∧ zielstrebig 2 0 false = .nein ∧ zielstrebig 2 0 true = .offen ∧
+    zielstrebig 3 0 true = .nein ∧ zielstrebig 2 (verlaengerungSemester 3) false = .ja ∧
+    verlaengerungSemester 2 = 0 ∧ studiennachweis false 7 15 = false ∧ studiennachweis false 8 0 = true ∧
+    studiennachweis false 0 16 = true ∧ studiennachweis true 0 0 = true ∧
+    genuss 300000 false = 29880 ∧ genuss 300000 true = 74700 ∧ genussParallel 249000 false = 59760 ∧
+    genussParallel 249000 true = 89640 ∧ stiefkindVollwaise true false = false ∧ stiefkindVollwaise true true = true ∧
+    kapitalAnteil 3000000 false = 10000 ∧ kapitalAnteil 3000000 true = 0 ∧ nachAnrechnung 29880 5000 10000 = 14880 := by
+  decide
+
+end AustrianLawLean.BBPG.Waisen
