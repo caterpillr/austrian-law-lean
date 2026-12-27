@@ -2979,6 +2979,8 @@ import AustrianLawLean.Gruppen.SteuervertraegeListe
 import AustrianLawLean.Gruppen.Strassenverlauf
 import AustrianLawLean.Gruppen.StrassenverlaufDaten
 import AustrianLawLean.Gruppen.StrassenverlaufPruefung
+import AustrianLawLean.Gruppen.Verkehrsvertraege
+import AustrianLawLean.Gruppen.VerkehrsvertraegeListe
 import AustrianLawLean.Gruppen.VfghKundmachungen
 import AustrianLawLean.Gruppen.VfghKundmachungenDaten
 import AustrianLawLean.Gruppen.VfghKundmachungenPruefung
