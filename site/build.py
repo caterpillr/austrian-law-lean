@@ -2068,6 +2068,7 @@ FRAGEN_GRUPPE = {
     "BestattungGrabStrafen": 1,  # AustrianLawLean/Fragen/BestattungGrabStrafen.lean
     "BestattungNoeRest": 1,  # AustrianLawLean/Fragen/BestattungNoeRest.lean
     "BestattungGrabStmkKtn": 1,  # AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean
+    "BestattungOoeBgldRest": 1,  # AustrianLawLean/Fragen/BestattungOoeBgldRest.lean
     "StudentenheimEntgelt": 3,  # AustrianLawLean/Fragen/StudentenheimEntgelt.lean
     "LandesParteienfoerderungAusbau": 7,  # AustrianLawLean/Fragen/LandesParteienfoerderungAusbau.lean
     "WildschadenWest": 4,  # AustrianLawLean/Fragen/WildschadenWest.lean

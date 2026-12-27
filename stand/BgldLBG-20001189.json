@@ -17,6 +17,7 @@
       "hash_stand": "2026-12-14",
       "dateien": [
         "AustrianLawLean/BgldLBG/Fristen.lean",
+        "AustrianLawLean/BgldLBG/Ueberfuehrung.lean",
         "AustrianLawLean/Fragen/BestattungLaender.lean"
       ]
     },
@@ -32,6 +33,7 @@
       "land": "Burgenland",
       "dateien": [
         "AustrianLawLean/BgldLBG/Grab.lean",
+        "AustrianLawLean/BgldLBG/Totenbeschau.lean",
         "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
       ]
     },
@@ -47,6 +49,7 @@
       "land": "Burgenland",
       "dateien": [
         "AustrianLawLean/BgldLBG/Grab.lean",
+        "AustrianLawLean/BgldLBG/Ueberfuehrung.lean",
         "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
       ]
     },
@@ -76,6 +79,7 @@
       "hash_stand": "2026-12-25",
       "land": "Burgenland",
       "dateien": [
+        "AustrianLawLean/BgldLBG/Anlagen.lean",
         "AustrianLawLean/BgldLBG/Grab.lean",
         "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
       ]
@@ -165,7 +169,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/BgldLBG/Aussen.lean"
+        "AustrianLawLean/BgldLBG/Aussen.lean",
+        "AustrianLawLean/BgldLBG/Ueberfuehrung.lean"
       ],
       "notiz": "Beisetzung außerhalb eines Friedhofes, nicht in Gewässern"
     },
@@ -180,9 +185,332 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/BgldLBG/Aussen.lean"
+        "AustrianLawLean/BgldLBG/Aussen.lean",
+        "AustrianLawLean/BgldLBG/Ueberfuehrung.lean"
       ],
       "notiz": "Abs 5: Verständigung bei Überführung einer Urne"
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40020384",
+      "hash": "sha256:3e2448e53c194792c1be5d56ac89e844d38f8784be9cfef0f19a96e999f7e914",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40020385",
+      "hash": "sha256:88a9c8209ea85a90b80ef52915d95ea1e310db74720cd0104cdcdc32c9af731c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40020386",
+      "hash": "sha256:1cfffb7758640ed8a8702adf5cbde8ef5385eea5024bd9ac4375707afdb3a60d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LBG40020388",
+      "hash": "sha256:bb0fa7dba9d7110f87b18d4934c6af36eafb2ed89fc47c6c47cb1d847d64bf8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG40020389",
+      "hash": "sha256:5a90e9f7952579fe2080a1a29fad637e627531bf093482108d772180bec2aa33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LBG40020390",
+      "hash": "sha256:c04c4d691cbf08c7db6235dfee146e842f78e265d647ba11d413897b0d84cd93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG40020391",
+      "hash": "sha256:a5cf99efb005d8420e09772de8808a866f8d6e3a49a16cf00ad6e738abb896be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LBG40020392",
+      "hash": "sha256:754356531bccc15367aeacd57b65a0709e8f315c8a57abbf1686af334eda96c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LBG40020395",
+      "hash": "sha256:a40cec11317b683655f930d58a871d1e8a936d6898d7490a32908649dce3525f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LBG40020396",
+      "hash": "sha256:f3ba2111f1173420926f7bdf0a4e1bd8b8ff9f97a033cbeeed58a578167c55bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LBG40020397",
+      "hash": "sha256:5e601c8891bb9e82af504710ab690a3b21c9cc721c306385e7bd1ced731b1e88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LBG40020398",
+      "hash": "sha256:fac1ec3ff044f45e2a75182ed69fca9d12c78ba09ee06b0ebd623f2715ee7f04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LBG40020399",
+      "hash": "sha256:0614b6ce39fd4d2d760b100e685855be188a851a882aca7b396c8fc5531c6dba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LBG40020400",
+      "hash": "sha256:f6b799d60a290b7d98db6e5213b5793865306e9fa53f4ed7fd7e4c1dc0977201",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Ueberfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LBG40020401",
+      "hash": "sha256:6e10552cecdd133fc75e7b632431bb759c6310c1513c353765cef532d6a3b4c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Ueberfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LBG40020404",
+      "hash": "sha256:01e1e691e3eee11bd44545ebf362f3e3be2f6f4ba60052c02033d08b94055703",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Ueberfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LBG40020405",
+      "hash": "sha256:915d1d359211929931e2d2a0cc6828cba96e6ccbc47b6d0ebd3d8e429ea7ad8c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Ueberfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LBG40020408",
+      "hash": "sha256:7a58b142aa5e3ff2bf07bbc198e2337a8ba381d23d2e20310dafa01ce307a0d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Ueberfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LBG40020409",
+      "hash": "sha256:00934d4edfa3508b5e927d4737b18d0304e5be2179b3ab3c47ef7ec9806daffb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Ueberfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LBG40020413",
+      "hash": "sha256:0cfb2d6b5e75a01ab4cc38c875a5aee075ee1824f64591fb259933f7a5074706",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LBG40020415",
+      "hash": "sha256:f57e29fc779b4bf6c7293ad546c10f2c8e17aeca6de5b56d6db38cfa56ad4e46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LBG40020416",
+      "hash": "sha256:0cdb9ee6d4a7eacebdf4f61787eda59b3b0cd8f4fc53d9da62ad1378274c77dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LBG40020417",
+      "hash": "sha256:11da22e2c63b4055b3078bc75f0ca6ca4d01998e4ede94853fa9446337523841",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Anlagen.lean"
+      ]
     }
   ]
 }

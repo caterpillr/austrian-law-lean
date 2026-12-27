@@ -925,10 +925,13 @@ import AustrianLawLean.BgldKBBG.Betrieb
 import AustrianLawLean.BgldKBBG.Gruppen
 import AustrianLawLean.BgldKBBG.Personal
 import AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
+import AustrianLawLean.BgldLBG.Anlagen
 import AustrianLawLean.BgldLBG.Aussen
 import AustrianLawLean.BgldLBG.Fristen
 import AustrianLawLean.BgldLBG.Grab
 import AustrianLawLean.BgldLBG.Strafen
+import AustrianLawLean.BgldLBG.Totenbeschau
+import AustrianLawLean.BgldLBG.Ueberfuehrung
 import AustrianLawLean.BgldLSG.Draussen
 import AustrianLawLean.BgldLSG.Hundehaltung
 import AustrianLawLean.BgldLTWO.Wahlrecht
@@ -1998,6 +2001,7 @@ import AustrianLawLean.Fragen.BestattungGrabStmkKtn
 import AustrianLawLean.Fragen.BestattungGrabStrafen
 import AustrianLawLean.Fragen.BestattungLaender
 import AustrianLawLean.Fragen.BestattungNoeRest
+import AustrianLawLean.Fragen.BestattungOoeBgldRest
 import AustrianLawLean.Fragen.BestattungRest
 import AustrianLawLean.Fragen.BestattungUebersicht
 import AustrianLawLean.Fragen.BetraegeDesJahres
@@ -4123,9 +4127,13 @@ import AustrianLawLean.OoeKBBG.Betrieb
 import AustrianLawLean.OoeKBBG.Gruppen
 import AustrianLawLean.OoeKBBG.Kindergartenpflicht
 import AustrianLawLean.OoeKWO.Wahlrecht
+import AustrianLawLean.OoeLBG.Anlagen
 import AustrianLawLean.OoeLBG.Fristen
 import AustrianLawLean.OoeLBG.Grab
+import AustrianLawLean.OoeLBG.Pflicht
 import AustrianLawLean.OoeLBG.Strafen
+import AustrianLawLean.OoeLBG.Totenbeschau
+import AustrianLawLean.OoeLBG.Ueberfuehrung
 import AustrianLawLean.OoeLTWO.Wahlrecht
 import AustrianLawLean.OoeLVBG.Abfertigung
 import AustrianLawLean.OoeLVBG.Arbeitszeit
