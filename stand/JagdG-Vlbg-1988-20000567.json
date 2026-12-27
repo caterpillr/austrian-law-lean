@@ -261,6 +261,90 @@
         "AustrianLawLean/VbgJagdG/Grund.lean"
       ],
       "land": "Vorarlberg"
+    },
+    {
+      "kurz": "JagdG Vlbg 1988",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000567",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LVB40007376",
+      "hash": "sha256:a9d44a3f93d99cd6875cb8bd2ad9b44af518fcc39703b25ea01559e04947a1cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Vlbg 1988",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000567",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LVB40045087",
+      "hash": "sha256:3dc2c69dae3da1a54319c247d620b1e3aa0858633c0bb2e61b3293142177b2c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Vlbg 1988",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000567",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LVB40045700",
+      "hash": "sha256:bcbbb10f5bbbac496a1d4739b5c47f9576a0b84443e897c54c01a7e8b3260494",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Vlbg 1988",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000567",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LVB40045701",
+      "hash": "sha256:77fd163a92a7bb980519df2deed68b9274ec489234a466f3cc01b0000d3d12a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Vlbg 1988",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000567",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LVB40041914",
+      "hash": "sha256:8ce739eb91fd4791275964e6422a17fdcd5685735331e3dac2056971a1eb8312",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Vlbg 1988",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000567",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "LVB40045704",
+      "hash": "sha256:751c157b276f2f4460fa59c0e63178564f19a7a6f81d86f6777007b7fe5cfcb6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgJagdG/Abschuss.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -270,6 +354,22 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/VbgJagdG/Pacht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG Vlbg 1988 §39",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VbgJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG Vlbg 1988 §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VbgJagdG/Abschuss.lean"
       ]
     }
   ]

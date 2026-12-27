@@ -3171,6 +3171,70 @@
       "dateien": [
         "AustrianLawLean/BgldGO/Aufsicht.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG NÖ 1974 §81",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG NÖ 1974 §83",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG NÖ 1974 §84",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG NÖ 1974 §135",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG NÖ 1974 §95",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeJagdG/Verbote.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG OÖ 2024 §45",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG Bgld 2017 §82",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG Bgld 2017 §95",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Verbote.lean"
+      ]
     }
   ]
 }
