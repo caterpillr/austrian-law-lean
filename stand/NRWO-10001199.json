@@ -124,7 +124,8 @@
       "dateien": [
         "AustrianLawLean/BPraesWG/Briefwahl.lean",
         "AustrianLawLean/BPraesWG/Ergebnis.lean",
-        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean",
+        "AustrianLawLean/NRWO/Waehlerverzeichnis.lean"
       ],
       "notiz": "Abs 1 und 2 zitiert"
     },
@@ -361,7 +362,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/BPraesWG/Stimmabgabe.lean"
+        "AustrianLawLean/BPraesWG/Stimmabgabe.lean",
+        "AustrianLawLean/NRWO/Wahlhandlung.lean"
       ]
     },
     {
@@ -374,7 +376,444 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/BPraesWG/Stimmabgabe.lean"
+        "AustrianLawLean/BPraesWG/Stimmabgabe.lean",
+        "AustrianLawLean/NRWO/Wahlhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40129345",
+      "hash": "sha256:0f843830bc57eb9fcf4b2ea50b6af6f8db56c3c202678925b17635020683446f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Ausschluss.lean"
+      ],
+      "historisch": [
+        "NOR12013919"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40250823",
+      "hash": "sha256:cf06db23472c45af35e1394f56829326b5c2efe529e6e64b1349f40a86bd47f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40250824",
+      "hash": "sha256:a64d68639cdfe6ae9eccecd7517f03bcba7313e6dc4085692cb118c6c99c3ba3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40250825",
+      "hash": "sha256:24b067d63949b7a3773c343e60d90bb867d3c921fbb64cbb7b6674126e4211a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40250826",
+      "hash": "sha256:b4aa01214dcf827c1d40223b18af518e251b33099310d71f6a8b0a761689aaae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40188340",
+      "hash": "sha256:030e2a4475a000177ac340167e52edb8188775ab9053cee362190965fa4d7d87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40271264",
+      "hash": "sha256:82fd7389974c084f5b61d3ee0619fee045e16b8ff21b0a9479c78019d4df952c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40250827",
+      "hash": "sha256:adf1ea9d9c67ca828dc94188d873027b1e67120906fe36f482d8e9223b10f4bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40250828",
+      "hash": "sha256:fd04c5b2511da866c528930343bd28a890304a8a3e1f6bc0b8924370fe537925",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40152564",
+      "hash": "sha256:eb42205aa58c3e4c4291ceb86dd0f26dd0b91cdd004803a372f55955f3760d20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40250829",
+      "hash": "sha256:52d75b18a03ba18313c284c59c38c15653a93de25a1f7401eb81f40cd39f138a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40250831",
+      "hash": "sha256:9fdb1badd555580435d27d4cee0020a85ad96615cd5643ec0b4f37f45cc189c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40250832",
+      "hash": "sha256:1f165aa18603c91530323ea4513a792e677e93baf7a2a673879e79255cc375ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR12013934",
+      "hash": "sha256:81a52da8328aa6241b8b21dd1394845da9a393b927a0eea22e3b6a8fd74cf099",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40250839",
+      "hash": "sha256:4155c3b31cd7bea8bbd0e5871ca25c81281d23476716dd0975d4cf8c5eeb9e89",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "bekannt": [
+        "NOR40250853"
+      ],
+      "notiz": "§ 52 Abs 6 und 7 in neuer Fassung ab 1. 1. 2028 (§ 129 Abs 15), in `barrierefreiheit` gerechnet.",
+      "dateien": [
+        "AustrianLawLean/NRWO/Wahlhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR12013950",
+      "hash": "sha256:5aff7ce0867cee52bba487b721f631103653b6c59136ab4a6591ff5c3bca6100",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Wahlhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40250842",
+      "hash": "sha256:377f61e610ec8919e279ec6400c83ba86e0d456c95e73101b3757646aae0fb6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Wahlhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40021151",
+      "hash": "sha256:ce9e30989912e9592d82ac88c8dcfb661162a755a9b1899ba2b2a3d1199b0757",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Wahlhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40271265",
+      "hash": "sha256:89fee7ca8f019bddd5ec3970dff735824b29e450cb074132f3a61460be56866b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Wahlhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40250845",
+      "hash": "sha256:dc136242229e8136c0f64c3f1c47e7371d96b3416a4277adf413a82e51a850a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Wahlhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40152577",
+      "hash": "sha256:932407e52161344a0d0977ec6b28645e1d21d6dbffbebbe82695c2b64ffa3823",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Wahlhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40250847",
+      "hash": "sha256:9546819d2b05a289298189b22dd18789e1caeabe6b4debecb38e487f2eaa07e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Wahlhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40250848",
+      "hash": "sha256:933fce1a91551e8c96ff5749a0aef83a68247ac720711659d1e0facd606e6d07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Wahlhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40256583",
+      "hash": "sha256:6e4a4bdfad787a237c56f617e1e59824ed0915eee350198e5d64784196161d27",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Wahlhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR40250852",
+      "hash": "sha256:d3f005391f25495480a4f5464cdf278e195fd81b7736f3f4b550f679a126c0e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Wahlhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR40250855",
+      "hash": "sha256:887dbbea41014525b8545095fa947a5e1dc530857be2a9739b29276aaa8ee9c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Wahlhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR40088058",
+      "hash": "sha256:d36a6fe637a4703c7b67b2b5af66a15e44c008bb63854b7f904ac1fa056ac3d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Stimmzettel.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR12013977",
+      "hash": "sha256:bf9c67cd650fb2a929d88d7efbf9ab86f2bc47e78eeb8981d9db39c810c1907f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Stimmzettel.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40256584",
+      "hash": "sha256:d74bee9db0b7c36a8489191c6c3554d1c6976906e3ea3957d61e856fab2d4c45",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Stimmzettel.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40152584",
+      "hash": "sha256:7ebf6d2533cf124d09358a989d7f2de24e384910c3653c97d6fc7af0adea02a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Stimmzettel.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR40148879",
+      "hash": "sha256:9be0d51cbc03a658be03ef5dbb35a6463c387c67640ca9cc9c8d5a8ed1eedd7b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Stimmzettel.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR12013988",
+      "hash": "sha256:a8ecfe8380f46ab491763787abb9f131a5595e2028a045a2c3c2874a210c689f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Stimmzettel.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR40250854",
+      "hash": "sha256:2bb4f720554946e9b9450ae6da6029d0f943c4244433e2e9571bcb51b157eae5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NRWO/Wahlhandlung.lean"
       ]
     }
   ],
@@ -396,6 +835,62 @@
         "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
       ],
       "notiz": "WI11/2022 (§ 123 NRWO über § 24 Abs 1 BPräsWG; Postlauf und Wochenende)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NRWO §22",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/NRWO/Ausschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NRWO §28",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/NRWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NRWO §30",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/NRWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NRWO §32",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/NRWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NRWO §66",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/NRWO/Wahlhandlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NRWO §78",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/NRWO/Stimmzettel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NRWO §81",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/NRWO/Stimmzettel.lean"
+      ]
     }
   ]
 }
