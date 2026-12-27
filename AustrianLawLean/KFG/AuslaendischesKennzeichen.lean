@@ -248,6 +248,11 @@ theorem monat_ausreise_hilft_nicht (e l1 l2 h : Datum) (g : Bool) (h1 : Datum.lt
     darfFahren .wohntHier .nein ⟨false, e, l1⟩ g h = darfFahren .wohntHier .nein ⟨false, e, l2⟩ g h := by
   simp [darfFahren, h1, h2, standortHier, Wertung.nicht, beiStandortHier, monatsende, zehnMonate]
 
+/-- **Grenztage:** Vor dem 24. April 2014 galt für die Ausreise eine andere Regel, das Modell antwortet dafür nicht. Ein ukrainisches Auto, das am 30. Juli 2026 einreiste, fällt noch unter das Übergangsjahr. -/
+theorem auslandsauto_grenztage :
+    darfFahren .wohntHier .nein ⟨false, ⟨2014, 4, 10⟩, ⟨2014, 4, 10⟩⟩ false ⟨2014, 4, 23⟩ = none ∧ darfFahren .wohntHier .nein ⟨false, ⟨2014, 4, 10⟩, ⟨2014, 4, 10⟩⟩ false ⟨2014, 4, 24⟩ = some .ja ∧
+    jahresende ⟨true, ⟨2024, 1, 1⟩, ⟨2026, 7, 30⟩⟩ = ⟨2027, 7, 30⟩ ∧ jahresende ⟨true, ⟨2024, 1, 1⟩, ⟨2026, 7, 29⟩⟩ = ⟨2027, 7, 30⟩ ∧ anerkannt .andererStaat true false ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = true := by decide +kernel
+
 /-- **Gäste:** Wer im Ausland wohnt, darf ein Jahr lang fahren. Nach einer neuen Einreise am 1. Februar 2028 läuft ein neues Jahr. -/
 theorem gast_ein_jahr :
     darfFahren .wohntImAusland .nein auto false ⟨2028, 3, 10⟩ = some .ja ∧ darfFahren .wohntImAusland .nein auto false ⟨2028, 3, 11⟩ = some .nein ∧

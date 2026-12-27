@@ -189,7 +189,7 @@ theorem pickerl_ermaechtigung_ist_recht (b : Betrieb) (h : voraussetzungen b = t
   simp [pickerlErmaechtigung, ueberpruefungErmaechtigung, h]
 
 /-- **Jede Voraussetzung zählt.** Ein Händler ohne Werkstatt bekommt keine Ermächtigung. -/
-theorem ermaechtigung_beispiele :
+theorem pickerl_ermaechtigung_voraussetzungen :
     pickerlErmaechtigung werkstatt = true ∧ pickerlErmaechtigung { werkstatt with wer := .andere } = false ∧ pickerlErmaechtigung { werkstatt with geeignetesPersonal := false } = false ∧
     pickerlErmaechtigung { werkstatt with einrichtungen := false } = false ∧ pickerlErmaechtigung { werkstatt with vertrauenswuerdig := false } = false ∧ pickerlErmaechtigung { werkstatt with wer := .verein } = true := by decide
 

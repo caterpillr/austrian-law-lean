@@ -133,7 +133,7 @@ theorem versicherungsbestaetigung_fuenf_tage : bestaetigungBis ⟨2027, 3, 1⟩ 
 theorem versicherungsbestaetigung_ein_jahr :
     bestaetigungVerwendbar ⟨2027, 3, 1⟩ ⟨2027, 2, 20⟩ ⟨2028, 3, 1⟩ = .ja ∧ bestaetigungVerwendbar ⟨2027, 3, 1⟩ ⟨2027, 2, 20⟩ ⟨2028, 3, 2⟩ = .nein ∧ bestaetigungVerwendbar ⟨2027, 3, 1⟩ ⟨2027, 2, 20⟩ ⟨2027, 2, 28⟩ = .nein ∧
     bestaetigungVerwendbar ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ ⟨2028, 3, 15⟩ = .ja ∧ bestaetigungVerwendbar ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ ⟨2028, 3, 16⟩ = .nein ∧ bestaetigungVerwendbar ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ ⟨2027, 3, 14⟩ = .nein ∧
-    bestaetigungVerwendbar ⟨2027, 3, 1⟩ ⟨2027, 2, 20⟩ ⟨2027, 3, 1⟩ = .ja ∧ bestaetigungVerwendbar ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ ⟨2027, 3, 15⟩ = .ja ∧ bestaetigungVerwendbar ⟨2019, 4, 1⟩ ⟨2019, 4, 1⟩ ⟨2020, 4, 2⟩ = .offen := by decide +kernel
+    bestaetigungVerwendbar ⟨2027, 3, 1⟩ ⟨2027, 2, 20⟩ ⟨2027, 3, 1⟩ = .ja ∧ bestaetigungVerwendbar ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ ⟨2027, 3, 15⟩ = .ja ∧ bestaetigungVerwendbar ⟨2019, 4, 1⟩ ⟨2019, 4, 1⟩ ⟨2020, 4, 2⟩ = .offen ∧ bestaetigungVerwendbar ⟨2019, 3, 13⟩ ⟨2019, 3, 13⟩ ⟨2020, 3, 14⟩ = .nein := by decide +kernel
 
 /-- **Melden:** Das Vertragsende muss der Versicherer melden, den Prämienverzug kann er melden. -/
 theorem versicherer_melden :
