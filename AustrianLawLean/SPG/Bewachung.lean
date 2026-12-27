@@ -12,11 +12,14 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Rechtsprechung
 
-Gesucht in der Judikatur des OGH und des VwGH nach §§ 48, 48a und 49 SPG. Es gab keine einschlägigen Treffer.
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 48, 48a und 49 SPG.
+
+* **VfGH B1499/00** (Dokumentnummer `JFR_09989075_00B01499_01`), zu § 48a: Die Behörde muss darlegen, dass die Überwachung »im Interesse der Aufrechterhaltung der öffentlichen Ruhe, Ordnung und Sicherheit gelegen ist«. Ob ein Veranstalter die Auflagen des Veranstaltungsrechts einhält, überwacht das Land.
+* **VfGH V15/2014** (`ECLI:AT:VFGH:2014:V15.2014`), Vermummungsverbot nach § 49: zurückgewiesen, ohne Aussage zu den Voraussetzungen der Verordnung.
 
 ## Befunde
 
-* **Personenschutz ablehnen** (`spg_bewachung_ablehnen`): Bei Sachen gibt das Gesetz dem Eigentümer dieses Recht. Zu bedrohten Menschen sagt es nichts, daher `offen`. Das Betreten der Wohnung können sie jedenfalls verweigern.
+* **Personenschutz ablehnen** (`spg_bewachung_ablehnen`): Bei Sachen gibt das Gesetz dem Eigentümer dieses Recht, bei völkerrechtlicher Verpflichtung dem Völkerrechtssubjekt nach Maßgabe der Rechtsvorschriften. Zu bedrohten Menschen sagt es nichts, daher `offen`. In nicht öffentliche Räume darf die Polizei zum Bewachen nur mit Zustimmung dessen, der darüber verfügt.
 * **Kein Anspruch auf Bewachung:** § 48 ermächtigt die Polizei. Ob sie nach § 22 schützen muss, regelt ein anderes Modul (`SPG.VorbeugenderSchutz`).
 * **Keine neuen Befugnisse durch Verordnung** (`spg_notverordnung`): Auch in einer Katastrophe darf die Verordnung der Polizei nur geben, was das Gesetz schon kennt.
 
@@ -26,7 +29,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 48, 48a und 49 SPG. Es g
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder.
+* Das Modell gibt die geltende Fassung wieder. §§ 48 und 49 gelten so seit 1. Mai 1993, § 48a seit 1. August 1996.
 
 ## Nicht modelliert
 
@@ -35,7 +38,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 48, 48a und 49 SPG. Es g
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 48, 48a, 49 SPG | `spg_bewachung`, `spg_bewachung_ablehnen`, `spg_bewachung_betreten`, `spg_ueberwachung_veranstaltung`, `spg_notverordnung`
+-- Modultabelle: §§ 48, 48a, 49 SPG, VfGH B1499/00 | `spg_bewachung`, `spg_bewachung_ablehnen`, `spg_bewachung_betreten`, `spg_ueberwachung_veranstaltung`, `spg_notverordnung`
 
 namespace AustrianLawLean.SPG.Bewachung
 
@@ -68,28 +71,20 @@ def Bewacht.erlaubt : Bewacht → Wertung
   | .mensch w | .staatsorgan w | .sacheGrossesAusmass w | .voelkerrecht w => w
   | .sacheUngeschuetzt droht selbst sicherstellbar => und droht (und (nicht selbst) (nicht sicherstellbar))
 
-/-- Wer die Bewachung nicht will. -/
-inductive Wer where
-  | bewachterMensch
-  | eigentuemer
-  | voelkerrechtssubjekt
-  deriving DecidableEq, Repr
-
-/-- § 48 Abs 5 Satz 2: Kann er die Bewachung selbst ablehnen? Beim Völkerrechtssubjekt nur nach Maßgabe der Rechtsvorschriften, daher `offen`. Zum bewachten Menschen sagt § 48 nichts, auch das ist `offen`.
+/-- § 48 Abs 5 Satz 2: Kann der, den es angeht, die Bewachung ablehnen? Bei Sachen der Eigentümer. Bei völkerrechtlicher Verpflichtung das Völkerrechtssubjekt, aber nur nach Maßgabe der Rechtsvorschriften, daher `offen`. Zum bewachten Menschen und zum Staatsorgan sagt § 48 nichts, auch das ist `offen`.
     * @key p48/abs5/satz2
     * @key p48/abs5/z1
     * @key p48/abs5/z2
     * @key p48/abs5/s1 -/
-def Bewacht.kannAblehnen (b : Bewacht) (wer : Wer) : Wertung := match b, wer with
-  | .sacheGrossesAusmass _, .eigentuemer | .sacheUngeschuetzt .., .eigentuemer => ja
-  | .voelkerrecht _, .voelkerrechtssubjekt | _, .bewachterMensch => offen
-  | _, _ => nein
+def Bewacht.kannAblehnen : Bewacht → Wertung
+  | .sacheGrossesAusmass _ | .sacheUngeschuetzt .. => ja
+  | .mensch _ | .staatsorgan _ | .voelkerrecht _ => offen
 
 /-- § 48 Abs 5 Satz 1: Darf die Polizei zum Bewachen auf das Grundstück oder in den Raum?
     * @key p48/abs5/satz1 -/
 def betretenZumBewachen (allgemeinZugaenglich zustimmung : Bool) : Bool := allgemeinZugaenglich || zustimmung
 
-/-- § 48a: Muss die Behörde die Überwachung eines Vorhabens, etwa einer Veranstaltung, mit Bescheid anordnen? Ein Antrag des Veranstalters ist nicht nötig.
+/-- § 48a: Muss die Behörde die Überwachung eines Vorhabens, etwa einer Veranstaltung, mit Bescheid anordnen? Ein Antrag des Veranstalters ist nicht nötig. Erforderlich ist sie nur für die öffentliche Ruhe, Ordnung und Sicherheit, nicht um Auflagen des Veranstaltungsrechts zu kontrollieren (VfGH B1499/00).
     * @key p48a/t1 -/
 def ueberwachungAnordnen (besondereUeberwachungErforderlich gebuehrVoraussetzungen : Wertung) : Wertung := und besondereUeberwachungErforderlich gebuehrVoraussetzungen
 
@@ -124,9 +119,8 @@ theorem spg_bewachung :
 
 /-- Befund: Der Eigentümer kann die Bewachung seiner Sache ablehnen. Für den bedrohten Menschen regelt das Gesetz es nicht. -/
 theorem spg_bewachung_ablehnen :
-    (Bewacht.sacheGrossesAusmass ja).kannAblehnen .eigentuemer = ja ∧ (Bewacht.sacheUngeschuetzt ja nein nein).kannAblehnen .eigentuemer = ja ∧
-    (Bewacht.mensch ja).kannAblehnen .bewachterMensch = offen ∧ (Bewacht.staatsorgan ja).kannAblehnen .bewachterMensch = offen ∧ (Bewacht.mensch ja).kannAblehnen .eigentuemer = nein ∧
-    (Bewacht.voelkerrecht ja).kannAblehnen .voelkerrechtssubjekt = offen ∧ (Bewacht.voelkerrecht ja).kannAblehnen .bewachterMensch = offen := by
+    (Bewacht.sacheGrossesAusmass ja).kannAblehnen = ja ∧ (Bewacht.sacheUngeschuetzt ja nein nein).kannAblehnen = ja ∧ (Bewacht.mensch ja).kannAblehnen = offen ∧
+    (Bewacht.staatsorgan ja).kannAblehnen = offen ∧ (Bewacht.voelkerrecht ja).kannAblehnen = offen := by
   decide
 
 /-- In nicht allgemein zugängliche Räume darf die Polizei zum Bewachen nur mit Zustimmung. -/

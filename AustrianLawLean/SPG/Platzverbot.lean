@@ -14,7 +14,12 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Rechtsprechung
 
-Gesucht in der Judikatur des OGH und des VwGH nach §§ 36, 36a, 36b und 37 SPG, des VfGH nach § 36. Zu §§ 36a, 36b und 37 gab es keine Treffer.
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 36, 36a, 36b und 37 SPG. Zu §§ 36a und 36b gab es keine Treffer, zu § 37 nur solche des VfGH.
+
+* **VfGH V224/2025 ua** (Dokumentnummer `JFR_20260615_25V00224_01`), Schirennen in Gurgl: § 36 Abs 1 »dient nicht dazu, Veranstaltungen vor zu erwartenden bloßen Störungen durch Dritte« zu schützen, die keine allgemeine Gefahr sind. Viele Besucher und winterliche Verhältnisse genügen nicht. Ebenso VfGH V119/2024 (Dokumentnummer `JFR_20250625_24V00119_01`) zu einem Konzert in Ischgl.
+* **VfGH V105/2014** (`ECLI:AT:VFGH:2015:V105.2014`): Ein Platzverbot trifft unterschiedslos jede Person. Sachliche Ausnahmen sind zulässig, etwa für Rettung und Anrainer. § 36 Abs 1 erlaubt nicht, »ein Platzverbot genau an dem Ort, an dem die (allenfalls zu schützende) Versammlung selbst stattfindet, zu verhängen«.
+* **VfGH V1/2018** (`ECLI:AT:VFGH:2018:V1.2018`), Protestcamp an der Mur: § 37 gilt nur, »wenn jedenfalls keine Versammlung vorliegt«. Auch ein Camp, das Bauarbeiten blockiert, kann eine Versammlung sein.
+* **VfGH V433/2020** (Dokumentnummer `JFR_20210309_20V00433_01`), Technische Universität Wien: Auch die Zusammenkunft im Festsaal war eine Versammlung. Die Verordnung nach § 37 war gesetzwidrig.
 
 * **VwGH 96/01/0596** (Dokumentnummer `JWR_1996010596_20000629X01`): »Allein daraus, dass ein Sicherheitswacheorgan eine Aufforderung zum Verlassen einer Örtlichkeit ausspricht«, folgt noch keine Wegweisung. Der VwGH zieht dafür § 36 als Parallele heran.
 
@@ -24,18 +29,21 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 36, 36a, 36b und 37 SPG,
 * **Taschenmesser und Flaschen** (`spg_waffenverbotszone`): Verboten sind auch Gegenstände, die keine Waffen sind, aber nach den Umständen der Gewalt dienen sollen. Ein Messer für die Jause gehört nicht dazu.
 * **Für Gegenstände, die keine Waffen sind, gilt die Ausnahme für Beruf und Bewilligung nicht** (`spg_waffenverbotszone`): § 36b Abs 1 Satz 2 nennt nur Waffen.
 * **Schutzzone heißt nicht Sperrzone** (`spg_schutzzone_betreten`): Ohne Betretungsverbot darf jeder hinein. Das Verbot endet spätestens mit Ablauf des 30. Tages.
-* **Räumung sechs Stunden, Platzverbot drei Monate** (`spg_sperren_dauer`).
+* **Räumung sechs Stunden, Platzverbot drei Monate** (`spg_sperren_dauer`). Fällt der Grund früher weg, muss die Behörde die Verordnung vorher aufheben (`spg_sperren_aufheben`).
+* **Protestcamp oder Hörsaalbesetzung** (`spg_besetzung`): Ist die Aktion eine Versammlung, darf die Behörde sie nicht nach § 37 auflösen.
+* **Konzert oder Schirennen** (`spg_platzverbot`): Große Veranstaltungen allein rechtfertigen kein Platzverbot. Es braucht Tatsachen, die für Straftaten mit großer Gefahr sprechen.
 
 ## Auslegung
 
 * **Letzter Tag:** Die Verordnung tritt drei oder sechs Monate „nach ihrem Wirksamwerden“ außer Kraft. Am Tag, an dem die Frist abläuft, kommt es auf die Uhrzeit an; das Modell antwortet dort `offen`.
+* **48 Stunden für die Überprüfung:** § 36a Abs 4 sagt nicht, ob sie ab der Anordnung oder ab der Mitteilung an die Behörde laufen. Das Modell sagt `ja`, wenn beide Lesarten eingehalten sind, `nein`, wenn keine eingehalten ist, und dazwischen `offen`.
 * **Neue Verordnung:** Ob die Behörde sofort eine neue Verordnung mit gleichem Inhalt erlassen darf, sagt das Gesetz nicht ausdrücklich. Die Voraussetzungen müssen jedenfalls neu vorliegen.
 * **Betretungsverbot in der Schutzzone:** Es bezieht sich auf die Zone. Endet sie früher, endet nach dem Modell auch das Verbot.
 * **Verboten oder nicht:** Das Modell setzt voraus, dass die Verordnung gültig kundgemacht ist.
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder.
+* Das Modell gibt die geltende Fassung wieder. §§ 36 und 37 gelten so seit 1. Mai 1993, § 36a seit 1. Jänner 2023, § 36b seit 15. August 2018.
 
 ## Nicht modelliert
 
@@ -47,7 +55,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 36, 36a, 36b und 37 SPG,
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 36, 36a, 36b, 37 SPG | `spg_platzverbot`, `spg_sperren_dauer`, `spg_schutzzone`, `spg_schutzzone_betreten`, `spg_schutzzone_pruefung`, `spg_waffenverbotszone`, `spg_waffenverbotszone_durchsuchen`, `spg_besetzung`
+-- Modultabelle: §§ 36, 36a, 36b, 37 SPG | `spg_platzverbot`, `spg_sperren_dauer`, `spg_sperren_aufheben`, `spg_schutzzone`, `spg_schutzzone_betreten`, `spg_schutzzone_pruefung`, `spg_waffenverbotszone`, `spg_waffenverbotszone_durchsuchen`, `spg_besetzung`
 
 namespace AustrianLawLean.SPG.Platzverbot
 
@@ -105,12 +113,7 @@ inductive Hoechstdauer where
   | stunden (n : Nat)
   deriving DecidableEq, Repr
 
-/-- § 36 Abs 3 Satz 3, Abs 4 Satz 3, § 36a Abs 2 Satz 4, § 36b Abs 2 Satz 4, § 37 Abs 1 letzter Satz: Wie lange gilt die Verordnung höchstens? Fällt die Gefahr früher weg, muss die Behörde sie vorher aufheben.
-    * @key p36/abs3/satz3
-    * @key p36/abs4/satz3
-    * @key p36a/abs2/satz4
-    * @key p36b/abs2/satz4
-    * @key p37/abs1/s1/satz2 -/
+/-- § 36 Abs 3 Satz 3, Abs 4 Satz 3, § 36a Abs 2 Satz 4, § 36b Abs 2 Satz 4, § 37 Abs 1 letzter Satz: Wie lange gilt die Verordnung höchstens? -/
 def Verordnung.hoechstens : Verordnung → Hoechstdauer
   | .platzverbot | .waffenverbotszone => .monate 3
   | .schutzzone => .monate 6
@@ -122,6 +125,28 @@ def Verordnung.giltAm (v : Verordnung) (wirksam tag : Datum) : Wertung :=
   else match v.hoechstens with
     | .monate n => if lt tag (plusMonate wirksam n) then ja else if tag = plusMonate wirksam n then offen else nein
     | .stunden _ => if le tag (folgetag wirksam) then offen else nein
+
+/-- Was an einem Tag mit der Verordnung ist. -/
+inductive Geltung where
+  | gilt
+  /-- Die Behörde muss sie aufheben, weil der Grund weggefallen ist. Bis dahin steht sie noch in Kraft. -/
+  | aufzuheben
+  /-- Noch nicht oder nicht mehr in Kraft. -/
+  | nichtInKraft
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 36 Abs 3 Satz 3, Abs 4 Satz 3, § 36a Abs 2 Satz 4, § 36b Abs 2 Satz 4, § 37 Abs 1 letzter Satz: Gilt die Verordnung an diesem Tag, und muss die Behörde sie aufheben? `grundBesteht`: Die Gefahr oder Gefährdung besteht noch oder ist weiter zu befürchten, bei § 37 der Grund der Auflösung.
+    * @key p36/abs3/satz3
+    * @key p36/abs4/satz3
+    * @key p36a/abs2/satz4
+    * @key p36b/abs2/satz4
+    * @key p37/abs1/s1/satz2 -/
+def Verordnung.geltung (v : Verordnung) (wirksam tag : Datum) (grundBesteht : Wertung) : Geltung := match v.giltAm wirksam tag, grundBesteht with
+  | .nein, _ => .nichtInKraft
+  | .ja, .ja => .gilt
+  | .ja, .nein => .aufzuheben
+  | _, _ => .offen
 
 /-! ## Schutzzone -/
 
@@ -166,9 +191,10 @@ def darfHinein (zoneGilt : Wertung) (verbot : Option Betretungsverbot) (tag : Da
   | none => ja
   | some b => nicht (und zoneGilt (ofBool (!b.aufgehoben && le b.anordnung tag && le tag b.letzterTag)))
 
-/-- § 36a Abs 4 Satz 1: Hat die Behörde das Betretungsverbot rechtzeitig überprüft? `stunden`: seit sie davon erfahren hat.
+/-- § 36a Abs 4 Satz 1: Hat die Behörde das Betretungsverbot rechtzeitig überprüft? `seitAnordnung`, `seitMitteilung`: Stunden bis zur Überprüfung, gerechnet ab der Anordnung und ab der Mitteilung an die Behörde. `offen`, wo die zwei Lesarten auseinandergehen.
     * @key p36a/abs4/satz1 -/
-def rechtzeitigGeprueft (stunden : Nat) : Bool := decide (stunden ≤ 48)
+def rechtzeitigGeprueft (seitAnordnung seitMitteilung : Nat) : Wertung :=
+  if seitAnordnung ≤ 48 && seitMitteilung ≤ 48 then ja else if seitAnordnung ≤ 48 || seitMitteilung ≤ 48 then offen else nein
 
 /-- § 36a Abs 4 Satz 2: Muss die Behörde das Betretungsverbot sofort aufheben und das mitteilen?
     * @key p36a/abs4/satz2 -/
@@ -198,10 +224,13 @@ def Mitgefuehrt.verboten : Mitgefuehrt → Wertung
     * @key p36b/abs3/satz1 -/
 def darfDurchsuchen (zoneGilt dringenderVerdacht verhaeltnismaessig : Wertung) : Wertung := und zoneGilt (und dringenderVerdacht verhaeltnismaessig)
 
-/-- § 36b Abs 3 Satz 2 und 3: Darf die Polizei den Gegenstand sicherstellen? Der Betroffene muss darüber eine Bescheinigung bekommen.
-    * @key p36b/abs3/satz2
-    * @key p36b/abs3/satz3 -/
+/-- § 36b Abs 3 Satz 2: Darf die Polizei den Gegenstand sicherstellen?
+    * @key p36b/abs3/satz2 -/
 def darfSicherstellen (zoneGilt : Wertung) (m : Mitgefuehrt) : Wertung := und zoneGilt m.verboten
+
+/-- § 36b Abs 3 Satz 3: Ist die Sicherstellung ganz nach dem Gesetz abgelaufen? Dazu gehört, dass der Betroffene eine Bescheinigung bekommen hat.
+    * @key p36b/abs3/satz3 -/
+def richtigSichergestellt (zoneGilt : Wertung) (m : Mitgefuehrt) (bescheinigt : Bool) : Wertung := und (darfSicherstellen zoneGilt m) (ofBool bescheinigt)
 
 /-! ## Besetzung -/
 
@@ -248,6 +277,14 @@ theorem spg_sperren_dauer :
     Verordnung.raeumung.giltAm ⟨2026, 9, 1⟩ ⟨2026, 9, 2⟩ = offen ∧ Verordnung.raeumung.giltAm ⟨2026, 9, 1⟩ ⟨2026, 9, 3⟩ = nein := by
   decide +kernel
 
+/-- Befund: Sobald der Grund weggefallen ist, muss die Behörde die Verordnung aufheben, auch vor Ablauf der Höchstdauer. -/
+theorem spg_sperren_aufheben :
+    let v : Verordnung := .platzverbot
+    v.geltung ⟨2026, 9, 1⟩ ⟨2026, 9, 20⟩ ja = .gilt ∧ v.geltung ⟨2026, 9, 1⟩ ⟨2026, 9, 20⟩ nein = .aufzuheben ∧ v.geltung ⟨2026, 9, 1⟩ ⟨2026, 9, 20⟩ offen = .offen ∧
+    v.geltung ⟨2026, 9, 1⟩ ⟨2026, 12, 2⟩ ja = .nichtInKraft ∧ v.geltung ⟨2026, 9, 1⟩ ⟨2026, 12, 1⟩ ja = .offen ∧ v.geltung ⟨2026, 9, 1⟩ ⟨2026, 8, 31⟩ nein = .nichtInKraft ∧
+    Verordnung.raeumung.geltung ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ nein = .offen := by
+  decide +kernel
+
 /-- Höchstens 150 Meter, und nur, wo überwiegend Minderjährige bedroht sind. -/
 theorem spg_schutzzone :
     let s : Schutzobjekt := ⟨ja, 150, ja⟩
@@ -263,10 +300,10 @@ theorem spg_schutzzone_betreten :
     darfHinein ja (some { b with bekanntGegebenBis := ⟨2027, 3, 8⟩ }) ⟨2027, 3, 8⟩ = nein ∧ darfHinein ja (some { b with bekanntGegebenBis := ⟨2027, 3, 8⟩ }) ⟨2027, 3, 9⟩ = ja := by
   decide +kernel
 
-/-- Das Betretungsverbot braucht eine geltende Zone, eine Prognose und Verhältnismäßigkeit. Die Behörde muss es binnen 48 Stunden prüfen. -/
+/-- Das Betretungsverbot braucht eine geltende Zone, eine Prognose und Verhältnismäßigkeit. Die Behörde muss es binnen 48 Stunden prüfen; ab wann sie laufen, ist offen. -/
 theorem spg_schutzzone_pruefung :
     darfBetretenVerbieten ja ja ja = ja ∧ darfBetretenVerbieten nein ja ja = nein ∧ darfBetretenVerbieten ja nein ja = nein ∧ darfBetretenVerbieten ja ja nein = nein ∧
-    rechtzeitigGeprueft 48 = true ∧ rechtzeitigGeprueft 49 = false ∧ mussAufheben nein = ja ∧ mussAufheben ja = nein ∧ mussAufheben offen = offen := by
+    rechtzeitigGeprueft 48 48 = ja ∧ rechtzeitigGeprueft 49 48 = offen ∧ rechtzeitigGeprueft 48 49 = offen ∧ rechtzeitigGeprueft 49 49 = nein ∧ mussAufheben nein = ja ∧ mussAufheben ja = nein ∧ mussAufheben offen = offen := by
   decide
 
 /-- Befund: Eine Waffe ist in der Zone verboten, außer im Beruf oder mit Bewilligung. Ein anderer Gegenstand ist verboten, wenn er der Gewalt dienen soll; die Ausnahmen helfen dann nicht. -/
@@ -276,10 +313,11 @@ theorem spg_waffenverbotszone :
     (Mitgefuehrt.gegenstand ja offen).verboten = offen ∧ waffenverbotErlaubt true ja = ja ∧ waffenverbotErlaubt false ja = nein ∧ waffenverbotErlaubt true nein = nein := by
   decide
 
-/-- Durchsucht wird nur bei dringendem Verdacht, nicht jeder. Sichergestellt wird nur, was verboten ist. -/
+/-- Durchsucht wird nur bei dringendem Verdacht, nicht jeder. Sichergestellt wird nur, was verboten ist, und nur gegen Bescheinigung. -/
 theorem spg_waffenverbotszone_durchsuchen :
     darfDurchsuchen ja ja ja = ja ∧ darfDurchsuchen ja nein ja = nein ∧ darfDurchsuchen nein ja ja = nein ∧ darfDurchsuchen ja ja nein = nein ∧
-    darfSicherstellen ja (.waffe nein nein) = ja ∧ darfSicherstellen ja (.waffe ja nein) = nein ∧ darfSicherstellen nein (.waffe nein nein) = nein := by
+    darfSicherstellen ja (.waffe nein nein) = ja ∧ darfSicherstellen ja (.waffe ja nein) = nein ∧ darfSicherstellen nein (.waffe nein nein) = nein ∧
+    richtigSichergestellt ja (.waffe nein nein) true = ja ∧ richtigSichergestellt ja (.waffe nein nein) false = nein ∧ richtigSichergestellt ja (.waffe ja nein) true = nein := by
   decide
 
 /-- Eine Besetzung muss die Behörde auflösen, wenn die Ordnung es verlangt oder der Besitzer bei einem schweren Eingriff. Bei Duldung oder einer Versammlung gilt § 37 nicht. -/

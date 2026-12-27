@@ -13,7 +13,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Rechtsprechung
 
-Gesucht in der Judikatur des OGH und des VwGH nach §§ 45, 46 und 47 SPG, des VfGH nach § 45.
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 45, 46 und 47 SPG.
 
 * **VwGH 2008/09/0075** (`ECLI:AT:VWGH:2011:2008090075.X08`): »die Verweigerung des Verrichtens der Notdurft in der Polizeiwachstube« entspricht nicht dem Gesetz. Im entschiedenen Fall hatte die Polizei den Wunsch aber nicht erkennen können.
 
@@ -38,7 +38,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 45, 46 und 47 SPG, des V
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder.
+* Das Modell gibt die geltende Fassung wieder. §§ 45 und 47 gelten so seit 1. Juli 2023.
 
 ## Nicht modelliert
 
@@ -109,14 +109,29 @@ def wohin (festgenommen gerichtAnders uebergabeMoeglich : Bool) : Wohin :=
 
 inductive Danach where
   | entlassen
-  /-- Vorführung zur Untersuchung (§ 9 UbG) oder gerichtlicher Beschluss (§ 429 StPO). Die Behörde darf einen Angehörigen verständigen. -/
+  /-- Vorführung zur Untersuchung (§ 9 UbG) oder gerichtlicher Beschluss (§ 429 StPO). -/
   | andereAnhaltung
   deriving DecidableEq, Repr
 
 /-- § 45 Abs 3: Was geschieht mit einem Unzurechnungsfähigen nach Klärung des Sachverhalts?
-    * @key p45/abs3/satz1
-    * @key p45/abs3/satz2 -/
+    * @key p45/abs3/satz1 -/
 def danach (unterbringung gerichtsbeschluss : Bool) : Danach := if unterbringung || gerichtsbeschluss then .andereAnhaltung else .entlassen
+
+/-- Angehörige eines Unzurechnungsfähigen. -/
+inductive Naher where
+  /-- Wohnt mit ihm oder sorgt für ihn. -/
+  | wohntOderSorgt
+  /-- Kind, Ehegatte oder Elternteil. -/
+  | kindEhegatteElternteil
+  | anderer
+  deriving DecidableEq, Repr
+
+/-- § 45 Abs 3 Satz 2: Darf die Behörde diesen Angehörigen verständigen, wenn der Betroffene nicht entlassen wird? `naeherBekannt`: Ihr ist ein Angehöriger bekannt, der mit ihm wohnt oder für ihn sorgt; dann kommt nur dieser in Frage.
+    * @key p45/abs3/satz2 -/
+def darfVerstaendigen (d : Danach) (wer : Naher) (naeherBekannt : Bool) : Bool := d == .andereAnhaltung && match wer with
+  | .wohntOderSorgt => true
+  | .kindEhegatteElternteil => !naeherBekannt
+  | .anderer => false
 
 inductive Verstaendigung where
   | angehoeriger
@@ -163,9 +178,11 @@ theorem spg_festnahme_uebergabe :
     wohin false false false = .jugendhilfeEntscheidet := by
   decide
 
-/-- Unzurechnungsfähige sind nach der Klärung zu entlassen, wenn es keinen anderen Grund gibt, sie anzuhalten. -/
+/-- Unzurechnungsfähige sind nach der Klärung zu entlassen, wenn es keinen anderen Grund gibt, sie anzuhalten. Sonst darf die Behörde einen Angehörigen verständigen, zuerst den, der mit ihnen wohnt oder für sie sorgt. -/
 theorem spg_festnahme_unzurechnungsfaehig :
-    danach false false = .entlassen ∧ danach true false = .andereAnhaltung ∧ danach false true = .andereAnhaltung := by
+    danach false false = .entlassen ∧ danach true false = .andereAnhaltung ∧ danach false true = .andereAnhaltung ∧
+    darfVerstaendigen .andereAnhaltung .wohntOderSorgt true = true ∧ darfVerstaendigen .andereAnhaltung .kindEhegatteElternteil false = true ∧
+    darfVerstaendigen .andereAnhaltung .kindEhegatteElternteil true = false ∧ darfVerstaendigen .andereAnhaltung .anderer false = false ∧ darfVerstaendigen .entlassen .wohntOderSorgt true = false := by
   decide
 
 /-- Befund: Nach dem Wortlaut des § 47 fehlt bei Kindern der Rechtsbeistand; nach der Verfassung darf ihn jeder Festgenommene verlangen. -/

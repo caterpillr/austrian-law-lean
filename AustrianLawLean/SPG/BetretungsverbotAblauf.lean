@@ -21,6 +21,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach § 38a SPG.
 * **VwGH Ra 2024/01/0270** (`ECLI:AT:VWGH:2026:RA2024010270.L02`): »Zusätzliche Ermittlungen durch die einschreitenden Beamten sind angesichts des Präventionscharakters eines Betretungsverbotes nicht zu verlangen.« Es zählt, was sie zu diesem Zeitpunkt wissen.
 * **VwGH Ro 2023/01/0010** (`ECLI:AT:VWGH:2026:RO2023010010.J03`): Dass die Aufhebung des Verbots die Beschwerde des Gefährders gegen die Anordnung ausschließe, »ist verfehlt«.
 * **VwGH Ro 2023/01/0010** (`ECLI:AT:VWGH:2026:RO2023010010.J04`): Überprüft die Behörde das Verbot nicht, ist das »im Wege des § 88 Abs. 2 SPG bekämpfbar«.
+* **VfGH G105/2023 ua** (Dokumentnummer `JFR_20231207_23G00105_01`): Die Pflicht zur Gewaltpräventionsberatung verstößt nicht gegen die Verfassung.
 
 ## Befunde
 
@@ -28,15 +29,16 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach § 38a SPG.
 * **Jede gefährdete Person bekommt ihr eigenes Verbot** (`spg_verbot_wirksam`).
 * **Die Jugendhilfe wird immer informiert** (`spg_verbot_wen_informieren`), wenn ein Kind in der Wohnung wohnt, auch wenn nicht das Kind gefährdet ist. Schule oder andere Betreuer nur, wenn das Kind gefährdet ist und es im Einzelfall erforderlich scheint.
 * **Keine Zustelladresse** (`spg_verbot_zustellung`): Wer keine nennt, dem kann durch Hinterlegung zugestellt werden, ohne dass jemand die Zustellung versucht.
-* **Aufgehoben heißt nicht erledigt** (`spg_verbot_aufheben`): Der Gefährder kann die Anordnung trotzdem bekämpfen.
+* **Aufgehoben heißt nicht erledigt** (VwGH Ro 2023/01/0010): Der Gefährder kann die Anordnung trotzdem bekämpfen.
 
 ## Auslegung
 
+* **Verbot nur gegenüber der Familie ausgesprochen:** Es ist gegenüber dem Gefährder nicht wirksam. Ob er sich trotzdem dagegen beschweren kann, etwa weil die Polizei es behandelt, als gälte es, bleibt `offen`.
 * **Fehlt ein Schritt:** Ob das Verbot deshalb unwirksam ist, sagt § 38a nicht. Das Modell nennt nur, was fehlt.
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder.
+* Das Modell gibt die geltende Fassung wieder. § 38a gilt so seit 1. September 2021.
 
 ## Nicht modelliert
 
@@ -144,17 +146,17 @@ def Kinder.mussInformieren (k : Kinder) : Empfaenger → Wertung
   | .obhut => und (ofBool k.gefaehrdeterMinderjaehrig) k.informationErforderlich
   | .jugendhilfe => ofBool k.wohntDort
 
-/-- § 38a Abs 3 Satz 1: Ist das Verbot auch für die eigene Wohnung des Gefährders zulässig? `anzunehmen`: Ein gefährlicher Angriff ist anzunehmen. `wahrtPrivatleben`: Der Eingriff in sein Privatleben ist verhältnismäßig.
+/-- § 38a Abs 1 Satz 1, Abs 3 Satz 1: Ist das Verbot auch für die eigene Wohnung des Gefährders zulässig? `gefaehrdeterWohntDort`: In der Wohnung wohnt ein Gefährdeter. `anzunehmen`: Ein gefährlicher Angriff auf Leben, Gesundheit oder Freiheit ist anzunehmen; er muss nicht in der Wohnung drohen. `wahrtPrivatleben`: Der Eingriff in sein Privatleben ist verhältnismäßig.
     * @key p38a/abs3/satz1 -/
-def eigeneWohnung (anzunehmen wahrtPrivatleben : Wertung) : Wertung := und anzunehmen wahrtPrivatleben
+def eigeneWohnung (gefaehrdeterWohntDort : Bool) (anzunehmen wahrtPrivatleben : Wertung) : Wertung := und (ofBool gefaehrdeterWohntDort) (und anzunehmen wahrtPrivatleben)
 
 /-- § 38a Abs 7 Satz 2 und 3: Muss die Behörde das Verbot aufheben? Vorher muss sie den Gefährdeten informieren, beides möglichst mündlich oder durch persönliche Übergabe.
     * @key p38a/abs7/satz2
     * @key p38a/abs7/satz3 -/
 def mussAufheben (haetteAngeordnetWerdenDuerfen : Wertung) : Wertung := nicht haetteAngeordnetWerdenDuerfen
 
-/-- VwGH Ro 2023/01/0010: Kann der Gefährder die Anordnung beim Landesverwaltungsgericht bekämpfen? Eine spätere Aufhebung ändert daran nichts. -/
-def beschwerdeMoeglich (a : Ausspruch) (_aufgehoben : Bool) : Bool := a.wirksam
+/-- VwGH Ro 2023/01/0010: Kann der Gefährder die Anordnung beim Landesverwaltungsgericht bekämpfen? Nach dieser Entscheidung auch dann, wenn die Behörde das Verbot schon aufgehoben hat. Wurde es ihm gegenüber nie ausgesprochen, ist die Antwort `offen`. -/
+def beschwerdeMoeglich (a : Ausspruch) : Wertung := if a.wirksam then ja else offen
 
 /-- Befund: Wirksam wird das Verbot nur gegenüber dem Gefährder, persönlich oder am Telefon. Zwei Gefährdete brauchen zwei Verbote. -/
 theorem spg_verbot_wirksam :
@@ -183,14 +185,14 @@ theorem spg_verbot_zustellung :
     hinterlegungOhneVersuch true false = true ∧ hinterlegungOhneVersuch true true = false ∧ hinterlegungOhneVersuch false false = false := by
   decide
 
-/-- Befund: Hätte das Verbot nicht angeordnet werden dürfen, muss die Behörde es aufheben. Bekämpfen kann man es trotzdem. -/
+/-- Befund: Hätte das Verbot nicht angeordnet werden dürfen, muss die Behörde es aufheben. Bekämpfen kann es, wem gegenüber es ausgesprochen wurde. -/
 theorem spg_verbot_aufheben :
-    mussAufheben nein = ja ∧ mussAufheben ja = nein ∧ mussAufheben offen = offen ∧ (∀ a, beschwerdeMoeglich .persoenlich a = true) ∧ beschwerdeMoeglich .nurVorDritten false = false := by
+    mussAufheben nein = ja ∧ mussAufheben ja = nein ∧ mussAufheben offen = offen ∧ beschwerdeMoeglich .persoenlich = ja ∧ beschwerdeMoeglich .telefonischZumGefaehrder = ja ∧ beschwerdeMoeglich .nurVorDritten = offen := by
   decide
 
-/-- Auch aus der eigenen Wohnung darf der Gefährder gewiesen werden, wenn es verhältnismäßig ist. -/
+/-- Auch aus der eigenen Wohnung darf der Gefährder gewiesen werden, wenn dort ein Gefährdeter wohnt und es verhältnismäßig ist. -/
 theorem spg_verbot_eigene_wohnung :
-    eigeneWohnung ja ja = ja ∧ eigeneWohnung nein ja = nein ∧ eigeneWohnung ja nein = nein ∧ eigeneWohnung ja offen = offen := by
+    eigeneWohnung true ja ja = ja ∧ eigeneWohnung true nein ja = nein ∧ eigeneWohnung true ja nein = nein ∧ eigeneWohnung true ja offen = offen ∧ eigeneWohnung false ja ja = nein := by
   decide
 
 end AustrianLawLean.SPG.BetretungsverbotAblauf

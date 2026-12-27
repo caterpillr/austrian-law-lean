@@ -12,7 +12,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Rechtsprechung
 
-Gesucht in der Judikatur des OGH und des VwGH nach § 50 SPG.
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach § 50 SPG.
 
 * **VwGH 2006/01/0182** (Dokumentnummer `JWR_2006010182_20100908X03`): Körperkraft »darf nur dann Platz greifen, wenn sie notwendig ist, um Menschen angriffs-, widerstands- oder fluchtunfähig zu machen«. »Dies gilt auch für das Anlegen von Handfesseln«.
 * **VwGH 2003/09/0040** (Dokumentnummer `JWR_2003090040_20060529X04`): Ist die Festnahme von vornherein rechtswidrig, müssen »auch alle nachfolgenden Akte zur Durchsetzung derselben (etwa auch das Anlegen von Handfesseln) rechtswidrig sein«.
@@ -29,7 +29,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach § 50 SPG.
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder.
+* Das Modell gibt die geltende Fassung wieder. § 50 gilt so seit 1. Dezember 2021.
 
 ## Nicht modelliert
 

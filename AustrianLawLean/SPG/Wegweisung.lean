@@ -33,7 +33,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach § 38 SPG.
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder.
+* Das Modell gibt die geltende Fassung wieder. § 38 gilt so seit 15. August 2018.
 
 ## Nicht modelliert
 

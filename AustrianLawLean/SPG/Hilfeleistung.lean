@@ -31,7 +31,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 19, 32 und 34 SPG; zu §
 
 * **Ablehnung der Hilfe:** Wann ein Mensch wirksam ablehnt, etwa ein Kind oder jemand in einer psychischen Krise, regelt § 19 nicht. Das ist Eingabe. Für psychisch kranke Menschen siehe `UbG.Polizei`.
 * **Lebensgefährliche Eingriffe:** Der Satz, dass sie nur zur Rettung von Leben zulässig sind, steht in § 32 Abs 2 bei den Eingriffen gegen den Verantwortlichen. Das Modell wendet ihn auch bei Unbeteiligten an (Abs 1).
-  Die Erläuterungen (RV 148 BlgNR XVIII. GP, zu § 33 des Entwurfs) verlangen dort „ein verschärftes Verhältnismäßigkeitskalkül“, der Schutz kann also nicht schwächer sein. Ausdrücklich steht das nicht im Gesetz.
+  Die Erläuterungen (RV 148 BlgNR XVIII. GP, zu § 33 des Entwurfs) verlangen dort ‚ein verschärftes Verhältnismäßigkeitskalkül‘, der Schutz kann also nicht schwächer sein. Ausdrücklich steht das nicht im Gesetz.
 
 ## Zeitlicher Bereich
 

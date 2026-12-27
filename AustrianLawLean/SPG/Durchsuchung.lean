@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
+import AustrianLawLean.StPO.Durchsuchung
 
 /-!
 # Darf die Polizei in die Wohnung und mich durchsuchen? (§§ 39, 40, 41 SPG)
@@ -13,8 +14,9 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Rechtsprechung
 
-Gesucht in der Judikatur des OGH und des VwGH nach §§ 39 bis 41 SPG, des VfGH nach §§ 39 und 40.
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 39 bis 41 SPG.
 
+* **VfGH B1128/02 ua** (Dokumentnummer `JFR_09968991_02B01128_01`): Behauptet jemand, nur wegen der Hautfarbe durchsucht worden zu sein, muss sich das Gericht damit auseinandersetzen. Damals wurde das »gänzlich unterlassen«.
 * **VwGH Ro 2023/01/0012** (`ECLI:AT:VWGH:2023:RO2023010012.J01`): § 39 Abs 1 erlaubt es, »eine Eingangstüre gewaltsam zu öffnen, um in der Folge eine Wohnung ohne Zustimmung des Verfügungsberechtigten zu betreten und dort zu verweilen«.
 * **VwGH 2003/01/0382** (Dokumentnummer `JWR_2003010382_20081113X01`): Für Erhebungen zu einer Zustellung in einer Führerscheinsache gibt es kein Recht, in der Wohnung zu bleiben, wenn der Verfügungsberechtigte die Polizei zum Gehen auffordert.
 * **VwGH Ra 2023/01/0304** (`ECLI:AT:VWGH:2024:RA2023010304.L04`): Die Durchsuchung nach § 40 Abs 1 ist »in jedem Fall einer Festnahme zulässig, allerdings ausschließlich zu dem Zweck«, den das Gesetz nennt.
@@ -27,6 +29,8 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 39 bis 41 SPG, des VfGH 
 * **Keine Suche beim Betreten** (`spg_betreten_nicht_durchsuchen`): Wer wegen erster Hilfe in die Wohnung darf, darf nicht schon deshalb Schränke durchsuchen. Kästen darf er öffnen, wenn das für die Hilfe nötig ist.
 * **Nach dem Angriff gilt die Strafprozessordnung** (`spg_durchsuchen_danach`): Dann erlaubt das SPG keine Durchsuchung von Räumen mehr.
 * **Festnahme genügt** (`spg_mensch_durchsuchen`): Ein Verdacht auf einen gefährlichen Gegenstand ist dann nicht nötig. Der Zweck bleibt Sicherheit und Verhinderung der Flucht, nicht die Suche nach Beweisen.
+* **Zusehen und jemanden beiziehen** (`spg_durchsuchung_ablauf`, `spg_durchsuchung_bestaetigung`): Bei der Durchsuchung von Räumen gelten Regeln der Strafprozessordnung. Die Polizei muss vorher auffordern, Sie dürfen dabei sein und eine Vertrauensperson holen, und binnen 24 Stunden bekommen Sie eine Bestätigung. Das alles gilt nicht, wenn es den Zweck vereiteln würde.
+* **Wer durchsucht** (`spg_durchsuchung_durch_wen`): jemand desselben Geschlechts oder ein Arzt, außer das Warten würde den Zweck gefährden.
 * **Im Körper sucht nur ein Arzt** (`spg_koerper_durchsuchen`).
 * **Ticket verloren** (`spg_grossveranstaltung`): Wer die Kontrolle verweigert, kommt nicht hinein und bekommt vom Bund kein Geld zurück. Mit Zwang durchsucht wird er deshalb nicht.
 * **Demonstration:** Für Versammlungen gibt es keine solche Anordnung (`spg_grossveranstaltung`).
@@ -34,23 +38,26 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 39 bis 41 SPG, des VfGH 
 ## Auslegung
 
 * **Räume:** Auch die Wohnung ist ein Raum. Der Schutz des Hausrechts nach der Verfassung wird hier nicht gesondert geprüft.
+* **Weder vor noch nach einem Angriff:** Droht kein Angriff, darf die Polizei Räume nur nach einem gefährdeten Menschen durchsuchen, etwa nach einem Verletzten.
+* **Regeln aus anderen Gesetzen:** Für den Ablauf gelten sinngemäß die §§ 96 (`NOR40217879`), 121 (`NOR40050580`) und 122 (`NOR40092931`) StPO, für die Frage, wer durchsucht, § 5 Abs 3 der Richtlinien-Verordnung (`NOR12064330`).
+* **Beginn der 24 Stunden:** wie in `StPO.Durchsuchung` ab Beginn der Durchsuchung.
 * **Zweck der Durchsuchung Festgenommener:** Dient sie nicht der Sicherheit oder der Verhinderung einer Flucht, hält das Modell sie nach § 40 Abs 1 für unzulässig.
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder.
+* Das Modell gibt die geltende Fassung wieder. § 39 gilt so seit 1. Jänner 2008, § 40 seit 1. Mai 1993, § 41 seit 23. Juli 2024.
 
 ## Nicht modelliert
 
 * @nicht-modelliert p39/abs4/satz2: Öffnen von Zollverschlüssen.
-* @nicht-modelliert p39/abs7/satz2: siehe `StPO.Durchsuchung`; sinngemäße Geltung von Regeln der Strafprozessordnung über die Durchführung.
+* § 121 Abs 2 letzter Satz StPO: Vertreter der Kammer oder des Medieninhabers bei Durchsuchungen in Berufsräumen. Sonst siehe `StPO.Durchsuchung`.
 * @nicht-modelliert p41/abs2/satz1, p41/abs3/satz1: Kundmachung und Inhalt der Verordnung.
 * Durchsuchung in einer Waffenverbotszone (siehe `SPG.Platzverbot`) und nach Schlüsseln (siehe `SPG.BetretungsverbotAblauf`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 39, 40, 41 SPG, VwGH Ro 2023/01/0012, Ra 2023/01/0304, Ra 2021/01/0410 | `spg_betreten`, `spg_betreten_nicht_durchsuchen`, `spg_durchsuchen_danach`, `spg_transportmittel`, `spg_mensch_durchsuchen`, `spg_koerper_durchsuchen`, `spg_grossveranstaltung`, `spg_grossveranstaltung_dauer`
+-- Modultabelle: §§ 39, 40, 41 SPG, VwGH Ro 2023/01/0012, Ra 2023/01/0304, Ra 2021/01/0410 | `spg_betreten`, `spg_betreten_nicht_durchsuchen`, `spg_durchsuchen_danach`, `spg_durchsuchen_ohne_angriff`, `spg_durchsuchung_ablauf`, `spg_durchsuchung_bestaetigung`, `spg_durchsuchung_durch_wen`, `spg_transportmittel`, `spg_mensch_durchsuchen`, `spg_koerper_durchsuchen`, `spg_grossveranstaltung`, `spg_grossveranstaltung_dauer`
 
 namespace AustrianLawLean.SPG.Durchsuchung
 
@@ -98,11 +105,14 @@ inductive Gesucht where
 
 /-- Zeitpunkt der Suche. -/
 inductive Zeit where
+  /-- Es gibt keinen Angriff, und es steht auch keiner bevor. -/
+  | ohneAngriff
   | vorOderWaehrendDesAngriffs
   | nachDemAngriff
   deriving DecidableEq, Repr
 
-/-- § 39 Abs 3, Abs 5, Abs 7 Satz 1, Abs 8: Darf die Polizei nach dem SPG Räume, Fahrzeuge und Behältnisse durchsuchen? `dientDerSuche`: Die Durchsuchung dient dieser Suche. `verhaeltnismaessig`: Berufsgeheimnisse werden möglichst geschont.
+/-- § 39 Abs 3, Abs 5, Abs 7 Satz 1, Abs 8: Darf die Polizei nach dem SPG Räume, Fahrzeuge und Behältnisse durchsuchen? `dientDerSuche`: Die Durchsuchung dient dieser Suche. `verhaeltnismaessig`: Sie wahrt die Verhältnismäßigkeit (§ 29) und schont Berufsgeheimnisse so weit wie möglich.
+    Ohne Angriff bleibt nur die Suche nach dem gefährdeten Menschen.
     Nach dem Angriff gilt nur die Strafprozessordnung; die Antwort betrifft dann nur das SPG.
     * @key p39/abs3/satz1
     * @key p39/abs3/z1
@@ -112,7 +122,36 @@ inductive Zeit where
     * @key p39/abs7/satz1
     * @key p39/abs8 -/
 def durchsuchenErlaubt (g : Gesucht) (z : Zeit) (dientDerSuche verhaeltnismaessig : Wertung) : Wertung :=
-  und (ofBool (g != .anderes && z == .vorOderWaehrendDesAngriffs)) (und dientDerSuche verhaeltnismaessig)
+  let gegenstand := match g, z with
+    | .anderes, _ | _, .nachDemAngriff => false
+    | .gefaehrdeterMensch, _ | _, .vorOderWaehrendDesAngriffs => true
+    | _, .ohneAngriff => false
+  und (ofBool gegenstand) (und dientDerSuche verhaeltnismaessig)
+
+/-- Wie die Polizei Räume, Fahrzeuge oder Behältnisse durchsucht hat. -/
+structure Ablauf where
+  /-- Vorher unter Angabe der Gründe aufgefordert, die Suche zuzulassen oder das Gesuchte herauszugeben (§ 121 Abs 1 StPO). -/
+  aufgefordert : Bool
+  /-- Der Betroffene durfte dabei sein. Fehlte er, waren ein erwachsener Mitbewohner oder zwei unbeteiligte Personen dabei (§ 121 Abs 2 StPO). -/
+  jemandDabei : Bool
+  /-- Eine gewünschte Vertrauensperson wurde zugelassen (§ 121 Abs 2 StPO). -/
+  vertrauenspersonZugelassen : Bool
+  /-- Aufsehen und Störungen wurden so gering wie möglich gehalten (§ 121 Abs 3 StPO). -/
+  geschont : Wertung
+  /-- Für Zufallsfunde gibt es ein eigenes Protokoll und einen Bericht an die Staatsanwaltschaft, oder es gab keine (§ 122 Abs 2 StPO). -/
+  zufallsfundeProtokolliert : Bool
+  /-- Über die Durchsuchung gibt es ein Protokoll (§ 96 StPO). -/
+  protokolliert : Bool
+  /-- Die Bestätigung nach § 122 Abs 3 StPO, gerechnet in `StPO.Durchsuchung`. -/
+  bestaetigung : StGG.Hausrecht.ZustellErgebnis
+  gefahrImVerzug : Wertung
+  deriving DecidableEq, Repr
+
+/-- § 39 Abs 7 Satz 2: Hat die Polizei die sinngemäß geltenden §§ 96, 121 und 122 Abs 2 und 3 StPO eingehalten? `zweckVereitelt`: Die Regeln einzuhalten würde den Zweck der Suche vereiteln; dann gelten sie nicht. Von Aufforderung und Beiziehung darf die Polizei auch bei Gefahr im Verzug absehen.
+    * @key p39/abs7/satz2 -/
+def Ablauf.eingehalten (a : Ablauf) (zweckVereitelt : Wertung) : Wertung := oder zweckVereitelt
+  (und (StPO.Durchsuchung.aufforderungGenuegt a.aufgefordert a.gefahrImVerzug) (und (oder (ofBool a.jemandDabei) a.gefahrImVerzug)
+    (und a.geschont (ofBool (a.vertrauenspersonZugelassen && a.zufallsfundeProtokolliert && a.protokolliert && a.bestaetigung != .versaeumt)))))
 
 /-- § 39 Abs 4 Satz 1: Darf sie Transportmittel durchsuchen? `ortPasst`: entlang eines vom internationalen Durchzugsverkehr benützten Weges oder in unmittelbarer Umgebung eines Flughafens. `anzunehmen`: Bestimmte Tatsachen sprechen dafür, dass mit solchen Transportmitteln Straftaten über die Grenze begangen werden.
     * @key p39/abs4/satz1 -/
@@ -139,6 +178,10 @@ inductive Person where
 def Person.durchsuchen (p : Person) (verhaeltnismaessig : Wertung) : Wertung := und verhaeltnismaessig (match p with
   | .festgenommen fuerSicherheit => fuerSicherheit
   | .andere zusammenhang gegenstand => und zusammenhang gegenstand)
+
+/-- § 5 Abs 3 der Richtlinien-Verordnung: Darf dieser Beamte einen Menschen durchsuchen? `aufschubGefaehrdetZweck`: Auf jemand anderen zu warten würde den Zweck gefährden. `nurAbgelegteKleidung`: Durchsucht wird nur Kleidung, die sich ohne Verletzung des Anstands ablegen lässt, etwa eine Jacke. -/
+def darfSelbstDurchsuchen (gleichesGeschlecht arzt : Bool) (aufschubGefaehrdetZweck nurAbgelegteKleidung : Wertung) : Wertung :=
+  oder (ofBool (gleichesGeschlecht || arzt)) (oder aufschubGefaehrdetZweck nurAbgelegteKleidung)
 
 /-- Wie weit die Durchsuchung geht. -/
 inductive Umfang where
@@ -218,6 +261,39 @@ theorem spg_durchsuchen_danach :
     durchsuchenErlaubt .angreifer .vorOderWaehrendDesAngriffs ja nein = nein ∧ durchsuchenErlaubt .angreifer .vorOderWaehrendDesAngriffs ja offen = offen := by
   refine ⟨fun g d v => ?_, by decide⟩
   cases g <;> cases d <;> cases v <;> rfl
+
+/-- Ohne Angriff darf die Polizei Räume nach einem Verletzten durchsuchen, nicht nach einem Angreifer oder einer Waffe. -/
+theorem spg_durchsuchen_ohne_angriff :
+    durchsuchenErlaubt .gefaehrdeterMensch .ohneAngriff ja ja = ja ∧ durchsuchenErlaubt .angreifer .ohneAngriff ja ja = nein ∧
+    durchsuchenErlaubt .sacheFuerAngriff .ohneAngriff ja ja = nein ∧ durchsuchenErlaubt .anderes .ohneAngriff ja ja = nein := by
+  decide
+
+/-- Eine Durchsuchung, bei der alles eingehalten ist. -/
+def beispielAblauf : Ablauf := ⟨true, true, true, ja, true, true, .rechtzeitig, nein⟩
+
+/-- Befund: Aufforderung, Anwesenheit, Vertrauensperson, Protokoll und Bestätigung gehören zu jeder Durchsuchung von Räumen. Nur Aufforderung und Beiziehung entfallen bei Gefahr im Verzug, alles nur, wenn es den Zweck vereiteln würde. -/
+theorem spg_durchsuchung_ablauf :
+    let a := beispielAblauf
+    a.eingehalten nein = ja ∧ { a with aufgefordert := false }.eingehalten nein = nein ∧ { a with aufgefordert := false, gefahrImVerzug := ja }.eingehalten nein = ja ∧
+    { a with jemandDabei := false }.eingehalten nein = nein ∧ { a with jemandDabei := false, gefahrImVerzug := ja }.eingehalten nein = ja ∧
+    { a with vertrauenspersonZugelassen := false }.eingehalten nein = nein ∧ { a with vertrauenspersonZugelassen := false, gefahrImVerzug := ja }.eingehalten nein = nein ∧
+    { a with geschont := nein }.eingehalten nein = nein ∧ { a with zufallsfundeProtokolliert := false }.eingehalten nein = nein ∧ { a with protokolliert := false }.eingehalten nein = nein ∧
+    { a with bestaetigung := .versaeumt }.eingehalten nein = nein ∧ { a with bestaetigung := .nochNichtFaellig }.eingehalten nein = ja ∧
+    { a with protokolliert := false }.eingehalten ja = ja ∧ { a with protokolliert := false }.eingehalten offen = offen := by
+  decide
+
+/-- Befund: Die Bestätigung über die Durchsuchung muss binnen 24 Stunden da sein, sonst ist die Durchsuchung nicht richtig abgelaufen. -/
+theorem spg_durchsuchung_bestaetigung :
+    let beginn := PersFrBVG.Festnahme.Zeitpunkt.um ⟨2027, 3, 1⟩ 10 0
+    let mit := fun z => { beispielAblauf with bestaetigung := StPO.Durchsuchung.pruefeBestaetigung beginn z (PersFrBVG.Festnahme.Zeitpunkt.um ⟨2027, 3, 3⟩ 10 0) }
+    (mit (some (.um ⟨2027, 3, 2⟩ 10 0))).eingehalten nein = ja ∧ (mit (some (.um ⟨2027, 3, 2⟩ 10 1))).eingehalten nein = nein ∧ (mit none).eingehalten nein = nein := by
+  decide +kernel
+
+/-- Befund: Einen Menschen durchsucht jemand desselben Geschlechts oder ein Arzt. Ausnahmen gelten, wenn das Warten den Zweck gefährden würde, und für die abgelegte Jacke. -/
+theorem spg_durchsuchung_durch_wen :
+    darfSelbstDurchsuchen true false nein nein = ja ∧ darfSelbstDurchsuchen false true nein nein = ja ∧ darfSelbstDurchsuchen false false nein nein = nein ∧
+    darfSelbstDurchsuchen false false ja nein = ja ∧ darfSelbstDurchsuchen false false nein ja = ja ∧ darfSelbstDurchsuchen false false offen nein = offen := by
+  decide
 
 /-- Transportmittel an Durchzugsrouten und herrenlose Taschen an anfälligen Orten. -/
 theorem spg_transportmittel :
