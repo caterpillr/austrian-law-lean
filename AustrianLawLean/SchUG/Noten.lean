@@ -24,7 +24,7 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 
 ## Zweifel
 
-* **Noten in der Volksschule später verlangen (§ 18a Abs 6):** Das Gesetz nennt nur das Bewertungsgespräch des ersten Semesters. Das Modell verneint die Pflicht der Schule, wenn die Eltern erst später kommen.
+* **Noten in der Volksschule später verlangen (§ 18a Abs 6):** Das Gesetz nennt nur das Bewertungsgespräch des ersten Semesters. Ob die Schule das Zeugnis auch schuldet, wenn die Eltern es erst später verlangen, ist `offen`.
 * **Einsatzbereites Hilfsmittel (§ 18 Abs 4 neu):** Wann ein Gerät „einsatzbereit“ ist und als Hilfsmittel taugt, entscheidet der Einzelfall. Das ist die Eingabe `verbotenesHilfsmittelBereit`.
 * **Körperlich oder auch psychisch (§ 18 Abs 6):** Der Text sagt „körperlichen Behinderung“ und „gesundheitlich gefährdet“. Das Bundesverwaltungsgericht legt einen weiteren Begriff zugrunde, der auch psychische Beeinträchtigungen umfasst. Das ist die Eingabe `hindernis`.
 
@@ -135,12 +135,12 @@ inductive Fach where
   | anderes
   deriving DecidableEq, Repr
 
-/-- § 18 Abs 8: Zählen fehlende Anlagen oder körperliche Fähigkeiten zugunsten des Schülers? Nur in den vier genannten Fächern, wenn der Leistungswille erwiesen ist. Nicht, wenn das Fach für die Schulart besonders wichtig ist, etwa Sport am Sportgymnasium.
+/-- § 18 Abs 8: Zählen fehlende Anlagen oder körperliche Fähigkeiten zugunsten des Schülers? In den vier genannten Fächern ja, wenn der Leistungswille erwiesen ist. Für andere Fächer sagt der Absatz nichts (`offen`). Nicht, wenn das Fach für die Schulart besonders wichtig ist, etwa Sport am Sportgymnasium.
     * @key 10009600/p18/abs8/satz1
     * @key 10009600/p18/abs8/satz2 -/
 def anlagenBeruecksichtigen (f : Fach) (leistungswille fachBesondersWichtig : Wertung) : Wertung :=
   match f with
-  | .anderes => .nein
+  | .anderes => .offen
   | _ => und leistungswille (nicht fachBesondersWichtig)
 
 /-- § 18 Abs 12: ein Antrag, Deutsch als Fremdsprache und die Muttersprache an Stelle von Deutsch zu beurteilen. -/
@@ -240,11 +240,11 @@ def informationStattNoten (a : Abschnitt) (beschlussWoche : Option Nat) : Bool :
       | .ersteSchulstufe | .zweiteWintersemester => true
       | .zweiteSommersemester | .spaeter => false
 
-/-- § 18a Abs 6: Muss die Schule zusätzlich ein Zeugnis mit Noten ausstellen? Die Eltern müssen es im Bewertungsgespräch des ersten Semesters verlangen. Ob ein späterer Wunsch genügt, sagt das Gesetz nicht ausdrücklich: Der Text nennt nur diesen Zeitpunkt.
+/-- § 18a Abs 6: Muss die Schule zusätzlich ein Zeugnis mit Noten ausstellen? Die Eltern müssen es im Bewertungsgespräch des ersten Semesters verlangen. Ob ein späterer Wunsch genügt, sagt das Gesetz nicht (`offen`).
     * @key 10009600/p18a/abs6/satz1
     * @key 10009600/p18a/abs6/satz3 -/
-def notenAufVerlangen (verlangt imGespraechDesErstenSemesters : Bool) : Bool :=
-  verlangt && imGespraechDesErstenSemesters
+def notenAufVerlangen (verlangt imGespraechDesErstenSemesters : Bool) : Wertung :=
+  if !verlangt then nein else if imGespraechDesErstenSemesters then ja else offen
 
 /-! ### Prüfung am Bildschirm (§ 18b) -/
 
@@ -300,7 +300,7 @@ theorem volksschule_ohne_noten :
     informationStattNoten .ersteSchulstufe (some 1) = true ∧ informationStattNoten .ersteSchulstufe (some 0) = false ∧
     informationStattNoten .zweiteWintersemester (some 3) = true ∧ informationStattNoten .zweiteSommersemester (some 3) = false ∧
     informationStattNoten .spaeter (some 3) = false ∧ informationStattNoten .ersteSchulstufe none = false ∧
-    notenAufVerlangen true true = true ∧ notenAufVerlangen true false = false ∧ notenAufVerlangen false true = false := by decide
+    notenAufVerlangen true true = .ja ∧ notenAufVerlangen true false = .offen ∧ notenAufVerlangen false true = .nein := by decide
 
 example : erlaeuterungNoetig .volksschule false = true ∧ erlaeuterungNoetig .sonderschulePrimar false = true ∧
     erlaeuterungNoetig .mittelschule true = true ∧ erlaeuterungNoetig .mittelschule false = false ∧
@@ -312,7 +312,7 @@ example : erreichbarerMassstab false .ja .ja = .ja ∧ erreichbarerMassstab fals
 /-- **Schlechte Anlagen im Turnunterricht** dürfen nicht schaden, wenn das Kind sich sichtlich bemüht, außer an einer Schule mit Schwerpunkt Sport. -/
 theorem anlagen_im_turnen :
     anlagenBeruecksichtigen .bewegungUndSport .ja .nein = .ja ∧ anlagenBeruecksichtigen .bewegungUndSport .ja .ja = .nein ∧
-    anlagenBeruecksichtigen .musik .nein .nein = .nein ∧ anlagenBeruecksichtigen .anderes .ja .nein = .nein := by decide
+    anlagenBeruecksichtigen .musik .nein .nein = .nein ∧ anlagenBeruecksichtigen .anderes .ja .nein = .offen := by decide
 
 example : Sprachtausch.zuBewilligen ⟨true, true, true, .ja, false⟩ = .ja ∧ Sprachtausch.zuBewilligen ⟨true, true, true, .nein, false⟩ = .nein ∧
     Sprachtausch.zuBewilligen ⟨false, true, true, .ja, false⟩ = .nein ∧ Sprachtausch.zuBewilligen ⟨true, false, true, .ja, false⟩ = .nein ∧

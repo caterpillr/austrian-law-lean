@@ -29,7 +29,7 @@ theorem frage_handy_bei_der_schularbeit :
 
 /-- **Frage:** Ihr Kind geht in Österreich in die erste Klasse Volksschule, und das Klassenforum hat beschlossen, dass es keine Noten gibt. Können Sie trotzdem ein Zeugnis mit Noten bekommen? **Antwort:** Ja. Verlangen Sie es im Bewertungsgespräch des ersten Semesters, so sieht es das Gesetz vor. Die schriftliche Information über die Lernsituation bekommen Sie zusätzlich. -/
 theorem frage_volksschule_noten_verlangen :
-    Noten.informationStattNoten .ersteSchulstufe (some 5) = true ∧ Noten.notenAufVerlangen true true = true ∧
+    Noten.informationStattNoten .ersteSchulstufe (some 5) = true ∧ Noten.notenAufVerlangen true true = .ja ∧
     Zeugnisse.schulnachricht (.informationStattNoten true) = true ∧ Zeugnisse.jahreszeugnis (.informationStattNoten true) = ja := by
   decide
 

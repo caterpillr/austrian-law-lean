@@ -1,3 +1,4 @@
+import AustrianLawLean.SchUG.Rueckwaertsfrist
 import AustrianLawLean.SchUG.Aufsteigen
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
@@ -25,6 +26,7 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 * **„innerhalb der ersten beiden Monate“ (§ 24 Abs 2):** Das Modell rechnet ab dem Beginn des Schulbesuchs, nicht ab dem Schuljahr.
 * **Nicht beurteilte Fächer (§ 22 Abs 2 lit h):** Der Text schließt den guten Erfolg nur bei schlechteren Noten aus. Das Modell verlangt auch hier in jedem Pflichtfach eine Note, weil die Schulstufe sonst nicht erfolgreich abgeschlossen ist (§ 25 Abs 1).
 * **Jahreszeugnis in der Vorschulstufe (§ 22 Abs 1):** Der Absatz nimmt sie nicht aus, Noten gibt es dort aber nicht: `offen`.
+* **Fristen der Schule an freien Tagen (§ 19 Abs 5, § 22a Abs 1):** Ob § 74 Abs 4 auch ihr den nächsten Werktag gibt, ist `offen` (`SchUG.Rueckwaertsfrist`).
 
 ## Nicht modelliert
 
@@ -188,8 +190,8 @@ def empfaenger (a : Anlass) (s : Schule) (volljaehrig : Bool) : Empfaenger where
     | .berufsschule none, .verhalten => true
     | .berufsschule (some wochen), .verhalten => decide (8 ≤ wochen)
 
-/-- § 19 Abs 5 mit § 74: Bis wann die Schule ein anderes Leistungsniveau mitteilen muss: eine Woche nach dem Wechsel, an einem freien Tag der nächste Werktag. -/
-def mitteilungsendeNiveau (wechsel : Datum) : Ende := Regel.art5.ende argKalender (wechsel.toTag + 7)
+/-- § 19 Abs 5 mit § 74: Bis wann die Schule ein anderes Leistungsniveau mitteilen muss: eine Woche nach dem Wechsel. Ist das ein freier Tag, ist offen, ob der nächste Werktag noch reicht. -/
+def mitteilungsendeNiveau (wechsel : Datum) : Ende := Rueckwaertsfrist.mitOderOhneVerlaengerung (wechsel.toTag + 7)
 
 /-- § 19 Abs 5: Wurde der Wechsel des Leistungsniveaus rechtzeitig mitgeteilt?
     * @key 10009600/p19/abs5 -/
@@ -261,12 +263,12 @@ structure Festlegung where
   semestrierterLehrplan : Bool
   deriving DecidableEq, Repr
 
-/-- § 22a Abs 1: Ist die Festlegung wirksam? Sie muss bis 1. Februar vor dem betroffenen Schuljahr erlassen sein. Ab 1. August 2027 (`NOR40275508`) braucht das Erlassen auch einen genehmigten semestrierten Lehrplan.
+/-- § 22a Abs 1: Ist die Festlegung wirksam? Sie muss bis 1. Februar vor dem betroffenen Schuljahr erlassen sein. Fällt dieser Tag auf ein Wochenende, ist der nächste Werktag `offen`. Ab 1. August 2027 (`NOR40275508`) braucht das Erlassen auch einen genehmigten semestrierten Lehrplan.
     * @key 10009600/p22a/abs1/satz1
     * @key 10009600/p22a/abs1/satz2 -/
-def Festlegung.wirksam (f : Festlegung) : Bool :=
-  f.mindestensDreijaehrig && f.zustimmungAusschuss && Datum.le f.erlassen ⟨f.abSchuljahr, 2, 1⟩ &&
-    (Datum.lt f.erlassen ⟨2027, 8, 1⟩ || f.semestrierterLehrplan)
+def Festlegung.wirksam (f : Festlegung) : Wertung :=
+  und (ofBool (f.mindestensDreijaehrig && f.zustimmungAusschuss && (Datum.lt f.erlassen ⟨2027, 8, 1⟩ || f.semestrierterLehrplan)))
+    ((Rueckwaertsfrist.mitOderOhneVerlaengerung (Datum.toTag ⟨f.abSchuljahr, 2, 1⟩)).rechtzeitig f.erlassen.toTag)
 
 /-- § 22a Abs 2 Z 5 lit c und e: Welche Note steht im Semesterzeugnis, wenn die Schulstufe wiederholt wurde? Die bessere, wenn das Fach vorher mindestens „Befriedigend“ war. An Schulen mit einer Festlegung nach § 36a Abs 1a immer die bessere.
     * @key 10009600/p22a/abs2/z5 -/
@@ -351,7 +353,7 @@ example : schulnachrichtBeiUnterbrechung true 50 25 = true ∧ schulnachrichtBei
     schulnachrichtBeiUnterbrechung false 50 30 = false ∧ schulnachrichtBeiUnterbrechung true 50 50 = false := by decide
 
 example : niveauRechtzeitigMitgeteilt ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = .ja ∧ niveauRechtzeitigMitgeteilt ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = .nein ∧
-    niveauRechtzeitigMitgeteilt ⟨2027, 4, 28⟩ ⟨2027, 5, 5⟩ = .ja ∧ niveauRechtzeitigMitgeteilt ⟨2027, 4, 29⟩ ⟨2027, 5, 7⟩ = .ja ∧
+    niveauRechtzeitigMitgeteilt ⟨2027, 4, 28⟩ ⟨2027, 5, 5⟩ = .ja ∧ niveauRechtzeitigMitgeteilt ⟨2027, 4, 29⟩ ⟨2027, 5, 7⟩ = .offen ∧
     niveauRechtzeitigMitgeteilt ⟨2027, 4, 29⟩ ⟨2027, 5, 8⟩ = .nein := by decide +kernel
 
 example : bildungswegInformation 4 false false = true ∧ bildungswegInformation 4 false true = false ∧ bildungswegInformation 8 false false = true ∧
@@ -359,10 +361,11 @@ example : bildungswegInformation 4 false false = true ∧ bildungswegInformation
 
 /-- **Semestrierte Oberstufe:** Für das Schuljahr ab September 2028 muss die Schule bis 1. Februar 2028 entscheiden und einen genehmigten semestrierten Lehrplan haben. -/
 theorem semestrierung_bis_februar :
-    Festlegung.wirksam ⟨true, true, ⟨2028, 2, 1⟩, 2028, true⟩ = true ∧ Festlegung.wirksam ⟨true, true, ⟨2028, 2, 2⟩, 2028, true⟩ = false ∧
-    Festlegung.wirksam ⟨true, true, ⟨2028, 2, 1⟩, 2028, false⟩ = false ∧ Festlegung.wirksam ⟨true, true, ⟨2027, 2, 1⟩, 2027, false⟩ = true ∧
-    Festlegung.wirksam ⟨true, true, ⟨2027, 7, 31⟩, 2028, false⟩ = true ∧ Festlegung.wirksam ⟨true, true, ⟨2027, 8, 1⟩, 2028, false⟩ = false ∧
-    Festlegung.wirksam ⟨true, false, ⟨2027, 2, 1⟩, 2027, true⟩ = false ∧ Festlegung.wirksam ⟨false, true, ⟨2027, 2, 1⟩, 2027, true⟩ = false := by decide
+    Festlegung.wirksam ⟨true, true, ⟨2028, 2, 1⟩, 2028, true⟩ = .ja ∧ Festlegung.wirksam ⟨true, true, ⟨2028, 2, 2⟩, 2028, true⟩ = .nein ∧
+    Festlegung.wirksam ⟨true, true, ⟨2028, 2, 1⟩, 2028, false⟩ = .nein ∧ Festlegung.wirksam ⟨true, true, ⟨2027, 2, 1⟩, 2027, false⟩ = .ja ∧
+    Festlegung.wirksam ⟨true, true, ⟨2027, 7, 31⟩, 2028, false⟩ = .ja ∧ Festlegung.wirksam ⟨true, true, ⟨2027, 8, 1⟩, 2028, false⟩ = .nein ∧
+    Festlegung.wirksam ⟨true, false, ⟨2027, 2, 1⟩, 2027, true⟩ = .nein ∧ Festlegung.wirksam ⟨false, true, ⟨2027, 2, 1⟩, 2027, true⟩ = .nein ∧
+    [1, 2, 3].map (fun t => Festlegung.wirksam ⟨true, true, ⟨2026, 2, t⟩, 2026, false⟩) = [.ja, .offen, .nein] := by decide +kernel
 
 example : noteNachWiederholung false .befriedigend .genuegend = .befriedigend ∧ noteNachWiederholung false .genuegend .nichtGenuegend = .nichtGenuegend ∧
     noteNachWiederholung true .genuegend .nichtGenuegend = .genuegend ∧ noteNachWiederholung false .befriedigend .gut = .gut ∧

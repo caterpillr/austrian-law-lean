@@ -933,8 +933,10 @@ import AustrianLawLean.BgldVergRSG.Nachpruefung
 import AustrianLawLean.BgldWFG.Grundsaetze
 import AustrianLawLean.BgldWFG.Rueckforderung
 import AustrianLawLean.BglGVG.Auslaender
+import AustrianLawLean.BglGVG.Erwerber
 import AustrianLawLean.BglGVG.Genehmigung
 import AustrianLawLean.BglGVG.Verfahren
+import AustrianLawLean.BglGVG.Zwangsversteigerung
 import AustrianLawLean.BierStG.SchaumweinWein
 import AustrianLawLean.BierStG.Steuer
 import AustrianLawLean.BierStG.SteuerAllaussagen
@@ -2118,6 +2120,7 @@ import AustrianLawLean.Fragen.Grundsteuer
 import AustrianLawLean.Fragen.Grundstuecksteilung
 import AustrianLawLean.Fragen.Grundverkehr
 import AustrianLawLean.Fragen.Grundverkehr4
+import AustrianLawLean.Fragen.GrundverkehrAusbau
 import AustrianLawLean.Fragen.GrundverkehrAuslaender
 import AustrianLawLean.Fragen.GrundverkehrDrei
 import AustrianLawLean.Fragen.GrundverkehrVerfahren
@@ -2198,6 +2201,7 @@ import AustrianLawLean.Fragen.Kindergarten
 import AustrianLawLean.Fragen.Kinderschutz
 import AustrianLawLean.Fragen.Kinderwunsch
 import AustrianLawLean.Fragen.Kinderzuschlag
+import AustrianLawLean.Fragen.KKBBGFoerderung
 import AustrianLawLean.Fragen.Kleingarten
 import AustrianLawLean.Fragen.KleingartenAnlagen
 import AustrianLawLean.Fragen.KleingartenAufkuendigung
@@ -2331,6 +2335,7 @@ import AustrianLawLean.Fragen.PolizeistrafTatbestaende
 import AustrianLawLean.Fragen.PolizeiWaffen
 import AustrianLawLean.Fragen.PraemienAllaussagen
 import AustrianLawLean.Fragen.Privatstiftung
+import AustrianLawLean.Fragen.ProbefuehrerscheinMehrphasen
 import AustrianLawLean.Fragen.Produkthaftung
 import AustrianLawLean.Fragen.ProstitutionBetrieb
 import AustrianLawLean.Fragen.ProstitutionLaender
@@ -2556,15 +2561,21 @@ import AustrianLawLean.FreiwG.Rat
 import AustrianLawLean.FreiwG.Sozialjahr
 import AustrianLawLean.FreiwG.Traeger
 import AustrianLawLean.FSchStG.Steuer
+import AustrianLawLean.FSG.Anhaenger2
+import AustrianLawLean.FSG.DiagrammProbezeit
 import AustrianLawLean.FSG.Entziehung
 import AustrianLawLean.FSG.Erteilung
+import AustrianLawLean.FSG.Geltung1
 import AustrianLawLean.FSG.Gutachten
 import AustrianLawLean.FSG.Klassen
 import AustrianLawLean.FSG.KlassenAllaussagen
+import AustrianLawLean.FSG.Mehrphasen4a
 import AustrianLawLean.FSG.Meldungen
 import AustrianLawLean.FSG.Mindestalter
+import AustrianLawLean.FSG.Probezeit4
 import AustrianLawLean.FSG.Pruefung
 import AustrianLawLean.FSG.PruefungAllaussagen
+import AustrianLawLean.FSG.Stichtag
 import AustrianLawLean.FSG.Vormerksystem
 import AustrianLawLean.FSG.VormerksystemAllaussagen
 import AustrianLawLean.FSGGV.Eignung
@@ -2922,6 +2933,7 @@ import AustrianLawLean.Grundlagen.FristendeWerktag
 import AustrianLawLean.Grundlagen.Geregelt
 import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 import AustrianLawLean.Grundlagen.GrundverkehrFrist
+import AustrianLawLean.Grundlagen.GrundverkehrNeutermin
 import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 import AustrianLawLean.Grundlagen.Hoechstdauer
 import AustrianLawLean.Grundlagen.Jugendschutz
@@ -2962,6 +2974,8 @@ import AustrianLawLean.Gruppen.GemeindewappenPruefung
 import AustrianLawLean.Gruppen.Kaufkraftzulagen
 import AustrianLawLean.Gruppen.KaufkraftzulagenDaten
 import AustrianLawLean.Gruppen.KaufkraftzulagenPruefung
+import AustrianLawLean.Gruppen.Kulturvertraege
+import AustrianLawLean.Gruppen.KulturvertraegeListe
 import AustrianLawLean.Gruppen.MarktStadt
 import AustrianLawLean.Gruppen.MarktStadtDaten
 import AustrianLawLean.Gruppen.MarktStadtPruefung
@@ -2981,6 +2995,8 @@ import AustrianLawLean.Gruppen.ScheidemuenzenPruefung
 import AustrianLawLean.Gruppen.SectionControl
 import AustrianLawLean.Gruppen.SectionControlDaten
 import AustrianLawLean.Gruppen.SectionControlPruefung
+import AustrianLawLean.Gruppen.Sicherheitsvertraege
+import AustrianLawLean.Gruppen.SicherheitsvertraegeListe
 import AustrianLawLean.Gruppen.Sozialvertraege
 import AustrianLawLean.Gruppen.SozialvertraegeListe
 import AustrianLawLean.Gruppen.Steuervertraege
@@ -3321,8 +3337,10 @@ import AustrianLawLean.KGEG.Anspruch
 import AustrianLawLean.KGEG.Hoehe
 import AustrianLawLean.KGG.Konsulargebuehren
 import AustrianLawLean.KGVG.Auslaender
+import AustrianLawLean.KGVG.Erwerber
 import AustrianLawLean.KGVG.Genehmigung
 import AustrianLawLean.KGVG.Verfahren
+import AustrianLawLean.KGVG.Zwangsversteigerung
 import AustrianLawLean.KHVG.Direktanspruch
 import AustrianLawLean.KHVG.Laufzeit
 import AustrianLawLean.KHVG.LaufzeitAllaussagen
@@ -3334,8 +3352,11 @@ import AustrianLawLean.KJSG.Allaussagen
 import AustrianLawLean.KJSG.Querschnitt
 import AustrianLawLean.KKBBG.Besuchsausnahmen
 import AustrianLawLean.KKBBG.Besuchspflicht
+import AustrianLawLean.KKBBG.Foerderung
 import AustrianLawLean.KKBBG.Gruppen
 import AustrianLawLean.KKBBG.GruppenAusnahmen
+import AustrianLawLean.KKBBG.Personal
+import AustrianLawLean.KKBBG.Tagesbetreuung
 import AustrianLawLean.KKJHG.JungeErwachsene
 import AustrianLawLean.KlGG.Aufkuendigung
 import AustrianLawLean.KlGG.Aufwendungen
@@ -3811,8 +3832,10 @@ import AustrianLawLean.NOeGO.Volksrechte
 import AustrianLawLean.NOeGO.Vorstand
 import AustrianLawLean.NOeGRWO.Wahlrecht
 import AustrianLawLean.NoeGVG.Auslaender
+import AustrianLawLean.NoeGVG.Erwerber
 import AustrianLawLean.NoeGVG.Genehmigung
 import AustrianLawLean.NoeGVG.Verfahren
+import AustrianLawLean.NoeGVG.Zwangsversteigerung
 import AustrianLawLean.NOeHHG.Fuehren
 import AustrianLawLean.NOeHHG.FuehrenAllaussagen
 import AustrianLawLean.NOeHHG.Gefaehrlichkeit
@@ -3918,8 +3941,10 @@ import AustrianLawLean.OoeGO.Sitzung
 import AustrianLawLean.OoeGO.Volksrechte
 import AustrianLawLean.OoeGO.Vorstand
 import AustrianLawLean.OoeGVG.Auslaender
+import AustrianLawLean.OoeGVG.Erwerber
 import AustrianLawLean.OoeGVG.Genehmigung
 import AustrianLawLean.OoeGVG.Verfahren
+import AustrianLawLean.OoeGVG.Zwangsversteigerung
 import AustrianLawLean.OoeHHG.Hundehaltung
 import AustrianLawLean.OoeJagdG.Grund
 import AustrianLawLean.OoeJagdG.Jagdkarte
@@ -4258,6 +4283,7 @@ import AustrianLawLean.SchUG.Gegenstaende
 import AustrianLawLean.SchUG.Jahresbeurteilung
 import AustrianLawLean.SchUG.Kopftuchverbot
 import AustrianLawLean.SchUG.Noten
+import AustrianLawLean.SchUG.Rueckwaertsfrist
 import AustrianLawLean.SchUG.Schulveranstaltungen
 import AustrianLawLean.SchUG.Unterricht
 import AustrianLawLean.SchUG.Verstaendigung

@@ -66,6 +66,10 @@ Abläufe und Zusammenhänge als Bild. Die Diagramme zeigen, was das Modell rechn
     <b>Beruflich am Steuer</b>
     <span>Wann muss ich eine Pause machen? Entscheidungsbaum zum Arbeitszeitgesetz und zu den EU-Lenkzeiten.</span>
   </a>
+  <a class="entry-card" href="diagramme/probefuehrerschein.html">
+    <b>Probeführerschein nach einem Verstoß</b>
+    <span>Kommt eine Nachschulung, und wird die Probezeit länger? Entscheidungsbaum zum § 4 des Führerscheingesetzes.</span>
+  </a>
   <a class="entry-card" href="diagramme/dienstplan.html">
     <b>Mein Dienstplan wurde geändert</b>
     <span>Muss ich das hinnehmen? Entscheidungsbaum zu den §§ 19b und 19c des Arbeitszeitgesetzes.</span>

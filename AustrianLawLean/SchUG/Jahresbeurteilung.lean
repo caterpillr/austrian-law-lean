@@ -1,3 +1,4 @@
+import AustrianLawLean.SchUG.Rueckwaertsfrist
 import AustrianLawLean.SchUG.Aufsteigen
 import AustrianLawLean.SchZG.Schuljahr
 import AustrianLawLean.Grundlagen.Fristende
@@ -24,7 +25,8 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 ## Zweifel
 
 * **Bekanntgabe nach einer Konferenz am Freitag (§ 20 Abs 6):** Der „folgende Tag“ ist ein Samstag. Ob § 74 Abs 4 auch der Schule den nächsten Werktag gibt, ist `offen`.
-* **Zwei Wochen vorher (§ 20 Abs 2):** Das Modell zählt 14 Tage vom Tag der Ankündigung. Die Prüfung am 14. Tag danach ist erlaubt.
+* **Zwei Wochen vorher (§ 20 Abs 2):** Die Ankündigung am 14. Tag vor der Prüfung genügt. Ist dieser Tag frei, ist offen, ob der Werktag davor oder danach zählt (`SchUG.Rueckwaertsfrist`).
+* **Ende der zwölf Wochen (§ 20 Abs 3):** Fällt es auf einen freien Tag, ist der nächste Werktag `offen`.
 * **Nachtragsprüfung an Berufsschulen mit Lehrgängen (§ 20 Abs 3):** Der Text ersetzt nur die Obergrenze. Die acht Wochen gelten im Modell auch dort.
 * **Neuer Termin bei Krankheit:** Die Leistungsbeurteilungsverordnung (§ 21 Abs 9) nennt den 30. November als letzten Tag. Das rechnet das Modell nicht.
 
@@ -112,8 +114,9 @@ def ankuendigungstage (k : Klasse) (pruefung : Datum) : Nat :=
 
 /-- § 20 Abs 2 Satz 1: Wurde die Prüfung rechtzeitig angekündigt?
     * @key 10009600/p20/abs2/satz1 -/
-def rechtzeitigAngekuendigt (k : Klasse) (angekuendigt pruefung : Datum) : Bool :=
-  decide (angekuendigt.toTag + ankuendigungstage k pruefung ≤ pruefung.toTag)
+def rechtzeitigAngekuendigt (k : Klasse) (angekuendigt pruefung : Datum) : Wertung :=
+  let letzter := pruefung.toTag - ankuendigungstage k pruefung
+  (Rueckwaertsfrist.ende letzter letzter).rechtzeitig angekuendigt.toTag
 
 /-! ### Nachtragsprüfung (Abs 3) -/
 
@@ -130,7 +133,7 @@ def nachtragsterminErlaubt (k : Klasse) (urspruenglich termin : Datum) (naechste
     match naechsterLehrgang with
     | some beginn => ofBool (Datum.le termin beginn)
     | none => .offen
-  else ofBool (decide (termin.toTag ≤ urspruenglich.toTag + 7 * 12))
+  else (Rueckwaertsfrist.mitOderOhneVerlaengerung (urspruenglich.toTag + 7 * 12)).rechtzeitig termin.toTag
 
 /-- § 20 Abs 3 Satz 2 mit § 74: Der letzte Tag für den Antrag, die nicht bestandene Nachtragsprüfung zu wiederholen: der dritte Tag nach der Prüfung, an einem Samstag, Sonntag oder Feiertag der nächste Werktag. Beim Karfreitag offen. -/
 def antragsende (pruefung : Datum) : Ende := Regel.art5.ende argKalender (pruefung.toTag + 3)
@@ -187,28 +190,30 @@ def klassenkonferenz (bl : Bundesland) (jahr : Nat) : Datum × Datum :=
     * @key 10009600/p20/abs6/satz2 -/
 def bekanntgabeRechtzeitig (konferenz bekannt : Datum) : Wertung :=
   if bekannt.toTag ≤ konferenz.toTag + 1 then .ja
-  else if bekannt.toTag ≤ (Regel.art5.ende argKalender (konferenz.toTag + 1)).spaet then .offen
-  else .nein
+  else (Rueckwaertsfrist.mitOderOhneVerlaengerung (konferenz.toTag + 1)).rechtzeitig bekannt.toTag
 
 /-! ### Sätze -/
 
-/-- **Feststellungsprüfung:** zwei Wochen vorher angekündigt. An Berufsschulen in Lehrgängen genügt ab 1. September 2027 eine Woche. -/
+/-- **Feststellungsprüfung:** zwei Wochen vorher angekündigt. An Berufsschulen in Lehrgängen genügt ab 1. September 2027 eine Woche. Für eine Prüfung am 31. Mai 2027 fällt der letzte Tag auf den Pfingstmontag: Bis Freitag, 14. Mai, ist es sicher, bis Dienstag offen. -/
 theorem feststellungspruefung_zwei_wochen :
-    rechtzeitigAngekuendigt .andere ⟨2027, 6, 1⟩ ⟨2027, 6, 15⟩ = true ∧ rechtzeitigAngekuendigt .andere ⟨2027, 6, 2⟩ ⟨2027, 6, 15⟩ = false ∧
-    rechtzeitigAngekuendigt .lehrgangsberufsschule ⟨2027, 8, 24⟩ ⟨2027, 8, 31⟩ = false ∧
-    rechtzeitigAngekuendigt .lehrgangsberufsschule ⟨2027, 8, 25⟩ ⟨2027, 9, 1⟩ = true ∧
-    rechtzeitigAngekuendigt .lehrgangsberufsschule ⟨2027, 8, 26⟩ ⟨2027, 9, 1⟩ = false ∧
-    rechtzeitigAngekuendigt .andere ⟨2027, 9, 1⟩ ⟨2027, 9, 8⟩ = false := by decide +kernel
+    rechtzeitigAngekuendigt .andere ⟨2027, 6, 1⟩ ⟨2027, 6, 15⟩ = .ja ∧ rechtzeitigAngekuendigt .andere ⟨2027, 6, 2⟩ ⟨2027, 6, 15⟩ = .nein ∧
+    rechtzeitigAngekuendigt .lehrgangsberufsschule ⟨2027, 8, 24⟩ ⟨2027, 8, 31⟩ = .nein ∧
+    rechtzeitigAngekuendigt .lehrgangsberufsschule ⟨2027, 8, 25⟩ ⟨2027, 9, 1⟩ = .ja ∧
+    rechtzeitigAngekuendigt .lehrgangsberufsschule ⟨2027, 8, 26⟩ ⟨2027, 9, 1⟩ = .nein ∧
+    rechtzeitigAngekuendigt .andere ⟨2027, 9, 1⟩ ⟨2027, 9, 8⟩ = .nein ∧
+    [14, 15, 18, 19].map (fun t => rechtzeitigAngekuendigt .andere ⟨2027, 5, t⟩ ⟨2027, 5, 31⟩) = [.ja, .offen, .offen, .nein] := by decide +kernel
 
 example : feststellungspruefungNoetig .andere .ja .nein = .ja ∧ feststellungspruefungNoetig .andere .ja .ja = .nein ∧
     feststellungspruefungNoetig .andere .nein .nein = .nein ∧ feststellungspruefungNoetig .ersteStufe .ja .nein = .nein ∧
     stundungNoetig .andere .ja .nein = .ja ∧ stundungNoetig .andere .nein .nein = .nein ∧ stundungNoetig .andere .ja .ja = .nein ∧
     stundungNoetig .vorschulstufe .ja .nein = .nein := by decide
 
-/-- **Verschoben um acht bis zwölf Wochen.** -/
+/-- **Verschoben um acht bis zwölf Wochen.** Enden die zwölf Wochen am Pfingstmontag, 17. Mai 2027, ist der Dienstag offen. -/
 theorem nachtrag_acht_bis_zwoelf_wochen :
     nachtragsterminErlaubt .andere ⟨2027, 4, 5⟩ ⟨2027, 5, 30⟩ none = .nein ∧ nachtragsterminErlaubt .andere ⟨2027, 4, 5⟩ ⟨2027, 5, 31⟩ none = .ja ∧
     nachtragsterminErlaubt .andere ⟨2027, 4, 5⟩ ⟨2027, 6, 28⟩ none = .ja ∧ nachtragsterminErlaubt .andere ⟨2027, 4, 5⟩ ⟨2027, 6, 29⟩ none = .nein ∧
+    nachtragsterminErlaubt .andere ⟨2027, 3, 2⟩ ⟨2027, 5, 25⟩ none = .ja ∧ nachtragsterminErlaubt .andere ⟨2027, 2, 22⟩ ⟨2027, 5, 17⟩ none = .ja ∧
+    nachtragsterminErlaubt .andere ⟨2027, 2, 22⟩ ⟨2027, 5, 18⟩ none = .offen ∧ nachtragsterminErlaubt .andere ⟨2027, 2, 22⟩ ⟨2027, 5, 19⟩ none = .nein ∧
     nachtragsterminErlaubt .lehrgangsberufsschule ⟨2027, 4, 5⟩ ⟨2027, 11, 2⟩ (some ⟨2027, 11, 2⟩) = .ja ∧
     nachtragsterminErlaubt .lehrgangsberufsschule ⟨2027, 4, 5⟩ ⟨2027, 11, 3⟩ (some ⟨2027, 11, 2⟩) = .nein ∧
     nachtragsterminErlaubt .lehrgangsberufsschule ⟨2027, 4, 5⟩ ⟨2027, 11, 3⟩ none = .offen := by decide +kernel

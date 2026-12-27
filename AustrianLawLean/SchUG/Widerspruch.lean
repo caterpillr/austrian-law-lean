@@ -72,11 +72,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   diese Bindung nicht ab; in Fall 2.1 (zwei „Nicht genügend“ im Juni) stellt sich die Frage nicht,
   weil § 25 Abs 2 dort im Juni nicht greift.
 
-* **VfGH G 250/2023, G 31/2024 (2024-03-04), VfSlg 20.667** (`ECLI:AT:VFGH:2024:G250.2023`): Die fünf Tage sind
-  verfassungsgemäß: »Kein Verstoß gegen den Gleichheitsgrundsatz und das Rechtsstaatsprinzip durch die fünftägige
+* **VfGH G 250/2023 (2024-03-04), VfSlg 20.667** (`ECLI:AT:VFGH:2024:G250.2023`, zu § 71 Abs 1) und **VfGH G 31/2024
+  (2024-03-12)** (`ECLI:AT:VFGH:2024:G31.2024`, zu § 71 Abs 2): Die fünf Tage sind verfassungsgemäß: »Kein Verstoß gegen den Gleichheitsgrundsatz und das Rechtsstaatsprinzip durch die fünftägige
   Widerspruchsfrist gegen Entscheidungen der Schule im Provisorialverfahren nach dem SchUG«. Der Leitsatz begründet das auch
   damit, dass schon ein »form- und begründungslose[s] Widerspruchsschreiben[]« die Entscheidung außer Kraft setzt.
-  Den Antrag hatte das BVwG gestellt.
+  Die Anträge hatte das BVwG gestellt, beide sind abgewiesen.
 * **BVwG L511 2271736-1 (2024-03-28)** (`ECLI:AT:BVWG:2024:L511.2271736.1.00`): Die Frist begann am Mittwoch, 5. April 2023,
   und endete rechnerisch am Ostersonntag, 9. April; »Als letzter Tag der Frist ist daher der darauf folgende nächste
   Werktag Dienstag 11.04.2023, bis 24:00 Uhr anzusehen.« (`praxis_fristende`)
@@ -86,18 +86,20 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   endete am Mittwoch, 17. Jänner: Ein Wochenende am Beginn verlängert sie nicht.
 * **BVwG L523 2290968-1 (2024-05-02)** (`ECLI:AT:BVWG:2024:L523.2290968.1.00`): Nennt die Belehrung der Schule irrtümlich eine
   längere Frist (dort zwei Wochen), gilt der Widerspruch »entsprechend § 61 Abs. 3 AVG auch dann als rechtzeitig
-  eingebracht, wenn es innerhalb dieser längeren Frist bei der Schule eingebracht wurde«. Nicht modelliert.
+  eingebracht, wenn es innerhalb dieser längeren Frist bei der Schule eingebracht wurde«. Das ist eine einzelne Entscheidung,
+  das Modell sagt in diesem Fall `offen` (`falsche_belehrung`).
 
 ## Befunde
 
 * **Ein Wochenende am Ende verlängert die Frist (`sechster_tag_je_nach_wochentag`):** Fällt der fünfte Tag auf einen Samstag,
   Sonntag oder Feiertag, zählt noch der nächste Werktag. Der 24. Dezember verschiebt nichts, beim Karfreitag ist es offen.
 * **Fünf Tage, schriftlich, nicht per E-Mail, bei der Schule (`zulaessigkeit_beispiele`):** Jede der drei
-  Formvoraussetzungen und die Frist sind einzeln entscheidend. Die Frist läuft ab der mündlichen
+  Formvoraussetzungen und die Frist sind einzeln entscheidend. Bei Externistenprüfungen geht er an die Prüfungskommission. Die Frist läuft ab der mündlichen
   Verkündung, bei schriftlicher Ausfertigung ab der Zustellung (Abs 3).
 * **Nicht jede Entscheidung ist anfechtbar (`erlaubnis_nicht_anfechtbar`):** Die Entscheidung über eine
   Erlaubnis zum Fernbleiben eines Schulpflichtigen ist nach § 9 Abs 6 SchPflG nicht anfechtbar, sonstige
-  schulische Entscheidungen nach § 71 Abs 9 nicht.
+  schulische Entscheidungen nach § 71 Abs 9 nicht. Anfechtbar sind alle Angelegenheiten des § 70 Abs 1 und die Fälle des
+  § 71 Abs 2 (`anfechtbare_entscheidungen`).
 * **Der Widerspruch hebt die Entscheidung auf Zeit auf (`provisorial_ausser_kraft`):** Mit dem
   Einbringen tritt die Entscheidung der Schule außer Kraft, die Schulbehörde entscheidet mit Bescheid.
 * **Die Note entscheidet (`widerspruch_beispiele`):** Wird die „Nicht genügend“-Note bestätigt, bleibt die
@@ -119,14 +121,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Annahmen:** (1) Das Fristende richtet sich nach § 74 SchUG, nicht nach § 33 AVG: Der 24. Dezember verschiebt es nicht. Ob der
 Karfreitag nach Art 5 EuFrÜb wie ein Feiertag zählt, ist offen (`Grundlagen.Fristende`). Der Eingang ist der Tag, an dem der
-Widerspruch bei der Schule einlangt, bei Aufgabe zur Post an die Schule der Aufgabetag (§ 74 Abs 5). Die Belehrung nennt die
-richtige Frist. Gerechnet ist das geltende Recht, nicht die Zeit vor 2014 (Berufung) und nicht das Frühjahr 2020. (2) Das Ergebnis der Überprüfung
+Widerspruch bei der Schule einlangt, bei Aufgabe zur Post an die Schule der Aufgabetag (§ 74 Abs 5). Vor 2014 gab es
+die Berufung, dann ist das Ergebnis `altesRecht`. Nicht gerechnet ist das Frühjahr 2020. (2) Das Ergebnis der Überprüfung
 (Behörde oder Kommission) ist Eingabe: pädagogische Beurteilung ist nicht Sache des Modells.
 
 ## Nicht modelliert
 
-* Die weiteren Fälle des § 71 Abs 2 (lit c cc und dd, lit d, e, g und h: Semester- und Ausgleichsprüfung, Leistungsniveau …), die
-  Abs 7a und 9 im Einzelnen, die Zuständigkeit der Schulbehörde und das Verfahren nach dem AVG
+* Wer Widerspruch erheben darf: die Eltern oder der eigenberechtigte Schüler (§§ 67, 68 SchUG). § 71 sagt dazu nichts.
+* Abs 7a im Einzelnen, die Zuständigkeit der Schulbehörde und das Verfahren nach dem AVG
   (Bescheid, Beschwerde an das Bundesverwaltungsgericht).
 * Die kommissionelle Prüfung selbst (Zusammensetzung, § 71 Abs 5); der Verfahrensablauf nach § 70
   Abs 2 bis 4 (Gehör, Ausfertigung, Belehrung).
@@ -134,7 +136,7 @@ richtige Frist. Gerechnet ist das geltende Recht, nicht die Zeit vor 2014 (Beruf
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 70, 71, 74 SchUG, § 9 Abs 6 SchPflG | `praxis_fristende`, `sechster_tag_je_nach_wochentag`, `erlaubnis_nicht_anfechtbar`, `richtig_aendert_nichts`, `widerspruch_beispiele`
+-- Modultabelle: §§ 70, 71, 74 SchUG, § 9 Abs 6 SchPflG | `praxis_fristende`, `sechster_tag_je_nach_wochentag`, `anfechtbare_entscheidungen`, `falsche_belehrung`, `erlaubnis_nicht_anfechtbar`, `richtig_aendert_nichts`, `widerspruch_beispiele`
 
 namespace AustrianLawLean.SchUG.Widerspruch
 
@@ -149,14 +151,44 @@ inductive Entscheidung where
   /-- § 71 Abs 2 lit c bb: Nach einer oder zwei Wiederholungsprüfungen besteht keine Berechtigung
       zum Aufsteigen. -/
   | nichtAufsteigenNachWH
+  /-- § 71 Abs 2 lit c cc: Wiederholung der Semesterprüfung nicht bestanden, deshalb kein Aufsteigen. -/
+  | nichtAufsteigenNachSemesterpruefung
+  /-- § 71 Abs 2 lit c dd: Ausgleichsprüfung nicht bestanden, deshalb kein Aufsteigen. -/
+  | nichtAufsteigenNachAusgleichspruefung
   /-- § 71 Abs 2 lit a: Einstufungs-, Aufnahms- oder Eignungsprüfung nicht bestanden. -/
   | aufnahmspruefungNichtBestanden
   /-- § 71 Abs 2 lit b: Wechsel der Schulstufe (§ 17 Abs 5). -/
   | stufenwechsel
+  /-- § 71 Abs 2 lit d: Aufnahmsprüfung nach § 31b Abs 3 nicht bestanden. -/
+  | aufnahmspruefungLeistungsniveau
+  /-- § 71 Abs 2 lit e: Unterricht nach einem anderen Leistungsniveau in der nächsten Schulstufe. -/
+  | anderesLeistungsniveau
+  /-- § 71 Abs 2 lit g: Ansuchen nach § 26a (Überspringen) nicht voll bewilligt. -/
+  | ueberspringen
+  /-- § 71 Abs 2 lit h: letzter Antritt zu einer Ausgleichsprüfung nach § 30 Abs 6 nicht bestanden. -/
+  | letzteAusgleichspruefung
   /-- § 71 Abs 2 lit f: Reife-, Diplom-, Abschluss-, Zusatz- oder Externistenprüfung nicht bestanden. -/
   | abschlusspruefungNichtBestanden
   /-- § 70 Abs 1 lit a: Aufnahme in die Schule, Übertritt in eine andere Schulart. -/
   | aufnahme
+  /-- § 70 Abs 1 lit b: Zulassung zur Aufnahms- oder Eignungsprüfung. -/
+  | zulassungAufnahmspruefung
+  /-- § 70 Abs 1 lit c: Besuch von Gegenständen, etwa Befreiung, Freigegenstand, Förderunterricht, Nachmittagsbetreuung (§§ 11, 12, 12a). -/
+  | gegenstaende
+  /-- § 70 Abs 1 lit d: besondere Maßnahmen im Lehrplan bei sonderpädagogischem Förderbedarf. -/
+  | lehrplanmassnahmen
+  /-- § 70 Abs 1 lit e: Beurteilungsgrundlagen nach § 18 Abs 12. -/
+  | beurteilungsgrundlagen
+  /-- § 70 Abs 1 lit f: Stundung einer Feststellungsprüfung. -/
+  | stundungFeststellungspruefung
+  /-- § 70 Abs 1 lit g: Begabungsförderung, Unterricht in einem anderen Semester oder einer anderen Schulstufe. -/
+  | begabungsfoerderung
+  /-- § 70 Abs 1 lit h: Verlängerung der Höchstdauer des Schulbesuches. -/
+  | verlaengerungHoechstdauer
+  /-- § 70 Abs 1 lit i: Zulassung zu abschließenden Prüfungen und Externistenprüfungen. -/
+  | zulassungAbschlusspruefung
+  /-- § 70 Abs 1 lit k: Versetzung in eine Parallelklasse oder einen anderen Lehrgang. -/
+  | parallelklasse
   /-- § 70 Abs 1 lit j: Entscheidung über das Fernbleiben nach § 45 SchUG (nicht Schulpflichtige). -/
   | fernbleibenSchUG
   /-- Erlaubnis zum Fernbleiben Schulpflichtiger nach § 9 Abs 6 SchPflG. -/
@@ -167,9 +199,8 @@ inductive Entscheidung where
 
 /-- Gibt es gegen diese Entscheidung einen Widerspruch (§ 71 Abs 1 und 2, Abs 9; § 9 Abs 6 SchPflG)? -/
 def anfechtbar : Entscheidung → Bool
-  | .nichtAufsteigenKonferenz | .nichtAufsteigenNachWH | .aufnahmspruefungNichtBestanden | .stufenwechsel
-  | .abschlusspruefungNichtBestanden | .aufnahme | .fernbleibenSchUG => true
   | .fernbleibenErlaubnisSchulpflichtige | .sonstige => false
+  | _ => true
 
 /-- § 71 Abs 1 und 2 mit § 74 Abs 1, 3 und 4: Das Ende der fünf Tage ab `beginn` (Tag der mündlichen Verkündung oder der
     Zustellung, § 71 Abs 3; er zählt nicht mit). An einem Samstag, Sonntag oder gesetzlichen Feiertag ist der nächste Werktag
@@ -199,7 +230,7 @@ structure Widerspruch where
   schriftlich : Bool := true
   /-- Per E-Mail eingebracht (ausgeschlossen). -/
   perEMail : Bool := false
-  /-- Bei der Schule eingebracht (§ 71 Abs 1). -/
+  /-- Bei der richtigen Stelle eingebracht: bei der Schule, bei Externistenprüfungen bei der Prüfungskommission (§ 71 Abs 1 und 2). -/
   beiDerSchule : Bool := true
   deriving DecidableEq, Repr
 
@@ -210,24 +241,46 @@ inductive Zulaessigkeit where
   | nichtAnfechtbar
   /-- Die Frist von fünf Tagen ist abgelaufen. -/
   | verfristet
+  /-- Verkündung oder Zustellung vor 1. Jänner 2014: Damals gab es die Berufung, hier nicht gerechnet. -/
+  | altesRecht
   /-- Form verfehlt: nicht schriftlich, per E-Mail oder nicht bei der Schule. -/
   | formfehler
-  /-- Der fünfte Tag ist ein Karfreitag und der Widerspruch kommt danach: nicht sicher zu beantworten. -/
+  /-- Nicht sicher zu beantworten: Der fünfte Tag ist ein Karfreitag und der Widerspruch kommt danach, oder die Schule hat eine längere Frist genannt. -/
   | offen
   deriving DecidableEq, Repr
 
-/-- § 71 Abs 1 und 3, §§ 70, 74, § 9 Abs 6 SchPflG: Zulässigkeit eines Widerspruchs. Feststehende Mängel gehen offenen Fragen vor. -/
-def zulaessigkeit (e : Entscheidung) (w : Widerspruch) : Zulaessigkeit :=
+/-- § 71 Abs 1 und 3, §§ 70, 74, § 9 Abs 6 SchPflG: Zulässigkeit eines Widerspruchs. Feststehende Mängel gehen offenen Fragen vor.
+    `laengereFristGenannt`: Die Belehrung der Schule nennt irrtümlich eine längere Frist, und der Widerspruch kommt innerhalb dieser Frist. -/
+def zulaessigkeit (e : Entscheidung) (w : Widerspruch) (laengereFristGenannt : Bool := false) : Zulaessigkeit :=
   if !anfechtbar e then .nichtAnfechtbar
-  else if (fristende w.beginn).rechtzeitig w.eingang.toTag = .nein then .verfristet
+  else if Datum.lt w.beginn ⟨2014, 1, 1⟩ then .altesRecht
+  else if (fristende w.beginn).rechtzeitig w.eingang.toTag = .nein ∧ laengereFristGenannt = false then .verfristet
   else if !(w.schriftlich && !w.perEMail && w.beiDerSchule) then .formfehler
-  else if (fristende w.beginn).rechtzeitig w.eingang.toTag = .offen then .offen
-  else .zulaessig
+  else if (fristende w.beginn).rechtzeitig w.eingang.toTag = .ja then .zulaessig
+  else .offen
 
 /-- Befund: Die Erlaubnis zum Fernbleiben für Schulpflichtige ist durch Widerspruch nie anfechtbar. -/
-theorem erlaubnis_nicht_anfechtbar (w : Widerspruch) :
-    zulaessigkeit .fernbleibenErlaubnisSchulpflichtige w = .nichtAnfechtbar := by
+theorem erlaubnis_nicht_anfechtbar (w : Widerspruch) (b : Bool) :
+    zulaessigkeit .fernbleibenErlaubnisSchulpflichtige w b = .nichtAnfechtbar := by
   simp [zulaessigkeit, anfechtbar]
+
+/-- Gegen alle Entscheidungen nach § 70 Abs 1 und § 71 Abs 2 gibt es den Widerspruch, auch wenn die Schule eine Befreiung, den Förderunterricht oder die Abmeldung von der Betreuung ablehnt. -/
+theorem anfechtbare_entscheidungen :
+    [Entscheidung.nichtAufsteigenKonferenz, .nichtAufsteigenNachWH, .nichtAufsteigenNachSemesterpruefung, .nichtAufsteigenNachAusgleichspruefung, .aufnahmspruefungNichtBestanden,
+      .aufnahmspruefungLeistungsniveau, .anderesLeistungsniveau, .ueberspringen, .letzteAusgleichspruefung, .stufenwechsel, .abschlusspruefungNichtBestanden, .aufnahme,
+      .zulassungAufnahmspruefung, .gegenstaende, .lehrplanmassnahmen, .beurteilungsgrundlagen, .stundungFeststellungspruefung, .begabungsfoerderung, .verlaengerungHoechstdauer,
+      .zulassungAbschlusspruefung, .parallelklasse, .fernbleibenSchUG].all anfechtbar = true ∧
+    anfechtbar .sonstige = false := by decide
+
+/-- Nennt die Schule irrtümlich zwei Wochen, ist der Widerspruch nach acht Tagen nicht sicher verspätet (BVwG L523 2290968-1). Eine E-Mail reicht auch dann nicht. Vor 2014 gilt altes Recht. -/
+theorem falsche_belehrung :
+    zulaessigkeit .nichtAufsteigenKonferenz ⟨⟨2026, 9, 9⟩, ⟨2026, 9, 17⟩, true, false, true⟩ true = .offen ∧
+    zulaessigkeit .nichtAufsteigenKonferenz ⟨⟨2026, 9, 9⟩, ⟨2026, 9, 17⟩, true, false, true⟩ = .verfristet ∧
+    zulaessigkeit .nichtAufsteigenKonferenz ⟨⟨2026, 9, 9⟩, ⟨2026, 9, 17⟩, true, true, true⟩ true = .formfehler ∧
+    zulaessigkeit .nichtAufsteigenKonferenz ⟨⟨2026, 9, 9⟩, ⟨2026, 9, 14⟩, true, false, true⟩ true = .zulaessig ∧
+    zulaessigkeit .stufenwechsel ⟨⟨2013, 12, 31⟩, ⟨2014, 1, 2⟩, true, false, true⟩ = .altesRecht ∧
+    zulaessigkeit .stufenwechsel ⟨⟨2014, 1, 1⟩, ⟨2014, 1, 2⟩, true, false, true⟩ = .zulaessig := by
+  decide +kernel
 
 /-- § 71 Abs 2a: Ist die Entscheidung der Schule noch in Kraft? Nicht mehr, sobald ein Widerspruch
     eingebracht ist. -/

@@ -15,7 +15,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/FSG/Mindestalter.lean",
-        "AustrianLawLean/Faelle/Lehrling.lean"
+        "AustrianLawLean/Faelle/Lehrling.lean",
+        "AustrianLawLean/FSG/Geltung1.lean"
       ]
     },
     {
@@ -56,6 +57,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/FSG/Probezeit4.lean",
         "AustrianLawLean/FSG/Vormerksystem.lean",
         "AustrianLawLean/FSG/VormerksystemAllaussagen.lean",
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
@@ -194,6 +196,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/FSG/Geltung1.lean",
         "AustrianLawLean/FSG/Klassen.lean"
       ]
     },
@@ -207,6 +210,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/FSG/Anhaenger2.lean",
         "AustrianLawLean/FSG/Klassen.lean",
         "AustrianLawLean/FSG/KlassenAllaussagen.lean"
       ]
@@ -221,6 +225,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/FSG/Anhaenger2.lean",
         "AustrianLawLean/FSG/Erteilung.lean",
         "AustrianLawLean/Faelle/FuehrerscheinNachKrankheit.lean"
       ]
@@ -340,7 +345,9 @@
         "AustrianLawLean/FSG/Pruefung.lean",
         "AustrianLawLean/FSG/PruefungAllaussagen.lean",
         "AustrianLawLean/FSG/Meldungen.lean",
-        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean",
+        "AustrianLawLean/FSG/Probezeit4.lean",
+        "AustrianLawLean/FSG/Mehrphasen4a.lean"
       ],
       "historisch": [
         "NOR40030449",
@@ -353,12 +360,27 @@
       "kurz": "FSG",
       "gesetzesnummer": "10012723",
       "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40277349",
+      "hash": "sha256:1a60dd75120a4d1b787f9fc083d7741c85642752f12990725ed91356f41d1c7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Probezeit4.lean",
+        "AustrianLawLean/FSG/DiagrammProbezeit.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
       "nummer": "41",
       "dokumentnummer": "NOR40277419",
       "hash": "sha256:8ba87d6dfbf5940aaca8bb1eae0555ed95431f73e42fbe7b0c6ad834d413c1ea",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/FSG/Probezeit4.lean",
         "AustrianLawLean/FSG/Vormerksystem.lean"
       ]
     },
@@ -387,6 +409,45 @@
       ],
       "notiz": "Außer Kraft (14. 3. bis 31. 12. 2020, BGBl. I Nr. 24/2020; die spätere Fassung NOR40231654 betrifft nur § 19). Zitiert für die Hemmung materiellrechtlicher Fristen im Frühjahr 2020.",
       "ausser_kraft": "2020-12-31"
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "NOR40277422",
+      "hash": "sha256:a4a31c462173dfef25491833e994979c17b668e6a00b01f8fe12342f995d3ad1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Mehrphasen4a.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "4b",
+      "dokumentnummer": "NOR40277399",
+      "hash": "sha256:7b1cf251240ebaaa84296b216f3a9a4719542e158f9b758024f68f70c17b696b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Mehrphasen4a.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "4c",
+      "dokumentnummer": "NOR40277400",
+      "hash": "sha256:b68864f40e9f0a30bdda342366e18227e53548fceb8d5272875c51263d1baa19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Mehrphasen4a.lean"
+      ]
     }
   ],
   "judikatur": [

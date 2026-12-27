@@ -9,6 +9,7 @@ Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), geltende Fassu
 * **Aufnahme als ordentlicher Schüler:** Das Kind erfüllt die Voraussetzungen der Schulart, versteht den Unterricht in der Unterrichtssprache und ist für die Schulart geeignet.
 * **Ohne passendes Zeugnis**, etwa nach dem Schulbesuch im Ausland, gibt es die Einstufungsprüfung. Wer sie nicht besteht, darf sie einmal binnen zwei Monaten wiederholen, und zwar nur in den Gebieten mit „Nicht genügend“.
 * **Eine bestandene Aufnahmsprüfung gilt** für das geplante Schuljahr und die zwei folgenden, und zwar an allen Schulen derselben Schulart.
+* **Antreten zur Aufnahmsprüfung** darf, wer alles andere erfüllt. Nur der Abschluss der letzten Schulstufe darf noch fehlen.
 * **Ablehnung:** nur schriftlich und mit Gründen. Privatschulen nehmen durch Vertrag auf, für sie gilt das nicht.
 
 Welche Noten für AHS, Mittelschule und mittlere Schulen nötig sind, rechnen `SchOG.Zugang` und `SchOG.Uebertritt`. Wer nicht ordentlich aufgenommen werden kann, steht in `SchUG.AusserordentlicheAufnahme`.
@@ -25,6 +26,8 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 
 * **Zwei Monate für die Wiederholung (§ 3 Abs 7a):** Das Gesetz sagt nicht, ab wann sie laufen. Das Modell rechnet deshalb keinen Tag aus.
 * **Wie oft wiederholen?** § 3 Abs 7a spricht von „einer Wiederholung“. Ob nach zwei Fehlschlägen eine neue Einstufungsprüfung möglich ist, steht dort nicht (`offen`).
+* **Schuljahr im Ausland (§ 3 Abs 6 lit c):** Zur Einstufungsprüfung kommt nicht, wer im Schuljahr davor schon eine Stufe besucht hat, „deren erfolgreicher Abschluß zur Aufnahme in die angestrebte Schulstufe berechtigt“. Ob das auch für eine Schule im Ausland gilt, sagt der Text nicht (`offen`).
+* **Privatschule (§ 5 Abs 6):** Unwirksam ist der Vertrag, wenn die „schulrechtlichen Aufnahmsvoraussetzungen“ fehlen. Das Modell liest das so, dass auch die Aufnahme als außerordentlicher Schüler nach § 4 genügt.
 * **Späterer Antritt zur Aufnahmsprüfung (§ 8 Abs 5):** Das Recht auf einen neuen Antritt ist für die beiden folgenden Schuljahre geregelt. Für später sagt der Text nichts (`offen`).
 
 ## Nicht modelliert
@@ -39,7 +42,6 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 * @nicht-modelliert 10009600/p5/abs2/satz2: Bekanntgabe der Aufnahme durch Anschlag.
 * @nicht-modelliert 10009600/p5/abs3/satz2: Anmerkung des RIS, kein Gesetzestext.
 * @nicht-modelliert 10009600/p5/abs7: Für die Volksschule und die Sonderschule gelten das Schulpflichtgesetz und Landesrecht.
-* @nicht-modelliert 10009600/p6/abs1: Antreten darf, wer alle anderen Voraussetzungen erfüllt; der Abschluss der letzten Schulstufe darf noch fehlen.
 * @nicht-modelliert 10009600/p7: Form der Prüfungen, Prüfer und Aufgaben.
 * @nicht-modelliert 10009600/p8/abs1: Benotung der einzelnen Prüfungsgebiete wie im Zeugnis.
 * @nicht-modelliert 10009600/p8/abs3/satz1: Bekanntgabe der Gesamtbeurteilung.
@@ -129,22 +131,22 @@ def Ziel.pruefungVorgesehen : Ziel → Bool
   | .grundschule4 | .sekundarschule => true
   | .berufsschule hoehereAlsErste ausnahme => hoehereAlsErste && ausnahme
 
-/-- § 3 Abs 6: Muss die Schule das Kind zur Einstufungsprüfung zulassen? `imVorjahrStufeDavor`: Es hat im Schuljahr unmittelbar davor schon die Schulstufe besucht, deren Abschluss zur Aufnahme berechtigen würde.
+/-- § 3 Abs 6: Muss die Schule das Kind zur Einstufungsprüfung zulassen? `imVorjahrStufeDavor`: Es hat im Schuljahr unmittelbar davor eine Schulstufe besucht, deren erfolgreicher Abschluss zur Aufnahme berechtigt. Bei einer Schule im Ausland ist das `offen`.
     * @key 10009600/p3/abs6/lita
     * @key 10009600/p3/abs6/litb
     * @key 10009600/p3/abs6/litc
     * @key 10009600/p3/abs6/s1/satz1 -/
-def zurEinstufungspruefung (z : Ziel) (durchZeugnisBerechtigt juengerAlsStufe imVorjahrStufeDavor : Bool) : Bool :=
-  z.pruefungVorgesehen && !durchZeugnisBerechtigt && !juengerAlsStufe && !imVorjahrStufeDavor
+def zurEinstufungspruefung (z : Ziel) (durchZeugnisBerechtigt juengerAlsStufe : Bool) (imVorjahrStufeDavor : Wertung) : Wertung :=
+  und (ofBool (z.pruefungVorgesehen && !durchZeugnisBerechtigt && !juengerAlsStufe)) (nicht imVorjahrStufeDavor)
 
 /-- § 3 Abs 6: Entfällt die Prüfung in einem Gegenstand, weil das Kind im Unterricht genug zeigt? Darauf gibt es keinen Rechtsanspruch, das Ergebnis ist deshalb nie `ja`.
     * @key 10009600/p3/abs6/s1/satz3
     * @key 10009600/p3/abs6/s1/satz5 -/
 def pruefungEntfaellt (bildungszielUeberwiegendErfuellt : Wertung) : Wertung := und bildungszielUeberwiegendErfuellt offen
 
-/-- § 3 Abs 7a: Darf man nach so vielen nicht bestandenen Versuchen noch einmal antreten?
+/-- § 3 Abs 7a: Darf man die Prüfung nach so vielen nicht bestandenen Versuchen wiederholen? Ohne Fehlversuch gibt es nichts zu wiederholen.
     * @key 10009600/p3/abs7a/satz1 -/
-def einstufungWiederholen (fehlversuche : Nat) : Wertung := if fehlversuche ≤ 1 then ja else offen
+def einstufungWiederholen (fehlversuche : Nat) : Wertung := if fehlversuche = 0 then nein else if fehlversuche = 1 then ja else offen
 
 /-- § 3 Abs 7a: Diese Prüfungsgebiete sind zu wiederholen, nämlich die mit der Note 5. Der Schulleiter lässt die Wiederholung binnen zwei Monaten zu.
     * @key 10009600/p3/abs7a/satz2 -/
@@ -162,12 +164,18 @@ def neueSchuleAb (privatschule erfuelltAmLetztenTag : Bool) (letzterUnterrichtst
     * @key 10009600/p5/abs2/satz3 -/
 def ablehnungSchriftlichBegruenden (privatschule : Bool) : Bool := !privatschule
 
-/-- § 5 Abs 6: Ist der Aufnahmevertrag mit einer Privatschule wirksam? Nicht, wenn die schulrechtlichen Voraussetzungen fehlen.
+/-- § 5 Abs 6: Ist der Aufnahmevertrag mit einer Privatschule wirksam? Nicht, wenn die schulrechtlichen Voraussetzungen fehlen. `ausserordentlichZulaessig`: Das Kind darf nach § 4 als außerordentlicher Schüler aufgenommen werden, etwa weil es noch zu wenig Deutsch kann.
     * @key 10009600/p5/abs6/satz2
     * @key 10009600/p5/abs6/satz3 -/
-def privatschulvertragWirksam (b : Bewerbung) (vertragGeschlossen : Bool) : Wertung := und (ofBool vertragGeschlossen) (ordentlichAufzunehmen b)
+def privatschulvertragWirksam (b : Bewerbung) (vertragGeschlossen : Bool) (ausserordentlichZulaessig : Wertung) : Wertung :=
+  und (ofBool vertragGeschlossen) (oder (ordentlichAufzunehmen b) ausserordentlichZulaessig)
 
 /-! ### Aufnahms- und Eignungsprüfung (§§ 6, 8) -/
+
+/-- § 6 Abs 1: Ist das Kind zur Aufnahms- oder Eignungsprüfung zuzulassen? Alle anderen Voraussetzungen müssen erfüllt sein. `nurAbschlussFehlt`: Von den Voraussetzungen für Schulart und Schulstufe fehlt nur der Abschluss der Stufe davor. `b.sonstGeeignet` meint hier die Eignung, soweit nicht erst die Prüfung sie klärt.
+    * @key 10009600/p6/abs1 -/
+def zurAufnahmspruefung (b : Bewerbung) (nurAbschlussFehlt : Bool) : Wertung :=
+  und (if nurAbschlussFehlt then ja else b.voraussetzungen) (und (spracheGenuegt b) (eignung b))
 
 /-- § 8 Abs 2: Ist die Prüfung bestanden? Es entscheidet die Mehrheit der Prüfer, bei Gleichstand der Schulleiter.
     * @key 10009600/p8/abs2/satz1
@@ -202,9 +210,9 @@ def nochmalsAntreten (fuerSchuljahr neuesSchuljahr : Nat) : Wertung :=
 /-- § 8 Abs 5: Nach einem neuen Antritt zählt das bessere Ergebnis. -/
 def giltAlsBestanden (ersterAntritt neuerAntritt : Bool) : Bool := ersterAntritt || neuerAntritt
 
-/-- § 8 Abs 3: Bekommt man auf Verlangen ein Zeugnis über die Prüfung? Ja, wenn die Aufnahme am Platz scheitert.
+/-- § 8 Abs 3: Bekommt man auf Verlangen ein Zeugnis über die Prüfung? Ja, wenn die Aufnahme am Platz scheitert. Für andere Fälle sagt der Text nichts (`offen`).
     * @key 10009600/p8/abs3/satz2 -/
-def zeugnisAufVerlangen (keinPlatz verlangt : Bool) : Bool := keinPlatz && verlangt
+def zeugnisAufVerlangen (keinPlatz verlangt : Bool) : Wertung := if !verlangt then nein else if keinPlatz then ja else offen
 
 /-! ### Sätze -/
 
@@ -237,20 +245,20 @@ theorem aufnahme_gilt_weiter :
     neueAnmeldungNoetig true true false = false ∧ neueAnmeldungNoetig false true false = true ∧ neueAnmeldungNoetig true false false = true ∧ neueAnmeldungNoetig true true true = true := by
   decide
 
-/-- Wer kein passendes Zeugnis hat, muss zur Einstufungsprüfung zugelassen werden, außer er ist zu jung oder hat die Stufe davor gerade erst besucht. -/
+/-- Wer kein passendes Zeugnis hat, muss zur Einstufungsprüfung zugelassen werden, außer er ist zu jung oder hat die Stufe davor gerade erst besucht. Lag das Schuljahr davor im Ausland, ist es offen. -/
 theorem einstufung_zulassung :
-    zurEinstufungspruefung .sekundarschule false false false = true ∧ zurEinstufungspruefung .grundschule4 false false false = true ∧ zurEinstufungspruefung .sekundarschule true false false = false ∧
-    zurEinstufungspruefung .sekundarschule false true false = false ∧ zurEinstufungspruefung .sekundarschule false false true = false := by
+    zurEinstufungspruefung .sekundarschule false false nein = ja ∧ zurEinstufungspruefung .grundschule4 false false nein = ja ∧ zurEinstufungspruefung .sekundarschule true false nein = nein ∧
+    zurEinstufungspruefung .sekundarschule false true offen = nein ∧ zurEinstufungspruefung .sekundarschule false false ja = nein ∧ zurEinstufungspruefung .sekundarschule false false offen = offen := by
   decide
 
 /-- Für die ersten drei Stufen der Volksschule gibt es keine Einstufungsprüfung, in der Berufsschule nur in zwei Fällen. -/
 theorem einstufung_ziele :
-    [Ziel.grundschuleBis3, .berufsschule true true, .berufsschule true false, .berufsschule false true].map (zurEinstufungspruefung · false false false) = [false, true, false, false] := by
+    [Ziel.grundschuleBis3, .berufsschule true true, .berufsschule true false, .berufsschule false true].map (zurEinstufungspruefung · false false nein) = [nein, ja, nein, nein] := by
   decide
 
 /-- Eine Wiederholung steht zu, und zwar nur in den Gebieten mit „Nicht genügend“. Auf den Entfall der Prüfung gibt es kein Recht. -/
 theorem einstufung_wiederholung :
-    einstufungWiederholen 1 = ja ∧ einstufungWiederholen 2 = offen ∧ zuWiederholen [("Deutsch", 4), ("Mathematik", 5), ("Englisch", 5)] = ["Mathematik", "Englisch"] ∧
+    einstufungWiederholen 0 = nein ∧ einstufungWiederholen 1 = ja ∧ einstufungWiederholen 2 = offen ∧ zuWiederholen [("Deutsch", 4), ("Mathematik", 5), ("Englisch", 5)] = ["Mathematik", "Englisch"] ∧
     pruefungEntfaellt ja = offen ∧ pruefungEntfaellt nein = nein := by
   decide
 
@@ -259,10 +267,16 @@ theorem neue_schule_ab_ferienbeginn :
     neueSchuleAb false true ⟨2027, 7, 2⟩ = some ⟨2027, 7, 3⟩ ∧ neueSchuleAb true true ⟨2027, 7, 2⟩ = none ∧ neueSchuleAb false false ⟨2027, 7, 2⟩ = none := by
   decide +kernel
 
-/-- Befund: Eine Privatschule muss eine Ablehnung nach dem SchUG nicht begründen. Ihr Vertrag ist aber unwirksam, wenn das Kind die Voraussetzungen nicht erfüllt. -/
+/-- Befund: Eine Privatschule muss eine Ablehnung nach dem SchUG nicht begründen. Ihr Vertrag ist aber unwirksam, wenn das Kind die Voraussetzungen nicht erfüllt. Ein Kind mit zu wenig Deutsch darf sie als außerordentlichen Schüler aufnehmen. -/
 theorem privatschule_vertrag :
-    ablehnungSchriftlichBegruenden false = true ∧ ablehnungSchriftlichBegruenden true = false ∧ privatschulvertragWirksam muster true = ja ∧
-    privatschulvertragWirksam { muster with voraussetzungen := nein } true = nein ∧ privatschulvertragWirksam muster false = nein := by
+    ablehnungSchriftlichBegruenden false = true ∧ ablehnungSchriftlichBegruenden true = false ∧ privatschulvertragWirksam muster true nein = ja ∧
+    privatschulvertragWirksam { muster with voraussetzungen := nein } true nein = nein ∧ privatschulvertragWirksam { muster with unterrichtssprache := nein } true ja = ja ∧ privatschulvertragWirksam muster false ja = nein := by
+  decide
+
+/-- Zur Aufnahmsprüfung darf man antreten, bevor die letzte Schulstufe abgeschlossen ist. Fehlt etwas anderes, etwa die Unterrichtssprache, reicht das nicht. -/
+theorem aufnahmspruefung_zulassung :
+    zurAufnahmspruefung { muster with voraussetzungen := nein } true = ja ∧ zurAufnahmspruefung { muster with voraussetzungen := nein } false = nein ∧ zurAufnahmspruefung muster false = ja ∧
+    zurAufnahmspruefung { muster with unterrichtssprache := nein } true = nein ∧ zurAufnahmspruefung { muster with gesundheitlichGeeignet := nein } true = nein := by
   decide
 
 /-- Bei Gleichstand der Prüfer entscheidet der Schulleiter, sonst nicht. -/
@@ -280,7 +294,7 @@ theorem aufnahmspruefung_drei_jahre :
 /-- Für dasselbe Schuljahr darf man nicht noch einmal antreten, für die zwei folgenden schon. Dann zählt das bessere Ergebnis. -/
 theorem aufnahmspruefung_nochmals :
     [2025, 2026, 2027, 2028, 2029].map (nochmalsAntreten 2026) = [offen, nein, ja, ja, offen] ∧ giltAlsBestanden true false = true ∧ giltAlsBestanden false true = true ∧ giltAlsBestanden false false = false ∧
-    zeugnisAufVerlangen true true = true ∧ zeugnisAufVerlangen false true = false ∧ zeugnisAufVerlangen true false = false := by
+    zeugnisAufVerlangen true true = ja ∧ zeugnisAufVerlangen false true = offen ∧ zeugnisAufVerlangen true false = nein := by
   decide
 
 end AustrianLawLean.SchUG.Aufnahme

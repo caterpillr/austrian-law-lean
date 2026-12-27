@@ -1,3 +1,4 @@
+import AustrianLawLean.SchUG.Rueckwaertsfrist
 import AustrianLawLean.SchUG.Aufsteigen
 import AustrianLawLean.SchZG.Schuljahr
 import AustrianLawLean.Grundlagen.Fristende
@@ -219,11 +220,11 @@ structure Antritte where
 def Antritte.nochEiner (a : Antritte) : Bool :=
   decide (a.nichtBestanden + a.ungerechtfertigtVersaeumt < if a.pflichtgegenstand then 2 else 1)
 
-/-- § 23a Abs 3: Liegt die Wiederholung einer Semesterprüfung im erlaubten Zeitraum? Frühestens zwei Wochen nach dem ersten Antritt, spätestens vier Wochen nach dem letzten Tag der Wiederholungsprüfungen. Fällt dieses Ende auf einen freien Tag, gilt § 74 Abs 4. Die letzte Schulstufe hat eigene Termine (Abs 5).
+/-- § 23a Abs 3: Liegt die Wiederholung einer Semesterprüfung im erlaubten Zeitraum? Frühestens zwei Wochen nach dem ersten Antritt, spätestens vier Wochen nach dem letzten Tag der Wiederholungsprüfungen. Fällt dieses Ende auf einen freien Tag, ist der nächste Werktag `offen`. Die letzte Schulstufe hat eigene Termine (Abs 5).
     * @key 10009600/p23a/abs3/satz3 -/
 def wiederholungsterminErlaubt (ersterAntritt letzterTagWiederholungspruefungen termin : Datum) : Wertung :=
   und (ofBool (decide (ersterAntritt.toTag + 14 ≤ termin.toTag)))
-    ((Regel.art5.ende argKalender (letzterTagWiederholungspruefungen.toTag + 28)).rechtzeitig termin.toTag)
+    ((Rueckwaertsfrist.mitOderOhneVerlaengerung (letzterTagWiederholungspruefungen.toTag + 28)).rechtzeitig termin.toTag)
 
 /-- § 23a Abs 8: Welche Semesternote nach der Semesterprüfung höchstens möglich ist. `rechnerisch`: die Note, die sich aus der Prüfung und den Leistungen des Semesters ergibt. `ausnahme`: unverschuldet versäumte Nachtragsprüfung oder unverschuldet versäumter praktischer Unterricht.
     * @key 10009600/p23a/abs8/satz2 -/
@@ -351,7 +352,7 @@ theorem semesterpruefung_wiederholen :
     Antritte.nochEiner ⟨true, 1, 0⟩ = true ∧ Antritte.nochEiner ⟨true, 2, 0⟩ = false ∧ Antritte.nochEiner ⟨true, 1, 1⟩ = false ∧
     Antritte.nochEiner ⟨false, 0, 0⟩ = true ∧ Antritte.nochEiner ⟨false, 1, 0⟩ = false ∧
     wiederholungsterminErlaubt ⟨2027, 9, 7⟩ ⟨2027, 9, 7⟩ ⟨2027, 9, 20⟩ = .nein ∧ wiederholungsterminErlaubt ⟨2027, 9, 7⟩ ⟨2027, 9, 7⟩ ⟨2027, 9, 21⟩ = .ja ∧
-    wiederholungsterminErlaubt ⟨2027, 9, 7⟩ ⟨2027, 9, 7⟩ ⟨2027, 10, 5⟩ = .ja ∧ wiederholungsterminErlaubt ⟨2027, 9, 7⟩ ⟨2027, 9, 7⟩ ⟨2027, 10, 6⟩ = .nein := by decide +kernel
+    wiederholungsterminErlaubt ⟨2027, 9, 7⟩ ⟨2027, 9, 7⟩ ⟨2027, 10, 5⟩ = .ja ∧ [26, 27, 28].map (fun t => wiederholungsterminErlaubt ⟨2027, 9, 28⟩ ⟨2027, 9, 28⟩ ⟨2027, 10, t⟩) = [.ja, .offen, .nein] ∧ wiederholungsterminErlaubt ⟨2027, 9, 7⟩ ⟨2027, 9, 7⟩ ⟨2027, 10, 6⟩ = .nein := by decide +kernel
 
 /-- **Nach einer Semesterprüfung ist höchstens ein „Befriedigend“ möglich,** außer in den beiden Ausnahmen. -/
 theorem semesternote_gedeckelt (n : Note) : 3 ≤ (semesternote false n).wert ∧ semesternote true n = n := by
