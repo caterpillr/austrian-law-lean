@@ -127,7 +127,8 @@ inductive Erklaerung where
   deriving DecidableEq, Repr
 
 /-- § 30 Satz 2 (mit VwGH Ra 2018/11/0021): Ob die schriftliche Erklärung den Patienten zu LKF-Gebühren und Sondergebühren
-verpflichtet. Ohne Erklärung sagt § 30 nicht, was gilt: `offen`. `platzmangel`: die Person liegt nach § 33 Abs 5 ohne Mehrkosten in
+verpflichtet. **Annahme:** Die nach § 30 vorgeschriebene vorherige Information ist erfolgt, und wer unterschreibt, ist handlungsfähig.
+Ohne Erklärung sagt § 30 nicht, was gilt: `offen`. `platzmangel`: die Person liegt nach § 33 Abs 5 ohne Mehrkosten in
 der Sonderklasse; dann ist aus der Erklärung nichts zu beantworten (`offen`).
 @key 20000190/p30/t1/satz2 -/
 def verpflichtetAusErklaerung (stichtag : Datum) (art : Anstaltsart) (e : Erklaerung) (platzmangel : Bool) : Wertung :=
@@ -165,19 +166,21 @@ theorem begleitgebuehr_faelle :
 /-! ## Anstaltsgebühr und Honorare (§ 41) -/
 
 /-- § 41 Abs 2: Anzahl der Tage, für die die Anstalt die Anstaltsgebühr verrechnet, vom Aufnahme- bis zum Entlassungstag
-einschließlich; bei Überstellung am Entlassungstag zählt dieser nur bei der aufnehmenden Anstalt. `none`: Entlassung vor Aufnahme
-vor dem 1. Jänner 2020, für eine nicht
-erfasste Anstaltsart oder bei Aufnahme in die Sonderklasse wegen Platzmangels (`platzmangel`, § 33 Abs 5: ohne Mehrkosten; diese Tage
+einschließlich; bei Überstellung am Entlassungstag zählt dieser nur bei der aufnehmenden Anstalt. Die Anstaltsgebühr ist nach Abs 1
+lit a nur für in der Sonderklasse Aufgenommene (`sonderklasse`) zu entrichten. `none`: nicht in der Sonderklasse, Entlassung vor
+Aufnahme, Aufnahme vor dem 1. Jänner 2020, eine nicht erfasste Anstaltsart oder Aufnahme in die Sonderklasse wegen Platzmangels (`platzmangel`, § 33 Abs 5: ohne Mehrkosten; diese Tage
 rechnet das Modell nicht).
+@key 20000190/p41/abs1/lita
 @key 20000190/p41/abs2 -/
-def anstaltsgebuehrTage (art : Anstaltsart) (aufnahme entlassung : Datum) (ueberstellt platzmangel : Bool) : Option Nat :=
-  if platzmangel || Datum.lt aufnahme stichtagAb || Datum.lt entlassung ⟨2000, 1, 1⟩ || !auchGemeinnuetzig art || Datum.lt entlassung aufnahme then none
+def anstaltsgebuehrTage (art : Anstaltsart) (aufnahme entlassung : Datum) (sonderklasse ueberstellt platzmangel : Bool) : Option Nat :=
+  if !sonderklasse || platzmangel || Datum.lt aufnahme stichtagAb || Datum.lt entlassung ⟨2000, 1, 1⟩ || !auchGemeinnuetzig art || Datum.lt entlassung aufnahme then none
   else some (entlassung.toTag + 1 - aufnahme.toTag - (if ueberstellt then 1 else 0))
 
 theorem anstaltsgebuehrTage_faelle :
-    anstaltsgebuehrTage .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ false false = some 1 ∧ anstaltsgebuehrTage .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 5⟩ false false = some 4 ∧
-      anstaltsgebuehrTage .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 5⟩ true false = some 3 ∧ anstaltsgebuehrTage .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ false false = none ∧
-      anstaltsgebuehrTage .oeffentlich ⟨2019, 12, 31⟩ ⟨2020, 1, 3⟩ false false = none := by
+    anstaltsgebuehrTage .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ true false false = some 1 ∧ anstaltsgebuehrTage .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 5⟩ true false false = some 4 ∧
+      anstaltsgebuehrTage .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 5⟩ true true false = some 3 ∧ anstaltsgebuehrTage .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ true false false = none ∧
+      anstaltsgebuehrTage .oeffentlich ⟨2019, 12, 31⟩ ⟨2020, 1, 3⟩ true false false = none ∧
+      anstaltsgebuehrTage .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 5⟩ false false false = none := by
   decide +kernel
 
 /-- § 41 Abs 6: Hausanteil mindestens 20 vH der Honorare und davon für Sozialleistungen mindestens 3,33 vH der Honorare. Beträge in
@@ -189,18 +192,19 @@ def hausanteilGenuegt (stichtag : Datum) (art : Anstaltsart) (honorarCent hausan
   else some (decide (20 * honorarCent ≤ 100 * hausanteilCent) && decide (333 * honorarCent ≤ 10000 * sozialCent))
 
 /-- § 41 Abs 7 lit a: der Pool beträgt nach Abzug des Hausanteils mindestens 45 vH der verbleibenden Honorare, mit mindestens einem
-Facharzt. `none`: vor dem 1. Jänner 2020 oder der Hausanteil übersteigt die Honorare.
+Facharzt. `none`: vor dem 1. Jänner 2020 oder unmögliche Beträge (Hausanteil über den Honoraren, Pool über dem Rest nach Hausanteil).
 @key 20000190/p41/abs7 -/
 def poolGenuegt (stichtag : Datum) (art : Anstaltsart) (honorarCent hausanteilCent poolCent : Nat) (facharztImPool : Bool) : Option Bool :=
-  if Datum.lt stichtag stichtagAb || !auchGemeinnuetzig art || honorarCent < hausanteilCent then none
+  if Datum.lt stichtag stichtagAb || !auchGemeinnuetzig art || honorarCent < hausanteilCent || honorarCent - hausanteilCent < poolCent then none
   else some (decide (45 * (honorarCent - hausanteilCent) ≤ 100 * poolCent) && facharztImPool)
 
 /-- Bei genau 20 vH Hausanteil ist der Mindestpool 36 vH der Honorare: ab 36 vH genügt er, darunter nicht. -/
-theorem pool_bei_mindestanteil (s : Datum) (h : Datum.lt s stichtagAb = false) (k pool : Nat) :
+theorem pool_bei_mindestanteil (s : Datum) (h : Datum.lt s stichtagAb = false) (k pool : Nat) (hp : pool ≤ 80 * k) :
     poolGenuegt s .oeffentlich (100 * k) (20 * k) pool true = some (decide (36 * k ≤ pool)) := by
   have h1 : ¬ 100 * k < 20 * k := by omega
   have h2 : 100 * k - 20 * k = 80 * k := by omega
-  simp [poolGenuegt, auchGemeinnuetzig, h, h1, h2]
+  have h3 : ¬ 80 * k < pool := by omega
+  simp [poolGenuegt, auchGemeinnuetzig, h, h1, h2, h3]
   omega
 
 theorem honorar_faelle :
@@ -284,7 +288,8 @@ theorem einbringung_faelle :
 /-! ## Personen ohne Wohnsitz in Österreich (§ 44) -/
 
 /-- § 44 Abs 1: Ob eine Person ohne Wohnsitz in Österreich aufzunehmen ist, die die voraussichtlichen Gebühren nicht erlegt oder
-sicherstellt: beschränkt auf Unabweisbarkeit (§ 33 Abs 4). `ja`: nur dann aufzunehmen; `nein`: die Beschränkung greift nicht zu
+sicherstellt: beschränkt auf Unabweisbarkeit (§ 33 Abs 4). `ja`: die Beschränkung greift, die
+Person muss nicht aufgenommen werden; `nein`: die Beschränkung greift nicht zu
 Lasten dieser Person. `nein` heißt nur: nicht nach Abs 1; die Ablehnung nach Abs 2 (Gefahr für den Versorgungsauftrag) bleibt möglich.
 @key 20000190/p44/abs1 -/
 def aufnahmeBeschraenkt (stichtag : Datum) (art : Anstaltsart) (wohnsitzInOesterreich sichergestellt unabweisbar : Bool) : Wertung :=

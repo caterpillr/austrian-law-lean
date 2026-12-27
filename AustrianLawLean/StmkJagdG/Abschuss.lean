@@ -154,7 +154,8 @@ def eingehalten : PlanArt → Nat → Nat → Bool
 
 /-- § 56 Abs 2, 3d: Ist der Plan für das Stück mit `soll` und `ist` eingehalten? `ist` zählt die auf diese Zahl anzurechnenden
     Stücke: Ersatzabschüsse nach Abs 3f (`ersatzErlaubt`) rechnet der Aufrufer ein, Abschüsse zur Verminderung nach § 61, die
-    zusätzlich zum Plan erfolgen, nicht. Annahmen wie bei `planArt`. `none` außerhalb der gelesenen Fassung. -/
+    zusätzlich zum Plan erfolgen, nicht (Abschüsse von Schadtieren, die das Gesetz ausdrücklich auf den Plan anrechnet, zählen mit).
+    Annahmen wie bei `planArt`. `none` außerhalb der gelesenen Fassung. -/
 def erfuellt (d : Datum) (rotwildfrei : Bool) (s : Stueck) (soll ist : Nat) : Option Bool :=
   (planArt d rotwildfrei s).map (fun a => eingehalten a soll ist)
 
@@ -177,7 +178,7 @@ def ersatzErlaubt (d : Datum) (geplant erlegt : Stueck) : Option Wertung :=
     | .rehBockII, .rehBockIII => ja
     | .rehBockIII, .rehKitz | .rehBockIII, .rehAltgeiss | .rehBockIII, .rehSchmalgeiss => ja
     | .rehJaehrlingsbock, .rehKitz | .rehJaehrlingsbock, .rehAltgeiss | .rehJaehrlingsbock, .rehSchmalgeiss => ja
-    | .rehBockI, .rehJaehrlingsbock | .rehBockII, .rehJaehrlingsbock => offen
+    | .rehBockI, .rehJaehrlingsbock | .rehBockII, .rehJaehrlingsbock | .rehBockIII, .rehJaehrlingsbock => offen
     | .rehJaehrlingsbock, .rehBockI | .rehJaehrlingsbock, .rehBockII | .rehJaehrlingsbock, .rehBockIII => offen
     | .rehAltgeiss, .rehSchmalgeiss => ja
     | _, _ => nein
@@ -218,7 +219,8 @@ def meldungRechtzeitig (erlegt tag : Datum) (feiertage : List Datum) : Option We
     let ohne := Datum.le tag (werktagNach false feiertage 7 30 erlegt)
     some (if mit then ja else if ¬ ohne then nein else offen)
 
-/-- § 56 Abs 4 Sätze 3 und 5: Wie wird Fallwild behandelt? Bis zur Erfüllung wird es angerechnet, danach nur gemeldet. -/
+/-- § 56 Abs 4 Sätze 3 und 5: Wie wird Fallwild behandelt? Bis zur Erfüllung wird es angerechnet, danach nur gemeldet. **Lesart:**
+    Maßgeblich ist, ob der Plan beim Fund erfüllt ist; ein Fund nach Ende der Jagdzeit bei unerfülltem Plan ist nicht eigens geregelt. -/
 def fallwildAngerechnet (planErfuellt : Bool) : Bool := ¬ planErfuellt
 
 /-- § 56 Abs 6: die Maßnahmen bei Nichterfüllung. -/
@@ -232,11 +234,14 @@ inductive Massnahme where
   | pachtAufloesen
   deriving DecidableEq, Repr
 
-/-- § 56 Abs 6: Welche Maßnahmen kommen in Betracht? `verpachtet` gilt für die Jagd, `eigenjagd` dafür, ob es eine Eigenjagd ist. Beim
-    Höchstabschuss ist nichts zu verfügen. Die Behörde hat die Maßnahmen „einzeln oder nebeneinander“ zu verfügen.
+/-- § 56 Abs 6: Welche Maßnahmen kommen in Betracht, wenn der Abschussplan **nicht erfüllt** ist? `sollNichtErreicht` sagt, dass weniger
+    erlegt wurde als verlangt; beim Höchstabschuss gibt es das nicht. `verpachtet` gilt für die Jagd, `eigenjagd` dafür, ob es eine
+    Eigenjagd ist. Die Behörde hat die Maßnahmen „einzeln oder nebeneinander“ zu verfügen. **Nicht erfasst:** das Überschreiten eines
+    Plans (etwa beim Höchst- oder Pflichtabschuss); dafür gibt die Funktion nichts zurück, es kann aber nach § 77 strafbar sein. Die
+    Strafe setzt Verschulden voraus, das hier nicht geprüft wird.
     @key 20000850/p56/abs6 -/
-def massnahmen (art : PlanArt) (planErfuellt verpachtet eigenjagd : Bool) : List Massnahme :=
-  if art = .hoechst ∨ art = .ohnePlan ∨ planErfuellt then []
+def massnahmen (art : PlanArt) (sollNichtErreicht verpachtet eigenjagd : Bool) : List Massnahme :=
+  if art = .hoechst ∨ art = .ohnePlan ∨ !sollNichtErreicht then []
   else
     [.strafe] ++ (if eigenjagd ∧ ¬ verpachtet then [.ersatzabschuss] else []) ++
       [.einstweiligeVerfuegung, .naechsterPlan] ++ (if verpachtet then [.pachtAufloesen] else [])
@@ -282,6 +287,7 @@ example : ersatzErlaubt ⟨2026, 10, 1⟩ .rehBockIII .rehBockI = some nein := b
 example : ersatzErlaubt ⟨2026, 10, 1⟩ .rotAlttier .rotKalb = some ja := by decide +kernel
 example : ersatzErlaubt ⟨2026, 10, 1⟩ .rehJaehrlingsbock .rehKitz = some ja := by decide +kernel
 example : ersatzErlaubt ⟨2026, 10, 1⟩ .rehBockI .rehJaehrlingsbock = some offen := by decide +kernel
+example : ersatzErlaubt ⟨2026, 10, 1⟩ .rehBockIII .rehJaehrlingsbock = some offen := by decide +kernel
 example : erfuellt ⟨2026, 10, 1⟩ false (.rotHirschIII true) 2 3 = some true := by decide +kernel
 
 /-- Die Ein-Prozent-Grenze: bei 200 Stück Sterblichkeit sind im Fenster zwei Stück möglich, das dritte nicht. -/
@@ -314,8 +320,9 @@ theorem fallwild_nach_erfuellung : fallwildAngerechnet true = false ∧ fallwild
 theorem aufloesen_nur_verpachtet (a : PlanArt) (e v eig : Bool) (h : Massnahme.pachtAufloesen ∈ massnahmen a e v eig) : v = true := by
   cases v <;> cases a <;> cases e <;> cases eig <;> simp_all [massnahmen]
 
-example : Massnahme.pachtAufloesen ∈ massnahmen .pflicht false true false := by decide
-example : massnahmen .mindest false false true = [.strafe, .ersatzabschuss, .einstweiligeVerfuegung, .naechsterPlan] := by decide
-example : massnahmen .hoechst false true false = [] := by decide
+example : Massnahme.pachtAufloesen ∈ massnahmen .pflicht true true false := by decide
+example : massnahmen .mindest true false true = [.strafe, .ersatzabschuss, .einstweiligeVerfuegung, .naechsterPlan] := by decide
+example : massnahmen .hoechst true true false = [] := by decide
+example : massnahmen .pflicht false true false = [] := by decide
 
 end AustrianLawLean.StmkJagdG.Abschuss

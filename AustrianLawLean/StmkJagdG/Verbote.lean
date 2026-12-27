@@ -37,12 +37,13 @@ Abgefragt am 26. 12. 2026 (VwGH, Rechtssätze, Norm „JagdG Stmk 1986 §58“):
 ## Befunde
 
 * **Rehwild braucht nur die halbe Energie (`reh_energie`):** 1 000 statt 2 000 Joule.
-* **Die Nacht beginnt eine Stunde nach Sonnenuntergang; Schwarzwild ist ausgenommen (`nacht_schwarzwild`).**
+* **Die Nacht beginnt eine Stunde nach Sonnenuntergang (`nacht_grenze`); Schwarzwild ist vom Nachtverbot ausgenommen (`nacht_schwarzwild`).**
 * **Der Fangschuss mit Schrot ist kein Verstoß (`fangschuss_schrot`).**
 
 ## Nicht modelliert
 
-* Die Verbote der Abs 1, 2 Z 1, 4, 7, 8, 9 Lappjagd (nur der Abstand), 11 bis 13, 16, 17 und die Verbote für jedermann (Abs 2a, 2e, 2h),
+* Die Verbote der Abs 1, 2 Z 1, 4 bis 8, 11 bis 13, 16, 17, von der Lappjagd (Abs 2 Z 9) alles außer dem Abstand,
+  das Kirrverbot der Fütterungsregeln (§ 50 Abs 5, 7 und 8) und die Verbote für jedermann (Abs 2a, 2e, 2h),
   Ausnahmeverordnungen und -bewilligungen (Abs 2b bis 2g, 3, 3a), die Verfolgung bei Gefahr im Verzug.
 * Die Befristung der Reviereinrichtung nach Abs 3c auf die Dauer der Jagdperiode und die Entfernung binnen eines Jahres.
 * Ob Wild ‚verletzt, krank oder in Not geraten‘ ist (Abs 3d): Eingabe.
@@ -102,11 +103,15 @@ def mindestEnergie : Wild → Option Nat
   | .sonstigesSchalenwild | .schwarzwild => some 2000
   | _ => none
 
-/-- § 58 Abs 2 Z 3: Verstößt ein Kugelschuss mit `joule` Auftreffenergie auf 100 Meter gegen das Verbot? `none` vor dem 7. Juli 2026.
+/-- § 58 Abs 2 Z 3: Verstößt ein Kugelschuss mit `joule` Auftreffenergie auf 100 Meter gegen das Verbot? `fangschussFaustfeuerwaffe`:
+    Fangschuss mit der Faustfeuerwaffe. Z 1 nimmt ihn vom Verbot der Faustfeuerwaffen aus; ob dafür auch die Mindestenergie der Z 3
+    gilt, sagt der Text nicht: unter der Grenze `offen`. `none` vor dem 7. Juli 2026.
     @key 20000850/p58/abs2/z3 -/
-def kugelVerboten (d : Datum) (wild : Wild) (joule : Nat) : Option Bool :=
+def kugelVerboten (d : Datum) (wild : Wild) (joule : Nat) (fangschussFaustfeuerwaffe : Bool) : Option Wertung :=
   if Datum.lt d giltAb then none
-  else some (match mindestEnergie wild with | none => false | some m => decide (joule < m))
+  else some (match mindestEnergie wild with
+    | none => nein
+    | some m => if joule < m then (if fangschussFaustfeuerwaffe then offen else ja) else nein)
 
 /-- § 58 Abs 2 Z 2: Schrot, Posten oder gehacktes Blei auf Schalenwild und Murmeltiere; der Fangschuss mit Schrot ist erlaubt.
     `fangschussMitSchrot` sagt, ob es ein Fangschuss mit Schrot ist (nicht mit Posten oder Blei). `none` vor dem 7. Juli 2026.
@@ -135,7 +140,8 @@ def nachtverbotErfasst : Wild → Bool
   | .rehwild | .sonstigesSchalenwild | .sonstigesFederwild => true
   | _ => false
 
-/-- § 58 Abs 2 Z 10 und Abs 3d: Ist die Jagd verboten? `notWild` sagt, ob das Wild verletzt, krank oder in Not ist (Abs 3d);
+/-- § 58 Abs 2 Z 10 und Abs 3d: Ist die Jagd verboten? **Annahme:** keine Ausnahmegenehmigung nach § 58 Abs 3 oder 3a. `notWild`
+    sagt, ob das Wild verletzt, krank oder in Not ist (Abs 3d);
     an der Grenzminute bleibt es `offen`. `none` vor dem 7. Juli 2026.
     @key 20000850/p58/abs2/z10
     @key 20000850/p58/abs3d -/
@@ -165,7 +171,7 @@ inductive Nachtfall where
 /-- § 58 Abs 3b: Dürfen Nachtzielgeräte (Restlichtverstärker, Infrarot- oder elektronische Zielgeräte) verwendet werden? Ohne Fall
     (`none` als `fall`) gilt das Verbot des Abs 2 Z 5. In allen Fällen braucht es den Schulungskurs; in Z 1 und 5 auch die Zustimmung der
     oder des Jagdausübungsberechtigten. Bei verletztem, krankem oder in Not geratenem Wild (`notWild`, Abs 3d) gilt das Verbot
-    nicht (**Annahme:** die Methode ist nicht tierquälerisch). `none` vor dem 7. Juli 2026.
+    nicht (**Annahme:** die Methode ist nicht tierquälerisch). **Annahme:** keine Genehmigung nach § 58 Abs 3 oder 3a. `none` vor dem 7. Juli 2026.
     @key 20000850/p58/abs3b -/
 def nachtzielgeraetErlaubt (d : Datum) (fall : Option Nachtfall) (kurs zustimmung notWild : Bool) : Option Bool :=
   if Datum.lt d giltAb then none
@@ -190,9 +196,10 @@ def einrichtungVerboten (d : Datum) (abstandMeter : Nat) (nachbarSchriftlich beh
   if Datum.lt d giltAb then none
   else some (decide (abstandMeter ≤ 100) && !nachbarSchriftlich && !behoerdeGenehmigt)
 
-/-- § 58 Abs 2 Z 14: Auswildern nach dem 31. Juli eines Jahres. -/
-def auswildernVerboten (d : Datum) : Option Bool :=
-  if Datum.lt d giltAb then none else some (decide (8 ≤ d.monat))
+/-- § 58 Abs 2 Z 14: Auswildern gemäß § 59 Abs 1a (Fasan und Rebhuhn) nach dem 31. Juli eines Jahres. `none` für anderes Wild
+    (Z 14 sagt darüber nichts) und vor dem 7. Juli 2026. -/
+def auswildernVerboten (d : Datum) (fasanOderRebhuhn : Bool) : Option Bool :=
+  if Datum.lt d giltAb || !fasanOderRebhuhn then none else some (decide (8 ≤ d.monat))
 
 /-- § 58 Abs 4: Darf angeschossenes Wild in ein fremdes Jagdgebiet verfolgt werden? Nur mit schriftlichem Wildfolgeübereinkommen.
     @key 20000850/p58/abs4 -/
@@ -219,14 +226,15 @@ def anrechnung (wild : Wild) (abschussplanBesteht wildbretBeimAnschuss : Bool) :
 
 /-- Rehwild: 1 000 Joule reichen, 999 nicht; anderes Schalenwild braucht 2 000. -/
 theorem reh_energie :
-    kugelVerboten ⟨2026, 9, 1⟩ .rehwild 1000 = some false ∧ kugelVerboten ⟨2026, 9, 1⟩ .rehwild 999 = some true ∧
-    kugelVerboten ⟨2026, 9, 1⟩ .sonstigesSchalenwild 1999 = some true ∧
-    kugelVerboten ⟨2026, 9, 1⟩ .sonstigesSchalenwild 2000 = some false ∧
-    kugelVerboten ⟨2026, 7, 6⟩ .rehwild 999 = none := by decide +kernel
+    kugelVerboten ⟨2026, 9, 1⟩ .rehwild 1000 false = some nein ∧ kugelVerboten ⟨2026, 9, 1⟩ .rehwild 999 false = some ja ∧
+    kugelVerboten ⟨2026, 9, 1⟩ .sonstigesSchalenwild 1999 false = some ja ∧
+    kugelVerboten ⟨2026, 9, 1⟩ .sonstigesSchalenwild 2000 false = some nein ∧
+    kugelVerboten ⟨2026, 9, 1⟩ .rehwild 999 true = some offen ∧
+    kugelVerboten ⟨2026, 7, 6⟩ .rehwild 999 false = none := by decide +kernel
 
 /-- Mehr Energie macht aus einem erlaubten Schuss nie einen verbotenen. -/
-theorem kugel_monoton (d : Datum) (w : Wild) (a b : Nat) (h : a ≤ b) (ha : kugelVerboten d w a = some false) :
-    kugelVerboten d w b = some false := by
+theorem kugel_monoton (d : Datum) (w : Wild) (a b : Nat) (p : Bool) (h : a ≤ b) (ha : kugelVerboten d w a p = some nein) :
+    kugelVerboten d w b p = some nein := by
   unfold kugelVerboten at *
   split at ha
   · cases ha
@@ -235,11 +243,13 @@ theorem kugel_monoton (d : Datum) (w : Wild) (a b : Nat) (h : a ≤ b) (ha : kug
     cases hm : mindestEnergie w with
     | none => rfl
     | some m =>
-      simp only [hm, Option.some.injEq, decide_eq_false_iff_not] at ha ⊢
-      omega
+      simp only [hm, Option.some.injEq] at ha ⊢
+      split at ha
+      · split at ha <;> cases ha
+      · rw [ite_eq_right (by omega)]
 
-example : kugelVerboten ⟨2026, 9, 1⟩ .schwarzwild 2500 = some false :=
-  kugel_monoton _ .schwarzwild 2000 2500 (by decide) (by decide +kernel)
+example : kugelVerboten ⟨2026, 9, 1⟩ .schwarzwild 2500 false = some nein :=
+  kugel_monoton _ .schwarzwild 2000 2500 false (by decide) (by decide +kernel)
 
 /-- Der Fangschuss mit Schrot ist erlaubt, der gewöhnliche Schrotschuss auf Schalenwild und Murmeltiere nicht. -/
 theorem fangschuss_schrot (w : Wild) : schrotVerboten ⟨2026, 9, 1⟩ w true = some false ∧
@@ -285,8 +295,9 @@ theorem zone_grenze :
     einrichtungVerboten ⟨2026, 9, 1⟩ 50 false true = some false ∧
     lappjagdVerboten ⟨2026, 9, 1⟩ 300 = some true ∧ lappjagdVerboten ⟨2026, 9, 1⟩ 301 = some false := by decide +kernel
 
-example : auswildernVerboten ⟨2027, 7, 31⟩ = some false := by decide +kernel
-example : auswildernVerboten ⟨2027, 8, 1⟩ = some true := by decide +kernel
+example : auswildernVerboten ⟨2027, 7, 31⟩ true = some false := by decide +kernel
+example : auswildernVerboten ⟨2027, 8, 1⟩ true = some true := by decide +kernel
+example : auswildernVerboten ⟨2027, 8, 1⟩ false = none := by decide +kernel
 example : darfVerfolgen ⟨2026, 9, 1⟩ false = some false := by decide +kernel
 example : darfVerfolgen ⟨2026, 9, 1⟩ true = some true := by decide +kernel
 example : anrechnung .rehwild true true = .anschuss := by decide

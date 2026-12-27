@@ -38,12 +38,13 @@ Abgefragt am 26. 12. 2026 (VwGH, Rechtssätze): „JagdG Tir 2004 §40“ (1 Tre
 ## Befunde
 
 * **In Tirol beginnt die Nacht erst neunzig Minuten nach Sonnenuntergang (`nacht_grenze_tirol`).**
-* **Ein Futter, das auch Rotwild anlocken kann, ist verboten, auch wenn nur Schwarzwild gemeint ist (`ankirrung_auch_andere`).**
+* **Ein Futter, das auch Rotwild anlocken kann, ist außerhalb einer Fütterungsanlage verboten, auch wenn nur Schwarzwild gemeint ist,
+  außer bei zulässiger Ankirrung nach Abs 5 oder behördlichem Auftrag nach § 52 (`ankirrung_auch_andere`).**
 * **Hasen sind in Tirol vom Nachtverbot erfasst, Stockenten nicht (`hase_nachts`).**
 
 ## Nicht modelliert
 
-* lit c Bolzen und Pfeile; die Geldstrafe bis 2 000 Euro zu Abs 5 (§ 70 Abs 2 Z 19).
+* lit c Bolzen und Pfeile; von lit d alles außer dem Abstand der Lappjagd und den Booten; die Geldstrafe bis 2 000 Euro zu Abs 5 (§ 70 Abs 2 Z 19).
 * lit a (verbotene Waffen nach dem Waffengesetz), lit b (Mindestenergie; die Verordnung nach Abs 6 ist nicht gelesen), lit f, g, h, j, l,
   die Verordnungen und Bewilligungen nach Abs 2 bis 4 (Eingabe `ausnahme`), das Verfahren des Abs 5 mit Auflagen.
 * Verschulden, Verjährung und Verfall (§ 70 Abs 3).
@@ -175,10 +176,12 @@ def hochstandVerboten (d : Datum) (abstandMeter : Nat) (einverstaendnisSchriftli
 
 /-- § 40 Abs 1 lit m: Ankirrung außerhalb von Fütterungsanlagen. `kannAndereAnlocken`: Kann das ausgelegte Futter auch Schalenwild außer
     Schwarzwild anlocken (VwGH Ra 2017/03/0012)? `zulaessigNachAbs5`: eine nach Abs 5 zulässige Ankirrung von Rot- und Rehwild.
+    `behoerdlicherAuftrag`: Ankirrung auf Grund eines Auftrags der Behörde nach § 52 (dort nicht näher modelliert).
     @key 10000088/p40/abs1/litm -/
-def ankirrungVerboten (d : Datum) (kannAndereAnlocken inFuetterungsanlage zulaessigNachAbs5 : Bool) : Option Bool :=
+def ankirrungVerboten (d : Datum) (kannAndereAnlocken inFuetterungsanlage zulaessigNachAbs5 behoerdlicherAuftrag : Bool) :
+    Option Bool :=
   if Datum.lt d giltAb then none
-  else some (kannAndereAnlocken && !inFuetterungsanlage && !zulaessigNachAbs5)
+  else some (kannAndereAnlocken && !inFuetterungsanlage && !zulaessigNachAbs5 && !behoerdlicherAuftrag)
 
 /-- § 40 Abs 5: Stand der Behörde zur angezeigten Ankirrung. -/
 inductive Behoerde where
@@ -240,10 +243,11 @@ theorem schrot_fangschuss :
 
 /-- Ein Futter, das auch anderes Schalenwild anlocken kann, ist außerhalb einer Fütterungsanlage verboten. -/
 theorem ankirrung_auch_andere :
-    ankirrungVerboten ⟨2026, 9, 1⟩ true false false = some true ∧
-    ankirrungVerboten ⟨2026, 9, 1⟩ false false false = some false ∧
-    ankirrungVerboten ⟨2026, 9, 1⟩ true true false = some false ∧
-    ankirrungVerboten ⟨2026, 9, 1⟩ true false true = some false := by decide +kernel
+    ankirrungVerboten ⟨2026, 9, 1⟩ true false false false = some true ∧
+    ankirrungVerboten ⟨2026, 9, 1⟩ false false false false = some false ∧
+    ankirrungVerboten ⟨2026, 9, 1⟩ true true false false = some false ∧
+    ankirrungVerboten ⟨2026, 9, 1⟩ true false true false = some false ∧
+    ankirrungVerboten ⟨2026, 9, 1⟩ true false false true = some false := by decide +kernel
 
 /-- Zustimmung oder Schweigen: ohne Antwort erst nach dem 14. Tag. -/
 theorem ankirrung_anzeige_grenze :

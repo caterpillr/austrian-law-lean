@@ -193,7 +193,8 @@ def trophaeVorzulegen (art : Art) (maennlich : Bool) (alter : Nat) : Bool :=
 def unterkieferVorzulegen (art : Art) (maennlich : Bool) (alter : Nat) : Bool :=
   trophaeVorzulegen art maennlich alter && (art = .reh || art = .rot)
 
-/-- § 38 Abs 3 Satz 1: Rotwild, das nicht zur Trophäenschau muss, ist zur Grünvorlage zu bringen.
+/-- § 38 Abs 3 Satz 1: Rotwild, das nicht zur Trophäenschau muss, ist zur Grünvorlage zu bringen (die Fotodokumentation als Ersatz ist nicht
+    abgebildet).
     @key 10000088/p38/abs3/satz1 -/
 def gruenvorlage (art : Art) (maennlich : Bool) (alter : Nat) : Bool :=
   art = .rot && !trophaeVorzulegen art maennlich alter

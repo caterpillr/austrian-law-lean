@@ -18,8 +18,8 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 /-! ## Steiermark -/
 
 open StmkJagdG.Abschuss in
-/-- **Frage:** Ihr steirischer Abschussplan nennt für Oktober 2026 fünf Rehböcke der Klasse II. Sie erlegen nur vier und nichts an
-    deren Stelle. Ist der Plan eingehalten?
+/-- **Frage:** Ihr steirischer Abschussplan nennt für das Jagdjahr 2026/27 fünf Rehböcke der Klasse II. Am Ende sind nur vier erlegt
+    (angerechnetes Fallwild eingerechnet) und nichts an deren Stelle. Ist der Plan eingehalten?
     **Antwort:** Nein. Diese Zahl darf weder unter- noch überschritten werden (ohne besondere Genehmigung oder Anordnung). -/
 theorem frage_stmk_rehbock_vier :
     erfuellt ⟨2026, 10, 1⟩ false .rehBockII 5 4 = some false := by decide +kernel
@@ -35,13 +35,14 @@ open StmkJagdG.Verbote in
 /-- **Frage:** Dürfen Sie in der Steiermark mit einer Kugel, die auf 100 Meter 1 500 Joule bringt, auf ein Reh schießen?
     **Antwort:** Ja, was die Energie betrifft: für Rehwild genügen 1 000 Joule; für anderes Schalenwild wären 2 000 nötig. -/
 theorem frage_stmk_energie :
-    kugelVerboten ⟨2026, 9, 1⟩ .rehwild 1500 = some false ∧
-    kugelVerboten ⟨2026, 9, 1⟩ .sonstigesSchalenwild 1500 = some true := by decide +kernel
+    kugelVerboten ⟨2026, 9, 1⟩ .rehwild 1500 false = some nein ∧
+    kugelVerboten ⟨2026, 9, 1⟩ .sonstigesSchalenwild 1500 false = some ja := by decide +kernel
 
 open StmkJagdG.Verbote in
 /-- **Frage:** Darf in der Steiermark nachts auf Schwarzwild geschossen werden, und mit einem elektronischen Zielgerät?
     **Antwort:** Ja. Das Nachtverbot gilt für Schwarzwild nicht. Auf landwirtschaftlichen Flächen zur Verhinderung von Wildschäden ist
-    auch das Nachtzielgerät erlaubt, mit Schulungskurs und Zustimmung der oder des Jagdausübungsberechtigten. -/
+    bei der Jagd ausschließlich auf Schwarzwild auch das Nachtzielgerät erlaubt, mit Schulungskurs und Zustimmung der oder des
+    Jagdausübungsberechtigten. Lichtquellen bleiben verboten. -/
 theorem frage_stmk_schwarzwild_nacht :
     nachtjagdVerboten ⟨2026, 11, 1⟩ .schwarzwild .nacht false = some nein ∧
     nachtzielgeraetErlaubt ⟨2026, 11, 1⟩ (some .schwarzwildLandwirtschaft) true true false = some true ∧
@@ -50,24 +51,25 @@ theorem frage_stmk_schwarzwild_nacht :
 /-! ## Tirol -/
 
 open TirJagdG.Abschuss in
-/-- **Frage:** Sie haben die Abschüsse beim Rot- und Rehwild in den letzten drei Jahren nicht erfüllt. Wird Ihr Tiroler Abschussplan
+/-- **Frage:** Sie haben in Tirol die Abschüsse beim weiblichen Rot- und Rehwild samt Kälbern und Kitzen in den letzten drei Jahren nicht erfüllt. Wird Ihr Tiroler Abschussplan
     deshalb abgelehnt?
-    **Antwort:** Nein, wenn der Plan sonst alle Voraussetzungen erfüllt. Er wird genehmigt, die Freigabe der Trophäenträger kann aber
+    **Antwort:** Nein, wenn der Plan sonst alle Voraussetzungen erfüllt. (Die Kürzung nach § 37b Abs 1 betrifft die weiblichen Stücke sowie Kälber und Kitze.) Er wird genehmigt, die Freigabe der Trophäenträger kann aber
     gekürzt werden. -/
 theorem frage_tir_nicht_erfuellt :
     entscheidung true ja true false false = .genehmigenMitKuerzung := by decide
 
 open TirJagdG.Abschuss in
 /-- **Frage:** Bis wann müssen Sie in Tirol den Abschussplan für das Jagdjahr 2026/27 abgeben?
-    **Antwort:** Offen ist nichts: Der 7. April 2026 ist ein Dienstag. Bis zum 7. April; am 8. April ist es zu spät. -/
+    **Antwort:** Bis zum 7. April 2026 (ein Dienstag). Am 8. April ist es zu spät. -/
 theorem frage_tir_vorlage :
     planRechtzeitig 2026 ⟨2026, 4, 7⟩ = some ja ∧ planRechtzeitig 2026 ⟨2026, 4, 8⟩ = some nein := by decide +kernel
 
 open TirJagdG.Verbote in
 /-- **Frage:** Sie legen in Tirol außerhalb einer Fütterungsanlage Mais für Wildschweine aus. Rehe könnten auch kommen. Ist das erlaubt?
-    **Antwort:** Nein. Es reicht, dass auch anderes Schalenwild angelockt werden kann. -/
+    **Antwort:** Nein. Es reicht, dass auch anderes Schalenwild angelockt werden kann. Anderes gilt nur bei einer zulässigen Ankirrung
+    nach § 40 Abs 5 oder auf Grund eines behördlichen Auftrags nach § 52 Tiroler Jagdgesetz. -/
 theorem frage_tir_mais :
-    ankirrungVerboten ⟨2026, 9, 1⟩ true false false = some true := by decide +kernel
+    ankirrungVerboten ⟨2026, 9, 1⟩ true false false false = some true := by decide +kernel
 
 open TirJagdG.Verbote in
 /-- **Frage:** Die Sonne geht in Tirol um 17 Uhr unter. Dürfen Sie um 18:15 Uhr noch auf einen Hasen schießen?

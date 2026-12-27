@@ -38,8 +38,8 @@ Anstaltsordnung und §§ 10, 16, nicht zu den hier modellierten Regeln). Ein Sta
 
 ## Befunde
 
-* **Anstaltsordnung:** Seit 10. Mai 2025 ist der grobe Verstoß gegen die genehmigte Anstaltsordnung keine Übertretung des § 64 mehr
-  (`anstaltsordnung_seit_2025_kein_tatbestand`).
+* **Anstaltsordnung:** Seit 10. Mai 2025 ist der grobe Verstoß gegen die genehmigte Anstaltsordnung keine Übertretung des § 64 mehr,
+  wegen § 1 Abs 2 VStG (günstigeres Recht zur Zeit der Entscheidung) auch für frühere, noch nicht entschiedene Taten (`strafe_faelle_tir`).
 * **Fünffache Jahresgrenze:** Aus Abs 2 folgt eine Mindestjahresgrenze von 10 Millionen Euro bei der Mindestsumme je Fall
   (`jahresgrenze_bei_mindestsumme`).
 
@@ -74,7 +74,7 @@ Errichtungs- und Betriebsbewilligungen und ihre Voraussetzungen (§§ 3 bis 4c, 
 @nicht-modelliert 20000190/p64/abs3: Ausfertigung an die Landesregierung.
 -/
 
--- Modultabelle: §§ 5, 6a, 8, 9, 28, 59 und 64 Tir KAG (Änderung, Versicherung, Sperre, Zurücknahme, Auflassung, Strafen) | `jahresgrenze_bei_mindestsumme`, `anstaltsordnung_seit_2025_kein_tatbestand`
+-- Modultabelle: §§ 5, 6a, 8, 9, 28, 59 und 64 Tir KAG (Änderung, Versicherung, Sperre, Zurücknahme, Auflassung, Strafen) | `strafe_faelle_tir`, `untersagung_grenze`
 
 namespace AustrianLawLean.TirKAG.Betrieb
 
@@ -247,7 +247,7 @@ inductive Vorgang where
   | verzichtOeffentlichkeitsrecht
   deriving DecidableEq, Repr
 
-/-- § 28 Abs 2: Ob eine öffentliche Anstalt für den Vorgang die Genehmigung der Landesregierung braucht. `wirtschaftsaufsicht`: die
+/-- § 28 Abs 2 (Abs 1: der Betrieb ist sonst ununterbrochen aufrechtzuerhalten): Ob eine öffentliche Anstalt für den Vorgang die Genehmigung der Landesregierung braucht. `wirtschaftsaufsicht`: die
 Anstalt unterliegt der Wirtschaftsaufsicht nach § 17 (nach § 17 Abs 4 gelten dessen Abs 1 und 2 für bestimmte Anstalten nicht; das ist
 Teil der Eingabe). `offen`, wo Abs 2 nichts sagt (private Anstalten: nur § 59 lit f).
 @key 20000190/p28/abs2 -/
@@ -276,29 +276,30 @@ theorem genehmigung_faelle :
   decide +kernel
 
 /-- § 59 lit f: Ob eine private Anstalt rechtzeitig angezeigt hat: die Unterbrechung einen, die Auflassung drei Monate vorher. `offen`
-für Vorgänge, die lit f nicht nennt, und vor dem 1. Jänner 2020.
+für nicht private Anstalten, für Vorgänge, die lit f nicht nennt, und vor dem 1. Jänner 2020.
 Liegt die Anzeige nur dann rechtzeitig, wenn ein vorausgehender freier Tag als letzter Anzeigetag auf den nächsten
 Werktag verschoben wird, ist das Ergebnis `offen` (Rückwärtsfrist, keine Regel im Gesetz).
 @key 20000190/p59/litf -/
-def anzeigeRechtzeitig (v : Vorgang) (anzeige beginn : Datum) (k : Fristkalender) : Wertung :=
+def anzeigeRechtzeitig (art : Anstaltsart) (v : Vorgang) (anzeige beginn : Datum) (k : Fristkalender) : Wertung :=
   let pruefe (n : Nat) : Wertung :=
     let letzter := monateZurueck beginn n
     if Datum.le anzeige letzter then .ja
     else if handlungRechtzeitig letzter anzeige none k == .offen then .offen
     else .nein
-  if Datum.lt anzeige stichtagAb then .offen
+  if Datum.lt anzeige stichtagAb || art != .privat then .offen
   else match v with
     | .unterbrechung => pruefe 1
     | .auflassung => pruefe 3
     | .verzichtOeffentlichkeitsrecht => .offen
 
 theorem anzeige_privat_grenze :
-    anzeigeRechtzeitig .unterbrechung ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ kalender2026 = .ja ∧
-      anzeigeRechtzeitig .unterbrechung ⟨2026, 3, 3⟩ ⟨2026, 4, 2⟩ kalender2026 = .nein ∧
-      anzeigeRechtzeitig .auflassung ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ kalender2026 = .ja ∧
-      anzeigeRechtzeitig .auflassung ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ kalender2026 = .offen ∧
-      anzeigeRechtzeitig .auflassung ⟨2026, 3, 3⟩ ⟨2026, 6, 2⟩ kalender2026 = .nein ∧
-      anzeigeRechtzeitig .verzichtOeffentlichkeitsrecht ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ kalender2026 = .offen := by
+    anzeigeRechtzeitig .privat .unterbrechung ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ kalender2026 = .ja ∧
+      anzeigeRechtzeitig .privat .unterbrechung ⟨2026, 3, 3⟩ ⟨2026, 4, 2⟩ kalender2026 = .nein ∧
+      anzeigeRechtzeitig .privat .auflassung ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ kalender2026 = .ja ∧
+      anzeigeRechtzeitig .privat .auflassung ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ kalender2026 = .offen ∧
+      anzeigeRechtzeitig .privat .auflassung ⟨2026, 3, 3⟩ ⟨2026, 6, 2⟩ kalender2026 = .nein ∧
+      anzeigeRechtzeitig .privat .verzichtOeffentlichkeitsrecht ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ kalender2026 = .offen ∧
+      anzeigeRechtzeitig .oeffentlich .auflassung ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ kalender2026 = .offen := by
   decide +kernel
 
 /-! ## Strafen (§ 64) -/
@@ -330,28 +331,48 @@ def istAbs2 (tatzeit : Datum) : Tat → Option Bool
   | .anstaltsordnungGrob => if Datum.lt tatzeit ⟨2025, 5, 10⟩ then some true else none
   | _ => some true
 
-/-- § 64 Abs 1 und 2: Höchststrafe in Euro. `qualifiziert`: wiederholt oder mit erheblicher Gefährdung oder Schädigung begangen (Abs 1
-lit e, nur für Abs-2-Taten). `none`: kein Tatbestand (oder Tatzeit vor dem 1. Jänner 2020).
+/-- Ergebnis der Strafdrohung. -/
+inductive Strafe where
+  /-- Geldstrafe bis zu diesem Betrag in Euro. -/
+  | hoechstens (euro : Nat)
+  /-- Die Tat ist nicht (mehr) nach § 64 strafbar. -/
+  | keinTatbestand
+  /-- Die Fassung zur Tatzeit ist nicht gelesen, oder die Daten sind unmöglich (Entscheidung vor der Tat). -/
+  | nichtModelliert
+  deriving DecidableEq, Repr
+
+/-- § 64 Abs 1 und 2 mit § 1 Abs 2 VStG: Höchststrafe für eine Tat am `tatzeit`, über die am `entscheidung` entschieden wird.
+`qualifiziert`: wiederholt oder mit erheblicher Gefährdung oder Schädigung begangen (Abs 1 lit e, nur für Abs-2-Taten). Ist der
+Tatbestand zur Zeit der Entscheidung entfallen, ist das geltende Recht günstiger (§ 1 Abs 2 VStG): kein Tatbestand.
+`nichtModelliert`: Tatzeit vor dem 1. Jänner 2020.
 @key 20000190/p64/abs1
 @key 20000190/p64/abs2 -/
-def hoechststrafe (tatzeit : Datum) (tat : Tat) (qualifiziert : Bool) : Option Nat :=
-  if Datum.lt tatzeit stichtagAb then none
-  else match istAbs2 tatzeit tat with
-    | none => none
-    | some false => some 21800
-    | some true => if qualifiziert then some 21800 else some 3630
+def hoechststrafe (tatzeit entscheidung : Datum) (tat : Tat) (qualifiziert : Bool) : Strafe :=
+  if Datum.lt tatzeit stichtagAb || Datum.lt entscheidung tatzeit then .nichtModelliert
+  else match istAbs2 tatzeit tat, istAbs2 entscheidung tat with
+    | none, _ | _, none => .keinTatbestand
+    | some false, _ => .hoechstens 21800
+    | some true, _ => if qualifiziert then .hoechstens 21800 else .hoechstens 3630
 
-theorem anstaltsordnung_seit_2025_kein_tatbestand (t : Datum) (q : Bool) (h : Datum.lt t ⟨2025, 5, 10⟩ = false) :
-    hoechststrafe t .anstaltsordnungGrob q = none := by
-  simp [hoechststrafe, istAbs2, h]
+/-- Ausgewiesen (entfaltet nur die Definition): Wird seit dem 10. Mai 2025 entschieden, ist der grobe Verstoß gegen die
+Anstaltsordnung nicht strafbar, auch wenn die Tat früher begangen wurde. -/
+theorem anstaltsordnung_seit_2025_kein_tatbestand (t e : Datum) (q : Bool) (h : Datum.lt e ⟨2025, 5, 10⟩ = false)
+    (ht : (Datum.lt t stichtagAb || Datum.lt e t) = false) :
+    hoechststrafe t e .anstaltsordnungGrob q = .keinTatbestand := by
+  cases hz : Datum.lt t ⟨2025, 5, 10⟩ <;> simp [hoechststrafe, istAbs2, h, ht, hz]
 
 theorem strafe_faelle_tir :
-    hoechststrafe ⟨2026, 1, 7⟩ .ohneBewilligung false = some 21800 ∧ hoechststrafe ⟨2026, 1, 7⟩ .verschwiegenheit false = some 3630 ∧
-      hoechststrafe ⟨2026, 1, 7⟩ .verschwiegenheit true = some 21800 ∧ hoechststrafe ⟨2025, 5, 9⟩ .anstaltsordnungGrob false = some 3630 ∧
-      hoechststrafe ⟨2025, 5, 10⟩ .anstaltsordnungGrob false = none ∧ hoechststrafe ⟨2019, 1, 7⟩ .ohneBewilligung false = none := by
+    hoechststrafe ⟨2026, 1, 7⟩ ⟨2026, 3, 2⟩ .ohneBewilligung false = .hoechstens 21800 ∧
+      hoechststrafe ⟨2026, 1, 7⟩ ⟨2026, 3, 2⟩ .verschwiegenheit false = .hoechstens 3630 ∧
+      hoechststrafe ⟨2026, 1, 7⟩ ⟨2026, 3, 2⟩ .verschwiegenheit true = .hoechstens 21800 ∧
+      hoechststrafe ⟨2025, 5, 9⟩ ⟨2025, 5, 9⟩ .anstaltsordnungGrob false = .hoechstens 3630 ∧
+      hoechststrafe ⟨2025, 5, 9⟩ ⟨2025, 5, 10⟩ .anstaltsordnungGrob false = .keinTatbestand ∧
+      hoechststrafe ⟨2025, 5, 10⟩ ⟨2025, 6, 2⟩ .anstaltsordnungGrob false = .keinTatbestand ∧
+      hoechststrafe ⟨2019, 1, 7⟩ ⟨2020, 3, 2⟩ .ohneBewilligung false = .nichtModelliert ∧
+      hoechststrafe ⟨2026, 3, 2⟩ ⟨2026, 1, 7⟩ .ohneBewilligung false = .nichtModelliert := by
   decide +kernel
 
-example : hoechststrafe ⟨2025, 6, 1⟩ .anstaltsordnungGrob true = none :=
-  anstaltsordnung_seit_2025_kein_tatbestand _ _ (by decide +kernel)
+example : hoechststrafe ⟨2025, 4, 1⟩ ⟨2025, 6, 2⟩ .anstaltsordnungGrob true = .keinTatbestand :=
+  anstaltsordnung_seit_2025_kein_tatbestand _ _ _ (by decide +kernel) (by decide +kernel)
 
 end AustrianLawLean.TirKAG.Betrieb
