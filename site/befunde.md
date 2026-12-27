@@ -1126,6 +1126,7 @@ im Modell, keine Rechtsauskunft.
 - **Tirol: Anstaltsordnung.** Ein grober Verstoß gegen die Anstaltsordnung eines Spitals wird seit 10. Mai 2025 nicht mehr bestraft. Das gilt auch für frühere Fälle, über die noch nicht entschieden ist.
 - **Tirol: Honorare im Spital.** Behält das Spital genau 20 Prozent der Arzthonorare als Hausanteil, bleiben den mitwirkenden Ärzten und Akademikern zusammen mindestens 36 Prozent der Honorare.
 - **Nacht ist nicht gleich Nacht.** Das Nachtjagdverbot beginnt in der Steiermark eine Stunde, in Tirol erst neunzig Minuten nach Sonnenuntergang (mit Ausnahmen).
+- **Jagd in Kärnten: Ein Tag entscheidet über den Abschussplan.** Geht der Bescheid erst nach dem 28. April zur Post, gilt nach dem 1. Mai die Zahl, die Sie beantragt haben, nicht die im Bescheid.
 - **Ein Cent über der Einkommensgrenze: Kauf mit Kürzung, Miete gar nicht.** In Kärnten wird beim Ersterwerb einer geförderten Wohnung eine Überschreitung bis 30 % mit Kürzung geduldet. Für die Vermietung geförderter Wohnungen nennt das Gesetz keine Toleranz, außer in eigenen Ausnahmefällen.
 - **Psychotherapie bei Jugendlichen.** Versteht die oder der Jugendliche, worum es geht, reicht die Einwilligung der Eltern ohne die eigene nicht. Anders ist es bei Gefahr in Verzug.
 - **Gemeindeordnungen: Wer darf was im Gemeinderat?** Im Burgenland gibt es bei Wahlen und Verordnungen keine Befangenheit, auch nicht in eigener Sache. In der Steiermark darf ein Gemeinderat wegen Handlungsunfähigkeit nur aufgelöst werden, wenn die Gemeinde das selbst zu vertreten hat.

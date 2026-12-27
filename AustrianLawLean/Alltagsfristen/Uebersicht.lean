@@ -2,6 +2,9 @@ import AustrianLawLean.VwGVG.Beschwerde
 import AustrianLawLean.BMSVG.KassenZuweisung27a
 import AustrianLawLean.VwGVG.Vorverfahren
 import AustrianLawLean.SPG.Beschwerde
+import AustrianLawLean.SbgJagdG.Abschuss
+import AustrianLawLean.KtnJG.Abschuss
+import AustrianLawLean.WrJagdG.Abschuss
 import AustrianLawLean.VStG.Strafverfahren
 import AustrianLawLean.AVG.Erlassung
 import AustrianLawLean.BAO.Beschwerde
@@ -1588,5 +1591,12 @@ theorem sanierungsrechnung_hinweis :
     WWFSG.Sanierung.rechnungJungGenug ⟨2026, 9, 1⟩ ⟨2026, 1, 10⟩ ⟨2026, 7, 11⟩ false = some .nein ∧
     WWFSG.Sanierung.rechnungJungGenug ⟨2026, 9, 1⟩ ⟨2026, 1, 10⟩ ⟨2026, 7, 11⟩ true = some .ja := by
   decide +kernel
+
+/-- Hinweise zur Jagd auf der Seite: Abschusspläne in Wien bis 31. März und in Kärnten bis 1. März; Abschusslisten in Salzburg und
+    Kärnten bis 15. Jänner, in Wien bis 31. Jänner des Folgejahres. -/
+theorem jagd_abschussplan_und_liste :
+    WrJagdG.Abschuss.vorlageRechtzeitig 2027 ⟨2027, 3, 31⟩ = some .ja ∧ KtnJG.Abschuss.antragRechtzeitig 2027 ⟨2027, 3, 1⟩ = some .ja ∧
+    SbgJagdG.Abschuss.listeRechtzeitig 2026 ⟨2027, 1, 15⟩ = some .ja ∧ KtnJG.Abschuss.listeRechtzeitig 2026 ⟨2027, 1, 15⟩ = some .ja ∧
+    WrJagdG.Abschuss.listeRechtzeitig 2026 ⟨2027, 1, 31⟩ = some .ja := by decide +kernel
 
 end AustrianLawLean.Alltagsfristen.Uebersicht
