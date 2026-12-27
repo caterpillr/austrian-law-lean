@@ -96,15 +96,8 @@ Treffer betreffen andere Ansprüche. Offen bleibt die Wirkung des § 51 Abs 3 Sa
 
 ## Nicht modelliert
 
-* § 53 Abs 2 Ziffern 1 bis 8 (Kündigungsgründe): nur der allgemeine Grund als Wertung.
-* § 53 Abs 4 (befristete Dienstverhältnisse, vereinbarte Kündigungsgründe) und § 55 Abs 1 (befristete Dienstverhältnisse).
-* Die Entlassung (§ 55 Abs 2) mit ihren Gründen. Ein Zeitpunkt für den Ausspruch ist dort nicht genannt; ihre Unwirksamkeit kann
-  nur binnen einem Monat nach Beendigung gerichtlich geltend gemacht werden (§ 51 Abs 7).
-* § 54 Abs 1 Satz 2: das Ende der Kündigungsfrist mit dem Ablauf einer Woche oder eines Kalendermonats wird nicht gerechnet.
-* § 55 Abs 3 und 4 (strafgerichtliches Urteil, Verlust der Staatsbürgerschaft): Ereignisse mit eigener Feststellung.
-* § 51 Abs 3 Satz 2 (Umdeutung einer unwirksamen Entlassung in eine Kündigung, wenn ein Kündigungsgrund vorliegt): eigene Verweisungsfrage.
-* § 51 Abs 5 Satz 2 und 3 (wiederholte Verlängerungen bis zum 840. Lebensmonat) und § 51 Abs 6 und 7 (Ausschlussfristen für die gerichtliche Geltendmachung).
-* § 54 Abs 1a (Karenzfall mit eigener Frist) und Abs 2 bis 4 (Freistellung zur Stellensuche).
+* Die Kündigungsgründe (§ 53 Abs 2 und 4), die Entlassung und ihre Folgen (§ 55, § 51 Abs 3), das Ende der Kündigungsfrist (§ 54 Abs 1 Satz 2,
+  Abs 1a bis 4), § 51 Abs 5 Satz 2 bis Abs 7 und § 55 Abs 3 und 4 stehen in `OoeLVBG.Beendigung`.
 * § 25a Abs 9 (Kündigungsschutz bei Teilzeit für Eltern, Verweis auf das MSchG, acht Wochen bei weiterer Erwerbstätigkeit): ein eigenes Vorhaben.
 * § 59 (Ersatz der Ausbildungskosten), § 56 (Abfertigung bei Dienstverhältnissen vor dem 1. 9. 2003).
 * Besonderer Kündigungsschutz (zusätzlich zu § 53, § 53 Abs 3; Eingabe `besondererSchutz`): Mutterschutz nach dem MSchG (§ 73 Abs 2
