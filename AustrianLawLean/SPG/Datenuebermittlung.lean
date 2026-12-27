@@ -13,7 +13,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Rechtsprechung
 
-@@RS@@
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach § 56 SPG. Beim OGH und beim VwGH gab es keine Treffer. Die zwei Treffer beim VfGH (G3063/2023 und G590/2023) betreffen das Betretungsverbot (`SPG/Betretungsverbot`).
 
 ## Befunde
 
@@ -29,7 +29,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder.
+* Das Modell gibt die geltende Fassung wieder. Alle Bestimmungen zusammen gelten so seit 1. September 2025; für frühere Tage sind die Antworten nicht geprüft.
 
 ## Nicht modelliert
 
@@ -42,7 +42,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 56 SPG@@RSK@@ | `spg_uebermitteln`, `spg_uebermitteln_kind`, `spg_uebermitteln_fussball`, `spg_fussball_vertrag`, `spg_fussball_loeschen`, `spg_fussball_sperre`
+-- Modultabelle: § 56 SPG | `spg_uebermitteln`, `spg_uebermitteln_kind`, `spg_uebermitteln_fussball`, `spg_fussball_vertrag`, `spg_fussball_loeschen`, `spg_fussball_sperre`
 
 namespace AustrianLawLean.SPG.Datenuebermittlung
 
@@ -128,7 +128,8 @@ structure Vertrag where
   kontrolleZulassen : Bool
   deriving DecidableEq, Repr
 
-/-- * @key p56/abs5/satz1
+/-- § 56 Abs 5 Satz 1: Genügt der Vertrag mit ÖFB und Bundesliga? Alle fünf Pflichten müssen darin stehen.
+    * @key p56/abs5/satz1
     * @key p56/abs5/z1
     * @key p56/abs5/z2
     * @key p56/abs5/z3
@@ -160,7 +161,8 @@ inductive FussballAngabe where
   | anderes
   deriving DecidableEq, Repr
 
-/-- * @key p56/abs1/z3a/satz2 -/
+/-- § 56 Abs 1 Z 3a Satz 2: Darf die Behörde diese Angabe an die Verbände weitergeben? Bilder nur auf begründete Nachfrage.
+    * @key p56/abs1/z3a/satz2 -/
 def FussballAngabe.erlaubt (begruendeteNachfrage : Bool) : FussballAngabe → Bool
   | .person | .anlass | .verfahrensausgang => true
   | .bilder => begruendeteNachfrage

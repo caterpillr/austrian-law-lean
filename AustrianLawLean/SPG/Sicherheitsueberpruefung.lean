@@ -13,7 +13,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Rechtsprechung
 
-@@RS@@
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 55 bis 55c SPG. Einziger Treffer ist VfGH G215/2024 (Dokumentnummer `JFR_20251216_24G00215_01`) zum Luftfahrtsicherheitsgesetz; zur Sicherheitsüberprüfung sagt der Rechtssatz nichts.
 
 ## Befunde
 
@@ -30,7 +30,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder.
+* Das Modell gibt die geltende Fassung wieder. Alle Bestimmungen zusammen gelten so seit 25. Mai 2018; für frühere Tage sind die Antworten nicht geprüft.
 
 ## Nicht modelliert
 
@@ -46,7 +46,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 55, 55a, 55b SPG@@RSK@@ | `spg_su_stufen`, `spg_su_faelle`, `spg_su_einwilligung`, `spg_su_erweitert`, `spg_su_wiederholung`, `spg_su_verfahren`, `spg_su_kosten`
+-- Modultabelle: §§ 55, 55a, 55b SPG | `spg_su_stufen`, `spg_su_faelle`, `spg_su_einwilligung`, `spg_su_erweitert`, `spg_su_wiederholung`, `spg_su_verfahren`, `spg_su_kosten`
 
 namespace AustrianLawLean.SPG.Sicherheitsueberpruefung
 

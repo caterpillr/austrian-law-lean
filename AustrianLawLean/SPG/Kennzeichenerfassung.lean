@@ -13,7 +13,9 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Rechtsprechung
 
-@@RS@@
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach § 54 SPG.
+
+* **VfGH G72/2019 ua** (Dokumentnummer `JFR_20191211_19G00072_01`): Die frühere Fassung war verfassungswidrig. Sie erfasste Daten »fast ausschließlich von Personen«, die dazu keinen Anlass gegeben haben, und erlaubte Rückschlüsse auf »das Bewegungsverhalten und die persönlichen Vorlieben einer Person«. Aufgehoben wurden § 54 Abs 4b und § 57 Abs 2a. Zur neuen Fassung seit 2024 fand sich keine Entscheidung.
 
 ## Befunde
 
@@ -27,7 +29,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder.
+* Das Modell gibt die geltende Fassung wieder. Alle Bestimmungen zusammen gelten so seit 23. Juli 2024; für frühere Tage sind die Antworten nicht geprüft.
 
 ## Nicht modelliert
 
@@ -37,7 +39,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 54 Abs 4b SPG@@RSK@@ | `spg_kennzeichen_erfassen`, `spg_kennzeichen_abgleich`, `spg_kennzeichen_ort`, `spg_kennzeichen_loeschen`
+-- Modultabelle: § 54 Abs 4b SPG; VfGH G72/2019 | `spg_kennzeichen_erfassen`, `spg_kennzeichen_abgleich`, `spg_kennzeichen_ort`, `spg_kennzeichen_loeschen`
 
 namespace AustrianLawLean.SPG.Kennzeichenerfassung
 

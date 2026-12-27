@@ -11,7 +11,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Rechtsprechung
 
-@@RS@@
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 53a und 58d SPG. Zu diesen Listen fand sich keine Entscheidung.
 
 ## Befunde
 
@@ -25,7 +25,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder.
+* Das Modell gibt die geltende Fassung wieder. Alle Bestimmungen zusammen gelten so seit 23. Juli 2024; für frühere Tage sind die Antworten nicht geprüft.
 
 ## Nicht modelliert
 
@@ -37,7 +37,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 53a, 58d SPG@@RSK@@ | `spg_analyse_zweck`, `spg_analyse_daten`, `spg_analyse_kontaktperson`, `spg_gewaltdatei_anlass`, `spg_gewaltdatei_daten`
+-- Modultabelle: §§ 53a, 58d SPG | `spg_analyse_zweck`, `spg_analyse_daten`, `spg_analyse_kontaktperson`, `spg_gewaltdatei_anlass`, `spg_gewaltdatei_daten`
 
 namespace AustrianLawLean.SPG.Analysedateien
 

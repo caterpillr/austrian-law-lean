@@ -13,12 +13,17 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Rechtsprechung
 
-@@RS@@
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 57 und 58 SPG.
+
+* **VfGH B1117/99** (Dokumentnummer `JFR_09989684_99B01117_01`): Wer eine Löschung vor Ablauf der Frist will, hat Anspruch auf eine Abwägung im Einzelfall. Die Behörde darf sie nicht »von vornherein« verweigern. Sonst verletzt sie das Recht auf Privatleben.
+* **VfGH G94/00** (Dokumentnummer `JFR_09989684_00G00094_01`): Die Fristen für Daten nach einer Anzeige sind nicht verfassungswidrig. Die Behörde muss aber von sich aus ergänzen, wie es weiterging, »wie zB die Zurücklegung einer Anzeige durch die Staatsanwaltschaft« oder den Freispruch.
+* **VwGH 2000/01/0018** (Dokumentnummer `JWR_2000010018_20010130X05`): Eine Abfrage erlaubt es nicht, jemanden auf die Wachstube mitzunehmen, »und zwar unabhängig davon, ob eine solche Anfrage hier zulässig war oder nicht«.
 
 ## Befunde
 
 * **Eine Lücke bei Verfügungen des Pflegschaftsgerichts** (`spg_ekis_luecke`): § 57 Abs 1 Z 8a erlaubt den Eintrag, wenn ein Gericht zum Wohl eines Menschen verfügt hat (§ 259 Abs 4 ABGB). In der Liste der Sperrfristen des § 58 Abs 1 fehlt dieser Fall. Es bleibt die allgemeine Pflicht des § 63 zu löschen, was nicht mehr benötigt wird.
 * **Ein Freispruch löscht nicht alles sofort** (`spg_ekis_sperre`): Gesperrt wird, wenn kein Verdacht mehr besteht. Auch dann bleiben die Daten zwei Jahre lang gesperrt gespeichert.
+* **Früher löschen** (`spg_ekis_vorzeitig`): Wer das beantragt, hat Anspruch darauf, dass die Behörde seinen Fall abwägt.
 * **Sperren nach einem Haftbefehl** (`spg_ekis_sperre`): Er bleibt nach dem Widerruf noch zwei Jahre sichtbar.
 * **Fußballrowdys** (`spg_ekis_sperre`): Der Eintrag wird nach zwei Jahren gesperrt. Kam die Meldung aus dem Ausland, ist sie gleich nach dem Turnier zu löschen.
 
@@ -30,7 +35,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder.
+* Das Modell gibt die geltende Fassung wieder. Alle Bestimmungen zusammen gelten so seit 23. Juli 2024; für frühere Tage sind die Antworten nicht geprüft.
 
 ## Nicht modelliert
 
@@ -43,7 +48,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 57, 58 SPG@@RSK@@ | `spg_ekis_grund`, `spg_ekis_abfrage`, `spg_ekis_sperre`, `spg_ekis_luecke`, `spg_ekis_loeschen`, `spg_ekis_pruefung`
+-- Modultabelle: §§ 57, 58 SPG; VfGH B1117/99, G94/00; VwGH 2000/01/0018 | `spg_ekis_grund`, `spg_ekis_vorzeitig`, `spg_ekis_abfrage`, `spg_ekis_sperre`, `spg_ekis_luecke`, `spg_ekis_loeschen`, `spg_ekis_pruefung`
 
 namespace AustrianLawLean.SPG.Informationssammlung
 
@@ -196,6 +201,9 @@ def Grund.sperreOhneBestaetigung (g : Grund) (letzteAenderung : Datum) (bestaeti
 /-- Ein Eintrag vom 1. März 2024, seither ist nichts geschehen. -/
 def beispielVerlauf : Verlauf := ⟨⟨2024, 3, 1⟩, none, none, none, none⟩
 
+/-- VfGH B1117/99: Darf die Behörde eine Löschung vor Ablauf der Frist ablehnen? `imEinzelfallAbgewogen`: Sie hat die Umstände dieses Falls geprüft. `loeschungUeberwiegt`: Das Interesse an der Löschung wiegt schwerer. -/
+def ablehnungZulaessig (imEinzelfallAbgewogen : Bool) (loeschungUeberwiegt : Wertung) : Wertung := und (ofBool imEinzelfallAbgewogen) (nicht loeschungUeberwiegt)
+
 /-- Wer eingetragen werden darf, auch ohne selbst verdächtig zu sein. -/
 theorem spg_ekis_grund :
     darfEintragen ja .haftbefehl = ja ∧ darfEintragen nein .haftbefehl = nein ∧ darfEintragen ja .vorfuehrbefehl = ja ∧ darfEintragen ja .abwehr = ja ∧ darfEintragen ja .strafverfahren = ja ∧ darfEintragen ja .gerichtlicheVerfuegung = ja ∧
@@ -204,6 +212,10 @@ theorem spg_ekis_grund :
     darfEintragen ja (.vermisst nein) = nein ∧ darfEintragen ja (.hilflos ja) = ja ∧ darfEintragen ja (.hilflos nein) = nein ∧ darfEintragen ja (.opfer ja) = ja ∧ darfEintragen ja (.opfer nein) = nein ∧
     darfEintragen ja (.gefaehrlichFuerPolizei ja ja) = ja ∧ darfEintragen ja (.gefaehrlichFuerPolizei ja nein) = nein ∧ darfEintragen ja (.gefaehrlichFuerPolizei nein ja) = nein ∧
     darfEintragen ja (.sportgewalt ja ja false) = ja ∧ darfEintragen ja (.sportgewalt ja nein false) = nein := by
+  decide
+
+/-- Befund: Vor Ablauf der Frist muss die Behörde im Einzelfall abwägen. -/
+theorem spg_ekis_vorzeitig : ablehnungZulaessig false nein = nein ∧ ablehnungZulaessig true nein = ja ∧ ablehnungZulaessig true ja = nein ∧ ablehnungZulaessig true offen = offen := by
   decide
 
 /-- Wer abfragen darf. -/

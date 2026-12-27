@@ -14,7 +14,10 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Rechtsprechung
 
-@@RS@@
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 53a, 58a bis 58e und 60 SPG. Zu §§ 58a, 58b, 58d, 58e und 60 gab es keine Treffer.
+
+* **VwGH Ro 2020/04/0027** (Dokumentnummer `JWR_2020040027_20220318J05`): Für Berichte über Hilfseinsätze ist die Bezirksverwaltungsbehörde verantwortlich, nicht der innere Dienst der Polizei: »Eine Zuordnung zum inneren Dienst kommt insoweit nicht in Betracht.«
+* VfGH G3063/2023 und G590/2023 nennen § 58c, betreffen aber das Betretungsverbot (`SPG/Betretungsverbot`).
 
 ## Befunde
 
@@ -30,7 +33,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder.
+* Das Modell gibt die geltende Fassung wieder. Alle Bestimmungen zusammen gelten so seit 23. Juli 2024; für frühere Tage sind die Antworten nicht geprüft.
 
 ## Nicht modelliert
 
@@ -69,7 +72,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 53a, 58a, 58b, 58c, 58d, 58e, 60 SPG@@RSK@@ | `spg_dateien_fristen`, `spg_dateien_ohne_frist`, `spg_dateien_vorzeitig`, `spg_haftdatei`, `spg_haft_auskunft`
+-- Modultabelle: §§ 53a, 58a, 58b, 58c, 58d, 58e, 60 SPG; VwGH Ro 2020/04/0027 | `spg_dateien_fristen`, `spg_dateien_ohne_frist`, `spg_dateien_vorzeitig`, `spg_haftdatei`, `spg_haft_auskunft`
 
 namespace AustrianLawLean.SPG.Polizeidateien
 

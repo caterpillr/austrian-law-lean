@@ -12,7 +12,11 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Rechtsprechung
 
-@@RS@@
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach § 53 SPG.
+
+* **VfGH B1031/11** (Dokumentnummer `JFR_09879371_11B01031_01`), zur Fassung 2008: Die Auskunft über eine IP-Adresse und ihren Inhaber verletzt das Fernmeldegeheimnis nicht. Dieses schützt »den Inhalt einer auf diesem Weg weitergegebenen Nachricht«. »Geheime Überwachung des Internetverkehrs oder Zugang zu einer Nachricht aus einem geschlossenen Internetforum« ist nicht gestattet.
+* **VwGH 2011/17/0293** (Dokumentnummer `JWR_2011170293_20130424X03`): Auskunft geben müssen nicht nur Telefonanbieter. Damit »sind auch die Diensteanbieter hinsichtlich eines Chatrooms erfasst«.
+* **VfGH G47/2012 ua** (Dokumentnummer `JFR_20140627_12G00047_01`): Die Vorratsdatenspeicherung war verfassungswidrig, auch soweit das SPG den Zugriff darauf erlaubte. Aufgehoben wurde sie wegen »unverhältnismäßigen Eingriffs in das Recht auf Datenschutz«.
 
 ## Befunde
 
@@ -28,7 +32,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder.
+* Das Modell gibt die geltende Fassung wieder. Alle Bestimmungen zusammen gelten so seit 30. September 2025; für frühere Tage sind die Antworten nicht geprüft.
 
 ## Nicht modelliert
 
@@ -38,7 +42,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 53 Abs 3a, 3b, 3c SPG@@RSK@@ | `spg_telekom_auskunft`, `spg_telekom_diensteanbieter`, `spg_standort`, `spg_telekom_pflichten`
+-- Modultabelle: § 53 Abs 3a, 3b, 3c SPG; VfGH B1031/11, G47/2012; VwGH 2011/17/0293 | `spg_telekom_auskunft`, `spg_telekom_diensteanbieter`, `spg_standort`, `spg_telekom_pflichten`
 
 namespace AustrianLawLean.SPG.Telekomauskunft
 

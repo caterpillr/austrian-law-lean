@@ -13,7 +13,11 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Rechtsprechung
 
-@@RS@@
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 59, 61 und 63 SPG. Zu § 59 gab es keine Treffer.
+
+* **VfGH G94/00** (Dokumentnummer `JFR_09989684_00G00094_01`): Die Sicherheitsbehörden sind »von Amts wegen verpflichtet«, eingetragene Ermittlungen um deren Ausgang zu ergänzen, etwa um einen Freispruch.
+* **VwGH 2004/06/0086** (Dokumentnummer `JWR_2004060086_20041021X01`): § 63 »normiert eine Pflicht der Behörde zur Richtigstellung oder Löschung von Daten«. Beschweren kann man sich aber nur nach dem Datenschutzgesetz. Die Entscheidung betrifft das DSG 2000.
+* **VfGH B298/09** (Dokumentnummer `JFR_09908784_09B00298_01`): Der Anspruch auf Löschung gilt für Dateien, nicht für den Kopienakt aus Papier.
 
 ## Befunde
 
@@ -28,7 +32,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder.
+* Das Modell gibt die geltende Fassung wieder. Alle Bestimmungen zusammen gelten so seit 23. Juli 2024; für frühere Tage sind die Antworten nicht geprüft.
 
 ## Nicht modelliert
 
@@ -38,7 +42,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 59, 61, 63 SPG@@RSK@@ | `spg_aktualisieren`, `spg_berichtigen_loeschen`, `spg_daten_pruefen`, `spg_protokoll`, `spg_gemeinsame_datei`, `spg_verfahrensende`
+-- Modultabelle: §§ 59, 61, 63 SPG; VfGH G94/00, B298/09; VwGH 2004/06/0086 | `spg_aktualisieren`, `spg_berichtigen_loeschen`, `spg_daten_pruefen`, `spg_protokoll`, `spg_gemeinsame_datei`, `spg_verfahrensende`
 
 namespace AustrianLawLean.SPG.Richtigstellung
 

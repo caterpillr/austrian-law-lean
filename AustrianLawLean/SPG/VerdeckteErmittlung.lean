@@ -13,7 +13,11 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Rechtsprechung
 
-@@RS@@
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 54, 54a und 54b SPG. Zu §§ 54a und 54b gab es keine Treffer.
+
+* **VwGH 2004/01/0086** (Dokumentnummer `JWR_2004010086_20060509X03`): Eine Observation ist »weder als Befehl mit unverzüglichem Befolgungsanspruch noch als Anwendung physischen Zwangs« zu beurteilen. Man bekämpft sie daher nicht als Zwangsmaßnahme.
+* **VwGH 2004/01/0086** (Dokumentnummer `JWR_2004010086_20060509X04`): Das Gesetz »unterscheidet nicht zwischen kurz- und längerfristigen Observationen«.
+* **VfGH G223/2016** (Dokumentnummer `JFR_20171129_16G00223_01`): Die ähnlichen Befugnisse des Verfassungsschutzes im früheren Staatsschutzgesetz hielten. Der VfGH fand »keine Bedenken gegen die Regelungen über verdeckte Ermittlung«. Über die Bestimmungen des SPG hat er dabei nicht entschieden.
 
 ## Befunde
 
@@ -30,7 +34,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder.
+* Das Modell gibt die geltende Fassung wieder. Alle Bestimmungen zusammen gelten so seit 23. Juli 2024; für frühere Tage sind die Antworten nicht geprüft.
 
 ## Nicht modelliert
 
@@ -47,7 +51,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 54, 54a, 54b SPG@@RSK@@ | `spg_auskunft_hinweis`, `spg_observation`, `spg_verdeckt`, `spg_verdeckt_wohnung`, `spg_aufzeichnen`, `spg_legende`, `spg_legende_einziehen`, `spg_vertrauensperson_auskunft`, `spg_vertrauensperson_loeschen`
+-- Modultabelle: §§ 54, 54a, 54b SPG; VwGH 2004/01/0086; VfGH G223/2016 | `spg_auskunft_hinweis`, `spg_observation`, `spg_verdeckt`, `spg_verdeckt_wohnung`, `spg_aufzeichnen`, `spg_legende`, `spg_legende_einziehen`, `spg_vertrauensperson_auskunft`, `spg_vertrauensperson_loeschen`
 
 namespace AustrianLawLean.SPG.VerdeckteErmittlung
 

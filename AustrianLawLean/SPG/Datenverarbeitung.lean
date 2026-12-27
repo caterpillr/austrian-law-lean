@@ -12,7 +12,11 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Rechtsprechung
 
-@@RS@@
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 51, 52, 53 und 53b SPG. Zu § 53b gab es keine Treffer.
+
+* **VwGH 99/09/0101** (Dokumentnummer `JWR_1999090101_20010404X01`): »Das unberechtigte Stellen einer EKIS-Abfrage durch einen Sicherheitswachebeamten bedeutet eine Dienstpflichtverletzung«. Polizisten dürfen also nicht aus Neugier nachsehen.
+* **VwGH 98/01/0213** (Dokumentnummer `JWR_1998010213_20040329X11`): Personenbezogene Daten sind auch »auf Film festgehaltene - Informationen aller Art über bestimmte oder bestimmbare Personen«, auch »ein konkretes Verhalten«.
+* **VfGH B1590/03 ua** (Dokumentnummer `JFR_09948785_03B01590_01`): Auch Karteien und Protokolle der Polizei fallen unter diese Regeln. Der VfGH rügt die »Unterlassung der gebotenen Interessenabwägung für eine allfällige Löschung der Daten«. Ein Kopienakt aus Papier, der nicht nach Personen geordnet ist, gehört nicht dazu.
 
 ## Befunde
 
@@ -27,7 +31,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder.
+* Das Modell gibt die geltende Fassung wieder. Alle Bestimmungen zusammen gelten so seit 30. September 2025; für frühere Tage sind die Antworten nicht geprüft.
 
 ## Nicht modelliert
 
@@ -35,13 +39,15 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 * @nicht-modelliert p51/abs3/satz1: Der Innenminister als Auftragsverarbeiter.
 * @nicht-modelliert p51/abs3/satz2: Weitere Auftragsverarbeiter.
 * @nicht-modelliert p51/abs3/satz3: Unterrichtung über Änderungen beim Auftragsverarbeiter.
+* @nicht-modelliert p52/t1/satz2: Ermächtigungen nach anderen Bundesgesetzen bleiben unberührt; siehe Auslegung.
+* @nicht-modelliert p53/abs1/z6/satz2: Anmerkung des RIS zu einer aufgehobenen Ziffer.
 * @nicht-modelliert p53b/t1: Das Fundamt darf die Daten verarbeiten, die es für die Ausfolgung braucht.
 * § 53 Abs 3a bis 3c (`SPG/Telekomauskunft`) und Abs 5 (`SPG/Videoueberwachung`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 51, 52, 53, 53b SPG@@RSK@@ | `spg_daten_zweck`, `spg_daten_verarbeiten`, `spg_daten_eigene`, `spg_daten_amtsauskunft`, `spg_daten_umweltanlage`, `spg_daten_gemeinsam`
+-- Modultabelle: §§ 51, 52, 53, 53b SPG; VwGH 99/09/0101; VfGH B1590/03 | `spg_daten_zweck`, `spg_daten_verarbeiten`, `spg_daten_eigene`, `spg_daten_amtsauskunft`, `spg_daten_umweltanlage`, `spg_daten_gemeinsam`
 
 namespace AustrianLawLean.SPG.Datenverarbeitung
 

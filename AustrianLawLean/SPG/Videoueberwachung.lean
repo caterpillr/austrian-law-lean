@@ -13,7 +13,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Rechtsprechung
 
-@@RS@@
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 53 und 54 SPG. Zur Videoüberwachung nach § 53 Abs 5 und § 54 Abs 5 bis 8 fand sich keine Entscheidung.
 
 ## Befunde
 
@@ -29,7 +29,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder.
+* Das Modell gibt die geltende Fassung wieder. Alle Bestimmungen zusammen gelten so seit 30. September 2025; für frühere Tage sind die Antworten nicht geprüft.
 
 ## Nicht modelliert
 
@@ -39,7 +39,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 53 Abs 5, 54 Abs 5, 6, 7, 7a, 8 SPG@@RSK@@ | `spg_video_erlaubt`, `spg_video_zwecke`, `spg_video_loeschen`, `spg_video_echtzeit`, `spg_video_fremde`
+-- Modultabelle: §§ 53 Abs 5, 54 Abs 5, 6, 7, 7a, 8 SPG | `spg_video_erlaubt`, `spg_video_zwecke`, `spg_video_loeschen`, `spg_video_echtzeit`, `spg_video_fremde`
 
 namespace AustrianLawLean.SPG.Videoueberwachung
 
