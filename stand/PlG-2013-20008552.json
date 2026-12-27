@@ -144,6 +144,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/PsychG/Anerkennung.lean",
         "AustrianLawLean/PsychG/Ausbildung.lean"
       ]
     },
@@ -503,6 +504,163 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/PsychG/Berufsliste.lean"
+      ]
+    },
+    {
+      "kurz": "PlG 2013",
+      "gesetzesnummer": "20008552",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "NOR40261883",
+      "hash": "sha256:b2577e42f5e3f5794ba2a84ed9bbbfa2b603ec67e1ac1fafaef1ac3db578ff92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/PsychG/Anerkennung.lean",
+        "AustrianLawLean/PsychG/Dienstleistung.lean"
+      ]
+    },
+    {
+      "kurz": "PlG 2013",
+      "gesetzesnummer": "20008552",
+      "art": "§",
+      "nummer": "12b",
+      "dokumentnummer": "NOR40261884",
+      "hash": "sha256:5f6113287cf2a08d6939d03fcba3a793ae95993f754a98ab98402a14cb2e3b2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/PsychG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "PlG 2013",
+      "gesetzesnummer": "20008552",
+      "art": "§",
+      "nummer": "12c",
+      "dokumentnummer": "NOR40261885",
+      "hash": "sha256:6595f5b083f031a193b8e878c0d792788702abf44b788d0211fbfc05b587bb22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/PsychG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "PlG 2013",
+      "gesetzesnummer": "20008552",
+      "art": "§",
+      "nummer": "12d",
+      "dokumentnummer": "NOR40261886",
+      "hash": "sha256:1be703d7e723d3a0ee58dbfe3c3976564a164b38770f7122d24a6f44fe132661",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/PsychG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "PlG 2013",
+      "gesetzesnummer": "20008552",
+      "art": "§",
+      "nummer": "12f",
+      "dokumentnummer": "NOR40261888",
+      "hash": "sha256:573052991c7a4f572ce3822df41736b9b7463fb2111784e6bb17817a29e87b87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/PsychG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "PlG 2013",
+      "gesetzesnummer": "20008552",
+      "art": "§",
+      "nummer": "12g",
+      "dokumentnummer": "NOR40261889",
+      "hash": "sha256:bc4d381c44b7ebccb8b949aecc193c268be0710b7ca3154d0ac698e8bc228af7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/PsychG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "PlG 2013",
+      "gesetzesnummer": "20008552",
+      "art": "§",
+      "nummer": "12i",
+      "dokumentnummer": "NOR40261891",
+      "hash": "sha256:ad293e5b8510173ef82df878d4f3b094fcdbbb0fd53b5418b4d7ce40ffcbf080",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/PsychG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "PlG 2013",
+      "gesetzesnummer": "20008552",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40155198",
+      "hash": "sha256:8b68dd811549ab5279015c1f4015034136d7a5e509281d9d2ba84418b6dcb2b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/PsychG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "PlG 2013",
+      "gesetzesnummer": "20008552",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40261899",
+      "hash": "sha256:1ad7be18fdaec95748a3dee1717d42dd689dbf12fc972a65ea69ddffa09c4c72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/PsychG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "PlG 2013",
+      "gesetzesnummer": "20008552",
+      "art": "§",
+      "nummer": "12h",
+      "dokumentnummer": "NOR40261890",
+      "hash": "sha256:964acb0cf673244e758ff8e883a352b30274ed27441343873709cd4433d68770",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/PsychG/Dienstleistung.lean"
+      ]
+    },
+    {
+      "kurz": "PlG 2013",
+      "gesetzesnummer": "20008552",
+      "art": "§",
+      "nummer": "12j",
+      "dokumentnummer": "NOR40261892",
+      "hash": "sha256:9b6c6521e77bcfbbf311a56e44e375818ecf4f113a8ff0a980387e9602b3e98c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/PsychG/Dienstleistung.lean"
+      ]
+    },
+    {
+      "kurz": "PlG 2013",
+      "gesetzesnummer": "20008552",
+      "art": "§",
+      "nummer": "12e",
+      "dokumentnummer": "NOR40261887",
+      "hash": "sha256:d03d93ceaf62203429318173399bf4cd0cf089fc8f3088cf55a6ac9db191d612",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/PsychG/Anerkennung.lean"
       ]
     }
   ],

@@ -1108,3 +1108,4 @@ im Modell, keine Rechtsauskunft.
 - **Tirol: Anstaltsordnung.** Ein grober Verstoß gegen die Anstaltsordnung eines Spitals wird seit 10. Mai 2025 nicht mehr bestraft. Das gilt auch für frühere Fälle, über die noch nicht entschieden ist.
 - **Tirol: Honorare im Spital.** Behält das Spital genau 20 Prozent der Arzthonorare als Hausanteil, bleiben den mitwirkenden Ärzten und Akademikern zusammen mindestens 36 Prozent der Honorare.
 - **Nacht ist nicht gleich Nacht.** Das Nachtjagdverbot beginnt in der Steiermark eine Stunde, in Tirol erst neunzig Minuten nach Sonnenuntergang (mit Ausnahmen).
+- **Psychologengesetz: ein Verweis auf einen Paragraphen, den es nicht gibt.** Die Übergangsbestimmung des § 50 Abs 9 PlG 2013 nennt neben §§ 12a bis 12j auch einen § 12k; die geltende Fassung hat keinen. Wie über einen bei Inkrafttreten am 1. Jänner 2025 offenen Antrag auf Anerkennung zu entscheiden ist, sagt der Text nicht.
