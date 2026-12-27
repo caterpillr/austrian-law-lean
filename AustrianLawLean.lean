@@ -571,6 +571,12 @@ import AustrianLawLean.ARG.SchichtUndErsatzruhe5
 import AustrianLawLean.ARG.SonntagsarbeitGruende10
 import AustrianLawLean.ARG.StrafenUndUebergang27
 import AustrianLawLean.ARG.Wochenruhe
+import AustrianLawLean.ARGV.Ausnahmekatalog
+import AustrianLawLean.ARGV.Grundregel
+import AustrianLawLean.ARGV.HandelUndErzeugung
+import AustrianLawLean.ARGV.Industrie
+import AustrianLawLean.ARGV.VerkehrUndDienste
+import AustrianLawLean.ARGV.Zeitfenster
 import AustrianLawLean.ASchG.Bildschirmarbeit
 import AustrianLawLean.ASchG.Gefahrenermittlung
 import AustrianLawLean.ASchG.Praeventivdienste
@@ -2357,6 +2363,7 @@ import AustrianLawLean.Fragen.Schutzgebiete
 import AustrianLawLean.Fragen.SchwangerArbeiten
 import AustrianLawLean.Fragen.SeBetriebsrat
 import AustrianLawLean.Fragen.Sonderabgaben
+import AustrianLawLean.Fragen.SonntagsarbeitBranchen
 import AustrianLawLean.Fragen.SonntagsarbeitImAlltag
 import AustrianLawLean.Fragen.Sozialbeitraege
 import AustrianLawLean.Fragen.Sozialhilfe

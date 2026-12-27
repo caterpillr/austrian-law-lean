@@ -1,0 +1,79 @@
+{
+  "gesetzesnummer": "10008556",
+  "indizes": [
+    "60/02 Arbeitnehmerschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "ARGV",
+      "gesetzesnummer": "10008556",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11008707",
+      "ohne_normtext": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARGV/Grundregel.lean"
+      ]
+    },
+    {
+      "kurz": "ARGV",
+      "gesetzesnummer": "10008556",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40182332",
+      "hash": "sha256:3ad4ffb46c9e654f79a0ad7cbece7aab6150f866b5fb18e73cbbd8807bd67809",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARGV/Grundregel.lean",
+        "AustrianLawLean/ARGV/Zeitfenster.lean"
+      ]
+    },
+    {
+      "kurz": "ARGV",
+      "gesetzesnummer": "10008556",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12101119",
+      "hash": "sha256:00b8c905472abdc31aa39cfcef2f618445533d7ef745d38f347683210f2ab3ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARGV/Grundregel.lean"
+      ]
+    },
+    {
+      "kurz": "ARGV",
+      "gesetzesnummer": "10008556",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12101120",
+      "hash": "sha256:3cee8853da414abebe7a127e11d6cad807f17267f126ac5231762888769e2b48",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARGV/Grundregel.lean"
+      ]
+    },
+    {
+      "kurz": "ARGV",
+      "gesetzesnummer": "10008556",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40272174",
+      "hash": "sha256:848fd5b989d5809f58b6e53c7f29f9e4b5b2da665da7cabad17cdd2a788284e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARGV/Ausnahmekatalog.lean",
+        "AustrianLawLean/ARGV/HandelUndErzeugung.lean",
+        "AustrianLawLean/ARGV/VerkehrUndDienste.lean",
+        "AustrianLawLean/ARGV/Zeitfenster.lean"
+      ],
+      "notiz": "Anlage; Hash von Hand über den Text des Einzeldokuments NOR40272174 (norm-text-v1), weil `gesamtfassung.py` Anlagen nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden",
+      "historisch": [
+        "NOR40213905"
+      ]
+    }
+  ]
+}
