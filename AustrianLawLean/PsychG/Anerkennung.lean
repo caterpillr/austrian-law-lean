@@ -100,7 +100,7 @@ während einer Aussetzung läuft, sagt § 12b nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 12a bis 12g, 12i Psychologengesetz 2013 (Anerkennung ausländischer Qualifikationen) | `ansprechpartner_offen`, `antritte_genau_drei`, `einstellung_beispiele`, `zeugnis_drei_monate`
+-- Modultabelle: §§ 12a bis 12g, 12i Psychologengesetz 2013 (Anerkennung ausländischer Qualifikationen) | `ansprechpartner_offen`, `antritte_genau_drei`, `einstellung_beispiele_plg12`, `zeugnis_drei_monate`
 
 namespace AustrianLawLean.PsychG.Anerkennung
 
