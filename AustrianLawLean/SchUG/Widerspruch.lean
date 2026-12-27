@@ -1,4 +1,5 @@
 import AustrianLawLean.SchUG.Aufsteigen
+import AustrianLawLean.SchUG.Wiederholungspruefung
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
@@ -141,6 +142,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.SchUG.Widerspruch
 
 open AustrianLawLean.SchUG.Aufsteigen
+open AustrianLawLean.SchUG.Wiederholungspruefung (aufsteigenNachWH)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Fristende (Ende Regel argKalender)
 

@@ -19,7 +19,8 @@ Ab 1. August 2027 gilt § 22a neu (`NOR40275508`).
 
 Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim VwGH, `SchulunterrichtsG §…` beim VfGH, `SchUG §…` beim BVwG; nur Rechtssätze, beim BVwG Entscheidungen). Beim VwGH: § 19: 12 und 11 Treffer, § 22: 2 und 1, § 24: 1 und 1. Beim VfGH: §§ 19, 22 und 22a je 1, keiner zu den hier gerechneten Regeln. Beim BVwG: § 19: 29, § 22: 9. Beim BVwG sind 42 Entscheidungen zu §§ 18 bis 24 seit Juni 2025 geladen und nach Stichworten durchgesehen; ausgewertet sind die hier und in den Nachbarmodulen genannten.
 
-* **VwGH 99/10/0240, 20. 12. 1999** (`ECLI:AT:VWGH:1999:1999100240.X02`): Eine unterlassene Frühwarnung hat »nicht die Unzulässigkeit einer negativen Beurteilung im Jahreszeugnis zur Folge«. Ebenso VwGH 2012/10/0009, 5. 11. 2014 (`ECLI:AT:VWGH:2014:2012100009.X02`), zum heutigen § 19 Abs 3a.
+* **VwGH 2012/10/0009, 5. 11. 2014** (`ECLI:AT:VWGH:2014:2012100009.X02`): Hat die Schule nicht nach § 19 Abs 3a gewarnt, kann damit »eine Rechtswidrigkeit der Leistungsbeurteilung nicht aufgezeigt werden«.
+* **VwGH 99/10/0240, 20. 12. 1999** (`ECLI:AT:VWGH:1999:1999100240.X02`), zur Verständigung nach § 19 Abs 4: Wird sie unterlassen, hat das »nicht die Unzulässigkeit einer negativen Beurteilung im Jahreszeugnis zur Folge«. VwGH 2012/10/0009 hält das für auf § 19 Abs 3a übertragbar.
 * **BVwG W227 2349009-1, 8. 9. 2026** (`ECLI:AT:BVWG:2026:W227.2349009.1.00`): Auch ein „Befriedigend“ im Halbjahr hilft nicht. Daraus »lässt sich nicht ableiten, dass sie mit einer positiven Jahresbeurteilung rechnen konnte«.
 
 ## Zweifel
@@ -27,7 +28,6 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 * **Verständigung bei kurzen Lehrgängen (§ 19 Abs 4 Satz 3):** „diese Verständigungspflicht“ liest das Modell als die Pflicht gegenüber dem Lehrbetrieb. Die Eltern sind auch dort zu verständigen.
 * **„innerhalb der ersten beiden Monate“ (§ 24 Abs 2):** Das Modell rechnet ab dem Beginn des Schulbesuchs, nicht ab dem Schuljahr.
 * **Nicht beurteilte Fächer (§ 22 Abs 2 lit h):** Der Text schließt den guten Erfolg nur bei schlechteren Noten aus. Das Modell verlangt auch hier in jedem Pflichtfach eine Note, weil die Schulstufe sonst nicht erfolgreich abgeschlossen ist (§ 25 Abs 1).
-* **Jahreszeugnis in der Vorschulstufe (§ 22 Abs 1):** Der Absatz nimmt sie nicht aus, Noten gibt es dort aber nicht: `offen`.
 * **Fristen der Schule an freien Tagen (§ 19 Abs 5, § 22a Abs 1):** Ob § 74 Abs 4 auch ihr den nächsten Werktag gibt, ist `offen` (`SchUG.Rueckwaertsfrist`).
 
 ## Nicht modelliert
@@ -141,7 +141,7 @@ def schulnachricht : Klasse → Bool
 def schulnachrichtBeiUnterbrechung (verlangt : Bool) (lehrgangstage besucht : Nat) : Bool :=
   verlangt && decide (lehrgangstage ≤ 2 * besucht ∧ besucht < lehrgangstage)
 
-/-- § 22 Abs 1: Gibt es am Ende des Jahres oder Lehrgangs ein Jahreszeugnis? In der semestrierten Oberstufe gibt es stattdessen ein Semesterzeugnis. Für die Vorschulstufe sagt der Absatz nichts Eigenes; sie hat keine Noten (§ 20 Abs 7), das Modell lässt sie offen.
+/-- § 22 Abs 1: Gibt es am Ende des Jahres oder Lehrgangs ein Jahreszeugnis? In der semestrierten Oberstufe gibt es stattdessen ein Semesterzeugnis. Die Vorschulstufe ist nicht ausgenommen: Auch dort gibt es ein Zeugnis, nur ohne Noten (§ 20 Abs 7).
     * @key 10009600/p22/abs1/satz1
     * @key 10009600/p22/abs1/satz2
     * @key 10009600/p22/abs1/satz3
@@ -149,8 +149,7 @@ def schulnachrichtBeiUnterbrechung (verlangt : Bool) (lehrgangstage besucht : Na
 def jahreszeugnis : Klasse → Wertung
   | .informationStattNoten notenVerlangt => ofBool notenVerlangt
   | .semestrierteOberstufe => .nein
-  | .vorschulstufe => .offen
-  | .lehrgangsberufsschule | .maturaklasseAhsGanzjaehrig | .andere => .ja
+  | .vorschulstufe | .lehrgangsberufsschule | .maturaklasseAhsGanzjaehrig | .andere => .ja
 
 /-! ### Wen die Schule verständigt (§ 19 Abs 3 bis 6) -/
 
@@ -254,6 +253,8 @@ def semestererfolg (fruehereAllePositiv : Bool) (z : List Fachnote) : Bool × Bo
 
 /-- § 22a Abs 1: Eine Festlegung der Schule, die semestrierte Oberstufe einzuführen oder aufzuheben. -/
 structure Festlegung where
+  /-- Aufhebung einer früheren Festlegung, sonst Einführung. -/
+  aufhebung : Bool
   /-- Mittlere oder höhere Schule mit mindestens drei Schulstufen. -/
   mindestensDreijaehrig : Bool
   /-- Der Schulgemeinschaftsausschuss hat zugestimmt. -/
@@ -265,11 +266,11 @@ structure Festlegung where
   semestrierterLehrplan : Bool
   deriving DecidableEq, Repr
 
-/-- § 22a Abs 1: Ist die Festlegung wirksam? Sie muss bis 1. Februar vor dem betroffenen Schuljahr erlassen sein. Fällt dieser Tag auf ein Wochenende, ist der nächste Werktag `offen`. Ab 1. August 2027 (`NOR40275508`) braucht das Erlassen auch einen genehmigten semestrierten Lehrplan.
+/-- § 22a Abs 1: Ist die Festlegung wirksam? Sie muss bis 1. Februar vor dem betroffenen Schuljahr erlassen sein. Fällt dieser Tag auf ein Wochenende, ist der nächste Werktag `offen`. Ab 1. August 2027 (`NOR40275508`) braucht die Einführung auch einen genehmigten semestrierten Lehrplan, die Aufhebung nicht.
     * @key 10009600/p22a/abs1/satz1
     * @key 10009600/p22a/abs1/satz2 -/
 def Festlegung.wirksam (f : Festlegung) : Wertung :=
-  und (ofBool (f.mindestensDreijaehrig && f.zustimmungAusschuss && (Datum.lt f.erlassen ⟨2027, 8, 1⟩ || f.semestrierterLehrplan)))
+  und (ofBool (f.mindestensDreijaehrig && f.zustimmungAusschuss && (f.aufhebung || Datum.lt f.erlassen ⟨2027, 8, 1⟩ || f.semestrierterLehrplan)))
     ((Rueckwaertsfrist.mitOderOhneVerlaengerung (Datum.toTag ⟨f.abSchuljahr, 2, 1⟩)).rechtzeitig f.erlassen.toTag)
 
 /-- § 22a Abs 2 Z 5 lit c und e: Welche Note steht im Semesterzeugnis, wenn die Schulstufe wiederholt wurde? Die bessere, wenn das Fach vorher mindestens „Befriedigend“ war. An Schulen mit einer Festlegung nach § 36a Abs 1a immer die bessere.
@@ -349,7 +350,7 @@ example : schulnachricht .andere = true ∧ schulnachricht .vorschulstufe = fals
     schulnachricht (.informationStattNoten false) = false ∧ schulnachricht .lehrgangsberufsschule = false ∧ schulnachricht .semestrierteOberstufe = false ∧
     schulnachricht .maturaklasseAhsGanzjaehrig = false ∧ jahreszeugnis .andere = .ja ∧ jahreszeugnis .maturaklasseAhsGanzjaehrig = .ja ∧
     jahreszeugnis .lehrgangsberufsschule = .ja ∧ jahreszeugnis .semestrierteOberstufe = .nein ∧ jahreszeugnis (.informationStattNoten false) = .nein ∧
-    jahreszeugnis (.informationStattNoten true) = .ja ∧ jahreszeugnis .vorschulstufe = .offen := by decide
+    jahreszeugnis (.informationStattNoten true) = .ja ∧ jahreszeugnis .vorschulstufe = .ja := by decide
 
 example : schulnachrichtBeiUnterbrechung true 50 25 = true ∧ schulnachrichtBeiUnterbrechung true 50 24 = false ∧
     schulnachrichtBeiUnterbrechung false 50 30 = false ∧ schulnachrichtBeiUnterbrechung true 50 50 = false := by decide
@@ -361,13 +362,14 @@ example : niveauRechtzeitigMitgeteilt ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = .ja �
 example : bildungswegInformation 4 false false = true ∧ bildungswegInformation 4 false true = false ∧ bildungswegInformation 8 false false = true ∧
     bildungswegInformation 7 true false = true ∧ bildungswegInformation 7 false false = false ∧ bildungswegInformation 5 true false = false := by decide
 
-/-- **Semestrierte Oberstufe:** Für das Schuljahr ab September 2028 muss die Schule bis 1. Februar 2028 entscheiden und einen genehmigten semestrierten Lehrplan haben. -/
+/-- **Semestrierte Oberstufe:** Für das Schuljahr ab September 2028 muss die Schule bis 1. Februar 2028 entscheiden und einen genehmigten semestrierten Lehrplan haben. Aufheben kann sie die Semestrierung auch ohne ihn. -/
 theorem semestrierung_bis_februar :
-    Festlegung.wirksam ⟨true, true, ⟨2028, 2, 1⟩, 2028, true⟩ = .ja ∧ Festlegung.wirksam ⟨true, true, ⟨2028, 2, 2⟩, 2028, true⟩ = .nein ∧
-    Festlegung.wirksam ⟨true, true, ⟨2028, 2, 1⟩, 2028, false⟩ = .nein ∧ Festlegung.wirksam ⟨true, true, ⟨2027, 2, 1⟩, 2027, false⟩ = .ja ∧
-    Festlegung.wirksam ⟨true, true, ⟨2027, 7, 31⟩, 2028, false⟩ = .ja ∧ Festlegung.wirksam ⟨true, true, ⟨2027, 8, 1⟩, 2028, false⟩ = .nein ∧
-    Festlegung.wirksam ⟨true, false, ⟨2027, 2, 1⟩, 2027, true⟩ = .nein ∧ Festlegung.wirksam ⟨false, true, ⟨2027, 2, 1⟩, 2027, true⟩ = .nein ∧
-    [1, 2, 3].map (fun t => Festlegung.wirksam ⟨true, true, ⟨2026, 2, t⟩, 2026, false⟩) = [.ja, .offen, .nein] := by decide +kernel
+    Festlegung.wirksam ⟨false, true, true, ⟨2028, 2, 1⟩, 2028, true⟩ = .ja ∧ Festlegung.wirksam ⟨false, true, true, ⟨2028, 2, 2⟩, 2028, true⟩ = .nein ∧
+    Festlegung.wirksam ⟨false, true, true, ⟨2028, 2, 1⟩, 2028, false⟩ = .nein ∧ Festlegung.wirksam ⟨false, true, true, ⟨2027, 2, 1⟩, 2027, false⟩ = .ja ∧
+    Festlegung.wirksam ⟨false, true, true, ⟨2027, 7, 31⟩, 2028, false⟩ = .ja ∧ Festlegung.wirksam ⟨false, true, true, ⟨2027, 8, 1⟩, 2028, false⟩ = .nein ∧
+    Festlegung.wirksam ⟨false, true, false, ⟨2027, 2, 1⟩, 2027, true⟩ = .nein ∧ Festlegung.wirksam ⟨false, false, true, ⟨2027, 2, 1⟩, 2027, true⟩ = .nein ∧
+    [1, 2, 3].map (fun t => Festlegung.wirksam ⟨false, true, true, ⟨2026, 2, t⟩, 2026, false⟩) = [.ja, .offen, .nein] ∧
+    Festlegung.wirksam ⟨true, true, true, ⟨2028, 2, 1⟩, 2028, false⟩ = .ja ∧ Festlegung.wirksam ⟨true, true, true, ⟨2028, 2, 2⟩, 2028, false⟩ = .nein := by decide +kernel
 
 example : noteNachWiederholung false .befriedigend .genuegend = .befriedigend ∧ noteNachWiederholung false .genuegend .nichtGenuegend = .nichtGenuegend ∧
     noteNachWiederholung true .genuegend .nichtGenuegend = .genuegend ∧ noteNachWiederholung false .befriedigend .gut = .gut ∧

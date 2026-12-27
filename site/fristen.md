@@ -58,6 +58,13 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
   Niederösterreich und Wien der 6. und 7. September, sonst der 13. und 14. September. Die Schule kann sie auf Donnerstag oder
   Freitag der letzten Ferienwoche vorziehen. Für Berufsschulen gelten eigene Termine, in der semestrierten Oberstufe gibt es sie ab der 10. Schulstufe nicht ([§ 23 SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40281990/NOR40281990.html)). In der letzten Klasse vor der Matura findet
   sie auf Antrag schon vor der Klausur statt. Sind Sie mit der Entscheidung vom Juni nicht einverstanden, erheben Sie zusätzlich schon dagegen Widerspruch ([Modell](AustrianLawLean/SchUG/Wiederholungspruefung.lean)).
+* **Semesterprüfung:** In der semestrierten Oberstufe bessern Schüler einen Fünfer ab der 10. Schulstufe mit einer Semesterprüfung aus, und zwar auf Antrag. Die
+  Prüfung ist spätestens an den Tagen der Wiederholungsprüfungen abzulegen, die eine erlaubte Wiederholung in einem Pflichtfach frühestens zwei Wochen nach der
+  Prüfung und spätestens vier Wochen nach dem letzten dieser Tage. 2027 ist das in Burgenland, Niederösterreich und Wien der 5. Oktober, sonst der
+  12. Oktober. Zieht die Schule die Wiederholungsprüfungen vor, endet die Frist früher. In der letzten Klasse und nach einem Schulbesuch im Ausland gelten andere Termine
+  ([§ 23a SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244999/NOR40244999.html), [Modell](AustrianLawLean/SchUG/Wiederholungspruefung.lean)).
+* **Noten in der Volksschule:** Gibt es in der Klasse Ihres Kindes keine Noten, können Sie trotzdem ein Zeugnis mit Noten verlangen. Tun Sie das im
+  Bewertungsgespräch des ersten Semesters. Ob es später noch geht, ist offen ([§ 18a SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40212048/NOR40212048.html), [Modell](AustrianLawLean/SchUG/Noten.lean)).
 * **Nachtragsprüfung nicht bestanden:** Wer sie wiederholen will, muss das spätestens am dritten Tag nach der Prüfung beantragen. Ist das ein Samstag,
   Sonntag oder Feiertag, reicht der nächste Werktag. In der semestrierten Oberstufe gibt es diese Wiederholung nicht
   ([§ 20 SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247612/NOR40247612.html), [Modell](AustrianLawLean/SchUG/Jahresbeurteilung.lean)).
