@@ -21,7 +21,7 @@ Zu § 132a nicht gesucht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 132a KFG (2020): Fristen und Dokumente während der COVID-19-Beschränkungen, für andere Module | `hemmung_grenzen`, `hemmung_nur_statt_nein`
+-- Modultabelle: § 132a KFG (2020): Fristen und Dokumente während der COVID-19-Beschränkungen, für andere Module | `kfg_hemmung_grenzen`, `hemmung_nur_statt_nein`
 
 namespace AustrianLawLean.KFG.Fristenhemmung
 
@@ -41,7 +41,7 @@ def mitHemmung (beginn ende tag : Datum) (ergebnis : Wertung) : Wertung :=
   if ergebnis = .nein ∧ vielleichtGehemmt beginn ende tag = true then .offen else ergebnis
 
 /-- **Grenzen:** Eine Frist, die am 13. März 2020 endete, war nicht gehemmt, eine mit Ende am 14. März vielleicht. Fristen, die ab 1. Jänner 2021 begannen, sind nicht betroffen. Nach 300 Tagen ist jede Hemmung vorbei. -/
-theorem hemmung_grenzen :
+theorem kfg_hemmung_grenzen :
     vielleichtGehemmt ⟨2019, 3, 13⟩ ⟨2020, 3, 13⟩ ⟨2020, 4, 1⟩ = false ∧ vielleichtGehemmt ⟨2019, 3, 14⟩ ⟨2020, 3, 14⟩ ⟨2020, 4, 1⟩ = true ∧ vielleichtGehemmt ⟨2020, 12, 31⟩ ⟨2021, 12, 31⟩ ⟨2022, 1, 1⟩ = true ∧ vielleichtGehemmt ⟨2021, 1, 1⟩ ⟨2022, 1, 1⟩ ⟨2022, 1, 2⟩ = false ∧
     vielleichtGehemmt ⟨2019, 3, 14⟩ ⟨2020, 3, 14⟩ ⟨2021, 1, 8⟩ = true ∧ vielleichtGehemmt ⟨2019, 3, 14⟩ ⟨2020, 3, 14⟩ ⟨2021, 1, 9⟩ = false := by decide +kernel
 
