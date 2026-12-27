@@ -44,7 +44,8 @@
       "norm": "FamLAG 1967 §30c",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/FLAG/SchulfahrtKosten.lean"
+        "AustrianLawLean/FLAG/SchulfahrtKosten.lean",
+        "AustrianLawLean/FLAG/Schulfahrtbeihilfe.lean"
       ]
     },
     {
@@ -2166,22 +2167,6 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/FLAG/Rueckforderung.lean"
-      ]
-    },
-    {
-      "gesichtet": [],
-      "norm": "FamLAG 1967 §30b",
-      "gericht": "Vwgh",
-      "dateien": [
-        "AustrianLawLean/FLAG/Schulfahrtbeihilfe.lean"
-      ]
-    },
-    {
-      "gesichtet": [],
-      "norm": "FamLAG 1967 §30c",
-      "gericht": "Vwgh",
-      "dateien": [
-        "AustrianLawLean/FLAG/Schulfahrtbeihilfe.lean"
       ]
     },
     {
