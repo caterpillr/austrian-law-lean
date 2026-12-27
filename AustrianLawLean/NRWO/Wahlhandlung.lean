@@ -257,31 +257,35 @@ example : zutritt (AVG.Fristen.tagNr 2024 9 29) (.waehler false) = some true ∧
     zutritt (AVG.Fristen.tagNr 2024 9 29) .sonstige = some false ∧
     zutritt (AVG.Fristen.tagNr 2024 9 29) .begleitperson = some true := by decide
 
-/-- § 67 Abs 1 und 3, § 71 Abs 1: Zulassung zur Stimmabgabe nach der Identität: mit Ausweis; ohne Ausweis, wenn die
-    Mehrheit der Wahlbehörde die Person kennt und kein Einspruch erhoben wird. Ergeben sich Zweifel, entscheidet nach § 71
-    Abs 1 die Wahlbehörde.
+/-- § 67 Abs 1 und 3, § 71: Zulassung zur Stimmabgabe nach der Identität. Mit Ausweis ohne Einspruch: ja. Wird gegen eine
+    Person mit Ausweis Einspruch erhoben, entscheidet die Wahlbehörde (§ 71 Abs 1 und 2): offen. Ohne Ausweis nur, wenn die
+    Mehrheit der Wahlbehörde die Person kennt und kein Einspruch erhoben wird.
     @key 10001199/p67/abs1
-    @key 10001199/p67/abs3 -/
-def identitaetZugelassen (ausweis mehrheitBekannt einspruch : Bool) : Bool :=
-  ausweis || (mehrheitBekannt && !einspruch)
+    @key 10001199/p67/abs3
+    @key 10001199/p71/abs2 -/
+def identitaetZugelassen (ausweis mehrheitBekannt einspruch : Bool) : Wertung :=
+  if ausweis then (if einspruch then .offen else .ja)
+  else if mehrheitBekannt && !einspruch then .ja else .nein
 
-/-- § 71 Abs 1: Ein Einspruch gegen die Zulassung ist nur so lange möglich, als die Stimme nicht abgegeben ist.
+/-- § 71 Abs 1: Ein Einspruch ist nur so lange möglich, als die Stimme nicht abgegeben ist. Nur diese zeitliche Grenze; ob
+    Zweifel über die Identität bestehen und wer Einspruch erheben darf, prüft die Funktion nicht.
     @key 10001199/p71/abs1/satz2 -/
-def einspruchZulaessig (wahltag : Nat) (stimmeAbgegeben : Bool) : Option Bool :=
+def einspruchFristOffen (wahltag : Nat) (stimmeAbgegeben : Bool) : Option Bool :=
   if wahltag < inkrafttreten then none else some (!stimmeAbgegeben)
 
-/-- Ohne Ausweis nur mit Bekanntheit und ohne Einspruch. -/
+/-- Ohne Ausweis nur mit Bekanntheit und ohne Einspruch; mit Ausweis und Einspruch entscheidet die Behörde. -/
 theorem ohne_ausweis :
-    identitaetZugelassen false true false = true ∧ identitaetZugelassen false true true = false ∧
-    identitaetZugelassen false false false = false ∧ identitaetZugelassen true false true = true := by decide
+    identitaetZugelassen false true false = .ja ∧ identitaetZugelassen false true true = .nein ∧
+    identitaetZugelassen false false false = .nein ∧ identitaetZugelassen true false false = .ja ∧
+    identitaetZugelassen true false true = .offen := by decide
 
 /-- Für jeden Wahltag ab 2024: Nach der Stimmabgabe gibt es keinen Einspruch mehr. -/
 theorem einspruch_nur_vorher (w : Nat) (h : inkrafttreten ≤ w) :
-    einspruchZulaessig w false = some true ∧ einspruchZulaessig w true = some false := by
+    einspruchFristOffen w false = some true ∧ einspruchFristOffen w true = some false := by
   have h' : ¬ w < inkrafttreten := by omega
-  simp [einspruchZulaessig, h']
+  simp [einspruchFristOffen, h']
 
-example : einspruchZulaessig (AVG.Fristen.tagNr 2019 9 29) false = none := by decide
+example : einspruchFristOffen (AVG.Fristen.tagNr 2019 9 29) false = none := by decide
 
 /-- § 70 Abs 1 und 2: Wähler mit Wahlkarte brauchen die Wahlkarte und zusätzlich einen Ausweis.
     @key 10001199/p70/abs1 -/
@@ -290,7 +294,7 @@ def wahlkartenwaehlerZugelassen (wahltag : Nat) (wahlkarte ausweis : Bool) : Opt
 
 /-- Anders als im Verzeichnis: ohne Ausweis nie mit Wahlkarte. -/
 theorem wahlkarte_und_ausweis (w : Nat) (h : inkrafttreten ≤ w) :
-    wahlkartenwaehlerZugelassen w true false = some false ∧ identitaetZugelassen false true false = true := by
+    wahlkartenwaehlerZugelassen w true false = some false ∧ identitaetZugelassen false true false = .ja := by
   have h' : ¬ w < inkrafttreten := by omega
   simp [wahlkartenwaehlerZugelassen, identitaetZugelassen, h']
 

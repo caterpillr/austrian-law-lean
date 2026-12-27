@@ -53,19 +53,20 @@ open NRWO.Ausschluss in
     die Strafe noch ab. Darf er deshalb nicht wählen? **Antwort:** Nein, deshalb allein nicht. Für Taten außerhalb der Liste
     des § 22 braucht es mehr als fünf Jahre. -/
 theorem frage_haft_drei_jahre :
-    ausschluss (AVG.Fristen.tagNr 2023 3 1) true (.stgb 1 true) ⟨36, 36⟩ = .nein := by decide
+    ausschluss true (AVG.Fristen.tagNr 2023 3 1) true (.stgb 1 true) ⟨36, 36⟩ = .nein := by decide
 
 open NRWO.Ausschluss in
 /-- **Frage:** Jemand wurde 2023 nach dem Verbotsgesetz zu zwei Jahren unbedingt verurteilt, im Urteil steht zum Wahlrecht
     nichts. Ist er vom Wahlrecht ausgeschlossen? **Antwort:** Nein. Seit Oktober 2011 schließt nur das Gericht aus. -/
 theorem frage_ohne_ausspruch :
-    ausschluss (AVG.Fristen.tagNr 2023 3 1) false .verbotsgesetz ⟨24, 24⟩ = .nein := by decide
+    ausschluss true (AVG.Fristen.tagNr 2023 3 1) false .verbotsgesetz ⟨24, 24⟩ = .nein := by decide
 
 open NRWO.Wahlhandlung in
-/-- **Frage:** Sie haben am Wahltag keinen Ausweis dabei, aber die Mehrheit der Wahlbehörde kennt Sie. Dürfen Sie wählen?
-    **Antwort:** Ja, wenn niemand Einspruch erhebt. -/
+/-- **Frage:** Sie haben am Wahltag keinen Ausweis und keine Wahlkarte dabei, aber die Mehrheit der Wahlbehörde kennt Sie.
+    Dürfen Sie in Ihrem Wahllokal wählen? **Antwort:** Ja, wenn niemand Einspruch erhebt. Mit Wahlkarte brauchen Sie immer
+    einen Ausweis. -/
 theorem frage_ohne_ausweis :
-    identitaetZugelassen false true false = true ∧ identitaetZugelassen false true true = false := by decide
+    identitaetZugelassen false true false = .ja ∧ identitaetZugelassen false true true = .nein := by decide
 
 open NRWO.Wahlhandlung in
 /-- **Frage:** Dürfen Sie jemanden mit in die Wahlzelle nehmen, weil Sie den Stimmzettel wegen einer Behinderung nicht

@@ -4,7 +4,7 @@ import AustrianLawLean.EuWO.Waehlerverzeichnis
 # Nationalratswahl: Wählerverzeichnis, Einsicht, Berichtigung und Beschwerde (§§ 24 bis 37 NRWO 1992)
 
 Fassung: RIS, geltende Fassungen am 27. Dezember 2026 (Nationalrats-Wahlordnung 1992, Gesetzesnummer 10001199): § 24
-(`NOR40250823`), § 25 (`NOR40250824`), § 26 (`NOR40250825`), § 27 (`NOR40250826`), § 28 (`NOR40188340`), § 29
+(`NOR40250823`), § 25 (`NOR40250824`), § 26 (`NOR40250825`), § 27 (`NOR40250826`), § 28 (`NOR40188340`), § 31 (`NOR40250828`), § 29
 (`NOR40271264`), § 30 (`NOR40250827`), § 32 (`NOR40152564`), § 33 (`NOR40250829`), § 36 (`NOR40250832`), § 37
 (`NOR12013934`), § 123 (`NOR40137000`). Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Die Wahlausschließung nach
 § 22 steht in `NRWO.Ausschluss`.
@@ -60,7 +60,7 @@ heutigen Fassung seit früher (§ 129 Abs 11 und 6); ihre Funktionen und die üb
 
 Abgefragt am 27. Dezember 2026 beim VfGH (`NRWO §25`: 0 Treffer; `§28`, `§30`, `§32`: je 1).
 
-* VfGH WIV1/2016, 15. Oktober 2016: die §§ 28 bis 32 geben dem Antragsteller Parteistellung, auch wenn er von der
+* VfGH WIV1/2016, 15. Oktober 2016, zur Bundespräsidentenwahl (dort gelten die §§ 28 bis 32 NRWO über § 5 BPräsWG): die §§ 28 bis 32 geben dem Antragsteller Parteistellung, auch wenn er von der
   Entscheidung nicht selbst betroffen ist (`beschwerdeZulaessig`):
   `ECLI:AT:VFGH:2016:WIV1.2016`: »bereits im Berichtigungsverfahren der Wählerverzeichnisse eine Antrags- und Beschwerdelegitimation und somit Parteistellung eingeräumt«
 * VfGH WI-2/96, 28. Juni 1996 (`ECLI:AT:VFGH:1996:WI2.1996`), zur Nationalratswahl 1995: Die Zulassung einer Person zur Wahl
@@ -76,7 +76,7 @@ Abgefragt am 27. Dezember 2026 beim VfGH (`NRWO §25`: 0 Treffer; `§28`, `§30`
 ## Nicht modelliert
 
 * Die Anlegung der Verzeichnisse und ihre technische Form (§ 23), Änderungsverbot und Einsicht (§ 25 Abs 3 bis 5), die
-  Richtigstellung (§ 31), der Abschluss (§ 34).
+  Richtigstellung (§ 31 Abs 1), der Abschluss (§ 34).
 * § 7 AVG (Befangenheit) bei der Entscheidung (§ 30 Abs 1) und das Verwaltungsstrafverfahren (VStG).
 * @nicht-modelliert 10001199/p24/abs3: Streichung bei mehrfacher Eintragung und Verständigung, „unverzüglich“.
 * @nicht-modelliert 10001199/p28/abs3: Form, Belege und Begründung; mangelhaft belegte Anträge sind entgegenzunehmen.
@@ -252,6 +252,16 @@ def nach28bis32 (beginn : Nat) (entschieden : Option Nat) : Bool :=
   EuWO.Waehlerverzeichnis.nach16bis20 beginn entschieden
 
 example : nach28bis32 10 none = true ∧ nach28bis32 10 (some 9) = false ∧ nach28bis32 10 (some 10) = true := by decide
+
+/-- § 31 Abs 2: Hat der Antrag eines Wahlberechtigten nach § 3 Abs 1 WEviG „noch vor Ablauf des Einsichtszeitraums“ zur
+    Eintragung in die Wählerevidenz geführt, ist er auch im Wählerverzeichnis zu erfassen. `eintragung`: Tag der Eintragung
+    in die Evidenz. `none`: Aus § 31 Abs 2 folgt nichts.
+    @key 10001199/p31/abs2 -/
+def ausEvidenzZuErfassen (z : Zeitraum) (antragWahlberechtigter : Bool) (eintragung : Nat) : Option Bool :=
+  if antragWahlberechtigter && eintragung ≤ z.ende then some true else none
+
+example : ausEvidenzZuErfassen ⟨10, 19⟩ true 19 = some true ∧ ausEvidenzZuErfassen ⟨10, 19⟩ true 20 = none ∧
+    ausEvidenzZuErfassen ⟨10, 19⟩ false 15 = none := by decide
 
 /-! ## Berichte und Teilnahme (§§ 35 bis 37) -/
 

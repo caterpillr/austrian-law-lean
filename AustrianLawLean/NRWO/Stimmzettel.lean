@@ -63,6 +63,15 @@ Landeswahlvorschlages hat durch jede gültige Bezeichnung seines Namens auf dem 
 * Die Reihenfolge der Ungültigkeitsgründe folgt dem Text; bei mehreren Gründen gibt das Modell den ersten an.
 * § 83 Abs 1 Z 4 und 5 („nur ein Bewerber“) werden auf den Fall ohne eingetragene Partei angewandt, auch wenn mehrere
   Bewerber derselben Partei genannt sind.
+* Eine Vorzugsstimme zählt nur aus dem Feld der gewählten Partei (§ 79 Abs 2 mit § 75 Abs 1: Felder „der gewählten Partei“
+  in ihrer Spalte).
+* Ohne Kreuz ergeben mehrere Namen derselben Partei auf derselben Liste eine Stimme für die Partei (§ 78 Abs 2:
+  „mindestens eines Bewerbers“), aber keine Vorzugsstimme. Gegenlesart: Nach § 79 Abs 5 gelten die Namen als „nicht
+  beigesetzt“, dann wäre der Zettel nach § 81 Abs 1 Z 3 ungültig.
+* Im Kuvert lässt `kuvert` einen gültigen Zettel neben einem nicht gültig ausgefüllten, der eine andere Partei bezeichnet,
+  ungeregelt. Gegenlesart: § 81 Abs 2 Satz 2 (Zettel, „die auf verschiedene Parteien lauten“) macht daraus eine ungültige
+  Stimme.
+* § 83 Abs 1 Z 5 wird nur gegeben, wenn alle genannten Bewerber von Bundeslisten sind, sonst Z 4.
 * § 80 ist in den Worten der §§ 64 und 65 Abs 2 EuWO gefasst; das Kuvert rechnet `EuWO.Stimmzettel.kuvert`.
 
 ## Rechtsprechung
@@ -80,7 +89,7 @@ Abgefragt am 27. Dezember 2026 beim VfGH (`NRWO §78`, `§81`: je 1 Treffer; `§
 
 * Ein Kreuz und ein unleserlicher Name ergeben eine gültige Stimme ohne Vorzugsstimme (`kreuz_mit_unleserlichem_namen`).
 * Zwei angezeichnete Parteien machen den Zettel ungültig, Eintragungen retten ihn nicht (`zwei_parteien_ungueltig`).
-* Ein Name, der auf der Liste des Feldes nicht steht, ergibt allein keine Stimme (`nur_unveroeffentlicht_ungueltig`).
+* Ein Name, der auf der Liste des Feldes nicht steht, ergibt allein keine Stimme (bewiesen für das Feld der Landesliste) (`nur_unveroeffentlicht_ungueltig`).
 
 ## Nicht modelliert
 
@@ -190,13 +199,13 @@ def stimmzettel (wahltag : Nat) (z : Zettel) : Option Gueltigkeit :=
   if wahltag < inkrafttreten then none else some (pruefe z)
 
 /-- § 79 Abs 1, 2 und 5, § 91 Abs 1: die Vorzugsstimme eines gültigen Zettels auf der Liste `l`: genau ein bezeichneter
-    Bewerber dieser Liste, und er gehört der gewählten Partei an. `none` bei ungültigem oder offenem Zettel; bei offenem
+    Bewerber dieser Liste, eingetragen in der Spalte der gewählten Partei, und er gehört ihr an. `none` bei ungültigem oder offenem Zettel; bei offenem
     sagt das nicht, dass keine Vorzugsstimme zählt.
     @key 10001199/p91/abs1 -/
 def vorzugsstimme (z : Zettel) (l : Liste) : Option Nat :=
   match pruefe z with
   | .gueltig p =>
-      let namen := (((bezeichnend z).filter fun e => e.liste == l).map fun e => (e.partei, e.bewerber)).eraseDups
+      let namen := (((bezeichnend z).filter fun e => e.liste == l && e.spalte == p).map fun e => (e.partei, e.bewerber)).eraseDups
       if vorzugsstimmeZaehlt (namen.map fun n => n.1 == p) then namen.head?.map (·.2) else none
   | _ => none
 
@@ -261,6 +270,12 @@ theorem spalte_entscheidet (p q b : Nat) (h : q ≠ p) :
 example : pruefe { musterName with eintraege := [⟨2, .land, 2, 9, true⟩] } = .gueltig 2 := by
   exact (spalte_entscheidet 2 1 9 (by decide)).1
 
+/-- Ein Name im Feld einer fremden Spalte zählt nicht als Vorzugsstimme, der Zettel bleibt für die angekreuzte Partei
+    gültig. -/
+theorem fremde_spalte :
+    let z := { musterKreuz with eintraege := [⟨2, .land, 1, 7, true⟩] }
+    pruefe z = .gueltig 1 ∧ vorzugsstimme z .land = none := by decide
+
 /-- § 79 Abs 5: je Liste höchstens eine Vorzugsstimme; zwei Namen auf derselben Liste gelten als nicht beigesetzt, ein
     Bewerber einer anderen Partei auch, und die Listen zählen getrennt. -/
 theorem vorzugsstimmen_je_liste :
@@ -305,7 +320,7 @@ def ohneZ6 (veroeffentlicht : List Nat) (z : LeererZettel) : LeerErgebnis :=
       | (p, l) :: rest =>
           if !(rest.all fun b => b.1 == p) then .ungueltig 1
           else if veroeffentlicht.contains p then .gueltig p
-          else if l == Liste.bund then .ungueltig 5 else .ungueltig 4
+          else if l == Liste.bund && rest.all (fun b => b.2 == Liste.bund) then .ungueltig 5 else .ungueltig 4
 
 /-- §§ 82 und 83: `veroeffentlicht`: die Parteien, deren Landeswahlvorschlag in diesem Landeswahlkreis veröffentlicht
     wurde. Ohne eingetragene Partei bestimmen die Bewerber die Partei (§ 82 Abs 3 mit § 78 Abs 2); Z 4 und 5 betreffen
@@ -340,7 +355,8 @@ theorem leer_jeder_grund :
     pruefeLeer [1] { musterLeer with wahlkreisEingesetzt := false } = .ungueltig 6 ∧
     pruefeLeer [2] { musterLeer with wahlkreisEingesetzt := false } = .ungueltig 2 ∧
     pruefeLeer [1] { musterLeer with partei := none, bewerber := [(1, .land), (1, .bund)] } = .gueltig 1 ∧
-    pruefeLeer [1, 2] { musterLeer with partei := none, bewerber := [(1, .land), (2, .bund)] } = .ungueltig 1 := by
+    pruefeLeer [1, 2] { musterLeer with partei := none, bewerber := [(1, .land), (2, .bund)] } = .ungueltig 1 ∧
+    pruefeLeer [1] { musterLeer with partei := none, bewerber := [(2, .bund), (2, .land)] } = .ungueltig 4 := by
   decide
 
 /-- Für jede Partei ohne Landeswahlvorschlag im Wahlkreis: Ihre Eintragung ergibt keine Stimme. -/
