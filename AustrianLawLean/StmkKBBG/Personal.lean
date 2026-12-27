@@ -43,6 +43,9 @@ Fassungen sind nicht verglichen. Eine Abweichung nach § 17 Abs 6 mit Bewilligun
   nach dem Gewicht oder nach Köpfen zählt, sagt lit. a mit „Kinder von 0 bis 2 Jahren sind dabei mit dem Faktor 1,5 zu
   bewerten“ für das Gewicht.
 * **„Höchstens sieben Kinder“** mit Doppelzählung der unter Dreijährigen.
+* **Kinderhäuser** verlangen drei Personen während der ganzen Öffnungszeit (lit. d); die Ein-Personen-Regel des Abs 1
+  Satz 2 wendet das Modell dort nicht an.
+* **Gemeinsame Leitung.** Die Grenzen des § 19 Abs 2 gelten nur, wenn die Einrichtungen „nicht am selben Standort“ liegen.
 * **Freizustellende Stunden.** Die Zahl ist die Summe je Gruppe, begrenzt durch das Vollzeitausmaß (Eingabe).
 
 ## Rechtsprechung
@@ -52,7 +55,8 @@ Abgefragt am 27. 12. 2026 (Norm ‚Kinderbildungs- und -betreuungsgesetz‘ und 
 
 ## Befunde
 
-* Zehn Krippenkinder im Alter bis 2 zählen als 15: Es braucht eine Pädagogin und zwei Hilfskräfte.
+* Zehn Krippenkinder im Alter bis 2 zählen als 15: Der Schlüssel verlangt eine Pädagogin und zwei Hilfskräfte (die
+  Höchstzahl von 14 ist damit überschritten, `Gruppen.krippeZulaessig`).
 
 ## Nicht modelliert
 
@@ -61,6 +65,8 @@ Abgefragt am 27. 12. 2026 (Norm ‚Kinderbildungs- und -betreuungsgesetz‘ und 
   Einrichtungsart nicht.
 * § 17 Abs 2, 3 lit. c, e und f (Beschäftigungsausmaß, Vorbereitungszeiten, Hort, Alterserweiterte Gruppen über die Grundregel
   hinaus, Heilpädagogische Einrichtungen), Abs 4 (Vertretung an Randzeiten), Abs 5.
+* § 24 Abs 2 Satz 2 (in den sechs Wochen mindestens zwei Personen je Gruppe in Kindergärten) und § 55 Abs 2
+  (Vertretung in der Nachmittagsbetreuung).
 * § 19 Abs 3 und die Fortsetzung von Abs 4 (Kinderbetreuerin statt Freistellung), § 24 Abs 1 und 3.
 
 Keine Rechtsauskunft. Siehe README.
@@ -76,17 +82,33 @@ open AustrianLawLean.StmkKBBG.Gruppen (krippenZahl)
 /-- Fassung ab 11. September 2023 (§§ 17 und 26). -/
 def ab2023 (stichtag : Datum) : Bool := Datum.le ⟨2023, 9, 11⟩ stichtag
 
-/-- § 17 Abs 1 Satz 2: Genügt eine Pädagogin (oder Erzieherin) allein? Nur außerhalb der Krippe, wenn höchstens sieben Kinder
-anwesend sind (unter drei doppelt). -/
-def einePersonGenuegt (stichtag : Datum) (krippe : Bool) (aeltere unterDrei : Nat) : Option Bool :=
-  if !ab2023 stichtag then none else some (!krippe && decide (aeltere + 2 * unterDrei ≤ 7))
+/-- § 17 Abs 1 Satz 2: Genügt eine Pädagogin (oder Erzieherin) allein? Nur außerhalb von Krippe und Kinderhaus, wenn
+höchstens sieben Kinder anwesend sind (unter drei doppelt). -/
+def einePersonGenuegt (stichtag : Datum) (krippeOderKinderhaus : Bool) (aeltere unterDrei : Nat) : Option Bool :=
+  if !ab2023 stichtag then none else some (!krippeOderKinderhaus && decide (aeltere + 2 * unterDrei ≤ 7))
 
-/-- § 17 Abs 1: Sind `paedagogen` Fachpersonen und `hilfen` Hilfspersonen in der Gruppe ausreichend (außerhalb der Krippe)?
-Zwei Personen mit je einer aus beiden Gruppen, oder bei höchstens sieben Kindern eine Fachperson; `bewilligt` nach Abs 6. -/
-def gruppePersonal (stichtag : Datum) (aeltere unterDrei paedagogen hilfen : Nat) (bewilligt : Bool) : Option Bool :=
+/-- Einrichtungsarten des § 17 Abs 3 ohne Krippe (eigene Funktion) und Heilpädagogik. -/
+inductive Art where
+  | kindergarten
+  | hort
+  | alterserweitert
+  | kinderhaus
+  deriving DecidableEq, Repr
+
+/-- § 17 Abs 1 und 3 lit. b bis e: Sind `paedagogen` Fachpersonen und `hilfen` Hilfspersonen in der Gruppe ausreichend?
+Kinderhaus: mindestens eine Fachperson und zwei Hilfspersonen. Sonst je eine, oder bei höchstens sieben Kindern eine
+Fachperson; im Kindergarten über der Höchstzahl ohne Genehmigung (`ueberOhneGenehmigung`) eine weitere Hilfsperson;
+`bewilligt` nach Abs 6. -/
+def gruppePersonal (stichtag : Datum) (art : Art) (aeltere unterDrei paedagogen hilfen : Nat)
+    (ueberOhneGenehmigung bewilligt : Bool) : Option Bool :=
   if !ab2023 stichtag then none
-  else some (bewilligt || decide (1 ≤ paedagogen ∧ 1 ≤ hilfen) ||
-    (decide (1 ≤ paedagogen) && decide (aeltere + 2 * unterDrei ≤ 7)))
+  else some <| bewilligt ||
+    match art with
+    | .kinderhaus => decide (1 ≤ paedagogen ∧ 2 ≤ hilfen)
+    | .kindergarten =>
+      if ueberOhneGenehmigung then decide (1 ≤ paedagogen ∧ 2 ≤ hilfen)
+      else decide (1 ≤ paedagogen ∧ 1 ≤ hilfen) || (decide (1 ≤ paedagogen) && decide (aeltere + 2 * unterDrei ≤ 7))
+    | _ => decide (1 ≤ paedagogen ∧ 1 ≤ hilfen) || (decide (1 ≤ paedagogen) && decide (aeltere + 2 * unterDrei ≤ 7))
 
 /-- § 17 Abs 3 lit. a: Mindestzahl Hilfspersonen in der Krippe zur Pädagogin: nach der gewichteten Kinderzahl keine bis drei,
 ab dem vierten Kind eine, ab dem zwölften zwei. -/
@@ -110,18 +132,20 @@ Vollzeitbeschäftigungsverhältnis (`vollzeit` Stunden). -/
 def freistellungStunden (stichtag : Datum) (halbtag ganztag vollzeit : Nat) : Option Nat :=
   if Datum.lt stichtag ⟨2026, 9, 14⟩ then none else some (min (2 * halbtag + 4 * ganztag) vollzeit)
 
-/-- § 19 Abs 2: gemeinsame Leitung mehrerer Einrichtungen an verschiedenen Standorten: höchstens acht Gruppen an zwei
-Standorten, mit Bewilligung der Landesregierung zwölf an drei. -/
-def gemeinsameLeitung (stichtag : Datum) (gruppen standorte : Nat) (bewilligt : Bool) : Option Bool :=
+/-- § 19 Abs 2: gemeinsame Leitung mehrerer Einrichtungen: am selben Standort ohne Gruppengrenze; sonst höchstens acht
+Gruppen an zwei Standorten in einem örtlichen Naheverhältnis (`nahe`), mit Bewilligung der Landesregierung zwölf an drei. -/
+def gemeinsameLeitung (stichtag : Datum) (gruppen standorte : Nat) (nahe bewilligt : Bool) : Option Bool :=
   if Datum.lt stichtag ⟨2026, 9, 14⟩ then none
-  else some (decide (gruppen ≤ 8 ∧ standorte ≤ 2) || (bewilligt && decide (gruppen ≤ 12 ∧ standorte ≤ 3)))
+  else some (decide (standorte ≤ 1) || (nahe && decide (gruppen ≤ 8 ∧ standorte ≤ 2)) ||
+    (bewilligt && decide (gruppen ≤ 12 ∧ standorte ≤ 3)))
 
 /-- § 24 Abs 2: Muss die Erhalterin für eine Vertretung sorgen? Wenn von einer Abwesenheit von mehr als sechs Wochen (42
 Tagen) auszugehen ist. -/
 def vertretungPflicht (stichtag : Datum) (erwarteteTage : Nat) : Option Bool :=
   if Datum.lt stichtag ⟨2023, 12, 13⟩ then none else some (decide (42 < erwarteteTage))
 
-/-- § 26 Abs 1: Fortbildung mindestens drei Tage je Betriebsjahr (ohne Reinigungs- und Hauspersonal). -/
+/-- § 26 Abs 1: Fortbildung mindestens drei Tage je Betriebsjahr (ohne Reinigungs- und Hauspersonal); `kindernotfall`: der
+Notfallkurs ist absolviert und regelmäßig aufgefrischt, `kinderschutz`: die Veranstaltung dieses Jahres. -/
 def fortbildungErfuellt (stichtag : Datum) (tage : Nat) (kindernotfall kinderschutz : Bool) : Option Bool :=
   if !ab2023 stichtag then none else some (decide (3 ≤ tage) && kindernotfall && kinderschutz)
 
@@ -138,21 +162,30 @@ theorem krippe_personal :
     krippePersonalGenug ⟨2026, 12, 27⟩ 0 10 1 0 true = some true := by
   decide
 
-/-- Außerhalb der Krippe: sieben errechnete Kinder erlauben eine Pädagogin, acht nicht; in der Krippe nie. -/
+/-- Sieben errechnete Kinder erlauben eine Pädagogin, acht nicht; in Krippe und Kinderhaus nie. Über der Höchstzahl ohne
+Genehmigung braucht der Kindergarten eine zweite Hilfsperson. -/
 theorem gruppe_personal_grenzen :
     einePersonGenuegt ⟨2026, 12, 27⟩ false 7 0 = some true ∧ einePersonGenuegt ⟨2026, 12, 27⟩ false 6 1 = some false ∧
     einePersonGenuegt ⟨2026, 12, 27⟩ false 5 1 = some true ∧ einePersonGenuegt ⟨2026, 12, 27⟩ true 1 0 = some false ∧
-    gruppePersonal ⟨2026, 12, 27⟩ 20 0 1 1 false = some true ∧ gruppePersonal ⟨2026, 12, 27⟩ 20 0 2 0 false = some false ∧
-    gruppePersonal ⟨2026, 12, 27⟩ 7 0 1 0 false = some true ∧ gruppePersonal ⟨2023, 9, 10⟩ 1 0 1 1 false = none := by
+    gruppePersonal ⟨2026, 12, 27⟩ .kindergarten 20 0 1 1 false false = some true ∧
+    gruppePersonal ⟨2026, 12, 27⟩ .kindergarten 20 0 2 0 false false = some false ∧
+    gruppePersonal ⟨2026, 12, 27⟩ .kindergarten 25 0 1 1 true false = some false ∧
+    gruppePersonal ⟨2026, 12, 27⟩ .kindergarten 25 0 1 2 true false = some true ∧
+    gruppePersonal ⟨2026, 12, 27⟩ .kinderhaus 7 0 1 1 false false = some false ∧
+    gruppePersonal ⟨2026, 12, 27⟩ .hort 7 0 1 0 false false = some true ∧
+    gruppePersonal ⟨2023, 9, 10⟩ .hort 1 0 1 1 false false = none := by
   decide
 
-/-- Leitung: zwei Jahre Fachdienst; Freistellung bis Vollzeit; acht Gruppen an zwei, zwölf an drei Standorten. -/
+/-- Leitung: zwei Jahre Fachdienst; Freistellung bis Vollzeit; an einem Standort ohne Grenze, sonst acht Gruppen an zwei,
+zwölf an drei Standorten. -/
 theorem leitung_grenzen :
     leiterEignung ⟨2026, 12, 27⟩ 24 false = some true ∧ leiterEignung ⟨2026, 12, 27⟩ 23 false = some false ∧
     freistellungStunden ⟨2026, 12, 27⟩ 2 3 40 = some 16 ∧ freistellungStunden ⟨2026, 12, 27⟩ 0 11 40 = some 40 ∧
-    gemeinsameLeitung ⟨2026, 12, 27⟩ 8 2 false = some true ∧ gemeinsameLeitung ⟨2026, 12, 27⟩ 9 2 false = some false ∧
-    gemeinsameLeitung ⟨2026, 12, 27⟩ 12 3 true = some true ∧ gemeinsameLeitung ⟨2026, 12, 27⟩ 13 3 true = some false ∧
-    gemeinsameLeitung ⟨2026, 9, 13⟩ 1 1 false = none := by
+    gemeinsameLeitung ⟨2026, 12, 27⟩ 9 1 false false = some true ∧
+    gemeinsameLeitung ⟨2026, 12, 27⟩ 8 2 true false = some true ∧ gemeinsameLeitung ⟨2026, 12, 27⟩ 8 2 false false = some false ∧
+    gemeinsameLeitung ⟨2026, 12, 27⟩ 9 2 true false = some false ∧
+    gemeinsameLeitung ⟨2026, 12, 27⟩ 12 3 true true = some true ∧ gemeinsameLeitung ⟨2026, 12, 27⟩ 13 3 true true = some false ∧
+    gemeinsameLeitung ⟨2026, 9, 13⟩ 1 1 false false = none := by
   decide
 
 /-- Vertretung erst über sechs Wochen; drei Fortbildungstage mit Notfallkurs und Kinderschutz. -/

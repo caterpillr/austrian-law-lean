@@ -1,5 +1,4 @@
 import AustrianLawLean.Grundlagen.Datum
-import AustrianLawLean.StmkKBBG.Gruppen
 
 /-!
 # Steiermärkisches Kinderbildungs- und -betreuungsgesetz 2019: Betrieb, Anwesenheit, Ausschluss und Strafen (§§ 10 bis 13, 29, 32, 61)
@@ -43,7 +42,9 @@ bei Kinderkrippen „zumindest drei Tagen“.
 
 * **Nachmittag zusammen mit Halbtag** (§ 13 Abs 1 lit. c): Die 14 Stunden gelten für die erweiterte Ganztagsgruppe und für die
   Summe aus Halbtagsgruppe und Nachmittagsbetreuung.
-* **Vier Stunden** (§ 32 Abs 1): Bei beruflichen oder familiären Erfordernissen weicht die Stundenzahl ab; die Tage bleiben.
+* **Vier Stunden** (§ 32 Abs 1, halbtägige Einschreibung): Bei beruflichen oder familiären Erfordernissen weicht die
+  Stundenzahl ab; die Tage bleiben. Ob ohne Erfordernis vier von fünf Tagen genügen, sagt der Text nicht (`none`).
+* **Halbtag mit Nachmittag** (§ 13 Abs 2): Für diese Verbindung nennt der Text keine Aufenthaltsdauer (`none`).
 * **Strafen:** Verschulden, Verjährung und die Zuordnung der Handlung zu Abs 1 sind nicht gerechnet.
 
 ## Rechtsprechung
@@ -61,7 +62,8 @@ Abgefragt am 27. 12. 2026 (Norm ‚Kinderbildungs- und -betreuungsgesetz‘ und 
 * Für die Nachmittagsbetreuung gelten §§ 12, 14, 15, 19 und 20 nicht (§ 55 Abs 1); die Funktionen prüfen die
   Einrichtungsart nicht.
 * § 9 (ganzjährige Öffnung), § 11 Abs 1 (Ferien), § 12 Abs 2 und 3, § 13 Abs 3 und 4.
-* § 29 Abs 2 lit. b (nachhaltige Störung: Wertung), § 30, § 31, § 33 (Beitrag).
+* § 32 Abs 2 (ganztägige Einschreibung).
+* § 30, § 31, § 33 (Beitrag).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -76,23 +78,26 @@ open AustrianLawLean.Grundlagen
 inductive Form where
   | halbtag
   | ganztag
-  /-- Erweiterte Ganztagsgruppe oder Nachmittagsbetreuung zusammen mit Halbtagsgruppe. -/
+  /-- Erweiterte Ganztagsgruppe. -/
   | erweitert
+  /-- Nachmittagsbetreuung zusammen mit Halbtagsgruppe. -/
+  | halbtagUndNachmittag
   deriving DecidableEq, Repr
 
 /-- § 13 Abs 1: höchste tägliche Öffnungszeit in Minuten. -/
 def oeffnungHoechst : Form → Nat
   | .halbtag => 6 * 60
   | .ganztag => 10 * 60
-  | .erweitert => 14 * 60
+  | .erweitert | .halbtagUndNachmittag => 14 * 60
 
 /-- Die Öffnungszeit hält § 13 Abs 1 ein; `none` vor dem 14. September 2020. -/
 def oeffnungZulaessig (stichtag : Datum) (f : Form) (minuten : Nat) : Option Bool :=
   if Datum.lt stichtag ⟨2020, 9, 14⟩ then none else some (decide (minuten ≤ oeffnungHoechst f))
 
-/-- § 13 Abs 2: Die Aufenthaltsdauer des Kindes (Minuten): höchstens sechs Stunden in Halbtagsgruppen, sonst zehn. -/
+/-- § 13 Abs 2: Die Aufenthaltsdauer des Kindes (Minuten): höchstens sechs Stunden in Halbtagsgruppen, zehn in Ganztags- und
+erweiterten Ganztagsgruppen; für Halbtag mit Nachmittagsbetreuung keine Angabe (`none`). -/
 def aufenthaltZulaessig (stichtag : Datum) (f : Form) (minuten : Nat) : Option Bool :=
-  if Datum.lt stichtag ⟨2020, 9, 14⟩ then none
+  if Datum.lt stichtag ⟨2020, 9, 14⟩ || f = .halbtagUndNachmittag then none
   else some (decide (minuten ≤ if f = .halbtag then 6 * 60 else 10 * 60))
 
 /-- § 12 Abs 1 Satz 2: Muss ein Mittagessen angeboten werden? In heilpädagogischen Einrichtungen immer, sonst ab mehr als
@@ -104,13 +109,20 @@ def mittagessenPflicht (stichtag : Datum) (heilpaedagogisch : Bool) (minuten : N
 def schliesstage (stichtag : Datum) (tage : Nat) : Option Bool :=
   if Datum.lt stichtag ⟨2026, 9, 14⟩ then none else some (decide (2 ≤ tage))
 
-/-- § 32 Abs 1: Mindestanwesenheit eines Kindes, das kein Schulkind ist: vier Stunden pro Tag, außer familiäre oder berufliche
-Erfordernisse (`erfordernis`), und jedenfalls vier Tage pro Woche (Krippe drei). -/
-def anwesenheitGenug (stichtag : Datum) (krippe erfordernis : Bool) (tage minutenJeTag : Nat) : Option Bool :=
+/-- § 32 Abs 1: Mindestanwesenheit eines halbtägig eingeschriebenen Kindes, das kein Schulkind ist: vier Stunden pro Tag;
+Abweichungen bei familiären oder beruflichen Erfordernissen (`erfordernis`), aber jedenfalls vier Tage pro Woche (Krippe
+drei). Bei gerechtfertigter Verhinderung (`verhindert`) ist das Fernbleiben zulässig. Ohne Erfordernis zwischen dieser
+Mindestzahl und fünf Tagen keine Aussage (`none`). -/
+def anwesenheitGenug (stichtag : Datum) (krippe erfordernis verhindert : Bool) (tage minutenJeTag : Nat) : Option Bool :=
   if Datum.lt stichtag ⟨2020, 9, 14⟩ || 7 < tage then none
-  else some (decide ((if krippe then 3 else 4) ≤ tage) && (erfordernis || decide (4 * 60 ≤ minutenJeTag)))
+  else if verhindert then some true
+  else if tage < (if krippe then 3 else 4) then some false
+  else if erfordernis then some true
+  else if minutenJeTag < 4 * 60 then some false
+  else if 5 ≤ tage then some true
+  else none
 
-/-- § 29 Abs 1 und 2 lit. a und c: Muss oder darf ein Kind ausgeschlossen werden? -/
+/-- § 29 Abs 1 und 2: Muss oder darf ein Kind ausgeschlossen werden? -/
 inductive Ausschluss where
   /-- Abs 1: Voraussetzungen der Aufnahme weggefallen. -/
   | muss
@@ -119,14 +131,16 @@ inductive Ausschluss where
   | nicht
   deriving DecidableEq, Repr
 
-/-- `voraussetzungenWeg`: § 28 Abs 3 nicht mehr erfüllt; `gemahnt`: schriftlich gemahnt; `pflichtVerletzt`: Pflichten nach § 31
-Abs 1 bis 4 nicht erfüllt; `rueckstand`: Zahl der rückständigen Beiträge; `einvernehmen` mit der Leitung. -/
-def ausschluss (stichtag : Datum) (voraussetzungenWeg einvernehmen gemahnt pflichtVerletzt : Bool) (rueckstand : Nat) :
-    Option Ausschluss :=
+/-- `voraussetzungenWeg`: § 28 Abs 3 nicht mehr erfüllt; `einvernehmen` mit der Leitung; lit. a: `pflichtMahnung` und
+`pflichtVerletzt` (Pflichten nach § 31 Abs 1 bis 4); lit. b: `stoerung` (nachhaltige, schwerwiegende Störung zu befürchten und
+keine Verbesserung zu erwarten); lit. c: `beitragMahnung` und `rueckstand` rückständige Beiträge. -/
+def ausschluss (stichtag : Datum) (voraussetzungenWeg einvernehmen pflichtMahnung pflichtVerletzt stoerung
+    beitragMahnung : Bool) (rueckstand : Nat) : Option Ausschluss :=
   if Datum.lt stichtag ⟨2020, 9, 14⟩ then none
   else some <|
     if voraussetzungenWeg then .muss
-    else if einvernehmen && gemahnt && (pflichtVerletzt || decide (2 ≤ rueckstand)) then .kann
+    else if einvernehmen && ((pflichtMahnung && pflichtVerletzt) || stoerung || (beitragMahnung && decide (2 ≤ rueckstand)))
+    then .kann
     else .nicht
 
 /-- Die Übertretungen des § 61. -/
@@ -160,27 +174,35 @@ theorem oeffnung_grenzen :
     oeffnungZulaessig ⟨2026, 12, 27⟩ .ganztag 600 = some true ∧ oeffnungZulaessig ⟨2026, 12, 27⟩ .ganztag 601 = some false ∧
     oeffnungZulaessig ⟨2026, 12, 27⟩ .erweitert 840 = some true ∧ oeffnungZulaessig ⟨2026, 12, 27⟩ .erweitert 841 = some false ∧
     aufenthaltZulaessig ⟨2026, 12, 27⟩ .erweitert 600 = some true ∧ aufenthaltZulaessig ⟨2026, 12, 27⟩ .erweitert 601 = some false ∧
-    aufenthaltZulaessig ⟨2026, 12, 27⟩ .halbtag 361 = some false ∧ mittagessenPflicht ⟨2026, 12, 27⟩ false 420 = some false ∧
+    aufenthaltZulaessig ⟨2026, 12, 27⟩ .halbtag 361 = some false ∧
+    aufenthaltZulaessig ⟨2026, 12, 27⟩ .halbtagUndNachmittag 1 = none ∧ mittagessenPflicht ⟨2026, 12, 27⟩ false 420 = some false ∧
     mittagessenPflicht ⟨2026, 12, 27⟩ false 421 = some true ∧ mittagessenPflicht ⟨2026, 12, 27⟩ true 0 = some true ∧
     schliesstage ⟨2026, 12, 27⟩ 2 = some true ∧ schliesstage ⟨2026, 12, 27⟩ 1 = some false ∧
     oeffnungZulaessig ⟨2020, 9, 13⟩ .halbtag 1 = none := by
   decide
 
-/-- Vier Stunden und vier Tage (Krippe drei); das Erfordernis hebt nur die Stunden auf. -/
+/-- Vier Stunden und vier Tage (Krippe drei); das Erfordernis hebt nur die Stunden auf; Verhinderung erlaubt Fernbleiben. -/
 theorem anwesenheit_grenzen :
-    anwesenheitGenug ⟨2026, 12, 27⟩ false false 4 240 = some true ∧ anwesenheitGenug ⟨2026, 12, 27⟩ false false 4 239 = some false ∧
-    anwesenheitGenug ⟨2026, 12, 27⟩ false false 3 300 = some false ∧ anwesenheitGenug ⟨2026, 12, 27⟩ true false 3 240 = some true ∧
-    anwesenheitGenug ⟨2026, 12, 27⟩ false true 4 60 = some true ∧ anwesenheitGenug ⟨2026, 12, 27⟩ false true 3 60 = some false := by
+    anwesenheitGenug ⟨2026, 12, 27⟩ false false false 5 240 = some true ∧
+    anwesenheitGenug ⟨2026, 12, 27⟩ false false false 4 240 = none ∧
+    anwesenheitGenug ⟨2026, 12, 27⟩ false false false 5 239 = some false ∧
+    anwesenheitGenug ⟨2026, 12, 27⟩ false false false 3 300 = some false ∧
+    anwesenheitGenug ⟨2026, 12, 27⟩ false true false 4 60 = some true ∧
+    anwesenheitGenug ⟨2026, 12, 27⟩ false true false 3 60 = some false ∧
+    anwesenheitGenug ⟨2026, 12, 27⟩ true true false 3 240 = some true ∧
+    anwesenheitGenug ⟨2026, 12, 27⟩ false false true 0 0 = some true := by
   decide
 
-/-- Zwei rückständige Beiträge genügen nur mit Mahnung und Einvernehmen; ein weggefallener Aufnahmegrund schließt immer aus. -/
+/-- Ausschluss: zwei rückständige Beiträge nur mit Mahnung und Einvernehmen; die Störung trägt ohne Mahnung; ein
+weggefallener Aufnahmegrund schließt immer aus. -/
 theorem ausschluss_grenzen :
-    ausschluss ⟨2026, 12, 27⟩ false true true false 2 = some .kann ∧
-    ausschluss ⟨2026, 12, 27⟩ false true true false 1 = some .nicht ∧
-    ausschluss ⟨2026, 12, 27⟩ false true false false 3 = some .nicht ∧
-    ausschluss ⟨2026, 12, 27⟩ false false true true 3 = some .nicht ∧
-    ausschluss ⟨2026, 12, 27⟩ false true true true 0 = some .kann ∧
-    ausschluss ⟨2026, 12, 27⟩ true false false false 0 = some .muss := by
+    ausschluss ⟨2026, 12, 27⟩ false true false false false true 2 = some .kann ∧
+    ausschluss ⟨2026, 12, 27⟩ false true false false false true 1 = some .nicht ∧
+    ausschluss ⟨2026, 12, 27⟩ false true true false false false 3 = some .nicht ∧
+    ausschluss ⟨2026, 12, 27⟩ false false true true true true 3 = some .nicht ∧
+    ausschluss ⟨2026, 12, 27⟩ false true true true false false 0 = some .kann ∧
+    ausschluss ⟨2026, 12, 27⟩ false true false false true false 0 = some .kann ∧
+    ausschluss ⟨2026, 12, 27⟩ true false false false false false 0 = some .muss := by
   decide
 
 /-- Strafrahmen: Erhalter bis 3.500 Euro, Eltern 110 bis 440 Euro und nur bei verfügbarem kostenlosem Platz. -/

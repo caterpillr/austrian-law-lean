@@ -24,17 +24,17 @@ open AustrianLawLean.SbgKBBG.Gruppen in
     drei dazukommen?
     **Antwort:** Nein. Kinder unter drei Jahren zählen doppelt, acht füllen die 16 Plätze (außerhalb der Sommerausnahme 2026). -/
 theorem frage_salzburg_unter_drei :
-    einhaltung ⟨2026, 12, 27⟩ .alterserweitert ⟨0, 8, 0, 0⟩ = some .ja ∧
-    einhaltung ⟨2026, 12, 27⟩ .alterserweitert ⟨0, 9, 0, 0⟩ = some .nein := by
+    einhaltung ⟨2026, 12, 27⟩ .alterserweitert ⟨0, 8, 0⟩ = some .ja ∧
+    einhaltung ⟨2026, 12, 27⟩ .alterserweitert ⟨0, 9, 0⟩ = some .nein := by
   decide
 
 open AustrianLawLean.SbgKBBG.Gruppen in
-/-- **Frage:** Ein Kind in Salzburg ist unter drei und braucht außerdem inklusive Unterstützung. Zählt es zweifach oder
-    vierfach?
-    **Antwort:** Offen. Der Text sagt es nicht. Nur wenn beide Zählweisen dasselbe Ergebnis geben, antwortet das Modell mit Ja
-    oder Nein. -/
-theorem frage_salzburg_doppelmerkmal :
-    einhaltung ⟨2026, 12, 27⟩ .alterserweitert ⟨14, 0, 0, 1⟩ = some .offen := by
+/-- **Frage:** In einer alterserweiterten Gruppe in Salzburg waren im Juli 2026 zehn Kinder ab drei Jahren und fünf unter
+    drei. War das zulässig?
+    **Antwort:** Offen. Von Juni bis August 2026 durfte die Höchstzahl um bis zu zwei Kinder überschritten werden; ob damit
+    zwei Kinder (die bis zu vier Plätze zählen) oder zwei Plätze gemeint sind, sagt der Text nicht. -/
+theorem frage_salzburg_sommer :
+    einhaltung ⟨2026, 7, 1⟩ .alterserweitert ⟨10, 5, 0⟩ = some .offen := by
   decide
 
 open AustrianLawLean.SbgKBBG.Betrieb in
@@ -47,14 +47,14 @@ theorem frage_salzburg_suspendierung :
   decide
 
 open AustrianLawLean.StmkKBBG.Gruppen in
-/-- **Frage:** Ein Kindergarten in der Steiermark hat 23 Kinder in einer Gruppe, ohne zusätzliche Betreuungsperson. Ist das im
-    Winter 2026 erlaubt?
+/-- **Frage:** Ein Kindergarten in der Steiermark hat 23 Kinder in einer Gruppe, ohne zusätzliche Betreuungsperson und ohne
+    Ausnahmebewilligung. Ist das im Winter 2026 erlaubt?
     **Antwort:** Nein. Ohne zusätzliche Betreuungsperson sind es höchstens 22 Kinder. Ab den Betriebsjahren 2028/29 und
     2031/32 sinkt die Zahl auf 21 und 20. -/
 theorem frage_steiermark_gruppe :
-    kindergartenZulaessig ⟨2026, 12, 27⟩ 23 false false false = some false ∧
-    kindergartenZulaessig ⟨2026, 12, 27⟩ 23 true false false = some true ∧
-    kindergartenHoechst ⟨2028, 9, 11⟩ = 21 := by
+    kindergartenZulaessig ⟨2026, 12, 27⟩ 23 false false none false = some false ∧
+    kindergartenZulaessig ⟨2026, 12, 27⟩ 23 true false none false = some true ∧
+    kindergartenHoechst ⟨2028, 9, 11⟩ = some 21 := by
   decide +kernel
 
 open AustrianLawLean.StmkKBBG.Personal in

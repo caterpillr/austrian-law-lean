@@ -37,6 +37,7 @@ Fassungen sind nicht verglichen.
   und 20 Stunden gelten nach Z 2 nebeneinander (der höhere Wert entscheidet).
 * **Eingruppig** (Z 1) nennt keine 20 Stunden.
 * **Aufeinander folgende Tage** sind Kalendertage.
+* **Ferienzeiten** (Abs 7 Satz 2) sind eine Eingabe; dort gilt die Tagesgrenze des Abs 12 nicht.
 
 ## Rechtsprechung
 
@@ -49,7 +50,7 @@ Abgefragt am 27. 12. 2026 (Norm ‚Kinderbildungs- und -betreuungsgesetz‘ und 
 ## Nicht modelliert
 
 * § 14 Abs 1, 2, 3a (Anstellungserfordernisse), Abs 4 Z 4 und 5, Abs 5 (Krippenassistenz für die Kernzeit), Abs 6
-  (Stützkräfte), Abs 7 bis 10, § 14a (Anerkennung von Qualifikationen).
+  (Stützkräfte), Abs 7 (außer Satz 2 bei der Vertretung), Abs 8 bis 10, § 14a (Anerkennung von Qualifikationen).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -69,16 +70,16 @@ inductive Einrichtung where
   | hort
   deriving DecidableEq, Repr
 
-/-- Mindestausmaß der Assistenz- oder Hilfskraft in halben Wochenstunden für die Gruppe Nummer `gruppe` (1 bis `gruppen`) bei
-`oeffnungStunden` Wochenöffnung (`gruppe = 1` ist die eine Gruppe der Z 2). `none` für eine unmögliche Gruppennummer und vor
-der Fassung. -/
-def assistenzHalbStunden (stichtag : Datum) (e : Einrichtung) (gruppen gruppe oeffnungStunden : Nat) : Option Nat :=
+/-- Mindestausmaß der Assistenz- oder Hilfskraft in Wochenminuten für die Gruppe Nummer `gruppe` (1 bis `gruppen`) bei
+`oeffnung` Minuten Wochenöffnung (`gruppe = 1` ist die eine Gruppe der Z 2; halbe Minuten aufgerundet). `none` für eine
+unmögliche Gruppennummer und vor der Fassung. -/
+def assistenzMinuten (stichtag : Datum) (e : Einrichtung) (gruppen gruppe oeffnung : Nat) : Option Nat :=
   if !ab2024 stichtag || gruppe = 0 || gruppen < gruppe then none
   else some <|
-    if gruppen = 1 then oeffnungStunden
-    else if e = .hort then 20
-    else if gruppe = 1 then max oeffnungStunden 40
-    else 20
+    if gruppen = 1 then (oeffnung + 1) / 2
+    else if e = .hort then 10 * 60
+    else if gruppe = 1 then max ((oeffnung + 1) / 2) (20 * 60)
+    else 10 * 60
 
 /-- § 14 Abs 11 Satz 3: Kinderkrippe in der Randzeit allein mit Assistenz- oder Hilfskraft höchstens sechs Kinder. -/
 def krippeRandzeitAllein (stichtag : Datum) (kinder : Nat) : Option Bool :=
@@ -91,37 +92,41 @@ inductive Kraft where
   deriving DecidableEq, Repr
 
 /-- § 14 Abs 12: Darf die Kraft auf Anordnung die pädagogische Betreuung für `tage` aufeinander folgende Tage übernehmen?
-Hilfskraft höchstens zwölf, Assistenzkraft höchstens 40. -/
-def vertretungZulaessig (stichtag : Datum) (angeordnet : Bool) (k : Kraft) (tage : Nat) : Option Bool :=
+Hilfskraft höchstens zwölf, Assistenzkraft höchstens 40. In den Ferienzeiten (`ferien`) kann statt der Fachkraft eine
+Assistenz- oder Hilfskraft eingesetzt werden (Abs 7 Satz 2). -/
+def vertretungZulaessig (stichtag : Datum) (angeordnet ferien : Bool) (k : Kraft) (tage : Nat) : Option Bool :=
   if !ab2024 stichtag then none
-  else some (angeordnet && decide (tage ≤ match k with | .hilfskraft => 12 | .assistenzkraft => 40))
+  else some (ferien || (angeordnet && decide (tage ≤ match k with | .hilfskraft => 12 | .assistenzkraft => 40)))
 
-/-- § 32: Mindesttage Fortbildung je Kindergartenjahr: Fachkraft drei, Assistenz- und Hilfskraft zwei. -/
+/-- § 32: Tage Fortbildung je Kindergartenjahr: Fachkraft drei, Assistenz- und Hilfskraft zwei. -/
 def fortbildungTage (stichtag : Datum) (fachkraft : Bool) : Option Nat :=
   if Datum.lt stichtag ⟨2026, 1, 1⟩ then none else some (if fachkraft then 3 else 2)
 
 /-! ## Beispiele -/
 
-/-- Eingruppig die halbe Öffnungszeit (in halben Stunden: die ganze Zahl der Öffnungsstunden); mehrgruppig erste Gruppe
-mindestens 20 Stunden, weitere zehn; Horte mehrgruppig jede Gruppe zehn. -/
+/-- Eingruppig die halbe Öffnungszeit; mehrgruppig die erste Gruppe mindestens 20 Stunden, weitere zehn; mehrgruppige Horte
+jede Gruppe zehn (Zahlen in Minuten). -/
 theorem assistenz_stunden :
-    assistenzHalbStunden ⟨2026, 12, 27⟩ .kindergarten 1 1 30 = some 30 ∧
-    assistenzHalbStunden ⟨2026, 12, 27⟩ .kindergarten 2 1 30 = some 40 ∧
-    assistenzHalbStunden ⟨2026, 12, 27⟩ .kindergarten 2 1 50 = some 50 ∧
-    assistenzHalbStunden ⟨2026, 12, 27⟩ .kindergarten 3 2 50 = some 20 ∧
-    assistenzHalbStunden ⟨2026, 12, 27⟩ .hort 2 1 40 = some 20 ∧
-    assistenzHalbStunden ⟨2026, 12, 27⟩ .hort 1 1 20 = some 20 ∧
-    assistenzHalbStunden ⟨2026, 12, 27⟩ .kindergarten 2 3 30 = none ∧
-    assistenzHalbStunden ⟨2024, 9, 30⟩ .kindergarten 1 1 30 = none := by
+    assistenzMinuten ⟨2026, 12, 27⟩ .kindergarten 1 1 (30 * 60) = some (15 * 60) ∧
+    assistenzMinuten ⟨2026, 12, 27⟩ .kindergarten 2 1 (30 * 60) = some (20 * 60) ∧
+    assistenzMinuten ⟨2026, 12, 27⟩ .kindergarten 2 1 (50 * 60) = some (25 * 60) ∧
+    assistenzMinuten ⟨2026, 12, 27⟩ .kindergarten 2 1 (40 * 60 + 30) = some (20 * 60 + 15) ∧
+    assistenzMinuten ⟨2026, 12, 27⟩ .kindergarten 3 2 (50 * 60) = some (10 * 60) ∧
+    assistenzMinuten ⟨2026, 12, 27⟩ .hort 2 1 (40 * 60) = some (10 * 60) ∧
+    assistenzMinuten ⟨2026, 12, 27⟩ .hort 1 1 (20 * 60) = some (10 * 60) ∧
+    assistenzMinuten ⟨2026, 12, 27⟩ .kindergarten 2 3 (30 * 60) = none ∧
+    assistenzMinuten ⟨2024, 9, 30⟩ .kindergarten 1 1 (30 * 60) = none := by
   decide
 
-/-- Zwölf Tage für die Hilfskraft, 40 für die Assistenzkraft; sechs Kinder in der Krippen-Randzeit. -/
+/-- Zwölf Tage für die Hilfskraft, 40 für die Assistenzkraft, in den Ferien ohne Tagesgrenze; sechs Kinder in der
+Krippen-Randzeit. -/
 theorem vertretung_tage :
-    vertretungZulaessig ⟨2026, 12, 27⟩ true .hilfskraft 12 = some true ∧
-    vertretungZulaessig ⟨2026, 12, 27⟩ true .hilfskraft 13 = some false ∧
-    vertretungZulaessig ⟨2026, 12, 27⟩ true .assistenzkraft 40 = some true ∧
-    vertretungZulaessig ⟨2026, 12, 27⟩ true .assistenzkraft 41 = some false ∧
-    vertretungZulaessig ⟨2026, 12, 27⟩ false .hilfskraft 1 = some false ∧
+    vertretungZulaessig ⟨2026, 12, 27⟩ true false .hilfskraft 12 = some true ∧
+    vertretungZulaessig ⟨2026, 12, 27⟩ true false .hilfskraft 13 = some false ∧
+    vertretungZulaessig ⟨2026, 12, 27⟩ true false .assistenzkraft 40 = some true ∧
+    vertretungZulaessig ⟨2026, 12, 27⟩ true false .assistenzkraft 41 = some false ∧
+    vertretungZulaessig ⟨2026, 12, 27⟩ false false .hilfskraft 1 = some false ∧
+    vertretungZulaessig ⟨2026, 12, 27⟩ false true .hilfskraft 20 = some true ∧
     krippeRandzeitAllein ⟨2026, 12, 27⟩ 6 = some true ∧ krippeRandzeitAllein ⟨2026, 12, 27⟩ 7 = some false ∧
     fortbildungTage ⟨2026, 12, 27⟩ true = some 3 ∧ fortbildungTage ⟨2026, 12, 27⟩ false = some 2 ∧
     fortbildungTage ⟨2025, 12, 31⟩ true = none := by
@@ -129,9 +134,9 @@ theorem vertretung_tage :
 
 /-- In einem mehrgruppigen Kindergarten verlangt die erste Gruppe nie weniger als eine weitere. -/
 theorem erste_gruppe_mehr (s : Datum) (g o a b : Nat) (hg : 2 ≤ g)
-    (ha : assistenzHalbStunden s .kindergarten g 1 o = some a)
-    (hb : assistenzHalbStunden s .kindergarten g g o = some b) : b ≤ a := by
-  unfold assistenzHalbStunden at ha hb
+    (ha : assistenzMinuten s .kindergarten g 1 o = some a)
+    (hb : assistenzMinuten s .kindergarten g g o = some b) : b ≤ a := by
+  unfold assistenzMinuten at ha hb
   split at ha
   · exact absurd ha (by simp)
   · split at hb
@@ -142,7 +147,7 @@ theorem erste_gruppe_mehr (s : Datum) (g o a b : Nat) (hg : 2 ≤ g)
       simp only [↓reduceIte] at ha hb
       omega
 
-example : (20 : Nat) ≤ 40 :=
-  erste_gruppe_mehr ⟨2026, 12, 27⟩ 2 30 40 20 (by decide) (by decide) (by decide)
+example : (10 * 60 : Nat) ≤ 20 * 60 :=
+  erste_gruppe_mehr ⟨2026, 12, 27⟩ 2 (30 * 60) (20 * 60) (10 * 60) (by decide) (by decide) (by decide)
 
 end AustrianLawLean.BgldKBBG.Personal

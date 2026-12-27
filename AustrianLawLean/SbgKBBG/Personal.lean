@@ -55,6 +55,12 @@ antworten die Funktionen `none`.
   als Eingabe, ob die Schwelle erreicht ist.
 * **Gleiche Gruppen.** `kindergartenZusatz` setzt gleich viele Kinder je Gruppe voraus; gemischte Gruppen sind nicht
   gerechnet.
+* **Teilweise anwesend.** § 26 Abs 1 und 2 letzter Satz: Sind nur ein Teil der Kinder da, „richtet sich die Anzahl der
+  erforderlichen Personen nach der Zahl der anwesenden Kinder“, ohne Rechenregel. Bei `teilweise` sagen die Funktionen
+  nichts (`none`), außer die Schwelle von fünf Kindern wird nicht erreicht.
+* **Vertretung bei geringer Größe.** § 25 Abs 5 und § 25a Abs 4 Z 3 nennen weder Volljährigkeit noch, dass keine
+  pädagogische Fachkraft verfügbar ist. Volljährigkeit verlangt das Modell dort nicht; ist eine Fachkraft verfügbar, gibt es
+  keine Antwort (`none`), weil offen ist, ob der Vorrang der Z 1 auch dort gilt.
 * **§ 32a** steht im Unterabschnitt für Einrichtungen öffentlicher Rechtsträger; für private gibt das Modell `none`.
 
 ## Rechtsprechung
@@ -70,6 +76,7 @@ Abgefragt am 27. 12. 2026 (Norm ‚Kinderbildungs- und -betreuungsgesetz‘ und 
 
 * Abweichungen in genehmigten Pilotprojekten (§ 12) und durch Verordnung in Krisenzeiten (§ 65a); ob eine solche
   Verordnung gilt, ist nicht geprüft.
+* Die Verordnungsermächtigung bei Fachkräftemangel (§ 26 Abs 5 letzter Satz).
 * §§ 27, 27a bis 31 (persönliche und fachliche Anstellungserfordernisse), § 32 (gruppenarbeitsfreie Dienstzeit).
 * § 26 Abs 5 Z 1, 2 und 4 (Fachkräfte bei Schulkindern, Schlüssel in den Ferien), § 26 Abs 5 Z 5 über die Schwelle
   hinaus (Qualifikation der Kraft für Lernzeiten).
@@ -96,13 +103,15 @@ def staffel (gruppen : Nat) : Nat :=
   if gruppen = 0 then 0 else if gruppen ≤ 2 then 1 else if gruppen ≤ 4 then 2 else 3 + (gruppen - 5) / 2
 
 /-- § 26 Abs 1: Mindestzahl zusätzlicher Personen in Kleinkindgruppen; `fuenfAnwesend`: mindestens fünf Kinder anwesend. -/
-def kleinkindZusatz (stichtag : Datum) (gruppen : Nat) (fuenfAnwesend : Bool) : Option Nat :=
-  if !par26Gilt stichtag then none else some (if fuenfAnwesend then staffel gruppen else 0)
+def kleinkindZusatz (stichtag : Datum) (gruppen : Nat) (fuenfAnwesend teilweise : Bool) : Option Nat :=
+  if !par26Gilt stichtag || (fuenfAnwesend && teilweise) then none
+  else some (if fuenfAnwesend then staffel gruppen else 0)
 
 /-- § 26 Abs 2: alterserweiterte Gruppen; ab fünf anwesenden Kindern, von denen mindestens zwei unter drei Jahren sind. -/
-def aegZusatz (stichtag : Datum) (gruppen anwesend unterDrei : Nat) : Option Nat :=
+def aegZusatz (stichtag : Datum) (gruppen anwesend unterDrei : Nat) (teilweise : Bool) : Option Nat :=
   if !par26Gilt stichtag || anwesend < unterDrei then none
-  else some (if 5 ≤ anwesend ∧ 2 ≤ unterDrei then staffel gruppen else 0)
+  else if 5 ≤ anwesend ∧ 2 ≤ unterDrei then (if teilweise then none else some (staffel gruppen))
+  else some 0
 
 /-- § 26 Abs 3: Waldgruppe; ab fünf angemeldeten Kindern ständig eine zusätzliche Person. -/
 def waldZusatz (stichtag : Datum) (angemeldet : Nat) : Option Nat :=
@@ -158,12 +167,13 @@ inductive Vertretene where
 
 /-- Darf die Zusatzkraft von `beginn` bis einschließlich `ende` vertreten? Voraussetzungen: keine pädagogische Fachkraft
 verfügbar, die Zusatzkraft erfüllt § 29 (mit Genehmigung bei geringer Größe auch ohne § 29) und hat die Dienstzeit; bei
-der Leitung verlangt Abs 4 Z 2 Volljährigkeit, bei Abs 5 sagt der Text dazu nichts (Lesart: Volljährigkeit nicht verlangt).
+der Zusatzkraft nach Z 2 Volljährigkeit, bei geringer Größe nicht (Kopf).
 Dauer höchstens sechs Wochen (42 Tage); bei der Fachkraft mit rechtzeitig dargelegten Gründen ohne Widerspruch der
 Landesregierung (`verlaengert`) höchstens vier Monate. -/
 def vertretung (stichtag : Datum) (v : Vertretene) (z : Zusatzkraft) (fachkraftVerfuegbar verlaengert : Bool)
     (beginn ende : Datum) : Option Bool :=
-  if !ab2026 stichtag || Datum.lt ende beginn then none else
+  if !ab2026 stichtag || !ab2026 beginn || Datum.lt ende beginn || (z.kleineGenehmigt && fachkraftVerfuegbar) then none
+  else
   let dienst := match v with | .leitung => 6 | .fachkraft => 3
   let geeignet := (z.volljaehrig && z.erfuellt29) || z.kleineGenehmigt
   let dauer :=
@@ -217,10 +227,11 @@ example : staffel 2 ≤ staffel 9 := staffel_monoton 2 9 (by decide)
 
 /-- Kleinkind-, alterserweiterte und Waldgruppen an den Schwellen. -/
 theorem zusatz_schwellen :
-    kleinkindZusatz ⟨2026, 12, 27⟩ 1 true = some 1 ∧ kleinkindZusatz ⟨2026, 12, 27⟩ 1 false = some 0 ∧
-    kleinkindZusatz ⟨2026, 12, 27⟩ 7 true = some 4 ∧ aegZusatz ⟨2026, 12, 27⟩ 1 5 2 = some 1 ∧
-    aegZusatz ⟨2026, 12, 27⟩ 1 5 1 = some 0 ∧ aegZusatz ⟨2026, 12, 27⟩ 1 4 2 = some 0 ∧
-    aegZusatz ⟨2026, 12, 27⟩ 1 1 2 = none ∧ waldZusatz ⟨2026, 12, 27⟩ 5 = some 1 ∧ waldZusatz ⟨2026, 12, 27⟩ 4 = some 0 ∧
+    kleinkindZusatz ⟨2026, 12, 27⟩ 1 true false = some 1 ∧ kleinkindZusatz ⟨2026, 12, 27⟩ 1 false true = some 0 ∧
+    kleinkindZusatz ⟨2026, 12, 27⟩ 7 true false = some 4 ∧
+    kleinkindZusatz ⟨2026, 12, 27⟩ 7 true true = none ∧ aegZusatz ⟨2026, 12, 27⟩ 1 5 2 false = some 1 ∧ aegZusatz ⟨2026, 12, 27⟩ 1 5 2 true = none ∧
+    aegZusatz ⟨2026, 12, 27⟩ 1 5 1 false = some 0 ∧ aegZusatz ⟨2026, 12, 27⟩ 1 4 2 false = some 0 ∧
+    aegZusatz ⟨2026, 12, 27⟩ 1 1 2 false = none ∧ waldZusatz ⟨2026, 12, 27⟩ 5 = some 1 ∧ waldZusatz ⟨2026, 12, 27⟩ 4 = some 0 ∧
     mindestFachkraefte ⟨2026, 12, 27⟩ 3 2 = some 1 ∧ mindestFachkraefte ⟨2026, 12, 27⟩ 6 3 = some 2 ∧ mindestFachkraefte ⟨2026, 12, 27⟩ 1 1 = none ∧
     lernzeitFachkraft ⟨2026, 12, 27⟩ 7 3  = some true ∧ lernzeitFachkraft ⟨2026, 12, 27⟩ 7 2  = some false ∧ lernzeitFachkraft ⟨2026, 12, 27⟩ 6 3  = some false := by
   decide
@@ -267,7 +278,9 @@ theorem vertretung_dienstzeit :
     vertretung ⟨2027, 3, 1⟩ .leitung { musterZusatzkraft with monate := 5 } false false ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = some false ∧
     vertretung ⟨2027, 3, 1⟩ .leitung { musterZusatzkraft with erfuellt29 := false } false false ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = some false ∧
     vertretung ⟨2027, 3, 1⟩ .leitung ⟨false, false, 6, true⟩ false false ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = some true ∧
-    vertretung ⟨2027, 3, 1⟩ .leitung musterZusatzkraft false false ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = none := by
+    vertretung ⟨2027, 3, 1⟩ .leitung musterZusatzkraft false false ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = none ∧
+    vertretung ⟨2027, 3, 1⟩ .leitung ⟨false, false, 6, true⟩ true false ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = none ∧
+    vertretung ⟨2026, 1, 1⟩ .leitung musterZusatzkraft false false ⟨2025, 12, 31⟩ ⟨2026, 1, 1⟩ = none := by
   decide +kernel
 
 /-- Leitungsstunden: 2, 4, 6, 10 Stunden, ab fünf Gruppen Anteile; private Einrichtungen nicht. -/

@@ -110,7 +110,7 @@ def inbetriebnahme (stichtag : Datum) (kinder : Nat) : Option Bool :=
 Mitteilung an die Bildungsdirektion mindestens 14 Tage vorher und vorgelegtes Konzept. -/
 def ueberschreitungZulaessig (stichtag : Datum) (einvernehmen grundsaetze grund konzept : Bool) (mitgeteilt ab : Datum) :
     Option Bool :=
-  if !ab2026 stichtag || Datum.lt ab mitgeteilt then none
+  if !ab2026 stichtag then none
   else some (einvernehmen && grundsaetze && grund && konzept &&
     decide (Datum.toTag mitgeteilt + 14 ≤ Datum.toTag ab))
 
@@ -148,6 +148,7 @@ theorem ueberschreitung_grenzen :
     ueberschreitungZulaessig ⟨2027, 1, 1⟩ true true true true ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some true ∧
     ueberschreitungZulaessig ⟨2027, 1, 1⟩ true true true true ⟨2027, 3, 1⟩ ⟨2027, 3, 14⟩ = some false ∧
     ueberschreitungZulaessig ⟨2027, 1, 1⟩ true true false true ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = some false ∧
+    ueberschreitungZulaessig ⟨2027, 1, 1⟩ true true true true ⟨2027, 3, 20⟩ ⟨2027, 3, 15⟩ = some false ∧
     herabsetzungZulaessig ⟨2027, 1, 1⟩ true true true ⟨2027, 9, 6⟩ ⟨2028, 9, 5⟩ = some true ∧
     herabsetzungZulaessig ⟨2027, 1, 1⟩ true true true ⟨2027, 9, 6⟩ ⟨2028, 9, 6⟩ = some false ∧
     herabsetzungZulaessig ⟨2027, 1, 1⟩ true false true ⟨2027, 9, 6⟩ ⟨2028, 1, 1⟩ = some false := by
