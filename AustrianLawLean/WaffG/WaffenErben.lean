@@ -1,5 +1,5 @@
 import AustrianLawLean.WaffG.Besitzverbot
-import AustrianLawLean.WaffG.Dokumente
+import AustrianLawLean.WaffG.AusnahmenVomWaffengesetz
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
@@ -9,10 +9,10 @@ Fassung: RIS, Waffengesetz 1996 (Gesetzesnummer `10006016`), geltende Fassung am
 
 * **Sofort melden:** Wer nach einem Todesfall Schusswaffen der Kategorie B oder C, verbotene Waffen oder Kriegsmaterial in Obhut hat, meldet das der Behörde. Das gilt auch, wenn jemand anderer erbt.
 * **Zwölf Monate Zeit:** So lange kann der Erbe ab dem Erwerb des Eigentums nachweisen, dass er die Waffe besitzen darf. Er kann auch jemanden nennen, der sie haben darf.
-* **Die Erbschaft genügt als Grund** für die Waffenbesitzkarte, wenn die Behörde die Waffe sichergestellt hat. Alter und Verlässlichkeit braucht man trotzdem.
-* **Zu Hause behalten** darf man eine nicht sichergestellte Waffe ohne Bewilligung höchstens zwölf Monate. Unter 18 oder mit einem Waffenverbot geht das nicht.
+* **Die Erbschaft genügt als Grund** für die Waffenbesitzkarte, wenn die Behörde die Waffe sichergestellt hat. Alter, Verlässlichkeit und in der Regel ein psychologisches Gutachten braucht man trotzdem.
+* **Zu Hause behalten** darf man eine nicht sichergestellte Waffe ohne Bewilligung zwölf Monate. Ob es bei laufendem Antrag länger geht, ist offen. Nach einer Ablehnung bleiben zwei Wochen, um sie abzuliefern oder einem Berechtigten zu geben. Unter 18 oder mit einem Waffenverbot darf man sie gar nicht behalten.
 
-Wie schnell zu melden ist, steht auch in `WaffG.Meldungen`. Herangezogen: §§ 11, 12 (Verbote, siehe `WaffG.Besitzverbot`), §§ 21, 35 (Waffenbesitzkarte, siehe `WaffG.Dokumente`), § 45 (minderwirksame Waffen).
+Wie schnell zu melden ist, steht auch in `WaffG.Meldungen`. Herangezogen: §§ 11, 12 (Verbote, siehe `WaffG.Besitzverbot`), §§ 21, 35, 47 (Waffenbesitzkarte, siehe `WaffG.AusnahmenVomWaffengesetz`), § 45 (minderwirksame Waffen).
 
 ## Rechtsprechung
 
@@ -27,7 +27,7 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 
 * **Melden muss, wer die Waffe hat** (`waffg_erbe_melden`), nicht wer erbt. Für Minderjährige meldet der gesetzliche Vertreter.
 * **Luftdruckgewehre unter 6 mm und Säbel** sind nicht zu melden (`waffg_erbe_melden`).
-* **Geerbt, aber zu jung** (`waffg_erbe_besitzkarte`): Eine Tochter von 23 bekommt für die Pistole ihres Vaters in der Regel keine Waffenbesitzkarte, weil dafür das 25. Lebensjahr gilt. Sie kann jemanden nennen, der die Pistole haben darf.
+* **Geerbt, aber zu jung** (`waffg_erbe_besitzkarte`): Eine Tochter von 23 bekommt für die Pistole ihres Vaters in der Regel keine Waffenbesitzkarte, weil dafür das 25. Lebensjahr gilt. Als Sportschützin oder wenn sie die Pistole mit Jagdkarte für die Jagd braucht, geht es ab 21. Sonst kann sie jemanden nennen, der die Pistole haben darf.
 * **Mit Waffenverbot nicht behalten** (`waffg_erbe_verbote`): Die Frist von zwölf Monaten hilft dann nicht.
 * **Kein Nachweis, keine genannte Person** (`waffg_erbe_ausfolgen`): Die sichergestellte Waffe fällt an den Bund. Entschädigung gibt es auf Verlangen, wenn der Verstorbene die Waffe haben durfte (`waffg_erbe_entschaedigung`).
 
@@ -38,19 +38,19 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 * **Waffenverbot und Alter:** Abs 5 erlaubt den Besitz, wenn dem Erben „keine Bewilligung zum Besitz erteilt“ ist. Das Modell versteht das nur als Ersatz für die Bewilligung. Die Verbote der §§ 11, 11a und 12 bleiben. Abs 6 verweist für Minderjährige ausdrücklich auf § 11 Abs 2. Eine Entscheidung dazu wurde nicht gefunden.
 * **Vor der Einantwortung** hat die Frist noch nicht begonnen. Das Modell erlaubt den Besitz so lange; die Behörde kann die Waffe aber sicherstellen oder die Verwahrung vorschreiben.
 * **Bis zwei Tage:** Ob eine Meldung am ersten oder zweiten Tag „unverzüglich“ ist, hängt vom Fall ab; das Modell sagt `offen`.
+* **Antrag bei verbotenen Waffen und Kriegsmaterial:** Die Frist läuft nach Abs 4 „bis zur Entscheidung über diesen Antrag“. Gemeint ist der Antrag mit der Erbschaft als Grund, den es für diese Gegenstände nicht gibt. Ob ein Antrag auf eine Ausnahmebewilligung die Frist auch verlängert, ist `offen`.
 * **Benannte Person:** Für die Nennung steht keine Frist im Gesetz. Fällt die Waffe an den Bund, ist es zu spät. Das Modell verlangt sie deshalb in derselben Frist.
 * **Genug Plätze:** Nach dem Ausschussbericht 2025 (AB 204 BlgNR XXVIII. GP) sollen Erben ‚ausreichend zusätzliche Plätze‘ auf der Waffenbesitzkarte für alle Schusswaffen der Kategorie B im Nachlass bekommen.
 * **Fristende:** Ist der letzte Tag ein Samstag, Sonntag oder Feiertag, zählt der nächste Werktag.
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung ab 28. April 2026 wieder. Vorher waren es sechs statt zwölf Monate, und für Kategorie C genügte die Registrierung. § 58 enthält keine eigene Übergangsregel für Erbfälle.
+* Das Modell gibt die geltende Fassung ab 28. April 2026 wieder. Vorher waren es sechs statt zwölf Monate, und § 43 galt nicht für Kategorie C. § 58 enthält keine eigene Übergangsregel für Erbfälle. Wer das Eigentum vor dem 28. April 2026 erworben hat, bekommt deshalb bei allen Fristen `offen`.
 
 ## Nicht modelliert
 
 * Wem die Waffe nach dem Erbrecht gehört und wann (ABGB).
 * Ausnahmebewilligungen für geerbte verbotene Waffen und Kriegsmaterial (§§ 17, 18); siehe `WaffG.Kategorien`.
-* Das niedrigere Mindestalter für Jäger, Sportschützen, Soldaten und bestimmte Berufe bei `besitzkarteFuerErben`; siehe `WaffG.Dokumente` und `WaffG.AusnahmenVomWaffengesetz`.
 * Strafen (§§ 50, 51).
 
 @nicht-modelliert p43/abs1/satz2: Maßnahmen der Behörde zur Verwahrung
@@ -70,7 +70,8 @@ open Grundlagen.Wertung.Wertung
 open Grundlagen.WertungSchnittstelle
 open Grundlagen.Fristende (rechtzeitigAvgOderArt5)
 open Dokumente (Entscheidung)
-open Besitzverbot (Mensch erwachsen)
+open Besitzverbot (Mensch erwachsen nachNeuerFassung)
+open AusnahmenVomWaffengesetz (Bewerber bewerberin)
 
 /-! ### Melden (§ 43 Abs 1 und 6) -/
 
@@ -125,12 +126,11 @@ def Nachlassstueck.erbschaftGenuegt (stueck : Nachlassstueck) (sichergestellt : 
   | .kategorieB | .kategorieC => if sichergestellt then ja else offen
   | _ => nein
 
-/-- Bekommt der Erbe die Waffenbesitzkarte? Die Erbschaft ersetzt nur die Rechtfertigung. Alter und Verlässlichkeit braucht er wie jeder andere.
-    `gefaehrdung`: Tatsachen sprechen für einen verfassungsgefährdenden Angriff (nur für Kategorie B). -/
-def besitzkarteFuerErben (stueck : Nachlassstueck) (sichergestellt : Bool) (alter : Nat) (ewr verlaesslich : Bool) (gefaehrdung : Wertung) : Entscheidung :=
+/-- Bekommt der Erbe die Waffenbesitzkarte? Die Erbschaft ersetzt nur die Rechtfertigung. Alter, Verlässlichkeit und Gutachten braucht er wie jeder andere. -/
+def besitzkarteFuerErben (stueck : Nachlassstueck) (sichergestellt : Bool) (erbe : Bewerber) : Entscheidung :=
   let mit (grund : Bool) : Entscheidung := match stueck with
-    | .kategorieB => Dokumente.waffenbesitzkarte { alter := alter, ewr := ewr, verlaesslich := verlaesslich, verfassungsgefaehrdung := gefaehrdung, sonstigeRechtfertigung := grund, berufErforderlich := nein, jagdErforderlich := nein }
-    | .kategorieC => Dokumente.waffenbesitzkarteC alter verlaesslich grund nein
+    | .kategorieB => erbe.karteB grund
+    | .kategorieC => erbe.karteC grund
     | _ => .versagt
   match stueck.erbschaftGenuegt sichergestellt with
   | .ja => mit true
@@ -142,15 +142,21 @@ def besitzkarteFuerErben (stueck : Nachlassstueck) (sichergestellt : Bool) (alte
 /-- Rechnerisches Ende der zwölf Monate ab dem Erwerb des Eigentums, in der Regel ab der Einantwortung. -/
 def jahresfrist (eigentumSeit : Datum) : Datum := eigentumSeit.plusMonate 12
 
+/-- § 43 Abs 4 Satz 2: Verlängert ein Antrag die Frist? Für verbotene Waffen und Kriegsmaterial ist es `offen` (siehe „Auslegung“). -/
+def Nachlassstueck.antragVerlaengert : Nachlassstueck → Wertung
+  | .verboten | .kriegsmaterial => offen
+  | _ => ja
+
 /-- § 43 Abs 2 Z 1 und Abs 4 Satz 2: Kann der Erbe seine Berechtigung noch nachweisen? `antrag`: Tag des Antrags. `entschieden`: Tag der Entscheidung darüber.
+    Gehört ihm die Waffe schon seit der Zeit vor dem 28. April 2026, ist es `offen`.
     * @key p43/abs2/z1
     * @key p43/abs4/satz2 -/
-def nachweisMoeglich (eigentumSeit heute : Datum) (antrag entschieden : Option Datum) : Wertung :=
+def nachweisMoeglich (stueck : Nachlassstueck) (eigentumSeit heute : Datum) (antrag entschieden : Option Datum) : Wertung :=
   let inDerFrist := rechtzeitigAvgOderArt5 (jahresfrist eigentumSeit)
-  match antrag, entschieden with
-  | none, _ => inDerFrist heute
-  | some a, none => oder (inDerFrist heute) (inDerFrist a)
-  | some a, some e => oder (inDerFrist heute) (und (inDerFrist a) (ofBool (Datum.le heute e)))
+  nachNeuerFassung eigentumSeit (match antrag, entschieden with
+    | none, _ => inDerFrist heute
+    | some a, none => oder (inDerFrist heute) (und (inDerFrist a) stueck.antragVerlaengert)
+    | some a, some e => oder (inDerFrist heute) (und (und (inDerFrist a) stueck.antragVerlaengert) (ofBool (Datum.le heute e))))
 
 /-- Was mit sichergestellten Waffen geschieht. -/
 inductive Ausgang where
@@ -170,10 +176,10 @@ inductive Ausgang where
 def ausfolgen (erbeBerechtigt benannterBerechtigt fristLaeuft : Bool) : Ausgang :=
   if benannterBerechtigt then .anBenanntePerson else if erbeBerechtigt then .anErben else if fristLaeuft then .abwarten else .anBund
 
-/-- § 43 Abs 3: Bekommt der Erbe eine Entschädigung, wenn die Waffe an den Bund fällt?
+/-- § 43 Abs 3: Bekommt der Erbe eine Entschädigung, wenn die Waffe an den Bund fällt? Fiel sie vor dem 28. April 2026 an den Bund, ist es `offen`.
     * @key p43/abs3/satz2 -/
 def entschaedigung (verstorbenerDurfteBesitzen : Bool) (eigentumBundSeit verlangtAm : Datum) : Wertung :=
-  und (ofBool verstorbenerDurfteBesitzen) (rechtzeitigAvgOderArt5 (eigentumBundSeit.plusMonate 12) verlangtAm)
+  nachNeuerFassung eigentumBundSeit (und (ofBool verstorbenerDurfteBesitzen) (rechtzeitigAvgOderArt5 (eigentumBundSeit.plusMonate 12) verlangtAm))
 
 /-! ### Darf die Waffe zu Hause bleiben? (§ 43 Abs 5) -/
 
@@ -186,7 +192,7 @@ inductive Antragsstand where
   deriving DecidableEq, Repr
 
 /-- § 43 Abs 5: Ist der Besitz ohne Bewilligung noch erlaubt? `eigentumSeit`: `none`, solange dem Erben die Waffe noch nicht gehört.
-    Dauert das Verfahren länger als zwölf Monate, ist es `offen` (siehe „Auslegung“).
+    Dauert das Verfahren länger als zwölf Monate, ist es `offen` (siehe „Auslegung“), ebenso bei Eigentum aus der Zeit vor dem 28. April 2026.
     * @key p43/abs5/satz1
     * @key p43/abs5/satz2 -/
 def ohneBewilligungErlaubt (eigentumSeit : Option Datum) (heute : Datum) (antrag : Antragsstand) : Wertung :=
@@ -194,10 +200,10 @@ def ohneBewilligungErlaubt (eigentumSeit : Option Datum) (heute : Datum) (antrag
   | none => ja
   | some seit =>
     let imJahr := rechtzeitigAvgOderArt5 (jahresfrist seit) heute
-    match antrag with
-    | .keiner => imJahr
-    | .laeuft => oder imJahr offen
-    | .abgelehnt r => und (rechtzeitigAvgOderArt5 (r.plusTage 14) heute) (oder imJahr offen)
+    nachNeuerFassung seit (match antrag with
+      | .keiner => imJahr
+      | .laeuft => oder imJahr offen
+      | .abgelehnt r => und (rechtzeitigAvgOderArt5 (r.plusTage 14) heute) (oder imJahr offen))
 
 /-- Wer eine Waffe aus einem Nachlass zu Hause hat. -/
 structure Erbe extends Mensch where
@@ -222,9 +228,9 @@ def Erbe.darfBehalten (e : Erbe) (heute : Datum) : Wertung :=
   und (nicht (e.toMensch.verboten e.stueck.sache))
     (if e.berechtigt || e.stueck.meldenBei = .keine then ja else ohneBewilligungErlaubt e.eigentumSeit heute e.antrag)
 
-/-- § 43 Abs 7: Ist die Registrierung eines Gewehrs der Kategorie C noch rechtzeitig?
+/-- § 43 Abs 7: Ist die Registrierung eines Gewehrs der Kategorie C noch rechtzeitig? Bei Eigentum aus der Zeit vor dem 28. April 2026 ist es `offen`.
     * @key p43/abs7 -/
-def registrierungRechtzeitig (eigentumSeit registriertAm : Datum) : Wertung := rechtzeitigAvgOderArt5 (jahresfrist eigentumSeit) registriertAm
+def registrierungRechtzeitig (eigentumSeit registriertAm : Datum) : Wertung := nachNeuerFassung eigentumSeit (rechtzeitigAvgOderArt5 (jahresfrist eigentumSeit) registriertAm)
 
 /-! ### Sätze -/
 
@@ -249,21 +255,25 @@ theorem waffg_erbe_grund :
     Nachlassstueck.verboten.erbschaftGenuegt true = nein ∧ Nachlassstueck.kriegsmaterial.erbschaftGenuegt true = nein ∧ Nachlassstueck.minderwirksam.erbschaftGenuegt true = nein := by
   decide
 
-/-- Befund: Auch wer erbt, bekommt die Waffenbesitzkarte für eine Pistole in der Regel erst ab 25, für ein Gewehr der Kategorie C ab 21. -/
+/-- Befund: Auch wer erbt, bekommt die Waffenbesitzkarte für eine Pistole in der Regel erst ab 25, für ein Gewehr der Kategorie C ab 21. Sportschützen bekommen sie ab 21 und ab 18. Ohne nötiges Gutachten gibt es keine. -/
 theorem waffg_erbe_besitzkarte :
-    besitzkarteFuerErben .kategorieB true 25 true true nein = .anspruch ∧ besitzkarteFuerErben .kategorieB true 24 true true nein = .versagt ∧ besitzkarteFuerErben .kategorieB true 25 true false nein = .versagt ∧
-    besitzkarteFuerErben .kategorieB true 25 false true nein = .ermessen ∧ besitzkarteFuerErben .kategorieB true 25 true true offen = .offen ∧ besitzkarteFuerErben .kategorieB false 25 true true nein = .offen ∧ besitzkarteFuerErben .kategorieB false 24 true true nein = .versagt ∧
-    besitzkarteFuerErben .kategorieC true 21 true true nein = .anspruch ∧ besitzkarteFuerErben .kategorieC true 20 true true nein = .versagt ∧ besitzkarteFuerErben .kategorieC false 21 true true nein = .offen ∧ besitzkarteFuerErben .kategorieC true 21 true false nein = .versagt ∧
-    besitzkarteFuerErben .verboten true 40 true true nein = .versagt := by
+    besitzkarteFuerErben .kategorieB true bewerberin = .anspruch ∧ besitzkarteFuerErben .kategorieB true { bewerberin with alter := 24 } = .versagt ∧ besitzkarteFuerErben .kategorieB true { bewerberin with verlaesslich := false } = .versagt ∧ besitzkarteFuerErben .kategorieB true { bewerberin with gutachten := false } = .versagt ∧
+    besitzkarteFuerErben .kategorieB true { bewerberin with alter := 21, gruppe := .sportschuetze } = .anspruch ∧ besitzkarteFuerErben .kategorieB true { bewerberin with alter := 20, gruppe := .sportschuetze } = .versagt ∧ besitzkarteFuerErben .kategorieB true { bewerberin with alter := 22, jagdkarte := true, fuerJagd := ja } = .anspruch ∧
+    besitzkarteFuerErben .kategorieB false bewerberin = .offen ∧ besitzkarteFuerErben .kategorieB false { bewerberin with alter := 24 } = .versagt ∧
+    besitzkarteFuerErben .kategorieC true { bewerberin with alter := 21 } = .anspruch ∧ besitzkarteFuerErben .kategorieC true { bewerberin with alter := 20 } = .versagt ∧ besitzkarteFuerErben .kategorieC true { bewerberin with alter := 18, gruppe := .sportschuetze } = .anspruch ∧ besitzkarteFuerErben .kategorieC false { bewerberin with alter := 21 } = .offen ∧
+    besitzkarteFuerErben .verboten true bewerberin = .versagt := by
   decide
 
-/-- Befund: Der Erbe hat zwölf Monate für den Nachweis. Ein Antrag in dieser Zeit verlängert die Frist bis zur Entscheidung, ein verspäteter nicht. Endet die Frist an einem Samstag, geht es noch am Montag. -/
+/-- Befund: Der Erbe hat zwölf Monate für den Nachweis. Ein Antrag in dieser Zeit verlängert die Frist bis zur Entscheidung, ein verspäteter nicht. Bei verbotenen Waffen und Kriegsmaterial ist das offen. Endet die Frist an einem Samstag, geht es noch am Montag. -/
 theorem waffg_erbe_nachweis :
-    nachweisMoeglich ⟨2027, 2, 1⟩ ⟨2028, 2, 1⟩ none none = ja ∧ nachweisMoeglich ⟨2027, 2, 1⟩ ⟨2028, 2, 2⟩ none none = nein ∧
-    nachweisMoeglich ⟨2027, 1, 15⟩ ⟨2028, 1, 17⟩ none none = ja ∧ nachweisMoeglich ⟨2027, 1, 15⟩ ⟨2028, 1, 18⟩ none none = nein ∧
-    nachweisMoeglich ⟨2027, 2, 1⟩ ⟨2028, 5, 2⟩ (some ⟨2028, 2, 1⟩) none = ja ∧ nachweisMoeglich ⟨2027, 2, 1⟩ ⟨2028, 5, 2⟩ (some ⟨2028, 2, 2⟩) none = nein ∧
-    nachweisMoeglich ⟨2027, 2, 1⟩ ⟨2028, 5, 2⟩ (some ⟨2028, 1, 3⟩) (some ⟨2028, 5, 2⟩) = ja ∧ nachweisMoeglich ⟨2027, 2, 1⟩ ⟨2028, 5, 3⟩ (some ⟨2028, 1, 3⟩) (some ⟨2028, 5, 2⟩) = nein ∧
-    nachweisMoeglich ⟨2027, 2, 1⟩ ⟨2028, 5, 2⟩ (some ⟨2028, 2, 2⟩) (some ⟨2028, 5, 2⟩) = nein ∧ nachweisMoeglich ⟨2027, 2, 1⟩ ⟨2027, 9, 1⟩ (some ⟨2027, 3, 1⟩) (some ⟨2027, 6, 1⟩) = ja := by
+    nachweisMoeglich .kategorieB ⟨2027, 2, 1⟩ ⟨2028, 2, 1⟩ none none = ja ∧ nachweisMoeglich .kategorieB ⟨2027, 2, 1⟩ ⟨2028, 2, 2⟩ none none = nein ∧
+    nachweisMoeglich .kategorieB ⟨2027, 1, 15⟩ ⟨2028, 1, 17⟩ none none = ja ∧ nachweisMoeglich .kategorieB ⟨2027, 1, 15⟩ ⟨2028, 1, 18⟩ none none = nein ∧
+    nachweisMoeglich .kategorieB ⟨2027, 2, 1⟩ ⟨2028, 5, 2⟩ (some ⟨2028, 2, 1⟩) none = ja ∧ nachweisMoeglich .kategorieB ⟨2027, 2, 1⟩ ⟨2028, 5, 2⟩ (some ⟨2028, 2, 2⟩) none = nein ∧
+    nachweisMoeglich .kategorieB ⟨2027, 2, 1⟩ ⟨2028, 5, 2⟩ (some ⟨2028, 1, 3⟩) (some ⟨2028, 5, 2⟩) = ja ∧ nachweisMoeglich .kategorieB ⟨2027, 2, 1⟩ ⟨2028, 5, 3⟩ (some ⟨2028, 1, 3⟩) (some ⟨2028, 5, 2⟩) = nein ∧
+    nachweisMoeglich .kategorieB ⟨2027, 2, 1⟩ ⟨2028, 5, 2⟩ (some ⟨2028, 2, 2⟩) (some ⟨2028, 5, 2⟩) = nein ∧ nachweisMoeglich .kategorieB ⟨2027, 2, 1⟩ ⟨2027, 9, 1⟩ (some ⟨2027, 3, 1⟩) (some ⟨2027, 6, 1⟩) = ja ∧
+    nachweisMoeglich .kategorieC ⟨2027, 2, 1⟩ ⟨2028, 5, 2⟩ (some ⟨2028, 2, 1⟩) none = ja ∧ nachweisMoeglich .verboten ⟨2027, 2, 1⟩ ⟨2028, 2, 1⟩ (some ⟨2028, 1, 3⟩) none = ja ∧ nachweisMoeglich .verboten ⟨2027, 2, 1⟩ ⟨2028, 5, 2⟩ (some ⟨2028, 1, 3⟩) none = offen ∧
+    nachweisMoeglich .kriegsmaterial ⟨2027, 2, 1⟩ ⟨2028, 5, 2⟩ (some ⟨2028, 1, 3⟩) (some ⟨2028, 5, 2⟩) = offen ∧ nachweisMoeglich .verboten ⟨2027, 2, 1⟩ ⟨2028, 5, 3⟩ (some ⟨2028, 1, 3⟩) (some ⟨2028, 5, 2⟩) = nein ∧
+    nachweisMoeglich .kategorieB ⟨2026, 4, 28⟩ ⟨2026, 12, 1⟩ none none = ja ∧ nachweisMoeglich .kategorieB ⟨2026, 4, 27⟩ ⟨2026, 12, 1⟩ none none = offen := by
   decide +kernel
 
 /-- Befund: Der Erbe kann auch jemand anderen nennen, der die Waffe haben darf. Sonst fällt sie nach Ablauf der Frist an den Bund. -/
@@ -273,7 +283,7 @@ theorem waffg_erbe_ausfolgen :
 
 /-- Befund: Eine Entschädigung gibt es nur, wenn der Verstorbene die Waffe haben durfte, und nur auf Verlangen binnen zwölf Monaten. -/
 theorem waffg_erbe_entschaedigung :
-    entschaedigung true ⟨2028, 3, 1⟩ ⟨2029, 3, 1⟩ = ja ∧ entschaedigung true ⟨2028, 3, 1⟩ ⟨2029, 3, 2⟩ = nein ∧ entschaedigung false ⟨2028, 3, 1⟩ ⟨2028, 4, 3⟩ = nein := by
+    entschaedigung true ⟨2028, 3, 1⟩ ⟨2029, 3, 1⟩ = ja ∧ entschaedigung true ⟨2028, 3, 1⟩ ⟨2029, 3, 2⟩ = nein ∧ entschaedigung false ⟨2028, 3, 1⟩ ⟨2028, 4, 3⟩ = nein ∧ entschaedigung true ⟨2026, 4, 27⟩ ⟨2026, 5, 4⟩ = offen := by
   decide +kernel
 
 /-- Befund: Ohne Bewilligung darf die Waffe höchstens zwölf Monate zu Hause bleiben. Nach einer Ablehnung sind es zwei Wochen ab Rechtskraft. -/
@@ -281,7 +291,7 @@ theorem waffg_erbe_zu_hause :
     tochterMitPistole.darfBehalten ⟨2028, 2, 1⟩ = ja ∧ tochterMitPistole.darfBehalten ⟨2028, 2, 2⟩ = nein ∧ { tochterMitPistole with eigentumSeit := none }.darfBehalten ⟨2028, 2, 2⟩ = ja ∧
     { tochterMitPistole with antrag := .laeuft }.darfBehalten ⟨2028, 2, 1⟩ = ja ∧ { tochterMitPistole with antrag := .laeuft }.darfBehalten ⟨2028, 2, 2⟩ = offen ∧
     { tochterMitPistole with antrag := .abgelehnt ⟨2027, 6, 1⟩ }.darfBehalten ⟨2027, 6, 15⟩ = ja ∧ { tochterMitPistole with antrag := .abgelehnt ⟨2027, 6, 1⟩ }.darfBehalten ⟨2027, 6, 16⟩ = nein ∧
-    { tochterMitPistole with antrag := .abgelehnt ⟨2028, 6, 1⟩ }.darfBehalten ⟨2028, 6, 14⟩ = offen ∧ { tochterMitPistole with berechtigt := true }.darfBehalten ⟨2030, 1, 1⟩ = ja := by
+    { tochterMitPistole with antrag := .abgelehnt ⟨2028, 6, 1⟩ }.darfBehalten ⟨2028, 6, 14⟩ = offen ∧ { tochterMitPistole with berechtigt := true }.darfBehalten ⟨2030, 1, 1⟩ = ja ∧ { tochterMitPistole with eigentumSeit := some ⟨2026, 4, 27⟩ }.darfBehalten ⟨2026, 5, 4⟩ = offen := by
   decide +kernel
 
 /-- Befund: Unter 18 oder mit einem Waffenverbot darf auch ein Erbe die Waffe nicht behalten. Das gilt auch für das Luftdruckgewehr. -/
@@ -296,7 +306,7 @@ theorem waffg_erbe_verbote :
 
 /-- § 43 Abs 7: Ein geerbtes Gewehr der Kategorie C ist binnen zwölf Monaten zu registrieren. -/
 theorem waffg_erbe_registrieren :
-    registrierungRechtzeitig ⟨2027, 2, 1⟩ ⟨2028, 2, 1⟩ = ja ∧ registrierungRechtzeitig ⟨2027, 2, 1⟩ ⟨2028, 2, 2⟩ = nein := by
+    registrierungRechtzeitig ⟨2027, 2, 1⟩ ⟨2028, 2, 1⟩ = ja ∧ registrierungRechtzeitig ⟨2027, 2, 1⟩ ⟨2028, 2, 2⟩ = nein ∧ registrierungRechtzeitig ⟨2026, 4, 27⟩ ⟨2026, 5, 4⟩ = offen := by
   decide +kernel
 
 end AustrianLawLean.WaffG.WaffenErben

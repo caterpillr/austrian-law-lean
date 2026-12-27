@@ -18,14 +18,14 @@ Aus § 47 rechnet `WaffG.GewehreKategorieC` Abs 4b, 4c Satz 2 und 4e, `WaffG.Pru
 Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsgerichte nach §§ 44a, 45, 46 und 47 WaffG.
 
 * **VwGH 2006/03/0070** (Dokumentnummer `JWR_2006030070_20060630X04`): Jemand schoss mit einem Druckluftgewehr verbotenerweise Tauben in der Stadt. Auch das ist ein Missbrauch von Waffen und zählt bei der Verlässlichkeit.
-* **VwGH Ro 2019/03/0017** (`ECLI:AT:VWGH:2019:RO2019030017.J01`): Die Ausnahme für das Waffengewerbe gilt »nur am jeweiligen Standort bzw. in der jeweiligen Betriebsstätte«, nicht in der Wohnung eines Beschäftigten.
+* **VwGH Ro 2019/03/0017** (`ECLI:AT:VWGH:2019:RO2019030017.J01`, `ECLI:AT:VWGH:2019:RO2019030017.J03`): Die Ausnahme für das Waffengewerbe gilt »nur am jeweiligen Standort bzw. in der jeweiligen Betriebsstätte«. In der Wohnung eines Beschäftigten gilt sie nicht für »die Erzeugung, Bearbeitung und Verwahrung von Waffen«.
 * **VwGH Ra 2025/03/0036** (`ECLI:AT:VWGH:2025:RA2025030036.L01`): Fahrten vom oder zum Betrieb, etwa zum Beschussamt, sind ohne Waffenbesitzkarte erlaubt, »nicht auch für allfällige Privatwaffen«. Die Waffe muss im geschlossenen Behältnis und ungeladen sein.
-* **VwGH Ra 2023/03/0002** (`ECLI:AT:VWGH:2023:RA2023030002.L02`): Ein Waffenverbot steht »dem Führen von solchen Dienstwaffen nicht entgegen«.
+* **VwGH Ra 2023/03/0002** (`ECLI:AT:VWGH:2023:RA2023030002.L02`): Ein Waffenverbot steht »dem Führen von solchen Dienstwaffen nicht entgegen«. Das steht nur nebenbei in einem Beschluss, der einer Soldatin die aufschiebende Wirkung verweigert.
 * **LVwG Niederösterreich LVwG-AV-1391/001-2025** (`ECLI:AT:LVWGNI:2026:LVwG.AV.1391.001.2025`): § 47 Abs 4b »normiert die Altersgrenze von 18 Jahren nicht auch für die Ausstellung von Waffenpässen«.
 
 ## Befunde
 
-* **Luftdruckgewehr offen durch den Ort tragen?** Nein, ohne Waffenpass oder Jagdkarte nur ungeladen auf dem Weg zur genehmigten Schießstätte (`waffg_luftdruckgewehr`). Im geschlossenen Koffer ist es kein Führen (`WaffG.BesitzUndFuehren`).
+* **Luftdruckgewehr offen durch den Ort tragen?** Nein, ohne Waffenpass oder Jagdkarte nur für den Schießsport ungeladen auf dem Weg zur genehmigten Schießstätte oder beim Ausrücken einer traditionellen Schützenvereinigung (`waffg_luftdruckgewehr`). Im geschlossenen Koffer ist es kein Führen (`WaffG.BesitzUndFuehren`).
 * **Unter 18 und bei einem Waffenverbot** ist auch das Luftdruckgewehr verboten (`waffg_luftdruckgewehr`).
 * **Vier Wochen warten auch beim Luftdruckgewehr?** Der Wortlaut des § 45 nennt § 41f (`waffg_minderwirksam_regeln`), siehe „Auslegung“.
 * **Genau 6 mm** ist nicht mehr minderwirksam (`waffg_minderwirksam`).
@@ -34,10 +34,11 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 
 ## Auslegung
 
-* **Wartefrist für minderwirksame Waffen:** § 45 zählt § 41f unter den anwendbaren Bestimmungen auf. Danach wartet vier Wochen, wer noch keine Schusswaffe dieser Kategorie im Register hat. Luftdruckgewehre unter 6 mm werden aber nicht registriert (§ 33 steht nicht in § 45). Nach dem Wortlaut würde die Frist also bei jedem Kauf gelten. Die Materialien sagen dazu nichts, eine Entscheidung wurde nicht gefunden. Das Modell folgt dem Wortlaut.
+* **Wartefrist für minderwirksame Waffen:** § 45 zählt § 41f unter den anwendbaren Bestimmungen auf. Danach wartet vier Wochen, wer noch keine Schusswaffe dieser Kategorie im Register hat. Ein Waffenpass oder ein schon registriertes Gewehr der Kategorie befreit also auch hier. Luftdruckgewehre unter 6 mm werden selbst nicht registriert (§ 33 steht nicht in § 45). Wer nur solche hat, müsste nach dem Wortlaut bei jedem Kauf warten. Die Materialien sagen dazu nichts, eine Entscheidung wurde nicht gefunden. Das Modell folgt dem Wortlaut.
 * **Führen:** § 45 verweist auf § 34 „im Hinblick auf das Führen von Schusswaffen der Kategorie C“. Es gelten also dieselben Ausnahmen für den Weg zur Schießstätte und das Ausrücken. Der Ausschussbericht 2025 (AB 204 BlgNR XXVIII. GP) sagt das für Prangerstutzen ausdrücklich.
 * **Bühne und Film:** Nach der Regierungsvorlage 1996 (ErläutRV 457 BlgNR XX. GP) gilt die Ausnahme auch für Proben. Unbrauchbar ist eine Schusswaffe nur, wenn die Rückkehr in den alten Zustand ‚nicht oder nur mehr mit unverhältnismäßigem Aufwand möglich ist‘.
 * **Verbotene Waffen beim Händler:** Nach derselben Vorlage bleiben die Bestimmungen über verbotene Waffen auch für das Waffengewerbe aufrecht. Der VwGH (Ro 2019/03/0017) sieht dagegen auch von Ausnahmebewilligungen nach § 17 Abs 3 ab. Das Modell folgt dem Wortlaut und dem VwGH.
+* **Einfuhr durch den Händler:** § 47 Abs 2 nennt Erwerb und Einfuhr ohne einen Ort. Das Modell bindet nur Besitz und Verwahrung an die Betriebsstätte, wie der VwGH. Nach der Vorlage 1996 bleiben auch die Regeln über die Einfuhr ‚in jedem Fall auch für diese Personen aufrecht‘. Im Gesetz steht das nur für § 37, also für das Verbringen in der EU.
 * **Lehre:** § 47 Abs 4d gilt nach dem Ausschussbericht für ‚Personen jeglichen Alters‘.
 * **Verdächtiger Kauf:** Nach der Regierungsvorlage 2018 (ErläutRV 379 BlgNR XXVI. GP) ist auch zu melden, wenn der Verkauf am Ende nicht zustande kommt.
 
@@ -61,7 +62,7 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 44a, 45, 46, 47 WaffG, VwGH 2006/03/0070, Ro 2019/03/0017, Ra 2025/03/0036, Ra 2023/03/0002, LVwG Niederösterreich AV-1391/001-2025 | `waffg_minderwirksam`, `waffg_minderwirksam_regeln`, `waffg_luftdruckgewehr`, `waffg_buehne_und_post`, `waffg_dienstwaffe`, `waffg_waffengewerbe`, `waffg_verdaechtiger_kauf`, `waffg_b_mindestalter`, `waffg_lehre`
+-- Modultabelle: §§ 44a, 45, 46, 47 WaffG, VwGH 2006/03/0070, Ro 2019/03/0017, Ra 2025/03/0036, Ra 2023/03/0002, LVwG Niederösterreich AV-1391/001-2025 | `waffg_minderwirksam`, `waffg_minderwirksam_regeln`, `waffg_luftdruckgewehr`, `waffg_buehne_und_post`, `waffg_dienstwaffe`, `waffg_waffengewerbe`, `waffg_verdaechtiger_kauf`, `waffg_b_mindestalter`, `waffg_bewerber`, `waffg_lehre`
 
 namespace AustrianLawLean.WaffG.AusnahmenVomWaffengesetz
 
@@ -195,8 +196,10 @@ def Dienst.ausgenommen : Dienst → Bool
 
 /-- Was im Betrieb mit der Waffe geschieht. -/
 inductive Vorgang where
-  /-- Erwerb, Besitz, Einfuhr oder Verwahrung. -/
-  | erwerbBesitzEinfuhrVerwahrung
+  /-- Erwerb oder Einfuhr (§ 47 Abs 2). -/
+  | erwerbOderEinfuhr
+  /-- Besitz oder Verwahrung (§ 47 Abs 2). -/
+  | besitzOderVerwahrung
   /-- Beförderung zum Betrieb oder von dort, ungeladen im geschlossenen Behältnis. -/
   | befoerderung
   | fuehren
@@ -211,7 +214,7 @@ structure ImGewerbe where
   befugt : Bool
   /-- Die Waffe gehört zum Geschäft und ist keine private. -/
   geschaeftsgegenstand : Bool
-  /-- Der Vorgang findet in der Betriebsstätte statt. Bei der Beförderung kommt es darauf nicht an. -/
+  /-- Der Vorgang findet in der Betriebsstätte statt. Darauf kommt es nur bei Besitz und Verwahrung an (siehe „Auslegung“). -/
   imBetrieb : Bool
   vorgang : Vorgang
   /-- Bei ausländischer Berechtigung: bis wann die Bestätigung der Botschaft gilt (§ 47 Abs 3). `none`: Er hat eine österreichische Berechtigung. -/
@@ -230,8 +233,8 @@ def bestaetigungGenuegt (heute : Datum) : Option (Option Datum) → Bool
     * @key p47/abs2/satz2 -/
 def ImGewerbe.ausgenommen (g : ImGewerbe) (heute : Datum) : Bool :=
   g.befugt && g.geschaeftsgegenstand && bestaetigungGenuegt heute g.auslaendisch && match g.vorgang with
-  | .erwerbBesitzEinfuhrVerwahrung => g.imBetrieb
-  | .befoerderung => true
+  | .besitzOderVerwahrung => g.imBetrieb
+  | .erwerbOderEinfuhr | .befoerderung => true
   | .fuehren | .ueberlassen | .verbringen => false
 
 /-- § 47 Abs 3 Satz 2: Darf die Bestätigung so lange gelten? Höchstens ein Jahr.
@@ -250,6 +253,34 @@ def besitzkarteBAb : Gruppe → Nat
   | .allgemein => 25
   | .militaer => 18
   | .sportschuetze => 21
+
+/-- Wer nach einem Todesfall oder einem Fund eine Waffenbesitzkarte beantragt. -/
+structure Bewerber where
+  alter : Nat
+  ewr : Bool
+  /-- Verlässlich (§ 8) und ohne Waffenverbot. -/
+  verlaesslich : Bool
+  /-- Das psychologische Gutachten ist gut oder gar nicht nötig, siehe `PruefungUndUrkunden.Antrag.gutachtenNoetig`. -/
+  gutachten : Bool
+  /-- Tatsachen sprechen für einen verfassungsgefährdenden Angriff. Das zählt nur für Kategorie B (§ 21 Abs 1). -/
+  gefaehrdung : Wertung
+  gruppe : Gruppe
+  /-- Gültige Jagdkarte. -/
+  jagdkarte : Bool
+  /-- Nachgewiesen: Er braucht die Waffe für die Jagd (§ 21 Abs 1a). -/
+  fuerJagd : Wertung
+  /-- Nachgewiesen: Er braucht die Waffe für den Beruf (§ 21 Abs 1). Bei Kategorie C zählen auch Schießsport, Jagd und die Schützenvereinigung (§ 35 Abs 1). -/
+  fuerBeruf : Wertung
+  deriving DecidableEq, Repr
+
+/-- § 21 Abs 1 und 1a mit § 47 Abs 4b und 4c: Waffenbesitzkarte für Kategorie B. `grund`: Es gibt eine Rechtfertigung. Hat er das niedrigere Alter seiner Gruppe erreicht, zählt er wie jemand mit 25. -/
+def Bewerber.karteB (b : Bewerber) (grund : Bool) : Dokumente.Entscheidung :=
+  if !b.gutachten then .versagt
+  else Dokumente.waffenbesitzkarte { alter := if besitzkarteBAb b.gruppe ≤ b.alter then max 25 b.alter else b.alter, ewr := b.ewr, verlaesslich := b.verlaesslich, verfassungsgefaehrdung := b.gefaehrdung, jagdkarte := b.jagdkarte, sonstigeRechtfertigung := grund, berufErforderlich := b.fuerBeruf, jagdErforderlich := b.fuerJagd }
+
+/-- § 35 Abs 1 mit § 47 Abs 4b und 4c: Waffenbesitzkarte für Kategorie C. -/
+def Bewerber.karteC (b : Bewerber) (grund : Bool) : Dokumente.Entscheidung :=
+  if !b.gutachten then .versagt else GewehreKategorieC.besitzkarteC b.gruppe b.alter b.verlaesslich grund b.fuerBeruf
 
 /-- Papiere, für die es ein Mindestalter gibt. -/
 inductive Dokument where
@@ -302,12 +333,12 @@ theorem waffg_dienstwaffe :
   decide
 
 /-- Eine Büchsenmacherin mit österreichischer Gewerbeberechtigung verwahrt Waffen für den Verkauf im Geschäft. -/
-def imGeschaeft : ImGewerbe := { befugt := true, geschaeftsgegenstand := true, imBetrieb := true, vorgang := .erwerbBesitzEinfuhrVerwahrung, auslaendisch := none }
+def imGeschaeft : ImGewerbe := { befugt := true, geschaeftsgegenstand := true, imBetrieb := true, vorgang := .besitzOderVerwahrung, auslaendisch := none }
 
 /-- Befund: Waffenhändler und ihre Beschäftigten brauchen für Waffen im Geschäft kein Papier, auch nicht für die Fahrt zum Beschussamt. Für private Waffen, daheim und zum Führen schon. -/
 theorem waffg_waffengewerbe :
     imGeschaeft.ausgenommen ⟨2027, 3, 1⟩ = true ∧ { imGeschaeft with geschaeftsgegenstand := false }.ausgenommen ⟨2027, 3, 1⟩ = false ∧ { imGeschaeft with imBetrieb := false }.ausgenommen ⟨2027, 3, 1⟩ = false ∧ { imGeschaeft with befugt := false }.ausgenommen ⟨2027, 3, 1⟩ = false ∧
-    { imGeschaeft with vorgang := .befoerderung, imBetrieb := false }.ausgenommen ⟨2027, 3, 1⟩ = true ∧ { imGeschaeft with vorgang := .fuehren }.ausgenommen ⟨2027, 3, 1⟩ = false ∧ { imGeschaeft with vorgang := .ueberlassen }.ausgenommen ⟨2027, 3, 1⟩ = false ∧ { imGeschaeft with vorgang := .verbringen }.ausgenommen ⟨2027, 3, 1⟩ = false ∧
+    { imGeschaeft with vorgang := .erwerbOderEinfuhr, imBetrieb := false }.ausgenommen ⟨2027, 3, 1⟩ = true ∧ { imGeschaeft with vorgang := .befoerderung, imBetrieb := false }.ausgenommen ⟨2027, 3, 1⟩ = true ∧ { imGeschaeft with vorgang := .fuehren }.ausgenommen ⟨2027, 3, 1⟩ = false ∧ { imGeschaeft with vorgang := .ueberlassen }.ausgenommen ⟨2027, 3, 1⟩ = false ∧ { imGeschaeft with vorgang := .verbringen }.ausgenommen ⟨2027, 3, 1⟩ = false ∧
     { imGeschaeft with auslaendisch := some none }.ausgenommen ⟨2027, 3, 1⟩ = false ∧ { imGeschaeft with auslaendisch := some (some ⟨2027, 3, 1⟩) }.ausgenommen ⟨2027, 3, 1⟩ = true ∧ { imGeschaeft with auslaendisch := some (some ⟨2027, 2, 28⟩) }.ausgenommen ⟨2027, 3, 1⟩ = false ∧
     bestaetigungsdauerErlaubt ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = true ∧ bestaetigungsdauerErlaubt ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ = false := by
   decide +kernel
@@ -320,6 +351,17 @@ theorem waffg_verdaechtiger_kauf :
 /-- Befund: Sportschützen bekommen die Waffenbesitzkarte für eine Pistole ab 21, bestimmte Soldaten ab 18, andere in der Regel ab 25. Beim Waffenpass hilft das nicht. -/
 theorem waffg_b_mindestalter :
     besitzkarteBAb .allgemein = 25 ∧ besitzkarteBAb .sportschuetze = 21 ∧ besitzkarteBAb .militaer = 18 ∧ Dokument.waffenbesitzkarte.niedrigeresAlter = true ∧ Dokument.waffenpass.niedrigeresAlter = false := by
+  decide
+
+/-- Eine verlässliche Österreicherin von 25 mit gutem Gutachten, ohne Jagdkarte. -/
+def bewerberin : Bewerber := { alter := 25, ewr := true, verlaesslich := true, gutachten := true, gefaehrdung := nein, gruppe := .allgemein, jagdkarte := false, fuerJagd := nein, fuerBeruf := nein }
+
+/-- Befund: Die Waffenbesitzkarte für eine Pistole gibt es für Sportschützen ab 21, für bestimmte Soldaten ab 18 und mit der Jagdkarte ab 21, wenn man die Pistole für die Jagd braucht. Ohne nötiges Gutachten gibt es keine. -/
+theorem waffg_bewerber :
+    bewerberin.karteB true = .anspruch ∧ bewerberin.karteB false = .versagt ∧ { bewerberin with alter := 24 }.karteB true = .versagt ∧ { bewerberin with gutachten := false }.karteB true = .versagt ∧ { bewerberin with verlaesslich := false }.karteB true = .versagt ∧ { bewerberin with ewr := false }.karteB true = .ermessen ∧ { bewerberin with gefaehrdung := offen }.karteB true = .offen ∧
+    { bewerberin with alter := 21, gruppe := .sportschuetze }.karteB true = .anspruch ∧ { bewerberin with alter := 20, gruppe := .sportschuetze }.karteB true = .versagt ∧ { bewerberin with alter := 18, gruppe := .militaer }.karteB true = .anspruch ∧ { bewerberin with alter := 17, gruppe := .militaer }.karteB true = .versagt ∧
+    { bewerberin with alter := 21, jagdkarte := true, fuerJagd := ja }.karteB true = .anspruch ∧ { bewerberin with alter := 20, jagdkarte := true, fuerJagd := ja }.karteB true = .versagt ∧ { bewerberin with alter := 22, jagdkarte := true }.karteB true = .versagt ∧ { bewerberin with alter := 22, jagdkarte := true, fuerJagd := offen }.karteB true = .offen ∧ { bewerberin with alter := 18, fuerBeruf := ja }.karteB true = .ermessen ∧
+    { bewerberin with alter := 21 }.karteC true = .anspruch ∧ { bewerberin with alter := 20 }.karteC true = .versagt ∧ { bewerberin with alter := 21 }.karteC false = .versagt ∧ { bewerberin with alter := 18, gruppe := .sportschuetze }.karteC true = .anspruch ∧ { bewerberin with alter := 18, fuerBeruf := ja }.karteC true = .ermessen ∧ { bewerberin with gutachten := false }.karteC true = .versagt ∧ { bewerberin with verlaesslich := false }.karteC true = .versagt := by
   decide
 
 /-- Befund: In der Lehre darf man mit Schusswaffen arbeiten, wenn es für die Ausbildung nötig ist und eine befugte Lehrperson dabei ist. -/

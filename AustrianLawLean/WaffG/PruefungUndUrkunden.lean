@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Fristende
 Fassung: RIS, Waffengesetz 1996 (Gesetzesnummer `10006016`), geltende Fassung am 27. Dezember 2026. § 41 (`NOR40271921`), § 41a (`NOR40271922`), § 41b (`NOR40271923`), § 41c (`NOR40271926`), § 41d (`NOR40271927`), § 41e (`NOR40271928`), § 44b (`NOR40271932`), § 47 (`NOR40271946`) in Kraft ab 28. April 2026.
 
 * **Gutachten:** Wer eine Waffenbesitzkarte oder einen Waffenpass will und keine gültige Jagdkarte hat, braucht ein klinisch-psychologisches Gutachten. Ein gutes reicht fünf Jahre auch für weitere Anträge.
-* **Schlechtes Ergebnis:** Der Gutachter meldet es der Behörde. Ein neues Gutachten zählt erst nach zwölf Monaten. Nach dem zweiten schlechten gibt es zehn Jahre lang kein Papier.
+* **Schlechtes Ergebnis:** Der Gutachter meldet es der Behörde. Ein Gutachten, das innerhalb der nächsten zwölf Monate erstellt wird, zählt nie. Ist auch ein späteres schlecht, gibt es zehn Jahre lang kein Papier. Ob ein zweites schlechtes schon in den zwölf Monaten so lange sperrt, ist offen.
 * **Papier entzogen:** Binnen zwei Wochen ab Rechtskraft sind Papier und Schusswaffen abzuliefern. Die Waffen kann man auch einem Berechtigten geben.
 * **Papier mitnehmen:** Beim Führen und beim Transport muss es dabei sein. Ist es verloren oder gestohlen, ersetzt es eine Bestätigung über die Anzeige.
 
@@ -20,15 +20,15 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 * **VwGH Ra 2024/03/0017** (`ECLI:AT:VWGH:2025:RA2024030017.L02`): Das Gutachten ist »zwingende Voraussetzung«. Fehlt es, weist die Behörde den Antrag ab.
 * **VwGH 2010/03/0058** (Dokumentnummer `JWR_2010030058_20111021X04`): Bei Menschen mit Dienstwaffe darf die Behörde nicht von sich aus nach Bedenken suchen. Es müssen schon Anhaltspunkte da sein.
 * **LVwG Niederösterreich LVwG-AV-123/001-2026** (`ECLI:AT:LVWGNI:2026:LVwG.AV.123.001.2026`): Bei Gefahr im Verzug sollen die Waffen »dem bisherigen Inhaber unverzüglich entzogen werden«. Danach kann er sie nicht mehr selbst verkaufen und einem Käufer übergeben lassen (zu § 25 alte Fassung).
-* **LVwG Niederösterreich LVwG-AV-1653/001-2026** (`ECLI:AT:LVWGNI:2026:LVwG.AV.1653.001.2026`): Wer sein Papier während des Verfahrens freiwillig zurückgibt, dem kann es nicht mehr entzogen werden.
+* **LVwG Niederösterreich LVwG-AV-1653/001-2026** (`ECLI:AT:LVWGNI:2026:LVwG.AV.1653.001.2026`): Wer sein Papier während des Verfahrens freiwillig zurückgibt und ausdrücklich darauf verzichtet, dem kann es nicht mehr entzogen werden.
 * **LVwG Niederösterreich LVwG-AV-1054/001-2026** (`ECLI:AT:LVWGNI:2026:LVwG.AV.1054.001.2026`): Ein gutes Gutachten hilft nicht gegen den Entzug wegen schlechter Verwahrung. Es »beantwortet jedoch eine andere Frage«.
-* **VfGH E 2275/2025** (`ECLI:AT:VFGH:2026:E2275.2025`): Der Gesetzgeber darf es strenger behandeln, wenn jemand bei der Überprüfung nicht mitwirkt, als wenn er eine Waffe geringfügig schlecht verwahrt.
+* **VfGH E 2275/2025** (`ECLI:AT:VFGH:2026:E2275.2025`): Der Gesetzgeber darf es strenger behandeln, wenn jemand bei der Überprüfung nicht mitwirkt, als wenn er eine Waffe geringfügig schlecht verwahrt. Der VfGH hat die Behandlung der Beschwerde abgelehnt.
 
 ## Befunde
 
 * **Mit Jagdkarte kein Gutachten** (`waffg_gutachten`), auch nicht für mehr Plätze.
 * **Alle fünf Jahre überprüft, aber nicht jedes Mal zum Psychologen** (`waffg_ueberpruefung_gutachten`): Bei der Überprüfung darf die Behörde ein Gutachten nur bei bestimmten Bedenken verlangen. Läuft die erste, auf fünf Jahre befristete Karte ab, braucht man für die neue ein Gutachten, wenn das alte älter als fünf Jahre ist.
-* **Zweimal durchgefallen** (`waffg_gutachten_sperre`): Dann ist zehn Jahre lang Schluss, auch mit einem guten dritten Gutachten. So sagt es der Ausschussbericht 2025 (AB 204 BlgNR XXVIII. GP).
+* **Zweimal durchgefallen** (`waffg_gutachten_sperre`): Dann ist zehn Jahre lang Schluss, auch mit einem guten dritten Gutachten. So sagt es der Ausschussbericht 2025 (AB 204 BlgNR XXVIII. GP). Kam das zweite schon in den zwölf Monaten nach dem ersten, ist es offen.
 * **Entzogene Karte, gültige Jagdkarte** (`waffg_entziehung_abliefern`): Gewehre der Kategorie C darf man dann behalten, muss das der Behörde aber nachweisen.
 * **Der Erlös gehört dem früheren Besitzer** (`waffg_entziehung_sicherstellen`): Abgelieferte Waffen werden versteigert oder verkauft.
 * **Die Jagdkarte fällt nicht unter § 41c** (`waffg_papier_mitnehmen`), weil sie nicht nach dem Waffengesetz ausgestellt ist. Ob man sie mithaben muss, steht im Jagdgesetz des Landes.
@@ -38,6 +38,7 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 * **Zweites schlechtes Gutachten in den zwölf Monaten:** Die Behörde darf es „in einem Verfahren zur Prüfung der Verlässlichkeit nicht verwerten“. Ob es trotzdem für die Sperre von zehn Jahren zählt, sagt das Gesetz nicht. Das Modell sagt `offen`.
 * **Zwölf Monate, fünf und zehn Jahre:** Das sind keine Fristen für eine Handlung. Das Modell zählt Kalendertage ohne Verschiebung auf den nächsten Werktag. Bei den fünf Jahren zählt es bis zum Tag des Antrags; ob der Tag der Ausstellung zählt, sagt das Gesetz nicht.
 * **Vierzehn Tage „gerechnet vom Tag der Anzeige an“:** Zählt der Tag der Anzeige mit, endet die Frist einen Tag früher. Für den letzten Tag sagt das Modell `offen`.
+* **Ersatzdokument spät beantragt:** Mit dem Antrag gilt die Bestätigung bis zur Erledigung. Ob ein Antrag nach Ablauf der 14 Tage sie wieder aufleben lässt, sagt § 41c nicht. Das Modell sagt `offen`.
 * **Verdacht trotz Jagdkarte:** Ob die Behörde bei der Überprüfung auch von einem Jäger ein Gutachten verlangen darf, sagt § 41a nicht ausdrücklich. Das Modell unterscheidet hier nicht nach der Jagdkarte.
 * **Jagdkarte entzogen:** § 41b gilt nach dem Ausschussbericht nur, wenn die Waffenbehörde entzieht. Für die Jagdkarte gilt § 35 Abs 4 mit drei Monaten, siehe `WaffG.GewehreKategorieC`.
 * **Gestohlen:** § 41e nennt nur „verlorene, abgelieferte oder eingezogene“ Dokumente. § 41c Abs 2 spricht auch bei der Entfremdung vom Ersatzdokument. Das Modell gibt es deshalb auch dann.
@@ -216,18 +217,22 @@ def papierMitnehmen (nurDamit : Bool) (u : Umgang) : Bool := nurDamit && u != .z
 /-- Antrag auf ein Ersatzdokument. -/
 inductive Ersatzantrag where
   | keiner
-  | laeuft
-  /-- Rechtskräftig erledigt an diesem Tag. -/
-  | erledigt (am : Datum)
+  | laeuft (gestelltAm : Datum)
+  /-- Rechtskräftig erledigt. -/
+  | erledigt (gestelltAm erledigtAm : Datum)
   deriving DecidableEq, Repr
 
-/-- § 41c Abs 2 und § 41d Abs 2: Ersetzt die Bestätigung heute noch das Papier? Ob der vierzehnte Tag nach der Anzeige noch zählt, ist `offen` (siehe „Auslegung“).
+/-- § 41c Abs 2, § 41d Abs 2: Liegt dieser Tag in den 14 Tagen ab der Anzeige? Der vierzehnte Tag nach der Anzeige ist `offen` (siehe „Auslegung“). -/
+def inVierzehnTagen (anzeigeAm tag : Datum) : Wertung :=
+  if Datum.le tag (anzeigeAm.plusTage 13) then ja else if Datum.le tag (anzeigeAm.plusTage 14) then offen else nein
+
+/-- § 41c Abs 2 und § 41d Abs 2: Ersetzt die Bestätigung heute noch das Papier? Kam der Antrag auf Ersatz erst nach den 14 Tagen, ist es `offen` (siehe „Auslegung“).
     * @key p41c/abs2/satz2
     * @key p41d/abs2 -/
 def bestaetigungGilt (anzeigeAm heute : Datum) : Ersatzantrag → Wertung
-  | .keiner => if Datum.le heute (anzeigeAm.plusTage 13) then ja else if Datum.le heute (anzeigeAm.plusTage 14) then offen else nein
-  | .laeuft => ja
-  | .erledigt am => ofBool (Datum.le heute am)
+  | .keiner => inVierzehnTagen anzeigeAm heute
+  | .laeuft gestellt => oder (inVierzehnTagen anzeigeAm gestellt) offen
+  | .erledigt gestellt am => und (oder (inVierzehnTagen anzeigeAm gestellt) offen) (ofBool (Datum.le heute am))
 
 /-- Zustand eines Waffenpasses, einer Waffenbesitzkarte oder eines Europäischen Feuerwaffenpasses. -/
 structure Papier where
@@ -291,7 +296,7 @@ theorem waffg_gutachten_dienst :
     { ersterAntrag with sonderstellung := .heerestestung ⟨2022, 3, 1⟩ false }.gutachtenNoetig = nein ∧ { ersterAntrag with sonderstellung := .heerestestung ⟨2022, 2, 28⟩ false }.gutachtenNoetig = ja ∧ { ersterAntrag with sonderstellung := .heerestestung ⟨2010, 1, 1⟩ true }.gutachtenNoetig = nein := by
   decide +kernel
 
-/-- Befund: Nach einem schlechten Gutachten zählt ein neues erst nach zwölf Monaten. Nach dem zweiten schlechten ist zehn Jahre lang Schluss. -/
+/-- Befund: Ein Gutachten aus den zwölf Monaten nach einem schlechten zählt nie. Ist ein späteres auch schlecht, ist zehn Jahre lang Schluss. -/
 theorem waffg_gutachten_sperre :
     verwertbar ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = false ∧ verwertbar ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ = true ∧
     gesperrt ⟨2027, 3, 1⟩ ⟨2028, 5, 1⟩ ⟨2038, 5, 1⟩ = ja ∧ gesperrt ⟨2027, 3, 1⟩ ⟨2028, 5, 1⟩ ⟨2038, 5, 2⟩ = nein ∧ gesperrt ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ ⟨2030, 1, 1⟩ = offen := by
@@ -325,10 +330,10 @@ theorem waffg_papier_mitnehmen :
     papierMitnehmen true .fuehrt = true ∧ papierMitnehmen true .transportiert = true ∧ papierMitnehmen true .zuHause = false ∧ papierMitnehmen false .fuehrt = false := by
   decide
 
-/-- Befund: Ist das Papier weg, ersetzt es die Bestätigung über die Anzeige zwei Wochen lang. Mit einem Antrag auf Ersatz gilt sie bis zu dessen Erledigung. -/
+/-- Befund: Ist das Papier weg, ersetzt es die Bestätigung über die Anzeige zwei Wochen lang. Mit einem Antrag auf Ersatz in dieser Zeit gilt sie bis zu dessen Erledigung. -/
 theorem waffg_papier_verloren :
-    bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 3, 14⟩ .keiner = ja ∧ bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ .keiner = offen ∧ bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ .keiner = nein ∧ bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ .laeuft = ja ∧
-    bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ (.erledigt ⟨2027, 6, 1⟩) = ja ∧ bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ (.erledigt ⟨2027, 6, 1⟩) = nein ∧
+    bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 3, 14⟩ .keiner = ja ∧ bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ .keiner = offen ∧ bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ .keiner = nein ∧ bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ (.laeuft ⟨2027, 3, 14⟩) = ja ∧ bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ (.laeuft ⟨2027, 3, 15⟩) = offen ∧ bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ (.laeuft ⟨2027, 3, 16⟩) = offen ∧
+    bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ (.erledigt ⟨2027, 3, 8⟩ ⟨2027, 6, 1⟩) = ja ∧ bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ (.erledigt ⟨2027, 3, 8⟩ ⟨2027, 6, 1⟩) = nein ∧ bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 5, 3⟩ (.erledigt ⟨2027, 4, 5⟩ ⟨2027, 6, 1⟩) = offen ∧
     Weg.verloren.ersatz = true ∧ Weg.gestohlen.ersatz = true ∧ Weg.abgeliefertOderEingezogen.ersatz = true ∧ Weg.entzogen.ersatz = false := by
   decide +kernel
 
