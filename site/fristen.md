@@ -211,6 +211,10 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
   außer zwingende betriebliche Gründe stehen dem Zeitpunkt entgegen. Bei langer Durchrechnung (mehr als 26 Wochen) gilt: binnen vier Wochen festlegen oder binnen 13 Wochen ausgleichen
   ([§ 19f AZG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40243247/NOR40243247.html) · [Modell](AustrianLawLean/AZG/Zeitguthaben19e.lean)).
   Kollektivverträge können anderes regeln; im Landes- oder Gemeindedienst gilt das nicht.
+* **Stundenaufzeichnungen:** Einmal im Monat können Sie sie kostenlos verlangen, nachweislich, also am besten schriftlich. Solange der
+  Arbeitgeber sie nicht hergibt, läuft eine Verfallsfrist nicht weiter; eine schon abgelaufene Frist lebt dadurch nicht wieder auf
+  ([§ 26 AZG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40206209/NOR40206209.html) · [Modell](AustrianLawLean/AZG/Aufzeichnungen25.lean)).
+  Auch der Anspruch auf die Aufzeichnungen selbst kann nach dem Kollektivvertrag verfallen.
 
 **Beispiel:** Ihr Urlaubsjahr endete am 31. Dezember 2024. Am Donnerstag, 31. Dezember 2026, ist der Urlaub noch nicht verjährt, am
 1. Jänner 2027 schon.
