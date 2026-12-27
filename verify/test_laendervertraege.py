@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test der Seiten „Verträge mit anderen Ländern“ und „Rechtshilfe und Auslieferung“ (tools/laendervertraege.py)."""
+"""Test der Seiten „Verträge mit anderen Ländern“ und ihrer Themenseiten (tools/laendervertraege.py)."""
 import re
 import sys
 import unittest
@@ -81,6 +81,57 @@ class Test(unittest.TestCase):
         for nr, e in s["eintraege"].items():
             self.assertRegex(e["fundstelle"], r"^(RGBl|BGBl)\. (III )?Nr\. \d+/\d{4}$", nr)
         self.assertIn(">Thailand<", seite)
+
+    def test_alle_themenseiten(self):
+        """Je Themenseite steht jeder Vertrag des Themas genau einmal in der Tabelle oder unter „Weitere“, mit gültiger Spalte,
+        Fundstelle und Link auf der Seite."""
+        seiten = {"rechtshilfe": "rechtshilfe", "steuern": "steuervertraege", "sozial": "sozialvertraege"}
+        self.assertEqual(set(seiten), set(l.daten()["seiten"]))
+        for name, datei in seiten.items():
+            with self.subTest(name):
+                s = l.daten()["seiten"][name]
+                themen = {t["id"] for t in l.daten()["themen"] if t.get("seite") == name}
+                thema = {g["gesetzesnummer"] for g in l.zweiseitige() if l.thema_von(g) in themen}
+                self.assertEqual(set(s["eintraege"]) | set(s["weitere"]), thema)
+                self.assertEqual(set(s["eintraege"]) & set(s["weitere"]), set())
+                # Was nach dem Titelmuster zum Thema gehört, ist eingetragen oder ausdrücklich umgehängt.
+                ids = [t["id"] for t in l.daten()["themen"]]
+                for t in l.daten()["themen"]:
+                    if t["id"] in themen and "muster" in t:
+                        vorne = set(ids[:ids.index(t["id"])])
+                        for g in l.zweiseitige():
+                            if (re.search(t["muster"], g["titel"]) and g["gesetzesnummer"] not in l.daten()["zuordnung"]
+                                    and l.thema_von(g) not in vorne):
+                                self.assertIn(g["gesetzesnummer"], thema, g["titel"])
+                spalten = {c["id"] for c in s["spalten"]}
+                for nr, e in s["eintraege"].items():
+                    self.assertTrue(e["spalten"] and set(e["spalten"]) <= spalten, nr)
+                    self.assertRegex(e["fundstelle"], r"^(RGBl|BGBl)\. ((III|I) )?Nr\. \d+/\d{4}$", nr)
+                seite = l.einsetzen((ROOT / "site" / f"{datei}.md").read_text(encoding="utf-8"))
+                self.assertNotIn("<!-- THEMA", seite)
+                nummern = set(LINK.findall(seite))
+                self.assertLessEqual(thema | {m["nr"] for m in s["mehrseitig"]}, nummern)
+
+    def test_sozialseite(self):
+        s = l.daten()["seiten"]["sozial"]
+        for nr, spalte, fundstelle in [("20010327", "abkommen", "BGBl. III Nr. 154/2018"), ("10008231", "abkommen", "BGBl. Nr. 4/1969"),
+                                       ("10008451", "arbeitslos", "BGBl. Nr. 515/1979"), ("20000571", "kosten", "BGBl. III Nr. 58/2000"),
+                                       ("20012430", "durchfuehrung", "BGBl. III Nr. 198/2023")]:
+            self.assertEqual((s["eintraege"][nr]["spalten"], s["eintraege"][nr]["fundstelle"]), ([spalte], fundstelle), nr)
+        self.assertIn("20005569", s["weitere"])  # aufgehoben, das neue Abkommen mit Montenegro steht in der Tabelle
+        self.assertIn("10008988", s["weitere"])  # Kündigung 1996
+        seite = l.einsetzen((ROOT / "site" / "sozialvertraege.md").read_text(encoding="utf-8"))
+        self.assertIn("Québec: Pension", seite)
+        self.assertIn("BGBl. III Nr. 132/2012", seite)
+        self.assertNotIn("Frühere Staaten", seite)
+        # „Umfasst“ nur für Staaten außerhalb von EU, EWR und Schweiz.
+        v = {g["gesetzesnummer"]: g for g in l.zweiseitige()}
+        eu = {"Belgien", "Bulgarien", "Dänemark", "Deutschland", "Finnland", "Frankreich", "Griechenland", "Irland", "Island",
+              "Italien", "Kroatien", "Liechtenstein", "Luxemburg", "Niederlande", "Norwegen", "Polen", "Portugal", "Rumänien",
+              "Schweden", "Schweiz", "Slowakei", "Slowenien", "Spanien", "Tschechien", "Ungarn", "Zypern"}
+        for nr, e in s["eintraege"].items():
+            if "umfasst" in e:
+                self.assertNotIn(l.partner(v[nr])[0], eu, nr)
 
     def test_steuerseite(self):
         """Jeder Vertrag des Themas „Steuern und Zoll“ steht genau einmal in der Tabelle oder unter „Weitere Verträge“."""
