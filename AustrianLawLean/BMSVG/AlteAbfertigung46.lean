@@ -45,6 +45,7 @@ Abgefragt am 27. Dezember 2026 (OGH und Instanzgerichte, Justiz). Normsuche in R
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* „Gelten weiter“ (Abs 3 und 4) liest das Modell so, dass für das frühere Verhältnis die alte Abfertigung gegolten haben muss (`bmsvg_bisher_neu_bleibt_neu`).
 * Z 2 nennt weder die Auszahlung noch die Art der Beendigung; die Einschränkung kommt aus der Lehre und 9ObA78/18p.
 * Abs 3 sagt nicht, was bei unmittelbar aufeinanderfolgenden Verhältnissen beim selben Arbeitgeber ohne Zusage gilt (offen gelassen in 9ObA17/12h).
 
@@ -61,7 +62,7 @@ Die Höhe der alten Abfertigung (`AngG.AbfertigungAlt`), der Übertritt selbst (
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 46 BMSVG: alte oder neue Abfertigung | `bmsvg_neuer_arbeitgeber_neu`, `bmsvg_vereinbarung_schlaegt_ausnahme`, `bmsvg_z3_ohne_anwartschaft`, `bmsvg_konzern_nach_auszahlung_neu`
+-- Modultabelle: § 46 BMSVG: alte oder neue Abfertigung | `bmsvg_neuer_arbeitgeber_neu`, `bmsvg_vereinbarung_schlaegt_ausnahme`, `bmsvg_z3_ohne_anwartschaft`, `bmsvg_konzern_nach_auszahlung_neu`, `bmsvg_bisher_neu_bleibt_neu`
 
 namespace AustrianLawLean.BMSVG.AlteAbfertigung46
 
@@ -86,11 +87,12 @@ def konzernwechsel (konzern : Wertung) (neuesVerhaeltnis ausbezahlt durchSelbstk
 def kollektivvertrag (fortgesetzt anrechnung : Bool) (selberArbeitgeber : Wertung) (kvAm1Juli2002 : Bool) (kvRechnetAn anwartschaft : Wertung) : Wertung :=
   ((selberArbeitgeber.und kvRechnetAn).und (Wertung.ofBool (fortgesetzt && anrechnung && kvAm1Juli2002))).und anwartschaft
 
-/-- § 46 Abs 3 Schlussteil: Die Fälle Z 1 bis 3 (`fall`) lassen die alte Abfertigung nur weitergelten, wenn keine Vereinbarung nach § 47 Abs 1 vorliegt.
+/-- § 46 Abs 3 Einleitung und Schlussteil: Die Fälle Z 1 bis 3 lassen die alte Abfertigung nur „weiter“ gelten, wenn sie für das frühere Verhältnis galt
+    (`bisherAlt`) und keine Vereinbarung nach § 47 Abs 1 vorliegt.
     @key p46/abs3/s1
     @key p46/abs3/satz1 -/
-def ausnahmeAbs3 (z1 z2 z3 : Wertung) (vereinbarung47 : Bool) : Wertung :=
-  ((z1.oder z2).oder z3).und (Wertung.ofBool (!vereinbarung47))
+def ausnahmeAbs3 (z1 z2 z3 : Wertung) (bisherAlt vereinbarung47 : Bool) : Wertung :=
+  ((z1.oder z2).oder z3).und (Wertung.ofBool (bisherAlt && !vereinbarung47))
 
 /-- § 46 Abs 1 und 3: Gilt die alte Abfertigung? Beginn bis 31. Dezember 2002: ja, außer es liegt eine Vereinbarung nach § 47 vor (ab deren Stichtag). Beginn
     danach: nur nach Abs 3. Folgt das Verhältnis unmittelbar auf eines beim selben Arbeitgeber (`nahtlos`) und greift keine Ziffer, bleibt es ohne Vereinbarung
@@ -107,23 +109,23 @@ def orfAusgenommen (journalistisch : Wertung) (ersterBefristeterBeginn : Option 
   journalistisch.und (Wertung.ofBool ((ersterBefristeterBeginn.map (fun d => Datum.lt d ⟨2003, 1, 1⟩)).getD false))
 
 /-- § 46 Abs 4: Gelten für Parlamentsmitarbeiter die Regeln des AngG weiter? `ende`: Ende des früheren Dienstverhältnisses, `mitPeriodenende`: es endete mit dem
-    Ende der Gesetzgebungsperiode, `unmittelbarFolgende`: neuer Vertrag in der unmittelbar folgenden Periode. `false` heißt nur, dass Abs 4 nichts gibt.
+    Ende der Gesetzgebungsperiode, `unmittelbarFolgende`: neuer Vertrag in der unmittelbar folgenden Periode, `bisherAlt`: für das frühere galt das AngG („gelten … weiter“). `false` heißt nur, dass Abs 4 nichts gibt.
     @key p46/abs4 -/
-def parlamentsmitarbeiter (ende : Datum) (mitPeriodenende unmittelbarFolgende selbesMitglied vereinbarung47 : Bool) : Bool :=
-  Datum.lt ⟨2002, 12, 31⟩ ende && mitPeriodenende && unmittelbarFolgende && selbesMitglied && !vereinbarung47
+def parlamentsmitarbeiter (ende : Datum) (mitPeriodenende unmittelbarFolgende selbesMitglied bisherAlt vereinbarung47 : Bool) : Bool :=
+  Datum.lt ⟨2002, 12, 31⟩ ende && mitPeriodenende && unmittelbarFolgende && selbesMitglied && bisherAlt && !vereinbarung47
 
 /-- Ein neuer Arbeitgeber nach 2002 ohne Zusage, Konzern oder Kollektivvertragsfall: Abfertigung neu. Der Vertrag bis Ende 2002 bleibt alt. -/
 theorem bmsvg_neuer_arbeitgeber_neu :
-    altGilt ⟨2027, 3, 1⟩ (ausnahmeAbs3 .nein .nein .nein false) false false = .nein ∧
-    altGilt ⟨2002, 12, 31⟩ (ausnahmeAbs3 .nein .nein .nein false) false false = .ja ∧
-    altGilt ⟨2003, 1, 1⟩ (ausnahmeAbs3 .nein .nein .nein false) false false = .nein ∧
-    altGilt ⟨2003, 4, 1⟩ (ausnahmeAbs3 .nein .nein .nein false) false true = .offen ∧
+    altGilt ⟨2027, 3, 1⟩ (ausnahmeAbs3 .nein .nein .nein true false) false false = .nein ∧
+    altGilt ⟨2002, 12, 31⟩ (ausnahmeAbs3 .nein .nein .nein true false) false false = .ja ∧
+    altGilt ⟨2003, 1, 1⟩ (ausnahmeAbs3 .nein .nein .nein true false) false false = .nein ∧
+    altGilt ⟨2003, 4, 1⟩ (ausnahmeAbs3 .nein .nein .nein true false) false true = .offen ∧
     altGilt ⟨1999, 1, 1⟩ .nein true false = .nein := by decide
 
 /-- § 46 Abs 3 Z 1: Mit Zusage, Anrechnung, selbem Arbeitgeber und alter Anwartschaft gilt das alte Recht weiter; ohne Zusage, ohne Anrechnung oder ohne
     Fortsetzung nicht; ohne alte Anwartschaft ist es offen. -/
 theorem bmsvg_wiedereinstellung_beispiele :
-    altGilt ⟨2027, 3, 1⟩ (ausnahmeAbs3 (wiedereinstellung .ja true true .ja .ja) .nein .nein false) false false = .ja ∧
+    altGilt ⟨2027, 3, 1⟩ (ausnahmeAbs3 (wiedereinstellung .ja true true .ja .ja) .nein .nein true false) false false = .ja ∧
     wiedereinstellung .nein true true .ja .ja = .nein ∧ wiedereinstellung .ja true false .ja .ja = .nein ∧
     wiedereinstellung .ja false true .ja .ja = .nein ∧ wiedereinstellung .ja true true .nein .ja = .nein ∧
     wiedereinstellung .ja true true .ja .nein = .offen := by decide
@@ -142,8 +144,14 @@ theorem bmsvg_z3_ohne_anwartschaft :
 
 /-- § 46 Abs 3 Schlussteil: Eine Vereinbarung nach § 47 Abs 1 verdrängt jede der drei Ziffern. -/
 theorem bmsvg_vereinbarung_schlaegt_ausnahme :
-    ausnahmeAbs3 .ja .nein .nein true = .nein ∧ ausnahmeAbs3 .nein .ja .nein true = .nein ∧ ausnahmeAbs3 .nein .nein .ja true = .nein ∧
-    ausnahmeAbs3 .nein .ja .nein false = .ja ∧ ausnahmeAbs3 .nein .nein .ja false = .ja := by decide
+    ausnahmeAbs3 .ja .nein .nein true true = .nein ∧ ausnahmeAbs3 .nein .ja .nein true true = .nein ∧ ausnahmeAbs3 .nein .nein .ja true true = .nein ∧
+    ausnahmeAbs3 .nein .ja .nein true false = .ja ∧ ausnahmeAbs3 .nein .nein .ja true false = .ja := by decide
+
+/-- § 46 Abs 3 „gelten weiter“: Galt für das frühere Verhältnis schon die Abfertigung neu (etwa Beginn 2010), hilft keine der drei Ziffern. -/
+theorem bmsvg_bisher_neu_bleibt_neu :
+    ausnahmeAbs3 .ja .nein .nein false false = .nein ∧
+    altGilt ⟨2027, 3, 1⟩ (ausnahmeAbs3 .nein (konzernwechsel .ja true false false) .nein false false) false false = .nein ∧
+    ausnahmeAbs3 .nein .nein .ja false false = .nein := by decide
 
 /-- § 46 Abs 2: Nur wer vor 2003 befristet beim ORF begonnen hat und journalistisch oder programmgestaltend arbeitet, ist ausgenommen. -/
 theorem bmsvg_orf_beispiele :
@@ -152,8 +160,9 @@ theorem bmsvg_orf_beispiele :
 
 /-- § 46 Abs 4: Selbes Mitglied, Ende mit der Gesetzgebungsperiode nach 2002, neuer Vertrag in der unmittelbar folgenden, keine Vereinbarung. -/
 theorem bmsvg_parlamentsmitarbeiter_beispiele :
-    parlamentsmitarbeiter ⟨2024, 10, 23⟩ true true true false = true ∧ parlamentsmitarbeiter ⟨2002, 12, 31⟩ true true true false = false ∧ parlamentsmitarbeiter ⟨2003, 1, 1⟩ true true true false = true ∧
-    parlamentsmitarbeiter ⟨2024, 10, 23⟩ false true true false = false ∧ parlamentsmitarbeiter ⟨2024, 10, 23⟩ true false true false = false ∧
-    parlamentsmitarbeiter ⟨2024, 10, 23⟩ true true false false = false ∧ parlamentsmitarbeiter ⟨2024, 10, 23⟩ true true true true = false := by decide
+    parlamentsmitarbeiter ⟨2024, 10, 23⟩ true true true true false = true ∧ parlamentsmitarbeiter ⟨2002, 12, 31⟩ true true true true false = false ∧ parlamentsmitarbeiter ⟨2003, 1, 1⟩ true true true true false = true ∧
+    parlamentsmitarbeiter ⟨2024, 10, 23⟩ false true true true false = false ∧ parlamentsmitarbeiter ⟨2024, 10, 23⟩ true false true true false = false ∧
+    parlamentsmitarbeiter ⟨2024, 10, 23⟩ true true false true false = false ∧ parlamentsmitarbeiter ⟨2024, 10, 23⟩ true true true true true = false ∧
+    parlamentsmitarbeiter ⟨2024, 10, 23⟩ true true true false false = false := by decide
 
 end AustrianLawLean.BMSVG.AlteAbfertigung46

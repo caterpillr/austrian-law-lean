@@ -72,7 +72,7 @@ theorem frage_abfertigung_tod_lebensgefaehrte :
     weiterlaufen lassen. War der Vertrag im Winter nur ausgesetzt und nicht beendet, zählt sein ursprünglicher Beginn. -/
 theorem frage_abfertigung_saison_wiedereinstellung :
     AlteAbfertigung46.altGilt ⟨2027, 4, 1⟩
-      (AlteAbfertigung46.ausnahmeAbs3 (AlteAbfertigung46.wiedereinstellung .ja true true .ja .ja) .nein .nein false) false false = .ja ∧
+      (AlteAbfertigung46.ausnahmeAbs3 (AlteAbfertigung46.wiedereinstellung .ja true true .ja .ja) .nein .nein true false) false false = .ja ∧
     AlteAbfertigung46.wiedereinstellung .ja true true .ja .nein = .offen ∧
     AlteAbfertigung46.altGilt ⟨2000, 4, 1⟩ .nein false false = .ja := by decide
 
@@ -82,7 +82,7 @@ theorem frage_abfertigung_saison_wiedereinstellung :
     Kündigung verfallen, gälte für den neuen Job die Abfertigung neu. Ob die beiden Firmen rechtlich ein Konzern sind, ist hier angenommen. -/
 theorem frage_abfertigung_konzernwechsel :
     AlteAbfertigung46.altGilt ⟨2027, 3, 1⟩
-      (AlteAbfertigung46.ausnahmeAbs3 .nein (AlteAbfertigung46.konzernwechsel .ja true false false) .nein false) false false = .ja ∧
+      (AlteAbfertigung46.ausnahmeAbs3 .nein (AlteAbfertigung46.konzernwechsel .ja true false false) .nein true false) false false = .ja ∧
     AlteAbfertigung46.konzernwechsel .ja true true false = .nein ∧ AlteAbfertigung46.konzernwechsel .ja true false true = .nein := by decide
 
 /-- **Frage:** Ich habe die alte Abfertigung und fange 2027 bei einer anderen Firma an, die mit meiner jetzigen nichts zu tun hat. Nehme ich das alte Recht
@@ -90,6 +90,6 @@ theorem frage_abfertigung_konzernwechsel :
     **Antwort:** Nein. In Österreich gilt für ein neues Arbeitsverhältnis, das nach 2002 beginnt, die Abfertigung neu. Ob Sie beim Ende des alten Jobs noch
     etwas vom bisherigen Arbeitgeber bekommen, hängt davon ab, wie er endet. -/
 theorem frage_abfertigung_neuer_arbeitgeber :
-    AlteAbfertigung46.altGilt ⟨2027, 3, 1⟩ (AlteAbfertigung46.ausnahmeAbs3 .nein .nein .nein false) false false = .nein := by decide
+    AlteAbfertigung46.altGilt ⟨2027, 3, 1⟩ (AlteAbfertigung46.ausnahmeAbs3 .nein .nein .nein true false) false false = .nein := by decide
 
 end AustrianLawLean.Fragen.AbfertigungNeu
