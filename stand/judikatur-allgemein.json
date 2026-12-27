@@ -2505,6 +2505,16 @@
     },
     {
       "gesichtet": [
+        "JFR_20240304_23G00250_01@2026-12-27"
+      ],
+      "norm": "SchulunterrichtsG §71",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Widerspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [
         "JFR_09909382_08B00815_01@2026-12-27"
       ],
       "norm": "SchulunterrichtsG §3",

@@ -52,6 +52,7 @@ import AustrianLawLean.EheG.Aufteilung
 import AustrianLawLean.SPG.Betretungsverbot
 import AustrianLawLean.UStG.Veranlagung
 import AustrianLawLean.SchUG.Gegenstaende
+import AustrianLawLean.SchUG.Widerspruch
 import AustrianLawLean.FLAG.Lehrlingsfahrten
 import AustrianLawLean.FLAG.Schulfahrtbeihilfe
 import AustrianLawLean.FLAG.Familienbeihilfe
@@ -109,7 +110,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `dauer_passt_schulwiderspruch`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -137,6 +138,7 @@ inductive Zeile
   | abschleppen
   | steuerNachzahlung
   | finanzAufhebung
+  | schulwiderspruch
   | zahlungsbefehl
   | klagebeantwortung
   | versaeumungWiderspruch
@@ -252,6 +254,7 @@ def dauer : Zeile → Dauer
   | .abschleppen => .monate 6
   | .steuerNachzahlung => .monate 1
   | .finanzAufhebung => .jahre 1
+  | .schulwiderspruch => .tage 5
   | .versaeumungWiderspruch => .tage 14
   | .exekutionEinspruch => .tage 14
   | .exekutionRekurs => .tage 14
@@ -390,6 +393,7 @@ def beginn : Zeile → Beginn
   | .abschleppen => .aufforderungAbholen
   | .steuerNachzahlung => .bekanntgabe
   | .finanzAufhebung => .bekanntgabe
+  | .schulwiderspruch => .zustellungOderVerkuendung
   | .versaeumungWiderspruch => .zustellung
   | .exekutionEinspruch => .zustellung
   | .exekutionRekurs => .zustellung
@@ -443,6 +447,7 @@ def frei : Zeile → Frei
   | .geldstrafeZahlen | .steuerNachzahlung | .finanzAufhebung => .auchHeiligabend
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
   | .betretungsverbot | .beihilfeRueckwirkend => .keine
+  | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
   | .lenkerauskunft | .abschleppen | .karenzMelden | .karenzNachAblehnung | .papamonat => .offen
 
@@ -1016,6 +1021,13 @@ theorem dauer_passt_familienbeihilfe :
     (frei .beihilfeRueckwirkend).nachHeiligabend = none ∧
     FLAG.Rueckforderung.meldefristEnde AVG.Fristen.kalender2026 ⟨2027, 1, 11⟩ = some ((dauer .beihilfeMelden).ab ⟨2027, 1, 11⟩).toTag ∧
     FLAG.Rueckforderung.meldefristEnde AVG.Fristen.kalender2026 ⟨2026, 11, 24⟩ = (frei .beihilfeMelden).nachHeiligabend := by decide +kernel
+
+/-- Widerspruch gegen eine Entscheidung der Schule (§§ 71, 74 SchUG): fünf Tage, von Mittwoch, 13., bis Montag, 18. Jänner 2027; fällt der
+    fünfte Tag auf Samstag, 16. Jänner, ist es derselbe Montag. Der 24. Dezember bleibt der letzte Tag. -/
+theorem dauer_passt_schulwiderspruch :
+    SchUG.Widerspruch.fristende ⟨2027, 1, 13⟩ = .am ((dauer .schulwiderspruch).ab ⟨2027, 1, 13⟩).toTag ∧
+    SchUG.Widerspruch.fristende ⟨2027, 1, 11⟩ = .am (tagNr 2027 1 18) ∧
+    some (SchUG.Widerspruch.fristende ⟨2026, 12, 19⟩) = (frei .schulwiderspruch).nachHeiligabend.map .am := by decide +kernel
 
 /-- Der 24. Dezember bei den Behördenfristen des Nachholpakets: Er rückt das Ende auf den 28. Dezember. -/
 theorem frei_passt_nachhol_behoerde :

@@ -278,7 +278,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/BRPG/Widerspruch.lean"
+        "AustrianLawLean/BRPG/Widerspruch.lean",
+        "AustrianLawLean/SchUG/Widerspruch.lean"
       ]
     },
     {

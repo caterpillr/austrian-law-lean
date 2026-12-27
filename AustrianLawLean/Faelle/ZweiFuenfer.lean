@@ -112,22 +112,22 @@ theorem teil2_herbst :
       = .erfolgreich := by
   decide
 
-/-- Teil 3: Die Familie legt gegen die Verneinung des Aufsteigens Widerspruch ein. Zulässig am fünften
-    Tag, verfristet am sechsten, nicht per E-Mail. Mit Einbringen ist die Entscheidung der Schule außer
+/-- Teil 3: Die Familie legt gegen die Verneinung des Aufsteigens Widerspruch ein. Verkündet wurde am Mittwoch,
+    9. September 2026: zulässig bis Montag, 14. September, am 15. verfristet, nicht per E-Mail. Mit Einbringen ist die Entscheidung der Schule außer
     Kraft. Ergibt die kommissionelle Prüfung in Latein „Genügend“, ist Lena erfolgreich; bestätigt sie
     das „Nicht genügend“, bleibt sie nicht berechtigt und darf wiederholen (Höchstdauer nicht
     überschritten). -/
 theorem teil3_widerspruch :
-    zulaessigkeit .nichtAufsteigenNachWH { tage := 5 } = .zulaessig ∧
-    zulaessigkeit .nichtAufsteigenNachWH { tage := 6 } = .verfristet ∧
-    zulaessigkeit .nichtAufsteigenNachWH { tage := 3, perEMail := true } = .formfehler ∧
+    zulaessigkeit .nichtAufsteigenNachWH ⟨⟨2026, 9, 9⟩, ⟨2026, 9, 14⟩, true, false, true⟩ = .zulaessig ∧
+    zulaessigkeit .nichtAufsteigenNachWH ⟨⟨2026, 9, 9⟩, ⟨2026, 9, 15⟩, true, false, true⟩ = .verfristet ∧
+    zulaessigkeit .nichtAufsteigenNachWH ⟨⟨2026, 9, 9⟩, ⟨2026, 9, 12⟩, true, true, true⟩ = .formfehler ∧
     entscheidungInKraft true = false ∧
     nachWiderspruch ahs herbst "Latein" (.kommission .genuegend) false = .erfolgreich ∧
     nachWiderspruch ahs herbst "Latein" (.berichtigt .befriedigend) false = .erfolgreich ∧
     nachWiderspruch ahs herbst "Latein" .richtig false = .nichtBerechtigt ∧
     wiederholung (nachWiderspruch ahs herbst "Latein" .richtig false) false = .darfWiederholen ∧
     wiederholung (nachWiderspruch ahs herbst "Latein" .richtig false) true = .verbotenHoechstdauer := by
-  decide
+  decide +kernel
 
 /-- Lenas Latein-Note im Vorjahr war ebenfalls „Nicht genügend“. -/
 def juniVorjahr : Zeugnis :=
@@ -156,11 +156,11 @@ theorem teil5_drei :
     darfWiederholungspruefung ahs juniDrei = false ∧
     aufsteigen ahs juniDrei true = .nichtBerechtigt ∧
     wiederholung (aufsteigen ahs juniDrei true) false = .darfWiederholen ∧
-    zulaessigkeit .nichtAufsteigenKonferenz { tage := 4 } = .zulaessig ∧
+    zulaessigkeit .nichtAufsteigenKonferenz ⟨⟨2026, 7, 2⟩, ⟨2026, 7, 6⟩, true, false, true⟩ = .zulaessig ∧
     bekanntgabeRechtzeitig 1 = true ∧
     darfWiederholungspruefung ahs (ersetze juniDrei "Deutsch" .genuegend) = true ∧
     nachWiderspruch ahs juniDrei "Deutsch" (.berichtigt .genuegend) true = .nichtBerechtigt := by
-  decide
+  decide +kernel
 
 /-- Lenas Geburtstag. -/
 def lena : Datum := ⟨2010, 11, 3⟩
