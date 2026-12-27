@@ -2099,6 +2099,7 @@ import AustrianLawLean.Fragen.FsvgBeitragAllaussagen
 import AustrianLawLean.Fragen.FSVGPensionsfonds
 import AustrianLawLean.Fragen.FuehrerscheinKlassen
 import AustrianLawLean.Fragen.FuehrerscheinMachen
+import AustrianLawLean.Fragen.FuehrerscheinVerloren
 import AustrianLawLean.Fragen.FundUndVerjaehrung
 import AustrianLawLean.Fragen.Garagen
 import AustrianLawLean.Fragen.GaragenTechnik
@@ -2194,6 +2195,7 @@ import AustrianLawLean.Fragen.Integration
 import AustrianLawLean.Fragen.Jagd
 import AustrianLawLean.Fragen.Jagdabgaben
 import AustrianLawLean.Fragen.JagdAbschuss
+import AustrianLawLean.Fragen.JagdAbschussSbgWienKtn
 import AustrianLawLean.Fragen.Jagdgesetze
 import AustrianLawLean.Fragen.JagdGrundstueck
 import AustrianLawLean.Fragen.JagdLaender
@@ -2616,11 +2618,14 @@ import AustrianLawLean.FSG.Anhaenger2
 import AustrianLawLean.FSG.Antrag5
 import AustrianLawLean.FSG.DiagrammBefristung
 import AustrianLawLean.FSG.DiagrammProbezeit
+import AustrianLawLean.FSG.DigitalerFuehrerschein15a
+import AustrianLawLean.FSG.Duplikat15
 import AustrianLawLean.FSG.Entziehung
 import AustrianLawLean.FSG.Erteilung
 import AustrianLawLean.FSG.Fahrpruefung10
 import AustrianLawLean.FSG.Fahrpruefungsverwaltung
 import AustrianLawLean.FSG.Fuehrerschein13
+import AustrianLawLean.FSG.Fuehrerscheinregister16
 import AustrianLawLean.FSG.Geltung1
 import AustrianLawLean.FSG.Gesundheit8
 import AustrianLawLean.FSG.Gutachten
@@ -3552,8 +3557,10 @@ import AustrianLawLean.KtnHG.Anwendungsbereich
 import AustrianLawLean.KtnHG.Bewilligung
 import AustrianLawLean.KtnHG.Bewohner
 import AustrianLawLean.KtnHG.Strafen
+import AustrianLawLean.KtnJG.Abschuss
 import AustrianLawLean.KtnJG.Grund
 import AustrianLawLean.KtnJG.Jagdkarte
+import AustrianLawLean.KtnJG.Verbote
 import AustrianLawLean.KtnJG.Wildschaden
 import AustrianLawLean.KtnLSiG.Draussen
 import AustrianLawLean.KtnLSiG.Hundehaltung
@@ -4282,8 +4289,10 @@ import AustrianLawLean.SbgGVBG.Verbrauch
 import AustrianLawLean.SbgGVG.Genehmigung
 import AustrianLawLean.SbgGWO.Wahlrecht
 import AustrianLawLean.SbgGWO.Wahlvorschlag
+import AustrianLawLean.SbgJagdG.Abschuss
 import AustrianLawLean.SbgJagdG.Grund
 import AustrianLawLean.SbgJagdG.Jagdkarte
+import AustrianLawLean.SbgJagdG.Verbote
 import AustrianLawLean.SbgJagdG.Wildschaden
 import AustrianLawLean.SbgKBBG.Besuchspflicht
 import AustrianLawLean.SbgKBBG.Betrieb
@@ -6068,8 +6077,10 @@ import AustrianLawLean.WrGarG.Parkeinrichtungen
 import AustrianLawLean.WrGarG.Stellplatzverpflichtung
 import AustrianLawLean.WrGarG.Tankstellen
 import AustrianLawLean.WrGWO.Wahlrecht
+import AustrianLawLean.WrJagdG.Abschuss
 import AustrianLawLean.WrJagdG.Grund
 import AustrianLawLean.WrJagdG.Jagdkarte
+import AustrianLawLean.WrJagdG.Verbote
 import AustrianLawLean.WrJagdG.Wildschaden
 import AustrianLawLean.WrJSchG.Ausgehzeiten
 import AustrianLawLean.WrJSchG.Begriffe

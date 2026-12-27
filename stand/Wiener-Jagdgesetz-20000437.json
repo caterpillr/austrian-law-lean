@@ -243,6 +243,216 @@
         "AustrianLawLean/WrJagdG/Grund.lean"
       ],
       "land": "Wien"
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "LWI40008252",
+      "hash": "sha256:b41be039ed39b43bebe8939811c1d2ccfac13efc17dcb585142330ca62fac9e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "LWI40008254",
+      "hash": "sha256:e0f9944b71e155760d6b918d1dd25d770c1df33738b46cec89d1c1a14aa37a82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "LWI40008255",
+      "hash": "sha256:2a1bcab4fa12b4efe3a98df9bf16c9acb7d3b9e9a5bf1dd17581491d6568a29b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "LWI40008259",
+      "hash": "sha256:25e9ecccf74172ae793a1317bf0b279cf2d3840fcaff5dfb44bad9d6ffd7bd98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "LWI40008260",
+      "hash": "sha256:3c6ab41eca9e6f2fcec84730e1ecf6367008df43a5a256bb077db0b59208d202",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "LWI40008262",
+      "hash": "sha256:9d7cb924722a83f0eadde05fbd55a6f9130776621c32986dc383f70b18710618",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "LWI40008263",
+      "hash": "sha256:6c9df75d143e1dfd0d6db8e79fd030b72c94134a463c3260b8ae2b8e46d68cfd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "art": "§",
+      "nummer": "129",
+      "dokumentnummer": "LWI40013740",
+      "hash": "sha256:3fc3b3cee08ab2d03604102d7bcf89300a1b7ebfaf313236155cd94cb12a5a93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "LWI40008273",
+      "hash": "sha256:193f01c3bf8a2010b10858fa7ae572c08074f833dec2cdad43b8423435e47721",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Verbote.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "LWI40013738",
+      "hash": "sha256:eacca40deed083b6948d613405fc433c453375bc17a15bf4a09d7b946935205d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Verbote.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "LWI40014118",
+      "hash": "sha256:9cf4e1a0cfcc8ef772281241ad6c79d322e048a8ca779af3fad51cddaa7e5db1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Verbote.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "LWI40008276",
+      "hash": "sha256:bef7e34b98f09570c4e8a5e5f3dc390edf1f3620892c364ee0ac2d016f2bf94b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Verbote.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "art": "§",
+      "nummer": "90a",
+      "dokumentnummer": "LWI40011581",
+      "hash": "sha256:afe3933cdecdcca9a46a17325cc36379fc81e89a95ee73fa48f6cabd4c92beb1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Verbote.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "LWI40008265",
+      "hash": "sha256:eea68ca6a5f361f3d59d5da1bd0c95e4d7808992c4fb01a17b117fa6f6ac8b11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "130",
+      "dokumentnummer": "LWI40008316",
+      "hash": "sha256:260fe31106c0f4dc0c73e864ee71d33d512a70283738bcc54a9843ae5d6f0ea4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Abschuss.lean"
+      ]
     }
   ]
 }

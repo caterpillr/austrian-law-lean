@@ -163,6 +163,187 @@
         "AustrianLawLean/KtnJG/Grund.lean"
       ],
       "land": "Kärnten"
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LKT40020199",
+      "hash": "sha256:d4af12037b546553c47e4e2f4050187a1f976e61179cbc12d486bde947eaeb35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "LKT40012039",
+      "hash": "sha256:749f0b479bd210eea70e401d9af1d5519132fb890f91b0f5d62bfd352f726ef0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LKT40020202",
+      "hash": "sha256:89f81e1f0903804f2ca5a9984d7a619d0fb3c172e8d25d0f2776bece17cc0131",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "nummer": "57a",
+      "dokumentnummer": "LKT40015336",
+      "hash": "sha256:1d4335975cc8d8aa6602224a155486184304789d0bc72cc3b4486627b44521ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "LKT40020203",
+      "hash": "sha256:944c30247c42e1408712aad91f4dd47707b8de216f4a11b9fe8eabe0cdfa9f0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LKT40020204",
+      "hash": "sha256:c9b7e6638ab0a3878f725426ddd09dacb7d719032a29ed8ad525c89c3b18fb8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "LKT40020221",
+      "hash": "sha256:d433a0ea6402c14dcce95e6170a1244cc1fc0292c0693180a8dd4f4e0ce2c290",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Abschuss.lean",
+        "AustrianLawLean/KtnJG/Verbote.lean"
+      ]
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "LKT40020208",
+      "hash": "sha256:de40b3ff272cbda3d1681f67a8dbbd0efaf59930749238c8e03d41e1149e1879",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Verbote.lean"
+      ]
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "nummer": "61a",
+      "dokumentnummer": "LKT40012046",
+      "hash": "sha256:dcf596bfe7cd39310b754ab62ff0e06abe147cd6e0a39ac7f422fd5f31b6fd07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Verbote.lean"
+      ]
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LKT40004207",
+      "hash": "sha256:498f42ad53a46dba5b5a8b58f1522d697146fa11d82d997eb9a9d3be8590a496",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LKT40015332",
+      "hash": "sha256:ed69a3a8d45d7329f8c9070dc0150117d4445c61c48727679f082f2057b0bcfb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Abschuss.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Kärntner Jagdgesetz 2000 §57",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Abschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Kärntner Jagdgesetz 2000 §98",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Abschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Kärntner Jagdgesetz 2000 §68",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Verbote.lean"
+      ]
     }
   ]
 }

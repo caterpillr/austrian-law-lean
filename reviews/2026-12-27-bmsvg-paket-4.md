@@ -88,3 +88,7 @@ und die zwei neuen Fragen ganz gelesen und mit den im Kopf zitierten Texten der 
 verglichen; § 46 im RIS gelesen. Keine Einwände. Bestätigt ist die Lücke bei § 46 Abs 2 bis 4 (Weitergelten der
 alten Abfertigung); sie kommt in ein Folgepaket. Nicht nachgeprüft: die Suchen in der Rechtsprechung und die
 Mutation.
+
+## Gate
+
+Volles Gate am 27. Dezember 2026 auf `b224c9973`: alle Spalten 0, die Negativkontrollen waren nicht nötig und sind nicht gelaufen (kein Prüfcode geändert).
