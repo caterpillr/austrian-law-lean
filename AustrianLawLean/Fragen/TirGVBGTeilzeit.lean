@@ -58,7 +58,8 @@ theorem frage_tir_kind_achter_geburtstag :
 /-- **Frage:** Ich will ab Oktober 2026 für eine Weiterbildung meine 40 Stunden bei der Tiroler Gemeinde auf 30 senken. Geht das bei
 einer Zusage der Gemeinde? **Antwort:** Ja, ein Viertel ist die Untergrenze (§ 32d Abs 1 G-VBG); vorausgesetzt sind ein Jahr
 Dienstverhältnis, unverändertes Ausmaß seit sechs Monaten, Bezüge über der Geringfügigkeitsgrenze, ein passender Zweck und keine
-wichtigen dienstlichen Interessen dagegen. Einen Anspruch darauf gibt es nicht. -/
+wichtigen dienstlichen Interessen dagegen, außerdem eine Dauer von vier Monaten bis zwei Jahren, die Schriftform, keine laufende
+Pensionsteilzeit und bei einer früheren Bildungsteilzeit vier Jahre seit deren Antritt. Einen Anspruch darauf gibt es nicht. -/
 theorem frage_tir_bildungsteilzeit :
     Herabsetzung.bildungsteilzeit ⟨2026, 10, 1⟩ Herabsetzung.musterBildung = some .ja := by decide +kernel
 
@@ -70,17 +71,17 @@ theorem frage_tir_jubilaeum_40 :
       Zuwendungen.jubilaeumsProzent ⟨2026, 12, 1⟩ 39 true = some 0 := by decide
 
 /-- **Frage:** Meine Tiroler Gemeinde sagt, die Jubiläumszuwendung zum 35. Dienstjubiläum sei nur eine „Kann“-Leistung. Darf sie
-sie mir einfach verweigern? **Antwort:** Nein, der Oberste Gerichtshof (8 ObA 67/12d) lässt das nur zu, wenn objektive Gründe einen
+sie mir einfach verweigern? **Antwort:** Nein, der Oberste Gerichtshof (8 ObA 67/12d) lässt das grundsätzlich nur zu, wenn objektive Gründe einen
 Vertrauensverlust rechtfertigen, der einen der Belohnung unwürdig macht. -/
 theorem frage_tir_jubilaeum_kann :
     Zuwendungen.jubilaeumsAnspruch ⟨2026, 12, 1⟩ 35 false .nein = some .ja ∧
       Zuwendungen.jubilaeumsAnspruch ⟨2026, 12, 1⟩ 35 false .ja = some .nein := by decide
 
 /-- **Frage:** Ich habe meine Alterspension um 50 Monate hinausgeschoben und kündige jetzt bei der Tiroler Gemeinde. Bekomme ich 340
-Prozent Treueabgeltung? **Antwort:** Nein, höchstens 300 v. H. des Gehalts der Gehaltsstufe 2 der Dienstklasse V (§ 65a G-VBG);
+Prozent Treueabgeltung? Ich bin so lange im Dienst geblieben. **Antwort:** Nein, höchstens 300 v. H. (bei Teilzeit nur der Anteil, § 49) des Gehalts der Gehaltsstufe 2 der Dienstklasse V (§ 65a G-VBG);
 erreicht wird das schon nach 42 Monaten. Gemeint sind Beendigungen seit 2026. -/
 theorem frage_tir_treueabgeltung :
-    Zuwendungen.treueProzent ⟨2026, 12, 31⟩ 50 true = some 300 ∧ Zuwendungen.treueProzent ⟨2026, 12, 31⟩ 42 true = some 300 := by
+    Zuwendungen.treueProzent ⟨2026, 12, 31⟩ 50 50 true = some 300 ∧ Zuwendungen.treueProzent ⟨2026, 12, 31⟩ 42 42 true = some 300 := by
   decide
 
 /-- **Frage:** Ich habe am 16. September bei einer Tiroler Gemeinde angefangen. Bekomme ich das ganze Monatsentgelt für September?

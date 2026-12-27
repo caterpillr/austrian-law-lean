@@ -39,6 +39,7 @@ Nr. 11/2022 (Neuberechnung für 2018 bis 2021) ist nicht modelliert.
 * **Eine Woche:** sieben Tage nach der Leistung; das Ende verschiebt sich nach § 903 ABGB oder Art 5 EuFrÜb
   (`Regel.zivilrecht`), bei offenem Karfreitag bleibt die Spanne offen. Die Verlängerung um die Verhinderung ist in Tagen an das
   rechnerische Ende angehängt, erst dann wird verschoben.
+* **80 Stunden (Abs 10):** Gezählt werden die nach Abs 8 und 9 bewerteten (gewichteten) Stunden, nicht die geleisteten.
 * **Abs 9:** Der Text verweist für nicht Vollbeschäftigte „nach Abs. 8 erster Satz“ auf „Abs. 9 erster Satz“, also auf sich selbst;
   gemeint ist nach dem Zusammenhang Abs 8 erster Satz. Die Faktoren 1,75 und 1,25 stehen im Text und werden gerechnet.
 * **Bereitschaft bei nicht Vollbeschäftigten:** Die Minderung um 0,5 und 0,25 steht in Abs 8. Ob sie auch für die Faktoren des
@@ -46,7 +47,8 @@ Nr. 11/2022 (Neuberechnung für 2018 bis 2021) ist nicht modelliert.
 
 ## Rechtsprechung
 
-Abfrage (RIS, 27. 12. 2026) zu ‚G-VBG 2012‘ § 29: nicht ausgewertet; keine Entscheidung zitiert.
+Suche in den Entscheidungstexten der Justiz (RIS, 27. 12. 2026): ‚Gemeinde-Vertragsbedienstetengesetz 2012 Tirol Überstunden‘
+0 Treffer.
 
 ## Befunde
 
@@ -202,7 +204,7 @@ example : ausgleichBisMonat 2026 6 = (2026, 12) ∧ ausgleichBisMonat 2026 7 = (
     ausgleichBisMonat 2026 12 = (2027, 6) := by decide
 
 /-- Faktoren der Ärzte: die Grundwerte, die Minderung in Bereitschaft und die Werte mit Pauschale. -/
-theorem faktoren :
+theorem tir_arzt_faktoren :
     faktor ⟨2026, 1, 1⟩ .krankenanstalt ⟨true, false, 0⟩ = some 200 ∧
       faktor ⟨2026, 1, 1⟩ .krankenanstalt ⟨false, false, 0⟩ = some 150 ∧
       faktor ⟨2026, 1, 1⟩ .krankenanstalt ⟨true, false, 1⟩ = some 150 ∧

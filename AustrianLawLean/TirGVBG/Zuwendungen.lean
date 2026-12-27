@@ -14,7 +14,7 @@ Gehalt ist Eingabe.
 Kinderzulage“ des Auszahlungsmonats; ohne ununterbrochenen Anspruch auf das volle Entgelt „nur der entsprechende Teil“; bei
 Beendigung im Monat des Ausscheidens fällig.
 **§ 50 (LTI40032236).** Abs 1: Anspruch ab „dem Tag des Dienstantrittes“. Abs 3: endet mit dem Dienstverhältnis; bei Verschulden
-des Dienstgebers am Austritt Fortzahlung bis zum Ablauf der Zeit, „ohne“ Einrechnung anderer Einkünfte in den ersten drei Monaten.
+des Dienstgebers am Austritt Fortzahlung bis zum Ablauf der Zeit; für die ersten drei Monate „hat die Einrechnung zu unterbleiben“.
 Abs 4: für einen Teil des Monats „auf jeden Kalendertag der verhältnismäßige Teil“. Abs 5: gilt für die Kinderzulage.
 **§ 65 (LTI40055645, seit 1. September 2026).** „kann“ aus Anlass der Vollendung von 25, 35 und 45 Dienstjahren gewährt werden:
 „200 v. H.“, „400 v. H.“ und „100 v. H.“ des Monatsentgelts und der Kinderzulage; die für 45 Jahre auch beim Ausscheiden „nach
@@ -40,8 +40,9 @@ Dienstverhältnisse ab dem 1. September 2026 gilt die neue Anrechnung (§ 157 Ab
 
 * **Halbe Cent:** Wie zu runden ist, sagt der Text nicht; die Funktionen runden ab.
 * **Basis der Jubiläumszuwendung:** Die Hundertsätze werden auf die Summe aus Monatsentgelt und Kinderzulage angewendet.
-* **Anteil nach § 38 Satz 2:** nach Kalendertagen des Vierteljahres.
+* **Anteil nach § 38 Satz 2:** im Verhältnis des zustehenden zum vollen Entgelt (bei ganzen Ausfallstagen nach Kalendertagen).
 * **§ 50 Abs 4:** Nenner sind die Kalendertage des Monats.
+* **§ 65a, Teilzeit:** § 49 Satz 2; welche Wochendienstzeit maßgeblich ist, ist Eingabe.
 * **§ 65a, weitere Monate:** Sie zählen ab dem zwölften Monat nach dem frühestmöglichen Zeitpunkt; unter zwölf Monaten besteht
   kein Anspruch.
 * **§ 99, „bzw.“:** Gibt es eine Person der ersten Gruppe, gehen die Vollwaisen leer aus; gibt es beide, ist offen, ob sie
@@ -50,7 +51,7 @@ Dienstverhältnisse ab dem 1. September 2026 gilt die neue Anrechnung (§ 157 Ab
 ## Rechtsprechung
 
 * OGH 27. 11. 2012, 8 ObA 67/12d (ECLI:AT:OGH0002:2012:008OBA00067.12D.1127.000), zu § 65 G-VBG 2012 und § 17 G-VBG 2001
-  (35-jähriges Dienstjubiläum): Der Dienstgeber darf die Zuwendung trotz „kann“ nur verweigern, wenn objektive Gründe einen
+  (35-jähriges Dienstjubiläum): Der Dienstgeber darf die Zuwendung trotz „kann“ grundsätzlich nur verweigern, wenn objektive Gründe einen
   Vertrauensverlust rechtfertigen, der den Bediensteten einer Belohnung für treue Dienste unwürdig macht; »Die Gewährung fällt
   daher nicht in das freie Ermessen des Dienstgebers.« (Entscheidungstext, Punkt 5.1).
 * RS0038209 (zuletzt 8 ObA 67/12d): »Die Nebengebühren der Jubiläumszuwendung sind nach freiem Ermessen zu gewähren ("Kann").«
@@ -95,20 +96,23 @@ open AustrianLawLean.Grundlagen.Wertung
 
 /-! ## § 38 -/
 
-/-- § 38 Satz 1 und 2: Sonderzahlung für ein Vierteljahr mit `quartalstage` Kalendertagen, davon `tage` mit vollem Anspruch;
-abgerundet. `none` vor 2012.
+/-- § 38 Satz 1 und 2: Sonderzahlung für ein Vierteljahr. `bezogen` und `voll`: das für das Vierteljahr zustehende Entgelt und das
+bei ununterbrochenem vollem Anspruch zustehende (gleiche Einheit, etwa Cent oder Kalendertage); so zählen auch Zeiten mit
+gekürztem Entgelt anteilig. Abgerundet. `none` vor 2012.
 @key 20000488/p38 -/
-def sonderzahlung (stichtag : Datum) (monatsentgelt kinderzulage tage quartalstage : Nat) : Option Nat :=
+def sonderzahlung (stichtag : Datum) (monatsentgelt kinderzulage bezogen voll : Nat) : Option Nat :=
   if Datum.lt stichtag ⟨2012, 1, 1⟩ then none
-  else some ((monatsentgelt + kinderzulage) * min tage quartalstage / (2 * quartalstage))
+  else some ((monatsentgelt + kinderzulage) * min bezogen voll / (2 * voll))
 
 /-- § 38 Satz 3: Fälligkeitsmonat bei Beendigung ist der Monat des Ausscheidens. -/
 def faelligBeiEnde (austritt : Datum) : Nat × Nat := (austritt.jahr, austritt.monat)
 
 /-! ## § 50 -/
 
-/-- § 50 Abs 1, 3, 4: Monatsentgelt für den Monat (`jahr`, `monat`) bei Dienstantritt `antritt` und Ende `ende` des
-Dienstverhältnisses (letzter Tag). `none` vor 2012.
+/-- § 50 Abs 1, 3, 4: Monatsentgelt für den Monat (`jahr`, `monat`) bei Dienstantritt `antritt`; `ende` ist der letzte
+Tag des Anspruchs: das Ende des Dienstverhältnisses, bei Verschulden des Dienstgebers am Austritt (Abs 3 Satz 2) der Tag, bis zu
+dem es durch Zeitablauf oder Kündigung hätte dauern müssen. `monatsentgelt` ist bei Teilzeit schon der Teil nach § 49. `none`
+vor 2012.
 @key 20000488/p50/abs1
 @key 20000488/p50/abs4 -/
 def monatsanteil (monatsentgelt jahr monat : Nat) (antritt ende : Datum) : Option Nat :=
@@ -156,12 +160,20 @@ def jubilaeumsAnspruch (monat : Datum) (jahre : Nat) (ausscheiden : Bool) (unwue
 
 /-! ## § 65a -/
 
-/-- § 65a: Hundertsatz der Treueabgeltung: `monate` späterer Inanspruchnahme nach dem frühestmöglichen Zeitpunkt,
+/-- § 65a: Hundertsatz der Treueabgeltung: `monate` späterer Inanspruchnahme nach dem frühestmöglichen Zeitpunkt, `verbleib`
+Monate längeren Verbleibs im Dienstverhältnis (mindestens ein Jahr),
 `durchVbOderEinvernehmen`: Ende durch Kündigung des Bediensteten oder einvernehmliche Auflösung. `none` vor 2026.
 @key 20000488/p65a -/
-def treueProzent (ende : Datum) (monate : Nat) (durchVbOderEinvernehmen : Bool) : Option Nat :=
+def treueProzent (ende : Datum) (monate verbleib : Nat) (durchVbOderEinvernehmen : Bool) : Option Nat :=
   if Datum.lt ende ⟨2026, 1, 1⟩ then none
-  else some (if durchVbOderEinvernehmen && decide (12 ≤ monate) then min 300 (150 + 5 * (monate - 12)) else 0)
+  else some (if durchVbOderEinvernehmen && decide (12 ≤ monate) && decide (12 ≤ verbleib) then min 300 (150 + 5 * (monate - 12)) else 0)
+
+/-- § 65a mit § 49 Satz 2: Betrag, abgerundet; `gehaltV2` ist das Gehalt der Gehaltsstufe 2 der Dienstklasse V, bei Teilzeit
+gebührt der der Wochendienstzeit (`stunden` von `voll`) entsprechende Teil.
+@key 20000488/p49 -/
+def treueBetrag (prozent gehaltV2 stunden voll : Nat) : Nat := prozent * gehaltV2 * stunden / (100 * voll)
+
+example : treueBetrag 300 300000 40 40 = 900000 ∧ treueBetrag 300 300000 20 40 = 450000 := by decide
 
 /-! ## § 99 -/
 
@@ -216,14 +228,15 @@ example : jubilaeumsBetrag 200 300000 20000 100 = 640000 ∧ jubilaeumsBetrag 20
 
 /-- Bei Kündigung durch den Bediensteten: 150 v. H. ab zwölf Monaten, 300 v. H. ab 42. -/
 theorem treue_deckel_grenze :
-    treueProzent ⟨2026, 1, 1⟩ 11 true = some 0 ∧ treueProzent ⟨2026, 1, 1⟩ 12 true = some 150 ∧
-      treueProzent ⟨2026, 1, 1⟩ 13 true = some 155 ∧ treueProzent ⟨2026, 1, 1⟩ 41 true = some 295 ∧
-      treueProzent ⟨2026, 1, 1⟩ 42 true = some 300 ∧ treueProzent ⟨2026, 1, 1⟩ 43 true = some 300 ∧
-      treueProzent ⟨2026, 1, 1⟩ 42 false = some 0 ∧ treueProzent ⟨2025, 12, 31⟩ 42 true = none := by decide
+    treueProzent ⟨2026, 1, 1⟩ 11 12 true = some 0 ∧ treueProzent ⟨2026, 1, 1⟩ 12 12 true = some 150 ∧
+      treueProzent ⟨2026, 1, 1⟩ 13 12 true = some 155 ∧ treueProzent ⟨2026, 1, 1⟩ 41 41 true = some 295 ∧
+      treueProzent ⟨2026, 1, 1⟩ 42 42 true = some 300 ∧ treueProzent ⟨2026, 1, 1⟩ 43 43 true = some 300 ∧
+      treueProzent ⟨2026, 1, 1⟩ 50 11 true = some 0 ∧
+      treueProzent ⟨2026, 1, 1⟩ 42 42 false = some 0 ∧ treueProzent ⟨2025, 12, 31⟩ 42 42 true = none := by decide
 
 /-- Mehr Monate bringen nie weniger. -/
-theorem treue_monoton (e : Datum) (b : Bool) (m n x y : Nat) (h : m ≤ n) (hx : treueProzent e m b = some x)
-    (hy : treueProzent e n b = some y) : x ≤ y := by
+theorem treue_monoton (e : Datum) (b : Bool) (v m n x y : Nat) (h : m ≤ n) (hx : treueProzent e m v b = some x)
+    (hy : treueProzent e n v b = some y) : x ≤ y := by
   unfold treueProzent at hx hy
   split at hx
   · simp at hx
@@ -233,11 +246,11 @@ theorem treue_monoton (e : Datum) (b : Bool) (m n x y : Nat) (h : m ≤ n) (hx :
     subst hx hy
     cases b
     · simp
-    · simp only [Bool.true_and, decide_eq_true_eq]
+    · simp only [Bool.true_and, Bool.and_eq_true, decide_eq_true_eq]
       split <;> split <;> omega
 
 example : 155 ≤ 300 :=
-  treue_monoton ⟨2026, 1, 1⟩ true 13 50 155 300 (by omega) (by decide) (by decide)
+  treue_monoton ⟨2026, 1, 1⟩ true 12 13 50 155 300 (by omega) (by decide) (by decide)
 
 /-- Ohne Unwürdigkeit besteht zum 35. Jubiläum ein Anspruch, mit ihr keiner; beim Ausscheiden nach 40 Jahren ist es offen. -/
 theorem tir_jubilaeum_anspruch :
