@@ -129,8 +129,8 @@ def tageszeit (sa su uhrzeit : Nat) : Tageszeit :=
   else if uhrzeit = su + 90 ∨ uhrzeit + 90 = sa then .grenze
   else .tag
 
-/-- § 40 Abs 1 lit e mit Abs 2, 2a, 3 und § 39 Abs 1: Ist das Nachstellen verboten? `ausnahme` sagt, ob eine Verordnung oder
-    Bewilligung greift; kümmerndes und krankes Wild darf auch zur Nachtzeit erlegt werden. `none` vor dem 20. August 2024.
+/-- § 40 Abs 1 lit e mit Abs 2, 2a, 3 und § 39 Abs 1: Ist das Nachstellen verboten? `ausnahme` sagt, ob eine Verordnung, eine
+    Bewilligung oder ein Auftrag der Behörde nach § 52 greift; kümmerndes und krankes Wild darf auch zur Nachtzeit erlegt werden. `none` vor dem 20. August 2024.
     @key 10000088/p40/abs1/lite
     @key 10000088/p39/abs1/satz1 -/
 def nachtjagdVerboten (d : Datum) (wild : Wild) (zeit : Tageszeit) (ausnahme : Bool) (kuemmerndOderKrank : Wertung) :

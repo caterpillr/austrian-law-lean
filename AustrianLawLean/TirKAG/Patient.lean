@@ -402,6 +402,7 @@ Funktion). Binnen sechs Wochen (42 Tage) kann noch untersagt werden; erst danach
 gedeckt (*Lesart*: der Wortlaut ‚kann begonnen werden, soweit dies ... nicht binnen sechs Wochen ... untersagt wird‘ lässt auch den
 Beginn vor Fristende zu, deshalb dort `offen`). Fällt der 42. Tag auf einen freien Tag, ist auch die Zeit bis nach dem verschobenen
 Tag `offen`.
+**Annahme:** Ein Ausnahmefall im öffentlichen Interesse nach Satz 1 liegt vor; das prüft die Funktion nicht.
 Bei Einlangen vor dem 1. Mai 2020 bleibt es `offen` (die COVID-Unterbrechung von Verwaltungsfristen ist nicht geprüft).
 @key 20000190/p38/abs5 -/
 def beginnAusserhalb (angezeigt untersagt : Bool) (einlangen beginn : Datum) (k : Fristkalender) : Wertung :=

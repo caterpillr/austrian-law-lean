@@ -86,3 +86,13 @@ bei der entfallenen Übertretung).
 | 17 | Behoben: bei Einlangen vor dem 1. Mai 2020 `offen`. |
 | 18 | Keine Zeile auf den Übersichtsseiten: es sind Fristen und Beträge eines einzelnen Landes rund um Spitalsrechnungen; als Ergänzung offen. |
 | 19 | Behoben: der Schlüssel `p59/lite` ist entfernt. |
+
+## Nachtrag: Schlussprüfung (27. 12. 2026)
+
+Alle Definitionen und Aussagen beider Pakete wurden nach der Erledigung noch einmal gegen den Wortlaut gelesen.
+
+| Fund | Was geschah |
+|---|---|
+| `Betrieb.anzeigeRechtzeitig` gab für gemeinnützige private Anstalten `offen`; § 59 lit f gilt für alle privaten | Behoben, mit zwei Fällen in `anzeige_privat_grenze`. |
+| `Patient.beginnAusserhalb` setzt den Ausnahmefall nach § 38 Abs 5 Satz 1 still voraus | Als Annahme im Docstring genannt. |
+| `TirJagdG.Verbote.nachtjagdVerboten`: `ausnahme` nannte den Auftrag nach § 52 nicht | Im Docstring ergänzt. |

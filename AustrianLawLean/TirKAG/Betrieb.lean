@@ -275,8 +275,8 @@ theorem genehmigung_faelle :
       genehmigungZuErteilen ⟨2019, 1, 7⟩ .verzichtOeffentlichkeitsrecht .nein = .offen := by
   decide +kernel
 
-/-- § 59 lit f: Ob eine private Anstalt rechtzeitig angezeigt hat: die Unterbrechung einen, die Auflassung drei Monate vorher. `offen`
-für nicht private Anstalten, für Vorgänge, die lit f nicht nennt, und vor dem 1. Jänner 2020.
+/-- § 59 lit f: Ob eine private Anstalt (auch eine gemeinnützige) rechtzeitig angezeigt hat: die Unterbrechung einen, die Auflassung drei Monate vorher. `offen`
+für öffentliche Anstalten, für Vorgänge, die lit f nicht nennt, und vor dem 1. Jänner 2020.
 Liegt die Anzeige nur dann rechtzeitig, wenn ein vorausgehender freier Tag als letzter Anzeigetag auf den nächsten
 Werktag verschoben wird, ist das Ergebnis `offen` (Rückwärtsfrist, keine Regel im Gesetz).
 @key 20000190/p59/litf -/
@@ -286,7 +286,7 @@ def anzeigeRechtzeitig (art : Anstaltsart) (v : Vorgang) (anzeige beginn : Datum
     if Datum.le anzeige letzter then .ja
     else if handlungRechtzeitig letzter anzeige none k == .offen then .offen
     else .nein
-  if Datum.lt anzeige stichtagAb || art != .privat then .offen
+  if Datum.lt anzeige stichtagAb || art == .oeffentlich then .offen
   else match v with
     | .unterbrechung => pruefe 1
     | .auflassung => pruefe 3
@@ -298,6 +298,8 @@ theorem anzeige_privat_grenze :
       anzeigeRechtzeitig .privat .auflassung ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ kalender2026 = .ja ∧
       anzeigeRechtzeitig .privat .auflassung ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ kalender2026 = .offen ∧
       anzeigeRechtzeitig .privat .auflassung ⟨2026, 3, 3⟩ ⟨2026, 6, 2⟩ kalender2026 = .nein ∧
+      anzeigeRechtzeitig .privatGemeinnuetzig .auflassung ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ kalender2026 = .ja ∧
+      anzeigeRechtzeitig .privatGemeinnuetzig .auflassung ⟨2026, 3, 3⟩ ⟨2026, 6, 2⟩ kalender2026 = .nein ∧
       anzeigeRechtzeitig .privat .verzichtOeffentlichkeitsrecht ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ kalender2026 = .offen ∧
       anzeigeRechtzeitig .oeffentlich .auflassung ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ kalender2026 = .offen := by
   decide +kernel
