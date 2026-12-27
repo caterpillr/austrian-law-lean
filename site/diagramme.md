@@ -65,6 +65,10 @@ Abläufe und Zusammenhänge als Bild. Die Diagramme zeigen, was das Modell rechn
     <b>Ärger mit der Polizei</b>
     <span>Wo kann ich mich beschweren, und bis wann? Entscheidungsbaum zu den §§ 88 bis 90 des Sicherheitspolizeigesetzes.</span>
   </a>
+  <a class="entry-card" href="diagramme/polizei-schuss.html">
+    <b>Wann darf die Polizei schießen?</b>
+    <span>Entscheidungsbaum zu Schüssen auf Menschen: §§ 7 und 8 des Waffengebrauchsgesetzes und das Recht auf Leben.</span>
+  </a>
   <a class="entry-card" href="diagramme/kurzzeitvermietung.html">
     <b>Kurzzeitvermietung der Eigentumswohnung</b>
     <span>Darf ich meine Wohnung in Wien über Airbnb vermieten? Entscheidungsbaum mit den Fragen zum Haus und zur Bauordnung.</span>

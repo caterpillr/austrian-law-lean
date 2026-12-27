@@ -85,7 +85,7 @@ Entscheidungen. Keine davon ist ein Rechtssatz oder betrifft § 2 Abs 2.
 * Der Schmerzengeldausschluss als Betrag: Das Modell führt Schmerzengeld nicht.
 * Die Herkunft der Deckung (Versicherung oder Hilfeleistung nach dem VOG) wird nicht getrennt; es gibt nur die Summe `gedecktCent`.
 * § 2 Abs 3: Die Verordnung nach § 7 AHG ist nicht eingelesen; ihr Ausgang ist die Wertung `fremderStaatAusgeschlossen`.
-* Welche Maßnahmen das Waffengebrauchsgesetz 1969 nennt (§ 1): nur als Wertung eingegeben.
+* Welche Maßnahmen das Waffengebrauchsgesetz 1969 nennt (§ 1): nur als Wertung eingegeben; das Gesetz selbst steht in `WaffGG.Waffengebrauch`.
 * Die Ersatzpflicht bei Zwang im Strafvollzug und im Zollbereich (§ 15), samt ihrem Ausschluss in § 15 Abs 2.
 * § 3 (Anspruchsübergang auf den Bund, Rückersatz der Organe), § 4 (Mitteilung von Versicherungsansprüchen, Rückersatz) und
   § 17 Abs 1 (nur für Zwangsausübung ab dem 1. 1. 1989).

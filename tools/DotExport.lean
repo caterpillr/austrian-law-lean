@@ -11,6 +11,7 @@ import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
 import AustrianLawLean.SPG.DiagrammAusweis
 import AustrianLawLean.AZG.DiagrammUeberstunden
 import AustrianLawLean.SPG.DiagrammBeschwerde
+import AustrianLawLean.WaffGG.DiagrammSchuss
 import AustrianLawLean.UrlG.DiagrammKrankImUrlaub
 import AustrianLawLean.SPG.DiagrammFingerabdruecke
 import AustrianLawLean.StPO.DiagrammAblauf
@@ -93,6 +94,7 @@ def beispiele : List (String × Diagramm) :=
     ("fingerabdruecke-pflicht", SPG.DiagrammFingerabdruecke.pflichtDiagramm),
     ("fingerabdruecke-loeschung", SPG.DiagrammFingerabdruecke.loeschDiagramm),
     ("polizei-beschwerde", SPG.DiagrammBeschwerde.diagramm),
+    ("polizei-schuss", WaffGG.DiagrammSchuss.diagramm),
     ("gericht-welches", Gerichte.Diagramm.gerichtDiagramm) ]
 
 def main (args : List String) : IO Unit := do

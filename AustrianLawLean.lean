@@ -1531,6 +1531,7 @@ import AustrianLawLean.Faelle.Feuerwehreinsatz
 import AustrianLawLean.Faelle.FingerabdrueckeNachAnzeige
 import AustrianLawLean.Faelle.Flaechenwidmung
 import AustrianLawLean.Faelle.FlexCo
+import AustrianLawLean.Faelle.FluchtVorKontrolle
 import AustrianLawLean.Faelle.Freiwilligenjahr
 import AustrianLawLean.Faelle.Fremdenrecht
 import AustrianLawLean.Faelle.FuehrerscheinNachKrankheit
@@ -2272,6 +2273,7 @@ import AustrianLawLean.Fragen.PolizeiBefugnisse
 import AustrianLawLean.Fragen.PolizeiDaten
 import AustrianLawLean.Fragen.PolizeiStrafenBeschwerden
 import AustrianLawLean.Fragen.PolizeistrafTatbestaende
+import AustrianLawLean.Fragen.PolizeiWaffen
 import AustrianLawLean.Fragen.PraemienAllaussagen
 import AustrianLawLean.Fragen.Privatstiftung
 import AustrianLawLean.Fragen.Produkthaftung
@@ -5559,6 +5561,10 @@ import AustrianLawLean.WaffG.Registrierung
 import AustrianLawLean.WaffG.Verlaesslichkeit
 import AustrianLawLean.WaffG.Vorlaeufig
 import AustrianLawLean.WaffG.Waffenverbot
+import AustrianLawLean.WaffGG.DiagrammSchuss
+import AustrianLawLean.WaffGG.HundUndEinheit
+import AustrianLawLean.WaffGG.Lebensgefahr
+import AustrianLawLean.WaffGG.Waffengebrauch
 import AustrianLawLean.WAG.Aufzeichnung
 import AustrianLawLean.WAG.Beratung
 import AustrianLawLean.WAG.Kosten
