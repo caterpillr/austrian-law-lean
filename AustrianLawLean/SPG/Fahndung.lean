@@ -13,7 +13,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Rechtsprechung
 
-Gesucht in der Judikatur des OGH und des VwGH nach § 24 SPG.
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach § 24 SPG; beim VfGH gab es keinen Treffer.
 
 * **VwGH 2000/01/0018** (Dokumentnummer `JWR_2000010018_20010130X02`): Bei der Fahndung geht es »lediglich um die Ermittlung des Aufenthaltsortes eines Menschen, nach dem gesucht wird«. Wer vor den Beamten steht, dessen Daten sie nur abfragen, nach dem wird nicht gefahndet.
 * **VwGH 2007/05/0266** (Dokumentnummer `JWR_2007050266_20090430X02`): Die Fahndung wegen einer Festnahmeanordnung »ist auch eine Aufgabe im Rahmen der Vorbeugung gerichtlich strafbarer Handlungen«.

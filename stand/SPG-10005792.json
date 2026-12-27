@@ -45,8 +45,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/SPG/Normverdeutlichung.lean",
-        "AustrianLawLean/Faelle/StreitInDerWohnung.lean"
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
+        "AustrianLawLean/SPG/Normverdeutlichung.lean"
       ]
     },
     {
@@ -671,8 +671,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
-        "AustrianLawLean/SPG/Festnahme.lean",
-        "AustrianLawLean/Altersgrenzen/Uebersicht.lean"
+        "AustrianLawLean/Altersgrenzen/Uebersicht.lean",
+        "AustrianLawLean/SPG/Festnahme.lean"
       ]
     },
     {
@@ -906,6 +906,558 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/SPG/Sportveranstaltung.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "53a",
+      "dokumentnummer": "NOR40263020",
+      "hash": "sha256:5a4f722a1c376194c5d12fba1b5c006463060b8ceae8fcaedccceb328f0467ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Analysedateien.lean",
+        "AustrianLawLean/SPG/Polizeidateien.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "58d",
+      "dokumentnummer": "NOR40202131",
+      "hash": "sha256:df76721dc7c5db92cea92e51310643e666ce659d0bdf7677e080b3633137d747",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Analysedateien.lean",
+        "AustrianLawLean/SPG/Polizeidateien.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40271216",
+      "hash": "sha256:e95cb276fd1f315f79ad3d20827e47d25c21dc679f57b23349b55a023b85c6ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Datenuebermittlung.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40202111",
+      "hash": "sha256:2f008f026a7a0857c72e559ba228d042e009d98e2d0e6b44b7ad2fad0298d01b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Datenverarbeitung.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40202112",
+      "hash": "sha256:1a69d92dca0dbf0cb70bcf487030a7526bcfdc3b2fedf9abb5a4294cbb62dd5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Datenverarbeitung.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "53b",
+      "dokumentnummer": "NOR40202119",
+      "hash": "sha256:fc0e928918f8766fa10983bd74b3993a04504c4335ca54e320566a5f3af01afc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Datenverarbeitung.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40271546",
+      "hash": "sha256:9c256727eaf2f3d2dd8ed26e1705ebd6195749eb8a7a466b07afed0a3d17e0b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Datenverarbeitung.lean",
+        "AustrianLawLean/SPG/Telekomauskunft.lean",
+        "AustrianLawLean/SPG/Videoueberwachung.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40263022",
+      "hash": "sha256:2070a473dd55d8bbde8b2474f19436da0a7a8a5dd13070bcfd12c5abb97d93ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Informationssammlung.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40263023",
+      "hash": "sha256:6c05bbba9acf4b3e244152d9ef12b28150fb7abef1002226c9db4511360ecd26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Informationssammlung.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40263021",
+      "hash": "sha256:559de8b17a7ba95a25a131d126bc9abcc88a52b3f4e796430e46443077bf0f96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Kennzeichenerfassung.lean",
+        "AustrianLawLean/SPG/VerdeckteErmittlung.lean",
+        "AustrianLawLean/SPG/Videoueberwachung.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "58e",
+      "dokumentnummer": "NOR40263024",
+      "hash": "sha256:4995631eb41332af61eedb189cc3966d4284130de27843ff9c37177a2bc554b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Polizeidateien.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "58a",
+      "dokumentnummer": "NOR40202128",
+      "hash": "sha256:af56baaacdd6f1508ff1a322791882c36c4b9c31f53398bf184e5bc5b4924878",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Polizeidateien.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "58b",
+      "dokumentnummer": "NOR40202129",
+      "hash": "sha256:871d03921ad5eab70ea583f9b75dc213b7f8c2a36e096416d6428b0f51e89d79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Polizeidateien.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40202134",
+      "hash": "sha256:56162527d7242debdb32b0d8ad78bd0e5fb04f6d9bd4ab59fc878e0ec0492156",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Polizeidateien.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "58c",
+      "dokumentnummer": "NOR40235185",
+      "hash": "sha256:3c859dbf41e5b1f2e31d4e52d11ca04ec741e31bd929629db0e397168a50b781",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Polizeidateien.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40202133",
+      "hash": "sha256:d5ab03d398ed2b9c0d75cba61eaa4caa24c6c2b5703918681ddbb468d543267a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Richtigstellung.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40202135",
+      "hash": "sha256:17518e18d4f735d0f61e63284195e9b8a075c13560f75b463b93a8cdb6234379",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Richtigstellung.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40263025",
+      "hash": "sha256:7e9346cace6e77bb01bd56c16dba242534cb4897606fe4b9c809bfac001798a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Richtigstellung.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40202122",
+      "hash": "sha256:9d302410bd4740211c18b9cb136a51ab111519507f9e42183ea36640af68f021",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Sicherheitsueberpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "55a",
+      "dokumentnummer": "NOR40202123",
+      "hash": "sha256:f6c8073b8728e5bbb366d9d1994448ecaacc0423417ce0ab99813642dcba81d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Sicherheitsueberpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "55b",
+      "dokumentnummer": "NOR40202124",
+      "hash": "sha256:fbf818568f72ff524450764f452918a92fd6de34215c5931cf0ab4b6ea3ba72d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Sicherheitsueberpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "55c",
+      "dokumentnummer": "NOR40093241",
+      "hash": "sha256:a3317d7cfa5d2750fd86558e6aeb2c8d3c328da5bcaab8ae5b89ddeed269c572",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Sicherheitsueberpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "54a",
+      "dokumentnummer": "NOR40093237",
+      "hash": "sha256:fdfe0b4f9eb17a94d56977f74a23417e81bc56c53762f8773a12fe25c3120177",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/VerdeckteErmittlung.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "54b",
+      "dokumentnummer": "NOR40202121",
+      "hash": "sha256:e526c13293cf0122f83d82c1958d8b5973ced510766ead026a8da7a658686ce4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/VerdeckteErmittlung.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40202137",
+      "hash": "sha256:5155ee1e29a5725449a8416cdc763beb7cf92de179a4ef1d0166db09e0be1de7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Erkennungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40239009",
+      "hash": "sha256:d50885cf0f931428d5afee8312a1f0858dbe8207e78247594aebbe8541658779",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Erkennungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "65a",
+      "dokumentnummer": "NOR40032763",
+      "hash": "sha256:9082904e087f899845c07695c29ef7e18e15614e49797b236ae7f547abd82589",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Erkennungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR12063368",
+      "hash": "sha256:21dd445f8c790d6c10f24f82eff71c946a0d202512c5ab530c51732dfd0a1a43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Erkennungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40185367",
+      "hash": "sha256:1438aa42a5fd83affadfc9dd79ff1e5a826933fa969fa560dcfef34b2bb09f1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Erkennungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR12067215",
+      "hash": "sha256:d1ddbc2d7665fcedf3fcc2ba20fdeb9ab264859aaf683a724f9f7aa6d111da0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Erkennungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40202139",
+      "hash": "sha256:2fd333fc296ba043f70978cc515d711fd5f8101a8fdd7f105eb5261d1947fb3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/DnaUntersuchung.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR40202142",
+      "hash": "sha256:93e2fe01975e4a28719de18afb6b0f42fe723c17e0a35611815783272a57bc98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/DnaUntersuchung.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40202140",
+      "hash": "sha256:e4813bc0195a6a284352cfcf6f5731864c6fcaa3da288c54e729371bfa52d8f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/ErkennungsdienstDaten.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR40202141",
+      "hash": "sha256:05b44e9510efeb62e02ae613029b7e8b4535da547505613cc00abff003e96a6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/ErkennungsdienstDaten.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR40202143",
+      "hash": "sha256:9ee4e23d0696b0bd4595929561eb6baccc41f37d3fafaf078532b0ecf1e3ddf5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/ErkennungsdienstDaten.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR40202146",
+      "hash": "sha256:e0cb4e1c6dfd4f4b564d8924274c671b2c1d432a50aab7f56e6eb64d267180e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/ErkennungsdienstDaten.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40202147",
+      "hash": "sha256:eb25bb2896bfaae3b11e26142bd877227b08305b270f07114566009d8186c8fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/ErkennungsdienstDaten.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR12063374",
+      "hash": "sha256:14c89c2357dc584038a27d978aa98b6faa31b6e697d39c1032c6f7e0ff888a5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/ErkennungsdienstDaten.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "NOR40263026",
+      "hash": "sha256:6bc27c4714856da6c9a3b838a3a63ffb952e84abbb7f8e934a0576e16838decd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/ErkennungsdienstDaten.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR40032770",
+      "hash": "sha256:57e5bb931fbe4f99c2bcbe22bc0a7d240d77356e236738f69dcab9854a4fdf65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/ErkennungsdienstDaten.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR40202144",
+      "hash": "sha256:ef8ccefd05fe00ee949db5123ac9057c1c0a37ede8b5d9ed6cf7fce0a4ed377c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/ErkennungsdienstLoeschung.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "NOR40149277",
+      "hash": "sha256:783541f108861b627663fc63c3aa634a846fdb83572134858211a985fe5b3162",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/ErkennungsdienstLoeschung.lean"
       ]
     }
   ],
