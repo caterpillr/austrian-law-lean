@@ -148,14 +148,14 @@ open AustrianLawLean.Grundlagen.Fristende (Ende Regel argKalender)
 
 /-- Die Art der angefochtenen Entscheidung. -/
 inductive Entscheidung where
-  /-- § 71 Abs 2 lit c aa mit § 20 Abs 6: Die Klassenkonferenz verneint das Aufsteigen. -/
+  /-- § 71 Abs 2 lit c aa mit § 20 Abs 6: Die Klassenkonferenz verneint das Aufsteigen, oder der Schüler hat die letzte Stufe der Schule nicht erfolgreich abgeschlossen (nicht die Matura). -/
   | nichtAufsteigenKonferenz
   /-- § 71 Abs 2 lit c bb: Nach einer oder zwei Wiederholungsprüfungen besteht keine Berechtigung
-      zum Aufsteigen. -/
+      zum Aufsteigen, oder die letzte Stufe der Schule ist nicht erfolgreich abgeschlossen. -/
   | nichtAufsteigenNachWH
-  /-- § 71 Abs 2 lit c cc: Wiederholung der Semesterprüfung nicht bestanden, deshalb kein Aufsteigen. -/
+  /-- § 71 Abs 2 lit c cc: Wiederholung der Semesterprüfung nicht bestanden, deshalb kein Aufsteigen oder kein Abschluss der letzten Stufe. -/
   | nichtAufsteigenNachSemesterpruefung
-  /-- § 71 Abs 2 lit c dd: Ausgleichsprüfung nicht bestanden, deshalb kein Aufsteigen. -/
+  /-- § 71 Abs 2 lit c dd: Ausgleichsprüfung nicht bestanden, deshalb kein Aufsteigen oder kein Abschluss der letzten Stufe. -/
   | nichtAufsteigenNachAusgleichspruefung
   /-- § 71 Abs 2 lit a: Einstufungs-, Aufnahms- oder Eignungsprüfung nicht bestanden. -/
   | aufnahmspruefungNichtBestanden

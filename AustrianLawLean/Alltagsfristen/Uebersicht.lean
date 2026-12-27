@@ -1230,10 +1230,10 @@ theorem dauer_passt_schulwiderspruch :
     some (SchUG.Widerspruch.fristende ⟨2026, 12, 19⟩) = (frei .schulwiderspruch).nachHeiligabend.map .am := by decide +kernel
 
 /-- Beschwerde beim Gericht nach einer nicht bestandenen Wiederholungsprüfung (§ 73 Abs 5 SchUG): fünf Tage, von Mittwoch, 13., bis Montag, 18. Jänner 2027. Ob nach
-    dem 24. Dezember noch Zeit ist, ist offen. In den anderen Fällen des Nichtaufsteigens und nach häuslichem Unterricht sind es zwei Wochen, sonst vier. -/
+    dem 24. Dezember noch Zeit ist, ist offen. In den anderen Fällen des Nichtaufsteigens, bei nicht geschaffter letzter Klasse (nicht Matura) und nach häuslichem Unterricht sind es zwei Wochen, sonst vier. -/
 theorem dauer_passt_schulbeschwerde :
-    SchUG.Entscheidungsfristen.beschwerdeBis (.schule .nichtAufsteigenNachWH) ⟨2027, 1, 13⟩ = .am ((dauer .schulbeschwerde).ab ⟨2027, 1, 13⟩).toTag ∧
-    SchUG.Entscheidungsfristen.beschwerdeBis (.schule .nichtAufsteigenNachWH) ⟨2026, 12, 19⟩ = .offen (tagNr 2026 12 24) (tagNr 2026 12 28) ∧
+    SchUG.Entscheidungsfristen.beschwerdeBis (.schule .nichtAufsteigenNachWH) ⟨2027, 1, 13⟩ = some (.am ((dauer .schulbeschwerde).ab ⟨2027, 1, 13⟩).toTag) ∧
+    SchUG.Entscheidungsfristen.beschwerdeBis (.schule .nichtAufsteigenNachWH) ⟨2026, 12, 19⟩ = some (.offen (tagNr 2026 12 24) (tagNr 2026 12 28)) ∧
     frei .schulbeschwerde = .offen ∧ SchUG.Entscheidungsfristen.beschwerdefrist (.schule .nichtAufsteigenKonferenz) = .wochen 2 ∧
     SchUG.Entscheidungsfristen.beschwerdefrist .haeuslicherUnterricht = .wochen 2 ∧ SchUG.Entscheidungsfristen.beschwerdefrist (.schule .abschlusspruefungNichtBestanden) = .wochen 4 := by
   decide +kernel
@@ -1506,10 +1506,10 @@ theorem suspendierung_klassenforum_hinweise :
 /-- **Satz:** Die Hinweise zu Ansuchen an die Schule und zu ausländischen Zeugnissen: Die Schule hat vier Wochen, für die Aufnahme zwei, die Semesterferien zählen nicht mit, die
     Herbstferien schon. Eine schriftliche Ausfertigung gibt es auf Verlangen binnen einer Woche. Die Eltern haben drei Werktage nach der Frist des Schülers. Das Ministerium hat vier Monate. -/
 theorem schulverfahren_hinweise :
-    SchUG.Entscheidungsfristen.schuleBis (fun _ => none) false ⟨2027, 4, 5⟩ = some ⟨2027, 5, 3⟩ ∧ SchUG.Entscheidungsfristen.schuleBis (fun _ => none) true ⟨2027, 4, 5⟩ = some ⟨2027, 4, 19⟩ ∧
+    SchUG.Entscheidungsfristen.schuleBis (fun _ => none) false ⟨2027, 4, 5⟩ = some (.am (tagNr 2027 5 3)) ∧ SchUG.Entscheidungsfristen.schuleBis (fun _ => none) true ⟨2027, 4, 5⟩ = some (.am (tagNr 2027 4 19)) ∧
     SchUG.Entscheidungsfristen.hemmt .semester = true ∧ SchUG.Entscheidungsfristen.hemmt .herbst = false ∧
     SchUG.Entscheidungsfristen.ausfertigungBis ⟨2027, 4, 5⟩ = .am (tagNr 2027 4 12) ∧ SchUG.Handlungsfaehigkeit.elternBis ⟨2027, 1, 11⟩ = .am (tagNr 2027 1 14) ∧
-    SchUG.Nostrifikation.ministeriumBis ⟨2027, 1, 11⟩ = ⟨2027, 5, 11⟩ := by
+    SchUG.Nostrifikation.ministeriumBis ⟨2027, 1, 11⟩ = some ⟨2027, 5, 11⟩ := by
   decide +kernel
 
 /-- **Satz:** Die Hinweise zum Fahrtgeld: Schulfahrtbeihilfe für das Schuljahr 2025/26 bis Mittwoch, 30. Juni 2027, Fahrtenbeihilfe für Lehrlinge

@@ -19,7 +19,7 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §80b` und `SchUG 1986 §80b` beim V
 
 * **Grund für das Fehlen:** Eine Strafe setzt Schuld voraus (§ 5 VStG). Ob ein Grund entschuldigt, ist eine Eingabe als Wertung.
 * **Andere Pflichten (§ 44 Abs 6):** Die Behörde kann den Eltern auch anderes auftragen. Strafbar sind nur die drei Arten, die § 80b nennt.
-* **Ob das zweite Gespräch noch das „Perspektivengespräch“ ist:** § 44 Abs 9 nennt es nur „weiterer Gesprächstermin“. Das Modell bejaht das, weil § 80b vom Gespräch „mit der Schulbehörde“ spricht und es nur dieses gibt.
+* **Ob das zweite Gespräch noch das „Perspektivengespräch“ ist:** § 44 Abs 9 nennt es nur „weiterer Gesprächstermin“. Das Modell bejaht das, weil § 80b vom Gespräch „mit der Schulbehörde“ spricht und es nur dieses gibt. Eine Pflicht, auch zum weiteren Termin zu kommen, spricht § 44 Abs 9 nicht ausdrücklich aus.
 
 ## Nicht modelliert
 

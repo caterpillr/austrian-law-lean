@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 /-!
 # Ausländische und verlorene Zeugnisse, Gebühren (§§ 75, 76, 80 SchUG)
 
-Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), geltende Fassung am 27. Dezember 2026. § 75 (`NOR40196984`), § 76 (`NOR40196968`), § 80 (`NOR12121800`).
+Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), geltende Fassung am 27. Dezember 2026. § 75 (`NOR40196984`), § 76 (`NOR40196968`), § 80 (`NOR12121800`). Die vier Monate (§ 75 Abs 4a) gelten seit 16. September 2017.
 
 Nostrifikation heißt: Das Ministerium erkennt ein ausländisches Schulzeugnis als gleichwertig mit einem österreichischen an.
 
@@ -125,12 +125,15 @@ def unterlagen : Antragsteller → List Unterlage
   | .oesterreicherImAusland => [.geburtsurkunde, .nachweisStaatsbuergerschaft, .schulnachweise]
   | .fremderImAusland => [.geburtsurkunde, .schulnachweise]
 
-/-- Abs 4a: Der letzte Tag des Ministeriums: vier Monate ab dem Tag, an dem alle Unterlagen da waren.
+/-- Abs 4a: Der letzte Tag des Ministeriums: vier Monate ab dem Tag, an dem alle Unterlagen da waren. `none`: vor dem 16. September 2017, als es Abs 4a noch nicht gab.
     * @key 10009600/p75/abs4a -/
-def ministeriumBis (vollstaendig : Datum) : Datum := vollstaendig.plusMonate 4
+def ministeriumBis (vollstaendig : Datum) : Option Datum := if Datum.lt vollstaendig ⟨2017, 9, 16⟩ then none else some (vollstaendig.plusMonate 4)
 
-/-- Hat das Ministerium die vier Monate am Tag `heute` überschritten? -/
-def ministeriumSaeumig (vollstaendig heute : Datum) : Wertung := nicht (rechtzeitigMitOderOhneVerschiebung (ministeriumBis vollstaendig) heute)
+/-- Hat das Ministerium die vier Monate am Tag `heute` überschritten? Vor dem 16. September 2017 `offen`. -/
+def ministeriumSaeumig (vollstaendig heute : Datum) : Wertung :=
+  match ministeriumBis vollstaendig with
+  | none => .offen
+  | some letzter => nicht (rechtzeitigMitOderOhneVerschiebung letzter heute)
 
 /-! ### Ersatzbestätigung (§ 76) -/
 
@@ -153,7 +156,7 @@ def ersatzStelle (inlaendischesZeugnis hauptwohnsitzInland : Bool) : Option Stel
 def ersatzAuszustellen (stelle : Option Stelle) (ohneSchuldErgebnislos : Wertung) (erwerbZweifelsfrei : Bool) : Wertung :=
   if stelle.isNone || !erwerbZweifelsfrei then .nein else ohneSchuldErgebnislos
 
-/-- § 75 Abs 5 Satz 1 und § 76 Abs 4: Womit man eine Berechtigung nachweist, etwa für ein Studium. -/
+/-- § 75 Abs 5 Satz 1 und § 76 Abs 4: Womit man eine Berechtigung nachweist, etwa für einen Beruf. Den Zugang zum Studium regelt das Universitätsgesetz; er ist hier nicht geprüft. -/
 inductive Nachweis where
   | zeugnis
   | nostrifiziertes
@@ -203,8 +206,9 @@ theorem nostrifikation_unterlagen :
 
 /-- **Vier Monate:** Sind die Unterlagen am 11. Jänner 2027 vollständig, muss das Ministerium bis 11. Mai entscheiden. Vom 31. Oktober 2026 sind es vier Monate bis Sonntag, 28. Februar 2027; ob der Montag noch reicht, ist offen. -/
 theorem vier_monate_ministerium :
-    ministeriumBis ⟨2027, 1, 11⟩ = ⟨2027, 5, 11⟩ ∧ ministeriumSaeumig ⟨2027, 1, 11⟩ ⟨2027, 5, 11⟩ = .nein ∧ ministeriumSaeumig ⟨2027, 1, 11⟩ ⟨2027, 5, 12⟩ = .ja ∧
-    ministeriumBis ⟨2026, 10, 31⟩ = ⟨2027, 2, 28⟩ ∧ ministeriumSaeumig ⟨2026, 10, 31⟩ ⟨2027, 3, 1⟩ = .offen := by decide +kernel
+    ministeriumBis ⟨2027, 1, 11⟩ = some ⟨2027, 5, 11⟩ ∧ ministeriumSaeumig ⟨2027, 1, 11⟩ ⟨2027, 5, 11⟩ = .nein ∧ ministeriumSaeumig ⟨2027, 1, 11⟩ ⟨2027, 5, 12⟩ = .ja ∧
+    ministeriumBis ⟨2026, 10, 31⟩ = some ⟨2027, 2, 28⟩ ∧ ministeriumSaeumig ⟨2026, 10, 31⟩ ⟨2027, 3, 1⟩ = .offen ∧
+    ministeriumSaeumig ⟨2017, 9, 15⟩ ⟨2018, 6, 1⟩ = .offen ∧ ministeriumBis ⟨2017, 9, 16⟩ = some ⟨2018, 1, 16⟩ := by decide +kernel
 
 /-- **Verlorenes Zeugnis:** Für ein österreichisches ist die Bildungsdirektion zuständig, egal wo man wohnt, für ein ausländisches das Ministerium. Steht der Erwerb nicht zweifelsfrei fest, gibt es keine Bestätigung. -/
 theorem ersatzbestaetigung_beispiele :

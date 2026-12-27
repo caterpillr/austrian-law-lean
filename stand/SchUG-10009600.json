@@ -175,6 +175,8 @@
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/BVG/Individualantrag.lean",
         "AustrianLawLean/Praxisfaelle/KopftuchverbotIndividualantrag.lean",
+        "AustrianLawLean/SchUG/Aufzeichnungen.lean",
+        "AustrianLawLean/SchUG/Entscheidungsfristen.lean",
         "AustrianLawLean/SchUG/Fernbleiben.lean",
         "AustrianLawLean/SchUG/Kopftuchverbot.lean"
       ],
@@ -1496,6 +1498,19 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/SchUG/Nostrifikation.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "82g",
+      "dokumentnummer": "NOR40282006",
+      "hash": "sha256:bc244426ce4df21e9d2feadf1aee7725f950a041a90aa20531c977f55db8f153",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Aufzeichnungen.lean"
       ]
     }
   ],

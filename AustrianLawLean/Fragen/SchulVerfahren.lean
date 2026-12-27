@@ -18,11 +18,11 @@ open AustrianLawLean.SchUG
 open AustrianLawLean.Grundlagen (Datum)
 open Grundlagen.Wertung.Wertung
 
-/-- **Frage:** Ihr Sohn hat die Wiederholungsprüfung nicht bestanden, und die Bildungsdirektion in Österreich hat Ihren Widerspruch abgewiesen. Der Bescheid kam am Montag, 27. September 2027. Haben Sie für die Beschwerde vier Wochen Zeit? **Antwort:** Nein, nur fünf Tage ab der Zustellung. Weil der fünfte Tag ein Samstag ist, endet die Frist am Montag, 4. Oktober. Bringen Sie die Beschwerde bei der Bildungsdirektion ein, nicht beim Gericht. Bis das Gericht entscheidet, darf Ihr Sohn die nächste Klasse besuchen. -/
+/-- **Frage:** Ihr Sohn hat die Wiederholungsprüfung nicht bestanden, und die Bildungsdirektion in Österreich hat Ihren Widerspruch abgewiesen. Der Bescheid kam am Montag, 27. September 2027. Haben Sie für die Beschwerde vier Wochen Zeit? **Antwort:** Nein, nur fünf Tage ab der Zustellung. Weil der fünfte Tag ein Samstag ist, endet die Frist am Montag, 4. Oktober. Bringen Sie die Beschwerde bei der Bildungsdirektion ein, nicht beim Gericht. Solange Ihre Beschwerde läuft, darf Ihr Sohn die nächste Klasse besuchen. -/
 theorem frage_beschwerde_wiederholungspruefung :
     Entscheidungsfristen.beschwerdefrist (.schule .nichtAufsteigenNachWH) = .tage 5 ∧
-    Entscheidungsfristen.beschwerdeBis (.schule .nichtAufsteigenNachWH) ⟨2027, 9, 27⟩ = .am (Datum.toTag ⟨2027, 10, 4⟩) ∧
-    Entscheidungsfristen.naechsteStufeVorlaeufig (.schule .nichtAufsteigenNachWH) .beschwerdeLaeuft = ja := by
+    Entscheidungsfristen.beschwerdeBis (.schule .nichtAufsteigenNachWH) ⟨2027, 9, 27⟩ = some (.am (Datum.toTag ⟨2027, 10, 4⟩)) ∧
+    Entscheidungsfristen.naechsteStufeVorlaeufig (.schule .nichtAufsteigenNachWH) ⟨2027, 10, 5⟩ .beschwerdeLaeuft = ja := by
   decide +kernel
 
 /-- **Frage:** Ihre Tochter darf wegen dreier „Nicht genügend“ nicht aufsteigen. Der Bescheid der Bildungsdirektion kam am Donnerstag, 5. August 2027. Steht die Frist für die Beschwerde in Österreich während der Sommerferien still? **Antwort:** Nein. Sie haben zwei Wochen ab der Zustellung, also bis Donnerstag, 19. August. Am Tag danach ist die Beschwerde verspätet. Nur die Fristen der Schule stehen in den Ferien still. -/
@@ -34,17 +34,17 @@ theorem frage_beschwerde_sommerferien :
 
 /-- **Frage:** Die Schule in Österreich lässt Ihren Sohn nicht aufsteigen. Sie erheben rechtzeitig Widerspruch. Muss er bis zur Entscheidung in der alten Klasse bleiben? **Antwort:** Nein. Bis zum Bescheid der Schulbehörde darf er die nächste Klasse besuchen, und dann wieder, sobald eine Beschwerde beim Gericht läuft. Entscheidet das Gericht gegen ihn, muss er zurück. Den Widerspruch bringen Sie binnen fünf Tagen schriftlich bei der Schule ein, aber nicht per E-Mail. -/
 theorem frage_naechste_klasse :
-    Entscheidungsfristen.naechsteStufeVorlaeufig (.schule .nichtAufsteigenKonferenz) .widerspruchLaeuft = ja ∧
-    Entscheidungsfristen.naechsteStufeVorlaeufig (.schule .nichtAufsteigenKonferenz) .beschwerdeLaeuft = ja ∧
-    Entscheidungsfristen.naechsteStufeVorlaeufig (.schule .nichtAufsteigenKonferenz) (.gerichtHatEntschieden false) = nein ∧
-    Entscheidungsfristen.naechsteStufeVorlaeufig (.schule .nichtAufsteigenKonferenz) .keinWiderspruch = nein ∧
+    Entscheidungsfristen.naechsteStufeVorlaeufig (.schule .nichtAufsteigenKonferenz) ⟨2026, 9, 14⟩ .widerspruchLaeuft = ja ∧
+    Entscheidungsfristen.naechsteStufeVorlaeufig (.schule .nichtAufsteigenKonferenz) ⟨2026, 10, 5⟩ .beschwerdeLaeuft = ja ∧
+    Entscheidungsfristen.naechsteStufeVorlaeufig (.schule .nichtAufsteigenKonferenz) ⟨2026, 11, 9⟩ (.gerichtGegenSchueler false) = nein ∧
+    Entscheidungsfristen.naechsteStufeVorlaeufig (.schule .nichtAufsteigenKonferenz) ⟨2026, 9, 21⟩ .keinWiderspruch = nein ∧
     Widerspruch.zulaessigkeit .nichtAufsteigenKonferenz ⟨⟨2026, 9, 9⟩, ⟨2026, 9, 14⟩, true, false, true⟩ = .zulaessig ∧
     Widerspruch.zulaessigkeit .nichtAufsteigenKonferenz ⟨⟨2026, 9, 9⟩, ⟨2026, 9, 14⟩, true, true, true⟩ = .formfehler := by
   decide +kernel
 
 /-- **Frage:** Sie haben am 11. Jänner 2027 um Befreiung Ihrer Tochter von einem Unterrichtsfach angesucht. Die Schule in Österreich antwortet nicht. Können Sie etwas tun? **Antwort:** Ja, nach vier Wochen. Die Semesterferien zählen dabei nicht mit. Dauern sie vom 1. bis 7. Februar, hat die Schule bis 15. Februar Zeit. Danach können Sie direkt bei der Schulbehörde schriftlich verlangen, dass sie entscheidet. Das geht nur, wenn allein die Schule an der Verzögerung schuld ist. -/
 theorem frage_schule_antwortet_nicht :
-    Entscheidungsfristen.schuleBis (fun d => if Datum.le ⟨2027, 2, 1⟩ d && Datum.le d ⟨2027, 2, 7⟩ then some .semester else none) false ⟨2027, 1, 11⟩ = some ⟨2027, 2, 15⟩ ∧
+    Entscheidungsfristen.schuleBis (fun d => if Datum.le ⟨2027, 2, 1⟩ d && Datum.le d ⟨2027, 2, 7⟩ then some .semester else none) false ⟨2027, 1, 11⟩ = some (.am (Datum.toTag ⟨2027, 2, 15⟩)) ∧
     Entscheidungsfristen.behoerdeEntscheidet ja true ja = ja ∧ Entscheidungsfristen.behoerdeEntscheidet ja false ja = nein ∧ Entscheidungsfristen.behoerdeEntscheidet ja true nein = nein := by
   decide +kernel
 
@@ -71,18 +71,19 @@ theorem frage_nostrifikation_schulwechsel (v : Nostrifikation.Vergleich) :
 
 /-- **Frage:** Sie wollen Ihr ausländisches Reifezeugnis in Österreich nostrifizieren lassen. Alle Unterlagen sind seit 11. Jänner 2027 beim Ministerium. Wie lange darf es dauern? **Antwort:** Vier Monate, also bis 11. Mai 2027. Fehlen Unterlagen, beginnt die Zeit erst, wenn alles da ist. Entspricht Ihre Ausbildung nur zum Teil, müssen Sie Prüfungen oder Unterricht nachholen. -/
 theorem frage_nostrifikation_dauer :
-    Nostrifikation.ministeriumBis ⟨2027, 1, 11⟩ = ⟨2027, 5, 11⟩ ∧ Nostrifikation.ministeriumSaeumig ⟨2027, 1, 11⟩ ⟨2027, 5, 12⟩ = ja ∧
+    Nostrifikation.ministeriumBis ⟨2027, 1, 11⟩ = some ⟨2027, 5, 11⟩ ∧ Nostrifikation.ministeriumSaeumig ⟨2027, 1, 11⟩ ⟨2027, 5, 12⟩ = ja ∧
     Nostrifikation.ergebnis ja .teilweise = .nachErgaenzung := by
   decide +kernel
 
-/-- **Frage:** Sie haben Ihr österreichisches Maturazeugnis verloren, und die Schule kann keine Zweitschrift ausstellen. Bekommen Sie einen Ersatz? **Antwort:** Ja, bei der Bildungsdirektion, wenn zweifelsfrei feststeht, dass Sie das Zeugnis erworben haben, und Sie am Scheitern der Suche nicht schuld sind. Die Ersatzbestätigung gibt Ihnen dieselben Berechtigungen. Das Protokoll der Matura muss etwa sechzig Jahre aufbewahrt werden. Es kann also auch nach Jahrzehnten als Beweis dienen. -/
+/-- **Frage:** Sie haben Ihr österreichisches Maturazeugnis verloren, und die Schule kann keine Zweitschrift ausstellen. Bekommen Sie einen Ersatz? **Antwort:** Ja, bei der Bildungsdirektion, wenn zweifelsfrei feststeht, dass Sie das Zeugnis erworben haben, und Sie am Scheitern der Suche nicht schuld sind. Die Ersatzbestätigung gibt Ihnen dieselben Berechtigungen. Als Beweis kann das Protokoll der Matura dienen. Für Prüfungen ab September 2016 muss es etwa sechzig Jahre aufbewahrt werden, für ältere gelten andere Regeln. -/
 theorem frage_zeugnis_verloren :
     Nostrifikation.ersatzStelle true true = some .bildungsdirektion ∧ Nostrifikation.ersatzAuszustellen (Nostrifikation.ersatzStelle true true) ja true = ja ∧
     Nostrifikation.ersatzAuszustellen (Nostrifikation.ersatzStelle true true) ja false = nein ∧ Nostrifikation.ersatzAuszustellen (Nostrifikation.ersatzStelle true true) nein true = nein ∧
-    Nostrifikation.gleicheBerechtigung .ersatzbestaetigung = ja ∧ Aufzeichnungen.protokollJahre .abschliessend = 60 := by
-  decide
+    Nostrifikation.gleicheBerechtigung .ersatzbestaetigung = ja ∧ Aufzeichnungen.nochAufzubewahren (.protokoll .abschliessend ⟨2017, 6, 1⟩) ⟨2076, 12, 31⟩ = ja ∧
+    Aufzeichnungen.nochAufzubewahren (.protokoll .abschliessend ⟨1995, 6, 1⟩) ⟨2027, 1, 11⟩ = offen := by
+  decide +kernel
 
-/-- **Frage:** Ihre Schule in Österreich führt das Klassenbuch elektronisch. Darf sie Ihnen zeigen, wie oft ein anderes Kind gefehlt hat? **Antwort:** Nein. Eltern dürfen nur Daten zum eigenen Kind sehen und Angaben ohne Bezug auf Personen, etwa den Lehrstoff. Das gilt auch für Schüler. In ein Klassenbuch aus Papier darf nur das Personal der Schule sehen. -/
+/-- **Frage:** Ihre Schule in Österreich führt das Klassenbuch elektronisch. Darf sie Ihnen zeigen, wie oft ein anderes Kind gefehlt hat? **Antwort:** Nein. Eltern dürfen nur Daten zum eigenen Kind sehen und Angaben ohne Bezug auf Personen, etwa den Lehrstoff. In ein Klassenbuch aus Papier darf nur das Personal der Schule sehen. Eine Auskunft über die Daten Ihres Kindes können Sie trotzdem verlangen (Datenschutz-Grundverordnung). -/
 theorem frage_klassenbuch :
     Aufzeichnungen.zugriffErlaubt true .eltern .fremde = false ∧ Aufzeichnungen.zugriffErlaubt true .eltern .eigene = true ∧ Aufzeichnungen.zugriffErlaubt true .eltern .ohnePerson = true ∧
     Aufzeichnungen.zugriffErlaubt true .schueler .fremde = false ∧ Aufzeichnungen.zugriffErlaubt false .eltern .eigene = false ∧ Aufzeichnungen.zugriffErlaubt false .personal .fremde = true := by

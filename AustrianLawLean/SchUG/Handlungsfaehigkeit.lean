@@ -28,6 +28,7 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §67` bis `§69`, `§72`, `§72a` un
 
 ## Nicht modelliert
 
+* Elektronische Kommunikation (§ 70a, `NOR40230639`): Nach Abs 1 können auch Zustellungen elektronisch erfolgen. Das ersetzt den Nachweis nach §§ 72 und 72a nicht. Abs 1 bis 3 ändern sich am 1. September 2027.
 * @nicht-modelliert 10009600/p72/abs3/satz3: Vermerk zur Novelle, keine Regel.
 * @nicht-modelliert 10009600/p72a/abs1/satz2: Hinweis per E-Mail auf eine Zustellung im Bildungsportal.
 * @nicht-modelliert 10009600/p72a/abs1/satz3: Eine falsche E-Mail-Adresse ändert an der Zustellung nichts.

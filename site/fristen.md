@@ -66,11 +66,12 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
 * **Schule:** Der Widerspruch geht schriftlich an die Schule, nicht per E-Mail. Bei Externistenprüfungen geht er an die Prüfungskommission. Begründen müssen Sie ihn nicht. Schicken Sie ihn mit der Post, zählt
   der Tag der Aufgabe. Ist der fünfte Tag der Karfreitag, handeln Sie bis dahin: Ob die Frist dann länger dauert, ist offen.
 * **Beschwerde gegen den Bescheid über den Widerspruch:** Nach einer Wiederholungsprüfung haben Sie nur fünf Tage. Darf Ihr Kind aus einem anderen Grund nicht
-  aufsteigen oder hat es die Prüfung nach häuslichem Unterricht nicht bestanden, sind es zwei Wochen, sonst vier. Die Ferien ändern daran nichts. Die Beschwerde
-  geht an die Behörde, die den Bescheid erlassen hat, nicht an das Gericht ([§ 73 SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273733/NOR40273733.html), [Modell](AustrianLawLean/SchUG/Entscheidungsfristen.lean)).
-* **Ansuchen an die Schule:** Sie muss binnen vier Wochen entscheiden, über die Aufnahme binnen zwei Wochen, sobald alle Voraussetzungen erfüllt sind. Ferien
+  aufsteigen, hat es die letzte Klasse der Schule nicht geschafft (das ist nicht die Matura) oder die Prüfung nach häuslichem Unterricht nicht bestanden, sind es zwei
+  Wochen, sonst vier. Endet die Frist an einem Wochenende oder Feiertag, reicht der nächste Werktag. Nur am 24. Dezember und am Karfreitag ist das nicht sicher.
+  Die Ferien ändern an der Frist nichts. Die Beschwerde geht an die Behörde, die den Bescheid erlassen hat, nicht an das Gericht ([§ 73 SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273733/NOR40273733.html), [Modell](AustrianLawLean/SchUG/Entscheidungsfristen.lean)).
+* **Ansuchen an die Schule:** Über Ansuchen wie Befreiung oder Fernbleiben muss sie binnen vier Wochen entscheiden, über die Aufnahme binnen zwei Wochen, sobald alle Voraussetzungen erfüllt sind. Ferien
   zählen nicht mit, nur die Herbstferien schon. Eine schriftliche Ausfertigung können Sie binnen einer Woche verlangen, wenn die Schule nicht alles bewilligt.
-  Stellt Ihr Kind ab der 9. Schulstufe einen Antrag selbst und versäumt es die Frist, können Sie ihn meist noch drei Werktage lang nachholen
+  Darf Ihr Kind ab der 9. Schulstufe selbst ansuchen und tut es das nicht rechtzeitig, können Sie es meist noch drei Werktage lang nachholen
   ([§ 73](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273733/NOR40273733.html), [§ 70](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264633/NOR40264633.html), [§ 69 SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40212116/NOR40212116.html), [Modell](AustrianLawLean/SchUG/Handlungsfaehigkeit.lean)).
 * **Ausländisches Zeugnis:** Über die Nostrifikation muss das Ministerium binnen vier Monaten entscheiden, sobald alle Unterlagen da sind
   ([§ 75 SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40196984/NOR40196984.html), [Modell](AustrianLawLean/SchUG/Nostrifikation.lean)).
