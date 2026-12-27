@@ -215,7 +215,8 @@ def entgeltgrenze2026 : Nat := entgeltgrenze ASVG.Beitragsgrundlage.hbgTag2026
 /-- Prüfung nach § 2c Abs 1 und 2 AVRAG, gleichlautend § 36 Abs 1 und 2 AngG. Die Reihenfolge der
     Hürden ist nur für die Meldung des ersten Mangels wichtig: Minderjährigkeit, Entgeltgrenze,
     Geschäftszweig, unbillige Erschwerung; erst dann die Dauer. Die harten Hürden (Tatsachen) kommen vor der Wertung:
-    Was feststeht, schlägt eine offene Unbilligkeit. Ist nur die Unbilligkeit offen, ist das Ergebnis `offen`. -/
+    Was feststeht, schlägt eine offene Unbilligkeit. Ist nur die Unbilligkeit offen, ist das Ergebnis `offen`.
+    Gerechnet: § 36 Abs 1 Satz 1, § 36 Abs 2 Satz 1, § 36 Abs 2 Satz 2 AngG. -/
 def pruefe (hbgTag : Nat) (k : Klausel) : Ergebnis :=
   if k.minderjaehrigBeiAbschluss then .unwirksamMinderjaehrig
   else if k.entgeltLetzterMonat ≤ entgeltgrenze hbgTag then .unwirksamEntgeltgrenze
@@ -404,7 +405,9 @@ theorem ag_kuendigung_mit_entgeltzusage (b : Beendigung) (h1 : b.agGabAnlass = f
 /-! ## Konventionalstrafe (§ 2c Abs 5, § 37 Abs 3 AngG) -/
 
 /-- Der wirksame Teil einer vereinbarten Konventionalstrafe (Cent): höchstens das Sechsfache des
-    Nettomonatsentgelts des letzten Monats (ohne Sonderzahlungen), `nettoMonat` in Cent. -/
+    Nettomonatsentgelts des letzten Monats (ohne Sonderzahlungen), `nettoMonat` in Cent. § 37 Abs 3 Satz 3 und 4 AngG (nur die
+    verwirkte Strafe, weder Erfüllung noch weiterer Schaden) rechnet `AngG.Austritt26.verlangbar37`.
+    Gerechnet: § 37 Abs 3 Satz 1, § 37 Abs 3 Satz 2 AngG. -/
 def wirksameStrafe (nettoMonat vereinbart : Nat) : Nat := min vereinbart (6 * nettoMonat)
 
 /-- Die wirksame Strafe ist nie höher als das Sechsfache des Nettomonatsentgelts und nie höher als

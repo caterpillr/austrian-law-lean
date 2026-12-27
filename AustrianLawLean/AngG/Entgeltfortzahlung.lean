@@ -3,8 +3,8 @@ import AustrianLawLean.EFZG.Krankenstand
 /-!
 # Angestellte im Krankenstand: Entgeltfortzahlung und Kündigung (§§ 8, 9 AngG)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026. Angestelltengesetz (AngG) § 8 (`NOR40216910`),
-§ 9 (`NOR40198598`). Gegenstück für Arbeiter: `EFZG.Krankenstand`.
+Fassung: RIS, geltende Fassung am 4. Dezember 2026. Angestelltengesetz (AngG, Gesetzesnummer `10008069`) Art. 1 § 8 (`NOR40216910`),
+Art. 1 § 9 (`NOR40198598`). Gegenstück für Arbeiter: `EFZG.Krankenstand`.
 
 Zitate:
 * **§ 8 Abs 1 AngG:** „Ist ein Angestellter nach Antritt des Dienstverhältnisses durch Krankheit
@@ -111,7 +111,8 @@ namespace AustrianLawLean.AngG.Entgeltfortzahlung
 open EFZG.Krankenstand
 
 /-- Wochen mit vollem Entgelt bei Krankheit oder Unglücksfall nach § 8 Abs 1 AngG: sechs Wochen,
-    acht Wochen nach einem Jahr, zehn nach 15 und zwölf nach 25 Jahren. -/
+    acht Wochen nach einem Jahr, zehn nach 15 und zwölf nach 25 Jahren.
+    @key 10008069/art1p8/abs1/satz1, 10008069/art1p8/abs1/satz2 -/
 def volleWochenKrankheit (dienstjahre : Nat) : Nat :=
   if 25 ≤ dienstjahre then 12
   else if 15 ≤ dienstjahre then 10
@@ -119,7 +120,8 @@ def volleWochenKrankheit (dienstjahre : Nat) : Nat :=
   else 6
 
 /-- Wochen mit vollem Entgelt bei Arbeitsunfall oder Berufskrankheit nach § 8 Abs 2a AngG:
-    acht Wochen, zehn Wochen nach 15 Jahren. -/
+    acht Wochen, zehn Wochen nach 15 Jahren.
+    @key 10008069/art1p8/abs2a/satz1, 10008069/art1p8/abs2a/satz2 -/
 def volleWochenUnfall (dienstjahre : Nat) : Nat :=
   if 15 ≤ dienstjahre then 10 else 8
 
@@ -139,20 +141,23 @@ theorem angleichung_unfall (dj : Nat) :
 
 /-- § 8 Abs 3: Anspruch auf das Entgelt bei anderen wichtigen, die Person betreffenden Gründen,
     wenn sie ohne Verschulden und nur eine verhältnismäßig kurze Zeit hindern. „Verhältnismäßig
-    kurz“ und „wichtiger Grund“ entscheidet der Aufrufer (unbestimmte Rechtsbegriffe). -/
+    kurz“ und „wichtiger Grund“ entscheidet der Aufrufer (unbestimmte Rechtsbegriffe).
+    @key 10008069/art1p8/abs3 -/
 def persoenlicherGrundEntgelt (wichtigerGrund ohneVerschulden verhaeltnismaessigKurz : Bool) : Bool :=
   wichtigerGrund && ohneVerschulden && verhaeltnismaessigKurz
 
 /-- § 8 Abs 4 Satz 1 bis 3: Wochen mit Entgelt nach der Niederkunft. Sechs Wochen, außer es besteht
     in dieser Zeit Anspruch auf Wochengeld oder Krankengeld (Satz 3) oder die Angestellte war vor
-    dem Beschäftigungsverbot in Karenz (Satz 4); dann null. -/
+    dem Beschäftigungsverbot in Karenz (Satz 4); dann null.
+    @key 10008069/art1p8/abs4 -/
 def wochenMitEntgeltNachNiederkunft (wochengeldOderKrankengeld karenzVorher : Bool) : Nat :=
   if wochengeldOderKrankengeld || karenzVorher then 0 else 6
 
 /-- § 9 AngG: Was mit dem Anspruch bei Ende des Dienstverhältnisses geschieht. Abs 1: bleibt bei
     Kündigung während der Verhinderung, unberechtigter Entlassung, Verschulden des Dienstgebers
     am Austritt und einvernehmlicher Beendigung während oder im Hinblick auf die Verhinderung.
-    Abs 3: erlischt bei Zeitablauf, früherer Kündigung und Entlassung aus anderem Grund. -/
+    Abs 3: erlischt bei Zeitablauf, früherer Kündigung und Entlassung aus anderem Grund.
+    @key 10008069/art1p9/abs1, 10008069/art1p9/abs3 -/
 def fortzahlungNachAngG : Beendigung → Fortzahlung
   | .kuendigungDurchArbeitgeber true => .bleibtBestehen
   | .entlassungOhneWichtigenGrund => .bleibtBestehen
@@ -166,7 +171,8 @@ def fortzahlungNachAngG : Beendigung → Fortzahlung
 /-- § 9 Abs 2 Satz 2: Ende des Dienstverhältnisses in Wochen nach der Niederkunft. `regulaeresEnde`
     ist das Ende ohne diese Regel, `kuendigung` der Zeitpunkt der Kündigung durch den Dienstgeber
     (beides in Wochen nach der Niederkunft, vor der Niederkunft negativ). Fällt die Kündigung in das
-    Fenster von sechs Wochen vor bis sechs Wochen nach der Niederkunft, endet es nie vor Woche 8. -/
+    Fenster von sechs Wochen vor bis sechs Wochen nach der Niederkunft, endet es nie vor Woche 8.
+    @key 10008069/art1p9/abs2/satz2 -/
 def endeNachNiederkunft (regulaeresEnde kuendigung : Int) : Int :=
   if -6 ≤ kuendigung && kuendigung ≤ 6 then max regulaeresEnde 8 else regulaeresEnde
 

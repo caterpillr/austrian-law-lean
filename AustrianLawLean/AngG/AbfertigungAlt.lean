@@ -3,8 +3,8 @@ import AustrianLawLean.BMSVG.Abfertigung
 /-!
 # Abfertigung alt für Angestellte (§§ 23, 23a AngG)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026. Angestelltengesetz (AngG) § 23
-(`NOR40052739`), § 23a (`NOR40210630`). Gilt für Dienstverhältnisse mit vereinbartem Beginn vor
+Fassung: RIS, geltende Fassung am 4. Dezember 2026. Angestelltengesetz (AngG, Gesetzesnummer `10008069`) Art. 1 § 23
+(`NOR40052739`), Art. 1 § 23a (`NOR40210630`). Gilt für Dienstverhältnisse mit vereinbartem Beginn vor
 dem 1. Jänner 2003 (`BMSVG.Abfertigung.systemFuer`); danach gilt die Abfertigung neu.
 
 Zitate:
@@ -86,7 +86,8 @@ namespace AustrianLawLean.AngG.AbfertigungAlt
 open BMSVG.Abfertigung (Beendigung)
 
 /-- § 23 Abs 1 Satz 1 und 2: Zahl der Monatsentgelte nach vollendeten Dienstjahren. 0 heißt: unter
-    drei Jahren kein Anspruch nach Abs 1. -/
+    drei Jahren kein Anspruch nach Abs 1.
+    @key 10008069/art1p23/abs1/satz1, 10008069/art1p23/abs1/satz2 -/
 def monatsentgelte (dienstjahre : Nat) : Nat :=
   if 25 ≤ dienstjahre then 12
   else if 20 ≤ dienstjahre then 9
@@ -98,7 +99,8 @@ def monatsentgelte (dienstjahre : Nat) : Nat :=
 
 /-- § 23 Abs 1 Satz 3 und 4: Anrechenbare Dienstjahre aus Angestellten-, Arbeiter- und Lehrzeit
     beim selben Dienstgeber. Lehrzeiten zählen nur, wenn das Dienstverhältnis einschließlich der
-    Lehrzeit mindestens sieben Jahre gedauert hat; Lehrzeit allein begründet nichts. -/
+    Lehrzeit mindestens sieben Jahre gedauert hat; Lehrzeit allein begründet nichts.
+    @key 10008069/art1p23/abs1/satz3, 10008069/art1p23/abs1/satz4 -/
 def anrechenbareJahre (angestellt arbeiter lehre : Nat) : Nat :=
   if angestellt + arbeiter = 0 then 0
   else if 7 ≤ angestellt + arbeiter + lehre then angestellt + arbeiter + lehre
@@ -120,7 +122,8 @@ inductive Anspruch where
     Tod die Hälfte an bestimmte Erben (Abs 6). Selbstkündigung, unberechtigter Austritt und
     verschuldete Entlassung schließen den Anspruch aus (Abs 7), vorbehaltlich § 23a. Der Wert für
     die Kündigung bei Teilzeit nach MSchG oder VKG ist wie die Selbstkündigung angesetzt (§ 23a
-    Abs 4a nicht modelliert). -/
+    Abs 4a nicht modelliert).
+    @key 10008069/art1p23/abs6, 10008069/art1p23/abs7 -/
 def anspruch : Beendigung → Anspruch
   | .tod => .halbeAnGesetzlicheErben
   | .kuendigungDurchArbeitnehmer => .ausgeschlossenVorbehalt23a
@@ -129,7 +132,8 @@ def anspruch : Beendigung → Anspruch
   | .entlassungVerschuldet => .ausgeschlossenVorbehalt23a
   | _ => .gebuehrt
 
-/-- § 23 Abs 4: Der Teil bis zum Dreifachen des Monatsentgelts wird sofort fällig (Cent). -/
+/-- § 23 Abs 4: Der Teil bis zum Dreifachen des Monatsentgelts wird sofort fällig (Cent).
+    @key 10008069/art1p23/abs4 -/
 def sofortFaellig (gesamt monatsentgeltCent : Nat) : Nat :=
   min gesamt (3 * monatsentgeltCent)
 

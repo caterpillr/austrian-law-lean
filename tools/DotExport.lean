@@ -14,6 +14,7 @@ import AustrianLawLean.StPO.DiagrammRechtsmittel
 import AustrianLawLean.StPO.DiagrammVerweise
 import AustrianLawLean.StPO.DiagrammZustaendigkeit
 import AustrianLawLean.WrBO.DiagrammKurzzeitvermietung
+import AustrianLawLean.AngG.DiagrammFristlos26
 import AustrianLawLean.WRG.DiagrammBauenAmWasser38
 import AustrianLawLean.WRG.DiagrammBewilligung
 import AustrianLawLean.WRG.DiagrammOelunfall31
@@ -70,6 +71,7 @@ def beispiele : List (String × Diagramm) :=
     ("wasserbewilligung", WRG.DiagrammBewilligung.diagramm),
     ("bauen-am-wasser", WRG.DiagrammBauenAmWasser38.diagramm),
     ("oelunfall", WRG.DiagrammOelunfall31.diagramm),
+    ("fristlos", AngG.DiagrammFristlos26.diagramm),
     ("pflichtexemplare", MedienG.DiagrammPflichtexemplare.diagramm),
     ("pflichtexemplare-stellen", MedienG.DiagrammPflichtexemplare.stellenDiagramm),
     ("hund-bundeskurs", Hundehaltung.DiagrammAnschaffung.kursDiagramm),
