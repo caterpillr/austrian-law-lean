@@ -1,0 +1,218 @@
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.GehG.Bezuege
+import AustrianLawLean.PG1965.Hinterbliebene
+
+/-!
+# Bundesbahn-Pensionsgesetz (BB-PG): frühere Ehegatten, Wiederverehelichung und Abfertigung
+
+Gesetzesnummer `20001457`, Fassung vom 27. Dezember 2026, RIS, CC BY 4.0. Dokumentnummern (NOR): § 6 `NOR40020565`,
+§ 18 `NOR40160121` (ab 2013-08-01), § 19 `NOR40020589`, § 20 `NOR40020590`, § 22 `NOR40031436` (ab 2003-01-01).
+
+## Zitate
+
+* **§ 18 Abs 1a BB-PG:** „Abs. 1 ist auch dann anzuwenden, wenn die Ehe mindestens zehn Jahre gedauert und der verstorbene Beamte auf Grund einer gesetzlichen Unterhaltsverpflichtung seinem früheren Ehegatten 1. zumindest für die Dauer des letzten Jahres vor seinem Tod oder, 2. falls der Tod des Beamten früher als vor Ablauf eines Jahres nach Rechtskraft der Nichtigerklärung, Aufhebung oder Scheidung der Ehe eingetreten ist, durchgehend vom Zeitpunkt des Eintrittes der Rechtskraft bis zu seinem Tod nachweislich regelmäßig Unterhaltszahlungen geleistet hat.“
+* **§ 18 Abs 2 BB-PG:** „Er fällt, wenn der Antrag binnen sechs Monaten nach dem Tod des Beamten gestellt wird, mit dem auf den Sterbetag folgenden Monatsersten an. In allen übrigen Fällen gebührt der Versorgungsgenuss von dem der Einbringung des Antrages folgenden Monatsersten an; wird der Antrag an einem Monatsersten gestellt, so gebührt der Versorgungsgenuss von diesem Tag an.“
+* **§ 18 Abs 4a BB-PG:** „Abs. 4 gilt jedoch nicht, wenn 1. das auf Scheidung lautende Urteil den Ausspruch nach § 61 Abs. 3 des Ehegesetzes enthält, 2. die Ehe mindestens 15 Jahre gedauert und 3. der frühere Ehegatte im Zeitpunkt des Eintrittes der Rechtskraft des Scheidungsurteils das 40. Lebensjahr vollendet hat.“
+* **§ 18 Abs 5 BB-PG:** „Versorgungsgenüsse mehrerer früherer Ehegatten dürfen zusammen 60% des Ruhegenusses, auf den der verstorbene Beamte Anspruch gehabt hätte, nicht übersteigen. Die Versorgungsgenüsse sind gegebenenfalls im gleichen Verhältnis zu kürzen.“
+* **§ 19 BB-PG:** „Ist ein Beamter im Dienststand gestorben und beträgt seine ruhegenussfähige Gesamtdienstzeit mindestens fünf Jahre, dann ist bei der Bemessung der Versorgungsbezüge der Hinterbliebenen so vorzugehen, als ob dem Beamten zu seiner ruhegenussfähigen Beamtendienstzeit ein Zeitraum nach § 9 zugerechnet worden wäre; ist der Tod auf einen Arbeitsunfall oder auf eine Berufskrankheit zurückzuführen, dann entfällt das Erfordernis einer ruhegenussfähigen Mindestgesamtdienstzeit von fünf Jahren.“
+* **§ 20 Abs 3 BB-PG:** „Dem überlebenden Ehegatten des Beamten, der sich wieder verehelicht hat, gebührt eine Abfindung in der Höhe des Siebzigfachen des Versorgungsbezuges, auf den er im Zeitpunkt der Schließung der neuen Ehe Anspruch gehabt hat.“
+* **§ 20 Abs 5 BB-PG:** „Das Wiederaufleben des Versorgungsanspruches tritt mit der Auflösung oder Nichtigerklärung der letzten Ehe, frühestens jedoch fünf Jahre nach dem seinerzeitigen Erlöschen dieses Anspruches ein.“
+* **§ 22 Abs 4 BB-PG:** „Die Abfertigung des überlebenden Ehegatten beträgt a) nach einem im Dienststand verstorbenen Beamten für jedes Jahr der ruhegenussfähigen Gesamtdienstzeit das Zweifache, höchstens jedoch das Zwanzigfache der Ruhegenussberechnungsgrundlage des Beamten; bei einer ruhegenussfähigen Gesamtdienstzeit von weniger als einem Jahr gebührt eine Abfertigung in der Höhe der Ruhegenussberechnungsgrundlage des Beamten, b) nach einem im Ruhestand verstorbenen Beamten das Dreieinhalbfache der Ruhegenussberechnungsgrundlage des Beamten.“
+* **§ 22 Abs 5 BB-PG:** „Die Abfertigung einer Halbwaise beträgt 20 vH, die Abfertigung einer Vollwaise 50 vH der für den überlebenden Ehegatten vorgesehenen Abfertigung.“
+
+## Geltungsbeginn
+
+§ 18 gilt in der heutigen Fassung seit 1. August 2013, § 22 seit 1. Jänner 2003, §§ 19 und 20 seit 1. Oktober 2000. `beginn18`
+und `abfertigungEhegatte` geben für Sterbetage davor `none`.
+
+## Rechtsprechung
+
+Abgefragt am 27. Dezember 2026: `ris.py judikatur "BB-PG §18"`, `§20` und `§22` (Justiz, Vwgh und Vfgh): keine Rechtssätze.
+
+## Befunde
+
+* **Die Gesamtdienstzeit unter einem Jahr zählt einfach, ab einem Jahr doppelt** (`abfertigung_beispiele`): Elf Monate
+  ergeben die einfache, zwölf Monate die doppelte Berechnungsgrundlage. Ab sechs Monaten rundete § 6 Abs 2 schon auf ein
+  Jahr; der besondere Satz des § 22 Abs 4 geht im Modell vor (**Lesart**).
+* **Mehrere frühere Ehegatten erhalten zusammen höchstens 60 %** (`gekuerzt_hoechstens`).
+
+## Nicht modelliert
+
+* § 18 Abs 1 (Unterhaltstitel: Eingabe `titel`), Abs 3 (befristeter Unterhalt), Abs 6 (Erhöhung im letzten Jahr), Abs 7
+  (Unterhalt der Erben), Abs 8; die Ausnahmen der lit a und b von der Altersvoraussetzung des Abs 4a sind eine Eingabe.
+* § 20 Abs 1 und 2 (Verzicht, Ablösung, Verehelichung), Abs 6 (Anrechnung wie § 17 Abs 4); § 21 (Ablösung, Ermessen).
+* § 22 Abs 2 und 3 nur als Eingaben.
+* Verschiebung eines Fristendes: offen zwischen rechnerischem und verschobenem Tag (`Fristende`).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 18 bis 20, 22 BB-PG | `gekuerzt_hoechstens`, `abfertigung_dienststand_hoechstens`
+
+namespace AustrianLawLean.BBPG.Hinterbliebene
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Datum
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+
+/-- § 18 Abs 1 und 1a: Hat der frühere Ehegatte dem Grunde nach Anspruch? `titel`: Unterhalt auf Grund Urteils,
+gerichtlichen Vergleichs oder schriftlicher Verpflichtung vor der Auflösung; sonst Ehe mindestens zehn Jahre und
+nachweisliche regelmäßige Zahlungen im Zeitraum des Abs 1a Z 1 oder 2. -/
+def fruehererAnspruch (titel : Bool) (eheJahre : Nat) (gesetzlicherUnterhaltGezahlt : Bool) : Bool :=
+  titel || (decide (10 ≤ eheJahre) && gesetzlicherUnterhaltGezahlt)
+
+/-- § 18 Abs 2: Tag, ab dem der Versorgungsgenuss gebührt. `none`, wenn offen ist, ob der Antrag binnen sechs Monaten
+kam, oder wenn der Sterbetag vor dem 1. August 2013 liegt. -/
+def beginn18 (sterbetag antragstag : Datum) : Option Datum :=
+  if lt sterbetag ⟨2013, 8, 1⟩ then none
+  else
+    match Fristende.rechtzeitigMitOderOhneVerschiebung (plusMonate sterbetag 6) antragstag with
+    | .ja => some (GehG.Bezuege.folgemonatserster sterbetag)
+    | .nein => some (if antragstag.tag = 1 then antragstag else GehG.Bezuege.folgemonatserster antragstag)
+    | .offen => none
+
+/-- § 18 Abs 4 und 4a: Versorgungsbezug des früheren Ehegatten in Cent. Die Grenze bei der Unterhaltsleistung entfällt
+nur, wenn alle drei Ziffern des Abs 4a vorliegen; `alterOderAusnahme` ist Z 3 samt lit a und b. -/
+def fruehererBezug (ausmass unterhalt : Nat) (ausspruch61 : Bool) (eheJahre : Nat) (alterOderAusnahme : Bool) : Nat :=
+  if ausspruch61 && decide (15 ≤ eheJahre) && alterOderAusnahme then ausmass else min ausmass unterhalt
+
+/-- § 18 Abs 4: Ohne alle Voraussetzungen des Abs 4a nie mehr als der Unterhalt. -/
+theorem ohne_ausspruch_hoechstens_unterhalt (a u e : Nat) (g : Bool) : fruehererBezug a u false e g ≤ u := by
+  simp [fruehererBezug]; omega
+
+/-- § 18 Abs 5: Kürzung mehrerer Bezüge im gleichen Verhältnis auf zusammen `grenze` (60 % des Ruhegenusses). Jeder Anteil
+wird auf den Cent abgerundet (**Lesart**). -/
+def gekuerzt (grenze : Nat) (bezuege : List Nat) : List Nat :=
+  if bezuege.sum ≤ grenze then bezuege else bezuege.map (fun b => b * grenze / bezuege.sum)
+
+/-- 60 % des Ruhegenusses in Cent, abgerundet. -/
+def grenze18 (ruhegenuss : Nat) : Nat := ruhegenuss * 60 / 100
+
+private theorem div_add_le (x y s : Nat) : x / s + y / s ≤ (x + y) / s := by
+  rcases Nat.eq_zero_or_pos s with h | h
+  · simp [h]
+  · rw [Nat.le_div_iff_mul_le h, Nat.add_mul]
+    exact Nat.add_le_add (Nat.div_mul_le_self x s) (Nat.div_mul_le_self y s)
+
+private theorem summe_anteile (g s : Nat) (l : List Nat) :
+    (l.map (fun b => b * g / s)).sum ≤ l.sum * g / s := by
+  induction l with
+  | nil => simp
+  | cons a t ih =>
+    simp only [List.map_cons, List.sum_cons, Nat.add_mul]
+    refine Nat.le_trans (Nat.add_le_add_left ih _) ?_
+    exact div_add_le _ _ _
+
+/-- § 18 Abs 5: Zusammen nie mehr als die Grenze. -/
+theorem gekuerzt_hoechstens (g : Nat) (l : List Nat) : (gekuerzt g l).sum ≤ g := by
+  unfold gekuerzt
+  split
+  · assumption
+  · rename_i h
+    refine Nat.le_trans (summe_anteile g l.sum l) ?_
+    rw [Nat.mul_div_cancel_left g (by omega)]
+    exact Nat.le_refl _
+
+/-- § 19: Werden die Versorgungsbezüge so bemessen, als wäre ein Zeitraum nach § 9 zugerechnet? Tod im Dienststand und
+mindestens fünf Jahre ruhegenussfähige Gesamtdienstzeit, oder Tod durch Arbeitsunfall oder Berufskrankheit. Die
+Dienstzeit ist nach § 6 Abs 2 in vollen Jahren auszudrücken: Ab vier Jahren und sechs Monaten sind es fünf (**Lesart**,
+dass § 6 Abs 2 hier gilt). -/
+def zurechnung19 (imDienststand : Bool) (dienstmonate : Nat) (arbeitsunfall : Bool) : Bool :=
+  imDienststand && (arbeitsunfall || decide (5 ≤ (dienstmonate + 6) / 12))
+
+/-- § 20 Abs 3: Abfindung bei Wiederverehelichung: das Siebzigfache des Versorgungsbezugs ohne Ergänzungszulage. -/
+def abfindung (bezug : Nat) : Nat := AustrianLawLean.PG1965.Hinterbliebene.abfindung bezug
+
+/-- § 20 Abs 4: Ende der neuen Ehe. -/
+inductive EheEnde where
+  | tod
+  /-- Scheidung oder Aufhebung; `ueberwiegendesVerschulden` der abfindungsberechtigten Person. -/
+  | scheidung (ueberwiegendesVerschulden : Bool)
+  /-- Nichtigerklärung; `schuldlos` der abfindungsberechtigten Person. -/
+  | nichtig (schuldlos : Bool)
+
+/-- § 20 Abs 4 und 5: Tag, an dem der Versorgungsanspruch wieder auflebt; `none`, wenn er nicht wieder auflebt.
+Die sonstigen Voraussetzungen sind angenommen. -/
+def wiederaufleben (e : EheEnde) (erloschen aufloesung : Datum) : Option Datum :=
+  let lebt := match e with
+    | .tod => true
+    | .scheidung v => !v
+    | .nichtig s => s
+  if lebt then some (AustrianLawLean.PG1965.Hinterbliebene.wiederaufleben erloschen aufloesung) else none
+
+/-- § 22 Abs 4: Abfertigung des überlebenden Ehegatten in Cent aus der Ruhegenussberechnungsgrundlage `bg`; die
+Dienstzeit in Monaten zählt ab einem Jahr nach § 6 Abs 2 in vollen Jahren. -/
+def abfertigungBetrag (imDienststand : Bool) (dienstmonate bg : Nat) : Nat :=
+  if imDienststand then
+    if dienstmonate < 12 then bg else min (2 * ((dienstmonate + 6) / 12)) 20 * bg
+  else 7 * bg / 2
+
+/-- § 22 Abs 1 und 2: Anspruch des Ehegatten nur ohne Versorgungsanspruch und ohne wiederauflebende Versorgung aus
+früherer Ehe; `none` sonst und für Sterbetage vor 2003. -/
+def abfertigungEhegatte (sterbetag : Datum) (versorgungsanspruch : Wertung) (lebtAlteVersorgungAuf imDienststand : Bool)
+    (dienstmonate bg : Nat) : Option Nat :=
+  if lt sterbetag ⟨2003, 1, 1⟩ then none
+  else if versorgungsanspruch == .nein && !lebtAlteVersorgungAuf then some (abfertigungBetrag imDienststand dienstmonate bg)
+  else none
+
+/-- § 22 Abs 5: Abfertigung der Waise: 20 % (Halbwaise) oder 50 % (Vollwaise) der des Ehegatten. Kein Anspruch bei
+Versorgungsanspruch oder wenn sie nicht bei der Kinderzulage zu berücksichtigen war und nicht nachgeboren ist. -/
+def abfertigungWaise (versorgungsanspruch : Wertung) (kinderzulage nachgeboren vollwaise : Bool) (ehegattenbetrag : Nat) :
+    Option Nat :=
+  if versorgungsanspruch == .nein && (kinderzulage || nachgeboren) then
+    some (ehegattenbetrag * (if vollwaise then 50 else 20) / 100)
+  else none
+
+/-- § 22 Abs 4 lit a: Im Dienststand höchstens das Zwanzigfache. -/
+theorem abfertigung_dienststand_hoechstens (m bg : Nat) : abfertigungBetrag true m bg ≤ 20 * bg := by
+  unfold abfertigungBetrag
+  simp only [ite_true]
+  split
+  · omega
+  · exact Nat.mul_le_mul_right bg (Nat.min_le_right _ _)
+
+/-- § 22: Grenzen bei 12 Monaten und beim Zwanzigfachen; Ruhestand; Waisen. -/
+theorem abfertigung_beispiele :
+    abfertigungBetrag true 11 200000 = 200000 ∧ abfertigungBetrag true 12 200000 = 400000 ∧
+    abfertigungBetrag true 119 200000 = 4000000 ∧ abfertigungBetrag true 240 200000 = 4000000 ∧
+    abfertigungBetrag false 240 200000 = 700000 ∧
+    abfertigungEhegatte ⟨2026, 1, 1⟩ .nein false true 24 200000 = some 800000 ∧
+    abfertigungEhegatte ⟨2026, 1, 1⟩ .ja false true 24 200000 = none ∧
+    abfertigungEhegatte ⟨2026, 1, 1⟩ .nein true true 24 200000 = none ∧
+    abfertigungEhegatte ⟨2002, 12, 31⟩ .nein false true 24 200000 = none ∧
+    abfertigungWaise .nein true false false 800000 = some 160000 ∧ abfertigungWaise .nein false true true 800000 = some 400000 ∧
+    abfertigungWaise .nein false false true 800000 = none ∧ abfertigungWaise .offen true false true 800000 = none := by
+  decide
+
+/-- § 18 Abs 1 bis 5: Beispiele. Ein Antrag genau sechs Monate nach dem Tod ist rechtzeitig. -/
+theorem frueherer_beispiele :
+    fruehererAnspruch true 0 false = true ∧ fruehererAnspruch false 10 true = true ∧
+    fruehererAnspruch false 9 true = false ∧ fruehererAnspruch false 10 false = false ∧
+    beginn18 ⟨2026, 3, 10⟩ ⟨2026, 9, 10⟩ = some ⟨2026, 4, 1⟩ ∧
+    beginn18 ⟨2026, 3, 10⟩ ⟨2026, 9, 11⟩ = some ⟨2026, 10, 1⟩ ∧
+    beginn18 ⟨2026, 3, 10⟩ ⟨2026, 10, 1⟩ = some ⟨2026, 10, 1⟩ ∧
+    beginn18 ⟨2013, 7, 31⟩ ⟨2013, 8, 30⟩ = none ∧
+    fruehererBezug 90000 50000 false 20 true = 50000 ∧ fruehererBezug 90000 50000 true 15 true = 90000 ∧
+    fruehererBezug 90000 50000 true 14 true = 50000 ∧ fruehererBezug 90000 50000 true 15 false = 50000 ∧
+    gekuerzt (grenze18 200000) [80000, 80000] = [60000, 60000] ∧ gekuerzt (grenze18 200000) [50000, 60000] = [50000, 60000] := by
+  decide
+
+/-- § 18 Abs 2: Fällt das Ende der sechs Monate auf einen Samstag, ist am Montag offen, ob der Antrag rechtzeitig ist.
+10. April 2026 plus sechs Monate ist Samstag, der 10. Oktober 2026. -/
+theorem beginn_am_wochenende :
+    beginn18 ⟨2026, 4, 10⟩ ⟨2026, 10, 12⟩ = none ∧ beginn18 ⟨2026, 4, 10⟩ ⟨2026, 10, 10⟩ = some ⟨2026, 5, 1⟩ ∧
+    beginn18 ⟨2026, 4, 10⟩ ⟨2026, 10, 13⟩ = some ⟨2026, 11, 1⟩ := by decide
+
+/-- §§ 19 und 20: Beispiele. -/
+theorem weitere_beispiele :
+    zurechnung19 true 54 false = true ∧ zurechnung19 true 53 false = false ∧ zurechnung19 true 1 true = true ∧
+    zurechnung19 false 120 true = false ∧ abfindung 100000 = 7000000 ∧
+    wiederaufleben .tod ⟨2022, 3, 1⟩ ⟨2025, 6, 1⟩ = some ⟨2027, 3, 1⟩ ∧
+    wiederaufleben (.scheidung false) ⟨2022, 3, 1⟩ ⟨2028, 8, 15⟩ = some ⟨2028, 8, 15⟩ ∧
+    wiederaufleben (.scheidung true) ⟨2022, 3, 1⟩ ⟨2028, 8, 15⟩ = none ∧
+    wiederaufleben (.nichtig false) ⟨2022, 3, 1⟩ ⟨2028, 8, 15⟩ = none ∧
+    wiederaufleben (.nichtig true) ⟨2022, 3, 1⟩ ⟨2028, 8, 15⟩ = some ⟨2028, 8, 15⟩ := by decide
+
+end AustrianLawLean.BBPG.Hinterbliebene
