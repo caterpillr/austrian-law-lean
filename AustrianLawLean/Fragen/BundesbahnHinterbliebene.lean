@@ -54,7 +54,8 @@ open AustrianLawLean.BBPG.Hinterbliebene in
     500 Euro Unterhalt im Monat, und das Scheidungsurteil enthält keinen Ausspruch nach § 61 Abs 3 Ehegesetz. Kann Ihr
     Versorgungsbezug ohne Ergänzungszulage 900 Euro betragen?
     **Antwort:** Nein. In Österreich ist er dann mit der geschuldeten Unterhaltsleistung begrenzt. -/
-theorem frage_geschieden : fruehererBezug 90000 50000 false 20 true = 50000 := by decide
+theorem frage_geschieden :
+    fruehererBezug ⟨2026, 1, 1⟩ 90000 50000 false ⟨2000, 1, 1⟩ ⟨2020, 1, 1⟩ true = some 50000 := by decide
 
 open AustrianLawLean.BBPG.Hinterbliebene in
 /-- **Frage:** Ihr Ehegatte, Bundesbahnbeamter in Österreich im Dienst, ist am 10. April 2026 gestorben; Sie sind geschieden
@@ -68,6 +69,6 @@ open AustrianLawLean.BBPG.Waisen in
     Fällt der Vater unter die Parallelrechnung (geboren 1955 bis 1975 und Ende 2004 im Dienst), ist der Prozentsatz dann derselbe wie sonst?
     **Antwort:** Nein. Statt 9,96 Prozent der Ruhegenussberechnungsgrundlage sind es bei einer Halbwaise 24 Prozent der
     Gesamtpension. -/
-theorem frage_waise_parallel : genussParallel 249000 false ≠ genuss 300000 false := by decide
+theorem frage_waise_parallel : genussParallel ⟨2026, 1, 1⟩ 249000 false ≠ genuss ⟨2026, 1, 1⟩ 300000 false := by decide
 
 end AustrianLawLean.Fragen.BundesbahnHinterbliebene

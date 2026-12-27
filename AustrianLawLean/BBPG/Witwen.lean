@@ -178,31 +178,45 @@ theorem alt_und_neu_beispiel :
 Abs 1) oder, bei Parallelrechnung, die Gesamtpension (§ 70 Abs 2). Kaufmännisch auf den Cent gerundet (**Lesart**). -/
 def genuss (bemessung satz : Nat) : Nat := AustrianLawLean.GehG.Bezuege.rundeKaufm (bemessung * satz) 10000
 
-/-- § 14b Abs 1: Erhöhter Versorgungsbezug. `grenzbetrag` ist der im Jahr geltende Betrag (1 671,20 € ab 2009,
-danach angepasst). Höchstens 60 % der Bemessung; nie weniger als der unerhöhte Bezug. -/
-def erhoeht (bezug sonstiges grenzbetrag bemessung : Nat) : Nat :=
-  if bezug + sonstiges < grenzbetrag then max bezug (min (grenzbetrag - sonstiges) (genuss bemessung 6000)) else bezug
+/-- § 14b gilt in der heutigen Fassung seit 1. November 2008 (§ 62 Abs 20). -/
+def erhoehungGiltAb : Datum := ⟨2008, 11, 1⟩
+
+/-- § 14c Abs 1 gilt in der heutigen Fassung seit 1. Jänner 2013 (§ 62 Abs 27). -/
+def verminderungGiltAb : Datum := ⟨2013, 1, 1⟩
+
+/-- § 14b Abs 1: Erhöhter Versorgungsbezug am Tag `stichtag`. `grenzbetrag` ist der im Jahr geltende Betrag (1 671,20 €,
+danach angepasst). Höchstens 60 % der Bemessung; nie weniger als der unerhöhte Bezug. `none` vor `erhoehungGiltAb`. -/
+def erhoeht (stichtag : Datum) (bezug sonstiges grenzbetrag bemessung : Nat) : Option Nat :=
+  if lt stichtag erhoehungGiltAb then none
+  else some (if bezug + sonstiges < grenzbetrag then max bezug (min (grenzbetrag - sonstiges) (genuss bemessung 6000))
+    else bezug)
 
 /-- § 14b Abs 1 Satz 2: Der erhöhte Bezug übersteigt 60 % der Bemessung nie, wenn der unerhöhte sie nicht übersteigt. -/
-theorem erhoehung_hoechstens (b s g bem : Nat) (h : b ≤ genuss bem 6000) : erhoeht b s g bem ≤ genuss bem 6000 := by
-  unfold erhoeht
-  split
-  · omega
-  · exact h
+theorem erhoehung_hoechstens (t : Datum) (b s g bem x : Nat) (h : b ≤ genuss bem 6000) (hx : erhoeht t b s g bem = some x) :
+    x ≤ genuss bem 6000 := by
+  unfold erhoeht at hx
+  split at hx
+  · simp at hx
+  · injection hx with hx
+    split at hx <;> omega
 
-/-- § 14c Abs 1: Verminderter Versorgungsbezug; `doppelteHbgl` ist das Zweifache der monatlichen Höchstbeitragsgrundlage
-des Jahres 2012. -/
-def vermindert (bezug sonstiges doppelteHbgl : Nat) : Nat :=
-  if doppelteHbgl < bezug + sonstiges then doppelteHbgl - sonstiges else bezug
+/-- § 14c Abs 1: Verminderter Versorgungsbezug am Tag `stichtag`; `doppelteHbgl` ist das Zweifache der monatlichen
+Höchstbeitragsgrundlage des Jahres 2012. `none` vor `verminderungGiltAb`. -/
+def vermindert (stichtag : Datum) (bezug sonstiges doppelteHbgl : Nat) : Option Nat :=
+  if lt stichtag verminderungGiltAb then none
+  else some (if doppelteHbgl < bezug + sonstiges then doppelteHbgl - sonstiges else bezug)
 
 /-- § 14c Abs 1: Nach der Verminderung wird die Grenze nicht überschritten, solange das sonstige Einkommen allein sie
 nicht übersteigt; sonst ist der Bezug null. -/
-theorem verminderung_haelt_grenze (b s g : Nat) :
-    (s ≤ g → vermindert b s g + s ≤ g) ∧ (g < s → 0 < b → vermindert b s g = 0) := by
-  unfold vermindert
-  constructor
-  · intro h; split <;> omega
-  · intro h _; split <;> omega
+theorem verminderung_haelt_grenze (t : Datum) (b s g x : Nat) (hx : vermindert t b s g = some x) :
+    (s ≤ g → x + s ≤ g) ∧ (g < s → 0 < b → x = 0) := by
+  unfold vermindert at hx
+  split at hx
+  · simp at hx
+  · injection hx with hx
+    constructor
+    · intro h; split at hx <;> omega
+    · intro h _; split at hx <;> omega
 
 /-- § 14d Abs 2: Kommt die Meldung nicht binnen zwei Monaten, wird der Teil über dem Prozentsatz nach § 14 Abs 2
 zurückbehalten. Ausgezahlt wird dann höchstens `genuss bemessung satz`. -/
@@ -277,9 +291,10 @@ theorem ruhestandsehe_beispiele :
 
 /-- Beispiele zu §§ 14b bis 15: Beträge in Cent. -/
 theorem betraege_beispiele :
-    erhoeht 80000 50000 167120 200000 = 117120 ∧ erhoeht 80000 0 167120 200000 = 120000 ∧
-    erhoeht 80000 90000 167120 200000 = 80000 ∧ vermindert 200000 700000 846000 = 146000 ∧
-    vermindert 200000 600000 846000 = 200000 ∧ ausgezahltOhneMeldung 120000 200000 4000 false = 80000 ∧
+    erhoeht ⟨2026, 1, 1⟩ 80000 50000 167120 200000 = some 117120 ∧ erhoeht ⟨2026, 1, 1⟩ 80000 0 167120 200000 = some 120000 ∧
+    erhoeht ⟨2026, 1, 1⟩ 80000 90000 167120 200000 = some 80000 ∧ erhoeht ⟨2008, 10, 31⟩ 80000 0 167120 200000 = none ∧
+    vermindert ⟨2012, 12, 31⟩ 200000 700000 846000 = none ∧ vermindert ⟨2013, 1, 1⟩ 200000 700000 846000 = some 146000 ∧
+    vermindert ⟨2026, 1, 1⟩ 200000 600000 846000 = some 200000 ∧ ausgezahltOhneMeldung 120000 200000 4000 false = 80000 ∧
     ausgezahltOhneMeldung 120000 200000 4000 true = 120000 ∧ nachzuzahlendeMonate 40 = 36 ∧
     nachzuzahlendeMonate 12 = 12 ∧ vorschussHoechstens 200000 = 80000 ∧
     uebergangsbeitrag true false false .nein 80000 = .betrag 80000 ∧ uebergangsbeitrag true true true .nein 80000 = .betrag 80000 ∧
