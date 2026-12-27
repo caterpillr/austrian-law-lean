@@ -115,7 +115,7 @@ def titel(g: dict) -> str:
     """Titel ohne den Zusatz „(Land)“, der auf der Seite schon die Überschrift ist; gekürzte Titel enden mit „…“."""
     t = g["titel"].strip()
     if len(g["titel"]) >= TITEL_LAENGE and not t.endswith(")"):
-        return re.sub(r"\s*\([^()]*$", "", t) + " …"
+        return re.sub(r"\s*\([^()]*$|\s+\S*$", "", t, count=1) + " …"  # ohne das angeschnittene letzte Wort
     m = re.search(r"\s*\(([^()]*)\)\s*$", t)
     if m:
         e = eintrag(g)

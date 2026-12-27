@@ -4293,7 +4293,7 @@
      "zusatz": null,
      "vor": "",
      "nach": "",
-     "umfasst": "Pension · Kranken · Unfall",
+     "umfasst": "Pension · Krankheit · Unfall",
      "arbeitslosengeld": false
     },
     "20009817": {
@@ -4305,7 +4305,7 @@
      "zusatz": null,
      "vor": "",
      "nach": "",
-     "umfasst": "Pension · Kranken* · Unfall*",
+     "umfasst": "Pension · Krankheit* · Unfall*",
      "arbeitslosengeld": false
     },
     "20001627": {
@@ -4317,7 +4317,7 @@
      "zusatz": null,
      "vor": "",
      "nach": "",
-     "umfasst": "Pension · Kranken · Unfall · Arbeitslosengeld",
+     "umfasst": "Pension · Krankheit · Unfall · Arbeitslosengeld",
      "arbeitslosengeld": true
     },
     "20013094": {
@@ -4329,7 +4329,7 @@
      "zusatz": null,
      "vor": "",
      "nach": "",
-     "umfasst": "Pension · Kranken* · Unfall*",
+     "umfasst": "Pension · Krankheit* · Unfall*",
      "arbeitslosengeld": false
     },
     "20000271": {
@@ -4341,7 +4341,7 @@
      "zusatz": null,
      "vor": "",
      "nach": "",
-     "umfasst": "Pension · Kranken* · Unfall*",
+     "umfasst": "Pension · Krankheit* · Unfall*",
      "arbeitslosengeld": false
     },
     "20009155": {
@@ -4353,7 +4353,7 @@
      "zusatz": null,
      "vor": "",
      "nach": "",
-     "umfasst": "Pension · Kranken* · Unfall*",
+     "umfasst": "Pension · Krankheit* · Unfall*",
      "arbeitslosengeld": false
     },
     "10008339": {
@@ -4378,7 +4378,7 @@
      "zusatz": null,
      "vor": "",
      "nach": "",
-     "umfasst": "Pension · Kranken* · Unfall* · Arbeitslosengeld*",
+     "umfasst": "Pension · Krankheit* · Unfall* · Arbeitslosengeld*",
      "arbeitslosengeld": false
     },
     "20012208": {
@@ -4390,7 +4390,7 @@
      "zusatz": null,
      "vor": "",
      "nach": "",
-     "umfasst": "Pension · Kranken* · Unfall*",
+     "umfasst": "Pension · Krankheit* · Unfall*",
      "arbeitslosengeld": false
     },
     "20012504": {
@@ -4402,7 +4402,7 @@
      "zusatz": null,
      "vor": "Québec",
      "nach": "",
-     "umfasst": "Pension · Unfall · Kranken*",
+     "umfasst": "Pension · Unfall · Krankheit*",
      "arbeitslosengeld": false
     },
     "20006903": {
@@ -4414,7 +4414,7 @@
      "zusatz": null,
      "vor": "",
      "nach": "",
-     "umfasst": "Pension · Kranken* · Unfall*",
+     "umfasst": "Pension · Krankheit* · Unfall*",
      "arbeitslosengeld": false
     },
     "20007149": {
@@ -4439,7 +4439,7 @@
      "zusatz": null,
      "vor": "",
      "nach": "",
-     "umfasst": "Pension · Kranken* · Unfall*",
+     "umfasst": "Pension · Krankheit* · Unfall*",
      "arbeitslosengeld": false
     },
     "20013185": {
@@ -4451,7 +4451,7 @@
      "zusatz": null,
      "vor": "",
      "nach": "",
-     "umfasst": "Pension · Kranken* · Unfall*",
+     "umfasst": "Pension · Krankheit* · Unfall*",
      "arbeitslosengeld": false
     },
     "20007233": {
@@ -4463,7 +4463,7 @@
      "zusatz": null,
      "vor": "",
      "nach": "",
-     "umfasst": "Pension · Kranken · Unfall · Arbeitslosengeld",
+     "umfasst": "Pension · Krankheit · Unfall · Arbeitslosengeld",
      "arbeitslosengeld": true
     },
     "10009108": {
@@ -4475,7 +4475,7 @@
      "zusatz": null,
      "vor": "",
      "nach": "geändert: BGBl. III Nr. 141/1998",
-     "umfasst": "Pension · Kranken · Unfall · Arbeitslosengeld",
+     "umfasst": "Pension · Krankheit · Unfall · Arbeitslosengeld",
      "arbeitslosengeld": true,
      "nachtrag": true
     },
@@ -4489,7 +4489,7 @@
      "vor": "",
      "nach": "geändert: BGBl. III Nr. 32/2004",
      "nachtrag": true,
-     "umfasst": "Pension · Unfall · Kranken*",
+     "umfasst": "Pension · Unfall · Krankheit*",
      "arbeitslosengeld": false
     },
     "20008057": {
@@ -4501,7 +4501,7 @@
      "zusatz": null,
      "vor": "",
      "nach": "",
-     "umfasst": "Pension · Kranken · Unfall · Arbeitslosengeld",
+     "umfasst": "Pension · Krankheit · Unfall · Arbeitslosengeld",
      "arbeitslosengeld": true
     },
     "20000999": {
@@ -4513,7 +4513,7 @@
      "zusatz": null,
      "vor": "",
      "nach": "",
-     "umfasst": "Pension · Kranken · Unfall",
+     "umfasst": "Pension · Krankheit · Unfall",
      "arbeitslosengeld": false
     },
     "20001089": {
@@ -4525,7 +4525,7 @@
      "zusatz": null,
      "vor": "",
      "nach": "",
-     "umfasst": "Pension · Kranken · Unfall",
+     "umfasst": "Pension · Krankheit · Unfall",
      "arbeitslosengeld": false
     },
     "20007481": {
@@ -4537,7 +4537,7 @@
      "zusatz": null,
      "vor": "",
      "nach": "",
-     "umfasst": "Pension · Kranken* · Unfall*",
+     "umfasst": "Pension · Krankheit* · Unfall*",
      "arbeitslosengeld": false
     },
     "10008772": {
@@ -4549,7 +4549,7 @@
      "zusatz": null,
      "vor": "",
      "nach": "",
-     "umfasst": "Pension · Kranken* · Unfall*",
+     "umfasst": "Pension · Krankheit* · Unfall*",
      "arbeitslosengeld": false
     },
     "10009000": {
@@ -4572,7 +4572,7 @@
      "zusatz": null,
      "vor": "",
      "nach": "für England, Schottland, Wales und Nordirland nicht mehr für Personen unter den EU-Regeln, mit Ausnahmen",
-     "umfasst": "Pension · Kranken · Unfall · Arbeitslosengeld · Familienbeihilfe",
+     "umfasst": "Pension · Krankheit · Unfall · Arbeitslosengeld · Familienbeihilfe",
      "arbeitslosengeld": true
     },
     "10008842": {
