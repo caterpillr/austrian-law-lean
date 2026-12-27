@@ -25,8 +25,8 @@ open NOeJagdG.Abschuss in
     **Antwort:** Ja, beim Rehwild (Schalenwild) gilt der vorgelegte Plan nach dem 30. April als Verfügung (§ 81 Abs 11). Für Auer-
     und Birkhahnen ordnet die Bestimmung das nicht an. -/
 theorem frage_noe_schweigen :
-    verfuegung ⟨2028, .schalenwild, true, false, none, ⟨2028, 6, 1⟩⟩ = some .planGilt ∧
-    verfuegung ⟨2028, .auerBirkhahn, true, false, none, ⟨2028, 6, 1⟩⟩ = some .nichtGeregelt := by
+    verfuegung ⟨2028, .schalenwild, false, true, false, none, ⟨2028, 6, 1⟩⟩ = some .planGilt ∧
+    verfuegung ⟨2028, .auerBirkhahn, false, true, false, none, ⟨2028, 6, 1⟩⟩ = some .nichtGeregelt := by
   decide +kernel
 
 open NOeJagdG.Verbote in
@@ -40,7 +40,8 @@ theorem frage_noe_nacht :
 open NOeJagdG.Verbote in
 /-- **Frage:** Ich habe seit zwei Jahren eine niederösterreichische Jagdkarte und die Zustimmung des Jagdpächters. Darf ich Wildschweine
     mit einem Nachtzielgerät bejagen?
-    **Antwort:** Nein, ohne drei Jahre durchgehenden Besitz braucht es den Schulungskurs (§ 95 Abs 4). Mit Kurs wäre es erlaubt. -/
+    **Antwort:** Nein, ohne drei Jahre durchgehenden Besitz braucht es den Schulungskurs (§ 95 Abs 4). Mit Kurs wäre es, bei Jagdkarte
+    und schriftlicher Zustimmung, erlaubt. -/
 theorem frage_noe_nachtziel :
     jagdhilfeVerboten .schwarzwild false true ⟨true, 2, false, true⟩ = true ∧
     jagdhilfeVerboten .schwarzwild false true ⟨true, 2, true, true⟩ = false := by
@@ -50,11 +51,11 @@ theorem frage_noe_nachtziel :
 
 open OoeJagdG.Abschuss in
 /-- **Frage:** Bei uns in Oberösterreich kommt Rotwild nur als Wechselwild vor. In den letzten drei Jahren habe ich drei Stück
-    Kahlwild erlegt, aber kein Alttier. Darf ich jetzt einen Hirsch der Klasse I ohne Abschussplan erlegen?
+    Kahlwild erlegt, aber kein Alttier. Ist damit die Schranke für die Entnahme eines Hirsches der Klasse I erfüllt?
     **Antwort:** Nein, ohne Alttier ist ein weiteres Stück nötig; mit einem vierten Stück, oder mit einem Alttier unter den drei,
-    wäre es erlaubt (§ 45 Abs 2). -/
+    wäre sie erfüllt (§ 45 Abs 2). Vom Abschussplan befreit die Schranke den Hirsch nicht. -/
 theorem frage_ooe_hirsch :
-    hirschFrei 3 0 = false ∧ hirschFrei 4 0 = true ∧ hirschFrei 3 1 = true := by
+    hirschEntnahmeSchranke 3 0 = false ∧ hirschEntnahmeSchranke 4 0 = true ∧ hirschEntnahmeSchranke 3 1 = true := by
   decide
 
 open OoeJagdG.Abschuss in
@@ -69,7 +70,8 @@ theorem frage_ooe_meldung :
 open OoeJagdG.Verbote in
 /-- **Frage:** Darf ich in Oberösterreich ein Wildschwein mit Postenschuss erlegen, und ein Reh?
     **Antwort:** Ja beim Wildschwein, Nein beim Reh: Das Schrot- und Postenverbot auf Schalenwild erfasst den Postenschuss auf
-    Schwarzwild nicht; der Schrotschuss bleibt auch dort verboten (§ 60 Abs 1 Z 1). -/
+    Schwarzwild nicht; der Schrotschuss bleibt auch dort verboten (§ 60 Abs 1 Z 1). Das gilt ohne Ausnahmebescheid und für den Schuss, der kein
+    Fangschuss ist. -/
 theorem frage_ooe_posten :
     schrotVerbot .schwarzwild true false = false ∧ schrotVerbot .rehwild true false = true ∧
     schrotVerbot .schwarzwild false false = true := by
@@ -79,8 +81,8 @@ theorem frage_ooe_posten :
 
 open BgldJagdG.Abschuss in
 /-- **Frage:** Mein Mindestabschuss im Burgenland sind 6 Rehgeißen. Darf ich 8 erlegen?
-    **Antwort:** Ja, 20 % darüber, aufgerundet auf ganze Stücke, sind 8 Stück; 9 wären zu viel (§ 84 Abs 1), außer eines davon war ein
-    kümmerndes, krankes oder verletztes Stück nach § 84 Abs 3. -/
+    **Antwort:** Ja, gerechnet über alle anzurechnenden Stücke samt Fallwild (§ 84 Abs 2): 20 % darüber, aufgerundet auf ganze Stücke, sind 8 Stück; 9 wären zu viel (§ 84 Abs 1), außer eines davon war ein
+    kümmerndes, krankes oder verletztes Stück nach § 84 Abs 3 (**Lesart** zum Zusammenspiel der Abs 2 und 3). -/
 theorem frage_bgld_toleranz :
     erfuellung .mindestabschuss 6 8 0 = .eingehalten ∧ erfuellung .mindestabschuss 6 9 0 = .ueberschritten := by
   decide

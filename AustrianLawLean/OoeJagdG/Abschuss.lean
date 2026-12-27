@@ -51,8 +51,10 @@ Sachverständigen und zur Parteistellung; keiner zu den hier gerechneten Fristen
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit 1. April 2024 (§ 91 Abs 1); für frühere Tage geben die Funktionen `none`. Pläne, die an diesem Tag aufrecht
-waren, gelten bis zum Ablauf weiter (§ 90 Abs 14, nicht gerechnet).
+Das Gesetz gilt seit 1. April 2024 (§ 91 Abs 1). Die Funktionen mit Datum geben für frühere Tage `none`; `planNoetig`,
+`hirschEntnahmeSchranke` und `strafrahmen` haben keines. Pläne, die an diesem Tag aufrecht waren, gelten bis zum Ablauf weiter
+(§ 90 Abs 14, nicht gerechnet).
+
 
 ## Nicht modelliert
 
@@ -76,19 +78,23 @@ open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 /-- Inkrafttreten (§ 91 Abs 1). -/
 def geltungAb : Datum := ⟨2024, 4, 1⟩
 
-/-- § 45 Abs 1: Braucht der Abschuss einen Abschussplan? Schalenwild außer Schwarzwild. -/
-def planNoetig (schalenwild schwarzwild : Bool) : Bool := schalenwild && !schwarzwild
+/-- § 45 Abs 1 und 2: Braucht der Abschuss einen Abschussplan? Schalenwild außer Schwarzwild; `planfreiAbs2`: Schmalspießer,
+    Kahlwild oder Hirsch der Klasse III in einem Jagdgebiet, in dem Rotwild nur Wechselwild ist, oder außerhalb der
+    Rotwild-Kerngebiete. -/
+def planNoetig (schalenwild schwarzwild planfreiAbs2 : Bool) : Bool := schalenwild && !schwarzwild && !planfreiAbs2
 
-/-- § 45 Abs 2: Darf in einem Wechselwild- oder Außenbereich ein Hirsch der Klasse I oder II ohne Plan entnommen werden? `stueck`
-    sind Kahlwild und Schmalspießer der letzten drei Jahre, `alttiere` die darin enthaltenen Alttiere. -/
-def hirschFrei (stueck alttiere : Nat) : Bool :=
+/-- § 45 Abs 2 Satz 2 und 3: Ist in einem Gebiet des Abs 2 die Schranke für die Entnahme eines Hirsches der Klasse I oder II
+    erfüllt? `stueck` sind Kahlwild und Schmalspießer der letzten drei Jahre, `alttiere` die darin enthaltenen Alttiere. Die
+    Hirsche der Klasse I und II selbst nimmt Abs 2 nicht vom Abschussplan aus. -/
+def hirschEntnahmeSchranke (stueck alttiere : Nat) : Bool :=
   (decide (3 ≤ stueck) && decide (1 ≤ alttiere)) || decide (4 ≤ stueck)
 
 /-- § 45 Abs 3 Satz 1: Anzeige bis 15. April. -/
 def anzeigeRechtzeitig (jahr : Nat) (tag : Datum) : Option Wertung :=
   if Datum.le geltungAb tag then some (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 4, 15⟩ tag) else none
 
-/-- § 45 Abs 3 Satz 2: Bei verspäteter Begehung längstens bis 1. Juni. -/
+/-- § 45 Abs 3 Satz 2: Höchstgrenze bei verspäteter Begehung: längstens bis 1. Juni. Die Voraussetzung (Begehung wegen der Witterung
+    nicht rechtzeitig möglich) und die Frist von drei Tagen nach der frühestmöglichen Begehung prüft die Funktion nicht. -/
 def spaetestens1Juni (jahr : Nat) (tag : Datum) : Option Wertung :=
   if Datum.le geltungAb tag then some (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 6, 1⟩ tag) else none
 
@@ -115,12 +121,21 @@ def planGeltung (beginn heute : Datum) (festsetzung : Option Datum) (sonst : Gel
   else
     let ende := Datum.plusTage beginn achtWochen
     match festsetzung with
-    | some f => some (if Datum.le f ende then .behoerde else sonst)
-    | none => some (if Datum.le heute ende then .nochOffen else sonst)
+    | some f =>
+        match rechtzeitigMitOderOhneVerschiebung ende f with
+        | .ja => some .behoerde
+        | .nein => some sonst
+        | .offen => none
+    | none =>
+        match rechtzeitigMitOderOhneVerschiebung ende heute with
+        | .ja => some .nochOffen
+        | .nein => some sonst
+        | .offen => none
 
-/-- § 46 Abs 1: Meldefrist für Schalenwild (einschließlich Schwarzwild): zwei Wochen ab Abschuss oder Auffinden. -/
+/-- § 46 Abs 1: Meldefrist für Schalenwild: zwei Wochen ab Abschuss, bei tot aufgefundenem Schwarzwild (nur dieses Schalenwild
+    nennt der Satz) ab dem Auffinden. `none` auch für eine Meldung vor dem Ereignis. -/
 def meldungSchalenwild (ereignis meldung : Datum) : Option Wertung :=
-  if Datum.le geltungAb ereignis then
+  if Datum.le geltungAb ereignis && Datum.le ereignis meldung then
     some (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage ereignis 14) meldung)
   else none
 
@@ -128,9 +143,9 @@ def meldungSchalenwild (ereignis meldung : Datum) : Option Wertung :=
 def fuenfzehnterFolgemonat (d : Datum) : Datum :=
   if d.monat = 12 then ⟨d.jahr + 1, 1, 15⟩ else ⟨d.jahr, d.monat + 1, 15⟩
 
-/-- § 46 Abs 1 Satz 2: Sonstige Wildarten bis zum 15. des Folgemonats. -/
+/-- § 46 Abs 1 Satz 2: Sonstige Wildarten „am 15. des Folgemonats“, gelesen als Frist bis zu diesem Tag (**Lesart**). -/
 def meldungSonstige (ereignis meldung : Datum) : Option Wertung :=
-  if Datum.le geltungAb ereignis then
+  if Datum.le geltungAb ereignis && Datum.le ereignis meldung then
     some (rechtzeitigMitOderOhneVerschiebung (fuenfzehnterFolgemonat ereignis) meldung)
   else none
 
@@ -149,17 +164,17 @@ def strafrahmen : Tat → Nat × Nat
 
 /-- § 45 Abs 2: Ohne Alttier genügen vier Stück, drei nicht. -/
 theorem vier_stueck_reichen_ohne_alttier :
-    hirschFrei 4 0 = true ∧ hirschFrei 3 0 = false ∧ hirschFrei 3 1 = true ∧ hirschFrei 2 2 = false := by
+    hirschEntnahmeSchranke 4 0 = true ∧ hirschEntnahmeSchranke 3 0 = false ∧ hirschEntnahmeSchranke 3 1 = true ∧ hirschEntnahmeSchranke 2 2 = false := by
   decide
 
 /-- § 45 Abs 2: Mehr erlegtes Kahlwild nimmt die Freigabe nie. -/
-theorem hirschFrei_monoton (s a s' a' : Nat) (hs : s ≤ s') (ha : a ≤ a') (h : hirschFrei s a = true) : hirschFrei s' a' = true := by
-  simp only [hirschFrei, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h ⊢
+theorem hirschEntnahmeSchranke_monoton (s a s' a' : Nat) (hs : s ≤ s') (ha : a ≤ a') (h : hirschEntnahmeSchranke s a = true) : hirschEntnahmeSchranke s' a' = true := by
+  simp only [hirschEntnahmeSchranke, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h ⊢
   omega
 
 /-- § 45 Abs 3 und 4: Ein Bescheid ist nur innerhalb der acht Wochen wirksam. -/
 theorem spaeter_bescheid_weicht_der_fiktion (b h f : Datum) (s : Geltung) (hb : Datum.le geltungAb b = true)
-    (hf : Datum.le f (Datum.plusTage b achtWochen) = false) : planGeltung b h (some f) s = some s := by
+    (hf : rechtzeitigMitOderOhneVerschiebung (Datum.plusTage b achtWochen) f = .nein) : planGeltung b h (some f) s = some s := by
   simp [planGeltung, hb, hf]
 
 /-- Fristen an der Grenze: 15. April 2028 ist ein Samstag. -/
@@ -188,7 +203,8 @@ example :
     meldungSonstige ⟨2027, 3, 31⟩ ⟨2027, 4, 15⟩ = some .ja ∧ meldungSonstige ⟨2027, 3, 31⟩ ⟨2027, 4, 16⟩ = some .nein ∧
     meldungSonstige ⟨2024, 3, 31⟩ ⟨2024, 4, 16⟩ = none ∧
     strafrahmen .fristversaeumnis = (10000, 7) ∧ strafrahmen .planverstoss = (20000, 14) ∧
-    planNoetig true false = true ∧ planNoetig true true = false ∧ planNoetig false false = false := by
+    planNoetig true false false = true ∧ planNoetig true true false = false ∧ planNoetig false false false = false ∧
+    planNoetig true false true = false := by
   decide +kernel
 
 end AustrianLawLean.OoeJagdG.Abschuss

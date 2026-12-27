@@ -48,12 +48,15 @@ Abgefragt am 27. Dezember 2026 (VwGH, ‚JagdG Vlbg §38‘ 4 Treffer, ‚JagdG 
 
 ## Geltungsbeginn
 
-Gerechnet wird die seit 22. April 2026 geltende Fassung der §§ 39, 40 und 68; für frühere Tage `none`. Die Meldepflicht und
-Abschussliste (§ 42, seit 8. Dezember 2021) und die Planung (§ 38, seit 16. Juli 2025) rechnen von ihren Tagen an.
+Gerechnet werden die geltenden Fassungen: §§ 39, 40 und 68 seit 22. April 2026, § 38 seit 16. Juli 2025, § 42 seit
+8. Dezember 2021. `planErlassRechtzeitig`, `listeRechtzeitig` und `meldungRechtzeitig` geben für frühere Tage `none`; die übrigen
+Funktionen haben kein Datum, für sie prüft der Aufrufer den Tag.
+
 
 ## Nicht modelliert
 
-* § 38 Abs 1 bis 3, 5 bis 8 (Verordnungsverfahren, Mehrabschuss, Besprechungen), § 39 Abs 1a und 2 (Reihenfolge, Nachfrist), § 41 und
+* § 38 Abs 1 bis 3, 5 bis 8 (Verordnungsverfahren, Mehrabschuss, Besprechungen), § 39 Abs 1a und 2 (Reihenfolge, Nachfrist), die Teiltermine nach § 39 Abs 1 Satz 2, § 40 Abs 1 Satz 2 bis 4 und Abs 2 (Pflichten
+  beim Hegeabschuss), § 41 und
   § 41a (Schadwild), § 42 Abs 3 bis 5 (Kontrollorgane), § 68 Abs 3 und 4 (Verfall und Entzug).
 * Verschulden, Strafbemessung, Verjährung; die Gebote und Verbote des § 27 stehen in einer Verordnung.
 
@@ -67,9 +70,6 @@ namespace AustrianLawLean.VbgJagdG.Abschuss
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
-
-/-- Ab wann die §§ 39, 40 und 68 gerechnet werden. -/
-def geltungAb : Datum := ⟨2026, 4, 22⟩
 
 /-- Ab wann § 42 gerechnet wird. -/
 def geltungAb42 : Datum := ⟨2021, 12, 8⟩
@@ -87,7 +87,8 @@ inductive Wild where
   deriving DecidableEq, Repr
 
 /-- § 37 Abs 1: Muss der Abschuss im Rahmen eines Abschussplanes erfolgen (außerhalb von Freizonen)? Für Rot-, Reh-, Gams- und
-    Steinwild jedenfalls, für sonstige Wildarten nur, wenn die Verordnung es festlegt (`perVerordnung`). -/
+    Steinwild jedenfalls, für sonstige Wildarten nur, wenn die Verordnung es festlegt (`perVerordnung`). `inFreizone`: Freizone für diese Wildart; dass die Freizonen-Ausnahme auch Rot-, Reh-, Gams- und
+    Steinwild erfasst, ist eine **Lesart** des Satzes 2 im Zusammenhang mit Satz 1. -/
 def planNoetig (w : Wild) (inFreizone perVerordnung : Bool) : Bool :=
   !inFreizone && (w != .sonstiges || perVerordnung)
 
@@ -95,15 +96,19 @@ def planNoetig (w : Wild) (inFreizone perVerordnung : Bool) : Bool :=
     `vorgabe` vorsieht? Nicht mehr als 5 % darunter. -/
 def unterschreitungZulaessig (vorgabe neu : Nat) : Bool := decide (vorgabe * 95 ≤ neu * 100)
 
-/-- § 38 Abs 4: Erlass des Abschussplans bis 30. April. -/
-def planErlassRechtzeitig (jahr : Nat) (tag : Datum) : Option Wertung :=
-  if Datum.le geltungAb38 tag then some (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 4, 30⟩ tag) else none
+/-- § 38 Abs 4 und 7: Erlass des Abschussplans bis 30. April; konnten die Verhältnisse für Stein- oder Gamswild im April
+    wegen besonderer Umstände nicht ermittelt werden (`steinGamsVerhindert`, für dieses Wild), bis 31. Juli. -/
+def planErlassRechtzeitig (jahr : Nat) (steinGamsVerhindert : Bool) (tag : Datum) : Option Wertung :=
+  if Datum.le geltungAb38 tag then
+    some (rechtzeitigMitOderOhneVerschiebung (if steinGamsVerhindert then ⟨jahr, 7, 31⟩ else ⟨jahr, 4, 30⟩) tag)
+  else none
 
-/-- § 39 Abs 1 und § 68 Abs 1 lit h: Ist die Nichterfüllung des Mindestabschusses strafbar? `objektivUnmoeglich` schließt das
+/-- § 39 Abs 1 und § 68 Abs 1 lit h: Ist die Nichterfüllung des Mindestabschusses strafbar? Vor Beginn der
+    Schonzeit (`schonzeitBegonnen := false`) ist die Frist des § 39 Abs 1 offen (Teiltermine nach Verordnung nicht gerechnet). `objektivUnmoeglich` schließt das
     Verschulden aus (VwGH Ra 2022/03/0160); ob der Jagdnutzungsberechtigte sonst entlastet ist, ist offen (Ungehorsamsdelikt,
     § 5 Abs 1 VStG). -/
-def nichterfuellungStrafbar (mindest erlegt : Nat) (objektivUnmoeglich : Wertung) : Wertung :=
-  if decide (mindest ≤ erlegt) then .nein
+def nichterfuellungStrafbar (mindest erlegt : Nat) (schonzeitBegonnen : Bool) (objektivUnmoeglich : Wertung) : Wertung :=
+  if !schonzeitBegonnen || decide (mindest ≤ erlegt) then .nein
   else match objektivUnmoeglich with
     | .ja => .nein
     | _ => .offen
@@ -119,7 +124,7 @@ def listeRechtzeitig (jahr : Nat) (tag : Datum) : Option Wertung :=
 
 /-- § 42 Abs 2 Satz 1: Meldung binnen einer Woche ab dem Abschuss, für Wild, das dem Abschussplan unterliegt (Voraussetzung). -/
 def meldungRechtzeitig (abschuss meldung : Datum) : Option Wertung :=
-  if Datum.le geltungAb42 abschuss then
+  if Datum.le geltungAb42 abschuss && Datum.le abschuss meldung then
     some (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage abschuss 7) meldung)
   else none
 
@@ -173,15 +178,15 @@ theorem vorzeigen_maennlich_nur_einjaehrig_vor_august (s : Stueck) (hm : s.maenn
   simp [vorzeigenNoetig, hm, ha]
 
 /-- § 39 Abs 1: Ein erfüllter Mindestabschuss ist nie strafbar. -/
-theorem erfuellt_nie_strafbar (m e : Nat) (u : Wertung) (h : m ≤ e) : nichterfuellungStrafbar m e u = .nein := by
+theorem erfuellt_nie_strafbar (m e : Nat) (b : Bool) (u : Wertung) (h : m ≤ e) : nichterfuellungStrafbar m e b u = .nein := by
   simp [nichterfuellungStrafbar, h]
 
 /-- Pflichten und Strafen. -/
 example :
     planNoetig .rot false false = true ∧ planNoetig .stein false false = true ∧ planNoetig .rot true false = false ∧
     planNoetig .sonstiges false false = false ∧ planNoetig .sonstiges false true = true ∧
-    nichterfuellungStrafbar 5 4 .ja = .nein ∧ nichterfuellungStrafbar 5 4 .nein = .offen ∧
-    nichterfuellungStrafbar 5 4 .offen = .offen ∧ nichterfuellungStrafbar 5 5 .nein = .nein ∧
+    nichterfuellungStrafbar 5 4 true .ja = .nein ∧ nichterfuellungStrafbar 5 4 true .nein = .offen ∧
+    nichterfuellungStrafbar 5 4 true .offen = .offen ∧ nichterfuellungStrafbar 5 5 true .nein = .nein ∧ nichterfuellungStrafbar 5 4 false .nein = .nein ∧
     hegeabschussErlaubt true true false false = true ∧ hegeabschussErlaubt true false false false = false ∧
     hegeabschussErlaubt false true true false = true ∧ hegeabschussErlaubt false true true true = false ∧
     vorzeigenNoetig ⟨true, false, false, true, false, false⟩ = true ∧
@@ -199,7 +204,8 @@ example :
     listeRechtzeitig 2027 ⟨2027, 4, 13⟩ = some .nein ∧
     meldungRechtzeitig ⟨2027, 10, 4⟩ ⟨2027, 10, 11⟩ = some .ja ∧ meldungRechtzeitig ⟨2027, 10, 4⟩ ⟨2027, 10, 12⟩ = some .nein ∧
     meldungRechtzeitig ⟨2021, 12, 7⟩ ⟨2021, 12, 8⟩ = none ∧
-    planErlassRechtzeitig 2027 ⟨2027, 4, 30⟩ = some .ja ∧ planErlassRechtzeitig 2025 ⟨2025, 4, 30⟩ = none := by
+    planErlassRechtzeitig 2027 false ⟨2027, 4, 30⟩ = some .ja ∧ planErlassRechtzeitig 2025 false ⟨2025, 4, 30⟩ = none ∧
+    planErlassRechtzeitig 2027 true ⟨2027, 7, 30⟩ = some .ja ∧ meldungRechtzeitig ⟨2027, 10, 4⟩ ⟨2027, 10, 3⟩ = none := by
   decide +kernel
 
 end AustrianLawLean.VbgJagdG.Abschuss
