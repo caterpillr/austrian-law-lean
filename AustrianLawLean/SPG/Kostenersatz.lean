@@ -35,7 +35,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 92 und 92a SPG
 * **Grob fahrlässig** ist nach § 6 Abs 3 StGB, wer ungewöhnlich und auffallend sorgfaltswidrig handelt, sodass ein Schaden geradezu wahrscheinlich vorhersehbar war. Ob das zutrifft, ist eine Eingabe.
 * **Nur die Kosten der Polizei:** Bergrettung, Rettung und private Hubschrauber verrechnen eigene Kosten; dazu sagt § 92a nichts.
 * **Luftfahrzeug:** Der Minutensatz enthält die Kosten der Besatzung. Die Stunden der übrigen Polizisten kommen dazu.
-* **Beträge:** §§ 4 (`NOR40202424`) und 4a (`NOR40202425`) der Sicherheitsgebühren-Verordnung, BGBl. Nr. 389/1996 (Gesetzesnummer 10005902), geltende Fassung.
+* **Beträge:** §§ 4 (`NOR40202424`) und 4a (`NOR40202425`) der Sicherheitsgebühren-Verordnung, BGBl. Nr. 389/1996 (Gesetzesnummer 10005982), geltende Fassung.
 * **Schäden durch rechtswidriges Handeln** ersetzt der Bund nach dem Amtshaftungsgesetz, Schäden durch Zwang gegen Unbeteiligte nach dem Polizeibefugnis-Entschädigungsgesetz (`PolBEG.Anspruch`).
 
 ## Zeitlicher Bereich
