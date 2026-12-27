@@ -170,3 +170,76 @@ Klassen: K1 falsches Rechtsergebnis, K2 unehrlicher Typ, Umkehrschluss oder Wide
 * Ältere Fassungen von §§ 1 und 2 (vor 1993); `geltung` hat keinen Stichtag.
 * Ob das MSchG bei Stillpausen mehr gibt als § 8 Abs 7.
 * Die Funktionen in `AVRAG.Konkurrenzklausel` und `AngG.Arbeitsvertrag`, auf die `@nicht-modelliert` verweist, nur stichprobenweise.
+
+## Erledigung
+
+Stand: 27. Dezember 2026. Gebaut wurden nur die geänderten Module und ihre Aufrufer (`--wfail`), kein Gate, kein Vollbau.
+
+### K1
+
+* **K1-1:** `entlassungZulaessig9` gibt nur bei `.ja` ein `.nein`, sonst `.offen` (`angg_entlassungsschutz`).
+* **K1-2:** `ruecktrittDienstgeber` nimmt `tagGekommen` und `ernstlicheWeigerung`; nach dem Dienstantritt immer `.nein`, vor dem Tag genügt das Nichtantreten nicht. Ob eine vorhersehbare Verzögerung vorher genügt, ist `.offen` (`angg_ruecktritt`).
+* **K1-3:** `entgeltAb` verlangt mehr als vierzehn Tage, sonst `none`.
+* **K1-4:** Z 2 bis 4 verlangen drei Jahre (§ 23a Abs 7 mit § 23 Abs 1); Befund im Kopf berichtigt. § 23a Abs 1 selbst nennt die zehn Jahre nur in Z 1.
+* **K1-5:** `entgeltAbs4a` rechnet die mittlere Arbeitszeit der letzten 60 Monate ohne Karenzmonate mal Stundensatz (`angg_eltern_entgelt`).
+* **K1-6:** `genehmigt` nimmt Kenntnis und Verzug; ohne Kenntnis gilt nichts als genehmigt.
+* **K1-7:** `auftragUntersagt` nimmt `imGeschaeftsgebiet`.
+* **K1-8, K1-9:** neu `monateLetzterTag` (erster Tag zählt mit), verwendet in `probeLoesbar`, `ersatz31` und `ende20Abs5`; Grenzfälle 28. bis 31. Jänner, 31. März, Schaltjahr (`angg_monate_letzter_tag`, `angg_probe_monatsende`).
+* **K1-10:** `abrechnungstag` nimmt den Erwerbstag und „anderes vereinbart“; Austritt vor dem Erwerb: `none` (dazu sagt § 10 Abs 4 nichts).
+* **K1-11:** Der Baum folgt RS0116864 (`anwendbar1162cRspr`): Ermessen nur bei einem zusätzlichen Beitrag.
+* **K1-12:** Frage und Befunde trennen sofort fällige (verloren) und später fällige Ansprüche.
+
+### K2
+
+* **K2-1:** Baum fragt, ob ohne Zögern entlassen wurde (RS0031799); Kästen und Seite nennen die zwei Wochen nach § 106 ArbVG samt Betriebsratsschwelle; § 28 Abs 2 mit „noch nicht fällig“.
+* **K2-2:** `arbeitEinstellen` hat drei Ausgänge (`recht8`, `verbotMSchG`, `nichtGeregelt`).
+* **K2-3:** `angestellterStatus .nichtGeregelt false = .offen`; `journalistenGVorrang` ist `none` für Nicht-Redakteure.
+* **K2-4:** Nicht genannte Art ohne bejahtes Überwiegen: `.offen` (`angg_nicht_genannt_offen`).
+* **K2-5:** `satz10`, `provisionErworben`, `direktgeschaeft` nehmen `bedungen`.
+* **K2-6:** `hoechsteVerlaengerung : Option Nat`; offene Wertungen geben `none`.
+* **K2-7:** `fristAnnahme`, `fristKarenz` (Wertung) und `fristendeNach9a` (`Grundlagen.Fristende.Ende`) rechnen mit dem Kalender.
+* **K2-8:** hier nicht gelöst; die Tageszählung vor 2000 wird in `Grundlagen.Datum` eigens behoben. Offen bleibt das für `raeumungsfrist`, `ende20Abs5`, `arbeitEinstellen`, `fristAnnahme` und `fristendeNach9a`.
+* **K2-9:** ein Rechenkern, `ABGB.DienstvertragAufloesung.rechtzeitig1162d` (Verschiebung nach RS0029697, Hemmung 2020); `AngG.Aufloesung19.rechtzeitig34` ruft ihn auf. Das ändert ein veröffentlichtes Ergebnis, Zeile in `CORRECTIONS.md`.
+* **K2-10:** `entschaedigung12` prüft auch das Verschulden (RS0028047).
+* **K2-11:** `volleProvisionAbs3` und `ersatz31` nehmen Wertungen und geben (Wertung, Betrag).
+* **K2-12:** Lesart im Docstring benannt, bei verneinter Zumutbarkeit und fehlender Heizung `.offen`; `wohnraumZulaessig` ist `none` ohne Überlassung.
+* **K2-13:** teilweise genannte Paragrafen mit `abs = 0`: `.offen`, sofern nicht günstiger.
+* **K2-14:** `abgbErgaenzt` entfernt, § 42 Abs 1 als `@nicht-modelliert`; alte Gewerbeordnung (1859) genannt.
+
+### K3
+
+* **K3-1:** `site/dot/fristlos.dot` und `.svg` erzeugt (Export nur dieses Bildes, `dot -Grankdir=TB`), Bild angesehen.
+* **K3-2:** 4 Ob 106/78 als Einzelfall und VfGH G10/89 im Kopf von `Geltung1`.
+* **K3-3:** `abrechnungsgrundlage14` rechnet § 14 Abs 1.
+* **K3-4:** `anlassRechtzeitig` (lebend geboren, Schutzfrist; Kind unter zwei, acht Wochen); `elternaustritt` nimmt und gibt Wertungen.
+* **K3-5:** `@key` bei `grund26` und `teilraeumungSofort` entfernt, je `@nicht-modelliert` mit Grund; `entgeltNach6` ist jetzt `inhaltNach6` für Dienste und Entgelt; `entschaedigung12` rechnet nach K2-10.
+* **K3-6:** `entgeltGrund26Z2` (RS0028939) und Satz auf der Diagrammseite.
+* **K3-7:** der fehlende Fall steht im Satz der Frage.
+* **K3-8:** `jahrDesHoeherenAnspruchs` (lit b), `mindestUmstellung` (lit c Satz 2, Abzug von der Summe als Lesart), `buchauszug10` (§ 10 Abs 5).
+* **K3-9:** `bemessung` nimmt die Vereinbarung oder den Gebrauch in beide Richtungen.
+
+### K4
+
+* **K4-1 bis K4-3:** die Fragen neu formuliert, jede nennt Österreich.
+* **K4-4:** beide Befunde berichtigt.
+* **K4-5:** Kopf und Docstring von `AbfertigungAlt` berichtigt.
+* **K4-6:** `frage_angg_klagefrist`.
+* **K4-7:** als offene Lesart gekennzeichnet.
+* **K4-8:** Materialien und Kundmachung in ‚…‘; eine Dokumentnummer der Kundmachung wurde nicht nachgetragen.
+
+### §§ 17a, 33, 35 AngG
+
+§ 17a wurde durch Art. VIII Abs 1 Z 1 UrlG (BGBl. 390/1976) aufgehoben. Zu §§ 33 und 35 fand sich im RIS weder eine Fassung noch ein Rechtssatz; der Grund ist nicht belegt. § 40 nennt 17a und 35 weiter; ohne authentische Kundmachung gibt es dafür keine Fehlerseite (`Zeugnis39`).
+
+### Mutation
+
+`tools/mutiere.py -j 1` über die geänderten Definitionen: 428 Mutanten, 374 gültig, 360 getötet, 14 überlebt (Stand vor den nachgezogenen Grenzfällen: 26 überlebt in denselben Läufen). Die 14 sind gleichwertig:
+
+* vertauschte Argumente einer symmetrischen Verknüpfung (`Wertung.oder`, `Wertung.und`, Produkt): `ruecktrittDienstgeber` (2), `provisionErworben` (2), `volleProvisionAbs3`;
+* Gleichstände: `probeLoesbar`, `abrechnungstag`, `fristendeNach9a` (2; `+ 15` und `≤` treffen nur den Tag, an dem beide Zweige dasselbe liefern);
+* `fristKarenz`: rückwärts wirkt die Karfreitagswertung nicht;
+* `DiagrammFristlos26.ausgang` (4): `.nein` zu `.offen` vor einem Vergleich mit `= .ja`.
+
+### Nicht geprüft
+
+Gate, Vollbau, Negativkontrollen und `verify/check_snapshots.sh` liefen nicht. `stellen.py --streng`, `zitate_gate`, `hinweise`, `kernlogik`, `hash_gate`, `test_ris`, `test_gesetze`, `check_sources.sh --ohne-tests` liefen ohne Fehler.

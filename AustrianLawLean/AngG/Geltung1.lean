@@ -27,7 +27,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 27. Dezember 2026, Justiz, je die ersten zehn Treffer der Normsuche, gelesen sind die Rechtssätze dieser Seite: `AngG §1` (115 Treffer), `AngG §2` (8), `AngG §5` (3). Suche mit Suchworten: ‚Angestelltengesetz vereinbart ex contractu‘ (0 Treffer), ‚Verkäuferin Angestellte‘ (3), ‚Kassierin Angestellte‘ (4), ‚Ordinationshilfe Angestellte‘ (1); keiner der Treffer sagt, ob diese Berufe unter das AngG fallen, das Modul beantwortet das deshalb nicht.
+Abgefragt am 27. Dezember 2026, Justiz, je die ersten zehn Treffer der Normsuche, gelesen sind die Rechtssätze dieser Seite: `AngG §1` (115 Treffer), `AngG §2` (8), `AngG §5` (3). Suche mit Suchworten: ‚Angestelltengesetz vereinbart ex contractu‘ (0 Treffer), ‚Verkäuferin Angestellte‘ (3), ‚Kassierin Angestellte‘ (4), ‚Ordinationshilfe Angestellte‘ (1); bei der Ordinationshilfe fand sich keine Entscheidung darüber.
+* **OGH 19. 12. 1978, 4 Ob 106/78** (`ECLI:AT:OGH0002:1978:0040OB00106.78.1219.000`, SZ 51/187): Eine ‚Ladnerin‘, die allein eine Bäckereifiliale führte (Bestellungen, Buchführung, Kasse, Warenkontrolle), war nach Prüfung des Einzelfalls Angestellte nach § 1 Abs 1. Das ist eine Einzelfallentscheidung, keine Regel für jede Verkäuferin.
+* **VfGH G10/89** (`ECLI:AT:VFGH:1990:G10.1989`, 15. März 1990, Slg 12330): Ein Antrag, der unter anderem § 5 AngG (Eisenbahnen) betraf, wurde mangels Legitimation zurückgewiesen; eine Entscheidung in der Sache ergab das nicht.
 
 * **RS0028025** (`ECLI:AT:OGH0002:1992:RS0028025`): Bei gemischten Tätigkeiten entscheidet im Allgemeinen das zeitliche Überwiegen; haben die höher qualifizierten für den Arbeitgeber die ausschlaggebende Bedeutung, kommt es nicht darauf an. Das steckt in der Wertung `vorwiegend`.
 * **RS0028066** (`ECLI:AT:OGH0002:1957:RS0028066`): Kaufmännische Dienste verlangen kaufmännische Ausbildung und Geschicklichkeit; rein mechanische Dienste sind untergeordnet.
@@ -38,11 +40,9 @@ Abgefragt am 27. Dezember 2026, Justiz, je die ersten zehn Treffer der Normsuche
 * **RS0027879** (`ECLI:AT:OGH0002:1963:RS0027879`): Der Kreis der Angestellten der Seeschifffahrt nach § 5 deckt sich mit den zur Schiffsbesatzung gehörigen Personen.
 * **RS0027877** (`ECLI:AT:OGH0002:1931:RS0027877`): Zu den Eisenbahnen des § 5 (alte Fassung) gehören auch Seilschwebebahnen.
 
-## Wortlautfragen
-
-Ohne eigenen Rechtssatz, nicht als Spannung geführt:
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * **§ 41 nennt die Gewerbegerichte.** § 100 ASGG leitet Verweisungen auf die Arbeitsgerichte, die Schiedsgerichte der Sozialversicherung und das Arbeitsgerichtsgesetz um und nennt die Gewerbegerichte nicht. Nach § 50 Abs 1 Z 1 ASGG sind Streitigkeiten zwischen Arbeitgebern und Arbeitnehmern aus dem Arbeitsverhältnis Arbeitsrechtssachen; danach ist heute das Gericht für Arbeits- und Sozialrechtssachen zuständig. Das Modell rechnet die Zuständigkeit nicht.
-* **§ 1 Abs 1 nennt den ‚Kaufmann‘.** Seit 2007 spricht das Unternehmensrecht vom Unternehmer (§ 907 UGB nennt Kaufleute als Unternehmer); § 1 AngG wurde nicht angepasst. Für Gewerbebetriebe greift § 2 Abs 1 Z 1 ohnehin.
+* **§ 1 Abs 1 nennt den ‚Kaufmann‘.** § 907 Abs 1 UGB sagt, Kaufleute gelten als Unternehmer; ob ‚Kaufmann‘ in anderen Gesetzen heute jeden Unternehmer meint, folgt daraus nicht und bleibt als Lesart offen. Für Gewerbebetriebe greift § 2 Abs 1 Z 1 ohnehin.
 
 ## Befunde
 
@@ -59,6 +59,7 @@ Ohne eigenen Rechtssatz, nicht als Spannung geführt:
 * @nicht-modelliert 10008069/art3: Anrechnung auf Abfertigungen nach den Vollzugsanweisungen von 1919 und 1920 über Betriebsverlegungen ins Ausland; ob diese noch gelten, wurde nicht geprüft.
 * @nicht-modelliert 10008069/art4: Ermächtigung zu einer Verordnung für Privatlehranstalten; der Verordnungsinhalt steht nicht hier.
 * @nicht-modelliert 10008069/art5: Urlaub der Handlungslehrlinge nach dem Arbeiterurlaubsgesetz von 1919; ob dieses für sie noch gilt, wurde nicht geprüft.
+* @nicht-modelliert 10008069/art1p42/abs1: Verweis auf das allgemeine bürgerliche Recht; ohne eigene Rechtsfolge, die hier zu rechnen wäre (siehe `ABGB.DienstvertragPflichten`).
 * @nicht-modelliert 10008069/art1p41: Zuständigkeit ‚Gewerbegerichte‘, heute Sache des ASGG (siehe Wortlautfrage oben); eine eigene Rechtsfolge steht hier nicht mehr.
 * @nicht-modelliert 10008069/art7/z2: Das Gehaltskassengesetz von 1919 (Dienstaltersbezüge der Apotheker) bleibt unberührt; eigener Regelungsbereich.
 * @nicht-modelliert 10008069/art11: Vollziehungsklausel (Zuständigkeit eines Bundesministers).
@@ -163,13 +164,15 @@ def ausschluss (v : Verhaeltnis) : Bool :=
   v.bundesbediensteter || ausgenommen5 v || (v.oeffentlichBetrieben && !v.privatrechtlich) ||
     (v.dienstgeber == .bundesfonds && (v.vbgSinngemaess || !v.privatrechtlich))
 
-/-- §§ 1, 2 und Art. 2 (mit den Ausschlüssen der §§ 3 bis 5): Gilt das Gesetz? Feststehende Ausschlüsse und die Art der Dienste
-    gehen offenen Wertungen vor.
+/-- §§ 1, 2 und Art. 2 (mit den Ausschlüssen der §§ 3 bis 5): Gilt das Gesetz? Die feststehenden Ausschlüsse gehen offenen Wertungen vor. Ist die
+    Art der Dienste nicht genannt (untergeordnet oder sonstig), gilt das Gesetz nur dann sicher nicht, wenn diese Art vorwiegend geleistet wird; sonst
+    bleibt die Antwort offen (es kann daneben vorwiegend Genanntes geben).
     @key art1p1
     @key art1p2
     @key art2/abs1/satz1 -/
 def geltung (v : Verhaeltnis) : Geltung :=
-  if ausschluss v || !v.taetigkeit.genannt then .giltNicht
+  if ausschluss v then .giltNicht
+  else if !v.taetigkeit.genannt then (if v.vorwiegend = .ja then .giltNicht else .offen)
   else match v.vorwiegend with
     | .nein => .giltNicht
     | w =>
@@ -196,8 +199,14 @@ theorem angg_gilt_gewerbe :
     geltung { muster with oeffentlichBetrieben := true } = .gilt := by decide
 
 /-- § 1 Abs 2: Wer vorwiegend untergeordnete Verrichtungen leistet, ist nicht erfasst, gleich bei welchem Dienstgeber. -/
-theorem angg_nicht_untergeordnet (v : Verhaeltnis) (h : v.taetigkeit = .untergeordnet) : geltung v = .giltNicht := by
-  simp [geltung, h, Taetigkeit.genannt]
+theorem angg_nicht_untergeordnet (v : Verhaeltnis) (h : v.taetigkeit = .untergeordnet) (hv : v.vorwiegend = .ja) : geltung v = .giltNicht := by
+  simp [geltung, h, hv, Taetigkeit.genannt]
+
+theorem angg_nicht_genannt_offen :
+    geltung { muster with taetigkeit := .untergeordnet, vorwiegend := .nein } = .offen ∧
+    geltung { muster with taetigkeit := .sonstige, vorwiegend := .offen } = .offen ∧
+    geltung { muster with taetigkeit := .sonstige, vorwiegend := .ja } = .giltNicht ∧
+    geltung { muster with taetigkeit := .untergeordnet, lehrling := true, vorwiegend := .nein } = .giltNicht := by decide
 
 /-- § 5: Land- und Forstwirtschaft nur ohne kaufmännische Tätigkeit ausgenommen; Eisenbahn nur bis Ende 2003. -/
 theorem angg_landwirtschaft :
@@ -210,19 +219,15 @@ theorem angg_landwirtschaft :
 
 /-! ## Rechtsquellen (§ 42 Abs 1 und 2) -/
 
-/-- § 42 Abs 2: Die Gewerbeordnung bleibt für gewerbliche Verhältnisse aufrecht, außer §§ 72, 77 und 84, soweit das AngG nichts anderes sagt.
+/-- § 42 Abs 2: Die alte Gewerbeordnung (1859, nicht die GewO 1994) bleibt für gewerbliche Verhältnisse aufrecht, außer §§ 72, 77 und 84, soweit das AngG
+    nichts anderes sagt.
     @key art1p42/abs2 -/
 def gewoBleibt (paragraph : Nat) (anggRegelt gewoAnwendbar : Bool) : Bool :=
   gewoAnwendbar && !anggRegelt && paragraph != 72 && paragraph != 77 && paragraph != 84
 
-/-- § 42 Abs 1: Soweit das AngG nichts bestimmt, gilt das ABGB über den Dienstvertrag. `none`: das AngG regelt selbst.
-    @key art1p42/abs1 -/
-def abgbErgaenzt (anggRegelt : Bool) : Option Bool := if anggRegelt then none else some true
-
 theorem angg_quellen :
     gewoBleibt 73 false true = true ∧ gewoBleibt 72 false true = false ∧ gewoBleibt 77 false true = false ∧
-    gewoBleibt 84 false true = false ∧ gewoBleibt 73 true true = false ∧ gewoBleibt 73 false false = false ∧
-    abgbErgaenzt true = none ∧ abgbErgaenzt false = some true := by decide
+    gewoBleibt 84 false true = false ∧ gewoBleibt 73 true true = false ∧ gewoBleibt 73 false false = false := by decide
 
 /-! ## Abfertigung alt (§ 42 Abs 3) -/
 
@@ -247,10 +252,10 @@ theorem angg_abfertigung_wie_bmsvg :
 
 /-! ## Unberührt Gebliebenes (Art. 7 Z 1) -/
 
-/-- Art. 7 Z 1: Für Redakteure geht das Journalistengesetz vor, soweit es günstiger ist; für andere sagt Art. 7 Z 1 nichts (`nein`: kein Vorrang).
+/-- Art. 7 Z 1: Für Redakteure geht das Journalistengesetz vor, soweit es günstiger ist. `none`: kein Redakteur, Art. 7 Z 1 sagt dazu nichts.
     @key art7/z1
     @key art7/t1/satz1 -/
-def journalistenGVorrang (redakteur : Bool) (guenstiger : Wertung) : Wertung := if redakteur then guenstiger else .nein
+def journalistenGVorrang (redakteur : Bool) (guenstiger : Wertung) : Option Wertung := if redakteur then some guenstiger else none
 
 /-- Wie eine Person zu den Regeln des Gesetzes kommt. -/
 inductive AngestelltenStatus where
@@ -266,10 +271,12 @@ def angestellterStatus (g : Geltung) (vereinbart : Bool) : AngestelltenStatus :=
   match g with
   | .gilt => .kraftGesetzes
   | .offen => if vereinbart then .exContractu else .offen
-  | .giltNicht | .nichtGeregelt => if vereinbart then .exContractu else .keiner
+  | .nichtGeregelt => if vereinbart then .exContractu else .offen
+  | .giltNicht => if vereinbart then .exContractu else .keiner
 
 theorem angg_redakteure_und_vertrag :
-    journalistenGVorrang true .ja = .ja ∧ journalistenGVorrang true .nein = .nein ∧ journalistenGVorrang false .ja = .nein ∧
+    journalistenGVorrang true .ja = some .ja ∧ journalistenGVorrang true .nein = some .nein ∧ journalistenGVorrang false .ja = none ∧
+    angestellterStatus .nichtGeregelt false = .offen ∧
     angestellterStatus .gilt true = .kraftGesetzes ∧ angestellterStatus .giltNicht true = .exContractu ∧
     angestellterStatus .giltNicht false = .keiner ∧ angestellterStatus .offen false = .offen ∧
     angestellterStatus .offen true = .exContractu ∧ angestellterStatus .nichtGeregelt true = .exContractu := by decide

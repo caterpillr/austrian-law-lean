@@ -1,6 +1,7 @@
 import AustrianLawLean.AngG.AbfertigungAlt
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.MaterielleFrist
 
 /-!
 # Abfertigung alt: Selbstkündigung, Eltern, Raten und Anrechnungen (§§ 23, 23a AngG)
@@ -22,9 +23,9 @@ Zu den hier neu gerechneten Stellen wurde keine Rechtsprechung abgefragt; das Mo
 
 ## Befunde
 
-* **Befund:** Die zehn Jahre verlangt § 23a Abs 1 nur in Z 1 (Alter und Alterspension); bei Invaliditäts- und Berufsunfähigkeitspension nennt er keine Mindestdauer, die Höhe richtet sich nach § 23 (`angg_selbstkuendigung`).
+* **Befund:** Die zehn Jahre verlangt § 23a Abs 1 nur für Alter und Alterspension. Wer wegen geminderter Arbeitsfähigkeit kündigt, braucht trotzdem drei Jahre: Nach § 23a Abs 7 gilt § 23 sinngemäß, und dort beginnt die Abfertigung erst mit drei Jahren (`angg_selbstkuendigung`).
 
-**Annahmen:** Monate werden mit Kalendermonaten gerechnet; bei Monatsenden wird auf den letzten Tag gekürzt.
+**Annahmen:** Monate werden mit Kalendermonaten gerechnet; bei Monatsenden wird auf den letzten Tag gekürzt. Die Mindestdauer des § 23 Abs 1 (drei Jahre) wird über § 23a Abs 7 auch für § 23a Abs 1 Z 2 bis 4 verlangt. Beim Entgelt nach § 23a Abs 4a werden die letzten sechzig Monate genommen und die Karenzmonate darin ausgelassen.
 
 ## Nicht modelliert
 
@@ -41,6 +42,7 @@ namespace AustrianLawLean.AngG.Abfertigung23a
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (argKalender Fristfunktion)
 
 /-! ## Ergänzungen zu § 23 -/
 
@@ -93,13 +95,15 @@ def anspruch23a (kuendigtSelbst : Bool) (dienstjahre : Nat) (g : Grund) : Bool :
   kuendigtSelbst && match g with
     | .alter a f => AbfertigungAlt.selbstkuendigungMitAnspruch dienstjahre a f
     | .vorzeitigeAlterspension | .alterspensionApg => decide (10 ≤ dienstjahre)
-    | .invaliditaetspension | .festgestellteUnfaehigkeit | .verfahrenNachKrankengeld => true
+    | .invaliditaetspension | .festgestellteUnfaehigkeit | .verfahrenNachKrankengeld => decide (3 ≤ dienstjahre)
 
 theorem angg_selbstkuendigung :
     anspruch23a true 10 (.alter 65 false) = true ∧ anspruch23a true 10 (.alter 64 false) = false ∧ anspruch23a true 10 (.alter 60 true) = true ∧
     anspruch23a true 9 .vorzeitigeAlterspension = false ∧ anspruch23a true 10 .alterspensionApg = true ∧
     anspruch23a true 3 .invaliditaetspension = true ∧ anspruch23a true 3 .festgestellteUnfaehigkeit = true ∧
-    anspruch23a true 3 .verfahrenNachKrankengeld = true ∧ anspruch23a false 30 .invaliditaetspension = false := by decide
+    anspruch23a true 3 .verfahrenNachKrankengeld = true ∧ anspruch23a true 2 .invaliditaetspension = false ∧
+    anspruch23a true 2 .festgestellteUnfaehigkeit = false ∧ anspruch23a true 2 .verfahrenNachKrankengeld = false ∧
+    anspruch23a false 30 .invaliditaetspension = false := by decide
 
 /-! ## Raten (§ 23a Abs 2) -/
 
@@ -121,9 +125,25 @@ theorem angg_ratenbeginn : ratenBeginn ⟨2027, 1, 31⟩ = ⟨2027, 2, 1⟩ ∧ 
 
 /-! ## Austritt nach Geburt oder Annahme eines Kindes (§ 23a Abs 3 bis 5) -/
 
-/-- § 23a Abs 3 Z 2: Austritt innerhalb von acht Wochen nach Annahme oder Übernahme.
+/-- § 23a Abs 3 Z 2: Austritt innerhalb von acht Wochen nach Annahme oder Übernahme. Fällt das Ende auf einen freien Tag, gilt der nächste Werktag
+    (`Grundlagen.MaterielleFrist.inFrist`), für den Karfreitag bleibt das offen.
     @key art1p23a/abs3/z2 -/
-def fristAnnahme (annahme erklaerung : Datum) : Bool := Datum.le annahme erklaerung && Datum.le erklaerung (annahme.plusTage 56)
+def fristAnnahme (annahme erklaerung : Datum) : Wertung :=
+  if !Datum.le annahme erklaerung then .nein
+  else Grundlagen.MaterielleFrist.inFrist (argKalender .offen) (annahme.plusTage 56) erklaerung
+
+/-- Der Anlass des Austritts nach § 23a Abs 3 ohne Karenz. -/
+inductive Anlass where
+  /-- Z 1: nach der Geburt eines Kindes, innerhalb der Schutzfrist (§ 5 Abs 1 MSchG, `MSchG.Schutzfristen`). -/
+  | geburt (lebendGeboren : Bool) (inSchutzfrist : Wertung)
+  /-- Z 2: nach Annahme oder Pflegeübernahme eines Kindes unter zwei Jahren. -/
+  | annahme (unterZweiJahren : Bool) (annahmeTag erklaerung : Datum)
+
+/-- § 23a Abs 3 Z 1 und 2: Ist der Anlass gegeben und rechtzeitig erklärt?
+    @key art1p23a/abs3/z1 -/
+def anlassRechtzeitig : Anlass → Wertung
+  | .geburt lebend frist => if lebend then frist else .nein
+  | .annahme unterZwei a e => if unterZwei then fristAnnahme a e else .nein
 
 /-- Derselbe Monatstag `k` Monate früher (`k` höchstens 12), auf das Monatsende gekürzt. -/
 def monateFrueher (d : Datum) (k : Nat) : Datum :=
@@ -131,11 +151,14 @@ def monateFrueher (d : Datum) (k : Nat) : Datum :=
   let m := if d.monat ≤ k then d.monat + 12 - k else d.monat - k
   ⟨j, m, min d.tag (Datum.tageImMonat j m)⟩
 
-/-- § 23a Abs 3 und 4: Bei Karenz spätestens drei Monate vor deren Ende erklären, bei Karenz unter drei Monaten zwei Monate vor Ende.
+/-- § 23a Abs 3 und 4: Bei Karenz spätestens drei Monate vor deren Ende erklären, bei Karenz unter drei Monaten zwei Monate vor Ende. Zurückgerechnet:
+    Fällt der letzte Tag auf einen Sonn- oder Feiertag, ist zwischen ihm und dem Werktag davor nicht entschieden (`offen`). `offen` auch für Daten vor 2000.
     @key art1p23a/abs3/s1/satz2, art1p23a/abs4/satz1, art1p23a/abs4/satz2 -/
-def fristKarenz (karenzBeginn karenzEnde erklaerung : Datum) : Bool :=
+def fristKarenz (karenzBeginn karenzEnde erklaerung : Datum) : Wertung :=
   let kurz := Datum.lt karenzEnde (Datum.vortag (karenzBeginn.plusMonate 3))
-  Datum.le erklaerung (monateFrueher karenzEnde (if kurz then 2 else 3))
+  let letzter := monateFrueher karenzEnde (if kurz then 2 else 3)
+  if letzter.jahr < 2000 then .offen
+  else (Fristfunktion.rueckwaerts.ende (argKalender .offen) letzter.toTag).rechtzeitig erklaerung.toTag
 
 /-- Wer austritt. -/
 inductive Elternteil where
@@ -143,35 +166,54 @@ inductive Elternteil where
   | mann
   deriving DecidableEq, Repr
 
-/-- § 23a Abs 3 bis 5: Ob der Austritt Abfertigung gibt: fünf Jahre, Frist, beim Mann eine Karenz und kein vorher aufgehobener Haushalt oder
-    beendete überwiegende Betreuung.
-    @key art1p23a/abs3/satz1, art1p23a/abs3/z1, art1p23a/abs3/s1/satz1, art1p23a/abs5 -/
-def elternaustritt (e : Elternteil) (dienstjahre : Nat) (fristGewahrt karenz haushaltOderBetreuungBeendet : Bool) : Bool :=
-  decide (5 ≤ dienstjahre) && fristGewahrt && (e == .frau || (karenz && !haushaltOderBetreuungBeendet))
+/-- § 23a Abs 3 bis 5: Ob der Austritt Abfertigung gibt: fünf Jahre, rechtzeitig erklärt (`anlassRechtzeitig`, bei Karenz `fristKarenz`), beim Mann eine Karenz
+    und kein vorher aufgehobener Haushalt oder beendete überwiegende Betreuung.
+    @key art1p23a/abs3/satz1, art1p23a/abs3/s1/satz1, art1p23a/abs5 -/
+def elternaustritt (e : Elternteil) (dienstjahre : Nat) (rechtzeitig : Wertung) (karenz haushaltOderBetreuungBeendet : Bool) : Wertung :=
+  if decide (5 ≤ dienstjahre) && (e == .frau || (karenz && !haushaltOderBetreuungBeendet)) then rechtzeitig else .nein
 
 /-- § 23a Abs 3 Satz 3 (geringfügige Zeiten) zählt nicht.
     @key art1p23a/abs3/s1/satz3 -/
 def dienstjahreOhneGeringfuegige23a (jahre geringfuegig : Nat) : Nat := jahre - geringfuegig
 
 /-- § 23a Abs 4a Satz 1: Abfertigung nach Abs 3 und 4 auch bei Kündigung durch die angestellte Person während einer Elternteilzeit; Satz 2:
-    Monatsentgelt aus dem Durchschnitt der Arbeitszeit der letzten fünf Jahre ohne Karenzzeiten (Summe in Cent durch Zahl der Monate).
+    Monatsentgelt nach dem Durchschnitt der Arbeitszeit der letzten fünf Jahre ohne Karenzzeiten, mal dem Stundensatz. `minutenJeMonat` beginnt mit dem
+    jüngsten Monat, `none` ist ein Karenzmonat. `none` als Ergebnis: nicht dieser Fall oder keine gezählten Monate.
     @key art1p23a/abs4a/satz1, art1p23a/abs4a/satz2 -/
-def entgeltAbs4a (kuendigtInTeilzeit : Bool) (summeCent monateOhneKarenz : Nat) : Option Nat :=
-  if kuendigtInTeilzeit && monateOhneKarenz != 0 then some (summeCent / monateOhneKarenz) else none
+def entgeltAbs4a (kuendigtInTeilzeit : Bool) (minutenJeMonat : List (Option Nat)) (centJeStunde : Nat) : Option Nat :=
+  let gezaehlt := (minutenJeMonat.take 60).filterMap id
+  if kuendigtInTeilzeit && !gezaehlt.isEmpty then some (gezaehlt.sum * centJeStunde / (60 * gezaehlt.length)) else none
 
 theorem angg_eltern :
-    elternaustritt .frau 5 true false false = true ∧ elternaustritt .frau 4 true false false = false ∧
-    elternaustritt .frau 5 false false false = false ∧ elternaustritt .mann 5 true true false = true ∧
-    elternaustritt .mann 5 true false false = false ∧ elternaustritt .mann 5 true true true = false ∧
-    dienstjahreOhneGeringfuegige23a 6 1 = 5 ∧ entgeltAbs4a true 600000 3 = some 200000 ∧ entgeltAbs4a false 600000 3 = none ∧
-    entgeltAbs4a true 600000 0 = none := by decide
+    elternaustritt .frau 5 .ja false false = .ja ∧ elternaustritt .frau 4 .ja false false = .nein ∧
+    elternaustritt .frau 5 .offen false false = .offen ∧ elternaustritt .mann 5 .ja true false = .ja ∧
+    elternaustritt .mann 5 .ja false false = .nein ∧ elternaustritt .mann 5 .ja true true = .nein ∧
+    anlassRechtzeitig (.geburt true .ja) = .ja ∧ anlassRechtzeitig (.geburt false .ja) = .nein ∧
+    anlassRechtzeitig (.geburt true .offen) = .offen ∧
+    dienstjahreOhneGeringfuegige23a 6 1 = 5 := by decide
+
+/-- 30 Monate voll (173 Stunden) und 30 in Teilzeit (87 Stunden) zu 20 € die Stunde geben 2 600 € im Monat. -/
+theorem angg_eltern_entgelt :
+    entgeltAbs4a true (List.replicate 30 (some 5220) ++ List.replicate 30 (some 10380)) 2000 = some 260000 ∧
+    entgeltAbs4a true (List.replicate 12 none ++ List.replicate 60 (some 6000)) 2000 = some 200000 ∧
+    entgeltAbs4a true [some 6000, none, some 3000] 2000 = some 150000 ∧
+    entgeltAbs4a true (List.replicate 60 (some 6000) ++ [some 60000]) 2000 = some 200000 ∧
+    entgeltAbs4a false [some 6000] 2000 = none ∧ entgeltAbs4a true [none] 2000 = none ∧ entgeltAbs4a true [] 2000 = none := by decide
 
 theorem angg_eltern_fristen :
-    fristAnnahme ⟨2027, 1, 1⟩ ⟨2027, 2, 26⟩ = true ∧ fristAnnahme ⟨2027, 1, 1⟩ ⟨2027, 2, 27⟩ = false ∧
-    fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 12, 31⟩ ⟨2027, 9, 30⟩ = true ∧ fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 12, 31⟩ ⟨2027, 10, 1⟩ = false ∧
-    fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 2, 28⟩ ⟨2026, 12, 28⟩ = true ∧ fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 2, 28⟩ ⟨2026, 12, 29⟩ = false ∧
-    fristAnnahme ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ = true ∧
-    fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 1, 1⟩ = false ∧ fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 3, 30⟩ ⟨2027, 1, 30⟩ = true := by
+    fristAnnahme ⟨2027, 1, 1⟩ ⟨2027, 2, 26⟩ = .ja ∧ fristAnnahme ⟨2027, 1, 1⟩ ⟨2027, 2, 27⟩ = .nein ∧
+    fristAnnahme ⟨2027, 1, 2⟩ ⟨2027, 3, 1⟩ = .ja ∧ fristAnnahme ⟨2027, 1, 2⟩ ⟨2027, 3, 2⟩ = .nein ∧ fristAnnahme ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ = .ja ∧
+    fristAnnahme ⟨2027, 1, 2⟩ ⟨2027, 1, 1⟩ = .nein ∧ fristAnnahme ⟨2027, 1, 29⟩ ⟨2027, 3, 29⟩ = .offen ∧
+    anlassRechtzeitig (.annahme true ⟨2027, 1, 1⟩ ⟨2027, 2, 26⟩) = .ja ∧ anlassRechtzeitig (.annahme false ⟨2027, 1, 1⟩ ⟨2027, 2, 26⟩) = .nein ∧
+    fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 12, 31⟩ ⟨2027, 9, 30⟩ = .ja ∧ fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 12, 31⟩ ⟨2027, 10, 1⟩ = .nein ∧
+    fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 2, 28⟩ ⟨2026, 12, 28⟩ = .ja ∧ fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 2, 28⟩ ⟨2026, 12, 29⟩ = .nein ∧
+    fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 1, 1⟩ = .nein ∧ fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 3, 30⟩ ⟨2027, 1, 29⟩ = .ja ∧
+    fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 3, 30⟩ ⟨2027, 1, 30⟩ = .ja ∧ fristKarenz ⟨2027, 1, 1⟩ ⟨2027, 3, 30⟩ ⟨2027, 2, 1⟩ = .nein ∧
+    fristKarenz ⟨2027, 1, 1⟩ ⟨2028, 1, 31⟩ ⟨2027, 10, 30⟩ = .ja ∧ fristKarenz ⟨2027, 1, 1⟩ ⟨2028, 1, 31⟩ ⟨2027, 10, 31⟩ = .offen ∧
+    fristKarenz ⟨2027, 1, 1⟩ ⟨2028, 1, 31⟩ ⟨2027, 11, 1⟩ = .nein ∧
+    fristKarenz ⟨2027, 1, 1⟩ ⟨2028, 3, 30⟩ ⟨2027, 12, 30⟩ = .ja ∧ fristKarenz ⟨1998, 1, 1⟩ ⟨1998, 12, 31⟩ ⟨1998, 9, 30⟩ = .offen ∧
+    fristKarenz ⟨1999, 1, 1⟩ ⟨2000, 3, 31⟩ ⟨1999, 12, 30⟩ = .offen ∧
+    fristKarenz ⟨2000, 1, 1⟩ ⟨2000, 12, 31⟩ ⟨2000, 9, 29⟩ = .ja := by
   decide +kernel
 
 end AustrianLawLean.AngG.Abfertigung23a

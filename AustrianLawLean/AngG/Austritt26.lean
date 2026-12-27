@@ -1,5 +1,6 @@
 import AustrianLawLean.AngG.Entgeltfortzahlung
 import AustrianLawLean.AngG.Pflichten6
+import AustrianLawLean.AngG.Aufloesung19
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 
@@ -18,13 +19,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Zu den Ziffern der §§ 26 und 27 wurde in diesem Modul nicht eigens abgefragt; die Wertungen bleiben beim Aufrufer. Zu § 27 Z 1 und 6 siehe `AngG.Entlassung`.
+Abgefragt am 27. Dezember 2026 zu § 26 Z 2: **RS0028939** (`ECLI:AT:OGH0002:1980:RS0028939`): Wer Entgeltrückstände längere Zeit geduldet hat und dann mit Fristsetzung mahnt, dem gegenüber muss der Dienstgeber erkennen, dass nicht weiter zugewartet wird (`entgeltGrund26Z2`). Zu den übrigen Ziffern wurde nicht eigens abgefragt; die Wertungen bleiben beim Aufrufer. Zu § 27 Z 1 und 6 siehe `AngG.Entlassung`.
 
 ## Befunde
 
 * **Befund:** Die Aufzählungen der §§ 26 und 27 sind nicht abschließend; trifft keine Ziffer zu, ist die Frage nach dem wichtigen Grund offen und nicht verneint (`angg_austrittsgruende`).
 
-**Annahmen:** Ob ein Verhalten eine Ziffer erfüllt, ist eine Wertung des Einzelfalls. Die Monatsgrenzen bei § 8 Abs 9 werden in Tagen gerechnet.
+**Annahmen:** Ob ein Verhalten eine Ziffer erfüllt, ist eine Wertung des Einzelfalls. Der Abzug in § 8 Abs 9 lit c wird von der Summe aus vollem und aliquotem Anspruch gerechnet (`mindestUmstellung`); wer ihn nur vom aliquoten Teil abzieht, käme auf mehr. Der erste Monat des § 20 Abs 5 reicht bis zum Vortag des gleich benannten Tages (`AngG.Aufloesung19.monateLetzterTag`).
 
 ## Nicht modelliert
 
@@ -32,9 +33,10 @@ Zu den Ziffern der §§ 26 und 27 wurde in diesem Modul nicht eigens abgefragt; 
 * @nicht-modelliert 10008069/art1p8/abs7: Anrechnungsverbot: Versicherungsleistungen kürzen die Geldbezüge nicht; kein Rechenschritt.
 * @nicht-modelliert 10008069/art1p8/abs9/satz1: Ermächtigung an Kollektivvertrag oder Betriebsvereinbarung, auf das Kalenderjahr umzustellen.
 * @nicht-modelliert 10008069/art1p8/abs9/satz2: Einleitung zu den zulässigen Regelungen.
-* @nicht-modelliert 10008069/art1p8/abs9/litb: Zuordnung des höheren Anspruchs zu einem Kalenderjahr bei Umstellung.
-* @nicht-modelliert 10008069/art1p8/abs9/litc: Berechnung für den Umstellungszeitraum.
 * @nicht-modelliert 10008069/art1p26/t1: Einleitung; die Fälle stehen in den Ziffern.
+* @nicht-modelliert 10008069/art1p26/z1: Gesundheit und Sittlichkeit: Wertung; `grund26` bündelt nur die Antworten je Ziffer.
+* @nicht-modelliert 10008069/art1p26/z3: Schutzpflichten: Wertung, wie Z 1.
+* @nicht-modelliert 10008069/art1p26/z4: Tätlichkeiten und Ehrverletzungen: Wertung, wie Z 1.
 * @nicht-modelliert 10008069/art1p27/t1: Einleitung; die Fälle stehen in den Ziffern.
 * @nicht-modelliert 10008069/art1p20/abs1: Unbefristete Dienstverhältnisse können durch Kündigung gelöst werden; die Fristen stehen in den folgenden Absätzen.
 * @nicht-modelliert 10008069/art1p20/abs2: Dienstgeberkündigung zum Quartal mit Fristen nach Dienstjahren: gerechnet in `AngG.Arbeitsvertrag` (`agKuendigungsfristRegulaer`, `kuendigungsvereinbarungZulaessig`).
@@ -76,8 +78,7 @@ structure Austritt where
   /-- Z 4: Tätlichkeiten, Sittlichkeitsverletzungen, erhebliche Ehrverletzungen, oder Schutz davor verweigert. -/
   angriffOderSchutzVerweigert : Wertung := .offen
 
-/-- § 26 Z 1 bis 4: wichtiger Grund zum Austritt?
-    @key art1p26/z1, art1p26/z2, art1p26/z3, art1p26/z4 -/
+/-- § 26 Z 1 bis 4: wichtiger Grund zum Austritt? -/
 def grund26 (a : Austritt) : Wertung :=
   beispielhaft [a.unfaehigOderSchaedlich, a.entgeltOderVertragVerletzt, a.schutzpflichtVerweigert, a.angriffOderSchutzVerweigert]
 
@@ -86,6 +87,16 @@ theorem angg_austrittsgruende :
     grund26 { schutzpflichtVerweigert := .ja } = .ja ∧ grund26 { angriffOderSchutzVerweigert := .ja } = .ja ∧
     grund26 {} = .offen ∧
     grund26 ⟨.nein, .nein, .nein, .nein⟩ = .offen := by decide
+
+/-- § 26 Z 2, Entgelt: Wer Rückstände länger hingenommen hat, muss nach der Rechtsprechung dem Dienstgeber zu erkennen geben, dass er nicht weiter zuwartet
+    (Forderung mit Frist, RS0028939); ohne abgelaufene Nachfrist ist der Grund dann `offen`. `verletzt`: Ist das Entgelt ungebührlich geschmälert oder vorenthalten?
+    @key art1p26/z2 -/
+def entgeltGrund26Z2 (verletzt : Wertung) (laengerGeduldet nachfristAbgelaufen : Bool) : Wertung :=
+  if laengerGeduldet && !nachfristAbgelaufen && verletzt != .nein then .offen else verletzt
+
+theorem angg_entgelt_nachfrist :
+    entgeltGrund26Z2 .ja false false = .ja ∧ entgeltGrund26Z2 .ja true false = .offen ∧ entgeltGrund26Z2 .ja true true = .ja ∧
+    entgeltGrund26Z2 .nein true false = .nein ∧ entgeltGrund26Z2 .offen true false = .offen := by decide
 
 /-! ## Entlassung (§ 27 Z 2 bis 5) -/
 
@@ -136,10 +147,24 @@ def wochenBeiDiesemDienstgeber (dienstjahre : Nat) (unfallBeiDiesem : Bool) : Na
     @key art1p8/abs3a -/
 def einsatzFortzahlung (freiwilligesMitgliedImEinsatz vereinbart : Bool) : Bool := freiwilligesMitgliedImEinsatz && vereinbart
 
-/-- § 8 Abs 5 Satz 1: Arbeitseinstellung mit ärztlichem Zeugnis, wenn die Niederkunft voraussichtlich innerhalb von sechs Wochen ist.
+/-- Was für die Arbeit vor der Niederkunft gilt. -/
+inductive Arbeitsruhe where
+  /-- § 8 Abs 5: Sie darf die Arbeit mit ärztlichem Zeugnis einstellen. -/
+  | recht8
+  /-- Acht Wochen vor der voraussichtlichen Niederkunft darf sie nach § 3 Abs 1 MSchG nicht beschäftigt werden. -/
+  | verbotMSchG
+  /-- Weder § 8 Abs 5 noch die acht Wochen geben die Ruhe (andere Verbote, etwa ein ärztliches, sind nicht geprüft). -/
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
+/-- § 8 Abs 5 Satz 1: Arbeitseinstellung mit ärztlichem Zeugnis, wenn die Niederkunft voraussichtlich innerhalb von sechs Wochen ist. Daneben verbietet
+    § 3 Abs 1 MSchG die Beschäftigung schon acht Wochen vorher (`MSchG.Schutzfristen`); auch in den sechs Wochen gilt es also.
     @key art1p8/abs5/satz1 -/
-def arbeitEinstellen (zeugnis : Bool) (heute voraussichtlicheNiederkunft : Datum) : Bool :=
-  zeugnis && Datum.le voraussichtlicheNiederkunft (heute.plusTage 42)
+def arbeitEinstellen (zeugnis : Bool) (heute voraussichtlicheNiederkunft : Datum) : Arbeitsruhe :=
+  if Datum.lt voraussichtlicheNiederkunft heute then .nichtGeregelt
+  else if zeugnis && Datum.le voraussichtlicheNiederkunft (heute.plusTage 42) then .recht8
+  else if Datum.le voraussichtlicheNiederkunft (heute.plusTage 56) then .verbotMSchG
+  else .nichtGeregelt
 
 /-- § 8 Abs 6: Stillpausen in Minuten je Arbeitstag (zweimal 30).
     @key art1p8/abs6 -/
@@ -155,6 +180,34 @@ def tageMitEntgelt (verhinderungTage saeumnisTage : Nat) : Nat := verhinderungTa
 def tageImEintrittsjahr (vereinbart : Bool) (monateImKalenderjahr anspruchTage : Nat) : Nat :=
   if vereinbart && monateImKalenderjahr < 6 then anspruchTage / 2 else anspruchTage
 
+/-- § 8 Abs 9 lit b: Bei vereinbarter Kalenderjahresrechnung gebührt der höhere Anspruch erstmals in dem Kalenderjahr, in das der überwiegende Teil des
+    Arbeitsjahres fällt. `beginn` ist der erste Tag des Arbeitsjahres. `none`: nicht vereinbart, gleich viele Tage in beiden Jahren oder Daten vor 2000.
+    @key art1p8/abs9/litb -/
+def jahrDesHoeherenAnspruchs (vereinbart : Bool) (beginn : Datum) : Option Nat :=
+  if !vereinbart || beginn.jahr < 2000 then none
+  else
+    let ende := Datum.vortag (beginn.plusMonate 12)
+    let imErsten := Datum.toTag ⟨beginn.jahr, 12, 31⟩ + 1 - beginn.toTag
+    let gesamt := ende.toTag + 1 - beginn.toTag
+    if gesamt < 2 * imErsten then some beginn.jahr else if 2 * imErsten < gesamt then some (beginn.jahr + 1) else none
+
+/-- § 8 Abs 9 lit c Satz 2: Mindestanspruch (Tage) für den Umstellungszeitraum: ein voller und ein aliquoter Anspruch für die Tage des Arbeitsjahres im
+    Kalenderjahr vor der Umstellung, abzüglich der schon gewährten Krankheitstage. Gelesen wird der Abzug von der Summe (nicht nur vom aliquoten Teil);
+    abgerundet. `none`: kein Arbeitsjahr.
+    @key art1p8/abs9/litc/satz2, art1p8/abs9/litc/satz1 -/
+def mindestUmstellung (anspruchTage tageImVorjahr tageArbeitsjahr bereitsGewaehrt : Nat) : Option Nat :=
+  if tageArbeitsjahr == 0 then none else some (anspruchTage + anspruchTage * tageImVorjahr / tageArbeitsjahr - bereitsGewaehrt)
+
+theorem angg_kalenderjahr :
+    jahrDesHoeherenAnspruchs true ⟨2027, 3, 1⟩ = some 2027 ∧ jahrDesHoeherenAnspruchs true ⟨2027, 9, 1⟩ = some 2028 ∧
+    jahrDesHoeherenAnspruchs true ⟨2027, 7, 1⟩ = some 2027 ∧
+    jahrDesHoeherenAnspruchs true ⟨2027, 7, 2⟩ = none ∧ jahrDesHoeherenAnspruchs true ⟨2027, 7, 3⟩ = some 2028 ∧
+    jahrDesHoeherenAnspruchs true ⟨2028, 7, 2⟩ = some 2028 ∧ jahrDesHoeherenAnspruchs false ⟨2027, 3, 1⟩ = none ∧
+    jahrDesHoeherenAnspruchs true ⟨1999, 3, 1⟩ = none ∧
+    jahrDesHoeherenAnspruchs true ⟨2000, 3, 1⟩ = some 2000 ∧
+    mindestUmstellung 42 0 365 10 = some 32 ∧ mindestUmstellung 42 184 365 0 = some 63 ∧ mindestUmstellung 42 184 365 70 = some 0 ∧
+    mindestUmstellung 42 184 0 0 = none := by decide +kernel
+
 theorem angg_entgeltfortzahlung_rest :
     wochenVollUndHalb 0 = (6, 4) ∧ wochenVollUndHalb 25 = (12, 4) ∧ restTage 42 20 = 22 ∧ restTage 42 50 = 0 ∧
     restUnfallTage 3 true 20 = 36 ∧ restUnfallTage 3 false 20 = 56 ∧ wochenBeiDiesemDienstgeber 3 true = 8 ∧
@@ -163,16 +216,21 @@ theorem angg_entgeltfortzahlung_rest :
     tageImEintrittsjahr true 5 42 = 21 ∧ tageImEintrittsjahr true 6 42 = 42 ∧ tageImEintrittsjahr false 1 42 = 42 := by decide
 
 theorem angg_arbeit_einstellen :
-    arbeitEinstellen true ⟨2027, 1, 1⟩ ⟨2027, 2, 12⟩ = true ∧ arbeitEinstellen true ⟨2027, 1, 1⟩ ⟨2027, 2, 13⟩ = false ∧
-    arbeitEinstellen false ⟨2027, 1, 1⟩ ⟨2027, 1, 2⟩ = false := by decide +kernel
+    arbeitEinstellen true ⟨2027, 1, 1⟩ ⟨2027, 2, 12⟩ = .recht8 ∧ arbeitEinstellen true ⟨2027, 1, 1⟩ ⟨2027, 2, 13⟩ = .verbotMSchG ∧
+    arbeitEinstellen false ⟨2027, 1, 1⟩ ⟨2027, 1, 2⟩ = .verbotMSchG ∧ arbeitEinstellen false ⟨2027, 1, 1⟩ ⟨2027, 2, 26⟩ = .verbotMSchG ∧
+    arbeitEinstellen true ⟨2027, 1, 1⟩ ⟨2027, 2, 27⟩ = .nichtGeregelt ∧ arbeitEinstellen true ⟨2027, 1, 2⟩ ⟨2027, 1, 1⟩ = .nichtGeregelt ∧
+    arbeitEinstellen true ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ = .recht8 := by
+  decide +kernel
 
 /-! ## Entlassungsschutz (§ 9 Abs 2) -/
 
-/-- § 9 Abs 2 Satz 1: Eine Entlassung wegen der durch Schwangerschaft oder Niederkunft verursachten Verhinderung ist unzulässig.
+/-- § 9 Abs 2 Satz 1: Eine Entlassung wegen der durch Schwangerschaft oder Niederkunft verursachten Verhinderung ist unzulässig. `offen`: Aus diesem
+    Satz folgt für eine andere Entlassung nichts, weder Zulässigkeit noch das Gegenteil.
     @key art1p9/abs2/satz1 -/
-def entlassungZulaessig9 (wegenDieserVerhinderung : Wertung) : Wertung := Wertung.nicht wegenDieserVerhinderung
+def entlassungZulaessig9 (wegenDieserVerhinderung : Wertung) : Wertung := if wegenDieserVerhinderung = .ja then .nein else .offen
 
-theorem angg_entlassungsschutz : entlassungZulaessig9 .ja = .nein ∧ entlassungZulaessig9 .nein = .ja := by decide
+theorem angg_entlassungsschutz : entlassungZulaessig9 .ja = .nein ∧ entlassungZulaessig9 .nein = .offen ∧ entlassungZulaessig9 .offen = .offen := by
+  decide
 
 /-! ## Vorübergehender Bedarf (§ 20 Abs 5) -/
 
@@ -180,13 +238,14 @@ theorem angg_entlassungsschutz : entlassungZulaessig9 .ja = .nein ∧ entlassung
     greift nicht.
     @key art1p20/abs5 -/
 def ende20Abs5 (voruebergehenderBedarf : Bool) (beginn kuendigung : Datum) : Option Datum :=
-  if voruebergehenderBedarf && Datum.le beginn kuendigung && Datum.lt kuendigung (beginn.plusMonate 1) then some (kuendigung.plusTage 7)
+  if voruebergehenderBedarf && Datum.le beginn kuendigung && Datum.le kuendigung (Aufloesung19.monateLetzterTag beginn 1) then some (kuendigung.plusTage 7)
   else none
 
 theorem angg_voruebergehend :
     ende20Abs5 true ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = some ⟨2027, 4, 7⟩ ∧ ende20Abs5 true ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = none ∧
     ende20Abs5 false ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = none ∧
-    ende20Abs5 true ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = some ⟨2027, 3, 8⟩ := by decide +kernel
+    ende20Abs5 true ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = some ⟨2027, 3, 8⟩ ∧
+    ende20Abs5 true ⟨2027, 1, 31⟩ ⟨2027, 2, 28⟩ = some ⟨2027, 3, 7⟩ ∧ ende20Abs5 true ⟨2027, 1, 31⟩ ⟨2027, 3, 1⟩ = none := by decide +kernel
 
 /-! ## Konventionalstrafe (§ 37 Abs 3) -/
 

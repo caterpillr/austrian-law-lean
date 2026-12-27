@@ -33,7 +33,7 @@ Abgefragt am 27. Dezember 2026, Justiz, je die ersten zehn Treffer der Normsuche
 * **Befund:** Das Zeugnis gibt es auf Verlangen; während des Dienstverhältnisses auf Kosten der angestellten Person, bei Beendigung sagt § 39 nichts zu den Kosten (`angg_zeugnis`).
 * **Befund:** § 40 nennt die §§ 7, 11 und 13 nicht; der Dienstvertrag kann sie, soweit sonst nichts entgegensteht, anders regeln (`angg_vierzig`).
 
-**Annahmen:** §§ 17a und 35, die § 40 nennt, waren am Stichtag nicht (mehr) als Fassung im RIS abrufbar.
+**Annahmen:** § 40 nennt noch §§ 17a und 35. § 17a (Urlaubsentgelt) wurde durch Art. VIII Abs 1 Z 1 des Urlaubsgesetzes (BGBl. 390/1976) aufgehoben; zu § 35 und zu dem ebenfalls fehlenden § 33 war im RIS keine Fassung und kein Grund zu finden. Ob die Nennung in § 40 ein Redaktionsversehen ist, lässt sich ohne die authentische Kundmachung nicht sagen. Ist ein Paragraf nur in einzelnen Absätzen genannt und nach dem ganzen Paragrafen gefragt (`abs = 0`), antwortet `stehtEntgegen` `offen`, sofern die Vereinbarung nicht günstiger ist.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -79,13 +79,18 @@ theorem angg_vierzig_liste :
 /-- § 40: Steht § 40 einer Vereinbarung entgegen, die die Bestimmung für den Angestellten ungünstiger macht (`guenstiger = nein`)? Günstigere sind erlaubt.
     Ob andere Regeln entgegenstehen, sagt diese Funktion nicht. -/
 def stehtEntgegen (paragraf abs : Nat) (guenstiger : Wertung) : Wertung :=
-  if inVierzig paragraf abs then Wertung.nicht guenstiger else .nein
+  if inVierzig paragraf abs then Wertung.nicht guenstiger
+  else if abs == 0 && [6, 10, 14, 19, 20, 30, 31].contains paragraf then (if guenstiger = .ja then .nein else .offen)
+  else .nein
 
 theorem angg_vierzig :
     inVierzig 8 1 = true ∧ inVierzig 6 3 = true ∧ inVierzig 6 1 = false ∧ inVierzig 10 5 = true ∧ inVierzig 10 3 = false ∧
     inVierzig 14 2 = true ∧ inVierzig 14 1 = false ∧ inVierzig 19 2 = true ∧ inVierzig 19 1 = false ∧
     inVierzig 20 1 = false ∧ inVierzig 20 5 = true ∧ inVierzig 7 1 = false ∧ inVierzig 11 3 = false ∧ inVierzig 13 1 = false ∧
     inVierzig 30 1 = false ∧ inVierzig 30 4 = true ∧ inVierzig 31 3 = false ∧ inVierzig 16 0 = true ∧
-    stehtEntgegen 16 0 .nein = .ja ∧ stehtEntgegen 16 0 .ja = .nein ∧ stehtEntgegen 11 1 .nein = .nein := by decide
+    stehtEntgegen 16 0 .nein = .ja ∧ stehtEntgegen 16 0 .ja = .nein ∧ stehtEntgegen 11 1 .nein = .nein ∧ stehtEntgegen 7 0 .nein = .nein ∧
+    stehtEntgegen 6 0 .nein = .offen ∧ stehtEntgegen 10 0 .offen = .offen ∧ stehtEntgegen 14 0 .nein = .offen ∧ stehtEntgegen 19 0 .nein = .offen ∧
+    stehtEntgegen 20 0 .nein = .offen ∧ stehtEntgegen 30 0 .nein = .offen ∧ stehtEntgegen 31 0 .nein = .offen ∧ stehtEntgegen 31 0 .ja = .nein := by
+  decide
 
 end AustrianLawLean.AngG.Zeugnis39

@@ -9,13 +9,20 @@ Der Baum ist ein Wert: Fragen mit je einem Teilbaum für ‚ja‘ und ‚nein‘
 
 ## Grenzen
 
-* Ob ein wichtiger Grund (§§ 26, 27) vorliegt und ob jemand schuld ist, entscheidet der Baum nicht; die Antworten sind hier ja oder nein.
+* Ob ein wichtiger Grund (§§ 26, 27) vorliegt, ob ohne Zögern entlassen wurde und ob jemand schuld ist, entscheidet der Baum nicht; die Antworten sind hier ja oder nein.
+* Ob der Austritt ohne Zögern erklärt wurde, fragt der Baum nicht.
+* Bei einer berechtigten Entlassung, an der auch den Dienstgeber ein Verschulden trifft (§ 32), fragt der Baum nicht nach dem Ermessen.
 * Abfertigung, Urlaubsersatzleistung, Entgeltfortzahlung im Krankenstand (§ 9) und Ansprüche aus Vertrag oder Kollektivvertrag sind nicht im Baum.
-* Zum Mitverschulden folgt der Baum dem Wortlaut des § 32. Nach der Rechtsprechung ist § 32 bei ungerechtfertigter Auflösung nur eingeschränkt anzuwenden (RS0116864).
+* Die Frist zur Anfechtung der Entlassung (§ 106 ArbVG) steht nur im Kasten; der Baum rechnet sie nicht.
+
+## Rechtsprechung
+
+* **RS0116864** (`ECLI:AT:OGH0002:2002:RS0116864`): § 32 ist bei ungerechtfertigter Auflösung nur anzuwenden, wenn zum unbegründet herangezogenen Grund ein weiteres, ursächliches schuldhaftes Verhalten der anderen Seite hinzutritt; sonst voller Ersatz. Der Baum folgt dem (`anwendbar1162cRspr`).
+* **RS0031799** (`ECLI:AT:OGH0002:1973:RS0031799`): Entlassungsgründe sind unverzüglich geltend zu machen; sonst ist das Entlassungsrecht verwirkt.
 
 ## Befunde
 
-* **Befund in Alltagssprache (`baum_wie_modell26`):** Kündigungsentschädigung gibt es, wenn die Entlassung ohne wichtigen Grund war oder der Dienstgeber an einem berechtigten Austritt schuld ist; trifft auch die angestellte Person ein Verschulden, entscheidet der Richter nach Ermessen.
+* **Befund in Alltagssprache (`baum_wie_modell26`):** Kündigungsentschädigung gibt es, wenn die Entlassung ohne wichtigen Grund oder verspätet war oder der Dienstgeber am berechtigten Austritt schuld ist; das Ermessen des Richters gibt es bei ungerechtfertigter Auflösung nur, wenn die andere Seite zusätzlich etwas dazu beigetragen hat.
 * Fragetexte sind von Hand geschrieben; dass sie die Tests richtig wiedergeben, ist nicht bewiesen.
 
 Keine Rechtsauskunft. Siehe README.
@@ -31,6 +38,7 @@ open AustrianLawLean.Grundlagen.Diagramm
 open AustrianLawLean.Grundlagen.DiagrammLinks (docs risUrl alleKnotenVerlinkt)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.AngG.Aufloesung19
+open AustrianLawLean.ABGB.DienstvertragAufloesung (anwendbar1162cRspr)
 
 /-- Der Fall. -/
 structure Fall where
@@ -38,8 +46,12 @@ structure Fall where
   entlassen : Bool
   /-- Gibt es einen wichtigen Grund (§ 27 bei Entlassung, § 26 bei Austritt)? -/
   wichtigerGrund : Bool
-  /-- Trifft die angestellte Person ein Verschulden? -/
+  /-- Wurde ohne Zögern entlassen, als der Dienstgeber vom Grund erfuhr (nur bei Entlassung erheblich)? -/
+  sofortAusgesprochen : Bool
+  /-- Trifft die angestellte Person an einer berechtigten Entlassung ein Verschulden? -/
   eigenesVerschulden : Bool
+  /-- Hat die angestellte Person mit zusätzlichem Verhalten an der Beendigung mitgewirkt (bei Austritt: so schwer, dass es selbst eine Trennung gerechtfertigt hätte)? -/
+  mitverursacht : Bool
   /-- Ist der Dienstgeber am Austritt schuld? -/
   dienstgeberSchuld : Bool
 
@@ -50,15 +62,17 @@ inductive Ausgang where
   | keine
   deriving DecidableEq, Repr
 
-/-- Das Ergebnis nach den Regeln von §§ 28, 29 und 32. -/
+/-- Das Ergebnis nach den Regeln von §§ 28, 29 und 32; zum Mitverschulden bei ungerechtfertigter Auflösung nach der Rechtsprechung (RS0116864,
+    `ABGB.DienstvertragAufloesung.anwendbar1162cRspr`), zur Entlassung ohne Zögern nach RS0031799. -/
 def ausgang (f : Fall) : Ausgang :=
-  let v := Wertung.ofBool f.eigenesVerschulden
+  let mit := Wertung.ofBool f.mitverursacht
   if f.entlassen then
-    if f.wichtigerGrund then (if Aufloesung19.dienstgeberErsatz .nein v = .ja then .dienstgeberErsatz else .keine)
-    else if richterErmessen .ja v = .ja then .ermessen else .entschaedigung
+    if f.wichtigerGrund && f.sofortAusgesprochen then
+      (if Aufloesung19.dienstgeberErsatz .nein (Wertung.ofBool f.eigenesVerschulden) = .ja then .dienstgeberErsatz else .keine)
+    else if anwendbar1162cRspr .nein .ja mit = .ja then .ermessen else .entschaedigung
   else if Aufloesung19.dienstgeberErsatz (Wertung.ofBool (!f.wichtigerGrund)) .nein = .ja then .dienstgeberErsatz
   else if !f.dienstgeberSchuld then .keine
-  else if richterErmessen .ja v = .ja then .ermessen else .entschaedigung
+  else if anwendbar1162cRspr .ja mit .nein = .ja then .ermessen else .entschaedigung
 
 structure Frage where
   id : String
@@ -76,44 +90,48 @@ def auswerten (v : Fall) : Baum → Ausgang
   | .frage f j n => if f.test v then auswerten v j else auswerten v n
 
 def fragWer : Frage :=
-  { id := "wer", text := "Hat der Dienstgeber Sie\nfristlos entlassen?\n(Sonst: Sie sind ausgetreten)", test := Fall.entlassen,
+  { id := "wer", text := "Hat Ihr Dienstgeber Sie\nfristlos entlassen?\n(Sonst: Sie sind selbst\nfristlos ausgetreten)", test := Fall.entlassen,
     decl := ``dienstgeberErsatz, dok := "NOR12092397" }
 
 def fragGrundE : Frage :=
-  { id := "grund27", text := "Gab es einen wichtigen Grund\nfür die Entlassung?\n§ 27 AngG", test := Fall.wichtigerGrund,
-    decl := ``kuendigungsentschaedigung, dok := "NOR12092396" }
+  { id := "grund27", text := "Gab es einen wichtigen Grund, und\nhat der Dienstgeber ohne Zögern\nentlassen, als er davon erfuhr?",
+    test := fun f => f.wichtigerGrund && f.sofortAusgesprochen, decl := ``kuendigungsentschaedigung, dok := "NOR12092396" }
 
 def fragSchuldE : Frage :=
-  { id := "schuld28", text := "Trifft Sie an der Entlassung\nein Verschulden?\n§ 28 AngG", test := Fall.eigenesVerschulden,
+  { id := "schuld28", text := "Haben Sie die Entlassung\nselbst verschuldet?", test := Fall.eigenesVerschulden,
     decl := ``dienstgeberErsatz, dok := "NOR12092397" }
 
 def fragMit : Frage :=
-  { id := "mit32", text := "Trifft auch Sie ein\nVerschulden?\n§ 32 AngG", test := Fall.eigenesVerschulden,
+  { id := "mit32e", text := "Haben Sie die Entlassung mit ausgelöst,\nund zwar durch etwas Zusätzliches\nneben dem genannten Grund?", test := Fall.mitverursacht,
     decl := ``richterErmessen, dok := "NOR12092401" }
 
 def fragGrundA : Frage :=
-  { id := "grund26", text := "Gab es einen wichtigen Grund\nfür Ihren Austritt?\n§ 26 AngG", test := Fall.wichtigerGrund,
+  { id := "grund26", text := "Gab es für Ihren Austritt\neinen wichtigen Grund?", test := Fall.wichtigerGrund,
     decl := ``dienstgeberErsatz, dok := "NOR12092395" }
 
 def fragDg : Frage :=
-  { id := "dg29", text := "Ist der Dienstgeber an Ihrem\nAustritt schuld?\n§ 29 AngG", test := Fall.dienstgeberSchuld,
+  { id := "dg29", text := "Ist der Dienstgeber an\nIhrem Austritt schuld?", test := Fall.dienstgeberSchuld,
     decl := ``kuendigungsentschaedigung, dok := "NOR12092398" }
+
+def fragMitA : Frage :=
+  { id := "mit32a", text := "War Ihr eigenes Verhalten so schwer,\ndass es auch eine Trennung\ngerechtfertigt hätte?", test := Fall.mitverursacht,
+    decl := ``richterErmessen, dok := "NOR12092401" }
 
 def baumEntlassung : Baum :=
   .frage fragGrundE (.frage fragSchuldE (.blatt .dienstgeberErsatz) (.blatt .keine))
-    (.frage { fragMit with id := "mit32e" } (.blatt .ermessen) (.blatt .entschaedigung))
+    (.frage fragMit (.blatt .ermessen) (.blatt .entschaedigung))
 
 def baumAustritt : Baum :=
   .frage fragGrundA
-    (.frage fragDg (.frage { fragMit with id := "mit32a" } (.blatt .ermessen) (.blatt .entschaedigung)) (.blatt .keine))
+    (.frage fragDg (.frage fragMitA (.blatt .ermessen) (.blatt .entschaedigung)) (.blatt .keine))
     (.blatt .dienstgeberErsatz)
 
 def baum : Baum := .frage fragWer baumEntlassung baumAustritt
 
 /-- **Satz (Baum und Modell):** Der Baum liefert für jeden Fall das Ergebnis der Regeln. -/
 theorem baum_wie_modell26 (f : Fall) : auswerten f baum = ausgang f := by
-  obtain ⟨a, b, c, d⟩ := f
-  cases a <;> cases b <;> cases c <;> cases d <;> decide
+  obtain ⟨a, b, c, d, e, g⟩ := f
+  cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> cases g <;> decide
 
 /-! ## Die Zeichnung -/
 
@@ -127,12 +145,12 @@ def ausgangId : Ausgang → String
   | .keine => "keine"
 
 def ausgangKnoten : Ausgang → Knoten
-  | .entschaedigung => knoten "entschaedigung" "KÜNDIGUNGSENTSCHÄDIGUNG\nbis zum ordentlichen Ende,\ndie ersten 3 Monate ohne Abzug;\nKlage binnen 6 Monaten (§ 34)" .erfuellt
+  | .entschaedigung => knoten "entschaedigung" "Kündigungsentschädigung bis zum\nordentlichen Ende, erste 3 Monate\nohne Abzug. Klage binnen 6 Monaten.\nStelle behalten? Nur 2 Wochen (Betriebsrat)" .erfuellt
       ``kuendigungsentschaedigung "NOR12092398"
-  | .ermessen => knoten "ermessen" "ERMESSEN DES RICHTERS,\nob und wie viel (§ 32);\nKlage binnen 6 Monaten (§ 34)" .ende ``richterErmessen "NOR12092401"
-  | .dienstgeberErsatz => knoten "dgErsatz" "SIE HAFTEN für den Schaden;\nEntgelt für Geleistetes nur,\nsoweit nicht wertlos (§ 28)" .verletzt
+  | .ermessen => knoten "ermessen" "Der Richter entscheidet,\nob und wie viel.\nKlage binnen 6 Monaten.\nStelle behalten? Nur 2 Wochen (Betriebsrat)" .ende ``richterErmessen "NOR12092401"
+  | .dienstgeberErsatz => knoten "dgErsatz" "Sie haften für den Schaden.\nNoch nicht fälliges Entgelt nur,\nsoweit die Arbeit ihm nicht\n(großteils) wertlos wurde." .verletzt
       ``dienstgeberErsatz "NOR12092397"
-  | .keine => knoten "keine" "KEINE Entschädigung\nnach § 29" .ende ``kuendigungsentschaedigung "NOR12092398"
+  | .keine => knoten "keine" "Keine Entschädigung." .ende ``kuendigungsentschaedigung "NOR12092398"
 
 def Baum.kennung : Baum → String
   | .blatt e => ausgangId e
@@ -147,7 +165,7 @@ def Baum.kanten : Baum → List Kante
   | .frage f j n => { von := f.id, nach := j.kennung, beschriftung := "ja" } :: { von := f.id, nach := n.kennung, beschriftung := "nein" } :: (j.kanten ++ n.kanten)
 
 def diagramm : Diagramm where
-  titel := "Fristlos entlassen oder ausgetreten:\nWas steht Ihnen zu, bis wann klagen?\n(§§ 26 bis 34 AngG)"
+  titel := "Fristlos entlassen oder ausgetreten:\nWas steht Ihnen zu,\nbis wann klagen Sie?"
   richtung := .obenUnten
   knoten := baum.fragen.map (fun f => knoten f.id f.text (if f.id == "wer" then .anfang else .zwischen) f.decl f.dok) ++
     [Ausgang.entschaedigung, .ermessen, .dienstgeberErsatz, .keine].map ausgangKnoten
@@ -161,10 +179,12 @@ theorem fristlos_diagramm_wohlgeformt : diagramm.Wohlgeformt := by decide +kerne
 theorem fristlos_diagramm_zaehlen : diagramm.knoten.length = 11 ∧ diagramm.endknoten.length = 4 := by decide +kernel
 
 theorem fristlos_ausgang_beispiele :
-    ausgang ⟨true, false, false, false⟩ = .entschaedigung ∧ ausgang ⟨true, false, true, false⟩ = .ermessen ∧
-    ausgang ⟨true, true, true, false⟩ = .dienstgeberErsatz ∧ ausgang ⟨true, true, false, false⟩ = .keine ∧
-    ausgang ⟨false, false, false, false⟩ = .dienstgeberErsatz ∧ ausgang ⟨false, true, false, false⟩ = .keine ∧
-    ausgang ⟨false, true, false, true⟩ = .entschaedigung ∧ ausgang ⟨false, true, true, true⟩ = .ermessen := by decide
+    ausgang ⟨true, false, true, false, false, false⟩ = .entschaedigung ∧ ausgang ⟨true, false, true, false, true, false⟩ = .ermessen ∧
+    ausgang ⟨true, false, true, true, false, false⟩ = .entschaedigung ∧ ausgang ⟨true, true, false, true, false, false⟩ = .entschaedigung ∧
+    ausgang ⟨true, true, true, true, false, false⟩ = .dienstgeberErsatz ∧ ausgang ⟨true, true, true, false, false, false⟩ = .keine ∧
+    ausgang ⟨false, false, true, false, false, false⟩ = .dienstgeberErsatz ∧ ausgang ⟨false, true, true, false, false, false⟩ = .keine ∧
+    ausgang ⟨false, true, true, false, false, true⟩ = .entschaedigung ∧ ausgang ⟨false, true, true, true, false, true⟩ = .entschaedigung ∧
+    ausgang ⟨false, true, true, false, true, true⟩ = .ermessen := by decide
 
 /-- Nur die erste Frage ist als Anfang gezeichnet. -/
 theorem fristlos_diagramm_anfang : (diagramm.knoten.filter (fun k => k.art == .anfang)).map (·.id) = ["wer"] := by decide +kernel

@@ -58,18 +58,19 @@ namespace AustrianLawLean.AngG.Pflichten6
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (argKalender Regel)
+open AustrianLawLean.Grundlagen.Fristende (argKalender Regel Ende)
 
 /-! ## Inhalt mangels Vereinbarung (§ 6 Abs 1) -/
 
-/-- § 6 Abs 1: Vereinbarung, sonst Ortsgebrauch, sonst was den Umständen nach angemessen ist (Beträge in Cent).
+/-- § 6 Abs 1 Satz 1 und 2: Art und Umfang der Dienste und das Entgelt: Vereinbarung, sonst Ortsgebrauch, sonst was den Umständen nach angemessen ist.
+    `α` ist, was bestimmt werden soll (Dienste oder Entgelt in Cent).
     @key art1p6/abs1 -/
-def entgeltNach6 (vereinbart ortsueblich angemessen : Option Nat) : Option Nat :=
-  vereinbart.or (ortsueblich.or angemessen)
+def inhaltNach6 {α : Type} (vereinbart ortsueblich angemessen : Option α) : Option α := vereinbart.or (ortsueblich.or angemessen)
 
 theorem angg_entgelt_reihenfolge :
-    entgeltNach6 (some 3) (some 2) (some 1) = some 3 ∧ entgeltNach6 none (some 2) (some 1) = some 2 ∧
-    entgeltNach6 none none (some 1) = some 1 ∧ entgeltNach6 none none none = none := by decide
+    inhaltNach6 (some 3) (some 2) (some 1) = some 3 ∧ inhaltNach6 none (some 2) (some 1) = some 2 ∧
+    inhaltNach6 none none (some 1) = some 1 ∧ inhaltNach6 (α := Nat) none none none = none ∧
+    inhaltNach6 none (some "Kanzleiarbeit") (some "Botengang") = some "Kanzleiarbeit" := by decide
 
 /-! ## Konkurrenzverbot (§ 7 Abs 1) -/
 
@@ -196,10 +197,10 @@ inductive Kanzlei where
     sein Interesse beeinträchtigt wird. `none`: anderer Dienstgeber.
     @key art1p7/abs4/satz1
     @key art2/abs1/satz2 -/
-def auftragUntersagt (k : Kanzlei) (einwilligung : Bool) (beeintraechtigt : Wertung) : Option Wertung :=
+def auftragUntersagt (k : Kanzlei) (imGeschaeftsgebiet einwilligung : Bool) (beeintraechtigt : Wertung) : Option Wertung :=
   match k with
   | .andere => none
-  | _ => some (if einwilligung then .nein else beeintraechtigt)
+  | _ => some (if !imGeschaeftsgebiet || einwilligung then .nein else beeintraechtigt)
 
 /-- § 7 Abs 4 Satz 1 Halbsatz 2: gleichzeitige Teilnahme am selben Wettbewerb ohne Einwilligung; nur bei Ziviltechnikern. -/
 def wettbewerbUntersagt (k : Kanzlei) (einwilligung : Bool) : Option Bool :=
@@ -214,8 +215,9 @@ def folgenAbs4 (kenntnis abschluss tag : Datum) : Rechtsfolge × Option Wertung 
   (.schadenersatz, rechtzeitig kenntnis abschluss 5 tag)
 
 theorem angg_auftraege :
-    auftragUntersagt .ziviltechniker false .ja = some .ja ∧ auftragUntersagt .ziviltechniker true .ja = some .nein ∧
-    auftragUntersagt .wirtschaftstreuhaender false .offen = some .offen ∧ auftragUntersagt .andere false .ja = none ∧
+    auftragUntersagt .ziviltechniker true false .ja = some .ja ∧ auftragUntersagt .ziviltechniker true true .ja = some .nein ∧
+    auftragUntersagt .ziviltechniker false false .ja = some .nein ∧
+    auftragUntersagt .wirtschaftstreuhaender true false .offen = some .offen ∧ auftragUntersagt .andere true false .ja = none ∧
     wettbewerbUntersagt .ziviltechniker false = some true ∧ wettbewerbUntersagt .wirtschaftstreuhaender false = none ∧
     wettbewerbUntersagt .ziviltechniker true = some false := by decide
 
@@ -227,23 +229,26 @@ theorem angg_auftraege_frist :
 /-! ## Ablaufhemmung bei Krankheit naher Angehöriger (§ 9a) -/
 
 /-- § 9a: Eine laufende Verjährungs- oder Verfallsfrist für einen zu Beginn der Verhinderung schon erworbenen Anspruch endet frühestens zwei Wochen
-    nach Ende der Verhinderung. Nur § 8 Abs 3 wegen Krankheit oder Unfall eines nahen Angehörigen, Verhinderungen ab 1. 11. 2023.
+    nach Ende der Verhinderung. Nur § 8 Abs 3 wegen Krankheit oder Unfall eines nahen Angehörigen, Verhinderungen ab 1. 11. 2023. Fällt das Ende auf
+    einen freien Tag, gilt der nächste Werktag; am Karfreitag bleibt das offen. Daten ab 2000.
     @key art1p9a -/
-def fristendeNach9a (ende : Datum) (naheAngehoerige anspruchSchonErworben : Bool) (beginn endeVerhinderung : Datum) : Datum :=
-  if naheAngehoerige && anspruchSchonErworben && Datum.le ⟨2023, 11, 1⟩ beginn && Datum.le beginn ende
-      && Datum.lt ende (endeVerhinderung.plusTage 14) then endeVerhinderung.plusTage 14
-  else ende
+def fristendeNach9a (ende : Datum) (naheAngehoerige anspruchSchonErworben : Bool) (beginn endeVerhinderung : Datum) : Ende :=
+  let spaetestes :=
+    if naheAngehoerige && anspruchSchonErworben && Datum.le ⟨2023, 11, 1⟩ beginn && Datum.le beginn ende
+        && Datum.lt ende (endeVerhinderung.plusTage 14) then endeVerhinderung.plusTage 14
+    else ende
+  Regel.zivilrecht.ende (argKalender .offen) spaetestes.toTag
 
 theorem angg_hemmung_beispiele :
-    fristendeNach9a ⟨2027, 3, 10⟩ true true ⟨2027, 3, 1⟩ ⟨2027, 3, 12⟩ = ⟨2027, 3, 26⟩ ∧
-    fristendeNach9a ⟨2027, 3, 26⟩ true true ⟨2027, 3, 1⟩ ⟨2027, 3, 12⟩ = ⟨2027, 3, 26⟩ ∧
-    fristendeNach9a ⟨2027, 2, 28⟩ true true ⟨2027, 3, 1⟩ ⟨2027, 3, 12⟩ = ⟨2027, 2, 28⟩ ∧
-    fristendeNach9a ⟨2027, 3, 10⟩ false true ⟨2027, 3, 1⟩ ⟨2027, 3, 12⟩ = ⟨2027, 3, 10⟩ ∧
-    fristendeNach9a ⟨2027, 3, 10⟩ true false ⟨2027, 3, 1⟩ ⟨2027, 3, 12⟩ = ⟨2027, 3, 10⟩ ∧
-    fristendeNach9a ⟨2023, 11, 10⟩ true true ⟨2023, 10, 31⟩ ⟨2023, 11, 12⟩ = ⟨2023, 11, 10⟩ ∧
-    fristendeNach9a ⟨2023, 11, 10⟩ true true ⟨2023, 11, 1⟩ ⟨2023, 11, 12⟩ = ⟨2023, 11, 26⟩ ∧
-    fristendeNach9a ⟨2027, 3, 1⟩ true true ⟨2027, 3, 1⟩ ⟨2027, 3, 12⟩ = ⟨2027, 3, 26⟩ ∧
-    fristendeNach9a ⟨2027, 3, 25⟩ true true ⟨2027, 3, 1⟩ ⟨2027, 3, 12⟩ = ⟨2027, 3, 26⟩ := by decide +kernel
+    fristendeNach9a ⟨2027, 3, 10⟩ true true ⟨2027, 3, 1⟩ ⟨2027, 3, 12⟩ = .offen (Datum.toTag ⟨2027, 3, 26⟩) (Datum.toTag ⟨2027, 3, 30⟩) ∧
+    fristendeNach9a ⟨2027, 2, 28⟩ true true ⟨2027, 3, 1⟩ ⟨2027, 3, 12⟩ = .am (Datum.toTag ⟨2027, 3, 1⟩) ∧
+    fristendeNach9a ⟨2027, 3, 10⟩ false true ⟨2027, 3, 1⟩ ⟨2027, 3, 12⟩ = .am (Datum.toTag ⟨2027, 3, 10⟩) ∧
+    fristendeNach9a ⟨2027, 3, 10⟩ true false ⟨2027, 3, 1⟩ ⟨2027, 3, 12⟩ = .am (Datum.toTag ⟨2027, 3, 10⟩) ∧
+    fristendeNach9a ⟨2023, 11, 10⟩ true true ⟨2023, 10, 31⟩ ⟨2023, 11, 12⟩ = .am (Datum.toTag ⟨2023, 11, 10⟩) ∧
+    fristendeNach9a ⟨2023, 11, 10⟩ true true ⟨2023, 11, 1⟩ ⟨2023, 11, 12⟩ = .am (Datum.toTag ⟨2023, 11, 27⟩) ∧
+    fristendeNach9a ⟨2027, 3, 1⟩ true true ⟨2027, 3, 1⟩ ⟨2027, 3, 11⟩ = .am (Datum.toTag ⟨2027, 3, 25⟩) ∧
+    fristendeNach9a ⟨2027, 3, 25⟩ true true ⟨2027, 3, 1⟩ ⟨2027, 3, 11⟩ = .am (Datum.toTag ⟨2027, 3, 25⟩) ∧
+    fristendeNach9a ⟨2027, 3, 24⟩ true true ⟨2027, 3, 1⟩ ⟨2027, 3, 11⟩ = .am (Datum.toTag ⟨2027, 3, 25⟩) := by decide +kernel
 
 /-! ## Keine Provision vom Geschäftspartner (§ 13 Abs 1 und 2) -/
 
@@ -273,27 +278,31 @@ inductive Traeger where
     @key art1p18/abs1 -/
 def kostenSchutz (erforderlich : Wertung) : Option Traeger := if erforderlich = .ja then some .dienstgeber else none
 
-/-- § 18 Abs 2: Überlassene Wohnräume dürfen nicht gesundheitsschädlich sein.
+/-- § 18 Abs 2: Überlassene Wohnräume dürfen nicht gesundheitsschädlich sein. `none`: keine Wohnräume überlassen.
     @key art1p18/abs2 -/
-def wohnraumZulaessig (ueberlassen : Bool) (gesundheitsschaedlich : Wertung) : Wertung :=
-  if ueberlassen then Wertung.nicht gesundheitsschaedlich else .ja
+def wohnraumZulaessig (ueberlassen : Bool) (gesundheitsschaedlich : Wertung) : Option Wertung :=
+  if ueberlassen then some (Wertung.nicht gesundheitsschaedlich) else none
 
-/-- § 18 Abs 3: licht, rein, staubfrei, im Winter geheizt, Sitzplätze für die Pausen, soweit die Art der Beschäftigung es zulässt.
+/-- § 18 Abs 3: Arbeitsräume müssen licht, rein und staubfrei gehalten und im Winter geheizt werden, Sitzplätze für die Pausen sind vorzusehen.
+    Gelesen wird das ‚soweit die Art der Beschäftigung es zuläßt‘ so, dass es nur den ersten Teil (licht, rein, staubfrei) einschränkt; wird es für die Beschäftigung
+    verneint, folgt daraus für Heizung und Sitzplätze nichts Günstiges, ob sie fehlen dürfen, bleibt `offen`.
     @key art1p18/abs3 -/
 def arbeitsraumOrdnungsgemaess (zulaesst : Wertung) (licht rein staubfrei winter geheizt sitzplaetze : Bool) : Wertung :=
-  let alles := licht && rein && staubfrei && (!winter || geheizt) && sitzplaetze
+  let halten := licht && rein && staubfrei
+  let ausstattung := (!winter || geheizt) && sitzplaetze
   match zulaesst with
-  | .nein => .ja
-  | .ja => Wertung.ofBool alles
-  | .offen => if alles then .ja else .offen
+  | .nein => if ausstattung then .ja else .offen
+  | .ja => Wertung.ofBool (halten && ausstattung)
+  | .offen => if halten && ausstattung then .ja else .offen
 
 theorem angg_schutz :
-    kostenSchutz .ja = some .dienstgeber ∧ kostenSchutz .offen = none ∧ wohnraumZulaessig true .ja = .nein ∧
-    wohnraumZulaessig true .offen = .offen ∧ wohnraumZulaessig false .ja = .ja ∧
+    kostenSchutz .ja = some .dienstgeber ∧ kostenSchutz .offen = none ∧ wohnraumZulaessig true .ja = some .nein ∧
+    wohnraumZulaessig true .offen = some .offen ∧ wohnraumZulaessig true .nein = some .ja ∧ wohnraumZulaessig false .ja = none ∧
     arbeitsraumOrdnungsgemaess .ja true true true true true true = .ja ∧
     arbeitsraumOrdnungsgemaess .ja true true true true false true = .nein ∧
     arbeitsraumOrdnungsgemaess .ja true true true false false true = .ja ∧
     arbeitsraumOrdnungsgemaess .nein false true true true true true = .ja ∧
+    arbeitsraumOrdnungsgemaess .nein true true true true false true = .offen ∧
     arbeitsraumOrdnungsgemaess .offen false true true true true true = .offen ∧
     arbeitsraumOrdnungsgemaess .offen true true true true true true = .ja := by decide
 

@@ -1,5 +1,4 @@
 import AustrianLawLean.Grundlagen.Wertung
-import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 import AustrianLawLean.ABGB.DienstvertragAufloesung
 
 /-!
@@ -31,6 +30,7 @@ Abgefragt am 27. Dezember 2026, Justiz, je die ersten zehn Treffer der Normsuche
 * **RS0028739** (`ECLI:AT:OGH0002:1966:RS0028739`): Bei Ansprüchen nach § 29 beginnt die Frist des § 34 erst mit der Fälligkeit (siehe Spannungen).
 * **RS0029690** (`ECLI:AT:OGH0002:1934:RS0029690`): Bei Ansprüchen, die erst nach der Auflösung fällig werden, beginnt die Frist erst mit der Fälligkeit.
 * **RS0029680** (`ECLI:AT:OGH0002:1982:RS0029680`): § 34 gilt für die Kündigungsentschädigung, nicht für Abfertigung, Wohnungsbeihilfe und Urlaubsentgelt.
+* **RS0029697** (`ECLI:AT:OGH0002:1954:RS0029697`): Die Fristen des § 34 AngG und des § 1162d ABGB sind Ausschlussfristen, auf die das Fristengesetz Anwendung findet.
 * **RS0029716** (`ECLI:AT:OGH0002:1976:RS0029716`): Für Ausschlussfristen gilt § 1497 ABGB (Unterbrechung) analog.
 * **RS0028191** (`ECLI:AT:OGH0002:1987:RS0028191`): Die ernstliche Weigerung, zum vereinbarten Termin anzutreten, berechtigt zum Rücktritt; spätere Bereitschaft ist unbeachtlich.
 * **RS0028184** (`ECLI:AT:OGH0002:1955:RS0028184`): Ein Verzug unter einem Tag berechtigt nicht zum fristlosen Rücktritt.
@@ -51,12 +51,13 @@ Abgefragt am 27. Dezember 2026, Justiz, je die ersten zehn Treffer der Normsuche
 * **Befund:** Die ersten drei Monate der Kündigungsentschädigung sind sofort und ohne Abzug zu zahlen; nur auf den Rest wird Erspartes und anderweitig Verdientes angerechnet (`angg_entschaedigung_beispiel`).
 * **Befund:** Die sechs Monate des § 34 sind eine Ausschlussfrist, die eine Klage verlangt (`angg_frist_34`).
 
-**Annahmen:** Die Daten liegen ab dem Jahr 2000. Die Räumungsfrist des § 24 wird ohne Verschiebung auf den nächsten Werktag angegeben. Bei § 29 Abs 2 gilt die Lesart B des Moduls zum ABGB, weil der Wortlaut des AngG den Rest ausdrücklich ausnimmt.
+**Annahmen:** Die Daten liegen ab dem Jahr 2000. Die Räumungsfrist des § 24 wird ohne Verschiebung auf den nächsten Werktag angegeben. Ein Zeitraum von n Monaten ab dem ersten Tag endet am Tag vor dem Tag gleicher Benennung, bei fehlendem Tag am Monatsletzten (`monateLetzterTag`). Bei § 29 Abs 2 gilt die Lesart B des Moduls zum ABGB, weil der Wortlaut des AngG den Rest ausdrücklich ausnimmt.
 
 Keine Rechtsauskunft. Siehe README.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10008069/art1p24/abs3: Sofortige Räumung eines Teiles, soweit erforderlich: Wertung ohne eigene Rechnung (`teilraeumungSofort` reicht sie nur durch).
 * @nicht-modelliert 10008069/art1p31/abs1/satz3: Weitere Schadenersatzansprüche bleiben unberührt: Verweis auf das allgemeine Schadenersatzrecht.
 -/
 
@@ -66,10 +67,23 @@ namespace AustrianLawLean.AngG.Aufloesung19
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (argKalender Regel)
 open AustrianLawLean.ABGB.DienstvertragAufloesung
 
 /-! ## Befristung, Probe und lange Bindung (§§ 19, 21) -/
+
+/-- Letzter Tag eines Zeitraums von `n` Monaten, der am `beginn` (mitgezählt) anfängt: der Tag vor dem Tag gleicher Benennung; fehlt dieser Tag im
+    Zielmonat (31. Jänner plus ein Monat), der letzte Tag des Monats (§ 902 Abs 2 ABGB, Lesart: der erste Tag zählt mit). -/
+def monateLetzterTag (beginn : Datum) (n : Nat) : Datum :=
+  let k := beginn.plusMonate n
+  if k.tag < beginn.tag then k else Datum.vortag k
+
+/-- Ränder: Monatsenden, Schaltjahr 2028. -/
+theorem angg_monate_letzter_tag :
+    monateLetzterTag ⟨2027, 1, 28⟩ 1 = ⟨2027, 2, 27⟩ ∧ monateLetzterTag ⟨2027, 1, 29⟩ 1 = ⟨2027, 2, 28⟩ ∧
+    monateLetzterTag ⟨2027, 1, 30⟩ 1 = ⟨2027, 2, 28⟩ ∧ monateLetzterTag ⟨2027, 1, 31⟩ 1 = ⟨2027, 2, 28⟩ ∧
+    monateLetzterTag ⟨2028, 1, 29⟩ 1 = ⟨2028, 2, 28⟩ ∧ monateLetzterTag ⟨2028, 1, 30⟩ 1 = ⟨2028, 2, 29⟩ ∧
+    monateLetzterTag ⟨2027, 3, 31⟩ 1 = ⟨2027, 4, 30⟩ ∧ monateLetzterTag ⟨2027, 3, 1⟩ 1 = ⟨2027, 3, 31⟩ ∧
+    monateLetzterTag ⟨2027, 1, 1⟩ 3 = ⟨2027, 3, 31⟩ := by decide +kernel
 
 /-- § 19 Abs 1: Ein befristetes Dienstverhältnis endet mit Ablauf der Zeit; ein unbefristetes (`none`) nicht durch Zeitablauf.
     @key art1p19/abs1 -/
@@ -82,9 +96,14 @@ def endetDurchZeitablauf (befristetBis : Option Datum) (tag : Datum) : Bool :=
     `loesbarOhneFrist`: liegt der Tag in der Probezeit (höchstens ein Monat)?
     @key art1p19/abs2 -/
 def probeLoesbar (beginn probeEnde tag : Datum) : Bool :=
-  let hoechstens := Datum.vortag (beginn.plusMonate 1)
+  let hoechstens := monateLetzterTag beginn 1
   let ende := if Datum.lt probeEnde hoechstens then probeEnde else hoechstens
   Datum.le beginn tag && Datum.le tag ende
+
+/-- Ein Probemonat ab dem 31. Jänner reicht bis zum 28. Februar. -/
+theorem angg_probe_monatsende :
+    probeLoesbar ⟨2027, 1, 31⟩ ⟨2027, 3, 31⟩ ⟨2027, 2, 28⟩ = true ∧ probeLoesbar ⟨2027, 1, 31⟩ ⟨2027, 3, 31⟩ ⟨2027, 3, 1⟩ = false := by
+  decide +kernel
 
 theorem angg_befristung_probe :
     endetDurchZeitablauf (some ⟨2027, 6, 30⟩) ⟨2027, 6, 30⟩ = false ∧ endetDurchZeitablauf (some ⟨2027, 6, 30⟩) ⟨2027, 7, 1⟩ = true ∧
@@ -116,20 +135,24 @@ def raeumungsfrist (eigenerHaushalt : Bool) (tod : Datum) : Datum :=
   if eigenerHaushalt then tod.plusMonate 1 else tod.plusTage 14
 
 /-- § 24 Abs 2: höchstens zulässige Verlängerung in Monaten: bei Obdachlosigkeitsgefahr der Angehörigen im Haushalt bis zwei, unter besonders
-    berücksichtigungswerten Umständen noch ein Monat. Ob und wie weit verlängert wird, entscheidet das Bezirksgericht.
+    berücksichtigungswerten Umständen noch ein Monat. Ob und wie weit verlängert wird, entscheidet das Bezirksgericht. `none`: die Obergrenze steht nicht fest.
     @key art1p24/abs2/satz1
     @key art1p24/abs2/satz2 -/
-def hoechsteVerlaengerung (gefahr besonders : Wertung) : Nat :=
-  if gefahr = .nein then 0 else if besonders = .nein then 2 else 3
+def hoechsteVerlaengerung (gefahr besonders : Wertung) : Option Nat :=
+  match gefahr, besonders with
+  | .nein, _ => some 0
+  | .ja, .ja => some 3
+  | .ja, .nein => some 2
+  | _, _ => none
 
-/-- § 24 Abs 3: sofortige Räumung eines Teiles, soweit für den Nachfolger erforderlich. `none`: keine überlassene Wohnung.
-    @key art1p24/abs3 -/
+/-- § 24 Abs 3: sofortige Räumung eines Teiles, soweit für den Nachfolger erforderlich. `none`: keine überlassene Wohnung. -/
 def teilraeumungSofort (ueberlassen : Bool) (erforderlich : Wertung) : Option Wertung :=
   if ueberlassen then some erforderlich else none
 
 theorem angg_raeumung :
     raeumungsfrist true ⟨2027, 1, 31⟩ = ⟨2027, 2, 28⟩ ∧ raeumungsfrist false ⟨2027, 1, 31⟩ = ⟨2027, 2, 14⟩ ∧
-    hoechsteVerlaengerung .ja .ja = 3 ∧ hoechsteVerlaengerung .ja .nein = 2 ∧ hoechsteVerlaengerung .nein .ja = 0 ∧
+    hoechsteVerlaengerung .ja .ja = some 3 ∧ hoechsteVerlaengerung .ja .nein = some 2 ∧ hoechsteVerlaengerung .nein .ja = some 0 ∧
+    hoechsteVerlaengerung .ja .offen = none ∧ hoechsteVerlaengerung .offen .offen = none ∧ hoechsteVerlaengerung .offen .nein = none ∧
     teilraeumungSofort true .ja = some .ja ∧ teilraeumungSofort true .nein = some .nein ∧ teilraeumungSofort false .ja = none := by decide +kernel
 
 /-! ## Ohne wichtigen Grund gegangen oder mit Verschulden entlassen (§ 28) -/
@@ -171,19 +194,25 @@ theorem angg_entschaedigung_beispiel :
 
 /-! ## Rücktritt vor Dienstantritt (§§ 30, 31) -/
 
-/-- § 30 Abs 1 und 2: Kann der Dienstgeber vor Dienstantritt zurücktreten? `nein`: § 30 gibt kein Recht dazu.
+/-- § 30 Abs 1 und 2: Kann der Dienstgeber vor Dienstantritt zurücktreten? `nein`: § 30 gibt kein Recht dazu. Nach dem Dienstantritt (`angetreten`) gibt es
+    keinen Rücktritt mehr. Vor dem vereinbarten Tag (`tagGekommen = false`) liegt das Nichtantreten noch nicht vor; die ernstliche Weigerung berechtigt schon
+    (RS0028191). Ob eine vorhersehbare Verzögerung von mehr als vierzehn Tagen vor dem Tag genügt, sagt der Text nicht (`offen`).
     @key art1p30/abs1
     @key art1p30/abs2/satz1
     @key art1p30/abs2/satz2 -/
-def ruecktrittDienstgeber (fixtag angetreten : Bool) (unabwendbar : Wertung) (verzoegerungTage : Nat) (entlassungsgrund : Wertung) : Wertung :=
-  let nichtAntritt : Wertung :=
-    if angetreten then .nein
-    else if fixtag then .ja
-    else match unabwendbar with
-      | .nein => .ja
-      | .ja => Wertung.ofBool (14 < verzoegerungTage)
-      | .offen => if 14 < verzoegerungTage then .ja else .offen
-  Wertung.oder nichtAntritt entlassungsgrund
+def ruecktrittDienstgeber (fixtag angetreten tagGekommen : Bool) (ernstlicheWeigerung unabwendbar : Wertung) (verzoegerungTage : Nat)
+    (entlassungsgrund : Wertung) : Wertung :=
+  if angetreten then .nein
+  else
+    let nichtAntritt : Wertung :=
+      if !tagGekommen then
+        Wertung.oder ernstlicheWeigerung (if unabwendbar != .nein && 14 < verzoegerungTage then .offen else .nein)
+      else if fixtag then .ja
+      else match unabwendbar with
+        | .nein => .ja
+        | .ja => Wertung.ofBool (14 < verzoegerungTage)
+        | .offen => if 14 < verzoegerungTage then .ja else .offen
+    Wertung.oder nichtAntritt entlassungsgrund
 
 /-- § 30 Abs 3 Satz 1 und 2: Kann der Angestellte vor Dienstantritt zurücktreten?
     @key art1p30/abs3/satz1
@@ -191,10 +220,11 @@ def ruecktrittDienstgeber (fixtag angetreten : Bool) (unabwendbar : Wertung) (ve
 def ruecktrittAngestellter (austrittsgrund : Wertung) (verschuldenOderZufallDg : Wertung) (verzoegerungTage : Nat) : Wertung :=
   Wertung.oder austrittsgrund (Wertung.und verschuldenOderZufallDg (Wertung.ofBool (14 < verzoegerungTage)))
 
-/-- § 30 Abs 3 Satz 3: Tritt er trotz der Verzögerung an, gebührt das Entgelt ab dem vorgesehenen Tag.
+/-- § 30 Abs 3 Satz 2 und 3: Verzögert sich der Antritt durch Verschulden oder Zufall des Dienstgebers um mehr als vierzehn Tage und tritt er trotzdem an,
+    gebührt das Entgelt ab dem vorgesehenen Tag. `none`: § 30 sagt dazu nichts.
     @key art1p30/abs3/satz3 -/
-def entgeltAb (verzoegerungDurchDg : Bool) (vorgesehen tatsaechlich : Datum) : Datum :=
-  if verzoegerungDurchDg then vorgesehen else tatsaechlich
+def entgeltAb (verzoegerungDurchDg : Bool) (verzoegerungTage : Nat) (vorgesehen : Datum) : Option Datum :=
+  if verzoegerungDurchDg && 14 < verzoegerungTage then some vorgesehen else none
 
 /-- § 30 Abs 4: Wird vor Antritt das Insolvenzverfahren über den Dienstgeber eröffnet, können beide Seiten zurücktreten.
     @key art1p30/abs4 -/
@@ -202,26 +232,32 @@ def ruecktrittInsolvenz (eroeffnetVorAntritt : Bool) : List String :=
   if eroeffnetVorAntritt then ["Masseverwalter oder Dienstgeber mit Zustimmung des Sanierungsverwalters", "Angestellter"] else []
 
 theorem angg_ruecktritt :
-    ruecktrittDienstgeber true false .ja 0 .nein = .ja ∧ ruecktrittDienstgeber true true .nein 0 .nein = .nein ∧
-    ruecktrittDienstgeber false false .nein 0 .nein = .ja ∧ ruecktrittDienstgeber false false .ja 14 .nein = .nein ∧
-    ruecktrittDienstgeber false false .ja 15 .nein = .ja ∧ ruecktrittDienstgeber false false .offen 14 .nein = .offen ∧
-    ruecktrittDienstgeber false false .offen 15 .nein = .ja ∧
-    ruecktrittDienstgeber false true .nein 0 .ja = .ja ∧
+    ruecktrittDienstgeber true false true .nein .ja 0 .nein = .ja ∧ ruecktrittDienstgeber true true true .nein .nein 0 .nein = .nein ∧
+    ruecktrittDienstgeber false false true .nein .nein 0 .nein = .ja ∧ ruecktrittDienstgeber false false true .nein .ja 14 .nein = .nein ∧
+    ruecktrittDienstgeber false false true .nein .ja 15 .nein = .ja ∧ ruecktrittDienstgeber false false true .nein .offen 14 .nein = .offen ∧
+    ruecktrittDienstgeber false false true .nein .offen 15 .nein = .ja ∧
+    ruecktrittDienstgeber false false true .nein .nein 0 .ja = .ja ∧ ruecktrittDienstgeber false true true .nein .nein 0 .ja = .nein ∧
+    ruecktrittDienstgeber true false false .nein .nein 0 .nein = .nein ∧ ruecktrittDienstgeber false false false .nein .nein 0 .nein = .nein ∧
+    ruecktrittDienstgeber false false false .ja .nein 0 .nein = .ja ∧ ruecktrittDienstgeber false false false .offen .nein 0 .nein = .offen ∧
+    ruecktrittDienstgeber false false false .nein .ja 15 .nein = .offen ∧ ruecktrittDienstgeber false false false .nein .ja 14 .nein = .nein ∧
+    ruecktrittDienstgeber false false false .nein .nein 15 .nein = .nein ∧ ruecktrittDienstgeber false false false .nein .nein 0 .ja = .ja ∧
     ruecktrittAngestellter .ja .nein 0 = .ja ∧ ruecktrittAngestellter .nein .ja 14 = .nein ∧ ruecktrittAngestellter .nein .ja 15 = .ja ∧
     ruecktrittAngestellter .nein .nein 30 = .nein ∧
-    entgeltAb true ⟨2027, 3, 1⟩ ⟨2027, 3, 20⟩ = ⟨2027, 3, 1⟩ ∧ entgeltAb false ⟨2027, 3, 1⟩ ⟨2027, 3, 20⟩ = ⟨2027, 3, 20⟩ ∧
+    entgeltAb true 15 ⟨2027, 3, 1⟩ = some ⟨2027, 3, 1⟩ ∧ entgeltAb true 14 ⟨2027, 3, 1⟩ = none ∧ entgeltAb false 30 ⟨2027, 3, 1⟩ = none ∧
     (ruecktrittInsolvenz true).length = 2 ∧ ruecktrittInsolvenz false = [] := by decide
 
 /-- § 31 Abs 1 Satz 1 und 2, Abs 2: Entgeltersatz an den Angestellten nach ungerechtfertigtem (oder vom Masseverwalter erklärtem) Rücktritt oder
-    begründetem Anlass zu seinem Rücktritt; bei Befristung bis drei Monate das ganze Entgelt, sonst das von drei Monaten; unbefristet das Entgelt bis zum
-    ordentlichen Ende. Beträge in Cent. `none`: kein solcher Rücktritt.
+    begründetem Anlass zu seinem Rücktritt; bei Befristung bis drei Monate (erster und letzter Tag mitgezählt) das ganze Entgelt, sonst das von drei Monaten;
+    unbefristet das Entgelt bis zum ordentlichen Ende. `ersatzausloesend` ist die Wertung, ob der Rücktritt ohne wichtigen Grund war oder schuldhaft Anlass gab.
+    Beträge in Cent. `none`: kein solcher Rücktritt.
     @key art1p31/abs1/satz1
     @key art1p31/abs1/satz2
     @key art1p31/abs2 -/
-def ersatz31 (ersatzausloesend : Bool) (befristet : Option (Datum × Datum)) (gesamtCent dreiMonateCent ordentlichCent : Nat) : Option Nat :=
-  if !ersatzausloesend then none
-  else some (match befristet with
-    | some (b, e) => if uebersteigtDreiMonate b e then dreiMonateCent else gesamtCent
+def ersatz31 (ersatzausloesend : Wertung) (befristet : Option (Datum × Datum)) (gesamtCent dreiMonateCent ordentlichCent : Nat) :
+    Option (Wertung × Nat) :=
+  if ersatzausloesend = .nein then none
+  else some (ersatzausloesend, match befristet with
+    | some (b, e) => if Datum.lt (monateLetzterTag b 3) e then dreiMonateCent else gesamtCent
     | none => ordentlichCent)
 
 /-- § 31 Abs 3: Der Dienstgeber kann Schadenersatz verlangen, wenn der Angestellte ohne wichtigen Grund zurücktrat oder schuldhaft Anlass zum Rücktritt gab.
@@ -229,9 +265,10 @@ def ersatz31 (ersatzausloesend : Bool) (befristet : Option (Datum × Datum)) (ge
 def dienstgeberErsatz31 (ruecktrittOhneGrund anlassSchuldhaft : Wertung) : Wertung := Wertung.oder ruecktrittOhneGrund anlassSchuldhaft
 
 theorem angg_ruecktritt_ersatz :
-    ersatz31 true (some (⟨2027, 1, 1⟩, ⟨2027, 4, 1⟩)) 800000 600000 0 = some 800000 ∧
-    ersatz31 true (some (⟨2027, 1, 1⟩, ⟨2027, 4, 2⟩)) 800000 600000 0 = some 600000 ∧
-    ersatz31 true none 0 0 300000 = some 300000 ∧ ersatz31 false none 0 0 300000 = none ∧
+    ersatz31 .ja (some (⟨2027, 1, 1⟩, ⟨2027, 3, 31⟩)) 800000 600000 0 = some (.ja, 800000) ∧
+    ersatz31 .ja (some (⟨2027, 1, 1⟩, ⟨2027, 4, 1⟩)) 800000 600000 0 = some (.ja, 600000) ∧
+    ersatz31 .ja (some (⟨2027, 1, 31⟩, ⟨2027, 4, 30⟩)) 800000 600000 0 = some (.ja, 800000) ∧
+    ersatz31 .offen none 0 0 300000 = some (.offen, 300000) ∧ ersatz31 .nein none 0 0 300000 = none ∧
     dienstgeberErsatz31 .ja .nein = .ja ∧ dienstgeberErsatz31 .nein .nein = .nein := by decide +kernel
 
 /-! ## Mitverschulden (§ 32) -/
@@ -247,17 +284,11 @@ theorem angg_mitverschulden :
 /-! ## Ausschlussfrist (§ 34) -/
 
 /-- § 34: Klage am `klage` rechtzeitig, wenn die Frist von sechs Monaten am Tag `ereignis` (Austritt, Entlassung, vorgesehener Dienstantritt, nach der
-    Rechtsprechung auch die Fälligkeit) begonnen hat? Fällt der letzte Tag auf einen freien Tag, gilt der nächste Werktag; Hemmung im Frühjahr 2020
-    nach beiden Zählweisen. `none`: Daten vor 2000.
+    Rechtsprechung auch die Fälligkeit) begonnen hat? Gerechnet wie in `ABGB.DienstvertragAufloesung.rechtzeitig1162d` (RS0029697 nennt beide Fristen):
+    Fällt der letzte Tag auf einen freien Tag, gilt der nächste Werktag; Hemmung im Frühjahr 2020 nach beiden Zählweisen. `none`: Daten vor 2000.
     @key art1p34/abs1
     @key art1p34/abs2 -/
-def rechtzeitig34 (ereignis klage : Datum) : Option Wertung :=
-  if ereignis.jahr < 2000 then none
-  else
-    let k := argKalender .offen
-    let p := Grundlagen.HemmungFruehjahr2020.endenMonate k ereignis (·.plusMonate 6)
-    let test := fun e : Datum => (Regel.zivilrecht.ende k e.toTag).rechtzeitig klage.toTag
-    some (Grundlagen.HemmungFruehjahr2020.beideEnden p test)
+def rechtzeitig34 (ereignis klage : Datum) : Option Wertung := rechtzeitig1162d ereignis klage
 
 theorem angg_frist_34 :
     rechtzeitig34 ⟨2027, 3, 15⟩ ⟨2027, 9, 15⟩ = some .ja ∧ rechtzeitig34 ⟨2027, 3, 15⟩ ⟨2027, 9, 16⟩ = some .nein ∧

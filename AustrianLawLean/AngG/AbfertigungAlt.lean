@@ -67,14 +67,12 @@ ganzzahlig abgerundet. Das Entgelt für den letzten Monat ist ein Parameter (§ 
 
 ## Nicht modelliert
 
-* Auflösung des Unternehmens und Unzumutbarkeit (§ 23 Abs 2), Unternehmensübergang (Abs 3),
-  Anrechnung von Versicherungsleistungen (Abs 5), geringfügige Beschäftigung (Abs 1a), Teilzeit nach
-  MSchG und VKG (Abs 8, § 23a Abs 4a).
-* Von § 23a: Nur Abs 1 Z 1 lit a (Selbstkündigung nach Altersgrenze, `selbstkuendigungMitAnspruch`)
-  und Abs 3 (Mutterschaft) sind gerechnet. Nicht modelliert sind Pension und Invalidität (Abs 1 Z 1
-  lit b bis d, Z 2 bis 4), Ratenzahlung (Abs 2), Väter (Abs 4 und 5), Anrechnung von Versorgungsleistungen
-  (Abs 6).
+* Auflösung des Unternehmens und Unzumutbarkeit (§ 23 Abs 2).
+* Anrechnung von Versorgungsleistungen (§ 23a Abs 6).
 * Der Übertritt in die Abfertigung neu nach § 47 BMSVG.
+
+Unternehmensübergang, Anrechnung von Versicherungsleistungen, geringfügige Beschäftigung und Teilzeit (§ 23 Abs 1a, 3, 5, 8) sowie die übrigen Fälle
+des § 23a (Pension, Invalidität, Raten, Väter, Teilzeitkündigung) rechnet `AngG.Abfertigung23a`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -121,8 +119,8 @@ inductive Anspruch where
 /-- § 23 Abs 1, 6 und 7: Anspruch nach der Art der Beendigung (ohne die Fälle des § 23a). Bei
     Tod die Hälfte an bestimmte Erben (Abs 6). Selbstkündigung, unberechtigter Austritt und
     verschuldete Entlassung schließen den Anspruch aus (Abs 7), vorbehaltlich § 23a. Der Wert für
-    die Kündigung bei Teilzeit nach MSchG oder VKG ist wie die Selbstkündigung angesetzt (§ 23a
-    Abs 4a nicht modelliert).
+    die Kündigung bei Teilzeit nach MSchG oder VKG ist wie die Selbstkündigung angesetzt (den
+    Anspruch nach § 23a Abs 4a rechnet `AngG.Abfertigung23a`).
     @key 10008069/art1p23/abs6, 10008069/art1p23/abs7 -/
 def anspruch : Beendigung → Anspruch
   | .tod => .halbeAnGesetzlicheErben
