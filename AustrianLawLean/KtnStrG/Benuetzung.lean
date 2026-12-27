@@ -60,26 +60,18 @@ begonnen haben; gefragt wird nur, wie heute zu entscheiden ist.
 
 ## Nicht modelliert
 
-* § 2 Abs 2, 3, 5 und 7 (Art der Benützung, Grundbuch, Zuständigkeit); § 6 Abs 1 bis 3 (Verfahren, Überlassung, Rekultivierung).
+* § 2 Abs 2 und 7 (Begriff, Zuständigkeit); § 2 Abs 3 Satz 2 und Abs 5, § 6 Abs 1 Satz 2, Abs 2 und 3 stehen in `KtnStrG.Rechte`.
 * § 35 Abs 3 (Benachrichtigung, Hinweis); § 55 Abs 2 Weisungen über die Ausführung.
-* § 57 Abs 1 Sätze 2 und 3 und Abs 3 lit b bis d (Vertragsinhalt); § 58 (Abgaben, Gebrauchsabgabengesetz).
+* § 57 Abs 1 Satz 1; § 58 (Abgaben, Gebrauchsabgabengesetz). § 57 Abs 1 Sätze 2 und 3 und Abs 3 stehen in `KtnStrG.Rechte`.
 * Die Strafe: § 72 Abs 1 lit a erfasst Zuwiderhandlungen gegen die §§ 47 bis 56 (`KtnStrG.Strafen`); § 57 ist dort nicht genannt.
 
 Zuordnung der übrigen Stellen:
-* @nicht-modelliert 20000303/p2/abs2: Begriff und Grundsatz zu Art der Benützung, Grundbuch und Privatrechten; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000303/p2/abs3: Begriff und Grundsatz zu Art der Benützung, Grundbuch und Privatrechten; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000303/p2/abs5: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000303/p6/abs2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000303/p57/abs1: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000303/p57/abs3/litb: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000303/p57/abs3/litc: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000303/p57/abs3/litd: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000303/p35/abs3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000303/p2/abs7: Zuständigkeit und Verfahren, in diesem Paket nicht modelliert
-* @nicht-modelliert 20000303/p6/abs1: Zuständigkeit und Verfahren, in diesem Paket nicht modelliert
-* @nicht-modelliert 20000303/p6/abs3: Rekultivierungspflicht; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000303/p57/abs3/satz1: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000303/p57/abs3/lite: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p2/abs2: Begriff: die Art der Benützung folgt der Widmung
+* @nicht-modelliert 20000303/p2/abs3: Satz 1 ohne eigene Rechtsfolge; Satz 2 in `KtnStrG.Rechte`
+* @nicht-modelliert 20000303/p57/abs1: Satz 1: Vereinbarungserfordernis; Sätze 2 und 3 in `KtnStrG.Rechte`
+* @nicht-modelliert 20000303/p35/abs3: Benachrichtigung und Hinweis ohne genannte Folge
+* @nicht-modelliert 20000303/p2/abs7: Zuständigkeit und Verfahren
+* @nicht-modelliert 20000303/p6/abs1: Satz 1: Verweis auf das Verfahren der Erklärung; Satz 2 in `KtnStrG.Rechte`
 -/
 
 -- Modultabelle: §§ 2, 6, 35, 55, 56, 57 Kärntner Straßengesetz 2017 (stillschweigende Widmung, Vorrang der Anrainer, Winter- und Tauwettersperre, Zufahrten, Ableitungsverbot, Sonderbenützung) | `ersitzung_ausgeschlossen`, `unter_dreissig_jahren_keine_widmung`
