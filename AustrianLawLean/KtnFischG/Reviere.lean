@@ -42,11 +42,21 @@ nach dem Fischereigesetz 1951 gelten als Eigen- oder Gemeinschaftsreviere) wird 
 RIS-Abfragen am 27. Dezember 2026. Norm ‚FischereiG Krnt 2000‘ (VwGH, Rechtssätze; LVwG): kein Rechtssatz und keine Entscheidung zu den
 §§ 5 bis 10. Suchworte ‚Fischereirevier‘ (VwGH): Rechtssätze zu Tirol und Oberösterreich, nicht zu diesem Gesetz.
 
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* § 5 Abs 3 Satz 2 schließt ‚künstliche Wasseransammlungen‘ von der Festlegung aus; § 22 Abs 2 und 3 spricht von
+  künstlichen Speicherseen als Fischereirevieren, und § 4 lit h kennt künstliche Fischgewässer. Das Modell folgt § 5 Abs 3
+  (`revierfaehig_kuenstlich`); ob ein bestimmter Speichersee eine ‚künstliche Wasseransammlung‘ in diesem Sinn ist, ist
+  die Eingabe `kuenstlicheWasseransammlung`.
+
 ## Befunde
 
 * **Mehrere Personen an einem Gewässer schaden dem Eigenrevier nicht (`eigenrevierA_personenzahl`):** Lit a verlangt nur
   ein Fischereirecht.
-* **Ein Gemeinschaftsrevier braucht Gewässer, die allein nicht genügen (`gemeinschaftsrevier_einzelnGeeignet_nein`).**
+* **Die Festlegung nach § 7 Abs 1 braucht Gewässer, die allein nicht genügen (`gemeinschaftsrevier_einzelnGeeignet_nein`).**
+  Die Einbeziehung nach § 7 Abs 2 ist nicht gerechnet.
 
 ## Nicht modelliert
 
@@ -158,7 +168,7 @@ def behoerdeSetztVerguetung (zuweisungRechtskraft heute : Datum) (schriftlichVer
     (if schriftlichVereinbart || !antrag then nein
      else Wertung.nicht (rechtzeitigAvgOderArt5 (zuweisungRechtskraft.plusMonate 3) heute))
 
-theorem verguetung_grenze :
+theorem ktn_verguetung_grenze :
     behoerdeSetztVerguetung ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ false true = some nein ∧
     behoerdeSetztVerguetung ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ false true = some ja ∧
     behoerdeSetztVerguetung ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ true true = some nein := by decide +kernel

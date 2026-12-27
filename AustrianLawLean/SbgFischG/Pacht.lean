@@ -50,8 +50,8 @@ ist zitiert.
   Mai 2035 läuft neun Jahre, erfasst aber nur acht volle Kalenderjahre und berührt zehn: Das Modell sagt `offen`.
 * **Sechs Wochen Schweigen wirken (`auftragNochZulaessig`):** Danach gilt der Pachtvertrag als endgültig zur Kenntnis
   genommen, auch wenn er Mängel hat.
-* **Die Mitverantwortung ist nur für lit d bis f verlangt (`aufloesungMoeglich_bewirtschafter`):** Lit a und b wirken auch
-  ohne sie. Ob lit c (Jahresfischerkarte) einen Pächter mit Bewirtschafter trifft, der nach § 4 Abs 2 gar keine Karte
+* **Die Mitverantwortung ist nur für lit d bis f verlangt (`aufloesungMoeglich_bewirtschafter`):** Lit a wirkt auch ohne
+  sie, lit b setzt voraus, dass kein Bewirtschafter bestellt ist. Ob lit c (Jahresfischerkarte) einen Pächter mit Bewirtschafter trifft, der nach § 4 Abs 2 gar keine Karte
   braucht, lässt der Text offen.
 
 ## Nicht modelliert
@@ -103,7 +103,7 @@ theorem ohne_eignung_braucht_bewirtschafter (karte : Bool) :
   cases karte <;> decide
 
 /-- Lit a und b: Ein Minderjähriger kann nie pachten, auch nicht mit Bewirtschafter. -/
-theorem minderjaehrig_nie (e eig karte bew : Bool) : verpachtbar (.natuerlich e false eig karte) bew = false := by
+theorem sbg_minderjaehrig_nie (e eig karte bew : Bool) : verpachtbar (.natuerlich e false eig karte) bew = false := by
   cases e <;> cases eig <;> cases karte <;> cases bew <;> rfl
 
 /-- Lit c: Eine juristische Person braucht immer einen Bewirtschafter. -/
@@ -124,7 +124,8 @@ def beruehrteKalenderjahre (beginn ende : Datum) : Nat := ende.jahr + 1 - beginn
 
 /-- § 4 Abs 3 Satz 1: „auf mindestens neun Kalenderjahre“. `ja`, wenn neun volle Kalenderjahre erfasst sind, `nein`,
 wenn höchstens acht berührt werden, sonst `offen` (ob angebrochene Jahre zählen, sagt der Text nicht; Lesart).
-`schriftlich` ist eine Tatsache. Vor dem Geltungsbeginn (nach dem Beginn des Vertrags) `none`. -/
+`schriftlich` ist eine Tatsache. Nicht für Unterpachtverträge: Sie laufen auf die restliche Dauer (§ 4 Abs 5,
+`unterpachtDauerPasst`). Vor dem Geltungsbeginn (nach dem Beginn des Vertrags) `none`. -/
 def dauerGenuegt (beginn ende : Datum) (schriftlich : Bool) : Option Wertung :=
   abGeltung beginn
     (if !schriftlich then nein
@@ -216,19 +217,23 @@ def Grund.ausDbisF : Grund → Bool
 
 /-- § 5 Abs 1: Kann der Verband den Vertrag auflösen? „kann“: Ermessen, kein Zwang. Bei bestelltem Bewirtschafter wirken
 lit d bis f nur, wenn der Pächter sie mitzuverantworten hat (`mitverantwortet`). `vorliegt` sagt, ob der Grund
-verwirklicht ist (bei lit b, d, e, f mit der dort verlangten Aufforderung, Wiederholung oder Ermahnung). Lit c bei
-bestelltem Bewirtschafter ist `offen` (Lesart): § 4 Abs 2 lit b und c lassen die Pacht ohne Karte zu (eine juristische
-Person kann keine haben), lit c nennt aber jeden Pächter. -/
+verwirklicht ist (bei lit b, d, e, f mit der dort verlangten Aufforderung, Wiederholung oder Ermahnung). Lit b (kein
+Bewirtschafter bestellt) scheidet bei bestelltem Bewirtschafter aus. Lit c bei bestelltem Bewirtschafter ist `offen`
+(Lesart): § 4 Abs 2 lit b und c lassen die Pacht ohne Karte zu (eine juristische Person kann keine haben), lit c nennt
+aber jeden Pächter. -/
 def aufloesungMoeglich (g : Grund) (vorliegt bewirtschafterBestellt : Bool) (mitverantwortet : Wertung) : Wertung :=
   if !vorliegt then nein
+  else if g = .keinBewirtschafter && bewirtschafterBestellt then nein
   else if g = .keineKarte && bewirtschafterBestellt then offen
   else if g.ausDbisF && bewirtschafterBestellt then mitverantwortet
   else ja
 
-/-- Lit d bis f brauchen bei bestelltem Bewirtschafter die Mitverantwortung, lit a und b nicht; lit c ist dann offen. -/
+/-- Lit d bis f brauchen bei bestelltem Bewirtschafter die Mitverantwortung, lit a nicht; lit b scheidet dann aus, lit c ist
+offen. -/
 theorem aufloesungMoeglich_bewirtschafter (m : Wertung) :
     aufloesungMoeglich .voraussetzungenWeg true true m = ja ∧
-    aufloesungMoeglich .keinBewirtschafter true true m = ja ∧
+    aufloesungMoeglich .keinBewirtschafter true true m = nein ∧
+    aufloesungMoeglich .keinBewirtschafter true false m = ja ∧
     aufloesungMoeglich .keineKarte true true m = offen ∧
     aufloesungMoeglich .keineKarte true false m = ja ∧
     aufloesungMoeglich .schutzvorschriften true true m = m ∧
@@ -239,28 +244,35 @@ theorem aufloesungMoeglich_bewirtschafter (m : Wertung) :
 theorem kein_grund_keine_aufloesung (g : Grund) (b : Bool) (m : Wertung) :
     aufloesungMoeglich g false b m = nein := rfl
 
-/-- § 5 Abs 1 lit c: Liegt der Grund in diesem Jahr vor? `karteSeit` ist der Tag, ab dem die gültige Karte besessen wird
-(`none`: gar nicht). Vor dem 30. April kann der Grund nicht vorliegen. -/
-def karteFehlt (karteSeit : Option Datum) (jahr : Nat) (stichtag : Datum) : Option Wertung :=
+/-- § 5 Abs 1 lit c: Liegt der Grund in diesem Jahr vor? `karte` ist die Jahresfischerkarte als Paar aus dem Kalenderjahr,
+für das sie gilt (§ 16 Abs 1), und dem Tag, ab dem sie besessen wird (`none`: keine); eine Karte für ein anderes Jahr zählt
+nicht. Bis zum 30. April kann der Grund nicht vorliegen. -/
+def karteFehlt (karte : Option (Nat × Datum)) (jahr : Nat) (stichtag : Datum) : Option Wertung :=
   abGeltung stichtag
     (if Datum.le stichtag ⟨jahr, 4, 30⟩ then nein
-     else match karteSeit with
-       | none => ja
-       | some s => Wertung.nicht (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 4, 30⟩ s))
+     else
+      let seit := match karte with
+        | some (j, s) => if j = jahr && Datum.le s stichtag then s else stichtag
+        | none => stichtag
+      Wertung.nicht (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 4, 30⟩ seit))
 
-/-- Mit Karte vom 30. April liegt nichts vor, mit Karte ab 1. Mai 2026 schon (der 30. April 2026 ist ein Donnerstag). -/
+/-- Mit Karte vom 30. April liegt nichts vor, mit Karte ab 1. Mai 2026 schon (der 30. April 2026 ist ein Donnerstag). Eine
+Karte für 2025 zählt 2026 nicht. -/
 theorem karteFehlt_grenze :
-    karteFehlt (some ⟨2026, 4, 30⟩) 2026 ⟨2026, 6, 1⟩ = some nein ∧
-    karteFehlt (some ⟨2026, 5, 1⟩) 2026 ⟨2026, 6, 1⟩ = some ja ∧
+    karteFehlt (some (2026, ⟨2026, 4, 30⟩)) 2026 ⟨2026, 6, 1⟩ = some nein ∧
+    karteFehlt (some (2026, ⟨2026, 5, 1⟩)) 2026 ⟨2026, 6, 1⟩ = some ja ∧
+    karteFehlt (some (2025, ⟨2025, 4, 1⟩)) 2026 ⟨2026, 6, 1⟩ = some ja ∧
     karteFehlt none 2026 ⟨2026, 4, 30⟩ = some nein ∧
     karteFehlt none 2026 ⟨2026, 5, 1⟩ = some ja := by decide +kernel
 
 /-- Fällt der 30. April auf einen Sonntag (2028, der 1. Mai ist Feiertag), sagt der Text nicht, ob eine Karte ab Dienstag,
 2. Mai, noch genügt (`offen`, Lesart); ab 3. Mai fehlt sie jedenfalls. -/
 theorem karteFehlt_sonntag :
-    karteFehlt (some ⟨2028, 4, 30⟩) 2028 ⟨2028, 6, 1⟩ = some nein ∧
-    karteFehlt (some ⟨2028, 5, 2⟩) 2028 ⟨2028, 6, 1⟩ = some offen ∧
-    karteFehlt (some ⟨2028, 5, 3⟩) 2028 ⟨2028, 6, 1⟩ = some ja := by decide +kernel
+    karteFehlt (some (2028, ⟨2028, 4, 30⟩)) 2028 ⟨2028, 6, 1⟩ = some nein ∧
+    karteFehlt none 2028 ⟨2028, 5, 2⟩ = some offen ∧
+    karteFehlt (some (2028, ⟨2028, 5, 2⟩)) 2028 ⟨2028, 6, 1⟩ = some offen ∧
+    karteFehlt (some (2028, ⟨2028, 5, 3⟩)) 2028 ⟨2028, 6, 1⟩ = some ja ∧
+    karteFehlt none 2028 ⟨2028, 5, 3⟩ = some ja := by decide +kernel
 
 /-! ## Bewirtschafter (§ 8) -/
 

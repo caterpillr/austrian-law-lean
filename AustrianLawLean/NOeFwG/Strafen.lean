@@ -28,7 +28,9 @@ Kehrtermin durchführen lässt, noch diese zu einem mit dem Rauchfangkehrer vere
   Nachbeschau, § 21 Abs 2). Die Entscheidung betraf einen Fall, in dem nur für die Bescheinigung, nicht für die Behebung
   selbst eine Frist gesetzt war; die Übertragung auf den Regelfall ist eine **Analogie**. Bei § 10 gibt es keine
   Nachbeschau, dort zählt der Wortlaut.
-* **Z 6:** Ohne ordnungsgemäße Ankündigung und ohne Bescheid besteht keine Mitwirkungspflicht (LVwG).
+* **Z 6:** Ohne ordnungsgemäße Ankündigung und ohne Bescheid besteht bei der regelmäßigen Beschau keine Mitwirkungspflicht
+  (LVwG). Bei Anlass- und Nachbeschau (`ausserRegel`) nennt der Text die zwei Monate nicht: ohne Ankündigung und Bescheid
+  `none`.
 * **Z 7:** ‚weder … noch‘: Wer zum Kehrtermin oder zum vereinbarten späteren Termin durchführen lässt, handelt nicht
   tatbildlich.
 
@@ -77,10 +79,11 @@ inductive Tat where
   /-- Z 5: Verpflichtung nach § 13 nicht erfüllt. -/
   | brandschutz (erfuellt : Bool)
   /-- Z 6: Verpflichtung nach § 16 (Zutritt, Auskunft, Vorlage); `angekuendigt`: die Beschau wurde ordnungsgemäß nach § 15
-  Abs 1 angekündigt. -/
-  | mitwirkung (angekuendigt erfuellt zutrittVerweigert zutrittBescheid : Bool)
+  Abs 1 angekündigt; `ausserRegel`: es geht um eine Anlassbeschau (§ 14 Abs 2) oder Nachbeschau (§ 15 Abs 4). -/
+  | mitwirkung (angekuendigt erfuellt zutrittVerweigert zutrittBescheid ausserRegel : Bool)
   /-- Z 7: Überprüfung und Kehrung (§ 17 Abs 1 bis 3); `unbenuetzt`: der Gegenstand war beim Kehrtermin länger als ein Jahr
-  unbenützt (§ 18 Abs 2). `zumVereinbartenTermin = false` setzt voraus, dass ein vereinbarter Ersatztermin verstrichen ist
+  unbenützt (§ 18 Abs 2). Gemeint sind nur Arbeiten, für die der Rauchfangkehrer nötig ist (§ 17 Abs 2 erlaubt, lösbare
+  Verbindungsstücke und raumluftabhängige Öfen selbst zu kehren). `zumVereinbartenTermin = false` setzt voraus, dass ein vereinbarter Ersatztermin verstrichen ist
   oder keiner vereinbart wurde; vorher ist die Tat nicht zu beurteilen. -/
   | kehren (unbenuetzt zumKehrtermin zumVereinbartenTermin : Bool)
   /-- Z 8: Brandsicherheitswache trotz Bescheid nicht beistellen lassen (§ 22 Abs 1). -/
@@ -103,7 +106,8 @@ inductive Tat where
 
 /-- § 85 Abs 1: Ist der Tatbestand am Tag der Tat verwirklicht? Vor dem 1. Jänner 2016 `none`. Bei Z 3 auch `none`, wenn bei
 einem Mangel nach § 15 oder § 21 die
-Frist abgelaufen, die Nichtbehebung aber noch nicht festgestellt ist: Der Wortlaut verlangt keine Feststellung, das LVwG
+Frist abgelaufen, die Nichtbehebung aber noch nicht festgestellt ist, und bei Z 6 außerhalb der regelmäßigen Beschau ohne
+Ankündigung und Bescheid. Zu Z 3: Der Wortlaut verlangt keine Feststellung, das LVwG
 Niederösterreich setzt den Beginn der Tat erst mit ihr an.
 @key 20001094/p85/abs1 -/
 def verwirklicht (tag : Datum) : Tat → Option Bool := fun t =>
@@ -112,15 +116,18 @@ def verwirklicht (tag : Datum) : Tat → Option Bool := fun t =>
     | .mangel b abgelaufen nachbeschau festgestellt behoben =>
         if !b || behoben || !abgelaufen then some false
         else if !nachbeschau || festgestellt then some true else none
+    | .mitwirkung angekuendigt erfuellt verweigert bescheid ausserRegel =>
+        if Datum.lt tag neuAb then some (verweigert && bescheid)
+        else if angekuendigt || bescheid then some (!erfuellt || verweigert)
+        else if ausserRegel && (!erfuellt || verweigert) then none
+        else some false
     | t => some (match t with
     | .ueberwachung noetig ueberwacht => noetig && !ueberwacht
     | .dekorationLagerungFluchtweg e => !e
     | .mangel .. => false
     | .verbrennen e => !e
     | .brandschutz e => !e
-    | .mitwirkung angekuendigt erfuellt verweigert bescheid =>
-        if Datum.lt tag neuAb then verweigert && bescheid
-        else (angekuendigt || bescheid) && (!erfuellt || verweigert)
+    | .mitwirkung .. => false
     | .kehren u k v => !u && !(k || v)
     | .sicherheitswache b beigestellt => b && !beigestellt
     | .geraete v bereit => v && !bereit
@@ -132,8 +139,8 @@ def verwirklicht (tag : Datum) : Tat → Option Bool := fun t =>
     | .abzeichen zweck zustimmung => zweck && !zustimmung)
 
 /-- Die geltende Z 6 ist weiter als die frühere: Was früher strafbar war, ist es (bei denselben Tatsachen) auch jetzt. -/
-theorem z6_neu_weiter (a e v b : Bool) (h : verwirklicht ⟨2017, 1, 1⟩ (.mitwirkung a e v b) = some true) :
-    verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung a e v b) = some true := by
+theorem z6_neu_weiter (a e v b r : Bool) (h : verwirklicht ⟨2017, 1, 1⟩ (.mitwirkung a e v b r) = some true) :
+    verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung a e v b r) = some true := by
   have h1 : Datum.lt ⟨2017, 1, 1⟩ giltAb = false := by decide
   have h2 : Datum.lt ⟨2017, 1, 1⟩ neuAb = true := by decide
   have h3 : Datum.lt ⟨2026, 1, 1⟩ giltAb = false := by decide
@@ -158,14 +165,15 @@ example : verwirklicht ⟨2026, 1, 1⟩ (.mangel true true true true true) = som
 example : verwirklicht ⟨2026, 1, 1⟩ (.mangel true true false false false) = some true := by decide +kernel
 example : verwirklicht ⟨2026, 1, 1⟩ (.verbrennen false) = some true := by decide +kernel
 example : verwirklicht ⟨2026, 1, 1⟩ (.brandschutz true) = some false := by decide +kernel
-example : verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung true false false false) = some true := by decide +kernel
-example : verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung false false true false) = some false := by decide +kernel
-example : verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung false false true true) = some true := by decide +kernel
-example : verwirklicht ⟨2017, 8, 21⟩ (.mitwirkung true false false false) = some false := by decide +kernel
-example : verwirklicht ⟨2017, 8, 22⟩ (.mitwirkung true false false false) = some true := by decide +kernel
-example : verwirklicht ⟨2017, 8, 21⟩ (.mitwirkung true false true true) = some true := by decide +kernel
-example : verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung true false true true) = some true :=
-  z6_neu_weiter _ _ _ _ (by decide +kernel)
+example : verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung true false false false false) = some true := by decide +kernel
+example : verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung false false true false false) = some false := by decide +kernel
+example : verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung false false true true false) = some true := by decide +kernel
+example : verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung false false true false true) = none := by decide +kernel
+example : verwirklicht ⟨2017, 8, 21⟩ (.mitwirkung true false false false false) = some false := by decide +kernel
+example : verwirklicht ⟨2017, 8, 22⟩ (.mitwirkung true false false false false) = some true := by decide +kernel
+example : verwirklicht ⟨2017, 8, 21⟩ (.mitwirkung true false true true false) = some true := by decide +kernel
+example : verwirklicht ⟨2026, 1, 1⟩ (.mitwirkung true false true true false) = some true :=
+  z6_neu_weiter _ _ _ _ _ (by decide +kernel)
 example : verwirklicht ⟨2026, 1, 1⟩ (.kehren false false true) = some false := by decide +kernel
 example : verwirklicht ⟨2026, 1, 1⟩ (.kehren false false false) = some true := by decide +kernel
 example : verwirklicht ⟨2026, 1, 1⟩ (.kehren true false false) = some false := by decide +kernel

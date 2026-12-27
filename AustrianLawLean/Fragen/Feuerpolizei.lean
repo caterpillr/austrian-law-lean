@@ -25,10 +25,10 @@ open NOeFwG.Feuerbeschau in
     Beschau (alle zehn Jahre), nicht eine wegen eines Verdachts auf Mängel, dass kein Bescheid zur Duldung vorliegt und dass ich mit der kurzen Frist nicht einverstanden war. -/
 theorem beschau_eine_woche_vorher :
     verstaendigungRechtzeitig ⟨2026, 5, 3⟩ ⟨2026, 5, 11⟩ = some .nein ∧
-    zutrittZuGestatten ⟨2026, 5, 11⟩ false false false false = some .nein := by decide +kernel
+    zutrittZuGestatten ⟨2026, 5, 11⟩ .regelmaessig false false false = some .nein := by decide +kernel
 
 open NOeFwG.Strafen in
-/-- **Frage:** Mein Heizkessel steht seit zwei Jahren still, weil ich auf Wärmepumpe umgestellt habe. Ich habe das dem
+/-- **Frage:** Mein Heizkessel in Niederösterreich steht seit zwei Jahren still, weil ich auf Wärmepumpe umgestellt habe. Ich habe das dem
     Rauchfangkehrer nie schriftlich gemeldet und ihn nicht kehren lassen. Bin ich deshalb strafbar?
     **Antwort:** Nein, nicht wegen der unterlassenen Kehrung: Länger als ein Jahr unbenützte Anlagen sind nicht
     überprüfungspflichtig (§ 18 Abs 2 NÖ FG 2015; so auch das Landesverwaltungsgericht Niederösterreich). Gemeint sind Termine
@@ -39,7 +39,7 @@ theorem stillgelegter_kessel :
     NOeFwG.Rauchfang.pruefungVorWiederbenuetzungErfuellt ⟨2026, 11, 2⟩ true false = some false := by decide +kernel
 
 open NOeFwG.Rauchfang in
-/-- **Frage:** Darf ich die lösbaren Verbindungsstücke an meinem raumluftabhängigen Ofen selbst kehren, ohne den
+/-- **Frage:** Darf ich in Niederösterreich die lösbaren Verbindungsstücke an meinem raumluftabhängigen Ofen selbst kehren, ohne den
     Rauchfangkehrer zu holen?
     **Antwort:** Ja, das Kehren dieser Teile geht ohne ihn (§ 17 Abs 2 NÖ FG 2015). Die Überprüfung macht weiterhin der
     Rauchfangkehrer. -/
@@ -50,20 +50,21 @@ theorem selbst_kehren :
 /-! ## Niederösterreich: Verbrennen, Lagern, Brandfall -/
 
 open NOeFwG.Brandfall in
-/-- **Frage:** Bei einem Brand in der Nachbarschaft steht mein Auto so, dass die Feuerwehr nicht vorbeikommt. Ich habe nichts
+/-- **Frage:** Bei einem Brand in der Nachbarschaft in Niederösterreich steht mein Auto so, dass die Feuerwehr nicht vorbeikommt. Ich habe nichts
     verständigt, weil das schon jemand getan hat. Habe ich trotzdem eine Pflicht verletzt?
-    **Antwort:** Ja. Wer die Brandbekämpfung durch Gegenstände behindert, verletzt § 26 Z 2 NÖ FG 2015, ohne dass es auf
-    Zumutbarkeit ankommt. -/
+    **Antwort:** Ja, wenn Sie es wegfahren könnten und es stehen lassen: Wer die Brandbekämpfung durch Gegenstände
+    behindert, verletzt § 26 Z 2 NÖ FG 2015, ohne dass es auf Zumutbarkeit ankommt. Ob das auch gilt, wenn Sie vom Brand
+    nichts wissen oder nicht wegfahren können, ist nicht geprüft. -/
 theorem auto_im_weg :
-    brandfallPflichtVerletzt ⟨2026, 1, 1⟩ ⟨.nein, false, true, true, true, true, true⟩ = some .ja := by decide +kernel
+    brandfallPflichtVerletzt ⟨2026, 1, 1⟩ ⟨.nein, false, true, true, true, true, true, .ja⟩ = some .ja := by decide +kernel
 
 open NOeFwG.Brandfall in
-/-- **Frage:** Kann die Gemeinde dem Eigentümer eines dreigeschossigen Wohnhauses Feuerlöscher mit Bescheid vorschreiben,
+/-- **Frage:** Kann die Gemeinde in Niederösterreich dem Eigentümer eines dreigeschossigen Wohnhauses Feuerlöscher mit Bescheid vorschreiben,
     weil die Zufahrt für die Feuerwehr schwierig ist?
     **Antwort:** Nein, nicht nach § 24 Abs 1 NÖ FG 2015: Wohngebäude bis zu vier oberirdischen Geschoßen sind ausgenommen. Andere
     Vorschriften (etwa die Bauordnung) sind nicht geprüft. -/
 theorem feuerloescher_wohnhaus :
-    geraetePflicht ⟨2026, 1, 1⟩ ⟨.ja, .nein, true, 3, false⟩ = some .nein := by decide +kernel
+    geraetePflicht ⟨2026, 1, 1⟩ ⟨.ja, .nein, .wohnen, 3, false⟩ = some .nein := by decide +kernel
 
 /-! ## Vorarlberg: Reinigung der Feuerungsanlagen -/
 
@@ -77,7 +78,7 @@ theorem heizoel_ganzjaehrig :
 
 open VbgFwG.Reinigung in
 /-- **Frage:** Darf in Vorarlberg der Installateur meine Gasheizung reinigen, statt des Rauchfangkehrers?
-    **Antwort:** Die Gasfeuerstätte selbst ja, wenn die Reinigung von seiner Gewerbeberechtigung umfasst ist (§ 3 Abs 1
+    **Antwort:** Ja, aber nur die Gasfeuerstätte selbst, wenn die Reinigung von seiner Gewerbeberechtigung umfasst ist (§ 3 Abs 1
     Feuerpolizeiordnung). Abgasfang und Verbindungsstücke gehören auch zur Feuerungsanlage und bleiben beim Rauchfangkehrer. -/
 theorem installateur_gas :
     darfReinigen ⟨2026, 1, 1⟩ .andererGewerbetreibender true true = some true ∧
@@ -94,8 +95,10 @@ theorem schliefbarer_rauchfang :
 open VbgFwG.Strafen in
 /-- **Frage:** Ich habe in Vorarlberg im Garten ein stark rauchendes Feuer gemacht, ohne die Feuerwehr zu informieren. Die
     Feuerwehr ist aber nicht ausgerückt. Ist das eine Übertretung nach der Feuerpolizeiordnung wegen der Rauchentwicklung?
-    **Antwort:** Nein, nicht nach § 58 Abs 1 lit e: Der Tatbestand verlangt, dass unnötig Feuerwehrmaßnahmen ausgelöst werden.
-    Andere Verbote (etwa nach dem Luftreinhalterecht) sind nicht geprüft, und der Versuch ist strafbar (§ 58 Abs 3). -/
+    **Antwort:** Nein, wenn Sie keinen Feuerwehreinsatz auslösen wollten: § 58 Abs 1 lit e verlangt, dass unnötig
+    Feuerwehrmaßnahmen ausgelöst werden. Wer einen Einsatz vorsätzlich auslösen will oder das in Kauf nimmt, kann schon für
+    den Versuch bestraft werden (§ 58 Abs 3). Andere Verbote (§ 58 Abs 1 lit a mit § 1, Luftreinhalterecht) sind nicht
+    geprüft. -/
 theorem rauch_ohne_einsatz :
     verwirklicht ⟨2026, 6, 1⟩ (.rauch true true true false) = some false := by decide +kernel
 

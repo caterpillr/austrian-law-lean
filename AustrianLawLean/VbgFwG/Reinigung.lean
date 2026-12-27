@@ -36,6 +36,8 @@ berichten.“
 * **§ 2 Abs 5:** Kürzere Fristen der Gemeinde gehen den gesetzlichen vor (kleinere Zahl gilt).
 * **§ 29 Abs 2:** endet die Woche an einem Wochenende oder Feiertag, werden beide Enden gerechnet.
 * **§ 4 Abs 4:** ‚sollen nicht‘ ist kein Verbot; das Modell gibt dort `offen`.
+* **§ 4 Abs 1:** ein Gebot für den Fall, dass es nötig ist und der bauliche Zustand es gestattet. Gestattet der Zustand es
+  nicht, liest das Modell das als `nein`; ist es nicht nötig, sagt der Text nichts (`offen`).
 
 ## Nicht modelliert
 
@@ -168,26 +170,30 @@ def selbstreinigungBewilligbar (tag : Datum) (abgelegen : Bool) (zuverlaessig : 
 def selbstreinigungAuflageErfuellt (tag : Datum) (monate : Nat) : Option Bool :=
   if Datum.lt tag giltAb then none else some (decide (monate ≤ 12))
 
-/-- § 4 Abs 2 und 4: Ausbrennen. Bei Wind oder anhaltender Trockenheit verboten; schliefbare Rauchfänge „sollen nicht“.
+/-- § 4 Abs 1, 2 und 4: Ausbrennen. Bei Wind oder anhaltender Trockenheit verboten; bei einem Zustand, der es nicht gestattet,
+`nein` (Lesart); ohne Nötigkeit und für schliefbare Rauchfänge („sollen nicht“) `offen`.
 @key 20000264/p4/abs2
 @key 20000264/p4/abs4 -/
 def ausbrennenZulaessig (tag : Datum) (noetig zustandGestattet wind anhaltendTrocken schliefbar : Bool) :
     Option Wertung :=
   if Datum.lt tag giltAb then none else
-  some (if !noetig || !zustandGestattet || wind || anhaltendTrocken then .nein
-    else if schliefbar then .offen else .ja)
+  some (if !zustandGestattet || wind || anhaltendTrocken then .nein
+    else if !noetig || schliefbar then .offen else .ja)
 
 /-- Wohin der Rauchfangkehrer schriftlich meldet. -/
 inductive Meldestelle where
   | buergermeister
   | baubehoerde
+  /-- Keine schriftliche Meldung nach § 6 Abs 2. -/
+  | keine
   deriving DecidableEq, Repr
 
 /-- § 6 Abs 2: Wahrgenommene Mängel mündlich zur sofortigen Behebung; soweit nicht sofort behebbar, schriftlich an die
-Behörde. `none`: keine schriftliche Meldung nötig oder Stand vor 2. Jänner 2005.
+Behörde. `none`: Stand vor dem 2. Jänner 2005 (nicht modelliert).
 @key 20000264/p6/abs2 -/
 def schriftlicheMeldungAn (tag : Datum) (mangel sofortBehoben : Bool) : Option Meldestelle :=
-  if Datum.lt tag giltAb || !mangel || sofortBehoben then none
+  if Datum.lt tag giltAb then none
+  else if !mangel || sofortBehoben then some .keine
   else some (if Datum.lt tag neuAb6 then .buergermeister else .baubehoerde)
 
 /-- § 13 Abs 1: Die Gemeinde hat eine Ortsfeuerwache anzuordnen bei Gefahr von Brandlegungen oder wenn anhaltende
@@ -285,12 +291,13 @@ example : ausbrennenZulaessig ⟨2026, 1, 1⟩ true true false false false = som
 example : ausbrennenZulaessig ⟨2026, 1, 1⟩ true true true false false = some .nein := by decide +kernel
 example : ausbrennenZulaessig ⟨2026, 1, 1⟩ true true false true false = some .nein := by decide +kernel
 example : ausbrennenZulaessig ⟨2026, 1, 1⟩ true false false false false = some .nein := by decide +kernel
-example : ausbrennenZulaessig ⟨2026, 1, 1⟩ false true false false false = some .nein := by decide +kernel
+example : ausbrennenZulaessig ⟨2026, 1, 1⟩ false true false false false = some .offen := by decide +kernel
 example : ausbrennenZulaessig ⟨2026, 1, 1⟩ true true false false true = some .offen := by decide +kernel
 example : schriftlicheMeldungAn ⟨2022, 12, 31⟩ true false = some .buergermeister := by decide +kernel
 example : schriftlicheMeldungAn ⟨2023, 1, 1⟩ true false = some .baubehoerde := by decide +kernel
-example : schriftlicheMeldungAn ⟨2026, 1, 1⟩ true true = none := by decide +kernel
-example : schriftlicheMeldungAn ⟨2026, 1, 1⟩ false false = none := by decide +kernel
+example : schriftlicheMeldungAn ⟨2026, 1, 1⟩ true true = some .keine := by decide +kernel
+example : schriftlicheMeldungAn ⟨2026, 1, 1⟩ false false = some .keine := by decide +kernel
+example : schriftlicheMeldungAn ⟨2004, 1, 1⟩ true false = none := by decide +kernel
 example : ortsfeuerwacheAnzuordnen ⟨2026, 1, 1⟩ .nein false true = some .ja := by decide +kernel
 example : ortsfeuerwacheAnzuordnen ⟨2026, 1, 1⟩ .nein true false = some .ja := by decide +kernel
 example : ortsfeuerwacheAnzuordnen ⟨2026, 1, 1⟩ .offen false false = some .offen := by decide +kernel

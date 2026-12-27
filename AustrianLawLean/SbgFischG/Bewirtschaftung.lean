@@ -57,6 +57,7 @@ ist zitiert.
 
 ## Nicht modelliert
 
+* § 10 Abs 1 Satz 2 (Mitteilung des Ausfangs durch Gastfischerkarten-Besitzer).
 * § 9 Abs 1 und 2 (ordnungsgemäße Bewirtschaftung, Vorschreibungen: Wertungen), Inhalt der Besatzmeldung.
 * § 11 Abs 4 im Einzelnen (Bedingungen der Freisetzung: `offen`), § 27 Abs 1 (Fischaufstiegshilfen), Abs 6 (keine Nutzung
   während des Ruhens), § 14 Abs 2 (Wassergeflügel), Abs 4 (IAS-Verordnung).
@@ -118,7 +119,8 @@ inductive Herkunft where
   | landesfremd
   deriving DecidableEq, Repr
 
-/-- § 11 Abs 1 bis 4: Darf der Bewirtschafter die Art einsetzen? Gentechnisch veränderte Wassertiere sind verboten (Abs 3);
+/-- § 11 Abs 1 bis 4: Darf der Bewirtschafter die Art einsetzen? Vorausgesetzt ist, dass er selbst einsetzt (Abs 1: „durch den
+Bewirtschafter“); das Einsetzen durch andere ist nicht gerechnet. Gentechnisch veränderte Wassertiere sind verboten (Abs 3);
 Abs 4 nimmt Freisetzungen außerhalb geschützter Gebiete nach dem Gentechnikgesetz aus, deren Bedingungen das Modell nicht
 rechnet (`offen`). Dass auch landesfremde Arten seuchenhygienisch unbedenklich sein müssen, ist eine Lesart. Heimische und eingebürgerte Arten dürfen nur
 seuchenhygienisch unbedenklich eingesetzt werden. Landesfremde Arten brauchen eine Bewilligung, außer sie sind durch
@@ -178,7 +180,7 @@ def verstaendigungRechtzeitig (verstaendigt ausfuehrung : Datum) (notstand : Boo
      else Wertung.und (rueckwaertsRechtzeitig ausfuehrung 21 verstaendigt) zeitgerecht)
 
 /-- 20 Tage davor genügt nie; bei 21 Tagen entscheidet noch „zeitgerecht“. -/
-theorem verstaendigung_grenze :
+theorem sbg_fisch_verstaendigung_grenze :
     verstaendigungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 23⟩ false offen ja = some ja ∧
     verstaendigungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 23⟩ false offen offen = some offen ∧
     verstaendigungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 3, 23⟩ false offen ja = some nein := by decide +kernel
@@ -228,27 +230,32 @@ inductive RuhensGrund where
 /-- Zwei aufeinanderfolgende Jahre in der Liste der versäumten Jahre. -/
 def zweiInFolge (jahre : List Nat) : Bool := jahre.any (fun j => jahre.contains (j + 1))
 
-/-- § 27 Abs 4 und 5: Darf der Verband von Amts wegen ruhend erklären? Nur bei Fischteichen (§ 7, `fischteich`). `jahre` sind die versäumten Jahre. Bei der Umlage
-zählt außerdem, dass die Einbringung erfolglos blieb. Ist der Pächter zugleich Bewirtschafter, setzt es eine Aufforderung
-an den Fischereiberechtigten und das Verstreichen von vier Wochen voraus (`nachholfristAbgelaufen`). -/
+/-- § 27 Abs 4 und 5: Darf der Verband von Amts wegen ruhend erklären? Nur bei Fischteichen (§ 7, `fischteich`). `jahre`
+sind die versäumten Jahre. Bei der Umlage zählt außerdem, dass die Einbringung erfolglos blieb. Ist der Pächter zugleich
+Bewirtschafter, braucht es die Aufforderung an den Fischereiberechtigten mit Hinweis auf die sonst folgende
+Ruhenderklärung (`mitHinweisAufgefordert`), den Ablauf der vier Wochen (`nachholfristAbgelaufen`) und dass in dieser
+Frist nicht nachgeholt wurde (`nachgeholt`). -/
 def ruhenVonAmtsWegen (fischteich : Bool) (g : RuhensGrund) (jahre : List Nat) (einbringungErfolglos paechterIstBewirtschafter
-    nachholfristAbgelaufen : Bool) : Bool :=
+    mitHinweisAufgefordert nachholfristAbgelaufen nachgeholt : Bool) : Bool :=
   fischteich && zweiInFolge jahre && (decide (g ≠ .umlageOffen) || einbringungErfolglos) &&
-    (!paechterIstBewirtschafter || nachholfristAbgelaufen)
+    (!paechterIstBewirtschafter || (mitHinweisAufgefordert && nachholfristAbgelaufen && !nachgeholt))
 
 /-- Ein einzelnes Jahr oder zwei Jahre mit Lücke reichen nicht. -/
 theorem ruhenVonAmtsWegen_zwei_jahre :
-    ruhenVonAmtsWegen true .keineBesatzmeldung [2025] false false false = false ∧
-    ruhenVonAmtsWegen true .keineBesatzmeldung [2023, 2025] false false false = false ∧
-    ruhenVonAmtsWegen true .keineBesatzmeldung [2024, 2025] false false false = true := by decide
+    ruhenVonAmtsWegen true .keineBesatzmeldung [2025] false false false false false = false ∧
+    ruhenVonAmtsWegen true .keineBesatzmeldung [2023, 2025] false false false false false = false ∧
+    ruhenVonAmtsWegen true .keineBesatzmeldung [2024, 2025] false false false false false = true := by decide
 
-/-- Die Umlage braucht zusätzlich die erfolglose Einbringung, der Pächter als Bewirtschafter die Nachholfrist. -/
+/-- Die Umlage braucht zusätzlich die erfolglose Einbringung; beim Pächter als Bewirtschafter braucht es Hinweis, Fristablauf
+und das Ausbleiben der Nachholung. -/
 theorem ruhen_zusaetze :
-    ruhenVonAmtsWegen true .umlageOffen [2024, 2025] false false false = false ∧
-    ruhenVonAmtsWegen true .umlageOffen [2024, 2025] true false false = true ∧
-    ruhenVonAmtsWegen true .keinFangverzeichnis [2024, 2025] false true false = false ∧
-    ruhenVonAmtsWegen true .keinFangverzeichnis [2024, 2025] false true true = true ∧
-    ruhenVonAmtsWegen false .keineBesatzmeldung [2024, 2025] false false false = false := by decide
+    ruhenVonAmtsWegen true .umlageOffen [2024, 2025] false false false false false = false ∧
+    ruhenVonAmtsWegen true .umlageOffen [2024, 2025] true false false false false = true ∧
+    ruhenVonAmtsWegen true .keinFangverzeichnis [2024, 2025] false true true false false = false ∧
+    ruhenVonAmtsWegen true .keinFangverzeichnis [2024, 2025] false true true true false = true ∧
+    ruhenVonAmtsWegen true .keinFangverzeichnis [2024, 2025] false true false true false = false ∧
+    ruhenVonAmtsWegen true .keinFangverzeichnis [2024, 2025] false true true true true = false ∧
+    ruhenVonAmtsWegen false .keineBesatzmeldung [2024, 2025] false false false false false = false := by decide
 
 /-- § 27 Abs 5: Die vier Wochen der Nachholfrist ab Aufforderung sind am Tag `tag` abgelaufen. -/
 def nachholfristAbgelaufen (aufforderung tag : Datum) : Option Wertung :=
@@ -262,7 +269,7 @@ theorem nachholfrist_grenze :
 def ruhenWiderruf (antrag nutzungWaehrendRuhen grundWeggefallen : Bool) : Bool :=
   antrag || nutzungWaehrendRuhen || grundWeggefallen
 
-theorem widerruf_gdw (a n g : Bool) : ruhenWiderruf a n g = true ↔ a = true ∨ n = true ∨ g = true := by
+theorem sbg_fisch_widerruf_gdw (a n g : Bool) : ruhenWiderruf a n g = true ↔ a = true ∨ n = true ∨ g = true := by
   cases a <;> cases n <;> cases g <;> decide
 
 end AustrianLawLean.SbgFischG.Bewirtschaftung

@@ -59,8 +59,9 @@ KLVwG-297/2/2014; keine ändert eine Rechnung dieses Moduls; zu § 39: nicht mod
 
 ## Befunde
 
-* **Der Gesetzestext nennt 15 Euro, verlangt werden heute 22 (`mindestbeitrag_2026`):** Die Verordnung nach § 52 Abs 6 hat
-  den Mindestbeitrag neu festgesetzt.
+* **Der Gesetzestext nennt 15 Euro, die Verordnung nach § 52 Abs 6 jetzt 22 (`mindestbeitrag_2026`):** Das Modell rechnet
+  damit eine 2026 neu ergehende Festsetzung. Die erste Festsetzung gilt nach § 52 Abs 5 auch für die folgenden Jahre; ob die
+  Verordnung ältere Bescheide ändert, sagt der Text nicht (nicht gerechnet).
 * **Genau 10 ha reichen nicht (`fangfaehigeFische_flaeche`):** Der Speichersee muss 10 ha überschreiten.
 
 ## Nicht modelliert
@@ -103,7 +104,9 @@ example : inAufzuchtgewaesserZulaessig false ja = ja := by decide
 
 /-- § 22 Abs 2: Dürfen auch fangfähige Fische besetzt werden? `drauUnterKm695` heißt Flussstau der Drau unterhalb der
 Mauthbrücke; `speicherseeAr` die Fläche eines künstlichen Speichersees in Ar (0, wenn keiner). Nur der
-Fischereiausübungsberechtigte darf besetzen, und die Zustimmung des Fischereiberechtigten ist in beiden Fällen nötig. -/
+Fischereiausübungsberechtigte darf besetzen, und die Zustimmung des Fischereiberechtigten ist in beiden Fällen nötig. `true`
+heißt nur: ohne Genehmigung nach Abs 3. Art, Herkunft und genetische Entsprechung der Fische (Abs 4), die Mitteilung
+(Abs 5) und Beschränkungen durch Bescheid (Abs 7) gelten daneben und sind nicht gerechnet. -/
 def fangfaehigeFischeOhneGenehmigung (durchAusuebungsberechtigten drauUnterKm695 : Bool) (speicherseeAr : Nat)
     (zustimmung : Bool) : Bool :=
   durchAusuebungsberechtigten && zustimmung && (drauUnterKm695 || decide (1000 < speicherseeAr))
@@ -179,59 +182,77 @@ theorem nur_elektro_bewilligbar (m : Mittel) (h : m ≠ .elektrofanggeraet) : ni
 example : nichtWeidgerecht .elektrofanggeraet true = false ∧ nichtWeidgerecht .elektrofanggeraet false = true := by decide
 
 /-- § 35 Abs 12 Satz 2: Befristung der Bewilligung für fischereiwirtschaftliche Zwecke auf höchstens drei Jahre. -/
-def elektroBefristungZulaessig (beginn letzterTag : Datum) : Bool :=
-  Datum.le letzterTag (beginn.plusJahre 3).vortag
+def elektroBefristungZulaessig (beginn letzterTag : Datum) : Option Bool :=
+  abGeltung beginn (Datum.le beginn letzterTag && Datum.le letzterTag (beginn.plusJahre 3).vortag)
 
 theorem elektroBefristung_grenze :
-    elektroBefristungZulaessig ⟨2026, 1, 1⟩ ⟨2028, 12, 31⟩ = true ∧
-    elektroBefristungZulaessig ⟨2026, 1, 1⟩ ⟨2029, 1, 1⟩ = false := by decide +kernel
+    elektroBefristungZulaessig ⟨2026, 1, 1⟩ ⟨2028, 12, 31⟩ = some true ∧
+    elektroBefristungZulaessig ⟨2026, 1, 1⟩ ⟨2029, 1, 1⟩ = some false ∧
+    elektroBefristungZulaessig ⟨2024, 6, 30⟩ ⟨2027, 1, 1⟩ = none := by decide +kernel
 
 /-! ## Überflutung (§ 45 Abs 2) -/
+
+/-- Das Ergebnis, wenn die Woche am Tag `start` beginnt. -/
+def fangenAbWochenbeginn (start abgelaufen : Datum) (ausgeuebt : Option Datum) (heute : Datum)
+    (unnoetigerAufschub : Wertung) : Wertung :=
+  if Datum.lt heute abgelaufen then nein
+  else
+    let ohne := if Datum.lt (start.plusTage 7) heute then ja else unnoetigerAufschub
+    match ausgeuebt with
+    | some a =>
+      if Datum.lt heute a then ohne
+      else if Datum.le a (start.plusTage 7) then unnoetigerAufschub else ja
+    | none => ohne
 
 /-- § 45 Abs 2: Dürfen die Grundeigentümer am Tag `heute` die zurückgebliebenen Wassertiere fangen? Erst nach dem Ablaufen
 des Wassers (`abgelaufen`) und nur, wenn der Fischereiausübungsberechtigte seine Berechtigung nicht „ohne unnötigen
 Aufschub, längstens innerhalb einer Woche“ ausübt. `ausgeuebt` ist der Tag der Ausübung (`none`: noch nicht); eine nach
-`heute` liegende Ausübung zählt noch nicht. `unnoetigerAufschub` ist die Wertung für die Zeit innerhalb der Woche. Das Ende
-der Woche wird nicht auf den nächsten Werktag verschoben (Lesart: materielle Frist). -/
-def grundeigentuemerDuerfenFangen (abgelaufen : Datum) (ausgeuebt : Option Datum) (heute : Datum)
+`heute` liegende Ausübung zählt noch nicht. `unnoetigerAufschub` ist die Wertung für die Zeit innerhalb der Woche. Wann die
+Woche beginnt, sagt der Text nicht: mit der Überflutung (`ueberflutet`, ab da besteht das Recht nach Abs 1) oder mit dem
+Ablaufen. Gehen die beiden Lesarten auseinander, ist das Ergebnis `offen`. Das Ende der Woche wird nicht auf den nächsten
+Werktag verschoben (Lesart: materielle Frist). -/
+def grundeigentuemerDuerfenFangen (ueberflutet abgelaufen : Datum) (ausgeuebt : Option Datum) (heute : Datum)
     (unnoetigerAufschub : Wertung) : Option Wertung :=
   abGeltung abgelaufen
-    (if Datum.lt heute abgelaufen then nein
-     else
-      let ohne := if Datum.lt (abgelaufen.plusTage 7) heute then ja else unnoetigerAufschub
-      match ausgeuebt with
-      | some a =>
-        if Datum.lt heute a then ohne
-        else if Datum.le a (abgelaufen.plusTage 7) then unnoetigerAufschub else ja
-      | none => ohne)
+    (let a := fangenAbWochenbeginn abgelaufen abgelaufen ausgeuebt heute unnoetigerAufschub
+     let b := fangenAbWochenbeginn ueberflutet abgelaufen ausgeuebt heute unnoetigerAufschub
+     if a = b then a else offen)
 
 theorem ueberflutung_grenze :
-    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ (some ⟨2026, 6, 8⟩) ⟨2026, 6, 20⟩ nein = some nein ∧
-    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ (some ⟨2026, 6, 9⟩) ⟨2026, 6, 20⟩ nein = some ja ∧
-    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ (some ⟨2026, 6, 10⟩) ⟨2026, 6, 2⟩ nein = some nein ∧
-    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ none ⟨2026, 6, 8⟩ nein = some nein ∧
-    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ none ⟨2026, 6, 9⟩ nein = some ja ∧
-    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ none ⟨2026, 5, 31⟩ ja = some nein := by decide +kernel
+    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ (some ⟨2026, 6, 8⟩) ⟨2026, 6, 20⟩ nein = some nein ∧
+    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ (some ⟨2026, 6, 9⟩) ⟨2026, 6, 20⟩ nein = some ja ∧
+    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ (some ⟨2026, 6, 10⟩) ⟨2026, 6, 2⟩ nein = some nein ∧
+    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ none ⟨2026, 6, 8⟩ nein = some nein ∧
+    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ none ⟨2026, 6, 9⟩ nein = some ja ∧
+    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ none ⟨2026, 5, 31⟩ ja = some nein := by decide +kernel
+
+/-- Vier Tage Überflutung: Zwischen dem Ende der beiden Wochen ist es `offen`, danach `ja`. -/
+theorem ueberflutung_wochenbeginn :
+    grundeigentuemerDuerfenFangen ⟨2026, 5, 28⟩ ⟨2026, 6, 1⟩ none ⟨2026, 6, 6⟩ nein = some offen ∧
+    grundeigentuemerDuerfenFangen ⟨2026, 5, 28⟩ ⟨2026, 6, 1⟩ none ⟨2026, 6, 9⟩ nein = some ja := by decide +kernel
 
 /-! ## Änderung des Wasserstandes (§ 46 Abs 1, § 63 Abs 2 lit h) -/
 
-/-- § 46 Abs 1 mit § 63 Abs 2 lit h: Liegt eine Übertretung des Betreibers vor? `kenntnisNoetigFehlt`: ungeplante,
-störfallbedingte Änderung, von der der Betreiber (noch) nichts weiß (Satz 2). Sonst zählt, ob verständigt wurde und ob das
-so rechtzeitig war, dass der Bestand geborgen werden konnte (Wertung). Ob die Bergung tatsächlich gelungen wäre oder ein
-Schaden eintrat, ist keine Eingabe (VwGH Ra 2023/03/0014: Ungehorsamsdelikt). Verschulden wird nicht gerechnet; vorausgesetzt ist eine
-Trockenlegung oder sonstige erhebliche Änderung des Wasserstandes durch technische Maßnahmen. -/
-def uebertretung46 (kenntnisNoetigFehlt verstaendigt : Bool) (rechtzeitig : Wertung) : Wertung :=
-  if kenntnisNoetigFehlt then nein
+/-- § 46 Abs 1 mit § 63 Abs 2 lit h: Liegt eine Übertretung des Betreibers vor? `verstaendigt` heißt: sowohl der
+Fischereiausübungsberechtigte als auch der Fischereirevierverband. Geplante Maßnahme: so rechtzeitig, dass der Bestand
+geborgen werden kann (`rechtzeitig`, Satz 1). Störfall (`stoerfall`, Satz 2): Die Pflicht gilt „sobald und soweit“ der
+Betreiber Kenntnis hat; ohne Kenntnis keine Übertretung, sonst zählt, ob er ab Kenntnis ohne Verzug verständigt hat
+(`sofortAbKenntnis`, Lesart), auch wenn dann nichts mehr zu bergen ist. Ein Schaden ist keine Eingabe (VwGH Ra 2023/03/0014:
+Ungehorsamsdelikt). Verschulden wird nicht gerechnet; vorausgesetzt ist eine Trockenlegung oder sonstige erhebliche Änderung
+des Wasserstandes durch technische Maßnahmen. -/
+def uebertretung46 (stoerfall kenntnisFehlt verstaendigt : Bool) (rechtzeitig sofortAbKenntnis : Wertung) : Wertung :=
+  if stoerfall && kenntnisFehlt then nein
   else if !verstaendigt then ja
-  else Wertung.nicht rechtzeitig
+  else Wertung.nicht (if stoerfall then sofortAbKenntnis else rechtzeitig)
 
 /-- Rechtsprechungssatz (ECLI:AT:VWGH:2024:RA2023030014.L01): Verspätet verständigt steht dem Unterlassen gleich. -/
-theorem uebertretung46_verspaetet (w : Wertung) :
-    uebertretung46 false true nein = uebertretung46 false false w := rfl
+theorem uebertretung46_verspaetet (k : Bool) (w s : Wertung) :
+    uebertretung46 false k true nein s = uebertretung46 false k false w s := by cases k <;> rfl
 
 theorem uebertretung46_faelle :
-    uebertretung46 false true ja = nein ∧ uebertretung46 false false ja = ja ∧ uebertretung46 false true offen = offen ∧
-    uebertretung46 true false nein = nein := by decide
+    uebertretung46 false false true ja nein = nein ∧ uebertretung46 false false false ja ja = ja ∧
+    uebertretung46 false false true offen ja = offen ∧ uebertretung46 true true false nein nein = nein ∧
+    uebertretung46 true false true nein ja = nein ∧ uebertretung46 true false true ja nein = ja := by decide
 
 /-! ## Revierbeitrag (§ 52) -/
 
@@ -244,11 +265,12 @@ theorem hundertsatz_grenze : hundertsatzZulaessig 30 = true ∧ hundertsatzZulae
 gelesen). -/
 def mindestbeitragCent (jahr : Nat) : Option Nat := if Datum.le ⟨2026, 1, 1⟩ ⟨jahr, 1, 1⟩ then some 2200 else none
 
-/-- § 52 Abs 5: Der vorzuschreibende Revierbeitrag in Cent: der berechnete, mindestens der Mindestbeitrag. -/
+/-- § 52 Abs 5: Der bei einer im Jahr `jahr` neu ergehenden Festsetzung vorzuschreibende Revierbeitrag in Cent: der
+berechnete, mindestens der Mindestbeitrag. -/
 def revierbeitragCent (jahr berechnetCent : Nat) : Option Nat :=
   (mindestbeitragCent jahr).map (fun m => max berechnetCent m)
 
-/-- 2026 kommen auch für 15 Euro 22 Euro heraus, und ab 22 Euro der berechnete Betrag. -/
+/-- Bei einer 2026 neuen Festsetzung kommen auch für 15 Euro 22 Euro heraus, und ab 22 Euro der berechnete Betrag. -/
 theorem mindestbeitrag_2026 :
     revierbeitragCent 2026 1500 = some 2200 ∧ revierbeitragCent 2026 2199 = some 2200 ∧
     revierbeitragCent 2026 2201 = some 2201 ∧ revierbeitragCent 2025 1500 = none := by decide
@@ -272,7 +294,7 @@ def beitragRechtzeitig (jahr : Nat) (eingang : Datum) : Option Wertung :=
 def neufestsetzungRechtzeitig (rechtskraft eingang : Datum) : Option Wertung :=
   abGeltung rechtskraft (rechtzeitigAvgOderArt5 (rechtskraft.plusTage 28) eingang)
 
-theorem beitrag_grenze :
+theorem ktn_fischerei_beitrag_grenze :
     beitragRechtzeitig 2026 ⟨2026, 4, 30⟩ = some ja ∧ beitragRechtzeitig 2026 ⟨2026, 5, 1⟩ = some nein ∧
     neufestsetzungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = some ja ∧
     neufestsetzungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ = some nein := by decide +kernel
@@ -294,7 +316,7 @@ def hoechststrafeEuro : Strafabsatz → Nat
 def geldstrafeImRahmen (a : Strafabsatz) (euro : Nat) (tat : Datum) : Option Bool :=
   abGeltung tat (decide (euro ≤ hoechststrafeEuro a))
 
-theorem strafrahmen_grenzen :
+theorem ktn_fischerei_strafrahmen_grenzen :
     geldstrafeImRahmen .abs1 4000 ⟨2026, 1, 1⟩ = some true ∧ geldstrafeImRahmen .abs1 4001 ⟨2026, 1, 1⟩ = some false ∧
     geldstrafeImRahmen .abs2 2000 ⟨2026, 1, 1⟩ = some true ∧ geldstrafeImRahmen .abs2 2001 ⟨2026, 1, 1⟩ = some false := by
   decide

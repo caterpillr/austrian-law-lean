@@ -51,7 +51,8 @@ früheren Fassung (Regeldauer zehn, verkürzt mindestens fünf Jahre):
 
 ## Befunde
 
-* **Drei Karteijahre müssen ununterbrochen sein (`paechterEignung_karte`):** Am dritten Jahrestag genügt es, am Tag davor nicht.
+* **Drei Karteijahre müssen ununterbrochen sein (`paechterEignung_karte`):** Am dritten Jahrestag genügt es, am Tag davor
+  nicht. Ein früherer abgeschlossener Zeitraum zählt auch (`paechterEignung_frueher`).
 * **Die Auflösung ist Pflicht (`aufloesungPflicht`):** „hat … aufzulösen“, anders als in Salzburg, wo der Verband
   auflösen kann.
 * **Die Feststellung der Nichtigkeit hat eine Frist (`feststellungNochMoeglich`):** drei Monate nach der Anzeige.
@@ -130,7 +131,7 @@ wenn jeder verbleibende Teil für sich § 5 Abs 2 erfüllt. -/
 def verpachtungUmfangZulaessig (ganz raeumlicheTeile : Bool) (jederTeilRevierfaehig : Wertung) : Wertung :=
   if ganz then ja else if raeumlicheTeile then jederTeilRevierfaehig else nein
 
-theorem umfang_faelle :
+theorem ktn_pacht_umfang_faelle :
     verpachtungUmfangZulaessig true false nein = ja ∧ verpachtungUmfangZulaessig false true offen = offen ∧
     verpachtungUmfangZulaessig false false ja = nein := by decide
 
@@ -177,25 +178,37 @@ theorem pachtdauer_unbefristet : pachtdauerGenuegt ⟨2026, 1, 1⟩ none = some 
 /-- Die Voraussetzungen des § 17 Abs 1 und 2 für eine natürliche Person. -/
 structure Paechter where
   eigenverantwortlich : Bool
-  /-- Tag, seit dem ununterbrochen eine Jahresfischerkarte (oder gleichartige Bescheinigung im EU/EWR-Raum) besessen
-  wird. -/
-  karteSeit : Datum
+  /-- Zeiträume (erster und letzter Tag), in denen ununterbrochen eine Jahresfischerkarte (oder gleichartige
+  Bescheinigung im EU/EWR-Raum) besessen wurde. -/
+  karten : List (Datum × Datum)
   /-- Österreicher oder Staatsangehöriger eines EU-Mitgliedstaats, EWR-Vertragsstaats oder gleichgestellt (Abs 1a). -/
   euEwr : Bool
   genehmigung : Bool
   deriving DecidableEq, Repr
 
+/-- Gab es vor dem Tag `tag` einen Zeitraum von mindestens drei Jahren ununterbrochen? Der Wortlaut („waren“, „war“)
+verlangt nicht, dass der Zeitraum noch läuft; die heute gültige Karte verlangt lit a. Gezählt wird bis zum Vortag
+(Lesart). -/
+def dreiJahreUnunterbrochen (zeiten : List (Datum × Datum)) (tag : Datum) : Bool :=
+  zeiten.any (fun z => Datum.le (z.1.plusJahre 3).vortag (if Datum.lt z.2 tag then z.2 else tag.vortag))
+
 /-- § 17 Abs 1: lit a (eigenverantwortliche Ausübung), lit b (drei Jahre ununterbrochen), lit c (Staatsangehörigkeit oder
 Genehmigung). -/
 def geeignet (p : Paechter) (tag : Datum) : Option Bool :=
-  abGeltung tag (p.eigenverantwortlich && Datum.le (p.karteSeit.plusJahre 3) tag && (p.euEwr || p.genehmigung))
+  abGeltung tag (p.eigenverantwortlich && dreiJahreUnunterbrochen p.karten tag && (p.euEwr || p.genehmigung))
 
 /-- Ein musterhafter Pächter, Karte seit 2. März 2023. -/
-def musterPaechter : Paechter := ⟨true, ⟨2023, 3, 2⟩, true, false⟩
+def musterPaechter : Paechter := ⟨true, [(⟨2023, 3, 2⟩, ⟨2099, 12, 31⟩)], true, false⟩
 
 theorem paechterEignung_karte :
     geeignet musterPaechter ⟨2026, 3, 2⟩ = some true ∧ geeignet musterPaechter ⟨2026, 3, 1⟩ = some false := by
   decide +kernel
+
+/-- Drei abgeschlossene Jahre von früher genügen, zwei Jahre und 364 Tage nicht. -/
+theorem paechterEignung_frueher :
+    geeignet { musterPaechter with karten := [(⟨2010, 1, 1⟩, ⟨2012, 12, 31⟩)] } ⟨2026, 3, 2⟩ = some true ∧
+    geeignet { musterPaechter with karten := [(⟨2010, 1, 1⟩, ⟨2012, 12, 30⟩), (⟨2025, 1, 1⟩, ⟨2099, 12, 31⟩)] }
+      ⟨2026, 3, 2⟩ = some false := by decide +kernel
 
 theorem paechterEignung_herkunft :
     geeignet { musterPaechter with euEwr := false } ⟨2026, 3, 2⟩ = some false ∧
@@ -203,20 +216,21 @@ theorem paechterEignung_herkunft :
     geeignet { musterPaechter with eigenverantwortlich := false } ⟨2026, 3, 2⟩ = some false := by decide +kernel
 
 /-- § 17 Abs 2 lit a und b: Ist die Genehmigung zu versagen? Ohne eigenverantwortliche Ausübung oder ohne drei Jahre Karte;
-lit c (sonstige öffentliche Interessen) ist eine Wertung. `seitJederStaat` ist der Tag, seit dem ununterbrochen eine
-Karte oder gleichartige Bescheinigung irgendeines Staates besessen wird (lit b). Abs 1 lit b verlangt für `geeignet` trotzdem die Karte
-eines österreichischen Landes oder eines EU- oder EWR-Staates (`karteSeit`): Die beiden Absätze zählen verschieden. -/
-def genehmigungZuVersagen (p : Paechter) (seitJederStaat tag : Datum) (oeffentlicheInteressen : Wertung) :
-    Option Wertung :=
+lit c (sonstige öffentliche Interessen) ist eine Wertung. `jederStaat` sind die Zeiträume, in denen ununterbrochen eine
+Karte oder gleichartige Bescheinigung irgendeines Staates besessen wurde (lit b). Abs 1 lit b verlangt für `geeignet`
+trotzdem die Karte eines österreichischen Landes oder eines EU- oder EWR-Staates (`karten`): Die beiden Absätze zählen
+verschieden. -/
+def genehmigungZuVersagen (p : Paechter) (jederStaat : List (Datum × Datum)) (tag : Datum)
+    (oeffentlicheInteressen : Wertung) : Option Wertung :=
   abGeltung tag
-    (if !p.eigenverantwortlich || Datum.lt tag (seitJederStaat.plusJahre 3) then ja else oeffentlicheInteressen)
+    (if !p.eigenverantwortlich || !dreiJahreUnunterbrochen jederStaat tag then ja else oeffentlicheInteressen)
 
 theorem versagen_faelle :
-    genehmigungZuVersagen musterPaechter ⟨2023, 3, 2⟩ ⟨2026, 3, 2⟩ nein = some nein ∧
-    genehmigungZuVersagen musterPaechter ⟨2023, 3, 2⟩ ⟨2026, 3, 2⟩ offen = some offen ∧
-    genehmigungZuVersagen musterPaechter ⟨2023, 3, 3⟩ ⟨2026, 3, 2⟩ nein = some ja ∧
-    genehmigungZuVersagen { musterPaechter with karteSeit := ⟨2026, 3, 1⟩ } ⟨2022, 1, 1⟩ ⟨2026, 3, 2⟩ nein =
-      some nein := by decide +kernel
+    genehmigungZuVersagen musterPaechter [(⟨2023, 3, 2⟩, ⟨2099, 12, 31⟩)] ⟨2026, 3, 2⟩ nein = some nein ∧
+    genehmigungZuVersagen musterPaechter [(⟨2023, 3, 2⟩, ⟨2099, 12, 31⟩)] ⟨2026, 3, 2⟩ offen = some offen ∧
+    genehmigungZuVersagen musterPaechter [(⟨2023, 3, 3⟩, ⟨2099, 12, 31⟩)] ⟨2026, 3, 2⟩ nein = some ja ∧
+    genehmigungZuVersagen { musterPaechter with karten := [(⟨2026, 3, 1⟩, ⟨2099, 12, 31⟩)] }
+      [(⟨2012, 1, 1⟩, ⟨2015, 12, 31⟩)] ⟨2026, 3, 2⟩ nein = some nein := by decide +kernel
 
 /-- § 17 Abs 4: Darf an einen Verein verpachtet werden? Zweck und Sicherung der Pflichten (lit a), Verwalter nach Abs 1
 (lit b), gesetzesgemäße Ausübung nach der Satzung (lit c). -/
@@ -234,18 +248,27 @@ def mitpachtZulaessig (p : List Paechter) (tag : Datum) : Option Bool :=
 theorem mitpacht_einer_reicht_nicht :
     mitpachtZulaessig [musterPaechter, musterPaechter] ⟨2026, 3, 2⟩ = some true ∧
     mitpachtZulaessig [] ⟨2026, 3, 2⟩ = some false ∧
-    mitpachtZulaessig [musterPaechter, { musterPaechter with karteSeit := ⟨2025, 3, 2⟩ }] ⟨2026, 3, 2⟩ = some false := by
+    mitpachtZulaessig [musterPaechter, { musterPaechter with karten := [(⟨2025, 3, 2⟩, ⟨2099, 12, 31⟩)] }] ⟨2026, 3, 2⟩ = some false := by
   decide +kernel
 
 /-! ## Unterverpachtung und Auflösung (§§ 18, 19) -/
 
-/-- § 18 Abs 1: alle drei Bedingungen. -/
-def unterverpachtungZulaessig (imVertragVorgesehen unterpaechterGeeignet : Bool) (keinWiderspruch : Wertung) : Wertung :=
-  if imVertragVorgesehen && unterpaechterGeeignet then keinWiderspruch else nein
+/-- § 18 Abs 1 und 2: die drei Bedingungen des Abs 1, dazu sinngemäß aus den §§ 15 und 16 Schriftform, Umfang
+(`umfang`, siehe `verpachtungUmfangZulaessig`) und Mindestdauer (`dauer`, siehe `pachtdauerGenuegt`). Die Anzeige
+(§ 15 Abs 3) folgt dem Abschluss und ist nicht gerechnet. -/
+def unterverpachtungZulaessig (imVertragVorgesehen unterpaechterGeeignet schriftlich : Bool)
+    (umfang dauer keinWiderspruch : Wertung) : Wertung :=
+  if imVertragVorgesehen && unterpaechterGeeignet && schriftlich then
+    Wertung.und umfang (Wertung.und dauer keinWiderspruch)
+  else nein
 
 theorem unterpacht_faelle :
-    unterverpachtungZulaessig true true ja = ja ∧ unterverpachtungZulaessig false true ja = nein ∧
-    unterverpachtungZulaessig true false ja = nein ∧ unterverpachtungZulaessig true true offen = offen := by decide
+    unterverpachtungZulaessig true true true ja ja ja = ja ∧ unterverpachtungZulaessig false true true ja ja ja = nein ∧
+    unterverpachtungZulaessig true false true ja ja ja = nein ∧
+    unterverpachtungZulaessig true true false ja ja ja = nein ∧
+    unterverpachtungZulaessig true true true ja nein ja = nein ∧
+    unterverpachtungZulaessig true true true nein ja ja = nein ∧
+    unterverpachtungZulaessig true true true ja ja offen = offen := by decide
 
 /-- § 19 Abs 1: Muss die Behörde den Vertrag auflösen? Revier verliert seine Eigenschaft (lit a), Pächter erfüllt § 17 nicht
 mehr, befolgt trotz wiederholter Aufforderung die Aufsichtsvorschriften nicht oder wurde wiederholt rechtskräftig

@@ -32,13 +32,15 @@ bei Dunkelheit, starkem Wind oder anhaltend trockener Witterung.“
 * **§ 18 Abs 3:** zwei Wochen sind 14 Tage zwischen Bekanntgabe und Termin; an freien Tagen rückwärts offen.
 * **§ 19 Abs 1 Z 1:** Ansätze, die nicht mehr entfernbar sind, und Selbstentzündungsgefahr müssen zusammen vorliegen.
 * **§ 19 Abs 2:** Dunkelheit, starker Wind und anhaltende Trockenheit genügen als Beispiele für erhöhte Brandgefahr
-  (‚insbesondere‘).
+  (‚insbesondere‘). Das Verbot gilt ohne Rücksicht auf den Grund zum Ausbrennen.
+* **§ 20 Abs 2:** die Bestätigung durch Unterschrift ist nach jeder erfolgten Überprüfung oder Kehrung geschuldet; eine
+  Verwaltungsübertretung dazu nennt § 85 nicht.
 
 ## Nicht modelliert
 
 * § 18 Abs 1: die Überprüfungsperioden stehen in einer Verordnung der Landesregierung.
 * § 17 Abs 5 (Schonung der Benützer), § 18 Abs 4 (neuer Termin; die Strafbarkeit in `NOeFwG.Strafen`), § 19 Abs 3 und 4,
-  § 20 (Aufzeichnungen), § 21 Abs 1 (Bekanntgabe an den Eigentümer) und Abs 2, soweit er auf § 15 Abs 3 und 4 verweist
+  § 20 Abs 1 (Aufzeichnungen des Rauchfangkehrers) und Abs 2 Satz 2 (Aushändigen der Ergebnisse), § 21 Abs 1 (Bekanntgabe an den Eigentümer) und Abs 2, soweit er auf § 15 Abs 3 und 4 verweist
   (diese in `NOeFwG.Feuerbeschau`).
 * § 17 Abs 2: welche Rauchfangkehrer berechtigt sind (§ 120 GewO 1994).
 
@@ -47,6 +49,8 @@ bei Dunkelheit, starkem Wind oder anhaltend trockener Witterung.“
 @nicht-modelliert 20001094/p17/abs5: Schonung der Benützer, ohne Rechtsfolge.
 @nicht-modelliert 20001094/p18/abs1: Überprüfungsperioden durch Verordnung der Landesregierung.
 @nicht-modelliert 20001094/p18/abs4: Neuer Termin bei Verhinderung; die Folge in `NOeFwG.Strafen`.
+@nicht-modelliert 20001094/p20/abs1: Inhalt der Aufzeichnungen des Rauchfangkehrers, ohne Rechtsfolge im Modell.
+@nicht-modelliert 20001094/p20/abs2/satz2: Anspruch auf Aushändigung der Ergebnisse, ohne weiteres Merkmal.
 @nicht-modelliert 20001094/p21/abs1: Pflicht zur Bekanntgabe an den Eigentümer.
 @nicht-modelliert 20001094/p19/abs3: Verständigungspflicht des Rauchfangkehrers vor dem Ausbrennen.
 @nicht-modelliert 20001094/p19/abs4: Untersuchung und Befund bei der Errichtung (Baurecht).
@@ -145,31 +149,39 @@ def ausbrennenVerboten (tag : Datum) (a : Anlage) : Option Wertung :=
   if Datum.lt tag giltAb then none else
   some (Wertung.oder (Wertung.ofBool (a.dunkel || a.starkerWind || a.anhaltendTrocken)) a.sonstErhoehteBrandgefahr)
 
-/-- § 19 Abs 1 und 2: Darf jetzt ausgebrannt werden? Vorausgesetzt ist die Verständigung nach Abs 3. Ohne Grund nach Abs 1 sagt der Text nichts (`none` der inneren
-Stufe als `offen`). -/
+/-- § 19 Abs 1 und 2: Darf jetzt ausgebrannt werden? Vorausgesetzt ist die Verständigung nach Abs 3. Das Verbot des Abs 2 wird
+zuerst ausgewertet: Steht die erhöhte Brandgefahr fest, `nein`. Sonst ohne Grund nach Abs 1 `offen` (der Text sagt dazu
+nichts). -/
 def ausbrennenJetzt (tag : Datum) (a : Anlage) : Option Wertung :=
   if Datum.lt tag giltAb then none else
-  some (if (a.belagErkennbar && a.mitKehrwerkzeugNichtEntfernbar && a.selbstentzuendungsgefahr) || a.zuEng then
-    Wertung.nicht (Wertung.oder (Wertung.ofBool (a.dunkel || a.starkerWind || a.anhaltendTrocken))
-      a.sonstErhoehteBrandgefahr)
-  else .offen)
+  some (Wertung.und
+    (if (a.belagErkennbar && a.mitKehrwerkzeugNichtEntfernbar && a.selbstentzuendungsgefahr) || a.zuEng then .ja
+      else .offen)
+    (Wertung.nicht (Wertung.oder (Wertung.ofBool (a.dunkel || a.starkerWind || a.anhaltendTrocken))
+      a.sonstErhoehteBrandgefahr)))
 
-/-- Bei Dunkelheit, starkem Wind oder anhaltender Trockenheit wird nie ein `ja` zum Ausbrennen. -/
-theorem ausbrennen_nie_bei_witterung (tag : Datum) (a : Anlage)
-    (h : (a.dunkel || a.starkerWind || a.anhaltendTrocken) = true) : ausbrennenJetzt tag a ≠ some .ja := by
+/-- Bei Dunkelheit, starkem Wind oder anhaltender Trockenheit ist die Antwort zum Ausbrennen ab Inkrafttreten immer `nein`,
+auch ohne Grund zum Ausbrennen. -/
+theorem ausbrennen_nie_bei_witterung (tag : Datum) (a : Anlage) (hd : Datum.lt tag giltAb = false)
+    (h : (a.dunkel || a.starkerWind || a.anhaltendTrocken) = true) : ausbrennenJetzt tag a = some .nein := by
   unfold ausbrennenJetzt
-  split
-  · simp
-  · rw [h]
-    split
-    · cases a.sonstErhoehteBrandgefahr <;> decide
-    · decide
+  rw [hd, h]
+  simp only [Bool.false_eq_true, ite_false]
+  split <;> cases a.sonstErhoehteBrandgefahr <;> rfl
+
+/-- § 20 Abs 2 Satz 1: Eine erfolgte Überprüfung oder Kehrung ist mit Datum und Uhrzeit durch Unterschrift zu bestätigen
+(Eigentümer, Nutzungsberechtigter oder Beauftragter).
+@key 20001094/p20/abs2/satz1 -/
+def bestaetigungErfuellt (tag : Datum) (erfolgt unterschriebenMitDatumUhrzeit : Bool) : Option Bool :=
+  if Datum.lt tag giltAb then none else some (!erfolgt || unterschriebenMitDatumUhrzeit)
 
 /-- § 21 Abs 2 mit § 15 Abs 2: Muss der Rauchfangkehrer der Gemeinde schriftlich anzeigen? Bei einem Mangel, der nicht in
-angemessener Frist behoben wurde (die Frist ist abgelaufen) oder eine unmittelbare Gefahr ist, und bei Verweigerung.
+angemessener Frist behoben wurde (`fristAbgelaufen`; bei laufender Frist keine Anzeige) oder eine unmittelbare Gefahr ist,
+und bei Verweigerung.
 @key 20001094/p21/abs2 -/
-def mangelAnzeige (tag : Datum) (mangel inFristBehoben unmittelbareGefahr verweigert : Bool) : Option Bool :=
-  if Datum.lt tag giltAb then none else some ((mangel && (!inFristBehoben || unmittelbareGefahr)) || verweigert)
+def mangelAnzeige (tag : Datum) (mangel fristAbgelaufen behoben unmittelbareGefahr verweigert : Bool) : Option Bool :=
+  if Datum.lt tag giltAb then none
+  else some ((mangel && ((fristAbgelaufen && !behoben) || unmittelbareGefahr)) || verweigert)
 
 /-! ## Beispiele -/
 
@@ -209,12 +221,18 @@ example : ausbrennenVerboten ⟨2026, 1, 1⟩ { beispielAnlage with sonstErhoeht
   decide +kernel
 example : ausbrennenJetzt ⟨2026, 1, 1⟩ beispielAnlage = some .ja := by decide +kernel
 example : ausbrennenJetzt ⟨2026, 1, 1⟩ { beispielAnlage with belagErkennbar := false } = some .offen := by decide +kernel
-example : ausbrennenJetzt ⟨2026, 1, 1⟩ { beispielAnlage with dunkel := true } ≠ some .ja :=
-  ausbrennen_nie_bei_witterung _ _ rfl
-example : mangelAnzeige ⟨2026, 1, 1⟩ true true false false = some false := by decide +kernel
-example : mangelAnzeige ⟨2026, 1, 1⟩ true false false false = some true := by decide +kernel
-example : mangelAnzeige ⟨2026, 1, 1⟩ true true true false = some true := by decide +kernel
-example : mangelAnzeige ⟨2026, 1, 1⟩ false false false true = some true := by decide +kernel
-example : mangelAnzeige ⟨2026, 1, 1⟩ false false true false = some false := by decide +kernel
+example : ausbrennenJetzt ⟨2026, 1, 1⟩ { beispielAnlage with dunkel := true } = some .nein :=
+  ausbrennen_nie_bei_witterung _ _ (by decide) rfl
+example : ausbrennenJetzt ⟨2026, 1, 1⟩ { beispielAnlage with belagErkennbar := false, starkerWind := true } =
+    some .nein := by decide +kernel
+example : bestaetigungErfuellt ⟨2026, 1, 1⟩ true false = some false := by decide +kernel
+example : bestaetigungErfuellt ⟨2026, 1, 1⟩ true true = some true := by decide +kernel
+example : bestaetigungErfuellt ⟨2026, 1, 1⟩ false false = some true := by decide +kernel
+example : mangelAnzeige ⟨2026, 1, 1⟩ true true true false false = some false := by decide +kernel
+example : mangelAnzeige ⟨2026, 1, 1⟩ true true false false false = some true := by decide +kernel
+example : mangelAnzeige ⟨2026, 1, 1⟩ true false false false false = some false := by decide +kernel
+example : mangelAnzeige ⟨2026, 1, 1⟩ true false false true false = some true := by decide +kernel
+example : mangelAnzeige ⟨2026, 1, 1⟩ false false false false true = some true := by decide +kernel
+example : mangelAnzeige ⟨2026, 1, 1⟩ false false false true false = some false := by decide +kernel
 
 end AustrianLawLean.NOeFwG.Rauchfang

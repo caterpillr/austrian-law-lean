@@ -28,7 +28,9 @@ Verhinderung 48 Stunden vor dem Beschautermin beim Rauchfangkehrer einlangte.“
 ## Lesarten
 
 * **Zehn Jahre:** gezählt ab der letzten Überprüfung (ab 1. Jänner 2011, wenn es seither keine gab) bis zum gleich
-  bezeichneten Tag zehn Jahre später. Fällt dieser Tag auf einen Samstag, Sonntag oder Feiertag, ist offen, ob die Frist auf
+  bezeichneten Tag zehn Jahre später. Für ein nach dem 1. Jänner 2011 errichtetes Bauwerk ohne Überprüfung sagt der Text
+  nicht, ob der Zeitraum 2011 oder mit der Errichtung beginnt: bis 31. Dezember 2020 `ja`, nach zehn Jahren ab Errichtung
+  `nein`, dazwischen `offen`. Fällt dieser Tag auf einen Samstag, Sonntag oder Feiertag, ist offen, ob die Frist auf
   den nächsten Werktag rückt (der Text ordnet für diese Überprüfungsfrist keine Verfahrensregel an;
   `Fristende.rechtzeitigMitOderOhneVerschiebung`).
 * **Zwei Monate** (Rückwärtsfrist): vorwärts und rückwärts gezählt; gehen die Ergebnisse auseinander (Monatsende) oder
@@ -37,6 +39,8 @@ Verhinderung 48 Stunden vor dem Beschautermin beim Rauchfangkehrer einlangte.“
   würde die Sperre an einem freien Tag früher beginnen lassen.
 * **§ 16:** Ohne ordnungsgemäße Verständigung besteht bei der regelmäßigen Beschau keine Zutrittspflicht (LVwG, nicht
   höchstgerichtlich).
+* **Nachbeschau (§ 15 Abs 4):** die zwei Monate des § 15 Abs 1 nennt der Text nur für die Beschau; ohne Bescheid ist
+  die Zutrittspflicht bei der Nachbeschau `offen`.
 * **§ 15 Abs 7:** war zwar nachweislich, aber nicht zwei Monate vorher verständigt, ist die Kostenpflicht `offen`.
 * **§ 15 Abs 7 Satz 2:** „48 Stunden vor dem Beschautermin“ heißt: die Mitteilung langt spätestens 48 Stunden vorher ein.
   Ohne nachweisliche Verständigung entsteht aus diesem Satz keine Kostenpflicht.
@@ -53,6 +57,8 @@ Verhinderung 48 Stunden vor dem Beschautermin beim Rauchfangkehrer einlangte.“
 @nicht-modelliert 20001094/p14/abs2: Befugnis der Gemeinde bei begründetem Verdacht, ohne weiteres Merkmal; die Zutrittsfrage steht bei § 16 Abs 2.
 @nicht-modelliert 20001094/p14/abs3: Prüfgegenstand: verweist auf alle feuerpolizeilichen Vorschriften und offene Missstände.
 @nicht-modelliert 20001094/p15/abs1/satz1-4: Wer die Beschau durchführt und wie sie geplant wird (Gewerbeberechtigung, Zuständigkeit, Durchführungsplan).
+@nicht-modelliert 20001094/p15/abs2/satz3: Niederschrift über das Ergebnis und Übermittlung an die Gemeinde auf Verlangen.
+@nicht-modelliert 20001094/p15/abs2/satz4: Bekanntgabe an eine andere zuständige Behörde.
 @nicht-modelliert 20001094/p15/abs6: Wer bei Betrieben zusätzlich beizuziehen ist (Teilnehmer, ohne Rechtsfolge im Modell).
 @nicht-modelliert 20001094/p15/abs7/satz3-4: Einhebung der Kosten durch den Rauchfangkehrer und Vorschreibung durch die Gemeinde bei Nichtzahlung.
 @nicht-modelliert 20001094/p15/abs8: Höhe der Kosten durch Verordnung der Landesregierung.
@@ -87,7 +93,7 @@ def giltAb : Datum := ⟨2016, 1, 1⟩
 def fristBeginn : Datum := ⟨2011, 1, 1⟩
 
 /-- Der rechnerisch letzte Tag, an dem die nächste Beschau erfolgen muss: zehn Jahre nach der letzten; ohne Beschau seit 2011 endet
-der mit 1. Jänner 2011 beginnende Zeitraum mit 31. Dezember 2020. `letzte = none`: seit 2011 keine.
+bei einem am 1. Jänner 2011 bestehenden Bauwerk der mit 1. Jänner 2011 beginnende Zeitraum mit 31. Dezember 2020. `letzte = none`: seit 2011 keine.
 @key 20001094/p87/abs1 -/
 def naechsteBis (letzte : Option Datum) : Datum :=
   match letzte with
@@ -95,11 +101,17 @@ def naechsteBis (letzte : Option Datum) : Datum :=
     | none => ⟨2020, 12, 31⟩
 
 /-- § 14 Abs 1: Ist die Frist der regelmäßigen Beschau am Tag `tag` noch gewahrt, wenn seit `letzte` keine stattfand?
-`ja` bis zum rechnerischen Ende, `nein` danach, `offen` nur, wenn das Ende auf einen freien Tag fällt und sich die Lesarten
-unterscheiden. Vor dem 1. Jänner 2016 `none`.
+`errichtet` ist der Tag, seit dem das Bauwerk besteht. `ja` bis zum rechnerischen Ende, `nein` danach; `offen`, wenn das Ende
+auf einen freien Tag fällt und sich die Lesarten unterscheiden, oder wenn bei einem nach dem 1. Jänner 2011 errichteten
+Bauwerk ohne Beschau offen ist, ab wann gezählt wird. Vor dem 1. Jänner 2016 und vor der Errichtung `none`.
 @key 20001094/p14/abs1 -/
-def fristGewahrt (letzte : Option Datum) (tag : Datum) : Option Wertung :=
-  if Datum.lt tag giltAb then none else some (rechtzeitigMitOderOhneVerschiebung (naechsteBis letzte) tag)
+def fristGewahrt (letzte : Option Datum) (errichtet tag : Datum) : Option Wertung :=
+  if Datum.lt tag giltAb || Datum.lt tag errichtet then none else
+  some (if (letzte.all (fun d => Datum.lt d fristBeginn)) && Datum.lt fristBeginn errichtet then
+      if rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre errichtet 10) tag = .nein then .nein
+      else if rechtzeitigMitOderOhneVerschiebung (naechsteBis letzte) tag = .ja then .ja
+      else .offen
+    else rechtzeitigMitOderOhneVerschiebung (naechsteBis letzte) tag)
 
 /-- Der Tag zwei Monate vor `termin`, rückwärts gezählt. -/
 def zweiMonateVor (termin : Datum) : Datum :=
@@ -151,11 +163,11 @@ def anzeigePflicht (tag : Datum) (b : Befund) : Option Bool :=
   if Datum.lt tag giltAb then none else
   some ((b.mangel && (!b.inAngemessenerFristBehoben || b.unmittelbareGefahr)) || b.verweigert)
 
-/-- § 15 Abs 2 letzter Satz: Die Gemeinde trägt die Behebung mit Bescheid auf, wenn die Mängel nicht innerhalb der Frist des
-Rauchfangkehrers behoben wurden.
-@key 20001094/p15/abs2 -/
-def behebungsbescheid (tag : Datum) (b : Befund) : Option Bool :=
-  if Datum.lt tag giltAb then none else some (b.mangel && !b.inAngemessenerFristBehoben)
+/-- § 15 Abs 2 letzter Satz: Muss die Gemeinde die Behebung nach diesem Satz mit Bescheid auftragen? Nur für
+feuerpolizeiliche Mängel, die nicht innerhalb der Frist des Rauchfangkehrers behoben wurden.
+@key 20001094/p15/abs2/satz5 -/
+def behebungsbescheid (tag : Datum) (feuerpolizeilich : Bool) (b : Befund) : Option Bool :=
+  if Datum.lt tag giltAb then none else some (feuerpolizeilich && b.mangel && !b.inAngemessenerFristBehoben)
 
 /-- § 15 Abs 3: Bei Gefahr im Verzug verfügt die Gemeinde die Maßnahmen auf Kosten, wenn die sofortige Behebung nicht
 sichergestellt ist.
@@ -190,38 +202,56 @@ def kostenpflicht (tag : Datum) (fall : Kostenfall) : Option Wertung :=
     | .gescheitert verst fristgerecht meldung =>
         if !verst || meldung.any (fun h => decide (48 ≤ h)) then .nein else if fristgerecht then .ja else .offen)
 
-/-- § 16 Abs 1 und 2: Ist zur Beschau Zutritt zu gestatten? `angekuendigt`: der Eigentümer oder Nutzungsberechtigte wurde
-ordnungsgemäß (§ 15 Abs 1: zwei Monate vorher) verständigt; `zugestimmt`: er war mit einer kürzeren Frist einverstanden. Bei der regelmäßigen Beschau besteht die Pflicht nur dann
-(Lesart des LVwG Niederösterreich, siehe Rechtsprechung); im Anlassfall des § 14 Abs 2 verpflichtet jedenfalls ein Bescheid
-nach § 16 Abs 2, ohne ihn ist die Antwort offen.
+/-- Art der Überprüfung. -/
+inductive Beschauart where
+  /-- Regelmäßige Beschau (§ 14 Abs 1). -/
+  | regelmaessig
+  /-- Beschau wegen begründeten Verdachts (§ 14 Abs 2). -/
+  | anlass
+  /-- Nachbeschau (§ 15 Abs 4). -/
+  | nachbeschau
+  deriving DecidableEq, Repr
+
+/-- § 16 Abs 1 und 2: Ist Zutritt zu gestatten? `angekuendigt`: der Eigentümer oder Nutzungsberechtigte wurde
+ordnungsgemäß (§ 15 Abs 1: zwei Monate vorher) verständigt; `zugestimmt`: er war mit einer kürzeren Frist einverstanden;
+`bescheid`: ein Bescheid verpflichtet ihn. Bei der regelmäßigen Beschau besteht die Pflicht nur dann (Lesart des LVwG
+Niederösterreich, siehe Rechtsprechung); bei Anlass- und Nachbeschau ist sie ohne Bescheid offen.
 @key 20001094/p16/abs1/satz1
 @key 20001094/p16/abs2 -/
-def zutrittZuGestatten (tag : Datum) (anlassbeschau angekuendigt zugestimmt bescheid : Bool) : Option Wertung :=
+def zutrittZuGestatten (tag : Datum) (art : Beschauart) (angekuendigt zugestimmt bescheid : Bool) : Option Wertung :=
   if Datum.lt tag giltAb then none else
   some (if bescheid then .ja
-    else if anlassbeschau then .offen
-    else Wertung.ofBool (angekuendigt || zugestimmt))
+    else match art with
+      | .regelmaessig => Wertung.ofBool (angekuendigt || zugestimmt)
+      | .anlass => .offen
+      | .nachbeschau => .offen)
 
 /-! ## Sätze -/
 
 /-- Bis zum rechnerischen Ende und bis zum verschobenen Ende ist die Frist gewahrt. -/
-theorem beschau_vor_frist (letzte : Option Datum) (tag : Datum) (h : Datum.lt tag giltAb = false)
+theorem beschau_vor_frist (letzte : Option Datum) (errichtet tag : Datum) (h : Datum.lt tag giltAb = false)
+    (hv : Datum.lt tag errichtet = false) (ha : Datum.lt fristBeginn errichtet = false)
     (e : tag.toTag ≤ (naechsteBis letzte).toTag)
     (e' : tag.toTag ≤ (fristendeAvg33 (naechsteBis letzte)).toTag) :
-    fristGewahrt letzte tag = some .ja := by
-  unfold fristGewahrt rechtzeitigMitOderOhneVerschiebung Ende.aus
-  rw [h]
+    fristGewahrt letzte errichtet tag = some .ja := by
+  unfold fristGewahrt
+  rw [h, hv, ha]
+  simp only [Bool.and_false, Bool.or_self, Bool.false_eq_true, ite_false]
+  unfold rechtzeitigMitOderOhneVerschiebung Ende.aus
   by_cases c : (naechsteBis letzte).toTag = (fristendeAvg33 (naechsteBis letzte)).toTag
   · simp [c, Ende.rechtzeitig, Wertung.ofBool, e']
   · simp [c, Ende.rechtzeitig, e]
 
 /-- Nach dem rechnerischen und dem verschobenen Ende ist die Frist versäumt. -/
-theorem beschau_nach_frist (letzte : Option Datum) (tag : Datum) (h : Datum.lt tag giltAb = false)
+theorem beschau_nach_frist (letzte : Option Datum) (errichtet tag : Datum) (h : Datum.lt tag giltAb = false)
+    (hv : Datum.lt tag errichtet = false) (ha : Datum.lt fristBeginn errichtet = false)
     (e : (naechsteBis letzte).toTag < tag.toTag)
     (e' : (fristendeAvg33 (naechsteBis letzte)).toTag < tag.toTag) :
-    fristGewahrt letzte tag = some .nein := by
-  unfold fristGewahrt rechtzeitigMitOderOhneVerschiebung Ende.aus
-  rw [h]
+    fristGewahrt letzte errichtet tag = some .nein := by
+  unfold fristGewahrt
+  rw [h, hv, ha]
+  simp only [Bool.and_false, Bool.or_self, Bool.false_eq_true, ite_false]
+  unfold rechtzeitigMitOderOhneVerschiebung Ende.aus
   have n1 : ¬ tag.toTag ≤ (naechsteBis letzte).toTag := Nat.not_le.mpr e
   have n2 : ¬ tag.toTag ≤ (fristendeAvg33 (naechsteBis letzte)).toTag := Nat.not_le.mpr e'
   by_cases c : (naechsteBis letzte).toTag = (fristendeAvg33 (naechsteBis letzte)).toTag
@@ -246,16 +276,22 @@ theorem verstaendigung_ja_wahrt_zwei_monate (v termin : Datum) (h : verstaendigu
 example : naechsteBis none = ⟨2020, 12, 31⟩ := by decide +kernel
 example : naechsteBis (some ⟨2009, 5, 5⟩) = ⟨2020, 12, 31⟩ := by decide +kernel
 example : naechsteBis (some ⟨2016, 6, 15⟩) = ⟨2026, 6, 15⟩ := by decide +kernel
-example : fristGewahrt (some ⟨2016, 6, 15⟩) ⟨2026, 6, 15⟩ = some .ja := by decide +kernel
-example : fristGewahrt (some ⟨2016, 6, 15⟩) ⟨2026, 6, 16⟩ = some .nein := by decide +kernel
+example : fristGewahrt (some ⟨2016, 6, 15⟩) ⟨1990, 1, 1⟩ ⟨2026, 6, 15⟩ = some .ja := by decide +kernel
+example : fristGewahrt (some ⟨2016, 6, 15⟩) ⟨1990, 1, 1⟩ ⟨2026, 6, 16⟩ = some .nein := by decide +kernel
 -- 13. Juni 2026 ist ein Samstag: ob die Frist bis Montag läuft, ist offen.
-example : fristGewahrt (some ⟨2016, 6, 13⟩) ⟨2026, 6, 15⟩ = some .offen := by decide +kernel
-example : fristGewahrt (some ⟨2016, 6, 13⟩) ⟨2026, 6, 16⟩ = some .nein := by decide +kernel
-example : fristGewahrt none ⟨2015, 12, 31⟩ = none := by decide +kernel
-example : fristGewahrt (some ⟨2016, 6, 15⟩) ⟨2026, 6, 1⟩ = some .ja :=
-  beschau_vor_frist _ _ (by decide) (by decide +kernel) (by decide +kernel)
-example : fristGewahrt (some ⟨2016, 6, 15⟩) ⟨2027, 1, 4⟩ = some .nein :=
-  beschau_nach_frist _ _ (by decide) (by decide +kernel) (by decide +kernel)
+example : fristGewahrt (some ⟨2016, 6, 13⟩) ⟨1990, 1, 1⟩ ⟨2026, 6, 15⟩ = some .offen := by decide +kernel
+example : fristGewahrt (some ⟨2016, 6, 13⟩) ⟨1990, 1, 1⟩ ⟨2026, 6, 16⟩ = some .nein := by decide +kernel
+example : fristGewahrt none ⟨1990, 1, 1⟩ ⟨2015, 12, 31⟩ = none := by decide +kernel
+example : fristGewahrt (some ⟨2016, 6, 15⟩) ⟨1990, 1, 1⟩ ⟨2026, 6, 1⟩ = some .ja :=
+  beschau_vor_frist _ _ _ (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+example : fristGewahrt (some ⟨2016, 6, 15⟩) ⟨1990, 1, 1⟩ ⟨2027, 1, 4⟩ = some .nein :=
+  beschau_nach_frist _ _ _ (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+
+-- 2022 errichtet, nie beschaut: ob ab 2011 oder ab Errichtung gezählt wird, ist offen.
+example : fristGewahrt none ⟨2022, 5, 2⟩ ⟨2026, 1, 1⟩ = some .offen := by decide +kernel
+example : fristGewahrt none ⟨2022, 5, 2⟩ ⟨2032, 5, 4⟩ = some .nein := by decide +kernel
+example : fristGewahrt none ⟨2012, 5, 2⟩ ⟨2020, 12, 31⟩ = some .ja := by decide +kernel
+example : fristGewahrt none ⟨2022, 5, 2⟩ ⟨2021, 1, 1⟩ = none := by decide +kernel
 
 example : verstaendigungRechtzeitig ⟨2026, 3, 10⟩ ⟨2026, 5, 11⟩ = some .ja := by decide +kernel
 example : verstaendigungRechtzeitig ⟨2026, 3, 12⟩ ⟨2026, 5, 11⟩ = some .nein := by decide +kernel
@@ -281,8 +317,9 @@ example : anzeigePflicht ⟨2026, 1, 1⟩ ⟨true, true, false, false⟩ = some 
 example : anzeigePflicht ⟨2026, 1, 1⟩ ⟨true, true, true, false⟩ = some true := by decide +kernel
 example : anzeigePflicht ⟨2026, 1, 1⟩ ⟨false, false, true, false⟩ = some false := by decide +kernel
 example : anzeigePflicht ⟨2026, 1, 1⟩ ⟨false, false, false, true⟩ = some true := by decide +kernel
-example : behebungsbescheid ⟨2026, 1, 1⟩ ⟨true, false, false, false⟩ = some true := by decide +kernel
-example : behebungsbescheid ⟨2026, 1, 1⟩ ⟨true, true, false, false⟩ = some false := by decide +kernel
+example : behebungsbescheid ⟨2026, 1, 1⟩ true ⟨true, false, false, false⟩ = some true := by decide +kernel
+example : behebungsbescheid ⟨2026, 1, 1⟩ true ⟨true, true, false, false⟩ = some false := by decide +kernel
+example : behebungsbescheid ⟨2026, 1, 1⟩ false ⟨true, false, false, false⟩ = some false := by decide +kernel
 example : ersatzvornahmeSofort ⟨2026, 1, 1⟩ true false = some true := by decide +kernel
 example : ersatzvornahmeSofort ⟨2026, 1, 1⟩ true true = some false := by decide +kernel
 example : ersatzvornahmeSofort ⟨2026, 1, 1⟩ false false = some false := by decide +kernel
@@ -296,11 +333,12 @@ example : kostenpflicht ⟨2026, 1, 1⟩ (.gescheitert true true (some 47)) = so
 example : kostenpflicht ⟨2026, 1, 1⟩ (.gescheitert true true none) = some .ja := by decide +kernel
 example : kostenpflicht ⟨2026, 1, 1⟩ (.gescheitert true false none) = some .offen := by decide +kernel
 example : kostenpflicht ⟨2026, 1, 1⟩ (.gescheitert false false none) = some .nein := by decide +kernel
-example : zutrittZuGestatten ⟨2026, 1, 1⟩ true false false false = some .offen := by decide +kernel
-example : zutrittZuGestatten ⟨2026, 1, 1⟩ true false false true = some .ja := by decide +kernel
-example : zutrittZuGestatten ⟨2026, 1, 1⟩ false true false false = some .ja := by decide +kernel
-example : zutrittZuGestatten ⟨2026, 1, 1⟩ false false true false = some .ja := by decide +kernel
-example : zutrittZuGestatten ⟨2026, 1, 1⟩ false false false false = some .nein := by decide +kernel
-example : zutrittZuGestatten ⟨2015, 1, 1⟩ false true false false = none := by decide +kernel
+example : zutrittZuGestatten ⟨2026, 1, 1⟩ .anlass false false false = some .offen := by decide +kernel
+example : zutrittZuGestatten ⟨2026, 1, 1⟩ .anlass false false true = some .ja := by decide +kernel
+example : zutrittZuGestatten ⟨2026, 1, 1⟩ .regelmaessig true false false = some .ja := by decide +kernel
+example : zutrittZuGestatten ⟨2026, 1, 1⟩ .regelmaessig false true false = some .ja := by decide +kernel
+example : zutrittZuGestatten ⟨2026, 1, 1⟩ .regelmaessig false false false = some .nein := by decide +kernel
+example : zutrittZuGestatten ⟨2026, 1, 1⟩ .nachbeschau false false false = some .offen := by decide +kernel
+example : zutrittZuGestatten ⟨2015, 1, 1⟩ .regelmaessig true false false = none := by decide +kernel
 
 end AustrianLawLean.NOeFwG.Feuerbeschau
