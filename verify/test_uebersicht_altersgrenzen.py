@@ -66,6 +66,7 @@ SOLL = [
     ("fingerabdruckLoeschungKind", "§ 73 Sicherheitspolizeigesetz", "NOR40202144", "SPG/ErkennungsdienstLoeschung", "c1486bab16"),
     ("schutzUnmuendige", "§ 206 + § 207 StGB", "NOR40152325 NOR40152326", "StGB/SexuelleIntegritaet", "af41f6b23f"),
     ("alleinflugSegel", "Segelflug-Verordnung (EU) + Ballon-Verordnung (EU)", "02018R1976-20211115 02018R0395-20211115", "ZLPV/Mindestalter", "745d3be45e"),
+    ("treiberJagd", "§ 87 Wiener Jagdgesetz + § 68 Kärntner Jagdgesetz + § 71 Salzburger Jagdgesetz", "LWI40008273 LKT40020208 LSB12008396", "WrJagdG/Verbote KtnJG/Verbote SbgJagdG/Verbote", "554ebb2c3e"),
     ("verfahrenSelbst", "§ 104 Außerstreitgesetz", "NOR40147051", "AussStrG/MinderjaehrigeImVerfahren", "d3c79741ae"),
     ("mindestsicherungTirol", "§ 29 Tiroler Mindestsicherungsgesetz", "LTI40039855", "TMSG/Verfahren", "3135998638"),
     ("abstammungAuskunft", "§ 20 Fortpflanzungsmedizingesetz", "NOR40168506", "FMedG/Spende", "5b7c090dae"),
@@ -128,8 +129,9 @@ SOLL = [
     ("waehlbarNR", "Art 26 B-VG", "NOR40188240", "NRWO/Wahlrecht", "40b29ff7e1"),
     ("auto", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "8ad2f242cd"),
     ("motorradA2", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "21093d5549"),
-    ("auslandsFuehrerschein", "§ 23 Führerscheingesetz", "NOR40277411", "FSG/AuslaendischerFuehrerschein23", "b50cb63060"),
+    ("auslandsFuehrerschein", "§ 23 Führerscheingesetz", "NOR40277411", "FSG/AuslaendischerFuehrerschein23", "d809571aeb"),
     ("lkwC1", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "8df332be00"),
+    ("feuerwehrFuehrerschein", "§ 32a Führerscheingesetz", "NOR40277352", "FSG/AndereDokumente32", "7049da5024"),
     ("spielbank", "§ 25 Glücksspielgesetz", "NOR40250726", "GSpG/Spielbank", "cee48b72fe"),
     ("tabak", "§ 2b Tabakgesetz + Jugendschutz", "NOR40279792", "TNRSG/Jugendliche", "d2eabdc85f"),
     ("schusswaffe", "§ 11 Waffengesetz", "NOR40271899", "WaffG/Dokumente", "55bfda516f"),
@@ -219,7 +221,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "6e5b0085975183ad"
+REST = "e1e5451ce64a0d19"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),

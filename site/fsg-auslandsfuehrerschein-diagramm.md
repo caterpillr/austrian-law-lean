@@ -10,6 +10,8 @@ Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index
 
 ## Was Sie wissen sollten
 
+* **Gültig:** Gemeint ist die Berechtigung, nicht nur das Papier. Ein abgelaufener Führerschein kann trotzdem eine gültige Berechtigung belegen.
+* **Entziehung:** Die Behörde kann eine ausländische Berechtigung entziehen, etwa wenn Sie in Österreich wohnen und Gründe dafür vorliegen ([§ 30 FSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40216165/NOR40216165.html)). Das prüft der Baum nicht.
 * **Sprache:** Ist der Führerschein nicht auf Deutsch und entspricht er keinem der Muster der Straßenverkehrsabkommen oder der EU, brauchen Sie dazu einen internationalen Führerschein oder eine Übersetzung.
 * **Verlängerung:** Die Behörde verlängert die sechs Monate auf Antrag, wenn Sie nachweislich aus beruflichen Gründen oder zur Ausbildung höchstens ein Jahr bleiben.
 * **Antrag auf den österreichischen Führerschein:** Er allein verlängert die Frist nicht.

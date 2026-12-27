@@ -29,6 +29,8 @@ Die Suchen stehen in `FSG/AuslaendischerFuehrerschein23`.
 * VwGH 10. 6. 2015, Ra 2015/11/0019 (ECLI:AT:VWGH:2015:RA2015110019.L03): »Die wesentliche Voraussetzung für die Erteilung einer österreichischen Lenkberechtigung ("Umschreibung") ist die in § 23 Abs. 3 Z. 1 FSG 1997 umschriebene«
 * VwGH 24. 3. 2026, Ra 2025/11/0129 (ECLI:AT:VWGH:2026:RA2025110129.L06): Die Voraussetzungen der Z 1 müssen für die gültige Berechtigung vorliegen, auf die sich der Antrag stützt.
 * VwGH 24. 3. 2026, Ra 2025/11/0129 (ECLI:AT:VWGH:2026:RA2025110129.L01), Fälschung: Die Behörde hat andere Unterlagen zu verlangen; der Besitz kann auch auf andere Weise bewiesen werden.
+* VwGH 15. 9. 2026, Ra 2025/11/0188 (ECLI:AT:VWGH:2026:RA2025110188.L07): Die Umschreibung lässt die ausländische Berechtigung im Ausstellungsstaat unberührt; auch eine österreichische Entziehung bringt sie nicht zum
+  Erlöschen.
 * VwGH 23. 11. 2010, 2009/11/0272 (ECLI:AT:VWGH:2010:2009110272.X02), Russische Föderation: nicht in § 9 FSG-DV genannt, daher Fahrprüfung; fehlt der Nachweis im Antrag, ist ein Verbesserungsauftrag zu erteilen.
 * LVwG Tirol 21. 8. 2026, LVwG-2025/41/3333-5 (ECLI:AT:LVWGTI:2026:LVwG.2025.41.3333.5, Volltext): Kein Austausch eines 2023 ausgestellten irakischen Führerscheins ohne sechs Monate Aufenthalt und ohne Nachweis
   einer schon früher besessenen Berechtigung.
@@ -141,13 +143,14 @@ def ziffer1 (a : Antrag) : Wertung := oder a.sechsMonate (und (ofBool a.staatsbu
 def befaehigung (a : Antrag) : Wertung :=
   oder a.pruefung (if a.abgelaufen then und a.gueltigTrotzdem a.gleichwertig else a.gleichwertig)
 
-/-- § 23 Abs 3: Ist die Lenkberechtigung zu erteilen (‚ist ... zu erteilen‘)? Alle Voraussetzungen zusammen; unbekannt bleibt offen.
+/-- § 23 Abs 3: Ist die Lenkberechtigung zu erteilen (‚ist ... zu erteilen‘)? Alle Voraussetzungen zusammen; unbekannt bleibt offen. Vor dem 1. September 2023 `offen`.
 
 * @key 10012723/p23/abs3/satz1
 * @key 10012723/p23/abs3/z2
 * @key 10012723/p23/abs3/z3 -/
 def zuErteilen (a : Antrag) (geburt tag : Datum) (k : Klasse) : Wertung :=
-  und (alterErreicht geburt tag k) (und a.besitz (und (ziffer1 a) (und a.wohnsitz (und a.zuverlaessig (und a.gesund (befaehigung a))))))
+  FSG.Stichtag.seit ⟨2023, 9, 1⟩ tag
+    (und (alterErreicht geburt tag k) (und a.besitz (und (ziffer1 a) (und a.wohnsitz (und a.zuverlaessig (und a.gesund (befaehigung a)))))))
 
 /-- § 23 Abs 3b: Darf der Antrag bei jeder Behörde im Bundesgebiet gestellt werden? Seit dem 1. August 2022 (§ 43 Abs 33 FSG), davor `offen`.
 
@@ -193,7 +196,8 @@ theorem fsg_umschreibung_faelle :
     zuErteilen { beispiel with gleichwertig := .nein, pruefung := .ja } g t .B = .ja ∧ zuErteilen { beispiel with gleichwertig := .offen } g t .B = .offen ∧
     zuErteilen { beispiel with abgelaufen := true } g t .B = .nein ∧ zuErteilen { beispiel with abgelaufen := true, gueltigTrotzdem := .ja } g t .B = .ja ∧
     zuErteilen { beispiel with abgelaufen := true, gueltigTrotzdem := .ja, gleichwertig := .nein } g t .B = .nein ∧
-    zuErteilen { beispiel with abgelaufen := true, pruefung := .ja } g t .B = .ja := by
+    zuErteilen { beispiel with abgelaufen := true, pruefung := .ja } g t .B = .ja ∧
+    zuErteilen beispiel g ⟨2023, 9, 1⟩ .B = .ja ∧ zuErteilen beispiel g ⟨2023, 8, 31⟩ .B = .offen ∧ zuErteilen { beispiel with besitz := .nein } g ⟨2023, 8, 31⟩ .B = .offen := by
   decide +kernel
 
 /-- Gleichwertig für alle Klassen: Schweiz und Vereinigtes Königreich; nur für B: USA; Russland und Türkei nicht. -/

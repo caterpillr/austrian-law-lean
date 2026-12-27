@@ -4,11 +4,13 @@ import AustrianLawLean.FSG.Stichtag
 /-!
 # Lkw und Bus (§ 20 FSG)
 
-C und D setzen B voraus, CE und DE die Zugklasse, D die Erste Hilfe. Ein im Ausland erteilter C- oder D-Führerschein endet nach dem Umzug spätestens nach fünf Jahren.
+C, D und BE setzen B voraus, die übrigen Anhängerklassen die Zugklasse, D die Erste Hilfe. Ein im Ausland erteilter C- oder D-Führerschein endet nach dem Umzug spätestens nach fünf Jahren.
 
-Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0: § 20 (`NOR40277410`) FSG, Gesetzesnummer `10012723`. Die Regel für ausländische Führerscheine (Abs 5) gilt in dieser Form seit dem 1. September 2026
+Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0: § 20 (`NOR40277410`), § 3 (`NOR40277332`) FSG, Gesetzesnummer `10012723`. Die Regel für ausländische Führerscheine (Abs 5) gilt in dieser Form seit dem 1. September 2026
 (§ 43 Abs 36); davor nur für Führerscheine aus anderen EWR-Staaten, mit spätestens fünf Jahren (Vorfassung `NOR40172247`, gelesen ab dem 1. Oktober 2015). Die Altersstufen (Abs 2 und 3) rechnet `FSG/Mindestalter`, die
 0,1-Promille-Grenze für C und D (Abs 4) `StVO/Alkohol`.
+
+§ 3 Abs 1a FSG (Satz 2): „Eine Lenkberechtigung für die Klassen BE, C1E, CE, D1E und/oder DE darf nur erteilt werden, wenn der Führerscheinwerber bereits im Besitz der Klassen B, C1, C, D1 und/oder D ist.“
 
 § 20 Abs 5 FSG: „Die Gültigkeit einer im Ausland erteilten Lenkberechtigung für die Klasse C(C1) oder D(D1) endet im Fall einer Verlegung des Wohnsitzes (§ 5 Abs. 1 Z 1) nach Österreich zu dem im Ausstellungsstaat
 vorgesehenen Zeitpunkt, ist jedoch im Führerschein entweder kein Ende der Gültigkeit eingetragen oder eine länger als fünfjährige Gültigkeitsdauer, von der noch fünf Jahre oder mehr übrig sind, so endet die Gültigkeit der
@@ -49,18 +51,19 @@ namespace AustrianLawLean.FSG.Lastwagen20
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.FSG.Klassen (Klasse)
 
-/-- § 20 Abs 1 Satz 1 und 2: Fehlt für die Klasse der nötige Vorbesitz nicht? C und D verlangen B, die Anhängerklassen die Zugklasse (C1E auch mit C, D1E auch mit D). `besitz`: vorhandene Klassen.
+/-- § 20 Abs 1 Satz 1 und 2 und § 3 Abs 1a: Ist der nötige Vorbesitz da? C, C1, D, D1 und BE verlangen B, die übrigen Anhängerklassen die Zugklasse (C1E auch mit C, D1E auch mit D). `besitz`: vorhandene Klassen.
+    `none`: Die Funktion beantwortet die Klasse nicht. Die übrigen Voraussetzungen der Erteilung sind nicht geprüft.
 
 * @key 10012723/p20/abs1/satz1
 * @key 10012723/p20/abs1/satz2 -/
-def vorbesitzErfuellt (angestrebt : Klasse) (besitz : List Klasse) : Bool :=
+def vorbesitzErfuellt (angestrebt : Klasse) (besitz : List Klasse) : Option Bool :=
   match angestrebt with
-  | .C | .C1 | .D | .D1 => besitz.contains .B
-  | .CE => besitz.contains .C
-  | .C1E => besitz.contains .C || besitz.contains .C1
-  | .DE => besitz.contains .D
-  | .D1E => besitz.contains .D || besitz.contains .D1
-  | _ => true
+  | .C | .C1 | .D | .D1 | .BE => some (besitz.contains .B)
+  | .CE => some (besitz.contains .C)
+  | .C1E => some (besitz.contains .C || besitz.contains .C1)
+  | .DE => some (besitz.contains .D)
+  | .D1E => some (besitz.contains .D || besitz.contains .D1)
+  | _ => none
 
 /-- § 20 Abs 3 Satz 1: D und DE nur mit Ausbildung in Erster Hilfe.
 
@@ -84,12 +87,14 @@ def endeAuslandsberechtigung (k : Klasse) (ewr : Bool) (ausland : Option Datum) 
   else if Datum.lt tag ⟨2026, 9, 1⟩ && !ewr then none
   else some (spaetestens ausland verlegt)
 
-/-- B für C und D, die Zugklasse für die Anhänger. -/
+/-- B für C, D und BE, die Zugklasse für die übrigen Anhänger; andere Klassen ohne Antwort. -/
 theorem fsg_vorbesitz_faelle :
-    vorbesitzErfuellt .C [.B] = true ∧ vorbesitzErfuellt .C [] = false ∧ vorbesitzErfuellt .C1 [.B] = true ∧ vorbesitzErfuellt .D [.C] = false ∧
-    vorbesitzErfuellt .D1 [.B] = true ∧ vorbesitzErfuellt .CE [.B, .C] = true ∧ vorbesitzErfuellt .CE [.B, .C1] = false ∧ vorbesitzErfuellt .C1E [.C1] = true ∧
-    vorbesitzErfuellt .C1E [.C] = true ∧ vorbesitzErfuellt .C1E [.B] = false ∧ vorbesitzErfuellt .DE [.D] = true ∧ vorbesitzErfuellt .DE [.D1] = false ∧
-    vorbesitzErfuellt .D1E [.D1] = true ∧ vorbesitzErfuellt .D1E [.D] = true ∧ vorbesitzErfuellt .D1E [.B] = false ∧ vorbesitzErfuellt .B [] = true ∧
+    vorbesitzErfuellt .C [.B] = some true ∧ vorbesitzErfuellt .C [] = some false ∧ vorbesitzErfuellt .C1 [.B] = some true ∧ vorbesitzErfuellt .D [.C] = some false ∧
+    vorbesitzErfuellt .D1 [.B] = some true ∧ vorbesitzErfuellt .BE [.B] = some true ∧ vorbesitzErfuellt .BE [] = some false ∧
+    vorbesitzErfuellt .CE [.B, .C] = some true ∧ vorbesitzErfuellt .CE [.B, .C1] = some false ∧ vorbesitzErfuellt .C1E [.C1] = some true ∧
+    vorbesitzErfuellt .C1E [.C] = some true ∧ vorbesitzErfuellt .C1E [.B] = some false ∧ vorbesitzErfuellt .DE [.D] = some true ∧ vorbesitzErfuellt .DE [.D1] = some false ∧
+    vorbesitzErfuellt .D1E [.D1] = some true ∧ vorbesitzErfuellt .D1E [.D] = some true ∧ vorbesitzErfuellt .D1E [.B] = some false ∧
+    vorbesitzErfuellt .B [] = none ∧ vorbesitzErfuellt .A [.B] = none ∧
     ersteHilfeNoetig .D = true ∧ ersteHilfeNoetig .DE = true ∧ ersteHilfeNoetig .C = false := by
   decide
 

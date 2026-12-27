@@ -26,8 +26,8 @@ enden zum vorgesehenen Zeitpunkt.“
 
 Abgefragt am 27. 12. 2026: VwGH zur Norm „FSG 1997 §17a“ (1 Rechtssatz, gelesen); OGH „FSG §17a“ (0 Treffer).
 
-* VwGH 9. 11. 2016, Ra 2016/11/0117 (ECLI:AT:VWGH:2016:RA2016110117.L02): Nach Ablauf der Entziehung lebt die Berechtigung wieder auf; ein befristeter Führerschein nach § 17a Abs 1 darf bei dieser Ausfolgung nicht
-  ausgestellt werden.
+* VwGH 9. 11. 2016, Ra 2016/11/0117 (ECLI:AT:VWGH:2016:RA2016110117.L02): Nach Ablauf einer Entziehung, die das Ausmaß des § 28 Abs 1 Z 1 nicht erreicht, lebt die Berechtigung wieder auf; ein befristeter Führerschein
+  nach § 17a Abs 1 kommt bei der Ausfolgung nicht in Betracht.
 
 ## Befunde
 
@@ -92,7 +92,8 @@ inductive Lage where
   | nichtGeklaert
   deriving DecidableEq, Repr
 
-/-- § 17a Abs 1 Satz 2 und 3: Darf man nach den 15 Jahren des Führerscheins noch lenken? Für AM, A1, A2, A, B und BE ja, solange keine andere Befristung nach Abs 2 oder § 8 Abs 3 abgelaufen ist.
+/-- § 17a Abs 1 Satz 2 und 3: Darf man nach den 15 Jahren des Führerscheins noch lenken? Für AM, A1, A2, A, B und BE ja, solange keine andere Befristung nach Abs 2 oder § 8 Abs 3 abgelaufen ist. Entziehung, Lenkverbot und
+    vorläufige Abnahme des Führerscheins sind nicht geprüft; `berechtigt` sagt nur, dass der Ablauf des Führerscheins nicht schadet.
 
 * @key 10012723/p17a/abs1/satz2
 * @key 10012723/p17a/abs1/satz3 -/
@@ -105,7 +106,7 @@ def umtauschBis (ausgestellt : Datum) : Option Datum := if Datum.lt ausgestellt 
 /-- Auch nach 15 Jahren darf der B-Besitzer fahren; eine andere abgelaufene Befristung bleibt zu prüfen. Ende: 15 Jahre ab Entscheidung, vor dem 1. Oktober 2015 keine Antwort. -/
 theorem fsg_abgelaufen_darf_b :
     lenkenNachFuehrerscheinAblauf false = .berechtigt ∧ lenkenNachFuehrerscheinAblauf true = .nichtGeklaert ∧
-    fuehrerscheinEnde ⟨2026, 3, 1⟩ = some ⟨2041, 3, 1⟩ ∧ fuehrerscheinEnde ⟨2015, 9, 30⟩ = none ∧ fuehrerscheinEnde ⟨2015, 10, 1⟩ = some ⟨2030, 10, 1⟩ ∧
+    fuehrerscheinEnde ⟨2026, 3, 1⟩ = some ⟨2041, 3, 1⟩ ∧ fuehrerscheinEnde ⟨2028, 2, 29⟩ = some ⟨2043, 2, 28⟩ ∧ fuehrerscheinEnde ⟨2015, 9, 30⟩ = none ∧ fuehrerscheinEnde ⟨2015, 10, 1⟩ = some ⟨2030, 10, 1⟩ ∧
     endeNachNeuerKlasse ⟨2026, 3, 1⟩ (some ⟨2030, 6, 1⟩) = some ⟨2045, 6, 1⟩ ∧ endeNachNeuerKlasse ⟨2026, 3, 1⟩ none = some ⟨2041, 3, 1⟩ := by
   decide +kernel
 

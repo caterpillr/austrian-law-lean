@@ -218,6 +218,238 @@
         "AustrianLawLean/SbgJagdG/Grund.lean"
       ],
       "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. Jagdgesetz 1993",
+      "gesetzesnummer": "10000930",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LSB40029473",
+      "hash": "sha256:b60f3ff493f30b235aea5a3eb88a89a7ea72840e10d6a638fd2e644658fa735c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Jagdgesetz 1993",
+      "gesetzesnummer": "10000930",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LSB40004072",
+      "hash": "sha256:fb26f5387b1b61fff4deb2a23788ef15414b1cada87b941673418c07f41e9896",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Jagdgesetz 1993",
+      "gesetzesnummer": "10000930",
+      "art": "§",
+      "nummer": "58a",
+      "dokumentnummer": "LSB40028135",
+      "hash": "sha256:dbad4e36cbbb237b8ae531bb70c8df78e8a7a17cf24f52b3288fd15edaaf928a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Jagdgesetz 1993",
+      "gesetzesnummer": "10000930",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LSB40028885",
+      "hash": "sha256:5a5a34c69cbb1959d2de2a0256be3965d1f738961ef9a50c74fa683f0549b2d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Jagdgesetz 1993",
+      "gesetzesnummer": "10000930",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "LSB40030150",
+      "hash": "sha256:203793e7bb7e3eebdc1e32ab991b7657cd79eb1fe85e7c757307bc955c1354f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Jagdgesetz 1993",
+      "gesetzesnummer": "10000930",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "LSB40023019",
+      "hash": "sha256:58b51d0bf9385ece88e2a0cd435be8f6adf9060bac7b61dbc681bb9c173794bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Jagdgesetz 1993",
+      "gesetzesnummer": "10000930",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "LSB12010643",
+      "hash": "sha256:fdb2964f631ce2dcea19fccc89c2bf44644f2db9fb03b9d141e0b3df117d2763",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Jagdgesetz 1993",
+      "gesetzesnummer": "10000930",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "LSB40019253",
+      "hash": "sha256:38147eee548e4939b9bf371e5fb2cf5376ff32813f87b6504a3c0d6c00da2f1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Jagdgesetz 1993",
+      "gesetzesnummer": "10000930",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LSB40030151",
+      "hash": "sha256:386634807b7aeed90016262247e8869073d91086090f207f5e3aa5b17a6fd609",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgJagdG/Abschuss.lean"
+      ],
+      "bekannt": [
+        "LSB40032150"
+      ],
+      "notiz": "LSB40032150 gilt ab 1.1.2027: in Abs 1a kommen die Jährlinge zur Grünvorlage; das Modul rechnet beide Fassungen nach dem Tag der Erlegung."
+    },
+    {
+      "kurz": "Sbg. Jagdgesetz 1993",
+      "gesetzesnummer": "10000930",
+      "art": "§",
+      "nummer": "158",
+      "dokumentnummer": "LSB40028148",
+      "hash": "sha256:62350295e843e7a0945b533112fc8f3003851e6307d1383896d4f7baa83d4206",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Jagdgesetz 1993",
+      "gesetzesnummer": "10000930",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "LSB40030154",
+      "hash": "sha256:528fc99d5ffc642f1c04d281c8c4b74412844542a3c97d8e43d78c580cd134a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgJagdG/Verbote.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Jagdgesetz 1993",
+      "gesetzesnummer": "10000930",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "LSB12008396",
+      "hash": "sha256:8f54216e690bb6c621ddcc50b976907045a4e3ba6063e23400daf9d2c4be4091",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgJagdG/Verbote.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Jagdgesetz 1993",
+      "gesetzesnummer": "10000930",
+      "art": "§",
+      "nummer": "72a",
+      "dokumentnummer": "LSB40023023",
+      "hash": "sha256:c7562d29f346a4db2c641b1e27b22560ba5c005694c19c571a538766bc2dce3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgJagdG/Verbote.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Jagdgesetz 1993",
+      "gesetzesnummer": "10000930",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB12008330",
+      "hash": "sha256:dd55221bd74945ed09f0871a4a63cfd383bdd40e2b4ed6f793a09827b3eb286e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Jagdgesetz 1993",
+      "gesetzesnummer": "10000930",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "159",
+      "dokumentnummer": "LSB40016941",
+      "hash": "sha256:7a21ecf16ae35840909d90cb3d403029c244322375322472f75edd68dfb27f4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SbgJagdG/Abschuss.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Sbg. Jagdgesetz 1993 §61",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SbgJagdG/Abschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Sbg. Jagdgesetz 1993 §158",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SbgJagdG/Abschuss.lean"
+      ]
     }
   ]
 }

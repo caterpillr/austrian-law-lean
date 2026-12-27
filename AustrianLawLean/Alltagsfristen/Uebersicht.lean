@@ -2,6 +2,9 @@ import AustrianLawLean.VwGVG.Beschwerde
 import AustrianLawLean.BMSVG.KassenZuweisung27a
 import AustrianLawLean.VwGVG.Vorverfahren
 import AustrianLawLean.SPG.Beschwerde
+import AustrianLawLean.SbgJagdG.Abschuss
+import AustrianLawLean.KtnJG.Abschuss
+import AustrianLawLean.WrJagdG.Abschuss
 import AustrianLawLean.VStG.Strafverfahren
 import AustrianLawLean.AVG.Erlassung
 import AustrianLawLean.BAO.Beschwerde
@@ -30,6 +33,7 @@ import AustrianLawLean.ABGB.DienstvertragAufloesung
 import AustrianLawLean.AussStrG.Rekurs
 import AustrianLawLean.UGB.OffenlegungJahresabschluss
 import AustrianLawLean.FSG.Meldungen
+import AustrianLawLean.FSG.AndereDokumente32
 import AustrianLawLean.WWFSG.Sanierung
 import AustrianLawLean.AZG.Zeitguthaben19e
 import AustrianLawLean.AZG.Aufzeichnungen25
@@ -152,7 +156,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -198,6 +202,7 @@ inductive Zeile
   | auslandsFuehrerscheinLkw
   | fuehrerscheinAblauf
   | lenkberechtigungLkw
+  | internationalFuehrerschein
   | heeresFuehrerschein
   | spitalRueckstandTirol
   | waehlerverzeichnisBerichtigung
@@ -359,6 +364,7 @@ def dauer : Zeile → Dauer
   | .auslandsFuehrerscheinLkw => .jahre 5
   | .fuehrerscheinAblauf => .jahre 15
   | .lenkberechtigungLkw => .jahre 5
+  | .internationalFuehrerschein => .jahre 3
   | .heeresFuehrerschein => .jahre 1
   | .versaeumungWiderspruch => .tage 14
   | .exekutionEinspruch => .tage 14
@@ -553,6 +559,7 @@ def beginn : Zeile → Beginn
   | .auslandsFuehrerscheinLkw => .wohnsitzbegruendung
   | .fuehrerscheinAblauf => .behoerdlicheEntscheidung
   | .lenkberechtigungLkw => .behoerdlicheEntscheidung
+  | .internationalFuehrerschein => .ausfertigung
   | .heeresFuehrerschein => .ausscheiden
   | .spitalRueckstandTirol => .zustellung
   | .waehlerverzeichnisBerichtigung => .stichtag
@@ -620,7 +627,7 @@ def frei : Zeile → Frei
   | .geldstrafeZahlen | .steuerNachzahlung | .finanzAufhebung => .auchHeiligabend
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
   | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod | .selbstKasseWaehlen | .selbstBeitragWeiter | .selbstFreiwillig | .selbstErklaerung => .ohneHeiligabend
-  | .betretungsverbot | .beihilfeRueckwirkend | .vorlaeufigerFuehrerschein | .verlustBestaetigung | .weiterfahrenBefristung | .gutachtenAlter | .auslandsFuehrerschein | .auslandsFuehrerscheinEinreise | .auslandsFuehrerscheinLkw | .fuehrerscheinAblauf | .lenkberechtigungLkw => .keine
+  | .betretungsverbot | .beihilfeRueckwirkend | .vorlaeufigerFuehrerschein | .verlustBestaetigung | .weiterfahrenBefristung | .gutachtenAlter | .auslandsFuehrerschein | .auslandsFuehrerscheinEinreise | .auslandsFuehrerscheinLkw | .fuehrerscheinAblauf | .lenkberechtigungLkw | .internationalFuehrerschein => .keine
   | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag => .keine
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
@@ -651,6 +658,16 @@ theorem wirkt_fuehrerschein_papiere (a antrag t : Datum) (ov : Grundlagen.Wertun
     FSG.Zuverlaessigkeit7.befundRechtzeitig a t =
       Grundlagen.MaterielleFrist.inFristVerschiebungOffen Grundlagen.Fristende.argKalender ((dauer .kontrollbefund).ab a) t := by
   exact ⟨rfl, rfl, rfl, rfl⟩
+
+/-- Internationaler Führerschein nach dem Wiener Übereinkommen, ausgestellt am 1. September 2026: Die Tabelle nennt die Jahre der Fachfunktion; am dritten
+    Jahrestag ist die Gültigkeit dort `offen`, am Tag danach vorbei (§ 33 Abs 1 FSG). Ein vor dem 1. September 2026 ausgestellter galt nach altem Recht nur ein Jahr;
+    ob er seither wieder gilt, ist `offen`. -/
+theorem wirkt_internationaler_fuehrerschein :
+    dauer .internationalFuehrerschein = .jahre (FSG.AndereDokumente32.gueltigJahre .wien) ∧
+    FSG.AndereDokumente32.internationalGueltig .wien ⟨2026, 9, 1⟩ ((dauer .internationalFuehrerschein).ab ⟨2026, 9, 1⟩) = .offen ∧
+    FSG.AndereDokumente32.internationalGueltig .wien ⟨2026, 9, 1⟩ (((dauer .internationalFuehrerschein).ab ⟨2026, 9, 1⟩).plusTage 1) = .nein ∧
+    FSG.AndereDokumente32.internationalGueltig .wien ⟨2025, 1, 1⟩ ⟨2026, 8, 1⟩ = .nein ∧ FSG.AndereDokumente32.internationalGueltig .wien ⟨2025, 1, 1⟩ ⟨2026, 10, 1⟩ = .offen := by
+  decide +kernel
 
 /-- Ausländischer Führerschein, Ablauf von Führerschein und Lenkberechtigung, Heeresführerschein: Die Fachfunktionen rechnen mit der Dauer der Tabelle. -/
 theorem wirkt_auslandsfuehrerschein (a : Datum) (h : Datum.lt a ⟨2026, 9, 1⟩ = false) (ha : Datum.lt a ⟨2015, 10, 1⟩ = false) :
@@ -1632,5 +1649,12 @@ theorem sanierungsrechnung_hinweis :
     WWFSG.Sanierung.rechnungJungGenug ⟨2026, 9, 1⟩ ⟨2026, 1, 10⟩ ⟨2026, 7, 11⟩ false = some .nein ∧
     WWFSG.Sanierung.rechnungJungGenug ⟨2026, 9, 1⟩ ⟨2026, 1, 10⟩ ⟨2026, 7, 11⟩ true = some .ja := by
   decide +kernel
+
+/-- Hinweise zur Jagd auf der Seite: Abschusspläne in Wien bis 31. März und in Kärnten bis 1. März; Abschusslisten in Salzburg und
+    Kärnten bis 15. Jänner, in Wien bis 31. Jänner des Folgejahres. -/
+theorem jagd_abschussplan_und_liste :
+    WrJagdG.Abschuss.vorlageRechtzeitig 2027 ⟨2027, 3, 31⟩ = some .ja ∧ KtnJG.Abschuss.antragRechtzeitig 2027 ⟨2027, 3, 1⟩ = some .ja ∧
+    SbgJagdG.Abschuss.listeRechtzeitig 2026 ⟨2027, 1, 15⟩ = some .ja ∧ KtnJG.Abschuss.listeRechtzeitig 2026 ⟨2027, 1, 15⟩ = some .ja ∧
+    WrJagdG.Abschuss.listeRechtzeitig 2026 ⟨2027, 1, 31⟩ = some .ja := by decide +kernel
 
 end AustrianLawLean.Alltagsfristen.Uebersicht

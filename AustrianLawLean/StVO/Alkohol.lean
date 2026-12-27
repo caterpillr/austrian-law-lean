@@ -98,8 +98,8 @@ wird entweder der Blut- oder der Atemluftwert; das Modell nimmt **eine** Messung
   (§ 99 Abs 6 lit c StVO, §§ 81, 89 StGB; siehe `StGB/FahrlaessigeToetung.lean` und `StGB/Verkehrsunfall.lean`
   mit der Mindestentziehung nach § 26 Abs 2 FSG auch ohne Verwaltungsübertretung, VwGH Ra 2019/11/0061) und
   zivilrechtliche Folgen (§ 5 Abs 1a StVO).
-* Die Entziehung außerhalb des § 26 FSG (§§ 24, 25 FSG) und die Verlängerung nach § 25 Abs 3 Satz 2
-  FSG (Vormerkungen).
+* Die Entziehung außerhalb des § 26 FSG (§§ 24, 25 FSG, siehe `FSG/Massnahmen24` und `FSG/EntziehungEnde27`)
+  und die Verlängerung nach § 25 Abs 3 Satz 2 FSG (Vormerkungen; sie rechnet `FSG/EntziehungEnde27.verlaengerungWochen`).
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -47,6 +47,8 @@ import AustrianLawLean.VersVG.Unfall
 import AustrianLawLean.VersVG.UnfallInvaliditaet
 import AustrianLawLean.VersVG.Veraeusserung
 import AustrianLawLean.MRG.Eintritt
+import AustrianLawLean.KtnJG.Abschuss
+import AustrianLawLean.SbgJagdG.Abschuss
 import AustrianLawLean.StmkJagdG.Abschuss
 import AustrianLawLean.TirJagdG.Abschuss
 import AustrianLawLean.StmkGVBG.Freistellung
@@ -448,5 +450,25 @@ theorem jagd_abschuss_stmk :
 theorem jagd_abschuss_tirol :
     TirJagdG.Abschuss.meldungRechtzeitig ⟨2026, 10, 1⟩ ⟨2026, 10, 11⟩ = some .ja ∧
     TirJagdG.Abschuss.meldungRechtzeitig ⟨2026, 10, 1⟩ ⟨2026, 10, 13⟩ = some .nein := by decide +kernel
+
+/-- Abschussmeldung in Salzburg: fünf Tage; ob das Ende an einem freien Tag rückt, ist offen (§ 64 Abs 1 Sbg JagdG). -/
+theorem jagd_abschuss_sbg :
+    SbgJagdG.Abschuss.meldungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 6⟩ = some .ja ∧
+    SbgJagdG.Abschuss.meldungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 7⟩ = some .offen ∧
+    SbgJagdG.Abschuss.meldungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 8⟩ = some .nein := by decide +kernel
+
+/-- Abschussmeldung in Kärnten: eine Woche (§ 58 Abs 1 K-JG). -/
+theorem jagd_abschuss_ktn :
+    KtnJG.Abschuss.meldungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 8⟩ false = some .ja ∧
+    KtnJG.Abschuss.meldungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 9⟩ false = some .nein := by decide +kernel
+
+/-- Krankes Wild in Salzburg: unverzüglich dem Hegemeister, bei Seuchenverdacht auch der Jagdbehörde (§ 56 Abs 1 Sbg JagdG). -/
+theorem jagd_krankes_wild_sbg :
+    SbgJagdG.Abschuss.notfallMeldeStellen ⟨2026, 5, 1⟩ false = some [.hegemeister] ∧
+    SbgJagdG.Abschuss.notfallMeldeStellen ⟨2026, 5, 1⟩ true = some [.hegemeister, .jagdbehoerde] := by decide +kernel
+
+/-- Krankes Wild in Kärnten: unverzüglich der Bezirksverwaltungsbehörde und dem Bezirksjägermeister (§ 52 Abs 4 K-JG). -/
+theorem jagd_krankes_wild_ktn :
+    KtnJG.Abschuss.notfallAnzeigeStellen ⟨2026, 5, 1⟩ = some [.bezirksverwaltungsbehoerde, .bezirksjaegermeister] := by decide +kernel
 
 end AustrianLawLean.Meldepflichten.Uebersicht
