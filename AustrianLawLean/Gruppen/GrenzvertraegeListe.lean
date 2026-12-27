@@ -36,7 +36,7 @@ structure Vertrag where
   eingeschraenkt : Bool
   deriving DecidableEq, Repr
 
-/-- Die 110 Einträge, nach Staat und Spalte geordnet. -/
+/-- Die 111 Einträge, nach Staat und Spalte geordnet. -/
 def vertraege : List Vertrag := [
   ⟨.deutschland, .gewaesser, 10010292, "BGBl. Nr. 224/1959", false, false⟩,
   ⟨.deutschland, .sonstiges, 10000296, "BGBl. Nr. 245/1957", false, false⟩,
@@ -131,6 +131,7 @@ def vertraege : List Vertrag := [
   ⟨.slowenien, .verlauf, 10001476, "BGBl. III Nr. 69/1997", false, false⟩,
   ⟨.slowenien, .verlauf, 20007563, "BGBl. III Nr. 176/2011", false, false⟩,
   ⟨.slowenien, .verlauf, 20009618, "BGBl. III Nr. 150/2016", false, false⟩,
+  ⟨.slowenien, .verlauf, 20011275, "BGBl. III Nr. 138/2020", false, false⟩,
   ⟨.tschechien, .gewaesser, 10010343, "BGBl. Nr. 106/1970", false, false⟩,
   ⟨.tschechien, .umwelt, 10010587, "BGBl. Nr. 112/1989", false, false⟩,
   ⟨.tschechien, .umwelt, 20001721, "BGBl. III Nr. 266/2001", false, false⟩,

@@ -2975,6 +2975,8 @@ import AustrianLawLean.Gruppen.GrenzvertraegeListe
 import AustrianLawLean.Gruppen.Kaufkraftzulagen
 import AustrianLawLean.Gruppen.KaufkraftzulagenDaten
 import AustrianLawLean.Gruppen.KaufkraftzulagenPruefung
+import AustrianLawLean.Gruppen.Konsularvertraege
+import AustrianLawLean.Gruppen.KonsularvertraegeListe
 import AustrianLawLean.Gruppen.Kulturvertraege
 import AustrianLawLean.Gruppen.KulturvertraegeListe
 import AustrianLawLean.Gruppen.MarktStadt
@@ -3010,6 +3012,8 @@ import AustrianLawLean.Gruppen.VerkehrsvertraegeListe
 import AustrianLawLean.Gruppen.VfghKundmachungen
 import AustrianLawLean.Gruppen.VfghKundmachungenDaten
 import AustrianLawLean.Gruppen.VfghKundmachungenPruefung
+import AustrianLawLean.Gruppen.WeitereVertraege
+import AustrianLawLean.Gruppen.WeitereVertraegeListe
 import AustrianLawLean.Gruppen.Wirtschaftsvertraege
 import AustrianLawLean.Gruppen.WirtschaftsvertraegeListe
 import AustrianLawLean.GSchG.Berufung

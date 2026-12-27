@@ -180,6 +180,8 @@ UEBERSICHT_GRUPPEN = [
         ("site/sicherheitsvertraege.md", "sicherheitsvertraege.html", "Polizei, Sicherheit und Katastrophenhilfe: Verträge mit anderen Ländern", "Welche Verträge es mit einem Land über Polizei, Militär, Rettung und Strahlenschutz gibt."),
         ("site/wirtschaftsvertraege.md", "wirtschaftsvertraege.html", "Investitionen, Handel und Wirtschaft: Verträge mit anderen Ländern", "Mit welchem Land es Abkommen über Investitionsschutz, Handel, Marken, Entwicklung und Kredite gibt."),
         ("site/grenzvertraege.md", "grenzvertraege.html", "Grenze, Flüsse und Umwelt: Verträge mit anderen Ländern", "Welche Verträge es mit den Nachbarn über Staatsgrenze, Grenzübergänge, Flüsse und Umwelt gibt."),
+        ("site/konsularvertraege.md", "konsularvertraege.html", "Botschaften, Konsulate und internationale Organisationen", "Konsularverträge je Land und Verträge mit UNO, OPEC und anderen Organisationen."),
+        ("site/weiterevertraege.md", "weiterevertraege.html", "Freundschaft, Kirche, Kriegsfolgen und anderes", "Konkordat, Entschädigung nach den Kriegen, alte Verträge, Amateurfunk und mehr."),
     ]),
     ("Beruf und Organisationen", [
         (None, "koerperschaften.html", "Kammern und Gesellschaften", "Was Gesetze gründen: Kammern, Universitäten, Fonds, GmbHs, mit Anzahl und Gesetz."),

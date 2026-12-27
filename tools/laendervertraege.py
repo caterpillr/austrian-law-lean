@@ -10,7 +10,7 @@ Markdown-Quellen ein. Nur Standardbibliothek.
 Eine weitere Themenseite braucht nur Daten: beim Thema `"seite": "<id>"`, unter `seiten.<id>` Spalten und Einträge, eine
 Markdown-Datei mit `<!-- THEMA_TABELLE <id> -->` (und `<!-- THEMA_MEHRSEITIG <id> -->`, `<!-- THEMA_WEITERE <id> -->`) und die
 Zeile in `UEBERSICHT_GRUPPEN` von `site/build.py`; für die Lean-Daten `seiten.<id>.lean` (Modulname, Spaltennamen, Merkmale).
-Eine Seite kann eine `zusatzspalte` haben (Feld der Einträge, Name, Spalte davor). Ein Eintrag kann `vor` (steht vor der Fundstelle, etwa „Protokoll“) und `nach` (Klammerhinweis dahinter) tragen. Zugeordnet ist einem Thema mit Seite genau, was dort eingetragen ist. Eine Seite kann ein zweites Thema mitführen (`"auf_seite": "<id>"` beim Thema,
+Spalten mit `"org": true` gelten für Verträge mit Organisationen (`<!-- THEMA_ORGANISATIONEN <id> -->`, je Organisation eine Tabelle). Eine Seite kann eine `zusatzspalte` haben (Feld der Einträge, Name, Spalte davor). Ein Eintrag kann `vor` (steht vor der Fundstelle, etwa „Protokoll“) und `nach` (Klammerhinweis dahinter) tragen. Zugeordnet ist einem Thema mit Seite genau, was dort eingetragen ist. Eine Seite kann ein zweites Thema mitführen (`"auf_seite": "<id>"` beim Thema,
 die Verträge stehen dann in `zuordnung`).
 
 Aufruf:
@@ -262,6 +262,9 @@ def thema_tabelle(seite: str) -> str:
                 zeile.setdefault(spalte, []).append((nr, e))
 
     zusatz = s.get("zusatzspalte")
+    spalten = [c for c in s["spalten"] if not c.get("org")]
+    if len(spalten) < len(s["spalten"]):  # Organisationen stehen in eigenen Tabellen (thema_organisationen)
+        je = {a: {n: z for n, z in zeilen.items() if n not in organisationen_namen()} for a, zeilen in je.items()}
 
     def sortiert(eintraege: list) -> list:
         return sorted(eintraege, key=lambda p: (p[1]["fundstelle"][-4:], p[0]))
@@ -273,14 +276,14 @@ def thema_tabelle(seite: str) -> str:
 
     def tabelle(zeilen: dict) -> str:
         kopf = ""
-        for c in s["spalten"]:
+        for c in spalten:
             kopf += f"<th>{html.escape(c['name'])}</th>"
             if zusatz and zusatz["nach"] == c["id"]:
                 kopf += f"<th>{html.escape(zusatz['name'])}</th>"
         reihen = []
         for name, zellen in sorted(zeilen.items(), key=lambda p: sortierung(p[0])):
             tds = ""
-            for c in s["spalten"]:
+            for c in spalten:
                 tds += f"<td>{_zelle(c['id'], sortiert(zellen.get(c['id'], [])))}</td>"
                 if zusatz and zusatz["nach"] == c["id"]:
                     tds += f"<td>{zusatzzelle(zellen)}</td>"
@@ -289,6 +292,42 @@ def thema_tabelle(seite: str) -> str:
                 + "</tbody></table>")
 
     return tabelle(je["land"]) + ("\n\n### Frühere Staaten\n\n" + tabelle(je["frueher"]) if je["frueher"] else "")
+
+
+@functools.cache
+def organisationen_namen() -> frozenset[str]:
+    """Namen aller Organisationen und EU-Einrichtungen (auch als Partner mehrerer)."""
+    d = daten()
+    namen = {e["name"] for e in d["laender"].values() if e["art"] in ("org", "eu")}
+    for e in d["laender"].values():
+        if e["art"] == "mehrere":
+            namen |= {p for p in e["partner"] if p not in {x.get("name") for x in d["laender"].values() if x["art"] in ("land", "frueher")}}
+    return frozenset(namen)
+
+
+def thema_organisationen(seite: str) -> str:
+    """Je Organisation eine Tabelle: was, worum, Fundstelle. Nur Spalten mit `org`. `ort` eines Eintrags nennt den Sitz."""
+    s = daten()["seiten"][seite]
+    vertraege = {g["gesetzesnummer"]: g for g in zweiseitige()}
+    spalten = {c["id"]: c["name"] for c in s["spalten"] if c.get("org")}
+    reihenfolge = list(spalten)
+    je: dict[str, list] = {}
+    for nr, e in s["eintraege"].items():
+        for name in partner(vertraege[nr]):
+            if name in organisationen_namen():
+                for spalte in e["spalten"]:
+                    if spalte in spalten:
+                        je.setdefault(name, []).append((nr, e, spalte))
+    teile = []
+    for name, zeilen in sorted(je.items(), key=lambda p: sortierung(p[0])):
+        orte = list(dict.fromkeys(e["ort"] for _, e, _ in zeilen if e.get("ort")))
+        reihen = "".join(
+            f"<tr><td>{html.escape(spalten[c])}</td><td>{html.escape(e.get('vor', ''))}</td><td>{_zelle(c, [(nr, {**e, 'vor': ''})])}</td></tr>"
+            for nr, e, c in sorted(zeilen, key=lambda z: (reihenfolge.index(z[2]), z[1]["fundstelle"][-4:], z[0])))
+        sitz = f" (Sitz: {html.escape(', '.join(orte))})" if orte else ""
+        teile.append(f'<h3 id="{anker(name).replace("l-", "o-", 1)}">{html.escape(name)}{sitz}</h3>\n'
+                     f'<table class="vertraege-thema"><thead><tr><th>Art</th><th>Worum</th><th>Fundstelle</th></tr></thead><tbody>{reihen}</tbody></table>')
+    return "\n\n".join(teile)
 
 
 def thema_mehrseitig(seite: str) -> str:
@@ -326,8 +365,8 @@ def einsetzen(text: str) -> str:
         marke = f"<!-- VERTRAEGE_{name} -->"
         if marke in text:
             text = text.replace(marke, f())
-    mit = {"TABELLE": thema_tabelle, "MEHRSEITIG": thema_mehrseitig, "WEITERE": thema_weitere}
-    return re.sub(r"<!-- THEMA_(TABELLE|MEHRSEITIG|WEITERE) ([a-z]+) -->", lambda m: mit[m[1]](m[2]), text)
+    mit = {"TABELLE": thema_tabelle, "MEHRSEITIG": thema_mehrseitig, "WEITERE": thema_weitere, "ORGANISATIONEN": thema_organisationen}
+    return re.sub(r"<!-- THEMA_(TABELLE|MEHRSEITIG|WEITERE|ORGANISATIONEN) ([a-z]+) -->", lambda m: mit[m[1]](m[2]), text)
 
 
 # --- Lean: die Einträge jeder Themenseite als Daten -------------------------------------------------
@@ -366,7 +405,8 @@ def lean(seite: str) -> str:
         "",
         f"namespace AustrianLawLean.Gruppen.{c['modul']}",
         "",
-        "/-- Die Partnerstaaten der Liste (auch frühere Staaten). -/",
+        ("/-- Die Partner der Liste (Staaten, auch frühere, und Organisationen). -/" if any(z[3] in organisationen_namen() for z in zeilen)
+         else "/-- Die Partnerstaaten der Liste (auch frühere Staaten). -/"),
         "inductive Staat where",
         *[f"  | {lean_name(n)}" for n in staaten],
         "  deriving DecidableEq, Repr",
