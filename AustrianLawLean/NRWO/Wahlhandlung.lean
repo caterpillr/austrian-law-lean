@@ -1,0 +1,311 @@
+import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Nationalratswahl: Wahlzeit, Wahllokal, Wahlzeugen und Stimmabgabe (§§ 52 bis 73 NRWO 1992)
+
+Fassung: RIS, geltende Fassungen am 27. Dezember 2026 (Nationalrats-Wahlordnung 1992, Gesetzesnummer 10001199): § 52
+(`NOR40250839`), § 53 (`NOR12013950`), § 57 (`NOR40250842`), § 58 (`NOR40021151`), § 61 (`NOR40271265`), § 62
+(`NOR40250845`), § 63 (`NOR40152577`), § 65 (`NOR40250847`), § 66 (`NOR40250848`), § 67 (`NOR40088050`), § 68
+(`NOR40256583`), § 70 (`NOR40250851`), § 71 (`NOR40250852`), § 73 (`NOR40250855`). Quelle aller Zitate:
+Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+§ 52 Abs 2 NRWO 1992: „Das Ende der Wahlzeit darf nicht später als auf 17.00 Uhr festgelegt werden. Die Wahlsprengel,
+Wahllokale, Verbotszonen und die Wahlzeit sind spätestens am achtundzwanzigsten Tag nach dem Stichtag festzusetzen.“
+
+§ 53 Abs 3 NRWO 1992: „(3) Die Bildung von Wahlsprengeln mit weniger als 30 Wählern bedarf der Zustimmung der
+Landeswahlbehörde, die nur gewährt werden darf, wenn das Wahlgeheimnis gewährleistet ist.“
+
+§ 57 Abs 1 NRWO 1992: „Bei Wahlsprengeln von mehr als 500 Wahlberechtigten sind in Wahllokale mindestens zwei Wahlzellen
+aufzustellen.“
+
+§ 58 Abs 1 NRWO 1992: „(1) Im Gebäude des Wahllokals und in einem von der Gemeindewahlbehörde, in Wien vom Magistrat, zu
+bestimmenden Umkreis (Verbotszone) ist am Wahltag jede Art der Wahlwerbung, insbesondere auch durch Ansprachen an die
+Wähler, durch Anschlag oder Verteilen von Wahlaufrufen oder von Kandidatenlisten, ferner jede Ansammlung sowie das Tragen
+von Waffen jeder Art verboten.“
+
+§ 61 Abs 1 NRWO 1992: „(1) Zu jeder örtlichen Wahlbehörde und in jede besondere Wahlbehörde können von jeder Partei, deren
+Landeswahlvorschlag veröffentlicht wurde, zwei wahlberechtigte Wahlzeugen entsendet werden. Die Wahlzeugen sind der
+Bezirkswahlbehörde spätestens am zehnten Tag vor dem Wahltag durch den zustellungsbevollmächtigten Vertreter der Partei oder
+einer von diesem bevollmächtigten Person schriftlich namhaft zu machen. Der Austausch eines Wahlzeugen durch die für die
+Namhaftmachung befugten Personen ist bis zum dritten Tag vor dem Wahltag zulässig.“
+
+§ 66 Abs 1 NRWO 1992: „Wähler mit Körperbehinderungen, Sinnesbehinderungen oder kognitiven Behinderungen dürfen sich von
+einer Person, die sie selbst auswählen können und gegenüber dem Wahlleiter bestätigen müssen, führen und sich bei der
+Wahlhandlung helfen lassen.“
+
+§ 67 Abs 3 NRWO 1992: „(3) Besitzt der Wähler eine Urkunde oder Bescheinigung der in Abs. 2 bezeichneten Art nicht, so ist
+er dennoch zur Abstimmung zuzulassen, wenn er der Mehrheit der Mitglieder der Wahlbehörde persönlich bekannt ist und kein
+Einspruch gemäß § 71 Abs. 1 erhoben wird.“
+
+§ 71 Abs 1 NRWO 1992: „Gegen die Zulassung der Stimmabgabe aus diesem Grund kann von den Mitgliedern der Wahlbehörde, den
+Vertrauenspersonen und den Wahlzeugen sowie von den allenfalls im Wahllokal anwesenden Wählern nur so lange Einspruch erhoben
+werden, als die Person, deren Wahlberechtigung angefochten wird, ihre Stimme nicht abgegeben hat.“
+
+§ 73 Abs 1 NRWO 1992: „haben die Gemeindewahlbehörden, in Wien der Magistrat, spätestens am einundzwanzigsten Tag vor dem
+Wahltag besondere Wahlbehörden einzurichten“.
+
+## Geltungsbeginn
+
+Die §§ 52, 61, 62, 65, 66, 68, 70, 71 und 73 wurden mit dem Wahlrechtsänderungsgesetz 2023 geändert (§ 129 Abs 14, ab
+1. Jänner 2024). Die Funktionen mit `wahltag` oder `stichtag` geben für die Zeit davor `none`; die übrigen (§§ 53, 57, 58,
+67) sind Rechenschritte der heutigen Fassung. § 52 Abs 6 und 7 (Barrierefreiheit, Daten) gelten in zwei Fassungen und sind
+nicht gerechnet.
+
+## Lesarten
+
+* ‚spätestens am … Tag nach dem Stichtag‘ bzw. ‚vor dem Wahltag‘ zählt Tageszahlen; § 123 Abs 1 verschiebt kein Ende.
+* Die Wahlzeit wird in Minuten seit Mitternacht eingegeben; 17.00 Uhr ist noch zulässig.
+* § 57 Abs 1: die Mindestzahl von zwei Zellen gilt „bei Wahlsprengeln von mehr als 500 Wahlberechtigten“; sonst eine.
+* § 67 Abs 3 ist eine zusätzliche Zulassung; mit Ausweis kommt es auf die Bekanntheit nicht an. Ohne Ausweis setzt sie
+  Mehrheit und fehlenden Einspruch voraus.
+* § 66 Abs 2: wer als behindert gilt, ist eine Wertung (‚ohne fremde Hilfe nicht zugemutet‘).
+
+## Rechtsprechung
+
+Abgefragt am 27. Dezember 2026 beim VfGH (`NRWO §67`: 3 Treffer, `§71`: 2).
+
+* VfGH WI-2/96, 28. Juni 1996, zur Nationalratswahl 1995: Eine Person darf auch ein Mitglied der Wahlbehörde als
+  Geleitperson wählen (`hilfeZulaessig` schränkt die Wahl nicht auf bestimmte Personen ein):
+  `ECLI:AT:VFGH:1996:WI2.1996`: »Im übrigen schließt es der Wortlaut des § 66 Abs 1 NRWO 1992 nicht aus, daß sich ein gebrechlicher Wähler ein Mitglied der Wahlbehörde, hier den Wahlleiter, als Geleitperson auswählt.«
+  Die Stimmabgaben mit Hilfe, die entgegen § 66 Abs 3 nicht in der Niederschrift standen, waren eine Rechtswidrigkeit, ohne
+  Auswirkung auf das Ergebnis.
+
+## Befunde
+
+* Wer ohne Ausweis kommt, darf nur wählen, wenn die Mehrheit der Wahlbehörde ihn kennt und niemand Einspruch erhebt
+  (`ohne_ausweis`); nach Abgabe der Stimme ist ein Einspruch nicht mehr möglich (`einspruch_nur_vorher`).
+* Ein Wähler mit Wahlkarte braucht zusätzlich einen Ausweis (`wahlkarte_und_ausweis`), anders als der Wähler im
+  Verzeichnis, für den die Bekanntheit nach § 67 Abs 3 genügen kann.
+
+## Nicht modelliert
+
+* Die Einrichtung der Wahllokale und Wahlzellen (§§ 54, 55, 56, 57 Abs 2 bis 6), die Ordnungsgewalt (§ 62 Abs 4), die
+  Vermerke (§ 69) und die besonderen Sprengel (§§ 72, 74: Ermessen).
+* Die Wahlwerbung außerhalb der Verbotszone und die Waffenverbote nach anderen Gesetzen.
+* @nicht-modelliert 10001199/p53/abs1: Einteilung so, dass höchstens „etwa siebzig“ Wähler in der Stunde abgefertigt werden.
+* @nicht-modelliert 10001199/p53/abs2: Einteilung in Streulagen (Ermessen).
+* @nicht-modelliert 10001199/p63/abs1: Übergabe der Verzeichnisse und Stimmzettel an die Behörde.
+* @nicht-modelliert 10001199/p65/abs2: Legitimation und Niederschrift der Wahlbeobachter.
+* @nicht-modelliert 10001199/p68/abs5: Elektronisches Abstimmungsverzeichnis.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+-- Modultabelle: §§ 52 bis 73 NRWO 1992: Wahlhandlung | `ohne_ausweis`, `einspruch_nur_vorher`, `wahlzeugen_fristen`
+
+namespace AustrianLawLean.NRWO.Wahlhandlung
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- Inkrafttreten der Fassungen des Wahlrechtsänderungsgesetzes 2023: 1. Jänner 2024, als Tageszahl. -/
+def inkrafttreten : Nat := AVG.Fristen.tagNr 2024 1 1
+
+/-! ## Wahlzeit, Sprengel, Zellen (§§ 52, 53, 57) -/
+
+/-- § 52 Abs 2: Das Ende der Wahlzeit (Minuten seit Mitternacht) darf nicht später als 17.00 Uhr sein. `none` vor 2024.
+    @key 10001199/p52/abs2/satz3 -/
+def wahlzeitEndeZulaessig (wahltag minuten : Nat) : Option Bool :=
+  if wahltag < inkrafttreten then none else some (minuten ≤ 17 * 60)
+
+/-- § 52 Abs 2: Sprengel, Lokale, Verbotszonen und Wahlzeit sind „spätestens am achtundzwanzigsten Tag nach dem
+    Stichtag“ festzusetzen.
+    @key 10001199/p52/abs2/satz4 -/
+def festsetzungRechtzeitig (stichtag tag : Nat) : Option Bool :=
+  if stichtag < inkrafttreten then none else some (tag ≤ stichtag + 28)
+
+/-- § 53 Abs 3: Ein Sprengel mit weniger als 30 Wählern braucht die Zustimmung der Landeswahlbehörde, und die darf nur
+    bei gewährleistetem Wahlgeheimnis erteilt werden.
+    @key 10001199/p53/abs3 -/
+def sprengelZulaessig (waehler : Nat) (zustimmung wahlgeheimnis : Bool) : Bool :=
+  30 ≤ waehler || (zustimmung && wahlgeheimnis)
+
+/-- § 57 Abs 1: Mindestzahl der Wahlzellen im Wahllokal.
+    @key 10001199/p57/abs1 -/
+def wahlzellenMindestens (wahlberechtigte : Nat) : Nat := if 500 < wahlberechtigte then 2 else 1
+
+/-- Alle Grenzen beidseitig. -/
+theorem zeit_und_groesse_grenzen (w : Nat) (h : inkrafttreten ≤ w) :
+    wahlzeitEndeZulaessig w (17 * 60) = some true ∧ wahlzeitEndeZulaessig w (17 * 60 + 1) = some false ∧
+    festsetzungRechtzeitig w (w + 28) = some true ∧ festsetzungRechtzeitig w (w + 29) = some false ∧
+    sprengelZulaessig 30 false false = true ∧ sprengelZulaessig 29 false true = false ∧
+    sprengelZulaessig 29 true false = false ∧ sprengelZulaessig 29 true true = true ∧
+    wahlzellenMindestens 500 = 1 ∧ wahlzellenMindestens 501 = 2 := by
+  have h' : ¬ w < inkrafttreten := by omega
+  refine ⟨?_, ?_, ?_, ?_, rfl, rfl, rfl, rfl, rfl, rfl⟩ <;> simp [wahlzeitEndeZulaessig, festsetzungRechtzeitig, h']
+
+example : wahlzeitEndeZulaessig (AVG.Fristen.tagNr 2019 9 29) 1020 = none ∧
+    wahlzeitEndeZulaessig (AVG.Fristen.tagNr 2024 9 29) 1020 = some true := by decide
+
+/-! ## Verbotszone (§ 58) -/
+
+/-- Was § 58 Abs 1 verbietet. -/
+inductive Handlung where
+  | wahlwerbung
+  | ansammlung
+  | waffeTragen
+  deriving DecidableEq, Repr
+
+/-- § 58 Abs 1 und 2: verboten am Wahltag im Gebäude des Wahllokals oder in der Verbotszone; das Waffenverbot gilt nicht für
+    die Dienstwaffen von im Dienst befindlichen Organen des öffentlichen Sicherheitsdienstes und Justizwachebeamten, die sie
+    nach ihren Vorschriften tragen müssen. `none`: außerhalb von Gebäude und Zone oder an einem anderen Tag regelt § 58
+    nichts.
+    @key 10001199/p58/abs1
+    @key 10001199/p58/abs2 -/
+def verboten (amWahltag imGebaeudeOderZone dienstwaffePflicht : Bool) (h : Handlung) : Option Bool :=
+  if !amWahltag || !imGebaeudeOderZone then none
+  else some (match h with
+    | .waffeTragen => !dienstwaffePflicht
+    | _ => true)
+
+/-- Verbotszone: Werbung und Ansammlung sind auch für Sicherheitsorgane nicht ausgenommen; außerhalb regelt § 58 nichts. -/
+theorem verbotszone_faelle :
+    verboten true true true .waffeTragen = some false ∧ verboten true true false .waffeTragen = some true ∧
+    verboten true true true .wahlwerbung = some true ∧ verboten true true false .ansammlung = some true ∧
+    verboten false true false .wahlwerbung = none ∧ verboten true false false .wahlwerbung = none := by decide
+
+/-- §§ 58 Abs 3, 62 Abs 3, 64 Abs 2, 66 Abs 4 und 77 Abs 2: Geldstrafe bis 218 Euro, Ersatzfreiheitsstrafe bis zwei Wochen.
+    @key 10001199/p58/abs3
+    @key 10001199/p62/abs3 -/
+def strafeImRahmen (cent ersatzTage : Nat) : Bool := cent ≤ 21800 && ersatzTage ≤ 14
+
+example : strafeImRahmen 21800 14 = true ∧ strafeImRahmen 21801 14 = false ∧ strafeImRahmen 21800 15 = false := by
+  decide
+
+/-! ## Wahlzeugen und besondere Wahlbehörden (§§ 61, 73) -/
+
+/-- § 61 Abs 1: höchstens zwei Wahlzeugen je Partei und Wahlbehörde, wahlberechtigt, nur für Parteien mit veröffentlichtem
+    Landeswahlvorschlag; namhaft gemacht „spätestens am zehnten Tag vor dem Wahltag“ durch den Vertreter oder einen
+    Bevollmächtigten, schriftlich. `none` vor 2024.
+    @key 10001199/p61/abs1 -/
+def wahlzeugeZulaessig (wahltag tag : Nat) (lwvVeroeffentlicht wahlberechtigt befugtSchriftlich : Bool)
+    (bereitsBenannt : Nat) : Option Bool :=
+  if wahltag < inkrafttreten then none
+  else some (lwvVeroeffentlicht && wahlberechtigt && befugtSchriftlich && bereitsBenannt < 2 && tag + 10 ≤ wahltag)
+
+/-- § 61 Abs 1: Austausch eines Wahlzeugen „bis zum dritten Tag vor dem Wahltag“.
+    @key 10001199/p61/abs1 -/
+def austauschZulaessig (wahltag tag : Nat) (befugt : Bool) : Option Bool :=
+  if wahltag < inkrafttreten then none else some (befugt && tag + 3 ≤ wahltag)
+
+/-- § 73 Abs 1: Die besonderen Wahlbehörden sind „spätestens am einundzwanzigsten Tag vor dem Wahltag“ einzurichten.
+    @key 10001199/p73/abs1 -/
+def besondereBehoerdeRechtzeitig (wahltag tag : Nat) : Option Bool :=
+  if wahltag < inkrafttreten then none else some (tag + 21 ≤ wahltag)
+
+/-- Alle Fristen des § 61 und des § 73 beidseitig, und die Höchstzahl. -/
+theorem wahlzeugen_fristen (w : Nat) (h : inkrafttreten ≤ w) (h21 : 22 ≤ w) :
+    wahlzeugeZulaessig w (w - 10) true true true 1 = some true ∧
+    wahlzeugeZulaessig w (w - 9) true true true 1 = some false ∧
+    wahlzeugeZulaessig w (w - 10) true true true 2 = some false ∧
+    wahlzeugeZulaessig w (w - 10) false true true 0 = some false ∧
+    austauschZulaessig w (w - 3) true = some true ∧ austauschZulaessig w (w - 2) true = some false ∧
+    besondereBehoerdeRechtzeitig w (w - 21) = some true ∧ besondereBehoerdeRechtzeitig w (w - 20) = some false := by
+  have h' : ¬ w < inkrafttreten := by omega
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    simp [wahlzeugeZulaessig, austauschZulaessig, besondereBehoerdeRechtzeitig, h'] <;> omega
+
+example : wahlzeugeZulaessig (AVG.Fristen.tagNr 2024 9 29) (AVG.Fristen.tagNr 2024 9 19) true true true 0 = some true ∧
+    austauschZulaessig (AVG.Fristen.tagNr 2019 9 29) 0 true = none := by decide
+
+/-! ## Zutritt, Hilfe, Identität (§§ 65, 66, 67, 70, 71) -/
+
+/-- Wer in das Wahllokal darf (§ 65 Abs 1). -/
+inductive Person where
+  /-- Wahlbehörde, Hilfskräfte, Vertrauenspersonen, Wahlzeugen. -/
+  | wahlbehoerdeOderZeuge
+  /-- Wähler; `abgestimmt`: die Stimme ist abgegeben. -/
+  | waehler (abgestimmt : Bool)
+  /-- Erforderliche Begleitperson eines Wählers. -/
+  | begleitperson
+  /-- Wer verwendete Briefwahlkarten abgibt. -/
+  | briefwahlkartenAbgabe
+  /-- Ordnungsorgane, soweit erforderlich, und akkreditierte Wahlbeobachter. -/
+  | ordnungOderAkkreditiert
+  | sonstige
+  deriving DecidableEq, Repr
+
+/-- § 65 Abs 1: Zutritt zum Wahllokal. Ein Wähler hat es nach der Stimmabgabe „sofort zu verlassen“.
+    @key 10001199/p65/abs1 -/
+def zutritt (wahltag : Nat) (p : Person) : Option Bool :=
+  if wahltag < inkrafttreten then none
+  else some (match p with
+    | .waehler abgestimmt => !abgestimmt
+    | .sonstige => false
+    | _ => true)
+
+/-- § 66 Abs 1 und 3: Hilfe durch eine Begleitperson: nur bei Behinderung (`behindert`: die Ausfüllung ist ohne fremde Hilfe
+    nicht zumutbar, § 66 Abs 2), mit selbst gewählter und dem Wahlleiter bestätigter Person. Wer nur als Vertreter,
+    etwa Erwachsenenvertreter, handelt, ohne gewählt und bestätigt zu sein, darf nicht. `none` vor 2024.
+    @key 10001199/p66/abs1
+    @key 10001199/p66/abs2
+    @key 10001199/p66/abs3 -/
+def hilfeZulaessig (wahltag : Nat) (behindert : Wertung) (selbstGewaehlt bestaetigt : Bool) : Option Wertung :=
+  if wahltag < inkrafttreten then none
+  else some (if selbstGewaehlt && bestaetigt then behindert else .nein)
+
+/-- Ohne eigene Wahl und Bestätigung nie, auch nicht für Vertreter. -/
+theorem hilfe_nur_gewaehlt (w : Nat) (h : inkrafttreten ≤ w) (b : Wertung) (s : Bool) :
+    hilfeZulaessig w b false s = some .nein ∧ hilfeZulaessig w b s false = some .nein := by
+  have h' : ¬ w < inkrafttreten := by omega
+  cases s <;> simp [hilfeZulaessig, h']
+
+example : hilfeZulaessig (AVG.Fristen.tagNr 2024 9 29) .ja true true = some .ja ∧
+    hilfeZulaessig (AVG.Fristen.tagNr 2024 9 29) .offen true true = some .offen ∧
+    hilfeZulaessig (AVG.Fristen.tagNr 2019 9 29) .ja true true = none := by decide
+example : zutritt (AVG.Fristen.tagNr 2024 9 29) (.waehler false) = some true ∧
+    zutritt (AVG.Fristen.tagNr 2024 9 29) (.waehler true) = some false ∧
+    zutritt (AVG.Fristen.tagNr 2024 9 29) .sonstige = some false ∧
+    zutritt (AVG.Fristen.tagNr 2024 9 29) .begleitperson = some true := by decide
+
+/-- § 67 Abs 1 und 3, § 71 Abs 1: Zulassung zur Stimmabgabe nach der Identität: mit Ausweis; ohne Ausweis, wenn die
+    Mehrheit der Wahlbehörde die Person kennt und kein Einspruch erhoben wird. Ergeben sich Zweifel, entscheidet nach § 71
+    Abs 1 die Wahlbehörde.
+    @key 10001199/p67/abs1
+    @key 10001199/p67/abs3 -/
+def identitaetZugelassen (ausweis mehrheitBekannt einspruch : Bool) : Bool :=
+  ausweis || (mehrheitBekannt && !einspruch)
+
+/-- § 71 Abs 1: Ein Einspruch gegen die Zulassung ist nur so lange möglich, als die Stimme nicht abgegeben ist.
+    @key 10001199/p71/abs1/satz2 -/
+def einspruchZulaessig (wahltag : Nat) (stimmeAbgegeben : Bool) : Option Bool :=
+  if wahltag < inkrafttreten then none else some (!stimmeAbgegeben)
+
+/-- Ohne Ausweis nur mit Bekanntheit und ohne Einspruch. -/
+theorem ohne_ausweis :
+    identitaetZugelassen false true false = true ∧ identitaetZugelassen false true true = false ∧
+    identitaetZugelassen false false false = false ∧ identitaetZugelassen true false true = true := by decide
+
+/-- Für jeden Wahltag ab 2024: Nach der Stimmabgabe gibt es keinen Einspruch mehr. -/
+theorem einspruch_nur_vorher (w : Nat) (h : inkrafttreten ≤ w) :
+    einspruchZulaessig w false = some true ∧ einspruchZulaessig w true = some false := by
+  have h' : ¬ w < inkrafttreten := by omega
+  simp [einspruchZulaessig, h']
+
+example : einspruchZulaessig (AVG.Fristen.tagNr 2019 9 29) false = none := by decide
+
+/-- § 70 Abs 1 und 2: Wähler mit Wahlkarte brauchen die Wahlkarte und zusätzlich einen Ausweis.
+    @key 10001199/p70/abs1 -/
+def wahlkartenwaehlerZugelassen (wahltag : Nat) (wahlkarte ausweis : Bool) : Option Bool :=
+  if wahltag < inkrafttreten then none else some (wahlkarte && ausweis)
+
+/-- Anders als im Verzeichnis: ohne Ausweis nie mit Wahlkarte. -/
+theorem wahlkarte_und_ausweis (w : Nat) (h : inkrafttreten ≤ w) :
+    wahlkartenwaehlerZugelassen w true false = some false ∧ identitaetZugelassen false true false = true := by
+  have h' : ¬ w < inkrafttreten := by omega
+  simp [wahlkartenwaehlerZugelassen, identitaetZugelassen, h']
+
+/-- § 68 Abs 3: Wer sich beim Ausfüllen verschreibt, erhält auf Verlangen einen weiteren Stimmzettel.
+    @key 10001199/p68/abs3 -/
+def weitererStimmzettel (fehlerUnterlaufen verlangt : Bool) : Bool := fehlerUnterlaufen && verlangt
+
+example : weitererStimmzettel true true = true ∧ weitererStimmzettel true false = false ∧
+    weitererStimmzettel false true = false := by decide
+
+/-- § 63 Abs 3: Zuerst stimmen Behörde, Hilfskräfte, Vertrauenspersonen und Wahlzeugen; wer in einem anderen Sprengel
+    eingetragen ist, nur mit Wahlkarte vor der Behörde, bei der er Dienst verrichtet.
+    @key 10001199/p63/abs3 -/
+def dienstleistendeStimmtHier (imEigenenSprengel wahlkarte : Bool) : Bool := imEigenenSprengel || wahlkarte
+
+example : dienstleistendeStimmtHier false false = false ∧ dienstleistendeStimmtHier false true = true := by decide
+
+end AustrianLawLean.NRWO.Wahlhandlung
