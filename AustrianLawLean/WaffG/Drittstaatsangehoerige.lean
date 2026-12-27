@@ -40,7 +40,8 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 ## Nicht modelliert
 
 * Wann man die Aufenthaltstitel bekommt (Niederlassungs- und Aufenthaltsgesetz) und wann ein Aufenthalt rechtmäßig ist (§ 31 FPG).
-* Ob § 11a auch auf Schießstätten gilt; siehe `WaffG.SportschuetzeUndSchiessstaette`.
+* Ausnahmen für bestimmte Personen (§ 47), etwa für Dienstwaffen, für Waffen nach völkerrechtlichen Vereinbarungen und für Beschäftigte im Waffengewerbe.
+* Ob § 11a auch auf Schießstätten gilt (offen); siehe `WaffG.SportschuetzeUndSchiessstaette`.
 * Regeln für Reisende mit Waffen (§§ 36 bis 40) und die Strafen (§§ 50, 51).
 
 Keine Rechtsauskunft. Siehe README.

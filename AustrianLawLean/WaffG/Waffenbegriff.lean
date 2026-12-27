@@ -19,19 +19,20 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 
 * **VwGH 2005/03/0068** (Dokumentnummer `JWR_2005030068_20060912X02`): Es kommt »auf die objektive Zweckwidmung an«. Ein Schlachtschussapparat ist deshalb keine Waffe, auch wenn man damit verletzen kann.
 * **OGH RS0122916** (zuletzt 15 Os 85/25a, 10. September 2025): Beim Raub nach § 143 StGB gilt ein weiterer Waffenbegriff. Dort zählen auch Gegenstände, die Waffen »nach ihrer Anwendbarkeit und Wirkung gleichkommen«.
-* **OGH RS0081899:** »Eine zum Verfeuern von Platzpatronen eingerichtete Schreckschusspistole ist eine Waffe«. **OGH RS0081888** zur Gaspistole: Waffe, aber keine Schusswaffe (zum Waffengesetz 1967).
+* **OGH RS0081899** (zum alten Waffengesetz)**:** »Eine zum Verfeuern von Platzpatronen eingerichtete Schreckschusspistole ist eine Waffe«. **OGH RS0081888** zur Gaspistole: Waffe, aber keine Schusswaffe (zum Waffengesetz 1967).
 * **VwGH 2013/03/0103** (Dokumentnummer `JWR_2013030103_20131128X04`): Auch auf ein Gewehr, das nicht funktioniert, sind »die Bestimmungen des WaffG 1996 anzuwenden«.
 * **OGH RS0081951:** »Eine Maschinenpistole mit einer Länge von 61 cm ist keine Faustfeuerwaffe.«
 * **LVwG Tirol LVwG-2023/26/0072-4** (`ECLI:AT:LVWGTI:2023:LVwG.2023.26.0072.4`): Eine Druckluftfederpistole ist »kein Spielzeug«, sondern eine Schusswaffe. »Die Stahlkugelmunition selbst fällt nicht unter die Bestimmungen des WaffG.«
 * **VwGH Ra 2024/03/0017** (`ECLI:AT:VWGH:2025:RA2024030017.L05`): Die Pflicht zur sicheren Verwahrung erfasst eine Schreckschusswaffe nach § 3b nicht. Wer sie sorglos liegen lässt, kann trotzdem als nicht verlässlich gelten.
+* **LVwG Niederösterreich LVwG-AV-1270/001-2019** (`ECLI:AT:LVWGNI:2021:LVwG.AV.1270.001.2019`): Ein Pfefferspray ist »jedenfalls als Waffe« anzusehen, auch wenn man ihn Tierabwehrspray nennt.
 
 ## Befunde
 
 * **Pfefferspray ist eine Waffe** (`waffg_waffe_bestimmung`), aber keine Schusswaffe (`waffg_pfefferspray_keine_schusswaffe`). Ein Küchenmesser ist keine, auch wenn jemand damit droht.
 * **Ein Griffstück zählt wie eine ganze Pistole** (`waffg_teile`), wenn es verwendbar ist. Eine Schraube oder ein Magazin nicht.
 * **Kaputt reicht nicht** (`waffg_kaputt_reicht_nicht`): Eine defekte Schusswaffe bleibt eine Schusswaffe. Auch eine deaktivierte bleibt es in der Regel, sie fällt dann in Kategorie C.
-* **Schreckschusspistolen** (`waffg_schreckschuss`): Ob sie als Schusswaffe gelten, hängt am 14. September 2018 und an den Vorgaben der EU.
-* **Ein Umbau macht nichts milder** (`waffg_umbau_nie_milder`): Eine verbotene Waffe bleibt verboten, auch wenn sie nachher weniger kann.
+* **Schreckschusspistolen** (`waffg_schreckschuss`): Wer sie ab dem 14. September 2018 ohne die Vorgaben der EU herstellt oder einführt, hat eine Schusswaffe. Ältere sind es auch, wenn sie wie eine Schusswaffe aussehen und sich umbauen lassen.
+* **Ein Umbau macht nichts milder** (`waffg_umbau_nie_milder`): Eine verbotene Waffe bleibt verboten, auch wenn sie nachher weniger kann. Nur wer sie nach § 42b deaktivieren lässt, bekommt eine mildere Kategorie.
 * **Leere Hülsen, Bleikugeln und Knallpatronen sind keine Munition** (`waffg_munition`).
 
 ## Auslegung
@@ -44,13 +45,17 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung ab 28. April 2026 wieder. Davor nannte § 2 Abs 2 Griffstücke nicht, und Bestandteile zählten nur, wenn sie beim Schuss unter Gasdruck stehen. Wer solche Teile schon hatte, findet die Übergangsregeln in § 58 Abs 23 bis 28.
+* Das Modell gibt die geltende Fassung ab 28. April 2026 wieder. Davor nannte § 2 Abs 2 Griffstücke nicht, und Bestandteile zählten nur, wenn sie beim Schuss unter Gasdruck stehen. Neu ist auch, dass umbaubare Gegenstände als Schusswaffe gelten (§ 2 Abs 4 Satz 1 und 2). Wer solche Teile schon hatte, findet die Übergangsregeln in § 58 Abs 23 bis 28.
 
 ## Nicht modelliert
 
 * Ob ein bestimmter Gegenstand seinem Wesen nach eine Waffe ist. Das ist eine Eingabe.
 * Der Inhalt der Kriegsmaterialverordnung und des Kriegsmaterialgesetzes sowie der technischen Vorgaben der EU.
 * Wie eine Waffe deaktiviert und gekennzeichnet wird (§ 42b), die Pflicht zur Meldung von Salutwaffen und Teilen (§ 58) und die minderwirksamen Waffen (§ 45).
+
+@nicht-modelliert p2/abs1/z1: Kategorie A, gerechnet in `WaffG.Kategorien`
+@nicht-modelliert p2/abs1/z2: Kategorie B, gerechnet in `WaffG.Kategorien`
+@nicht-modelliert p2/abs1/z3: Kategorie C, gerechnet in `WaffG.Kategorien`
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -117,8 +122,9 @@ inductive Ding where
   | umbaubar (siehtAusWieSchusswaffe geeignetZumUmbau : Wertung)
   /-- Frühere Schusswaffe, umgebaut nur für Knallpatronen, Gas oder Flüssigkeit (§ 3a). -/
   | salutwaffe
-  /-- Von Anfang an nur für Knallpatronen, Gas oder Flüssigkeit erzeugt (§ 3b). `seit`: in der EU hergestellt oder in die EU eingeführt am. `entsprichtEu`: hält die technischen Vorgaben der EU gegen den Umbau ein. -/
-  | schreckschuss (seit : Datum) (entsprichtEu : Bool)
+  /-- Von Anfang an nur für Knallpatronen, Gas oder Flüssigkeit erzeugt (§ 3b). `seit`: in der EU hergestellt oder in die EU eingeführt am. `entsprichtEu`: hält die technischen Vorgaben der EU gegen den Umbau ein.
+      `umbau`: sieht wie eine Schusswaffe aus und lässt sich umbauen (§ 2 Abs 4). -/
+  | schreckschuss (seit : Datum) (entsprichtEu : Bool) (umbau : Wertung)
   deriving DecidableEq, Repr
 
 /-- Ab diesem Tag gelten für Schreckschusswaffen die technischen Vorgaben der EU (§ 3b Abs 2). -/
@@ -138,7 +144,7 @@ def Ding.alsSchusswaffe : Ding → Wertung
   | .deaktiviert schwereWaffe => ofBool (!schwereWaffe)
   | .umbaubar aussehen eignung => und aussehen eignung
   | .salutwaffe => ja
-  | .schreckschuss seit entspricht => ofBool (!Datum.lt seit stichtagSchreckschuss && !entspricht)
+  | .schreckschuss seit entspricht umbau => oder (ofBool (!Datum.lt seit stichtagSchreckschuss && !entspricht)) umbau
 
 /-- § 3: Ist die Schusswaffe eine Faustfeuerwaffe? Es zählt die ganze Waffe, nicht nur der Lauf.
     `treibmittel`: Ein verbrennendes Treibmittel treibt das Geschoss an, nicht Druckluft oder CO2.
@@ -147,19 +153,16 @@ def faustfeuerwaffe (treibmittel : Bool) (laengeMm : Nat) : Bool := treibmittel 
 
 /-! ### Umbau (§ 2 Abs 4) -/
 
-/-- § 2 Abs 1: Die drei Kategorien nach ihrer Strenge, A vor B vor C.
-    * @key p2/abs1/z1
-    * @key p2/abs1/z2
-    * @key p2/abs1/z3 -/
+/-- Die drei Kategorien nach ihrer Strenge, A vor B vor C. -/
 def strenge : Kategorie → Nat
   | .a => 2
   | .b => 1
   | .c => 0
 
-/-- § 2 Abs 4 Satz 3 und 4: Kategorie nach einem Umbau. Sie steigt mit, sinkt aber nicht.
+/-- § 2 Abs 4 Satz 3 und 4: Kategorie nach einem Umbau. Sie steigt mit, sinkt aber nicht, außer die Waffe wird nach § 42b deaktiviert.
     * @key p2/abs4/satz3-4 -/
-def nachUmbau (vorher nachher : Kategorie) : Kategorie :=
-  if strenge vorher < strenge nachher then nachher else vorher
+def nachUmbau (deaktivierung : Bool) (vorher nachher : Kategorie) : Kategorie :=
+  if deaktivierung || strenge vorher < strenge nachher then nachher else vorher
 
 /-! ### Munition und Kriegsmaterial (§§ 4, 5) -/
 
@@ -241,10 +244,11 @@ theorem waffg_umbaubar :
     (Ding.umbaubar ja offen).alsSchusswaffe = offen := by
   decide
 
-/-- Befund: Eine Schreckschusspistole ist nur dann eine Schusswaffe, wenn sie ab dem 14. September 2018 kam und die EU-Vorgaben nicht einhält. Eine Salutwaffe bleibt immer eine. -/
+/-- Befund: Eine Schreckschusspistole gilt als Schusswaffe, wenn sie ab dem 14. September 2018 kam und die EU-Vorgaben nicht einhält. Ist sie umbaubar, gilt sie auch sonst als eine. Eine Salutwaffe bleibt immer eine. -/
 theorem waffg_schreckschuss :
-    (Ding.schreckschuss ⟨2018, 9, 14⟩ false).alsSchusswaffe = ja ∧ (Ding.schreckschuss ⟨2018, 9, 13⟩ false).alsSchusswaffe = nein ∧
-    (Ding.schreckschuss ⟨2024, 1, 1⟩ true).alsSchusswaffe = nein ∧ (Ding.schreckschuss ⟨1995, 12, 31⟩ false).alsSchusswaffe = nein ∧
+    (Ding.schreckschuss ⟨2018, 9, 14⟩ false nein).alsSchusswaffe = ja ∧ (Ding.schreckschuss ⟨2018, 9, 13⟩ false nein).alsSchusswaffe = nein ∧
+    (Ding.schreckschuss ⟨2024, 1, 1⟩ true nein).alsSchusswaffe = nein ∧ (Ding.schreckschuss ⟨1995, 12, 31⟩ false nein).alsSchusswaffe = nein ∧
+    (Ding.schreckschuss ⟨2010, 1, 1⟩ false ja).alsSchusswaffe = ja ∧ (Ding.schreckschuss ⟨2010, 1, 1⟩ false offen).alsSchusswaffe = offen ∧
     Ding.salutwaffe.alsSchusswaffe = ja := by
   decide
 
@@ -258,16 +262,16 @@ theorem waffg_faustfeuerwaffe_grenze :
     faustfeuerwaffe true 600 = true ∧ faustfeuerwaffe true 601 = false ∧ faustfeuerwaffe false 200 = false := by
   decide
 
-/-- Befund: Ein Umbau macht die Kategorie nie milder. -/
+/-- Befund: Ein Umbau macht die Kategorie nie milder, solange er keine Deaktivierung ist. -/
 theorem waffg_umbau_nie_milder (vorher nachher : Kategorie) :
-    strenge vorher ≤ strenge (nachUmbau vorher nachher) ∧ strenge nachher ≤ strenge (nachUmbau vorher nachher) := by
+    strenge vorher ≤ strenge (nachUmbau false vorher nachher) ∧ strenge nachher ≤ strenge (nachUmbau false vorher nachher) := by
   cases vorher <;> cases nachher <;> decide
 
 /-- Eine vollautomatische Waffe bleibt in Kategorie A, wenn sie nur noch halbautomatisch schießt. Aus B wird A, wenn sie nach dem Umbau verboten ist. Nur die Deaktivierung führt zu C. -/
 theorem waffg_umbau_beispiele :
-    nachUmbau .a (kategorie { halbautomatisch := true, zentralfeuer := true, magazin := 10 }) = .a ∧
-    nachUmbau (kategorie { halbautomatisch := true, zentralfeuer := true, magazin := 10 }) (kategorie { sonstigeVerbotsmerkmale := true }) = .a ∧
-    nachUmbau .c .b = .b ∧ nachUmbau .c .c = .c ∧ kategorie { sonstigeVerbotsmerkmale := true, deaktiviert := true } = .c := by
+    nachUmbau false .a (kategorie { halbautomatisch := true, zentralfeuer := true, magazin := 10 }) = .a ∧
+    nachUmbau false (kategorie { halbautomatisch := true, zentralfeuer := true, magazin := 10 }) (kategorie { sonstigeVerbotsmerkmale := true }) = .a ∧
+    nachUmbau false .c .b = .b ∧ nachUmbau false .c .c = .c ∧ nachUmbau true .a .c = .c ∧ nachUmbau false .a .c = .a ∧ kategorie { sonstigeVerbotsmerkmale := true, deaktiviert := true } = .c := by
   decide
 
 /-- Befund: Eine Bleikugel oder leere Hülse ist keine Munition, eine Knallpatrone auch nicht. -/
