@@ -14,6 +14,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ARG/SchichtUndErsatzruhe5.lean",
+        "AustrianLawLean/ARG/SonntagsarbeitGruende10.lean",
         "AustrianLawLean/ARG/Wochenruhe.lean",
         "AustrianLawLean/Faelle/UrlaubUeberstunden.lean"
       ]
@@ -42,6 +44,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ARG/SchichtUndErsatzruhe5.lean",
         "AustrianLawLean/ARG/Wochenruhe.lean",
         "AustrianLawLean/Faelle/UrlaubUeberstunden.lean"
       ]
@@ -57,6 +60,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ARG/Feiertage.lean",
+        "AustrianLawLean/ARG/SchichtUndErsatzruhe5.lean",
         "AustrianLawLean/BAO/Zahlungsfolgen.lean",
         "AustrianLawLean/EStG/BetrieblicheMeldung.lean",
         "AustrianLawLean/Faelle/Adventsgeschaeft.lean",
@@ -77,6 +81,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ARG/Feiertage.lean",
+        "AustrianLawLean/ARG/SchichtUndErsatzruhe5.lean",
         "AustrianLawLean/Faelle/UrlaubUeberstunden.lean"
       ]
     },
@@ -106,6 +111,240 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/FeiertagsruheG/Feiertage.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40243255",
+      "hash": "sha256:2cfe7ec175f3d8af64f7412bbe24d56ab3ed6132f3fec3084f8c88c4180834a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/ArbeitsruheGeltung1.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40115229",
+      "hash": "sha256:72600cd081749c799a65276bd7d0795d251304aa825ddd6a4a4183d766a7127f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/ArbeitsruheGeltung1.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40196093",
+      "hash": "sha256:59ce900af6b47ea3b3eded68b50c76f6321448fedb99242dafda9c8f9a74d2a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/SonntagsarbeitGruende10.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "10a",
+      "dokumentnummer": "NOR12113678",
+      "hash": "sha256:9f4e7453dee9029cfbe757841062bdb8ffdad8e462f4f9b1edb09e8a136282b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/SonntagsarbeitGruende10.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40196094",
+      "hash": "sha256:85964ba987947d7a9ecb52cfa22a7587b4edf19dc097016acafbce3f0d6330c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/SonntagsarbeitGruende10.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40196095",
+      "hash": "sha256:029bfd676ef957b82a8e02593d1f8fda2f16d943c817cc25293fef7c360a56b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/SonntagsarbeitGruende10.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "NOR12113679",
+      "hash": "sha256:702b741983c127af7f1d9ca7c4ec7cab7699d72feb8cc247e3fb02d349d97a17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/SonntagsarbeitGruende10.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12100002",
+      "hash": "sha256:b0843a50799e7873693dd7ee934392238ba1612fba3f10982d0e4c87a75075f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/SonntagsarbeitGruende10.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40243260",
+      "hash": "sha256:4bea74b640c3cf9323194d95296ff5a8813062b042a237b411dff933260de219",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/SonntagsarbeitGruende10.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40243256",
+      "hash": "sha256:0ad8b02cd367f8c9393c1f527b6954e6481a1b52a404143c94fd2cbad16a8d35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/SchichtUndErsatzruhe5.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "NOR12113677",
+      "hash": "sha256:d79857c62ea0d644664f5ce9391de1673e07e43f81863c7c4dcf6ce475636213",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/SchichtUndErsatzruhe5.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12099996",
+      "hash": "sha256:cb8f0bad70ceb89dac8249bcb8788ccb5cf372dc026f8325ff28466f4a0c6537",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/SchichtUndErsatzruhe5.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "12b",
+      "dokumentnummer": "NOR40243258",
+      "hash": "sha256:34f634913e16e6a3d5fc3b81a7fd39ea3ea7d518a65270ef88ad1ce4536778ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/BetriebsvereinbarungAusnahme12b.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40243259",
+      "hash": "sha256:3a25c1fe06f90897cafe2728e0d67e5eec99c54704cbb423c3c682d430a174f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/BetriebsvereinbarungAusnahme12b.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "NOR40042425",
+      "hash": "sha256:e7dc7bea685857fc8de8d843c5d3b87f1c2a98d563a7dc25a8bd0044a562af57",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/BetriebsvereinbarungAusnahme12b.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40022361",
+      "hash": "sha256:99503f6ad81d1aca504dca472fe53e2f26b2c52dd356b0dd4e97bff333fb64e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/MaerkteMessen16.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40196096",
+      "hash": "sha256:3d40ecc4067b4e82208d94e367670019140f631fac491ddc7907109301825069",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/MaerkteMessen16.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40081020",
+      "hash": "sha256:c08d66f0640494f25b49628b2b61333520837414e0371295a4e2f432b315788d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ARG/MaerkteMessen16.lean"
       ]
     }
   ],

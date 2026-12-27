@@ -75,8 +75,9 @@ RS0058728).
 
 ## Nicht modelliert
 
-* Die Ausnahmen von der Feiertagsruhe (§§ 10 bis 18 ARG), die Feiertagsruhe in durchlaufenden
-  mehrschichtigen Betrieben (§ 7 Abs 5), die Anrechnung auf die Wochenruhe (§ 7 Abs 4), Feiertage nach
+* Die Ausnahmen von der Feiertagsruhe (§§ 10 bis 18 ARG, `ARG.SonntagsarbeitGruende10`), die Feiertagsruhe in
+  durchlaufenden mehrschichtigen Betrieben (§ 7 Abs 5) und die Anrechnung auf die Wochenruhe (§ 7 Abs 4; beide in
+  `ARG.SchichtUndErsatzruhe5`), Feiertage nach
   Kollektivvertrag oder Landesrecht (etwa Landesfeiertage), Karfreitag und 24. Dezember als bezahlte
   Tage nach Kollektivvertrag, Entlohnung nach Kollektivvertrag (Abs 4).
 * Die Höhe des Feiertagsentgelts bei Ersatzruhe (§ 9 Abs 1 mit § 6) und die Berechnung der Arbeitstage
@@ -110,7 +111,8 @@ def osterTag (j : Nat) : Tag :=
 /-- § 7 Abs 2 ARG: die dreizehn Feiertage des Jahres `j` als Tageszahlen: Neujahr, Heilige Drei Könige,
     Ostermontag, Staatsfeiertag, Christi Himmelfahrt (39 Tage nach Ostern), Pfingstmontag (50 Tage nach
     Ostern), Fronleichnam (60 Tage nach Ostern), Mariä Himmelfahrt, Nationalfeiertag, Allerheiligen, Mariä
-    Empfängnis, Weihnachten, Stephanstag. -/
+    Empfängnis, Weihnachten, Stephanstag.
+    @key 10008541/p7/abs2/satz1 -/
 def feiertage (j : Nat) : List Tag :=
   [ tagNr j 1 1, tagNr j 1 6, osterTag j + 1, tagNr j 5 1, osterTag j + 39, osterTag j + 50,
     osterTag j + 60, tagNr j 8 15, tagNr j 10 26, tagNr j 11 1, tagNr j 12 8, tagNr j 12 25,
@@ -133,19 +135,22 @@ inductive Ruhe where
   deriving DecidableEq, Repr
 
 /-- § 7 Abs 1 und 7: An einem Feiertag gilt die Feiertagsruhe, fällt er auf einen Sonntag, gelten die
-    §§ 3 bis 5; ein Sonntag allein bringt die Wochenendruhe. -/
+    §§ 3 bis 5; ein Sonntag allein bringt die Wochenendruhe.
+    @key 10008541/p7/abs7 -/
 def ruhe (d : Datum) : Ruhe :=
   if istSonntag d then .wochenendruhe
   else if istFeiertag d then .feiertagsruhe
   else .keine
 
 /-- § 7 Abs 1: Die 24 Stunden Feiertagsruhe beginnen frühestens um 0 Uhr und spätestens um 6 Uhr des
-    Feiertages (`beginnMinute` Minuten ab 0 Uhr des Feiertages) und dauern mindestens 24 Stunden. -/
+    Feiertages (`beginnMinute` Minuten ab 0 Uhr des Feiertages) und dauern mindestens 24 Stunden.
+    @key 10008541/p7/abs1 -/
 def feiertagsruheOk (beginnMinute dauerMinuten : Nat) : Bool :=
   decide (beginnMinute ≤ 6 * 60) && decide (24 * 60 ≤ dauerMinuten)
 
 /-- § 7 Abs 6: Ein Zeitausgleich für die Normalarbeitszeit an Feiertagen muss einen Kalendertag oder
-    mindestens 36 Stunden umfassen. -/
+    mindestens 36 Stunden umfassen.
+    @key 10008541/p7/abs6 -/
 def zeitausgleichZulaessig (umfasstKalendertag : Bool) (stunden : Nat) : Bool :=
   umfasstKalendertag || decide (36 ≤ stunden)
 
@@ -154,7 +159,8 @@ def zeitausgleichZulaessig (umfasstKalendertag : Bool) (stunden : Nat) : Bool :=
     (`entgeltOhneFeiertag`: Entgelt, das ohne den Feiertag gebührt hätte, § 9 Abs 2) und, wer an einem
     Feiertag arbeitet, zusätzlich das Entgelt für die geleistete Arbeit (`arbeitsentgelt`), außer es wird
     Zeitausgleich nach § 7 Abs 6 vereinbart (Abs 5) oder der Feiertag fällt auf einen Sonntag (RS0133338,
-    § 7 Abs 7). -/
+    § 7 Abs 7).
+    @key 10008541/p9/abs5 -/
 def feiertagsentgelt (d : Datum) (entgeltOhneFeiertag arbeitsentgelt : Nat) (gearbeitet zeitausgleich : Bool) :
     Option Nat :=
   if istFeiertag d then
@@ -163,7 +169,9 @@ def feiertagsentgelt (d : Datum) (entgeltOhneFeiertag arbeitsentgelt : Nat) (gea
   else none
 
 /-- § 9 Abs 3: Feiertagsentgelt in Cent je Tag bei leistungsbezogenem Entgelt: der Durchschnitt der Wochenentgelte
-    der letzten 13 voll gearbeiteten Wochen (Cent, jüngste zuerst), geteilt durch die Arbeitstage je Woche. -/
+    der letzten 13 voll gearbeiteten Wochen (Cent, jüngste zuerst), geteilt durch die Arbeitstage je Woche.
+    @key 10008541/p9/abs3/satz1
+    @key 10008541/p9/abs3/satz2 -/
 def akkordFeiertagsentgelt (wochenentgelte : List Nat) (arbeitstageJeWoche : Nat) : Nat :=
   leistungsentgeltDurchschnitt wochenentgelte / arbeitstageJeWoche
 
@@ -219,7 +227,8 @@ theorem ostern_ist_sonntag :
   decide
 
 /-- Befund (§ 7 Abs 2, Aufhebung des Abs 3 durch BGBl. I Nr. 22/2019): Der Karfreitag (zwei Tage vor Ostern)
-    ist in den Jahren 2020 bis 2060 kein Feiertag. -/
+    ist in den Jahren 2020 bis 2060 kein Feiertag.
+    @key 10008541/p7/abs2/satz2 -/
 theorem karfreitag_kein_feiertag :
     (List.range 41).all
       (fun i => !(feiertage (2020 + i)).contains (osterTag (2020 + i) - 2)) = true := by

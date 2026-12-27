@@ -268,6 +268,7 @@ DIAGRAMM_SEITEN = [
     ("site/oelunfall-diagramm.md", "diagramme/oelunfall.html"),
     ("site/fristlos-diagramm.md", "diagramme/fristlos.html"),
     ("site/polizeikontrolle-diagramm.md", "diagramme/polizeikontrolle.html"),
+    ("site/sonntagsarbeit-diagramm.md", "diagramme/sonntagsarbeit.html"),
     ("site/ueberstunden-diagramm.md", "diagramme/ueberstunden.html"),
     ("site/krank-im-urlaub-diagramm.md", "diagramme/krank-im-urlaub.html"),
     ("site/fingerabdruecke-diagramm.md", "diagramme/fingerabdruecke.html"),
@@ -2055,6 +2056,7 @@ FRAGEN_GRUPPE = {
     "FamilienzeitbonusPersonen": 1,  # AustrianLawLean/Fragen/FamilienzeitbonusPersonen.lean
     "SteuererklaerungUndBetriebspruefung": 5,  # AustrianLawLean/Fragen/SteuererklaerungUndBetriebspruefung.lean
     "TendenzbetriebUndSchlichtung": 2,
+    "SonntagsarbeitImAlltag": 2,  # AustrianLawLean/Fragen/SonntagsarbeitImAlltag.lean (Arbeitsruhegesetz)
 }
 
 
