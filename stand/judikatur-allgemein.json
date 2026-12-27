@@ -2903,6 +2903,214 @@
       ]
     },
     {
+      "gesichtet": [],
+      "norm": "Stmk GVBG §30",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Freistellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Stmk GVBG §30a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Freistellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Stmk GVBG §30b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Freistellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Stmk GVBG §30c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Freistellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Stmk GVBG §31a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Freistellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Stmk GVBG §13",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Teilzeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Stmk GVBG §30e",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Teilzeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Stmk GVBG §30f",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Teilzeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Stmk GVBG §31",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Teilzeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Stmk GVBG §20",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Bezug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Stmk GVBG §21c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Bezug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Stmk GVBG §21d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Bezug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Stmk GVBG §21e",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Bezug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Stmk GVBG §32",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Bezug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Sbg Gem-VBG §49",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Freistellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Sbg Gem-VBG §50",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Freistellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Sbg Gem-VBG §51",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Freistellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Sbg Gem-VBG §52a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Freistellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Sbg Gem-VBG §55",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Freistellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Sbg Gem-VBG §55a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Freistellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Sbg Gem-VBG §55b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Freistellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Sbg Gem-VBG §56",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Freistellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Sbg Gem-VBG §24",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Teilzeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Sbg Gem-VBG §27a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Teilzeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Sbg Gem-VBG §37a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Teilzeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Sbg Gem-VBG §53",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Teilzeit.lean"
+      ]
+    },
+    {
       "gesichtet": [
         "JFR_10188979_80B00557_01@2026-12-27",
         "JFR_10188985_81V00011_01@2026-12-27",

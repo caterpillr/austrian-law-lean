@@ -20,6 +20,7 @@ import AustrianLawLean.EFZG.Krankenstand
 import AustrianLawLean.EFZG.Meldung
 import AustrianLawLean.BPGG.AnrechnungRuhenRueckforderung
 import AustrianLawLean.StudFG.Meldung
+import AustrianLawLean.SchUG.Eltern
 import AustrianLawLean.PassG.Versagung
 import AustrianLawLean.PassG.Meldung
 import AustrianLawLean.WaffG.Meldungen
@@ -48,6 +49,8 @@ import AustrianLawLean.VersVG.Veraeusserung
 import AustrianLawLean.MRG.Eintritt
 import AustrianLawLean.StmkJagdG.Abschuss
 import AustrianLawLean.TirJagdG.Abschuss
+import AustrianLawLean.StmkGVBG.Freistellung
+import AustrianLawLean.SbgGVBG.Freistellung
 
 /-!
 # Meldepflichten im Überblick: die Zeilen der Übersichtsseite
@@ -128,6 +131,9 @@ theorem umzug_ams :
 /-- Versicherungsträger: neuer Wohnsitz binnen zwei Wochen (ASVG § 40 Abs 1). -/
 theorem umzug_versicherung : ASVG.Meldungen.meldeFrist .sonstige .wohnsitz = .wochen 2 := by decide
 
+/-- Schule: Eltern melden eine erhebliche Änderung der Angaben unverzüglich (SchUG § 61 Abs 3). -/
+theorem umzug_schule : SchUG.Eltern.meldung true true = some .unverzueglich := by decide
+
 /-! ## Kind -/
 
 /-- Geburtsanzeige: eine Woche (PStG § 9 Abs 1). -/
@@ -185,6 +191,16 @@ theorem kind_karenz_teilen :
     VKG.Meldungen.verlaengerungVorlaufMonate 6 = 3 ∧ VKG.Meldungen.verlaengerungVorlaufMonate 2 = 2 ∧
     MSchG.Meldungen.spaeterAntrittVorlaufMonate false = some 3 ∧
     VKG.Meldungen.spaeterAntrittVorlaufMonate false = some 3 := by decide
+
+/-- Frühkarenz bei einer steirischen Gemeinde: Bekanntgabe spätestens zwei Monate vor dem errechneten Termin (§ 31a Abs 4). -/
+theorem kind_fruehkarenz_steiermark :
+    StmkGVBG.Freistellung.bekanntgabeRechtzeitig argKalender ⟨2027, 7, 15⟩ ⟨2027, 5, 15⟩ = .ja ∧
+    StmkGVBG.Freistellung.bekanntgabeRechtzeitig argKalender ⟨2027, 7, 15⟩ ⟨2027, 5, 16⟩ = .nein := by decide +kernel
+
+/-- Frühkarenz bei einer Salzburger Gemeinde: Meldung spätestens eine Woche vor dem Antritt (§ 52a Abs 4). -/
+theorem kind_fruehkarenz_salzburg :
+    SbgGVBG.Freistellung.meldungRechtzeitig argKalender ⟨2027, 4, 19⟩ ⟨2027, 4, 12⟩ = some .ja ∧
+    SbgGVBG.Freistellung.meldungRechtzeitig argKalender ⟨2027, 4, 19⟩ ⟨2027, 4, 13⟩ = some .nein := by decide +kernel
 
 /-! ## Heirat, Scheidung, Name -/
 

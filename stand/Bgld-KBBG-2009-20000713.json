@@ -16,7 +16,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/BgldKBBG/Besuchspflicht.lean"
+        "AustrianLawLean/BgldKBBG/Besuchspflicht.lean",
+        "AustrianLawLean/BgldKBBG/Betrieb.lean"
       ]
     },
     {
@@ -50,6 +51,90 @@
       "notiz": "Übergangsbestimmungen 2009; im Kopf als nicht angewendet genannt",
       "dateien": [
         "AustrianLawLean/BgldKBBG/Besuchspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. KBBG 2009",
+      "gesetzesnummer": "20000713",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LBG40028873",
+      "hash": "sha256:907184509e815457af54b76264a28dc06f35fb7ea48566a3ca350f3c0c6d3181",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldKBBG/Gruppen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. KBBG 2009",
+      "gesetzesnummer": "20000713",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LBG40026979",
+      "hash": "sha256:138d5a334f0257b77630cbcf6ed2257bbc88fb993e6388eb43f44615dc4a894f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldKBBG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. KBBG 2009",
+      "gesetzesnummer": "20000713",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LBG40026983",
+      "hash": "sha256:3ee2a7676b1be915a388bae6e4c3af1d8d7b156fec427a4e19271cd669223477",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldKBBG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. KBBG 2009",
+      "gesetzesnummer": "20000713",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LBG40028879",
+      "hash": "sha256:006cfbc433189c6e35009947896fde57914c4b3f4acf0f173880d3fbe9631819",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldKBBG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. KBBG 2009",
+      "gesetzesnummer": "20000713",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LBG40028883",
+      "hash": "sha256:8c865703de57614f91d5fe41b28e8fa0907c0a8042dd13a6089d8aae02e2ee7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldKBBG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. KBBG 2009",
+      "gesetzesnummer": "20000713",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LBG40026993",
+      "hash": "sha256:af86ecfe65052aad7cd84f97d8e4c63918d4e3cc7099e87d2947b41425207126",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BgldKBBG/Betrieb.lean"
       ]
     }
   ]
