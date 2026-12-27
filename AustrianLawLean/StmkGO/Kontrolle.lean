@@ -53,6 +53,13 @@ Abgefragt am 27. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH, ‚GdO Stmk 1
 * VwGH 17. 5. 1995, 93/01/0670 (ECLI:AT:VWGH:1995:1993010670.X06): »Die Auflösung des Gemeinderates gem § 103 Abs 1 Stmk GdO
   1967 setzt voraus, daß die Voraussetzung für die Auflösung von der Gemeinde selbst zu vertreten ist.«
 
+## Befunde
+
+* **Die Partei des Bürgermeisters stellt den Obmann des Prüfungsausschusses nie** (`obmann_stimmenschwaechste`, für die dort
+  gerechneten Beispiele).
+* **Auflösung braucht eigenes Vertretenmüssen** (`aufloesung_braucht_vertretenmuessen`, VwGH 93/01/0670): Die Annahme der
+  Handlungsunfähigkeit allein genügt nicht.
+
 ## Nicht modelliert
 
 * § 86 (Aufgaben, vierteljährliche Prüfung; der Ausschuss muss sie vornehmen, eine Rechtsfolge bei Verletzung steht in § 101c),

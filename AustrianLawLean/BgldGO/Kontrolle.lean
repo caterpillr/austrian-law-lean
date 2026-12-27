@@ -52,6 +52,12 @@ Jede Funktion nimmt einen Stichtag und gibt vor dem Beginn der gelesenen Fassung
 Abgefragt am 27. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH, ‚GdO Bgld 2003‘ §§ 49, 78, 92a, 93, sowie Suchworte
 ‚Burgenländische Gemeindeordnung UND Befangenheit‘): kein Treffer.
 
+## Befunde
+
+* **Keine Befangenheit bei Wahlen und Verordnungen** (`keine_befangenheit_bei_wahlen`), auch nicht für die eigene Person.
+* **Pflichtauflösung nur mit Verzicht** (`aufloesung_pflicht_haelfte`): § 93 Abs 1 Satz 2 greift nur, wenn das Absinken
+  durch den Verzicht auf Mandate eintritt.
+
 ## Nicht modelliert
 
 * § 49 Abs 2, 4, 6 und 7 (Auskunftsbeiziehung, Beschlussunfähigkeit, Tätigkeiten außerhalb der Kollegialorgane); Z 3 und 4 des
