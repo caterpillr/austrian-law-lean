@@ -14,8 +14,10 @@ import AustrianLawLean.MSchG.DiagrammElternteilzeit
 import AustrianLawLean.ARG.DiagrammSonntagsarbeit
 import AustrianLawLean.AZG.DiagrammUeberstunden
 import AustrianLawLean.AZG.DiagrammAmSteuer
+import AustrianLawLean.AZG.DiagrammDienstplan
 import AustrianLawLean.SPG.DiagrammBeschwerde
 import AustrianLawLean.WaffGG.DiagrammSchuss
+import AustrianLawLean.WaffG.DiagrammWaffe
 import AustrianLawLean.UrlG.DiagrammKrankImUrlaub
 import AustrianLawLean.SPG.DiagrammFingerabdruecke
 import AustrianLawLean.StPO.DiagrammAblauf
@@ -98,11 +100,13 @@ def beispiele : List (String × Diagramm) :=
     ("sonntagsarbeit", ARG.DiagrammSonntagsarbeit.diagramm),
     ("ueberstunden", AZG.DiagrammUeberstunden.diagramm),
     ("amsteuer", AZG.DiagrammAmSteuer.diagramm),
+    ("dienstplan", AZG.DiagrammDienstplan.diagramm),
     ("krank-im-urlaub", UrlG.DiagrammKrankImUrlaub.diagramm),
     ("fingerabdruecke-pflicht", SPG.DiagrammFingerabdruecke.pflichtDiagramm),
     ("fingerabdruecke-loeschung", SPG.DiagrammFingerabdruecke.loeschDiagramm),
     ("polizei-beschwerde", SPG.DiagrammBeschwerde.diagramm),
     ("polizei-schuss", WaffGG.DiagrammSchuss.diagramm),
+    ("waffe", WaffG.DiagrammWaffe.diagramm),
     ("gericht-welches", Gerichte.Diagramm.gerichtDiagramm) ]
 
 def main (args : List String) : IO Unit := do

@@ -3,6 +3,7 @@ import AustrianLawLean.ASVG.Pensionsanpassung2027
 import AustrianLawLean.ASVG.Pflichtversicherung
 import AustrianLawLean.ASVG.RezeptgebuehrAufwertung
 import AustrianLawLean.ASVG.Wochengeld
+import AustrianLawLean.AZG.Teilzeit19d
 import AustrianLawLean.BPGG.Angehoerigenbonus
 import AustrianLawLean.BPGG.Pflegegeld
 import AustrianLawLean.BStMG.Vignette
@@ -71,6 +72,12 @@ inductive Jahr where
   | j2026
   | j2027
   deriving DecidableEq, Repr
+
+/-- Schadenersatz bei unterbliebener Information über eine Stelle mit mehr Stunden (§ 19d Abs 2b AZG), in Cent. -/
+def teilzeitStellen : Jahr → List Nat
+  | j => match AZG.Teilzeit19d.schadenersatz ⟨match j with | .j2026 => 2026 | .j2027 => 2027, 1, 1⟩ AZG.Dienstplan19b.muster 1 false with
+    | .cent c => [c]
+    | .offen => []
 
 /-- Ein Betrag weit über jeder Grenze, in Cent (10 Millionen Euro). -/
 def sehrViel : Entgelt := { laufend := 1000000000 }
@@ -326,6 +333,7 @@ theorem zeileRezeptgebuehr : rezeptgebuehr .j2026 = [755] ∧ rezeptgebuehr .j20
 theorem zeileWochengeldSelbstversichert : wochengeldSelbstversichert .j2026 = [1219] ∧ wochengeldSelbstversichert .j2027 = [1260] := by decide
 theorem zeileSelbstversicherung : selbstversicherung .j2026 = [8349] ∧ selbstversicherung .j2027 = [8733] := by decide
 theorem zeileServiceEntgelt : serviceEntgelt .j2026 = [2685] ∧ serviceEntgelt .j2027 = [2810] := by decide
+theorem zeileTeilzeitStellen : teilzeitStellen .j2026 = [10000] ∧ teilzeitStellen .j2027 = [10000] := by decide
 theorem zeileFamilienbeihilfe : familienbeihilfe .j2026 = [13840, 14800, 17180, 20040] ∧ familienbeihilfe .j2027 = [13840, 14800, 17180, 20040] := by decide
 theorem zeileKinderabsetzbetrag : kinderabsetzbetrag .j2026 = [7090] ∧ kinderabsetzbetrag .j2027 = [7090] := by decide
 theorem zeileSchulstartgeld : schulstartgeld .j2026 = [12140] ∧ schulstartgeld .j2027 = [12140] := by decide

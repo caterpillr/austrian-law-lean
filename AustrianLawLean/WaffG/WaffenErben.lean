@@ -51,7 +51,7 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 
 * Wem die Waffe nach dem Erbrecht gehört und wann (ABGB).
 * Ausnahmebewilligungen für geerbte verbotene Waffen und Kriegsmaterial (§§ 17, 18); siehe `WaffG.Kategorien`.
-* Strafen (§§ 50, 51).
+* Strafen (§§ 50, 51); siehe `WaffG.Strafen`.
 
 @nicht-modelliert p43/abs1/satz2: Maßnahmen der Behörde zur Verwahrung
 @nicht-modelliert p43/abs2/s1/satz1: Meldung nach § 28 durch die Behörde

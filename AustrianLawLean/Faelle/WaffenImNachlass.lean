@@ -28,7 +28,7 @@ RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0. Waffengesetz 1996 (Gesetz
 
 ## Nicht modelliert
 
-* Die Strafe für die verspätete Meldung (§ 51 WaffG).
+* Die Strafe für die verspätete Meldung (§ 51 WaffG); siehe `WaffG.Strafen`.
 * Wer nach dem ABGB erbt und wann das Eigentum übergeht. Der 1. Februar 2027 ist eine Annahme.
 * Ob ein verfassungsgefährdender Angriff zu befürchten ist (§ 21 Abs 1). Der Fall nimmt an, dass nichts dafür spricht.
 
