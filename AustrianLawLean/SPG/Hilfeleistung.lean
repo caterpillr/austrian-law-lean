@@ -13,12 +13,13 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Rechtsprechung
 
-Gesucht in der Judikatur des OGH und des VwGH nach §§ 19, 32 und 34 SPG; zu §§ 32 und 34 gab es keinen Rechtssatz, der die Bestimmung auslegt.
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 19, 32 und 34 SPG; zu §§ 32 und 34 gab es keinen Rechtssatz, der die Bestimmung auslegt.
 
 * **VwGH Ra 2019/01/0476** (`ECLI:AT:VWGH:2020:RA2019010476.L02`): Ob eine Gefährdung vorlag, wird aus der Sicht »zum Zeitpunkt des Einschreitens« beurteilt.
 * **VwGH Ra 2019/01/0476** (`ECLI:AT:VWGH:2020:RA2019010476.L01`): Die Polizei hilft nur »SUBSIDIÄR im Rahmen verwaltungspolizeilicher Gefahrenabwehr«.
 * **VwGH Ra 2015/01/0179** (`ECLI:AT:VWGH:2016:RA2015010179.L01`): Auch »die Möglichkeit einer bevorstehenden Selbstgefährdung« kann die Hilfspflicht auslösen.
 * **VwGH 2000/01/0210** (Dokumentnummer `JWR_2000010210_20020709X01`): Wer einen möglichen Selbstmord abklärt oder abwendet, handelt nach § 19.
+* VfGH V119/2024 und G105/2023 ua nennen § 32, legen ihn aber nicht aus.
 
 ## Befunde
 

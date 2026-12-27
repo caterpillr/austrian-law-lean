@@ -7,7 +7,7 @@ Geburt bis zur Pension. Das Alter allein genügt oft nicht: Wer etwas darf, muss
 <b>Inoffiziell, keine Rechtsauskunft.</b> Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
 </div>
 
-**Nach Alter:** [Bis 13 (24)](#bis-13-jahre) · [14 (23)](#14-jahre) · [15 bis 17 (40)](#15-bis-17-jahre) · [18 (37)](#18-jahre) · [19 bis 28 (24)](#19-bis-28-jahre) · [Ab 30 (19)](#ab-30-jahren)
+**Nach Alter:** [Bis 13 (24)](#bis-13-jahre) · [14 (24)](#14-jahre) · [15 bis 17 (40)](#15-bis-17-jahre) · [18 (37)](#18-jahre) · [19 bis 28 (24)](#19-bis-28-jahre) · [Ab 30 (20)](#ab-30-jahren)
 
 **Weiter unten:** [Außerdem wissen](#was-sie-auerdem-wissen-sollten) · [Feuerwehr, Jagd, Fischerei](#feuerwehr-jagd-und-fischerei) · [„Mit 18“](#was-heit-mit-18) · [Pensionsalter der Frauen](#regelpensionsalter-der-frauen) · [Alkohol und Tabak](#jugendschutz-alkohol-und-tabak)
 
@@ -59,6 +59,7 @@ Mit 14 sind Sie mündig minderjährig: Vieles entscheiden Sie nun selbst, und Si
 | 14 | Wählen und Staat | Als Fremde oder Fremder bekommen Sie Ihren Aufenthaltstitel nur persönlich ausgefolgt, nicht über die Eltern (unter Voraussetzungen auch zu eigenen Handen zugestellt). | am Geburtstag | [§ 19 Niederlassungs- und Aufenthaltsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277976/NOR40277976.html) · [Modell](AustrianLawLean/NAG/Titel.lean) |
 | 14 | Wählen und Staat | Beim ersten Antrag auf bestimmte Aufenthaltstitel müssen Drittstaatsangehörige Deutschkenntnisse nachweisen; für jüngere Kinder gilt das nicht (es gibt weitere Ausnahmen). | am Geburtstag | [§ 21a Niederlassungs- und Aufenthaltsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277981/NOR40277981.html) · [Modell](AustrianLawLean/NAG/Titel.lean) |
 | 14 | Familie und Recht | Findet die Polizei Sie zwischen 0 und 5 Uhr ohne Aufsicht an einem öffentlichen Ort, muss sie Sie nicht mehr heimbringen. Bis dahin muss sie das, wenn Sie dort gefährlichen Angriffen besonders ausgesetzt wären. | am Geburtstag | [§ 45 Sicherheitspolizeigesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245809/NOR40245809.html) · [Modell](AustrianLawLean/SPG/Festnahme.lean) |
+| 14 | Familie und Recht | Nimmt die Polizei Ihnen als verdächtiger Person jetzt Fingerabdrücke oder Fotos ab, gilt die kurze Löschfrist nicht mehr. War die Abnahme früher, muss sie die Daten nach drei Jahren löschen, wenn keine weitere dazukommt. | am Tag danach | [§ 73 Sicherheitspolizeigesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40202144/NOR40202144.html) · [Modell](AustrianLawLean/SPG/ErkennungsdienstLoeschung.lean) |
 | 14 | Familie und Recht | Sexuelle Handlungen mit Kindern unter 14 sind bis auf enge Ausnahmen strafbar. Ab 14 gelten andere Schutzvorschriften. | um den Geburtstag | [§ 206](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40152325/NOR40152325.html) und [§ 207 StGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40152326/NOR40152326.html) · [Modell](AustrianLawLean/StGB/SexuelleIntegritaet.lean) |
 | 14 | Freizeit | Erster Alleinflug als Flugschüler im Segelflugzeug oder Ballon. | am Geburtstag | [Segelflug-Verordnung (EU)](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02018R1976-20211115) und [Ballon-Verordnung (EU)](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02018R0395-20211115) · [Modell](AustrianLawLean/ZLPV/Mindestalter.lean) |
 | 14 | Familie und Recht | In Gerichtsverfahren über Pflege, Erziehung oder Kontakte können Sie selbst handeln. | am Geburtstag | [§ 104 Außerstreitgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40147051/NOR40147051.html) · [Modell](AustrianLawLean/AussStrG/MinderjaehrigeImVerfahren.lean) |
@@ -211,6 +212,7 @@ Mit 18 sind Sie volljährig; viele Gesetze knüpfen daran an.
 | 65 | Geld und Pension | Regelpension der Männer. | Monatserster danach | [§ 253 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40043193/NOR40043193.html) · [Modell](AustrianLawLean/APG/Pension.lean) |
 | 65 | Wählen und Staat | Sie werden nicht mehr als Schöffin, Schöffe oder Geschworene berufen. | zu Jahresbeginn | [§ 1 Geschworenen- und Schöffengesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12035404/NOR12035404.html) · [Modell](AustrianLawLean/GSchG/Berufung.lean) |
 | 65 | Geld und Pension | Beamtinnen und Beamte des Bundes treten in den Ruhestand. | Monatsende | [§ 13 Beamten-Dienstrechtsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40185489/NOR40185489.html) · [Modell](AustrianLawLean/BDG/Ruhestand.lean) |
+| 80 | Familie und Recht | Hat die Polizei Ihre Fingerabdrücke, Fotos oder DNA wegen eines Verdachts gespeichert, muss sie sie löschen, sobald die letzte Abnahme fünf Jahre her ist. | am Geburtstag | [§ 73 Sicherheitspolizeigesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40202144/NOR40202144.html) · [Modell](AustrianLawLean/SPG/ErkennungsdienstLoeschung.lean) |
 
 ## Was Sie außerdem wissen sollten
 

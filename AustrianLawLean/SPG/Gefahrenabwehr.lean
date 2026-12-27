@@ -13,13 +13,15 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 ## Rechtsprechung
 
-Gesucht in der Judikatur des OGH und des VwGH nach §§ 20, 21, 22, 27, 28a und 33 SPG; die neuesten und die meistzitierten Rechtssätze gelesen.
+Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 20, 21, 22, 27, 28a und 33 SPG; die neuesten und die meistzitierten Rechtssätze gelesen.
 
 * **VwGH Ra 2025/01/0020** (`ECLI:AT:VWGH:2026:RA2025010020.L01`): Zum Beenden genügt ein Verhalten, das »zumindest vertretbar als den Tatbestand eines gefährlichen Angriffes erfüllend qualifiziert werden konnte«.
 * **VwGH 2008/09/0075** (`ECLI:AT:VWGH:2011:2008090075.X02`): Das SPG begründet »im Allgemeinen ohne weiteres keinen Anspruch auf polizeiliches Einschreiten und auf polizeilichen Schutz«. Aus Grundrechten kann er sich ergeben.
 * **VwGH 98/01/0096** (Dokumentnummer `JWR_1998010096_19990308X03`): Wie der Angriff beendet wird, »hängt jeweils von den konkreten Umständen des Einzelfalles ab«.
 * **VwGH Ra 2024/01/0037** (`ECLI:AT:VWGH:2025:RA2024010037.L01`): Beim Einschreiten »im Dienste der Strafjustiz«, also bei der Aufklärung der Tat, gelten »ausschließlich die Bestimmungen der StPO«, sobald ein bestimmter Mensch verdächtig ist.
 * **VwGH Ra 2024/01/0037** (`ECLI:AT:VWGH:2025:RA2024010037.L02`): Der Erkennungsdienst (§§ 64 bis 80) ist eine der Ausnahmen; dort gilt weiter das SPG.
+* **VfGH B1613/99** (Dokumentnummer `JFR_09998787_99B01613_01`): Aus § 27 Abs 1 folgt, dass die Polizei »gezielte Störungen einer gesetzmäßigen Ausübung von Grundrechten an öffentlichen Orten« unterbinden muss.
+* **VfGH B1499/00** (Dokumentnummer `JFR_09989075_00B01499_01`), zu §§ 27a und 48a: Ob ein Veranstalter die Auflagen des Veranstaltungsrechts einhält, ist keine Angelegenheit der allgemeinen Sicherheitspolizei. Siehe `SPG.Bewachung`.
 
 ## Befunde
 
