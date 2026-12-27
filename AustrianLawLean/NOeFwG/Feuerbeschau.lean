@@ -75,7 +75,7 @@ LVwG 39 Treffer. Ausgewertet sind nur die unten genannten Entscheidungen; nicht 
 * LVwG Niederösterreich LVwG-S-1553/001-2022, 14. 7. 2023, nach einer verkürzt angekündigten Beschau: »war der Beschwerdeführer somit gegenständlich auch nicht verpflichtet, den Zutritt zur Durchführung der feuerpolizeilichen Beschau zu gestatten« (ECLI:AT:LVWGNI:2023:LVwG.S.1553.001.2022). Darauf stützt sich `zutrittZuGestatten`.
 * LVwG Niederösterreich LVwG-S-978/001-2023, 4. 7. 2024 (ECLI:AT:LVWGNI:2024:LVwG.S.978.001.2023): das Überprüfungsintervall
   läuft rückwirkend ab 1. Jänner 2011, unabhängig von Fertigstellungsmeldungen (stützt `naechsteBis`).
-* LVwG Niederösterreich LVwG-S-533/001-2025: »Die Mitwirkungspflichten gemäß § 16 NÖ FG 2015 bei einer Nachbeschau können nur zur Anwendung gelangen, wenn diese dem NÖ FG 2015« entsprechend angeordnet wurde (ECLI:AT:LVWGNI:2025:LVwG.S.533.001.2025); dort fehlte der Bescheid nach § 15 Abs 2 (stützt `nachbeschauNoetig`).
+* LVwG Niederösterreich LVwG-S-533/001-2025, 10. 7. 2025: »Die Mitwirkungspflichten gemäß § 16 NÖ FG 2015 bei einer Nachbeschau können nur zur Anwendung gelangen, wenn diese dem NÖ FG 2015« entsprechend angeordnet wurde (ECLI:AT:LVWGNI:2025:LVwG.S.533.001.2025); dort fehlte der Bescheid nach § 15 Abs 2 (stützt `nachbeschauNoetig`).
 -/
 
 -- Modultabelle: §§ 14 bis 16, 87 Abs 1 NÖ FG 2015 (feuerpolizeiliche Beschau alle zehn Jahre, Verständigung, Mängel, Kosten) | `beschau_vor_frist`, `beschau_nach_frist`, `verstaendigung_ja_wahrt_zwei_monate`

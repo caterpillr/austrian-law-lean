@@ -140,6 +140,7 @@ def seltenBenuetzt (tag : Datum) (zeitweiligBenuetzt : Bool) : Option (Bool × B
 
 /-- Wer reinigt. -/
 inductive Reiniger where
+  /-- Der befugte und für das Gebiet zuständige Rauchfangkehrer (§ 3 Abs 1 Satz 1); beides ist vorausgesetzt. -/
   | rauchfangkehrer
   | andererGewerbetreibender
   | eigentuemerMitBewilligung
