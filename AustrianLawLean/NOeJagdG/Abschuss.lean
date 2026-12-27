@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 # NÖ Jagdgesetz 1974: Abschussplan, Abschussverfügung und Abschussliste (§§ 80 bis 84, 135)
 
 Fassung: RIS, Landesrecht Niederösterreich, NÖ Jagdgesetz 1974, Gesetzesnummer 20000559, abgefragt am 27. Dezember 2026:
-§ 80 (`LNO40035305`), § 81 (`LNO40082437`), § 82 (`LNO40003943`), § 83 (`LNO40085795`), § 84 (`LNO40082440`), § 135 (`LNO40085859`).
+§ 74 (`LNO40085786`), § 80 (`LNO40035305`), § 81 (`LNO40082437`), § 82 (`LNO40003943`), § 83 (`LNO40085795`), § 84 (`LNO40082440`), § 135 (`LNO40085859`).
 
 Zitate:
 * **§ 81 Abs 1:** „Jeder Jagdausübungsberechtigte ist verpflichtet für - Schalenwild – mit Ausnahme von Schwarzwild – alle drei Jahre (im
@@ -56,13 +56,15 @@ der gelesenen entscheidet die Verschiebung der Fristen des § 81.
 
 ## Geltungsbeginn
 
-Gerechnet wird die am Abfragetag geltende Fassung. Die jüngsten verwendeten Fassungen (§§ 83 und 135) gelten seit 3. Februar 2026;
-für frühere Tage geben die Funktionen `none` (nicht modelliert).
+Gerechnet wird die am Abfragetag geltende Fassung; die jüngsten verwendeten Fassungen (§§ 83 und 135) gelten seit 3. Februar 2026.
+`vorlageRechtzeitig`, `verfuegung` und `listeRechtzeitig` geben für frühere Tage `none`; die übrigen Funktionen haben kein Datum,
+für sie prüft der Aufrufer, dass der Fall nach diesem Tag liegt.
+
 
 ## Nicht modelliert
 
 * § 80 (Inhalt des Plans), § 81 Abs 1a (revierübergreifende Abschüsse), Abs 2 (Unterschriften), Abs 3 bis 8 und 10 (Ermessen der Behörde),
-  § 82 (Änderung der Verfügung), § 83 Abs 2, 4, 6 (Revierteile, Anrechnung, Seuchenwild), § 84 Abs 3 und 4 (Aufbewahrung, Einsicht).
+  § 82 (Änderung der Verfügung; das Außerkraftsetzen der Abweichungen ist Eingabe `ausserKraft82`), § 83 Abs 2, 4, 6 (Revierteile, Anrechnung, Seuchenwild), § 84 Abs 3 und 4 (Aufbewahrung, Einsicht).
 * Verjährung (§ 31 VStG), Verschulden, Strafbemessung.
 
 Keine Rechtsauskunft. Siehe README.
@@ -122,6 +124,8 @@ structure Vorlage where
   jahr : Nat
   /-- Die Wildart. -/
   wild : Wild
+  /-- § 81 Abs 1 letzter Satz: Das Wild wird in einem Wildgehege gehalten. -/
+  imWildgehege : Bool
   /-- § 81 Abs 7: Der Plan wurde rechtzeitig und ohne Mängel vorgelegt. -/
   ordnungsgemaess : Bool
   /-- § 81 Abs 12: Die Schusszeit der Wildart beginnt vor dem 30. April, und es ist das erste, vierte oder siebte Jahr der Jagdperiode. -/
@@ -140,7 +144,8 @@ def zustellungBisEndeApril (jahr : Nat) (z : Datum) : Wertung :=
     Entscheidung bleibt möglich). `none`, wenn die Lage an der Verschiebung des 30. April hängt oder vor der modellierten Fassung. -/
 def verfuegung (v : Vorlage) : Option Verfuegung :=
   if !Datum.le geltungAb v.heute then none
-  else if v.wild ≠ .schalenwild then some .nichtGeregelt
+  else if v.wild ≠ .schalenwild || v.imWildgehege then some .nichtGeregelt
+  else if !Datum.le geltungAb ⟨v.jahr, 4, 30⟩ then none
   else if !v.ordnungsgemaess then some .behoerde
   else match v.zugestellt with
     | some z =>
@@ -173,6 +178,8 @@ structure Mehrstueck where
   alterMonate : Nat
   /-- § 83 Abs 3: Zumindest ein Stück der jeweiligen Altersklasse oder des jeweiligen Geschlechts ist verfügt. -/
   klasseVerfuegt : Bool
+  /-- § 82: Die Behörde hat die Abweichungsmöglichkeit nach § 83 Abs 3 Z 1 und 2 außer Wirksamkeit gesetzt. -/
+  ausserKraft82 : Bool
   /-- § 83 Abs 3: Die Verfügung ist eine revierübergreifende nach § 81 Abs 6. -/
   verfuegungAbs6 : Bool
 
@@ -180,13 +187,13 @@ structure Mehrstueck where
     Nachwuchsstücke und noch nicht zweijährige Stücke trophäentragender Arten, wenn ein Stück der Klasse verfügt ist und keine
     Verfügung nach § 81 Abs 6 vorliegt. -/
 def ueberschreitungErlaubt (s : Mehrstueck) : Bool :=
-  !s.verfuegungAbs6 && s.klasseVerfuegt &&
+  !s.ausserKraft82 && !s.verfuegungAbs6 && s.klasseVerfuegt &&
     ((s.weiblich && !s.gamsgeiss) || s.nachwuchs || (s.trophaeenart && decide (s.alterMonate < 24)))
 
 /-- § 83 Abs 3 Z 2: Darf bei einem Trophäenträger statt in der älteren in der Altersklasse `ziel` erlegt werden? Nur in der
     jüngsten und nicht bei einer Verfügung nach § 81 Abs 6. -/
-def klassenTauschErlaubt (trophaeentraeger zielIstJuengste verfuegungAbs6 : Bool) : Bool :=
-  !verfuegungAbs6 && trophaeentraeger && zielIstJuengste
+def klassenTauschErlaubt (trophaeentraeger zielIstJuengste verfuegungAbs6 ausserKraft82 : Bool) : Bool :=
+  !ausserKraft82 && !verfuegungAbs6 && trophaeentraeger && zielIstJuengste
 
 /-- § 83 Abs 5: Darf über die Verfügung hinaus erlegt werden? Wild, das infolge einer Verletzung offensichtlich Qualen leidet oder
     augenscheinlich krank, seuchenkrank oder seuchenverdächtig ist. -/
@@ -235,7 +242,9 @@ theorem plan_gilt_nur_schalenwild (v : Vorlage) (h : verfuegung v = some .planGi
   · exact absurd h (by simp)
   · split at h
     · exact absurd h (by simp)
-    · next hw => exact Decidable.of_not_not hw
+    · next hw =>
+        simp only [ne_eq, Bool.or_eq_true, decide_eq_true_eq, not_or, Decidable.not_not] at hw
+        exact hw.1
 
 /-- § 81 Abs 7: Ohne ordnungsgemäß vorgelegten Plan gibt es keine Fiktion. -/
 theorem maengel_keine_fiktion (v : Vorlage) (h : v.ordnungsgemaess = false) : verfuegung v ≠ some .planGilt := by
@@ -254,7 +263,7 @@ theorem z1_braucht_ein_verfuegtes_stueck (s : Mehrstueck) (h : s.klasseVerfuegt 
 theorem begruendet_kein_verstoss (n erlegt gedeckt : Nat) : abschussVerstoss (some n) erlegt gedeckt true = .keiner := by
   simp [abschussVerstoss]
 
-/-- § 135 Abs 1 Z 16: Genau die verfügte Zahl ist nie ein Verstoß, eine unbegründete Unterschreitung immer. -/
+/-- § 135 Abs 1 Z 16: Eine unbegründete Unterschreitung einer verfügten Zahl ist immer ein Verstoß. -/
 theorem unterschreitung_verstoss (n erlegt gedeckt : Nat) (h : erlegt < n) :
     abschussVerstoss (some n) erlegt gedeckt false = .z16 := by
   have h1 : ¬ n + gedeckt < erlegt := by omega
@@ -271,15 +280,16 @@ example :
 
 /-- Alle Ausgänge von `verfuegung`. -/
 example :
-    verfuegung ⟨2028, .schalenwild, true, false, none, ⟨2028, 4, 1⟩⟩ = some .nochOffen ∧
-    verfuegung ⟨2028, .schalenwild, true, true, none, ⟨2028, 4, 1⟩⟩ = some .planGilt ∧
-    verfuegung ⟨2028, .schalenwild, true, false, none, ⟨2028, 6, 1⟩⟩ = some .planGilt ∧
-    verfuegung ⟨2028, .schalenwild, true, false, some ⟨2028, 4, 20⟩, ⟨2028, 6, 1⟩⟩ = some .behoerde ∧
-    verfuegung ⟨2028, .schalenwild, true, false, some ⟨2028, 5, 10⟩, ⟨2028, 6, 1⟩⟩ = some .planGilt ∧
-    verfuegung ⟨2028, .schalenwild, true, false, some ⟨2028, 5, 2⟩, ⟨2028, 6, 1⟩⟩ = none ∧
-    verfuegung ⟨2028, .schalenwild, false, false, none, ⟨2028, 6, 1⟩⟩ = some .behoerde ∧
-    verfuegung ⟨2028, .auerBirkhahn, true, false, none, ⟨2028, 6, 1⟩⟩ = some .nichtGeregelt ∧
-    verfuegung ⟨2025, .schalenwild, true, false, none, ⟨2025, 6, 1⟩⟩ = none := by
+    verfuegung ⟨2028, .schalenwild, false, true, false, none, ⟨2028, 4, 1⟩⟩ = some .nochOffen ∧
+    verfuegung ⟨2028, .schalenwild, false, true, true, none, ⟨2028, 4, 1⟩⟩ = some .planGilt ∧
+    verfuegung ⟨2028, .schalenwild, false, true, false, none, ⟨2028, 6, 1⟩⟩ = some .planGilt ∧
+    verfuegung ⟨2028, .schalenwild, false, true, false, some ⟨2028, 4, 20⟩, ⟨2028, 6, 1⟩⟩ = some .behoerde ∧
+    verfuegung ⟨2028, .schalenwild, false, true, false, some ⟨2028, 5, 10⟩, ⟨2028, 6, 1⟩⟩ = some .planGilt ∧
+    verfuegung ⟨2028, .schalenwild, false, true, false, some ⟨2028, 5, 2⟩, ⟨2028, 6, 1⟩⟩ = none ∧
+    verfuegung ⟨2028, .schalenwild, false, false, false, none, ⟨2028, 6, 1⟩⟩ = some .behoerde ∧
+    verfuegung ⟨2028, .schalenwild, true, true, false, none, ⟨2028, 6, 1⟩⟩ = some .nichtGeregelt ∧
+    verfuegung ⟨2028, .auerBirkhahn, false, true, false, none, ⟨2028, 6, 1⟩⟩ = some .nichtGeregelt ∧
+    verfuegung ⟨2025, .schalenwild, false, true, false, none, ⟨2025, 6, 1⟩⟩ = none := by
   decide +kernel
 
 /-- Plan- und Verfügungspflicht. -/
@@ -294,14 +304,15 @@ example :
 
 /-- Abweichungen und Verstöße, beide Seiten der Grenzen. -/
 example :
-    ueberschreitungErlaubt ⟨true, false, false, false, 60, true, false⟩ = true ∧
-    ueberschreitungErlaubt ⟨true, true, false, false, 60, true, false⟩ = false ∧
-    ueberschreitungErlaubt ⟨false, false, true, false, 4, true, false⟩ = true ∧
-    ueberschreitungErlaubt ⟨false, false, false, true, 23, true, false⟩ = true ∧
-    ueberschreitungErlaubt ⟨false, false, false, true, 24, true, false⟩ = false ∧
-    ueberschreitungErlaubt ⟨true, false, false, false, 60, true, true⟩ = false ∧
-    klassenTauschErlaubt true true false = true ∧ klassenTauschErlaubt true false false = false ∧
-    klassenTauschErlaubt false true false = false ∧ klassenTauschErlaubt true true true = false ∧
+    ueberschreitungErlaubt ⟨true, false, false, false, 60, true, false, false⟩ = true ∧
+    ueberschreitungErlaubt ⟨true, true, false, false, 60, true, false, false⟩ = false ∧
+    ueberschreitungErlaubt ⟨false, false, true, false, 4, true, false, false⟩ = true ∧
+    ueberschreitungErlaubt ⟨false, false, false, true, 23, true, false, false⟩ = true ∧
+    ueberschreitungErlaubt ⟨false, false, false, true, 24, true, false, false⟩ = false ∧
+    ueberschreitungErlaubt ⟨true, false, false, false, 60, true, false, true⟩ = false ∧
+    klassenTauschErlaubt true true false false = true ∧ klassenTauschErlaubt true false false false = false ∧
+    klassenTauschErlaubt false true false false = false ∧ klassenTauschErlaubt true true true false = false ∧ klassenTauschErlaubt true true false true = false ∧
+    ueberschreitungErlaubt ⟨true, false, false, false, 60, true, true, false⟩ = false ∧
     notabschussErlaubt true false = true ∧ notabschussErlaubt false true = true ∧ notabschussErlaubt false false = false ∧
     tierarztBestaetigungNoetig true = true ∧ tierarztBestaetigungNoetig false = false ∧
     abschussVerstoss (some 3) 3 0 false = .keiner ∧ abschussVerstoss (some 3) 4 0 false = .z16 ∧

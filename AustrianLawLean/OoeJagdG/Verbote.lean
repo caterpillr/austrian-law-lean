@@ -42,14 +42,15 @@ Die Verbote des § 60 Abs 1 sind ohne die Ausnahmen gerechnet, die ein Bescheid 
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit 1. April 2024 (§ 91 Abs 1); für frühere Tage geben die Funktionen `none`.
+Das Gesetz gilt seit 1. April 2024 (§ 91 Abs 1). Die Funktionen haben kein Datum; der Aufrufer prüft den Tattag mit `modelliert`.
+
 
 ## Nicht modelliert
 
 * § 56 Abs 2, 3 und 5 (Ausnahmebewilligung, Aufstellungsorte, Verordnung), § 60 Abs 1 Z 3 (welche Waffen ‚nicht üblich‘ sind,
   außer dem Magazin), Z 4, 6 bis 10, 13 bis 14, § 60 Abs 3 und 4 (Bewilligungen), § 61 Abs 2 und 3 (ruhende Jagd, Felder),
   § 57 Abs 3 (Besitzer).
-* Welche Tiere Wild im Sinn des § 57 sind (Eingabe `beutegreiferOderSchwarzwild`), Verschulden, Strafbemessung, Verfall.
+* Welche Tiere Wild im Sinn des § 57 sind (die Art ist Eingabe: `Wild.beutegreiferSonst`), Verschulden, Strafbemessung, Verfall.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -71,11 +72,12 @@ def modelliert (tattag : Datum) : Bool := Datum.le geltungAb tattag
 /-- Wildarten, soweit §§ 60 und 57 sie hier unterscheiden. -/
 inductive Wild where
   | rehwild
+  | rotwild
   /-- Anderes Schalenwild als Reh- und Schwarzwild. -/
   | sonstSchalenwild
   | schwarzwild
   | fuchsSteinBaummarder
-  /-- Sonstiger Beutegreifer im Sinn des § 57. -/
+  /-- Sonstiger Beutegreifer oder für Menschen gefährliches Wild im Sinn des § 57. -/
   | beutegreiferSonst
   /-- Auer- und Birkhahn, Wildgänse, Wildenten, Schnepfen. -/
   | federwildAusgenommen
@@ -84,7 +86,7 @@ inductive Wild where
 
 /-- Schalenwild. -/
 def schalenwild : Wild → Bool
-  | .rehwild | .sonstSchalenwild | .schwarzwild => true
+  | .rehwild | .rotwild | .sonstSchalenwild | .schwarzwild => true
   | _ => false
 
 /-- § 60 Abs 1 Z 5: Das Nachtjagdverbot erfasst diese Arten nicht (Wild des § 57, Federwild der Aufzählung). -/
@@ -125,9 +127,10 @@ def nachtzielhilfePerson (p : Schuetze) : Bool :=
 
 /-- § 60 Abs 1 Z 3 und Z 5, Abs 2: Ist eine Waffe mit künstlicher Nachtzielhilfe erlaubt? Bei Schwarzwild bei festgestelltem
     Ausbruch der Afrikanischen Schweinepest oder nach Abs 2; bei Füchsen und Stein- und Baummardern im Jänner und Februar; sonst nur
-    mit Bewilligung nach Z 5. -/
+    bei Rotwild mit einer Bewilligung nach Z 5, die die Nachtzielhilfe erlaubt (nur für Jagdausübungsberechtigte und
+    Jagdschutzorgan: Voraussetzung). -/
 def nachtzielhilfeErlaubt (w : Wild) (monat : Nat) (aspAusbruch bewilligungZ5 : Bool) (p : Schuetze) : Bool :=
-  bewilligungZ5 || (w == .schwarzwild && (aspAusbruch || nachtzielhilfePerson p)) ||
+  (bewilligungZ5 && w == .rotwild) || (w == .schwarzwild && (aspAusbruch || nachtzielhilfePerson p)) ||
     (w == .fuchsSteinBaummarder && (monat == 1 || monat == 2))
 
 /-- § 60 Abs 1 Z 11: Schalenwild in 100 m um die Fütterung oder in einer Ruhezone. -/
@@ -137,10 +140,10 @@ def futterplatzVerbot (w : Wild) (meter : Nat) (ruhezone : Bool) : Bool :=
 /-- § 60 Abs 1 Z 12: Jagd von Kraftfahrzeugen (auch stehenden) und sich bewegenden anderen Fahrzeugen aus. -/
 def fahrzeugVerbot (kraftfahrzeug anderesFahrzeugInBewegung : Bool) : Bool := kraftfahrzeug || anderesFahrzeugInBewegung
 
-/-- § 60 Abs 1 Z 15: Bleischrot (mindestens 1 % Blei) in oder bis 100 m um Feuchtgebiete: Verschießen verboten; das Mitführen ist
-    verboten, wenn nicht dargelegt werden kann, dass die Munition nur außerhalb verwendet wird. `meter` ist der Abstand, 0 darin. -/
-def bleischrotVerbot (bleiProzent meter : Nat) (verschiessen nurAusserhalbDargelegt : Bool) : Bool :=
-  decide (1 ≤ bleiProzent) && decide (meter ≤ 100) && (verschiessen || !nurAusserhalbDargelegt)
+/-- § 60 Abs 1 Z 15: Bleischrot (mindestens 1 % Blei) in oder bis 100 m um Feuchtgebiete: Verschießen verboten; das Mitführen während der
+    Jagd dort oder auf dem Weg dorthin ist verboten, wenn nicht dargelegt werden kann, dass die Munition nur außerhalb verwendet wird. `meter` ist der Abstand, 0 darin. -/
+def bleischrotVerbot (bleiProzent meter : Nat) (verschiessen jagdOderWegDorthin nurAusserhalbDargelegt : Bool) : Bool :=
+  decide (1 ≤ bleiProzent) && decide (meter ≤ 100) && (verschiessen || (jagdOderWegDorthin && !nurAusserhalbDargelegt))
 
 /-- Fanggeräte nach § 56 Abs 1. -/
 inductive Geraet where
@@ -169,7 +172,7 @@ def warnungRechtzeitig (stundenVorher : Nat) : Bool := decide (3 ≤ stundenVorh
 /-- § 89 Abs 2: Geldstrafe bis 20 000 Euro (Z 16 und 19), Ersatzfreiheitsstrafe bis zwei Wochen. -/
 def strafrahmen : Nat × Nat := (20000, 14)
 
-/-- § 60 Abs 1 Z 1: Posten auf Schwarzwild erlaubt das Verbot nicht zu, Schrot schon. -/
+/-- § 60 Abs 1 Z 1: Das Verbot erfasst den Postenschuss auf Schwarzwild nicht, den Schrotschuss schon. -/
 theorem posten_auf_schwarzwild :
     schrotVerbot .schwarzwild true false = false ∧ schrotVerbot .schwarzwild false false = true ∧
     schrotVerbot .rehwild true false = true := by
@@ -208,11 +211,12 @@ example :
     nachtzielhilfeErlaubt .fuchsSteinBaummarder 2 false false ⟨false, 0, false, false⟩ = true ∧
     nachtzielhilfeErlaubt .fuchsSteinBaummarder 3 false false ⟨false, 0, false, false⟩ = false ∧
     nachtzielhilfeErlaubt .rehwild 1 true false ⟨true, 9, true, true⟩ = false ∧
-    nachtzielhilfeErlaubt .rehwild 5 false true ⟨false, 0, false, false⟩ = true ∧
+    nachtzielhilfeErlaubt .rotwild 5 false true ⟨false, 0, false, false⟩ = true ∧
+    nachtzielhilfeErlaubt .rehwild 5 false true ⟨false, 0, false, false⟩ = false ∧
     nachtzielhilfeErlaubt .schwarzwild 5 true false ⟨false, 0, false, false⟩ = true ∧
     fahrzeugVerbot true false = true ∧ fahrzeugVerbot false true = true ∧ fahrzeugVerbot false false = false ∧
-    bleischrotVerbot 1 100 true true = true ∧ bleischrotVerbot 1 101 true false = false ∧ bleischrotVerbot 0 0 true false = false ∧
-    bleischrotVerbot 1 0 false true = false ∧ bleischrotVerbot 1 0 false false = true ∧
+    bleischrotVerbot 1 100 true true true = true ∧ bleischrotVerbot 1 101 true true false = false ∧ bleischrotVerbot 0 0 true true false = false ∧
+    bleischrotVerbot 1 0 false true true = false ∧ bleischrotVerbot 1 0 false true false = true ∧ bleischrotVerbot 1 0 false false false = false ∧
     fangVerboten .tellereisen true false = true ∧ fangVerboten .tellereisen false true = false ∧ fangVerboten .schlinge false false = true ∧ fangVerboten .schlinge true false = false ∧
     fangVerboten .fangeisen true false = false ∧ fangVerboten .lebendfangfalle false false = false ∧
     taeglicheKontrolleNoetig false = true ∧ taeglicheKontrolleNoetig true = false ∧

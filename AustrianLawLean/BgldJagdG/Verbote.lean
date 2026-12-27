@@ -39,11 +39,14 @@ Alle Verbote sind ohne eine Ausnahme der Landesregierung im Einzelfall (§ 95 Ab
 
 ## Geltungsbeginn
 
-Gerechnet wird die seit 4. Juli 2024 geltende Fassung der §§ 95 und 162 (LGBl. Nr. 37/2024); für frühere Tage `none`.
+Gerechnet wird die seit 4. Juli 2024 geltende Fassung der §§ 95 und 162 (LGBl. Nr. 37/2024). Die Funktionen haben kein Datum;
+der Aufrufer prüft den Tattag mit `modelliert`.
+
 
 ## Nicht modelliert
 
-* § 95 Abs 1 Z 2 (ausreichend tötende Wirkung, Wertung), Z 5, 6, 9, 10, 13 bis 16, Abs 2 und 3 (Verordnung, Ausnahmen), § 93 Abs 4 bis 6
+* § 95 Abs 1 Z 1 lit a, b, d und e, Z 2 (ausreichend tötende Wirkung, Wertung), Z 5 bis 7, 9, 10, 14 bis 16, Abs 2 und 3
+  (Verordnung, Ausnahmen), § 93 Abs 4 bis 6
   (Fallenstellerkurs, Registrierung), § 97.
 * Die mobilen Hochstände am Waldrand nur mit den Zeit- und Abstandsgrenzen; Verschulden, Strafbemessung.
 
@@ -90,8 +93,8 @@ def nachtverbot (w : Wild) (seitUntergang bisAufgang : Nat) : Wertung :=
 def waffeVerboten (halbOderVollautomatisch : Bool) (magazin : Nat) : Bool := halbOderVollautomatisch && decide (2 < magazin)
 
 /-- § 95 Abs 1 Z 3: Schalenwild mit Vollmantel, Schrot, Posten, gehacktem Blei oder kurzen Büchsenpatronen (Hülse unter 40 mm). -/
-def munitionVerbot (schalenwild vollmantel schrotPostenBlei : Bool) (huelseZehntelMm : Nat) : Bool :=
-  schalenwild && (vollmantel || schrotPostenBlei || decide (huelseZehntelMm < 400))
+def munitionVerbot (schalenwild vollmantel schrotPostenBlei buechsenpatrone : Bool) (huelseZehntelMm : Nat) : Bool :=
+  schalenwild && (vollmantel || schrotPostenBlei || (buechsenpatrone && decide (huelseZehntelMm < 400)))
 
 /-- § 95 Abs 1 Z 8: Unter 14 Jahren darf niemand zur Treibjagd verwendet werden. -/
 def treiberVerboten (alterJahre : Nat) : Bool := decide (alterJahre < 14)
@@ -140,7 +143,7 @@ inductive Falle where
 def fallenVerbot (f : Falle) (einwandfrei bewilligt haarraubwild : Bool) (monat : Nat) : Bool :=
   match f with
   | .lebendfang => !einwandfrei
-  | .toetend => !(bewilligt && haarraubwild && (decide (11 ≤ monat) || decide (monat ≤ 2)))
+  | .toetend => !(bewilligt && haarraubwild && (decide (11 ≤ monat ∧ monat ≤ 12) || decide (1 ≤ monat ∧ monat ≤ 2)))
   | .sonstige => true
 
 /-- § 162 Abs 1 Z 12 und Abs 2 Z 18: Strafrahmen nach der Ziffer des § 95 Abs 1: `(mindest, höchst)` in Euro; `none`: die Ziffer
@@ -184,9 +187,9 @@ example :
     hochstandVerboten ⟨5, false, false, true, true, true, true, false⟩ = true ∧
     hochstandVerboten ⟨5, false, false, false, true, true, true, true⟩ = true ∧
     waffeVerboten true 2 = false ∧ waffeVerboten true 3 = true ∧ waffeVerboten false 9 = false ∧
-    munitionVerbot true false false 400 = false ∧ munitionVerbot true false false 399 = true ∧
-    munitionVerbot true true false 500 = true ∧ munitionVerbot true false true 500 = true ∧
-    munitionVerbot false true true 0 = false ∧
+    munitionVerbot true false false true 400 = false ∧ munitionVerbot true false false true 399 = true ∧
+    munitionVerbot true true false true 500 = true ∧ munitionVerbot true false true true 500 = true ∧
+    munitionVerbot false true true true 0 = false ∧ munitionVerbot true false false false 20 = false ∧
     treiberVerboten 13 = true ∧ treiberVerboten 14 = false ∧
     fahrzeugVerbot true false false = true ∧ fahrzeugVerbot false true true = true ∧ fahrzeugVerbot false true false = false ∧
     fallenVerbot .lebendfang true false false 6 = false ∧ fallenVerbot .lebendfang false false false 6 = true ∧

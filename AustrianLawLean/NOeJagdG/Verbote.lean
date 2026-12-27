@@ -40,18 +40,20 @@ Abgefragt am 27. Dezember 2026 (VwGH, Rechtssätze, ‚JagdG NÖ 1974 §95‘): 
 
 ## Befunde
 
-* **Nachtzeit (`nachtverbot_grenze`):** Seit der geltenden Fassung beginnt die Nacht 60 Minuten nach Sonnenuntergang; die
+* **Nachtzeit (`nachtverbot_grenze`):** Nach der geltenden Fassung beginnt die Nacht 60 Minuten nach Sonnenuntergang; die
   Entscheidung 2002/03/0113 zitiert noch 90 Minuten.
 * **Am Grenzzeitpunkt** („von … bis“) lässt der Wortlaut offen, ob die 60. Minute schon zur Nacht gehört; dort `offen`.
 
 ## Geltungsbeginn
 
-Gerechnet wird die seit 3. Februar 2026 geltende Fassung; für frühere Tage `none`.
+Gerechnet wird die seit 3. Februar 2026 geltende Fassung. Nur `nachtverbotAm` gibt für frühere Tage `none`; für die übrigen
+Funktionen prüft der Aufrufer den Tattag mit `modelliert`.
+
 
 ## Nicht modelliert
 
 * § 95 Abs 1 Z 1 (welche Waffen ‚nicht bestimmt‘ oder ‚unzureichend‘ sind), Z 4 (Geräteliste der Verordnung), Z 8 und 9 (Lockmittel,
-  Fangmittel), § 95 Abs 3 (Verordnungen über Mindestenergie, Narkosewaffen).
+  Fangmittel), § 95 Abs 2 Kastenfallen (Langwaffe auf gefangenes Schwarzwild), § 95 Abs 3 (Verordnungen über Mindestenergie, Narkosewaffen).
 * Die weiteren Tatbestände des § 135, Verjährung und Verschulden.
 
 Keine Rechtsauskunft. Siehe README.
@@ -75,6 +77,8 @@ inductive Wild where
   | schwarzwild
   /-- Haarraubwild, ohne Arten nach Anhang V lit a der FFH-Richtlinie. -/
   | haarraubwild
+  /-- Haarraubwild nach Anhang V lit a der FFH-Richtlinie (keine künstlichen Jagdhilfen, § 95 Abs 1 Z 4). -/
+  | haarraubwildAnhangV
   /-- Sonstiges Raubwild und Raubzeug. -/
   | raubwildSonst
   | auerBirkhahn
@@ -87,7 +91,7 @@ inductive Wild where
 
 /-- § 95 Abs 1 Z 3 letzter Halbsatz: Wildarten, für die das Nachtjagdverbot nicht gilt. -/
 def nachtAusgenommen : Wild → Bool
-  | .schwarzwild | .haarraubwild | .raubwildSonst | .auerBirkhahn | .gansEnteSchnepfe => true
+  | .schwarzwild | .haarraubwild | .haarraubwildAnhangV | .raubwildSonst | .auerBirkhahn | .gansEnteSchnepfe => true
   | _ => false
 
 /-- Schalenwild. -/
@@ -112,8 +116,10 @@ def nachtverbot (w : Wild) (seitUntergang bisAufgang : Nat) : Wertung :=
 
 /-- Munition einer Schussabgabe. -/
 structure Schuss where
-  /-- Schrot, Posten oder gehacktes Blei. -/
+  /-- Schrot. -/
   schrot : Bool
+  /-- Posten oder gehacktes Blei. -/
+  posten : Bool
   /-- Randfeuerpatrone. -/
   randfeuer : Bool
   /-- Hülsenlänge der Zentralfeuerpatrone in Zehntelmillimetern. -/
@@ -129,11 +135,12 @@ structure Schuss where
 
 /-- § 95 Abs 1 Z 2 zweiter Teil: Die Behörde kann Schrot ab 4 mm für Rehwild und Nachwuchsstücke des Schwarzwildes zulassen. -/
 def schrotBewilligungGreift (w : Wild) (nachwuchs : Bool) (s : Schuss) : Bool :=
-  s.schrotBewilligt && decide (40 ≤ s.schrotZehntelMm) && (w == .rehwild || (w == .schwarzwild && nachwuchs))
+  s.schrotBewilligt && s.schrot && !s.posten && decide (40 ≤ s.schrotZehntelMm) && (w == .rehwild || (w == .schwarzwild && nachwuchs))
 
 /-- § 95 Abs 1 Z 2: Greift das Munitionsverbot? -/
 def munitionVerbot (w : Wild) (nachwuchs : Bool) (s : Schuss) : Bool :=
   if !(schalenwild w || w == .murmeltier || w == .trapphahn) then false
+  else if s.posten then true
   else if s.schrot then
     !(s.fangschuss && schalenwild w) && !schrotBewilligungGreift w nachwuchs s
   else s.randfeuer || decide (s.huelseZehntelMm < 400) || decide (s.kaliberZehntelMm < 55)
@@ -142,7 +149,12 @@ def munitionVerbot (w : Wild) (nachwuchs : Bool) (s : Schuss) : Bool :=
     Schalenwild nur mit mindestens 250 Joule (E0) und 8,5 mm Kaliber (**Lesart**: beide Grenzen gelten nur für Schalenwild). -/
 def faustfeuerFangschussAusgenommen (w : Wild) (e0Joule kaliberZehntelMm : Nat) : Bool :=
   if schalenwild w then decide (250 ≤ e0Joule) && decide (85 ≤ kaliberZehntelMm)
-  else w == .haarraubwild
+  else w == .haarraubwild || w == .haarraubwildAnhangV
+
+/-- § 95 Abs 1 Z 2 mit Abs 2: Ist der Schuss nach Z 2 verboten? Der Fangschuss mit der Faustfeuerwaffe nach Abs 2 ist
+    ausgenommen. -/
+def schussVerboten (w : Wild) (nachwuchs : Bool) (s : Schuss) (faustfeuer : Bool) (e0Joule : Nat) : Bool :=
+  !(faustfeuer && s.fangschuss && faustfeuerFangschussAusgenommen w e0Joule s.kaliberZehntelMm) && munitionVerbot w nachwuchs s
 
 /-- § 95 Abs 1 Z 1: Halbautomatische Waffe mit Magazin für mehr als zwei Patronen oder automatische Waffe. -/
 def waffeVerboten (halbautomatisch automatisch : Bool) (magazin : Nat) : Bool :=
@@ -229,24 +241,24 @@ theorem ausgenommene_ohne_nachtverbot (w : Wild) (h : nachtAusgenommen w = true)
 theorem nachtzielhilfe_braucht_zustimmung (p : Schuetze) (h : p.zustimmung = false) : nachtzielhilfePerson p = false := by
   simp [nachtzielhilfePerson, h]
 
-/-- § 95 Abs 1 Z 4: Außer Schwarz- und Haarraubwild gibt es keine Ausnahme vom Verbot künstlicher Jagdhilfen in der Nacht. -/
+/-- § 95 Abs 1 Z 4: Auf Rehwild sind künstliche Jagdhilfen in der Nacht immer verboten. -/
 theorem jagdhilfe_auf_rehwild_immer_verboten (s n : Bool) (p : Schuetze) : jagdhilfeVerboten .rehwild s n p = true := by
   simp [jagdhilfeVerboten]
 
 /-- Grenzfälle der Munition und Waffen. -/
 example :
-    munitionVerbot .rehwild false ⟨true, false, 0, 0, false, 40, false⟩ = true ∧
-    munitionVerbot .rehwild false ⟨true, false, 0, 0, true, 40, false⟩ = false ∧
-    munitionVerbot .rehwild false ⟨true, false, 0, 0, false, 40, true⟩ = false ∧
-    munitionVerbot .rehwild false ⟨true, false, 0, 0, false, 39, true⟩ = true ∧
-    munitionVerbot .schwarzwild true ⟨true, false, 0, 0, false, 40, true⟩ = false ∧
-    munitionVerbot .schwarzwild false ⟨true, false, 0, 0, false, 40, true⟩ = true ∧
-    munitionVerbot .murmeltier false ⟨true, false, 0, 0, true, 40, false⟩ = true ∧
-    munitionVerbot .rehwild false ⟨false, false, 400, 55, false, 0, false⟩ = false ∧
-    munitionVerbot .rehwild false ⟨false, false, 399, 55, false, 0, false⟩ = true ∧
-    munitionVerbot .rehwild false ⟨false, false, 400, 54, false, 0, false⟩ = true ∧
-    munitionVerbot .rehwild false ⟨false, true, 400, 55, false, 0, false⟩ = true ∧
-    munitionVerbot .sonstiges false ⟨true, true, 0, 0, false, 0, false⟩ = false ∧
+    munitionVerbot .rehwild false ⟨true, false, false, 0, 0, false, 40, false⟩ = true ∧
+    munitionVerbot .rehwild false ⟨true, false, false, 0, 0, true, 40, false⟩ = false ∧
+    munitionVerbot .rehwild false ⟨true, false, false, 0, 0, false, 40, true⟩ = false ∧
+    munitionVerbot .rehwild false ⟨true, false, false, 0, 0, false, 39, true⟩ = true ∧
+    munitionVerbot .schwarzwild true ⟨true, false, false, 0, 0, false, 40, true⟩ = false ∧
+    munitionVerbot .schwarzwild false ⟨true, false, false, 0, 0, false, 40, true⟩ = true ∧
+    munitionVerbot .murmeltier false ⟨true, false, false, 0, 0, true, 40, false⟩ = true ∧
+    munitionVerbot .rehwild false ⟨false, false, false, 400, 55, false, 0, false⟩ = false ∧
+    munitionVerbot .rehwild false ⟨false, false, false, 399, 55, false, 0, false⟩ = true ∧
+    munitionVerbot .rehwild false ⟨false, false, false, 400, 54, false, 0, false⟩ = true ∧
+    munitionVerbot .rehwild false ⟨false, false, true, 400, 55, false, 0, false⟩ = true ∧
+    munitionVerbot .sonstiges false ⟨true, false, true, 0, 0, false, 0, false⟩ = false ∧
     faustfeuerFangschussAusgenommen .rehwild 250 85 = true ∧ faustfeuerFangschussAusgenommen .rehwild 249 85 = false ∧
     faustfeuerFangschussAusgenommen .rehwild 250 84 = false ∧ faustfeuerFangschussAusgenommen .haarraubwild 100 60 = true ∧
     faustfeuerFangschussAusgenommen .sonstiges 500 90 = false ∧
@@ -286,6 +298,14 @@ def nachtverbotAm (tattag : Datum) (w : Wild) (seitUntergang bisAufgang : Nat) :
 
 /-- Grenztag der Fassung. -/
 example : nachtverbotAm ⟨2026, 2, 3⟩ .rehwild 100 100 = some .ja ∧ nachtverbotAm ⟨2026, 2, 2⟩ .rehwild 100 100 = none := by
+  decide
+
+/-- § 95 Abs 2: Der Fangschuss mit der Faustfeuerwaffe (250 Joule, 8,5 mm) ist vom Munitionsverbot ausgenommen; ohne
+    Faustfeuerwaffe oder unter der Energiegrenze bleibt es. -/
+example :
+    schussVerboten .rehwild false ⟨false, false, false, 190, 90, true, 0, false⟩ true 250 = false ∧
+    schussVerboten .rehwild false ⟨false, false, false, 190, 90, true, 0, false⟩ false 250 = true ∧
+    schussVerboten .rehwild false ⟨false, false, false, 190, 90, true, 0, false⟩ true 249 = true := by
   decide
 
 end AustrianLawLean.NOeJagdG.Verbote

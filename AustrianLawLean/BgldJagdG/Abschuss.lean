@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Fristende
 # Burgenländisches Jagdgesetz 2017: Abschussplan, Abschussliste und Strafen (§§ 82, 84, 85, 162)
 
 Fassung: RIS, Landesrecht Burgenland, Burgenländisches Jagdgesetz 2017, Gesetzesnummer 20001124, abgefragt am 27. Dezember 2026:
-§ 82 (`LBG40026689`), § 84 (`LBG40026690`), § 85 (`LBG40023400`), § 162 (`LBG40026696`), § 171 (`LBG40026699`).
+§ 82 (`LBG40026689`), § 84 (`LBG40026690`), § 85 (`LBG40023400`), § 162 (`LBG40026696`), § 170 (`LBG40026698`), § 171 (`LBG40026699`).
 
 Zitate:
 * **§ 82 Abs 1:** „Die Wildstandregulierung von Schalenwild (mit Ausnahme des Schwarzwildes) sowie von Auer-, Birk-, Hasel- und Trapphahnen
@@ -43,6 +43,17 @@ beides ist nicht modelliert. Abgefragt am 27. Dezember 2026 (VwGH, ‚JagdG Bgld
 
 ## Spannungen
 
+### Die Ausnahme für umfriedete Eigenjagdgebiete steht noch im Text, hat aber keinen Anwendungsfall
+**Art:** Höchstgericht
+
+**Wortlaut:** § 82 Abs 1 nimmt das in umfriedeten Eigenjagdgebieten gehaltene Schalenwild aus; § 170 Abs 3a ordnet an, dass solche
+Gebiete „mit 1. Februar 2023 aufzulassen“ sind (RIS, `LBG40026698`).
+
+**Rechtsprechung:** VwGH 25. 6. 2025, Ra 2025/03/0050: Die Auflassung trat ex lege ein, und die nicht aufgehobenen Sonderbestimmungen
+begründen für faktisch weiter umfriedete Gebiete keine Sonderbehandlung bei der Abschussplanung.
+
+**Modell:** `planNoetig` folgt der Entscheidung und hat keine Eingabe für die Einfriedung.
+
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * Ob die Toleranz von 20 % je Gliederung (Klasse, Geschlecht) oder auf die Summe gerechnet wird; das Modell rechnet die Zahl, die
@@ -50,13 +61,16 @@ beides ist nicht modelliert. Abgefragt am 27. Dezember 2026 (VwGH, ‚JagdG Bgld
 
 ## Geltungsbeginn
 
-Gerechnet wird die seit 4. Juli 2024 geltende Fassung der §§ 82, 84 und 162 (LGBl. Nr. 37/2024); für frühere Tage `none`. Vorher
-verfügte Abschusspläne nach § 82 Abs 6 behalten ihre Gültigkeit (§ 171 Abs 16, nicht gerechnet).
+Gerechnet wird die seit 4. Juli 2024 geltende Fassung der §§ 82, 84 und 162 (LGBl. Nr. 37/2024). `vorlageRechtzeitig`,
+`verfuegung` und `listeRechtzeitig` geben für frühere Tage `none`; die übrigen Funktionen haben kein Datum oder nehmen den Beginn
+als Eingabe (`verfolgbar`), für sie prüft der Aufrufer, dass der Fall nach diesem Tag liegt. Vorher verfügte Abschusspläne nach
+§ 82 Abs 6 behalten ihre Gültigkeit (§ 171 Abs 16, nicht gerechnet).
+
 
 ## Nicht modelliert
 
 * § 82 Abs 3 und 5 (Inhalt, Genehmigung), Abs 7 bis 14 (Ermessen, gemeinsamer Plan, Auflagen, Änderung), § 84 Abs 2 bis 4
-  (Anrechnung; krankes Wild nur als `nachAbs3` in `erfuellung`, ohne die Voraussetzungen und die Meldung; Jagdjahreswechsel), § 85 Abs 1 und 2 (Inhalt), Abs 5, § 102, § 162 Abs 3 bis 5.
+  (Anrechnung; krankes Wild nur als `nachAbs3` in `erfuellung`, ohne die Voraussetzungen und die Meldung; Jagdjahreswechsel), § 85 Abs 1 und 2 (Inhalt), Abs 5, § 102, § 162 Abs 1 Z 10 und 11 (Erlegen einer im Plan nicht genehmigten Art, Fallen), Abs 3 bis 5.
 * Verschulden, Strafbemessung; Verjährung außer dem Jahr des § 162 Abs 6.
 
 Keine Rechtsauskunft. Siehe README.
@@ -84,12 +98,11 @@ inductive Wild where
   | sonstiges
   deriving DecidableEq, Repr
 
-/-- § 82 Abs 1: Braucht der Abschuss einen Plan oder eine Verfügung? Nicht in umfriedeten Eigenjagdgebieten (beim
-    Schalenwild). -/
-def planNoetig (w : Wild) (umfriedet : Bool) : Bool :=
+/-- § 82 Abs 1 Satz 1: Braucht der Abschuss einen Plan oder eine Verfügung? Die Ausnahme des Satzes 2 für umfriedete
+    Eigenjagdgebiete hat keinen Anwendungsfall mehr (§ 170 Abs 3a, VwGH Ra 2025/03/0050). -/
+def planNoetig (w : Wild) : Bool :=
   match w with
-  | .rehwild | .sonstSchalenwild => !umfriedet
-  | .hahnen => true
+  | .rehwild | .sonstSchalenwild | .hahnen => true
   | _ => false
 
 /-- § 82 Abs 2: Ist im Jagdjahr `jahrDerPeriode` der Rehwildplan vorzulegen? -/
@@ -129,21 +142,21 @@ structure Vorlage where
     Bezirksjägermeisters sagt der Satz nichts (`nichtGeregelt`). `none`, wenn das Ende am 1. April an der Verschiebung hängt oder
     vor der modellierten Fassung. -/
 def verfuegung (v : Vorlage) : Option Verfuegung :=
-  if !Datum.le geltungAb v.heute then none
+  if !Datum.le geltungAb v.heute || !Datum.le geltungAb ⟨v.jahr, 4, 1⟩ then none
   else if v.wild ≠ .rehwild then some .nichtGeregelt
   else if !(v.ordnungsgemaess && v.beideUnterschrieben) then some .behoerde
-  else if !v.zustimmungBjm then some .nichtGeregelt
   else match v.zugestellt with
     | some z =>
         match rechtzeitigMitOderOhneVerschiebung ⟨v.jahr, 4, 1⟩ z with
         | .ja => some .behoerde
-        | .nein => some .planGilt
+        | .nein => if v.zustimmungBjm then some .planGilt else some .nichtGeregelt
         | .offen => none
     | none =>
-        match rechtzeitigMitOderOhneVerschiebung ⟨v.jahr, 4, 1⟩ v.heute with
-        | .ja => some .nochOffen
-        | .nein => some .planGilt
-        | .offen => none
+        if !v.zustimmungBjm then some .nichtGeregelt
+        else match rechtzeitigMitOderOhneVerschiebung ⟨v.jahr, 4, 1⟩ v.heute with
+          | .ja => some .nochOffen
+          | .nein => some .planGilt
+          | .offen => none
 
 /-- § 84 Abs 1: Höchste zulässige Zahl bei einem Mindestabschuss: 20 % darüber, auf ganze Stücke aufgerundet. -/
 def obergrenze (mindest : Nat) : Nat := mindest + (mindest * 20 + 99) / 100
@@ -161,18 +174,25 @@ inductive Erfuellung where
   | ueberschritten
   /-- Unter der Zahl; strafbar ohne triftigen Grund (§ 162 Abs 2 Z 14). -/
   | unterschritten
+  /-- Mehr Stücke nach Abs 3 als erlegte: unmögliche Eingabe. -/
+  | unmoeglich
   deriving DecidableEq, Repr
 
 /-- § 84 Abs 1 bis 3 und § 162 Abs 2 Z 13 und 14: Beim Mindestabschuss ist die Übererfüllung bis zur `obergrenze` zulässig,
     beim Höchstabschuss nichts darüber und keine Untererfüllung zu rechnen. `erlegt` sind alle anzurechnenden Stücke (Abs 2),
     `nachAbs3` die darunter enthaltenen kümmernden, kranken oder verletzten, die nach Abs 3 über den Plan erlegt werden durften:
-    Sie zählen für die Erfüllung, nicht für die Überschreitung (**Lesart** zum Zusammenspiel der Abs 2 und 3). -/
+    Sie zählen für die Erfüllung, nicht für die Überschreitung (**Lesart** zum Zusammenspiel der Abs 2 und 3). Beim Höchstabschuss
+    heißt `eingehalten` nur: nicht strafbar; zu begründen ist auch dort jede Unterschreitung (`begruendungNoetig`). -/
 def erfuellung (art : Art) (festgesetzt erlegt nachAbs3 : Nat) : Erfuellung :=
-  match art with
+  if erlegt < nachAbs3 then .unmoeglich
+  else match art with
   | .mindestabschuss =>
       if erlegt < festgesetzt then .unterschritten
       else if obergrenze festgesetzt < erlegt - nachAbs3 then .ueberschritten else .eingehalten
   | .hoechstabschuss => if festgesetzt < erlegt - nachAbs3 then .ueberschritten else .eingehalten
+
+/-- § 84 Abs 1 Satz 2: „Jede Unterschreitung des Abschusses“ ist in der Abschussliste zu begründen. -/
+def begruendungNoetig (festgesetzt erlegt : Nat) : Bool := decide (erlegt < festgesetzt)
 
 /-- § 162 Abs 2 Z 14: Strafbar ist die Unterschreitung nur ohne triftigen Grund. -/
 def unterschreitungStrafbar (triftigerGrund : Wertung) : Wertung := triftigerGrund.nicht
@@ -181,9 +201,11 @@ def unterschreitungStrafbar (triftigerGrund : Wertung) : Wertung := triftigerGru
 def strafrahmenEuro : Nat × Nat := (36, 1800)
 def ersatzTage : Nat × Nat := (1, 28)
 
-/-- § 162 Abs 6: Die Verfolgung wegen §§ 82 Abs 1 und 84 Abs 1 ist nur zulässig, wenn binnen einem Jahr eine Verfolgungshandlung
-    gesetzt wurde. Ob der Beginn an Tat oder Ende des Jagdjahres anknüpft, sagt der Absatz nicht: Eingabe `fristbeginn`. -/
-def verfolgbar (fristbeginn handlung : Datum) : Bool := Datum.le handlung (Datum.plusJahre fristbeginn 1)
+/-- § 162 Abs 6: Wurde die Verfolgungshandlung binnen einem Jahr gesetzt? Woran der Beginn anknüpft, sagt der Absatz nicht:
+    Eingabe `fristbeginn`. Ob sich ein freies Fristende verschiebt (der VwGH tut das bei § 31 VStG), ist für diesen Absatz nicht
+    entschieden: dazwischen `offen`. -/
+def verfolgbar (fristbeginn handlung : Datum) : Wertung :=
+  rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre fristbeginn 1) handlung
 
 /-- § 85 Abs 3: Ändern darf die Jagdleitung nur binnen 14 Tagen ab der Eintragung; danach nur die Behörde. -/
 def jagdleiterAendert (tageSeitEintragung : Nat) : Bool := decide (tageSeitEintragung ≤ 14)
@@ -227,21 +249,21 @@ example :
 
 /-- Pflichten, Erfüllung, Strafen. -/
 example :
-    planNoetig .rehwild false = true ∧ planNoetig .rehwild true = false ∧ planNoetig .hahnen true = true ∧
-    planNoetig .schwarzwild false = false ∧ planNoetig .sonstiges false = false ∧
+    planNoetig .rehwild = true ∧ planNoetig .hahnen = true ∧ planNoetig .schwarzwild = false ∧ planNoetig .sonstiges = false ∧
     rehwildVorlage 1 = true ∧ rehwildVorlage 4 = true ∧ rehwildVorlage 7 = true ∧ rehwildVorlage 2 = false ∧
     erfuellung .mindestabschuss 5 4 0 = .unterschritten ∧ erfuellung .mindestabschuss 5 6 0 = .eingehalten ∧
     erfuellung .mindestabschuss 5 7 0 = .ueberschritten ∧ erfuellung .mindestabschuss 5 5 0 = .eingehalten ∧
     erfuellung .hoechstabschuss 2 2 0 = .eingehalten ∧ erfuellung .hoechstabschuss 2 3 0 = .ueberschritten ∧
     erfuellung .hoechstabschuss 2 0 0 = .eingehalten ∧ erfuellung .hoechstabschuss 2 3 1 = .eingehalten ∧
-    erfuellung .mindestabschuss 5 7 1 = .eingehalten ∧ erfuellung .mindestabschuss 5 8 1 = .ueberschritten ∧
+    erfuellung .mindestabschuss 5 7 1 = .eingehalten ∧ erfuellung .mindestabschuss 5 8 1 = .ueberschritten ∧ erfuellung .hoechstabschuss 2 1 2 = .unmoeglich ∧
+    begruendungNoetig 2 1 = true ∧ begruendungNoetig 2 2 = false ∧
     unterschreitungStrafbar .ja = .nein ∧ unterschreitungStrafbar .nein = .ja ∧ unterschreitungStrafbar .offen = .offen ∧
     strafrahmenEuro = (36, 1800) ∧ ersatzTage = (1, 28) ∧
     jagdleiterAendert 14 = true ∧ jagdleiterAendert 15 = false := by
   decide
 
 /-- Ein Jahr (§ 162 Abs 6). -/
-example : verfolgbar ⟨2027, 1, 31⟩ ⟨2028, 1, 31⟩ = true ∧ verfolgbar ⟨2027, 1, 31⟩ ⟨2028, 2, 1⟩ = false := by
+example : verfolgbar ⟨2027, 1, 31⟩ ⟨2028, 1, 31⟩ = .ja ∧ verfolgbar ⟨2027, 1, 31⟩ ⟨2028, 2, 1⟩ = .nein := by
   decide +kernel
 
 end AustrianLawLean.BgldJagdG.Abschuss
