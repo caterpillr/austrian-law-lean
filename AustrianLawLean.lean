@@ -5566,6 +5566,7 @@ import AustrianLawLean.VZKG.Valorisierung
 import AustrianLawLean.WaffG.Anzahl
 import AustrianLawLean.WaffG.AnzahlStufen
 import AustrianLawLean.WaffG.BesitzUndFuehren
+import AustrianLawLean.WaffG.Besitzverbot
 import AustrianLawLean.WaffG.Dokumente
 import AustrianLawLean.WaffG.Drittstaatsangehoerige
 import AustrianLawLean.WaffG.GewehreKategorieC
