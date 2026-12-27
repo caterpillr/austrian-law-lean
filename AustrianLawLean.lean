@@ -2082,6 +2082,7 @@ import AustrianLawLean.Fragen.FsvgBeitragAllaussagen
 import AustrianLawLean.Fragen.FSVGPensionsfonds
 import AustrianLawLean.Fragen.FuehrerscheinKlassen
 import AustrianLawLean.Fragen.FuehrerscheinMachen
+import AustrianLawLean.Fragen.FuehrerscheinVerloren
 import AustrianLawLean.Fragen.FundUndVerjaehrung
 import AustrianLawLean.Fragen.Garagen
 import AustrianLawLean.Fragen.GaragenTechnik
@@ -2582,11 +2583,14 @@ import AustrianLawLean.FSG.Anhaenger2
 import AustrianLawLean.FSG.Antrag5
 import AustrianLawLean.FSG.DiagrammBefristung
 import AustrianLawLean.FSG.DiagrammProbezeit
+import AustrianLawLean.FSG.DigitalerFuehrerschein15a
+import AustrianLawLean.FSG.Duplikat15
 import AustrianLawLean.FSG.Entziehung
 import AustrianLawLean.FSG.Erteilung
 import AustrianLawLean.FSG.Fahrpruefung10
 import AustrianLawLean.FSG.Fahrpruefungsverwaltung
 import AustrianLawLean.FSG.Fuehrerschein13
+import AustrianLawLean.FSG.Fuehrerscheinregister16
 import AustrianLawLean.FSG.Geltung1
 import AustrianLawLean.FSG.Gesundheit8
 import AustrianLawLean.FSG.Gutachten
