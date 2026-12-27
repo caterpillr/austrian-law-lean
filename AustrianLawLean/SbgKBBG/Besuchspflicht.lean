@@ -84,6 +84,8 @@ Vwgh 0, Vfgh 1 Treffer (G75/11, Steiermärkisches Vorgängergesetz). Unter diese
 * § 22 Abs 1 Satz 2 (Information der Eltern durch die Gemeinden im Dezember), § 22 Abs 4 Satz 2 bis 4 (Nachmittag,
   wichtige Gründe für das Fernbleiben).
 * § 22 Abs 6 Satz 2 (spätere Antragstellung in begründeten Fällen).
+* Gruppengröße, Personal, Betrieb und Strafrahmen stehen in eigenen Modulen (`SbgKBBG.Gruppen`, `SbgKBBG.Personal`,
+  `SbgKBBG.Betrieb`).
 * Kosten, Folgen eines Verstoßes (§ 23 ff, § 46 ff) und die Übergangsbestimmungen (außer § 82, der nur Höchstzahlen im Sommer 2026 betrifft, nicht gelesen).
 
 Keine Rechtsauskunft. Siehe README.
