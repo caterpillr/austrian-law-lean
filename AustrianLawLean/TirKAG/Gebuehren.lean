@@ -171,7 +171,7 @@ erfasste Anstaltsart oder bei Aufnahme in die Sonderklasse wegen Platzmangels (`
 rechnet das Modell nicht).
 @key 20000190/p41/abs2 -/
 def anstaltsgebuehrTage (art : Anstaltsart) (aufnahme entlassung : Datum) (ueberstellt platzmangel : Bool) : Option Nat :=
-  if platzmangel || Datum.lt aufnahme stichtagAb || !auchGemeinnuetzig art || Datum.lt entlassung aufnahme then none
+  if platzmangel || Datum.lt aufnahme stichtagAb || Datum.lt entlassung ⟨2000, 1, 1⟩ || !auchGemeinnuetzig art || Datum.lt entlassung aufnahme then none
   else some (entlassung.toTag + 1 - aufnahme.toTag - (if ueberstellt then 1 else 0))
 
 theorem anstaltsgebuehrTage_faelle :
@@ -229,7 +229,7 @@ theorem entgelt_faelle :
 /-- § 43 Abs 2 letzter Satz: Ob am Tag `tag` gesetzliche Verzugszinsen verrechnet werden dürfen (Vorschreibung am `faellig`), für eine noch offene Gebühr; ob bezahlt ist, prüft die Funktion nicht.
 @key 20000190/p43/abs2 -/
 def verzugszinsenZulaessig (art : Anstaltsart) (faellig tag : Datum) : Wertung :=
-  if Datum.lt faellig stichtagAb || !auchGemeinnuetzig art then .offen else .ofBool (decide (faellig.toTag + 42 < tag.toTag))
+  if Datum.lt faellig stichtagAb || Datum.lt tag ⟨2000, 1, 1⟩ || !auchGemeinnuetzig art then .offen else .ofBool (decide (faellig.toTag + 42 < tag.toTag))
 
 theorem verzugszinsen_grenze_tir :
     verzugszinsenZulaessig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ = .nein ∧ verzugszinsenZulaessig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ = .ja ∧
@@ -239,7 +239,7 @@ theorem verzugszinsen_grenze_tir :
 /-- § 43 Abs 3: Ob am Tag `tag` ein Rückstandsausweis ausgefertigt werden kann: die Gebühren sind fällig seit `faellig`, unbezahlt. Gegen andere als den Patienten ist nach Abs 7 der ordentliche Rechtsweg zu beschreiten: `nein`.
 @key 20000190/p43/abs3 -/
 def rueckstandsausweisZulaessig (art : Anstaltsart) (faellig tag : Datum) (schuldnerIstPatient bezahlt : Bool) : Wertung :=
-  if Datum.lt faellig stichtagAb || !auchGemeinnuetzig art then .offen else .ofBool (schuldnerIstPatient && !bezahlt && decide (faellig.toTag + 28 < tag.toTag))
+  if Datum.lt faellig stichtagAb || Datum.lt tag ⟨2000, 1, 1⟩ || !auchGemeinnuetzig art then .offen else .ofBool (schuldnerIstPatient && !bezahlt && decide (faellig.toTag + 28 < tag.toTag))
 
 theorem rueckstandsausweis_grenze :
     rueckstandsausweisZulaessig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ true false = .nein ∧
