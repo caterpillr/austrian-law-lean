@@ -63,7 +63,7 @@ Abgefragt am 27. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH, ‚GdO Bgld 2
 * § 49 Abs 2, 4, 6 und 7 (Auskunftsbeiziehung, Beschlussunfähigkeit, Tätigkeiten außerhalb der Kollegialorgane); Z 3 und 4 des
   Abs 1 (Bevollmächtigte, Berufungsverfahren) sind Eingaben.
 * § 78 Abs 2 bis 6 und 8 (Prüfungen, Sitzungen, Akteneinsicht), Sitzzahl des Ausschusses nach d'Hondt.
-* § 92a Abs 1 Z 1 bis 14 (welche Handlungen Ordnungswidrigkeiten sind; Eingabe) und das Verfahren der Feststellung.
+* § 92a Abs 1 Z 1 bis 14 (welche Handlungen Ordnungswidrigkeiten sind) und das Verfahren der Feststellung.
 * § 93 Abs 1 Satz 1 (Auflösung nach Ermessen bei Arbeitsunfähigkeit und anderen Gründen).
 * § 93 Abs 3 bis 5 und 7 (Amt des Bürgermeisters, Beirat, Regierungskommissär, Kosten), Befristete COVID-19-Sonderregeln.
 -/
@@ -157,11 +157,11 @@ def aeusserungRechtzeitig (gelegenheit aeusserung : Datum) : Option Wertung :=
 
 /-! ## § 92a: Ordnungsstrafen -/
 
-/-- § 92a Abs 1 und 2: Kann die Aufsichtsbehörde eine Ordnungsstrafe in Höhe von betrag (Euro) verhängen? Sie braucht
+/-- § 92a Abs 1 und 2: Kann die Aufsichtsbehörde eine Ordnungsstrafe in Höhe von betrag (Cent) verhängen? Sie braucht
 Wiederholung, keine gerichtliche Strafbarkeit, einen rechtskräftigen Feststellungsbescheid und höchstens 750 Euro. -/
 def ordnungsstrafeZulaessig (stichtag : Datum) (wiederholt gerichtlichStrafbar feststellungRechtskraeftig : Bool) (betrag : Nat) :
     Option Bool :=
-  seit beginn92a stichtag (wiederholt && !gerichtlichStrafbar && feststellungRechtskraeftig && decide (betrag ≤ 750))
+  seit beginn92a stichtag (wiederholt && !gerichtlichStrafbar && feststellungRechtskraeftig && decide (betrag ≤ 75000))
 
 /-! ## § 93: Auflösung -/
 
@@ -221,12 +221,12 @@ example : pruefungsausschussFaehig ⟨2026, 3, 1⟩ true false false false false
 example : aeusserungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = some .ja ∧
     aeusserungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 19⟩ = some .nein := by decide +kernel
 
-/-- § 92a: 750 Euro ja, 751 nicht; ohne Rechtskraft, bei gerichtlicher Strafbarkeit oder beim ersten Mal nie. -/
-example : ordnungsstrafeZulaessig ⟨2026, 3, 1⟩ true false true 750 = some true ∧
-    ordnungsstrafeZulaessig ⟨2026, 3, 1⟩ true false true 751 = some false ∧
-    ordnungsstrafeZulaessig ⟨2026, 3, 1⟩ true false false 100 = some false ∧
-    ordnungsstrafeZulaessig ⟨2026, 3, 1⟩ true true true 100 = some false ∧
-    ordnungsstrafeZulaessig ⟨2026, 3, 1⟩ false false true 100 = some false := by decide +kernel
+/-- § 92a: 750 Euro ja, ein Cent mehr nicht; ohne Rechtskraft, bei gerichtlicher Strafbarkeit oder beim ersten Mal nie. -/
+example : ordnungsstrafeZulaessig ⟨2026, 3, 1⟩ true false true 75000 = some true ∧
+    ordnungsstrafeZulaessig ⟨2026, 3, 1⟩ true false true 75001 = some false ∧
+    ordnungsstrafeZulaessig ⟨2026, 3, 1⟩ true false false 10000 = some false ∧
+    ordnungsstrafeZulaessig ⟨2026, 3, 1⟩ true true true 10000 = some false ∧
+    ordnungsstrafeZulaessig ⟨2026, 3, 1⟩ false false true 10000 = some false := by decide +kernel
 
 /-- § 93 Abs 1: Bei 19 Mandaten (1 200 Wahlberechtigte) muss aufgelöst werden, wenn durch Verzicht 9 verbleiben, nicht bei 10
 und nicht, wenn kein Verzicht mitwirkt. -/
@@ -246,6 +246,6 @@ example : neuwahlAusschreibungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ = so
 
 /-- Vor dem Beginn der gelesenen Fassung sagt das Modell nichts. -/
 example : befangen ⟨2017, 10, 1⟩ .sache .nahe false .ja = none ∧ vorschlaege ⟨2025, 12, 11⟩ 2 true = none ∧
-    ordnungsstrafeZulaessig ⟨2019, 12, 31⟩ true false true 100 = none := by decide +kernel
+    ordnungsstrafeZulaessig ⟨2019, 12, 31⟩ true false true 10000 = none := by decide +kernel
 
 end AustrianLawLean.BgldGO.Kontrolle

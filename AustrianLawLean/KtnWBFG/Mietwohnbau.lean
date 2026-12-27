@@ -55,8 +55,8 @@ dafür keine Übergangsbestimmung (`kaufoption`).
 
 ## Rechtsprechung
 
-Abgefragt am 27. Dezember 2026: `ris.py judikatur --suchworte "Kärntner Wohnbauförderungsgesetz 2017"` beim `Vwgh` (0 Treffer) und beim
-`Lvwg` (24 Treffer, keiner mit dem K-WBFG unter den Normen), „Kärntner Wohnbauförderungsgesetz“ bei `Justiz` (0 Treffer). Kein
+Abgefragt am 27. Dezember 2026: `ris.py judikatur --suchworte ‚Kärntner Wohnbauförderungsgesetz 2017‘` beim `Vwgh` (0 Treffer) und beim
+`Lvwg` (24 Treffer, keiner mit dem K-WBFG unter den Normen), ‚Kärntner Wohnbauförderungsgesetz‘ bei `Justiz` (0 Treffer). Kein
 Rechtsprechungssatz zu diesen Bestimmungen.
 
 ## Befunde

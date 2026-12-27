@@ -86,6 +86,11 @@ Abfragen (RIS, 27. 12. 2026, Rechtssätze der Justiz): ‚Stmk GVBG §30‘, ‚
 
 @nicht-modelliert 20001642/p30/abs1: Gewährung aus besonderem Anlass steht im Ermessen.
 @nicht-modelliert 20001642/p30/abs3: Volle Bezüge während des Sonderurlaubs, ohne Voraussetzung oder Rechnung.
+* § 30b Abs 3 Satz 4: Im Schicht-, Wechsel- oder unregelmäßigen Dienst ist die Pflegefreistellung in vollen Stunden zu
+  verbrauchen; die Stunden werden hier ohne Rücksicht auf die Dienstform gerechnet.
+* Aus § 31a Abs 1 der Vorbehalt ‚ausgenommen Abs 2‘: Fälle der eingetragenen Partnerschaft oder gleichgeschlechtlichen
+  Lebensgemeinschaft nach Abs 2 sind bei `fruehkarenz` nicht einzugeben (dafür `fruehkarenzPartnerschaft`).
+
 @nicht-modelliert 20001642/p30b/abs7: Eine Urlaubsunterbrechung zählt zum Verbrauch, der hier Eingabe ist.
 @nicht-modelliert 20001642/p30b/abs10: Verweis auf die Behandlung der Karenz nach dem St. MSchKG.
 @nicht-modelliert 20001642/p30b/abs11: „Inanspruchnahme … durch eine Person für dasselbe Kind … nur einmal“ neben einem jährlichen
@@ -346,7 +351,8 @@ theorem stmk_hospiz_anlass :
 
 /-! ## Frühkarenzurlaub (§ 31a) -/
 
-/-- § 31a Abs 1: Frühkarenzurlaub des Vaters oder zweiten Elternteils ab `beginn` für `tage` Kalendertage. `verbotsEnde` ist der
+/-- § 31a Abs 1: Frühkarenzurlaub des Vaters oder zweiten Elternteils (außer in den Fällen des Abs 2) ab `beginn` für `tage`
+Kalendertage. `lebensgemeinschaft`: Ehe, eingetragene Partnerschaft oder Lebensgemeinschaft mit der Mutter. `verbotsEnde` ist der
 letzte Tag des Beschäftigungsverbots der Mutter. `geburt` ist der Tag der Geburt. Die dienstlichen Interessen sind eine
 Wertung. `none` vor dem 16. Juni 2023.
 
@@ -547,7 +553,7 @@ theorem stmk_fruehkarenz_partnerschaft_und_adoption :
 
 /-- Termin 15. Juli 2027: zwei Monate davor ist Samstag, der 15. Mai 2027, ein Werktag im Sinn des § 903 Satz 3; der 15. Mai
 ist noch `ja`, der 16. `nein`. -/
-theorem stmk_bekanntgabe_grenze :
+theorem stmk_fruehkarenz_bekanntgabe_grenze :
     bekanntgabeRechtzeitig (Fristende.argKalender) ⟨2027, 7, 15⟩ ⟨2027, 5, 15⟩ = .ja ∧
     bekanntgabeRechtzeitig (Fristende.argKalender) ⟨2027, 7, 15⟩ ⟨2027, 5, 16⟩ = .nein ∧
     bekanntgabeRechtzeitig (Fristende.argKalender) ⟨2027, 4, 30⟩ ⟨2027, 2, 27⟩ = .ja ∧

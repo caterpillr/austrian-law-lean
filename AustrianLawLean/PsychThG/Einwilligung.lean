@@ -447,7 +447,7 @@ example : auskunft .patientin = some .ja ∧ auskunft .benanntePerson = none
 def aufnahmeZulaessig (vorher schriftlich einwilligung : Bool) : Bool := vorher && schriftlich && einwilligung
 
 /-- Die Einwilligung muss alle drei Merkmale haben (ausgewiesen: folgt unmittelbar aus der Definition). -/
-theorem aufnahme_gdw (v s e : Bool) : aufnahmeZulaessig v s e = true ↔ v = true ∧ s = true ∧ e = true := by
+theorem aufnahme_einwilligung_gdw (v s e : Bool) : aufnahmeZulaessig v s e = true ↔ v = true ∧ s = true ∧ e = true := by
   cases v <;> cases s <;> cases e <;> decide
 
 /-- § 44 Abs 5 Sätze 2 und 3: Darf die Aufnahme am Tag `tag` noch aufbewahrt werden? Auf Verlangen der Patientin ist sie zu

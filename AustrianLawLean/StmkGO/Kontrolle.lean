@@ -156,10 +156,10 @@ inductive Tat where
   | notverfuegung
   deriving DecidableEq, Repr
 
-/-- § 101c: Höchstbetrag der Geldstrafe in Euro. -/
+/-- § 101c: Höchstbetrag der Geldstrafe in Cent. -/
 def hoechststrafe (stichtag : Datum) : Tat → Option Nat
-  | .wappen | .ehrung => seit beginn101c stichtag 750
-  | _ => seit beginn101c stichtag 1500
+  | .wappen | .ehrung => seit beginn101c stichtag 75000
+  | _ => seit beginn101c stichtag 150000
 
 /-- § 101c Abs 3 und 4: Welcher Absatz ist zu prüfen, wenn eine Pflichtverletzung eines Mandatars auch ein Tatbestand des
 Abs 4 sein kann? Abs 4 nur, wenn keine Strafbarkeit nach Abs 3 vorliegt. Ob der Tatbestand des Abs 4 erfüllt ist (in Z 2
@@ -236,10 +236,15 @@ example : misstrauenObmann ⟨2026, 3, 1⟩ .ja 4 5 5 = some .ja ∧ misstrauenO
 example : neuwahlObmannRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = some .ja ∧
     neuwahlObmannRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ = some .nein := by decide +kernel
 
-/-- § 101c: 1500 Euro für Amtspflichtverletzungen, 750 Euro für Wappen und Ehrung. -/
+/-- § 101c: 1500 Euro für Amtspflichtverletzungen, 750 Euro für Wappen und Ehrung (Beträge in Cent). -/
 theorem strafe_amtspflicht :
-    hoechststrafe ⟨2026, 3, 1⟩ .amtspflicht = some 1500 ∧ hoechststrafe ⟨2026, 3, 1⟩ .wappen = some 750 ∧
-    hoechststrafe ⟨2026, 3, 1⟩ .ehrung = some 750 ∧ hoechststrafe ⟨2026, 3, 1⟩ .pflichtenMandatar = some 1500 := by
+    hoechststrafe ⟨2026, 3, 1⟩ .amtspflicht = some 150000 ∧ hoechststrafe ⟨2026, 3, 1⟩ .wappen = some 75000 ∧
+    hoechststrafe ⟨2026, 3, 1⟩ .ehrung = some 75000 ∧ hoechststrafe ⟨2026, 3, 1⟩ .pflichtenMandatar = some 150000 := by
+  decide +kernel
+
+/-- § 101c: Vor dem Beginn der gelesenen Fassung sagt das Modell nichts. -/
+theorem strafe_erst_ab_fassung :
+    hoechststrafe ⟨2025, 8, 31⟩ .amtspflicht = none ∧ hoechststrafe ⟨2025, 9, 1⟩ .amtspflicht = some 150000 := by
   decide +kernel
 
 /-- § 101c Abs 4: ohne Vorsatz oder grobe Fahrlässigkeit bleibt auch für den Bürgermeister nur Abs 4. -/

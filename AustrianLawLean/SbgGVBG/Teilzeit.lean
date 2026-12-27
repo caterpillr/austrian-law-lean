@@ -105,7 +105,7 @@ def zustimmungErteilbar (stichtag : Datum) (widerspricht : Wertung) : Option Wer
 /-- § 24 Abs 2: Verbotene Nebenbeschäftigung.
 
 @key 20000153/p24/abs2 -/
-def verboten (stichtag : Datum) (behindert befangenheit gefaehrdet : Wertung) : Option Wertung :=
+def verbotenAbs2 (stichtag : Datum) (behindert befangenheit gefaehrdet : Wertung) : Option Wertung :=
   if Datum.lt stichtag ⟨2016, 1, 1⟩ then none
   else some (Wertung.oder behindert (Wertung.oder befangenheit gefaehrdet))
 
@@ -271,9 +271,9 @@ theorem sbg_meldung_ohne_schwelle :
     zustimmungNoetig ⟨2027, 1, 1⟩ true true = some true ∧
     zustimmungNoetig ⟨2027, 1, 1⟩ true false = some false ∧
     zustimmungNoetig ⟨2027, 1, 1⟩ false true = some false ∧
-    verboten ⟨2027, 1, 1⟩ .nein .nein .nein = some .nein ∧
-    verboten ⟨2027, 1, 1⟩ .nein .offen .nein = some .offen ∧
-    verboten ⟨2027, 1, 1⟩ .ja .nein .nein = some .ja := by decide +kernel
+    verbotenAbs2 ⟨2027, 1, 1⟩ .nein .nein .nein = some .nein ∧
+    verbotenAbs2 ⟨2027, 1, 1⟩ .nein .offen .nein = some .offen ∧
+    verbotenAbs2 ⟨2027, 1, 1⟩ .ja .nein .nein = some .ja := by decide +kernel
 
 /-- Ein behindertes Kind mit 35 Jahren trägt die Pflegekarenz in der Steiermark, nicht in Salzburg. -/
 theorem sbg_kind_bis_dreissig :

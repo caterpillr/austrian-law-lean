@@ -40,12 +40,16 @@ Zitate:
   unentschuldigtes Fernbleiben (vorzeitiges Entfernen) von ordnungsgemäß einberufenen Sitzungen des Gemeinderates und des
   Gemeindevorstandes.“ „Der Mandatsverlust nach Abs. 1 lit. a wird mit dem Zeitpunkt des Einlangens der schriftlichen
   Verzichtserklärung beim Gemeindeamt wirksam, außer in der Erklärung wird ein späterer Zeitpunkt angegeben.“
-* **§ 29 Abs 2a:** „für die Dauer von drei Monaten bis zu einem Jahr verzichten“.
+* **§ 29 Abs 2a:** „Ein Mitglied des Gemeinderates kann zur Betreuung eines Kindes bis zum vollendeten dritten Lebensjahr sowie zur
+  Pflege und Betreuung von Personen gemäß § 20 Abs. 7, auf die Ausübung seines Mandates für die Dauer von drei Monaten bis zu
+  einem Jahr verzichten. Der befristete Mandatsverzicht ist gegenüber dem Bürgermeister schriftlich zu erklären; dies gilt
+  sinngemäß für einen schriftlichen Widerruf der Erklärung.“
 * **§ 31 Abs 1:** „Die Berufung ist wirksam, wenn sie nicht innerhalb von 3 Tagen nach der Kundmachung abgelehnt wird.“
 * **§ 31 Abs 4:** „Ist der Bürgermeister vom Gemeinderat gemäß § 55 Abs. 3 länger als drei Monate freigestellt oder hat ein
   Bürgermeister gemäß § 32a auf sein Mandat länger als drei Monate verzichtet, so ist für die Zeit seiner Abwesenheit
   vorübergehend ein Bürgermeister nach den Bestimmungen des § 23 zu wählen.“
-* **§ 32a Abs 1 und 2:** „für die Dauer von einem Monat bis zu einem Jahr verzichten“; „gilt die Erklärung gemäß Abs. 1
+* **§ 32a Abs 1 und 2:** „für die Dauer von einem Monat bis zu einem Jahr verzichten“; „Die Erklärung wird mit Einlangen im
+  Gemeindeamt rechtswirksam; dies gilt sinngemäß für einen schriftlichen Widerruf der Erklärung.“; „gilt die Erklärung gemäß Abs. 1
   gleichzeitig als Erklärung gemäß § 29 Abs. 2a.“
 
 ## Geltungsbeginn
@@ -61,6 +65,9 @@ allgemeinen Gemeinderatswahl nach der Novelle 2013; die Einwohnerzahl ist eine E
   Sitze und die Anwärter an.
 * **Absolute Mehrheit (§ 23).** Der Text sagt nicht, ob der anwesenden Mitglieder oder der abgegebenen Stimmen. Mehr als die
   Hälfte der Anwesenden: gewählt; nicht mehr als die Hälfte der abgegebenen: nicht gewählt; dazwischen `offen`.
+* **Alter des Kindes.** ‚Bis zum vollendeten dritten Lebensjahr‘: Endet der Verzicht vor dem dritten Geburtstag, ja; beginnt er
+  am oder nach diesem Tag, nein; reicht er darüber hinaus, `offen` (der Text sagt nicht, ob das Alter beim Beginn oder während des
+  ganzen Verzichts gilt).
 * **Zeiträume.** Ob der letzte Tag eines Verzichts noch zählt, sagt der Text nicht. Ein Zeitraum, bei dem die beiden
   Lesarten verschieden ausgehen, ist `offen`.
 * **Mandat und Funktion.** § 31 Abs 4 spricht vom Verzicht ‚auf sein Mandat‘ nach § 32a, der den Verzicht auf die
@@ -74,7 +81,8 @@ Abgefragt am 27. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH, ‚GdO Stmk 1
 * VfGH 27. 11. 1995, WII-1/94 (ECLI:AT:VFGH:1995:WII1.1994): zur früheren lit b (gesundheitliche Eignung), die entfallen ist.
 * VfGH 23. 9. 2014, G41/2014 ua (ECLI:AT:VFGH:2014:G41.2014): Bürgermeister werden in der Steiermark ausschließlich vom
   Gemeinderat gewählt; nichts zur Mehrheit des § 23.
-* VwGH 30. 5. 1988, 87/12/0046 (ECLI:AT:VWGH:1988:1987120046.X01): Ruhebezug des Bürgermeisters; nichts zu § 29.
+* VwGH 30. 5. 1988, 87/12/0046 (ECLI:AT:VWGH:1988:1987120046.X01): Für den Ruhebezug des
+  Bürgermeisters ist gleich, ob er nach § 19 oder § 29 ausgeschieden ist; nichts zur Auslegung des § 29.
 
 ## Befunde
 
@@ -90,8 +98,9 @@ Abgefragt am 27. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH, ‚GdO Stmk 1
 * § 22 Abs 5 (Losziehung), § 23 Abs 1 Satz 3 und Abs 5, 6 (Zurückziehen, Losziehung, Anrechnung), § 24 Abs 1, 3 und 4
   (Zuteilung der Vizebürgermeister, Wahl ohne Vorschlag).
 * § 29 Abs 1 lit c bis f und Abs 3 (Wählbarkeit, konstituierende Sitzung, Angelobung, nicht dem Gemeinderat angehörender
-  Bürgermeister); § 29 Abs 2a zum Zweck des Verzichts (Kind bis drei Jahre, Pflege) ist eine Voraussetzung, die
-  `verzichtDauerErfuellt` nicht prüft; ebenso § 32a Abs 1 (`karenzDauerErfuellt`).
+  Bürgermeister).
+* Die Folgen eines Widerrufs nach § 29 Abs 2a und § 32a Abs 1 (etwa die Rückkehr ins Mandat): Der Text regelt sie nicht; gerechnet
+  ist nur die Form bzw. das Wirksamwerden.
 * § 20 Abs 7 (Verwandte, Verschwägerte und Partner sind in den Vorstand nicht wählbar).
 * § 31 Abs 2, 3, 5 und 6, § 32 (Vertretung), Befristete Sonderregeln zu Fristen und Sitzungen während der COVID-19-Pandemie.
 -/
@@ -230,10 +239,32 @@ def dauerHoechstens (beginn ende : Datum) (monate : Nat) : Wertung :=
     let t := (beginn.plusMonate monate).toTag
     if ende.toTag < t then .ja else if ende.toTag = t then .offen else .nein
 
-/-- § 29 Abs 2a: befristeter Mandatsverzicht von drei Monaten bis zu einem Jahr (nur die Dauer; der Zweck wird nicht geprüft). -/
-def verzichtDauerErfuellt (stichtag beginn ende : Datum) : Option Wertung :=
+/-- § 29 Abs 2a und § 32a Abs 1: wozu verzichtet wird. -/
+inductive Zweck where
+  /-- Betreuung eines Kindes; Tag der Geburt. -/
+  | kind (geburt : Datum)
+  /-- Pflege und Betreuung einer Person des § 20 Abs 7. -/
+  | pflege
+  | sonstiger
+  deriving DecidableEq, Repr
+
+/-- Trägt der Zweck den Verzicht vom `beginn` bis zum `ende`? Beim Kind `ja`, wenn das Ende vor dem dritten Geburtstag liegt,
+`nein`, wenn der Verzicht am oder nach diesem Tag beginnt, sonst `offen` (Lesart, siehe Kopf). -/
+def zweckTraegt (beginn ende : Datum) : Zweck → Wertung
+  | .kind geburt =>
+    let dritter := Datum.plusJahre geburt 3
+    if Datum.lt ende dritter then .ja else if Datum.le dritter beginn then .nein else .offen
+  | .pflege => .ja
+  | .sonstiger => .nein
+
+/-- § 29 Abs 2a: befristeter Mandatsverzicht von drei Monaten bis zu einem Jahr zu einem der genannten Zwecke. -/
+def verzichtZulaessig (stichtag beginn ende : Datum) (zweck : Zweck) : Option Wertung :=
   seit beginn29 stichtag
-    (Wertung.und (dauerMindestens beginn ende 3) (dauerHoechstens beginn ende 12))
+    (Wertung.und (zweckTraegt beginn ende zweck) (Wertung.und (dauerMindestens beginn ende 3) (dauerHoechstens beginn ende 12)))
+
+/-- § 29 Abs 2a Satz 2: Der Widerruf ist wie der Verzicht schriftlich gegenüber dem Bürgermeister zu erklären. -/
+def verzichtWiderrufFormgerecht (stichtag : Datum) (schriftlich gegenueberBuergermeister : Bool) : Option Bool :=
+  seit beginn29 stichtag (schriftlich && gegenueberBuergermeister)
 
 /-! ## §§ 31 und 32a: Ersatzmitglieder und Karenz -/
 
@@ -242,10 +273,15 @@ abgelehnt wird; `ja` heißt: diese Ablehnung ist rechtzeitig. -/
 def ablehnungRechtzeitig (kundmachung ablehnung : Datum) : Option Wertung :=
   seit beginn29 kundmachung (binnenTagen kundmachung ablehnung 3)
 
-/-- § 32a Abs 1: Funktionsverzicht des Bürgermeisters von einem Monat bis zu einem Jahr (nur die Dauer). -/
-def karenzDauerErfuellt (stichtag beginn ende : Datum) : Option Wertung :=
+/-- § 32a Abs 1: Funktionsverzicht des Bürgermeisters von einem Monat bis zu einem Jahr zu einem der genannten Zwecke. -/
+def karenzZulaessig (stichtag beginn ende : Datum) (zweck : Zweck) : Option Wertung :=
   seit beginn29 stichtag
-    (Wertung.und (dauerMindestens beginn ende 1) (dauerHoechstens beginn ende 12))
+    (Wertung.und (zweckTraegt beginn ende zweck) (Wertung.und (dauerMindestens beginn ende 1) (dauerHoechstens beginn ende 12)))
+
+/-- § 32a Abs 1 Satz 4: Ist ein Widerruf der Karenz am `stichtag` wirksam? Er muss schriftlich sein und wird mit dem Einlangen
+im Gemeindeamt wirksam. -/
+def karenzWiderrufWirksam (schriftlich : Bool) (eingelangt stichtag : Datum) : Option Bool :=
+  seit beginn29 eingelangt (schriftlich && Datum.le eingelangt stichtag)
 
 /-- Länger als monate Monate: nein vor dem Tag monate Monate nach beginn, offen an ihm, ja danach. -/
 def laengerAls (beginn ende : Datum) (monate : Nat) : Wertung :=
@@ -328,19 +364,37 @@ example : verzichtWirksamAb ⟨2026, 3, 10⟩ (some ⟨2026, 4, 1⟩) = some ⟨
 
 /-- § 29 Abs 2a: ab 1. März 2026 sind 3 Monate mindestens und 12 Monate höchstens; die Tage am Rand sind offen. -/
 theorem verzicht_grenzen :
-    verzichtDauerErfuellt ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 5, 30⟩ = some .nein ∧
-    verzichtDauerErfuellt ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 5, 31⟩ = some .offen ∧
-    verzichtDauerErfuellt ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = some .ja ∧
-    verzichtDauerErfuellt ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2027, 2, 28⟩ = some .ja ∧
-    verzichtDauerErfuellt ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ = some .offen ∧
-    verzichtDauerErfuellt ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ = some .nein := by decide +kernel
+    verzichtZulaessig ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 5, 30⟩ .pflege = some .nein ∧
+    verzichtZulaessig ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 5, 31⟩ .pflege = some .offen ∧
+    verzichtZulaessig ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ .pflege = some .ja ∧
+    verzichtZulaessig ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2027, 2, 28⟩ .pflege = some .ja ∧
+    verzichtZulaessig ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ .pflege = some .offen ∧
+    verzichtZulaessig ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ .pflege = some .nein := by decide +kernel
+
+/-- § 29 Abs 2a: Das Kind muss unter drei sein; reicht der Verzicht über den dritten Geburtstag hinaus, ist es offen. -/
+example : verzichtZulaessig ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ (.kind ⟨2024, 1, 15⟩) = some .ja ∧
+    verzichtZulaessig ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ (.kind ⟨2022, 1, 15⟩) = some .nein ∧
+    verzichtZulaessig ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ (.kind ⟨2023, 3, 1⟩) = some .nein ∧
+    verzichtZulaessig ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ (.kind ⟨2023, 6, 2⟩) = some .ja ∧
+    verzichtZulaessig ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ (.kind ⟨2023, 6, 1⟩) = some .offen ∧
+    verzichtZulaessig ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ .sonstiger = some .nein := by decide +kernel
 
 /-- § 32a: Die Karenz darf schon ab einem Monat, und erst über drei Monate gilt sie auch als Mandatsverzicht. -/
-example : karenzDauerErfuellt ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ = some .ja ∧
+example : karenzZulaessig ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ .pflege = some .ja ∧
+    karenzZulaessig ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ (.kind ⟨2022, 1, 1⟩) = some .nein ∧
     karenzAlsMandatsverzicht ⟨2026, 3, 1⟩ true ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ = some .ja ∧
     karenzAlsMandatsverzicht ⟨2026, 3, 1⟩ true ⟨2026, 3, 1⟩ ⟨2026, 5, 31⟩ = some .nein ∧
     karenzAlsMandatsverzicht ⟨2026, 3, 1⟩ false ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ = some .nein ∧
     vertretungsbuergermeisterWaehlen ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = some .offen := by decide +kernel
+
+/-- § 29 Abs 2a und § 32a: Widerruf nur schriftlich; der Karenzwiderruf wirkt ab dem Einlangen. -/
+example : verzichtWiderrufFormgerecht ⟨2026, 3, 1⟩ true true = some true ∧
+    verzichtWiderrufFormgerecht ⟨2026, 3, 1⟩ false true = some false ∧
+    verzichtWiderrufFormgerecht ⟨2026, 3, 1⟩ true false = some false ∧
+    karenzWiderrufWirksam true ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = some true ∧
+    karenzWiderrufWirksam true ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = some false ∧
+    karenzWiderrufWirksam false ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = some false ∧
+    karenzWiderrufWirksam true ⟨2024, 11, 14⟩ ⟨2025, 1, 1⟩ = none := by decide +kernel
 
 /-- § 31 Abs 1: Ablehnung binnen drei Tagen nach der Kundmachung am Montag, dem 4. Jänner 2027. -/
 example : ablehnungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 7⟩ = some .ja ∧
@@ -350,8 +404,20 @@ example : ablehnungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 7⟩ = some .ja ∧
 example : dauerMindestens ⟨1999, 1, 1⟩ ⟨1999, 12, 1⟩ 3 = .offen ∧ dauerHoechstens ⟨1999, 1, 1⟩ ⟨1999, 2, 1⟩ 3 = .offen ∧
     laengerAls ⟨1999, 1, 1⟩ ⟨1999, 12, 1⟩ 3 = .offen := by decide +kernel
 
+/-- §§ 29 Abs 2a und 32a Abs 1: Die gelesene Fassung gilt ab 15. November 2024; die Karenz dauert einen Monat bis ein Jahr, der
+befristete Verzicht mindestens drei Monate. -/
+theorem karenz_verzicht_grenzen :
+    verzichtZulaessig beginn29 ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ .pflege = some .nein ∧
+    karenzZulaessig beginn29 ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ .pflege = some .ja ∧
+    karenzZulaessig beginn29 ⟨2026, 3, 1⟩ ⟨2026, 3, 15⟩ .pflege = some .nein ∧
+    karenzZulaessig beginn29 ⟨2026, 3, 1⟩ ⟨2027, 2, 28⟩ .pflege = some .ja ∧
+    karenzZulaessig beginn29 ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ .pflege = some .offen ∧
+    karenzZulaessig beginn29 ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ .pflege = some .nein ∧
+    verzichtWiderrufFormgerecht beginn29 true true = some true ∧
+    karenzWiderrufWirksam true beginn29 beginn29 = some true := by decide +kernel
+
 /-- Vor dem Beginn der gelesenen Fassung sagt das Modell nichts. -/
-example : gemeinderaete ⟨2025, 8, 31⟩ 500 = none ∧ verzichtDauerErfuellt ⟨2024, 11, 14⟩ ⟨2024, 11, 14⟩ ⟨2025, 3, 1⟩ = none := by
+example : gemeinderaete ⟨2025, 8, 31⟩ 500 = none ∧ verzichtZulaessig ⟨2024, 11, 14⟩ ⟨2024, 11, 14⟩ ⟨2025, 3, 1⟩ .pflege = none := by
   decide +kernel
 
 end AustrianLawLean.StmkGO.Mandate

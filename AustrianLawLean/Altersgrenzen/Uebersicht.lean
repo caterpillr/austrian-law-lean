@@ -65,6 +65,8 @@ import AustrianLawLean.StVO.Tiere
 import AustrianLawLean.TirFischG.Fischkarte
 import AustrianLawLean.TirJagdG.Jagdkarte
 import AustrianLawLean.UrlG.Pflegefreistellung
+import AustrianLawLean.SbgGVBG.Freistellung
+import AustrianLawLean.StmkGVBG.Freistellung
 import AustrianLawLean.VbgFischG.Fischkarte
 import AustrianLawLean.VbgJagdG.Jagdkarte
 import AustrianLawLean.VoBG.Eintragung
@@ -224,6 +226,7 @@ inductive Zeile
   | radfahrausweis
   | religionAnhoeren
   | pflegeSpital
+  | spitalSteiermarkGemeinde
   | religionNichtGegenWillen
   | fingerabdruck
   | radAllein
@@ -236,6 +239,7 @@ inductive Zeile
   | leichteArbeit
   | eigenesGeld
   | dienstvertrag
+  | spitalSalzburgGemeinde
   | notarTestament
   | religionSelbst
   | behandlung
@@ -412,6 +416,8 @@ def alter : Zeile → Nat
   | .radfahrausweis => 9
   | .religionAnhoeren => 10
   | .pflegeSpital => 10
+  | .spitalSteiermarkGemeinde => 10
+  | .spitalSalzburgGemeinde => 14
   | .religionNichtGegenWillen => 12
   | .fingerabdruck => 12
   | .radAllein => 12
@@ -646,6 +652,8 @@ def beginn : Zeile → Beginn
   | .elternteilzeit => .umGeburtstag
   | .radKindersitz => .umGeburtstag
   | .pflegeSpital => .umGeburtstag
+  | .spitalSteiermarkGemeinde => .umGeburtstag
+  | .spitalSalzburgGemeinde => .umGeburtstag
   | .pflegeKind => .umGeburtstag
   | .kindersitz => .umGeburtstag
   | .volksbegehren => .eintragungsende
@@ -679,7 +687,7 @@ def nurAlter : Zeile → Bool
   | .alkohol | .waehlenEU | .waehlenLandtag | .gemeindeWaehlen | .gemeindeWaehlbar | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
   | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte | .waffeMitBewilligung
   | .lehrlingFahrschule | .lehrlingTheorie | .lehrlingPraxis
-  | .polizeiHeimbringen | .fingerabdruckLoeschungKind | .fingerabdruckLoeschungAlter | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .tirHerabsetzungKind | .radKindersitz | .tretrollerAllein | .radfahrausweis | .pflegeSpital | .radAllein | .rollschuheAllein | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .jungfamilieWien | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .nachtarbeitUntersuchung | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat => false
+  | .polizeiHeimbringen | .fingerabdruckLoeschungKind | .fingerabdruckLoeschungAlter | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .tirHerabsetzungKind | .radKindersitz | .tretrollerAllein | .radfahrausweis | .pflegeSpital | .spitalSteiermarkGemeinde | .spitalSalzburgGemeinde | .radAllein | .rollschuheAllein | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .jungfamilieWien | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .nachtarbeitUntersuchung | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat => false
   | _ => true
 
 /-- Ein Kind im Alter `n` in Ausbildung, ohne Hochschule. -/
@@ -926,8 +934,8 @@ theorem wirkt_ab (z : Zeile) (h : nurAlter z = true) (n : Nat) : wirkt z n = tru
 /-- Alle Zeilen der Tabelle in der Reihenfolge der Seite. -/
 def alleZeilen : List Zeile :=
   [.ungeboren, .karenz, .familienbeihilfeStufe, .kindergartenpflicht, .schulbeginn, .familienbeihilfeSchulstart, .genehmigtesGeschaeft,
-   .fischerkarte, .elternteilzeit, .tirHerabsetzungKind, .radKindersitz, .tretrollerAllein, .radfahrausweis, .religionAnhoeren, .pflegeSpital, .religionNichtGegenWillen,
-   .fingerabdruck, .radAllein, .rollschuheAllein, .feuerwerkF1, .pflegeKind, .radhelm, .fuhrwerkHof, .reitenHof, .leichteArbeit, .eigenesGeld, .dienstvertrag,
+   .fischerkarte, .elternteilzeit, .tirHerabsetzungKind, .radKindersitz, .tretrollerAllein, .radfahrausweis, .religionAnhoeren, .pflegeSpital, .spitalSteiermarkGemeinde, .religionNichtGegenWillen,
+   .fingerabdruck, .radAllein, .rollschuheAllein, .feuerwerkF1, .pflegeKind, .radhelm, .fuhrwerkHof, .reitenHof, .leichteArbeit, .eigenesGeld, .dienstvertrag, .spitalSalzburgGemeinde,
    .notarTestament, .religionSelbst, .behandlung, .deliktsfaehig, .strafmuendig, .verwaltungsstraf, .passSelbst,
    .onlineEinwilligung, .aufenthaltstitelAusfolgung, .deutschVorZuzug,
    .polizeiHeimbringen, .fingerabdruckLoeschungKind, .schutzUnmuendige, .alleinflugSegel, .verfahrenSelbst, .mindestsicherungTirol, .abstammungAuskunft, .idAustria, .piercing, .kindersitz,
@@ -978,10 +986,10 @@ def abschnitt (z : Zeile) : Abschnitt :=
 def zeilenIn (a : Abschnitt) : List Zeile := alleZeilen.filter fun z => abschnitt z == a
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_bis13 : (zeilenIn .bis13).length = 25 := by decide +kernel
+theorem anzahl_bis13 : (zeilenIn .bis13).length = 26 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_mit14 : (zeilenIn .mit14).length = 24 := by decide +kernel
+theorem anzahl_mit14 : (zeilenIn .mit14).length = 25 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
 theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 45 := by decide +kernel
@@ -1020,7 +1028,7 @@ def thema : Zeile → Thema
   | .kindergartenpflicht | .schulbeginn | .schulpflichtEnde | .integrationskurs | .lehrvertrag |
     .ausbildungspflichtEnde | .freiwilligesJahrOhneAbschluss | .berufsreife | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH |
     .schischuleKaernten => .schuleAusbildung
-  | .karenz | .elternteilzeit | .tirHerabsetzungKind | .pflegeSpital | .pflegeKind | .leichteArbeit | .dienstvertrag | .jugendlich |
+  | .karenz | .elternteilzeit | .tirHerabsetzungKind | .pflegeSpital | .spitalSteiermarkGemeinde | .spitalSalzburgGemeinde | .pflegeKind | .leichteArbeit | .dienstvertrag | .jugendlich |
     .betriebsratWaehlen | .sozialjahr | .kinderbetreuungTirol | .berufspilot | .betriebsratWaehlbar | .jugendvertrauensrat | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .arbeitsschutzEnde |
     .nachtruhe | .linienpilot | .mediator | .nachtarbeitUntersuchung => .arbeit
   | .radKindersitz | .tretrollerAllein | .radfahrausweis | .radAllein | .rollschuheAllein | .radhelm | .kindersitz | .ebikeHelm | .moped | .motorradA1 | .traktor | .langsamFahrzeug | .dreiradB | .rollerHelm |
@@ -1522,6 +1530,33 @@ theorem tirHerabsetzungKind_bis (stichtag : Datum) (k : TirGVBG.Herabsetzung.Kin
   simp only [alter] at h
   simp [TirGVBG.Herabsetzung.kind, TirGVBG.Herabsetzung.letzterTag8, hs, hk, hb, h, ofBool]
   cases k.verwendbar <;> split <;> simp [und]
+
+/-- § 30b Abs 1 Z 4 des steirischen Gemeinde-Vertragsbedienstetengesetzes: Die Pflegefreistellung zur Begleitung ins Spital
+    endet mit dem zehnten Geburtstag; für ein behindertes Kind mit erhöhter Familienbeihilfe gibt es keine Altersgrenze. -/
+theorem spital_steiermark_gemeinde (n : Nat) :
+    (StmkGVBG.Freistellung.grundTraegt ⟨2027, 1, 1⟩
+        { StmkGVBG.Freistellung.beispielFall with grund := .begleitung, alter := n } = some .nein ↔
+      alter .spitalSteiermarkGemeinde ≤ n) ∧
+    StmkGVBG.Freistellung.grundTraegt ⟨2027, 1, 1⟩
+        { StmkGVBG.Freistellung.beispielFall with grund := .begleitungBehindert, alter := n } = some .ja := by
+  have hs : Datum.lt ⟨2027, 1, 1⟩ StmkGVBG.Freistellung.seit2023 = false := by decide
+  by_cases h : n < 10
+  · have h' : ¬ 10 ≤ n := by omega
+    simp [StmkGVBG.Freistellung.grundTraegt, StmkGVBG.Freistellung.beispielFall, hs, h, h', alter, ofBool, und]
+  · have h' : 10 ≤ n := by omega
+    simp [StmkGVBG.Freistellung.grundTraegt, StmkGVBG.Freistellung.beispielFall, hs, h, h', alter, ofBool, und]
+
+/-- § 55 Abs 1 Z 3 des Salzburger Gemeinde-Vertragsbedienstetengesetzes: Die Pflegefreistellung zur Begleitung ins Spital
+    endet mit dem vierzehnten Geburtstag. -/
+theorem spital_salzburg_gemeinde (n : Nat) :
+    SbgGVBG.Freistellung.grundTraegt ⟨2027, 1, 1⟩ .begleitung true true n .ja = some .nein ↔
+      alter .spitalSalzburgGemeinde ≤ n := by
+  have hs : Datum.lt ⟨2027, 1, 1⟩ SbgGVBG.Freistellung.seit2026 = false := by decide
+  by_cases h : n < 14
+  · have h' : ¬ 14 ≤ n := by omega
+    simp [SbgGVBG.Freistellung.grundTraegt, hs, h, h', alter]
+  · have h' : 14 ≤ n := by omega
+    simp [SbgGVBG.Freistellung.grundTraegt, hs, h, h', alter]
 
 /-- § 65 Abs 2 StVO: Radfahrausweis bei Eignung, mit 9 nur in der 4. Schulstufe, ab 10 auch sonst. -/
 theorem radfahrausweis_ab (n : Nat) (v e : Bool) :

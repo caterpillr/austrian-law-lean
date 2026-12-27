@@ -37,6 +37,7 @@ SOLL = [
     ("radfahrausweis", "§ 65 Straßenverkehrsordnung", "NOR40276988", "StVO/Alter", "309655b4c4"),
     ("religionAnhoeren", "§ 2 Kindererziehungsgesetz", "NOR12121494", "RelKEG/Kindererziehung", "3e2706a511"),
     ("pflegeSpital", "§ 16 Urlaubsgesetz", "NOR40255835", "UrlG/Pflegefreistellung", "de94734d73"),
+    ("spitalSteiermarkGemeinde", "§ 30b Steiermärkisches Gemeinde-Vertragsbedienstetengesetz", "LST40030908", "StmkGVBG/Freistellung", "37f73d359b"),
     ("religionNichtGegenWillen", "§ 5 Kindererziehungsgesetz", "NOR12121497", "RelKEG/Kindererziehung", "3bbaf26eec"),
     ("fingerabdruck", "§ 8 Passgesetz", "NOR40105904", "PassG/Ausstellung", "ac46d4039e"),
     ("radAllein", "§ 65 + § 68a Straßenverkehrsordnung", "NOR40276988 NOR40276991", "StVO/Alter", "e12514b574"),
@@ -49,6 +50,7 @@ SOLL = [
     ("leichteArbeit", "§ 5a Kinder- und Jugendbeschäftigungsgesetz", "NOR40122532", "KJBG/Altersgrenzen", "815f23d8ef"),
     ("eigenesGeld", "§ 170 ABGB", "NOR40146782", "ABGB/Geschaeftsfaehigkeit", "87bba773a0"),
     ("dienstvertrag", "§ 171 ABGB", "NOR40146783", "ABGB/Geschaeftsfaehigkeit", "74619f2275"),
+    ("spitalSalzburgGemeinde", "§ 55 Salzburger Gemeinde-Vertragsbedienstetengesetz", "LSB40031456", "SbgGVBG/Freistellung", "62a46970e9"),
     ("notarTestament", "§ 569 ABGB", "NOR40279765", "ABGB/Testierfaehigkeit", "d6489ea3be"),
     ("religionSelbst", "§ 5 Kindererziehungsgesetz", "NOR12121497", "RelKEG/Kindererziehung", "c56cfb2cbf"),
     ("behandlung", "§ 173 ABGB", "NOR40192988", "ABGB/KindEinwilligung", "fdafba75e6"),
@@ -210,7 +212,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "fce7ce1aef75beb9"
+REST = "9652731cfbae2150"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),

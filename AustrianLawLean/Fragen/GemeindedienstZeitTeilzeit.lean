@@ -19,7 +19,8 @@ open AustrianLawLean.Grundlagen
 /-- **Frage:** Sie sind Vertragsbedienstete einer steirischen Gemeinde und arbeiten 40 Stunden je Woche. Ihre Woche
 Pflegefreistellung ist 2027 verbraucht, nun ist Ihr 9-jähriges Kind, das bei Ihnen lebt, wieder krank und muss von Ihnen
 gepflegt werden. Haben Sie Anspruch auf weitere Zeit?
-**Antwort:** Ja. Für ein erkranktes Kind gibt es eine zweite Woche, wenn die erste verbraucht ist. -/
+**Antwort:** Ja. In der Steiermark gibt es für ein krankes Kind bis 12, das bei Ihnen lebt, eine zweite Woche, wenn die erste
+verbraucht ist. -/
 theorem frage_stmk_zweite_pflegewoche :
     (StmkGVBG.Freistellung.zweiteWocheGrund ⟨2027, 3, 1⟩ true false true true 9 .ja).bind
       (StmkGVBG.Freistellung.anspruchStunden ⟨2027, 3, 1⟩ 40 40 8) = some .ja := by decide +kernel
@@ -41,14 +42,15 @@ theorem frage_sbg_spital_zehn :
 
 /-- **Frage:** Sie pflegen eine Angehörige mit Pflegegeld der Stufe 3 und arbeiten bei einer steirischen Gemeinde. Darf die
 Gemeinde eine Pflegeteilzeit wegen wichtiger dienstlicher Interessen ablehnen?
-**Antwort:** Ja. Die Pflegeteilzeit „kann“ nur gewährt werden, wenn solche Interessen nicht entgegenstehen. -/
+**Antwort:** Ja. In der Steiermark kann die Pflegeteilzeit nur gewährt werden, wenn wichtige dienstliche Interessen nicht
+entgegenstehen. -/
 theorem frage_stmk_pflegeteilzeit_ablehnung :
     StmkGVBG.Teilzeit.pflegeteilzeit ⟨2027, 3, 1⟩
       { StmkGVBG.Teilzeit.beispielAntrag with interessen := .ja } = some .nein := by decide +kernel
 
-/-- **Frage:** Dieselbe Person ist Ihre nahe Angehörige, und Sie beantragen Pflegekarenz, weil Sie sie in häuslicher Umgebung
-pflegen und das Ihre Arbeitskraft ganz beansprucht. Darf die steirische Gemeinde sie mit dienstlichen Interessen ablehnen?
-**Antwort:** Nein. Die Pflegekarenz ist zu gewähren; der Text nennt dienstliche Interessen dort nicht. -/
+/-- **Frage:** Sie arbeiten bei einer steirischen Gemeinde und pflegen eine nahe Angehörige mit Pflegegeld der Stufe 3 zu Hause. Das
+beansprucht Ihre Arbeitskraft ganz. Darf die Gemeinde die Pflegekarenz wegen dienstlicher Interessen ablehnen?
+**Antwort:** Nein. In der Steiermark ist die Pflegekarenz dann zu gewähren; dienstliche Interessen nennt das Gesetz dafür nicht. -/
 theorem frage_stmk_pflegekarenz_anspruch :
     StmkGVBG.Teilzeit.pflegekarenz ⟨2027, 3, 1⟩ (.angehoeriger 3) true .ja = some .ja := by decide +kernel
 
@@ -74,7 +76,8 @@ theorem frage_sbg_wiedereingliederung :
 
 /-- **Frage:** Sie sind seit 2027 bei einer steirischen Gemeinde und wollen einen Anspruch aus einer Leistung vom 1. März 2027
 erst am 2. März 2030 geltend machen. Ist das noch rechtzeitig?
-**Antwort:** Nein. Ansprüche verjähren nach drei Jahren. Eine Hemmung ist dabei nicht angenommen. -/
+**Antwort:** Nein. In der Steiermark verjähren Ansprüche aus Ihrem Dienstverhältnis bei der Gemeinde nach drei Jahren. Eine
+Hemmung ist dabei nicht angenommen. -/
 theorem frage_stmk_verjaehrung :
     StmkGVBG.Bezug.anspruchNichtVerjaehrt Fristende.argKalender ⟨2027, 3, 1⟩ ⟨2030, 3, 2⟩ false false = some .nein := by
   decide +kernel

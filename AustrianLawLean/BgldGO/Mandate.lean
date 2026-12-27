@@ -15,6 +15,7 @@ Zitate:
 * **§ 15 Abs 1:** „Für die Bestimmung der Zahl der Mitglieder des Gemeinderats ist die Zahl der Wahlberechtigten im Zeitpunkt
   der Wahlausschreibung maßgebend.“ (Staffel: bis zu 250 Wahlberechtigten 9, von 251 bis zu 500 11, von 501 bis zu 750 13, von
   751 bis zu 1000 15, von 1001 bis zu 1500 19, von 1501 bis zu 2000 21, von 2001 bis zu 3000 23, mit mehr als 3000 25.)
+* **§ 15a Abs 1:** „Jeder Gemeinderatspartei kommt nur ein Ersatzmitglied zu.“
 * **§ 15a Abs 2:** „In Sitzungen des Gemeindevorstands und der Ausschüsse besitzt das Ersatzmitglied keine
   Vertretungsbefugnis.“
 * **§ 16 Abs 2:** „Wenn jedoch infolge vorzeitiger Auflösung des Gemeinderats (§ 93) oder aus sonstigen Gründen in dem Jahr,
@@ -51,7 +52,7 @@ Abgefragt am 27. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH, ‚GdO Bgld 2
 
 ## Nicht modelliert
 
-* § 15 Abs 2 und 3 und § 11 Abs 3 (Wahlrecht, Gebietsänderungen), § 15a Abs 1 Reihung nach Wahlpunkten (Eingabe),
+* § 15 Abs 2 und 3 und § 11 Abs 3 (Wahlrecht, Gebietsänderungen), aus § 15a Abs 1 die Reihung nach Wahlpunkten (Eingabe `erstgereiht`),
   § 16 Abs 1 und 3, § 19 Abs 3 (Gemeindewahlordnung 1992).
 * § 32 Abs 2 und 4 bis 7 (Bestellung, Abberufung, Kundmachung, Aufgaben), Verteilung der Ausschusssitze nach Verhältniswahl.
 -/
@@ -94,10 +95,11 @@ inductive Gremium where
   | ausschuss
   deriving DecidableEq, Repr
 
-/-- § 15a Abs 1 und 2: Darf das erstgereihte Ersatzmitglied ein verhindertes Mitglied vertreten? -/
-def ersatzDarfTeilnehmen (stichtag : Datum) (g : Gremium) (verhindert : Bool) : Option Bool :=
+/-- § 15a Abs 1 und 2: Darf ein Ersatzmitglied ein verhindertes Mitglied vertreten? `erstgereiht`: Es ist das erstgereihte
+Ersatzmitglied seiner Gemeinderatspartei; nur dieses kommt ihr zu. -/
+def ersatzDarfTeilnehmen (stichtag : Datum) (g : Gremium) (verhindert erstgereiht : Bool) : Option Bool :=
   if Datum.lt ende15a stichtag then none
-  else seit beginn19 stichtag (verhindert && decide (g = .gemeinderat))
+  else seit beginn19 stichtag (verhindert && erstgereiht && decide (g = .gemeinderat))
 
 /-! ## § 16: Funktionsdauer -/
 
@@ -152,12 +154,13 @@ theorem gemeinderat_grenzen :
     gemeinderaete ⟨2026, 3, 1⟩ 3000 = some 23 ∧ gemeinderaete ⟨2026, 3, 1⟩ 3001 = some 25 := by decide +kernel
 
 /-- § 15a: im Gemeinderat ja, in Vorstand und Ausschuss nie. -/
-example : ersatzDarfTeilnehmen ⟨2026, 3, 1⟩ .gemeinderat true = some true ∧
-    ersatzDarfTeilnehmen ⟨2026, 3, 1⟩ .vorstand true = some false ∧
-    ersatzDarfTeilnehmen ⟨2026, 3, 1⟩ .ausschuss true = some false ∧
-    ersatzDarfTeilnehmen ⟨2026, 3, 1⟩ .gemeinderat false = some false ∧
-    ersatzDarfTeilnehmen ⟨2027, 6, 30⟩ .gemeinderat true = some true ∧
-    ersatzDarfTeilnehmen ⟨2027, 7, 1⟩ .gemeinderat true = none := by decide +kernel
+example : ersatzDarfTeilnehmen ⟨2026, 3, 1⟩ .gemeinderat true true = some true ∧
+    ersatzDarfTeilnehmen ⟨2026, 3, 1⟩ .gemeinderat true false = some false ∧
+    ersatzDarfTeilnehmen ⟨2026, 3, 1⟩ .vorstand true true = some false ∧
+    ersatzDarfTeilnehmen ⟨2026, 3, 1⟩ .ausschuss true true = some false ∧
+    ersatzDarfTeilnehmen ⟨2026, 3, 1⟩ .gemeinderat false true = some false ∧
+    ersatzDarfTeilnehmen ⟨2027, 6, 30⟩ .gemeinderat true true = some true ∧
+    ersatzDarfTeilnehmen ⟨2027, 7, 1⟩ .gemeinderat true true = none := by decide +kernel
 
 /-- § 16 Abs 2: Neuwahl 2026 oder 2027 bei Wahljahr 2027 hält über die Wahl 2027 hinaus, eine von 2025 nicht. -/
 theorem funktionsdauer_vorjahr :

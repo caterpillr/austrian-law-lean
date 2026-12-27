@@ -72,8 +72,8 @@ Bildungskarenz oder Bildungsteilzeit gelten nach § 130 Abs 32 alte Regeln weite
 * **Vorrückung (`sbg_vorrueckung_voll`):** Ein sonstiger Karenzurlaub zählt nach der Rückkehr ganz, in der Steiermark nach § 30a
   Abs 5 nur auf Antrag und zur Hälfte.
 * **Begleitung eines Kindes (`sbg_begleitung_bis_vierzehn`):** Ohne erhöhte Familienbeihilfe trägt die Begleitung in Salzburg bis
-  14, in der Steiermark bis 10 Jahre. Für ein behindertes Kind mit erhöhter Familienbeihilfe kennt die Steiermark (§ 30b Abs 1
-  Z 4 lit b) keine Altersgrenze, dort reicht sie also weiter als in Salzburg.
+  14, in der Steiermark bis 10 Jahre (dort ohne Grenze für ein behindertes Kind mit erhöhter Familienbeihilfe, § 30b Abs 1 Z 4
+  lit b; insoweit reicht sie weiter als in Salzburg).
 
 ## Rechtsprechung
 
@@ -211,19 +211,19 @@ inductive Grund where
   | begleitung
   deriving DecidableEq, Repr
 
-/-- § 55 Abs 1: Trägt der Grund die Pflegefreistellung? `naherAngehoeriger` nach Abs 2 (nur Z 1), `eigenesKind`: eigenes Kind,
+/-- § 55 Abs 1: Trägt der Grund die Pflegefreistellung? `naherAngehoeriger` nach Abs 2 (nur Z 1), `kindImSinnDerZ2`: eigenes Kind,
 Wahl- oder Pflegekind oder Kind der eingetragenen Partnerin oder des Partners (Z 2 und 3), `alter` in vollendeten
 Jahren. `none` vor dem 16. Juli 2026.
 
 @key 20000153/p55/abs1/satz1
 @key 20000153/p55/abs1 -/
-def grundTraegt (stichtag : Datum) (g : Grund) (naherAngehoeriger eigenesKind : Bool) (alter : Nat) (notwendig : Wertung) :
+def grundTraegt (stichtag : Datum) (g : Grund) (naherAngehoeriger kindImSinnDerZ2 : Bool) (alter : Nat) (notwendig : Wertung) :
     Option Wertung :=
   if Datum.lt stichtag seit2026 then none
   else some (match g with
     | .pflege => if naherAngehoeriger then notwendig else .nein
-    | .betreuungsausfall => if eigenesKind then notwendig else .nein
-    | .begleitung => if eigenesKind && alter < 14 then notwendig else .nein)
+    | .betreuungsausfall => if kindImSinnDerZ2 then notwendig else .nein
+    | .begleitung => if kindImSinnDerZ2 && alter < 14 then notwendig else .nein)
 
 /-- § 55 Abs 4 mit Abs 8: Trägt die Pflege die zweite Woche? Nur das erkrankte Kind, das das 12. Lebensjahr noch nicht
 überschritten hat (bei erhöhter Familienbeihilfe ohne Altersgrenze), im gemeinsamen Haushalt; für das eigene erkrankte Kind
@@ -389,7 +389,7 @@ theorem sbg_fruehkarenz_grenzen :
 
 /-- Antritt Montag, 19. April 2027: eine Woche vorher ist Montag, der 12.; bei Antritt Montag, 22. März 2027, liegt der Stichtag
 (Montag, 15.) ebenso auf einem Werktag. -/
-theorem sbg_meldung_grenze :
+theorem sbg_fruehkarenz_meldung_grenze :
     meldungRechtzeitig Fristende.argKalender ⟨2027, 4, 19⟩ ⟨2027, 4, 12⟩ = some .ja ∧
     meldungRechtzeitig Fristende.argKalender ⟨2027, 4, 19⟩ ⟨2027, 4, 13⟩ = some .nein ∧
     meldungRechtzeitig Fristende.argKalender ⟨2027, 4, 18⟩ ⟨2027, 4, 11⟩ = some .offen ∧

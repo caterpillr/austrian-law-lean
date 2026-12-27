@@ -92,7 +92,7 @@ def seit2015 : Datum := ⟨2015, 3, 1⟩
 /-- § 13 Abs 2: Ist die Nebenbeschäftigung verboten? Jeder der drei Gründe genügt. `none` vor dem 16. Juni 2023.
 
 @key 20001642/p13/abs2 -/
-def verboten (stichtag : Datum) (behindert befangenheit gefaehrdet : Wertung) : Option Wertung :=
+def verbotenAbs2 (stichtag : Datum) (behindert befangenheit gefaehrdet : Wertung) : Option Wertung :=
   if Datum.lt stichtag seit2023 then none
   else some (Wertung.oder behindert (Wertung.oder befangenheit gefaehrdet))
 
@@ -413,9 +413,9 @@ theorem stmk_nebenbeschaeftigung_grenze :
     genehmigungsbeduerftig ⟨2027, 1, 1⟩ ⟨true, 1, true, false⟩ = some true ∧
     genehmigungsbeduerftig ⟨2027, 1, 1⟩ ⟨false, 90, true, false⟩ = some false ∧
     genehmigungsbeduerftig ⟨2027, 1, 1⟩ ⟨true, 90, false, false⟩ = some false ∧
-    verboten ⟨2027, 1, 1⟩ .nein .nein .nein = some .nein ∧
-    verboten ⟨2027, 1, 1⟩ .nein .ja .nein = some .ja ∧
-    verboten ⟨2027, 1, 1⟩ .nein .nein .offen = some .offen := by decide +kernel
+    verbotenAbs2 ⟨2027, 1, 1⟩ .nein .nein .nein = some .nein ∧
+    verbotenAbs2 ⟨2027, 1, 1⟩ .nein .ja .nein = some .ja ∧
+    verbotenAbs2 ⟨2027, 1, 1⟩ .nein .nein .offen = some .offen := by decide +kernel
 
 /-! ## Vorzeitiges Ende (§§ 30e Abs 3, 30f Abs 4, 31 Abs 6 und 8) -/
 

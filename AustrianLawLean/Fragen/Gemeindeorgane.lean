@@ -24,12 +24,14 @@ Landesregierung. -/
 theorem frage_stmk_drei_sitzungen :
     AustrianLawLean.StmkGO.Mandate.weigerungFingiert ⟨2026, 3, 1⟩ true 3 = some .ja := by decide +kernel
 
-/-- **Frage:** Sie sind Gemeinderätin in der Steiermark und wollen ab 1. März 2026 bis 1. Juni 2026 wegen Ihres Kindes auf das
-Mandat verzichten. Reicht die Dauer?
-**Antwort:** Ja. Das sind jedenfalls drei Monate. Ein Verzicht, der am 30. Mai endet, wäre zu kurz. -/
+/-- **Frage:** Sie sind Gemeinderätin in der Steiermark und wollen ab 1. März 2026 bis 1. Juni 2026 wegen Ihres zweijährigen
+Kindes auf das Mandat verzichten. Reicht die Dauer?
+**Antwort:** Ja. Drei Monate sind in der Steiermark das Mindeste, und Ihr Kind ist unter drei Jahre alt. Ein Verzicht, der am 30. Mai
+endet, wäre zu kurz. Für ein vierjähriges Kind ist ein solcher Verzicht nicht vorgesehen. -/
 theorem frage_stmk_verzicht_dauer :
-    AustrianLawLean.StmkGO.Mandate.verzichtDauerErfuellt ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = some .ja ∧
-    AustrianLawLean.StmkGO.Mandate.verzichtDauerErfuellt ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 5, 30⟩ = some .nein := by
+    AustrianLawLean.StmkGO.Mandate.verzichtZulaessig ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ (.kind ⟨2024, 1, 15⟩) = some .ja ∧
+    AustrianLawLean.StmkGO.Mandate.verzichtZulaessig ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 5, 30⟩ (.kind ⟨2024, 1, 15⟩) = some .nein ∧
+    AustrianLawLean.StmkGO.Mandate.verzichtZulaessig ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ (.kind ⟨2022, 1, 15⟩) = some .nein := by
   decide +kernel
 
 /-- **Frage:** Bei der Gemeinderatswahl in der Steiermark erhielten drei Parteien 600, 400 und 100 Stimmen, und es sind fünf
@@ -71,13 +73,13 @@ theorem frage_bgld_cousine :
 Gemeindevorstand gehen?
 **Antwort:** Nein. Im Vorstand und in den Ausschüssen haben Ersatzmitglieder keine Vertretungsbefugnis. -/
 theorem frage_bgld_ersatz_vorstand :
-    AustrianLawLean.BgldGO.Mandate.ersatzDarfTeilnehmen ⟨2026, 3, 1⟩ .vorstand true = some false := by decide +kernel
+    AustrianLawLean.BgldGO.Mandate.ersatzDarfTeilnehmen ⟨2026, 3, 1⟩ .vorstand true true = some false := by decide +kernel
 
 /-- **Frage:** Kann der Bürgermeister im Burgenland schon beim ersten Mal, dass er eine beantragte Gemeinderatssitzung nicht
 einberuft, eine Ordnungsstrafe bekommen?
 **Antwort:** Nein. Es braucht wiederholte Ordnungswidrigkeiten und einen rechtskräftigen Feststellungsbescheid. -/
 theorem frage_bgld_ordnungsstrafe :
-    AustrianLawLean.BgldGO.Kontrolle.ordnungsstrafeZulaessig ⟨2026, 3, 1⟩ false false true 100 = some false := by
+    AustrianLawLean.BgldGO.Kontrolle.ordnungsstrafeZulaessig ⟨2026, 3, 1⟩ false false true 10000 = some false := by
   decide +kernel
 
 end AustrianLawLean.Fragen.Gemeindeorgane

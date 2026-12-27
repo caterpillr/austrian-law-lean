@@ -70,6 +70,8 @@ Abgefragt am 27. Dezember 2026 (siehe `KtnWBFG.Mietwohnbau`): kein Rechtssatz zu
 * Die Richtlinien nach § 22 Abs 3 (Höchstpreis, Förderungsausmaß) als Zahlen; sie sind Eingaben.
 * § 22 Abs 1 Z 1 außer dem Verweis auf das Gesetz und die Richtlinien.
 * § 9 Abs 1 (Höhe und Voraussetzungen der Zuschüsse nach den Richtlinien).
+* § 9 Abs 2: die Rückforderung ‚zu Unrecht empfangener‘ Zuschüsse außerhalb der Kündigung. Welche Beträge zu Unrecht
+  empfangen wurden, sagt der Absatz für die übrigen Gründe nicht.
 -/
 
 -- Modultabelle: §§ 9 Abs 2, 22 K-WBFG 2017 (Ersterwerb, Annuitätenzuschüsse) | `zuschuss_endet`

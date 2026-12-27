@@ -64,6 +64,12 @@ Entscheidungstexten zu ‚Psychotherapeut UND Verschwiegenheit UND Entbindung‘
 * **Die Entbindung durch die Vertretung setzt voraus, dass die Patientin nicht entscheidungsfähig ist**
   (`vertretung_bei_faehigkeit_nie`).
 
+## Lesarten
+
+* **Wahlweise Anzeige (§ 45 Abs 6 letzter Satz):** Kann die Anzeige nach Abs 5 Z 2 unterbleiben, darf trotzdem angezeigt werden,
+  ohne die Verschwiegenheit zu verletzen (`anzeigeWahlweise`). Der Text sagt das nicht ausdrücklich.
+* **Entbindung für den Todesfall:** siehe Spannungen.
+
 ## Spannungen
 
 ### Die Materialien schließen eine Entbindung durch die Vertretung aus, der Gesetzestext erlaubt sie
@@ -96,8 +102,27 @@ Geheimnisse der Behandlung oder Betreuung, reduziert.‘
 **Modell:** `AustrianLawLean.PsychThG.Einwilligung.auskunft` gibt für eine benannte Person `none` und für Geheimnisse an die
 Vertretung `nein`.
 
+### Eine Entbindung für den Todesfall kennen nur die Materialien
+**Art:** Materialien
+
+**Wortlaut:** § 45 Abs 3 Satz 3 PThG 2024 (`NOR40261816`): „Nach dem Tod kann eine Rechtsnachfolgerin bzw. ein Rechtsnachfolger von
+der Verschwiegenheitspflicht entbinden“. Von einer Erklärung der Patientin zu Lebzeiten für den Todesfall sagt der Absatz nichts.
+
+**Materialien:** ErläutRV 2503 BlgNR 27. GP, Zu § 45: ‚es sei denn, die bzw. der Patient:in hat die bzw. den Berufsangehörige:n
+noch zu Lebzeiten ausdrücklich und nachweislich von der Verschwiegenheitspflicht für den Fall des Ablebens gültig entbunden.‘
+Ohne eine solche Erklärung soll nach den Materialien zu prüfen sein, ‚ob nach dem Tod der Patientin bzw. des Patienten das
+Geheimhaltungsinteresse erloschen ist oder weiterbesteht‘, obwohl Abs 1 die Pflicht über den Tod hinaus anordnet.
+
+**Modell:** Für eine verstorbene Patientin, die für den Todesfall erklärt hat, gibt `entbindung` `offen`, ohne diese Erklärung
+`nein`. Die Abwägung nach dem Tod, die nur die Materialien nennen, rechnet das Modell nicht.
+
 ## Nicht modelliert
 
+* Die Aussageverweigerung vor Gericht: Nach § 157 Abs 1 Z 3 StPO (`NOR40181042`) dürfen ‚Psychotherapeuten‘ im Strafverfahren über
+  das in dieser Eigenschaft Bekanntgewordene die Aussage verweigern, nach den Materialien auch nach gültiger Entbindung
+  (`StPO.RollenAussageverweigerung.aussagerecht157`, Gruppe `psychosozial`). Im Zivilverfahren trägt § 321 Abs 1 Z 3 ZPO
+  (`NOR40192652`) die Weigerung, solange nicht gültig entbunden wurde; dieser Tatbestand ist nur für die Rechtsberufe in
+  `RAO.Verschwiegenheit` gerechnet, nicht für die Psychotherapie.
 * Was ein Geheimnis ist, sagt § 4 Abs 1 Z 6 PThG 2024 (`NOR40261775`): wahre oder unwahre Informationen, nur einem begrenzten Kreis
   bekannt, mit natürlichem Interesse an der Geheimhaltung, dazu Informationen aus der Sphäre Dritter. Diese Merkmale sind Wertungen
   und nicht modelliert; das Modell geht davon aus, dass ein Geheimnis vorliegt, und entscheidet nichts über Geheimnisse Dritter (die
@@ -165,18 +190,24 @@ structure Erklaerung where
   vermoegensinteresse : Wertung
   /-- Nur so kann der letzte Wille durchgesetzt werden. -/
   letzterWille : Wertung
+  /-- Die Patientin hat selbst, zu Lebzeiten, ausdrücklich und nachweislich für den Fall ihres Ablebens entbunden (nur bei
+  `wer = .patientin` von Bedeutung). Alter und Fähigkeit sind dann die bei der Erklärung. -/
+  fuerTodesfall : Bool
 
 /-- Die Fähigkeit nach den Vermutungen: ab 18 nach § 24 Abs 2 Satz 2 ABGB, ab 14 nach § 173 Abs 1 ABGB. -/
 def faehigkeit (alter : Nat) (w : Wertung) : Wertung :=
   if 18 ≤ alter ∧ w = .offen then .ja else ABGB.KindEinwilligung.entscheidungsfaehigkeit alter w
 
 /-- § 45 Abs 3: Ist die Erklärung eine wirksame Entbindung? Die Vertretung der Minderjährigen bleibt `offen`, soweit die
-Patientin nicht fähig ist (siehe Spannungen).
+Patientin nicht fähig ist (siehe Spannungen). Hat eine verstorbene Patientin zu Lebzeiten für den Todesfall erklärt, ist die
+Wirkung `offen` (nur die Materialien nennen sie), es sei denn, sie war damals feststehend nicht fähig; zu ihren Lebzeiten wirkt
+eine solche Erklärung nach ihrem Inhalt noch nicht.
 @key 20012578/p45/abs3 -/
 def entbindung (e : Erklaerung) : Wertung :=
   let f := faehigkeit e.alter e.faehig
   match e.wer with
-  | .patientin => if e.tot then .nein else f
+  | .patientin =>
+    if e.tot then (if e.fuerTodesfall then f.und .offen else .nein) else (if e.fuerTodesfall then .nein else f)
   | .vertretungVolljaehrig => if e.tot || decide (e.alter < 18) then .nein else f.nicht.und e.voraussetzungen250
   | .vertretungMinderjaehrig => if e.tot || !decide (e.alter < 18) then .nein else f.nicht.und .offen
   | .rechtsnachfolger => if e.tot then e.vermoegensinteresse.oder e.letzterWille else .nein
@@ -189,10 +220,15 @@ def entbindungAm (stichtag : Datum) (e : Erklaerung) : Option Wertung :=
 /-- Grundfall: erwachsene, fähige Patientin. -/
 def muster : Erklaerung :=
   { wer := .patientin, tot := false, alter := 40, faehig := .ja, voraussetzungen250 := .ja, vermoegensinteresse := .nein,
-    letzterWille := .nein }
+    letzterWille := .nein, fuerTodesfall := false }
 
 example : entbindung muster = .ja := by decide
 example : entbindung { muster with tot := true } = .nein := by decide
+/-- Für den Todesfall erklärt: nach dem Tod offen, bei feststehender Unfähigkeit nein, zu Lebzeiten noch nicht wirksam. -/
+example : entbindung { muster with tot := true, fuerTodesfall := true } = .offen ∧
+    entbindung { muster with tot := true, fuerTodesfall := true, faehig := .nein } = .nein ∧
+    entbindung { muster with tot := true, fuerTodesfall := true, alter := 13, faehig := .offen } = .offen ∧
+    entbindung { muster with fuerTodesfall := true } = .nein := by decide
 example : entbindung { muster with alter := 14, faehig := .offen } = .ja := by decide
 example : entbindung { muster with alter := 13, faehig := .offen } = .offen := by decide
 example : entbindung { muster with alter := 18, faehig := .offen } = .ja := by decide
@@ -200,6 +236,15 @@ example : entbindung { muster with wer := .vertretungVolljaehrig, alter := 18, f
 example : entbindung { muster with alter := 18, faehig := .nein } = .nein := by decide
 example : faehigkeit 17 .offen = .ja ∧ faehigkeit 13 .offen = .offen := by decide
 example : entbindung { muster with wer := .andere } = .nein := by decide
+
+/-- § 45 Abs 3: Die Vertretung entbindet nach dem Tod nicht; für Minderjährige endet sie mit dem 18. Geburtstag. -/
+theorem entbindung_vertretung_grenzen :
+    entbindung { muster with wer := .vertretungVolljaehrig, tot := true, faehig := .nein } = .nein ∧
+    entbindung { muster with wer := .vertretungMinderjaehrig, alter := 17, faehig := .nein } = .offen ∧
+    entbindung { muster with wer := .vertretungMinderjaehrig, alter := 18, faehig := .nein } = .nein ∧
+    entbindung { muster with wer := .vertretungMinderjaehrig, tot := true, alter := 17, faehig := .nein } = .nein := by
+  decide
+
 example : entbindungAm ⟨2024, 12, 31⟩ muster = none := by decide +kernel
 example : entbindungAm ⟨2025, 1, 1⟩ muster = some .ja := by decide +kernel
 example : entbindung { muster with wer := .vertretungVolljaehrig, faehig := .nein } = .ja := by decide
@@ -279,11 +324,16 @@ structure Offenbarung where
   auskunft : Wertung
   /-- Die Offenbarung ist die Anzeige selbst. Fall des Abs 6 letzter Satz: Die Anzeige nach Abs 5 Z 2 ‚kann unterbleiben‘, und keine Ausnahme der Z 1 bis 3 greift. -/
   anzeigeWahlweise : Wertung
+  /-- Geschuldete Einsicht oder Abschrift nach § 44 Abs 2 an diese Person (nie in Geheimnisse an die gesetzliche Vertretung). -/
+  einsicht : Wertung
+  /-- Die Offenbarung ist eine Meldung an den Dienstgeber (Abs 6 Z 3) oder die Einbeziehung einer Kinderschutzeinrichtung (Abs 6
+  letzter Satz). Das Gesetz setzt beides voraus, sagt aber nicht, dass die Verschwiegenheit dabei nicht gilt. -/
+  weitergabeVorausgesetzt : Bool
 
 /-- § 45 Abs 1, 4, 7 und 8: Trägt einer der Gründe die Offenbarung? Dazu zählen die geschuldete Auskunft
-nach § 43 und die wahlweise Anzeige nach Abs 6 letzter Satz (Lesart: Wer anzeigen darf, obwohl die Anzeige unterbleiben kann, bricht
-die Verschwiegenheit nicht). `nein` heißt: Von den hier abgebildeten Gründen trägt keiner; die Abwägung bei einer
-Notstandslage macht daraus `offen`.
+nach § 43, die Einsicht nach § 44 Abs 2 und die wahlweise Anzeige nach Abs 6 letzter Satz (Lesart: Wer anzeigen darf, obwohl die
+Anzeige unterbleiben kann, bricht die Verschwiegenheit nicht). `nein` heißt: Von den hier abgebildeten Gründen trägt keiner; eine
+Notstandslage oder eine vom Gesetz nur vorausgesetzte Weitergabe macht daraus `offen`.
 @key 20012578/p45/abs1
 @key 20012578/p45/abs4
 @key 20012578/p45/abs7
@@ -291,17 +341,18 @@ Notstandslage macht daraus `offen`.
 def offenbarenErlaubt (o : Offenbarung) : Wertung :=
   let gut := Wertung.ofBool (o.gutachtenThema && o.gutachtenAufgeklaert && o.gutachtenZugestimmt)
   let selbst := (Wertung.ofBool o.eigeneSache).und o.notwendig
-  let gesetz := o.entbunden.oder (o.anzeige.oder (o.anzeigeWahlweise.oder (o.mitteilungKJH.oder (o.auskunft.oder (gut.oder selbst)))))
-  gesetz.oder (o.notstandslage.und .offen)
+  let gesetz := o.entbunden.oder
+    (o.anzeige.oder (o.anzeigeWahlweise.oder (o.mitteilungKJH.oder (o.auskunft.oder (o.einsicht.oder (gut.oder selbst))))))
+  gesetz.oder (o.notstandslage.und .offen |>.oder ((Wertung.ofBool o.weitergabeVorausgesetzt).und .offen))
 
 /-- Offenbarung ohne jeden Grund. -/
 def musterOffen : Offenbarung :=
   { patientinTot := false, entbunden := .nein, anzeige := .nein, mitteilungKJH := .nein, gutachtenThema := false,
     gutachtenAufgeklaert := false, gutachtenZugestimmt := false, eigeneSache := false, notwendig := .nein, notstandslage := .nein,
-    auskunft := .nein, anzeigeWahlweise := .nein }
+    auskunft := .nein, anzeigeWahlweise := .nein, einsicht := .nein, weitergabeVorausgesetzt := false }
 
 /-- **Ohne Grund keine Offenbarung.** -/
-theorem ohne_grund_nie : offenbarenErlaubt musterOffen = .nein := by decide
+theorem ohne_grund_keine_offenbarung : offenbarenErlaubt musterOffen = .nein := by decide
 
 /-- **Die Verschwiegenheit dauert über den Tod hinaus** (Abs 1 Satz 2): Der Tod ändert das Ergebnis nie (ausgewiesen: folgt
 unmittelbar aus der Definition, die `patientinTot` nicht liest, weil der Tod unerheblich ist). -/
@@ -324,7 +375,11 @@ example : offenbarenErlaubt { musterOffen with entbunden := .ja } = .ja
     ∧ offenbarenErlaubt { musterOffen with anzeige := .ja } = .ja
     ∧ offenbarenErlaubt { musterOffen with mitteilungKJH := .ja } = .ja
     ∧ offenbarenErlaubt { musterOffen with auskunft := .ja } = .ja
-    ∧ offenbarenErlaubt { musterOffen with anzeigeWahlweise := .ja } = .ja := by decide
+    ∧ offenbarenErlaubt { musterOffen with anzeigeWahlweise := .ja } = .ja
+    ∧ offenbarenErlaubt { musterOffen with einsicht := .ja } = .ja := by decide
+/-- Die Meldung an den Dienstgeber oder die Einbeziehung der Kinderschutzeinrichtung ist `offen`, nie verboten. -/
+example : offenbarenErlaubt { musterOffen with weitergabeVorausgesetzt := true } = .offen
+    ∧ offenbarenErlaubt { musterOffen with weitergabeVorausgesetzt := true, entbunden := .ja } = .ja := by decide
 /-- Eine Notstandslage macht aus ‚nein‘ ‚offen‘, nie ‚ja‘. -/
 example : offenbarenErlaubt { musterOffen with notstandslage := .ja } = .offen := by decide
 example : offenbarenErlaubt { musterOffen with entbunden := .offen } = .offen := by decide
