@@ -23,20 +23,23 @@ es nicht.
 ## Fassungen
 
 * § 26 Abs 1 und 3 Z 2, §§ 30, 31, 43, 44 rechnen mit Datum: ab 1. Oktober 2024 (BGBl. I Nr. 119/2024; § 26 ab
-  2003) bis 31. Dezember 2027.
+  2003) bis 31. Dezember 2027. Dazu nach dem Review: § 25 Abs 2 (31. Juli ab Geschäftsjahr 2019), Abs 3 Satz 3 und
+  Abs 4 (ab 1. Oktober 2024), Abs 6 (ab 2008), § 35 Abs 1 (2003 bis 2027), § 35 Abs 2 (2003 bis 2027).
 * Ab 1. Jänner 2028 (BGBl. I Nr. 88/2026) sind §§ 26, 28 bis 32 und 35 bis 45a neu. Nur § 26 (Sätze 0 bis 2,5 vH,
   Vermögensverwaltung 0,6 vH) und das Verbot des Sanierungsverfahrens sind nachgezogen; die übrigen Neufassungen
   sind **offen** und nicht modelliert.
-* §§ 27a, 27 Abs 8 und 25 ab 2005 bzw. 2019 (§ 73 Abs 4, 26, 32).
+* §§ 27a, 27 Abs 8 und 25 ab 2005 bzw. 2019 (§ 73 Abs 4, 26, 32). Die übrigen Funktionen haben kein Datum; gelesen
+  ist die am 27. Dezember 2026 geltende Fassung.
 
 ## Wortvergleich (tragende Wörter)
 
 | Funktion | Stelle | Tragende Wörter |
 |---|---|---|
-| `nachrichtRechtzeitig` | § 25 Abs 2 | „bis zum 31. Juli“ |
+| `nachrichtRechtzeitig` | § 25 Abs 2 | „bis zum 31. Juli“, ab Geschäftsjahr 2019 |
 | `pflichtinhalt` | § 25 Abs 2 Z 1–6 | Z 5 „Zinsertrag“, Schlussteil zum nicht gutgeschriebenen Ertrag |
 | `verfuegungsInfoRechtzeitig` | § 25 Abs 3 | „binnen eines Monats“ nach der Verständigung |
-| `leistungAmStichtag` | § 25 Abs 6 | „jeden dritten Bilanzstichtag“, „um mehr als 30 Euro“ |
+| `leistungAmStichtag` | § 25 Abs 6 | „mindestens zwölf Monaten ab dem Bilanzstichtag“, „jeden dritten Bilanzstichtag“, „um mehr als 30 Euro“ |
+| `haftungCent` | § 25 Abs 5 | „im Ausmaß der … überwiesenen Beiträge“ |
 | `abfuhrTag`, `abfuhrCent` | § 27 Abs 8 | „zum Zehnten des zweitfolgenden Kalendermonats“, „zur Gänze“ |
 | `anteilCent` | § 33 Abs 2 | „zum Jahresanfang zuzüglich der Abfertigungsbeiträge“ |
 | `spanneBp` | § 26 Abs 1 | „zwischen 1 vH und 3,5 vH“ (bis 2027) |
@@ -45,7 +48,8 @@ es nicht.
 | `aufforderungRechtzeitig` | § 27a Abs 2 | „nach der Zusendung des Schreibens beim Arbeitgeber“ |
 | `vertragBesteht` | § 27a Abs 6 | „mit dem Zugang“ |
 | `grundSatzBp`, `satzBp` | § 30 Abs 3, 7, 8 | „bis zu“, „höchstens“, „jeweils um 50 vH erhöht“ |
-| `htmZulaessig` | § 31 Abs 1 Z 3a | „wenn sie auf Grund einer gesonderten Widmung“, „für zulässig erklärt“ |
+| `htmZulaessig` | § 31 Abs 1 Z 3a | direkt oder Spezialfonds (einziger Anteilinhaber), Risikogewicht „höchstens 20 vH“ (lit a, b), „feste Laufzeit“, „gesonderte Widmung“, „für zulässig erklärt“, „Liquiditätsplan“ |
+| `gesamtZufuehrungCent` | § 20 Abs 2, § 30 Abs 7 bis 9 | „bis 2 vH“, „zusätzlich“, „bis 1,5 vH“ |
 | `strafdrohung` | § 44 | Z 5 nur „§ 30 Abs. 2“ |
 | `zugriff` | § 34 | Exekution „nur“ auf das Veranlagungsvermögen |
 | `uebertragungPflicht` | § 41 Abs 1 | „nach Einholung von deren Zustimmung“ |
@@ -53,7 +57,9 @@ es nicht.
 ## Rechtsprechung
 
 Abgefragt am 27. Dezember 2026; Trefferzahlen und Suchformen je Modul im Dateikopf. Verwertet: OGH RS0134053
-(Haftung nur in Höhe der überwiesenen Beiträge) und RS0120791 (Kostenersatz nach BMVG, nur im Kopf erwähnt).
+(Haftung nur in Höhe der überwiesenen Beiträge), 8ObA96/21g (keine Haftung der Kasse aus § 27 Abs 8), 8ObS1/18g
+(Insolvenz-Entgelt-Fonds, offene Beiträge der letzten zwei Jahre) und RS0120791 (Kostenersatz nach BMVG, nur im Kopf
+erwähnt). Die beiden Entscheidungen 8ObA96/21g und 8ObS1/18g sind nach dem Review im Volltext gelesen.
 Sonst zu §§ 25 bis 44 nichts gefunden. Die Suchen waren überwiegend Normsuchen in der Kurzform; die Langform des
 Gesetzes und Suchen ohne Paragraf wurden nicht für alle Bestimmungen gemacht.
 
@@ -64,7 +70,7 @@ im Volltext (von höchstens acht).
 
 Keine Spannung mit `**Art:**` geführt (kein Rechtssatz dazu); Wortlautfragen stehen im Kopf der Module. Die
 wichtigsten: § 27a Abs 1 („oder“), Beginn der Dreimonatsfrist (Absenden oder Zugang), § 30 Abs 9 bei nur einem
-Wahlrecht, § 33 Abs 1 Satz 2 (Tod fehlt in der Aufzählung), § 38 Abs 2 bei nicht ausreichendem Vermögen (anteilige
+Wahlrecht und ob beide Wahlrechte je zusätzlich dotieren, § 33 Abs 1 Satz 2 (Tod fehlt in der Aufzählung), § 38 Abs 2 bei nicht ausreichendem Vermögen (anteilige
 Verteilung ist eine Lesart).
 
 ## Fundstellen mit Fehlern
@@ -89,6 +95,8 @@ aufgenommen. Kostensätze nicht auf der Beträge-Seite ergänzt.
 
 ## Mutation (`-j 1`)
 
+Stand vor dem Review; die Angaben zu `gesamtZufuehrungCent` sind überholt, siehe den nächsten Abschnitt.
+
 | Modul | Mutanten (gültig) | getötet | überlebt |
 |---|---|---|---|
 | `Kontonachricht25` | 130 | 130 | 0 |
@@ -107,6 +115,24 @@ Definitionen ohne Killer: keine. Ohne gültigen Mutanten: `zuzuweisen`, `vorlage
 * `veroeffentlichungRechtzeitig` (zwei): `vorlageFmaRechtzeitig` und `bisJahresmitte` sind inhaltsgleich.
 
 Jeder Satz hat einen brechenden Mutanten (für `Kontonachricht25` nach der letzten Ergänzung neu geprüft).
+
+## Mutation nach dem Review (geänderte und neue Definitionen, `-j 1`)
+
+| Modul | Mutanten (gültig) | getötet | überlebt |
+|---|---|---|---|
+| `Kontonachricht25` (6 Definitionen) | 61 (50) | 46 | 4 |
+| `Kassenkosten26` (1) | 3 (3) | 3 | 0 |
+| `KassenZuweisung27a` (6) | 63 (52) | 48, nach neuen Grenzfällen auch die 4 übrigen | 0 |
+| `Veranlagung28` (10) | 91 (85) | 82, nach neuem Grenzfall 83 | 2 |
+| `KassenInsolvenz34` (3) | 19 (18) | 18 | 0 |
+
+Die sechs Überlebenden halte ich für gleichwertig: `nachrichtRechtzeitig` (vier Mutanten des Vergleichstags
+31. Dezember: jeder Tag im Geschäftsjahr gibt dieselbe Antwort, weil der Stichtag ein 1. Jänner ist);
+`zufuehrungBisCent`, Aufrundungssummand 9998 (bei den Zielen 100 und 200 kommt der Rest 1 nicht vor);
+`gesamtZufuehrungCent`, vertauschte Wahlrechte im Aufruf von `zielRuecklageBp` (symmetrisch).
+
+Die ungültigen Mutanten brechen schon die Definition. Sätze ohne brechenden Mutanten in diesem Lauf sind die
+unveränderten (er mutierte nur die geänderten Definitionen).
 
 ## Offen
 

@@ -62,8 +62,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * § 73 Abs 26 und 32: § 25 Abs 2, 3 und 5 und § 27 Abs 8 in der Fassung BGBl. I Nr. 79/2015 bzw. 107/2017
   ab 1. Jänner 2019 für Beitragszeiträume nach dem 31. Dezember 2018. Vorher sagt das Modell nichts.
-* § 73 Abs 39: § 25 Abs 2 und 4 in der Fassung BGBl. I Nr. 119/2024 ab 1. Oktober 2024. Der Inhalt
-  der Nachricht wird erst für Nachrichten ab diesem Tag gerechnet.
+  Bis Ende 2018 (`NOR40094108`) war die Nachricht binnen drei Monaten nach den Lohnzetteldaten fällig.
+  Die Frist 31. Juli rechnet das Modell ab dem Geschäftsjahr 2019 (Lesart: in die Nachricht für 2019
+  fließen auch Meldungen für November und Dezember 2018 ein).
+* § 73 Abs 7: § 25 Abs 6 (ruhende Konten) gilt seit 1. Jänner 2008 (`NOR40094108`); davor ging die
+  Information jährlich (`NOR40036159`).
+* § 73 Abs 39: § 25 Abs 2 und 4 in der Fassung BGBl. I Nr. 119/2024 ab 1. Oktober 2024. Inhalt der
+  Nachricht, Auszahlungsinformation und Weg der Information werden erst ab diesem Tag gerechnet.
+* Gelesen ist im Übrigen die am 27. Dezember 2026 geltende Fassung; für andere Zeiten sagt das Modell
+  nichts.
 * § 33 nennt § 73 nicht als jüngere Änderung.
 * BGBl. I Nr. 88/2026 (ab 1. Jänner 2028) fügt § 27b und § 27c sowie § 33a ein; §§ 25, 27 und 33
   selbst ändert die Inkrafttretensbestimmung (§ 73 Abs 43) nicht. §§ 27b, 27c und 33a sind nicht Teil
@@ -77,6 +84,8 @@ Abgefragt am 27. Dezember 2026. OGH (Justiz), Rechtssätze: Normsuchen `BMSVG §
 Beitragsgrundlagen` 0 Treffer. § 33: nicht abgefragt. VwGH: `BMSVG §27` 0 Treffer (Normsuche). VfGH: Normsuche
 `BMSVG` 0 Treffer; die Langform wurde für diese Paragraphen nicht gesucht.
 
+* OGH 8ObA96/21g (Zurückweisungsbeschluss vom 22. Februar 2022, `ECLI:AT:OGH0002:2022:008OBA00096.21G.0222.000`): »§ 27 Abs 8 BMSVG normiert eine Vorleistungspflicht zu Lasten der KV-Träger« und keine Haftung der Kasse für Beiträge, die ihr nicht überwiesen wurden. Darauf stützt sich die Eingabe von `haftungCent`.
+* OGH 8ObS1/18g (26. Februar 2019, `ECLI:AT:OGH0002:2019:008OBS00001.18G.0226.000`): Der Träger überweist unabhängig von der Zahlung des Arbeitgebers; bei Insolvenz des Arbeitgebers leistet der Insolvenz-Entgelt-Fonds dem Träger die offenen Beiträge der letzten zwei Jahre (§ 13d IESG). »Der Oberste Gerichtshof geht davon aus, dass diese Beiträge – auch wenn keine entsprechende Meldung vorgelegen ist – an die Kasse zu leisten sind«. Das IESG ist hier nicht modelliert.
 * OGH **RS0134053** (`ECLI:AT:OGH0002:2022:RS0134053`, 8ObA96/21g; 2022-02-22): »Da sowohl bei der Abfertigungsanwartschaft als auch der Garantieleistung das Zuflussprinzip gilt, sind für die Höhe der Abfertigung die der BV-Kasse zugeflossenen Beiträge maßgeblich; die Haftung der BV-Kasse ist auf das Ausmaß der tatsächlich vom zuständigen Sozialversicherungsträger überwiesenen Beiträge beschränkt.« Darauf stützt sich `haftungCent`.
 
 ## Spannungen
@@ -94,8 +103,9 @@ Beitragsgrundlagen` 0 Treffer. § 33: nicht abgefragt. VwGH: `BMSVG §27` 0 Tref
 
 ## Befunde
 
-* **Ruhende Konten (`bmsvg_ruhend_drei_faelle`):** Ohne Beiträge seit zwölf Monaten kommt die
-  Nachricht nur jedes dritte Jahr, außer der Stand hat sich um mehr als 30 Euro geändert.
+* **Ruhende Konten (`bmsvg_ruhend_drei_faelle`, `bmsvg_ruhend_ab_stichtag`):** Ohne Beiträge seit
+  zwölf Monaten ab dem Stichtag der letzten Nachricht kommt die Nachricht nur jedes dritte Jahr, außer
+  der Stand hat sich um mehr als 30 Euro geändert.
 * **Die Krankenkasse zahlt auch, wenn der Arbeitgeber nicht zahlt (`bmsvg_abfuhr_aus_meldung`)**,
   aber nur auf Grund der gemeldeten Beitragsgrundlagen.
 
@@ -109,6 +119,8 @@ wird auf Cent gegen null gerundet (§ 33 regelt die Rundung nicht).
 * @nicht-modelliert p25/abs1/satz1: Pflicht der Kasse, ein Konto zu führen; keine Voraussetzung, Zahl oder Frist.
 * @nicht-modelliert p25/abs1/satz2: Zweck und Inhalt des Kontos („alle wesentlichen Daten“), ohne prüfbare Schwelle.
 * @nicht-modelliert p25/abs2/s1/satz2: Begriff der wesentlichen Daten (Name und die für Z 1 bis 6 nötigen Daten).
+* @nicht-modelliert p27/abs1/satz2: Zweck des Dienstleistungsvertrags mit dem Versicherer (Information über
+  die Überweisung), ohne Bedingung oder Schwelle.
 * @nicht-modelliert p27/abs4: Datenlieferung der Sozialversicherungsträger an die Kassen.
 * @nicht-modelliert p27/abs5: Datenlieferung der Bemessungsgrundlagen (§ 34 Abs 2 ASVG).
 * @nicht-modelliert p27/abs6/satz1: Eigene Datenermittlung der Kassen zu Verwaltungszwecken.
@@ -123,7 +135,7 @@ wird auf Cent gegen null gerundet (§ 33 regelt die Rundung nicht).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 25, 27, 33 BMSVG | `bmsvg_ruhend_drei_faelle`, `bmsvg_abfuhr_aus_meldung`, `bmsvg_anteile_summe`
+-- Modultabelle: §§ 25, 27, 33 BMSVG | `bmsvg_ruhend_drei_faelle`, `bmsvg_ruhend_ab_stichtag`, `bmsvg_abfuhr_aus_meldung`, `bmsvg_anteile_summe`
 
 namespace AustrianLawLean.BMSVG.Kontonachricht25
 
@@ -131,7 +143,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
 open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist)
-open AustrianLawLean.Grundlagen.Fassungsstichtag (abStichtag)
+open AustrianLawLean.Grundlagen.Fassungsstichtag (abStichtag seit)
 open AustrianLawLean.BMSVG.AuszahlungFaellig15 (Anlass)
 open AustrianLawLean.BMSVG.KassenAuswahl9 (monatsEndeNach)
 
@@ -142,10 +154,11 @@ def fassung2019 : Datum := ⟨2019, 1, 1⟩
 def fassung2024 : Datum := ⟨2024, 10, 1⟩
 
 /-- § 25 Abs 2 Satz 1: Kontonachricht „spätestens bis zum 31. Juli“ für den Stand 31. Dezember des
-    Vorjahres `geschaeftsjahr`.
+    Geschäftsjahres `geschaeftsjahr`. Vor dem Geschäftsjahr 2019: `offen` (die Vorfassung knüpfte an die
+    Lohnzetteldaten an, § 73 Abs 26 und 32).
     @key p25/abs2/satz1 -/
 def nachrichtRechtzeitig (k : Fristkalender) (geschaeftsjahr : Nat) (informiert : Datum) : Wertung :=
-  inFrist k ⟨geschaeftsjahr + 1, 7, 31⟩ informiert
+  seit fassung2019 ⟨geschaeftsjahr, 12, 31⟩ (inFrist k ⟨geschaeftsjahr + 1, 7, 31⟩ informiert)
 
 /-- Die Angaben der Kontonachricht. -/
 inductive Angabe where
@@ -207,12 +220,13 @@ def verfuegungsInfoInhalt : List Info3 := [.verfuegungsmoeglichkeiten, .hinweisH
 
 /-- § 25 Abs 3 Satz 3: Bei Auszahlung, Übertragung oder Überweisung nach § 17 Abs 1 Z 1, 3, 4 und bei
     der Pensionsauszahlung nach Abs 3 kommt gleichzeitig eine Information mit den Angaben Z 1 bis 5 (Z 5
-    nur mit Zinsgarantie). Für andere Anlässe sagt der Satz nichts (`none`).
+    nur mit Zinsgarantie). Für andere Anlässe sagt der Satz nichts (`none`). `am`: Tag der Auszahlung;
+    vor dem 1. Oktober 2024 `none` (Abs 2 Z 5 war damals die insgesamt erworbene Anwartschaft).
     @key p25/abs3/satz3 -/
-def auszahlungsInfo (a : Anlass) (z : Zinsstand) : Option (List Angabe) :=
+def auszahlungsInfo (am : Datum) (a : Anlass) (z : Zinsstand) : Option (List Angabe) :=
   match a with
   | .auszahlung | .uebertragung | .ueberweisung | .pension =>
-    some ([.anwartschaftLetzterStichtag, .verbuchteBeitraegeUndArbeitgeber,
+    abStichtag fassung2024 am ([.anwartschaftLetzterStichtag, .verbuchteBeitraegeUndArbeitgeber,
       .barauslagenUndVerwaltungskosten, .veranlagungsergebnisse] ++
       (if z = .keineGarantie then [] else [.zinsertrag]))
   | .weiterveranlagung | .nachDreiJahren | .tod => none
@@ -226,25 +240,30 @@ inductive Weg where
 
 /-- § 25 Abs 4: kostenlos; Datenträger oder Website (Z 1) oder, auf Verlangen, einmal jährlich Papier
     (Z 2). Papier ist auch ein dauerhafter Datenträger. Wer Papier verlangt und elektronisch bekommt:
-    `offen` (das „oder“ lässt beides zu lesen).
+    `offen` (das „oder“ lässt beides zu lesen). `am`: Tag der Information; vor dem 1. Oktober 2024
+    `offen` (damals war die schriftliche Information die Regel).
     @key p25/abs4/satz1
     @key p25/abs4/z1
     @key p25/abs4/z2 -/
-def kontoWegErfuellt (w : Weg) (kostenlos papierVerlangt : Bool) : Wertung :=
-  if !kostenlos then .nein
-  else if papierVerlangt && w != .papier then .offen else .ja
+def kontoWegErfuellt (am : Datum) (w : Weg) (kostenlos papierVerlangt : Bool) : Wertung :=
+  seit fassung2024 am (if !kostenlos then .nein
+    else if papierVerlangt && w != .papier then .offen else .ja)
 
 /-- § 25 Abs 4 Schlussteil: Die Information nach Abs 3 darf statt schriftlich nur mit Zustimmung und
-    kostenlos auf Datenträger oder Website kommen.
+    kostenlos auf Datenträger oder Website kommen. `am`: Tag der Information; vor dem 1. Oktober 2024
+    `offen`.
     @key p25/abs4/s1 -/
-def abs3ElektronischZulaessig (zustimmung kostenlos : Bool) : Wertung :=
-  Wertung.ofBool (zustimmung && kostenlos)
+def abs3ElektronischZulaessig (am : Datum) (zustimmung kostenlos : Bool) : Wertung :=
+  seit fassung2024 am (Wertung.ofBool (zustimmung && kostenlos))
 
 /-- § 25 Abs 5: Die Kasse haftet für die Richtigkeit nur im Ausmaß der ihr überwiesenen Beiträge
-    (RS0134053). Für Beitragszeiträume vor 2019: `none`.
+    (RS0134053). `ausUeberwiesenenCent` ist der Teil des Fehlbetrags, der auf Beiträge entfällt, die der
+    Träger ihr überwiesen hat; für nicht überwiesene Beiträge haftet sie nicht (8ObA96/21g). `none`: der
+    Teil ist größer als der Fehlbetrag (unmögliche Eingabe) oder der Beitragszeitraum liegt vor 2019.
     @key p25/abs5 -/
-def haftungCent (beitragszeitraum : Datum) (fehlbetragCent ueberwiesenCent : Nat) : Option Nat :=
-  abStichtag fassung2019 beitragszeitraum (min fehlbetragCent ueberwiesenCent)
+def haftungCent (beitragszeitraum : Datum) (fehlbetragCent ausUeberwiesenenCent : Nat) : Option Nat :=
+  if fehlbetragCent < ausUeberwiesenenCent then none
+  else abStichtag fassung2019 beitragszeitraum ausUeberwiesenenCent
 
 /-- Was ein ruhendes Konto in einem Jahr bekommt. -/
 inductive Leistung where
@@ -253,30 +272,37 @@ inductive Leistung where
   | nichts
   deriving DecidableEq, Repr
 
-/-- Daten zum Konto in einem Jahr: `bilanzstichtageSeitLetzterNachricht` (1: der erste danach),
-    `aenderungCent` die Änderung der Anwartschaft seit dem Stichtag der letzten Nachricht. -/
+/-- Ab diesem Tag gilt § 25 Abs 6 (§ 73 Abs 7). -/
+def ruhendRegelAb : Datum := ⟨2008, 1, 1⟩
+
+/-- Daten zum Konto an einem Bilanzstichtag `stichtag`: `monateOhneBeitragSeitStichtag` zählt ab dem
+    Bilanzstichtag, zu dem die letzte Kontonachricht erstellt wurde (nicht ab dem Ende des
+    Arbeitsverhältnisses), `bilanzstichtageSeitLetzterNachricht` (1: der erste danach), `aenderungCent` die
+    Änderung der Anwartschaft seit dem Stichtag der letzten Nachricht. -/
 structure Konto where
+  stichtag : Datum
   beendet : Bool
-  monateOhneBeitrag : Nat
+  monateOhneBeitragSeitStichtag : Nat
   bilanzstichtageSeitLetzterNachricht : Nat
   aenderungCent : Int
   elektronischerZugriff : Bool
   deriving DecidableEq, Repr
 
-/-- § 25 Abs 6: ohne Beiträge durch zwölf Monate nach Ende des Arbeitsverhältnisses nur jeden dritten
-    Bilanzstichtag eine Nachricht; bei einer Änderung um mehr als 30 Euro zu diesem Stichtag; bei
+/-- § 25 Abs 6: ohne Beiträge durch mindestens zwölf Monate ab dem Bilanzstichtag der letzten
+    Kontonachricht (nach Ende des Arbeitsverhältnisses) nur jeden dritten Bilanzstichtag eine Nachricht; bei einer Änderung um mehr als 30 Euro zu diesem Stichtag; bei
     gesichertem elektronischem Zugriff jährlich ein Kontoauszug. Sonst gilt die jährliche Nachricht
-    nach Abs 2. `none`: unmögliche Eingabe (null Stichtage).
+    nach Abs 2. `none`: unmögliche Eingabe (null Stichtage) oder ein Stichtag vor 2008.
     @key p25/abs6/satz1
     @key p25/abs6/satz2
     @key p25/abs6/satz3 -/
 def leistungAmStichtag (k : Konto) : Option Leistung :=
   if k.bilanzstichtageSeitLetzterNachricht = 0 then none
-  else if !(k.beendet && decide (12 ≤ k.monateOhneBeitrag)) then some .kontonachricht
-  else if 3000 < k.aenderungCent.natAbs then some .kontonachricht
-  else if k.bilanzstichtageSeitLetzterNachricht % 3 = 0 then some .kontonachricht
-  else if k.elektronischerZugriff then some .kontoauszug
-  else some .nichts
+  else abStichtag ruhendRegelAb k.stichtag
+    (if !(k.beendet && decide (12 ≤ k.monateOhneBeitragSeitStichtag)) then .kontonachricht
+     else if 3000 < k.aenderungCent.natAbs then .kontonachricht
+     else if k.bilanzstichtageSeitLetzterNachricht % 3 = 0 then .kontonachricht
+     else if k.elektronischerZugriff then .kontoauszug
+     else .nichts)
 
 /-- § 25 Abs 7: Uneinbringliche Forderungen aus unterdeckten Konten werden den Veranlagungserträgen
     gegengerechnet. Vor 2019: `none`.
@@ -290,9 +316,8 @@ def ertraegeNachAusfallCent (jahresende : Datum) (ertraegeCent uneinbringlichCen
 def versicherungsvertragGenuegt (vertraegeMitLebensversicherern : Nat) : Bool :=
   decide (1 ≤ vertraegeMitLebensversicherern)
 
-/-- § 27 Abs 1 Satz 2 und 3: Auf die Überweisung an einen Versicherer wird informiert; auf eine
-    Pensionskasse hinzuweisen, wenn eine Anwartschaft aus einem Pensionskassenvertrag besteht.
-    @key p27/abs1/satz2
+/-- § 27 Abs 1 Satz 3: Auf die Überweisung an eine Pensionskasse ist hinzuweisen, wenn eine
+    Anwartschaft aus einem Pensionskassenvertrag besteht.
     @key p27/abs1/satz3 -/
 def pensionskassenHinweisPflicht (anwartschaftPensionskasse : Bool) : Wertung :=
   if anwartschaftPensionskasse then .ja else .offen
@@ -358,15 +383,24 @@ def genauereZuweisungZulaessig (inVeranlagungsbestimmungen : Bool) : Wertung :=
 /-- Die drei Fälle des § 25 Abs 6 an der Grenze: nach dem dritten Stichtag, bei 30,01 Euro Änderung
     und bei elektronischem Zugriff. -/
 theorem bmsvg_ruhend_drei_faelle :
-    leistungAmStichtag ⟨true, 12, 1, 3000, false⟩ = some .nichts ∧
-    leistungAmStichtag ⟨true, 12, 1, 3001, false⟩ = some .kontonachricht ∧
-    leistungAmStichtag ⟨true, 12, 1, -3001, false⟩ = some .kontonachricht ∧
-    leistungAmStichtag ⟨true, 12, 3, 0, false⟩ = some .kontonachricht ∧
-    leistungAmStichtag ⟨true, 12, 6, 0, true⟩ = some .kontonachricht ∧
-    leistungAmStichtag ⟨true, 12, 2, 0, true⟩ = some .kontoauszug ∧
-    leistungAmStichtag ⟨true, 11, 1, 0, false⟩ = some .kontonachricht ∧
-    leistungAmStichtag ⟨false, 40, 1, 0, false⟩ = some .kontonachricht ∧
-    leistungAmStichtag ⟨true, 12, 0, 0, false⟩ = none := by decide
+    leistungAmStichtag ⟨⟨2026, 12, 31⟩, true, 12, 1, 3000, false⟩ = some .nichts ∧
+    leistungAmStichtag ⟨⟨2026, 12, 31⟩, true, 12, 1, 3001, false⟩ = some .kontonachricht ∧
+    leistungAmStichtag ⟨⟨2026, 12, 31⟩, true, 12, 1, -3001, false⟩ = some .kontonachricht ∧
+    leistungAmStichtag ⟨⟨2026, 12, 31⟩, true, 12, 3, 0, false⟩ = some .kontonachricht ∧
+    leistungAmStichtag ⟨⟨2026, 12, 31⟩, true, 12, 6, 0, true⟩ = some .kontonachricht ∧
+    leistungAmStichtag ⟨⟨2026, 12, 31⟩, true, 12, 2, 0, true⟩ = some .kontoauszug ∧
+    leistungAmStichtag ⟨⟨2026, 12, 31⟩, true, 11, 1, 0, false⟩ = some .kontonachricht ∧
+    leistungAmStichtag ⟨⟨2026, 12, 31⟩, false, 40, 1, 0, false⟩ = some .kontonachricht ∧
+    leistungAmStichtag ⟨⟨2026, 12, 31⟩, true, 12, 0, 0, false⟩ = none := by decide
+
+/-- Gezählt wird ab dem Stichtag der letzten Nachricht: 30 Monate nach dem Ende des
+    Arbeitsverhältnisses, aber erst sieben seit diesem Stichtag, bleibt es bei der jährlichen
+    Nachricht; ab zwölf Monaten seit dem Stichtag nicht mehr. Die Regel gibt es erst seit 2008. -/
+theorem bmsvg_ruhend_ab_stichtag :
+    leistungAmStichtag ⟨⟨2026, 12, 31⟩, true, 7, 1, 0, false⟩ = some .kontonachricht ∧
+    leistungAmStichtag ⟨⟨2026, 12, 31⟩, true, 30, 1, 0, false⟩ = some .nichts ∧
+    leistungAmStichtag ⟨⟨2007, 12, 31⟩, true, 30, 1, 0, false⟩ = none ∧
+    leistungAmStichtag ⟨⟨2008, 12, 31⟩, true, 30, 1, 0, false⟩ = some .nichts := by decide
 
 /-- Für gemeldete Grundlagen wird der volle laufende Beitrag abgeführt, eine Zahlung des
     Arbeitgebers setzt die Funktion nicht voraus; für Zeiträume vor 2019 gibt sie keine Antwort. -/
@@ -388,6 +422,9 @@ example :
     nachrichtRechtzeitig argKalender 2026 ⟨2027, 8, 3⟩ = .nein ∧
     nachrichtRechtzeitig argKalender 2025 ⟨2026, 7, 31⟩ = .ja ∧
     nachrichtRechtzeitig argKalender 2025 ⟨2026, 8, 3⟩ = .nein ∧
+    nachrichtRechtzeitig argKalender 2010 ⟨2011, 8, 15⟩ = .offen ∧
+    nachrichtRechtzeitig argKalender 2018 ⟨2019, 7, 31⟩ = .offen ∧
+    nachrichtRechtzeitig argKalender 2019 ⟨2020, 7, 31⟩ = .ja ∧
     pflichtinhalt ⟨2024, 9, 30⟩ .gutgeschrieben = none ∧
     (pflichtinhalt ⟨2024, 10, 1⟩ .keineGarantie).map List.length = some 6 ∧
     (pflichtinhalt ⟨2027, 7, 1⟩ .gutgeschrieben).map List.length = some 7 ∧
@@ -400,21 +437,31 @@ example :
     verfuegungsInfoRechtzeitig argKalender true ⟨2026, 3, 2⟩ ⟨2026, 4, 7⟩ = .nein ∧
     verfuegungsInfoRechtzeitig argKalender false ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ = .offen ∧
     verfuegungsInfoRechtzeitig argKalender true ⟨2018, 12, 1⟩ ⟨2018, 12, 3⟩ = .offen ∧
-    (auszahlungsInfo .auszahlung .keineGarantie).map List.length = some 4 ∧
-    (auszahlungsInfo .pension .gutgeschrieben).map List.length = some 5 ∧
-    (auszahlungsInfo .uebertragung .keineGarantie).isSome = true ∧
-    (auszahlungsInfo .ueberweisung .keineGarantie).isSome = true ∧
-    auszahlungsInfo .weiterveranlagung .keineGarantie = none ∧ auszahlungsInfo .tod .keineGarantie = none ∧
-    auszahlungsInfo .nachDreiJahren .keineGarantie = none := by decide +kernel
+    (auszahlungsInfo ⟨2026, 1, 1⟩ .auszahlung .keineGarantie).map List.length = some 4 ∧
+    (auszahlungsInfo ⟨2026, 1, 1⟩ .pension .gutgeschrieben).map List.length = some 5 ∧
+    (auszahlungsInfo ⟨2026, 1, 1⟩ .uebertragung .keineGarantie).isSome = true ∧
+    (auszahlungsInfo ⟨2026, 1, 1⟩ .ueberweisung .keineGarantie).isSome = true ∧
+    auszahlungsInfo ⟨2024, 9, 30⟩ .auszahlung .keineGarantie = none ∧
+    (auszahlungsInfo ⟨2024, 10, 1⟩ .auszahlung .keineGarantie).isSome = true ∧
+    auszahlungsInfo ⟨2026, 1, 1⟩ .weiterveranlagung .keineGarantie = none ∧
+    auszahlungsInfo ⟨2026, 1, 1⟩ .tod .keineGarantie = none ∧
+    auszahlungsInfo ⟨2026, 1, 1⟩ .nachDreiJahren .keineGarantie = none := by decide +kernel
 
 example :
-    kontoWegErfuellt .website true false = .ja ∧ kontoWegErfuellt .papier true true = .ja ∧
-    kontoWegErfuellt .dauerhafterDatentraeger true true = .offen ∧ kontoWegErfuellt .papier true false = .ja ∧
-    kontoWegErfuellt .website false false = .nein ∧
-    abs3ElektronischZulaessig true true = .ja ∧ abs3ElektronischZulaessig false true = .nein ∧
-    abs3ElektronischZulaessig true false = .nein ∧
-    haftungCent ⟨2019, 1, 1⟩ 500 300 = some 300 ∧ haftungCent ⟨2019, 1, 1⟩ 200 300 = some 200 ∧
-    haftungCent ⟨2018, 12, 31⟩ 200 300 = none ∧
+    kontoWegErfuellt ⟨2026, 1, 1⟩ .website true false = .ja ∧
+    kontoWegErfuellt ⟨2026, 1, 1⟩ .papier true true = .ja ∧
+    kontoWegErfuellt ⟨2026, 1, 1⟩ .dauerhafterDatentraeger true true = .offen ∧
+    kontoWegErfuellt ⟨2026, 1, 1⟩ .papier true false = .ja ∧
+    kontoWegErfuellt ⟨2026, 1, 1⟩ .website false false = .nein ∧
+    kontoWegErfuellt ⟨2024, 9, 30⟩ .website true false = .offen ∧
+    kontoWegErfuellt ⟨2024, 10, 1⟩ .website true false = .ja ∧
+    abs3ElektronischZulaessig ⟨2026, 1, 1⟩ true true = .ja ∧
+    abs3ElektronischZulaessig ⟨2026, 1, 1⟩ false true = .nein ∧
+    abs3ElektronischZulaessig ⟨2026, 1, 1⟩ true false = .nein ∧
+    abs3ElektronischZulaessig ⟨2024, 9, 30⟩ true true = .offen ∧
+    haftungCent ⟨2019, 1, 1⟩ 500 300 = some 300 ∧ haftungCent ⟨2019, 1, 1⟩ 200 200 = some 200 ∧
+    haftungCent ⟨2019, 1, 1⟩ 200 300 = none ∧ haftungCent ⟨2019, 1, 1⟩ 200 0 = some 0 ∧
+    haftungCent ⟨2018, 12, 31⟩ 200 100 = none ∧
     ertraegeNachAusfallCent ⟨2026, 12, 31⟩ 1000 1500 = some (-500) ∧
     ertraegeNachAusfallCent ⟨2018, 12, 31⟩ 1000 100 = none := by decide +kernel
 
@@ -446,7 +493,7 @@ example :
       .verbuchteBeitraegeUndArbeitgeber, .barauslagenUndVerwaltungskosten, .veranlagungsergebnisse,
       .zinsertrag, .gesamtanwartschaft, .veranlagungspolitikUndVeranlagungen,
       .hinweisZinsertragNichtGutgeschrieben] ∧
-    auszahlungsInfo .auszahlung .gutgeschrieben = some [.anwartschaftLetzterStichtag,
+    auszahlungsInfo ⟨2026, 1, 1⟩ .auszahlung .gutgeschrieben = some [.anwartschaftLetzterStichtag,
       .verbuchteBeitraegeUndArbeitgeber, .barauslagenUndVerwaltungskosten, .veranlagungsergebnisse,
       .zinsertrag] ∧
     verfuegungsInfoInhalt = [.verfuegungsmoeglichkeiten, .hinweisHoeheErstSpaeter] ∧

@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.MaterielleFrist
 
 /-!
 # Was die Vorsorgekasse kostet (§ 26 BMSVG)
@@ -53,6 +54,7 @@ Abgefragt am 27. Dezember 2026. OGH (Justiz), Rechtssätze: `BMSVG §26` 0 Treff
 * **Höchstens 500 Euro beim Übertragen alter Ansprüche (`bmsvg_alt_hoechstens`).**
 * **Auszahlen kostet keine Verwaltungskosten, aber Bankspesen (`bmsvg_spesen_duerfen`).**
 * **Ab 2028 gelten niedrigere Höchstsätze (`bmsvg_kosten_ab_2028`).**
+* **Software-Kosten ersetzen die Kassen binnen einem Monat (`bmsvg_kostenersatz_binnen_monat`).**
 
 **Annahmen:** Beträge in Cent, Sätze in Basispunkten (100 = 1 vH). Höchstbeträge werden auf den Cent
 abgerundet, der Mindestbetrag der Spanne aufgerundet. Das Geschäftsjahr ist das Kalenderjahr
@@ -69,12 +71,14 @@ rechnet mit den zugeflossenen Beiträgen (siehe `BMSVG.AuszahlungFaellig15`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 26 BMSVG | `bmsvg_alt_hoechstens`, `bmsvg_spesen_duerfen`, `bmsvg_kosten_ab_2028`
+-- Modultabelle: § 26 BMSVG | `bmsvg_alt_hoechstens`, `bmsvg_spesen_duerfen`, `bmsvg_kosten_ab_2028`, `bmsvg_kostenersatz_binnen_monat`
 
 namespace AustrianLawLean.BMSVG.Kassenkosten26
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist)
 
 /-- Beginn der Neufassung (§ 73 Abs 43). -/
 def neufassungAb : Datum := ⟨2028, 1, 1⟩
@@ -172,6 +176,12 @@ def investitionskostenVerrechenbar (vorherImEinvernehmenFestgestellt : Bool) : W
     @key p26/abs6/satz2 -/
 def kostenanteilCent (kostenCent marktanteilBp : Nat) : Nat := kostenCent * marktanteilBp / 10000
 
+/-- § 26 Abs 6 Satz 2: Die Kassen ersetzen „ab Rechnungslegung binnen einem Monat“. Das Fristende
+    rückt an freien Tagen (`inFrist`).
+    @key p26/abs6/satz2 -/
+def kostenersatzRechtzeitig (k : Fristkalender) (rechnungslegung bezahlt : Datum) : Wertung :=
+  inFrist k (rechnungslegung.plusMonate 1) bezahlt
+
 /-! ## Sätze und Beispiele -/
 
 /-- Kein Übertragungswert führt zu mehr als 500 Euro; darunter sind es 1,5 vH. -/
@@ -212,6 +222,13 @@ example :
     traegerVerguetungHoechstensCent 100000 = 300 ∧ traegerVerguetungHoechstensCent 333 = 0 ∧
     investitionskostenVerrechenbar true = .ja ∧ investitionskostenVerrechenbar false = .nein ∧
     kostenanteilCent 100000 2500 = 25000 ∧ kostenanteilCent 100 33 = 0 := by decide
+
+/-- Ein Monat ab Rechnungslegung; fällt das Ende auf einen freien Tag, zählt der nächste Werktag. -/
+theorem bmsvg_kostenersatz_binnen_monat :
+    kostenersatzRechtzeitig argKalender ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = .ja ∧
+    kostenersatzRechtzeitig argKalender ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ = .nein ∧
+    kostenersatzRechtzeitig argKalender ⟨2026, 4, 1⟩ ⟨2026, 5, 4⟩ = .ja ∧
+    kostenersatzRechtzeitig argKalender ⟨2026, 4, 1⟩ ⟨2026, 5, 5⟩ = .nein := by decide +kernel
 
 /-- Rundung an großen Beträgen. -/
 example :

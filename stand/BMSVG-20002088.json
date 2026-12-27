@@ -386,7 +386,12 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/Kontonachricht25.lean"
-      ]
+      ],
+      "historisch": [
+        "NOR40036159",
+        "NOR40094108"
+      ],
+      "notiz": "NOR40036159 (bis Ende 2007) und NOR40094108 (2008 bis 2018) sind Vorfassungen, im Modul Kontonachricht25 als solche zitiert"
     },
     {
       "kurz": "BMSVG",
@@ -425,7 +430,11 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/Kassenkosten26.lean"
-      ]
+      ],
+      "bekannt": [
+        "NOR40280901"
+      ],
+      "notiz": "NOR40280901 (ab 2028-01-01, BGBl. I Nr. 88/2026): Sätze nach Abs 1 und Abs 3 Z 2 neu, im Modul Kassenkosten26 gerechnet"
     },
     {
       "kurz": "BMSVG",
@@ -438,7 +447,11 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/BMSVG/KassenZuweisung27a.lean"
-      ]
+      ],
+      "historisch": [
+        "NOR40094111"
+      ],
+      "notiz": "NOR40094111 ist die Fassung bis Ende 2016 mit Abs 7"
     },
     {
       "kurz": "BMSVG",

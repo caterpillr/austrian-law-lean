@@ -64,11 +64,14 @@ IESG, nicht zur Zuweisung). VwGH: `BMSVG §27a` 0 Treffer. VfGH: Normsuche `BMSV
 * **Die neue Kasse kann man anfangs schneller wieder kündigen (`bmsvg_zuweisung_kuendigung`):** drei
   statt sechs Monate, aber nur zum nächsten oder übernächsten Bilanzstichtag.
 * **Mehr als die Hälfte heißt mehr als die Hälfte (`bmsvg_mehr_als_haelfte`).**
+* **Läuft die Schlichtung noch, gibt es keine Zuweisung (`bmsvg_laufende_schlichtung_hemmt`):** Die
+  Frist ist gehemmt, solange das Verfahren läuft.
 
 **Annahmen:** Der Bilanzstichtag ist der 31. Dezember (§ 40 Abs 1). Fristen für Erklärungen
 (Vertragsabschluss, Meldungen der Kassen) rücken am freien Tag (`inFrist`); die Rückwärtsfrist der
 Kündigung rückt nicht (wie in `BMSVG.KassenAuswahl9`). Das Ende der Sechsmonatsfrist und die Hemmung
-kommen aus `BMSVG.KassenAuswahl9`. Für freie Dienstverhältnisse gilt § 10 Abs 2 nicht (§ 1 Abs 1a
+kommen aus `BMSVG.KassenAuswahl9`. Ein laufendes Verfahren vor der Schlichtungsstelle lässt das
+Ergebnis nach dem ungehemmten Ende offen. Für freie Dienstverhältnisse gilt § 10 Abs 2 nicht (§ 1 Abs 1a
 Z 2); `fristEnde` rechnet nur für Arbeitsverhältnisse.
 
 ## Nicht modelliert
@@ -84,7 +87,7 @@ Z 2); `fristEnde` rechnet nur für Arbeitsverhältnisse.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 27a BMSVG | `bmsvg_zuweisung_ab_zugang`, `bmsvg_zuweisung_kuendigung`, `bmsvg_mehr_als_haelfte`, `bmsvg_aufforderung_lesarten`
+-- Modultabelle: § 27a BMSVG | `bmsvg_zuweisung_ab_zugang`, `bmsvg_zuweisung_kuendigung`, `bmsvg_mehr_als_haelfte`, `bmsvg_aufforderung_lesarten`, `bmsvg_laufende_schlichtung_hemmt`, `bmsvg_unmoegliche_tage_offen`
 
 namespace AustrianLawLean.BMSVG.KassenZuweisung27a
 
@@ -104,13 +107,24 @@ inductive Schlichtung where
   | beendet (antrag ende : Datum)
   deriving DecidableEq, Repr
 
+/-- Ob die Tage zum Tag `heute` passen. -/
+def tageMoeglich (heute : Datum) (vertrag : Option Datum) (s : Schlichtung) : Bool :=
+  (match vertrag with
+    | some v => Datum.le v heute
+    | none => true) &&
+  (match s with
+    | .keines => true
+    | .laeuft antrag => Datum.le antrag heute
+    | .beendet antrag fertig => Datum.le antrag fertig && Datum.le fertig heute)
+
 /-- § 27a Abs 1 und § 10: Ist das Verfahren einzuleiten? Ja, wenn die (um die Hemmung verlängerte)
     Sechsmonatsfrist ohne Vertrag abgelaufen ist und kein Verfahren läuft. `vertrag`: Tag des
     Beitrittsvertrags. Ein Antrag nach Fristende hemmt nicht; die Lesarten des „oder“ gehen dann
-    auseinander (`offen`). Vor dem 1. Juli 2005: `offen`.
+    auseinander (`offen`). Vor dem 1. Juli 2005 und bei unmöglichen Eingaben (Vertrag oder Antrag nach
+    `heute`, Ende des Verfahrens vor dem Antrag oder nach `heute`): `offen`.
     @key p27a/abs1/satz1 -/
 def einleiten (k : Fristkalender) (beginn heute : Datum) (vertrag : Option Datum) (s : Schlichtung) : Wertung :=
-  if heute.lt geltungAb then .offen else
+  if heute.lt geltungAb || !tageMoeglich heute vertrag s then .offen else
   let ende := beitrittsfristEnde beginn
   match s with
   | .keines => Wertung.nicht (inFrist k ende (vertrag.getD heute))
@@ -129,16 +143,26 @@ def aufforderungsFristEnde (start : Datum) (verfahren : Option (Datum × Datum))
   | none => ende
   | some (antrag, fertig) => ablaufNachHemmung ende antrag fertig
 
+/-- Ob der Vertrag am Tag `abschluss` rechtzeitig kommt, wenn die drei Monate am Tag `start`
+    begonnen haben. Läuft das Verfahren vor der Schlichtungsstelle noch (Antrag innerhalb der Frist),
+    ist der Ablauf gehemmt: nach dem ungehemmten Ende `offen`. -/
+def inAufforderungsfrist (k : Fristkalender) (start abschluss : Datum) : Schlichtung → Wertung
+  | .keines => inFrist k (aufforderungsFristEnde start none) abschluss
+  | .laeuft antrag =>
+    let w := inFrist k (aufforderungsFristEnde start none) abschluss
+    if Datum.le antrag (aufforderungsFristEnde start none) && w != .ja then .offen else w
+  | .beendet antrag fertig => inFrist k (aufforderungsFristEnde start (some (antrag, fertig))) abschluss
+
 /-- § 27a Abs 1 Satz 2 und Abs 2 Satz 1 und 2: Kommt der Vertrag „binnen drei Monaten nach Zusendung“
-    zustande? Beide Lesarten (ab Absendung, ab Zugang); verschieden: `offen`. `none`: Zugang vor
-    Absendung oder vor dem 1. Juli 2005.
+    zustande? Beide Lesarten (ab Absendung, ab Zugang); verschieden: `offen`. `verfahren`: Stand des
+    Verfahrens vor der Schlichtungsstelle. `none`: Zugang vor Absendung oder vor dem 1. Juli 2005.
     @key p27a/abs2/satz1
     @key p27a/abs2/satz2 -/
 def aufforderungRechtzeitig (k : Fristkalender) (abgesendet zugegangen : Datum)
-    (verfahren : Option (Datum × Datum)) (abschluss : Datum) : Option Wertung :=
+    (verfahren : Schlichtung) (abschluss : Datum) : Option Wertung :=
   if zugegangen.lt abgesendet || abgesendet.lt geltungAb then none else
-  let a := inFrist k (aufforderungsFristEnde abgesendet verfahren) abschluss
-  let z := inFrist k (aufforderungsFristEnde zugegangen verfahren) abschluss
+  let a := inAufforderungsfrist k abgesendet abschluss verfahren
+  let z := inAufforderungsfrist k zugegangen abschluss verfahren
   some (if a = z then a else .offen)
 
 /-- § 27a Abs 3: Ohne Vertrag binnen der Frist ist zuzuweisen.
@@ -146,10 +170,10 @@ def aufforderungRechtzeitig (k : Fristkalender) (abgesendet zugegangen : Datum)
 def zuzuweisen (rechtzeitigerVertrag : Wertung) : Wertung := Wertung.nicht rechtzeitigerVertrag
 
 /-- § 27a Abs 4 Satz 1: Werden Kassen bekannt gegeben, müssen es mehr als die Hälfte der
-    konzessionierten sein.
+    konzessionierten sein. `none`: mehr bekannt gegeben als konzessioniert (unmögliche Eingabe).
     @key p27a/abs4/satz1 -/
-def teilnehmerzahlReicht (bekanntgegeben konzessioniert : Nat) : Bool :=
-  decide (konzessioniert < 2 * bekanntgegeben ∧ bekanntgegeben ≤ konzessioniert)
+def teilnehmerzahlReicht (bekanntgegeben konzessioniert : Nat) : Option Bool :=
+  if konzessioniert < bekanntgegeben then none else some (decide (konzessioniert < 2 * bekanntgegeben))
 
 /-- § 27a Abs 4 Satz 1: Die Wirtschaftskammer meldet bis 30. November die teilnehmenden Kassen.
     @key p27a/abs4/satz1 -/
@@ -157,11 +181,11 @@ def meldungRechtzeitig (k : Fristkalender) (jahr : Nat) (gemeldet : Datum) : Wer
   inFrist k ⟨jahr, 11, 30⟩ gemeldet
 
 /-- § 27a Abs 4 Satz 2 und 3: Ein bis 15. November beantragter Beitritt darf nicht abgelehnt werden
-    und gilt unwiderruflich für das Folgejahr.
+    und gilt unwiderruflich für das Folgejahr. Zu späteren Anträgen sagt der Satz nichts (`offen`).
     @key p27a/abs4/satz2
     @key p27a/abs4/satz3 -/
 def antragNichtAblehnbar (k : Fristkalender) (jahr : Nat) (beantragt : Datum) : Wertung :=
-  inFrist k ⟨jahr, 11, 15⟩ beantragt
+  if inFrist k ⟨jahr, 11, 15⟩ beantragt = .ja then .ja else .offen
 
 /-- § 27a Abs 5 Satz 1 und 2: Reihung nach dem Beginn des Arbeitsverhältnisses, bei gleichem Tag nach
     der Dienstgeberkontonummer. `true`: `a` kommt vor `b`.
@@ -239,18 +263,18 @@ theorem bmsvg_zuweisung_kuendigung :
 
 /-- Bei sechs Kassen reichen drei nicht, vier schon. -/
 theorem bmsvg_mehr_als_haelfte :
-    teilnehmerzahlReicht 3 6 = false ∧ teilnehmerzahlReicht 4 6 = true ∧
-    teilnehmerzahlReicht 3 5 = true ∧ teilnehmerzahlReicht 7 6 = false ∧
-    teilnehmerzahlReicht 6 6 = true ∧ teilnehmerzahlReicht 0 0 = false := by decide
+    teilnehmerzahlReicht 3 6 = some false ∧ teilnehmerzahlReicht 4 6 = some true ∧
+    teilnehmerzahlReicht 3 5 = some true ∧ teilnehmerzahlReicht 7 6 = none ∧
+    teilnehmerzahlReicht 6 6 = some true ∧ teilnehmerzahlReicht 0 0 = some false := by decide
 
 /-- Schreiben am 1. März abgeschickt, am 3. März angekommen: Ein Vertrag am 1. Juni ist rechtzeitig,
     am 2. Juni offen, am 8. Juni verspätet. -/
 theorem bmsvg_aufforderung_lesarten :
-    aufforderungRechtzeitig argKalender ⟨2026, 3, 1⟩ ⟨2026, 3, 3⟩ none ⟨2026, 6, 1⟩ = some .ja ∧
-    aufforderungRechtzeitig argKalender ⟨2026, 3, 1⟩ ⟨2026, 3, 3⟩ none ⟨2026, 6, 2⟩ = some .offen ∧
-    aufforderungRechtzeitig argKalender ⟨2026, 3, 1⟩ ⟨2026, 3, 3⟩ none ⟨2026, 6, 8⟩ = some .nein ∧
-    aufforderungRechtzeitig argKalender ⟨2026, 3, 3⟩ ⟨2026, 3, 1⟩ none ⟨2026, 6, 1⟩ = none ∧
-    aufforderungRechtzeitig argKalender ⟨2005, 6, 30⟩ ⟨2005, 7, 2⟩ none ⟨2005, 8, 1⟩ = none := by
+    aufforderungRechtzeitig argKalender ⟨2026, 3, 1⟩ ⟨2026, 3, 3⟩ .keines ⟨2026, 6, 1⟩ = some .ja ∧
+    aufforderungRechtzeitig argKalender ⟨2026, 3, 1⟩ ⟨2026, 3, 3⟩ .keines ⟨2026, 6, 2⟩ = some .offen ∧
+    aufforderungRechtzeitig argKalender ⟨2026, 3, 1⟩ ⟨2026, 3, 3⟩ .keines ⟨2026, 6, 8⟩ = some .nein ∧
+    aufforderungRechtzeitig argKalender ⟨2026, 3, 3⟩ ⟨2026, 3, 1⟩ .keines ⟨2026, 6, 1⟩ = none ∧
+    aufforderungRechtzeitig argKalender ⟨2005, 6, 30⟩ ⟨2005, 7, 2⟩ .keines ⟨2005, 8, 1⟩ = none := by
   decide +kernel
 
 example :
@@ -273,7 +297,7 @@ example :
     meldungRechtzeitig argKalender 2026 ⟨2026, 11, 30⟩ = .ja ∧
     meldungRechtzeitig argKalender 2026 ⟨2026, 12, 1⟩ = .nein ∧
     antragNichtAblehnbar argKalender 2026 ⟨2026, 11, 16⟩ = .ja ∧
-    antragNichtAblehnbar argKalender 2026 ⟨2026, 11, 17⟩ = .nein := by decide +kernel
+    antragNichtAblehnbar argKalender 2026 ⟨2026, 11, 17⟩ = .offen := by decide +kernel
 
 example :
     reihtVor (⟨2026, 1, 1⟩, 5) (⟨2026, 1, 2⟩, 1) = true ∧ reihtVor (⟨2026, 1, 2⟩, 1) (⟨2026, 1, 1⟩, 5) = false ∧
@@ -291,14 +315,47 @@ example :
     naechsterStichtag ⟨2026, 3, 1⟩ = 2026 ∧ naechsterStichtag ⟨2026, 12, 31⟩ = 2027 ∧
     naechsterStichtag ⟨2026, 12, 30⟩ = 2026 := by decide
 
+/-- Ein laufendes Verfahren hemmt: Nach drei Monaten bleibt es `offen`, und daraus folgt keine
+    Zuweisung; am Fristende selbst ist der Vertrag rechtzeitig. Ein Antrag nach Fristende hemmt nicht. -/
+theorem bmsvg_laufende_schlichtung_hemmt :
+    aufforderungRechtzeitig argKalender ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (.laeuft ⟨2026, 5, 4⟩) ⟨2026, 9, 1⟩ =
+      some .offen ∧
+    (aufforderungRechtzeitig argKalender ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (.laeuft ⟨2026, 5, 4⟩) ⟨2026, 9, 1⟩).map
+      zuzuweisen = some .offen ∧
+    aufforderungRechtzeitig argKalender ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (.laeuft ⟨2026, 5, 4⟩) ⟨2026, 6, 2⟩ =
+      some .ja ∧
+    aufforderungRechtzeitig argKalender ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (.laeuft ⟨2026, 7, 1⟩) ⟨2026, 9, 1⟩ =
+      some .nein ∧
+    aufforderungRechtzeitig argKalender ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩
+      (.beendet ⟨2026, 5, 4⟩ ⟨2026, 6, 4⟩) ⟨2026, 7, 2⟩ = some .ja := by decide +kernel
+
+/-- Unmögliche Tage werden nicht entschieden, mögliche schon. -/
+theorem bmsvg_unmoegliche_tage_offen :
+    einleiten argKalender ⟨2026, 1, 15⟩ ⟨2026, 8, 1⟩ (some ⟨2026, 8, 2⟩) .keines = .offen ∧
+    einleiten argKalender ⟨2026, 1, 15⟩ ⟨2026, 8, 1⟩ (some ⟨2026, 8, 1⟩) .keines = .ja ∧
+    einleiten argKalender ⟨2026, 1, 15⟩ ⟨2026, 8, 1⟩ none (.laeuft ⟨2026, 8, 2⟩) = .offen ∧
+    einleiten argKalender ⟨2026, 1, 15⟩ ⟨2026, 8, 1⟩ none (.beendet ⟨2026, 8, 2⟩ ⟨2026, 8, 3⟩) = .offen ∧
+    einleiten argKalender ⟨2026, 1, 15⟩ ⟨2026, 8, 1⟩ none (.beendet ⟨2026, 7, 1⟩ ⟨2026, 6, 30⟩) = .offen ∧
+    einleiten argKalender ⟨2026, 1, 15⟩ ⟨2026, 8, 1⟩ none (.beendet ⟨2026, 7, 1⟩ ⟨2026, 8, 2⟩) = .offen := by
+  decide +kernel
+
+/-- Gleiche Tage sind möglich: Antrag heute, Ende am Tag des Antrags, Ende heute; ein Antrag am
+    letzten Tag der drei Monate hemmt noch. -/
+example :
+    tageMoeglich ⟨2026, 8, 1⟩ none (.laeuft ⟨2026, 8, 1⟩) = true ∧
+    tageMoeglich ⟨2026, 8, 1⟩ none (.beendet ⟨2026, 7, 1⟩ ⟨2026, 7, 1⟩) = true ∧
+    tageMoeglich ⟨2026, 8, 1⟩ none (.beendet ⟨2026, 7, 1⟩ ⟨2026, 8, 1⟩) = true ∧
+    aufforderungRechtzeitig argKalender ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (.laeuft ⟨2026, 6, 2⟩) ⟨2026, 9, 1⟩ =
+      some .offen := by decide +kernel
+
 /-- Die Grenzen der Meldetage (2027, 2028 ohne Verschiebung) und der Beginn am 1. Juli 2005. -/
 example :
     meldungRechtzeitig argKalender 2027 ⟨2027, 11, 30⟩ = .ja ∧
     meldungRechtzeitig argKalender 2027 ⟨2027, 12, 1⟩ = .nein ∧
     antragNichtAblehnbar argKalender 2028 ⟨2028, 11, 15⟩ = .ja ∧
-    antragNichtAblehnbar argKalender 2028 ⟨2028, 11, 16⟩ = .nein ∧
+    antragNichtAblehnbar argKalender 2028 ⟨2028, 11, 16⟩ = .offen ∧
     einleiten argKalender ⟨2004, 1, 15⟩ ⟨2005, 7, 1⟩ none .keines = .ja ∧
-    aufforderungRechtzeitig argKalender ⟨2005, 7, 1⟩ ⟨2005, 7, 1⟩ none ⟨2005, 8, 1⟩ = some .ja := by
+    aufforderungRechtzeitig argKalender ⟨2005, 7, 1⟩ ⟨2005, 7, 1⟩ .keines ⟨2005, 8, 1⟩ = some .ja := by
   decide +kernel
 
 end AustrianLawLean.BMSVG.KassenZuweisung27a

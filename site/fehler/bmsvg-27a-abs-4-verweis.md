@@ -1,7 +1,7 @@
 ---
 titel: BMSVG § 27a Abs 4 verweist für die Mindestzahl der Vorsorgekassen auf den falschen Satz
 bestimmung: § 27a Abs 4 Satz 4 Betriebliches Mitarbeiter- und Selbständigenvorsorgegesetz (BMSVG)
-art: Verweis ins Leere
+art: Verweis auf das falsche Ziel
 issue: keines
 modul: AustrianLawLean/BMSVG/KassenZuweisung27a.lean
 kurz: Die Mindestzahl der teilnehmenden Vorsorgekassen steht im ersten Satz, verwiesen wird auf den zweiten.

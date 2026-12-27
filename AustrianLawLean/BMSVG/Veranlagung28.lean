@@ -216,7 +216,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * § 73 Abs 38: § 30 Abs 3 Z 8 lit c und § 31 Abs 1 Z 3a ab 8. Juli 2022.
 * § 73 Abs 43: Ab 1. Jänner 2028 (BGBl. I Nr. 88/2026) sind §§ 28 bis 31 und 39 bis 45a neu; §§ 26a,
   42a bis 45a treten außer Kraft bzw. sind neu gefasst. Funktionen mit Datum geben ab dann `none`.
-  Funktionen ohne Datum beschreiben das Recht am 27. Dezember 2026.
+  Funktionen ohne Datum beschreiben die am 27. Dezember 2026 geltende Fassung; für frühere Zeiten und
+  ab 2028 sagen sie nichts.
 * § 70 (Staffel für Altfälle) ist Paket 4.
 
 ## Rechtsprechung
@@ -232,6 +233,8 @@ Abgefragt am 27. Dezember 2026. OGH (Justiz), Rechtssätze: `BMSVG §26a`, `§28
 * § 30 Abs 7 Satz 2 und Abs 8 Satz 2 lassen die zusätzliche Zuführung bis 1,5 vH laufen, Abs 9 verlangt
   bei Inanspruchnahme der Wahlrechte „gemäß Abs. 7 und 8“ die Dotierung bis 2 vH. Bei nur einem
   Wahlrecht ist offen, welches Ziel gilt (`zielRuecklageBp`).
+* § 30 Abs 7 und 8 verlangen je „zusätzlich“ mindestens 0,1 vH. Ob bei beiden Wahlrechten beides
+  anfällt, sagt der Text nicht ausdrücklich; das Modell addiert sie (`gesamtZufuehrungCent`).
 * § 44 Z 5 nennt nur „§ 30 Abs. 2“. Die Höchstsätze stehen in Abs 3; ihre Überschreitung nennt § 44
   nicht. Sie löst Zinsen nach § 43 aus.
 * § 39 Abs 3 nennt noch das „MV-Kassenwesen“, den Namen vor der Umbenennung in „BV-Kassen“.
@@ -273,6 +276,7 @@ Tagzählung nicht nennt.
 * @nicht-modelliert p26a/abs9/satz1: Regelmäßiger Bericht an den Vorstand, ohne Takt.
 * @nicht-modelliert p26a/abs9/satz2: Mitteilung der Feststellungen; die Entscheidung trifft der Vorstand.
 * @nicht-modelliert p26a/abs10/s1/satz2: Verweis auf § 159 Abs 4 BörseG 2018.
+* @nicht-modelliert p29/abs1/satz1: Pflicht zu Veranlagungsbestimmungen, die das Rechtsverhältnis regeln.
 * @nicht-modelliert p28/abs1: Einrichtung einer Veranlagungsgemeinschaft, Pflicht ohne Voraussetzung.
 * @nicht-modelliert p28/abs2/satz1: Verordnungsermächtigung der FMA.
 * @nicht-modelliert p28/abs2/z2/satz1: Einleitung der Liste des möglichen Verordnungsinhalts.
@@ -283,11 +287,13 @@ Tagzählung nicht nennt.
 * @nicht-modelliert p28/abs2/s1: Zustimmung des Finanzministers zur Verordnung.
 * @nicht-modelliert p28/abs3: Veranlagungsbestimmungen je Gemeinschaft; Inhalt in § 29.
 * @nicht-modelliert p30/abs1: Gebot der Sicherheit, Rentabilität und Streuung, ohne Schwelle.
+* @nicht-modelliert p30/abs2/z6/satz1: Bedingungen an Immobilienfonds (Fondsbestimmungen), Prüfung des
+  einzelnen Fonds; `zulaessigeAnlage` nennt nur die Art.
+* @nicht-modelliert p30/abs2/z6/s1: Schlussworte der Liste zu den Immobilienfonds.
 * @nicht-modelliert p30/abs2/z6/lita: Anlagegegenstand des Immobilienfonds (Grundstücke in EWR und OECD), Fondsprüfung.
 * @nicht-modelliert p30/abs2/z6/litb: Grundstücksgesellschaften nach § 23 ImmoInvFG.
 * @nicht-modelliert p30/abs3/z4/litb: Aufteilung nach tatsächlicher Gestionierung (Durchschau), ohne Regel zur Rechnung.
 * @nicht-modelliert p30/abs3/z8/lita/satz3: Zurechnung der Optionsscheine zum Aussteller.
-* @nicht-modelliert p30/abs3/z8/lita/satz4: Keine Zusammenrechnung mit mehrheitlich beteiligten Emittenten.
 * @nicht-modelliert p30/abs3/z8/litd/satz2: „Die Grenzen der lit. a bis c dürfen nicht kumuliert werden“: welche
   Grenze bei einem Wertpapier mehrerer Arten gilt, sagt der Satz nicht.
 * @nicht-modelliert p30/abs3/z8/s1: Schlussteil ohne eigenen Inhalt.
@@ -394,11 +400,12 @@ def berichtsPflicht (keineKorrektur erheblichesRisiko wesentlicheAuswirkung vers
 def verordnungsZahlZulaessig (zahl : Nat) : Bool := decide (2 ≤ zahl ∧ zahl ≤ 4)
 
 /-- § 29 Abs 1 Satz 2 und 3: Änderungen brauchen Aufsichtsrat, Depotbank und Bewilligung der FMA.
-    @key p29/abs1/satz1
+    Fehlt eine der drei Stufen, `nein`; liegen alle vor, `offen` (der Absatz verlangt sie, sagt aber
+    nicht, dass die Bestimmungen damit wirksam sind).
     @key p29/abs1/satz2
     @key p29/abs1/satz3 -/
 def bestimmungenWirksam (aufsichtsrat depotbank fma : Bool) : Wertung :=
-  Wertung.ofBool (aufsichtsrat && depotbank && fma)
+  if aufsichtsrat && depotbank && fma then .offen else .nein
 
 /-- § 29 Abs 1 Satz 4: Die FMA hat zu bewilligen, wenn die Interessen nicht verletzt sind.
     @key p29/abs1/satz4 -/
@@ -439,7 +446,8 @@ inductive Anlage where
   | z1 | z2 | z2a | z3 | z4 | z5 | z5a | z6 | z7 | z8 | sonstiges
   deriving DecidableEq, Repr
 
-/-- § 30 Abs 2: Nur die genannten Gegenstände; Z 6 sind Immobilienfonds.
+/-- § 30 Abs 2: Nur die genannten Gegenstände. Z 6 sind Immobilienfonds; die Bedingungen an ihre
+    Fondsbestimmungen prüft die Funktion nicht (`true` heißt: die Art steht in der Liste).
     @key p30/abs2/satz1
     @key p30/abs2/z1
     @key p30/abs2/z2
@@ -447,8 +455,6 @@ inductive Anlage where
     @key p30/abs2/z4
     @key p30/abs2/z5
     @key p30/abs2/z5a
-    @key p30/abs2/z6/satz1
-    @key p30/abs2/z6/s1
     @key p30/abs2/z7
     @key p30/abs2/z8 -/
 def zulaessigeAnlage (a : Anlage) : Bool := a != .sonstiges
@@ -572,6 +578,13 @@ def streuungGedeckte (jeEmittent : List Nat) (vermoegenCent : Nat) : Bool :=
     @key p30/abs3/z8/lita/satz2 -/
 def gleicherAussteller (beteiligungBp : Nat) : Bool := decide (5000 < beteiligungBp)
 
+/-- § 30 Abs 3 Z 8 lit a Satz 4: Wertpapiere eines EWR-Mitgliedstaates müssen nicht mit Wertpapieren
+    von Emittenten zusammengerechnet werden, an deren Kapital der Staat mit mehr als 50 vH beteiligt
+    ist (`nein`: keine Pflicht). Bei geringerer Beteiligung sagt der Satz nichts (`offen`).
+    @key p30/abs3/z8/lita/satz4 -/
+def staatUndBeteiligterZusammenzurechnen (staatsanteilBp : Nat) : Wertung :=
+  if 5000 < staatsanteilBp then .nein else .offen
+
 /-- Wo ein Wertpapier gehandelt wird. -/
 inductive Markt where
   | geregeltEwr
@@ -607,10 +620,11 @@ def rueckveranlagungZulaessig (ausgenommenerWert : Bool) (a : Anlage) : Bool :=
   ausgenommenerWert || a == .z5 || a == .z5a
 
 /-- § 30 Abs 5: Kursgesicherte Wertpapiere nach Z 3 und 4 „können“ den Euro-Veranlagungen zugeordnet
-    werden (Ermessen: `offen`); ohne Sicherung oder bei anderen Arten nicht.
+    werden. `true`: Der Absatz gibt die Möglichkeit; `false`: er gibt sie nicht (über andere Arten, etwa
+    Guthaben in Euro, sagt er nichts).
     @key p30/abs5 -/
-def zaehltAlsEuro (a : Anlage) (waehrungsrisikoBeseitigt : Bool) : Wertung :=
-  if (a == .z3 || a == .z4) && waehrungsrisikoBeseitigt then .offen else .nein
+def zuordnungNachAbs5Moeglich (a : Anlage) (waehrungsrisikoBeseitigt : Bool) : Bool :=
+  (a == .z3 || a == .z4) && waehrungsrisikoBeseitigt
 
 /-- § 30 Abs 6: Nur die Höchstsätze des Abs 3 Z 1 dürfen vorübergehend überschritten werden, im ersten
     Jahr ab Bildung oder nach Beginn der Abwicklung; „vorübergehend“ ist unbestimmt.
@@ -627,12 +641,6 @@ def ueberschreitungZulaessig (g : Grenze) (bildung heute : Datum) (abwicklungBeg
 def zusatzZufuehrungCent (summeAnwartschaften vorhandenCent : Nat) : Nat :=
   min ((summeAnwartschaften + 999) / 1000) ((summeAnwartschaften * 150 + 9999) / 10000 - vorhandenCent)
 
-/-- § 30 Abs 7 und 8: Pflichtzuführung nach § 20 Abs 2 und die zusätzliche eines Wahlrechts. -/
-def gesamtZufuehrungCent (summeAnwartschaften vorhandenCent : Nat) : Nat :=
-  zufuehrungCent summeAnwartschaften vorhandenCent +
-    zusatzZufuehrungCent summeAnwartschaften
-      (vorhandenCent + zufuehrungCent summeAnwartschaften vorhandenCent)
-
 /-- § 30 Abs 9: Ziel der Rücklage in Basispunkten: ohne Wahlrecht 1 vH (§ 20 Abs 2), mit beiden 2 vH,
     mit nur einem offen (`none`).
     @key p30/abs9 -/
@@ -642,14 +650,35 @@ def zielRuecklageBp (erhoeht derivateVorgesehen : Bool) : Option Nat :=
   | true, true => some 200
   | _, _ => none
 
-/-- § 30 Abs 10: Ohne die Wahlrechte darf die Rücklage planmäßig bis 1 vH aufgelöst werden.
+/-- § 20 Abs 2 bis zum Ziel `zielBp`: mindestens 0,1 vH, höchstens was zum Ziel fehlt (auf Cent
+    aufgerundet). Bei 1 vH ist es `Vorsorgekasse18.zufuehrungCent`. -/
+def zufuehrungBisCent (zielBp summeAnwartschaften vorhandenCent : Nat) : Nat :=
+  min ((summeAnwartschaften + 999) / 1000) ((summeAnwartschaften * zielBp + 9999) / 10000 - vorhandenCent)
+
+/-- § 30 Abs 7 bis 9 mit § 20 Abs 2: Zuführung eines Jahres. Die Pflichtzuführung läuft bis zum Ziel
+    des Abs 9 (1 vH oder 2 vH), dazu je Wahlrecht die zusätzliche nach Abs 7 Satz 2 bzw. Abs 8 Satz 2
+    (bis 1,5 vH; Lesart: beide Wahlrechte lösen sie nacheinander aus). `none`: nur ein Wahlrecht,
+    welches Ziel dann gilt, ist offen. -/
+def gesamtZufuehrungCent (summeAnwartschaften vorhandenCent : Nat) (erhoeht derivateVorgesehen : Bool) :
+    Option Nat :=
+  (zielRuecklageBp erhoeht derivateVorgesehen).map fun ziel =>
+    let pflicht := zufuehrungBisCent ziel summeAnwartschaften vorhandenCent
+    let zusatz1 := if erhoeht then zusatzZufuehrungCent summeAnwartschaften (vorhandenCent + pflicht) else 0
+    let zusatz2 := if derivateVorgesehen then
+      zusatzZufuehrungCent summeAnwartschaften (vorhandenCent + pflicht + zusatz1) else 0
+    pflicht + zusatz1 + zusatz2
+
+/-- § 30 Abs 10: Sind die Wahlrechte nicht mehr in Anspruch genommen, darf die Rücklage planmäßig bis
+    1 vH aufgelöst werden. Sonst sagt der Absatz nichts (`none`).
     @key p30/abs10 -/
-def aufloesbarCent (summeAnwartschaften vorhandenCent : Nat) : Nat :=
-  vorhandenCent - (summeAnwartschaften + 99) / 100
+def aufloesbarCent (wahlrechteNichtMehrGenutzt : Bool) (summeAnwartschaften vorhandenCent : Nat) :
+    Option Nat :=
+  if wahlrechteNichtMehrGenutzt then some (vorhandenCent - (summeAnwartschaften + 99) / 100) else none
 
 /-! ### Bewertung (§ 31) -/
 
-/-- § 31 Abs 1 Z 1: Geldforderungen höchstens zum Nennwert, soweit Z 3a nichts anderes bestimmt.
+/-- § 31 Abs 1 Z 1: Geldforderungen höchstens zum Nennwert, „soweit in Z 3 nichts anderes bestimmt
+    ist“.
     @key p31/abs1/z1 -/
 def forderungsAnsatzCent (bewertungCent nennwertCent : Nat) : Nat := min bewertungCent nennwertCent
 
@@ -660,18 +689,59 @@ inductive Htm where
   | unternehmensanleihe
   deriving DecidableEq, Repr
 
-/-- § 31 Abs 1 Z 3a: Bewertung bis zur Endfälligkeit nur mit fester Laufzeit (eine Verlängerung nach
-    PfandBG schadet nicht), gesonderter Widmung und Zulassung in den Veranlagungsbestimmungen.
+/-- Wie die BV-Kasse das Papier hält (§ 31 Abs 1 Z 3a Einleitung). -/
+inductive Weg31 where
+  | direkt
+  | spezialfonds (kasseEinzigerAnteilinhaber : Bool)
+  | sonstiger
+  deriving DecidableEq, Repr
+
+/-- Die Laufzeit: fest, fest mit möglicher Fälligkeitsverschiebung nach § 22 PfandBG, oder keine. -/
+inductive Laufzeit where
+  | fest
+  | festMitVerschiebungPfandbg
+  | ohne
+  deriving DecidableEq, Repr
+
+/-- § 31 Abs 1 Z 3a: Die verschiebbare Fälligkeit schadet der festen Laufzeit nicht; ohne feste
+    Laufzeit hilft sie nicht. -/
+def festeLaufzeit : Laufzeit → Bool
+  | .fest | .festMitVerschiebungPfandbg => true
+  | .ohne => false
+
+/-- Was für die Bewertung bis zur Endfälligkeit vorliegen muss. `risikogewichtProzent` (nach der
+    Verordnung (EU) Nr. 575/2013) zählt nur bei den Arten lit a und b, `investmentGrade` nur bei lit c. -/
+structure HtmFall where
+  art : Htm
+  weg : Weg31
+  risikogewichtProzent : Nat
+  laufzeit : Laufzeit
+  gewidmet : Bool
+  bestimmungenErlauben : Bool
+  investmentGrade : Bool
+  liquiditaetsplanDargelegt : Bool
+  deriving DecidableEq, Repr
+
+/-- § 31 Abs 1 Z 3a: Bewertung bis zur Endfälligkeit nur bei direkter Veranlagung oder über einen
+    Spezialfonds mit der BV-Kasse als einzigem Anteilinhaber, Risikogewicht höchstens 20 vH (lit a, b),
+    investment grade (lit c), fester Laufzeit, gesonderter Widmung, Zulassung in den
+    Veranlagungsbestimmungen und dargelegtem Liquiditätsplan.
     @key p31/abs1/z3a/satz1
     @key p31/abs1/z3a/lita
     @key p31/abs1/z3a/litb
     @key p31/abs1/z3a/litc
     @key p31/abs1/z3a/s1/satz1
-    @key p31/abs1/z3a/s1/satz2 -/
-def htmZulaessig (art : Htm) (festeLaufzeit verlaengerbarNachPfandbg gewidmet bestimmungenErlauben
-    investmentGrade : Bool) : Bool :=
-  (festeLaufzeit || verlaengerbarNachPfandbg) && gewidmet && bestimmungenErlauben &&
-    (art != .unternehmensanleihe || investmentGrade)
+    @key p31/abs1/z3a/s1/satz2
+    @key p31/abs1/z3a/s1/satz3 -/
+def htmZulaessig (f : HtmFall) : Bool :=
+  (match f.weg with
+    | .direkt => true
+    | .spezialfonds allein => allein
+    | .sonstiger => false) &&
+  (match f.art with
+    | .unternehmensanleihe => f.investmentGrade
+    | .staatlich | .bankschuldverschreibung => decide (f.risikogewichtProzent ≤ 20)) &&
+  festeLaufzeit f.laufzeit && f.gewidmet && f.bestimmungenErlauben && f.liquiditaetsplanDargelegt
 
 /-- § 31 Abs 1 Z 3a Schlussteil Satz 3: höchstens 25 vH Unternehmensanleihen und 60 vH insgesamt
     widmen. `none` außerhalb der Fassung.
@@ -681,11 +751,12 @@ def widmungImRahmen (t : Datum) (anleihenCent gesamtCent vermoegenCent : Nat) : 
   else none
 
 /-- § 31 Abs 1 Z 3a Schlussteil Satz 6 und 8: Verfügung oder Anteilsrückgabe vor Endfälligkeit nur bei
-    besonderen Umständen und mit Bewilligung der FMA.
+    besonderen Umständen und mit Bewilligung der FMA: sonst `nein`, mit beidem `offen` (notwendige
+    Bedingungen, „nur“).
     @key p31/abs1/z3a/s1/satz6
     @key p31/abs1/z3a/s1/satz8 -/
 def vorzeitigVerfuegen (besondereUmstaende fmaBewilligt : Bool) : Wertung :=
-  Wertung.ofBool (besondereUmstaende && fmaBewilligt)
+  if besondereUmstaende && fmaBewilligt then .offen else .nein
 
 /-- § 31 Abs 1 Z 3a Schlussteil Satz 7: Verliert eine Unternehmensanleihe den Status, endet die
     Widmung.
@@ -843,7 +914,7 @@ example :
 example :
     verordnungsZahlZulaessig 1 = false ∧ verordnungsZahlZulaessig 2 = true ∧
     verordnungsZahlZulaessig 4 = true ∧ verordnungsZahlZulaessig 5 = false ∧
-    bestimmungenWirksam true true true = .ja ∧ bestimmungenWirksam false true true = .nein ∧
+    bestimmungenWirksam true true true = .offen ∧ bestimmungenWirksam false true true = .nein ∧
     bestimmungenWirksam true false true = .nein ∧ bestimmungenWirksam true true false = .nein ∧
     bewilligungPflicht false = .ja ∧ bewilligungPflicht true = .offen ∧
     fehlendeAngaben false [.auswahlgrundsaetze, .hoechstanteilBankguthaben, .mindestanteilBankguthaben,
@@ -891,8 +962,11 @@ example :
     fondsSitzZulaessig false true = true ∧ fondsSitzZulaessig true false = true ∧
     fondsSitzZulaessig false false = false ∧ rueckveranlagungZulaessig true .z4 = true ∧
     rueckveranlagungZulaessig false .z5 = true ∧ rueckveranlagungZulaessig false .z5a = true ∧
-    rueckveranlagungZulaessig false .z4 = false ∧ zaehltAlsEuro .z3 true = .offen ∧
-    zaehltAlsEuro .z4 true = .offen ∧ zaehltAlsEuro .z4 false = .nein ∧ zaehltAlsEuro .z5 true = .nein := by
+    rueckveranlagungZulaessig false .z4 = false ∧ zuordnungNachAbs5Moeglich .z3 true = true ∧
+    zuordnungNachAbs5Moeglich .z4 true = true ∧ zuordnungNachAbs5Moeglich .z4 false = false ∧
+    zuordnungNachAbs5Moeglich .z5 true = false ∧ zuordnungNachAbs5Moeglich .z1 false = false ∧
+    staatUndBeteiligterZusammenzurechnen 5001 = .nein ∧
+    staatUndBeteiligterZusammenzurechnen 5000 = .offen := by
   decide
 
 example :
@@ -902,26 +976,52 @@ example :
     ueberschreitungZulaessig .aifZ7 ⟨2026, 1, 1⟩ ⟨2026, 2, 1⟩ true = .nein ∧
     zusatzZufuehrungCent 100000 0 = 100 ∧ zusatzZufuehrungCent 100000 1450 = 50 ∧
     zusatzZufuehrungCent 100000 1500 = 0 ∧ zusatzZufuehrungCent 100001 0 = 101 ∧
-    gesamtZufuehrungCent 100000 0 = 200 ∧ gesamtZufuehrungCent 100000 1000 = 100 ∧
+    gesamtZufuehrungCent 100000 0 false false = some 100 ∧
+    gesamtZufuehrungCent 100000 950 false false = some 50 ∧
+    gesamtZufuehrungCent 100000 1000 false false = some 0 ∧
+    gesamtZufuehrungCent 100000 0 true true = some 300 ∧
+    gesamtZufuehrungCent 100000 1500 true true = some 100 ∧
+    gesamtZufuehrungCent 100000 2000 true true = some 0 ∧
+    gesamtZufuehrungCent 100000 1350 true true = some 150 ∧
+    gesamtZufuehrungCent 100000 0 true false = none ∧ gesamtZufuehrungCent 100000 0 false true = none ∧
+    zufuehrungBisCent 100 100000 950 = zufuehrungCent 100000 950 ∧
+    zufuehrungBisCent 200 100001 0 = 101 ∧ zufuehrungBisCent 200 100001 1950 = 51 ∧
     zielRuecklageBp false false = some 100 ∧ zielRuecklageBp true true = some 200 ∧
     zielRuecklageBp true false = none ∧ zielRuecklageBp false true = none ∧
-    aufloesbarCent 100000 2000 = 1000 ∧ aufloesbarCent 100000 900 = 0 ∧
-    aufloesbarCent 100001 2000 = 999 := by decide
+    aufloesbarCent true 100000 2000 = some 1000 ∧ aufloesbarCent true 100000 900 = some 0 ∧
+    aufloesbarCent true 100001 2000 = some 999 ∧ aufloesbarCent false 100000 2000 = none := by decide
+
+/-- Muster für die Beispiele: eine direkt gehaltene Staatsanleihe, die alles erfüllt. -/
+def beispielStaatsanleihe : HtmFall :=
+  ⟨.staatlich, .direkt, 20, .fest, true, true, false, true⟩
+
+/-- Ohne feste Laufzeit hilft die PfandBG-Regel nicht; die verschiebbare Fälligkeit schadet nicht. -/
+theorem bmsvg_htm_feste_laufzeit_noetig :
+    htmZulaessig beispielStaatsanleihe = true ∧
+    htmZulaessig { beispielStaatsanleihe with laufzeit := .ohne } = false ∧
+    htmZulaessig { beispielStaatsanleihe with laufzeit := .festMitVerschiebungPfandbg } = true ∧
+    htmZulaessig { beispielStaatsanleihe with risikogewichtProzent := 21 } = false ∧
+    htmZulaessig { beispielStaatsanleihe with weg := .spezialfonds false } = false ∧
+    htmZulaessig { beispielStaatsanleihe with liquiditaetsplanDargelegt := false } = false := by decide
 
 example :
     forderungsAnsatzCent 120 100 = 100 ∧ forderungsAnsatzCent 80 100 = 80 ∧
-    htmZulaessig .staatlich true false true true false = true ∧
-    htmZulaessig .staatlich false true true true false = true ∧
-    htmZulaessig .staatlich false false true true false = false ∧
-    htmZulaessig .bankschuldverschreibung true false false true true = false ∧
-    htmZulaessig .bankschuldverschreibung true false true false true = false ∧
-    htmZulaessig .unternehmensanleihe true false true true false = false ∧
-    htmZulaessig .unternehmensanleihe true false true true true = true ∧
+    htmZulaessig { beispielStaatsanleihe with weg := .spezialfonds true } = true ∧
+    htmZulaessig { beispielStaatsanleihe with weg := .sonstiger } = false ∧
+    htmZulaessig { beispielStaatsanleihe with gewidmet := false } = false ∧
+    htmZulaessig { beispielStaatsanleihe with bestimmungenErlauben := false } = false ∧
+    htmZulaessig { beispielStaatsanleihe with art := .bankschuldverschreibung } = true ∧
+    htmZulaessig { beispielStaatsanleihe with art := .bankschuldverschreibung, risikogewichtProzent := 21 } = false ∧
+    htmZulaessig { beispielStaatsanleihe with art := .unternehmensanleihe } = false ∧
+    htmZulaessig { beispielStaatsanleihe with
+      art := .unternehmensanleihe
+      investmentGrade := true
+      risikogewichtProzent := 100 } = true ∧
     widmungImRahmen ⟨2026, 1, 1⟩ 2500 6000 10000 = some true ∧
     widmungImRahmen ⟨2026, 1, 1⟩ 2501 6000 10000 = some false ∧
     widmungImRahmen ⟨2026, 1, 1⟩ 2500 6001 10000 = some false ∧
     widmungImRahmen ⟨2024, 1, 1⟩ 0 0 10000 = none ∧
-    vorzeitigVerfuegen true true = .ja ∧ vorzeitigVerfuegen true false = .nein ∧
+    vorzeitigVerfuegen true true = .offen ∧ vorzeitigVerfuegen true false = .nein ∧
     vorzeitigVerfuegen false true = .nein ∧ widmungAufzuheben .unternehmensanleihe false = true ∧
     widmungAufzuheben .unternehmensanleihe true = false ∧ widmungAufzuheben .staatlich false = false := by
   decide

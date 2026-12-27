@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fassungsstichtag
 
 /-!
 # Schutz des Vermögens und Insolvenz der Vorsorgekasse (§§ 32, 34 bis 38, 41 BMSVG)
@@ -65,9 +66,11 @@ Vorsorgekassengeschäfts (§ 1 Abs 1 Z 21 BWG) Kreditinstitut.
 
 * BGBl. I Nr. 88/2026 (ab 1. Jänner 2028, § 73 Abs 43) fasst u. a. §§ 32, 35 Abs 2 und 4, 36, 37 Abs 1
   und 3, 38 Abs 1 und 3 und 41 Abs 1 bis 3 neu: § 36 schließt dann selbst ein Sanierungsverfahren aus,
-  „Konkurs“ heißt „Insolvenzverfahren“, „Konzession“ heißt „Zulassung“, Verlautbarungen kommen auf die
-  Plattform EVI, § 35 Abs 2 erlaubt Ausnahmen vom Belastungsverbot. Funktionen, die davon betroffen sind,
-  geben ab 2028 keine Antwort.
+  „Konkurs“ heißt „Insolvenzverfahren“, „Konzession“ heißt „Zulassung“, § 35 Abs 2 erlaubt Ausnahmen vom
+  Belastungsverbot statt der Regel über Kurssicherungsgeschäfte, § 32 ist neu geschrieben.
+* Gelesen ist die am 27. Dezember 2026 geltende Fassung. `sicherungWirksam` und `kurssicherungZulaessig`
+  haben ein Datum und geben vor 2003 und ab 2028 keine Antwort; alle anderen Funktionen haben kein
+  Datum, und für frühere Zeiten und ab 2028 sagt das Modell mit ihnen nichts.
 * § 36 Abs 1 verweist auf § 48 Abs 1 IO; die Sondermasse selbst rechnet `IO.AussonderungSondermasse`.
 
 ## Rechtsprechung
@@ -81,8 +84,9 @@ abgefragt. VfGH: Normsuche `BMSVG` 0 Treffer.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* § 41 Abs 3 nennt die Verlautbarung im „Amtsblatt zur Wiener Zeitung“; die Neufassung ab 2028 nennt
-  die Plattform EVI. Ob bis dahin etwas anderes gilt, ist hier nicht geprüft.
+* § 41 Abs 3 nennt die Verlautbarung im „Amtsblatt zur Wiener Zeitung“. Seit 1. Juli 2023 sind solche
+  Verlautbarungen auf EVI zu veröffentlichen (§ 6 Abs 1 und § 12 Abs 2 WZEVI-Gesetz, `NOR40252952`,
+  `NOR40269681`); die Neufassung ab 2028 nennt EVI selbst.
 * § 38 Abs 2 gibt einen Anspruch „entsprechend dem … Stand ihres Kontos“. Reicht das Vermögen nicht
   für alle, rechnet das Modell anteilig nach den Kontoständen (Lesart, `verteilungCent`).
 
@@ -121,9 +125,13 @@ namespace AustrianLawLean.BMSVG.KassenInsolvenz34
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fassungsstichtag (abStichtag seit)
 
 /-- Beginn der Neufassung (§ 73 Abs 43). -/
 def neufassungAb : Datum := ⟨2028, 1, 1⟩
+
+/-- Beginn des Gesetzes (Vorgänger BMVG): davor keine Antwort. -/
+def geltungAb : Datum := ⟨2003, 1, 1⟩
 
 /-- Wem eine Verbindlichkeit gilt. -/
 inductive Masse where
@@ -148,14 +156,17 @@ def widerspruchPflicht (exekutionAufVermoegenswert forderungNach34 : Bool) : Wer
   if exekutionAufVermoegenswert then Wertung.ofBool (!forderungNach34) else .offen
 
 /-- § 35 Abs 1: Verpfändung, Belastung, Sicherungsübereignung und Sicherungsabtretung sind
-    unwirksam (bis 31. Dezember 2027; ab 2028 gibt es Ausnahmen, `none`).
+    unwirksam (2003 bis 31. Dezember 2027; davor und ab 2028, wo es Ausnahmen gibt, `none`).
     @key p35/abs1 -/
-def sicherungWirksam (tag : Datum) : Option Bool := if tag.lt neufassungAb then some false else none
+def sicherungWirksam (tag : Datum) : Option Bool :=
+  if tag.lt neufassungAb then abStichtag geltungAb tag false else none
 
-/-- § 35 Abs 2: Kurssicherungsgeschäfte „nur zulässig, wenn“ Nebengeschäft zur Absicherung.
+/-- § 35 Abs 2: Kurssicherungsgeschäfte „nur zulässig, wenn“ Nebengeschäft zur Absicherung. `tag`:
+    Tag des Geschäfts; vor 2003 und ab 2028 (Abs 2 ist neu gefasst) `offen`.
     @key p35/abs2 -/
-def kurssicherungZulaessig (nebengeschaeftZurAbsicherung : Bool) : Wertung :=
-  if nebengeschaeftZurAbsicherung then .offen else .nein
+def kurssicherungZulaessig (tag : Datum) (nebengeschaeftZurAbsicherung : Bool) : Wertung :=
+  if tag.lt neufassungAb then seit geltungAb tag (if nebengeschaeftZurAbsicherung then .offen else .nein)
+  else .offen
 
 /-- § 35 Abs 3: Forderungen gegen die Kasse und zur Veranlagungsgemeinschaft gehörige lassen sich
     nicht aufrechnen.
@@ -272,11 +283,15 @@ def einbeziehungZulaessig (eigeneGemeinschaft : Bool) (z : Zugang) : Wertung :=
     | .neuerBeitrittsvertrag => .nein
     | .neuerBerechtigterImAltenVertrag => .ja
 
-/-- § 41 Abs 5: Bis zur Übertragung verwaltet eine andere Kasse (mit deren Zustimmung) vorläufig;
-    die FMA hat das anzuordnen.
+/-- § 41 Abs 5: Bis zur Übertragung nach Abs 1 verwaltet eine andere Kasse vorläufig; die FMA hat das
+    nach Einholung von deren Zustimmung anzuordnen. Ohne Anlass nach Abs 1 oder nach der Übertragung
+    keine Anordnung nach diesem Absatz (`nein`); ohne Zustimmung noch nicht (`offen`).
     @key p41/abs5 -/
-def vorlaeufigeVerwaltungAnzuordnen (uebertragungDurchgefuehrt : Bool) : Wertung :=
-  Wertung.ofBool (!uebertragungDurchgefuehrt)
+def vorlaeufigeVerwaltungAnzuordnen (a : Anlass) (uebertragungDurchgefuehrt uebernehmerStimmtZu : Bool) :
+    Wertung :=
+  match a with
+  | .sonstiger => .nein
+  | _ => if uebertragungDurchgefuehrt then .nein else if uebernehmerStimmtZu then .ja else .offen
 
 /-- § 32 Abs 1 Satz 2: Depotbank kann nur ein Kreditinstitut mit Depotgeschäft oder eine
     österreichische Zweigstelle eines EWR-Instituts sein.
@@ -334,8 +349,11 @@ theorem bmsvg_uebertragung_bei_insolvenz :
 example :
     widerspruchPflicht true false = .ja ∧ widerspruchPflicht true true = .nein ∧
     widerspruchPflicht false false = .offen ∧ sicherungWirksam ⟨2027, 12, 31⟩ = some false ∧
-    sicherungWirksam ⟨2028, 1, 1⟩ = none ∧ kurssicherungZulaessig false = .nein ∧
-    kurssicherungZulaessig true = .offen ∧ aufrechnungWirksam true true = .nein ∧
+    sicherungWirksam ⟨2028, 1, 1⟩ = none ∧ sicherungWirksam ⟨2002, 12, 31⟩ = none ∧
+    sicherungWirksam ⟨2003, 1, 1⟩ = some false ∧ kurssicherungZulaessig ⟨2026, 1, 1⟩ false = .nein ∧
+    kurssicherungZulaessig ⟨2026, 1, 1⟩ true = .offen ∧ kurssicherungZulaessig ⟨2003, 1, 1⟩ false = .nein ∧
+    kurssicherungZulaessig ⟨2002, 12, 31⟩ false = .offen ∧ kurssicherungZulaessig ⟨2027, 12, 31⟩ false = .nein ∧
+    kurssicherungZulaessig ⟨2028, 1, 1⟩ false = .offen ∧ aufrechnungWirksam true true = .nein ∧
     aufrechnungWirksam true false = .offen ∧ aufrechnungWirksam false true = .offen ∧
     beitrittsvertraegeEnden true = .ja ∧ beitrittsvertraegeEnden false = .offen ∧
     geltendMachen .kurator = true ∧ geltendMachen .anwartschaftsberechtigter = false ∧
@@ -356,7 +374,11 @@ example :
     einbeziehungZulaessig true .neuerBeitrittsvertrag = .nein ∧
     einbeziehungZulaessig true .neuerBerechtigterImAltenVertrag = .ja ∧
     einbeziehungZulaessig false .neuerBeitrittsvertrag = .offen ∧
-    vorlaeufigeVerwaltungAnzuordnen false = .ja ∧ vorlaeufigeVerwaltungAnzuordnen true = .nein ∧
+    vorlaeufigeVerwaltungAnzuordnen .konkursantrag false true = .ja ∧
+    vorlaeufigeVerwaltungAnzuordnen .konzessionWeg false false = .offen ∧
+    vorlaeufigeVerwaltungAnzuordnen .zuruecklegung true true = .nein ∧
+    vorlaeufigeVerwaltungAnzuordnen .aufloesungBewilligt false true = .ja ∧
+    vorlaeufigeVerwaltungAnzuordnen .sonstiger false true = .nein ∧
     depotbankGeeignet true false = true ∧ depotbankGeeignet false true = true ∧
     depotbankGeeignet false false = false ∧ depotbankBewilligung .nein = .nein ∧
     depotbankBewilligung .ja = .offen ∧ depotbankBewilligung .offen = .offen ∧

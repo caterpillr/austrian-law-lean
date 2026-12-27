@@ -965,9 +965,9 @@
 | [`BMSVG/GeltungBegriffe2.lean`](AustrianLawLean/BMSVG/GeltungBegriffe2.lean) | §§ 1 bis 5, 8 BMSVG | `bmsvg_buag_eigener_weg`, `bmsvg_abtretung_unwirksam`, `bmsvg_freie_teil1und2` |
 | [`BMSVG/KassenAuswahl9.lean`](AustrianLawLean/BMSVG/KassenAuswahl9.lean) | §§ 9 bis 13 BMSVG | `bmsvg_drittel_grenze`, `bmsvg_hemmung_beispiel`, `bmsvg_kuendigung_sechs_monate` |
 | [`BMSVG/KassenInsolvenz34.lean`](AustrianLawLean/BMSVG/KassenInsolvenz34.lean) | §§ 32, 34 bis 38, 41 BMSVG | `bmsvg_insolvenz_getrennt`, `bmsvg_ausfall_vorrang`, `bmsvg_uebertragung_bei_insolvenz` |
-| [`BMSVG/Kassenkosten26.lean`](AustrianLawLean/BMSVG/Kassenkosten26.lean) | § 26 BMSVG | `bmsvg_alt_hoechstens`, `bmsvg_spesen_duerfen`, `bmsvg_kosten_ab_2028` |
-| [`BMSVG/KassenZuweisung27a.lean`](AustrianLawLean/BMSVG/KassenZuweisung27a.lean) | § 27a BMSVG | `bmsvg_zuweisung_ab_zugang`, `bmsvg_zuweisung_kuendigung`, `bmsvg_mehr_als_haelfte`, `bmsvg_aufforderung_lesarten` |
-| [`BMSVG/Kontonachricht25.lean`](AustrianLawLean/BMSVG/Kontonachricht25.lean) | §§ 25, 27, 33 BMSVG | `bmsvg_ruhend_drei_faelle`, `bmsvg_abfuhr_aus_meldung`, `bmsvg_anteile_summe` |
+| [`BMSVG/Kassenkosten26.lean`](AustrianLawLean/BMSVG/Kassenkosten26.lean) | § 26 BMSVG | `bmsvg_alt_hoechstens`, `bmsvg_spesen_duerfen`, `bmsvg_kosten_ab_2028`, `bmsvg_kostenersatz_binnen_monat` |
+| [`BMSVG/KassenZuweisung27a.lean`](AustrianLawLean/BMSVG/KassenZuweisung27a.lean) | § 27a BMSVG | `bmsvg_zuweisung_ab_zugang`, `bmsvg_zuweisung_kuendigung`, `bmsvg_mehr_als_haelfte`, `bmsvg_aufforderung_lesarten`, `bmsvg_laufende_schlichtung_hemmt`, `bmsvg_unmoegliche_tage_offen` |
+| [`BMSVG/Kontonachricht25.lean`](AustrianLawLean/BMSVG/Kontonachricht25.lean) | §§ 25, 27, 33 BMSVG | `bmsvg_ruhend_drei_faelle`, `bmsvg_ruhend_ab_stichtag`, `bmsvg_abfuhr_aus_meldung`, `bmsvg_anteile_summe` |
 | [`BMSVG/Veranlagung28.lean`](AustrianLawLean/BMSVG/Veranlagung28.lean) | §§ 26a, 28 bis 31, 39, 40, 42, 42a, 43, 44 BMSVG | `bmsvg_nur_katalog`, `bmsvg_abs3_nicht_in_44`, `bmsvg_erhoehung_um_die_haelfte` |
 | [`BMSVG/Vorsorgekasse18.lean`](AustrianLawLean/BMSVG/Vorsorgekasse18.lean) | §§ 18 bis 23, 24 Abs 2 BMSVG | `bmsvg_ruecklage_deckel`, `bmsvg_zinsgarantie_keine_pflicht`, `bmsvg_mindestbetraege_aufgerundet` |
 | [`BoerseG/Beteiligungen.lean`](AustrianLawLean/BoerseG/Beteiligungen.lean) | §§ 130, 131, 132, 135, 137 BörseG 2018, VwGH Ro 2022/02/0013 | `schwellenBeruehrt_symmetrisch`, `schwelle_exakt_erreicht`, `ruhen_ist_differenz`, `ruhen_nachgeholt_unter_grenzen`, `zusammenrechnung_loest_aus` |

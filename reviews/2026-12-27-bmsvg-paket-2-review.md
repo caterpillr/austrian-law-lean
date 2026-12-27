@@ -195,3 +195,43 @@ Die Tabelle im Autorenbericht nennt nur die tragenden Wörter; bei `leistungAmSt
 * BV-Beiträge nach dem BUAG (auch dessen Verweis auf § 27a), BWG-Verfahren, FMA-Praxis, Materialien.
 * Verhältnis von § 38 zur Kapitalgarantie des § 24 nicht durchgerechnet.
 * 11Rs102/24k und 3Ob188/15s nicht gelesen.
+
+## Erledigung
+
+Jeder Befund wurde am Normtext nachgelesen (§§ 25, 27, 27a, 29, 30, 31, 32, 35 bis 38, 41, 73 BMSVG, je nach Befund
+in mehreren Fassungen; § 82 BWG; §§ 6 und 12 WZEVI-Gesetz; OGH 8ObA96/21g und 8ObS1/18g im Volltext). Alle tragen.
+
+| Befund | Erledigung |
+|---|---|
+| K1-1 | `Konto.monateOhneBeitragSeitStichtag` zählt ab dem Stichtag der letzten Nachricht; neu `Konto.stichtag`, vor 2008 `none` (§ 25 Abs 6 gibt es seit 1. Jänner 2008). Beispiel und Grenzfall 11/12: `bmsvg_ruhend_ab_stichtag`, `bmsvg_ruhend_drei_faelle`. |
+| K1-2 | `nachrichtRechtzeitig` rechnet ab dem Geschäftsjahr 2019, davor `offen`; `nachrichtRechtzeitig argKalender 2010 ⟨2011, 8, 15⟩` ist `offen` statt `nein`. Die Vorfassung steht in `stand/`. |
+| K1-3 | Neue Eingaben Veranlagungsweg, Risikogewicht (lit a, b), Laufzeit (fest, fest mit Verschiebung nach PfandBG, ohne) und Liquiditätsplan (`HtmFall`). Der falsche Beispielsatz ist durch das Gegenteil ersetzt: `bmsvg_htm_feste_laufzeit_noetig`. |
+| K2-1 | `gesamtZufuehrungCent` hat beide Wahlrechte als Eingaben und verwendet `zielRuecklageBp`; bei nur einem Wahlrecht `none`. Beispiel: mit beiden Wahlrechten sind es bei 1 000 Euro Anwartschaften und 15 Euro Rücklage 1 Euro statt 0. Lesart „je Wahlrecht zusätzlich“ im Kopf. |
+| K2-2 | `haftungCent` nimmt den Teil des Fehlbetrags aus überwiesenen Beiträgen; 200 Cent Fehlbetrag ohne überwiesenen Anteil geben `some 0`. 8ObA96/21g mit ECLI im Kopf. |
+| K2-3 | Antwort: „höchstens 0,8 Prozent Ihres veranlagten Guthabens pro Jahr, bezahlt aus den Erträgen“. |
+| K2-4 | Datum bei `kontoWegErfuellt`, `abs3ElektronischZulaessig` und `auszahlungsInfo` (ab 1. Oktober 2024), `sicherungWirksam` (2003 bis 2027) und `kurssicherungZulaessig` (2003 bis 2027). Für `insolvenzFolge`, `beitrittsvertraegeEnden`, `uebertragungPflicht` ändert die Neufassung 2028 das Ergebnis nicht; sie bekamen kein Datum. Der falsche Satz im Kopf ist berichtigt. |
+| K2-5 | `antragNichtAblehnbar` bei spätem Antrag `offen` (16. November: früher `nein`). `zaehltAlsEuro` heißt `zuordnungNachAbs5Moeglich` (`Bool`: gibt der Absatz die Möglichkeit). |
+| K2-6 | `bestimmungenWirksam` und `vorzeitigVerfuegen`: erfüllte Bedingungen `offen`, sonst `nein`. |
+| K2-7 | `vorlaeufigeVerwaltungAnzuordnen` mit Anlass und Zustimmung: ohne Anlass `nein`, ohne Zustimmung `offen`. |
+| K3-1 | `aufforderungRechtzeitig` nimmt `Schlichtung`; läuft das Verfahren, nach dem ungehemmten Ende `offen`, und `zuzuweisen` bleibt `offen` (`bmsvg_laufende_schlichtung_hemmt`). `aufforderungsFristEnde` unverändert. |
+| K3-2 | `einleiten` prüft die Tage (`tageMoeglich`), `teilnehmerzahlReicht` gibt `Option Bool`. |
+| K3-3 | `aufloesbarCent` mit der Eingabe, ob die Wahlrechte nicht mehr genutzt werden; sonst `none`. |
+| K3-4 | `p27/abs1/satz2`, `p29/abs1/satz1`, `p30/abs2/z6` als nicht modelliert mit Grund; `p30/abs3/z8/lita/satz4` rechnet `staatUndBeteiligterZusammenzurechnen`; Monatsfrist `kostenersatzRechtzeitig`. Stichprobe weiterer Tags gegen den Satztext: `p26/abs3/z2/satz2`, `p27a/abs4/satz2`, `p30/abs6`, `p31/abs2/satz1`, `p32/abs2/satz5`, `p33/abs2/satz2`, `p37/abs1/satz4`, `p38/abs3`, `p41/abs2`, `p43/abs2`; ohne Befund (bei `p33/abs2/satz2` ist das `nein` ohne Bestimmungen eine Lesart). |
+| K3-5 | `stand/`: Vorfassungen und die Fassung ab 2028 bei BMSVG §§ 25 bis 27a, § 82 BWG neu, WZEVI §§ 6 und 12 um das Modul ergänzt. |
+| K3-6 | 8ObS1/18g im Kopf; die Antwort nennt den Insolvenz-Entgelt-Fonds (letzte zwei Jahre). `site/befunde.md` ebenso. |
+| K4-1 | „Nein, “ gestrichen. |
+| K4-2, K4-3 | Antworten neu, klare Antwort zuerst, mit Österreich, ohne „Sondermasse“ und „Sechsmonatsfrist“. |
+| K4-4 | Doc-Satz nach dem Wortlaut („soweit in Z 3 nichts anderes bestimmt ist“). |
+| K4-5 | Kopf: seit 1. Juli 2023 ist auf EVI zu veröffentlichen (§ 6 Abs 1, § 12 Abs 2 WZEVI-Gesetz). |
+| K4-6 | Art der Fundseite: „Verweis auf das falsche Ziel“. In `site/befunde.md` stand der Ausdruck nicht. |
+
+Geänderte Signaturen (noch nicht auf `main`, daher keine Zeile in `CORRECTIONS.md`): `auszahlungsInfo`, `kontoWegErfuellt`,
+`abs3ElektronischZulaessig`, `haftungCent` (Bedeutung des dritten Werts), `Konto`, `gesamtZufuehrungCent`,
+`aufloesbarCent`, `htmZulaessig`, `zuordnungNachAbs5Moeglich` (früher `zaehltAlsEuro`), `aufforderungRechtzeitig`,
+`teilnehmerzahlReicht`, `kurssicherungZulaessig`, `vorlaeufigeVerwaltungAnzuordnen`. Neu: `kostenersatzRechtzeitig`,
+`inAufforderungsfrist`, `tageMoeglich`, `staatUndBeteiligterZusammenzurechnen`, `zufuehrungBisCent`, `festeLaufzeit`.
+Die Fristen-Seite blieb unverändert (keine Frist für Leserinnen und Leser neu oder geändert).
+
+**Mutation** (nur geänderte und neue Definitionen, `-j 1`): siehe Paketbericht. **Offen:** die Neufassungen ab 2028 (§§ 27b,
+27c, 28 bis 32, 33a, 35 bis 45a) sind nicht modelliert; die Bedingungen an Immobilienfonds (§ 30 Abs 2 Z 6) werden nicht
+geprüft; ob die zusätzliche Zuführung bei beiden Wahlrechten doppelt anfällt, ist eine Lesart. Ohne Gate und Vollbau.

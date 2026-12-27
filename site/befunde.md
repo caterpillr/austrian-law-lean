@@ -85,9 +85,9 @@ im Modell, keine Rechtsauskunft.
 
 - **Die Abfertigung neu kommt nicht am letzten Arbeitstag.** Fällig ist sie am Ende des zweitfolgenden Monats, nachdem man sie bei der Vorsorgekasse verlangt hat, frühestens gezählt ab dem Jobende. Dann folgen fünf Bankarbeitstage.
 
-- **Die Krankenkasse zahlt in die Vorsorgekasse, auch wenn der Arbeitgeber nicht zahlt.** Sie überweist den Beitrag aus der gemeldeten Beitragsgrundlage zur Gänze (§ 27 Abs 8 BMSVG, für Zeiträume ab 2019). Nicht gemeldete Arbeit deckt das nicht.
+- **Die Krankenkasse zahlt in die Vorsorgekasse, auch wenn der Arbeitgeber nicht zahlt.** Sie überweist den Beitrag aus der gemeldeten Beitragsgrundlage zur Gänze (§ 27 Abs 8 BMSVG, für Zeiträume ab 2019). Für nicht gemeldete Beiträge der letzten zwei Jahre kann bei Insolvenz des Arbeitgebers der Insolvenz-Entgelt-Fonds einspringen.
 
-- **Nein, die Strafdrohung nennt nicht jede Anlagegrenze.** § 44 Z 5 BMSVG straft Verstöße gegen die zulässigen Anlagearten (§ 30 Abs 2), die Höchstsätze stehen in Abs 3. Deren Überschreitung nennt § 44 nicht; § 43 sieht dafür Zinsen vor, außer bei Aufsichtsmaßnahmen nach § 70 Abs 2 BWG oder Überschuldung der Kasse.
+- **Die Strafdrohung nennt nicht jede Anlagegrenze.** § 44 Z 5 BMSVG bestraft Verstöße gegen die zulässigen Anlagearten (§ 30 Abs 2), die Höchstsätze stehen in Abs 3. Deren Überschreitung nennt § 44 nicht; § 43 sieht dafür Zinsen vor, außer bei Aufsichtsmaßnahmen oder Überschuldung der Kasse.
 
 - **Nicht immer bekommt man mindestens das Eingezahlte.** Die Mindestsumme gilt bei Auszahlung, Übertragung, Überweisung, Pension und Tod. Sie gilt nicht, solange man nur weiter veranlagen lässt.
 
