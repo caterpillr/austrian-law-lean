@@ -11,6 +11,7 @@ Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), geltende Fassu
 * **Beschluss:** Es braucht mehr als die Hälfte der abgegebenen Stimmen. Bei Gleichstand entscheidet die Leitung, wenn etwas zu entscheiden ist. In Beratungen gilt der Antrag als abgelehnt.
 * **Klassenforum:** Je Kind gibt es eine Stimme, auch wenn beide Eltern kommen. Wird der Klassenlehrer überstimmt, entscheidet das Schulforum.
 * **Einladung:** spätestens zwei Wochen vor der Sitzung.
+* **Klassenelternvertreter:** In den ersten Klassen muss das Klassenforum einen wählen, sonst bei Bedarf. Gewählt ist, wer die meisten Stimmen hat; bei Gleichstand entscheidet das Los.
 
 ## Rechtsprechung
 
@@ -25,7 +26,7 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 * **Klassenlehrer allein dafür (§ 63a Abs 7):** Ist die Mehrheit gegen einen Antrag und der Klassenlehrer dafür, kann das ein ablehnender Beschluss sein, der an das Schulforum geht, oder gar kein Beschluss. Das Ergebnis ist `offen`.
 * **Verbotene Enthaltung:** Enthält sich jemand trotzdem, zählt das Modell nur die Stimmen dafür und dagegen.
 * **Einladung zu spät:** Das Gesetz sagt nicht, ob ein Beschluss dann gültig ist. Nur die Beschlussfähigkeit nach einer halben Stunde hängt davon ab.
-* **Eine Woche für die Einberufung:** Fällt der letzte Tag auf einen freien Tag, ist offen, ob der nächste Werktag noch zählt (`SchUG.Rueckwaertsfrist`).
+* **Letzter Tag an einem Wochenende oder Feiertag:** Bei der Woche für die Einberufung und bei der ersten Sitzung ist dann offen, ob der nächste Werktag noch zählt. Bei der Einladung zwei Wochen vor der Sitzung ist offen, ob sie schon am Werktag davor da sein muss oder noch am Werktag danach kommen darf (`SchUG.Rueckwaertsfrist`).
 * **Vier Wochen Unterricht (§ 57 Abs 4):** Das Modell zählt 28 Tage ab Beginn des Unterrichts. Fehlzeiten zieht es nicht ab.
 
 ## Nicht modelliert
@@ -44,7 +45,10 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 * @nicht-modelliert 10009600/p63a/abs4/satz2: Einberufung bei Bedarf.
 * @nicht-modelliert 10009600/p63a/abs4/satz4: Verlangen des Klassenelternvertreters.
 * @nicht-modelliert 10009600/p63a/abs4/satz5: Tagesordnung.
-* @nicht-modelliert 10009600/p63a/abs5: Wahl des Klassenelternvertreters.
+* @nicht-modelliert 10009600/p63a/abs5/satz4: Wahl des Wahlvorsitzenden.
+* @nicht-modelliert 10009600/p63a/abs5/satz5: Rechte des Elternvereins bei der Wahl.
+* @nicht-modelliert 10009600/p63a/abs5/satz7: Ende der Funktion.
+* @nicht-modelliert 10009600/p63a/abs5/satz9: Verordnung über die Wahl.
 * @nicht-modelliert 10009600/p63a/abs6/satz3: Verbot der Stimmübertragung.
 * @nicht-modelliert 10009600/p63a/abs8: Mitglieder und Vorsitz des Schulforums.
 * @nicht-modelliert 10009600/p63a/abs9: Ausschuss des Schulforums.
@@ -102,6 +106,7 @@ namespace AustrianLawLean.SchUG.Schulpartner
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Fristende (Ende)
+open Grundlagen.Wertung (Wertung)
 
 /-! ### Welches Gremium -/
 
@@ -225,16 +230,17 @@ def einzuberufen (g : Gremium) (alle verlangen : Nat) (mitAntrag : Bool) : Bool 
 def einberufungBis (g : Gremium) (verlangen : Datum) : Option Ende :=
   if g = .lehrerkonferenz then none else some (Rueckwaertsfrist.mitOderOhneVerlaengerung (verlangen.toTag + 7))
 
-/-- War die Einladung früh genug? Zwei Wochen vor der Sitzung. Ein früherer Termin geht nur, wenn alle Mitglieder zustimmen, im Klassenforum gar nicht. Für die Lehrerkonferenz nennt § 57 keine Frist (`none`).
+/-- War die Einladung früh genug? Zwei Wochen vor der Sitzung. Ein früherer Termin geht nur, wenn alle Mitglieder zustimmen, im Klassenforum gar nicht. Fällt der letzte Tag auf einen freien Tag, kann es `offen` sein. Für die Lehrerkonferenz nennt § 57 keine Frist (`none`).
     * @key 10009600/p63a/abs4/satz6
     * @key 10009600/p63a/abs10/satz5
     * @key 10009600/p64/abs8/satz4
     * @key 10009600/p64a/abs4/satz4 -/
-def einladungFruehGenug (g : Gremium) (einladung sitzung : Datum) (alleEinverstanden : Bool) : Option Bool :=
+def einladungFruehGenug (g : Gremium) (einladung sitzung : Datum) (alleEinverstanden : Bool) : Option Wertung :=
+  let zeitgerecht := (Rueckwaertsfrist.ende (sitzung.toTag - 14) (sitzung.toTag - 14)).rechtzeitig einladung.toTag
   match g with
   | .lehrerkonferenz => none
-  | .klassenforum => some (decide (einladung.toTag + 14 ≤ sitzung.toTag))
-  | _ => some (alleEinverstanden || decide (einladung.toTag + 14 ≤ sitzung.toTag))
+  | .klassenforum => some zeitgerecht
+  | _ => some (if alleEinverstanden then .ja else zeitgerecht)
 
 /-- Wie viele Sitzungen muss es im Schuljahr mindestens geben? Für die Lehrerkonferenz nennt § 57 keine Zahl.
     * @key 10009600/p63a/abs10/satz6
@@ -247,23 +253,58 @@ def mindestSitzungen (g : Gremium) (berufsschule : Bool) : Nat :=
   | .sga => if berufsschule then 1 else 2
   | .clusterbeirat => 2
 
-/-- Der letzte Tag für die erste Sitzung im Schuljahr. Klassenforum: acht Wochen ab Schulbeginn. Schulforum: neun Wochen. SGA und Schulclusterbeirat: zwei Wochen, nachdem die Vertreter bestellt sind.
+/-- Der letzte Tag für die erste Sitzung im Schuljahr. Fällt er auf einen freien Tag, ist offen, ob der nächste Werktag noch zählt. Klassenforum: acht Wochen ab Schulbeginn. Schulforum: neun Wochen. SGA und Schulclusterbeirat: zwei Wochen, nachdem die Vertreter bestellt sind.
     * @key 10009600/p63a/abs4/satz1
     * @key 10009600/p63a/abs10/satz1
     * @key 10009600/p64/abs8/satz5
     * @key 10009600/p64a/abs4/satz5 -/
-def ersteSitzungBis (g : Gremium) (schulbeginn bestellung : Datum) : Option Datum :=
+def ersteSitzungBis (g : Gremium) (schulbeginn bestellung : Datum) : Option Ende :=
   match g with
   | .lehrerkonferenz => none
-  | .klassenforum => some (Datum.ofTag (schulbeginn.toTag + 8 * 7 - 1))
-  | .schulforum => some (Datum.ofTag (schulbeginn.toTag + 9 * 7 - 1))
-  | .sga | .clusterbeirat => some (Datum.ofTag (bestellung.toTag + 14))
+  | .klassenforum => some (Rueckwaertsfrist.mitOderOhneVerlaengerung (schulbeginn.toTag + 8 * 7 - 1))
+  | .schulforum => some (Rueckwaertsfrist.mitOderOhneVerlaengerung (schulbeginn.toTag + 9 * 7 - 1))
+  | .sga | .clusterbeirat => some (Rueckwaertsfrist.mitOderOhneVerlaengerung (bestellung.toTag + 14))
 
 /-- § 63a Abs 4 Satz 1: Werden Klassen im Unterrichtsjahr zusammengelegt oder geteilt, muss das neue Klassenforum binnen sechs Wochen tagen.
     * @key 10009600/p63a/abs4/satz1 -/
-def nachZusammenlegungBis (zusammenlegung : Datum) : Datum := Datum.ofTag (zusammenlegung.toTag + 6 * 7)
+def nachZusammenlegungBis (zusammenlegung : Datum) : Ende := Rueckwaertsfrist.mitOderOhneVerlaengerung (zusammenlegung.toTag + 6 * 7)
+
+/-! ### Klassenelternvertreter (§ 63a Abs 5) -/
+
+/-- § 63a Abs 5 Satz 1: Muss das Klassenforum einen Klassenelternvertreter wählen? `ersteKlasse`: Vorschulstufe, erste Stufe der Schulart oder, wenn Schulstufen gemeinsam unterrichtet werden, die erste Klasse. `bedarf`: Sonst wird nur bei Bedarf gewählt; wann es ihn gibt, sagt das Gesetz nicht.
+    * @key 10009600/p63a/abs5/satz1 -/
+def elternvertreterZuWaehlen (ersteKlasse : Bool) (bedarf : Wertung) : Wertung := if ersteKlasse then .ja else bedarf
+
+/-- § 63a Abs 5 Satz 2 und 6: Kann diese Person gewählt werden? `kindInDerKlasse`: Sie ist erziehungsberechtigt für ein Kind dieser Klasse. `leitetDieWahl`: Sie führt bei dieser Wahl den Vorsitz.
+    * @key 10009600/p63a/abs5/satz2
+    * @key 10009600/p63a/abs5/satz6 -/
+def alsElternvertreterWaehlbar (kindInDerKlasse leitetDieWahl : Bool) : Bool := kindInDerKlasse && !leitetDieWahl
+
+/-- Wie die Wahl ausgeht. -/
+inductive Wahlausgang where
+  | gewaehlt (name : String)
+  /-- Gleichstand an der Spitze: Das Los entscheidet zwischen diesen. -/
+  | los (namen : List String)
+  /-- Niemand hat eine gültige Stimme. -/
+  | niemand
+  deriving DecidableEq, Repr
+
+/-- § 63a Abs 5 Satz 3 und 8: Wer ist gewählt? `stimmen`: die gültigen Stimmen je Kandidat. Es genügen die meisten Stimmen, mehr als die Hälfte braucht es nicht; das folgt aus dem Los bei gleich vielen „meisten Stimmen“.
+    * @key 10009600/p63a/abs5/satz3
+    * @key 10009600/p63a/abs5/satz8 -/
+def elternvertreterWahl (stimmen : List (String × Nat)) : Wahlausgang :=
+  match (stimmen.filter fun k => decide (0 < k.2) && stimmen.all fun a => decide (a.2 ≤ k.2)).map (·.1) with
+  | [] => .niemand
+  | [name] => .gewaehlt name
+  | namen => .los namen
 
 /-! ### Beschlussfähigkeit -/
+
+/-- Worum es in der Sitzung geht. -/
+inductive Zweck where
+  | entscheidung
+  | beratung
+  deriving DecidableEq, Repr
 
 /-- Eine Gruppe mit beschließender Stimme, etwa die drei Elternvertreter im SGA. -/
 structure Gruppe where
@@ -279,29 +320,31 @@ def zweiDrittelDa (gs : List Gruppe) : Bool := decide (2 * (gs.map (·.mitgliede
 /-- Ist von jeder Gruppe jemand da? Gruppen ohne Mitglieder zählen nicht. -/
 def jeGruppeEiner (gs : List Gruppe) : Bool := gs.all fun g => g.mitglieder == 0 || decide (0 < g.anwesend)
 
-/-- § 63a Abs 7: Ist das Klassenforum beschlussfähig? `vertreten`: Zahl der Schüler, von denen ein Erziehungsberechtigter da ist. `minuten`: Zeit seit dem geplanten Beginn.
+/-- § 63a Abs 7: Ist das Klassenforum beschlussfähig? `vertreten`: Zahl der Schüler, von denen ein Erziehungsberechtigter da ist. `minuten`: Zeit seit dem geplanten Beginn. `none`: Die Zahlen sind unmöglich.
     * @key 10009600/p63a/abs7/satz1
     * @key 10009600/p63a/abs7/satz2 -/
-def klassenforumBeschlussfaehig (schueler vertreten : Nat) (klassenlehrer schulleiter ordnungsgemaessEingeladen : Bool) (minuten : Nat) : Bool :=
-  (klassenlehrer && decide (2 * schueler ≤ 3 * vertreten)) ||
+def klassenforumBeschlussfaehig (schueler vertreten : Nat) (klassenlehrer schulleiter ordnungsgemaessEingeladen : Bool) (minuten : Nat) : Option Bool :=
+  if schueler = 0 ∨ schueler < vertreten then none
+  else some <| (klassenlehrer && decide (2 * schueler ≤ 3 * vertreten)) ||
   (ordnungsgemaessEingeladen && decide (30 ≤ minuten) && (klassenlehrer || schulleiter) && decide (0 < vertreten))
 
-/-- Ist ein anderes Gremium in der ersten Sitzung beschlussfähig? SGA und Beirat brauchen zusätzlich jemanden aus jeder Gruppe. `lehrgangsBerufsschule`: lehrgangsmäßige oder saisonmäßige Berufsschule, dort genügt dem SGA nach einer halben Stunde jede Besetzung.
+/-- Ist ein anderes Gremium in der ersten Sitzung beschlussfähig? SGA und Beirat brauchen zusätzlich jemanden aus jeder Gruppe. `lehrgangsBerufsschule`: lehrgangsmäßige oder saisonmäßige Berufsschule, dort genügt dem SGA nach einer halben Stunde jede Besetzung. `none`: für das Klassenforum, das eine eigene Regel hat (`klassenforumBeschlussfaehig`), und wenn niemand Mitglied ist.
     * @key 10009600/p57/abs4/satz1
     * @key 10009600/p63a/abs12/satz1
     * @key 10009600/p64/abs11/satz1
     * @key 10009600/p64a/abs6/satz1 -/
-def beschlussfaehig (g : Gremium) (gs : List Gruppe) (lehrgangsBerufsschule ordnungsgemaessEingeladen : Bool) (minuten : Nat) : Bool :=
-  (zweiDrittelDa gs && (jeGruppeEiner gs || g == .lehrerkonferenz || g == .schulforum)) ||
+def beschlussfaehig (g : Gremium) (gs : List Gruppe) (lehrgangsBerufsschule ordnungsgemaessEingeladen : Bool) (minuten : Nat) : Option Bool :=
+  if g = .klassenforum ∨ (gs.map (·.mitglieder)).sum = 0 then none
+  else some <| (zweiDrittelDa gs && (jeGruppeEiner gs || g == .lehrerkonferenz || g == .schulforum)) ||
   (g == .sga && lehrgangsBerufsschule && ordnungsgemaessEingeladen && decide (30 ≤ minuten))
 
-/-- War das Gremium nicht beschlussfähig und ist etwas zu entscheiden, gibt es eine zweite Sitzung. Dort genügt nach einer halben Stunde je einer aus jeder Gruppe.
+/-- War das Gremium nicht beschlussfähig und ist etwas zu entscheiden, gibt es eine zweite Sitzung. Dort genügt nach einer halben Stunde je einer aus jeder Gruppe. Für eine bloße Beratung gilt diese Erleichterung nicht. `none` wie bei `beschlussfaehig`.
     * @key 10009600/p63a/abs13/satz1
     * @key 10009600/p64/abs17
     * @key 10009600/p64a/abs12 -/
-def zweiteSitzungBeschlussfaehig (g : Gremium) (gs : List Gruppe) (lehrgangsBerufsschule ordnungsgemaessEingeladen : Bool) (minuten : Nat) : Bool :=
-  beschlussfaehig g gs lehrgangsBerufsschule ordnungsgemaessEingeladen minuten ||
-  ((g == .schulforum || g == .sga || g == .clusterbeirat) && ordnungsgemaessEingeladen && decide (30 ≤ minuten) && jeGruppeEiner gs)
+def zweiteSitzungBeschlussfaehig (g : Gremium) (z : Zweck) (gs : List Gruppe) (lehrgangsBerufsschule ordnungsgemaessEingeladen : Bool) (minuten : Nat) : Option Bool :=
+  (beschlussfaehig g gs lehrgangsBerufsschule ordnungsgemaessEingeladen minuten).map (· ||
+  (z == .entscheidung && (g == .schulforum || g == .sga || g == .clusterbeirat) && ordnungsgemaessEingeladen && decide (30 ≤ minuten) && jeGruppeEiner gs))
 
 /-! ### Abstimmung -/
 
@@ -321,12 +364,6 @@ def enthaltungErlaubt (g : Gremium) (befangen : Bool) : Bool := g == .lehrerkonf
     * @key 10009600/p57/abs4/satz2
     * @key 10009600/p57/abs4/satz6 -/
 def lehrerStimmtMit (ueberAufsteigen : Bool) (tageUnterrichtet : Nat) : Bool := !ueberAufsteigen || decide (28 ≤ tageUnterrichtet)
-
-/-- Worum es bei der Abstimmung geht. -/
-inductive Zweck where
-  | entscheidung
-  | beratung
-  deriving DecidableEq, Repr
 
 /-- Was aus einem Antrag wird. -/
 inductive Ergebnis where
@@ -391,11 +428,12 @@ theorem einberufung_eine_woche :
     einberufungBis .sga ⟨2027, 1, 17⟩ = some (.offen (Datum.toTag ⟨2027, 1, 24⟩) (Datum.toTag ⟨2027, 1, 25⟩)) ∧
     einberufungBis .schulforum ⟨2026, 12, 29⟩ = some (.am (Datum.toTag ⟨2027, 1, 5⟩)) ∧ einberufungBis .lehrerkonferenz ⟨2027, 1, 13⟩ = none := by decide +kernel
 
-/-- **Zwei Wochen vorher:** Für eine Sitzung am 28. Jänner 2027 muss die Einladung am 14. Jänner da sein. Einverständnis aller hilft im Schulforum, nicht im Klassenforum. -/
+/-- **Zwei Wochen vorher:** Für eine Sitzung am 28. Jänner 2027 muss die Einladung am 14. Jänner da sein. Einverständnis aller hilft im Schulforum, nicht im Klassenforum. Bei einer Sitzung am Mittwoch, 20. Jänner, wäre der letzte Tag der Feiertag am 6. Jänner: Bis 5. Jänner ist die Einladung sicher rechtzeitig, am 7. ist es offen, am 8. zu spät. -/
 theorem einladung_zwei_wochen :
-    einladungFruehGenug .klassenforum ⟨2027, 1, 14⟩ ⟨2027, 1, 28⟩ false = some true ∧ einladungFruehGenug .klassenforum ⟨2027, 1, 15⟩ ⟨2027, 1, 28⟩ true = some false ∧
-    einladungFruehGenug .schulforum ⟨2027, 1, 15⟩ ⟨2027, 1, 28⟩ true = some true ∧ einladungFruehGenug .sga ⟨2027, 1, 15⟩ ⟨2027, 1, 28⟩ false = some false ∧
-    einladungFruehGenug .clusterbeirat ⟨2026, 12, 21⟩ ⟨2027, 1, 4⟩ false = some true ∧ einladungFruehGenug .lehrerkonferenz ⟨2027, 1, 15⟩ ⟨2027, 1, 28⟩ true = none := by
+    einladungFruehGenug .klassenforum ⟨2027, 1, 14⟩ ⟨2027, 1, 28⟩ false = some .ja ∧ einladungFruehGenug .klassenforum ⟨2027, 1, 15⟩ ⟨2027, 1, 28⟩ true = some .nein ∧
+    einladungFruehGenug .schulforum ⟨2027, 1, 15⟩ ⟨2027, 1, 28⟩ true = some .ja ∧ einladungFruehGenug .sga ⟨2027, 1, 15⟩ ⟨2027, 1, 28⟩ false = some .nein ∧
+    einladungFruehGenug .clusterbeirat ⟨2026, 12, 21⟩ ⟨2027, 1, 4⟩ false = some .ja ∧ einladungFruehGenug .lehrerkonferenz ⟨2027, 1, 15⟩ ⟨2027, 1, 28⟩ true = none ∧
+    [⟨2027, 1, 5⟩, ⟨2027, 1, 7⟩, ⟨2027, 1, 8⟩].map (einladungFruehGenug .klassenforum · ⟨2027, 1, 20⟩ false) = [some .ja, some .offen, some .nein] := by
   decide +kernel
 
 /-- **Sitzungen im Jahr:** zwei im SGA, an Berufsschulen eine, sonst je eine in den Foren. -/
@@ -403,45 +441,55 @@ theorem mindest_sitzungen :
     mindestSitzungen .sga false = 2 ∧ mindestSitzungen .sga true = 1 ∧ mindestSitzungen .klassenforum false = 1 ∧ mindestSitzungen .schulforum false = 1 ∧
     mindestSitzungen .clusterbeirat false = 2 ∧ mindestSitzungen .lehrerkonferenz false = 0 := by decide
 
-/-- **Erste Sitzung:** Beginnt die Schule am Montag, 7. September 2026, tagt das Klassenforum bis Sonntag, 1. November, das Schulforum bis 8. November. Der SGA tagt zwei Wochen nach der Bestellung. -/
+/-- **Erste Sitzung:** Beginnt die Schule am Montag, 7. September 2026, enden die acht Wochen für das Klassenforum am Sonntag, 1. November, die neun für das Schulforum am Sonntag, 8. November. Ob noch der Montag zählt, ist offen. Der SGA tagt binnen zwei Wochen nach der Bestellung. -/
 theorem erste_sitzung :
-    ersteSitzungBis .klassenforum ⟨2026, 9, 7⟩ ⟨2026, 10, 1⟩ = some ⟨2026, 11, 1⟩ ∧ ersteSitzungBis .schulforum ⟨2026, 9, 7⟩ ⟨2026, 10, 1⟩ = some ⟨2026, 11, 8⟩ ∧
-    ersteSitzungBis .sga ⟨2026, 9, 7⟩ ⟨2026, 10, 1⟩ = some ⟨2026, 10, 15⟩ ∧ ersteSitzungBis .clusterbeirat ⟨2026, 9, 7⟩ ⟨2026, 10, 1⟩ = some ⟨2026, 10, 15⟩ ∧
-    ersteSitzungBis .lehrerkonferenz ⟨2026, 9, 7⟩ ⟨2026, 10, 1⟩ = none ∧ nachZusammenlegungBis ⟨2026, 12, 7⟩ = ⟨2027, 1, 18⟩ := by decide +kernel
+    ersteSitzungBis .klassenforum ⟨2026, 9, 7⟩ ⟨2026, 10, 1⟩ = some (.offen (Datum.toTag ⟨2026, 11, 1⟩) (Datum.toTag ⟨2026, 11, 2⟩)) ∧ ersteSitzungBis .schulforum ⟨2026, 9, 7⟩ ⟨2026, 10, 1⟩ = some (.offen (Datum.toTag ⟨2026, 11, 8⟩) (Datum.toTag ⟨2026, 11, 9⟩)) ∧
+    ersteSitzungBis .sga ⟨2026, 9, 7⟩ ⟨2026, 10, 1⟩ = some (.am (Datum.toTag ⟨2026, 10, 15⟩)) ∧ ersteSitzungBis .clusterbeirat ⟨2026, 9, 7⟩ ⟨2026, 10, 1⟩ = some (.am (Datum.toTag ⟨2026, 10, 15⟩)) ∧
+    ersteSitzungBis .lehrerkonferenz ⟨2026, 9, 7⟩ ⟨2026, 10, 1⟩ = none ∧ nachZusammenlegungBis ⟨2026, 12, 7⟩ = .am (Datum.toTag ⟨2027, 1, 18⟩) := by decide +kernel
+
+/-- **Wahl des Klassenelternvertreters:** In der 1. Klasse Volksschule muss gewählt werden, in der 3. nur bei Bedarf. Mit 9 von 20 Stimmen ist man gewählt, wenn niemand mehr hat. Bei Gleichstand entscheidet das Los. -/
+theorem elternvertreter_wahl :
+    elternvertreterZuWaehlen true .nein = .ja ∧ elternvertreterZuWaehlen false .ja = .ja ∧ elternvertreterZuWaehlen false .nein = .nein ∧
+    alsElternvertreterWaehlbar true false = true ∧ alsElternvertreterWaehlbar true true = false ∧ alsElternvertreterWaehlbar false false = false ∧
+    elternvertreterWahl [("Anna", 9), ("Ben", 6), ("Cem", 5)] = .gewaehlt "Anna" ∧ elternvertreterWahl [("Anna", 8), ("Ben", 4), ("Cem", 8)] = .los ["Anna", "Cem"] ∧
+    elternvertreterWahl [("Anna", 0), ("Ben", 0)] = .niemand ∧ elternvertreterWahl [("Anna", 1), ("Ben", 0)] = .gewaehlt "Anna" := by decide
 
 /-- **Klassenforum:** Zuerst müssen die Eltern von zwei Dritteln der Kinder da sein. Nach einer halben Stunde genügt eine Mutter oder ein Vater, wenn richtig eingeladen wurde. -/
 theorem klassenforum_halbe_stunde :
-    klassenforumBeschlussfaehig 24 16 true false false 0 = true ∧ klassenforumBeschlussfaehig 24 15 true false true 0 = false ∧
-    klassenforumBeschlussfaehig 24 1 true false true 30 = true ∧ klassenforumBeschlussfaehig 24 1 true false true 29 = false ∧
-    klassenforumBeschlussfaehig 24 1 true false false 30 = false ∧ klassenforumBeschlussfaehig 24 0 true false true 30 = false ∧
-    klassenforumBeschlussfaehig 24 24 false false true 30 = false ∧ klassenforumBeschlussfaehig 24 1 false true true 30 = true ∧
-    klassenforumBeschlussfaehig 24 24 false true true 0 = false := by decide
+    klassenforumBeschlussfaehig 24 16 true false false 0 = some true ∧ klassenforumBeschlussfaehig 24 15 true false true 0 = some false ∧
+    klassenforumBeschlussfaehig 24 1 true false true 30 = some true ∧ klassenforumBeschlussfaehig 24 1 true false true 29 = some false ∧
+    klassenforumBeschlussfaehig 24 1 true false false 30 = some false ∧ klassenforumBeschlussfaehig 24 0 true false true 30 = some false ∧
+    klassenforumBeschlussfaehig 24 24 false false true 30 = some false ∧ klassenforumBeschlussfaehig 24 1 false true true 30 = some true ∧
+    klassenforumBeschlussfaehig 24 24 false true true 0 = some false ∧
+    klassenforumBeschlussfaehig 0 0 true false true 30 = none ∧ klassenforumBeschlussfaehig 24 25 true false true 30 = none := by decide
 
-/-- **SGA:** Sechs von neun genügen, aber nur, wenn aus jeder Gruppe jemand da ist. In der zweiten Sitzung genügt nach einer halben Stunde je einer. -/
+/-- **SGA:** Sechs von neun genügen, aber nur, wenn aus jeder Gruppe jemand da ist. In der zweiten Sitzung genügt nach einer halben Stunde je einer, aber nur, wenn etwas zu entscheiden ist. Für das Klassenforum gilt eine eigene Regel. -/
 theorem sga_beschlussfaehig :
-    beschlussfaehig .sga [⟨3, 3⟩, ⟨3, 2⟩, ⟨3, 1⟩] false true 0 = true ∧ beschlussfaehig .sga [⟨3, 3⟩, ⟨3, 3⟩, ⟨3, 0⟩] false true 0 = false ∧
-    beschlussfaehig .sga [⟨3, 3⟩, ⟨3, 1⟩, ⟨3, 1⟩] false true 45 = false ∧ beschlussfaehig .sga [⟨3, 3⟩, ⟨3, 1⟩, ⟨0, 0⟩] false true 0 = true ∧
-    beschlussfaehig .clusterbeirat [⟨3, 3⟩, ⟨3, 3⟩, ⟨3, 0⟩] false true 0 = false ∧
-    zweiteSitzungBeschlussfaehig .sga [⟨3, 1⟩, ⟨3, 1⟩, ⟨3, 1⟩] false true 30 = true ∧ zweiteSitzungBeschlussfaehig .sga [⟨3, 1⟩, ⟨3, 1⟩, ⟨3, 1⟩] false true 29 = false ∧
-    zweiteSitzungBeschlussfaehig .sga [⟨3, 1⟩, ⟨3, 1⟩, ⟨3, 1⟩] false false 30 = false ∧ zweiteSitzungBeschlussfaehig .sga [⟨3, 3⟩, ⟨3, 1⟩, ⟨3, 0⟩] false true 30 = false ∧
-    zweiteSitzungBeschlussfaehig .clusterbeirat [⟨3, 1⟩, ⟨3, 1⟩, ⟨3, 1⟩] false true 30 = true := by decide
+    beschlussfaehig .sga [⟨3, 3⟩, ⟨3, 2⟩, ⟨3, 1⟩] false true 0 = some true ∧ beschlussfaehig .sga [⟨3, 3⟩, ⟨3, 3⟩, ⟨3, 0⟩] false true 0 = some false ∧
+    beschlussfaehig .sga [⟨3, 3⟩, ⟨3, 1⟩, ⟨3, 1⟩] false true 45 = some false ∧ beschlussfaehig .sga [⟨3, 3⟩, ⟨3, 1⟩, ⟨0, 0⟩] false true 0 = some true ∧
+    beschlussfaehig .clusterbeirat [⟨3, 3⟩, ⟨3, 3⟩, ⟨3, 0⟩] false true 0 = some false ∧
+    zweiteSitzungBeschlussfaehig .sga .entscheidung [⟨3, 1⟩, ⟨3, 1⟩, ⟨3, 1⟩] false true 30 = some true ∧ zweiteSitzungBeschlussfaehig .sga .entscheidung [⟨3, 1⟩, ⟨3, 1⟩, ⟨3, 1⟩] false true 29 = some false ∧
+    zweiteSitzungBeschlussfaehig .sga .entscheidung [⟨3, 1⟩, ⟨3, 1⟩, ⟨3, 1⟩] false false 30 = some false ∧ zweiteSitzungBeschlussfaehig .sga .entscheidung [⟨3, 3⟩, ⟨3, 1⟩, ⟨3, 0⟩] false true 30 = some false ∧
+    zweiteSitzungBeschlussfaehig .clusterbeirat .entscheidung [⟨3, 1⟩, ⟨3, 1⟩, ⟨3, 1⟩] false true 30 = some true ∧
+    zweiteSitzungBeschlussfaehig .sga .beratung [⟨3, 1⟩, ⟨3, 1⟩, ⟨3, 1⟩] false true 30 = some false ∧ beschlussfaehig .klassenforum [⟨24, 24⟩] false true 30 = none ∧
+    beschlussfaehig .sga [] false true 30 = none ∧ beschlussfaehig .sga [⟨0, 0⟩, ⟨0, 0⟩] false true 30 = none := by decide
 
 /-- **Sonderregel der Lehrgangs-Berufsschule:** Dort genügt nach einer halben Stunde jede Besetzung, aber nur im SGA und nur bei richtiger Einladung. -/
 theorem lehrgangs_berufsschule :
-    beschlussfaehig .sga [⟨3, 1⟩, ⟨3, 0⟩] true true 30 = true ∧ beschlussfaehig .sga [⟨3, 1⟩, ⟨3, 0⟩] true true 29 = false ∧
-    beschlussfaehig .sga [⟨3, 1⟩, ⟨3, 0⟩] true false 30 = false ∧ beschlussfaehig .schulforum [⟨3, 1⟩, ⟨3, 0⟩] true true 30 = false := by decide
+    beschlussfaehig .sga [⟨3, 1⟩, ⟨3, 0⟩] true true 30 = some true ∧ beschlussfaehig .sga [⟨3, 1⟩, ⟨3, 0⟩] true true 29 = some false ∧
+    beschlussfaehig .sga [⟨3, 1⟩, ⟨3, 0⟩] true false 30 = some false ∧ beschlussfaehig .schulforum [⟨3, 1⟩, ⟨3, 0⟩] true true 30 = some false := by decide
 
 /-- **Schulforum und Lehrerkonferenz:** Zwei Drittel genügen, auch wenn aus einer Gruppe niemand da ist. Für die Lehrerkonferenz gibt es keine erleichterte zweite Sitzung. -/
 theorem schulforum_und_konferenz :
-    beschlussfaehig .schulforum [⟨4, 4⟩, ⟨2, 0⟩] false true 0 = true ∧ beschlussfaehig .schulforum [⟨4, 3⟩, ⟨4, 2⟩] false true 0 = false ∧
-    zweiteSitzungBeschlussfaehig .schulforum [⟨4, 1⟩, ⟨4, 1⟩] false true 30 = true ∧ zweiteSitzungBeschlussfaehig .schulforum [⟨4, 2⟩, ⟨4, 0⟩] false true 30 = false ∧
-    beschlussfaehig .lehrerkonferenz [⟨30, 20⟩] false false 0 = true ∧ beschlussfaehig .lehrerkonferenz [⟨30, 19⟩] false false 0 = false ∧
-    beschlussfaehig .lehrerkonferenz [⟨20, 20⟩, ⟨5, 0⟩] false false 0 = true ∧
-    zweiteSitzungBeschlussfaehig .lehrerkonferenz [⟨30, 19⟩] false true 30 = false := by decide
+    beschlussfaehig .schulforum [⟨4, 4⟩, ⟨2, 0⟩] false true 0 = some true ∧ beschlussfaehig .schulforum [⟨4, 3⟩, ⟨4, 2⟩] false true 0 = some false ∧
+    zweiteSitzungBeschlussfaehig .schulforum .entscheidung [⟨4, 1⟩, ⟨4, 1⟩] false true 30 = some true ∧ zweiteSitzungBeschlussfaehig .schulforum .entscheidung [⟨4, 2⟩, ⟨4, 0⟩] false true 30 = some false ∧
+    beschlussfaehig .lehrerkonferenz [⟨30, 20⟩] false false 0 = some true ∧ beschlussfaehig .lehrerkonferenz [⟨30, 19⟩] false false 0 = some false ∧
+    beschlussfaehig .lehrerkonferenz [⟨20, 20⟩, ⟨5, 0⟩] false false 0 = some true ∧
+    zweiteSitzungBeschlussfaehig .lehrerkonferenz .entscheidung [⟨30, 19⟩] false true 30 = some false := by decide
 
 /-- Was in der ersten Sitzung genügt, genügt auch in der zweiten. -/
-theorem zweite_sitzung_nie_strenger (g : Gremium) (gs : List Gruppe) (l o : Bool) (m : Nat) (h : beschlussfaehig g gs l o m = true) :
-    zweiteSitzungBeschlussfaehig g gs l o m = true := by
+theorem zweite_sitzung_nie_strenger (g : Gremium) (z : Zweck) (gs : List Gruppe) (l o : Bool) (m : Nat) (h : beschlussfaehig g gs l o m = some true) :
+    zweiteSitzungBeschlussfaehig g z gs l o m = some true := by
   simp [zweiteSitzungBeschlussfaehig, h]
 
 /-- **Eine Stimme je Kind:** Zwanzig Familien mit je einem Kind und eine mit Zwillingen haben 22 Stimmen, dazu kommt der Klassenlehrer. Den Klassenelternvertreter wählen die Eltern allein. -/

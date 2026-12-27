@@ -155,11 +155,12 @@ def ersterWahlgang (stimmzettel : Nat) (ks : List Kandidat) : Ergebnis :=
     let paar2 := if kreis.length = 2 then kreis else ersteZwei (fun a b => decide (b.punkte ≤ a.punkte)) kreis
     if paar1.length = 2 ∧ paar1 = paar2 then .stichwahl (paar1.map (·.name)) else .offen
 
-/-- § 59a Abs 10 Satz 3 und 4: Ist ein Schülervertreter abgewählt? Ein Drittel der Wahlberechtigten muss die Abwahl beantragt haben, mehr als die Hälfte aller Wahlberechtigten dafür stimmen.
+/-- § 59a Abs 10 Satz 3 und 4: Ist ein Schülervertreter abgewählt? Ein Drittel der Wahlberechtigten muss die Abwahl beantragt haben, mehr als die Hälfte aller Wahlberechtigten dafür stimmen. `none`: Die Zahlen sind unmöglich, etwa mehr Stimmen als Wahlberechtigte.
     * @key 10009600/p59a/abs10/satz3
     * @key 10009600/p59a/abs10/satz4 -/
-def abgewaehlt (wahlberechtigte antragsteller dafuer : Nat) : Bool :=
-  decide (0 < antragsteller ∧ wahlberechtigte ≤ 3 * antragsteller ∧ wahlberechtigte < 2 * dafuer)
+def abgewaehlt (wahlberechtigte antragsteller dafuer : Nat) : Option Bool :=
+  if wahlberechtigte = 0 ∨ wahlberechtigte < antragsteller ∨ wahlberechtigte < dafuer then none
+  else some (decide (wahlberechtigte ≤ 3 * antragsteller ∧ wahlberechtigte < 2 * dafuer))
 
 /-- § 59a Abs 11 Satz 1 und 2: Muss sofort neu gewählt werden, wenn ein Schülervertreter ausscheidet? Bei Klassen- und Jahrgangssprechern immer, bei anderen nur ohne Stellvertreter.
     * @key 10009600/p59a/abs11/satz1
@@ -220,13 +221,13 @@ theorem stichwahl_offen :
 
 /-- **Abwahl in einer Klasse mit 24:** Acht müssen sie beantragen, 13 dafür stimmen. Wer nicht abstimmt, zählt wie ein Nein. -/
 theorem abwahl_beispiele :
-    abgewaehlt 24 8 13 = true ∧ abgewaehlt 24 7 13 = false ∧ abgewaehlt 24 8 12 = false ∧
-    abgewaehlt 3 1 2 = true ∧ abgewaehlt 0 0 1 = false := by decide
+    abgewaehlt 24 8 13 = some true ∧ abgewaehlt 24 7 13 = some false ∧ abgewaehlt 24 8 12 = some false ∧ abgewaehlt 3 1 2 = some true ∧
+    abgewaehlt 3 3 3 = some true ∧ abgewaehlt 3 4 2 = none ∧ abgewaehlt 3 1 4 = none ∧ abgewaehlt 0 0 0 = none := by decide
 
 /-- **Klassensprecher weg:** Neuwahl, auch wenn es einen Stellvertreter gibt. Beim Schulsprecher rückt der Stellvertreter nach. -/
 theorem klassensprecher_neuwahl : neuwahl true true = true ∧ neuwahl false true = false ∧ neuwahl false false = true := by decide
 
-/-- **Versammlung während des Unterrichts:** fünf Stunden im Semester, an Berufsschulen vier im Schuljahr. Mehr nur mit Genehmigung und nur wegen der Heimfahrt. -/
+/-- **Versammlung während des Unterrichts:** fünf Stunden im Semester, an Berufsschulen vier im Schuljahr. Mehr nur mit Genehmigung und nur, wenn sonst jemand wegen der Verkehrsmittel für die Schulfahrt nicht teilnehmen könnte. -/
 theorem versammlung_stunden :
     versammlungErlaubt false 3 2 false false = true ∧ versammlungErlaubt false 3 3 false false = false ∧ versammlungErlaubt true 2 2 false false = true ∧
     versammlungErlaubt true 3 2 false false = false ∧ versammlungErlaubt false 5 1 true true = true ∧ versammlungErlaubt false 5 1 true false = false ∧

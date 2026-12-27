@@ -67,7 +67,7 @@ SOLL = [
     ("mindestsicherungTirol", "§ 29 Tiroler Mindestsicherungsgesetz", "LTI40039855", "TMSG/Verfahren", "3135998638"),
     ("abstammungAuskunft", "§ 20 Fortpflanzungsmedizingesetz", "NOR40168506", "FMedG/Spende", "5b7c090dae"),
     ("idAustria", "§ 4a E-Government-Gesetz", "NOR40263222", "EGovG/Identifikation", "3eaa0eb872"),
-    ("schuelerkarte", "§ 57b Schulunterrichtsgesetz", "NOR40264632", "SchUG/Schulalltag", "57062aae48"),
+    ("schuelerkarte", "§ 57b Schulunterrichtsgesetz", "NOR40264632", "SchUG/Schulalltag", "127ff4e732"),
     ("piercing", "§ 2 Piercing- und Tätowierverordnung", "NOR40100339", "GewO/Koerper", "fdeb1deccb"),
     ("kindersitz", "§ 106 Kraftfahrgesetz", "NOR40251915", "KFG/Kindersitz", "dc4d1b02ce"),
     ("staatsbuergerschaft", "§ 27 Staatsbürgerschaftsgesetz", "NOR40205578", "StbG/Verlust", "3317534deb"),
