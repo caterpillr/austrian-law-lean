@@ -76,7 +76,7 @@ Entscheidung zu diesen Bestimmungen.
 * @nicht-modelliert 20000446/p61/abs9/satz1: Pflicht der Behörde zur Kundmachung von Bescheiden für vier Wochen.
 * @nicht-modelliert 20000446/p61/abs7: Beschwerde gegen Bescheide bis zu einem Jahr vor dem Inkrafttreten (Übergang).
 * @nicht-modelliert 20000446/p61/abs10: Beschwerde gegen Bescheide vom 20. Dezember 2017 bis 30. April 2020 (Übergang).
-* § 57b (Ausschussmitglieder als Aufseher), §§ 62, 63, 66 bis 68.
+* § 57b (Ausschussmitglieder als Aufseher), §§ 63, 67 und 68. §§ 62 und 66 stehen in `WrFischG.Uebergang`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
