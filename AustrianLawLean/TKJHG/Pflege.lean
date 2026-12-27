@@ -57,9 +57,8 @@ bleiben aufrecht; sie zählen zur Eingabe `bewilligt`.
 
 ## Nicht modelliert
 
-* § 23 bis § 26, § 28, § 30 (Arten der Pflegeverhältnisse, Pflegeerklärung, Pflegeplatzerhebung, Vermittlung).
-* § 27 (Eignung) nur als Eingabe; § 29 Abs 3 und 4 (Anerkennung anderer Ausbildungen), § 29 Abs 1 Satz 4 (Fortbildung im
-  ersten Jahr).
+* §§ 23 bis 26, 28 und 30 sowie § 29 Abs 1 Satz 4 und Abs 3: `AustrianLawLean.TKJHG.Pflegearten`.
+* § 27 (Eignung) nur als Eingabe; § 29 Abs 4 (Verordnung zur Anerkennung).
 * § 31 Abs 3 (Mitteilungen) und Abs 5 (Parteistellung); § 32 Abs 2 und 3 (Duldungspflichten: Strafe in `Strafen`).
 -/
 
