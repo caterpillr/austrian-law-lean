@@ -28,6 +28,7 @@ import AustrianLawLean.KSchG.Immobiliengeschaefte
 import AustrianLawLean.ABGB.DienstvertragAufloesung
 import AustrianLawLean.AussStrG.Rekurs
 import AustrianLawLean.UGB.OffenlegungJahresabschluss
+import AustrianLawLean.AZG.Zeitguthaben19e
 import AustrianLawLean.MSchG.KarenzErsatzAustritt15m
 
 /-!
@@ -81,7 +82,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `arbeitszeit_hinweise`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -895,5 +896,15 @@ theorem beispiel_firma :
     UGB.JahresabschlussPandemie.aufstellungRechtzeitig (beispiel .firma).1 ⟨2027, 5, 31⟩ .ja = .ja ∧
     UGB.JahresabschlussPandemie.versammlungRechtzeitig (argKalender .offen) (beispiel .firma).1 ⟨2027, 8, 31⟩ = some .ja ∧
     UGB.OffenlegungJahresabschluss.einreichungRechtzeitig (beispiel .firma).1 (beispiel .firma).2 = .ja := by decide +kernel
+
+/-- **Satz:** Die Hinweise zum Arbeitsrecht: zwei Wochen (14 Tage, nicht 13) für den neuen Dienstplan und sechs Monate für den
+    Zeitausgleich; danach bestimmt man mit vier Wochen Vorankündigung. -/
+theorem arbeitszeit_hinweise :
+    AZG.Dienstplan19b.rechtzeitigMitgeteilt ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = true ∧
+    AZG.Dienstplan19b.rechtzeitigMitgeteilt ⟨2027, 3, 2⟩ ⟨2027, 3, 15⟩ = false ∧
+    AZG.Zeitguthaben19e.fristAusgleich (.kalendermonat 2027 3) = .am (Grundlagen.Datum.mk 2027 9 30).toTag ∧
+    AZG.Zeitguthaben19e.zeitpunktWirksam ⟨2027, 1, 1⟩ AZG.Dienstplan19b.muster ⟨2027, 10, 1⟩ ⟨2027, 10, 29⟩ .nein = .ja ∧
+    AZG.Zeitguthaben19e.zeitpunktWirksam ⟨2027, 1, 1⟩ AZG.Dienstplan19b.muster ⟨2027, 10, 1⟩ ⟨2027, 10, 28⟩ .nein = .nein := by
+  decide +kernel
 
 end AustrianLawLean.Alltagsfristen.Uebersicht
