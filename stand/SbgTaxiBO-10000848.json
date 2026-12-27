@@ -108,6 +108,20 @@
       "gesetzesnummer": "10000848",
       "land": "Salzburg",
       "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LSB40027044",
+      "hash": "sha256:368d15d4dcd38e81f08641a71c5f42ec6a11741252df4d4d58218c7cd8bdc3e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TaxiSbg/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "SbgTaxiBO",
+      "gesetzesnummer": "10000848",
+      "land": "Salzburg",
+      "art": "§",
       "nummer": "33",
       "dokumentnummer": "LSB40027045",
       "hash": "sha256:25b1ae9442626d3cb94d49cfd17fa896533a72443eb7b35c7fca7b4a7ba3de1c",
