@@ -71,7 +71,7 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
   12. Oktober. Zieht die Schule die Wiederholungsprüfungen vor, endet die Frist früher. In der letzten Klasse und nach einem Schulbesuch im Ausland gelten andere Termine
   ([§ 23a SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244999/NOR40244999.html), [Modell](AustrianLawLean/SchUG/Wiederholungspruefung.lean)).
 * **Matura wiederholen:** Zu einer Wiederholung meldet man sich spätestens vier Wochen vor dem Prüfungstermin bei der Schulleitung an. Ist die Prüfung am
-  Mittwoch, 22. September 2027, geht das bis Mittwoch, 25. August. Zum ersten Antritt im Haupttermin braucht man keinen Antrag. Drei Wiederholungen sind
+  Mittwoch, 22. September 2027, geht das bis Mittwoch, 25. August. Es genügt, den Antrag an diesem Tag zur Post zu geben (§ 74). Zum ersten Antritt im Haupttermin braucht man keinen Antrag. Drei Wiederholungen sind
   möglich ([§ 40 SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245009/NOR40245009.html), [Modell](AustrianLawLean/SchUG/AbschliessendePruefung.lean)).
 * **Häuslicher Unterricht, Jahresprüfung nicht bestanden:** Hat die Bildungsdirektion den Schulbesuch angeordnet, kann Ihr Kind die Prüfung einmal
   wiederholen, bis zum Ende der zweiten Schulwoche. 2027 ist das in Burgenland, Niederösterreich und Wien sicher bis Freitag, 17. September, sonst bis Freitag,

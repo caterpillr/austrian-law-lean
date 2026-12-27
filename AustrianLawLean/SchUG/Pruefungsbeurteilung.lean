@@ -5,7 +5,7 @@ import AustrianLawLean.SchUG.Zeugnisse
 
 Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), geltende Fassung am 27. Dezember 2026. § 35 (`NOR40281994`), § 37 (`NOR40275518`), § 38 (`NOR40281997`), § 39 (`NOR40264630`).
 
-Ab 1. September 2027 gelten § 37 (`NOR40281996`) und § 38 (`NOR40282007`) neu, beide hier ohne Änderung im Ergebnis.
+Ab 1. September 2027 gelten § 37 (`NOR40281996`) und § 38 (`NOR40282007`) neu, beide hier ohne Änderung im Ergebnis. § 35 Abs 3 gilt in dieser Fassung ab dem Haupttermin 2027 (§ 82 Abs 31 Z 2). Neu sind darin nur die Regeln zur Stellvertretung, die vier gerechneten Sätze standen schon in der Fassung davor (`NOR40275516`).
 
 Wer antreten darf und wie oft, rechnet `SchUG.AbschliessendePruefung`.
 
@@ -18,13 +18,12 @@ Wer antreten darf und wie oft, rechnet `SchUG.AbschliessendePruefung`.
 
 Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim VwGH, `SchulunterrichtsG §…` beim VfGH, `SchUG §…` beim BVwG; nur Rechtssätze, beim BVwG Entscheidungen). § 35: beim VwGH 5 und 3 Treffer, beim BVwG 3. § 37: je 3, beim BVwG 7. § 38: 9 und 8, beim BVwG 30. § 39: 2 und einer, beim BVwG 2. Beim VfGH bei keinem dieser Paragrafen ein Treffer.
 
-* **VwGH Ra 2016/10/0106, 21. 12. 2016** (`ECLI:AT:VWGH:2016:RA2016100106.L03`): Wird eine Klausur wegen vorgetäuschter Leistung nicht beurteilt, gibt es dagegen keinen eigenen Widerspruch. Der Fehler »können lediglich im Widerspruch gegen eine Entscheidung gemäß § 38 Abs. 6 Z. 4« geltend gemacht werden, also gegen das Ergebnis „nicht bestanden“ (`ECLI:AT:VWGH:2016:RA2016100106.L01`). Zuvor hatte das BVwG W227 2129884-1, 26. 7. 2016 (`ECLI:AT:BVWG:2016:W227.2129884.1.00`) verlangt, dass eine Täuschung »zweifelsfrei feststeht«.
+* **VwGH Ra 2016/10/0106, 21. 12. 2016** (`ECLI:AT:VWGH:2016:RA2016100106.L03`): Wird eine Klausur wegen vorgetäuschter Leistung nicht beurteilt, gibt es dagegen keinen eigenen Widerspruch. Der Fehler »können lediglich im Widerspruch gegen eine Entscheidung gemäß § 38 Abs. 6 Z. 4« geltend gemacht werden, also gegen das Ergebnis „nicht bestanden“ (`ECLI:AT:VWGH:2016:RA2016100106.L01`).
 * **BVwG W203 2257713-1, 6. 10. 2022** (`ECLI:AT:BVWG:2022:W203.2257713.1.00`): Gegen die Ablehnung einer besonderen Form der Präsentation der abschließenden Arbeit gibt es keinen Widerspruch.
 
 ## Zweifel
 
 * **Kompensationsprüfung negativ (§ 38 Abs 5):** Das Gesetz nennt nur die drei möglichen Noten und keine Rechenregel. Näheres steht in Verordnungen. Das Modell gibt deshalb alle drei Noten als möglich zurück.
-* **Abstimmung (§ 35 Abs 3):** Die Regeln gelten für Prüfungen ab dem Haupttermin 2027 (§ 82 Abs 31). Für ältere Prüfungen und ihre Wiederholung bleibt die alte Fassung (§ 82b Abs 3).
 * **Klausur und Kompensationsprüfung (§ 37 Abs 5):** Öffentlich sind nach dem Text die mündliche Prüfung und die Präsentation. Ob das auch für die mündliche Kompensationsprüfung gilt, die zur Klausurprüfung gehört, ist `offen`.
 
 ## Nicht modelliert
@@ -166,23 +165,24 @@ inductive Ergebnis where
   | nichtBestanden
   deriving DecidableEq, Repr
 
-/-- § 38 Abs 6 und § 41 Abs 1 Satz 4: Das Gesamtergebnis der abschließenden Prüfung. Alle Prüfungsgebiete der Vorprüfung und der Hauptprüfung zählen, Zusatzprüfungen nicht. Für den Erfolg gilt dieselbe Rechnung wie im Jahreszeugnis.
+/-- § 38 Abs 6 und § 41 Abs 1 Satz 4: Das Gesamtergebnis der abschließenden Prüfung. Alle Prüfungsgebiete der Vorprüfung und der Hauptprüfung zählen, Zusatzprüfungen nicht. Für den Erfolg gilt dieselbe Rechnung wie im Jahreszeugnis. `none`: In der Liste steht kein Prüfungsgebiet, das zählt.
     * @key 10009600/p38/abs6/satz2
     * @key 10009600/p38/abs6/satz3
     * @key 10009600/p38/abs6/z1
     * @key 10009600/p38/abs6/z2
     * @key 10009600/p38/abs6/z3
     * @key 10009600/p38/abs6/z4 -/
-def gesamtergebnis (gebiete : List Gebiet) : Ergebnis :=
+def gesamtergebnis (gebiete : List Gebiet) : Option Ergebnis :=
   let z : List Fachnote := (gebiete.filter fun g => !g.zusatz).map fun g => ⟨g.note, none, false⟩
-  if z.any fun f => f.note == none || f.note == some .nichtGenuegend then .nichtBestanden
-  else if ausgezeichnet true z then .ausgezeichnet
-  else if guterErfolg true z then .guterErfolg
-  else .bestanden
+  if z.isEmpty then none
+  else if z.any fun f => f.note == none || f.note == some .nichtGenuegend then some .nichtBestanden
+  else if ausgezeichnet true z then some .ausgezeichnet
+  else if guterErfolg true z then some .guterErfolg
+  else some .bestanden
 
-/-- § 40 Abs 1: Welche Prüfungsgebiete sind zu wiederholen? Nur die negativen und die nicht beurteilten.
-    * @key 10009600/p40/abs1 -/
-def zuWiederholen (gebiete : List (String × Gebiet)) : List String :=
+/-- § 38 Abs 6 Z 4: Welche Prüfungsgebiete sind nicht bestanden? Die negativen und die nicht beurteilten. Nur sie kommen für eine Wiederholung infrage; ob sie zusteht, rechnet `AbschliessendePruefung.nochmals`. Zusatzprüfungen stehen nicht in der Liste, auch sie kann man wiederholen (§ 41 Abs 3).
+    * @key 10009600/p38/abs6/z4 -/
+def nichtBestandeneGebiete (gebiete : List (String × Gebiet)) : List String :=
   (gebiete.filter fun g => !g.2.zusatz && (g.2.note == none || g.2.note == some .nichtGenuegend)).map (·.1)
 
 /-! ### Sätze -/
@@ -202,22 +202,23 @@ def beispielGebiete (noten : List Note) : List Gebiet := noten.map fun n => ⟨s
 
 /-- **Gesamtergebnis bei sieben Prüfungsgebieten:** vier Einser und drei Zweier sind ausgezeichnet. Mit einem Dreier braucht es fünf Einser, sonst ist es ein guter Erfolg. Ein Vierer schließt beides aus, ein Fünfer das Bestehen. -/
 theorem gesamtergebnis_beispiele :
-    gesamtergebnis (beispielGebiete [.sehrGut, .sehrGut, .sehrGut, .sehrGut, .gut, .gut, .gut]) = .ausgezeichnet ∧
-    gesamtergebnis (beispielGebiete [.sehrGut, .sehrGut, .sehrGut, .gut, .gut, .gut, .gut]) = .guterErfolg ∧
-    gesamtergebnis (beispielGebiete [.sehrGut, .sehrGut, .sehrGut, .sehrGut, .sehrGut, .gut, .befriedigend]) = .ausgezeichnet ∧
-    gesamtergebnis (beispielGebiete [.sehrGut, .sehrGut, .sehrGut, .sehrGut, .gut, .gut, .befriedigend]) = .guterErfolg ∧
-    gesamtergebnis (beispielGebiete [.sehrGut, .gut, .gut, .gut, .gut, .befriedigend, .befriedigend]) = .bestanden ∧
-    gesamtergebnis (beispielGebiete [.sehrGut, .sehrGut, .sehrGut, .sehrGut, .sehrGut, .sehrGut, .genuegend]) = .bestanden ∧
-    gesamtergebnis (beispielGebiete [.sehrGut, .sehrGut, .sehrGut, .sehrGut, .sehrGut, .sehrGut, .nichtGenuegend]) = .nichtBestanden ∧
-    gesamtergebnis (⟨none, false⟩ :: beispielGebiete [.sehrGut, .sehrGut]) = .nichtBestanden := by decide
+    gesamtergebnis (beispielGebiete [.sehrGut, .sehrGut, .sehrGut, .sehrGut, .gut, .gut, .gut]) = some .ausgezeichnet ∧
+    gesamtergebnis (beispielGebiete [.sehrGut, .sehrGut, .sehrGut, .gut, .gut, .gut, .gut]) = some .guterErfolg ∧
+    gesamtergebnis (beispielGebiete [.sehrGut, .sehrGut, .sehrGut, .sehrGut, .sehrGut, .gut, .befriedigend]) = some .ausgezeichnet ∧
+    gesamtergebnis (beispielGebiete [.sehrGut, .sehrGut, .sehrGut, .sehrGut, .gut, .gut, .befriedigend]) = some .guterErfolg ∧
+    gesamtergebnis (beispielGebiete [.sehrGut, .gut, .gut, .gut, .gut, .befriedigend, .befriedigend]) = some .bestanden ∧
+    gesamtergebnis (beispielGebiete [.sehrGut, .sehrGut, .sehrGut, .sehrGut, .sehrGut, .sehrGut, .genuegend]) = some .bestanden ∧
+    gesamtergebnis (beispielGebiete [.sehrGut, .sehrGut, .sehrGut, .sehrGut, .sehrGut, .sehrGut, .nichtGenuegend]) = some .nichtBestanden ∧
+    gesamtergebnis (⟨none, false⟩ :: beispielGebiete [.sehrGut, .sehrGut]) = some .nichtBestanden ∧
+    gesamtergebnis [] = none ∧ gesamtergebnis [⟨some .sehrGut, true⟩] = none := by decide
 
 /-- **Zusatzprüfung:** Ein Fünfer in der Zusatzprüfung aus Latein ändert am Gesamtergebnis nichts. -/
 theorem zusatzpruefung_zaehlt_nicht (gebiete : List Gebiet) (n : Option Note) :
     gesamtergebnis (⟨n, true⟩ :: gebiete) = gesamtergebnis gebiete := by simp [gesamtergebnis]
 
-/-- **Nur das negative Gebiet** ist zu wiederholen. -/
+/-- **Nicht bestanden** sind nur das negative und das nicht beurteilte Gebiet. Die anderen Noten bleiben. -/
 theorem nur_negatives_wiederholen :
-    zuWiederholen [("Deutsch", ⟨some .gut, false⟩), ("Mathematik", ⟨some .nichtGenuegend, false⟩), ("Abschließende Arbeit", ⟨none, false⟩), ("Latein", ⟨some .nichtGenuegend, true⟩)] =
+    nichtBestandeneGebiete [("Deutsch", ⟨some .gut, false⟩), ("Mathematik", ⟨some .nichtGenuegend, false⟩), ("Abschließende Arbeit", ⟨none, false⟩), ("Latein", ⟨some .nichtGenuegend, true⟩)] =
       ["Mathematik", "Abschließende Arbeit"] := by decide
 
 example : [Teil.muendlich, .praesentationDerArbeit, .klausur, .kompensation, .beratungUeberNoten].map oeffentlich = [.ja, .ja, .offen, .offen, .nein] := by decide
