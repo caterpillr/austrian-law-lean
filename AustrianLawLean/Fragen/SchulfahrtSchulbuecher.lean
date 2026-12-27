@@ -1,12 +1,13 @@
+import AustrianLawLean.FLAG.Haerteausgleich
 import AustrianLawLean.FLAG.Lehrlingsfahrten
 import AustrianLawLean.FLAG.Schulbuecher
 import AustrianLawLean.FLAG.Schuelerfreifahrt
 import AustrianLawLean.FLAG.SchulfahrtKosten
 
 /-!
-# Fragen: Schülerfreifahrt, Fahrtgeld für Lehrlinge, Schulbücher
+# Fragen: Schülerfreifahrt, Fahrtgeld für Lehrlinge, Schulbücher, Hilfe in Not
 
-Fragen zu §§ 30a bis 31h des Familienlastenausgleichsgesetzes 1967. Die Antworten gelten im Modell; Fassungen und Grenzen stehen in den Köpfen der verwendeten Module.
+Fragen zu §§ 30a bis 31h und 38a des Familienlastenausgleichsgesetzes 1967. Die Antworten gelten im Modell; Fassungen und Grenzen stehen in den Köpfen der verwendeten Module.
 Zum Grundanspruch auf Schulfahrtbeihilfe siehe `Fragen.FamilienbeihilfeAnspruch`.
 
 Keine Rechtsauskunft. Siehe README.
@@ -69,6 +70,11 @@ theorem frage_schulbuch_rueckgabe :
 theorem frage_schulbuch_ausserordentlich :
     (Schulbuecher.Unterricht.schule .oeffentlich true true .wegenSprache).schulbuecherGratis = true ∧ (Schulbuecher.Unterricht.haeuslich true).schulbuecherGratis = true ∧
     (Schulbuecher.Unterricht.schule .oeffentlich true true .sonstAusserordentlich).schulbuecherGratis = false := by
+  decide
+
+/-- **Frage:** Ihr Partner ist plötzlich gestorben, und Sie können mit zwei Kindern die Miete nicht mehr zahlen. Haben Sie Anspruch auf Geld aus dem Familienhärteausgleich? **Antwort:** Nein, einen Anspruch gibt es nicht. Der Bund kann Familien in Österreich aber helfen, wenn ein besonderes Ereignis sie unverschuldet in Not gebracht hat und sie Familienbeihilfe bekommen. Ein Ansuchen lohnt sich also. Auch Schwangere können ansuchen. -/
+theorem frage_haerteausgleich :
+    Haerteausgleich.familie (.mitKind true) .oesterreich ja = offen ∧ Haerteausgleich.familie (.mitKind false) .oesterreich ja = nein ∧ Haerteausgleich.familie (.mitKind true) .oesterreich nein = nein ∧ Haerteausgleich.familie .schwanger .oesterreich ja = offen := by
   decide
 
 end AustrianLawLean.Fragen.SchulfahrtSchulbuecher

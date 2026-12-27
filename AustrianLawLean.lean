@@ -1819,6 +1819,7 @@ import AustrianLawLean.FLAG.Dienstgeberbeitrag
 import AustrianLawLean.FLAG.ErhoehteBeihilfe
 import AustrianLawLean.FLAG.Familienbeihilfe
 import AustrianLawLean.FLAG.Freiwilligendienst
+import AustrianLawLean.FLAG.Haerteausgleich
 import AustrianLawLean.FLAG.Kalender
 import AustrianLawLean.FLAG.Lehrlingsfahrten
 import AustrianLawLean.FLAG.Mehrkindzuschlag

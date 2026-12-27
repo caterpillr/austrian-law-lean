@@ -181,7 +181,8 @@
       "nummer": "39",
       "dokumentnummer": "NOR40176589",
       "dateien": [
-        "AustrianLawLean/FLAG/BeitragLandwirtschaft.lean"
+        "AustrianLawLean/FLAG/BeitragLandwirtschaft.lean",
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
       ],
       "notiz": "Abs 2 lit d und Abs 3: Beiträge von land- und forstwirtschaftlichen Betrieben, ausschließliche Bundesabgabe; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2028 (NOR40279688) ändert nur Abs 2 lit b (Einkommensteuer-Zuweisung), Abs 2 lit d und Abs 3 gleich",
       "bekannt": [
@@ -814,6 +815,357 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/FLAG/Lehrlingsfahrten.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "38a",
+      "dokumentnummer": "NOR40231913",
+      "hash": "sha256:c26afdbef7fea8f92979d6e2af381be6763d36a314da983a8ebea7bc1e850036",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "38b",
+      "dokumentnummer": "NOR12095431",
+      "hash": "sha256:17205316f08493009d9f29d5326ba2b3cd8db53da91a290980dde039d5800a11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "38c",
+      "dokumentnummer": "NOR12095432",
+      "hash": "sha256:b784581d8812a5cec5bb9cf1bc24f1cf33db453a6292c26a7b363365ef8511aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "38j",
+      "dokumentnummer": "NOR40260615",
+      "hash": "sha256:76f095ff94eaf8ad41a3a373a662a3c22e039216c7f1b6f1f7aae1ada0055770",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "39a",
+      "dokumentnummer": "NOR40262520",
+      "hash": "sha256:72f6e5cefd7d26e6e6d002e73c4f63863604cfffb46e706ae8b332a5eea24b92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "39b",
+      "dokumentnummer": "NOR12095435",
+      "hash": "sha256:a072011c6bfe59446a0595406e91a1747531fa8a9e3db2331bdac939d09370b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "39c",
+      "dokumentnummer": "NOR40012068",
+      "hash": "sha256:8f28d8290b9709ec00b28261b7645196307785d0c2b11a3c2ad05f0e57b36f21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "39d",
+      "dokumentnummer": "NOR40013680",
+      "hash": "sha256:c48563c571d7c27e5485199237d190cd53873f43a77989c852f37f38c67d312b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "39f",
+      "dokumentnummer": "NOR40055681",
+      "hash": "sha256:c573da24c1a5c2374da52e067ac89c262aad60f5eb9fc3c4beb5d653c53a8416",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "39g",
+      "dokumentnummer": "NOR40280954",
+      "hash": "sha256:ea6576ba443aa61c3f160449fe2129a04e6a6c3378f7cba4df8d1fc011e73beb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "39i",
+      "dokumentnummer": "NOR40073547",
+      "hash": "sha256:cb74757c29355579351f4db16e1ac757015347958c187d1936f6da9f65c64117",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "39j",
+      "dokumentnummer": "NOR40215163",
+      "hash": "sha256:b6c13c360815dd47f7b66d7c949f879bc729e20832c6ccf665805708530fe420",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "39k",
+      "dokumentnummer": "NOR40274989",
+      "hash": "sha256:02d4490f390449e28592ab96a50f19d2ffede4a3268def46994fd5ff2fd041e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "39l",
+      "dokumentnummer": "NOR40232221",
+      "hash": "sha256:5b6f473ec37d71ebc5cbb4082f9b80d8bf09c2f6626511d38111f01fdf8e5adb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "39m",
+      "dokumentnummer": "NOR40073548",
+      "hash": "sha256:d9be32af9a2727dda346f1ee3382718020bf77a5d49809c48fad9ea63caaed35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "39n",
+      "dokumentnummer": "NOR40154142",
+      "hash": "sha256:9122b5b614273288ae45b385f26f6c47253913d084f1f85c57d555e8069b01ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "39o",
+      "dokumentnummer": "NOR40182461",
+      "hash": "sha256:9ed297d86067ce377a22ff1040b9116b45ba0bea5da4575a7beafd465a989a32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR12117660",
+      "hash": "sha256:0cb767495f15135fa694fe9c391c25f60c3a5382010e4453b5f5c12774f3bd8c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "46a",
+      "dokumentnummer": "NOR40272264",
+      "hash": "sha256:de46c2a046cad9a07fe7da26b10cb3a47dc092edbb523f69bf6bff9cad7cd418",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "46b",
+      "dokumentnummer": "NOR12095448",
+      "hash": "sha256:3c593be5628b82bcb0ea35d04783ba0ce31f52b2a28cad2293d6d676fb2cabdc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR12095449",
+      "hash": "sha256:32a47222af894a30eb6fc3c30831765f47dbe2f2e0ea472fe3847930a38812c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR12095450",
+      "hash": "sha256:f88f58e381ca099cdc37e8691bd6986d088154e7c4ed6ae787919c7711d81a7c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR12095451",
+      "hash": "sha256:f676bbdec36db4db4096c84cacdbc40a4790aabee70b15b43203c18fa62baf57",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR12095452",
+      "hash": "sha256:65155efd88de7cae1d3490ecd4afe23ffe8720bb50d7a4c71e114f1aa7bbc930",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40143528",
+      "hash": "sha256:a3238b83f4325dd26a0becc8d56f78aafd77925de8b89defa69f1e1e48d6bd72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR12111672",
+      "hash": "sha256:c5f752ae77f4b7bf87e4998254120e3c581a6bc464d6893f0c66724d6d844ee4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40013690",
+      "hash": "sha256:26cce53ea5b78d5b3d014e5b3cfc82e930d45d1e4b64d17dc7d0875ad811e763",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
       ]
     }
   ],

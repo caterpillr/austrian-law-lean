@@ -206,7 +206,7 @@ theorem freifahrt_voraussetzungen :
 /-- Den Antrag stellen die Eltern nur bei Minderjährigen und nur, wo es keine Pauschale mit dem Verkehrsverbund gibt. -/
 theorem freifahrt_antrag :
     voraussetzungen { muster with antrag := false } ja = nein ∧ voraussetzungen { muster with antrag := false, verbundPauschale := true } ja = ja ∧
-    antragNoetig true false = false ∧ antragNoetig false false = true := by
+    voraussetzungen { muster with volljaehrig := true, alterSchuljahrBeginn := 18, familienbeihilfe := true, antrag := false } ja = ja := by
   decide
 
 /-- Wer am Beginn des Schuljahres schon 24 ist, bekommt keine Bestätigung mehr. -/

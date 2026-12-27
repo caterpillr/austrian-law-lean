@@ -220,7 +220,7 @@ theorem lehrling_teilstrecke (l : Lage) (meter : Nat) : anspruch l ⟨meter, tru
 /-- Die Beträge seit 2026. Unter drei Fahrten pro Woche gibt es nichts, genau 10 km zählen zur niedrigen Stufe. -/
 theorem lehrling_betraege :
     lehrbetriebCent ⟨2026, 1, 1⟩ 10000 3 = some 2400 ∧ lehrbetriebCent ⟨2026, 1, 1⟩ 10001 5 = some 3600 ∧ lehrbetriebCent ⟨2026, 1, 1⟩ 10001 2 = some 0 ∧
-    lehrbetriebCent ⟨2025, 12, 31⟩ 10000 5 = none ∧ heimfahrtCent ⟨2025, 12, 31⟩ 10000 = none ∧
+    lehrbetriebCent ⟨2025, 12, 31⟩ 10000 5 = none ∧ heimfahrtCent ⟨2025, 12, 31⟩ 10000 = none ∧ heimfahrtCent ⟨2026, 1, 1⟩ 10000 = some 1900 ∧
     [50000, 50001, 100000, 100001, 300000, 300001, 600000, 600001].map (heimfahrtCent ⟨2027, 1, 1⟩) =
       [some 1900, some 3200, some 3200, some 4200, some 4200, some 5000, some 5000, some 5800] := by
   decide
@@ -242,7 +242,7 @@ theorem lehrling_verbundausweis :
 
 /-- Befund: Für den Rest neben dem Verbundausweis muss der Weg über 2 km lang sein. Genau 2 km genügen hier nicht, beim Weg ohne Ausweis schon. -/
 theorem lehrling_restweg :
-    restLehrbetriebCent ⟨2027, 1, 1⟩ 2000 5 = some 0 ∧ restLehrbetriebCent ⟨2027, 1, 1⟩ 2001 5 = some 2400 ∧ anspruch muster ⟨2000, false⟩ = true ∧
+    restLehrbetriebCent ⟨2027, 1, 1⟩ 2000 5 = some 0 ∧ restLehrbetriebCent ⟨2027, 1, 1⟩ 2001 5 = some 2400 ∧ restLehrbetriebCent ⟨2027, 1, 1⟩ 10001 5 = some 3600 ∧ anspruch muster ⟨2000, false⟩ = true ∧
     [2000, 2001, 10000, 10001].map (restHeimfahrtCent ⟨2027, 1, 1⟩) = [some 0, some 500, some 500, some 1900] := by
   decide
 

@@ -116,7 +116,7 @@ theorem schulfahrt_verbundausweis :
 
 /-- Befund: Neben dem Verbundausweis zählt erst ein Rest von mehr als 2 km. Ohne Ausweis genügen genau 2 km. -/
 theorem schulfahrt_reststrecke :
-    restSchulwegCent ⟨2026, 9, 1⟩ 2000 5 = some 0 ∧ restSchulwegCent ⟨2026, 9, 1⟩ 2001 5 = some 3000 ∧ anspruch { musterLage with wegMeter := 2000 } = true ∧
+    restSchulwegCent ⟨2026, 9, 1⟩ 2000 5 = some 0 ∧ restSchulwegCent ⟨2026, 9, 1⟩ 2001 5 = some 3000 ∧ restSchulwegCent ⟨2026, 9, 1⟩ 10001 5 = some 4500 ∧ anspruch { musterLage with wegMeter := 2000 } = true ∧
     [2000, 2001, 10000, 10001].map (restHeimfahrtCent ⟨2026, 9, 1⟩) = [some 0, some 500, some 500, some 1900] := by
   decide
 
