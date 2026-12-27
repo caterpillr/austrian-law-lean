@@ -18,9 +18,9 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 /-! ## Steiermark -/
 
 open StmkJagdG.Abschuss in
-/-- **Frage:** Ihr steirischer Abschussplan nennt für Oktober 2026 fünf Rehböcke der Klasse II. Sie erlegen nur vier. Ist der Plan
-    eingehalten?
-    **Antwort:** Nein. Diese Zahl darf weder unter- noch überschritten werden. -/
+/-- **Frage:** Ihr steirischer Abschussplan nennt für Oktober 2026 fünf Rehböcke der Klasse II. Sie erlegen nur vier und nichts an
+    deren Stelle. Ist der Plan eingehalten?
+    **Antwort:** Nein. Diese Zahl darf weder unter- noch überschritten werden (ohne besondere Genehmigung oder Anordnung). -/
 theorem frage_stmk_rehbock_vier :
     erfuellt ⟨2026, 10, 1⟩ false .rehBockII 5 4 = some false := by decide +kernel
 
@@ -44,8 +44,8 @@ open StmkJagdG.Verbote in
     auch das Nachtzielgerät erlaubt, mit Schulungskurs und Zustimmung der oder des Jagdausübungsberechtigten. -/
 theorem frage_stmk_schwarzwild_nacht :
     nachtjagdVerboten ⟨2026, 11, 1⟩ .schwarzwild .nacht false = some nein ∧
-    nachtzielgeraetErlaubt ⟨2026, 11, 1⟩ (some .schwarzwildLandwirtschaft) true true = some true ∧
-    nachtzielgeraetErlaubt ⟨2026, 11, 1⟩ (some .schwarzwildLandwirtschaft) true false = some false := by decide +kernel
+    nachtzielgeraetErlaubt ⟨2026, 11, 1⟩ (some .schwarzwildLandwirtschaft) true true false = some true ∧
+    nachtzielgeraetErlaubt ⟨2026, 11, 1⟩ (some .schwarzwildLandwirtschaft) true false false = some false := by decide +kernel
 
 /-! ## Tirol -/
 
@@ -59,8 +59,7 @@ theorem frage_tir_nicht_erfuellt :
 
 open TirJagdG.Abschuss in
 /-- **Frage:** Bis wann müssen Sie in Tirol den Abschussplan für das Jagdjahr 2026/27 abgeben?
-    **Antwort:** Offen ist nur, was an freien Tagen gilt; 2026 ist der 7. April ein Dienstag, also: bis 7. April. Am 8. April ist es zu spät.
-    -/
+    **Antwort:** Offen ist nichts: Der 7. April 2026 ist ein Dienstag. Bis zum 7. April; am 8. April ist es zu spät. -/
 theorem frage_tir_vorlage :
     planRechtzeitig 2026 ⟨2026, 4, 7⟩ = some ja ∧ planRechtzeitig 2026 ⟨2026, 4, 8⟩ = some nein := by decide +kernel
 
@@ -74,7 +73,7 @@ open TirJagdG.Verbote in
 /-- **Frage:** Die Sonne geht in Tirol um 17 Uhr unter. Dürfen Sie um 18:15 Uhr noch auf einen Hasen schießen?
     **Antwort:** Ja, was die Nachtzeit betrifft: Sie beginnt erst 90 Minuten nach Sonnenuntergang, also nach 18:30 Uhr. -/
 theorem frage_tir_hase_abends :
-    tageszeit 420 1020 1095 = .tag ∧ nachtjagdVerboten ⟨2026, 11, 1⟩ .hase .tag false = some nein ∧
-    nachtjagdVerboten ⟨2026, 11, 1⟩ .hase .nacht false = some ja := by decide +kernel
+    tageszeit 420 1020 1095 = .tag ∧ nachtjagdVerboten ⟨2026, 11, 1⟩ .hase .tag false nein = some nein ∧
+    nachtjagdVerboten ⟨2026, 11, 1⟩ .hase .nacht false nein = some ja := by decide +kernel
 
 end AustrianLawLean.Fragen.JagdAbschuss

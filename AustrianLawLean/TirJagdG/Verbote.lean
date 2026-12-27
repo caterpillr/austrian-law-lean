@@ -43,6 +43,7 @@ Abgefragt am 26. 12. 2026 (VwGH, Rechtssätze): „JagdG Tir 2004 §40“ (1 Tre
 
 ## Nicht modelliert
 
+* lit c Bolzen und Pfeile; die Geldstrafe bis 2 000 Euro zu Abs 5 (§ 70 Abs 2 Z 19).
 * lit a (verbotene Waffen nach dem Waffengesetz), lit b (Mindestenergie; die Verordnung nach Abs 6 ist nicht gelesen), lit f, g, h, j, l,
   die Verordnungen und Bewilligungen nach Abs 2 bis 4 (Eingabe `ausnahme`), das Verfahren des Abs 5 mit Auflagen.
 * Verschulden, Verjährung und Verfall (§ 70 Abs 3).
@@ -101,26 +102,28 @@ def tageszeit (sa su uhrzeit : Nat) : Tageszeit :=
   else if uhrzeit = su + 90 ∨ uhrzeit + 90 = sa then .grenze
   else .tag
 
-/-- § 40 Abs 1 lit e mit Abs 2, 2a, 3: Ist das Nachstellen verboten? `ausnahme` sagt, ob eine Verordnung oder Bewilligung greift.
-    `none` vor dem 20. August 2024.
-    @key p40/abs1/litE -/
-def nachtjagdVerboten (d : Datum) (wild : Wild) (zeit : Tageszeit) (ausnahme : Bool) : Option Wertung :=
+/-- § 40 Abs 1 lit e mit Abs 2, 2a, 3 und § 39 Abs 1: Ist das Nachstellen verboten? `ausnahme` sagt, ob eine Verordnung oder
+    Bewilligung greift; kümmerndes und krankes Wild darf auch zur Nachtzeit erlegt werden. `none` vor dem 20. August 2024.
+    @key p40/abs1/litE
+    @key p39/abs1/satz1 -/
+def nachtjagdVerboten (d : Datum) (wild : Wild) (zeit : Tageszeit) (ausnahme : Bool) (kuemmerndOderKrank : Wertung) :
+    Option Wertung :=
   if Datum.lt d giltAb then none
   else some <|
     if !nachtverbotErfasst wild || ausnahme then nein
     else match zeit with
       | .tag => nein
-      | .nacht => ja
-      | .grenze => offen
+      | .nacht => nicht kuemmerndOderKrank
+      | .grenze => und (nicht kuemmerndOderKrank) offen
 
 /-- § 40 Abs 1 lit c: Schrot, Posten oder gehacktes Blei auf Schalenwild oder Murmeltiere; der Fangschuss und der Hegeabschuss mit Schrot
-    in weidgerechter Weise sind erlaubt (`fangOderHege`, `weidgerecht`).
+    in weidgerechter Weise sind erlaubt (`fangOderHegeschussMitSchrot`, `weidgerecht`).
     @key p40/abs1/litC -/
-def schrotVerboten (d : Datum) (wild : Wild) (fangOderHege : Bool) (weidgerecht : Wertung) : Option Wertung :=
+def schrotVerboten (d : Datum) (wild : Wild) (fangOderHegeschussMitSchrot : Bool) (weidgerecht : Wertung) : Option Wertung :=
   if Datum.lt d giltAb then none
   else some <|
     if !(schalenwild wild || decide (wild = .murmel)) then nein
-    else if fangOderHege then nicht weidgerecht else ja
+    else if fangOderHegeschussMitSchrot then nicht weidgerecht else ja
 
 /-- § 40 Abs 1 lit d: Lappjagd innerhalb von 300 Metern zur Jagdgebietsgrenze. **Lesart:** die 300 Meter gehören zur Zone. -/
 def lappjagdVerboten (d : Datum) (abstandMeter : Nat) : Option Bool :=
@@ -195,12 +198,13 @@ theorem nacht_grenze_tirol :
 
 /-- Hasen sind vom Nachtverbot erfasst, Stockenten, Schwarzwild und Birkhahnen nicht. -/
 theorem hase_nachts :
-    nachtjagdVerboten ⟨2026, 11, 1⟩ .hase .nacht false = some ja ∧
-    nachtjagdVerboten ⟨2026, 11, 1⟩ .stockente .nacht false = some nein ∧
-    nachtjagdVerboten ⟨2026, 11, 1⟩ .schwarz .nacht false = some nein ∧
-    nachtjagdVerboten ⟨2026, 11, 1⟩ .auerOderBirkhahn .nacht false = some nein ∧
-    nachtjagdVerboten ⟨2026, 11, 1⟩ .hase .nacht true = some nein ∧
-    nachtjagdVerboten ⟨2024, 8, 19⟩ .hase .nacht false = none := by decide +kernel
+    nachtjagdVerboten ⟨2026, 11, 1⟩ .hase .nacht false nein = some ja ∧
+    nachtjagdVerboten ⟨2026, 11, 1⟩ .stockente .nacht false nein = some nein ∧
+    nachtjagdVerboten ⟨2026, 11, 1⟩ .schwarz .nacht false nein = some nein ∧
+    nachtjagdVerboten ⟨2026, 11, 1⟩ .auerOderBirkhahn .nacht false nein = some nein ∧
+    nachtjagdVerboten ⟨2026, 11, 1⟩ .hase .nacht true nein = some nein ∧
+    nachtjagdVerboten ⟨2026, 11, 1⟩ .schalenOhneSchwarz .nacht false ja = some nein ∧
+    nachtjagdVerboten ⟨2024, 8, 19⟩ .hase .nacht false nein = none := by decide +kernel
 
 /-- Schrot auf ein Murmeltier ist verboten, beim weidgerechten Fangschuss erlaubt, bei ungeklärter Weidgerechtigkeit offen. -/
 theorem schrot_fangschuss :

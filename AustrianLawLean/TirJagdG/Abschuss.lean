@@ -43,10 +43,10 @@ Abgefragt am 26. 12. 2026 (VwGH, Rechtssätze): „JagdG Tir 2004 §37a“ (1 Tr
 * **Ein nicht erfüllter Plan bei Rot- oder Rehwild in den letzten drei Jahren führt nur zur Kürzung, nicht zur Versagung
   (`nur_nichterfuellung`).**
 * **Von Amts wegen: mindestens 20 Prozent weniger trophäentragende Stücke (`amtswegig_grenze`).**
-* **Fallwild zählt im laufenden Jahr nur, wenn der Plan am Ende nicht erfüllt ist (`fallwild_laufend`).**
 
 ## Nicht modelliert
 
+* Die Reihenfolge der Kürzung (§ 37b Abs 1a und 4: von den hochwertigsten Klassen abwärts).
 * Die Inhalte des Plans (§ 37a Abs 2 bis 5), die Abfolge und gemeinsame Erfüllung (§ 37a Abs 7, § 37b Abs 6 und 7), die Verordnungen nach
   § 37c Abs 2 und § 38 Abs 3 und 4, die Besonderheiten der Hühnervögel (§ 38a), die Wertung, ob der Plan den angemessenen Wildbestand
   gewährleistet (Eingabe), die Vorbesprechung nach § 37 außer der Frist, § 39 Abs 3 und 4.
@@ -85,7 +85,8 @@ def planRechtzeitig (jahr : Nat) (tag : Datum) : Option Wertung :=
   if jahr < 2025 then none else some (rechtzeitigAvgOderArt5 ⟨jahr, 4, 7⟩ tag)
 
 /-- § 37 Abs 1: Jagdjahrvorbesprechung bis 31. März (letzter Tag ohne Verschiebung: eine Pflicht der Behörde, **Lesart**). -/
-def vorbesprechungRechtzeitig (tag : Datum) : Bool := Datum.le tag ⟨tag.jahr, 3, 31⟩
+def vorbesprechungRechtzeitig (tag : Datum) : Option Bool :=
+  if Datum.lt tag giltAb then none else some (Datum.le tag ⟨tag.jahr, 3, 31⟩)
 
 /-- § 37b Abs 1 bis 4: Ausgang. -/
 inductive Entscheidung where
@@ -97,8 +98,8 @@ inductive Entscheidung where
   | vonAmtsWegen
   /-- Abs 2: Zweifel an der Gewährleistung, mündliche Verhandlung. -/
   | verhandlung
-  /-- Bedenken der Hegemeisterin oder des Hegemeisters, der Plan gewährleistet den Bestand, aber keine Verhandlung: ob Abs 3 die
-      Genehmigung ohne Verhandlung trägt, sagt der Text nicht. -/
+  /-- Vom Text nicht entschieden: Bedenken der Hegemeisterin oder des Hegemeisters ohne Verhandlung; nach der Verhandlung weiter
+      zweifelhafte Gewährleistung; oder nach der Verhandlung nicht erfüllte Vorjahre (ob Abs 3 die Kürzung des Abs 1a mitnimmt). -/
   | offen
   deriving DecidableEq, Repr
 
@@ -114,11 +115,11 @@ def entscheidung (vorgelegt : Bool) (gewaehrleistet : Wertung) (keineBedenken dr
   if !vorgelegt then .vonAmtsWegen
   else match gewaehrleistet with
     | .nein => .vonAmtsWegen
-    | .offen => .verhandlung
+    | .offen => if verhandelt then .offen else .verhandlung
     | .ja =>
-      if keineBedenken then
-        (if dreiJahreErfuellt then .genehmigen else .genehmigenMitKuerzung)
-      else (if verhandelt then .genehmigen else .offen)
+      if verhandelt then (if dreiJahreErfuellt then .genehmigen else .offen)
+      else if keineBedenken then (if dreiJahreErfuellt then .genehmigen else .genehmigenMitKuerzung)
+      else .offen
 
 /-- § 37b Abs 4 Satz 3: Zulässige Festsetzung `f` der trophäentragenden Stücke gegenüber `basis` Stück: mindestens um 20 v.H. reduziert.
     **Lesart:** Bezugsgröße ist die Zahl, die ohne die Kürzung festzusetzen wäre. -/
@@ -208,21 +209,23 @@ theorem vorlage_grenze :
     planRechtzeitig 2026 ⟨2026, 4, 7⟩ = some ja ∧ planRechtzeitig 2026 ⟨2026, 4, 8⟩ = some nein ∧
     planRechtzeitig 2024 ⟨2024, 4, 1⟩ = none := by decide +kernel
 
-example : vorbesprechungRechtzeitig ⟨2027, 3, 31⟩ = true := by decide +kernel
-example : vorbesprechungRechtzeitig ⟨2027, 4, 1⟩ = false := by decide +kernel
+example : vorbesprechungRechtzeitig ⟨2027, 3, 31⟩ = some true := by decide +kernel
+example : vorbesprechungRechtzeitig ⟨2027, 4, 1⟩ = some false := by decide +kernel
 
 /-- Ohne Vorlage oder bei fehlender Gewährleistung wird von Amts wegen festgesetzt, gleich was sonst gilt. -/
 theorem ohne_gewaehrleistung_amtswegig (b c d : Bool) (w : Wertung) :
     entscheidung false w b c d = .vonAmtsWegen ∧ entscheidung true nein b c d = .vonAmtsWegen := by
   simp [entscheidung]
 
-/-- Fehlt nur die Erfüllung der Vorjahre, wird mit Kürzung genehmigt. -/
-theorem nur_nichterfuellung (v : Bool) : entscheidung true ja true false v = .genehmigenMitKuerzung := by
-  simp [entscheidung]
+/-- Fehlt ohne Verhandlung nur die Erfüllung der Vorjahre, wird mit Kürzung genehmigt. -/
+theorem nur_nichterfuellung : entscheidung true ja true false false = .genehmigenMitKuerzung := by decide
 
 example : entscheidung true ja true true false = .genehmigen := by decide
 example : entscheidung true ja false true false = .offen := by decide
 example : entscheidung true ja false true true = .genehmigen := by decide
+example : entscheidung true ja true false true = .offen := by decide
+example : entscheidung true ja false false true = .offen := by decide
+example : entscheidung true offen true true true = .offen := by decide
 example : entscheidung true offen true true false = .verhandlung := by decide
 
 /-- 20 Prozent: bei zehn Stück höchstens acht, bei sieben höchstens fünf (abgerundet). -/
@@ -265,7 +268,7 @@ theorem hirsch_grenze :
 example : trophaeVorzulegen .gams false 1 = true := by decide
 example : trophaeVorzulegen .reh false 3 = false := by decide
 
-/-- Fallwild wird nur bei nicht erfülltem Plan auf das laufende Jahr angerechnet. -/
+/-- Ausgewiesen (entfaltet nur die Definition): Fallwild zählt nur bei nicht erfülltem Plan im laufenden Jahr. -/
 theorem fallwild_laufend : aufLaufendenPlan true = false ∧ aufLaufendenPlan false = true := by decide
 
 example : hoechststrafeEuro ⟨2026, 5, 1⟩ .gegenPlan = some 6000 := by decide +kernel
