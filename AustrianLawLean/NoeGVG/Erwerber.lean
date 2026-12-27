@@ -98,7 +98,9 @@ def paragraph36Ab : Datum := ⟨2015, 1, 1⟩
 
 /-- § 3 Z 2: Landwirt, entweder weil er bewirtschaftet und zu einem erheblichen Teil davon lebt (lit a), oder weil er das
     nach dem Erwerb will, mit ausreichenden Gründen (`absichtBelegt`) und Fähigkeiten aus Ausbildung und praktischer
-    Tätigkeit (lit b); `ausbildung` und `taetigkeit` heißen: sie vermitteln die nötigen Fähigkeiten. Juristische Personen und eine KG sind nie Landwirte (VwGH Ra 2026/11/0010, L01).
+    Tätigkeit (lit b); `ausbildung` und `taetigkeit` heißen: sie vermitteln die nötigen Fähigkeiten. `natuerlichePerson = false` ergibt `nein`: Für juristische Personen und eine KG sagt das VwGH Ra 2026/11/0010, L01. Für lit b
+    (dort fallbezogen nicht von Bedeutung) und für andere Personengesellschaften, etwa eine OG, ist es eine **Lesart** des
+    Modells.
     `stichtag`: Tag des Vertragsabschlusses (§ 39 Abs 3). -/
 def landwirt (stichtag : Datum) (natuerlichePerson : Bool)
     (bewirtschaftet erheblicherTeil absichtBelegt ausbildung taetigkeit : Wertung) : Option Wertung :=

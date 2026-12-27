@@ -199,7 +199,7 @@ example : untersagungZ3 ⟨2007, 4, 5⟩ .ja .ja false .ja .ja false = none := b
 /-! ## § 2 Abs 9: Lebensgefährten -/
 
 /-- § 2 Abs 9: Lebensgefährten nach mindestens drei Jahren Hausgemeinschaft. `gleichEhe` sagt, ob sie wirtschaftlich wie
-    eine Ehe eingerichtet ist. Vor dem dritten Jahrestag des Beginns `.nein`, am Tag davor `.offen` (Zählweise). -/
+    eine Ehe oder eine eingetragene Partnerschaft eingerichtet ist. Vor dem dritten Jahrestag des Beginns `.nein`, am Tag davor `.offen` (Zählweise). -/
 def lebensgefaehrten (stichtag beginn : Datum) (gleichEhe : Wertung) : Option Wertung :=
   if Datum.lt stichtag paragraph2Ab then none
   else

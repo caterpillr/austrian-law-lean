@@ -63,10 +63,11 @@ Niederösterreich). Die Wertungen bleiben Eingaben.
 ## Geltungsbeginn
 
 Die Funktionen nehmen den Tag entgegen und antworten `none` vor der Fassung, die sie abbilden: § 5 vor dem 19. Juli 2024
-(LGBl. Nr. 59/2024), § 4 Abs 3, 4 und 8 vor dem 28. Juli 2018. § 4 Abs 6 Z 5 ist neu ab dem 1. Jänner 2027 (LGBl. Nr.
-62/2026); eine Übergangsbestimmung dazu steht nicht in der Gesetzesfassung des RIS und das Landesgesetzblatt ist nicht
-gelesen. Liegt der Abschluss vor 2027 und die Entscheidung danach, sagt das Modell deshalb `offen`. § 36 Abs 3 nimmt
-Rechtserwerbe aus, deren Titel vor dem 1. Dezember 1994 entstanden ist.
+(LGBl. Nr. 59/2024), § 4 Abs 3, 4 und 8 vor dem 28. Juli 2018. § 4 Abs 6 Z 5 ist neu ab dem 1. Jänner 2027 (Art. VII Z
+3 LGBl. Nr. 62/2026, in Kraft nach Art. XVII Abs 2). Das Gesetzblatt enthält für die Änderung des
+Grundverkehrsgesetzes keine Übergangsregel zu Verfahren (Art. XVII Abs 1 Satz 2 gilt nur für Art. VI). Weil eine Regel
+fehlt, sagt das Modell bei Abschluss vor 2027 und Entscheidung danach `offen`. § 36 Abs 3 nimmt Rechtserwerbe aus,
+deren Titel vor dem 1. Dezember 1994 entstanden ist.
 
 ## Befunde
 
@@ -91,7 +92,8 @@ Erwerbe zusammenzurechnen sind, sagt der Text nicht.
 
 * § 5 Abs 1 Satz 2 (Inhalt der Mitteilung). Ob der Vorsitzende nach Abs 2 Satz 1 absieht, ist Ermessen.
 * § 1 Abs 3 (Erwerbe, die ganz ausgenommen sind): wird als nicht vorliegend vorausgesetzt.
-* Welche Ausnahmen bei Anteilen sinngemäß passen (§ 4 Abs 8 letzter Satz): Eingabe.
+* Welche Ausnahmen von der Genehmigungspflicht (§ 4 Abs 1) bei Anteilen sinngemäß passen (§ 4 Abs 8 letzter Satz):
+  Eingabe. § 5 Abs 5 nimmt nur von Bekanntmachung und Untersagung aus.
 * § 4 Abs 4a (welche natürliche Person die Voraussetzungen erfüllen muss) und die Verordnung nach § 4 Abs 7.
 * § 2 Abs 5 bis 8 (Wohnsitz, Angehörige, Lebensgefährten) im Einzelnen: die Angehörigeneigenschaft ist Eingabe.
 
@@ -154,7 +156,7 @@ example : bewirtschaftungJedenfalls ⟨2026, 5, 1⟩ .nein false false 0 0 ≠ s
 
 /-- § 4 Abs 6 Z 5 in der Fassung ab 1. Jänner 2027: Ist der neue Untersagungsgrund erfüllt? `agrar` ist die Wertung, ob
     ohne stichhaltigen Grund eine erheblich nachteilige Agrarstruktur entsteht. Bei Abschluss vor 2027 und Entscheidung
-    ab 2027 ist das anwendbare Recht nicht gelesen. `none` vor dem 28. Juli 2018 und für eine Entscheidung vor dem
+    ab 2027 fehlt eine Übergangsregel (`offen`). `none` vor dem 28. Juli 2018 und für eine Entscheidung vor dem
     Abschluss. -/
 def agrarstrukturGrund (abschluss entscheidung : Datum) (agrar : Wertung) : Option Wertung :=
   if Datum.lt abschluss paragraph4Ab || Datum.lt entscheidung abschluss then none
@@ -213,8 +215,9 @@ def schwellenZ2 (a : Anteil) : Bool :=
 
 /-- § 4 Abs 8 mit § 1 Abs 2 Z 6: Bedarf der Anteilserwerb nach § 4 der Genehmigung? `landwirtschaftlich` sagt, ob die
     Gesellschaft überwiegend auf dem Gebiet der Land- und Forstwirtschaft tätig ist oder werden soll; `ausnahme`, ob eine
-    der nach dem letzten Satz sinngemäß geltenden Ausnahmen (§ 4 Abs 1, § 5) greift. Ausländer brauchen daneben eine
-    Genehmigung nach § 8 Abs 3a; `some .nein` sagt darüber nichts. `none` vor dem 28. Juli 2018. -/
+    sinngemäß geltende Ausnahme von der Genehmigungspflicht (§ 4 Abs 1) greift. Die Ausnahmen des § 5 Abs 5 betreffen nur
+    Bekanntmachung und Untersagung, nicht die Genehmigung. Ausländer brauchen daneben
+    eine Genehmigung nach § 8 Abs 3a; `some .nein` sagt darüber nichts. `none` vor dem 28. Juli 2018. -/
 def anteilsgenehmigung (stichtag : Datum) (a : Anteil) (landwirtschaftlich ausnahme : Wertung) : Option Wertung :=
   if Datum.lt stichtag paragraph4Ab then none
   else some (Wertung.und (Wertung.ofBool (a.form != .sonstige && a.grundOderAnspruch && a.mehrheit))

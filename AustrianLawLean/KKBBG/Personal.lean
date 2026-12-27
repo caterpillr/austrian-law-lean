@@ -84,9 +84,11 @@ def kinderJeFachkraft (jahr : Nat) (g : Gruppe) : Option Nat :=
 
 /-- Zahl der nötigen Fachkräfte für eine Gruppe: `kinder` ist die Gesamtzahl, `ueberzogen` davon die Zahl der Überziehung
 nach § 10 Abs 4, die beim Schlüssel außer Betracht bleibt (§ 11 Abs 6). Ob die Gruppe nach § 10 so groß sein darf, prüft die
-Funktion nicht. `bestandsgruppe` für lit b vor 2026/27 ohne Antwort. -/
+Funktion nicht. `bestandsgruppe` für lit b vor 2026/27 ohne Antwort. `none` auch, wenn `ueberzogen` größer als `kinder`
+ist (unmögliche Eingabe). -/
 def fachkraefte (jahr : Nat) (g : Gruppe) (kinder ueberzogen : Nat) (bestandsgruppe : Bool) : Option Nat :=
-  if bestandsgruppe && decide (g = .alterserweitertAbEins) && decide (jahr < 2026) then none
+  if decide (kinder < ueberzogen) then none
+  else if bestandsgruppe && decide (g = .alterserweitertAbEins) && decide (jahr < 2026) then none
   else (kinderJeFachkraft jahr g).map fun n => (kinder - ueberzogen + (n - 1)) / n
 
 /-- Die Stufen im Kindergarten: 12 bis 2027/28, 11 in 2028/29 und 2029/30, dann 10. -/
@@ -109,9 +111,13 @@ theorem fachkraefte_grenzen :
 /-- § 11 Abs 6: Die überzogene Zahl ändert die Zahl der Fachkräfte nicht. -/
 theorem ueberziehung_ohne_personal (jahr : Nat) (g : Gruppe) (k u : Nat) (b : Bool) :
     fachkraefte jahr g (k + u) u b = fachkraefte jahr g k 0 b := by
-  simp [fachkraefte, Nat.add_sub_cancel]
+  simp [fachkraefte, Nat.add_sub_cancel, Nat.not_lt.mpr (Nat.le_add_left u k)]
 
 example : fachkraefte 2027 .kindergarten 26 2 false = some 2 := by decide
+
+/-- An der Grenze: Sind alle Kinder überzählig, braucht der Schlüssel keine Fachkraft; mehr überzählige als Kinder gibt es
+nicht. -/
+example : fachkraefte 2027 .kindergarten 2 2 false = some 0 ∧ fachkraefte 2027 .kindergarten 2 3 false = none := by decide
 
 /-- § 11 Abs 4: Darf eine Leitung für `einrichtungen` Einrichtungen gemeinsam vorgesehen werden? -/
 def gemeinsameLeitung (einrichtungen : Nat) (selberStandort : Bool) : Wertung :=

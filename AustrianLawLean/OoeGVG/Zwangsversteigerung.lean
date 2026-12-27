@@ -44,7 +44,8 @@ der Exekutionsordnung. Das Modell sagt dann `offen`.
 
 ## Nicht modelliert
 
-* Die Wiederversteigerung nach der Exekutionsordnung und das geringste Gebot nach § 151 Abs 1 EO.
+* Die Wiederversteigerung nach der Exekutionsordnung und das geringste Gebot nach § 151 Abs 1 EO. Der Verweis in
+  § 21 Abs 4 Oö. GVG zeigt auf eine frühere Nummerierung: § 151 EO regelt heute (`NOR40233739`) die Löschung bücherlicher Anmerkungen.
 * Die freiwillige Feilbietung, auf die § 23 die §§ 19 bis 22 erstreckt.
 
 Keine Rechtsauskunft. Siehe README.

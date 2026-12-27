@@ -43,7 +43,8 @@ Abgefragt am 26. Dezember 2026 (Justiz, Suchworte ‚Grundverkehr UND erneute Ve
 
 ## Nicht modelliert
 
-* Die Wiederversteigerung nach der Exekutionsordnung und das geringste Gebot nach § 151 Abs 1 EO.
+* Die Wiederversteigerung nach der Exekutionsordnung und das geringste Gebot nach § 151 Abs 1 EO. Der Verweis in
+  § 22 Abs 3 Bgld. GVG zeigt auf eine frühere Nummerierung: § 151 EO regelt heute (`NOR40233739`) die Löschung bücherlicher Anmerkungen.
 * Die freiwillige Feilbietung, auf die § 24 die §§ 20 bis 23 erstreckt.
 
 Keine Rechtsauskunft. Siehe README.

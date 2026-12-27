@@ -174,8 +174,10 @@ theorem elternbeitragsersatz_beispiele :
 
 /-! ## Elternbeitragsersatz im verpflichtenden Kindergartenjahr (§ 42b) -/
 
-/-- § 42b Abs 1 und 4: 85 Euro je angemeldetem Kind und Monat, höchstens zwölf Monate, nur wenn keine Förderung nach § 37
-bezogen wird; die Hälfteregel des § 37 Abs 2 gilt sinngemäß. `bisherigeMonate` zählt die schon geleisteten Monate. -/
+/-- § 42b Abs 1 und 4: 85 Euro je angemeldetem Kind und Monat, „bis zu einem Ausmaß von 20 Stunden pro Woche“, höchstens
+zwölf Monate, nur wenn keine Förderung nach § 37 bezogen wird; die Hälfteregel des § 37 Abs 2 gilt sinngemäß.
+`bisherigeMonate` zählt die schon geleisteten Monate. Die Stunden über 20 sind keine Eingabe: Die Funktion gibt den Betrag
+für den Besuch bis zu diesem Ausmaß. -/
 def pflichtjahrErsatz (stichtag : Datum) (imPflichtjahr foerderungNach37 : Bool) (bisherigeMonate : Nat) (halb : Bool) :
     Option Nat :=
   if Datum.lt stichtag beginnElternbeitrag then none
@@ -448,14 +450,16 @@ theorem antrag_grenzen_kkbbg :
 
 /-! ## Hortförderung (§ 42d) -/
 
-/-- § 42d Abs 2: Mindestzahl je Gruppe (15 im Hort, 6 im Förderhort). -/
+/-- § 42d Abs 2: Mindestzahl je Gruppe (15 im Hort, 6 im Förderhort). Notwendige Voraussetzung,
+kein Anspruch: Die Förderung „kann“ geleistet werden. -/
 def hortGruppeGenuegt (foerderhort : Bool) (kinder : Nat) : Bool :=
   decide ((if foerderhort then 6 else 15) ≤ kinder)
 
 /-- § 42d Abs 3: Jahresbetrag für die Gruppe Nummer `nummer` (ab 1) in Cent. -/
 def hortGruppenBetrag (nummer : Nat) : Nat := if nummer ≤ 2 then 2752204 else 1962442
 
-/-- § 42d Abs 3: Summe für `gruppen` Gruppen. -/
+/-- § 42d Abs 3: Summe für `gruppen` Gruppen. Höchstbetrag nach dem Gesetz, kein Anspruch:
+Die Förderung „kann“ nach Abs 2 geleistet werden. -/
 def hortSumme : Nat → Nat
   | 0 => 0
   | n + 1 => hortSumme n + hortGruppenBetrag (n + 1)
