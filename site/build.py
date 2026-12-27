@@ -2013,6 +2013,7 @@ FRAGEN_GRUPPE = {
     "DraussenUebersicht": 3,  # AustrianLawLean/Fragen/DraussenUebersicht.lean (wie Nachbarn)
     "SozialhilfeOberoesterreich": 2,  # AustrianLawLean/Fragen/SozialhilfeOberoesterreich.lean
     "SozialhilfeNiederoesterreich": 2,  # AustrianLawLean/Fragen/SozialhilfeNiederoesterreich.lean
+    "SozialhilfeNiederoesterreichVerfahren": 2,  # AustrianLawLean/Fragen/SozialhilfeNiederoesterreichVerfahren.lean
     "JugendschutzUebersicht": 2,  # AustrianLawLean/Fragen/JugendschutzUebersicht.lean
     "EuropawahlWahltag": 7,  # AustrianLawLean/Fragen/EuropawahlWahltag.lean
     "HeimarbeitTarife": 2,  # AustrianLawLean/Fragen/HeimarbeitTarife.lean
