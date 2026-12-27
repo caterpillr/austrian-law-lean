@@ -24,6 +24,7 @@ import AustrianLawLean.PassG.Meldung
 import AustrianLawLean.WaffG.Meldungen
 import AustrianLawLean.WaffG.WaffenFinden
 import AustrianLawLean.WaffG.GewehreKategorieC
+import AustrianLawLean.WaffG.UeberlassenKategorieB
 import AustrianLawLean.NAG.Meldungen
 import AustrianLawLean.ABGB.Fund
 import AustrianLawLean.BAO.Schenkungsmeldung
