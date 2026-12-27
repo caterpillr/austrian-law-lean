@@ -38,6 +38,8 @@ Abfrage vom 27. 12. 2026 (nur Rechtssätze). Norm ‚NÖ StraßenG 1999‘ §§ 
 * @nicht-modelliert 20000791/p18/abs3: Inhalt der Vereinbarung (Liste ohne Rechtsfolge bei Lücken)
 * @nicht-modelliert 20000791/p18/abs1/satz3: kein Ersitzen durch Sondernutzung; ein Verbot ohne Eingaben, hier nicht gerechnet
 * Was Gemeingebrauch im Einzelfall ist (§ 4 Z 5 ist eine Wertung), § 5 Abs 1 und 2 (Verzeichnis, Aufnahme neuer Straßen).
+* @nicht-modelliert 20000791/p5/abs1: Landesstraßenverzeichnis als Verordnung
+* @nicht-modelliert 20000791/p5/abs2: Voraussetzungen der Aufnahme neuer Landesstraßen ins Verzeichnis, Verfahren
 -/
 
 -- Modultabelle: §§ 5 Abs 3, 18 NÖ Straßengesetz 1999 (Sondernutzung, Hauszufahrt, Auflassung) | `hauszufahrt_braucht_beides`, `auflassung_eine_genuegt`
