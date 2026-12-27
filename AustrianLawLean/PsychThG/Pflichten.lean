@@ -75,9 +75,8 @@ Vertrauenswürdigkeit eine Wertung, die der Aufrufer trifft:
 
 ## Nicht modelliert
 
-* § 40, § 42, § 43, § 46 Abs 1 bis 4 (allgemeine Pflichten, Aufklärung, Auskunft, Einwilligung Minderjähriger).
-* § 44 Abs 1 (Inhalt), Abs 3 Satz 3 (Richtigstellung), Abs 5 (Ton- und Bildaufnahmen).
-* § 45 Abs 1 bis 4, 7, 8 (Verschwiegenheit und Entbindung).
+* § 40, § 42, § 43, § 46 Abs 2 bis 4, § 44 Abs 5 (`PsychThG/Einwilligung.lean`); § 45 Abs 1 bis 4, 7, 8 (`PsychThG/Entbindung.lean`).
+* § 44 Abs 1 (Inhalt), Abs 3 Satz 3 (Richtigstellung), § 46 Abs 1 (allgemeine Sorgfalt).
 * § 48, § 49, § 51, § 53 Abs 1 und 3 bis 5; § 54 Abs 4 bis 7, 9 und 10 (Verfahren der Maßnahmen, Verständigungen).
 
 * Ob die Sperre des § 54 Abs 11 auch für eine Entziehung gilt, die nach § 63 Abs 1 noch nach altem Recht ausgesprochen wird, sagt
@@ -87,17 +86,7 @@ Vertrauenswürdigkeit eine Wertung, die der Aufrufer trifft:
 * @nicht-modelliert 20012578/p41/abs5/satz1: Nachweis auf Aufforderung.
 * @nicht-modelliert 20012578/p44/abs1: Inhalt der Dokumentation.
 * @nicht-modelliert 20012578/p44/abs4: Vernichtung durch Erben nach der Frist.
-* @nicht-modelliert 20012578/p44/abs5: Ton- und Bildaufnahmen.
-* @nicht-modelliert 20012578/p45/abs1: Verschwiegenheit.
-* @nicht-modelliert 20012578/p45/abs2: Belehrung der Hilfspersonen.
-* @nicht-modelliert 20012578/p45/abs3: Entbindung von der Verschwiegenheit.
-* @nicht-modelliert 20012578/p45/abs4: Durchbrechung der Verschwiegenheit durch Anzeige und Mitteilung.
-* @nicht-modelliert 20012578/p45/abs7: Gutachten.
-* @nicht-modelliert 20012578/p45/abs8: Verteidigung in eigener Sache.
 * @nicht-modelliert 20012578/p46/abs1: Allgemeine Sorgfalt bei Minderjährigen.
-* @nicht-modelliert 20012578/p46/abs2: Einwilligung Minderjähriger.
-* @nicht-modelliert 20012578/p46/abs3: Aufklärung der Obsorgeberechtigten.
-* @nicht-modelliert 20012578/p46/abs4: Aufklärung und Einwilligung entscheidungsfähiger Minderjähriger.
 * @nicht-modelliert 20012578/p47/abs2: Änderung der Berufsliste durch die Behörde.
 * @nicht-modelliert 20012578/p50/abs3: Direktanspruch gegen den Versicherer.
 * @nicht-modelliert 20012578/p50/abs4: Meldepflicht der Versicherer.
