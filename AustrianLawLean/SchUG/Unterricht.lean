@@ -179,7 +179,7 @@ theorem hausuebung_wochenende :
 
 /-- Während des Jahres geht der Wechsel nur um eine Stufe und nur bis zur dritten Schulstufe. Im häuslichen Unterricht gibt es ihn nicht. -/
 theorem stufenwechsel_volksschule :
-    stufenwechsel 1 2 false true ja nein = ja ∧ stufenwechsel 2 1 false true ja nein = ja ∧ stufenwechsel 0 1 false true ja nein = ja ∧ stufenwechsel 1 3 false true ja nein = nein ∧ stufenwechsel 3 1 false true ja nein = nein ∧
+    stufenwechsel 1 2 false true ja nein = ja ∧ stufenwechsel 2 1 false true ja nein = ja ∧ stufenwechsel 0 1 false true ja nein = ja ∧ stufenwechsel 2 3 false true ja nein = ja ∧ stufenwechsel 3 2 false true ja nein = ja ∧ stufenwechsel 1 3 false true ja nein = nein ∧ stufenwechsel 3 1 false true ja nein = nein ∧
     stufenwechsel 3 4 false true ja nein = nein ∧ stufenwechsel 4 3 false true ja nein = nein ∧ stufenwechsel 2 2 false true ja nein = nein ∧ stufenwechsel 1 2 false false ja nein = nein ∧
     stufenwechsel 1 2 false true nein nein = nein ∧ stufenwechsel 1 2 false true ja ja = nein ∧ stufenwechsel 1 2 false true offen nein = offen ∧ stufenwechsel 1 0 true true ja nein = nein := by
   decide
