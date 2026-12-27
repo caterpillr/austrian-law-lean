@@ -1934,6 +1934,7 @@ FRAGEN_GRUPPE = {
     "LandesOeffnungszeitenWoche": 2,  # AustrianLawLean/Fragen/LandesOeffnungszeitenWoche.lean (Landesrecht: Wochenzeit)
     "OoeKinderbetreuung": 2,  # AustrianLawLean/Fragen/OoeKinderbetreuung.lean
     "Kinderbetreuung": 2,  # AustrianLawLean/Fragen/Kinderbetreuung.lean (Besuchspflicht Salzburg, Steiermark, Burgenland)
+    "KinderbetreuungBetrieb": 2,  # AustrianLawLean/Fragen/KinderbetreuungBetrieb.lean (Salzburg, Steiermark, Burgenland: Gruppen, Personal, Betrieb)
     "Aufzuege": 2,  # AustrianLawLean/Fragen/Aufzuege.lean (Landesrecht: Aufzüge und Hebeanlagen)
     "Haftentschaedigung": 6,
     "Jugendstrafrecht": 6,  # AustrianLawLean/Fragen/Jugendstrafrecht.lean
@@ -2068,7 +2069,7 @@ FRAGEN_GRUPPE = {
     "PolizeiStrafenBeschwerden": 6,  # AustrianLawLean/Fragen/PolizeiStrafenBeschwerden.lean
     "PolizeiWaffen": 6,  # AustrianLawLean/Fragen/PolizeiWaffen.lean
     "StrafregisterAuskunft": 6,  # AustrianLawLean/Fragen/StrafregisterAuskunft.lean
-    "WaldBegriff": 4, "WaldFlaechen": 4, "DienstgeberabgabeAllgemein": 5, "NationalratAnfragen": 7, "NationalratAblauf": 7, "Kriegsopfer": 2, "KriegsopferHinterbliebene": 2, "KriegsopferVerfahren": 2, "Heimopfer": 2, "HeimopferVerfahren": 2,
+    "WaldBegriff": 4, "WaldFlaechen": 4, "DienstgeberabgabeAllgemein": 5, "NationalratAnfragen": 7, "NationalratAblauf": 7, "NationalratswahlVorgang": 7, "Kriegsopfer": 2, "KriegsopferHinterbliebene": 2, "KriegsopferVerfahren": 2, "Heimopfer": 2, "HeimopferVerfahren": 2,
     "Buschenschank": 5,  # AustrianLawLean/Fragen/Buschenschank.lean
     "BuschenschankBetrieb": 5,  # AustrianLawLean/Fragen/BuschenschankBetrieb.lean
     "Landespolizeistrafrecht": 6,  # AustrianLawLean/Fragen/Landespolizeistrafrecht.lean
