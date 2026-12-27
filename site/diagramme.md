@@ -52,6 +52,10 @@ Abläufe und Zusammenhänge als Bild. Die Diagramme zeigen, was das Modell rechn
     <b>Sonntagsarbeit</b>
     <span>Muss ich am Sonntag oder Feiertag arbeiten? Entscheidungsbaum zum Arbeitsruhegesetz.</span>
   </a>
+  <a class="entry-card" href="diagramme/abfertigung.html">
+    <b>Abfertigung neu</b>
+    <span>Bekomme ich das Geld jetzt? Entscheidungsbaum zu den §§ 14 und 17 BMSVG.</span>
+  </a>
   <a class="entry-card" href="diagramme/polizeikontrolle.html">
     <b>Polizeikontrolle</b>
     <span>Muss ich mich ausweisen? Entscheidungsbaum zum § 35 des Sicherheitspolizeigesetzes.</span>

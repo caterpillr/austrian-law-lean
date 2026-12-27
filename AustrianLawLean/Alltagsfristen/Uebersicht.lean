@@ -52,6 +52,9 @@ import AustrianLawLean.VKG.Meldungen
 import AustrianLawLean.EheG.Aufteilung
 import AustrianLawLean.SPG.Betretungsverbot
 import AustrianLawLean.UStG.Veranlagung
+import AustrianLawLean.BMSVG.Abfertigung
+import AustrianLawLean.BMSVG.KassenAuswahl9
+import AustrianLawLean.BMSVG.AuszahlungFaellig15
 import AustrianLawLean.SchUG.Gegenstaende
 import AustrianLawLean.SchUG.Schulveranstaltungen
 import AustrianLawLean.SchUG.Widerspruch
@@ -192,6 +195,9 @@ inductive Zeile
   | karenzMelden
   | karenzNachAblehnung
   | papamonat
+  | abfertigungErklaerung
+  | bvKasseBeitritt
+  | abfertigungTod
   | pflichtteil
   | scheidungVerschulden
   | anfechtungIrrtum
@@ -292,6 +298,9 @@ def dauer : Zeile → Dauer
   | .karenzMelden => .wochen 8
   | .karenzNachAblehnung => .wochen 1
   | .papamonat => .monate 3
+  | .abfertigungErklaerung => .monate 6
+  | .bvKasseBeitritt => .monate 6
+  | .abfertigungTod => .monate 3
   | .aufteilung => .jahre 1
   | .betretungsverbot => .wochen 2
   | .beihilfeRueckwirkend => .jahre 5
@@ -376,6 +385,9 @@ inductive Beginn
   | geburtstermin
   | rechtskraftScheidung
   | anordnung
+  | endeArbeitsverhaeltnis
+  | beginnErstesArbeitsverhaeltnis
+  | todAnwartschaft
   | antragsmonat
   | bekanntwerden
   deriving DecidableEq, Repr
@@ -439,6 +451,9 @@ def beginn : Zeile → Beginn
   | .papamonat => .geburtstermin
   | .aufteilung => .rechtskraftScheidung
   | .betretungsverbot => .anordnung
+  | .abfertigungErklaerung => .endeArbeitsverhaeltnis
+  | .bvKasseBeitritt => .beginnErstesArbeitsverhaeltnis
+  | .abfertigungTod => .todAnwartschaft
   | .beihilfeRueckwirkend => .antragsmonat
   | .beihilfeMelden => .bekanntwerden
 
@@ -473,6 +488,7 @@ def frei : Zeile → Frei
   | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt => .offen
   | .geldstrafeZahlen | .steuerNachzahlung | .finanzAufhebung => .auchHeiligabend
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
+  | .abfertigungErklaerung | .bvKasseBeitritt | .abfertigungTod => .ohneHeiligabend
   | .betretungsverbot | .beihilfeRueckwirkend => .keine
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
@@ -724,6 +740,16 @@ theorem dauer_passt_vertrag :
     ABGB.DienstvertragAufloesung.fristendeA ⟨2027, 1, 11⟩ = (dauer .kuendigungsentschaedigung).ab ⟨2027, 1, 11⟩ ∧
     (zusatz .gewaehrleistungSonstige).nach.map (fun d => (d.ab ((dauer .gewaehrleistungSonstige).ab ⟨2027, 1, 11⟩)).toTag) =
       some (ABGB.VerjaehrungHemmung.verjaehrungEnde .beweglich ⟨2027, 1, 11⟩) := by decide +kernel
+
+/-- Abfertigung neu: die Sechsmonatsfristen der Erklärung und des Beitrittsvertrags und die drei Monate
+    im Todesfall sind die der BMSVG-Module. -/
+theorem wirkt_abfertigung :
+    BMSVG.Abfertigung.weiterveranlagtWeilFristVersaeumt argKalender ⟨2027, 1, 11⟩ ((dauer .abfertigungErklaerung).ab ⟨2027, 1, 11⟩) none = .nein ∧
+    BMSVG.KassenAuswahl9.beitrittsfristEnde ⟨2027, 1, 11⟩ = (dauer .bvKasseBeitritt).ab ⟨2027, 1, 11⟩ ∧
+    BMSVG.AuszahlungFaellig15.anspruchRechtzeitig argKalender ⟨2027, 1, 12⟩ ((dauer .abfertigungTod).ab ⟨2027, 1, 12⟩) true = .ja ∧
+    BMSVG.AuszahlungFaellig15.anspruchRechtzeitig argKalender ⟨2027, 1, 12⟩
+      (Datum.ofTag (((dauer .abfertigungTod).ab ⟨2027, 1, 12⟩).toTag + 1)) true = .nein := by
+  decide +kernel
 
 /-- Die neuen Zeilen, Beginn am Montag, 11. Jänner 2027: Die Frist endet genau nach Zahl und Einheit der Tabelle. -/
 theorem dauer_passt_neue :

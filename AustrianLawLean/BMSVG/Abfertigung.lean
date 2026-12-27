@@ -48,6 +48,15 @@ Zitate:
   Zeitpunkt des Todes des Anwartschaftsberechtigten Familienbeihilfe gemäß § 2 des
   Familienlastenausgleichsgesetzes (FLAG), BGBl. Nr. 376/1967 bezogen wird. Die anspruchsberechtigten
   Personen können nur die Auszahlung der Abfertigung verlangen.“
+* **§ 14 Abs 4a BMSVG:** „Besteht bei Beendigung eines Arbeitsverhältnisses, das nach Inanspruchnahme
+  einer Eigenpension aus einer gesetzlichen Pensionsversicherung oder gleichartigen Rechtsvorschriften
+  der Mitgliedstaaten des Europäischen Wirtschaftsraumes begründet wurde, Anspruch auf eine
+  Abfertigung, kann nur noch eine Verfügung nach § 17 Abs. 1 Z 1 oder 4 über die Abfertigung verlangt
+  werden, ohne dass die in Abs. 2 festgelegten Voraussetzungen für die Verfügung über die Abfertigung
+  vorliegen müssen. Gleiches gilt bei Beendigung eines geringfügigen Beschäftigungsverhältnisses gemäß
+  § 5 Abs. 2 ASVG nach der Inanspruchnahme einer Eigenpension aus einer gesetzlichen
+  Pensionsversicherung oder gleichartigen Rechtsvorschriften der Mitgliedstaaten des Europäischen
+  Wirtschaftsraumes, das vor diesem Zeitpunkt begründet wurde.“
 * **§ 17 Abs 1 BMSVG:** „Nach Beendigung des Arbeitsverhältnisses kann der Anwartschaftsberechtigte,
   ausgenommen in den in § 14 Abs. 2 genannten Fällen, 1. die Auszahlung der gesamten Abfertigung als
   Kapitalbetrag verlangen; 2. die Weiterveranlagung der gesamten Abfertigung bis zum Vorliegen der
@@ -74,7 +83,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt (Review 6. 12. 2026): OGH zu „§ 14 BMSVG“, 0 Treffer. Das Modell setzt nur den Wortlaut
+Abgefragt (Review 6. 12. 2026): OGH zu „§ 14 BMSVG“, 0 Treffer. Zu § 6 Abs 1 (abgefragt am 27.
+Dezember 2026): OGH **RS0130779** (`ECLI:AT:OGH0002:2016:RS0130779`, 9ObA30/16a; 2016-05-25): Bei
+erneutem Arbeitsverhältnis beim selben Arbeitgeber binnen zwölf Monaten setzt die Beitragspflicht
+bereits mit dem ersten Tag des Nachfolgearbeitsverhältnisses ein, »und zwar unabhängig von der Dauer
+des ersten Arbeitsverhältnisses und jener des Nachfolgearbeitsverhältnisses«. Darum gilt beim
+Wiedereintritt die Grenze „länger als einen Monat“ nicht. Sonst setzt das Modell nur den Wortlaut
 um.
 
 ## Befunde
@@ -83,42 +97,47 @@ um.
   Arbeitnehmerin selbst, hat sie (außer bei Teilzeit nach MSchG oder VKG) keinen Anspruch auf eine
   Verfügung nach § 17: Die Abfertigung bleibt veranlagt. Der Anspruch gegen die BV-Kasse (Abs 1) ist
   nicht weg, nur die Verfügung. Es gibt Ausnahmen nach § 14 Abs 4 (Pension, Anfallsalter, fünf Jahre
-  ohne Beitrag) und § 17 Abs 2a (drei Jahre beitragsfrei, dann Übertragung).
+  ohne Beitrag), § 14 Abs 4a (Job nach der Pension) und § 17 Abs 2a (drei Jahre beitragsfrei, dann
+  Übertragung).
 * **36 Beitragsmonate (`unter_36_monaten_keine_verfuegung`):** Wer noch keine drei Einzahlungsjahre
   hat, kann auch nach Kündigung durch den Arbeitgeber nicht verfügen. Bei einer Beendigung durch
   den Tod gilt das nicht (Abs 5).
 * **Erster Monat frei, Beitrag monoton (`erster_monat_beitragsfrei`, `beitrag_monoton`):** Der erste
   Monat ist beitragsfrei, außer bei Wiedereintritt binnen zwölf Monaten; der Beitrag wächst nie mit
   sinkendem Entgelt.
+* **Wiedereintritt auch kurz (`wiedereintritt_auch_kurz`):** Beim Wiedereintritt wird auch ein
+  Arbeitsverhältnis bis zu einem Monat beitragspflichtig (RS0130779).
+* **Job nach der Pension (`nach_pension_nur_auszahlung_oder_ueberweisung`):** Wurde er nach Beginn
+  der Eigenpension begründet oder war er geringfügig, vorher begründet, und endet danach, kann nur
+  die Auszahlung oder die Überweisung verlangt werden, dafür ohne die Voraussetzungen des Abs 2.
 * **Alt oder neu (`system_nach_beginn`):** Maßgeblich ist der vertraglich vereinbarte Beginn: ab 1.
   Jänner 2003 gilt das BMSVG (Abfertigung neu), davor die Abfertigung alt (§ 23 AngG, Modul
   `AngG.AbfertigungAlt`).
 
 **Annahmen:** Beträge in Cent, der Beitrag wird ganzzahlig abgerundet (Rundungsregeln der
 Sozialversicherung nicht modelliert). Die Zahl der Beitragsmonate ist ein Parameter, ebenso ob die
-Tatbestände von Abs 4 vorliegen. „Binnen sechs Monaten“ wird aus Daten gerechnet: bis zum Tag, der dem
+Tatbestände von Abs 4 und Abs 4a vorliegen (ob eine Beschäftigung geringfügig war, sagt die
+Eingabe). „Binnen sechs Monaten“ wird aus Daten gerechnet: bis zum Tag, der dem
 Fristbeginn sechs Monate später entspricht, ein freier letzter Tag rückt ihn (materielle Frist, `inFrist`).
 
 ## Nicht modelliert
 
-* Selbständigenvorsorge (§ 6a ff, § 40 ff), Beiträge bei Karenz, Präsenzdienst und Altersteilzeit
-  (§ 6 Abs 1a, 4; § 7), Nachzahlungen nach Prüfung (§ 6 Abs 3), Zuweisung von Kleinstanwartschaften
-  (§ 14 Abs 8 und 9), Verfügung bei verlängertem Verfahren (§ 17 Abs 2 Satz 2) und der
-  Zeitpunkt der Fälligkeit (§ 17 Abs 3).
-* Wie die 36 Beitragsmonate gezählt werden (§ 14 Abs 2 Z 4 Satz 1 bis 4): Zählbeginn nach der
-  letzten Verfügung, Zusammenrechnung bei mehreren Arbeitgebern, Nichteinrechnung aus noch
-  aufrechten Arbeitsverhältnissen und die Anrechnung von Zeiten nach der Beendigung bei
-  Kündigungsentschädigung, Ersatzleistung für Urlaub oder nach § 9 Abs 1 AngG und § 5 EFZG
-  fortgezahltem Entgelt (`AngG.Entgeltfortzahlung`, `EFZG.Krankenstand`). Die Zahl ist ein
-  Parameter (`Lage.beitragsmonate`).
+* Selbständigenvorsorge (§ 6a ff, § 40 ff). Beiträge ohne Entgelt (§ 7, § 6 Abs 1a bis 4) stehen in
+  `BMSVG.BesondereBeitraege7`; Fälligkeit, § 14 Abs 5, 8, 9 und § 17 Abs 2 Satz 2, Abs 3 in
+  `BMSVG.AuszahlungFaellig15`. `ergebnis` unterscheidet beim Tod nicht zwischen Angehörigen und
+  Verlassenschaft (§ 14 Abs 5 Satz 6, dort).
+* Wie die 36 Beitragsmonate gezählt werden (§ 14 Abs 2 Z 4 Satz 1 bis 4): Die Zahl ist hier ein
+  Parameter (`Lage.beitragsmonate`). Zusammenrechnung, noch aufrechte Arbeitsverhältnisse, Zeiten
+  nach der Beendigung und die Verfügungen, die die Zählung nicht neu beginnen, stehen in
+  `BMSVG.AuszahlungFaellig15`.
 * Die Höhe der Abfertigung (Veranlagungserträge, Kosten der BV-Kasse), der Übertritt aus der
   Abfertigung alt (§ 47) und die Einbeziehung durch Verordnung (§ 46 Abs 1 Satz 2).
-* Die Aufteilung der Abfertigung beim Tod (§ 14 Abs 5) und die Anzahl der Berechtigten.
+* Die Aufteilung der Abfertigung beim Tod (§ 14 Abs 5): siehe `BMSVG.AuszahlungFaellig15`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6, 14, 17, 46 BMSVG | `selbstkuendigung_keine_verfuegung`, `unter_36_monaten_keine_verfuegung`, `beitrag_monoton`, `system_nach_beginn`
+-- Modultabelle: §§ 6, 14, 17, 46 BMSVG | `selbstkuendigung_keine_verfuegung`, `unter_36_monaten_keine_verfuegung`, `beitrag_monoton`, `system_nach_beginn`, `nach_pension_nur_auszahlung_oder_ueberweisung`
 
 namespace AustrianLawLean.BMSVG.Abfertigung
 
@@ -139,12 +158,12 @@ inductive System where
 def systemFuer (vereinbarterBeginnJahr : Nat) : System :=
   if 2003 ≤ vereinbarterBeginnJahr then .abfertigungNeu else .abfertigungAlt
 
-/-- § 6 Abs 1: Ist für diesen Monat des Arbeitsverhältnisses (ab 1) ein Beitrag zu zahlen? Der
-    erste Monat ist beitragsfrei, außer bei Wiedereintritt beim selben Arbeitgeber binnen zwölf
-    Monaten (dann ab dem ersten Tag). Dauert das Arbeitsverhältnis nicht länger als einen Monat,
-    ist nie ein Beitrag zu zahlen. -/
+/-- § 6 Abs 1: Ist für diesen Monat des Arbeitsverhältnisses (ab 1) ein Beitrag zu zahlen? Bei
+    Wiedereintritt beim selben Arbeitgeber binnen zwölf Monaten ab dem ersten Tag, unabhängig von
+    der Dauer beider Arbeitsverhältnisse (RS0130779). Sonst nur, wenn das Arbeitsverhältnis länger
+    als einen Monat dauert, und der erste Monat ist beitragsfrei. -/
 def beitragspflichtig (monat : Nat) (laenger1Monat wiedereintritt12Monate : Bool) : Bool :=
-  laenger1Monat && (decide (2 ≤ monat) || wiedereintritt12Monate)
+  wiedereintritt12Monate || (laenger1Monat && decide (2 ≤ monat))
 
 /-- § 6 Abs 1: Beitrag von 1,53 vH des monatlichen Entgelts samt Sonderzahlungen (Cent), ganzzahlig
     abgerundet. -/
@@ -172,13 +191,23 @@ inductive Beendigung where
   | tod
   deriving DecidableEq, Repr
 
-/-- Die Lage bei Beendigung. `beitragsmonate`: Beitragsmonate seit der ersten Beitragszahlung oder
+/-- § 14 Abs 4a: Fällt das beendete Arbeitsverhältnis darunter? `nachPensionBegruendet` (Satz 1):
+    nach Inanspruchnahme einer Eigenpension begründet. `geringfuegigVorPensionBegruendet` (Satz 2):
+    geringfügig (§ 5 Abs 2 ASVG), vor der Eigenpension begründet und danach beendet. -/
+inductive Pensionsfall where
+  | keiner
+  | nachPensionBegruendet
+  | geringfuegigVorPensionBegruendet
+  deriving DecidableEq, Repr
+
+/-- Die Lage bei Beendigung. `pensionsfall`: § 14 Abs 4a, ohne Voreinstellung. `beitragsmonate`: Beitragsmonate seit der ersten Beitragszahlung oder
     der letzten Verfügung (§ 14 Abs 2 Z 4). `inArbeitsverhaeltnis`: Der Arbeitnehmer steht in einem
     neuen Arbeitsverhältnis (§ 14 Abs 4 Einleitung). `eigenpension`, `anfallsalter`,
     `fuenfJahreOhneBeitraege`: Z 1, 2, 3 von § 14 Abs 4. `dreiJahreBeitragsfrei`: § 17 Abs 2a. -/
 structure Lage where
   beendigung : Beendigung
   beitragsmonate : Nat
+  pensionsfall : Pensionsfall
   inArbeitsverhaeltnis : Bool := false
   eigenpension : Bool := false
   anfallsalter : Bool := false
@@ -199,17 +228,24 @@ def ausnahmeAbs4 (l : Lage) : Bool :=
   !l.inArbeitsverhaeltnis && (l.eigenpension || l.anfallsalter || l.fuenfJahreOhneBeitraege)
 
 /-- Ergebnis der Prüfung. `nurWeiterveranlagung` heißt: kein Anspruch auf Verfügung nach § 17 Abs 1
-    (die Abfertigung bleibt bei der BV-Kasse veranlagt, § 14 Abs 3). -/
+    (die Abfertigung bleibt bei der BV-Kasse veranlagt, § 14 Abs 3).
+    `nurAuszahlungOderUeberweisung`: § 14 Abs 4a. `anAngehoerige`: Todesfall (§ 14 Abs 5) ohne
+    die Voraussetzungen von Abs 2; wer das Geld bekommt und ob es in die Verlassenschaft fällt,
+    sagt das Ergebnis nicht. -/
 inductive Ergebnis where
   | verfuegungMoeglich
+  | nurAuszahlungOderUeberweisung
   | nurWeiterveranlagung
   | anAngehoerige
   deriving DecidableEq, Repr
 
 /-- § 14 Abs 2 bis 5: Ergebnis bei Beendigung. Tod: Angehörige (Abs 5, ohne die Voraussetzungen von
-    Abs 2). Sonst Verfügung, wenn kein Ausschlussgrund besteht oder Abs 4 greift. -/
+    Abs 2). Fällt das Arbeitsverhältnis unter Abs 4a: nur Auszahlung oder Überweisung, ohne die
+    Voraussetzungen von Abs 2 (darum vor dem Ausschluss gelesen). Sonst Verfügung, wenn kein
+    Ausschlussgrund besteht oder Abs 4 greift. -/
 def ergebnis (l : Lage) : Ergebnis :=
   if l.beendigung = .tod then .anAngehoerige
+  else if l.pensionsfall ≠ .keiner then .nurAuszahlungOderUeberweisung
   else if ausschluss l && !ausnahmeAbs4 l then .nurWeiterveranlagung
   else .verfuegungMoeglich
 
@@ -223,18 +259,20 @@ inductive Verfuegung where
 
 /-- Welche Verfügungen die Arbeitnehmerin verlangen kann: bei möglicher Verfügung alle vier
     (§ 17 Abs 1); bei Ausschluss nur die Übertragung nach drei Jahren Beitragsfreiheit (§ 17
-    Abs 2a); bei Tod nur die Auszahlung an die Angehörigen (§ 14 Abs 5 Satz 2). -/
+    Abs 2a); im Fall des § 14 Abs 4a nur Auszahlung (Z 1) oder Überweisung (Z 4); bei Tod nur die
+    Auszahlung an die Angehörigen (§ 14 Abs 5 Satz 2). -/
 def moeglicheVerfuegungen (l : Lage) : List Verfuegung :=
   match ergebnis l with
   | .verfuegungMoeglich =>
     [.auszahlung, .weiterveranlagung, .uebertragung, .ueberweisungAnVersicherungOderPensionskasse]
+  | .nurAuszahlungOderUeberweisung => [.auszahlung, .ueberweisungAnVersicherungOderPensionskasse]
   | .nurWeiterveranlagung => if l.dreiJahreBeitragsfrei then [.uebertragung] else []
   | .anAngehoerige => [.auszahlung]
 
 /-- § 17 Abs 2 Satz 1: Wird die Erklärung „nicht binnen sechs Monaten nach Beendigung des Arbeitsverhältnisses oder nach den sich aus § 14 Abs. 4 Z 2
     oder 3 ergebenden Zeitpunkten“ abgegeben, ist weiter zu veranlagen. `beginn` ist der maßgebende dieser Zeitpunkte, `erklaertAm` der Tag der Erklärung
     (`none`: noch keine), `heute` der Tag der Prüfung. Das Ende rückt an freien Tagen (materielle Frist, `inFrist`); das Verfahren vor dem
-    Arbeitsgericht nach Satz 2 ist nicht modelliert. -/
+    Arbeitsgericht nach Satz 2 rechnet `BMSVG.AuszahlungFaellig15.erklaerungRechtzeitig`. -/
 def weiterveranlagtWeilFristVersaeumt (k : Fristkalender) (beginn heute : Datum) (erklaertAm : Option Datum) : Wertung :=
   Wertung.nicht (inFrist k (beginn.plusMonate 6) (erklaertAm.getD heute))
 
@@ -245,21 +283,28 @@ example :
     beitragspflichtig 1 true true = true ∧ beitragspflichtig 5 false false = false ∧
     laufenderBeitrag 300000 = 4590 ∧ beitragFuerMonat 1 true false 300000 = 0 ∧
     beitragFuerMonat 2 true false 300000 = 4590 ∧
-    ergebnis { beendigung := .kuendigungDurchArbeitgeber, beitragsmonate := 72 }
+    beitragFuerMonat 1 false true 300000 = 4590 ∧ beitragspflichtig 1 false true = true ∧
+    ergebnis { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 3,
+               pensionsfall := .nachPensionBegruendet } = .nurAuszahlungOderUeberweisung ∧
+    moeglicheVerfuegungen { beendigung := .kuendigungDurchArbeitgeber, beitragsmonate := 72,
+                            pensionsfall := .geringfuegigVorPensionBegruendet }
+      = [.auszahlung, .ueberweisungAnVersicherungOderPensionskasse] ∧
+    ergebnis { beendigung := .tod, beitragsmonate := 3, pensionsfall := .nachPensionBegruendet } = .anAngehoerige ∧
+    ergebnis { beendigung := .kuendigungDurchArbeitgeber, beitragsmonate := 72, pensionsfall := .keiner }
       = .verfuegungMoeglich ∧
-    ergebnis { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 72 }
+    ergebnis { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 72, pensionsfall := .keiner }
       = .nurWeiterveranlagung ∧
-    ergebnis { beendigung := .tod, beitragsmonate := 2 } = .anAngehoerige ∧
-    ergebnis { beendigung := .kuendigungDurchArbeitnehmerTeilzeitMSchGVKG, beitragsmonate := 40 }
+    ergebnis { beendigung := .tod, beitragsmonate := 2, pensionsfall := .keiner } = .anAngehoerige ∧
+    ergebnis { beendigung := .kuendigungDurchArbeitnehmerTeilzeitMSchGVKG, beitragsmonate := 40, pensionsfall := .keiner }
       = .verfuegungMoeglich ∧
-    ergebnis { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 72,
+    ergebnis { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 72, pensionsfall := .keiner,
                eigenpension := true } = .verfuegungMoeglich ∧
-    ergebnis { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 72,
+    ergebnis { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 72, pensionsfall := .keiner,
                eigenpension := true, inArbeitsverhaeltnis := true } = .nurWeiterveranlagung ∧
-    moeglicheVerfuegungen { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 72 } = [] ∧
-    moeglicheVerfuegungen { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 72,
+    moeglicheVerfuegungen { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 72, pensionsfall := .keiner } = [] ∧
+    moeglicheVerfuegungen { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 72, pensionsfall := .keiner,
                             dreiJahreBeitragsfrei := true } = [.uebertragung] ∧
-    (moeglicheVerfuegungen { beendigung := .kuendigungDurchArbeitgeber, beitragsmonate := 72 }).length = 4 ∧
+    (moeglicheVerfuegungen { beendigung := .kuendigungDurchArbeitgeber, beitragsmonate := 72, pensionsfall := .keiner }).length = 4 ∧
     weiterveranlagtWeilFristVersaeumt argKalender ⟨2027, 3, 10⟩ ⟨2027, 9, 10⟩ none = .nein ∧
     weiterveranlagtWeilFristVersaeumt argKalender ⟨2027, 3, 10⟩ ⟨2027, 9, 11⟩ none = .ja ∧
     weiterveranlagtWeilFristVersaeumt argKalender ⟨2027, 3, 10⟩ ⟨2027, 9, 14⟩ none = .ja ∧
@@ -273,24 +318,36 @@ theorem system_nach_beginn (j : Nat) :
   split <;> simp_all
 
 /-- Befund: Kündigt die Arbeitnehmerin selbst, hat sie keinen Anspruch auf eine Verfügung nach
-    § 17, solange keine Ausnahme nach § 14 Abs 4 greift. Die Abfertigung bleibt veranlagt. -/
+    § 17, solange weder § 14 Abs 4 noch Abs 4a greift. Die Abfertigung bleibt veranlagt. -/
 theorem selbstkuendigung_keine_verfuegung (l : Lage)
-    (h : l.beendigung = .kuendigungDurchArbeitnehmer) (h4 : ausnahmeAbs4 l = false) :
-    ergebnis l = .nurWeiterveranlagung := by
-  simp [ergebnis, ausschluss, h, h4]
+    (h : l.beendigung = .kuendigungDurchArbeitnehmer) (hp : l.pensionsfall = .keiner)
+    (h4 : ausnahmeAbs4 l = false) : ergebnis l = .nurWeiterveranlagung := by
+  simp [ergebnis, ausschluss, h, hp, h4]
 
-/-- Befund: Mit weniger als 36 Beitragsmonaten gibt es außer bei Tod und der Ausnahme nach § 14
-    Abs 4 nie eine Verfügung. -/
+/-- Befund: Mit weniger als 36 Beitragsmonaten gibt es außer bei Tod und den Ausnahmen nach § 14
+    Abs 4 und 4a nie eine Verfügung. -/
 theorem unter_36_monaten_keine_verfuegung (l : Lage) (h : l.beitragsmonate < 36)
-    (ht : l.beendigung ≠ .tod) (h4 : ausnahmeAbs4 l = false) :
+    (ht : l.beendigung ≠ .tod) (hp : l.pensionsfall = .keiner) (h4 : ausnahmeAbs4 l = false) :
     ergebnis l = .nurWeiterveranlagung := by
-  simp [ergebnis, ausschluss, ht, h4, h]
+  simp [ergebnis, ausschluss, ht, hp, h4, h]
 
 /-- Befund: Beim Tod der Arbeitnehmerin zählen die Voraussetzungen von § 14 Abs 2 nicht; es kann nur
     die Auszahlung an die Angehörigen verlangt werden. -/
 theorem tod_nur_auszahlung (l : Lage) (h : l.beendigung = .tod) :
     moeglicheVerfuegungen l = [.auszahlung] := by
   simp [moeglicheVerfuegungen, ergebnis, h]
+
+/-- Befund: Im Fall des § 14 Abs 4a kann, auch nach Selbstkündigung oder mit weniger als 36
+    Beitragsmonaten, genau die Auszahlung oder die Überweisung verlangt werden. -/
+theorem nach_pension_nur_auszahlung_oder_ueberweisung (l : Lage) (ht : l.beendigung ≠ .tod)
+    (hp : l.pensionsfall ≠ .keiner) :
+    moeglicheVerfuegungen l = [.auszahlung, .ueberweisungAnVersicherungOderPensionskasse] := by
+  simp [moeglicheVerfuegungen, ergebnis, ht, hp]
+
+/-- Befund: Beim Wiedereintritt binnen zwölf Monaten wird ab dem ersten Tag gezahlt, auch wenn das
+    neue Arbeitsverhältnis nicht länger als einen Monat dauert (RS0130779). -/
+theorem wiedereintritt_auch_kurz (m : Nat) (l : Bool) : beitragspflichtig m l true = true := by
+  simp [beitragspflichtig]
 
 /-- Befund: Der erste Monat ist beitragsfrei, außer bei Wiedereintritt binnen zwölf Monaten. -/
 theorem erster_monat_beitragsfrei (l : Bool) (e : Nat) :
@@ -304,5 +361,12 @@ theorem beitrag_monoton (m : Nat) (l w : Bool) (a b : Nat) (h : a ≤ b) :
   split
   · exact Nat.div_le_div_right (Nat.mul_le_mul_right 153 h)
   · exact Nat.le_refl 0
+
+/-- Die vier Verfügungen des § 17 Abs 1 in voller Liste. -/
+example :
+    moeglicheVerfuegungen { beendigung := .kuendigungDurchArbeitgeber, beitragsmonate := 36,
+                            pensionsfall := .keiner }
+      = [.auszahlung, .weiterveranlagung, .uebertragung, .ueberweisungAnVersicherungOderPensionskasse] := by
+  decide
 
 end AustrianLawLean.BMSVG.Abfertigung
