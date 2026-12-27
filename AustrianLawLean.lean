@@ -2059,6 +2059,7 @@ import AustrianLawLean.Fragen.Familienzeitbonus
 import AustrianLawLean.Fragen.FamilienzeitbonusPersonen
 import AustrianLawLean.Fragen.FamilieUndEhe
 import AustrianLawLean.Fragen.Feiertage
+import AustrianLawLean.Fragen.Feuerpolizei
 import AustrianLawLean.Fragen.Feuerwehr
 import AustrianLawLean.Fragen.FeuerwehrLaender
 import AustrianLawLean.Fragen.FeuerwehrVertiefung
@@ -3941,9 +3942,14 @@ import AustrianLawLean.NOeCPG.Strafen
 import AustrianLawLean.NOeCPG.Verfahren
 import AustrianLawLean.NOeFischG.Fischereirecht
 import AustrianLawLean.NOeFischG.Fischerkarte
+import AustrianLawLean.NOeFwG.Brandfall
+import AustrianLawLean.NOeFwG.Brandverhuetung
 import AustrianLawLean.NOeFwG.Dienstpflicht
+import AustrianLawLean.NOeFwG.Feuerbeschau
 import AustrianLawLean.NOeFwG.Mitglieder
 import AustrianLawLean.NOeFwG.Pflichten
+import AustrianLawLean.NOeFwG.Rauchfang
+import AustrianLawLean.NOeFwG.Strafen
 import AustrianLawLean.NOeGO.Aufsicht
 import AustrianLawLean.NOeGO.Gemeinderat
 import AustrianLawLean.NOeGO.Haushalt
@@ -5624,6 +5630,8 @@ import AustrianLawLean.VbgFLG.Verfahren
 import AustrianLawLean.VbgFwG.Dienstpflicht
 import AustrianLawLean.VbgFwG.Mitglieder
 import AustrianLawLean.VbgFwG.Pflichten
+import AustrianLawLean.VbgFwG.Reinigung
+import AustrianLawLean.VbgFwG.Strafen
 import AustrianLawLean.VbgGWG.Wahlrecht
 import AustrianLawLean.VbgJagdG.Grund
 import AustrianLawLean.VbgJagdG.Jagdgebiet

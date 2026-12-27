@@ -190,8 +190,110 @@
       "hash_stand": "2026-12-25",
       "land": "Vorarlberg",
       "dateien": [
-        "AustrianLawLean/VbgFwG/Pflichten.lean"
+        "AustrianLawLean/VbgFwG/Pflichten.lean",
+        "AustrianLawLean/VbgFwG/Strafen.lean"
       ]
+    },
+    {
+      "kurz": "VbgFwG",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40003630",
+      "hash": "sha256:290f16c7d3249329662580e9be7976b6bbe3c9f94caae02432c67005af78928f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgFwG/Reinigung.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "VbgFwG",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40003631",
+      "hash": "sha256:f2c5f2650b03895307cc7d650d2c07225689b086bffb507030c685a4827fe1c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgFwG/Reinigung.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "VbgFwG",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40003632",
+      "hash": "sha256:4d3af816bc6d757c19d832e14bd690fb4f6dba376ea57d28af014a00332caa5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgFwG/Reinigung.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "VbgFwG",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40003633",
+      "hash": "sha256:15c3aa413e13b4e6713cd7da19de589eafc274099ab839eeb39df422e817188c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgFwG/Reinigung.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "VbgFwG",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40042743",
+      "hash": "sha256:3738cd513ff0d9fcd2b8e771e020b096c7fd40f99e1241a0bcf783bfd9577fa7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgFwG/Reinigung.lean"
+      ],
+      "land": "Vorarlberg",
+      "historisch": [
+        "LVB40003634"
+      ]
+    },
+    {
+      "kurz": "VbgFwG",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LVB40003603",
+      "hash": "sha256:9fc75f67544fdcf71522d085ab5926a3da5233bf9867752a6a0bb23fc8f035a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgFwG/Reinigung.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "VbgFwG",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LVB40003616",
+      "hash": "sha256:afc7322361dcd04f2e9a2573dc29ff5e59cf5283d6126c6273d08eb0fd2a51c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/VbgFwG/Reinigung.lean"
+      ],
+      "land": "Vorarlberg"
     }
   ]
 }
