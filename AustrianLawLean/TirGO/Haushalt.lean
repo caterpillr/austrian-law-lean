@@ -31,7 +31,8 @@ Die modellierten Fassungen stützen sich auf die Voranschlags- und Rechnungsabsc
 geprüft). § 94 Abs 2 (Vereinigung) gilt seit dem 20. November 2021 (`LTI40046612`, davor `LTI40042535` ohne diesen Absatz).
 § 96 Abs 4 (Verfügungs- und Repräsentationsmittel) ist seit dem 14. November 2026 neu (`LTI40056182`, davor `LTI40050185`
 ohne Abs 4); für frühere Tage `none`. Sonderregelungen zu Fristen in der COVID-19-Pandemie wurden nicht geprüft: Für die
-Finanzjahre bis 2021 ergibt ein verspäteter Tag `offen`, nicht `nein`.
+Finanzjahre bis 2021 ergibt ein verspäteter Tag `offen`, nicht `nein`. Funktionen ohne Finanzjahr und ohne Datum
+(`darlehenHoechstbetrag` und die Verknüpfungen von Wertungen) bilden nur den Wortlaut der heutigen Fassung ab.
 
 ## Rechtsprechung
 
@@ -213,12 +214,12 @@ def uebertragungZulaessig (finanzjahr hoechstbetrag ertraege : Nat) : Option Boo
   if finanzjahr < 2020 then none else some (imAnteil hoechstbetrag ertraege 1 10)
 
 /-- § 96 Abs 4 (seit 14. November 2026): Verfügungsmittel in Summe höchstens 5 ‰. `none`: vorher ohne diese Grenze. -/
-def verfuegungsmittelImRahmen (tag : Datum) (summe ertraege : Nat) : Option Bool :=
-  if Datum.lt tag ⟨2026, 11, 14⟩ then none else some (imAnteil summe ertraege 5 1000)
+def verfuegungsmittelImRahmen (stichtag : Datum) (summe ertraege : Nat) : Option Bool :=
+  if Datum.lt stichtag ⟨2026, 11, 14⟩ then none else some (imAnteil summe ertraege 5 1000)
 
 /-- § 96 Abs 4: Repräsentationsmittel in Summe höchstens 1 %. -/
-def repraesentationsmittelImRahmen (tag : Datum) (summe ertraege : Nat) : Option Bool :=
-  if Datum.lt tag ⟨2026, 11, 14⟩ then none else some (imAnteil summe ertraege 1 100)
+def repraesentationsmittelImRahmen (stichtag : Datum) (summe ertraege : Nat) : Option Bool :=
+  if Datum.lt stichtag ⟨2026, 11, 14⟩ then none else some (imAnteil summe ertraege 1 100)
 
 /-- Beispiel: Bei 1 000 000 Erträgen: 100 000 Übertragung, 5 000 Verfügungs- und 10 000 Repräsentationsmittel. -/
 example : uebertragungZulaessig 2027 100000 1000000 = some true ∧ uebertragungZulaessig 2027 100001 1000000 = some false ∧

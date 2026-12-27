@@ -27,7 +27,8 @@ Bestimmungen (Dokumentnummern `LTI…`):
 Die Fassungen stützen sich auf die VRV 2015; für Beschlüsse vor dem 1. Jänner 2020 antwortet das Modell mit `none`. Die
 Baurechtsverträge und damit verbundenen Mietverträge stehen erst seit dem 14. November 2026 in § 123 Abs 1 lit a
 (`LTI40056185`, davor `LTI40042548`); für frühere Beschlüsse gibt § 123 dafür keinen Genehmigungsvorbehalt. Maßgeblich ist im
-Modell der Tag des Beschlusses (Lesart: eine Übergangsregel wurde nicht gefunden).
+Modell der Tag des Beschlusses (Lesart: eine Übergangsregel wurde nicht gefunden). Funktionen ohne Datum
+(`darfImAusschuss`, `zuErteilen`, `wirksam`, `aufzuloesen`) bilden nur den Wortlaut der heutigen Fassung ab.
 
 ## Rechtsprechung
 
@@ -123,13 +124,13 @@ inductive Pflicht where
   deriving DecidableEq, Repr
 
 /-- § 123 Abs 1 und 5: „Unbeschadet sonstiger gesetzlicher Bestimmungen“: `keine` heißt nur, dass § 123 nicht greift.
-`tag` ist der Tag des Beschlusses. -/
-def pflicht (b : Beschluss) (tag : Datum) : Option Pflicht :=
-  seit beginn tag
+`stichtag` ist der Tag des Beschlusses. -/
+def pflicht (b : Beschluss) (stichtag : Datum) : Option Pflicht :=
+  seit beginn stichtag
     (match b with
      | .darlehenAufnahme | .kassenstaerkerAufnahme | .leasingUnbeweglich | .schuldUebernahme | .schuldUmwandlung | .haftung
      | .unternehmenErrichtung | .unternehmenBeitritt | .gesellschaftsanteilErwerb => .genehmigung
-     | .baurechtMitMiete => if Datum.le ⟨2026, 11, 14⟩ tag then .genehmigung else .keine
+     | .baurechtMitMiete => if Datum.le ⟨2026, 11, 14⟩ stichtag then .genehmigung else .keine
      | .darlehenGewaehrung betrag ertraege => if imAnteil betrag ertraege 1 10 then .keine else .genehmigung
      | .unternehmenErweiterung w =>
        match w with
@@ -205,8 +206,8 @@ example : aufzuloesen .ja .nein .nein = .ja ∧ aufzuloesen .nein .nein .ja = .j
 
 /-- § 86 Abs 2: Haftungen dürfen nur übernommen werden, wenn sie befristet sind und der Betrag ziffernmäßig bestimmt ist.
 Fehlt eines, nein; mit beidem gelten noch § 86 Abs 1 (§ 85 sinngemäß) und die Verordnung nach Abs 3: `offen`. -/
-def haftungUebernehmbar (befristet betragBestimmt : Bool) (tag : Datum) : Option Wertung :=
-  seit beginn tag (if befristet && betragBestimmt then .offen else .nein)
+def haftungUebernehmbar (befristet betragBestimmt : Bool) (stichtag : Datum) : Option Wertung :=
+  seit beginn stichtag (if befristet && betragBestimmt then .offen else .nein)
 
 /-- Beispiel. -/
 example : haftungUebernehmbar true true ⟨2027, 1, 4⟩ = some .offen ∧ haftungUebernehmbar false true ⟨2027, 1, 4⟩ = some .nein ∧
