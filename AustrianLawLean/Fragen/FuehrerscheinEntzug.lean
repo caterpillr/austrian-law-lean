@@ -58,7 +58,7 @@ theorem frage_nachschulung_versaeumt :
     Massnahmen24.laeuftNoch true ⟨2026, 3, 1⟩ none ⟨2026, 12, 1⟩ = true ∧ EntziehungEnde27.dauerUeber18 ⟨6, 0⟩ true = .offen := by
   decide
 
-/-- **Frage:** Sie leben in Wien, haben einen deutschen Führerschein und verlieren ihn hier: Dürfen Sie mit dem deutschen weiterfahren?
+/-- **Frage:** Sie leben in Wien, haben einen deutschen Führerschein, und er wird Ihnen hier entzogen: Dürfen Sie damit in Österreich weiterfahren?
     **Antwort:** Nein. Nach der Entziehungsdauer stellen Sie in Österreich einen Antrag auf einen österreichischen. War die Dauer länger als 18 Monate, braucht es zusätzlich eine praktische Fahrprüfung. -/
 theorem frage_deutscher :
     EntziehungAusland30.massnahme ⟨2026, 12, 1⟩ .ja .ja = .entziehung ∧
