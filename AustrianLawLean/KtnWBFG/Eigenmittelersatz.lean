@@ -1,0 +1,147 @@
+import AustrianLawLean.KtnWBFG.Foerderungswerber
+
+/-!
+# K-WBFG 2017: Eigenmittelersatzkredit für Mieter (§§ 23, 24 K-WBFG 2017)
+
+Fassung: RIS, Landesrecht Kärnten, K-WBFG 2017 (Gesetzesnummer 20000312), Fassung vom 27. Dezember 2026: § 23 (`LKT40011843`),
+§ 24 (`LKT40011844`), seit 1. Jänner 2018. Quelle: RIS, CC BY 4.0.
+
+Zitate (wörtlich):
+* **§ 23 Abs 1 (`LKT40011843`):** „Hat ein Erst- oder Nachfolgemieter einer mit Förderungsmitteln errichteten Wohnung Eigenmittelleistungen
+  (Grund- oder Baukostenanteil) zu ersetzen, darf dafür dem Bauträger (Gemeinde, gemeinnützige Bauvereinigung) ein Eigenmittelersatzkredit
+  gewährt werden, sofern dem Mieter die Aufbringung der Eigenmittel auf Grund seiner finanziellen Leistungsfähigkeit nicht oder nur zum Teil
+  zumutbar ist und die Bestimmungen dieses Gesetzes und die in den Richtlinien (Abs. 4) festgesetzten Voraussetzungen erfüllt sind.“
+* **§ 23 Abs 2:** „Der Eigenmittelersatzkredit kann in der Höhe gewährt werden, als das unter Berücksichtigung der angemessenen Nutzfläche iSd
+  § 15 Abs. 3, des Familieneinkommens des Mieters iSd § 24 und der Anzahl der im gemeinsamen Haushalt lebenden Personen gemäß § 24 festgesetzte,
+  zumutbare Ausmaß der Eigenmittelaufbringung überschritten wird.“
+* **§ 23 Abs 3:** „Für die Kreditkündigung gilt § 12 sinngemäß. Eine sofortige Fälligstellung kann außer den Fällen des § 13 sinngemäß erfolgen,
+  wenn 1. der Mieter, für den der Eigenmittelersatzkredit gewährt wird, sein Recht an der geförderten Wohnung verliert, 2. der
+  Eigenmittelersatzkredit zu Unrecht empfangen wurde, 3. der Förderungskredit für die Errichtung der Wohnung gekündigt oder zurückgezahlt wurde,
+  oder 4. der Grund- oder Baukostenanteil zurückgezahlt wurde.“
+* **§ 24 (`LKT40011844`):** „Bis zu einem Jahreseinkommen (Familieneinkommen) von zwei Dritteln des höchstzulässigen Jahreseinkommens
+  (Familieneinkommens) gemäß § 5 Z 22 ist die Aufbringung von Eigenmitteln, die auf die angemessene Nutzfläche iSd § 15 Abs. 3 entfallen, nicht
+  zumutbar.“
+
+Keine Rechtsauskunft. Siehe README.
+
+## Geltungsbeginn
+
+Seit 1. Jänner 2018, für Vorhaben nach diesem Gesetz (§ 50 Abs 6 und 7). Die Einkommensgrenze ist die der jeweiligen Verordnung nach § 5 Z 22
+(Eingabe `g`, heute `Foerderungswerber.geltend`).
+
+## Rechtsprechung
+
+Abgefragt am 27. Dezember 2026: `ris.py judikatur --suchworte "K-WBFG Eigenmittelersatzkredit"` beim `Lvwg` (0 Treffer); siehe auch
+`KtnWBFG.Mietwohnbau`. Kein Rechtssatz.
+
+## Befunde
+
+* **Zwei Drittel der Einkommensgrenze sind die sichere Schwelle** (`schwelle_scharf`): Bis dahin ist der auf die angemessene Nutzfläche
+  entfallende Anteil unzumutbar; darüber sagt das Gesetz nichts, die Richtlinien entscheiden (`offen`).
+* **Zu große Wohnungen zählen nur anteilig** (`anteil_hoechstens_betrag`): Der gesicherte Anteil ist nie höher als der ganze Grund- oder
+  Baukostenanteil.
+
+## Lesarten
+
+* ‚die auf die angemessene Nutzfläche entfallen‘: der Anteil am Grund- oder Baukostenanteil im Verhältnis angemessene zu tatsächlicher
+  Nutzfläche, auf Cent abgerundet.
+* Die angemessene Nutzfläche ist die des § 15 Abs 3 nach der Haushaltsgröße des Mieters.
+* „Bis zu“ schließt die zwei Drittel ein.
+
+## Nicht modelliert
+
+* Die Richtlinien nach § 23 Abs 4 (zumutbares Ausmaß oberhalb der Schwelle, Höhe und Konditionen).
+* § 23 Abs 3 Satz 1: die sinngemäße Kündigung nach § 12 (Tatbestände in `KtnWBFG/Kuendigung.lean`).
+-/
+
+-- Modultabelle: §§ 23, 24 K-WBFG 2017 (Eigenmittelersatzkredit) | `schwelle_scharf`, `anteil_hoechstens_betrag`
+
+namespace AustrianLawLean.KtnWBFG.Eigenmittelersatz
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.KtnWBFG.Foerderungswerber
+
+/-- § 24: Bis zu zwei Dritteln des höchstzulässigen Jahreseinkommens (ganzzahlig gerechnet). -/
+def bisZweiDrittel (g : Grenzen) (personen einkommenCent : Nat) : Bool :=
+  decide (3 * einkommenCent ≤ 2 * hoechstEinkommenCent g personen)
+
+/-- § 24: Ist die Aufbringung des auf die angemessene Nutzfläche entfallenden Anteils zumutbar? `nein` bis zwei Drittel, sonst `offen`. -/
+def aufbringungZumutbar (g : Grenzen) (personen einkommenCent : Nat) : Wertung :=
+  if bisZweiDrittel g personen einkommenCent then .nein else .offen
+
+/-- Der auf die angemessene Nutzfläche (§ 15 Abs 3) entfallende Anteil des Grund- oder Baukostenanteils in Cent. Eine Wohnung ohne Fläche gibt es
+    nicht; `0` m² ergibt 0 (Lesart). -/
+def anteilAngemessenCent (betragCent flaecheM2 personen : Nat) : Nat :=
+  betragCent * min flaecheM2 (foerderbareNutzflaecheM2 personen) / flaecheM2
+
+/-- § 23 Abs 2: Der Teil, den der Eigenmittelersatzkredit sicher abdecken darf: der Anteil auf die angemessene Fläche bei einem Einkommen bis zwei
+    Drittel. Darüber `none` (die Richtlinien legen das zumutbare Ausmaß fest). -/
+def sicherUnzumutbarCent (g : Grenzen) (personen einkommenCent betragCent flaecheM2 : Nat) : Option Nat :=
+  if bisZweiDrittel g personen einkommenCent then some (anteilAngemessenCent betragCent flaecheM2 personen) else none
+
+/-- Wer den Kredit erhalten kann (§ 23 Abs 1): der Bauträger. -/
+inductive Bautraeger where
+  | gemeinde
+  | bauvereinigung
+  | sonstige
+  deriving DecidableEq, Repr
+
+/-- § 23 Abs 1: Darf ein Kredit gewährt werden? `ganzZumutbar` sagt, ob dem Mieter die Aufbringung zur Gänze zumutbar ist (Wertung;
+    bei einem Einkommen bis zwei Drittel ist sie es nicht, soweit ein Anteil auf angemessene Fläche entfällt). -/
+def kreditZulaessig (traeger : Bautraeger) (mietetGefoerdert ersetztEigenmittel : Bool) (ganzZumutbar uebrigeVoraussetzungen : Wertung) :
+    Wertung :=
+  Wertung.und
+    (Wertung.ofBool (mietetGefoerdert && ersetztEigenmittel && decide (traeger ≠ .sonstige)))
+    (Wertung.und ganzZumutbar.nicht uebrigeVoraussetzungen)
+
+/-- § 23 Abs 3 Satz 2 und § 13: Die Umstände, unter denen sofort fällig gestellt werden kann (Befugnis, keine Pflicht). -/
+structure Faelligkeit where
+  /-- Z 1: Verlust des Rechts an der Wohnung. -/
+  rechtVerloren : Bool
+  /-- Z 2: zu Unrecht empfangen. -/
+  zuUnrecht : Bool
+  /-- Z 3: der Förderungskredit für die Errichtung wurde gekündigt oder zurückgezahlt. -/
+  hauptkreditBeendet : Bool
+  /-- Z 4: der Grund- oder Baukostenanteil wurde zurückgezahlt. -/
+  anteilZurueck : Bool
+  /-- § 13 sinngemäß: Insolvenz oder Abweisung mangels Vermögens. -/
+  insolvenz : Bool
+  deriving Repr
+
+/-- § 23 Abs 3 Satz 2: kann der Kredit sofort fällig gestellt werden? -/
+def faelligstellbar (f : Faelligkeit) : Bool :=
+  f.rechtVerloren || f.zuUnrecht || f.hauptkreditBeendet || f.anteilZurueck || f.insolvenz
+
+/-! ## Beispiele -/
+
+/-- Eine Person: die Grenze ist 53 000 Euro, zwei Drittel sind 35 333,33… Euro. -/
+example : bisZweiDrittel geltend 1 3533333 = true ∧ bisZweiDrittel geltend 1 3533334 = false := by decide
+example : aufbringungZumutbar geltend 1 3533333 = .nein ∧ aufbringungZumutbar geltend 1 3533334 = .offen := by decide
+example : anteilAngemessenCent 1000000 100 1 = 500000 := by decide
+example : anteilAngemessenCent 1000000 50 1 = 1000000 ∧ anteilAngemessenCent 1000000 40 1 = 1000000 ∧
+    anteilAngemessenCent 1000000 0 1 = 0 := by decide
+example : sicherUnzumutbarCent geltend 1 3000000 1000000 100 = some 500000 ∧
+    sicherUnzumutbarCent geltend 1 4000000 1000000 100 = none := by decide
+example : kreditZulaessig .gemeinde true true .nein .ja = .ja ∧ kreditZulaessig .sonstige true true .nein .ja = .nein ∧
+    kreditZulaessig .bauvereinigung true true .offen .ja = .offen ∧ kreditZulaessig .bauvereinigung false true .nein .ja = .nein ∧
+    kreditZulaessig .bauvereinigung true false .nein .ja = .nein ∧ kreditZulaessig .gemeinde true true .ja .ja = .nein := by decide
+example : faelligstellbar ⟨false, false, false, false, false⟩ = false ∧ faelligstellbar ⟨true, false, false, false, false⟩ = true ∧
+    faelligstellbar ⟨false, false, false, true, false⟩ = true := by decide
+
+/-! ## Sätze -/
+
+/-- § 24: die Schwelle ist auf den Cent scharf; für eine und zwei Personen. -/
+theorem schwelle_scharf :
+    aufbringungZumutbar geltend 1 3533333 = .nein ∧ aufbringungZumutbar geltend 1 3533334 = .offen ∧
+    aufbringungZumutbar geltend 2 5466666 = .nein ∧ aufbringungZumutbar geltend 2 5466667 = .offen := by decide
+
+/-- § 23 Abs 2: Der gesicherte Anteil übersteigt nie den Grund- oder Baukostenanteil. -/
+theorem anteil_hoechstens_betrag (b f n : Nat) : anteilAngemessenCent b f n ≤ b := by
+  unfold anteilAngemessenCent
+  apply Nat.div_le_of_le_mul
+  rw [Nat.mul_comm f b]
+  exact Nat.mul_le_mul_left b (Nat.min_le_left _ _)
+
+example : anteilAngemessenCent 1000000 100 3 ≤ 1000000 := anteil_hoechstens_betrag _ _ _
+
+end AustrianLawLean.KtnWBFG.Eigenmittelersatz
