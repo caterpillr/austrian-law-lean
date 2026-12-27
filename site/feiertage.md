@@ -32,6 +32,8 @@ Wann Ostern ist, erklären die Gesetze nicht ([Rechnung im Modell](AustrianLawLe
 Sonntag, gibt es keinen Ersatztag ([§ 7 Abs 7 Arbeitsruhegesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40213419/NOR40213419.html)). Den 26. Oktober
 erklärt seit 1967 ein eigenes Gesetz zum [Nationalfeiertag](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12006733/NOR12006733.html).
 
+Ob am Feiertag gearbeitet werden darf, hängt von der Branche ab (Arbeitsruhegesetz-Verordnung); [Beispiele](fragen/sonntagsarbeit-je-branche.html).
+
 ## Die umstrittenen Tage
 
 In den mittleren Spalten geht es darum, ob ein Fristende weiterrückt.

@@ -574,6 +574,7 @@ import AustrianLawLean.ARG.Wochenruhe
 import AustrianLawLean.ARGV.Ausnahmekatalog
 import AustrianLawLean.ARGV.Grundregel
 import AustrianLawLean.ARGV.HandelUndErzeugung
+import AustrianLawLean.ARGV.Industrie
 import AustrianLawLean.ARGV.VerkehrUndDienste
 import AustrianLawLean.ARGV.Zeitfenster
 import AustrianLawLean.ASchG.Bildschirmarbeit

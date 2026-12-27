@@ -21,7 +21,9 @@ Die Rechtsprechung zur Verordnung steht in `ARGV.Grundregel`.
 
 ## Spannungen
 
-Keine.
+* **Samstag vor dem Christbaumverkauf (`folgetag_und_christbaumzeit`):** XVII Z 4 lässt Sonntage vom 12. bis
+  24. Dezember und die vorhergehenden Samstage zu. Liegt nur der Samstag oder nur der folgende Sonntag in dieser Zeit
+  (2027 der 11. Dezember, 2022 der 24. Dezember), entscheidet der Wortlaut nicht.
 
 ## Befunde
 
@@ -165,7 +167,13 @@ def tagPasst (t : Tagart) (d : Datum) : Wertung :=
   | .festSamstag => if samstagVorFesttag d then samstagWert d else .nein
   | .christbaumSonntag => .ofBool (istSonntag d && christbaumZeit d.monat d.tag)
   | .christbaumSamstag =>
-    if istSamstag d && christbaumZeit (Datum.ofTag (d.toTag + 1)).monat (Datum.ofTag (d.toTag + 1)).tag then samstagWert d else .nein
+    if istSamstag d then
+      let sonntagPasst := christbaumZeit (Datum.ofTag (d.toTag + 1)).monat (Datum.ofTag (d.toTag + 1)).tag
+      let samstagPasst := christbaumZeit d.monat d.tag
+      if sonntagPasst && samstagPasst then samstagWert d
+      else if sonntagPasst || samstagPasst then .und .offen (samstagWert d)
+      else .nein
+    else .nein
   | .samstagVorMontagsfeiertag =>
     if istSamstag d && istFeiertag (Datum.ofTag (d.toTag + 2)) then samstagWert d else .nein
   | .ersterDoppelfeiertag => .ofBool (istFeiertag d && istFeiertag (Datum.ofTag (d.toTag + 1)))
@@ -243,8 +251,13 @@ inductive Merkmal where
   | bereitschaftsdienst | nichtImRegelablaufMoeglich | nichtBisSamstag15 | sonstVerderben
   -- Industrie (Abschnitte II bis X)
   | warmbehandlungNoetig | vorratReichtNicht | kampagne | witterung | jedesZweiteWochenende | chargenFortfuehrung
-  | wassermangel | wasserkraft | zweiAufeinanderfolgend | massgenauigkeit | durchsatzOderAnheizzeit | vorRuheAngezuendet
+  | wassermangel | wasserkraft | massgenauigkeit | durchsatzOderAnheizzeit | vorRuheAngezuendet
   | nurBeiEinschraenkung | erntezeit | gesetzlichErforderlich
+  | kartoffelkampagne | tunnelofen | kontinuitaet | konstanteTemperatur | vollkontinuierlich | thermischeProzesse
+  | kontinuierlicheWaermebehandlung | automatikOderGrossguss | nurUebernahmeOderLagern | kontinuierlicherStofffluss
+  | mehrereRuhetage | abgabestellenVerkehr | nichtBauwirtschaft | sachbezug | ortLangegg | nichtInBadErfasst
+  | imBewilligtenZeitraum | nichtVerhinderbar | biologischOderChemischNotwendig | betriebsstillstandAuftraggeber
+  | sofortigerAnschluss
   deriving DecidableEq, Repr
 
 /-- Eine Zeile der Anlage, so weit sie gerechnet wird. `forderungen` ist eine Liste von Bedingungen, die alle vorliegen
@@ -266,18 +279,23 @@ structure Posten where
   mindestens : Option Nat := none
   /-- Erst seit diesem Tag in der Anlage. -/
   seit : Datum := ⟨2019, 4, 16⟩
+  /-- Das Maß darf höchstens diese Zahl sein. -/
+  maximal : Option Nat := none
+  /-- Die Buchstaben der Ziffer, die die Zeile deckt: a = 10, b = 20, die Unterbuchstaben aa = +1, bb = +2. -/
+  lits : List Nat := []
   deriving DecidableEq, Repr
 
 /-- Abschnitt und Ziffer (Abschnitt · 1000 + Code) mit den Bedingungen einer Zeile; für die Zeilentabellen. -/
 def Posten.zeile (p : Posten) : Nat × List (List Merkmal) := (p.abschnitt * 1000 + p.code, p.forderungen)
 
 /-- Die Zeitangaben einer Zeile. -/
-def Posten.zeit (p : Posten) : Nat × List Fenster × List Fenster × Option Nat × Option Nat × Datum :=
-  (p.abschnitt * 1000 + p.code, p.fenster, p.zweifel, p.mehrAls, p.mindestens, p.seit)
+def Posten.zeit (p : Posten) : Nat × List Fenster × List Fenster × Option Nat × Option Nat × Datum × Option Nat :=
+  (p.abschnitt * 1000 + p.code, p.fenster, p.zweifel, p.mehrAls, p.mindestens, p.seit, p.maximal)
 
 /-- Hat die Zeile eine Zeitangabe, eine Schwelle oder einen späteren Beginn? -/
 def Posten.hatZeit (p : Posten) : Bool :=
-  !(p.fenster.isEmpty && p.zweifel.isEmpty && p.mehrAls.isNone && p.mindestens.isNone && p.seit == ⟨2019, 4, 16⟩)
+  !(p.fenster.isEmpty && p.zweifel.isEmpty && p.mehrAls.isNone && p.mindestens.isNone && p.seit == ⟨2019, 4, 16⟩
+    && p.maximal.isNone)
 
 /-- Gilt eine Bedingung (eine der Alternativen)? -/
 def bedingungWert (erfuellt : Merkmal → Wertung) (alternativen : List Merkmal) : Wertung :=
@@ -288,11 +306,12 @@ def bedingungenWert (erfuellt : Merkmal → Wertung) (forderungen : List (List M
   forderungen.foldl (fun w b => .und w (bedingungWert erfuellt b)) .ja
 
 /-- Hält das Maß die Schwellen ein? Ohne Angabe `offen`. -/
-def massWert (mehrAls mindestens mass : Option Nat) : Wertung :=
-  match mehrAls, mindestens, mass with
-  | none, none, _ => .ja
-  | _, _, none => .offen
-  | a, b, some x => .ofBool (a.all (fun g => decide (g < x)) && b.all (fun g => decide (g ≤ x)))
+def massWert (mehrAls mindestens maximal mass : Option Nat) : Wertung :=
+  match mehrAls, mindestens, maximal, mass with
+  | none, none, none, _ => .ja
+  | _, _, _, none => .offen
+  | a, b, c, some x =>
+    .ofBool (a.all (fun g => decide (g < x)) && b.all (fun g => decide (g ≤ x)) && c.all (fun g => decide (x ≤ g)))
 
 /-- Liegt der Zeitpunkt in einem Zeitraum der Zeile? In einem Zweifelsfall `offen`. -/
 def zeitWert (p : Posten) (d : Datum) (m : Nat) (zahl : Option Nat) : Wertung :=
@@ -311,7 +330,7 @@ def zulaessig (p : Posten) (faellt : Wertung) (erfuellt : Merkmal → Wertung) (
   if !d.gueltig || decide (1440 ≤ m) || !ruhetagArgv d || Datum.lt d anlageGelesenAb then none
   else if Datum.lt d p.seit then some .nein
   else some (.und faellt (.und (zeitWert p d m zahl)
-    (.und (bedingungenWert erfuellt p.forderungen) (massWert p.mehrAls p.mindestens mass))))
+    (.und (bedingungenWert erfuellt p.forderungen) (massWert p.mehrAls p.mindestens p.maximal mass))))
 
 /-- **Satz (‚bis‘ schließt die volle Stunde aus):** Am Samstag, 2. Jänner 2027, erfasst ein Fenster bis 18 Uhr die Minute
     17.59, nicht die Minute 18.00. -/
@@ -381,7 +400,7 @@ theorem tagarten_raender :
         (.christbaumSamstag, ⟨2027, 12, 4⟩), (.christbaumSamstag, ⟨2027, 12, 12⟩), (.festSamstag, ⟨2027, 5, 8⟩),
         (.festSamstag, ⟨2027, 5, 22⟩), (.festSamstag, ⟨2027, 12, 25⟩)] : List (Tagart × Datum)).map
           (fun p => tagPasst p.1 p.2)
-      = [.ja, .ja, .nein, .nein, .nein, .ja, .nein, .nein, .ja, .nein, .nein, .ja, .nein, .offen]
+      = [.ja, .ja, .nein, .nein, .nein, .ja, .nein, .nein, .offen, .nein, .nein, .ja, .nein, .offen]
     ∧ ([(.samstagVorMontagsfeiertag, ⟨2026, 10, 24⟩), (.samstagVorMontagsfeiertag, ⟨2027, 1, 2⟩),
         (.samstagVorMontagsfeiertag, ⟨2026, 10, 25⟩), (.samstagVorMontagsfeiertag, ⟨2027, 5, 15⟩),
         (.ersterDoppelfeiertag, ⟨2026, 12, 25⟩), (.ersterDoppelfeiertag, ⟨2026, 12, 26⟩),
@@ -402,11 +421,13 @@ theorem saison_raender :
       = ([false, true, true, false, false], [false, true, true, true, true, false], [false, true, false],
          [false, true, true, true, false]) := by decide
 
-/-- **Satz (Schwellen):** ‚Mehr als‘ schließt die Grenze aus, ‚mindestens‘ ein; ohne Angabe bleibt es offen. -/
+/-- **Satz (Schwellen):** ‚Mehr als‘ schließt die Grenze aus, ‚mindestens‘ und ‚höchstens‘ ein; ohne Angabe bleibt es offen. -/
 theorem schwellen_raender :
-    [massWert (some 152) none (some 152), massWert (some 152) none (some 153), massWert none (some 20) (some 19),
-     massWert none (some 20) (some 20), massWert (some 152) none none, massWert none (some 20) none, massWert none none none,
-     massWert (some 1) (some 5) (some 3)] = [.nein, .ja, .nein, .ja, .offen, .offen, .ja, .nein] := by decide
+    [massWert (some 152) none none (some 152), massWert (some 152) none none (some 153), massWert none (some 20) none (some 19),
+     massWert none (some 20) none (some 20), massWert (some 152) none none none, massWert none (some 20) none none,
+     massWert none none none none, massWert (some 1) (some 5) none (some 3), massWert none none (some 2) (some 2),
+     massWert none none (some 2) (some 3), massWert none none (some 2) none]
+      = [.nein, .ja, .nein, .ja, .offen, .offen, .ja, .nein, .ja, .nein, .offen] := by decide
 
 /-- **Satz (Bedingungen und Zählung):** Alle Bedingungen müssen vorliegen, je Bedingung genügt eine Alternative; die
     höchste Zahl zählt mit. -/
@@ -439,22 +460,26 @@ theorem zulaessig_raender :
       = (some .nein, some .ja, some .offen) := by decide +kernel
 
 /-- **Satz (Ränder am Folgetag):** Der Werktag nach einem Sonn- oder Feiertag zählt, nicht der übernächste Tag; die
-    Christbaumzeit reicht vom 12. bis 24. Dezember, beim Samstag zählt der folgende Sonntag. -/
+    Christbaumzeit reicht vom 12. bis 24. Dezember, beim Samstag zählen der folgende Sonntag und der Tag selbst: Liegt nur
+    einer der beiden in der Zeit (11. und 24. Dezember 2027), bleibt es offen. -/
 theorem folgetag_und_christbaumzeit :
     [⟨2027, 10, 24⟩, ⟨2027, 3, 29⟩].map (tagPasst .sonnFeiertagVorWerktag) = [.ja, .ja]
       ∧ [⟨2022, 12, 11⟩, ⟨2022, 12, 25⟩, ⟨2023, 12, 24⟩].map (tagPasst .christbaumSonntag) = [.nein, .nein, .ja]
-      ∧ tagPasst .christbaumSamstag ⟨2023, 12, 23⟩ = .ja := by decide +kernel
+      ∧ [⟨2023, 12, 23⟩, ⟨2027, 12, 11⟩, ⟨2027, 12, 18⟩, ⟨2022, 12, 24⟩, ⟨2027, 12, 25⟩, ⟨2027, 12, 4⟩].map
+          (tagPasst .christbaumSamstag) = [.ja, .offen, .ja, .offen, .nein, .nein] := by decide +kernel
 
+set_option synthInstance.maxSize 1024 in
 /-- **Satz (Zeilentabellen):** Der Schlüssel ist Abschnitt · 1000 + Code; als Zeitangabe zählt jedes Fenster, jeder
     Zweifel, jede Schwelle und jeder spätere Beginn für sich. Ein Werktag nach einem Feiertag kann auch ein Samstag sein
     (1. Jänner 2027). -/
 theorem zeilentabellen_hilfen :
     ({ abschnitt := 2, code := 30 } : Posten).zeile = (2030, [])
-      ∧ ({ abschnitt := 2, code := 30 } : Posten).zeit = (2030, [], [], none, none, ⟨2019, 4, 16⟩)
+      ∧ ({ abschnitt := 2, code := 30 } : Posten).zeit = (2030, [], [], none, none, ⟨2019, 4, 16⟩, none)
       ∧ ([{ abschnitt := 1, code := 10 }, { abschnitt := 1, code := 10, fenster := [{ tag := .jeder }] },
           { abschnitt := 1, code := 10, zweifel := [{ tag := .jeder }] }, { abschnitt := 1, code := 10, mehrAls := some 1 },
-          { abschnitt := 1, code := 10, mindestens := some 1 }, { abschnitt := 1, code := 10, seit := novelle2025 }]
-            : List Posten).map Posten.hatZeit = [false, true, true, true, true, true]
+          { abschnitt := 1, code := 10, mindestens := some 1 }, { abschnitt := 1, code := 10, seit := novelle2025 },
+          { abschnitt := 1, code := 10, maximal := some 2 }]
+            : List Posten).map Posten.hatZeit = [false, true, true, true, true, true, true]
       ∧ tagPasst .sonnFeiertagVorWerktag ⟨2027, 1, 1⟩ = .ja := by decide +kernel
 
 end AustrianLawLean.ARGV

@@ -1,8 +1,9 @@
 import AustrianLawLean.ARGV.HandelUndErzeugung
+import AustrianLawLean.ARGV.Industrie
 import AustrianLawLean.ARGV.VerkehrUndDienste
 
 /-!
-# Der Ausnahmenkatalog: alle 239 Ziffern und die Zeiten der Industrie (ARG-VO, Anlage)
+# Der Ausnahmenkatalog: alle 239 Ziffern und ihre Buchstaben (ARG-VO, Anlage)
 
 Fassung: RIS, geltende Fassung am 27. Dezember 2026, Arbeitsruhegesetz-Verordnung (ARG-VO, Gesetzesnummer `10008556`):
 Anlage 1 (`NOR40272174`). Verglichen mit der Fassung vom 16. April 2019 bis 17. Oktober 2025 (`NOR40213905`): neu ist
@@ -39,29 +40,30 @@ VIII Z 15 steht im RIS als Ziffer ‚1.‘ mit dem Text ‚juni bis 15. Dezember
 
 ## Befunde
 
+* **Keine Antwort „Nein“, nur weil ein Buchstabe fehlt (`jeder_buchstabe_hat_zeile`):** Zu jedem Buchstaben jeder Ziffer
+  gibt es eine Zeile.
 * **Alle Ziffern (`katalog_je_abschnitt`, `katalog_ohne_doppelte`):** 239 Ziffern in 17 Abschnitten; die Zählung hat zwei
   Lücken: XI Z 8 ist aufgehoben (BGBl. II Nr. 27/2011), XVII Z 1 ebenfalls (BGBl. I Nr. 5/1997).
 * **Jede Ziffer mit Zeitregel ist gerechnet (`zeitzeilen_gerechnet`):** Zu jeder Ziffer, die eine Jahreszeit, Uhrzeit,
   Tageszahl oder bestimmte Tage nennt, gibt es mindestens eine gerechnete Zeile.
-* **Jahreszeiten auf den Tag (`industrie_saisonen`):** Der erste und der letzte Tag zählen mit, der Tag davor und danach nicht.
 
 ## Annahmen
 
-* In den Abschnitten der Industrie sind die Fertigungsschritte nicht einzeln nachgebaut; der Aufrufer sagt, ob die Arbeit
-  unter die Beschreibung fällt (`faellt`).
-* ‚Spätestens Samstag um 18 Uhr‘ (II Z 10 lit c) schließt 18.00 Uhr ein.
+* Der Aufrufer sagt, ob die Arbeit unter die Beschreibung der Ziffer fällt (`faellt`).
 
 ## Nicht modelliert
 
-* Die Beschreibung der einzelnen Fertigungsschritte in den Abschnitten II bis VII, VIII (außer Zustelldienste und
-  Konditoreien), IX und X.
+* Die Beschreibung der Tätigkeiten selbst; sie ist eine Angabe des Aufrufers.
+* @nicht-modelliert anl1/z5a, anl1/z29/satz2, anl1/z32/satz1, anl1/z33, anl1/z34, anl1/z35/satz1, anl1/z36, anl1/z37, anl1/z38, anl1/z39, anl1/z43, anl1/z44, anl1/z45, anl1/z47/satz1, anl1/z48, anl1/z49, anl1/z50, anl1/z52, anl1/z53, anl1/z54, anl1/z55, anl1/z56, anl1/z57: Diese Ziffern haben weder Buchstaben noch eine Zeitangabe oder
+  Bedingung (bei anderen Schlüsseln nur die Überschrift). Sie stehen nur im Katalog; ob eine Arbeit unter die Beschreibung
+  fällt, ist eine Angabe des Aufrufers.
 * @nicht-modelliert anl1/z8/satz2: Der Satz ‚9. Ammoniak,‘ ist die Überschrift der nächsten Ziffer, die im RIS unter
   IX Z 8 steht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Anlage ARG-VO, Abschnitte I bis XVII (Übersicht), II bis X (Zeiten) | `katalog_je_abschnitt`, `katalog_ohne_doppelte`, `zeitzeilen_gerechnet`, `industrie_saisonen`
+-- Modultabelle: Anlage ARG-VO, Abschnitte I bis XVII (Übersicht), II bis X (Zeiten) | `katalog_je_abschnitt`, `katalog_ohne_doppelte`, `zeitzeilen_gerechnet`, `jeder_buchstabe_hat_zeile`
 
 set_option autoImplicit false
 
@@ -96,8 +98,7 @@ structure Eintrag where
   zeit : Zeitart
 
 /-- Alle Ziffern der Anlage in der Reihenfolge des Textes. Die hier genannten Stellen der Industrie sind nur als Ziffer
-    erfasst; ob eine Arbeit unter ihre Beschreibung fällt, sagt der Aufrufer (`faellt`).
-    @key anl1/z3/lite, anl1/z5a, anl1/z9/litd, anl1/z9/lite, anl1/z11/lita, anl1/z11/litb, anl1/z18/satz2, anl1/z18/lita, anl1/z22/lita/satz1, anl1/z22/lita/litaa, anl1/z22/litc, anl1/z22/litd, anl1/z22/lite, anl1/z23/lita, anl1/z25/lita, anl1/z25/litb, anl1/z25/litc, anl1/z26/lita, anl1/z26/litb, anl1/z29/satz2, anl1/z31, anl1/z32, anl1/z32/satz1, anl1/z32/lita, anl1/z32/litb, anl1/z33, anl1/z34, anl1/z35, anl1/z35/satz1, anl1/z35/lita, anl1/z35/litb, anl1/z36, anl1/z37, anl1/z38, anl1/z39, anl1/z40a, anl1/z43, anl1/z44, anl1/z45, anl1/z47, anl1/z47/satz1, anl1/z47/lita, anl1/z47/litb, anl1/z47/litc, anl1/z48, anl1/z49, anl1/z50, anl1/z51, anl1/z52, anl1/z53, anl1/z54, anl1/z55, anl1/z56, anl1/z57 -/
+    erfasst; ob eine Arbeit unter ihre Beschreibung fällt, sagt der Aufrufer (`faellt`). -/
 def katalog : List Eintrag := [
   ⟨1, 10, "Bergbau", .ohne⟩,
   ⟨1, 20, "Blumen und Pflanzen (einschließlich Champignonzucht)", .tage⟩,
@@ -339,189 +340,6 @@ def katalog : List Eintrag := [
   ⟨17, 80, "Antiquitätenmessen", .ohne⟩,
   ⟨17, 90, "Vorführung von Großmaschinen und Fertigungsstraßen", .ohne⟩]
 
-/-! ## Zeilen der Abschnitte II bis X mit Zeit, Zahl oder Schwelle -/
-
-/-- II Z 2: Sägen mit Schnitt von voraussichtlich mehr als 144 Stunden. @key anl1/z2/satz1 -/
-def saegegatter : Posten := { abschnitt := 2, code := 20, mehrAls := some 144 }
-/-- II Z 10 lit c: Unterzünden der Öfen mit ununterbrochener Feuerung spätestens Samstag um 18 Uhr.
-    @key anl1/z10/litc/satz1 -/
-def ziegelofenAnzuenden : Posten :=
-  { abschnitt := 2, code := 100, fenster := [{ tag := .samstag, bis := 18 * 60 + 1 }] }
-/-- III Z 1 lit d: Putzen und Markieren der Blöcke an Sonn- und Feiertagen ab 18 Uhr. @key anl1/z1/litd -/
-def bloeckePutzen : Posten := { abschnitt := 3, code := 10, fenster := [{ tag := .sonnFeiertag, von := 18 * 60 }] }
-/-- III Z 1 lit i: Schweißen und Schneiden an Gussstücken mit Anwärm- und Abkühlzeit von mehr als 24 Stunden.
-    @key anl1/z1/liti -/
-def gussSchweissen : Posten := { abschnitt := 3, code := 10, mehrAls := some 24 }
-/-- III Z 4 lit a, b: Anwärmen der Formen und Kokillen an Sonn- und Feiertagen ab 18 Uhr. @key anl1/z4/lita, anl1/z4/litb -/
-def formenAnwaermen : Posten := { abschnitt := 3, code := 40, fenster := [{ tag := .sonnFeiertag, von := 18 * 60 }] }
-/-- III Z 10 lit c: Prüfung von Großmaschinen und Großtransformatoren ab 20 MVA. @key anl1/z10/litc/satz1 -/
-def grosstrafoPruefung : Posten := { abschnitt := 3, code := 100, mindestens := some 20 }
-/-- III Z 13: Konservendosen, 1. Juni bis 31. Oktober und an zwei Samstagen im November. @key anl1/z13/satz1 -/
-def konservendosen : Posten :=
-  { abschnitt := 3, code := 130,
-    fenster := [{ tag := .jeder, saison := some ⟨6, 1, 10, 31⟩ },
-      { tag := .samstag, saison := some ⟨11, 1, 11, 30⟩, hoechstens := some 2 }],
-    forderungen := [[.vorratReichtNicht]] }
-/-- III Z 23: Edelstahlröhrchen mit mindestens 50 km Länge. @key anl1/z23/satz1 -/
-def edelstahlroehrchen : Posten := { abschnitt := 3, code := 230, mindestens := some 50 }
-
-/-- VI Z 1 lit a Sublit aa: frische Häute an Vormittagen bis 12 Uhr, 1. Mai bis 30. September. @key anl1/z1/lita/litaa -/
-def haeuteAufsalzen : Posten :=
-  { abschnitt := 6, code := 10, fenster := [{ tag := .jeder, bis := 12 * 60, saison := some ⟨5, 1, 9, 30⟩ }] }
-/-- VI Z 1 lit a Sublit bb: übrige Arbeiten der Gerberei an Vormittagen bis 12 Uhr. @key anl1/z1/lita/litbb, anl1/z1/lita/satz1 -/
-def gerbereiVormittag : Posten := { abschnitt := 6, code := 10, fenster := [{ tag := .jeder, bis := 12 * 60 }] }
-/-- VI Z 6 lit a: an Feiertagen am Dienstag, Mittwoch oder Donnerstag. @key anl1/z6/lita -/
-def textilFeiertag : Posten :=
-  { abschnitt := 6, code := 60, fenster := [{ tag := .feiertagDiBisDo }], forderungen := [[.unbedingt]] }
-/-- VI Z 6 lit b: an zwölf Wochenenden im Kalenderjahr. @key anl1/z6/litb -/
-def textilWochenende : Posten :=
-  { abschnitt := 6, code := 60, fenster := [{ tag := .wochenende, hoechstens := some 12 }],
-    forderungen := [[.unbedingt], [.chargenFortfuehrung]] }
-/-- VII Z 3: Holzschleifereien bei Wassermangel an 15 Sonntagen. @key anl1/z3/satz1 -/
-def holzschleiferei : Posten :=
-  { abschnitt := 7, code := 30, fenster := [{ tag := .sonntag, hoechstens := some 15 }],
-    forderungen := [[.wassermangel], [.wasserkraft]] }
-
-/-- VIII Z 2 lit a, Z 6, Z 9: Kartoffelstärke, Kartoffeldauerprodukte, Zucker während der Kampagne.
-    @key anl1/z2/lita, anl1/z6/satz1, anl1/z9/satz1 -/
-def kampagne : Posten := { abschnitt := 8, code := 90, forderungen := [[.kampagne]] }
-/-- VIII Z 7: Chips und Minifrittes, 1. Juni bis 31. Juli. @key anl1/z7/satz1, anl1/z7/satz2 -/
-def chips : Posten := { abschnitt := 8, code := 70, fenster := [{ tag := .jeder, saison := some ⟨6, 1, 7, 31⟩ }] }
-/-- VIII Z 8: Frittaten und Backerbsen an jedem zweiten Wochenende. @key anl1/z8 -/
-def frittaten : Posten :=
-  { abschnitt := 8, code := 80, fenster := [{ tag := .wochenende }], forderungen := [[.jedesZweiteWochenende]] }
-/-- VIII Z 10 lit b: Belieferung des Handels an Sonn- und Feiertagen vor Werktagen ab 18 Uhr. @key anl1/z10/litb/satz2 -/
-def milchVorabend : Posten := { abschnitt := 8, code := 100, fenster := [{ tag := .sonnFeiertagVorWerktag, von := 18 * 60 }] }
-/-- VIII Z 10 lit c, d, e: an zwölf Wochenenden oder Feiertagen. @key anl1/z10/litc/satz1, anl1/z10/litd/litaa, anl1/z10/litd/litbb, anl1/z10/lite/litcc -/
-def milchZwoelf : Posten := { abschnitt := 8, code := 100, fenster := [{ tag := .wochenendeOderFeiertag, hoechstens := some 12 }] }
-
-/-- Eine Jahreszeit ohne weitere Bedingung. -/
-private def saisonZeile (code vm vt bm bt : Nat) : Posten :=
-  { abschnitt := 8, code := code, fenster := [{ tag := .jeder, saison := some ⟨vm, vt, bm, bt⟩ }] }
-
-/-- VIII Z 13 lit a: Kochsalat. @key anl1/z13/lita, anl1/z13/satz1 -/
-def tkKochsalat : Posten := saisonZeile 130 6 1 8 15
-/-- VIII Z 13 lit b: Erdbeeren. @key anl1/z13/litb -/
-def tkErdbeeren : Posten := saisonZeile 130 6 1 7 15
-/-- VIII Z 13 lit c: Erbsen. @key anl1/z13/litc -/
-def tkErbsen : Posten := saisonZeile 130 6 1 7 31
-/-- VIII Z 13 lit d: Bohnen, vier Wochenenden während der Ernte und 15. August. @key anl1/z13/litd -/
-def tkBohnen : Posten :=
-  { abschnitt := 8, code := 130,
-    fenster := [{ tag := .wochenende, hoechstens := some 4 }, { tag := .jeder, saison := some ⟨8, 15, 8, 15⟩ }],
-    forderungen := [[.erntezeit]] }
-/-- VIII Z 13 lit e: Blattspinat, 10. April bis 15. Juni und 16. August bis 15. November. @key anl1/z13/lite -/
-def tkSpinat : Posten :=
-  { abschnitt := 8, code := 130,
-    fenster := [{ tag := .jeder, saison := some ⟨4, 10, 6, 15⟩ }, { tag := .jeder, saison := some ⟨8, 16, 11, 15⟩ }] }
-/-- VIII Z 13 lit f: Tomatenmark, ein Wochenende und ein Feiertag im August. @key anl1/z13/litf -/
-def tkTomatenmark : Posten :=
-  { abschnitt := 8, code := 130,
-    fenster := [{ tag := .wochenende, saison := some ⟨8, 1, 8, 31⟩, hoechstens := some 1 },
-      { tag := .feiertag, saison := some ⟨8, 1, 8, 31⟩, hoechstens := some 1 }] }
-/-- VIII Z 13 lit g: sonstige Tiefgefrierwaren, fünf Wochenenden und ein Feiertag während der Ernte.
-    @key anl1/z13/litg -/
-def tkSonstige : Posten :=
-  { abschnitt := 8, code := 130,
-    fenster := [{ tag := .wochenende, hoechstens := some 5 }, { tag := .feiertag, hoechstens := some 1 }],
-    forderungen := [[.erntezeit]] }
-
-/-- VIII Z 14 lit a: Erbsenkonserven. @key anl1/z14/lita/satz1, anl1/z14/lita/s1, anl1/z14/satz1 -/
-def konserveErbsen : Posten := saisonZeile 140 6 1 7 31
-/-- VIII Z 14: Bohnenkonserven. @key anl1/z14/lita/litbb -/
-def konserveBohnen : Posten :=
-  { abschnitt := 8, code := 140,
-    fenster := [{ tag := .wochenende, hoechstens := some 4 }, { tag := .jeder, saison := some ⟨8, 15, 8, 15⟩ }],
-    forderungen := [[.erntezeit]] }
-/-- VIII Z 14: Tomatenmark. @key anl1/z14/lita/litcc -/
-def konserveTomaten : Posten := saisonZeile 140 8 15 9 30
-/-- VIII Z 14: Gurken. @key anl1/z14/lita/litdd -/
-def konserveGurken : Posten := saisonZeile 140 7 10 9 10
-/-- VIII Z 14: Zuckermais. @key anl1/z14/lita/litee -/
-def konserveMais : Posten := saisonZeile 140 8 15 9 30
-/-- VIII Z 14: Kirschen. @key anl1/z14/lita/litff -/
-def konserveKirschen : Posten := saisonZeile 140 6 15 7 30
-/-- VIII Z 14: Pflaumen. @key anl1/z14/lita/litgg -/
-def konservePflaumen : Posten := saisonZeile 140 9 1 9 30
-/-- VIII Z 14: Sauerprodukte, Überwachung der Gärung. @key anl1/z14/lita/litb -/
-def konserveSauer : Posten := { abschnitt := 8, code := 140 }
-/-- VIII Z 14: Erdbeeren. @key anl1/z14/lita/litbb -/
-def verarbeitungErdbeeren : Posten := saisonZeile 140 6 1 7 15
-/-- VIII Z 14: Marillen. @key anl1/z14/lita/litcc -/
-def verarbeitungMarillen : Posten := saisonZeile 140 7 15 8 15
-/-- VIII Z 14: Waldpilze. @key anl1/z14/lita/litdd -/
-def verarbeitungPilze : Posten := saisonZeile 140 7 1 9 30
-/-- VIII Z 14: sonstiges leicht verderbliches Obst und Gemüse. @key anl1/z14/lita/litee -/
-def verarbeitungSonstiges : Posten := saisonZeile 140 5 15 10 31
-/-- VIII Z 15: Säfte, 1. Juni bis 15. Dezember. @key anl1/z15/satz1, anl1/z15/z1 -/
-def saefte : Posten := saisonZeile 150 6 1 12 15
-/-- VIII Z 16 lit a Sublit aa: Zichorie, 1. September bis 15. Dezember. @key anl1/z16/lita/litaa, anl1/z16/lita/satz1, anl1/z16/satz1 -/
-def zichorie : Posten := saisonZeile 160 9 1 12 15
-/-- VIII Z 16 lit a Sublit bb: Rohfeigen, 1. November bis 30. Juni. @key anl1/z16/lita/litbb -/
-def rohfeigen : Posten := saisonZeile 160 11 1 6 30
-/-- VIII Z 16 lit b: Extrahieren von Kaffee. @key anl1/z16/litb -/
-def kaffeeExtrakt : Posten := { abschnitt := 8, code := 160 }
-/-- VIII Z 18 lit b: Brauen im Sudhaus am Sonntag ab 20 Uhr. @key anl1/z18/litb -/
-def sudhaus : Posten := { abschnitt := 8, code := 180, fenster := [{ tag := .sonntag, von := 20 * 60 }] }
-/-- VIII Z 18 lit c: Bier in Ausflugsgebiete und zu Bädern, 15. Mai bis 31. August. @key anl1/z18/litc -/
-def bierAusflug : Posten :=
-  { abschnitt := 8, code := 180, fenster := [{ tag := .jeder, saison := some ⟨5, 15, 8, 31⟩ }],
-    forderungen := [[.ausflugsgebietOderBad]] }
-/-- VIII Z 18 lit c: Bier zu behördlich genehmigten Veranstaltungen. @key anl1/z18/litc -/
-def bierVeranstaltung : Posten := { abschnitt := 8, code := 180, forderungen := [[.genehmigteVeranstaltung]] }
-/-- VIII Z 22 lit a Sublit bb: Maischen an Feiertagen und drei Wochenenden. @key anl1/z22/lita/litbb -/
-def alkoholMaischen : Posten :=
-  { abschnitt := 8, code := 220, fenster := [{ tag := .feiertag }, { tag := .wochenende, hoechstens := some 3 }] }
-/-- VIII Z 23 lit b: Hefegärung an Feiertagen und drei Wochenenden. @key anl1/z23/litb -/
-def hefeGaerung : Posten :=
-  { abschnitt := 8, code := 230, fenster := [{ tag := .feiertag }, { tag := .wochenende, hoechstens := some 3 }] }
-/-- VIII Z 23 lit c: Hefeverpackung an drei Wochenenden. @key anl1/z23/litc -/
-def hefeVerpackung : Posten := { abschnitt := 8, code := 230, fenster := [{ tag := .wochenende, hoechstens := some 3 }] }
-/-- VIII Z 26: Quellwässer, 15. Mai bis 31. August. @key anl1/z26/satz1, anl1/z26/satz2 -/
-def quellwasser : Posten := saisonZeile 260 5 15 8 31
-
-/-- IX Z 22 lit b: Kohlensäure, 15. Mai bis einschließlich 15. August. @key anl1/z22/litb -/
-def kohlensaeure : Posten :=
-  { abschnitt := 9, code := 220, fenster := [{ tag := .jeder, saison := some ⟨5, 15, 8, 15⟩ }] }
-/-- IX Z 27: Rohtorfgewinnung, 1. April bis 31. Oktober an höchstens fünf Sonn- oder Feiertagen. @key anl1/z27 -/
-def rohtorf : Posten :=
-  { abschnitt := 9, code := 270, fenster := [{ tag := .sonnFeiertag, saison := some ⟨4, 1, 10, 31⟩, hoechstens := some 5 }],
-    forderungen := [[.witterung]] }
-/-- IX Z 40: Kunststoffverarbeitung mit mehr als 50 kg je Stunde oder mehr als vier Stunden Anlaufzeit.
-    @key anl1/z40/satz1, anl1/z40/lita, anl1/z40/litb, anl1/z40/s1/satz1, anl1/z40/s1/satz2, anl1/z40/s1/satz3 -/
-def kunststoffAnlagen : Posten := { abschnitt := 9, code := 400, forderungen := [[.durchsatzOderAnheizzeit]] }
-/-- IX Z 41: Polycarbonat an höchstens 14 Wochenenden oder Feiertagen, je zwei hintereinander. @key anl1/z41 -/
-def polycarbonat : Posten :=
-  { abschnitt := 9, code := 410, fenster := [{ tag := .wochenendeOderFeiertag, hoechstens := some 14 }],
-    forderungen := [[.massgenauigkeit], [.zweiAufeinanderfolgend]] }
-/-- IX Z 42: Imprägnieren mit Anlaufzeit von mehr als vier Stunden. @key anl1/z42 -/
-def impraegnieren : Posten := { abschnitt := 9, code := 420, mehrAls := some 4 }
-/-- IX Z 46: Überwachen der vor Beginn der Wochenendruhe angezündeten Meiler. @key anl1/z46 -/
-def meiler : Posten := { abschnitt := 9, code := 460, forderungen := [[.vorRuheAngezuendet]] }
-/-- IX Z 58: medizinische Probenentnahmesysteme, seit 18. Oktober 2025. @key anl1/z58/satz1, anl1/z58/lita, anl1/z58/litb, anl1/z58/s1, anl1/z58/s2 -/
-def probenentnahme : Posten := { abschnitt := 9, code := 580, seit := novelle2025 }
-/-- X Z 1 lit a: unbedingt erforderliche Arbeiten an Energie- und Wasseranlagen. @key anl1/z1/lita/satz1 -/
-def energieBetrieb : Posten := { abschnitt := 10, code := 10, forderungen := [[.unbedingt]] }
-/-- X Z 1 lit b: Arbeiten, die nur bei Einschränkung oder Abschaltung gehen. @key anl1/z1/litb/satz1 -/
-def energieAbschaltung : Posten := { abschnitt := 10, code := 10, forderungen := [[.nurBeiEinschraenkung]] }
-/-- X Z 3: Müllabfuhr, soweit sie in der Ruhe durchgeführt werden muss. @key anl1/z3/satz1 -/
-def muellabfuhr : Posten := { abschnitt := 10, code := 30, forderungen := [[.mussInRuhe]] }
-/-- X Z 4: unaufschiebbare Störungsbehebung an Kanälen. @key anl1/z4/satz1 -/
-def kanalStoerung : Posten := { abschnitt := 10, code := 40, forderungen := [[.unaufschiebbar]] }
-/-- X Z 4: Bedienen und Überwachen der Kläranlagen. @key anl1/z4/satz1 -/
-def klaeranlage : Posten := { abschnitt := 10, code := 40 }
-
-/-- Alle gerechneten Zeilen der Abschnitte II bis X. -/
-def postenIndustrie : List Posten :=
-  [saegegatter, ziegelofenAnzuenden, bloeckePutzen, gussSchweissen, formenAnwaermen, grosstrafoPruefung, konservendosen,
-   edelstahlroehrchen, haeuteAufsalzen, gerbereiVormittag, textilFeiertag, textilWochenende, holzschleiferei, kampagne,
-   chips, frittaten, milchVorabend, milchZwoelf, tkKochsalat, tkErdbeeren, tkErbsen, tkBohnen, tkSpinat, tkTomatenmark,
-   tkSonstige, konserveErbsen, konserveBohnen, konserveTomaten, konserveGurken, konserveMais, konserveKirschen,
-   konservePflaumen, konserveSauer, verarbeitungErdbeeren, verarbeitungMarillen, verarbeitungPilze, verarbeitungSonstiges,
-   saefte, zichorie, rohfeigen, kaffeeExtrakt, sudhaus, bierAusflug, bierVeranstaltung, alkoholMaischen, hefeGaerung,
-   hefeVerpackung, quellwasser, kohlensaeure, rohtorf, kunststoffAnlagen, polycarbonat, impraegnieren, meiler,
-   probenentnahme, energieBetrieb, energieAbschaltung, muellabfuhr, kanalStoerung, klaeranlage]
-
 /-- Alle gerechneten Zeilen. -/
 def allePosten : List Posten := postenHandel ++ postenDienste ++ postenIndustrie
 
@@ -549,149 +367,51 @@ theorem katalog_ohne_doppelte : steigend (katalog.map (fun e => e.abschnitt * 10
 /-- **Satz (Zeitangaben gerechnet):** Zu jeder Ziffer mit Zeitangabe gibt es eine gerechnete Zeile. -/
 theorem zeitzeilen_gerechnet :
     (katalog.filter (fun e => e.zeit != .ohne)).all
-      (fun e => allePosten.any (fun p => p.abschnitt == e.abschnitt && p.code == e.code)) = true := by decide
+      (fun e => allePosten.any (fun p => p.abschnitt == e.abschnitt && p.code == e.code)) = true := by decide +kernel
 
-/-- Gilt die Zeile an dem Tag nach ihrer Jahreszeit (irgendein Fenster)? -/
-private def inJahreszeit (p : Posten) (d : Datum) : Bool := p.fenster.any (fun f => f.saison.all (inSaison · d))
+/-- Alle Buchstaben der Anlage: Abschnitt, Code der Ziffer, Buchstabe (a = 10, b = 20, Unterbuchstaben aa = +1, bb = +2).
+    Verglichen mit dem RIS-Text in `verify/test_argv_anlage.py`. -/
+def buchstabenListe : List (Nat × Nat × Nat) :=
+  [(1, 10, 10), (1, 10, 20), (1, 10, 30), (1, 20, 10), (1, 20, 20), (1, 20, 31), (1, 20, 32), (2, 90, 10), (2,
+   90, 20), (2, 90, 30), (2, 100, 10), (2, 100, 20), (2, 100, 30), (2, 110, 10), (2, 110, 20), (3, 10, 10),
+   (3, 10, 20), (3, 10, 30), (3, 10, 40), (3, 10, 50), (3, 10, 60), (3, 10, 70), (3, 10, 80), (3, 10, 90), (3,
+   20, 10), (3, 20, 20), (3, 30, 10), (3, 30, 20), (3, 30, 30), (3, 30, 40), (3, 30, 50), (3, 40, 10), (3, 40,
+   20), (3, 40, 30), (3, 70, 10), (3, 70, 20), (3, 100, 10), (3, 100, 20), (3, 100, 30), (3, 230, 10), (3,
+   230, 20), (3, 230, 30), (4, 10, 10), (4, 10, 20), (4, 20, 10), (4, 20, 20), (5, 20, 10), (5, 20, 20), (5,
+   20, 30), (5, 20, 40), (5, 20, 50), (5, 20, 60), (6, 10, 11), (6, 10, 12), (6, 10, 21), (6, 10, 22), (6, 10,
+   23), (6, 30, 10), (6, 30, 20), (6, 30, 30), (6, 30, 40), (6, 30, 50), (6, 50, 10), (6, 50, 20), (6, 50,
+   30), (6, 50, 40), (6, 50, 50), (6, 60, 10), (6, 60, 20), (7, 10, 10), (7, 10, 20), (7, 10, 30), (8, 20,
+   10), (8, 20, 20), (8, 90, 10), (8, 90, 20), (8, 90, 30), (8, 90, 40), (8, 90, 50), (8, 100, 10), (8, 100,
+   20), (8, 100, 30), (8, 100, 41), (8, 100, 42), (8, 100, 51), (8, 100, 52), (8, 100, 53), (8, 130, 10), (8,
+   130, 20), (8, 130, 30), (8, 130, 40), (8, 130, 50), (8, 130, 60), (8, 130, 70), (8, 140, 11), (8, 140, 12),
+   (8, 140, 13), (8, 140, 14), (8, 140, 15), (8, 140, 16), (8, 140, 17), (8, 140, 21), (8, 140, 22), (8, 140,
+   23), (8, 140, 24), (8, 140, 25), (8, 160, 11), (8, 160, 12), (8, 160, 20), (8, 180, 10), (8, 180, 20), (8,
+   180, 30), (8, 210, 10), (8, 210, 20), (8, 220, 11), (8, 220, 12), (8, 220, 20), (8, 230, 10), (8, 230, 20),
+   (8, 230, 30), (8, 250, 10), (8, 250, 20), (8, 250, 30), (9, 10, 10), (9, 10, 20), (9, 10, 30), (9, 10, 40),
+   (9, 20, 10), (9, 20, 20), (9, 70, 10), (9, 70, 20), (9, 90, 10), (9, 90, 20), (9, 90, 30), (9, 90, 40), (9,
+   220, 10), (9, 220, 20), (9, 220, 30), (9, 220, 40), (9, 220, 50), (9, 240, 10), (9, 240, 20), (9, 240, 30),
+   (9, 240, 40), (9, 240, 50), (9, 260, 10), (9, 260, 20), (9, 320, 10), (9, 320, 20), (9, 350, 10), (9, 350,
+   20), (9, 400, 10), (9, 400, 20), (9, 470, 10), (9, 470, 20), (9, 470, 30), (9, 580, 10), (9, 580, 20), (10,
+   10, 10), (10, 10, 20), (11, 10, 10), (11, 10, 20), (11, 10, 30), (11, 10, 40), (11, 10, 50), (11, 10, 60),
+   (11, 10, 70), (11, 10, 80), (11, 10, 90), (11, 10, 100), (11, 10, 110), (11, 30, 10), (11, 30, 20), (11,
+   30, 30), (11, 30, 40), (11, 40, 10), (11, 40, 20), (11, 40, 30), (11, 40, 40), (11, 40, 50), (11, 40, 60),
+   (11, 40, 71), (11, 40, 72), (11, 50, 10), (11, 50, 20), (11, 50, 30), (11, 90, 10), (11, 90, 20), (11, 90,
+   30), (12, 50, 10), (12, 50, 20), (12, 50, 30), (13, 50, 10), (13, 50, 20), (13, 50, 30), (13, 50, 40), (13,
+   50, 50), (13, 50, 60), (14, 10, 10), (14, 10, 20), (14, 10, 30), (14, 10, 40), (14, 20, 10), (14, 20, 20),
+   (16, 40, 10), (16, 40, 20), (16, 60, 10), (16, 60, 20), (16, 70, 10), (16, 70, 20), (16, 70, 30), (16, 90,
+   10), (16, 90, 20), (16, 100, 11), (16, 100, 12), (16, 100, 20), (16, 100, 31), (16, 100, 32), (16, 100,
+   33), (16, 100, 40), (16, 100, 50), (16, 100, 60), (16, 130, 10), (16, 130, 20), (16, 140, 10), (16, 140,
+   20), (16, 150, 10), (16, 150, 20), (16, 150, 31), (16, 150, 32), (16, 240, 10), (16, 240, 20), (16, 240,
+   30), (16, 240, 40), (16, 240, 50), (16, 280, 10), (16, 280, 20), (16, 280, 30), (16, 280, 40), (16, 280,
+   50), (16, 290, 10), (16, 290, 20), (16, 290, 30), (16, 290, 40), (16, 300, 10), (16, 300, 20), (17, 11,
+   10), (17, 11, 20), (17, 11, 30), (17, 11, 40), (17, 20, 10), (17, 20, 20), (17, 20, 30), (17, 20, 40), (17,
+   20, 50), (17, 20, 60), (17, 20, 70), (17, 20, 80), (17, 20, 90), (17, 20, 100), (17, 20, 110), (17, 20,
+   120), (17, 20, 130), (17, 50, 10), (17, 50, 20)]
 
-/-- **Satz (Jahreszeiten):** Je Zeile zählen der erste und der letzte Tag mit, der Tag davor und danach nicht. -/
-theorem industrie_saisonen :
-    [(konserveErbsen, (5, 31), (6, 1), (7, 31), (8, 1)), (tkKochsalat, (5, 31), (6, 1), (8, 15), (8, 16)),
-     (tkErdbeeren, (5, 31), (6, 1), (7, 15), (7, 16)), (tkErbsen, (5, 31), (6, 1), (7, 31), (8, 1)),
-     (chips, (5, 31), (6, 1), (7, 31), (8, 1)), (konserveTomaten, (8, 14), (8, 15), (9, 30), (10, 1)),
-     (konserveGurken, (7, 9), (7, 10), (9, 10), (9, 11)), (konserveMais, (8, 14), (8, 15), (9, 30), (10, 1)),
-     (konserveKirschen, (6, 14), (6, 15), (7, 30), (7, 31)), (konservePflaumen, (8, 31), (9, 1), (9, 30), (10, 1)),
-     (verarbeitungErdbeeren, (5, 31), (6, 1), (7, 15), (7, 16)), (verarbeitungMarillen, (7, 14), (7, 15), (8, 15), (8, 16)),
-     (verarbeitungPilze, (6, 30), (7, 1), (9, 30), (10, 1)), (verarbeitungSonstiges, (5, 14), (5, 15), (10, 31), (11, 1)),
-     (saefte, (5, 31), (6, 1), (12, 15), (12, 16)), (zichorie, (8, 31), (9, 1), (12, 15), (12, 16)),
-     (rohfeigen, (10, 31), (11, 1), (6, 30), (7, 1)), (quellwasser, (5, 14), (5, 15), (8, 31), (9, 1)),
-     (bierAusflug, (5, 14), (5, 15), (8, 31), (9, 1)), (kohlensaeure, (5, 14), (5, 15), (8, 15), (8, 16)),
-     (haeuteAufsalzen, (4, 30), (5, 1), (9, 30), (10, 1)), (rohtorf, (3, 31), (4, 1), (10, 31), (11, 1))].all
-      (fun (p, v, a, e, n) =>
-        !inJahreszeit p ⟨2027, v.1, v.2⟩ && inJahreszeit p ⟨2027, a.1, a.2⟩ && inJahreszeit p ⟨2027, e.1, e.2⟩
-          && !inJahreszeit p ⟨2027, n.1, n.2⟩) = true := by decide
-
-/-- **Satz (Zeilen und Bedingungen):** Jede gerechnete Zeile der Abschnitte II bis X mit Abschnitt, Ziffer und ihren Bedingungen
-    (außen müssen alle vorliegen, innen genügt eine). Die Tabelle hält die Kodierung fest; dass sie zum Text passt,
-    prüft sie nicht. -/
-theorem zeilen_industrie :
-    postenIndustrie.map Posten.zeile
-      =
-     [(2020, []), (2100, []), (3010, []), (3010, []), (3040, []), (3100, []), (3130, [[.vorratReichtNicht]]), (3230, []),
-      (6010, []), (6010, []), (6060, [[.unbedingt]]), (6060, [[.unbedingt], [.chargenFortfuehrung]]), (7030,
-      [[.wassermangel], [.wasserkraft]]), (8090, [[.kampagne]]), (8070, []), (8080, [[.jedesZweiteWochenende]]), (8100,
-      []), (8100, []), (8130, []), (8130, []), (8130, []), (8130, [[.erntezeit]]), (8130, []), (8130, []), (8130,
-      [[.erntezeit]]), (8140, []), (8140, [[.erntezeit]]), (8140, []), (8140, []), (8140, []), (8140, []), (8140, []),
-      (8140, []), (8140, []), (8140, []), (8140, []), (8140, []), (8150, []), (8160, []), (8160, []), (8160, []), (8180,
-      []), (8180, [[.ausflugsgebietOderBad]]), (8180, [[.genehmigteVeranstaltung]]), (8220, []), (8230, []), (8230, []),
-      (8260, []), (9220, []), (9270, [[.witterung]]), (9400, [[.durchsatzOderAnheizzeit]]), (9410, [[.massgenauigkeit],
-      [.zweiAufeinanderfolgend]]), (9420, []), (9460, [[.vorRuheAngezuendet]]), (9580, []), (10010, [[.unbedingt]]),
-      (10010, [[.nurBeiEinschraenkung]]), (10030, [[.mussInRuhe]]), (10040, [[.unaufschiebbar]]), (10040, [])] := by decide +kernel
-
-set_option synthInstance.maxSize 1024 in
-/-- **Satz (Zeitangaben):** Alle Fenster, Jahreszeiten, Uhrzeiten, Höchstzahlen und Schwellen der Abschnitte II bis X; Zeilen, die hier
-    fehlen, haben keine. -/
-theorem zeiten_industrie :
-    (postenIndustrie.filter Posten.hatZeit).map Posten.zeit
-      =
-     [(2020, [], [], some 144, none, { jahr := 2019, monat := 4, tag := 16 }), (2100,
-      [{ tag := .samstag, von := 0, bis := 1081, saison := none, hoechstens := none }], [], none, none,
-      { jahr := 2019, monat := 4, tag := 16 }), (3010,
-      [{ tag := .sonnFeiertag, von := 1080, bis := 1440, saison := none, hoechstens := none }], [], none, none,
-      { jahr := 2019, monat := 4, tag := 16 }), (3010, [], [], some 24, none, { jahr := 2019, monat := 4, tag := 16 }),
-      (3040, [{ tag := .sonnFeiertag, von := 1080, bis := 1440, saison := none, hoechstens := none }], [], none, none,
-      { jahr := 2019, monat := 4, tag := 16 }), (3100, [], [], none, some 20, { jahr := 2019, monat := 4, tag := 16 }),
-      (3130,
-      [{ tag := .jeder, von := 0, bis := 1440, saison := some { vm := 6, vt := 1, bm := 10, bt := 31 }, hoechstens := none },
-      { tag := .samstag, von := 0, bis := 1440, saison := some { vm := 11, vt := 1, bm := 11, bt := 30 }, hoechstens := some 2 }],
-      [], none, none, { jahr := 2019, monat := 4, tag := 16 }), (3230, [], [], none, some 50,
-      { jahr := 2019, monat := 4, tag := 16 }), (6010,
-      [{ tag := .jeder, von := 0, bis := 720, saison := some { vm := 5, vt := 1, bm := 9, bt := 30 }, hoechstens := none }],
-      [], none, none, { jahr := 2019, monat := 4, tag := 16 }), (6010,
-      [{ tag := .jeder, von := 0, bis := 720, saison := none, hoechstens := none }], [], none, none,
-      { jahr := 2019, monat := 4, tag := 16 }), (6060,
-      [{ tag := .feiertagDiBisDo, von := 0, bis := 1440, saison := none, hoechstens := none }], [], none, none,
-      { jahr := 2019, monat := 4, tag := 16 }), (6060,
-      [{ tag := .wochenende, von := 0, bis := 1440, saison := none, hoechstens := some 12 }], [], none, none,
-      { jahr := 2019, monat := 4, tag := 16 }), (7030,
-      [{ tag := .sonntag, von := 0, bis := 1440, saison := none, hoechstens := some 15 }], [], none, none,
-      { jahr := 2019, monat := 4, tag := 16 }), (8070,
-      [{ tag := .jeder, von := 0, bis := 1440, saison := some { vm := 6, vt := 1, bm := 7, bt := 31 }, hoechstens := none }],
-      [], none, none, { jahr := 2019, monat := 4, tag := 16 }), (8080,
-      [{ tag := .wochenende, von := 0, bis := 1440, saison := none, hoechstens := none }], [], none, none,
-      { jahr := 2019, monat := 4, tag := 16 }), (8100,
-      [{ tag := .sonnFeiertagVorWerktag, von := 1080, bis := 1440, saison := none, hoechstens := none }], [], none, none,
-      { jahr := 2019, monat := 4, tag := 16 }), (8100,
-      [{ tag := .wochenendeOderFeiertag, von := 0, bis := 1440, saison := none, hoechstens := some 12 }], [], none, none,
-      { jahr := 2019, monat := 4, tag := 16 }), (8130,
-      [{ tag := .jeder, von := 0, bis := 1440, saison := some { vm := 6, vt := 1, bm := 8, bt := 15 }, hoechstens := none }],
-      [], none, none, { jahr := 2019, monat := 4, tag := 16 }), (8130,
-      [{ tag := .jeder, von := 0, bis := 1440, saison := some { vm := 6, vt := 1, bm := 7, bt := 15 }, hoechstens := none }],
-      [], none, none, { jahr := 2019, monat := 4, tag := 16 }), (8130,
-      [{ tag := .jeder, von := 0, bis := 1440, saison := some { vm := 6, vt := 1, bm := 7, bt := 31 }, hoechstens := none }],
-      [], none, none, { jahr := 2019, monat := 4, tag := 16 }), (8130,
-      [{ tag := .wochenende, von := 0, bis := 1440, saison := none, hoechstens := some 4 },
-      { tag := .jeder, von := 0, bis := 1440, saison := some { vm := 8, vt := 15, bm := 8, bt := 15 }, hoechstens := none }],
-      [], none, none, { jahr := 2019, monat := 4, tag := 16 }), (8130,
-      [{ tag := .jeder, von := 0, bis := 1440, saison := some { vm := 4, vt := 10, bm := 6, bt := 15 }, hoechstens := none },
-      { tag := .jeder, von := 0, bis := 1440, saison := some { vm := 8, vt := 16, bm := 11, bt := 15 }, hoechstens := none }],
-      [], none, none, { jahr := 2019, monat := 4, tag := 16 }), (8130,
-      [{ tag := .wochenende, von := 0, bis := 1440, saison := some { vm := 8, vt := 1, bm := 8, bt := 31 }, hoechstens := some 1 },
-      { tag := .feiertag, von := 0, bis := 1440, saison := some { vm := 8, vt := 1, bm := 8, bt := 31 }, hoechstens := some 1 }],
-      [], none, none, { jahr := 2019, monat := 4, tag := 16 }), (8130,
-      [{ tag := .wochenende, von := 0, bis := 1440, saison := none, hoechstens := some 5 },
-      { tag := .feiertag, von := 0, bis := 1440, saison := none, hoechstens := some 1 }], [], none, none,
-      { jahr := 2019, monat := 4, tag := 16 }), (8140,
-      [{ tag := .jeder, von := 0, bis := 1440, saison := some { vm := 6, vt := 1, bm := 7, bt := 31 }, hoechstens := none }],
-      [], none, none, { jahr := 2019, monat := 4, tag := 16 }), (8140,
-      [{ tag := .wochenende, von := 0, bis := 1440, saison := none, hoechstens := some 4 },
-      { tag := .jeder, von := 0, bis := 1440, saison := some { vm := 8, vt := 15, bm := 8, bt := 15 }, hoechstens := none }],
-      [], none, none, { jahr := 2019, monat := 4, tag := 16 }), (8140,
-      [{ tag := .jeder, von := 0, bis := 1440, saison := some { vm := 8, vt := 15, bm := 9, bt := 30 }, hoechstens := none }],
-      [], none, none, { jahr := 2019, monat := 4, tag := 16 }), (8140,
-      [{ tag := .jeder, von := 0, bis := 1440, saison := some { vm := 7, vt := 10, bm := 9, bt := 10 }, hoechstens := none }],
-      [], none, none, { jahr := 2019, monat := 4, tag := 16 }), (8140,
-      [{ tag := .jeder, von := 0, bis := 1440, saison := some { vm := 8, vt := 15, bm := 9, bt := 30 }, hoechstens := none }],
-      [], none, none, { jahr := 2019, monat := 4, tag := 16 }), (8140,
-      [{ tag := .jeder, von := 0, bis := 1440, saison := some { vm := 6, vt := 15, bm := 7, bt := 30 }, hoechstens := none }],
-      [], none, none, { jahr := 2019, monat := 4, tag := 16 }), (8140,
-      [{ tag := .jeder, von := 0, bis := 1440, saison := some { vm := 9, vt := 1, bm := 9, bt := 30 }, hoechstens := none }],
-      [], none, none, { jahr := 2019, monat := 4, tag := 16 }), (8140,
-      [{ tag := .jeder, von := 0, bis := 1440, saison := some { vm := 6, vt := 1, bm := 7, bt := 15 }, hoechstens := none }],
-      [], none, none, { jahr := 2019, monat := 4, tag := 16 }), (8140,
-      [{ tag := .jeder, von := 0, bis := 1440, saison := some { vm := 7, vt := 15, bm := 8, bt := 15 }, hoechstens := none }],
-      [], none, none, { jahr := 2019, monat := 4, tag := 16 }), (8140,
-      [{ tag := .jeder, von := 0, bis := 1440, saison := some { vm := 7, vt := 1, bm := 9, bt := 30 }, hoechstens := none }],
-      [], none, none, { jahr := 2019, monat := 4, tag := 16 }), (8140,
-      [{ tag := .jeder, von := 0, bis := 1440, saison := some { vm := 5, vt := 15, bm := 10, bt := 31 }, hoechstens := none }],
-      [], none, none, { jahr := 2019, monat := 4, tag := 16 }), (8150,
-      [{ tag := .jeder, von := 0, bis := 1440, saison := some { vm := 6, vt := 1, bm := 12, bt := 15 }, hoechstens := none }],
-      [], none, none, { jahr := 2019, monat := 4, tag := 16 }), (8160,
-      [{ tag := .jeder, von := 0, bis := 1440, saison := some { vm := 9, vt := 1, bm := 12, bt := 15 }, hoechstens := none }],
-      [], none, none, { jahr := 2019, monat := 4, tag := 16 }), (8160,
-      [{ tag := .jeder, von := 0, bis := 1440, saison := some { vm := 11, vt := 1, bm := 6, bt := 30 }, hoechstens := none }],
-      [], none, none, { jahr := 2019, monat := 4, tag := 16 }), (8180,
-      [{ tag := .sonntag, von := 1200, bis := 1440, saison := none, hoechstens := none }], [], none, none,
-      { jahr := 2019, monat := 4, tag := 16 }), (8180,
-      [{ tag := .jeder, von := 0, bis := 1440, saison := some { vm := 5, vt := 15, bm := 8, bt := 31 }, hoechstens := none }],
-      [], none, none, { jahr := 2019, monat := 4, tag := 16 }), (8220,
-      [{ tag := .feiertag, von := 0, bis := 1440, saison := none, hoechstens := none },
-      { tag := .wochenende, von := 0, bis := 1440, saison := none, hoechstens := some 3 }], [], none, none,
-      { jahr := 2019, monat := 4, tag := 16 }), (8230,
-      [{ tag := .feiertag, von := 0, bis := 1440, saison := none, hoechstens := none },
-      { tag := .wochenende, von := 0, bis := 1440, saison := none, hoechstens := some 3 }], [], none, none,
-      { jahr := 2019, monat := 4, tag := 16 }), (8230,
-      [{ tag := .wochenende, von := 0, bis := 1440, saison := none, hoechstens := some 3 }], [], none, none,
-      { jahr := 2019, monat := 4, tag := 16 }), (8260,
-      [{ tag := .jeder, von := 0, bis := 1440, saison := some { vm := 5, vt := 15, bm := 8, bt := 31 }, hoechstens := none }],
-      [], none, none, { jahr := 2019, monat := 4, tag := 16 }), (9220,
-      [{ tag := .jeder, von := 0, bis := 1440, saison := some { vm := 5, vt := 15, bm := 8, bt := 15 }, hoechstens := none }],
-      [], none, none, { jahr := 2019, monat := 4, tag := 16 }), (9270,
-      [{ tag := .sonnFeiertag, von := 0, bis := 1440, saison := some { vm := 4, vt := 1, bm := 10, bt := 31 }, hoechstens := some 5 }],
-      [], none, none, { jahr := 2019, monat := 4, tag := 16 }), (9410,
-      [{ tag := .wochenendeOderFeiertag, von := 0, bis := 1440, saison := none, hoechstens := some 14 }], [], none, none,
-      { jahr := 2019, monat := 4, tag := 16 }), (9420, [], [], some 4, none, { jahr := 2019, monat := 4, tag := 16 }),
-      (9580, [], [], none, none, { jahr := 2025, monat := 10, tag := 18 })] := by decide +kernel
+/-- **Satz (jeder Buchstabe):** Zu jedem Buchstaben jeder Ziffer gibt es eine Zeile, die ihn deckt. -/
+theorem jeder_buchstabe_hat_zeile :
+    buchstabenListe.all (fun e => allePosten.any (fun p => p.abschnitt == e.1 && p.code == e.2.1 && p.lits.contains e.2.2))
+      = true := by decide +kernel
 
 /-- **Satz (allgemeine Zeile):** Nur für eine Ziffer ohne Zeitangabe und ohne eigene Zeile (II Z 1); keine für eine Ziffer
     mit Zeitangabe (I Z 3), eine mit eigener Zeile (I Z 1) oder eine, die es nicht gibt. Der Ordnungstest verlangt strenges
