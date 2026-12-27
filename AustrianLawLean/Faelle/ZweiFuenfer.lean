@@ -1,5 +1,8 @@
 import AustrianLawLean.SchUG.Aufsteigen
 import AustrianLawLean.SchUG.Widerspruch
+import AustrianLawLean.SchUG.Jahresbeurteilung
+import AustrianLawLean.SchUG.Wiederholungspruefung
+import AustrianLawLean.SchUG.Zeugnisse
 import AustrianLawLean.SchPflG.Schulpflicht
 import AustrianLawLean.APflG.Ausbildungspflicht
 
@@ -41,7 +44,7 @@ Widerspruch), Schulpflichtgesetz (neun Schuljahre) und Ausbildungspflichtgesetz 
   genügend“, hilft ihr § 25 Abs 2 nicht, auch wenn die Klassenkonferenz zustimmen wollte.
 * **Drei Fünfer (`teil5_drei`):** Mit drei „Nicht genügend“ gibt es keine Wiederholungsprüfung nach
   § 23 Abs 1 und keine Berechtigung; Wiederholen der Schulstufe bleibt (die Sonderregel des § 23 Abs 2
-  für einen Übertritt in eine andere Schulart ist nicht modelliert).
+  für einen Übertritt in eine andere Schulart rechnet `SchUG.Wiederholungspruefung`).
 * **Schulpflicht und Ausbildungspflicht (`teil6_pflichten`):** Lena beginnt die Schulpflicht im September
   2017; die neun Schuljahre sind mit dem Schuljahr 2025/26 vorbei. Auch wenn sie die 9. Schulstufe
   wiederholt, ist sie ab 1. September 2026 nicht mehr schulpflichtig, aber ausbildungspflichtig bis zum
@@ -78,6 +81,7 @@ namespace AustrianLawLean.Faelle.ZweiFuenfer
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.SchUG.Aufsteigen
 open AustrianLawLean.SchUG.Widerspruch
+open AustrianLawLean.SchUG.Wiederholungspruefung (darfWiederholungspruefung aufsteigenNachWH)
 open AustrianLawLean.SchPflG
 open AustrianLawLean.APflG
 
@@ -95,7 +99,7 @@ def herbst : Zeugnis := nachPruefung juni [("Mathematik", .genuegend), ("Latein"
 theorem teil1_juni :
     anzahlNG juni = 2 ∧
     aufsteigen ahs juni true = .nichtBerechtigt ∧
-    darfWiederholungspruefung ahs juni = true ∧
+    darfWiederholungspruefung ahs juni = .ja ∧
     wiederholung (aufsteigen ahs juni true) false = .darfWiederholen := by
   decide
 
@@ -153,12 +157,12 @@ def juniDrei : Zeugnis :=
     nach Überprüfung eine der Noten berichtigt, bleiben zwei „Nicht genügend“: nicht berechtigt, aber
     dann ist die Wiederholungsprüfung zulässig. -/
 theorem teil5_drei :
-    darfWiederholungspruefung ahs juniDrei = false ∧
+    darfWiederholungspruefung ahs juniDrei = .nein ∧
     aufsteigen ahs juniDrei true = .nichtBerechtigt ∧
     wiederholung (aufsteigen ahs juniDrei true) false = .darfWiederholen ∧
     zulaessigkeit .nichtAufsteigenKonferenz ⟨⟨2026, 7, 2⟩, ⟨2026, 7, 6⟩, true, false, true⟩ = .zulaessig ∧
-    bekanntgabeRechtzeitig 1 = true ∧
-    darfWiederholungspruefung ahs (ersetze juniDrei "Deutsch" .genuegend) = true ∧
+    SchUG.Jahresbeurteilung.bekanntgabeRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 7, 2⟩ = .ja ∧
+    darfWiederholungspruefung ahs (ersetze juniDrei "Deutsch" .genuegend) = .ja ∧
     nachWiderspruch ahs juniDrei "Deutsch" (.berichtigt .genuegend) true = .nichtBerechtigt := by
   decide +kernel
 
@@ -185,9 +189,9 @@ theorem teil6_pflichten :
     Ausbildungspflicht.verletzung .nichts false 3 false = false := by
   decide
 
-/-- Teil 7: Eine Frühwarnung wäre nötig gewesen, ändert aber am Aufsteigen nichts (§ 19 Abs 7). -/
+/-- Teil 7: Die Eltern hätten eine Frühwarnung bekommen müssen (§ 19 Abs 3a), das ändert aber am Aufsteigen nichts (§ 19 Abs 7). -/
 theorem teil7_fruehwarnung :
-    fruehwarnungNoetig true = true ∧ fruehwarnungNoetig false = false ∧
+    SchUG.Zeugnisse.empfaenger .nichtGenuegendDroht .andere false = ⟨true, false, false⟩ ∧
     aufsteigenMitVerfahren false ahs herbst true = aufsteigenMitVerfahren true ahs herbst true := by
   decide
 

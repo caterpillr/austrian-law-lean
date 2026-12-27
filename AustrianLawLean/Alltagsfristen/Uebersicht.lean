@@ -58,6 +58,10 @@ import AustrianLawLean.BMSVG.AuszahlungFaellig15
 import AustrianLawLean.SchUG.Gegenstaende
 import AustrianLawLean.SchUG.Schulveranstaltungen
 import AustrianLawLean.SchUG.Widerspruch
+import AustrianLawLean.TNRSG.Jugendliche
+import AustrianLawLean.SchUG.Jahresbeurteilung
+import AustrianLawLean.SchUG.Noten
+import AustrianLawLean.SchUG.Wiederholungspruefung
 import AustrianLawLean.FSG.Mehrphasen4a
 import AustrianLawLean.FSG.Gesundheit8
 import AustrianLawLean.FSG.Zuverlaessigkeit7
@@ -70,6 +74,7 @@ import AustrianLawLean.BglGVG.Verfahren
 import AustrianLawLean.KGVG.Verfahren
 import AustrianLawLean.NoeGVG.Verfahren
 import AustrianLawLean.OoeGVG.Verfahren
+import AustrianLawLean.TirKAG.Gebuehren
 
 /-!
 # Fristen im Alltag: die Zeilen der Übersichtsseite
@@ -123,7 +128,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `dauer_passt_spital_tirol`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -162,6 +167,7 @@ inductive Zeile
   | weiterfahrenBefristung
   | gutachtenAlter
   | kontrollbefund
+  | spitalRueckstandTirol
   | zahlungsbefehl
   | klagebeantwortung
   | versaeumungWiderspruch
@@ -279,6 +285,7 @@ def dauer : Zeile → Dauer
   | .jahresabschlussVersammlung => .monate 8
   | .jahresabschlussEinreichen => .monate 9
   | .geldstrafeZahlen => .wochen 2
+  | .spitalRueckstandTirol => .wochen 2
   | .lenkerauskunft => .wochen 2
   | .abschleppen => .monate 6
   | .steuerNachzahlung => .monate 1
@@ -457,6 +464,7 @@ def beginn : Zeile → Beginn
   | .weiterfahrenBefristung => .ablaufBefristung
   | .gutachtenAlter => .ausfertigungGutachten
   | .kontrollbefund => .ablaufBefundfrist
+  | .spitalRueckstandTirol => .zustellung
   | .versaeumungWiderspruch => .zustellung
   | .exekutionEinspruch => .zustellung
   | .exekutionRekurs => .zustellung
@@ -516,7 +524,7 @@ def frei : Zeile → Frei
   | .abfertigungErklaerung | .bvKasseBeitritt | .abfertigungTod => .ohneHeiligabend
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund => .offen
+  | .lenkerauskunft | .abschleppen | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -1091,6 +1099,13 @@ theorem dauer_passt_behoerde_gericht :
     EO.Rekurs65.rekursfristEnde65 .wortlaut Grundlagen.Fristende.kalender2026 .anderer (ZPO.UebergangRegel.kt 2027 1 11) =
       ((dauer .exekutionRekurs).ab ⟨2027, 1, 11⟩).toTag := by decide +kernel
 
+/-- Tiroler Spital (§ 43 Abs 4 Tir KAG): Der Einspruch gegen den Rückstandsausweis ist am Ende der Dauer rechtzeitig, am Tag danach nicht. -/
+theorem dauer_passt_spital_tirol :
+    TirKAG.Gebuehren.einspruchRechtzeitig .oeffentlich ⟨2027, 1, 11⟩ ((dauer .spitalRueckstandTirol).ab ⟨2027, 1, 11⟩)
+      Grundlagen.Fristende.kalender2026 = .ja ∧
+    TirKAG.Gebuehren.einspruchRechtzeitig .oeffentlich ⟨2027, 1, 11⟩ ⟨2027, 1, 26⟩ Grundlagen.Fristende.kalender2026 = .nein ∧
+    (frei .spitalRueckstandTirol).nachHeiligabend = none := by decide +kernel
+
 /-- Versicherung: Rücktritt 14 Tage (§ 5c Abs 1), Erstprämie 14 Tage (§ 38), Folgeprämie zwei Wochen (§ 39), Klage ein Jahr (§ 12 Abs 3,
     nur bis 31. Mai 2027), Verjährung drei Jahre (§ 12 Abs 1). -/
 theorem dauer_passt_versicherung :
@@ -1320,6 +1335,22 @@ theorem nachmittagsbetreuung_hinweis :
 /-- **Satz:** Der Hinweis zu einer Reihe von Veranstaltungen: Ist die nächste am Montag, 8. März 2027, geht die Abmeldung bis Montag, 8. Februar. -/
 theorem veranstaltungsreihe_hinweis :
     SchUG.Schulveranstaltungen.abmeldungVonReiheBis ⟨2027, 3, 8⟩ = .am (tagNr 2027 2 8) := by
+  decide +kernel
+
+/-- **Satz:** Die Hinweise zu Prüfungen in der Schule: Wiederholungsprüfungen 2027 am 6. und 7. September in Burgenland, Niederösterreich und Wien,
+    sonst am 13. und 14. September. Nach einer Nachtragsprüfung am Donnerstag, 3. Juni 2027, geht der Antrag auf Wiederholung bis Montag, 7. Juni.
+    Die Semesterprüfung ist spätestens an den Tagen der Wiederholungsprüfungen, ihre Wiederholung 2027 in Wien bis 5. Oktober, in Tirol bis 12. Oktober. Noten in der Volksschule verlangt man im ersten Semester. -/
+theorem schulpruefungen_hinweis :
+    (TNRSG.Jugendliche.alleLaender.map fun bl => SchUG.Wiederholungspruefung.pruefungstage bl 2027 .keiner) =
+      TNRSG.Jugendliche.alleLaender.map (fun bl => if bl = .burgenland ∨ bl = .niederoesterreich ∨ bl = .wien
+        then [⟨2027, 9, 6⟩, ⟨2027, 9, 7⟩] else [⟨2027, 9, 13⟩, ⟨2027, 9, 14⟩]) ∧
+    SchUG.Jahresbeurteilung.antragsende ⟨2027, 6, 3⟩ = .am (Grundlagen.Datum.mk 2027 6 7).toTag ∧
+    SchUG.Jahresbeurteilung.wiederholungZuzulassen .semestrierteOberstufe ⟨2027, 6, 3⟩ ⟨2027, 6, 7⟩ = .nein ∧
+    SchUG.Wiederholungspruefung.semesterpruefungRechtzeitig false ⟨2027, 9, 7⟩ ⟨2027, 9, 7⟩ = .ja ∧ SchUG.Wiederholungspruefung.semesterpruefungRechtzeitig false ⟨2027, 9, 7⟩ ⟨2027, 9, 8⟩ = .nein ∧
+    [20, 21].map (fun t => SchUG.Wiederholungspruefung.wiederholungsterminErlaubt false ⟨2027, 9, 7⟩ ⟨2027, 9, 7⟩ ⟨2027, 9, t⟩) = [.nein, .ja] ∧
+    [5, 6].map (fun t => SchUG.Wiederholungspruefung.wiederholungsterminErlaubt false ⟨2027, 9, 7⟩ ⟨2027, 9, 7⟩ ⟨2027, 10, t⟩) = [.ja, .nein] ∧
+    [12, 13].map (fun t => SchUG.Wiederholungspruefung.wiederholungsterminErlaubt false ⟨2027, 9, 14⟩ ⟨2027, 9, 14⟩ ⟨2027, 10, t⟩) = [.ja, .nein] ∧
+    SchUG.Noten.notenAufVerlangen true true = .ja ∧ SchUG.Noten.notenAufVerlangen true false = .offen := by
   decide +kernel
 
 /-- **Satz:** Die Hinweise zum Fahrtgeld: Schulfahrtbeihilfe für das Schuljahr 2025/26 bis Mittwoch, 30. Juni 2027, Fahrtenbeihilfe für Lehrlinge
