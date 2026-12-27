@@ -25,8 +25,10 @@ Aufnahme in das Wählerverzeichnis begehrt werden.“
 ## Geltungsbeginn
 
 § 22 gilt in der heutigen Fassung seit 1. Oktober 2011 (BGBl. I Nr. 43/2011, § 129 Abs 2). Für Urteile, die davor
-rechtskräftig wurden, gilt nach VfGH WIV4/2016 (unten) nicht die Ermessensentscheidung; `ausschluss` rechnet dort die
-Voraussetzungen ohne Gerichtsausspruch.
+rechtskräftig wurden, gilt nach VfGH WIV4/2016 (unten) nicht die Ermessensentscheidung; `ausschluss` verlangt dort die
+Voraussetzungen der alten Fassung (`NOR12013919`: ‚mit Vorsatz‘, ‚mehr als einjährige Freiheitsstrafe‘) und der neuen, ohne
+Gerichtsausspruch. Die alte Fassung ließ den Ausschluss sechs Monate nach der Vollstreckung enden; in diesem Fenster gibt
+`besteht` für alte Urteile `offen`.
 
 ## Lesarten
 
@@ -60,6 +62,7 @@ Abgefragt am 27. Dezember 2026 beim VfGH (`NRWO §22`: 6 Treffer).
 ## Nicht modelliert
 
 * Die Gesamtstrafe wegen mehrerer Taten verschiedener Gruppen und die bedingte Nachsicht der Rechtsfolge (§ 44 StGB).
+* Nachsicht, Erlöschen und Ausschluss der Rechtsfolgen nach der alten Fassung (§ 22 Abs 2 in `NOR12013919`).
 * § 446a StPO (Verfahren) und der Ausschluss von der Wählbarkeit (Art 26 Abs 5 B-VG).
 
 Keine Rechtsauskunft. Siehe README.
@@ -116,37 +119,63 @@ def voraussetzungen (inlaendischesGericht rechtskraeftig : Bool) (d : Delikt) (s
   else if schwelleMonate d ≤ s.gesamtMonate && 0 < s.unbedingtMonate then .offen
   else .nein
 
-/-- § 22 Abs 2: erster Tag, ab dem die heutige Fassung gilt: 1. Oktober 2011, als Tageszahl. -/
+/-- § 129 Abs 2: erster Tag, ab dem die heutige Fassung gilt: 1. Oktober 2011, als Tageszahl. -/
 def inkrafttreten : Nat := AVG.Fristen.tagNr 2011 10 1
 
-/-- § 22 Abs 1: der Ausschluss durch das Urteil vom (rechtskräftig am) Tag `urteil`: ab dem 1. Oktober 2011 nur mit
-    Ausspruch des Gerichts (`ausgesprochen`); davor nach VfGH WIV4/2016 allein nach den Voraussetzungen.
-    @key 10001199/p22/abs1 -/
-def ausschluss (urteil : Nat) (ausgesprochen : Bool) (d : Delikt) (s : Strafe) : Wertung :=
-  if urteil < inkrafttreten then voraussetzungen true true d s
-  else if ausgesprochen then voraussetzungen true true d s
+/-- § 22 Abs 1 in der Fassung vor dem 1. Oktober 2011 (`NOR12013919`), soweit er für die Übergangsfälle zählt: Vorsatz und
+    „eine[…] mehr als einjährige[…] Freiheitsstrafe“, bedingt nachgesehene Teile nicht. -/
+def alteVoraussetzungen (d : Delikt) (s : Strafe) : Wertung :=
+  if !vorsaetzlich d then .nein
+  else if 12 < s.unbedingtMonate then .ja
+  else if 12 < s.gesamtMonate && 0 < s.unbedingtMonate then .offen
   else .nein
+
+/-- § 22 Abs 1: der Ausschluss durch das am Tag `urteil` rechtskräftige Urteil. Ab dem 1. Oktober 2011 nur mit Ausspruch des
+    Gerichts (`ausgesprochen`). Für ältere Urteile nach VfGH WIV4/2016 ohne Ausspruch, wenn die alten und die neuen
+    Voraussetzungen zutreffen. Nachsicht und Erlöschen der Rechtsfolgen nach altem Recht sind nicht gerechnet.
+    @key 10001199/p22/abs1 -/
+def ausschluss (inlaendischesGericht : Bool) (urteil : Nat) (ausgesprochen : Bool) (d : Delikt) (s : Strafe) : Wertung :=
+  if urteil < inkrafttreten then
+    match alteVoraussetzungen d s, voraussetzungen inlaendischesGericht true d s with
+    | .nein, _ => .nein
+    | _, .nein => .nein
+    | .ja, .ja => .ja
+    | _, _ => .offen
+  else if ausgesprochen then voraussetzungen inlaendischesGericht true d s
+  else .nein
+
+/-- Der Tag sechs Monate nach `t` (alte Fassung: „Dieser Ausschluß endet nach sechs Monaten“). -/
+def sechsMonateNach (t : Nat) : Nat :=
+  AVG.Fristen.Datum.toTag (AVG.Fristen.plusMonate (AVG.Fristen.Datum.ofTag t) 6)
 
 /-- § 22 Abs 2 Satz 1: Besteht der Ausschluss am Tag `tag`? `urteil`: Rechtskraft; `erledigt`: der Tag, an dem Strafe
     vollstreckt und Maßnahmen vollzogen oder weggefallen sind (`none`: noch nicht); `nurVorhaft`: die Strafe ist nur durch
-    Anrechnung der Vorhaft verbüßt, dann endet der Ausschluss mit Rechtskraft.
+    Anrechnung der Vorhaft verbüßt, dann endet der Ausschluss mit Rechtskraft (auch wenn noch eine Maßnahme läuft: Lesart).
+    Bei Urteilen vor dem 1. Oktober 2011 ist in den sechs Monaten nach dem Ende (alte Fassung) offen, ob er noch besteht.
     @key 10001199/p22/abs2/satz1 -/
 def besteht (urteil : Nat) (erledigt : Option Nat) (nurVorhaft : Bool) (tag : Nat) : Wertung :=
-  if tag < urteil || nurVorhaft then .nein
-  else match erledigt with
+  if tag < urteil then .nein
+  else
+    let alt := urteil < inkrafttreten
+    if nurVorhaft then
+      if alt && tag ≤ sechsMonateNach urteil then .offen else .nein
+    else match erledigt with
     | none => .ja
-    | some e => if tag < e then .ja else if tag == e then .offen else .nein
+    | some e =>
+        if tag < e then .ja
+        else if tag == e || (alt && tag ≤ sechsMonateNach e) then .offen
+        else .nein
 
 /-- § 22 Abs 2 Satz 2: Kann am Tag `tag` noch die Aufnahme in das Wählerverzeichnis begehrt werden, weil das Ende des
     Ausschlusses nach dem Stichtag liegt? `none` in `erledigt`: Der Ausschluss dauert an. `ja`: Ende nach dem Stichtag,
     schon eingetreten, Begehren bis zum Ende des Einsichtszeitraums. `offen`: Das Ende liegt noch nach `tag`.
-    `nein` auch, wenn das Ende vor dem Stichtag oder am Stichtag liegt (dann ist die Person nach Satz 1 nicht mehr
+    `offen` auch, wenn kein Ende eingegeben ist. `nein`, wenn das Ende vor dem Stichtag oder am Stichtag liegt (dann ist die Person nach Satz 1 nicht mehr
     ausgeschlossen und über das Berichtigungsverfahren zu erfassen).
     @key 10001199/p22/abs2/satz2 -/
 def aufnahmeBegehrbar (stichtag einsichtsEnde : Nat) (erledigt : Option Nat) (tag : Nat) : Wertung :=
   if einsichtsEnde < tag then .nein
   else match erledigt with
-    | none => .nein
+    | none => .offen
     | some e => if e ≤ stichtag then .nein else if e ≤ tag then .ja else .offen
 
 /-- Beide Schwellen beidseitig: zwölf Monate bei Katalogtaten, mehr als fünf Jahre sonst. -/
@@ -174,28 +203,45 @@ theorem fahrlaessig_nie (s : Strafe) : voraussetzungen true true (.sonstige fals
 example : voraussetzungen true true (.sonstige false) ⟨120, 120⟩ = .nein := fahrlaessig_nie _
 
 /-- Für jedes Urteil ab dem 1. Oktober 2011 und jede Tat: Ohne Ausspruch des Gerichts kein Ausschluss. -/
-theorem ohne_ausspruch_kein_ausschluss (u : Nat) (h : inkrafttreten ≤ u) (d : Delikt) (s : Strafe) :
-    ausschluss u false d s = .nein := by
+theorem ohne_ausspruch_kein_ausschluss (i : Bool) (u : Nat) (h : inkrafttreten ≤ u) (d : Delikt) (s : Strafe) :
+    ausschluss i u false d s = .nein := by
   have h' : ¬ u < inkrafttreten := by omega
   simp [ausschluss, h']
 
 /-- Grenze des 1. Oktober 2011: davor schließt auch ohne Ausspruch aus, ab diesem Tag nicht. -/
 theorem uebergang_grenze :
-    ausschluss (inkrafttreten - 1) false .verbotsgesetz ⟨24, 24⟩ = .ja ∧
-    ausschluss inkrafttreten false .verbotsgesetz ⟨24, 24⟩ = .nein ∧
-    ausschluss inkrafttreten true .verbotsgesetz ⟨24, 24⟩ = .ja := by decide
+    ausschluss true (inkrafttreten - 1) false .verbotsgesetz ⟨24, 24⟩ = .ja ∧
+    ausschluss true inkrafttreten false .verbotsgesetz ⟨24, 24⟩ = .nein ∧
+    ausschluss true inkrafttreten true .verbotsgesetz ⟨24, 24⟩ = .ja := by decide
 
-/-- Für jeden Zeitraum: Der Ausschluss beginnt mit der Rechtskraft, endet nach dem Erledigungstag, und bei bloßer
+/-- Ältere Urteile brauchen auch die alten Voraussetzungen: mehr als zwölf unbedingte Monate und Vorsatz. -/
+theorem alte_schwellen :
+    ausschluss true (inkrafttreten - 1) false .verbotsgesetz ⟨12, 12⟩ = .nein ∧
+    ausschluss true (inkrafttreten - 1) false .verbotsgesetz ⟨13, 13⟩ = .ja ∧
+    ausschluss true (inkrafttreten - 1) false (.stgb 24 false) ⟨24, 24⟩ = .nein ∧
+    ausschluss true (inkrafttreten - 1) false .verbotsgesetz ⟨18, 12⟩ = .offen ∧
+    ausschluss true (inkrafttreten - 1) false (.sonstige true) ⟨60, 60⟩ = .nein ∧
+    ausschluss false (inkrafttreten - 1) false .verbotsgesetz ⟨24, 24⟩ = .nein := by decide
+
+/-- Altes Urteil, Strafe am 1. März 2012 erledigt: bis 1. September 2012 offen, danach nicht mehr ausgeschlossen. -/
+theorem altes_ende :
+    let u := AVG.Fristen.tagNr 2010 5 3
+    let e := AVG.Fristen.tagNr 2012 3 1
+    besteht u (some e) false (AVG.Fristen.tagNr 2012 9 1) = .offen ∧
+    besteht u (some e) false (AVG.Fristen.tagNr 2012 9 2) = .nein := by decide
+
+/-- Für jeden Zeitraum ab dem 1. Oktober 2011: Der Ausschluss beginnt mit der Rechtskraft, endet nach dem Erledigungstag, und bei bloßer
     Vorhaftanrechnung besteht er nicht. -/
-theorem dauer (u e : Nat) (h : u < e) :
+theorem dauer (u e : Nat) (h : u < e) (hn : inkrafttreten ≤ u) :
     besteht u (some e) false u = .ja ∧ besteht u (some e) false (e - 1) = .ja ∧ besteht u (some e) false e = .offen ∧
     besteht u (some e) false (e + 1) = .nein ∧ besteht u none false (e + 1) = .ja ∧ besteht u none true u = .nein := by
+  have h0 : ¬ u < inkrafttreten := by omega
   have h1 : ¬ e - 1 < u := by omega
   have h2 : e - 1 < e := by omega
   have h3 : ¬ e < u := by omega
   have h4 : ¬ e + 1 < u := by omega
   have h5 : ¬ e + 1 < e := by omega
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [besteht, h, h1, h2, h3, h4, h5]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [besteht, h, h0, h1, h2, h3, h4, h5]
 
 example : besteht 10 (some 20) false 9 = .nein := by decide
 
@@ -203,6 +249,6 @@ example : besteht 10 (some 20) false 9 = .nein := by decide
 theorem aufnahme_faelle :
     aufnahmeBegehrbar 100 130 (some 101) 130 = .ja ∧ aufnahmeBegehrbar 100 130 (some 101) 131 = .nein ∧
     aufnahmeBegehrbar 100 130 (some 100) 120 = .nein ∧ aufnahmeBegehrbar 100 130 (some 125) 120 = .offen ∧
-    aufnahmeBegehrbar 100 130 none 120 = .nein := by decide
+    aufnahmeBegehrbar 100 130 none 120 = .offen := by decide
 
 end AustrianLawLean.NRWO.Ausschluss
