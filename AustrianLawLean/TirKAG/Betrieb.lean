@@ -1,5 +1,6 @@
 import AustrianLawLean.Krankenanstalten.Anstaltsart
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.DatumZurueck
 import AustrianLawLean.SKAG.Gebuehren
 import AustrianLawLean.Grundlagen.Wertung
 
@@ -44,7 +45,8 @@ Anstaltsordnung und §§ 10, 16, nicht zu den hier modellierten Regeln). Ein Sta
 
 **Annahmen (Lesarten):** (1) Die sechs Wochen des § 5 Abs 4 sind 42 Tage nach dem Einlangen; zwischen einem freien 42. Tag und
 dem verschobenen Tag ist das Ergebnis `offen` (`untersagungRechtzeitig`). (2) ‚Vorher‘ in § 59 lit f: Die Anzeige liegt spätestens
-einen bzw. drei Monate vor dem Beginn (gleicher Tag des Monats genügt, § 902 Abs 2 ABGB analog); ob ein freier letzter Anzeigetag
+einen bzw. drei Monate vor dem Beginn (gleicher Tag des Monats genügt, fehlt er, der Monatsletzte,
+`monateZurueck`, § 902 Abs 2 ABGB analog); ob ein freier letzter Anzeigetag
 auf den nächsten Werktag rückt, bleibt `offen`.
 
 **Krisenverordnungen (§ 64c, seit 18. April 2020):** Die Landesregierung kann in einer Krisensituation durch Verordnung für höchstens
@@ -80,6 +82,7 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Krankenanstalten
 open AustrianLawLean.Grundlagen.Fristende
+open AustrianLawLean.Grundlagen.DatumZurueck (monateZurueck)
 open AustrianLawLean.SKAG.Gebuehren (handlungRechtzeitig)
 
 /-- Ab diesem Tag rechnen die Funktionen ohne eigenes Datum. -/
@@ -279,10 +282,9 @@ Werktag verschoben wird, ist das Ergebnis `offen` (Rückwärtsfrist, keine Regel
 @key 20000190/p59/litf -/
 def anzeigeRechtzeitig (v : Vorgang) (anzeige beginn : Datum) (k : Fristkalender) : Wertung :=
   let pruefe (n : Nat) : Wertung :=
-    if Datum.le (Datum.plusMonate anzeige n) beginn then .ja
-    else if [1, 2, 3, 4, 5].any (fun d =>
-        let frueher := Datum.ofTag (anzeige.toTag - d)
-        Datum.le (Datum.plusMonate frueher n) beginn && handlungRechtzeitig frueher anzeige none k == .offen) then .offen
+    let letzter := monateZurueck beginn n
+    if Datum.le anzeige letzter then .ja
+    else if handlungRechtzeitig letzter anzeige none k == .offen then .offen
     else .nein
   if Datum.lt anzeige stichtagAb then .offen
   else match v with
