@@ -31,7 +31,7 @@ Fassung am 27. Dezember 2026: §§ 35, 38, 40, 50, 88 SPG, § 7 VwGVG. Der Wortl
 
 ## Nicht modelliert
 
-* Die Strafe wegen Störung der öffentlichen Ordnung (§ 81 SPG), Regeln der Bahn und Hausrecht am Bahnhof, Landesgesetze über Lärm.
+* Die Strafe wegen Störung der öffentlichen Ordnung (§ 81 SPG, siehe `SPG.Ordnungsstoerung`), Regeln der Bahn und Hausrecht am Bahnhof, Landesgesetze über Lärm.
 
 Keine Rechtsauskunft. Siehe README.
 -/

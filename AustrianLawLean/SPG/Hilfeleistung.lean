@@ -42,7 +42,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 19, 32 und 34 
 
 * @nicht-modelliert p19/abs2/z1: siehe `SPG.Gefahrenabwehr`; bei einer allgemeinen Gefahr geht es nach den Regeln über die öffentliche Sicherheit weiter.
 * Ob eine Gefährdung besteht, wie groß der Schaden wäre und ob der Eingriff verhältnismäßig ist, sind Eingaben.
-* Ersatz für Sachen, die die Polizei dabei benützt (§ 92 Z 2 SPG).
+* Ersatz für Sachen, die die Polizei dabei benützt (§ 92 Z 2 SPG); siehe `SPG.Kostenersatz`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

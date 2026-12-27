@@ -15,7 +15,7 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 
 Gesucht in der Judikatur des OGH und des VwGH nach § 13a SPG. Zu § 13b wurde nicht gesucht.
 
-* **VwGH Ra 2022/01/0002** (`ECLI:AT:VWGH:2023:RA2022010002.L16`): Gegen den Einsatz von »body worn cameras« und andere nach außen wirksame Dokumentation steht den Betroffenen »das Recht zur Erhebung einer Richtlinienbeschwerde gemäß § 89 SPG 1991 offen«.
+* **VwGH Ra 2022/01/0002** (`ECLI:AT:VWGH:2023:RA2022010002.L16`): Gegen den Einsatz von »body worn cameras« und andere nach außen wirksame Dokumentation steht den Betroffenen »das Recht zur Erhebung einer Richtlinienbeschwerde gemäß § 89 SPG 1991 offen«. Über sie entscheidet die Dienstaufsicht; der Weg danach zum Gericht (§ 89 Abs 4) ist seit 1. September 2025 aufgehoben (siehe `SPG.Richtlinienbeschwerde`).
 
 ## Befunde
 
