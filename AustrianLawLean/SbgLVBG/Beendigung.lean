@@ -31,17 +31,23 @@ Zitate:
   Monaten bemessen ist, mit dem Ablauf eines Kalendermonats zu enden.“
 * **§ 68 Abs 1** (`LSB40001890`): „ein Sonderurlaub im Ausmaß von wöchentlich mindestens einem Fünftel der regelmäßigen Wochendienstzeit“
 * **§ 69 Abs 3** (`LSB40017758`): „gilt das Dienstverhältnis mit dem Zeitpunkt der Rechtskraft des Urteils als aufgelöst“
-* **§ 87 Abs 8** (`LSB40031547`): „§ 64 Abs 5 in der Fassung des Gesetzes LGBl Nr 98/2017 ist nur auf Ausbildungskosten anzuwenden, die nach dem
-  Inkrafttreten dieser Bestimmung“
+* **§ 87 Abs 14** (`LSB40031547`), letzter Satz: „Gemäß § 64 Abs 5 in der Fassung dieses Gesetzes sind nur die Kosten jener Aus-, Fort und
+  Weiterbildungen zu ersetzen, die nach dem Inkrafttreten dieser Bestimmung stattgefunden haben.“
+
+## Rechtsprechung
+
+Am 27. 12. 2026 im RIS (Justiz, Rechtssätze) nach „Landes-Vertragsbedienstetengesetz UND Entlassung“ und „… UND Kündigung“ gesucht: kein
+Treffer. Andere Gerichte und Entscheidungstexte zu diesen Bestimmungen nicht ausgewertet.
 
 ## Geltungsbeginn
 
 §§ 64 und 66 in dieser Fassung seit 1. 8. 2022, § 67 seit 1. 1. 2015, § 68 seit 1. 1. 2001, § 69 seit 1. 1. 2016; alle bis 30. 6. 2027.
-Funktionen mit `stichtag` geben außerhalb von 1. 8. 2022 bis 30. 6. 2027 `none`. Die Ausbildungskosten setzen zusätzlich voraus, dass die
-Kosten nach dem Inkrafttreten von LGBl. Nr. 98/2017 angefallen sind (§ 87 Abs 8, Eingabe `kostenNeu`).
+Funktionen mit `stichtag` geben außerhalb von 1. 8. 2022 bis 30. 6. 2027 `none`. Der Ausbildungskostenersatz gilt nach § 87 Abs 14 nur
+für Ausbildungen nach dem Inkrafttreten von LGBl. Nr. 78/2020 (Eingabe `nachNovelle2020`), sonst `none`.
 
 ## Lesarten
 
+* § 66 Abs 2b „Eine vor Erreichen … gestützte Kündigung“: maßgeblich ist das Alter beim Ausspruch (Eingabe `vorMaennlichemAlter`).
 * Der Ersatz wird auf ganze Cent abgerundet (`ausbildungskostenErsatz`); das Gesetz sagt nichts zur Rundung.
 * „Ein Achtundvierzigstel für jeden Monat“: gezählt werden volle Monate (Eingabe).
 
@@ -187,10 +193,10 @@ inductive Folge where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 64 Abs 3 Satz 2. -/
-def entlassungFolge (stichtag : Datum) (entlassungsgrund kuendigungsgrund : Wertung) : Option Folge :=
+/-- § 64 Abs 3 Satz 2; es zählt nur der **angeführte** Auflösungsgrund. -/
+def entlassungFolge (stichtag : Datum) (entlassungsgrund angefuehrtIstKuendigungsgrund : Wertung) : Option Folge :=
   if !inGeltung stichtag then none else some <|
-    match entlassungsgrund, kuendigungsgrund with
+    match entlassungsgrund, angefuehrtIstKuendigungsgrund with
     | .ja, _ => .entlassung
     | .nein, .ja => .alsKuendigung
     | .nein, .nein => .unwirksam
@@ -233,42 +239,47 @@ inductive Ende64 where
   deriving DecidableEq, Repr
 
 /-- § 64 Abs 5: Ersatz in Cent. `kosten` sind die zu berücksichtigenden Kosten (ohne dienstliche Ausbildung, Vertretung und Bezüge),
-`ansatz` der Gehaltsansatz der Stufe 1 des Bandes 1 im Schema 1, `monate` die vollen Monate seit Ende der Ausbildung. -/
-def ersatzBetrag (kostenNeu : Bool) (kosten ansatz monate : Nat) : Ende64 → Nat
+`ansatz` der Gehaltsansatz der Stufe 1 des Bandes 1 im Schema 1, `monate` die vollen Monate, die das Dienstverhältnis nach dem Ende der
+Ausbildung bis zu seinem **Ende** (Ablauf der Kündigungsfrist, nicht Ausspruch) gedauert hat. `sonstigeKuendigung` liest „Kündigung
+(§ 66)“ als jede Kündigung beider Seiten (Lesart); `entlassung` steht für jede andere vorzeitige Auflösung, auch den Austritt ohne wichtigen
+Grund. -/
+def ersatzBetrag (kosten ansatz monate : Nat) : Ende64 → Nat
   | .kuendigungZ257 => 0
   | .austrittAusGrund => 0
-  | _ => if kostenNeu && decide (70 * ansatz < 100 * kosten) then kosten * (48 - monate) / 48 else 0
+  | _ => if 70 * ansatz < 100 * kosten then kosten * (48 - monate) / 48 else 0
 
-/-- § 64 Abs 5 für ein Ende am Tag `stichtag`; außerhalb von 1. 8. 2022 bis 30. 6. 2027 `none`. -/
-def ausbildungskostenErsatz (stichtag : Datum) (kostenNeu : Bool) (kosten ansatz monate : Nat) (e : Ende64) : Option Nat :=
-  if inGeltung stichtag then some (ersatzBetrag kostenNeu kosten ansatz monate e) else none
+/-- § 64 Abs 5 für ein Ende am Tag `stichtag`; außerhalb von 1. 8. 2022 bis 30. 6. 2027 `none`. § 87 Abs 14 letzter Satz: Nach der
+Fassung LGBl. Nr. 78/2020 sind nur Kosten von Ausbildungen zu ersetzen, die nach deren Inkrafttreten stattgefunden haben
+(`nachNovelle2020`); für frühere Ausbildungen sagt das Modell nichts (`none`). -/
+def ausbildungskostenErsatz (stichtag : Datum) (nachNovelle2020 : Bool) (kosten ansatz monate : Nat) (e : Ende64) : Option Nat :=
+  if inGeltung stichtag && nachNovelle2020 then some (ersatzBetrag kosten ansatz monate e) else none
 
 /-! ## Sätze -/
 
 /-- Wer 48 volle Monate oder länger geblieben ist, ersetzt nichts. -/
-theorem ersatz_nach_48 (neu : Bool) (kosten ansatz monate : Nat) (e : Ende64) (h : 48 ≤ monate) :
-    ersatzBetrag neu kosten ansatz monate e = 0 := by
+theorem ersatz_nach_48 (kosten ansatz monate : Nat) (e : Ende64) (h : 48 ≤ monate) :
+    ersatzBetrag kosten ansatz monate e = 0 := by
   have : 48 - monate = 0 := by omega
   cases e <;> simp [ersatzBetrag, this]
 
 /-- Jeder weitere Monat macht den Ersatz höchstens kleiner. -/
-theorem ersatz_monoton (neu : Bool) (kosten ansatz : Nat) (e : Ende64) (a b : Nat) (h : a ≤ b) :
-    ersatzBetrag neu kosten ansatz b e ≤ ersatzBetrag neu kosten ansatz a e := by
+theorem ersatz_monoton (kosten ansatz : Nat) (e : Ende64) (a b : Nat) (h : a ≤ b) :
+    ersatzBetrag kosten ansatz b e ≤ ersatzBetrag kosten ansatz a e := by
   have hm : kosten * (48 - b) / 48 ≤ kosten * (48 - a) / 48 :=
     Nat.div_le_div_right (Nat.mul_le_mul_left _ (by omega))
   cases e <;> simp only [ersatzBetrag] <;> (try split) <;> omega
 
 /-- Die Schwelle „übersteigen“ beidseitig, die Kürzung und die Befreiungen an einem Beispiel: Ansatz 3 000 €, Schwelle 2 100 €. -/
 theorem ersatz_beispiele :
-    ersatzBetrag true 210000 300000 0 .einvernehmen = 0 ∧
-    ersatzBetrag true 210001 300000 0 .einvernehmen = 210001 ∧
-    ersatzBetrag true 480000 300000 12 .sonstigeKuendigung = 360000 ∧
-    ersatzBetrag true 480000 300000 47 .entlassung = 10000 ∧
-    ersatzBetrag true 480000 300000 12 .kuendigungZ257 = 0 ∧
-    ersatzBetrag true 480000 300000 12 .austrittAusGrund = 0 ∧
-    ersatzBetrag false 480000 300000 12 .einvernehmen = 0 ∧
+    ersatzBetrag 210000 300000 0 .einvernehmen = 0 ∧
+    ersatzBetrag 210001 300000 0 .einvernehmen = 210001 ∧
+    ersatzBetrag 480000 300000 12 .sonstigeKuendigung = 360000 ∧
+    ersatzBetrag 480000 300000 47 .entlassung = 10000 ∧
+    ersatzBetrag 480000 300000 12 .kuendigungZ257 = 0 ∧
+    ersatzBetrag 480000 300000 12 .austrittAusGrund = 0 ∧
     ausbildungskostenErsatz ⟨2027, 6, 30⟩ true 480000 300000 12 .einvernehmen = some 360000 ∧
-    ausbildungskostenErsatz ⟨2027, 7, 1⟩ true 480000 300000 12 .einvernehmen = none := by decide
+    ausbildungskostenErsatz ⟨2027, 7, 1⟩ true 480000 300000 12 .einvernehmen = none ∧
+    ausbildungskostenErsatz ⟨2027, 6, 30⟩ false 480000 300000 12 .einvernehmen = none := by decide
 
 /-- § 66 Abs 2b: Ohne Anfall wirkt die Kündigung nicht; liegt er nach dem Fristende, erst dann; für Männer und andere Gründe mit
 dem Fristende. -/

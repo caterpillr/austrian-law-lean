@@ -6,7 +6,7 @@ import AustrianLawLean.SbgLVBG.Beendigung
 # Fragen: Landes-Vertragsbedienstete (Ende des Dienstverhältnisses: Gründe, Fristen, Folgen)
 
 Beispielfragen an `NOeLVBG.Beendigung`, `OoeLVBG.Beendigung` und `SbgLVBG.Beendigung`. Die Antworten gelten im Modell und für privatrechtlich
-Bedienstete des jeweiligen Landes (nicht für Beamtinnen, Beamte und Gemeindebedienstete). Keine Rechtsauskunft. Siehe README.
+Bedienstete des jeweiligen Landes (nicht für Beamtinnen, Beamte, Gemeindebedienstete und Vertragslehrpersonen). Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.VertragsbediensteteBeendigung
@@ -31,10 +31,10 @@ theorem frage_ooe_projekt :
     befristetKuendbar ⟨2027, 1, 1⟩ ⟨false, true, false, true⟩ = some .offen := by decide
 
 open AustrianLawLean.OoeLVBG.Beendigung in
-/-- **Frage:** Ich werde in Oberösterreich entlassen, ein Entlassungsgrund liegt nicht vor, wohl aber ein Kündigungsgrund. Bin ich damit
-die Stelle sofort los, obwohl die Entlassung falsch war?
-**Antwort:** Nein, sofort nicht endgültig: die Entlassung gilt als Kündigung (§ 51 Abs 3); bis zur gerichtlichen Feststellung wirkt sie aber
-wie ausgesprochen. -/
+/-- **Frage:** Ich werde in Oberösterreich entlassen. Ein Entlassungsgrund liegt nicht vor, aber der im Schreiben angeführte Grund ist ein
+Kündigungsgrund. Ist die Entlassung damit einfach unwirksam?
+**Antwort:** Nein, sie gilt als Kündigung (§ 51 Abs 3). Bis das Gericht entscheidet, wirkt sie wie ausgesprochen. Wer die Entlassung
+anfechten will, hat dafür nur einen Monat nach Ende des Dienstverhältnisses (§ 51 Abs 7). -/
 theorem frage_ooe_entlassung :
     entlassungFolge ⟨2027, 3, 1⟩ .nein .ja = some .alsKuendigung := by decide
 
@@ -55,8 +55,9 @@ theorem frage_noe_alter :
     altersende ⟨1962, 6, 2⟩ (some ⟨2027, 6, 2⟩) = some ⟨2027, 12, 31⟩ := by decide
 
 open AustrianLawLean.NOeLVBG.Beendigung in
-/-- **Frage:** Ich habe in Niederösterreich die Entlassung am 7. Februar 2027 erhalten und nicht geklagt. Kann ich im April noch etwas tun?
-**Antwort:** Nein, die Monatsfrist ist abgelaufen; die Entlassung wirkt jedenfalls, auch wenn sie unberechtigt war (§ 63 Abs 6). -/
+/-- **Frage:** Ich habe in Niederösterreich die Entlassung am 7. Februar 2027 erhalten und nicht geklagt. Kann ich sie im April noch anfechten?
+**Antwort:** Nein. Die Monatsfrist ist abgelaufen; die Entlassung ist rechtswirksam, und die Entschädigung nach § 25 Abs 3 ist ausgeschlossen
+(§ 63 Abs 6). Zu anderen Ansprüchen sagt das Modell nichts. -/
 theorem frage_noe_anfechtung :
     endgueltigWirksam ⟨2027, 2, 7⟩ false ⟨2027, 4, 1⟩ = some .ja := by decide +kernel
 
@@ -70,9 +71,10 @@ theorem frage_noe_sonderurlaub :
 /-! ## Salzburg -/
 
 open AustrianLawLean.SbgLVBG.Beendigung in
-/-- **Frage:** Das Land Salzburg hat mir eine Weiterbildung um 4 800 € bezahlt (Schwelle: 2 100 €, angefallen nach dem Stichtag des
-Gesetzes). Ein Jahr danach kündige ich selbst. Muss ich alles zurückzahlen?
-**Antwort:** Nein, drei Viertel: 3 600 €, je vollem Monat fällt ein Achtundvierzigstel weg (§ 64 Abs 5). -/
+/-- **Frage:** Das Land Salzburg hat mir eine Weiterbildung um 4 800 € bezahlt (Schwelle: 2 100 €, Ausbildung nach der Novelle von 2020).
+Ich kündige selbst, und mein Dienstverhältnis endet zwölf volle Monate nach der Weiterbildung. Muss ich alles zurückzahlen?
+**Antwort:** Nein, drei Viertel: 3 600 €. Gezählt wird bis zum Ende des Dienstverhältnisses (nach der Kündigungsfrist), und je vollem Monat
+fällt ein Achtundvierzigstel weg (§ 64 Abs 5). -/
 theorem frage_sbg_ausbildung :
     ausbildungskostenErsatz ⟨2027, 3, 1⟩ true 480000 300000 12 .sonstigeKuendigung = some 360000 := by decide
 
@@ -84,8 +86,9 @@ theorem frage_sbg_frau :
     wirksamAb ⟨2027, 1, 15⟩ ⟨2027, 3, 31⟩ true true true none = some .nochNicht := by decide
 
 open AustrianLawLean.SbgLVBG.Beendigung in
-/-- **Frage:** Kann mich das Land Salzburg kündigen, weil ich eine Bildungskarenz nehmen will?
-**Antwort:** Nein, das ist kein Grund (§ 66 Abs 3a). -/
+/-- **Frage:** Ist eine geplante Bildungskarenz in Salzburg für das Land ein Kündigungsgrund?
+**Antwort:** Nein (§ 66 Abs 3a). Das hilft dort, wo das Land einen Grund braucht, also nach Ablauf der Frist des § 66 Abs 1 (zwei
+beziehungsweise sieben Jahre); vorher muss es keinen Grund angeben. -/
 theorem frage_sbg_bildungskarenz :
     grundAus true (.z5 true) = .nein := by decide
 
