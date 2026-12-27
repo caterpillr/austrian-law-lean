@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Seiten „Verträge mit anderen Ländern“ (vertraege.html) und ihre Themenseiten (rechtshilfe.html, steuervertraege.html, sozialvertraege.html, reisevertraege.html).
+"""Seiten „Verträge mit anderen Ländern“ (vertraege.html) und ihre Themenseiten (rechtshilfe.html, steuervertraege.html, sozialvertraege.html, reisevertraege.html,
+verkehrsvertraege.html).
 
 Daten: `site/umfang.json` (alle Vorschriften des Bundes mit Titel und Typ, daraus die zweiseitigen Verträge) und
 `site/laendervertraege.json` (RIS-Bezeichnung → Name, Themen mit Titelmustern, Einzelkorrekturen und je Themenseite Spalten,
