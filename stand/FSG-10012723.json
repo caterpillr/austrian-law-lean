@@ -192,8 +192,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/StGB/Verkehrsunfall.lean",
-        "AustrianLawLean/Faelle/Weihnachtsfeier.lean"
+        "AustrianLawLean/FSG/EntziehungEnde27.lean",
+        "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
+        "AustrianLawLean/StGB/Verkehrsunfall.lean"
       ],
       "notiz": "Abs 3 Satz 1 zitiert"
     },
@@ -385,8 +386,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
-        "AustrianLawLean/FSG/Probezeit4.lean",
-        "AustrianLawLean/FSG/DiagrammProbezeit.lean"
+        "AustrianLawLean/FSG/DiagrammProbezeit.lean",
+        "AustrianLawLean/FSG/Massnahmen24.lean",
+        "AustrianLawLean/FSG/Probezeit4.lean"
       ]
     },
     {
@@ -660,6 +662,97 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/FSG/Gueltigkeit17a.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40277413",
+      "hash": "sha256:3e4ab471eebaf0c8c316c77455d594ca0805491ac0bcd21954dcca77d2f2e50b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/EntziehungEnde27.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40030477",
+      "hash": "sha256:485eb8286e8d840f79abef28a4da6efb6b2ae3011ddbc088f61f5dbc63f6e75f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/EntziehungEnde27.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40185000",
+      "hash": "sha256:998acf7e486a7c4929ebd1c0f7fc0fd0fcff397725f4a8227c6db1b9013ebb82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/EntziehungEnde27.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40216165",
+      "hash": "sha256:e2b7c37e668b2f3e4ab12a7a25ddf385b382f5615be16edb0dfd6cdf42fa5f45",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/EntziehungAusland30.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "32a",
+      "dokumentnummer": "NOR40277352",
+      "hash": "sha256:9cfbc4eb17935547c9ba87052c1c01d0388474edf1852532e120b0a69ca9a08c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/AndereDokumente32.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "32b",
+      "dokumentnummer": "NOR40277353",
+      "hash": "sha256:1453fc881b3adfd33ddb0ef1269bf6c9e239af54c865da06f1ad407ffecbe14f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/AndereDokumente32.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40277415",
+      "hash": "sha256:fc13c942cafee5a2fc6ff7a955ca262970a62bcdd48520dd479dcee65795f25a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/AndereDokumente32.lean"
       ]
     }
   ],

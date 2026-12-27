@@ -1,0 +1,34 @@
+digraph "Mein Führerschein ist weg: Wann bekomme ich ihn zurück?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Mein Führerschein ist weg: Wann bekomme ich ihn zurück?"; labelloc=t; fontname="Helvetica";
+  "ausland" [label="Ist es ein\nausländischer Führerschein?", URL="docs/AustrianLawLean/FSG/EntziehungAusland30.html#AustrianLawLean.FSG.EntziehungAusland30.massnahme", tooltip="Ist es ein ausländischer Führerschein?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40216165/NOR40216165.html", fillcolor="#dbe9f7"];
+  "krank" [label="Wegen Krankheit entzogen und erst\nnach mehr als 18 Monaten\nwieder geeignet?", URL="docs/AustrianLawLean/FSG/EntziehungEnde27.html#AustrianLawLean.FSG.EntziehungEnde27.ausfolgung", tooltip="Wegen Krankheit entzogen und erst nach mehr als 18 Monaten wieder geeignet?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030477/NOR40030477.html", fillcolor="#f2f2f2"];
+  "dauer" [label="Ist die Dauer vorbei\n(bei Krankheit: wieder geeignet)?", URL="docs/AustrianLawLean/FSG/EntziehungEnde27.html#AustrianLawLean.FSG.EntziehungEnde27.ausfolgung", tooltip="Ist die Dauer vorbei (bei Krankheit: wieder geeignet)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030477/NOR40030477.html", fillcolor="#f2f2f2"];
+  "erledigt" [label="Alles Angeordnete erledigt\n(Nachschulung, Coaching, Gutachten,\nStellungnahme, Prüfung)?", URL="docs/AustrianLawLean/FSG/Massnahmen24.html#AustrianLawLean.FSG.Massnahmen24.laeuftNoch", tooltip="Alles Angeordnete erledigt (Nachschulung, Coaching, Gutachten, Stellungnahme, Prüfung)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277349/NOR40277349.html", fillcolor="#f2f2f2"];
+  "lang" [label="War die festgesetzte Dauer\nlänger als 18 Monate?", URL="docs/AustrianLawLean/FSG/EntziehungEnde27.html#AustrianLawLean.FSG.EntziehungEnde27.ausfolgung", tooltip="War die festgesetzte Dauer länger als 18 Monate?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030477/NOR40030477.html", fillcolor="#f2f2f2"];
+  "spaet" [label="Länger als 18 Monate durch späte\nErledigung, oder steht bei Krankheit\nder Tag nicht fest?", URL="docs/AustrianLawLean/FSG/EntziehungEnde27.html#AustrianLawLean.FSG.EntziehungEnde27.ausfolgung", tooltip="Länger als 18 Monate durch späte Erledigung, oder steht bei Krankheit der Tag nicht fest?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030477/NOR40030477.html", fillcolor="#f2f2f2"];
+  "zurueck" [label="Haben Sie den Führerschein\nschon wieder bekommen?", URL="docs/AustrianLawLean/FSG/EntziehungEnde27.html#AustrianLawLean.FSG.EntziehungEnde27.ausfolgung", tooltip="Haben Sie den Führerschein schon wieder bekommen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030477/NOR40030477.html", fillcolor="#f2f2f2"];
+  "b-ausland" [label="Ohne Wohnsitz hier: Lenkverbot, der Schein\nbleibt bis Fristende oder Ausreise dort.\nMit Wohnsitz: danach ein österreichischer.", URL="docs/AustrianLawLean/FSG/EntziehungAusland30.html#AustrianLawLean.FSG.EntziehungAusland30.massnahme", tooltip="Ohne Wohnsitz hier: Lenkverbot, der Schein bleibt bis Fristende oder Ausreise dort. Mit Wohnsitz: danach ein österreichischer.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40216165/NOR40216165.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-laeuft" [label="Noch nicht. Bis dahin\ndürfen Sie nicht fahren.", URL="docs/AustrianLawLean/FSG/EntziehungEnde27.html#AustrianLawLean.FSG.EntziehungEnde27.ausfolgung", tooltip="Noch nicht. Bis dahin dürfen Sie nicht fahren.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030477/NOR40030477.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-offen" [label="Nein. Erst muss alles\nAngeordnete erledigt sein.", URL="docs/AustrianLawLean/FSG/Massnahmen24.html#AustrianLawLean.FSG.Massnahmen24.laeuftNoch", tooltip="Nein. Erst muss alles Angeordnete erledigt sein.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277349/NOR40277349.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-erloschen" [label="Gar nicht: Die Berechtigung ist\nerloschen. Neu erteilen lassen.", URL="docs/AustrianLawLean/FSG/EntziehungEnde27.html#AustrianLawLean.FSG.EntziehungEnde27.ausfolgung", tooltip="Gar nicht: Die Berechtigung ist erloschen. Neu erteilen lassen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030477/NOR40030477.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-unklar" [label="Nicht sicher. Fragen Sie die\nBehörde; fahren Sie bis dahin nicht.", URL="docs/AustrianLawLean/FSG/EntziehungEnde27.html#AustrianLawLean.FSG.EntziehungEnde27.ausfolgung", tooltip="Nicht sicher. Fragen Sie die Behörde; fahren Sie bis dahin nicht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030477/NOR40030477.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-antrag" [label="Stellen Sie den Antrag. Bis Sie\nihn haben, dürfen Sie nicht fahren.", URL="docs/AustrianLawLean/FSG/EntziehungEnde27.html#AustrianLawLean.FSG.EntziehungEnde27.ausfolgung", tooltip="Stellen Sie den Antrag. Bis Sie ihn haben, dürfen Sie nicht fahren.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030477/NOR40030477.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-ja" [label="Ja, wenn sonst nichts entgegensteht\n(etwa Befristung oder Auflage).", URL="docs/AustrianLawLean/FSG/EntziehungEnde27.html#AustrianLawLean.FSG.EntziehungEnde27.ausfolgung", tooltip="Ja, wenn sonst nichts entgegensteht (etwa Befristung oder Auflage).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030477/NOR40030477.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausland" -> "b-ausland" [label="ja"];
+  "ausland" -> "krank" [label="nein"];
+  "krank" -> "b-erloschen" [label="ja"];
+  "krank" -> "dauer" [label="nein"];
+  "dauer" -> "erledigt" [label="ja"];
+  "dauer" -> "b-laeuft" [label="nein"];
+  "erledigt" -> "lang" [label="ja"];
+  "erledigt" -> "b-offen" [label="nein"];
+  "lang" -> "b-erloschen" [label="ja"];
+  "lang" -> "spaet" [label="nein"];
+  "spaet" -> "b-unklar" [label="ja"];
+  "spaet" -> "zurueck" [label="nein"];
+  "zurueck" -> "b-ja" [label="ja"];
+  "zurueck" -> "b-antrag" [label="nein"];
+}

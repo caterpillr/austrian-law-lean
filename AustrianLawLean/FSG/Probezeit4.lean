@@ -76,7 +76,7 @@ VwGH (Rechtssätze zur Norm FSG 1997 § 4, 55 Treffer am 27. Dezember 2026, gele
 * Die Tatbestände der StVO, des KFG und des StGB selbst: Das Modell nimmt als gegeben, dass der Verstoß vorliegt.
 * Die vier Monate des Abs 8 gelten nicht für die bei einer Entziehung angeordnete Nachschulung; dafür gilt § 24 Abs 3 (VwGH Ra 2021/11/0001, `ECLI:AT:VWGH:2022:RA2021110001.L02`).
 * Ob die nach § 24 Abs 3 Z 1 angeordnete Nachschulung die Probezeit verlängert: nicht geklärt (nicht behauptet).
-* Wann die Behörde entzieht (§ 24 Abs 1, § 7): Eingabe. Das Vorgehen nach § 24 Abs 3 im Übrigen: spätere Pakete.
+* Wann die Behörde entzieht (§ 24 Abs 1, § 7): Eingabe. Das Vorgehen nach § 24 Abs 3 im Übrigen: `FSG/Massnahmen24`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
