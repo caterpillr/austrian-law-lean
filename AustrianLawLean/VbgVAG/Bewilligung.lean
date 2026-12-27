@@ -69,11 +69,10 @@ Keine Befunde über den Wortlaut hinaus.
 
 ## Nicht modelliert
 
-* § 1 (Geltungsbereich, Ausnahmen wie Glücksspielwesen), § 4 (Auskunft); §§ 3 und 4 gelten nach § 5 Abs 2 auch bei fremder
-  Bewilligung.
+* §§ 1 Abs 2 und 3, 4, 5 Abs 3, 4 und 8 Satz 1, 6 und 15 Abs 1 und 5 stehen, soweit modelliert, in `VbgVAG.Verfahren`;
+  § 5 Abs 5, Abs 6 Satz 2 und Abs 7, § 6 Abs 2 Satz 2 und § 15 Abs 2 bis 4 sind dort nicht modelliert. §§ 3 und 4 gelten nach
+  § 5 Abs 2 auch bei fremder Bewilligung.
 * §§ 2, 3, 7, 10 Abs 4 und 5 und 14 Abs 1 lit i und Abs 4 stehen, soweit modelliert, in `VbgVAG.Pflichten`.
-* § 15 (Übergang: frühere Berechtigungen, Lichtspielbewilligungen).
-* § 5 Abs 3 bis 8 (Voraussetzungen, Auflagen, Befristung, Zuständigkeit), § 6 (Sicherheitsleistung).
 * § 9 Abs 4 bis 6 (Verbot wegen strafbarer Vorgänge). Der Inhalt einer Verordnung nach § 9 Abs 3 ist eine Eingabe.
 * §§ 11 bis 13 (Behörden, Mitwirkung, Zwangsgewalt); § 14 Abs 1 im Übrigen und Abs 3; Verjährung (§ 31 VStG) und Tilgung.
 

@@ -9,6 +9,7 @@ import AustrianLawLean.ZPO.DiagrammVerfahrensgang
 import AustrianLawLean.ZPO.DiagrammVerweise
 import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
 import AustrianLawLean.SPG.DiagrammAusweis
+import AustrianLawLean.BMSVG.DiagrammAbfertigung
 import AustrianLawLean.MSchG.DiagrammSchwangerArbeit
 import AustrianLawLean.MSchG.DiagrammElternteilzeit
 import AustrianLawLean.ARG.DiagrammSonntagsarbeit
@@ -98,6 +99,7 @@ def beispiele : List (String × Diagramm) :=
     ("urne-zuhause", Bestattung.Diagramm.diagramm),
     ("wahlen-gemeinde", Wahlen.DiagrammGemeinde.diagramm),
     ("polizeikontrolle", SPG.DiagrammAusweis.diagramm),
+    ("abfertigung", BMSVG.DiagrammAbfertigung.diagramm),
     ("schwanger-arbeit", MSchG.DiagrammSchwangerArbeit.diagramm),
     ("elternteilzeit", MSchG.DiagrammElternteilzeit.diagramm),
     ("sonntagsarbeit", ARG.DiagrammSonntagsarbeit.diagramm),
