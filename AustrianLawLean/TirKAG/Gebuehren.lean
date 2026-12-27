@@ -79,6 +79,7 @@ Sätze (Rechnungslegung), Abs 5, 6 und 8.
 @nicht-modelliert 20000190/p41/abs1: Aufzählung der Sondergebühren, ohne Höhe.
 @nicht-modelliert 20000190/p41/abs3: Zulässigkeit des Arzthonorars verweist auf die Abs 4 bis 9.
 @nicht-modelliert 20000190/p41/abs4: Vereinbarung zwischen Ärzten und Träger, Organisationspflicht.
+@nicht-modelliert 20000190/p41/abs5: welche Ärzte ein Honorar verlangen dürfen; Funktionsbezeichnungen ohne Rechenregel.
 @nicht-modelliert 20000190/p41/abs8: Verrechnungsstelle.
 @nicht-modelliert 20000190/p41/abs9: Honorare sind kein Entgelt; die §§ 42 und 43 gelten nicht.
 @nicht-modelliert 20000190/p43/abs1: wer die Gebühren schuldet, wenn kein Dritter leistet; keine Rechenregel.
@@ -98,7 +99,8 @@ open AustrianLawLean.Grundlagen.Fristende
 open AustrianLawLean.Krankenanstalten
 open AustrianLawLean.SKAG.Gebuehren
 
-/-- § 30 und § 44 stehen im Hauptstück C (öffentliche Anstalten); § 59 nennt sie für private nicht. -/
+/-- § 30 und § 44 stehen im Hauptstück C (öffentliche Anstalten); § 59 nennt sie für private nicht.
+@key 20000190/p59/t1 -/
 def nurOeffentlich (art : Anstaltsart) : Bool := art == .oeffentlich
 
 /-- § 59 lit h Satz 3: Auf gemeinnützige private Anstalten sind überdies (unter anderem) die §§ 40a, 41 und 43 anzuwenden.
