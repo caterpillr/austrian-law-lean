@@ -1,4 +1,5 @@
 import AustrianLawLean.VwGVG.Beschwerde
+import AustrianLawLean.BMSVG.KassenZuweisung27a
 import AustrianLawLean.VwGVG.Vorverfahren
 import AustrianLawLean.SPG.Beschwerde
 import AustrianLawLean.VStG.Strafverfahren
@@ -56,12 +57,17 @@ import AustrianLawLean.UStG.Veranlagung
 import AustrianLawLean.BMSVG.Abfertigung
 import AustrianLawLean.BMSVG.KassenAuswahl9
 import AustrianLawLean.BMSVG.AuszahlungFaellig15
+import AustrianLawLean.SchUG.AbschliessendePruefung
+import AustrianLawLean.SchUG.Externistenpruefung
+import AustrianLawLean.SchUG.Fernbleiben
 import AustrianLawLean.SchUG.Gegenstaende
 import AustrianLawLean.SchUG.Schulveranstaltungen
 import AustrianLawLean.SchUG.Widerspruch
 import AustrianLawLean.TNRSG.Jugendliche
 import AustrianLawLean.SchUG.Jahresbeurteilung
+import AustrianLawLean.SchUG.Leistungsniveaus
 import AustrianLawLean.SchUG.Noten
+import AustrianLawLean.SchUG.Schulwechsel
 import AustrianLawLean.SchUG.Wiederholungspruefung
 import AustrianLawLean.FSG.Mehrphasen4a
 import AustrianLawLean.FSG.Gesundheit8
@@ -76,6 +82,10 @@ import AustrianLawLean.KGVG.Verfahren
 import AustrianLawLean.NoeGVG.Verfahren
 import AustrianLawLean.OoeGVG.Verfahren
 import AustrianLawLean.TirKAG.Gebuehren
+import AustrianLawLean.NOeLVBG.Beendigung
+import AustrianLawLean.OoeLVBG.Beendigung
+import AustrianLawLean.SbgLVBG.Beendigung
+import AustrianLawLean.VbgStrG.Pflichten
 
 /-!
 # Fristen im Alltag: die Zeilen der Übersichtsseite
@@ -130,6 +140,7 @@ Keine Rechtsauskunft. Siehe README.
 -/
 
 -- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `wirkt_verlustbestaetigung`, `dauer_passt_spital_tirol`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `dauer_passt_spital_tirol`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -202,6 +213,9 @@ inductive Zeile
   | mieterAufwand
   | vermieterSchaden
   | kuendigungsanfechtung
+  | noeAnfechtung
+  | ooeAnfechtung
+  | sbgAnfechtung
   | urlaubVerjaehrt
   | kuendigungsentschaedigung
   | teilzeitAnkuendigen
@@ -211,6 +225,7 @@ inductive Zeile
   | papamonat
   | abfertigungErklaerung
   | bvKasseBeitritt
+  | bvKasseAufforderung
   | abfertigungTod
   | pflichtteil
   | scheidungVerschulden
@@ -221,6 +236,7 @@ inductive Zeile
   | beihilfeRueckwirkend
   | beihilfeMelden
   | schadenersatz
+  | vbgBauschaden
   | rechnungen
   | allgemeineVerjaehrung
   | jahresabschlussAufstellen
@@ -272,6 +288,10 @@ def dauer : Zeile → Dauer
   | .mietzinsUeberpruefung => .jahre 3
   | .wohnungszusage => .wochen 1
   | .kuendigungsanfechtung => .wochen 2
+  | .noeAnfechtung => .monate 1
+  | .ooeAnfechtung => .monate 6
+  | .sbgAnfechtung => .monate 6
+  | .vbgBauschaden => .jahre 2
   | .urlaubVerjaehrt => .jahre 2
   | .kuendigungsentschaedigung => .monate 6
   | .teilzeitAnkuendigen => .monate 3
@@ -322,6 +342,7 @@ def dauer : Zeile → Dauer
   | .papamonat => .monate 3
   | .abfertigungErklaerung => .monate 6
   | .bvKasseBeitritt => .monate 6
+  | .bvKasseAufforderung => .monate 3
   | .abfertigungTod => .monate 3
   | .aufteilung => .jahre 1
   | .betretungsverbot => .wochen 2
@@ -345,6 +366,7 @@ inductive Zusatz
 def zusatz : Zeile → Zusatz
   | .gewaehrleistungWare | .gewaehrleistungImmobilie | .gewaehrleistungSonstige => .danach (.monate 3)
   | .pflichtteil | .schadenersatz => .hoechstens (.jahre 30)
+  | .vbgBauschaden => .danach (.jahre 1)
   | .scheidungVerschulden => .hoechstens (.jahre 10)
   | _ => .keiner
 
@@ -379,6 +401,8 @@ inductive Beginn
   | mietzinsvereinbarung
   | zusage
   | zugangKuendigung
+  | zugangBeendigung
+  | kenntnisEintritt
   | urlaubsjahrEnde
   | anspruchErhebbar
   | kenntnisTatsachen
@@ -404,6 +428,7 @@ inductive Beginn
   | ablaufBefundfrist
   | erteilung
   | aufforderungPraemie
+  | zusendungSchreibenKasse
   | mahnung
   | ablehnung
   | faelligkeit
@@ -441,7 +466,9 @@ def beginn : Zeile → Beginn
   | .mieterKuendigung => .kuendigungstermin
   | .mietzinsUeberpruefung => .mietzinsvereinbarung
   | .wohnungszusage => .zusage
-  | .kuendigungsanfechtung => .zugangKuendigung
+  | .kuendigungsanfechtung | .sbgAnfechtung => .zugangKuendigung
+  | .noeAnfechtung | .ooeAnfechtung => .zugangBeendigung
+  | .vbgBauschaden => .kenntnisEintritt
   | .urlaubVerjaehrt => .urlaubsjahrEnde
   | .kuendigungsentschaedigung => .anspruchErhebbar
   | .teilzeitAnkuendigen => .teilzeitBeginn
@@ -490,6 +517,7 @@ def beginn : Zeile → Beginn
   | .betretungsverbot => .anordnung
   | .abfertigungErklaerung => .endeArbeitsverhaeltnis
   | .bvKasseBeitritt => .beginnErstesArbeitsverhaeltnis
+  | .bvKasseAufforderung => .zusendungSchreibenKasse
   | .abfertigungTod => .todAnwartschaft
   | .beihilfeRueckwirkend => .antragsmonat
   | .beihilfeMelden => .bekanntwerden
@@ -519,6 +547,7 @@ def frei : Zeile → Frei
   | .onlineKauf | .ruecktrittUmstaende | .gewaehrleistungWare | .gewaehrleistungImmobilie | .gewaehrleistungSonstige
   | .mietzinsUeberpruefung | .wohnungszusage | .urlaubVerjaehrt | .pflichtteil | .scheidungVerschulden | .anfechtungIrrtum
   | .schadenersatz | .rechnungen | .allgemeineVerjaehrung => .ohneHeiligabend
+  | .noeAnfechtung | .ooeAnfechtung | .sbgAnfechtung => .ohneHeiligabend
   | .jahresabschlussAufstellen | .jahresabschlussEinreichen => .ohneHeiligabend
   | .mieterKuendigung => .keine
   | .arbeitnehmerveranlagung | .kreditRuecktritt | .kuendigungsentschaedigung => .nichtErfasst
@@ -527,9 +556,11 @@ def frei : Zeile → Frei
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
   | .betretungsverbot | .beihilfeRueckwirkend | .vorlaeufigerFuehrerschein | .verlustBestaetigung | .weiterfahrenBefristung | .gutachtenAlter => .keine
   | .abfertigungErklaerung | .bvKasseBeitritt | .abfertigungTod => .ohneHeiligabend
+  | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod => .ohneHeiligabend
+  | .betretungsverbot | .beihilfeRueckwirkend | .vorlaeufigerFuehrerschein | .weiterfahrenBefristung | .gutachtenAlter => .keine
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol => .offen
+  | .lenkerauskunft | .abschleppen | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -812,6 +843,7 @@ theorem dauer_passt_vertrag :
 theorem wirkt_abfertigung :
     BMSVG.Abfertigung.weiterveranlagtWeilFristVersaeumt argKalender ⟨2027, 1, 11⟩ ((dauer .abfertigungErklaerung).ab ⟨2027, 1, 11⟩) none = .nein ∧
     BMSVG.KassenAuswahl9.beitrittsfristEnde ⟨2027, 1, 11⟩ = (dauer .bvKasseBeitritt).ab ⟨2027, 1, 11⟩ ∧
+    BMSVG.KassenZuweisung27a.aufforderungsFristEnde ⟨2027, 1, 11⟩ none = (dauer .bvKasseAufforderung).ab ⟨2027, 1, 11⟩ ∧
     BMSVG.AuszahlungFaellig15.anspruchRechtzeitig argKalender ⟨2027, 1, 12⟩ ((dauer .abfertigungTod).ab ⟨2027, 1, 12⟩) true = .ja ∧
     BMSVG.AuszahlungFaellig15.anspruchRechtzeitig argKalender ⟨2027, 1, 12⟩
       (Datum.ofTag (((dauer .abfertigungTod).ab ⟨2027, 1, 12⟩).toTag + 1)) true = .nein := by
@@ -1226,6 +1258,30 @@ theorem frei_passt_nachhol_privat :
 /-- Umsatzsteuer-Voranmeldung für Jänner 2027: der 15. Tag des zweitfolgenden Monats, Montag, 15. März 2027 (§ 21 Abs 1 UStG). -/
 theorem beispiel_voranmeldung : (UStG.Veranlagung.faelligkeitstag 2027 1).toTag = tagNr 2027 3 15 := by decide +kernel
 
+/-- Vertragsbedienstete in Niederösterreich (§ 61 Abs 3, § 63 Abs 6), Oberösterreich (§ 51 Abs 6) und Salzburg (§ 66 Abs 4, mit
+    Personalvertretungsgesetz): Bei Zugang am 12. Jänner 2027 ist der letzte Tag der Frist die Dauer der Tabelle. -/
+theorem dauer_passt_vertragsbedienstete_laender :
+    NOeLVBG.Beendigung.anfechtungsEnde ⟨2027, 1, 12⟩ = some (.am ((dauer .noeAnfechtung).ab ⟨2027, 1, 12⟩).toTag) ∧
+    OoeLVBG.Beendigung.klageEnde false ⟨2027, 1, 12⟩ ⟨2027, 3, 31⟩ = some (.am ((dauer .ooeAnfechtung).ab ⟨2027, 1, 12⟩).toTag) ∧
+    SbgLVBG.Beendigung.anfechtungsEnde true ⟨2027, 1, 12⟩ = some (.am ((dauer .sbgAnfechtung).ab ⟨2027, 1, 12⟩).toTag) := by
+  decide +kernel
+
+/-- Dieselben Fristen, wenn sie rechnerisch am 24. Dezember 2026 enden: Er bleibt der letzte Tag. -/
+theorem frei_passt_vertragsbedienstete_laender :
+    NOeLVBG.Beendigung.anfechtungsEnde ⟨2026, 11, 24⟩ = (frei .noeAnfechtung).nachHeiligabend.map .am ∧
+    OoeLVBG.Beendigung.klageEnde false ⟨2026, 6, 24⟩ ⟨2026, 9, 30⟩ = (frei .ooeAnfechtung).nachHeiligabend.map .am ∧
+    SbgLVBG.Beendigung.anfechtungsEnde true ⟨2026, 6, 24⟩ = (frei .sbgAnfechtung).nachHeiligabend.map .am ∧
+    (frei .vbgBauschaden).nachHeiligabend = none := by decide +kernel
+
+/-- Vorarlberg § 38 Abs 7: Bei Kenntnis am 12. Jänner 2027 ist die Geltendmachung am 12. Jänner 2029 rechtzeitig, am 16. nicht mehr;
+    die Festsetzung ist binnen eines Jahres nach der Geltendmachung zu beantragen (Satz 2). -/
+theorem dauer_passt_vbgBauschaden :
+    VbgStrG.Pflichten.bauEntschaedigungRechtzeitig {} ⟨2027, 1, 12⟩ ((dauer .vbgBauschaden).ab ⟨2027, 1, 12⟩) = some .ja ∧
+    VbgStrG.Pflichten.bauEntschaedigungRechtzeitig {} ⟨2027, 1, 12⟩ ⟨2029, 1, 16⟩ = some .nein ∧
+    (zusatz .vbgBauschaden).nach = some (.jahre 1) ∧
+    VbgStrG.Enteignung.festsetzungRechtzeitig {} VbgStrG.Pflichten.ab2014 ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = some .ja ∧
+    VbgStrG.Enteignung.festsetzungRechtzeitig {} VbgStrG.Pflichten.ab2014 ⟨2027, 3, 1⟩ ⟨2028, 3, 3⟩ = some .nein := by decide +kernel
+
 /-! ## Ein Beispiel je Lebensbereich -/
 
 /-- Die Lebensbereiche der Seite. -/
@@ -1363,6 +1419,42 @@ theorem schulpruefungen_hinweis :
     [5, 6].map (fun t => SchUG.Wiederholungspruefung.wiederholungsterminErlaubt false ⟨2027, 9, 7⟩ ⟨2027, 9, 7⟩ ⟨2027, 10, t⟩) = [.ja, .nein] ∧
     [12, 13].map (fun t => SchUG.Wiederholungspruefung.wiederholungsterminErlaubt false ⟨2027, 9, 14⟩ ⟨2027, 9, 14⟩ ⟨2027, 10, t⟩) = [.ja, .nein] ∧
     SchUG.Noten.notenAufVerlangen true true = .ja ∧ SchUG.Noten.notenAufVerlangen true false = .offen := by
+  decide +kernel
+
+/-- **Satz:** Die Hinweise zum Schulwechsel und zu den Leistungsniveaus: Antrag für das höhere Niveau 2027 in Burgenland, Niederösterreich und Wien sicher bis Freitag,
+    4. Juni, sonst bis Freitag, 11. Juni. Anmeldung zur Aufnahmsprüfung nach der Bekanntgabe am Mittwoch, 22. September 2027, bis Montag, 27. September. In die
+    Polytechnische Schule bis Freitag, 31. Dezember 2027. Ausgleichsprüfung bis Dienstag, 30. November 2027. -/
+theorem schulwechsel_hinweise :
+    (TNRSG.Jugendliche.alleLaender.map fun bl => (SchUG.Leistungsniveaus.antragsschluss bl 2027).frueh) =
+      TNRSG.Jugendliche.alleLaender.map (fun bl => if bl = .burgenland ∨ bl = .niederoesterreich ∨ bl = .wien then tagNr 2027 6 4 else tagNr 2027 6 11) ∧
+    SchUG.Leistungsniveaus.anmeldeschluss false ⟨2027, 9, 22⟩ = .am (tagNr 2027 9 27) ∧
+    SchUG.Schulwechsel.polytechnischeNochMoeglich 2027 ⟨2027, 12, 31⟩ = .ja ∧ SchUG.Schulwechsel.polytechnischeNochMoeglich 2027 ⟨2028, 1, 3⟩ = .nein ∧
+    SchUG.Schulwechsel.ausgleichspruefungRechtzeitig false ⟨2027, 9, 6⟩ ⟨2027, 11, 30⟩ = .ja ∧
+    SchUG.Schulwechsel.ausgleichspruefungRechtzeitig false ⟨2027, 9, 6⟩ ⟨2027, 12, 1⟩ = .nein := by
+  decide +kernel
+
+/-- **Satz:** Die Hinweise zur Matura und zum häuslichen Unterricht: Für eine Prüfung am Mittwoch, 22. September 2027, Antrag bis Mittwoch, 25. August. Höchstens drei
+    Wiederholungen. Die Prüfung nach häuslichem Unterricht 2027 in Burgenland, Niederösterreich und Wien sicher bis Freitag, 17. September, sonst bis Freitag, 24. September. -/
+theorem matura_hinweise :
+    SchUG.AbschliessendePruefung.antragsschluss ⟨2027, 9, 22⟩ = .am (tagNr 2027 8 25) ∧
+    SchUG.AbschliessendePruefung.zuzulassen .erstmalsHaupttermin false = .ja ∧
+    [0, 1, 2, 3].map (fun n => SchUG.AbschliessendePruefung.nochmals ⟨2027, 9, 22⟩ { SchUG.AbschliessendePruefung.beispielVerlauf with wiederholt := n }) =
+      [.ja, .ja, .ja, .nein] ∧
+    (TNRSG.Jugendliche.alleLaender.map fun bl => (SchUG.Externistenpruefung.endeZweiteWoche bl 2027).frueh) =
+      TNRSG.Jugendliche.alleLaender.map (fun bl => if bl = .burgenland ∨ bl = .niederoesterreich ∨ bl = .wien then tagNr 2027 9 17 else tagNr 2027 9 24) := by
+  decide +kernel
+
+/-- **Satz:** Der Hinweis zum unentschuldigten Fehlen: Wer an einer mittleren oder höheren Schule sechs Schultage hintereinander, sechs einzelne Schultage oder 31 Stunden
+    unentschuldigt fehlt und auf die Aufforderung nicht binnen einer Woche antwortet, gilt als abgemeldet; Schulpflichtige nie. Ab 1. September 2027 muss die Antwort eine
+    Rechtfertigung angeben, und auch das freiwillige zehnte oder elfte Schuljahr ist erfasst. -/
+theorem fernbleiben_hinweis :
+    SchUG.Fernbleiben.abgemeldetAm ⟨2027, 3, 1⟩ false true false { zusammenhaengend := 6 } = true ∧
+    SchUG.Fernbleiben.abgemeldetAm ⟨2027, 3, 1⟩ false true false { zusammenhaengend := 1, nichtZusammenhaengend := 6 } = true ∧
+    SchUG.Fernbleiben.abgemeldetAm ⟨2027, 3, 1⟩ false true false { zusammenhaengend := 1, stunden := 31 } = true ∧
+    SchUG.Fernbleiben.abgemeldetAm ⟨2027, 3, 1⟩ false true false { zusammenhaengend := 6, mitteilungBinnenWoche := true } = false ∧
+    SchUG.Fernbleiben.abgemeldetAm ⟨2027, 3, 1⟩ true true false { zusammenhaengend := 6 } = false ∧
+    SchUG.Fernbleiben.abgemeldetAm ⟨2027, 9, 1⟩ false true false { zusammenhaengend := 6, mitteilungBinnenWoche := true } = true ∧
+    [(⟨2027, 8, 31⟩ : Grundlagen.Datum), ⟨2027, 9, 1⟩].map (SchUG.Fernbleiben.abgemeldetAm · false false true { zusammenhaengend := 6 }) = [false, true] := by
   decide +kernel
 
 /-- **Satz:** Die Hinweise zum Fahrtgeld: Schulfahrtbeihilfe für das Schuljahr 2025/26 bis Mittwoch, 30. Juni 2027, Fahrtenbeihilfe für Lehrlinge

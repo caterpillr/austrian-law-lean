@@ -23,10 +23,10 @@ open SchUG.Aufsteigen in
     **Antwort:** Ja, nach § 25 Abs 2 SchUG; ohne diese Feststellung der Klassenkonferenz wäre er
     nicht berechtigt. -/
 theorem ein_nicht_genuegend_aufsteigen :
-    (aufsteigen { form := .sekundar }
+    (aufsteigen { form := .sekundar, sonderfall := .keiner }
       [pg "Deutsch" .gut, pg "Mathematik" .nichtGenuegend, pg "Englisch" .genuegend] true).berechtigt?
       = some true ∧
-    (aufsteigen { form := .sekundar }
+    (aufsteigen { form := .sekundar, sonderfall := .keiner }
       [pg "Deutsch" .gut, pg "Mathematik" .nichtGenuegend, pg "Englisch" .genuegend] false).berechtigt?
       = some false := by
   decide

@@ -90,6 +90,7 @@ inductive Staat where
   | schweden
   | schweiz
   | senegal
+  | serbienUndMontenegro
   | seychellen
   | singapur
   | slowakei
@@ -140,7 +141,7 @@ structure Vertrag where
   eingeschraenkt : Bool
   deriving DecidableEq, Repr
 
-/-- Die 279 Einträge, nach Staat und Spalte geordnet. -/
+/-- Die 283 Einträge, nach Staat und Spalte geordnet. -/
 def vertraege : List Vertrag := [
   ⟨.afghanistan, .flug, 10011337, "BGBl. Nr. 129/1960", false, false⟩,
   ⟨.aegypten, .flug, 10012059, "BGBl. Nr. 185/1991", false, false⟩,
@@ -322,18 +323,21 @@ def vertraege : List Vertrag := [
   ⟨.russland, .flug, 10005748, "BGBl. Nr. 307/1990", false, false⟩,
   ⟨.russland, .flug, 10011399, "BGBl. Nr. 295/1968", false, false⟩,
   ⟨.russland, .flug, 10012303, "BGBl. Nr. 935/1993", false, false⟩,
+  ⟨.russland, .flug, 20008396, "BGBl. III Nr. 123/2013", false, false⟩,
   ⟨.russland, .gueterStrasse, 10011443, "BGBl. Nr. 453/1973", false, true⟩,
   ⟨.russland, .schiff, 10011314, "BGBl. Nr. 4/1958", false, false⟩,
   ⟨.saudiArabien, .flug, 10011959, "BGBl. Nr. 195/1990", false, false⟩,
   ⟨.schweden, .flug, 10011267, "BGBl. Nr. 113/1950", false, false⟩,
   ⟨.schweiz, .bahn, 10003878, "BGBl. Nr. 268/1957", false, false⟩,
   ⟨.schweiz, .bus, 10011229, "BGBl. Nr. 284/1937", false, false⟩,
+  ⟨.schweiz, .bus, 10011230, "BGBl. Nr. 285/1937", true, false⟩,
   ⟨.schweiz, .bus, 10011326, "BGBl. Nr. 123/1959", false, false⟩,
   ⟨.schweiz, .flug, 10011264, "BGBl. Nr. 49/1950", false, false⟩,
   ⟨.schweiz, .flug, 10012102, "BGBl. Nr. 171/1992", false, false⟩,
   ⟨.schweiz, .flug, 10012103, "BGBl. Nr. 172/1992", true, false⟩,
   ⟨.schweiz, .flug, 10012853, "BGBl. III Nr. 121/1998", true, false⟩,
   ⟨.schweiz, .flug, 20009627, "BGBl. III Nr. 158/2016", true, false⟩,
+  ⟨.schweiz, .flug, 20012155, "BGBl. III Nr. 1/2023", true, false⟩,
   ⟨.schweiz, .flug, 20013218, "BGBl. III Nr. 87/2026", true, false⟩,
   ⟨.schweiz, .gueterStrasse, 10011229, "BGBl. Nr. 284/1937", false, false⟩,
   ⟨.schweiz, .gueterStrasse, 10011326, "BGBl. Nr. 123/1959", false, false⟩,
@@ -341,6 +345,7 @@ def vertraege : List Vertrag := [
   ⟨.schweiz, .sonstiges, 10005475, "BGBl. Nr. 380/1980", false, false⟩,
   ⟨.schweiz, .sonstiges, 10011534, "BGBl. Nr. 186/1981", false, false⟩,
   ⟨.senegal, .flug, 10011800, "BGBl. Nr. 110/1988", false, false⟩,
+  ⟨.serbienUndMontenegro, .sonstiges, 20004167, "BGBl. III Nr. 82/2005", false, false⟩,
   ⟨.seychellen, .flug, 10011596, "BGBl. Nr. 449/1985", false, false⟩,
   ⟨.singapur, .flug, 10011505, "BGBl. Nr. 504/1978", false, false⟩,
   ⟨.slowakei, .bahn, 10011371, "BGBl. Nr. 41/1964", false, false⟩,
