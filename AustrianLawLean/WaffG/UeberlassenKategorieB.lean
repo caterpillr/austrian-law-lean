@@ -215,7 +215,7 @@ theorem waffg_pistole_bekommen :
     { mitBesitzkarte with waffenverbot := true }.darfPistole = nein ∧ { mitBesitzkarte with verbot11a := offen }.darfPistole = offen ∧
     { mitBesitzkarte with papier := .jagdkarte, alter := 18 }.darfMunition false = ja ∧ { mitBesitzkarte with papier := .jagdkarte, alter := 17 }.darfMunition false = nein ∧ { mitBesitzkarte with papier := .jagdkarte, waffenverbot := true }.darfMunition false = nein ∧
     { mitBesitzkarte with papier := .jagdkarte, alter := 17, ausnahme := some .jagd }.darfMunition true = offen ∧ { mitBesitzkarte with papier := .jagdkarte, alter := 17, ausnahme := some .jagd }.darfMunition false = nein ∧
-    { mitBesitzkarte with papier := .keines }.darfMunition true = nein := by
+    { mitBesitzkarte with papier := .keines }.darfMunition true = nein ∧ { mitBesitzkarte with papier := .nurKategorieC }.darfMunition true = ja ∧ { mitBesitzkarte with papier := .nurKategorieC }.darfMunition false = nein := by
   decide
 
 /-- Befund: Mit einer Jagdkarte bekommt man Pistolenmunition, aber keine Pistole. -/

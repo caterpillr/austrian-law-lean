@@ -256,6 +256,7 @@ inductive Gruppe where
   deriving DecidableEq, Repr
 
 /-- § 35 Abs 1 mit § 47 Abs 4b und 4c: Ab welchem Alter besteht Anspruch auf die Waffenbesitzkarte für Kategorie C?
+    * @key p47/abs4b/satz1
     * @key p47/abs4b/z1
     * @key p47/abs4b/z2
     * @key p47/abs4b/z3
@@ -349,7 +350,7 @@ theorem waffg_c_papier :
 /-- Befund: Unter 18 genügt die Jagdkarte nicht, es braucht ab 16 eine eigene Bewilligung der Behörde. Ein Waffenverbot geht jedem Papier vor. -/
 theorem waffg_c_verbote :
     { mitJagdkarte with alter := 18 }.darfErwerben = ja ∧ { mitJagdkarte with alter := 17 }.darfErwerben = nein ∧ { mitJagdkarte with alter := 17 }.darfBekommen .inOesterreich = nein ∧ { mitJagdkarte with alter := 17 }.darfFuehren .sonst = nein ∧
-    { mitJagdkarte with alter := 16, ausnahme := some .jagd }.darfErwerben = ja ∧ { ohnePapier with alter := 16, ausnahme := some .sport }.darfErwerben = ja ∧ { mitJagdkarte with alter := 15, ausnahme := some .jagd }.darfErwerben = nein ∧
+    { mitJagdkarte with alter := 16, ausnahme := some .jagd }.darfErwerben = ja ∧ { ohnePapier with alter := 16, ausnahme := some .sport }.darfErwerben = ja ∧ { ohnePapier with alter := 17, ausnahme := some .sport }.darfErwerben = ja ∧ { ohnePapier with alter := 18 }.darfErwerben = nein ∧ { mitJagdkarte with alter := 15, ausnahme := some .jagd }.darfErwerben = nein ∧
     { mitJagdkarte with waffenverbot := true }.darfErwerben = nein ∧ { mitJagdkarte with waffenverbot := true, darfBehalten := true }.darfBesitzen = nein ∧ { mitJagdkarte with verbot11a := ja }.darfErwerben = nein ∧ { mitJagdkarte with verbot11a := offen }.darfErwerben = offen := by
   decide
 
@@ -357,7 +358,7 @@ theorem waffg_c_verbote :
 theorem waffg_c_schuetzen :
     { ohnePapier with alter := 18, schuetze := true, bestaetigt := true }.darfErwerben = ja ∧ { ohnePapier with alter := 17, schuetze := true, bestaetigt := true }.darfErwerben = nein ∧
     { ohnePapier with schuetze := true }.darfErwerben = nein ∧ { ohnePapier with bestaetigt := true }.darfErwerben = nein ∧ { ohnePapier with schuetze := true, bestaetigt := true, waffenverbot := true }.darfErwerben = nein ∧
-    { ohnePapier with schuetze := true, bestaetigt := true }.darfBekommen .inOesterreich = ja := by
+    { ohnePapier with schuetze := true, bestaetigt := true }.darfBekommen .inOesterreich = ja ∧ { ohnePapier with alter := 17, schuetze := true, bestaetigt := true }.schuetzeOhnePapier = false := by
   decide
 
 /-- Befund: Sportschützen und Soldaten im Dienstverhältnis haben schon ab 18 Anspruch auf die Waffenbesitzkarte für Kategorie C, wenn sie verlässlich sind und eine Rechtfertigung haben. -/
@@ -433,16 +434,17 @@ theorem waffg_jagdkarte_weg :
     nochErlaubt .abgelaufen ⟨2027, 1, 31⟩ ⟨2028, 7, 31⟩ none false = ja ∧ nochErlaubt .abgelaufen ⟨2027, 1, 31⟩ ⟨2028, 8, 1⟩ none false = nein ∧
     nochErlaubt .entzogen ⟨2027, 1, 15⟩ ⟨2027, 4, 15⟩ none false = ja ∧ nochErlaubt .entzogen ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ none false = nein ∧
     nochErlaubt .entzogen ⟨2027, 2, 1⟩ ⟨2027, 5, 3⟩ none false = ja ∧ nochErlaubt .entzogen ⟨2027, 2, 1⟩ ⟨2027, 5, 4⟩ none false = nein ∧
-    nochErlaubt .abgelaufen ⟨2025, 1, 1⟩ ⟨2026, 12, 1⟩ none false = offen ∧ nochErlaubt .abgelaufen ⟨2026, 4, 28⟩ ⟨2029, 1, 2⟩ none false = nein ∧ nochErlaubt .abgelaufen ⟨2027, 1, 31⟩ ⟨2030, 1, 1⟩ none true = ja := by
+    nochErlaubt .abgelaufen ⟨2025, 1, 1⟩ ⟨2026, 12, 1⟩ none false = offen ∧ nochErlaubt .entzogen ⟨2026, 4, 27⟩ ⟨2026, 12, 1⟩ none false = offen ∧ nochErlaubt .abgelaufen ⟨2026, 4, 28⟩ ⟨2029, 1, 2⟩ none false = nein ∧ nochErlaubt .abgelaufen ⟨2027, 1, 31⟩ ⟨2030, 1, 1⟩ none true = ja := by
   decide +kernel
 
-/-- Befund: Ein rechtzeitiger Antrag erlaubt den Besitz bis zur Entscheidung. Nach einer Abweisung bleiben zwei Wochen ab Rechtskraft. Kam sie früh, ist offen, ob die 18 oder drei Monate weiterlaufen. -/
+/-- Befund: Ein rechtzeitiger Antrag erlaubt den Besitz bis zur Entscheidung. Nach einer Abweisung bleiben zwei Wochen ab Rechtskraft. Kam sie früh, ist offen, ob die 18 oder drei Monate weiterlaufen. Endet eine Frist am 24. Dezember, ist der nächste Werktag `offen`. -/
 theorem waffg_jagdkarte_antrag :
     nochErlaubt .entzogen ⟨2027, 1, 15⟩ ⟨2027, 9, 1⟩ (some (⟨2027, 4, 15⟩, .laeuft)) false = ja ∧ nochErlaubt .entzogen ⟨2027, 1, 15⟩ ⟨2027, 9, 1⟩ (some (⟨2027, 4, 16⟩, .laeuft)) false = nein ∧
     nochErlaubt .entzogen ⟨2027, 1, 15⟩ ⟨2027, 9, 20⟩ (some (⟨2027, 4, 1⟩, .bewilligt)) false = ja ∧
     nochErlaubt .entzogen ⟨2027, 1, 15⟩ ⟨2027, 9, 15⟩ (some (⟨2027, 4, 1⟩, .abgewiesen ⟨2027, 9, 1⟩)) false = ja ∧ nochErlaubt .entzogen ⟨2027, 1, 15⟩ ⟨2027, 9, 16⟩ (some (⟨2027, 4, 1⟩, .abgewiesen ⟨2027, 9, 1⟩)) false = nein ∧
     nochErlaubt .entzogen ⟨2027, 1, 15⟩ ⟨2027, 9, 10⟩ (some (⟨2027, 4, 16⟩, .abgewiesen ⟨2027, 9, 1⟩)) false = nein ∧
-    nochErlaubt .abgelaufen ⟨2027, 1, 31⟩ ⟨2027, 9, 15⟩ (some (⟨2027, 4, 1⟩, .abgewiesen ⟨2027, 9, 1⟩)) false = ja ∧ nochErlaubt .abgelaufen ⟨2027, 1, 31⟩ ⟨2027, 9, 16⟩ (some (⟨2027, 4, 1⟩, .abgewiesen ⟨2027, 9, 1⟩)) false = offen := by
+    nochErlaubt .abgelaufen ⟨2027, 1, 31⟩ ⟨2027, 9, 15⟩ (some (⟨2027, 4, 1⟩, .abgewiesen ⟨2027, 9, 1⟩)) false = ja ∧ nochErlaubt .abgelaufen ⟨2027, 1, 31⟩ ⟨2027, 9, 16⟩ (some (⟨2027, 4, 1⟩, .abgewiesen ⟨2027, 9, 1⟩)) false = offen ∧
+    nochErlaubt .entzogen ⟨2027, 9, 24⟩ ⟨2028, 3, 10⟩ (some (⟨2027, 12, 27⟩, .abgewiesen ⟨2028, 3, 1⟩)) false = offen ∧ nochErlaubt .entzogen ⟨2027, 1, 15⟩ ⟨2027, 12, 27⟩ (some (⟨2027, 4, 1⟩, .abgewiesen ⟨2027, 12, 10⟩)) false = offen := by
   decide +kernel
 
 end AustrianLawLean.WaffG.GewehreKategorieC
