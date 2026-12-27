@@ -28,6 +28,9 @@ Zitate (wörtlich, Auszüge in „…“):
   dann gewährt werden, wenn vor der Errichtung des Wohnhauses über Antrag des Bauorganisators (Abs. 1 Z 9) seitens des Landes Kärnten eine
   Zusage der grundsätzlichen Förderungsbereitschaft erfolgt ist.“; „Die Zusage darf nur erteilt werden, wenn die Voraussetzungen des Abs. 1 Z
   1, 2, 3, 4, 7, 8, 10, 11 und 12 und die Anforderungen der Richtlinien erfüllt sind.“
+* **§ 22 Abs 2 letzter Satz:** „Werden Förderungsansuchen nicht spätestens innerhalb von drei Jahren nach dem festgesetzten Termin für die
+  Vollendung des Bauvorhabens gestellt, verliert die Zusage ihre Gültigkeit.“
+* **§ 5 Z 20 (`LKT40019910`):** „als Ersterwerb: der erstmalige Eigentumserwerb von Wohnraum direkt vom Errichter“.
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -42,13 +45,16 @@ Abgefragt am 27. Dezember 2026 (siehe `KtnWBFG.Mietwohnbau`): kein Rechtssatz zu
 
 ## Befunde
 
-* **Die fünf Jahre gelten nur für Eigenheime** (`bewilligung_nur_eigenheim`): Bei Eigentumswohnungen ist eine ältere Baubewilligung kein
+* **Die fünf Jahre gelten nicht für Eigentumswohnungen** (`bewilligung_nicht_bei_wohnung`): Dort ist eine ältere Baubewilligung kein
   Hindernis.
-* **Ein Getilgter Kredit beendet den Zuschuss** (`zuschuss_endet`): Schon die vollständige Tilgung (Z 5), ebenso jede Überlassung oder
+* **Ein getilgter Kredit beendet den Zuschuss** (`zuschuss_endet`): Schon die vollständige Tilgung (Z 5), ebenso jede Überlassung oder
   Übertragung, beendet ihn, gleich ob dort noch gewohnt wird.
 
 ## Lesarten
 
+* Z 6 nennt „Eigenheimen“; die Einleitung des Abs 1 nennt die Eigenheime im Gruppenwohnbau eigens, und § 5 Z 1 zählt sie zum Gruppenwohnbau aus
+  Eigenheimen. Ob Z 6 auch für sie gilt, ist offen (`bewilligungW`).
+* Die Zusage gilt, wenn das Ansuchen bis zum dritten Jahrestag des Vollendungstermins gestellt wird.
 * Die fünf Jahre (Z 6) zählen ab dem Tag der Baubewilligung bis zum Tag des Antrags; am fünften Jahrestag ist die Voraussetzung noch erfüllt.
 * Z 12 („die förderbare Nutzfläche § 15 Abs. 3 entspricht“) ist nicht gerechnet: Der Wortlaut lässt offen, was entsprechen heißt. Er ist die
   Eingabe `foerderflaecheEntspricht`.
@@ -56,12 +62,13 @@ Abgefragt am 27. Dezember 2026 (siehe `KtnWBFG.Mietwohnbau`): kein Rechtssatz zu
 
 ## Nicht modelliert
 
+* § 2 Abs 3 (Förderantrag, gesicherte Finanzierung) und § 43 Abs 1 (kein Baubeginn vor Annahme der Zusicherung): als erfüllt angenommen.
 * Die Richtlinien nach § 22 Abs 3 (Höchstpreis, Förderungsausmaß) als Zahlen; sie sind Eingaben.
 * § 22 Abs 1 Z 1 außer dem Verweis auf das Gesetz und die Richtlinien.
 * § 9 Abs 1 (Höhe und Voraussetzungen der Zuschüsse nach den Richtlinien).
 -/
 
--- Modultabelle: §§ 9 Abs 2, 22 K-WBFG 2017 (Ersterwerb, Annuitätenzuschüsse) | `bewilligung_nur_eigenheim`, `zuschuss_endet`
+-- Modultabelle: §§ 9 Abs 2, 22 K-WBFG 2017 (Ersterwerb, Annuitätenzuschüsse) | `bewilligung_nicht_bei_wohnung`, `zuschuss_endet`
 
 namespace AustrianLawLean.KtnWBFG.Ersterwerb
 
@@ -84,6 +91,8 @@ structure Kauf where
   objekt : Objekt
   /-- Tag des Förderungsantrags. -/
   antrag : Datum
+  /-- § 5 Z 20: erstmaliger Eigentumserwerb direkt vom Errichter. -/
+  vomErrichter : Bool
   /-- § 50 Abs 5: Zusage der Förderungsbereitschaft nach dem alten Gesetz, vor dem 1. Jänner 2018. -/
   alteZusage : Bool
   /-- Z 2: die Käuferin ist Eigentümerin oder Miteigentümerin der Bauliegenschaft. -/
@@ -116,6 +125,8 @@ structure Kauf where
   foerderflaecheEntspricht : Wertung
   /-- Abs 2: Zusage der Förderungsbereitschaft vor der Errichtung. -/
   zusage : Bool
+  /-- Abs 2 letzter Satz: der mit der Zusage festgesetzte Termin für die Vollendung. -/
+  vollendungstermin : Datum
   deriving Repr
 
 /-- § 22 Abs 1 Z 6: liegt die Baubewilligung beim Antrag nicht länger als fünf Jahre zurück? -/
@@ -124,15 +135,24 @@ def bewilligungJung (bewilligung antrag : Datum) : Bool := Datum.le antrag (Datu
 /-- § 22 Abs 2: Ist eine Zusage vor der Errichtung nötig? -/
 def zusageNoetig (objekt : Objekt) (wohnungen : Nat) : Bool := decide (objekt = .gruppenwohnbau) || decide (2 < wohnungen)
 
-/-- Die feststehenden Voraussetzungen (ohne die Wertungen und die Person). -/
+/-- § 22 Abs 2 letzter Satz: Die Zusage gilt noch, wenn das Ansuchen spätestens drei Jahre nach dem festgesetzten Vollendungstermin gestellt wird. -/
+def zusageGilt (vollendungstermin antrag : Datum) : Bool := Datum.le antrag (Datum.plusJahre vollendungstermin 3)
+
+/-- § 22 Abs 1 Z 6: die Fünfjahresgrenze. Beim Eigenheim im Gruppenwohnbau ist offen, ob sie gilt (Lesart, siehe Kopf). -/
+def bewilligungW (objekt : Objekt) (bewilligung antrag : Datum) : Wertung :=
+  match objekt with
+  | .eigenheim => Wertung.ofBool (bewilligungJung bewilligung antrag)
+  | .gruppenwohnbau => if bewilligungJung bewilligung antrag then .ja else .offen
+  | .eigentumswohnung => .ja
+
+/-- Die feststehenden Voraussetzungen (ohne die Wertungen, die Person und Z 6). -/
 def tatsachen (k : Kauf) (haushalt : Nat) : Bool :=
-  k.eigentumAnLiegenschaft && k.keineOeffentlichenMittel && k.abschnittEins
+  k.vomErrichter && k.eigentumAnLiegenschaft && k.keineOeffentlichenMittel && k.abschnittEins
   && decide (k.flaecheM2 ≤ ersterwerbNutzflaecheGrenzeM2 haushalt)
-  && (!decide (k.objekt = .eigenheim) || bewilligungJung k.baubewilligung k.antrag)
   && (!decide (2 < k.wohnungen) || k.barrierefrei)
   && decide (k.preisJeM2 ≤ k.hoechstPreisJeM2)
   && k.verkaeuferBefugtUndEigentuemer && k.preisartZulaessig && k.vertragVorgelegt
-  && (!zusageNoetig k.objekt k.wohnungen || k.zusage)
+  && (!zusageNoetig k.objekt k.wohnungen || (k.zusage && zusageGilt k.vollendungstermin k.antrag))
 
 /-- § 22: Ergebnis für die Förderung des Ersterwerbs. `none`: altes Recht (Antrag vor 2018 oder alte Zusage). Die Kürzung bei der
     Einkommensüberschreitung (§ 5a) kommt von der Person (`KtnWBFG.Foerderungswerber.ausgang`); ein feststehender Mangel des Kaufs geht vor offenen
@@ -142,7 +162,8 @@ def ersterwerb (g : Grenzen) (p : Person) (k : Kauf) : Option Ausgang :=
   else some (
     if tatsachen k p.haushalt = false then .versagt
     else
-      match ausgang g p, Wertung.und k.konsumentenschutz k.foerderflaecheEntspricht with
+      match ausgang g p, Wertung.und (bewilligungW k.objekt k.baubewilligung k.antrag)
+        (Wertung.und k.konsumentenschutz k.foerderflaecheEntspricht) with
       | .versagt, _ => .versagt
       | _, .nein => .versagt
       | _, .offen => .offen
@@ -176,10 +197,10 @@ def rueckzuerstattenWegenKuendigung (gekuendigt : Bool) (monatlich seit : Nat) :
 
 /-- Eine Eigentumswohnung mit 100 m² von 2026, alles erfüllt. -/
 def beispielKauf : Kauf :=
-  { objekt := .eigentumswohnung, antrag := ⟨2026, 5, 4⟩, alteZusage := false, eigentumAnLiegenschaft := true, keineOeffentlichenMittel := true,
+  { objekt := .eigentumswohnung, antrag := ⟨2026, 5, 4⟩, vomErrichter := true, alteZusage := false, eigentumAnLiegenschaft := true, keineOeffentlichenMittel := true,
     abschnittEins := true, flaecheM2 := 100, baubewilligung := ⟨2015, 1, 1⟩, wohnungen := 8, barrierefrei := true, preisJeM2 := 400000,
     hoechstPreisJeM2 := 400000, verkaeuferBefugtUndEigentuemer := true, preisartZulaessig := true, vertragVorgelegt := true,
-    konsumentenschutz := .ja, foerderflaecheEntspricht := .ja, zusage := true }
+    konsumentenschutz := .ja, foerderflaecheEntspricht := .ja, zusage := true, vollendungstermin := ⟨2025, 1, 1⟩ }
 
 example : ersterwerb geltend beispielPerson beispielKauf = some (.gefoerdert 0) := by decide +kernel
 example : ersterwerb geltend beispielPersonCentUeber beispielKauf = some (.gefoerdert 25) := by decide +kernel
@@ -198,6 +219,13 @@ example : ersterwerb geltend beispielPerson { beispielKauf with zusage := false,
     some (.gefoerdert 0) := by decide +kernel
 example : ersterwerb geltend beispielPerson { beispielKauf with konsumentenschutz := .offen } = some .offen := by decide +kernel
 example : ersterwerb geltend beispielPerson { beispielKauf with foerderflaecheEntspricht := .nein } = some .versagt := by decide +kernel
+example : ersterwerb geltend beispielPerson { beispielKauf with vomErrichter := false } = some .versagt := by decide +kernel
+/-- Zusage: Vollendungstermin 4. Mai 2023, Antrag am 4. Mai 2026 noch rechtzeitig, bei Termin 3. Mai 2023 nicht mehr. -/
+example : ersterwerb geltend beispielPerson { beispielKauf with vollendungstermin := ⟨2023, 5, 4⟩ } = some (.gefoerdert 0) ∧
+    ersterwerb geltend beispielPerson { beispielKauf with vollendungstermin := ⟨2023, 5, 3⟩ } = some .versagt := by decide +kernel
+example : ersterwerb geltend beispielPerson { beispielKauf with objekt := .gruppenwohnbau, baubewilligung := ⟨1980, 1, 1⟩ } = some .offen ∧
+    ersterwerb geltend beispielPerson { beispielKauf with objekt := .gruppenwohnbau, baubewilligung := ⟨2024, 1, 1⟩ } =
+      some (.gefoerdert 0) := by decide +kernel
 /-- Eigenheim: Bewilligung am 4. Mai 2021, Antrag am 4. Mai 2026 noch innerhalb, am 5. Mai 2026 nicht mehr. -/
 example : bewilligungJung ⟨2021, 5, 4⟩ ⟨2026, 5, 4⟩ = true ∧ bewilligungJung ⟨2021, 5, 4⟩ ⟨2026, 5, 5⟩ = false := by decide
 example : einzustellen ⟨true, false, false, false, false, false⟩ = false := by decide
@@ -209,16 +237,16 @@ example : rueckzuerstattenWegenKuendigung true 10000 7 = 70000 ∧ rueckzuerstat
 
 /-! ## Sätze -/
 
-/-- § 22 Abs 1 Z 6 gilt nur für Eigenheime: Bei jedem anderen Objekt hängt das Ergebnis nicht vom Tag der Baubewilligung ab. -/
-theorem bewilligung_nur_eigenheim (g : Grenzen) (p : Person) (k : Kauf) (d : Datum) (h : k.objekt ≠ .eigenheim) :
+/-- § 22 Abs 1 Z 6: Bei Eigentumswohnungen hängt das Ergebnis nicht vom Tag der Baubewilligung ab. -/
+theorem bewilligung_nicht_bei_wohnung (g : Grenzen) (p : Person) (k : Kauf) (d : Datum) (h : k.objekt = .eigentumswohnung) :
     ersterwerb g p { k with baubewilligung := d } = ersterwerb g p k := by
-  have ht : tatsachen { k with baubewilligung := d } p.haushalt = tatsachen k p.haushalt := by
-    simp [tatsachen, h]
-  simp [ersterwerb, ht]
+  obtain ⟨objekt, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩ := k
+  subst h
+  rfl
 
 example : ersterwerb geltend beispielPerson { beispielKauf with baubewilligung := ⟨1980, 1, 1⟩ } =
     ersterwerb geltend beispielPerson beispielKauf :=
-  bewilligung_nur_eigenheim _ _ _ _ (by decide)
+  bewilligung_nicht_bei_wohnung _ _ _ _ rfl
 
 /-- § 9 Abs 2 Z 5: Ein zur Gänze getilgter Kredit beendet den Zuschuss, gleich was sonst gilt. -/
 theorem zuschuss_endet (z : Zuschuss) (h : z.kreditGetilgt = true ∨ z.anderenUeberlassen = true ∨ z.eigentumUebertragen = true) :

@@ -40,7 +40,7 @@ Abgefragt am 27. Dezember 2026 (`Vwgh`, `Lvwg`, `Justiz`; siehe `KtnWBFG.Mietwoh
 ## Befunde
 
 * **Bei der Miete gibt es keine Toleranz beim Einkommen** (`miete_ohne_toleranz`): § 5a Abs 1 nennt nur Eigentum (II. Abschnitt), Ersterwerb
-  (IV.) und Sanierung. Wer die Einkommensgrenze um einen Cent überschreitet, kann eine geförderte Eigentumswohnung noch mit Kürzung bekommen,
+  (IV.) und Sanierung. Wer die Einkommensgrenze um einen Cent überschreitet, kann eine Förderung für den Kauf einer neuen Wohnung noch mit Kürzung bekommen,
   eine geförderte Mietwohnung nach § 20 Abs 3 aber nicht (ohne Ausnahme nach Abs 4 und 5).
 * **Ausnahmen nur vom Einkommen und von der Staatsbürgerschaft** (`ausnahme_nie_bedarf`): Abs 4 und 5 erlauben das Absehen nur von lit e und f
   (Abs 5 nur von lit e); Bedarf, Nutzungsabsicht und Aufgabe der alten Wohnung bleiben nötig.
@@ -180,24 +180,27 @@ theorem miete_ohne_toleranz :
     ausgang geltend beispielPersonCentUeber = .gefoerdert 25 ∧
     vermietungZulaessig geltend beispielPersonCentUeber beispielKeine = .nein := by decide
 
-/-- § 20 Abs 4 und 5: Fehlt der nachgewiesene Bedarf, ist die Vermietung mit keiner Ausnahme zulässig. -/
-theorem ausnahme_nie_bedarf (g : Grenzen) (p : Person) (a : Ausnahmen) (h : p.bedarf = .nein) :
+/-- § 20 Abs 4 und 5: Fehlt der Bedarf, die Nutzungsabsicht oder die Verpflichtung zur Aufgabe der alten Wohnung, ist die Vermietung mit
+    keiner Ausnahme zulässig. -/
+theorem ausnahme_nie_bedarf (g : Grenzen) (p : Person) (a : Ausnahmen)
+    (h : p.bedarf = .nein ∨ p.hauptwohnsitzAbsicht = .nein ∨ p.altwohnungAufgabe = false) :
     vermietungZulaessig g p a = .nein := by
-  have hp : persoenlicheWertung p = .nein := by
-    unfold persoenlicheWertung
-    rw [h]
-    cases p.volljaehrigOderAusnahme <;> cases p.hauptwohnsitzAbsicht <;> rfl
   have hb : ∀ e f, beguenstigt g e f p = .nein := by
     intro e f
-    unfold beguenstigt
-    rw [hp]
-    cases (p.altwohnungAufgabe && (f || p.staatsbuergerOderGleichgestellt)
-      && (e || decide (p.einkommenCent ≤ hoechstEinkommenCent g p.haushalt))) <;> rfl
+    unfold beguenstigt persoenlicheWertung
+    rcases h with h | h | h <;> rw [h]
+    · cases p.volljaehrigOderAusnahme <;> cases p.hauptwohnsitzAbsicht <;>
+        cases (p.altwohnungAufgabe && (f || p.staatsbuergerOderGleichgestellt)
+          && (e || decide (p.einkommenCent ≤ hoechstEinkommenCent g p.haushalt))) <;> rfl
+    · cases p.volljaehrigOderAusnahme <;> cases p.bedarf <;>
+        cases (p.altwohnungAufgabe && (f || p.staatsbuergerOderGleichgestellt)
+          && (e || decide (p.einkommenCent ≤ hoechstEinkommenCent g p.haushalt))) <;> rfl
+    · cases p.volljaehrigOderAusnahme <;> cases p.bedarf <;> cases p.hauptwohnsitzAbsicht <;> rfl
   unfold vermietungZulaessig
   rw [hb false false, hb true true, hb true false]
   cases abs4 a <;> cases a.ersatzwohnung <;> rfl
 
 example : vermietungZulaessig geltend { beispielPerson with bedarf := .nein } beispielLeerstand = .nein :=
-  ausnahme_nie_bedarf _ _ _ rfl
+  ausnahme_nie_bedarf _ _ _ (Or.inl rfl)
 
 end AustrianLawLean.KtnWBFG.Vergabe

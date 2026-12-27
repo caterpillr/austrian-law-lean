@@ -10,6 +10,8 @@ Fassung: RIS, Landesrecht Kärnten, K-WBFG 2017 (Gesetzesnummer 20000312), Fassu
 `LKT40014405`, ab 10. Dezember 2019), § 29 (`LKT40011849`, 2018). Quelle: RIS, CC BY 4.0.
 
 Zitate (wörtlich aus den geltenden Fassungen, Auszüge in „…“):
+* **§ 1 Abs 2 Z 11 (`LKT40019908`, Auszug):** „eine Förderung für die Installation von eigenständigen mit fossilen Brennstoffen betriebenen
+  Heizungssystemen ist ab 1. Jänner 2025 unzulässig“.
 * **§ 25 Abs 1:** „wenn die zu fördernden Objekte überwiegend zu privaten Wohnzwecken genutzt werden und die Bestimmungen dieses Gesetzes und
   die in den Richtlinien (§§ 28, 30) festgesetzten Voraussetzungen erfüllt sind.“
 * **§ 25 Abs 2 Z 8:** „Erwerb von Bestandsobjekten mit höchstens zwei Wohnungen, insbesondere wenn das Förderobjekt in Siedlungsschwerpunkten
@@ -58,7 +60,7 @@ zum K-WBFG); siehe auch `KtnWBFG.Mietwohnbau`. Kein Rechtssatz.
 
 * **Die 20 Jahre gelten nicht für alles** (`alter_ausnahmen`): Barrierefreiheit und Behinderung, Fernwärme, allgemeine Sanierung, Sanierung im
   mehrgeschossigen Wohnbau und alternative Mobilität brauchen keine alte Baubewilligung; alternative Energiequellen fünf Jahre seit der
-  Bauvollendung.
+  Bauvollendung; seit 2023 auch Schäden nach dem Katastrophenfondsgesetz (ohne Schneedruck und Hagel).
 * **Seit 2023 keine 200-m²-Grenze** (`flaeche_200_bis_2022`): Eine Wohnung mit 201 m² wurde bis Ende 2022 versagt und wird seit 2023 nicht mehr
   an der Fläche versagt.
 * **Vor Ende 2019 galt die Energieberatung als Voraussetzung** (`beratung_bis_2019`): Ab 10. Dezember 2019 nur noch, wenn die Richtlinien sie
@@ -73,6 +75,8 @@ zum K-WBFG); siehe auch `KtnWBFG.Mietwohnbau`. Kein Rechtssatz.
 
 ## Nicht modelliert
 
+* Die allgemeinen Voraussetzungen § 2 Abs 3 (Förderantrag, gesicherte Finanzierung) und § 43 Abs 1 (kein Baubeginn vor Annahme der
+  Zusicherung, mit Ausnahmen): Das Modell nimmt sie als erfüllt an; `ja` sagt nur, dass die gerechneten Voraussetzungen nicht entgegenstehen.
 * Die Richtlinien nach § 28 Abs 1, die Förderhöhe, die Einkommensgrenze des § 28 Abs 1 Z 2 und die Kürzung nach § 5a für Maßnahmen nach § 25 Abs 2
   Z 8 (§ 5a Abs 1; siehe `KtnWBFG.Foerderungswerber`): Ob die Person begünstigt ist, ist Eingabe.
 * § 30 (Impulsprogramme, außer Kraft mit Ablauf des 31. Dezember 2024): Das Modell rechnet die Regelförderung; Vorhaben aus einem Impulsprogramm
@@ -127,15 +131,19 @@ inductive Werber where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 27: Darf der Antragsteller die Förderung bekommen? `inWohnung`: die Maßnahmen liegen innerhalb der Wohnung. -/
+/-- § 27 mit § 25 Abs 2 Z 8: Darf der Antragsteller die Förderung bekommen? Der Erwerb eines Bestandsobjekts wird nur begünstigten Personen
+    gefördert (wer begünstigt ist, ist durch die Wahl von `beguenstigtePerson` vorausgesetzt). `inWohnung`: die Maßnahmen liegen innerhalb der
+    Wohnung. -/
 def werberErlaubt (w : Werber) (b : Bereich) (inWohnung : Bool) : Bool :=
-  match w with
-  | .eigentuemer => true
-  | .bauberechtigter => true
-  | .verwalter => true
-  | .wohnungsinhaber => inWohnung
-  | .beguenstigtePerson => decide (b = .erwerbBestand)
-  | .sonstige => false
+  if b = .erwerbBestand then decide (w = .beguenstigtePerson)
+  else
+    match w with
+    | .eigentuemer => true
+    | .bauberechtigter => true
+    | .verwalter => true
+    | .wohnungsinhaber => inWohnung
+    | .beguenstigtePerson => false
+    | .sonstige => false
 
 /-- Ein Sanierungsvorhaben. -/
 structure Vorhaben where
@@ -175,6 +183,8 @@ structure Vorhaben where
   flaecheM2 : Nat
   /-- § 26 Abs 1 Z 4: Erhaltung und Verbesserung der Bausubstanz, energieeffizient (Wertung). -/
   bausubstanz : Wertung
+  /-- § 1 Abs 2 Z 11: Einbau eines eigenständigen, mit fossilen Brennstoffen betriebenen Heizungssystems. -/
+  fossileHeizung : Bool
   /-- § 26 Abs 1 Z 5: Durchführung durch befugte Unternehmer. -/
   befugteUnternehmer : Bool
   /-- § 26 Abs 1 Z 7: mit Flächenwidmungs- und Bebauungsplänen vereinbar. -/
@@ -223,6 +233,7 @@ def tatsachen (f : Fassung) (v : Vorhaben) : Bool :=
   && v.befugteUnternehmer && v.widmungVereinbar
   && (!v.vermietung || v.mietzinsBegrenzt)
   && beratungErfuellt f v
+  && (!v.fossileHeizung || Datum.lt v.antrag ⟨2025, 1, 1⟩)
 
 /-- §§ 25 bis 27: darf gefördert werden? `none`: Antrag vor 2018. -/
 def foerderfaehig (v : Vorhaben) : Option Wertung :=
@@ -250,7 +261,7 @@ def beispielVorhaben : Vorhaben :=
   { bereich := .waermeschutz, werber := .eigentuemer, inWohnung := false, antrag := ⟨2026, 5, 4⟩, baubewilligung := ⟨1980, 3, 1⟩,
     vollendung := ⟨1982, 6, 1⟩, alternativeEnergie := false, behinderungOderPflege := false, fernwaerme := false, katastrophenschaden := false,
     ueberwiegendPrivat := true, wohnungen := 1, siedlungsschwerpunkt := false, energetisch := true, abschnittEins := true, hauptwohnsitz := true,
-    betreuungOderHeim := false, flaecheM2 := 150, bausubstanz := .ja, befugteUnternehmer := true, widmungVereinbar := true, vermietung := false,
+    betreuungOderHeim := false, flaecheM2 := 150, bausubstanz := .ja, fossileHeizung := false, befugteUnternehmer := true, widmungVereinbar := true, vermietung := false,
     mietzinsBegrenzt := false, beratungDurchgefuehrt := false, energierelevant := true, richtlinienVerzicht := false,
     richtlinienVerlangenBeratung := false }
 
@@ -281,6 +292,12 @@ example : foerderfaehig { beispielVorhaben with bereich := .erwerbBestand, werbe
 example : foerderfaehig { beispielVorhaben with vermietung := true } = some .nein ∧
     foerderfaehig { beispielVorhaben with vermietung := true, mietzinsBegrenzt := true } = some .ja := by decide +kernel
 example : foerderfaehig { beispielVorhaben with bausubstanz := .offen } = some .offen := by decide +kernel
+/-- Ein neuer Ölkessel: bis Ende 2024 kein Hindernis, ab 2025 unzulässig. -/
+example : foerderfaehig { beispielVorhaben with bereich := .haustechnik, fossileHeizung := true, antrag := ⟨2024, 12, 31⟩ } = some .ja ∧
+    foerderfaehig { beispielVorhaben with bereich := .haustechnik, fossileHeizung := true, antrag := ⟨2025, 1, 1⟩ } = some .nein := by
+  decide +kernel
+example : werberErlaubt .eigentuemer .erwerbBestand false = false ∧ werberErlaubt .beguenstigtePerson .erwerbBestand false = true := by
+  decide
 example : foerderfaehig { beispielVorhaben with befugteUnternehmer := false } = some .nein ∧
     foerderfaehig { beispielVorhaben with widmungVereinbar := false } = some .nein ∧
     foerderfaehig { beispielVorhaben with abschnittEins := false } = some .nein := by decide +kernel
