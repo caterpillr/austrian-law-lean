@@ -2399,6 +2399,7 @@ import AustrianLawLean.Fragen.SchulAufsteigen
 import AustrianLawLean.Fragen.Schulden
 import AustrianLawLean.Fragen.Schule
 import AustrianLawLean.Fragen.SchulfahrtSchulbuecher
+import AustrianLawLean.Fragen.SchulLeben
 import AustrianLawLean.Fragen.SchulMatura
 import AustrianLawLean.Fragen.SchulNebengesetze
 import AustrianLawLean.Fragen.SchulNoten
@@ -4320,7 +4321,9 @@ import AustrianLawLean.SchUG.AbschliessendePruefung
 import AustrianLawLean.SchUG.Aufnahme
 import AustrianLawLean.SchUG.Aufsteigen
 import AustrianLawLean.SchUG.AufsteigenSonderfaelle
+import AustrianLawLean.SchUG.Ausschluss
 import AustrianLawLean.SchUG.AusserordentlicheAufnahme
+import AustrianLawLean.SchUG.Eltern
 import AustrianLawLean.SchUG.Externistenpruefung
 import AustrianLawLean.SchUG.Fernbleiben
 import AustrianLawLean.SchUG.Gegenstaende
@@ -4330,9 +4333,13 @@ import AustrianLawLean.SchUG.Leistungsniveaus
 import AustrianLawLean.SchUG.Noten
 import AustrianLawLean.SchUG.Pruefungsbeurteilung
 import AustrianLawLean.SchUG.Rueckwaertsfrist
+import AustrianLawLean.SchUG.Schuelervertretung
 import AustrianLawLean.SchUG.Schuldauer
+import AustrianLawLean.SchUG.Schulalltag
+import AustrianLawLean.SchUG.Schulpartner
 import AustrianLawLean.SchUG.Schulveranstaltungen
 import AustrianLawLean.SchUG.Schulwechsel
+import AustrianLawLean.SchUG.Suspendierung
 import AustrianLawLean.SchUG.Unterricht
 import AustrianLawLean.SchUG.Verstaendigung
 import AustrianLawLean.SchUG.Widerspruch
