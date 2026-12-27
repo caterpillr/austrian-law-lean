@@ -1,6 +1,6 @@
 # BMSVG Paket 4 (§§ 68 bis 72, Anlagen 1 und 2, zwölf Übergangsartikel)
 
-Stand 27. Dezember 2026, Zweig `bmsvg-4`. Noch ohne Review. Kein Gate, kein Vollbau, kein Link-Check der Webseite.
+Stand 27. Dezember 2026, Zweig `bmsvg-4`. Durchsicht siehe unten.
 
 ## Inhalt
 
@@ -80,3 +80,11 @@ die wiederverwendeten Funktionen anderer Module, das mutierte Modul enthält daf
 Geänderte Module mit `--wfail` gebaut. `check_sources.sh --ohne-tests`, `zitate_gate.py` (1500, Bestand
 1581), `test_ris.py`, `test_gesetze.py`, `test_rechtsprechung.py`, `hash_gate.py`, `kernlogik.py` (0 harte
 Verstöße): OK. `zitate.py` mit RIS für die zwei Module und die Fragen: OK.
+
+## Durchsicht
+
+27. Dezember 2026, durch die Hauptsitzung (KI-Agent, kein zweiter Agent, weil das Paket klein ist). Beide Module
+und die zwei neuen Fragen ganz gelesen und mit den im Kopf zitierten Texten der §§ 69 und 70 und des Art. 79
+verglichen; § 46 im RIS gelesen. Keine Einwände. Bestätigt ist die Lücke bei § 46 Abs 2 bis 4 (Weitergelten der
+alten Abfertigung); sie kommt in ein Folgepaket. Nicht nachgeprüft: die Suchen in der Rechtsprechung und die
+Mutation.
