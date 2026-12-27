@@ -31,6 +31,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/BglGVG/Erwerber.lean",
         "AustrianLawLean/BglGVG/Genehmigung.lean"
       ],
       "notiz": "Abs 1 Z 1 bis 4, Abs 2, Abs 3 Z 1, 2, 4, 5"
@@ -47,6 +48,7 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/BglGVG/Auslaender.lean",
+        "AustrianLawLean/BglGVG/Erwerber.lean",
         "AustrianLawLean/BglGVG/Genehmigung.lean"
       ],
       "notiz": "Abs 1 Z 1, 2, 3, 5 bis 10 (Auszug), Abs 2"
@@ -234,7 +236,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/BglGVG/Verfahren.lean"
+        "AustrianLawLean/BglGVG/Verfahren.lean",
+        "AustrianLawLean/BglGVG/Zwangsversteigerung.lean"
       ]
     },
     {
@@ -304,7 +307,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/BglGVG/Auslaender.lean"
+        "AustrianLawLean/BglGVG/Auslaender.lean",
+        "AustrianLawLean/BglGVG/Erwerber.lean"
       ]
     },
     {
