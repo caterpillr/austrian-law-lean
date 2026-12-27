@@ -166,7 +166,7 @@ theorem unterhaltsrente_2023_besondere_erhoehung :
     anpassen 133770 1058 = 141530 ∧ unterhaltsrenteNeu 133770 1058 (some 7980) = 141750 ∧ (141750 : Nat) ≠ 141530 := by decide
 
 /-- § 6 Z 5 OFG: der bereitgestellte Gesamtbetrag in Cent je Jahr nach der Anmerkung des RIS. 2001: 645 546,61 € (der
-Gesetzesbetrag).
+Gesetzesbetrag). Die Anmerkung steht im Text des RIS nach Z 6, daher der Schlüssel; inhaltlich gehört sie zu Z 5.
 @key 10008113/p6/z6/satz3 -/
 def fondsJahr : Nat → Option Nat
   | 2001 => some 64554661
