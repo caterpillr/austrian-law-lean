@@ -2539,6 +2539,7 @@ import AustrianLawLean.Fragen.Wettbewerb
 import AustrianLawLean.Fragen.Wetten
 import AustrianLawLean.Fragen.WettenBewilligung
 import AustrianLawLean.Fragen.WienerKindergarten
+import AustrianLawLean.Fragen.WienFischereirecht
 import AustrianLawLean.Fragen.WienFischfang
 import AustrianLawLean.Fragen.WildschadenSbgKtnWien
 import AustrianLawLean.Fragen.WildschadenWest
@@ -5875,11 +5876,15 @@ import AustrianLawLean.WrFFG.Besuchspflicht
 import AustrianLawLean.WrFischG.Aufsicht
 import AustrianLawLean.WrFischG.Ausschuss
 import AustrianLawLean.WrFischG.Befugnisse
+import AustrianLawLean.WrFischG.Bewirtschafter
 import AustrianLawLean.WrFischG.Fangregeln
+import AustrianLawLean.WrFischG.Fischereirecht
 import AustrianLawLean.WrFischG.Fischkarte
 import AustrianLawLean.WrFischG.Lizenz
 import AustrianLawLean.WrFischG.Nachbarn
 import AustrianLawLean.WrFischG.Pacht
+import AustrianLawLean.WrFischG.Revierbildung
+import AustrianLawLean.WrFischG.Uebergang
 import AustrianLawLean.WrFwG.Betrieb
 import AustrianLawLean.WrFwG.Mitglieder
 import AustrianLawLean.WRG.Abaenderung21a
