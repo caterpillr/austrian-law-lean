@@ -224,7 +224,8 @@ theorem sbg_gaenzliche_beanspruchung :
     gaenzlichBeansprucht .schulpflicht .ja .nein .nein = .ja ∧ gaenzlichBeansprucht .vorSchulpflicht .ja .nein .nein = .nein := by
   decide +kernel
 
-/-- § 53 Abs 1: Anspruch auf Pflegekarenz; `gaenzlich` für Z 1 aus `gaenzlichBeansprucht`. `none` vor 2016.
+/-- § 53 Abs 1: Anspruch auf Pflegekarenz; `gaenzlich` für Z 1 aus `gaenzlichBeansprucht`. Bei Z 2 ist die häusliche
+Umgebung als gegeben angenommen. `none` vor 2016.
 
 @key 20000153/p53/abs1 -/
 def pflegekarenz (stichtag : Datum) (f : StmkGVBG.Teilzeit.Pflegefall) (haushalt : Bool) (gaenzlich : Wertung) :

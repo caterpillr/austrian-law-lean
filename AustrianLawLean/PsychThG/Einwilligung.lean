@@ -52,7 +52,8 @@ zu den hier modellierten Regeln kein Rechtssatz.
 ## Befunde
 
 * **Ein Kind, das die Behandlung versteht, entscheidet selbst.** § 46 Abs 2 wendet § 173 ABGB an: Ist die oder der Minderjährige
-  behandlungsbezogen entscheidungsfähig, genügt die Zustimmung der Eltern nie (`kind_faehig_ohne_eigene_einwilligung`); ab 14
+  behandlungsbezogen entscheidungsfähig, genügt die Zustimmung der Eltern ohne seine eigene Einwilligung nicht, außer bei
+  Gefahr in Verzug (`kind_faehig_ohne_eigene_einwilligung`); ab 14
   wird die Fähigkeit im Zweifel vermutet (`vermutung_ab_14`).
 * **Ohne umfassende Aufklärung zählt keine Einwilligung** (`ohne_aufklaerung_nie`), weder die der Eltern (Abs 3) noch die eigene
   (Abs 4). Anders ist es nur bei Gefahr in Verzug und wenn das Gericht bei Uneinigkeit entschieden oder die Einwilligung ersetzt

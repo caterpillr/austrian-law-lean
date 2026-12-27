@@ -262,7 +262,7 @@ inductive Pflegefall where
   deriving DecidableEq, Repr
 
 /-- § 31 Abs 1: Besteht der Anspruch auf Pflegekarenz? `haushalt` und `gaenzlich` (Abs 3 für Z 1, `gaenzlichBeansprucht`) gelten, wo der Text sie
-verlangt. Dienstliche Interessen nennt der Text nicht. `none` vor dem 16. Juni 2023.
+verlangt. Bei Z 2 prüft das Modell die häusliche Umgebung nicht eigens, sie ist als gegeben angenommen. Dienstliche Interessen nennt der Text nicht. `none` vor dem 16. Juni 2023.
 
 @key 20001642/p31/abs1 -/
 def pflegekarenz (stichtag : Datum) (f : Pflegefall) (haushalt : Bool) (gaenzlich : Wertung) : Option Wertung :=
