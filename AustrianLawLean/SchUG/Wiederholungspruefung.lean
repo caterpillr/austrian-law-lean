@@ -78,11 +78,11 @@ open AustrianLawLean.SchUG.Aufsteigen (Note)
 /-- Ein „Nicht genügend“ im Jahreszeugnis. -/
 structure Fuenfer where
   /-- Fach mit Leistungsniveaus, beurteilt nach dem höheren. -/
-  hoeheresNiveau : Bool := false
+  hoeheresNiveau : Bool
   /-- Die Note stammt aus einer Nachtragsprüfung. -/
-  ausNachtragspruefung : Bool := false
+  ausNachtragspruefung : Bool
   /-- Die Note steht dem geplanten Übertritt in eine andere Schulart oder dem Abschluss der 8. Schulstufe entgegen. -/
-  hindertUebertritt : Bool := true
+  hindertUebertritt : Bool
   deriving DecidableEq, Repr
 
 /-- Klassen, soweit § 23 Abs 1 sie unterscheidet. -/
@@ -294,6 +294,9 @@ def Vorausantrag.erlaubt (tag : Datum) (a : Vorausantrag) : Wertung :=
 
 /-! ### Sätze -/
 
+/-- Beispiel: ein „Nicht genügend“ in einem Fach ohne Leistungsniveaus, nicht aus einer Nachtragsprüfung, das auch einen Übertritt hindert. -/
+def beispielFuenfer : Fuenfer := ⟨false, false, true⟩
+
 /-- **Herbst 2027:** In Burgenland, Niederösterreich und Wien sind die Wiederholungsprüfungen am 6. und 7. September, sonst am 13. und 14. September. Mit Beschluss der Schule sind sie am Donnerstag und Freitag davor. -/
 theorem wiederholungspruefung_herbst_2027 :
     pruefungstage .wien 2027 .keiner = [⟨2027, 9, 6⟩, ⟨2027, 9, 7⟩] ∧ pruefungstage .tirol 2027 .keiner = [⟨2027, 9, 13⟩, ⟨2027, 9, 14⟩] ∧
@@ -304,38 +307,38 @@ theorem wiederholungspruefung_herbst_2027 :
 
 /-- **Drei Fünfer sind zu viele,** außer höchstens zwei davon stehen einem geplanten Übertritt entgegen. -/
 theorem hoechstens_zwei :
-    zulassung .andere false false [{}] = .ja ∧ zulassung .andere false false [{}, {}] = .ja ∧
-    zulassung .andere false false [{}, {}, {}] = .zuVieleFuenfer ∧ zulassung .andere false true [{}, {}, {}] = .zuVieleFuenfer ∧
-    zulassung .andere false true [{}, {}, { hindertUebertritt := false }] = .nurFuerUebertritt ∧
-    zulassung .andere false false [{}, {}, { hindertUebertritt := false }] = .zuVieleFuenfer ∧
-    zulassung .andere false false [] = .keinFuenfer ∧ zulassung .grundschule false false [{}] = .nichtInDieserKlasse ∧
-    zulassung .sonderschuleKlassenlehrer false false [{}] = .nichtInDieserKlasse ∧
-    zulassung .semestrierteOberstufe false false [{}] = .nichtInDieserKlasse := by decide
+    zulassung .andere false false [beispielFuenfer] = .ja ∧ zulassung .andere false false [beispielFuenfer, beispielFuenfer] = .ja ∧
+    zulassung .andere false false [beispielFuenfer, beispielFuenfer, beispielFuenfer] = .zuVieleFuenfer ∧ zulassung .andere false true [beispielFuenfer, beispielFuenfer, beispielFuenfer] = .zuVieleFuenfer ∧
+    zulassung .andere false true [beispielFuenfer, beispielFuenfer, { beispielFuenfer with hindertUebertritt := false }] = .nurFuerUebertritt ∧
+    zulassung .andere false false [beispielFuenfer, beispielFuenfer, { beispielFuenfer with hindertUebertritt := false }] = .zuVieleFuenfer ∧
+    zulassung .andere false false [] = .keinFuenfer ∧ zulassung .grundschule false false [beispielFuenfer] = .nichtInDieserKlasse ∧
+    zulassung .sonderschuleKlassenlehrer false false [beispielFuenfer] = .nichtInDieserKlasse ∧
+    zulassung .semestrierteOberstufe false false [beispielFuenfer] = .nichtInDieserKlasse := by decide
 
 /-- **Mittelschule:** Ein Fünfer nach dem höheren Leistungsniveau zählt vor der letzten Klasse nicht mit; der Schüler steigt auf und wechselt das Niveau. In der letzten Klasse zählt er. -/
 theorem hoeheres_niveau :
-    zulassung .andere false false [{ hoeheresNiveau := true }] = .keinFuenfer ∧ zulassung .andere true false [{ hoeheresNiveau := true }] = .ja ∧
-    zulassung .andere false false [{}, {}, { hoeheresNiveau := true }] = .ja ∧ zulassung .andere true false [{}, {}, { hoeheresNiveau := true }] = .zuVieleFuenfer := by decide
+    zulassung .andere false false [{ beispielFuenfer with hoeheresNiveau := true }] = .keinFuenfer ∧ zulassung .andere true false [{ beispielFuenfer with hoeheresNiveau := true }] = .ja ∧
+    zulassung .andere false false [beispielFuenfer, beispielFuenfer, { beispielFuenfer with hoeheresNiveau := true }] = .ja ∧ zulassung .andere true false [beispielFuenfer, beispielFuenfer, { beispielFuenfer with hoeheresNiveau := true }] = .zuVieleFuenfer := by decide
 
 /-- **Nach einer Nachtragsprüfung** gibt es in diesem Fach keine Wiederholungsprüfung mehr. -/
 theorem nach_nachtragspruefung (l : Bool) (z : Zulassung) (f : Fuenfer) (h : f.ausNachtragspruefung = true) : fachMoeglich l z f = .nein := by
   simp [fachMoeglich, h, ofBool, und]
 
-example : fachMoeglich false .ja {} = .ja ∧ fachMoeglich false .ja { ausNachtragspruefung := true } = .nein ∧
-    fachMoeglich false .ja { hoeheresNiveau := true } = .nein ∧ fachMoeglich false .nurFuerUebertritt {} = .ja ∧
-    fachMoeglich false .nurFuerUebertritt { hindertUebertritt := false } = .nein ∧ fachMoeglich false .zuVieleFuenfer {} = .nein ∧
-    fachMoeglich false .nichtInDieserKlasse {} = .nein ∧ fachMoeglich false .keinFuenfer {} = .nein ∧
-    fachMoeglich false .offen {} = .offen ∧ fachMoeglich false .offen { hindertUebertritt := false } = .nein := by decide
+example : fachMoeglich false .ja beispielFuenfer = .ja ∧ fachMoeglich false .ja { beispielFuenfer with ausNachtragspruefung := true } = .nein ∧
+    fachMoeglich false .ja { beispielFuenfer with hoeheresNiveau := true } = .nein ∧ fachMoeglich false .nurFuerUebertritt beispielFuenfer = .ja ∧
+    fachMoeglich false .nurFuerUebertritt { beispielFuenfer with hindertUebertritt := false } = .nein ∧ fachMoeglich false .zuVieleFuenfer beispielFuenfer = .nein ∧
+    fachMoeglich false .nichtInDieserKlasse beispielFuenfer = .nein ∧ fachMoeglich false .keinFuenfer beispielFuenfer = .nein ∧
+    fachMoeglich false .offen beispielFuenfer = .offen ∧ fachMoeglich false .offen { beispielFuenfer with hindertUebertritt := false } = .nein := by decide
 
 /-- **Volksschule:** Drei Fünfer, zwei davon hindern den Übertritt: Ob § 23 Abs 2 hier eine Wiederholungsprüfung erlaubt, ist offen. In der semestrierten Oberstufe gibt es stattdessen Semesterprüfungen. -/
 theorem uebertritt_aus_der_volksschule_offen :
-    zulassung .grundschule false true [{}, {}, { hindertUebertritt := false }] = .offen ∧
-    zulassung .sonderschuleKlassenlehrer false true [{}, {}, { hindertUebertritt := false }] = .offen ∧
-    zulassung .andere false true [{}, { hindertUebertritt := false }, { hindertUebertritt := false }] = .nurFuerUebertritt ∧
-    zulassung .grundschule false true [{}, {}] = .nichtInDieserKlasse ∧
-    zulassung .semestrierteOberstufe false true [{}, {}, { hindertUebertritt := false }] = .nichtInDieserKlasse ∧
-    zulassung .andere false true [{ hoeheresNiveau := true }, { hoeheresNiveau := true }, { hoeheresNiveau := true, hindertUebertritt := false }] = .nurFuerUebertritt ∧
-    zulassung .andere false true [{ hindertUebertritt := false }, { hindertUebertritt := false }, { hindertUebertritt := false }] = .zuVieleFuenfer := by decide
+    zulassung .grundschule false true [beispielFuenfer, beispielFuenfer, { beispielFuenfer with hindertUebertritt := false }] = .offen ∧
+    zulassung .sonderschuleKlassenlehrer false true [beispielFuenfer, beispielFuenfer, { beispielFuenfer with hindertUebertritt := false }] = .offen ∧
+    zulassung .andere false true [beispielFuenfer, { beispielFuenfer with hindertUebertritt := false }, { beispielFuenfer with hindertUebertritt := false }] = .nurFuerUebertritt ∧
+    zulassung .grundschule false true [beispielFuenfer, beispielFuenfer] = .nichtInDieserKlasse ∧
+    zulassung .semestrierteOberstufe false true [beispielFuenfer, beispielFuenfer, { beispielFuenfer with hindertUebertritt := false }] = .nichtInDieserKlasse ∧
+    zulassung .andere false true [{ beispielFuenfer with hoeheresNiveau := true }, { beispielFuenfer with hoeheresNiveau := true }, { beispielFuenfer with hoeheresNiveau := true, hindertUebertritt := false }] = .nurFuerUebertritt ∧
+    zulassung .andere false true [{ beispielFuenfer with hindertUebertritt := false }, { beispielFuenfer with hindertUebertritt := false }, { beispielFuenfer with hindertUebertritt := false }] = .zuVieleFuenfer := by decide
 
 example : freigegenstaendeErlaubt 1 = true ∧ freigegenstaendeErlaubt 2 = true ∧ freigegenstaendeErlaubt 3 = false ∧ freigegenstaendeErlaubt 0 = false := by decide
 

@@ -211,9 +211,9 @@ structure Fachnote where
   /-- `none`: nicht beurteilt. -/
   note : Option Note
   /-- In einem Fach mit Leistungsniveaus: Wurde nach dem höheren beurteilt? `none`: Fach ohne Niveaus. -/
-  hoeheresNiveau : Option Bool := none
+  hoeheresNiveau : Option Bool
   /-- Berufsschule: Fach mit erweitertem oder vertieftem Angebot, das kein zusätzlicher Pflichtgegenstand ist. -/
-  vertieft : Bool := false
+  vertieft : Bool
   deriving DecidableEq, Repr
 
 /-- § 22 Abs 2 lit g und h, letzter Halbsatz: In einem vertieften Fach der Berufsschule zählt „Befriedigend“ als „Gut“ und „Gut“ als „Sehr gut“. -/

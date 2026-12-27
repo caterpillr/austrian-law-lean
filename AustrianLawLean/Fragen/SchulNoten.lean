@@ -47,7 +47,7 @@ theorem frage_fruehwarnung_volljaehrig :
 
 /-- **Frage:** Ihre Tochter hat im Juni 2027 zwei Fünfer an einem Gymnasium in Tirol. Wann sind die Wiederholungsprüfungen? **Antwort:** Im Regelfall an den ersten beiden Schultagen, also am 13. und 14. September 2027. In Burgenland, Niederösterreich und Wien wäre es der 6. und 7. September. Die Schule kann beschließen, dass sie auch oder nur am Donnerstag und Freitag davor stattfinden. Fragen Sie deshalb vor dem Sommer nach dem genauen Termin. -/
 theorem frage_wiederholungspruefung_wann :
-    Wiederholungspruefung.zulassung .andere false false [{}, {}] = .ja ∧
+    Wiederholungspruefung.zulassung .andere false false [Wiederholungspruefung.beispielFuenfer, Wiederholungspruefung.beispielFuenfer] = .ja ∧
     Wiederholungspruefung.pruefungstage .tirol 2027 .keiner = [⟨2027, 9, 13⟩, ⟨2027, 9, 14⟩] ∧
     Wiederholungspruefung.pruefungstage .wien 2027 .keiner = [⟨2027, 9, 6⟩, ⟨2027, 9, 7⟩] ∧
     Wiederholungspruefung.pruefungstage .tirol 2027 .nurVorher = [⟨2027, 9, 9⟩, ⟨2027, 9, 10⟩] := by
@@ -55,15 +55,15 @@ theorem frage_wiederholungspruefung_wann :
 
 /-- **Frage:** Ihr Sohn hat drei Fünfer im Jahreszeugnis. Darf er in Österreich zur Wiederholungsprüfung antreten? **Antwort:** Nein, im Regelfall sind höchstens zwei erlaubt. Eine Ausnahme gibt es, wenn er in eine andere Schulart wechseln will und nur ein oder zwei der Fünfer dem Wechsel im Weg stehen. Dann darf er in diesen Fächern antreten. -/
 theorem frage_drei_fuenfer :
-    Wiederholungspruefung.zulassung .andere false false [{}, {}, {}] = .zuVieleFuenfer ∧
-    Wiederholungspruefung.zulassung .andere false true [{}, {}, { hindertUebertritt := false }] = .nurFuerUebertritt := by
+    Wiederholungspruefung.zulassung .andere false false [Wiederholungspruefung.beispielFuenfer, Wiederholungspruefung.beispielFuenfer, Wiederholungspruefung.beispielFuenfer] = .zuVieleFuenfer ∧
+    Wiederholungspruefung.zulassung .andere false true [Wiederholungspruefung.beispielFuenfer, Wiederholungspruefung.beispielFuenfer, { Wiederholungspruefung.beispielFuenfer with hindertUebertritt := false }] = .nurFuerUebertritt := by
   decide
 
 /-- **Frage:** Ihre Tochter war lange krank und hat am Dienstag, 1. Juni 2027, die Nachtragsprüfung nicht bestanden. Bekommt sie in Österreich noch eine Chance? **Antwort:** Ja, wenn sie es spätestens am dritten Tag nach der Prüfung beantragt, hier also bis Freitag, 4. Juni. Die Schule muss sie dann innerhalb von zwei Wochen noch einmal antreten lassen. In einer semestrierten Oberstufe gibt es diese Wiederholung nicht. Eine Wiederholungsprüfung im Herbst ist nach einer Nachtragsprüfung ausgeschlossen. -/
 theorem frage_nachtragspruefung_wiederholen :
     Jahresbeurteilung.wiederholungZuzulassen .andere ⟨2027, 6, 1⟩ ⟨2027, 6, 4⟩ = ja ∧ Jahresbeurteilung.wiederholungZuzulassen .andere ⟨2027, 6, 1⟩ ⟨2027, 6, 5⟩ = nein ∧
     Jahresbeurteilung.wiederholungZuzulassen .semestrierteOberstufe ⟨2027, 6, 1⟩ ⟨2027, 6, 4⟩ = nein ∧
-    Wiederholungspruefung.fachMoeglich false .ja { ausNachtragspruefung := true } = nein := by
+    Wiederholungspruefung.fachMoeglich false .ja { Wiederholungspruefung.beispielFuenfer with ausNachtragspruefung := true } = nein := by
   decide +kernel
 
 /-- **Frage:** Ihr Sohn ist in der semestrierten Oberstufe und bessert einen Fünfer mit einer sehr guten Semesterprüfung aus. Kann er in Österreich noch einen Einser bekommen? **Antwort:** Nein, höchstens ein „Befriedigend“. Ausgenommen ist, wer eine Nachtragsprüfung oder praktischen Unterricht ohne eigenes Verschulden versäumt hat. Besteht er die Semesterprüfung in einem Pflichtfach nicht, darf er sie einmal wiederholen. -/
