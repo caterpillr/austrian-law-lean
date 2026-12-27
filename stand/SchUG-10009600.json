@@ -274,7 +274,7 @@
       "bekannt": [
         "NOR40281998"
       ],
-      "notiz": "nur zu BRPG § 7 Abs 4 zitiert (ErläutRV 682 XXV. GP), nicht modelliert",
+      "notiz": "Wiederholung der abschließenden Prüfung gerechnet in SchUG/AbschliessendePruefung, samt der ab 1. 9. 2027 geltenden Fassung des Abs 1 (NOR40281998); zu BRPG § 7 Abs 4 nur zitiert (ErläutRV 682 XXV. GP)",
       "historisch": [
         "NOR40169436"
       ]
@@ -904,6 +904,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/SchUG/AbschliessendePruefung.lean"
+      ],
+      "historisch": [
+        "NOR40196952"
       ]
     },
     {
@@ -974,6 +977,9 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/SchUG/Pruefungsbeurteilung.lean"
+      ],
+      "historisch": [
+        "NOR40275516"
       ]
     },
     {
