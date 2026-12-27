@@ -154,13 +154,19 @@ example : wohnungFlaeche ⟨2026, 1, 1⟩ 2200 false = some true ∧ wohnungFlae
     wohnungFlaeche ⟨2026, 1, 1⟩ 30000 true = some true ∧ wohnungFlaeche ⟨2024, 2, 29⟩ 5000 false = none := by decide
 
 /-- § 34 Abs 1 Z 1: Ist das Gebäude ein Wohnhaus? Nach der Sanierung mindestens die Hälfte der Gesamtnutzfläche zu Wohnzwecken und
-    mindestens die Hälfte der Wohnungen nach Z 2. `none` bei Zusicherung vor März 2024 und für ein Gebäude ohne Nutzfläche. -/
+    mindestens die Hälfte der Wohnungen nach Z 2. `none` bei Zusicherung vor März 2024 und bei unmöglichen Zahlen: keine Nutzfläche, keine
+    Wohnung, mehr Wohnfläche als Gesamtfläche oder mehr Wohnungen nach Z 2 als Wohnungen. -/
 def istWohnhaus (zusicherung : Datum) (wohnflaeche gesamtflaeche wohnungenNachZ2 wohnungen : Nat) : Option Bool :=
-  if Datum.lt zusicherung inkraft2024 || gesamtflaeche == 0 then none
+  if Datum.lt zusicherung inkraft2024 || gesamtflaeche == 0 || wohnungen == 0 || decide (gesamtflaeche < wohnflaeche) ||
+      decide (wohnungen < wohnungenNachZ2) then none
   else some (decide (gesamtflaeche ≤ 2 * wohnflaeche) && decide (wohnungen ≤ 2 * wohnungenNachZ2))
 
 example : istWohnhaus ⟨2026, 1, 1⟩ 50000 100000 5 10 = some true ∧ istWohnhaus ⟨2026, 1, 1⟩ 49999 100000 5 10 = some false ∧
     istWohnhaus ⟨2026, 1, 1⟩ 50000 100000 4 10 = some false ∧ istWohnhaus ⟨2024, 1, 1⟩ 1 1 1 1 = none ∧ istWohnhaus ⟨2026, 1, 1⟩ 0 0 0 0 = none := by decide
+example : istWohnhaus ⟨2026, 1, 1⟩ 100001 100000 5 10 = none ∧ istWohnhaus ⟨2026, 1, 1⟩ 100000 100000 5 10 = some true ∧
+    istWohnhaus ⟨2026, 1, 1⟩ 50000 100000 11 10 = none ∧ istWohnhaus ⟨2026, 1, 1⟩ 50000 100000 10 10 = some true ∧
+    istWohnhaus ⟨2026, 1, 1⟩ 50000 100000 0 0 = none := by decide
+example : istWohnhaus ⟨2024, 3, 1⟩ 1 1 1 1 = some true ∧ istWohnhaus ⟨2024, 2, 29⟩ 1 1 1 1 = none ∧ istWohnhaus ⟨2026, 1, 1⟩ 0 0 0 1 = none := by decide
 
 /-- § 34 Abs 1 Z 9: Gilt die Wohnung am `tag` nach einem nichtrückzahlbaren Beitrag oder Baukostenzuschuss noch als gefördert (15
     Jahre ab `gewaehrt`; am Jahrestag laufen sie noch)? Die beiden Halbsätze gehen auseinander, wenn nur eines von Zeit und

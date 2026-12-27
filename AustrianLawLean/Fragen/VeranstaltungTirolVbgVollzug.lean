@@ -38,16 +38,16 @@ theorem frage_aufsichtsperson :
   decide +kernel
 
 /-- **Frage:** Darf ich bei einem Konzert in Tirol auf einem Platz im Freien die Gesichtsmaske aufsetzen, um nicht erkannt zu werden?
-    **Antwort:** Nein, im Modell: Steht der Zusammenhang mit der Veranstaltung fest und soll die Verhüllung die Wiedererkennung
-verhindern, verbietet § 17 Abs 2 sie. -/
+    **Antwort:** Nein. Wer bei einer Veranstaltung das Gesicht verhüllt, um nicht wiedererkannt zu werden, verstößt gegen das Gesetz
+(§ 17 Abs 2). Das gilt, wenn die Verhüllung mit der Veranstaltung zusammenhängt. -/
 theorem frage_vermummung :
     TirVAG.Pflichten.vermummungVerboten tag true .ja .ja = some .ja := by
   decide +kernel
 
 /-- **Frage:** Die Organe verlangen in Tirol Einsicht in die Unterlagen über meine Veranstaltung (§ 10 Abs 4 lit b). Muss ich sie
 zeigen, wenn ich mich damit selbst der Strafverfolgung aussetzen würde?
-    **Antwort:** Nein, wenn die Gefahr der Strafverfolgung glaubhaft gemacht ist (§ 10 Abs 4). Den Zutritt und die Maßnahmen der
-Organe muss ich trotzdem dulden. -/
+    **Antwort:** Nein, wenn Sie glaubhaft machen, dass Sie sich sonst selbst der Verfolgung aussetzen (§ 10 Abs 4). Den Zutritt und
+die Maßnahmen der Organe müssen Sie trotzdem dulden. -/
 theorem frage_selbstbelastung :
     TirVAG.Pflichten.pflichtNach10 tag .einsicht .ja .ja = some .nein ∧
       TirVAG.Pflichten.pflichtNach10 tag .dulden .ja .ja = some .ja := by
@@ -70,8 +70,8 @@ theorem frage_mehrere_bezirke :
 
 /-- **Frage:** Ich betreibe in Tirol Pferdekutschen. Erfüllt eine Person ohne Führerschein für Pkw die
 Voraussetzungen als Kutscherin, wenn sie vor Dezember 2003 schon 200 Tage im Fahrdienst war?
-    **Antwort:** Ja, im Modell, wenn sie volljährig, entscheidungsfähig und mit Pferden vertraut ist: mehr als 180 Tage vor dem
-Inkrafttreten genügen (§ 33 Abs 8). -/
+    **Antwort:** Ja. Wer mehr als 180 Tage vor dem Inkrafttreten im Fahrdienst war, braucht den Führerschein nicht (§ 33 Abs 8).
+Volljährig, entscheidungsfähig und mit Pferden vertraut muss die Person trotzdem sein. -/
 theorem frage_altfahrer :
     TirVAG.Begriffe.fahrdienstVoraussetzungen tag true
       { volljaehrig := true, entscheidungsfaehig := .ja, lenkberechtigungPkw := false, mitPferdenVertraut := .ja,
@@ -86,8 +86,8 @@ theorem frage_vbg_erwerbsabsicht :
 
 /-- **Frage:** Die Bezirkshauptmannschaft hat in Vorarlberg von mir 1 000 Euro Sicherheit verlangt; die Wiederherstellung kostet 400
 Euro. Werden mehr als 400 Euro davon verwendet?
-    **Antwort:** Nein, im Modell: Verwendet wird nur, was zur Erfüllung der Auflagen zur Wiederherstellung notwendig ist
-(§ 6 Abs 2); der Rest ist zurückzustellen, sobald der Zweck wegfällt. -/
+    **Antwort:** Nein. Verwendet wird nur, was nötig ist, um die Auflagen zur Wiederherstellung zu erfüllen (§ 6 Abs 2). Den Rest
+bekommen Sie zurück, sobald der Zweck weggefallen ist. -/
 theorem frage_vbg_sicherheit :
     VbgVAG.Verfahren.verwendungCent tag 100000 40000 = some 40000 := by
   decide +kernel

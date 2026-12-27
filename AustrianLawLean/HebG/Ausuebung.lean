@@ -250,7 +250,7 @@ def nichtVerschwiegenAm (stichtag : Datum) (o : Offenbarung) : Option Wertung :=
 /-- Ein Plaudern ohne jeden Ausnahmegrund. -/
 def musterOhneGrund : Offenbarung := ⟨false, .nein, false, .nein, .nein, .nein, .nein⟩
 
-theorem entbindung_genuegt (o : Offenbarung) (h : o.entbunden = true) : nichtVerschwiegen o = .ja := by
+theorem hebg_entbindung_genuegt (o : Offenbarung) (h : o.entbunden = true) : nichtVerschwiegen o = .ja := by
   simp [nichtVerschwiegen, h, Wertung.oder]
 
 /-- Z 3 gilt nur für Mitteilungen an Träger und Anstalten zur Abrechnung: Sonst zählt die Erforderlichkeit nicht. -/
@@ -259,7 +259,7 @@ theorem abrechnung_nur_an_traeger (o : Offenbarung) (w : Wertung) (h : o.anVersi
   simp [nichtVerschwiegen, h]
 
 example : nichtVerschwiegen musterOhneGrund = .nein := by decide
-example : nichtVerschwiegen { musterOhneGrund with entbunden := true } = .ja := entbindung_genuegt _ rfl
+example : nichtVerschwiegen { musterOhneGrund with entbunden := true } = .ja := hebg_entbindung_genuegt _ rfl
 example : nichtVerschwiegen { musterOhneGrund with anVersicherungstraegerZurAbrechnung := true, erforderlich := .ja } = .ja := by decide
 example : nichtVerschwiegen { musterOhneGrund with erforderlich := .ja } = .nein := by decide
 example : nichtVerschwiegen { musterOhneGrund with oeffentlichesInteresse := .offen } = .offen := by decide

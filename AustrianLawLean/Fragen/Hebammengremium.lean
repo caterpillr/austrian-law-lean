@@ -35,10 +35,10 @@ theorem frage_nottaufe : HebG.Ausuebung.nottaufe ⟨2026, 12, 26⟩ 2 1 = some .
 theorem frage_gast :
     HebG.Ausuebung.darfBeginnen ⟨.ja, true, true, false, ⟨2026, 3, 2⟩, .keine⟩ ⟨2026, 3, 3⟩ = some .ja := by decide +kernel
 
-/-- **Frage:** Darf eine Hebamme schon arbeiten, sobald sie sich beim Gremium angemeldet hat?
+/-- **Frage:** Darf eine Hebamme schon arbeiten, sobald sie sich zur Eintragung in das Hebammenregister angemeldet hat?
     **Antwort:** Nein. Erst wenn sie die Bestätigung über die Eintragung in das Hebammenregister bekommen hat (§ 42a Abs 6
     Hebammengesetz). -/
-theorem frage_anmeldung : HebG.Gremium.darfAufnehmen ⟨2026, 12, 26⟩ false = some .nein := by decide +kernel
+theorem frage_hebamme_anmeldung : HebG.Gremium.darfAufnehmen ⟨2026, 12, 26⟩ false = some .nein := by decide +kernel
 
 /-- **Frage:** Zur Hauptversammlung kommen von 300 Wahlberechtigten außer der Vorsitzenden nur 99. Darf nach einer Stunde
     Warten trotzdem über die Tagesordnung beschlossen werden?

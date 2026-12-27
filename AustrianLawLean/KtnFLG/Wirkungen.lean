@@ -27,7 +27,8 @@ Wortlaut (Auszug):
 ## Geltungsbeginn
 
 RIS „ab“: §§ 4, 5, 6, 33, 34, 50, 116 seit 8. August 1979 (Stammfassung); § 66 seit 1. September 2013; § 108 seit 1. Jänner 2014;
-§ 117 seit 16. Dezember 2020. Jede Funktion nimmt den Stichtag und gibt davor `none`. Frühere Fassungen von §§ 66, 108 und 117 sind
+§ 117 seit 16. Dezember 2020. Jede Funktion mit Stichtag oder Datum gibt davor `none`. Die
+Bausteine ohne Datum (`versagen`, `veraeusserungVersagen`) rechnen nur die gelesene Fassung. Frühere Fassungen von §§ 66, 108 und 117 sind
 nicht verglichen. `kostenantragRechtzeitig` gibt erst ab dem 1. Jänner 2000 eine Antwort (Kalender des Fristenbausteins).
 
 ## Lesarten
@@ -64,7 +65,7 @@ Abgefragt am 26. Dezember 2026 (`ris.py judikatur "FlVfLG Krnt 1979 §…" --ger
 
 ## Befunde
 
-* **Verkauf kleiner unbebauter Gemeinschaftsgründe (`veraeusserung_grenze`):** Genau 2000 m² unbebaut brauchen keine Genehmigung, nur die
+* **Verkauf kleiner unbebauter Gemeinschaftsgründe (`ktn_veraeusserung_grenze`):** Genau 2000 m² unbebaut brauchen keine Genehmigung, nur die
   Bekanntgabe; 2001 m² oder eine Bebauung oder eine Belastung brauchen sie.
 * **Einzelteilung (`einzelteilung_wald_strenger`):** Bei drei von fünf Nutzungsberechtigten mit 60 von 100 Anteilen kann das
   Verfahren für Nichtwald eingeleitet werden, für Wald nicht.
@@ -83,7 +84,7 @@ Abgefragt am 26. Dezember 2026 (`ris.py judikatur "FlVfLG Krnt 1979 §…" --ger
   Verjährung der Verfolgung und Strafbarkeit (§ 31 VStG, `VStG.Verjaehrung`), Versuch (§ 8 VStG).
 -/
 
--- Modultabelle: §§ 4 bis 6, 33 Abs 4 und 5, 34, 50, 66, 108 Abs 3, 116 Abs 2, 117 K-FLG (Vorbehalte, Verkauf, Teilung, Fristen, Strafe) | `veraeusserung_grenze`, `einzelteilung_wald_strenger`, `ruecktritt_grenze`, `kostenantrag_grenze`, `ktn_gericht_verdraengt`
+-- Modultabelle: §§ 4 bis 6, 33 Abs 4 und 5, 34, 50, 66, 108 Abs 3, 116 Abs 2, 117 K-FLG (Vorbehalte, Verkauf, Teilung, Fristen, Strafe) | `ktn_veraeusserung_grenze`, `einzelteilung_wald_strenger`, `ruecktritt_grenze`, `kostenantrag_grenze`, `ktn_gericht_verdraengt`
 
 namespace AustrianLawLean.KtnFLG.Wirkungen
 
@@ -299,7 +300,7 @@ def strafe (stichtag : Datum) (_t : Tatbestand) (gerichtlichStrafbar : Bool) : O
 /-! ## Sätze und Beispiele -/
 
 /-- Verkauf (§ 50 Abs 1): 2000 m² unbebaut nur Bekanntgabe, 2001 m², bebaut oder Belastung brauchen die Genehmigung. -/
-theorem veraeusserung_grenze :
+theorem ktn_veraeusserung_grenze :
     erfordernis ⟨2026, 12, 26⟩ .veraeusserung false 2000 = some .bekanntgabe ∧
     erfordernis ⟨2026, 12, 26⟩ .veraeusserung false 2001 = some .genehmigung ∧
     erfordernis ⟨2026, 12, 26⟩ .veraeusserung true 100 = some .genehmigung ∧

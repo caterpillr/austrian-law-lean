@@ -17,7 +17,7 @@ open AustrianLawLean.KtnFLG.Wirkungen in
 /-- **Frage:** Eine Agrargemeinschaft in Kärnten verkauft eine unbebaute Wiese mit 1 500 Quadratmetern. Muss die Agrarbehörde
     das genehmigen?
     **Antwort:** Nein. Bis 2 000 Quadratmeter genügt bei unbebauten Grundstücken, der Behörde den Verkauf bekannt zu geben. -/
-theorem frage_ktn_verkauf : erfordernis ⟨2026, 12, 26⟩ .veraeusserung false 1500 = some .bekanntgabe := by decide
+theorem frage_ktn_wiese_verkauf : erfordernis ⟨2026, 12, 26⟩ .veraeusserung false 1500 = some .bekanntgabe := by decide
 
 open AustrianLawLean.BgldFLG.Wirkungen in
 /-- **Frage:** Dieselbe Wiese mit 1 500 Quadratmetern liegt im Burgenland. Muss der Verkauf genehmigt werden?
@@ -75,8 +75,8 @@ theorem frage_ktn_gericht : strafe ⟨2026, 12, 26⟩ .zeichen true = some .geri
 open AustrianLawLean.BgldFLG.Wirkungen in
 /-- **Frage:** Im Burgenland beschädigt jemand absichtlich Vermessungszeichen, und die Tat ist gerichtlich strafbar. Kommt noch
     eine Verwaltungsstrafe nach dem Flurverfassungsgesetz dazu?
-    **Antwort:** Ja, nach diesem Gesetz bleibt die Verwaltungsstrafe von bis zu 2 200 Euro oder sechs Wochen Arrest möglich. Das
-    Verbot der Doppelbestrafung (Art 4 des 7. Zusatzprotokolls zur EMRK) ist dabei nicht geprüft. -/
+    **Antwort:** Nach dem Wortlaut ja: bis zu 2 200 Euro oder sechs Wochen Arrest, zusätzlich zur Strafe durch das Gericht. Ob Sie
+    dafür tatsächlich zweimal bestraft werden dürfen, ist damit nicht gesagt. Lassen Sie das prüfen. -/
 theorem frage_bgld_gericht : strafe ⟨2026, 12, 26⟩ .zeichen true = some (.uebertretung ⟨220000, 42⟩) := by decide
 
 open AustrianLawLean.OoeFLG.Wirkungen in

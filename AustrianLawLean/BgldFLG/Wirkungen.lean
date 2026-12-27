@@ -25,7 +25,8 @@ Wortlaut (Auszug):
 ## Geltungsbeginn
 
 RIS „ab“: § 27 und § 28 und § 62 seit 22. Oktober 1970 (Stammfassung); §§ 4 und 5 seit 8. September 1979; §§ 6, 55, 56, 105, 106 seit
-27. September 2003; § 57 seit 1. Jänner 2021; § 98 seit 1. Jänner 2014. Jede Funktion nimmt den Stichtag und gibt davor `none`. Frühere
+27. September 2003; § 57 seit 1. Jänner 2021; § 98 seit 1. Jänner 2014. Jede Funktion mit Stichtag oder Datum gibt davor `none`. Die
+Bausteine ohne Datum (`versagen`, `erteilenDarf`) rechnen nur die gelesene Fassung. Frühere
 Fassungen der §§ 6, 55 bis 57, 98, 105 und 106 sind nicht verglichen (§ 57 Abs 1 hatte nach § 109 Abs 4 und 5 im Jahr 2020 befristete
 Fassungen).
 
@@ -78,7 +79,8 @@ das Anteilsrecht selbst erwerben zu wollen, kann die Übertragung durchgeführt 
 
 * **Niedrigere Schwelle als in Kärnten und Oberösterreich (`bgld_schwelle_grenze`):** Im Burgenland braucht schon eine Veräußerung von 1001 m²
   die Genehmigung; bis einschließlich 1000 m² nicht.
-* **Erklärung allein reicht beim Vorkauf nicht (`erklaerung_ohne_angebot_genuegt_nicht`):** Die Agrargemeinschaft muss auch fristgerecht zahlen wollen.
+* **Erklärung allein reicht beim Vorkauf nicht (`erklaerung_ohne_angebot_genuegt_nicht`):** Die Agrargemeinschaft muss auch rechtzeitig ein
+  Zahlungsangebot machen. Ob Erklärung und Angebot zusammen genügen, sagt der Rechtssatz nicht.
 * **Keine Subsidiarität (ausgewiesen, `bgld_gericht_bleibt_uebertretung`):** Eine gerichtlich strafbare Tat nach § 106 Abs 1 bleibt Verwaltungsübertretung; nach Abs 2 nicht.
 * **Sitzungsstörung (`stoerung_niedriger_rahmen`):** Für Störungen und verletzte Mitgliederpflichten gilt der Rahmen von 73 Euro
   oder zwei Wochen.
@@ -94,7 +96,7 @@ das Anteilsrecht selbst erwerben zu wollen, kann die Übertragung durchgeführt 
   `VStG.Verjaehrung`) und Versuch.
 -/
 
--- Modultabelle: §§ 4 bis 6, 27 Abs 4, 28, 55 bis 57, 62, 98 Abs 3, 105 Abs 2, 106 Bgld. FLG (Vorbehalte, Verkauf, Anteile, Teilung, Fristen, Strafen) | `bgld_schwelle_grenze`, `zweidrittel_grenze`, `vorkauf_frist_grenze`, `erklaerung_ohne_angebot_genuegt_nicht`, `stoerung_niedriger_rahmen`
+-- Modultabelle: §§ 4 bis 6, 27 Abs 4, 28, 55 bis 57, 62, 98 Abs 3, 105 Abs 2, 106 Bgld. FLG (Vorbehalte, Verkauf, Anteile, Teilung, Fristen, Strafen) | `bgld_schwelle_grenze`, `bgld_zweidrittel_grenze`, `vorkauf_frist_grenze`, `erklaerung_ohne_angebot_genuegt_nicht`, `stoerung_niedriger_rahmen`
 
 namespace AustrianLawLean.BgldFLG.Wirkungen
 
@@ -176,7 +178,8 @@ def genehmigungNoetig (stichtag : Datum) (g : Geschaeft) (flaecheM2 : Nat) : Opt
     | .tausch => false
     | .belastung => true)
 
-/-- § 55 Abs 2 Bgld. FLG: Die Genehmigung darf nur erteilt werden, wenn der Wirtschaftsbetrieb nicht gefährdet wird (`ungefaehrdet`) und
+/-- § 55 Abs 2 Bgld. FLG: Die Genehmigung darf nur erteilt werden, wenn der Wirtschaftsbetrieb der Agrargemeinschaft oder der
+Stammsitzliegenschaften nicht gefährdet wird (`ungefaehrdet`) und
 Interessen der Landeskultur nicht verletzt werden (`landeskulturGewahrt`). `nein`: darf nicht erteilt werden; sind beide erfüllt, sagt
 der Satz nicht, dass sie zu erteilen ist, daher `offen`. -/
 def erteilenDarf (ungefaehrdet landeskulturGewahrt : Wertung) : Wertung :=
@@ -190,7 +193,8 @@ def erteilenDarf (ungefaehrdet landeskulturGewahrt : Wertung) : Wertung :=
 inductive Erwerber where
   /-- lit a: ein Mitglied der Agrargemeinschaft. -/
   | mitglied
-  /-- lit b: Eigentümer land- und forstwirtschaftlicher Grundstücke mit Hauptwohnsitz in der Sitzgemeinde oder Liegenschaftsgemeinde. -/
+  /-- lit b: Eigentümer land- und forstwirtschaftlicher Grundstücke in der Sitzgemeinde oder in einer Gemeinde mit Grundstücken der
+  Agrargemeinschaft, der auch seinen Hauptwohnsitz in einer dieser Gemeinden hat. -/
   | ortsansaessigerLandwirt
   /-- lit c: die Agrargemeinschaft selbst. -/
   | agrargemeinschaft
@@ -231,13 +235,16 @@ def vorkaufRechtzeitig (anzeige erklaerung : Datum) (verlaengertBis : Option Dat
 
 /-- § 57 Abs 1 Bgld. FLG iVm § 1075 ABGB nach VwGH 2009/07/0040: Ist das Vorkaufsrecht wirksam ausgeübt? Neben der Erklärung braucht es
 zumindest ein fristgerechtes, konkretes und reales Zahlungsangebot (`angebot`, der Tag des Angebots; `none`: keines gemacht). Beide
-werden an derselben Frist gemessen. `none` vor dem 1. Jänner 2021. -/
+werden an derselben Frist gemessen. Der Rechtssatz nennt nur Mindesterfordernisse: Fehlt eines, ist das Ergebnis `nein`; sind beide
+rechtzeitig, ist nicht gesagt, dass das genügt, daher `offen`. `none` vor dem 1. Jänner 2021. -/
 def vorkaufAusgeuebt (anzeige erklaerung : Datum) (angebot verlaengertBis : Option Datum) : Option Wertung :=
   match vorkaufRechtzeitig anzeige erklaerung verlaengertBis with
   | none => none
   | some e => some (match angebot with
     | none => .nein
-    | some a => e.und ((vorkaufRechtzeitig anzeige a verlaengertBis).getD .offen))
+    | some a => match e.und ((vorkaufRechtzeitig anzeige a verlaengertBis).getD .offen) with
+      | .ja => .offen
+      | w => w)
 
 /-- § 57 Abs 2 Bgld. FLG: Mit der Begründung des Erwerbs durch die Agrargemeinschaft darf nur versagt werden, wenn ihr Übernahmepreis
 mindestens so hoch ist wie das Gebot des Dritten. Beträge in Cent. Die Bedingung ist nur notwendig: `nein` heißt, diese Begründung
@@ -356,7 +363,7 @@ example : erteilenDarf .nein .ja = .nein ∧ erteilenDarf .ja .nein = .nein ∧ 
     erteilenDarf .offen .ja = .offen := by decide
 
 /-- Teilungsantrag: genau zwei Drittel der Anteile genügen (200 von 300), 199 nicht. -/
-theorem zweidrittel_grenze :
+theorem bgld_zweidrittel_grenze :
     teilungsantragGenuegt ⟨2026, 12, 26⟩ 300 200 = some true ∧ teilungsantragGenuegt ⟨2026, 12, 26⟩ 300 199 = some false ∧
     teilungsantragGenuegt ⟨2026, 12, 26⟩ 100 101 = none ∧ teilungsantragGenuegt ⟨1970, 10, 21⟩ 3 2 = none := by decide
 
@@ -392,7 +399,7 @@ ohne Zahlungsangebot nicht aus. -/
 theorem erklaerung_ohne_angebot_genuegt_nicht :
     vorkaufRechtzeitig ⟨2026, 11, 13⟩ ⟨2026, 12, 1⟩ none = some .ja ∧
     vorkaufAusgeuebt ⟨2026, 11, 13⟩ ⟨2026, 12, 1⟩ none none = some .nein ∧
-    vorkaufAusgeuebt ⟨2026, 11, 13⟩ ⟨2026, 12, 1⟩ (some ⟨2026, 12, 28⟩) none = some .ja ∧
+    vorkaufAusgeuebt ⟨2026, 11, 13⟩ ⟨2026, 12, 1⟩ (some ⟨2026, 12, 28⟩) none = some .offen ∧
     vorkaufAusgeuebt ⟨2026, 11, 13⟩ ⟨2026, 12, 1⟩ (some ⟨2026, 12, 29⟩) none = some .nein ∧
     vorkaufAusgeuebt ⟨2020, 12, 1⟩ ⟨2020, 12, 2⟩ none none = none := by decide +kernel
 

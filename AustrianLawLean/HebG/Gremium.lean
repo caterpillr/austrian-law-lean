@@ -368,7 +368,7 @@ def abzuberufen (stichtag : Datum) (organ : Organ) (ueberschreitet vernachlaessi
   if organ = .hauptversammlung ∨ organ = .landesgeschaeftsstellen then none
   else abStichtag ⟨2003, 1, 1⟩ stichtag (Wertung.oder ueberschreitet (Wertung.oder vernachlaessigt beschlussunfaehig))
 
-theorem ein_grund_genuegt (s : Datum) (v b : Wertung) (h : Datum.lt s ⟨2003, 1, 1⟩ = false) :
+theorem hebg_ein_grund_genuegt (s : Datum) (v b : Wertung) (h : Datum.lt s ⟨2003, 1, 1⟩ = false) :
     abzuberufen s .praesidium .ja v b = some .ja := by
   unfold abzuberufen abStichtag
   rw [h]; simp [Wertung.oder]
@@ -377,6 +377,6 @@ example : abzuberufen ⟨2026, 12, 26⟩ .gremialvorstand .nein .nein .ja = some
 example : abzuberufen ⟨2026, 12, 26⟩ .gremialvorstand .nein .nein .nein = some .nein := by decide +kernel
 example : abzuberufen ⟨2026, 12, 26⟩ .hauptversammlung .ja .ja .ja = none := by decide +kernel
 example : abzuberufen ⟨2026, 12, 26⟩ .praesidium .ja .nein .nein = some .ja :=
-  ein_grund_genuegt _ _ _ (by decide +kernel)
+  hebg_ein_grund_genuegt _ _ _ (by decide +kernel)
 
 end AustrianLawLean.HebG.Gremium

@@ -147,9 +147,9 @@ def beitragCent (jahr : Nat) (ds : List Dienstnehmer) (neugruendung : Wertung) :
   if jahr < 2025 then none
   else match neugruendung with
     | .ja => some 0
-    | .nein => some (Dienstgeberbeitrag.grundlage (grundlageRoh jahr ds) * Dienstgeberbeitrag.satz jahr / 1000)
+    | .nein => some (Dienstgeberbeitrag.grundlage (grundlageRoh jahr ds) * Dienstgeberbeitrag.satzAbs5 jahr / 1000)
     | .offen =>
-      if Dienstgeberbeitrag.grundlage (grundlageRoh jahr ds) * Dienstgeberbeitrag.satz jahr / 1000 = 0 then some 0 else none
+      if Dienstgeberbeitrag.grundlage (grundlageRoh jahr ds) * Dienstgeberbeitrag.satzAbs5 jahr / 1000 = 0 then some 0 else none
 
 /-! ## Sätze -/
 

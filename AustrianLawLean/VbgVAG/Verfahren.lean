@@ -71,7 +71,7 @@ ECLI:AT:VWGH:2017:RA2016020181.L01). Zu §§ 1, 4, 5, 6, 10, 11 und 15 kein Tref
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 3 bis 6, 10, 11, 15 Vorarlberger Veranstaltungsgesetz (Öffentlichkeit, Ausnahmen, Sicherheit, Überwachung) | `verwendung_hoechstens_sicherheit`, `bewilligung_nie_ja`
+-- Modultabelle: §§ 1, 3 bis 6, 10, 11, 15 Vorarlberger Veranstaltungsgesetz (Öffentlichkeit, Ausnahmen, Sicherheit, Überwachung) | `verwendung_hoechstens_sicherheit`, `vbg_bewilligung_nie_ja`
 
 namespace AustrianLawLean.VbgVAG.Verfahren
 
@@ -136,7 +136,8 @@ def auskunftspflicht (stichtag : Datum) (bewilligungsfrei mitwirkend verlangt : 
     some (Wertung.und (Wertung.ofBool (bewilligungsfrei && mitwirkend && verlangt)) notwendig)
   else none
 
-/-- § 4 Abs 2: Der Veranstalter einer bewilligungsfreien Veranstaltung hat auf Verlangen die Sicherheit der technischen Anlagen und Betriebsmittel nachzuweisen. -/
+/-- § 4 Abs 2: Der Veranstalter hat auf Verlangen die Sicherheit der technischen Anlagen und Betriebsmittel nachzuweisen. Der Satz selbst
+nennt ‚bewilligungsfrei‘ nicht; die Einschränkung folgt aus der Überschrift des 2. Abschnitts ‚Bewilligungsfreie Veranstaltungen‘ (§§ 3 und 4). -/
 def nachweispflicht (stichtag : Datum) (bewilligungsfrei istVeranstalter verlangt : Bool) : Option Bool :=
   if Datum.le fassung4 stichtag then some (bewilligungsfrei && istVeranstalter && verlangt) else none
 
@@ -219,7 +220,7 @@ theorem verwendung_hoechstens_sicherheit (s : Datum) (hs : Datum.le fassung6 s =
   omega
 
 /-- § 5 Abs 3 und 4 sagen nie Ja: Beide sind nur notwendige Bedingungen (ausgewiesen: folgt unmittelbar aus der Definition). -/
-theorem bewilligung_nie_ja (s : Datum) (z g : Wertung) : bewilligung s z g ≠ some .ja := by
+theorem vbg_bewilligung_nie_ja (s : Datum) (z g : Wertung) : bewilligung s z g ≠ some .ja := by
   unfold bewilligung
   split
   · split <;> simp
@@ -274,6 +275,6 @@ example : altesRecht beispielTag false true = some true ∧ altesRecht beispielT
 example : altesRecht beispielTag true false = some true := by decide +kernel
 example : (40000 : Nat) ≤ 100000 ∧ (40000 : Nat) ≤ 40000 :=
   verwendung_hoechstens_sicherheit beispielTag (by decide +kernel) 100000 40000 40000 (by decide +kernel)
-example : bewilligung beispielTag .ja .ja ≠ some .ja := bewilligung_nie_ja _ _ _
+example : bewilligung beispielTag .ja .ja ≠ some .ja := vbg_bewilligung_nie_ja _ _ _
 
 end AustrianLawLean.VbgVAG.Verfahren

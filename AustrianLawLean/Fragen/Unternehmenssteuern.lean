@@ -130,7 +130,7 @@ open KommStG.Kommunalsteuer FLAG.Dienstgeberbeitrag in
 theorem frage_gf_lohnnebenkosten :
     steuer (bemessung (.beteiligt 5000) 400000) = 12000 ∧
     FLAG.Dienstgeberbeitrag.istDienstnehmer (.beteiligt 5000) = true ∧
-    beitrag 2026 400000 false = 14800 ∧ beitrag 2028 400000 false = 10800 := by
+    beitrag 2026 400000 false none = some 14800 ∧ beitrag 2028 400000 false none = some 10800 := by
   decide
 
 /-- **Frage:** Unsere Firma hat zwei Angestellte mit je 1 000 € im Monat. Wird die Beitragsgrundlage beim Dienstgeberbeitrag um

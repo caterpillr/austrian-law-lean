@@ -160,12 +160,13 @@ def mussEinstellen (stichtag : Datum) (v : Verstoss) : Option Bool :=
   else none
 
 /-- § 26 Abs 3 lit a: Dürfen die Organe des öffentlichen Sicherheitsdienstes die Veranstaltung unterbinden?
-`gefahr`: Abwehr einer unmittelbar drohenden Gefahr ist notwendig (Z 1); `ausschankEntgegen`: Ausschank entgegen § 18 Abs 1 lit a
-(Z 2); `ordnerdienstFehlt`: vorgeschriebener Ordnerdienst fehlt oder ungenügend (Z 3). -/
-def darfUnterbinden (stichtag : Datum) (gefahr : Wertung) (ausschankEntgegen : Bool) (ordnerdienstFehlt : Wertung) :
-    Option Wertung :=
+`gefahr`: Abwehr einer unmittelbar drohenden Gefahr ist notwendig (Z 1); `ausschankEntgegen`: entgegen einer Vorschreibung nach § 18 Abs 1
+lit a werden alkoholische Getränke ausgeschenkt oder verkauft, `gefaehrlicheBehaelter`: oder Getränke in gefährlichen Behältern abgegeben
+(beides Z 2); `ordnerdienstFehlt`: vorgeschriebener Ordnerdienst fehlt oder ungenügend (Z 3). -/
+def darfUnterbinden (stichtag : Datum) (gefahr : Wertung) (ausschankEntgegen gefaehrlicheBehaelter : Bool)
+    (ordnerdienstFehlt : Wertung) : Option Wertung :=
   if Datum.le fassung26 stichtag then
-    some (Wertung.oder gefahr (Wertung.oder (Wertung.ofBool ausschankEntgegen) ordnerdienstFehlt))
+    some (Wertung.oder gefahr (Wertung.oder (Wertung.ofBool (ausschankEntgegen || gefaehrlicheBehaelter)) ordnerdienstFehlt))
   else none
 
 /-- § 10 Abs 3: Darf die Behörde die Räumung verfügen? lit a unmittelbare Gefahr, lit b begründeter Anschein strafgesetzwidriger
@@ -282,9 +283,11 @@ example : mussEinstellen beispielTag { beispielOhneVerstoss with vorschreibungMi
   decide +kernel
 example : mussEinstellen beispielTag { beispielOhneVerstoss with verboten := true } = some true := by decide +kernel
 example : mussEinstellen beispielTag { beispielOhneVerstoss with entgegenBeschraenkung := true } = some true := by decide +kernel
-example : darfUnterbinden beispielTag .nein false .nein = some .nein := by decide +kernel
-example : darfUnterbinden beispielTag .nein true .nein = some .ja := by decide +kernel
-example : darfUnterbinden beispielTag .offen false .nein = some .offen := by decide +kernel
+example : darfUnterbinden beispielTag .nein false false .nein = some .nein := by decide +kernel
+example : darfUnterbinden fassung26 .nein false false .nein = some .nein := by decide +kernel
+example : darfUnterbinden beispielTag .nein true false .nein = some .ja := by decide +kernel
+example : darfUnterbinden beispielTag .nein false true .nein = some .ja := by decide +kernel
+example : darfUnterbinden beispielTag .offen false false .nein = some .offen := by decide +kernel
 example : darfRaeumen beispielTag .nein .ja = some .ja := by decide +kernel
 example : zutritt beispielTag .ja false .nein = some .nein ∧ zutritt beispielTag .ja false .ja = some .ja := by decide +kernel
 example : zutritt beispielTag .ja true .nein = some .ja ∧ zutritt beispielTag .nein true .ja = some .nein := by decide +kernel

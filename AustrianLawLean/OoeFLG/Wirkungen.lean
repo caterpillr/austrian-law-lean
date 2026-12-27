@@ -24,8 +24,9 @@ Zu § 105 (`LOO40014282`) gehört § 22 Abs 1 VStG (`NOR40147707`).
 
 ## Geltungsbeginn
 
-RIS „ab“: §§ 4, 5, 23, 24, 38, 42, 68 seit 13. September 1979; §§ 6, 36, 37 seit 1. September 2001. Jede Funktion nimmt den Stichtag und
-gibt davor `none`. Frühere Fassungen der §§ 6, 36 und 37 sind nicht verglichen.
+RIS „ab“: §§ 4, 5, 23, 24, 38, 42, 68 seit 13. September 1979; §§ 6, 36, 37 seit 1. September 2001. Jede Funktion mit Stichtag gibt davor `none`. Die
+Bausteine ohne Datum (`versagen`, `versagenErlaubt`, `absonderungZuErteilen`, `wirtschaftlicheGruendeBeispiel`, `walzendeZuErteilen`)
+rechnen nur die gelesene Fassung. Frühere Fassungen der §§ 6, 36 und 37 sind nicht verglichen.
 
 ## Lesarten
 
@@ -36,8 +37,9 @@ gibt davor `none`. Frühere Fassungen der §§ 6, 36 und 37 sind nicht vergliche
 * **Flächenschwelle (§ 36 Abs 1):** „nicht übersteigt“: 2000 m² selbst sind genehmigungsfrei. Die Ausnahme nennt Veräußerung und Teilung,
   nicht die Belastung; anders als § 50 Abs 1 K-FLG fragt sie nicht, ob das Grundstück bebaut ist.
 * **Versagung (§ 36 Abs 2):** „darf diese nur versagt werden, wenn“ ist eine notwendige Bedingung: Sind die Nutzungen nicht geschmälert, ist die
-  Genehmigung nicht zu versagen. Sind sie geschmälert und stimmen die Organe (ohne Satzung: alle Mitglieder) zu, ist sie zu erteilen. Sind
-  sie geschmälert und fehlt die Zustimmung, darf versagt werden.
+  Genehmigung nicht zu versagen. Stimmen die Organe (ohne Satzung: alle Mitglieder) zu, ist sie zu erteilen. Sind
+  die Nutzungen geschmälert und fehlt die Zustimmung, sagt der Satz nicht, dass versagt werden darf, daher `offen` (wie beim
+  burgenländischen ‚nur dann versagt werden‘, `BgldFLG.Wirkungen.versagungWegenErwerbPreis`).
 * **Wirtschaftliche Gründe (§ 37 Abs 3):** „im besonderen gegeben, wenn“ ist ein Beispiel, keine abschließende Aufzählung; ist der
   Beispielfall nicht erfüllt, bleibt die Frage der wirtschaftlichen Gründe `offen`.
 * **Köpfe (§ 42 Abs 3, § 68 Abs 3):** Miteigentümer einer Stammsitzliegenschaft zählen nach § 42 Abs 5 als ein Mitglied; der Aufrufer zählt
@@ -61,9 +63,9 @@ Treffer, § 68 nicht abgefragt).
 
 ## Befunde
 
-* **Strafe (`ooe_strafrahmen`):** nur Geldstrafe bis 1000 Euro; eine gerichtlich strafbare Tat ist nach § 22 Abs 1 VStG keine
+* **Strafe (`ooe_flg_strafrahmen`):** nur Geldstrafe bis 1000 Euro; eine gerichtlich strafbare Tat ist nach § 22 Abs 1 VStG keine
   Verwaltungsübertretung.
-* **Verkauf kleiner Grundstücke (`veraeusserung_grenze`):** Genau 2000 m² sind genehmigungsfrei, auch bebaut; die Belastung braucht die
+* **Verkauf kleiner Grundstücke (`ooe_veraeusserung_grenze`):** Genau 2000 m² sind genehmigungsfrei, auch bebaut; die Belastung braucht die
   Genehmigung in jeder Größe.
 * **Versagung nur bei Schmälerung (`ohne_schmaelerung_nie_versagen`):** Ohne Schmälerung der Nutzungen darf die Genehmigung nicht versagt werden.
 * **Spezialteilung (`spezialteilung_grenze`):** Genau die Hälfte der Mitglieder genügt nicht.
@@ -80,7 +82,7 @@ Treffer, § 68 nicht abgefragt).
   vor dem 1. Jänner 2014 (etwa der Schillingbetrag vom 1. September bis 31. Dezember 2001).
 -/
 
--- Modultabelle: §§ 4 bis 6, 23 Abs 4, 24, 36 bis 38, 42 Abs 3 und 4, 68 Abs 3, 105 Oö. FLG (Vorbehalte, Verkauf, Absonderung, Teilung) | `veraeusserung_grenze`, `ooe_strafrahmen`, `spezialteilung_grenze`, `regulierung_grenze`
+-- Modultabelle: §§ 4 bis 6, 23 Abs 4, 24, 36 bis 38, 42 Abs 3 und 4, 68 Abs 3, 105 Oö. FLG (Vorbehalte, Verkauf, Absonderung, Teilung) | `ooe_veraeusserung_grenze`, `ooe_flg_strafrahmen`, `spezialteilung_grenze`, `regulierung_grenze`
 
 namespace AustrianLawLean.OoeFLG.Wirkungen
 
@@ -111,7 +113,8 @@ def einstellungPflicht (stichtag : Datum) (zieleUnerreichbar : Wertung) : Option
 inductive Vorhaben where
   /-- Z 1: Nutzungsänderung, die nicht dem ordnungsgemäßen Wirtschaftsbetrieb zuzurechnen ist (etwa Neuaufforstung). -/
   | nutzungsaenderung
-  /-- Z 2: Errichtung, Beseitigung, wesentliche Veränderung von Bauwerken, Gräben, Einfriedungen, nicht-öffentlichen Wegen und anderen Anlagen. -/
+  /-- Z 2: Errichtung, Beseitigung, wesentliche Veränderung von Bauwerken, Gräben, Einfriedungen, nicht-öffentlichen Wegen, ortsfesten
+  Wasserleitungen und anderen Anlagen. -/
   | anlage
   /-- Z 3: Entfernung von Bodensubstanz. -/
   | bodenentfernung
@@ -165,9 +168,12 @@ def genehmigungNoetig (stichtag : Datum) (g : Geschaeft) (flaecheM2 : Nat) : Opt
   else some (!(g != .belastung && decide (flaecheM2 ≤ 2000)))
 
 /-- § 36 Abs 2 Oö. FLG: Darf eine erforderliche Genehmigung versagt werden? `geschmaelert`: die Nutzungen aus den Anteilsrechten würden
-geschmälert; `organeStimmenZu`: die zuständigen Organe (ohne Satzung alle Mitglieder) stimmen zu. -/
+geschmälert; `organeStimmenZu`: die zuständigen Organe (ohne Satzung alle Mitglieder) stimmen zu. ‚Darf nur versagt werden, wenn‘ ist eine
+notwendige Bedingung: `nein` heißt, die Versagung ist ausgeschlossen; sonst ist `offen`, ob versagt werden darf. -/
 def versagenErlaubt (geschmaelert : Wertung) (organeStimmenZu : Bool) : Wertung :=
-  if organeStimmenZu then .nein else geschmaelert
+  if organeStimmenZu then .nein else match geschmaelert with
+    | .nein => .nein
+    | _ => .offen
 
 /-! ## § 37 Abs 2 und § 38: Anteilsrechte -/
 
@@ -213,7 +219,8 @@ def ausscheidungAntrag (stichtag : Datum) (satzung organStimmtZu : Bool) (uebrig
 
 /-- § 68 Abs 3 Oö. FLG: Liegen die wirtschaftlichen Voraussetzungen vor, ist das Regulierungsverfahren über Antrag einzuleiten, wenn
 mindestens ein Viertel der gemeinschaftlich Nutzungsberechtigten den Antrag stellt. `ja` heißt: Pflicht zur Einleitung. Ohne die
-Voraussetzungen ist nicht einzuleiten (Abs 1). Bei weniger Antragstellern sagt der Satz nichts über Abs 4 (von Amts wegen), daher `none`.
+Voraussetzungen ist nicht einzuleiten (Abs 1, ‚unbeschadet der Bestimmungen des § 56 Abs. 2 und des § 64‘: § 56 Abs 2 verlangt selbst
+die Voraussetzung des § 68 Abs 2 lit b, § 64 betrifft den Regulierungsplan im Teilungsplan). Bei weniger Antragstellern sagt der Satz nichts über Abs 4 (von Amts wegen), daher `none`.
 `none` auch vor dem 13. September 1979 und bei unmöglichen Zahlen. -/
 def regulierungPflicht (stichtag : Datum) (voraussetzungen : Wertung) (berechtigte antragsteller : Nat) : Option Wertung :=
   if !gilt ⟨1979, 9, 13⟩ stichtag || decide (berechtigte < antragsteller ∨ berechtigte = 0) then none
@@ -251,7 +258,7 @@ def strafe (stichtag : Datum) (_t : Tatbestand) (gerichtlichStrafbar : Bool) : O
 /-! ## Sätze und Beispiele -/
 
 /-- 2000 m² sind genehmigungsfrei bei Veräußerung und Teilung, 2001 m² nicht; die Belastung braucht die Genehmigung. -/
-theorem veraeusserung_grenze :
+theorem ooe_veraeusserung_grenze :
     genehmigungNoetig ⟨2026, 12, 26⟩ .veraeusserung 2000 = some false ∧
     genehmigungNoetig ⟨2026, 12, 26⟩ .veraeusserung 2001 = some true ∧
     genehmigungNoetig ⟨2026, 12, 26⟩ .teilung 2000 = some false ∧
@@ -265,7 +272,7 @@ theorem ohne_schmaelerung_nie_versagen (z : Bool) : versagenErlaubt .nein z = .n
 /-- Die Zustimmung der Organe schließt die Versagung aus (für jede Wertung). Ausgewiesen: entfaltet im Wesentlichen nur die Definition. -/
 theorem zustimmung_schliesst_versagung_aus (w : Wertung) : versagenErlaubt w true = .nein := rfl
 
-example : versagenErlaubt .ja false = .ja ∧ versagenErlaubt .offen false = .offen := by decide
+example : versagenErlaubt .ja false = .offen ∧ versagenErlaubt .offen false = .offen ∧ versagenErlaubt .ja true = .nein := by decide
 
 /-- Spezialteilung: genau die Hälfte genügt nicht, ein Mitglied mehr genügt. -/
 theorem spezialteilung_grenze :
@@ -315,7 +322,7 @@ theorem belastung_jede_groesse (s : Datum) (f : Nat) (h : gilt ⟨2001, 9, 1⟩ 
 theorem ooe_rahmen_gleich (s : Datum) (t u : Tatbestand) (g : Bool) : strafe s t g = strafe s u g := rfl
 
 /-- Höchstens 1000 Euro; gerichtlich strafbar heißt keine Verwaltungsübertretung; vor 2014 keine Antwort. -/
-theorem ooe_strafrahmen :
+theorem ooe_flg_strafrahmen :
     strafe ⟨2026, 12, 26⟩ .markierung false = some (.uebertretung 100000) ∧
     strafe ⟨2026, 12, 26⟩ .markierung true = some .gerichtlich ∧
     strafe ⟨2014, 1, 1⟩ .verfuegung false = some (.uebertretung 100000) ∧

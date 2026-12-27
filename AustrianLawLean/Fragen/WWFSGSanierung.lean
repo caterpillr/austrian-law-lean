@@ -16,10 +16,10 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 open AustrianLawLean.WWFSG.Grundbegriffe in
-/-- **Frage:** Ihr Wiener Paar will als Jungfamilie gelten, und einer von Ihnen hat heute, am 10. März 2026, den 40.
-    Geburtstag. Sind Sie noch eine Jungfamilie?
-    **Antwort:** Nein. Kein Mitglied darf das 40. Lebensjahr vollendet haben, und das ist mit Beginn des 40. Geburtstags
-    der Fall. Am 9. März waren Sie es noch. -/
+/-- **Frage:** Sie sind ein Paar in Wien, und einer von Ihnen wird heute, am 10. März 2026, 40. Zählen Sie bei der
+    Wohnbauförderung noch als Jungfamilie?
+    **Antwort:** Nein. Das geht nur, solange niemand im Haushalt 40 ist. Ab dem 40. Geburtstag zählt das nicht mehr, am
+    9. März waren Sie es noch. -/
 theorem jungfamilie_am_vierzigsten :
     jungfamilie .paar [⟨1986, 3, 10⟩, ⟨1995, 1, 1⟩] ⟨2026, 3, 10⟩ = false ∧
     jungfamilie .paar [⟨1986, 3, 10⟩, ⟨1995, 1, 1⟩] ⟨2026, 3, 9⟩ = true := by decide
@@ -47,12 +47,10 @@ theorem nur_ersatzdarlehen_und_buergschaft :
     zusammenstellungZulaessig [.z5, .z4] = false ∧ zusammenstellungZulaessig [.z5, .z1] = true := by decide
 
 open AustrianLawLean.WWFSG.Sanierung in
-/-- **Frage:** Ihr Haus in Wien wurde am 4. Mai 2006 bewilligt. Können Sie am 4. Mai 2026 Sanierungsförderung für das Dach
-    beantragen?
-    **Antwort:** Ja, was das Alter betrifft: Die Bewilligung liegt dann 20 Jahre zurück. Eine bloße Reparatur des Dachs wird
-    aber nur zusammen mit thermischer Sanierung oder einem Energiesystem gefördert, und außer bei diesen nur der Teil, den die
-    Mieteinnahmen nicht decken. Auch Flächenwidmung und Wirtschaftlichkeit zählen, ansuchen dürfen nur die in § 35
-    Genannten, und vor dem Baubeginn braucht es die Bewertung durch den Wohnfonds Wien (§ 58). -/
+/-- **Frage:** Ihr Haus in Wien wurde am 4. Mai 2006 bewilligt. Ist es am 4. Mai 2026 alt genug für die
+    Sanierungsförderung?
+    **Antwort:** Ja. Die Bewilligung liegt dann 20 Jahre zurück. Am 3. Mai wäre es noch zu früh. Für die Förderung gelten
+    weitere Voraussetzungen. -/
 theorem sanierung_nach_zwanzig_jahren :
     altGenug ⟨2026, 9, 1⟩ ⟨2006, 5, 4⟩ ⟨2026, 5, 4⟩ false = some true ∧
     altGenug ⟨2026, 9, 1⟩ ⟨2006, 5, 4⟩ ⟨2026, 5, 3⟩ false = some false := by

@@ -212,8 +212,9 @@ inductive Art where
   deriving DecidableEq, Repr
 
 /-- § 7 Abs 2, § 15 Abs 1, § 25b Abs 2: Steht der Zusammenstellung eine dieser Sperren entgegen? Z 5 weder allein noch nur mit
-    Z 4; der nichtrückzahlbare Beitrag (Z 3) nicht neben Z 1, 2 oder 4; Zahlungen an Bausparkassen (Z 8) nur an Werber, die Z 1,
-    2 oder 3 in Anspruch nehmen. `true` heißt nur: keine dieser drei Sperren. -/
+    Z 4; der nichtrückzahlbare Beitrag (Z 3) nicht neben Z 1, 2 oder 4; die Übertragung von Ansprüchen auf Zuteilung von
+    Bausparkassendarlehen (Z 8, § 25b Abs 2) nur an Werber, die Z 1, 2 oder 3 in Anspruch nehmen (die Zahlungen an die Bausparkassen
+    selbst regelt Abs 1 und sind hier nicht beschränkt). `true` heißt nur: keine dieser drei Sperren. -/
 def zusammenstellungZulaessig (arten : List Art) : Bool :=
   (!arten.contains .z5 || arten.any (fun a => a != .z5 && a != .z4)) &&
   (!arten.contains .z3 || !arten.any (fun a => a == .z1 || a == .z2 || a == .z4)) &&

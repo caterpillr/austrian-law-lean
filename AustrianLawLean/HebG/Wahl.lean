@@ -102,9 +102,10 @@ example : mandate 100 ≤ mandate 200 := mandate_monoton (by decide)
 example : 1 ≤ mandate 0 := mandate_mindestens_eins 0
 example : 100 * mandate 251 ≤ 251 + 49 := (mandate_band 251 (by decide)).1
 
-/-- § 48 Abs 2: Größe des Vorstands bei den Wahlberechtigten je Bundesland, für Tage ab dem 25. Mai 2018. -/
+/-- § 48 Abs 2: Größe des Vorstands bei den Wahlberechtigten je Bundesland (genau neun Zahlen, sonst `none`), für Tage ab dem
+25. Mai 2018. -/
 def vorstandGroesse (stichtag : Datum) (jeLand : List Nat) : Option Nat :=
-  abStichtag ⟨2018, 5, 25⟩ stichtag (jeLand.map mandate).sum
+  if jeLand.length = 9 then abStichtag ⟨2018, 5, 25⟩ stichtag (jeLand.map mandate).sum else none
 
 /-- Jedes Land entsendet mindestens eines: Der Vorstand hat mindestens so viele Mitglieder wie Länder. -/
 theorem vorstand_mindestens_laender (l : List Nat) : l.length ≤ (l.map mandate).sum := by
@@ -120,7 +121,10 @@ theorem vorstand_haengt_von_verteilung_ab :
       (([251, 49] : List Nat).map mandate).sum = 4 := by decide
 
 example : vorstandGroesse ⟨2026, 12, 26⟩ [151, 40, 40, 40, 40, 40, 40, 40, 251] = some 12 := by decide +kernel
-example : vorstandGroesse ⟨2018, 5, 24⟩ [151] = none := by decide +kernel
+example : vorstandGroesse ⟨2018, 5, 24⟩ [151, 40, 40, 40, 40, 40, 40, 40, 251] = none := by decide +kernel
+example : vorstandGroesse ⟨2018, 5, 25⟩ [151, 40, 40, 40, 40, 40, 40, 40, 251] = some 12 := by decide +kernel
+example : vorstandGroesse ⟨2026, 12, 26⟩ [] = none ∧ vorstandGroesse ⟨2026, 12, 26⟩ [151] = none ∧
+    vorstandGroesse ⟨2026, 12, 26⟩ [1, 1, 1, 1, 1, 1, 1, 1, 1, 1] = none := by decide +kernel
 example : 2 ≤ (([251, 49] : List Nat).map mandate).sum := vorstand_mindestens_laender [251, 49]
 
 /-! ## § 49: Präsidium -/
