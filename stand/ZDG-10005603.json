@@ -773,6 +773,177 @@
       "historisch": [
         "NOR40122097"
       ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "NOR40154819",
+      "hash": "sha256:cfe40208fad10b798d1ec31dc5d54557bd592c96c40043040499c974f37b66ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ZDG/Aenderung.lean"
+      ],
+      "historisch": [
+        "NOR40068138"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40263247",
+      "hash": "sha256:a68a1d4d57aa3399f2273e678a0508122f2cfb3d45c4f392e25e1fc441eb0b5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ZDG/Einrichtung.lean"
+      ],
+      "historisch": [
+        "NOR40221547",
+        "NOR40211677"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40211696",
+      "hash": "sha256:f148f0fa951ba9589a8f9f53b6297663ed56082f4c99f068ec25f68c8f3fe401",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ZDG/Widerruf.lean"
+      ],
+      "historisch": [
+        "NOR40202747",
+        "NOR40068148",
+        "NOR12067040"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "6b",
+      "dokumentnummer": "NOR40211679",
+      "hash": "sha256:b8e4616420082b88cb8efed104062f53892c0eead27f9600273f7a2ca15841f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ZDG/Erloeschen.lean"
+      ],
+      "historisch": [
+        "NOR40141477",
+        "NOR40122111"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40068154",
+      "hash": "sha256:024b7f22ed0f6100c18136f629aae6eea527329318dae86c211f34d17f6625c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ZDG/Aenderung.lean"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40068163",
+      "hash": "sha256:a4128caba4ab5000efef31c27436cbb14be0e795e88811bd2a86f3217dbc50f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ZDG/Aenderung.lean"
+      ],
+      "historisch": [
+        "NOR12061632"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40068164",
+      "hash": "sha256:7dbd98bdca3362135487ec0ddf01058cf69d240109897f1abd93ea3bb9bf235d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ZDG/Aenderung.lean"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40068165",
+      "hash": "sha256:b0298dd26ca9a1a965464d7444a20ba6a77caf9c54b1ffd49e3c3fd414eafc4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ZDG/Aenderung.lean"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40263260",
+      "hash": "sha256:4b2b4b8661d6d22e5f6092cb4e0bc72330352bb2b2b48a247498defeff4251d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ZDG/Einrichtung.lean"
+      ],
+      "historisch": [
+        "NOR40211685"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40263261",
+      "hash": "sha256:126fe9462ecf4699f8fa1461ae5ec9c704c178bcc01213f53b067b8985eef428",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ZDG/Einrichtung.lean"
+      ],
+      "historisch": [
+        "NOR40211686"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "76c",
+      "dokumentnummer": "NOR40270926",
+      "hash": "sha256:3771ba49dafa920ab3cd037fe0f24b0f0bf92854c27a46fc12fe24c11ec471d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/ZDG/Aenderung.lean",
+        "AustrianLawLean/ZDG/Einrichtung.lean",
+        "AustrianLawLean/ZDG/Erloeschen.lean",
+        "AustrianLawLean/ZDG/Widerruf.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -896,6 +1067,38 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/ZDG/Bezuege.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZDG 1986 §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZDG/Widerruf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZDG 1986 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZDG/Einrichtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZDG 1986 §18",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZDG/Aenderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZDG 1986 §19",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZDG/Aenderung.lean"
       ]
     }
   ]
