@@ -1,11 +1,11 @@
-import AustrianLawLean.Grundlagen.WertungSchnittstelle
+import AustrianLawLean.WaffG.Besitzverbot
 
 /-!
 # Pistole und Munition weitergeben (§§ 24, 28, 29, 32 WaffG)
 
 Fassung: RIS, Waffengesetz 1996 (Gesetzesnummer `10006016`), geltende Fassung am 27. Dezember 2026. § 24 (`NOR40271911`), § 28 (`NOR40271912`), § 29 (`NOR40271913`) in Kraft ab 28. April 2026. § 32 (`NOR40119240`) in Kraft ab 1. Oktober 2012.
 
-* **Wer darf sie bekommen?** Schusswaffen der Kategorie B, etwa Pistolen, nur wer einen passenden Waffenpass oder eine passende Waffenbesitzkarte hat. Munition dafür darf auch bekommen, wer eine gültige Jagdkarte hat.
+* **Wer darf sie bekommen?** Schusswaffen der Kategorie B, etwa Pistolen, nur wer einen passenden Waffenpass oder eine passende Waffenbesitzkarte hat, auf der noch Platz ist. Munition dafür darf auch bekommen, wer eine gültige Jagdkarte hat. Unter 18 und bei einem Waffenverbot geht beides nicht.
 * **Borgen:** Dauert es höchstens drei Werktage, heben beide die Daten sechs Monate auf. Dauert es länger, melden beide es sofort schriftlich der Behörde.
 * **Verkaufen oder verschenken:** Privat geht das nur mit einem ermächtigten Waffenhändler. Er prüft und meldet.
 * **Vernichten oder ins Ausland geben:** Der bisherige Besitzer meldet es sofort und weist nach, wo die Waffe geblieben ist.
@@ -22,7 +22,7 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 
 ## Befunde
 
-* **Mit der Jagdkarte gibt es Pistolenmunition, aber keine Pistole** (`waffg_jagdkarte_nur_munition`). Vor dem 28. April 2026 genügte die Jagdkarte auch für die Munition nicht.
+* **Mit der Jagdkarte gibt es Pistolenmunition, aber keine Pistole** (`waffg_jagdkarte_nur_munition`), und das erst ab 18 (`waffg_pistole_bekommen`). Vor dem 28. April 2026 genügte die Jagdkarte für die übliche Pistolenmunition nicht. Nur kleine Munition mit Randfeuerzündung war nicht an ein Papier gebunden (§ 24 alte Fassung).
 * **Patronen, die auch ins Gewehr passen** (`waffg_munition_passt_ins_gewehr`), darf auch haben, wer nur Papiere für Kategorie C hat.
 * **Nur drei Werktage** (`waffg_borgen_drei_werktage`) kann man eine Pistole ohne Meldung verborgen, und auch das nur an jemanden mit Waffenpass oder Waffenbesitzkarte.
 * **Kein privater Verkauf ohne Händler** (`waffg_privatverkauf_ueber_haendler`): Das gilt auch für Geschenke in der Familie. Der Händler darf dafür Geld verlangen.
@@ -30,6 +30,8 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 ## Auslegung
 
 * **Werktage:** Nach dem Ausschussbericht (AB 204 BlgNR XXVIII. GP) sind ‚lediglich Montag bis Freitag‘ Werktage. Die Regierungsvorlage 1996 (ErläutRV 457 BlgNR XX. GP) zählte bei der Wartefrist noch den Samstag mit. Das Modell bekommt die Zahl der Werktage als Eingabe.
+* **Erwerb aus einem anderen EU-Staat:** Wer dort lebt und am 28. April 2026 schon ein österreichisches Papier hatte, braucht für eine Pistole die Einwilligung seines Staates (§ 58 Abs 29).
+* **Munition unter 18:** Mit einer Ausnahme nach § 11 Abs 2 ist `offen`, ob sie auch Munition für das erlaubte Gewehr deckt; siehe `WaffG.Jugendliche`.
 * **Verschenken:** § 28 Abs 3 spricht von Eigentumsübertragung. Darunter fällt auch die Schenkung. Eine Erbschaft überlässt niemand; sie steht in § 43.
 * **Im Ausland bekommen:** Wer eine Pistole nur auf einer Reise mit dem Europäischen Feuerwaffenpass mitbringt, muss sie nach der Regierungsvorlage 2018 (ErläutRV 379 BlgNR XXVI. GP) nicht nach Abs 7 melden.
 * **§ 29:** Wer ohne Waffenpass und Waffenbesitzkarte erwerben darf, sind nach der Regierungsvorlage 1996 vor allem die Ausnahmen des § 47, etwa Behörden und Waffenhändler.
@@ -44,6 +46,7 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 * Weisungen an ermächtigte Händler und technische Vorgaben (§ 32 Abs 2 und 3).
 * Weitergabe auf Schießstätten; siehe `WaffG.SportschuetzeUndSchiessstaette`.
 * Die Wartefrist von vier Wochen (§ 41f) und Munition für Kategorie C (§ 31); siehe `WaffG.Registrierung`.
+* Die Ausnahmen des § 47 für Behörden, Dienstwaffen und das Waffengewerbe.
 * Die Strafen (§§ 50, 51).
 
 @nicht-modelliert p28/abs1/satz3: Inhalt der Meldung
@@ -58,13 +61,14 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 24, 28, 29, 32 WaffG, LVwG NÖ AV-98/001-2022, AV-1363/001-2024, AV-123/001-2026, LVwG Burgenland E 050/07/2023.003/002, LVwG Salzburg 405-10/221/1/6-2017 | `waffg_jagdkarte_nur_munition`, `waffg_munition_passt_ins_gewehr`, `waffg_waffe_dann_munition`, `waffg_borgen_drei_werktage`, `waffg_privatverkauf_ueber_haendler`, `waffg_haendlerpruefung`, `waffg_lieferung_ins_ausland`, `waffg_eu_staat_verstaendigt`, `waffg_ermaechtigung`
+-- Modultabelle: §§ 24, 28, 29, 32 WaffG, LVwG NÖ AV-98/001-2022, AV-1363/001-2024, AV-123/001-2026, LVwG Burgenland E 050/07/2023.003/002, LVwG Salzburg 405-10/221/1/6-2017 | `waffg_pistole_bekommen`, `waffg_jagdkarte_nur_munition`, `waffg_munition_passt_ins_gewehr`, `waffg_waffe_dann_munition`, `waffg_borgen_drei_werktage`, `waffg_privatverkauf_ueber_haendler`, `waffg_haendlerpruefung`, `waffg_lieferung_ins_ausland`, `waffg_eu_staat_verstaendigt`, `waffg_ermaechtigung`
 
 namespace AustrianLawLean.WaffG.UeberlassenKategorieB
 
 open Grundlagen.Wertung (Wertung)
 open Grundlagen.Wertung.Wertung
 open Grundlagen.WertungSchnittstelle
+open Besitzverbot (Mensch erwachsen)
 
 /-! ### Wer darf Pistole und Munition bekommen? (§§ 24, 28 Abs 1, 29) -/
 
@@ -80,7 +84,16 @@ inductive Papier where
   | keines
   deriving DecidableEq, Repr
 
-/-- § 24: Darf ihm Munition für Kategorie B überlassen werden, und darf er sie besitzen? `passtInSeineWaffe`: Sie eignet sich auch für sein Gewehr der Kategorie C.
+/-- Wer Pistole oder Munition bekommen soll. -/
+structure Empfaenger extends Mensch where
+  papier : Papier
+  /-- Auf seinem Waffenpass oder seiner Waffenbesitzkarte ist noch Platz für eine weitere Schusswaffe der Kategorie B. -/
+  platzFrei : Bool
+  /-- Er lebt in einem anderen EU-Staat, braucht dessen Einwilligung und weist sie nicht nach (§ 58 Abs 29). -/
+  einwilligungFehlt : Bool
+  deriving DecidableEq, Repr
+
+/-- § 24: Genügt sein Papier für Munition der Kategorie B? `passtInSeineWaffe`: Sie eignet sich auch für sein Gewehr der Kategorie C.
     * @key p24/abs1
     * @key p24/abs2 -/
 def Papier.munitionB (p : Papier) (passtInSeineWaffe : Bool) : Bool :=
@@ -89,11 +102,17 @@ def Papier.munitionB (p : Papier) (passtInSeineWaffe : Bool) : Bool :=
   | .nurKategorieC => passtInSeineWaffe
   | .keines => false
 
-/-- § 28 Abs 1 Satz 1: Darf ihm eine Schusswaffe der Kategorie B überlassen werden?
-    * @key p28/abs1/satz1 -/
+/-- § 28 Abs 1 Satz 1: Ist es die richtige Art von Papier für eine Schusswaffe der Kategorie B? -/
 def Papier.schusswaffeB : Papier → Bool
   | .waffenpassB | .waffenbesitzkarteB => true
   | _ => false
+
+/-- § 24 mit §§ 11, 11a, 12: Darf ihm Munition für Kategorie B überlassen werden, und darf er sie besitzen? -/
+def Empfaenger.darfMunition (e : Empfaenger) (passtInSeineWaffe : Bool) : Wertung := und (nicht (e.toMensch.verboten (.munition passtInSeineWaffe))) (ofBool (e.papier.munitionB passtInSeineWaffe))
+
+/-- § 28 Abs 1 Satz 1 mit §§ 11, 11a, 12 und § 58 Abs 29: Darf ihm eine Schusswaffe der Kategorie B überlassen werden?
+    * @key p28/abs1/satz1 -/
+def Empfaenger.darfPistole (e : Empfaenger) : Wertung := und (nicht (e.toMensch.verboten (.schusswaffe .b))) (ofBool (e.papier.schusswaffeB && e.platzFrei && !e.einwilligungFehlt))
 
 /-- § 29: Zählt die Weitergabe überhaupt als Überlassen? Nicht, wenn die Ware direkt ins Ausland geht und im Inland niemand sie bekommt,
     oder wenn der Empfänger sie ohne Waffenpass und Waffenbesitzkarte erwerben darf.
@@ -186,6 +205,18 @@ def entziehen (versagungsgrund andererMissbrauch : Wertung) (weisungTrotzAbmahnu
   oder (ofBool weisungTrotzAbmahnungMissachtet) (oder versagungsgrund andererMissbrauch)
 
 /-! ### Sätze -/
+
+/-- Eine Erwachsene mit Waffenbesitzkarte, auf der noch Platz ist. -/
+def mitBesitzkarte : Empfaenger := { erwachsen with papier := .waffenbesitzkarteB, platzFrei := true, einwilligungFehlt := false }
+
+/-- Befund: Eine Pistole bekommt nur, wer ein Papier mit freiem Platz hat. Unter 18 und bei einem Waffenverbot gibt es weder Pistole noch Munition, auch nicht mit Jagdkarte. -/
+theorem waffg_pistole_bekommen :
+    mitBesitzkarte.darfPistole = ja ∧ { mitBesitzkarte with platzFrei := false }.darfPistole = nein ∧ { mitBesitzkarte with einwilligungFehlt := true }.darfPistole = nein ∧ { mitBesitzkarte with papier := .jagdkarte }.darfPistole = nein ∧
+    { mitBesitzkarte with waffenverbot := true }.darfPistole = nein ∧ { mitBesitzkarte with verbot11a := offen }.darfPistole = offen ∧
+    { mitBesitzkarte with papier := .jagdkarte, alter := 18 }.darfMunition false = ja ∧ { mitBesitzkarte with papier := .jagdkarte, alter := 17 }.darfMunition false = nein ∧ { mitBesitzkarte with papier := .jagdkarte, waffenverbot := true }.darfMunition false = nein ∧
+    { mitBesitzkarte with papier := .jagdkarte, alter := 17, ausnahme := some .jagd }.darfMunition true = offen ∧ { mitBesitzkarte with papier := .jagdkarte, alter := 17, ausnahme := some .jagd }.darfMunition false = nein ∧
+    { mitBesitzkarte with papier := .keines }.darfMunition true = nein ∧ { mitBesitzkarte with papier := .nurKategorieC }.darfMunition true = ja ∧ { mitBesitzkarte with papier := .nurKategorieC }.darfMunition false = nein := by
+  decide
 
 /-- Befund: Mit einer Jagdkarte bekommt man Pistolenmunition, aber keine Pistole. -/
 theorem waffg_jagdkarte_nur_munition (b : Bool) :

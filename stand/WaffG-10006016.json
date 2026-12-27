@@ -680,6 +680,19 @@
       "dateien": [
         "AustrianLawLean/WaffG/ReisenMitWaffen.lean"
       ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40271946",
+      "hash": "sha256:5aee6444f3507a890bd3d2a3aa753290cd80c969f25f72c5ca8adf4751084e80",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffG/GewehreKategorieC.lean"
+      ]
     }
   ],
   "judikatur": [
