@@ -57,6 +57,7 @@ Abläufe und Zusammenhänge als Bild. Die Diagramme zeigen, was das Modell rechn
     <span>Muss ich mich ausweisen? Entscheidungsbaum zum § 35 des Sicherheitspolizeigesetzes.</span>
   </a>
   <a class="entry-card" href="diagramme/schwanger-arbeit.html"><b>Schwanger: Darf ich diese Arbeit noch machen?</b><span>Heben, Nachtdienst, Überstunden: Was ist in der Schwangerschaft verboten? Entscheidungsbaum zum Mutterschutzgesetz.</span></a>
+  <a class="entry-card" href="diagramme/elternteilzeit.html"><b>Elternteilzeit: Muss mein Arbeitgeber zustimmen?</b><span>Weniger Stunden nach der Geburt: Wann haben Sie einen Anspruch? Entscheidungsbaum zum Mutterschutzgesetz.</span></a>
   <a class="entry-card" href="diagramme/ueberstunden.html">
     <b>Muss ich heute länger arbeiten?</b>
     <span>Wann darf ich Überstunden ablehnen? Entscheidungsbaum zu den §§ 6, 7 und 9 des Arbeitszeitgesetzes.</span>

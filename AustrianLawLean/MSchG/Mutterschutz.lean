@@ -66,6 +66,8 @@ Zitate:
   §§ 15h und 15i ist, dass die Dienstnehmerin mit dem Kind im gemeinsamen Haushalt lebt oder eine
   Obsorge nach den §§ 177 Abs. 4 oder 179 des Allgemeinen bürgerlichen Gesetzbuchs, JGS Nr. 946/1811,
   gegeben ist und sich der Vater nicht gleichzeitig in Karenz befindet.“
+* **§ 15j Abs 10 MSchG:** „Kommt es zu einer Vereinbarung über ein Teilzeitmodell außerhalb der
+  Bandbreite, liegt dennoch eine Teilzeitbeschäftigung im Sinne des § 15h oder § 15i vor.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -112,14 +114,14 @@ früher hier genannten Abfragen (`"MSchG §10"` u. a.) lieferten nur das Markens
   verlängert sich entsprechend), ist die Frist vor der Geburt länger und die Gesamtfrist wird um diese
   Wochen länger als 16 (`gesamtschutzfrist_spaet`); eine Kürzung nach der Geburt sieht § 5 nicht vor.
 * **Elternteilzeit nur mit Voraussetzungen (`teilzeit_ohne_drei_jahre_kein_anspruch`,
-  `teilzeit_ohne_20_dn_kein_anspruch`, `teilzeit_ohne_bandbreite_ausgeschlossen`,
+  `teilzeit_ohne_20_dn_kein_anspruch`, `teilzeit_ohne_bandbreite_kein_anspruch`,
   `teilzeit_ohne_drei_jahre_nur_vereinbarung`, `teilzeit_ohne_haushalt_ausgeschlossen`):** Ohne drei
   Jahre Dienstverhältnis, ohne mehr als 20 Dienstnehmer im Betrieb (oder als Lehrling) gibt es nach § 15h
   keinen Rechtsanspruch; möglich bleibt die Vereinbarung nach § 15i, sofern die Voraussetzungen von
   § 15i und § 15j Abs 1 vorliegen. Fehlt der gemeinsame Haushalt oder die Obsorge, ist der Vater
-  gleichzeitig in Karenz (§ 15j Abs 1 gilt für §§ 15h und 15i), ist das Kind zu alt (acht Jahre vollendet)
-  oder wird die Bandbreite nicht eingehalten (§ 15i verlangt sie ebenso), gibt es weder Rechtsanspruch
-  noch Vereinbarung (`.ausgeschlossen`).
+  gleichzeitig in Karenz (§ 15j Abs 1 gilt für §§ 15h und 15i) oder ist das Kind zu alt (acht Jahre
+  vollendet), gibt es weder Rechtsanspruch noch Vereinbarung (`.ausgeschlossen`). Außerhalb der Bandbreite
+  gibt es keinen Rechtsanspruch, eine Vereinbarung zählt aber trotzdem als Elternteilzeit (§ 15j Abs 10).
 * **Karenz länger bei Teilung (`karenz_geteilt_laenger`):** 22 Lebensmonate allein, 24 bei Teilung mit dem
   anderen Elternteil oder als Alleinerziehende. Bis 24 reicht sie auch ohne beides, wenn der andere Elternteil keinen
   Anspruch hat und spät genug gemeldet wird (`karenz_ohne_anderen_anspruch`, § 15 Abs 3a).
@@ -352,30 +354,33 @@ structure Teilzeit where
 inductive Anspruch where
   /-- Rechtsanspruch nach § 15h Abs 1. -/
   | rechtsanspruch
-  /-- Kein Rechtsanspruch nach § 15h (Dienstverhältnis, Betriebsgröße oder Lehrverhältnis); eine
-      Vereinbarung nach § 15i bleibt möglich. -/
+  /-- Kein Rechtsanspruch nach § 15h (Dienstverhältnis, Betriebsgröße, Lehrverhältnis oder Bandbreite);
+      eine Vereinbarung bleibt möglich (§ 15i, außerhalb der Bandbreite § 15j Abs 10). -/
   | nurVereinbarung
   /-- Weder Rechtsanspruch nach § 15h noch Vereinbarung nach § 15i: Eine Voraussetzung fehlt, die beide
       verlangen (§ 15j Abs 1: gemeinsamer Haushalt oder Obsorge, Vater nicht gleichzeitig in Karenz;
-      Alter des Kindes; Bandbreite). -/
+      Alter des Kindes). -/
   | ausgeschlossen
   deriving DecidableEq, Repr
 
 /-- Voraussetzungen, die § 15h und § 15i gemeinsam verlangen: § 15j Abs 1 (gemeinsamer Haushalt oder
     Obsorge, Vater nicht gleichzeitig in Karenz), Alter des Kindes (bis Ablauf des achten Lebensjahres:
-    `kindAlter < 8`) und Bandbreite (Reduktion um mindestens 20 vH, mindestens zwölf Stunden). -/
+    `kindAlter < 8`). -/
 def gemeinsameVoraussetzungen (t : Teilzeit) : Bool :=
-  t.haushaltOderObsorge && !t.vaterInKarenz && decide (t.kindAlter < 8) &&
-    decide (t.stundenNeu * 100 ≤ t.stundenAlt * 80) && decide (12 ≤ t.stundenNeu)
+  t.haushaltOderObsorge && !t.vaterInKarenz && decide (t.kindAlter < 8)
 
-/-- § 15h Abs 1 Z 1 bis 3, § 15i und § 15j Abs 1 MSchG. Die Reduktion um mindestens 20 vH heißt
+/-- § 15h Abs 1 Z 3: Bandbreite (Reduktion um mindestens 20 vH, mindestens zwölf Stunden). -/
+def bandbreiteEingehalten (t : Teilzeit) : Bool :=
+  decide (t.stundenNeu * 100 ≤ t.stundenAlt * 80) && decide (12 ≤ t.stundenNeu)
+
+/-- § 15h Abs 1 Z 1 bis 3, § 15i und § 15j Abs 1 und 10 MSchG. Die Reduktion um mindestens 20 vH heißt
     `stundenNeu * 100 ≤ stundenAlt * 80`, die Untergrenze `12 ≤ stundenNeu`. Fehlt eine gemeinsame
     Voraussetzung (`gemeinsameVoraussetzungen`), ist die Teilzeit ausgeschlossen; sonst Rechtsanspruch,
     wenn auch die besonderen Voraussetzungen des § 15h vorliegen (drei Jahre, mehr als 20 Dienstnehmer,
-    kein Lehrverhältnis), sonst nur Vereinbarung. -/
+    kein Lehrverhältnis, Bandbreite), sonst nur Vereinbarung. -/
 def teilzeit (t : Teilzeit) : Anspruch :=
   if !gemeinsameVoraussetzungen t then .ausgeschlossen
-  else if 36 ≤ t.dienstverhaeltnisMonate && 20 < t.dienstnehmerImBetrieb && !t.lehrling
+  else if 36 ≤ t.dienstverhaeltnisMonate && 20 < t.dienstnehmerImBetrieb && !t.lehrling && bandbreiteEingehalten t
   then .rechtsanspruch else .nurVereinbarung
 
 /-- Befund (§ 15h Abs 1 Z 1): Ohne drei Jahre ununterbrochenes Dienstverhältnis gibt es keinen
@@ -393,16 +398,19 @@ theorem teilzeit_ohne_20_dn_kein_anspruch (t : Teilzeit) (h : t.dienstnehmerImBe
   unfold teilzeit
   split <;> simp [this]
 
-/-- Befund (§ 15h Abs 1 Z 3, § 15i): Wird die Bandbreite nicht eingehalten (Reduktion um weniger als
-    20 vH oder unter zwölf Stunden), gibt es weder Rechtsanspruch noch Vereinbarung. -/
-theorem teilzeit_ohne_bandbreite_ausgeschlossen (t : Teilzeit)
+/-- Befund (§ 15h Abs 1 Z 3, § 15j Abs 10): Wird die Bandbreite nicht eingehalten (Reduktion um weniger als
+    20 vH oder unter zwölf Stunden), gibt es keinen Rechtsanspruch. -/
+theorem teilzeit_ohne_bandbreite_kein_anspruch (t : Teilzeit)
     (h : ¬ (t.stundenNeu * 100 ≤ t.stundenAlt * 80 ∧ 12 ≤ t.stundenNeu)) :
-    teilzeit t = .ausgeschlossen := by
-  unfold teilzeit gemeinsameVoraussetzungen
-  by_cases h1 : t.stundenNeu * 100 ≤ t.stundenAlt * 80
-  · have h2 : ¬ 12 ≤ t.stundenNeu := fun h2 => h ⟨h1, h2⟩
-    simp [h2]
-  · simp [h1]
+    teilzeit t ≠ .rechtsanspruch := by
+  have hb : bandbreiteEingehalten t = false := by
+    unfold bandbreiteEingehalten
+    by_cases h1 : t.stundenNeu * 100 ≤ t.stundenAlt * 80
+    · have h2 : ¬ 12 ≤ t.stundenNeu := fun h2 => h ⟨h1, h2⟩
+      simp [h2]
+    · simp [h1]
+  unfold teilzeit
+  split <;> simp [hb]
 
 /-- Befund (§ 15j Abs 1 für §§ 15h und 15i): Ohne gemeinsamen Haushalt oder Obsorge, oder wenn sich der
     Vater gleichzeitig in Karenz befindet, ist die Teilzeit ausgeschlossen (nicht nur der
@@ -433,11 +441,11 @@ theorem mehr_karenz_nie_mehr_teilzeit (v k1 k2 z : Nat) (h : k1 ≤ k2) :
 
 /-- Beispiele: 30 Wochenstunden auf 24 (genau 20 vH weniger) sind zulässig, 30 auf 25 nicht; 12 Stunden
     sind die Untergrenze. Fehlende drei Jahre, Betriebsgröße oder ein Lehrverhältnis: nur Vereinbarung;
-    zu altes Kind, Vater in Karenz, kein Haushalt, Bandbreite verfehlt: ausgeschlossen. -/
+    Bandbreite verfehlt: nur Vereinbarung; zu altes Kind, Vater in Karenz, kein Haushalt: ausgeschlossen. -/
 example :
     teilzeit ⟨40, 50, 40, 32, 2, false, true, false⟩ = .rechtsanspruch ∧
-    teilzeit ⟨40, 50, 30, 25, 2, false, true, false⟩ = .ausgeschlossen ∧
-    teilzeit ⟨40, 50, 20, 10, 2, false, true, false⟩ = .ausgeschlossen ∧
+    teilzeit ⟨40, 50, 30, 25, 2, false, true, false⟩ = .nurVereinbarung ∧
+    teilzeit ⟨40, 50, 20, 10, 2, false, true, false⟩ = .nurVereinbarung ∧
     teilzeit ⟨20, 50, 40, 32, 2, false, true, false⟩ = .nurVereinbarung ∧
     teilzeit ⟨40, 20, 40, 32, 2, false, true, false⟩ = .nurVereinbarung ∧
     teilzeit ⟨40, 50, 40, 32, 8, false, true, false⟩ = .ausgeschlossen ∧
