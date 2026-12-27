@@ -1,0 +1,90 @@
+import AustrianLawLean.TaxiOOe.Betrieb
+import AustrianLawLean.TaxiNOe.Betrieb
+import AustrianLawLean.TaxiSbg.Betrieb
+import AustrianLawLean.TaxiTirol.Betrieb
+
+/-!
+# Fragen: Taxi-Betriebsordnungen der Länder Oberösterreich, Niederösterreich, Salzburg und Tirol
+
+Beispielfragen an die Module `TaxiOOe.Betrieb`, `TaxiNOe.Betrieb`, `TaxiSbg.Betrieb` und `TaxiTirol.Betrieb`. Die Antworten gelten im Modell (siehe Dateikopf der Module); Wien ist nicht hier, sondern in `GelverkG.Betriebsordnung` beantwortet. Die Beispielzahlen sind ausgedacht. Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.Taxi
+
+/-! ## Oberösterreich -/
+
+open AustrianLawLean.TaxiOOe.Betrieb in
+/-- **Frage:** Mein Taxi in Linz hat drei normale Türen und eine Schiebetür. Reicht das für die Mindestzahl von vier Türen? **Antwort:** Ja, nach der Lesart des Moduls zählt die Schiebetür als zwei Türen (§ 6 Abs 1 Oö. Taxi-BO); drei Drehtüren und eine Schiebetür genügen, eine Drehtür und eine Schiebetür nicht. -/
+theorem frage_oo_tueren :
+    tuerenGenuegen 3 1 = true ∧ tuerenGenuegen 1 1 = false := by
+  decide
+
+open AustrianLawLean.TaxiOOe.Betrieb in
+/-- **Frage:** Meine Gemeinde hat genau 100 000 Einwohner und keinen verbindlichen Tarif. Muss ich einen Taxameter einbauen? **Antwort:** Nein, die Pflicht (§ 11 Abs 1 Oö. Taxi-BO) setzt mehr als 100 000 Einwohner oder einen verbindlichen Tarif voraus; mit 100 001 Einwohnern wäre sie da. -/
+theorem frage_oo_taxameter :
+    fahrpreisanzeigerPflicht 100000 false false = false ∧
+      fahrpreisanzeigerPflicht 100001 false false = true := by
+  decide
+
+open AustrianLawLean.TaxiOOe.Betrieb in
+/-- **Frage:** Mein Ersatzauto habe ich am 1. März in Betrieb genommen. Darf ich es am 29. Kalendertag, also am 29. März, noch einsetzen? **Antwort:** Nein, vier Wochen sind 28 Kalendertage, der Tag der Inbetriebnahme gezählt als Tag 1 (§ 27 Abs 1 Oö. Taxi-BO; Lesart). Am 28. Kalendertag ist es noch erlaubt. -/
+theorem frage_oo_ersatz :
+    ersatzfahrzeugZulaessig 28 = true ∧ ersatzfahrzeugZulaessig 29 = false := by
+  decide
+
+/-! ## Niederösterreich -/
+
+open AustrianLawLean.TaxiNOe.Betrieb in
+/-- **Frage:** Der Fahrpreis ist 30 Euro, der Fahrgast zahlt mit einem 50-Euro-Schein. Ich habe 19 Euro Wechselgeld. Reicht das? **Antwort:** Nein, nach § 6 Abs 1 NÖ Taxi-BO muss ich auf einen 50-Euro-Schein herausgeben können, also 20 Euro; 19 Euro reichen nicht. -/
+theorem frage_noe_wechselgeld :
+    wechselgeldNOe 3000 1900 = some false ∧ wechselgeldNOe 3000 2000 = some true := by
+  decide
+
+open AustrianLawLean.TaxiNOe.Betrieb in
+/-- **Frage:** Ich stehe in einem Ort ohne Standplatz außerhalb einer Taxistandplatzfläche, das Taxi ist besetzt. Darf ich halten? **Antwort:** Ja, nach § 18 Abs 1 NÖ Taxi-BO darf ein Taxi, das besetzt gekennzeichnet ist, außerhalb der Standplätze halten oder parken; die StVO 1960 bleibt daneben anwendbar (VwGH 2010/02/0252, Fassung 1994, Analogie zum gleichen Wortlaut). -/
+theorem frage_noe_halten :
+    haltenNOe false true false = some true := by
+  decide
+
+open AustrianLawLean.TaxiNOe.Betrieb in
+/-- **Frage:** Ein Kunde ruft mich aus einer anderen Gemeinde an, in der es keinen verbindlichen Tarif und keinen Standplatz gibt. Bin ich verpflichtet zu fahren? **Antwort:** Nein, die Beförderungspflicht nach § 14 Abs 1 NÖ Taxi-BO reicht nur über die Standortgemeinde hinaus, wenn ein verbindlicher Tarif gilt und der Kunde in ein auf einem Standplatz bereitgehaltenes Taxi einsteigt; das gilt ab dem 1. März 2022. -/
+theorem frage_noe_befoerderung :
+    befoerderungspflichtNOe ⟨2026, 12, 27⟩ false false false = some false := by
+  decide
+
+/-! ## Salzburg -/
+
+open AustrianLawLean.TaxiSbg.Betrieb in
+/-- **Frage:** Mein Taxi ist 4199 Millimeter lang, laut Typenschein. Darf ich es in Salzburg einsetzen? **Antwort:** Nein, nach § 15 Abs 2 lit a der Salzburger Taxi- und Gästewagen-BO sind mindestens 4200 Millimeter Außenlänge nötig, und allein der Typenschein zählt (§ 15 Abs 3). -/
+theorem frage_sbg_laenge :
+    masseSbg 4199 1560 1300 400 5 false = false ∧ masseSbg 4200 1560 1300 400 5 false = true := by
+  decide
+
+open AustrianLawLean.TaxiSbg.Betrieb in
+/-- **Frage:** In meiner Gemeinde gibt es keinen verbindlichen Tarif. Darf ich trotzdem einen Fahrpreisanzeiger einbauen? **Antwort:** Nein, § 24 Abs 2 erklärt den Einbau für unzulässig, wenn kein verbindlicher Tarif festgelegt ist. -/
+theorem frage_sbg_fahrpreisanzeiger :
+    fahrpreisanzeigerSbg false false = some false := by
+  decide
+
+open AustrianLawLean.TaxiSbg.Betrieb in
+/-- **Frage:** Ein Fahrgast will mit einem Hund ohne Maulkorb mitfahren, der aber ein Assistenzhund ist. Darf ich ihn ausschließen? **Antwort:** Nein, § 8 Z 2 nimmt Assistenzhunde vom Ausschluss aus. Bei einem anderen Hund ohne Maulkorb wäre der Ausschluss dagegen zulässig (Ja). -/
+theorem frage_sbg_hund :
+    ausschliessbarSbg false true true false = false ∧
+      ausschliessbarSbg false true false false = true := by
+  decide
+
+/-! ## Tirol -/
+
+open AustrianLawLean.TaxiTirol.Betrieb in
+/-- **Frage:** Mein Taxi ist seit 2020 im Taxibetrieb und hat keine Euro-6-Zertifizierung. Darf ich es weiterfahren? **Antwort:** Ja, nach § 3 Abs 4 TPBBO 2020 darf ein Fahrzeug, das schon im Taxigewerbe verwendet wird und die Voraussetzungen des Abs 3 nicht erfüllt, durch den bisherigen Zulassungsbesitzer bis zur Abmeldung weiterverwendet werden; eine Ausnahme nach Abs 5 ist hier nicht geprüft. Ein neu zugelassenes Fahrzeug ohne Euro 6 darf dagegen nicht eingesetzt werden. -/
+theorem frage_tir_euro6 :
+    euro6Verwendbar false true false = true ∧ euro6Verwendbar false false false = false := by
+  decide
+
+open AustrianLawLean.TaxiTirol.Betrieb in
+/-- **Frage:** Nach einem Unfall fahre ich mit einem Ersatzauto. Wie lange darf ich es einsetzen, wenn es ein Schadensfall ist? **Antwort:** Höchstens 30 Kalendertage (§ 4 Abs 1 TPBBO 2020; der erste Tag zählt als Tag 1). Am 31. Tag ist es nicht mehr erlaubt. -/
+theorem frage_tir_ersatz :
+    ersatzTirol true 30 = some true ∧ ersatzTirol true 31 = some false := by
+  decide
+
+end AustrianLawLean.Fragen.Taxi
