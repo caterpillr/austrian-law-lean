@@ -73,8 +73,7 @@ nach RS0052343.
   und die Lage der Ersatzruhe (§ 6 Abs 5) rechnet `ARG.SchichtUndErsatzruhe5`, die Ausnahmen (§§ 2 Abs 2, 10 bis 18
   ARG) `ARG.SonntagsarbeitGruende10`. Hier fehlt außerdem die Wochenruhe im Einzelnen (Lage des ganzen
   Wochentags).
-* Die Anrechnung der Ersatzruhe auf die Wochenarbeitszeit (§ 6 Abs 1 Satz 1) und das Zusammenspiel mit
-  der täglichen Ruhezeit nach § 12 AZG (`AZG.Ruhezeiten`).
+* Das Zusammenspiel mit der täglichen Ruhezeit nach § 12 AZG (`AZG.Ruhezeiten`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -155,6 +154,11 @@ def summe : List Nat → Nat
     @key 10008541/p6/abs1/satz2 -/
 def ersatzruheMinuten (naechsterBeginn : Nat) (arbeit : List Abschnitt) : Nat :=
   summe (arbeit.map (imFenster naechsterBeginn))
+
+/-- § 6 Abs 1 Satz 1: Die Ersatzruhe ist auf die Wochenarbeitszeit anzurechnen: Von der Wochenarbeitszeit der folgenden Arbeitswoche bleibt nur
+    der Rest zu leisten (Minuten).
+    @key 10008541/p6/abs1/satz1 -/
+def restArbeitszeit (wochenarbeitszeit ersatzruhe : Nat) : Nat := wochenarbeitszeit - ersatzruhe
 
 /-- Gesamte Arbeit in der wöchentlichen Ruhezeit in Minuten. -/
 def arbeitInRuhe (arbeit : List Abschnitt) : Nat := summe (arbeit.map (fun a => a.2 - a.1))
@@ -253,6 +257,11 @@ theorem ersatzruhe_nur_im_fenster (n : Nat) (a : Abschnitt) (h : a.2 ≤ n - 36 
     imFenster n a = 0 := by
   unfold imFenster
   omega
+
+/-- Befund (§ 6 Abs 1 Satz 1): Bei 38 Stunden Wochenarbeitszeit (2 280 Minuten) und 6 Stunden Ersatzruhe bleiben 32 Stunden zu leisten. -/
+theorem ersatzruhe_angerechnet :
+    restArbeitszeit 2280 360 = 1920 ∧ restArbeitszeit 2280 0 = 2280 ∧ restArbeitszeit 100 200 = 0 := by
+  decide
 
 /-- Befund (§ 6 Abs 3): Nachzuholen ist nie mehr als die Ersatzruhe und nie mehr als die gearbeitete Zeit. -/
 theorem nachzuholen_begrenzt (e a : Nat) : nachzuholen e a ≤ e ∧ nachzuholen e a ≤ a := by

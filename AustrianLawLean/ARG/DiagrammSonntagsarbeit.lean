@@ -5,7 +5,8 @@ import AustrianLawLean.ARG.SchichtUndErsatzruhe5
 /-!
 # Entscheidungsbaum ‚Muss ich am Sonntag oder Feiertag arbeiten?‘
 
-Der Baum fragt der Reihe nach: Gilt das Arbeitsruhegesetz (§ 1)? Ist es der 8. Dezember in einem Geschäft (§ 13a)? Erlaubt etwas anderes die
+Der Baum fragt der Reihe nach: Gilt das Arbeitsruhegesetz (§ 1)? Ist es gewöhnlicher Verkauf am 8. Dezember in einem Geschäft (§ 13a, ohne
+Notfall und ohne andere Erlaubnis)? Erlaubt etwas anderes die
 Arbeit (§§ 10 bis 18, Verordnungen, Kollektivvertrag)? Gibt es eine Vereinbarung nach § 12b, ohne Betriebsrat mit Ihnen oder als
 Betriebsvereinbarung? Was unbekannt ist, führt zu `nachfragen`; das steht in der Überschrift des Bildes. Die Blätter stimmen mit dem Modell
 überein (`sonntag_baum_wie_modell`).
@@ -14,7 +15,7 @@ Betriebsvereinbarung? Was unbekannt ist, führt zu `nachfragen`; das steht in de
 
 ## Befunde
 
-* **Befund:** Am 8. Dezember im Geschäft und bei der Einzelvereinbarung ohne Betriebsrat darf man ablehnen (`sonntag_baum_wie_modell`).
+* **Befund:** Am 8. Dezember im gewöhnlichen Verkauf und bei der Einzelvereinbarung ohne Betriebsrat darf man ablehnen (`sonntag_baum_wie_modell`).
 * **Befund:** Ein `nein` gibt es nur, wenn auch die anderen Ausnahmen ausgeschlossen sind (`sonntag_baum_wie_modell`, `sonntag_unbekannt`).
 
 ## Nicht modelliert
@@ -22,6 +23,7 @@ Betriebsvereinbarung? Was unbekannt ist, führt zu `nachfragen`; das steht in de
 * Jugendliche, Haushalt, Landwirtschaft und die anderen ausgenommenen Gruppen haben eigene Regeln; der Baum sagt dort nur, dass das
   Arbeitsruhegesetz nicht gilt.
 * Die Folgen für Entgelt und Ersatzruhe stehen unter dem Bild, nicht darin.
+* Das eigene Verbot für Schwangere und Stillende (§ 7 MSchG) steht nur als Hinweis im ersten Kasten; der Baum prüft es nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -50,6 +52,7 @@ inductive Blatt where
 /-- Was man über den Fall weiß; alles darf unbekannt sein (`offen`). -/
 structure Lage where
   gilt : Wertung
+  /-- Gewöhnlicher Verkauf am 8. Dezember (Werktag) in einem Geschäft, ohne Notfall oder andere Erlaubnis. -/
   dezember : Wertung
   andereErlaubnis : Wertung
   einzelvereinbarung : Wertung
@@ -80,13 +83,13 @@ def auswerten (v : Lage) : Baum → Blatt
     | .offen => .nachfragen
 
 def fragGilt : Frage :=
-  ⟨"gilt", "Sind Sie Arbeitnehmerin oder Arbeitnehmer,\nfür die das Arbeitsruhegesetz gilt?\n(Nein etwa unter 18, im Haushalt,\nin der Landwirtschaft oder leitend\nmit freier Zeiteinteilung.)", Lage.gilt, "NOR40243255"⟩
+  ⟨"gilt", "Sind Sie Arbeitnehmerin oder Arbeitnehmer,\nfür die das Arbeitsruhegesetz gilt?\n(Nein etwa unter 18, im Haushalt,\nin der Landwirtschaft oder leitend\nmit freier Zeiteinteilung.)\nSchwanger oder stillend? Dann gilt\nein eigenes Verbot mit wenigen Ausnahmen.", Lage.gilt, "NOR40243255"⟩
 def fragDezember : Frage :=
-  ⟨"dezember", "Geht es um den 8. Dezember\nan einem Werktag in einem Geschäft?", Lage.dezember, "NOR40042425"⟩
+  ⟨"dezember", "Geht es um gewöhnlichen Verkauf\nam 8. Dezember (ein Werktag) im Geschäft?\n(Nein bei Notfall oder wenn etwas\nanderes die Arbeit erlaubt.)", Lage.dezember, "NOR40042425"⟩
 def fragErlaubnis : Frage :=
   ⟨"erlaubnis", "Erlaubt das Gesetz, eine Verordnung oder ein\nKollektivvertrag diese Arbeit? (Etwa Notfall,\nBewachung, Messe oder eine Branche,\ndie auch sonntags arbeiten darf.)", Lage.andereErlaubnis, "NOR40196093"⟩
 def fragEinzel : Frage :=
-  ⟨"einzel", "Haben Sie es ohne Betriebsrat schriftlich\nvereinbart, weil vorübergehend viel zu tun ist?\n(Höchstens viermal im Jahr, nie vier Wochenenden\nhintereinander, nicht für Verkauf.)", Lage.einzelvereinbarung, "NOR40243258"⟩
+  ⟨"einzel", "Haben Sie es ohne Betriebsrat schriftlich\nvereinbart, weil vorübergehend viel zu tun ist?\n(Zeitlich begrenzt, höchstens viermal im Jahr,\nnie vier Wochenenden hintereinander,\nnicht für Verkauf.)", Lage.einzelvereinbarung, "NOR40243258"⟩
 def fragBv : Frage :=
   ⟨"bv", "Erlaubt es eine Betriebsvereinbarung,\nweil vorübergehend viel zu tun ist?\n(Gleiche Grenzen wie oben.)", Lage.betriebsvereinbarung, "NOR40243258"⟩
 
@@ -103,7 +106,7 @@ def Blatt.text : Blatt → String
   | .dezemberAblehnen => "Nein. Sie dürfen ohne Grund\nablehnen und dürfen dafür\nnicht benachteiligt werden."
   | .erlaubt => "Die Arbeit ist erlaubt.\nOb Sie müssen, hängt auch\nvom Vertrag ab. Fragen Sie nach,\nbevor Sie ablehnen: Sonst droht\ndie Kündigung."
   | .ablehnen => "Nein. Sie dürfen ohne Grund\nablehnen. Bei Kündigung deswegen:\nKlage binnen zwei Wochen."
-  | .betriebsvereinbarung => "Die Arbeit ist erlaubt.\nOb Sie ablehnen dürfen,\nregelt das Gesetz nicht."
+  | .betriebsvereinbarung => "Die Arbeit ist erlaubt.\nOb Sie ablehnen dürfen, regelt\ndas Gesetz nicht. Fragen Sie nach,\nbevor Sie ablehnen: Sonst droht\nKündigung oder Entlassung."
   | .verboten => "Nein. Nach dem Arbeitsruhegesetz\ndarf man Sie dann nicht beschäftigen."
   | .nachfragen => "Fragen Sie nach:\nWorauf stützt sich die Arbeit?"
 
@@ -112,16 +115,18 @@ def Blatt.text : Blatt → String
 /-- **Satz:** Die Blätter entsprechen dem Modell: Nur ohne Betriebsrat gibt es ein gesichertes Ablehnungsrecht, am 8. Dezember darf man ablehnen,
     ohne jede Erlaubnis darf nicht beschäftigt werden, und die ausgenommenen Gruppen erfasst § 1 nicht. -/
 theorem sonntag_baum_wie_modell :
-    auswerten ⟨.ja, .nein, .nein, .ja, .nein⟩ baum = .ablehnen ∧ BetriebsvereinbarungAusnahme12b.ablehnungsrecht (.ohneBetriebsrat true) = .ja ∧
+    auswerten ⟨.ja, .nein, .nein, .ja, .nein⟩ baum = .ablehnen ∧
+    BetriebsvereinbarungAusnahme12b.ablehnungsrecht ⟨2026, 9, 6⟩ (.ohneBetriebsrat true) = .ja ∧
     auswerten ⟨.ja, .nein, .nein, .nein, .ja⟩ baum = .betriebsvereinbarung ∧
-    BetriebsvereinbarungAusnahme12b.ablehnungsrecht (.mitBetriebsrat true) = .offen ∧
+    BetriebsvereinbarungAusnahme12b.ablehnungsrecht ⟨2026, 9, 6⟩ (.mitBetriebsrat true) = .offen ∧
     auswerten ⟨.ja, .ja, .nein, .nein, .nein⟩ baum = .dezemberAblehnen ∧
     BetriebsvereinbarungAusnahme12b.achterDezember ⟨2026, 12, 8⟩ true true true = some false ∧
     auswerten ⟨.ja, .nein, .nein, .nein, .nein⟩ baum = .verboten ∧ SonntagsarbeitGruende10.beschaeftigungInRuhe [] true 1 1 = .nein ∧
     auswerten ⟨.ja, .nein, .ja, .nein, .nein⟩ baum = .erlaubt ∧
     SonntagsarbeitGruende10.beschaeftigungInRuhe [.z3Brandschutz] true 1 1 = .ja ∧
     auswerten ⟨.nein, .nein, .nein, .nein, .nein⟩ baum = .andereRegeln ∧
-    ArbeitsruheGeltung1.argGilt ⟨2026, 1, 1⟩ [.z6Kjbg] .keine = .nein := by
+    ArbeitsruheGeltung1.argGilt ⟨2026, 1, 1⟩ [.z6Kjbg] .keine = .nein ∧
+    SonntagsarbeitGruende10.beschaeftigungInRuhe [.notfall .ja .ja (.gefahr .ja)] true 1 1 = .ja := by
   decide +kernel
 
 /-- **Satz:** Ist schon die erste offene Antwort unbekannt, endet der Baum bei ‚nachfragen‘; ein `nein` entsteht nie aus Unbekanntem. -/

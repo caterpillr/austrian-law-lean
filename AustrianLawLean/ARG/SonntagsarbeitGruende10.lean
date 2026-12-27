@@ -63,7 +63,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 27. Dezember 2026. Justiz, Norm ‚ARG §10‘: 1 Treffer (gelesen), ‚ARG §10a‘, ‚§11‘, ‚§12a‘, ‚§14‘, ‚§15‘: je 0 Treffer,
 ‚ARG §12‘: 5 Treffer (gelesen). VwGH, Norm ‚ARG §10‘: 5 Treffer (alle gelesen), ‚ARG §11‘: 14 Treffer (10 gelesen), ‚ARG §12‘: 8 Treffer
-(Rechtssätze nicht gelesen). Nicht abgefragt: VwGH zu §§ 14 und 15. VfGH, Volltext ‚Sonntagsarbeit Arbeitsruhegesetz‘: 3 Treffer.
+(Rechtssätze nicht gelesen, außer Ra 2019/11/0164 L01). Nicht abgefragt: VwGH zu §§ 14 und 15. VfGH, Volltext ‚Sonntagsarbeit Arbeitsruhegesetz‘: 3 Treffer.
 
 * **RS0052477** (`ECLI:AT:OGH0002:1993:RS0052477`): »Die Ausnahmeregelung des § 10 Abs 1 Z 1 ARG bezieht sich sowohl auf die Wochenendruhe wie
   auch die Feiertagsruhe.«
@@ -82,6 +82,9 @@ Abgefragt am 27. Dezember 2026. Justiz, Norm ‚ARG §10‘: 1 Treffer (gelesen)
   kein unverhältnismäßiger wirtschaftlicher Schaden.
 * VwGH 21. Jänner 1997, 95/11/0327 (`ECLI:AT:VWGH:1997:1995110327.X04`): Wer die Möglichkeit eines Antrags nach § 15 Abs 1 nicht nutzt, kann sich
   für monatelange Mehrarbeit nicht auf einen außergewöhnlichen Fall berufen.
+* VwGH 23. April 2021, Ra 2019/11/0164 (`ECLI:AT:VWGH:2021:RA2019110164.L01`, zu § 12 und § 1 Abs 2 ARG-Verordnung): Ausschlaggebend ist die
+  Verordnung; ihr Wortlaut »setzt voraus, dass die Arbeiten nicht vor oder nach der Wochenend- oder Feiertagsruhe vorgenommen werden können«.
+  Das ist die Bedingung von `zusammenhaengendeArbeit`.
 * **RS0051695** (`ECLI:AT:OGH0002:1987:RS0051695`, zu § 12 und der Verordnung): Die Aufzählung der Ausnahmen ist »als Ausnahmerecht von
   Arbeitnehmerschutzbestimmungen einschränkend auszulegen.«
 * **RS0051786** (`ECLI:AT:OGH0002:1987:RS0051786`, zum Ausnahmenkatalog der ARG-Verordnung): Für Kultur und Bildung ist die Aufzählung taxativ.
@@ -106,6 +109,8 @@ Abgefragt am 27. Dezember 2026. Justiz, Norm ‚ARG §10‘: 1 Treffer (gelesen)
 * **Auch erlaubte Arbeit nur mit der nötigen Zahl (`arg_zahl_vor_grund`):** Sind mehr Leute beschäftigt als unumgänglich nötig, ist die
   Beschäftigung nicht gedeckt (§ 2 Abs 2).
 * **Zehn Tage für die Anzeige (`arg_anzeige_frist`):** Vor dem 1. August 2017 waren es vier.
+
+**Annahme:** Die Funktionen ohne Stichtag rechnen die gelesene Fassung (§§ 10, 11, 15 wurden mehrfach geändert).
 
 **Annahmen:** Jeder Grund steht für sich; ob eine Arbeit die im Text genannte Art hat (etwa Reinigung oder Brandschutz), gibt der Aufrufer durch die
 Wahl des Grundes an. Unbestimmte Begriffe sind Wertungen.
@@ -255,7 +260,8 @@ inductive Bergbauanlass where
   | rohstoffversorgung (unverzueglichNoetig : Wertung)
   deriving DecidableEq, Repr
 
-/-- § 15 Abs 1 und 2: Muss die Ministerin oder der Minister die Ausnahme zulassen? Antrag und Anhörung sind nötig; bei Betrieben nur wegen
+/-- § 15 Abs 1 und 2: Muss die Ministerin oder der Minister die Ausnahme zulassen? Ohne Antrag nicht; ohne Anhörung ist das Ergebnis `offen`, weil
+    die Anhörung ein Verfahrensschritt der Behörde ist und dem Antrag nicht den Anspruch nimmt; bei Betrieben nur wegen
     Neuerrichtung, Änderung oder neuen Verfahrens aus den Gründen des § 12 Abs 1 Z 4, 6, 7, bei Bergbaubetrieben in den Fällen der Z 1 bis 5.
     @key p15/abs1
     @key p15/abs2/satz1
@@ -266,7 +272,7 @@ inductive Bergbauanlass where
     @key p15/abs2/z5
     @key p15/abs2/s1 -/
 def zulassungspflicht15 (antrag angehoert : Bool) (anlass : Sum (Wertung × Wertung) (Bergbauanlass × Wertung)) : Wertung :=
-  .und (.ofBool (antrag && angehoert)) (match anlass with
+  .und (.und (.ofBool antrag) (if angehoert then .ja else .offen)) (match anlass with
     | .inl (neuOderNeuesVerfahren, gruendeZ467) => .und neuOderNeuesVerfahren gruendeZ467
     | .inr (bergbau, erforderlich) => match bergbau with
       | .rohstoffversorgung u => .und u erforderlich
@@ -309,10 +315,12 @@ def anzeigeRechtzeitig (ereignis anzeige : Datum) : Wertung :=
     @key p11/abs2/satz2 -/
 def anzeigeVollstaendig (schriftlich nenntGruende nenntZahl : Bool) : Bool := schriftlich && nenntGruende && nenntZahl
 
-/-- § 11 Abs 4 Satz 1: Bereitschaftsdienste (nicht Rufbereitschaft) sind vorher schriftlich anzuzeigen, mit Gründen und Zahl.
+/-- § 11 Abs 4 Satz 1: Bereitschaftsdienste (nicht Rufbereitschaft) sind vorher schriftlich anzuzeigen, mit Gründen und Zahl. Am Tag des Beginns
+    hängt das an der Uhrzeit, die das Modell nicht kennt (`offen`).
     @key p11/abs4/satz1 -/
-def bereitschaftsdienstAnzeigeOk (beginn anzeige : Datum) (schriftlich nenntGruende nenntZahl : Bool) : Bool :=
-  Datum.lt anzeige beginn && anzeigeVollstaendig schriftlich nenntGruende nenntZahl
+def bereitschaftsdienstAnzeigeOk (beginn anzeige : Datum) (schriftlich nenntGruende nenntZahl : Bool) : Wertung :=
+  .und (.ofBool (anzeigeVollstaendig schriftlich nenntGruende nenntZahl))
+    (if Datum.lt anzeige beginn then .ja else if anzeige.toTag = beginn.toTag then .offen else .nein)
 
 /-! ## Sätze -/
 
@@ -347,7 +355,8 @@ theorem arg_verordnungen :
     verordnungspflicht (.misslingen .ja .ja) = .nein ∧ verordnungspflicht (.verderben .ja .nein) = .nein ∧
     verordnungspflicht (.verderben .ja .ja) = .ja ∧ verordnungspflicht14 .ja .nein = .nein ∧ verordnungspflicht14 .ja .ja = .ja ∧
     zulassungspflicht15 true true (.inl (.ja, .ja)) = .ja ∧ zulassungspflicht15 false true (.inl (.ja, .ja)) = .nein ∧
-    zulassungspflicht15 true false (.inl (.ja, .ja)) = .nein ∧ zulassungspflicht15 true true (.inl (.ja, .nein)) = .nein ∧
+    zulassungspflicht15 true false (.inl (.ja, .ja)) = .offen ∧ zulassungspflicht15 true false (.inl (.ja, .nein)) = .nein ∧
+    zulassungspflicht15 false false (.inl (.ja, .ja)) = .nein ∧ zulassungspflicht15 true true (.inl (.ja, .nein)) = .nein ∧
     zulassungspflicht15 true true (.inr (.witterungsfolgen, .ja)) = .ja ∧
     zulassungspflicht15 true true (.inr (.rohstoffversorgung .nein, .ja)) = .nein ∧
     zulassungspflicht15 true true (.inr (.versorgungsengpass, .nein)) = .nein ∧
@@ -383,9 +392,11 @@ theorem arg_anzeige_frist :
 theorem arg_anzeige_inhalt :
     anzeigeVollstaendig true true true = true ∧ anzeigeVollstaendig false true true = false ∧
     anzeigeVollstaendig true false true = false ∧ anzeigeVollstaendig true true false = false ∧
-    bereitschaftsdienstAnzeigeOk ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ true true true = true ∧
-    bereitschaftsdienstAnzeigeOk ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ true true true = false := by
-  decide
+    bereitschaftsdienstAnzeigeOk ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ true true true = .ja ∧
+    bereitschaftsdienstAnzeigeOk ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ true true true = .offen ∧
+    bereitschaftsdienstAnzeigeOk ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ true true true = .nein ∧
+    bereitschaftsdienstAnzeigeOk ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ false true true = .nein := by
+  decide +kernel
 
 /-- Befund (§ 11 Abs 2): Vor dem Jahr 2000 rechnet das Modell keine Frist, gleich welche der beiden Daten davor liegt. -/
 theorem arg_anzeige_vor_2000 :

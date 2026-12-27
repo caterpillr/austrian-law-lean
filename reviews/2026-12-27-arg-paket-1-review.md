@@ -120,3 +120,40 @@ Vorschlag: Nummern ausdrücklich jahresübergreifend; Grenztest.
 * Eigene Suchen: VwGH zu §§ 1, 9, 12a, 14, 15 und OLG nicht gesondert. Die Grenze von 16 Abrufen wurde überschritten: etwa elf Suchabfragen, dazu Volltextabrufe je Treffer (innerhalb einer Abfrage mit 1 s statt 8 s Abstand).
 * EuGH C-193/17 (Cresco) und RL 2003/88/EG: kein Ergebnis des Pakets hängt daran.
 * §§ 19 bis 22g ARG darauf, ob sie § 6a verdrängen; die Vorfassungen der §§ 5, 10, 13, 15, 17, 18.
+
+## Erledigung
+
+Bericht eines KI-Agenten der Maintainer. Alle 19 Befunde am Normtext geprüft; alle tragen und sind umgesetzt.
+
+* **K1.1:** Erster Kasten und Seite nennen das eigene Verbot für Schwangere und Stillende (§ 7 MSchG, gelesen). Die fünf Fragen sagen einer Schwangeren
+  nichts Falsches; keine behandelt, ob sie sonntags arbeiten darf. Der Baum prüft § 7 MSchG weiterhin nicht.
+* **K1.2:** `neueErsatzruheMinuten` gibt nur während der nachgeholten Ersatzruhe `some 0`, sonst `none`; das Argument Arbeitsminuten entfiel.
+  Beispiel: andere Arbeit von 120 Minuten ergab 120, jetzt `none`.
+* **K2.1:** Die Frage nennt, dass der Sonntag eigentlich frei gewesen wäre.
+* **K2.2, K2.3, K4.1, K4.2:** Befunde-Seite und Frage zum 8. Dezember nach Vorschlag neu gefasst.
+* **K2.4, K2.7:** `achterDezember` gibt außerhalb des Tatbestands `none`, `some false` nur bei Ablehnung. Im Baum fragt der Kasten nach gewöhnlichem
+  Verkauf ohne Notfall und ohne andere Erlaubnis. Beispiel: 8. Dezember 2024 (Sonntag) ergab `some false`, jetzt `none`; der Notfall bleibt `ja`.
+  `OeZG`, `Faelle/Adventsgeschaeft`, `ARG/Feiertage` und die Feiertagsseite sagen nichts Abweichendes.
+* **K2.5:** RS0117622 gelesen. Eine Ruhe, die in die nächste Woche ragt, zählt (Lesart, nur für eine Woche), wie in `ARG/Wochenruhe`.
+  Beispiel: Sonntag 20 Uhr, 36 Stunden ergab `false`, jetzt `true`.
+* **K2.6:** `ablehnungsrecht` und `benachteiligungVerboten` nehmen den Tag, `anfechtungRechtzeitig` prüft den Zugang; vor dem 1. September 2018 `offen`
+  (Beispiel: Zugang September 2017 ergab `ja`). § 11 hatte den Stichtag schon, § 13a rechnet ab 2000. Die übrigen Funktionen ohne Datum rechnen
+  die gelesene Fassung, das steht in den Köpfen. § 7a ist nicht Teil dieses Pakets.
+* **K2.8:** `schichtplanOk` nimmt die Zulassung nach § 5 Abs 3 als Eingabe; `bereitschaftsdienstAnzeigeOk` ist am Tag des Beginns `offen`;
+  `zulassungspflicht15` ist ohne Anhörung `offen` (ohne Antrag weiter `nein`).
+* **K3.1:** Ra 2019/11/0164 (Entscheidung samt L01, L02) und Ro 2017/11/0022 gelesen und mit ECLI aufgenommen; neue Eingabe
+  `zeitlichBegrenzt`. Für die Einzelvereinbarung ist die Grenze eine Analogie, im Kopf so genannt. Ro 2017/11/0022 betrifft § 7 Abs 4 AZG.
+* **K3.2:** Vermerk berichtigt (Norm ‚ArbeitsruheG‘: 9 Treffer in den Rechtssätzen), G344/01 gelesen und aufgenommen.
+* **K3.3:** `restArbeitszeit` rechnet die Anrechnung der Ersatzruhe; kein bisheriges Ergebnis ändert sich, daher keine Zeile in `CORRECTIONS.md`.
+  § 17 Abs 6 zweiter Satz ist als nicht modelliert geführt.
+* **K3.4:** Andere Wochenenden werden mit Datum angegeben, die Wochen laufen über den Jahreswechsel; widersprüchliche Angaben ergeben `none`.
+  Beispiel: drei Sonntage im Dezember 2026 und der 3. Jänner 2027 ergeben `nein`.
+* **K4.3, K4.4:** Warnhinweis im Blatt Betriebsvereinbarung (Bild neu erzeugt und angesehen); Zeitpunkt des Verlangens nach § 8 Abs 2 ergänzt.
+* **K4.5:** Paketbericht berichtigt.
+
+**Gemeinsamer Kern:** § 1 Abs 2 Z 3 und 5 lauten wie Z 7 und 8 AZG, die Stichtage sind gleich; das Modul benützt die Funktionen des AZG-Moduls.
+
+**Mutation** (`-j 1`, geänderte und neue Funktionen): erster Lauf 125 gültige Mutanten, 13 Überlebende in der Wochenend-Zählung und beim
+Stichtag der Anfechtung; mit zwei neuen Sätzen und einem weiteren Fall sind alle getötet (betroffene Funktionen erneut gelaufen).
+
+**Offen:** § 7 MSchG ist im Baum nur Hinweis. Kein Gate und kein Vollbau (Vorgabe).

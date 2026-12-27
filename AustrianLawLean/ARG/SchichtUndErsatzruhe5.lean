@@ -74,6 +74,8 @@ Rufbereitschaft‘ (Justiz): 3 Entscheidungen. VwGH, Norm ‚ARG §8‘: gelesen
   Arbeitszeit und Vereinbarkeit mit dem Betrieb; das Verlangen muss spätestens zwei Tage vorher da sein.
 * **Ersatzruhe ist geschützt (`arg_ersatzruhe_arbeit`):** Während der Ersatzruhe nur im Rahmen der §§ 11 oder 14.
 
+**Annahme:** Die Funktionen ohne Stichtag rechnen die gelesene Fassung.
+
 **Annahmen:** Zeiten in Minuten (§ 3 Abs 3 ab Samstag 0 Uhr, § 7 ab 0 Uhr des Vortags des Feiertags, sonst frei gewählt); Rufbereitschaft wird als
 Zahl der betroffenen wöchentlichen Ruhezeiten im Monat angegeben.
 
@@ -126,14 +128,15 @@ def durchschnitt36 (ruhen : List Nat) : Bool := decide (4 * (36 * 60) ≤ summeG
 /-- Jede wöchentliche Ruhezeit dauert mindestens 24 Stunden. -/
 def jedeMindestens24 (ruhen : List Nat) : Bool := ruhen.all (fun r => decide (24 * 60 ≤ r))
 
-/-- § 5 Abs 1 und 2: Ist der Schichtplan mit den wöchentlichen Ruhezeiten `ruhen` (Minuten, je Woche eine, vier Wochen) zulässig? `none`: nicht
-    vier Angaben. Nur für Schichtarbeit darf von den §§ 3 und 4 abgewichen werden.
+/-- § 5 Abs 1 bis 3: Ist der Schichtplan mit den wöchentlichen Ruhezeiten `ruhen` (Minuten, je Woche eine, vier Wochen) zulässig? `none`: nicht
+    vier Angaben. Nur für Schichtarbeit darf von den §§ 3 und 4 abgewichen werden. Hält der Plan Abs 2 nicht ein, kommt es darauf an, ob er nach
+    Abs 3 zugelassen ist (`zugelassen`); unbekannt ergibt `offen`.
     @key p5/abs1
     @key p5/abs2/satz1
     @key p5/abs2/satz2
     @key p5/abs2/satz3 -/
-def schichtplanOk (schichtarbeit : Wertung) (ruhen : List Nat) : Option Wertung :=
-  if ruhen.length = 4 then some (.und schichtarbeit (.ofBool (jedeMindestens24 ruhen && durchschnitt36 ruhen))) else none
+def schichtplanOk (schichtarbeit : Wertung) (ruhen : List Nat) (zugelassen : Wertung) : Option Wertung :=
+  if ruhen.length = 4 then some (.und schichtarbeit (.oder (.ofBool (jedeMindestens24 ruhen && durchschnitt36 ruhen)) zugelassen)) else none
 
 /-- § 5 Abs 3 Satz 1 und 2: Darf die Ministerin oder der Minister einen Schichtplan abweichend von Abs 2 zulassen (‚kann‘)? Antrag des
     Arbeitgebers, Anhörung der Interessenvertretungen, wichtige Gründe, Vereinbarkeit mit den Interessen der Arbeitnehmer.
@@ -180,10 +183,11 @@ def arbeitInErsatzruheZulaessig (notfall11 verordnung14 : Wertung) : Wertung := 
     @key p6/abs4/satz1 -/
 def arbeitInNachgeholterErsatzruheZulaessig (gefahr notstand : Wertung) : Wertung := .oder gefahr notstand
 
-/-- § 6 Abs 4 Satz 2: Für Arbeit während der nachgeholten Ersatzruhe gebührt keine weitere Ersatzruhe.
+/-- § 6 Abs 4 Satz 2: Für Arbeit während der nachgeholten Ersatzruhe gebührt keine weitere Ersatzruhe (`some 0`, in Minuten). Für andere Arbeit
+    sagt der Satz nichts (`none`).
     @key p6/abs4/satz2 -/
-def neueErsatzruheMinuten (waehrendNachgeholterErsatzruhe : Bool) (arbeitMinuten : Nat) : Nat :=
-  if waehrendNachgeholterErsatzruhe then 0 else arbeitMinuten
+def neueErsatzruheMinuten (waehrendNachgeholterErsatzruhe : Bool) : Option Nat :=
+  if waehrendNachgeholterErsatzruhe then some 0 else none
 
 /-- § 6 Abs 5: Liegt die Ersatzruhe richtig? Unmittelbar vor der folgenden wöchentlichen Ruhezeit (`ruheBeginn`), außer vor Antritt der Arbeit
     wurde ein anderer Beginn vereinbart (`vereinbarterBeginn`).
@@ -232,12 +236,13 @@ def entgeltBerechnung (nachKollektivvertrag : Option Nat) (gesetzlich : Nat) : N
 
 /-! ## Sätze -/
 
-/-- Befund (§ 5 Abs 2): Vier mal 36 Stunden genügen, auch mit 24 und 48 Stunden gemischt; eine Minute weniger nicht; eine Woche unter 24 Stunden
-    nicht, auch wenn die Summe reicht. -/
+/-- Befund (§ 5 Abs 2 und 3): Vier mal 36 Stunden genügen, auch mit 24 und 48 Stunden gemischt; eine Minute weniger oder eine Woche unter 24
+    Stunden nur mit Zulassung nach Abs 3, deren Vorliegen unbekannt sein kann. -/
 theorem arg_schicht_durchschnitt :
-    schichtplanOk .ja [2160, 2160, 2160, 2160] = some .ja ∧ schichtplanOk .ja [1440, 2880, 1440, 2880] = some .ja ∧
-    schichtplanOk .ja [2160, 2160, 2160, 2159] = some .nein ∧ schichtplanOk .ja [1439, 2881, 2160, 2160] = some .nein ∧
-    schichtplanOk .nein [2160, 2160, 2160, 2160] = some .nein ∧ schichtplanOk .ja [2160, 2160, 2160] = none := by
+    schichtplanOk .ja [2160, 2160, 2160, 2160] .nein = some .ja ∧ schichtplanOk .ja [1440, 2880, 1440, 2880] .offen = some .ja ∧
+    schichtplanOk .ja [2160, 2160, 2160, 2159] .nein = some .nein ∧ schichtplanOk .ja [1439, 2881, 2160, 2160] .nein = some .nein ∧
+    schichtplanOk .ja [1439, 2881, 2160, 2160] .ja = some .ja ∧ schichtplanOk .ja [1439, 2881, 2160, 2160] .offen = some .offen ∧
+    schichtplanOk .nein [2160, 2160, 2160, 2160] .ja = some .nein ∧ schichtplanOk .ja [2160, 2160, 2160] .ja = none := by
   decide
 
 /-- Befund (§ 5 Abs 5 und 6): Auf der Großbaustelle darf eine Woche ganz ohne Ruhe bleiben, wenn die anderen drei den Schnitt tragen; bei Zeitungen
@@ -281,7 +286,7 @@ theorem arg_rufbereitschaft_zwei : rufbereitschaftOk 0 = true ∧ rufbereitschaf
 theorem arg_ersatzruhe_arbeit :
     arbeitInErsatzruheZulaessig .ja .nein = .ja ∧ arbeitInErsatzruheZulaessig .nein .ja = .ja ∧
     arbeitInErsatzruheZulaessig .nein .nein = .nein ∧ arbeitInNachgeholterErsatzruheZulaessig .nein .nein = .nein ∧
-    arbeitInNachgeholterErsatzruheZulaessig .nein .ja = .ja ∧ neueErsatzruheMinuten true 120 = 0 ∧ neueErsatzruheMinuten false 120 = 120 ∧
+    arbeitInNachgeholterErsatzruheZulaessig .nein .ja = .ja ∧ neueErsatzruheMinuten true = some 0 ∧ neueErsatzruheMinuten false = none ∧
     ersatzruheLageOk 100 50 150 none = true ∧ ersatzruheLageOk 90 50 150 none = false ∧ ersatzruheLageOk 90 50 150 (some 90) = true := by
   decide
 
@@ -316,7 +321,7 @@ theorem arg_entgelt :
 /-- Befund (Grenzfälle §§ 3, 5, 7, 8): die 24 Stunden auf die Minute, Beginn und Ende im Schichtbetrieb, die Zahl der Angaben und der Tag der
     Vereinbarung. -/
 theorem arg_schicht_grenzen :
-    schichtplanOk .ja [1439, 2880, 2880, 2880] = some .nein ∧
+    schichtplanOk .ja [1439, 2880, 2880, 2880] .nein = some .nein ∧
     baustelleOk .oeffentlicheGrossbaustelle true [1439, 2401, 2400, 2400] = some false ∧
     baustelleOk .oeffentlicheGrossbaustelle true [1440, 2400, 2400, 2400] = some true ∧
     baustelleOk .oeffentlicheGrossbaustelle true [2880, 2880, 2880] = none ∧ zeitungOk true true [2880, 2880, 2880] = none ∧

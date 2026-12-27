@@ -62,8 +62,11 @@ Abgefragt am 27. Dezember 2026. Justiz, Norm ‚ARG §16‘: 0 Treffer, ‚ARG �
 
 **Annahmen:** Ob eine Arbeit notwendig oder außerhalb der Ruhezeit organisierbar ist, sind Beurteilungen im Einzelfall.
 
+**Annahme:** Die Funktionen ohne Stichtag (etwa `verkaufOk`, `uhrzeitOk`) rechnen die gelesene Fassung.
+
 ## Nicht modelliert
 
+* @nicht-modelliert p17/abs6/satz2: Der RIS-Vermerk zum aufgehobenen Abs 7.
 * Ob eine Veranstaltung gewerberechtlich bewilligt ist (GewO), und die Öffnungszeiten selbst (§§ 22 ff ARG, `OeZG`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -111,8 +114,7 @@ def Art.erfuellt : Art → Wertung
     Ausstellern wegen der großen Zahl nicht selbst bewältigt werden, und sie findet außerhalb ihrer Betriebsstätten statt. Auch Werbe- und
     Verkaufsveranstaltungen (Abs 2) müssen das erfüllen.
     @key p17/abs2
-    @key p17/abs6/satz1
-    @key p17/abs6/satz2 -/
+    @key p17/abs6/satz1 -/
 def istMesse (art : Art) (organisationNurZentral ausserhalbDerBetriebsstaetten : Wertung) : Wertung :=
   .und art.erfuellt (.und organisationNurZentral ausserhalbDerBetriebsstaetten)
 

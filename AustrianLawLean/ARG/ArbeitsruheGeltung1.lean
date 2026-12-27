@@ -1,5 +1,6 @@
 import AustrianLawLean.ARG.Feiertage
 import AustrianLawLean.ARG.Wochenruhe
+import AustrianLawLean.AZG.Geltungsbereich1
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -51,8 +52,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 27. Dezember 2026. Justiz, Norm ‚ARG §1‘: 3 Treffer (alle gelesen), ‚ARG §2‘: 2 Treffer (alle gelesen, zu Fragen der Ersatzruhe und
-des Feiertagsentgelts, nicht zu den Begriffen). VwGH, Norm ‚ARG §1‘: 14 Treffer (10 gelesen). VfGH, Norm ‚ARG‘: 0 Treffer in den
-Rechtssätzen.
+des Feiertagsentgelts, nicht zu den Begriffen). VwGH, Norm ‚ARG §1‘: 14 Treffer (10 gelesen). VfGH, Norm ‚ArbeitsruheG‘ (so führt der VfGH
+das Gesetz): 9 Treffer in den Rechtssätzen am 27. Dezember 2026.
+
+* VfGH 11. Juni 2004, G344/01 (`ECLI:AT:VFGH:2004:G344.2001`, zu § 9 Abs 5 und Art 21 B-VG): »Landeskrankenanstalten sind als "Betriebe" iSd
+  Art21 Abs2 B-VG zu qualifizieren«. Das passt zur Gegenausnahme der Z 1 (Betrieb eines Landes); zu § 1 ARG selbst sagt die Entscheidung nichts.
 
 * **RS0115486** (`ECLI:AT:OGH0002:2001:RS0115486`): »§ 1 ARG enthält ein Regel-Ausnahme-Verhältnis, das für die Beweislast ausschlaggebend ist.«
 * **RS0113368** (`ECLI:AT:OGH0002:2000:RS0113368`): Ärzte im Beschäftigungsverhältnis zum Land Niederösterreich, die unter das nö SpitalsärzteG 1992
@@ -78,13 +82,20 @@ Rechtssätzen.
 * Abs 3 sagt nur, wann das Gesetz bei Kirchen Anwendung findet, die nicht in Betrieben beschäftigen. Das Modell liest die Bedingung als
   abschließend: Besteht eine gleichwertige interne Regelung, gilt das Gesetz für diese Arbeitnehmer nicht.
 
+* **Wochenruhe über die Wochengrenze (RS0117622):** Die Ruhe zählt auch, wenn sie in die nächste Kalenderwoche hineinragt, aber nur für eine
+  Woche. Das Modell prüft wie `ARG.Wochenruhe.wochenruheOk` die 36 Stunden und zusätzlich, dass die Ruhe in der Woche beginnt; die einmalige
+  Zuordnung gibt der Aufrufer.
+
+**Annahme:** Wo eine Funktion keinen Stichtag nimmt, rechnet sie die gelesene Fassung. Das gilt auch für `argGilt` bei Z 2, 6 lit d und e, 7
+und 9 (etwa das Landarbeitsgesetz 2021 für frühere Jahre).
+
 ## Befunde
 
 * **Eine Ausnahme genügt (`arg_ausnahme_genuegt`):** Trifft eine Ziffer des Abs 2 zu, gilt das Gesetz nicht.
 * **Angehörige und Leitende brauchen beides (`arg_leitende_brauchen_beides`):** Entscheidungsbefugnis (oder nahe Angehörigeneigenschaft) und eine
   Arbeitszeit, die nicht gemessen oder nicht im Voraus festgelegt wird oder selbst bestimmbar ist. Der Titel allein genügt nicht.
 * **Gleich gebaut wie im Arbeitszeitgesetz:** Z 3 und Z 5 sind wie § 1 Abs 2 Z 7 und 8 AZG gebaut (gleiche Angehörige, gleiche
-  Arbeitszeitmerkmale, gleiche Stichtage); ein gemeinsamer Rechenkern wäre möglich.
+  Arbeitszeitmerkmale, gleiche Stichtage); das Modell benützt dafür dieselben Funktionen.
 * **Kirchen (`arg_kirche`):** Bei Beschäftigten außerhalb von Betrieben hängt die Geltung an der gleichwertigen internen Regelung, in Betrieben nicht.
 * **Nur die unumgänglich notwendige Zahl (`arg_zahl_begrenzt`):** Mehr Beschäftigte als notwendig sind auch bei erlaubter Arbeit zu viele.
 
@@ -119,16 +130,8 @@ def z3AltAus : Datum := ⟨2005, 1, 1⟩
 /-- Tag, ab dem Z 8 in der gelesenen Fassung gilt (§ 33a Abs 17). -/
 def z8Ab : Datum := ⟨2011, 1, 1⟩
 
-/-- Die nahen Angehörigen der Z 3. -/
-inductive Angehoerige where
-  | elternteil
-  | volljaehrigesKind
-  | minderjaehrigesKind
-  | ehegatte (imHaushalt : Bool)
-  | eingetragenerPartner (imHaushalt : Bool)
-  | lebensgefaehrte (jahreGemeinsamerHaushalt : Nat)
-  | sonstige
-  deriving DecidableEq, Repr
+/-- Die nahen Angehörigen der Z 3 (gleiche Aufzählung wie § 1 Abs 2 Z 7 AZG). -/
+abbrev Angehoerige := AustrianLawLean.AZG.Geltungsbereich1.Angehoerige
 
 /-- Die Fälle des § 1 Abs 2, je Ziffer (bei Z 6 je Buchstabe) einer. -/
 inductive Ausnahme where
@@ -151,27 +154,17 @@ inductive Ausnahme where
   | z9Heimarbeit
   deriving DecidableEq, Repr
 
-/-- § 1 Abs 2 Z 3: Ist die Person ein naher Angehöriger? Die Klammer zählt abschließend auf; bei der eingetragenen Partnerschaft ohne
-    gemeinsamen Haushalt offen.
+/-- § 1 Abs 2 Z 3: Ist die Person ein naher Angehöriger? Die Klammer lautet wie in § 1 Abs 2 Z 7 AZG, daher dieselbe Funktion.
     @key p1/abs2/z3/satz1 -/
-def nah : Angehoerige → Wertung
-  | .elternteil => .ja
-  | .volljaehrigesKind => .ja
-  | .minderjaehrigesKind => .nein
-  | .ehegatte h => .ofBool h
-  | .eingetragenerPartner true => .ja
-  | .eingetragenerPartner false => .offen
-  | .lebensgefaehrte j => .ofBool (decide (3 ≤ j))
-  | .sonstige => .nein
+abbrev nah (wer : Angehoerige) : Wertung := AustrianLawLean.AZG.Geltungsbereich1.nah wer
 
-/-- Die Arbeitszeitmerkmale der Z 3 und 5: auf Grund der Merkmale der Tätigkeit nicht gemessen oder nicht im Voraus festgelegt (lit a)
-    oder von den Arbeitnehmern selbst festlegbar (lit b).
+/-- Die Arbeitszeitmerkmale der Z 3 und 5, gleich gebaut wie § 1 Abs 2 Z 7 und 8 AZG, daher dieselbe Funktion.
     @key p1/abs2/z3/lita
     @key p1/abs2/z3/litb
     @key p1/abs2/z5/lita
     @key p1/abs2/z5/litb -/
-def arbeitszeitFrei (aufGrundDerMerkmale nichtGemessen selbstFestlegbar : Wertung) : Wertung :=
-  .und aufGrundDerMerkmale (.oder nichtGemessen selbstFestlegbar)
+abbrev arbeitszeitFrei (aufGrundDerMerkmale nichtGemessen selbstFestlegbar : Wertung) : Wertung :=
+  AustrianLawLean.AZG.Geltungsbereich1.arbeitszeitFrei aufGrundDerMerkmale nichtGemessen selbstFestlegbar
 
 /-- Trifft die Ausnahme am Tag `tag` zu? Z 1 greift, wenn weder lit a noch lit b vorliegt. Z 4 liest ‚Lehr- und Erziehungskräfte an
     Unterrichts- und Erziehungsanstalten‘ alternativ (**Analogie** zu RS0129760).
@@ -235,10 +228,12 @@ def argGilt (tag : Datum) (ausnahmen : List Ausnahme) (kirche : Kirche) : Wertun
 def istWochenendruheBegriff (beginn dauer : Nat) : Bool :=
   decide (36 * 60 ≤ dauer) && decide (beginn ≤ 24 * 60) && decide (ARG.Wochenruhe.sonntagEnde ≤ beginn + dauer)
 
-/-- § 2 Abs 1 Z 2: Wochenruhe: 36 Stunden ununterbrochen in der Kalenderwoche (Beginn und Ende in Minuten ab Montag 0 Uhr der Woche).
+/-- § 2 Abs 1 Z 2: Wochenruhe: 36 Stunden ununterbrochen, Beginn in der Kalenderwoche (`beginn` in Minuten ab Montag 0 Uhr). Ragt die Ruhe in
+    die nächste Woche, zählt sie nach der Lesart von RS0117622 trotzdem, aber nur für eine Woche; so antwortet auch
+    `ARG.Wochenruhe.wochenruheOk`, das den ganzen Wochentag nach § 4 verlangt.
     @key p2/abs1/z2 -/
 def istWochenruheBegriff (beginn dauer : Nat) : Bool :=
-  decide (36 * 60 ≤ dauer) && decide (beginn + dauer ≤ 7 * 24 * 60)
+  decide (36 * 60 ≤ dauer) && decide (beginn < 7 * 24 * 60)
 
 /-- § 2 Abs 1 Z 3: Wöchentliche Ruhezeit ist sowohl die Wochenendruhe als auch die Wochenruhe.
     @key p2/abs1/z3 -/
@@ -308,11 +303,11 @@ theorem arg_kirche :
   decide
 
 /-- Befund (§ 2 Abs 1): Grenzfälle der Begriffe: 36 Stunden mit dem ganzen Sonntag (Beginn Samstag 12 Uhr), eine Minute weniger nicht;
-    Wochenruhe innerhalb der Woche; Feiertagsruhe mit Beginn bis 6 Uhr. -/
+    Wochenruhe auch, wenn sie von Sonntag in die nächste Woche ragt; Feiertagsruhe mit Beginn bis 6 Uhr. -/
 theorem arg_begriffe :
     istWochenendruheBegriff (12 * 60) (36 * 60) = true ∧ istWochenendruheBegriff (12 * 60) (36 * 60 - 1) = false ∧
     istWochenendruheBegriff (11 * 60) (36 * 60) = false ∧ istWochenendruheBegriff (25 * 60) (36 * 60) = false ∧
-    istWochenruheBegriff 0 (36 * 60) = true ∧ istWochenruheBegriff (6 * 24 * 60) (36 * 60) = false ∧
+    istWochenruheBegriff 0 (36 * 60) = true ∧ istWochenruheBegriff (6 * 24 * 60 + 20 * 60) (36 * 60) = true ∧
     istWoechentlicheRuhezeit false true = true ∧ istWoechentlicheRuhezeit false false = false ∧
     istErsatzruheBegriff true 60 = true ∧ istErsatzruheBegriff true 0 = false ∧ istErsatzruheBegriff false 60 = false ∧
     istFeiertagsruheBegriff (6 * 60) (24 * 60) = true ∧ istFeiertagsruheBegriff (6 * 60 + 1) (24 * 60) = false := by
@@ -331,8 +326,8 @@ theorem arg_geltung_grenzen :
     argGilt ⟨2005, 1, 1⟩ [.z5Alt .nein] .keine = .ja ∧ argGilt ⟨2018, 8, 31⟩ [.z5Alt .ja] .keine = .nein ∧
     argGilt ⟨2018, 9, 1⟩ [.z5Alt .ja] .keine = .offen ∧ argGilt ⟨2010, 1, 1⟩ [.z5Alt .ja] .keine = .nein ∧
     istWochenendruheBegriff (24 * 60) (36 * 60) = true ∧ istWochenendruheBegriff (24 * 60 + 1) (36 * 60) = false ∧
-    istWochenendruheBegriff (24 * 60) (36 * 60 - 1) = false ∧ istWochenruheBegriff (7 * 24 * 60 - 36 * 60) (36 * 60) = true ∧
-    istWochenruheBegriff (7 * 24 * 60 - 36 * 60 + 1) (36 * 60) = false ∧ istWochenruheBegriff 0 (36 * 60 - 1) = false ∧
+    istWochenendruheBegriff (24 * 60) (36 * 60 - 1) = false ∧ istWochenruheBegriff (7 * 24 * 60 - 1) (36 * 60) = true ∧
+    istWochenruheBegriff (7 * 24 * 60) (36 * 60) = false ∧ istWochenruheBegriff 0 (36 * 60 - 1) = false ∧
     istErsatzruheBegriff true 1 = true := by
   decide +kernel
 
