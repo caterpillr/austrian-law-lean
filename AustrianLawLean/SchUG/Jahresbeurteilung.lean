@@ -24,7 +24,7 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 
 ## Zweifel
 
-* **Bekanntgabe nach einer Konferenz am Freitag (§ 20 Abs 6):** Der „folgende Tag“ ist ein Samstag. Ob § 74 Abs 4 auch der Schule den nächsten Werktag gibt, ist `offen`.
+* **Bekanntgabe nach einer Konferenz am Freitag (§ 20 Abs 6):** Die Frist endet „am folgenden Tag“, das ist ein Samstag. Ob § 74 Abs 4 auch der Schule den nächsten Werktag gibt, ist `offen`.
 * **Zwei Wochen vorher (§ 20 Abs 2):** Die Ankündigung am 14. Tag vor der Prüfung genügt. Ist dieser Tag frei, ist offen, ob der Werktag davor oder danach zählt (`SchUG.Rueckwaertsfrist`).
 * **Ende der zwölf Wochen (§ 20 Abs 3):** Fällt es auf einen freien Tag, ist der nächste Werktag `offen`.
 * **Nachtragsprüfung an Berufsschulen mit Lehrgängen (§ 20 Abs 3):** Der Text ersetzt nur die Obergrenze. Die acht Wochen gelten im Modell auch dort.
