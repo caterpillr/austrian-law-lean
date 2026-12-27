@@ -173,3 +173,7 @@ Letztere jetzt `Option`).
 **Offen:** Die ungelesenen VwGH-Rechtssätze zu § 27 und die Volltext-Treffer zu § 19; Verordnungen der Landeshauptleute nach § 32 Abs 2; Anhang
 III der Richtlinie 2006/22/EG; wer nach § 19a die Regelungen des § 19 Abs 2 Z 2 und 3 treffen darf.
 
+
+## Gate
+
+Volles Gate am 27. Dezember 2026 auf `e7e117c5f`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
