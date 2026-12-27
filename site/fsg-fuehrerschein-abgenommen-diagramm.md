@@ -12,8 +12,9 @@ Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index
 
 * **Bescheinigung:** Bei der Abnahme bekommen Sie eine Bescheinigung. Darin stehen die Gründe und was Sie tun müssen, um den Führerschein wiederzubekommen.
 * **Ohne Führerschein dabei:** Haben Sie ihn nicht mit, gilt er mit der Bescheinigung trotzdem als abgenommen.
-* **Drei Tage:** Sie können die Rückgabe beantragen. Die Behörde, in deren Bereich abgenommen wurde, muss ihn binnen drei Tagen zurückgeben, außer sie leitet ein Entziehungsverfahren ein. Auch ein späterer Antrag ist nach der Rechtsprechung möglich, solange kein Verfahren läuft.
-* **Nur der Mopedausweis abgenommen:** Die Mindeststrafe von 363 Euro nennt nur den Führerschein. Fahren dürfen Sie trotzdem nicht.
+* **Drei Tage:** Sie können die Rückgabe beantragen. Die Behörde am Ort der Abnahme muss den Führerschein binnen drei Tagen zurückgeben, außer sie leitet ein Entziehungsverfahren ein. Auch ein späterer Antrag ist nach der Rechtsprechung möglich, solange kein Verfahren läuft.
+* **Nach den drei Tagen:** Der Führerschein wird an die Behörde an Ihrem Wohnsitz übermittelt. Dort beantragen Sie ihn dann.
+* **Nur der Mopedausweis abgenommen:** Fahren dürfen Sie damit nicht. Ob die Mindeststrafe von 363 Euro gilt, ist offen: Das Gesetz nennt dort nur den Führerschein, lässt an anderer Stelle aber den Mopedausweis in Österreich als Führerschein gelten.
 * **Ein späteres Entziehungsverfahren** ist auch möglich, wenn Sie den Führerschein schon zurückbekommen haben.
 
 ## Was bewiesen ist

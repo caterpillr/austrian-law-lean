@@ -109,8 +109,10 @@ def behoerdeErsterInstanz (lpdIstSicherheitsbehoerde : Bool) (tag : Datum) : Opt
 inductive Organ where
   | bundespolizei
   | gemeindewache
-  | strassenaufsicht
-  | sonstige
+  /-- Sonstiges Straßenaufsichtsorgan (Z 4). -/
+  | sonstigeStrassenaufsicht
+  /-- Ein Organ, das § 35 Abs 2 nicht nennt. -/
+  | anderesOrgan
   deriving DecidableEq, Repr
 
 /-- § 35 Abs 2: Wirkt das Organ an der Vollziehung mit?
@@ -120,8 +122,8 @@ inductive Organ where
 * @key 10012723/p35/abs2/z3
 * @key 10012723/p35/abs2/z4 -/
 def wirktMit : Organ → Bool
-  | .bundespolizei | .gemeindewache | .strassenaufsicht => true
-  | .sonstige => false
+  | .bundespolizei | .gemeindewache | .sonstigeStrassenaufsicht => true
+  | .anderesOrgan => false
 
 /-- § 35 Abs 3 Z 1: Darf das Organ zum Anhalten auffordern, um die Einhaltung zu überwachen?
 
@@ -180,17 +182,18 @@ def zuErteilen (antrag : Bool) (vertrauenswuerdig personalUndEinrichtungen veror
       | true, .ja => .ja
       | _, _ => .offen)
 
-/-- § 36 Abs 4 Satz 1: Ist die Ermächtigung oder Bestellung zu widerrufen? Ein Grund genügt.
-
-* @key 10012723/p36/abs4/satz1 -/
-def zuWiderrufen (voraussetzungenWeggefallen aufgabenNichtVorschriftsmaessig oeffentlicheInteressen : Wertung) : Wertung :=
-  Wertung.oder voraussetzungenWeggefallen (Wertung.oder aufgabenNichtVorschriftsmaessig oeffentlicheInteressen)
-
 /-- § 36 Abs 4 Satz 2 und 3: Widerruf der Registerermächtigung, solange Abgaben des Vorjahres für die Melderegisterabfrage offen sind.
 
 * @key 10012723/p36/abs4/satz2
 * @key 10012723/p36/abs4/satz3 -/
 def widerrufWegenAbgaben (g : Gegenstand) (abgabenVorjahrOffen : Bool) : Bool := g == .registerdaten && abgabenVorjahrOffen
+
+/-- § 36 Abs 4: Ist die Ermächtigung oder Bestellung zu widerrufen? Ein Grund des Satzes 1 genügt; ein Abgabenrückstand verlangt den Widerruf der Registerermächtigung (Satz 3, `widerrufWegenAbgaben`).
+
+* @key 10012723/p36/abs4/satz1 -/
+def zuWiderrufen (g : Gegenstand) (abgabenVorjahrOffen : Bool) (voraussetzungenWeggefallen aufgabenNichtVorschriftsmaessig oeffentlicheInteressen : Wertung) : Wertung :=
+  if widerrufWegenAbgaben g abgabenVorjahrOffen then .ja
+  else Wertung.oder voraussetzungenWeggefallen (Wertung.oder aufgabenNichtVorschriftsmaessig oeffentlicheInteressen)
 
 /-- Die Stufe bei beharrlicher Verweigerung. -/
 inductive Stufe where
@@ -221,8 +224,8 @@ private def heute : Datum := ⟨2026, 12, 27⟩
 theorem fsg_ermaechtigung_behoerde :
     behoerdeErsterInstanz false heute = some .bezirksverwaltungsbehoerde ∧ behoerdeErsterInstanz true heute = some .landespolizeidirektion ∧
     behoerdeErsterInstanz true ⟨2013, 12, 31⟩ = none ∧ wirktMit .bundespolizei = true ∧ wirktMit .gemeindewache = true ∧
-    wirktMit .strassenaufsicht = true ∧ wirktMit .sonstige = false ∧ darfZumAnhaltenAuffordern .gemeindewache = true ∧
-    darfZumAnhaltenAuffordern .sonstige = false := by decide
+    wirktMit .sonstigeStrassenaufsicht = true ∧ wirktMit .anderesOrgan = false ∧ darfZumAnhaltenAuffordern .gemeindewache = true ∧
+    darfZumAnhaltenAuffordern .anderesOrgan = false := by decide
 
 /-- Fahrschulsachen und Bestellungen beim Landeshauptmann, der Rest beim Bundesminister. -/
 theorem fsg_ermaechtigung_zustaendig :
@@ -239,8 +242,9 @@ theorem fsg_ermaechtigung_erteilen :
 
 /-- Widerruf: ein Grund genügt. -/
 theorem fsg_ermaechtigung_widerruf :
-    zuWiderrufen .nein .nein .nein = .nein ∧ zuWiderrufen .ja .nein .nein = .ja ∧ zuWiderrufen .nein .ja .nein = .ja ∧
-    zuWiderrufen .nein .nein .ja = .ja ∧ zuWiderrufen .nein .offen .nein = .offen := by decide
+    zuWiderrufen .registerdaten false .nein .nein .nein = .nein ∧ zuWiderrufen .registerdaten false .ja .nein .nein = .ja ∧ zuWiderrufen .registerdaten false .nein .ja .nein = .ja ∧
+    zuWiderrufen .registerdaten false .nein .nein .ja = .ja ∧ zuWiderrufen .registerdaten false .nein .offen .nein = .offen ∧
+    zuWiderrufen .registerdaten true .nein .nein .nein = .ja ∧ zuWiderrufen .pruefungsstelle true .nein .nein .nein = .nein := by decide
 
 /-- Abgabenrückstand: Widerruf nur der Registerermächtigung und nur, solange Abgaben offen sind. -/
 theorem fsg_ermaechtigung_abgaben : widerrufWegenAbgaben .registerdaten true = true ∧ widerrufWegenAbgaben .registerdaten false = false ∧

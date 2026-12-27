@@ -171,8 +171,10 @@ def gruppeCUntersuchungBis (geboren : Datum) : Datum :=
 
 /-- § 40 Abs 5 dritter Satz: Gilt die Lenkerberechtigung der Gruppe D an diesem Tag noch? Längstens bis 1. November 2002.
 
+Der Satz nennt nur eine Höchstgrenze („längstens“): danach nein, davor `offen`.
+
 * @key 10012723/p40/abs5/satz3 -/
-def gruppeDGilt (tag : Datum) : Bool := Datum.le tag ⟨2002, 11, 1⟩
+def gruppeDGilt (tag : Datum) : Wertung := if Datum.le tag ⟨2002, 11, 1⟩ then .offen else .nein
 
 /-- § 41a Abs 1: Die vor dem 19. Jänner 2013 erteilte Vorstufe A gilt als Klasse A2.
 
@@ -242,15 +244,15 @@ def invalidenKfzAlt (berechtigtVor2013 unterAltenBedingungen : Bool) : Bool := b
 * @key 10012723/p41a/abs13 -/
 def p6Z4aAnwendbar (erworbenA : Datum) : Bool := Datum.lt ⟨2016, 1, 1⟩ erworbenA
 
-/-- § 41a Abs 15: Darf mit Klasse oder Gruppe C ein Bus ohne Fahrgäste nach dieser Ausnahme gelenkt werden? Nur, wer vor 2013 berechtigt war, bei Prüf- oder Begutachtungsfahrt oder Entfernen aus der Gefahrenzone, und nicht nach einer Wiedererteilung.
+/-- § 41a Abs 15: Darf mit Klasse oder Gruppe C ein Bus ohne Fahrgäste nach dieser Ausnahme gelenkt werden? Nur, wer vor 2013 berechtigt war und heute noch die Klasse oder Gruppe C hat, bei Prüf- oder Begutachtungsfahrt oder Entfernen aus der Gefahrenzone, und nicht nach einer Wiedererteilung.
 
 * @key 10012723/p41a/abs15/satz1
 * @key 10012723/p41a/abs15/z1
 * @key 10012723/p41a/abs15/z2
 * @key 10012723/p41a/abs15/s1/satz1
 * @key 10012723/p41a/abs15/s1/satz3 -/
-def busAusnahmeKlasseC (berechtigtVor2013 pruefOderBegutachtungsfahrt ausGefahrenzone fahrgaeste wiedererteilt : Bool) : Bool :=
-  berechtigtVor2013 && (pruefOderBegutachtungsfahrt || ausGefahrenzone) && !fahrgaeste && !wiedererteilt
+def busAusnahmeKlasseC (berechtigtVor2013 klasseCBesteht pruefOderBegutachtungsfahrt ausGefahrenzone fahrgaeste wiedererteilt : Bool) : Bool :=
+  berechtigtVor2013 && klasseCBesteht && (pruefOderBegutachtungsfahrt || ausGefahrenzone) && !fahrgaeste && !wiedererteilt
 
 /-- Umschreiben: bis 19. Jänner 2033 für Dokumente vor dem 19. Jänner 2013. -/
 theorem fsg_alt_umtausch :
@@ -272,7 +274,7 @@ theorem fsg_alt_gruppen :
 /-- Gruppe C: wer am 1. November 1997 schon 45 war, bis 1. November 2000; sonst 36 Monate nach dem 45. Geburtstag. Gruppe D gilt längstens bis 1. November 2002. -/
 theorem fsg_alt_c :
     gruppeCUntersuchungBis ⟨1952, 11, 1⟩ = ⟨2000, 11, 1⟩ ∧ gruppeCUntersuchungBis ⟨1952, 11, 2⟩ = ⟨2000, 11, 2⟩ ∧
-    gruppeCUntersuchungBis ⟨1960, 6, 15⟩ = ⟨2008, 6, 15⟩ ∧ gruppeDGilt ⟨2002, 11, 1⟩ = true ∧ gruppeDGilt ⟨2002, 11, 2⟩ = false := by
+    gruppeCUntersuchungBis ⟨1960, 6, 15⟩ = ⟨2008, 6, 15⟩ ∧ gruppeDGilt ⟨2002, 11, 1⟩ = .offen ∧ gruppeDGilt ⟨2002, 11, 2⟩ = .nein := by
   decide +kernel
 
 /-- Alte Rechte: nur für Berechtigungen vor 2013 und nur ohne Wiedererteilung; Klasse A erst wieder ab 24. -/
@@ -297,9 +299,10 @@ theorem fsg_alt_moped :
 
 /-- Bus mit Klasse C: nur die zwei Fahrten, ohne Fahrgäste und nicht nach Wiedererteilung. -/
 theorem fsg_alt_bus :
-    busAusnahmeKlasseC true true false false false = true ∧ busAusnahmeKlasseC true false true false false = true ∧
-    busAusnahmeKlasseC true false false false false = false ∧ busAusnahmeKlasseC true true false true false = false ∧
-    busAusnahmeKlasseC true true false false true = false ∧ busAusnahmeKlasseC false true false false false = false := by decide
+    busAusnahmeKlasseC true true true false false false = true ∧ busAusnahmeKlasseC true true false true false false = true ∧
+    busAusnahmeKlasseC true true false false false false = false ∧ busAusnahmeKlasseC true true true false true false = false ∧
+    busAusnahmeKlasseC true true true false false true = false ∧ busAusnahmeKlasseC false true true false false false = false ∧
+    busAusnahmeKlasseC true false true false false false = false := by decide
 
 /-- Die Stichtage: am Tag selbst gilt die neue Regel. -/
 theorem fsg_alt_stichtage :

@@ -2,6 +2,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.FSG.Stichtag
 import AustrianLawLean.StVO.Alkohol
+import AustrianLawLean.AVG.Fristen
 
 /-!
 # Vorläufige Abnahme des Führerscheins und Zwangsmaßnahmen (§§ 38, 39 FSG)
@@ -45,7 +46,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Verwandte Bestimmungen
 
-Die Strafen für das Lenken trotz Abnahme stehen in `FSG/Strafen37`. Ob die Behörde danach die Lenkberechtigung entzieht, regeln die §§ 24 bis 29 FSG (`FSG/Entziehung`); dort beginnt die Entziehungsdauer, wenn der Führerschein nicht ausgefolgt wurde, mit dem
+Die Strafen für das Lenken trotz Abnahme stehen in `FSG/Strafen37`. Die Ausfolgung nach einer Entziehung und das Verbot davor (§ 28 FSG), die Ablieferung (§ 29 Abs 3) und der Beginn der Dauer (§ 29 Abs 4) stehen in `FSG/EntziehungEnde27`,
+der Baum dazu in `FSG/DiagrammFuehrerscheinZurueck`. Die Lenkverbotszeit ab der Abnahme wird nach § 29 Abs 4 in die Entziehungsdauer eingerechnet; das passt zum Verbot bis zur Rückgabe. Ob die Behörde danach die Lenkberechtigung entzieht, regeln die §§ 24 bis 29 FSG (`FSG/Entziehung`); dort beginnt die Entziehungsdauer, wenn der Führerschein nicht ausgefolgt wurde, mit dem
 Tag der Abnahme (§ 29 Abs 4 FSG). Die Alkoholgrenzwerte stehen in `StVO/Alkohol`.
 
 ## Rechtsprechung
@@ -56,6 +58,7 @@ Tag der Abnahme (§ 29 Abs 4 FSG). Die Alkoholgrenzwerte stehen in `StVO/Alkohol
   und Zwangsgewalt dar«.
 * **VwGH 15. 9. 2026, Ro 2025/11/0013** (`ECLI:AT:VWGH:2026:RO2025110013.J06`), zur Abnahme des Fahrzeugschlüssels: »Für die Rechtmäßigkeit dieser Maßnahme kommt es im vorliegenden Fall darauf an, ob die einschreitenden Organe des öffentlichen
   Sicherheitsdienstes, welche dem Revisionswerber den Führerschein abgenommen hatten, den begründeten Verdacht hegen durften, er werde dennoch - entgegen § 14 Abs. 1 Z 1 FSG - ein Kraftfahrzeug lenken«.
+* **VwGH 20. 2. 2001, 2000/11/0167** (`ECLI:AT:VWGH:2001:2000110167.X02`), zu § 29 Abs 4: § 39 Abs 5 normiert »ein Lenkverbot für die Zeit zwischen der vorläufigen Abnahme des Führerscheines und der Wiederausfolgung«.
 * **VwGH 10. 2. 2023, Ra 2022/11/0191** (`ECLI:AT:VWGH:2023:RA2022110191.L02`): »Ob es später zu einer Bestrafung wegen des Begehens einer Verwaltungsübertretung oder zur Entziehung der Lenkberechtigung kommt, ist für die Frage der Rechtmäßigkeit der
   vorläufigen Abnahme des Führerscheines nicht von Belang«; ebenda: »Die Entziehung der Lenkberechtigung ist auch dann möglich, wenn ein ursprünglich vorläufig abgenommener Führerschein später als drei Tage nach der Abnahme wieder ausgefolgt wurde«.
 * **VwGH 9. 11. 2016, Ra 2016/11/0117** (`ECLI:AT:VWGH:2016:RA2016110117.L01`): Schon die Abfrage des Strafregisters leitet das Entziehungsverfahren ein.
@@ -74,12 +77,9 @@ Entscheidungen, darunter G95/02 vom 19. 6. 2002 zu einem Individualantrag, nicht
 
 ## Befunde
 
+**Befund:** Bis Sie den Führerschein zurückhaben, dürfen Sie nicht fahren, auch wenn nach drei Tagen weder ein Verfahren läuft noch ein Antrag gestellt ist (`fsg_abnahme_lenkverbot`).
+
 **Befund:** Zwischen 0,5 und 0,8 Promille allein nimmt der zweite Satz den Führerschein nicht ab (`fsg_abnahme_alkohol`).
-
-**Befund:** Wurde der Führerschein wegen Erregung oder Übermüdung abgenommen, gibt es ihn zurück, wenn die volle Herrschaft rechtzeitig wiedererlangt ist. Ob das noch am übernächsten Tag genügt, hängt davon ab, ob der Tag der Abnahme mitzählt
-(`fsg_abnahme_zwei_tage`).
-
-**Befund:** Ein Antrag auf Ausfolgung nach mehr als drei Tagen ist nach der Rechtsprechung nicht verspätet, solange kein Entziehungsverfahren läuft (`fsg_abnahme_antrag`).
 
 ## Spannungen
 
@@ -88,19 +88,27 @@ Entscheidungen, darunter G95/02 vom 19. 6. 2002 zu einem Individualantrag, nicht
 
 **Wortlaut:** § 39 Abs 5: „Das Lenken von Kraftfahrzeugen, für die der Besitz einer Lenkberechtigung vorgeschrieben ist, vor der Wiederausfolgung des vorläufig abgenommenen Führerscheines […] ist unzulässig.“ (`NOR40277418`)
 
-**Rechtsprechung:** LVwG NÖ 13. 9. 2022, LVwG-S-1816/001-2022 (`ECLI:AT:LVWGNI:2022:LVwG.S.1816.001.2022`): »Nur bei einem eingeleiteten Entziehungsverfahren iSd § 39 Abs 3 FSG bleibt der Führerschein […] bis zu dessen Abschluss iSd § 39 Abs 5 FSG
-„vorläufig abgenommen“«, nicht aber, wenn ein solches gar nicht eingeleitet und lediglich kein Antrag auf Wiederausfolgung gestellt wurde.
+**Rechtsprechung:** VwGH 20. 2. 2001, 2000/11/0167 (`ECLI:AT:VWGH:2001:2000110167.X02`): »ein Lenkverbot für die Zeit zwischen der vorläufigen Abnahme des Führerscheines und der Wiederausfolgung«, ergangen zur Berechnung der Entziehungsdauer. Ebenso
+LVwG Steiermark 16. 8. 2024, LVwG 42.4-2667/2024 (`ECLI:AT:LVWGST:2024:LVwG.42.4.2667.2024`): »bis zur Wiederausfolgung des Führerscheins daran zu halten«. Anders in einem Einzelfall LVwG NÖ 13. 9. 2022, LVwG-S-1816/001-2022
+(`ECLI:AT:LVWGNI:2022:LVwG.S.1816.001.2022`): »Nur bei einem eingeleiteten Entziehungsverfahren iSd § 39 Abs 3 FSG bleibt der Führerschein […] bis zu dessen Abschluss iSd § 39 Abs 5 FSG „vorläufig abgenommen“«, nicht aber, wenn ein solches gar nicht
+eingeleitet und lediglich kein Antrag auf Wiederausfolgung gestellt wurde.
 
-**Modell:** Bis zum Ablauf der drei Tage verboten, danach ohne Entziehungsverfahren `offen`, mit Verfahren weiter verboten (`lenkverbot`, Satz `fsg_abnahme_lenkverbot`).
+**Modell:** Das Lenken ist bis zur Rückgabe verboten, wie der Wortlaut sagt (`FSG.VorlaeufigeAbnahme39.lenkverbot`, Satz `fsg_abnahme_lenkverbot`). Die Ansicht des Einzelfalls ist nicht modelliert.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* Ob der Tag der Abnahme bei den zwei und den drei Tagen mitzählt (‚gerechnet vom Tage der vorläufigen Abnahme‘), ist nach dem Wortlaut offen. Das Modell führt beide Lesarten und antwortet an dem Tag, an dem sie auseinandergehen, `offen`.
+* Ob der Tag der Abnahme bei den zwei und den drei Tagen mitzählt (‚gerechnet vom Tage der vorläufigen Abnahme‘), ist nach dem Wortlaut offen. Das Modell führt beide Lesarten und antwortet, solange sie auseinandergehen, `offen`.
+* Ob auch der Mopedausweis auf Antrag nach Abs 3 ausgefolgt wird, ist offen: Abs 3 nennt nur den Führerschein, nach § 41a Abs 6 gilt ein Mopedausweis innerhalb Österreichs als Führerschein.
 * Abs 2 verlangt die Rückgabe, ‚wenn‘ die Herrschaft wiedererlangt ist; ob die Organe oder die Behörde sie ausfolgen, sagt er nicht.
 
 ## Annahmen
 
-Ob der Zustand deutlich zu erkennen ist, ob ein Entziehungsverfahren läuft und ob eine Zwangsmaßnahme erforderlich ist, sind Eingaben. Die Messung ist nach dem Stand der Organe als richtig angenommen.
+Ob der Zustand deutlich zu erkennen ist, ob ein Entziehungsverfahren läuft, ob eine vollstreckbare Entziehung oder ein vollstreckbares Lenkverbot besteht und ob eine Zwangsmaßnahme erforderlich ist, sind Eingaben. Die Messung ist nach dem Stand der Organe
+als richtig angenommen.
+
+* Die zwei Tage des Abs 2 sind ein bloßer Zeitablauf (der Zustand des Lenkers) und rücken nicht auf den nächsten Werktag.
+* Die drei Tage des Abs 3 binden die Behörde: Ihr Ende rückt nach § 33 Abs 2 AVG auf den nächsten Werktag (Lesart). Der Kalender ist Eingabe. Die Fristenunterbrechung von 2020 ist nicht gerechnet.
+* Bei vollstreckbarer Entziehung oder vollstreckbarem Lenkverbot ist nichts auszufolgen: Der Führerschein ist abzunehmen oder abzuliefern (§ 39 Abs 1, § 29 Abs 3 FSG).
 
 ## Nicht modelliert
 
@@ -110,7 +118,7 @@ Ob der Zustand deutlich zu erkennen ist, ob ein Entziehungsverfahren läuft und 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 38, 39 FSG (vorläufige Abnahme, Zwangsmaßnahmen) | `fsg_abnahme_alkohol`, `fsg_abnahme_zustand`, `fsg_abnahme_entzug`, `fsg_abnahme_tempo`, `fsg_abnahme_nicht_mitgefuehrt`, `fsg_abnahme_zwei_tage`, `fsg_abnahme_antrag`, `fsg_abnahme_uebermittlung`, `fsg_abnahme_lenkverbot`, `fsg_abnahme_hindern`, `fsg_abnahme_aufheben`, `fsg_abnahme_stichtage`
+-- Modultabelle: §§ 38, 39 FSG (vorläufige Abnahme, Zwangsmaßnahmen) | `fsg_abnahme_alkohol`, `fsg_abnahme_zustand`, `fsg_abnahme_entzug`, `fsg_abnahme_tempo`, `fsg_abnahme_nicht_mitgefuehrt`, `fsg_abnahme_zwei_tage`, `fsg_abnahme_drei_tage`, `fsg_abnahme_antrag`, `fsg_abnahme_uebermittlung`, `fsg_abnahme_lenkverbot`, `fsg_abnahme_hindern`, `fsg_abnahme_aufheben`, `fsg_abnahme_stichtage`
 
 set_option autoImplicit false
 
@@ -200,15 +208,29 @@ def nichtMitgefuehrtGiltAlsAbgenommen (voraussetzungenLiegenVor bescheinigungAus
 /-- Tage vom Tag der Abnahme bis `tag`. `none`, wenn `tag` davor liegt. -/
 def tageSeit (abnahme tag : Datum) : Option Nat := if tag.lt abnahme then none else some (tag.toTag - abnahme.toTag)
 
-/-- § 39 Abs 2 zweiter Halbsatz: Ist der wegen Erregung oder Übermüdung abgenommene Führerschein zurückzugeben, weil die volle Herrschaft am `wiedererlangt` zurück war? Zählt der Abnahmetag nicht mit, reicht der übernächste Tag, sonst nur der nächste.
+/-- Ob der Führerschein nach § 39 Abs 2 zweiter Halbsatz zurückzugeben ist. -/
+inductive RueckgabeNachAbs2 where
+  | ausfolgen
+  /-- Nicht nach Abs 2; es bleibt der Antrag nach Abs 3. -/
+  | nurNachAbs3
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 39 Abs 2 zweiter Halbsatz: Ist der wegen Erregung oder Übermüdung abgenommene Führerschein zurückzugeben, weil die volle Herrschaft am `wiedererlangt` zurück war? `keinWeitererGrund`: Es gibt daneben keinen anderen Abnahmegrund.
+Zählt der Abnahmetag nicht mit, reicht der übernächste Tag, sonst nur der nächste.
 
 * @key 10012723/p39/abs2 -/
-def zurueckNachZweiTagen (erregungOderErmuedung : Bool) (abnahme wiedererlangt : Datum) : Wertung :=
+def zurueckNachZweiTagen (erregungOderErmuedung keinWeitererGrund : Bool) (abnahme wiedererlangt : Datum) : RueckgabeNachAbs2 :=
   if abnahme.lt ⟨2013, 1, 19⟩ then .offen
-  else if !erregungOderErmuedung then .nein
   else match tageSeit abnahme wiedererlangt with
     | none => .offen
-    | some n => if n ≤ 1 then .ja else if n = 2 then .offen else .nein
+    | some n => if !(erregungOderErmuedung && keinWeitererGrund) then .nurNachAbs3
+      else if n ≤ 1 then .ausfolgen else if n = 2 then .offen else .nurNachAbs3
+
+/-- Ist `tag` noch innerhalb der drei Tage des Abs 3? `ja`, wenn beide Lesarten zum Abnahmetag das sagen, `nein`, wenn keine es sagt. Ein Ende an einem freien Tag rückt (§ 33 Abs 2 AVG). -/
+def binnenDreiTagen (k : AVG.Fristen.Kalender) (abnahme tag : Datum) : Wertung :=
+  if tag.toTag ≤ AVG.Fristen.fristEndeTage k abnahme.toTag 2 then .ja
+  else if tag.toTag ≤ AVG.Fristen.fristEndeTage k abnahme.toTag 3 then .offen else .nein
 
 /-- Die Antwort der Behörde auf den Antrag auf Ausfolgung. -/
 inductive Ausfolgung where
@@ -218,34 +240,31 @@ inductive Ausfolgung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 39 Abs 3: Antrag auf Ausfolgung. Läuft ein Entziehungsverfahren, gibt es den Führerschein nicht zurück; ohne Verfahren auch nach mehr als drei Tagen.
+/-- § 39 Abs 3: Antrag auf Ausfolgung des Führerscheins. Bei vollstreckbarer Entziehung oder vollstreckbarem Lenkverbot (`vollstreckbarEntzogen`) und bei einem Entziehungsverfahren gibt es ihn nicht zurück; sonst auch nach mehr als drei Tagen.
 
 * @key 10012723/p39/abs3 -/
-def ausfolgungAufAntrag (abnahme antrag : Datum) (entziehungsverfahren : Wertung) : Ausfolgung :=
-  if abnahme.lt ⟨2013, 1, 19⟩ then .offen
-  else match tageSeit abnahme antrag, entziehungsverfahren with
-    | none, _ => .offen
-    | _, .ja => .nichtAusfolgen
-    | _, .offen => .offen
-    | some n, .nein => .ausfolgen (if n ≤ 2 then .ja else if n = 3 then .offen else .nein)
+def ausfolgungAufAntrag (k : AVG.Fristen.Kalender) (abnahme antrag : Datum) (entziehungsverfahren : Wertung) (vollstreckbarEntzogen : Bool) : Ausfolgung :=
+  if abnahme.lt ⟨2013, 1, 19⟩ || antrag.lt abnahme then .offen
+  else if vollstreckbarEntzogen then .nichtAusfolgen
+  else match entziehungsverfahren with
+    | .ja => .nichtAusfolgen
+    | .offen => .offen
+    | .nein => .ausfolgen (binnenDreiTagen k abnahme antrag)
 
 /-- § 39 Abs 4: Muss der Führerschein der Wohnsitzbehörde übermittelt werden? Ja, wenn er nicht ausgefolgt ist und entweder kein Verfahren eingeleitet wird oder die drei Tage abgelaufen sind.
 
 * @key 10012723/p39/abs4 -/
-def uebermittlungAnWohnsitzbehoerde (ausgefolgt : Bool) (entziehungsverfahren : Wertung) (abnahme tag : Datum) : Wertung :=
-  if ausgefolgt then .nein
-  else match tageSeit abnahme tag with
-    | none => .offen
-    | some n => Wertung.oder (Wertung.nicht entziehungsverfahren) (if n ≤ 2 then .nein else if n = 3 then .offen else .ja)
+def uebermittlungAnWohnsitzbehoerde (k : AVG.Fristen.Kalender) (ausgefolgt : Bool) (entziehungsverfahren : Wertung) (abnahme tag : Datum) : Wertung :=
+  FSG.Stichtag.seit ⟨2013, 1, 19⟩ abnahme
+    (if ausgefolgt then .nein
+     else if tag.lt abnahme then .offen
+     else Wertung.oder (Wertung.nicht entziehungsverfahren) (Wertung.nicht (binnenDreiTagen k abnahme tag)))
 
-/-- § 39 Abs 5: Ist das Lenken der betroffenen Fahrzeuge verboten? `ja`, solange nicht ausgefolgt; ohne Entziehungsverfahren nach Ablauf der drei Tage `offen` (Spannung).
+/-- § 39 Abs 5: Ist das Lenken der betroffenen Fahrzeuge verboten? Bis zur Ausfolgung ja, auch nach den drei Tagen und ohne Verfahren.
 
 * @key 10012723/p39/abs5 -/
-def lenkverbot (ausgefolgt : Bool) (entziehungsverfahren : Wertung) (abnahme tag : Datum) : Wertung :=
-  if ausgefolgt then .nein
-  else match tageSeit abnahme tag with
-    | none => .offen
-    | some n => if decide (4 ≤ n) && entziehungsverfahren == .nein then .offen else .ja
+def lenkverbot (ausgefolgt : Bool) (abnahme tag : Datum) : Wertung :=
+  FSG.Stichtag.seit ⟨2013, 1, 19⟩ abnahme (if ausgefolgt then .nein else if tag.lt abnahme then .offen else .ja)
 
 /-- Die Gründe, aus denen die Organe nach § 38 Abs 1 am Lenken hindern dürfen. -/
 inductive Hindernis where
@@ -294,6 +313,7 @@ def zwangsmassnahmeAufheben (grundWeggefallen andereGeeignetePersonWillLenken : 
   grundWeggefallen || andereGeeignetePersonWillLenken
 
 private def heute : Datum := ⟨2026, 12, 27⟩
+private def kal : AVG.Fristen.Kalender := AVG.Fristen.kalender2026
 private def niemand : Befund := ⟨true, true, .nein, none, false⟩
 
 /-- Grenzen beim Alkohol: 0,8 Promille Blut oder 0,4 mg/l Atemluft verpflichten, darunter allein nicht. -/
@@ -331,31 +351,38 @@ theorem fsg_abnahme_nicht_mitgefuehrt :
     nichtMitgefuehrtGiltAlsAbgenommen true true heute = .ja ∧ nichtMitgefuehrtGiltAlsAbgenommen true false heute = .nein ∧
     nichtMitgefuehrtGiltAlsAbgenommen true true ⟨2022, 10, 17⟩ = .offen := by decide
 
-/-- Zwei Tage: am nächsten Tag ja, am übernächsten offen, am dritten nein; nur wegen Erregung oder Übermüdung. -/
+/-- Zwei Tage: am nächsten Tag zurück, am übernächsten offen, am dritten nur noch auf Antrag; nur wegen Erregung oder Übermüdung ohne weiteren Grund. -/
 theorem fsg_abnahme_zwei_tage :
-    zurueckNachZweiTagen true ⟨2026, 12, 27⟩ ⟨2026, 12, 28⟩ = .ja ∧ zurueckNachZweiTagen true ⟨2026, 12, 27⟩ ⟨2026, 12, 29⟩ = .offen ∧
-    zurueckNachZweiTagen true ⟨2026, 12, 27⟩ ⟨2026, 12, 30⟩ = .nein ∧ zurueckNachZweiTagen false ⟨2026, 12, 27⟩ ⟨2026, 12, 28⟩ = .nein ∧
-    zurueckNachZweiTagen true ⟨2026, 12, 27⟩ ⟨2026, 12, 26⟩ = .offen := by decide +kernel
+    zurueckNachZweiTagen true true ⟨2026, 12, 27⟩ ⟨2026, 12, 28⟩ = .ausfolgen ∧ zurueckNachZweiTagen true true ⟨2026, 12, 27⟩ ⟨2026, 12, 29⟩ = .offen ∧
+    zurueckNachZweiTagen true true ⟨2026, 12, 27⟩ ⟨2026, 12, 30⟩ = .nurNachAbs3 ∧ zurueckNachZweiTagen false true ⟨2026, 12, 27⟩ ⟨2026, 12, 28⟩ = .nurNachAbs3 ∧
+    zurueckNachZweiTagen true false ⟨2026, 12, 27⟩ ⟨2026, 12, 28⟩ = .nurNachAbs3 ∧ zurueckNachZweiTagen true true ⟨2026, 12, 27⟩ ⟨2026, 12, 26⟩ = .offen := by decide +kernel
 
-/-- Antrag auf Ausfolgung: ohne Verfahren auch verspätet, mit Verfahren nicht. -/
+/-- Die drei Tage: nach der Abnahme am Dienstag, 1. Dezember, am Donnerstag sicher binnen der Frist, am Freitag offen, am Samstag danach. Nach der Abnahme am Donnerstag, 3. Dezember, enden beide Lesarten am Montag. -/
+theorem fsg_abnahme_drei_tage :
+    binnenDreiTagen kal ⟨2026, 12, 1⟩ ⟨2026, 12, 3⟩ = .ja ∧ binnenDreiTagen kal ⟨2026, 12, 1⟩ ⟨2026, 12, 4⟩ = .offen ∧
+    binnenDreiTagen kal ⟨2026, 12, 1⟩ ⟨2026, 12, 5⟩ = .nein ∧ binnenDreiTagen kal ⟨2026, 12, 3⟩ ⟨2026, 12, 7⟩ = .ja ∧
+    binnenDreiTagen kal ⟨2026, 12, 3⟩ ⟨2026, 12, 8⟩ = .nein := by decide +kernel
+
+/-- Antrag auf Ausfolgung: ohne Verfahren auch verspätet, mit Verfahren oder vollstreckbarer Entziehung nicht. -/
 theorem fsg_abnahme_antrag :
-    ausfolgungAufAntrag ⟨2026, 12, 1⟩ ⟨2026, 12, 3⟩ .nein = .ausfolgen .ja ∧ ausfolgungAufAntrag ⟨2026, 12, 1⟩ ⟨2026, 12, 4⟩ .nein = .ausfolgen .offen ∧
-    ausfolgungAufAntrag ⟨2026, 12, 1⟩ ⟨2026, 12, 5⟩ .nein = .ausfolgen .nein ∧ ausfolgungAufAntrag ⟨2026, 12, 1⟩ ⟨2026, 12, 2⟩ .ja = .nichtAusfolgen ∧
-    ausfolgungAufAntrag ⟨2026, 12, 1⟩ ⟨2026, 12, 2⟩ .offen = .offen := by decide +kernel
+    ausfolgungAufAntrag kal ⟨2026, 12, 1⟩ ⟨2026, 12, 3⟩ .nein false = .ausfolgen .ja ∧ ausfolgungAufAntrag kal ⟨2026, 12, 1⟩ ⟨2026, 12, 4⟩ .nein false = .ausfolgen .offen ∧
+    ausfolgungAufAntrag kal ⟨2026, 12, 1⟩ ⟨2026, 12, 5⟩ .nein false = .ausfolgen .nein ∧ ausfolgungAufAntrag kal ⟨2026, 12, 1⟩ ⟨2026, 12, 2⟩ .ja false = .nichtAusfolgen ∧
+    ausfolgungAufAntrag kal ⟨2026, 12, 1⟩ ⟨2026, 12, 2⟩ .offen false = .offen ∧ ausfolgungAufAntrag kal ⟨2026, 12, 1⟩ ⟨2026, 12, 9⟩ .nein true = .nichtAusfolgen ∧
+    ausfolgungAufAntrag kal ⟨2026, 12, 2⟩ ⟨2026, 12, 1⟩ .nein false = .offen := by decide +kernel
 
 /-- Übermittlung an die Wohnsitzbehörde. -/
 theorem fsg_abnahme_uebermittlung :
-    uebermittlungAnWohnsitzbehoerde false .nein ⟨2026, 12, 1⟩ ⟨2026, 12, 2⟩ = .ja ∧
-    uebermittlungAnWohnsitzbehoerde false .ja ⟨2026, 12, 1⟩ ⟨2026, 12, 2⟩ = .nein ∧
-    uebermittlungAnWohnsitzbehoerde false .ja ⟨2026, 12, 1⟩ ⟨2026, 12, 5⟩ = .ja ∧
-    uebermittlungAnWohnsitzbehoerde false .ja ⟨2026, 12, 1⟩ ⟨2026, 12, 4⟩ = .offen ∧
-    uebermittlungAnWohnsitzbehoerde true .nein ⟨2026, 12, 1⟩ ⟨2026, 12, 9⟩ = .nein := by decide +kernel
+    uebermittlungAnWohnsitzbehoerde kal false .nein ⟨2026, 12, 1⟩ ⟨2026, 12, 2⟩ = .ja ∧
+    uebermittlungAnWohnsitzbehoerde kal false .ja ⟨2026, 12, 1⟩ ⟨2026, 12, 2⟩ = .nein ∧
+    uebermittlungAnWohnsitzbehoerde kal false .ja ⟨2026, 12, 1⟩ ⟨2026, 12, 5⟩ = .ja ∧
+    uebermittlungAnWohnsitzbehoerde kal false .ja ⟨2026, 12, 1⟩ ⟨2026, 12, 4⟩ = .offen ∧
+    uebermittlungAnWohnsitzbehoerde kal true .nein ⟨2026, 12, 1⟩ ⟨2026, 12, 9⟩ = .nein := by decide +kernel
 
-/-- Lenkverbot: bis zur Ausfolgung; ohne Verfahren nach den drei Tagen offen. -/
+/-- Lenkverbot: bis zur Ausfolgung, auch lange nach den drei Tagen. -/
 theorem fsg_abnahme_lenkverbot :
-    lenkverbot false .nein ⟨2026, 12, 1⟩ ⟨2026, 12, 1⟩ = .ja ∧ lenkverbot false .nein ⟨2026, 12, 1⟩ ⟨2026, 12, 4⟩ = .ja ∧
-    lenkverbot false .nein ⟨2026, 12, 1⟩ ⟨2026, 12, 5⟩ = .offen ∧ lenkverbot false .ja ⟨2026, 12, 1⟩ ⟨2026, 12, 30⟩ = .ja ∧
-    lenkverbot false .offen ⟨2026, 12, 1⟩ ⟨2026, 12, 30⟩ = .ja ∧ lenkverbot true .nein ⟨2026, 12, 1⟩ ⟨2026, 12, 2⟩ = .nein := by decide +kernel
+    lenkverbot false ⟨2026, 12, 1⟩ ⟨2026, 12, 1⟩ = .ja ∧ lenkverbot false ⟨2026, 12, 1⟩ ⟨2026, 12, 5⟩ = .ja ∧
+    lenkverbot false ⟨2026, 12, 1⟩ ⟨2027, 6, 1⟩ = .ja ∧ lenkverbot true ⟨2026, 12, 1⟩ ⟨2026, 12, 2⟩ = .nein ∧
+    lenkverbot false ⟨2026, 12, 2⟩ ⟨2026, 12, 1⟩ = .offen := by decide +kernel
 
 /-- Hinderungsgründe nach § 38: Führerschein vergessen allein genügt nicht; Auflagen nur bei Gefährdung und seit 1. September 2019. -/
 theorem fsg_abnahme_hindern :
@@ -378,10 +405,12 @@ theorem fsg_abnahme_stichtage :
     abnahmeWegenEntzug true true ⟨2026, 9, 1⟩ = .pflicht ∧ abnahmeZweitdokument true true false ⟨2026, 9, 1⟩ = .pflicht ∧
     abnahmeWegenTempo true true ⟨2013, 1, 19⟩ = .ermessen ∧ abnahmeWegenTempo true true ⟨2013, 1, 18⟩ = .offen ∧
     nichtMitgefuehrtGiltAlsAbgenommen true true ⟨2022, 10, 18⟩ = .ja ∧
-    zurueckNachZweiTagen true ⟨2013, 1, 19⟩ ⟨2013, 1, 19⟩ = .ja ∧ zurueckNachZweiTagen true ⟨2013, 1, 18⟩ ⟨2013, 1, 18⟩ = .offen ∧
-    ausfolgungAufAntrag ⟨2013, 1, 19⟩ ⟨2013, 1, 19⟩ .nein = .ausfolgen .ja ∧ ausfolgungAufAntrag ⟨2013, 1, 18⟩ ⟨2013, 1, 19⟩ .nein = .offen ∧
+    zurueckNachZweiTagen true true ⟨2013, 1, 19⟩ ⟨2013, 1, 19⟩ = .ausfolgen ∧ zurueckNachZweiTagen true true ⟨2013, 1, 18⟩ ⟨2013, 1, 18⟩ = .offen ∧
+    ausfolgungAufAntrag kal ⟨2013, 1, 19⟩ ⟨2013, 1, 19⟩ .nein false = .ausfolgen .ja ∧ ausfolgungAufAntrag kal ⟨2013, 1, 18⟩ ⟨2013, 1, 19⟩ .nein false = .offen ∧
     darfHindern .lenkverbot30 ⟨2013, 1, 19⟩ = .ja ∧ darfHindern .lenkverbot30 ⟨2013, 1, 18⟩ = .offen ∧
-    lenkverbot false .nein ⟨2026, 12, 2⟩ ⟨2026, 12, 1⟩ = .offen ∧ uebermittlungAnWohnsitzbehoerde false .nein ⟨2026, 12, 2⟩ ⟨2026, 12, 1⟩ = .offen ∧
-    uebermittlungAnWohnsitzbehoerde false .ja ⟨2026, 12, 1⟩ ⟨2026, 12, 3⟩ = .nein := by decide +kernel
+    lenkverbot false ⟨2013, 1, 19⟩ ⟨2013, 1, 20⟩ = .ja ∧ lenkverbot false ⟨2013, 1, 18⟩ ⟨2013, 1, 20⟩ = .offen ∧
+    uebermittlungAnWohnsitzbehoerde kal false .nein ⟨2013, 1, 19⟩ ⟨2013, 1, 19⟩ = .ja ∧ uebermittlungAnWohnsitzbehoerde kal false .nein ⟨2013, 1, 18⟩ ⟨2013, 1, 19⟩ = .offen ∧
+    uebermittlungAnWohnsitzbehoerde kal false .nein ⟨2026, 12, 2⟩ ⟨2026, 12, 1⟩ = .offen ∧
+    uebermittlungAnWohnsitzbehoerde kal false .ja ⟨2026, 12, 1⟩ ⟨2026, 12, 3⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.FSG.VorlaeufigeAbnahme39

@@ -110,3 +110,71 @@ Eine VwGH-Abfrage zu § 39 lief mit `--text` und hat rund 37 Einzelabrufe ausgel
 * Rechtssätze und Entscheidungen außerhalb von S-1816 nicht im Volltext; Einordnung als tragend/obiter nur dort und über `zitate.py` (Wortlaut, ECLI).
 * Beträge gegen das BGBl (nur RIS-Fassungen), Materialien zu § 41a Abs 14.
 * §§ 41, 43 im Einzelnen; §§ 42, 44 nur über die Abdeckung; `site/module.md` und SVG nicht Zeile für Zeile; kein Bau, keine Mutation, keine Webseite.
+
+## Erledigung
+
+Alle Befunde wurden am Normtext (RIS) nachgeprüft; alle tragen. Kein Gate, kein Vollbau.
+
+### K1
+
+* **K1-1:** `lenkverbot` gibt bis zur Rückgabe `ja` (§ 39 Abs 5; VwGH 2000/11/0167). Beispiel: Abnahme am 1. Dezember, Kontrolle am 5. Dezember ohne Verfahren und Antrag: früher `offen`, jetzt `ja`. Das LVwG NÖ steht nur noch als abweichender Einzelfall in der Spannung. Baum, Diagrammseite, Fristen-Hinweis, Befunde-Punkt und Antworten sagen: nicht fahren, bis er zurück ist. § 29 Abs 4 (`FSG/EntziehungEnde27`) passt dazu.
+* **K1-2:** Neue Eingabe „vor dem 19. Jänner 2013 für diese Klasse bestellt“. Beispiel: ohne Grundausbildung und Prüfung, aber alt für B bestellt: früher `nein`, jetzt `ja` (`fsg_pruefer_alt_bestellt`). Bei weiteren Klassen ist eine fehlende Prüferausbildung `offen`, weil § 41a Abs 9 die Grundausbildung nennt.
+
+### K2
+
+* **K2-1:** § 34b Abs 3 steht in einer Tabelle (`abs3Tabelle`); die eigene Lenkberechtigung benützt sie. Beispiel: B deckt F, früher `false`, jetzt `ja`.
+* **K2-2:** Die F-Ausnahme steht in der Fassung vom 1. Jänner 2019 (`NOR40172288`), in der vom 31. August 2019 (`NOR40216168`) nicht mehr; dazwischen `offen`. Beispiel: nur B und BE am 1. Jänner 2019 `ja`, früher `nein`.
+* **K2-3:** Selbstumfassung für Klassen, für die Abs 3 eine andere Berechtigung verlangt (auch A1, A2): `offen`. Beispiel: D für D früher `ja`.
+* **K2-4:** `pruefpauseHindertNicht` und `klasseDBerechtigungReicht` statt `darf…`. Abs 4a liest jetzt, ob sich die Fahrschullehrerberechtigung auf B erstreckt.
+* **K2-5:** `arztAusgeschlossen` fragt nach der besonderen Eignung.
+* **K2-6:** Fehlerseite: vierter Satz.
+* **K2-7:** Eingabe „kein weiterer Abnahmegrund“, Ausgang `nurNachAbs3`. Beispiel: Übermüdung und Alkohol früher `ja`.
+* **K2-8, K2-10:** Stichtage über `FSG/Stichtag`. Beispiel: `lenkverbot` für 2013-01-18 jetzt `offen`; Organstrafverfügung bei technischer Unterstützung vor dem 1. September 2026 `offen`.
+* **K2-9:** Vollstreckbare Entziehung oder vollstreckbares Lenkverbot schließt die Ausfolgung aus.
+* **K2-11:** Klasse D mit StVO-Verstoß: Ermahnung und Organstrafverfügung `offen`.
+* **K2-12:** Eingabe Klasse D; nur § 99 Abs 1 bis 1b StVO schließt dann aus. Beispiel: Klasse D mit 0,6 Promille (§ 37a) bleibt strafbar, früher nicht.
+* **K2-13:** `gruppeDGilt` nach dem 1. November 2002 `nein`, davor `offen`.
+* **K2-14:** `zuWiderrufen` erfasst den Abgabenrückstand; Konstruktoren `sonstigeStrassenaufsicht` und `anderesOrgan`.
+* **K2-15:** Der Baum fragt nach dem übernächsten Tag (12 Knoten).
+
+### K3
+
+* **K3-1:** Baum, Seite und Fristen-Hinweis nennen die Behörde am Ort der Abnahme und nach den drei Tagen die am Wohnsitz.
+* **K3-2:** Mopedausweis: § 41a Abs 6 lässt ihn in Österreich als Führerschein gelten, § 37 Abs 3 Z 2 und § 39 Abs 3 nennen ihn nicht. Strafrahmen, Ermahnung und Organstrafverfügung sind deshalb `offen` (früher: ab 36 Euro, „nein“). Der Baum nennt die 363 Euro nur beim Führerschein.
+* **K3-3:** `binnenDreiTagen` rechnet mit `AVG/Fristen` (beide Lesarten zum Abnahmetag, Ende rückt nach § 33 Abs 2 AVG, Lesart); die zwei Tage rücken nicht. Annahmen im Kopf.
+* **K3-4:** Spannung mit beiden Seiten.
+* **K3-5:** Annahme „eine Tat“ in Kopf und Docstring; Zusammentreffen unter „Nicht modelliert“.
+* **K3-6:** Eingabe „Klasse oder Gruppe C besteht“.
+* **K3-7:** Satz heißt `frage_abgenommen_ermahnung`.
+* **K3-8:** `strafrahmen37a` in `FSG/Strafen37` (Satz 1), Satz 2 `@nicht-modelliert`; `StVO/Alkohol.Sanktion.nachParagraf37` statt `nichtModelliert`.
+* **K3-9:** Verweise auf `FSG/EntziehungEnde27`, `FSG/DiagrammFuehrerscheinZurueck`, `VStG/Sicherheit37`.
+
+### K4
+
+Umgesetzt: Befunde als Aussagesätze, „sonst mindestens“ im Baum, „gesetzliche Mindeststrafe“ und „kein anderer Grund“ in den Antworten.
+
+### Nachgeholt
+
+* VwGH zu § 37 Abs 4 Z 1: Ro 2025/11/0005 (Rechtssatz J01): Wird der Entziehungsbescheid aufgehoben, ist eine spätere Bestrafung rechtswidrig. Das Modell nimmt eine noch bestehende Entziehung an. Ra 2025/11/0205 (L02) gelesen, ohne Änderung.
+* VwGH zu § 37 Abs 3 Z 1: sechs Treffer in den Rechtssätzen, nur die Liste durchgesehen.
+* Geänderte Signaturen (alle in den neuen Modulen): `lenkverbot` (ohne Verfahren), `zurueckNachZweiTagen`, `ausfolgungAufAntrag` und `uebermittlungAnWohnsitzbehoerde` (mit Kalender), `alkoholgrenzeStrafbar`, `arztAusgeschlossen`, `eigeneBerechtigungReicht`, `voraussetzungenWeitere`, `BewerberB` (zwei Felder), `zuWiderrufen`, `gruppeDGilt`, `busAusnahmeKlasseC`.
+* Veröffentlichte Ergebnisse ändern sich nicht, daher keine CORRECTIONS-Zeile.
+
+### Mutation
+
+| Modul | gültig | getötet | überlebt |
+|---|---|---|---|
+| `VorlaeufigeAbnahme39` | 158 | 152 | 6 |
+| `Strafen37` | 143 | 140 | 3 |
+| `Fahrpruefer34` | 204 | 184 | 20 |
+| `Ermaechtigungen36` | 52 | 46 | 6 |
+| `AlteFuehrerscheine40` | 125 | 123 | 2 |
+| `DiagrammAbnahme39` | 46 | 46 | 0 |
+
+Die Überlebenden sind vertauschte Glieder von `und`/`oder` oder einer Addition, Testwerte (`heute`, `guter`) und in `gruppeCUntersuchungBis` der Grenztag mit gleichem Datum in beiden Zweigen. Ausnahme: In `pruefberechtigungUmfasst` waren eine Stichtagsabfrage doppelt und ein Testfall offen; beides ist behoben und für diese Funktion und `abs3Tabelle` nachgeprüft (einziger Rest, `.A2`, danach mit einem Testfall abgedeckt, ohne weiteren Mutationslauf).
+
+### Offen
+
+* Ob auch der Mopedausweis unter § 37 Abs 3 Z 2 und § 39 Abs 3 fällt, und der Abnahmetag bei den zwei und drei Tagen.
+* Die F-Ausnahme zwischen 2. Jänner und 30. August 2019.
+* Materialien, Webseitenbau, Gate.

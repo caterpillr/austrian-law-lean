@@ -19,7 +19,7 @@ In der Fassung bis 31. Dezember 2015 (`NOR40172258`) hatte § 34b Abs 3 drei Sä
 
 ## Folge
 
-Wörtlich gelesen, bezieht sich die Übergangsregel auf die Klasse F. Aus dem Zusammenhang ist klar, dass die Berechtigung für die Klasse DE gemeint ist: Der dritte Satz desselben Absatzes nennt ausdrücklich die „Prüfberechtigung für die Klasse DE“.
+Wörtlich gelesen, bezieht sich die Übergangsregel auf die Klasse F. Aus dem Zusammenhang ist klar, dass die Berechtigung für die Klasse DE gemeint ist: Der vierte Satz desselben Absatzes nennt ausdrücklich die „Prüfberechtigung für die Klasse DE“.
 
 ## Rechtsprechung und Materialien
 
@@ -27,4 +27,4 @@ Die Materialien zur Novelle wurden nicht gelesen. Die Rechtsprechung wurde zu di
 
 ## Was das Modell tut
 
-`FSG.Fahrpruefer34.darfKlasseDAbnehmen` liest den Verweis so, wie er gemeint ist: als die Prüfberechtigung für die Klasse DE.
+`FSG.Fahrpruefer34.klasseDBerechtigungReicht` liest den Verweis so, wie er gemeint ist: als die Prüfberechtigung für die Klasse DE.

@@ -2077,7 +2077,7 @@ theorem sterilisation_ab (w : Grundlagen.Wertung.Wertung) (n : Nat) (h : alter .
 
 /-- § 34b Abs 1 FSG: Fahrprüfer für die Klasse B ab 27, wenn alle anderen Voraussetzungen erfüllt sind. -/
 theorem fahrpruefer_ab (n : Nat) :
-    FSG.Fahrpruefer34.voraussetzungenB ⟨3, false, n, true, true, true, false, 2, 0, 0, 0, false⟩ ⟨2026, 12, 27⟩ = .ja ↔
+    FSG.Fahrpruefer34.voraussetzungenB ⟨3, false, n, true, true, true, false, 2, 0, 0, 0, false, false, false⟩ ⟨2026, 12, 27⟩ = .ja ↔
       alter .fahrpruefer ≤ n := by
   have hs : Datum.lt ⟨2026, 12, 27⟩ ⟨2015, 10, 1⟩ = false := by decide
   by_cases h : 27 ≤ n <;>
