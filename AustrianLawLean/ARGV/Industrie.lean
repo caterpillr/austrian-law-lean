@@ -35,7 +35,7 @@ Keine.
 * In den Zeilen sind die Fertigungsschritte nicht einzeln nachgebaut; der Aufrufer sagt, ob die Arbeit unter die
   Beschreibung fällt (`faellt`).
 * ‚Spätestens Samstag um 18 Uhr‘ (II Z 10 lit c) schließt 18.00 Uhr ein.
-* Bei Polycarbonat (IX Z 41) ist das Maß die wievielte Wochenende hintereinander, die Zahl die wievielte im Jahr; bei
+* Bei Polycarbonat (IX Z 41) zählt das Maß die Wochenenden hintereinander, die Zahl die Wochenenden im Jahr; bei
   Alkohol aus Knollen und Körnern (VIII Z 22 lit b) ist die Zahl der wievielte Monat im Jahr.
 
 ## Nicht modelliert

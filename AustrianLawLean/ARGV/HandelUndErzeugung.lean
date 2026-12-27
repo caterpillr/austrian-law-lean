@@ -47,20 +47,12 @@ Zum Blumenverkauf an Friedhöfen und Krankenanstalten (I Z 2 lit c Sublit aa):
 
 ## Spannungen
 
-### Christbaumverkauf: welche Samstage
-
-**Art:** Wortlautfrage.
-
-XVII Z 4 nennt ‚An Sonntagen in der Zeit vom 12. bis 24. Dezember‘ und ‚den vorhergehenden Samstagen‘. Ob der Samstag
-selbst in dieser Zeit liegen muss oder nur der Sonntag danach, sagt der Text nicht: Am 11. Dezember (der 12. ein Sonntag)
-und am 24. Dezember (der 25. ein Sonntag) antwortet das Modell `offen`.
-
-### Blumen: ‚bis 17 Uhr‘
-
-**Art:** Wortlautfrage.
-
-I Z 2 lit c Sublit bb nennt sechs Sonn- oder Feiertage und Samstage vor Festtagen, dann ‚bis 17 Uhr‘. Ob die Uhrzeit auch
-die sechs Sonn- oder Feiertage begrenzt, ist offen: Für diese Tage ab 17 Uhr antwortet das Modell `offen`.
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* Christbaumverkauf: welche Samstage. XVII Z 4 nennt ‚An Sonntagen in der Zeit vom 12. bis 24. Dezember‘ und ‚den vorhergehenden Samstagen‘. Ob der Samstag
+  selbst in dieser Zeit liegen muss oder nur der Sonntag danach, sagt der Text nicht: Am 11. Dezember (der 12. ein Sonntag)
+  und am 24. Dezember (der 25. ein Sonntag) antwortet das Modell `offen`.
+* Blumen: ‚bis 17 Uhr‘. I Z 2 lit c Sublit bb nennt sechs Sonn- oder Feiertage und Samstage vor Festtagen, dann ‚bis 17 Uhr‘. Ob die Uhrzeit auch
+  die sechs Sonn- oder Feiertage begrenzt, ist offen: Für diese Tage ab 17 Uhr antwortet das Modell `offen`.
 
 ## Befunde
 

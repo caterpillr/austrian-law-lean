@@ -24,19 +24,11 @@ Die Rechtsprechung steht in `ARGV.Grundregel`.
 
 ## Spannungen
 
-### Verweis auf die Kongresse
-
-**Art:** Redaktion.
-
-XVII Z 2 lit d nennt für Kongresse ‚(XIII/11)‘. Im Abschnitt XIII steht unter Z 11 aber die Zeile über die Ausspielungen,
-die Kongresse stehen unter Z 12. Gemeint ist nach dem Wortlaut der Stelle die Zeile über die Kongresse.
-
-### Verarbeitung von Obst zu Säften: Beginn der Jahreszeit
-
-**Art:** Redaktion.
-
-VIII Z 15 steht im RIS als Ziffer ‚1.‘ mit dem Text ‚juni bis 15. Dezember‘. Gemeint ist offenbar ‚1. Juni bis
-15. Dezember‘; so rechnet das Modell.
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* Verweis auf die Kongresse. XVII Z 2 lit d nennt für Kongresse ‚(XIII/11)‘. Im Abschnitt XIII steht unter Z 11 aber die Zeile über die Ausspielungen,
+  die Kongresse stehen unter Z 12. Gemeint ist nach dem Wortlaut der Stelle die Zeile über die Kongresse.
+* Verarbeitung von Obst zu Säften: Beginn der Jahreszeit. VIII Z 15 steht im RIS als Ziffer ‚1.‘ mit dem Text ‚juni bis 15. Dezember‘. Gemeint ist offenbar ‚1. Juni bis
+  15. Dezember‘; so rechnet das Modell.
 
 ## Befunde
 

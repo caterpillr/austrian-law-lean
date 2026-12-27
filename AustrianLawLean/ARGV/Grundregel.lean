@@ -62,14 +62,11 @@ Norm ‚ArbeitsruheG-V‘: 1.
 
 ## Spannungen
 
-### Zu viele Arbeitnehmer
-
-**Art:** Wortlautfrage.
-
-§ 1 Abs 4 verlangt, die Zahl auf das unbedingt Notwendige zu beschränken. Ob dadurch die Beschäftigung des Einzelnen
-unzulässig wird oder nur der Arbeitgeber eine Pflicht verletzt, sagt der Text nicht. Wie
-`ARG.SonntagsarbeitGruende10.beschaeftigungInRuhe` antwortet `beschaeftigungNachVO` mit `nein`, wenn mehr beschäftigt werden
-als notwendig (`zahl_eigene_pflicht`).
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* Zu viele Arbeitnehmer. § 1 Abs 4 verlangt, die Zahl auf das unbedingt Notwendige zu beschränken. Ob dadurch die Beschäftigung des Einzelnen
+  unzulässig wird oder nur der Arbeitgeber eine Pflicht verletzt, sagt der Text nicht. Wie
+  `ARG.SonntagsarbeitGruende10.beschaeftigungInRuhe` antwortet `beschaeftigungNachVO` mit `nein`, wenn mehr beschäftigt werden
+  als notwendig (`zahl_eigene_pflicht`).
 
 ## Befunde
 
@@ -83,7 +80,7 @@ als notwendig (`zahl_eigene_pflicht`).
 * **Nebenarbeit mit Zeitschranke (`nebenarbeit_nicht_vorher`):** Auch unmittelbar zusammenhängende Arbeit ist nicht
   zugelassen, wenn sie vor oder nach der Ruhe möglich ist.
 * **Zahl der Leute ist eine eigene Pflicht (`zahl_eigene_pflicht`):** Ob eine Tätigkeit zugelassen ist, hängt nicht von der
-  Zahl der Beschäftigten ab.
+  Zahl der Beschäftigten ab. Arbeiten mehr als notwendig, deckt die Zulassung das aber nicht.
 
 ## Annahmen
 
