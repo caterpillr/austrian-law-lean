@@ -1108,3 +1108,4 @@ im Modell, keine Rechtsauskunft.
 - **Tirol: Anstaltsordnung.** Ein grober Verstoß gegen die Anstaltsordnung eines Spitals wird seit 10. Mai 2025 nicht mehr bestraft. Das gilt auch für frühere Fälle, über die noch nicht entschieden ist.
 - **Tirol: Honorare im Spital.** Behält das Spital genau 20 Prozent der Arzthonorare als Hausanteil, bleiben den mitwirkenden Ärzten und Akademikern zusammen mindestens 36 Prozent der Honorare.
 - **Nacht ist nicht gleich Nacht.** Das Nachtjagdverbot beginnt in der Steiermark eine Stunde, in Tirol erst neunzig Minuten nach Sonnenuntergang (mit Ausnahmen).
+- **Jagd in Salzburg, Wien und Kärnten.** Ob ein nicht erfüllter Abschussplan strafbar ist und welche Jagdarten verboten sind, hängt vom Land ab; in Salzburg bleibt ein Mindestabschuss straflos, dessen Erfüllung objektiv unmöglich war.
