@@ -33,7 +33,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach § 50 SPG.
 
 ## Nicht modelliert
 
-* @nicht-modelliert p50/abs3: Das Waffengebrauchsgesetz 1969 regelt Waffen und ihren Einsatz gegen Menschen.
+* @nicht-modelliert p50/abs3: Das Waffengebrauchsgesetz 1969 regelt Waffen und ihren Einsatz gegen Menschen; siehe `WaffGG.Waffengebrauch`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -559,7 +559,13 @@ import AustrianLawLean.ArbVG.Wirksamkeit272
 import AustrianLawLean.ArbVG.Wirtschaftseinspruch111
 import AustrianLawLean.ArbVG.ZentralbetriebsratGeschaeft83
 import AustrianLawLean.ArbVG.Zentralorgane76
+import AustrianLawLean.ARG.ArbeitsruheGeltung1
+import AustrianLawLean.ARG.BetriebsvereinbarungAusnahme12b
+import AustrianLawLean.ARG.DiagrammSonntagsarbeit
 import AustrianLawLean.ARG.Feiertage
+import AustrianLawLean.ARG.MaerkteMessen16
+import AustrianLawLean.ARG.SchichtUndErsatzruhe5
+import AustrianLawLean.ARG.SonntagsarbeitGruende10
 import AustrianLawLean.ARG.Wochenruhe
 import AustrianLawLean.ASchG.Bildschirmarbeit
 import AustrianLawLean.ASchG.Gefahrenermittlung
@@ -710,7 +716,13 @@ import AustrianLawLean.AWG.Mehrweg
 import AustrianLawLean.AWG.Pfand
 import AustrianLawLean.AWG.Strafen
 import AustrianLawLean.AZG.Arbeitszeit
+import AustrianLawLean.AZG.DiagrammUeberstunden
+import AustrianLawLean.AZG.Geltungsbereich1
+import AustrianLawLean.AZG.Nachtarbeit12a
+import AustrianLawLean.AZG.Normalarbeitszeit4
+import AustrianLawLean.AZG.Ruhepausen11
 import AustrianLawLean.AZG.Ruhezeiten
+import AustrianLawLean.AZG.Ueberstunden7
 import AustrianLawLean.BAG.Aufloesung
 import AustrianLawLean.BAG.Lehrvertrag
 import AustrianLawLean.BAO.Abaenderung300
@@ -1525,6 +1537,7 @@ import AustrianLawLean.Faelle.Feuerwehreinsatz
 import AustrianLawLean.Faelle.FingerabdrueckeNachAnzeige
 import AustrianLawLean.Faelle.Flaechenwidmung
 import AustrianLawLean.Faelle.FlexCo
+import AustrianLawLean.Faelle.FluchtVorKontrolle
 import AustrianLawLean.Faelle.Freiwilligenjahr
 import AustrianLawLean.Faelle.Fremdenrecht
 import AustrianLawLean.Faelle.FuehrerscheinNachKrankheit
@@ -1854,6 +1867,7 @@ import AustrianLawLean.Fragen.ArbeitgebererklaerungAllaussagen
 import AustrianLawLean.Fragen.Arbeitnehmerschutz
 import AustrianLawLean.Fragen.Arbeitslosenversicherung
 import AustrianLawLean.Fragen.Arbeitsvertragscheck
+import AustrianLawLean.Fragen.ArbeitszeitImAlltag
 import AustrianLawLean.Fragen.Arzneimittel
 import AustrianLawLean.Fragen.AssoziierteAllaussagen
 import AustrianLawLean.Fragen.AStGStellen
@@ -2265,6 +2279,7 @@ import AustrianLawLean.Fragen.PolizeiBefugnisse
 import AustrianLawLean.Fragen.PolizeiDaten
 import AustrianLawLean.Fragen.PolizeiStrafenBeschwerden
 import AustrianLawLean.Fragen.PolizeistrafTatbestaende
+import AustrianLawLean.Fragen.PolizeiWaffen
 import AustrianLawLean.Fragen.PraemienAllaussagen
 import AustrianLawLean.Fragen.Privatstiftung
 import AustrianLawLean.Fragen.Produkthaftung
@@ -2318,6 +2333,7 @@ import AustrianLawLean.Fragen.Schutzgebiete
 import AustrianLawLean.Fragen.SchwangerArbeiten
 import AustrianLawLean.Fragen.SeBetriebsrat
 import AustrianLawLean.Fragen.Sonderabgaben
+import AustrianLawLean.Fragen.SonntagsarbeitImAlltag
 import AustrianLawLean.Fragen.Sozialbeitraege
 import AustrianLawLean.Fragen.Sozialhilfe
 import AustrianLawLean.Fragen.SozialhilfeAnsprueche
@@ -5558,6 +5574,10 @@ import AustrianLawLean.WaffG.Registrierung
 import AustrianLawLean.WaffG.Verlaesslichkeit
 import AustrianLawLean.WaffG.Vorlaeufig
 import AustrianLawLean.WaffG.Waffenverbot
+import AustrianLawLean.WaffGG.DiagrammSchuss
+import AustrianLawLean.WaffGG.HundUndEinheit
+import AustrianLawLean.WaffGG.Lebensgefahr
+import AustrianLawLean.WaffGG.Waffengebrauch
 import AustrianLawLean.WAG.Aufzeichnung
 import AustrianLawLean.WAG.Beratung
 import AustrianLawLean.WAG.Kosten

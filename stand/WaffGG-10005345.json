@@ -1,0 +1,232 @@
+{
+  "gesetzesnummer": "10005345",
+  "indizes": [
+    "41/01 Sicherheitsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "WaffGG",
+      "gesetzesnummer": "10005345",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12059389",
+      "hash": "sha256:6d58ad98df792442b22f1e7e199fd1b7a0b45a62f1499196d05165a1d760e651",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffGG/Waffengebrauch.lean"
+      ],
+      "notiz": "Waffengebrauchsgesetz 1969, BGBl. Nr. 149/1969"
+    },
+    {
+      "kurz": "WaffGG",
+      "gesetzesnummer": "10005345",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40185317",
+      "hash": "sha256:e2fc7a14552a8788e221cc97f8198e6cb78f5b238dd4708d17f5d83c11518a68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffGG/Waffengebrauch.lean"
+      ],
+      "notiz": "Waffengebrauchsgesetz 1969, BGBl. Nr. 149/1969"
+    },
+    {
+      "kurz": "WaffGG",
+      "gesetzesnummer": "10005345",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40079558",
+      "hash": "sha256:3a04c4ee085b569c72f6e9adec49d1668879c89a26ba7c998d890558b3bae1c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffGG/Waffengebrauch.lean"
+      ],
+      "notiz": "Waffengebrauchsgesetz 1969, BGBl. Nr. 149/1969"
+    },
+    {
+      "kurz": "WaffGG",
+      "gesetzesnummer": "10005345",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12059392",
+      "hash": "sha256:24c108782684707823e1a8a97ed509f5ff7b8e2c17d604f594b2c67cdc48f4b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffGG/Waffengebrauch.lean"
+      ],
+      "notiz": "Waffengebrauchsgesetz 1969, BGBl. Nr. 149/1969"
+    },
+    {
+      "kurz": "WaffGG",
+      "gesetzesnummer": "10005345",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12059393",
+      "hash": "sha256:2e495e95bd9a5f216f0d7f8ad346b2722def889bc544940703c9fe140216a809",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffGG/Waffengebrauch.lean"
+      ],
+      "notiz": "Waffengebrauchsgesetz 1969, BGBl. Nr. 149/1969"
+    },
+    {
+      "kurz": "WaffGG",
+      "gesetzesnummer": "10005345",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12059394",
+      "hash": "sha256:7de4120a6dd2663d53a204aa99b4264b2daab92d6e33ef3dc3e961ab60bbc710",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffGG/Waffengebrauch.lean"
+      ],
+      "notiz": "Waffengebrauchsgesetz 1969, BGBl. Nr. 149/1969"
+    },
+    {
+      "kurz": "WaffGG",
+      "gesetzesnummer": "10005345",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12059395",
+      "hash": "sha256:c3c54d2d8d96dd1fc586a7740283620233b463e701db3563e44e170d87baa47b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffGG/Lebensgefahr.lean"
+      ],
+      "notiz": "Waffengebrauchsgesetz 1969, BGBl. Nr. 149/1969"
+    },
+    {
+      "kurz": "WaffGG",
+      "gesetzesnummer": "10005345",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12059396",
+      "hash": "sha256:1e4bd7efb0ea5a5a27f89ba1eb030f9511ac674bea36b427c13a0993a53bc107",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffGG/Lebensgefahr.lean"
+      ],
+      "notiz": "Waffengebrauchsgesetz 1969, BGBl. Nr. 149/1969"
+    },
+    {
+      "kurz": "WaffGG",
+      "gesetzesnummer": "10005345",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12059397",
+      "hash": "sha256:9028079d522583e7f0c43b69af7ad15a0bd7dbebef45c7ce8eb85759dc47cca8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffGG/Waffengebrauch.lean"
+      ],
+      "notiz": "Waffengebrauchsgesetz 1969, BGBl. Nr. 149/1969"
+    },
+    {
+      "kurz": "WaffGG",
+      "gesetzesnummer": "10005345",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12059398",
+      "hash": "sha256:ae4ed538d77412e34d63dfd97073b1f8dce0ac12511c229094639594978cb937",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffGG/HundUndEinheit.lean"
+      ],
+      "notiz": "Waffengebrauchsgesetz 1969, BGBl. Nr. 149/1969"
+    },
+    {
+      "kurz": "WaffGG",
+      "gesetzesnummer": "10005345",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12059399",
+      "hash": "sha256:4b5e9f4c94134b54c68fa0804ebc84e2dfe0bc8a5030cfb597c26e27673aeb43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffGG/HundUndEinheit.lean"
+      ],
+      "notiz": "Waffengebrauchsgesetz 1969, BGBl. Nr. 149/1969"
+    },
+    {
+      "kurz": "WaffGG",
+      "gesetzesnummer": "10005345",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12059400",
+      "hash": "sha256:8510774d1671790d571f9f1a1004d4acc4338b2da178fe1e52bd54ef58c8e147",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffGG/HundUndEinheit.lean"
+      ],
+      "notiz": "Waffengebrauchsgesetz 1969, BGBl. Nr. 149/1969"
+    },
+    {
+      "kurz": "WaffGG",
+      "gesetzesnummer": "10005345",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12059401",
+      "hash": "sha256:6a46f16c7c95fff9c99ccd76566f52b475eb6239914769d3ffd1e80b787c9cd1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffGG/HundUndEinheit.lean"
+      ],
+      "notiz": "Waffengebrauchsgesetz 1969, BGBl. Nr. 149/1969"
+    },
+    {
+      "kurz": "WaffGG",
+      "gesetzesnummer": "10005345",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12059402",
+      "hash": "sha256:033d2b0e19d8806f2eaea61125598b516b9c6f6d7155add35a1d4485bdc686ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffGG/HundUndEinheit.lean"
+      ],
+      "notiz": "Waffengebrauchsgesetz 1969, BGBl. Nr. 149/1969"
+    },
+    {
+      "kurz": "WaffGG",
+      "gesetzesnummer": "10005345",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40185318",
+      "hash": "sha256:4eb46b461ff8741f672a4f306d15e60ff43cca58a3b537bb0d38e4ba6054d072",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffGG/HundUndEinheit.lean"
+      ],
+      "notiz": "Waffengebrauchsgesetz 1969, BGBl. Nr. 149/1969"
+    },
+    {
+      "kurz": "WaffGG",
+      "gesetzesnummer": "10005345",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12059404",
+      "hash": "sha256:5ac47f0e9221ec68fc6efc5dcff7531fc6426c1bf16c8e46448a6dcb21a5565b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WaffGG/HundUndEinheit.lean"
+      ],
+      "notiz": "Waffengebrauchsgesetz 1969, BGBl. Nr. 149/1969"
+    }
+  ]
+}
