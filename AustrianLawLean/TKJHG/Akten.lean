@@ -56,7 +56,8 @@ wurden, erforderlich ist.“
 ## Geltungsbeginn
 
 § 17 Abs 5 und 6 und § 45 Abs 8 in dieser Fassung seit 1. 2. 2021 (RIS). Die Fassung von § 17 zum 1. 1. 2020 enthielt keine
-Aufbewahrungsfristen; für Entscheidungstage vor dem 1. 2. 2021 geben die Funktionen `none`.
+Aufbewahrungsfristen; für Entscheidungstage vor dem 1. 2. 2021 gibt `pflichtBesteht` `none`. Die Übergabepflicht des § 17 Abs 4
+stand schon in `LTI40035481`; `uebergabePflicht` rechnet ab der Stammfassung (20. 12. 2013).
 
 ## Nicht modelliert
 
@@ -112,11 +113,12 @@ def jahreDaten (l : Leistungen) : Option Nat :=
   else if l.gefaehrdungsmeldungOderAbklaerung || l.psychologischerDienst || l.unterstuetzungDerErziehung then some 10
   else none
 
-/-- § 45 Abs 8 Satz 2 bis 4: Sind die Unterlagen archivwürdig? Bei Unterstützung der Erziehung ist es im Einzelfall zu prüfen. -/
-def archivwuerdig (l : Leistungen) : Wertung :=
-  if l.volleErziehung || l.pflegeOderAdoptivkind then .ja
-  else if l.unterstuetzungDerErziehung then .offen
-  else .nein
+/-- § 45 Abs 8 Satz 2 und 4: Sind die Unterlagen archivwürdig? Ja bei den 50-Jahres-Gründen; bei Unterstützung der Erziehung ist es
+im Einzelfall zu prüfen (`offen`). Zu den übrigen Leistungen sagt die Bestimmung nichts (`none`). -/
+def archivwuerdig (l : Leistungen) : Option Wertung :=
+  if l.volleErziehung || l.pflegeOderAdoptivkind then some .ja
+  else if l.unterstuetzungDerErziehung then some .offen
+  else none
 
 /-- Besteht die Aufbewahrungspflicht am Tag `stichtag` für eine Person mit Geburtsdatum `geburt` bei `jahre` Jahren? `none` vor
 dem 1. 2. 2021. -/
@@ -179,7 +181,8 @@ theorem jahreDokumentation_monoton (s : Stelle) (a b : Leistungen)
     · cases kurz s a <;> simp [rang]
   · simp [hl ha]
 
-/-- Die Daten werden in keinem Fall länger als 50 Jahre und, wo eine Frist genannt ist, mindestens 10 Jahre aufbewahrt. -/
+/-- Die für personenbezogene Daten angeordnete Frist beträgt, wo eine genannt ist, 10 oder 50 Jahre. Sie ist keine Höchstfrist
+(§ 45 Abs 8 Satz 1 und 2). -/
 theorem jahreDaten_nur_zehn_oder_fuenfzig (l : Leistungen) : jahreDaten l = none ∨ jahreDaten l = some 10 ∨
     jahreDaten l = some 50 := by
   obtain ⟨a, b, c, d, e, f⟩ := l
@@ -196,9 +199,9 @@ example :
     jahreDaten ⟨false, false, true, false, false, false⟩ = some 10 ∧
     jahreDaten ⟨true, false, false, false, false, false⟩ = some 50 ∧
     jahreDaten ⟨false, true, false, false, false, false⟩ = some 50 ∧
-    archivwuerdig ⟨true, false, false, false, false, false⟩ = .ja ∧
-    archivwuerdig ⟨false, false, false, false, true, false⟩ = .offen ∧
-    archivwuerdig ⟨false, false, true, false, false, false⟩ = .nein := by decide
+    archivwuerdig ⟨true, false, false, false, false, false⟩ = some .ja ∧
+    archivwuerdig ⟨false, false, false, false, true, false⟩ = some .offen ∧
+    archivwuerdig ⟨false, false, true, false, false, false⟩ = none := by decide
 
 /-- Grenztage: geboren am 15. 6. 2010. Zehn Jahre ab dem 18. Geburtstag enden am 15. 6. 2038. -/
 example :

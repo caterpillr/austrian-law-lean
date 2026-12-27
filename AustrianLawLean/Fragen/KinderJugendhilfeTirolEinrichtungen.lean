@@ -18,33 +18,35 @@ open AustrianLawLean.TKJHG.Pflegearten
 open AustrianLawLean.TKJHG.Akten
 
 /-- **Frage:** Sie führen in Tirol eine bewilligte Einrichtung für betreutes Wohnen und wollen am 30. März 2026 eine Wohnung
-auflösen. Reicht es, wenn Sie das der Landesregierung drei Wochen vorher melden?
-**Antwort:** Nein, beim betreuten Wohnen müssen Sie die Auflassung spätestens vier Wochen vorher schriftlich anzeigen. Am
+aufgeben. Reicht es, wenn Sie das der Landesregierung drei Wochen vorher melden?
+**Antwort:** Nein, beim betreuten Wohnen müssen Sie das spätestens vier Wochen vorher schriftlich anzeigen. Am
 2. März wäre es rechtzeitig, am 9. März zu spät. -/
 theorem frage_auflassung_betreutes_wohnen :
     anzeigeWohnung .betreutesWohnen .auflassung ⟨2026, 3, 30⟩ ⟨2026, 3, 2⟩ = .ja ∧
     anzeigeWohnung .betreutesWohnen .auflassung ⟨2026, 3, 30⟩ ⟨2026, 3, 9⟩ = .nein := by decide +kernel
 
-/-- **Frage:** Gilt diese Vier-Wochen-Frist in Tirol auch, wenn Sie beim Innen- und Außenwohnen eine Wohnung auflösen?
+/-- **Frage:** Gilt diese Vier-Wochen-Frist in Tirol auch, wenn Sie beim Innen- und Außenwohnen eine Wohnung aufgeben?
 **Antwort:** Offen, denn beim Innen- und Außenwohnen nennt das Gesetz die vier Wochen nur für die Inbetriebnahme. Anzeigen
-müssen Sie die Auflösung trotzdem, und zwar bevor es so weit ist. -/
+müssen Sie das trotzdem; wer erst nach dem geplanten Tag meldet, ist zu spät. -/
 theorem frage_auflassung_innen_aussen :
     anzeigeWohnung .innenAussenWohnen .auflassung ⟨2026, 3, 30⟩ ⟨2026, 3, 29⟩ = .offen ∧
+    anzeigeWohnung .innenAussenWohnen .auflassung ⟨2026, 3, 30⟩ ⟨2026, 3, 31⟩ = .nein ∧
     anzeigeWohnung .innenAussenWohnen .inbetriebnahme ⟨2026, 3, 30⟩ ⟨2026, 3, 29⟩ = .nein := by decide +kernel
 
-/-- **Frage:** Prüft Tirol bei der Bewilligung für betreutes Wohnen, ob genug Personal und geeignete Räume da sind?
-**Antwort:** Nein, verlangt sind für diese Bewilligung nur ein sozialpädagogisches Konzept, ein Personalkonzept und die
-wirtschaftlichen Voraussetzungen. Jede einzelne Wohnung muss aber vorher angezeigt werden, und wenn dort keine fachgerechte
-Betreuung möglich ist, wird die Inbetriebnahme untersagt. -/
+/-- **Frage:** Müssen in Tirol schon für die Bewilligung eines betreuten Wohnens genug Personal und geeignete Räume da sein?
+**Antwort:** Nein, für die Bewilligung selbst verlangt das Gesetz nur ein sozialpädagogisches Konzept, ein Personalkonzept und
+die wirtschaftlichen Voraussetzungen. Anforderungen an den Betrieb gelten trotzdem, und ist in einer angezeigten Wohnung keine
+fachgerechte Betreuung möglich, wird ihre Inbetriebnahme untersagt. -/
 theorem frage_betreutes_wohnen_personal :
     bewilligungBetreutesWohnen ⟨2026, 1, 1⟩ ⟨.ja, .nein, .nein, .ja, true⟩ = .ja ∧
     wohnungUntersagen ⟨2026, 1, 1⟩ .nein = .ja := by decide +kernel
 
 /-- **Frage:** Sie durften in Tirol eine Einrichtung wegen dringenden Bedarfs schon vor der Bewilligung betreiben. Endet diese
 Erlaubnis, wenn die Bewilligung dann erteilt wird?
-**Antwort:** Ja, die Kenntnisnahme erlischt mit der Bewilligung, ebenso mit deren Versagung oder wenn der Betrieb untersagt
+**Antwort:** Ja, die Erlaubnis endet mit der Bewilligung, ebenso mit deren Versagung oder wenn der Betrieb untersagt
 wird. -/
 theorem frage_kenntnisnahme_ende :
+    kenntnisnahmeErloschen ⟨2026, 1, 1⟩ ⟨true, false, false, ⟨2025, 12, 1⟩⟩ = some true ∧
     kenntnisnahmeErloschen ⟨2026, 1, 1⟩ ⟨false, true, false, ⟨2025, 12, 1⟩⟩ = some true ∧
     kenntnisnahmeErloschen ⟨2026, 1, 1⟩ ⟨false, false, true, ⟨2025, 12, 1⟩⟩ = some true ∧
     kenntnisnahmeErloschen ⟨2026, 1, 1⟩ ⟨false, false, false, ⟨2025, 12, 1⟩⟩ = some false := by decide +kernel
@@ -54,13 +56,13 @@ ausbilden lassen. Reicht Ihre Bewerbung schon, damit das Pflegeverhältnis begin
 **Antwort:** Nein, beim gewöhnlichen öffentlichen Pflegeverhältnis braucht es außer Ihrer Erklärung auch Eignung,
 Pflegeplatzerhebung, Ausbildung und Vermittlung. -/
 theorem frage_pflege_ausbildung :
-    begruendungMoeglich ⟨2026, 1, 1⟩ .allgemein ⟨true, .ja, .ja, false, true⟩ = .nein ∧
-    begruendungMoeglich ⟨2026, 1, 1⟩ .allgemein ⟨true, .ja, .ja, true, true⟩ = .ja := by decide +kernel
+    begruendungMoeglich ⟨2026, 1, 1⟩ .allgemein ⟨true, .ja, .ja, false, true, true⟩ = .nein ∧
+    begruendungMoeglich ⟨2026, 1, 1⟩ .allgemein ⟨true, .ja, .ja, true, true, true⟩ = .ja := by decide +kernel
 
 /-- **Frage:** Ihre 13-jährige Tochter lebt mit Ihnen, und Sie bewerben sich in Tirol als Pflegeperson. Brauchen Sie auch für sie
 eine Registerbescheinigung?
-**Antwort:** Nein, nur die Bewerberin oder der Bewerber selbst und die strafmündigen Haushaltsmitglieder, also ab 14 Jahren,
-brauchen sie. Statt der Bescheinigung reicht auch die schriftliche Zustimmung zur Einholung der Auskünfte. -/
+**Antwort:** Nein, nur die Bewerberin oder der Bewerber selbst und die strafmündigen Haushaltsmitglieder, also ab dem
+Tag nach dem 14. Geburtstag, brauchen sie. Statt der Bescheinigung reicht auch die schriftliche Zustimmung zur Einholung der Auskünfte. -/
 theorem frage_register_haushalt :
     registerauskunftNoetig ⟨2026, 3, 1⟩ ⟨⟨2012, 6, 15⟩, false, false, false⟩ = some false ∧
     registerauskunftNoetig ⟨2026, 6, 16⟩ ⟨⟨2012, 6, 15⟩, false, false, false⟩ = some true ∧
