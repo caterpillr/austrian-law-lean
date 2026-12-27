@@ -1,0 +1,172 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Burgenländisches Straßengesetz 2005: Güterwege und Interessentengemeinschaft (§§ 18 bis 23)
+
+Fassung: RIS, Landesrecht Burgenland, Stichtag 27. Dezember 2026 (CC BY 4.0), Gesetzesnummer 20000352.
+Geltende Dokumente, alle seit 1. 10. 2005: § 18 `LBG40005855`, § 19 `LBG40005856`, § 20 `LBG40005857`, § 21 `LBG40005858`,
+§ 22 `LBG40005859`, § 23 `LBG40005860`.
+Zitate (RIS, Landesrecht Burgenland, Gesetzesnummer 20000352):
+* **§ 18 Abs 1:** „Güterwege können von einer Interessentengemeinschaft nur im Einvernehmen mit der Gemeinde hergestellt werden. Die Kosten der Herstellung hat die Interessentengemeinschaft zu tragen.“
+* **§ 19 Abs 3:** „Die Vereinbarung über die Bildung einer Interessentengemeinschaft hat eine Satzung und einen Trassenvorschlag für den Güterweg zu enthalten und bedarf zu ihrer Rechtswirksamkeit der Genehmigung der Gemeinde.“
+* **§ 19 Abs 4:** „Die beabsichtigte Bildung der Interessentengemeinschaft ist der Gemeinde unter Vorlage der Satzung anzuzeigen und gilt als genehmigt, wenn seitens der Gemeinde nicht binnen vier Wochen ab Einlangen die Bildung der Interessentengemeinschaft untersagt wird.“
+* **§ 20 Abs 2 Satz 1:** „Die Mitgliederversammlung ist erstmals von einem Gründungsmitglied der Interessentengemeinschaft innerhalb von zwei Monaten nach Erhalt der Rechtspersönlichkeit einzuberufen.“
+* **§ 20 Abs 6 Satz 1:** „Für die Wahl des Vorsitzes, der Stellvertretung und der Kassenführung sowie für sonstige Beschlüsse der Mitgliederversammlung ist die einfache Mehrheit der abgegebenen Stimmen sowie die Zustimmung von mehr als einem Drittel der anwesenden Mitglieder erforderlich.“
+* **§ 20 Abs 6 Satz 2:** „Jedes Mitglied hat so viele Stimmen, wie es seinem Beitragsanteil gemäß § 21 Abs. 3 entspricht.“
+* **§ 22 Abs 2 Satz 1 und 2:** „Spätestens innerhalb von einem Jahr nach Abschluss des Güterwegbaues ist die Endabrechnung über die Kosten der Herstellung durchzuführen. Die Endabrechnung ist samt allen zur Beurteilung ihrer Richtigkeit und Vollständigkeit notwendigen Unterlagen mindestens drei Monate lang beim Amt der Burgenländischen Landesregierung zur Einsichtnahme durch die Mitglieder der Interessentengemeinschaft aufzulegen.“
+* **§ 23 Abs 2:** „Ist die Herstellung des Güterweges abgeschlossen, so gilt die Interessentengemeinschaft als aufgelöst, wenn im Rahmen der Kollaudierung durch die Landesregierung festgestellt wird, dass sämtliche Verpflichtungen erfüllt sind, und der Gemeinderat den Weg mit Verordnung zum Güterweg erklärt hat.“
+
+Keine Rechtsauskunft. Siehe README.
+
+## Geltungsbeginn
+
+Alle modellierten Bestimmungen gelten in dieser Fassung seit 1. 10. 2005; `genehmigt` nimmt den Tag des Einlangens und sagt `none` für frühere
+Anzeigen.
+
+## Lesarten
+
+* **§ 20 Abs 6:** Die beiden Erfordernisse stehen nebeneinander: die einfache Mehrheit wird nach Stimmen (Beitragsanteilen) gezählt, das
+  Drittel nach anwesenden Mitgliedern (Köpfen). ‚Einfache Mehrheit der abgegebenen Stimmen‘ heißt mehr Ja als Nein; Enthaltungen zählen nicht.
+* **§ 19 Abs 4:** Das Ende der vier Wochen wird mit der Regel des Aufrufers verschoben; welches Verfahrensrecht für das Untersagen gilt, sagt das
+  Gesetz nicht. Zwischen dem rechnerischen und dem verschobenen Ende ist die Genehmigung `offen`.
+
+## Nicht modelliert
+
+* @nicht-modelliert 20000352/p18/abs2: Kostenbeteiligung der Gemeinde durch Beschluss in Prozenten, Ermessen (‚können‘) ohne Grenze
+* @nicht-modelliert 20000352/p18/abs3: Landesbeitrag, Ermessen (‚kann‘) ohne Maß
+* @nicht-modelliert 20000352/p18/abs4: Bedingungen und Auflagen des Landes (‚können‘)
+* Der Inhalt der Satzung außer den Stimmen (§ 21 Abs 1), die Aufgaben der Organe (§ 20 Abs 3 bis 5) und § 23 Abs 1 (Umbildung).
+-/
+
+-- Modultabelle: §§ 18 bis 23 Bgld. Straßengesetz 2005 (Güterweg: Gemeinschaft, Genehmigungsfiktion, Mehrheiten, Endabrechnung, Auflösung) | `beschluss_braucht_drittel`, `aufgeloest_gdw`
+
+namespace AustrianLawLean.BgldStrG.Gueterweg
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel Ende)
+
+/-- Beginn der modellierten Fassung. -/
+def geltung : Datum := ⟨2005, 10, 1⟩
+
+/-! ## § 18 Abs 1 und § 19 Abs 2: Herstellung und Interessenten -/
+
+/-- **§ 18 Abs 1**: Darf die Interessentengemeinschaft den Güterweg herstellen? Nur im Einvernehmen mit der Gemeinde; `ja` heißt: dieses
+    Erfordernis ist erfüllt.
+    @key 20000352/p18/abs1/satz1 -/
+def herstellungImEinvernehmen (einvernehmen : Bool) : Wertung := Wertung.ofBool einvernehmen
+
+/-- **§ 19 Abs 2**: Ist jemand Interessent? Eigentümer aufgeschlossener Betriebe oder Grundstücke (Z 1) sind es; sonstige Personen mit
+    besonderem verkehrsmäßigen Vorteil nur, wenn sie beitreten wollen (Z 2).
+    @key 20000352/p19/abs2 -/
+def istInteressent (aufgeschlossenerEigentuemer : Bool) (besondererVorteil : Wertung) (willBeitreten : Bool) : Wertung :=
+  Wertung.oder (Wertung.ofBool aufgeschlossenerEigentuemer) (Wertung.und besondererVorteil (Wertung.ofBool willBeitreten))
+
+example : istInteressent true nein false = ja ∧ istInteressent false ja true = ja ∧ istInteressent false ja false = nein
+    ∧ istInteressent false offen true = offen ∧ herstellungImEinvernehmen false = nein := by decide
+
+/-! ## § 19 Abs 4: Genehmigungsfiktion -/
+
+/-- Die vier Wochen des § 19 Abs 4 und des § 21 Abs 2 in Tagen. -/
+def fristTage : Nat := 28
+
+/-- Ende der vier Wochen ab Einlangen: frühestens rechnerisch, spätestens nach der Regel `r` verschoben. -/
+def fristEnde (r : Regel) (k : Fristkalender) (einlangen : Datum) : Ende :=
+  Ende.aus (einlangen.toTag + fristTage) (max (einlangen.toTag + fristTage) (r.ende k (einlangen.toTag + fristTage)).spaet)
+
+/-- **§ 19 Abs 4** (ebenso die Satzungsänderung nach § 21 Abs 2 Satz 3): Gilt die Bildung am Stichtag als genehmigt? Nach einer rechtzeitigen
+    Untersagung nie; sonst `ja` nach Ablauf der vier Wochen, vorher `nein`, dazwischen `offen`. `untersagtAm` ist der Tag, an dem die
+    Untersagung erging. Eine Untersagung nach Fristablauf hindert die Fiktion nicht. `none` für ein Einlangen vor dem 1. 10. 2005.
+    @key 20000352/p19/abs4
+    @key 20000352/p21/abs2/satz3 -/
+def genehmigt (r : Regel) (k : Fristkalender) (einlangen stichtag : Datum) (untersagtAm : Option Datum) : Option Wertung :=
+  if einlangen.lt geltung then none
+  else
+    let e := fristEnde r k einlangen
+    let abgelaufen : Wertung :=
+      if stichtag.toTag ≤ e.frueh then nein else if e.spaet < stichtag.toTag then ja else offen
+    let untersagtRechtzeitig : Wertung :=
+      match untersagtAm with
+      | none => nein
+      | some u => e.rechtzeitig u.toTag
+    some (Wertung.und abgelaufen (Wertung.nicht untersagtRechtzeitig))
+
+/-- **Ohne Untersagung ist die Gemeinschaft nach dem spätesten Fristende genehmigt.** -/
+theorem genehmigt_nach_fristablauf (r : Regel) (k : Fristkalender) (e s : Datum) (hg : e.lt geltung = false)
+    (h : (fristEnde r k e).spaet < s.toTag) : genehmigt r k e s none = some ja := by
+  have hf : (fristEnde r k e).frueh ≤ (fristEnde r k e).spaet := by
+    unfold fristEnde Ende.aus
+    split
+    · exact Nat.le_refl _
+    · exact Nat.le_max_left _ _
+  have h1 : ¬ s.toTag ≤ (fristEnde r k e).frueh := Nat.not_le.mpr (Nat.lt_of_le_of_lt hf h)
+  simp [genehmigt, hg, h1, h, Wertung.und, Wertung.nicht]
+
+/-! ## § 20 Abs 6: Mehrheiten -/
+
+/-- Eine Abstimmung in der Mitgliederversammlung: Stimmen nach Beitragsanteilen und zustimmende bzw. anwesende Mitglieder nach Köpfen. -/
+structure Abstimmung where
+  /-- Ja-Stimmen (nach Anteilen). -/
+  jaStimmen : Nat
+  /-- Nein-Stimmen (nach Anteilen). -/
+  neinStimmen : Nat
+  /-- Anwesende Mitglieder. -/
+  anwesend : Nat
+  /-- Zustimmende Mitglieder. -/
+  zustimmend : Nat
+  deriving DecidableEq, Repr
+
+/-- **§ 20 Abs 6**: Ist ein Beschluss (oder eine Wahl) zustande gekommen? Mehr Ja- als Nein-Stimmen **und** die Zustimmung von mehr als einem
+    Drittel der anwesenden Mitglieder. `none`, wenn die Zahlen nicht möglich sind (mehr Zustimmende als Anwesende).
+    @key 20000352/p20/abs6/satz1 -/
+def beschlossen (a : Abstimmung) : Option Bool :=
+  if a.anwesend < a.zustimmend then none
+  else some (decide (a.neinStimmen < a.jaStimmen) && decide (a.anwesend < 3 * a.zustimmend))
+
+/-- **Die Stimmenmehrheit allein genügt nicht**: Ohne die Zustimmung von mehr als einem Drittel der anwesenden Mitglieder ist nichts
+    beschlossen, so groß der Stimmenanteil auch ist. -/
+theorem beschluss_braucht_drittel (a : Abstimmung) (h : 3 * a.zustimmend ≤ a.anwesend) :
+    beschlossen a ≠ some true := by
+  unfold beschlossen
+  split
+  · simp
+  · simp; omega
+
+example : beschlossen ⟨90, 10, 6, 2⟩ = some false ∧ beschlossen ⟨90, 10, 6, 3⟩ = some true
+    ∧ beschlossen ⟨50, 50, 6, 6⟩ = some false ∧ beschlossen ⟨10, 90, 6, 5⟩ = some false ∧ beschlossen ⟨1, 0, 2, 3⟩ = none := by decide
+example : beschlossen ⟨90, 10, 6, 2⟩ ≠ some true := beschluss_braucht_drittel _ (by decide)
+
+/-! ## § 20 Abs 2, § 22 Abs 2 und § 23 Abs 2 -/
+
+/-- **§ 20 Abs 2 Satz 1**: Der Tag, bis zu dem die erste Mitgliederversammlung einzuberufen ist (zwei Monate ab Erhalt der
+    Rechtspersönlichkeit, rechnerisch nach § 902 Abs 2 ABGB, ohne Verschiebung eines freien Tages).
+    @key 20000352/p20/abs2/satz1 -/
+def ersteVersammlungBis (rechtspersoenlichkeit : Datum) : Datum := rechtspersoenlichkeit.plusMonate 2
+
+/-- **§ 22 Abs 2 Satz 1**: Der Tag, bis zu dem die Endabrechnung durchzuführen ist (ein Jahr ab Abschluss des Baus).
+    @key 20000352/p22/abs2/satz1 -/
+def endabrechnungBis (bauabschluss : Datum) : Datum := bauabschluss.plusJahre 1
+
+/-- **§ 22 Abs 2 Satz 2**: Genügt die Auflage zur Einsicht? Mindestens drei Monate.
+    @key 20000352/p22/abs2/satz2 -/
+def auflageGenuegt (beginn ende : Datum) : Bool := !Datum.lt ende (beginn.plusMonate 3)
+
+example : ersteVersammlungBis ⟨2026, 12, 31⟩ = ⟨2027, 2, 28⟩ ∧ endabrechnungBis ⟨2028, 2, 29⟩ = ⟨2029, 2, 28⟩
+    ∧ auflageGenuegt ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = true ∧ auflageGenuegt ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ = false := by decide
+
+/-- **§ 23 Abs 2**: Gilt die Gemeinschaft als aufgelöst? Herstellung abgeschlossen, Erfüllung aller Verpflichtungen bei der Kollaudierung
+    festgestellt und Weg zum Güterweg erklärt.
+    @key 20000352/p23/abs2 -/
+def aufgeloest (abgeschlossen erfuelltFestgestellt gueterwegErklaert : Bool) : Bool :=
+  abgeschlossen && erfuelltFestgestellt && gueterwegErklaert
+
+/-- **Die Gemeinschaft ist genau dann aufgelöst, wenn alle drei Voraussetzungen vorliegen.** -/
+theorem aufgeloest_gdw (a b c : Bool) : aufgeloest a b c = true ↔ a = true ∧ b = true ∧ c = true := by
+  cases a <;> cases b <;> cases c <;> decide
+
+example : aufgeloest true true true = true ∧ aufgeloest true true false = false ∧ aufgeloest true false true = false := by decide
+
+end AustrianLawLean.BgldStrG.Gueterweg

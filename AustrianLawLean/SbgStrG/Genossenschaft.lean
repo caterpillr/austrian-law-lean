@@ -1,0 +1,141 @@
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Salzburger Landesstraßengesetz 1972: Straßengenossenschaft (§§ 32 bis 34)
+
+Fassung: RIS, Landesrecht Salzburg, Stichtag 27. Dezember 2026 (CC BY 4.0), Gesetzesnummer 10000206.
+Geltende Dokumente: § 31 `LSB40002901`, § 32 `LSB40002903`, § 34 `LSB40002905`, § 35 `LSB40002906` (seit 1. 10. 2001), § 33 `LSB40004254`
+(seit 18. 10. 2002).
+Zitate (RIS, Landesrecht Salzburg, Gesetzesnummer 10000206):
+* **§ 32 Abs 4:** „Die Straßenrechtsbehörde kann von Amts wegen eine Straßengenossenschaft bilden, wenn a) der Straße eine Verkehrsbedeutung nach § 31 Abs. 1 zukommt und b) die Straße für alle in die Straßengenossenschaft einzubeziehenden Interessenten einen verkehrsmäßigen Vorteil bringt.“
+* **§ 32 Abs 5 Satz 1:** „Die Straßenrechtsbehörde hat auf Antrag eines Interessenten eine Straßengenossenschaft zu bilden, wenn der Straße eine Verkehrsbedeutung nach § 31 Abs. 1 zukommt und die einfache Mehrheit der Interessenten, auf die mehr als 50 % der Beitragsanteile (§ 34) entfallen würden, der Bildung der Straßengenossenschaft zustimmt.“
+* **§ 33 Abs 3 Satz 1 und 2:** „Steht ein Grundstück im Sinn des § 32 Abs. 3 lit. a im Eigentum mehrerer Personen, gilt die Gesamtheit der Miteigentümer als ein Interessent. Bei Abstimmungen zählen unterschiedliche Stimmabgaben als Ablehnung, wenn in der Satzung nicht anderes geregelt ist.“
+* **§ 34 Abs 3:** „Haben sich die Grundlagen, die für die Festsetzung des Beitragsschlüssels maßgebend waren, wesentlich geändert, kann der Beitragsschlüssel durch Beschluss der Vollversammlung neu festgesetzt werden; auf Antrag eines Interessenten hat eine Neufestsetzung zu erfolgen.“
+* **§ 35 Abs 1 Satz 1:** „Der Rechtsnachfolger eines Interessenten tritt in sämtliche Rechte und Pflichten ein, die sich aus dessen Mitgliedschaft zur Straßengenossenschaft ergeben.“
+* **§ 35 Abs 2:** „Für die im Zeitpunkt der Rechtsnachfolge ausstehenden Beitragsleistungen haften der Interessent und sein Nachfolger zur ungeteilten Hand.“
+
+Keine Rechtsauskunft. Siehe README.
+
+## Geltungsbeginn
+
+Die modellierten Bestimmungen gelten in diesen Fassungen seit 1. 10. 2001 (§ 33 seit 18. 10. 2002); die Funktionen nehmen keinen Stichtag.
+§ 47 Abs 5 bis 7 lassen für Weggenossenschaften und Konkurrenzstraßen, die am 1. 10. 2001 bestanden, Übergangsrecht gelten; § 47 Abs 6 wendet
+das alte Recht auf damals beschlossene Satzungen an. Für solche Altfälle sagt das Modell nichts.
+
+## Lesarten
+
+* **§ 32 Abs 5 Satz 1:** Gelesen werden zwei Erfordernisse: mehr als die Hälfte der Interessenten (Köpfe) und die Zustimmenden halten mehr als
+  50 % der Beitragsanteile. Miteigentümer eines Grundstücks zählen als ein Interessent (§ 33 Abs 3 Satz 1).
+* **§ 32 Abs 3 und 5:** Wer als Interessent in Betracht kommt, ist eine Vorfrage; das Modell nimmt die Zahlen.
+
+## Nicht modelliert
+
+* § 32 Abs 2: Voraussetzungen der Genehmigung einer Vereinbarung (Verkehrsbedeutung, Grundverträge, Satzung); Prüfung durch die Behörde
+* § 32 Abs 3: Kreis der Interessenten
+* § 32 Abs 6: mündliche Verhandlung mit zweiwöchigem Anschlag, ohne Rechtsfolge
+* § 34 Abs 2: Festsetzung des Schlüssels nach verkehrsmäßigem Vorteil, ohne Gewichtung
+* § 34 Abs 4: Einbringung im Verwaltungsweg
+* § 35 Abs 1: der Nachfolger tritt ein und hat dies unverzüglich mitzuteilen; ohne Eingaben, nicht gerechnet
+* § 35 Abs 2: Gesamtschuld von Vorgänger und Nachfolger für Rückstände; keine eigene Rechnung
+* §§ 36 bis 39 (Organe, Aufsicht, Auflösung).
+-/
+
+-- Modultabelle: §§ 32 bis 35 Sbg. Landesstraßengesetz 1972 (Straßengenossenschaft: Bildung, Miteigentümer, Beitragsschlüssel) | `zwangsbildung_braucht_anteile`, `miteigentuemer_uneinig_ist_nein`
+
+namespace AustrianLawLean.SbgStrG.Genossenschaft
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+
+/-! ## § 32: Bildung -/
+
+/-- Ein Antrag auf Bildung: Interessenten nach Köpfen und Beitragsanteile in Promille. -/
+structure Antrag where
+  /-- Die Straße hat eine Verkehrsbedeutung nach § 31 Abs 1. -/
+  verkehrsbedeutung : Wertung
+  /-- Zahl der Interessenten. -/
+  interessenten : Nat
+  /-- Zahl der zustimmenden Interessenten. -/
+  zustimmend : Nat
+  /-- Beitragsanteile der Zustimmenden in Promille. -/
+  anteilPromille : Nat
+
+/-- **§ 32 Abs 5 Satz 1**: Hat die Straßenrechtsbehörde auf Antrag eine Genossenschaft zu bilden? `none`, wenn die Zahlen nicht möglich sind.
+    `ja`: Sie muss; `nein`: eine Pflicht besteht nicht. -/
+def bildungPflicht (a : Antrag) : Option Wertung :=
+  if a.interessenten < a.zustimmend || 1000 < a.anteilPromille then none
+  else some (Wertung.und a.verkehrsbedeutung
+    (Wertung.ofBool (decide (a.interessenten < 2 * a.zustimmend) && decide (500 < a.anteilPromille))))
+
+/-- **Mit höchstens der Hälfte der Anteile ist die Behörde nie verpflichtet**, so viele Köpfe auch zustimmen. -/
+theorem zwangsbildung_braucht_anteile (a : Antrag) (h : a.anteilPromille ≤ 500) : bildungPflicht a ≠ some ja := by
+  unfold bildungPflicht
+  split
+  · simp
+  · have h500 : decide (500 < a.anteilPromille) = false := by simp; omega
+    simp only [h500, Bool.and_false]
+    cases a.verkehrsbedeutung <;> simp [Wertung.und, Wertung.ofBool]
+
+/-- Drei von fünf Interessenten mit 60 % (Beispiel). -/
+def beispiel : Antrag := ⟨ja, 5, 3, 600⟩
+
+example : bildungPflicht beispiel = some ja ∧ bildungPflicht { beispiel with anteilPromille := 500 } = some nein
+    ∧ bildungPflicht { beispiel with anteilPromille := 501 } = some ja ∧ bildungPflicht { beispiel with zustimmend := 2 } = some nein
+    ∧ bildungPflicht ⟨ja, 4, 2, 900⟩ = some nein ∧ bildungPflicht { beispiel with verkehrsbedeutung := offen } = some offen
+    ∧ bildungPflicht { beispiel with zustimmend := 6 } = none ∧ bildungPflicht { beispiel with anteilPromille := 1001 } = none := by decide
+example : bildungPflicht ⟨ja, 5, 5, 500⟩ ≠ some ja := zwangsbildung_braucht_anteile _ (by decide)
+
+/-- **§ 32 Abs 4**: Darf die Behörde von Amts wegen bilden? Verkehrsbedeutung **und** Vorteil für alle einzubeziehenden Interessenten. -/
+def vonAmtsWegenZulaessig (verkehrsbedeutung vorteilFuerAlle : Wertung) : Wertung := Wertung.und verkehrsbedeutung vorteilFuerAlle
+
+/-! ## § 33 Abs 3: Miteigentümer -/
+
+/-- **§ 33 Abs 3 Satz 1 und 2**: die Stimme eines Grundstücks mit mehreren Miteigentümern, die einheitlich mit `true` (Zustimmung) oder
+    `false` stimmen. Sind die Stimmen verschieden und die Satzung schweigt, zählt das als Ablehnung. `none` ohne Stimmen; `satzungRegeltAnders`
+    lässt das Modell offen.
+def grundstuecksStimme (satzungRegeltAnders : Bool) (stimmen : List Bool) : Option Bool :=
+  if stimmen.isEmpty then none
+  else if stimmen.all id then some true
+  else if stimmen.all (! ·) then some false
+  else if satzungRegeltAnders then none
+  else some false
+
+/-- **Uneinige Miteigentümer lehnen ab**, wenn die Satzung nichts anderes sagt. -/
+theorem miteigentuemer_uneinig_ist_nein (l : List Bool) (h1 : l.all id = false) (hne : l ≠ []) :
+    grundstuecksStimme false l = some false := by
+  have he : l.isEmpty = false := by cases l <;> simp_all
+  unfold grundstuecksStimme
+  rw [he, h1]
+  simp
+
+example : grundstuecksStimme false [true, true] = some true ∧ grundstuecksStimme false [false, false] = some false
+    ∧ grundstuecksStimme false [true, false] = some false ∧ grundstuecksStimme true [true, false] = none
+    ∧ grundstuecksStimme false [] = none ∧ vonAmtsWegenZulaessig ja nein = nein ∧ vonAmtsWegenZulaessig ja ja = ja := by decide
+example : grundstuecksStimme false [false, true, true] = some false := miteigentuemer_uneinig_ist_nein _ (by decide) (by decide)
+
+/-! ## § 34 Abs 3 -/
+
+/-- **§ 34 Abs 3**: Muss oder darf der Beitragsschlüssel neu festgesetzt werden? Bei wesentlicher Änderung der Grundlagen: auf Antrag eines
+    Interessenten muss er neu festgesetzt werden, sonst kann die Vollversammlung es beschließen. -/
+inductive Neufestsetzung where
+  /-- Sie muss erfolgen. -/
+  | muss
+  /-- Die Vollversammlung kann sie beschließen. -/
+  | kann
+  /-- § 34 Abs 3 gibt keine Neufestsetzung. -/
+  | keine
+  /-- Offen, ob die Änderung wesentlich ist. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- **§ 34 Abs 3**. -/
+def neufestsetzung (wesentlichGeaendert : Wertung) (antrag : Bool) : Neufestsetzung :=
+  match wesentlichGeaendert with
+  | .ja => if antrag then .muss else .kann
+  | .nein => .keine
+  | .offen => .offen
+
+example : neufestsetzung ja true = .muss ∧ neufestsetzung ja false = .kann ∧ neufestsetzung nein true = .keine
+    ∧ neufestsetzung offen true = .offen := by decide
+
+end AustrianLawLean.SbgStrG.Genossenschaft
