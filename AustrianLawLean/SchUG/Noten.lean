@@ -5,7 +5,9 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 /-!
 # Noten: Prüfungen, Beurteilung, Verhalten, Volksschule ohne Noten (§§ 18, 18a, 18b, 21 SchUG)
 
-Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), geltende Fassung am 27. Dezember 2026. § 18 (`NOR40275506`), § 18a (`NOR40212048`), § 18b (`NOR40230636`), § 21 (`NOR40019408`). Ab 1. September 2027 gilt § 18 neu (`NOR40281988`).
+Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), geltende Fassung am 27. Dezember 2026. § 18 (`NOR40275506`), § 18a (`NOR40212048`), § 18b (`NOR40230636`), § 21 (`NOR40019408`).
+
+Ab 1. September 2027 gilt § 18 neu (`NOR40281988`).
 
 * **Mehr als die Hälfte „Nicht genügend“:** Eine Schularbeit oder ein Test muss mit neuen Aufgaben einmal wiederholt werden. Für jeden zählt die bessere Arbeit.
 * **Schummeln:** Eine vorgetäuschte Leistung wird nicht beurteilt. Ab 1. September 2027 reicht es, dass ein nicht erlaubtes Hilfsmittel einsatzbereit ist, etwa ein eingeschaltetes Handy.

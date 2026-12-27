@@ -7,7 +7,9 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 /-!
 # Wiederholungsprüfung und Semesterprüfung: wer, wann, wie oft (§§ 23, 23a, 23b SchUG)
 
-Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), geltende Fassung am 27. Dezember 2026. § 23 (`NOR40281990`, seit 3. Dezember 2026), § 23a (`NOR40244999`), § 23b (`NOR40264627`). Ab 1. August 2027 gilt § 23a neu (`NOR40275509`, hier ohne Änderung in der Sache), ab 1. September 2027 § 23b (`NOR40281991`).
+Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), geltende Fassung am 27. Dezember 2026. § 23 (`NOR40281990`, seit 3. Dezember 2026), § 23a (`NOR40244999`), § 23b (`NOR40264627`).
+
+Ab 1. August 2027 gilt § 23a neu (`NOR40275509`, hier ohne Änderung in der Sache), ab 1. September 2027 § 23b (`NOR40281991`).
 
 * **Höchstens zwei Fünfer:** Mit einem oder zwei „Nicht genügend“ gibt es Wiederholungsprüfungen. Bei mehr nur, wenn höchstens zwei davon einem Übertritt in eine andere Schulart entgegenstehen.
 * **Termin:** die ersten beiden Schultage. Die Schule kann Donnerstag und Freitag davor beschließen.
@@ -329,6 +331,7 @@ example : fachMoeglich false .ja {} = .ja ∧ fachMoeglich false .ja { ausNachtr
 theorem uebertritt_aus_der_volksschule_offen :
     zulassung .grundschule false true [{}, {}, { hindertUebertritt := false }] = .offen ∧
     zulassung .sonderschuleKlassenlehrer false true [{}, {}, { hindertUebertritt := false }] = .offen ∧
+    zulassung .andere false true [{}, { hindertUebertritt := false }, { hindertUebertritt := false }] = .nurFuerUebertritt ∧
     zulassung .grundschule false true [{}, {}] = .nichtInDieserKlasse ∧
     zulassung .semestrierteOberstufe false true [{}, {}, { hindertUebertritt := false }] = .nichtInDieserKlasse ∧
     zulassung .andere false true [{ hoeheresNiveau := true }, { hoeheresNiveau := true }, { hoeheresNiveau := true, hindertUebertritt := false }] = .nurFuerUebertritt ∧

@@ -34,10 +34,11 @@ def ende (frueh spaet : Nat) : Ende :=
 /-- Das Ende einer Frist, bei der offen ist, ob § 74 Abs 4 sie verlängert, etwa wenn die Schule selbst etwas bis dahin tun muss oder ein Termin höchstens so weit hinausgeschoben werden darf: der rechnerische Tag oder der nächste Werktag. -/
 def mitOderOhneVerlaengerung (letzterTag : Nat) : Ende := Ende.aus letzterTag (Regel.art5.verschiebe argKalender true letzterTag)
 
-/-- An einem Werktag steht das Ende fest. Am Sonntag, 10. Jänner 2027, ist offen, ob der Montag noch zählt. -/
+/-- An einem Werktag steht das Ende fest. Am Sonntag, 10. Jänner 2027, ist offen, ob der Montag noch zählt, am Karfreitag, 26. März, ob es der Dienstag nach Ostern tut. -/
 theorem verlaengerung_offen :
     mitOderOhneVerlaengerung (Datum.toTag ⟨2027, 1, 13⟩) = .am (Datum.toTag ⟨2027, 1, 13⟩) ∧
-    mitOderOhneVerlaengerung (Datum.toTag ⟨2027, 1, 10⟩) = .offen (Datum.toTag ⟨2027, 1, 10⟩) (Datum.toTag ⟨2027, 1, 11⟩) := by
+    mitOderOhneVerlaengerung (Datum.toTag ⟨2027, 1, 10⟩) = .offen (Datum.toTag ⟨2027, 1, 10⟩) (Datum.toTag ⟨2027, 1, 11⟩) ∧
+    mitOderOhneVerlaengerung (Datum.toTag ⟨2027, 3, 26⟩) = .offen (Datum.toTag ⟨2027, 3, 26⟩) (Datum.toTag ⟨2027, 3, 30⟩) := by
   decide +kernel
 
 /-- Fällt der letzte Tag auf Mittwoch, 13. Jänner 2027, steht er fest. Beim Sonntag, 10. Jänner, ist es zwischen Freitag, 8., und Montag, 11., offen. Am Karfreitag, 26. März, ist es zwischen dem Donnerstag davor und dem Dienstag nach Ostern offen. -/

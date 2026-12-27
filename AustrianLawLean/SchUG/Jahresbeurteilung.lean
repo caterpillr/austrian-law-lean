@@ -7,7 +7,9 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 /-!
 # Beurteilung für das ganze Jahr: Feststellungsprüfung, Nachtragsprüfung, Klassenkonferenz (§ 20 SchUG)
 
-Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), geltende Fassung am 27. Dezember 2026. § 20 (`NOR40247612`). Ab 1. September 2027 gilt § 20 neu (`NOR40281989`).
+Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), geltende Fassung am 27. Dezember 2026. § 20 (`NOR40247612`).
+
+Ab 1. September 2027 gilt § 20 neu (`NOR40281989`).
 
 * **Feststellungsprüfung:** Hat ein Schüler länger gefehlt und ist keine sichere Note möglich, muss er eine Prüfung machen. Sie ist zwei Wochen vorher anzukündigen, an Berufsschulen mit Lehrgängen ab 1. September 2027 eine Woche.
 * **Nachtragsprüfung:** Wer ohne eigenes Verschulden zu viel versäumt hat, bekommt acht bis zwölf Wochen mehr Zeit. Nicht bestanden? Der Antrag auf Wiederholung ist bis zum dritten Tag danach möglich.
@@ -189,8 +191,7 @@ def klassenkonferenz (bl : Bundesland) (jahr : Nat) : Datum × Datum :=
 /-- § 20 Abs 6 Satz 2: Wurde die Entscheidung rechtzeitig bekanntgegeben? Spätestens am Tag nach der Konferenz. Ist das ein Samstag, Sonntag oder Feiertag, bleibt der nächste Werktag offen: Ob § 74 Abs 4 auch für die Schule gilt, ist nicht entschieden.
     * @key 10009600/p20/abs6/satz2 -/
 def bekanntgabeRechtzeitig (konferenz bekannt : Datum) : Wertung :=
-  if bekannt.toTag ≤ konferenz.toTag + 1 then .ja
-  else (Rueckwaertsfrist.mitOderOhneVerlaengerung (konferenz.toTag + 1)).rechtzeitig bekannt.toTag
+  (Rueckwaertsfrist.mitOderOhneVerlaengerung (konferenz.toTag + 1)).rechtzeitig bekannt.toTag
 
 /-! ### Sätze -/
 
@@ -206,7 +207,8 @@ theorem feststellungspruefung_zwei_wochen :
 example : feststellungspruefungNoetig .andere .ja .nein = .ja ∧ feststellungspruefungNoetig .andere .ja .ja = .nein ∧
     feststellungspruefungNoetig .andere .nein .nein = .nein ∧ feststellungspruefungNoetig .ersteStufe .ja .nein = .nein ∧
     stundungNoetig .andere .ja .nein = .ja ∧ stundungNoetig .andere .nein .nein = .nein ∧ stundungNoetig .andere .ja .ja = .nein ∧
-    stundungNoetig .vorschulstufe .ja .nein = .nein := by decide
+    stundungNoetig .vorschulstufe .ja .nein = .nein ∧ feststellungspruefungNoetig .semestrierteOberstufe .ja .nein = .ja ∧
+    stundungNoetig .semestrierteOberstufe .ja .nein = .ja := by decide
 
 /-- **Verschoben um acht bis zwölf Wochen.** Enden die zwölf Wochen am Pfingstmontag, 17. Mai 2027, ist der Dienstag offen. -/
 theorem nachtrag_acht_bis_zwoelf_wochen :
@@ -238,7 +240,8 @@ theorem klassenkonferenz_2027 :
     ferienbeginn .wien 2027 = ⟨2027, 7, 3⟩ ∧ ferienbeginn .tirol 2027 = ⟨2027, 7, 10⟩ ∧
     klassenkonferenz .wien 2027 = (⟨2027, 6, 23⟩, ⟨2027, 6, 25⟩) ∧
     klassenkonferenz .tirol 2027 = (⟨2027, 6, 30⟩, ⟨2027, 7, 2⟩) ∧
-    ferienbeginn .wien 2025 = ⟨2025, 6, 28⟩ ∧ ferienbeginn .wien 2026 = ⟨2026, 7, 4⟩ ∧ ferienbeginn .tirol 2026 = ⟨2026, 7, 11⟩ := by
+    ferienbeginn .wien 2025 = ⟨2025, 6, 28⟩ ∧ ferienbeginn .wien 2026 = ⟨2026, 7, 4⟩ ∧ ferienbeginn .tirol 2026 = ⟨2026, 7, 11⟩ ∧
+    ferienbeginn .tirol 2025 = ⟨2025, 7, 5⟩ := by
   decide +kernel
 
 /-- **Bekanntgabe:** Nach einer Konferenz am Donnerstag ist der Freitag der letzte sichere Tag. Tagt sie am Freitag, ist der Montag danach offen, der Dienstag sicher zu spät. -/

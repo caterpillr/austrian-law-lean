@@ -6,7 +6,9 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 /-!
 # Zeugnisse und Information der Eltern: Schulnachricht, Frühwarnung, ausgezeichneter und guter Erfolg (§§ 19, 22, 22a, 22b, 24 SchUG)
 
-Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), geltende Fassung am 27. Dezember 2026. § 19 (`NOR40244994`), § 19a (`NOR40136250`), § 22 (`NOR40275507`), § 22a (`NOR40264625`), § 22b (`NOR40264626`), § 24 (`NOR40196948`). Ab 1. August 2027 gilt § 22a neu (`NOR40275508`).
+Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), geltende Fassung am 27. Dezember 2026. § 19 (`NOR40244994`), § 19a (`NOR40136250`), § 22 (`NOR40275507`), § 22a (`NOR40264625`), § 22b (`NOR40264626`), § 24 (`NOR40196948`).
+
+Ab 1. August 2027 gilt § 22a neu (`NOR40275508`).
 
 * **Ausgezeichneter Erfolg:** mindestens die Hälfte „Sehr gut“, der Rest „Gut“. Jedes „Befriedigend“ braucht ein weiteres „Sehr gut“.
 * **Guter Erfolg:** nichts schlechter als „Befriedigend“ und mindestens so viele „Sehr gut“ wie „Befriedigend“.

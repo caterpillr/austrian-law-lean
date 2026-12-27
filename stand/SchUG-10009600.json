@@ -635,6 +635,9 @@
       "art": "§",
       "nummer": "22a",
       "dokumentnummer": "NOR40264625",
+      "hash": "sha256:1c58db557e6d9a9ccfbbe09ea4aef8c8591a4dc005d4287593c33621f2b13447",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/SchUG/Zeugnisse.lean"
       ],
@@ -675,6 +678,9 @@
       "art": "§",
       "nummer": "23a",
       "dokumentnummer": "NOR40244999",
+      "hash": "sha256:a0c301ccbe866de16f151e6d777012a33e4059eede0890af2fc23ae51ce63959",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/SchUG/Wiederholungspruefung.lean"
       ],
@@ -689,6 +695,9 @@
       "art": "§",
       "nummer": "23b",
       "dokumentnummer": "NOR40264627",
+      "hash": "sha256:15ef0b517b050f66c6820fa231d3d3e43a8fd620fa55047d1cce9d0409b254c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/SchUG/Wiederholungspruefung.lean"
       ],
