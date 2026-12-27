@@ -74,9 +74,10 @@ diesem Gesetz; die Justiz-Entscheidungstexte sind nicht vollständig gelesen.
 
 * § 29: Die Bezirksverwaltungsbehörde kann für die staatliche Kriegsgräberfürsorge Ausnahmen von den §§ 24 bis 27 zulassen,
   also auch von der Mindestruhefrist. `enterdigung` gilt nur außerhalb solcher Ausnahmen.
-* §§ 1 bis 10 (Totenbeschau), §§ 12 bis 19 (Obduktion, Aufbahrung, Bestattungspflicht; die Frist in `BgldLBG/Fristen.lean`).
-* § 20 Abs 3 bis 5 (Anatomie, Sammelbestattung), §§ 21 bis 26 (Beisetzung, Urne, Überführung, Versargung).
-* § 28, § 30, § 31 Abs 1 und 3 bis 5, §§ 32 bis 34 (Bestattungsanlagen, Enteignung, Friedhofsordnung, Aufbahrungshalle).
+* Totenbeschau und Obduktion (§§ 1 bis 16) stehen in `BgldLBG.Totenbeschau`; Aufbahrung, Bestattungspflicht, Urne,
+  Überführung und Versargung (§§ 17 bis 26) in `BgldLBG.Ueberfuehrung`, die Frist in `BgldLBG.Fristen`.
+* §§ 30, 31, 33 und 34 stehen in `BgldLBG.Anlagen`.
+* § 28, § 31 Abs 1 und 4 bis 5, § 32.
 * § 36 (Übertragung), § 38 Abs 3 (erhaltungswürdige Grabstellen), §§ 39, 40 (Entgelte), § 43 Abs 1, 3 und 4.
 -/
 

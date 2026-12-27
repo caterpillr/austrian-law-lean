@@ -47,11 +47,10 @@ Keine Entscheidung gefunden: Abfrage am 13. 12. 2026 bei Vwgh, Lvwg, Vfgh und Ju
 
 ## Nicht modelliert
 
-* Ausnahmen nach § 15 Abs 1 Satz 3 (Universitätsinstitut, Bewilligung) und die Auflagen der Bewilligung.
-* Wer für die Bestattung sorgt (§ 15 Abs 2 Satz 1: „die nächsten Angehörigen“, sonst die Gemeinde) und in welcher
-  Reihenfolge: Nach § 15 Abs 4 gelten als nächste Angehörige die Personen nach § 10 Abs 5, und die Verpflichtung obliegt
-  ihnen „in der im § 10 Abs. 5 angeführten Reihenfolge“. Diese Rangfolge bildet das Modell nicht ab (anders als
-  `StmkLBG/Angehoerige.lean` und `KtnBStG/Angehoerige.lean`). Ebenso nicht die Bestattungsart (§ 17).
+* Die Ausnahmen nach § 15 Abs 1 Satz 3 und die Pflicht, für die Bestattung zu sorgen (§ 15 Abs 2 bis 7), stehen in
+  `OoeLBG.Pflicht`; die Auflagen der Bewilligung nicht.
+* Die Rangfolge der nächsten Angehörigen (§ 15 Abs 4, § 10 Abs 5) steht in `OoeLBG.Grab.festlegungsberechtigt` (nur die Gruppen)
+  und in `OoeLBG.Totenbeschau.einwilligung`; die Bestattungsart (§ 17) in `OoeLBG.Grab`.
 -/
 
 -- Modultabelle: § 15 Abs 1 OoeLBG (Oberösterreich) | `untergrenze`, `obergrenze_mit_kuehlung`, `kuehlung_verlaengert`, `zehnter_tag_offen`
