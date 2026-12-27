@@ -160,6 +160,9 @@ theorem fsg_moped_voraussetzungen :
     darfErteilt ⟨2011, 3, 2⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ beispiel .ja true false = .nein ∧
     darfErteilt ⟨1990, 1, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ beispiel .ja false false = .nein ∧
     darfErteilt ⟨1990, 1, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ beispiel .ja false true = .ja ∧
+    darfErteilt ⟨2010, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ beispiel .ja false false = .ja ∧
+    darfErteilt ⟨2006, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ beispiel .ja false false = .nein ∧
+    darfErteilt ⟨2006, 3, 2⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ beispiel .ja false false = .ja ∧
     darfErteilt ⟨2000, 1, 1⟩ ⟨2017, 2, 28⟩ ⟨2017, 2, 28⟩ beispiel .ja true true = .offen := by
   decide +kernel
 

@@ -170,7 +170,8 @@ theorem fsg_probezeit_a1 :
 /-- Wer schon eine Berechtigung hat (etwa B seit zehn Jahren) und mit 30 A1 erwirbt, hat keine neue Probezeit; unter 21 ist es offen. -/
 theorem fsg_probezeit_a1_vorbesitz :
     probezeitLaeuft true ⟨1996, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = .nein ∧ probezeitLaeuft true ⟨2008, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2029, 2, 28⟩ = .offen ∧
-    probezeitLaeuft true ⟨2008, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2029, 3, 1⟩ = .nein ∧ probezeitLaeuft true ⟨2008, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = .nein := by
+    probezeitLaeuft true ⟨2008, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2029, 3, 1⟩ = .nein ∧
+    probezeitLaeuft true ⟨2008, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = .offen ∧ probezeitLaeuft true ⟨2008, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = .nein := by
   decide +kernel
 
 /-- Die drei Stufenwege beginnen mit dem 1. September 2019. -/

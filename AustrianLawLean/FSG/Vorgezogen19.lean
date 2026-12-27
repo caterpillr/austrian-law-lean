@@ -118,6 +118,7 @@ theorem fsg_l17_probezeit :
     probezeitLaeuft false ⟨2009, 9, 2⟩ ⟨2026, 9, 1⟩ ⟨2030, 9, 1⟩ = .ja ∧ probezeitLaeuft false ⟨2009, 9, 2⟩ ⟨2026, 9, 1⟩ ⟨2030, 9, 2⟩ = .nein ∧
     probezeitLaeuft false ⟨2008, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2029, 9, 1⟩ = .ja ∧ probezeitLaeuft false ⟨2008, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2029, 9, 2⟩ = .nein ∧
     probezeitLaeuft false ⟨2009, 9, 2⟩ ⟨2026, 9, 1⟩ ⟨2026, 8, 31⟩ = .nein ∧
+    probezeitLaeuft false ⟨2008, 10, 1⟩ ⟨2026, 9, 1⟩ ⟨2029, 9, 15⟩ = .ja ∧ probezeitLaeuft true ⟨2009, 9, 2⟩ ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ = .offen ∧
     probezeitLaeuft true ⟨2009, 9, 2⟩ ⟨2026, 9, 1⟩ ⟨2027, 1, 1⟩ = .offen ∧ probezeitLaeuft true ⟨2009, 9, 2⟩ ⟨2026, 9, 1⟩ ⟨2030, 9, 2⟩ = .nein ∧
     probezeitLaeuft true ⟨2008, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2027, 1, 1⟩ = .nein ∧ probezeitLaeuft false ⟨2009, 9, 2⟩ ⟨2026, 8, 31⟩ ⟨2026, 9, 1⟩ = .offen := by
   decide +kernel
