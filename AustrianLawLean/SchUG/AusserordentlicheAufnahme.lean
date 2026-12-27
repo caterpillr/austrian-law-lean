@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Außerordentliche Schüler und Deutschförderung (§§ 4, 12 Abs 6a SchUG)
 
-Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), geltende Fassung am 27. Dezember 2026. § 4 (`NOR40270628`, seit 1. September 2025), § 12 (`NOR40275504`, Abs 6a seit 1. Oktober 2026; davor seit 19. Februar 2026 `NOR40275503`).
+Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), geltende Fassung am 27. Dezember 2026. § 4 (`NOR40270628`), § 12 (`NOR40275504`). § 4 gilt so seit 1. September 2025, § 12 Abs 6a seit 1. Oktober 2026. Vom 19. Februar bis 30. September 2026 galt § 12 in der Fassung `NOR40275503`.
 
 * **Zu wenig Deutsch:** Ein Test entscheidet, ob ein schulpflichtiges Kind ordentlicher Schüler wird, einen Deutschförderkurs oder eine Deutschförderklasse besucht. In den beiden letzten Fällen ist es außerordentlicher Schüler.
 * **Höchstens zwölf Monate**, bei Deutschförderung höchstens weitere zwölf. Beginnt der Besuch im zweiten Semester, laufen die Monate erst ab dem folgenden 1. September.

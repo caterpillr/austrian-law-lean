@@ -31,6 +31,7 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 * @nicht-modelliert 10009600/p13a/abs1: Wer eine Veranstaltung für schulbezogen erklärt.
 * @nicht-modelliert 10009600/p13a/abs2/s1: Wer über die Teilnahme entscheidet.
 * @nicht-modelliert 10009600/p13b/abs2: Inhalt der Berufsorientierung.
+* @nicht-modelliert 10009600/p13b/abs3/satz1: Im Betrieb dürfen die Schüler nicht in den Arbeitsprozess eingegliedert werden.
 * @nicht-modelliert 10009600/p13b/abs3/satz2: Hinweis auf Schutzvorschriften.
 * @nicht-modelliert 10009600/p13b/abs4: Aufsicht während der Berufsorientierung.
 
@@ -62,9 +63,10 @@ def teilnahmePflicht (fernbleibenErlaubt : Wertung) (ausgeschlossen naechtigungA
     * @key 10009600/p13/abs4/satz1 -/
 def andereKlasse (nimmtTeil ausgeschlossen naechtigungAusserhalbDesWohnortes : Bool) : Bool := !nimmtTeil && (ausgeschlossen || naechtigungAusserhalbDesWohnortes)
 
-/-- § 13 Abs 4: Darf es für die Beurteilung zählen, dass der Schüler nicht teilgenommen hat?
+/-- § 13 Abs 4: Darf es für die Beurteilung zählen, dass der Schüler nicht teilgenommen hat? Nicht, wenn er ausgeschlossen war oder wegen der Übernachtung nicht mitgefahren ist. In anderen Fällen sagt § 13 dazu nichts.
     * @key 10009600/p13/abs4/satz2 -/
-def nichtteilnahmeZaehltFuerBeurteilung (_naechtigung : Bool) : Bool := false
+def nichtteilnahmeDarfZaehlen (ausgeschlossen naechtigungAusserhalbDesWohnortes : Bool) : Wertung :=
+  if ausgeschlossen || naechtigungAusserhalbDesWohnortes then nein else offen
 
 /-! ### Schulbezogene Veranstaltungen (§ 13a) -/
 
@@ -103,10 +105,6 @@ def abmeldungVonReihe (ersteVeranstaltung abmeldung naechste : Datum) : Bool :=
 def berufsorientierungFrei (ahsOderMittlereHoehereSchule ansuchen : Bool) (schuljahrDerSchulpflicht tageBisher tageNeu : Nat) : Wertung :=
   und (ofBool (ahsOderMittlereHoehereSchule && ansuchen && decide (8 ≤ schuljahrDerSchulpflicht) && decide (tageBisher + tageNeu ≤ 5))) offen
 
-/-- § 13b Abs 3: Darf der Schüler dabei im Betrieb mitarbeiten? Eine Eingliederung in den Arbeitsprozess ist verboten.
-    * @key 10009600/p13b/abs3/satz1 -/
-def mitarbeitErlaubt (inArbeitsprozessEingegliedert : Bool) : Bool := !inArbeitsprozessEingegliedert
-
 /-! ### Sätze -/
 
 /-- Befund: Ein Ausflug ohne Übernachtung ist Pflicht, eine Skiwoche mit Übernachtung nicht. -/
@@ -116,7 +114,8 @@ theorem uebernachtung_freiwillig :
 
 /-- Wer nicht mitfährt, kommt nach Möglichkeit in eine andere Klasse. Auf die Beurteilung wirkt es sich nicht aus. -/
 theorem veranstaltung_ersatz :
-    andereKlasse false false true = true ∧ andereKlasse false true false = true ∧ andereKlasse false false false = false ∧ andereKlasse true false true = false ∧ nichtteilnahmeZaehltFuerBeurteilung true = false := by
+    andereKlasse false false true = true ∧ andereKlasse false true false = true ∧ andereKlasse false false false = false ∧ andereKlasse true false true = false ∧
+    nichtteilnahmeDarfZaehlen false true = nein ∧ nichtteilnahmeDarfZaehlen true false = nein ∧ nichtteilnahmeDarfZaehlen false false = offen := by
   decide
 
 /-- Ausschließen darf der Schulleiter nur bei sehr wahrscheinlicher Gefahr und nach Anhörung der Klassenkonferenz. Schlechte Noten reichen nicht. -/
@@ -142,7 +141,7 @@ theorem schulbezogen_abmeldung :
 /-- Für die Berufsorientierung kann die Schule bis zu fünf Tage freigeben, frühestens im achten Jahr der Schulpflicht. Ein Recht darauf besteht nicht. -/
 theorem berufsorientierung_fuenf_tage :
     berufsorientierungFrei true true 8 0 5 = offen ∧ berufsorientierungFrei true true 8 3 3 = nein ∧ berufsorientierungFrei true true 7 0 1 = nein ∧ berufsorientierungFrei true false 8 0 1 = nein ∧
-    berufsorientierungFrei false true 8 0 1 = nein ∧ berufsorientierungFrei true true 9 3 2 = offen ∧ mitarbeitErlaubt true = false ∧ mitarbeitErlaubt false = true := by
+    berufsorientierungFrei false true 8 0 1 = nein ∧ berufsorientierungFrei true true 9 3 2 = offen := by
   decide
 
 end AustrianLawLean.SchUG.Schulveranstaltungen

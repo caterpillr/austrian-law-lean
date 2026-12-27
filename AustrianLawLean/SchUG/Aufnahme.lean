@@ -30,13 +30,16 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 ## Nicht modelliert
 
 * @nicht-modelliert 10009600/p3/abs3: Eltern sollen dafür sorgen, dass das Kind bei der Einschreibung die Unterrichtssprache versteht; keine eigene Folge.
+* @nicht-modelliert 10009600/p3/abs4/satz2: Anmerkung des RIS, kein Gesetzestext.
 * @nicht-modelliert 10009600/p3/abs6/s1/satz2: Zweck der Einstufungsprüfung.
 * @nicht-modelliert 10009600/p3/abs6/s1/satz4: Wer die Leistungen im Unterricht feststellt.
 * @nicht-modelliert 10009600/p3/abs6/s1/satz6: Verordnung über die Einstufungsprüfung.
 * @nicht-modelliert 10009600/p5/abs1: Verordnung über das Aufnahmsverfahren, Reihung und Anmeldefristen.
 * @nicht-modelliert 10009600/p5/abs2/satz1: Der Schulleiter entscheidet über die Aufnahme.
 * @nicht-modelliert 10009600/p5/abs2/satz2: Bekanntgabe der Aufnahme durch Anschlag.
+* @nicht-modelliert 10009600/p5/abs3/satz2: Anmerkung des RIS, kein Gesetzestext.
 * @nicht-modelliert 10009600/p5/abs7: Für die Volksschule und die Sonderschule gelten das Schulpflichtgesetz und Landesrecht.
+* @nicht-modelliert 10009600/p6/abs1: Antreten darf, wer alle anderen Voraussetzungen erfüllt; der Abschluss der letzten Schulstufe darf noch fehlen.
 * @nicht-modelliert 10009600/p7: Form der Prüfungen, Prüfer und Aufgaben.
 * @nicht-modelliert 10009600/p8/abs1: Benotung der einzelnen Prüfungsgebiete wie im Zeugnis.
 * @nicht-modelliert 10009600/p8/abs3/satz1: Bekanntgabe der Gesamtbeurteilung.
@@ -166,10 +169,6 @@ def privatschulvertragWirksam (b : Bewerbung) (vertragGeschlossen : Bool) : Wert
 
 /-! ### Aufnahms- und Eignungsprüfung (§§ 6, 8) -/
 
-/-- § 6 Abs 1: Darf man antreten? Alle anderen Voraussetzungen müssen erfüllt sein. Der Abschluss der letzten Schulstufe darf noch fehlen, er zählt deshalb hier nicht.
-    * @key 10009600/p6/abs1 -/
-def antrittMoeglich (andereVoraussetzungen : Wertung) (_letzteStufeAbgeschlossen : Bool) : Wertung := andereVoraussetzungen
-
 /-- § 8 Abs 2: Ist die Prüfung bestanden? Es entscheidet die Mehrheit der Prüfer, bei Gleichstand der Schulleiter.
     * @key 10009600/p8/abs2/satz1
     * @key 10009600/p8/abs2/satz2 -/
@@ -281,7 +280,7 @@ theorem aufnahmspruefung_drei_jahre :
 /-- Für dasselbe Schuljahr darf man nicht noch einmal antreten, für die zwei folgenden schon. Dann zählt das bessere Ergebnis. -/
 theorem aufnahmspruefung_nochmals :
     [2025, 2026, 2027, 2028, 2029].map (nochmalsAntreten 2026) = [offen, nein, ja, ja, offen] ∧ giltAlsBestanden true false = true ∧ giltAlsBestanden false true = true ∧ giltAlsBestanden false false = false ∧
-    antrittMoeglich ja false = ja ∧ antrittMoeglich nein true = nein ∧ zeugnisAufVerlangen true true = true ∧ zeugnisAufVerlangen false true = false ∧ zeugnisAufVerlangen true false = false := by
+    zeugnisAufVerlangen true true = true ∧ zeugnisAufVerlangen false true = false ∧ zeugnisAufVerlangen true false = false := by
   decide
 
 end AustrianLawLean.SchUG.Aufnahme

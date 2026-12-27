@@ -35,8 +35,10 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 * @nicht-modelliert 10009600/p2b/abs2: Begriff der Lehrperson.
 * @nicht-modelliert 10009600/p2b/abs3: Begriff der Freizeitpädagogen.
 * @nicht-modelliert 10009600/p2b/abs4: Leitung eines Schulclusters.
+* @nicht-modelliert 10009600/p2b/abs5: Welche Regeln über Klassen in Deutschförderklassen gelten.
 * @nicht-modelliert 10009600/p9: Einteilung der Klassen und Gruppen, Zuweisung der Lehrpersonen.
 * @nicht-modelliert 10009600/p10/abs2/satz1: Aus welchen Gründen der Schulleiter den Stundenplan ändert.
+* @nicht-modelliert 10009600/p10/abs2/satz2: Von jeder Änderung des Stundenplans sind die Schüler rechtzeitig zu verständigen.
 * @nicht-modelliert 10009600/p10/abs3: Rechnerische Erfüllung der Unterrichtszeit.
 * @nicht-modelliert 10009600/p14/abs1: Begriff der Unterrichtsmittel.
 * @nicht-modelliert 10009600/p14/abs2: Eigenschaften der Unterrichtsmittel; Eingabe `lehrerGeprueft`.
@@ -51,6 +53,7 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 * @nicht-modelliert 10009600/p17/abs1: Aufgabe der Lehrkraft.
 * @nicht-modelliert 10009600/p17/abs1a: Bildungsstandards.
 * @nicht-modelliert 10009600/p17/abs1b: Ziel des Unterrichts in der Mittelschule.
+* @nicht-modelliert 10009600/p17/abs2/satz4: Anmerkung des RIS, kein Gesetzestext.
 * @nicht-modelliert 10009600/p17/abs4: Lehrplan bei sonderpädagogischem Förderbedarf.
 * @nicht-modelliert 10009600/p17/abs5/satz3: Bekanntgabe der Entscheidung; den Widerspruch rechnet `SchUG.Widerspruch`.
 
@@ -85,24 +88,16 @@ def gilt (s : Schule) (oeffentlichOderOeffentlichkeitsrecht : Bool) : Bool :=
     | .landUndForst => true
     | .andere => false
 
-/-- § 2b Abs 5: Gelten Regeln über Klassen, etwa über Klassenelternvertreter?
-    * @key 10009600/p2b/abs5/satz1
-    * @key 10009600/p2b/abs5/satz2 -/
-def klassenregelnGelten (deutschfoerderklasse : Bool) : Bool := !deutschfoerderklasse
-
 /-! ### Stundenplan (§ 10) -/
 
 /-- § 10 Abs 1: Ist der Stundenplan rechtzeitig kundgemacht? `tag`: der wievielte Tag des Schuljahres, in der Berufsschule der wievielte Schultag der Klasse.
     * @key 10009600/p10/abs1 -/
 def stundenplanRechtzeitig (tag : Nat) : Bool := decide (tag ≤ 2)
 
-/-- § 10 Abs 2: Muss die Schule die Kinder bei entfallenen Stunden bis zum geplanten Unterrichtsende beaufsichtigen? `gefaehrdung`: Es ist zu befürchten, dass sie durch das frühere Ende gefährdet sind.
+/-- § 10 Abs 2: Muss die Schule die Kinder um diese Uhrzeit beaufsichtigen, wenn der Unterricht früher endet? Zeiten in Minuten seit Mitternacht. `gefaehrdung`: Es ist zu befürchten, dass sie durch das frühere Ende gefährdet sind.
     * @key 10009600/p10/abs2/satz3 -/
-def aufsichtBeiEntfall (gefaehrdung : Wertung) : Wertung := gefaehrdung
-
-/-- § 10 Abs 2: Durfte die Schule den Stundenplan ändern, ohne die Schüler rechtzeitig zu verständigen? Nein, bei keiner Änderung.
-    * @key 10009600/p10/abs2/satz2 -/
-def aenderungOrdnungsgemaess (rechtzeitigVerstaendigt : Bool) : Bool := rechtzeitigVerstaendigt
+def aufsichtBeiEntfall (tatsaechlichesEnde geplantesEnde uhrzeit : Nat) (gefaehrdung : Wertung) : Wertung :=
+  und (ofBool (decide (tatsaechlichesEnde ≤ uhrzeit ∧ uhrzeit < geplantesEnde))) gefaehrdung
 
 /-! ### Unterrichtsmittel und Unterrichtssprache (§§ 14, 16) -/
 
@@ -154,15 +149,17 @@ def stufenwechsel (von nach : Nat) (haeuslicherUnterricht antrag : Bool) (passtB
 
 /-- Das Gesetz gilt an öffentlichen Schulen und an Schulen mit Öffentlichkeitsrecht. Für Schulen in Semestern, etwa für Berufstätige, gilt ein anderes Gesetz. -/
 theorem schug_geltung :
-    gilt (.schulorganisation false) true = true ∧ gilt (.schulorganisation true) true = false ∧ gilt .landUndForst true = true ∧ gilt .andere true = false ∧ gilt (.schulorganisation false) false = false ∧
-    klassenregelnGelten true = false ∧ klassenregelnGelten false = true := by
+    gilt (.schulorganisation false) true = true ∧ gilt (.schulorganisation true) true = false ∧ gilt .landUndForst true = true ∧ gilt .andere true = false ∧ gilt (.schulorganisation false) false = false := by
   decide
 
 /-- Der Stundenplan ist in den ersten zwei Tagen bekannt zu geben. -/
-theorem stundenplan_zwei_tage : [1, 2, 3].map stundenplanRechtzeitig = [true, true, false] ∧ aenderungOrdnungsgemaess true = true ∧ aenderungOrdnungsgemaess false = false := by decide
+theorem stundenplan_zwei_tage : [1, 2, 3].map stundenplanRechtzeitig = [true, true, false] := by decide
 
-/-- Fallen Stunden aus, muss die Schule gefährdete Kinder bis zum geplanten Ende beaufsichtigen. -/
-theorem stunde_entfaellt : aufsichtBeiEntfall ja = ja ∧ aufsichtBeiEntfall nein = nein := by decide
+/-- Endet der Unterricht um 11 statt um 13 Uhr, muss die Schule gefährdete Kinder bis 13 Uhr beaufsichtigen. -/
+theorem stunde_entfaellt :
+    let a := aufsichtBeiEntfall (11 * 60) (13 * 60)
+    a (11 * 60) ja = ja ∧ a (13 * 60 - 1) ja = ja ∧ a (13 * 60) ja = nein ∧ a (12 * 60) nein = nein ∧ a (12 * 60) offen = offen ∧ a (11 * 60 - 1) ja = nein := by
+  decide
 
 /-- Bücher muss die Lehrkraft selbst prüfen, außer sie sind schon für geeignet erklärt. -/
 theorem material_geprueft :

@@ -14,6 +14,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/FLAG/Auszahlung.lean",
         "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ]
     },
@@ -27,6 +28,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/FLAG/Auszahlung.lean",
         "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ]
     },
@@ -58,6 +60,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/FLAG/Ausschluss.lean",
+        "AustrianLawLean/FLAG/DiagrammFamilienbeihilfe.lean",
         "AustrianLawLean/FLAG/Familienbeihilfe.lean",
         "AustrianLawLean/FLAG/Freiwilligendienst.lean",
         "AustrianLawLean/FLAG/Kalender.lean",
@@ -65,6 +68,7 @@
         "AustrianLawLean/FLAG/Ueberbrueckung.lean",
         "AustrianLawLean/FLAG/Verlaengerung.lean",
         "AustrianLawLean/Faelle/EinKindKommt.lean",
+        "AustrianLawLean/Faelle/FamilienbeihilfeZweiHaushalte.lean",
         "AustrianLawLean/Faelle/Freiwilligenjahr.lean"
       ],
       "historisch": [
@@ -85,9 +89,14 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/FLAG/Ausschluss.lean"
+        "AustrianLawLean/FLAG/Ausschluss.lean",
+        "AustrianLawLean/FLAG/DiagrammFamilienbeihilfe.lean",
+        "AustrianLawLean/FLAG/Staatsbuergerschaft.lean",
+        "AustrianLawLean/Faelle/FamilienbeihilfeZweiHaushalte.lean"
       ],
       "historisch": [
+        "NOR40246366",
+        "NOR40272259",
         "NOR40280892"
       ],
       "notiz": "NOR40280892: Fassung mit der Voraussetzung ohne Grundversorgung in Abs 4 und 6, außer Kraft mit Ablauf des 16. 10. 2026; im Modell nur genannt"
@@ -104,6 +113,7 @@
       "dateien": [
         "AustrianLawLean/FLAG/Ausland.lean",
         "AustrianLawLean/FLAG/Ausschluss.lean",
+        "AustrianLawLean/FLAG/DiagrammFamilienbeihilfe.lean",
         "AustrianLawLean/FLAG/Familienbeihilfe.lean",
         "AustrianLawLean/FLAG/Kalender.lean"
       ]
@@ -120,9 +130,11 @@
       "dateien": [
         "AustrianLawLean/EO/VorlaeufigerUnterhalt382a.lean",
         "AustrianLawLean/FLAG/Ausschluss.lean",
+        "AustrianLawLean/FLAG/ErhoehteBeihilfe.lean",
         "AustrianLawLean/FLAG/Familienbeihilfe.lean",
         "AustrianLawLean/FLAG/Kalender.lean",
-        "AustrianLawLean/Faelle/EinKindKommt.lean"
+        "AustrianLawLean/Faelle/EinKindKommt.lean",
+        "AustrianLawLean/Faelle/FamilienbeihilfeZweiHaushalte.lean"
       ]
     },
     {
@@ -135,6 +147,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/FLAG/DiagrammFamilienbeihilfe.lean",
+        "AustrianLawLean/FLAG/ErhoehteBeihilfe.lean",
         "AustrianLawLean/FLAG/Familienbeihilfe.lean",
         "AustrianLawLean/FLAG/Kalender.lean"
       ]
@@ -151,7 +165,9 @@
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/BAO/Abgabentermine.lean",
-        "AustrianLawLean/FLAG/Dienstgeberbeitrag.lean"
+        "AustrianLawLean/FLAG/Anpassung.lean",
+        "AustrianLawLean/FLAG/Dienstgeberbeitrag.lean",
+        "AustrianLawLean/FLAG/Staatsbuergerschaft.lean"
       ],
       "notiz": "Abs 72 Z 2 zitiert (Außerkrafttreten § 41 Abs 4 lit f mit 2028-01-01)"
     },
@@ -389,7 +405,152 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/FLAG/Ausland.lean",
-        "AustrianLawLean/FLAG/Mehrkindzuschlag.lean"
+        "AustrianLawLean/FLAG/Mehrkindzuschlag.lean",
+        "AustrianLawLean/FLAG/Staatsbuergerschaft.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12095360",
+      "hash": "sha256:c3a2bc5afd135a1c045bfc314f2cf992fd8117ec5dfb34a778524937f58a7314",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12095367",
+      "hash": "sha256:25b8e4df847596280f53cad12d7ec7d788b496a80e9bdedeaaba8814b461baeb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40217807",
+      "hash": "sha256:da4e4a448ad31200bcbb3c04a9720e18f1314c68c45227dd9f7bd977081219e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40217808",
+      "hash": "sha256:993ea9818c051f2defb0d460c15930ddd20071825d216fe04597ffb27c85aabe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "NOR40035448",
+      "hash": "sha256:e504407bf2acfb9c76171dbc27d57b6bb817516f26c6b4955a58a012bb16e174",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40246367",
+      "hash": "sha256:a19223dd0220098c3a28ec0ffa832733bd2eb6c19cba2154733bc9f41ca628df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Auszahlung.lean",
+        "AustrianLawLean/Faelle/FamilienbeihilfeZweiHaushalte.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40231915",
+      "hash": "sha256:0c291e337d85e6b68d11fc2369f2989e8bafa21cfd5c97b5ad259b215262063f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR12095392",
+      "hash": "sha256:f76ce797ef830286fc04ba3a3bf82bf588dd6c6cc33f4caafb10101df67026f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR12095393",
+      "hash": "sha256:648f36f8a6bf5b298c6da90605ce8977cdc9e19e175403358b2410642c045f72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40093957",
+      "hash": "sha256:bca44831cf6bb8f420ab96ce604eca58373d5026b65ef2496431c42da13265b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40263998",
+      "hash": "sha256:01aed93e4552cd35c7b737b2b63adbe9c4ac5c76143806c9f9c2145e8f2afd7c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Anpassung.lean"
       ]
     }
   ],

@@ -19,7 +19,7 @@ open Grundlagen.Wertung.Wertung
 
 /-- **Frage:** Die Klasse Ihrer Tochter fährt eine Woche auf Skikurs mit Übernachtung. Muss sie in Österreich mitfahren? **Antwort:** Nein. Bei Schulveranstaltungen mit Übernachtung außerhalb des Wohnortes gibt es keine Pflicht zur Teilnahme. Sie geht in dieser Zeit nach Möglichkeit in eine andere Klasse. Für ihre Beurteilung zählt es nicht, dass sie nicht mitgefahren ist. -/
 theorem frage_skiwoche :
-    Schulveranstaltungen.teilnahmePflicht nein false true = nein ∧ Schulveranstaltungen.andereKlasse false false true = true ∧ Schulveranstaltungen.nichtteilnahmeZaehltFuerBeurteilung true = false := by
+    Schulveranstaltungen.teilnahmePflicht nein false true = nein ∧ Schulveranstaltungen.andereKlasse false false true = true ∧ Schulveranstaltungen.nichtteilnahmeDarfZaehlen false true = nein := by
   decide
 
 /-- **Frage:** Ihr Sohn hat keine Lust auf den Wandertag. Darf er zu Hause bleiben? **Antwort:** Nein. In Österreich müssen Schülerinnen und Schüler an Schulveranstaltungen ohne Übernachtung teilnehmen, auch außerhalb der Schule. Anders ist es nur, wenn er fernbleiben darf, etwa weil er krank ist, oder wenn ihn der Schulleiter ausgeschlossen hat. -/
@@ -67,7 +67,7 @@ theorem frage_pflichtpraktikum :
 
 /-- **Frage:** Ihr Sohn hat sich das Knie operieren lassen und kann nicht turnen. Muss ihn die Schule in Österreich vom Turnen befreien? **Antwort:** Ja, solange er aus gesundheitlichen Gründen nicht teilnehmen kann. Im Zweifel darf die Schule ein ärztliches Zeugnis verlangen. In der Berufsschule gilt dafür nicht diese Regel, sondern das Schulpflichtgesetz. -/
 theorem frage_turnbefreiung :
-    Gegenstaende.befreiung (.gesundheit ja) false false = ja ∧ Gegenstaende.attestVerlangen ja = ja ∧ Gegenstaende.befreiung (.gesundheit ja) true true = offen := by
+    Gegenstaende.befreiung (.gesundheit ja) false false = ja ∧ Gegenstaende.attestVerlangen offen = true ∧ Gegenstaende.befreiung (.gesundheit ja) true true = offen := by
   decide
 
 /-- **Frage:** Ihre Tochter ist mit der dritten Klasse Volksschule überfordert. Die Lehrerin will sie noch während des Schuljahres in die zweite Klasse zurückstufen, Sie sind dagegen. Darf die Schule das in Österreich? **Antwort:** Ja, das kann die Schulkonferenz auch gegen Ihren Willen entscheiden. Die niedrigere Klasse muss aber besser zu Ihrer Tochter passen, und sie darf dort nicht unterfordert sein. Die Schule muss Ihnen die Entscheidung mit Gründen zustellen. Sie können Widerspruch erheben. -/

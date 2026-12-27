@@ -90,9 +90,9 @@ inductive NachSchulwechsel where
 def nachSchulwechsel (freigegenstandOderExternistenpruefung : Bool) : NachSchulwechsel :=
   if freigegenstandOderExternistenpruefung then .weiterfuehren else .wechselnUndNachholen
 
-/-- § 11 Abs 5: Zeit zum Nachholen, höchstens, in halben Unterrichtsjahren.
+/-- § 11 Abs 5: Ist der Lehrstoff rechtzeitig nachgeholt? Für jede versäumte Schulstufe höchstens ein halbes Unterrichtsjahr.
     * @key 10009600/p11/abs5/satz3 -/
-def nachholenHalbjahreHoechstens (versaeumteSchulstufen : Nat) : Nat := versaeumteSchulstufen
+def rechtzeitigNachgeholt (versaeumteSchulstufen halbeUnterrichtsjahre : Nat) : Bool := decide (halbeUnterrichtsjahre ≤ versaeumteSchulstufen)
 
 /-! ### Befreiung (§ 11 Abs 6 bis 8) -/
 
@@ -119,9 +119,9 @@ def befreiung (g : Befreiungsgrund) (berufsschule antrag : Bool) : Wertung :=
   | .gesundheit unmoeglich => if berufsschule then offen else unmoeglich
   | .schonHoeherwertig n | .uebertritt n | .lehrabschluss n => ofBool (antrag && n)
 
-/-- § 11 Abs 6: Darf die Schule ein ärztliches Zeugnis verlangen? Nur im Zweifel.
+/-- § 11 Abs 6: Darf die Schule ein ärztliches Zeugnis verlangen? Nur im Zweifel, also wenn offen ist, ob die Teilnahme unmöglich ist.
     * @key 10009600/p11/abs6/satz2 -/
-def attestVerlangen (zweifel : Wertung) : Wertung := zweifel
+def attestVerlangen (unmoeglich : Wertung) : Bool := unmoeglich == offen
 
 /-! ### Pflichtpraktikum (§ 11 Abs 9 und 10) -/
 
@@ -231,14 +231,14 @@ theorem gegenstand_wahl :
   decide
 
 /-- Führt die neue Schule die Fremdsprache nicht, kann man sie weiterführen oder wechseln und nachholen: bei zwei versäumten Schulstufen höchstens ein Unterrichtsjahr. -/
-theorem gegenstand_schulwechsel : nachSchulwechsel true = .weiterfuehren ∧ nachSchulwechsel false = .wechselnUndNachholen ∧ nachholenHalbjahreHoechstens 2 = 2 := by decide
+theorem gegenstand_schulwechsel : nachSchulwechsel true = .weiterfuehren ∧ nachSchulwechsel false = .wechselnUndNachholen ∧ rechtzeitigNachgeholt 2 2 = true ∧ rechtzeitigNachgeholt 2 3 = false := by decide
 
 /-- Aus gesundheitlichen Gründen ist auch ohne Antrag zu befreien, in den anderen Fällen nur auf Antrag. -/
 theorem befreiung_gesundheit :
     befreiung (.gesundheit ja) false false = ja ∧ befreiung (.gesundheit nein) false true = nein ∧ befreiung (.gesundheit ja) true true = offen ∧
     [Befreiungsgrund.schonHoeherwertig true, .uebertritt true, .lehrabschluss true].map (befreiung · false true) = [ja, ja, ja] ∧
     [Befreiungsgrund.schonHoeherwertig true, .uebertritt true, .lehrabschluss true].map (befreiung · false false) = [nein, nein, nein] ∧
-    befreiung (.schonHoeherwertig false) false true = nein ∧ attestVerlangen ja = ja ∧ attestVerlangen nein = nein := by
+    befreiung (.schonHoeherwertig false) false true = nein ∧ [ja, nein, offen].map attestVerlangen = [false, false, true] := by
   decide
 
 /-- Befund: Wer glaubhaft keinen Praktikumsplatz fand, muss das Pflichtpraktikum nicht nachholen. In der Pflege-Lehranstalt gilt das nicht. -/

@@ -85,7 +85,8 @@ class Test(unittest.TestCase):
     def test_alle_themenseiten(self):
         """Je Themenseite steht jeder Vertrag des Themas genau einmal in der Tabelle oder unter „Weitere“, mit gültiger Spalte,
         Fundstelle und Link auf der Seite."""
-        seiten = {"rechtshilfe": "rechtshilfe", "steuern": "steuervertraege", "sozial": "sozialvertraege", "reisen": "reisevertraege"}
+        seiten = {"rechtshilfe": "rechtshilfe", "steuern": "steuervertraege", "sozial": "sozialvertraege", "reisen": "reisevertraege",
+                  "verkehr": "verkehrsvertraege"}
         self.assertEqual(set(seiten), set(l.daten()["seiten"]))
         for name, datei in seiten.items():
             with self.subTest(name):
@@ -181,6 +182,24 @@ class Test(unittest.TestCase):
                 self.assertNotIn("ewöhnlich", v[nr]["titel"], nr)
         seite = l.einsetzen((ROOT / "site" / "reisevertraege.md").read_text(encoding="utf-8"))
         for text in ("ob jemand ein Visum braucht", "BGBl. Nr. 405/1981", "Protokoll zum EU-Abkommen", "Frühere Staaten"):
+            self.assertIn(text, seite)
+
+    def test_verkehrsseite(self):
+        s = l.daten()["seiten"]["verkehr"]
+        for nr, spalte, fundstelle in [("10011337", ["flug"], "BGBl. Nr. 129/1960"), ("20006585", ["lkw"], "BGBl. III Nr. 130/2009"),
+                                       ("20002247", ["bus"], "BGBl. III Nr. 218/2002"), ("10011660", ["schiff"], "BGBl. Nr. 219/1987"),
+                                       ("20005150", ["bahn", "grenze"], "BGBl. III Nr. 177/2006"),
+                                       ("10011534", ["sonstiges"], "BGBl. Nr. 186/1981")]:
+            self.assertEqual((s["eintraege"][nr]["spalten"], s["eintraege"][nr]["fundstelle"]), (spalte, fundstelle), nr)
+        for nr in ("20000431", "10005628", "10011256"):  # einzelne Grenzübergänge und Grenzstrecken
+            self.assertIn(nr, s["weitere"])
+        v = {g["gesetzesnummer"]: g for g in l.zweiseitige()}
+        # Handels- und Schiffahrtsverträge sowie die Luftraumsicherung gehören zu anderen Themen.
+        for nr, thema in [("10006158", "handel"), ("20010546", "polizei"), ("10011337", "luft"), ("20006585", "verkehr")]:
+            self.assertEqual(l.thema_von(v[nr]), thema, nr)
+        seite = l.einsetzen((ROOT / "site" / "verkehrsvertraege.md").read_text(encoding="utf-8"))
+        for text in ("Art. 15 Abs. 4", "Fluggastrechte", "nur Ausnahmen für ein Flugplatzfest 2026", "Frühere Staaten",
+                     "Grenzübergang Aach", "Montrealer"):
             self.assertIn(text, seite)
 
     def test_gekuerzter_titel(self):
