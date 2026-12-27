@@ -44,6 +44,7 @@ Abgefragt am 26. 12. 2026 (VwGH, Rechtssätze, Norm „JagdG Stmk 1986 §58“):
 
 * Die Verbote der Abs 1, 2 Z 1, 4, 7, 8, 9 Lappjagd (nur der Abstand), 11 bis 13, 16, 17 und die Verbote für jedermann (Abs 2a, 2e, 2h),
   Ausnahmeverordnungen und -bewilligungen (Abs 2b bis 2g, 3, 3a), die Verfolgung bei Gefahr im Verzug.
+* Die Befristung der Reviereinrichtung nach Abs 3c auf die Dauer der Jagdperiode und die Entfernung binnen eines Jahres.
 * Ob Wild ‚verletzt, krank oder in Not geraten‘ ist (Abs 3d): Eingabe.
 * Verjährung und Verwaltungsstrafverfahren (VStG).
 
@@ -148,10 +149,12 @@ inductive Nachtfall where
 
 /-- § 58 Abs 3b: Dürfen Nachtzielgeräte (Restlichtverstärker, Infrarot- oder elektronische Zielgeräte) verwendet werden? Ohne Fall
     (`none` als `fall`) gilt das Verbot des Abs 2 Z 5. In allen Fällen braucht es den Schulungskurs; in Z 1 und 5 auch die Zustimmung der
-    oder des Jagdausübungsberechtigten. `none` vor dem 7. Juli 2026.
+    oder des Jagdausübungsberechtigten. Bei verletztem, krankem oder in Not geratenem Wild (`notWild`, Abs 3d) gilt das Verbot
+    nicht (**Annahme:** die Methode ist nicht tierquälerisch). `none` vor dem 7. Juli 2026.
     @key p58/abs3b -/
-def nachtzielgeraetErlaubt (d : Datum) (fall : Option Nachtfall) (kurs zustimmung : Bool) : Option Bool :=
+def nachtzielgeraetErlaubt (d : Datum) (fall : Option Nachtfall) (kurs zustimmung notWild : Bool) : Option Bool :=
   if Datum.lt d giltAb then none
+  else if notWild then some true
   else some <|
     match fall with
     | none => false
@@ -185,14 +188,17 @@ def darfVerfolgen (d : Datum) (wildfolgeSchriftlich : Bool) : Option Bool :=
     Jagdausübungsberechtigten; bleibt bei Schalenwild das Wildbret auf Grund einer Wildfolgevereinbarung beim anschießenden Gebiet, auf
     dessen Plan. -/
 inductive Anrechnung where
+  /-- Für das Wild besteht kein Abschussplan. -/
+  | keine
   | fundort
   | anschuss
   deriving DecidableEq, Repr
 
 /-- § 58 Abs 6.
     @key p58/abs6/satz3-4 -/
-def anrechnung (wild : Wild) (wildbretBeimAnschuss : Bool) : Anrechnung :=
-  if schalenwild wild && wildbretBeimAnschuss then .anschuss else .fundort
+def anrechnung (wild : Wild) (abschussplanBesteht wildbretBeimAnschuss : Bool) : Anrechnung :=
+  if !abschussplanBesteht then .keine
+  else if schalenwild wild && wildbretBeimAnschuss then .anschuss else .fundort
 
 /-! ## Sätze -/
 
@@ -232,7 +238,7 @@ theorem nacht_grenze :
     tageszeit 420 1020 1081 = .nacht ∧ tageszeit 420 1020 1080 = .grenze ∧ tageszeit 420 1020 1079 = .tag ∧
     tageszeit 420 1020 359 = .nacht ∧ tageszeit 420 1020 360 = .grenze ∧ tageszeit 420 1020 361 = .tag := by decide
 
-/-- Schwarzwild darf nachts bejagt werden, Rehwild nicht; verletztes Wild immer (Abs 3d). -/
+/-- Schwarzwild darf nachts bejagt werden, gesundes Rehwild nicht, verletztes schon (Abs 3d). -/
 theorem nacht_schwarzwild :
     nachtjagdVerboten ⟨2026, 11, 1⟩ .schwarzwild .nacht false = some nein ∧
     nachtjagdVerboten ⟨2026, 11, 1⟩ .rehwild .nacht false = some ja ∧
@@ -240,20 +246,21 @@ theorem nacht_schwarzwild :
     nachtjagdVerboten ⟨2026, 11, 1⟩ .rehwild .nacht true = some nein ∧
     nachtjagdVerboten ⟨2026, 11, 1⟩ .ausgenommenesFederwild .nacht false = some nein := by decide +kernel
 
-/-- Ohne Kurs gibt es in keinem Fall ein Nachtzielgerät. -/
+/-- Bei gesundem Wild gibt es ohne Kurs in keinem Fall ein Nachtzielgerät. -/
 theorem ohne_kurs_kein_nachtziel (f : Option Nachtfall) (z : Bool) :
-    nachtzielgeraetErlaubt ⟨2026, 11, 1⟩ f false z = some false := by
+    nachtzielgeraetErlaubt ⟨2026, 11, 1⟩ f false z false = some false := by
   cases f with
   | none => cases z <;> decide +kernel
   | some g => cases g <;> cases z <;> decide +kernel
 
 /-- Bei Schwarzwild auf Feldern braucht es auch die Zustimmung, beim Wolf nicht. -/
 theorem zustimmung_nur_z1_z5 :
-    nachtzielgeraetErlaubt ⟨2026, 11, 1⟩ (some .schwarzwildLandwirtschaft) true false = some false ∧
-    nachtzielgeraetErlaubt ⟨2026, 11, 1⟩ (some .raubwildLandwirtschaft) true false = some false ∧
-    nachtzielgeraetErlaubt ⟨2026, 11, 1⟩ (some .wolfFischotter) true false = some true ∧
-    nachtzielgeraetErlaubt ⟨2026, 11, 1⟩ (some .schwarzwildLandwirtschaft) true true = some true ∧
-    nachtzielgeraetErlaubt ⟨2026, 11, 1⟩ none true true = some false := by decide +kernel
+    nachtzielgeraetErlaubt ⟨2026, 11, 1⟩ (some .schwarzwildLandwirtschaft) true false false = some false ∧
+    nachtzielgeraetErlaubt ⟨2026, 11, 1⟩ (some .raubwildLandwirtschaft) true false false = some false ∧
+    nachtzielgeraetErlaubt ⟨2026, 11, 1⟩ (some .wolfFischotter) true false false = some true ∧
+    nachtzielgeraetErlaubt ⟨2026, 11, 1⟩ (some .schwarzwildLandwirtschaft) true true false = some true ∧
+    nachtzielgeraetErlaubt ⟨2026, 11, 1⟩ none true true false = some false ∧
+    nachtzielgeraetErlaubt ⟨2026, 11, 1⟩ none false false true = some true := by decide +kernel
 
 /-- 100 Meter gehören zur Zone, 101 Meter nicht; die schriftliche Zustimmung oder die Genehmigung hebt das Verbot auf. -/
 theorem zone_grenze :
@@ -267,7 +274,8 @@ example : auswildernVerboten ⟨2027, 7, 31⟩ = some false := by decide +kernel
 example : auswildernVerboten ⟨2027, 8, 1⟩ = some true := by decide +kernel
 example : darfVerfolgen ⟨2026, 9, 1⟩ false = some false := by decide +kernel
 example : darfVerfolgen ⟨2026, 9, 1⟩ true = some true := by decide +kernel
-example : anrechnung .rehwild true = .anschuss := by decide
-example : anrechnung .murmeltier true = .fundort := by decide
+example : anrechnung .rehwild true true = .anschuss := by decide
+example : anrechnung .murmeltier true true = .fundort := by decide
+example : anrechnung .schwarzwild false true = .keine := by decide
 
 end AustrianLawLean.StmkJagdG.Verbote

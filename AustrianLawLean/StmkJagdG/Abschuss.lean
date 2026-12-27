@@ -43,12 +43,13 @@ Abgefragt am 26. 12. 2026 (VwGH, Rechtssätze, Norm „JagdG Stmk 1986 §56“):
 * **Drei Arten von Zahlen (`planArt`, `erfuellt_pflicht_gdw`, `hoechst_unterschreiten`, `mindest_ueberschreiten`):** Der Plan ist ein
   Höchstabschuss (Gams I, Auer, Birk, Murmel), ein Mindestabschuss (Kahlwild u. a., Abs 3d) oder ein Pflichtabschuss, der weder unter- noch
   überschritten werden darf (alles übrige Planwild).
-* **Ein Nachweis vom Fallwild zählt nur bis zur Erfüllung (`fallwild_nach_erfuellung`).**
 
 ## Nicht modelliert
 
+* Elch- und Sikawild (Schalenwild nach § 2, als `Stueck` nicht geführt), die Genehmigungen nach Abs 3b und 3c und der
+  Höchstabschuss durch Bescheid nach § 57, die Verminderung nach § 61.
 * Die Erstellung und Genehmigung des Plans (Abs 3), die Abschussrichtlinien, die Erhöhung nach Abs 5 und die Maßnahmen nach Abs 6 im
-  Einzelnen (nur, welche Maßnahmen bei welchem Revier offenstehen), Abs 3b Satz 1 ab 1. April 2027, Abs 3c (gemeinsame Freigabe), die
+  Einzelnen (nur, welche Maßnahmen bei welchem Revier offenstehen), Abs 3c (gemeinsame Freigabe), die
   Liste der rotwildfreien Gebiete (Anlage A; die Lage ist Eingabe), der Lebendfang (Abs 4), § 56 Abs 1 (Ziele).
 
 Keine Rechtsauskunft. Siehe README.
@@ -77,11 +78,11 @@ inductive Stueck where
   /-- Hirsch der Klasse I, II oder III (Rotwild). -/
   | rotHirschI
   | rotHirschII
-  /-- Hirsch der Klasse III, `jung`: erstes bis zweites Lebensjahr (Spießer), sonst zweites bis fünftes. -/
+  /-- Hirsch der Klasse III, `jung`: erstes bis zweites Lebensjahr, sonst zweites bis fünftes. **Lesart:** der junge (‚Spießer‘, Abs 3f)
+      ist der ‚Schmalspießer‘ des Abs 3d. -/
   | rotHirschIII (jung : Bool)
   | rotAlttier
   | rotSchmaltier
-  | rotSchmalspiesser
   | rotKalb
   | damwild
   | muffelSchaf
@@ -116,7 +117,10 @@ inductive PlanArt where
   deriving DecidableEq, Repr
 
 /-- § 56 Abs 2, 2a, 3d: Art der Planzahl für ein Stück am Tag `d`; `rotwildfrei` sagt, ob das Jagdgebiet im Gebiet der Anlage A liegt.
-    **Lesart:** „Kälber“ und „Schmalspießer“ des Abs 3d sind die des Rotwilds. `none` außerhalb der gelesenen Fassung.
+    **Lesart:** „Kälber“ und „Schmalspießer“ des Abs 3d sind die des Rotwilds; Jährlingsbock und Bock der Klasse III sind hier
+    verschiedene Stücke (das Verhältnis sagt der Text nicht). **Annahme:** keine Genehmigung nach Abs 3b (unbegrenzter Abschuss,
+    Höchstabschuss bei Hirschen I und II) oder Abs 3c und kein Höchstabschuss durch Bescheid nach § 57; diese ändern die Art.
+    `none` außerhalb der gelesenen Fassung.
     @key 20000850/p56/abs2/satz1-3
     @key p56/abs3d -/
 def planArt (d : Datum) (rotwildfrei : Bool) (s : Stueck) : Option PlanArt :=
@@ -125,8 +129,8 @@ def planArt (d : Datum) (rotwildfrei : Bool) (s : Stueck) : Option PlanArt :=
     match s with
     | .schwarzwild => .ohnePlan
     | .gamsKlasseI | .auerhahn | .birkhahn | .murmeltier => .hoechst
-    | .rotHirschI | .rotHirschII | .rotHirschIII _ => if rotwildfrei then .ohnePlan else .pflicht
-    | .rotAlttier | .rotSchmaltier | .rotSchmalspiesser | .rotKalb | .damwild =>
+    | .rotHirschI | .rotHirschII | .rotHirschIII false => if rotwildfrei then .ohnePlan else .pflicht
+    | .rotHirschIII true | .rotAlttier | .rotSchmaltier | .rotKalb | .damwild =>
         if rotwildfrei then .ohnePlan else .mindest
     | .muffelSchaf | .muffelLamm | .rehAltgeiss | .rehSchmalgeiss | .rehJaehrlingsbock | .rehKitz => .mindest
     | .muffelSonst | .rehBockI | .rehBockII | .rehBockIII | .gamsSonst | .steinwild => .pflicht
@@ -138,41 +142,49 @@ def eingehalten : PlanArt → Nat → Nat → Bool
   | .mindest, soll, ist => decide (soll ≤ ist)
   | .ohnePlan, _, _ => true
 
-/-- § 56 Abs 2, 3d: Ist der Plan für das Stück mit `soll` und `ist` eingehalten? `none` außerhalb der gelesenen Fassung. -/
+/-- § 56 Abs 2, 3d: Ist der Plan für das Stück mit `soll` und `ist` eingehalten? `ist` zählt die auf diese Zahl anzurechnenden
+    Stücke: Ersatzabschüsse nach Abs 3f (`ersatzErlaubt`) rechnet der Aufrufer ein, Abschüsse zur Verminderung nach § 61, die
+    zusätzlich zum Plan erfolgen, nicht. Annahmen wie bei `planArt`. `none` außerhalb der gelesenen Fassung. -/
 def erfuellt (d : Datum) (rotwildfrei : Bool) (s : Stueck) (soll ist : Nat) : Option Bool :=
   (planArt d rotwildfrei s).map (fun a => eingehalten a soll ist)
 
 /-- § 56 Abs 3f: Darf anstelle des im Plan festgesetzten Stücks `geplant` das Stück `erlegt` genommen werden? Nur die im Text genannten
     Vertauschungen. **Lesart:** „Kälber“ sind Rotwildkälber, „Geißen“ sind Rehgeißen (Alt- und Schmalgeißen); „Hirsche der Klasse I“ ohne
-    Altersangabe. `none` außerhalb der gelesenen Fassung.
+    Altersangabe. Jährlingsböcke sind Rehböcke (Kitze und Geißen an ihrer Stelle erlaubt). Ob ein Jährlingsbock zu den Klassen
+    I bis III zählt, sagt der Text nicht: bei diesen Vertauschungen `offen`. `none` außerhalb der gelesenen Fassung.
     @key p56/abs3f -/
-def ersatzErlaubt (d : Datum) (geplant erlegt : Stueck) : Option Bool :=
+def ersatzErlaubt (d : Datum) (geplant erlegt : Stueck) : Option Wertung :=
   if ¬ inFassung d then none
   else some <|
     match geplant, erlegt with
-    | .rotHirschI, .rotHirschIII _ | .rotHirschI, .rotKalb => true
-    | .rotHirschII, .rotHirschIII _ | .rotHirschII, .rotKalb | .rotHirschII, .rotHirschI => true
-    | .rotHirschIII false, .rotHirschIII true => true
-    | .rotAlttier, .rotSchmaltier | .rotAlttier, .rotKalb => true
+    | .rotHirschI, .rotHirschIII _ | .rotHirschI, .rotKalb => ja
+    | .rotHirschII, .rotHirschIII _ | .rotHirschII, .rotKalb | .rotHirschII, .rotHirschI => ja
+    | .rotHirschIII false, .rotHirschIII true => ja
+    | .rotAlttier, .rotSchmaltier | .rotAlttier, .rotKalb => ja
     | .rehBockI, .rehKitz | .rehBockI, .rehAltgeiss | .rehBockI, .rehSchmalgeiss | .rehBockI, .rehBockII
-    | .rehBockI, .rehBockIII => true
+    | .rehBockI, .rehBockIII => ja
     | .rehBockII, .rehKitz | .rehBockII, .rehAltgeiss | .rehBockII, .rehSchmalgeiss | .rehBockII, .rehBockI
-    | .rehBockII, .rehBockIII => true
-    | .rehBockIII, .rehKitz | .rehBockIII, .rehAltgeiss | .rehBockIII, .rehSchmalgeiss => true
-    | .rehAltgeiss, .rehSchmalgeiss => true
-    | _, _ => false
+    | .rehBockII, .rehBockIII => ja
+    | .rehBockIII, .rehKitz | .rehBockIII, .rehAltgeiss | .rehBockIII, .rehSchmalgeiss => ja
+    | .rehJaehrlingsbock, .rehKitz | .rehJaehrlingsbock, .rehAltgeiss | .rehJaehrlingsbock, .rehSchmalgeiss => ja
+    | .rehBockI, .rehJaehrlingsbock | .rehBockII, .rehJaehrlingsbock => offen
+    | .rehJaehrlingsbock, .rehBockI | .rehJaehrlingsbock, .rehBockII | .rehJaehrlingsbock, .rehBockIII => offen
+    | .rehAltgeiss, .rehSchmalgeiss => ja
+    | _, _ => nein
 
 /-- § 56 Abs 3a Satz 2: Fällt der Tag des Abschusses in den Zeitraum 1. März bis 30. September? -/
 def imFruehjahrsfenster (d : Datum) : Bool := decide (3 ≤ d.monat ∧ d.monat ≤ 9)
 
 /-- § 56 Abs 3a: Darf ein Abschuss von Auer- oder Birkwild freigegeben werden? `hahn` (nur Hahnen), `zaehlung` (nachweisliche Zählung),
     `bestandAusreichend`; für den Zeitraum 1. März bis 30. September darf der Bezirk mit `bisher + neu` Stück höchstens ein Prozent der
-    jährlichen Gesamtsterblichkeit `sterblichkeit` erreichen. **Lesart:** „1%“ wird ohne Rundung verglichen.
+    jährlichen Gesamtsterblichkeit `sterblichkeit` erreichen. **Lesart:** „1%“ wird ohne Rundung verglichen. `none` außerhalb der
+    gelesenen Fassung.
     @key p56/abs3a -/
 def raufusshahnFreigabe (hahn zaehlung : Bool) (bestandAusreichend : Wertung) (abschussTag : Datum)
-    (bisher neu sterblichkeit : Nat) : Wertung :=
-  und (ofBool (hahn && zaehlung && (¬ imFruehjahrsfenster abschussTag || decide (100 * (bisher + neu) ≤ sterblichkeit))))
-    bestandAusreichend
+    (bisher neu sterblichkeit : Nat) : Option Wertung :=
+  if ¬ inFassung abschussTag then none
+  else some (und (ofBool (hahn && zaehlung &&
+    (¬ imFruehjahrsfenster abschussTag || decide (100 * (bisher + neu) ≤ sterblichkeit)))) bestandAusreichend)
 
 /-- Kalendertag `n` Werktage nach `d`, wenn auch der Samstag Werktag ist (`samstag = true`) oder nicht. Sonntage und die Feiertage der
     Liste `feiertage` zählen nie. `rest` begrenzt die Suche. -/
@@ -253,33 +265,39 @@ example : planArt ⟨2026, 7, 7⟩ true .rehKitz = some .mindest := by decide +k
 
 /-- Die Vertauschung ist gerichtet: Statt eines Hirschen der Klasse II darf ein Klasse-I-Hirsch erlegt werden, nicht umgekehrt. -/
 theorem ersatz_nicht_umkehrbar :
-    ersatzErlaubt ⟨2026, 10, 1⟩ .rotHirschII .rotHirschI = some true ∧
-    ersatzErlaubt ⟨2026, 10, 1⟩ .rotHirschI .rotHirschII = some false := by decide +kernel
+    ersatzErlaubt ⟨2026, 10, 1⟩ .rotHirschII .rotHirschI = some ja ∧
+    ersatzErlaubt ⟨2026, 10, 1⟩ .rotHirschI .rotHirschII = some nein := by decide +kernel
 
-example : ersatzErlaubt ⟨2026, 10, 1⟩ .rehBockIII .rehBockI = some false := by decide +kernel
-example : ersatzErlaubt ⟨2026, 10, 1⟩ .rotAlttier .rotKalb = some true := by decide +kernel
+example : ersatzErlaubt ⟨2026, 10, 1⟩ .rehBockIII .rehBockI = some nein := by decide +kernel
+example : ersatzErlaubt ⟨2026, 10, 1⟩ .rotAlttier .rotKalb = some ja := by decide +kernel
+example : ersatzErlaubt ⟨2026, 10, 1⟩ .rehJaehrlingsbock .rehKitz = some ja := by decide +kernel
+example : ersatzErlaubt ⟨2026, 10, 1⟩ .rehBockI .rehJaehrlingsbock = some offen := by decide +kernel
+example : erfuellt ⟨2026, 10, 1⟩ false (.rotHirschIII true) 2 3 = some true := by decide +kernel
 
 /-- Die Ein-Prozent-Grenze: bei 200 Stück Sterblichkeit sind im Fenster zwei Stück möglich, das dritte nicht. -/
 theorem ein_prozent_grenze :
-    raufusshahnFreigabe true true ja ⟨2026, 9, 30⟩ 1 1 200 = ja ∧
-    raufusshahnFreigabe true true ja ⟨2026, 9, 30⟩ 2 1 200 = nein ∧
-    raufusshahnFreigabe true true ja ⟨2026, 10, 1⟩ 2 1 200 = ja := by decide
+    raufusshahnFreigabe true true ja ⟨2026, 9, 30⟩ 1 1 200 = some ja ∧
+    raufusshahnFreigabe true true ja ⟨2026, 9, 30⟩ 2 1 200 = some nein ∧
+    raufusshahnFreigabe true true ja ⟨2026, 10, 1⟩ 2 1 200 = some ja ∧
+    raufusshahnFreigabe true true ja ⟨2027, 4, 1⟩ 0 1 200 = none := by decide +kernel
 
 /-- Ohne Zählung oder für eine Henne gibt es keine Freigabe, gleich wie der Bestand beurteilt wird. -/
-theorem freigabe_braucht_hahn_und_zaehlung (b : Wertung) (d : Datum) (x y z : Nat) :
-    raufusshahnFreigabe false true b d x y z = nein ∧ raufusshahnFreigabe true false b d x y z = nein := by
-  simp [raufusshahnFreigabe, ofBool, und]
+theorem freigabe_braucht_hahn_und_zaehlung (b : Wertung) (d : Datum) (x y z : Nat) (h : inFassung d = true) :
+    raufusshahnFreigabe false true b d x y z = some nein ∧ raufusshahnFreigabe true false b d x y z = some nein := by
+  simp [raufusshahnFreigabe, h, ofBool, und]
 
-example : raufusshahnFreigabe false true offen ⟨2026, 5, 1⟩ 0 1 500 = nein := by decide
+example : raufusshahnFreigabe false true offen ⟨2027, 3, 1⟩ 0 1 500 = some nein :=
+  (freigabe_braucht_hahn_und_zaehlung offen ⟨2027, 3, 1⟩ 0 1 500 (by decide +kernel)).1
 
-/-- Erlegt am Freitag, 23. Oktober 2026: Der siebente Werktag ist mit Samstagen der 31. Oktober (ein Samstag); ohne Samstage fällt der
-    Nationalfeiertag heraus und es ist der 4. November. Dazwischen ist offen. -/
+/-- Erlegt am Freitag, 23. Oktober 2026 (Montag, 26., ist Feiertag): Der siebente Werktag ist mit Samstagen Montag, 2. November, ohne
+    Samstage Mittwoch, 4. November. Bis zum 2. ja, am 3. und 4. offen, danach nein. -/
 theorem meldung_beispiel :
-    meldungRechtzeitig ⟨2026, 10, 23⟩ ⟨2026, 10, 31⟩ [⟨2026, 10, 26⟩, ⟨2026, 11, 1⟩] = some ja ∧
+    meldungRechtzeitig ⟨2026, 10, 23⟩ ⟨2026, 11, 2⟩ [⟨2026, 10, 26⟩, ⟨2026, 11, 1⟩] = some ja ∧
+    meldungRechtzeitig ⟨2026, 10, 23⟩ ⟨2026, 11, 4⟩ [⟨2026, 10, 26⟩, ⟨2026, 11, 1⟩] = some offen ∧
     meldungRechtzeitig ⟨2026, 10, 23⟩ ⟨2026, 11, 3⟩ [⟨2026, 10, 26⟩, ⟨2026, 11, 1⟩] = some offen ∧
     meldungRechtzeitig ⟨2026, 10, 23⟩ ⟨2026, 11, 5⟩ [⟨2026, 10, 26⟩, ⟨2026, 11, 1⟩] = some nein := by decide +kernel
 
-/-- Nach der Erfüllung wird Fallwild nicht mehr angerechnet. -/
+/-- Ausgewiesen (entfaltet nur die Definition): Nach der Erfüllung wird Fallwild nicht mehr angerechnet. -/
 theorem fallwild_nach_erfuellung : fallwildAngerechnet true = false ∧ fallwildAngerechnet false = true := by decide
 
 /-- Die Pachtauflösung gibt es nur bei verpachteter Jagd, den Ersatzabschuss nur bei nichtverpachteter Eigenjagd. -/
