@@ -143,11 +143,8 @@ def nachP71Abs2 (e : Entscheidung) : Bool :=
 def behoerdenfrist : Antrag → Dauer
   | .suspendierung => .tage 2
   | .ansuchen => .monate 3
-  | .widerspruch s =>
-    if aufsteigenOderHaeuslich s then .wochen 2
-    else match s with
-      | .schule e => if nachP71Abs2 e then .wochen 3 else .monate 3
-      | .haeuslicherUnterricht => .wochen 2
+  | .widerspruch .haeuslicherUnterricht => .wochen 2
+  | .widerspruch (.schule e) => if aufsteigenOderHaeuslich (.schule e) then .wochen 2 else if nachP71Abs2 e then .wochen 3 else .monate 3
 
 /-- Abs 5 Satz 3 und 4: Wie lange das Verwaltungsgericht Zeit hat, ab dem Tag, an dem es die Beschwerde von der Behörde bekommt.
     * @key 10009600/p73/abs5/satz3

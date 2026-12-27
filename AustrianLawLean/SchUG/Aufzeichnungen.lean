@@ -173,6 +173,11 @@ theorem protokolle_drei_jahre :
     nochAufzubewahren (.protokoll .andere 2026) ⟨2028, 12, 31⟩ = .ja ∧ nochAufzubewahren (.protokoll .andere 2026) ⟨2029, 1, 1⟩ = .offen ∧ nochAufzubewahren (.protokoll .andere 2026) ⟨2030, 1, 1⟩ = .nein ∧
     nochAufzubewahren (.sitzung 2026) ⟨2028, 12, 31⟩ = .ja ∧ nochAufzubewahren (.klassenbuch ⟨2027, 9, 5⟩) ⟨2030, 9, 5⟩ = .ja ∧ nochAufzubewahren (.klassenbuch ⟨2027, 9, 5⟩) ⟨2030, 9, 6⟩ = .nein := by decide +kernel
 
+/-- **Die beiden Lesarten:** Bei Protokollen und Beilagen liegen sie ein Jahr auseinander, beim Klassenbuch und bei einem beendeten Beschluss steht der Tag fest. -/
+theorem aufbewahrung_lesarten :
+    aufbewahrenBis (.protokoll .andere 2026) = some (⟨2028, 12, 31⟩, ⟨2029, 12, 31⟩) ∧ aufbewahrenBis (.beilage 2026) = some (⟨2028, 12, 31⟩, ⟨2029, 12, 31⟩) ∧
+    aufbewahrenBis (.klassenbuch ⟨2027, 9, 5⟩) = some (⟨2030, 9, 5⟩, ⟨2030, 9, 5⟩) ∧ aufbewahrenBis (.dauerbeschluss (some ⟨2027, 6, 30⟩)) = some (⟨2030, 6, 30⟩, ⟨2030, 6, 30⟩) := by decide +kernel
+
 /-- **Ein Beschluss, der noch gilt,** muss nachlesbar bleiben, egal wie alt er ist. Endet er am 30. Juni 2027, bleibt das Protokoll bis 30. Juni 2030. -/
 theorem beschluss_solange_er_gilt (heute : Datum) :
     nochAufzubewahren (.dauerbeschluss none) heute = .ja ∧ nochAufzubewahren (.dauerbeschluss (some ⟨2027, 6, 30⟩)) ⟨2030, 6, 30⟩ = .ja ∧

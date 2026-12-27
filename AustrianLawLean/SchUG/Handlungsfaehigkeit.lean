@@ -253,8 +253,9 @@ theorem eltern_gehen_vor :
 theorem schulentscheidung_empfaenger :
     empfaenger false false false = ⟨false, true⟩ ∧ empfaenger false true false = ⟨true, false⟩ ∧ empfaenger false true true = ⟨true, true⟩ ∧ empfaenger true false true = ⟨true, false⟩ := by decide
 
-/-- Beginnt das Schuljahr am Montag, 7. September 2026, können die Eltern das bis 21. September verlangen. -/
-theorem verlangen_beispiel : verlangenBis ⟨2026, 9, 7⟩ = .am (Datum.toTag ⟨2026, 9, 21⟩) := by decide +kernel
+/-- Beginnt das Schuljahr am Montag, 7. September 2026, können die Eltern das bis 21. September verlangen, bei einem Beginn am Dienstag bis 22. September. -/
+theorem verlangen_beispiel :
+    verlangenBis ⟨2026, 9, 7⟩ = .am (Datum.toTag ⟨2026, 9, 21⟩) ∧ verlangenBis ⟨2026, 9, 8⟩ = .am (Datum.toTag ⟨2026, 9, 22⟩) := by decide +kernel
 
 /-- **Eine App ist keine Zustellung:** Eine private App genügt nicht, das Bildungsportal auch nicht. Bringt das Kind die Entscheidung mit, müssen die Eltern den Empfang schriftlich bestätigen. -/
 theorem app_ist_keine_zustellung :
