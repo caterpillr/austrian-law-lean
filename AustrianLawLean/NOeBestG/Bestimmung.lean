@@ -26,12 +26,15 @@ Willen des oder der Verstorbenen mangels Kostendeckung nicht nachgekommen werden
 
 ## Rechtsprechung
 
-Zu diesem Gesetz wurde keine Entscheidung ausgewertet. Für den Ort ohne Willenserklärung gilt, was der OGH in RS0009719
+VwGH 23. 9. 2026, Ro 2023/11/0017 (ECLI:AT:VWGH:2026:RO2023110017.J00), Rz 39: § 17 Abs 2 hat ausschließlich die
+ausnahmsweise Beisetzung oder Aufbewahrung einzelner Urnen oder Aschenkapseln im Blick; `urneBewilligungW` ist nur für diesen
+Fall gemeint (`NOeBestG.Anlagen`). Für den Ort ohne Willenserklärung gilt, was der OGH in RS0009719
 sagt (`Bestattung.Uebersicht`).
 
 ## Nicht modelliert
 
-* Die Überführung (§ 18), die Ausgrabung (§ 19, siehe `NOeBestG.Grab`) und die Ausfolgung der Urne (§ 17 Abs 4).
+* Die Überführung (§ 18) und die Ausfolgung der Urne (§ 17 Abs 4) stehen in `NOeBestG.Ueberfuehrung`, die Ausgrabung
+  (§ 19) in `NOeBestG.Grab`.
 * § 16 Abs 8: „Die Entnahme einer kleinen symbolischen Menge an Leichenasche aus der Urne oder Aschenkapsel und Übergabe an
   die nahen Angehörigen gemäß § 11 Abs. 3 ist zulässig.“ Eine Rechenregel nennt der Satz nicht (keine Funktion).
 * Eine Mindestzeit vor der Bestattung nennt weder das Gesetz noch eine gefundene Verordnung (Negativbefund).

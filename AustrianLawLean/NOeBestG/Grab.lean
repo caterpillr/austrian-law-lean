@@ -86,11 +86,11 @@ nicht modelliert. § 30 gilt seit 1. Jänner 2015. § 44 Abs 2 führt die Rechte
 * § 30 Abs 3 Satz 2 (Einvernehmen mit Angehörigen und Berechtigten vor der Erklärung zum Ehrengrab).
 * § 29 Abs 1: die übrigen Erlöschensgründe des Benützungsrechts.
 * § 33 Abs 3 AVG (Tage des Postlaufs): `eingang` ist der Tag, der nach dem AVG zählt.
-* §§ 1 bis 10, §§ 12 bis 18 (Totenbeschau, Obduktion, Aufbahrung, Feuerbestattung, Urne, Überführung).
+* §§ 1 bis 10 (`NOeBestG.Totenbeschau`), §§ 13 bis 18 (`NOeBestG.Ueberfuehrung`), § 12 und § 17 Abs 2 (`NOeBestG.Bestimmung`).
 * § 11 Abs 1, 2 und 4 (Bestattungsfristen in `NOeBestG/Fristen.lean`; Rangfolge hier nur für den Eintritt).
-* § 19 Abs 5 und 7 (Auflagen, Bestattungsunternehmen), § 20 bis § 26 (Bestattungsanlagen), § 27 Abs 2 bis 4 (Mitbenützung,
-  Höchstbelag), § 29 Abs 3 bis 5 (Heimfall), § 31 und § 32 (Anzeigen, Grabdenkmal), § 33 Abs 2 bis 4, §§ 34 bis 39
-  (Gebühren).
+* § 19 Abs 5 und 7 (Auflagen, Bestattungsunternehmen), § 27 Abs 2 bis 4 (Mitbenützung). §§ 20 bis 25 stehen in
+  `NOeBestG.Anlagen`, § 26, § 29 Abs 3 bis 5, §§ 31 und 32 und § 33 Abs 3 und 4 in `NOeBestG.Grabstellen`, §§ 34 bis 39 in
+  `NOeBestG.Gebuehren`.
 -/
 
 -- Modultabelle: §§ 19, 27, 28, 29, 30, 33 NÖ Bestattungsgesetz 2007 (Grabrecht) | `erdgrab_ende`, `eintritt_frist`, `mahnung_jahreswechsel`
