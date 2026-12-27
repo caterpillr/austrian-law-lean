@@ -260,3 +260,7 @@ Die Überlebenden: In `Ablaufhemmung` 15 statt 14 Tage in der Bedingung und `≤
 Karfreitags-Wertung (das Ergebnis nimmt ohnehin das späte Ende). In `Antritt2` Monat 0 statt 1 bei der Tageszählung, die
 Karfreitags-Wertung der zwei Rückwärtsfristen und 4 statt 3 Monate als Eingabe in `selbstantrittMoeglich` (beides erfüllt die
 Schwelle). In `Pflegeurlaub16` die Beschäftigungsmonate, die `motivErfolgreich` nicht liest.
+
+## Gate
+
+Volles Gate am 27. Dezember 2026 auf `95ccd50ef`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
