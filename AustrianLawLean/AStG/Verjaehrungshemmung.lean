@@ -295,8 +295,8 @@ theorem lesarten_unterscheiden_fortlauf (jahre : Nat) (beginn : Datum) (s : Schl
   · exact Nat.lt_add_of_pos_right (Nat.sub_pos_of_lt (Nat.lt_succ_of_le hg))
 
 /-- Hilfssatz: Wer später beginnt, dessen Jahresfrist endet nicht früher. -/
-theorem endeNach_mono (jahre : Nat) (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (ha0 : 2000 ≤ a.jahr)
-    (hb0 : 2000 ≤ b.jahr) (h : a.toTag ≤ b.toTag) :
+theorem endeNach_mono (jahre : Nat) (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (ha0 : 1600 ≤ a.jahr)
+    (hb0 : 1600 ≤ b.jahr) (h : a.toTag ≤ b.toTag) :
     ABGB.Verjaehrung.endeNach jahre a ≤ ABGB.Verjaehrung.endeNach jahre b := by
   rcases Nat.eq_or_lt_of_le h with heq | hlt
   · rw [Datum.toTag_inj a b ha hb ha0 hb0 heq]; exact Nat.le_refl _
@@ -304,7 +304,7 @@ theorem endeNach_mono (jahre : Nat) (a b : Datum) (ha : a.gueltig = true) (hb : 
     exact Datum.plusMonate_mono a b (12 * jahre) ha hb ha0 ((Datum.le_iff_schluessel a b ha hb).2 (Nat.le_of_lt hl))
 
 /-- Hilfssatz: Eine Hemmung verkürzt die Frist nie. -/
-theorem endeMitHemmung_nie_frueher (jahre : Nat) (beginn : Datum) (von bis : Tag) (hg : beginn.gueltig = true) (h0 : 2000 ≤ beginn.jahr) :
+theorem endeMitHemmung_nie_frueher (jahre : Nat) (beginn : Datum) (von bis : Tag) (hg : beginn.gueltig = true) (h0 : 1600 ≤ beginn.jahr) :
     ABGB.Verjaehrung.endeNach jahre beginn ≤ endeMitHemmung jahre beginn von bis := by
   cases hw : wirkung jahre beginn von bis
   · rw [anfangshemmung_ende _ _ _ _ hw]
@@ -321,7 +321,7 @@ theorem endeMitHemmung_nie_frueher (jahre : Nat) (beginn : Datum) (von bis : Tag
   · rw [keine_wirkung_ende _ _ _ _ hw]; exact Nat.le_refl _
 
 /-- Hilfssatz: Dauert die Hemmung länger, endet die Frist nicht früher. -/
-theorem endeMitHemmung_mono (jahre : Nat) (beginn : Datum) (von bis bis' : Tag) (hg : beginn.gueltig = true) (h0 : 2000 ≤ beginn.jahr)
+theorem endeMitHemmung_mono (jahre : Nat) (beginn : Datum) (von bis bis' : Tag) (hg : beginn.gueltig = true) (h0 : 1600 ≤ beginn.jahr)
     (h : bis ≤ bis') : endeMitHemmung jahre beginn von bis ≤ endeMitHemmung jahre beginn von bis' := by
   cases hw : wirkung jahre beginn von bis
   · have hw' : wirkung jahre beginn von bis' = .anfang := by
@@ -347,9 +347,9 @@ theorem endeMitHemmung_mono (jahre : Nat) (beginn : Datum) (von bis bis' : Tag) 
   · rw [keine_wirkung_ende _ _ _ _ hw]
     exact endeMitHemmung_nie_frueher jahre beginn von bis' hg h0
 
-/-- **Satz (Reihenfolge):** Für jede Frist (Beginn ab 2000) endet die Verjährung ohne gehörige Fortsetzung nach der strengen Lesart nie später
+/-- **Satz (Reihenfolge):** Für jede Frist (Beginn ab 1600) endet die Verjährung ohne gehörige Fortsetzung nach der strengen Lesart nie später
     als nach der Lesart ab Einbringen, und nach dieser nie später als bei gehöriger Fortsetzung. -/
-theorem lesarten_geordnet (jahre : Nat) (beginn : Datum) (s : Schlichtung) (hg : beginn.gueltig = true) (h0 : 2000 ≤ beginn.jahr) :
+theorem lesarten_geordnet (jahre : Nat) (beginn : Datum) (s : Schlichtung) (hg : beginn.gueltig = true) (h0 : 1600 ≤ beginn.jahr) :
     endeNachLesart .kumulativ false jahre beginn s ≤ endeNachLesart .abEinbringen false jahre beginn s ∧
     endeNachLesart .abEinbringen false jahre beginn s ≤ endeNachLesart .kumulativ true jahre beginn s := by
   cases hz : s.zustaendigeStelle
@@ -391,7 +391,7 @@ theorem spanne_verfeinert (a b a' b' tag : Tag) (h1 : a ≤ a') (h2 : a' ≤ b')
 
 /-- **Satz (Monotonie):** Entscheidet man, ob das Verfahren gehörig fortgesetzt wurde, verfeinert sich die Antwort, ob die Klage rechtzeitig ist. -/
 theorem nicht_verjaehrt_monoton (jahre : Nat) (beginn : Datum) (s : Schlichtung) (tag : Datum) (hg : beginn.gueltig = true)
-    (h0 : 2000 ≤ beginn.jahr) : Monoton (fun w : Wertung => nichtVerjaehrt jahre beginn { s with gehoerigeFortsetzung := w } tag) := by
+    (h0 : 1600 ≤ beginn.jahr) : Monoton (fun w : Wertung => nichtVerjaehrt jahre beginn { s with gehoerigeFortsetzung := w } tag) := by
   intro w w' h
   show Wertung.Verfeinert _ _
   rcases h with rfl | rfl

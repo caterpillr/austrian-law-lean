@@ -175,7 +175,7 @@ theorem rekursfrist_grundbuch :
       rekursRechtzeitig123 (.eigeneZustellung .inland (some ⟨2024, 2, 1⟩)) ⟨2024, 3, 4⟩ false false = .ja ∧
       rekursRechtzeitig123 (.eigeneZustellung .inland (some ⟨2024, 2, 1⟩)) ⟨2024, 3, 5⟩ false false = .nein ∧
       verspaeteterRekurs123 .nein = .zurueckweisenInErsterInstanz ∧ neuesVorbringenBeachtlich122 true false = .nein := by
-  decide
+  decide +kernel
 
 open GBG.Bereinigung GBG.Loeschungsverfahren in
 /-- **Frage:** Im Grundbuch meines Hauses steht noch ein uraltes Pfandrecht über einen kleinen Betrag. Wie werde ich so ein gegenstandsloses Recht los?

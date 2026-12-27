@@ -81,8 +81,8 @@ Wortlaut von § 100 Abs 7 LAG keine Hinweis-Ausnahme (Satz 1 ist wortgleich; Sat
   2. 1. 2029, am 3. 1. ist der Anspruch verjährt, wenn der Betrieb hingewiesen hat, sonst ist es `offen` (Lesart zum freien letzten Tag, Annahme 3). Eine Karenz
   verlängert die Frist um ihre Dauer.
 * **Rechnerischer Ablauf allgemein (`karenz_nie_frueher`, `ablauf_tage`):** Dieser Befund und die Sätze zu `rechnerischAbgelaufen` meinen mit
-  ‚verjährt‘ nur, dass der letzte Tag der Frist rechnerisch vorbei ist; ein freier letzter Tag und eine Hemmung sind darin nicht enthalten. Für jedes gültige Ende des Urlaubsjahres ab 2000 und jeden
-  gültigen Stichtag (für `ablauf_tage` ab 2000) im Modell: Eine längere Karenz lässt den Anspruch nie früher verjähren (das sagt schon der Wortlaut: die Frist „verlängert sich“);
+  ‚verjährt‘ nur, dass der letzte Tag der Frist rechnerisch vorbei ist; ein freier letzter Tag und eine Hemmung sind darin nicht enthalten. Für jedes gültige Ende des Urlaubsjahres ab 1600 und jeden
+  gültigen Stichtag (für `ablauf_tage` ab 1600) im Modell: Eine längere Karenz lässt den Anspruch nie früher verjähren (das sagt schon der Wortlaut: die Frist „verlängert sich“);
   ohne Karenz ist der Anspruch bis 730 Tage nach dem Ende des Urlaubsjahres nie verjährt und ab dem 732. Tag immer; am 731. Tag kommen beide Ausgänge
   vor (`ablauf_tag_731`: verjährt bei Ende 31. 12. 2025, nicht verjährt bei Ende 31. 12. 2026, dessen Frist den 29. 2. 2028 umfasst). Verjährt
   bleibt verjährt (`abgelaufen_bleibt`, Hilfssatz). Das folgt aus der Monatsrechnung in `Grundlagen.Datum` (`Grundlagen.Datum.plusMonate_mono_monate`,
@@ -276,19 +276,19 @@ theorem ablauf_grenzen :
     rechnerischAbgelaufen ⟨2024, 2, 29⟩ ⟨2026, 2, 28⟩ 0 = false ∧ rechnerischAbgelaufen ⟨2024, 2, 29⟩ ⟨2026, 3, 1⟩ 0 = true := by decide
 
 /-- Befund (§ 100 Abs 7): Eine Karenz verlängert die Frist, kürzt sie nie: am Tag nach Ablauf der Zweijahresfrist ist der Anspruch ohne Karenz verjährt,
-    mit sechs Monaten Karenz nicht (Beispiel 31. 12. 2026; allgemein für jedes Ende des Urlaubsjahres ab 2000 und jeden gültigen Stichtag:
+    mit sechs Monaten Karenz nicht (Beispiel 31. 12. 2026; allgemein für jedes Ende des Urlaubsjahres ab 1600 und jeden gültigen Stichtag:
     `karenz_nie_frueher`). -/
 theorem karenz_verlaengert :
     rechnerischAbgelaufen ⟨2026, 12, 31⟩ ⟨2029, 1, 1⟩ 0 = true ∧ rechnerischAbgelaufen ⟨2026, 12, 31⟩ ⟨2029, 1, 1⟩ 6 = false := by decide
 
 /-- Hilfssatz (ausgewiesen: Übersetzung von `rechnerischAbgelaufen` in Tageszahlen): Für ein gültiges Ende des Urlaubsjahres und einen gültigen
-    Stichtag, beide ab 2000, ist die Frist genau dann rechnerisch abgelaufen, wenn der Stichtag eine größere Tageszahl hat als das rechnerische
+    Stichtag, beide ab 1600, ist die Frist genau dann rechnerisch abgelaufen, wenn der Stichtag eine größere Tageszahl hat als das rechnerische
     Ende der Frist (`Grundlagen.Datum.toTag_lt` und `Grundlagen.Datum.lt_of_toTag_lt`). -/
-theorem rechnerisch_abgelaufen_gdw (ende stichtag : Datum) (k : Nat) (he : ende.gueltig = true) (he2 : 2000 ≤ ende.jahr)
-    (hs : stichtag.gueltig = true) (hs2 : 2000 ≤ stichtag.jahr) :
+theorem rechnerisch_abgelaufen_gdw (ende stichtag : Datum) (k : Nat) (he : ende.gueltig = true) (he2 : 1600 ≤ ende.jahr)
+    (hs : stichtag.gueltig = true) (hs2 : 1600 ≤ stichtag.jahr) :
     rechnerischAbgelaufen ende stichtag k = true ↔ Datum.toTag (ende.plusMonate (24 + k)) < Datum.toTag stichtag := by
   have hk := (Datum.plusMonate_klemmt ende (24 + k) he).1
-  have hj : 2000 ≤ (ende.plusMonate (24 + k)).jahr := by simp only [Datum.plusMonate]; omega
+  have hj : 1600 ≤ (ende.plusMonate (24 + k)).jahr := by simp only [Datum.plusMonate]; omega
   constructor
   · intro h
     exact Datum.toTag_lt _ _ hk hs hj h
@@ -304,10 +304,10 @@ theorem rechnerisch_abgelaufen_gdw (ende stichtag : Datum) (k : Nat) (he : ende.
     `Grundlagen.Datum.plusMonate_mono_monate` auf `rechnerischAbgelaufen`: Weil das Gesetz die Karenz als Verlängerung der Frist anordnet, ist er die
     Monotonie der Monatsrechnung, keine eigene Wertung. -/
 theorem karenz_nie_frueher (ende stichtag : Datum) (k k' : Nat) (hk : k ≤ k') (he : ende.gueltig = true)
-    (he2 : 2000 ≤ ende.jahr) (hs : stichtag.gueltig = true) (h : rechnerischAbgelaufen ende stichtag k' = true) :
+    (he2 : 1600 ≤ ende.jahr) (hs : stichtag.gueltig = true) (h : rechnerischAbgelaufen ende stichtag k' = true) :
     rechnerischAbgelaufen ende stichtag k = true := by
-  have hj : 2000 ≤ (ende.plusMonate (24 + k')).jahr := by simp only [Datum.plusMonate]; omega
-  have hs2 : 2000 ≤ stichtag.jahr := by
+  have hj : 1600 ≤ (ende.plusMonate (24 + k')).jahr := by simp only [Datum.plusMonate]; omega
+  have hs2 : 1600 ≤ stichtag.jahr := by
     unfold rechnerischAbgelaufen Datum.lt at h
     simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h
     omega
@@ -334,13 +334,13 @@ example : rechnerischAbgelaufen ⟨2026, 12, 31⟩ ⟨2030, 3, 15⟩ 0 = true :=
   abgelaufen_bleibt _ ⟨2029, 1, 1⟩ _ 0 (by decide) (by decide)
 
 /-- **Befund (§ 100 Abs 7, allgemein, ohne Karenz): Die Verjährung tritt am 731. oder 732. Tag nach dem Ende des Urlaubsjahres ein.** Für jedes
-    gültige Ende des Urlaubsjahres und jeden gültigen Stichtag, beide ab 2000: Liegt der Stichtag höchstens 730 Tage nach dem Ende, ist der
+    gültige Ende des Urlaubsjahres und jeden gültigen Stichtag, beide ab 1600: Liegt der Stichtag höchstens 730 Tage nach dem Ende, ist der
     Anspruch nicht verjährt; liegt er 732 Tage oder mehr danach, ist er verjährt. Grund: Zwei Jahre sind rechnerisch 730 oder 731 Tage
     (`Grundlagen.Datum.zwei_jahre_laenge`). Am 731. Tag kommen beide Ausgänge vor (`ablauf_tag_731`).
     Gilt im Modell, also mit der Lesart der Fristberechnung (Annahme 3), die der Wortlaut nicht vorgibt; ob die Verjährung ohne Hinweis des
     Betriebs eintritt, sagt das Modell nicht, siehe Kopf. -/
-theorem ablauf_tage (ende stichtag : Datum) (he : ende.gueltig = true) (he2 : 2000 ≤ ende.jahr)
-    (hs : stichtag.gueltig = true) (hs2 : 2000 ≤ stichtag.jahr) :
+theorem ablauf_tage (ende stichtag : Datum) (he : ende.gueltig = true) (he2 : 1600 ≤ ende.jahr)
+    (hs : stichtag.gueltig = true) (hs2 : 1600 ≤ stichtag.jahr) :
     (Datum.toTag stichtag ≤ Datum.toTag ende + 730 → rechnerischAbgelaufen ende stichtag 0 = false) ∧
     (Datum.toTag ende + 732 ≤ Datum.toTag stichtag → rechnerischAbgelaufen ende stichtag 0 = true) := by
   have hz := Datum.zwei_jahre_laenge ende he he2

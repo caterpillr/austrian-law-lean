@@ -165,7 +165,8 @@ inductive Ursache where
   deriving DecidableEq, Repr
 
 /-- Dauer des Anspruchs auf volles Entgelt bei Krankheit in Wochen (§ 2 Abs 1 Satz 1 und 2): 6
-    Wochen, 8 Wochen ab einem vollendeten Jahr, 10 ab 15 Jahren, 12 ab 25 Jahren. -/
+    Wochen, 8 Wochen ab einem vollendeten Jahr, 10 ab 15 Jahren, 12 ab 25 Jahren.
+@key 10008308/art1p2/abs1/satz1, 10008308/art1p2/abs1/satz2 -/
 def volleWochenKrankheit (dienstjahre : Nat) : Nat :=
   if 25 ≤ dienstjahre then 12
   else if 15 ≤ dienstjahre then 10
@@ -173,7 +174,8 @@ def volleWochenKrankheit (dienstjahre : Nat) : Nat :=
   else 6
 
 /-- Dauer des Anspruchs auf volles Entgelt bei Arbeitsunfall oder Berufskrankheit in Wochen
-    (§ 2 Abs 5 Satz 1 und 2): 8 Wochen, 10 Wochen ab 15 Jahren. -/
+    (§ 2 Abs 5 Satz 1 und 2): 8 Wochen, 10 Wochen ab 15 Jahren.
+@key 10008308/art1p2/abs5/satz1, 10008308/art1p2/abs5/satz2 -/
 def volleWochenUnfall (dienstjahre : Nat) : Nat :=
   if 15 ≤ dienstjahre then 10 else 8
 
@@ -184,7 +186,8 @@ def volleWochen (u : Ursache) (dienstjahre : Nat) : Nat :=
   | .arbeitsunfallOderBerufskrankheit => volleWochenUnfall dienstjahre
 
 /-- Wochen mit halbem Entgelt im Anschluss (§ 2 Abs 1 Satz 3: „weitere vier Wochen“); nur für
-    Krankheit angesetzt, siehe Annahmen im Dateikopf. -/
+    Krankheit angesetzt, siehe Annahmen im Dateikopf.
+@key 10008308/art1p2/abs1/satz3 -/
 def halbeWochen (u : Ursache) : Nat :=
   match u with
   | .krankheit => 4
@@ -215,7 +218,8 @@ def Anspruch.rang : Anspruch → Nat
 
 /-- Anspruch in der `n`-ten Woche (ab 1) des Krankenstands: Zählt man die schon verbrauchten Wochen
     dazu, besteht voller Anspruch bis zur Dauer nach § 2 Abs 1 oder 5, dann halber für die
-    weiteren vier Wochen, danach keiner (§ 2 Abs 1 und 4). Bei Selbstverschulden besteht keiner. -/
+    weiteren vier Wochen, danach keiner (§ 2 Abs 1 und 4). Bei Selbstverschulden besteht keiner.
+@key 10008308/art1p2/abs4, 10008308/art1p2/abs5/satz3 -/
 def anspruchInWoche (k : Krankenstand) (n : Nat) : Anspruch :=
   if k.selbstverschuldet then .keiner
   else if k.bereitsVerbraucht + n ≤ volleWochen k.ursache k.dienstjahre then .voll
@@ -225,13 +229,15 @@ def anspruchInWoche (k : Krankenstand) (n : Nat) : Anspruch :=
 
 /-- § 2 Abs 3: Dienstzeiten beim selben Arbeitgeber werden zusammengerechnet, wenn die
     Unterbrechung höchstens 60 Tage dauert und nicht durch Kündigung des Arbeitnehmers, Austritt
-    ohne wichtigen Grund oder vom Arbeitnehmer verschuldete Entlassung eingetreten ist. -/
+    ohne wichtigen Grund oder vom Arbeitnehmer verschuldete Entlassung eingetreten ist.
+@key 10008308/art1p2/abs3/satz1, 10008308/art1p2/abs3/satz2 -/
 def zusammenrechnung (unterbrechungTage : Nat) (vomArbeitnehmerVerursacht : Bool) : Bool :=
   decide (unterbrechungTage ≤ 60) && !vomArbeitnehmerVerursacht
 
 /-- § 3 Abs 4: Bei leistungsbezogenem Entgelt gilt der Durchschnitt der letzten 13 voll gearbeiteten
     Wochen (Wochenentgelte in Cent, jüngste zuerst; ausnahmsweise geleistete Arbeiten sind vorher
-    auszuscheiden). Ganzzahlig abgerundet. -/
+    auszuscheiden). Ganzzahlig abgerundet.
+@key 10008308/art1p3/abs4 -/
 def leistungsentgeltDurchschnitt (wochenentgelte : List Nat) : Nat :=
   let w := wochenentgelte.take 13
   if w.length = 0 then 0 else w.foldl (· + ·) 0 / w.length
@@ -273,7 +279,8 @@ inductive Fortzahlung where
 /-- § 5 EFZG: Der Anspruch bleibt bestehen bei Kündigung durch den Arbeitgeber während der
     Verhinderung, unberechtigter Entlassung, Austritt mit Verschulden des Arbeitgebers und
     einvernehmlicher Beendigung während oder im Hinblick auf die Verhinderung. Alles andere regelt
-    § 5 nicht. -/
+    § 5 nicht.
+@key 10008308/art1p5/t1, 10008308/art1p5/t1/satz1, 10008308/art1p5/t1/satz2 -/
 def fortzahlungNachEfzg : Beendigung → Fortzahlung
   | .kuendigungDurchArbeitgeber true => .bleibtBestehen
   | .entlassungOhneWichtigenGrund => .bleibtBestehen

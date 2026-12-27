@@ -20,7 +20,7 @@ Die Sätze betreffen § 6 Abs 1a („höchstens Spenden im Gesamtwert von“), A
 * **Grenze des Modells (Eingabe, die das Gesetz nicht vorsieht, `gesamtgrenze_beide_zuschlaege`):** § 6 Abs 1a Satz 2 betrifft neue Parteien, Satz 3 „bestehende“ Parteien. `Lage` kann beides zugleich setzen, und `gesamtgrenze` addiert dann das Doppelte und den Zuschlag je Wahl (für jede Zahl von Wahlen, `gesamtgrenze_beide_zuschlaege`); `gesamtgrenze_erstesAntreten` gilt auch dafür (Modellkombination).
   Ob das Gesetz einen solchen Fall überhaupt kennt, sagt es nicht; das Modell führt keine Unterscheidung ein (Eingabe nicht modelliert), und der Satz zeigt nur, was `gesamtgrenze` für diese Eingabe rechnet. Keine Aussage über die Rechtslage.
 * **Rückerstattung: 120 bis 123 Tage** (`rueckerstattung_laenge`): Unter der **Lesart** von `rueckerstattungBis` (rechnerisches Ende: Monatsfrist mit Klemmregel, ohne Verschiebung über freie Tage; das Gesetz ordnet keine Berechnung an, die Verschiebung auf den nächsten Werktag nach Art 5 EuFrÜb steht in `Spenden.rueckerstattungEnde`) endet die Frist von vier Monaten 120 bis 123 Tage nach dem Erhalt,
-  für gültige Daten ab dem Jahr 2000, aus `Datum.monate_laenge`. Beide Enden werden erreicht (`rueckerstattung_laenge_erreicht`). Wer später erhält, muss nicht früher zurückerstatten (`rueckerstattungBis_mono`).
+  für gültige Daten ab dem Jahr 1600, aus `Datum.monate_laenge`. Beide Enden werden erreicht (`rueckerstattung_laenge_erreicht`). Wer später erhält, muss nicht früher zurückerstatten (`rueckerstattungBis_mono`).
 * **Bagatellgrenze und Meldeschwelle für alle Beträge** (`bagatell_luecke_alle`): Für jeden Betrag über 150 Euro und bis 180 Euro fällt die Zuwendung nicht mehr unter lit h (bewiesen: `keineSpendeBagatell = false`) und liegt nicht über der Meldeschwelle 2026 (also keine Meldepflicht nach § 6 Abs 2); ebenso ist eine anonyme Spende über 150 bis 180 Euro nicht nach Z 8 verboten (valorisierte Schwelle 2026 von 180 Euro, Annahme).
   Voraussetzung: das Modell rechnet lit h mit 150 Euro (Wortlaut); ob lit h mitwächst, ist die offene Frage im Kopf von `Spenden` (Issue #153).
 
@@ -155,11 +155,11 @@ theorem gesamtgrenze_beide_zuschlaege (b : Betraege) (n : Nat) :
 theorem vier_monate_schranken : Datum.monateUntergrenze 4 = 120 ∧ Datum.monateObergrenze 4 = 123 := by
   decide
 
-/-- **§ 6 Abs 7 Satz 1, Lesart `rueckerstattungBis`:** Für jedes gültige Datum des Erhalts ab dem Jahr 2000 endet die Rückerstattungsfrist 120 bis 123 Tage danach (Monatsfrist mit Klemmregel, ohne Verschiebung über freie Tage). -/
-theorem rueckerstattung_laenge (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+/-- **§ 6 Abs 7 Satz 1, Lesart `rueckerstattungBis`:** Für jedes gültige Datum des Erhalts ab dem Jahr 1600 endet die Rückerstattungsfrist 120 bis 123 Tage danach (Monatsfrist mit Klemmregel, ohne Verschiebung über freie Tage). -/
+theorem rueckerstattung_laenge (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     Datum.toTag d + 120 ≤ Datum.toTag (rueckerstattungBis d) ∧
     Datum.toTag (rueckerstattungBis d) ≤ Datum.toTag d + 123 := by
-  have h := Datum.monate_laenge d 4 hd h2000
+  have h := Datum.monate_laenge d 4 hd h1600
   have h4 := vier_monate_schranken
   unfold rueckerstattungBis
   omega
@@ -172,9 +172,9 @@ theorem rueckerstattung_laenge_erreicht :
 
 /-- Wer später erhält, muss nicht früher zurückerstatten (aus `Datum.plusMonate_mono`; bei Klemmung kann das Ende gleich sein). -/
 theorem rueckerstattungBis_mono (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true)
-    (h2000 : 2000 ≤ a.jahr) (hle : Datum.le a b = true) :
+    (h1600 : 1600 ≤ a.jahr) (hle : Datum.le a b = true) :
     Datum.toTag (rueckerstattungBis a) ≤ Datum.toTag (rueckerstattungBis b) :=
-  Datum.plusMonate_mono a b 4 ha hb h2000 hle
+  Datum.plusMonate_mono a b 4 ha hb h1600 hle
 
 /-- **Für jeden Betrag zwischen 150 und 180 Euro (in Cent 15 001 bis 18 000):** keine Ausnahme nach lit h (`keineSpendeBagatell`), nicht über der Meldeschwelle 2026 und, bei anonymem Spender, kein Verbot nach Z 8.
     Voraussetzung: lit h mit 150 Euro gerechnet (Wortlaut; ob lit h mitwächst, ist offen, Issue #153). -/

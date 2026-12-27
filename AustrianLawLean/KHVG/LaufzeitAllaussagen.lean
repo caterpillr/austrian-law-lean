@@ -6,8 +6,8 @@ import AustrianLawLean.KHVG.Laufzeit
 Fassung: wie `KHVG/Laufzeit.lean` (RIS, geltende Fassung am 5. Dezember 2026, KHVG 1994, Gesetzesnummer 10012323: § 14 `NOR12154638`,
 § 14a `NOR40055764`, § 14b `NOR40088462`). Dieses Modul fügt **nur Sätze** hinzu und ändert keine Definition. Wortlaut der Bestimmungen,
 Lesarten (Issue #77) und Rechtsprechung stehen im Kopf von `KHVG/Laufzeit.lean`; hier wird nichts davon neu behauptet. Die Beispielsätze in
-`KHVG/Laufzeit.lean` prüfen einzelne Daten (`decide`); hier stehen Aussagen **für alle gültigen Daten ab dem Jahr 2000**
-(`Datum.gueltig`, `2000 ≤ jahr`, wie in `Grundlagen/Datum.lean`).
+`KHVG/Laufzeit.lean` prüfen einzelne Daten (`decide`); hier stehen Aussagen **für alle gültigen Daten ab dem Jahr 1600**
+(`Datum.gueltig`, `1600 ≤ jahr`, wie in `Grundlagen/Datum.lean`).
 
 ## Was bewiesen ist (Aussagen mit `∀`; Beispiele stehen bei den Sätzen und in den Fragen)
 
@@ -79,15 +79,15 @@ theorem plusMonate_eins_index (e : Datum) (he : e.gueltig = true) :
 /-- **Letzter Kündigungstag zum Ablauf, strengere Lesart (§ 14 Abs 2 Satz 1 KHVG; Lesart des Moduls `Laufzeit`).** Endet der Vertrag an
     einem Monatsersten (`ende.tag = 1`, 0 Uhr), ist die Kündigung genau dann rechtzeitig, wenn sie schriftlich ist und der
     Erklärungsmonat (gezählt als `12 * jahr + monat`) mindestens zwei Monate vor dem Ablaufmonat liegt. Für jedes gültige Ablauf- und
-    Erklärungsdatum ab 2000; die Monatsfrist ab der Erklärung klemmt dabei wie in `Datum.plusMonate`. -/
+    Erklärungsdatum ab 1600; die Monatsfrist ab der Erklärung klemmt dabei wie in `Datum.plusMonate`. -/
 theorem rechtzeitig_streng_gdw (ende e : Datum) (s : Bool) (hE : ende.gueltig = true) (hT : ende.tag = 1)
-    (hE2 : 2000 ≤ ende.jahr) (he : e.gueltig = true) (he2 : 2000 ≤ e.jahr) :
+    (hE2 : 1600 ≤ ende.jahr) (he : e.gueltig = true) (he2 : 1600 ≤ e.jahr) :
     kuendigungRechtzeitig ende e s = true ↔
       s = true ∧ 12 * e.jahr + e.monat + 2 ≤ 12 * ende.jahr + ende.monat := by
   obtain ⟨hi, hg, hp1⟩ := plusMonate_eins_index e he
   have hE' := hE
   simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hE'
-  have hp2 : 2000 ≤ (Grundlagen.Datum.plusMonate e 1).jahr := by
+  have hp2 : 1600 ≤ (Grundlagen.Datum.plusMonate e 1).jahr := by
     simp only [Grundlagen.Datum.plusMonate]; omega
   have hg' := hg
   simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hg'
@@ -105,7 +105,7 @@ theorem rechtzeitig_streng_gdw (ende e : Datum) (s : Bool) (hE : ende.gueltig = 
 /-- **Dasselbe für die mildere Gegenlesart (Issue #77):** zusätzlich zu den Erklärungen der strengeren Lesart ist die Kündigung am
     Monatsersten des Vormonats des Ablaufs rechtzeitig (`e.tag = 1` und Erklärungsmonat unmittelbar vor dem Ablaufmonat). -/
 theorem rechtzeitig_milde_gdw (ende e : Datum) (s : Bool) (hE : ende.gueltig = true) (hT : ende.tag = 1)
-    (hE2 : 2000 ≤ ende.jahr) (he : e.gueltig = true) (he2 : 2000 ≤ e.jahr) :
+    (hE2 : 1600 ≤ ende.jahr) (he : e.gueltig = true) (he2 : 1600 ≤ e.jahr) :
     kuendigungRechtzeitigMilde ende e s = true ↔
       s = true ∧ (12 * e.jahr + e.monat + 2 ≤ 12 * ende.jahr + ende.monat ∨
         (12 * e.jahr + e.monat + 1 = 12 * ende.jahr + ende.monat ∧ e.tag = 1)) := by
@@ -114,7 +114,7 @@ theorem rechtzeitig_milde_gdw (ende e : Datum) (s : Bool) (hE : ende.gueltig = t
   simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hE'
   have he' := he
   simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at he'
-  have hp2 : 2000 ≤ (Grundlagen.Datum.plusMonate e 1).jahr := by
+  have hp2 : 1600 ≤ (Grundlagen.Datum.plusMonate e 1).jahr := by
     simp only [Grundlagen.Datum.plusMonate]; omega
   have hg' := hg
   simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hg'
@@ -153,15 +153,15 @@ theorem rechtzeitig_milde_gdw (ende e : Datum) (s : Bool) (hE : ende.gueltig = t
     Tag `e`, der nicht nach `e'` liegt, für jedes Ablaufdatum (die Klemmregel kann zwei Erklärungstage auf dasselbe Fristende legen, aber nie
     umgekehrt). Folgt aus `Datum.plusMonate_mono`. -/
 theorem rechtzeitig_monoton (ende e e' : Datum) (s : Bool) (he : e.gueltig = true) (he' : e'.gueltig = true)
-    (h2000 : 2000 ≤ e.jahr) (hle : le e e' = true)
+    (h1600 : 1600 ≤ e.jahr) (hle : le e e' = true)
     (h : kuendigungRechtzeitig ende e' s = true) : kuendigungRechtzeitig ende e s = true := by
   simp only [kuendigungRechtzeitig, AVG.Fristen.plusMonate, Bool.and_eq_true, decide_eq_true_eq] at h ⊢
-  exact ⟨h.1, Nat.lt_of_le_of_lt (Grundlagen.Datum.plusMonate_mono e e' 1 he he' h2000 hle) h.2⟩
+  exact ⟨h.1, Nat.lt_of_le_of_lt (Grundlagen.Datum.plusMonate_mono e e' 1 he he' h1600 hle) h.2⟩
 
 /-! ## Länge der ersten Laufzeit (§ 14 Abs 1) und Kündigung zu ihrem Ablauf -/
 
 /-- Hilfssatz: Vom Monatsersten zum nächsten Monatsersten sind es so viele Tage, wie der Monat hat. -/
-theorem monatsende_tage (j m : Nat) (hj : 2000 ≤ j) (h1 : 1 ≤ m) (h2 : m ≤ 12) :
+theorem monatsende_tage (j m : Nat) (hj : 1600 ≤ j) (h1 : 1 ≤ m) (h2 : m ≤ 12) :
     Grundlagen.Datum.toTag (Grundlagen.Datum.plusMonate ⟨j, m, 1⟩ 1) =
       Grundlagen.Datum.toTag ⟨j, m, 1⟩ + Grundlagen.Datum.tageImMonat j m := by
   have hl := Grundlagen.Datum.tageImMonat_28_31 j m h1 h2
@@ -217,11 +217,11 @@ theorem ende_eq_plusMonate (b : Datum) (hb : b.gueltig = true) (ht : b.tag ≠ 1
     refine ⟨by omega, by omega, by omega⟩
 
 /-- **Beginn an einem Monatsersten (§ 14 Abs 1 Z 1 KHVG):** Das Ende der ersten Laufzeit liegt 365 oder 366 Tage nach dem Beginn
-    (eine Jahresfrist, `Datum.jahresfrist_laenge`). Für jedes gültige Beginndatum ab 2000. -/
-theorem laufzeit_monatserster (b : Datum) (hb : b.gueltig = true) (h2000 : 2000 ≤ b.jahr) (ht : b.tag = 1) :
+    (eine Jahresfrist, `Datum.jahresfrist_laenge`). Für jedes gültige Beginndatum ab 1600. -/
+theorem laufzeit_monatserster (b : Datum) (hb : b.gueltig = true) (h1600 : 1600 ≤ b.jahr) (ht : b.tag = 1) :
     Grundlagen.Datum.toTag b + 365 ≤ Grundlagen.Datum.toTag (ersteLaufzeitEnde b) ∧
     Grundlagen.Datum.toTag (ersteLaufzeitEnde b) ≤ Grundlagen.Datum.toTag b + 366 := by
-  have h := Grundlagen.Datum.jahresfrist_laenge b hb h2000
+  have h := Grundlagen.Datum.jahresfrist_laenge b hb h1600
   have hp : Grundlagen.Datum.plusJahre b 1 = ersteLaufzeitEnde b := by
     have hb' := hb
     simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hb'
@@ -236,8 +236,8 @@ theorem laufzeit_monatserster (b : Datum) (hb : b.gueltig = true) (h2000 : 2000 
 
 /-- **Beginn an einem anderen Tag (§ 14 Abs 1 Z 2 KHVG):** Das Ende der ersten Laufzeit liegt mindestens 366 und höchstens 396 Tage
     nach dem Beginn: ein Jahr (365 oder 366 Tage ab dem Monatsersten des Beginnmonats plus die Tage bis zum nächsten Monatsersten, die
-    auf den Monat des Beginns entfallen) abzüglich der Tage vom Monatsersten bis zum Beginn. Für jedes gültige Beginndatum ab 2000. -/
-theorem laufzeit_sonst (b : Datum) (hb : b.gueltig = true) (h2000 : 2000 ≤ b.jahr) (ht : b.tag ≠ 1) :
+    auf den Monat des Beginns entfallen) abzüglich der Tage vom Monatsersten bis zum Beginn. Für jedes gültige Beginndatum ab 1600. -/
+theorem laufzeit_sonst (b : Datum) (hb : b.gueltig = true) (h1600 : 1600 ≤ b.jahr) (ht : b.tag ≠ 1) :
     Grundlagen.Datum.toTag b + 366 ≤ Grundlagen.Datum.toTag (ersteLaufzeitEnde b) ∧
     Grundlagen.Datum.toTag (ersteLaufzeitEnde b) ≤ Grundlagen.Datum.toTag b + 396 := by
   have hb' := hb
@@ -246,8 +246,8 @@ theorem laufzeit_sonst (b : Datum) (hb : b.gueltig = true) (h2000 : 2000 ≤ b.j
     have := Grundlagen.Datum.tageImMonat_pos b.jahr b.monat (by omega) (by omega)
     simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq]; omega
   rw [ende_eq_plusMonate b hb ht]
-  have h12 := Grundlagen.Datum.plusMonate_zwoelf_mehr ⟨b.jahr, b.monat, 1⟩ 1 hu h2000
-  have h1 := monatsende_tage b.jahr b.monat h2000 (by omega) (by omega)
+  have h12 := Grundlagen.Datum.plusMonate_zwoelf_mehr ⟨b.jahr, b.monat, 1⟩ 1 hu h1600
+  have h1 := monatsende_tage b.jahr b.monat h1600 (by omega) (by omega)
   have hl := Grundlagen.Datum.tageImMonat_28_31 b.jahr b.monat (by omega) (by omega)
   have htb : Grundlagen.Datum.toTag b = Grundlagen.Datum.toTag ⟨b.jahr, b.monat, 1⟩ + (b.tag - 1) := by
     simp only [Grundlagen.Datum.toTag]; omega
@@ -283,13 +283,13 @@ theorem ende_index (b : Datum) (hb : b.gueltig = true) :
 
 
 
-/-- **Wann endet die Kündigungsfrist zum Ablauf der ersten Laufzeit?** Für jeden Beginn (gültig, ab 2000) und jede Erklärung ist die
+/-- **Wann endet die Kündigungsfrist zum Ablauf der ersten Laufzeit?** Für jeden Beginn (gültig, ab 1600) und jede Erklärung ist die
     schriftliche Kündigung zum Ablauf der ersten Laufzeit genau dann rechtzeitig (strengere Lesart), wenn der Erklärungsmonat höchstens
     11 Monate nach dem Beginnmonat liegt (Beginn nicht an einem Monatsersten) bzw. höchstens 10 Monate danach (Beginn an einem
     Monatsersten). Beginn am 15. März 2026: Ende am 1. April 2027, letzter Tag der 28. Februar 2027; Beginn am 1. März 2026: Ende am
     1. März 2027, letzter Tag der 31. Jänner 2027. -/
-theorem kuendigung_zum_ablauf_gdw (b e : Datum) (hb : b.gueltig = true) (hb2 : 2000 ≤ b.jahr)
-    (he : e.gueltig = true) (he2 : 2000 ≤ e.jahr) :
+theorem kuendigung_zum_ablauf_gdw (b e : Datum) (hb : b.gueltig = true) (hb2 : 1600 ≤ b.jahr)
+    (he : e.gueltig = true) (he2 : 1600 ≤ e.jahr) :
     kuendigungRechtzeitig (ersteLaufzeitEnde b) e true = true ↔
       12 * e.jahr + e.monat + 2 ≤ 12 * b.jahr + b.monat + (if b.tag = 1 then 12 else 13) := by
   obtain ⟨hT, hm1, hm2, hj1, _⟩ := ende_form b hb
@@ -307,7 +307,7 @@ theorem kuendigung_zum_ablauf_gdw (b e : Datum) (hb : b.gueltig = true) (hb2 : 2
     Erklärungsmonat der Vormonat des Ablaufmonats ist. Bei Ablauf am 1. April 2027 ist das allein der 1. März 2027
     (`milde_unterschied` in `KHVG/Laufzeit.lean` zeigt es an diesem Datum). -/
 theorem milde_gewinnt_genau_einen_tag (ende e : Datum) (s : Bool) (hE : ende.gueltig = true) (hT : ende.tag = 1)
-    (hE2 : 2000 ≤ ende.jahr) (he : e.gueltig = true) (he2 : 2000 ≤ e.jahr) :
+    (hE2 : 1600 ≤ ende.jahr) (he : e.gueltig = true) (he2 : 1600 ≤ e.jahr) :
     (kuendigungRechtzeitigMilde ende e s = true ∧ kuendigungRechtzeitig ende e s = false) ↔
       s = true ∧ e.tag = 1 ∧ 12 * e.jahr + e.monat + 1 = 12 * ende.jahr + ende.monat := by
   have h1 := rechtzeitig_streng_gdw ende e s hE hT hE2 he he2
@@ -365,11 +365,11 @@ example : kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 1, 15⟩ true = true :
 /-! ## Kündigung bei Prämienerhöhung (§ 14a) und Anpassungsklausel (§ 14b) -/
 
 /-- **Kündigung bei Prämienerhöhung (§ 14a Abs 1 Satz 1 und 2 KHVG):** Am Mitteilungstag und an jedem der folgenden 28 Tage ist die Kündigung
-    zulässig, für jedes gültige Mitteilungsdatum ab 2000 und jeden Kalender (die Monatsfrist ist mindestens 28 Tage lang,
+    zulässig, für jedes gültige Mitteilungsdatum ab 1600 und jeden Kalender (die Monatsfrist ist mindestens 28 Tage lang,
     `Datum.monatsfrist_laenge`; die Verschiebung freier Tage verlängert sie nur). -/
-theorem erhoehung_fenster_mind (m : Datum) (hm : m.gueltig = true) (h2000 : 2000 ≤ m.jahr) (k : Nat) (hk : k ≤ 28)
+theorem erhoehung_fenster_mind (m : Datum) (hm : m.gueltig = true) (h1600 : 1600 ≤ m.jahr) (k : Nat) (hk : k ≤ 28)
     (kal : Fristkalender) : kuendigungBeiErhoehung m (Grundlagen.Datum.plusTage m k) kal = .ja := by
-  have h := Grundlagen.Datum.monatsfrist_laenge m hm h2000
+  have h := Grundlagen.Datum.monatsfrist_laenge m hm h1600
   have ht := Grundlagen.Datum.toTag_plusTage m k
   exact erhoehung_bis_rechnerisch_ja m _ kal
     (show Grundlagen.Datum.toTag m ≤ Grundlagen.Datum.toTag (Grundlagen.Datum.plusTage m k) by omega)
@@ -380,12 +380,12 @@ theorem erhoehung_fenster_mind (m : Datum) (hm : m.gueltig = true) (h2000 : 2000
     Monatsfrist nicht verschoben wird** (`hfrei`: kein freier Tag; die Monatsfrist ist höchstens 31 Tage lang). Fällt das Ende
     auf einen freien Tag, kann die Kündigung später noch rechtzeitig sein (`erhoehung_karfreitag_offen` in `KHVG/Laufzeit.lean`:
     Tag 32 ist dort `offen`). -/
-theorem erhoehung_fenster_hoechstens (m : Datum) (hm : m.gueltig = true) (h2000 : 2000 ≤ m.jahr) (k : Nat)
+theorem erhoehung_fenster_hoechstens (m : Datum) (hm : m.gueltig = true) (h1600 : 1600 ≤ m.jahr) (k : Nat)
     (hk : 32 ≤ k) (kal : Fristkalender)
     (hfrei : (Regel.zivilrecht.ende kal (Grundlagen.Datum.toTag (Grundlagen.Datum.plusMonate m 1))).spaet
       = Grundlagen.Datum.toTag (Grundlagen.Datum.plusMonate m 1)) :
     kuendigungBeiErhoehung m (Grundlagen.Datum.plusTage m k) kal = .nein := by
-  have h := Grundlagen.Datum.monatsfrist_laenge m hm h2000
+  have h := Grundlagen.Datum.monatsfrist_laenge m hm h1600
   have ht := Grundlagen.Datum.toTag_plusTage m k
   have h1 := Grundlagen.Fristende.ende_frueh_nie_frueher Regel.zivilrecht kal
     (Grundlagen.Datum.toTag (Grundlagen.Datum.plusMonate m 1))
@@ -415,10 +415,10 @@ theorem erhoehung_fenster_hoechstens (m : Datum) (hm : m.gueltig = true) (h2000 
 /-- **Wirksamwerden der Kündigung (§ 14a Abs 1 Satz 3, Lesart des Moduls `Laufzeit`):** Der frühere der beiden möglichen Tage liegt
     mindestens 28 Tage nach der Mitteilung, nie vor der Erhöhung (`w`) und nie später als der spätere von ‚31 Tage nach
     Mitteilung‘ und dem Wirksamwerden der Erhöhung. -/
-theorem wirksam_grenzen (m : Datum) (hm : m.gueltig = true) (h2000 : 2000 ≤ m.jahr) (w : Tag) (kal : Fristkalender) :
+theorem wirksam_grenzen (m : Datum) (hm : m.gueltig = true) (h1600 : 1600 ≤ m.jahr) (w : Tag) (kal : Fristkalender) :
     Grundlagen.Datum.toTag m + 28 ≤ (kuendigungWirksamAb m w kal).frueh ∧ w ≤ (kuendigungWirksamAb m w kal).frueh ∧
     (kuendigungWirksamAb m w kal).frueh ≤ max (Grundlagen.Datum.toTag m + 31) w := by
-  have h := Grundlagen.Datum.monatsfrist_laenge m hm h2000
+  have h := Grundlagen.Datum.monatsfrist_laenge m hm h1600
   have e : (kuendigungWirksamAb m w kal).frueh = max (Grundlagen.Datum.toTag (Grundlagen.Datum.plusMonate m 1)) w := by
     simp only [kuendigungWirksamAb, Grundlagen.Fristende.aus_frueh]
   rw [e]
@@ -442,8 +442,8 @@ theorem anpassung_monoton (b : Datum) (l : Option Datum) (e e' : Datum) (h : e.t
     Versicherungsbeginn `b` zulässig ist, liegen mindestens 365 Tage zwischen `l` und `e` und zwischen `b` und `e`. Das „Jahr“ rechnet das
     Modell mit `Grundlagen.Datum.plusJahre` (Lesart: der 29. Februar rückt auf den 28. Februar des Folgejahres, siehe Dateikopf); 365 Tage hat ein Jahr ohne
     29. Februar, die Grenze wird erreicht (`anpassung_abstand_scharf`). -/
-theorem anpassung_abstand (b l e : Datum) (hb : b.gueltig = true) (hb2 : 2000 ≤ b.jahr)
-    (hl : l.gueltig = true) (hl2 : 2000 ≤ l.jahr) (hz : anpassungZulaessig b (some l) e = true) :
+theorem anpassung_abstand (b l e : Datum) (hb : b.gueltig = true) (hb2 : 1600 ≤ b.jahr)
+    (hl : l.gueltig = true) (hl2 : 1600 ≤ l.jahr) (hz : anpassungZulaessig b (some l) e = true) :
     Grundlagen.Datum.toTag b + 365 ≤ e.toTag ∧ Grundlagen.Datum.toTag l + 365 ≤ e.toTag := by
   have h1 := Grundlagen.Datum.jahresfrist_laenge b hb hb2
   have h2 := Grundlagen.Datum.jahresfrist_laenge l hl hl2
@@ -454,7 +454,7 @@ theorem anpassung_abstand (b l e : Datum) (hb : b.gueltig = true) (hb2 : 2000 �
 /-- **Auch die erste Erhöhung liegt mindestens 365 Tage nach dem Versicherungsbeginn (§ 14b Abs 2 KHVG):** Für jedes `l : Option Datum`
     (keine oder eine frühere Erhöhung) folgt aus der Zulässigkeit der Erhöhung am Tag `e`, dass zwischen dem Beginn `b` und `e` mindestens
     365 Tage liegen. -/
-theorem anpassung_abstand_beginn (b : Datum) (l : Option Datum) (e : Datum) (hb : b.gueltig = true) (hb2 : 2000 ≤ b.jahr)
+theorem anpassung_abstand_beginn (b : Datum) (l : Option Datum) (e : Datum) (hb : b.gueltig = true) (hb2 : 1600 ≤ b.jahr)
     (hz : anpassungZulaessig b l e = true) : Grundlagen.Datum.toTag b + 365 ≤ e.toTag := by
   have h1 := Grundlagen.Datum.jahresfrist_laenge b hb hb2
   unfold anpassungZulaessig at hz

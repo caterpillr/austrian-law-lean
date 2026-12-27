@@ -204,7 +204,7 @@ example : staendigerFreierWortlaut { musterFreie with wirtschaftlicheAbhaengigke
 /-! ## Fristen der Gesamtverträge -/
 
 /-- Gemeinsame Rechnung der drei Fristen: Ende `tage` Tage nach `beginn`, verschoben nach `regel` (Art 5 EuFrÜb), Antwort für die
-    Handlung am `handlung`. Vor dem 1. Jänner 2000 zählt die Tageszählung nicht: `offen`. -/
+    Handlung am `handlung`. Vor dem 1. Jänner 2000 rechnet das Modul nicht: `offen`. -/
 def fristGewahrt (karfreitag : Wertung) (regel : Regel) (beginn : Datum) (tage : Nat) (handlung : Datum) : Wertung :=
   if Datum.lt beginn ⟨2000, 1, 1⟩ then .offen
   else (regel.ende (argKalender karfreitag) (Datum.toTag (Datum.plusTage beginn tage))).rechtzeitig (Datum.toTag handlung)

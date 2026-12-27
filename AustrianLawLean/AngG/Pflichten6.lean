@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Ablaufhemmung
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
@@ -40,7 +41,7 @@ Abgefragt am 27. Dezember 2026, Justiz, je die ersten zehn Treffer der Normsuche
 * **Befund:** Die Ansprüche des Dienstgebers erlöschen nach drei Monaten ab Kenntnis, spätestens nach fünf Jahren (beim Konkurrenzverbot) oder drei Jahren (bei der Provision eines Dritten) (`angg_fristen_grenzen`).
 * **Befund:** Die Ablaufhemmung wegen Pflege naher Angehöriger schiebt eine laufende Frist nie vor das Ende der Verhinderung plus zwei Wochen (`angg_hemmung_beispiele`).
 
-**Annahmen:** Die Daten liegen ab dem Jahr 2000. Ob die ‚Erlöschen‘-Fristen an freien Tagen verschoben werden, folgt der allgemeinen zivilrechtlichen Regel (`Regel.zivilrecht`); ob die Hemmung im Frühjahr 2020 auch hier greift, ist offen. Der Fristbeginn der Kenntnis ist der Tag, an dem die Kenntnis erlangt wird.
+**Annahmen:** Die Daten liegen ab dem Jahr 2000. Ob die ‚Erlöschen‘-Fristen an freien Tagen verschoben werden, folgt der allgemeinen zivilrechtlichen Regel (`Regel.zivilrecht`); ob die Hemmung im Frühjahr 2020 auch hier greift, ist offen. Beim Ende nach § 9a bleibt auf einem freien Tag offen, ob es auf den nächsten Werktag rückt. Der Fristbeginn der Kenntnis ist der Tag, an dem die Kenntnis erlangt wird.
 
 ## Nicht modelliert
 
@@ -230,22 +231,20 @@ theorem angg_auftraege_frist :
 
 /-- § 9a: Eine laufende Verjährungs- oder Verfallsfrist für einen zu Beginn der Verhinderung schon erworbenen Anspruch endet frühestens zwei Wochen
     nach Ende der Verhinderung. Nur § 8 Abs 3 wegen Krankheit oder Unfall eines nahen Angehörigen, Verhinderungen ab 1. 11. 2023. Fällt das Ende auf
-    einen freien Tag, gilt der nächste Werktag; am Karfreitag bleibt das offen. Daten ab 2000.
+    einen freien Tag, ist offen, ob es dort bleibt oder auf den nächsten Werktag rückt (`Grundlagen.Ablaufhemmung.ende`, derselbe Kern wie
+    § 18a UrlG). Daten ab 2000.
     @key art1p9a -/
 def fristendeNach9a (ende : Datum) (naheAngehoerige anspruchSchonErworben : Bool) (beginn endeVerhinderung : Datum) : Ende :=
-  let spaetestes :=
-    if naheAngehoerige && anspruchSchonErworben && Datum.le ⟨2023, 11, 1⟩ beginn && Datum.le beginn ende
-        && Datum.lt ende (endeVerhinderung.plusTage 14) then endeVerhinderung.plusTage 14
-    else ende
-  Regel.zivilrecht.ende (argKalender .offen) spaetestes.toTag
+  Grundlagen.Ablaufhemmung.ende ende
+    (naheAngehoerige && anspruchSchonErworben && Datum.le ⟨2023, 11, 1⟩ beginn) beginn endeVerhinderung
 
 theorem angg_hemmung_beispiele :
     fristendeNach9a ⟨2027, 3, 10⟩ true true ⟨2027, 3, 1⟩ ⟨2027, 3, 12⟩ = .offen (Datum.toTag ⟨2027, 3, 26⟩) (Datum.toTag ⟨2027, 3, 30⟩) ∧
-    fristendeNach9a ⟨2027, 2, 28⟩ true true ⟨2027, 3, 1⟩ ⟨2027, 3, 12⟩ = .am (Datum.toTag ⟨2027, 3, 1⟩) ∧
+    fristendeNach9a ⟨2027, 2, 28⟩ true true ⟨2027, 3, 1⟩ ⟨2027, 3, 12⟩ = .offen (Datum.toTag ⟨2027, 2, 28⟩) (Datum.toTag ⟨2027, 3, 1⟩) ∧
     fristendeNach9a ⟨2027, 3, 10⟩ false true ⟨2027, 3, 1⟩ ⟨2027, 3, 12⟩ = .am (Datum.toTag ⟨2027, 3, 10⟩) ∧
     fristendeNach9a ⟨2027, 3, 10⟩ true false ⟨2027, 3, 1⟩ ⟨2027, 3, 12⟩ = .am (Datum.toTag ⟨2027, 3, 10⟩) ∧
     fristendeNach9a ⟨2023, 11, 10⟩ true true ⟨2023, 10, 31⟩ ⟨2023, 11, 12⟩ = .am (Datum.toTag ⟨2023, 11, 10⟩) ∧
-    fristendeNach9a ⟨2023, 11, 10⟩ true true ⟨2023, 11, 1⟩ ⟨2023, 11, 12⟩ = .am (Datum.toTag ⟨2023, 11, 27⟩) ∧
+    fristendeNach9a ⟨2023, 11, 10⟩ true true ⟨2023, 11, 1⟩ ⟨2023, 11, 12⟩ = .offen (Datum.toTag ⟨2023, 11, 26⟩) (Datum.toTag ⟨2023, 11, 27⟩) ∧
     fristendeNach9a ⟨2027, 3, 1⟩ true true ⟨2027, 3, 1⟩ ⟨2027, 3, 11⟩ = .am (Datum.toTag ⟨2027, 3, 25⟩) ∧
     fristendeNach9a ⟨2027, 3, 25⟩ true true ⟨2027, 3, 1⟩ ⟨2027, 3, 11⟩ = .am (Datum.toTag ⟨2027, 3, 25⟩) ∧
     fristendeNach9a ⟨2027, 3, 24⟩ true true ⟨2027, 3, 1⟩ ⟨2027, 3, 11⟩ = .am (Datum.toTag ⟨2027, 3, 25⟩) := by decide +kernel

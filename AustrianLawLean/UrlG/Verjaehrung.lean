@@ -94,16 +94,8 @@ def Karenz.stimmig (z : Karenz) : Bool := decide (28 * z.monate ≤ z.tage) && d
 /-- Der rechnerische letzte Tag der Frist, wenn die Karenz in Monaten gerechnet wird: zwei Jahre und `karenzMonate` nach dem Ende des Urlaubsjahres. -/
 def letzterTagMonate (ende : Datum) (karenzMonate : Nat) : Datum := ende.plusMonate (24 + karenzMonate)
 
-/-- Der rechnerische letzte Tag der Frist, wenn die Karenz in Kalendertagen gerechnet wird: `karenzTage` Tage nach dem Ende der zwei Jahre (Ende ab 2000). -/
+/-- Der rechnerische letzte Tag der Frist, wenn die Karenz in Kalendertagen gerechnet wird: `karenzTage` Tage nach dem Ende der zwei Jahre. -/
 def letzterTagTage (ende : Datum) (karenzTage : Nat) : Datum := (ende.plusMonate 24).plusTage karenzTage
-
-/-- Wie `letzterTagTage`, auch wenn die zwei Jahre vor 2000 enden. Die Tageszählung beginnt mit dem 1. 1. 2000; der Kalender wiederholt sich alle 400
-    Jahre, darum wird 400 Jahre später gerechnet und wieder zurück. -/
-def letzterTagTageAlle (ende : Datum) (karenzTage : Nat) : Datum :=
-  if (ende.plusMonate 24).jahr < 2000 then
-    let d := letzterTagTage ⟨ende.jahr + 400, ende.monat, ende.tag⟩ karenzTage
-    ⟨d.jahr - 400, d.monat, d.tag⟩
-  else letzterTagTage ende karenzTage
 
 /-- Verjährt, wenn eine von mehreren Rechnungen gilt und offen ist, welche? Einig oder `offen`; ohne Rechnung `offen`. -/
 def beiEnden (k : Fristkalender) (ende klage : Datum) (hemmungBehauptet : Bool) : List Datum → Wertung
@@ -128,7 +120,7 @@ def kuerze (ende : Datum) (abzug : Nat) (d : Datum) : Datum :=
     sonst `offen`. Tage, die auch § 2 1. COVID-19-JuBG erfasst, zählen einmal (Annahme 7). -/
 def mitGanzerKarenz (k : Fristkalender) (ende klage : Datum) (z : Karenz) (hemmungBehauptet : Bool) : Wertung :=
   let rechne := fun abzug => beiEnden k ende klage hemmungBehauptet
-    ([letzterTagTageAlle ende z.tage, letzterTagMonate ende z.monate, letzterTagMonate ende z.monateAufgerundet].map (kuerze ende abzug))
+    ([letzterTagTage ende z.tage, letzterTagMonate ende z.monate, letzterTagMonate ende z.monateAufgerundet].map (kuerze ende abzug))
   match z.beginn with
   | some b => rechne (doppelteTage ende z.tage b)
   | none => zusammen (rechne 0) (rechne (doppelteTageHoechstens ende z.tage))
@@ -138,11 +130,12 @@ def mitGanzerKarenz (k : Fristkalender) (ende klage : Datum) (z : Karenz) (hemmu
 def mitTeilUeberZehnMonate (k : Fristkalender) (ende klage : Datum) (z : Karenz) (hemmungBehauptet : Bool) : Wertung :=
   beiEnden k ende klage hemmungBehauptet
     (if z.monateAufgerundet ≤ 10 then [letzterTagMonate ende 0]
-     else [letzterTagTageAlle ende (z.tage - Datum.monateObergrenze 10), letzterTagTageAlle ende (z.tage - Datum.monateUntergrenze 10),
+     else [letzterTagTage ende (z.tage - Datum.monateObergrenze 10), letzterTagTage ende (z.tage - Datum.monateUntergrenze 10),
       letzterTagMonate ende (z.monate - 10), letzterTagMonate ende (z.monateAufgerundet - 10)])
 
 /-- § 4 Abs 5 Satz 2 UrlG nach der maßgeblichen Fassung. Endete das Urlaubsjahr ab dem 28. 3. 2012, verlängert die ganze Karenz. Davor: War die Frist
-    nach der alten Regel am 28. 3. 2012 schon abgelaufen, bleibt es dabei; sonst antwortet die Funktion nur, wenn beide Regeln gleich ausgehen (Annahme 6). -/
+    nach der alten Regel am 28. 3. 2012 schon abgelaufen, bleibt es dabei; sonst antwortet die Funktion nur, wenn beide Regeln gleich ausgehen (Annahme 6).
+@key 10008376/p4/abs5/satz2 -/
 def nachFassung (k : Fristkalender) (ende klage : Datum) (hemmungBehauptet : Bool) (z : Karenz) : Wertung :=
   if Datum.lt ende ⟨2012, 3, 28⟩ then
     if mitTeilUeberZehnMonate k ende ⟨2012, 3, 28⟩ z hemmungBehauptet = .ja then mitTeilUeberZehnMonate k ende klage z hemmungBehauptet
@@ -166,7 +159,8 @@ def mitKarenz (k : Fristkalender) (ende klage : Datum) (karenz : Option Karenz) 
 
 /-- § 4 Abs 5 UrlG: Ist der Urlaubsanspruch aus dem Urlaubsjahr, das am `ende` endet, verjährt, wenn am Tag `klage` geklagt wird? Zwei Jahre, verlängert
     um eine Karenz (`none`: keine) nach der maßgeblichen Fassung (`nachFassung`). Bei behaupteter Hemmung oder Unterbrechung ist es nach dem Ende
-    `offen`. Ob der Arbeitgeber auf die Verjährung hingewiesen hat, fragt diese Funktion nicht (`AngG.Arbeitsvertrag.unionsrechtlicherUrlaubVerjaehrt`). -/
+    `offen`. Ob der Arbeitgeber auf die Verjährung hingewiesen hat, fragt diese Funktion nicht (`AngG.Arbeitsvertrag.unionsrechtlicherUrlaubVerjaehrt`).
+@key 10008376/p4/abs5/satz1 -/
 def verjaehrt (k : Fristkalender) (ende klage : Datum) (karenz : Option Karenz) (hemmungBehauptet : Bool) : Wertung :=
   mitKarenz k ende klage karenz hemmungBehauptet (nachFassung k ende klage hemmungBehauptet)
 
@@ -311,10 +305,10 @@ theorem urlaub_karenz_vor_2000 :
     verjaehrt (argKalender .offen) ⟨1997, 3, 31⟩ ⟨2000, 3, 30⟩ (some ⟨22, false, 670, none⟩) false = .offen ∧
     verjaehrt (argKalender .offen) ⟨1997, 3, 31⟩ ⟨2000, 4, 3⟩ (some ⟨22, false, 670, none⟩) false = .offen ∧
     verjaehrt (argKalender .offen) ⟨1997, 3, 31⟩ ⟨2000, 4, 4⟩ (some ⟨22, false, 670, none⟩) false = .ja ∧
-    letzterTagTageAlle ⟨1995, 12, 31⟩ 365 = ⟨1998, 12, 31⟩ ∧
-    letzterTagTageAlle ⟨1996, 3, 31⟩ 10 = ⟨1998, 4, 10⟩ ∧
-    letzterTagTageAlle ⟨1997, 12, 31⟩ 1 = ⟨2000, 1, 1⟩ ∧
-    letzterTagTageAlle ⟨1998, 1, 1⟩ 1 = ⟨2000, 1, 2⟩ := by
+    letzterTagTage ⟨1995, 12, 31⟩ 365 = ⟨1998, 12, 31⟩ ∧
+    letzterTagTage ⟨1996, 3, 31⟩ 10 = ⟨1998, 4, 10⟩ ∧
+    letzterTagTage ⟨1997, 12, 31⟩ 1 = ⟨2000, 1, 1⟩ ∧
+    letzterTagTage ⟨1998, 1, 1⟩ 1 = ⟨2000, 1, 2⟩ := by
   decide +kernel
 
 /-- Beispiele zu Karenz und § 2 1. COVID-19-JuBG, Urlaubsjahr bis 31. 12. 2018, zwei Monate (61 Tage). Karenz 1. 3. bis 30. 4. 2020: Sie erfasst alle 40 Tage, die

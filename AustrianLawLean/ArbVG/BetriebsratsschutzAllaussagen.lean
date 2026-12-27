@@ -11,7 +11,7 @@ Fassung: wie `ArbVG.Betriebsratsschutz` (RIS, geltende Fassung am 10. Dezember 2
 `ArbVG.Betriebsratsschutz` prüft Schutzdauer, Wirkung der Zustimmung und die Voraussetzungen der §§ 121 und 122 an einzelnen Werten (`decide`). Hier stehen
 Aussagen für **alle** Eingaben:
 
-* **Schutzdauer (§ 120 Abs 3, mit § 169 ArbVG und §§ 32, 33 AVG; alle Sätze für gültige Daten ab dem Jahr 2000, für jeden Kalender):** `schutzende_nach_erloeschen`
+* **Schutzdauer (§ 120 Abs 3, mit § 169 ArbVG und §§ 32, 33 AVG; alle Sätze für gültige Daten ab dem Jahr 1600, für jeden Kalender):** `schutzende_nach_erloeschen`
   (die Tageszahl des Endes, `fristEndeMonate`), `schutzende_untergrenze` und `schutzende_obergrenze` (der Schutz endet frühestens 89 Tage und spätestens 92 Tage plus
   Verschiebung nach dem Erlöschen; die Schranken 89 und 92 folgen aus `Grundlagen.Datum.monate_laenge`), `schutz_am_erloeschenstag`, `schutz_mindestens_89_tage`,
   `kein_schutz_nach_obergrenze`, `schutz_bei_einstellung` (bei dauernder Einstellung zählt nur der Ablauf der Tätigkeitsdauer), `schutz_laufend` und `schutz_intervall` (für ein einzelnes Mandat
@@ -71,9 +71,9 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-! ## Hilfssätze über Daten -/
 
-/-- Hilfssatz: Die kalendarische Ordnung `Datum.le` stimmt auf gültigen Daten ab dem Jahr 2000 mit der Ordnung der Tageszahlen überein. -/
+/-- Hilfssatz: Die kalendarische Ordnung `Datum.le` stimmt auf gültigen Daten ab dem Jahr 1600 mit der Ordnung der Tageszahlen überein. -/
 theorem le_iff_toTag (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true)
-    (ha2 : 2000 ≤ a.jahr) (hb2 : 2000 ≤ b.jahr) :
+    (ha2 : 1600 ≤ a.jahr) (hb2 : 1600 ≤ b.jahr) :
     Datum.le a b = true ↔ Datum.toTag a ≤ Datum.toTag b := by
   constructor
   · intro h
@@ -124,9 +124,9 @@ theorem schutzende_nach_erloeschen (k : AVG.Fristen.Kalender) (m : BrMandat) (e 
     brMandatsschutz k m = .bis (Datum.ofTag (AVG.Fristen.fristEndeMonate k e 3)) := by
   simp [brMandatsschutz, h, hne]
 
-/-- **Satz (Untergrenze):** Für jedes gültige Erlöschensdatum ab 2000 und jeden Kalender endet der Schutz frühestens 89 Tage nach dem Erlöschen (drei Monate sind mindestens 89 Tage,
+/-- **Satz (Untergrenze):** Für jedes gültige Erlöschensdatum ab 1600 und jeden Kalender endet der Schutz frühestens 89 Tage nach dem Erlöschen (drei Monate sind mindestens 89 Tage,
     `Grundlagen.Datum.monate_laenge`; die Verschiebung über freie Tage macht die Frist nie kürzer, `AVG.Fristen.verschiebe_nie_frueher`). -/
-theorem schutzende_untergrenze (k : AVG.Fristen.Kalender) (e : Datum) (he : e.gueltig = true) (he2 : 2000 ≤ e.jahr) :
+theorem schutzende_untergrenze (k : AVG.Fristen.Kalender) (e : Datum) (he : e.gueltig = true) (he2 : 1600 ≤ e.jahr) :
     Datum.toTag e + 89 ≤ AVG.Fristen.fristEndeMonate k e 3 := by
   have h := (Datum.monate_laenge e 3 he he2).1
   have hu : Datum.monateUntergrenze 3 = 89 := by decide
@@ -138,7 +138,7 @@ theorem schutzende_untergrenze (k : AVG.Fristen.Kalender) (e : Datum) (he : e.gu
 
 /-- **Satz (Obergrenze):** Der Schutz endet spätestens 92 Tage plus der zugelassenen Verschiebung (`AVG.Fristen.maxVerschiebung`, 14 Tage) nach dem Erlöschen (drei Monate sind höchstens 92 Tage). Die 14 Tage sind eine
     Grenze des Modells, kein Satz des Gesetzes. -/
-theorem schutzende_obergrenze (k : AVG.Fristen.Kalender) (e : Datum) (he : e.gueltig = true) (he2 : 2000 ≤ e.jahr) :
+theorem schutzende_obergrenze (k : AVG.Fristen.Kalender) (e : Datum) (he : e.gueltig = true) (he2 : 1600 ≤ e.jahr) :
     AVG.Fristen.fristEndeMonate k e 3 ≤ Datum.toTag e + 92 + AVG.Fristen.maxVerschiebung := by
   have h := (Datum.monate_laenge e 3 he he2).2
   have hu : Datum.monateObergrenze 3 = 92 := by decide
@@ -152,7 +152,7 @@ theorem schutzende_obergrenze (k : AVG.Fristen.Kalender) (e : Datum) (he : e.gue
 /-- Hilfssatz: Das Mandat, das am Tag `e` erloschen ist, ohne dauernde Einstellung des Betriebes: der Schutz besteht an einem gültigen Tag `t` ab der Annahme genau bis zur Tageszahl des Endes. -/
 theorem schutzAm_erloschen_iff (k : AVG.Fristen.Kalender) (m : BrMandat) (e t : Datum)
     (h : m.erloschenAm = some e) (hne : m.betriebDauerndEingestellt = false)
-    (ht : t.gueltig = true) (ht2 : 2000 ≤ t.jahr) :
+    (ht : t.gueltig = true) (ht2 : 1600 ≤ t.jahr) :
     brSchutzAm k m t = true ↔
       Datum.le m.annahmeDerWahl t = true ∧ Datum.toTag t ≤ AVG.Fristen.fristEndeMonate k e 3 := by
   have hs := Datum.ofTag_spec (AVG.Fristen.fristEndeMonate k e 3)
@@ -162,29 +162,29 @@ theorem schutzAm_erloschen_iff (k : AVG.Fristen.Kalender) (m : BrMandat) (e t : 
   rw [le_iff_toTag t _ ht hs.1 ht2 hs.2.1, hs.2.2]
 
 /-- **Satz (Schutz am Tag des Erlöschens; Lesart: Schutz bis einschließlich Endtag, ohne dauernde Einstellung):** Ist die Annahme der Wahl nicht nach dem Erlöschen der Mitgliedschaft am Tag `e`, so ist das Mitglied am Tag des Erlöschens selbst noch geschützt (für jedes gültige Datum
-    ab 2000, jeden Kalender). Der Schutz endet also nie vor dem Erlöschen. -/
+    ab 1600, jeden Kalender). Der Schutz endet also nie vor dem Erlöschen. -/
 theorem schutz_am_erloeschenstag (k : AVG.Fristen.Kalender) (m : BrMandat) (e : Datum)
     (h : m.erloschenAm = some e) (hne : m.betriebDauerndEingestellt = false)
-    (he : e.gueltig = true) (he2 : 2000 ≤ e.jahr) (hann : Datum.le m.annahmeDerWahl e = true) :
+    (he : e.gueltig = true) (he2 : 1600 ≤ e.jahr) (hann : Datum.le m.annahmeDerWahl e = true) :
     brSchutzAm k m e = true := by
   rw [schutzAm_erloschen_iff k m e e h hne he he2]
   have := schutzende_untergrenze k e he he2
   exact ⟨hann, by omega⟩
 
-/-- **Satz (mindestens 89 Tage Schutz nach dem Erlöschen):** Jeder gültige Tag ab 2000, der von der Annahme der Wahl an höchstens 89 Tage nach dem Erlöschen liegt, ist geschützt. -/
+/-- **Satz (mindestens 89 Tage Schutz nach dem Erlöschen):** Jeder gültige Tag ab 1600, der von der Annahme der Wahl an höchstens 89 Tage nach dem Erlöschen liegt, ist geschützt. -/
 theorem schutz_mindestens_89_tage (k : AVG.Fristen.Kalender) (m : BrMandat) (e t : Datum)
     (h : m.erloschenAm = some e) (hne : m.betriebDauerndEingestellt = false)
-    (he : e.gueltig = true) (he2 : 2000 ≤ e.jahr) (ht : t.gueltig = true) (ht2 : 2000 ≤ t.jahr)
+    (he : e.gueltig = true) (he2 : 1600 ≤ e.jahr) (ht : t.gueltig = true) (ht2 : 1600 ≤ t.jahr)
     (hann : Datum.le m.annahmeDerWahl t = true) (htag : Datum.toTag t ≤ Datum.toTag e + 89) :
     brSchutzAm k m t = true := by
   rw [schutzAm_erloschen_iff k m e t h hne ht ht2]
   have := schutzende_untergrenze k e he he2
   exact ⟨hann, by omega⟩
 
-/-- **Satz (kein Schutz nach der Obergrenze):** Jeder gültige Tag ab 2000, der mehr als 92 Tage plus 14 Tage Verschiebung nach dem Erlöschen liegt, ist nicht mehr geschützt. -/
+/-- **Satz (kein Schutz nach der Obergrenze):** Jeder gültige Tag ab 1600, der mehr als 92 Tage plus 14 Tage Verschiebung nach dem Erlöschen liegt, ist nicht mehr geschützt. -/
 theorem kein_schutz_nach_obergrenze (k : AVG.Fristen.Kalender) (m : BrMandat) (e t : Datum)
     (h : m.erloschenAm = some e) (hne : m.betriebDauerndEingestellt = false)
-    (he : e.gueltig = true) (he2 : 2000 ≤ e.jahr) (ht : t.gueltig = true) (ht2 : 2000 ≤ t.jahr)
+    (he : e.gueltig = true) (he2 : 1600 ≤ e.jahr) (ht : t.gueltig = true) (ht2 : 1600 ≤ t.jahr)
     (htag : Datum.toTag e + 92 + AVG.Fristen.maxVerschiebung < Datum.toTag t) :
     brSchutzAm k m t = false := by
   have hn : ¬ brSchutzAm k m t = true := by

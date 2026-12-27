@@ -35,8 +35,7 @@ Bundesgesetzblatte kundzumachen.“
 § 28 Abs 7 (`NOR40256589`): § 1 Abs 1 in der Fassung BGBl. I Nr. 12/2012 tritt mit 1. April 2012 in Kraft.
 § 28 Abs 1: § 16 Abs 1, 5 und 6 in der Fassung BGBl. I Nr. 159/1998 mit 1. Jänner 1999. `verordnungEntspricht`
 gibt für eine Verordnung vor dem 1. April 2012 `none`. `einspruchsweg` und `kundzumachen` rechnen mit
-Tageszahlen, die erst 2000 beginnen: Jeder Tag, den sie ausdrücken können, liegt nach dem 1. Jänner 1999; frühere
-Verlautbarungen sind keine Eingabe.
+Tageszahlen (`AVG.Fristen.tagNr`); ob die Verlautbarung nach dem 1. Jänner 1999 liegt, prüfen sie nicht.
 
 ## Rechtsprechung
 

@@ -35,7 +35,7 @@ RIS Justiz und VwGH, Abfrage zur Norm „AlVG 1977“ mit dem Suchwort ‚BGBl. 
 **Keine Spannung zwischen Rechtssätzen** (es gibt keine Rechtssätze). Wortlautfragen ohne Rechtssatz (nicht entschieden):
 * **Verlängerung der Meldefrist (Abs 3 Satz 2):** Die Meldefristen „verlängern sich … um vier Wochen nach der Kundmachung“. Gemeint sein kann, dass die Frist vier Wochen nach der Kundmachung endet (`bisVierWochenNachKundmachung`), oder dass sich die bisherige Frist um vier Wochen verlängert (`umVierWochen`). Das Modell führt beide Lesarten (`Lesart`) und entscheidet nicht.
 * **Grenze der Geburten (Abs 3 Satz 2):** „zwischen dem 1. Juli 1990 und der Kundmachung“ sagt nicht, ob der Tag der Kundmachung eingeschlossen ist. Das Modell schließt beide Grenztage ein (Annahme, nicht entschieden); eine Geburt am Tag nach der Kundmachung bleibt außerhalb. Die Verlängerung kürzt die bisherige Frist nie (Lesart A ergibt den späteren Tag).
-* **Antragsfrist von fünf Monaten (Abs 14):** Ob die Frist des Abs 14 nach § 33 Abs 2 AVG auf den nächsten Werktag verschoben wird und ob der Postlauf eingerechnet wird, sagt der Text nicht. Das Modell urteilt in `antragRechtzeitig` nur außerhalb des Zwischenbereichs (`ja` bis zum unverschobenen Ende, `nein` danach, dazwischen `offen`); es rechnet ohne Postlaufeinrechnung (maßgeblich ist das Einlangen). Der Werktagskalender der Fristberechnung (`AustrianLawLean.AVG.Fristen`) beginnt erst im Jahr 2000, die Frist des Abs 14 lief aber 1997/98 ab: Das verschobene Ende wird deshalb nicht berechnet; der Zwischenbereich reicht bis zur größten Verschiebung (`maxVerschiebung`, 14 Tage), `antragFristEndeSpaetestens`. Die Frist ist zudem mit Abs 14 Satz 1 verknüpft: Anträge nach dem 31. Dezember 1997 sind nicht erfasst (`nein`); vor der Wiedereinstellung sagt der Text nichts (`offen`). Datumsfälle vor 2000 liefern so keine sinnlosen Tagesnummern.
+* **Antragsfrist von fünf Monaten (Abs 14):** Ob die Frist des Abs 14 nach § 33 Abs 2 AVG auf den nächsten Werktag verschoben wird und ob der Postlauf eingerechnet wird, sagt der Text nicht. Das Modell urteilt in `antragRechtzeitig` nur außerhalb des Zwischenbereichs (`ja` bis zum unverschobenen Ende, `nein` danach, dazwischen `offen`); es rechnet ohne Postlaufeinrechnung (maßgeblich ist das Einlangen). Ein Werktagskalender der Fristberechnung (`AustrianLawLean.AVG.Fristen`) liegt erst ab dem Jahr 2000 vor, die Frist des Abs 14 lief aber 1997/98 ab: Das verschobene Ende wird deshalb nicht berechnet; der Zwischenbereich reicht bis zur größten Verschiebung (`maxVerschiebung`, 14 Tage), `antragFristEndeSpaetestens`. Die Frist ist zudem mit Abs 14 Satz 1 verknüpft: Anträge nach dem 31. Dezember 1997 sind nicht erfasst (`nein`); vor der Wiedereinstellung sagt der Text nichts (`offen`). Datumsfälle vor 2000 liefern so keine sinnlosen Tagesnummern.
 * **Mehrfach vergebener Schlüssel:** In der Fundstelle des RIS steht die Anmerkung zu den Abs 7 bis 10 unter derselben Satzbezeichnung wie die Absatznummer 6 (`art24/abs6/satz1`); das Modell behandelt sie als Anmerkung.
 
 ## Befunde
@@ -105,7 +105,7 @@ theorem anspruch_beispiele :
 theorem fassung_beispiele : fassung ⟨1990, 6, 30⟩ = .alt ∧ fassung ⟨1990, 7, 1⟩ = .neu := by
   decide
 
-/-- 28 Tage (vier Wochen) nach dem Tag; die Rechnung bleibt im Kalender vor dem Jahr 2000 (die Tageszählung `toTag` beginnt erst im Jahr 2000). -/
+/-- 28 Tage (vier Wochen) nach dem Tag; die Rechnung geht Tag für Tag im Kalender. -/
 def plusVierWochen (x : Datum) : Datum :=
   let n := Datum.tageImMonat x.jahr x.monat
   if x.tag + 28 ≤ n then ⟨x.jahr, x.monat, x.tag + 28⟩
@@ -214,7 +214,7 @@ def artXXIWeiterAnzuwenden (einbringung : Datum) : Bool := Datum.le einbringung 
 /-- Das Ende der Frist ohne Verschiebung (Lesart: keine Verschiebung nach § 33 Abs 2 AVG): fünf Monate nach der Wiedereinstellung, als Datum (die Rechnung gilt für jedes Jahr, auch vor 2000). -/
 def antragFristEndeOhneVerschiebung (wiedereinstellung : Datum) : Datum := plusMonate wiedereinstellung 5
 
-/-- Der Tag, `n` Tage nach `x` (Einzelschritte über den Folgetag; gilt für jedes Jahr, auch vor 2000, wo die Tageszählung `toTag` nicht zur Verfügung steht). -/
+/-- Der Tag, `n` Tage nach `x` (Einzelschritte über den Folgetag; gilt für jedes Jahr). -/
 def plusTageEinzeln (x : Datum) (n : Nat) : Datum := n.repeat Datum.folgetag x
 
 /-- Die späteste Verschiebung des Fristendes nach § 33 Abs 2 AVG (`maxVerschiebung`, 14 Tage). Ein Kalender mit den Werktagen und Feiertagen liegt nur ab dem Jahr 2000 vor; für die Fälle des Abs 14 (bis 31. 12. 1997)

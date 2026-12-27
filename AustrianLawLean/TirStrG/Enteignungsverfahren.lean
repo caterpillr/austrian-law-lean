@@ -189,10 +189,10 @@ inductive Leistungsform where
 def form (dauerhaft dauernderWertverlust : Bool) : Leistungsform := if dauerhaft || dauernderWertverlust then .einmalig else .wiederkehrend
 
 /-- **§ 65 Abs 6 Satz 1**: Nachfestsetzungen dürfen in Abständen von mindestens einem Jahr beantragt werden. `none` für Abstände, die
-    das Modell nicht rechnet (vor dem 1. 4. 1989 gilt die Fassung nicht, vor 2000 zählt die Tagesrechnung nicht).
+    das Modell nicht rechnet (vor dem 1. 4. 1989 gilt die Fassung nicht).
     @key 20000250/p65/abs6 -/
 def nachfestsetzungAbstandGenuegt (vorige neue : Datum) : Option Bool :=
-  if vorige.lt giltAb || vorige.jahr < 2000 || neue.jahr < 2000 then none else some (decide ((vorige.plusJahre 1).toTag ≤ neue.toTag))
+  if vorige.lt giltAb then none else some (decide ((vorige.plusJahre 1).toTag ≤ neue.toTag))
 
 /-- **§ 65 Abs 6 Satz 2**: Endgültig festzusetzen nach Ablauf eines Jahres nach der Fertigstellung, spätestens nach fünf Jahren nach der
     Rechtskraft des Enteignungsbescheides: Die Grenze ist der frühere der beiden Termine.
@@ -259,7 +259,7 @@ def zahlungRechtzeitig (ab zahltag : Datum) : Option Wertung :=
   if ab.lt giltAb71 || zahltag.jahr < 2000 then none else some (rechtzeitigMitOderOhneVerschiebung (ab.plusMonate 3) zahltag)
 
 /-- **§ 66 Abs 5 Satz 2**: Der Ausgleich ist binnen drei Monaten nach der Leistung der Vergütungen zu erbringen (seit 1. 4. 1989; die
-    Tagesrechnung beginnt 2000).
+    gerechnet wird ab 2000).
     @key 20000250/p66/abs5 -/
 def ausgleichRechtzeitig (leistung zahltag : Datum) : Option Wertung :=
   if leistung.lt giltAb || leistung.jahr < 2000 || zahltag.jahr < 2000 then none
@@ -350,7 +350,8 @@ example : vergueteteNachteile [⟨999, false, false, false, false⟩] = 0 := mit
 example : wohnungszuschlagCent true 500 300 = 200 ∧ wohnungszuschlagCent true 200 300 = 0 ∧ wohnungszuschlagCent false 500 300 = 0 := by decide
 example : form true false = .einmalig ∧ form false true = .einmalig ∧ form false false = .wiederkehrend := by decide
 example : nachfestsetzungAbstandGenuegt ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ = some true ∧ nachfestsetzungAbstandGenuegt ⟨2026, 3, 2⟩ ⟨2027, 3, 1⟩ = some false ∧
-    nachfestsetzungAbstandGenuegt ⟨1999, 12, 31⟩ ⟨2001, 1, 1⟩ = none := by decide +kernel
+    nachfestsetzungAbstandGenuegt ⟨1999, 12, 31⟩ ⟨2001, 1, 1⟩ = some true ∧
+    nachfestsetzungAbstandGenuegt ⟨1989, 3, 31⟩ ⟨2001, 1, 1⟩ = none := by decide +kernel
 example : endgueltigSpaetestens ⟨2027, 5, 1⟩ ⟨2026, 1, 1⟩ = ⟨2028, 5, 1⟩ ∧ endgueltigSpaetestens ⟨2032, 1, 1⟩ ⟨2026, 1, 1⟩ = ⟨2031, 1, 1⟩ := by decide
 example : alsBebaubarBewertet true true true = some true ∧ alsBebaubarBewertet true false true = some false ∧
     alsBebaubarBewertet true true false = some false ∧ alsBebaubarBewertet false true true = none := by decide

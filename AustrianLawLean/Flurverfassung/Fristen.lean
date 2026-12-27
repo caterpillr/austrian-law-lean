@@ -53,7 +53,7 @@ Das Modell rechnet darum beide Enden: das ungehemmte (frühestes denkbares Ende)
 ## Nicht modelliert
 
 * Die Zustellung und andere Hemmungen. Eine Verlängerung durch Verordnung nach § 5 COVID-19-VwBG ist nicht geprüft.
-* Fristen, die vor dem Jahr 2000 beginnen: Die Tageszählung gilt erst ab 2000 (`zaehlbar`), davor antwortet das Modell nicht.
+* Fristen, die vor dem Jahr 2000 beginnen: Gerechnet wird erst ab 2000 (`zaehlbar`), davor antwortet das Modell nicht.
 * Der Postlauf: Die Eingabe ist der maßgebliche Tag (§ 33 Abs 3 AVG).
 -/
 
@@ -70,7 +70,7 @@ theorem flurAussetzung_grenzen :
     aussetzung2020 ⟨2020, 1, 1⟩ ⟨2020, 3, 21⟩ = false ∧ aussetzung2020 ⟨2020, 1, 1⟩ ⟨2020, 3, 22⟩ = true ∧
       aussetzung2020 ⟨2020, 4, 30⟩ ⟨2020, 6, 30⟩ = true ∧ aussetzung2020 ⟨2020, 5, 1⟩ ⟨2020, 6, 30⟩ = false := by decide
 
-/-- Ob die Tageszählung für dieses Datum gilt: ab dem Jahr 2000. Davor rechnet dieser Baustein keine Frist. -/
+/-- Ob dieses Datum gerechnet wird: ab dem Jahr 2000. Davor rechnet dieser Baustein keine Frist. -/
 def zaehlbar (d : Datum) : Bool := decide (2000 ≤ d.jahr)
 
 /-- Das Ende einer mit `beginn` ausgelösten Frist, deren ungehemmtes Ende `f beginn` ist, mit den COVID-19-Regeln 2020: Berührt

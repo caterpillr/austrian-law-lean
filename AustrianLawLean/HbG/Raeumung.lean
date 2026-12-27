@@ -44,7 +44,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Nur Dienstverhältnisse, die vor dem 1. Juli 2000 abgeschlossen wurden (§ 31 Abs 5, `HbG.Geltung`). §§ 19 und 22 bis 24 haben nur
 die ursprüngliche Fassung (seit 1. 7. 1970). Die Fristen rechnen mit dem Kalender `Grundlagen.Fristende.argKalender`;
-die Tageszählung rechnet ab dem 1. Jänner 2000: Für
+das Modul rechnet ab dem 1. Jänner 2000: Für
 frühere Tage geben die Fristfunktionen `none` bzw. `offen`, obwohl das Gesetz seit 1970 gilt. Ausgenommen ist
 `titelAusserKraft`, das nur Kalendermonate zählt.
 
@@ -84,7 +84,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Regel argKalender Ende)
 open AustrianLawLean.HbG.Beendigung (Aufloesung Kuendiger antragRechtzeitig)
 
-/-- Erster Tag, für den die Tageszählung des Kalenders rechnet (`Datum.toTag` zählt ab 2000). -/
+/-- Erster Tag, den das Modul rechnet. -/
 def erfasstAb : Datum := ⟨2000, 1, 1⟩
 
 /-- Liegt der Tag im gezählten Zeitraum? Für frühere Tage rechnen die Fristfunktionen nicht. -/
@@ -152,7 +152,7 @@ theorem raeumungsfrist_beispiele :
 def antragsfristGewahrt (art : Aufloesung) (antrag ablauf : Datum) : Wertung :=
   if !(zaehlbar antrag && zaehlbar ablauf) then .offen
   else if antragRechtzeitig art antrag ablauf then .ja
-  else if Datum.toTag ablauf < HbG.Beendigung.antragVorlaufTage art then .offen
+  else if Datum.toTag ablauf < Datum.toTag erfasstAb + HbG.Beendigung.antragVorlaufTage art then .offen
   else if (Regel.zivilrecht.ende argKalender
       (Datum.toTag ablauf - HbG.Beendigung.antragVorlaufTage art)).rechtzeitig (Datum.toTag antrag) = .nein then .nein
   else .offen

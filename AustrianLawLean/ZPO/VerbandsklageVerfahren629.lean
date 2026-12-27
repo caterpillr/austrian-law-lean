@@ -82,7 +82,7 @@ Das Modul `VerbandsklageVerfahren629` bildet §§ 629 bis 635 in Definitionen un
 
 * Kodierung: Pflicht oder Befugnis erfüllt = `besteht`, ausdrücklich ausgeschlossen = `ausgeschlossen`, ‚Norm schweigt‘ = ‚nicht geregelt‘ (kein Umkehrschluss); ‚nur dann‘ und ‚muss … werden‘ sind notwendige Bedingungen; Wertungen ohne Voreinstellung.
 * § 629 Abs 3 Satz 2: Die Beendigung nach Satz 1 tritt an die Stelle der Aufhebung oder Nichtigerklärung in § 51; das Verschulden ist Eingabe.
-* § 632 und § 633: Tage sind `Tag`-Zahlen (Tageszahlen gelten ab 2000); ‚spätestens mit‘ und ‚bis zum Schluss‘ schließen den Stichtag ein.
+* § 632 und § 633: Tage sind `Tag`-Zahlen (`AVG.Fristen.tagNr`); ‚spätestens mit‘ und ‚bis zum Schluss‘ schließen den Stichtag ein.
 * § 635 Satz 3: Monate zählen nach `Datum.plusMonate`; der Rechtskrafttag zählt nicht mit; Rahmen ohne Verschiebung, nach § 903 ABGB und nach § 126 Abs 2 ZPO (`schiedsMonatsfristEnde`, Modul `Schiedsverfahren577`).
 * Keine Rechtsprechung zu den §§ 629 bis 635 und 637 im RIS unter diesen Normen.
 

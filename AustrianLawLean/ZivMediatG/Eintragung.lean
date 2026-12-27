@@ -331,7 +331,7 @@ def antragSpaetEnde (ende : Datum) : Fristende.Ende :=
   Fristende.Fristfunktion.rueckwaertsBehoerde.ende (Fristende.argKalender .offen) (spaetesterAntragSuche ende 400 ende.toTag)
 
 /-- Wie `antragRechtzeitig`, mit beiden Lesarten zum letzten Tag: `ja` bis zum vorangehenden nicht freien Tag, `offen` nach ihm bis zum rechnerisch letzten Tag, wenn dieser ein Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember ist, `nein` danach; zu früh (mehr als ein Jahr vor dem Ende) ist `nein`.
-    Endet die Eintragung vor dem 1. Jänner 2001 (dann kann der Antrag vor dem 1. Jänner 2000 liegen), bleibt die Antwort `offen`: Die Tageszählung des Modells beginnt erst 2000. -/
+    Endet die Eintragung vor dem 1. Jänner 2001 (dann kann der Antrag vor dem 1. Jänner 2000 liegen), bleibt die Antwort `offen`: Das Modell rechnet erst ab 2000. -/
 def antragRechtzeitigW (ende antrag : Datum) : Wertung :=
   if Datum.lt ende ⟨2001, 1, 1⟩ then .offen
   else if Datum.le ende (Datum.plusJahre antrag 1) then (antragSpaetEnde ende).rechtzeitig antrag.toTag else .nein
@@ -360,7 +360,7 @@ theorem fenster_karfreitag_heiligabend :
     antragRechtzeitigW ⟨2028, 3, 24⟩ ⟨2027, 12, 25⟩ = .nein := by
   decide +kernel
 
-/-- **Grenze der Zählung:** Ein Ende am 31. 12. 2000 bleibt `offen`, ein Ende ab dem 1. 1. 2001 wird gerechnet. -/
+/-- **Grenze der Rechnung:** Ein Ende am 31. 12. 2000 bleibt `offen`, ein Ende ab dem 1. 1. 2001 wird gerechnet. -/
 theorem fenster_vor_2001_offen :
     antragRechtzeitigW ⟨2000, 12, 31⟩ ⟨2000, 3, 1⟩ = .offen ∧ antragRechtzeitigW ⟨2001, 1, 1⟩ ⟨2000, 1, 1⟩ = .ja ∧
     antragRechtzeitigW ⟨2001, 1, 1⟩ ⟨1999, 12, 31⟩ = .nein := by

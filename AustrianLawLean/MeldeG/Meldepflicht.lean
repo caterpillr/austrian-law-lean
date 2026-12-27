@@ -139,7 +139,7 @@ der geltenden Fassung keine Rechtsprechung gefunden).
   Tagen.
 * **Hin und her hilft nicht (`unterbrechung_hilft_nicht`, `pendeln_vor_zwei_monaten`):** Wer jeweils vor Ablauf von zwei Monaten
   wegfährt, gibt die Unterkunft damit nach VwGH 98/02/0449 „für sich allein“ nicht auf. Ohne Aufgabe ist das Ergebnis für
-  alle Aufenthalte mit gültigen Tagen ab 2000 nie milder als bei getrennter Zählung: Ist ein Abschnitt für sich zu melden, ist es
+  alle Aufenthalte mit gültigen Tagen ab 1600 nie milder als bei getrennter Zählung: Ist ein Abschnitt für sich zu melden, ist es
   auch der ganze Aufenthalt (Abschnitte mit verschiedenen Angaben verbindet das Modell nicht); im Beispiel ist jeder
   Abschnitt kürzer als zwei Monate, der ganze Aufenthalt aber zu melden. Ob die Unterkunft aufgegeben wurde, ist eine Wertung
   (`aufgegeben`); bleibt sie offen, sagt das Modell `offen`.
@@ -148,7 +148,7 @@ der geltenden Fassung keine Rechtsprechung gefunden).
   unverzüglich war (Wertung). **Lesart** von „unverzüglich, jedenfalls aber innerhalb von 24 Stunden“ (keine Rechtsprechung zu § 5
   gefunden); ob eine verspätete Anmeldung strafbar ist (Verschulden, § 22), ist nicht modelliert.
 * **Die Nachfrist des § 5 Abs 2 reicht über die Frist des § 3 Abs 1 hinaus (`wohnung_ohne_nachfrist`,
-  `langzeitgast_grenze`):** Für jedes gültige Datum ab 2000 gilt (Rechnung; Lesart: § 3 Abs 1 läuft in der Wohnung ab der
+  `langzeitgast_grenze`):** Für jedes gültige Datum ab 1600 gilt (Rechnung; Lesart: § 3 Abs 1 läuft in der Wohnung ab der
   Unterkunftnahme, das gilt sicher nur für den, der dort von Anfang an meldepflichtig ist): Wer sich an dem Tag meldet, den § 5 Abs 2 dem Hotelgast lässt
   (der dritte Tag nach Ablauf der zwei Monate), wäre in einer Wohnung nach § 3 Abs 1 verspätet. Ob § 5 Abs 2 sinngemäß gilt,
   wenn sich ein unentgeltlicher Aufenthalt in einer Wohnung erst nachträglich über zwei Monate verlängert, sagt das Gesetz nicht.
@@ -741,10 +741,10 @@ theorem plusMonate_index (d : Grundlagen.Datum) (n : Nat) (hm : 1 ≤ d.monat) :
   simp only [Grundlagen.Datum.plusMonate]
   omega
 
-/-- Hilfssatz (für gültige Daten ab 2000): Ein späterer Ausgangstag ergibt zwei Monate später keinen früheren Tag;
+/-- Hilfssatz (für gültige Daten ab 1600): Ein späterer Ausgangstag ergibt zwei Monate später keinen früheren Tag;
     `plusMonate` ist monoton, auch mit der Klemmregel am Monatsende. -/
 theorem toTag_plusMonate_mono (a b : Grundlagen.Datum) (n : Nat) (ha : a.gueltig = true) (hb : b.gueltig = true)
-    (ha2 : 2000 ≤ a.jahr) (hb2 : 2000 ≤ b.jahr) (h : a.toTag ≤ b.toTag) :
+    (ha2 : 1600 ≤ a.jahr) (hb2 : 1600 ≤ b.jahr) (h : a.toTag ≤ b.toTag) :
     (Grundlagen.Datum.plusMonate a n).toTag ≤ (Grundlagen.Datum.plusMonate b n).toTag := by
   have hs : a.schluessel ≤ b.schluessel := by
     apply Nat.le_of_not_lt
@@ -782,7 +782,7 @@ theorem toTag_plusMonate_mono (a b : Grundlagen.Datum) (n : Nat) (ha : a.gueltig
       generalize Grundlagen.Datum.plusMonate a n = p at *
       generalize Grundlagen.Datum.plusMonate b n = q at *
       omega
-    have hj2 : 2000 ≤ (Grundlagen.Datum.plusMonate a n).jahr := by
+    have hj2 : 1600 ≤ (Grundlagen.Datum.plusMonate a n).jahr := by
       simp only [Grundlagen.Datum.plusMonate]; omega
     exact Nat.le_of_lt (Grundlagen.Datum.toTag_lt _ _ hpa hpb hj2 hlt)
 
@@ -838,10 +838,10 @@ theorem laenger_bleibt_pflicht (a : Aufnahme) (e : Grundlagen.Datum) (he : a.end
     (by simp only [hoechstensDreiTage, decide_eq_true_eq]; omega)
     (by simp only [hoechstensZweiMonate, decide_eq_true_eq]; omega) h
 
-/-- Befund (für jede Unterkunftnahme mit gültigen Tagen ab 2000): Wer früher kommt, wird ebenso wenig frei. Ist eine
+/-- Befund (für jede Unterkunftnahme mit gültigen Tagen ab 1600): Wer früher kommt, wird ebenso wenig frei. Ist eine
     Unterkunftnahme zu melden, dann auch jede, die sonst gleich ist und früher beginnt. -/
 theorem frueher_bleibt_pflicht (a : Aufnahme) (b : Grundlagen.Datum) (hb : b.gueltig = true) (hab : a.beginn.gueltig = true)
-    (hb2 : 2000 ≤ b.jahr) (ha2 : 2000 ≤ a.beginn.jahr) (hle : b.toTag ≤ a.beginn.toTag)
+    (hb2 : 1600 ≤ b.jahr) (ha2 : 1600 ≤ a.beginn.jahr) (hle : b.toTag ≤ a.beginn.toTag)
     (h : meldepflicht a = .pflicht) : meldepflicht { a with beginn := b } = .pflicht := by
   have hmono := toTag_plusMonate_mono b a.beginn 2 hb hab hb2 ha2 hle
   exact pflicht_mono a { a with beginn := b } rfl rfl rfl rfl
@@ -975,12 +975,12 @@ def mitUnterbrechung (vor nach : Aufnahme) (aufgegeben : Grundlagen.Wertung.Wert
   | .ja => getrennt
   | .offen => if gesamt == getrennt then gesamt else .offen
 
-/-- Befund (für alle Aufenthalte mit gültigen Tagen ab 2000, Anwendung von VwGH 98/02/0449): Wird die Unterkunft in der
+/-- Befund (für alle Aufenthalte mit gültigen Tagen ab 1600, Anwendung von VwGH 98/02/0449): Wird die Unterkunft in der
     Unterbrechung nicht aufgegeben, ist das Ergebnis nie milder als bei getrennter Zählung. Ist einer der Abschnitte für sich zu
     melden, ist auch der ganze Aufenthalt zu melden. Annahme: `nach` beginnt nicht vor `vor` und endet nicht vor ihm. -/
 theorem unterbrechung_hilft_nicht (vor nach : Aufnahme)
     (hv : vor.beginn.gueltig = true) (hn : nach.beginn.gueltig = true)
-    (hv2 : 2000 ≤ vor.beginn.jahr) (hn2 : 2000 ≤ nach.beginn.jahr)
+    (hv2 : 1600 ≤ vor.beginn.jahr) (hn2 : 1600 ≤ nach.beginn.jahr)
     (hb : vor.beginn.toTag ≤ nach.beginn.toTag) (he : vor.ende.toTag ≤ nach.ende.toTag)
     (h : mitUnterbrechung vor nach .ja = .pflicht) : mitUnterbrechung vor nach .nein = .pflicht := by
   have hz : meldepflicht vor = .pflicht ∨ meldepflicht nach = .pflicht := by
@@ -1152,17 +1152,17 @@ theorem lt_plusMonate (d : Grundlagen.Datum) (n : Nat) (hn : 1 ≤ n) (hd : d.gu
   simp only [Grundlagen.Datum.schluessel, Grundlagen.Datum.plusMonate] at k1 k2 k3 ⊢
   omega
 
-/-- Befund (für jedes gültige Datum ab 2000, eine Rechnung): Die Nachfrist des § 5 Abs 2 für den Langzeitgast im Hotel reicht
+/-- Befund (für jedes gültige Datum ab 1600, eine Rechnung): Die Nachfrist des § 5 Abs 2 für den Langzeitgast im Hotel reicht
     über die Frist des § 3 Abs 1 hinaus. Bewiesen ist die Rechnung: der Tag, den § 5 Abs 2 lässt, liegt
     nach dem letzten Tag der Frist des § 3 Abs 1. Dass für den Gast in einer Wohnung, der länger als zwei Monate bleibt, die
     Frist des § 3 Abs 1 ab der Unterkunftnahme gilt, ist die Lesart des Modells. Für den Gast in einer Wohnung, für den die Ausnahme des § 2 Abs 3 Z 1 nicht greift, gilt
     § 3 Abs 1: drei Tage nach der Unterkunftnahme. Wer sich erst an dem Tag anmeldet, den § 5 Abs 2 dem Hotelgast lässt, ist
     in der Wohnung verspätet (`anmeldung`). Ob § 5 Abs 2 sinngemäß gilt, wenn sich ein Aufenthalt in einer Wohnung erst
     nachträglich über zwei Monate verlängert, sagt das Gesetz nicht; das Modell entscheidet es nicht. -/
-theorem wohnung_ohne_nachfrist (d : Grundlagen.Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+theorem wohnung_ohne_nachfrist (d : Grundlagen.Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     anmeldung d.toTag (langzeitgastFrist d) = .verspaetet := by
   have hk := (Grundlagen.Datum.plusMonate_klemmt d 2 hd).1
-  have hlt := Grundlagen.Datum.toTag_lt d _ hd hk h2000 (lt_plusMonate d 2 (by decide) hd)
+  have hlt := Grundlagen.Datum.toTag_lt d _ hd hk h1600 (lt_plusMonate d 2 (by decide) hd)
   unfold anmeldung langzeitgastFrist
   have h1 : ¬ (Grundlagen.Datum.plusMonate d 2).toTag + 3 < d.toTag := by omega
   have h2 : ¬ (Grundlagen.Datum.plusMonate d 2).toTag + 3 ≤ d.toTag + 3 := by omega

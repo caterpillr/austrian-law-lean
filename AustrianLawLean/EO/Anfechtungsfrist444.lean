@@ -73,7 +73,7 @@ entspricht dem § 11 Abs 3 AnfO (`NOR12023217`).
 
 * Ein Jahr und sechs Monate zählen als Tag gleicher Zahl mit Klemmung zum Monatsletzten (`Datum.plusJahre`, `Datum.plusMonate`, § 902 Abs 2 ABGB).
 * ‚Ende des sechsten Monats seit‘ ist der Tag gleicher Zahl sechs Monate nach dem Eintritt der Vollstreckbarkeit.
-* Für ein Fristende vor dem Jahr 2000 rechnet das Modell den freien Tag nicht (Tageszählung ab 2000); die vier Tage nach dem rechnerischen Ende sind dann offen, jeder spätere Tag ist zu spät (`verschiebung_ab_2000_444`, `Grundlagen.MaterielleFrist`). Bei Rechtshandlungen, auf die § 444 anzuwenden ist (§ 502 Abs 8), kommt das nicht vor.
+* Für ein Fristende vor dem Jahr 2000 rechnet das Modell den freien Tag nicht (die Regeln zum freien Tag sind davor nicht belegt); die vier Tage nach dem rechnerischen Ende sind dann offen, jeder spätere Tag ist zu spät (`verschiebung_ab_2000_444`, `Grundlagen.MaterielleFrist`). Bei Rechtshandlungen, auf die § 444 anzuwenden ist (§ 502 Abs 8), kommt das nicht vor.
 * Ohne Vortrag einer Hemmung (keine Lage) rechnet `innerhalb444` die ungehemmte Frist.
 * Unmögliche Eingaben ergeben none: Kenntnis vor der Rechtshandlung, Zustellung vor der Kenntnis.
 

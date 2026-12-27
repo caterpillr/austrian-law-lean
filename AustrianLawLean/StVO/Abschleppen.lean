@@ -257,7 +257,7 @@ theorem stvo_kosten :
     zahler nein ⟨ja, nein, nein, ja⟩ false = .keineVorschreibung ∧ zahler ja ⟨ja, nein, nein, nein⟩ false = .inhaberOderZulassungsbesitzer ∧ zahler ja ⟨nein, offen, nein, nein⟩ false = .offen ∧ zahler offen ⟨ja, nein, nein, ja⟩ false = .offen := by
   decide
 
-/-- Ist die Frist, die rechnerisch am Tag `ende` abläuft, am Tag `tag` noch offen? Endet sie vor dem Jahr 2000, ist das Ergebnis danach `offen`, weil `Datum.toTag` erst ab 2000 zählt. -/
+/-- Ist die Frist, die rechnerisch am Tag `ende` abläuft, am Tag `tag` noch offen? Endet sie vor dem Jahr 2000, ist das Ergebnis danach `offen`, weil die freien Tage vor 2000 nicht belegt sind. -/
 def fristLaeuft (ende tag : Datum) : Wertung :=
   if tag.le ende then ja else if ende.jahr < 2000 then offen else Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung ende tag
 

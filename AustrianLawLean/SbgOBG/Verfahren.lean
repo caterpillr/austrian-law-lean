@@ -203,7 +203,7 @@ def entfernenDarf (stichtag : Datum) (z : Zustand) (ausgenommenZ2356 : Bool) : O
       | .berechtigt => .nein
 
 /-- § 8 Satz 3: Sind die Rechte am Gegenstand am Tag `heute` erloschen? `zugestellt`: Zustellung der Aufforderung zur Übernahme,
-`none`: noch nicht zugestellt; `uebernommenAm`: Übernahme. Bei Zustellung vor 2000 rechnet die Tageszählung nicht: `offen`. `none`: `heute` vor `geltungsbeginn`. -/
+`none`: noch nicht zugestellt; `uebernommenAm`: Übernahme. Bei Zustellung vor 2000 rechnet das Modul nicht: `offen`. `none`: `heute` vor `geltungsbeginn`. -/
 def rechteErloschen (zugestellt uebernommenAm : Option Datum) (heute : Datum) : Option Wertung :=
   geltend heute <|
     match zugestellt with

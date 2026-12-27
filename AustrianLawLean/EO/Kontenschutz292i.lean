@@ -260,13 +260,13 @@ def einvernehmung292i (aufschubUnzumutbar : Wertung) : Ausgang :=
 def recht292j (fortlaufend festeBetraegeBezahlt aufstellungErhalten : Bool) : Ausgang :=
   if fortlaufend && festeBetraegeBezahlt && !aufstellungErhalten then .besteht else .nichtGeregelt
 
-/-- **§ 292j Abs 1 Satz 2 (eine Zählweise):** Bis zu welchem Tag ist der Gebrauch des Rechts anzukündigen? ‚mindestens vier Wochen vorher‘: 28 Tage (Abstand) oder 29 Tage (volle Tage, `Edikt167.Zaehlung175`) vor dem Tag des Gebrauchs, zurückberechnet (`Grundlagen.Fristende.Fristfunktion.rueckwaerts`). Ein Gebrauch, vor dem die Tageszählung keine 29 Tage hat: `none`.
+/-- **§ 292j Abs 1 Satz 2 (eine Zählweise):** Bis zu welchem Tag ist der Gebrauch des Rechts anzukündigen? ‚mindestens vier Wochen vorher‘: 28 Tage (Abstand) oder 29 Tage (volle Tage, `Edikt167.Zaehlung175`) vor dem Tag des Gebrauchs, zurückberechnet (`Grundlagen.Fristende.Fristfunktion.rueckwaerts`). Ein Gebrauch, vor dem seit dem 1. 1. 2000 keine 29 Tage liegen: `none` (die freien Tage davor sind nicht belegt).
     * @key p292j/abs1/satz2 -/
 def ankuendigungEnde292j (z : Edikt167.Zaehlung175) (k : Fristkalender) (gebrauch : KalenderTag) : Option Ende :=
   let tage := match z with
     | .abstand => 28
     | .volleTage => 29
-  if gebrauch.val.toTag < 29 then none
+  if gebrauch.val.toTag < Datum.toTag ⟨2000, 1, 1⟩ + 29 then none
   else some (Fristfunktion.rueckwaerts.ende k (gebrauch.val.toTag - tage))
 
 /-- **§ 292j Abs 1 Satz 2 (beide Zählweisen):** Ist die Ankündigung rechtzeitig? Nach beiden Zählweisen gleich, dann diese Wertung, sonst `offen`. Ein Gebrauch vor der Ankündigung ist als Fall des Satzes 2 unmöglich (‚vorher‘): `none`; ebenso wie `ankuendigungEnde292j`.

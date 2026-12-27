@@ -49,7 +49,7 @@ kennt keine Hemmung durch Krankenstand.
 ## Befunde
 
 * **Jeder Karenztag zählt genau einen Tag (Rechnung der Lesart, ausgewiesen; `abgelaufen_iff`, `letzter_tag`, `jeder_karenztag_zaehlt`):** Für jedes Ende des
-  Urlaubsjahres und jeden gültigen Stichtag ab 2000 ist der Anspruch mit `t` Karenztagen genau dann verjährt, wenn der Stichtag mehr
+  Urlaubsjahres und jeden gültigen Stichtag ab 1600 ist der Anspruch mit `t` Karenztagen genau dann verjährt, wenn der Stichtag mehr
   als `t` Tage nach dem Ende der Zweijahresfrist liegt. Ein Karenztag mehr schiebt den Eintritt um genau einen Tag hinaus. Ohne Karenz
   rechnet das Modul wie `LAG.Urlaub.rechnerischAbgelaufen` (`ohne_karenz_wie_monate`), mehr Karenz verjährt nie früher (`karenztage_nie_frueher`,
   `teil_nie_frueher`).
@@ -87,7 +87,7 @@ Abweichung betrifft also nur wenige Tage um das Ende der Frist (`lesarten_abstan
    nicht, ob eine Karenz vor dem Ende des Urlaubsjahres, nach dem Ende der Frist oder eine aufgeschobene Karenz (§ 37) mitzählt, und nicht,
    ob die Karenz des anderen Elternteils zählt (das Modell nimmt in den Beispielen nur die eigene). Die übergebenen Teile überschneiden
    sich nicht; überschneidende Tage zählt `karenzTage` doppelt.
-4. Ein Karenzteil, dessen letzter Tag vor dem ersten liegt, hat 0 Tage. Daten ab 2000.
+4. Ein Karenzteil, dessen letzter Tag vor dem ersten liegt, hat 0 Tage. Daten ab 1600.
 5. **Ganze Monate** (`Karenzteil.ganzeMonate`, nur für den Vergleich mit `LAG.Urlaub`): vom Beginn bis zum Vortag des Tages gleicher
    Benennung `k` Monate später, mit der Klemmregel am Monatsende. Beginnt die Karenz am 29. bis 31. und fehlt dieser Tag im Zielmonat, endet
    sie danach einen Tag vor dem Monatsende (zwei Monate ab 31. 12. 2026: bis 27. 2. 2027, 59 Tage); liest man »bis zum letzten Tag
@@ -153,26 +153,26 @@ theorem toTag_fristende (ende : Datum) (tage : Nat) :
     Datum.toTag (fristende ende tage) = Datum.toTag (ende.plusMonate 24) + tage :=
   Datum.toTag_plusTage _ _
 
-/-- Hilfssatz (ausgewiesen): Der letzte Tag der Frist ist ein gültiges Datum ab 2000. -/
+/-- Hilfssatz (ausgewiesen): Der letzte Tag der Frist ist ein gültiges Datum ab 1600. -/
 theorem fristende_gueltig (ende : Datum) (tage : Nat) :
-    (fristende ende tage).gueltig = true ∧ 2000 ≤ (fristende ende tage).jahr := by
+    (fristende ende tage).gueltig = true ∧ 1600 ≤ (fristende ende tage).jahr := by
   unfold fristende UrlG.Verjaehrung.letzterTagTage Datum.plusTage
   exact ⟨(Datum.ofTag_spec _).1, (Datum.ofTag_spec _).2.1⟩
 
-/-- Hilfssatz (ausgewiesen): `n` Tage nach einem Datum ist ein gültiges Datum ab 2000. -/
+/-- Hilfssatz (ausgewiesen): `n` Tage nach einem Datum ist ein gültiges Datum ab 1600. -/
 theorem plusTage_gueltig_jahr (d : Datum) (n : Nat) :
-    (d.plusTage n).gueltig = true ∧ 2000 ≤ (d.plusTage n).jahr := by
+    (d.plusTage n).gueltig = true ∧ 1600 ≤ (d.plusTage n).jahr := by
   unfold Datum.plusTage
   exact ⟨(Datum.ofTag_spec _).1, (Datum.ofTag_spec _).2.1⟩
 
-/-- Hilfssatz (Kalender): Der Vortag eines gültigen Datums ab 2000, das nicht der 1. 1. 2000 ist, hat die vorige Tageszahl. -/
-theorem toTag_vortag (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) (hpos : 0 < Datum.toTag d) :
+/-- Hilfssatz (Kalender): Der Vortag eines gültigen Datums ab 1600, das nicht der 1. 1. 1600 ist, hat die vorige Tageszahl. -/
+theorem toTag_vortag (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) (hpos : 0 < Datum.toTag d) :
     Datum.toTag (Datum.vortag d) + 1 = Datum.toTag d := by
   have hd' := hd
   simp only [Datum.gueltig, Bool.and_eq_true, decide_eq_true_eq] at hd'
   obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hd'
   obtain ⟨j, m, t⟩ := d
-  simp only at h1 h2 h3 h4 h2000
+  simp only at h1 h2 h3 h4 h1600
   by_cases ht : 1 < t
   · simp only [Datum.vortag, ht, ite_true, Datum.toTag]
     omega
@@ -185,8 +185,8 @@ theorem toTag_vortag (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jah
     · have hm1 : m = 1 := by omega
       have ht1 : t = 1 := by omega
       subst hm1 ht1
-      have hj : 2001 ≤ j := by
-        refine Nat.lt_of_le_of_ne h2000 ?_
+      have hj : 1601 ≤ j := by
+        refine Nat.lt_of_le_of_ne h1600 ?_
         intro hj
         subst hj
         simp [Datum.toTag, Datum.tageVorJahr, Datum.tageVorMonat] at hpos
@@ -201,9 +201,9 @@ theorem toTag_vortag (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jah
 /-! ## Die Frist in Kalendertagen -/
 
 /-- **Befund (§ 100 Abs 7, Lesart in Kalendertagen, allgemein): genau `tage` Tage nach dem Ende der Zweijahresfrist.** Für jedes Ende des
-    Urlaubsjahres (die Tageszählung ist ab 2000 sinnvoll, Annahme 4), jeden gültigen Stichtag ab 2000 und jede Zahl `t` von Karenztagen:
+    Urlaubsjahres (Annahme 4), jeden gültigen Stichtag ab 1600 und jede Zahl `t` von Karenztagen:
     Der Anspruch ist genau dann verjährt, wenn die Tageszahl des Stichtags größer ist als die des Endes der Zweijahresfrist plus `t`. -/
-theorem abgelaufen_iff (ende stichtag : Datum) (t : Nat) (hs : stichtag.gueltig = true) (hs2 : 2000 ≤ stichtag.jahr) :
+theorem abgelaufen_iff (ende stichtag : Datum) (t : Nat) (hs : stichtag.gueltig = true) (hs2 : 1600 ≤ stichtag.jahr) :
     rechnerischAbgelaufen ende stichtag t = true ↔ Datum.toTag (ende.plusMonate 24) + t < Datum.toTag stichtag := by
   have hf := fristende_gueltig ende t
   have hft := toTag_fristende ende t
@@ -256,7 +256,7 @@ example : fristende ⟨2026, 12, 31⟩ 615 = ⟨2030, 9, 7⟩ ∧ Datum.plusTage
 theorem karenztage_nie_frueher (ende stichtag : Datum) (t t' : Nat) (h : t ≤ t') (hs : stichtag.gueltig = true)
     (hv : rechnerischAbgelaufen ende stichtag t' = true) :
     rechnerischAbgelaufen ende stichtag t = true := by
-  have hs2 : 2000 ≤ stichtag.jahr := by
+  have hs2 : 1600 ≤ stichtag.jahr := by
     have hf := (fristende_gueltig ende t').2
     unfold rechnerischAbgelaufen Datum.lt at hv
     simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hv
@@ -287,12 +287,12 @@ example : rechnerischAbgelaufen ⟨2026, 12, 31⟩ ⟨2029, 3, 3⟩ 61 = true �
   rw [e] at h
   exact h
 
-/-- **Befund (§ 100 Abs 7, allgemein): Ohne Karenz rechnen beide Lesarten gleich.** Für jedes gültige Ende des Urlaubsjahres ab 2000 und jeden
+/-- **Befund (§ 100 Abs 7, allgemein): Ohne Karenz rechnen beide Lesarten gleich.** Für jedes gültige Ende des Urlaubsjahres ab 1600 und jeden
     Stichtag ist `rechnerischAbgelaufen ende stichtag 0` dasselbe wie `LAG.Urlaub.rechnerischAbgelaufen ende stichtag 0`. -/
-theorem ohne_karenz_wie_monate (ende stichtag : Datum) (he : ende.gueltig = true) (he2 : 2000 ≤ ende.jahr) :
+theorem ohne_karenz_wie_monate (ende stichtag : Datum) (he : ende.gueltig = true) (he2 : 1600 ≤ ende.jahr) :
     rechnerischAbgelaufen ende stichtag 0 = LAG.Urlaub.rechnerischAbgelaufen ende stichtag 0 := by
   have hk := (Datum.plusMonate_klemmt ende 24 he).1
-  have hj : 2000 ≤ (ende.plusMonate 24).jahr := by simp only [Datum.plusMonate]; omega
+  have hj : 1600 ≤ (ende.plusMonate 24).jahr := by simp only [Datum.plusMonate]; omega
   unfold rechnerischAbgelaufen fristende UrlG.Verjaehrung.letzterTagTage LAG.Urlaub.rechnerischAbgelaufen
   rw [Datum.plusTage_null _ hk hj]
 
@@ -322,10 +322,10 @@ example : karenzTage [⟨⟨2027, 5, 6⟩, ⟨2028, 3, 5⟩⟩, ⟨⟨2028, 9, 6
 /-! ## Ganze Monate gegen Kalendertage -/
 
 /-- **Befund (Kalender): Eine Karenz von `k` ganzen Monaten hat `monateUntergrenze k` bis `monateObergrenze k` Kalendertage.** Für jeden gültigen
-    Beginn ab 2000 und jedes `k ≥ 1`: Der Karenzteil `Karenzteil.ganzeMonate b k` hat so viele Tage wie die Monatsfrist von `b` bis zum Tag gleicher
+    Beginn ab 1600 und jedes `k ≥ 1`: Der Karenzteil `Karenzteil.ganzeMonate b k` hat so viele Tage wie die Monatsfrist von `b` bis zum Tag gleicher
     Benennung (`Datum.monate_laenge`): zwei Monate 59 bis 62 Tage. Liest man die Mindestdauer „zwei Monate“ (§ 35 Abs 5, § 36 Abs 1) so
     (Lesart), sind das je nach Beginn 59 bis 62 Kalendertage. -/
-theorem ganzeMonate_tage (b : Datum) (k : Nat) (hb : b.gueltig = true) (hb2 : 2000 ≤ b.jahr) (hk : 1 ≤ k) :
+theorem ganzeMonate_tage (b : Datum) (k : Nat) (hb : b.gueltig = true) (hb2 : 1600 ≤ b.jahr) (hk : 1 ≤ k) :
     (Karenzteil.ganzeMonate b k).tage = Datum.toTag (b.plusMonate k) - Datum.toTag b ∧
     Datum.monateUntergrenze k ≤ (Karenzteil.ganzeMonate b k).tage ∧
     (Karenzteil.ganzeMonate b k).tage ≤ Datum.monateObergrenze k := by
@@ -356,13 +356,13 @@ example : Karenzteil.ganzeMonate ⟨2027, 7, 1⟩ 2 = ⟨⟨2027, 7, 1⟩, ⟨20
 
 /-- Hilfssatz zu `verlaengerung_monate` (weniger als zwölf Monate): Der Beweis geht alle Paare aus Monat des Urlaubsjahresendes und Zahl der
     Monate durch, jeweils mit und ohne Schaltjahr in den beteiligten Jahren. -/
-theorem verlaengerung_unter_zwoelf (d : Datum) (k : Nat) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) (hk : k < 12) :
+theorem verlaengerung_unter_zwoelf (d : Datum) (k : Nat) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) (hk : k < 12) :
     Datum.toTag (d.plusMonate 24) + Datum.monateUntergrenzeRest k ≤ Datum.toTag (d.plusMonate (24 + k)) ∧
     Datum.toTag (d.plusMonate (24 + k)) ≤ Datum.toTag (d.plusMonate 24) + Datum.monateObergrenzeRest k := by
   obtain ⟨j, m, t⟩ := d
   simp only [Datum.gueltig, Bool.and_eq_true, decide_eq_true_eq] at hd
   obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hd
-  simp only at h1 h2 h3 h4 h2000
+  simp only at h1 h2 h3 h4 h1600
   have hs : Datum.tageVorJahr (j + 3) = Datum.tageVorJahr (j + 2) + (if Datum.schaltjahr (j + 2) then 366 else 365) :=
     Datum.tageVorJahr_succ (j + 2) (by omega)
   obtain rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl :
@@ -383,20 +383,20 @@ theorem verlaengerung_unter_zwoelf (d : Datum) (k : Nat) (hd : d.gueltig = true)
     cases s1 <;> cases s2 <;> simp at hs ⊢ <;> omega
 
 /-- **Befund (Monatslesart, allgemein): `k` Monate Karenz verlängern die Frist von `LAG.Urlaub` um `monateUntergrenze k` bis
-    `monateObergrenze k` Tage.** Für jedes gültige Ende des Urlaubsjahres ab 2000 und jedes `k`: Das Ende der Frist mit `k` Monaten Karenz
+    `monateObergrenze k` Tage.** Für jedes gültige Ende des Urlaubsjahres ab 1600 und jedes `k`: Das Ende der Frist mit `k` Monaten Karenz
     (`plusMonate ende (24 + k)`, wie in `LAG.Urlaub.rechnerischAbgelaufen`) liegt so viele Tage nach dem Ende ohne Karenz (`plusMonate ende 24`). Das gilt auch
     für ein Urlaubsjahr, das am 29. Februar endet (dort ist das Ende ohne Karenz der 28. Februar, mit Karenz kann es wieder der 29. sein). -/
-theorem verlaengerung_monate (d : Datum) (k : Nat) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+theorem verlaengerung_monate (d : Datum) (k : Nat) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     Datum.toTag (d.plusMonate 24) + Datum.monateUntergrenze k ≤ Datum.toTag (d.plusMonate (24 + k)) ∧
     Datum.toTag (d.plusMonate (24 + k)) ≤ Datum.toTag (d.plusMonate 24) + Datum.monateObergrenze k := by
   induction k using Nat.strongRecOn with
   | ind k ih =>
     by_cases hk : k < 12
-    · have h := verlaengerung_unter_zwoelf d k hd h2000 hk
+    · have h := verlaengerung_unter_zwoelf d k hd h1600 hk
       simp only [Datum.monateUntergrenze, Datum.monateObergrenze, Nat.div_eq_of_lt hk, Nat.mod_eq_of_lt hk]
       omega
     · have h := ih (k - 12) (by omega)
-      have hz := Datum.plusMonate_zwoelf_mehr d (24 + (k - 12)) hd h2000
+      have hz := Datum.plusMonate_zwoelf_mehr d (24 + (k - 12)) hd h1600
       rw [show 24 + (k - 12) + 12 = 24 + k by omega] at hz
       have hu : Datum.monateUntergrenze k = Datum.monateUntergrenze (k - 12) + 365 := by
         simp only [Datum.monateUntergrenze]
@@ -416,12 +416,12 @@ example : (⟨2024, 2, 29⟩ : Datum).plusMonate 24 = ⟨2026, 2, 28⟩ ∧ (⟨
   ⟨by decide, by decide, verlaengerung_monate _ 1 (by decide) (by decide)⟩
 
 /-- **Befund (§ 100 Abs 7, Vergleich der Lesarten, allgemein): Monate und Kalendertage enden höchstens `monateObergrenze k -
-    monateUntergrenze k` Tage auseinander.** Für jedes gültige Ende des Urlaubsjahres ab 2000, jedes `k` und jede Zahl `tage` von Karenztagen
+    monateUntergrenze k` Tage auseinander.** Für jedes gültige Ende des Urlaubsjahres ab 1600, jedes `k` und jede Zahl `tage` von Karenztagen
     zwischen `monateUntergrenze k` und `monateObergrenze k` (so viele hat jede Karenz von `k` ganzen Monaten, `ganzeMonate_tage`): Das Ende der
     Frist nach Tagen (`fristende ende tage`) und nach Monaten (`plusMonate ende (24 + k)`, `LAG.Urlaub.rechnerischAbgelaufen`) liegen in beiden Richtungen
     höchstens so viele Tage auseinander: bei zwei und bei sechs Monaten drei, bei zwölf einer, bei 18 vier. Scharf für `k` von 1 bis 23
     (`abstand_scharf`). -/
-theorem lesarten_abstand (ende : Datum) (k tage : Nat) (he : ende.gueltig = true) (he2 : 2000 ≤ ende.jahr)
+theorem lesarten_abstand (ende : Datum) (k tage : Nat) (he : ende.gueltig = true) (he2 : 1600 ≤ ende.jahr)
     (hu : Datum.monateUntergrenze k ≤ tage) (ho : tage ≤ Datum.monateObergrenze k) :
     Datum.toTag (fristende ende tage) ≤
       Datum.toTag (ende.plusMonate (24 + k)) + (Datum.monateObergrenze k - Datum.monateUntergrenze k) ∧
@@ -439,10 +439,10 @@ example : fristende ⟨2026, 12, 31⟩ 62 = ⟨2029, 3, 3⟩ ∧ (⟨2026, 12, 3
   ⟨by decide +kernel, by decide, by decide, (lesarten_abstand _ 2 62 (by decide) (by decide) (by decide) (by decide)).1⟩
 
 /-- **Befund (§ 100 Abs 7, Vergleich der Lesarten, allgemein): Wer nach der einen Lesart verjährt ist, ist es nach der anderen spätestens
-    `monateObergrenze k - monateUntergrenze k` Tage später.** Für jedes gültige Ende des Urlaubsjahres ab 2000, jeden gültigen Stichtag, jedes `k`
+    `monateObergrenze k - monateUntergrenze k` Tage später.** Für jedes gültige Ende des Urlaubsjahres ab 1600, jeden gültigen Stichtag, jedes `k`
     und jede Zahl `tage` von Karenztagen wie in `lesarten_abstand`: (1) Ist der Anspruch nach Monaten (`LAG.Urlaub.rechnerischAbgelaufen … k`) am Stichtag
     verjährt, so ist er nach Tagen so viele Tage später verjährt; (2) umgekehrt. -/
-theorem spaetestens_nach_abstand (ende stichtag : Datum) (k tage : Nat) (he : ende.gueltig = true) (he2 : 2000 ≤ ende.jahr)
+theorem spaetestens_nach_abstand (ende stichtag : Datum) (k tage : Nat) (he : ende.gueltig = true) (he2 : 1600 ≤ ende.jahr)
     (hs : stichtag.gueltig = true) (hu : Datum.monateUntergrenze k ≤ tage) (ho : tage ≤ Datum.monateObergrenze k) :
     (LAG.Urlaub.rechnerischAbgelaufen ende stichtag k = true →
       rechnerischAbgelaufen ende (stichtag.plusTage (Datum.monateObergrenze k - Datum.monateUntergrenze k)) tage = true) ∧
@@ -452,7 +452,7 @@ theorem spaetestens_nach_abstand (ende stichtag : Datum) (k tage : Nat) (he : en
   have hp := plusTage_gueltig_jahr stichtag (Datum.monateObergrenze k - Datum.monateUntergrenze k)
   have hst := Datum.toTag_plusTage stichtag (Datum.monateObergrenze k - Datum.monateUntergrenze k)
   have hk := (Datum.plusMonate_klemmt ende (24 + k) he).1
-  have hkj : 2000 ≤ (ende.plusMonate (24 + k)).jahr := by simp only [Datum.plusMonate]; omega
+  have hkj : 1600 ≤ (ende.plusMonate (24 + k)).jahr := by simp only [Datum.plusMonate]; omega
   have hf := fristende_gueltig ende tage
   constructor
   · intro h

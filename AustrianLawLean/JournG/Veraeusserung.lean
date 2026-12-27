@@ -196,7 +196,7 @@ theorem entschaedigung_beispiel : entschaedigungHalbcent 5432167 ⟨7, false⟩ 
     (**Lesart** für Beginn und Zählung). Das rechnerische Ende (`plusMonate`, Klemmregel) rückt, wenn es auf einen Samstag, Sonntag oder Feiertag fällt, auf den nächsten Werktag
     (`Fristende.Regel.zivilrecht`: § 903 Satz 3 ABGB, Art 5 EuFrÜb); am Karfreitag ist das Ende offen (Wertung `karfreitag`), die Antwort dann `offen`. Zu einer
     Erklärung vor der Veräußerung sagt der Text nichts: `offen`. Ebenso `offen` für eine Veräußerung vor dem 1. Jänner 2008: § 8
-    gilt in dieser Fassung erst ab dann, und die Tageszählung rechnet erst ab 2000. -/
+    gilt in dieser Fassung erst ab dann, und das Modul rechnet erst ab 2000. -/
 def erklaerungRechtzeitig (karfreitag : Wertung) (veraeusserung erklaerung : Datum) : Wertung :=
   if Datum.lt veraeusserung ⟨2008, 1, 1⟩ then .offen
   else if Datum.le veraeusserung erklaerung then
@@ -318,7 +318,7 @@ theorem anrechnung_beispiel : nachAnrechnungHalbcent 16296501 6000000 = 4296501 
 /-- Rechtzeitigkeit der Lösungserklärung: bis einen Monat nach dem Tag der Kenntnis (`plusMonate`, Klemmregel, **Lesart**); das rechnerische Ende rückt, wenn es auf einen Samstag, Sonntag
     oder Feiertag fällt, auf den nächsten Werktag (`Fristende.Regel.zivilrecht`, wie bei § 8 Abs 1); am Karfreitag ist es offen. `kenntnis` ist der Tag, an dem der Redakteur Kenntnis erlangt haben mußte.
     Eine Erklärung **vor** diesem Tag ist weder rechtzeitig noch verspätet, der Text sagt dazu nichts (der Redakteur kann früher tatsächlich Kenntnis gehabt haben): `offen`.
-    Bei Kenntnis vor dem 1. Jänner 2000 rechnet die Tageszählung nicht: `offen`. -/
+    Bei Kenntnis vor dem 1. Jänner 2000 rechnet das Modul nicht: `offen`. -/
 def aufloesungRechtzeitig (karfreitag : Wertung) (kenntnis erklaerung : Datum) : Wertung :=
   if Datum.lt kenntnis ⟨2000, 1, 1⟩ then .offen
   else if Datum.le kenntnis erklaerung then

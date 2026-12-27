@@ -9,7 +9,7 @@ keine Definition; es beweist Sätze über die Definitionen des Moduls `AustrianL
 Werte prüfen.
 
 Was hier **für alle Eingaben** bewiesen ist (mit `∀`):
-* Gewährungszeitraum (§ 35): Für jeden Beginn ab 2000 ist der 364. Tag (der Beginntag mitgezählt) ein zulässiges Ende, der nächste Tag und jeder spätere nicht mehr; ein kürzerer
+* Gewährungszeitraum (§ 35): Für jeden Beginn ab 1600 ist der 364. Tag (der Beginntag mitgezählt) ein zulässiges Ende, der nächste Tag und jeder spätere nicht mehr; ein kürzerer
   Zeitraum bleibt zulässig (`zeitraum_letztes_ende`, `zeitraum_spaeter_unzulaessig`, `zeitraum_kuerzer_zulaessig`).
 * Einkommen (§ 36a Abs 2; die Sätze zu festen Sätzen, Winterfeiertagsvergütung, Hinzurechnung und Pauschalierung sind als Entfaltung der Definition ausgewiesen, unter der Annahme des Grundmoduls, dass der Posten in der Summe enthalten ist): Feste Sätze nach § 67 EStG und die Winterfeiertagsvergütung ändern das Einkommen nie, wenn sie in der Summe des EStG-Einkommens enthalten sind
   (`einkommen_fester_satz_unerheblich`, `einkommen_winterfeiertag_unerheblich`); Unfallversorgungsbezüge zählen im Modell mit der abgerundeten Hälfte
@@ -22,7 +22,7 @@ Was hier **für alle Eingaben** bewiesen ist (mit `∀`):
   mit dem Jahreswert (`monatswert_durchgehend_grenzen`, `monatswert_voruebergehend_grenzen`, `monatswert_mono`, `vorlaeufiger_monatswert_isSome_gdw`, `vorlaeufiger_monatswert_durchschnitt`).
 * Fortbezug (§ 37): Die Frist ist feststehend, die Bedingungen sind es nicht: Außerhalb der Frist ist das Ergebnis immer „außerhalb der Frist“, auch bei offenen oder fehlenden
   Bedingungen (`fortbezug_ausserhalb_gdw`, `fortbezug_ausserhalb_hat_vorrang`, wie die weiteren Fortbezugssätze zur Bedingung ausgewiesen); innerhalb der Frist entscheiden allein die Bedingungen (`fortbezug_ermessen_gdw`,
-  `fortbezug_offen_gdw`, `fortbezug_bedingungen_fehlen_gdw`). Bei gleichem letztem Bezug und gleicher Verlängerung macht ein späterer Stichtag nie wieder rechtzeitig (`fortbezug_spaeter_bleibt_ausserhalb`; das ist die Lesart des Grundmoduls: eine Höchstfrist ohne Verschiebung); ist ein gültiger Stichtag ab 2000 mit der Verlängerung `v'` verspätet, ist er es mit jeder kleineren auch
+  `fortbezug_offen_gdw`, `fortbezug_bedingungen_fehlen_gdw`). Bei gleichem letztem Bezug und gleicher Verlängerung macht ein späterer Stichtag nie wieder rechtzeitig (`fortbezug_spaeter_bleibt_ausserhalb`; das ist die Lesart des Grundmoduls: eine Höchstfrist ohne Verschiebung); ist ein gültiger Stichtag ab 1600 mit der Verlängerung `v'` verspätet, ist er es mit jeder kleineren auch
   (`fortbezug_verlaengerung_hilft`); das Fristende liegt 1825 bis 1830 Tage plus Verlängerung nach dem letzten Bezug (`frist_laenge`).
 
 Die Aufzählung ist nicht abschließend. Nicht bewiesen sind Allaussagen zu den Nachweisarten, der Erklärung, den Fristen für Mitteilungen und Vorlage (§ 36c, Kalender des AVG)
@@ -51,15 +51,15 @@ namespace AustrianLawLean.AlVG.NotstandshilfeEinkommen
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-! ## Hilfssatz: Ordnung der Daten ab 2000 -/
+/-! ## Hilfssatz: Ordnung der Daten ab 1600 -/
 
-/-- Für gültige Daten ab 2000 ist `Datum.lt` der Vergleich der Tageszahlen (Hilfssatz). -/
-private theorem lt_gdw_toTag_alvg (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (ha2 : 2000 ≤ a.jahr) (hb2 : 2000 ≤ b.jahr) :
+/-- Für gültige Daten ab 1600 ist `Datum.lt` der Vergleich der Tageszahlen (Hilfssatz). -/
+private theorem lt_gdw_toTag_alvg (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (ha2 : 1600 ≤ a.jahr) (hb2 : 1600 ≤ b.jahr) :
     Datum.lt a b = true ↔ Datum.toTag a < Datum.toTag b :=
   ⟨Datum.toTag_lt a b ha hb ha2, Datum.lt_of_toTag_lt a b ha hb hb2⟩
 
-/-- Für gültige Daten ab 2000 ist `Datum.le` der Vergleich der Tageszahlen (Hilfssatz). -/
-private theorem le_gdw_toTag_alvg (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (ha2 : 2000 ≤ a.jahr) (hb2 : 2000 ≤ b.jahr) :
+/-- Für gültige Daten ab 1600 ist `Datum.le` der Vergleich der Tageszahlen (Hilfssatz). -/
+private theorem le_gdw_toTag_alvg (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (ha2 : 1600 ≤ a.jahr) (hb2 : 1600 ≤ b.jahr) :
     Datum.le a b = true ↔ Datum.toTag a ≤ Datum.toTag b := by
   have h1 : Datum.le a b = true ↔ ¬ Datum.lt b a = true := by
     simp only [Datum.le, Datum.lt, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]
@@ -76,8 +76,8 @@ theorem zeitraum_gdw (beginn ende : Datum) :
   simp only [gewaehrungszeitraumZulaessig, Bool.and_eq_true, decide_eq_true_eq]
   constructor <;> rintro ⟨h1, h2⟩ <;> exact ⟨h1, by omega⟩
 
-/-- **Satz (für jeden Beginn ab 2000):** Der 363. Tag nach dem Beginn (364 Tage, Beginntag mitgezählt = 52 Wochen) ist ein zulässiges Ende, der Tag danach nicht (Lesart der Zählung: siehe `Spannungen` im Grundmodul; zählt man den Beginntag nicht mit, wäre der Tag danach der letzte). Dass auch jeder spätere Tag unzulässig ist, zeigt `zeitraum_spaeter_unzulaessig`. -/
-theorem zeitraum_letztes_ende (beginn : Datum) (hb : beginn.gueltig = true) (h2 : 2000 ≤ beginn.jahr) :
+/-- **Satz (für jeden Beginn ab 1600):** Der 363. Tag nach dem Beginn (364 Tage, Beginntag mitgezählt = 52 Wochen) ist ein zulässiges Ende, der Tag danach nicht (Lesart der Zählung: siehe `Spannungen` im Grundmodul; zählt man den Beginntag nicht mit, wäre der Tag danach der letzte). Dass auch jeder spätere Tag unzulässig ist, zeigt `zeitraum_spaeter_unzulaessig`. -/
+theorem zeitraum_letztes_ende (beginn : Datum) (hb : beginn.gueltig = true) (h2 : 1600 ≤ beginn.jahr) :
     gewaehrungszeitraumZulaessig beginn (Datum.plusTage beginn 363) = true ∧
     gewaehrungszeitraumZulaessig beginn (Datum.plusTage beginn 364) = false := by
   have e363 := Datum.ofTag_spec (Datum.toTag beginn + 363)
@@ -226,8 +226,8 @@ theorem vorlaeufiger_monatswert_durchschnitt (s : Int) (m : Nat) (hm : 1 ≤ m) 
 
 /-! ## § 37: Fortbezug -/
 
-/-- **Satz (für jeden letzten Bezug ab 2000 und jede Verlängerung):** Das Fristende liegt mindestens 1825 und höchstens 1830 Tage nach dem letzten Bezug, vermehrt um die Verlängerung (die Schranke stammt aus `Datum.monate_laenge`; `frist_laenge_beispiele` zeigt 1826 und 1827 Tage). -/
-theorem frist_laenge (b : Datum) (hb : b.gueltig = true) (h2 : 2000 ≤ b.jahr) (v : Nat) :
+/-- **Satz (für jeden letzten Bezug ab 1600 und jede Verlängerung):** Das Fristende liegt mindestens 1825 und höchstens 1830 Tage nach dem letzten Bezug, vermehrt um die Verlängerung (die Schranke stammt aus `Datum.monate_laenge`; `frist_laenge_beispiele` zeigt 1826 und 1827 Tage). -/
+theorem frist_laenge (b : Datum) (hb : b.gueltig = true) (h2 : 1600 ≤ b.jahr) (v : Nat) :
     Datum.toTag b + 1825 + v ≤ Datum.toTag (fristEndeFortbezug b v) ∧
     Datum.toTag (fristEndeFortbezug b v) ≤ Datum.toTag b + 1830 + v := by
   have h := Datum.monate_laenge b 60 hb h2
@@ -287,7 +287,7 @@ theorem fortbezug_grenze (b : Datum) (v : Nat) (w : Wertung) :
     fortbezug b (fristEndeFortbezug b v) v w ≠ .ausserhalbDerFrist ∧
     fortbezug b (Datum.plusTage (fristEndeFortbezug b v) 1) v w = .ausserhalbDerFrist := by
   have eg : (fristEndeFortbezug b v).gueltig = true := Datum.plusTage_gueltig _ _
-  have ej : 2000 ≤ (fristEndeFortbezug b v).jahr := (Datum.ofTag_spec _).2.1
+  have ej : 1600 ≤ (fristEndeFortbezug b v).jahr := (Datum.ofTag_spec _).2.1
   constructor
   · intro h
     rw [fortbezug_ausserhalb_gdw] at h
@@ -296,16 +296,16 @@ theorem fortbezug_grenze (b : Datum) (v : Nat) (w : Wertung) :
     rw [lt_gdw_toTag_alvg _ _ eg (Datum.plusTage_gueltig _ _) ej (Datum.ofTag_spec _).2.1, Datum.toTag_plusTage]
     omega
 
-/-- **Satz (für jeden gültigen Stichtag ab 2000):** Eine größere Verlängerung nach § 37 Satz 2 macht einen Stichtag nie verspätet: Ist ein Stichtag auch mit der größeren Verlängerung `v'` verspätet,
+/-- **Satz (für jeden gültigen Stichtag ab 1600):** Eine größere Verlängerung nach § 37 Satz 2 macht einen Stichtag nie verspätet: Ist ein Stichtag auch mit der größeren Verlängerung `v'` verspätet,
     so ist er es mit jeder kleineren `v ≤ v'` erst recht. -/
-theorem fortbezug_verlaengerung_hilft (b s : Datum) (hs : s.gueltig = true) (hs2 : 2000 ≤ s.jahr)
+theorem fortbezug_verlaengerung_hilft (b s : Datum) (hs : s.gueltig = true) (hs2 : 1600 ≤ s.jahr)
     (v v' : Nat) (hv : v ≤ v') (w w' : Wertung) (h : fortbezug b s v' w = .ausserhalbDerFrist) :
     fortbezug b s v w' = .ausserhalbDerFrist := by
   rw [fortbezug_ausserhalb_gdw] at h ⊢
   have e1 : (fristEndeFortbezug b v).gueltig = true := Datum.plusTage_gueltig _ _
   have e2 : (fristEndeFortbezug b v').gueltig = true := Datum.plusTage_gueltig _ _
-  have j1 : 2000 ≤ (fristEndeFortbezug b v).jahr := (Datum.ofTag_spec _).2.1
-  have j2 : 2000 ≤ (fristEndeFortbezug b v').jahr := (Datum.ofTag_spec _).2.1
+  have j1 : 1600 ≤ (fristEndeFortbezug b v).jahr := (Datum.ofTag_spec _).2.1
+  have j2 : 1600 ≤ (fristEndeFortbezug b v').jahr := (Datum.ofTag_spec _).2.1
   rw [lt_gdw_toTag_alvg _ _ e2 hs j2 hs2] at h
   rw [lt_gdw_toTag_alvg _ _ e1 hs j1 hs2]
   simp only [fristEndeFortbezug, Datum.toTag_plusTage] at h ⊢

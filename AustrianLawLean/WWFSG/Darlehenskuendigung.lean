@@ -299,11 +299,11 @@ def ueberhoehterMietzins (vermietetZuHoch umgehung : Wertung) : Wertung := Wertu
 /-- § 13 Abs 1 und 2: frühestes Ende der Kündigungsfrist: mindestens sechs Monate ab Zugang, länger nach dem Vertrag. -/
 def fruehestesEnde (zugang : Datum) (vertragsMonate : Nat) : Datum := Datum.plusMonate zugang (max vertragsMonate 6)
 
-/-- **Satz (Mindestfrist):** Für einen gültigen Zugangstag ab 2000 liegt das früheste Ende nie vor dem Ende der sechs Monate ab
+/-- **Satz (Mindestfrist):** Für einen gültigen Zugangstag ab 1600 liegt das früheste Ende nie vor dem Ende der sechs Monate ab
     Zugang, was immer der Vertrag sagt. -/
-theorem kuendigungsfrist_mindestens_sechs (z : Datum) (hz : z.gueltig = true) (h2000 : 2000 ≤ z.jahr) (n : Nat) :
+theorem kuendigungsfrist_mindestens_sechs (z : Datum) (hz : z.gueltig = true) (h1600 : 1600 ≤ z.jahr) (n : Nat) :
     Datum.toTag (Datum.plusMonate z 6) ≤ Datum.toTag (fruehestesEnde z n) :=
-  Datum.plusMonate_mono_monate z 6 (max n 6) hz h2000 (by omega)
+  Datum.plusMonate_mono_monate z 6 (max n 6) hz h1600 (by omega)
 
 example : Datum.toTag (Datum.plusMonate ⟨2026, 1, 15⟩ 6) ≤ Datum.toTag (fruehestesEnde ⟨2026, 1, 15⟩ 3) :=
   kuendigungsfrist_mindestens_sechs ⟨2026, 1, 15⟩ (by decide) (by decide) 3

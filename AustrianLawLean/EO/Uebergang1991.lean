@@ -539,14 +539,14 @@ theorem ende10p3_wie_308a (u f : KalenderTag) (hu : 2000 ≤ u.val.jahr) (hf : 2
     omega
   unfold ende10p3 beginn10p3 Verwalter308.dreiMonate308a
   by_cases h : Datum.lt u.val f.val = true
-  · have ht := Datum.toTag_lt u.val f.val u.property f.property hu h
+  · have ht := Datum.toTag_lt u.val f.val u.property f.property (Datum.ab1600 hu) h
     simp [h, h1 _ hf, Nat.le_of_lt ht]
   · by_cases hle : u.val.toTag ≤ f.val.toTag
     · have he : u.val.toTag = f.val.toTag := by
         rcases Nat.lt_or_ge u.val.toTag f.val.toTag with hl | hg
-        · exact absurd (Datum.lt_of_toTag_lt _ _ u.property f.property hf hl) h
+        · exact absurd (Datum.lt_of_toTag_lt _ _ u.property f.property (Datum.ab1600 hf) hl) h
         · omega
-      have hd := Datum.toTag_inj u.val f.val u.property f.property hu hf he
+      have hd := Datum.toTag_inj u.val f.val u.property f.property (Datum.ab1600 hu) (Datum.ab1600 hf) he
       simp [h1 _ hf, hd]
     · simp [h, hle, h1 _ hu]
 

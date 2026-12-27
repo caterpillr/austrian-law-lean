@@ -124,23 +124,13 @@ open AustrianLawLean.ArbVG.Verhandlungsgremium177
 open AustrianLawLean.ArbVG.EuropaVereinbarung189
 open AustrianLawLean.ArbVG.EuropaRat194
 
-/-- Tageszahl eines Datums vor oder nach 2000, um 400 Jahre verschoben. Die Tageszählung von `Grundlagen.Datum`
-beginnt 2000; der gregorianische Kalender wiederholt sich alle 400 Jahre (146 097 Tage, durch 7 teilbar), Wochentag
-und Schaltjahre bleiben also gleich. -/
-def arbvgTagAlt (d : Datum) : Tag := Grundlagen.Datum.toTag ⟨d.jahr + 400, d.monat, d.tag⟩
-
-/-- Umkehrung von `arbvgTagAlt`. -/
-def arbvgDatumAlt (t : Tag) : Datum :=
-  let e := Grundlagen.Datum.ofTag t
-  ⟨e.jahr - 400, e.monat, e.tag⟩
-
-/-- Ende einer Frist des § 206, verschoben nach § 33 Abs. 2 AVG; `t` ist eine Tageszahl aus `arbvgTagAlt`. -/
-def arbvgEndeAlt (k : Kalender) (t : Tag) : Datum := arbvgDatumAlt (verschiebe k maxVerschiebung t)
+/-- Ende einer Frist des § 206, verschoben nach § 33 Abs. 2 AVG; `t` ist eine Tageszahl (`Datum.toTag`, ab 1600). -/
+def arbvgEnde206 (k : Kalender) (t : Tag) : Datum := Grundlagen.Datum.ofTag (verschiebe k maxVerschiebung t)
 
 /-- Freie Tage für die Fristen des § 206: Feiertage des Feiertagsruhegesetzes und Karfreitage 1996, 1997 und 2000
-(Ostern am 7. April 1996, 30. März 1997 und 23. April 2000), als Tageszahlen aus `arbvgTagAlt`. -/
+(Ostern am 7. April 1996, 30. März 1997 und 23. April 2000), als Tageszahlen. -/
 def arbvgKalender206 : Kalender where
-  keineFeiertage := [(⟨1996, 4, 5⟩ : Datum), ⟨1997, 3, 28⟩, ⟨2000, 4, 21⟩].map arbvgTagAlt
+  keineFeiertage := [(⟨1996, 4, 5⟩ : Datum), ⟨1997, 3, 28⟩, ⟨2000, 4, 21⟩].map Grundlagen.Datum.toTag
   freieTage :=
     [(⟨1996, 1, 1⟩ : Datum), ⟨1996, 1, 6⟩, ⟨1996, 4, 5⟩, ⟨1996, 4, 8⟩, ⟨1996, 5, 1⟩, ⟨1996, 5, 16⟩,
       ⟨1996, 5, 27⟩, ⟨1996, 6, 6⟩, ⟨1996, 8, 15⟩, ⟨1996, 10, 26⟩, ⟨1996, 11, 1⟩, ⟨1996, 12, 8⟩,
@@ -150,7 +140,7 @@ def arbvgKalender206 : Kalender where
       ⟨1997, 12, 25⟩, ⟨1997, 12, 26⟩,
       ⟨2000, 1, 1⟩, ⟨2000, 1, 6⟩, ⟨2000, 4, 21⟩, ⟨2000, 4, 24⟩, ⟨2000, 5, 1⟩, ⟨2000, 6, 1⟩,
       ⟨2000, 6, 12⟩, ⟨2000, 6, 22⟩, ⟨2000, 8, 15⟩, ⟨2000, 10, 26⟩, ⟨2000, 11, 1⟩, ⟨2000, 12, 8⟩,
-      ⟨2000, 12, 25⟩, ⟨2000, 12, 26⟩].map arbvgTagAlt
+      ⟨2000, 12, 25⟩, ⟨2000, 12, 26⟩].map Grundlagen.Datum.toTag
 
 /-! ## § 202: Tendenzunternehmen -/
 
@@ -264,13 +254,13 @@ def arbvgAltvereinbarung (erst1999Erfasst : Bool) (abschluss : Datum) (fuerAlle 
 Verschiebung nach § 33 Abs. 2 AVG. `k` muss die freien Tage enthalten (`arbvgKalender206`).
 @key p206/abs2/satz1 @key p206/abs8 -/
 def arbvgMitteilenBis (k : Kalender) (erst1999Erfasst : Bool) : Datum :=
-  arbvgEndeAlt k (arbvgTagAlt (Grundlagen.Datum.plusMonate (arbvgStichtag erst1999Erfasst) 3))
+  arbvgEnde206 k (Grundlagen.Datum.toTag (Grundlagen.Datum.plusMonate (arbvgStichtag erst1999Erfasst) 3))
 
 /-- Bis wann war die Vereinbarung aufzulegen? Drei Tage nach dem Stichtag (Lesart: „diesem Zeitpunkt“ ist der
 Stichtag, nicht die Mitteilung), mit Verschiebung.
 @key p206/abs2/satz2 -/
 def arbvgAuflegenBis (k : Kalender) (erst1999Erfasst : Bool) : Datum :=
-  arbvgEndeAlt k (arbvgTagAlt (arbvgStichtag erst1999Erfasst) + 3)
+  arbvgEnde206 k (Grundlagen.Datum.toTag (arbvgStichtag erst1999Erfasst) + 3)
 
 /-- Konnten fehlende Arbeitnehmer nachträglich einbezogen werden? Binnen sechs Monaten ab dem Stichtag mit der
 Mehrheit der Vertreter der Betroffenen. `none`: unmögliche Zahlen.
@@ -279,7 +269,7 @@ def arbvgEinbeziehung (k : Kalender) (erst1999Erfasst : Bool) (tag : Datum) (ver
     Option Bool :=
   if vertreter = 0 ∨ vertreter < zustimmend then none
   else some (Datum.le tag
-      (arbvgEndeAlt k (arbvgTagAlt (Grundlagen.Datum.plusMonate (arbvgStichtag erst1999Erfasst) 6)))
+      (arbvgEnde206 k (Grundlagen.Datum.toTag (Grundlagen.Datum.plusMonate (arbvgStichtag erst1999Erfasst) 6)))
     && decide (vertreter < 2 * zustimmend))
 
 /-- Ergebnis zur Geltung des V. Teiles bei älterer Vereinbarung. -/
@@ -433,7 +423,7 @@ theorem arbvg_206_stichtage :
 Mitteilung, erst am 27. Dezember 1996. -/
 theorem arbvg_206_auflegen_lesarten :
     arbvgAuflegenBis arbvgKalender206 false = ⟨1996, 9, 25⟩ ∧
-    arbvgEndeAlt arbvgKalender206 (arbvgTagAlt (arbvgMitteilenBis arbvgKalender206 false) + 3) =
+    arbvgEnde206 arbvgKalender206 (Grundlagen.Datum.toTag (arbvgMitteilenBis arbvgKalender206 false) + 3) =
       ⟨1996, 12, 27⟩ := by decide +kernel
 
 /-- Die Ausnahmen des Abs. 9 mit ihren Randtagen; ohne länderübergreifende Unterrichtung bleibt der V. Teil

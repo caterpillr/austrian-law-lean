@@ -232,7 +232,7 @@ def gastkarteLetzterTag (z : Zaehlweise) (ausgabe : Datum) : Datum :=
   Datum.plusTage ausgabe (gastkarteTage z)
 
 /-- § 9 Abs 2 Satz 2: Ist die Fischergastkarte am `tag` gültig (zeitlich; die Beschränkung auf bestimmte Fischwässer ist
-    nicht modelliert)? Gerechnet mit den Tageszahlen `Datum.toTag` (sinnvoll ab dem Jahr 2000). -/
+    nicht modelliert)? Gerechnet mit den Tageszahlen `Datum.toTag` (gedacht ab dem Jahr 2000). -/
 def gastkarteGueltig (z : Zaehlweise) (ausgabe tag : Datum) : Bool :=
   decide (Datum.toTag ausgabe ≤ Datum.toTag tag ∧ Datum.toTag tag ≤ Datum.toTag ausgabe + gastkarteTage z)
 

@@ -85,10 +85,10 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.AVG.Fristen
 
-/-- Ein Kalendertag als Zählung ab dem 1. Jänner 2000 (Tag 0, ein Samstag). -/
+/-- Ein Kalendertag als Zählung ab dem 1. Jänner 1600 (Tag 0, ein Samstag). -/
 abbrev Tag := Nat
 
-/-- Ein Kalenderdatum: der gemeinsame Datumstyp `Grundlagen.Datum` (Jahr ab 2000 für die Tageszählung). -/
+/-- Ein Kalenderdatum: der gemeinsame Datumstyp `Grundlagen.Datum` (Jahr ab 1600 für die Tageszählung). -/
 abbrev Datum := Grundlagen.Datum
 
 /-- Gregorianisches Schaltjahr (Weiterleitung an `Grundlagen.Datum.schaltjahr`). -/
@@ -100,7 +100,7 @@ abbrev tageImMonat (j m : Nat) : Nat := Grundlagen.Datum.tageImMonat j m
 /-- Länge des Jahres `j` in Tagen. -/
 def tageImJahr (j : Nat) : Nat := if istSchaltjahr j then 366 else 365
 
-/-- Tageszahl ab dem 1. Jänner 2000 (Weiterleitung an `Grundlagen.Datum.toTag`, geschlossene Formel). -/
+/-- Tageszahl ab dem 1. Jänner 1600 (Weiterleitung an `Grundlagen.Datum.toTag`, geschlossene Formel). -/
 abbrev Datum.toTag (d : Datum) : Tag := Grundlagen.Datum.toTag d
 
 /-- Das Datum zur Tageszahl `t` (Umkehrung von `toTag`, Weiterleitung an `Grundlagen.Datum.ofTag`). -/

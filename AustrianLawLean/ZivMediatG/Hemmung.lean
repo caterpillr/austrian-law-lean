@@ -222,10 +222,10 @@ theorem lesarten_unterscheiden_beispiel :
     m.hemmungWirkt = .offen ∧ m.gehemmtAm ⟨2026, 12, 31⟩ = .offen ∧ m.gehemmtAm ⟨2027, 2, 15⟩ = .nein := by
   decide +kernel
 
-/-- **Satz (Reihenfolge der Lesarten):** Für jede Frist (Beginn ab 2000) endet die Verjährung ohne gehörige Fortsetzung nach der strengen Lesart nie später
+/-- **Satz (Reihenfolge der Lesarten):** Für jede Frist (Beginn ab 1600) endet die Verjährung ohne gehörige Fortsetzung nach der strengen Lesart nie später
     als nach der Lesart ab Beginn der Mediation, und nach dieser nie später als bei gehöriger Fortsetzung (`AStG.Verjaehrungshemmung.lesarten_geordnet`). -/
 theorem lesarten_geordnet (jahre : Nat) (fristbeginn : Datum) (m : Mediation) (e : Datum) (hg : fristbeginn.gueltig = true)
-    (h0 : 2000 ≤ fristbeginn.jahr) :
+    (h0 : 1600 ≤ fristbeginn.jahr) :
     AStG.Verjaehrungshemmung.endeNachLesart .kumulativ false jahre fristbeginn (m.alsVerfahren e) ≤
       AStG.Verjaehrungshemmung.endeNachLesart .abEinbringen false jahre fristbeginn (m.alsVerfahren e) ∧
     AStG.Verjaehrungshemmung.endeNachLesart .abEinbringen false jahre fristbeginn (m.alsVerfahren e) ≤
@@ -255,7 +255,7 @@ theorem nicht_eingetragen_keine_hemmung (m : Mediation) (h : m.eingetragenerMedi
 /-- **Satz (Monotonie):** Entscheidet man die Wertung zur gehörigen Fortsetzung, verfeinert sich die Antwort, ob die Klage rechtzeitig ist
     (`AStG.Verjaehrungshemmung.nicht_verjaehrt_monoton`). -/
 theorem nicht_verjaehrt_monoton (m : Mediation) (e : Datum) (jahre : Nat) (fristbeginn klage : Datum) (hg : fristbeginn.gueltig = true)
-    (h0 : 2000 ≤ fristbeginn.jahr) :
+    (h0 : 1600 ≤ fristbeginn.jahr) :
     WertungSchnittstelle.Monoton (fun w : Wertung =>
       AStG.Verjaehrungshemmung.nichtVerjaehrt jahre fristbeginn ({ m with gehoerigFortgesetzt := w }.alsVerfahren e) klage) :=
   AStG.Verjaehrungshemmung.nicht_verjaehrt_monoton jahre fristbeginn (m.alsVerfahren e) klage hg h0

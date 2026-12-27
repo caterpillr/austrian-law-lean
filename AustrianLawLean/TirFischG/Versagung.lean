@@ -196,7 +196,7 @@ theorem laeuft_erstes_jahr (f : Versagungsfall) (s : Datum) (hd : f.beginn.guelt
     (hv : tirolVorStand f.rechtskraft = false) (hb : tirolVorStand f.beginn = false)
     (hr : Datum.toTag f.rechtskraft ≤ Datum.toTag f.beginn) (h1 : Datum.toTag f.beginn ≤ Datum.toTag s)
     (h2 : Datum.toTag s < Datum.toTag (Datum.plusMonate f.beginn 12)) : laeuft f s = ja := by
-  have h2000 : 2000 ≤ f.beginn.jahr := by
+  have h1600 : 1600 ≤ f.beginn.jahr := by
     have := hb; simp only [tirolVorStand, decide_eq_false_iff_not] at this; omega
   have h3 : ¬ Datum.toTag s < Datum.toTag f.beginn := by omega
   have h4 : ¬ Datum.toTag f.beginn < Datum.toTag f.rechtskraft := by omega
@@ -206,7 +206,7 @@ theorem laeuft_erstes_jahr (f : Versagungsfall) (s : Datum) (hd : f.beginn.guelt
   rw [ite_eq_right h4, ite_eq_right h3]
   split
   · rename_i b _
-    have := Datum.plusMonate_mono_monate f.beginn 12 b.monate hd h2000 b.mindestens
+    have := Datum.plusMonate_mono_monate f.beginn 12 b.monate hd h1600 b.mindestens
     exact ite_eq_left (by omega)
   · exact ite_eq_left h2
 
@@ -215,7 +215,7 @@ theorem laeuft_nach_hoechstdauer (f : Versagungsfall) (s : Datum) (hd : f.beginn
     (hv : tirolVorStand f.rechtskraft = false) (hb : tirolVorStand f.beginn = false)
     (hr : Datum.toTag f.rechtskraft ≤ Datum.toTag f.beginn) (h1 : Datum.toTag f.beginn ≤ Datum.toTag s)
     (h2 : Datum.toTag (Datum.plusMonate f.beginn f.grund.hoechstMonate) < Datum.toTag s) : laeuft f s = nein := by
-  have h2000 : 2000 ≤ f.beginn.jahr := by
+  have h1600 : 1600 ≤ f.beginn.jahr := by
     have := hb; simp only [tirolVorStand, decide_eq_false_iff_not] at this; omega
   have h3 : ¬ Datum.toTag s < Datum.toTag f.beginn := by omega
   have h4 : ¬ Datum.toTag f.beginn < Datum.toTag f.rechtskraft := by omega
@@ -225,9 +225,9 @@ theorem laeuft_nach_hoechstdauer (f : Versagungsfall) (s : Datum) (hd : f.beginn
   rw [ite_eq_right h4, ite_eq_right h3]
   split
   · rename_i b _
-    have := Datum.plusMonate_mono_monate f.beginn b.monate _ hd h2000 b.hoechstens
+    have := Datum.plusMonate_mono_monate f.beginn b.monate _ hd h1600 b.hoechstens
     rw [ite_eq_right (by omega), ite_eq_left (by omega)]
-  · have := Datum.plusMonate_mono_monate f.beginn 12 f.grund.hoechstMonate hd h2000 (by cases f.grund <;> decide)
+  · have := Datum.plusMonate_mono_monate f.beginn 12 f.grund.hoechstMonate hd h1600 (by cases f.grund <;> decide)
     rw [ite_eq_right (by omega), ite_eq_left h2]
 
 /-- Die Rechnung ohne Bemessung widerspricht keiner zulässigen Bemessung: Wo sie feststeht, gilt das für jede Dauer im
@@ -241,11 +241,11 @@ theorem bemessung_verfeinert (f : Versagungsfall) (b : Bemessung f.grund) (s : D
   by_cases hg : (tirolVorStand s || tirolVorStand f.rechtskraft || tirolVorStand f.beginn) = true
   · left
     rw [ite_eq_left hg]
-  have h2000 : 2000 ≤ f.beginn.jahr := by
+  have h1600 : 1600 ≤ f.beginn.jahr := by
     simp only [Bool.or_eq_true, not_or, Bool.not_eq_true] at hg
     have := hg.2; simp only [tirolVorStand, decide_eq_false_iff_not] at this; omega
-  have h12 := Datum.plusMonate_mono_monate f.beginn 12 b.monate hd h2000 b.mindestens
-  have hmax := Datum.plusMonate_mono_monate f.beginn b.monate _ hd h2000 b.hoechstens
+  have h12 := Datum.plusMonate_mono_monate f.beginn 12 b.monate hd h1600 b.mindestens
+  have hmax := Datum.plusMonate_mono_monate f.beginn b.monate _ hd h1600 b.hoechstens
   simp only [ite_eq_right hg]
   by_cases h0 : Datum.toTag f.beginn < Datum.toTag f.rechtskraft
   · simp [h0]

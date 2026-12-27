@@ -172,7 +172,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text, unter der geltenden Nummer: §
 Das Modul `Einstellung148` bildet §§ 148 bis 152 EO in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
 * **§ 148 Z 2 und § 39 Abs 1 Z 6 (`abstehen148_wie_39`, `einstellung148z2_wie_39`, `einstellung148z2_nach_beginn`):** Für alle Sichten, Kalender und Tage wertet § 148 Z 2 das Abstehen und das Einverständnis mit dem Innehalten wie `Einstellung39.erklaerung39`, und vor dem Beginn ist nach § 148 Z 2 einzustellen wie auf Antrag nach § 39 Abs 1 Z 6. Nach dem Beginn sagt § 148 Z 2 nichts, und nach der Rechtsprechung ist auch die Einstellung nach § 39 ausgeschlossen (OGH RS0001493).
-* **Sperre (`sperre148_feiertag`, `sperre148_am_tag`):** Antrag auf Einstellung am 8. 6. 2026; das halbe Jahr endet am Feiertag 8. 12.; ab 9. 12. nicht mehr gesperrt. Am Tag des Antrags auf Einstellung ist eine neue Versteigerung für alle Kalender und Tage ab 2000 ausgeschlossen.
+* **Sperre (`sperre148_feiertag`, `sperre148_am_tag`):** Antrag auf Einstellung am 8. 6. 2026; das halbe Jahr endet am Feiertag 8. 12.; ab 9. 12. nicht mehr gesperrt. Am Tag des Antrags auf Einstellung ist eine neue Versteigerung für alle Kalender und Tage ab 1600 ausgeschlossen.
 * **§ 148 Z 3, Grenze (`befriedigung148_grenze`):** Forderungen 1 000 und 500 Euro, Kosten 300 Euro, Sicherstellung 200 Euro: Erlag 2 000 Euro genügt, 1 999,99 Euro nicht.
 * **§ 149 und § 130 Abs 1 (`verstaendigung149_wie_130`):** Für alle Eingaben sind Verpflichteter, betreibender Gläubiger und Verwalter von der Einstellung der Versteigerung so zu verständigen wie von der Einstellung der Zwangsverwaltung nach `Einstellung128.einstellungsfolge130` (der Verwalter erst nach der Rechtskraft).
 * **§ 149 und § 136 (`verstaendigung149_beispiele`):** Den Wiederkaufsberechtigten rechnet `Versteigerung133.zustellung136`: bei der Liegenschaft zu verständigen, beim Anteil über § 238 `offen`.
@@ -638,11 +638,11 @@ theorem sperre148_feiertag :
     sperre148 kalender2026 (kt 2026 6 8) (kt 2026 6 7) (kt 2026 6 7) true true = some .nichtGeregelt := by
   decide +kernel
 
-/-- **§ 148 Z 2 (am Tag des Antrags auf Einstellung, für alle Eingaben ab 2000):** Wird am Tag des Antrags auf Einstellung selbst eine neue Versteigerung wegen derselben Forderung und auf dieselbe Liegenschaft beantragt und darüber entschieden, ist sie nach beiden Sichten und Lesarten ausgeschlossen. -/
-theorem sperre148_am_tag (k : Fristkalender) (a : KalenderTag) (h2000 : 2000 ≤ a.val.jahr) :
+/-- **§ 148 Z 2 (am Tag des Antrags auf Einstellung, für alle Eingaben ab 1600):** Wird am Tag des Antrags auf Einstellung selbst eine neue Versteigerung wegen derselben Forderung und auf dieselbe Liegenschaft beantragt und darüber entschieden, ist sie nach beiden Sichten und Lesarten ausgeschlossen. -/
+theorem sperre148_am_tag (k : Fristkalender) (a : KalenderTag) (h1600 : 1600 ≤ a.val.jahr) :
     sperre148 k a a a true true = some .ausgeschlossen := by
   have hm : a.val.toTag ≤ (Datum.plusMonate a.val 6).toTag := by
-    have := Datum.plusMonate_mono_monate a.val 0 6 a.property h2000 (by decide)
+    have := Datum.plusMonate_mono_monate a.val 0 6 a.property h1600 (by decide)
     rwa [Datum.plusMonate_null a.val a.property] at this
   have h : (sperrEnde148 k a).rechtzeitig a.val.toTag = .ja :=
     AustrianLawLean.Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh _ _ hm
