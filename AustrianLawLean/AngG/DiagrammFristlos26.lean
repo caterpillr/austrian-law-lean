@@ -145,9 +145,9 @@ def ausgangId : Ausgang → String
   | .keine => "keine"
 
 def ausgangKnoten : Ausgang → Knoten
-  | .entschaedigung => knoten "entschaedigung" "Kündigungsentschädigung bis zum\nordentlichen Ende, erste 3 Monate\nohne Abzug. Klage binnen 6 Monaten.\nStelle behalten? Nur 2 Wochen (Betriebsrat)" .erfuellt
+  | .entschaedigung => knoten "entschaedigung" "Kündigungsentschädigung bis zum\nordentlichen Ende, erste 3 Monate\nohne Abzug. Klage binnen 6 Monaten.\nEntlassung bekämpfen: nur 2 Wochen\n(siehe unter dem Bild)" .erfuellt
       ``kuendigungsentschaedigung "NOR12092398"
-  | .ermessen => knoten "ermessen" "Der Richter entscheidet,\nob und wie viel.\nKlage binnen 6 Monaten.\nStelle behalten? Nur 2 Wochen (Betriebsrat)" .ende ``richterErmessen "NOR12092401"
+  | .ermessen => knoten "ermessen" "Der Richter entscheidet,\nob und wie viel.\nKlage binnen 6 Monaten.\nEntlassung bekämpfen: nur 2 Wochen\n(siehe unter dem Bild)" .ende ``richterErmessen "NOR12092401"
   | .dienstgeberErsatz => knoten "dgErsatz" "Sie haften für den Schaden.\nNoch nicht fälliges Entgelt nur,\nsoweit die Arbeit ihm nicht\n(großteils) wertlos wurde." .verletzt
       ``dienstgeberErsatz "NOR12092397"
   | .keine => knoten "keine" "Keine Entschädigung." .ende ``kuendigungsentschaedigung "NOR12092398"

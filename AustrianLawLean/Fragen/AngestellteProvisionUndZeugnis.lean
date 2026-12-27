@@ -17,7 +17,7 @@ open AustrianLawLean
 open AustrianLawLean.AngG
 
 /-- **Frage:** Sie arbeiten als Angestellte in Österreich und gehen Ende Juni, Ihr Weihnachtsgeld ist erst im November fällig. Bekommen Sie davon etwas?
-    **Antwort:** Ja, anteilig, wenn Ihnen nach Vertrag oder Kollektivvertrag ein Weihnachtsgeld zusteht. Bei 2 400 € im Jahr sind das nach sechs von zwölf Monaten 1 200 €. Ob nach Monaten oder Tagen gerechnet wird, lässt das Gesetz offen. Einen Anspruch auf Weihnachtsgeld gibt es selbst nicht. -/
+    **Antwort:** Ja, anteilig, wenn Ihnen nach Vertrag oder Kollektivvertrag ein Weihnachtsgeld zusteht. Bei 2 400 € im Jahr sind das nach sechs von zwölf Monaten 1 200 €. Ob nach Monaten oder Tagen gerechnet wird, lässt das Gesetz offen. Das Angestelltengesetz selbst gibt keinen Anspruch auf Weihnachtsgeld. -/
 theorem frage_weihnachtsgeld :
     Provision10.anteil true false 240000 12 6 0 = some 120000 ∧ Provision10.anteil false false 240000 12 6 0 = none ∧
     Provision10.anteil true false 240000 365 181 0 = some 119013 := by decide
