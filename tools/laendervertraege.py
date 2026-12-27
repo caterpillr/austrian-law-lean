@@ -324,7 +324,7 @@ def thema_organisationen(seite: str) -> str:
         reihen = "".join(
             f"<tr><td>{html.escape(spalten[c])}</td><td>{html.escape(e.get('vor', ''))}</td><td>{_zelle(c, [(nr, {**e, 'vor': ''})])}</td></tr>"
             for nr, e, c in sorted(zeilen, key=lambda z: (reihenfolge.index(z[2]), z[1]["fundstelle"][-4:], z[0])))
-        sitz = f" (Sitz: {html.escape(', '.join(orte))})" if orte else ""
+        sitz = f" (in Österreich: {html.escape(', '.join(orte))})" if orte else ""
         teile.append(f'<h3 id="{anker(name).replace("l-", "o-", 1)}">{html.escape(name)}{sitz}</h3>\n'
                      f'<table class="vertraege-thema"><thead><tr><th>Art</th><th>Worum</th><th>Fundstelle</th></tr></thead><tbody>{reihen}</tbody></table>')
     return "\n\n".join(teile)

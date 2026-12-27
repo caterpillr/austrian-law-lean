@@ -296,7 +296,7 @@ class Test(unittest.TestCase):
         for nr, e in s["eintraege"].items():  # Organisationsspalten nur bei Organisationen, die anderen nur bei Staaten
             self.assertEqual(set(l.partner(v[nr])) <= l.organisationen_namen(), set(e["spalten"]) <= org, nr)
         seite = l.einsetzen((ROOT / "site" / "konsularvertraege.md").read_text(encoding="utf-8"))
-        for wort in ("Art. 36 Abs. 1 lit. b", "Art. 23 AEUV", "§ 3 Abs. 2", "(Sitz: Innsbruck)", "Frühere Staaten"):
+        for wort in ("Art. 36 Abs. 1 lit. b", "Art. 23 AEUV", "§ 3 Abs. 2", "(in Österreich: Innsbruck)", "Frühere Staaten"):
             self.assertIn(wort, seite)
         # Je Organisation eine eigene Tabelle; keine Organisation steht als Land in der Staatentabelle.
         for name in ("Vereinte Nationen (UNO)", "OPEC", "Internationale Atomenergie-Organisation (IAEO)"):

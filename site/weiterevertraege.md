@@ -8,7 +8,7 @@ Stuhl, Entschädigung nach den Kriegen, Friedhöfe, alte Verträge mit früheren
 <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10009196">Konkordat</a>
 hat die katholische Kirche das Recht auf Religionsunterricht für katholische Schüler an niederen und mittleren Lehranstalten
 (Art. VI § 1). Mit mehreren Ländern gibt es Vereinbarungen über die Gegenseitigkeit beim Betrieb von
-Amateurfunkstellen, was Sie dort brauchen, steht im Vertrag. Welche alten Verträge mit einem Nachfolgestaat weitergelten,
+Amateurfunkstellen. Was Sie dort brauchen, steht im Vertrag. Welche alten Verträge mit einem Nachfolgestaat weitergelten,
 regeln eigene Notenwechsel, etwa mit
 <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001291">Russland</a>,
 der <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004926">Slowakei</a> und

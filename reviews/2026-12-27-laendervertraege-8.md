@@ -56,3 +56,8 @@ Langtitel (Ausnahme 20001146, siehe unten).
   (auf der Seite steht 2001). 10005299 (Australien) nennt im Langtitel die Regierung von Kanada.
 * Ob alte Verträge (Freundschaft, Schiedsverfahren, Vermögen, Tagungen) noch angewendet werden, ist nicht geprüft.
 * Kein Vollbau, kein Gate, kein Webseitenbau, keine Linkprüfung, keine Sichtprüfung am Handy.
+
+## Durchsicht vor dem Merge
+
+Bei den Organisationen stand „Sitz: Wien“ auch bei Interpol, Patentorganisation, Welttourismusorganisation und IOM. Der Ort
+meint nur die Einrichtung oder Tagung in Österreich; die Seite sagt das jetzt so.

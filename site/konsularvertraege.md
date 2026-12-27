@@ -27,7 +27,8 @@ Reisepässe stellt im Ausland die österreichische Vertretungsbehörde aus
 ## Internationale Organisationen
 
 Vor allem Verträge über den Sitz in Österreich und über Tagungen. Ein Ort steht nur dabei, wo der Vertrag ihn im Text oder
-Titel nennt. Tagungsverträge betreffen ein einzelnes, meist längst vergangenes Treffen.
+Titel nennt. Er meint die Einrichtung oder Tagung in Österreich, nicht den Hauptsitz: Interpol etwa sitzt nicht in Wien.
+Tagungsverträge betreffen ein einzelnes, meist längst vergangenes Treffen.
 
 <!-- THEMA_ORGANISATIONEN diplomaten -->
 
