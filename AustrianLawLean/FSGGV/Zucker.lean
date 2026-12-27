@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Zuckerkrankheit: Befristung und Kontrolluntersuchungen (FSG-GV § 11, § 2 Abs 1)
 
-Fassung: RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. Führerscheingesetz-Gesundheitsverordnung, Gesetzesnummer 10012726: § 11 `NOR40200969`, § 2 `NOR40131371`.
+Fassung: RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. Führerscheingesetz-Gesundheitsverordnung, Gesetzesnummer `10012726`: § 11 `NOR40200969`, § 2 `NOR40131371`.
 
 § 11 Abs 1 FSG-GV: „Zuckerkranken darf eine Lenkberechtigung nur nach einer befürwortenden fachärztlichen Stellungnahme erteilt oder belassen werden, aus der insbesondere auch hervorgeht, dass der
 Zuckerkranke die mit Hypoglykämie verbundenen Risiken versteht und seinen Zustand angemessen beherrscht.“
@@ -69,6 +69,12 @@ Abgefragt: VwGH, Norm „FSG-GV 1997 §11“ und „§2“ am 10. Dezember 2026 
 * Der Inhalt der fachärztlichen Stellungnahme und die Würdigung der Erklärung nach Abs 3 Z 1 (Beweisfragen), Abs 3 Z 3 (angemessene Überwachung).
 * Der Beginn der Gruppe-2-Frist (Befristung ab Ausfertigung des Gutachtens, § 8 Abs 3a FSG, siehe `FSG/Gutachten`) und der Zeitpunkt der Kontrolltermine im Kalender.
 * Welche weiteren Auflagen (etwa Blutzuckermessgerät) zulässig sind (§ 2 Abs 5 lässt weitere Einschränkungen zu, Ra 2020/11/0222).
+* @nicht-modelliert p2/abs1/satz1: Aussprüche des Gutachtens (Nachuntersuchung, Kontrollen, Behelfe, Beschränkungen).
+* @nicht-modelliert p2/abs1/z1-4: Aussprüche des Gutachtens, siehe `FSG/Gutachten`.
+* @nicht-modelliert p2/abs2: Verkehrspsychologische Untersuchung; das Screening steht in `FSGGV/Verkehrspsychologie17`. Satz 2 verweist auf § 17 Abs 3 Z 1 und 2, Z 2 ist aufgehoben.
+* @nicht-modelliert p2/abs3: Befristung oder Auflage nach dem Gutachten und Eintragung in den Führerschein; Befristung ab Ausfertigung siehe `FSG/Gutachten`.
+* @nicht-modelliert p2/abs4: Alter der Stellungnahmen (höchstens sechs Monate) und Vorbefunde; das Alter rechnet `FSG/Gutachten`.
+* @nicht-modelliert p2/abs5: Vorbehalt zusätzlicher Einschränkungen (Ermessen der Behörde).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -82,6 +88,30 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.FSGGV.Eignung (Gruppe Teil)
 
+/-- Ob eine Auflage nur in besonderen Ausnahmefällen in Betracht kommt (§ 10 Abs 2, § 15 Abs 2 FSG-GV) oder im Regelfall. -/
+inductive Umfang where
+  /-- Keine besondere Einschränkung auf Ausnahmefälle. -/
+  | regel
+  /-- Erteilbar nur in besonderen oder außergewöhnlichen, begründeten Fällen. -/
+  | nurAusnahmefall
+  deriving DecidableEq, Repr
+
+/-- Kontrolluntersuchungen, die die Verordnung nur „erforderlichenfalls“ oder „gegebenenfalls“ vorsieht (§ 10 Abs 1 und 3, § 16 Abs 1); die zwingende Auflage steht in `Folge.kontrollAuflage`. -/
+inductive Ermessen where
+  /-- Keine Ermessensauflage. -/
+  | keine
+  /-- Auflage ärztlicher Kontrolluntersuchungen (mit amtsärztlichen Nachuntersuchungen), soweit erforderlich. -/
+  | erforderlichenfalls
+  deriving DecidableEq, Repr
+
+/-- Höchster Abstand zwischen Kontrolluntersuchungen (§ 12b Abs 3 FSG-GV). -/
+inductive Abstand where
+  /-- Die Verordnung nennt an der Stelle keinen Abstand. -/
+  | ohne
+  /-- Höchstens so viele Monate. -/
+  | hoechstens (monate : Nat)
+  deriving DecidableEq, Repr
+
 /-- Was § 11 für den Zuckerkranken anordnet: eine Höchstdauer der Lenkberechtigung in Monaten (`none`: § 11 regelt keine Höchstdauer), ob die Auflage ärztlicher Kontrolluntersuchungen und
     amtsärztlicher Nachuntersuchungen zu erteilen ist, und eine Wartefrist in Monaten nach der letzten schweren Hypoglykämie (`none`: keine). -/
 structure Folge where
@@ -91,6 +121,12 @@ structure Folge where
   kontrollAuflage : Bool := false
   /-- Wartefrist in Monaten nach der letzten Episode (Abs 4 Satz 2: 3). -/
   wartefristMonate : Option Nat := none
+  /-- Nur in Ausnahmefällen erteilbar (andere Krankheiten). -/
+  umfang : Umfang := .regel
+  /-- Kontrolluntersuchungen nach Ermessen (andere Krankheiten). -/
+  ermessen : Ermessen := .keine
+  /-- Höchster Abstand der Kontrolluntersuchungen (§ 12b Abs 3). -/
+  abstand : Abstand := .ohne
   deriving DecidableEq, Repr
 
 /-- Der Ausgang nach § 11 FSG-GV: nicht erteilbar, unter den Bedingungen der `Folge` erteilbar oder offen. `unterBedingungen` ist nie ein „ja“ ohne Folgen; die leere `Folge` heißt: erteilbar nur auf Grund der
@@ -109,6 +145,46 @@ def Ausgang.teil : Ausgang → Teil
   | .nichtErteilbar => .nichtErfuellt
   | .unterBedingungen _ => .unterBedingungen
   | .offen => .offen
+
+/-- Zwei notwendige Bedingungen für dieselbe Lenkberechtigung zusammen: Schließt eine aus, ist nichts erteilbar; ist eine offen, bleibt es offen; sonst gelten beide Folgen, wobei die strengere Höchstdauer, jede Auflage, die Ausnahmefall-Beschränkung und der kürzere Abstand zählen. -/
+def Ausgang.und : Ausgang → Ausgang → Ausgang
+  | .nichtErteilbar, _ => .nichtErteilbar
+  | _, .nichtErteilbar => .nichtErteilbar
+  | .offen, _ => .offen
+  | _, .offen => .offen
+  | .unterBedingungen a, .unterBedingungen b =>
+      .unterBedingungen
+        { hoechstMonate := match a.hoechstMonate, b.hoechstMonate with
+            | some x, some y => some (min x y)
+            | some x, none => some x
+            | none, y => y
+          kontrollAuflage := a.kontrollAuflage || b.kontrollAuflage
+          wartefristMonate := match a.wartefristMonate, b.wartefristMonate with
+            | some x, some y => some (max x y)
+            | some x, none => some x
+            | none, y => y
+          umfang := if a.umfang = .nurAusnahmefall ∨ b.umfang = .nurAusnahmefall then .nurAusnahmefall else .regel
+          ermessen := if a.ermessen = .erforderlichenfalls ∨ b.ermessen = .erforderlichenfalls then .erforderlichenfalls else .keine
+          abstand := match a.abstand, b.abstand with
+            | .hoechstens x, .hoechstens y => .hoechstens (min x y)
+            | .hoechstens x, .ohne => .hoechstens x
+            | .ohne, y => y }
+
+/-- Eine neue Regel antwortet erst ab ihrem Stichtag; davor ist der Ausgang offen (alte Fassungen sind nicht gelesen). -/
+def Ausgang.seit (stichtag tag : Datum) (a : Ausgang) : Ausgang := if tag.lt stichtag then .offen else a
+
+/-- Ausschluss schlägt offen, offen schlägt erteilbar, und die strengeren Folgen gelten; vor dem Stichtag ist alles offen, der Stichtag selbst zählt schon. -/
+theorem ausgang_und_faelle :
+    Ausgang.und .offen .nichtErteilbar = .nichtErteilbar ∧ Ausgang.und .nichtErteilbar .offen = .nichtErteilbar ∧
+    Ausgang.und .offen (.unterBedingungen {}) = .offen ∧ Ausgang.und (.unterBedingungen {}) .offen = .offen ∧
+    Ausgang.und (.unterBedingungen { hoechstMonate := some 60, abstand := .hoechstens 36 })
+      (.unterBedingungen { hoechstMonate := some 36, kontrollAuflage := true, wartefristMonate := some 3, umfang := .nurAusnahmefall, abstand := .hoechstens 12 }) =
+      .unterBedingungen { hoechstMonate := some 36, kontrollAuflage := true, wartefristMonate := some 3, umfang := .nurAusnahmefall, abstand := .hoechstens 12 } ∧
+    Ausgang.und (.unterBedingungen { hoechstMonate := some 36, ermessen := .erforderlichenfalls }) (.unterBedingungen {}) =
+      .unterBedingungen { hoechstMonate := some 36, ermessen := .erforderlichenfalls } ∧
+    Ausgang.seit ⟨2018, 3, 1⟩ ⟨2018, 2, 28⟩ (.unterBedingungen {}) = .offen ∧
+    Ausgang.seit ⟨2018, 3, 1⟩ ⟨2018, 3, 1⟩ .nichtErteilbar = .nichtErteilbar := by
+  decide
 
 /-- Die Wertungen des Gutachters und Facharztes zur Zuckerkrankheit; Voreinstellung bei allen `offen`. -/
 structure Eingabe where
@@ -132,7 +208,8 @@ structure Eingabe where
   wiederholteSchwereHypoglykaemieWach : Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- § 11 Abs 3 Z 1 bis 5: Alle fünf Voraussetzungen der Gruppe 2 zusammen. -/
+/-- § 11 Abs 3 Z 1 bis 5: Alle fünf Voraussetzungen der Gruppe 2 zusammen.
+    * @key p11/abs3/satz1, p11/abs3/z1, p11/abs3/z2, p11/abs3/z3, p11/abs3/z4, p11/abs3/z5 -/
 def gruppe2Voraussetzungen (e : Eingabe) : Wertung :=
   und e.keineSchwereHypoglykaemie12Monate
     (und e.keineWahrnehmungsstoerung
@@ -147,7 +224,8 @@ def hoechstMonate : Gruppe → Nat
     Wachzustand, Wartefrist von 3 Monaten), Gruppe 2 nur bei allen fünf Voraussetzungen mit 36 Monaten und Auflage. Ohne Insulin oder Tabletten gilt Abs 4 für alle Zuckerkranken: Wiederholte schwere Hypoglykämie im
     Wachzustand ergibt Auflage und Wartefrist, eine Wahrnehmungsstörung die Auflage (jeweils ohne Höchstdauer, weil Abs 2 und 3 nur die Behandelten betreffen); nur wenn beides ausgeschlossen ist, bleibt es bei der
     schon vorliegenden Stellungnahme nach Abs 1 (`Folge` leer). Ist eines davon offen, bleibt der Ausgang offen. Erfasst ist nur die wiederholte schwere Hypoglykämie im Wachzustand (`wiederholteSchwereHypoglykaemieWach`);
-    die wiederholte schwere Hypoglykämie außerhalb des Wachzustands (Abs 4 Satz 1) ist nicht eigens modelliert. -/
+    die wiederholte schwere Hypoglykämie außerhalb des Wachzustands (Abs 4 Satz 1) ist nicht eigens modelliert.
+    * @key p11/abs1, p11/abs2, p11/abs4/satz1, p11/abs4/satz2 -/
 def entscheidung (e : Eingabe) : Ausgang :=
   match e.stellungnahmeBefuerwortend with
   | .nein => .nichtErteilbar
@@ -245,10 +323,14 @@ theorem wartefrist_folge :
       .unterBedingungen { hoechstMonate := some 60, kontrollAuflage := true, wartefristMonate := some 3 } := by
   decide
 
+/-- Frühester Tag nach einer Wartezeit in ganzen Monaten (Lesart wie `Sehen.einaeugigkeitFruehestens`): der Folgetag des Tages, dessen Zahl dem Beginn entspricht. Gemeinsamer Rechenkern der Wartezeiten dieser Verordnung. -/
+def fruehestensNach (beginn : Datum) (monate : Nat) : Datum :=
+  Datum.folgetag (Datum.plusMonate beginn monate)
+
 /-- Abs 4 Satz 2: Frühester Tag der Erteilung oder Verlängerung nach der letzten schweren Hypoglykämie. **Lesart**: Die Drei-Monate-Frist endet mit Ablauf des Tages, der durch seine Zahl dem Tag der letzten
     Episode entspricht; frühester Erteilungstag ist der Folgetag. -/
 def wartefristFruehestens (letzteEpisode : Datum) : Datum :=
-  Datum.folgetag (Datum.plusMonate letzteEpisode 3)
+  fruehestensNach letzteEpisode 3
 
 /-- Abs 4 Satz 2 an der Grenze: Letzte Episode am 10. 9. 2026: Am 10. 12. 2026 noch nicht, am 11. 12. 2026 ja (Lesart). -/
 theorem wartefrist_grenzen :
@@ -274,7 +356,8 @@ theorem begruendungNoetig_grenzen :
     begruendungNoetig 60 2 29 = true ∧ begruendungNoetig 60 4 12 = true ∧ begruendungNoetig 36 2 18 = false := by
   decide
 
-/-- § 2 Abs 1 letzter Satz FSG-GV (nach dem Stammrechtssatz Ra 2014/11/0099): Eine Auflage ärztlicher Kontrolluntersuchungen allein, also ohne Befristung oder ohne amtsärztliche Nachuntersuchung bei Ablauf, ist unzulässig. -/
+/-- § 2 Abs 1 letzter Satz FSG-GV (nach dem Stammrechtssatz Ra 2014/11/0099): Eine Auflage ärztlicher Kontrolluntersuchungen allein, also ohne Befristung oder ohne amtsärztliche Nachuntersuchung bei Ablauf, ist unzulässig.
+    * @key p2/abs1/s1 -/
 def kontrolleOhneBefristung (kontrollAuflage befristet nachuntersuchungBeiAblauf : Bool) : Bool :=
   kontrollAuflage && !(befristet && nachuntersuchungBeiAblauf)
 
