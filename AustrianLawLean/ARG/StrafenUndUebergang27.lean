@@ -48,10 +48,17 @@ Wiederholungsfall‘: 0 Treffer.
 * VwGH 29. März 2011, 2009/11/0067, `ECLI:AT:VWGH:2011:2009110067.X01`: Verfolgungshandlung; die Judikatur zum AZG gilt auch für das ARG.
 * VfGH 11. Oktober 1993, B 239/92, `ECLI:AT:VFGH:1993:B239.1992`: Strafen wegen Samstagarbeit nach 13 Uhr im Großhandel verletzen nicht den Gleichheitssatz.
 * VfGH 27. November 1987, B 1231/86, `ECLI:AT:VFGH:1987:B1231.1986`: Gegen § 27 Abs 1 mit § 7 bestehen keine Bedenken.
+* VwGH 8. Oktober 1987, 87/08/0087, `ECLI:AT:VWGH:1987:1987080087.X01`: »Als Ort der Begehung der Straftat nach § 27 Abs 1 ArbeitsruheG ist im Falle der Anordnung
+  vorschriftswidriger Arbeiten der Ort anzusehen, an welchem oder von welchem aus die Anordnung gegeben wurde«. Das betrifft Taten im Inland;
+  für Taten im Ausland gilt heute § 27 Abs 5.
 
 ## Spannungen
 
-**Wortlautfragen.**
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* § 27 Abs 2b spricht nur von der wöchentlichen Ruhezeit unter 24 Stunden, nicht von der verletzten Vorschrift. Das Modell wendet ihn nur bei
+  Vorschriften an, die die Wochenruhe selbst betreffen (§§ 3, 4, 5 Abs 1 und 2, 10 bis 22b, 22f); bei Ersatzruhe, Rufbereitschaft, Feiertagen,
+  Vermerken, Aushang und Aufzeichnungen bleibt es beim Rahmen des Abs 1. Ein anderes Modell des erhöhten Rahmens gibt es im Projekt nicht:
+  `OeZG.Offenhaltezeiten.strafrahmenArg27` rechnet nur den Rahmen des Abs 1.
 * § 27 Abs 2 und 2a sagen ‚ebenso‘ sind Arbeitgeber zu bestrafen, nennen aber keinen Betrag. Das Modell nimmt für Abs 2a den Rahmen des Abs 1;
   für Abs 2 gilt der Rahmen des Abs 2c.
 * § 28 Abs 2 nennt § 20 Abs 2 Z 3 (§ 20 ist seit 1. November 2010 weggefallen) und § 21 Abs 2 Z 3 (seit 1. Jänner 2018 außer Kraft). Diese
@@ -61,8 +68,8 @@ Wiederholungsfall‘: 0 Treffer.
 
 ## Befunde
 
-* **Höhe der Strafe (`arg_strafe_rahmen`):** 72 bis 2 180 Euro, im Wiederholungsfall ab 145 Euro; blieb die wöchentliche Ruhe unter 24
-  Stunden, im Wiederholungsfall 218 bis 3 600 Euro.
+* **Höhe der Strafe (`arg_strafe_rahmen`):** 72 bis 2 180 Euro, im Wiederholungsfall ab 145 Euro. Blieb die wöchentliche Ruhe unter 24
+  Stunden und war das nicht zulässig, sind es im Wiederholungsfall 218 bis 3 600 Euro, aber nur bei Vorschriften zur Wochenruhe selbst.
 * **Nicht jeder Paragraph ist strafbar (`arg_strafe_wer`):** Die §§ 22d, 22e und der erste Satz des § 22c stehen nicht in § 27 Abs 1.
 * **Lenker-Verstöße (`arg_strafe_vo561`):** Nach der Einstufung der EU-Richtlinie, bei sehr schweren bis 3 600 Euro im Wiederholungsfall.
 * **Karfreitag (`arg_karfreitag_sonderregel`):** Kollektive Sonderregeln nur für bestimmte Kirchen sind unwirksam.
@@ -124,7 +131,6 @@ Strafen nach Abs 2 und 2a erstreckt (Lesart zu ‚ebenso‘). Vor dem ältesten 
 * @nicht-modelliert p33a/abs3/satz2: Inkrafttretens- oder Außerkrafttretensbestimmung, deren Stichtag in keine Rechenregel dieses Pakets eingeht.
 * @nicht-modelliert p33a/abs4: Inkrafttretens- oder Außerkrafttretensbestimmung, deren Stichtag in keine Rechenregel dieses Pakets eingeht.
 * @nicht-modelliert p33a/abs5: Inkrafttretens- oder Außerkrafttretensbestimmung, deren Stichtag in keine Rechenregel dieses Pakets eingeht.
-* @nicht-modelliert p33a/abs6: Inkrafttretens- oder Außerkrafttretensbestimmung, deren Stichtag in keine Rechenregel dieses Pakets eingeht.
 * @nicht-modelliert p33a/abs7: Inkrafttretens- oder Außerkrafttretensbestimmung, deren Stichtag in keine Rechenregel dieses Pakets eingeht.
 * @nicht-modelliert p33a/abs8: Inkrafttretens- oder Außerkrafttretensbestimmung, deren Stichtag in keine Rechenregel dieses Pakets eingeht.
 * @nicht-modelliert p33a/abs9: Inkrafttretens- oder Außerkrafttretensbestimmung, deren Stichtag in keine Rechenregel dieses Pakets eingeht.
@@ -132,7 +138,6 @@ Strafen nach Abs 2 und 2a erstreckt (Lesart zu ‚ebenso‘). Vor dem ältesten 
 * @nicht-modelliert p33a/abs10/satz2: Inkrafttretens- oder Außerkrafttretensbestimmung, deren Stichtag in keine Rechenregel dieses Pakets eingeht.
 * @nicht-modelliert p33a/abs11: Inkrafttretens- oder Außerkrafttretensbestimmung, deren Stichtag in keine Rechenregel dieses Pakets eingeht.
 * @nicht-modelliert p33a/abs13: Inkrafttretens- oder Außerkrafttretensbestimmung, deren Stichtag in keine Rechenregel dieses Pakets eingeht.
-* @nicht-modelliert p33a/abs14/satz1: Inkrafttretens- oder Außerkrafttretensbestimmung, deren Stichtag in keine Rechenregel dieses Pakets eingeht.
 * @nicht-modelliert p33a/abs14/satz2: Inkrafttretens- oder Außerkrafttretensbestimmung, deren Stichtag in keine Rechenregel dieses Pakets eingeht.
 * @nicht-modelliert p33a/abs15: Inkrafttretens- oder Außerkrafttretensbestimmung, deren Stichtag in keine Rechenregel dieses Pakets eingeht.
 * @nicht-modelliert p33a/abs17: Inkrafttretens- oder Außerkrafttretensbestimmung, deren Stichtag in keine Rechenregel dieses Pakets eingeht.
@@ -141,7 +146,6 @@ Strafen nach Abs 2 und 2a erstreckt (Lesart zu ‚ebenso‘). Vor dem ältesten 
 * @nicht-modelliert p33a/abs20: Inkrafttretens- oder Außerkrafttretensbestimmung, deren Stichtag in keine Rechenregel dieses Pakets eingeht.
 * @nicht-modelliert p33a/abs21/satz1: Inkrafttreten zu § 22c und zur Vollziehung; der Fahrtenschreiber-Stichtag wird nicht gerechnet.
 * @nicht-modelliert p33a/abs21/satz2: Inkrafttreten zu § 22c und zur Vollziehung; der Fahrtenschreiber-Stichtag wird nicht gerechnet.
-* @nicht-modelliert p33a/abs22: Inkrafttretens- oder Außerkrafttretensbestimmung, deren Stichtag in keine Rechenregel dieses Pakets eingeht.
 * @nicht-modelliert p33a/abs24/satz2: Inkrafttretens- oder Außerkrafttretensbestimmung, deren Stichtag in keine Rechenregel dieses Pakets eingeht.
 * @nicht-modelliert p33a/abs25/satz1: Inkrafttretens- oder Außerkrafttretensbestimmung, deren Stichtag in keine Rechenregel dieses Pakets eingeht.
 * @nicht-modelliert p33a/abs25/satz2: Inkrafttretens- oder Außerkrafttretensbestimmung, deren Stichtag in keine Rechenregel dieses Pakets eingeht.
@@ -156,8 +160,8 @@ Strafen nach Abs 2 und 2a erstreckt (Lesart zu ‚ebenso‘). Vor dem ältesten 
 * @nicht-modelliert p34/abs1/z3: Vollziehungsklausel.
 * @nicht-modelliert p34/abs1/z4: Vollziehungsklausel.
 * @nicht-modelliert p34/abs2: Vollziehungsklausel.
-* Die Stichtage des § 33a Abs 12, § 33a Abs 23, § 33a Abs 24 Satz 1 und § 33a Abs 31 Satz 1 werden in den Modulen zu den §§ 19 und 22a bis 22d
-  gerechnet (`ARG.KollektivvertragRuhezeit19`, `ARG.LenkerWochenruhe22a`).
+* Die Stichtage des § 33a Abs 6, Abs 12, Abs 14 Satz 1, Abs 23, Abs 24 Satz 1 und Abs 31 Satz 1 werden in den Modulen zu den §§ 19 und 22a bis
+  22d gerechnet (`ARG.KollektivvertragRuhezeit19`, `ARG.LenkerWochenruhe22a`).
 * Die Höhe der Strafe im Einzelfall (Ermessen), Strafbemessung und Verjährung nach dem VStG.
 
 Keine Rechtsauskunft. Siehe README.
@@ -201,6 +205,13 @@ def Pflicht.erfasst : Pflicht → Bool
   | .p5Uebrige | .p9Abs4 | .p22cSatz1 | .p22d | .p22e | .andere => false
   | _ => true
 
+/-- § 27 Abs 2b: Betrifft die Vorschrift die Wochenruhe selbst? Die §§ 3, 4 und 5 Abs 1 und 2 (Wochenend-, Wochen- und Schichtruhe), 10 bis
+    22b (Ausnahmen und Regelungen zur Wochenruhe) und 22f (Samstag). Nicht: Ersatzruhe, Rufbereitschaft, Feiertage, Vermerke, Aushang,
+    Aufzeichnungen. -/
+def Pflicht.betrifftWochenruhe : Pflicht → Bool
+  | .p3 | .p4 | .p5Abs1oder2 | .p10bis22b | .p22f => true
+  | _ => false
+
 /-- Einstufung eines Verstoßes gegen Abs 2 nach Anhang III der Richtlinie 2006/22/EG. -/
 inductive Einstufung where
   | leicht
@@ -216,7 +227,8 @@ inductive Verstoss where
   | abs2a
   deriving DecidableEq, Repr
 
-/-- Tag, ab dem die älteste gelesene Fassung des § 27 gilt. -/
+/-- Tag, ab dem die älteste gelesene Fassung des § 27 gilt (§ 33a Abs 22).
+    @key p33a/abs22 -/
 def gelesenAb : Datum := ⟨2016, 2, 18⟩
 
 /-- Tag, ab dem § 27 Abs 2 die Art 8 Abs 6 bis 8a und Art 12 der Verordnung nennt (§ 33a Abs 30).
@@ -241,8 +253,9 @@ def rahmenAbs2c (e : Einstufung) (wiederholung : Bool) : Nat × Nat :=
 def abs2bGreift (wiederholung : Bool) (ruhe : Option (Nat × Bool)) : Bool :=
   wiederholung && (match ruhe with | some (m, kuerzerZulaessig) => decide (m < 24 * 60) && !kuerzerZulaessig | none => false)
 
-/-- § 27 Abs 1 bis 2c: Strafrahmen in Cent. `none`: § 27 erfasst den Fall nicht (andere Vorschrift strenger, Pflicht nicht genannt, Zeit vor
-    der gelesenen Fassung).
+/-- § 27 Abs 1 bis 2c: Strafrahmen in Cent. Abs 2b greift nur bei Vorschriften, die die Wochenruhe selbst betreffen. `none`: § 27 erfasst den
+    Fall nicht (andere Vorschrift strenger, Pflicht nicht genannt, Zeit vor der gelesenen Fassung). Für Abs 2 gilt das vor dem 1. Juni 2022:
+    Die Vorfassung (engerer Tatbestand, Art 8 Abs 6 bis 7 und Art 12 Satz 2 der Verordnung) wurde gelesen, wird aber nicht gerechnet.
     @key p27/abs2
     @key p27/abs2a -/
 def strafrahmen27 (tag : Datum) (v : Verstoss) (wiederholung strengereStrafe : Bool) : Option (Nat × Nat) :=
@@ -250,7 +263,7 @@ def strafrahmen27 (tag : Datum) (v : Verstoss) (wiederholung strengereStrafe : B
   else match v with
     | .abs1 p ruhe =>
       if p.erfasst then
-        some (if abs2bGreift wiederholung ruhe then (21800, 360000) else OeZG.Offenhaltezeiten.strafrahmenArg27 wiederholung)
+        some (if p.betrifftWochenruhe && abs2bGreift wiederholung ruhe then (21800, 360000) else OeZG.Offenhaltezeiten.strafrahmenArg27 wiederholung)
       else none
     | .abs2 e => if Datum.lt tag abs2NeuAb then none else some (rahmenAbs2c e wiederholung)
     | .abs2a => some (OeZG.Offenhaltezeiten.strafrahmenArg27 wiederholung)
@@ -347,9 +360,21 @@ theorem arg_strafe_rahmen :
     strafrahmen27 ⟨2026, 9, 6⟩ (.abs1 .p4 (some (24 * 60 - 1, true))) true false = some (14500, 218000) ∧
     strafrahmen27 ⟨2026, 9, 6⟩ (.abs1 .p4 (some (0, false))) false false = some (7200, 218000) ∧
     strafrahmen27 ⟨2026, 9, 6⟩ (.abs1 .p3 none) false true = none ∧
+    strafrahmen27 ⟨2026, 9, 6⟩ (.abs1 .p24bis25a (some (600, false))) true false = some (14500, 218000) ∧
+    strafrahmen27 ⟨2026, 9, 6⟩ (.abs1 .p3 (some (600, false))) true false = some (21800, 360000) ∧
     strafrahmen27 ⟨2016, 2, 17⟩ (.abs1 .p3 none) false false = none ∧
     strafrahmen27 ⟨2016, 2, 18⟩ (.abs1 .p3 none) false false = some (7200, 218000) := by
   decide +kernel
+
+/-- Abs 2b nur bei Vorschriften zur Wochenruhe selbst. -/
+theorem arg_strafe_wochenruhe_selbst :
+    Pflicht.betrifftWochenruhe .p3 = true ∧ Pflicht.betrifftWochenruhe .p4 = true ∧ Pflicht.betrifftWochenruhe .p5Abs1oder2 = true ∧
+    Pflicht.betrifftWochenruhe .p10bis22b = true ∧ Pflicht.betrifftWochenruhe .p22f = true ∧
+    Pflicht.betrifftWochenruhe .p5Uebrige = false ∧ Pflicht.betrifftWochenruhe .p6 = false ∧ Pflicht.betrifftWochenruhe .p6a = false ∧
+    Pflicht.betrifftWochenruhe .p7 = false ∧ Pflicht.betrifftWochenruhe .p8 = false ∧
+    Pflicht.betrifftWochenruhe .p9Abs1bis3oder5 = false ∧ Pflicht.betrifftWochenruhe .p22cSatz2 = false ∧
+    Pflicht.betrifftWochenruhe .p24bis25a = false ∧ Pflicht.betrifftWochenruhe .andere = false := by
+  decide
 
 /-- Welche Vorschriften § 27 Abs 1 erfasst. -/
 theorem arg_strafe_wer :

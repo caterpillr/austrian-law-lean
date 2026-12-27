@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.DHG.Haftung
 
 /-!
 # Wöchentliche Ruhe der Lenkerinnen und Lenker (§§ 22a bis 22e ARG)
@@ -57,10 +58,14 @@ Entscheidungstexte): 0 Treffer. VwGH ‚§22c‘, ‚§22d‘ und VfGH nicht abg
 
 ## Spannungen
 
-**Wortlautfragen.**
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 22b gilt nach § 22a Abs 2 nur für den Kraftfahrlinienverkehr bis 50 km. § 22b Abs 3 Satz 2 erlaubt zwölf Tage aber für den
-  Personengelegenheitsverkehr. Wann ein Kollektivvertrag davon Gebrauch machen kann, sagt der Text nicht; das Modell rechnet den Satz, wie er
-  lautet.
+  Personengelegenheitsverkehr (davor den grenzüberschreitenden Personenverkehr ohne Linienverkehr). Der Satz passt nicht zum Geltungsbereich;
+  liegen seine Voraussetzungen vor, bleibt das Ergebnis offen.
+* § 22b Abs 2: Die Ruhe ‚kann auch der zweiten Woche zugerechnet werden‘. Ob damit ein Wahlrecht zwischen beiden Wochen gemeint ist oder ob
+  dieselbe Ruhe für beide zählt, sagt der Text nicht eindeutig. Das Modell rechnet sie jeder der beiden Wochen einzeln zu; zählt sie schon für
+  die andere, bleibt das Ergebnis offen. Art 8 Abs 9 der Verordnung (EG) Nr. 561/2006 (CELEX 32006R0561, gelesen) regelt es für ihren
+  Bereich ausdrücklich: für eine der beiden Wochen, nicht für beide.
 * § 22b Abs 1 Satz 4: ‚Jede Verkürzung ist … auszugleichen‘. Wie viel auszugleichen ist, sagt der Text nicht ausdrücklich; das Modell nimmt die
   Differenz zu 45 Stunden.
 * § 22b Abs 1 Satz 4: ‚vor Ende … zu nehmen‘. Beginnt die Ausgleichsruhe vor Ablauf und endet danach, bleibt das Ergebnis offen.
@@ -71,8 +76,11 @@ Entscheidungstexte): 0 Treffer. VwGH ‚§22c‘, ‚§22d‘ und VfGH nicht abg
   Linienverkehr bis 50 km gelten die §§ 22b und 22c nur, wenn Kollektivvertrag oder Betriebsvereinbarung längere Lenkzeiten zulassen; sonst
   bleibt es bei den §§ 2 bis 5 und 19.
 * **Verkürzung auf 24 Stunden nur unterwegs (`arg_lenker_dauer`):** Mit Kollektivvertrag, und nur außerhalb von Standort und Heimatort.
-* **Zwölf Tage (`arg_lenker_zwoelf_tage`):** Seit 31. Mai 2025 für den Personengelegenheitsverkehr; davor nur grenzüberschreitend ohne
-  Linienverkehr.
+* **Sechs oder zwölf Tage (`arg_lenker_zwoelf_tage`):** Höchstens sechs Tage zwischen zwei Wochenruhen. Ob ein Kollektivvertrag im
+  Linienverkehr bis 50 km zwölf Tage zulassen kann, ist offen.
+* **Nur im Fall des § 22a Abs 2 (`arg_lenker_nur_paragraph22b`):** Außerhalb dieses Falls geben die Funktionen zu § 22b keine Antwort.
+* **Eine Ruhe über zwei Wochen (`arg_lenker_zweite_woche`):** Sie kann für eine der beiden Wochen zählen; für beide zugleich ist offen.
+* **Haftung (`arg_lenker_haftung`):** Ein Verstoß ist nur dort ein Minderungsgrund, wo das Dienstnehmerhaftpflichtgesetz gilt; sonst offen.
 * **Beweislast (§ 22e):** Zu ihr sagt das Modell nichts.
 
 **Annahmen:** Zeiten in Minuten; Wochen von Montag bis Sonntag; das Ende einer Frist rückt an freien Tagen nicht weiter. Funktionen ohne Datum
@@ -139,15 +147,17 @@ inductive Ruheart22b where
   deriving DecidableEq, Repr
 
 /-- § 22b Abs 1 Satz 1 bis 3: 45 Stunden; Verkürzung auf 36; auf 24 nur, wenn der Kollektivvertrag es zulässt (`kv24`) und die Ruhe außerhalb
-    des Standortes des Fahrzeugs oder des Heimatortes verbracht wird (`auswaerts`).
+    des Standortes des Fahrzeugs oder des Heimatortes verbracht wird (`auswaerts`). § 22b gilt nur im Fall des § 22a Abs 2 (`paragraph22b`),
+    sonst `none`.
     @key p22b/abs1/satz1
     @key p22b/abs1/satz2
     @key p22b/abs1/satz3 -/
-def ruhezeit22b (minuten : Nat) (kv24 auswaerts : Bool) : Ruheart22b :=
-  if 45 * 60 ≤ minuten then .voll
-  else if 36 * 60 ≤ minuten then .verkuerztAuf36
-  else if 24 * 60 ≤ minuten ∧ kv24 ∧ auswaerts then .verkuerztAuf24
-  else .unzulaessig
+def ruhezeit22b (regel : Regelwerk) (minuten : Nat) (kv24 auswaerts : Bool) : Option Ruheart22b :=
+  if regel ≠ .paragraph22b then none
+  else if 45 * 60 ≤ minuten then some .voll
+  else if 36 * 60 ≤ minuten then some .verkuerztAuf36
+  else if 24 * 60 ≤ minuten ∧ kv24 ∧ auswaerts then some .verkuerztAuf24
+  else some .unzulaessig
 
 /-- § 22b Abs 1 Satz 4 (Lesart): auszugleichende Minuten, die Differenz zu 45 Stunden. -/
 def ausgleichMinuten (minuten : Nat) : Nat := 45 * 60 - minuten
@@ -156,16 +166,18 @@ def ausgleichMinuten (minuten : Nat) : Nat := 45 * 60 - minuten
 def ausgleichBis (tagInWoche : Datum) : Datum := Datum.ofTag (tagInWoche.toTag - tagInWoche.wochentag + 27)
 
 /-- § 22b Abs 1 Satz 4: Wurde die Ausgleichsruhe (erster Tag `beginn`, letzter Tag `ende`) rechtzeitig genommen? `none`: Ende vor Beginn oder
-    Beginn vor der Woche der Verkürzung.
+    Beginn vor der Woche der Verkürzung oder § 22b gilt nicht (`regel`).
     @key p22b/abs1/satz4 -/
-def ausgleichRechtzeitig (tagInWoche beginn ende : Datum) : Option Wertung :=
-  if ende.toTag < beginn.toTag ∨ beginn.toTag < tagInWoche.toTag - tagInWoche.wochentag then none
+def ausgleichRechtzeitig (regel : Regelwerk) (tagInWoche beginn ende : Datum) : Option Wertung :=
+  if regel ≠ .paragraph22b then none
+  else if ende.toTag < beginn.toTag ∨ beginn.toTag < tagInWoche.toTag - tagInWoche.wochentag then none
   else some (if ende.toTag ≤ (ausgleichBis tagInWoche).toTag then .ja
     else if (ausgleichBis tagInWoche).toTag < beginn.toTag then .nein else .offen)
 
-/-- § 22b Abs 1 Satz 5: Ein Block von `block` Minuten enthält eine andere Ruhezeit von mindestens acht Stunden und dazu den Ausgleich. -/
-def ausgleichBlockOk (block andereRuhe ausgleich : Nat) : Bool :=
-  decide (8 * 60 ≤ andereRuhe) && decide (andereRuhe + ausgleich ≤ block)
+/-- § 22b Abs 1 Satz 5: Ein Block von `block` Minuten enthält eine andere Ruhezeit von mindestens acht Stunden und dazu den Ausgleich. `none`:
+    § 22b gilt nicht (`regel`). -/
+def ausgleichBlockOk (regel : Regelwerk) (block andereRuhe ausgleich : Nat) : Option Bool :=
+  if regel ≠ .paragraph22b then none else some (decide (8 * 60 ≤ andereRuhe) && decide (andereRuhe + ausgleich ≤ block))
 
 /-- Ort der Ausgleichsruhe. -/
 inductive Ort where
@@ -175,38 +187,45 @@ inductive Ort where
   deriving DecidableEq, Repr
 
 /-- § 22b Abs 1 Satz 5: Verlangt die Person den Aufenthaltsort des Fahrzeugs oder den Heimatort, ist der Ausgleich dort zu gewähren. Ohne
-    Verlangen, oder bei einem anderen verlangten Ort, sagt der Satz nichts (`none`).
+    Verlangen, bei einem anderen verlangten Ort oder wenn § 22b nicht gilt (`regel`), sagt der Satz nichts (`none`).
     @key p22b/abs1/satz5 -/
-def ausgleichOrtOk (verlangt : Option Ort) (gewaehrtAm : Ort) : Option Bool :=
-  match verlangt with
+def ausgleichOrtOk (regel : Regelwerk) (verlangt : Option Ort) (gewaehrtAm : Ort) : Option Bool :=
+  if regel ≠ .paragraph22b then none
+  else match verlangt with
   | some .fahrzeug => some (decide (gewaehrtAm = .fahrzeug))
   | some .heimatort => some (decide (gewaehrtAm = .heimatort))
   | _ => none
 
-/-- § 22b Abs 2: Eine Ruhe, die in einer Woche beginnt und in die folgende reicht, kann beiden zugerechnet werden. `woche`: ein Tag der Woche,
-    nach der gefragt wird. `none`: Die Ruhe reicht nicht in die folgende Woche.
+/-- § 22b Abs 2: Eine Ruhe, die in einer Woche beginnt und in die folgende reicht, kann der einen oder der anderen Woche zugerechnet werden.
+    `woche`: ein Tag der Woche, nach der gefragt wird; `schonDerAnderenZugerechnet`: Die Ruhe zählt bereits für die andere der beiden Wochen.
+    Dass sie dann für beide zählt, sagt der Text nicht eindeutig (`offen`). `none`: Die Ruhe reicht nicht in die folgende Woche oder § 22b gilt
+    nicht (`regel`).
     @key p22b/abs2 -/
-def zurechenbarZurWoche (beginn ende woche : Datum) : Option Bool :=
-  if ende.toTag - ende.wochentag = beginn.toTag - beginn.wochentag + 7 then
-    some (decide (woche.toTag - woche.wochentag = beginn.toTag - beginn.wochentag ∨
-      woche.toTag - woche.wochentag = ende.toTag - ende.wochentag))
+def zurechenbarZurWoche (regel : Regelwerk) (beginn ende woche : Datum) (schonDerAnderenZugerechnet : Bool) : Option Wertung :=
+  if regel = .paragraph22b ∧ ende.toTag - ende.wochentag = beginn.toTag - beginn.wochentag + 7 then
+    some (if woche.toTag - woche.wochentag = beginn.toTag - beginn.wochentag ∨
+        woche.toTag - woche.wochentag = ende.toTag - ende.wochentag then (if schonDerAnderenZugerechnet then .offen else .ja)
+      else .nein)
   else none
 
 /-- Tag, ab dem die heutige Fassung von § 22b Abs 3 gilt (§ 33a Abs 31: Tag nach der Kundmachung).
     @key p33a/abs31/satz1 -/
 def abstandNeuAb : Datum := ⟨2025, 5, 31⟩
 
-/-- § 22b Abs 3: Liegen zwischen zwei wöchentlichen Ruhezeiten zulässig viele Tage? Höchstens sechs; mit Kollektivvertrag zwölf, wenn die
-    Fahrt qualifiziert ist (heute Personengelegenheitsverkehr, vor dem 31. Mai 2025 grenzüberschreitender Personenverkehr ohne Linienverkehr)
-    und die Ruhezeiten spätestens am Ende der zweiten Woche zusammen gewährt werden. Vor dem 11. April 2007 `none`.
+/-- § 22b Abs 3: Liegen zwischen zwei wöchentlichen Ruhezeiten zulässig viele Tage? Höchstens sechs. Satz 2 lässt mit Kollektivvertrag
+    zwölf Tage zu, wenn die Fahrt qualifiziert ist (heute Personengelegenheitsverkehr, vor dem 31. Mai 2025 grenzüberschreitender
+    Personenverkehr ohne Linienverkehr) und die Ruhezeiten spätestens am Ende der zweiten Woche zusammen gewährt werden. § 22b selbst gilt aber
+    nur im Linienverkehr bis 50 km: Liegen alle Voraussetzungen vor, ist das Ergebnis deshalb `offen`. `none`: vor dem 11. April 2007 oder
+    § 22b gilt nicht (`regel`).
     @key p22b/abs3/satz1
     @key p22b/abs3/satz2 -/
-def abstandOk (tag : Datum) (tage : Nat) (kvZwoelfTage zusammenNachZweiWochen gelegenheitsverkehr grenzueberschreitendOhneLinie : Bool) :
-    Option Bool :=
-  if Datum.lt tag abschnittAb then none
+def abstandOk (tag : Datum) (regel : Regelwerk) (tage : Nat)
+    (kvZwoelfTage zusammenNachZweiWochen gelegenheitsverkehr grenzueberschreitendOhneLinie : Bool) : Option Wertung :=
+  if Datum.lt tag abschnittAb || decide (regel ≠ .paragraph22b) then none
   else
     let qualifiziert := if Datum.lt tag abstandNeuAb then grenzueberschreitendOhneLinie else gelegenheitsverkehr
-    some (decide (tage ≤ 6) || (decide (tage ≤ 12) && kvZwoelfTage && zusammenNachZweiWochen && qualifiziert))
+    some (if tage ≤ 6 then .ja
+      else if decide (tage ≤ 12) && kvZwoelfTage && zusammenNachZweiWochen && qualifiziert then .offen else .nein)
 
 /-! ## § 22c: Abweichen um einen Halteplatz zu erreichen -/
 
@@ -258,13 +277,16 @@ def dienstzettelHinweiseOk (tag : Datum) (lenker ruheVorschriften einsicht : Boo
 
 /-- § 22e: Ist ein Verstoß des Arbeitgebers gegen die Informationspflicht (§ 22d) oder gegen die Wochenruhe ein Grund, Ersatz- oder
     Regressansprüche nach § 2 Abs 2 Z 4 und 5 DHG zu mindern oder auszuschließen? Ja, außer er konnte den Schaden nicht beeinflussen
-    (`konnteBeeinflussen`). Ohne Verstoß oder vor dem 11. April 2007 sagt § 22e nichts (`none`).
+    (`konnteBeeinflussen`). Wo das DHG nicht gilt (`DHG.Haftung.geltung`), sagt § 22e nichts Sicheres (`offen`). Ohne Verstoß oder vor dem
+    11. April 2007 `none`.
     @key p22e/t1/satz1
     @key p22e/z1
     @key p22e/z2
     @key p22e/s1 -/
-def minderungsgrund22e (tag : Datum) (verstossInfo verstossRuhe : Bool) (konnteBeeinflussen : Wertung) : Option Wertung :=
-  if Datum.lt tag abschnittAb || !(verstossInfo || verstossRuhe) then none else some konnteBeeinflussen
+def minderungsgrund22e (tag : Datum) (person : DHG.Haftung.Person) (organInVollziehung beiDienstleistung : Bool)
+    (verstossInfo verstossRuhe : Bool) (konnteBeeinflussen : Wertung) : Option Wertung :=
+  if Datum.lt tag abschnittAb || !(verstossInfo || verstossRuhe) then none
+  else some (if (DHG.Haftung.geltung person organInVollziehung beiDienstleistung).gilt then konnteBeeinflussen else .offen)
 
 /-! ## Sätze -/
 
@@ -282,49 +304,75 @@ theorem arg_lenker_regelwerk :
 
 /-- Dauer an den Grenzen; 24 Stunden nur mit Kollektivvertrag und auswärts. -/
 theorem arg_lenker_dauer :
-    ruhezeit22b (45 * 60) false false = .voll ∧ ruhezeit22b (45 * 60 - 1) false false = .verkuerztAuf36 ∧
-    ruhezeit22b (36 * 60) false false = .verkuerztAuf36 ∧ ruhezeit22b (36 * 60 - 1) false false = .unzulaessig ∧
-    ruhezeit22b (24 * 60) true true = .verkuerztAuf24 ∧ ruhezeit22b (24 * 60) true false = .unzulaessig ∧
-    ruhezeit22b (24 * 60) false true = .unzulaessig ∧ ruhezeit22b (24 * 60 - 1) true true = .unzulaessig ∧
+    ruhezeit22b .paragraph22b (45 * 60) false false = some .voll ∧
+    ruhezeit22b .paragraph22b (45 * 60 - 1) false false = some .verkuerztAuf36 ∧
+    ruhezeit22b .paragraph22b (36 * 60) false false = some .verkuerztAuf36 ∧
+    ruhezeit22b .paragraph22b (36 * 60 - 1) false false = some .unzulaessig ∧
+    ruhezeit22b .paragraph22b (24 * 60) true true = some .verkuerztAuf24 ∧
+    ruhezeit22b .paragraph22b (24 * 60) true false = some .unzulaessig ∧
+    ruhezeit22b .paragraph22b (24 * 60) false true = some .unzulaessig ∧
+    ruhezeit22b .paragraph22b (24 * 60 - 1) true true = some .unzulaessig ∧
     ausgleichMinuten (36 * 60) = 9 * 60 ∧ ausgleichMinuten (45 * 60) = 0 := by
   decide
+
+/-- Außerhalb des § 22a Abs 2 (Verordnung oder §§ 2 bis 5 und 19) geben die Funktionen zu § 22b keine Antwort, auch nicht zu zwölf Tagen. -/
+theorem arg_lenker_nur_paragraph22b :
+    ruhezeit22b .verordnung561 (45 * 60) false false = none ∧ ruhezeit22b .paragraph2bis5und19 (45 * 60) false false = none ∧
+    ausgleichRechtzeitig .verordnung561 ⟨2026, 9, 9⟩ ⟨2026, 10, 3⟩ ⟨2026, 10, 4⟩ = none ∧
+    ausgleichBlockOk .verordnung561 (17 * 60) (8 * 60) (9 * 60) = none ∧
+    ausgleichOrtOk .paragraph2bis5und19 (some .heimatort) .heimatort = none ∧
+    zurechenbarZurWoche .verordnung561 ⟨2026, 9, 12⟩ ⟨2026, 9, 14⟩ ⟨2026, 9, 8⟩ false = none ∧
+    abstandOk ⟨2026, 9, 1⟩ .verordnung561 12 true true true false = none ∧
+    abstandOk ⟨2026, 9, 1⟩ .paragraph2bis5und19 3 false false false false = none := by
+  decide +kernel
 
 /-- Frist des Ausgleichs: Verkürzung in der Woche vom 7. bis 13. September 2026, Ausgleich bis Sonntag, 4. Oktober 2026. -/
 theorem arg_lenker_ausgleich :
     ausgleichBis ⟨2026, 9, 7⟩ = ⟨2026, 10, 4⟩ ∧ ausgleichBis ⟨2026, 9, 13⟩ = ⟨2026, 10, 4⟩ ∧
-    ausgleichRechtzeitig ⟨2026, 9, 9⟩ ⟨2026, 10, 3⟩ ⟨2026, 10, 4⟩ = some .ja ∧
-    ausgleichRechtzeitig ⟨2026, 9, 9⟩ ⟨2026, 10, 4⟩ ⟨2026, 10, 5⟩ = some .offen ∧
-    ausgleichRechtzeitig ⟨2026, 9, 9⟩ ⟨2026, 10, 5⟩ ⟨2026, 10, 6⟩ = some .nein ∧
-    ausgleichRechtzeitig ⟨2026, 9, 9⟩ ⟨2026, 9, 7⟩ ⟨2026, 9, 8⟩ = some .ja ∧
-    ausgleichRechtzeitig ⟨2026, 9, 9⟩ ⟨2026, 9, 6⟩ ⟨2026, 9, 8⟩ = none ∧
-    ausgleichRechtzeitig ⟨2026, 9, 9⟩ ⟨2026, 9, 20⟩ ⟨2026, 9, 19⟩ = none ∧
-    ausgleichRechtzeitig ⟨2026, 9, 9⟩ ⟨2026, 9, 20⟩ ⟨2026, 9, 20⟩ = some .ja := by
+    ausgleichRechtzeitig .paragraph22b ⟨2026, 9, 9⟩ ⟨2026, 10, 3⟩ ⟨2026, 10, 4⟩ = some .ja ∧
+    ausgleichRechtzeitig .paragraph22b ⟨2026, 9, 9⟩ ⟨2026, 10, 4⟩ ⟨2026, 10, 5⟩ = some .offen ∧
+    ausgleichRechtzeitig .paragraph22b ⟨2026, 9, 9⟩ ⟨2026, 10, 5⟩ ⟨2026, 10, 6⟩ = some .nein ∧
+    ausgleichRechtzeitig .paragraph22b ⟨2026, 9, 9⟩ ⟨2026, 9, 7⟩ ⟨2026, 9, 8⟩ = some .ja ∧
+    ausgleichRechtzeitig .paragraph22b ⟨2026, 9, 9⟩ ⟨2026, 9, 6⟩ ⟨2026, 9, 8⟩ = none ∧
+    ausgleichRechtzeitig .paragraph22b ⟨2026, 9, 9⟩ ⟨2026, 9, 20⟩ ⟨2026, 9, 19⟩ = none ∧
+    ausgleichRechtzeitig .paragraph22b ⟨2026, 9, 9⟩ ⟨2026, 9, 20⟩ ⟨2026, 9, 20⟩ = some .ja := by
   decide +kernel
 
 /-- Zusammen mit mindestens acht Stunden Ruhe; Ort nur bei Verlangen. -/
 theorem arg_lenker_ausgleich_block :
-    ausgleichBlockOk (17 * 60) (8 * 60) (9 * 60) = true ∧ ausgleichBlockOk (17 * 60 - 1) (8 * 60) (9 * 60) = false ∧
-    ausgleichBlockOk (20 * 60) (8 * 60 - 1) (9 * 60) = false ∧
-    ausgleichOrtOk (some .heimatort) .heimatort = some true ∧ ausgleichOrtOk (some .heimatort) .fahrzeug = some false ∧
-    ausgleichOrtOk (some .fahrzeug) .fahrzeug = some true ∧ ausgleichOrtOk (some .fahrzeug) .anderer = some false ∧
-    ausgleichOrtOk none .anderer = none ∧ ausgleichOrtOk (some .anderer) .anderer = none := by
+    ausgleichBlockOk .paragraph22b (17 * 60) (8 * 60) (9 * 60) = some true ∧
+    ausgleichBlockOk .paragraph22b (17 * 60 - 1) (8 * 60) (9 * 60) = some false ∧
+    ausgleichBlockOk .paragraph22b (20 * 60) (8 * 60 - 1) (9 * 60) = some false ∧
+    ausgleichOrtOk .paragraph22b (some .heimatort) .heimatort = some true ∧
+    ausgleichOrtOk .paragraph22b (some .heimatort) .fahrzeug = some false ∧
+    ausgleichOrtOk .paragraph22b (some .fahrzeug) .fahrzeug = some true ∧
+    ausgleichOrtOk .paragraph22b (some .fahrzeug) .anderer = some false ∧
+    ausgleichOrtOk .paragraph22b none .anderer = none ∧ ausgleichOrtOk .paragraph22b (some .anderer) .anderer = none := by
   decide
 
-/-- Eine Ruhe von Samstag, 12. September, bis Montag, 14. September 2026, zählt für beide Wochen. -/
+/-- Eine Ruhe von Samstag, 12. September, bis Montag, 14. September 2026, kann für die eine oder die andere Woche zählen; für beide ist offen. -/
 theorem arg_lenker_zweite_woche :
-    zurechenbarZurWoche ⟨2026, 9, 12⟩ ⟨2026, 9, 14⟩ ⟨2026, 9, 8⟩ = some true ∧
-    zurechenbarZurWoche ⟨2026, 9, 12⟩ ⟨2026, 9, 14⟩ ⟨2026, 9, 18⟩ = some true ∧
-    zurechenbarZurWoche ⟨2026, 9, 12⟩ ⟨2026, 9, 14⟩ ⟨2026, 9, 21⟩ = some false ∧
-    zurechenbarZurWoche ⟨2026, 9, 12⟩ ⟨2026, 9, 13⟩ ⟨2026, 9, 8⟩ = none := by
+    zurechenbarZurWoche .paragraph22b ⟨2026, 9, 12⟩ ⟨2026, 9, 14⟩ ⟨2026, 9, 8⟩ false = some .ja ∧
+    zurechenbarZurWoche .paragraph22b ⟨2026, 9, 12⟩ ⟨2026, 9, 14⟩ ⟨2026, 9, 18⟩ false = some .ja ∧
+    zurechenbarZurWoche .paragraph22b ⟨2026, 9, 12⟩ ⟨2026, 9, 14⟩ ⟨2026, 9, 18⟩ true = some .offen ∧
+    zurechenbarZurWoche .paragraph22b ⟨2026, 9, 12⟩ ⟨2026, 9, 14⟩ ⟨2026, 9, 8⟩ true = some .offen ∧
+    zurechenbarZurWoche .paragraph22b ⟨2026, 9, 12⟩ ⟨2026, 9, 14⟩ ⟨2026, 9, 21⟩ false = some .nein ∧
+    zurechenbarZurWoche .paragraph22b ⟨2026, 9, 12⟩ ⟨2026, 9, 14⟩ ⟨2026, 9, 21⟩ true = some .nein ∧
+    zurechenbarZurWoche .paragraph22b ⟨2026, 9, 12⟩ ⟨2026, 9, 13⟩ ⟨2026, 9, 8⟩ false = none := by
   decide +kernel
 
-/-- Sechs Tage; zwölf nur mit allen Voraussetzungen, seit 31. Mai 2025 im Gelegenheitsverkehr. -/
+/-- Sechs Tage; mit Kollektivvertrag und allen Voraussetzungen des zweiten Satzes ist zwölf offen, seit 31. Mai 2025 im Gelegenheitsverkehr. -/
 theorem arg_lenker_zwoelf_tage :
-    abstandOk ⟨2026, 9, 1⟩ 6 false false false false = some true ∧ abstandOk ⟨2026, 9, 1⟩ 7 false true true true = some false ∧
-    abstandOk ⟨2026, 9, 1⟩ 12 true true true false = some true ∧ abstandOk ⟨2026, 9, 1⟩ 13 true true true false = some false ∧
-    abstandOk ⟨2026, 9, 1⟩ 12 true false true false = some false ∧ abstandOk ⟨2026, 9, 1⟩ 12 true true false true = some false ∧
-    abstandOk ⟨2025, 5, 30⟩ 12 true true true false = some false ∧ abstandOk ⟨2025, 5, 30⟩ 12 true true false true = some true ∧
-    abstandOk ⟨2025, 5, 31⟩ 12 true true true false = some true ∧ abstandOk ⟨2007, 4, 10⟩ 1 true true true true = none := by
+    abstandOk ⟨2026, 9, 1⟩ .paragraph22b 6 false false false false = some .ja ∧
+    abstandOk ⟨2026, 9, 1⟩ .paragraph22b 7 false true true true = some .nein ∧
+    abstandOk ⟨2026, 9, 1⟩ .paragraph22b 12 true true true false = some .offen ∧
+    abstandOk ⟨2026, 9, 1⟩ .paragraph22b 13 true true true false = some .nein ∧
+    abstandOk ⟨2026, 9, 1⟩ .paragraph22b 12 true false true false = some .nein ∧
+    abstandOk ⟨2026, 9, 1⟩ .paragraph22b 12 true true false true = some .nein ∧
+    abstandOk ⟨2025, 5, 30⟩ .paragraph22b 12 true true true false = some .nein ∧
+    abstandOk ⟨2025, 5, 30⟩ .paragraph22b 12 true true false true = some .offen ∧
+    abstandOk ⟨2025, 5, 31⟩ .paragraph22b 12 true true true false = some .offen ∧
+    abstandOk ⟨2007, 4, 10⟩ .paragraph22b 1 true true true true = none := by
   decide +kernel
 
 /-- Abweichung nur im Fall des § 22a Abs 2; Vermerk je nach Fahrtenschreiber. -/
@@ -336,22 +384,27 @@ theorem arg_lenker_abweichung :
     vermerkOrt .keiner true = .arbeitszeitplan ∧ vermerkOrt .keiner false = .arbeitszeitaufzeichnungen := by
   decide
 
-/-- Dienstzettel und Minderungsgrund: ohne Verstoß keine Aussage, ohne möglichen Einfluss kein Grund. -/
+/-- Dienstzettel und Minderungsgrund: ohne Verstoß keine Aussage, ohne möglichen Einfluss kein Grund, außerhalb des DHG offen. -/
 theorem arg_lenker_haftung :
     dienstzettelHinweiseOk ⟨2026, 9, 1⟩ true true true = some true ∧ dienstzettelHinweiseOk ⟨2026, 9, 1⟩ true true false = some false ∧
     dienstzettelHinweiseOk ⟨2026, 9, 1⟩ true false true = some false ∧ dienstzettelHinweiseOk ⟨2026, 9, 1⟩ false true true = none ∧
     dienstzettelHinweiseOk ⟨2017, 6, 30⟩ true true true = none ∧
-    minderungsgrund22e ⟨2026, 9, 1⟩ true false .ja = some .ja ∧ minderungsgrund22e ⟨2026, 9, 1⟩ false true .nein = some .nein ∧
-    minderungsgrund22e ⟨2026, 9, 1⟩ false true .offen = some .offen ∧ minderungsgrund22e ⟨2026, 9, 1⟩ false false .ja = none ∧
-    minderungsgrund22e ⟨2007, 4, 10⟩ true true .ja = none := by
+    minderungsgrund22e ⟨2026, 9, 1⟩ .dienstnehmer false true true false .ja = some .ja ∧
+    minderungsgrund22e ⟨2026, 9, 1⟩ .dienstnehmer false true false true .nein = some .nein ∧
+    minderungsgrund22e ⟨2026, 9, 1⟩ .dienstnehmer false true false true .offen = some .offen ∧
+    minderungsgrund22e ⟨2026, 9, 1⟩ .sonstige false true true true .ja = some .offen ∧
+    minderungsgrund22e ⟨2026, 9, 1⟩ .dienstnehmer true true true true .ja = some .offen ∧
+    minderungsgrund22e ⟨2026, 9, 1⟩ .dienstnehmer false false true true .nein = some .offen ∧
+    minderungsgrund22e ⟨2026, 9, 1⟩ .dienstnehmer false true false false .ja = none ∧
+    minderungsgrund22e ⟨2007, 4, 10⟩ .dienstnehmer false true true true .ja = none := by
   decide +kernel
 
 /-- Die ersten Tage, für die eine Antwort kommt, und eine Ruhe bis Dienstag. -/
 theorem arg_lenker_stichtage :
-    abstandOk ⟨2007, 4, 11⟩ 6 false false false false = some true ∧
-    minderungsgrund22e ⟨2007, 4, 11⟩ true false .ja = some .ja ∧
+    abstandOk ⟨2007, 4, 11⟩ .paragraph22b 6 false false false false = some .ja ∧
+    minderungsgrund22e ⟨2007, 4, 11⟩ .dienstnehmer false true true false .ja = some .ja ∧
     dienstzettelHinweiseOk ⟨2017, 7, 1⟩ true true true = some true ∧
-    zurechenbarZurWoche ⟨2026, 9, 12⟩ ⟨2026, 9, 15⟩ ⟨2026, 9, 18⟩ = some true := by
+    zurechenbarZurWoche .paragraph22b ⟨2026, 9, 12⟩ ⟨2026, 9, 15⟩ ⟨2026, 9, 18⟩ false = some .ja := by
   decide +kernel
 
 end AustrianLawLean.ARG.LenkerWochenruhe22a

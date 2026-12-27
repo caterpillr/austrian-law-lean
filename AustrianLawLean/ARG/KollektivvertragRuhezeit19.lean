@@ -81,7 +81,9 @@ bis 22 nicht abgefragt.
 
 ## Spannungen
 
-**Wortlautfragen.**
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* § 19a Satz 1: Für das Zugpersonal gilt § 19 nicht, ausgenommen Abs 2 Z 2 und 3. Wer diese beiden Regelungen treffen darf, obwohl auch Abs 1
+  nicht gilt, sagt der Satz nicht; das Modell prüft sie wie für anderes Personal.
 * § 19 Abs 4 Z 3 Satz 3: ‚Fallen diese in eine wöchentliche Ruhezeit, sind sie anzurechnen.‘ Ob die freien Tage auf die Ruhezeit oder die
   Ruhezeit auf die freien Tage angerechnet wird, sagt der Satz nicht. Das Modell rechnet ihn nicht.
 * § 19 Abs 6: Anteilige Ruhetage werden ‚nur in ganzen Tagen abgegolten‘. Ob auf- oder abgerundet wird, sagt weder das Gesetz noch die
@@ -95,6 +97,9 @@ bis 22 nicht abgefragt.
 * **Durchschnitt statt 36 Stunden je Woche (`arg_vier_wochen_wie_schichtplan`):** Verkehrsbetriebe, Apotheken und Bewachung haben dieselbe
   Rechenregel; bei vier Wochen ist sie die des Schichtplans in `ARG.SchichtUndErsatzruhe5`.
 * **Nur mit Kollektivvertrag (`arg_ohne_kollektivvertrag_nichts`):** Ohne festgelegten Zeitraum deckt die Durchschnittsregel nichts.
+  Dienstrechtliche Vorschriften zählen nur in Betrieben von Gebietskörperschaften.
+* **Zugpersonal (`arg_zugpersonal_ohne_durchschnitt`):** Grenzüberschreitend eingesetztes Zugpersonal hat 36 Stunden in jeder Woche;
+  die Durchschnittsregel gilt für sie nicht.
 * **Arbeitsfreie Tage für fliegendes Personal (`arg_flug_sieben_und_96`):** Jeden Monat mindestens sieben, im Jahr zusammen mindestens 96.
 * **Binnenschifffahrt (`arg_binnen_31_tage`):** Nach 31 Arbeitstagen sind es 9,4 Ruhetage; neun reichen nicht sicher, zehn reichen.
 
@@ -113,7 +118,7 @@ der Zeitraum, werden nicht entschieden. Funktionen ohne Datum rechnen die gelese
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 19, 19a, 21, 22 ARG, VwGH Ra 2016/11/0093 | `arg_vier_wochen_wie_schichtplan`, `arg_ohne_kollektivvertrag_nichts`, `arg_flug_sieben_und_96`, `arg_binnen_31_tage`, `arg_zug_jahr`
+-- Modultabelle: §§ 19, 19a, 21, 22 ARG, VwGH Ra 2016/11/0093 | `arg_vier_wochen_wie_schichtplan`, `arg_ohne_kollektivvertrag_nichts`, `arg_zugpersonal_ohne_durchschnitt`, `arg_flug_sieben_und_96`, `arg_binnen_31_tage`, `arg_zug_jahr`
 
 set_option autoImplicit false
 
@@ -160,19 +165,47 @@ inductive Quelle where
   | sonstige
   deriving DecidableEq, Repr
 
+/-! ## Grenzüberschreitend eingesetztes Zugpersonal (§ 19a) -/
+
+/-- Teile des § 19. -/
+inductive Teil19 where
+  | abs1
+  | abs2z1
+  | abs2z2
+  | abs2z3
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 19a Satz 1: Für Zugpersonal nach § 18f Abs 1 Z 3 AZG ist § 19 nicht anzuwenden, ausgenommen Abs 2 Z 2 und 3. Für anderes Personal sagt
+    § 19a nichts (`none`).
+    @key p19a/t1/satz1 -/
+def par19FuerZugpersonal (zugpersonal : Bool) (teil : Teil19) : Option Bool :=
+  if zugpersonal then some (decide (teil = .abs2z2 ∨ teil = .abs2z3)) else none
+
+/-- § 19 Abs 1 und 3, § 21 Abs 1 und 4: Trägt die Quelle die Abweichung? Der Kollektivvertrag ja, dienstrechtliche Vorschriften nur in
+    Betrieben von Gebietskörperschaften (`betriebGebietskoerperschaft`), alles andere nein. -/
+def quelleGedeckt (quelle : Quelle) (betriebGebietskoerperschaft : Wertung) : Wertung :=
+  match quelle with
+  | .kollektivvertrag => .ja
+  | .dienstrechtZwingend => betriebGebietskoerperschaft
+  | .sonstige => .nein
+
 /-- § 19 Abs 1 und 3: Darf die wöchentliche Ruhe und die Feiertagsruhe abweichend geregelt werden? Nur für die genannten Betriebe, nicht für
-    die nach § 1 Abs 2 Z 2 ausgenommenen, und nur durch Kollektivvertrag oder (bei Gebietskörperschaften) Dienstrecht.
+    die nach § 1 Abs 2 Z 2 ausgenommenen, und nur durch Kollektivvertrag oder (bei Gebietskörperschaften) Dienstrecht. `teil`: welcher Teil des
+    § 19 geregelt werden soll. Für grenzüberschreitendes Zugpersonal (`zugpersonal18f`, § 19a) bleiben nur Abs 2 Z 2 und 3.
     @key p19/abs1/s1
     @key p19/abs3 -/
-def verkehrAbweichungOk (b : Verkehrsbetrieb) (ausgenommenZ2 : Wertung) (quelle : Quelle) : Wertung :=
-  .und (.ofBool b.erfasst) (.und (.nicht ausgenommenZ2) (.ofBool (decide (quelle ≠ .sonstige))))
+def verkehrAbweichungOk (b : Verkehrsbetrieb) (ausgenommenZ2 : Wertung) (quelle : Quelle)
+    (betriebGebietskoerperschaft zugpersonal18f : Wertung) (teil : Teil19) : Wertung :=
+  .und (.ofBool b.erfasst) (.und (.nicht ausgenommenZ2) (.und (quelleGedeckt quelle betriebGebietskoerperschaft)
+    (if par19FuerZugpersonal true teil = some true then .ja else .nicht zugpersonal18f)))
 
 /-- § 21 Abs 1 und 4: dasselbe für angestellte Apothekenleiterinnen und -leiter und andere allgemein berufsberechtigte Apothekerinnen und
     Apotheker (`berufsberechtigt`) in öffentlichen Apotheken oder Anstaltsapotheken (`apotheke`).
     @key p21/abs1
     @key p21/abs4 -/
-def apothekeAbweichungOk (berufsberechtigt apotheke : Wertung) (quelle : Quelle) : Wertung :=
-  .und berufsberechtigt (.und apotheke (.ofBool (decide (quelle ≠ .sonstige))))
+def apothekeAbweichungOk (berufsberechtigt apotheke : Wertung) (quelle : Quelle) (betriebGebietskoerperschaft : Wertung) : Wertung :=
+  .und berufsberechtigt (.und apotheke (quelleGedeckt quelle betriebGebietskoerperschaft))
 
 /-- § 22 Abs 1: dasselbe für Betriebe des Bewachungsgewerbes (§ 129 Abs 4 GewO 1994), nur durch Kollektivvertrag.
     @key p22/abs1 -/
@@ -198,6 +231,13 @@ def durchschnittErreicht (wochen : Nat) (ruhen : List Nat) : Option Bool :=
 def durchrechnungGedeckt (zulaessig : Wertung) (zeitraumFestgelegt : Bool) (wochen : Nat) (ruhen : List Nat) : Option Wertung :=
   (durchschnittErreicht wochen ruhen).map (fun d => .und zulaessig (.ofBool (zeitraumFestgelegt && d)))
 
+/-- § 19 Abs 2 Z 1 für Verkehrsbetriebe samt den Voraussetzungen des § 19 Abs 1 und 3 und des § 19a: Deckt die Durchschnittsregel die
+    einzelne kurze oder fehlende Wochenruhe? Für Zugpersonal nach § 19a nein. -/
+def verkehrDurchrechnungGedeckt (b : Verkehrsbetrieb) (ausgenommenZ2 : Wertung) (quelle : Quelle)
+    (betriebGebietskoerperschaft zugpersonal18f : Wertung) (zeitraumFestgelegt : Bool) (wochen : Nat) (ruhen : List Nat) : Option Wertung :=
+  durchrechnungGedeckt (verkehrAbweichungOk b ausgenommenZ2 quelle betriebGebietskoerperschaft zugpersonal18f .abs2z1)
+    zeitraumFestgelegt wochen ruhen
+
 /-- §§ 19, 21, 22, je Abs 2 Z 2: Die Lage der Ersatzruhe darf abweichend von § 6 festgelegt werden, wenn die Regelung es vorsieht.
     @key p19/abs2/z2
     @key p21/abs2/z2
@@ -220,7 +260,8 @@ def apothekeZ3Aus : Datum := ⟨2018, 1, 1⟩
 
 /-- § 21 Abs 2 Z 3: Geld statt Ersatzruhe in Apotheken. Bis 31. Dezember 2017 in Ausnahmefällen zur Aufrechterhaltung der
     Arzneimittelversorgung; seit 2018 gibt § 21 dafür nichts mehr. Vor 2000 `none`.
-    @key p21/abs2/satz1 -/
+    @key p21/abs2/satz1
+    @key p33a/abs6 -/
 def apothekeAbgeltungGedeckt (tag : Datum) (zulaessig : Wertung) (vorgesehen : Bool) (ausnahmefall versorgung : Wertung) : Option Wertung :=
   if tag.jahr < 2000 then none
   else if Datum.lt tag apothekeZ3Aus then some (.und zulaessig (.und (.ofBool vorgesehen) (.und ausnahmefall versorgung)))
@@ -307,22 +348,7 @@ def binnenRuhetageReichen (tag : Datum) (laengerAlsEinMonat : Bool) (arbeitstage
   else (mindestRuhetageZehntel arbeitstage).map (fun z =>
     if ruhetage < z / 10 then .nein else if z ≤ ruhetage * 10 then .ja else .offen)
 
-/-! ## Grenzüberschreitend eingesetztes Zugpersonal (§ 19a) -/
-
-/-- Teile des § 19. -/
-inductive Teil19 where
-  | abs1
-  | abs2z1
-  | abs2z2
-  | abs2z3
-  | andere
-  deriving DecidableEq, Repr
-
-/-- § 19a Satz 1: Für Zugpersonal nach § 18f Abs 1 Z 3 AZG ist § 19 nicht anzuwenden, ausgenommen Abs 2 Z 2 und 3. Für anderes Personal sagt
-    § 19a nichts (`none`).
-    @key p19a/t1/satz1 -/
-def par19FuerZugpersonal (zugpersonal : Bool) (teil : Teil19) : Option Bool :=
-  if zugpersonal then some (decide (teil = .abs2z2 ∨ teil = .abs2z3)) else none
+/-! ## Grenzüberschreitend eingesetztes Zugpersonal: Jahresprüfung (§ 19a) -/
 
 /-- Eine wöchentliche Ruhezeit: Dauer und ob sie Samstag und Sonntag umfasst. -/
 structure ZugRuhe where
@@ -333,6 +359,7 @@ structure ZugRuhe where
 /-- § 19a Satz 2 und 3: Jahresprüfung. Je Kalenderwoche 36 Stunden; zwölf Ruhezeiten von 60 Stunden mit Samstag und Sonntag; zwölf weitere
     von 60 Stunden; dazu 28 weitere Ruhezeiten von 24 Stunden (`weitere24h`). `none`: nicht 52 oder 53 Wochen, eine Ruhe länger als eine Woche,
     oder ein Jahr vor 2009.
+    @key p33a/abs14/satz1
     @key p19a/t1/satz2
     @key p19a/t1/satz3
     @key p19a/z1
@@ -357,9 +384,30 @@ theorem arg_vier_wochen_wie_schichtplan (ruhen : List Nat) (h : ruhen.foldl (· 
 /-- Ohne festgelegten Zeitraum oder ohne Kollektivvertrag deckt die Durchschnittsregel nichts. -/
 theorem arg_ohne_kollektivvertrag_nichts :
     durchrechnungGedeckt .ja false 2 [72 * 60, 0] = some .nein ∧
-    durchrechnungGedeckt (verkehrAbweichungOk .eisenbahn .nein .sonstige) true 2 [72 * 60, 0] = some .nein ∧
-    durchrechnungGedeckt (verkehrAbweichungOk .eisenbahn .nein .kollektivvertrag) true 2 [72 * 60, 0] = some .ja ∧
-    durchrechnungGedeckt (verkehrAbweichungOk .eisenbahn .offen .kollektivvertrag) true 2 [72 * 60, 0] = some .offen := by
+    verkehrDurchrechnungGedeckt .eisenbahn .nein .sonstige .nein .nein true 2 [72 * 60, 0] = some .nein ∧
+    verkehrDurchrechnungGedeckt .eisenbahn .nein .kollektivvertrag .nein .nein true 2 [72 * 60, 0] = some .ja ∧
+    verkehrDurchrechnungGedeckt .eisenbahn .offen .kollektivvertrag .nein .nein true 2 [72 * 60, 0] = some .offen := by
+  decide
+
+/-- § 19a: Zwei Wochen mit 72 Stunden und dann gar keiner Wochenruhe ergeben im Schnitt 36 Stunden. Für sonstiges Bahnpersonal deckt das der
+    Kollektivvertrag, für grenzüberschreitendes Zugpersonal nicht; Lage und Abgeltung der Ersatzruhe bleiben regelbar. -/
+theorem arg_zugpersonal_ohne_durchschnitt :
+    verkehrDurchrechnungGedeckt .eisenbahn .nein .kollektivvertrag .nein .ja true 2 [72 * 60, 0] = some .nein ∧
+    verkehrDurchrechnungGedeckt .eisenbahn .nein .kollektivvertrag .nein .offen true 2 [72 * 60, 0] = some .offen ∧
+    verkehrAbweichungOk .eisenbahn .nein .kollektivvertrag .nein .ja .abs1 = .nein ∧
+    verkehrAbweichungOk .eisenbahn .nein .kollektivvertrag .nein .ja .andere = .nein ∧
+    verkehrAbweichungOk .eisenbahn .nein .kollektivvertrag .nein .ja .abs2z2 = .ja ∧
+    verkehrAbweichungOk .eisenbahn .nein .kollektivvertrag .nein .ja .abs2z3 = .ja ∧
+    verkehrAbweichungOk .eisenbahn .nein .kollektivvertrag .nein .offen .abs2z3 = .ja ∧
+    verkehrAbweichungOk .eisenbahn .nein .sonstige .nein .ja .abs2z3 = .nein := by
+  decide
+
+/-- Dienstrecht nur in Betrieben von Gebietskörperschaften. -/
+theorem arg_dienstrecht_nur_gebietskoerperschaft :
+    verkehrAbweichungOk .schlafwagen .nein .dienstrechtZwingend .nein .nein .abs1 = .nein ∧
+    verkehrAbweichungOk .schlafwagen .nein .dienstrechtZwingend .offen .nein .abs1 = .offen ∧
+    apothekeAbweichungOk .ja .ja .dienstrechtZwingend .nein = .nein ∧
+    apothekeAbweichungOk .ja .ja .kollektivvertrag .nein = .ja ∧ quelleGedeckt .sonstige .ja = .nein := by
   decide
 
 /-- Grenzfälle des Durchschnitts: 36 Stunden je Woche, Ruhezeiten unter 24 Stunden zählen nicht; kein Zeitraum oder zu viel Ruhe ist keine
@@ -373,12 +421,12 @@ theorem arg_durchschnitt_grenzen :
 
 /-- Nur die genannten Betriebe, nicht die ausgenommenen; Dienstrecht nur bei Verkehrsbetrieben und Apotheken. -/
 theorem arg_wer_abweichen_darf :
-    verkehrAbweichungOk .schlafwagen .nein .dienstrechtZwingend = .ja ∧
-    verkehrAbweichungOk .anderer .nein .kollektivvertrag = .nein ∧
-    verkehrAbweichungOk .kraftfahrlinie .ja .kollektivvertrag = .nein ∧
-    apothekeAbweichungOk .ja .ja .kollektivvertrag = .ja ∧ apothekeAbweichungOk .ja .ja .dienstrechtZwingend = .ja ∧
-    apothekeAbweichungOk .nein .ja .kollektivvertrag = .nein ∧ apothekeAbweichungOk .ja .nein .kollektivvertrag = .nein ∧
-    apothekeAbweichungOk .ja .ja .sonstige = .nein ∧
+    verkehrAbweichungOk .schlafwagen .nein .dienstrechtZwingend .ja .nein .abs1 = .ja ∧
+    verkehrAbweichungOk .anderer .nein .kollektivvertrag .nein .nein .abs1 = .nein ∧
+    verkehrAbweichungOk .kraftfahrlinie .ja .kollektivvertrag .nein .nein .abs1 = .nein ∧
+    apothekeAbweichungOk .ja .ja .kollektivvertrag .nein = .ja ∧ apothekeAbweichungOk .ja .ja .dienstrechtZwingend .ja = .ja ∧
+    apothekeAbweichungOk .nein .ja .kollektivvertrag .nein = .nein ∧ apothekeAbweichungOk .ja .nein .kollektivvertrag .nein = .nein ∧
+    apothekeAbweichungOk .ja .ja .sonstige .ja = .nein ∧
     bewachungAbweichungOk .ja .kollektivvertrag = .ja ∧ bewachungAbweichungOk .ja .dienstrechtZwingend = .nein ∧
     bewachungAbweichungOk .nein .kollektivvertrag = .nein := by
   decide

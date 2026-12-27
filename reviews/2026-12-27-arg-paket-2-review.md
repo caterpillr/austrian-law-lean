@@ -131,3 +131,45 @@ Eigene Abfragen: VwGH ‚ARG §27‘ 55 (nur die Liste mit Normenzeilen), §19 0
 * Die 35 vom Autor nicht gelesenen VwGH-Rechtssätze zu § 27: nur Liste gesehen, keiner gelesen. OLG nicht abgefragt.
 * Ob noch Verordnungen der Landeshauptleute nach § 32 Abs 2 bestehen (nur eine Titelsuche für Tirol, ohne Aussagekraft).
 * Richtlinie 2014/112/EU und Verordnung (EG) Nr. 561/2006 nicht erneut gelesen. `ApG`, `EisbG`, `LAG` nicht im Einzelnen verglichen.
+
+## Erledigung
+
+Alle 14 Befunde am Normtext geprüft (`tools/saetze.py`, Art 8 der Verordnung (EG) Nr. 561/2006 mit `tools/cellar.py`, § 27 in der Fassung vom
+1. Jänner 2021 mit `tools/ris.py`); alle tragen und sind umgesetzt.
+
+| Befund | Erledigung |
+|---|---|
+| K1.1 | `verkehrAbweichungOk` fragt das Zugpersonal (`Wertung`) und den Teil des § 19; für Abs 1, Abs 2 Z 1 und Abs 3 nein, Abs 2 Z 2 und 3 bleiben. Neu `verkehrDurchrechnungGedeckt`. Grenzsatz `arg_zugpersonal_ohne_durchschnitt`: Ruhen von 72 und 0 Stunden in zwei Wochen ergeben 36 Stunden im Schnitt, gedeckt für sonstiges Bahnpersonal, nicht für Zugpersonal. |
+| K2.1 | Alle Funktionen zu § 22b nehmen das `Regelwerk`, außerhalb `paragraph22b` `none` (Satz `arg_lenker_nur_paragraph22b`; etwa zwölf Tage im Verordnungsfall: früher ja, jetzt keine Antwort). Zwölf Tage nach Abs 3 Satz 2 `offen`. |
+| K2.2 | `zurechenbarZurWoche` fragt, ob die Ruhe schon der anderen Woche zugerechnet ist: sonst `ja`, dann `offen`. Beispiel Samstag bis Montag, 12. bis 14. September 2026: je Woche ja, für beide offen. Art 8 Abs 9 der Verordnung als Vergleich im Kopf. |
+| K2.3 | Neue Eingabe `kjbgGilt` an den beiden Samstagfunktionen (dann `none`); Fragen mit ‚Sie sind volljährig‘, Befund ‚Wer erwachsen ist‘. Beispiel: Verkauf bis 19 Uhr mit 18-Uhr-Laden, Jugendliche: früher ja, jetzt keine Antwort. |
+| K2.4 | Parameter `unbedingtNotwendigeArbeit`, Wortlaut in Docstrings, Kopf, Fragen, Befunde-Seite; Instandhaltung genannt. |
+| K2.5 | Neu `Pflicht.betrifftWochenruhe`; Abs 2b nur dort. Beispiel: Aushang bei 10 Stunden Ruhe und Wiederholung: früher 218 bis 3 600, jetzt 145 bis 2 180 Euro (§ 3: weiter 218 bis 3 600). Lesart im Modulkopf. In `OeZG.Offenhaltezeiten` nur der Rahmen des Abs 1, im AZG kein entsprechendes Strafmodul (weder hier noch im Zweig `azg-2`): kein Widerspruch. |
+| K2.6 | Neu `quelleGedeckt`: Dienstrecht nur in Betrieben von Gebietskörperschaften (`betriebGebietskoerperschaft`), auch bei § 21 Abs 4. Beispiel Schlafwagen mit Dienstrecht ohne Gebietskörperschaft: früher ja, jetzt nein. |
+| K3.1 | 9 ObA 25/14p im Volltext gelesen; in Rechtsprechung, Befunde im Modulkopf und auf der Befunde-Seite (freier Samstag nach dem Kollektivvertrag für den Handel, je nach Kollektivvertrag). |
+| K3.2 | `minderungsgrund22e` fragt die Geltung des DHG (`DHG.Haftung.geltung`), außerhalb `offen`. |
+| K4.1 | ‚und war das nicht erlaubt‘ ergänzt. |
+| K4.2 | Frage mit ‚Ihr Sonntag wäre eigentlich frei gewesen‘; Antwort nach § 26 Abs 5a AZG (gelesen). |
+| K4.3 | Antwort sagt, dass der Kollektivvertrag auch einschränken kann. |
+| K4.4 | Befunde-Seite: Arbeitgeber, die die Sonderbestimmungen nicht einhalten. |
+| K4.5 | § 33a Abs 6, Abs 14 Satz 1 und Abs 22 als `@key` an den Funktionen, die den Stichtag rechnen; Docstring von `strafrahmen27` nennt die nicht gerechnete Vorfassung des Abs 2. |
+
+**Nachgelesen (15 Abrufe von Entscheidungen):** VwGH Ra 2016/11/0093 L01, L03; Ro 2016/11/0013 J01 und J05 (J04 aus der früheren Abfrage der
+Autorensitzung); 91/19/0270 X01; 95/11/0012 X02; 97/11/0188 X07; 95/11/0411 X01; 92/18/0503 X01; 2012/11/0159 X01; 97/11/0028 X01, X02;
+93/11/0107 X02; 87/08/0087 X01; OGH 9 ObA 25/14p. VfGH B 1231/86 aus dem Zwischenspeicher. Die Einordnungen in den Modulköpfen passen. Hinweis:
+Die ECLI-Nummern J und die Dokumentnummern J von Ro 2016/11/0013 laufen nicht gleich (ECLI J04 ist Dokument J03). Zu § 27 die Liste aller 55
+VwGH-Rechtssätze mit Normenzeilen durchgesehen und einen gelesen (87/08/0087, Tatort am Ort der Anordnung, jetzt in der Rechtsprechung des
+Moduls); keiner davon nennt die 24-Stunden-Grenze in den Normenzeilen.
+
+**Geänderte Signaturen** (nur neue Module dieses Pakets, keine veröffentlichten Ergebnisse, daher keine Zeile in CORRECTIONS.md):
+`verkehrAbweichungOk` (+ `betriebGebietskoerperschaft`, `zugpersonal18f`, `teil`), `apothekeAbweichungOk` (+ `betriebGebietskoerperschaft`),
+`ruhezeit22b` (+ `regel`, jetzt `Option`), `ausgleichRechtzeitig`, `ausgleichOrtOk` (+ `regel`), `ausgleichBlockOk` (+ `regel`, jetzt `Option`),
+`zurechenbarZurWoche` (+ `regel`, `schonDerAnderenZugerechnet`, jetzt `Option Wertung`), `abstandOk` (+ `regel`, jetzt `Option Wertung`),
+`minderungsgrund22e` (+ Person, `organInVollziehung`, `beiDienstleistung`), `samstagNachmittagGedeckt`, `dienstleistungGedeckt` (+ `kjbgGilt`,
+Letztere jetzt `Option`).
+
+**Mutation der geänderten Definitionen:** 214 Mutanten, 188 gültig, alle 188 getötet, 0 überlebt, 26 ungültig (Fehler in der Definition).
+
+**Offen:** Die ungelesenen VwGH-Rechtssätze zu § 27 und die Volltext-Treffer zu § 19; Verordnungen der Landeshauptleute nach § 32 Abs 2; Anhang
+III der Richtlinie 2006/22/EG; wer nach § 19a die Regelungen des § 19 Abs 2 Z 2 und 3 treffen darf.
+

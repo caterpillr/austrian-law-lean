@@ -30,14 +30,21 @@ Zitate:
   * § 26 Abs 2: „Die den Arbeitsinspektoraten nach diesem Bundesgesetz zustehenden Aufgaben und Befugnisse, die sich über den Wirkungsbereich eines Arbeitsinspektorates hinaus erstrecken, sind von der Bundesministerin bzw. vom Bundesminister für Arbeit wahrzunehmen.“
   * § 26 Abs 3: „Anzeigen gemäß § 11 Abs. 2 und 4 sind von Stempel- und Rechtsgebühren des Bundes befreit.“
 
-Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. § 3 Abs 2 ARG (Abschluss-, Reinigungs- und Instandsetzungsarbeiten)
-steht in `ARG.Wochenruhe`, die Öffnungszeiten in `OeZG.Offenhaltezeiten`.
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. § 3 Abs 2 ARG (unbedingt notwendige Abschluss-, Reinigungs-,
+Instandhaltungs- oder Instandsetzungsarbeiten) steht in `ARG.Wochenruhe`, die Öffnungszeiten in `OeZG.Offenhaltezeiten`. Nach § 1 Abs 2 Z 6
+lit c gilt das ARG nicht für Arbeitnehmer, für die das Kinder- und Jugendlichen-Beschäftigungsgesetz 1987 gilt.
 
 ## Rechtsprechung
 
 Abgefragt am 27. Dezember 2026. Justiz, Norm ‚ARG §22f‘, ‚§24‘, ‚§25‘, ‚§25a‘, ‚§26‘: je 0 Treffer; Volltext ‚§ 22f Arbeitsruhegesetz‘
-(Justiz, Entscheidungstexte): 1 Treffer, 9 ObA 25/14p (erwähnt § 22f Abs 3, nicht ausgewertet). VwGH, Norm ‚ARG §22f‘: 0 Treffer; ‚ARG §22‘:
+(Justiz, Entscheidungstexte): 1 Treffer, 9 ObA 25/14p (ausgewertet, siehe unten). VwGH, Norm ‚ARG §22f‘: 0 Treffer; ‚ARG §22‘:
 7 Treffer, davon die vier folgenden zum Samstag; ‚§24‘: 2, ‚§25‘: 1. VwGH zu §§ 25a und 26 und VfGH nicht abgefragt.
+
+* OGH 29. April 2014, 9 ObA 25/14p, `ECLI:AT:OGH0002:2014:009OBA00025.14P.0429.000`: Nach dem damals anzuwendenden Kollektivvertrag für
+  Handelsangestellte hatte für Verkaufsstellen mit mehr als einem offenen Samstagnachmittag im Monat (mit Ausnahmen) nach Arbeit am Samstag
+  nach 13 Uhr der folgende Samstag arbeitsfrei zu bleiben. Wird trotzdem gearbeitet, gebührt daraus keine ‚Ruhetagsentschädigung‘; die Arbeit
+  selbst war bezahlt. Über Zuschläge wurde nicht entschieden. Die frühere gesetzliche Freistellung ist durch BGBl I 2003/48 entfallen (nicht
+  wörtlich zitiert).
 
 * VwGH 13. Dezember 2018, Ro 2016/11/0013, `ECLI:AT:VWGH:2018:RO2016110013.J01`: »Von einer Festlegung von Verwaltungsstrafbestimmungen durch die Kollektivvertragsparteien kann daher keine Rede sein.«
 * VwGH 13. Dezember 2018, Ro 2016/11/0013, `ECLI:AT:VWGH:2018:RO2016110013.J03`: »Daraus folgt, dass ein Arbeitgeber nur dann der Auffassung sein kann, er halte § 22f ARG 1984 ein, wenn er sowohl das in den Abs. 1 und 2 umschriebene "Samstagregime" als auch die kollektivvertraglich vereinbarten Sonderbestimmungen hiezu einhält.«
@@ -53,11 +60,15 @@ Abgefragt am 27. Dezember 2026. Justiz, Norm ‚ARG §22f‘, ‚§24‘, ‚§2
 
 ## Befunde
 
-* **Samstagnachmittag im Geschäft (`arg_samstag_handel`):** So lange das Öffnungszeitenrecht das Offenhalten erlaubt, für Abschlussarbeiten
-  höchstens eine Stunde länger. Ohne Verordnung endet der Samstag im Handel um 18 Uhr, die Beschäftigung damit spätestens um 19 Uhr
+* **Samstagnachmittag im Geschäft (`arg_samstag_handel`):** Für Erwachsene so lange, wie das Öffnungszeitenrecht das Offenhalten erlaubt,
+  für unbedingt notwendige Abschluss-, Reinigungs-, Instandhaltungs- oder Instandsetzungsarbeiten höchstens eine Stunde länger. Für
+  Jugendliche unter dem Kinder- und Jugendlichen-Beschäftigungsgesetz sagt das Gesetz nichts. Ohne Verordnung endet der Samstag im Handel um 18 Uhr, die Beschäftigung damit spätestens um 19 Uhr
   (`arg_samstag_bis_19`).
 * **Kollektivvertrag nur enger (`arg_samstag_kv_nur_enger`):** Er macht aus einem gesetzlichen Nein kein Ja.
-* **Dienstleistungsbetriebe (`arg_samstag_dienstleistung`):** Bis 18 Uhr, mit Abschlussarbeiten bis 19 Uhr; nur, wenn der Betrieb mit einer
+* **Freier Samstag:** Nach dem Kollektivvertrag für den Handel kann nach einem Samstagnachmittag der nächste Samstag frei sein, je nach
+  Kollektivvertrag (9 ObA 25/14p).
+* **Dienstleistungsbetriebe (`arg_samstag_dienstleistung`):** Bis 18 Uhr, mit unbedingt notwendigen Abschluss- und Reinigungsarbeiten bis
+  19 Uhr; nur, wenn der Betrieb mit einer
   Verkaufsstelle vergleichbar ist.
 
 **Annahmen:** Zeiten in Minuten ab 0 Uhr. ‚Vergleichbar‘ ist eine Wertung. Kunden, die bei Ladenschluss im Geschäft sind (§ 10 ÖZG), sind
@@ -98,24 +109,28 @@ def abs1GiltFuer : Betrieb → Bool
   | .strassenhandel => true
   | .dienstleistung => false
 
-/-- § 22f Abs 1: letzte Minute der Beschäftigung in Verkaufsstellen: Ende der erlaubten Öffnung (`offenBis`), für Arbeiten nach § 3 Abs 2
-    (`abschlussarbeit`) eine Stunde mehr.
+/-- § 22f Abs 1: letzte Minute der Beschäftigung in Verkaufsstellen: Ende der erlaubten Öffnung (`offenBis`), für unbedingt notwendige
+    Abschluss-, Reinigungs-, Instandhaltungs- oder Instandsetzungsarbeiten nach § 3 Abs 2 (`unbedingtNotwendigeArbeit`) eine Stunde mehr.
     @key p22f/abs1/satz2 -/
-def handelBis (offenBis : Nat) (abschlussarbeit : Bool) : Nat := offenBis + if abschlussarbeit then 60 else 0
+def handelBis (offenBis : Nat) (unbedingtNotwendigeArbeit : Bool) : Nat := offenBis + if unbedingtNotwendigeArbeit then 60 else 0
 
 /-- § 22f Abs 1 und 4: Ist die Beschäftigung am Samstag nach 13 Uhr bis `bis` durch diese Ausnahme gedeckt? Nur, soweit das Offenhalten
-    nach 13 Uhr erlaubt ist. `none`: Betrieb ohne diese Regel oder Arbeitsende bis 13 Uhr (dazu sagt § 22f nichts).
+    nach 13 Uhr erlaubt ist. `none`: Person unter dem Kinder- und Jugendlichen-Beschäftigungsgesetz (`kjbgGilt`, § 1 Abs 2 Z 6 lit c),
+    Betrieb ohne diese Regel oder Arbeitsende bis 13 Uhr (dazu sagt § 22f nichts).
     @key p22f/abs1/satz1 -/
-def samstagNachmittagGedeckt (betrieb : Betrieb) (bis offenBis : Nat) (abschlussarbeit : Bool) : Option Bool :=
-  if !abs1GiltFuer betrieb || decide (bis ≤ 13 * 60) then none
-  else some (decide (13 * 60 < offenBis) && decide (bis ≤ handelBis offenBis abschlussarbeit))
+def samstagNachmittagGedeckt (betrieb : Betrieb) (kjbgGilt : Bool) (bis offenBis : Nat) (unbedingtNotwendigeArbeit : Bool) : Option Bool :=
+  if kjbgGilt || !abs1GiltFuer betrieb || decide (bis ≤ 13 * 60) then none
+  else some (decide (13 * 60 < offenBis) && decide (bis ≤ handelBis offenBis unbedingtNotwendigeArbeit))
 
-/-- § 22f Abs 2: Dienstleistungsbetriebe, die mit Verkaufsstellen vergleichbar sind (`vergleichbar`): bis 18 Uhr, mit Arbeiten nach § 3 Abs 2
-    bis 19 Uhr. Gibt es weiter gehende Ausnahmen (Verordnung nach §§ 12, 13 oder Kollektivvertrag nach § 12a, `weitergehend`), ist mehr offen.
+/-- § 22f Abs 2: Dienstleistungsbetriebe, die mit Verkaufsstellen vergleichbar sind (`vergleichbar`): bis 18 Uhr, mit unbedingt notwendigen
+    Arbeiten nach § 3 Abs 2 bis 19 Uhr. Gibt es weiter gehende Ausnahmen (Verordnung nach §§ 12, 13 oder Kollektivvertrag nach § 12a,
+    `weitergehend`), ist mehr offen. `none`: Person unter dem Kinder- und Jugendlichen-Beschäftigungsgesetz (`kjbgGilt`).
     @key p22f/abs2 -/
-def dienstleistungGedeckt (bis : Nat) (abschlussarbeit : Bool) (vergleichbar weitergehend : Wertung) : Wertung :=
-  if decide (bis ≤ 18 * 60 + if abschlussarbeit then 60 else 0) then (match vergleichbar with | .ja => .ja | _ => .offen)
-  else (match vergleichbar, weitergehend with | .ja, .nein => .nein | _, _ => .offen)
+def dienstleistungGedeckt (kjbgGilt : Bool) (bis : Nat) (unbedingtNotwendigeArbeit : Bool) (vergleichbar weitergehend : Wertung) :
+    Option Wertung :=
+  if kjbgGilt then none
+  else some (if decide (bis ≤ 18 * 60 + if unbedingtNotwendigeArbeit then 60 else 0) then (match vergleichbar with | .ja => .ja | _ => .offen)
+    else (match vergleichbar, weitergehend with | .ja, .nein => .nein | _, _ => .offen))
 
 /-- § 22f Abs 3: Sonderbestimmungen des Kollektivvertrags gelten dazu; er kann nur einschränken (VwGH Ro 2016/11/0013).
     @key p22f/abs3 -/
@@ -180,16 +195,18 @@ def zustaendigeStelle (ausserhalbArbeitsinspektion mehrereInspektorate : Bool) :
 
 /-! ## Sätze -/
 
-/-- Verkaufsstelle: Die Beschäftigung richtet sich nach dem Offenhalten; eine Stunde Abschluss, nicht mehr. -/
+/-- Verkaufsstelle: Die Beschäftigung richtet sich nach dem Offenhalten; eine Stunde für unbedingt notwendige Arbeiten, nicht mehr. Für
+    Jugendliche keine Antwort. -/
 theorem arg_samstag_handel :
-    samstagNachmittagGedeckt .verkaufsstelle (18 * 60) (18 * 60) false = some true ∧
-    samstagNachmittagGedeckt .verkaufsstelle (18 * 60 + 1) (18 * 60) false = some false ∧
-    samstagNachmittagGedeckt .verkaufsstelle (19 * 60) (18 * 60) true = some true ∧
-    samstagNachmittagGedeckt .verkaufsstelle (19 * 60 + 1) (18 * 60) true = some false ∧
-    samstagNachmittagGedeckt .strassenhandel (18 * 60) (18 * 60) false = some true ∧
-    samstagNachmittagGedeckt .verkaufsstelle (14 * 60) (13 * 60) true = some false ∧
-    samstagNachmittagGedeckt .verkaufsstelle (13 * 60) (18 * 60) false = none ∧
-    samstagNachmittagGedeckt .dienstleistung (15 * 60) (18 * 60) false = none := by
+    samstagNachmittagGedeckt .verkaufsstelle false (18 * 60) (18 * 60) false = some true ∧
+    samstagNachmittagGedeckt .verkaufsstelle false (18 * 60 + 1) (18 * 60) false = some false ∧
+    samstagNachmittagGedeckt .verkaufsstelle false (19 * 60) (18 * 60) true = some true ∧
+    samstagNachmittagGedeckt .verkaufsstelle false (19 * 60 + 1) (18 * 60) true = some false ∧
+    samstagNachmittagGedeckt .strassenhandel false (18 * 60) (18 * 60) false = some true ∧
+    samstagNachmittagGedeckt .verkaufsstelle false (14 * 60) (13 * 60) true = some false ∧
+    samstagNachmittagGedeckt .verkaufsstelle false (13 * 60) (18 * 60) false = none ∧
+    samstagNachmittagGedeckt .dienstleistung false (15 * 60) (18 * 60) false = none ∧
+    samstagNachmittagGedeckt .verkaufsstelle true (19 * 60) (18 * 60) true = none := by
   decide
 
 /-- Gewöhnliches Geschäft ohne Verordnung: Offenhalten am Samstag bis 18 Uhr (ÖZG), Beschäftigung bis 19 Uhr. -/
@@ -202,13 +219,18 @@ theorem arg_samstag_bis_19 :
 theorem arg_samstag_kv_nur_enger (k : Wertung) : mitKollektivvertrag false k = .nein ∧ mitKollektivvertrag true k = k := by
   cases k <;> decide
 
-/-- Friseur und Putzerei: 18 Uhr, mit Abschluss 19 Uhr, sofern vergleichbar. -/
+/-- Friseur und Putzerei: 18 Uhr, mit unbedingt notwendigen Arbeiten 19 Uhr, sofern vergleichbar. Für Jugendliche keine Antwort. -/
 theorem arg_samstag_dienstleistung :
-    dienstleistungGedeckt (18 * 60) false .ja .nein = .ja ∧ dienstleistungGedeckt (18 * 60 + 1) false .ja .nein = .nein ∧
-    dienstleistungGedeckt (19 * 60) true .ja .nein = .ja ∧ dienstleistungGedeckt (19 * 60 + 1) true .ja .nein = .nein ∧
-    dienstleistungGedeckt (19 * 60) false .ja .nein = .nein ∧ dienstleistungGedeckt (20 * 60) false .ja .ja = .offen ∧
-    dienstleistungGedeckt (20 * 60) false .ja .offen = .offen ∧ dienstleistungGedeckt (18 * 60) false .nein .nein = .offen ∧
-    dienstleistungGedeckt (20 * 60) false .offen .nein = .offen := by
+    dienstleistungGedeckt false (18 * 60) false .ja .nein = some .ja ∧
+    dienstleistungGedeckt false (18 * 60 + 1) false .ja .nein = some .nein ∧
+    dienstleistungGedeckt false (19 * 60) true .ja .nein = some .ja ∧
+    dienstleistungGedeckt false (19 * 60 + 1) true .ja .nein = some .nein ∧
+    dienstleistungGedeckt false (19 * 60) false .ja .nein = some .nein ∧
+    dienstleistungGedeckt false (20 * 60) false .ja .ja = some .offen ∧
+    dienstleistungGedeckt false (20 * 60) false .ja .offen = some .offen ∧
+    dienstleistungGedeckt false (18 * 60) false .nein .nein = some .offen ∧
+    dienstleistungGedeckt false (20 * 60) false .offen .nein = some .offen ∧
+    dienstleistungGedeckt true (18 * 60) false .ja .nein = none := by
   decide
 
 /-- Aushang: sichtbar und zugänglich, oder elektronisch. -/
@@ -242,8 +264,8 @@ theorem arg_zustaendig :
 
 /-- Eine Minute nach 13 Uhr. -/
 theorem arg_samstag_ab_13_uhr :
-    samstagNachmittagGedeckt .verkaufsstelle (13 * 60 + 1) (18 * 60) false = some true ∧
-    samstagNachmittagGedeckt .verkaufsstelle (13 * 60 + 1) (13 * 60 + 1) false = some true := by
+    samstagNachmittagGedeckt .verkaufsstelle false (13 * 60 + 1) (18 * 60) false = some true ∧
+    samstagNachmittagGedeckt .verkaufsstelle false (13 * 60 + 1) (13 * 60 + 1) false = some true := by
   decide
 
 end AustrianLawLean.ARG.SamstagUndAufzeichnungen22f
