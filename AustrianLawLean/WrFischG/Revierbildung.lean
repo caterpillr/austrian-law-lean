@@ -57,7 +57,8 @@ und 16 kein Treffer.
 * @nicht-modelliert 20000446/p9/abs2: Erfordernisse eines Reviers (beste Gewähr für Nutzung, Bestand, Instandhaltung): eine
   Wertung, hier Eingabe von `anerkennung`.
 * @nicht-modelliert 20000446/p9/abs6: Einrichtung des Betriebes in nicht einbezogenen Wässern bleibt den Berechtigten überlassen.
-* @nicht-modelliert 20000446/p11/abs2/satz2: Die Festsetzung des Entschädigungsbetrags nach Güte und Ertragswert (Höhe).
+* § 11 Abs 2: Güte und Ertragswert als Maßstab der Festsetzung durch den Magistrat (keine Zahl).
+* @nicht-modelliert 20000446/p12/abs2/satz2: Höhe des Entgelts wie nach § 11 Abs 2.
 * § 14 (Bildung der Pachtreviere aus den übrigen Wässern, „tunlichst“ nach § 9 Abs 2).
 
 Keine Rechtsauskunft. Siehe README.
@@ -228,7 +229,7 @@ example : aufnahmePflicht ⟨2026, 1, 1⟩ true true ja ja = some ja ∧ aufnahm
 /-- § 11 Abs 2: die jährliche Entschädigung in Cent: das Übereinkommen, sonst die Festsetzung des Magistrats (`none`, solange es
 keines von beiden gibt).
 
-@key p11/abs2/satz1 -/
+@key p11/abs2 -/
 def entschaedigungJaehrlich (uebereinkommen festsetzung : Option Nat) : Option Nat :=
   match uebereinkommen with
   | some b => some b
