@@ -191,8 +191,8 @@ def anerkennbar : Folge → Bool
 
 /-! ## § 61 Abs 3 und § 63 Abs 6: Anfechtung -/
 
-/-- Letzter Tag der Anfechtung: ein Monat nach dem Zugang (§ 61 Abs 3 Kündigung, § 63 Abs 6 Entlassung). Vor dem 16. 6. 2025 `none`: Nur ab der davor liegenden
-Fassung des § 61 ist Abs 3 verglichen. -/
+/-- Letzter Tag der Anfechtung: ein Monat nach dem Zugang (§ 61 Abs 3 Kündigung, § 63 Abs 6 Entlassung). Vor dem 16. 6. 2025 `none`: Abs 3 ist erst ab der an diesem Tag geltenden Fassung des § 61 (LNO40058430) verglichen; er ist
+dort wortgleich mit LNO40078206. -/
 def anfechtungsEnde (zugang : Datum) : Option Ende :=
   if Datum.lt zugang ⟨2025, 6, 16⟩ then none else some (monatsfrist zugang 1)
 
@@ -243,8 +243,8 @@ def altersende (geburt : Datum) (anspruchAb : Option Datum) : Option Datum :=
 
 /-! ## § 63 Abs 3 und 4: Auflösung kraft Gesetzes -/
 
-/-- § 63 Abs 3: Löst das rechtskräftige Urteil auf? Die bedingte Nachsicht der Rechtsfolge ändert nichts. `none`, wenn schon eine
-Entlassung gewirkt hat. -/
+/-- § 63 Abs 3: Löst das rechtskräftige Urteil auf? Die bedingte Nachsicht der Rechtsfolge ändert nichts (Abs 3 letzter Satz); der
+Parameter dazu ist deshalb absichtlich ohne Wirkung. `none`, wenn schon eine Entlassung gewirkt hat. -/
 def urteilLoestAuf (entlassungBeiBeamten _bedingtNachgesehen bereitsEntlassen : Bool) : Option Bool :=
   if bereitsEntlassen then none else some entlassungBeiBeamten
 
@@ -319,7 +319,7 @@ theorem noeEnde_verlust_tafel :
     verlustLoestAuf false false true false false = true ∧ verlustLoestAuf true false true true true = false ∧
     verlustLoestAuf false false false false false = false := by decide
 
-/-- § 63 Abs 3 letzter Satz: Die bedingte Nachsicht ist unerheblich. -/
+/-- § 63 Abs 3 letzter Satz: Die bedingte Nachsicht ist unerheblich (ausgewiesen: entfaltet nur die Definition). -/
 theorem noeEnde_nachsicht_unerheblich (e b : Bool) : urteilLoestAuf e true b = urteilLoestAuf e false b := rfl
 
 /-- Nach wirksamer Entlassung bleibt nichts aufzulösen. -/

@@ -40,8 +40,10 @@ Nr. 11/2022 (Neuberechnung für 2018 bis 2021) ist nicht modelliert.
   (`Regel.zivilrecht`), bei offenem Karfreitag bleibt die Spanne offen. Die Verlängerung um die Verhinderung ist in Tagen an das
   rechnerische Ende angehängt, erst dann wird verschoben.
 * **80 Stunden (Abs 10):** Gezählt werden die nach Abs 8 und 9 bewerteten (gewichteten) Stunden, nicht die geleisteten.
-* **Abs 9:** Der Text verweist für nicht Vollbeschäftigte „nach Abs. 8 erster Satz“ auf „Abs. 9 erster Satz“, also auf sich selbst;
-  gemeint ist nach dem Zusammenhang Abs 8 erster Satz. Die Faktoren 1,75 und 1,25 stehen im Text und werden gerechnet.
+* **Abs 9:** Der Text verweist für nicht Vollbeschäftigte „nach Abs. 8 erster Satz“ auf „Abs. 9 erster Satz“, also auf sich selbst.
+  Ursache: LGBl. Tirol Nr. 11/2022 hat Abs 4 aufgehoben, die bisherigen Abs 5 bis 11 zu Abs 4 bis 10 umbezeichnet und Verweise in den
+  neuen Abs 8 und 10 angepasst, im neuen Abs 9 nicht. Gemeint sind demnach Abs 7 erster Satz (Ärzte) und Abs 8 erster Satz (Faktoren).
+  Ebenso in Abs 10 lit b („Abs. 8 erster Satz“ statt Abs 7). Die Faktoren 1,75 und 1,25 stehen im Text und werden gerechnet.
 * **Bereitschaft bei nicht Vollbeschäftigten:** Die Minderung um 0,5 und 0,25 steht in Abs 8. Ob sie auch für die Faktoren des
   Abs 9 gilt, sagt der Text nicht: `faktor` gibt dort `none`.
 * **Pauschale in Dienststellenbereitschaft (§ 119):** § 119 Abs 2 ändert nur Abs 8 erster Satz und schließt Abs 8 zweiter Satz
@@ -147,11 +149,12 @@ def mitteilungRechtzeitig (leistung mitteilung : Datum) (erstrecktBis : Option D
     else some ((Regel.ende Regel.zivilrecht k ende.toTag).rechtzeitig mitteilung.toTag)
 
 /-- § 29 Abs 5 Satz 1: Ist Freizeitausgleich für Überstunden vom `leistung` am Tag `ausgleich` noch zulässig (bis zum Ende des
-sechsten folgenden Monats oder bis zum erstreckten Ende `erstrecktBis`, Satz 2)? `none` vor 2022 und für Ärzte, für die Abs 5 nicht gilt.
+sechsten folgenden Monats oder bis zum erstreckten Ende `erstrecktBis`, Satz 2)? `none` vor 2022, für Ärzte, für die Abs 5 nicht gilt,
+und für einen Ausgleich vor der Leistung (unmögliche Eingabe).
 @key 20000488/p29/abs5
 @nicht-modelliert 20000488/p29/abs4/satz1: Reihenfolge des Ausgleichs ohne genannte Rechtsfolge. -/
 def ausgleichZulaessig (leistung ausgleich : Datum) (arzt : Arzt) (erstrecktBis : Option Datum) : Option Bool :=
-  if Datum.lt leistung fassung29 ∨ arzt ≠ .keiner then none
+  if Datum.lt leistung fassung29 ∨ arzt ≠ .keiner ∨ Datum.lt ausgleich leistung then none
   else some (Datum.le ausgleich (Datum.vortag (Datum.plusMonate ⟨leistung.jahr, leistung.monat, 1⟩ 7)) ||
     erstrecktBis.any (Datum.le ausgleich))
 
@@ -184,16 +187,18 @@ def ueberMonatsdienstzeit (stichtag : Datum) (arzt : Arzt) (vorgeschrieben monat
   else some (vorgeschrieben - monatsdienstzeit)
 
 /-- § 119 Abs 1 Satz 1: Bei Ärzten mit Überstundenzuschlagspauschale gilt die Dienststellenbereitschaft im Verhältnis 1:0,5 als
-Überstunden, ob sie tätig sein müssen oder nicht. `none` vor 2022.
+Überstunden, ob sie tätig sein müssen oder nicht. `none` vor 2022 und für alle ohne Pauschale (§ 119 gilt nur für diese).
 @key 20000488/p119/abs1/satz1 -/
-def pauschaleBereitschaft (stichtag : Datum) (minuten : Nat) : Option Nat :=
-  if Datum.lt stichtag fassung29 then none else some (minuten / 2)
+def pauschaleBereitschaft (stichtag : Datum) (arzt : Arzt) (minuten : Nat) : Option Nat :=
+  if Datum.lt stichtag fassung29 ∨ arzt ≠ .mitPauschale then none else some (minuten / 2)
 
 /-- § 119 Abs 3: zusätzliche Minuten (1:1 in Freizeit) für eine Dienststellenbereitschaft von 24 Stunden, die an einem Samstag,
-Sonn- oder Feiertag beginnt, bei Ärzten mit Pauschale. Sonst gewährt Abs 3 nichts. `none` vor 2022.
+Sonn- oder Feiertag beginnt, bei Ärzten mit Pauschale. Für andere Längen oder Tage gewährt Abs 3 nichts (0). `none` vor 2022 und für
+alle ohne Pauschale.
 @key 20000488/p119/abs3 -/
-def zusatzMinuten (stichtag : Datum) (stunden : Nat) (beginntSaSoFei : Bool) : Option Nat :=
-  if Datum.lt stichtag fassung29 then none else some (if stunden = 24 && beginntSaSoFei then 240 else 0)
+def zusatzMinuten (stichtag : Datum) (arzt : Arzt) (stunden : Nat) (beginntSaSoFei : Bool) : Option Nat :=
+  if Datum.lt stichtag fassung29 ∨ arzt ≠ .mitPauschale then none
+  else some (if stunden = 24 && beginntSaSoFei then 240 else 0)
 
 /-- § 29 Abs 8 und 9: die Zeit, zu der die Überstunde eines Arztes geleistet wurde. -/
 structure Dienst where
@@ -270,14 +275,17 @@ theorem tir_fristen_ueberstunden :
       ausgleichZulaessig ⟨2026, 1, 15⟩ ⟨2026, 8, 1⟩ .keiner none = some false ∧
       ausgleichZulaessig ⟨2026, 1, 15⟩ ⟨2026, 8, 1⟩ .keiner (some ⟨2026, 9, 30⟩) = some true ∧
       ausgleichZulaessig ⟨2026, 7, 1⟩ ⟨2027, 1, 31⟩ .keiner none = some true ∧
-      ausgleichZulaessig ⟨2026, 1, 15⟩ ⟨2026, 2, 1⟩ .krankenanstalt none = none := by decide +kernel
+      ausgleichZulaessig ⟨2026, 1, 15⟩ ⟨2026, 2, 1⟩ .krankenanstalt none = none ∧
+      ausgleichZulaessig ⟨2026, 1, 15⟩ ⟨2026, 1, 15⟩ .keiner none = some true ∧
+      ausgleichZulaessig ⟨2026, 1, 15⟩ ⟨2026, 1, 14⟩ .keiner none = none := by decide +kernel
 
 theorem tir_bereitschaft_und_guthaben :
     bereitschaftJedenfalls ⟨2026, 1, 1⟩ .krankenanstalt 16 = some 360 ∧
       bereitschaftJedenfalls ⟨2026, 1, 1⟩ .krankenanstalt 24 = some 480 ∧
-      bereitschaftJedenfalls ⟨2026, 1, 1⟩ .krankenanstalt 12 = none ∧ bereitschaftJedenfalls ⟨2026, 1, 1⟩ .mitPauschale 16 = none ∧ pauschaleBereitschaft ⟨2026, 1, 1⟩ 960 = some 480 ∧
-      zusatzMinuten ⟨2026, 1, 1⟩ 24 true = some 240 ∧ zusatzMinuten ⟨2026, 1, 1⟩ 24 false = some 0 ∧
-      zusatzMinuten ⟨2026, 1, 1⟩ 16 true = some 0 ∧ ueberMonatsdienstzeit ⟨2026, 1, 1⟩ .krankenanstalt 10500 10380 = some 120 ∧
+      bereitschaftJedenfalls ⟨2026, 1, 1⟩ .krankenanstalt 12 = none ∧ bereitschaftJedenfalls ⟨2026, 1, 1⟩ .mitPauschale 16 = none ∧ pauschaleBereitschaft ⟨2026, 1, 1⟩ .mitPauschale 960 = some 480 ∧
+      pauschaleBereitschaft ⟨2026, 1, 1⟩ .krankenanstalt 960 = none ∧
+      zusatzMinuten ⟨2026, 1, 1⟩ .mitPauschale 24 true = some 240 ∧ zusatzMinuten ⟨2026, 1, 1⟩ .mitPauschale 24 false = some 0 ∧
+      zusatzMinuten ⟨2026, 1, 1⟩ .mitPauschale 16 true = some 0 ∧ zusatzMinuten ⟨2026, 1, 1⟩ .keiner 24 true = none ∧ ueberMonatsdienstzeit ⟨2026, 1, 1⟩ .krankenanstalt 10500 10380 = some 120 ∧
       ueberMonatsdienstzeit ⟨2026, 1, 1⟩ .keiner 10500 10380 = none ∧
       nurEinsZuEins ⟨2026, 1, 1⟩ .keiner 60 900 600 30 = some 690 ∧ nurEinsZuEins ⟨2026, 1, 1⟩ .mitPauschale 60 0 0 0 = none := by
   decide

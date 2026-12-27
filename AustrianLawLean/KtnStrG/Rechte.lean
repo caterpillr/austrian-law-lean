@@ -116,6 +116,8 @@ structure Vereinbarung where
   keineErschwernis : Wertung
   /-- lit b setzt voraus: die Einrichtung gehört zu einer Liegenschaft oder Anlage (Abs 2). -/
   gehoertZuLiegenschaft : Bool
+  /-- Abs 2: Vertragspartner ist der Eigentümer der Liegenschaft bzw. der Anlage. -/
+  vertragspartnerIstEigentuemer : Bool
   /-- lit b: Anzeigepflicht des bisherigen Eigentümers beim Eigentumswechsel. -/
   anzeigeklausel : Bool
   /-- lit c: Änderung ohne Entschädigung vorgesehen. -/
@@ -126,8 +128,10 @@ structure Vereinbarung where
   keineBeeintraechtigung : Wertung
 
 /-- **§ 57 Abs 3**: Darf die Straßenverwaltung die Vereinbarung abschließen? „nur … wenn“: alle Buchstaben. Lit a rechnet
-    `KtnStrG.Benuetzung.sonderbenuetzungSchadenfrei` (beide Lesarten). Fehlende Klauseln entscheiden vor offenen Wertungen.
-    `ja` heißt: Abs 3 steht nicht entgegen, nicht, dass abgeschlossen werden muss.
+    `KtnStrG.Benuetzung.sonderbenuetzungSchadenfrei` (beide Lesarten). Gehört die Einrichtung zu einer Liegenschaft oder Anlage, darf nur
+    mit deren Eigentümer abgeschlossen werden (§ 57 Abs 2). Fehlende Klauseln oder ein falscher Vertragspartner entscheiden vor offenen Wertungen.
+    `ja` heißt: die Abs 2 und 3 stehen nicht entgegen, nicht, dass abgeschlossen werden muss.
+    @key 20000303/p57/abs2
     @key 20000303/p57/abs3/satz1
     @key 20000303/p57/abs3/litb
     @key 20000303/p57/abs3/litc
@@ -135,7 +139,7 @@ structure Vereinbarung where
     @key 20000303/p57/abs3/lite -/
 def abschlussNichtAusgeschlossen (tag : Datum) (v : Vereinbarung) : Option Wertung :=
   (Benuetzung.sonderbenuetzungSchadenfrei tag v.keineSchaeden v.keineErschwernis).map fun a =>
-    if (v.gehoertZuLiegenschaft && !v.anzeigeklausel) || !v.aenderungsklausel || !v.erloeschensklausel then .nein
+    if (v.gehoertZuLiegenschaft && (!v.anzeigeklausel || !v.vertragspartnerIstEigentuemer)) || !v.aenderungsklausel || !v.erloeschensklausel then .nein
     else Wertung.und a v.keineBeeintraechtigung
 
 /-! ## Auflassung (§ 6) -/
@@ -197,7 +201,7 @@ theorem anzeigeklausel_nur_bei_zugehoerigkeit (tag : Datum) (v : Vereinbarung) (
   simp [abschlussNichtAusgeschlossen, h]
 
 /-- Muster: alle Voraussetzungen erfüllt, die Einrichtung gehört zu einer Liegenschaft. -/
-def musterVereinbarung : Vereinbarung := ⟨.ja, .ja, true, true, true, true, .ja⟩
+def musterVereinbarung : Vereinbarung := ⟨.ja, .ja, true, true, true, true, true, .ja⟩
 
 example : oeffentlichesGutIstStrasse ⟨2026, 1, 1⟩ false = some .nein ∧ oeffentlichesGutIstStrasse ⟨2026, 1, 1⟩ true = some .offen ∧
     oeffentlichesGutIstStrasse ⟨2017, 3, 9⟩ true = none := by decide
@@ -212,6 +216,8 @@ example : einrichtungErlaubt ⟨2026, 1, 1⟩ true true false = some (some .nein
 example : abschlussNichtAusgeschlossen ⟨2026, 1, 1⟩ musterVereinbarung = some .ja ∧
     abschlussNichtAusgeschlossen ⟨2026, 1, 1⟩ { musterVereinbarung with anzeigeklausel := false } = some .nein ∧
     abschlussNichtAusgeschlossen ⟨2026, 1, 1⟩ { musterVereinbarung with anzeigeklausel := false, gehoertZuLiegenschaft := false } = some .ja ∧
+    abschlussNichtAusgeschlossen ⟨2026, 1, 1⟩ { musterVereinbarung with vertragspartnerIstEigentuemer := false } = some .nein ∧
+    abschlussNichtAusgeschlossen ⟨2026, 1, 1⟩ { musterVereinbarung with vertragspartnerIstEigentuemer := false, gehoertZuLiegenschaft := false } = some .ja ∧
     abschlussNichtAusgeschlossen ⟨2026, 1, 1⟩ { musterVereinbarung with aenderungsklausel := false } = some .nein ∧
     abschlussNichtAusgeschlossen ⟨2026, 1, 1⟩ { musterVereinbarung with keineBeeintraechtigung := .offen } = some .offen ∧
     abschlussNichtAusgeschlossen ⟨2026, 1, 1⟩ { musterVereinbarung with keineSchaeden := .nein } = some .offen ∧

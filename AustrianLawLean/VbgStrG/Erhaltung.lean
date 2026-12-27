@@ -42,8 +42,9 @@ ordentlichen Gericht anhängig waren, sind nach altem Recht zu beenden (§ 65 Ab
 
 * **Unzumutbare Vorkehrungen nehmen die Entschädigung nicht (`unzumutbar_aber_entschaedigt`):** Satz 1 verpflichtet nur „soweit zumutbar“,
   Satz 2 stellt allein darauf ab, dass Vorkehrungen nicht getroffen werden.
-* **Eine bloß wesentliche Beeinträchtigung reicht für Geld nicht (`beeintraechtigung_ohne_unmoeglichkeit_kein_geld`):** Für die Vorkehrungen
-  genügt sie, für die Entschädigung muss eine zweckmäßige Bewirtschaftung nicht mehr möglich sein.
+* **Zum Geld bei bloß wesentlicher Beeinträchtigung sagt Satz 2 nichts (`beeintraechtigung_ohne_unmoeglichkeit_geld_offen`):** Für die
+  Vorkehrungen genügt sie; Satz 2 nennt für die Entschädigung nur den Fall ohne Vorkehrungen, in dem eine zweckmäßige Bewirtschaftung
+  nicht mehr möglich ist, und kein ‚nur‘.
 
 ## Nicht modelliert
 
@@ -55,7 +56,7 @@ ordentlichen Gericht anhängig waren, sind nach altem Recht zu beenden (§ 65 Ab
 * Die Höhe aller Entschädigungen und Kosten; § 46 Abs 3 Satz 2 und Abs 4 letzter Satz (Bedingungen und Vorkehrungen ohne Maß).
 -/
 
--- Modultabelle: §§ 7, 38, 44, 46 Vorarlberger Straßengesetz (Eigentum und Grundbuch, Gehsteige, Entschädigung der Nachbarn) | `unzumutbar_aber_entschaedigt`, `beeintraechtigung_ohne_unmoeglichkeit_kein_geld`
+-- Modultabelle: §§ 7, 38, 44, 46 Vorarlberger Straßengesetz (Eigentum und Grundbuch, Gehsteige, Entschädigung der Nachbarn) | `unzumutbar_aber_entschaedigt`, `beeintraechtigung_ohne_unmoeglichkeit_geld_offen`
 
 namespace AustrianLawLean.VbgStrG.Erhaltung
 
@@ -140,10 +141,11 @@ def vorkehrungenPflicht (tag : Datum) (betroffen zumutbar : Wertung) : Option We
   seit ab2014 tag (Wertung.und betroffen zumutbar)
 
 /-- **§ 38 Abs 6 Satz 2**: Ist angemessen zu entschädigen? Wenn geeignete Vorkehrungen (Satz 1: „solche“) nicht getroffen werden und eine zweckmäßige
-    Bewirtschaftung nicht mehr möglich ist (`unmoeglich`: nicht mehr möglich, und zwar verursacht durch den Bau). Die Fristen rechnet `VbgStrG.Pflichten.bauEntschaedigungRechtzeitig`.
+    Bewirtschaftung nicht mehr möglich ist (`unmoeglich`: nicht mehr möglich, und zwar verursacht durch den Bau). Der Satz nennt eine
+    hinreichende Bedingung und kein ‚nur‘: Fehlt sie, ist das Ergebnis `offen`, nicht `nein`. Die Fristen rechnet `VbgStrG.Pflichten.bauEntschaedigungRechtzeitig`.
     @key 20000752/p38/abs6/satz2 -/
 def entschaedigungBau (tag : Datum) (geeigneteVorkehrungenGetroffen : Bool) (unmoeglich : Wertung) : Option Wertung :=
-  seit ab2014 tag (if geeigneteVorkehrungenGetroffen then .nein else unmoeglich)
+  seit ab2014 tag (if geeigneteVorkehrungenGetroffen = false ∧ unmoeglich = .ja then .ja else .offen)
 
 /-! ## Einfriedungen (§ 44) -/
 
@@ -193,10 +195,10 @@ theorem unzumutbar_aber_entschaedigt (tag : Datum) (h : tag.lt ab2014 = false) (
     vorkehrungenPflicht tag b .nein = some .nein ∧ entschaedigungBau tag false .ja = some .ja := by
   cases b <;> simp [vorkehrungenPflicht, entschaedigungBau, seit, h, Wertung.und]
 
-/-- **Wird die Bewirtschaftung wesentlich beeinträchtigt, bleibt aber zweckmäßig möglich**, sind (zumutbare) Vorkehrungen zu treffen,
-    Geld gibt es aber nicht. -/
-theorem beeintraechtigung_ohne_unmoeglichkeit_kein_geld (tag : Datum) (h : tag.lt ab2014 = false) (g : Bool) :
-    vorkehrungenPflicht tag .ja .ja = some .ja ∧ entschaedigungBau tag g .nein = some .nein := by
+/-- **Wird die Bewirtschaftung wesentlich beeinträchtigt, bleibt aber zweckmäßig möglich**, sind (zumutbare) Vorkehrungen zu treffen;
+    ob Geld gebührt, sagt Satz 2 nicht. -/
+theorem beeintraechtigung_ohne_unmoeglichkeit_geld_offen (tag : Datum) (h : tag.lt ab2014 = false) (g : Bool) :
+    vorkehrungenPflicht tag .ja .ja = some .ja ∧ entschaedigungBau tag g .nein = some .offen := by
   cases g <;> simp [vorkehrungenPflicht, entschaedigungBau, seit, h, Wertung.und]
 
 example : eigentumDesErhaltersNoetig ⟨2026, 1, 1⟩ .landesstrasse false false = some true ∧
@@ -210,7 +212,7 @@ example : gehsteigZuErrichten ⟨2026, 1, 1⟩ .gemeindestrasse true .ja = some 
     gehsteigZuErrichten ⟨2026, 1, 1⟩ .privatstrasse true .ja = some .nein ∧
     gehsteigZuErrichten ⟨2013, 12, 31⟩ .landesstrasse true .ja = none ∧
     istBau ⟨2026, 1, 1⟩ .instandsetzung = some true ∧ istBau ⟨2026, 1, 1⟩ .andere = some false := by decide
-example : vorkehrungenPflicht ⟨2026, 1, 1⟩ .ja .offen = some .offen ∧ entschaedigungBau ⟨2026, 1, 1⟩ true .ja = some .nein ∧
+example : vorkehrungenPflicht ⟨2026, 1, 1⟩ .ja .offen = some .offen ∧ entschaedigungBau ⟨2026, 1, 1⟩ true .ja = some .offen ∧
     entschaedigungBau ⟨2014, 1, 1⟩ false .offen = some .offen ∧ entschaedigungBau ⟨2013, 12, 31⟩ false .ja = none := by decide
 example : einfriedungAnspruchRechtzeitig beispielKalender true ⟨2024, 5, 6⟩ ⟨2026, 5, 6⟩ = some .ja ∧
     einfriedungAnspruchRechtzeitig beispielKalender true ⟨2024, 5, 6⟩ ⟨2026, 5, 7⟩ = some .nein ∧
@@ -225,7 +227,10 @@ example : wiederherstellungNoetig ⟨2026, 1, 1⟩ (.material 200 true true) = s
     beseitigungAnzuordnen ⟨2026, 1, 1⟩ true true = some true ∧ beseitigungAnzuordnen ⟨2026, 1, 1⟩ true false = some false ∧
     beseitigungAnzuordnen ⟨2026, 1, 1⟩ false true = some false := by decide
 example : entschaedigungBau ⟨2026, 3, 1⟩ false .ja = some .ja := (unzumutbar_aber_entschaedigt _ (by decide) .ja).2
-example : entschaedigungBau ⟨2026, 3, 1⟩ false .nein = some .nein :=
-  (beeintraechtigung_ohne_unmoeglichkeit_kein_geld _ (by decide) false).2
+example : entschaedigungBau ⟨2026, 3, 1⟩ false .nein = some .offen :=
+  (beeintraechtigung_ohne_unmoeglichkeit_geld_offen _ (by decide) false).2
+-- Der Unterschied: Nur die beschriebene Lage gibt ein `ja`; Vorkehrungen oder fortbestehende Bewirtschaftung geben kein `nein`.
+example : entschaedigungBau ⟨2026, 3, 1⟩ false .ja = some .ja ∧ entschaedigungBau ⟨2026, 3, 1⟩ true .ja = some .offen ∧
+    entschaedigungBau ⟨2026, 3, 1⟩ false .offen = some .offen := by decide
 
 end AustrianLawLean.VbgStrG.Erhaltung

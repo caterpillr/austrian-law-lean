@@ -53,6 +53,23 @@ für Ausbildungen nach dem Inkrafttreten von LGBl. Nr. 78/2020 (Eingabe `nachNov
 * Der Ersatz wird auf ganze Cent abgerundet (`ausbildungskostenErsatz`); das Gesetz sagt nichts zur Rundung.
 * „Ein Achtundvierzigstel für jeden Monat“: gezählt werden volle Monate (Eingabe).
 
+## Spannungen
+
+### Kündigung wegen des Anfallsalters: § 66 Abs 2 Z 8 L-VBG und EuGH C-356/09 (Kleist)
+**Art:** Unionsrecht
+
+**Wortlaut:** § 66 Abs 2 Z 8 nennt als Kündigungsgrund, dass „der Vertragsbedienstete vor dem Zeitpunkt der Beendigung des
+Dienstverhältnisses das für Leistungen aus dem Versicherungsfall des Alters in der gesetzlichen Pensionsversicherung vorgeschriebene
+Anfallsalter erreicht hat“; Abs 2b verschiebt bei Frauen vor dem männlichen Regelpensionsalter nur die Wirksamkeit (`LSB40026057`).
+
+**Rechtsprechung:** EuGH 18. 11. 2010, C-356/09 (Kleist), zur Richtlinie 76/207: Eine nationale Regelung, die einem Arbeitgeber erlaubt, zur
+Förderung des Zugangs jüngerer Menschen zur Beschäftigung Arbeitnehmer mit Anspruch auf Alterspension zu kündigen, sei ‚eine von dieser
+Richtlinie verbotene unmittelbare Diskriminierung aufgrund des Geschlechts‘, ‚wenn Frauen diesen Anspruch in einem Alter erwerben,
+das fünf Jahre niedriger ist als das Alter, in dem der Anspruch für Männer entsteht‘. Zum Salzburger Gesetz ist damit nicht entschieden.
+
+**Modell:** `wirksamAb` rechnet nur die Verschiebung nach Abs 2b; ob eine Kündigung allein wegen des Anfallsalters zulässig ist, prüft keine
+Funktion.
+
 ## Befunde
 
 * **Nach 48 Monaten ist nichts mehr zu ersetzen** (`sbgEnde_ersatz_nach_48`), und mit keinem weiteren Monat wird der Ersatz größer (`sbgEnde_ersatz_monoton`).
@@ -176,11 +193,14 @@ def fristende (zugang : Datum) (f : SbgLVBG.Kuendigung.Frist) : Option Ende :=
     | .monate n => .am (Datum.toTag (endeMonate zugang n))
 
 /-- § 68: mindestens ein Fünftel der Wochendienstzeit (Minuten, aufgerundet) auf Ansuchen bei Kündigung durch den Dienstgeber; nicht bei
-Pensionsanspruch samt Krankenversicherungsbescheinigung, außer bei Kündigung wegen Gleitpension. -/
-def sonderurlaubMinuten (durchDienstgeber ansuchen pensionsanspruch bescheinigung gleitpension : Bool) (wochendienstMinuten : Nat) : Nat :=
-  if !durchDienstgeber || !ansuchen then 0
-  else if pensionsanspruch && bescheinigung && !gleitpension then 0
-  else (wochendienstMinuten + 4) / 5
+Pensionsanspruch samt Krankenversicherungsbescheinigung, außer bei Kündigung wegen Gleitpension. `stichtag` = Tag der Kündigung;
+außerhalb der Geltung `none`. -/
+def sonderurlaubMinuten (stichtag : Datum) (durchDienstgeber ansuchen pensionsanspruch bescheinigung gleitpension : Bool)
+    (wochendienstMinuten : Nat) : Option Nat :=
+  if !inGeltung stichtag then none else some <|
+    if !durchDienstgeber || !ansuchen then 0
+    else if pensionsanspruch && bescheinigung && !gleitpension then 0
+    else (wochendienstMinuten + 4) / 5
 
 /-! ## § 64 Abs 3 und § 69: Entlassung und Auflösung -/
 
@@ -221,9 +241,11 @@ def traegtEntlassung : Entlassungsgrund → Wertung
   | .z5 a h gefordert aufgegeben => if !gefordert || aufgegeben then .nein else Wertung.oder a h
 
 /-- § 69 Abs 3 und 4: Löst das Ereignis das Dienstverhältnis kraft Gesetzes auf? Urteil mit Amtsverlust; in der Inländern vorbehaltenen
-Verwendung der Verlust der österreichischen Staatsbürgerschaft, sonst der Wegfall des Aufnahmeerfordernisses. -/
-def aufgeloestKraftGesetzes (urteilMitAmtsverlust vorbehalten verlorenAt erfordernisEntfallen : Bool) : Bool :=
-  urteilMitAmtsverlust || (if vorbehalten then verlorenAt else erfordernisEntfallen)
+Verwendung der Verlust der österreichischen Staatsbürgerschaft, sonst der Wegfall des Aufnahmeerfordernisses. `stichtag` = Tag des
+Ereignisses; außerhalb der Geltung `none`. -/
+def aufgeloestKraftGesetzes (stichtag : Datum) (urteilMitAmtsverlust vorbehalten verlorenAt erfordernisEntfallen : Bool) : Option Bool :=
+  if !inGeltung stichtag then none
+  else some (urteilMitAmtsverlust || (if vorbehalten then verlorenAt else erfordernisEntfallen))
 
 /-! ## § 64 Abs 5: Ersatz der Ausbildungskosten -/
 
@@ -320,13 +342,19 @@ theorem sbgEnde_entlassung_beispiele :
     entlassungFolge ⟨2027, 6, 30⟩ .nein .ja = some .alsKuendigung ∧ entlassungFolge ⟨2027, 7, 1⟩ .ja .ja = none ∧
     entlassungFolge ⟨2022, 8, 1⟩ .nein .nein = some .unwirksam ∧ traegtEntlassung (.z1 true false) = .nein ∧
     traegtEntlassung (.z5 .nein .ja true false) = .ja ∧ traegtEntlassung (.z5 .ja .ja false false) = .nein ∧
-    aufgeloestKraftGesetzes false true true false = true ∧ aufgeloestKraftGesetzes false false true false = false ∧
-    aufgeloestKraftGesetzes true false false false = true := by decide
+    aufgeloestKraftGesetzes ⟨2027, 6, 30⟩ false true true false = some true ∧
+    aufgeloestKraftGesetzes ⟨2027, 6, 30⟩ false false true false = some false ∧
+    aufgeloestKraftGesetzes ⟨2027, 6, 30⟩ true false false false = some true ∧
+    aufgeloestKraftGesetzes ⟨2027, 7, 1⟩ true false false false = none := by decide
 
 /-- § 67 und § 68: Monatsende und ein Fünftel. -/
 theorem sbgEnde_frist_und_urlaub :
     fristende ⟨2027, 4, 1⟩ (.monate 3) = some (.am (Datum.toTag ⟨2027, 7, 31⟩)) ∧
-    sonderurlaubMinuten true true false false false 2400 = 480 ∧ sonderurlaubMinuten true true true true false 2400 = 0 ∧
-    sonderurlaubMinuten true true true true true 2400 = 480 ∧ sonderurlaubMinuten false true false false false 2400 = 0 := by decide
+    sonderurlaubMinuten ⟨2027, 6, 30⟩ true true false false false 2400 = some 480 ∧
+    sonderurlaubMinuten ⟨2027, 6, 30⟩ true true false false false 2401 = some 481 ∧
+    sonderurlaubMinuten ⟨2027, 6, 30⟩ true true true true false 2400 = some 0 ∧
+    sonderurlaubMinuten ⟨2027, 6, 30⟩ true true true true true 2400 = some 480 ∧
+    sonderurlaubMinuten ⟨2027, 6, 30⟩ false true false false false 2400 = some 0 ∧
+    sonderurlaubMinuten ⟨2027, 7, 1⟩ true true false false false 2400 = none := by decide
 
 end AustrianLawLean.SbgLVBG.Beendigung

@@ -140,13 +140,15 @@ inductive Sonder where
 
 /-- **§ 5 Abs 1 und 5 mit § 64 Abs 1**: Sondergebrauch. `uebersGemeingebrauch`: die Benützung geht über den Gemeingebrauch hinaus und
     ist kein Anschluss und keine Zu- oder Abfahrt (dafür § 6, `zufahrt`). `koerperschaft`: Bund, Land, Gemeinde oder Gemeindeverband in
-    Vollziehung der Gesetze. `zustimmung`: Zustimmung nach § 5; `altZustimmung`: nach § 3 der Fassung vor LGBl. Nr. 72/2012 erteilt. Beide nur, wenn sie noch
+    Vollziehung der Gesetze. `zustimmung`: Zustimmung nach § 5; `altZustimmung`: nach § 3 der Fassung vor LGBl. Nr. 72/2012 erteilt (§ 64 Abs 1)
+    oder nach § 28 BStG 1971 für eine übernommene Bundesstraße (§ 64 Abs 2 Satz 1). Beide nur, wenn sie noch
     gelten: nicht widerrufen, eine Befristung nicht abgelaufen (§ 5 Abs 2); ein Recht aus der Zeit vor 1969 nur, soweit es heute neu
     begründet werden könnte (§ 63 Abs 6).
     @key 20000752/p5/abs1
     @key 20000752/p5/abs5
     @key 20000752/p64/abs1
-    @key 20000752/p64/abs2 -/
+    @key 20000752/p64/abs2/satz1
+    @key 20000752/p64/abs2/satz2 -/
 def sondergebrauch (tag : Datum) (uebersGemeingebrauch koerperschaft zustimmung altZustimmung : Bool) : Option Sonder :=
   seit ab2013 tag (
     if !uebersGemeingebrauch || koerperschaft then .keineZustimmungNoetig
@@ -174,11 +176,13 @@ inductive Vorhaben where
   | geaenderteBenuetzung (wesentlich : Bool)
   deriving DecidableEq, Repr
 
-/-- **§ 6 Abs 1 und 2 mit § 64 Abs 1**: Braucht das Vorhaben eine (neuerliche) Zustimmung, und liegt sie vor? `zustimmung`: Zustimmung für
-    genau dieses Vorhaben; `altZustimmung`: eine alte Zustimmung für die bestehende Zufahrt, die nur für die unveränderte Zufahrt trägt.
+/-- **§ 6 Abs 1 und 2 mit § 64 Abs 1 und 2 Satz 2**: Braucht das Vorhaben eine (neuerliche) Zustimmung, und liegt sie vor? `zustimmung`: Zustimmung für
+    genau dieses Vorhaben; `altZustimmung`: eine alte Zustimmung für die bestehende Zufahrt (§ 64 Abs 1, oder nach § 26 BStG 1971 für den
+    Anschluss, § 64 Abs 2 Satz 2), die nur für die unveränderte Zufahrt trägt.
     Eine unwesentlich geänderte Benützung verlangt keine neuerliche Zustimmung.
     @key 20000752/p6/abs1/satz1
-    @key 20000752/p6/abs2 -/
+    @key 20000752/p6/abs2
+    @key 20000752/p64/abs2/satz3 -/
 def zufahrt (tag : Datum) (v : Vorhaben) (zustimmung altZustimmung : Bool) : Option Sonder :=
   seit ab2013 tag (match v with
     | .geaenderteBenuetzung false =>

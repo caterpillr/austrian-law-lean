@@ -262,6 +262,8 @@ structure Wiedereingliederung where
   ueberGeringfuegig : Bool
   /-- lit g: keine aufrechte Altersteilzeit. -/
   ohneAtz : Bool
+  /-- Abs 1: Die Vereinbarung wird schriftlich getroffen. -/
+  schriftlich : Bool
 
 /-- § 32b Abs 1: Kann die Wiedereingliederungsteilzeit ab `beginn` vereinbart werden? `none` vor dem 4. Jänner 2020.
 @key 20000488/p32b/abs1 -/
@@ -270,21 +272,30 @@ def wiedereingliederung (beginn : Datum) (w : Wiedereingliederung) : Option Bool
   else some (decide (42 ≤ w.verhinderungTage) && Datum.le (Datum.plusMonate w.dienstBeginn 3) beginn &&
     decide (25 * w.bisher ≤ 100 * (w.bisher - w.neu)) && decide (100 * (w.bisher - w.neu) ≤ 50 * w.bisher) &&
     mindestens30 w.voll w.neu && decide (1 ≤ w.monate) && decide (w.monate ≤ 6) && w.unterlagen && w.ueberGeringfuegig &&
-    w.ohneAtz)
+    w.ohneAtz && w.schriftlich)
 
-/-- § 32b Abs 3: In einer Woche weicht die Dienstzeit höchstens um zehn Prozent vom vereinbarten Ausmaß ab.
-@key 20000488/p32b/abs3
+/-- § 32b Abs 3, nur die Wochengrenze: In einer Woche weicht die Dienstzeit höchstens um zehn Prozent vom vereinbarten Ausmaß ab.
+Den Durchschnitt prüft `verteilungZulaessig`.
 @nicht-modelliert 20000488/p32b/abs2/satz1: Inhalt der Vereinbarung ohne genannte Rechtsfolge.
 @nicht-modelliert 20000488/p32b/abs2/satz2-3: Abwägung der Interessen und unveränderter Arbeitsplatz; Vorgaben ohne genannte Folge.
 @nicht-modelliert 20000488/p32b/abs2/satz5: ausnahmsloses Verbot ohne Voraussetzungen (keine Änderung der Lage auf Verlangen). -/
 def wocheZulaessig (vereinbart woche : Nat) : Bool :=
   decide (10 * woche ≤ 11 * vereinbart) && decide (9 * vereinbart ≤ 10 * woche)
 
+/-- § 32b Abs 3: Ist die ungleichmäßige Verteilung der vereinbarten Dienstzeit zulässig? `wochen` sind die Wochenstunden des
+mehrwöchigen Durchrechnungszeitraums innerhalb des Kalendermonats (Lesart: die eingegebenen Wochen sind dieser Zeitraum). Jede
+Woche hält `wocheZulaessig` ein, und der Durchschnitt ist genau das vereinbarte Ausmaß. `false` heißt: Abs 3 erlaubt diese
+Verteilung nicht (Lesart: Abs 3 ist die Ausnahme von der gleichmäßigen Verteilung). `none` bei weniger als zwei Wochen.
+@key 20000488/p32b/abs3 -/
+def verteilungZulaessig (vereinbart : Nat) (wochen : List Nat) : Option Bool :=
+  if wochen.length < 2 then none
+  else some (wochen.all (wocheZulaessig vereinbart) && decide (wochen.foldl (· + ·) 0 = wochen.length * vereinbart))
+
 /-- § 32b Abs 5 Satz 3: Verlängerung nur nach ausgeschöpfter Höchstdauer, wenn aus ärztlicher Sicht weiterhin zweckmäßig
-(`zweckmaessig`), einmal, für ein bis drei Monate.
+(`zweckmaessig`), einmal, für ein bis drei Monate und schriftlich.
 @key 20000488/p32b/abs5/satz3 -/
-def verlaengerungZulaessig (ausgeschoepft bereitsVerlaengert : Bool) (monate : Nat) (zweckmaessig : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool (ausgeschoepft && !bereitsVerlaengert && decide (1 ≤ monate) && decide (monate ≤ 3)))
+def verlaengerungZulaessig (ausgeschoepft bereitsVerlaengert schriftlich : Bool) (monate : Nat) (zweckmaessig : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool (ausgeschoepft && !bereitsVerlaengert && schriftlich && decide (1 ≤ monate) && decide (monate ≤ 3)))
     zweckmaessig
 
 /-- § 32b Abs 4: Abweichende Monate. `stunden` sind die Wochenstunden je Monat. Kein Monat unter 30 v. H. (ob der eigenen Zeit
@@ -390,6 +401,8 @@ structure Bildung where
   letzterAntritt : Option Datum
   /-- § 32e Abs 6: Es läuft eine Pensionsteilzeit. -/
   pensionsteilzeit : Bool
+  /-- Abs 1: Die Vereinbarung wird schriftlich getroffen. -/
+  schriftlich : Bool
   /-- lit b: Die Weiterbildung passt zur Tätigkeit oder zu einem besonderen Bedarf. -/
   passend : Wertung := .offen
   keinInteresse : Wertung := .offen
@@ -412,7 +425,7 @@ def bildungsteilzeit (beginn : Datum) (b : Bildung) : Option Wertung :=
     let fest := neueErst && decide (25 * b.bisher ≤ 100 * (b.bisher - b.neu)) &&
       decide (100 * (b.bisher - b.neu) ≤ 50 * b.bisher) && mindestens30 b.voll b.neu && decide (4 ≤ b.monate) &&
       decide (b.monate ≤ 24) && Datum.le (Datum.plusJahre b.dienstBeginn 1) beginn && b.unveraendert && b.ueberGeringfuegig &&
-      !b.pensionsteilzeit
+      !b.pensionsteilzeit && b.schriftlich
     some (Wertung.und (Wertung.ofBool fest) (Wertung.und b.passend b.keinInteresse))
 
 /-- § 32d Abs 5: Teile (Monate) mit je mindestens vier Monaten, zusammen höchstens 24, der letzte endet binnen vier Jahren ab dem
@@ -464,7 +477,8 @@ def durchElternteilzeitBeendet : Art → Option Bool
 
 /-- Darf über die herabgesetzte Zeit hinaus zum Dienst herangezogen werden? Wiedereingliederung: nie (§ 32b Abs 2 Satz 4). Sonst nur,
 wenn die Leistung zur Vermeidung eines Schadens unverzüglich notwendig ist (`schaden`) und niemand mit voller Zeit zur Verfügung
-steht (`vollerVerfuegbar`): §§ 32c Abs 4, 32d Abs 4, 32e Abs 5, für §§ 31, 32, 32a § 33 Abs 3. `ganzeStunden`: Es geht um das
+steht (`vollerVerfuegbar`): §§ 32c Abs 4, 32d Abs 4, 32e Abs 5, für §§ 31, 32, 32a § 33 Abs 3. „Nur“ nennt eine notwendige
+Bedingung: Fehlt sie, `nein`; ist sie erfüllt, `offen`, nicht `ja`. `ganzeStunden`: Es geht um das
 Überschreiten nach § 33 Abs 2, um das ganze Stundenausmaß nicht zu unterschreiten; für §§ 31, 32, 32a geht das vor („Abgesehen
 vom Fall des Abs. 2“), für die anderen ist das Verhältnis offen. `none` vor der gelesenen Fassung: § 33 ab 2019, sonst ab dem Beginn der
 jeweiligen Bestimmung (§§ 32b bis 32e).
@@ -485,12 +499,13 @@ def mehrdienstZulaessig (stichtag : Datum) (art : Art) (ganzeStunden schaden vol
     | .pension => ⟨2026, 1, 1⟩
   if Datum.lt stichtag ab then none
   else
-    let grund := match art with
+    let grund : Wertung := match art with
       | .wiedereingliederung => .nein
       | _ => Wertung.und schaden vollerVerfuegbar.nicht
+    let grenze : Wertung := if grund = .nein then .nein else .offen
     some (match art with
-      | .beliebig | .kind | .alter => Wertung.oder ganzeStunden grund
-      | _ => if ganzeStunden = .nein ∨ grund = .ja then grund else .offen)
+      | .beliebig | .kind | .alter => Wertung.oder ganzeStunden grenze
+      | _ => if ganzeStunden = .nein then grenze else .offen)
 
 /-- § 34 Abs 1: Kann die Änderung des Ausmaßes oder die vorzeitige Beendigung vereinbart werden? Nur für §§ 31, 32 und 32a und nur,
 wenn keine wichtigen dienstlichen Interessen entgegenstehen; `ja` heißt: Sie „kann“ vereinbart werden, ein Anspruch ist es nicht.
@@ -612,7 +627,7 @@ theorem atz_ende :
 
 def musterWieder : Wiedereingliederung :=
   { voll := 40, bisher := 40, neu := 20, monate := 6, verhinderungTage := 42, dienstBeginn := ⟨2026, 1, 1⟩, unterlagen := true,
-    ueberGeringfuegig := true, ohneAtz := true }
+    ueberGeringfuegig := true, ohneAtz := true, schriftlich := true }
 
 theorem wiedereingliederung_grenze :
     wiedereingliederung ⟨2026, 4, 1⟩ musterWieder = some true ∧ wiedereingliederung ⟨2026, 3, 31⟩ musterWieder = some false ∧
@@ -622,16 +637,23 @@ theorem wiedereingliederung_grenze :
       wiedereingliederung ⟨2026, 4, 1⟩ { musterWieder with neu := 19 } = some false ∧
       wiedereingliederung ⟨2026, 4, 1⟩ { musterWieder with monate := 7 } = some false ∧
       wocheZulaessig 20 22 = true ∧ wocheZulaessig 20 23 = false ∧ wocheZulaessig 20 18 = true ∧ wocheZulaessig 20 17 = false ∧
-      verlaengerungZulaessig true false 3 .ja = .ja ∧ verlaengerungZulaessig true false 4 .ja = .nein ∧
-      verlaengerungZulaessig false false 2 .ja = .nein ∧ verlaengerungZulaessig true false 2 .offen = .offen ∧ fruehesteRueckkehr ⟨2026, 3, 1⟩ = ⟨2026, 3, 22⟩ := by decide +kernel
+      wiedereingliederung ⟨2026, 4, 1⟩ { musterWieder with schriftlich := false } = some false ∧
+      verteilungZulaessig 20 [22, 18] = some true ∧ verteilungZulaessig 20 [22, 22] = some false ∧
+      verteilungZulaessig 20 [23, 17] = some false ∧ verteilungZulaessig 20 [20] = none ∧
+      verlaengerungZulaessig true false true 3 .ja = .ja ∧ verlaengerungZulaessig true false true 4 .ja = .nein ∧
+      verlaengerungZulaessig true false true 1 .ja = .ja ∧ verlaengerungZulaessig true false true 0 .ja = .nein ∧
+      verlaengerungZulaessig false false true 2 .ja = .nein ∧ verlaengerungZulaessig true false false 2 .ja = .nein ∧
+      verlaengerungZulaessig true false true 2 .offen = .offen ∧ fruehesteRueckkehr ⟨2026, 3, 1⟩ = ⟨2026, 3, 22⟩ := by decide +kernel
 
 def musterBildung : Bildung :=
   { voll := 40, bisher := 40, neu := 30, monate := 24, dienstBeginn := ⟨2025, 9, 1⟩, unveraendert := true,
-    ueberGeringfuegig := true, letzterAntritt := none, pensionsteilzeit := false, passend := .ja, keinInteresse := .ja }
+    ueberGeringfuegig := true, letzterAntritt := none, pensionsteilzeit := false, schriftlich := true, passend := .ja,
+    keinInteresse := .ja }
 
 theorem bildung_grenze :
     bildungsteilzeit ⟨2026, 9, 1⟩ musterBildung = some .ja ∧ bildungsteilzeit ⟨2026, 8, 31⟩ musterBildung = none ∧
       bildungsteilzeit ⟨2026, 9, 1⟩ { musterBildung with pensionsteilzeit := true } = some .nein ∧
+      bildungsteilzeit ⟨2026, 9, 1⟩ { musterBildung with schriftlich := false } = some .nein ∧
       bildungsteilzeit ⟨2026, 9, 1⟩ { musterBildung with neu := 31 } = some .nein ∧
       bildungsteilzeit ⟨2026, 9, 1⟩ { musterBildung with neu := 20 } = some .ja ∧
       bildungsteilzeit ⟨2026, 9, 1⟩ { musterBildung with neu := 19 } = some .nein ∧
@@ -657,7 +679,8 @@ theorem pension_grenze :
 
 theorem tir_mehrdienst :
     mehrdienstZulaessig ⟨2026, 1, 1⟩ .wiedereingliederung .nein .ja .nein = some .nein ∧
-      mehrdienstZulaessig ⟨2026, 1, 1⟩ .pflege .nein .ja .nein = some .ja ∧
+      mehrdienstZulaessig ⟨2026, 1, 1⟩ .pflege .nein .ja .nein = some .offen ∧
+      mehrdienstZulaessig ⟨2026, 1, 1⟩ .pflege .nein .nein .nein = some .nein ∧
       mehrdienstZulaessig ⟨2026, 1, 1⟩ .kind .nein .ja .ja = some .nein ∧
       mehrdienstZulaessig ⟨2026, 9, 1⟩ .bildung .nein .nein .nein = some .nein ∧
       mehrdienstZulaessig ⟨2026, 1, 1⟩ .alter .nein .offen .nein = some .offen ∧

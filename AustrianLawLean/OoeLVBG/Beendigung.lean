@@ -46,10 +46,13 @@ Zitate:
 
 ## Rechtsprechung
 
-* **RS0029273** (OGH, zur Kündigung von Vertragsbediensteten): »Verzögerungen im Ausspruch der Kündigung von Vertragsbediensteten können nur
+* **RS0029273** (OGH; im RIS zu § 27 AngG und § 32 VBG 1948 eingeordnet, nicht zum Oö. LVBG): »Der Dienstgeber ist gehalten, von seinem
+  Kündigungsrecht bei sonstigem Verlust desselben unverzüglich nach Kenntnisnahme des die Kündigung rechtfertigenden Sachverhalt durch die
+  für den Ausspruch der Kündigung zuständigen Organe Gebrauch zu machen (vgl Arb 6721 und die dort angeführten Entscheidungen).« Und: »Verzögerungen im Ausspruch der Kündigung von Vertragsbediensteten können nur
   insoweit anerkannt werden, als sie in der Sachlage, also in der Natur des Dienstverhältnisses oder sonst in den besonderen Umständen des
-  Falles sachlich begründet sind.« (ECLI:AT:OGH0002:1959:RS0029273). Das Modell rechnet die Unverzüglichkeit nicht; ein Grund, der hier
-  trägt, setzt voraus, dass die Kündigung rechtzeitig ausgesprochen wurde.
+  Falles sachlich begründet sind.« (ECLI:AT:OGH0002:1959:RS0029273). Die Übertragung auf das Oö. LVBG ist eine Folgerung, kein Befund
+  der Rechtsprechung zu diesem Gesetz. Das Modell rechnet die Unverzüglichkeit nicht; ein Grund, der hier trägt, setzt daher nach dieser
+  Folgerung voraus, dass die Kündigung rechtzeitig ausgesprochen wurde.
 
 ## Geltungsbeginn
 
@@ -255,11 +258,13 @@ def karenzKuendigungOhneFrist (anschlussAnKarenz : Bool) (erklaert karenzende : 
 
 /-- § 54 Abs 2 bis 4: Freie Zeit je Woche in Minuten (mindestens). `stunden`/`vollzeit` ist das Beschäftigungsausmaß. Nur bei Kündigung
 durch den Dienstgeber und auf Verlangen; kein Anspruch bei Pensionsanspruch samt Krankenversicherungs-Bescheinigung, außer bei
-Gleitpension. -/
-def stellensucheMinuten (durchDienstgeber verlangt pensionsanspruch bescheinigung gleitpension : Bool) (stunden vollzeit : Nat) : Nat :=
-  if !durchDienstgeber || !verlangt then 0
-  else if pensionsanspruch && bescheinigung && !gleitpension then 0
-  else (8 * 60 * stunden + vollzeit - 1) / vollzeit
+Gleitpension. `none` bei unmöglichem Beschäftigungsausmaß (`vollzeit = 0` oder mehr Stunden als Vollzeit). -/
+def stellensucheMinuten (durchDienstgeber verlangt pensionsanspruch bescheinigung gleitpension : Bool) (stunden vollzeit : Nat) : Option Nat :=
+  if vollzeit = 0 ∨ vollzeit < stunden then none
+  else some <|
+    if !durchDienstgeber || !verlangt then 0
+    else if pensionsanspruch && bescheinigung && !gleitpension then 0
+    else (8 * 60 * stunden + vollzeit - 1) / vollzeit
 
 /-! ## § 55 Abs 3 und 4: Auflösung kraft Gesetzes -/
 
@@ -287,12 +292,13 @@ def verlustLoestAuf (verlorenAt verlorenErfasst : Bool) (rest : Staat) (nachsich
 /-! ## § 51 Abs 5 bis 7: Verlängerung und Klagefristen -/
 
 /-- § 51 Abs 5: Verlängerung über den 780. Lebensmonat hinaus. Vereinbart spätestens sechs Monate vor dem bisherigen Ende, um höchstens
-zwölf Monate, aus wichtigem dienstlichem Interesse, längstens bis zum 840. Lebensmonat. Die neue Frist muss nach dem bisherigen Ende liegen. „Sechs Monate vor“ lässt sich vom Ende zurück
+zwölf Monate, aus wichtigem dienstlichem Interesse, längstens bis zum 840. Lebensmonat. Die neue Frist muss nach dem bisherigen Ende liegen.
+Liegt das bisherige Ende vor dem Ende des 780. Lebensmonats, rechnet die Bestimmung nicht (`none`; das ist kein Fall einer Fortsetzung darüber hinaus). „Sechs Monate vor“ lässt sich vom Ende zurück
 oder von der Vereinbarung vorwärts rechnen; wo nur die Vorwärtsrechnung reicht (Monatsende: Ende 28. Februar, Vereinbarung am 31. August),
 ist es `offen`. Vereinbarungen vor dem 1. 8. 2021: `none`. Endet die Verlängerung genau am 70. Geburtstag, ist es `offen`: Der 840. Lebensmonat ist mit
 dessen Beginn vollendet (§ 903 ABGB). -/
 def verlaengerungZulaessig (geburt bisherEnde neuEnde vereinbartAm : Datum) (interesse : Wertung) : Option Wertung :=
-  if Datum.lt vereinbartAm ⟨2021, 8, 1⟩ then none else some <|
+  if Datum.lt vereinbartAm ⟨2021, 8, 1⟩ ∨ Datum.lt bisherEnde (geburt.plusMonate 780).vortag then none else some <|
     if Datum.le (vereinbartAm.plusMonate 6) bisherEnde && Datum.lt bisherEnde neuEnde && Datum.le neuEnde (bisherEnde.plusMonate 12)
         && Datum.le neuEnde (geburt.plusMonate 840) then
       if neuEnde = geburt.plusMonate 840 || !Datum.le vereinbartAm (monateZurueck bisherEnde 6) then
@@ -368,10 +374,12 @@ theorem ooeEnde_karenz_grenzen :
 
 /-- Vollzeit acht Stunden, halbe Stelle vier, und die Ausnahme des Abs 3 mit ihrer Rückausnahme. -/
 theorem ooeEnde_stellensuche_beispiele :
-    stellensucheMinuten true true false false false 40 40 = 480 ∧ stellensucheMinuten true true false false false 20 40 = 240 ∧
-    stellensucheMinuten true true true true false 40 40 = 0 ∧ stellensucheMinuten true true true true true 40 40 = 480 ∧
-    stellensucheMinuten true true true false false 40 40 = 480 ∧ stellensucheMinuten true false false false false 40 40 = 0 ∧
-    stellensucheMinuten false true false false false 40 40 = 0 := by decide
+    stellensucheMinuten true true false false false 40 40 = some 480 ∧ stellensucheMinuten true true false false false 20 40 = some 240 ∧
+    stellensucheMinuten true true false false false 2 7 = some 138 ∧
+    stellensucheMinuten true true true true false 40 40 = some 0 ∧ stellensucheMinuten true true true true true 40 40 = some 480 ∧
+    stellensucheMinuten true true true false false 40 40 = some 480 ∧ stellensucheMinuten true false false false false 40 40 = some 0 ∧
+    stellensucheMinuten false true false false false 40 40 = some 0 ∧ stellensucheMinuten true true false false false 41 40 = none ∧
+    stellensucheMinuten true true false false false 0 0 = none := by decide
 
 /-- § 55 Abs 3: Z 2 nur bei Tat nach dem Inkrafttreten; nach bereits gewirkter Entlassung bleibt nichts aufzulösen. -/
 theorem ooeEnde_urteil_beispiele :
@@ -398,7 +406,11 @@ theorem ooeEnde_verlaengerung_grenzen :
     verlaengerungZulaessig ⟨1962, 1, 15⟩ ⟨2027, 1, 15⟩ ⟨2028, 1, 15⟩ ⟨2021, 7, 31⟩ .ja = none ∧
     verlaengerungZulaessig ⟨1962, 1, 15⟩ ⟨2027, 2, 28⟩ ⟨2028, 2, 28⟩ ⟨2026, 8, 28⟩ .ja = some .ja ∧
     verlaengerungZulaessig ⟨1962, 1, 15⟩ ⟨2027, 2, 28⟩ ⟨2028, 2, 28⟩ ⟨2026, 8, 31⟩ .ja = some .offen ∧
-    verlaengerungZulaessig ⟨1962, 1, 15⟩ ⟨2027, 1, 15⟩ ⟨2027, 1, 15⟩ ⟨2026, 7, 15⟩ .ja = some .nein := by decide
+    verlaengerungZulaessig ⟨1962, 1, 15⟩ ⟨2027, 2, 28⟩ ⟨2028, 2, 28⟩ ⟨2026, 8, 31⟩ .nein = some .nein ∧
+    verlaengerungZulaessig ⟨1962, 1, 15⟩ ⟨2027, 2, 28⟩ ⟨2028, 2, 28⟩ ⟨2026, 8, 31⟩ .offen = some .offen ∧
+    verlaengerungZulaessig ⟨1962, 1, 15⟩ ⟨2027, 1, 15⟩ ⟨2027, 1, 15⟩ ⟨2026, 7, 15⟩ .ja = some .nein ∧
+    verlaengerungZulaessig ⟨1962, 1, 16⟩ ⟨2027, 1, 15⟩ ⟨2028, 1, 15⟩ ⟨2026, 7, 15⟩ .ja = some .ja ∧
+    verlaengerungZulaessig ⟨1962, 1, 17⟩ ⟨2027, 1, 15⟩ ⟨2028, 1, 15⟩ ⟨2026, 7, 15⟩ .ja = none := by decide
 
 /-- § 51 Abs 6 und 7: Fristenden; das Ende am Sonntag, dem 7. März 2027, rückt auf Montag, den 8. März. -/
 theorem ooeEnde_klage_beispiele :

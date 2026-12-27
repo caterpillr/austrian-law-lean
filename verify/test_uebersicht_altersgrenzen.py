@@ -31,6 +31,7 @@ SOLL = [
     ("genehmigtesGeschaeft", "§ 865 ABGB", "NOR40193077", "ABGB/Geschaeftsfaehigkeit", "f6a8f0342a"),
     ("fischerkarte", "Fischereigesetze der Länder", "", "Altersgrenzen/Uebersicht", "d0a39247a4"),
     ("elternteilzeit", "§ 15h Mutterschutzgesetz + § 15j Mutterschutzgesetz", "NOR40255815 NOR40178140", "MSchG/Mutterschutz", "f166dbc149"),
+    ("tirHerabsetzungKind", "§ 32 G-VBG", "LTI40051646", "TirGVBG/Herabsetzung", "03c65035b9"),
     ("radKindersitz", "§ 65 Straßenverkehrsordnung", "NOR40276988", "StVO/Radverkehr", "80ed9c1502"),
     ("tretrollerAllein", "§ 88 Straßenverkehrsordnung", "NOR40214084", "StVO/SpielUndWintersport", "5a0c92368a"),
     ("radfahrausweis", "§ 65 Straßenverkehrsordnung", "NOR40276988", "StVO/Alter", "309655b4c4"),
@@ -208,7 +209,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "954e0c277ffc6fff"
+REST = "3f8f136763caac1f"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),
