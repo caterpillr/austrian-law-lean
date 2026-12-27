@@ -474,10 +474,18 @@ import AustrianLawLean.AMG.Werbung
 import AustrianLawLean.AMG.Zulassung
 import AustrianLawLean.AMPFG.Arbeitslosenversicherung
 import AustrianLawLean.AMSG.Weiterbildungsbeihilfe
+import AustrianLawLean.AngG.Abfertigung23a
 import AustrianLawLean.AngG.AbfertigungAlt
 import AustrianLawLean.AngG.Arbeitsvertrag
+import AustrianLawLean.AngG.Aufloesung19
+import AustrianLawLean.AngG.Austritt26
+import AustrianLawLean.AngG.DiagrammFristlos26
 import AustrianLawLean.AngG.Entgeltfortzahlung
 import AustrianLawLean.AngG.Entlassung
+import AustrianLawLean.AngG.Geltung1
+import AustrianLawLean.AngG.Pflichten6
+import AustrianLawLean.AngG.Provision10
+import AustrianLawLean.AngG.Zeugnis39
 import AustrianLawLean.APflG.Ausbildungspflicht
 import AustrianLawLean.APG.Pension
 import AustrianLawLean.APG.Pensionskonto
@@ -1837,6 +1845,7 @@ import AustrianLawLean.Fragen.Altersteilzeitgeld
 import AustrianLawLean.Fragen.AltersteilzeitUebergang
 import AustrianLawLean.Fragen.Amtshaftung
 import AustrianLawLean.Fragen.Angehoerigenbuergschaft
+import AustrianLawLean.Fragen.AngestellteProvisionUndZeugnis
 import AustrianLawLean.Fragen.AnhangAngabenAllaussagen
 import AustrianLawLean.Fragen.ArbeitgebererklaerungAllaussagen
 import AustrianLawLean.Fragen.Arbeitnehmerschutz
