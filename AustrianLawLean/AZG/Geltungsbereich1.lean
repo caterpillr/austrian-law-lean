@@ -90,7 +90,7 @@ VfGH, ‚AZG §1‘: 0 Treffer (Langform nicht gesucht). Dazu aus den Entscheidu
   Arbeitsverhältnissen.« Danach folgen selbständige Tätigkeit, freies Dienstverhältnis, ehrenamtliche Tätigkeit und bloß familiäre
   Mitarbeit nicht.
 * **RS0051403** (`ECLI:AT:OGH0002:1991:RS0051403`, zu § 2 und § 5): »Rufbereitschaft besteht darin, dass der Arbeitnehmer für den
-  Arbeitgeber lediglich erreichbar sein muss.« Die Ruf- und die Reisezeit (§§ 20a, 20b) folgen in Paket 4.
+  Arbeitgeber lediglich erreichbar sein muss.« Die Ruf- und die Reisezeit (§§ 20a, 20b) stehen in `AZG.Rufbereitschaft20a`.
 * **RS0051331** (`ECLI:AT:OGH0002:1971:RS0051331`): »Die Zeit, die der Dienstnehmer braucht, um den Weg von der Wohnung zur
   Arbeitsstätte zurückzulegen, ist grundsätzlich nicht als Arbeitszeit zu beurteilen, weil sie vor Dienstbeginn oder nach Dienstende
   liegt.«
