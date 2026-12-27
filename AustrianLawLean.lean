@@ -2067,6 +2067,7 @@ import AustrianLawLean.Fragen.FischereiReviere
 import AustrianLawLean.Fragen.FischereiSteiermark
 import AustrianLawLean.Fragen.FischereiVertiefung
 import AustrianLawLean.Fragen.Flugabgabe
+import AustrianLawLean.Fragen.FlurTeilungKtn
 import AustrianLawLean.Fragen.Flurverfassung
 import AustrianLawLean.Fragen.FlurverfassungAbfindung
 import AustrianLawLean.Fragen.FlurverfassungWirkungen
@@ -3486,6 +3487,9 @@ import AustrianLawLean.KtnCPG.Verfahren
 import AustrianLawLean.KtnFischG.Eignung
 import AustrianLawLean.KtnFischG.Fischkarte
 import AustrianLawLean.KtnFLG.Abfindung
+import AustrianLawLean.KtnFLG.Agrargemeinschaft
+import AustrianLawLean.KtnFLG.Regelung
+import AustrianLawLean.KtnFLG.Teilung
 import AustrianLawLean.KtnFLG.Verfahren
 import AustrianLawLean.KtnFLG.Wirkungen
 import AustrianLawLean.KtnFwG.Dienstpflicht

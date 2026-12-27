@@ -74,7 +74,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/KtnFLG/Agrargemeinschaft.lean",
         "AustrianLawLean/KtnFLG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LKT40009056"
       ]
     },
     {
@@ -301,6 +305,229 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/KtnFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LKT40008814",
+      "hash": "sha256:80431c7c2803655e0ee8a7e28326aac6f6bae7999e386d7345b2dd9092f15a4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Teilung.lean"
+      ],
+      "historisch": [
+        "LKT12000601"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "LKT40009042",
+      "hash": "sha256:853f75e7b121a3fddce7ee96689026b5d841244f7f4f76a35f1522a416374fa7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Teilung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LKT40009043",
+      "hash": "sha256:1a308abd0fa97e1c3ad4eb2c15c23024cfac79a7bc8e2d18309fa34d11426449",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Teilung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LKT12000608",
+      "hash": "sha256:be5043344e911228e6f68e64bad0f822b5cc83f173d5fed655993bdf79512399",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Teilung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "LKT40009051",
+      "hash": "sha256:0290253575e74bbf10ceacc65d4cddba184a51c88da31b869ddf75723e0a6a01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Teilung.lean",
+        "AustrianLawLean/KtnFLG/Regelung.lean"
+      ],
+      "historisch": [
+        "LKT40007434"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "LKT40009052",
+      "hash": "sha256:a8c84a9a1502693edefe9120cac42838f988ac22ec3ac7246cf32115b546735a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Teilung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "LKT40008819",
+      "hash": "sha256:9f6cc10cf1da2970278f44644c412a8bc7911e0c7ddfc3351ccae05a3ab74e67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Teilung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "LKT40009039",
+      "hash": "sha256:df5ac83f15b62a35b9f958e9dc95c87b0cc50aa79800be4ea3940923db5b6e48",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Agrargemeinschaft.lean"
+      ],
+      "historisch": [
+        "LKT12000598"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LKT40015123",
+      "hash": "sha256:a14d476e212653757d8af2b4dfdf1c49f18440301be2b17fde724bee0645976a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Agrargemeinschaft.lean"
+      ],
+      "historisch": [
+        "LKT40009040"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "LKT40015125",
+      "hash": "sha256:bda9d7e2f927b1bcab7d2d6540ee4e4690f1c1050c3c8222d4261e6205519701",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Agrargemeinschaft.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LKT12000592",
+      "hash": "sha256:c98d9c6b3ad01688e1a24eb5ef5ad759f5533809f3d8a5238a05bafaf953d173",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Regelung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LKT12000593",
+      "hash": "sha256:9138874782b6ed254660d51474ba07e94ab6c4029eb35317d8e1cc3e2f50dded",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Regelung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "LKT40009054",
+      "hash": "sha256:e315a45b0810f4cfbd85a38fd8c1bb5e026cbc3b9c1dd767281536b67ae7017c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Regelung.lean"
+      ],
+      "historisch": [
+        "LKT40007435"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "LKT12000640",
+      "hash": "sha256:0cd070c60eb370472181a0e310ceb28c4f53946c1e7dbc1f36b2091cc12ac218",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Regelung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "K-FLG §49",
+      "gericht": "Vwgh",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Agrargemeinschaft.lean"
       ]
     }
   ]
