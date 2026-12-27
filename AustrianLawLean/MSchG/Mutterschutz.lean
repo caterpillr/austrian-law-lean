@@ -538,6 +538,9 @@ theorem mschg_teilzeit_ankuendigung :
     teilzeitAnkuendigung .zivilrecht ⟨2026, 4, 26⟩ ⟨2026, 10, 1⟩ ⟨2026, 7, 1⟩ = some .offen ∧
     teilzeitAnkuendigung .zivilrecht ⟨2026, 4, 26⟩ ⟨2026, 10, 1⟩ ⟨2026, 7, 2⟩ = some .nein ∧
     teilzeitAnkuendigung .zivilrecht ⟨2026, 4, 26⟩ ⟨2026, 4, 26⟩ ⟨2026, 4, 1⟩ = none ∧
+    teilzeitAnkuendigung .zivilrecht ⟨2026, 4, 26⟩ ⟨2026, 7, 1⟩ ⟨2026, 4, 26⟩ = some .ja ∧
+    teilzeitAnkuendigung .zivilrecht ⟨2026, 4, 26⟩ ⟨2026, 7, 26⟩ ⟨2026, 4, 26⟩ = some .offen ∧
+    teilzeitAnkuendigung .zivilrecht ⟨2026, 4, 26⟩ ⟨2026, 8, 1⟩ ⟨2026, 4, 29⟩ = some .ja ∧
     vorEndeStichtage 3 ⟨2026, 12, 31⟩ = (⟨2026, 9, 30⟩, ⟨2026, 10, 1⟩) := by
   decide +kernel
 

@@ -1,7 +1,7 @@
 # MSchG 1979, Paket 2 (§§ 15c bis 15r): Paketbericht
 
 Stand: 27. Dezember 2026. Gesetz: Mutterschutzgesetz 1979 (Gesetzesnummer `10008464`). Paket 3 (§§ 16 bis 39) ist nicht
-angefangen. Ein Review steht aus.
+angefangen. Review und Erledigung: `reviews/2026-12-27-mschg-paket-2-review.md`.
 
 ## Umfang
 
@@ -14,6 +14,9 @@ Neue Bestimmungen: §§ 15c, 15e, 15f, 15g, 15k, 15l, 15m, 15o, 15p, 15q, 15r.
 | `MSchG.KarenzErsatzAustritt15m` | §§ 15m, 15o, 15p, 15q, 15r |
 | `MSchG.DiagrammElternteilzeit` | Entscheidungsbaum, Seite `diagramme/elternteilzeit` |
 | `Fragen.KarenzUndElternteilzeit` | fünf Fragen (Zuverdienst, Anrechnung, Schweigen, Pflegekind, Austritt) |
+
+Nach dem Review außerdem geändert: `AngG.Abfertigung23a` (Zählung wie beim Austritt), `Alltagsfristen.Uebersicht` und
+`site/fristen.md` (zwei neue Zeilen), eine zweite Zeile in `CORRECTIONS.md`.
 
 Geändert: `MSchG.Mutterschutz` (siehe unten), eine Zeile in `CORRECTIONS.md`, drei Punkte in `site/befunde.md`,
 Webseiteneinträge, `tools/DotExport.lean`, `stand/`.
@@ -59,7 +62,9 @@ Webseiteneinträge, `tools/DotExport.lean`, `stand/`.
 | `aenderungNachUrteil` | dieselben | „überwiegen“ |
 | `sonderregeln, anfechtbarErsterInstanz` | § 15k Abs 6, § 15l Abs 5 | „kein Kostenersatzanspruch“, „§ 517 Abs. 1 Z 1, 4 und 6“ |
 | `meldungStattTeilzeit, karenzStattEnde` | § 15m Abs 1 | „binnen einer Woche“, „bis zur Entscheidung“ |
-| `karenzHoechstEnde` | § 15m, § 15q | „längstens“ |
+| `Karenzfall.hoechstEnde, reichtBis` | § 15m, § 15q | „längstens“ |
+| `austrittsrecht` | § 23 Abs 15 | „ist nicht anzuwenden“ |
+| `teilzeitAnkuendigung` | § 15j Abs 3 und 4 | „spätestens“ |
 | `meldungNachUrteil` | § 15m Abs 2 | „binnen einer Woche nach Zugang des Urteils“ |
 | `teilzeitBeginnErlaubt, bekanntgabeTeilzeitSofort` | § 15o | „frühestens mit der Annahme“, „unverzüglich“ |
 | `lageAnspruch` | § 15p | „außer Betracht bleibt“ |
@@ -70,7 +75,9 @@ Webseiteneinträge, `tools/DotExport.lean`, `stand/`.
 
 ## Geänderte Ergebnisse und Signaturen
 
-* `MSchG.Mutterschutz.teilzeit`: Außerhalb der Bandbreite `nurVereinbarung` statt `ausgeschlossen` (§ 15j Abs 10).
+* `MSchG.Mutterschutz.teilzeit`: Außerhalb der Bandbreite `nurVereinbarung` statt `ausgeschlossen` (§ 15j Abs 10), aber nur
+  bei echter Verringerung (mehr als null und weniger als bisher); sonst weiterhin `ausgeschlossen`.
+* `AngG.Abfertigung23a.fristKarenz`: Ein Tag zwischen den beiden Zählungen ist `offen`.
 * `gemeinsameVoraussetzungen` prüft die Bandbreite nicht mehr; neu `bandbreiteEingehalten`.
 * Satz `teilzeit_ohne_bandbreite_ausgeschlossen` heißt jetzt `teilzeit_ohne_bandbreite_kein_anspruch` und sagt nur noch,
   dass kein Rechtsanspruch besteht.
@@ -87,24 +94,12 @@ bei der vereinbarten Teilzeit (Gerichte), Ausbildungskosten nach dem Austritt (A
 
 ## Mutation
 
-`tools/mutiere.py -j 1`. Der erste Lauf fand vor allem fehlende Grenztage (16, 10 und 25 Überlebende) und in
-`lageAnspruch` wirkungslose Zahlen. Nach neuen Grenzfall-Sätzen und neuem `lageAnspruch`:
-
-| Modul | gültig | getötet | überlebt |
-| --- | --- | --- | --- |
-| `AdoptionKarenzRechte15c` | 199 | 196 | 3 |
-| `TeilzeitVerfahren15k` | 110 | 108 | 2 |
-| `KarenzErsatzAustritt15m` | 100 | 93 | 7 |
-| `DiagrammElternteilzeit` (erster Lauf, unverändert) | 59 | 59 | 0 |
-
-Die Überlebenden sind gleichwertig: vertauschte Argumente von `Wertung.und` und `karenzEndeLebensmonat`; `lt` gegen `le`,
-wo beide Zweige denselben Wert geben; der Karfreitag-Schalter, wo er das Ergebnis nicht ändert (rückwärts laufende Frist,
-Schutzfrist). `mschg_lage_ohne_ausmass` wird von keinem Mutanten gebrochen: Er hält fest, dass das Stundenausmaß nicht
-eingeht. `eltern_teilzeit_verlinkt` prüft nur die Links.
+`tools/mutiere.py -j 1`. Erster Durchgang vor dem Review; die Zahlen nach der Erledigung stehen im Review-Bericht.
 
 ## Offene Punkte und was nicht geprüft wurde
 
 * Kein Gate, kein Vollbau, kein Lauf von `site/build.py`; Links der neuen Seiten prüft erst das Gate.
-* Beginn der Woche nach § 15m Abs 1, Postlauf bei der Klage nach § 15k Abs 3, Zählung „drei Monate vor Ende“: offen
+* Beginn der Woche nach § 15m Abs 1, Postlauf bei Antrag und Klage nach § 15k, Zählung „drei Monate vor Ende“: offen
   gelassen.
+* Die Meldefrist der Karenz nach § 15 Abs 3 ist im Modell nicht gerechnet und fehlt daher auf der Fristen-Seite.
 * § 15h vor dem 1. 11. 2023 (bis zum siebten Geburtstag) rechnet der Baum nicht; er beschreibt das geltende Recht.

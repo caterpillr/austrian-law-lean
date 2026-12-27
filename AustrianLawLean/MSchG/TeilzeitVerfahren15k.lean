@@ -245,6 +245,8 @@ theorem mschg_teilzeit_schweigen :
     nachBekanntgabe .zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ ⟨2026, 5, 4⟩ false (some ⟨⟨2026, 4, 14⟩, some ⟨2026, 4, 14⟩⟩) = some .antreten ∧
     nachBekanntgabe .zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ ⟨2026, 5, 4⟩ false (some ⟨⟨2026, 4, 13⟩, some ⟨2026, 4, 14⟩⟩) = some .offen ∧
     nachBekanntgabe .zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 14⟩ false (some ⟨⟨2026, 4, 13⟩, none⟩) = some .offen ∧
+    nachBekanntgabe .zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 13⟩ false (some ⟨⟨2026, 4, 13⟩, none⟩) = some .offen ∧
+    nachBekanntgabe .zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 13⟩ false (some ⟨⟨2026, 4, 13⟩, some ⟨2026, 4, 13⟩⟩) = some .gericht ∧
     nachBekanntgabe .zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 14⟩ true none = some .einig ∧
     nachBekanntgabe .zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 14⟩ false (some ⟨⟨2026, 3, 1⟩, none⟩) = none ∧
     nachBekanntgabe .zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 14⟩ false (some ⟨⟨2026, 4, 13⟩, some ⟨2026, 4, 12⟩⟩) = none ∧

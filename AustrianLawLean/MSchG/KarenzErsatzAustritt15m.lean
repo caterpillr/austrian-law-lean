@@ -272,6 +272,7 @@ theorem mschg_karenz_ersatz :
     karenzErsatz true false ⟨2027, 6, 1⟩ ⟨2027, 9, 1⟩ ⟨⟨2025, 1, 1⟩, some ⟨2026, 8, 1⟩, false, false, false⟩ = .offen ∧
     karenzErsatz true true ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨⟨2025, 3, 10⟩, none, false, false, false⟩ = .keine ∧
     karenzErsatz false false ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨⟨2025, 3, 10⟩, none, false, false, false⟩ = .keine ∧
+    karenzErsatz true false ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨⟨2025, 3, 10⟩, none, false, false, false⟩ = .bis ⟨2026, 6, 1⟩ ∧
     karenzErsatz true false ⟨2026, 7, 1⟩ ⟨2026, 6, 1⟩ ⟨⟨2025, 3, 10⟩, none, false, false, false⟩ = .keine ∧
     bekanntgabeErsatz .ja true = .ja ∧ bekanntgabeErsatz .ja false = .nein ∧ bekanntgabeErsatz .offen true = .offen := by
   decide +kernel

@@ -113,3 +113,73 @@ RS0121809, RS0125831, RS0129742, RS0128188, RS0131874 im Wortlaut gelesen: Zitat
 * Frühere Fassungen außer § 15f (NOR40022210); VKG, LAG 2021, BThOG, KBGG nur per Suche nach Verweisen, nicht inhaltlich verglichen.
 * `site/build.py`, das gezeichnete SVG, Links; Gate, Bau, Mutation.
 * Art 6, 9 und 10 der Richtlinie, EuGH.
+
+## Erledigung
+
+Stand: 27. Dezember 2026. Alle 25 Befunde wurden am Normtext geprüft und halten.
+
+| Befund | Erledigt durch |
+| --- | --- |
+| K1.1 | `Karenzfall.reichtBis`: `meldungStattTeilzeit`, `meldungNachUrteil` und `karenzErsatz` sagen nach dem Höchstende `nein`. |
+| K1.2 | `hoechstLebensmonat` und `rahmen` prüfen den maßgeblichen Tag (Geburt bzw. Aufnahme, 1. 11. 2023). |
+| K1.3 | Frage heißt jetzt ‚Bis wann muss ich austreten?‘; gewöhnlich kündigen geht auch später. |
+| K1.4 | Seite nennt die vier Wochen nach dem Ende der Teilzeit, längstens nach dem vierten Geburtstag. |
+| K1.5 | Seite: je einmal eine Änderung und eine frühere Beendigung. |
+| K2.1 | Eingabe `Dienst` für § 15r (§ 23 Abs 15); die übrigen Teile als Annahme ‚privates Arbeitsverhältnis‘ im Kopf. |
+| K2.2 | `angerechneteMonate` nimmt den Aufnahmetag und kappt bei der gesetzlichen Höchstdauer. |
+| K2.3 | `meldungStattTeilzeit` hat `einig`; nach einer Einigung `nein`. |
+| K2.4 | `klageVereinbart` nimmt die Voraussetzungen; neues Ergebnis `keineGrundlage`. |
+| K2.5 | `teilzeit` verlangt eine echte Verringerung. |
+| K2.6 | `AngG.Abfertigung23a.fristKarenz` und `austrittKarenz` rechnen mit `Mutterschutz.vorEndeRechtzeitig`: zwischen beiden Zählungen `offen`. Die Zählung des AngG-Moduls war nicht belegt (RS0028145 und RS0028133 betreffen Kündigungsfristen). Zeile in `CORRECTIONS.md`. |
+| K2.7 | `nachBekanntgabe` nimmt Aufgabe und Eingang des Antrags; abgeschickt und nicht rechtzeitig eingelangt ist `offen`. |
+| K2.8 | `Vergleich` mit ‚ausstehend‘: Ende unbekannt, `warten`. |
+| K2.9 | Frage und Seite: ‚während Ihrer Teilzeit nicht in Karenz‘. |
+| K2.10 | Befund nennt die Bedingung in der Überschrift. |
+| K3.1 | Annahme ‚geltendes Recht für Kinder unter acht Jahren‘ samt Stichtagen; Unterbrechung 2020 als nicht berücksichtigt genannt. |
+| K3.2 | Die `@key` zu ‚ist Abs. 1 anzuwenden‘ stehen bei `aenderungVerhandlungsrechte`. |
+| K3.3 | Neuer Satz `eltern_teilzeit_vereinbaren_wie_modell` (bei weniger Stunden). |
+| K3.4 | Grenztest mit Karfreitag bei der Schutzfrist (`mschg_austritt_karfreitag`). Bei den rückwärts laufenden Karenzfristen ändert der Karfreitag im Modell nichts; dort gilt die Annahme des Reviews nicht. |
+| K3.5 | Seite: Meldefrist auch für Vereinbarung und Klage. |
+| K3.6 | `karenzErsatz` hat den Beginn; `nachBekanntgabe` sagt vor dem Tag des Antrags nicht `gericht`; `lageAnspruch` kennt die Betriebsvereinbarung. |
+| K4.1 | Zuverdienst: ‚wenn Ihr Arbeitgeber mitmacht‘. |
+| K4.2 | Ergebniskasten nennt den angekündigten Tag und ‚noch nicht genommen, Höchstausmaß nicht verbraucht‘; bei Betriebsgröße und Dauer auch ‚weiß nicht‘. |
+| K4.3 | RS0131874 mit Zusatz ‚nicht nach § 15‘; Text zur Adoption und der Satz zum Modell auf der Seite neu. |
+| K4.4 | Urlaub ‚etwa 15 oder 16‘; `verfallEnde` nimmt den Urlaub aus (§ 4 Abs 5 UrlG). |
+
+Außerdem: zwei Zeilen auf `site/fristen.md` (Elternteilzeit ankündigen, Austritt nach der Karenz) mit Sätzen in
+`Alltagsfristen.Uebersicht`. Die Meldefrist der Karenz nach § 15 Abs 3 rechnet kein Modul; sie fehlt dort weiterhin.
+
+### Nachgeholt aus ‚Nicht geprüft‘
+
+* RS0122107, RS0111912, RS0111984, RS0070667, RS0070859, RI0100024, RS0131874 und ASG Wien 5Cga55/17v, 1Cga30/17p
+  gelesen: Die Wiedergabe in den Köpfen passt.
+* VKG (Gesetzesnummer `10008674`): § 8 Abs 1 Z 3 und § 8b Abs 10 (Bandbreite) und § 9a (Austritt, ‚drei Monate vor Ende‘)
+  entsprechen dem MSchG.
+* LAG 2021 (Gesetzesnummer `20011524`): § 45 (vereinbarte Teilzeit mit Bandbreite) und § 49 (Karenz statt Teilzeit,
+  längstens bis zum Höchstende) entsprechen dem MSchG. § 54 (Austritt) weicht ab: bis sechs Wochen nach Ende der Karenz
+  bzw. innerhalb von drei Monaten. Nur gelesen, nicht modelliert.
+* Nicht verglichen: KBGG (nur RS0131874), BThOG, die übrigen Bestimmungen von VKG und LAG; OLG nicht gesucht; EuGH und
+  Art 6, 9 und 10 der Richtlinie.
+
+### Mutation
+
+`tools/mutiere.py -j 1`, nur die geänderten und neuen Funktionen.
+
+| Modul | gültig | getötet | überlebt |
+| --- | --- | --- | --- |
+| `Mutterschutz` | 53 | 43 | 10 |
+| `AdoptionKarenzRechte15c` | 57 | 56 | 1 |
+| `TeilzeitVerfahren15k` | 59 | 55 | 4 |
+| `KarenzErsatzAustritt15m` | 100 | 95 | 5 |
+| `AngG.Abfertigung23a` (`fristKarenz`) | 13 | 13 | 0 |
+
+Danach Grenzfälle ergänzt und `teilzeitAnkuendigung`, `nachBekanntgabe` und `karenzErsatz` neu geprüft: 19 gültig / 3
+überlebt, 21 / 0, 10 / 1. Die verbliebenen Überlebenden sind gleichwertig:
+
+* Karfreitag-Schalter: bei rückwärts laufenden Fristen ohne Wirkung; bei den Vorwärtsfristen ergeben `.ja` und `.offen`
+  nach der Abbildung beide `offen`.
+* `lt` gegen `le` bzw. drei gegen zwei Monate an Stellen, wo beide Zweige denselben Wert liefern (`klagsfristEnde`,
+  `karenzErsatz`, `teilzeitAnkuendigung`).
+* Vertauschte Argumente von `Wertung.und`, von `&&` und der Schalter in `Karenzfall.hoechstEnde`, die alle 24 ergeben.
+
+`vorEndeStichtage` und `massgeblicherTag` haben keinen gültigen Mutanten; beide sind durch Beispiele gebunden.
