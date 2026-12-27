@@ -45,8 +45,7 @@ Dienstverhältnisse ab dem 1. September 2026 gilt die neue Anrechnung (§ 157 Ab
 * **§ 65a, Teilzeit:** § 49 Satz 2; welche Wochendienstzeit maßgeblich ist, ist Eingabe.
 * **§ 65a, weitere Monate:** Sie zählen ab dem zwölften Monat nach dem frühestmöglichen Zeitpunkt; unter zwölf Monaten besteht
   kein Anspruch.
-* **§ 99, „bzw.“:** Gibt es eine Person der ersten Gruppe, gehen die Vollwaisen leer aus; gibt es beide, ist offen, ob sie
-  nebeneinander stehen.
+* **§ 99, „bzw.“:** Gibt es eine Person der ersten Gruppe und Vollwaisen, ist offen, ob sie nebeneinander stehen.
 
 ## Rechtsprechung
 
@@ -74,10 +73,10 @@ RS0038209 nennt dagegen freies Ermessen mit Anspruch nur aus Gleichbehandlung.
 
 ## Befunde
 
-* **Deckel bei 42 Monaten (`treue_deckel_grenze`):** Ab 42 Monaten längerem Verbleib steigt die Treueabgeltung nicht mehr.
+* **Deckel bei 42 Monaten (`treue_deckel_grenze`):** Ab 42 Monaten späterer Inanspruchnahme steigt die Treueabgeltung nicht mehr (im Beispiel).
 * **45 Jahre schon nach 40 (`tir_jubilaeum_45_bei_ausscheiden`).**
-* **„kann“ ist kein freies Ermessen (`tir_jubilaeum_anspruch`):** Nach 8 ObA 67/12d gebührt die Zuwendung zum 35. Jubiläum,
-  wenn der Bedienstete ihrer nicht unwürdig ist.
+* **„kann“ ist kein freies Ermessen (`tir_jubilaeum_anspruch`):** Nach 8 ObA 67/12d darf die Zuwendung zum 35. Jubiläum
+  grundsätzlich nur verweigert werden, wenn der Bedienstete ihrer unwürdig ist.
 
 ## Nicht modelliert
 
@@ -150,10 +149,11 @@ def monatMitAenderung (alt neu : Nat) (wirksam : Datum) : Option Nat :=
 /-! ## § 65 -/
 
 /-- § 65 Abs 1: Hundertsatz der Jubiläumszuwendung bei `jahre` vollendeten Dienstjahren (Zeiten nach Abs 2); `ausscheiden`: Der
-Bedienstete scheidet aus dem Dienststand aus. `some 0`: kein Jubiläum. Die Zuwendung „kann“ gewährt werden.
+Bedienstete scheidet aus dem Dienststand aus. `some 0`: kein Jubiläum. `none` auch beim Ausscheiden mit mehr als 45 Jahren: Ob
+dann noch etwas offen ist, wenn zum 45. Jubiläum nicht gezahlt wurde, sagt das Modell nicht. Die Zuwendung „kann“ gewährt werden.
 @key 20000488/p65/abs1 -/
 def jubilaeumsProzent (monat : Datum) (jahre : Nat) (ausscheiden : Bool) : Option Nat :=
-  if Datum.lt monat ⟨2019, 6, 1⟩ then none
+  if Datum.lt monat ⟨2019, 6, 1⟩ || (ausscheiden && decide (45 < jahre)) then none
   else some <|
     if jahre = 25 then 200
     else if jahre = 35 then 400
@@ -168,7 +168,7 @@ def jubilaeumsBetrag (prozent monatsentgelt kinderzulage ausmass : Nat) : Nat :=
 
 /-- § 65 Abs 1 mit OGH 8 ObA 67/12d: Besteht ein Anspruch? `unwuerdig`: objektive Gründe eines Vertrauensverlusts, die den
 Bediensteten einer Belohnung für treue Dienste unwürdig machen. `ja` für die Jubiläen 25, 35, 45, wenn das feststehend nicht so
-ist; beim Ausscheiden nach 40 bis 44 Jahren entscheidet die Rechtsprechung nicht. -/
+ist (Lesart: die vom OGH mit »grundsätzlich« vorbehaltenen Ausnahmen liegen nicht vor); beim Ausscheiden nach 40 bis 44 Jahren entscheidet die Rechtsprechung nicht. -/
 def jubilaeumsAnspruch (monat : Datum) (jahre : Nat) (ausscheiden : Bool) (unwuerdig : Wertung) : Option Wertung :=
   (jubilaeumsProzent monat jahre ausscheiden).map fun p =>
     if p = 0 then .nein
@@ -178,7 +178,8 @@ def jubilaeumsAnspruch (monat : Datum) (jahre : Nat) (ausscheiden : Bool) (unwue
 /-- § 65 Abs 2 und 3: Dienstzeit in Monaten aus der vorrückungswirksamen Zeit im Dienstverhältnis (`bestehend`, lit a), den
 angerechneten Zeiten nach § 44 Abs 2 (`angerechnet`, lit b) und der Zeit in einem übernommenen Unternehmen (lit c). Besteht
 gleichzeitig ein weiteres solches Dienstverhältnis, bleibt von lit b weg, was dort schon für eine Zuwendung zählt
-(`dortBeruecksichtigt`). `none` für Dienstverhältnisse vor dem 1. September 2026 (§ 157 Abs 9).
+(`dortBeruecksichtigt`). `none` für Dienstverhältnisse vor dem 1. September 2026 (§ 157 Abs 9). Nicht für das Schema
+Gesundheit und Sozialbetreuung (§ 115): § 137 schließt § 65 Abs 2 und 3 dort aus.
 @key 20000488/p65/abs2
 @key 20000488/p65/abs3 -/
 def dienstzeit (dienstBeginn : Datum) (bestehend angerechnet uebernommen dortBeruecksichtigt : Nat) (gleichzeitig : Bool) :
@@ -266,12 +267,12 @@ theorem tir_dienstzeit_nicht_doppelt :
       dienstzeit ⟨2026, 8, 31⟩ 240 60 12 24 true = none ∧ anHinterbliebene true true = some .offen ∧
       anHinterbliebene true false = none ∧ anHinterbliebene false true = none := by decide
 
-/-- Vor 40 Jahren gibt es beim Ausscheiden nichts, ab 40 die Zuwendung für 45 Jahre. -/
+/-- Vor 40 Jahren gibt es beim Ausscheiden nichts, ab 40 die Zuwendung für 45 Jahre (ausgewiesen: Werte der Definition). -/
 theorem tir_jubilaeum_45_bei_ausscheiden :
     jubilaeumsProzent ⟨2026, 9, 1⟩ 39 true = some 0 ∧ jubilaeumsProzent ⟨2026, 9, 1⟩ 40 true = some 100 ∧
       jubilaeumsProzent ⟨2026, 9, 1⟩ 40 false = some 0 ∧ jubilaeumsProzent ⟨2026, 9, 1⟩ 25 false = some 200 ∧
       jubilaeumsProzent ⟨2026, 9, 1⟩ 35 false = some 400 ∧ jubilaeumsProzent ⟨2026, 9, 1⟩ 45 false = some 100 ∧
-      jubilaeumsProzent ⟨2026, 9, 1⟩ 46 true = some 0 ∧ jubilaeumsProzent ⟨2019, 5, 31⟩ 25 false = none := by decide
+      jubilaeumsProzent ⟨2026, 9, 1⟩ 46 true = none ∧ jubilaeumsProzent ⟨2019, 5, 31⟩ 25 false = none := by decide
 
 example : jubilaeumsBetrag 200 300000 20000 100 = 640000 ∧ jubilaeumsBetrag 200 300000 20000 50 = 320000 := by decide
 
@@ -301,7 +302,8 @@ theorem treue_monoton (e : Datum) (b : Bool) (v m n x y : Nat) (h : m ≤ n) (hx
 example : 155 ≤ 300 :=
   treue_monoton ⟨2026, 1, 1⟩ true 12 13 50 155 300 (by omega) (by decide) (by decide)
 
-/-- Ohne Unwürdigkeit besteht zum 35. Jubiläum ein Anspruch, mit ihr keiner; beim Ausscheiden nach 40 Jahren ist es offen. -/
+/-- Ohne Unwürdigkeit besteht zum 35. Jubiläum ein Anspruch, mit ihr keiner; beim Ausscheiden nach 40 Jahren ist es offen (ausgewiesen: folgt aus
+der Definition). -/
 theorem tir_jubilaeum_anspruch :
     jubilaeumsAnspruch ⟨2026, 9, 1⟩ 35 false .nein = some .ja ∧ jubilaeumsAnspruch ⟨2026, 9, 1⟩ 35 false .ja = some .nein ∧
       jubilaeumsAnspruch ⟨2026, 9, 1⟩ 35 false .offen = some .offen ∧ jubilaeumsAnspruch ⟨2026, 9, 1⟩ 40 true .nein = some .offen ∧

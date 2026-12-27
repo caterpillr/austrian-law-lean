@@ -44,6 +44,9 @@ Nr. 11/2022 (Neuberechnung für 2018 bis 2021) ist nicht modelliert.
   gemeint ist nach dem Zusammenhang Abs 8 erster Satz. Die Faktoren 1,75 und 1,25 stehen im Text und werden gerechnet.
 * **Bereitschaft bei nicht Vollbeschäftigten:** Die Minderung um 0,5 und 0,25 steht in Abs 8. Ob sie auch für die Faktoren des
   Abs 9 gilt, sagt der Text nicht: `faktor` gibt dort `none`.
+* **Pauschale in Dienststellenbereitschaft (§ 119):** § 119 Abs 2 ändert nur Abs 8 erster Satz und schließt Abs 8 zweiter Satz
+  nicht ausdrücklich aus. `faktor` gibt 100 ohne weitere Minderung (Lesart: § 119 Abs 1 zählt diese Zeiten schon im Verhältnis
+  1:0,5); die Gegenlesart ergäbe 50.
 
 ## Rechtsprechung
 
@@ -52,8 +55,8 @@ Suche in den Entscheidungstexten der Justiz (RIS, 27. 12. 2026): ‚Gemeinde-Ver
 
 ## Befunde
 
-* **Meldung über die Wochenfrist (`meldung_wochenende`):** Endet die Woche am Sonntag, ist die Meldung am folgenden Montag noch
-  rechtzeitig.
+* **Meldung über die Wochenfrist (`meldung_wochenende`):** Beispiel: Für eine Leistung am Sonntag, dem 1. März 2026, ist die
+  Meldung am Montag, dem 9. März, noch rechtzeitig.
 * **Sonntagsstunden nie in Freizeit (`sonntag_nie_freizeit`):** Für Nicht-Ärzte schließt Abs 4 Zeitausgleich 1:1,5 und 1:1 für
   Überstunden an Sonn- und Feiertagen aus; es bleibt die Abgeltung.
 
@@ -221,7 +224,8 @@ def faktor (stichtag : Datum) (arzt : Arzt) (d : Dienst) : Option Nat :=
 @key 20000488/p119/abs1/satz4 -/
 def abzugeltendHundertstel (bewertet : Nat) : Nat := bewertet - 8000
 
-/-- Eine Woche nach dem 1. März 2026 (Sonntag, rechnerisches Ende 8. März): Montag, der 9., ist rechtzeitig, der 10. verspätet. -/
+/-- Eine Woche nach dem 1. März 2026 (Sonntag, rechnerisches Ende 8. März): Montag, der 9., ist rechtzeitig, der 10. verspätet (ausgewiesen: ein
+gerechnetes Beispiel). -/
 theorem meldung_wochenende :
     meldungRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 9⟩ 0 = some .ja ∧
       meldungRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩ 0 = some .nein ∧
@@ -245,7 +249,8 @@ example : gleichgehalten { gleitzeit := false, nichtErreichbar := .ja } .ja = .o
 example : gleichgehalten { gleitzeit := true, nichtErreichbar := .ja, unverzueglich := .ja, unvermeidbar := .ja } .ja = .nein := by
   decide
 
-/-- Für Nicht-Ärzte bleibt an Sonn- und Feiertagen nur die Abgeltung; an anderen Tagen sind alle drei Arten möglich. -/
+/-- Für Nicht-Ärzte bleibt an Sonn- und Feiertagen nur die Abgeltung; an anderen Tagen sind alle drei Arten möglich (ausgewiesen: folgt
+aus der Definition). -/
 theorem sonntag_nie_freizeit (s : Datum) (h : Datum.lt s fassung29 = false) (art : Ausgleich) :
     artMoeglich s .keiner true art = some (decide (art = .abgeltung)) ∧ artMoeglich s .keiner false art = some true := by
   cases art <;> simp [artMoeglich, h]
@@ -291,7 +296,7 @@ theorem tir_arzt_faktoren :
       faktor ⟨2026, 1, 1⟩ .keiner ⟨true, false, 0⟩ = none ∧
       faktor ⟨2021, 12, 31⟩ .krankenanstalt ⟨true, false, 0⟩ = none := by decide
 
-/-- Genau 80 bewertete Stunden müssen nicht abgegolten werden, die erste Hundertstelstunde darüber schon. -/
+/-- Genau 80 bewertete Stunden müssen nicht abgegolten werden, die erste Hundertstelstunde darüber schon (ausgewiesen: Werte der Definition). -/
 theorem abzugelten_grenze : abzugeltendHundertstel 8000 = 0 ∧ abzugeltendHundertstel 8001 = 1 := by decide
 
 theorem abzugelten_monoton (a b : Nat) (h : a ≤ b) : abzugeltendHundertstel a ≤ abzugeltendHundertstel b := by

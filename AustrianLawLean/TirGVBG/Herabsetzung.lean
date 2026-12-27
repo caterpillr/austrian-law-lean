@@ -80,8 +80,8 @@ Suche in den Entscheidungstexten der Justiz (RIS, 27. 12. 2026): ‚G-VBG 2012 T
 ## Nicht modelliert
 
 * § 30a Abs 2 und § 31 Abs 1 Satz 3 (Verhältnis zu sonstiger Teilzeit), § 31 Abs 3 Satz 3 (welche früheren Zeiten zählen: in
-  `bisherJahre`); die Berechnung des nach § 34 Abs 3 gewahrten Rests (Eingaben
-  `bruchteil`, `bisherJahre`).
+  `bisherMonate`); die Berechnung des nach § 34 Abs 3 gewahrten Rests (Eingaben
+  `bruchteil`, `bisherMonate`).
 * Inhalt der Vereinbarungen (§ 32a Abs 2, § 32b Abs 2 Satz 1, § 32d Abs 2, § 32e Abs 2), Lage der Dienstzeit (§ 32b Abs 2 Satz 2,
   3 und 5, § 33 Abs 1), § 32b Abs 7, § 33 Abs 2.
 * Ob wichtige dienstliche Interessen entgegenstehen, ob eine Maßnahme zur Verwendung passt: Wertungen.
@@ -107,8 +107,8 @@ structure Beliebig where
   neu : Nat
   /-- Beantragte Dauer in Monaten. -/
   monate : Nat
-  /-- Bisherige Jahre der Herabsetzung nach § 31 (Abs 3, auch aus früheren Dienstverhältnissen). -/
-  bisherJahre : Nat
+  /-- Bisher verbrauchte Monate der Herabsetzung nach § 31 (Abs 3, auch aus früheren Dienstverhältnissen). -/
+  bisherMonate : Nat
   /-- § 34 Abs 3: gewahrter Bruchteil eines Jahres in Monaten aus einer verkürzten Herabsetzung; 0, wenn keiner. -/
   bruchteil : Nat
   /-- Abs 4 lit a oder b. -/
@@ -129,7 +129,7 @@ def beliebig (stichtag : Datum) (b : Beliebig) : Option Wertung :=
   else
     let fest := decide (b.neu < b.bisher) && mindestens30 b.voll b.neu && decide (0 < b.monate) &&
       (decide (b.monate % 12 = 0) || decide (b.monate % 12 = b.bruchteil)) &&
-      decide (12 * b.bisherJahre + b.monate ≤ 60) && !b.ausland
+      decide (b.bisherMonate + b.monate ≤ 60) && !b.ausland
     some (Wertung.und (Wertung.ofBool fest) (Wertung.und b.keinInteresse b.verwendbar))
 
 /-! ## § 32: Betreuung eines Kindes -/
@@ -230,16 +230,20 @@ def altersteilzeit (beginn : Datum) (a : Alter) : Option Wertung :=
 `anspruch`: Anspruchsvoraussetzungen dafür erfüllt (lit b), aber nicht für die vorzeitige Alterspension wegen langer
 Versicherungsdauer (die Satz 2 aufschiebt), `regelalter` (lit c). `verlaengert`: Vereinbarung nach Abs 1a; sie endet
 nicht wegen lit b. Für die vorzeitige Alterspension wegen langer Versicherungsdauer siehe `spaetestensEnde`; wie sich Satz 2 zu
-Abs 1a verhält, sagt der Text nicht.
+Abs 1a verhält, sagt der Text nicht. `beginn`: Beginn der Altersteilzeit; `none` vor 2026 (§ 155: alte Fassung).
 @key 20000488/p32a/abs3 -/
-def endetVorzeitig (bezug anspruch regelalter verlaengert : Bool) : Bool :=
-  bezug || regelalter || (anspruch && !verlaengert)
+def endetVorzeitig (beginn : Datum) (bezug anspruch regelalter verlaengert : Bool) : Option Bool :=
+  if Datum.lt beginn ⟨2026, 1, 1⟩ then none
+  else some (bezug || regelalter || (anspruch && !verlaengert))
 
 /-- § 32a Abs 3 Satz 2: letzter Zeitpunkt des Endes, wenn die vorzeitige Alterspension wegen langer Versicherungsdauer an
-`erfuellt` offensteht und die Korridorpension an `korridor` (Lesart: der frühere Tag). -/
-def spaetestensEnde (erfuellt korridor : Datum) : Datum :=
-  let jahr := Datum.plusJahre erfuellt 1
-  if Datum.lt korridor jahr then korridor else jahr
+`erfuellt` offensteht und die Korridorpension an `korridor` (Lesart: der frühere Tag). `none` für vor 2026 begonnene
+Altersteilzeit (§ 155). -/
+def spaetestensEnde (beginn erfuellt korridor : Datum) : Option Datum :=
+  if Datum.lt beginn ⟨2026, 1, 1⟩ then none
+  else
+    let jahr := Datum.plusJahre erfuellt 1
+    some (if Datum.lt korridor jahr then korridor else jahr)
 
 /-! ## § 32b: Wiedereingliederungsteilzeit -/
 
@@ -391,7 +395,9 @@ structure Bildung where
   keinInteresse : Wertung := .offen
 
 /-- § 32d Abs 1, 3 und 6: Kann eine neue Bildungsteilzeit ab `beginn` vereinbart werden? Abs 6 stellt auf das Vereinbaren ab;
-das Modell prüft den Beginn (Lesart: Vereinbarung und Beginn fallen zusammen). Teile einer laufenden Rahmenfrist rechnet
+das Modell prüft den Beginn (Lesart: Vereinbarung und Beginn fallen zusammen). Vier Jahre ab Antritt am 1. September 2026
+lässt das Modell einen neuen Beginn ab dem 1. September 2030 zu (Lesart; bei Ende erst mit dem gleichbezeichneten Tag wäre es
+der 2. September). Teile einer laufenden Rahmenfrist rechnet
 `teileZulaessig`. `none` vor dem 1. September 2026.
 @key 20000488/p32d/abs1
 @key 20000488/p32d/abs3
@@ -496,7 +502,8 @@ def aenderungVereinbar (art : Art) (keinInteresse : Wertung) : Option Wertung :=
 
 /-! ## Sätze -/
 
-/-- Ohne Kinderbetreuungsgeld führt eine Herabsetzung unter 30 v. H. nie zu einem Anspruch. -/
+/-- Ohne Kinderbetreuungsgeld führt eine Herabsetzung unter 30 v. H. nie zu einem Anspruch (ausgewiesen: folgt aus der
+Definition). -/
 theorem tir_unter_30_nur_mit_kbg (s : Datum) (k : Kind) (w : Wertung) (hk : k.kbg = false)
     (h30 : mindestens30 k.voll k.neu = false) (h : kind s k = some w) : w = .nein := by
   unfold kind at h
@@ -507,7 +514,8 @@ theorem tir_unter_30_nur_mit_kbg (s : Datum) (k : Kind) (w : Wertung) (hk : k.kb
     simp [Wertung.und]
     <;> cases k.verwendbar <;> rfl
 
-/-- Die verlängerte Höchstdauer wird von Jahr zu Jahr kürzer und endet bei der Grundregel. -/
+/-- Die verlängerte Höchstdauer wird von Jahr zu Jahr kürzer und endet bei der Grundregel (ausgewiesen: Werte der
+Definition). -/
 theorem atz_hoechstdauer_faellt :
     hoechstdauerMonate ⟨2025, 12, 31⟩ true = none ∧ hoechstdauerMonate ⟨2026, 1, 1⟩ true = some 54 ∧
       hoechstdauerMonate ⟨2026, 12, 31⟩ true = some 54 ∧ hoechstdauerMonate ⟨2027, 1, 1⟩ true = some 48 ∧
@@ -547,7 +555,7 @@ theorem pflege_grenze :
       pflege ⟨2022, 7, 31⟩ musterPflege = none := by decide
 
 def musterBeliebig : Beliebig :=
-  { voll := 40, bisher := 40, neu := 12, monate := 12, bisherJahre := 4, bruchteil := 0, ausland := false, keinInteresse := .ja,
+  { voll := 40, bisher := 40, neu := 12, monate := 12, bisherMonate := 48, bruchteil := 0, ausland := false, keinInteresse := .ja,
     verwendbar := .ja }
 
 /-- 12 von 40 Stunden sind 30 v. H.; nach vier Jahren ist noch ein Jahr offen. -/
@@ -557,6 +565,8 @@ theorem beliebig_grenze :
       beliebig ⟨2025, 1, 1⟩ { musterBeliebig with monate := 6 } = some .nein ∧
       beliebig ⟨2025, 1, 1⟩ { musterBeliebig with monate := 6, bruchteil := 6 } = some .ja ∧
       beliebig ⟨2025, 1, 1⟩ { musterBeliebig with keinInteresse := .offen } = some .offen ∧
+      beliebig ⟨2025, 1, 1⟩ { musterBeliebig with bisherMonate := 42, bruchteil := 6, monate := 24 } = some .nein ∧
+      beliebig ⟨2025, 1, 1⟩ { musterBeliebig with bisherMonate := 42, bruchteil := 6, monate := 18 } = some .ja ∧
       beliebig ⟨2024, 12, 31⟩ musterBeliebig = none := by decide
 
 def musterKind : Kind :=
@@ -591,10 +601,14 @@ theorem atz_grenze :
       altersteilzeit ⟨2026, 3, 1⟩ { musterAlter with pensionsteilzeit := true } = some .nein := by decide
 
 theorem atz_ende :
-    endetVorzeitig false true false false = true ∧ endetVorzeitig false true false true = false ∧
-      endetVorzeitig false false true true = true ∧ endetVorzeitig false false false false = false ∧
-      spaetestensEnde ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ = ⟨2027, 1, 1⟩ ∧
-      spaetestensEnde ⟨2026, 3, 1⟩ ⟨2028, 1, 1⟩ = ⟨2027, 3, 1⟩ := by decide
+    endetVorzeitig ⟨2026, 1, 1⟩ false true false false = some true ∧
+      endetVorzeitig ⟨2026, 1, 1⟩ false true false true = some false ∧
+      endetVorzeitig ⟨2026, 1, 1⟩ false false true true = some true ∧
+      endetVorzeitig ⟨2026, 1, 1⟩ false false false false = some false ∧
+      endetVorzeitig ⟨2025, 12, 31⟩ false true false false = none ∧
+      spaetestensEnde ⟨2026, 1, 1⟩ ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ = some ⟨2027, 1, 1⟩ ∧
+      spaetestensEnde ⟨2026, 1, 1⟩ ⟨2026, 3, 1⟩ ⟨2028, 1, 1⟩ = some ⟨2027, 3, 1⟩ ∧
+      spaetestensEnde ⟨2025, 12, 31⟩ ⟨2026, 3, 1⟩ ⟨2028, 1, 1⟩ = none := by decide
 
 def musterWieder : Wiedereingliederung :=
   { voll := 40, bisher := 40, neu := 20, monate := 6, verhinderungTage := 42, dienstBeginn := ⟨2026, 1, 1⟩, unterlagen := true,

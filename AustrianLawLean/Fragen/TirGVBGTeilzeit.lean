@@ -68,7 +68,8 @@ geben? **Antwort:** Ja, beim Ausscheiden nach mindestens 40 Dienstjahren kann si
 Kinderzulage, § 65 Abs 1 G-VBG). Ob man darauf beim Ausscheiden nach 40 Jahren einen Anspruch hat, ist offen. -/
 theorem frage_tir_jubilaeum_40 :
     Zuwendungen.jubilaeumsProzent ⟨2026, 12, 1⟩ 40 true = some 100 ∧
-      Zuwendungen.jubilaeumsProzent ⟨2026, 12, 1⟩ 39 true = some 0 := by decide
+      Zuwendungen.jubilaeumsProzent ⟨2026, 12, 1⟩ 39 true = some 0 ∧
+      Zuwendungen.jubilaeumsAnspruch ⟨2026, 12, 1⟩ 40 true .nein = some .offen := by decide
 
 /-- **Frage:** Meine Tiroler Gemeinde sagt, die Jubiläumszuwendung zum 35. Dienstjubiläum sei nur eine „Kann“-Leistung. Darf sie
 sie mir einfach verweigern? **Antwort:** Nein, der Oberste Gerichtshof (8 ObA 67/12d) lässt das grundsätzlich nur zu, wenn objektive Gründe einen
