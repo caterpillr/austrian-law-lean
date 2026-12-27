@@ -112,7 +112,7 @@ example : erhaltungsbeitragGeschuldet ja ja false true = ja ∧ erhaltungsbeitra
 
 /-- **§ 10 Abs 1, 2 und 4**: Gebührt dem Eigentümer für Ableitungsgräben eine angemessene Entschädigung? Nur bei wesentlicher
     Beeinträchtigung der bestimmungsgemäßen Benützbarkeit; für die übrigen Duldungen des Abs 1 besteht kein Anspruch. Für Flächen, die
-    Zwecken mit Enteignungsrecht nach anderen Gesetzen dienen, gilt Abs 1 nicht (`none`).
+    Zwecken mit Enteignungsrecht nach anderen Gesetzen dienen, gilt Abs 1 nicht (`none`). -/
 def grabenEntschaedigung (enteignungsrechtFlaeche : Bool) (wesentlichBeeintraechtigt : Wertung) : Option Wertung :=
   if enteignungsrechtFlaeche then none else some wesentlichBeeintraechtigt
 
@@ -144,7 +144,7 @@ def zwanzigJahre : Option (Datum × Datum) → Bool
   | some (seit, bis) => !Datum.lt bis (seit.plusJahre 20)
 
 /-- **§ 40 Abs 1 Satz 2**: Darf der öffentliche Verkehr nicht ausgeschlossen werden? Bei dauernder Widmung oder zwanzigjähriger Übung, außer
-    bei Bringungsanlagen. `none` vor dem 1. 8. 2025 und für ein damals anhängiges Verfahren.
+    bei Bringungsanlagen. `none` vor dem 1. 8. 2025 und für ein damals anhängiges Verfahren. -/
 def ausschlussUnzulaessig (stichtag : Datum) (damalsAnhaengig : Bool) (s : Privatstrasse) : Option Bool :=
   if stichtag.lt geltung40 || damalsAnhaengig then none
   else some (!s.bringungsanlage && (s.dauerndGewidmet || zwanzigJahre s.uebung))

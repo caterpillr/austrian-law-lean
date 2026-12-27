@@ -92,7 +92,7 @@ def vonAmtsWegenZulaessig (verkehrsbedeutung vorteilFuerAlle : Wertung) : Wertun
 
 /-- **§ 33 Abs 3 Satz 1 und 2**: die Stimme eines Grundstücks mit mehreren Miteigentümern, die einheitlich mit `true` (Zustimmung) oder
     `false` stimmen. Sind die Stimmen verschieden und die Satzung schweigt, zählt das als Ablehnung. `none` ohne Stimmen; `satzungRegeltAnders`
-    lässt das Modell offen.
+    lässt das Modell offen. -/
 def grundstuecksStimme (satzungRegeltAnders : Bool) (stimmen : List Bool) : Option Bool :=
   if stimmen.isEmpty then none
   else if stimmen.all id then some true
