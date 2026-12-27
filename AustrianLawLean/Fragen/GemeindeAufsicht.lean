@@ -41,7 +41,7 @@ theorem steiermark_alter_beschluss :
 
 /-- **Frage:** Dieselbe Lage in Niederösterreich: Die Aufsichtsbehörde stellt 2030 fest, dass ein Beschluss von 2027 gegen ein
 Gesetz verstößt. Ist er aufzuheben?
-**Antwort:** Ja, im Modell, wenn der Beschluss keinen Bescheid und keine Verordnung zum Gegenstand hat und nicht schon
+**Antwort:** Ja, wenn der Beschluss keinen Bescheid und keine Verordnung zum Gegenstand hat und nicht schon
 vollzogen ist, während ein Dritter gutgläubig Rechte erworben hat: § 92 NÖ Gemeindeordnung sagt, dass er dann aufzuheben ist,
 und nennt an dieser Stelle keine Frist. -/
 theorem noe_alter_beschluss :
@@ -58,8 +58,8 @@ theorem steiermark_ohne_anhoerung :
 open GemeindeOrdnung.Provisorium in
 /-- **Frage:** Es ist August, und unsere burgenländische Gemeinde hat noch immer keinen Voranschlag. Regelt § 69 Bgld. GemO,
 wonach jetzt gehaushaltet wird?
-**Antwort:** Nein. § 69 regelt das erste Viertel und ein weiteres Vierteljahr; für die Zeit danach gibt das Modell „nicht
-geregelt“. -/
+**Antwort:** Nein. § 69 regelt das erste Viertel und ein weiteres Vierteljahr; zur Zeit danach sagt er
+nichts. -/
 theorem burgenland_august :
     grundlage .bgld ⟨false, false, false⟩ ⟨2027, 8, 2⟩ = some .nichtGeregelt := by decide +kernel
 
@@ -92,7 +92,7 @@ theorem burgenland_unter_haelfte :
 
 /-- **Frage:** Im niederösterreichischen Gemeinderat mit 19 Mandaten sind nach den Organwahlen nur noch 12 besetzt, also mehr als
 die Hälfte. Kann die Auflösung trotzdem Pflicht sein?
-**Antwort:** Ja. Nach § 94 NÖ Gemeindeordnung genügt es im Modell, dass weniger als zwei Drittel der Mandate besetzt sind. -/
+**Antwort:** Ja. Nach § 94 NÖ Gemeindeordnung genügt es, dass weniger als zwei Drittel der Mandate besetzt sind. -/
 theorem noe_zwei_drittel :
     NOeGO.Aufsicht.aufloesung ⟨.nein, .nein, .offen, 19, 12, true⟩ ⟨2027, 1, 4⟩ = some .muss := by decide +kernel
 

@@ -16,7 +16,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.KtnFLG.Agrargemeinschaft in
 /-- **Frage:** Sie haben in einer Kärntner Agrargemeinschaft ein an Ihren Hof gebundenes Anteilsrecht und wollen es an die
     Gemeinschaft selbst abgeben. Verlangt § 49 Abs 4 dafür einen Beschluss der Vollversammlung?
-    **Antwort:** Nein, nach dem Modell nicht: Den Beschluss verlangt § 49 Abs 4 als Voraussetzung der Bewilligung nur, wenn
+    **Antwort:** Nein. Den Beschluss verlangt § 49 Abs 4 als Voraussetzung der Bewilligung nur, wenn
     das Recht an eine bisher nicht beteiligte Liegenschaft gehen soll. Was die Satzung für den Erwerb verlangt, ist nicht
     geprüft; die übrigen Voraussetzungen und die Bewilligung der Agrarbehörde braucht es trotzdem. -/
 theorem frage_absonderung_an_gemeinschaft :
