@@ -20,6 +20,7 @@ Gesucht am 27. Dezember 2026 in der Judikatur des VwGH (Norm `FamLAG 1967 §16`)
 
 ## Auslegung
 
+* **Geltung:** Die Familienbeihilfe wird erstmals 2023 angepasst, die Einkommensgrenze erstmals 2025. Für frühere Jahre gibt das Modell `none`.
 * **Kaufmännisch runden:** Ab der Hälfte wird aufgerundet.
 * **Verweis auf die Fassung:** § 55 Abs 68 nennt § 16 „in der Fassung des Bundesgesetzes BGBl. I Nr. 11/2025“. Das Budgetbegleitgesetz 2027-2028 wollte eine andere Nummer einsetzen; laut Anmerkung im RIS war das nicht durchführbar. Das Modell versteht die Bestimmung so, dass die Anpassung in den drei Jahren entfällt.
 
@@ -40,35 +41,38 @@ open Familienbeihilfe (ausgesetzt)
 /-- Kaufmännisch runden: `zaehler / nenner` auf ein Vielfaches von `schritt`. -/
 def kaufmaennisch (schritt zaehler nenner : Nat) : Nat := (2 * zaehler + schritt * nenner) / (2 * schritt * nenner) * schritt
 
-/-- § 16 Abs 1: Der neue Monatsbetrag in Cent, auf eine Dezimalstelle (zehn Cent) gerundet. `faktorTausendstel`: 1027 heißt 1,027.
+/-- § 16 Abs 1: Der neue Monatsbetrag in Cent, auf eine Dezimalstelle (zehn Cent) gerundet. `faktorTausendstel`: 1027 heißt 1,027. `none` vor 2023.
     * @key 10008220/p16/abs1/satz1
     * @key 10008220/p16/abs1/satz2
     * @key 10008220/p16/abs1/satz3
     * @key 10008220/p55/abs68 -/
-def neuerBetragCent (jahr betragVorjahrCent faktorTausendstel : Nat) : Nat :=
-  if ausgesetzt jahr then betragVorjahrCent else kaufmaennisch 10 (betragVorjahrCent * faktorTausendstel) 1000
+def neuerBetragCent (jahr betragVorjahrCent faktorTausendstel : Nat) : Option Nat :=
+  if jahr < 2023 then none else some (if ausgesetzt jahr then betragVorjahrCent else kaufmaennisch 10 (betragVorjahrCent * faktorTausendstel) 1000)
 
-/-- § 16 Abs 1a: Die neue Einkommensgrenze für volljährige Kinder und Vollwaisen in Euro, auf volle Euro gerundet.
+/-- § 16 Abs 1a: Die neue Einkommensgrenze für volljährige Kinder und Vollwaisen in Euro, auf volle Euro gerundet. `none` vor 2025.
     * @key 10008220/p16/abs1a/satz1
     * @key 10008220/p16/abs1a/satz2
     * @key 10008220/p16/abs1a/satz3 -/
-def neueGrenzeEuro (jahr grenzeVorjahrEuro faktorTausendstel : Nat) : Nat :=
-  if ausgesetzt jahr then grenzeVorjahrEuro else kaufmaennisch 1 (grenzeVorjahrEuro * faktorTausendstel) 1000
+def neueGrenzeEuro (jahr grenzeVorjahrEuro faktorTausendstel : Nat) : Option Nat :=
+  if jahr < 2025 then none else some (if ausgesetzt jahr then grenzeVorjahrEuro else kaufmaennisch 1 (grenzeVorjahrEuro * faktorTausendstel) 1000)
 
 /-- Befund: Für 2026 bis 2028 bleibt jeder Betrag gleich, wie hoch der Faktor auch ist. -/
 theorem flag_anpassung_ausgesetzt (jahr betrag faktor : Nat) (h : 2026 ≤ jahr) (h' : jahr ≤ 2028) :
-    neuerBetragCent jahr betrag faktor = betrag ∧ neueGrenzeEuro jahr betrag faktor = betrag := by
-  simp [neuerBetragCent, neueGrenzeEuro, ausgesetzt, h, h']
+    neuerBetragCent jahr betrag faktor = some betrag ∧ neueGrenzeEuro jahr betrag faktor = some betrag := by
+  have h1 : ¬ jahr < 2023 := by omega
+  have h2 : ¬ jahr < 2025 := by omega
+  simp [neuerBetragCent, neueGrenzeEuro, ausgesetzt, h, h', h1, h2]
 
 /-- 2025 und ab 2029 wird angepasst und gerundet. Genau die Hälfte wird aufgerundet. Der Faktor 1,020 ist nur ein Beispiel. -/
 theorem flag_anpassung_rundung :
-    neuerBetragCent 2029 20040 1020 = 20440 ∧ neuerBetragCent 2029 10000 1005 = 10050 ∧ neuerBetragCent 2029 1000 1005 = 1010 ∧ neuerBetragCent 2029 1000 1004 = 1000 ∧ neuerBetragCent 2025 1000 1005 = 1010 ∧
-    neueGrenzeEuro 2029 17212 1020 = 17556 ∧ neueGrenzeEuro 2029 100 1005 = 101 ∧ neueGrenzeEuro 2029 100 1004 = 100 ∧ neueGrenzeEuro 2025 100 1005 = 101 := by
+    neuerBetragCent 2029 20040 1020 = some 20440 ∧ neuerBetragCent 2029 10000 1005 = some 10050 ∧ neuerBetragCent 2029 1000 1005 = some 1010 ∧ neuerBetragCent 2029 1000 1004 = some 1000 ∧ neuerBetragCent 2025 1000 1005 = some 1010 ∧
+    neueGrenzeEuro 2029 17212 1020 = some 17556 ∧ neueGrenzeEuro 2029 100 1005 = some 101 ∧ neueGrenzeEuro 2029 100 1004 = some 100 ∧ neueGrenzeEuro 2025 100 1005 = some 101 ∧
+    neuerBetragCent 2023 1000 1005 = some 1010 ∧ neuerBetragCent 2022 1000 1005 = none ∧ neueGrenzeEuro 2024 100 1005 = none := by
   decide
 
 /-- Befund: Wer 2025 denselben Betrag hatte, bekommt 2029 nur die Anpassung dieses einen Jahres. -/
 theorem flag_anpassung_nicht_nachgeholt (betrag f26 f27 f28 f29 : Nat) :
-    neuerBetragCent 2029 (neuerBetragCent 2028 (neuerBetragCent 2027 (neuerBetragCent 2026 betrag f26) f27) f28) f29 = neuerBetragCent 2029 betrag f29 := by
+    (((neuerBetragCent 2026 betrag f26).bind (neuerBetragCent 2027 · f27)).bind (neuerBetragCent 2028 · f28)).bind (neuerBetragCent 2029 · f29) = neuerBetragCent 2029 betrag f29 := by
   simp [neuerBetragCent, ausgesetzt]
 
 end AustrianLawLean.FLAG.Anpassung
