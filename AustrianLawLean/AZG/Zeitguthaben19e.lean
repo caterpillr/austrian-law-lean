@@ -289,6 +289,7 @@ theorem azg_abbau_freier_tag :
     wahlrechtAbs3 t muster (.kalendermonat 2027 4) .nein false false none ⟨2027, 12, 1⟩ = .nein ∧
     wahlrechtAbs3 t muster (.kalendermonat 2027 4) .offen false false none ⟨2027, 12, 1⟩ = .offen ∧
     abschnittsEnde ⟨2027, 1, 4⟩ 52 = some (Datum.mk 2027 7 4).toTag ∧
+    (fristEnde .zivilrecht (Datum.mk 2027 3 26).toTag).rechtzeitig (Datum.mk 2027 3 30).toTag = .offen ∧
     wahlrechtAbs1 t muster ⟨⟨2027, 1, 4⟩, 52, false, true, some ⟨2027, 8, 2⟩, none, false⟩ ⟨2027, 12, 1⟩ = .nein ∧
     wahlrechtAbs1 t muster ⟨⟨2027, 1, 4⟩, 52, false, true, some ⟨2027, 8, 3⟩, none, false⟩ ⟨2027, 12, 1⟩ = .ja ∧
     wahlrechtAbs1 t muster ⟨⟨2027, 1, 4⟩, 52, false, true, none, none, false⟩ ⟨2027, 10, 4⟩ = .nein ∧

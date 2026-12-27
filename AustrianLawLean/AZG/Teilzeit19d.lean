@@ -448,6 +448,7 @@ theorem azg_ausgleich_im_vierteljahr :
     zuschlagProzent ⟨2027, 1, 1⟩ Dienstplan19b.muster false .offen none [] = none ∧
     zuschlagProzent ⟨2027, 1, 1⟩ Dienstplan19b.muster false .nein (some 50) [100] = some 100 ∧
     zuschlagProzent ⟨2027, 1, 1⟩ Dienstplan19b.muster false .offen none [100] = some 100 ∧
+    zuschlagProzent ⟨2027, 1, 1⟩ Dienstplan19b.muster false .offen none [24] = none ∧
     zuschlagProzent ⟨2027, 1, 1⟩ Dienstplan19b.muster false .offen none [20] = none ∧
     zuschlagProzent ⟨2027, 1, 1⟩ Dienstplan19b.muster false .offen none [25] = some 25 ∧
     zuschlagProzent ⟨2027, 1, 1⟩ ⟨.landGemeindeOderVerband, [], []⟩ false .nein none [] = none ∧

@@ -147,3 +147,61 @@ Vorschlag: „Und auch mit zwei Wochen Vorlauf nur, wenn ...“ als Satz ergänz
 * Mehrere in den Modulen genannte Rechtssätze (u. a. RS0129111, RS0109526, RS0051784, RS0120428, RS0116830, RS0012675, RS0128165, RS0118916, RS0117229, RS0119868) und Gesetzesmaterialien.
 * Die oben genannten VwGH-Entscheidungen zu § 19d; VwGH zu §§ 19e, 19f nicht erneut gesucht.
 * Frage 7 nur per Textsuche; Modultabelle der Fragen nicht abgeglichen.
+
+## Erledigung
+
+Alle 27 Befunde gegen den Normtext geprüft. Alle trafen zu und sind eingearbeitet; keiner wurde abgelehnt. Funktionen ohne Modulangabe liegen in
+`AZG/`. Vor dem 1. September 2018 geben die Funktionen zu §§ 19c bis 19g keine Antwort (Eingangsprüfung § 19b).
+
+| Befund | Lösung | Beispiel |
+|---|---|---|
+| K1-1 | Baum fragt getrennt nach Frist, eigener Frist aus Kollektivvertrag oder Betriebsvereinbarung und Notfall (drei Bedingungen); `nachModell` variiert beide Eingaben. Bild neu. | Mitteilung eine Woche vorher, eingehaltene eigene Frist: vorher „nein“, jetzt weiter zur Interessenfrage |
+| K1-2 | „Arbeiterin oder Arbeiter in der Land- und Forstwirtschaft“, „Hausbesorgung nach dem Hausbesorgergesetz“. | Angestellte in der Landwirtschaft: vorher „gilt nicht für Sie“ |
+| K1-3 | `ruheLuftverkehr` hat die Eingaben Kollektivvertrag nach § 12 Abs 2 und weitere Maßnahmen; Zeile `@nicht-modelliert` entfällt. | 9 Stunden mit solchem KV und Maßnahmen: vorher unzulässig, jetzt verkürzt |
+| K1-4 | `pauseGenuegt`, `fahrzeitZulaessig` mit Angabe grenzüberschreitend und abweichender KV, dann `offen`. | Inlandspersonal, 10 Stunden Fahrzeit, abweichender KV: vorher `nein`, jetzt `offen` |
+| K1-5 | `einzelwochenZulaessig` verlangt `Lage` und KV-Zulassung, sonst `offen`. | 72 Stunden ohne Zulassung: vorher ja, jetzt `offen` |
+| K1-6 | §§ 19f: Fristen über `Grundlagen.Fristende` mit Regel als Parameter (§ 903 ABGB, Handlung des Arbeitgebers). | Überstunden April 2027: Ende Sonntag 31. 10., Feiertag 1. 11., also 2. 11.; am 1. und 2. 11. kein Wahlrecht, ab 3. 11. ja. Durchrechnung ab 4. 1. 2027, 52 Wochen: Festlegung am 2. 8. rechtzeitig |
+| K2-1 | Eine gemeinsame Eingangsprüfung `Dienstplan19b.gilt` in allen ergebnisfeststellenden Funktionen; reine Rechenfunktionen nennen die Voraussetzung im Kommentar. | Gemeindebedienstete: vorher 100 € Schadenersatz und 25 %, jetzt `offen`/`none` |
+| K2-2 | Mehrere Zuschläge: der höchste (Abs 3d); bei offenem Freizeitausgleich gilt ein sicherer höherer Zuschlag. | KV 50 %, anderer 100 %: vorher 50, jetzt 100 |
+| K2-3 | Ausschreibung ist Eingabe; neue Stellen vor 2024 `offen`, alles vor 1. September 2018 `offen`. Die Fassungen 2000 bis 2012 haben keinen Abs 2a; er gilt seit 1. Jänner 2016 (§ 34 Abs 30). | Frei werdende Stelle 2015: vorher `ja`, jetzt `offen` |
+| K2-4 | Antwort zur Mehrarbeit nennt den Notfall und dass wichtige Gründe auch dann zählen. | Notfall ohne Vertragsgrundlage: Pflicht `ja`; mit entgegenstehendem Grund `nein` |
+| K2-5 | Antwort und Befund nennen Kollektivvertrag mit längerer Kündigungsfrist (nur Verbrauchtes entfällt), Ausnahmen, Verfall und Verjährung. | 600 Minuten, verlängerte Frist, 200 verbraucht: 400 abzugelten; Gemeindedienst: keine Aussage |
+| K2-6 | Antwort nennt Änderungsrecht, sachlichen Grund, Interessen und Abmachung auch bei eingehaltener Frist. | Zwei Wochen Vorlauf ohne Vorbehalt: unzulässig |
+| K2-7 | Antwort nennt Überstunden mit 50 Prozent und den festgelegten Dreimonatszeitraum. | Tag mit 10 bei 8 Stunden Grenze: 120 Überstunden-Minuten |
+| K2-8 | `wahlrechtAbs3` fragt, ob Zeitausgleich gebührt; `pausenZahl` nur für verlängerte Dienste, über 32 Stunden keine Zahl. | Geld gebührt: vorher `ja`, jetzt `nein` |
+| K2-9 | `hoechstDienst` mit eigener Zulassung der weiteren Verlängerung; `ruheNach18a` mit zwei getrennten Zulassungen. | Nur die Zulassung für 8 Stunden: 6 Stunden bleiben unzulässig |
+| K3-1 | `gruppe` fragt, ob das Unternehmen dem öffentlichen Verkehr dient. | private Werksbahn: keine Einordnung |
+| K3-2 | `obusPausenOk`, `obusTagHoechst` rechnen § 18a Abs 2 über §§ 13c und 14; § 19a Abs 5 Satz 2 schließt die Zusatzruhe nach § 12a aus. Beide `@nicht-modelliert`-Zeilen entfallen. | |
+| K3-3 | Apothekereigenschaft ist Eingabe bei Überstunden, Rufbereitschaft, Vertretung und Ruheverlängerung. | |
+| K3-4 | `site/fristen.md` (neuer Dienstplan, Zeitausgleich samt 4 und 13 Wochen), `site/betraege.md` (100 €), je mit Satz im Übersichtsmodul; Tests nachgezogen. | |
+| K3-5 | Seite `site/fehler/azg-19a-abs-9-verweis-abs-8.md` (ohne Issue), beide Fassungen und BGBl. I Nr. 53/2018. | |
+| K3-6 | Ausgleich vor der Mehrarbeit `offen`; `normal = 0` keine Zahl; Randtests mit Wochenende, KV-Fällen §§ 18d, 18j, Notfall und KV-Frist im Baum. | |
+| K4-1, K4-2 | Satz berichtigt; Lesarten zu § 19a als „Wortlautfragen ohne eigenen Rechtssatz“ benannt. | |
+| K4-3 | Satz heißt `azg_teilzeit_benachteiligung`. | |
+| K4-4 | C-660/20: schlechtere Behandlung steht entgegen; die Zuschlagsantwort nennt, dass die Folge offen ist. | |
+| K4-5 | Blatt „ja“ nennt Nacht-, Sonntags- und Schutzverbote. | |
+| K4-6 | „die ersten“ Mehrarbeitsstunden als Lesart benannt. | |
+
+Nicht eingearbeitet, weil kein nummerierter Befund: längere eigene Ankündigungsfrist aus Kollektivvertrag, die bei 14 Tagen nicht eingehalten ist
+(Frage 1, „am Rand“).
+
+VwGH Ra 2020/08/0042 und Ro 2021/03/0010 zitieren nach ihren Rechtssätzen § 19d nur am Rande.
+
+### Offen
+
+* Nicht erneut geprüft: RS0129111, RS0109526, RS0051784, RS0120428, RS0116830, RS0012675, RS0128165, RS0118916, RS0117229, RS0119868.
+* Die Vorgabe von höchstens 15 Entscheidungsabrufen wurde überschritten (etwa 23, ein Suchlauf holte alle Treffer mit Text). Die
+  RIS-Abrufe insgesamt: etwa 55 bis 60 von 80.
+
+### Prüfungen
+
+Ohne Gate und ohne Vollbau. Gebaut mit `--wfail`: die geänderten Module und ihre Aufrufer. `check_sources.sh --ohne-tests`, `zitate_gate.py`,
+`hinweise.py --nur-fehler`, `stellen.py --streng`, `kernlogik.py`, `hash_gate.py`, `test_ris.py`, `test_gesetze.py`, die Übersichtstests,
+`site/build.py --check-only` (ohne Meldung zu AZG) und die Prüfungen auf doppelte Satznamen: grün.
+
+### Mutation (`-j 1`, geänderte und neue Funktionen der Rechtsmodule und des Baums)
+
+398 gültige Mutanten, im ersten Lauf 386 getötet und 12 überlebt (58 ungültig). Drei Sätze ergänzt (Zuschlag 24 Prozent, Fristende am Karfreitag,
+einzelne Wochen ab 1. Jänner 2018); sie töten vier. Die übrigen acht ändern das Ergebnis nicht: vertauschte Argumente einer symmetrischen
+Funktion (2), ein unerreichbarer Grenztag (1), Startwerte eines Höchstwerts ohne Wirkung (3), `kvKannAbweichen` und `auswaertig` sind
+dieselbe Funktion (2). Die Funktionen der Fragen wurden nicht mutiert.

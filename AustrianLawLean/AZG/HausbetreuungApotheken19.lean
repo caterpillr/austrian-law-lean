@@ -387,6 +387,7 @@ theorem azg_apotheken_zulassung :
     einzelwochenZulaessig ⟨2027, 1, 1⟩ ⟨false, .ja⟩ true [4320] = .offen ∧
     einzelwochenZulaessig ⟨2027, 1, 1⟩ ⟨true, .nein⟩ true [4320] = .offen ∧
     einzelwochenZulaessig ⟨2017, 12, 31⟩ apo true [3000] = .offen ∧
+    einzelwochenZulaessig ⟨2018, 1, 1⟩ apo true [3000] = .ja ∧
     schliesstZusatzruheAus true true = .ja ∧ schliesstZusatzruheAus true false = .offen ∧ schliesstZusatzruheAus false true = .nein ∧
     zusatzRuheSekunden4Apotheke true true .ja true [540] = some 0 ∧ zusatzRuheSekunden4Apotheke false true .ja true [540] = some 2400 ∧
     zusatzRuheSekunden4Apotheke true false .ja true [540] = none ∧ zusatzRuheMinuten5Apotheke true true .ja [540] true = some 0 ∧
