@@ -604,6 +604,9 @@ prüfbar und aussagekräftig** ist:
    * **Wort „Bestimmung“ (Haralds Entscheidung 17. 12. 2026):** Auf der Webseite heißen die gezählten Einheiten des RIS (Paragraph, Artikel,
      Anlage, Kopf „§ 0“) **Bestimmungen**, nicht „Dokumente“ (z. B. „9 528 von 269 513 Bestimmungen“); auf `gesetze.html` und `karte.html` steht einmal, was das heißt.
      Andere Bedeutungen von „Dokument“ (Vertrag, PDF, API-Dokumentation) und der Fachbegriff „Dokumentnummer“ bleiben; Code-Bezeichner (`dokumente`) auch.
+   * **Übersichtsseiten mitziehen:** Enthält ein neues Paket eine Frist, Altersgrenze, Meldepflicht oder einen Betrag, den Menschen im Alltag
+     brauchen, kommt im selben Paket die Zeile auf `site/fristen.md`, `site/altersgrenzen.md`, `site/meldepflichten.md` oder `site/betraege.md`
+     (samt Satz im Übersichtsmodul und Test `verify/test_uebersicht_*.py`). Der Paketbericht sagt, was ergänzt wurde oder warum nichts.
    * **Liste vor Text:** Eine Übersichtsseite beginnt mit höchstens zwei kurzen Absätzen, dann kommt die Liste oder Tabelle der Unterseiten.
      Erklärungen (Zählweise, Quellen, Aufbau) stehen darunter, mit einem Link dorthin in der Einleitung.
    * **Texte für interessierte Menschen (Haralds Vorgabe 23. 12. 2026):** Kurz und in Alltagssprache. Keine Werkzeuge, Dateinamen (`stand.json`),
