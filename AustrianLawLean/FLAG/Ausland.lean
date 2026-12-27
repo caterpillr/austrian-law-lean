@@ -86,7 +86,7 @@ Rechtsfolge des FLAG.
 * @nicht-modelliert 10008220/p4/abs7/satz1: Übergang des Anspruchs auf die Kinder dem Grunde nach; gerechnet wird nur die Teilung.
 * Die Prioritätsregeln der VO (EG) 883/2004 (Art. 68 Abs 1), die Durchführungsverordnung und der Unterschiedsbetrag nach Unionsrecht:
   Bei ausländischer Beihilfe aus EU, EWR oder der Schweiz antworten die Funktionen `none`.
-* Die Gleichstellung nach § 53 Abs 2 (Amtssitzabkommen), die Lage von Drittstaatsangehörigen mit Unionsrechten (§ 3).
+* Die Gleichstellung nach § 53 Abs 2 (Amtssitzabkommen), die Lage von Drittstaatsangehörigen mit Unionsrechten. Zu § 3 siehe `FLAG.Staatsbuergerschaft`.
 * Die Schweiz (Freizügigkeitsabkommen) und zwischenstaatliche Abkommen: `kindAusgeschlossen` gibt für den Aufenthalt dort `none`.
 * § 4 Abs 4 (die Ausgleichszahlung wird jährlich nach Ablauf des Kalenderjahres, oder nach Erlöschen des ausländischen
   Anspruchs, über Antrag gewährt).
