@@ -4,6 +4,7 @@ import AustrianLawLean.Wahlen.Uebersicht
 import AustrianLawLean.AlVG.Arbeitslosengeld
 import AustrianLawLean.ArbVG.WahlrechtAllaussagen
 import AustrianLawLean.ArbVG.Jugendvertretung124
+import AustrianLawLean.AZG.Nachtarbeit12a
 import AustrianLawLean.AussStrG.MinderjaehrigeImVerfahren
 import AustrianLawLean.AesthOpG.Altersgrenze
 import AustrianLawLean.BDG.Ernennung
@@ -143,7 +144,7 @@ Hunden, Bestattung und Jugendhilfe sind am 26. Dezember 2026 gegen den Stand abg
 Schulstartgeld, eigenem Antrag auf Familienbeihilfe, Online-Einwilligung, Aufenthaltstitel und Deutschnachweis sind am
 26. Dezember 2026 am RIS-Text gelesen (FLAG §§ 8 und 10, DSG § 4 `NOR40212006`, NAG §§ 19 und 21a `NOR40277981`; TMSG § 29
 `LTI40039855`). Die Zeilen zu Schilehrern, Fachhochschule und alter Abfertigung stützen sich auf die am 26. Dezember 2026 gelesenen
-Fassungen der Einzelmodule, die Zeilen zum Heimbringen durch die Polizei (§ 45 SPG, `NOR40245809`) und zum Löschen von Fingerabdrücken (§ 73 SPG, `NOR40202144`) auf die am 27. Dezember 2026 gelesenen. Die Wortlaute stehen in den jeweils importierten Modulen. Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+Fassungen der Einzelmodule, die Zeilen zum Heimbringen durch die Polizei (§ 45 SPG, `NOR40245809`) und zum Löschen von Fingerabdrücken (§ 73 SPG, `NOR40202144`) auf die am 27. Dezember 2026 gelesenen, die Zeile zur Untersuchung bei Nachtarbeit ab 50 auf § 12b Abs 1 AZG (`NOR40034220`, gelesen am 27. Dezember 2026). Die Wortlaute stehen in den jeweils importierten Modulen. Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Jede Zeile der Tabelle „Altersgrenzen“ der Webseite ist ein Wert von `Zeile`. Das Alter steht einmal (`alter`), der Zeitpunkt einmal
 (`beginn`); zu jeder Zeile beweist ein Satz, dass die Fachfunktion des jeweiligen Moduls genau an diesem Alter wechselt (`wirkt_ab`
@@ -357,6 +358,7 @@ inductive Zeile
   | eizellenDritter
   | wehrpflichtEnde
   | arbeitslos52
+  | nachtarbeitUntersuchung
   | ivfPartner
   | schwerarbeit
   | regelpensionFrauen
@@ -531,6 +533,7 @@ def alter : Zeile → Nat
   | .eizellenDritter => 45
   | .wehrpflichtEnde => 50
   | .arbeitslos52 => 50
+  | .nachtarbeitUntersuchung => 50
   | .ivfPartner => 50
   | .schwerarbeit => 60
   | .korridor => 62
@@ -632,7 +635,7 @@ def nurAlter : Zeile → Bool
   | .ungeboren | .kindergartenpflicht | .schulbeginn | .grundwehrdienstEnde | .behandlung | .schutz207b | .wehrpflicht | .schulpflichtEnde | .ausbildungspflichtEnde
   | .alkohol | .waehlenEU | .waehlenLandtag | .gemeindeWaehlen | .gemeindeWaehlbar | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
   | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte
-  | .polizeiHeimbringen | .fingerabdruckLoeschungKind | .fingerabdruckLoeschungAlter | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radKindersitz | .tretrollerAllein | .radfahrausweis | .pflegeSpital | .radAllein | .rollschuheAllein | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat => false
+  | .polizeiHeimbringen | .fingerabdruckLoeschungKind | .fingerabdruckLoeschungAlter | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radKindersitz | .tretrollerAllein | .radfahrausweis | .pflegeSpital | .radAllein | .rollschuheAllein | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .nachtarbeitUntersuchung | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat => false
   | _ => true
 
 /-- Ein Kind im Alter `n` in Ausbildung, ohne Hochschule. -/
@@ -867,7 +870,7 @@ def alleZeilen : List Zeile :=
    .motorradADirekt, .bus, .familienbeihilfeEnde, .fischereiausschussWien, .familienbeihilfeBehindert, .waffenbesitzkarte, .adoption,
    .arbeitslosUnter25, .geschworene, .sterilisation, .mitversicherungEnde, .waisenpensionEnde, .mediator, .verjaehrung,
    .studienbeihilfe, .bundespraesident, .zivildienstEnde, .grundwehrdienstEnde, .schulbeihilfe, .jungfamilieTirol, .arbeitslos39,
-   .ivfFrau, .eizellenDritter, .wehrpflichtEnde, .arbeitslos52, .ivfPartner, .schwerarbeit, .regelpensionFrauen, .abfertigungSelbstkuendigung,
+   .ivfFrau, .eizellenDritter, .wehrpflichtEnde, .arbeitslos52, .nachtarbeitUntersuchung, .ivfPartner, .schwerarbeit, .regelpensionFrauen, .abfertigungSelbstkuendigung,
    .korridor, .regelpensionMaenner, .geschworeneEnde, .beamteRuhestand, .fingerabdruckLoeschungAlter]
 
 /-- Jede Zeile steht in `alleZeilen`, und zwar genau einmal. -/
@@ -916,7 +919,7 @@ theorem anzahl_mit18 : (zeilenIn .mit18).length = 37 := by decide +kernel
 theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 24 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_ab30 : (zeilenIn .ab30).length = 20 := by decide +kernel
+theorem anzahl_ab30 : (zeilenIn .ab30).length = 21 := by decide +kernel
 
 /-- Die Abschnitte hintereinander sind genau die Tabelle: Jede Grenze steht in genau einem Abschnitt, keine fehlt, und die
 Reihenfolge bleibt. -/
@@ -945,7 +948,7 @@ def thema : Zeile → Thema
     .schischuleKaernten => .schuleAusbildung
   | .karenz | .elternteilzeit | .pflegeSpital | .pflegeKind | .leichteArbeit | .dienstvertrag | .jugendlich |
     .betriebsratWaehlen | .sozialjahr | .kinderbetreuungTirol | .berufspilot | .betriebsratWaehlbar | .jugendvertrauensrat | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .arbeitsschutzEnde |
-    .nachtruhe | .linienpilot | .mediator => .arbeit
+    .nachtruhe | .linienpilot | .mediator | .nachtarbeitUntersuchung => .arbeit
   | .radKindersitz | .tretrollerAllein | .radfahrausweis | .radAllein | .rollschuheAllein | .radhelm | .kindersitz | .ebikeHelm | .moped | .motorradA1 | .traktor | .rollerHelm |
     .aufsichtRad | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .l17 | .auto | .motorradA2 | .lkwC1 | .motorradAVorbesitz | .lkw | .motorradADirekt | .bus => .verkehr
   | .behandlung | .piercing | .tattoo | .schoenheit | .tabak | .lebendspende | .sterbeverfuegung | .keimzellspende |
@@ -1861,6 +1864,11 @@ theorem arbeitslos_dauer :
   refine ⟨fun n => ?_, fun n => ?_⟩ <;>
     simp only [AlVG.Arbeitslosengeld.bezugsdauer, vorzeiten, alter] <;>
     by_cases h40 : 40 ≤ n <;> by_cases h50 : 50 ≤ n <;> simp [h40, h50] <;> omega
+
+/-- § 12b Abs 1 AZG: Ohne zehn Jahre Nachtarbeit wird die Untersuchung genau ab 50 jährlich. -/
+theorem azg_nachtarbeit_untersuchung_ab (n : Nat) :
+    AZG.Nachtarbeit12a.untersuchungsAbstandJahre n 0 = 1 ↔ alter .nachtarbeitUntersuchung ≤ n := by
+  by_cases h : 50 ≤ n <;> simp [AZG.Nachtarbeit12a.untersuchungsAbstandJahre, alter, h]
 
 /-- § 4 Abs 4 Z 1 IVF-Fonds-Gesetz: Die Frau unter 40, der Partner unter 50 bei Beginn. -/
 theorem ivf_alter (a : IVFFondsG.Anspruch.Antrag) :
