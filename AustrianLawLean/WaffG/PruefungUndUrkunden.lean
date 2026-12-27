@@ -333,7 +333,7 @@ theorem waffg_papier_mitnehmen :
 /-- Befund: Ist das Papier weg, ersetzt es die Bestätigung über die Anzeige zwei Wochen lang. Mit einem Antrag auf Ersatz in dieser Zeit gilt sie bis zu dessen Erledigung. -/
 theorem waffg_papier_verloren :
     bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 3, 14⟩ .keiner = ja ∧ bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ .keiner = offen ∧ bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ .keiner = nein ∧ bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ (.laeuft ⟨2027, 3, 14⟩) = ja ∧ bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ (.laeuft ⟨2027, 3, 15⟩) = offen ∧ bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ (.laeuft ⟨2027, 3, 16⟩) = offen ∧
-    bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ (.erledigt ⟨2027, 3, 8⟩ ⟨2027, 6, 1⟩) = ja ∧ bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ (.erledigt ⟨2027, 3, 8⟩ ⟨2027, 6, 1⟩) = nein ∧ bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 5, 3⟩ (.erledigt ⟨2027, 4, 5⟩ ⟨2027, 6, 1⟩) = offen ∧
+    bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ (.erledigt ⟨2027, 3, 8⟩ ⟨2027, 6, 1⟩) = ja ∧ bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ (.erledigt ⟨2027, 3, 8⟩ ⟨2027, 6, 1⟩) = nein ∧ bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 5, 3⟩ (.erledigt ⟨2027, 4, 5⟩ ⟨2027, 6, 1⟩) = offen ∧ bestaetigungGilt ⟨2027, 3, 1⟩ ⟨2027, 5, 3⟩ (.erledigt ⟨2027, 3, 15⟩ ⟨2027, 6, 1⟩) = offen ∧
     Weg.verloren.ersatz = true ∧ Weg.gestohlen.ersatz = true ∧ Weg.abgeliefertOderEingezogen.ersatz = true ∧ Weg.entzogen.ersatz = false := by
   decide +kernel
 
