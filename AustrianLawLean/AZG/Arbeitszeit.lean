@@ -3,7 +3,7 @@ import AustrianLawLean.AngG.Arbeitsvertrag
 /-!
 # Normalarbeitszeit, Überstunden, Höchstgrenzen (§§ 3, 6, 9, 10 AZG)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026, Arbeitszeitgesetz (AZG) § 3 (`NOR12095918`), § 6
+Fassung: RIS, geltende Fassung am 4. Dezember 2026, Arbeitszeitgesetz (AZG, Gesetzesnummer `10008238`) § 3 (`NOR12095918`), § 6
 (`NOR40090336`), § 9 (`NOR40206201`), § 10 (`NOR40206202`), CC BY 4.0.
 
 Zitate:
@@ -88,6 +88,10 @@ nicht eingearbeitet.
 * Die andere Verteilung der Normalarbeitszeit (§§ 4 bis 5a), Gleitzeit (§ 4b), Arbeitsbereitschaft (§ 5),
   Dekadenarbeit (§ 4c), Überstundengrenzen nach § 7 (Höchstzahl im Jahr), die Zumutbarkeit nach § 6 Abs 2
   („berücksichtigungswürdige Interessen“) und Sonderbranchen (§§ 13b, 18, 19a).
+* @nicht-modelliert p3/abs2/satz1: Lohnausgleich bei der Verkürzung der Normalarbeitszeit, Regelung von 1970.
+* @nicht-modelliert p3/abs2/satz2: Akkord-, Stück- und Gedinglöhne beim Lohnausgleich von 1970.
+* @nicht-modelliert p3/abs2/satz3: Leistungsbezogene Prämien und Entgelte beim Lohnausgleich von 1970.
+* @nicht-modelliert p3/abs2/satz4: Abweichende Berechnung des Lohnausgleichs durch Kollektivvertrag.
 * Der Lohnausgleich nach § 3 Abs 2, die Berechnung des Normallohns bei Akkord (§ 10 Abs 3 Satz 2), die
   Verfallsfristen für Überstundenentgelt (RS0034408) und die Ausübung des Wahlrechts nach Abs 4 Satz 2.
 
@@ -109,7 +113,8 @@ def summe : List Nat → Nat
   | x :: xs => x + summe xs
 
 /-- § 3 Abs 1: Ist die vereinbarte Normalarbeitszeit zulässig? Wöchentlich höchstens 40 Stunden; täglich
-    höchstens 8 Stunden, soweit nicht eine andere Verteilung zulässig ist (`andereVerteilung`, §§ 4 ff). -/
+    höchstens 8 Stunden, soweit nicht eine andere Verteilung zulässig ist (`andereVerteilung`, §§ 4 ff).
+    @key p3/abs1 -/
 def normalarbeitszeitZulaessig (tn wn : Nat) (andereVerteilung : Bool) : Bool :=
   decide (wn ≤ 40) && (andereVerteilung || decide (tn ≤ 8))
 
@@ -120,16 +125,24 @@ def tagesUeberstunden (tn : Nat) : Woche → Nat
 
 /-- § 6 Abs 1: Überstunden einer Woche bei vereinbarter täglicher Normalarbeitszeit `tn` und wöchentlicher
     Normalarbeitszeit `wn`: das Größere aus den Stunden über der Tagesnormalarbeitszeit (Z 2) und den Stunden
-    über der Wochengrenze (Z 1), damit keine Stunde doppelt zählt. -/
+    über der Wochengrenze (Z 1), damit keine Stunde doppelt zählt.
+    @key p6/abs1/satz1
+    @key p6/abs1/z1
+    @key p6/abs1/z2 -/
 def ueberstunden (tn wn : Nat) (w : Woche) : Nat :=
   max (tagesUeberstunden tn w) (summe w - wn)
 
 /-- Überstundenzuschlag nach § 10 Abs 1 Z 1 und Abs 3 in Cent: 50 Prozent des Normallohns
-    (`stundenlohnCent`) für `stunden` Überstunden. -/
+    (`stundenlohnCent`) für `stunden` Überstunden.
+    @key p10/abs1/satz1
+    @key p10/abs1/z1
+    @key p10/abs3/satz1 -/
 def zuschlagCent (stundenlohnCent stunden : Nat) : Nat := stundenlohnCent * stunden * 50 / 100
 
 /-- § 10 Abs 1 Z 2 mit RS0052428: Der Zeitausgleich für `stunden` Überstunden beträgt Normalarbeitszeit
-    mit dem Zuschlag von 50 Prozent, also 90 Minuten je Überstunde. -/
+    mit dem Zuschlag von 50 Prozent, also 90 Minuten je Überstunde.
+    @key p10/abs1/z2/satz1
+    @key p10/abs1/z2/satz2 -/
 def zeitausgleichMinuten (stunden : Nat) : Nat := stunden * 90
 
 /-- Wie Überstunden abgegolten werden (§ 10 Abs 1). -/
@@ -141,7 +154,10 @@ inductive Abgeltung where
   deriving DecidableEq, Repr
 
 /-- § 10 Abs 2: Abgeltung ohne Wahlrecht des Arbeitnehmers: eine abweichende Vereinbarung geht vor, dann
-    der Kollektivvertrag, dann die Betriebsvereinbarung; ohne Regelung gilt Geld. -/
+    der Kollektivvertrag, dann die Betriebsvereinbarung; ohne Regelung gilt Geld.
+    @key p10/abs2/satz1
+    @key p10/abs2/satz2
+    @key p10/abs2/satz3 -/
 def abgeltungOhneWahl (vereinbarung kv bv : Option Abgeltung) : Abgeltung :=
   match vereinbarung with
   | some a => a
@@ -152,7 +168,8 @@ def abgeltungOhneWahl (vereinbarung kv bv : Option Abgeltung) : Abgeltung :=
       | none => .geld
 
 /-- § 10 Abs 4: Für Überstunden, die die Schwelle von zehn Stunden am Tag oder 50 Stunden in der Woche
-    überschreiten, bestimmt der Arbeitnehmer (`wahl`); sonst gilt § 10 Abs 2. -/
+    überschreiten, bestimmt der Arbeitnehmer (`wahl`); sonst gilt § 10 Abs 2.
+    @key p10/abs4/satz1 -/
 def abgeltung (ueberWahlschwelle : Bool) (wahl ohneWahl : Abgeltung) : Abgeltung :=
   if ueberWahlschwelle then wahl else ohneWahl
 
@@ -182,7 +199,9 @@ inductive Verstoss where
   deriving DecidableEq, Repr
 
 /-- § 9 Abs 1: Verstöße einer Woche gegen die Höchstgrenzen von 12 Stunden täglich und 60 Stunden
-    wöchentlich (ohne die Ausnahmen der Abs 2, 3 und 5). Leere Liste: eingehalten. -/
+    wöchentlich (ohne die Ausnahmen der Abs 2, 3 und 5). Leere Liste: eingehalten.
+    @key p9/abs1/satz1
+    @key p9/abs1/satz2 -/
 def hoechstgrenzenVerstoesse (w : Woche) : List Verstoss :=
   (if w.any (fun h => decide (12 < h)) then [Verstoss.tagesarbeitszeit] else []) ++
   (if 60 < summe w then [Verstoss.wochenarbeitszeit] else [])
@@ -193,7 +212,10 @@ def maxDurchrechnungWochen (kv26 kv52MitGruenden : Bool) : Nat :=
   if kv52MitGruenden then 52 else if kv26 then 26 else 17
 
 /-- § 9 Abs 4: Die durchschnittliche Wochenarbeitszeit der `wochen` (Wochenstunden je Woche des
-    Durchrechnungszeitraums) beträgt höchstens 48 Stunden, und der Zeitraum ist nicht länger als zulässig. -/
+    Durchrechnungszeitraums) beträgt höchstens 48 Stunden, und der Zeitraum ist nicht länger als zulässig.
+    @key p9/abs4/satz1
+    @key p9/abs4/satz2
+    @key p9/abs4/satz3 -/
 def durchschnittEingehalten (wochen : List Nat) (kv26 kv52MitGruenden : Bool) : Bool :=
   decide (wochen.length ≤ maxDurchrechnungWochen kv26 kv52MitGruenden) &&
   decide (summe wochen ≤ 48 * wochen.length)

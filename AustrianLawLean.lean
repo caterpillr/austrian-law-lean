@@ -702,7 +702,13 @@ import AustrianLawLean.AWG.Mehrweg
 import AustrianLawLean.AWG.Pfand
 import AustrianLawLean.AWG.Strafen
 import AustrianLawLean.AZG.Arbeitszeit
+import AustrianLawLean.AZG.DiagrammUeberstunden
+import AustrianLawLean.AZG.Geltungsbereich1
+import AustrianLawLean.AZG.Nachtarbeit12a
+import AustrianLawLean.AZG.Normalarbeitszeit4
+import AustrianLawLean.AZG.Ruhepausen11
 import AustrianLawLean.AZG.Ruhezeiten
+import AustrianLawLean.AZG.Ueberstunden7
 import AustrianLawLean.BAG.Aufloesung
 import AustrianLawLean.BAG.Lehrvertrag
 import AustrianLawLean.BAO.Abaenderung300
@@ -1842,6 +1848,7 @@ import AustrianLawLean.Fragen.ArbeitgebererklaerungAllaussagen
 import AustrianLawLean.Fragen.Arbeitnehmerschutz
 import AustrianLawLean.Fragen.Arbeitslosenversicherung
 import AustrianLawLean.Fragen.Arbeitsvertragscheck
+import AustrianLawLean.Fragen.ArbeitszeitImAlltag
 import AustrianLawLean.Fragen.Arzneimittel
 import AustrianLawLean.Fragen.AssoziierteAllaussagen
 import AustrianLawLean.Fragen.AStGStellen

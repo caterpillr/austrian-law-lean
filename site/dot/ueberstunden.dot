@@ -1,0 +1,27 @@
+digraph "Muss ich heute länger arbeiten? Wann darf ich Überstunden ablehnen?\nUnsicher bei einer Frage? Nachfragen, bevor Sie entscheiden." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Muss ich heute länger arbeiten? Wann darf ich Überstunden ablehnen?\nUnsicher bei einer Frage? Nachfragen, bevor Sie entscheiden."; labelloc=t; fontname="Helvetica";
+  "azg" [label="Gilt für Sie das Arbeitszeitgesetz?\n(Ab 18 Jahren. Nicht z. B. bei Landarbeit,\nim Haushalt oder mit freier Einteilung\nals leitende Person.)", URL="docs/AustrianLawLean/AZG/Ueberstunden7.html#AustrianLawLean.AZG.Ueberstunden7.pflicht", tooltip="Gilt für Sie das Arbeitszeitgesetz? (Ab 18 Jahren. Nicht z. B. bei Landarbeit, im Haushalt oder mit freier Einteilung als leitende Person.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40243238/NOR40243238.html", fillcolor="#dbe9f7"];
+  "grenze" [label="Wären es heute mehr als 12 Stunden\noder diese Woche mehr als 60?", URL="docs/AustrianLawLean/AZG/Ueberstunden7.html#AustrianLawLean.AZG.Ueberstunden7.pflicht", tooltip="Wären es heute mehr als 12 Stunden oder diese Woche mehr als 60?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40206201/NOR40206201.html", fillcolor="#f2f2f2"];
+  "schwelle" [label="Wären es heute mehr als 10 Stunden\noder diese Woche mehr als 50?", URL="docs/AustrianLawLean/AZG/Ueberstunden7.html#AustrianLawLean.AZG.Ueberstunden7.pflicht", tooltip="Wären es heute mehr als 10 Stunden oder diese Woche mehr als 50?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40206200/NOR40206200.html", fillcolor="#f2f2f2"];
+  "vereinbart" [label="Sind Sie zu Überstunden verpflichtet\n(Vertrag, Kollektivvertrag,\nBetriebsvereinbarung) oder ist im\nBetrieb ein Notfall?", URL="docs/AustrianLawLean/AZG/Ueberstunden7.html#AustrianLawLean.AZG.Ueberstunden7.pflicht", tooltip="Sind Sie zu Überstunden verpflichtet (Vertrag, Kollektivvertrag, Betriebsvereinbarung) oder ist im Betrieb ein Notfall?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40090336/NOR40090336.html", fillcolor="#f2f2f2"];
+  "grund" [label="Haben Sie einen wichtigen\npersönlichen Grund?\n(z. B. Kind abholen, Arzttermin)", URL="docs/AustrianLawLean/AZG/Ueberstunden7.html#AustrianLawLean.AZG.Ueberstunden7.pflicht", tooltip="Haben Sie einen wichtigen persönlichen Grund? (z. B. Kind abholen, Arzttermin)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40090336/NOR40090336.html", fillcolor="#f2f2f2"];
+  "b-anderes" [label="Offen.\nFür Sie gelten andere Regeln.", URL="docs/AustrianLawLean/AZG/Ueberstunden7.html#AustrianLawLean.AZG.Ueberstunden7.pflicht", tooltip="Offen. Für Sie gelten andere Regeln.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40243238/NOR40243238.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-ausnahmen" [label="Meist ist das nicht erlaubt.\nAusnahmen gibt es. Fragen Sie\nBetriebsrat oder Arbeiterkammer.", URL="docs/AustrianLawLean/AZG/Ueberstunden7.html#AustrianLawLean.AZG.Ueberstunden7.pflicht", tooltip="Meist ist das nicht erlaubt. Ausnahmen gibt es. Fragen Sie Betriebsrat oder Arbeiterkammer.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40206201/NOR40206201.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-ablehnen" [label="Nein. Sie dürfen die Überstunden\nohne Grund ablehnen. Wer deshalb\nkündigt: binnen zwei Wochen klagen.", URL="docs/AustrianLawLean/AZG/Ueberstunden7.html#AustrianLawLean.AZG.Ueberstunden7.pflicht", tooltip="Nein. Sie dürfen die Überstunden ohne Grund ablehnen. Wer deshalb kündigt: binnen zwei Wochen klagen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40206200/NOR40206200.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-keinepflicht" [label="Nein, Sie müssen nicht.\nSchauen Sie vorher in Vertrag\nund Kollektivvertrag.", URL="docs/AustrianLawLean/AZG/Ueberstunden7.html#AustrianLawLean.AZG.Ueberstunden7.pflicht", tooltip="Nein, Sie müssen nicht. Schauen Sie vorher in Vertrag und Kollektivvertrag.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40090336/NOR40090336.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-abwaegen" [label="Offen: Abwägung.\nNennen Sie Ihren Grund.\nBei Ablehnung droht Streit.", URL="docs/AustrianLawLean/AZG/Ueberstunden7.html#AustrianLawLean.AZG.Ueberstunden7.pflicht", tooltip="Offen: Abwägung. Nennen Sie Ihren Grund. Bei Ablehnung droht Streit.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40090336/NOR40090336.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-pflicht" [label="In der Regel ja, wenn sonst erlaubt\n(höchstens 20 Überstunden je Woche,\nim Schnitt 48 Stunden).", URL="docs/AustrianLawLean/AZG/Ueberstunden7.html#AustrianLawLean.AZG.Ueberstunden7.pflicht", tooltip="In der Regel ja, wenn sonst erlaubt (höchstens 20 Überstunden je Woche, im Schnitt 48 Stunden).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40090336/NOR40090336.html", fillcolor="#d0d0d0", peripheries=2];
+  "azg" -> "grenze" [label="ja"];
+  "azg" -> "b-anderes" [label="nein"];
+  "grenze" -> "b-ausnahmen" [label="ja"];
+  "grenze" -> "schwelle" [label="nein"];
+  "schwelle" -> "b-ablehnen" [label="ja"];
+  "schwelle" -> "vereinbart" [label="nein"];
+  "vereinbart" -> "grund" [label="ja"];
+  "vereinbart" -> "b-keinepflicht" [label="nein"];
+  "grund" -> "b-abwaegen" [label="ja"];
+  "grund" -> "b-pflicht" [label="nein"];
+}
