@@ -24,8 +24,10 @@ theorem frage_unter_35 : anspruch musterfall ⟨2026, 6, 2⟩ = .nein := by deci
 
 open AustrianLawLean.BBPG.Witwen in
 /-- **Frage:** Sie verdienen genau so viel wie Ihr verstorbener Ehegatte, ein Bundesbahnbeamter in Österreich (Tod 2026).
-    Beträgt Ihre Witwen- oder Witwerversorgung 40 Prozent seines Ruhegenusses?
-    **Antwort:** Ja. Bei gleichen Berechnungsgrundlagen sind es 40 Prozent; mehr eigenes Einkommen senkt den Satz. -/
+    Beträgt der Prozentsatz für Ihre Witwen- oder Witwerversorgung 40?
+    **Antwort:** Ja. Bei gleichen Berechnungsgrundlagen sind es 40 Prozent, und zwar vom Ruhegenuss oder, bei
+    Parallelrechnung, von der Gesamtpension. Erhöhung und Verminderung nach §§ 14b und 14c BB-PG sind dabei nicht
+    berücksichtigt. -/
 theorem frage_gleiches_einkommen : prozentsatz ⟨2026, 1, 1⟩ 300000 300000 = some 4000 := by decide
 
 open AustrianLawLean.BBPG.Waisen in
@@ -48,10 +50,10 @@ open AustrianLawLean.BBPG.Hinterbliebene in
 theorem frage_abfindung : abfindung 100000 = 7000000 := by decide
 
 open AustrianLawLean.BBPG.Hinterbliebene in
-/-- **Frage:** Sie sind von einem Bundesbahnbeamten in Österreich geschieden und er zahlte Ihnen 500 Euro Unterhalt. Er ist
-    gestorben, das Scheidungsurteil enthält keinen Ausspruch nach § 61 Abs 3 Ehegesetz. Kann Ihr Versorgungsbezug 900
-    Euro betragen?
-    **Antwort:** Nein. In Österreich ist er dann mit der Unterhaltsleistung begrenzt. -/
+/-- **Frage:** Sie sind von einem Bundesbahnbeamten in Österreich geschieden. Er schuldete Ihnen bei seinem Tod laut Urteil
+    500 Euro Unterhalt im Monat, und das Scheidungsurteil enthält keinen Ausspruch nach § 61 Abs 3 Ehegesetz. Kann Ihr
+    Versorgungsbezug ohne Ergänzungszulage 900 Euro betragen?
+    **Antwort:** Nein. In Österreich ist er dann mit der geschuldeten Unterhaltsleistung begrenzt. -/
 theorem frage_geschieden : fruehererBezug 90000 50000 false 20 true = 50000 := by decide
 
 open AustrianLawLean.BBPG.Hinterbliebene in
@@ -63,7 +65,7 @@ theorem frage_antrag_wochenende : beginn18 ⟨2026, 4, 10⟩ ⟨2026, 10, 12⟩ 
 
 open AustrianLawLean.BBPG.Waisen in
 /-- **Frage:** Ein Kind erhält nach seinem verstorbenen Vater, einem Bundesbahnbeamten in Österreich, die Waisenversorgung.
-    Fällt der Vater unter die Parallelrechnung (geboren 1955 bis 1975), ist der Prozentsatz dann derselbe wie sonst?
+    Fällt der Vater unter die Parallelrechnung (geboren 1955 bis 1975 und Ende 2004 im Dienst), ist der Prozentsatz dann derselbe wie sonst?
     **Antwort:** Nein. Statt 9,96 Prozent der Ruhegenussberechnungsgrundlage sind es bei einer Halbwaise 24 Prozent der
     Gesamtpension. -/
 theorem frage_waise_parallel : genussParallel 249000 false ≠ genuss 300000 false := by decide

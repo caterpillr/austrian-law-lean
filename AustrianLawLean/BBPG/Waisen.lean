@@ -26,8 +26,8 @@ Gesetzesnummer `20001457`, Fassung vom 27. Dezember 2026, RIS, CC BY 4.0. Dokume
 
 ## Geltungsbeginn
 
-Die Funktionen rechnen Tage ab dem 1. Oktober 2021 (`fassungAb`): § 16 Abs 8b (COVID-19) lief am 30. September 2021 aus.
-Davor geben sie `offen` bzw. `none`. § 17 in der Fassung von 2020 (`NOR40020688`) hatte dieselben Sätze.
+`anspruch` rechnet Tage ab dem 1. Oktober 2021 (`fassungAb`) und gibt davor `offen`: Der rückwirkende Anspruch des § 16
+Abs 8b Satz 1 (COVID-19) lief am 30. September 2021 aus. Die übrigen Funktionen sind Bausteine ohne Tag. § 17 in der Fassung von 2020 (`NOR40020688`) hatte dieselben Sätze.
 
 ## Rechtsprechung
 
@@ -97,16 +97,20 @@ def anspruch (k : Kind) (tag : Datum) : Wertung :=
 
 /-- § 16 Abs 10: Ruht der Anspruch? Nur für Ansprüche ab dem 18. Geburtstag (Abs 2 und 9). `einkuenfte`: reichen zum
 angemessenen Lebensunterhalt; `stift`: ein Stift oder Kloster kommt für den Unterhalt auf; `ehegatte`: verheiratet, und
-die Einkünfte des Ehegatten reichen. -/
-def ruht (geburt tag : Datum) (einkuenfte : Wertung) (stift : Bool) (ehegatte : Wertung) : Wertung :=
-  und (ofBool (vollendetAmAnfang geburt tag 18)) (oder einkuenfte (oder (ofBool stift) ehegatte))
+die Einkünfte des Ehegatten reichen; `nurFreiwilligendienst`: der Anspruch besteht allein nach Abs 8a, den Abs 10 nicht
+nennt. -/
+def ruht (geburt tag : Datum) (nurFreiwilligendienst : Bool) (einkuenfte : Wertung) (stift : Bool) (ehegatte : Wertung) :
+    Wertung :=
+  und (ofBool (vollendetAmAnfang geburt tag 18 && !nurFreiwilligendienst)) (oder einkuenfte (oder (ofBool stift) ehegatte))
 
 /-- § 16 Abs 3: Wird ein Studienabschnitt ernsthaft und zielstrebig betrieben? `ueberschritten` zählt Semester über der
 vorgesehenen Studienzeit dieses Abschnitts, `verlaengerung` die Semester nach Abs 5. Wurde ein früherer Abschnitt in der
-Zeit absolviert, kann ein Semester zugerechnet werden (dann `offen`). -/
-def zielstrebig (ueberschritten verlaengerung : Nat) (frueherInZeit : Bool) : Wertung :=
-  if ueberschritten ≤ 1 + verlaengerung then .ja
-  else if frueherInZeit && decide (ueberschritten ≤ 2 + verlaengerung) then .offen
+Zeit absolviert, kann ein Semester zugerechnet werden (dann `offen`). `covid`: vor der Altersgrenze begonnenes Studium, dessen
+Nachweiszeitraum sich nach Abs 8b Satz 2 um ein Semester verlängert. -/
+def zielstrebig (ueberschritten verlaengerung : Nat) (covid frueherInZeit : Bool) : Wertung :=
+  let v := verlaengerung + (if covid then 1 else 0)
+  if ueberschritten ≤ 1 + v then .ja
+  else if frueherInZeit && decide (ueberschritten ≤ 2 + v) then .offen
   else .nein
 
 /-- § 16 Abs 5: Semester Verlängerung für eine Studienbehinderung von `monate` Monaten (je volle drei Monate eines). -/
@@ -169,10 +173,12 @@ theorem anspruch_beispiele :
 
 /-- § 16 Abs 3 bis 5 und 10, § 17: Beispiele an den Grenzen. -/
 theorem weitere_beispiele :
-    ruht ⟨2004, 3, 1⟩ ⟨2022, 2, 28⟩ .ja true .ja = .nein ∧ ruht ⟨2004, 3, 1⟩ ⟨2022, 3, 1⟩ .nein true .nein = .ja ∧
-    ruht ⟨2004, 3, 1⟩ ⟨2026, 1, 1⟩ .nein false .nein = .nein ∧ ruht ⟨2004, 3, 1⟩ ⟨2026, 1, 1⟩ .offen false .nein = .offen ∧
-    zielstrebig 1 0 false = .ja ∧ zielstrebig 2 0 false = .nein ∧ zielstrebig 2 0 true = .offen ∧
-    zielstrebig 3 0 true = .nein ∧ zielstrebig 2 (verlaengerungSemester 3) false = .ja ∧
+    ruht ⟨2004, 3, 1⟩ ⟨2022, 2, 28⟩ false .ja true .ja = .nein ∧ ruht ⟨2004, 3, 1⟩ ⟨2022, 3, 1⟩ false .nein true .nein = .ja ∧
+    ruht ⟨2004, 3, 1⟩ ⟨2026, 1, 1⟩ false .nein false .nein = .nein ∧ ruht ⟨2004, 3, 1⟩ ⟨2026, 1, 1⟩ false .offen false .nein = .offen ∧
+    ruht ⟨2004, 3, 1⟩ ⟨2026, 1, 1⟩ true .ja false .nein = .nein ∧
+    zielstrebig 1 0 false false = .ja ∧ zielstrebig 2 0 false false = .nein ∧ zielstrebig 2 0 false true = .offen ∧
+    zielstrebig 3 0 false true = .nein ∧ zielstrebig 2 (verlaengerungSemester 3) false false = .ja ∧
+    zielstrebig 2 0 true false = .ja ∧
     verlaengerungSemester 2 = 0 ∧ studiennachweis false 7 15 = false ∧ studiennachweis false 8 0 = true ∧
     studiennachweis false 0 16 = true ∧ studiennachweis true 0 0 = true ∧
     genuss 300000 false = 29880 ∧ genuss 300000 true = 74700 ∧ genussParallel 249000 false = 59760 ∧
