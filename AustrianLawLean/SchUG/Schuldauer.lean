@@ -91,7 +91,7 @@ def hoechstdauer (stufen : Nat) (verlaengert : Bool) : Option Nat :=
 def verlaengerungMoeglich (stufen : Nat) (ansuchen : Bool) (grund : Wertung) : Wertung :=
   und (ofBool (ansuchen && decide (3 ≤ stufen))) grund
 
-/-- § 32 Abs 5 und 6, § 33 Abs 2 lit d: Darf der Schüler weiter in die Schule gehen? `jahre`: Schuljahre seit der ersten Stufe, das laufende eingerechnet. `naechsteStufe`: die Stufe, die er als Nächstes besuchen würde. Er darf nicht, wenn er den Abschluss auch ohne weiteres Wiederholen nicht mehr in der Höchstdauer schafft.
+/-- § 32 Abs 5 und 6, § 33 Abs 2 lit d: Darf der Schüler weiter in die Schule gehen? `jahre`: Schuljahre seit der ersten Stufe, das laufende eingerechnet. `naechsteStufe`: die Stufe, die er als Nächstes besuchen würde. Er darf nicht, wenn er den Abschluss auch ohne weiteres Wiederholen nicht mehr in der Höchstdauer schafft. Die eigene Grenze für die erste Stufe rechnet `ersteStufeNochmals`.
     * @key 10009600/p33/abs2/litd -/
 def darfWeiter (stufen : Nat) (verlaengert : Bool) (jahre naechsteStufe : Nat) : Option Bool :=
   (hoechstdauer stufen verlaengert).map fun h => decide (jahre + (stufen + 1 - naechsteStufe) ≤ h)
@@ -191,8 +191,8 @@ theorem hoechstdauer_je_schule :
 theorem sechstes_jahr_vierte_stufe :
     darfWeiter 5 false 6 4 = some false ∧ darfWeiter 5 false 6 5 = some true ∧ darfWeiter 5 true 6 4 = some true ∧ darfWeiter 5 false 5 4 = some true := by decide
 
-/-- **Wer einmal wiederholt, kann es immer noch schaffen.** Bei vier bis neun Stufen darf man zweimal wiederholen: Nach `s` Stufen und einem Jahr Verlust ist ein weiterer Versuch in derselben Stufe erlaubt, nach zwei Jahren Verlust nicht. -/
-theorem zweimal_wiederholen (n s : Nat) (hn : 4 ≤ n ∧ n ≤ 9) (hs : s ≤ n) :
+/-- **Wer einmal wiederholt, kann es immer noch schaffen.** Bei vier bis neun Stufen darf man zweimal wiederholen: Nach `s` Stufen und einem Jahr Verlust ist ein weiterer Versuch in derselben Stufe erlaubt, nach zwei Jahren Verlust nicht. Für die erste Stufe gilt das nicht, dort sind höchstens zwei Jahre erlaubt. -/
+theorem zweimal_wiederholen (n s : Nat) (hn : 4 ≤ n ∧ n ≤ 9) (hs : 2 ≤ s ∧ s ≤ n) :
     darfWeiter n false (s + 1) s = some true ∧ darfWeiter n false (s + 2) s = some false := by
   have h1 : ¬ (1 ≤ n ∧ n ≤ 3) := by omega
   simp only [darfWeiter, hoechstdauer, h1, hn, Bool.false_and, ite_false, Option.map]

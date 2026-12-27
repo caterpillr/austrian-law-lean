@@ -127,13 +127,13 @@ dort § 25 Abs 5 SchUG: Aufsteigen trotz „Nicht genügend“ im höheren Nivea
 
 ## Nicht modelliert
 
-* Die semestrierte Oberstufe (§ 25 Abs 10 und 11, ab der 10. Schulstufe von AHS und BMHS), die 1. und 2.
-  Schulstufe (Abs 3), Sonderschulen (Abs 4, 5a, 5b, 6), leistungsdifferenzierte Pflichtgegenstände (Abs 5),
-  Deutschförderklassen und -kurse (Abs 5c, 5d), Pflichtpraktika (Abs 8), Auslandsaufenthalt (Abs 9). Das
-  Modell gibt hier `ausserhalbDesModells` zurück und sagt nicht „berechtigt“ oder „nicht berechtigt“.
+* Die semestrierte Oberstufe, die 1. und 2. Schulstufe, Sonderschulen, Leistungsniveaus, Deutschförderung, Pflichtpraktikum
+  und Schulbesuch im Ausland (§ 25 Abs 3 bis 11): Das rechnet `SchUG.AufsteigenSonderfaelle`. `aufsteigen` gibt hier
+  `ausserhalbDesModells` zurück und sagt nicht „berechtigt“ oder „nicht berechtigt“.
 * Die Wiederholungsprüfung beim Übertritt in eine andere Schulart, in Freigegenständen, mit Leistungsniveaus und ihre
   Termine (§ 23 Abs 1a bis 4): Das rechnet `SchUG.Wiederholungspruefung`.
-* Höchstdauer des Schulbesuches (§ 32) und Beendigung des Schulbesuchs (§ 33): nur als Parameter.
+* Höchstdauer des Schulbesuches (§ 32) und Beendigung des Schulbesuchs (§ 33): hier nur als Parameter, gerechnet in
+  `SchUG.Schuldauer`. Überspringen und freiwillig wiederholen (§§ 26, 27 Abs 2): `SchUG.Wiederholen`.
 * Die Leistungsbeurteilung (§§ 18, 20): Noten sind hier Eingabe, siehe `SchUG.Noten` und `SchUG.Jahresbeurteilung`. Wen die
   Schule bei einer Frühwarnung verständigt (§ 19 Abs 3a), rechnet `SchUG.Zeugnisse`.
 
@@ -389,19 +389,6 @@ def wiederholung (a : Aufstieg) (hoechstdauerUeberschritten : Bool) : Wiederholu
   | .ausserhalbDesModells => .ausserhalbDesModells
   | _ => .nichtErforderlich
 
-/-- § 27 Abs 2 und 3: Freiwillige Wiederholung bei Berechtigung zum Aufsteigen: auf Ansuchen,
-    mit Bewilligung der Klassenkonferenz (Ermessen, Parameter), nur einmal im Bildungsgang, nicht in der
-    letzten Stufe einer Schulart und nicht bei Überschreiten der Höchstdauer. -/
-def freiwilligeWiederholung (berechtigtAufzusteigen antrag bewilligt bereitsEinmalFreiwillig
-    letzteStufe hoechstdauerUeberschritten : Bool) : Bool :=
-  berechtigtAufzusteigen && antrag && bewilligt && !bereitsEinmalFreiwillig && !letzteStufe &&
-    !hoechstdauerUeberschritten
-
-/-- Befund: Wer schon einmal freiwillig wiederholt hat, darf es kein zweites Mal. -/
-theorem freiwillig_nur_einmal (a b c d e : Bool) :
-    freiwilligeWiederholung a b c true d e = false := by
-  simp [freiwilligeWiederholung]
-
 /-! ## Beispiele (Nicht-Leerheit) -/
 
 /-- Ein Jahreszeugnis einer AHS (9. Schulstufe) mit lauter Genügend. -/
@@ -454,17 +441,19 @@ theorem abs2_voraussetzungen :
       { name := "Musik", note := none }] true = .nichtBerechtigt := by
   decide
 
-/-- Wiederholen: Wer nicht aufsteigen darf, darf wiederholen, außer bei Überschreiten der Höchstdauer;
-    freiwillig nur mit Bewilligung. -/
+/-- Wiederholen: Wer nicht aufsteigen darf, darf wiederholen, außer bei Überschreiten der Höchstdauer. Freiwillig wiederholen
+    rechnet `SchUG.Wiederholen`. -/
 theorem wiederholen_beispiele :
     wiederholung .nichtBerechtigt false = .darfWiederholen ∧
     wiederholung .nichtBerechtigt true = .verbotenHoechstdauer ∧
     wiederholung .erfolgreich false = .nichtErforderlich ∧
-    wiederholung .ausserhalbDesModells false = .ausserhalbDesModells ∧
-    freiwilligeWiederholung true true true false false false = true ∧
-    freiwilligeWiederholung true true false false false false = false ∧
-    freiwilligeWiederholung false true true false false false = false ∧
-    freiwilligeWiederholung true true true false true false = false := by
+    wiederholung .ausserhalbDesModells false = .ausserhalbDesModells := by
   decide
+
+example : [Note.sehrGut, .gut, .befriedigend, .genuegend, .nichtGenuegend].map Note.wert = [1, 2, 3, 4, 5] ∧
+    [Schulform.grundschule, .sekundar, .semestrierteOberstufe, .andere].map Schulform.gedeckt = [true, true, false, false] ∧
+    [Aufstieg.erfolgreich, .berechtigtTrotzNGWiederholer, .berechtigtMitEinemNG, .nichtBerechtigt, .ausserhalbDesModells].map Aufstieg.berechtigt? =
+      [some true, some true, some true, some false, none] ∧
+    aufsteigenMitVerfahren true ahs einFuenfer true = .berechtigtMitEinemNG ∧ aufsteigenMitVerfahren true ahs einFuenfer false = .nichtBerechtigt := by decide
 
 end AustrianLawLean.SchUG.Aufsteigen

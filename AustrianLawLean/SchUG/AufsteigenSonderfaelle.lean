@@ -27,7 +27,7 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 
 * **Zwei negative Beurteilungen ein zweites Mal (Abs 10 Z 2):** Das Gesetz verlangt nur den „Hinweis auf die einmalige Möglichkeit“. Dass es kein zweites Mal geht, steht nicht ausdrücklich da: `offen`.
 * **Zwei Schulstufen nebeneinander (Abs 11):** Der Text sagt „oder der vorangegangenen Schulstufe“. Liest man beide Stufen zusammen, gilt die Grenze für alle offenen Beurteilungen. Passt jede Stufe für sich, aber nicht beide zusammen, ist es `offen`.
-* **Nicht genügend im höheren Niveau und in einem weiteren Fach (Abs 5):** Ob das zweite „Nicht genügend“ dann allein nach Abs 1 und 2 zu beurteilen ist, sagt das Gesetz nicht: `offen`, wenn es allein nicht schaden würde.
+* **Nicht genügend im höheren Niveau und in einem weiteren Fach (Abs 5):** Ob das zweite „Nicht genügend“ dann allein nach Abs 1 und 2 zu beurteilen ist, sagt das Gesetz nicht: `offen`, wenn es allein nicht schaden würde. Mit zwei „Nicht genügend“ in anderen Fächern liest das Modell den Absatz nicht als Freibrief: `nein`.
 * **Abs 5c und 5d:** Bei Deutschförderung gilt Abs 3 nicht. Wer in der Volksschule in einer Deutschförderklasse war, steigt daher nicht von selbst auf.
 
 ## Nicht modelliert
