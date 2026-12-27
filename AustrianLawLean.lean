@@ -934,7 +934,10 @@ import AustrianLawLean.BgldSHG.Ansprueche
 import AustrianLawLean.BgldSHG.Ersatz
 import AustrianLawLean.BgldStrG.Anrainer
 import AustrianLawLean.BgldStrG.Bauabstand
+import AustrianLawLean.BgldStrG.Baulast
+import AustrianLawLean.BgldStrG.Benuetzung
 import AustrianLawLean.BgldStrG.Enteignung
+import AustrianLawLean.BgldStrG.Gueterweg
 import AustrianLawLean.BgldVergRSG.Gebuehren
 import AustrianLawLean.BgldVergRSG.Nachpruefung
 import AustrianLawLean.BgldWFG.Grundsaetze
@@ -2462,6 +2465,7 @@ import AustrianLawLean.Fragen.Strafvollzug
 import AustrianLawLean.Fragen.Strassen
 import AustrianLawLean.Fragen.StrassenAnrainerOst
 import AustrianLawLean.Fragen.StrassenEnteignung
+import AustrianLawLean.Fragen.StrassengesetzeRest
 import AustrianLawLean.Fragen.StrassenKtnVbg
 import AustrianLawLean.Fragen.StrassenPflichten
 import AustrianLawLean.Fragen.StrassenRest
@@ -3972,6 +3976,8 @@ import AustrianLawLean.NOeSHAG.Ruhen
 import AustrianLawLean.NOeStrG.Anrainer
 import AustrianLawLean.NOeStrG.Bauabstand
 import AustrianLawLean.NOeStrG.Enteignung
+import AustrianLawLean.NOeStrG.Kosten
+import AustrianLawLean.NOeStrG.Sondernutzung
 import AustrianLawLean.NOeVAG.Anzeige
 import AustrianLawLean.NOeVAG.Betrieb
 import AustrianLawLean.NOeVAG.Geltung
@@ -4335,7 +4341,9 @@ import AustrianLawLean.SbgSSchG.Schischulbewilligung
 import AustrianLawLean.SbgSSchG.Strafen
 import AustrianLawLean.SbgStrG.Anrainer
 import AustrianLawLean.SbgStrG.Bauabstand
+import AustrianLawLean.SbgStrG.Benuetzung
 import AustrianLawLean.SbgStrG.Enteignung
+import AustrianLawLean.SbgStrG.Genossenschaft
 import AustrianLawLean.SbgVAG.Anmeldung
 import AustrianLawLean.SbgVAG.Bewilligung
 import AustrianLawLean.SbgVAG.Staetten
@@ -4758,7 +4766,9 @@ import AustrianLawLean.StmkSG.Pflichten
 import AustrianLawLean.StmkSG.Sammlung
 import AustrianLawLean.StmkStrG.Anrainer
 import AustrianLawLean.StmkStrG.Bauabstand
+import AustrianLawLean.StmkStrG.Beitraege
 import AustrianLawLean.StmkStrG.Enteignung
+import AustrianLawLean.StmkStrG.Kosten
 import AustrianLawLean.StmkStrG.Pflichten
 import AustrianLawLean.StmkStrG.Strafen
 import AustrianLawLean.StmkTanzG.Betrieb

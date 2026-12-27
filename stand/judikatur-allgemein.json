@@ -3171,6 +3171,14 @@
       "dateien": [
         "AustrianLawLean/BgldGO/Aufsicht.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LStG Slbg 1972 §40",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SbgStrG/Benuetzung.lean"
+      ]
     }
   ]
 }
