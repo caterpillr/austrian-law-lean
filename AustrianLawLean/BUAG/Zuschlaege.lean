@@ -57,7 +57,7 @@ structure Zeitraum where
   deriving DecidableEq, Repr
 
 /-- Liegt `z` nicht vor dem Monat `m` des Jahres `j`? -/
-def ab (z : Zeitraum) (j m : Nat) : Bool := j < z.jahr || (z.jahr == j && m ≤ z.monat)
+def giltAb (z : Zeitraum) (j m : Nat) : Bool := j < z.jahr || (z.jahr == j && m ≤ z.monat)
 
 /-- § 13k Abs 1, § 13o Abs 1: April bis November. -/
 def sommer (z : Zeitraum) : Bool := 4 ≤ z.monat && z.monat ≤ 11
@@ -75,25 +75,25 @@ def wochenzuschlag (hundertstel stundenlohnCent eigene uebrige geleistet : Nat) 
 
 /-- § 13k Abs 4, Verordnung § 4: Zuschlag je Anwartschaftswoche für die Winterfeiertage: 1,3 mal 1,2 mal Stundenlohn (= 156/100), bei Teilzeit anteilig, von April bis November, sonst 0; `none` vor Dezember 2020 oder ohne Stundenzahl der übrigen. -/
 def feiertagszuschlagCent (z : Zeitraum) (stundenlohnCent eigene uebrige geleistet : Nat) : Option Nat :=
-  if !ab z 2020 12 || uebrige = 0 then none
+  if !giltAb z 2020 12 || uebrige = 0 then none
   else some (if sommer z then wochenzuschlag 156 stundenlohnCent eigene uebrige geleistet else 0)
 
 /-- § 13o Abs 1: Zuschlag je Beschäftigungswoche für das Überbrückungsgeld in Cent, `eigene` und `uebrige` Wochenstunden (Vollzeit: beide gleich), `geleistet` die tatsächlich geleisteten Wochenstunden; 1,5 (April bis November) oder 0,4 mal Stundenlohn;
     Zeiten des Urlaubs tragen keinen Zuschlag des Arbeitgebers. `none` vor April 2021 oder ohne Stundenzahl der übrigen. -/
 def ueberbrueckungsZuschlagCent (z : Zeitraum) (stundenlohnCent eigene uebrige geleistet : Nat) (urlaub : Bool) : Option Nat :=
-  if !ab z 2021 4 || uebrige = 0 then none
+  if !giltAb z 2021 4 || uebrige = 0 then none
   else some (if urlaub then 0 else wochenzuschlag (if sommer z then 150 else 40) stundenlohnCent eigene uebrige geleistet)
 
 /-- Verordnung § 3a Abs 1: Zuschlag je Anwartschaftswoche für den Schichturlaub: 2,8 mal 1,2 mal Stundenlohn (= 336/100), bei Teilzeit anteilig; `none` vor 2015. -/
 def schichtzuschlagCent (z : Zeitraum) (stundenlohnCent eigene uebrige geleistet : Nat) : Option Nat :=
-  if !ab z 2015 1 || uebrige = 0 then none else some (wochenzuschlag 336 stundenlohnCent eigene uebrige geleistet)
+  if !giltAb z 2015 1 || uebrige = 0 then none else some (wochenzuschlag 336 stundenlohnCent eigene uebrige geleistet)
 
 /-- Verordnung § 5: Zuschlag je Beschäftigungswoche für die Abfertigung: 1,5 mal 1,2 mal Stundenlohn (= 180/100), bei Teilzeit anteilig; `none` vor 2022. -/
 def abfertigungszuschlagCent (z : Zeitraum) (stundenlohnCent eigene uebrige geleistet : Nat) : Option Nat :=
-  if !ab z 2022 1 || uebrige = 0 then none else some (wochenzuschlag 180 stundenlohnCent eigene uebrige geleistet)
+  if !giltAb z 2022 1 || uebrige = 0 then none else some (wochenzuschlag 180 stundenlohnCent eigene uebrige geleistet)
 
 /-- Befund (§ 13k Abs 1): Von Dezember bis März gibt es keinen Zuschlag für die Winterfeiertage. -/
-theorem winter_kein_feiertagszuschlag (z : Zeitraum) (s e u g : Nat) (h : ab z 2020 12 = true) (hw : sommer z = false) (hu : u ≠ 0) :
+theorem winter_kein_feiertagszuschlag (z : Zeitraum) (s e u g : Nat) (h : giltAb z 2020 12 = true) (hw : sommer z = false) (hu : u ≠ 0) :
     feiertagszuschlagCent z s e u g = some 0 := by
   simp [feiertagszuschlagCent, h, hw, hu]
 

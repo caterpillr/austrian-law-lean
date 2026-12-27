@@ -79,9 +79,12 @@ structure Rahmen where
   uebertretungen : Nat
   deriving DecidableEq, Repr
 
+/-- Der erste Tattag, für den das Modell antwortet. -/
+def giltAb : Datum := ⟨2017, 1, 1⟩
+
 /-- § 32 Abs 1, 2 und 4: Der Rahmen für `tat` am Tattag `tag` mit `arbeitnehmer` betroffenen Arbeitnehmern. `none`, wenn die modellierte Fassung nicht gilt (auch: `lsdbg` vor dem 1. April 2021, als Abs 4 noch auf §§ 7b Abs 8 und 7i AVRAG verwies), oder `some ⟨0, 0, 0⟩`, wenn die Tat wegen einer gerichtlichen Strafbarkeit oder §§ 26 bis 29 LSD-BG nicht nach § 32 strafbar ist. -/
 def strafrahmen (tag : Datum) (tat : Tat) (wiederholung gerichtlich lsdbg : Bool) (arbeitnehmer : Nat) : Option Rahmen :=
-  if tag.jahr < 2017 then none
+  if AustrianLawLean.Grundlagen.Datum.lt tag giltAb then none
   else if tat = .weitereUnterlagen ∧ AustrianLawLean.Grundlagen.Datum.le tag ⟨2026, 9, 1⟩ then none
   else if lsdbg && AustrianLawLean.Grundlagen.Datum.lt tag ⟨2021, 4, 1⟩ then none
   else if gerichtlich || lsdbg then some ⟨0, 0, 0⟩
@@ -97,12 +100,12 @@ theorem wiederholung_doppelt (tag : Datum) (t : Tat) (g l : Bool) (n : Nat) (a b
 
 /-- § 32 Abs 1 Satz 2: Bei Meldepflichten und Lohnaufzeichnungen wird je Arbeitnehmer bestraft. -/
 theorem je_arbeitnehmer (n : Nat) : (strafrahmen ⟨2026, 10, 1⟩ .meldung22 false false false n).map (·.uebertretungen) = some n := by
-  simp [strafrahmen, jeArbeitnehmer]
+  simp [strafrahmen, jeArbeitnehmer, giltAb, AustrianLawLean.Grundlagen.Datum.lt]
 
 /-- Die übrigen Tatbestände zählen einmal. -/
 theorem sonst_einmal (t : Tat) (h : jeArbeitnehmer t = false) (n : Nat) :
     (strafrahmen ⟨2026, 10, 1⟩ t false false false n).map (·.uebertretungen) = some 1 := by
-  cases t <;> simp [strafrahmen, jeArbeitnehmer, AustrianLawLean.Grundlagen.Datum.le] at h ⊢
+  cases t <;> simp [strafrahmen, jeArbeitnehmer, giltAb, AustrianLawLean.Grundlagen.Datum.le, AustrianLawLean.Grundlagen.Datum.lt] at h ⊢
 
 /-- Beispiele (Nicht-Leerheit und Grenzen): Fünf nicht gemeldete Arbeitnehmer sind fünf Übertretungen mit je 1 000 bis 10 000 Euro; vor 2017 keine Antwort; die neue Z 2 gilt erst für Tattage nach dem 1. September 2026; neben einer LSD-BG-Übertretung oder einer gerichtlich strafbaren Handlung entfällt die Strafe nach § 32. -/
 theorem beispiel_strafen :
