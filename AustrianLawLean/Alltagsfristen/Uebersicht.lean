@@ -49,6 +49,7 @@ import AustrianLawLean.VKG.Meldungen
 import AustrianLawLean.EheG.Aufteilung
 import AustrianLawLean.SPG.Betretungsverbot
 import AustrianLawLean.UStG.Veranlagung
+import AustrianLawLean.FSG.Mehrphasen4a
 
 /-!
 # Fristen im Alltag: die Zeilen der Übersichtsseite
@@ -130,6 +131,9 @@ inductive Zeile
   | abschleppen
   | steuerNachzahlung
   | finanzAufhebung
+  | nachschulung
+  | zweitePhaseB
+  | zweitePhaseMotorrad
   | zahlungsbefehl
   | klagebeantwortung
   | versaeumungWiderspruch
@@ -242,6 +246,9 @@ def dauer : Zeile → Dauer
   | .abschleppen => .monate 6
   | .steuerNachzahlung => .monate 1
   | .finanzAufhebung => .jahre 1
+  | .nachschulung => .monate 4
+  | .zweitePhaseB => .monate 12
+  | .zweitePhaseMotorrad => .monate 14
   | .versaeumungWiderspruch => .tage 14
   | .exekutionEinspruch => .tage 14
   | .exekutionRekurs => .tage 14
@@ -325,6 +332,8 @@ inductive Beginn
   | geschaeftsjahrEnde
   | rechtskraft
   | aufforderungAbholen
+  | anordnungNachschulung
+  | erteilung
   | aufforderungPraemie
   | mahnung
   | ablehnung
@@ -375,6 +384,8 @@ def beginn : Zeile → Beginn
   | .abschleppen => .aufforderungAbholen
   | .steuerNachzahlung => .bekanntgabe
   | .finanzAufhebung => .bekanntgabe
+  | .nachschulung => .anordnungNachschulung
+  | .zweitePhaseB | .zweitePhaseMotorrad => .erteilung
   | .versaeumungWiderspruch => .zustellung
   | .exekutionEinspruch => .zustellung
   | .exekutionRekurs => .zustellung
@@ -425,9 +436,15 @@ def frei : Zeile → Frei
   | .geldstrafeZahlen | .steuerNachzahlung | .finanzAufhebung => .auchHeiligabend
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
   | .betretungsverbot => .keine
-  | .lenkerauskunft | .abschleppen | .karenzMelden | .papamonat => .offen
+  | .lenkerauskunft | .abschleppen | .karenzMelden | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
+
+/-- Führerschein: Nachschulung und zweite Ausbildungsphase rechnen mit der Dauer der Tabelle. -/
+theorem wirkt_fuehrerschein (k : Grundlagen.Fristende.Fristkalender) (a e t : Datum) :
+    FSG.Probezeit4.nachschulungRechtzeitig k a t = Grundlagen.MaterielleFrist.inFristVerschiebungOffen k ((dauer .nachschulung).ab a) t ∧
+    FSG.Mehrphasen4a.stichtag .b e = (dauer .zweitePhaseB).ab e ∧ FSG.Mehrphasen4a.stichtag .motorrad e = (dauer .zweitePhaseMotorrad).ab e := by
+  exact ⟨rfl, rfl, rfl⟩
 
 /-- Verwaltung: die Funktionen verwenden die Dauer der Tabelle (für Ausfertigung und Übergabe nach dem 30. April 2020;
     zum Frühjahr 2020 siehe `VStG.Strafverfahren`). -/

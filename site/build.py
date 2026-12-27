@@ -280,6 +280,7 @@ DIAGRAMM_SEITEN = [
     ("site/sonntagsarbeit-diagramm.md", "diagramme/sonntagsarbeit.html"),
     ("site/ueberstunden-diagramm.md", "diagramme/ueberstunden.html"),
     ("site/amsteuer-diagramm.md", "diagramme/amsteuer.html"),
+    ("site/probefuehrerschein-diagramm.md", "diagramme/probefuehrerschein.html"),
     ("site/dienstplan-diagramm.md", "diagramme/dienstplan.html"),
     ("site/krank-im-urlaub-diagramm.md", "diagramme/krank-im-urlaub.html"),
     ("site/fingerabdruecke-diagramm.md", "diagramme/fingerabdruecke.html"),
@@ -2029,7 +2030,7 @@ FRAGEN_GRUPPE = {
     "Verkehrszeichen": 6,  # AustrianLawLean/Fragen/Verkehrszeichen.lean
     "RadUndFuss": 6,  # AustrianLawLean/Fragen/RadUndFuss.lean
     "StrasseUndStrafe": 6,  # AustrianLawLean/Fragen/StrasseUndStrafe.lean
-    "Unfall": 6, "Fahrregeln": 6, "Parken": 6, "HaltenParkenAllgemein": 6, "Lenkberechtigung": 6, "Vormerkungen": 6, "FuehrerscheinKlassen": 6, "Fahrpruefung": 6, "Geschwindigkeit": 6, "Gleichheit": 7,
+    "Unfall": 6, "Fahrregeln": 6, "Parken": 6, "HaltenParkenAllgemein": 6, "Lenkberechtigung": 6, "Vormerkungen": 6, "FuehrerscheinKlassen": 6, "ProbefuehrerscheinMehrphasen": 6, "Fahrpruefung": 6, "Geschwindigkeit": 6, "Gleichheit": 7,
     "Pflichten": 4, "FischereiLaender": 4, "FischereiVertiefung": 4, "FischereiReviere": 4, "Baumschutz": 3, "Wohnbaufoerderung": 3, "WohnbaufoerderungLaender": 3, "Grundverkehr4": 3, "GrundverkehrAuslaender": 3, "GrundverkehrVerfahren": 3, "Wetten": 6, "Bausparen": 4, "JagdLaender": 4, "Bestattung": 1, "BestattungLaender": 1, "BestattungRest": 1, "VerwaltungspraxisWohnung": 5, "VerwaltungspraxisWertpapiere": 5, "VerwaltungspraxisWegzug": 5,
     "WettenBewilligung": 6,  # AustrianLawLean/Fragen/WettenBewilligung.lean
     "BestattungUebersicht": 1,  # AustrianLawLean/Fragen/BestattungUebersicht.lean

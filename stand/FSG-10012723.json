@@ -56,6 +56,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/FSG/Probezeit4.lean",
         "AustrianLawLean/FSG/Vormerksystem.lean",
         "AustrianLawLean/FSG/VormerksystemAllaussagen.lean",
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
@@ -194,6 +195,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/FSG/Geltung1.lean",
         "AustrianLawLean/FSG/Klassen.lean"
       ]
     },
@@ -207,6 +209,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/FSG/Anhaenger2.lean",
         "AustrianLawLean/FSG/Klassen.lean",
         "AustrianLawLean/FSG/KlassenAllaussagen.lean"
       ]
@@ -221,6 +224,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/FSG/Anhaenger2.lean",
         "AustrianLawLean/FSG/Erteilung.lean",
         "AustrianLawLean/Faelle/FuehrerscheinNachKrankheit.lean"
       ]
@@ -359,6 +363,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/FSG/Probezeit4.lean",
         "AustrianLawLean/FSG/Vormerksystem.lean"
       ]
     },
@@ -387,6 +392,45 @@
       ],
       "notiz": "Außer Kraft (14. 3. bis 31. 12. 2020, BGBl. I Nr. 24/2020; die spätere Fassung NOR40231654 betrifft nur § 19). Zitiert für die Hemmung materiellrechtlicher Fristen im Frühjahr 2020.",
       "ausser_kraft": "2020-12-31"
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "NOR40277422",
+      "hash": "sha256:a4a31c462173dfef25491833e994979c17b668e6a00b01f8fe12342f995d3ad1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Mehrphasen4a.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "4b",
+      "dokumentnummer": "NOR40277399",
+      "hash": "sha256:7b1cf251240ebaaa84296b216f3a9a4719542e158f9b758024f68f70c17b696b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Mehrphasen4a.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "4c",
+      "dokumentnummer": "NOR40277400",
+      "hash": "sha256:b68864f40e9f0a30bdda342366e18227e53548fceb8d5272875c51263d1baa19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Mehrphasen4a.lean"
+      ]
     }
   ],
   "judikatur": [

@@ -1,0 +1,29 @@
+digraph "Probeführerschein: Was passiert nach einem Verstoß?\nStrafe, Vormerkung und Entziehung drohen daneben." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Probeführerschein: Was passiert nach einem Verstoß?\nStrafe, Vormerkung und Entziehung drohen daneben."; labelloc=t; fontname="Helvetica";
+  "probezeit" [label="Hatten Sie beim Verstoß noch\nden Probeführerschein?", URL="docs/AustrianLawLean/FSG/Probezeit4.html#AustrianLawLean.FSG.Probezeit4.nachschulung", tooltip="Hatten Sie beim Verstoß noch den Probeführerschein?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277333/NOR40277333.html", fillcolor="#dbe9f7"];
+  "alkohol" [label="Hatten Sie mehr als 0,1 Promille\noder haben während der Fahrt\nAlkohol getrunken?", URL="docs/AustrianLawLean/FSG/Probezeit4.html#AustrianLawLean.FSG.Probezeit4.nachschulung", tooltip="Hatten Sie mehr als 0,1 Promille oder haben während der Fahrt Alkohol getrunken?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277333/NOR40277333.html", fillcolor="#f2f2f2"];
+  "schwer" [label="War es ein schwerer Verstoß?\n(Liste unter dem Bild)", URL="docs/AustrianLawLean/FSG/Probezeit4.html#AustrianLawLean.FSG.Probezeit4.nachschulung", tooltip="War es ein schwerer Verstoß? (Liste unter dem Bild)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277333/NOR40277333.html", fillcolor="#f2f2f2"];
+  "rechtskraft" [label="Ist die Strafe rechtskräftig?", URL="docs/AustrianLawLean/FSG/Probezeit4.html#AustrianLawLean.FSG.Probezeit4.nachschulung", tooltip="Ist die Strafe rechtskräftig?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277333/NOR40277333.html", fillcolor="#f2f2f2"];
+  "handy" [label="Ging es um das Handy, und haben Sie\ndas Organmandat bezahlt?", URL="docs/AustrianLawLean/FSG/Probezeit4.html#AustrianLawLean.FSG.Probezeit4.nachschulung", tooltip="Ging es um das Handy, und haben Sie das Organmandat bezahlt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277333/NOR40277333.html", fillcolor="#f2f2f2"];
+  "ablauf" [label="Ist die Probezeit bis zur Anordnung\nder Nachschulung abgelaufen?", URL="docs/AustrianLawLean/FSG/Probezeit4.html#AustrianLawLean.FSG.Probezeit4.nachschulung", tooltip="Ist die Probezeit bis zur Anordnung der Nachschulung abgelaufen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277333/NOR40277333.html", fillcolor="#f2f2f2"];
+  "b-keine" [label="Keine Nachschulung wegen der\nProbezeit. Strafe, Vormerkung und\nEntziehung drohen trotzdem.", URL="docs/AustrianLawLean/FSG/Probezeit4.html#AustrianLawLean.FSG.Probezeit4.nachschulung", tooltip="Keine Nachschulung wegen der Probezeit. Strafe, Vormerkung und Entziehung drohen trotzdem.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277333/NOR40277333.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-abwarten" [label="Erst nach rechtskräftiger Strafe\nkommt die Nachschulung.", URL="docs/AustrianLawLean/FSG/Probezeit4.html#AustrianLawLean.FSG.Probezeit4.nachschulung", tooltip="Erst nach rechtskräftiger Strafe kommt die Nachschulung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277333/NOR40277333.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-vorab" [label="Die Nachschulung kann schon jetzt\nangeordnet werden. Dann verlängert\nsich die Probezeit um ein Jahr\noder beginnt neu.", URL="docs/AustrianLawLean/FSG/Probezeit4.html#AustrianLawLean.FSG.Probezeit4.nachschulung", tooltip="Die Nachschulung kann schon jetzt angeordnet werden. Dann verlängert sich die Probezeit um ein Jahr oder beginnt neu.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277333/NOR40277333.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-verlaengert" [label="Nachschulung.\nDie Probezeit verlängert sich\num ein Jahr.", URL="docs/AustrianLawLean/FSG/Probezeit4.html#AustrianLawLean.FSG.Probezeit4.nachschulung", tooltip="Nachschulung. Die Probezeit verlängert sich um ein Jahr.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277333/NOR40277333.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-neu" [label="Nachschulung.\nMit der Anordnung beginnt eine\nneue Probezeit von einem Jahr.", URL="docs/AustrianLawLean/FSG/Probezeit4.html#AustrianLawLean.FSG.Probezeit4.nachschulung", tooltip="Nachschulung. Mit der Anordnung beginnt eine neue Probezeit von einem Jahr.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277333/NOR40277333.html", fillcolor="#d0d0d0", peripheries=2];
+  "probezeit" -> "alkohol" [label="ja"];
+  "probezeit" -> "b-keine" [label="nein"];
+  "alkohol" -> "ablauf" [label="ja"];
+  "alkohol" -> "schwer" [label="nein"];
+  "schwer" -> "rechtskraft" [label="ja"];
+  "schwer" -> "b-keine" [label="nein"];
+  "rechtskraft" -> "ablauf" [label="ja"];
+  "rechtskraft" -> "handy" [label="nein"];
+  "handy" -> "b-vorab" [label="ja"];
+  "handy" -> "b-abwarten" [label="nein"];
+  "ablauf" -> "b-neu" [label="ja"];
+  "ablauf" -> "b-verlaengert" [label="nein"];
+}
