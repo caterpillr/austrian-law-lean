@@ -14,13 +14,13 @@ namespace AustrianLawLean.Fragen.AmSteuerArbeiten
 
 open AZG.Fahrzeuge13 AZG.SonstigeFahrzeuge14a in
 /-- **Frage:** Sie fahren nur in Österreich mit einem Lieferwagen bis 3,5 Tonnen samt Anhänger. Dürfen Sie neun Stunden am Tag lenken?
-    **Antwort:** Nicht unbedingt. Ohne Kollektivvertrag sind es höchstens acht Stunden Lenkzeit am Tag. Lässt er es zu, oder ohne
-    wirksamen Kollektivvertrag die Betriebsvereinbarung, gehen neun und zweimal in der Woche zehn Stunden. Die gesamte Arbeitszeit
-    darf an solchen Tagen höchstens zwölf Stunden sein. -/
+    **Antwort:** Nicht unbedingt. Ohne Zulassung durch Kollektivvertrag oder, wenn keiner gilt, Betriebsvereinbarung sind es höchstens
+    acht Stunden Lenkzeit am Tag. Mit Zulassung sind es neun und zweimal in der Woche zehn Stunden. Wer zwischen 0 und 4 Uhr arbeitet,
+    darf an diesem Tag insgesamt meist höchstens zehn Stunden arbeiten. -/
 theorem lieferwagen_neun_stunden :
     einordnung ⟨2026, 12, 27⟩ (musterGueter 3500 false) = .sonstiges ∧
     tagLenkzeit 540 0 .nein = .nein ∧ tagLenkzeit 540 0 .ja = .ja ∧ tagLenkzeit 600 1 .ja = .ja ∧ tagLenkzeit 600 2 .ja = .nein ∧
-    AZG.LenkerArbeitszeit13b.tagHoechstLenker ⟨2026, 12, 27⟩ false .nein = some 720 := by
+    AZG.LenkerArbeitszeit13b.tagHoechstLenker ⟨2026, 12, 27⟩ true .nein .nein = .hoechstens 600 := by
   decide
 
 open AZG.UnionsLenkzeiten13a in
@@ -35,8 +35,8 @@ theorem nach_paketen_bezahlt :
 
 open AZG.SonstigeFahrzeuge14a AZG.LenkerArbeitszeit13b in
 /-- **Frage:** Sie warten beim Kunden, bis Ihr Lieferwagen beladen ist, und helfen dabei. Ist das Ihre Lenkpause?
-    **Antwort:** Nein. Wer andere Arbeit leistet, macht keine Lenkpause. Auch wer sich nur bereithalten muss, arbeitet. Die Pause
-    müssen Sie nach höchstens vier Stunden Lenken gesondert einlegen. -/
+    **Antwort:** Nein. Wer andere Arbeit leistet, macht keine Lenkpause. Auch wer sich nur bereithalten muss, arbeitet. Beim kleinen
+    Lieferwagen im Inland ist die Pause in der Regel nach höchstens vier Stunden Lenken gesondert einzulegen. -/
 theorem warten_beim_beladen :
     lenkpausen .grundfall [.lenken 240, .andereArbeit 30, .lenken 1] = .nein ∧
     lenkpausen .grundfall [.lenken 240, .pause 30, .lenken 1] = .ja ∧
@@ -45,9 +45,9 @@ theorem warten_beim_beladen :
 
 open AZG.EinsatzUndKontrolle16 in
 /-- **Frage:** Sie waren übermüdet und haben mit dem Firmenwagen einen Unfall verursacht. Müssen Sie den Schaden allein zahlen?
-    **Antwort:** Nicht unbedingt. Hat Ihr Arbeitgeber gegen bestimmte Arbeitszeitvorschriften verstoßen, ist das ein Grund, den Ersatz
-    zu mindern oder auszuschließen. Das gilt nicht, wenn der Verstoß nichts am Schaden ändern konnte. Bei Verstößen gegen die
-    EU-Lenkzeiten ist es wegen eines veralteten Verweises offen. -/
+    **Antwort:** Nicht unbedingt. Verstöße Ihres Arbeitgebers gegen bestimmte Arbeitszeitvorschriften können den Ersatz mindern oder
+    ausschließen, wenn sie etwas am Schaden ändern konnten. Ob das auch für die EU-Lenkzeiten gilt, ist wegen eines veralteten
+    Verweises offen. Ein Mitverschulden Ihres Arbeitgebers kann den Ersatz trotzdem mindern. -/
 theorem uebermuedet_unfall :
     grund15fImDHG .dienstnehmer false true (.abs3 4) false = .ja ∧ grund15fImDHG .dienstnehmer false true (.abs3 4) true = .nein ∧
     grund15fImDHG .dienstnehmer false true .voVerstoss false = .offen := by

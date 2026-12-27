@@ -141,3 +141,51 @@ Vorschlag: `offen` bzw. keine Antwort; Doc.
 ## Nicht geprüft
 
 Lean-Bau, Gate, Mutation (auch die Mutationstabelle des Autors); `site/build.py`; Volltexte von VwGH 93/18/0147, 91/19/0073, 2006/08/0307, Ra 2017/03/0006; die übrigen Rechtssätze nur über die grüne Zitatprüfung; EuGH; VfGH; § 33 AVG bei den Fristen des § 17a; genauer Tag der Umstellung des § 28 (‚seit 2010‘).
+
+## Erledigung
+
+Alle 26 Befunde wurden am Normtext geprüft; keiner war unbegründet. Pfade relativ zu `AustrianLawLean/AZG/`.
+
+| Befund | Erledigung |
+|---|---|
+| K1.1 | `tagHoechstLenker` hat die Eingabe zur Zulassung nach § 13b Abs 2 und 3 und liefert `Tagesgrenze` (Höchstwert, keine Grenze aus § 9, offen). Nachts bleibt § 14 Abs 2. Spannung und Frage angepasst. § 7 (`AZG.Ueberstunden7`) antwortete schon so; `AZG.Arbeitszeit` nennt Abs 2 ausdrücklich als nicht gerechnet und blieb unverändert. |
+| K1.2 | Neue Hilfsfunktion `tragendeTeile`: Teile unter der Mindestlänge zählen nicht, schaden aber nicht. |
+| K1.3 | Eigene Art der Tätigkeit ‚Ruhepause im fahrenden Fahrzeug‘; nur diese zählt als Arbeitszeit. |
+| K1.4 | Z 1 erkennt die Pause am Stück; Z 3 rechnet Satz 1 an und verlangt ohne fällige Pause keine. Ohne Deckung bleibt `offen`. |
+| K1.5 | Eigene Frage nach den Ausnahmen (Handwerkerfahrzeug, Rettung, Feuerwehr, Pannenhilfe, Linienbus bis 50 km). |
+| K1.6 | Befunde-Seite neu gefasst, mit Auslandsfall. |
+| K2.1 | Außerhalb der Linie über `Ruhezeiten.taeglicheRuhezeit`: `nein` nur, wenn auch dort unzulässig, sonst `offen`. |
+| K2.2 | Zwei Teile ab 15 Minuten mit Summe ab 45 sind `ja`; `offen` nur noch, wo die weite Lesart trägt. |
+| K2.3 | Geteiltes Mitfahren ist `offen`, als Wortlautfrage im Kopf. |
+| K2.4 | § 15f Abs 4 bei Einfluss durchwegs `offen`; Spannung um den Verweis ins Leere ergänzt. |
+| K2.5 | `tagHoechstLenker` antwortet vor dem 1. Juli 2006 `offen`; die Köpfe sagen sonst, dass nur die geltende Fassung gerechnet wird. |
+| K2.6 | 8ObA35/20k neu wiedergegeben, mit Zurückweisung. |
+| K2.7 | Befunde-Seite und Frage zum Unfall sagen dasselbe: beim Mitverschulden kann der Ersatz trotzdem sinken. |
+| K2.8 | Antwort zum Lieferwagen neu, ohne den widersprüchlichen Arbeitszeitsatz. |
+| K2.9 | 20 Überstunden ohne Vereinbarung, Zeitraum 0 und leere Listen sind `offen`. |
+| K3.1 | Neue Funktionen `neueLenkzeit` und `wocheMitUeberschreitung` tragen die Marken. |
+| K3.2 | Fähre: `faehreGilt` mit Ruhezeit und Ruhepause; § 17a: drei Felder; § 17 Abs 5 und § 17b: eigene Funktionen; § 13 Abs 1 Z 1: über `StVO.Geltungsbereich.oeffentlicherVerkehr`. |
+| K3.3 | `zweiWochenRuhe` prüft den längsten Abstand; Art 12 erster Unterabsatz unter ‚Nicht modelliert‘. |
+| K3.4 | `nachtausgleichOk` kennt die Abweichung und liefert eine `Wertung`. |
+| K3.5 | Grenztests in den Sätzen ergänzt, dazu Sätze zur überzähligen kurzen Pause. |
+| K4.1 bis K4.3 | Jede Frage hat ‚weiß nicht‘ zu einem erreichbaren Kasten; Betriebsvereinbarung und Dauer der Ruhepause genannt. Der Nachfrage-Kasten rät 45 Minuten am Stück nach höchstens 4 Stunden, weil eine Teilung in 30 und 15 die Reihenfolge der VO verletzen kann. |
+| K4.4 | Antwort auf den kleinen Lieferwagen im Inland eingeschränkt. |
+| K4.5 | Doc um ‚oder Verstöße begünstigen‘ ergänzt. |
+| K4.6 | `@key` gesetzt; Ro 2026/02/0011 wie vorgeschlagen bezeichnet. |
+
+**Zum Abschnitt ‚Nicht geprüft‘.** VwGH 93/18/0147 und Ra 2017/03/0006 waren richtig wiedergegeben. Bei 91/19/0073 ist die ECLI den
+Rechtssätzen neu zugeordnet, bei 2006/08/0307 der Wortlaut genauer. Die ‚0 Treffer‘-Vermerke in `SonstigeFahrzeuge14a` nennen Gericht,
+Suchform und Zahl.
+
+**Geänderte Signaturen:** `tagHoechstLenker`, `arbeitszeitMitTournee`, `nachtausgleichOk`, `zweiWochenRuhe`, `abweichungenGelten`,
+`Arbeitgeberpflichten` (drei Felder), `Taetigkeit` (ein Fall), `DiagrammAmSteuer.Lage` (ein Feld). Alle Module sind neu in diesem Zweig.
+
+**Offen:** kein Gate, kein Vollbau, keine Webseite gebaut. Von den Bildern wurde nur `amsteuer` neu erzeugt. Die Wortlautfragen in den
+Köpfen bleiben offen.
+
+**Prüfungen:** Bau der geänderten Module mit `--wfail`; `check_sources.sh --ohne-tests`, `zitate_gate.py`, `zitate.py` für die
+geänderten AZG-Module, `hinweise.py`, `stellen.py --streng`, `kernlogik.py`, `hash_gate.py`, `test_ris.py`, `test_gesetze.py`,
+`test_rechtsprechung.py`.
+
+**Mutation** (`tools/mutiere.py -j 1`, geänderte und neue Definitionen): 346 gültige Mutanten, 326 getötet, 20 überlebt. Der erste
+Lauf zeigte fünf fehlende Grenzfälle, die ergänzt sind. Die Überlebenden ändern kein Ergebnis (Tabelle im Paketbericht).

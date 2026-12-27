@@ -1,4 +1,5 @@
 import AustrianLawLean.AZG.LenkerArbeitszeit13b
+import AustrianLawLean.AZG.Ruhezeiten
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
@@ -12,7 +13,8 @@ In Kraft: § 14a und § 15b ab 11. April 2007, § 15 ab 1. Jänner 2016, § 15a 
 
 Die §§ 14a bis 15d gelten nur für das Lenken sonstiger Fahrzeuge (§ 13a Abs 3, `AZG.Fahrzeuge13`) durch Arbeitnehmer ab 18 Jahren.
 Für VO-Fahrzeuge gilt die Verordnung (EG) Nr. 561/2006 (`AZG.UnionsLenkzeiten13a`), die auch die Rechenregel für Pausen teilt.
-Die Funktionen rechnen die geltende Fassung; vor dem Inkrafttreten der jeweiligen Bestimmung antworten sie nicht.
+Gerechnet wird die geltende Fassung. Die Funktionen haben kein Datum und rechnen auch für frühere Tage die geltende Fassung; ob sie am
+Tag des Sachverhalts galt, muss der Aufrufer prüfen.
 
 Zitate:
 * **§ 14a AZG:**
@@ -73,19 +75,22 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 27. Dezember 2026, Justiz: ‚AZG §14a‘ 0, ‚§15‘ 4 (gelesen), ‚§§15a bis 15f‘ je 0; VwGH ‚§14a‘ 0, ‚§15‘ 35 Treffer (10
-gezeigt, gelesen nur 94/11/0108 zur alten Gliederung und 91/19/0073); VwGH zu §§ 15a bis 15d nicht abgefragt. Suchworte zu geteilten
-Diensten, Wendezeiten, Kilometergeld, Entlohnung nach Gütermengen (Rechtssätze): 0 Treffer; Volltext ‚§ 15a Arbeitszeitgesetz
-Wendezeiten‘ 1 Treffer (8ObA35/20k).
+gezeigt, gelesen nur 94/11/0108 zur alten Gliederung und 91/19/0073); VwGH zu §§ 15a bis 15d nicht abgefragt. Justiz, Suche in den
+Rechtssätzen am 27. Dezember 2026: ‚geteilter Dienst Lenker‘ 0, ‚Kilometergeld Lenker Arbeitszeitgesetz‘ 0, ‚Gütermenge Entlohnung
+Lenker‘ 0, ‚Wendezeiten‘ 2 Treffer; Justiz, Suche in den Entscheidungstexten ‚§ 15a Arbeitszeitgesetz Wendezeiten‘ 1 Treffer
+(8ObA35/20k).
 
 * **OGH RS0051961** (`ECLI:AT:OGH0002:1995:RS0051961`): »Eine Lenkpause liegt nur vor, wenn der Dienst am Steuer des Kraftfahrzeuges unterbrochen wird und dabei die Erholung des Lenkers gewährleistet wird. Das ist zB dann nicht der Fall, wenn der Lenker andere Arbeitsleistung zu erbringen hat.«
 * **OGH RS0051945** (`ECLI:AT:OGH0002:1995:RS0051945`): »Kürzere als die gesetzlich angeordneten oder kollektivvertraglich zugelassenen Unterbrechungen der Lenkzeit sind keine Lenkpausen.«
 * **OGH RS0051968** (`ECLI:AT:OGH0002:1995:RS0051968`): »Im Hinblick auf die Bestimmungen des AZG ist eine "individuelle " Lenkpausenregelung (durch den Lenker) nicht vorgesehen und daher gesetzwidrig.«
-* **OGH 8ObA35/20k** (27. Mai 2020, `ECLI:AT:OGH0002:2020:008OBA00035.20K.0527.000`): Zu § 15a Abs 2: private Autobusunternehmen
-  können die Teilung der Ruhezeit durch Kollektivvertrag zulassen; die Unterbrechung eines geteilten Dienstes, die zu Hause verbracht
-  wird, ist ohne Regelung weder Arbeitszeit noch bezahlt. Die Teilung selbst ist damit keine Lenkpause.
-* **VwGH 91/19/0073** (1993, `ECLI:AT:VWGH:1993:1991190073.X01`, alte Gliederung): Die Verletzung der Lenkzeitvorschriften ist ein
-  Ungehorsamsdelikt; der Arbeitgeber muss ein Kontrollsystem einrichten und »die Arbeitsbedingungen und Entlohnungsmethoden so zu gestalten, daß sie keinen Anreiz zur Verletzung der Arbeitszeitvorschriften darstellen«. Nicht gerechnet (Strafrecht,
-  § 28).
+* **OGH 8ObA35/20k** (27. Mai 2020, `ECLI:AT:OGH0002:2020:008OBA00035.20K.0527.000`, außerordentliche Revision zurückgewiesen): Zu
+  § 15a Abs 2: Der Kollektivvertrag für private Autobusbetriebe lässt die Teilung der Ruhezeit zu. Eine Zeit, über die der Lenker frei
+  verfügen kann, ist keine Arbeitszeit, »gleichgültig ob man sie als Ruhepause, als Lenkpause oder als Freizeit qualifiziert«. Bei
+  vereinbarter geteilter Ruhezeit wird sie nicht nach den Stehzeiten des Kollektivvertrags bezahlt.
+* **VwGH 91/19/0073** (25. Februar 1993, alte Gliederung): Die Übertretung der Lenk- und Einsatzzeit ist ein Ungehorsamsdelikt
+  (`ECLI:AT:VWGH:1993:1991190073.X01`); der Arbeitgeber muss ein Kontrollsystem einrichten und »die Arbeitsbedingungen und
+  Entlohnungsmethoden so zu gestalten, daß sie keinen Anreiz zur Verletzung der Arbeitszeitvorschriften darstellen«
+  (`ECLI:AT:VWGH:1993:1991190073.X00`, Erkenntnis). Nicht gerechnet (Strafrecht, § 28).
 * Gestrichen: RS0051949 (Wettbewerbsrecht); VwGH 94/11/0108 (alte Fassung des § 15).
 
 ## Spannungen
@@ -94,13 +99,15 @@ Wendezeiten‘ 1 Treffer (8ObA35/20k).
 **Art:** Ergänzung
 Z 1 verlangt ‚mehrere Lenkpausen von mindestens 15 Minuten‘, nennt aber keine Gesamtdauer. Die 45 Minuten des ersten Satzes sind die
 Pause, die ersetzt wird. Liest man sie mit, braucht es 45 Minuten; liest man nur den Wortlaut, genügen zwei Teile. Bei weniger als
-45 Minuten ist das Ergebnis deshalb offen (`azg_linie_z1_ohne_summe`).
+45 Minuten ist das Ergebnis deshalb offen (`AZG.SonstigeFahrzeuge14a.azg_linie_z1_ohne_summe`).
 
 **Wortlautfragen.**
-* Bei Z 2 wird eine Pause von 45 Minuten am Stück mitgezählt (sie enthält beide Teile). Bei Z 3 wird nicht geprüft, ob daneben die
-  Pause nach Satz 1 genügt, wenn der Kollektivvertrag sie ersetzt.
+* Bei Z 2 wird eine Pause von 45 Minuten am Stück mitgezählt (sie enthält beide Teile). Wer die Pause nach Satz 1 einhält, hält auch
+  Z 3 ein.
+* § 15a Abs 4 Z 3 nennt keine Höchstlenkzeit am Stück. Ob die viereinhalb Stunden des Satzes 1 daneben gelten, ist offen; reichen die
+  Pausen nach Z 3, aber es wird länger am Stück gelenkt, ist das Ergebnis offen.
 * § 15b Abs 2 Z 2 ‚die Unterbrechung eine Stunde nicht übersteigt‘: ob jede der zwei Unterbrechungen oder beide zusammen, sagt der
-  Satz nicht; wo die Lesarten auseinandergehen, ist offen (`azg_faehre_unterbrechung_offen`).
+  Satz nicht; wo die Lesarten auseinandergehen, ist offen (`AZG.SonstigeFahrzeuge14a.azg_faehre_unterbrechung_offen`).
 * § 14a Abs 1 spricht von der Lenkzeit ‚zwischen zwei Ruhezeiten‘ und lässt die zehn Stunden ‚zweimal wöchentlich‘ zu; die neun
   Stunden sind nicht gezählt.
 
@@ -112,6 +119,8 @@ Pause, die ersetzt wird. Liest man sie mit, braucht es 45 Minuten; liest man nur
   viereinhalb Stunden eine von 45 (`azg_lenkpause_grundfall`, `azg_linie_pause`).
 * **Befund:** Eine Pause zählt nur, wenn keine andere Arbeit geleistet wird; im fahrenden Fahrzeug darf sie verbracht werden
   (`azg_pause_andere_arbeit`).
+* **Befund:** Wer im Linienverkehr gar keine Pause braucht oder die lange Pause nimmt, verstößt auch nach den Sonderregeln des
+  Kollektivvertrags nicht (`azg_linie_z3_ohne_faellige_pause`).
 
 **Annahmen:** Zeiten in Minuten. Die Abschnitte eines Tages stehen in zeitlicher Folge. Ob eine Sache ‚die Sicherheit im Straßenverkehr‘
 beeinträchtigt oder gefährdet, ist eine Wertung der Person, die den Sachverhalt beurteilt, und wird als `Wertung` eingegeben.
@@ -119,7 +128,6 @@ beeinträchtigt oder gefährdet, ist eine Wertung der Person, die den Sachverhal
 ## Nicht modelliert
 
 * @nicht-modelliert p15a/abs1: Anwendungsbereich; steht in jeder Funktion des § 15a als Eingabe.
-* @nicht-modelliert p15a/abs2/satz2: Der neue Arbeitstag nach dem achtstündigen Teil (`AZG.LenkerArbeitszeit13b.neuerTag`).
 * Verordnungen nach § 15e, die Strafen (§ 28) und die Lohnfolgen einer verbotenen Entgeltabrede.
 
 Keine Rechtsauskunft. Siehe README.
@@ -201,6 +209,9 @@ def pausenOk (maxLenk mindestTeil : Nat) (genuegt : List Nat → Bool) (fahrt : 
 /-- Ein Teil von mindestens `n`. -/
 def einTeil (n : Nat) (teile : List Nat) : Bool := teile.any (fun t => decide (n ≤ t))
 
+/-- Weitere Lesart neben der Summe: eine volle Pause von 45 Minuten oder wenigstens zwei Teile. -/
+def vollOderZwei (teile : List Nat) : Bool := einTeil 45 teile || decide (2 ≤ teile.length)
+
 /-- Art 7 VO: ein Teil von 45 oder zuerst mindestens 15, danach mindestens 30 Minuten. -/
 def teil15Dann30 : List Nat → Bool
   | [] => false
@@ -223,7 +234,9 @@ inductive Modell where
   deriving DecidableEq, Repr
 
 /-- Sind die Pausen der Fahrt genug? Ob das Modell zugelassen ist, prüft `modellZulaessig`. Bei Z 1 ist es offen, ob zwei Teile ohne
-    45 Minuten genügen; bei Z 3 braucht es zusätzlich ein Sechstel der fahrplanmäßigen Lenkzeit.
+    45 Minuten genügen. Z 3 ersetzt die Pause des ersten Satzes: Wer diese einhält (oder keine braucht), ist immer richtig; sonst braucht
+    es mindestens zwei Pausen ab zehn Minuten, zusammen ein Sechstel der fahrplanmäßigen Lenkzeit, und bei mehr als viereinhalb Stunden
+    am Stück ist das Ergebnis offen.
     @key p15/abs1
     @key p15/abs1a
     @key p15a/abs4/satz1
@@ -238,12 +251,16 @@ def lenkpausen (m : Modell) (fahrt : List Abschnitt) : Wertung :=
   | .linie => .ofBool (pausenOk 270 45 (einTeil 45) fahrt)
   | .linieZ1 =>
     if pausenOk 270 15 (fun t => decide (45 ≤ t.foldl (· + ·) 0)) fahrt then .ja
-    else if pausenOk 270 15 (fun t => decide (2 ≤ t.length)) fahrt then .offen
+    else if pausenOk 270 15 vollOderZwei fahrt then .offen
     else .nein
   | .linieZ2 => .ofBool (pausenOk 270 15 (fun t => einTeil 45 t || (einTeil 30 t && decide (2 ≤ t.length))) fahrt)
   | .linieZ3 plan =>
-    let teile := (zusammenlegen fahrt).filterMap (fun a => match a with | .pause n => (if 10 ≤ n then some n else none) | _ => none)
-    .ofBool (decide (2 ≤ teile.length) && decide (plan ≤ 6 * teile.foldl (· + ·) 0))
+    let teile := LenkerArbeitszeit13b.tragendeTeile 10
+      ((zusammenlegen fahrt).filterMap (fun a => match a with | .pause n => some n | _ => none))
+    if pausenOk 270 45 (einTeil 45) fahrt then .ja
+    else if decide (2 ≤ teile.length) && decide (plan ≤ 6 * teile.foldl (· + ·) 0) then
+      (if pausenOk 270 10 (fun _ => true) fahrt then .ja else .offen)
+    else .nein
   | .linieZ4 => .ofBool (pausenOk 270 30 (einTeil 30) fahrt)
 
 /-- Darf das Modell verwendet werden? `zulassung`: Kollektivvertrag (§ 15 Abs 1a nur er; § 15a Abs 4 und 5 auch die
@@ -272,10 +289,15 @@ def geteilteRuhe (teile : List Nat) (regionaleLinie : Bool) (zulassung : Wertung
     decide (720 ≤ teile.foldl (· + ·) 0) && einTeil 480 teile && teile.all (fun t => decide (60 ≤ t))))
 
 /-- § 15a Abs 3 Satz 1: Verkürzung auf mindestens neun zusammenhängende Stunden, dreimal wöchentlich. `bisher`: Verkürzungen davor in
-    dieser Woche; `ruhe` die Ruhezeit in Minuten (ab elf Stunden ist nichts verkürzt).
+    dieser Woche; `ruhe` die Ruhezeit in Minuten (ab elf Stunden ist nichts verkürzt). Außerhalb des regionalen Linienverkehrs gilt
+    § 12 Abs 2 (`AZG.Ruhezeiten.taeglicheRuhezeit`, mit dessen Voraussetzungen): Ist die Ruhe auch dort mit allen Zusatzmaßnahmen
+    unzulässig, ist es `nein`, sonst hier `offen`.
     @key p15a/abs3/satz1 -/
 def verkuerzteRuhe (ruhe bisher : Nat) (regionaleLinie : Bool) (zulassung : Wertung) : Wertung :=
-  if 660 ≤ ruhe then .ja else .und zulassung (.ofBool (regionaleLinie && decide (540 ≤ ruhe) && decide (bisher < 3)))
+  if 660 ≤ ruhe then .ja
+  else if !regionaleLinie then
+    (if Ruhezeiten.taeglicheRuhezeit (ruhe / 60) true true = .unzulaessig then .nein else .offen)
+  else .und zulassung (.ofBool (decide (540 ≤ ruhe) && decide (bisher < 3)))
 
 /-- Der Sonntag der Woche, in der `d` liegt. -/
 def wochenEnde (d : Datum) : Datum := d.plusTage (6 - d.wochentag)
@@ -292,12 +314,26 @@ def ausgleichVerkuerzung (tag ausgleichTag : Datum) (verkuerzung ausgleich anhae
 
 /-- § 15b Abs 1: Zeiten beim Begleiten des Fahrzeugs auf Fähre oder Bahn gelten mit Kollektivvertrag als Ruhepause oder Ruhezeit; als
     Ruhezeit nur ab drei Stunden mit Bett oder Schlafkabine.
-    @key p15b/abs1/satz1
     @key p15b/abs1/satz2
     @key p15b/abs1/z1
     @key p15b/abs1/z2 -/
 def faehreRuhezeit (dauer : Nat) (bettOderKabine : Bool) (kv : Wertung) : Wertung :=
   .und kv (.ofBool (decide (180 ≤ dauer) && bettOderKabine))
+
+/-- Als was die Zeit auf der Fähre oder Bahn gelten soll. -/
+inductive FaehreAls where
+  | ruhepause
+  | ruhezeit
+  deriving DecidableEq, Repr
+
+/-- § 15b Abs 1 Satz 1: Gilt die Zeit, in der der Lenker das Fahrzeug auf Fähre oder Bahn begleitet, als Ruhepause oder Ruhezeit? Mit
+    Zulassung durch Kollektivvertrag; als Ruhezeit nur unter Z 1 und 2. Ohne Begleitung regelt der Satz nichts (`offen`).
+    @key p15b/abs1/satz1 -/
+def faehreGilt (als : FaehreAls) (begleitet : Bool) (dauer : Nat) (bettOderKabine : Bool) (kv : Wertung) : Wertung :=
+  if !begleitet then .offen
+  else match als with
+    | .ruhepause => kv
+    | .ruhezeit => faehreRuhezeit dauer bettOderKabine kv
 
 /-- § 15b Abs 2: zweimalige Unterbrechung der täglichen Ruhezeit (Dauern in Minuten), wenn die Zeiten nach Abs 1 zum Teil an Land, zum
     Teil auf Fähre oder Bahn verbracht werden, die Unterbrechung eine Stunde nicht übersteigt und während der ganzen Ruhezeit ein Bett
@@ -406,6 +442,20 @@ def ausgleichRechtzeitig (tag ausgleichTag : Datum) (ueberschreitung ruhe : Nat)
   Datum.le tag ausgleichTag && Datum.le ausgleichTag ((wochenEnde tag).plusTage 21) &&
     decide (ueberschreitung ≤ ruhe) && mitRuhezeitVerbunden
 
+/-! ## Weitere Regeln zu Lenkzeit und Woche -/
+
+/-- § 14a Abs 3: Bei Unterbrechung der täglichen Ruhezeit bei kombinierter Beförderung beginnt eine neue tägliche Lenkzeit nach der
+    gesamten Ruhezeit; ohne Unterbrechung sagt der Satz nichts.
+    @key p14a/abs3 -/
+def neueLenkzeit (unterbrochenKombinierteBefoerderung : Bool) : LenkerArbeitszeit13b.Tagesbeginn :=
+  if unterbrochenKombinierteBefoerderung then .nachGesamterRuhezeit else .nichtGeregelt
+
+/-- § 15d Abs 3 Schlussteil Satz 1: Die Überschreitung der Lenkzeit verlängert die wöchentliche Höchstarbeitszeit nicht; die
+    zusätzlichen Minuten zählen in der Woche voll. Ergebnis: Hält die Woche § 13b Abs 2?
+    @key p15d/abs3/s1/satz1 -/
+def wocheMitUeberschreitung (arbeitsMinuten zusatzMinutenDazu : Nat) (z gruende : Wertung) : Wertung :=
+  LenkerArbeitszeit13b.abs2Ok [arbeitsMinuten + zusatzMinutenDazu] z gruende
+
 /-! ## Sätze -/
 
 /-- Befund (§ 14a Abs 1): acht Stunden am Tag ohne Zulassung, neun mit, zehn zweimal wöchentlich. -/
@@ -475,7 +525,8 @@ theorem azg_linie_ruhe :
     geteilteRuhe [480, 180, 59] true .ja = .nein ∧ geteilteRuhe [480, 120, 60] true .ja = .nein ∧
     geteilteRuhe [480, 120, 60, 60] true .ja = .nein ∧ geteilteRuhe [720] true .ja = .nein ∧
     geteilteRuhe [480, 240] false .ja = .nein ∧ geteilteRuhe [480, 240] true .nein = .nein ∧
-    verkuerzteRuhe 660 9 false .nein = .ja ∧ verkuerzteRuhe 540 2 true .ja = .ja ∧ verkuerzteRuhe 539 0 true .ja = .nein ∧
+    verkuerzteRuhe 660 9 false .nein = .ja ∧ verkuerzteRuhe 540 0 false .ja = .offen ∧ verkuerzteRuhe 480 0 false .nein = .offen ∧
+    verkuerzteRuhe 479 0 false .ja = .nein ∧ verkuerzteRuhe 540 2 true .ja = .ja ∧ verkuerzteRuhe 539 0 true .ja = .nein ∧
     verkuerzteRuhe 540 3 true .ja = .nein ∧ verkuerzteRuhe 540 0 true .nein = .nein ∧
     ausgleichVerkuerzung ⟨2025, 1, 6⟩ ⟨2025, 1, 19⟩ 120 120 480 = true ∧
     ausgleichVerkuerzung ⟨2025, 1, 6⟩ ⟨2025, 1, 20⟩ 120 120 480 = false ∧
@@ -486,7 +537,9 @@ theorem azg_linie_ruhe :
 
 /-- § 15b Abs 1: drei Stunden und Bett. -/
 theorem azg_faehre :
-    faehreRuhezeit 180 true .ja = .ja ∧ faehreRuhezeit 179 true .ja = .nein ∧ faehreRuhezeit 600 false .ja = .nein ∧
+    faehreGilt .ruhepause true 10 false .ja = .ja ∧ faehreGilt .ruhepause true 600 true .nein = .nein ∧
+    faehreGilt .ruhezeit true 179 true .ja = .nein ∧ faehreGilt .ruhezeit true 180 true .ja = .ja ∧
+    faehreGilt .ruhepause false 600 true .ja = .offen ∧ faehreRuhezeit 180 true .ja = .ja ∧ faehreRuhezeit 179 true .ja = .nein ∧ faehreRuhezeit 600 false .ja = .nein ∧
     faehreRuhezeit 600 true .nein = .nein ∧ faehreUnterbrechung [30, 30] true true .ja = .ja ∧
     faehreUnterbrechung [61] true true .ja = .nein ∧ faehreUnterbrechung [10, 10, 10] true true .ja = .nein ∧
     faehreUnterbrechung [10] false true .ja = .nein ∧ faehreUnterbrechung [10] true false .ja = .nein := by
@@ -495,7 +548,8 @@ theorem azg_faehre :
 /-- § 15b Abs 2 Z 2: je Unterbrechung oder zusammen ist offen. -/
 theorem azg_faehre_unterbrechung_offen : faehreUnterbrechung [45, 45] true true .ja = .offen := by decide
 
-/-- § 15c: Die Entlohnung nach Strecke, Schnelligkeit oder Menge ist verboten, wenn sie die Sicherheit beeinträchtigen kann. -/
+/-- § 15c: Die Entlohnung nach Strecke, Schnelligkeit oder Menge ist verboten, wenn sie die Sicherheit beeinträchtigen oder Verstöße
+    begünstigen kann. -/
 theorem azg_entgelt_verbot :
     verboten15c .strecke .ja = .ja ∧ verboten15c .menge .nein = .nein ∧ verboten15c .schnelligkeit .offen = .offen ∧
     verboten15c .anderes .ja = .nein := by
@@ -523,14 +577,49 @@ theorem azg_halteplatz_verlaengerung :
   decide +kernel
 
 /-- § 14a Abs 3: Bei Unterbrechung bei kombinierter Beförderung beginnt die neue tägliche Lenkzeit nach der gesamten Ruhezeit (wie die
-    neue Tagesarbeitszeit).
-    @key p14a/abs3 -/
-theorem azg_neue_lenkzeit : LenkerArbeitszeit13b.neuerTag true true true = .nachGesamterRuhezeit := by decide
+    neue Tagesarbeitszeit). -/
+theorem azg_neue_lenkzeit :
+    neueLenkzeit true = .nachGesamterRuhezeit ∧ neueLenkzeit false = .nichtGeregelt ∧
+    LenkerArbeitszeit13b.neuerTag false false true = neueLenkzeit true := by
+  decide
 
-/-- § 15d Abs 3 Schlussteil Satz 1: Die wöchentliche Höchstarbeitszeit des § 13b wird durch die Überschreitung der Lenkzeit nicht
-    verlängert; eine Woche über 60 Stunden bleibt unzulässig.
-    @key p15d/abs3/s1/satz1 -/
-theorem azg_keine_laengere_arbeitswoche : LenkerArbeitszeit13b.abs2Ok [3601] .ja .ja = .nein := by decide
+/-- § 15d Abs 3 Schlussteil Satz 1: Eine Woche, die mit der Überschreitung über 60 Stunden geht, bleibt unzulässig. -/
+theorem azg_keine_laengere_arbeitswoche (arbeit zusatz : Nat) (z gruende : Wertung) (h : 3600 < arbeit + zusatz) :
+    wocheMitUeberschreitung arbeit zusatz z gruende = .nein := by
+  have h' : ¬ arbeit + zusatz ≤ 3600 := by omega
+  simp [wocheMitUeberschreitung, LenkerArbeitszeit13b.abs2Ok, LenkerArbeitszeit13b.zeitraumZulaessig,
+    LenkerArbeitszeit13b.einzelwochenOk, h', Wertung.und, Wertung.ofBool]
+
+/-- Nicht-Leerheit: Die Grenze im Schnitt (48 Stunden) zählt die zusätzlichen Minuten mit. -/
+theorem azg_arbeitswoche_beispiel :
+    wocheMitUeberschreitung 3600 0 .nein .nein = .nein ∧ wocheMitUeberschreitung 3600 1 .nein .nein = .nein ∧
+    wocheMitUeberschreitung 2800 80 .nein .nein = .ja ∧ wocheMitUeberschreitung 2800 81 .nein .nein = .nein := by
+  decide
+
+/-- § 15a Abs 4 Z 3: ohne fällige Pause und mit der Pause des ersten Satzes ist nichts verletzt; reichen die kurzen Pausen, wird aber
+    länger als viereinhalb Stunden am Stück gelenkt, ist es offen. -/
+theorem azg_linie_z3_ohne_faellige_pause :
+    lenkpausen (.linieZ3 360) [.lenken 120] = .ja ∧ lenkpausen (.linieZ3 360) [.lenken 270, .pause 45, .lenken 90] = .ja ∧
+    lenkpausen (.linieZ3 240) [.lenken 200, .pause 20, .lenken 200, .pause 20] = .ja ∧
+    lenkpausen (.linieZ3 241) [.lenken 200, .pause 20, .lenken 200, .pause 20] = .nein ∧
+    lenkpausen (.linieZ3 240) [.lenken 300, .pause 20, .lenken 10, .pause 20] = .offen ∧
+    lenkpausen (.linieZ3 120) [.lenken 200, .pause 9, .lenken 200, .pause 31] = .nein ∧
+    lenkpausen (.linieZ3 0) [.lenken 271] = .nein := by
+  decide
+
+/-- Befund: Eine zusätzliche kurze Unterbrechung ändert keine Pausenregel. -/
+theorem azg_kurze_pause_schadet_nicht :
+    lenkpausen .grundfall [.lenken 240, .pause 30, .pause 0, .lenken 100, .pause 5, .lenken 100] = .ja ∧
+    lenkpausen .art7 [.lenken 120, .pause 15, .lenken 100, .pause 5, .lenken 50, .pause 30, .lenken 270] = .ja ∧
+    lenkpausen .linie [.lenken 100, .pause 10, .lenken 170, .pause 45, .lenken 270] = .ja ∧
+    lenkpausen .linieZ1 [.lenken 270, .pause 45, .lenken 100, .pause 5, .lenken 35, .pause 15, .lenken 135, .pause 15, .lenken 1] =
+      .offen ∧
+    lenkpausen .linieZ1 [.lenken 270, .pause 45, .lenken 135, .pause 15, .lenken 135, .pause 15, .lenken 1] = .offen ∧
+    lenkpausen .linieZ1 [.lenken 90, .pause 15, .lenken 90, .pause 5, .pause 15, .lenken 90, .pause 15, .lenken 90] = .ja ∧
+    lenkpausen .linieZ2 [.lenken 135, .pause 30, .lenken 100, .pause 5, .lenken 35, .pause 15, .lenken 270] = .ja ∧
+    lenkpausen (.linieZ3 240) [.lenken 200, .pause 20, .pause 5, .lenken 200, .pause 20] = .ja ∧
+    lenkpausen .linieZ4 [.lenken 100, .pause 5, .lenken 170, .pause 30, .lenken 270] = .ja := by
+  decide
 
 /-- Randwerte der Pausenmodelle. -/
 theorem azg_pausen_raender :
@@ -543,10 +632,14 @@ theorem azg_pausen_raender :
     lenkpausen .linieZ1 [.lenken 135, .pause 15, .lenken 135, .lenken 1] = .nein ∧
     lenkpausen .linieZ2 [.lenken 135, .pause 14, .lenken 135, .pause 30, .lenken 1] = .nein ∧
     lenkpausen .linieZ2 [.lenken 135, .pause 29, .lenken 135, .pause 15, .lenken 1] = .nein ∧
-    lenkpausen (.linieZ3 120) [.lenken 60, .pause 10, .lenken 60, .pause 10] = .ja ∧
-    lenkpausen (.linieZ3 121) [.lenken 60, .pause 10, .lenken 61, .pause 10] = .nein ∧
-    lenkpausen (.linieZ3 120) [.lenken 60, .pause 9, .lenken 60, .pause 11] = .nein ∧
-    lenkpausen (.linieZ3 60) [.lenken 60, .pause 10] = .nein := by
+    lenkpausen (.linieZ3 120) [.lenken 200, .pause 10, .lenken 200, .pause 10] = .ja ∧
+    lenkpausen (.linieZ3 121) [.lenken 200, .pause 10, .lenken 200, .pause 10] = .nein ∧
+    lenkpausen (.linieZ3 120) [.lenken 200, .pause 9, .lenken 200, .pause 11] = .nein ∧
+    lenkpausen (.linieZ3 60) [.lenken 271, .pause 10] = .nein ∧
+    lenkpausen .linieZ1 [.lenken 270, .pause 44, .lenken 1] = .nein ∧
+    lenkpausen (.linieZ3 240) [.lenken 270, .pause 20, .lenken 10, .pause 20] = .ja ∧
+    lenkpausen (.linieZ3 240) [.lenken 271, .pause 20, .lenken 10, .pause 20] = .offen ∧
+    lenkpausen (.linieZ3 60) [.lenken 200, .pause 9, .lenken 200, .pause 10, .lenken 1, .pause 10] = .offen := by
   decide
 
 /-- Randwerte der Ruhezeit, des Ausgleichs und der Fähre. -/

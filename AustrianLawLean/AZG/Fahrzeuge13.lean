@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.StVO.Geltungsbereich
 
 /-!
 # Welches Regelwerk gilt am Steuer? (§§ 13, 13a, 15e AZG)
@@ -178,11 +179,12 @@ def einordnung (tag : Datum) (f : Fahrzeug) : Einordnung :=
 /-! ## § 13a: Geltungsbereich -/
 
 /-- § 13a Abs 1: Für Lenker auf öffentlichen Straßen (§ 13 Abs 1 Z 1: Straße mit öffentlichem Verkehr, § 1 Abs 1 StVO) gelten die
-    Abschnitte 2 bis 3a mit den Abweichungen der §§ 13b bis 17c. Ohne Fahrt auf öffentlicher Straße sagt der Satz nichts.
+    Abschnitte 2 bis 3a mit den Abweichungen der §§ 13b bis 17c. Ob die Straße öffentlich ist, entscheidet § 1 Abs 1 StVO
+    (`StVO.Geltungsbereich.oeffentlicherVerkehr`). Ohne feststehend öffentliche Straße sagt der Satz nichts.
     @key p13a/abs1
     @key p13/abs1/z1 -/
-def abweichungenGelten (lenkerAufOeffentlicherStrasse : Bool) : Wertung :=
-  if lenkerAufOeffentlicherStrasse then .ja else .offen
+def abweichungenGelten (freiNachAnschein : Wertung) (merkmale : List StVO.Geltungsbereich.Merkmal) : Wertung :=
+  if StVO.Geltungsbereich.oeffentlicherVerkehr freiNachAnschein merkmale = .ja then .ja else .offen
 
 /-- Welche Sonderregel. -/
 inductive Teil where
@@ -293,7 +295,7 @@ theorem azg_abschnitte_je_fahrzeug :
 
 /-- § 13a Abs 1 und 2: öffentliche Straße. -/
 theorem azg_oeffentliche_strasse :
-    abweichungenGelten true = .ja ∧ abweichungenGelten false = .offen ∧ voVorschriften .voFahrzeug true = .ja ∧
+    abweichungenGelten .ja [.privateigentum] = .ja ∧ abweichungenGelten .ja [.absperrung] = .offen ∧ abweichungenGelten .nein [] = .offen ∧ voVorschriften .voFahrzeug true = .ja ∧
     voVorschriften .voFahrzeug false = .offen ∧ voVorschriften .sonstiges true = .nein ∧ voVorschriften .offen true = .offen ∧
     voVorschriften .oberleitungsbus true = .nein := by
   decide

@@ -13,7 +13,8 @@ In Kraft: § 15f ab 1. Jänner 2008, § 16 ab 31. Dezember 2009, §§ 17 und 17a
 1. Juli 2017.
 
 Gerechnet wird die geltende Fassung. Die Pflicht zum Mitführen der Lenkprotokolle ist vor dem 1. Juni 2022 nicht gerechnet (`none`);
-bis 30. Dezember 2024 waren es 28 Tage (§ 34 Abs 38). Die übrigen Funktionen beantworten frühere Zeiträume nicht.
+bis 30. Dezember 2024 waren es 28 Tage (§ 34 Abs 38). Die übrigen Funktionen haben kein Datum der Rechtslage und rechnen auch für frühere
+Tage die geltende Fassung; ob sie am Tag des Sachverhalts galt, muss der Aufrufer prüfen.
 
 Zitate:
 * **§ 15f AZG:**
@@ -92,11 +93,12 @@ Abgefragt am 27. Dezember 2026, Justiz: ‚AZG §15f‘ 0, ‚§16‘ 3, ‚§§
 * **OGH RS0027290** (`ECLI:AT:OGH0002:1965:RS0027290`): »Den Lastfuhrwerksunternehmer trifft ein überwiegendes Mitverschulden an dem vom Lastkraftwagen - Fahrer infolge Übermüdung verursachten Verkehrsunfall, wenn durch seine Anordnungen die Einhaltung der zwingenden Bestimmungen der Arbeitszeitordnung unmöglich wird. Die Einhaltung der Bestimmungen der Arbeitszeitordnung ist vom Dienstgeber zu überwachen. Die Vorschriften derselben können nicht durch ein vom Dienstgeber eingeführtes eigenes Pausensystem ersetzt werden.« Ergangen zur
   alten Arbeitszeitordnung.
 * **VwGH 2006/08/0307** (2009, `ECLI:AT:VWGH:2009:2006080307.X01`, alte Gliederung): Verkürzte Ruhezeiten ohne Arbeit sind
-  Unterbrechungen und zählen zur Einsatzzeit, nicht zur Arbeitszeit (im Einklang mit OGH 9ObA28/01k, nicht gelesen).
+  Unterbrechungen und zählen zur Einsatzzeit, nicht zur Arbeitszeit. Der VwGH schließt sich darin dem OGH (25. April 2001) an, dass die
+  Grenze der Einsatzzeit für den Begriff der Überstunden ohne Bedeutung ist.
 * **VwGH Ra 2017/03/0006** (`ECLI:AT:VWGH:2017:RA2017030006.L01`): betrifft den Fahrdienst nach der Taxi-Betriebsordnung; nicht
   gerechnet.
-* **VwGH Ro 2026/02/0011** (`ECLI:AT:VWGH:2026:RO2026020011.J03`): Fahrtenbücher des alten § 17 Abs 1 mussten dem Arbeitsinspektor
-  gezeigt werden; altes Recht, nicht gerechnet.
+* **VwGH Ro 2026/02/0011** (`ECLI:AT:VWGH:2026:RO2026020011.J03`): betrifft die Einsicht nach dem Arbeitsinspektionsgesetz 1974 und nennt
+  Fahrtenbücher nur nebenbei mit Verweis auf VwGH 94/02/0471; nicht gerechnet.
 
 ## Spannungen
 
@@ -104,8 +106,9 @@ Abgefragt am 27. Dezember 2026, Justiz: ‚AZG §15f‘ 0, ‚§16‘ 3, ‚§§
 **Art:** Novelle
 § 15f Z 3 nennt Verstöße nach § 28 Abs 3 Z 1 bis 5, 7 und 8 sowie ‚des Abs. 4 Z 1 bis 3‘. In der Fassung von 2008 waren Abs 4 Z 1 bis 3
 die Verstöße gegen die Lenk-, Pausen- und Ruhezeiten der VO (EG) Nr. 561/2006. Seit 2010 stehen die VO-Verstöße in Abs 5, und Abs 4
-regelt nur noch zwei Erschwerungsfälle (Z 1 und 2). Ob § 15f für VO-Verstöße weiter gilt, ist deshalb offen
-(`azg_regress_vo_verstoss_offen`).
+regelt nur noch zwei Erschwerungsfälle (Z 1 und 2). Der Verweis auf Abs 4 geht zum Teil ins Leere: Eine Z 3 gibt es dort nicht. Ob
+§ 15f für VO-Verstöße weiter gilt und was Abs 4 heute meint, ist deshalb offen
+(`AZG.EinsatzUndKontrolle16.azg_regress_vo_verstoss_offen`).
 
 **Wortlautfragen.**
 * Der Schlussteil nennt ‚diese Verstöße‘; ob er auch die Entgeltvereinbarung nach Z 1 erfasst, ist offen.
@@ -118,6 +121,7 @@ regelt nur noch zwei Erschwerungsfälle (Z 1 und 2). Ob § 15f für VO-Verstöß
   Ruhezeit, sonst bis 14 (`azg_einsatzzeit_grenzen`).
 * **Befund:** Ohne Kontrollgerät ist ein Lenkprotokoll zu führen; 56 Tage sind mitzuführen (`azg_kontrollregime`,
   `azg_mitzufuehren`).
+* **Befund:** Der Arbeitgeber muss alle Arbeitsstunden aufzeichnen und die Aufzeichnungen aufbewahren (`azg_aufzeichnungen_fuehren`).
 
 **Annahmen:** Zeiten in Minuten. ‚Keinen Einfluss haben konnten‘ ist eine Tatsachenfrage, die eingegeben wird. Ob das Lenken im Vordergrund
 der Arbeit steht, ist eine Wertung des Einzelfalls, die ebenfalls eingegeben wird.
@@ -244,12 +248,26 @@ def vorzuweisen (verlangt : Bool) : Wertung := if verlangt then .ja else .offen
 def arbeitgeberLenkprotokoll (ausgegeben verzeichnis : Bool) : Bool := ausgegeben && verzeichnis
 
 /-- § 17 Abs 5 Satz 2 und § 17b Satz 1: mindestens 24 Monate, bei Durchrechnung der Arbeitszeit ab dem Ende des
-    Durchrechnungszeitraums. Darf heute vernichtet werden? Am letzten Tag ist es offen.
-    @key p17/abs5/satz2
-    @key p17b/t1/satz1 -/
+    Durchrechnungszeitraums. Darf heute vernichtet werden? Am letzten Tag ist es offen. Die Pflichten daneben rechnen
+    `lenkprotokollePflicht` und `aufzeichnungenPflicht`. -/
 def aufbewahrungAbgelaufen (aufzeichnung : Datum) (durchrechnungsEnde : Option Datum) (heute : Datum) : Wertung :=
   let ende := (durchrechnungsEnde.getD aufzeichnung).plusMonate 24
   if Datum.lt ende heute then .ja else if Datum.lt heute ende then .nein else .offen
+
+/-- § 17 Abs 5 Satz 2: Lenkprotokolle und Verzeichnis aufbewahren (mindestens 24 Monate, `abgelaufen` aus
+    `aufbewahrungAbgelaufen`) und den Kontrollorganen auf Verlangen aushändigen. Ob elektronisch geführt wird, ändert daran nichts (‚können
+    auch‘). Ist nach Ablauf nichts mehr da, sagt der Satz zum Aushändigen nichts.
+    @key p17/abs5/satz2 -/
+def lenkprotokollePflicht (abgelaufen : Wertung) (aufbewahrt verlangt ausgehaendigt : Bool) : Wertung :=
+  if aufbewahrt then .ofBool (!verlangt || ausgehaendigt)
+  else if verlangt then (if abgelaufen = .nein then .nein else .offen)
+  else abgelaufen
+
+/-- § 17b Satz 1: Aufzeichnungen über sämtliche geleisteten Arbeitsstunden führen und alle Lenkeraufzeichnungen aufbewahren (`abgelaufen`
+    aus `aufbewahrungAbgelaufen`).
+    @key p17b/t1/satz1 -/
+def aufzeichnungenPflicht (saemtlicheStunden aufbewahrt : Bool) (abgelaufen : Wertung) : Wertung :=
+  if !saemtlicheStunden then .nein else if aufbewahrt then .ja else abgelaufen
 
 /-! ## § 17a: digitales Kontrollgerät -/
 
@@ -302,7 +320,8 @@ def downloadRechtzeitig (karte : Bool) (letztes heute : Datum) : Wertung :=
   rechtzeitigMitOderOhneVerschiebung (if karte then letztes.plusTage 28 else letztes.plusMonate 3) heute
 
 /-- § 17a Abs 1 und Abs 2: Pflichten des Arbeitgebers beim digitalen Gerät: unterweisen oder das sicherstellen, Papier und Anleitung,
-    lückenlos herunterladen, signiert, Sicherungskopie getrennt; Abs 4: Wiedergabe, dem Arbeitsinspektorat samt Hilfsmitteln.
+    lückenlos herunterladen, signiert, Sicherungskopie getrennt; Abs 4: Wiedergabe; dem Arbeitsinspektorat die Daten elektronisch samt
+    Hilfsmitteln auf eigene Kosten; auf Verlangen auch ein Ausdruck.
     @key p17a/abs1/satz1
     @key p17a/abs1/satz2
     @key p17a/abs2/satz1
@@ -318,11 +337,15 @@ structure Arbeitgeberpflichten where
   signiert : Bool
   sicherungskopieGetrennt : Bool
   wiedergabeGewaehrleistet : Bool
+  dasArbeitsinspektoratElektronischMitHilfsmitteln : Bool
+  ausdruckVerlangt : Bool
+  ausdruckErbracht : Bool
   deriving DecidableEq, Repr
 
 def Arbeitgeberpflichten.erfuellt (p : Arbeitgeberpflichten) : Bool :=
   p.unterweisung && p.bedienungsanleitungUndPapier && p.manuelleEingabenUndMitfuehren && p.lueckenlosHeruntergeladen && p.signiert &&
-    p.sicherungskopieGetrennt && p.wiedergabeGewaehrleistet
+    p.sicherungskopieGetrennt && p.wiedergabeGewaehrleistet && p.dasArbeitsinspektoratElektronischMitHilfsmitteln &&
+    (!p.ausdruckVerlangt || p.ausdruckErbracht)
 
 inductive Ersatz where
   | zumutbareMassnahmen
@@ -390,7 +413,7 @@ def grund15f (g : Grund15f) (keinEinfluss : Bool) : Wertung :=
   | .entgeltVereinbarung => if keinEinfluss then .offen else .ja
   | .dienstzettelVerstoss => .ofBool (!keinEinfluss)
   | .abs3 z => .ofBool ([1, 2, 3, 4, 5, 7, 8].contains z && !keinEinfluss)
-  | .abs4 z => .ofBool ([1, 2].contains z && !keinEinfluss)
+  | .abs4 z => if [1, 2, 3].contains z && !keinEinfluss then .offen else .nein
   | .voVerstoss => if keinEinfluss then .nein else .offen
 
 /-- Mit dem DHG: Der Grund wirkt nur, wo das DHG gilt (`DHG.Haftung.geltung`); sonst sagt § 15f nichts (offen). -/
@@ -432,6 +455,16 @@ theorem azg_aufbewahrung :
     aufbewahrungAbgelaufen ⟨2024, 3, 1⟩ (some ⟨2024, 6, 30⟩) ⟨2026, 3, 2⟩ = .nein := by
   decide +kernel
 
+/-- § 17 Abs 5 und § 17b Satz 1: aufbewahren, aushändigen, alle Stunden aufzeichnen. -/
+theorem azg_aufzeichnungen_fuehren :
+    lenkprotokollePflicht .nein true true true = .ja ∧ lenkprotokollePflicht .nein true true false = .nein ∧
+    lenkprotokollePflicht .nein true false false = .ja ∧ lenkprotokollePflicht .nein false false false = .nein ∧
+    lenkprotokollePflicht .ja false false false = .ja ∧ lenkprotokollePflicht .ja false true false = .offen ∧
+    lenkprotokollePflicht .offen false true false = .offen ∧ lenkprotokollePflicht .nein false true true = .nein ∧
+    aufzeichnungenPflicht false true .ja = .nein ∧ aufzeichnungenPflicht true true .nein = .ja ∧
+    aufzeichnungenPflicht true false .nein = .nein ∧ aufzeichnungenPflicht true false .ja = .ja := by
+  decide
+
 /-- § 17a Abs 3: die Fristen des Herunterladens (6. Jänner 2025 ist ein Montag). -/
 theorem azg_download_fristen :
     zeitpunkt .geraetRegulaer = .binnenDreiMonaten ∧ zeitpunkt .karteRegulaer = .binnen28Tagen ∧
@@ -442,8 +475,11 @@ theorem azg_download_fristen :
 
 /-- § 17a Abs 1, 2 und 4: alle Pflichten zusammen; bei Defekt ein Ausdruck, wenn elektronisch nichts geht. -/
 theorem azg_arbeitgeberpflichten :
-    Arbeitgeberpflichten.erfuellt ⟨true, true, true, true, true, true, true⟩ = true ∧
-    Arbeitgeberpflichten.erfuellt ⟨true, true, true, true, true, false, true⟩ = false ∧
+    Arbeitgeberpflichten.erfuellt ⟨true, true, true, true, true, true, true, true, false, false⟩ = true ∧
+    Arbeitgeberpflichten.erfuellt ⟨true, true, true, true, true, false, true, true, false, false⟩ = false ∧
+    Arbeitgeberpflichten.erfuellt ⟨true, true, true, true, true, true, true, false, false, false⟩ = false ∧
+    Arbeitgeberpflichten.erfuellt ⟨true, true, true, true, true, true, true, true, true, false⟩ = false ∧
+    Arbeitgeberpflichten.erfuellt ⟨true, true, true, true, true, true, true, true, true, true⟩ = true ∧
     beiDefekt true = .zumutbareMassnahmen ∧ beiDefekt false = .ausdruck ∧ lenkeraufzeichnung .lenkprotokoll = .ja ∧
     lenkeraufzeichnung .anderes = .offen ∧ vorlageOk true false = false ∧ dienstzettelHinweisOk true false = false ∧
     kopieSchuldet true = .ja ∧ kopieSchuldet false = .offen ∧ neueEinsatzzeit true true false = .nachAchtstuendigemTeil := by
@@ -452,8 +488,8 @@ theorem azg_arbeitgeberpflichten :
 /-- § 15f: Verstöße gegen die genannten Bestimmungen sind Grund, außer sie konnten nichts bewirken; Z 6 und 9 nicht. -/
 theorem azg_regress_gruende :
     grund15f (.abs3 1) false = .ja ∧ grund15f (.abs3 8) false = .ja ∧ grund15f (.abs3 6) false = .nein ∧
-    grund15f (.abs3 9) false = .nein ∧ grund15f (.abs3 4) true = .nein ∧ grund15f (.abs4 2) false = .ja ∧
-    grund15f (.abs4 3) false = .nein ∧ grund15f .dienstzettelVerstoss false = .ja ∧
+    grund15f (.abs3 9) false = .nein ∧ grund15f (.abs3 4) true = .nein ∧ grund15f (.abs4 2) false = .offen ∧
+    grund15f (.abs4 3) true = .nein ∧ grund15f .dienstzettelVerstoss false = .ja ∧
     grund15f .entgeltVereinbarung false = .ja ∧ grund15f .entgeltVereinbarung true = .offen ∧
     grund15fImDHG .dienstnehmer false true (.abs3 4) false = .ja ∧ grund15fImDHG .sonstige false true (.abs3 4) false = .offen := by
   decide
@@ -480,7 +516,7 @@ theorem azg_pflichten_zusammen :
 theorem azg_regress_ziffern :
     [1, 2, 3, 4, 5, 6, 7, 8, 9].map (fun z => grund15f (.abs3 z) false) =
       [.ja, .ja, .ja, .ja, .ja, .nein, .ja, .ja, .nein] ∧
-    [0, 1, 2, 3].map (fun z => grund15f (.abs4 z) false) = [.nein, .ja, .ja, .nein] := by
+    [0, 1, 2, 3, 4].map (fun z => grund15f (.abs4 z) false) = [.nein, .offen, .offen, .offen, .nein] := by
   decide
 
 end AustrianLawLean.AZG.EinsatzUndKontrolle16
