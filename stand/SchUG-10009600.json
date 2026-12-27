@@ -120,8 +120,8 @@
       "nummer": "45",
       "dokumentnummer": "NOR40245011",
       "dateien": [
-        "AustrianLawLean/SchUG/Fernbleiben.lean",
-        "AustrianLawLean/Aenderungen.lean"
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/SchUG/Fernbleiben.lean"
       ],
       "bekannt": [
         "NOR40282000"
@@ -139,6 +139,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/BRPG/Widerspruch.lean",
+        "AustrianLawLean/SchUG/Entscheidungsfristen.lean",
         "AustrianLawLean/SchUG/Widerspruch.lean"
       ]
     },
@@ -174,6 +175,8 @@
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/BVG/Individualantrag.lean",
         "AustrianLawLean/Praxisfaelle/KopftuchverbotIndividualantrag.lean",
+        "AustrianLawLean/SchUG/Aufzeichnungen.lean",
+        "AustrianLawLean/SchUG/Entscheidungsfristen.lean",
         "AustrianLawLean/SchUG/Fernbleiben.lean",
         "AustrianLawLean/SchUG/Kopftuchverbot.lean"
       ],
@@ -205,13 +208,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/SchUG/Kopftuchverbot.lean",
         "AustrianLawLean/BVG/Individualantrag.lean",
         "AustrianLawLean/BVG/SchuleNeutralitaet.lean",
-        "AustrianLawLean/Fragen/Kopftuchverbot.lean",
         "AustrianLawLean/Faelle/SchuleKopftuchRechtsweg.lean",
+        "AustrianLawLean/Fragen/Kopftuchverbot.lean",
+        "AustrianLawLean/Praxisfaelle/KopftuchverbotIndividualantrag.lean",
         "AustrianLawLean/Praxisfaelle/KopftuchverbotVolksschule.lean",
-        "AustrianLawLean/Praxisfaelle/KopftuchverbotIndividualantrag.lean"
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean"
       ],
       "notiz": "Kopftuchverbot für Schülerinnen bis zur Vollendung des 14. Lebensjahrs (Abs 1 bis 4 vollständig), BGBl. I Nr. 117/2025, in Kraft 1. 9. 2026, anzuwenden ab Beginn des Schuljahres 2026/27; Verfassungsmäßigkeit offen, der VfGH hat sie nicht geprüft (G76/2026 ua: Zurückweisung); der frühere § 43a (BGBl. I Nr. 54/2019) wurde mit G4/2020 aufgehoben (andere Fassung)"
     },
@@ -225,6 +228,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/SchUG/Elternpflichten.lean",
         "AustrianLawLean/SchUG/Kopftuchverbot.lean",
         "AustrianLawLean/SchUG/Suspendierung.lean"
       ],
@@ -240,9 +244,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/SchUG/Kopftuchverbot.lean",
+        "AustrianLawLean/Faelle/SchuleKopftuchRechtsweg.lean",
         "AustrianLawLean/Fragen/Kopftuchverbot.lean",
-        "AustrianLawLean/Faelle/SchuleKopftuchRechtsweg.lean"
+        "AustrianLawLean/SchUG/Elternpflichten.lean",
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean"
       ],
       "notiz": "Strafbestimmungen: Abs 1 (150 € bis 800 €, Ersatzfreiheitsstrafe bis zu zwei Wochen), Abs 2 Z 3 und Z 4 (Erziehungsberechtigte); Z 1 und Z 2 (§ 44) nicht modelliert; in Kraft 1. 9. 2026"
     },
@@ -1350,6 +1355,168 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/SchUG/Schuldauer.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40264634",
+      "hash": "sha256:f5e15cbbf2ad1954f28a8b431a82bc2c55f8ee9a0fdcd1918d9319cd7bc1a9af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Aufzeichnungen.lean"
+      ],
+      "historisch": [
+        "NOR40150928"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "77a",
+      "dokumentnummer": "NOR40282003",
+      "hash": "sha256:03fe251f021f3f9e4ce9ee9d20bdb8dd9a7d26d709aaada0c9ee31a54675b8c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Aufzeichnungen.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR40273733",
+      "hash": "sha256:2c0d9d20276bd235253502a19661d711a25bddb289ef2e7b4f04a8fdac28d592",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Entscheidungsfristen.lean"
+      ],
+      "historisch": [
+        "NOR40150927"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40212114",
+      "hash": "sha256:f2556df2b8e3ed480f2dc45c4c4b473c6bd97985c1afc5acc96efc1917147c5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Handlungsfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40212124",
+      "hash": "sha256:0dc0499db0a6ac4c83c453d5c64b80510c35b27c1d6bf20b0651f611709a379f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Handlungsfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR40212116",
+      "hash": "sha256:f7dc705baa10fe6cfe676b671d499b25d5062116a6323fcbf3a2c016d6006d1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Handlungsfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR40212118",
+      "hash": "sha256:142eaa60a068590d549bedfd5d0463659d485099042d83be8757d7e1c2f802ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Handlungsfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "72a",
+      "dokumentnummer": "NOR40264636",
+      "hash": "sha256:e9aa8060d86d451d875a47449689da713cb3305a62ff9f8a856e273e2d5d6144",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Handlungsfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "NOR40196984",
+      "hash": "sha256:6f62b2ef1742ce6ae8b18ae8edf64e49ce689088e3072b16c18f490b5679de12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Nostrifikation.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR40196968",
+      "hash": "sha256:acb6e50274edec1857f08f3bf94b81d61b15d5daac5d9b584a64100ecd648435",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Nostrifikation.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR12121800",
+      "hash": "sha256:4da9e2be2e404a45a867dcee00a3ae4fb469e49a3e1caa0fa7c79d20b8e01677",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Nostrifikation.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "82g",
+      "dokumentnummer": "NOR40282006",
+      "hash": "sha256:bc244426ce4df21e9d2feadf1aee7725f950a041a90aa20531c977f55db8f153",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Aufzeichnungen.lean"
       ]
     }
   ],

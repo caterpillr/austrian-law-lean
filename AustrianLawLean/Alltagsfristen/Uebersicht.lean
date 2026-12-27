@@ -59,9 +59,11 @@ import AustrianLawLean.BMSVG.AuszahlungFaellig15
 import AustrianLawLean.BMSVG.Selbstaendigenvorsorge49
 import AustrianLawLean.BMSVG.SelbstaendigenAuszahlung55
 import AustrianLawLean.SchUG.AbschliessendePruefung
+import AustrianLawLean.SchUG.Entscheidungsfristen
 import AustrianLawLean.SchUG.Externistenpruefung
 import AustrianLawLean.SchUG.Fernbleiben
 import AustrianLawLean.SchUG.Gegenstaende
+import AustrianLawLean.SchUG.Handlungsfaehigkeit
 import AustrianLawLean.SchUG.Schulpartner
 import AustrianLawLean.SchUG.Suspendierung
 import AustrianLawLean.SchUG.Schulveranstaltungen
@@ -69,6 +71,7 @@ import AustrianLawLean.SchUG.Widerspruch
 import AustrianLawLean.TNRSG.Jugendliche
 import AustrianLawLean.SchUG.Jahresbeurteilung
 import AustrianLawLean.SchUG.Leistungsniveaus
+import AustrianLawLean.SchUG.Nostrifikation
 import AustrianLawLean.SchUG.Noten
 import AustrianLawLean.SchUG.Schulwechsel
 import AustrianLawLean.SchUG.Wiederholungspruefung
@@ -173,6 +176,7 @@ inductive Zeile
   | steuerNachzahlung
   | finanzAufhebung
   | schulwiderspruch
+  | schulbeschwerde
   | nachschulung
   | zweitePhaseB
   | zweitePhaseMotorrad
@@ -326,6 +330,7 @@ def dauer : Zeile → Dauer
   | .steuerNachzahlung => .monate 1
   | .finanzAufhebung => .jahre 1
   | .schulwiderspruch => .tage 5
+  | .schulbeschwerde => .tage 5
   | .nachschulung => .monate 4
   | .zweitePhaseB => .monate 12
   | .zweitePhaseMotorrad => .monate 14
@@ -508,6 +513,7 @@ def beginn : Zeile → Beginn
   | .steuerNachzahlung => .bekanntgabe
   | .finanzAufhebung => .bekanntgabe
   | .schulwiderspruch => .zustellungOderVerkuendung
+  | .schulbeschwerde => .zustellung
   | .nachschulung => .anordnungNachschulung
   | .zweitePhaseB | .zweitePhaseMotorrad => .erteilung
   | .stufenAnordnung => .anordnungStufen
@@ -587,7 +593,7 @@ def frei : Zeile → Frei
   | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag => .keine
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden => .offen
+  | .lenkerauskunft | .abschleppen | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -1264,6 +1270,15 @@ theorem dauer_passt_schulwiderspruch :
     SchUG.Widerspruch.fristende ⟨2027, 1, 11⟩ = .am (tagNr 2027 1 18) ∧
     some (SchUG.Widerspruch.fristende ⟨2026, 12, 19⟩) = (frei .schulwiderspruch).nachHeiligabend.map .am := by decide +kernel
 
+/-- Beschwerde beim Gericht nach einer nicht bestandenen Wiederholungsprüfung (§ 73 Abs 5 SchUG): fünf Tage, von Mittwoch, 13., bis Montag, 18. Jänner 2027. Ob nach
+    dem 24. Dezember noch Zeit ist, ist offen. In den anderen Fällen des Nichtaufsteigens, bei nicht geschaffter letzter Klasse (nicht Matura) und nach häuslichem Unterricht sind es zwei Wochen, sonst vier. -/
+theorem dauer_passt_schulbeschwerde :
+    SchUG.Entscheidungsfristen.beschwerdeBis (.schule .nichtAufsteigenNachWH) ⟨2027, 1, 13⟩ = some (.am ((dauer .schulbeschwerde).ab ⟨2027, 1, 13⟩).toTag) ∧
+    SchUG.Entscheidungsfristen.beschwerdeBis (.schule .nichtAufsteigenNachWH) ⟨2026, 12, 19⟩ = some (.offen (tagNr 2026 12 24) (tagNr 2026 12 28)) ∧
+    frei .schulbeschwerde = .offen ∧ SchUG.Entscheidungsfristen.beschwerdefrist (.schule .nichtAufsteigenKonferenz) = .wochen 2 ∧
+    SchUG.Entscheidungsfristen.beschwerdefrist .haeuslicherUnterricht = .wochen 2 ∧ SchUG.Entscheidungsfristen.beschwerdefrist (.schule .abschlusspruefungNichtBestanden) = .wochen 4 := by
+  decide +kernel
+
 /-- Endet die Antragsfrist rechnerisch am 24. Dezember 2026, ist der 28. in allen vier Ländern offen. -/
 theorem frei_passt_grundverkehr :
     (frei .grundverkehrAntrag).nachHeiligabend = none ∧
@@ -1527,6 +1542,15 @@ theorem suspendierung_klassenforum_hinweise :
     SchUG.Schulpartner.einberufungBis .klassenforum ⟨2027, 1, 14⟩ = some (SchUG.Rueckwaertsfrist.mitOderOhneVerlaengerung ((⟨2027, 1, 14⟩ : Grundlagen.Datum).toTag + 7)) ∧
     SchUG.Schulpartner.einladungFruehGenug .klassenforum ⟨2027, 1, 14⟩ ⟨2027, 1, 28⟩ false = some .ja ∧
     SchUG.Schulpartner.einladungFruehGenug .klassenforum ⟨2027, 1, 15⟩ ⟨2027, 1, 28⟩ false = some .nein := by
+  decide +kernel
+
+/-- **Satz:** Die Hinweise zu Ansuchen an die Schule und zu ausländischen Zeugnissen: Die Schule hat vier Wochen, für die Aufnahme zwei, die Semesterferien zählen nicht mit, die
+    Herbstferien schon. Eine schriftliche Ausfertigung gibt es auf Verlangen binnen einer Woche. Die Eltern haben drei Werktage nach der Frist des Schülers. Das Ministerium hat vier Monate. -/
+theorem schulverfahren_hinweise :
+    SchUG.Entscheidungsfristen.schuleBis (fun _ => none) false ⟨2027, 4, 5⟩ = some (.am (tagNr 2027 5 3)) ∧ SchUG.Entscheidungsfristen.schuleBis (fun _ => none) true ⟨2027, 4, 5⟩ = some (.am (tagNr 2027 4 19)) ∧
+    SchUG.Entscheidungsfristen.hemmt .semester = true ∧ SchUG.Entscheidungsfristen.hemmt .herbst = false ∧
+    SchUG.Entscheidungsfristen.ausfertigungBis ⟨2027, 4, 5⟩ = .am (tagNr 2027 4 12) ∧ SchUG.Handlungsfaehigkeit.elternBis ⟨2027, 1, 11⟩ = .am (tagNr 2027 1 14) ∧
+    SchUG.Nostrifikation.ministeriumBis ⟨2027, 1, 11⟩ = some ⟨2027, 5, 11⟩ := by
   decide +kernel
 
 /-- **Satz:** Die Hinweise zum Fahrtgeld: Schulfahrtbeihilfe für das Schuljahr 2025/26 bis Mittwoch, 30. Juni 2027, Fahrtenbeihilfe für Lehrlinge
