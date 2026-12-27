@@ -7,7 +7,7 @@ Geburt bis zur Pension. Das Alter allein genügt oft nicht: Wer etwas darf, muss
 <b>Inoffiziell, keine Rechtsauskunft.</b> Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
 </div>
 
-**Nach Alter:** [Bis 13 (24)](#bis-13-jahre) · [14 (24)](#14-jahre) · [15 bis 17 (42)](#15-bis-17-jahre) · [18 (38)](#18-jahre) · [19 bis 28 (26)](#19-bis-28-jahre) · [Ab 30 (21)](#ab-30-jahren)
+**Nach Alter:** [Bis 13 (24)](#bis-13-jahre) · [14 (24)](#14-jahre) · [15 bis 17 (42)](#15-bis-17-jahre) · [18 (38)](#18-jahre) · [19 bis 28 (26)](#19-bis-28-jahre) · [Ab 30 (22)](#ab-30-jahren)
 
 **Weiter unten:** [Außerdem wissen](#was-sie-auerdem-wissen-sollten) · [Feuerwehr, Jagd, Fischerei](#feuerwehr-jagd-und-fischerei) · [„Mit 18“](#was-heit-mit-18) · [Pensionsalter der Frauen](#regelpensionsalter-der-frauen) · [Alkohol und Tabak](#jugendschutz-alkohol-und-tabak)
 
@@ -204,6 +204,7 @@ Mit 18 sind Sie volljährig; viele Gesetze knüpfen daran an.
 | 35 | Wählen und Staat | Den Grundwehrdienst müssen Sie vor diesem Alter erstmals antreten. | um den Geburtstag | [§ 20 Wehrgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218184/NOR40218184.html) · [Modell](AustrianLawLean/WG/Wehrpflicht.lean) |
 | 35 | Geld und Pension | Schulbeihilfe gibt es nur, wenn Sie den Schulbesuch vor dem 35. Geburtstag beginnen. Für Selbsterhalter und nach Kinderpflege liegt die Grenze bis zu fünf Jahre später. | um den Geburtstag | [§ 2 Schülerbeihilfengesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40153546/NOR40153546.html) · [Modell](AustrianLawLean/SchBG/Anspruch.lean) |
 | 35 | Geld und Pension | Bei der Tiroler Wohnbauförderung gilt Ihre Familie nur als Jungfamilie, solange kein Mitglied so alt ist. Es zählt der Tag, an dem Sie um die Förderung ansuchen. | am Geburtstag | [§ 2 Tiroler Wohnbauförderungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40051020/LTI40051020.html) · [Modell](AustrianLawLean/TirWFG/Gleichstellung.lean) |
+| 40 | Geld und Pension | Bei der Wiener Wohnbauförderung gilt Ihr Haushalt nur als Jungfamilie, solange kein Mitglied so alt ist. | am Geburtstag | [§ 2 Wiener Wohnbauförderungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40017738/LWI40017738.html) · [Modell](AustrianLawLean/WWFSG/Grundbegriffe.lean) |
 | 40 | Geld und Pension | Mit 312 Wochen Arbeit in zehn Jahren gibt es 39 statt 30 Wochen Arbeitslosengeld. | am Geburtstag | [§ 18 Arbeitslosenversicherungsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40262564/NOR40262564.html) · [Modell](AustrianLawLean/AlVG/Arbeitslosengeld.lean) |
 | 40 | Gesundheit und Körper | Die Kinderwunsch-Förderung (IVF-Fonds) gibt es nur, wenn die Frau bei Beginn noch keine 40 ist. | um den Geburtstag | [§ 4 IVF-Fonds-Gesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235176/NOR40235176.html) · [Modell](AustrianLawLean/IVFFondsG/Anspruch.lean) |
 | 45 | Gesundheit und Körper | Eizellen einer Spenderin bekommt eine Frau nur, solange sie noch keine 45 ist. | um den Geburtstag | [§ 3 Fortpflanzungsmedizingesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168491/NOR40168491.html) · [Modell](AustrianLawLean/FMedG/Zulaessigkeit.lean) |
