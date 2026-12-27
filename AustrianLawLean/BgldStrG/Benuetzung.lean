@@ -41,6 +41,9 @@ Abfrage vom 27. 12. 2026 (nur Rechtssätze). Norm ‚Bgld StraßenG 2005‘ §§
 * @nicht-modelliert 20000352/p37/abs4: Kostenersatz für Haltestellen und Ausweichen (‚kann … abhängig machen‘), ohne Maß
 * Ob eine Einrichtung der Straße bestimmungsgemäß ist, die Wegebeschränkungen der §§ 26 Abs 2 und 3 und die Verordnung.
 * § 35 Abs 2 Satz 1 (Anpassung oder Entfernung durch die Behörde nach Abwägung) und Abs 3 (Beseitigung).
+* @nicht-modelliert 20000352/p26/abs2: vorübergehende Beschränkung bei üblicher landwirtschaftlicher Nutzung
+* @nicht-modelliert 20000352/p26/abs3: Beschränkungen durch Verordnung der Behörde (‚kann‘)
+* @nicht-modelliert 20000352/p35/abs3: Beseitigung eines ohne Zustimmung herbeigeführten Zustands durch die Behörde
 -/
 
 -- Modultabelle: §§ 26, 35 Abs 2, 37 Bgld. Straßengesetz 2005 (Sondernutzung, Wahlwerbung, Wege für Fußgänger) | `wahlwerbung_frei_gdw`, `sondernutzung_nie_erlaubt_bei_schaden`

@@ -46,6 +46,17 @@ Abfrage vom 27. 12. 2026 (nur Rechtssätze). Norm ‚Bgld StraßenG 2005‘ §§
 * @nicht-modelliert 20000352/p18/abs3: Landesbeitrag, Ermessen (‚kann‘) ohne Maß
 * @nicht-modelliert 20000352/p18/abs4: Bedingungen und Auflagen des Landes (‚können‘)
 * Der Inhalt der Satzung außer den Stimmen (§ 21 Abs 1), die Aufgaben der Organe (§ 20 Abs 3 bis 5) und § 23 Abs 1 (Umbildung).
+* @nicht-modelliert 20000352/p19/abs1: Rechtsform und Bildung durch schriftliche Vereinbarung
+* @nicht-modelliert 20000352/p19/abs3: Inhalt und Genehmigung der Vereinbarung; nur die ausdrückliche Genehmigung geht als Tag in `genehmigt` ein
+* @nicht-modelliert 20000352/p19/abs5: Rechtspersönlichkeit und Haftung nach der Satzung
+* @nicht-modelliert 20000352/p20/abs1: Aufzählung der Organe
+* @nicht-modelliert 20000352/p20/abs3: Aufgaben der Mitgliederversammlung
+* @nicht-modelliert 20000352/p20/abs4: Vertretung durch den Vorsitz im Rahmen der Beschlüsse
+* @nicht-modelliert 20000352/p20/abs5: Stellvertretung bei Verhinderung
+* @nicht-modelliert 20000352/p20/abs7: Näheres in der Satzung
+* @nicht-modelliert 20000352/p21/abs1: Mindestinhalt der Satzung
+* @nicht-modelliert 20000352/p22/abs1: Beauftragung der Landesregierung mit der Abwicklung
+* @nicht-modelliert 20000352/p23/abs1: Umbildung bei geänderten Umständen
 -/
 
 -- Modultabelle: §§ 18 bis 23 Bgld. Straßengesetz 2005 (Güterweg: Gemeinschaft, Genehmigungsfiktion, Mehrheiten, Endabrechnung, Auflösung) | `beschluss_braucht_drittel`, `aufgeloest_gdw`

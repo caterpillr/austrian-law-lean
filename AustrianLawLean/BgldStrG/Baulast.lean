@@ -55,6 +55,27 @@ Abfrage vom 27. 12. 2026 (nur Rechtssätze). Norm ‚Bgld StraßenG 2005‘ §§
 * @nicht-modelliert 20000352/p12/abs4: Vereinbarung eines Kostenersatzes mit Anliegern (‚können‘), ohne Maß außer der Angemessenheit
 * Welche Anlage im Einzelfall unter welche Litera fällt (etwa ‚in der verkehrstechnisch notwendigen Breite‘): Der Aufrufer nennt den Anlagenteil.
 * § 11 Abs 1 und 3, § 12 Abs 6 Satz 2, § 15 (Entscheidung im Streit), §§ 16 und 17.
+* @nicht-modelliert 20000352/p7/abs1: Planung, Bau und Erhaltung nach dem Stand der Technik, Programmsatz
+* @nicht-modelliert 20000352/p7/abs2: Abwägung bei Bauvorhaben
+* @nicht-modelliert 20000352/p7/abs2a: Umweltprüfung der Straßenplanung, Verfahren mit Verweis auf das Raumplanungsgesetz
+* @nicht-modelliert 20000352/p7/abs3: geeignete Bauprodukte, Verweis auf Zulassungsrecht
+* @nicht-modelliert 20000352/p7/abs4: Überprüfungspflicht für Brücken und Stützmauern, ohne Maß für ‚regelmäßig‘
+* @nicht-modelliert 20000352/p7/abs5: der Winterdienst obliegt dem Straßenerhalter; Zuständigkeit ohne Eingaben, im Kopf zitiert
+* @nicht-modelliert 20000352/p7/abs7: Vereinbarungen des Straßenerhalters mit anderen Rechtsträgern (‚kann‘)
+* @nicht-modelliert 20000352/p11/abs1: Landesmittel für Landesstraßen, soweit nichts anderes bestimmt ist
+* @nicht-modelliert 20000352/p11/abs3: Beleuchtung von Fahrbahnteilern auf Gemeindewunsch: Gemeinde zahlt, nicht gerechnet
+* @nicht-modelliert 20000352/p12/abs3: entfallen mit LGBl. Nr. 34/2025
+* @nicht-modelliert 20000352/p13/abs1: Baulast der Gemeinden für Gemeindestraßen, Grundregel ohne Eingaben
+* @nicht-modelliert 20000352/p14/abs2: anteilige Aufteilung der Mehrkosten auf mehrere, ohne Schlüssel
+* @nicht-modelliert 20000352/p42/abs1: alte Bescheide und Zustimmungen bleiben unberührt, anhängige Verfahren laufen nach diesem Gesetz; die Funktionen prüfen keine alten Akte
+* @nicht-modelliert 20000352/p42/abs3: bestehende Eisenbahnzufahrtsstraßen: ein Drittel der Bahn, offen für ein weiteres Paket
+* @nicht-modelliert 20000352/p42/abs4: Auflassung dieser Straßen durch Verordnung
+* @nicht-modelliert 20000352/p42/abs5: Fortgeltung alter Widmungen und Güterwege
+* @nicht-modelliert 20000352/p42/abs6: Übergang für Verfahren zu den übertragenen Bundesstraßen
+* @nicht-modelliert 20000352/p42/abs7: Fortgeltung alter Trassenverordnungen
+* @nicht-modelliert 20000352/p42/abs8: Notifikationshinweis
+* @nicht-modelliert 20000352/p42/abs9: Übergang zur Umweltprüfung
+* @nicht-modelliert 20000352/p42/abs10: Übergang zu Entschädigungen für die Mitbenützung von Kanälen (früherer § 12 Abs 3)
 -/
 
 -- Modultabelle: §§ 7, 10 bis 14, 42 Abs 2 Bgld. Straßengesetz 2005 (Baulast, Ortsgebiet, Winterdienst, Mehrkosten) | `winterdienstEntfallMoeglich_gdw`, `beitrag_hoechstens_haelfte`, `grenzstrasse_haelften`

@@ -47,6 +47,7 @@ Abfrage vom 27. 12. 2026 (nur Rechtssätze). VwGH zu ‚LStVwG Stmk 1964‘ §§
 * @nicht-modelliert 20000068/p23/abs1: besondere Rechtstitel bleiben unberührt, ohne eigene Rechtsfolge zum Rechnen
 * @nicht-modelliert 20000068/p23/abs4: neuerliche Entscheidung auf Antrag bei geänderten Verhältnissen
 * Die Höhe jedes Beitrags: ‚angemessen‘, durch Verordnung.
+* @nicht-modelliert 20000068/p20/abs2: Auskunftspflicht der Unternehmung; bei Verletzung zählen die amtlichen Feststellungen
 -/
 
 -- Modultabelle: §§ 18 bis 20, 23 Stmk. Landes-Straßenverwaltungsgesetz 1964 (Mehrkosten, Erhaltungsbeitrag, Ausnahmen, Fahrverbot) | `militaer_und_linienbus_frei`, `verkehrsverbot_nur_nach_androhung`
