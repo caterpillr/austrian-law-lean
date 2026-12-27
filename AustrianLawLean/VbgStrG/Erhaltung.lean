@@ -47,14 +47,15 @@ ordentlichen Gericht anhängig waren, sind nach altem Recht zu beenden (§ 65 Ab
 
 ## Nicht modelliert
 
-* § 7 Abs 5, § 38 Abs 5 und § 44 Abs 1 Satz 2: Die Rechtsfolge folgt allein aus der Voraussetzung (eine Funktion gäbe nur die Eingabe
+* § 38 Abs 5 und § 44 Abs 1 Satz 2: Die Rechtsfolge folgt allein aus der Voraussetzung (eine Funktion gäbe nur die Eingabe
   zurück).
+* § 7 Abs 5: Kostentragung, soweit das Gesetz nichts anderes bestimmt.
 * § 38 Abs 1 und 3, § 39 Abs 1 und 2: Bau- und Erhaltungsmaßstab (Wertung) und Verordnungsermächtigungen; § 38 Abs 8 („möglichst“).
 * § 44 Abs 1 Satz 1 und § 45 Abs 2 hängen allein an der Eignung, die Benützung zu beeinträchtigen (Wertung).
 * Die Höhe aller Entschädigungen und Kosten; § 46 Abs 3 Satz 2 und Abs 4 letzter Satz (Bedingungen und Vorkehrungen ohne Maß).
 -/
 
--- Modultabelle: §§ 7, 38, 44, 46 Vorarlberger Straßengesetz (Eigentum und Grundbuch, Gehsteige, Schutz am Bodensee, Entschädigung der Nachbarn) | `unzumutbar_aber_entschaedigt`, `beeintraechtigung_ohne_unmoeglichkeit_kein_geld`
+-- Modultabelle: §§ 7, 38, 44, 46 Vorarlberger Straßengesetz (Eigentum und Grundbuch, Gehsteige, Entschädigung der Nachbarn) | `unzumutbar_aber_entschaedigt`, `beeintraechtigung_ohne_unmoeglichkeit_kein_geld`
 
 namespace AustrianLawLean.VbgStrG.Erhaltung
 
@@ -139,7 +140,7 @@ def vorkehrungenPflicht (tag : Datum) (betroffen zumutbar : Wertung) : Option We
   seit ab2014 tag (Wertung.und betroffen zumutbar)
 
 /-- **§ 38 Abs 6 Satz 2**: Ist angemessen zu entschädigen? Wenn geeignete Vorkehrungen (Satz 1: „solche“) nicht getroffen werden und eine zweckmäßige
-    Bewirtschaftung nicht mehr möglich ist (`unmoeglich`). Die Fristen rechnet `VbgStrG.Pflichten.bauEntschaedigungRechtzeitig`.
+    Bewirtschaftung nicht mehr möglich ist (`unmoeglich`: nicht mehr möglich, und zwar verursacht durch den Bau). Die Fristen rechnet `VbgStrG.Pflichten.bauEntschaedigungRechtzeitig`.
     @key 20000752/p38/abs6/satz2 -/
 def entschaedigungBau (tag : Datum) (geeigneteVorkehrungenGetroffen : Bool) (unmoeglich : Wertung) : Option Wertung :=
   seit ab2014 tag (if geeigneteVorkehrungenGetroffen then .nein else unmoeglich)

@@ -22,7 +22,7 @@ Keine Rechtsauskunft. Siehe README.
 
 VwGH-Rechtssätze, RIS-Normsuche vom 27. 12. 2026: `LStG Vlbg 2013` §§ 5, 6, 36 und 37 je 0 Treffer. § 33: ein Treffer (Ra 2017/06/0198
 vom 21. 1. 2020): Wanderweg ist nur eine bauliche Anlage; ein bloß ausgetretener Pfad fällt nicht darunter. Für Pfade gilt seit der
-Fassung LGBl. Nr. 10/2021 § 33 Abs 8; die Eingabe `wanderweg` schließt sie ein, soweit Abs 8 reicht. OGH (Suchworte zu Widerruf der
+Fassung LGBl. Nr. 10/2021 § 33 Abs 8 sinngemäß; die Funktionen hier gelten für Pfade nur, soweit Abs 8 reicht. OGH (Suchworte zu Widerruf der
 Gebrauchserlaubnis und zum Uferstreifen) 0 Treffer.
 
 ## Geltungsbeginn
@@ -41,8 +41,8 @@ Frühere Fassungen sind nicht ausgewertet.
 
 ## Befunde
 
-* **Die Zufahrtserlaubnis geht auf den neuen Eigentümer über, für den Sondergebrauch sagt das Gesetz nichts
-  (`nachfolger_zufahrt_und_sondergebrauch`).**
+* **Die Zufahrtserlaubnis geht auf den neuen Eigentümer über (Lesart der dinglichen Wirkung), für den Sondergebrauch sagt das
+  Gesetz dazu nichts (`giltFuerNachfolger`).**
 
 ## Nicht modelliert
 
@@ -53,7 +53,7 @@ Frühere Fassungen sind nicht ausgewertet.
   `VbgStrG.Wegefreiheit.entschaedigungsantragRechtzeitig`); § 37 Abs 2 und 3 (Ersichtlichmachung, Pfade).
 -/
 
--- Modultabelle: §§ 5, 6, 33, 36, 37 Vorarlberger Straßengesetz (Widerruf und Nachfolge bei Zufahrten, Wanderwege verlegen, Ausnahmen am Bodensee) | `nachfolger_zufahrt_und_sondergebrauch`, `verweigerung_nach_verlegung_zu_spaet`
+-- Modultabelle: §§ 5, 6, 33, 36, 37 Vorarlberger Straßengesetz (Widerruf und Nachfolge bei Zufahrten, Wanderwege verlegen, Ausnahmen am Bodensee) | `giltFuerNachfolger`, `verweigerung_nach_frist_und_verlegung_zu_spaet`
 
 namespace AustrianLawLean.VbgStrG.Zustimmung
 
@@ -113,8 +113,10 @@ def querungspflicht (tag : Datum) (fuerFahrzeuge durchschneidetWanderweg : Bool)
   seit ab2021 tag (fuerFahrzeuge && durchschneidetWanderweg)
 
 /-- **§ 33 Abs 5 Satz 1**: Darf ein Wanderweg verlegt werden? Nur nach Zerstörung durch Naturereignisse, nur von der Gemeinde oder
-    Organisation, die die Erhaltung übernommen hat (`erhaltendeStelle`), und soweit zum Lückenschluss notwendig. Nach Maßgabe des Abs 6.
-    @key 20000752/p33/abs5 -/
+    Organisation, die die Erhaltung übernommen hat (`erhaltendeStelle`), und soweit zum Lückenschluss notwendig. Nach Maßgabe des Abs 6:
+    `ja` heißt nur, dass Abs 5 Satz 1 nicht entgegensteht; Verständigung, Verweigerung und Bescheid prüft diese Funktion nicht.
+    @key 20000752/p33/abs5/satz1
+    @nicht-modelliert 20000752/p33/abs5/satz2: Erhaltungs- und Duldungspflicht am verlegten Abschnitt folgen allein aus der Verlegung. -/
 def verlegbar (tag : Datum) (naturereignis erhaltendeStelle : Bool) (notwendig : Wertung) : Option Wertung :=
   seit ab2021 tag (if naturereignis && erhaltendeStelle then notwendig else .nein)
 
@@ -172,19 +174,20 @@ def beschraenkungVerfuegbar (tag : Datum) (paragraph : Nat) (g : Grund) (erforde
 
 /-! ## Sätze -/
 
-/-- **Die Gebrauchserlaubnis für die Zufahrt wirkt für den Nachfolger, für die Zustimmung zum Sondergebrauch ist das offen.** -/
+/-- **Die Gebrauchserlaubnis für die Zufahrt wirkt für den Nachfolger, für die Zustimmung zum Sondergebrauch ist das offen.**
+    Ausgewiesen: entfaltet nur die Definition. -/
 theorem nachfolger_zufahrt_und_sondergebrauch (tag : Datum) (h : tag.lt ab2013 = false) :
     giltFuerNachfolger tag .zufahrt = some .ja ∧ giltFuerNachfolger tag .sondergebrauch = some .offen := by
   simp [giltFuerNachfolger, seit, h]
 
-/-- **Nach dem Tag der Verlegung ist eine Verweigerung nie sicher rechtzeitig, wenn auch die Frist ab Verständigung abgelaufen ist.** -/
-theorem verweigerung_nach_verlegung_zu_spaet (k : Fristkalender) (v l t : Datum) (hv : v.lt ab2021 = false)
+/-- **Ist die Frist ab Verständigung abgelaufen und der Tag der Verlegung vorbei, ist die Verweigerung verspätet.** -/
+theorem verweigerung_nach_frist_und_verlegung_zu_spaet (k : Fristkalender) (v l t : Datum) (hv : v.lt ab2021 = false)
     (hl : l.lt (v.plusTage 42) = false) (ht : t.le l = false)
     (hf : fristWahrt k v (v.plusTage 42) t = .nein) : verweigerungRechtzeitig k v l t = some .nein := by
   simp [verweigerungRechtzeitig, hv, hl, ht, hf]
 
 /-- **Die Wirtschaft als solche ist kein Grund für eine Ausnahme am Bodenseeufer** (die Ausübung eines Gewerbes schon), wohl aber für eine
-    Beschränkung der Wegefreiheit nach § 34. -/
+    Beschränkung der Wegefreiheit nach § 34. Ausgewiesen: entfaltet nur die Definitionen. -/
 theorem wirtschaft_nur_bei_beschraenkung (tag : Datum) (h : tag.lt ab2021 = false) (h' : tag.lt ab2014 = false) (w : Wertung) :
     uferausnahmeBewilligbar tag .wirtschaft w = some .nein ∧ beschraenkungVerfuegbar tag 34 .wirtschaft w = some w := by
   simp [uferausnahmeBewilligbar, beschraenkungVerfuegbar, seit, h, h']
@@ -203,7 +206,7 @@ example : verweigerungRechtzeitig beispielKalender ⟨2026, 3, 2⟩ ⟨2026, 5, 
     verweigerungRechtzeitig beispielKalender ⟨2026, 3, 2⟩ ⟨2026, 5, 11⟩ ⟨2026, 5, 12⟩ = some .nein ∧
     verweigerungRechtzeitig beispielKalender ⟨2026, 3, 2⟩ ⟨2026, 4, 12⟩ ⟨2026, 3, 9⟩ = none := by decide +kernel
 example : verweigerungRechtzeitig beispielKalender ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ ⟨2026, 4, 14⟩ = some .nein :=
-  verweigerung_nach_verlegung_zu_spaet _ _ _ _ (by decide) (by decide +kernel) (by decide) (by decide +kernel)
+  verweigerung_nach_frist_und_verlegung_zu_spaet _ _ _ _ (by decide) (by decide +kernel) (by decide) (by decide +kernel)
 example : behoerdeEntscheidet ⟨2026, 1, 1⟩ .ja true = some .ja ∧ behoerdeEntscheidet ⟨2026, 1, 1⟩ .ja false = some .nein := by decide
 example : uferausnahmeBewilligbar ⟨2026, 1, 1⟩ .berufsfischerei .ja = some .ja ∧
     uferausnahmeBewilligbar ⟨2026, 1, 1⟩ .sonstige .ja = some .nein ∧

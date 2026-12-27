@@ -2,6 +2,7 @@ import AustrianLawLean.VbgStrG.Erhaltung
 import AustrianLawLean.VbgStrG.Zustimmung
 import AustrianLawLean.KtnStrG.Rechte
 import AustrianLawLean.KtnStrG.Schutz
+import AustrianLawLean.VbgStrG.Benuetzung
 
 /-!
 # Fragen: Zufahrt, Zaun, Wanderweg und Straßenbeitrag in Vorarlberg und Kärnten
@@ -18,11 +19,13 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.NOeStrG.Enteignung (beispielKalender)
 
 /-- **Frage:** Sie kaufen in Vorarlberg ein Haus, für dessen Zufahrt die Gemeinde dem Vorbesitzer die Gebrauchserlaubnis gegeben hat.
-Brauchen Sie eine neue, wenn an der Zufahrt und ihrer Benützung nichts Wesentliches geändert wird?
-**Antwort:** Nein, im Modell nicht: Die Gebrauchserlaubnis hat dingliche Wirkung und gilt (als Lesart) auch für Sie, solange sie
-aufrecht ist. -/
+Brauchen Sie eine neue, wenn die Zufahrt nicht geändert wird und sich ihre Benützung nicht wesentlich ändert?
+**Antwort:** Nein. Die Gebrauchserlaubnis hat dingliche Wirkung; nach der hier vertretenen Lesart gilt sie daher auch für Sie, solange
+sie aufrecht ist. Jede Änderung der Zufahrt selbst braucht dagegen eine neue Zustimmung. -/
 theorem frage_vbg_zufahrt_kauf :
-    AustrianLawLean.VbgStrG.Zustimmung.giltFuerNachfolger ⟨2026, 6, 1⟩ .zufahrt = some .ja := by decide
+    AustrianLawLean.VbgStrG.Zustimmung.giltFuerNachfolger ⟨2026, 6, 1⟩ .zufahrt = some .ja ∧
+    AustrianLawLean.VbgStrG.Benuetzung.zufahrt ⟨2026, 6, 1⟩ (.geaenderteBenuetzung false) false true = some .zustimmungVorhanden ∧
+    AustrianLawLean.VbgStrG.Benuetzung.zufahrt ⟨2026, 6, 1⟩ .aenderung false true = some .zustimmungFehlt := by decide
 
 /-- **Frage:** Der Straßenbau in Vorarlberg schneidet Ihren Acker so ab, dass Sie ihn nicht mehr sinnvoll bewirtschaften können, und
 Zufahrten wären dem Straßenerhalter nicht zumutbar. Bekommen Sie trotzdem Geld, wenn er keine baut?
@@ -47,7 +50,8 @@ theorem frage_vbg_wanderweg :
       some .offen := by decide +kernel
 
 /-- **Frage:** Darf die Gemeinde in Vorarlberg aus wirtschaftlichen Gründen die Wegefreiheit auf unproduktiven Flächen beschränken?
-**Antwort:** Ja, wenn das erforderlich ist: Die Wirtschaft ist in § 37 genannt (im Modell als erfüllt angenommen). -/
+**Antwort:** Ja, wenn das erforderlich ist: § 37 nennt die Wirtschaft als Grund. Beschränken kann die Gemeindevertretung durch
+Verordnung; ob die Beschränkung im Einzelfall erforderlich ist, ist damit nicht gesagt. -/
 theorem frage_vbg_beschraenkung :
     AustrianLawLean.VbgStrG.Zustimmung.beschraenkungVerfuegbar ⟨2026, 6, 1⟩ 34 .wirtschaft .ja = some .ja := by decide
 

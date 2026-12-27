@@ -38,10 +38,10 @@ Frühere Fassungen und das Straßengesetz vor 2017 sind nicht ausgewertet.
 
 ## Befunde
 
-* **Das Grundbuch allein macht keine Straße (`grundbuch_allein_nie_ja`).**
-* **Ohne die Klausel zum Erlöschen darf die Straßenverwaltung nicht abschließen (`ohne_erloeschensklausel_nein`).**
+* **Das Grundbuch allein macht keine Straße (`oeffentlichesGutIstStrasse`).**
+* **Ohne die Klausel zum Erlöschen darf die Straßenverwaltung nicht abschließen (`abschlussNichtAusgeschlossen`).**
 * **Die Anzeigepflicht beim Eigentumswechsel braucht es nur bei Einrichtungen, die zu einer Liegenschaft oder Anlage gehören
-  (`anzeigeklausel_nur_bei_zugehoerigkeit`).**
+  (`abschlussNichtAusgeschlossen`).**
 
 ## Nicht modelliert
 
@@ -52,7 +52,7 @@ Frühere Fassungen und das Straßengesetz vor 2017 sind nicht ausgewertet.
 * § 57 Abs 4 Gebrauchsabgabe steht in `KtnStrG.Benuetzung.entgeltVerboten`; § 58.
 -/
 
--- Modultabelle: §§ 2, 6, 23, 57 Kärntner Straßengesetz (Sonderbenützung und Vereinbarung, Auflassung und Rekultivierung, Beitragspflicht) | `grundbuch_allein_nie_ja`, `ohne_erloeschensklausel_nein`
+-- Modultabelle: §§ 2, 6, 23, 57 Kärntner Straßengesetz (Sonderbenützung und Vereinbarung, Auflassung und Rekultivierung, Beitragspflicht) | `oeffentlichesGutIstStrasse`, `abschlussNichtAusgeschlossen`
 
 namespace AustrianLawLean.KtnStrG.Rechte
 
@@ -141,7 +141,8 @@ def abschlussNichtAusgeschlossen (tag : Datum) (v : Vereinbarung) : Option Wertu
 /-! ## Auflassung (§ 6) -/
 
 /-- **§ 6 Abs 1 Satz 2**: Wird ein Teil einer Landesstraße mit Bescheid aufgelassen? Wenn er durch Umlegung oder Umbau entbehrlich
-    wurde; für andere Gruppen sagt der Satz nichts (`none` innen).
+    wurde; für andere Gruppen sagt der Satz nichts (`none` innen). `nein` heißt nur: diese Stelle verpflichtet nicht; § 6 Abs 1
+    Satz 1 bleibt daneben.
     @key 20000303/p6/abs1/satz2 -/
 def teilstueckAufzulassen (tag : Datum) (g : Gruppe) (entbehrlichDurchUmbau : Wertung) : Option (Option Wertung) :=
   seit ab2023 tag (if g == .landesstrasse then some entbehrlichDurchUmbau else none)
@@ -155,6 +156,7 @@ def zustandBeiUebergabe (tag : Datum) (aufgelassenAls : Gruppe) (anNiedrigerGere
     else none)
 
 /-- **§ 6 Abs 3**: Muss der bisherige Straßenerhalter rekultivieren? Wenn die aufgelassene Straße nicht mehr Verkehrszwecken dienen soll.
+    `false` heißt: diese Stelle verpflichtet nicht.
     @key 20000303/p6/abs3 -/
 def rekultivierungNoetig (tag : Datum) (aufgelassen sollVerkehrDienen : Bool) : Option Bool :=
   seit ab2023 tag (aufgelassen && !sollVerkehrDienen)
@@ -177,19 +179,19 @@ def stundungszinsenVorzuschreiben (tag : Datum) (gestundet : Bool) (aushaftendCe
 
 /-! ## Sätze -/
 
-/-- **Die Eintragung als öffentliches Gut ergibt nie allein ein „ja“.** -/
+/-- **Die Eintragung als öffentliches Gut ergibt nie allein ein „ja“.** Ausgewiesen: entfaltet nur die Definition. -/
 theorem grundbuch_allein_nie_ja (tag : Datum) (dient : Bool) : oeffentlichesGutIstStrasse tag dient ≠ some .ja := by
   unfold oeffentlichesGutIstStrasse seit
   split
   · simp
   · cases dient <;> simp
 
-/-- **Ohne Klausel über das Erlöschen ohne Entschädigung ist der Abschluss ausgeschlossen**, wie gut alles andere auch steht. -/
+/-- **Ohne Klausel über das Erlöschen ohne Entschädigung ist der Abschluss ausgeschlossen**, wie gut alles andere auch steht. Ausgewiesen: entfaltet nur die Definition. -/
 theorem ohne_erloeschensklausel_nein (tag : Datum) (h : tag.lt ab2017 = false) (v : Vereinbarung) (hk : v.erloeschensklausel = false) :
     abschlussNichtAusgeschlossen tag v = some .nein := by
   simp [abschlussNichtAusgeschlossen, Benuetzung.sonderbenuetzungSchadenfrei, seit, h, hk]
 
-/-- **Gehört die Einrichtung zu keiner Liegenschaft oder Anlage, kommt es auf die Anzeigeklausel nicht an.** -/
+/-- **Gehört die Einrichtung zu keiner Liegenschaft oder Anlage, kommt es auf die Anzeigeklausel nicht an.** Ausgewiesen: entfaltet nur die Definition. -/
 theorem anzeigeklausel_nur_bei_zugehoerigkeit (tag : Datum) (v : Vereinbarung) (h : v.gehoertZuLiegenschaft = false) (a : Bool) :
     abschlussNichtAusgeschlossen tag { v with anzeigeklausel := a } = abschlussNichtAusgeschlossen tag v := by
   simp [abschlussNichtAusgeschlossen, h]

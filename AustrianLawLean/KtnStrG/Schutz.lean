@@ -30,10 +30,10 @@ Fassungen sind nicht ausgewertet.
 
 ## Befunde
 
-* **Für überregionale Radverkehrswege kann der Sichtabstand für Kulturpflanzen nicht verlangt werden (`radweg_kein_sichtabstand`).** Bei § 50 liest das
+* **Für überregionale Radverkehrswege kann der Sichtabstand für Kulturpflanzen nicht verlangt werden (`abstandVerlangbar`).** Bei § 50 liest das
   Modell Satz 3 („Dies gilt in gleicher Weise“) auch auf Satz 1 bezogen (**Lesart**; er kann auch nur den Stacheldraht meinen);
   `einfriedungEntspricht` unterscheidet darum nicht.
-* **Zu Gemeinde- und Verbindungsstraßen sagt § 45 Abs 3 nichts (`gemeindestrasse_abs3_schweigt`);** ob nach Abs 1 aufgefordert werden
+* **Zu Gemeinde- und Verbindungsstraßen sagt § 45 Abs 3 nichts (`aufforderungsPflicht`);** ob nach Abs 1 aufgefordert werden
   muss, ist damit nicht gesagt.
 
 ## Nicht modelliert
@@ -45,7 +45,7 @@ Fassungen sind nicht ausgewertet.
 * § 72 Abs 2 steht in `KtnStrG.Strafen`.
 -/
 
--- Modultabelle: §§ 41, 45, 50, 51, 54, 72 Kärntner Straßengesetz (Bausperre erlassen und aufheben, Einfriedungen, Kulturpflanzen, Lagerungen) | `gemeindestrasse_abs3_schweigt`, `radweg_kein_sichtabstand`
+-- Modultabelle: §§ 41, 45, 50, 51, 54, 72 Kärntner Straßengesetz (Bausperre erlassen, Einfriedungen, Kulturpflanzen, Lagerungen) | `aufforderungsPflicht`, `abstandVerlangbar`
 
 namespace AustrianLawLean.KtnStrG.Schutz
 
@@ -78,7 +78,7 @@ def beseitigungAnzuordnen (tag : Datum) (widerspricht antragVerwaltung : Bool) :
 
 /-- **§ 45 Abs 3**: Muss der Bürgermeister zur Hilfe auffordern? Bei Landes- und Eisenbahnzufahrtsstraßen auf Verlangen der
     Landesstraßenverwaltung, wenn die Voraussetzungen des Abs 1 vorliegen (`notfall`). Für andere Straßen sagt Abs 3 nichts
-    (`some none`).
+    (`some none`). `false` heißt: diese Stelle verpflichtet nicht.
     @key 20000303/p45/abs3 -/
 def aufforderungsPflicht (tag : Datum) (g : Gruppe) (verlangt notfall : Bool) : Option (Option Bool) :=
   seit ab2023 tag (
@@ -117,12 +117,12 @@ def imStraferkenntnisZuEntscheiden (tag : Datum) (straferkenntnis ausUebertretun
 
 /-! ## Sätze -/
 
-/-- **Zu Gemeinde- und Verbindungsstraßen sagt Abs 3 nichts**, gleich was verlangt wird. -/
+/-- **Zu Gemeinde- und Verbindungsstraßen sagt Abs 3 nichts**, gleich was verlangt wird. Ausgewiesen: entfaltet nur die Definition. -/
 theorem gemeindestrasse_abs3_schweigt (tag : Datum) (h : tag.lt ab2023 = false) (v n : Bool) :
     aufforderungsPflicht tag .gemeindestrasse v n = some none ∧ aufforderungsPflicht tag .verbindungsstrasse v n = some none := by
   simp [aufforderungsPflicht, seit, h]
 
-/-- **An überregionalen Radwegen kann der Sichtabstand nie verlangt werden.** -/
+/-- **An überregionalen Radwegen kann der Sichtabstand nie verlangt werden.** Ausgewiesen: entfaltet nur die Definition. -/
 theorem radweg_kein_sichtabstand (tag : Datum) (h : tag.lt ab2017 = false) (ho : Bool) (a : Nat) (w : Wertung) :
     abstandVerlangbar tag true ho a w = some .nein := by
   simp [abstandVerlangbar, seit, h]
