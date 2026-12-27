@@ -50,6 +50,7 @@ import AustrianLawLean.VKG.Meldungen
 import AustrianLawLean.EheG.Aufteilung
 import AustrianLawLean.SPG.Betretungsverbot
 import AustrianLawLean.UStG.Veranlagung
+import AustrianLawLean.SchUG.Gegenstaende
 
 /-!
 # Fristen im Alltag: die Zeilen der Übersichtsseite
@@ -1128,6 +1129,14 @@ theorem arbeitszeit_hinweise :
       some (.am (Grundlagen.Datum.mk 2027 4 21).toTag) ∧
     AZG.Aufzeichnungen25.hemmungZ1 argKalender ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 4, 10⟩) =
       some (.am (Grundlagen.Datum.mk 2027 3 31).toTag) := by
+  decide +kernel
+
+/-- **Satz:** Der Hinweis zur Nachmittagsbetreuung: Endet das erste Semester am 5. Februar 2027, ist Freitag, 15. Jänner 2027, der letzte Tag zum
+    Abmelden. Danach geht es nur mit besonderen Gründen. -/
+theorem nachmittagsbetreuung_hinweis :
+    SchUG.Gegenstaende.abmeldenBis ⟨2027, 2, 5⟩ = ⟨2027, 1, 15⟩ ∧
+    SchUG.Gegenstaende.betreuungAbmelden true ⟨2027, 2, 5⟩ ⟨2027, 1, 16⟩ .nein = .nein ∧
+    SchUG.Gegenstaende.betreuungAbmelden true ⟨2027, 2, 5⟩ ⟨2027, 1, 16⟩ .ja = .ja := by
   decide +kernel
 
 end AustrianLawLean.Alltagsfristen.Uebersicht

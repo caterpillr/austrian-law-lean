@@ -2360,6 +2360,7 @@ import AustrianLawLean.Fragen.SchuelerbeihilfeBezuege
 import AustrianLawLean.Fragen.SchuelerbeihilfeEinkommen
 import AustrianLawLean.Fragen.SchuelerbeihilfeVerfahren
 import AustrianLawLean.Fragen.Schuelervertretung
+import AustrianLawLean.Fragen.Schulalltag
 import AustrianLawLean.Fragen.Schulden
 import AustrianLawLean.Fragen.Schule
 import AustrianLawLean.Fragen.SchulNebengesetze
@@ -4226,9 +4227,14 @@ import AustrianLawLean.SchOG.SchulversucheAllaussagen
 import AustrianLawLean.SchOG.Uebertritt
 import AustrianLawLean.SchOG.Zugang
 import AustrianLawLean.SchPflG.Schulpflicht
+import AustrianLawLean.SchUG.Aufnahme
 import AustrianLawLean.SchUG.Aufsteigen
+import AustrianLawLean.SchUG.AusserordentlicheAufnahme
 import AustrianLawLean.SchUG.Fernbleiben
+import AustrianLawLean.SchUG.Gegenstaende
 import AustrianLawLean.SchUG.Kopftuchverbot
+import AustrianLawLean.SchUG.Schulveranstaltungen
+import AustrianLawLean.SchUG.Unterricht
 import AustrianLawLean.SchUG.Verstaendigung
 import AustrianLawLean.SchUG.Widerspruch
 import AustrianLawLean.SchUGBKV.Dauer

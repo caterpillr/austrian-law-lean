@@ -238,6 +238,10 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
   geprüft.
 * **Erbantritt:** Eine gesetzliche Frist gibt es so nicht; das Gericht setzt eine Frist von mindestens vier Wochen
   ([§ 157 AußStrG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204947/NOR40204947.html)).
+* **Nachmittagsbetreuung in der Schule:** Während des Unterrichtsjahres können Sie Ihr Kind nur zum Ende des ersten Semesters abmelden, und
+  zwar spätestens drei Wochen davor. Endet das Semester am Freitag, 5. Februar 2027, geht das bis Freitag, 15. Jänner 2027. Zu einem anderen
+  Zeitpunkt brauchen Sie besonders berücksichtigungswürdige Gründe
+  ([§ 12a SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40130084/NOR40130084.html), [Modell](AustrianLawLean/SchUG/Gegenstaende.lean)).
 * **Geerbte Pistole oder geerbtes Gewehr:** Ab dem Tag, an dem die Waffe Ihnen gehört, haben Sie zwölf Monate, um eine Berechtigung
   nachzuweisen, etwa eine Waffenbesitzkarte, oder jemanden zu nennen, der die Waffe haben darf. Ein Antrag in dieser Zeit genügt, bis
   darüber entschieden ist. Sonst fällt eine Waffe, die die Behörde sichergestellt hat, an den Bund. Liegt die Waffe bei Ihnen und bekommen

@@ -182,8 +182,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Fragen/Kopftuchverbot.lean",
         "AustrianLawLean/SchUG/Kopftuchverbot.lean",
-        "AustrianLawLean/Fragen/Kopftuchverbot.lean"
+        "AustrianLawLean/SchUG/Unterricht.lean"
       ],
       "notiz": "nur Abs 1 (Geltungsbereich: öffentliche Schulen und Schulen mit Öffentlichkeitsrecht)"
     },
@@ -278,6 +279,279 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/BRPG/Widerspruch.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40247608",
+      "hash": "sha256:854d1e7dae87c15fb81874b3107eeb5b4730642de5dbc6aa7fd52ba115aefec9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Aufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40240070",
+      "hash": "sha256:6a5e1a8a17518019dd00d16b7122a7040700704dc08cdd4eff4e6f2bec8f9431",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Aufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40074687",
+      "hash": "sha256:a78338aa32574d59c86593fb1142eb2c01cd803918ce32223e61c0a35558a823",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Aufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40196937",
+      "hash": "sha256:21351574504509c4431ac6aa82598f1381f3e0f88a947f8d3d238b2fc6340261",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Aufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40196938",
+      "hash": "sha256:880b432f10ee2e072d97d756329752f6f90c28aec2c0d9a857edfc7be3da48c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Aufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40019399",
+      "hash": "sha256:47ecfbaab5de9e734b1694c87bb9c97081b89c422a695f1a10ba22884f708ae5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Schulveranstaltungen.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "NOR40275505",
+      "hash": "sha256:59a7d4b46e92d094e872047e95b5303b6e65d939d384eb6c68ad358a9cbbce06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Schulveranstaltungen.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "13b",
+      "dokumentnummer": "NOR40256597",
+      "hash": "sha256:0471fd3f6ac00aaee23fdba86110e15c83bee7b260306fb95187f35d2c52305d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Schulveranstaltungen.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40275502",
+      "hash": "sha256:38f00560b78fefc6c86f7ef4088041de52edb1f990f9cdd8e645d2bae5e0b8e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Gegenstaende.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40275504",
+      "hash": "sha256:e5f4a5fddde6f2bd832d468b83cb1234982783bd7d48aa7f2534054e22b70153",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Gegenstaende.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "NOR40130084",
+      "hash": "sha256:a15fdabf17a814b76033d5ecbe5bbee5b49ae5d03e1dd786f3cbea9491153763",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Gegenstaende.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12121760",
+      "hash": "sha256:4376564355c5c21695e4c1e7194c670e9eaebba1ea62e802aa6a4fcb7ecdb3f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Unterricht.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "NOR12124117",
+      "hash": "sha256:1395e2c024616e2783ee640fc95af752123728befd0fadda521c3c74da5c8a60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Unterricht.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "2b",
+      "dokumentnummer": "NOR40203763",
+      "hash": "sha256:fe081acd3707eaf8b8b02e3be777b193ea598df8b4fa88e8b3c791ca66e7751f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Unterricht.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40270629",
+      "hash": "sha256:552a92848c4d1bba25bc4fb8058352001b2c5280a5d238fa6e02fae08e783201",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Unterricht.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40196980",
+      "hash": "sha256:e670870e9d97fc4eb9177c3a8f93be7b0e7e5d3c5383c61b2b7d5a927dbf7b6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Unterricht.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40119622",
+      "hash": "sha256:ab378fc4d947b5b08bf84c29b1504822c54cc02dca8c9c18a26e2348c51511d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Unterricht.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "14a",
+      "dokumentnummer": "NOR40230635",
+      "hash": "sha256:8b927e2353762ea3fd1d052614a0ce502d1fc816335999437f1efd7850fff329",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Unterricht.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40119623",
+      "hash": "sha256:935a76303d83a19827bbe962bd0734853ec8dfb8e8627af69338fc9d4310b545",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Unterricht.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40150775",
+      "hash": "sha256:d14c4e468c318b226da33e5fa68ee032f60c877eeec5d5a46eda86633f8a131f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Unterricht.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40250437",
+      "hash": "sha256:340d32894b85b64c2e39b46f21ee732cf7d1f7eefcbccb2a528721a41d67b3ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SchUG/Unterricht.lean"
       ]
     }
   ],
