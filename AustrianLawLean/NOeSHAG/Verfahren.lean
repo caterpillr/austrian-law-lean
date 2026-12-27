@@ -59,7 +59,7 @@ Niederösterreich (`--gericht Lvwg`); sie sind nicht gelesen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 21, 25, 27, 39 bis 42 NÖ SAG | `bescheidpflicht_dauerleistung`, `kostenersatz_hauptwohnsitz_geht_vor`
+-- Modultabelle: §§ 21, 25, 27, 39 bis 42 NÖ SAG | `bescheidpflicht_dauerleistung`, `minderjaehrig_kein_eigener_antrag`
 
 namespace AustrianLawLean.NOeSHAG.Verfahren
 
@@ -319,7 +319,7 @@ theorem oertlich_beispiele :
 def kostenersatzZustaendig (hauptwohnsitz aufenthalt leistungsbezirk : Option String) : Option String :=
   hauptwohnsitz.or (aufenthalt.or leistungsbezirk)
 
-/-- Der Hauptwohnsitz geht vor. -/
+/-- Der Hauptwohnsitz geht vor (ausgewiesen: folgt aus der Definition). -/
 theorem kostenersatz_hauptwohnsitz_geht_vor (h : String) (a l : Option String) :
     kostenersatzZustaendig (some h) a l = some h := rfl
 
