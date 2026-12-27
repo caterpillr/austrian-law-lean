@@ -133,7 +133,7 @@ theorem spg_richtlinie_aussprache :
 /-- Befund: Bis 31. August 2025 konnte man das Gericht verlangen, seither ist es `offen`. Ist ein eigenes Recht verletzt, bleibt die Beschwerde nach § 88. -/
 theorem spg_richtlinie_gericht :
     Antwort.nichtVerletzt.gericht ⟨2025, 8, 31⟩ true nein = ja ∧ Antwort.nichtVerletzt.gericht ⟨2025, 8, 31⟩ false nein = nein ∧ Antwort.nichtVerletzt.gericht ⟨2025, 9, 1⟩ true nein = offen ∧
-    Antwort.dreiMonateKeine.gericht ⟨2025, 8, 31⟩ false nein = ja ∧ Antwort.dreiMonateKeine.gericht ⟨2026, 9, 1⟩ true nein = offen ∧ Antwort.richtlinieVerletzt.gericht ⟨2026, 9, 1⟩ true nein = nein ∧
+    Antwort.dreiMonateKeine.gericht ⟨2025, 8, 31⟩ false nein = ja ∧ Antwort.dreiMonateKeine.gericht ⟨2025, 9, 1⟩ true nein = offen ∧ Antwort.richtlinieVerletzt.gericht ⟨2026, 9, 1⟩ true nein = nein ∧
     Antwort.nichtVerletzt.gericht ⟨2026, 9, 1⟩ true ja = ja := by
   decide
 

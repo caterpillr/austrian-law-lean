@@ -25,7 +25,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 82 und 83 SPG.
 ### § 82 SPG: Aggressives Verhalten gegen die Polizei ist seit 2016 auch ohne Behinderung der Amtshandlung strafbar, der VwGH verlangt sie weiterhin
 **Art:** Höchstgericht
 
-**Wortlaut:** § 82 Abs 1 Satz 1 SPG: „Wer sich trotz vorausgegangener Abmahnung gegenüber einem Organ der öffentlichen Aufsicht oder gegenüber einem militärischen Organ im Wachdienst, während diese ihre gesetzlichen Aufgaben wahrnehmen, aggressiv verhält, begeht eine Verwaltungsübertretung“ (`NOR40279867`). BGBl. I Nr. 61/2016 hat mit 1. August 2016 die Worte „und dadurch eine Amtshandlung behindert“ gestrichen.
+**Wortlaut:** § 82 Abs 1 Satz 1 SPG: „Wer sich trotz vorausgegangener Abmahnung gegenüber einem Organ der öffentlichen Aufsicht oder gegenüber einem militärischen Organ im Wachdienst, während diese ihre gesetzlichen Aufgaben wahrnehmen, aggressiv verhält, begeht eine Verwaltungsübertretung“ (`NOR40279867`). BGBl. I Nr. 61/2016 hat mit 1. August 2016 die Worte ‚und dadurch eine Amtshandlung behindert‘ gestrichen.
 
 **Rechtsprechung:** VwGH Ra 2018/01/0291, 25. September 2018 (`ECLI:AT:VWGH:2018:RA2018010291.L02`): »Somit setzt der Tatbestand des § 82 Abs. 1 SPG ein aggressives Verhalten und eine dadurch bedingte "Behinderung der Amtshandlung" voraus«. Als Beleg nennt der VwGH die Erläuterungen zur Stammfassung (148 der Beilagen, XVIII. GP).
 

@@ -271,7 +271,7 @@ theorem spg_rsb_ende :
 
 /-- Befund: Ohne 92 anwesende Abgeordnete oder ohne zwei Drittel der Stimmen bleiben seine Rechte, wie sie sind. -/
 theorem spg_rsb_zweidrittel :
-    einschraenkungBeschlossen 92 60 30 = true ∧ einschraenkungBeschlossen 91 91 0 = false ∧ einschraenkungBeschlossen 183 121 62 = false ∧ einschraenkungBeschlossen 183 122 61 = true ∧ einschraenkungBeschlossen 183 0 0 = false := by
+    einschraenkungBeschlossen 92 60 30 = true ∧ einschraenkungBeschlossen 91 91 0 = false ∧ einschraenkungBeschlossen 183 121 62 = false ∧ einschraenkungBeschlossen 183 122 61 = true ∧ einschraenkungBeschlossen 183 0 0 = false ∧ einschraenkungBeschlossen 183 1 0 = true := by
   decide
 
 /-- Befund: Verdeckte Maßnahmen muss die Polizei melden, Handyortung und Netzbetreiber ehestmöglich. Bei Kameras an öffentlichen Orten hat er vorher drei Werktage. -/
