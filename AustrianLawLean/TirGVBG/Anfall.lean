@@ -69,6 +69,26 @@ Funktionen mit Stichtag geben vor dem Beginn der modellierten Fassung `none` (§
 * § 49b Abs 3 (Neuberechnung bei vorzeitigem Ende: der Text nennt keinen Rechenweg) und Abs 4 (Abfertigung), § 92a
   (Vereinbarung des Sabbatical).
 * § 51 Abs 3 (Konto), § 52 Abs 2 bis 4, 8 bis 10, § 67 Abs 1 bis 4, 6 und 7.
+* @nicht-modelliert 20000488/p49a/abs1/satz2: Neubemessung bei geänderten Werten: neuer Aufruf.
+* @nicht-modelliert 20000488/p49a/abs3: Zurechnung zum Monatsentgelt für andere Ansprüche.
+* @nicht-modelliert 20000488/p49b/abs3: Neuberechnung bei vorzeitigem Ende: kein Rechenweg im Text.
+* @nicht-modelliert 20000488/p49b/abs4: Abfertigung ohne Kürzung.
+* @nicht-modelliert 20000488/p50/abs2: Änderungen wirken mit der Maßnahme: keine Rechenregel.
+* @nicht-modelliert 20000488/p51/abs1/satz2: Vorzeitige Auszahlung aus organisatorischen Gründen.
+* @nicht-modelliert 20000488/p51/abs3: Überweisung auf ein Konto.
+* @nicht-modelliert 20000488/p52/abs1: Katalog der Nebengebühren; Anspruch nur neben dem Monatsentgelt.
+* @nicht-modelliert 20000488/p52/abs2: Pauschalierung: Ermessen.
+* @nicht-modelliert 20000488/p52/abs3: Bemessung des Pauschales: Festsetzung durch die Gemeinde.
+* @nicht-modelliert 20000488/p52/abs4: Auszahlung mit dem Monatsentgelt.
+* @nicht-modelliert 20000488/p52/abs6/satz1: Voraussetzung der Neubemessung ist eine Wertung (wesentliche Änderung).
+* @nicht-modelliert 20000488/p52/abs8: Wiederantritt nach Karenz oder Dienst: Verweis auf § 50.
+* @nicht-modelliert 20000488/p52/abs9: Sonstige Pauschalen bei Teilzeit: Ausmaß nicht bestimmt.
+* @nicht-modelliert 20000488/p67/abs1: Dienstkleidung und Sachbehelfe.
+* @nicht-modelliert 20000488/p67/abs2: Zuweisung einer Wohnung.
+* @nicht-modelliert 20000488/p67/abs3: Zustimmung zu baulichen Veränderungen.
+* @nicht-modelliert 20000488/p67/abs4: Entziehungsgründe; Befugnis des Dienstgebers.
+* @nicht-modelliert 20000488/p67/abs6: Sinngemäße Geltung für Grundstücke und Garagen.
+* @nicht-modelliert 20000488/p67/abs7: Angemessene Vergütung: Höhe nicht bestimmt.
 -/
 
 -- Modultabelle: §§ 49a, 49b, 50 bis 52, 67 G-VBG 2012 Tirol: Anfall, Auszahlung, Ruhen | `ausgleich_nie_ueber_grundlage`, `ruht_grenztag_offen`
@@ -127,7 +147,8 @@ def ersterMonat (antritt : Datum) (betragCent : Nat) : Rat :=
   (betragCent : Rat) * (Datum.tageImMonat antritt.jahr antritt.monat - antritt.tag + 1 : Nat)
     / Datum.tageImMonat antritt.jahr antritt.monat
 
-/-- § 50 Abs 3 und 4: der Teil für den Monat, in dem das Dienstverhältnis am Tag `ende` endet (bei Antritt am Ersten oder früher). -/
+/-- § 50 Abs 3 und 4: der Teil für den Monat, in dem das Dienstverhältnis am Tag `ende` endet (bei Antritt am Ersten oder früher).
+    @key 20000488/p50/abs3/satz1 -/
 def letzterMonat (ende : Datum) (betragCent : Nat) : Rat :=
   (betragCent : Rat) * ende.tag / Datum.tageImMonat ende.jahr ende.monat
 
@@ -179,7 +200,8 @@ def kaufmaennisch (cent : Rat) : Int := (cent + 1 / 2).floor
     oder Dienstunfall) am `beginn` anfängt und am `letzter` Tag endet. Die Monatsfrist endet entweder am Tag vor dem
     gleichbezeichneten Tag des Folgemonats oder an diesem; der Text sagt nicht, welches. Am Grenztag ist das Ergebnis `offen`.
     Vor dem 1. Jänner 2025: `none`.
-    @key 20000488/p52/abs5/satz2 -/
+    @key 20000488/p52/abs5/satz2
+    @key 20000488/p52/abs5/satz1 -/
 def nebengebuehrRuht (beginn letzter tag : Datum) : Option Wertung :=
   if Datum.lt tag ⟨2025, 1, 1⟩ then none
   else

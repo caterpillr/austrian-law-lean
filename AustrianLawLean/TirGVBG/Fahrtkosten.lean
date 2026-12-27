@@ -51,6 +51,15 @@ setzt eine Verordnung der Landesregierung fest (nicht gelesen): Beide sind Einga
 * § 64 Abs 3 Sätze 2 und 3 (Verordnung), Abs 4 Berechnung des Pauschbetrags nach der Strecke (Verordnung), Abs 6 und 8
   (§ 52 Abs 5: siehe `TirGVBG.Anfall`).
 * § 64a Abs 3 Satz 2 (Einmalzahlung nach Reisegebührenrecht), Abs 4 Satz 2, Abs 5 (Meldungen bei Änderung), Abs 6.
+* @nicht-modelliert 20000488/p64/abs3/satz2: Verordnung der Landesregierung.
+* @nicht-modelliert 20000488/p64/abs3/satz3: Bemessung des Eigenanteils durch die Verordnung.
+* @nicht-modelliert 20000488/p64/abs6: Ruhen wie nach § 52 Abs 5 (`TirGVBG.Anfall.nebengebuehrRuht`).
+* @nicht-modelliert 20000488/p64/abs8: Einordnung als Aufwandsentschädigung.
+* @nicht-modelliert 20000488/p64a/abs1: Grundsatz der Erstattung auf Ansuchen.
+* @nicht-modelliert 20000488/p64a/abs3/satz2: Einmalzahlung nach Reisegebührenrecht.
+* @nicht-modelliert 20000488/p64a/abs4: Nachweis des Kaufs.
+* @nicht-modelliert 20000488/p64a/abs5: Meldungen bei Änderungen.
+* @nicht-modelliert 20000488/p64a/abs6: Ruhen wie nach § 52 Abs 5.
 -/
 
 -- Modultabelle: §§ 64, 64a G-VBG 2012 Tirol: Fahrtkostenzuschuss und Jahresticket | `zuschuss_hoechstens_auslagen`, `ansuchen_offen`

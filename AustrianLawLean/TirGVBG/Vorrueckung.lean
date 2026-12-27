@@ -81,6 +81,16 @@ Entlohnungsgruppe a ist für beide Fassungen gerechnet. Die Vorrückungstermine 
 * § 149 Abs 1 (VBG 1948 § 26 statt § 44) und Abs 2 und 3.
 * Dass ein Stichtag an einem Tag, den der Monat nicht hat, auf den Monatsletzten fällt, ist eine **Lesart**.
 * § 45a (Wechsel in das Entlohnungsschema Gesundheit und Sozialbetreuung; §§ 122 bis 127 nicht modelliert).
+* @nicht-modelliert 20000488/p149/abs1: Eintritt vor dem 1. Oktober 1995: VBG 1948 § 26; nur als Eingabe `alt149`.
+* @nicht-modelliert 20000488/p149/abs2: Gleichgestellte Zeiten für die Anwendung dieser Altregel.
+* @nicht-modelliert 20000488/p149/abs3: Jubiläumsstichtag, nicht Gegenstand dieses Moduls.
+* @nicht-modelliert 20000488/p44/abs5: Früher unwirksame Zeiten: Die Eingaben sind bereinigt.
+* @nicht-modelliert 20000488/p44/abs6: Verbot der doppelten Berücksichtigung: Die Eingaben sind bereinigt.
+* @nicht-modelliert 20000488/p44/abs7: Belehrung und Feststellung; der Tag der Belehrung ist Eingabe.
+* @nicht-modelliert 20000488/p44/abs9: Anführung im Dienstvertrag.
+* @nicht-modelliert 20000488/p45/abs1: Begriff der Überstellung; Voraussetzung als Eingaben.
+* @nicht-modelliert 20000488/p45/abs3/satz2: Dienstzulagen für eine Verwendung zählen nicht: Die eingegebenen Entgelte sind ohne sie.
+* @nicht-modelliert 20000488/p43/abs3/satz2: Überstellung in eine höhere Stufe als 3a (§ 157 Abs 3 sinngemäß).
 -/
 
 -- Modultabelle: §§ 43 bis 45 G-VBG 2012 Tirol: Vorrückung, Vorrückungsstichtag, Überstellung | `stichtag_erster_april`, `sonstige_hoechstens`
@@ -122,7 +132,8 @@ def termin (jahrestag : Datum) : Datum :=
   else if jahrestag.monat ≤ 9 then ⟨jahrestag.jahr, 7, 1⟩
   else ⟨jahrestag.jahr + 1, 1, 1⟩
 
-/-- Der Vorrückungstermin in die Entlohnungsstufe `stufe` bei dem Vorrückungsstichtag `stichtag`. -/
+/-- Der Vorrückungstermin in die Entlohnungsstufe `stufe` bei dem Vorrückungsstichtag `stichtag`.
+    @key 20000488/p43/abs1 -/
 def terminStufe (stichtag : Datum) (stufe : Nat) (ohneMatura : Bool) : Datum :=
   termin (stichtag.plusJahre (jahreBis stufe ohneMatura))
 
@@ -167,7 +178,9 @@ def sonstigeHalbmonate (monate : Nat) : Nat := 2 * min monate 36 + min (monate -
     Dienstverhältnisse vor dem 1. September 2026 fallen unter die frühere Fassung (§ 149 Abs 4), `alt149` (Eintritt vor dem
     1. Oktober 1995 ohne Unterbrechung) unter das VBG 1948, der 8. Abschnitt unter eigene Regeln: jeweils `none`.
     @key 20000488/p149/abs4
-    @key 20000488/p44/abs3/satz1 -/
+    @key 20000488/p44/abs3/satz1
+    @key 20000488/p44/abs2
+    @key 20000488/p44/abs3 -/
 def angerechnetHalbmonate (abschnitt8 alt149 : Bool) (dienstbeginn : Datum) (oeffentlich praesenz taetigkeit sonstige : Nat)
     (bedeutung : Wertung) (vorher gleich : Bool) : Option Nat :=
   if abschnitt8 || alt149 || Datum.lt dienstbeginn ⟨2026, 9, 1⟩ then none
