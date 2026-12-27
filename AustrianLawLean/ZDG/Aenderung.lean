@@ -46,6 +46,12 @@ Abgefragt am 27. Dezember 2026: `ris.py judikatur "ZDG §18" --gericht Vwgh --te
 * **VwGH 26. 2. 2002, 2001/11/0191** (Rechtssatz, `ECLI:AT:VWGH:2002:2001110191.X02`): Für die Unterbrechung nach § 19 Abs 3 kommt es
   »allein darauf an, dass eine geeignete andere Einrichtung nicht zu finden ist«, nicht auf die Zustimmung ihres Trägers.
 
+## Geltungsbeginn
+
+§ 11 Abs 2 und §§ 17 bis 19 gelten in der modellierten Fassung seit 1. Oktober 2005 (BGBl. I Nr. 106/2005; § 76c Abs 21 ZDG), § 2a Abs 4
+seit 1. Jänner 2014 (BGBl. I Nr. 161/2013; § 76c Abs 30; gelesen in `NOR40270926`). Für frühere Tage geben die Funktionen mit Stichtag
+`none`.
+
 ## Befunde
 
 * **Ein Streik allein unterbricht nicht** (`streik_ohne_einfluss_auf_unterbrechung`): § 19 Abs 3 nennt nur die Z 1, 2 und 3 des § 18. Ein
@@ -118,8 +124,8 @@ def grundFuerAndereArbeit (l : Lage) : Wertung := l.eignungFehlt.oder l.keinBeda
     @key 10005603/p17/z2
     @key 10005603/p17/z3
     @key 10005603/p17/t1 -/
-def andereTaetigkeit (l : Lage) (t : Datum) : Option Wertung :=
-  if Datum.lt t abNovelle2005 then none
+def andereTaetigkeit (l : Lage) (stichtag : Datum) : Option Wertung :=
+  if Datum.lt stichtag abNovelle2005 then none
   else some ((Wertung.ofBool (!l.anerkennungWiderrufen)).und
     (((grundFuerAndereArbeit l).und l.andereTaetigkeitMoeglich).oder l.interesseAndereArt))
 
@@ -134,14 +140,14 @@ def paragraf18Z1bis3 (l : Lage) : Wertung :=
     @key 10005603/p18/z4
     @key 10005603/p18/z5
     @key 10005603/p18/t1 -/
-def andereEinrichtung (l : Lage) (t : Datum) : Option Wertung :=
-  if Datum.lt t abNovelle2005 then none
+def andereEinrichtung (l : Lage) (stichtag : Datum) : Option Wertung :=
+  if Datum.lt stichtag abNovelle2005 then none
   else some (((paragraf18Z1bis3 l).oder (Wertung.ofBool l.streikOderAussperrung)).oder l.interesseAndereEinrichtung)
 
 /-- § 19 Abs 3 Satz 1: Ist der Dienst zu unterbrechen?
     @key 10005603/p19/abs3/satz1 -/
-def unterbrechung (l : Lage) (t : Datum) : Option Wertung :=
-  if Datum.lt t abNovelle2005 then none
+def unterbrechung (l : Lage) (stichtag : Datum) : Option Wertung :=
+  if Datum.lt stichtag abNovelle2005 then none
   else some ((paragraf18Z1bis3 l).und l.andereEinrichtungZuFinden.nicht)
 
 /-- Befund: Ob ein Streik vorliegt, ändert an der Unterbrechung nichts. -/
@@ -200,8 +206,8 @@ inductive Bescheid where
     `ja`: Das Bundesverwaltungsgericht hat sie zuzuerkennen; `none`: andere Bescheide (hier nicht geregelt) oder vor 2014.
     @key 10005603/p2a/abs4/satz2
     @key 10005603/p2a/abs4/satz4 -/
-def aufschiebendeWirkung (b : Bescheid) (antrag : Bool) (zwingendeInteressen unverhaeltnismaessig : Wertung) (t : Datum) : Option Wertung :=
-  if Datum.lt t abNovelle2014 then none
+def aufschiebendeWirkung (b : Bescheid) (antrag : Bool) (zwingendeInteressen unverhaeltnismaessig : Wertung) (stichtag : Datum) : Option Wertung :=
+  if Datum.lt stichtag abNovelle2014 then none
   else match b with
     | .anderer => none
     | _ => some (if antrag then zwingendeInteressen.nicht.und unverhaeltnismaessig else .nein)

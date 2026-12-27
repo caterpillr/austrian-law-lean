@@ -109,3 +109,7 @@ mit `lake env lean` nachgerechnet. Kein Mensch hat die rechtliche Richtigkeit ge
 | 19 | Am Feld `beendet` steht, dass der Tag nicht vor der Zustellung liegt. |
 
 Nach der Erledigung kein zweiter Review-Durchgang.
+
+Nachtrag aus der Schlussprüfung (Datumsregeln): Jedes Modul hat einen Abschnitt ‚Geltungsbeginn‘; der Tag heißt `stichtag`;
+`anerkennungsfaehig`, `ueberschreitungZulaessig`, `kuerzungErlaubt` und `gekuerztAuf` geben für frühere Tage `none` (der reine Vergleich steht
+in `unterSiebzigProzent`).
