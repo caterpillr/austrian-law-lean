@@ -3229,10 +3229,15 @@
 | [`NOeAufzO/Pruefung.lean`](AustrianLawLean/NOeAufzO/Pruefung.lean) | § 12 NÖ Aufzugstechnikverordnung 2017, § 7 NÖ Aufzugsordnung 2016 (Abstände, Toleranz) | `intervall`, `rechtzeitig` |
 | [`NOeAufzO/Sicherheitspruefung.lean`](AustrianLawLean/NOeAufzO/Sicherheitspruefung.lean) | § 9 NÖ Aufzugsordnung 2016, § 13 NÖ ATV 2017 (Fristen nach Baujahr) | `baujahrTermin`, `pruefungRechtzeitig` |
 | [`NOeAufzO/Verfahren.lean`](AustrianLawLean/NOeAufzO/Verfahren.lean) | §§ 4, 6, 12, 15, 20 NÖ Aufzugsordnung 2016 (Bewilligung, Abnahme, Betriebsanlagen, Inspektionsstellen) | `bewilligungspflichtig`, `betriebsregelnGelten`, `betriebsanlage_vorher_nachher` |
+| [`NOeBestG/Anlagen.lean`](AustrianLawLean/NOeBestG/Anlagen.lean) | §§ 20, 20a, 21, 22, 22a, 23, 24, 25 NÖ Bestattungsgesetz 2007 (Bestattungsanlagen) | `ohne_dauerhaftes_recht_keine_bewilligung`, `private_hoechstens_acht` |
 | [`NOeBestG/Bestimmung.lean`](AustrianLawLean/NOeBestG/Bestimmung.lean) | §§ 12, 17 Abs 2 NÖ Bestattungsgesetz 2007 (Bestimmungsrecht, Urne außerhalb des Friedhofs) | `lebensgefaehrte_vor_kindern` |
 | [`NOeBestG/Fristen.lean`](AustrianLawLean/NOeBestG/Fristen.lean) | §§ 6 Abs 1, 11 Abs 1 und 2 NÖ BestG 2007: Totenbeschau-Frist, Bestattungsfrist mit und ohne Kühlung, Aufschub | `kuehlung_verlaengert`, `bestattung_grenze_mit_kuehlung`, `offen_nur_nach_zehn` |
+| [`NOeBestG/Gebuehren.lean`](AustrianLawLean/NOeBestG/Gebuehren.lean) | §§ 34 bis 39 NÖ Bestattungsgesetz 2007 (Friedhofsgebühren) | `verlaengerung_nie_hoeher`, `rueckerstattung_hoechstens_gebuehr` |
 | [`NOeBestG/Grab.lean`](AustrianLawLean/NOeBestG/Grab.lean) | §§ 19, 27, 28, 29, 30, 33 NÖ Bestattungsgesetz 2007 (Grabrecht) | `erdgrab_ende`, `eintritt_frist`, `mahnung_jahreswechsel` |
+| [`NOeBestG/Grabstellen.lean`](AustrianLawLean/NOeBestG/Grabstellen.lean) | §§ 26, 29 Abs 3 bis 5, 31, 32, 33 NÖ Bestattungsgesetz 2007 (Grabstellen) | `sperre_wirkt_nicht_bei_bindung`, `denkmal_bleibt_bei_rechtzeitiger_entfernung` |
 | [`NOeBestG/Strafen.lean`](AustrianLawLean/NOeBestG/Strafen.lean) | § 40 NÖ Bestattungsgesetz 2007, Strafrahmen | `anlage_fuenffach`, `versuch_nicht_strafbar_noe` |
+| [`NOeBestG/Totenbeschau.lean`](AustrianLawLean/NOeBestG/Totenbeschau.lean) | §§ 2, 3, 4, 6, 7, 8, 9, 10 NÖ Bestattungsgesetz 2007 (Anzeige, Totenbeschau, Obduktion) | `obduktion_nur_schriftlich`, `bescheinigung_erst_nach_freigabe` |
+| [`NOeBestG/Ueberfuehrung.lean`](AustrianLawLean/NOeBestG/Ueberfuehrung.lean) | §§ 13, 15, 16, 17 Abs 4, 18 NÖ Bestattungsgesetz 2007 (Aufbahrung, Bestattung, Überführung) | `aufbahrung_ohne_gutachten`, `ueberfuehrung_nur_unternehmen` |
 | [`NOeBO/Querschnitt.lean`](AustrianLawLean/NOeBO/Querschnitt.lean) | §§ 14, 15, 17 NÖ BO 2014, VwGH Ra 2026/05/0083 | `gartenhaus_randfaelle`, `pv_nie_bewilligung`, `einfriedung_nie_frei` |
 | [`NOeBuG/Ausschank.lean`](AustrianLawLean/NOeBuG/Ausschank.lean) | §§ 7 bis 10 NÖ BuG | `zeit_grenzen`, `pause_grenzen`, `beginn_grenze` |
 | [`NOeBuG/Betrieb.lean`](AustrianLawLean/NOeBuG/Betrieb.lean) | §§ 3, 4, 5, 10, 11, 13 NÖ BuG | `zukauf_haltbar_grenze`, `standort_erzeugung` |

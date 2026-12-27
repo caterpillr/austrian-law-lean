@@ -1997,6 +1997,7 @@ import AustrianLawLean.Fragen.Bestattung
 import AustrianLawLean.Fragen.BestattungGrabStmkKtn
 import AustrianLawLean.Fragen.BestattungGrabStrafen
 import AustrianLawLean.Fragen.BestattungLaender
+import AustrianLawLean.Fragen.BestattungNoeRest
 import AustrianLawLean.Fragen.BestattungRest
 import AustrianLawLean.Fragen.BestattungUebersicht
 import AustrianLawLean.Fragen.BetraegeDesJahres
@@ -3955,10 +3956,15 @@ import AustrianLawLean.NOeAufzO.Betrieb
 import AustrianLawLean.NOeAufzO.Pruefung
 import AustrianLawLean.NOeAufzO.Sicherheitspruefung
 import AustrianLawLean.NOeAufzO.Verfahren
+import AustrianLawLean.NOeBestG.Anlagen
 import AustrianLawLean.NOeBestG.Bestimmung
 import AustrianLawLean.NOeBestG.Fristen
+import AustrianLawLean.NOeBestG.Gebuehren
 import AustrianLawLean.NOeBestG.Grab
+import AustrianLawLean.NOeBestG.Grabstellen
 import AustrianLawLean.NOeBestG.Strafen
+import AustrianLawLean.NOeBestG.Totenbeschau
+import AustrianLawLean.NOeBestG.Ueberfuehrung
 import AustrianLawLean.NOeBO.Querschnitt
 import AustrianLawLean.NOeBuG.Ausschank
 import AustrianLawLean.NOeBuG.Betrieb

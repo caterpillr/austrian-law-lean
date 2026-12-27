@@ -16,7 +16,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/NOeBestG/Fristen.lean"
+        "AustrianLawLean/NOeBestG/Fristen.lean",
+        "AustrianLawLean/NOeBestG/Totenbeschau.lean"
       ],
       "notiz": "Abs 1: Totenbeschau binnen 24 Stunden nach Erhalt der Todesfallanzeige (gültig ab 7. 7. 2015)"
     },
@@ -100,8 +101,9 @@
       "hash_stand": "2026-12-25",
       "land": "Niederösterreich",
       "dateien": [
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean",
         "AustrianLawLean/NOeBestG/Grab.lean",
-        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+        "AustrianLawLean/NOeBestG/Grabstellen.lean"
       ]
     },
     {
@@ -115,8 +117,9 @@
       "hash_stand": "2026-12-25",
       "land": "Niederösterreich",
       "dateien": [
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean",
         "AustrianLawLean/NOeBestG/Grab.lean",
-        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+        "AustrianLawLean/NOeBestG/Grabstellen.lean"
       ]
     },
     {
@@ -163,6 +166,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/NOeBestG/Anlagen.lean",
         "AustrianLawLean/NOeBestG/Grab.lean"
       ],
       "notiz": "Abs 3: Verlängerung der Mindestruhefrist in der Friedhofsordnung"
@@ -193,7 +197,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/NOeBestG/Bestimmung.lean"
+        "AustrianLawLean/NOeBestG/Bestimmung.lean",
+        "AustrianLawLean/NOeBestG/Ueberfuehrung.lean"
       ],
       "notiz": "Abs 2: Urne außerhalb eines Friedhofes"
     },
@@ -208,9 +213,374 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/NOeBestG/Bestimmung.lean"
+        "AustrianLawLean/NOeBestG/Bestimmung.lean",
+        "AustrianLawLean/NOeBestG/Ueberfuehrung.lean"
       ],
       "notiz": "Abs 8: Teilasche"
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40009923",
+      "hash": "sha256:82698ad0410b62b7c1f0f432ba993dc5612b40f855a4a0df7e888edc632b84f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40046224",
+      "hash": "sha256:80402709b9874b49513cdec9d017ff5229fc7a6b63df758f993b4d763e01e6cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40046225",
+      "hash": "sha256:ccc044d95334e072d4554d31a3315aab2af6f51f27bbfa16a8e15ebf793d7dc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LNO40009928",
+      "hash": "sha256:ffe21f626f95f18692b0157f0251612528f6bf718804c741fa15875b2408db21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LNO40046268",
+      "hash": "sha256:b51e487dc7fe4c1a2945073b11722f5d2172d7de4e71064e3d5340de789ffcec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LNO40009930",
+      "hash": "sha256:8ee2279a44d2b34cdc100033def39e894bcd96ab092c5eb6008a23e8299a2ec1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40009931",
+      "hash": "sha256:083f22ec15f99c8efaf32383a0f17b64359bbac8a08e83847fee725594f63332",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LNO40014726",
+      "hash": "sha256:8f3a51ef2d0b9db23906c52d4b1348a1cb211b0bfbc7c02c109421a970cb5078",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Ueberfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LNO40009936",
+      "hash": "sha256:382ff2370328d7aab52145b780ddb6b49ed9020799f656f4ec28823b75c6d42d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Ueberfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LNO40014731",
+      "hash": "sha256:b0c8b1ba1f55ff262785e7848d71bd6a4dc6e84af8e74380d01497c065caac06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Ueberfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LNO40014733",
+      "hash": "sha256:2f295dee8e61b5de03eecbbf16a4c06dc1c5298fbbce14b2d13e2ccfa610882a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "20a",
+      "dokumentnummer": "LNO40014758",
+      "hash": "sha256:3291f65ee5db368f4dab730171fecc6eaac742b50dab3d0fc7b1f12d1ac93b5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LNO40029001",
+      "hash": "sha256:91ff36f2ecee5aed1a55f1b3ec44ca34afc3200ebf6fdbabb510db71b12d7bf2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LNO40014735",
+      "hash": "sha256:9e80f587602742347bf48ce1875892424696bfc26c64c5eff83c821219b25a25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "22a",
+      "dokumentnummer": "LNO40014759",
+      "hash": "sha256:5606d4bbe3edead1fb1e3127fdc7902ba1881f97cf0d69c876c0f1b49a49429d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LNO40014736",
+      "hash": "sha256:53bcb23c6beee8c9d3dccc4728cb9f1f43e8e4aebfd3aa1b8311b9b86039f0c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LNO40014738",
+      "hash": "sha256:c42332304c70a803a43f0425923bff2c3787effbd418758d9cb1d66aa8ece40e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LNO40014739",
+      "hash": "sha256:273d8d3169a566209a6e7df9ff9864d99c0ffa86548d12b0b105fa54686a7a65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Grabstellen.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LNO40009952",
+      "hash": "sha256:e6aaaf924487f70c67caf52cf974ed6f65d6201b399417df4cceff99a09db511",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Grabstellen.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LNO40009953",
+      "hash": "sha256:ff2ccbbcea6300c4d1b96a7c770a82de9d904a0a3bde91b3382d8cd4fbc5b1ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Grabstellen.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LNO40009955",
+      "hash": "sha256:f135ab2a8897da7880bddb1cf1ad3539d046923582a49e1010808e86bca28a55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LNO40014748",
+      "hash": "sha256:19da661cc3f0e899edc43434fff13e110a77351951e36a098cc89ca20a07a741",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LNO40014749",
+      "hash": "sha256:2f57c922f5c806eec300544db3e2daafae2daf893205c26bb4776ca114c96fa5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LNO40014750",
+      "hash": "sha256:ebde839cd13076ab44ca68dfcd1969e45d5817ae1599919370465cfd819fa8a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LNO40046261",
+      "hash": "sha256:5677da8073fe73567b1e6b1187992c803b64dd1d1bc2d270755ff673b59548f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LNO40009960",
+      "hash": "sha256:3e15aedffc81e6f11f3f65b1e58706992b775b2f5b1c3d50ab6cbfd168c751f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Gebuehren.lean"
+      ]
     }
   ]
 }
