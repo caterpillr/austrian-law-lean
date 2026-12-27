@@ -22,7 +22,7 @@ theorem krankenbeitraege :
       Zusatzleistungen.beitragGeschuldet ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 5, 31⟩ true = some true := by decide +kernel
 
 /-- **Frage:** Sie brauchen in Niederösterreich dringend ein neues Heizgerät und weisen das nach. Haben Sie einen Anspruch auf die Zusatzleistung?
-    **Antwort:** Nein. In Niederösterreich kann die Behörde sie in Härtefällen als Sachleistung gewähren, wenn der Bedarf unbedingt nötig und nicht schon durch die laufende Leistung gedeckt ist. Sie muss es nicht. -/
+    **Antwort:** Nein. In Niederösterreich kann die Behörde in Härtefällen eine zusätzliche Sachleistung für den Lebensunterhalt oder die Übernahme außerordentlicher Wohnkosten gewähren, wenn der Bedarf unbedingt nötig und nicht schon durch die laufende Leistung gedeckt ist. Sie muss es nicht. -/
 theorem heizgeraet_kann :
     Zusatzleistungen.zusatzleistung ⟨2026, 1, 1⟩ Zusatzleistungen.musterHeizgeraet = some .moeglich := by decide +kernel
 
@@ -37,7 +37,7 @@ theorem minderjaehrig :
     Verfahren.antragsrecht ⟨2026, 1, 1⟩ (.selbst false .ja) = some .nein ∧
       Verfahren.antragsrecht ⟨2026, 1, 1⟩ (.vertretung true) = some .ja := by decide +kernel
 
-/-- **Frage:** Sie haben in Niederösterreich am 15. Jänner 2026 Sozialhilfe beantragt. Muss der Bescheid bis 15. April da sein?
+/-- **Frage:** Sie haben in Niederösterreich Sozialhilfe beantragt, der Antrag ist am 15. Jänner 2026 bei der Behörde eingelangt. Muss der Bescheid bis 15. April da sein?
     **Antwort:** Ja. In Niederösterreich muss die Behörde ohne unnötigen Aufschub, spätestens aber drei Monate nach dem Einlangen Ihres Antrags schriftlich entscheiden. -/
 theorem bescheid_bis_april :
     Verfahren.bescheidInFrist ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ = some .ja ∧
@@ -51,13 +51,13 @@ theorem soforthilfe_bei_gefahr :
 /-- **Frage:** Eine Verordnung in Niederösterreich ändert die Sätze Ihrer laufenden Sozialhilfe. Muss die Behörde dafür einen Bescheid schicken?
     **Antwort:** Nein. In Niederösterreich besteht diese Pflicht bei Dauerleistungen nicht, wenn sie wegen geänderter Gesetze oder Verordnungen neu bemessen werden. -/
 theorem kein_bescheid_bei_verordnung :
-    Verfahren.bescheidPflicht ⟨2026, 1, 1⟩ .rechtsaenderung true = some false := by decide +kernel
+    Verfahren.bescheidPflicht ⟨2026, 1, 1⟩ .rechtsaenderung .geaendert true = some false := by decide +kernel
 
 /-- **Frage:** Ihre Sozialhilfe in Niederösterreich fällt weg, weil eine Voraussetzung nicht mehr erfüllt ist. Wird sie rückwirkend eingestellt?
     **Antwort:** Ja. In Niederösterreich ist sie dann von Amts wegen mit schriftlichem Bescheid rückwirkend einzustellen. -/
 theorem einstellung_rueckwirkend :
-    Verfahren.folge ⟨2026, 1, 1⟩ .voraussetzungWeggefallen = some .einstellen ∧
-      Verfahren.bescheidPflicht ⟨2026, 1, 1⟩ .voraussetzungWeggefallen true = some true := by decide +kernel
+    Verfahren.folge ⟨2026, 1, 1⟩ .weggefallen = some .einstellen ∧
+      Verfahren.bescheidPflicht ⟨2026, 1, 1⟩ .sonstige .weggefallen true = some true := by decide +kernel
 
 /-- **Frage:** Sie wollen in Niederösterreich im Zuerkennungsverfahren auf die Beschwerde verzichten. Sind Sie daran gebunden?
     **Antwort:** Nein. In Niederösterreich ist ein solcher Verzicht im Verfahren über die Zuerkennung unwirksam. -/
