@@ -1,0 +1,205 @@
+import AustrianLawLean.Grundlagen.Datum
+
+/-!
+# Tiroler Personenbeförderungs-Betriebsordnung 2020: Fahrzeug, Ersatzfahrzeug, Fahrpreis, Standplatz und Beförderungspflicht (§§ 3, 4, 5, 7 bis 10, 12, 14, 15, 16, 17)
+
+**Landesrecht (Tirol).** Tiroler Personenbeförderungs-Betriebsordnung 2020 (TPBBO 2020), Verordnung des Landeshauptmannes vom 21. Dezember 2020, LGBl. Nr. 138/2020, zuletzt geändert durch VBl. Tirol Nr. 114/2024, Gesetzesnummer 20000858. Aufgrund §§ 13 Abs 3 und 4 GelverkG 1996. Fassung: RIS, Landesrecht Tirol, Stand 27. Dezember 2026, CC BY 4.0. Dokumentnummern: § 3 `LTI40050136`, § 4 `LTI40050130`, § 5 `LTI40051545`, § 7 `LTI40050131`, § 8 `LTI40045425`, § 9 `LTI40045426`, § 10 `LTI40045427`, § 12 `LTI40050132`, § 14 `LTI40050133`, § 15 `LTI40045432`, § 16 `LTI40050134`, § 17 `LTI40045434`.
+
+Zitate (wörtlich):
+* **§ 3 Abs 3:** „dürfen nur Personenkraftwagen im Sinne des Art. 2 der Verordnung (EG) Nr. 715/2007“ … „wenn sie den Euro-6-Emissionsgrenzwerten des Anhangs I der Verordnung (EG) Nr. 715/2007 entsprechen.“
+* **§ 3 Abs 4:** „Personenkraftwagen, welche bereits im Personenbeförderungsgewerbe mit Pkw – Taxi verwendet werden und die im Abs. 3 geforderten Voraussetzungen nicht erfüllen, können durch den bisherigen Zulassungsbesitzer bis zu ihrer kraftfahrrechtlichen Abmeldung weiterhin verwendet werden.“
+* **§ 3 Abs 5:** „Von den in § 3 Abs. 3 angeführten EURO-6-Emissionsgrenzwerten kann die Bezirksverwaltungsbehörde auf Antrag des Konzessionsinhabers in Ausnahmefällen für bestimmte Fahrzeuge befreien“
+* **§ 4 Abs 1:** „ist im Personenbeförderungsgewerbe mit Pkw – Taxi im Schadensfall nur vorübergehend und nur unter Einhaltung der in den folgenden Absätzen enthaltenen Bestimmungen für maximal 30 Kalendertage erlaubt.“
+* **§ 5 Abs 1:** „muss eine Größe von mindestens 18 × 10 cm aufweisen.“
+* **§ 7 Abs 1:** „richtet sich in Standortgemeinden mit einem verordneten Taxitarif der Fahrpreis nach diesem Tarif.“ **Abs 3:** „In Standortgemeinden ohne einen verordneten Tarif gilt freie Preisvereinbarung.“
+* **§ 8 Abs 1:** „Taxifahrzeuge müssen in Gemeinden, für die ein Taxitarif festgelegt worden ist, mit einem geeichten und beleuchtbaren Fahrpreisanzeiger ausgestattet sein.“
+* **§ 8 Abs 5:** „Mit Taxifahrzeugen, deren Fahrpreisanzeiger gestört ist, dürfen Fahrtaufträge innerhalb des Tarifgebietes nicht übernommen und Standplätze nicht bezogen werden.“
+* **§ 9:** „sodass es ihm möglich ist, Geldscheine bis 50,– Euro wechseln zu können.“
+* **§ 10 Abs 1:** „Innerhalb des Landes Tirol besteht die Verpflichtung zur Beförderung von Personen, soweit die Fahrt ihren Ausgangspunkt in der Standortgemeinde des Gewerbeinhabers nimmt“
+* **§ 10 Abs 2:** „Beförderungspflicht besteht nicht, wenn die Erfüllung eines Auftrages a) rechtswidrig wäre“
+* **§ 12 Abs 2:** „Tiere dürfen nicht auf Sitzplätzen befördert werden.“
+* **§ 14 Abs 1:** „dürfen Taxifahrzeuge nur auf diese Standplätze auffahren, es sei denn, es wäre aufgrund einer besonderen straßenpolizeilichen Anordnung oder im Abs. 2 und 3 etwas anderes bestimmt.“
+* **§ 15 Abs 1:** „mit jener Zahl an Kraftfahrzeugen zulässig, die in der Konzession für diesen Standort bewilligt ist“
+* **§ 16 Abs 3:** „stehende oder besetzte Taxifahrzeuge dürfen auf Standplätzen nicht parken.“
+* **§ 17 Abs 1:** „Ein Taxifahrzeug darf auf öffentlichen Verkehrsflächen nach Maßgabe des § 24 StVO 1960 halten oder parken, wenn“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Geltungsbeginn
+
+§ 22 Abs 1: Die Verordnung tritt mit 1. Jänner 2021 in Kraft; § 22 Abs 2 setzt die Tiroler Personenbeförderungs-Betriebsordnung 2000 außer Kraft. Änderungen durch VBl. Tirol Nr. 118/2023 und Nr. 114/2024 sind im RIS-Text eingearbeitet; welche Bestimmungen sie betreffen, ist im Text nicht gekennzeichnet. Das ist offen und wird hier nicht unterstellt: Die Regeln dieser Datei sind die des Textes vom 27. Dezember 2026. Die Schadensfall-Regel des § 4 gilt nach dem Wortlaut für Fahrzeuge im Schadensfall; ob außerhalb etwas anderes gilt, ist offen. Für Fahrzeuge, die vor dem Inkrafttreten im Taxigewerbe waren, gilt § 3 Abs 4 (Bestand bis zur Abmeldung), als Eingabe modelliert.
+
+## Rechtsprechung
+
+LVwG Tirol 20. April 2022, LVwG-2021/25/0314-3, ECLI:AT:LVWGTI:2022:LVwG.2021.25.0314.3 (Entscheidungstext, kein Rechtssatz; Anwendung auf einen Sachverhalt, erstinstanzlich, nicht bindend): Das Gericht bestätigt die Strafe wegen Auffahrens auf einen nicht festgesetzten Ort. Es versteht „Auffahren“ im Sinn des § 14 Abs 1 Satz 2 als Bereitstellen zur Aufnahme von Fahrgästen (Wortlaut) und nimmt an, dass ein Taxi auch dann besetzt ist, wenn es zu einer bestellten Fahrt unterwegs ist oder auf den Fahrgast wartet (Auslegung zu § 5 Abs 1 und § 17 Abs 1; hier als Lesart gekennzeichnet, nicht als Wortlaut).
+
+Abgefragt: Lvwg-Entscheidungstexte zu ‚PersonenbeförderungsbetriebsO Tir 2020 §5‘ (zwei Treffer, einer davon die Entscheidung oben) und zu „Taxi Standplatz“ (Tirol-Treffer überflogen).
+
+## Befunde
+
+* **Die Euro-6-Pflicht gilt nur für neue Fahrzeuge; der Bestand läuft bis zur Abmeldung (`euro6_bestand`):** Ein Fahrzeug ohne Euro 6 darf nur weiterverwendet werden, wenn es schon im Taxigewerbe war und bis zur Abmeldung oder mit einer Ausnahme nach § 3 Abs 5 bleibt.
+* **Ein Ersatzfahrzeug darf im Schadensfall 30 Kalendertage eingesetzt werden (`ersatz_tirol_grenze`):** Der erste Tag des Einsatzes zählt als Tag 1; am 31. Tag endet die Erlaubnis.
+* **Ohne verordneten Tarif gibt es freie Preisvereinbarung, mit Tarif den Tarif (`preisbildung_tirol`):** Beide Fälle sind voneinander getrennt; eine Mischform (Tarif mit Kommunikationsdienst, § 7 Abs 2) ist nicht modelliert.
+* **Tirol verlangt den Fahrpreisanzeiger ohne Einwohnerzahl (`fahrpreisanzeiger_tirol`):** Ein Tarif genügt; wie in Niederösterreich gibt es keine Schwelle, anders als in Oberösterreich.
+
+**Lesarten (Annahmen):** (1) Die 30 Kalendertage des § 4 Abs 1 zählen ab dem ersten Tag des Einsatzes als Tag 1. (2) Ein Ersatzfahrzeug außerhalb eines Schadensfalls schweigt der Text (`none`); die Vorschrift lässt es nur im Schadensfall zu, ob außerhalb etwas anderes gilt, ist offen. (3) § 9 nennt Geldscheine „bis 50 Euro“; die herauszugebende Summe ist die Note abzüglich des Fahrpreises (Eingabe). (4) Fahrzeuge mit alternativem Antrieb müssen nach § 3 Abs 3 Satz 2 dieselben Grenzwerte einhalten; sie fallen unter `euro6`.
+
+## Nicht modelliert
+
+§ 2 (Pflichten des Lenkers im Einzelnen, Auskünfte, Fundsachen), § 3 Abs 1, 2, 6 und 7 (Bauart, Ein- und Ausstieg, bargeldlose Bezahlung nach Abs 6, Zustand), § 4 Abs 2 bis 4 (Kennzeichentafeln, Anzeige bei der Fachgruppe, Mietfahrzeuge), § 5 Abs 2 bis 4 (AST-Verkehr, Abnahme des Schildes auf Verlangen), § 6 (Anbringung von Name und Standort), § 11 (Einzelvergabe von Sitzplätzen), § 12 Abs 1 und 3 (Mitbeförderung, Assistenzhunde nach § 39a BBG), § 13 (Rauchverbot), § 14 Abs 2 bis 5 (Großveranstaltungen mit über 1 500 Besuchern, Beleuchtung), § 15 Abs 2 (über 3 000 Besucher, angrenzende Gemeinden), § 16 Abs 1, 2, 4, 5 (Nachrücken, Anwesenheit, Motor), § 17 Abs 2 (Umgehung durch „außer Dienst“, nur als Ausschluss gelesen, `halten_tirol`), § 18 bis 20 (Gästewagen, Schülertransporte), § 21 (Strafen bis 7 267 Euro, Unternehmer).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 3, 4, 5, 7 bis 10, 12, 14 bis 17 TPBBO 2020: Euro 6 und Bestand, Ersatzfahrzeug, Dachschild, Fahrpreis, Taxameter, Beförderungspflicht, Standplatz | `euro6_bestand`, `ersatz_tirol_grenze`, `preisbildung_tirol`, `fahrpreisanzeiger_tirol`
+
+namespace AustrianLawLean.TaxiTirol.Betrieb
+
+open AustrianLawLean.Grundlagen (Datum)
+
+/-! ## Fassung (Stichtag) -/
+
+/-- § 22 Abs 1: die Verordnung tritt mit 1. Jänner 2021 in Kraft; vor diesem Stichtag ergibt die Funktion `none` (die Tiroler Personenbeförderungs-Betriebsordnung 2000 gilt dann). -/
+def fassungGiltAm (stichtag : Datum) : Option Bool :=
+  if Datum.lt stichtag ⟨2021, 1, 1⟩ then none else some true
+
+theorem fassung_stichtag :
+    fassungGiltAm ⟨2020, 12, 31⟩ = none ∧ fassungGiltAm ⟨2021, 1, 1⟩ = some true := by
+  decide
+
+/-! ## Emissionen (§ 3 Abs 3 bis 5) -/
+
+/-- § 3 Abs 3: nur Fahrzeuge, die den Euro-6-Grenzwerten entsprechen (`euro6`). Abs 4: bereits verwendete Fahrzeuge bleiben bis zur Abmeldung (`bestand`). Abs 5: Ausnahme durch die Bezirksverwaltungsbehörde für bestimmte Fahrzeuge (`ausnahmebescheid`). Eingaben sind Tatsachen; sie sind hier nicht vorausgefüllt. -/
+def euro6Verwendbar (euro6 bestand ausnahmebescheid : Bool) : Bool :=
+  euro6 || bestand || ausnahmebescheid
+
+theorem euro6_bestand :
+    euro6Verwendbar true false false = true ∧ euro6Verwendbar false true false = true ∧
+      euro6Verwendbar false false false = false ∧ euro6Verwendbar false false true = true := by
+  decide
+
+/-! ## Ersatzfahrzeug (§ 4 Abs 1) -/
+
+/-- § 4 Abs 1: im Schadensfall nur vorübergehend, höchstens 30 Kalendertage. Lesart 1: der erste Tag des Einsatzes ist Tag 1 (`kalendertag`). Lesart 2: außerhalb eines Schadensfalls schweigt der Text (`none`). -/
+def ersatzTirol (schadensfall : Bool) (kalendertag : Nat) : Option Bool :=
+  if schadensfall then some (1 ≤ kalendertag && kalendertag ≤ 30) else none
+
+theorem ersatz_tirol_grenze :
+    ersatzTirol true 30 = some true ∧ ersatzTirol true 31 = some false ∧
+      ersatzTirol false 1 = none := by
+  decide
+
+/-! ## Dachschild (§ 5 Abs 1 und 4) -/
+
+/-- § 5 Abs 1: Schild „Taxi“ mindestens 18 x 10 cm; Abs 4 nimmt die Fahrten nach § 14 Abs 1a Z 1 bis 4 und 6 bis 8 GelverkG aus (Eingabe `ausgenommen`). Maße in mm. -/
+def dachschildTirol (ausgenommen : Bool) (breiteMm hoeheMm : Nat) : Bool :=
+  ausgenommen || (180 ≤ breiteMm && 100 ≤ hoeheMm)
+
+theorem dachschild_tirol_grenze :
+    dachschildTirol false 180 100 = true ∧ dachschildTirol false 179 100 = false := by
+  decide
+
+/-! ## Fahrpreis und Fahrpreisanzeiger (§ 7, § 8) -/
+
+/-- Wie der Fahrpreis gebildet wird (§ 7 Abs 1 und 3). Abs 2 (Mindestentgelte bei Kommunikationsdiensten) ist nicht modelliert. -/
+inductive Preisbildung where
+  /-- Der Fahrpreis richtet sich nach dem verordneten Taxitarif. -/
+  | verordneterTarif
+  /-- Freie Preisvereinbarung, weil die Standortgemeinde keinen Tarif hat. -/
+  | freiePreisvereinbarung
+  deriving DecidableEq, Repr
+
+/-- § 7 Abs 1 und 3: Tarif in der Standortgemeinde, sonst freie Preisvereinbarung. -/
+def preisbildungTirol (verordneterTarifInStandort : Bool) : Preisbildung :=
+  if verordneterTarifInStandort then .verordneterTarif else .freiePreisvereinbarung
+
+theorem preisbildung_tirol :
+    preisbildungTirol true = .verordneterTarif ∧ preisbildungTirol false = .freiePreisvereinbarung := by
+  decide
+
+/-- § 8 Abs 1: in Gemeinden mit Taxitarif ein geeichter und beleuchtbarer Fahrpreisanzeiger; nur die Fahrzeuge, die ausschließlich Fahrten nach § 14 Abs 1a GelverkG machen, sind ausgenommen (Eingabe). Keine Einwohnerschwelle. -/
+def fahrpreisanzeigerTirol (verordneterTarif ausschliesslichAbs1a : Bool) : Bool :=
+  verordneterTarif && !ausschliesslichAbs1a
+
+theorem fahrpreisanzeiger_tirol :
+    fahrpreisanzeigerTirol true false = true ∧ fahrpreisanzeigerTirol true true = false ∧
+      fahrpreisanzeigerTirol false false = false := by
+  decide
+
+/-- § 8 Abs 5: mit gestörtem Fahrpreisanzeiger keine Fahrtaufträge übernehmen und keine Standplätze beziehen, im Tarifgebiet. -/
+def auftragUebernehmbarTirol (tarifgebiet fahrpreisanzeigerGestoert : Bool) : Bool :=
+  !(tarifgebiet && fahrpreisanzeigerGestoert)
+
+theorem auftrag_tirol :
+    auftragUebernehmbarTirol true true = false ∧ auftragUebernehmbarTirol false true = true := by
+  decide
+
+/-- § 9: Wechselgeld, mit dem Geldscheine bis 50 Euro gewechselt werden können. Lesart: herauszugeben ist die Note abzüglich des Fahrpreises, alles in Cent. Außerhalb (Note über 5000 Cent oder Fahrpreis über der Note) schweigt § 9 (`none`). -/
+def wechselgeldTirol (fahrpreisCent noteCent wechselgeldCent : Nat) : Option Bool :=
+  if noteCent ≤ 5000 && fahrpreisCent ≤ noteCent then some (noteCent - fahrpreisCent ≤ wechselgeldCent) else none
+
+theorem wechselgeld_tirol_grenze :
+    wechselgeldTirol 3000 5000 2000 = some true ∧ wechselgeldTirol 3000 5000 1999 = some false ∧
+      wechselgeldTirol 3000 5001 9999 = none := by
+  decide
+
+/-! ## Beförderungspflicht (§ 10) -/
+
+/-- § 10 Abs 1 und 2: Beförderungspflicht für Fahrten, die in der Standortgemeinde beginnen, außer die Erfüllung wäre rechtswidrig oder dem Lenker aus Gründen der Sicherheit, Hygiene oder Gesundheit nicht zumutbar. -/
+def befoerderungspflichtTirol (ausgangspunktInStandort rechtswidrig unzumutbar : Bool) : Bool :=
+  ausgangspunktInStandort && !rechtswidrig && !unzumutbar
+
+theorem befoerderungspflicht_tirol :
+    befoerderungspflichtTirol true false false = true ∧
+      befoerderungspflichtTirol true false true = false ∧
+      befoerderungspflichtTirol false false false = false := by
+  decide
+
+/-- § 12 Abs 2: Tiere dürfen nicht auf Sitzplätzen befördert werden. -/
+def tierAufSitzplatzZulaessig (aufSitzplatz : Bool) : Bool :=
+  !aufSitzplatz
+
+theorem tier_sitz :
+    tierAufSitzplatzZulaessig true = false ∧ tierAufSitzplatzZulaessig false = true := by
+  decide
+
+/-! ## Standplatz, Halten und Parken (§ 14, § 15, § 16 Abs 3, § 17) -/
+
+/-- § 14 Abs 1 bis 3: wo Standplätze nach § 96 Abs 4 StVO festgesetzt sind, nur dort auffahren, mit Fahrpreisanzeiger wenn ein Tarif gilt; bei Großveranstaltungen mit mehr als 1 500 erwarteten Besuchern in unmittelbarer Nähe auch außerhalb (`nahDerVeranstaltung`). Ohne festgesetzte Standplätze schweigt § 14 (`none`). -/
+def auffahrenTirol (standplatzFestgesetzt aufStandplatz verbindlicherTarif fahrpreisanzeiger nahDerVeranstaltung : Bool)
+    (erwarteteBesucher : Nat) : Option Bool :=
+  if standplatzFestgesetzt then
+    some ((aufStandplatz && (!verbindlicherTarif || fahrpreisanzeiger)) || (1500 < erwarteteBesucher && nahDerVeranstaltung))
+  else none
+
+theorem auffahren_tirol_grenze :
+    auffahrenTirol false false false false false 0 = none ∧
+      auffahrenTirol true false false false false 0 = some false ∧
+      auffahrenTirol true false false false true 1500 = some false ∧
+      auffahrenTirol true false false false true 1501 = some true := by
+  decide
+
+/-- § 15 Abs 1: nur mit der Zahl an Fahrzeugen, die die Konzession für den Standort bewilligt. -/
+def bereithaltenZulaessig (anzahlAmStandort konzessionsZahl : Nat) : Bool :=
+  anzahlAmStandort ≤ konzessionsZahl
+
+theorem bereithalten_grenze :
+    bereithaltenZulaessig 3 3 = true ∧ bereithaltenZulaessig 4 3 = false := by
+  decide
+
+/-- § 16 Abs 3: „außer Dienst“ stehende oder besetzte Taxis dürfen auf Standplätzen nicht parken. -/
+def parkenAufStandplatzTirol (ausserDienst besetzt : Bool) : Bool :=
+  !(ausserDienst || besetzt)
+
+/-- § 17 Abs 1: Halten oder Parken auf öffentlichen Verkehrsflächen, wenn der Fahrpreisanzeiger eingeschaltet ist, ein Taxi ohne Fahrpreisanzeiger als besetzt gekennzeichnet ist oder es als außer Dienst gekennzeichnet und unbesetzt ist. § 17 Abs 2: eine „außer Dienst“-Kennzeichnung, die die Umgehung bezweckt, ist nicht zulässig; sie zählt hier nicht. Ohne einen dieser Fälle schweigt § 17 (`none`). -/
+def haltenTirol (fahrpreisanzeigerEin besetztOhneFpa ausserDienstUnbesetzt umgehungszweck : Bool) : Option Bool :=
+  let ausserDienstGueltig := ausserDienstUnbesetzt && !umgehungszweck
+  if fahrpreisanzeigerEin || besetztOhneFpa || ausserDienstGueltig then some true else none
+
+theorem halten_tirol :
+    haltenTirol true false false false = some true ∧
+      haltenTirol false false true true = none ∧
+      haltenTirol false false true false = some true := by
+  decide
+
+end AustrianLawLean.TaxiTirol.Betrieb
