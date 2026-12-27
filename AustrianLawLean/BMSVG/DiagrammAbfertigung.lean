@@ -17,6 +17,8 @@ Die Antworten sind Ja oder Nein. Der Todesfall (§ 14 Abs 5) kommt nicht vor. Di
 ist die nach § 14 Abs 4a (Job nach der Pension). Wer mit eingefrorener alter Abfertigung in die neue
 gewechselt ist (§ 47 Abs 2), hat daneben gegen den Arbeitgeber weiter Ansprüche nach den alten
 Regeln; diese Ansprüche rechnet der Baum nicht, er sagt es im Kasten der Frage.
+Ob für ein nach 2002 begonnenes Verhältnis noch die alte Abfertigung gilt (§ 46 Abs 3 und 4), prüft
+der Baum nicht selbst; das rechnet `BMSVG.AlteAbfertigung46`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -72,7 +74,7 @@ def auswerten (a : Antworten) : Baum → Blatt
   | .frage f j n => if f.wert a then auswerten a j else auswerten a n
 
 def fragNachPension : Frage := ⟨"nachpension", "Endet ein Job, den Sie erst nach\nBeginn Ihrer Pension angefangen haben,\noder ein geringfügiger Job, den Sie\nschon davor hatten, während Ihrer Pension?", Antworten.nachPension, "NOR40270655"⟩
-def fragAlt : Frage := ⟨"alt", "Hat Ihr Arbeitsverhältnis vor 2003 begonnen,\nund sind Sie nie in die neue\nAbfertigung gewechselt?\n(Wer gewechselt ist und die alten\nAnsprüche nicht mitnahm, behält sie\nnoch gegen den Arbeitgeber.)", Antworten.alt, "NOR40094128"⟩
+def fragAlt : Frage := ⟨"alt", "Gilt für diesen Job die alte Abfertigung?\n(Beginn vor 2003 ohne Wechsel in die\nneue, ausnahmsweise auch später, etwa\nnach Wiedereinstellungszusage oder im\nKonzern. Wer gewechselt ist, behält nicht\nmitgenommene Ansprüche noch gegen\nden Arbeitgeber.)", Antworten.alt, "NOR40094128"⟩
 def fragSelbst : Frage := ⟨"selbst", "Haben Sie selbst gekündigt\n(außer in Elternteilzeit), wurden Sie\nverschuldet entlassen oder sind Sie\nohne wichtigen Grund ausgetreten?", Antworten.selbstBeendet, "NOR40270655"⟩
 def fragMonate : Frage := ⟨"monate", "Sind 36 Beitragsmonate beisammen,\ngezählt ab der ersten Einzahlung oder ab\nder letzten Auszahlung oder Überweisung\n(alle Firmen, ohne laufende Jobs)?", Antworten.genugMonate, "NOR40270655"⟩
 def fragPension : Frage := ⟨"pension", "Haben Sie derzeit keinen Job und\ndazu eine Pension, das Alter für die\nfrühe Pension oder seit fünf\nJahren keine Beiträge?", Antworten.pensionOderFuenfJahre, "NOR40270655"⟩
@@ -126,7 +128,7 @@ theorem abfertigung_baum_wie_modell (np selbst monate pension drei : Bool) (b : 
   revert h
   cases np <;> cases selbst <;> cases monate <;> cases pension <;> cases drei <;> cases b <;> decide
 
-/-- **Satz:** Begonnen vor 2003 ohne Wechsel: Abfertigung alt, wie `systemFuer`, auch beim Job nach
+/-- **Satz:** Gilt die alte Abfertigung: Abfertigung alt, wie `systemFuer`, auch beim Job nach
     der Pension. -/
 theorem abfertigung_alt (a : Antworten) (h : a.alt = true) :
     auswerten a baum = .alt ∧ Abfertigung.systemFuer 2002 = .abfertigungAlt := by

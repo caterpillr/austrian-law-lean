@@ -39,6 +39,7 @@ im Modell, keine Rechtsauskunft.
 
 ## 2. Ausbildung, Arbeit und Soziales
 
+- **Alte Abfertigung trotz neuem Job nach 2002.** Wer schon die alte Abfertigung hatte, kann sie behalten: Nach einer Wiedereinstellungszusage mit Anrechnung der früheren Zeiten oder beim Wechsel im Konzern kann sie weiterlaufen. Wurde sie ausbezahlt oder durch eigene Kündigung verloren, hilft der Konzernwechsel nicht, und eine Vereinbarung über den Übertritt geht immer vor (§ 46 Abs 3 BMSVG).
 - **Nicht immer: Mit einem kleinen Lieferwagen im Inland sind es nur acht Stunden Lenkzeit am Tag, außer Kollektivvertrag oder, wo keiner gilt, Betriebsvereinbarung lassen mehr zu.** Dann sind es neun und zweimal in der Woche zehn Stunden. Die neun Stunden der EU-Regeln gelten für große Fahrzeuge und im Ausland schon ab über 2,5 Tonnen (§ 14a AZG).
 - **Nicht sicher: Ob Verstöße des Arbeitgebers gegen die EU-Lenkzeiten den Ersatz mindern, den ein Fahrer nach einem Unfall schuldet.** Das Arbeitszeitgesetz verweist dafür noch auf eine alte Zählung der Strafbestimmung. Ein Mitverschulden des Arbeitgebers kann den Ersatz trotzdem mindern (§ 15f AZG).
 - **Nein: Am 8. Dezember müssen Erwachsene nicht im gewöhnlichen Verkauf mitarbeiten, wenn sie nicht wollen.** An einem Werktag darf man sie dort beschäftigen, aber sie können ohne Angabe von Gründen ablehnen und dürfen deswegen nicht benachteiligt werden. Für Jugendliche und für Notfälle gelten andere Regeln (§ 13a ARG).
