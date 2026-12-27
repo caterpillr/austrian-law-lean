@@ -2343,6 +2343,7 @@ import AustrianLawLean.Fragen.ProstitutionVerfahren
 import AustrianLawLean.Fragen.Pruefungsfahrzeug
 import AustrianLawLean.Fragen.Psychologenberuf
 import AustrianLawLean.Fragen.PsychotherapieAusbildung
+import AustrianLawLean.Fragen.PsychotherapiePatienten
 import AustrianLawLean.Fragen.RadUndFuss
 import AustrianLawLean.Fragen.Raumordnung
 import AustrianLawLean.Fragen.RechnungshofPruefung
@@ -4121,6 +4122,8 @@ import AustrianLawLean.PsychThG.Ausbildung
 import AustrianLawLean.PsychThG.AusbildungUebergang
 import AustrianLawLean.PsychThG.Berechtigung
 import AustrianLawLean.PsychThG.Eintragung
+import AustrianLawLean.PsychThG.Einwilligung
+import AustrianLawLean.PsychThG.Entbindung
 import AustrianLawLean.PsychThG.Pflichten
 import AustrianLawLean.PunzG.Gebuehren
 import AustrianLawLean.PyroTG.Altersgrenzen
