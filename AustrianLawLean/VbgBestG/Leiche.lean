@@ -50,9 +50,9 @@ oder Aufbewahrung einer Urne außerhalb eines Friedhofes nach Abs. 7 lit. a oder
 
 Jede Funktion rechnet nur ab dem Inkrafttreten der heutigen Fassung der angewendeten Bestimmung und sagt für frühere Tage
 nichts (`none`): § 3 ab 1. Jänner 2014, § 5, § 13, § 16, § 18 ab 14. August 2009, § 6 und § 12 ab 18. April 2020, § 20 ab
-1. Jänner 2018, § 24 ab 31. Dezember 1969, § 25 ab 11. Mai 2011. Die Vorfassungen (etwa § 20 in `LVB40005463`, § 6 in
+1. Jänner 2018, § 24 ab 31. Dezember 1969, § 25 ab 11. Mai 2011. `aufbahrungAusserhalb` rechnet wegen § 6 Abs 6 erst ab 18. April 2020. Die Vorfassungen (etwa § 20 in `LVB40005463`, § 6 in
 `LVB40033023`) sind nicht modelliert. § 1 Abs 4 (Leichen von nur historischer oder anthropologischer Bedeutung,
-Reliquien) und die Ausnahmen durch Verordnung in außerordentlichen Verhältnissen (§ 4 Abs 1) gehen nicht in die Funktionen ein.
+Reliquien; § 1 Abs 5 nur in `obduktionZulaessig`) und die Ausnahmen durch Verordnung in außerordentlichen Verhältnissen (§ 4 Abs 1) gehen nicht in die Funktionen ein.
 
 ## Lesarten
 
@@ -61,11 +61,14 @@ Reliquien) und die Ausnahmen durch Verordnung in außerordentlichen Verhältniss
 * **§ 24 Abs 2:** „darf nur erteilt werden, wenn“ ist eine notwendige Bedingung: fehlt sie, gibt es keine Genehmigung; ist sie
   erfüllt, bleibt das Ergebnis `offen`.
 * **§ 20 Abs 4:** Sind die Bestimmungen des anderen Bundeslandes nicht eingehalten, gilt Satz 1 (Genehmigung der
-  Bezirkshauptmannschaft). Ob die Überführung nach Vorarlberg nur aus dem Ausland oder auch aus einem Bundesland ohne eigene
-  Regeln so zu beurteilen ist, hängt an der Eingabe `regelnEingehalten`.
+  Bezirkshauptmannschaft).
 * **§ 12 Abs 3:** „zu obduzieren“ betrifft die in Krankenanstalten verstorbenen Patienten; ob die Obduktion zur Wahrung anderer
   öffentlicher oder wissenschaftlicher Interessen erforderlich ist, ist eine Wertung. Dass die Anordnung der Staatsanwaltschaft
   oder des Bürgermeisters den Totenbeschauschein entbehrlich macht (§ 13 Abs 1), steht im Wortlaut.
+
+* **§ 16 Abs 3 und § 6 Abs 6:** `nichtGehindert` sagt nur, dass Totenbeschau, Anhörung, Zeitgrenze und Untersagung nicht
+  entgegenstehen; ob die Aufbahrung Gesundheit und Pietät wahrt (§ 16 Abs 1), prüft die Funktion nicht. Ebenso ist bei der
+  Leichenöffnung die Art der Durchführung (§ 13 Abs 5) nicht geprüft.
 
 ## Rechtsprechung
 
@@ -76,8 +79,8 @@ Vwgh, Lvwg, Vfgh und Justiz): keine weiteren Rechtssätze zu den hier modelliert
 
 ## Nicht modelliert
 
-* § 1 Abs 4 und 6, § 2 (Verhalten gegenüber Leichen: Wertungen), § 3 Abs 5 (in `gemeindeZustaendig`), § 4 (Notstand; die
-  Entschädigungsfristen in `VbgBestG/Anlagen.lean`), § 5 Abs 4 und 5, § 6 Abs 3 bis 7 (Wegbringen der Leiche), §§ 7 bis 11
+* § 1 Abs 4 und 6, § 6 Abs 3 bis 5 und 7, § 2 (Verhalten gegenüber Leichen: Wertungen), § 3 Abs 5 (in `gemeindeZustaendig`), § 4 (Notstand; die
+  Entschädigungsfristen in `VbgBestG/Anlagen.lean`), § 5 Abs 4 und 5, §§ 7 bis 11
   (Totenbeschau; die Frist in `VbgBestG/Fristen.lean`), § 13 Abs 2, 4 und 5 (Anzeige, Niederschrift), § 14 (sinngemäße
   Geltung für sonstige Eingriffe: Eingabe des Aufrufers), §§ 15, 17, 19, 21 (Beförderung nur im Ganzen, Verordnungen),
   § 20 Abs 5 und 7 (Mittelberg, Leichenpass), § 22 Abs 2 und 3, § 23, § 25 Abs 1 bis 5 und 7 (Urne außerhalb eines
@@ -217,21 +220,25 @@ def obduktionZulaessig (stichtag : Datum) (l : Obduktionslage) : Option Wertung 
 
 /-! ## §§ 16 und 18 Aufbahrung und Sarg -/
 
-/-- Ergebnis (§ 16 Abs 3 und 4). -/
+/-- Ergebnis (§ 16 Abs 3 und 4, § 6 Abs 6). -/
 inductive Aufbahrung where
-  /-- Während einer Bestattungsfeier gelten die Beschränkungen nicht (§ 16 Abs 4). -/
+  /-- Während einer Bestattungsfeier gelten Anhörung und 48 Stunden nicht (§ 16 Abs 4). -/
   | ohneBeschraenkung
-  | zulaessig
+  /-- Nach den geprüften Voraussetzungen nicht gehindert. -/
+  | nichtGehindert
   | unzulaessig
   deriving DecidableEq, Repr
 
-/-- § 16 Abs 3 und 4: Aufbahrung außerhalb einer Leichenhalle, Leichenkammer oder eines Obduktionsraums. `minuten`: seit
-dem Eintritt des Todes. -/
-def aufbahrungAusserhalb (stichtag : Datum) (bestattungsfeier bestatterAngehoert : Bool) (minuten : Nat) :
-    Option Aufbahrung :=
-  ab inKraft2009 stichtag <|
-    if bestattungsfeier then .ohneBeschraenkung
-    else if bestatterAngehoert && decide (minuten ≤ 48 * 60) then .zulaessig
+/-- § 16 Abs 3 und 4, § 6 Abs 6: Aufbahrung außerhalb einer Leichenhalle, Leichenkammer oder eines Obduktionsraums.
+`vorBeschauErlaubt`: die Totenbeschau ist durchgeführt, der Totenbeschauer oder Arzt hat zugestimmt oder die Aufbahrung ist
+zur Wahrung schutzwürdiger Interessen unumgänglich; `untersagt`: der Bürgermeister hat die Aufbahrung untersagt;
+`minuten`: seit dem Eintritt des Todes. -/
+def aufbahrungAusserhalb (stichtag : Datum) (bestattungsfeier bestatterAngehoert vorBeschauErlaubt untersagt : Bool)
+    (minuten : Nat) : Option Aufbahrung :=
+  ab inKraft2020 stichtag <|
+    if !vorBeschauErlaubt || untersagt then .unzulaessig
+    else if bestattungsfeier then .ohneBeschraenkung
+    else if bestatterAngehoert && decide (minuten ≤ 48 * 60) then .nichtGehindert
     else .unzulaessig
 
 /-- Was in den Sarg soll. -/
@@ -273,17 +280,18 @@ inductive Genehmigung where
   | nurAnzeige
   | bezirkshauptmannschaft
   | keine
-  /-- Eine zwischenstaatliche Vereinbarung geht vor (§ 20 Abs 8). -/
+  /-- Eine zwischenstaatliche Vereinbarung geht vor, soweit sie besteht (§ 20 Abs 8). -/
   | gesetzNichtAnwendbar
   deriving DecidableEq, Repr
 
 /-- § 20 Abs 1 bis 4 und 8. `andereGemeinde`: Ziel außerhalb der Gemeinde des Sterbe- oder Fundortes; `vermerk`: der
 Totenbeschauer hat auf dem Totenbeschauschein vermerkt, dass der Überführung innerhalb Österreichs Interessen der Gesundheit
-nicht entgegenstehen; `vereinbarung`: eine zwischenstaatliche Vereinbarung besteht. -/
+nicht entgegenstehen; `vereinbarung`: eine zwischenstaatliche Vereinbarung erfasst diese Überführung (sie kann nur eine aus
+dem oder ins Ausland betreffen). -/
 def ueberfuehrung (stichtag : Datum) (ziel : Ziel) (andereGemeinde teilasche vermerk vereinbarung : Bool) :
     Option Genehmigung :=
   ab inKraft2018 stichtag <|
-    if vereinbarung then .gesetzNichtAnwendbar
+    if vereinbarung && (ziel == .ausland || ziel == .nachVorarlbergAusAusland) then .gesetzNichtAnwendbar
     else if teilasche || !andereGemeinde then .keineUeberfuehrung
     else match ziel with
       | .vorarlberg | .andersBundeslandEinrichtung => if vermerk then .nurAnzeige else .buergermeister
@@ -309,23 +317,25 @@ def begraebnisstaetteGenehmigung (stichtag : Datum) (oeffentlichesInteresse kirc
     | .nein => .nein
     | _ => .offen
 
-/-- § 24 Abs 3 und § 25 Abs 2: Darf die Verwaltung die Bestattung vornehmen lassen? Bei der Erdbestattung braucht es den
-Totenbeschauschein, bei der Feuerbestattung außerdem die Willenserklärung nach § 3 Abs 2. -/
-def verwaltungDarfBestatten (stichtag : Datum) (feuer schein willenserklaerung : Bool) : Option Bool :=
-  ab inKraft2011 stichtag (schein && (!feuer || willenserklaerung))
+/-- § 24 Abs 3 und § 25 Abs 2: Ohne Totenbeschauschein (bei der Feuerbestattung auch ohne Willenserklärung nach § 3 Abs 2)
+darf die Verwaltung nicht bestatten lassen (`nein`); liegt beides vor, bleiben die übrigen Voraussetzungen (`offen`). -/
+def verwaltungDarfBestatten (stichtag : Datum) (feuer schein willenserklaerung : Bool) : Option Wertung :=
+  ab inKraft2011 stichtag (if schein && (!feuer || willenserklaerung) then .offen else .nein)
 
 /-- § 25 Abs 3: Eine Urne im Erdgrab muss aus verrottbarem Material sein, sonst aus beständigem. -/
 def urneMaterialZulaessig (stichtag : Datum) (imErdgrab verrottbar : Bool) : Option Bool :=
   ab inKraft2011 stichtag (imErdgrab == verrottbar)
 
-/-- § 25 Abs 3: Asche mehrerer Leichen in einer Urne, nur das tot- oder neugeborene Kind mit der Mutter. -/
-def ascheMischenZulaessig (stichtag : Datum) (kindMitMutter : Bool) : Option Bool :=
-  ab inKraft2011 stichtag kindMitMutter
+/-- § 25 Abs 3: Asche mehrerer Leichen in einer Urne nur, wenn es die eines tot- oder neugeborenen Kindes und die der Mutter
+ist. -/
+def ascheMischenZulaessig (stichtag : Datum) (totOderNeugeborenesKind mitAscheDerMutter : Bool) : Option Bool :=
+  ab inKraft2011 stichtag (totOderNeugeborenesKind && mitAscheDerMutter)
 
-/-- § 25 Abs 6: Darf die Urne an eine dritte Person (auch Angehörige) ausgefolgt werden? `bestaetigung`: die
-Friedhofsverwaltung bestätigt die Beisetzung; `genehmigungAbs7ab`: Genehmigung nach § 25 Abs 7 lit a oder b (nicht lit c). -/
-def urneAusfolgbar (stichtag : Datum) (bestaetigung genehmigungAbs7ab : Bool) : Option Bool :=
-  ab inKraft2011 stichtag (bestaetigung || genehmigungAbs7ab)
+/-- § 25 Abs 6: Die Urne darf Dritten (auch Angehörigen) nur ausgefolgt werden, wenn `bestaetigung` (die Friedhofsverwaltung
+bestätigt die Beisetzung) oder `genehmigungAbs7ab` (Genehmigung nach § 25 Abs 7 lit a oder b, nicht lit c) vorliegt: sonst
+`nein`, mit einem davon `offen`. -/
+def urneAusfolgbar (stichtag : Datum) (bestaetigung genehmigungAbs7ab : Bool) : Option Wertung :=
+  ab inKraft2011 stichtag (if bestaetigung || genehmigungAbs7ab then .offen else .nein)
 
 /-! ## Sätze -/
 
@@ -388,12 +398,15 @@ theorem obduktion_faelle :
       some .ja := by
   decide
 
-/-- Aufbahrung: bis einschließlich der 48. Stunde nach Anhörung; während der Feier ohne Beschränkung. -/
+/-- Aufbahrung: bis einschließlich der 48. Stunde nach Anhörung; vor der Totenbeschau nicht ohne Zustimmung, nach
+Untersagung nie; während der Feier ohne die Stundengrenze. -/
 theorem aufbahrung_grenze :
-    aufbahrungAusserhalb ⟨2026, 1, 1⟩ false true 2880 = some .zulaessig ∧
-    aufbahrungAusserhalb ⟨2026, 1, 1⟩ false true 2881 = some .unzulaessig ∧
-    aufbahrungAusserhalb ⟨2026, 1, 1⟩ false false 60 = some .unzulaessig ∧
-    aufbahrungAusserhalb ⟨2026, 1, 1⟩ true false 6000 = some .ohneBeschraenkung := by decide
+    aufbahrungAusserhalb ⟨2026, 1, 1⟩ false true true false 2880 = some .nichtGehindert ∧
+    aufbahrungAusserhalb ⟨2026, 1, 1⟩ false true true false 2881 = some .unzulaessig ∧
+    aufbahrungAusserhalb ⟨2026, 1, 1⟩ false false true false 60 = some .unzulaessig ∧
+    aufbahrungAusserhalb ⟨2026, 1, 1⟩ false true false false 60 = some .unzulaessig ∧
+    aufbahrungAusserhalb ⟨2026, 1, 1⟩ false true true true 60 = some .unzulaessig ∧
+    aufbahrungAusserhalb ⟨2026, 1, 1⟩ true false true false 6000 = some .ohneBeschraenkung := by decide
 
 /-- Sarg: das neugeborene Kind darf zur Mutter; für Früchte und Teile von Leichen gilt die Sargpflicht nicht. -/
 theorem sarg_faelle :
@@ -415,6 +428,7 @@ theorem ueberfuehrung_faelle :
     ueberfuehrung ⟨2026, 1, 1⟩ .ausland false false false false = some .keineUeberfuehrung ∧
     ueberfuehrung ⟨2026, 1, 1⟩ .ausland true true false false = some .keineUeberfuehrung ∧
     ueberfuehrung ⟨2026, 1, 1⟩ .ausland true false false true = some .gesetzNichtAnwendbar ∧
+    ueberfuehrung ⟨2026, 1, 1⟩ .vorarlberg true false false true = some .buergermeister ∧
     ueberfuehrung ⟨2017, 12, 31⟩ .ausland true false false false = none := by decide
 
 /-- Ohne Gefahr ist die Genehmigung zu erteilen; mit Gefahr bleibt offen. -/
@@ -429,14 +443,16 @@ theorem genehmigung_faelle :
 /-- Urne und Verwaltung: die Feuerbestattung braucht Schein und Willenserklärung; die Urne im Erdgrab verrottbar, sonst
 beständig; ausgefolgt nur mit Bestätigung oder Genehmigung. -/
 theorem urne_faelle :
-    verwaltungDarfBestatten ⟨2026, 1, 1⟩ false true false = some true ∧
-    verwaltungDarfBestatten ⟨2026, 1, 1⟩ true true false = some false ∧
-    verwaltungDarfBestatten ⟨2026, 1, 1⟩ true true true = some true ∧
-    verwaltungDarfBestatten ⟨2026, 1, 1⟩ false false true = some false ∧
+    verwaltungDarfBestatten ⟨2026, 1, 1⟩ false true false = some .offen ∧
+    verwaltungDarfBestatten ⟨2026, 1, 1⟩ true true false = some .nein ∧
+    verwaltungDarfBestatten ⟨2026, 1, 1⟩ true true true = some .offen ∧
+    verwaltungDarfBestatten ⟨2026, 1, 1⟩ false false true = some .nein ∧
     urneMaterialZulaessig ⟨2026, 1, 1⟩ true true = some true ∧ urneMaterialZulaessig ⟨2026, 1, 1⟩ true false = some false ∧
     urneMaterialZulaessig ⟨2026, 1, 1⟩ false true = some false ∧ urneMaterialZulaessig ⟨2026, 1, 1⟩ false false = some true ∧
-    ascheMischenZulaessig ⟨2026, 1, 1⟩ false = some false ∧ ascheMischenZulaessig ⟨2026, 1, 1⟩ true = some true ∧
-    urneAusfolgbar ⟨2026, 1, 1⟩ false false = some false ∧ urneAusfolgbar ⟨2026, 1, 1⟩ false true = some true ∧
+    ascheMischenZulaessig ⟨2026, 1, 1⟩ true false = some false ∧ ascheMischenZulaessig ⟨2026, 1, 1⟩ false true = some false ∧
+    ascheMischenZulaessig ⟨2026, 1, 1⟩ true true = some true ∧
+    urneAusfolgbar ⟨2026, 1, 1⟩ false false = some .nein ∧ urneAusfolgbar ⟨2026, 1, 1⟩ false true = some .offen ∧
+    urneAusfolgbar ⟨2026, 1, 1⟩ true false = some .offen ∧
     urneAusfolgbar ⟨2011, 5, 10⟩ true true = none := by decide
 
 /-- Die Anwendung von `obduktion_ohne_zustimmung` auf einen Fall. -/
