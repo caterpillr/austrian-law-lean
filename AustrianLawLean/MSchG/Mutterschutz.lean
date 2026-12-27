@@ -1,3 +1,8 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.DatumZurueck
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Mutterschutz: Beschäftigungsverbot, Kündigungsschutz, Karenz, Elternteilzeit (§§ 3, 5, 10, 15, 15a, 15h MSchG)
 
@@ -68,6 +73,13 @@ Zitate:
   gegeben ist und sich der Vater nicht gleichzeitig in Karenz befindet.“
 * **§ 15j Abs 10 MSchG:** „Kommt es zu einer Vereinbarung über ein Teilzeitmodell außerhalb der
   Bandbreite, liegt dennoch eine Teilzeitbeschäftigung im Sinne des § 15h oder § 15i vor.“
+* **§ 15j Abs 3 und 4 MSchG:** „In diesem Fall hat die Dienstnehmerin dies dem Dienstgeber einschließlich Dauer,
+  Ausmaß und Lage der Teilzeitbeschäftigung schriftlich bis zum Ende der Frist nach § 5 Abs. 1 bekannt zu geben.“
+  „Beabsichtigt die Dienstnehmerin die Teilzeitbeschäftigung zu einem späteren Zeitpunkt anzutreten, hat sie dies dem
+  Dienstgeber einschließlich Beginn, Dauer, Ausmaß und Lage der Teilzeitbeschäftigung schriftlich spätestens drei Monate
+  vor dem beabsichtigten Beginn bekannt zu geben.“ „Beträgt jedoch der Zeitraum zwischen dem Ende der Frist gemäß § 5
+  Abs. 1 und dem Beginn der beabsichtigten Teilzeitbeschäftigung weniger als drei Monate, so hat die Dienstnehmerin die
+  Teilzeitbeschäftigung schriftlich bis zum Ende der Frist nach § 5 Abs. 1 bekannt zu geben.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -125,6 +137,11 @@ früher hier genannten Abfragen (`"MSchG §10"` u. a.) lieferten nur das Markens
 * **Karenz länger bei Teilung (`karenz_geteilt_laenger`):** 22 Lebensmonate allein, 24 bei Teilung mit dem
   anderen Elternteil oder als Alleinerziehende. Bis 24 reicht sie auch ohne beides, wenn der andere Elternteil keinen
   Anspruch hat und spät genug gemeldet wird (`karenz_ohne_anderen_anspruch`, § 15 Abs 3a).
+
+**Annahmen (Elternteilzeit):** Es gilt das geltende Recht für Kinder unter acht Jahren (die Stichtage des § 40 Abs 16,
+21 und 26 sind für sie erfüllt) und ein privates Arbeitsverhältnis (§ 23 Abs 16 nimmt öffentlich-rechtliche
+Dienstnehmerinnen von §§ 15i, 15j Abs 10, 15k und 15p aus). „Spätestens drei Monate vor“ einem Tag: beide Zählungen
+(`vorEndeStichtage`), dazwischen offen.
 
 **Annahmen:** Zeiten sind ganze Wochen bzw. Monate; „bis zum Ablauf von vier Monaten“ heißt: weniger als
 vier Monate seit der Entbindung nach § 902 Abs 2 ABGB, also einschließlich des Tages, der dem Entbindungstag
@@ -346,7 +363,7 @@ structure Teilzeit where
   lehrling : Bool := false
   /-- § 15j Abs 1: gemeinsamer Haushalt oder Obsorge nach §§ 177 Abs 4, 179 ABGB. -/
   haushaltOderObsorge : Bool := true
-  /-- § 15j Abs 1: der Vater befindet sich gleichzeitig in Karenz. -/
+  /-- § 15j Abs 1: der andere Elternteil befindet sich während der Teilzeit (gleichzeitig) in Karenz. -/
   vaterInKarenz : Bool := false
   deriving DecidableEq, Repr
 
@@ -373,13 +390,21 @@ def gemeinsameVoraussetzungen (t : Teilzeit) : Bool :=
 def bandbreiteEingehalten (t : Teilzeit) : Bool :=
   decide (t.stundenNeu * 100 ≤ t.stundenAlt * 80) && decide (12 ≤ t.stundenNeu)
 
+/-- Eine echte Verringerung: künftig mehr als null und weniger als bisher. -/
+def echteVerringerung (t : Teilzeit) : Bool := decide (0 < t.stundenNeu) && decide (t.stundenNeu < t.stundenAlt)
+
+/-- § 15i und § 15j Abs 1: die Voraussetzungen einer Teilzeit, die nach § 15i eingeklagt werden kann: gemeinsame
+    Voraussetzungen und Bandbreite (§ 15i: „mindestens 20 vH“ weniger, nicht unter zwölf Stunden). -/
+def voraussetzungenVereinbart (t : Teilzeit) : Bool := gemeinsameVoraussetzungen t && bandbreiteEingehalten t
+
 /-- § 15h Abs 1 Z 1 bis 3, § 15i und § 15j Abs 1 und 10 MSchG. Die Reduktion um mindestens 20 vH heißt
     `stundenNeu * 100 ≤ stundenAlt * 80`, die Untergrenze `12 ≤ stundenNeu`. Fehlt eine gemeinsame
-    Voraussetzung (`gemeinsameVoraussetzungen`), ist die Teilzeit ausgeschlossen; sonst Rechtsanspruch,
+    Voraussetzung (`gemeinsameVoraussetzungen`) oder arbeitet sie danach nicht weniger (`echteVerringerung`), ist die
+    Teilzeit ausgeschlossen; sonst Rechtsanspruch,
     wenn auch die besonderen Voraussetzungen des § 15h vorliegen (drei Jahre, mehr als 20 Dienstnehmer,
     kein Lehrverhältnis, Bandbreite), sonst nur Vereinbarung. -/
 def teilzeit (t : Teilzeit) : Anspruch :=
-  if !gemeinsameVoraussetzungen t then .ausgeschlossen
+  if !gemeinsameVoraussetzungen t || !echteVerringerung t then .ausgeschlossen
   else if 36 ≤ t.dienstverhaeltnisMonate && 20 < t.dienstnehmerImBetrieb && !t.lehrling && bandbreiteEingehalten t
   then .rechtsanspruch else .nurVereinbarung
 
@@ -423,10 +448,10 @@ theorem teilzeit_ohne_haushalt_ausgeschlossen (t : Teilzeit)
 /-- Befund: Sind die gemeinsamen Voraussetzungen erfüllt, aber fehlen drei Jahre Dienstverhältnis, bleibt
     die Vereinbarung nach § 15i. -/
 theorem teilzeit_ohne_drei_jahre_nur_vereinbarung (t : Teilzeit) (h : t.dienstverhaeltnisMonate < 36)
-    (hg : gemeinsameVoraussetzungen t = true) : teilzeit t = .nurVereinbarung := by
+    (hg : gemeinsameVoraussetzungen t = true) (hv : echteVerringerung t = true) : teilzeit t = .nurVereinbarung := by
   have : ¬ 36 ≤ t.dienstverhaeltnisMonate := by omega
   unfold teilzeit
-  simp [hg, this]
+  simp [hg, hv, this]
 
 /-- § 15h Abs 1 Satz 1 bis 3: Höchstdauer der Teilzeit in Monaten: sieben Jahre (84 Monate) abzüglich
     Beschäftigungsverbot nach der Entbindung und der von beiden Elternteilen genommenen Karenz, zuzüglich
@@ -452,7 +477,68 @@ example :
     teilzeit ⟨40, 50, 40, 32, 2, true, true, false⟩ = .nurVereinbarung ∧
     teilzeit ⟨40, 50, 40, 32, 2, false, true, true⟩ = .ausgeschlossen ∧
     teilzeit ⟨40, 50, 40, 32, 2, false, false, false⟩ = .ausgeschlossen ∧
+    teilzeit ⟨40, 50, 40, 40, 2, false, true, false⟩ = .ausgeschlossen ∧
+    teilzeit ⟨40, 50, 40, 50, 2, false, true, false⟩ = .ausgeschlossen ∧
+    teilzeit ⟨40, 50, 40, 0, 2, false, true, false⟩ = .ausgeschlossen ∧
+    teilzeit ⟨40, 50, 40, 39, 2, false, true, false⟩ = .nurVereinbarung ∧
+    teilzeit ⟨40, 50, 40, 1, 2, false, true, false⟩ = .nurVereinbarung ∧
+    voraussetzungenVereinbart ⟨40, 50, 40, 32, 2, false, true, false⟩ = true ∧
+    voraussetzungenVereinbart ⟨40, 50, 40, 39, 2, false, true, false⟩ = false ∧
+    voraussetzungenVereinbart ⟨40, 50, 40, 32, 8, false, true, false⟩ = false ∧
     hoechstdauerMonate 2 22 0 = 60 ∧ hoechstdauerMonate 2 22 6 = 66 := by
   decide
+
+/-! ## Fristen, die von einem Tag zurückgezählt werden -/
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Regel Fristfunktion argKalender)
+
+/-- ‚Spätestens `monate` Monate vor dem Ende‘, gezählt vom letzten Tag oder vom Tag danach zurück: früher und später
+    Stichtag (`Grundlagen.DatumZurueck.monateZurueck`). Endet die Karenz am 31. 12., ist es der 30. 9. oder der 1. 10. -/
+def vorEndeStichtage (monate : Nat) (letzterTag : Datum) : Datum × Datum :=
+  (AustrianLawLean.Grundlagen.DatumZurueck.monateZurueck letzterTag monate,
+   AustrianLawLean.Grundlagen.DatumZurueck.monateZurueck (Datum.folgetag letzterTag) monate)
+
+/-- Ist die Erklärung am Tag `erklaerung` spätestens `monate` Monate vor dem Ende? Bis zum früheren Stichtag (samt
+    Werktag davor bei einem freien Tag) ja, nach dem späteren nein, dazwischen offen. -/
+def vorEndeRechtzeitig (monate : Nat) (letzterTag erklaerung : Datum) : Wertung :=
+  let stich := vorEndeStichtage monate letzterTag
+  let frueh := (Fristfunktion.rueckwaerts.ende (argKalender .offen) stich.1.toTag).frueh
+  let spaet := (Fristfunktion.rueckwaerts.ende (argKalender .offen) stich.2.toTag).spaet
+  if spaet < erklaerung.toTag then .nein else if frueh < erklaerung.toTag then .offen else .ja
+
+/-! ## Elternteilzeit ankündigen (§ 15j Abs 3 und 4) -/
+
+/-- § 15j Abs 3 Satz 2 und Abs 4: Ist die schriftliche Bekanntgabe am Tag `meldung` rechtzeitig für einen Beginn am Tag
+    `beginn`, wenn die Schutzfrist am Tag `schutzfristEnde` endet? Liegen weniger als drei Monate dazwischen: bis zum Ende
+    der Schutzfrist; sonst drei Monate vor dem Beginn. Genau an der Grenze gelten beide Regeln, ihr Unterschied bleibt
+    offen. `none`: Beginn noch in der Schutzfrist (§ 15j Abs 3 Satz 1: frühestens danach). -/
+def teilzeitAnkuendigung (regel : Regel) (schutzfristEnde beginn meldung : Datum) : Option Wertung :=
+  if Datum.le beginn schutzfristEnde then none
+  else
+    let kurz : Wertung :=
+      if Datum.le meldung schutzfristEnde then .ja
+      else match (regel.ende (argKalender .offen) schutzfristEnde.toTag).rechtzeitig meldung.toTag with
+        | .nein => .nein
+        | _ => .offen
+    let lang := vorEndeRechtzeitig 3 (Datum.vortag beginn) meldung
+    some
+      (if Datum.lt beginn (schutzfristEnde.plusMonate 3) then kurz
+       else if Datum.lt (schutzfristEnde.folgetag.plusMonate 3) beginn then lang
+       else if kurz = lang then kurz else .offen)
+
+/-- Schutzfrist bis 26. 4. 2026. Beginn am 1. 6.: nur bis zum Ende der Schutzfrist (26. 4., ein Sonntag, daher am
+    27. 4. offen). Beginn am 1. 10.: drei Monate davor, also bis 30. 6. sicher, am 1. 7. offen, ab 2. 7. zu spät. -/
+theorem mschg_teilzeit_ankuendigung :
+    teilzeitAnkuendigung .zivilrecht ⟨2026, 4, 26⟩ ⟨2026, 6, 1⟩ ⟨2026, 4, 26⟩ = some .ja ∧
+    teilzeitAnkuendigung .zivilrecht ⟨2026, 4, 26⟩ ⟨2026, 6, 1⟩ ⟨2026, 4, 27⟩ = some .offen ∧
+    teilzeitAnkuendigung .zivilrecht ⟨2026, 4, 26⟩ ⟨2026, 6, 1⟩ ⟨2026, 4, 28⟩ = some .nein ∧
+    teilzeitAnkuendigung .zivilrecht ⟨2026, 4, 26⟩ ⟨2026, 10, 1⟩ ⟨2026, 6, 30⟩ = some .ja ∧
+    teilzeitAnkuendigung .zivilrecht ⟨2026, 4, 26⟩ ⟨2026, 10, 1⟩ ⟨2026, 7, 1⟩ = some .offen ∧
+    teilzeitAnkuendigung .zivilrecht ⟨2026, 4, 26⟩ ⟨2026, 10, 1⟩ ⟨2026, 7, 2⟩ = some .nein ∧
+    teilzeitAnkuendigung .zivilrecht ⟨2026, 4, 26⟩ ⟨2026, 4, 26⟩ ⟨2026, 4, 1⟩ = none ∧
+    vorEndeStichtage 3 ⟨2026, 12, 31⟩ = (⟨2026, 9, 30⟩, ⟨2026, 10, 1⟩) := by
+  decide +kernel
 
 end AustrianLawLean.MSchG.Mutterschutz

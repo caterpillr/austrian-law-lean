@@ -104,7 +104,7 @@ Urteile erster Instanz gibt es keine Berufung (§ 15k Abs 6).
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * Ob die Klage nach § 15k Abs 3 bis zum Ablauf der Woche bei Gericht einlangen muss oder ob das Absenden genügt. Das
-  Modell wertet eine vorher abgeschickte, später eingelangte Klage als offen.
+  Modell wertet eine vorher abgeschickte, später eingelangte Klage als offen, ebenso den Antrag nach Abs 2.
 * Was gilt, wenn die Dienstnehmerin nach § 15l Abs 3 nicht klagt: Der Text sagt nicht, dass dann etwas wirksam wird.
 * Ob ein Vergleichsversuch, der genau am letzten Tag der vier Wochen stattfindet, schon „nach Ablauf“ liegt; das Modell
   zählt erst den Tag danach.
@@ -124,6 +124,9 @@ Urteile erster Instanz gibt es keine Berufung (§ 15k Abs 6).
 1. Die Fristen ab Bekanntgabe rechnen in ganzen Tagen; der Tag der Bekanntgabe zählt nicht mit. Ein freier letzter Tag
    rückt für Anträge und Klagen nach der gewählten Regel (Voreinstellung der Aufrufer: `Regel.zivilrecht`), die Lesart ist offen.
 2. Der Zeitraum der Verhandlungen selbst endet ohne Verschiebung.
+3. Privates Arbeitsverhältnis (§ 23 Abs 16 schließt die §§ 15i, 15j Abs 10, 15k und 15p für öffentlich Bedienstete aus).
+4. Es gilt das geltende Recht für Kinder unter acht Jahren (Stichtage des § 40 Abs 16, 21 und 26 erfüllt). Die
+   Unterbrechung der Gerichtsfristen im Frühjahr 2020 ist nicht berücksichtigt.
 
 ## Nicht modelliert
 
@@ -190,12 +193,21 @@ inductive Stand where
 def antragsfristEnde (regel : Regel) (bekanntgabe : Datum) : Ende :=
   regel.ende (argKalender .offen) (bekanntgabe.plusTage 42).toTag
 
-/-- § 15k Abs 2: Was gilt am Tag `am`? `antrag`: Eingang eines Antrags nach § 433 Abs 1 ZPO; `beginn`: der von ihr bekannt
-    gegebene Beginn. `none`: Antrag vor der Bekanntgabe.
+/-- Ein Antrag nach § 433 Abs 1 ZPO: Tag der Aufgabe und, wenn er bei Gericht ist, Tag des Einlangens. -/
+structure Antrag where
+  aufgabe : Datum
+  eingang : Option Datum
+  deriving DecidableEq, Repr
+
+/-- § 15k Abs 2: Was gilt am Tag `am`? `antrag`: ein Antrag des Dienstgebers; `beginn`: der von ihr bekannt gegebene
+    Beginn. Ein Antrag, der erst nach `am` abgeschickt wird, zählt noch nicht. War er vor dem Fristende abgeschickt und
+    langt später ein (oder noch nicht), ist es offen: Ob das Absenden genügt, sagt das Gesetz nicht. `none`: Antrag vor der
+    Bekanntgabe, Eingang vor der Aufgabe oder Eingang nach `am`.
     @key p15k/abs2/satz1 -/
-def nachBekanntgabe (regel : Regel) (bekanntgabe beginn am : Datum) (einig : Bool) (antrag : Option Datum) :
+def nachBekanntgabe (regel : Regel) (bekanntgabe beginn am : Datum) (einig : Bool) (antrag : Option Antrag) :
     Option Stand :=
-  if antrag.any (fun a => Datum.lt a bekanntgabe) then none
+  if antrag.any (fun a => Datum.lt a.aufgabe bekanntgabe ||
+      a.eingang.any (fun e => Datum.lt e a.aufgabe || Datum.lt am e)) then none
   else some
     (if einig then .einig
      else
@@ -207,35 +219,60 @@ def nachBekanntgabe (regel : Regel) (bekanntgabe beginn am : Datum) (einig : Boo
        match antrag with
        | none => ohne
        | some a =>
-         match ende.rechtzeitig a.toTag with
-         | .ja => .gericht
-         | .offen => .offen
-         | .nein => ohne)
+         if Datum.lt am a.aufgabe then ohne
+         else
+           let abgeschickt : Stand :=
+             match ende.rechtzeitig a.aufgabe.toTag with
+             | .nein => ohne
+             | _ => .offen
+           match a.eingang with
+           | none => abgeschickt
+           | some e =>
+             match ende.rechtzeitig e.toTag with
+             | .ja => .gericht
+             | .offen => .offen
+             | .nein => abgeschickt)
 
 /-- Bekanntgabe am 2. 3. 2026 (Montag): Die sechs Wochen enden am Montag 13. 4. Ohne Antrag darf sie ab dem 14. 4. antreten,
-    bei späterem Beginn erst dann. Ein Antrag am 13. 4. ist rechtzeitig, am 14. 4. nicht. -/
+    bei späterem Beginn erst dann. Ein am 13. 4. eingelangter Antrag ist rechtzeitig; einer, der erst am 14. 4. abgeschickt
+    wird, nicht. Am 13. 4. abgeschickt und noch nicht da: offen. -/
 theorem mschg_teilzeit_schweigen :
     nachBekanntgabe .zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 13⟩ false none = some .warten ∧
     nachBekanntgabe .zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 14⟩ false none = some .antreten ∧
     nachBekanntgabe .zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 5, 1⟩ ⟨2026, 4, 14⟩ false none = some .warten ∧
     nachBekanntgabe .zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 5, 1⟩ ⟨2026, 5, 1⟩ false none = some .antreten ∧
-    nachBekanntgabe .zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ ⟨2026, 5, 4⟩ false (some ⟨2026, 4, 13⟩) = some .gericht ∧
-    nachBekanntgabe .zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ ⟨2026, 5, 4⟩ false (some ⟨2026, 4, 14⟩) = some .antreten ∧
+    nachBekanntgabe .zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ ⟨2026, 5, 4⟩ false (some ⟨⟨2026, 4, 13⟩, some ⟨2026, 4, 13⟩⟩) = some .gericht ∧
+    nachBekanntgabe .zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ ⟨2026, 5, 4⟩ false (some ⟨⟨2026, 4, 14⟩, some ⟨2026, 4, 14⟩⟩) = some .antreten ∧
+    nachBekanntgabe .zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ ⟨2026, 5, 4⟩ false (some ⟨⟨2026, 4, 13⟩, some ⟨2026, 4, 14⟩⟩) = some .offen ∧
+    nachBekanntgabe .zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 14⟩ false (some ⟨⟨2026, 4, 13⟩, none⟩) = some .offen ∧
     nachBekanntgabe .zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 14⟩ true none = some .einig ∧
-    nachBekanntgabe .zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 14⟩ false (some ⟨2026, 3, 1⟩) = none := by
+    nachBekanntgabe .zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 14⟩ false (some ⟨⟨2026, 3, 1⟩, none⟩) = none ∧
+    nachBekanntgabe .zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 14⟩ false (some ⟨⟨2026, 4, 13⟩, some ⟨2026, 4, 12⟩⟩) = none ∧
+    nachBekanntgabe .zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 14⟩ false (some ⟨⟨2026, 4, 13⟩, some ⟨2026, 4, 15⟩⟩) = none := by
   decide +kernel
 
 /-! ## Die Klage des Dienstgebers (§ 15k Abs 3) -/
 
+/-- Der Vergleichsversuch nach dem Antrag. -/
+inductive Vergleich where
+  | fand (am : Datum)
+  /-- Er ist noch nicht gewesen, soll aber stattfinden. -/
+  | ausstehend
+  /-- Es gibt keinen. -/
+  | keiner
+  deriving DecidableEq, Repr
+
 /-- § 15k Abs 3 Satz 1 und 2: Letzter Tag für die Klage des Dienstgebers: vier Wochen ab Einlangen des Antrags und eine
     weitere Woche; findet der Vergleichsversuch erst nach diesen vier Wochen statt, eine Woche ab dem folgenden Tag.
+    `none`: Der Vergleichsversuch steht aus, das Ende ist noch nicht bekannt.
     @key p15k/abs3/satz1, p15k/abs3/satz2 -/
-def klagsfristEnde (regel : Regel) (einlangen : Datum) (vergleich : Option Datum) : Ende :=
+def klagsfristEnde (regel : Regel) (einlangen : Datum) (vergleich : Vergleich) : Option Ende :=
   let vier := einlangen.plusTage 28
-  let start := match vergleich with
-    | some v => if Datum.lt vier v then v else vier
-    | none => vier
-  regel.ende (argKalender .offen) (start.plusTage 7).toTag
+  let ab := fun start : Datum => regel.ende (argKalender .offen) (start.plusTage 7).toTag
+  match vergleich with
+  | .fand v => some (ab (if Datum.lt vier v then v else vier))
+  | .keiner => some (ab vier)
+  | .ausstehend => none
 
 /-- Ist die Klage rechtzeitig? `aufgabe` und `eingang` der Klage. Langt sie nach dem Fristende ein, war aber vorher
     abgeschickt, ist es offen (ob das Absenden genügt, sagt das Gesetz nicht). `none`: unmögliche Angaben.
@@ -250,10 +287,11 @@ def klageRechtzeitig (ende : Ende) (aufgabe eingang : Datum) : Option Wertung :=
        | .nein => .nein
        | _ => .offen)
 
-/-- § 15k Abs 3 Satz 1: Darf sie antreten, weil der Dienstgeber nicht rechtzeitig geklagt hat? `klage`: Rechtzeitigkeit
-    der Klage, `none` wenn noch keine da ist. Vor dem bekannt gegebenen `beginn` nie.
+/-- § 15k Abs 3 Satz 1: Darf sie antreten, weil der Dienstgeber nicht rechtzeitig geklagt hat? `ende`: Ende der
+    Klagsfrist (`klagsfristEnde`), `none` solange der Vergleichsversuch aussteht; `klage`: Rechtzeitigkeit der Klage,
+    `none` wenn noch keine da ist. Vor dem bekannt gegebenen `beginn` nie.
     @key p15k/abs3/satz1 -/
-def nachVergleichsversuch (ende : Ende) (beginn am : Datum) (einig : Bool) (klage : Option Wertung) : Stand :=
+def nachVergleichsversuch (ende : Option Ende) (beginn am : Datum) (einig : Bool) (klage : Option Wertung) : Stand :=
   if einig then .einig
   else
     let start : Stand := if Datum.lt am beginn then .warten else .antreten
@@ -262,26 +300,31 @@ def nachVergleichsversuch (ende : Ende) (beginn am : Datum) (einig : Bool) (klag
     | some .offen => .offen
     | some .nein => start
     | none =>
-      if ende.spaet < am.toTag then start
-      else if ende.frueh < am.toTag then .offen
-      else .warten
+      match ende with
+      | none => .warten
+      | some e =>
+        if e.spaet < am.toTag then start
+        else if e.frueh < am.toTag then .offen
+        else .warten
 
 /-- Antrag eingelangt am 2. 3. 2026: ohne späteren Vergleichsversuch Klage bis 6. 4. (Ostermontag, daher 7. 4.). Vergleichsversuch
     am 30. 3. (letzter Tag der vier Wochen) ändert nichts, am 31. 3. läuft die Woche ab dem 1. 4. bis 7. 4. -/
 theorem mschg_teilzeit_klage :
-    klagsfristEnde .keine ⟨2026, 3, 2⟩ none = .am (Datum.toTag ⟨2026, 4, 6⟩) ∧
-    klagsfristEnde .zivilrecht ⟨2026, 3, 2⟩ none = .am (Datum.toTag ⟨2026, 4, 7⟩) ∧
-    klagsfristEnde .keine ⟨2026, 3, 2⟩ (some ⟨2026, 3, 30⟩) = .am (Datum.toTag ⟨2026, 4, 6⟩) ∧
-    klagsfristEnde .keine ⟨2026, 3, 2⟩ (some ⟨2026, 3, 31⟩) = .am (Datum.toTag ⟨2026, 4, 7⟩) ∧
+    klagsfristEnde .keine ⟨2026, 3, 2⟩ .keiner = some (.am (Datum.toTag ⟨2026, 4, 6⟩)) ∧
+    klagsfristEnde .zivilrecht ⟨2026, 3, 2⟩ .keiner = some (.am (Datum.toTag ⟨2026, 4, 7⟩)) ∧
+    klagsfristEnde .keine ⟨2026, 3, 2⟩ (.fand ⟨2026, 3, 30⟩) = some (.am (Datum.toTag ⟨2026, 4, 6⟩)) ∧
+    klagsfristEnde .keine ⟨2026, 3, 2⟩ (.fand ⟨2026, 3, 31⟩) = some (.am (Datum.toTag ⟨2026, 4, 7⟩)) ∧
     klageRechtzeitig (.am (Datum.toTag ⟨2026, 4, 7⟩)) ⟨2026, 4, 3⟩ ⟨2026, 4, 7⟩ = some .ja ∧
     klageRechtzeitig (.am (Datum.toTag ⟨2026, 4, 7⟩)) ⟨2026, 4, 7⟩ ⟨2026, 4, 9⟩ = some .offen ∧
     klageRechtzeitig (.am (Datum.toTag ⟨2026, 4, 7⟩)) ⟨2026, 4, 8⟩ ⟨2026, 4, 9⟩ = some .nein ∧
     klageRechtzeitig (.am (Datum.toTag ⟨2026, 4, 7⟩)) ⟨2026, 4, 9⟩ ⟨2026, 4, 8⟩ = none ∧
-    nachVergleichsversuch (.am (Datum.toTag ⟨2026, 4, 7⟩)) ⟨2026, 4, 1⟩ ⟨2026, 4, 8⟩ false none = .antreten ∧
-    nachVergleichsversuch (.am (Datum.toTag ⟨2026, 4, 7⟩)) ⟨2026, 4, 1⟩ ⟨2026, 4, 7⟩ false none = .warten ∧
-    nachVergleichsversuch (.am (Datum.toTag ⟨2026, 4, 7⟩)) ⟨2026, 5, 1⟩ ⟨2026, 4, 8⟩ false none = .warten ∧
-    nachVergleichsversuch (.am (Datum.toTag ⟨2026, 4, 7⟩)) ⟨2026, 4, 1⟩ ⟨2026, 4, 8⟩ false (some .ja) = .gericht ∧
-    nachVergleichsversuch (.am (Datum.toTag ⟨2026, 4, 7⟩)) ⟨2026, 4, 1⟩ ⟨2026, 4, 8⟩ true none = .einig := by
+    nachVergleichsversuch (some (.am (Datum.toTag ⟨2026, 4, 7⟩))) ⟨2026, 4, 1⟩ ⟨2026, 4, 8⟩ false none = .antreten ∧
+    klagsfristEnde .keine ⟨2026, 3, 2⟩ .ausstehend = none ∧
+    nachVergleichsversuch none ⟨2026, 4, 1⟩ ⟨2026, 6, 1⟩ false none = .warten ∧
+    nachVergleichsversuch (some (.am (Datum.toTag ⟨2026, 4, 7⟩))) ⟨2026, 4, 1⟩ ⟨2026, 4, 7⟩ false none = .warten ∧
+    nachVergleichsversuch (some (.am (Datum.toTag ⟨2026, 4, 7⟩))) ⟨2026, 5, 1⟩ ⟨2026, 4, 8⟩ false none = .warten ∧
+    nachVergleichsversuch (some (.am (Datum.toTag ⟨2026, 4, 7⟩))) ⟨2026, 4, 1⟩ ⟨2026, 4, 8⟩ false (some .ja) = .gericht ∧
+    nachVergleichsversuch (some (.am (Datum.toTag ⟨2026, 4, 7⟩))) ⟨2026, 4, 1⟩ ⟨2026, 4, 8⟩ true none = .einig := by
   decide +kernel
 
 /-- § 15k Abs 3 Satz 3 und 4: Was wird aus der Klage des Dienstgebers? Überwiegen die betrieblichen Erfordernisse, ist ihr
@@ -301,29 +344,36 @@ inductive Klage where
   /-- Noch nicht zwei Wochen ab Bekanntgabe. -/
   | zuFrueh
   | einig
+  /-- Die Voraussetzungen der vereinbarten Elternteilzeit fehlen; die Klage nach § 15l steht dafür nicht offen. -/
+  | keineGrundlage
   | abgewiesen
   | stattgegeben
   | offen
   deriving DecidableEq, Repr
 
 /-- § 15l Abs 2: Klage der Dienstnehmerin. Sie kann nach zwei Wochen ohne Einigung klagen; eine Endfrist nennt das Gesetz
-    nicht. Abgewiesen wird, soweit der Dienstgeber aus sachlichen Gründen verweigert hat (für jeden Teil des Begehrens
-    eigens zu prüfen).
+    nicht. `voraussetzungen`: die Voraussetzungen der Teilzeit nach § 15i samt Bandbreite
+    (`Mutterschutz.voraussetzungenVereinbart`). Abgewiesen wird, soweit der Dienstgeber aus sachlichen Gründen verweigert
+    hat (für jeden Teil des Begehrens eigens zu prüfen).
     @key p15l/abs2/satz1, p15l/abs2/satz2 -/
-def klageVereinbart (bekanntgabe am : Datum) (einig : Bool) (sachlicheGruende : Wertung) : Klage :=
+def klageVereinbart (bekanntgabe am : Datum) (einig : Bool) (voraussetzungen sachlicheGruende : Wertung) : Klage :=
   if einig then .einig
   else if Datum.le am (bekanntgabe.plusTage 14) then .zuFrueh
-  else match sachlicheGruende with
-    | .ja => .abgewiesen
-    | .nein => .stattgegeben
-    | .offen => .offen
+  else match voraussetzungen, sachlicheGruende with
+    | .nein, _ => .keineGrundlage
+    | _, .ja => .abgewiesen
+    | .ja, .nein => .stattgegeben
+    | _, _ => .offen
 
 theorem mschg_teilzeit_klage_vereinbart :
-    klageVereinbart ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ false .nein = .zuFrueh ∧
-    klageVereinbart ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ false .nein = .stattgegeben ∧
-    klageVereinbart ⟨2026, 3, 2⟩ ⟨2027, 3, 17⟩ false .ja = .abgewiesen ∧
-    klageVereinbart ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ false .offen = .offen ∧
-    klageVereinbart ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ true .ja = .einig := by
+    klageVereinbart ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ false .ja .nein = .zuFrueh ∧
+    klageVereinbart ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ false .ja .nein = .stattgegeben ∧
+    klageVereinbart ⟨2026, 3, 2⟩ ⟨2027, 3, 17⟩ false .ja .ja = .abgewiesen ∧
+    klageVereinbart ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ false .ja .offen = .offen ∧
+    klageVereinbart ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ false .nein .nein = .keineGrundlage ∧
+    klageVereinbart ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ false .offen .nein = .offen ∧
+    klageVereinbart ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ false .offen .ja = .abgewiesen ∧
+    klageVereinbart ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ true .nein .ja = .einig := by
   decide +kernel
 
 /-! ## Ändern oder früher beenden (§ 15k Abs 4 und 5, § 15l Abs 3 und 4) -/
@@ -366,11 +416,23 @@ inductive OhneKlage where
   deriving DecidableEq, Repr
 
 /-- § 15k Abs 4 Satz 3, Abs 5 Satz 2, § 15l Abs 4 Satz 2: Was folgt, wenn keine Klage kommt?
-    @key p15k/abs4/satz1, p15k/abs4/satz3, p15k/abs5/satz1, p15k/abs5/satz2, p15l/abs3/satz1, p15l/abs4/satz1, p15l/abs4/satz2 -/
+    @key p15k/abs4/satz3, p15k/abs5/satz2, p15l/abs4/satz2 -/
 def ohneKlage : Grundlage → Antragsteller → OhneKlage
   | .anspruch, .dienstnehmerin => .aenderungWirksam
   | .vereinbart, .dienstnehmerin => .nichtGeregelt
   | _, .dienstgeber => .unveraendert
+
+/-- § 15k Abs 4 Satz 1 und Abs 5 Satz 1, § 15l Abs 3 Satz 1 und Abs 4 Satz 1: Für Änderung und vorzeitige Beendigung gilt
+    Abs 1. Wer ist bei den Verhandlungen dabei? Erstes Ergebnis: Der Betriebsrat ist beizuziehen; zweites: Die
+    Interessenvertretungen dürfen beigezogen werden.
+    @key p15k/abs4/satz1, p15k/abs5/satz1, p15l/abs3/satz1, p15l/abs4/satz1 -/
+def aenderungVerhandlungsrechte (errichtet verlangt : Bool) (bekanntgabe am : Datum) (einig einvernehmen : Bool) : Bool × Bool :=
+  (betriebsratBeizuziehen errichtet verlangt, vertretungBeiziehbar bekanntgabe am einig einvernehmen)
+
+theorem mschg_aenderung_verhandeln :
+    aenderungVerhandlungsrechte true true ⟨2026, 3, 1⟩ ⟨2026, 3, 16⟩ false true = (true, true) ∧
+    aenderungVerhandlungsrechte true false ⟨2026, 3, 1⟩ ⟨2026, 3, 15⟩ false true = (false, false) := by
+  decide +kernel
 
 /-- § 15k Abs 4 Satz 4, Abs 5 Satz 3, § 15l Abs 3 Satz 3 und Abs 4 Satz 3: Kommt die Änderung nach dem Urteil? Will sie
     ändern, dann nur, wenn die betrieblichen Erfordernisse nicht überwiegen; will er ändern, nur, wenn sie überwiegen.
@@ -429,12 +491,12 @@ theorem mschg_verfahren_kosten :
     bekannt gegebenen Beginn; Karfreitag 2026 (3. 4.) als letzter Tag bleibt offen. -/
 theorem mschg_teilzeit_raender :
     antragsfristEnde .keine ⟨2026, 3, 2⟩ = .am (Datum.toTag ⟨2026, 4, 13⟩) ∧
-    nachBekanntgabe .zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ ⟨2026, 3, 9⟩ false (some ⟨2026, 3, 2⟩) = some .gericht ∧
+    nachBekanntgabe .zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ ⟨2026, 3, 9⟩ false (some ⟨⟨2026, 3, 2⟩, some ⟨2026, 3, 2⟩⟩) = some .gericht ∧
     klageRechtzeitig (.am (Datum.toTag ⟨2026, 4, 7⟩)) ⟨2026, 4, 7⟩ ⟨2026, 4, 7⟩ = some .ja ∧
     klageRechtzeitig (.offen (Datum.toTag ⟨2026, 4, 3⟩) (Datum.toTag ⟨2026, 4, 7⟩)) ⟨2026, 4, 1⟩ ⟨2026, 4, 7⟩ = some .offen ∧
-    nachVergleichsversuch (.am (Datum.toTag ⟨2026, 4, 7⟩)) ⟨2026, 4, 8⟩ ⟨2026, 4, 8⟩ false none = .antreten ∧
+    nachVergleichsversuch (some (.am (Datum.toTag ⟨2026, 4, 7⟩))) ⟨2026, 4, 8⟩ ⟨2026, 4, 8⟩ false none = .antreten ∧
     antragsfristEnde .zivilrecht ⟨2026, 2, 20⟩ = .offen (Datum.toTag ⟨2026, 4, 3⟩) (Datum.toTag ⟨2026, 4, 7⟩) ∧
-    klagsfristEnde .zivilrecht ⟨2026, 2, 27⟩ none = .offen (Datum.toTag ⟨2026, 4, 3⟩) (Datum.toTag ⟨2026, 4, 7⟩) ∧
+    klagsfristEnde .zivilrecht ⟨2026, 2, 27⟩ .keiner = some (.offen (Datum.toTag ⟨2026, 4, 3⟩) (Datum.toTag ⟨2026, 4, 7⟩)) ∧
     aenderungsKlageEnde .zivilrecht .anspruch ⟨2026, 2, 27⟩ =
       .offen (Datum.toTag ⟨2026, 4, 3⟩) (Datum.toTag ⟨2026, 4, 7⟩) := by
   decide +kernel

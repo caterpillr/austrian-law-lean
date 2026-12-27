@@ -115,7 +115,7 @@ im Modell, keine Rechtsauskunft.
 - **Nicht unbedingt: Lohn gibt es ohne passende Arbeit nur bei bestimmten Gründen.** Ja, wenn eine verbotene oder gefährliche Arbeit, die Nachtarbeit oder ein Freistellungszeugnis der Grund ist; bezahlt wird der Durchschnitt der letzten 13 Wochen ohne Überstunden. Für weggefallene Sonntagsarbeit oder Überstunden gibt es diesen Lohn nicht, und er ruht, solange Sie Wochengeld oder Krankengeld beziehen können.
 - **Nein: Wenn der Arbeitgeber zur Elternteilzeit schweigt, darf man nach sechs Wochen anfangen, nicht sofort.** Haben Sie einen Anspruch, warten Sie vier Wochen ab der Ankündigung und weitere zwei. Erst wenn er bis dahin nicht beim Gericht um eine Einigung ansucht, dürfen Sie zu Ihren Bedingungen beginnen, frühestens am angekündigten Tag (§ 15k Abs 2 MSchG).
 - **Ja: Außerhalb der vorgesehenen Stundenzahl kann man Elternteilzeit vereinbaren, aber nicht erzwingen.** Wer weniger als ein Fünftel reduziert oder unter zwölf Stunden geht, hat keinen Anspruch; einigt man sich trotzdem, ist es Elternteilzeit (§ 15j Abs 10 MSchG).
-- **Mit 17 Monaten adoptiert: weniger Karenz als mit 19.** Kurz vor Ende des 18. Lebensmonats reicht die Karenz bis zum 22. Lebensmonat, danach gibt es bis zu sechs Monate, auch über den zweiten Geburtstag hinaus (§ 15c Abs 2 Z 3 MSchG). Bei Teilung oder Alleinerziehen dauert die Karenz davor bis zum 24. Lebensmonat.
+- **Ja: Die Karenz kann bei der Adoption mit 17 Monaten kürzer sein als mit 19, wenn Sie weder alleinerziehend sind noch die Karenz teilen.** Kurz vor Ende des 18. Lebensmonats reicht sie bis zum 22. Lebensmonat, danach gibt es bis zu sechs Monate, auch über den zweiten Geburtstag hinaus (§ 15c Abs 2 Z 3 MSchG).
 
 ## 3. Wohnen und Bauen
 

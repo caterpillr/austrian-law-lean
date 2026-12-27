@@ -17,8 +17,9 @@ Väter-Karenzgesetz sagt er nichts (nicht geprüft). Was unbekannt ist, führt z
 
 * **Befund:** Einen Anspruch gibt es nur, wenn alle Fragen für den Anspruch mit ja beantwortet sind
   (`eltern_teilzeit_anspruch_antworten`).
-* **Befund:** Wer die Bandbreite nicht einhält, kann die Teilzeit nur vereinbaren; wer mit der Bandbreite zu wenig Jahre oder
-  einen zu kleinen Betrieb hat, kann nach zwei Wochen ohne Einigung klagen (`eltern_teilzeit_baum_wie_modell`).
+* **Befund:** Wer weniger arbeiten will, aber die Bandbreite nicht einhält, kann die Teilzeit nur vereinbaren; wer mit der
+  Bandbreite zu wenig Jahre oder einen zu kleinen Betrieb hat, kann nach zwei Wochen ohne Einigung klagen
+  (`eltern_teilzeit_vereinbaren_wie_modell`).
 
 ## Nicht modelliert
 
@@ -87,7 +88,7 @@ def auswerten (v : Lage) : Baum → Blatt
     | .offen => .nachfragen
 
 def fragOeffentlich : Frage := ⟨"staat", "Arbeiten Sie im öffentlichen Dienst\n(etwa als Beamtin, Vertragsbedienstete,\nLehrerin oder Richterin)?", Lage.oeffentlich, "NOR40274675"⟩
-def fragHaushalt : Frage := ⟨"haushalt", "Leben Sie mit dem Kind im selben Haushalt\n(oder haben Sie die Obsorge), und ist der\nandere Elternteil nicht gleichzeitig in Karenz?", Lage.haushalt, "NOR40178140"⟩
+def fragHaushalt : Frage := ⟨"haushalt", "Leben Sie mit dem Kind im selben Haushalt\n(oder haben Sie die Obsorge), und ist der\nandere Elternteil während Ihrer\nTeilzeit nicht in Karenz?", Lage.haushalt, "NOR40178140"⟩
 def fragAlter : Frage := ⟨"alter", "Ist Ihr Kind noch keine acht Jahre alt?", Lage.unterAcht, "NOR40255815"⟩
 def fragBandbreite : Frage := ⟨"stunden", "Wollen Sie mindestens ein Fünftel weniger\narbeiten und dabei mindestens 12 Stunden\nin der Woche bleiben?", Lage.bandbreite, "NOR40255815"⟩
 def fragBetrieb : Frage := ⟨"betrieb", "Arbeiten in Ihrem Betrieb in der Regel mehr als\n20 Menschen, oder sagt eine Betriebsvereinbarung,\ndass Sie den Anspruch trotzdem haben?", Lage.betrieb, "NOR40255815"⟩
@@ -111,10 +112,10 @@ def baum : Baum :=
 def Blatt.text : Blatt → String
   | .oeffentlicherDienst => "Für den öffentlichen Dienst gelten eigene\nRegeln. Fragen Sie die Personalvertretung\noder die Arbeiterkammer."
   | .hierNicht => "Elternteilzeit gibt es hier nicht."
-  | .nurVereinbaren => "Nur wenn der Arbeitgeber zustimmt.\nEinigen Sie sich, ist das trotzdem\nElternteilzeit."
+  | .nurVereinbaren => "Nur wenn der Arbeitgeber zustimmt.\nEinigen Sie sich darauf, weniger zu arbeiten,\nist das trotzdem Elternteilzeit."
   | .einigungOderKlage => "Kein Anspruch, nur mit Einigung. Kommt nach\nzwei Wochen keine zustande, können Sie klagen.\nDas Gericht weist die Klage ab, soweit der\nArbeitgeber sachliche Gründe hat."
   | .erstMelden => "Sie haben grundsätzlich einen Anspruch.\nKündigen Sie die Teilzeit zuerst schriftlich an,\nsonst ist der Beginn fraglich."
-  | .anspruch => "Sie haben einen Anspruch. Beginn und Stunden\nsind noch zu vereinbaren. Ohne Einigung nach vier\nWochen dürfen Sie zu Ihren Bedingungen beginnen,\nwenn der Arbeitgeber nicht binnen zwei weiteren\nWochen zum Gericht geht."
+  | .anspruch => "Sie haben einen Anspruch, wenn Sie die Teilzeit für\ndieses Kind noch nicht genommen und das\nHöchstausmaß nicht verbraucht haben. Beginn und\nStunden sind noch zu vereinbaren. Ohne Einigung\nnach vier Wochen dürfen Sie zu Ihren Bedingungen\nbeginnen, frühestens am angekündigten Tag, wenn der\nArbeitgeber nicht binnen zwei weiteren Wochen\nzum Gericht geht."
   | .nachfragen => "Unsicher? Fragen Sie die\nArbeiterkammer oder den Betriebsrat."
 
 /-! ## Vergleich mit dem Modul -/
@@ -193,7 +194,53 @@ theorem eltern_teilzeit_baum_wie_modell (f : Fall) (hbv : f.betriebsvereinbarung
   rw [hbv, Bool.or_false] at h4
   simp only [Bool.and_eq_true, Bool.not_eq_eq_eq_not, Bool.not_true, decide_eq_true_eq] at h1 h2 h4 h5
   unfold Mutterschutz.teilzeit Mutterschutz.gemeinsameVoraussetzungen
-  simp [h1.1, h1.2, h2, h3, h4, h5.1, h5.2]
+  have hv : Mutterschutz.echteVerringerung f.t = true := by
+    unfold Mutterschutz.bandbreiteEingehalten at h3
+    unfold Mutterschutz.echteVerringerung
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at h3 ⊢
+    omega
+  simp [h1.1, h1.2, h2, h3, h4, h5.1, h5.2, hv]
+
+/-- **Satz:** Ohne Betriebsvereinbarung und bei weniger Stunden als bisher sagt der Baum nur dann ‚vereinbaren‘ oder
+    ‚Einigung oder Klage‘, wenn das Modell zu §§ 15h und 15j die Vereinbarung offen lässt, aber keinen Rechtsanspruch
+    gibt. -/
+theorem eltern_teilzeit_vereinbaren_wie_modell (f : Fall) (hbv : f.betriebsvereinbarung = false)
+    (hv : Mutterschutz.echteVerringerung f.t = true)
+    (h : auswerten (lageZu f) baum = .nurVereinbaren ∨ auswerten (lageZu f) baum = .einigungOderKlage) :
+    Mutterschutz.teilzeit f.t = .nurVereinbarung := by
+  have ofb : ∀ b : Bool, Wertung.ofBool b = .ja → b = true := by intro b; cases b <;> simp [Wertung.ofBool]
+  have ofn : ∀ b : Bool, Wertung.ofBool b = .nein → b = false := by intro b; cases b <;> simp [Wertung.ofBool]
+  have kern : (lageZu f).haushalt = .ja ∧ (lageZu f).unterAcht = .ja ∧
+      ((lageZu f).bandbreite = .nein ∨ (lageZu f).betrieb = .nein ∨ (lageZu f).dauer = .nein) := by
+    rw [eltern_teilzeit_entscheidung] at h
+    unfold entscheidung at h
+    split at h <;> simp_all
+  obtain ⟨hh, hc, hr⟩ := kern
+  have h1 := ofb _ hh
+  have h2 := ofb _ hc
+  have kein : (Mutterschutz.bandbreiteEingehalten f.t && decide (20 < f.t.dienstnehmerImBetrieb) &&
+      (decide (36 ≤ f.t.dienstverhaeltnisMonate) && !f.t.lehrling)) = false := by
+    rcases hr with r | r | r
+    · have r' : Mutterschutz.bandbreiteEingehalten f.t = false := ofn _ r
+      simp [r']
+    · have r' := ofn _ r
+      rw [hbv, Bool.or_false] at r'
+      simp [r']
+    · have r' : (decide (36 ≤ f.t.dienstverhaeltnisMonate) && !f.t.lehrling) = false := ofn _ r
+      simp [r']
+  have hg : Mutterschutz.gemeinsameVoraussetzungen f.t = true := by
+    unfold Mutterschutz.gemeinsameVoraussetzungen
+    simp only [h2, Bool.and_true]
+    exact h1
+  unfold Mutterschutz.teilzeit
+  rw [hg, hv]
+  simp only [Bool.not_true, Bool.or_self, Bool.false_eq_true, ite_false]
+  split
+  · rename_i hw
+    simp only [Bool.and_eq_true, Bool.not_eq_eq_eq_not, Bool.not_true, decide_eq_true_eq] at hw
+    obtain ⟨⟨⟨a, b⟩, c⟩, d⟩ := hw
+    simp [a, b, c, d] at kein
+  · rfl
 
 /-- **Satz:** Jedes Ergebnis ist erreichbar. -/
 theorem eltern_teilzeit_jedes_blatt :
@@ -228,8 +275,13 @@ def Blatt.nor : Blatt → String
   | .anspruch => "NOR40178141"
   | .nachfragen => "NOR40255815"
 
-/-- Die Ergebnisse im Bild; `nachfragen` steht in der Überschrift. -/
-def blaetter : List Blatt := [.oeffentlicherDienst, .hierNicht, .nurVereinbaren, .einigungOderKlage, .erstMelden, .anspruch]
+/-- Die Ergebnisse im Bild. -/
+def blaetter : List Blatt := [.oeffentlicherDienst, .hierNicht, .nurVereinbaren, .einigungOderKlage, .erstMelden, .anspruch,
+  .nachfragen]
+
+/-- Bei Betriebsgröße und Dauer führt auch ‚weiß nicht‘ weiter (`auswerten` gibt bei `.offen` `nachfragen`). -/
+def weissNicht : List Kante :=
+  ["betrieb", "dauer"].map fun v => { von := v, nach := blattId .nachfragen, beschriftung := "weiß nicht" }
 
 def Baum.fragen : Baum → List Frage
   | .blatt _ => []
@@ -249,7 +301,7 @@ def diagramm : Diagramm where
   richtung := .obenUnten
   knoten := baum.fragen.map (fun f => knoten f.id f.text (if f.id == "staat" then .anfang else .zwischen) f.nor) ++
     blaetter.map (fun b => knoten (blattId b) b.text .ende b.nor)
-  kanten := baum.kanten
+  kanten := baum.kanten ++ weissNicht
 
 /-- **Satz:** Jede Antwort hat ihren Pfeil mit der richtigen Beschriftung. -/
 theorem eltern_teilzeit_antwort_hat_pfeil :

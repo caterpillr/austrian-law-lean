@@ -144,6 +144,8 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
 | Kündigung anfechten | 2 Wochen | Zugang der Kündigung | nächster Werktag, auch nach dem 24.12. | Anfechtung nicht mehr möglich | [§ 105 ArbVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245727/NOR40245727.html) · [Modell](AustrianLawLean/ArbVG/Kuendigungsverfahren.lean) |
 | Urlaub verjährt | 2 Jahre | Ende des Urlaubsjahres | nächster Werktag, der 24.12. zählt | Der Urlaub ist verjährt | [§ 4 UrlG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40137145/NOR40137145.html) · [Modell](AustrianLawLean/UrlG/Verjaehrung.lean) |
 | Nach Entlassung oder Austritt Entschädigung einklagen | 6 Monate | Tag, an dem Sie klagen konnten | hier nicht geprüft, früher handeln | Der Anspruch ist verloren | [§ 1162d ABGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12018902/NOR12018902.html) · [Modell](AustrianLawLean/ABGB/DienstvertragAufloesung.lean) |
+| Elternteilzeit ankündigen (Beginn mindestens drei Monate nach der Schutzfrist) | 3 Monate | rückwärts vom gewünschten Beginn | nicht sicher, früher handeln | Der gewünschte Beginn ist nicht gesichert | [§ 15j MSchG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178140/NOR40178140.html) · [Modell](AustrianLawLean/MSchG/Mutterschutz.lean) |
+| Nach der Karenz wegen der Geburt vorzeitig austreten | 3 Monate | rückwärts vom Ende der Karenz | nicht sicher, früher handeln | Das besondere Austrittsrecht ist weg | [§ 15r MSchG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40111599/NOR40111599.html) · [Modell](AustrianLawLean/MSchG/KarenzErsatzAustritt15m.lean) |
 
 * **Kündigung anfechten:** Die zwei Wochen gelten, wenn der Betriebsrat geschwiegen oder zugestimmt hat, und auch, wenn es keinen gibt,
   obwohl einer zu wählen wäre ([§ 107 ArbVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40123098/NOR40123098.html)). Hat er widersprochen, verlangen Sie sofort, dass er anfechtet; tut er
@@ -153,6 +155,10 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
   Austritts.
 * **Urlaub:** Der im EU-Recht gesicherte Teil verjährt nach der Rechtsprechung nicht, wenn der Arbeitgeber Sie nicht zum Verbrauch
   aufgefordert und auf die Folge hingewiesen hat. Die Verschiebung an freien Tagen ist eine Auslegung.
+* **Elternteilzeit:** Liegen zwischen dem Ende der Schutzfrist und dem gewünschten Beginn weniger als drei Monate, reicht die
+  schriftliche Ankündigung bis zum Ende der Schutzfrist.
+* **Austritt:** Bei einer Karenz unter drei Monaten reichen zwei Monate. Gilt für private Dienstverhältnisse; gewöhnlich
+  kündigen können Sie auch danach.
 * **Probezeit:** höchstens ein Monat; in dieser Zeit kann jede Seite jederzeit auflösen
   ([§ 19 AngG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12092388/NOR12092388.html)).
 * **Kündigungsfristen:** für Angestellte in [§ 20 AngG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198599/NOR40198599.html), für

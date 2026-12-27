@@ -16,6 +16,9 @@ NOR40022210, NOR40215892 und NOR40255814 (zu § 15f).
 Übergang (§ 40 MSchG): § 15c Abs 1 und 3 in der heutigen Fassung gilt seit 1. 1. 2016 (Abs 24), Abs 2 ebenso (Abs 25);
 § 15f Abs 1 Satz 3 nach Geburten und Adoptionen ab 1. 8. 2019 (Abs 29) und ab 1. 11. 2023 samt Abs 1a (Abs 32);
 § 15f Abs 4a ab dem Tag nach der Kundmachung von BGBl. I Nr. 64/2024 (Abs 34); § 15g seit 1. 8. 2010 (Abs 17).
+§ 15 Abs 1, 1a, 3a und § 15a Abs 1 in der Fassung BGBl. I Nr. 115/2023 gelten für Geburten, Adoptionen und
+Pflegeübernahmen ab 1. 11. 2023 (Abs 32); davor reichte die Karenz bis zum Ablauf des zweiten Lebensjahres. Maßgeblich
+ist bei Adoption und Pflege der Tag der Aufnahme (`massgeblicherTag`).
 
 Zitate:
 * **§ 15c Abs 1 und 2 MSchG:** „Eine Dienstnehmerin, die ein Kind, welches das zweite Lebensjahr noch nicht vollendet
@@ -112,11 +115,12 @@ nichts gesucht außer unter `MSchG 1979 §15g` (0 Treffer). Nicht abgefragt: VwG
 
 ## Befunde
 
-* **Die Adoption mit 18 Monaten bringt weniger als mit 19.** Kurz vor dem Ende des 18. Lebensmonats reicht die Karenz nur
-  bis zum 22. Lebensmonat, also etwa vier Monate; danach gibt es bis zu sechs Monate, auch über den zweiten Geburtstag
-  hinaus. Bei Teilung oder alleinerziehend endet die Karenz davor erst mit dem 24. Lebensmonat (`mschg_adoption_stufe`).
-* **Die Karenz des Kindes zwischen zwei und sieben dauert genau sechs Monate**, die der Älteren unter zwei „bis zu“ sechs
+* **Wer weder alleinerziehend ist noch teilt, bekommt bei Adoption mit 17 Monaten weniger Karenz als mit 19.** Kurz vor
+  dem Ende des 18. Lebensmonats reicht die Karenz nur bis zum 22. Lebensmonat; danach gibt es bis zu sechs Monate, auch
+  über den zweiten Geburtstag hinaus. Bei Teilung oder alleinerziehend reicht sie davor bis zum 24. Lebensmonat
   (`mschg_adoption_stufe`).
+* **Ein Kind zwischen zwei und sieben Jahren bringt genau sechs Monate Karenz.** Wird ein Kind zwischen dem Ende des 18.
+  Lebensmonats und dem zweiten Geburtstag aufgenommen, sind es höchstens sechs Monate (`mschg_adoption_stufe`).
 * **Geringfügig geht ohne Zustimmung, auch bei einem anderen Arbeitgeber.** Die Zustimmung verlangt Abs 3 nur für die
   Beschäftigung über der Grenze (`mschg_karenz_nebenbei`).
 * **13 Wochen nur anteilig.** Wer nur einen Teil des Jahres in Karenz ist, darf nur anteilig vereinbaren; dazwischen liegt
@@ -132,6 +136,9 @@ nichts gesucht außer unter `MSchG 1979 §15g` (0 Treffer). Nicht abgefragt: VwG
 2. Teile des Kalenderjahres und des Dienstjahres werden in Kalendertagen gerechnet; die 13 Wochen als 91 Tage.
 3. Beim Urlaub wird das Ausmaß des vollen Jahres (30 oder 36 Werktage, UrlG) vorgegeben.
 4. Bei Adoptionen und Übernahmen vor dem 1. 1. 2016 sagt das Modell nichts (andere Fassung).
+5. Die Regeln über die Karenz gelten hier für private Arbeitsverhältnisse. Für öffentlich-rechtliche Dienstnehmerinnen
+   sieht § 23 Abs 13 bis 14 anderes vor (statt § 15f Abs 4: Beurlaubung; § 15f Abs 4a mit Maßgabe; § 15e Abs 2 nicht für
+   Richterinnen).
 
 ## Nicht modelliert
 
@@ -211,6 +218,57 @@ def anspruchKarenz (geburt aufnahme : Datum) (art : Aufnahme) (haushalt : Bool) 
       | .grenzeSieben => .offen
       | .ueberSieben => .nein
 
+/-! ## Höchstende der Karenz (§ 15 Abs 1, 1a, 3a, § 15a Abs 1; § 40 Abs 32) -/
+
+/-- § 40 Abs 29 und 32: Welcher Tag entscheidet über die Fassung? Bei Adoption und Pflege die Aufnahme, sonst die
+    Geburt. -/
+def massgeblicherTag (geburt : Datum) (aufnahme : Option Datum) : Datum := aufnahme.getD geburt
+
+/-- § 15 Abs 1, 1a, 3a, § 15a Abs 1 und § 40 Abs 32: Bis zum wievielten Lebensmonat reicht die Karenz höchstens? Ab dem
+    1. 11. 2023 bis zum 22. oder 24., davor bis zum Ablauf des zweiten Lebensjahres (24). `verlaengertAbs3a`: der andere
+    Elternteil hat keinen Anspruch und der Antritt wird frühestens zwei Monate nach Ende der Schutzfrist gemeldet. -/
+def hoechstLebensmonat (massgeblich : Datum) (alleinerziehend geteilt verlaengertAbs3a : Bool) : Nat :=
+  if Datum.le ⟨2023, 11, 1⟩ massgeblich then
+    Mutterschutz.karenzEndeMitAbs3a verlaengertAbs3a verlaengertAbs3a alleinerziehend geteilt
+  else 24
+
+/-- Was man wissen muss, um das Höchstende der Karenz zu bestimmen. `aufnahme`: Tag der Adoption oder Pflegeübernahme,
+    `none` beim eigenen Kind. -/
+structure Karenzfall where
+  geburt : Datum
+  aufnahme : Option Datum
+  alleinerziehend : Bool
+  geteilt : Bool
+  verlaengertAbs3a : Bool
+  deriving DecidableEq, Repr
+
+/-- § 15 Abs 1, 1a, 3a und § 15a Abs 1: der letzte Tag dieses Zeitraums. -/
+def Karenzfall.hoechstEnde (k : Karenzfall) : Datum :=
+  Datum.vortag (Datum.plusMonate k.geburt
+    (hoechstLebensmonat (massgeblicherTag k.geburt k.aufnahme) k.alleinerziehend k.geteilt k.verlaengertAbs3a))
+
+/-- Kann an diesem Tag noch eine Karenz beginnen? Bis zum Höchstende ja. Danach nein; bei Aufnahme nach dem Ende des 18.
+    Lebensmonats kann die Karenz nach § 15c Abs 2 Z 3 und Abs 3 länger dauern, dann offen. -/
+def Karenzfall.reichtBis (k : Karenzfall) (tag : Datum) : Wertung :=
+  if Datum.le tag k.hoechstEnde then .ja
+  else if k.aufnahme.any (fun a => Datum.le (Datum.plusMonate k.geburt 18) a) then .offen
+  else .nein
+
+theorem mschg_karenz_hoechstende :
+    (⟨⟨2025, 3, 10⟩, none, false, false, false⟩ : Karenzfall).hoechstEnde = ⟨2027, 1, 9⟩ ∧
+    (⟨⟨2025, 3, 10⟩, none, true, false, false⟩ : Karenzfall).hoechstEnde = ⟨2027, 3, 9⟩ ∧
+    (⟨⟨2025, 3, 10⟩, none, false, true, false⟩ : Karenzfall).hoechstEnde = ⟨2027, 3, 9⟩ ∧
+    (⟨⟨2025, 3, 10⟩, none, false, false, true⟩ : Karenzfall).hoechstEnde = ⟨2027, 3, 9⟩ ∧
+    (⟨⟨2023, 10, 31⟩, none, false, false, false⟩ : Karenzfall).hoechstEnde = ⟨2025, 10, 30⟩ ∧
+    (⟨⟨2023, 11, 1⟩, none, false, false, false⟩ : Karenzfall).hoechstEnde = ⟨2025, 8, 31⟩ ∧
+    (⟨⟨2023, 10, 31⟩, some ⟨2023, 11, 1⟩, false, false, false⟩ : Karenzfall).hoechstEnde = ⟨2025, 8, 30⟩ ∧
+    (⟨⟨2023, 1, 1⟩, some ⟨2023, 10, 31⟩, false, false, false⟩ : Karenzfall).hoechstEnde = ⟨2024, 12, 31⟩ ∧
+    (⟨⟨2025, 3, 10⟩, none, false, false, false⟩ : Karenzfall).reichtBis ⟨2027, 1, 9⟩ = .ja ∧
+    (⟨⟨2025, 3, 10⟩, none, false, false, false⟩ : Karenzfall).reichtBis ⟨2027, 1, 10⟩ = .nein ∧
+    (⟨⟨2025, 1, 1⟩, some ⟨2026, 6, 30⟩, false, false, false⟩ : Karenzfall).reichtBis ⟨2027, 6, 1⟩ = .nein ∧
+    (⟨⟨2025, 1, 1⟩, some ⟨2026, 7, 1⟩, false, false, false⟩ : Karenzfall).reichtBis ⟨2027, 6, 1⟩ = .offen := by
+  decide +kernel
+
 /-- Wie weit die Karenz reicht. -/
 inductive Rahmen where
   /-- Bis zum Ablauf des n-ten Lebensmonats (22 oder 24). -/
@@ -223,15 +281,16 @@ inductive Rahmen where
   | keiner
   deriving DecidableEq, Repr
 
-/-- § 15c Abs 2 Z 3 und Abs 3: Wie weit reicht die Karenz, wenn sie am `beginn` anfängt? Bis zum 18. Monat wie bei der
-    leiblichen Mutter (22 oder 24 Lebensmonate, `Mutterschutz.karenzEndeLebensmonat`), danach bis zu sechs Monate, ab dem
+/-- § 15c Abs 2 Z 3 und Abs 3: Wie weit reicht die Karenz, wenn sie am `beginn` anfängt und das Kind am Tag `aufnahme`
+    aufgenommen wurde? Bis zum 18. Monat wie bei der leiblichen Mutter (`hoechstLebensmonat`, maßgeblich die Aufnahme:
+    22 oder 24 Lebensmonate, vor dem 1. 11. 2023 24), danach bis zu sechs Monate, ab dem
     zweiten Geburtstag genau sechs. Wo die Stufe an der Grenze offen ist, bleibt auch der Rahmen offen, außer beide Regeln
     ergeben sechs Monate.
     @key p15c/abs2/z3, p15c/abs3/satz1 -/
-def rahmen (s : Stufe) (beginn : Datum) (alleinerziehend geteilt : Bool) : Rahmen :=
+def rahmen (s : Stufe) (aufnahme beginn : Datum) (alleinerziehend geteilt : Bool) : Rahmen :=
   let sechs := Datum.vortag (Datum.plusMonate beginn 6)
   match s with
-  | .bisAchtzehnMonate => .bisLebensmonat (Mutterschutz.karenzEndeLebensmonat alleinerziehend geteilt)
+  | .bisAchtzehnMonate => .bisLebensmonat (hoechstLebensmonat aufnahme alleinerziehend geteilt false)
   | .grenzeAchtzehn => .offen
   | .achtzehnBisZwei => .hoechstensBis sechs
   | .grenzeZwei => .hoechstensBis sechs
@@ -248,13 +307,17 @@ theorem mschg_adoption_stufe :
     stufe ⟨2025, 1, 1⟩ ⟨2027, 1, 1⟩ = some .grenzeZwei ∧ stufe ⟨2025, 1, 1⟩ ⟨2027, 1, 2⟩ = some .zweiBisSieben ∧
     stufe ⟨2025, 1, 1⟩ ⟨2031, 12, 31⟩ = some .zweiBisSieben ∧ stufe ⟨2025, 1, 1⟩ ⟨2032, 1, 1⟩ = some .grenzeSieben ∧
     stufe ⟨2025, 1, 1⟩ ⟨2032, 1, 2⟩ = some .ueberSieben ∧ stufe ⟨2025, 1, 1⟩ ⟨2024, 12, 31⟩ = none ∧
-    rahmen .bisAchtzehnMonate ⟨2026, 6, 30⟩ false false = .bisLebensmonat 22 ∧
-    rahmen .bisAchtzehnMonate ⟨2026, 6, 30⟩ true false = .bisLebensmonat 24 ∧
-    rahmen .achtzehnBisZwei ⟨2026, 7, 2⟩ false false = .hoechstensBis ⟨2027, 1, 1⟩ ∧
-    rahmen .grenzeZwei ⟨2027, 1, 1⟩ false false = .hoechstensBis ⟨2027, 6, 30⟩ ∧
-    rahmen .zweiBisSieben ⟨2027, 1, 2⟩ false false = .genauBis ⟨2027, 7, 1⟩ ∧
-    rahmen .grenzeAchtzehn ⟨2026, 7, 1⟩ false false = .offen ∧ rahmen .grenzeSieben ⟨2032, 1, 1⟩ false false = .offen ∧
-    rahmen .ueberSieben ⟨2032, 1, 2⟩ false false = .keiner := by
+    rahmen .bisAchtzehnMonate ⟨2026, 6, 30⟩ ⟨2026, 6, 30⟩ false false = .bisLebensmonat 22 ∧
+    rahmen .bisAchtzehnMonate ⟨2026, 6, 30⟩ ⟨2026, 6, 30⟩ true false = .bisLebensmonat 24 ∧
+    rahmen .bisAchtzehnMonate ⟨2021, 3, 1⟩ ⟨2021, 3, 1⟩ false false = .bisLebensmonat 24 ∧
+    rahmen .bisAchtzehnMonate ⟨2023, 10, 31⟩ ⟨2023, 11, 1⟩ false false = .bisLebensmonat 24 ∧
+    rahmen .bisAchtzehnMonate ⟨2023, 11, 1⟩ ⟨2023, 11, 1⟩ false false = .bisLebensmonat 22 ∧
+    rahmen .achtzehnBisZwei ⟨2026, 7, 2⟩ ⟨2026, 7, 2⟩ false false = .hoechstensBis ⟨2027, 1, 1⟩ ∧
+    rahmen .grenzeZwei ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ false false = .hoechstensBis ⟨2027, 6, 30⟩ ∧
+    rahmen .zweiBisSieben ⟨2027, 1, 2⟩ ⟨2027, 1, 2⟩ false false = .genauBis ⟨2027, 7, 1⟩ ∧
+    rahmen .grenzeAchtzehn ⟨2026, 7, 1⟩ ⟨2026, 7, 1⟩ false false = .offen ∧
+    rahmen .grenzeSieben ⟨2032, 1, 1⟩ ⟨2032, 1, 1⟩ false false = .offen ∧
+    rahmen .ueberSieben ⟨2032, 1, 2⟩ ⟨2032, 1, 2⟩ false false = .keiner := by
   decide +kernel
 
 theorem mschg_adoption_anspruch :
@@ -364,31 +427,39 @@ inductive Dienstzeitanspruch where
   deriving DecidableEq, Repr
 
 /-- § 15f Abs 1 Satz 3 und früherer Wortlaut: Wie viele Monate Karenz zählen nach dem Gesetz für die Dienstzeit?
-    Ab Geburten und Aufnahmen vom 1. 8. 2019 die ganze Karenz (`monate`, höchstens die gesetzliche Höchstdauer). Davor,
-    ab 2000, nur die erste Karenz im Dienstverhältnis, höchstens zehn Monate, und nur für die drei genannten Ansprüche.
-    `vereinbart` ist die nach Vereinbarung oder Kollektivvertrag angerechnete Zeit und zählt, wenn sie mehr ist.
-    `none`: Geburt vor 2000 (Fassung nicht geprüft).
+    Maßgeblich ist bei Adoption und Pflege der Tag der Aufnahme (`massgeblicherTag`, § 40 Abs 29). Ab dem 1. 8. 2019 die
+    ganze Karenz (`monate`), höchstens bis zur gesetzlichen Höchstdauer; keine Karenz dauert länger als 24 Monate, mehr wird
+    nicht angerechnet. Davor, ab 2000, nur die erste Karenz im Dienstverhältnis, höchstens zehn Monate, und nur für die
+    drei genannten Ansprüche. `vereinbart` ist die nach Vereinbarung oder Kollektivvertrag angerechnete Zeit und zählt,
+    wenn sie mehr ist. `none`: maßgeblicher Tag vor 2000 (Fassung nicht geprüft).
     @key p15f/abs1/satz3 -/
-def angerechneteMonate (geburt : Datum) (anspruch : Dienstzeitanspruch) (ersteKarenz : Bool) (monate vereinbart : Nat) :
-    Option Nat :=
-  if Datum.lt geburt ⟨2000, 1, 1⟩ then none
-  else if Datum.le ⟨2019, 8, 1⟩ geburt then some (max monate vereinbart)
+def angerechneteMonate (geburt : Datum) (aufnahme : Option Datum) (anspruch : Dienstzeitanspruch) (ersteKarenz : Bool)
+    (monate vereinbart : Nat) : Option Nat :=
+  let tag := massgeblicherTag geburt aufnahme
+  if Datum.lt tag ⟨2000, 1, 1⟩ then none
+  else if Datum.le ⟨2019, 8, 1⟩ tag then some (max (min monate 24) vereinbart)
   else
     let gesetz := if ersteKarenz && anspruch != .sonstiger then min monate 10 else 0
     some (max gesetz vereinbart)
 
 theorem mschg_anrechnung :
-    angerechneteMonate ⟨2019, 8, 1⟩ .sonstiger false 22 0 = some 22 ∧
-    angerechneteMonate ⟨2019, 7, 31⟩ .sonstiger true 22 0 = some 0 ∧
-    angerechneteMonate ⟨2019, 7, 31⟩ .urlaubsausmass true 22 0 = some 10 ∧
-    angerechneteMonate ⟨2019, 7, 31⟩ .kuendigungsfrist true 8 0 = some 8 ∧
-    angerechneteMonate ⟨2019, 7, 31⟩ .entgeltfortzahlung false 22 0 = some 0 ∧
-    angerechneteMonate ⟨2019, 7, 31⟩ .urlaubsausmass true 22 22 = some 22 ∧
-    angerechneteMonate ⟨2024, 1, 1⟩ .sonstiger false 0 0 = some 0 ∧ angerechneteMonate ⟨1999, 12, 31⟩ .urlaubsausmass true 5 0 = none := by
+    angerechneteMonate ⟨2019, 8, 1⟩ none .sonstiger false 22 0 = some 22 ∧
+    angerechneteMonate ⟨2019, 7, 31⟩ none .sonstiger true 22 0 = some 0 ∧
+    angerechneteMonate ⟨2019, 7, 31⟩ none .urlaubsausmass true 22 0 = some 10 ∧
+    angerechneteMonate ⟨2019, 7, 31⟩ none .kuendigungsfrist true 8 0 = some 8 ∧
+    angerechneteMonate ⟨2019, 7, 31⟩ none .entgeltfortzahlung false 22 0 = some 0 ∧
+    angerechneteMonate ⟨2019, 7, 31⟩ none .urlaubsausmass true 22 22 = some 22 ∧
+    angerechneteMonate ⟨2024, 1, 1⟩ none .sonstiger false 0 0 = some 0 ∧
+    angerechneteMonate ⟨1999, 12, 31⟩ none .urlaubsausmass true 5 0 = none ∧
+    angerechneteMonate ⟨2018, 5, 1⟩ (some ⟨2020, 3, 1⟩) .sonstiger false 22 0 = some 22 ∧
+    angerechneteMonate ⟨2018, 5, 1⟩ (some ⟨2019, 7, 31⟩) .sonstiger false 22 0 = some 0 ∧
+    angerechneteMonate ⟨2020, 1, 1⟩ none .sonstiger false 40 0 = some 24 ∧
+    angerechneteMonate ⟨2020, 1, 1⟩ none .sonstiger false 40 30 = some 30 := by
   decide +kernel
 
 /-- § 15f Abs 1a: Wann läuft eine Verfalls- oder Verjährungsfrist ab, die sonst am `ablauf` endete? Für Ansprüche, die
-    bei Beginn der Karenz schon erworben waren, frühestens zwei Wochen nach deren Ende (`Grundlagen.Ablaufhemmung`, ein
+    bei Beginn der Karenz schon erworben waren (nicht für den Urlaub: § 4 Abs 5 UrlG verlängert dort die Frist um die
+    ganze Karenz und wird hier nicht gerechnet), frühestens zwei Wochen nach deren Ende (`Grundlagen.Ablaufhemmung`, ein
     freier letzter Tag bleibt offen). Gilt nur nach Geburten ab dem 1. 11. 2023.
     @key p15f/abs1a -/
 def verfallEnde (ablauf geburt karenzBeginn karenzEnde : Datum) (erworben : Bool) : Ende :=
@@ -499,7 +570,7 @@ theorem mschg_adoption_raender :
     imHoechstmass 200 365 55 = some .offen ∧ imHoechstmass 200 365 57 = some .nein ∧
     imHoechstmass 337 365 91 = some .offen ∧ imHoechstmass 337 365 92 = some .nein ∧
     sonstigeBezuege 366 0 366 0 = some (366 * 366, 366) ∧ urlaubWerktage 36 294 365 0 = some 8 ∧
-    angerechneteMonate ⟨2000, 1, 1⟩ .urlaubsausmass true 5 0 = some 5 ∧
+    angerechneteMonate ⟨2000, 1, 1⟩ none .urlaubsausmass true 5 0 = some 5 ∧
     verfallEnde ⟨2026, 6, 1⟩ ⟨2023, 11, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 8, 31⟩ true = .am (Datum.toTag ⟨2026, 9, 14⟩) := by
   decide +kernel
 
