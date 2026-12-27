@@ -37,7 +37,8 @@ namespace AustrianLawLean.SchUG.Elternpflichten
 
 open Grundlagen.Wertung (Wertung)
 open Grundlagen.Wertung.Wertung
-open AustrianLawLean.SchUG.Suspendierung (Gespraech elternteilMussKommen)
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.SchUG.Suspendierung (Gespraech elternteilMussKommen inKraft)
 
 /-- Was die Behörde den Eltern im Bescheid über die Suspendierung aufgetragen hat. -/
 inductive Pflicht where
@@ -48,10 +49,10 @@ inductive Pflicht where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 80b Abs 2 Z 1: Machen sich Eltern strafbar? `bekanntgegeben`: Die Pflicht steht im Bescheid. `nachfristGesetzt`: Die Behörde hat eine angemessene Nachfrist gesetzt. `erfuellt`: Die Pflicht ist spätestens in der Nachfrist erfüllt. `verschulden`: Die Eltern sind daran schuld.
+/-- § 80b Abs 2 Z 1: Machen sich Eltern strafbar? `tag`: der Tag, an dem die Nachfrist abläuft; vor dem 1. September 2026 gab es diese Strafe nicht. `bekanntgegeben`: Die Pflicht steht im Bescheid. `nachfristGesetzt`: Die Behörde hat eine angemessene Nachfrist gesetzt. `erfuellt`: Die Pflicht ist spätestens in der Nachfrist erfüllt. `verschulden`: Die Eltern sind daran schuld.
     * @key 10009600/p80b/abs2/z1 -/
-def mitwirkungStrafbar (p : Pflicht) (bekanntgegeben nachfristGesetzt erfuellt : Bool) (verschulden : Wertung) : Wertung :=
-  if p != .andere && bekanntgegeben && nachfristGesetzt && !erfuellt then verschulden else .nein
+def mitwirkungStrafbar (tag : Datum) (p : Pflicht) (bekanntgegeben nachfristGesetzt erfuellt : Bool) (verschulden : Wertung) : Wertung :=
+  if inKraft tag && p != .andere && bekanntgegeben && nachfristGesetzt && !erfuellt then verschulden else .nein
 
 /-- Wer zum Gespräch geladen hat. -/
 inductive Termin where
@@ -61,36 +62,41 @@ inductive Termin where
   | behoerde
   deriving DecidableEq, Repr
 
-/-- § 80b Abs 2 Z 2: Machen sich Eltern strafbar, wenn kein Elternteil zum Perspektivengespräch kommt? `g`: ob das Gespräch Pflicht ist (`Suspendierung.perspektivengespraech`).
+/-- § 80b Abs 2 Z 2: Machen sich Eltern strafbar, wenn kein Elternteil zum Perspektivengespräch kommt? `tag`: der Tag des Gesprächs, wie oben erst ab 1. September 2026. `g`: ob das Gespräch Pflicht ist (`Suspendierung.perspektivengespraech`).
     * @key 10009600/p80b/abs2/z2 -/
-def gespraechStrafbar (g : Gespraech) (minderjaehrig : Bool) (t : Termin) (elternteilErschienen : Bool) (verschulden : Wertung) : Wertung :=
-  if elternteilMussKommen g minderjaehrig && t == .behoerde && !elternteilErschienen then verschulden else .nein
+def gespraechStrafbar (tag : Datum) (g : Gespraech) (minderjaehrig : Bool) (t : Termin) (elternteilErschienen : Bool) (verschulden : Wertung) : Wertung :=
+  if inKraft tag && elternteilMussKommen g minderjaehrig && t == .behoerde && !elternteilErschienen then verschulden else .nein
 
 /-! ### Sätze -/
 
 /-- **Erst nach der Nachfrist:** Wer ein verlangtes Dokument nicht vorlegt, wird erst strafbar, wenn auch die Nachfrist vorbei ist. Wer es in der Nachfrist nachbringt, bleibt straflos. -/
-theorem erst_nach_der_nachfrist (p : Pflicht) (b e : Bool) (v : Wertung) :
-    mitwirkungStrafbar p b false e v = .nein ∧ mitwirkungStrafbar p b true true v = .nein ∧ mitwirkungStrafbar p false true e v = .nein ∧
-    mitwirkungStrafbar .dokumente true true false .ja = .ja := by
+theorem erst_nach_der_nachfrist (d : Datum) (p : Pflicht) (b e : Bool) (v : Wertung) :
+    mitwirkungStrafbar d p b false e v = .nein ∧ mitwirkungStrafbar d p b true true v = .nein ∧ mitwirkungStrafbar d p false true e v = .nein ∧
+    mitwirkungStrafbar ⟨2027, 1, 11⟩ .dokumente true true false .ja = .ja := by
   refine ⟨?_, ?_, ?_, by decide⟩ <;> simp [mitwirkungStrafbar]
 
 /-- Strafbar bei Dokumenten, Erklärungen und Terminen, nicht bei anderen Aufträgen. Ohne Schuld gibt es keine Strafe. -/
 theorem mitwirkung_drei_arten :
-    mitwirkungStrafbar .erklaerung true true false .ja = .ja ∧ mitwirkungStrafbar .termin true true false .ja = .ja ∧ mitwirkungStrafbar .andere true true false .ja = .nein ∧
-    mitwirkungStrafbar .termin true true false .nein = .nein ∧ mitwirkungStrafbar .termin true true false .offen = .offen := by decide
+    mitwirkungStrafbar ⟨2027, 1, 11⟩ .erklaerung true true false .ja = .ja ∧ mitwirkungStrafbar ⟨2027, 1, 11⟩ .termin true true false .ja = .ja ∧ mitwirkungStrafbar ⟨2027, 1, 11⟩ .andere true true false .ja = .nein ∧
+    mitwirkungStrafbar ⟨2027, 1, 11⟩ .termin true true false .nein = .nein ∧ mitwirkungStrafbar ⟨2027, 1, 11⟩ .termin true true false .offen = .offen := by decide
 
 /-- **Das erste Gespräch zu versäumen ist nicht strafbar,** auch wenn es Pflicht ist. Strafbar ist das Fehlen beim Termin der Schulbehörde. -/
-theorem erstes_gespraech_straflos (g : Gespraech) (m e : Bool) (v : Wertung) :
-    gespraechStrafbar g m .schule e v = .nein ∧ gespraechStrafbar .pflicht true .behoerde false .ja = .ja ∧ gespraechStrafbar .pflicht true .behoerde true .ja = .nein := by
+theorem erstes_gespraech_straflos (d : Datum) (g : Gespraech) (m e : Bool) (v : Wertung) :
+    gespraechStrafbar d g m .schule e v = .nein ∧ gespraechStrafbar ⟨2027, 1, 11⟩ .pflicht true .behoerde false .ja = .ja ∧ gespraechStrafbar ⟨2027, 1, 11⟩ .pflicht true .behoerde true .ja = .nein := by
   refine ⟨?_, by decide, by decide⟩
   simp [gespraechStrafbar]
 
 /-- **Nur bei Minderjährigen und nur beim Pflichtgespräch:** Ist der Schüler volljährig oder das Gespräch freiwillig, gibt es keine Strafe. -/
-theorem nur_eltern_von_minderjaehrigen (g : Gespraech) (t : Termin) (m e : Bool) (v : Wertung) :
-    gespraechStrafbar g false t e v = .nein ∧ gespraechStrafbar .moeglich m t e v = .nein := by
+theorem nur_eltern_von_minderjaehrigen (d : Datum) (g : Gespraech) (t : Termin) (m e : Bool) (v : Wertung) :
+    gespraechStrafbar d g false t e v = .nein ∧ gespraechStrafbar d .moeglich m t e v = .nein := by
   constructor
   · simp [gespraechStrafbar, elternteilMussKommen]
-  · cases m <;> cases t <;> cases e <;> cases v <;> decide
+  · simp [gespraechStrafbar, elternteilMussKommen]
+
+/-- **Erst seit 1. September 2026:** Davor gab es keine dieser Strafen. -/
+theorem elternstrafe_stichtag :
+    mitwirkungStrafbar ⟨2026, 8, 31⟩ .dokumente true true false .ja = .nein ∧ mitwirkungStrafbar ⟨2026, 9, 1⟩ .dokumente true true false .ja = .ja ∧
+    gespraechStrafbar ⟨2026, 8, 31⟩ .pflicht true .behoerde false .ja = .nein ∧ gespraechStrafbar ⟨2026, 9, 1⟩ .pflicht true .behoerde false .ja = .ja := by decide
 
 /-- **Strafrahmen:** 150 bis 800 Euro, derselbe wie beim Kopftuchverbot. -/
 theorem elternstrafe_rahmen :

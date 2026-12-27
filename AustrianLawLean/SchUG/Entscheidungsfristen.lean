@@ -7,7 +7,7 @@ Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), geltende Fassu
 
 Der erste Schritt ist der Widerspruch bei der Schule binnen fünf Tagen (`SchUG.Widerspruch`). Dieses Modul rechnet, was davor und danach kommt.
 
-* **Beschwerde beim Verwaltungsgericht:** vier Wochen ab der Zustellung des Bescheides. Zwei Wochen sind es, wenn man nicht aufsteigen darf oder die Jahresprüfung nach häuslichem Unterricht nicht bestanden hat. **Nach einer Wiederholungsprüfung sind es nur fünf Tage.** Man bringt sie bei der Behörde ein, die den Bescheid erlassen hat, nicht beim Gericht.
+* **Beschwerde beim Verwaltungsgericht:** vier Wochen ab der Zustellung des Bescheides. Zwei Wochen sind es, wenn man nicht aufsteigen darf oder die Jahresprüfung nach häuslichem Unterricht nicht bestanden hat. **Nach einer Wiederholungsprüfung sind es nur fünf Tage.** Man bringt sie bei der Behörde ein, die den Bescheid erlassen hat, nicht beim Gericht. Gegen einen Mandatsbescheid, etwa bei einer Suspendierung, gibt es zuerst nur die Vorstellung binnen zwei Wochen (`SchUG.Suspendierung`).
 * **Weiter in die nächste Klasse:** Geht es um das Aufsteigen oder den häuslichen Unterricht, darf der Schüler während Widerspruch und Beschwerde die nächste Schulstufe besuchen.
 * **Schule:** vier Wochen für ein Ansuchen, zwei Wochen für die Aufnahme. In den Ferien steht die Frist still, in den Herbstferien nicht.
 * **Schulbehörde:** zwei Tage für eine Suspendierung, zwei oder drei Wochen für einen Widerspruch gegen Noten und Prüfungen, sonst drei Monate.

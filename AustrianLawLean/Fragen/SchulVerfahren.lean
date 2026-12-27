@@ -90,16 +90,16 @@ theorem frage_klassenbuch :
 
 /-- **Frage:** Ihr 15-jähriger Sohn bricht die HTL ab. Sie versäumen das Perspektivengespräch, zu dem die Schule geladen hat. Droht Ihnen in Österreich eine Strafe? **Antwort:** Noch nicht. Dann lädt die Schulbehörde zu einem weiteren Termin. Kommt auch dort ohne guten Grund kein Elternteil, droht eine Geldstrafe von 150 bis 800 Euro. Es genügt, wenn einer von Ihnen hingeht. Ist Ihr Kind volljährig, müssen Sie nicht kommen. -/
 theorem frage_perspektivengespraech_strafe :
-    Suspendierung.perspektivengespraech ⟨2027, 1, 11⟩ true 9 .abmeldung = some .pflicht ∧ Elternpflichten.gespraechStrafbar .pflicht true .schule false ja = nein ∧
-    Elternpflichten.gespraechStrafbar .pflicht true .behoerde false ja = ja ∧ Elternpflichten.gespraechStrafbar .pflicht true .behoerde false nein = nein ∧
-    Elternpflichten.gespraechStrafbar .pflicht true .behoerde true ja = nein ∧ Elternpflichten.gespraechStrafbar .pflicht false .behoerde false ja = nein ∧
+    Suspendierung.perspektivengespraech ⟨2027, 1, 11⟩ true 9 .abmeldung = some .pflicht ∧ Elternpflichten.gespraechStrafbar ⟨2027, 1, 11⟩ .pflicht true .schule false ja = nein ∧
+    Elternpflichten.gespraechStrafbar ⟨2027, 1, 11⟩ .pflicht true .behoerde false ja = ja ∧ Elternpflichten.gespraechStrafbar ⟨2027, 1, 11⟩ .pflicht true .behoerde false nein = nein ∧
+    Elternpflichten.gespraechStrafbar ⟨2027, 1, 11⟩ .pflicht true .behoerde true ja = nein ∧ Elternpflichten.gespraechStrafbar ⟨2027, 1, 11⟩ .pflicht false .behoerde false ja = nein ∧
     Kopftuchverbot.imStrafrahmen 15000 = true ∧ Kopftuchverbot.imStrafrahmen 80000 = true := by
   decide
 
 /-- **Frage:** Ihr Sohn wurde suspendiert. Laut Bescheid müssen Sie der Schulbehörde in Österreich Unterlagen vorlegen, und Sie haben das vergessen. Werden Sie sofort bestraft? **Antwort:** Nein. Die Behörde muss Sie zuerst zu einem Gespräch laden und eine angemessene Nachfrist setzen. Legen Sie die Unterlagen bis dahin vor, bleiben Sie straflos. Sonst drohen 150 bis 800 Euro. -/
 theorem frage_mitwirkung_strafe :
-    Elternpflichten.mitwirkungStrafbar .dokumente true false false ja = nein ∧ Elternpflichten.mitwirkungStrafbar .dokumente true true true ja = nein ∧
-    Elternpflichten.mitwirkungStrafbar .dokumente true true false ja = ja ∧ Kopftuchverbot.imStrafrahmen 15000 = true ∧ Kopftuchverbot.imStrafrahmen 80001 = false := by
+    Elternpflichten.mitwirkungStrafbar ⟨2027, 1, 11⟩ .dokumente true false false ja = nein ∧ Elternpflichten.mitwirkungStrafbar ⟨2027, 1, 11⟩ .dokumente true true true ja = nein ∧
+    Elternpflichten.mitwirkungStrafbar ⟨2027, 1, 11⟩ .dokumente true true false ja = ja ∧ Kopftuchverbot.imStrafrahmen 15000 = true ∧ Kopftuchverbot.imStrafrahmen 80001 = false := by
   decide
 
 end AustrianLawLean.Fragen.SchulVerfahren
