@@ -303,7 +303,7 @@ theorem spg_schutzzone_betreten :
 /-- Das Betretungsverbot braucht eine geltende Zone, eine Prognose und Verhältnismäßigkeit. Die Behörde muss es binnen 48 Stunden prüfen; ab wann sie laufen, ist offen. -/
 theorem spg_schutzzone_pruefung :
     darfBetretenVerbieten ja ja ja = ja ∧ darfBetretenVerbieten nein ja ja = nein ∧ darfBetretenVerbieten ja nein ja = nein ∧ darfBetretenVerbieten ja ja nein = nein ∧
-    rechtzeitigGeprueft 48 47 = ja ∧ rechtzeitigGeprueft 49 48 = offen ∧ rechtzeitigGeprueft 50 49 = nein ∧ mussAufheben nein = ja ∧ mussAufheben ja = nein ∧ mussAufheben offen = offen := by
+    rechtzeitigGeprueft 48 48 = ja ∧ rechtzeitigGeprueft 49 48 = offen ∧ rechtzeitigGeprueft 48 49 = offen ∧ rechtzeitigGeprueft 49 49 = nein ∧ mussAufheben nein = ja ∧ mussAufheben ja = nein ∧ mussAufheben offen = offen := by
   decide
 
 /-- Befund: Eine Waffe ist in der Zone verboten, außer im Beruf oder mit Bewilligung. Ein anderer Gegenstand ist verboten, wenn er der Gewalt dienen soll; die Ausnahmen helfen dann nicht. -/

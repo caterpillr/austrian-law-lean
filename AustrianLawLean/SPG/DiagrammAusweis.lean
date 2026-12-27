@@ -132,13 +132,10 @@ theorem ausweis_baum_wie_modell (g : Identitaet.Grund) :
   rw [h1, Identitaet.darfFeststellen, hd]
   cases g.traegt <;> decide
 
-def antworten : List Wertung := [.ja, .nein]
-
 /-- **Satz:** Treffen mehrere Gründe zusammen, genügt einer. Ohne jeden Grund endet der Baum bei ‚kein Grund‘. -/
-theorem ausweis_ein_grund_genuegt :
-    (antworten.all fun a => antworten.all fun b => antworten.all fun c => antworten.all fun d =>
-      auswerten ⟨.nein, .nein, .nein, a, b, c, d⟩ baum == if [a, b, c, d].contains .ja then .mitwirken else .keinGrund) = true := by
-  decide +kernel
+theorem ausweis_ein_grund_genuegt : ∀ a b c d : Bool,
+    auswerten ⟨.nein, .nein, .nein, .ofBool a, .ofBool b, .ofBool c, .ofBool d⟩ baum = if a || b || c || d then .mitwirken else .keinGrund := by
+  decide
 
 /-- **Satz:** Bei Verdächtigen und Zeugen einer Straftat, die kein gefährlicher Angriff ist, erlaubt § 118 StPO die Feststellung und verpflichtet zur Mitwirkung. -/
 theorem ausweis_straftat_stpo :
