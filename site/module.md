@@ -4415,11 +4415,14 @@
 | [`TKG/Entgelt.lean`](AustrianLawLean/TKG/Entgelt.lean) | §§ 138, 142, 143, 145 TKG 2021 (Rechnung, Einspruch, Zahlungsverzug, Sperre); Vergleich mit § 34 ElWG, OGH RS0123618 (Vorgänger, Analogie) | `tkg_eine_mahnung_elwg_zwei`, `notruf_nie_gesperrt`, `faellig_nie_ueber_bestritten`, `aufschub_grenztage` |
 | [`TKG/Vertrag.lean`](AustrianLawLean/TKG/Vertrag.lean) | §§ 135, 129 Abs 4 und 5 TKG 2021 (Mindestvertragsdauer, Kündigung, Änderung, Abschlagszahlung, Umzug); Vergleich mit § 24 ElWG und § 15 KSchG | `bindung_laenger_als_elwg`, `tkg_nie_spaeter_als_kschg15`, `abschlag_sinkt_nach_monat_sechs`, `abschlag_sprung_nach_monat_sechs` |
 | [`TKG/Wechsel.lean`](AustrianLawLean/TKG/Wechsel.lean) | §§ 118, 119 TKG 2021 (Anbieterwechsel, Rufnummernmitnahme) | `unterbrechung_hoechstens_ein_arbeitstag`, `nummer_grenztage`, `verzicht_kein_anspruch` |
+| [`TKJHG/Akten.lean`](AustrianLawLean/TKJHG/Akten.lean) | §§ 17, 45 Abs 8 TKJHG | `jahreDokumentation_monoton`, `abs5_ohne_sozialen_dienst` |
 | [`TKJHG/Auskunft.lean`](AustrianLawLean/TKJHG/Auskunft.lean) | §§ 14, 17, 35 Abs 5 TKJHG | `tkjhg_aufbewahrung_nicht_deckungsgleich` |
 | [`TKJHG/Einrichtungen.lean`](AustrianLawLean/TKJHG/Einrichtungen.lean) | §§ 12, 12a, 22, 22c TKJHG | `tkjhg_einrichtung_ohne_voraussetzung`, `tkjhg_zwei_jahre_ruhend` |
 | [`TKJHG/JungeErwachsene.lean`](AustrianLawLean/TKJHG/JungeErwachsene.lean) | §§ 2 Abs 2, 5 Abs 3, 15 Abs 2 und 3 TKJHG | `tkjhg_lebenssituation_nein`, `tirol_haerte_nein` |
 | [`TKJHG/Pflege.lean`](AustrianLawLean/TKJHG/Pflege.lean) | §§ 29, 31, 32, 36 TKJHG | `tkjhg_obsorge_keine_bewilligung` |
+| [`TKJHG/Pflegearten.lean`](AustrianLawLean/TKJHG/Pflegearten.lean) | §§ 23 bis 30 TKJHG | `allgemein_ohne_erklaerung_nein`, `paragraph24_ohne_erklaerung_nie_ja` |
 | [`TKJHG/Strafen.lean`](AustrianLawLean/TKJHG/Strafen.lean) | § 48 TKJHG | `tkjhg_hoechststrafe`, `tkjhg_stkjhg_angehoerige_keine_uebertretung` |
+| [`TKJHG/Untersagung.lean`](AustrianLawLean/TKJHG/Untersagung.lean) | §§ 12, 12a, 22, 22a, 22b, 22c TKJHG | `kenntnisnahme_erlischt_nie_ohne_grund`, `innenAussen_auflassung_nie_ja` |
 | [`TMSG/Anspruch.lean`](AustrianLawLean/TMSG/Anspruch.lean) | §§ 1, 2, 3 MSG Tir (Tiroler Mindestsicherung, Anspruch) | `fremd_nach_60_monaten`, `strafhaft_schlaegt_offen`, `gleichstellung_nur_vor_frist` |
 | [`TMSG/Bemessung.lean`](AustrianLawLean/TMSG/Bemessung.lean) | §§ 5a bis 5e MSG Tir und Höchstbeträge LGBl. Nr. 45/2026 (Bemessungsgrundlage, Lebensunterhalt, Wohnbedarf nach Bezirk, Zuschläge, Deckelung) | `deckelung_ab_drei`, `mindestbelassung_ab_sechs`, `wohnHoechstTirol_beispiele` |
 | [`TMSG/Ersatz.lean`](AustrianLawLean/TMSG/Ersatz.lean) | §§ 20, 22, 23, 25, 26 MSG Tir (Rückerstattung, Kostenersatz, Verjährung, Ersatz an Helfer) | `verjaehrung_grenze`, `eltern_nur_minderjaehrige`, `nachkommen_nie` |

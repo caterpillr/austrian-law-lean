@@ -2217,6 +2217,7 @@ import AustrianLawLean.Fragen.Kinderbildung
 import AustrianLawLean.Fragen.KinderbildungAusnahmen
 import AustrianLawLean.Fragen.KinderbildungEinrichtung
 import AustrianLawLean.Fragen.Kindergarten
+import AustrianLawLean.Fragen.KinderJugendhilfeTirolEinrichtungen
 import AustrianLawLean.Fragen.Kinderschutz
 import AustrianLawLean.Fragen.Kinderwunsch
 import AustrianLawLean.Fragen.Kinderzuschlag
@@ -5124,11 +5125,14 @@ import AustrianLawLean.TKBG.Strafen
 import AustrianLawLean.TKG.Entgelt
 import AustrianLawLean.TKG.Vertrag
 import AustrianLawLean.TKG.Wechsel
+import AustrianLawLean.TKJHG.Akten
 import AustrianLawLean.TKJHG.Auskunft
 import AustrianLawLean.TKJHG.Einrichtungen
 import AustrianLawLean.TKJHG.JungeErwachsene
 import AustrianLawLean.TKJHG.Pflege
+import AustrianLawLean.TKJHG.Pflegearten
 import AustrianLawLean.TKJHG.Strafen
+import AustrianLawLean.TKJHG.Untersagung
 import AustrianLawLean.TMSG.Anspruch
 import AustrianLawLean.TMSG.Bemessung
 import AustrianLawLean.TMSG.Ersatz
