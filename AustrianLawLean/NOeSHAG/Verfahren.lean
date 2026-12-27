@@ -50,7 +50,10 @@ Niederösterreich (`--gericht Lvwg`); sie sind nicht gelesen.
 * Ob die Person überhaupt anspruchsberechtigt ist (§§ 4 und 5, `NOeSHAG.Berechtigung`): vorausgesetzt.
 * § 50 Abs 6 und 7 (Neubemessung und Einstellung alter Dauerleistungen bis 2021).
 * @nicht-modelliert 20001239/p41/abs3: Mitwirkungspflicht im Beschwerdeverfahren; die Folgen in `NOeSHAG.Kuerzung`.
-* § 21 Abs 1 (von Amts wegen, wenn der Behörde Umstände bekannt werden), Abs 5 bis 7 im Einzelnen (Nachweise, Registerabfrage).
+* @nicht-modelliert 20001239/p21/abs1: Gewährung auf Antrag oder, wenn der Behörde Umstände bekannt werden, von Amts wegen;
+  ohne eigene Rechnung.
+* @nicht-modelliert 20001239/p21/abs6: Beispielhafte Liste der Nachweise, die die Behörde verlangen kann.
+* @nicht-modelliert 20001239/p21/abs7: Entfall der Vorlage, soweit die Behörde die Tatsachen aus Registern erheben kann.
 * §§ 22 bis 24 (Stellungnahme der Gemeinde, Information, Mitwirkung; die Folge der Nichtmitwirkung in `NOeSHAG.Kuerzung`), § 30
   (Kontrolle; keine Frist im Gesetz).
 * § 27 Abs 1: Ab welchem Tag rückwirkend neu zu bemessen ist, sagt der Text nicht.
@@ -132,7 +135,8 @@ inductive Stelle where
   deriving DecidableEq, Repr
 
 /-- § 21 Abs 4: Gemeinde oder Bezirksverwaltungsbehörde. Bei einer anderen Stelle sagt der Absatz nichts (§ 6 AVG: Weiterleitung
-    auf Gefahr des Einschreiters), daher `none`. -/
+    auf Gefahr des Einschreiters), daher `none`.
+    @key 20001239/p21/abs4 -/
 def einbringbar : Stelle → Option Bool
   | .gemeinde => some true
   | .bezirksverwaltungsbehoerde => some true
