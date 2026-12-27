@@ -360,7 +360,7 @@ theorem bis_zum_jahrestag_gewahrt (k : Fristkalender) (r t : Datum) (b : Bool) (
 /-- **Ende an einem Sonntag, der Fall aus OGH 2 Ob 636/90 auf andere Jahre übertragen:** Gerechnet sind die Rechtskraft am
     22. Jänner 2016 und das Ende am Sonntag, 22. Jänner 2017, nicht die Daten der Entscheidung. Dort trat die Rechtskraft am
     22. Jänner 1988 ein, das Jahr endete am Sonntag, 22. Jänner 1989, und der Antrag langte am Montag, 23. Jänner 1989, noch
-    rechtzeitig ein. Grund der Übertragung: Die Tageszählung beginnt am 1. Jänner 2000; 2017 fällt jeder Tag auf denselben
+    rechtzeitig ein. Grund der Übertragung: Das Modell rechnet erst ab dem 1. Jänner 2000; 2017 fällt jeder Tag auf denselben
     Wochentag wie 1989. Am Montag `ja`, am Dienstag `nein`. Mit den
     echten Daten ist der 23. Jänner 1989 im Modell `offen`. -/
 theorem jahresfrist_sonntag_nachgebildet :
@@ -393,7 +393,7 @@ theorem jahresfrist_werktag :
     anspruchBleibt argKalender ⟨2024, 2, 29⟩ ⟨2025, 3, 1⟩ true false = .nein := by
   decide +kernel
 
-/-- **Grenze der Tageszählung:** Endet das Jahr am 31. Dezember 1999, ist der letzte Tag selbst `ja`, der 1. bis 4. Jänner 2000 `offen`,
+/-- **Grenze der Rechnung:** Endet das Jahr am 31. Dezember 1999, ist der letzte Tag selbst `ja`, der 1. bis 4. Jänner 2000 `offen`,
     der 5. `nein`. Endet es am Samstag, 1. Jänner 2000, wird gerechnet: am Montag, 3. Jänner, `ja`, am 4. `nein`. -/
 theorem jahresfrist_vor_2000 :
     anspruchBleibt argKalender ⟨1998, 12, 31⟩ ⟨1999, 12, 31⟩ true false = .ja ∧

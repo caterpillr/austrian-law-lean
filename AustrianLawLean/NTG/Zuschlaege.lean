@@ -122,7 +122,7 @@ structure Anlass where
 def Anlass.liegtVor (a : Anlass) : Wertung :=
   Wertung.oder a.gerechtfertigtNoetig (Wertung.ofBool a.aufVerlangen)
 
-/-- Freier Tag als Wertung: Die Kalenderrechnung des Modells ist erst ab dem 1. Jänner 2000 verlässlich; davor
+/-- Freier Tag als Wertung: Die Feiertagsregeln des Modells sind erst ab dem 1. Jänner 2000 verlässlich; davor
 offen. -/
 def freierTagW (d : Datum) : Wertung :=
   if Datum.lt d ⟨2000, 1, 1⟩ then .offen else Wertung.ofBool (freierTag d)

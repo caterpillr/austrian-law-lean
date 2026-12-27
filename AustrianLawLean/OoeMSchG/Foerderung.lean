@@ -171,7 +171,7 @@ example : einzustellen true true .fristLaeuft = false ∧ einzustellen true true
 
 /-- § 10 Abs 3: Der Personalkostenzuschuss für `kalenderjahr` ist bis zum 1. Februar des folgenden Jahres zu beantragen; rechtzeitig am
     Antragstag `antrag`. Ein früher Antrag gilt nicht als verspätet; dass die Abrechnung des Jahres schon
-    vorliegt, ist angenommen. Die Tageszählung trägt erst ab 2000: liegt der Antrag oder das Fristende davor, `none` (nicht gerechnet). -/
+    vorliegt, ist angenommen. Gerechnet wird erst ab 2000: liegt der Antrag oder das Fristende davor, `none` (nicht gerechnet). -/
 def personalantragRechtzeitig (regel : Regel) (kalenderjahr : Nat) (antrag : Datum) : Option Wertung :=
   if Datum.le ⟨2000, 1, 1⟩ antrag && 2000 ≤ kalenderjahr + 1 then
     some ((regel.ende argKalender (Datum.toTag ⟨kalenderjahr + 1, 2, 1⟩)).rechtzeitig antrag.toTag)
@@ -207,7 +207,7 @@ example : personalantragRechtzeitig .zivilrecht 2026 ⟨2027, 2, 1⟩ = some .ja
 example : personalantragRechtzeitig .zivilrecht 2025 ⟨2026, 2, 2⟩ = some .ja ∧ personalantragRechtzeitig .zivilrecht 2025 ⟨2026, 2, 3⟩ = some .nein := by
   decide +kernel
 
-/-- Grenze der Tageszählung: Vor 2000 wird nicht gerechnet. -/
+/-- Grenze der Rechnung: Vor 2000 wird nicht gerechnet. -/
 example : personalantragRechtzeitig .zivilrecht 1998 ⟨2000, 1, 3⟩ = none ∧ personalantragRechtzeitig .zivilrecht 1999 ⟨1999, 12, 31⟩ = none
     ∧ instrumentenAntragRechtzeitig .zivilrecht 2000 false ⟨2000, 1, 3⟩ = none := by decide +kernel
 

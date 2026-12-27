@@ -43,11 +43,11 @@ Rücktrittsrecht besteht, entscheiden die `Bool`-Felder des bestehenden Moduls (
 ## Befunde
 
 * **Die Schablone rechnet wie das Tageszahlenmodell (`rechtzeitig_iff_tageszahl`):** Eine Handlung am Tag `t` ist rechtzeitig genau dann, wenn die Tageszahl von `t`
-  nicht größer ist als `Ruecktritt.fristendeAbDatum` (für gültige Daten ab 2000). Damit stimmt die Schablone mit der bestehenden Rechnung überein; sie fügt
+  nicht größer ist als `Ruecktritt.fristendeAbDatum` (für gültige Daten ab 1600). Damit stimmt die Schablone mit der bestehenden Rechnung überein; sie fügt
   Zustand, Monotonie und Diagramm hinzu.
 * **Grenzen beidseitig für jede Urkundenlage (`grenzen_beidseitig`):** Am letzten Tag der rechnerischen Frist (ohne Verschiebung an freien Tagen), ob mit oder ohne Urkunde, ist die Absendung rechtzeitig; am Tag danach
   ist die rechnerische Frist abgelaufen (fällt das Ende auf einen freien Tag, kann der Tag danach noch rechtzeitig sein, siehe
-  `KSchG.RuecktrittFristende.rechtzeitig`). Für jedes gültige Datum ab 2000 als Anker. Das Fristende liegt nie vor dem 14. Tag nach dem Anker (`frist_mindestens_14_tage`).
+  `KSchG.RuecktrittFristende.rechtzeitig`). Für jedes gültige Datum ab 1600 als Anker. Das Fristende liegt nie vor dem 14. Tag nach dem Anker (`frist_mindestens_14_tage`).
 * **Ohne Recht keine Ausübung (`kein_recht_nie_ausgeuebt`, `ausgeuebt_ja_iff`):** Besteht nach den Ausnahmen des Abs 3 kein Rücktrittsrecht, ist `ausgeuebt` `nein`, auch wenn die Erklärung
   rechtzeitig abgesendet wurde.
 * **Beispiel:** Ein Vertrag am 10. März 2027 ohne Urkunde: Letzter Tag der Frist ist der 24. März 2028 (`beispiel_ohne_urkunde`); mit Urkunde am 10. März 2027 der 24. März 2027
@@ -107,12 +107,12 @@ theorem ende_toTag (a : Datum) (u : Option Datum) :
     Datum.toTag (ruecktrittsfrist a u).ende = Ruecktritt.fristendeAbDatum a u :=
   Datum.toTag_ofTag _
 
-/-- **Satz (nie vor 14 Tagen):** Für jedes gültige Datum ab 2000 als Anker liegt das Fristende (Tageszahl) mindestens 14 Tage nach dem Anker, mit und
+/-- **Satz (nie vor 14 Tagen):** Für jedes gültige Datum ab 1600 als Anker liegt das Fristende (Tageszahl) mindestens 14 Tage nach dem Anker, mit und
     ohne Urkunde. -/
-theorem frist_mindestens_14_tage (a : Datum) (ha : a.gueltig = true) (h2000 : 2000 ≤ a.jahr) (u : Option Datum) :
+theorem frist_mindestens_14_tage (a : Datum) (ha : a.gueltig = true) (h1600 : 1600 ≤ a.jahr) (u : Option Datum) :
     Datum.toTag a + 14 ≤ Ruecktritt.fristendeAbDatum a u := by
   have hj : Datum.toTag a + 365 ≤ Datum.toTag (Datum.plusMonate a 12) := by
-    have := (Datum.jahresfrist_laenge a ha h2000).1
+    have := (Datum.jahresfrist_laenge a ha h1600).1
     simpa [Datum.plusJahre] using this
   cases u with
   | none =>
@@ -123,10 +123,10 @@ theorem frist_mindestens_14_tage (a : Datum) (ha : a.gueltig = true) (h2000 : 20
       then max (Datum.toTag v) (Datum.toTag a) + 14 else Datum.toTag (Datum.plusMonate a 12) + 14)
     split <;> omega
 
-/-- **Satz (Anschluss an die Tageszahlen):** Für gültige Daten ab 2000 ist eine Absendung am Tag `t` rechtzeitig (`ja`) genau dann, wenn die Tageszahl von `t`
+/-- **Satz (Anschluss an die Tageszahlen):** Für gültige Daten ab 1600 ist eine Absendung am Tag `t` rechtzeitig (`ja`) genau dann, wenn die Tageszahl von `t`
     nicht größer ist als `Ruecktritt.fristendeAbDatum`: die Schablone rechnet wie das Modul `KSchG.Ruecktritt`. Vor dem Beginn ist sie rechtzeitig (`vorzeitig := ja`), nach dem
     Fristende nicht. -/
-theorem rechtzeitig_iff_tageszahl (a : Datum) (u : Option Datum) (t : Datum) (ht : t.gueltig = true) (ht2000 : 2000 ≤ t.jahr) :
+theorem rechtzeitig_iff_tageszahl (a : Datum) (u : Option Datum) (t : Datum) (ht : t.gueltig = true) (ht2000 : 1600 ≤ t.jahr) :
     (ruecktrittsfrist a u).rechtzeitig t = .ja ↔ Datum.toTag t ≤ Ruecktritt.fristendeAbDatum a u := by
   have hs := Datum.ofTag_spec (Ruecktritt.fristendeAbDatum a u)
   have hle := Pflicht.le_iff_toTag t (ruecktrittsfrist a u).ende ht hs.1 ht2000 hs.2.1
@@ -152,15 +152,15 @@ theorem rechtzeitig_iff_tageszahl (a : Datum) (u : Option Datum) (t : Datum) (ht
     · simp [h4, h3]
 
 /-- **Grenzen beidseitig (für jeden Anker und jede Urkundenlage):** Eine Absendung am letzten Tag der Frist ist rechtzeitig (Zustand erfüllt). Am Tag danach ist sie es nicht; ohne
-    Hinderungsgrund ist die Frist dann versäumt (Zustand verletzt). Für jedes gültige Datum ab 2000 als Anker. -/
-theorem grenzen_beidseitig (a : Datum) (ha : a.gueltig = true) (h2000 : 2000 ≤ a.jahr) (u : Option Datum) :
+    Hinderungsgrund ist die Frist dann versäumt (Zustand verletzt). Für jedes gültige Datum ab 1600 als Anker. -/
+theorem grenzen_beidseitig (a : Datum) (ha : a.gueltig = true) (h1600 : 1600 ≤ a.jahr) (u : Option Datum) :
     (ruecktrittsfrist a u).zustand [⟨(ruecktrittsfrist a u).ende, .handlung .ruecktrittAbsenden⟩] (ruecktrittsfrist a u).ende = .ja ∧
     ({ ruecktrittsfrist a u with hinderung := .nein } : Pflicht Partei Handlung).zustand
       [⟨Datum.folgetag (ruecktrittsfrist a u).ende, .handlung .ruecktrittAbsenden⟩] (Datum.folgetag (ruecktrittsfrist a u).ende) = .nein := by
   have hs := Datum.ofTag_spec (Ruecktritt.fristendeAbDatum a u)
-  have hmin := frist_mindestens_14_tage a ha h2000 u
+  have hmin := frist_mindestens_14_tage a ha h1600 u
   have hle : Datum.le (ruecktrittsfrist a u).beginn (ruecktrittsfrist a u).ende = true :=
-    (Pflicht.le_iff_toTag a _ ha hs.1 h2000 hs.2.1).2 (by rw [hs.2.2]; omega)
+    (Pflicht.le_iff_toTag a _ ha hs.1 h1600 hs.2.1).2 (by rw [hs.2.2]; omega)
   exact ⟨Pflicht.letzter_tag_erfuellt _ hle, Pflicht.naechster_tag_verletzt _ rfl⟩
 
 /-- **Satz (Wer kein Recht hat, übt keines aus):** Besteht kein Rücktrittsrecht, ist `ausgeuebt` `nein`, gleich was geschieht. -/

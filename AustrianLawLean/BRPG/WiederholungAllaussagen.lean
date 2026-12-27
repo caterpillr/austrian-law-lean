@@ -5,10 +5,10 @@ import AustrianLawLean.BRPG.Pruefung
 
 Fassung: wie `AustrianLawLean.BRPG.Pruefung` (RIS, geltende Fassung am 13. Dezember 2026, Berufsreifeprüfungsgesetz,
 Gesetzesnummer `10010064`; § 7 (`NOR40192072`)).
-Dieses Modul ändert keine Definition von `Pruefung`; es beweist für alle gültigen Daten (ab dem Jahr 2000, dem Bereich
+Dieses Modul ändert keine Definition von `Pruefung`; es beweist für alle gültigen Daten (ab dem Jahr 1600, dem Bereich
 von `Datum.toTag`), was dort noch fehlt: die Monotonie der Frist, den Vergleich der beiden Lesarten des Fristbeginns
 und die Zahl der Antritte. Den Abstand von 60 bis 63 Tagen (`wiederholung_abstand`) beweist `Pruefung` schon für alle
-gültigen Daten ab 2000; er wird hier benutzt. Alle Sätze mit Daten gelten unter dieser Voraussetzung und unter der Annahme, dass die Frist nur durch Zeitablauf endet (keine Verschiebung des Fristendes auf einen Werktag, `Fristfunktion.zeitablauf`); die Zahlen 60 bis 63 und 59 bis 62 Tage gelten nur so.
+gültigen Daten ab 1600; er wird hier benutzt. Alle Sätze mit Daten gelten unter dieser Voraussetzung und unter der Annahme, dass die Frist nur durch Zeitablauf endet (keine Verschiebung des Fristendes auf einen Werktag, `Fristfunktion.zeitablauf`); die Zahlen 60 bis 63 und 59 bis 62 Tage gelten nur so.
 
 § 7 Abs 4 BRPG: „Nicht bestandene Teilprüfungen oder Teilprüfungen, die gemäß Abs. 3 nicht beurteilt wurden, dürfen
 jeweils nach Ablauf von zwei Monaten höchstens dreimal wiederholt werden.“
@@ -54,26 +54,26 @@ namespace AustrianLawLean.BRPG.WiederholungAllaussagen
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.BRPG.Pruefung
 
-/-- Hilfssatz: Der früheste Wiederholungstag ist ein gültiges Datum ab 2000. -/
-theorem fruehesteWiederholung_toTag_eq (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+/-- Hilfssatz: Der früheste Wiederholungstag ist ein gültiges Datum ab 1600. -/
+theorem fruehesteWiederholung_toTag_eq (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     Datum.toTag (fruehesteWiederholung d) = Datum.toTag (Datum.plusMonate d 2) + 1 := by
   have hk := Datum.plusMonate_klemmt d 2 hd
-  have hj : 2000 ≤ (Datum.plusMonate d 2).jahr := by
+  have hj : 1600 ≤ (Datum.plusMonate d 2).jahr := by
     simp only [Datum.plusMonate]
     omega
   simp only [fruehesteWiederholung, Datum.toTag_folgetag _ hk.1 hj]
 
 /-- **Wer später negativ beurteilt wird, darf nicht früher wiederholen** (§ 7 Abs 4; Lesart des Fristbeginns, siehe
     Kopf): Liegt `a` nicht nach `b`, liegt der früheste Wiederholungstag zu `a` nicht nach dem zu `b`. Für gültige
-    Daten ab 2000 (Tageszählung `Datum.toTag`). -/
+    Daten ab 1600 (Tageszählung `Datum.toTag`). -/
 theorem fruehesteWiederholung_mono (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true)
-    (h2000 : 2000 ≤ a.jahr) (hle : Datum.le a b = true) :
+    (h1600 : 1600 ≤ a.jahr) (hle : Datum.le a b = true) :
     Datum.toTag (fruehesteWiederholung a) ≤ Datum.toTag (fruehesteWiederholung b) := by
-  have hb2000 : 2000 ≤ b.jahr := by
+  have hb2000 : 1600 ≤ b.jahr := by
     simp only [Datum.le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hle
     omega
-  rw [fruehesteWiederholung_toTag_eq a ha h2000, fruehesteWiederholung_toTag_eq b hb hb2000]
-  have := Datum.plusMonate_mono a b 2 ha hb h2000 hle
+  rw [fruehesteWiederholung_toTag_eq a ha h1600, fruehesteWiederholung_toTag_eq b hb hb2000]
+  have := Datum.plusMonate_mono a b 2 ha hb h1600 hle
   omega
 
 /-- Beispiel zu `fruehesteWiederholung_mono`: 15. Jänner und 20. Jänner 2027 → 16. März und 21. März 2027. -/
@@ -108,9 +108,9 @@ example : wiederholungZulaessig ⟨2027, 1, 15⟩ ⟨2027, 3, 16⟩ = true ∧
     oder am Tag der Beurteilung `b`, so liegen die beiden frühesten Wiederholungstage um
     mindestens `k - 3` und höchstens `k + 3` Tage auseinander, wobei `k` der Abstand von `p` und `b` in Tagen ist (für `p`
     nicht nach `b` ist `k` eine Anzahl von Tagen; der Satz selbst gilt auch ohne diese Voraussetzung, als Ungleichung der
-    Tageszahlen). Folgt aus `wiederholung_abstand` (60 bis 63 Tage ab dem Anknüpfungstag). Für gültige Daten ab 2000. -/
-theorem lesarten_abstand_fristbeginn (p b : Datum) (hp : p.gueltig = true) (hb : b.gueltig = true) (hp2000 : 2000 ≤ p.jahr)
-    (hb2000 : 2000 ≤ b.jahr) :
+    Tageszahlen). Folgt aus `wiederholung_abstand` (60 bis 63 Tage ab dem Anknüpfungstag). Für gültige Daten ab 1600. -/
+theorem lesarten_abstand_fristbeginn (p b : Datum) (hp : p.gueltig = true) (hb : b.gueltig = true) (hp2000 : 1600 ≤ p.jahr)
+    (hb2000 : 1600 ≤ b.jahr) :
     Datum.toTag b + Datum.toTag (fruehesteWiederholung p) ≤ Datum.toTag p + Datum.toTag (fruehesteWiederholung b) + 3 ∧
     Datum.toTag p + Datum.toTag (fruehesteWiederholung b) ≤ Datum.toTag b + Datum.toTag (fruehesteWiederholung p) + 3 := by
   have h1 := wiederholung_abstand p hp hp2000
@@ -129,9 +129,9 @@ theorem lesarten_abstand_grenzen :
 
 /-- **Mehr als drei Tage Abstand machen die Lesart erheblich:** Liegt die Beurteilung `b` mindestens vier Tage nach
     dem Prüfungstag `p`, so ist der früheste Wiederholungstag ab dem Prüfungstag strikt früher als der ab der
-    Beurteilung. Für gültige Daten ab 2000. -/
-theorem lesarten_verschieden (p b : Datum) (hp : p.gueltig = true) (hb : b.gueltig = true) (hp2000 : 2000 ≤ p.jahr)
-    (hb2000 : 2000 ≤ b.jahr) (h : Datum.toTag p + 4 ≤ Datum.toTag b) :
+    Beurteilung. Für gültige Daten ab 1600. -/
+theorem lesarten_verschieden (p b : Datum) (hp : p.gueltig = true) (hb : b.gueltig = true) (hp2000 : 1600 ≤ p.jahr)
+    (hb2000 : 1600 ≤ b.jahr) (h : Datum.toTag p + 4 ≤ Datum.toTag b) :
     Datum.toTag (fruehesteWiederholung p) < Datum.toTag (fruehesteWiederholung b) := by
   have h1 := wiederholung_abstand p hp hp2000
   have h2 := wiederholung_abstand b hb hb2000

@@ -86,11 +86,9 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende
 open AustrianLawLean.GmbHG.Uebergang1980 (kalender1980 tag1980)
 
-/-- Datum `n` Tage später, auch vor 2000 (Rechnung um 400 Jahre verschoben; der Kalender wiederholt sich).
+/-- Datum `n` Tage später.
     * Keine eigene Stelle; Baustein der Fristen. -/
-def tageSpaeter (d : Datum) (n : Nat) : Datum :=
-  let s := (⟨d.jahr + 400, d.monat, d.tag⟩ : Datum).plusTage n
-  ⟨s.jahr - 400, s.monat, s.tag⟩
+def tageSpaeter (d : Datum) (n : Nat) : Datum := d.plusTage n
 
 /-- Die Stichtage, an denen die hier gerechneten Fassungen in Kraft getreten sind. -/
 inductive Stichtag where
@@ -207,13 +205,13 @@ theorem frist_81_grenzen :
       fristGB ⟨2026, 12, 5⟩ ⟨2026, 12, 9⟩ = .nein ∧ fristGB ⟨1995, 3, 4⟩ ⟨1995, 3, 6⟩ = .ja ∧
       fristGB ⟨1995, 3, 4⟩ ⟨1995, 3, 7⟩ = .nein ∧ fristGB ⟨1999, 12, 25⟩ ⟨1999, 12, 27⟩ = .ja ∧
       fristGB ⟨1999, 12, 25⟩ ⟨1999, 12, 28⟩ = .nein ∧ fristGB ⟨2000, 4, 21⟩ ⟨2000, 4, 25⟩ = .offen ∧
-      fristGB ⟨2000, 12, 30⟩ ⟨2001, 1, 2⟩ = .ja ∧ fristGB ⟨2026, 4, 3⟩ ⟨2026, 4, 7⟩ = .offen := by decide
+      fristGB ⟨2000, 12, 30⟩ ⟨2001, 1, 2⟩ = .ja ∧ fristGB ⟨2026, 4, 3⟩ ⟨2026, 4, 7⟩ = .offen := by decide +kernel
 
 /-- Vor dem Fristenübereinkommen: Ende am Sonntag, 24. 4. 1983, und Montag, 25. 4.: offen; ab dem 28. 4. 1983 rückt es (Samstag, 30. 4. 1983, bis Montag,
     den 2. 5.); am rechnerischen Ende selbst immer ja, lange danach nein. -/
 theorem vor_dem_fristenuebereinkommen :
     fristGB ⟨1983, 4, 24⟩ ⟨1983, 4, 25⟩ = .offen ∧ fristGB ⟨1983, 4, 24⟩ ⟨1983, 4, 24⟩ = .ja ∧
-      fristGB ⟨1983, 4, 24⟩ ⟨1983, 4, 27⟩ = .nein ∧ fristGB ⟨1983, 4, 30⟩ ⟨1983, 5, 2⟩ = .ja := by decide
+      fristGB ⟨1983, 4, 24⟩ ⟨1983, 4, 27⟩ = .nein ∧ fristGB ⟨1983, 4, 30⟩ ⟨1983, 5, 2⟩ = .ja := by decide +kernel
 
 /-- § 81 Abs 2: Ein Einlangen nach dem Ende ist auch dann verspätet, wenn die Sendung in der Frist auf der Post war (hier: Einlangen Mittwoch nach Ende am Montag). -/
 theorem postlauf_zaehlt : fristGB ⟨2026, 12, 14⟩ ⟨2026, 12, 16⟩ = .nein ∧ fristGB ⟨2026, 12, 14⟩ ⟨2026, 12, 14⟩ = .ja := by decide

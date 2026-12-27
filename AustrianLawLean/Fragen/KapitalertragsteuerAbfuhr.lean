@@ -26,9 +26,9 @@ theorem frage_termin_hangt_nicht_vom_tag :
 /-- **Frage:** Bleiben der Bank nach dem Einbehalten auf Gewinne aus Wertpapierverkäufen (Z 2; ebenso lit d) immer mehr als sechs Wochen bis zum Zahlungstermin? **Antwort:** Ja, im Modell (nur Z 2 und lit d; bei lit a ist es eine Woche): rechnerisch vor Verschiebung mindestens 43 Tage (Einbehaltung am 31. Jänner 2027,
     Termin 15. März 2027), höchstens 76 Tage (Einbehaltung am 1. Dezember 2026, Termin 15. Februar 2027); sechs Wochen sind 42 Tage (`termin_litd_tage`, `termin_litd_tage_scharf`). Fällt der Termin
     auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, verschiebt er sich nach § 210 Abs 3 BAO nach hinten: Die Untergrenze bleibt, die Obergrenze gilt nur für den rechnerischen Termin. -/
-theorem frage_mehr_als_sechs_wochen (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+theorem frage_mehr_als_sechs_wochen (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     ∃ t, abfuhrTermin .wertsteigerungDerivate d = some t ∧ toTag d + 42 < toTag t := by
-  obtain ⟨t, ht, h1, _⟩ := termin_litd_tage d hd h2000
+  obtain ⟨t, ht, h1, _⟩ := termin_litd_tage d hd h1600
   exact ⟨t, ht, by omega⟩
 
 /-- **Frage:** Eine Bank hat im November 2026 Steuer einbehalten. Wann ist sie nach § 96 Abs 1 Z 1 lit d EStG abzuführen, und wann nach der verwandten Regel des § 101 Abs 1 EStG? **Antwort:** Nach lit d

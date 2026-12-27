@@ -150,7 +150,7 @@ Das Modul `Verwaltung188` bildet §§ 188 bis 192 EO in Definitionen und Sätzen
 
 * **§ 188 Abs 1 nach § 180 (`sicherheit188_nach_verwahrung180`, `sicherheit188_wie_verbot180`):** Für alle Vadien: Mit der rechtskräftigen Versagung endet die Verwahrung nach § 180 Abs 2, das erlegte Vadium ist zurückzugeben; Aufhebung des Verbots und Löschung der Anmerkung genau dort, wo § 180 Abs 3 Satz 1 das Verbot anordnet (beim Anteil `offen`).
 * **§ 188 Abs 3 mit § 150 (`fortsetzung188_beispiele`):** Nach der bestimmenden Lesart des § 150 ist zugunsten der übrigen Gläubiger fortzusetzen, nach der verweisenden nur, wenn der Grund nicht gegen alle wirkt.
-* **§ 188 Abs 4, Feiertag (`weitererTermin188_feiertag`, `weitererTermin188_am_tag`):** Termin am 6. 5. 2025, die zwei Jahre enden am Feiertag 6. 5. 2027 (Christi Himmelfahrt), verschoben auf den 7. 5. Für alle Kalender und Termine ab 2000 ist ein Antrag am Tag des Termins rechtzeitig.
+* **§ 188 Abs 4, Feiertag (`weitererTermin188_feiertag`, `weitererTermin188_am_tag`):** Termin am 6. 5. 2025, die zwei Jahre enden am Feiertag 6. 5. 2027 (Christi Himmelfahrt), verschoben auf den 7. 5. Für alle Kalender und Termine ab 1600 ist ein Antrag am Tag des Termins rechtzeitig.
 * **§ 188 Abs 4 Satz 3 und § 85 (`herabsetzung188_grenze`):** Ein erstes geringstes Gebot von genau dem halben Schätzwert ist nicht ‚höher‘; dieselbe Grenze wie das geringste Gebot des § 85 Abs 2 (`Versteigerung84a.geringstesHoechstens85`).
 * **§ 190 Abs 2 (`antrag190_vorbehalten_wie_erteilt`):** Für alle Eingaben steht der Zuschlag unter Vorbehalt dem erteilten gleich.
 * **§ 191 Z 2 (`einfluss191_wie_betreibender`, `einfluss191_beispiele`):** Antragsteller und nicht säumiger Ersteher, der nicht Verwalter ist, haben für alle Ausgänge dieselbe Einflussnahme wie der betreibende Gläubiger; die Frist für den Enthebungsantrag nach § 80c (24. 11. 2026, Feiertag 8. 12., verschoben auf den 9. 12.).
@@ -681,12 +681,12 @@ theorem weitererTermin188_grenze :
     weitererTermin188 kalender2026 { termin188 with tag := kt 2025 4 1 } [] 10000000 (kt 2026 6 1) = none := by
   decide +kernel
 
-/-- **§ 188 Abs 4 Satz 1 (für alle Kalender und Termine ab dem Jahr 2000):** Ein Antrag am Tag des Termins ist rechtzeitig: Wird weniger geboten, ist der weitere Termin anzuberaumen. -/
-theorem weitererTermin188_am_tag (k : Fristkalender) (t : Termin177) (gebote : List Nat) (gg : Nat) (h2000 : 2000 ≤ t.tag.val.jahr)
+/-- **§ 188 Abs 4 Satz 1 (für alle Kalender und Termine ab dem Jahr 1600):** Ein Antrag am Tag des Termins ist rechtzeitig: Wird weniger geboten, ist der weitere Termin anzuberaumen. -/
+theorem weitererTermin188_am_tag (k : Fristkalender) (t : Termin177) (gebote : List Nat) (gg : Nat) (h1600 : 1600 ≤ t.tag.val.jahr)
     (hm : t.moeglich = true) (hs : steigend177 gebote = true) (hg : gg ≠ 0) (hw : ∀ m, meistbot177 gebote = some m → m < gg) :
     weitererTermin188 k t gebote gg t.tag = some .besteht := by
   have hle : t.tag.val.toTag ≤ (Datum.plusJahre t.tag.val 2).toTag := by
-    have := Datum.plusMonate_mono_monate t.tag.val 0 24 t.tag.property h2000 (by decide)
+    have := Datum.plusMonate_mono_monate t.tag.val 0 24 t.tag.property h1600 (by decide)
     rwa [Datum.plusMonate_null t.tag.val t.tag.property] at this
   have h : (fristEnde188 k t.tag).rechtzeitig t.tag.val.toTag = .ja :=
     AustrianLawLean.Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh _ _ (Nat.le_trans hle (AustrianLawLean.Grundlagen.Fristende.ende_frueh_nie_frueher .zpo126 k _))

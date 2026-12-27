@@ -16,7 +16,7 @@ Was bewiesen ist (jeweils für alle Eingaben der genannten Art):
 * **Beschlussfähigkeit und Einstimmigkeit:** der Hauptausschuss ist beschlussfähig genau dann, wenn er Mitglieder hat und die Anwesenden mindestens die aufgerundete Hälfte und höchstens alle sind (`beschlussfaehig_gdw`,
   `beschlussfaehig_mono`); `einstimmig` verlangt genau, dass mindestens ein Mitglied im Amt ist und alle im Amt befindlichen zustimmen (Lesart ‚alle im Amt‘, nicht alle drei; `einstimmig_gdw`).
 * **Vorsitz (Abs 3):** jedes Jahr wechselt der Rang im Vorsitz (`vorsitz_wechselt_jaehrlich`, für alle Jahre, auch über die Periode hinaus gerechnet), und in je drei aufeinanderfolgenden Jahren kommen die drei Ränge 0, 1, 2 je einmal dran (`vorsitz_drei_jahre_verschieden`); der Rang steht für die Person, solange die Reihenfolge unverändert bleibt (Art 148g Abs 3 Satz 2).
-* **Funktionsperiode (Abs 1 Satz 3, Abs 4 Satz 2):** für jedes gültige Datum ab 2000 gehört der Beginn dazu und der Jahrestag nicht mehr
+* **Funktionsperiode (Abs 1 Satz 3, Abs 4 Satz 2):** für jedes gültige Datum ab 1600 gehört der Beginn dazu und der Jahrestag nicht mehr
   (`funktionsperiode_gdw_tage`, `beginn_gehoert_dazu`, `jahrestag_gehoert_nicht_mehr`); die Periode ist 2190 bis 2192 Tage lang
   (`periodenlaenge_schranken`; 2191 und 2192 kommen bis 2099 vor, 2190 erstmals bei einem Beginn am 29. 2. 2096, weil 2100 kein
   Schaltjahr ist: `periodenlaenge_beispiele`); eine Neuwahl bis zum Jahrestag endet am Jahrestag (`neuwahl_verlaengert_nicht`, ausgewiesen: entfaltet `restdauerTage`).
@@ -32,7 +32,7 @@ gilt daher für die Dreierreihenfolge der Mandatsstärke und sagt nichts über e
 * **Ein halbes Hauptausschussmitglied gibt es nicht (`beschlussfaehig_gdw`).** Bei ungerader Mitgliederzahl braucht es die aufgerundete Hälfte. Unmögliche Eingaben (kein Mitglied oder mehr Anwesende als Mitglieder) fängt das Modell mit `false` ab (`beschlussfaehig_unmoeglich`); das ist kein Ergebnis über das Gesetz.
 * **Die Periode ist nie kürzer als 2190 und nie länger als 2192 Tage (`periodenlaenge_schranken`)**; eine Neuwahl bis zum Jahrestag ändert ihr Ende nicht (`neuwahl_verlaengert_nicht`, ausgewiesen: entfaltet `restdauerTage`).
 
-**Annahmen:** (1) Die Eingaben sind gültige Daten ab 2000 (die Tageszählung des Moduls `Grundlagen.Datum` gilt dort). (2) `einstimmig` nimmt die Zahl der Zustimmenden
+**Annahmen:** (1) Die Eingaben sind gültige Daten ab 1600 (die Tageszählung des Moduls `Grundlagen.Datum` gilt dort). (2) `einstimmig` nimmt die Zahl der Zustimmenden
 als Eingabe: mehr Zustimmende als Mitglieder im Amt ist eine unmögliche Eingabe, die das Modell mit `false` abfängt (`einstimmig_gdw`), kein Ergebnis über das Gesetz; ebenso fängt `gesamtvorschlagBeschlussfaehig` mehr Anwesende als Mitglieder ab. (3) Die Zählweise der Periode ist die Lesart oben.
 
 ## Mutationstest
@@ -202,9 +202,9 @@ example : vorsitzRang 3 = 0 ∧ vorsitzRang 4 = 1 ∧ vorsitzRang 5 = 2 := by de
 
 /-! ## Funktionsperiode (Art 148g Abs 1 Satz 3 und Abs 4 Satz 2) -/
 
-/-- Hilfsaussage: Für ein gültiges Datum ab 2000 ist `plusJahre d 6` gültig und ab 2000. -/
-theorem plusJahre_sechs_gueltig (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
-    (Datum.plusJahre d 6).gueltig = true ∧ 2000 ≤ (Datum.plusJahre d 6).jahr := by
+/-- Hilfsaussage: Für ein gültiges Datum ab 1600 ist `plusJahre d 6` gültig und ab 1600. -/
+theorem plusJahre_sechs_gueltig (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
+    (Datum.plusJahre d 6).gueltig = true ∧ 1600 ≤ (Datum.plusJahre d 6).jahr := by
   refine ⟨(Datum.plusMonate_klemmt d _ hd).1, ?_⟩
   unfold Datum.plusJahre Datum.plusMonate
   simp only
@@ -213,10 +213,10 @@ theorem plusJahre_sechs_gueltig (d : Datum) (hd : d.gueltig = true) (h2000 : 200
 -- Anwendung auf konkrete Werte:
 example := plusJahre_sechs_gueltig ⟨2024, 1, 1⟩ (by decide) (by decide)
 
-/-- **Satz (Länge der Periode):** Die Funktionsperiode (Beginn bis zum Jahrestag) ist für jedes gültige Datum ab 2000 zwischen 2190 und 2192 Tage lang. -/
-theorem periodenlaenge_schranken (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+/-- **Satz (Länge der Periode):** Die Funktionsperiode (Beginn bis zum Jahrestag) ist für jedes gültige Datum ab 1600 zwischen 2190 und 2192 Tage lang. -/
+theorem periodenlaenge_schranken (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     d.toTag + 2190 ≤ (Datum.plusJahre d 6).toTag ∧ (Datum.plusJahre d 6).toTag ≤ d.toTag + 2192 := by
-  have h := Datum.jahre_laenge d 6 hd h2000 (by omega)
+  have h := Datum.jahre_laenge d 6 hd h1600 (by omega)
   simp only [Datum.jahreUntergrenze, Datum.jahreObergrenze] at h
   omega
 
@@ -231,8 +231,8 @@ theorem periodenlaenge_beispiele :
     (Datum.plusJahre ⟨2097, 3, 1⟩ 6).toTag = (⟨2097, 3, 1⟩ : Datum).toTag + 2190 := by
   decide +kernel
 
-/-- Hilfssatz: Für gültige Daten ab 2000 ist `le a b` dasselbe wie `toTag a ≤ toTag b`. -/
-theorem le_gdw_toTagVolksanwaltschaft (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (ha2 : 2000 ≤ a.jahr) (hb2 : 2000 ≤ b.jahr) :
+/-- Hilfssatz: Für gültige Daten ab 1600 ist `le a b` dasselbe wie `toTag a ≤ toTag b`. -/
+theorem le_gdw_toTagVolksanwaltschaft (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (ha2 : 1600 ≤ a.jahr) (hb2 : 1600 ≤ b.jahr) :
     a.le b = true ↔ a.toTag ≤ b.toTag := by
   have h1 := Datum.le_iff_schluessel a b ha hb
   have h2 := Datum.lt_iff_schluessel b a hb ha
@@ -259,7 +259,7 @@ example := le_gdw_toTagVolksanwaltschaft ⟨2024, 1, 1⟩ ⟨2025, 1, 1⟩ (by d
     Jahrestags (sechs Jahre später). Trägt Art 148g Abs 1 Satz 3 („Die Funktionsperiode beträgt sechs Jahre“); der Jahrestag gehört nicht mehr dazu
     (Annahme 4 des Moduls `VolksanwaltschaftOrganisation`). -/
 theorem funktionsperiode_gdw_tage (d heute : Datum) (hd : d.gueltig = true) (hh : heute.gueltig = true)
-    (hd2 : 2000 ≤ d.jahr) (hh2 : 2000 ≤ heute.jahr) :
+    (hd2 : 1600 ≤ d.jahr) (hh2 : 1600 ≤ heute.jahr) :
     inFunktionsperiode d heute = true ↔ d.toTag ≤ heute.toTag ∧ heute.toTag < (Datum.plusJahre d 6).toTag := by
   obtain ⟨hg, hj⟩ := plusJahre_sechs_gueltig d hd hd2
   unfold inFunktionsperiode
@@ -275,21 +275,21 @@ theorem funktionsperiode_gdw_tage (d heute : Datum) (hd : d.gueltig = true) (hh 
 -- Anwendung auf konkrete Werte:
 example := funktionsperiode_gdw_tage ⟨2024, 1, 1⟩ ⟨2025, 1, 1⟩ (by decide) (by decide) (by decide) (by decide)
 
-/-- **Satz:** Der Beginn gehört zur Funktionsperiode (für jedes gültige Datum ab 2000). -/
-theorem beginn_gehoert_dazu (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+/-- **Satz:** Der Beginn gehört zur Funktionsperiode (für jedes gültige Datum ab 1600). -/
+theorem beginn_gehoert_dazu (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     inFunktionsperiode d d = true := by
-  rw [funktionsperiode_gdw_tage d d hd hd h2000 h2000]
-  have := periodenlaenge_schranken d hd h2000
+  rw [funktionsperiode_gdw_tage d d hd hd h1600 h1600]
+  have := periodenlaenge_schranken d hd h1600
   omega
 
 -- Anwendung auf konkrete Werte:
 example : inFunktionsperiode ⟨2024, 1, 1⟩ ⟨2024, 1, 1⟩ = true := beginn_gehoert_dazu _ (by decide) (by decide)
 
 /-- **Satz:** Der Jahrestag des Beginns (sechs Jahre später) gehört nicht mehr zur Funktionsperiode. -/
-theorem jahrestag_gehoert_nicht_mehr (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+theorem jahrestag_gehoert_nicht_mehr (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     inFunktionsperiode d (Datum.plusJahre d 6) = false := by
-  obtain ⟨hg, hj⟩ := plusJahre_sechs_gueltig d hd h2000
-  have h := funktionsperiode_gdw_tage d (Datum.plusJahre d 6) hd hg h2000 hj
+  obtain ⟨hg, hj⟩ := plusJahre_sechs_gueltig d hd h1600
+  have h := funktionsperiode_gdw_tage d (Datum.plusJahre d 6) hd hg h1600 hj
   cases hx : inFunktionsperiode d (Datum.plusJahre d 6)
   · rfl
   · rw [hx] at h

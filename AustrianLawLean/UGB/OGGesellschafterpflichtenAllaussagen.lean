@@ -50,7 +50,7 @@ Keine eigenen: Dieses Modul beweist nur Sätze über `OGGesellschafterpflichten`
 * **Verjährung: Fünfjahresfrist unabhängig von der Kenntnis (`OGGesellschafterpflichtenAllaussagen.verjaehrung_langfrist_ohne_kenntnis`, `OGGesellschafterpflichtenAllaussagen.verjaehrung_kenntnis_nie_spaeter`).**
 
 **Annahmen:** „Unmittelbar“ (§ 110 Abs 1) führt `OGGesellschafterpflichten` als `Bool`, nicht als Wertung; Befund 1 gilt unter dieser Annahme. Das Verbot und die Einwilligung rechnen mit „Einwilligung“ (Abs 2), das Modell führt die Einwilligung aller als Tatsache. Wie in `OGGesellschafterpflichten`: Beträge in Cent, Zinssatz in Basispunkten je Jahr, 365 Tage je Jahr, abgerundet; die Verjährungsfrist rechnet mit dem Fristende des Zivilrechts
-(`Fristfunktion.zivilrecht`). Die Sätze zur Verjährung gelten für beliebige gültige Daten ab 2000, soweit sie das Datum betreffen (`kurzfrist_laenge`, `langfrist_laenge`).
+(`Fristfunktion.zivilrecht`). Die Sätze zur Verjährung gelten für beliebige gültige Daten ab 1600, soweit sie das Datum betreffen (`kurzfrist_laenge`, `langfrist_laenge`).
 
 ## Mutationstest
 
@@ -396,18 +396,18 @@ theorem verjaehrung_mono (entstehung : Datum) (kenntnis : Option Datum) (tag tag
     · exact Or.inl (fristAbgelaufen_mono _ _ _ h hja)
     · exact Or.inr (fristAbgelaufen_mono _ _ _ h hja)
 
-/-- **Die Dreimonatsfrist ist 89 bis 92 Tage lang** (für jedes gültige Datum ab 2000): Das rechnerische Ende liegt mindestens 89 und höchstens 92 Tage nach dem Tag der Kenntnis. -/
-theorem kurzfrist_laenge (k : Datum) (hk : k.gueltig = true) (h2000 : 2000 ≤ k.jahr) :
+/-- **Die Dreimonatsfrist ist 89 bis 92 Tage lang** (für jedes gültige Datum ab 1600): Das rechnerische Ende liegt mindestens 89 und höchstens 92 Tage nach dem Tag der Kenntnis. -/
+theorem kurzfrist_laenge (k : Datum) (hk : k.gueltig = true) (h1600 : 1600 ≤ k.jahr) :
     Datum.toTag k + 89 ≤ Datum.toTag (kurzfristEnde k) ∧ Datum.toTag (kurzfristEnde k) ≤ Datum.toTag k + 92 := by
   unfold kurzfristEnde
-  have := Datum.monate_laenge k 3 hk h2000
+  have := Datum.monate_laenge k 3 hk h1600
   simpa [Datum.monateUntergrenze, Datum.monateObergrenze, Datum.monateUntergrenzeRest, Datum.monateObergrenzeRest] using this
 
-/-- **Die Fünfjahresfrist ist 1 825 bis 1 827 Tage lang** (für jedes gültige Datum ab 2000). -/
-theorem langfrist_laenge (e : Datum) (he : e.gueltig = true) (h2000 : 2000 ≤ e.jahr) :
+/-- **Die Fünfjahresfrist ist 1 825 bis 1 827 Tage lang** (für jedes gültige Datum ab 1600). -/
+theorem langfrist_laenge (e : Datum) (he : e.gueltig = true) (h1600 : 1600 ≤ e.jahr) :
     Datum.toTag e + 1825 ≤ Datum.toTag (langfristEnde e) ∧ Datum.toTag (langfristEnde e) ≤ Datum.toTag e + 1827 := by
   unfold langfristEnde
-  have := Datum.jahre_laenge e 5 he h2000 (by omega)
+  have := Datum.jahre_laenge e 5 he h1600 (by omega)
   simpa [Datum.jahreUntergrenze, Datum.jahreObergrenze] using this
 
 example : fristAbgelaufen ⟨2026, 4, 15⟩ ⟨2026, 4, 15⟩ = .nein ∧ fristAbgelaufen ⟨2026, 4, 15⟩ ⟨2026, 4, 16⟩ = .ja ∧

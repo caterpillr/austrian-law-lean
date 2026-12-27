@@ -118,7 +118,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 def beruehrtFruehjahr2020 (beginn ende : Datum) : Bool :=
   Datum.le beginn ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende
 
-/-- Vor diesem Tag rechnet das Modell keine Frist: Die Datumsrechnung der Grundlagen beginnt mit dem Jahr 2000. -/
+/-- Vor diesem Tag rechnet das Modell keine Frist: Die freien Tage davor sind nicht belegt. -/
 def fristAb : Datum := ⟨2000, 1, 1⟩
 
 /-- Rechtzeitigkeit einer Geltendmachung bei der Behörde. `ende`: rechnerisches Ende, `eingelangt`: Tag des Einlangens, `zurPost`: Tag der Aufgabe zur Post, wenn per Post eingebracht.

@@ -268,8 +268,8 @@ theorem lange_fristen_ueber_freie_tage :
     aufhebungsantragRechtzeitig false ⟨2027, 1, 31⟩ ⟨2027, 8, 3⟩ = .nein := by decide +kernel
 
 /-- Die Frist für Verständigte endet nie später als die für Nichtverständigte: Wer verständigt in der Frist ist, wäre es
-    auch unverständigt (für gültige Tage ab 2000, in jedem Kalender). -/
-theorem verstaendigt_hat_nie_mehr_zeit (a h : Tag) (k : Fristkalender) (hg : a.gueltig = true) (h2000 : 2000 ≤ a.jahr)
+    auch unverständigt (für gültige Tage ab 1600, in jedem Kalender). -/
+theorem verstaendigt_hat_nie_mehr_zeit (a h : Tag) (k : Fristkalender) (hg : a.gueltig = true) (h1600 : 1600 ≤ a.jahr)
     (hja : aufhebungsantragRechtzeitig true a h k = .ja) : aufhebungsantragRechtzeitig false a h k = .ja := by
   unfold aufhebungsantragRechtzeitig antragInFrist at hja ⊢
   cases h02 : Tag.hoechstens ⟨2002, 7, 1⟩ a with
@@ -294,7 +294,7 @@ theorem verstaendigt_hat_nie_mehr_zeit (a h : Tag) (k : Fristkalender) (hg : a.g
         · intro _; assumption
         · split <;> simp
     have hm := Grundlagen.HemmungFruehjahr2020.endeMonate_frueh_mono Regel.zivilrecht k a (fun d => d.plusMonate 3) (fun d => d.plusMonate 6)
-      (Grundlagen.Datum.plusMonate_mono_monate a 3 6 hg h2000 (by omega))
+      (Grundlagen.Datum.plusMonate_mono_monate a 3 6 hg h1600 (by omega))
       (Grundlagen.Datum.plusMonate_mono_monate ⟨2020, 4, 30⟩ 3 6 (by decide) (by decide) (by omega))
     exact Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh _ _ (Nat.le_trans hle hm)
 

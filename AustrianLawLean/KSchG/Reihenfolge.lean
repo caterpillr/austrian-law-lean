@@ -13,7 +13,7 @@ Zitat (gekürzt):
 Der Wortlaut sagt nicht, ob erst die zwölf Monate und dann die 14 Tage gezählt werden (`monateZuerst`) oder erst die 14
 Tage und dann die zwölf Monate (`tageZuerst`), siehe `KSchG.Ruecktritt.LesartReihenfolge` (Lesart, Issue #400). In
 `KSchG/Ruecktritt.lean` war die Abweichung beider Lesarten nur an Beispielen bewiesen und für die Jahre 2000 bis 2399
-nachgerechnet. Dieses Modul beweist sie **für jeden gültigen Fristbeginn ab dem Jahr 2000** und für jede Jahreszahl, ohne
+nachgerechnet. Dieses Modul beweist sie **für jeden gültigen Fristbeginn ab dem Jahr 1600** und für jede Jahreszahl, ohne
 eine Definition zu ändern. Die Monatsrechnung (gleicher Kalendertag, sonst Monatsletzter) ist
 `Grundlagen.Datum.plusMonate`, wie sie auch § 902 Abs 2 ABGB und § 32 Abs 2 AVG verlangen.
 
@@ -25,7 +25,7 @@ wo die Frage überhaupt eine Rolle spielt.
 
 ## Befunde
 
-* **Genau wann die Lesarten abweichen (`abweichung_iff`):** Für jeden gültigen Fristbeginn ab 2000 gilt: Die beiden Lesarten enden an
+* **Genau wann die Lesarten abweichen (`abweichung_iff`):** Für jeden gültigen Fristbeginn ab 1600 gilt: Die beiden Lesarten enden an
   verschiedenen Tagen genau dann, wenn der Beginn vom 15. bis 28. Februar liegt (`spaetFebruar`) und das Beginnjahr oder das
   Folgejahr ein Schaltjahr ist. Beginn am 29. Februar zählt nicht dazu (`schaltjahr_neunundzwanzig_gleich`).
 * **Die Abweichung beträgt genau einen Tag, in beide Richtungen (`tage_spaeter_bei_schaltjahr_im_folgejahr`,
@@ -34,19 +34,19 @@ wo die Frage überhaupt eine Rolle spielt.
 * **Außerhalb des 15. bis 28. Februars oder ohne Schaltjahr keine Abweichung (`gleich_ausser_spaetfebruar`,
   `gleich_ohne_schaltjahr`).**
 * **Zählung:** Das passt zu den 2 716 abweichenden Fristbeginnen in 400 Jahren aus der Nachrechnung (97 Schaltjahre, je zwei
-  betroffene Beginnjahre, je 14 Tage); der Beweis hier gilt dagegen für jedes Jahr ab 2000, die Zählung selbst ist hier nicht
+  betroffene Beginnjahre, je 14 Tage); der Beweis hier gilt dagegen für jedes Jahr ab 1600, die Zählung selbst ist hier nicht
   bewiesen.
 
 ## Nicht modelliert
 
 * Welche Reihenfolge gilt: nicht entschieden (Issue #400); das Modul vergleicht nur.
 * Die Fälle mit Urkunde (14 Tage ab Übergabe, Nachholung) und die Verschiebung eines Fristendes auf einen Werktag.
-* Jahre vor 2000 (die Tageszählung beginnt am 1. 1. 2000).
+* Jahre vor 2000 (die Zählung hier beginnt am 1. 1. 2000).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 3 Abs 1 Satz 4 KSchG: „zwölf Monate und 14 Tage“, die beiden Reihenfolgen für jeden Fristbeginn ab 2000 | `abweichung_iff`, `tage_monate_allgemein`, `tage_spaeter_bei_schaltjahr_im_folgejahr`, `tage_frueher_bei_schaltjahr_im_beginnjahr`, `abweichung_hoechstens_ein_tag`
+-- Modultabelle: § 3 Abs 1 Satz 4 KSchG: „zwölf Monate und 14 Tage“, die beiden Reihenfolgen für jeden Fristbeginn ab 1600 | `abweichung_iff`, `tage_monate_allgemein`, `tage_spaeter_bei_schaltjahr_im_folgejahr`, `tage_frueher_bei_schaltjahr_im_beginnjahr`, `abweichung_hoechstens_ein_tag`
 
 namespace AustrianLawLean.KSchG.Reihenfolge
 
@@ -64,13 +64,13 @@ theorem schaltjahr_nicht_benachbart (j : Nat) (h : schaltjahr j = true) : schalt
   simp only [schaltjahr]
   cases h' : (((j + 1) % 4 == 0 && (j + 1) % 100 != 0) || (j + 1) % 400 == 0) <;> simp_all <;> omega
 
-theorem plus14_spec (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+theorem plus14_spec (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     (plus14 d).gueltig = true ∧ toTag (plus14 d) = toTag d + 14 := by
   have hd' := hd
   simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hd'
   obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hd'
   have hdim := tageImMonat_28_31 d.jahr d.monat h1 h2
-  have hs := tageVorJahr_succ d.jahr h2000
+  have hs := tageVorJahr_succ d.jahr h1600
   unfold plus14
   split
   · rename_i h
@@ -100,10 +100,10 @@ theorem monat_faelle (m : Nat) (h1 : 1 ≤ m) (h2 : m ≤ 12) :
     m = 1 ∨ m = 2 ∨ m = 3 ∨ m = 4 ∨ m = 5 ∨ m = 6 ∨ m = 7 ∨ m = 8 ∨ m = 9 ∨ m = 10 ∨ m = 11 ∨ m = 12 := by
   omega
 
-theorem ofTag_vierzehn (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+theorem ofTag_vierzehn (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     ofTag (toTag d + 14) = plus14 d := by
-  obtain ⟨hg, ht⟩ := plus14_spec d hd h2000
-  have hj : 2000 ≤ (plus14 d).jahr := by
+  obtain ⟨hg, ht⟩ := plus14_spec d hd h1600
+  have hj : 1600 ≤ (plus14 d).jahr := by
     unfold plus14; split <;> try split
     all_goals simp only; omega
   rw [← ht]
@@ -119,22 +119,22 @@ theorem plusMonate_zwoelf (x : Datum) (hx : 1 ≤ x.monat ∧ x.monat ≤ 12) :
 /-- Fristbeginn vom 15. bis 28. Februar: die Beginne, bei denen die beiden Lesarten abweichen können. -/
 def spaetFebruar (d : Datum) : Bool := d.monat == 2 && 15 ≤ d.tag && d.tag ≤ 28
 
-/-- **Satz (Hauptsatz):** Für jeden gültigen Fristbeginn `d` ab 2000 gilt: das Ende der langen Frist nach `tageZuerst` plus
+/-- **Satz (Hauptsatz):** Für jeden gültigen Fristbeginn `d` ab 1600 gilt: das Ende der langen Frist nach `tageZuerst` plus
     1 (wenn das Beginnjahr ein Schaltjahr ist und der Beginn vom 15. bis 28. Februar liegt) ist gleich dem Ende nach
     `monateZuerst` plus 1 (wenn das Folgejahr ein Schaltjahr ist und der Beginn vom 15. bis 28. Februar liegt). Beweis über die
     Tageszählung: `plus14` gibt das Datum 14 Tage später geschlossen an, `plusMonate_zwoelf` die zwölf Monate. -/
-theorem tage_monate_allgemein (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+theorem tage_monate_allgemein (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     Ruecktritt.langesEnde .tageZuerst d + (if schaltjahr d.jahr = true ∧ spaetFebruar d = true then 1 else 0) =
       Ruecktritt.langesEnde .monateZuerst d + (if schaltjahr (d.jahr + 1) = true ∧ spaetFebruar d = true then 1 else 0) := by
   have hd' := hd
   simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hd'
   obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hd'
-  have hs := tageVorJahr_succ d.jahr h2000
+  have hs := tageVorJahr_succ d.jahr h1600
   have hs' := tageVorJahr_succ (d.jahr + 1) (by omega)
   have hnb := schaltjahr_nicht_benachbart d.jahr
   have hnb' := schaltjahr_nicht_benachbart (d.jahr + 1)
   simp only [Ruecktritt.langesEnde, AVG.Fristen.Datum.ofTag, AVG.Fristen.Datum.toTag, AVG.Fristen.plusMonate]
-  rw [ofTag_vierzehn d hd h2000, plusMonate_zwoelf d ⟨h1, h2⟩]
+  rw [ofTag_vierzehn d hd h1600, plusMonate_zwoelf d ⟨h1, h2⟩]
   have hdim := tageImMonat_28_31 d.jahr d.monat h1 h2
   have hdim1 := tageImMonat_28_31 (d.jahr + 1) d.monat h1 h2
   unfold plus14 spaetFebruar
@@ -171,29 +171,29 @@ theorem tage_monate_allgemein (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 
       simp_all <;> (repeat' split) <;> omega
 
 open Ruecktritt in
-/-- **Satz:** Außerhalb des 15. bis 28. Februars enden beide Lesarten am selben Tag (für jeden Fristbeginn ab 2000). -/
-theorem gleich_ausser_spaetfebruar (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr)
+/-- **Satz:** Außerhalb des 15. bis 28. Februars enden beide Lesarten am selben Tag (für jeden Fristbeginn ab 1600). -/
+theorem gleich_ausser_spaetfebruar (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr)
     (h : spaetFebruar d = false) : langesEnde .tageZuerst d = langesEnde .monateZuerst d := by
-  have := tage_monate_allgemein d hd h2000
+  have := tage_monate_allgemein d hd h1600
   simp [h] at this
   omega
 
 open Ruecktritt in
 /-- **Satz:** Ist weder das Beginnjahr noch das Folgejahr ein Schaltjahr, enden beide Lesarten am selben Tag. -/
-theorem gleich_ohne_schaltjahr (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr)
+theorem gleich_ohne_schaltjahr (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr)
     (h1 : schaltjahr d.jahr = false) (h2 : schaltjahr (d.jahr + 1) = false) :
     langesEnde .tageZuerst d = langesEnde .monateZuerst d := by
-  have := tage_monate_allgemein d hd h2000
+  have := tage_monate_allgemein d hd h1600
   simp [h1, h2] at this
   omega
 
 open Ruecktritt in
 /-- **Satz (Folgejahr ein Schaltjahr):** Beginnt die Frist vom 15. bis 28. Februar und ist das Folgejahr ein Schaltjahr,
     endet sie nach `tageZuerst` genau einen Tag später als nach `monateZuerst`. -/
-theorem tage_spaeter_bei_schaltjahr_im_folgejahr (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr)
+theorem tage_spaeter_bei_schaltjahr_im_folgejahr (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr)
     (hf : spaetFebruar d = true) (hs : schaltjahr (d.jahr + 1) = true) :
     langesEnde .tageZuerst d = langesEnde .monateZuerst d + 1 := by
-  have := tage_monate_allgemein d hd h2000
+  have := tage_monate_allgemein d hd h1600
   have h0 := schaltjahr_nicht_benachbart d.jahr
   have h1 : schaltjahr d.jahr = false := by
     cases h : schaltjahr d.jahr
@@ -205,10 +205,10 @@ theorem tage_spaeter_bei_schaltjahr_im_folgejahr (d : Datum) (hd : d.gueltig = t
 open Ruecktritt in
 /-- **Satz (Beginnjahr ein Schaltjahr):** Beginnt die Frist vom 15. bis 28. Februar eines Schaltjahrs, endet sie nach
     `tageZuerst` genau einen Tag früher als nach `monateZuerst`. -/
-theorem tage_frueher_bei_schaltjahr_im_beginnjahr (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr)
+theorem tage_frueher_bei_schaltjahr_im_beginnjahr (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr)
     (hf : spaetFebruar d = true) (hs : schaltjahr d.jahr = true) :
     langesEnde .tageZuerst d + 1 = langesEnde .monateZuerst d := by
-  have := tage_monate_allgemein d hd h2000
+  have := tage_monate_allgemein d hd h1600
   have h2 := schaltjahr_nicht_benachbart d.jahr hs
   simp [h2, hs, hf] at this
   omega
@@ -216,7 +216,7 @@ theorem tage_frueher_bei_schaltjahr_im_beginnjahr (d : Datum) (hd : d.gueltig = 
 open Ruecktritt in
 /-- **Satz (genau wann):** Die beiden Lesarten enden genau dann an verschiedenen Tagen, wenn der Fristbeginn vom 15. bis
     28. Februar liegt und das Beginnjahr oder das Folgejahr ein Schaltjahr ist. -/
-theorem abweichung_iff (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+theorem abweichung_iff (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     langesEnde .tageZuerst d ≠ langesEnde .monateZuerst d ↔
       (spaetFebruar d = true ∧ (schaltjahr d.jahr = true ∨ schaltjahr (d.jahr + 1) = true)) := by
   constructor
@@ -227,24 +227,24 @@ theorem abweichung_iff (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.j
       · exact Or.inl h1
       · by_cases h2 : schaltjahr (d.jahr + 1) = true
         · exact Or.inr h2
-        · exact absurd (gleich_ohne_schaltjahr d hd h2000 (by simpa using h1) (by simpa using h2)) h
-    · exact absurd (gleich_ausser_spaetfebruar d hd h2000 (by simpa using hf)) h
+        · exact absurd (gleich_ohne_schaltjahr d hd h1600 (by simpa using h1) (by simpa using h2)) h
+    · exact absurd (gleich_ausser_spaetfebruar d hd h1600 (by simpa using hf)) h
   · rintro ⟨hf, h1 | h2⟩
-    · have := tage_frueher_bei_schaltjahr_im_beginnjahr d hd h2000 hf h1
+    · have := tage_frueher_bei_schaltjahr_im_beginnjahr d hd h1600 hf h1
       omega
-    · have := tage_spaeter_bei_schaltjahr_im_folgejahr d hd h2000 hf h2
+    · have := tage_spaeter_bei_schaltjahr_im_folgejahr d hd h1600 hf h2
       omega
 
 open Ruecktritt in
 /-- **Satz:** Die Lesarten unterscheiden sich nie um mehr als einen Tag. -/
-theorem abweichung_hoechstens_ein_tag (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+theorem abweichung_hoechstens_ein_tag (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     langesEnde .tageZuerst d ≤ langesEnde .monateZuerst d + 1 ∧
       langesEnde .monateZuerst d ≤ langesEnde .tageZuerst d + 1 := by
-  have := tage_monate_allgemein d hd h2000
+  have := tage_monate_allgemein d hd h1600
   split at this <;> split at this <;> omega
 
-/-- **Satz:** Beginnt die Frist am 29. Februar eines Schaltjahrs `j` (ab 2000), enden beide Lesarten am selben Tag. -/
-theorem schaltjahr_neunundzwanzig_gleich (j : Nat) (hj : 2000 ≤ j) (h : schaltjahr j = true) :
+/-- **Satz:** Beginnt die Frist am 29. Februar eines Schaltjahrs `j` (ab 1600), enden beide Lesarten am selben Tag. -/
+theorem schaltjahr_neunundzwanzig_gleich (j : Nat) (hj : 1600 ≤ j) (h : schaltjahr j = true) :
     Ruecktritt.langesEnde .tageZuerst ⟨j, 2, 29⟩ = Ruecktritt.langesEnde .monateZuerst ⟨j, 2, 29⟩ := by
   refine gleich_ausser_spaetfebruar ⟨j, 2, 29⟩ ?_ hj (by simp [spaetFebruar])
   simp [gueltig, tageImMonat, h]

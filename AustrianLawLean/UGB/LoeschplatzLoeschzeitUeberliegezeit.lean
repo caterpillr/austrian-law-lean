@@ -222,10 +222,10 @@ theorem anzeige_594_gdw (g : Vertragsgegenstand) (b e : Bool) :
     @key p594/abs3 -/
 def loeschzeitBeginn (anzeige : Datum) : Datum := anzeige.folgetag
 
-/-- **Befund (§ 594 Abs 3):** Die Löschzeit beginnt am Tag nach der Anzeige (für gültige Daten ab 2000, auch über Monats- und Jahreswechsel). -/
-theorem loeschzeitbeginn_tag (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+/-- **Befund (§ 594 Abs 3):** Die Löschzeit beginnt am Tag nach der Anzeige (für gültige Daten ab 1600, auch über Monats- und Jahreswechsel). -/
+theorem loeschzeitbeginn_tag (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     (loeschzeitBeginn d).toTag = d.toTag + 1 :=
-  Datum.toTag_folgetag d hd h2000
+  Datum.toTag_folgetag d hd h1600
 
 /-- § 594 Abs 4 und § 595 Abs 3: Ob eine Überliegezeit vereinbart ist: bei Dauer oder ohne Dauer `ja`; beim bloßen Liegegeld nach der Vermutung des § 595 Abs 3 `ja`, solange das Gegenteil nicht dargetan ist (sonst `offen`); sonst `nein`.
     @key p595/abs3 -/

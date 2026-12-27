@@ -200,7 +200,7 @@ Unterlassen sorglos war (RS0052920, RS0027565), sind Wertungsfelder (`Wertung`, 
 Tag der Frist zugeht (1 Ob 8/02m; der Grenztag nach der Hilfsbegründung von 1 Ob 41/99g). (7) Ob eine Antwort die Hemmung nur dann beendet, wenn sie den Anspruch eindeutig anerkennt oder ablehnt, ist zum StEG
 entschieden (RS0126070); für das AHG ist es eine offene Wertung (`Antwort.eindeutig`). (8) Ob der Schaden aus einer gerichtlich strafbaren Handlung nach Satz 2 stammt, ist eine Wertung
 (`Verjaehrung.strafbar`). Ist er nicht bekanntgeworden, ist `kenntnis` `none`. (9) Gerechnet wird mit der seit 1. März 2013 geltenden Fassung des § 6 (`NOR40153328`; § 15 Abs 2 AHG). Für früher entstandene Schäden
-ist das Ergebnis bei strafbarer Handlung offen, weil die frühere Fassung „aus einem Verbrechen“ verlangte. (10) `Grundlagen.Datum.toTag` zählt erst ab dem 1. Jänner 2000: Liegt ein Datum davor, gibt das Modell `none`
+ist das Ergebnis bei strafbarer Handlung offen, weil die frühere Fassung „aus einem Verbrechen“ verlangte. (10) Das Modell rechnet erst ab dem 1. Jänner 2000 (die Regeln zum freien Tag sind davor nicht belegt): Liegt ein Datum davor, gibt das Modell `none`
 (auch bei den zehn Jahren). Unmögliche Eingaben (Kenntnis vor der Entstehung, Aufforderung ohne oder vor Kenntnis, Antwort ohne oder vor der Aufforderung) geben ebenfalls `none`.
 
 ## Wertungen (AP 177)

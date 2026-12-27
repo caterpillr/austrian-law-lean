@@ -38,7 +38,7 @@ VwGH Ra 2025/15/0042 (ECLI:AT:VWGH:2026:RA2025150042.L00) zur Bedeutung entricht
 ## Mutationstest
 
 `tools/mutiere.py` (20. Dezember 2026, dieses Modul): 110 Mutanten, 101 gültig, 98 getötet, 3 überlebt, 9 ungültig (Fehler in einer Definition).
-* Die 3 Überlebenden sind gleichwertig: Die Konstante 182 im Tageszinssatz mit 181 oder 183 (der Zähler 100 mal Satz plus 182 lässt immer den Rest 2 modulo 5, der Quotient durch 365 ändert sich nie) und die Untergrenze 1999 statt 2000 beim Fristjahr (vor 2000 beginnt die Tageszählung nicht; das Fristende wird dort nicht als tatsächlich letzter Tag erkannt, das Ergebnis bleibt ‚unstimmig‘).
+* Die 3 Überlebenden sind gleichwertig: Die Konstante 182 im Tageszinssatz mit 181 oder 183 (der Zähler 100 mal Satz plus 182 lässt immer den Rest 2 modulo 5, der Quotient durch 365 ändert sich nie) und die Untergrenze 1999 statt 2000 beim Fristjahr (das Modul rechnet erst ab 2000; das Fristende wird dort nicht als tatsächlich letzter Tag erkannt, das Ergebnis bleibt ‚unstimmig‘).
 * Sätze ohne brechenden Mutanten: `respiro_nur_innerhalb_dreier_tage` und `rechtzeitig_nur_bis_zur_frist`; ihre Beweise folgen der Struktur von `entrichtung`, die Mutanten der Einstufung töten die Beispiele.
 * 26. Dezember 2026, nur `zinsen` und `ausBetrag`: 55 Mutanten, 54 gültig, 52 getötet, 2 überlebt (182 mit 181 oder 183, wie oben).
 

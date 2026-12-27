@@ -65,7 +65,7 @@ Verkauf) einen Timesharing-Vertrag. Welches Rücktrittsrecht gilt: das FAGG (Aus
 Fehlen dem Verbraucher bei Fristbeginn die Informationen nach § 5 Abs 1 TNG, endet die Frist nach § 9 Abs 1 TNG spätestens nach
 drei Monaten und 14 Tagen (Lesart `kumulativ`, siehe `TNG/Ruecktritt.lean`). Ist ihm keine Urkunde mit Belehrung nach § 3 Abs 1
 KSchG ausgefolgt worden und treffen die übrigen Voraussetzungen des § 3 zu, steht ihm das Rücktrittsrecht nach KSchG zwölf
-Monate und 14 Tage zu. Für jedes gültige Abschlussdatum ab 2000 endet die
+Monate und 14 Tage zu. Für jedes gültige Abschlussdatum ab 1600 endet die
 KSchG-Frist dann mindestens 273 Tage nach dem Ende der TNG-Frist, wenn das Vertragsdokument spätestens am Abschlusstag übergeben wurde und die
 Informationen nie nachgereicht werden (bei späterer Übergabe beginnt die TNG-Frist später; sie kann dann sogar nach der KSchG-Frist
 enden, `beispiel_spaete_uebergabe`). Satz: `ohne_information_kschg_laenger`, im Tagesmodell und vor jeder Verschiebung über
@@ -141,7 +141,7 @@ siehe `TNG/Begriffe.lean`) betrifft die Bindungsdauer, nicht das Rücktrittsrech
   für Fern- und Auswärtsgeschäfte ab 13. Juni 2014 (§ 20 Abs 2). § 3 KSchG (`NOR40204682`) steht seit 1. Jänner 2019 in dieser
   Fassung, das TNG 2011 gilt für Verträge ab 23. Februar 2011 (§ 19 Abs 1 TNG). Für Verträge bis 30. September 2026 sind die
   früheren Fassungen (auch des § 3 Abs 1 und 3 KSchG und seine Übergangsregeln) nicht geprüft; dazu sagt das Modul nichts. Die
-  Voraussetzung ‚Abschlussjahr ab 2000‘ in `ohne_information_kschg_laenger` ist nur eine Grenze der Datumsrechnung.
+  Voraussetzung ‚Abschlussjahr ab 1600‘ in `ohne_information_kschg_laenger` ist nur eine Grenze des Modells.
 * Der Vorbehalt des § 8 Abs 4 FAGG im Einleitungssatz des § 1 Abs 2 FAGG: § 8 Abs 4 nennt nur Verträge nach § 1 Abs 2 Z 2, 3
   und 8, nicht nach Z 9; er ändert hier nichts.
 * Ein Vermittlungsvertrag über Rechte aus einem Nutzungsvergünstigungsvertrag, der nicht unter die Richtlinie fällt: Das Modell
@@ -276,19 +276,19 @@ theorem kschgEnde_ohne_urkunde (f : TNG.Ruecktritt.Fristlage) :
   simp [kschgEnde, kschgLage, KSchG.Ruecktritt.fristende, KSchG.Ruecktritt.anker, KSchG.Ruecktritt.fristendeAb,
     KSchG.Ruecktritt.jahrTage]
 
-/-- **Satz (wo die Fristen auseinandergehen):** Für jede Fristlage mit gültigem Abschlussdatum ab 2000, bei der das Dokument am
+/-- **Satz (wo die Fristen auseinandergehen):** Für jede Fristlage mit gültigem Abschlussdatum ab 1600, bei der das Dokument am
     Abschlusstag oder früher übergeben wurde und die Informationen nach § 5 Abs 1 TNG nie ankamen, endet die KSchG-Frist ohne
     Urkunde mindestens 273 Tage nach dem Ende der TNG-Frist (Lesart `kumulativ` des § 9 Abs 1 Satz 2 TNG: drei Monate und 14
     Tage). Die Zahl 273 ist scharf (`beispiel_abstand_273`). -/
 theorem ohne_information_kschg_laenger (f : TNG.Ruecktritt.Fristlage) (hd : f.abschluss.gueltig = true)
-    (h2000 : 2000 ≤ f.abschluss.jahr) (hdok : f.dokument.toTag ≤ f.abschluss.toTag)
+    (h1600 : 1600 ≤ f.abschluss.jahr) (hdok : f.dokument.toTag ≤ f.abschluss.toTag)
     (hi : f.informationen = none) :
     TNG.Ruecktritt.endeKumulativ f.lage + 273 ≤ kschgEnde f none := by
   have hb : f.beginnDatum = f.abschluss := by
     unfold TNG.Ruecktritt.Fristlage.beginnDatum
     have : ¬ f.abschluss.toTag < f.dokument.toTag := by omega
     simp [this]
-  have a := TNG.Ruecktritt.Fristlage.lage_abstaende f (hb ▸ hd) (hb ▸ h2000)
+  have a := TNG.Ruecktritt.Fristlage.lage_abstaende f (hb ▸ hd) (hb ▸ h1600)
   have hbeg : f.lage.beginn = f.abschluss.toTag := by
     simp [TNG.Ruecktritt.Fristlage.lage, hb]
   have hm : TNG.Ruecktritt.infoMangel f.lage = true := by

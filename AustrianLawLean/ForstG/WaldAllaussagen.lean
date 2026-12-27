@@ -205,9 +205,9 @@ theorem aufforstung_gdw (d heute : Datum) (mh : Nat) (hd : d.gueltig = true) (hh
   rw [e, Option.some.injEq]
   constructor
   · intro h
-    exact Datum.toTag_lt _ _ hp hh hj h
+    exact Datum.toTag_lt _ _ hp hh (Datum.ab1600 hj) h
   · intro h
-    exact Datum.lt_of_toTag_lt _ _ hp hh hh2000 h
+    exact Datum.lt_of_toTag_lt _ _ hp hh (Datum.ab1600 hh2000) h
 
 /-- Was einmal dem Gesetz unterliegt (Aufforstung), unterliegt ihm an jedem späteren Tag: Aus `toTag h1 ≤ toTag h2` folgt die Geltung an `h2`. -/
 theorem aufforstung_monoton (d h1 h2 : Datum) (mh : Nat) (hd : d.gueltig = true) (h1g : h1.gueltig = true)
@@ -234,7 +234,7 @@ theorem aufforstung_erster_tag (d : Datum) (mh : Nat) (hd : d.gueltig = true) (h
     have irr : Datum.lt (Datum.plusJahre d 10) (Datum.plusJahre d 10) = false := by simp [Datum.lt]
     rw [e, irr]
   · have hy : 2000 ≤ (Datum.plusTage (Datum.plusJahre d 10) 1).jahr := by
-      exact (Datum.ofTag_spec _).2.1
+      exact Nat.le_trans hj (Datum.jahr_le_plusTage _ 1 hp)
     rw [aufforstung_gdw d _ mh hd (Datum.plusTage_gueltig _ _) h2000 hy, Datum.toTag_plusTage]
     omega
 

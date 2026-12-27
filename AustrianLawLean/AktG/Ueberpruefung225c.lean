@@ -105,7 +105,7 @@ open AustrianLawLean.AussStrG.Rekurs (Eigenfrist46 rekursRechtzeitig46 beantwort
 
 /-- Ab diesem Tag gibt es die Mindestbeteiligung des § 225c Abs 3 Z 2 nicht mehr (BGBl I 98/2011, kundgemacht am 9. November 2011). -/
 def aufhebungZ2 : Datum := ⟨2011, 11, 10⟩
-/-- Frühester Tag der rechenbaren Fassung (Datumsrechnung ab 2000; die Schillingbeträge der Fassung bis 1998 sind nicht erfasst). -/
+/-- Frühester Tag der rechenbaren Fassung (gerechnet wird ab 2000; die Schillingbeträge der Fassung bis 1998 sind nicht erfasst). -/
 def fassung225c : Datum := ⟨2000, 1, 1⟩
 /-- Beginn der gelesenen Fassung des § 225d. -/
 def fassung225d : Datum := ⟨1996, 7, 1⟩

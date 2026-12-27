@@ -68,7 +68,7 @@ Das Modul `Inkrafttreten636` bildet alle sieben Absätze des § 636 ZPO mit ihre
 **Annahmen:**
 
 * Kodierung: Voraussetzung erfüllt = `besteht`, ‚Norm schweigt‘ = ‚nicht geregelt‘ (kein Umkehrschluss); das Außerkrafttreten ‚mit Ablauf des …‘ gilt ab dem Tag nach dem Datum.
-* Die Daten sind gregorianische Kalendertage (`Datum`); die Eingaben sind gültige Kalendertage; die Zählung ‚Tag nach der Kundmachung‘ (`Datum.plusTage`) gilt ab dem Jahr 2000.
+* Die Daten sind gregorianische Kalendertage (`Datum`); die Eingaben sind gültige Kalendertage; die Zählung ‚Tag nach der Kundmachung‘ (`Datum.plusTage`) gilt ab dem Jahr 1600.
 * Nur die Stichtage, die genannten Normen und die Anknüpfungsdaten sind gerechnet, nicht die Bestimmungen selbst; die Inhalte der geänderten Bestimmungen stehen in den jeweiligen Modulen.
 * Die Anknüpfungsdaten (Klage, Schriftsatz, Verlangen, Auftrag, Verfügung, Protokoll, Antrag, Vorlage, Gutachtensauftrag, Urteil, Verkündung, Beschluss, Entscheidung erster Instanz) sind Eingaben (Tage); was als ‚eingebracht‘, ‚angebracht‘ oder ‚gefällt‘ gilt, regelt der Text nicht (und wird hier nicht entschieden).
 * Rechtsprechung zu § 636: nicht abgefragt außer dem Justiz-Zwischenspeicher (0 Treffer, siehe oben).

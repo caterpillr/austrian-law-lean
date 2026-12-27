@@ -10,7 +10,7 @@ Zum Vergleich zitiert (geltende Fassung vom 24. Dezember 2026), ABGB (Gesetzesnu
 
 Fünftes Buch ‚Seehandel‘, Zehnter Abschnitt. Laut RIS in Kraft seit 1. März 1939 (je eine Fassung). **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (§§ 474 bis 480; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen).
 
-**Berechnung der Frist.** Nach § 902 ABGB zählt der Tag des Vertragsabschlusses nicht mit: nach Tagen, Wochen oder Monaten fällt das Ende auf den entsprechenden späteren Tag. Die Versicherung läuft bloß durch Zeitablauf ab; das Ende rückt auf keinen Werktag (anders als eine Frist, in der etwas zu tun ist, Art 5 EuFrÜb). Berechnet wird ab dem 1. Jänner 2000 (Zählbeginn von Grundlagen.Datum); davor keine Antwort.
+**Berechnung der Frist.** Nach § 902 ABGB zählt der Tag des Vertragsabschlusses nicht mit: nach Tagen, Wochen oder Monaten fällt das Ende auf den entsprechenden späteren Tag. Die Versicherung läuft bloß durch Zeitablauf ab; das Ende rückt auf keinen Werktag (anders als eine Frist, in der etwas zu tun ist, Art 5 EuFrÜb). Berechnet wird ab dem 1. Jänner 1600 (Zählbeginn von Grundlagen.Datum); davor keine Antwort.
 
 **Lesarten.**
 * § 830 Abs 1: ‚ein mehrere Monate umfassender Zeitraum‘ (etwa ein halbes Jahr oder ein Jahr) wird als Zahl von Monaten gerechnet.
@@ -90,21 +90,21 @@ inductive Frist where
   | letzterTag (d : Datum)
   /-- Die Dauer ist nicht nach Tagen, Wochen oder Monaten bestimmt: § 830 gilt nicht. -/
   | nichtAnwendbar
-  /-- Vertragstag vor 2000: nicht gerechnet. -/
+  /-- Vertragstag vor 1600: nicht gerechnet. -/
   | vorZaehlbeginn
   deriving DecidableEq, Repr
 
 /-- § 830 Abs 1 Satz 2 mit § 902 ABGB: der letzte Tag der Frist. -/
 def letzterTag (vertragstag : Datum) (d : Dauer) : Frist :=
-  let ab2000 (l : Datum) : Frist := if decide (vertragstag.jahr < 2000) then .vorZaehlbeginn else .letzterTag l
+  let ab1600 (l : Datum) : Frist := if decide (vertragstag.jahr < 1600) then .vorZaehlbeginn else .letzterTag l
   match d with
-  | .tage n => ab2000 (vertragstag.plusTage n)
-  | .wochen n => ab2000 (vertragstag.plusTage (7 * n))
-  | .monate n => ab2000 (vertragstag.plusMonate n)
+  | .tage n => ab1600 (vertragstag.plusTage n)
+  | .wochen n => ab1600 (vertragstag.plusTage (7 * n))
+  | .monate n => ab1600 (vertragstag.plusMonate n)
   | .anders => .nichtAnwendbar
 
 /-- Mittag eines Tages in Minuten ab dem 1. Jänner 2000, 0 Uhr. -/
-def mittagMinute (d : Datum) : Int := (d.toTag : Int) * 1440 + 720
+def mittagMinute (d : Datum) : Int := ((d.toTag : Int) - ((⟨2000, 1, 1⟩ : Datum).toTag : Int)) * 1440 + 720
 
 /-- § 830 Abs 2: die Zeit am Ort des Schiffes. `versatzMinuten`: Ortszeit am Schiff minus Weltzeit.
 
@@ -237,7 +237,7 @@ set_option maxRecDepth 100000 in
 theorem beispiele_830 :
     letzterTag musterTag (.monate 1) = .letzterTag ⟨2026, 2, 28⟩ ∧ letzterTag musterTag (.tage 29) = .letzterTag ⟨2026, 3, 1⟩ ∧
       letzterTag musterTag (.wochen 2) = .letzterTag ⟨2026, 2, 14⟩ ∧ letzterTag musterTag .anders = .nichtAnwendbar ∧
-      letzterTag ⟨1999, 6, 1⟩ (.tage 1) = .vorZaehlbeginn ∧ letzterTag ⟨2000, 6, 1⟩ (.tage 1) = .letzterTag ⟨2000, 6, 2⟩ ∧
+      letzterTag ⟨1599, 6, 1⟩ (.tage 1) = .vorZaehlbeginn ∧ letzterTag ⟨1999, 6, 1⟩ (.tage 1) = .letzterTag ⟨1999, 6, 2⟩ ∧ letzterTag ⟨2000, 6, 1⟩ (.tage 1) = .letzterTag ⟨2000, 6, 2⟩ ∧
       mittagMinute ⟨2000, 1, 2⟩ = 2160 ∧
       versichert830 musterTag (.tage 29) (mittagMinute musterTag - 1) = some .nein ∧
       versichert830 musterTag (.tage 29) (mittagMinute musterTag) = some .ja ∧

@@ -147,7 +147,7 @@ Abs 3 ist eine Untergrenze (Wegfall plus zwei Jahre); angenommen ist, dass das H
 zwischen Beginn und Wegfall lässt die Frist sofort (früheres Ende) oder erst mit dem Wegfall (späteres Ende) neu laufen. Bei fortdauerndem
 Hindernis steht kein Ende fest (`ende = none`); den nach Abs 1 und 2 verschobenen Beginn gibt der Aufrufer als `beginn` an. (5) Die Tageszählung
 beginnt 2000: Endet die Frist rechnerisch vorher, gibt das Modell keine Antwort (`letzterTag = none`, `Stand.nichtGerechnet`); Klage- und
-Stichtage als Tageszahl sind erst ab dem 1. Jänner 2001 von Tagen vor 2000 zu unterscheiden (`vor_2000_keine_antwort`). Beginn und Anerkenntnisse
+Stichtage als Tageszahl sind erst ab dem 1. Jänner 2001 angenommen (frühere bleiben offen) (`vor_2000_keine_antwort`). Beginn und Anerkenntnisse
 vor 2000 werden als Datum richtig gerechnet.
 
 ## Wertungen (AP 177)
@@ -305,7 +305,7 @@ def einordnen (a : Datum) : List Datum → List Datum
 def chronologisch (l : List Datum) : List Datum := l.foldr einordnen []
 
 /-- Rechnerisches Ende der Frist, die am Tag `s` neu zu laufen beginnt, mit den Tagen des § 2 1. COVID-19-JuBG; `spaet` wählt die
-    Lesart mit dem späteren Ende. `0`: Die Frist endet vor dem Jahr 2000, die Tageszählung erfasst sie nicht. -/
+    Lesart mit dem späteren Ende. `0`: Die Frist endet vor dem Jahr 2000, für diese Zeit rechnet das Modell nicht. -/
 def periode (v : Sachverhalt) (spaet : Bool) (s : Datum) : Tag :=
   let e := plusJahre s v.frist.jahre
   if e.jahr < 2000 then 0
@@ -378,8 +378,7 @@ def letzterTag (v : Sachverhalt) : Option Ende :=
 def grundEnde (v : Sachverhalt) : Tag :=
   if (lauf v false 0).ende = 0 then 0 else verschoben v false (lauf v false 0).ende
 
-/-- Ab diesem Tag (1. Jänner 2001) ist eine Tageszahl von einem Datum vor 2000 zu unterscheiden (`Datum.toTag` zählt dort nur den Tag
-    im Jahr). -/
+/-- Frühester Klagetag, den `klageWirkt` beurteilt (1. Jänner 2001); frühere bleiben offen. -/
 def eindeutigAb : Tag := tagNr 2001 1 1
 
 /-- § 1497 Satz 1 zweiter Teil und Satz 2: Die Klage unterbricht die Verjährung, wenn sie vor dem

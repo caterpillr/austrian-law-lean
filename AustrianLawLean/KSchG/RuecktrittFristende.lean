@@ -88,7 +88,7 @@ def beide (x y : Wertung) : Wertung := if x = y then x else .offen
 /-- § 41a Abs 33: Gilt für den am `stichtag` (Tag des Vertragsabschlusses) geschlossenen Vertrag die hier gerechnete Fassung? -/
 def neueFassung (stichtag : Datum) : Bool := decide (2019 ≤ stichtag.jahr)
 
-/-- Die Tageszählung (`Datum.toTag`) gilt erst ab 2000: Liegt ein angegebenes Datum davor, rechnet das Modell nicht. -/
+/-- Das Modell rechnet erst ab 2000 (freie Tage davor nicht belegt): Liegt ein angegebenes Datum davor, rechnet das Modell nicht. -/
 def zaehlbar (daten : List (Option Datum)) : Bool := daten.all (fun d => d.all (fun x => decide (2000 ≤ x.jahr)))
 
 /-- § 3 Abs 1 Satz 3 und 4: Ist es ein Kaufvertrag über Waren, und wann hat der Verbraucher den Besitz erlangt? -/

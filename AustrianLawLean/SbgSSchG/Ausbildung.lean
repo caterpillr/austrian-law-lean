@@ -18,7 +18,7 @@ Fassung: RIS, Landesrecht Salzburg, geltende Fassung am 26. Dezember 2026, Geset
 ## Geltungsbeginn
 
 Die Funktionen geben für einen Tag vor dem 31. Dezember 2013 (§§ 17, 18a), 1. Jänner 2000 (§ 18; die Fassung gilt seit
-1998, die Tageszählung des Modells beginnt 2000) bzw. 1. Dezember 2018 (§§ 20, 27) `none` aus. Vor 2014 kannte § 17 kein
+1998, das Modell rechnet erst ab 2000) bzw. 1. Dezember 2018 (§§ 20, 27) `none` aus. Vor 2014 kannte § 17 kein
 Mindestalter für die Anwärterprüfung und verlangte die Tätigkeit in einer Salzburger Schischule.
 
 ## Rechtsprechung

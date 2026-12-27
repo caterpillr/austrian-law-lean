@@ -23,7 +23,7 @@ Keine eigene Abfrage; die Rechtssätze zu §§ 105 bis 107 (RS0051100, RS0132155
 
 ## Befunde
 
-Alle Befunde gelten für die Rechnung von `Kuendigungsverfahren` (Fristen nach § 169 ArbVG mit §§ 32, 33 AVG über `AVG.Fristen`, Kalender als Parameter) und für gültige Tage ab dem Jahr 2000 (Bereich von `Datum.toTag`).
+Alle Befunde gelten für die Rechnung von `Kuendigungsverfahren` (Fristen nach § 169 ArbVG mit §§ 32, 33 AVG über `AVG.Fristen`, Kalender als Parameter) und für gültige Tage ab dem Jahr 1600 (Bereich von `Datum.toTag`).
 
 * **Die Wochenfrist ist sieben bis 21 Tage lang, die Zwei-Wochen-Frist 14 bis 28** (`wochenfrist_grenzen`, `zweiWochenEnde_grenzen`, jeder Kalender): Nach unten wegen § 32 Abs 2 AVG scharf; die obere Zahl ist die Modellgrenze `maxVerschiebung = 14`
   (mehr als 14 freie Tage in Folge sieht das Modell nicht vor), keine Aussage des Gesetzes. **Scharf ohne Feiertage** (nur Samstag und Sonntag frei): sieben, acht oder neun Tage (`wochenfristEnde_ohne_feiertage`), bei zwei Wochen 14, 15 oder 16 Tage
@@ -71,9 +71,9 @@ theorem verschiebe_hoechstens (k : Kalender) : ∀ (n t : Nat), verschiebe k n t
     · simp only [verschiebe]
       simp [h]
 
-/-- Hilfssatz: Für gültige Daten ab 2000 ist `Datum.lt` die Ordnung der Tageszahlen (aus `Datum.toTag_lt` und `Datum.lt_of_toTag_lt`). -/
+/-- Hilfssatz: Für gültige Daten ab 1600 ist `Datum.lt` die Ordnung der Tageszahlen (aus `Datum.toTag_lt` und `Datum.lt_of_toTag_lt`). -/
 theorem lt_iff_toTag (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true)
-    (ha2 : 2000 ≤ a.jahr) (hb2 : 2000 ≤ b.jahr) : Datum.lt a b = true ↔ Datum.toTag a < Datum.toTag b :=
+    (ha2 : 1600 ≤ a.jahr) (hb2 : 1600 ≤ b.jahr) : Datum.lt a b = true ↔ Datum.toTag a < Datum.toTag b :=
   ⟨Datum.toTag_lt a b ha hb ha2, Datum.lt_of_toTag_lt a b ha hb hb2⟩
 
 /-- Das Ende der Wochenfrist in Tageszahlen (für jedes Datum und jeden Kalender): sieben Tage nach dem Beginn, danach höchstens `maxVerschiebung` Schritte nach § 33 Abs 2 AVG (`AVG.Fristen.verschiebe`). -/
@@ -83,9 +83,9 @@ theorem wochenfristEnde_toTag (k : Kalender) (b : Datum) :
   rw [Datum.toTag_ofTag]
   simp [AVG.Fristen.fristEndeWochen, AVG.Fristen.maxVerschiebung]
 
-/-- Das Ende der Wochenfrist ist ein gültiges Datum ab dem Jahr 2000 (für jeden Kalender und jeden Beginn). -/
+/-- Das Ende der Wochenfrist ist ein gültiges Datum ab dem Jahr 1600 (für jeden Kalender und jeden Beginn). -/
 theorem wochenfristEnde_ok (k : Kalender) (b : Datum) :
-    (wochenfristEnde k b).gueltig = true ∧ 2000 ≤ (wochenfristEnde k b).jahr := by
+    (wochenfristEnde k b).gueltig = true ∧ 1600 ≤ (wochenfristEnde k b).jahr := by
   unfold wochenfristEnde
   exact ⟨Datum.ofTag_gueltig _, (Datum.ofTag_spec _).2.1⟩
 
@@ -141,9 +141,9 @@ theorem kuendigung_unwirksam_gdw (k : Kalender) (v tag : Datum) (st : Bool) :
   · simp only [h, ite_true]; simp at h ⊢; rcases h with h | h <;> simp_all
   · simp only [h]; simp at h; simp [h]
 
-/-- Dasselbe in Tageszahlen (gültige Tage ab 2000): `ohneMangelDesVorverfahrens` genau dann, wenn eine Stellungnahme vorliegt oder der Tag der Kündigung nach dem Tag des Fristendes (`verschiebe k 14 (v + 7)`) liegt. -/
+/-- Dasselbe in Tageszahlen (gültige Tage ab 1600): `ohneMangelDesVorverfahrens` genau dann, wenn eine Stellungnahme vorliegt oder der Tag der Kündigung nach dem Tag des Fristendes (`verschiebe k 14 (v + 7)`) liegt. -/
 theorem kuendigung_am_gdw_tage (k : Kalender) (v tag : Datum)
-    (ht : tag.gueltig = true) (ht2 : 2000 ≤ tag.jahr) (st : Bool) :
+    (ht : tag.gueltig = true) (ht2 : 1600 ≤ tag.jahr) (st : Bool) :
     kuendigungAusgesprochen k .betriebsratBesteht (.am v) st tag = .ohneMangelDesVorverfahrens ↔
       (st = true ∨ verschiebe k 14 (v.toTag + 7) < tag.toTag) := by
   rw [kuendigung_am_gdw]
@@ -152,7 +152,7 @@ theorem kuendigung_am_gdw_tage (k : Kalender) (v tag : Datum)
 
 /-- **Bis zum siebten Tag nach der Verständigung ist die Kündigung ohne Stellungnahme in jedem Kalender unwirksam** (§ 105 Abs 2 Satz 2 ArbVG, für alle Kündigungstage bis `v + 7`). Das Modell behandelt dabei auch Tage vor der Verständigung wie Tage innerhalb der Frist; nach OGH RS0051587 ist eine am selben Tag mit der Kündigung übergebene Gleichschrift keine Verständigung von der beabsichtigten Kündigung; dass das für eine spätere Verständigung ebenso gilt, ist eine Analogie, und sie wäre dann `Verstaendigung.keine` (Grenze der Eingabe, nicht des Satzes). -/
 theorem kuendigung_bis_sieben_tage (k : Kalender) (v tag : Datum)
-    (ht : tag.gueltig = true) (ht2 : 2000 ≤ tag.jahr) (h : tag.toTag ≤ v.toTag + 7) :
+    (ht : tag.gueltig = true) (ht2 : 1600 ≤ tag.jahr) (h : tag.toTag ≤ v.toTag + 7) :
     kuendigungAusgesprochen k .betriebsratBesteht (.am v) false tag = .unwirksamVorAblaufDerFrist := by
   rw [kuendigung_unwirksam_gdw]
   refine ⟨rfl, ?_⟩
@@ -165,7 +165,7 @@ theorem kuendigung_bis_sieben_tage (k : Kalender) (v tag : Datum)
 
 /-- **Nach dem 21. Tag nach der Verständigung ist das Vorverfahren im Modell in jedem Kalender erledigt:** Der Ausgang ist `ohneMangelDesVorverfahrens` (andere Unwirksamkeitsgründe bleiben offen). **Vorbehalt:** Das Modell kennt keine zeitliche Obergrenze zwischen Verständigung und Kündigung; RS0051590 (ECLI:AT:OGH0002:1990:RS0051590) geht von einem erforderlichen zeitlichen und sachlichen Zusammenhang zwischen Vorverfahren und Kündigung aus (nicht modelliert). Zwischen dem 8. und dem 21. Tag hängt es vom Kalender ab (Wochenende, Feiertage); die 21 ist die Obergrenze des Modells (`wochenfrist_grenzen`). -/
 theorem kuendigung_nach_einundzwanzig_tagen (k : Kalender) (v tag : Datum)
-    (ht : tag.gueltig = true) (ht2 : 2000 ≤ tag.jahr) (st : Bool) (h : v.toTag + 21 < tag.toTag) :
+    (ht : tag.gueltig = true) (ht2 : 1600 ≤ tag.jahr) (st : Bool) (h : v.toTag + 21 < tag.toTag) :
     kuendigungAusgesprochen k .betriebsratBesteht (.am v) st tag = .ohneMangelDesVorverfahrens := by
   rw [kuendigung_am_gdw_tage k v tag ht ht2]
   right
@@ -175,7 +175,7 @@ theorem kuendigung_nach_einundzwanzig_tagen (k : Kalender) (v tag : Datum)
 
 /-- **Scharf ohne Feiertage:** Ohne Feiertage ist die Kündigung ohne Stellungnahme genau dann wirksam im Sinn des Vorverfahrens, wenn der Tag der Kündigung nach dem siebten, achten oder neunten Tag nach der Verständigung liegt (je nach Wochentag der Verständigung: Montag bis Freitag 7, Sonntag 8, Samstag 9 Tage). -/
 theorem kuendigung_ohne_feiertage_scharf (k : Kalender) (hk : k.freieTage = []) (v tag : Datum)
-    (ht : tag.gueltig = true) (ht2 : 2000 ≤ tag.jahr) :
+    (ht : tag.gueltig = true) (ht2 : 1600 ≤ tag.jahr) :
     kuendigungAusgesprochen k .betriebsratBesteht (.am v) false tag = .ohneMangelDesVorverfahrens ↔
       v.toTag + 7 + (if wtNr v.toTag = 5 then 2 else if wtNr v.toTag = 6 then 1 else 0) < tag.toTag := by
   rw [kuendigung_am_gdw]
@@ -185,7 +185,7 @@ theorem kuendigung_ohne_feiertage_scharf (k : Kalender) (hk : k.freieTage = []) 
 
 /-- **Wer später kündigt, steht im Modell nie schlechter da:** Ist die Kündigung an einem Tag nicht wegen des Vorverfahrens unwirksam, ist sie es an jedem späteren Tag auch nicht (gleiche Verständigung, gleiche Stellungnahme, gleicher Kalender). **Vorbehalt:** Eine Aussage über das Modell, nicht über das Recht: Es kennt keine zeitliche Obergrenze zwischen Verständigung und Kündigung, RS0051590 (ECLI:AT:OGH0002:1990:RS0051590) geht aber von einem erforderlichen zeitlichen und sachlichen Zusammenhang aus. Eine Kündigung lange nach der Verständigung kann daher unwirksam sein, was das Modell nicht abbildet. -/
 theorem kuendigung_spaeter_bleibt_wirksam (k : Kalender) (v t1 t2 : Datum) (st : Bool)
-    (h1 : t1.gueltig = true) (h12 : 2000 ≤ t1.jahr) (h2 : t2.gueltig = true) (h22 : 2000 ≤ t2.jahr)
+    (h1 : t1.gueltig = true) (h12 : 1600 ≤ t1.jahr) (h2 : t2.gueltig = true) (h22 : 1600 ≤ t2.jahr)
     (hle : t1.toTag ≤ t2.toTag)
     (h : kuendigungAusgesprochen k .betriebsratBesteht (.am v) st t1 = .ohneMangelDesVorverfahrens) :
     kuendigungAusgesprochen k .betriebsratBesteht (.am v) st t2 = .ohneMangelDesVorverfahrens := by
@@ -211,9 +211,9 @@ theorem ohne_betriebsrat_kein_vorverfahren (k : Kalender) (lage : BrLage) (h : l
   rcases h with rfl | rfl <;> rfl
 
 
-/-- Hilfssatz: Für gültige Daten ab 2000 ist `Datum.le` die Ordnung der Tageszahlen (nicht größer). -/
+/-- Hilfssatz: Für gültige Daten ab 1600 ist `Datum.le` die Ordnung der Tageszahlen (nicht größer). -/
 theorem le_iff_toTag (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true)
-    (ha2 : 2000 ≤ a.jahr) (hb2 : 2000 ≤ b.jahr) : Datum.le a b = true ↔ Datum.toTag a ≤ Datum.toTag b := by
+    (ha2 : 1600 ≤ a.jahr) (hb2 : 1600 ≤ b.jahr) : Datum.le a b = true ↔ Datum.toTag a ≤ Datum.toTag b := by
   constructor
   · intro h
     have h1 : Datum.lt b a = false := Datum.lt_eq_false_of_le b a h
@@ -257,13 +257,13 @@ theorem zweiWochenEnde_ohne_feiertage (k : Kalender) (hk : k.freieTage = []) (z 
   rw [hw] at this
   exact this
 
-/-- **Zwei Wochen ab Zugang für den Arbeitnehmer** (§ 105 Abs 4, § 107 ArbVG): Besteht ein Betriebsrat, der nicht widersprochen hat (keine Stellungnahme oder Zustimmung), oder besteht keiner trotz Errichtungspflicht, gibt es für jeden Zugangstag, jede Verständigung vom Ausspruch und jeden Kalender ein Fristende `e` mit mindestens 14 und höchstens 28 Tagen Abstand zum Zugang (die 28 ist die Modellgrenze `maxVerschiebung`). Das Ende ist ein gültiges Datum ab 2000. -/
+/-- **Zwei Wochen ab Zugang für den Arbeitnehmer** (§ 105 Abs 4, § 107 ArbVG): Besteht ein Betriebsrat, der nicht widersprochen hat (keine Stellungnahme oder Zustimmung), oder besteht keiner trotz Errichtungspflicht, gibt es für jeden Zugangstag, jede Verständigung vom Ausspruch und jeden Kalender ein Fristende `e` mit mindestens 14 und höchstens 28 Tagen Abstand zum Zugang (die 28 ist die Modellgrenze `maxVerschiebung`). Das Ende ist ein gültiges Datum ab 1600. -/
 theorem anfechtung_zwei_wochen (k : Kalender) (lage : BrLage)
     (hl : lage = .betriebsratBesteht ∨ lage = .keinBetriebsratAberZuErrichten)
     (br : BrStellung) (hbr : lage = .betriebsratBesteht → br ≠ .widerspruch) (verlangt : Bool) (vom z : Datum)
     (hz : (⟨2020, 4, 30⟩ : Datum).toTag ≤ z.toTag) :
     ∃ e, anfechtungsfrist k lage .arbeitnehmer br verlangt vom z = .bis e ∧ z.toTag + 14 ≤ e.toTag ∧
-      e.toTag ≤ z.toTag + 14 + 14 ∧ e.gueltig = true ∧ 2000 ≤ e.jahr := by
+      e.toTag ≤ z.toTag + 14 + 14 ∧ e.gueltig = true ∧ 1600 ≤ e.jahr := by
   have hg := zweiWochenEnde_grenzen k z
   have hs := Datum.ofTag_spec (AVG.Fristen.fristEndeWochen k z.toTag 2)
   refine ⟨Datum.ofTag (AVG.Fristen.fristEndeWochen k z.toTag 2), ?_, hg.1, hg.2, hs.1, hs.2.1⟩
@@ -303,9 +303,9 @@ theorem anfechtung_zugang_mono (k : Kalender) (z z' vom : Datum) (hz : z.toTag �
   rw [zweiWochenEnde_toTag, zweiWochenEnde_toTag]
   exact BAO.Fristen.verschiebe_mono k 14 _ _ (by omega)
 
-/-- Die Anfechtung ist genau dann rechtzeitig (`innerhalbDerFrist`), wenn der Tag nicht nach dem Fristende liegt (Tageszahlen, gültige Tage ab 2000). -/
-theorem rechtzeitig_gdw (e tag : Datum) (he : e.gueltig = true) (he2 : 2000 ≤ e.jahr)
-    (ht : tag.gueltig = true) (ht2 : 2000 ≤ tag.jahr) :
+/-- Die Anfechtung ist genau dann rechtzeitig (`innerhalbDerFrist`), wenn der Tag nicht nach dem Fristende liegt (Tageszahlen, gültige Tage ab 1600). -/
+theorem rechtzeitig_gdw (e tag : Datum) (he : e.gueltig = true) (he2 : 1600 ≤ e.jahr)
+    (ht : tag.gueltig = true) (ht2 : 1600 ≤ tag.jahr) :
     rechtzeitigAm (.bis e) tag = .innerhalbDerFrist ↔ tag.toTag ≤ e.toTag := by
   unfold rechtzeitigAm
   have := le_iff_toTag tag e ht he ht2 he2
@@ -315,8 +315,8 @@ theorem rechtzeitig_gdw (e tag : Datum) (he : e.gueltig = true) (he2 : 2000 ≤ 
     simp [h']; exact Nat.lt_of_not_le (fun hh => h (this.2 hh))
 
 /-- Eine rechtzeitige Anfechtung bleibt rechtzeitig, wenn sie früher erhoben wird (Tag nicht nach dem späteren Tag). -/
-theorem rechtzeitig_frueher_auch (e t1 t2 : Datum) (he : e.gueltig = true) (he2 : 2000 ≤ e.jahr)
-    (h1 : t1.gueltig = true) (h12 : 2000 ≤ t1.jahr) (h2 : t2.gueltig = true) (h22 : 2000 ≤ t2.jahr)
+theorem rechtzeitig_frueher_auch (e t1 t2 : Datum) (he : e.gueltig = true) (he2 : 1600 ≤ e.jahr)
+    (h1 : t1.gueltig = true) (h12 : 1600 ≤ t1.jahr) (h2 : t2.gueltig = true) (h22 : 1600 ≤ t2.jahr)
     (hle : t1.toTag ≤ t2.toTag) (h : rechtzeitigAm (.bis e) t2 = .innerhalbDerFrist) :
     rechtzeitigAm (.bis e) t1 = .innerhalbDerFrist := by
   rw [rechtzeitig_gdw e t2 he he2 h2 h22] at h
@@ -350,10 +350,10 @@ theorem folgetag_jahr (d : Datum) : d.jahr ≤ (Datum.folgetag d).jahr := by
 /-- Schritt zum nächsten Arbeitstag im Betriebskalender Montag bis Freitag, nach dem Wochentag `r` (0 Montag bis 6 Sonntag). -/
 def sw (r : Nat) : Nat := if r = 4 then 3 else if r = 5 then 2 else 1
 
-/-- **Ein Arbeitstagschritt im Betriebskalender Montag bis Freitag:** Von einem Tag aus (Fuel mindestens 2) ist der nächste Arbeitstag am Folgetag, außer am Freitag (drei Tage später) und am Samstag (zwei Tage später); das Ergebnis ist ein gültiges Datum ab 2000. -/
-theorem schritt_montagBisFreitag (d : Datum) (hd : d.gueltig = true) (h2 : 2000 ≤ d.jahr) (n : Nat) :
+/-- **Ein Arbeitstagschritt im Betriebskalender Montag bis Freitag:** Von einem Tag aus (Fuel mindestens 2) ist der nächste Arbeitstag am Folgetag, außer am Freitag (drei Tage später) und am Samstag (zwei Tage später); das Ergebnis ist ein gültiges Datum ab 1600. -/
+theorem schritt_montagBisFreitag (d : Datum) (hd : d.gueltig = true) (h2 : 1600 ≤ d.jahr) (n : Nat) :
     (naechsterArbeitstag montagBisFreitag d (n + 2)).gueltig = true ∧
-    2000 ≤ (naechsterArbeitstag montagBisFreitag d (n + 2)).jahr ∧
+    1600 ≤ (naechsterArbeitstag montagBisFreitag d (n + 2)).jahr ∧
     (naechsterArbeitstag montagBisFreitag d (n + 2)).toTag =
       d.toTag + sw (wtNr d.toTag) := by
   have g1 := folgetag_gueltig d hd
@@ -489,7 +489,7 @@ theorem drei_schritte (x : Nat) :
     decide
 
 /-- **Die Beratungsfrist der Entlassung (§ 106 Abs 1 ArbVG) im Betriebskalender Montag bis Freitag:** Der dritte Arbeitstag nach der Verständigung liegt drei Tage danach (Verständigung Montag, Dienstag oder Sonntag), vier Tage danach (Samstag) oder fünf Tage danach (Mittwoch, Donnerstag, Freitag); also nie weniger als drei und nie mehr als fünf Kalendertage. **Anwendung** der Rechtsprechung zum Arbeitstag (RS0111403) auf § 106 Abs 1 (Analogie, siehe `Kuendigungsverfahren`): Der Betriebskalender ist ein Beispiel. -/
-theorem dritterArbeitstag_montagBisFreitag (v : Datum) (hv : v.gueltig = true) (h2 : 2000 ≤ v.jahr) :
+theorem dritterArbeitstag_montagBisFreitag (v : Datum) (hv : v.gueltig = true) (h2 : 1600 ≤ v.jahr) :
     (dritterArbeitstag montagBisFreitag v).toTag =
       v.toTag + (if wtNr v.toTag = 5 then 4 else if wtNr v.toTag = 0 ∨ wtNr v.toTag = 1 ∨ wtNr v.toTag = 6 then 3 else 5) := by
   unfold dritterArbeitstag
@@ -563,7 +563,7 @@ example : kuendigungAusgesprochen kalender2026 .betriebsratBesteht (.am ⟨2026,
 
 /-- Beispiel zu `anfechtung_zwei_wochen`: Zugang am 2. 3. 2026 bei Zustimmung des Betriebsrats: ein Fristende zwischen 14 und 28 Tagen danach (hier der 16. 3. 2026). -/
 example : ∃ e, anfechtungsfrist kalender2026 .betriebsratBesteht .arbeitnehmer .zustimmung false ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = .bis e ∧
-      Datum.toTag ⟨2026, 3, 2⟩ + 14 ≤ e.toTag ∧ e.toTag ≤ Datum.toTag ⟨2026, 3, 2⟩ + 14 + 14 ∧ e.gueltig = true ∧ 2000 ≤ e.jahr := by
+      Datum.toTag ⟨2026, 3, 2⟩ + 14 ≤ e.toTag ∧ e.toTag ≤ Datum.toTag ⟨2026, 3, 2⟩ + 14 + 14 ∧ e.gueltig = true ∧ 1600 ≤ e.jahr := by
   have := anfechtung_zwei_wochen kalender2026 .betriebsratBesteht (Or.inl rfl) .zustimmung (by intro _; decide) false ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (by decide)
   exact this
 

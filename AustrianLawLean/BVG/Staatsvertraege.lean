@@ -200,9 +200,9 @@ theorem geltungstag_beispiele :
 
 /-- Dieselbe Regel wie bei Bundesgesetzen (Art 49 Abs 1): Der Tageszähler des ersten Geltungstages ist der
     des Art 49 (`Gesetzgebung.ersterGeltungstag`). -/
-theorem geltungstag_wie_art49 (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+theorem geltungstag_wie_art49 (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     (ersterGeltungstag d none).toTag = Gesetzgebung.ersterGeltungstag d.toTag none := by
-  simp [ersterGeltungstag, Gesetzgebung.ersterGeltungstag, Datum.toTag_folgetag d hd h2000]
+  simp [ersterGeltungstag, Gesetzgebung.ersterGeltungstag, Datum.toTag_folgetag d hd h1600]
 
 /-! ## Genehmigung von Staatsverträgen (Art 50) -/
 

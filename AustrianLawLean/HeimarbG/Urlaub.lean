@@ -191,10 +191,10 @@ theorem heimarb_ablauf_grenzen :
     Sätze von `LAG.Urlaub` über die Frist (`LAG.Urlaub.ablauf_tage`, `LAG.Urlaub.abgelaufen_bleibt`) auch hier. -/
 theorem ablauf_wie_lag (ende stichtag : Datum) : rechnerischAbgelaufen ende stichtag = LAG.Urlaub.rechnerischAbgelaufen ende stichtag 0 := rfl
 
-/-- Befund (§ 21 Abs 5, allgemein): Für jedes gültige Ende des Beschäftigungsjahres und jeden gültigen Stichtag, beide ab 2000: Höchstens 730 Tage danach ist der Anspruch nie verjährt,
+/-- Befund (§ 21 Abs 5, allgemein): Für jedes gültige Ende des Beschäftigungsjahres und jeden gültigen Stichtag, beide ab 1600: Höchstens 730 Tage danach ist der Anspruch nie verjährt,
     ab dem 732. Tag danach immer (über `LAG.Urlaub.ablauf_tage`, Annahme 4). -/
-theorem heimarb_ablauf_tage (ende stichtag : Datum) (he : ende.gueltig = true) (he2 : 2000 ≤ ende.jahr)
-    (hs : stichtag.gueltig = true) (hs2 : 2000 ≤ stichtag.jahr) :
+theorem heimarb_ablauf_tage (ende stichtag : Datum) (he : ende.gueltig = true) (he2 : 1600 ≤ ende.jahr)
+    (hs : stichtag.gueltig = true) (hs2 : 1600 ≤ stichtag.jahr) :
     (Datum.toTag stichtag ≤ Datum.toTag ende + 730 → rechnerischAbgelaufen ende stichtag = false) ∧
     (Datum.toTag ende + 732 ≤ Datum.toTag stichtag → rechnerischAbgelaufen ende stichtag = true) :=
   LAG.Urlaub.ablauf_tage ende stichtag he he2 hs hs2

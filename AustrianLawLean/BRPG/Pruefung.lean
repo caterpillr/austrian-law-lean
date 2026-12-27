@@ -399,13 +399,13 @@ theorem wiederholung_zulaessig_grenze :
     wiederholungZulaessig ⟨2026, 12, 31⟩ ⟨2027, 2, 28⟩ = false := by decide
 
 /-- **Der früheste Wiederholungstag liegt 60 bis 63 Tage nach der negativen Beurteilung.** Für jedes gültige Datum
-    ab 2000 (die Zwei-Monats-Frist ist 59 bis 62 Tage lang, `Datum.monate_laenge`; dazu der Tag nach Fristende). -/
-theorem wiederholung_abstand (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+    ab 1600 (die Zwei-Monats-Frist ist 59 bis 62 Tage lang, `Datum.monate_laenge`; dazu der Tag nach Fristende). -/
+theorem wiederholung_abstand (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     Datum.toTag d + 60 ≤ Datum.toTag (fruehesteWiederholung d) ∧
     Datum.toTag (fruehesteWiederholung d) ≤ Datum.toTag d + 63 := by
-  have hl := Datum.monate_laenge d 2 hd h2000
+  have hl := Datum.monate_laenge d 2 hd h1600
   have hk := Datum.plusMonate_klemmt d 2 hd
-  have hj : 2000 ≤ (Datum.plusMonate d 2).jahr := by
+  have hj : 1600 ≤ (Datum.plusMonate d 2).jahr := by
     simp only [Datum.plusMonate]
     omega
   have hf := Datum.toTag_folgetag (Datum.plusMonate d 2) hk.1 hj

@@ -62,14 +62,14 @@ des Wortlauts mit der allgemeinen Verschiebung nach. Die Sätze dieses Moduls si
   `ohne_belehrung_nie_verfristet` in `Beendigung` setzt deshalb ausdrücklich `erloschen r = .nein` voraus. Annahme des Modells: Schein samt Belehrung und
   die Informationen nach Abs 2 sind getrennte Eingaben, die einzeln fehlen können (`informationenVollstaendig = none` bei gesetztem `scheinMitBelehrung`);
   ob das im Gesetz so vorkommt (Abs 2 Z 1 und 4 sind Teil von Schein und Belehrung, Z 2 und 3 nicht), sagt das Modell nicht.
-* **Nach § 8 Abs 3 Satz 1 (im Modell) trägt der Abs 3 nie eine Kündigung des Verbrauchers zu einem Termin vor dem dritten Jahrestag** (`verbraucher_termin_nicht_vor_drei_jahren`): gilt für jeden gültigen Beginn ab 2000. Andere Kündigungsrechte (§ 96, Sonderkündigungsrechte, Vereinbarung) sind nicht geprüft. Dass der dritte Jahrestag selbst möglich ist, zeigt nur das Beispiel (Beginn 1. 3. 2026), kein ∀-Satz.
+* **Nach § 8 Abs 3 Satz 1 (im Modell) trägt der Abs 3 nie eine Kündigung des Verbrauchers zu einem Termin vor dem dritten Jahrestag** (`verbraucher_termin_nicht_vor_drei_jahren`): gilt für jeden gültigen Beginn ab 1600. Andere Kündigungsrechte (§ 96, Sonderkündigungsrechte, Vereinbarung) sind nicht geprüft. Dass der dritte Jahrestag selbst möglich ist, zeigt nur das Beispiel (Beginn 1. 3. 2026), kein ∀-Satz.
 
 **Zählweise der Rücktrittsfrist (Annahme):** § 5c Abs 2 sagt: „Die Frist für die Ausübung des Rücktrittsrechts beginnt mit dem Tag, an dem der Versicherungsvertrag zustande gekommen ist“. Nach § 902 Abs 1 ABGB (`NOR12018626`) ist eine Frist
 „vorbehaltlich anderer Festsetzung“ so zu berechnen, dass bei einer nach Tagen bestimmten Frist der Tag nicht mitgezählt wird, in den das Ereignis fällt; ‚beginnt mit dem Tag‘ kann den Beginntag mitzählen (dann wäre der letzte Tag der 14. Tag einschließlich des
 Beginntags, also `b + 13`, bei der Lebensversicherung `b + 29`). Das Modell folgt `Beendigung` (Annahme 1: Beginntag nicht mitgezählt, als Rechenregel, nicht geprüft; keine Entscheidung dazu). `rechtzeitig_am_letzten_tag` und
 `verfristet_am_tag_danach` sagen also, wo der letzte Tag **im Modell** liegt, nicht, wo das Gesetz ihn setzt. Ein Ende auf einem freien Tag rückt nach `Beendigung` (Annahme 1) auf den nächsten Werktag.
 
-**Annahmen:** Wie `Beendigung` (einschließlich: keine abweichende Vereinbarung), insbesondere die Lesart zu § 8 Abs 3: „Ende des dritten Jahres“ ist der dritte Jahrestag des Beginns. Die Erklärung einen Monat vor dem Termin ist eine zurückberechnete Frist (offen zwischen dem rechnerisch letzten Tag und dem vorangehenden Werktag); das vorwärts laufende Ende (§ 96 Abs 2 Satz 1) wird verschoben; Daten gültig und ab dem Jahr 2000, soweit eine Voraussetzung `gueltig` und `2000 ≤ jahr` im Satz steht.
+**Annahmen:** Wie `Beendigung` (einschließlich: keine abweichende Vereinbarung), insbesondere die Lesart zu § 8 Abs 3: „Ende des dritten Jahres“ ist der dritte Jahrestag des Beginns. Die Erklärung einen Monat vor dem Termin ist eine zurückberechnete Frist (offen zwischen dem rechnerisch letzten Tag und dem vorangehenden Werktag); das vorwärts laufende Ende (§ 96 Abs 2 Satz 1) wird verschoben; Daten gültig und ab dem Jahr 1600, soweit eine Voraussetzung `gueltig` und `1600 ≤ jahr` im Satz steht.
 
 ## Nicht modelliert
 
@@ -381,10 +381,10 @@ theorem verbraucherKuendigung_gdw (v : Bool) (l : Nat) (beginn termin erkl : Dat
   · rintro ⟨hv, hl, ⟨n, hn, h2⟩, he⟩
     exact ⟨⟨⟨hv, hl⟩, n, hn, by omega, h2⟩, he⟩
 
-/-- Für jeden Beginn (gültiges Datum ab 2000) ist eine nach der Prüfung des § 8 Abs 3 Satz 1 (`verbraucherKuendigungZulaessig`) nicht verneinte Kündigung des Verbrauchers nie zu einem Termin vor dem dritten Jahrestag möglich
+/-- Für jeden Beginn (gültiges Datum ab 1600) ist eine nach der Prüfung des § 8 Abs 3 Satz 1 (`verbraucherKuendigungZulaessig`) nicht verneinte Kündigung des Verbrauchers nie zu einem Termin vor dem dritten Jahrestag möglich
     (andere Kündigungsrechte sind nicht geprüft): der Termin liegt nicht vor dem Ende der ersten 36 Monate. Ersetzt die vier Termine eines Vertrags in `verbraucher_nicht_vor_drei_jahren`. -/
 theorem verbraucher_termin_nicht_vor_drei_jahren (v : Bool) (l : Nat) (beginn termin erkl : Datum) (k : Fristkalender)
-    (hb : beginn.gueltig = true) (h2000 : 2000 ≤ beginn.jahr)
+    (hb : beginn.gueltig = true) (h1600 : 1600 ≤ beginn.jahr)
     (h : verbraucherKuendigungZulaessig v l beginn termin erkl k ≠ .nein) :
     (plusMonate beginn 36).toTag ≤ termin.toTag := by
   have hj : (v && decide (36 < l) && (List.range 100).any (fun n =>
@@ -397,7 +397,7 @@ theorem verbraucher_termin_nicht_vor_drei_jahren (v : Bool) (l : Nat) (beginn te
   simp only [Bool.and_eq_true, decide_eq_true_eq, List.any_eq_true, List.mem_range] at hj
   obtain ⟨_, n, _, _, hn⟩ := hj
   rw [← hn]
-  exact Grundlagen.Datum.plusMonate_mono_monate beginn 36 (12 * (n + 3)) hb h2000 (by tag_omega)
+  exact Grundlagen.Datum.plusMonate_mono_monate beginn 36 (12 * (n + 3)) hb h1600 (by tag_omega)
 
 /-- Wer früher erklärt, bleibt zulässig: Ist die Kündigung mit der Erklärung `e` sicher zulässig und liegt `e'` nicht nach `e`, ist sie
     es auch mit `e'`. -/
@@ -463,12 +463,12 @@ theorem terminVNZulaessig_grenze (periodenende : Tag) :
     terminVNZulaessig periodenende periodenende = true ∧ terminVNZulaessig (periodenende + 1) periodenende = false := by
   simp [terminVNZulaessig]
 
-/-- Für jede Erklärung der Kündigung durch den Versicherer (gültiges Datum ab 2000) liegt der Tag, den `fruehesteWirkungVersicherer` liefert, 28 bis 31 Tage
+/-- Für jede Erklärung der Kündigung durch den Versicherer (gültiges Datum ab 1600) liegt der Tag, den `fruehesteWirkungVersicherer` liefert, 28 bis 31 Tage
     nach der Erklärung (§ 96 Abs 2 Satz 2: „Kündigungsfrist von einem Monat“; rechnerisches Ende der Frist, ohne Verschiebung). Ob die Kündigung an diesem
     Tag oder erst am Folgetag wirkt, lässt der Wortlaut offen; der Satz sagt nur, wo das rechnerische Fristende liegt. -/
-theorem wirkung_versicherer_28_bis_31 (erkl : Datum) (hd : erkl.gueltig = true) (h2000 : 2000 ≤ erkl.jahr) :
+theorem wirkung_versicherer_28_bis_31 (erkl : Datum) (hd : erkl.gueltig = true) (h1600 : 1600 ≤ erkl.jahr) :
     erkl.toTag + 28 ≤ fruehesteWirkungVersicherer erkl ∧ fruehesteWirkungVersicherer erkl ≤ erkl.toTag + 31 :=
-  Grundlagen.Datum.monatsfrist_laenge erkl hd h2000
+  Grundlagen.Datum.monatsfrist_laenge erkl hd h1600
 
 /-- Beispiel: Erklärung am 20. März 2026: Wirkung am 20. April 2026, 31 Tage danach; Erklärung am 31. Jänner 2027: 28. Februar 2027, 28 Tage danach (beide Grenzen). -/
 example :

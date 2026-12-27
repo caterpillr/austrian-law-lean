@@ -103,7 +103,7 @@ open AustrianLawLean.Grundlagen (Uhrzeit)
 
 /-! ## Zeit der Vollstreckungshandlung (§ 9) -/
 
-/-- Ein Zeitpunkt: Tag (Zählung ab dem 1. Jänner 2000) und Uhrzeit. -/
+/-- Ein Zeitpunkt: Tag (Tageszahl wie `AVG.Fristen.Tag`) und Uhrzeit. -/
 structure Zeitpunkt where
   tag : Tag
   uhrzeit : Uhrzeit
