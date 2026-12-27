@@ -25,24 +25,24 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 
 ## Geltungsbeginn
 
-Die gelesenen Fassungen stehen im RIS ab 1. Jänner 2014 (ältere sind dort nicht geführt). Für frühere Tage antworten die Funktionen
-mit `none`. Die Anmeldefrist des § 4 lief am 31. Dezember 1948 ab; ob § 4 damals gleich lautete, ist nicht geprüft.
+Die gelesenen Fassungen stehen im RIS ab 1. Jänner 2014 (ältere sind dort nicht geführt). Die Funktionen mit einem Tag antworten für
+frühere Tage mit `none`; die anderen (§§ 3 Abs 2, 4, 6, 7 Abs 3) kennen keinen Tag und geben nur den gelesenen Wortlaut wieder. Die Anmeldefrist des § 4 lief am 31. Dezember 1948 ab; ob § 4 damals gleich lautete, ist nicht geprüft.
 
 ## Lesarten
 
 * **§ 1 Abs 5:** Die Ausnahmen nehmen den ganzen Sachverhalt aus dem Gesetz; dann gibt `darfEntnehmen` ‚nicht anwendbar‘ und
   sagt nichts darüber, ob die Entnahme nach anderem Recht erlaubt ist.
-* **§ 4 Abs 1, 30 Jahre:** Wer am Tag nach dem 30. Jahrestag rückwärts begonnen hat (bei Anmeldung am 31. Dezember 1948 am
-  1. Jänner 1919), hat je nach Zählweise 30 volle Jahre oder nicht: offen. Die Vermutung ist widerlegbar; fehlt sie, ist über das
+* **§ 4 Abs 1, 30 Jahre:** Bei Anmeldung am 31. Dezember 1948 genügt ein Beginn am 31. Dezember 1918. Bei einem Beginn am
+  1. Jänner 1919 hängt es von der Zählweise ab, ob 30 volle Jahre erreicht sind: offen. Die Vermutung ist widerlegbar; fehlt sie, ist über das
   Recht nichts gesagt.
 * **§ 7 Abs 4 und 5:** Für den zur Verlandung bestimmten Altarm sagt der Text nichts: nicht geregelt.
 
 ## Rechtsprechung
 
 Abfragen am 27. Dezember 2026 (VwGH, Justiz, VfGH, LVwG, Norm ‚FischereiG Wr‘ und ‚Wiener Fischereigesetz‘, Rechtssätze und
-Entscheidungstexte): zu diesen Bestimmungen kein Rechtssatz. Einziger Treffer: LVwG Niederösterreich LVwG-AV-555/001-2015 vom
-16. Februar 2016 (ECLI:AT:LVWGNI:2016:LVwG.AV.555.001.2015), der §§ 9 und 10 in einer Gebührensache wiedergibt, ohne sie zu
-entscheiden.
+Entscheidungstexte): Einziger Treffer: LVwG Niederösterreich LVwG-AV-555/001-2015 vom 16. Februar 2016
+(ECLI:AT:LVWGNI:2016:LVwG.AV.555.001.2015), Entscheidung und Rechtssatz in einer Gebührensache; der Rechtssatz betrifft § 78 AVG,
+die Entscheidung gibt §§ 9 und 10 wieder, ohne sie auszulegen. Zu den Bestimmungen dieses Moduls kein Treffer.
 
 ## Befunde
 
@@ -101,7 +101,8 @@ def ausgenommen (tag : Datum) (fall : Ausnahmefall) : Option Wertung :=
 
 /-- Ausgang der Frage nach der Entnahme. -/
 inductive Entnahme where
-  | erlaubt
+  /-- § 1 Abs 3 steht nicht entgegen; er nennt nur eine notwendige Bedingung (Abs 4 lässt Ausnahmen durch Verordnung zu). -/
+  | nichtEntgegen
   | verboten
   /-- Das Gesetz ist nicht anwendbar (Abs 5); es sagt dazu nichts. -/
   | nichtAnwendbar
@@ -114,7 +115,7 @@ Fischereiausübungsberechtigte selbst oder wer seine Erlaubnis hat.
 @key p1/abs3 -/
 def darfEntnehmen (tag : Datum) (ausuebungsberechtigt mitErlaubnis : Bool) (fall : Ausnahmefall) : Option Entnahme :=
   (ausgenommen tag fall).map fun a =>
-    if ausuebungsberechtigt || mitErlaubnis then (if a = ja then .nichtAnwendbar else .erlaubt)
+    if ausuebungsberechtigt || mitErlaubnis then (if a = ja then .nichtAnwendbar else .nichtEntgegen)
     else match a with
       | ja => .nichtAnwendbar
       | nein => .verboten
@@ -123,8 +124,8 @@ def darfEntnehmen (tag : Datum) (ausuebungsberechtigt mitErlaubnis : Bool) (fall
 /-- Die Entnahme ohne Erlaubnis ist verboten; bei der angekündigten Untersuchung der Naturschutzbehörde gilt das Gesetz nicht, bei
 Pflegemaßnahmen nur für Pflanzen. -/
 example : darfEntnehmen ⟨2026, 6, 1⟩ false false .keiner = some .verboten ∧
-    darfEntnehmen ⟨2026, 6, 1⟩ false true .keiner = some .erlaubt ∧
-    darfEntnehmen ⟨2026, 6, 1⟩ true false .keiner = some .erlaubt ∧
+    darfEntnehmen ⟨2026, 6, 1⟩ false true .keiner = some .nichtEntgegen ∧
+    darfEntnehmen ⟨2026, 6, 1⟩ true false .keiner = some .nichtEntgegen ∧
     darfEntnehmen ⟨2026, 6, 1⟩ false false (.untersuchung true ja true) = some .nichtAnwendbar ∧
     darfEntnehmen ⟨2026, 6, 1⟩ false false (.untersuchung true ja false) = some .verboten ∧
     darfEntnehmen ⟨2026, 6, 1⟩ false false (.untersuchung false ja true) = some .verboten ∧

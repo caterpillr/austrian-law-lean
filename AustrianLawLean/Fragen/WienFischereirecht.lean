@@ -37,7 +37,7 @@ keine Teichwirtschaft)? **Antwort:** Nein. Das darf nur der Fischereiausübungsb
 theorem frage_muscheln : darfEntnehmen ⟨2026, 6, 1⟩ false false .keiner = some .verboten := by decide +kernel
 
 open AustrianLawLean.WrFischG.Revierbildung in
-/-- **Frage:** Kommt Ihr Gartenteich in Wien in ein Fischereirevier? **Antwort:** Nein. Künstliche Wasseransammlungen werden nicht
+/-- **Frage:** Kommt Ihr künstlich angelegter Gartenteich in Wien in ein Fischereirevier? **Antwort:** Nein. Künstliche Wasseransammlungen werden nicht
 einbezogen. -/
 theorem frage_gartenteich : einbeziehung ⟨2026, 6, 1⟩ .kuenstlicheAnsammlung nein = some .nicht := by decide +kernel
 
@@ -48,16 +48,16 @@ theorem frage_widerruf : befugt ⟨2026, 6, 1⟩ .eigenrevier (.widerruf 144) ja
 
 open AustrianLawLean.WrFischG.Bewirtschafter in
 /-- **Frage:** Sie bekommen in Wien den Zuschlag für ein Pachtrevier und werden am 7. April 2026 aufgefordert, die Pachtbedingungen
-zu unterschreiben. Sie bringen sie bis 5. Mai nicht. Legt der Magistrat die Bedingungen selbst fest? **Antwort:** Ja, ab dem
+zu unterschreiben. Sie geben sie bis 5. Mai weder ab noch zur Post. Legt der Magistrat die Bedingungen selbst fest? **Antwort:** Ja, ab dem
 6. Mai 2026 legt er Bedingungen, Pachtzins und Fälligkeit fest. -/
 theorem frage_pachtbedingungen :
     magistratLegtFest AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2026, 4, 7⟩ none ⟨2026, 5, 6⟩ = some ja ∧
     magistratLegtFest AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2026, 4, 7⟩ none ⟨2026, 5, 5⟩ = some nein := by decide +kernel
 
 open AustrianLawLean.WrFischG.Uebergang in
-/-- **Frage:** Sie hatten 2019 eine Wiener Fischerkarte und beantragen 2027 wieder eine. Ersparen Sie sich deshalb den
-Eignungsnachweis? **Antwort:** Nein, nicht auf diesem Weg: Diese Übergangsregel ist seit 14. Dezember 2024 außer Kraft. Andere
-Nachweise (Prüfung, gleichwertige Prüfung oder Berufsausbildung) sind nicht geprüft. -/
+/-- **Frage:** Sie hatten 2019 eine Wiener Fischerkarte. Können Sie sich 2027 noch auf die Übergangsregel des § 28a Abs 3 berufen,
+damit diese Karte den Eignungsnachweis ersetzt? **Antwort:** Nein. Die Regel ist seit 14. Dezember 2024 außer Kraft. Ob Sie
+überhaupt eine Prüfung brauchen, ist damit nicht beantwortet: § 28a Abs 2 verlangt sie bei der erstmaligen Bewerbung. -/
 theorem frage_alte_karte : karteErsetztNachweis ⟨2027, 3, 1⟩ ⟨2019, 3, 1⟩ = some nein := by decide +kernel
 
 open AustrianLawLean.WrFischG.Uebergang in

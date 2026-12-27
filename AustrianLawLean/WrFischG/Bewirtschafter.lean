@@ -25,14 +25,16 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 
 ## Geltungsbeginn
 
-§ 15 in dieser Fassung gilt seit 16. April 2014; davor gab es die Pflicht zur Vorlage binnen vier Wochen nicht. §§ 23 und 25
+§ 15 in dieser Fassung gilt seit 16. April 2014; davor gab es die Pflicht zur Vorlage binnen vier Wochen nicht (Abs 1 Satz 1 und 2
+lauteten gleich, `vergabeVorgabenEingehalten` antwortet daher ab 1. Jänner 2014). §§ 23 und 25
 stehen im RIS ab 1. Jänner 2014. § 24 gilt seit 16. April 2014; davor verwies Abs 2 auf „§§ 21 und 22“ statt auf § 21, sonst war
 der Text gleich, darum antworten die Funktionen zu § 24 ab 1. Jänner 2014.
 
 ## Lesarten
 
 * **§ 15 Abs 1, Vorlagefrist:** vier Wochen nach der Aufforderung, § 32 AVG, ein freier Tag am Ende verschiebt auf den nächsten
-  Werktag (§ 33 Abs 2 AVG).
+  Werktag (§ 33 Abs 2 AVG). Der Tag der Vorlage ist der Tag, der für die Frist zählt: die persönliche Abgabe oder, wenn § 33 Abs 3 AVG
+  auf diese Vorlage anzuwenden ist, die Übergabe an den Zustelldienst.
 * **§ 15 Abs 1 Satz 1:** „in der Regel ohne Sonderung“: Eine Sonderung der Fischereizweige ist nicht ausgeschlossen, aber auch nicht
   als zulässig entschieden (offen).
 * **§ 24 Abs 1, „mit Schluß eines jeden Kalenderjahres“:** der 31. Dezember oder das frühere Ende der Tätigkeit; ob ein freier Tag
@@ -78,7 +80,7 @@ def giltAb15 : Datum := ⟨2014, 4, 16⟩
 
 @key p15/abs1/satz1 -/
 def vergabeVorgabenEingehalten (tag : Datum) (ausgeschrieben ungeteilt ohneSonderung : Bool) : Option Wertung :=
-  if Datum.lt tag giltAb15 then none else
+  if Datum.lt tag giltAb then none else
     some (und (ofBool (ausgeschrieben && ungeteilt)) (if ohneSonderung then ja else offen))
 
 example : vergabeVorgabenEingehalten ⟨2026, 1, 1⟩ true true true = some ja ∧
@@ -86,7 +88,7 @@ example : vergabeVorgabenEingehalten ⟨2026, 1, 1⟩ true true true = some ja �
     vergabeVorgabenEingehalten ⟨2026, 1, 1⟩ true false true = some nein ∧
     vergabeVorgabenEingehalten ⟨2026, 1, 1⟩ true true false = some offen ∧
     vergabeVorgabenEingehalten ⟨2026, 1, 1⟩ false true false = some nein ∧
-    vergabeVorgabenEingehalten ⟨2014, 4, 15⟩ true true true = none := by decide +kernel
+    vergabeVorgabenEingehalten ⟨2013, 12, 31⟩ true true true = none := by decide +kernel
 
 /-- § 15 Abs 1 Satz 3: letzter Tag für die Vorlage der gefertigten Pachtbedingungen.
 
@@ -96,7 +98,7 @@ def vorlageEnde (k : Fristkalender) (aufforderung : Datum) : Option Ende :=
   else some (Regel.avg33.ende k (Datum.toTag (Datum.plusTage aufforderung 28)))
 
 /-- § 15 Abs 1 Satz 5: Hat der Magistrat am Tag `heute` Bedingungen, Pachtzins und Fälligkeitstermin festzulegen? `vorlage` ist der
-Tag, an dem sie vorgelegt wurden (`none`: noch nicht). `none` als Ergebnis auch, wenn `heute` vor der Aufforderung liegt.
+Tag der Vorlage, der für die Frist zählt (§ 33 Abs 3 AVG: Übergabe an den Zustelldienst; `none`: noch nicht). `none` als Ergebnis auch, wenn `heute` vor der Aufforderung liegt.
 
 @key p15/abs1/satz5 -/
 def magistratLegtFest (k : Fristkalender) (aufforderung : Datum) (vorlage : Option Datum) (heute : Datum) : Option Wertung :=
@@ -155,17 +157,19 @@ example : vorschuss ⟨2026, 1, 1⟩ 100000 30000 20000 10000 = some 40000 ∧ v
   decide +kernel
 
 /-- § 24 Abs 1 Satz 2: spätester Tag für die Abrechnung des Jahres `jahr`: Jahresschluss oder früheres Ende der Tätigkeit.
+`none` auch, wenn die Tätigkeit schon in einem früheren Jahr geendet hat.
 
 @key p24/abs1/satz2 -/
 def abrechnungSpaetestens (jahr : Nat) (taetigkeitsEnde : Option Datum) : Option Datum :=
-  if jahr < 2014 then none else
+  if jahr < 2014 || taetigkeitsEnde.any (fun e => decide (e.jahr < jahr)) then none else
     some (match taetigkeitsEnde with
       | some e => if e.jahr = jahr && Datum.lt e ⟨jahr, 12, 31⟩ then e else ⟨jahr, 12, 31⟩
       | none => ⟨jahr, 12, 31⟩)
 
 example : abrechnungSpaetestens 2026 none = some ⟨2026, 12, 31⟩ ∧
     abrechnungSpaetestens 2026 (some ⟨2026, 5, 31⟩) = some ⟨2026, 5, 31⟩ ∧
-    abrechnungSpaetestens 2026 (some ⟨2027, 5, 31⟩) = some ⟨2026, 12, 31⟩ ∧ abrechnungSpaetestens 2013 none = none := by decide +kernel
+    abrechnungSpaetestens 2026 (some ⟨2027, 5, 31⟩) = some ⟨2026, 12, 31⟩ ∧ abrechnungSpaetestens 2013 none = none ∧
+    abrechnungSpaetestens 2026 (some ⟨2025, 5, 31⟩) = none := by decide +kernel
 
 /-- § 24 Abs 1 Satz 3: Die Abrechnung liegt zwei Wochen zur Einsicht auf; rechnerisch letzter Tag.
 
