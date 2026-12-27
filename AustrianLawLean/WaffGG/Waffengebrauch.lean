@@ -39,7 +39,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach den §§ 2 bis 14 W
 * **Schonend heißt** nach der Regierungsvorlage zum Beispiel, mit dem Einsatzstock möglichst auf die Arme und nicht auf den Kopf zu schlagen und bei der Verfolgung eines Autos zuerst auf die Reifen zu schießen.
 * **Andere Einsätze der Waffe:** Schießübungen und der Gnadenschuss für ein schwer verletztes Tier fallen nach der Regierungsvorlage nicht unter das Gesetz.
 * **Wie es damals aussah:** Es zählt, was den Polizisten im Einsatz geeignet scheinen durfte (§§ 4 und 5), nicht das Wissen von später.
-* **Beschwerde:** Gegen einen Waffeneinsatz kann man sich binnen sechs Wochen beim Landesverwaltungsgericht beschweren (§ 88 SPG, `VwGVG.Beschwerde`). Ersatz für Unbeteiligte: `PolBEG.Anspruch`.
+* **Beschwerde:** Gegen einen Waffeneinsatz kann man sich binnen sechs Wochen beim Landesverwaltungsgericht beschweren (§ 88 SPG, `VwGVG.Beschwerde`). Handelt die Polizei auf Anordnung der Staatsanwaltschaft, gelten die Beschwerde gegen die gerichtliche Bewilligung (14 Tage, § 88 StPO) und der Einspruch (sechs Wochen, § 106 StPO). Ersatz für Unbeteiligte: `PolBEG.Anspruch`.
 
 ## Zeitlicher Bereich
 

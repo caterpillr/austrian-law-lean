@@ -1,3 +1,5 @@
+import AustrianLawLean.StPO.Beschluesse
+import AustrianLawLean.StPO.EinspruchRechtsverletzung
 import AustrianLawLean.VwGVG.Beschwerde
 import AustrianLawLean.WaffGG.HundUndEinheit
 
@@ -72,9 +74,11 @@ theorem frage_wasserwerfer :
   decide
 
 open VwGVG.Beschwerde in
-/-- **Frage:** Die Polizei hat mich mit Pfefferspray besprüht. Wie lange kann ich mich beschweren? **Antwort:** Sechs Wochen, beim Landesverwaltungsgericht. In Österreich beginnt die Frist, wenn Sie von dem Einsatz wissen; konnten Sie sich wegen des Einsatzes nicht beschweren, etwa weil Sie festgehalten wurden, erst danach. Das Gericht prüft, ob der Einsatz rechtmäßig war. Schadenersatz gibt es dort nicht, das ist ein eigenes Verfahren. -/
+/-- **Frage:** Die Polizei hat mich mit Pfefferspray besprüht. Wie lange kann ich mich beschweren? **Antwort:** Sechs Wochen, beim Landesverwaltungsgericht, wenn die Polizei nicht auf Anordnung der Staatsanwaltschaft gehandelt hat. In Österreich beginnt die Frist, wenn Sie von dem Einsatz wissen; konnten Sie sich wegen des Einsatzes nicht beschweren, etwa weil Sie festgehalten wurden, erst danach. Bei einer Anordnung der Staatsanwaltschaft, etwa einem Haftbefehl, wenden Sie sich an diese: mit einer Beschwerde gegen die gerichtliche Bewilligung binnen 14 Tagen, mit einem Einspruch gegen das Vorgehen binnen sechs Wochen. Das Landesverwaltungsgericht prüft, ob der Einsatz rechtmäßig war. Schadenersatz gibt es dort nicht, das ist ein eigenes Verfahren. -/
 theorem frage_waffeneinsatz_beschwerde :
-    beschwerdefristWochen .zwangsgewalt = 6 ∧ fristbeginn (.z3 (some 3) .keine) = some 3 ∧ fristbeginn (.z3 (some 3) .besteht) = none ∧ fristbeginn (.z3 (some 3) (.weggefallen 8)) = some 8 := by
-  decide
+    beschwerdefristWochen .zwangsgewalt = 6 ∧ fristbeginn (.z3 (some 3) .keine) = some 3 ∧ fristbeginn (.z3 (some 3) .besteht) = none ∧ fristbeginn (.z3 (some 3) (.weggefallen 8)) = some 8 ∧
+    (let tag := AVG.Fristen.tagNr 2026 12 4
+     StPO.Beschluesse.beschwerdefristEnde Grundlagen.Fristende.argKalender tag = tag + 14 ∧ StPO.EinspruchRechtsverletzung.einspruchsfristEnde Grundlagen.Fristende.argKalender tag = tag + 42) := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.PolizeiWaffen
