@@ -61,11 +61,11 @@ theorem mia_freifahrt :
 
 /-- Eine freie Teilstrecke nimmt dem Lehrling alles, der Schülerin nur diesen Teil. -/
 theorem paul_teilstrecke :
-    Lehrlingsfahrten.anspruch Lehrlingsfahrten.muster ⟨23000, true⟩ = false ∧ Lehrlingsfahrten.anspruch Lehrlingsfahrten.muster ⟨23000, false⟩ = true ∧
+    Lehrlingsfahrten.anspruch Lehrlingsfahrten.muster ⟨23000, true, false⟩ = false ∧ Lehrlingsfahrten.anspruch Lehrlingsfahrten.muster ⟨23000, false, false⟩ = true ∧
     Schulfahrtbeihilfe.monatlichCent ⟨2026, 11, 1⟩ { miasWeg with wegMeter := 23000, freiMeter := 4000 } 5 = some 4500 := by
   decide
 
 /-- Für ein verlorenes Schulbuch gibt es keinen Ersatz. -/
-theorem buch_verloren : Schulbuecher.Verbleib.verloren.ersatz = false := by decide
+theorem buch_verloren : Schulbuecher.notwendig .geeignetErklaert true (some .verloren) = false := by decide
 
 end AustrianLawLean.Faelle.SchulwegUndLehre

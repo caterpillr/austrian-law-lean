@@ -81,6 +81,7 @@ import AustrianLawLean.ASVG.Kindeseigenschaft
 import AustrianLawLean.BPraesWG.Wahlvorschlag
 import AustrianLawLean.EuWO.Wahlrecht
 import AustrianLawLean.FLAG.Auszahlung
+import AustrianLawLean.FLAG.Lehrlingsfahrten
 import AustrianLawLean.FLAG.Schuelerfreifahrt
 import AustrianLawLean.FLAG.Familienbeihilfe
 import AustrianLawLean.NAG.Titel
@@ -795,6 +796,12 @@ theorem nachgetragen_ab (z : Zeile) (h : istNachgetragen z = true) (n : Nat) : w
   · simp [StKJHG.JungeErwachsene.jungerErwachsener, TKJHG.JungeErwachsene.jungerErwachsener,
       KKJHG.JungeErwachsene.jungerErwachsener, WKJHG.JungeErwachsene.jungerErwachsener]
     omega
+
+/-- Zeile „24: Freifahrt endet“: Lehrlinge fahren noch bis zum Ende des Monats frei, in dem sie 24 werden. In der Schule zählt das Alter am Beginn des Schuljahres: Mit 23 gibt es die Bestätigung noch, mit 24 nicht mehr. -/
+theorem freifahrtEnde_lehrlinge_und_schule :
+    beginn .freifahrtEnde = .monatsende ∧ FLAG.Lehrlingsfahrten.bis24 ⟨2003, 5, 20⟩ 2027 5 = true ∧ FLAG.Lehrlingsfahrten.bis24 ⟨2003, 5, 20⟩ 2027 6 = false ∧
+    FLAG.Schuelerfreifahrt.bestaetigungMoeglich 23 = true ∧ FLAG.Schuelerfreifahrt.bestaetigungMoeglich 24 = false := by
+  decide
 
 /-- **Hauptsatz:** Jede Zeile, die nur vom Alter abhängt, wechselt genau an dem Alter, das die Tabelle nennt. -/
 theorem wirkt_ab (z : Zeile) (h : nurAlter z = true) (n : Nat) : wirkt z n = true ↔ alter z ≤ n := by

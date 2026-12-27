@@ -20,27 +20,29 @@ open FLAG
 
 /-- **Frage:** Ihre 19-jährige Tochter geht noch zur Schule, Sie bekommen aber keine Familienbeihilfe mehr. Fährt sie in Österreich weiter gratis zur Schule? **Antwort:** Nein. Ab 18 gibt es die Schülerfreifahrt nur, wenn für sie Familienbeihilfe bezogen wird. Vor dem 18. Geburtstag kommt es darauf bei Kindern mit österreichischer, EWR- oder Schweizer Staatsbürgerschaft nicht an. Alle anderen Kinder brauchen die Bestätigung des Finanzamts über die Beihilfe in jedem Alter. -/
 theorem frage_freifahrt_ab_18 :
-    let f := { Schuelerfreifahrt.muster with volljaehrig := true, alterSchuljahrBeginn := 19 }
+    let f := { Schuelerfreifahrt.muster with alterSchuljahrBeginn := 19 }
     Schuelerfreifahrt.voraussetzungen f ja = nein ∧ Schuelerfreifahrt.voraussetzungen { f with familienbeihilfe := true } ja = ja ∧ Schuelerfreifahrt.voraussetzungen Schuelerfreifahrt.muster ja = ja ∧
     Schuelerfreifahrt.voraussetzungen { Schuelerfreifahrt.muster with oesterreichEwrSchweiz := false } ja = nein := by
   decide
 
-/-- **Frage:** Kostet die Schülerfreifahrt in Österreich trotzdem etwas? **Antwort:** Ja, seit dem Schuljahr 2026/27 einen Eigenanteil von 29,60 Euro für das ganze Schuljahr. Ohne diese Zahlung bekommt Ihr Kind keinen Fahrausweis. Der Bund übernimmt den Rest nur auf Strecken, für die er einen Vertrag mit dem Verkehrsunternehmen hat. Karten, die auch in der Freizeit gelten, sind im FLAG nicht geregelt. -/
+/-- **Frage:** Kostet die Schülerfreifahrt in Österreich etwas? **Antwort:** Ja, seit dem Schuljahr 2026/27 einen Eigenanteil von 29,60 Euro für das ganze Schuljahr. Ohne diese Zahlung bekommt Ihr Kind keinen Fahrausweis. Der Bund übernimmt den Rest nur auf Strecken, für die er einen Vertrag mit dem Verkehrsunternehmen hat. Karten, die auch in der Freizeit gelten, sind im FLAG nicht geregelt. -/
 theorem frage_freifahrt_kosten :
     Schuelerfreifahrt.eigenanteilCent = 2960 ∧ Schuelerfreifahrt.voraussetzungen { Schuelerfreifahrt.muster with eigenanteilBezahlt := false } ja = nein ∧ Schuelerfreifahrt.voraussetzungen Schuelerfreifahrt.muster nein = nein := by
   decide
 
-/-- **Frage:** Ihr minderjähriges Kind ist nach einem Schulwechsel mit dem alten Freifahrausweis weitergefahren, obwohl es ihn nicht mehr haben durfte. Müssen Sie zahlen? **Antwort:** Ja, damit müssen Sie rechnen. Ihr Kind muss den Fahrpreis ersetzen, den der Bund bezahlt hat, und Sie haften in Österreich dafür. Bis 100 Euro kann das Finanzamt darauf verzichten, es muss aber nicht. Geben Sie den Ausweis zurück, sobald die Voraussetzungen wegfallen. -/
+/-- **Frage:** Ihr minderjähriges Kind ist nach einem Schulwechsel mit dem alten Freifahrausweis weitergefahren, obwohl es ihn nicht mehr haben durfte. Müssen Sie zahlen? **Antwort:** Ja, damit müssen Sie rechnen. Ihr Kind muss den Fahrpreis ersetzen, den der Bund bezahlt hat, und Sie haften in Österreich dafür. Bis 100 Euro kann das Finanzamt darauf verzichten, es muss aber nicht. Wer den Ausweis vorsätzlich oder grob fahrlässig weiter benutzt, dem droht außerdem eine Geldstrafe bis 360 Euro. -/
 theorem frage_freifahrt_ersatz :
     Schuelerfreifahrt.Anlass.weiterGefahren.ersatzpflicht = true ∧ Schuelerfreifahrt.erziehungsberechtigterHaftet .weiterGefahren true = true ∧ Schuelerfreifahrt.erziehungsberechtigterHaftet .weiterGefahren false = false ∧
-    Schuelerfreifahrt.verzichtMoeglich 10000 = true ∧ Schuelerfreifahrt.verzichtMoeglich 10001 = false := by
+    Schuelerfreifahrt.verzichtMoeglich 10000 = true ∧ Schuelerfreifahrt.verzichtMoeglich 10001 = false ∧
+    Schuelerfreifahrt.strafbar (.freifahrt .weiterGefahren) .grobFahrlaessig nein = ja ∧ Schuelerfreifahrt.hoechststrafeEuro = 360 := by
   decide
 
 /-- **Frage:** Ihr Sohn ist Lehrling und fährt an fünf Tagen pro Woche 14 km zum Betrieb. Eine Freifahrt oder einen Verbundausweis gibt es dort nicht. Bekommen Sie Geld für die Fahrten? **Antwort:** Ja, 36 Euro im Monat, wenn Sie für ihn Familienbeihilfe bekommen. In Österreich gibt es diese Fahrtenbeihilfe für höchstens neun Monate im Jahr, hier also bis zu 324 Euro. Bis 10 km Weg sind es 24 Euro im Monat. Fährt er seltener als dreimal pro Woche hin und zurück, gibt es nichts. -/
 theorem frage_lehrling_fahrtgeld :
-    Lehrlingsfahrten.anspruch Lehrlingsfahrten.muster ⟨14000, false⟩ = true ∧ Lehrlingsfahrten.lehrbetriebCent ⟨2027, 1, 11⟩ 14000 5 = some 3600 ∧ Lehrlingsfahrten.monateHoechstens false * 3600 = 32400 ∧
-    Lehrlingsfahrten.lehrbetriebCent ⟨2027, 1, 11⟩ 10000 5 = some 2400 ∧ Lehrlingsfahrten.lehrbetriebCent ⟨2027, 1, 11⟩ 14000 2 = some 0 ∧
-    Lehrlingsfahrten.anspruch { Lehrlingsfahrten.muster with familienbeihilfeOderAuslandsbeihilfe := false } ⟨14000, false⟩ = false := by
+    let m := Lehrlingsfahrten.monatlichCent ⟨2027, 1, 11⟩
+    m Lehrlingsfahrten.muster ⟨14000, false, false⟩ (.lehrbetrieb 5) = some 3600 ∧ m Lehrlingsfahrten.muster ⟨14000, false, true⟩ (.lehrbetrieb 5) = none ∧ Lehrlingsfahrten.monateHoechstens false * 3600 = 32400 ∧
+    m Lehrlingsfahrten.muster ⟨10000, false, false⟩ (.lehrbetrieb 5) = some 2400 ∧ m Lehrlingsfahrten.muster ⟨14000, false, false⟩ (.lehrbetrieb 2) = some 0 ∧
+    m { Lehrlingsfahrten.muster with familienbeihilfeOderAuslandsbeihilfe := false } ⟨14000, false, false⟩ (.lehrbetrieb 5) = some 0 := by
   decide
 
 /-- **Frage:** Sie wollen die Fahrtenbeihilfe für einen Lehrling für das Jahr 2026. Können Sie sie im Jänner 2028 noch beantragen? **Antwort:** Nein. Der Antrag für 2026 ist in Österreich vom 1. Jänner bis zum 31. Dezember 2027 möglich, beim Finanzamt. Legen Sie eine Bestätigung des Lehrbetriebs bei, wo und wie lange der Lehrling ausgebildet wurde. -/
@@ -54,12 +56,13 @@ theorem frage_lehrling_antrag :
 /-- **Frage:** Sie haben die Schulfahrtbeihilfe für das Schuljahr 2025/26 noch nicht beantragt. Geht das im Februar 2027 noch? **Antwort:** Ja, bis 30. Juni 2027. In Österreich endet die Frist am 30. Juni des Jahres, das auf das Ende des Schuljahres folgt. Danach ist der Antrag zu spät. Sie brauchen dazu eine Bestätigung der Schule. -/
 theorem frage_schulfahrt_antrag :
     let k := AVG.Fristen.kalender2026
-    Schulfahrtbeihilfe.antragsfristEnde k 2026 = AVG.Fristen.tagNr 2027 6 30 ∧ AVG.Fristen.tagNr 2027 2 15 ≤ Schulfahrtbeihilfe.antragsfristEnde k 2026 ∧ SchulfahrtKosten.auszahlung true true false false = some .einmal ∧
-    SchulfahrtKosten.auszahlung true false false false = none := by
+    Schulfahrtbeihilfe.antragsfristEnde k 2026 = AVG.Fristen.tagNr 2027 6 30 ∧ AVG.Fristen.tagNr 2027 2 15 ≤ Schulfahrtbeihilfe.antragsfristEnde k 2026 ∧ SchulfahrtKosten.auszahlung true true .pauschbetrag false = some .einmal ∧
+    SchulfahrtKosten.auszahlung true false .pauschbetrag false = none := by
   decide +kernel
 
 /-- **Frage:** Ihr Kind hat ein Schulbuch verloren. Bekommt es gratis ein neues? **Antwort:** Nein. Für verlorene oder unbrauchbar gewordene Schulbücher gibt es in Österreich keinen Anspruch auf Ersatz. Das neue Buch zahlen Sie selbst. Fragen Sie in der Schule, ob es dort ein gebrauchtes Exemplar gibt. -/
-theorem frage_schulbuch_verloren : Schulbuecher.Verbleib.verloren.ersatz = false ∧ Schulbuecher.Verbleib.unbrauchbar.ersatz = false := by decide
+theorem frage_schulbuch_verloren : 
+    Schulbuecher.notwendig .geeignetErklaert true none = true ∧ Schulbuecher.notwendig .geeignetErklaert true (some .verloren) = false ∧ Schulbuecher.notwendig .geeignetErklaert true (some .unbrauchbar) = false := by decide
 
 /-- **Frage:** Muss Ihr Kind die Schulbücher am Ende des Schuljahres zurückgeben? **Antwort:** Nein. Die Gratis-Schulbücher gehören in Österreich den Schülerinnen und Schülern. Sie können sie der Schule freiwillig für andere überlassen; sagen Sie das bis Ende des Kalenderjahres. Zurückgeben oder bezahlen müssen Sie nur Bücher, die Ihr Kind zu Unrecht bekommen hat. -/
 theorem frage_schulbuch_rueckgabe :

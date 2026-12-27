@@ -3,10 +3,10 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 /-!
 # Familienhärteausgleich und Hospizkarenz-Härteausgleich (§§ 38a bis 38c, 38j FLAG 1967)
 
-Fassung: RIS, Familienlastenausgleichsgesetz 1967 (Gesetzesnummer `10008220`), geltende Fassung am 27. Dezember 2026. § 38a (`NOR40231913`), § 38b (`NOR12095431`), § 38c (`NOR12095432`), § 38j (`NOR40260615`), § 39 (`NOR40176589`), § 39a (`NOR40262520`), § 39b (`NOR12095435`), § 39c (`NOR40012068`), § 39d (`NOR40013680`), § 39f (`NOR40055681`), § 39g (`NOR40280954`), § 39i (`NOR40073547`), § 39j (`NOR40215163`), § 39k (`NOR40274989`), § 39l (`NOR40232221`), § 39m (`NOR40073548`), § 39n (`NOR40154142`), § 39o (`NOR40182461`), § 40 (`NOR12117660`), § 46a (`NOR40272264`), § 46b (`NOR12095448`), § 47 (`NOR12095449`), § 48 (`NOR12095450`), § 49 (`NOR12095451`), § 50 (`NOR12095452`), § 51 (`NOR40143528`), § 52 (`NOR12111672`), § 54 (`NOR40013690`).
+Fassung: RIS, Familienlastenausgleichsgesetz 1967 (Gesetzesnummer `10008220`), geltende Fassung am 27. Dezember 2026. § 38a (`NOR40231913`), § 38b (`NOR12095431`), § 38c (`NOR12095432`), § 38j (`NOR40260615`), § 39 (`NOR40176589`), § 39a (`NOR40262520`), § 39b (`NOR12095435`), § 39c (`NOR40012068`), § 39d (`NOR40013680`), § 39f (`NOR40055681`), § 39g (`NOR40280954`), § 39i (`NOR40073547`), § 39j (`NOR40215163`), § 39k (`NOR40274989`), § 39l (`NOR40232221`), § 39m (`NOR40073548`), § 39n (`NOR40154142`), § 39o (`NOR40182461`), § 40 (`NOR12117660`), § 40b (`NOR40019321`), § 46a (`NOR40272264`), § 46b (`NOR12095448`), § 47 (`NOR12095449`), § 48 (`NOR12095450`), § 49 (`NOR12095451`), § 50 (`NOR12095452`), § 51 (`NOR40143528`), § 52 (`NOR12111672`), § 54 (`NOR40013690`).
 
 * **Unverschuldet in Not?** Familien und Schwangere können Geld aus dem Familienhärteausgleich bekommen, wenn ein besonderes Ereignis sie getroffen hat.
-* **Hospizkarenz ohne Gehalt:** Wer Angehörige beim Sterben oder ein schwerst krankes Kind begleitet, kann in besonderen Härtefällen ebenfalls Geld bekommen.
+* **Hospizkarenz ohne Gehalt oder als Arbeitsloser:** Wer Angehörige beim Sterben oder ein schwerst krankes Kind begleitet, kann in besonderen Härtefällen ebenfalls Geld bekommen.
 * **Kein Anspruch:** In beiden Fällen kann der Bund helfen, muss aber nicht. Einklagen lässt sich das nicht.
 
 ## Rechtsprechung
@@ -51,6 +51,7 @@ Verwaltung, Fonds und Übergangsrecht, ohne Folge für Familien:
 * @nicht-modelliert 10008220/p39n: Überweisung für das Pflegekarenzgeld.
 * @nicht-modelliert 10008220/p39o: Pensionsbeiträge für Zeiten der Kindererziehung.
 * @nicht-modelliert 10008220/p40: Reservefonds.
+* @nicht-modelliert 10008220/p40b: Überweisung des Fonds an die Pensionsversicherung im Jahr 2002.
 * @nicht-modelliert 10008220/p46a: Datenverarbeitung durch das Finanzamt.
 * @nicht-modelliert 10008220/p46b: Versicherungsnummern im Antrag.
 * @nicht-modelliert 10008220/p47: Übergangsrecht von 1968.
@@ -132,21 +133,38 @@ def Zuwendung.imRahmen : Zuwendung → Bool
   | .zuschuss prozent => decide (prozent ≤ 50)
   | .geld => true
 
-/-- § 38j Abs 1 und 2: Gibt es Geld aus dem Härteausgleich bei Familienhospizkarenz? `gehaltEntfaellt`: Das Gehalt fällt ganz weg. Auch hier gibt es keinen Rechtsanspruch.
+/-- Karenz, um Angehörige beim Sterben oder ein schwerst krankes Kind zu begleiten. -/
+inductive Karenz where
+  /-- §§ 14a oder 14b AVRAG (Z 1). -/
+  | arbeitsvertrag (entgeltEntfaelltGanz : Bool)
+  /-- § 32 AlVG, für Arbeitslose (Z 2). Einen Entfall des Entgelts verlangt das Gesetz hier nicht. -/
+  | arbeitslos
+  /-- Gleichartige Regelung des Bundes oder eines Landes, etwa für Beamte (Z 3). -/
+  | gleichartig (bezuegeEntfallenGanz : Bool)
+  | keine
+  deriving DecidableEq, Repr
+
+/-- § 38j Abs 1 Z 1 bis 3: Zählt diese Karenz? -/
+def Karenz.erfasst : Karenz → Bool
+  | .arbeitsvertrag entfaellt | .gleichartig entfaellt => entfaellt
+  | .arbeitslos => true
+  | .keine => false
+
+/-- § 38j Abs 1 und 2: Gibt es Geld aus dem Härteausgleich bei Familienhospizkarenz? Auch hier gibt es keinen Rechtsanspruch.
     * @key 10008220/p38j/abs1
     * @key 10008220/p38j/abs2 -/
-def hospizkarenz (inHospizkarenz gehaltEntfaellt : Bool) (haertefall : Wertung) : Wertung :=
-  und (und (ofBool (inHospizkarenz && gehaltEntfaellt)) haertefall) offen
+def hospizkarenz (k : Karenz) (haertefall : Wertung) : Wertung :=
+  und (und (ofBool k.erfasst) haertefall) offen
 
 /-! ### Sätze -/
 
 /-- Befund: Sicher ist das Geld nie, weder für Familien noch in der Hospizkarenz. -/
-theorem haerte_nie_sicher (p : Person) (h : Herkunft) (n : Wertung) (a b : Bool) : familie p h n ≠ ja ∧ hospizkarenz a b n ≠ ja := by
+theorem haerte_nie_sicher (p : Person) (h : Herkunft) (n : Wertung) (k : Karenz) : familie p h n ≠ ja ∧ hospizkarenz k n ≠ ja := by
   constructor
   · simp only [familie]
     cases und (ofBool p.erfasst) (und h.zulaessig n) <;> decide
   · simp only [hospizkarenz]
-    cases und (ofBool (a && b)) n <;> decide
+    cases und (ofBool k.erfasst) n <;> decide
 
 /-- Hilfe kommt in Frage, wenn die Familie unverschuldet in Not ist und Familienbeihilfe bekommt. Schwangere brauchen keine Familienbeihilfe. -/
 theorem haerte_familie :
@@ -158,14 +176,15 @@ theorem haerte_herkunft :
     [Herkunft.oesterreich, .eu, .drittstaat, .fluechtling ja, .fluechtling nein, .staatenlos true, .staatenlos false].map (·.zulaessig) = [ja, ja, ja, ja, offen, ja, nein] := by
   decide
 
-/-- Darlehen: höchstens zehn Jahre, drei davon ohne Raten, höchstens vier Prozent Zinsen. Zuschüsse: höchstens die Hälfte. -/
+/-- Darlehen sollen nicht länger als zehn Jahre laufen, davon bis zu drei ohne Raten, und nicht mehr als vier Prozent Zinsen kosten. Zuschüsse sollen die Hälfte nicht übersteigen. -/
 theorem haerte_rahmen :
     [Zuwendung.darlehen 10 3 400, .darlehen 11 3 400, .darlehen 10 4 400, .darlehen 10 3 401, .zuschuss 50, .zuschuss 51, .geld].map (·.imRahmen) = [true, false, false, false, true, false, true] := by
   decide
 
-/-- In der Hospizkarenz kommt Hilfe nur in Frage, wenn das Gehalt ganz wegfällt und ein besonderer Härtefall vorliegt. -/
+/-- In der Hospizkarenz kommt Hilfe nur in Frage, wenn ein besonderer Härtefall vorliegt und das Gehalt ganz wegfällt. Bei Arbeitslosen kommt es auf ein Gehalt nicht an. -/
 theorem haerte_hospizkarenz :
-    hospizkarenz true true ja = offen ∧ hospizkarenz true false ja = nein ∧ hospizkarenz false true ja = nein ∧ hospizkarenz true true nein = nein := by
+    [Karenz.arbeitsvertrag true, .arbeitsvertrag false, .arbeitslos, .gleichartig true, .gleichartig false, .keine].map (hospizkarenz · ja) = [offen, nein, offen, offen, nein, nein] ∧
+    hospizkarenz (.arbeitsvertrag true) nein = nein ∧ hospizkarenz .arbeitslos nein = nein := by
   decide
 
 end AustrianLawLean.FLAG.Haerteausgleich

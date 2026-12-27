@@ -341,6 +341,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/FLAG/SchulfahrtKosten.lean",
         "AustrianLawLean/FLAG/Schulfahrtbeihilfe.lean"
       ]
     },
@@ -354,6 +355,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/FLAG/SchulfahrtKosten.lean",
         "AustrianLawLean/FLAG/Schulfahrtbeihilfe.lean"
       ]
     },
@@ -369,6 +371,9 @@
       "dateien": [
         "AustrianLawLean/FLAG/SchulfahrtKosten.lean",
         "AustrianLawLean/FLAG/Schulfahrtbeihilfe.lean"
+      ],
+      "historisch": [
+        "NOR40036148"
       ]
     },
     {
@@ -1176,6 +1181,19 @@
       "nummer": "54",
       "dokumentnummer": "NOR40013690",
       "hash": "sha256:26cce53ea5b78d5b3d014e5b3cfc82e930d45d1e4b64d17dc7d0875ad811e763",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "40b",
+      "dokumentnummer": "NOR40019321",
+      "hash": "sha256:6a8b1036398de3e05de674bf4734e9941d327690189bda1ee2687bbc5695d004",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [

@@ -18,13 +18,15 @@ Die Schulfahrtbeihilfe (Geld statt Freifahrt) rechnen `FLAG.Schulfahrtbeihilfe` 
 
 Gesucht in der Judikatur des VwGH (Norm `FamLAG 1967 §30f`: 6 Treffer, `§30h`: 2) und des VfGH (`FamilienlastenausgleichsG §30f`: 0).
 
-* **VwGH 82/14/0050, 4. 5. 1982** (`ECLI:AT:VWGH:1982:1982140050.X01`): Es genügt, dass das Formular »objektiv unrichtig« ausgefüllt ist. Dort stand der Familienwohnsitz statt der Zweitunterkunft am Schulort; der Fahrpreis war zu ersetzen.
+* **VwGH 82/14/0050, 4. 5. 1982** (`ECLI:AT:VWGH:1982:1982140050.X01`): Im Formular stand der Familienwohnsitz statt der Zweitunterkunft am Schulort. Die Behörde darf den Fahrpreis zurückverlangen, wenn das Formular »objektiv unrichtig« ausgefüllt ist und »für den Vater des Minderjährigen Anspruch auf Schulfahrtbeihilfe besteht«. Das gilt für die Rechtslage von damals. Ob unwahre Angaben ohne Verschulden auch sonst genügen, sagt die Entscheidung nicht.
 * **VwGH 2003/15/0134, 26. 1. 2006** (`ECLI:AT:VWGH:2006:2003150134.X02`): Für die Zeit vor dem 1. September 2002 schließt eine Zweitunterkunft am Schulort die Freifahrt vom Familienwohnsitz nicht aus. Der Grund war, dass es damals keine Beihilfe für Heimfahrten gab. Seit 1. September 2002 gibt es sie wieder; dafür sagt die Entscheidung nichts. Das Modell gibt deshalb `offen`.
 
 ## Zweifel
 
 * **Kein Anspruch im strengen Sinn:** § 30f ermächtigt zu Verträgen und sagt, für wen der Bund zahlen darf. `voraussetzungen` prüft nur das. Ob auf der Strecke ein Vertrag besteht, ist die Eingabe `vertrag`.
 * **Strafe bei der Freifahrt (§ 30h Abs 4):** Ob „vorsätzlich oder grob fahrlässig“ auch für den Schülerfreifahrausweis gilt oder nur für die Beihilfe, lässt der Satzbau offen. Bei leichter Fahrlässigkeit sagt das Modell deshalb `offen`.
+
+* **Unwahre Angaben ohne Verschulden (§ 30h Abs 2):** Der Text verlangt für den Ersatz kein Verschulden, anders als für die Strafe. Das Modell folgt dem Text.
 
 ## Nicht modelliert
 
@@ -61,11 +63,11 @@ open Grundlagen.WertungSchnittstelle
 
 /-! ### Wer frei fährt (§§ 30f, 30g) -/
 
-/-- Von wo aus zur Schule gefahren wird. -/
+/-- Von wo aus zur Schule gefahren wird, bei Lehrlingen zum Betrieb. -/
 inductive Strecke where
-  /-- Von der Wohnung im Inland, von der aus die Schule regelmäßig besucht wird. -/
+  /-- Von der Wohnung im Inland, von der aus regelmäßig gefahren wird. -/
   | wohnungInland
-  /-- Vom Familienwohnsitz, obwohl es am Schulort eine Zweitunterkunft gibt. -/
+  /-- Vom Familienwohnsitz, obwohl es am Schulort oder beim Betrieb eine Zweitunterkunft gibt. -/
   | familienwohnsitzTrotzZweitunterkunft
   | wohnungAusland
   deriving DecidableEq, Repr
@@ -79,7 +81,6 @@ def Strecke.schulweg : Strecke → Wertung
 /-- Angaben zur Freifahrt. -/
 structure Lage where
   strecke : Strecke
-  volljaehrig : Bool
   /-- Staatsbürgerschaft Österreichs, eines EWR-Staats oder der Schweiz. -/
   oesterreichEwrSchweiz : Bool
   familienbeihilfe : Bool
@@ -87,6 +88,8 @@ structure Lage where
   schuleBestaetigt : Bool
   /-- Alter am Beginn des Schuljahres. -/
   alterSchuljahrBeginn : Nat
+  /-- Seit Beginn des Schuljahres hatte die Person schon Geburtstag. -/
+  seitherGeburtstag : Bool
   andereFahrtGratis : Bool
   eigenanteilBezahlt : Bool
   /-- Antrag des Erziehungsberechtigten. -/
@@ -94,6 +97,9 @@ structure Lage where
   /-- Im Gebiet gilt eine Pauschale mit dem Verkehrsverbund (§ 30f Abs 6). -/
   verbundPauschale : Bool
   deriving DecidableEq, Repr
+
+/-- Ist die Person jetzt volljährig? Gerechnet aus dem Alter, damit beide Angaben zusammenpassen. -/
+def Lage.volljaehrig (l : Lage) : Bool := decide (18 ≤ l.alterSchuljahrBeginn + if l.seitherGeburtstag then 1 else 0)
 
 /-- § 30f Abs 2 und 4: Ist Familienbeihilfe nötig?
     * @key 10008220/p30f/abs2/satz1
@@ -129,7 +135,7 @@ def eigenanteilCent : Nat := 2960
 
 /-- Wie es zur Freifahrt ohne Anspruch kam. -/
 inductive Anlass where
-  /-- Unwahre Angaben. Objektiv unrichtig genügt (VwGH 82/14/0050). -/
+  /-- Unwahre Angaben. Ein Verschulden verlangt § 30h Abs 2 nicht; zu VwGH 82/14/0050 siehe „Rechtsprechung“. -/
   | unwahreAngaben
   /-- Weiter gefahren, obwohl die Voraussetzungen weggefallen sind. -/
   | weiterGefahren
@@ -188,12 +194,13 @@ def verfolgungVerjaehrt (k : AVG.Fristen.Kalender) (tatEnde ersteVerfolgung : Da
 /-! ### Sätze -/
 
 /-- Eine 15-jährige Schülerin aus Österreich mit Antrag und bezahltem Eigenanteil. -/
-def muster : Lage := ⟨.wohnungInland, false, true, false, true, 15, false, true, true, false⟩
+def muster : Lage := ⟨.wohnungInland, true, false, true, 15, false, false, true, true, false⟩
 
 /-- Befund: Minderjährige aus Österreich, dem EWR und der Schweiz fahren auch ohne Familienbeihilfe frei. Volljährige und andere Staatsangehörige brauchen sie. -/
 theorem freifahrt_familienbeihilfe :
-    voraussetzungen muster ja = ja ∧ voraussetzungen { muster with volljaehrig := true, alterSchuljahrBeginn := 18 } ja = nein ∧
-    voraussetzungen { muster with volljaehrig := true, alterSchuljahrBeginn := 18, familienbeihilfe := true } ja = ja ∧
+    voraussetzungen muster ja = ja ∧ voraussetzungen { muster with alterSchuljahrBeginn := 18 } ja = nein ∧
+    voraussetzungen { muster with alterSchuljahrBeginn := 18, familienbeihilfe := true } ja = ja ∧ voraussetzungen { muster with alterSchuljahrBeginn := 17 } ja = ja ∧
+    voraussetzungen { muster with alterSchuljahrBeginn := 17, seitherGeburtstag := true } ja = nein ∧ voraussetzungen { muster with alterSchuljahrBeginn := 16, seitherGeburtstag := true } ja = ja ∧
     voraussetzungen { muster with oesterreichEwrSchweiz := false } ja = nein ∧
     voraussetzungen { muster with oesterreichEwrSchweiz := false, familienbeihilfe := true } ja = ja := by
   decide
@@ -208,13 +215,13 @@ theorem freifahrt_voraussetzungen :
 /-- Den Antrag stellen die Eltern nur bei Minderjährigen und nur, wo es keine Pauschale mit dem Verkehrsverbund gibt. -/
 theorem freifahrt_antrag :
     voraussetzungen { muster with antrag := false } ja = nein ∧ voraussetzungen { muster with antrag := false, verbundPauschale := true } ja = ja ∧
-    voraussetzungen { muster with volljaehrig := true, alterSchuljahrBeginn := 18, familienbeihilfe := true, antrag := false } ja = ja := by
+    voraussetzungen { muster with alterSchuljahrBeginn := 18, familienbeihilfe := true, antrag := false } ja = ja := by
   decide
 
 /-- Wer am Beginn des Schuljahres schon 24 ist, bekommt keine Bestätigung mehr. -/
 theorem freifahrt_alter :
-    voraussetzungen { muster with volljaehrig := true, familienbeihilfe := true, alterSchuljahrBeginn := 23 } ja = ja ∧
-    voraussetzungen { muster with volljaehrig := true, familienbeihilfe := true, alterSchuljahrBeginn := 24 } ja = nein := by
+    voraussetzungen { muster with familienbeihilfe := true, alterSchuljahrBeginn := 23, seitherGeburtstag := true } ja = ja ∧
+    voraussetzungen { muster with familienbeihilfe := true, alterSchuljahrBeginn := 24 } ja = nein := by
   decide
 
 /-- Befund: Ob man mit Zweitunterkunft am Schulort vom Familienwohnsitz aus frei fährt, ist seit 2002 nicht entschieden. -/

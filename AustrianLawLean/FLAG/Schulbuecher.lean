@@ -19,7 +19,13 @@ Gesucht in der Judikatur des VwGH (Norm `FamLAG 1967 §31`: 1 Treffer, `§31a`: 
 
 * **VwGH Ro 2016/10/0016, 9. 8. 2016** (`ECLI:AT:VWGH:2016:RO2016100016.J06`): Die Schulbücher gehören den Schülern und sind »gerade nicht Teil der Ausstattung einer Schule und somit auch nicht "Lehrmittel"«.
 
+## Zweifel
+
+* **Haftung der Eltern, wenn das Buch weg ist (§ 31d Abs 4):** Nach Satz 2 haften sie „Für die Rückgabe“. Ob das auch für den Anschaffungswert gilt, der an die Stelle des Buches tritt, sagt der Text nicht. Das Modell gibt dafür `offen`.
+
 ## Nicht modelliert
+
+* @nicht-modelliert 10008220/p31c/abs1/satz2: Die Schulerhalter müssen die Bücher ausgeben.
 
 * @nicht-modelliert 10008220/p31/abs2: Welche Schularten Pflichtschulen, mittlere und höhere Schulen sind; Eingabe `Schule.erfassteSchulart`.
 * @nicht-modelliert 10008220/p31a/abs4: Die Höchstbeträge selbst stehen in einer Verordnung; Eingabe `limitCent`.
@@ -123,34 +129,38 @@ inductive Mittel where
   /-- Für diese oder eine andere Schulform oder Schulstufe für geeignet erklärt; im zweiten Fall von den Lehrern geprüft. -/
   | geeignetErklaert
   | religionsunterricht
-  /-- Unterrichtsmittel eigener Wahl. -/
-  | eigeneWahl
+  /-- Unterrichtsmittel eigener Wahl. Beträge in Cent je Schüler: Höchstbetrag der Schulform und was die Schule samt diesem Mittel für eigene Wahl ausgibt. -/
+  | eigeneWahl (limitCent ausgabenCent : Nat)
   | anderes
   deriving DecidableEq, Repr
-
-/-- § 31a Abs 1 und 2: Ist es ein notwendiges Schulbuch, das der Schüler gratis bekommt? `bestimmt`: Die Schule hat es für den Unterricht bestimmt. `schonBekommen`: Dasselbe Buch für mehrere Schulstufen hat er schon.
-    * @key 10008220/p31a/abs1/satz1
-    * @key 10008220/p31a/abs1/z1/satz1
-    * @key 10008220/p31a/abs1/z1/lita
-    * @key 10008220/p31a/abs1/z1/litb
-    * @key 10008220/p31a/abs1/z1/litc
-    * @key 10008220/p31a/abs1/s1
-    * @key 10008220/p31a/abs2 -/
-def notwendig (m : Mittel) (bestimmt schonBekommen : Bool) : Bool := m != .anderes && bestimmt && !schonBekommen
 
 /-- § 31a Abs 1 Z 2: Darf die Schule so viel für Mittel eigener Wahl ausgeben? Höchstens 15 Prozent des Höchstbetrags je Schüler.
     * @key 10008220/p31a/abs1/z2 -/
 def eigeneWahlImRahmen (limitCent ausgabenCent : Nat) : Bool := decide (100 * ausgabenCent ≤ 15 * limitCent)
 
-/-- Was mit einem ausgegebenen Buch passiert ist. -/
+/-- § 31a Abs 1 Z 1 und 2: Kommt das Mittel überhaupt als notwendiges Schulbuch in Frage?
+    * @key 10008220/p31a/abs1/z1/satz1
+    * @key 10008220/p31a/abs1/z1/lita
+    * @key 10008220/p31a/abs1/z1/litb
+    * @key 10008220/p31a/abs1/z1/litc -/
+def Mittel.erfasst : Mittel → Bool
+  | .geeignetErklaert | .religionsunterricht => true
+  | .eigeneWahl limit ausgaben => eigeneWahlImRahmen limit ausgaben
+  | .anderes => false
+
+/-- Was mit einem schon ausgegebenen Buch passiert ist. -/
 inductive Verbleib where
-  | vorhanden | verloren | unbrauchbar
+  /-- Der Schüler hat es noch, etwa weil es für mehrere Schulstufen bestimmt ist. -/
+  | vorhanden
+  | verloren | unbrauchbar
   deriving DecidableEq, Repr
 
-/-- § 31a Abs 3: Gibt es Ersatz auf Kosten des Fonds?
+/-- § 31a Abs 1 bis 3: Bekommt der Schüler dieses Buch gratis? `bestimmt`: Die Schule hat es für den Unterricht bestimmt. `bisher`: was mit demselben Buch passiert ist, wenn er es schon bekommen hat. Es gibt jedes Buch nur einmal und keinen Ersatz.
+    * @key 10008220/p31a/abs1/satz1
+    * @key 10008220/p31a/abs1/s1
+    * @key 10008220/p31a/abs2
     * @key 10008220/p31a/abs3 -/
-def Verbleib.ersatz : Verbleib → Bool
-  | .vorhanden | .verloren | .unbrauchbar => false
+def notwendig (m : Mittel) (bestimmt : Bool) (bisher : Option Verbleib) : Bool := m.erfasst && bestimmt && bisher.isNone
 
 /-! ### Eigentum und Rückgabe (§§ 31c, 31d) -/
 
@@ -161,8 +171,7 @@ inductive Eigentum where
   | nichtMehrSchueler
   deriving DecidableEq, Repr
 
-/-- §§ 31c Abs 1 Satz 2, 31d Abs 1 bis 3: Wem gehört das ausgegebene Buch?
-    * @key 10008220/p31c/abs1/satz2
+/-- § 31d Abs 1 bis 3: Wem gehört das ausgegebene Buch?
     * @key 10008220/p31d/abs1
     * @key 10008220/p31d/abs2/satz1
     * @key 10008220/p31d/abs3/satz1 -/
@@ -183,9 +192,12 @@ inductive Folge where
 def rueckgabe (zuUnrecht nochVorhanden : Bool) : Folge :=
   if zuUnrecht then (if nochVorhanden then .zurueckgeben else .anschaffungswertErsetzen) else .behalten
 
-/-- § 31d Abs 4 Satz 2: Haftet der Erziehungsberechtigte?
+/-- § 31d Abs 4 Satz 2: Haftet der Erziehungsberechtigte? Einen Erziehungsberechtigten gibt es nur bei Minderjährigen.
     * @key 10008220/p31d/abs4/satz2 -/
-def erziehungsberechtigterHaftet (zuUnrecht : Bool) : Bool := zuUnrecht
+def erziehungsberechtigterHaftet (minderjaehrig : Bool) : Folge → Wertung
+  | .behalten => nein
+  | .zurueckgeben => ofBool minderjaehrig
+  | .anschaffungswertErsetzen => und (ofBool minderjaehrig) offen
 
 /-! ### Schulerhalter und Strafe (§§ 31e, 31h) -/
 
@@ -235,17 +247,23 @@ theorem schulbuch_ausserordentlich :
 
 /-- Gratis ist nur, was die Schule bestimmt hat, und jedes Buch nur einmal. -/
 theorem schulbuch_notwendig :
-    [Mittel.geeignetErklaert, .religionsunterricht, .eigeneWahl, .anderes].map (notwendig · true false) = [true, true, true, false] ∧
-    notwendig .geeignetErklaert false false = false ∧ notwendig .geeignetErklaert true true = false ∧ eigeneWahlImRahmen 10000 1500 = true ∧ eigeneWahlImRahmen 10000 1501 = false := by
+    [Mittel.geeignetErklaert, .religionsunterricht, .eigeneWahl 10000 1500, .eigeneWahl 10000 1501, .anderes].map (notwendig · true none) = [true, true, true, false, false] ∧
+    notwendig .geeignetErklaert false none = false ∧ notwendig .geeignetErklaert true (some .vorhanden) = false := by
   decide
 
 /-- Befund: Für ein verlorenes oder unbrauchbares Buch gibt es keinen Ersatz. -/
-theorem schulbuch_kein_ersatz (v : Verbleib) : v.ersatz = false := by cases v <;> rfl
+theorem schulbuch_kein_ersatz (m : Mittel) (bestimmt : Bool) (v : Verbleib) : notwendig m bestimmt (some v) = false := by simp [notwendig]
 
 /-- Die Bücher gehören den Schülern, bis sie sie freiwillig zurückgeben. Zu Unrecht erhaltene sind zurückzugeben oder zu bezahlen. -/
 theorem schulbuch_eigentum :
     eigentum false = .schueler ∧ eigentum true = .nichtMehrSchueler ∧ rueckgabe false true = .behalten ∧ rueckgabe false false = .behalten ∧ rueckgabe true true = .zurueckgeben ∧
-    rueckgabe true false = .anschaffungswertErsetzen ∧ erziehungsberechtigterHaftet true = true ∧ erziehungsberechtigterHaftet false = false ∧ mitteilungBis 2027 = ⟨2027, 12, 31⟩ := by
+    rueckgabe true false = .anschaffungswertErsetzen ∧ mitteilungBis 2027 = ⟨2027, 12, 31⟩ := by
+  decide
+
+/-- Eltern haften für die Rückgabe, wenn das Kind minderjährig ist. Ob sie auch für den Wert eines verlorenen Buches haften, ist offen. -/
+theorem schulbuch_haftung :
+    erziehungsberechtigterHaftet true (rueckgabe true true) = ja ∧ erziehungsberechtigterHaftet false (rueckgabe true true) = nein ∧ erziehungsberechtigterHaftet true (rueckgabe false true) = nein ∧
+    erziehungsberechtigterHaftet true (rueckgabe true false) = offen ∧ erziehungsberechtigterHaftet false (rueckgabe true false) = nein := by
   decide
 
 /-- Der Schulerhalter ersetzt falsch ausgegebene und liegen gebliebene Bücher. Auf kleine Beträge kann verzichtet werden. -/
