@@ -14,7 +14,7 @@ LINK = re.compile(r"Gesetzesnummer=(\d+)")
 RECHTSHILFE_TITEL = re.compile(r"Rechtshilfe|Ausliefer|Vollstreck|Vollzieh|Überstell|Beglaubig|Zivilstand|Konkurs|erichtliches Verfahren|"
                                r"Anerkennung.*Entscheid|Nachlaßangelegenheiten|Vormundschaft")
 # Titel passen zum Muster, sind aber keine Verträge der vier Spalten (und stehen nicht unter „Außerdem“).
-KEINE_RECHTSHILFE = {"10003767", "10003768", "10003747", "10003857", "10002980", "10002095", "10006159", "10001783", "20003373"}
+KEINE_RECHTSHILFE = {"10003767", "10003768", "10003747", "10003857", "10006159", "10001783", "20003373"}
 STICHPROBEN = {
     "rechtshilfe": "20003994", "steuern": "10004336", "soziales": "10008450", "reisen": "10005266", "arbeit": "10008160",
     "luft": "10011597", "verkehr": "20006585", "handel": "10006121", "kultur": "20005562", "polizei": "20006075",
@@ -88,7 +88,8 @@ class Test(unittest.TestCase):
         seiten = {"rechtshilfe": "rechtshilfe", "steuern": "steuervertraege", "sozial": "sozialvertraege", "reisen": "reisevertraege",
                   "verkehr": "verkehrsvertraege",
                   "kultur": "kulturvertraege", "sicherheit": "sicherheitsvertraege",
-                  "handel": "wirtschaftsvertraege", "grenze": "grenzvertraege"}
+                  "handel": "wirtschaftsvertraege", "grenze": "grenzvertraege",
+                  "diplomaten": "konsularvertraege", "sonstiges": "weiterevertraege"}
         self.assertEqual(set(seiten), set(l.daten()["seiten"]))
         for name, datei in seiten.items():
             with self.subTest(name):
@@ -272,6 +273,49 @@ class Test(unittest.TestCase):
             self.assertEqual(l.thema_von(v[nr]), thema, nr)
         seite = l.einsetzen((ROOT / "site" / "grenzvertraege.md").read_text(encoding="utf-8"))
         for wort in ("Art. 22", "reisevertraege.html", "Alpenkonvention", "Bodensee", "Frühere Staaten"):
+            self.assertIn(wort, seite)
+
+    def test_jeder_vertrag_auf_genau_einer_themenseite(self):
+        """Nach den Themenseiten fehlt kein zweiseitiger Vertrag, und keiner steht doppelt."""
+        je = Counter()
+        for s in l.daten()["seiten"].values():
+            je.update([*s["eintraege"], *s.get("weitere", {})])
+        self.assertEqual(set(je), {g["gesetzesnummer"] for g in l.zweiseitige()})
+        self.assertEqual([nr for nr, n in je.items() if n != 1], [])
+
+    def test_konsularseite(self):
+        s = l.daten()["seiten"]["diplomaten"]
+        for nr, spalte, fundstelle in [("10000582", "konsular", "BGBl. Nr. 383/1975"), ("20006640", "vertretung", "BGBl. III Nr. 138/2009"),
+                                       ("10005463", "visum", "BGBl. Nr. 227/1978"), ("10001529", "sitz", "BGBl. III Nr. 99/1998"),
+                                       ("10000711", "gemeinsam", "BGBl. Nr. 363/1981"), ("20012395", "tagung", "BGBl. III Nr. 177/2023"),
+                                       ("10005375", "sonst", "BGBl. Nr. 239/1972")]:
+            self.assertEqual((s["eintraege"][nr]["spalten"], s["eintraege"][nr]["fundstelle"]), ([spalte], fundstelle), nr)
+        self.assertIn("10001508", s["weitere"])  # laut RIS außer Kraft
+        v = {g["gesetzesnummer"]: g for g in l.zweiseitige()}
+        org = {c["id"] for c in s["spalten"] if c.get("org")}
+        for nr, e in s["eintraege"].items():  # Organisationsspalten nur bei Organisationen, die anderen nur bei Staaten
+            self.assertEqual(set(l.partner(v[nr])) <= l.organisationen_namen(), set(e["spalten"]) <= org, nr)
+        seite = l.einsetzen((ROOT / "site" / "konsularvertraege.md").read_text(encoding="utf-8"))
+        for wort in ("Art. 36 Abs. 1 lit. b", "Art. 23 AEUV", "§ 3 Abs. 2", "(in Österreich: Innsbruck)", "Frühere Staaten"):
+            self.assertIn(wort, seite)
+        # Je Organisation eine eigene Tabelle; keine Organisation steht als Land in der Staatentabelle.
+        for name in ("Vereinte Nationen (UNO)", "OPEC", "Internationale Atomenergie-Organisation (IAEO)"):
+            self.assertRegex(seite, rf"<h3 id=\"o-[a-z0-9-]+\">{re.escape(name)}")
+        for name in l.organisationen_namen():
+            self.assertNotIn(f"<td><b>{name}</b></td>", seite)
+
+    def test_weitereseite(self):
+        s = l.daten()["seiten"]["sonstiges"]
+        for nr, spalte, fundstelle in [("10009196", "kirche", "BGBl. II Nr. 2/1934"), ("10000160", "freundschaft", "BGBl. Nr. 20/1931"),
+                                       ("20001135", "kriegsfolgen", "BGBl. III Nr. 17/2001"), ("10001291", "weitergeltung", "BGBl. Nr. 257/1994"),
+                                       ("10012678", "raum", "BGBl. Nr. 686/1996"), ("20002248", "technik", "BGBl. III Nr. 219/2002")]:
+            self.assertEqual((s["eintraege"][nr]["spalten"], s["eintraege"][nr]["fundstelle"]), ([spalte], fundstelle), nr)
+        v = {g["gesetzesnummer"]: g for g in l.zweiseitige()}
+        for nr, thema in [("10002980", "rechtshilfe"), ("10002095", "rechtshilfe"), ("10005117", "rechtshilfe"), ("10000721", "rechtshilfe"),
+                          ("20003373", "reisen"), ("10000812", "diplomaten"), ("10009268", "kultur"), ("20008396", "verkehr")]:
+            self.assertEqual(l.thema_von(v[nr]), thema, nr)
+        seite = l.einsetzen((ROOT / "site" / "weiterevertraege.md").read_text(encoding="utf-8"))
+        for wort in ("Art. VI § 1", "Südtiroler Rückoptanten", "Amateurfunk", "Frühere Staaten"):
             self.assertIn(wort, seite)
 
     def test_gekuerzter_titel(self):

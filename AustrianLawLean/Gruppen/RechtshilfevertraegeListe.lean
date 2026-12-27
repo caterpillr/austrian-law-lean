@@ -69,7 +69,7 @@ structure Vertrag where
   zusatz : Bool
   deriving DecidableEq, Repr
 
-/-- Die 164 Einträge, nach Staat und Spalte geordnet. -/
+/-- Die 170 Einträge, nach Staat und Spalte geordnet. -/
 def vertraege : List Vertrag := [
   ⟨.australien, .auslieferung, 10002312, "BGBl. Nr. 718/1974", false⟩,
   ⟨.australien, .auslieferung, 10002753, "BGBl. Nr. 661/1986", false⟩,
@@ -97,6 +97,7 @@ def vertraege : List Vertrag := [
   ⟨.daenemark, .zivil, 10002525, "BGBl. Nr. 41/1981", true⟩,
   ⟨.daenemark, .zivil, 10005275, "BGBl. Nr. 241/1964", false⟩,
   ⟨.deutschland, .rechtshilfeStraf, 10002399, "BGBl. Nr. 36/1977", true⟩,
+  ⟨.deutschland, .zivil, 10000645, "BGBl. Nr. 120/1979", false⟩,
   ⟨.deutschland, .zivil, 10001757, "BGBl. Nr. 139/1924", false⟩,
   ⟨.deutschland, .zivil, 10001991, "BGBl. Nr. 27/1960", true⟩,
   ⟨.deutschland, .zivil, 10001995, "BGBl. Nr. 105/1960", false⟩,
@@ -178,6 +179,7 @@ def vertraege : List Vertrag := [
   ⟨.polen, .ueberstellung, 10002999, "BGBl. Nr. 44/1991", false⟩,
   ⟨.polen, .zivil, 10002304, "BGBl. Nr. 79/1974", false⟩,
   ⟨.polen, .zivil, 10002311, "BGBl. Nr. 79/1974", false⟩,
+  ⟨.polen, .zivil, 10002980, "BGBl. Nr. 189/1991", false⟩,
   ⟨.rumaenien, .zivil, 10002147, "BGBl. Nr. 112/1969", false⟩,
   ⟨.rumaenien, .zivil, 10002303, "BGBl. Nr. 123/1974", false⟩,
   ⟨.russland, .zivil, 10002235, "BGBl. Nr. 112/1972", false⟩,
@@ -185,6 +187,7 @@ def vertraege : List Vertrag := [
   ⟨.schweden, .zivil, 10002638, "BGBl. Nr. 556/1983", false⟩,
   ⟨.schweiz, .auslieferung, 10002309, "BGBl. Nr. 717/1974", true⟩,
   ⟨.schweiz, .rechtshilfeStraf, 10002308, "BGBl. Nr. 716/1974", true⟩,
+  ⟨.schweiz, .zivil, 10000721, "BGBl. Nr. 424/1981", false⟩,
   ⟨.schweiz, .zivil, 10001738, "RGBl. Nr. 340/1917", false⟩,
   ⟨.schweiz, .zivil, 10002036, "BGBl. Nr. 125/1962", false⟩,
   ⟨.schweiz, .zivil, 10002146, "BGBl. Nr. 354/1969", true⟩,
@@ -215,16 +218,19 @@ def vertraege : List Vertrag := [
   ⟨.tuerkei, .zivil, 10003064, "BGBl. Nr. 570/1992", true⟩,
   ⟨.tuerkei, .zivil, 10003065, "BGBl. Nr. 571/1992", false⟩,
   ⟨.tuerkei, .zivil, 10003279, "BGBl. Nr. 949/1994", false⟩,
+  ⟨.tuerkei, .zivil, 10005199, "BGBl. Nr. 343/1932", false⟩,
   ⟨.ukraine, .zivil, 10002236, "BGBl. Nr. 112/1972", false⟩,
   ⟨.ungarn, .auslieferung, 10002370, "BGBl. Nr. 340/1976", false⟩,
   ⟨.ungarn, .auslieferung, 10003262, "BGBl. Nr. 802/1994", true⟩,
   ⟨.ungarn, .rechtshilfeStraf, 10002369, "BGBl. Nr. 339/1976", false⟩,
   ⟨.ungarn, .rechtshilfeStraf, 10003261, "BGBl. Nr. 801/1994", true⟩,
   ⟨.ungarn, .ueberstellung, 10002751, "BGBl. Nr. 535/1986", false⟩,
+  ⟨.ungarn, .zivil, 10002095, "BGBl. Nr. 306/1967", false⟩,
   ⟨.ungarn, .zivil, 10002097, "BGBl. Nr. 305/1967", false⟩,
   ⟨.usa, .auslieferung, 20000118, "BGBl. III Nr. 216/1999", false⟩,
   ⟨.usa, .auslieferung, 20006722, "BGBl. III Nr. 5/2010", false⟩,
   ⟨.usa, .rechtshilfeStraf, 10003596, "BGBl. III Nr. 107/1998", false⟩,
+  ⟨.usa, .rechtshilfeStraf, 10005117, "BGBl. III Nr. 50/1998", false⟩,
   ⟨.usa, .rechtshilfeStraf, 20006724, "BGBl. III Nr. 7/2010", false⟩,
   ⟨.vereinigtesKoenigreich, .auslieferung, 10002184, "BGBl. Nr. 168/1970", false⟩,
   ⟨.vereinigtesKoenigreich, .auslieferung, 10002187, "BGBl. Nr. 169/1970", false⟩,
