@@ -15,6 +15,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/OoeLVBG/Beendigung.lean",
         "AustrianLawLean/OoeLVBG/Kuendigung.lean",
         "AustrianLawLean/VBG/Beendigung.lean"
       ],
@@ -47,6 +48,7 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/OoeLVBG/Abfertigung.lean",
+        "AustrianLawLean/OoeLVBG/Beendigung.lean",
         "AustrianLawLean/OoeLVBG/Kuendigung.lean"
       ]
     },
@@ -61,6 +63,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/OoeLVBG/Beendigung.lean",
         "AustrianLawLean/OoeLVBG/Kuendigung.lean"
       ],
       "historisch": [
@@ -78,6 +81,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/OoeLVBG/Beendigung.lean",
         "AustrianLawLean/OoeLVBG/Kuendigung.lean"
       ]
     },
@@ -502,6 +506,17 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/OoeLVBG/Abfertigung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "LOO40017122",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Beendigung.lean"
       ]
     }
   ],

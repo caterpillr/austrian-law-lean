@@ -2476,6 +2476,7 @@ import AustrianLawLean.Fragen.Versicherungsvertrag
 import AustrianLawLean.Fragen.VersicherungTierTransport
 import AustrianLawLean.Fragen.VersicherungUnfall
 import AustrianLawLean.Fragen.Vertragsbedienstete
+import AustrianLawLean.Fragen.VertragsbediensteteBeendigung
 import AustrianLawLean.Fragen.Verwaltungsabgaben
 import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
 import AustrianLawLean.Fragen.VerwaltungspraxisWertpapiere
@@ -2915,6 +2916,7 @@ import AustrianLawLean.Grundlagen.GrundverkehrFrist
 import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 import AustrianLawLean.Grundlagen.Hoechstdauer
 import AustrianLawLean.Grundlagen.Jugendschutz
+import AustrianLawLean.Grundlagen.Kuendigungstermin
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Lesarten
 import AustrianLawLean.Grundlagen.MaterielleFrist
@@ -3811,6 +3813,7 @@ import AustrianLawLean.NOeKGG.Strafe
 import AustrianLawLean.NOeLTWO.Wahlrecht
 import AustrianLawLean.NOeLVBG.Arbeitszeit
 import AustrianLawLean.NOeLVBG.Ausbildungskosten
+import AustrianLawLean.NOeLVBG.Beendigung
 import AustrianLawLean.NOeLVBG.Dienstverhinderung
 import AustrianLawLean.NOeLVBG.Kuendigung
 import AustrianLawLean.NOeLVBG.Laufbahn
@@ -3925,6 +3928,7 @@ import AustrianLawLean.OoeLVBG.Abfertigung
 import AustrianLawLean.OoeLVBG.Arbeitszeit
 import AustrianLawLean.OoeLVBG.Ausbildungskosten
 import AustrianLawLean.OoeLVBG.Auszahlung
+import AustrianLawLean.OoeLVBG.Beendigung
 import AustrianLawLean.OoeLVBG.Dienstverhinderung
 import AustrianLawLean.OoeLVBG.Familienfreistellung
 import AustrianLawLean.OoeLVBG.Freistellungen
@@ -4155,6 +4159,7 @@ import AustrianLawLean.SbgLSG.Draussen
 import AustrianLawLean.SbgLSG.Hundehaltung
 import AustrianLawLean.SbgLTWO.Wahlrecht
 import AustrianLawLean.SbgLVBG.Abfertigung
+import AustrianLawLean.SbgLVBG.Beendigung
 import AustrianLawLean.SbgLVBG.Dienstverhinderung
 import AustrianLawLean.SbgLVBG.Freistellung
 import AustrianLawLean.SbgLVBG.Kuendigung

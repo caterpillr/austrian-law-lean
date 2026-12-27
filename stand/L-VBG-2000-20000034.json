@@ -46,6 +46,7 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/SbgLVBG/Abfertigung.lean",
+        "AustrianLawLean/SbgLVBG/Beendigung.lean",
         "AustrianLawLean/SbgLVBG/Kuendigung.lean"
       ]
     },
@@ -60,6 +61,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/SbgLVBG/Beendigung.lean",
         "AustrianLawLean/SbgLVBG/Kuendigung.lean"
       ]
     },
@@ -74,6 +76,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/SbgLVBG/Beendigung.lean",
         "AustrianLawLean/SbgLVBG/Kuendigung.lean"
       ]
     },
@@ -88,6 +91,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/SbgLVBG/Beendigung.lean",
         "AustrianLawLean/SbgLVBG/Kuendigung.lean"
       ]
     },
@@ -102,6 +106,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/SbgLVBG/Beendigung.lean",
         "AustrianLawLean/SbgLVBG/Kuendigung.lean"
       ],
       "notiz": "Abs 34: Außerkrafttreten der §§ 1 bis 21, 28 bis 71 und 72 bis 75 mit 1. 7. 2027 (LGBl. Nr. 68/2026)"
@@ -257,6 +262,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/SbgLVBG/Beendigung.lean",
         "AustrianLawLean/SbgLVBG/Freistellung.lean"
       ]
     },
