@@ -1,5 +1,6 @@
 import AustrianLawLean.SchUG.Ausschluss
 import AustrianLawLean.SchUG.Eltern
+import AustrianLawLean.SchUG.Handlungsfaehigkeit
 import AustrianLawLean.SchUG.Schuelervertretung
 import AustrianLawLean.SchUG.Schulalltag
 import AustrianLawLean.SchUG.Schulpartner
@@ -114,7 +115,9 @@ theorem frage_klassenforum_wenige_eltern :
 
 /-- **Frage:** Sie sind geschieden und haben beide die Obsorge. Darf der andere Elternteil in Österreich bei der Schule allein einen Antrag für Ihr Kind stellen? **Antwort:** Ja, jeder von Ihnen darf allein handeln, auch mit Wirkung für den anderen. Sie können seinen Antrag aber wieder zurückziehen, solange die Schule nicht entschieden hat. So hat das Bundesverwaltungsgericht 2021 entschieden. Ein Elternteil ohne Erziehungsrecht kann keinen Antrag stellen. Ab der 9. Schulstufe kann Ihr Kind manche Anträge auch selbst stellen, wenn Sie davon wissen. -/
 theorem frage_antrag_getrennte_eltern :
-    Eltern.antragLiegtVor [⟨true, true⟩] = true ∧ Eltern.antragLiegtVor [⟨true, true⟩, ⟨true, false⟩] = false ∧ Eltern.antragLiegtVor [⟨false, true⟩] = false := by
+    Eltern.antragLiegtVor [⟨true, true⟩] = true ∧ Eltern.antragLiegtVor [⟨true, true⟩, ⟨true, false⟩] = false ∧ Eltern.antragLiegtVor [⟨false, true⟩] = false ∧
+    Handlungsfaehigkeit.handeltSelbst false 9 ja false ⟨true, false⟩ .wiederholen = ja ∧ Handlungsfaehigkeit.handeltSelbst false 8 ja false ⟨true, false⟩ .wiederholen = nein ∧
+    Handlungsfaehigkeit.handeltSelbst false 9 ja false ⟨false, false⟩ .wiederholen = nein ∧ Handlungsfaehigkeit.handeltSelbst false 9 ja false ⟨true, false⟩ .andere = nein := by
   decide
 
 end AustrianLawLean.Fragen.SchulLeben
