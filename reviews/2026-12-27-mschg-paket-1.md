@@ -17,6 +17,8 @@ Neue Bestimmungen: §§ 1, 2, 2a, 2b, 3a, 4, 4a, 6, 7, 8, 8a, 9, 10a, 11, 13, 14
 | `MSchG.DiagrammSchwangerArbeit` | Entscheidungsbaum, Seite `diagramme/schwanger-arbeit` |
 | `Fragen.SchwangerArbeiten` | fünf Fragen (Heben, Kellnern, Befristung, Lohn, Stillzeit) |
 
+Berichtigt nach dem Review vom 27. Dezember 2026 (`reviews/2026-12-27-mschg-paket-1-review.md`, Abschnitt Erledigung).
+
 Geändert: `MSchG.Aufloesung` und `MSchG.Entlassungsschutz` (nur Markierungen), Webseiteneinträge, drei Punkte in
 `site/befunde.md`, `tools/DotExport.lean`, `stand/`.
 
@@ -52,8 +54,10 @@ Geändert: `MSchG.Aufloesung` und `MSchG.Entlassungsschutz` (nur Markierungen), 
 | `verbotWerdende` | § 4 Abs 2 bis 4 | „insbesondere“, „Im Zweifelsfall entscheidet das Arbeitsinspektorat“ |
 | `verbotEinzelfall` | § 4 Abs 5 | „von einem Gutachten eines Arbeitsinspektions- oder Amtsarztes bestätigt wird“ |
 | `verbotStillende` | § 4a Abs 2 | „keinesfalls mit Arbeiten oder Arbeitsverfahren gemäß § 4 Abs. 2 Z 1, 3, 4, 9, 12 und 13“ |
-| `verbotNachEntbindung` | § 5 Abs 3 | „bis zum Ablauf von zwölf Wochen nach ihrer Entbindung“ |
-| `zulassungAusgeschlossen` | § 5 Abs 2 | „solange sie arbeitsunfähig sind“ |
+| `verbotNachEntbindung` | § 5 Abs 1 und 3 | „bis zum Ablauf von acht Wochen nach ihrer Entbindung“, „bis zum Ablauf von zwölf Wochen nach ihrer Entbindung“ |
+| `zulassungAusgeschlossen`, `entgeltVerlust` | § 5 Abs 2 | „solange sie arbeitsunfähig sind“ |
+| `behoerdenAuftrag` | § 5 Abs 4 | „in den ersten Monaten nach ihrer Entbindung“ |
+| `unterrichtungGenuegt, pflichtenAbs5Erfuellt` | §§ 2a Abs 5, 18a Abs 1 | „schriftlich festzuhalten“ |
 | `schlussStunde, einsatzErlaubt` | § 6 | „von zwanzig bis sechs Uhr“, „bis zweiundzwanzig Uhr“ |
 | `sonntagErlaubt, ruheGenuegt` | § 7 | „mindestens 36 Stunden“, „nicht mehr als fünf Dienstnehmer“ |
 | `arbeitszeitErlaubt` | § 8 | „neun Stunden“, „40 Stunden“ |
@@ -64,12 +68,23 @@ Geändert: `MSchG.Aufloesung` und `MSchG.Entlassungsschutz` (nur Markierungen), 
 | `ablaufFolge, ablaufBeiTermin` | § 10a Abs 1 | „gehemmt“ |
 | `bewilligungBis` | § 11 | „Der Ablauf der Beschäftigungsbewilligung“ |
 | `parteiNach13` | § 13 | „Im gerichtlichen Verfahren“ |
-| `entgeltAnspruch` | § 14 Abs 1 bis 3 | „13 Wochen“ |
+| `entgeltAnspruch` | §§ 14 Abs 1 bis 3, 22a | „13 Wochen“, „keinen Anspruch nach § 14 Abs. 2“ |
 | `sonderzahlungAnteil` | § 14 Abs 4 | „sonstige, insbesondere einmalige Bezüge“ |
 
 ## Geänderte Ergebnisse und Signaturen
 
-Keine. Bestehende Definitionen und Sätze sind unverändert.
+Gegenüber dem Stand vor dem Paket keine: die Module des Pakets sind neu, die älteren sind unverändert. Gegenüber dem
+ersten Stand des Pakets:
+
+* `verbotNachEntbindung (besonders) (verkuerzung tageSeit) (a)`: rechnet das Verbot jeder Arbeit nach § 5 Abs 1 davor; nie
+  `nein`.
+* `entgeltVerlust (arbeitsunfaehig …) : Option Bool`; `behoerdenAuftrag` mit `inDenErstenMonaten : Wertung`;
+  `schutzpflichtTabakrauch` mit `raucht`.
+* `sonntagErlaubt : Option Bool`, `klageRechtzeitig` und `wiederaufnahmeAntrag` mit `regel` und `Option Wertung`,
+  `anfechtungFreie` mit `regel`.
+* `entgeltAnspruch` mit `dienstrechtsAnspruch`, neuer Ausgang `ruhtDienstrecht`.
+* `unterrichtungGenuegt` mit Dienststelle und Personalvertretung; neu `pflichtenAbs5Erfuellt`.
+* Diagramm: neue Fragen und Blätter (`sonderregeln`), `listeAus`, `nachtAus`, `abendAus`, `Fall`.
 
 ## Rechtsprechung
 
@@ -87,27 +102,20 @@ Aufzählung beschränkt). Die anderen Module führen nur Wortlautfragen.
 
 ## Mutation
 
-`tools/mutiere.py -j 1` über die fünf neuen Modul-Dateien, zweiter Lauf nach den ergänzten Sätzen:
+`tools/mutiere.py -j 1`, erster Lauf über die fünf Modul-Dateien (vor dem Review): 595 gültige Mutanten, 8 überlebt, alle
+gleichwertig. Nach der Behebung des Reviews nur über die geänderten und neuen Definitionen:
 
 | Modul | gültig | getötet | überlebt |
 | --- | --- | --- | --- |
-| `GeltungGefahren1` | 92 | 91 | 1 |
-| `VerboteneArbeiten4` | 191 | 189 | 2 |
-| `ArbeitszeitStillen6` | 127 | 127 | 0 |
-| `BefristungEntgelt10` | 131 | 126 | 5 |
-| `DiagrammSchwangerArbeit` | 54 | 54 | 0 |
+| `VerboteneArbeiten4` | 36 | 35 | 1 |
+| `ArbeitszeitStillen6` | 18 | 18 | 0 |
+| `GeltungGefahren1` | 32 | 31 | 1 |
+| `BefristungEntgelt10` | 36 | 36 | 0 |
+| `DiagrammSchwangerArbeit` | 46 | 45 | 1 |
 
-Die acht Überlebenden sind gleichwertig zum Original: vertauschte Argumente von `Wertung.und` und `Wertung.oder` (drei);
-`faellt 0` gegen `faellt 1`, weil für die dort erreichbaren Ziffern erst die 20. Woche zählt (zwei);
-`beginnAchtwochenfrist` mit anderem `besonders` oder anderen Freistellungstagen, die den Beginn nicht verschieben (zwei);
-`bewilligungBis` mit `le` statt `lt`, bei gleichen Daten dasselbe Ergebnis (eines). `ablaufBeiTermin` hat deshalb im Lauf
-keinen Killer; ein eigener Mutant (Ablauf und Meldung vertauscht) wird getötet.
-
-Satz ohne brechenden Mutanten: `schwanger_verlinkt`; der eigene Mutant an `knoten` (leere Links) bricht ihn. Für die
-Definitionen ohne gültigen Mutanten im Diagramm gezielte Mutanten: `fragAngestellt`, `fragGeburt`, `fragListe`,
-`fragZeiten`, `fragLang`, `blattId`, `knoten`, `Baum.fragen` getötet. `Baum.kennung` überlebte und wird seither von
-`schwanger_alle_erreicht` erfasst. `Blatt.text`, `Blatt.nor` und `Baum.teilbaeume` sind Texte, Verweise und eine
-Hilfsfunktion eines Satzes; dafür gibt es keinen eigenen Mutanten.
+Überlebende: `faellt 0` gegen `faellt 1` in `verbotNachEntbindung` und vertauschte Argumente von `Wertung.und` in
+`anfechtungFreie` sind gleichwertig. `max 22` gegen `max 21` in `nachtAus` war eine Lücke (Ende zwischen 21 und 22 Uhr);
+ein Beispiel ist ergänzt, die Mutanten von `nachtAus` sind danach alle getötet.
 
 ## Offene Punkte und was nicht geprüft wurde
 
@@ -116,5 +124,7 @@ Hilfsfunktion eines Satzes; dafür gibt es keinen eigenen Mutanten.
 * Gebaut mit `--wfail`: die neuen Module, `Fragen.Mutterschutz`, `Faelle.Wochenbett`, `Formvorschriften.Uebersicht` und die
   geänderten MSchG-Module; dazu die Module aus `tools/DotExport.lean`.
 * `wiederaufnahmeAntrag` und `klageRechtzeitig` geben vor 2000 `offen` (freie Tage nicht belegt).
+* Was § 13d GehG und § 24b VBG geben, ist nicht gerechnet, nur genannt. Die Verordnung zu § 3 Abs 3 ist nicht erfasst.
+* § 4 Abs 5 und 6 rechnet der Baum nicht; die Liste unter dem Bild nennt beides.
 * § 163 ASVG (Sonderwochengeld) nur nach dem RIS-Stand gelesen, die Übergangsregel in § 800 ASVG nicht.
 * Zwei RIS-Abfragen beim Nachtragen der Hashes liefen mit der Vorgabepause von 1 s statt 8 s.

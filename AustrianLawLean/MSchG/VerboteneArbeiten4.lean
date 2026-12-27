@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.MSchG.Schutzfristen
 
 /-!
 # Mutterschutzgesetz 1979: Verbotene Arbeiten, Freistellung mit Zeugnis (§§ 3 Abs 3 und 3a, 4, 4a, 5 Abs 2 bis 4)
@@ -41,8 +42,8 @@ Entscheidungstexte sind nicht durchsucht.
   Mit `befoerderungsmittel` ist nur die Arbeit auf dem fahrenden Beförderungsmittel gemeint, nicht der Arbeitsweg.
 * **VwGH 86/08/0081** (ECLI:AT:VWGH:1987:1986080081.X01): »Die "Gefahr einer Berufserkrankung" im Sinne des § 4 Abs 2 Z 3 MSchG ist nicht schon deshalb, weil eine bestimmte (durch Einwirkung eines bestimmten Arbeitsstoffes hervorgerufene) Erkrankung in die Liste der Berufskrankheiten nach Anlage 1 zum ASVG aufgenommen ist, bei jeglicher Einwirkung dieses Arbeitsstoffes auf eine werdende Mutter gegeben.«
 * Der einzige Treffer zu `"MuttSchG §4a"` (RS0103111) betrifft Unterhalt und ist nicht herangezogen. Der VfGH hat im Erkenntnis
-  zu G95/2024 (ECLI:AT:VFGH:2024:G95.2024) einen Antrag gegen die Entgeltfortzahlung bei Verboten nach § 4a abgewiesen; siehe
-  `MSchG.BefristungEntgelt10`.
+  zu G95/2024 (ECLI:AT:VFGH:2024:G95.2024, Beschluss) die Behandlung eines Antrags gegen die Entgeltfortzahlung bei Verboten
+  nach § 4a abgelehnt; siehe `MSchG.BefristungEntgelt10`.
 
 ## Spannungen
 
@@ -61,7 +62,10 @@ Entscheidungstexte sind nicht durchsucht.
   Arbeitsinspektorats führt das Modell nie zu einem ‚nein‘; höchstens bleibt es offen.
 * **Lasten (`mschg_lasten_grenzen`):** Verboten ab mehr als 5 kg regelmäßig oder mehr als 10 kg gelegentlich beim Heben, ab
   mehr als 8 kg oder mehr als 15 kg beim Bewegen und Befördern. Genau 5 kg sind von der Z 1 nicht erfasst.
-* **Stehen (`mschg_stehen_grenzen`):** Ab der 20. Woche sind mehr als vier Stunden auch mit Sitzgelegenheit verboten.
+* **Stehen (`mschg_stehen_grenzen`):** Ab der 21. Woche sind mehr als vier Stunden auch mit Sitzgelegenheit verboten.
+* **Nach der Geburt (`mschg_nach_entbindung_zwoelf_wochen`):** In den ersten acht Wochen (bei Früh-, Mehrlings- und
+  Kaiserschnittgeburt mindestens zwölf) darf sie gar nicht arbeiten. Danach gilt bis zur zwölften Woche noch ein Teil der
+  Liste.
 
 ## Nicht modelliert
 
@@ -238,14 +242,16 @@ def verbotTabakrauch (raucht : Bool) (artDesBetriebsGestattet : Wertung) : Wertu
   if raucht then .offen else artDesBetriebsGestattet
 
 /-- § 4 Abs 6 Satz 2: Muss der Dienstgeber Maßnahmen treffen, damit Kolleginnen und Kollegen im selben Raum die werdende
-    Mutter nicht dem Rauch aussetzen? Wenn keine räumliche Trennung möglich ist; sonst sagt der Satz nichts.
+    Mutter nicht dem Rauch aussetzen? Wenn sie selbst nicht raucht (‚die werdende Mutter‘ des Satzes 1) und keine
+    räumliche Trennung möglich ist; sonst sagt der Satz nichts.
     @key p4/abs6/satz2 -/
-def schutzpflichtTabakrauch (raeumlicheTrennungMoeglich : Bool) : Option Bool :=
-  if raeumlicheTrennungMoeglich then none else some true
+def schutzpflichtTabakrauch (raucht raeumlicheTrennungMoeglich : Bool) : Option Bool :=
+  if raucht || raeumlicheTrennungMoeglich then none else some true
 
 theorem mschg_tabakrauch :
     verbotTabakrauch false .ja = .ja ∧ verbotTabakrauch false .nein = .nein ∧ verbotTabakrauch true .ja = .offen ∧
-    schutzpflichtTabakrauch false = some true ∧ schutzpflichtTabakrauch true = none := by decide
+    schutzpflichtTabakrauch false false = some true ∧ schutzpflichtTabakrauch false true = none ∧
+    schutzpflichtTabakrauch true false = none := by decide
 
 /-! ## Stillende Mütter (§ 4a) -/
 
@@ -296,35 +302,54 @@ theorem mschg_stillmeldung :
 /-- Die Ziffern, die § 5 Abs 3 nennt. -/
 def nachGeburtZiffer (n : Nat) : Bool := n == 1 || n == 2 || n == 3 || n == 4 || n == 8 || n == 9 || n == 12 || n == 13
 
-/-- § 5 Abs 3: Verboten bis zum Ablauf von zwölf Wochen nach der Entbindung? `tageSeit`: Tage seit der Entbindung; der
-    84. Tag gehört noch dazu (§ 902 ABGB). Danach und für andere Ziffern sagt Abs 3 nichts (`offen`). Für Z 2 entfällt die
-    Wochenregel, für Z 9 gilt der erste Satz, der Rest ist offen.
+/-- § 5 Abs 1 und 3: Ist die Arbeit nach der Entbindung verboten? Zuerst das Verbot jeder Arbeit nach Abs 1 (acht Wochen,
+    bei besonderer Geburt mindestens zwölf, mit Verkürzung der Frist vor der Geburt bis 16 Wochen, gerechnet in
+    `Schutzfristen.schutzfristNachTage`): `besonders`: Früh-, Mehrlings- oder Kaiserschnittgeburt; `verkuerzung`: Tage nach
+    `Schutzfristen.verkuerzungTage`; `tageSeit`: Tage seit der Entbindung. Danach bis zum 84. Tag (§ 902 ABGB) die Ziffern
+    des Abs 3; für Z 2 entfällt die Wochenregel, für Z 9 gilt der erste Satz. Sonst `offen` (andere Verbote, etwa nach Abs 2
+    oder 4, sind damit nicht beurteilt); das Ergebnis ist nie `nein`.
     @key p5/abs3 -/
-def verbotNachEntbindung (tageSeit : Nat) (a : Arbeit) : Wertung :=
-  if !(nachGeburtZiffer (ziffer a) && decide (tageSeit ≤ 84)) then .offen
-  else match a with
-    | .tempo _ kraefte _ => if kraefte = .ja then .ja else .offen
-    | _ => faellt 0 a
+def verbotNachEntbindung (besonders : Bool) (verkuerzung tageSeit : Nat) (a : Arbeit) : Wertung :=
+  if tageSeit ≤ Schutzfristen.schutzfristNachTage besonders verkuerzung then .ja
+  else if !(nachGeburtZiffer (ziffer a) && decide (tageSeit ≤ 84)) then .offen
+  else
+    let kern : Wertung := match a with
+      | .tempo _ kraefte _ => kraefte
+      | _ => faellt 0 a
+    if kern = .ja then .ja else .offen
 
+/-- Am Tag 10 ist jede Arbeit verboten, auch 3 kg heben. Nach acht Wochen (Tag 57) gilt nur noch die Liste; bei besonderer
+    Geburt reicht das Verbot jeder Arbeit bis Tag 84. -/
 theorem mschg_nach_entbindung_zwoelf_wochen :
-    verbotNachEntbindung 84 (.lasten true true 6000 false .offen) = .ja ∧
-    verbotNachEntbindung 85 (.lasten true true 6000 false .offen) = .offen ∧
-    verbotNachEntbindung 50 (.stehen true false 600) = .ja ∧ verbotNachEntbindung 50 .befoerderungsmittel = .offen ∧
-    verbotNachEntbindung 50 .holzschaelen = .ja ∧ verbotNachEntbindung 50 (.tempo .akkordFliessPraemie .nein false) = .offen ∧
-    verbotNachEntbindung 50 (.tempo .sonstigesTempo .ja false) = .ja := by decide
+    verbotNachEntbindung false 0 10 (.lasten true true 3000 false .offen) = .ja ∧
+    verbotNachEntbindung false 0 56 .befoerderungsmittel = .ja ∧
+    verbotNachEntbindung false 0 57 (.lasten true true 3000 false .offen) = .offen ∧
+    verbotNachEntbindung false 0 57 (.lasten true true 6000 false .offen) = .ja ∧
+    verbotNachEntbindung true 0 84 (.lasten true true 3000 false .offen) = .ja ∧
+    verbotNachEntbindung false 56 112 .befoerderungsmittel = .ja ∧
+    verbotNachEntbindung false 0 84 (.lasten true true 6000 false .offen) = .ja ∧
+    verbotNachEntbindung false 0 85 (.lasten true true 6000 false .offen) = .offen ∧
+    verbotNachEntbindung false 0 60 (.stehen true false 600) = .ja ∧
+    verbotNachEntbindung false 0 60 .befoerderungsmittel = .offen ∧
+    verbotNachEntbindung false 0 60 .holzschaelen = .ja ∧
+    verbotNachEntbindung false 0 60 (.tempo .akkordFliessPraemie .nein false) = .offen ∧
+    verbotNachEntbindung false 0 60 (.tempo .sonstigesTempo .ja false) = .ja := by decide
 
 /-- § 5 Abs 2 Satz 1: Darf sie über die Schutzfrist hinaus beschäftigt werden? Nein, solange sie arbeitsunfähig ist.
     @key p5/abs2/satz1 -/
 def zulassungAusgeschlossen (arbeitsunfaehig : Bool) : Option Bool := if arbeitsunfaehig then some true else none
 
-/-- § 5 Abs 2 Satz 2 und 3: Verliert sie das Entgelt für die Dauer der Säumnis?
+/-- § 5 Abs 2 Satz 2 und 3: Verliert sie das Entgelt für die Dauer der Säumnis? Die Pflichten treffen nur die
+    Arbeitsunfähige; ohne Arbeitsunfähigkeit sagen die Sätze nichts (`none`).
     @key p5/abs2/satz2, p5/abs2/satz3 -/
-def entgeltVerlust (angezeigt verlangt bestaetigt : Bool) : Bool := !angezeigt || (verlangt && !bestaetigt)
+def entgeltVerlust (arbeitsunfaehig angezeigt verlangt bestaetigt : Bool) : Option Bool :=
+  if arbeitsunfaehig then some (!angezeigt || (verlangt && !bestaetigt)) else none
 
 theorem mschg_arbeitsunfaehigkeit :
     zulassungAusgeschlossen true = some true ∧ zulassungAusgeschlossen false = none ∧
-    entgeltVerlust true false false = false ∧ entgeltVerlust false false true = true ∧
-    entgeltVerlust true true false = true ∧ entgeltVerlust true true true = false := by decide
+    entgeltVerlust false false false false = none ∧
+    entgeltVerlust true true false false = some false ∧ entgeltVerlust true false false true = some true ∧
+    entgeltVerlust true true true false = some true ∧ entgeltVerlust true true true true = some false := by decide
 
 /-- § 5 Abs 4: Was darf die Verwaltungsbehörde tun? -/
 inductive Auftrag where
@@ -332,14 +357,24 @@ inductive Auftrag where
   | kann
   /-- Abs 4 sagt dazu nichts. -/
   | nichtGeregelt
+  /-- Ob es noch die ersten Monate sind, ist nicht entschieden. -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- § 5 Abs 4: mit dem Zeugnis eines Arbeitsinspektions- oder Amtsarztes, dass sie nicht voll leistungsfähig ist.
+/-- § 5 Abs 4: mit dem Zeugnis eines Arbeitsinspektions- oder Amtsarztes, dass sie in den ersten Monaten nach der
+    Entbindung nicht voll leistungsfähig ist. `inDenErstenMonaten`: das Gesetz nennt keine Zahl.
     @key p5/abs4 -/
-def behoerdenAuftrag (zeugnisNichtVollLeistungsfaehig : Bool) : Auftrag :=
-  if zeugnisNichtVollLeistungsfaehig then .kann else .nichtGeregelt
+def behoerdenAuftrag (zeugnisNichtVollLeistungsfaehig : Bool) (inDenErstenMonaten : Wertung) : Auftrag :=
+  if !zeugnisNichtVollLeistungsfaehig then .nichtGeregelt
+  else match inDenErstenMonaten with
+    | .ja => .kann
+    | .nein => .nichtGeregelt
+    | .offen => .offen
 
-theorem mschg_behoerdenauftrag : behoerdenAuftrag true = .kann ∧ behoerdenAuftrag false = .nichtGeregelt := by decide
+/-- Mit Zeugnis, aber Jahre später: die Behörde hat nach Abs 4 nichts aufzutragen. -/
+theorem mschg_behoerdenauftrag :
+    behoerdenAuftrag true .ja = .kann ∧ behoerdenAuftrag true .nein = .nichtGeregelt ∧
+    behoerdenAuftrag true .offen = .offen ∧ behoerdenAuftrag false .ja = .nichtGeregelt := by decide
 
 /-! ## Freistellungszeugnis (§ 3 Abs 3 und 3a) -/
 

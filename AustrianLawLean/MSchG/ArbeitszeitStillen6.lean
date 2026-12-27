@@ -138,29 +138,33 @@ structure Betrieb where
   sonstVerboten : Bool
   deriving DecidableEq, Repr
 
-/-- § 7 Abs 1 bis 3 und 5: Darf an einem Sonn- oder Feiertag beschäftigt werden?
+/-- § 7 Abs 1 bis 3 und 5: Darf an einem Sonn- oder Feiertag beschäftigt werden? `none`: unmögliche Zahlen (die anderen
+    mit gleichartiger Beschäftigung sind weniger als alle Dienstnehmer, zu denen sie selbst zählt).
     @key p7/abs1, p7/abs2, p7/abs3, p7/abs5 -/
-def sonntagErlaubt (b : Betrieb) : Bool :=
-  !b.sonstVerboten &&
+def sonntagErlaubt (b : Betrieb) : Option Bool :=
+  if b.dienstnehmer ≤ b.gleichartigeAndere then none
+  else some (!b.sonstVerboten &&
     (b.brancheZ1 || (b.sonntagsarbeitZugelassen && b.ruhetagFuerAlle) ||
       (b.sonntagsarbeitZugelassen && decide (b.dienstnehmer ≤ 5) && b.gleichartigeAndere == 1) ||
-      b.nurWochenendeBisher || b.bewilligt)
+      b.nurWochenendeBisher || b.bewilligt))
 
 /-- Betrieb ohne jede Ausnahme. -/
 def ohneAusnahme : Betrieb := ⟨false, false, false, 10, 0, false, false, false⟩
 
 theorem mschg_sonntag_kleinbetrieb :
-    sonntagErlaubt ohneAusnahme = false ∧
-    sonntagErlaubt { ohneAusnahme with brancheZ1 := true } = true ∧
-    sonntagErlaubt { ohneAusnahme with sonntagsarbeitZugelassen := true, ruhetagFuerAlle := true } = true ∧
-    sonntagErlaubt { ohneAusnahme with ruhetagFuerAlle := true } = false ∧
-    sonntagErlaubt { ohneAusnahme with sonntagsarbeitZugelassen := true, dienstnehmer := 5, gleichartigeAndere := 1 } = true ∧
-    sonntagErlaubt { ohneAusnahme with sonntagsarbeitZugelassen := true, dienstnehmer := 6, gleichartigeAndere := 1 } = false ∧
-    sonntagErlaubt { ohneAusnahme with sonntagsarbeitZugelassen := true, dienstnehmer := 5, gleichartigeAndere := 2 } = false ∧
-    sonntagErlaubt { ohneAusnahme with sonntagsarbeitZugelassen := true, dienstnehmer := 5, gleichartigeAndere := 0 } = false ∧
-    sonntagErlaubt { ohneAusnahme with nurWochenendeBisher := true } = true ∧
-    sonntagErlaubt { ohneAusnahme with bewilligt := true } = true ∧
-    sonntagErlaubt { ohneAusnahme with brancheZ1 := true, sonstVerboten := true } = false := by decide
+    sonntagErlaubt ohneAusnahme = some false ∧
+    sonntagErlaubt { ohneAusnahme with brancheZ1 := true } = some true ∧
+    sonntagErlaubt { ohneAusnahme with sonntagsarbeitZugelassen := true, ruhetagFuerAlle := true } = some true ∧
+    sonntagErlaubt { ohneAusnahme with ruhetagFuerAlle := true } = some false ∧
+    sonntagErlaubt { ohneAusnahme with sonntagsarbeitZugelassen := true, dienstnehmer := 5, gleichartigeAndere := 1 } = some true ∧
+    sonntagErlaubt { ohneAusnahme with sonntagsarbeitZugelassen := true, dienstnehmer := 6, gleichartigeAndere := 1 } = some false ∧
+    sonntagErlaubt { ohneAusnahme with sonntagsarbeitZugelassen := true, dienstnehmer := 5, gleichartigeAndere := 2 } = some false ∧
+    sonntagErlaubt { ohneAusnahme with sonntagsarbeitZugelassen := true, dienstnehmer := 5, gleichartigeAndere := 0 } = some false ∧
+    sonntagErlaubt { ohneAusnahme with nurWochenendeBisher := true } = some true ∧
+    sonntagErlaubt { ohneAusnahme with bewilligt := true } = some true ∧
+    sonntagErlaubt { ohneAusnahme with brancheZ1 := true, sonstVerboten := true } = some false ∧
+    sonntagErlaubt { ohneAusnahme with dienstnehmer := 3, gleichartigeAndere := 3 } = none ∧
+    sonntagErlaubt { ohneAusnahme with dienstnehmer := 3, gleichartigeAndere := 2 } = some false := by decide
 
 /-- § 7 Abs 4: Genügt die Ruhezeit in der folgenden Woche? Nach Sonntagsarbeit 36 Stunden mit einem ganzen Wochentag, nach
     Feiertagsarbeit 24 Stunden im Anschluss an eine Nachtruhe (fehlt dort der ganze Wochentag, ist es `offen`).

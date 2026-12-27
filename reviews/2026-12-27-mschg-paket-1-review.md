@@ -171,3 +171,43 @@ Wortlaut oder Aussage am Rechtssatz geprüft, passt: RS0121663, RS0134752, RS008
 * EuGH zur Richtlinie 92/85/EWG (kein Befund hängt davon ab).
 * Verordnung zu § 3 Abs 3; Fassungen vor der gelesenen (§§ 4, 6, 7 ohne Stichtag); ASVG (Wochengeld) nicht gegengelesen.
 * `site/build.py`, Links der neuen Seite, Bild (SVG nur über die `.dot`-Datei gelesen); Mutation, Gate, Bau.
+
+## Erledigung
+
+Stand: 27. Dezember 2026. Alle Befunde am Normtext geprüft (RIS, geltende Fassung, aus dem Zwischenspeicher).
+
+**Frage an die Maintainer:** Heimarbeit und Privathaushalt führt der Baum nicht weiter, sondern verweist auf Sonderregeln
+(Vorschlag des Reviews).
+
+| Befund | Erledigung |
+| --- | --- |
+| K1.1 | Zwei Zeitfragen: nach 22 Uhr (Ausnahmen nur Bühne und Kino mit Bewilligung bis 23, Theaterarbeitsgesetz bis 24 Uhr), dann nach 20 Uhr oder Sonntag. Unter dem Bild je Branche Uhrzeit und Bewilligung, alle Fälle des § 7 Abs 2 und 3 samt Ersatzruhe. Beispiel: Pflege 20 bis 6 Uhr ergibt ‚Nein‘; Bühne mit Bewilligung 20 bis 23 Uhr nicht. |
+| K1.2 | Frage und Liste nennen jede Ziffer des § 4 Abs 2 sowie Abs 1, 3 und 6, Bewegen über 8 bzw. 15 kg mit Zahlen. |
+| K1.3 | Die Frage nennt Fachärztin, Amtsarzt und Arbeitsinspektionsarzt; gerechnet mit `freistellungsZeugnis`. |
+| K1.4 | Lehrerinnen an öffentlichen Pflichtschulen im ersten Kasten (Art 14 Abs 2 B-VG gelesen); Beispiel Landesdienst mit Bundesdienstrecht. |
+| K2.1 | Eingabe `arbeitsunfaehig`; ohne sie `none`. Beispiel: ohne Arbeitsunfähigkeit und ohne Anzeige kein Verlust mehr. |
+| K2.2 | Ohne Meldung zur Arbeit `offen` (bei Fristversäumnis weiter `nein`). |
+| K2.3 | § 5 Abs 1 mit `Schutzfristen.schutzfristNachTage` davor; das Ergebnis ist nie `nein`. Beispiel: Tag 10, 3 kg: `ja`. |
+| K2.4 | Frage, Befunde-Seite und Diagrammseite nennen die Gründe des § 14 und dass Sonntags- und Überstundenausfall nicht zählen. |
+| K2.5 | ‚vor dem Ablauf gemeldet‘. |
+| K2.6 | § 22a, § 13d GehG und § 24b VBG gelesen; Eingabe `dienstrechtsAnspruch`, Ausgang `ruhtDienstrecht`. Beispiel: Freistellung mit Zeugnis, keine Beschäftigung: ohne Anspruch `schnittVorVerbot`, mit Anspruch `ruhtDienstrecht`. |
+| K2.7 | Eigenes Endblatt ‚Sonderregeln‘ für Heimarbeit und in den Haushalt aufgenommene Hausangestellte. Beispiel: Haushalt mit Sonntagsarbeit endet nicht mehr bei ‚Nein‘. |
+| K2.8 | Befund und Endkasten nennen § 3 Abs 3 und § 5 Abs 3. |
+| K2.9 | ‚tägliche Normalarbeitszeit nach Gesetz oder Kollektivvertrag‘. |
+| K2.10 | Regel ist Parameter; Lesart (materielle Frist, Einlangen, Verschiebung wie in `AZG.Ueberstunden7` und `ARG.BetriebsvereinbarungAusnahme12b`) und Gegenlesart im Kopf, für § 10 Abs 5 ebenso. Anders als dort ist eine spätere Klage `nein`, weil § 10 Abs 8 den Beginn nennt. Beispiel: Ausspruch 7. 3. 2026, Klage 23. 3.: mit Verschiebung `ja`, ohne `nein`. |
+| K3.1 | `behoerdenAuftrag` mit ‚in den ersten Monaten‘ als Wertung; `schutzpflichtTabakrauch` mit `raucht`. |
+| K3.2 | `pflichtenAbs5Erfuellt` (schriftlich festhalten und unterrichten); Personalvertretung nach § 18a Abs 1. |
+| K3.3 | Klage vor Ausspruch, Antrag vor Wiederaufnahme und unmögliche Zahlen in `sonntagErlaubt` ergeben `none`. |
+| K3.4 | Der Baum rechnet § 4 Abs 1, 3 und 4 mit `verbotWerdende`; Beispiele an acht und neun Wochen, 20. und 21. Woche, 22 Uhr. |
+| K4.1 | ‚ab der 21. Schwangerschaftswoche‘. |
+| K4.2 | Spruch im VfGH-Volltext: die Behandlung des Antrags wird abgelehnt (Beschluss). ‚abgewiesen‘ berichtigt. |
+| K4.3 | Nicht umgesetzt: `tools/stellen.py` erlaubt ‚siehe Modul X‘ als Begründung ausdrücklich. Ein `@key` in `MSchG.Mutterschutz` nähme das ganze ältere Modul neu in die Abdeckungsprüfung (81 offene Stellen der §§ 15 ff), das gehört nicht in dieses Paket. |
+
+**Rechtsprechung nachgeprüft:** RS0121535, RS0113372, RS0113734, RS0115025, RS0016838, VwGH 86/08/0081 und 2009/12/0187
+stimmen mit den Zitaten in den Modulen überein (RS0115025 hat einen zweiten, nicht zitierten Satz). Justiz,
+Normabfrage `MuttSchG §4` und `§4a`: je 1 Treffer, wie vermerkt. Die übrigen Trefferzahlen sind nicht neu abgefragt.
+
+**Offen:** Kein Gate, kein Vollbau, `site/build.py` und der Link-Check liefen nicht. VfGH G166/2017 und G160/2016 und die
+Verordnung zu § 3 Abs 3 sind nicht nachgelesen.
+
+**Mutation:** siehe Paketbericht.

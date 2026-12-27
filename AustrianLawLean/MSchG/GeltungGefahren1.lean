@@ -48,13 +48,19 @@ und `§3a` sowie dieselben Nummern unter `"MuttSchG §…"` (je 0 Treffer). Die 
 * **Ausgenommen ist nicht schutzlos (`mschg_landesdienst_ausserhalb`):** Für Land- und Gemeindebedienstete außerhalb von Betrieben
   und für Landarbeit gilt dieses Gesetz nicht. Damit ist nichts darüber gesagt, welchen Schutz die Landesgesetze oder das
   Landarbeitsrecht geben.
-* **Freie Dienstnehmerinnen (`mschg_freie_dienstnehmerin`):** Von den Beschäftigungsverboten gilt für sie nur der Zeitraum
-  rund um die Geburt (§ 3 und § 5 Abs 1 und 3), nicht die Liste verbotener Arbeiten des § 4. Gegen eine Kündigung wegen der
-  Schwangerschaft können sie klagen (§ 10 Abs 8).
+* **Freie Dienstnehmerinnen (`mschg_freie_dienstnehmerin`):** Für sie gelten das Verbot rund um die Geburt, das Verbot mit
+  Freistellungszeugnis in der ganzen Schwangerschaft (§ 3 Abs 3) und nach der Geburt bis zur zwölften Woche ein Teil der
+  verbotenen Arbeiten (§ 5 Abs 3). Die übrigen Verbote, etwa die Liste in der Schwangerschaft, gelten nicht. Gegen eine
+  Kündigung wegen der Schwangerschaft können sie klagen (§ 10 Abs 8).
 * **Stufenfolge (`mschg_stufen_reihenfolge`):** Freigestellt wird erst, wenn weder eine Änderung noch ein anderer
   geeigneter Arbeitsplatz hilft.
 * **Sonderfreistellung (`mschg_sonderfreistellung_ausgelaufen`):** Seit 1. Jänner 2023 gibt es aus § 3a keinen neuen
   Freistellungsanspruch mehr. Die Freistellung mit fachärztlichem Zeugnis (§ 3 Abs 3) bleibt davon unberührt.
+
+**Lesart zur Klagefrist (§ 10 Abs 8):** Die zwei Wochen sind eine materielle Frist: `klage` ist der Tag, an dem die Klage
+bei Gericht eingelangt ist, und ein Ende am freien Tag rückt (`Regel.zivilrecht`, wie bei den Anfechtungsfristen in
+`AZG.Ueberstunden7` und `ARG.BetriebsvereinbarungAusnahme12b`). **Gegenlesart:** eine prozessuale Klagefrist, bei der der
+Postlauf nicht zählt; dann ist als `klage` der Tag der Aufgabe einzusetzen. Die Regel ist ein Parameter.
 
 **Annahmen:** Die Einordnung der Person (Dienstnehmerin, Lehrling, Betrieb oder Verwaltung) ist Eingabe. Die Zumutbarkeit
 ist eine Wertung.
@@ -211,14 +217,23 @@ theorem mschg_ueberpruefen_anlaesse :
     ueberpruefen .sonst = .offen := by decide
 
 /-- § 2a Abs 5: Sind die Unterrichteten die richtigen? Alle Dienstnehmerinnen, oder Betriebsrat und
-    Sicherheitsvertrauenspersonen.
+    Sicherheitsvertrauenspersonen. In Dienststellen, die nicht unter den II. Teil des ArbVG fallen
+    (`dienststelle`), tritt an die Stelle des Betriebsrats die Personalvertretung (§ 18a Abs 1).
     @key p2a/abs5 -/
-def unterrichtungGenuegt (alleDienstnehmerinnen betriebsrat sicherheitsvertrauenspersonen : Bool) : Bool :=
-  alleDienstnehmerinnen || (betriebsrat && sicherheitsvertrauenspersonen)
+def unterrichtungGenuegt (dienststelle alleDienstnehmerinnen betriebsrat personalvertretung
+    sicherheitsvertrauenspersonen : Bool) : Bool :=
+  alleDienstnehmerinnen || ((if dienststelle then personalvertretung else betriebsrat) && sicherheitsvertrauenspersonen)
+
+/-- § 2a Abs 5: Sind beide Pflichten erfüllt, das schriftliche Festhalten und die Unterrichtung (`unterrichtet` aus
+    `unterrichtungGenuegt`)? -/
+def pflichtenAbs5Erfuellt (schriftlichFestgehalten unterrichtet : Bool) : Bool := schriftlichFestgehalten && unterrichtet
 
 theorem mschg_unterrichtung :
-    unterrichtungGenuegt true false false = true ∧ unterrichtungGenuegt false true true = true ∧
-    unterrichtungGenuegt false true false = false ∧ unterrichtungGenuegt false false true = false := by decide
+    unterrichtungGenuegt false true false false false = true ∧ unterrichtungGenuegt false false true false true = true ∧
+    unterrichtungGenuegt false false true false false = false ∧ unterrichtungGenuegt false false false false true = false ∧
+    unterrichtungGenuegt false false false true true = false ∧ unterrichtungGenuegt true false false true true = true ∧
+    unterrichtungGenuegt true false true false true = false ∧ pflichtenAbs5Erfuellt true true = true ∧
+    pflichtenAbs5Erfuellt false true = false ∧ pflichtenAbs5Erfuellt true false = false := by decide
 
 /-! ## Die Stufenfolge (§ 2b) -/
 
@@ -302,45 +317,54 @@ theorem mschg_uebergang_3a :
 /-- Seit diesem Tag gelten § 1 Abs 5 und § 10 Abs 8. -/
 def freieSeit : Datum := ⟨2016, 1, 1⟩
 
-/-- Die Klage ist binnen zwei Wochen nach Ausspruch der Kündigung einzubringen (§ 10 Abs 8 Satz 1); ein Ende an einem
-    freien Tag rückt nach `Regel.zivilrecht`. Freie Tage vor 2000 sind nicht belegt: früher `offen`. -/
-def klageRechtzeitig (ausspruch klage : Datum) : Wertung :=
-  if Datum.lt ausspruch ⟨2000, 1, 1⟩ then .offen
-  else (Regel.zivilrecht.ende (argKalender .offen) (ausspruch.toTag + 14)).rechtzeitig klage.toTag
+/-- Die Klage ist binnen zwei Wochen nach Ausspruch der Kündigung einzubringen (§ 10 Abs 8 Satz 1). `regel`: wie ein
+    Ende an einem freien Tag rückt (Lesart im Dateikopf: `Regel.zivilrecht`). Freie Tage vor 2000 sind nicht belegt: früher
+    `offen`. `none`: Klage vor dem Ausspruch. -/
+def klageRechtzeitig (regel : Regel) (ausspruch klage : Datum) : Option Wertung :=
+  if Datum.lt klage ausspruch then none
+  else if Datum.lt ausspruch ⟨2000, 1, 1⟩ then some .offen
+  else some ((regel.ende (argKalender .offen) (ausspruch.toTag + 14)).rechtzeitig klage.toTag)
 
 /-- § 10 Abs 8: Ist die Anfechtung einer Kündigung begründet? `wegenSchwangerschaft`: glaubhaft gemachter
     Anfechtungsgrund (Kündigung wegen der Schwangerschaft oder eines Beschäftigungsverbots, ausgesprochen bis vier Monate
     nach der Geburt); `anderesMotiv`: höhere Wahrscheinlichkeit für ein anderes vom Dienstgeber glaubhaft gemachtes
-    Motiv. `none` vor 2016 oder bei einer Kündigung nach dieser Zeit (Eingabe `bisVierMonate`).
+    Motiv. `none` vor 2016, bei einer Kündigung nach dieser Zeit (Eingabe `bisVierMonate`) oder bei einer Klage vor dem
+    Ausspruch.
     @key p10/abs8/satz1, p10/abs8/satz2, p10/abs8/satz3 -/
-def anfechtungFreie (ausspruch klage : Datum) (bisVierMonate : Bool) (wegenSchwangerschaft anderesMotiv : Wertung) :
+def anfechtungFreie (regel : Regel) (ausspruch klage : Datum) (bisVierMonate : Bool) (wegenSchwangerschaft anderesMotiv : Wertung) :
     Option Wertung :=
   if Datum.lt ausspruch freieSeit then none
   else if !bisVierMonate then none
-  else some (Wertung.und (klageRechtzeitig ausspruch klage)
-    (Wertung.und wegenSchwangerschaft (Wertung.nicht anderesMotiv)))
+  else (klageRechtzeitig regel ausspruch klage).map fun rechtzeitig =>
+    Wertung.und rechtzeitig (Wertung.und wegenSchwangerschaft (Wertung.nicht anderesMotiv))
 
 /-- Ausspruch Freitag 6. 3. 2026: der 14. Tag ist Freitag 20. 3.; Ausspruch Samstag 7. 3.: der 14. Tag ist Samstag
-    21. 3., die Frist rückt auf Montag 23. 3. -/
+    21. 3., die Frist rückt auf Montag 23. 3.; ohne Verschiebung (`Regel.keine`) wäre der 23. 3. zu spät. Eine Klage vor
+    dem Ausspruch gibt es nicht. -/
 theorem mschg_anfechtung_freie_frist :
-    anfechtungFreie ⟨2026, 3, 6⟩ ⟨2026, 3, 20⟩ true .ja .nein = some .ja ∧
-    anfechtungFreie ⟨2026, 3, 6⟩ ⟨2026, 3, 21⟩ true .ja .nein = some .nein ∧
-    anfechtungFreie ⟨2026, 3, 7⟩ ⟨2026, 3, 23⟩ true .ja .nein = some .ja ∧
-    anfechtungFreie ⟨2026, 3, 7⟩ ⟨2026, 3, 24⟩ true .ja .nein = some .nein ∧
-    anfechtungFreie ⟨2026, 3, 6⟩ ⟨2026, 3, 20⟩ true .ja .ja = some .nein ∧
-    anfechtungFreie ⟨2026, 3, 6⟩ ⟨2026, 3, 20⟩ true .offen .nein = some .offen ∧
-    anfechtungFreie ⟨2026, 3, 6⟩ ⟨2026, 3, 20⟩ false .ja .nein = none ∧
-    anfechtungFreie ⟨2015, 12, 31⟩ ⟨2016, 1, 5⟩ true .ja .nein = none := by
+    anfechtungFreie .zivilrecht ⟨2026, 3, 6⟩ ⟨2026, 3, 20⟩ true .ja .nein = some .ja ∧
+    anfechtungFreie .zivilrecht ⟨2026, 3, 6⟩ ⟨2026, 3, 21⟩ true .ja .nein = some .nein ∧
+    anfechtungFreie .zivilrecht ⟨2026, 3, 7⟩ ⟨2026, 3, 23⟩ true .ja .nein = some .ja ∧
+    anfechtungFreie .zivilrecht ⟨2026, 3, 7⟩ ⟨2026, 3, 24⟩ true .ja .nein = some .nein ∧
+    anfechtungFreie .zivilrecht ⟨2026, 3, 6⟩ ⟨2026, 3, 20⟩ true .ja .ja = some .nein ∧
+    anfechtungFreie .zivilrecht ⟨2026, 3, 6⟩ ⟨2026, 3, 20⟩ true .offen .nein = some .offen ∧
+    anfechtungFreie .zivilrecht ⟨2026, 3, 6⟩ ⟨2026, 3, 20⟩ false .ja .nein = none ∧
+    anfechtungFreie .zivilrecht ⟨2015, 12, 31⟩ ⟨2016, 1, 5⟩ true .ja .nein = none ∧
+    anfechtungFreie .keine ⟨2026, 3, 7⟩ ⟨2026, 3, 23⟩ true .ja .nein = some .nein ∧
+    anfechtungFreie .zivilrecht ⟨2026, 3, 6⟩ ⟨2026, 3, 5⟩ true .ja .nein = none ∧
+    anfechtungFreie .zivilrecht ⟨2026, 3, 6⟩ ⟨2026, 3, 6⟩ true .ja .nein = some .ja := by
   decide +kernel
 
 /-- Grenzfälle: Selbständige sind nicht erfasst; die Anfechtung gibt es ab dem 1. 1. 2016; vor 2000 bleibt die Frist offen, ebenso, wenn sie am
     Karfreitag endet. -/
 theorem mschg_freie_grenzen :
     geltung .selbstaendig = .nicht ∧
-    anfechtungFreie ⟨2016, 1, 1⟩ ⟨2016, 1, 5⟩ true .ja .nein = some .ja ∧
-    anfechtungFreie ⟨2015, 12, 31⟩ ⟨2016, 1, 5⟩ true .ja .nein = none ∧
-    klageRechtzeitig ⟨1999, 12, 31⟩ ⟨2000, 1, 7⟩ = .offen ∧ klageRechtzeitig ⟨2000, 1, 1⟩ ⟨2000, 1, 7⟩ = .ja ∧
-    klageRechtzeitig ⟨2026, 3, 20⟩ ⟨2026, 4, 7⟩ = .offen := by
+    anfechtungFreie .zivilrecht ⟨2016, 1, 1⟩ ⟨2016, 1, 5⟩ true .ja .nein = some .ja ∧
+    anfechtungFreie .zivilrecht ⟨2015, 12, 31⟩ ⟨2016, 1, 5⟩ true .ja .nein = none ∧
+    klageRechtzeitig .zivilrecht ⟨1999, 12, 31⟩ ⟨2000, 1, 7⟩ = some .offen ∧
+    klageRechtzeitig .zivilrecht ⟨2000, 1, 1⟩ ⟨2000, 1, 7⟩ = some .ja ∧
+    klageRechtzeitig .zivilrecht ⟨2026, 3, 20⟩ ⟨2026, 4, 7⟩ = some .offen ∧
+    klageRechtzeitig .zivilrecht ⟨2000, 1, 1⟩ ⟨1999, 12, 31⟩ = none := by
   decide +kernel
 
 end AustrianLawLean.MSchG.GeltungGefahren1

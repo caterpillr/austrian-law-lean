@@ -72,8 +72,17 @@ an, die in der Aufzählung nicht vorkommt.
 * **Probezeit (`mschg_erprobung_braucht_beides`):** Zur Erprobung rechtfertigt nur, wenn die Erprobung auch länger als die
   Probezeit sein muss.
 * **Entgelt (`mschg_entgelt_nur_aufgezaehlt`):** Lohn nach § 14 gibt es nur bei den aufgezählten Gründen, und nicht, solange
-  Wochengeld oder Krankengeld bezogen werden kann.
+  Wochengeld oder Krankengeld bezogen werden kann. Beamtinnen und Vertragsbedienstete mit eigenem Anspruch während der
+  Freistellung mit Zeugnis bekommen ihn nicht (§ 22a).
 * **Sonderzahlungen (`mschg_sonderzahlung_anteil`):** Sie werden um die Tage mit Wochengeld gekürzt.
+
+**Lesart zur Antragsfrist (§ 10 Abs 5):** Der Antrag muss am letzten Tag beim Dienstgeber eingelangt sein; ein Ende am
+freien Tag rückt (`Regel.zivilrecht`). **Gegenlesart:** ohne Verschiebung (`Regel.keine`). Die Regel ist ein Parameter.
+
+**Beamtinnen und Vertragsbedienstete (§ 22a):** Wer wegen der Freistellung mit Zeugnis nicht arbeiten darf und in dieser
+Zeit einen Anspruch nach § 13d GehG oder § 24b VBG hat, hat keinen Anspruch nach § 14
+Abs 2. Was diese Bestimmungen geben (Durchschnittsbetrag bzw. Ergänzung zu den Leistungen der Sozialversicherung), rechnet
+das Modul nicht.
 
 **Annahmen:** Daten sind gültige Kalenderdaten. Der Durchschnitt wird aus der Summe ohne Ausfallzeiten und ohne
 Überstundenentgelt (RS0070949) gebildet; Rundung: beide Lesarten.
@@ -157,22 +166,35 @@ theorem mschg_abs4 :
 
 /-- § 10 Abs 5: Macht der Antrag die Kündigung wegen Stilllegung unwirksam? Der Betrieb muss bis zum Ablauf von vier
     Monaten nach der Entbindung wieder aufnehmen (Zeitablauf, rückt nicht); der Antrag binnen zwei Monaten nach der
-    Wiederaufnahme (rückt an einem freien Tag, `Regel.zivilrecht`); zugleich Meldung zur Wiederaufnahme der Arbeit.
-    Freie Tage vor 2000 sind nicht belegt: bei einer früheren Wiederaufnahme ist die Antragsfrist `offen`.
+    Wiederaufnahme (`regel`: Verschiebung an einem freien Tag, Lesart im Dateikopf). Mit dem Antrag soll sie sich zur
+    Arbeit melden (Satz 3); eine Folge der fehlenden Meldung nennt das Gesetz nicht, dann ist das Ergebnis `offen`, sofern
+    nicht schon die Fristen fehlen. Freie Tage vor 2000 sind nicht belegt: bei einer früheren Wiederaufnahme ist die
+    Antragsfrist `offen`. `none`: Antrag vor der Wiederaufnahme.
     @key p10/abs5/satz1, p10/abs5/satz2, p10/abs5/satz3 -/
-def wiederaufnahmeAntrag (entbindung wiederaufnahme antrag : Datum) (meldetSich : Bool) : Wertung :=
-  if !(Datum.le wiederaufnahme (Datum.plusMonate entbindung 4) && meldetSich) then .nein
-  else if Datum.lt wiederaufnahme ⟨2000, 1, 1⟩ then .offen
-  else (Regel.zivilrecht.ende (argKalender .offen) (Datum.plusMonate wiederaufnahme 2).toTag).rechtzeitig antrag.toTag
+def wiederaufnahmeAntrag (regel : Regel) (entbindung wiederaufnahme antrag : Datum) (meldetSich : Bool) : Option Wertung :=
+  if Datum.lt antrag wiederaufnahme then none
+  else if !(Datum.le wiederaufnahme (Datum.plusMonate entbindung 4)) then some .nein
+  else
+    let frist : Wertung :=
+      if Datum.lt wiederaufnahme ⟨2000, 1, 1⟩ then .offen
+      else (regel.ende (argKalender .offen) (Datum.plusMonate wiederaufnahme 2).toTag).rechtzeitig antrag.toTag
+    some (if meldetSich then frist else Wertung.und frist .offen)
 
 /-- Entbindung 1. 3. 2026, Wiederaufnahme 1. 7. 2026 (letzter Tag der vier Monate): Antrag bis 1. 9. 2026 (Dienstag).
-    Wiederaufnahme 2. 7.: zu spät. Wiederaufnahme 8. 5.: die zwei Monate enden am Mittwoch 8. 7. -/
+    Wiederaufnahme 2. 7.: zu spät. Wiederaufnahme 8. 5.: die zwei Monate enden am Mittwoch 8. 7. Ohne Meldung zur Arbeit ist es
+offen. Wiederaufnahme 2. 5.: das Ende 2. 7. ist ein Donnerstag; Wiederaufnahme 3. 5.: das Ende 3. 7. ist ein Freitag;
+Wiederaufnahme 4. 5.: Samstag 4. 7., nach `Regel.zivilrecht` bis Montag 6. 7., ohne Verschiebung nicht. -/
 theorem mschg_wiederaufnahme_fristen :
-    wiederaufnahmeAntrag ⟨2026, 3, 1⟩ ⟨2026, 7, 1⟩ ⟨2026, 9, 1⟩ true = .ja ∧
-    wiederaufnahmeAntrag ⟨2026, 3, 1⟩ ⟨2026, 7, 2⟩ ⟨2026, 7, 3⟩ true = .nein ∧
-    wiederaufnahmeAntrag ⟨2026, 3, 1⟩ ⟨2026, 5, 8⟩ ⟨2026, 7, 8⟩ true = .ja ∧
-    wiederaufnahmeAntrag ⟨2026, 3, 1⟩ ⟨2026, 5, 8⟩ ⟨2026, 7, 9⟩ true = .nein ∧
-    wiederaufnahmeAntrag ⟨2026, 3, 1⟩ ⟨2026, 5, 8⟩ ⟨2026, 7, 8⟩ false = .nein := by
+    wiederaufnahmeAntrag .zivilrecht ⟨2026, 3, 1⟩ ⟨2026, 7, 1⟩ ⟨2026, 9, 1⟩ true = some .ja ∧
+    wiederaufnahmeAntrag .zivilrecht ⟨2026, 3, 1⟩ ⟨2026, 7, 2⟩ ⟨2026, 7, 3⟩ true = some .nein ∧
+    wiederaufnahmeAntrag .zivilrecht ⟨2026, 3, 1⟩ ⟨2026, 5, 8⟩ ⟨2026, 7, 8⟩ true = some .ja ∧
+    wiederaufnahmeAntrag .zivilrecht ⟨2026, 3, 1⟩ ⟨2026, 5, 8⟩ ⟨2026, 7, 9⟩ true = some .nein ∧
+    wiederaufnahmeAntrag .zivilrecht ⟨2026, 3, 1⟩ ⟨2026, 5, 8⟩ ⟨2026, 7, 8⟩ false = some .offen ∧
+    wiederaufnahmeAntrag .zivilrecht ⟨2026, 3, 1⟩ ⟨2026, 5, 8⟩ ⟨2026, 7, 9⟩ false = some .nein ∧
+    wiederaufnahmeAntrag .zivilrecht ⟨2026, 3, 1⟩ ⟨2026, 5, 4⟩ ⟨2026, 7, 6⟩ true = some .ja ∧
+    wiederaufnahmeAntrag .keine ⟨2026, 3, 1⟩ ⟨2026, 5, 4⟩ ⟨2026, 7, 6⟩ true = some .nein ∧
+    wiederaufnahmeAntrag .zivilrecht ⟨2026, 3, 1⟩ ⟨2026, 5, 8⟩ ⟨2026, 5, 7⟩ true = none ∧
+    wiederaufnahmeAntrag .zivilrecht ⟨2026, 3, 1⟩ ⟨2026, 5, 8⟩ ⟨2026, 5, 8⟩ true = some .ja := by
   decide +kernel
 
 /-! ## Befristete Dienstverhältnisse (§ 10a) -/
@@ -334,32 +356,40 @@ inductive Entgelt where
   | ruhtSozialleistung
   /-- Der Anlass steht nicht in § 14 (die Aufzählung ist abschließend, RS0070937); andere Ansprüche bleiben. -/
   | nichtVonParagraph14
+  /-- Kein Anspruch nach § 14 Abs 2, weil in dieser Zeit ein Anspruch nach § 13d GehG oder § 24b VBG besteht (§ 22a). -/
+  | ruhtDienstrecht
   deriving DecidableEq, Repr
 
 /-- Geltungsbeginn der Fassung des § 14. -/
 def fassungSeit : Datum := ⟨2024, 7, 5⟩
 
-/-- § 14 Abs 1 bis 3: Welches Entgelt für diesen Tag? `none`: vor dem 5. 7. 2024 oder unmögliche Kombination
-    (§ 3 Abs 3 ist ein Verbot der Beschäftigung, keine Änderung).
+/-- § 14 Abs 1 bis 3 mit § 22a: Welches Entgelt für diesen Tag? `dienstrechtsAnspruch`: sie ist Beamtin oder
+    Vertragsbedienstete und hat für den Tag einen Anspruch nach § 13d GehG oder § 24b VBG (nur für die Freistellung nach
+    § 3 Abs 3 von Belang). `none`: vor dem 5. 7. 2024 oder unmögliche Kombination (§ 3 Abs 3 ist ein Verbot der
+    Beschäftigung, keine Änderung).
     @key p14/abs1/satz1, p14/abs2, p14/abs3 -/
-def entgeltAnspruch (tag : Datum) (anlass : Anlass) (folge : Folge) (sozialleistungBeziehbar : Bool) : Option Entgelt :=
+def entgeltAnspruch (tag : Datum) (anlass : Anlass) (folge : Folge) (sozialleistungBeziehbar dienstrechtsAnspruch : Bool) :
+    Option Entgelt :=
   if Datum.lt tag fassungSeit then none
   else match anlass, folge with
     | .anderer, _ => some .nichtVonParagraph14
     | .freistellung3Abs3, .aenderung => none
     | .freistellung3Abs3, .keineMoeglichkeit =>
-      some (if sozialleistungBeziehbar then .ruhtSozialleistung else .schnittVorVerbot)
+      some (if sozialleistungBeziehbar then .ruhtSozialleistung
+        else if dienstrechtsAnspruch then .ruhtDienstrecht else .schnittVorVerbot)
     | _, _ => some (if sozialleistungBeziehbar then .ruhtSozialleistung else .schnittVorAenderung)
 
 theorem mschg_entgelt_nur_aufgezaehlt :
-    entgeltAnspruch ⟨2026, 12, 27⟩ .verbot4 .aenderung false = some .schnittVorAenderung ∧
-    entgeltAnspruch ⟨2026, 12, 27⟩ .evaluierung2b .keineMoeglichkeit false = some .schnittVorAenderung ∧
-    entgeltAnspruch ⟨2026, 12, 27⟩ .freistellung3Abs3 .keineMoeglichkeit false = some .schnittVorVerbot ∧
-    entgeltAnspruch ⟨2026, 12, 27⟩ .nacht6 .aenderung true = some .ruhtSozialleistung ∧
-    entgeltAnspruch ⟨2026, 12, 27⟩ .anderer .keineMoeglichkeit false = some .nichtVonParagraph14 ∧
-    entgeltAnspruch ⟨2026, 12, 27⟩ .freistellung3Abs3 .aenderung false = none ∧
-    entgeltAnspruch ⟨2024, 7, 4⟩ .verbot4 .aenderung false = none ∧
-    entgeltAnspruch ⟨2024, 7, 5⟩ .verbot4 .aenderung false = some .schnittVorAenderung := by decide
+    entgeltAnspruch ⟨2026, 12, 27⟩ .verbot4 .aenderung false false = some .schnittVorAenderung ∧
+    entgeltAnspruch ⟨2026, 12, 27⟩ .evaluierung2b .keineMoeglichkeit false false = some .schnittVorAenderung ∧
+    entgeltAnspruch ⟨2026, 12, 27⟩ .freistellung3Abs3 .keineMoeglichkeit false false = some .schnittVorVerbot ∧
+    entgeltAnspruch ⟨2026, 12, 27⟩ .nacht6 .aenderung true false = some .ruhtSozialleistung ∧
+    entgeltAnspruch ⟨2026, 12, 27⟩ .anderer .keineMoeglichkeit false false = some .nichtVonParagraph14 ∧
+    entgeltAnspruch ⟨2026, 12, 27⟩ .freistellung3Abs3 .aenderung false false = none ∧
+    entgeltAnspruch ⟨2024, 7, 4⟩ .verbot4 .aenderung false false = none ∧
+    entgeltAnspruch ⟨2024, 7, 5⟩ .verbot4 .aenderung false false = some .schnittVorAenderung ∧
+    entgeltAnspruch ⟨2026, 12, 27⟩ .freistellung3Abs3 .keineMoeglichkeit false true = some .ruhtDienstrecht ∧
+    entgeltAnspruch ⟨2026, 12, 27⟩ .verbot4 .keineMoeglichkeit false true = some .schnittVorAenderung := by decide
 
 /-- § 14 Abs 1 Satz 2: Länge des Bemessungszeitraums in Tagen (13 Wochen plus die Tage mit nicht vollem Entgelt wegen
     Erkrankung oder Kurzarbeit).
@@ -410,11 +440,11 @@ theorem mschg_sonderzahlung_anteil :
 /-- § 10 Abs 5: vor 2000 und bei einem Ende am Karfreitag offen; § 14 Abs 4: Schaltjahr und Rundung; § 14 Abs 3 bei der
     Freistellung mit Zeugnis. -/
 theorem mschg_raender :
-    wiederaufnahmeAntrag ⟨1999, 9, 1⟩ ⟨1999, 12, 31⟩ ⟨2000, 1, 10⟩ true = .offen ∧
-    wiederaufnahmeAntrag ⟨1999, 9, 1⟩ ⟨2000, 1, 1⟩ ⟨2000, 1, 10⟩ true = .ja ∧
-    wiederaufnahmeAntrag ⟨2026, 1, 1⟩ ⟨2026, 2, 3⟩ ⟨2026, 4, 7⟩ true = .offen ∧
+    wiederaufnahmeAntrag .zivilrecht ⟨1999, 9, 1⟩ ⟨1999, 12, 31⟩ ⟨2000, 1, 10⟩ true = some .offen ∧
+    wiederaufnahmeAntrag .zivilrecht ⟨1999, 9, 1⟩ ⟨2000, 1, 1⟩ ⟨2000, 1, 10⟩ true = some .ja ∧
+    wiederaufnahmeAntrag .zivilrecht ⟨2026, 1, 1⟩ ⟨2026, 2, 3⟩ ⟨2026, 4, 7⟩ true = some .offen ∧
     sonderzahlungAnteil 366 0 366 = some (366, 366) ∧ sonderzahlungAnteil 1 364 365 = some (0, 1) ∧
-    entgeltAnspruch ⟨2026, 12, 27⟩ .freistellung3Abs3 .keineMoeglichkeit true = some .ruhtSozialleistung := by
+    entgeltAnspruch ⟨2026, 12, 27⟩ .freistellung3Abs3 .keineMoeglichkeit true false = some .ruhtSozialleistung := by
   decide +kernel
 
 end AustrianLawLean.MSchG.BefristungEntgelt10
