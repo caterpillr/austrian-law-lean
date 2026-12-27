@@ -70,7 +70,8 @@ Abgefragt am 27. 12. 2026 (Norm ‚Kinderbildungs- und -betreuungsgesetz‘ und 
 ## Befunde
 
 * Bei sieben Kleinkindgruppen mit je mindestens fünf anwesenden Kindern braucht es mindestens vier zusätzliche Personen.
-* Im Kindergarten mit sechs Gruppen zu je 19 Kindern genügen drei zusätzliche Personen, mit je 20 Kindern sechs (jeweils ohne Schulkinder).
+* Im Kindergarten mit sechs Gruppen zu je 19 Kindern genügen drei zusätzliche Personen (nach der Lesart zur Staffel), mit je 20
+  Kindern sechs (jeweils ohne Schulkinder).
 
 ## Nicht modelliert
 

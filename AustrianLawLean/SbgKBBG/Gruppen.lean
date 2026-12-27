@@ -45,7 +45,8 @@ festgelegten Höchstzahlen im Zeitraum vom 1. Juni 2026 bis zum Ablauf des 31. A
 
 §§ 19, 19b bis 19e gelten in der modellierten Fassung seit 1. Jänner 2026 (§ 80 Abs 1 Z 1), § 19a (LSB40030581) seit
 1. Mai 2026. Für einen früheren Stichtag sagt `hoechstzahl` nichts (`none`); die früheren Fassungen sind nicht verglichen.
-§ 82 wirkt nur vom 1. Juni bis 31. August 2026.
+§ 82 wirkt nur vom 1. Juni bis 31. August 2026; in Kraft ist er laut RIS seit 11. Juni 2026, sein Text nennt aber schon den
+1. Juni, und das Modell folgt dem Text.
 
 ## Lesarten
 

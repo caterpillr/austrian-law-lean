@@ -117,3 +117,13 @@ zu den Befunden 1 bis 5 und 17 bis 19, alterserweiterte Gruppe, Burgenland (Grup
 | 3 | Frage nennt „ohne Rechtfertigungsgrund“. |
 | 4 | Eingabe `ausnahmeBewilligt` bei Krippe, Hort und alterserweiterter Gruppe. |
 | 5 bis 8 | Annahmen und Lesart in den Docstrings genannt. |
+
+## Abschließende Durchsicht
+
+Alle Definitionen und Beispiele der drei Länder gegen den Wortlaut gelesen, auf dem Stand nach den Korrekturen oben.
+
+| Befund | Was geschah |
+|---|---|
+| Klasse 2: `krippePersonalGenug` sagte bei bis zu drei Krippenkindern und einer Pädagogin ohne Hilfskraft sicher „nein“. § 17 Abs 1 StKBBG verlangt zwei Personen, Abs 3 lit. a eine zusätzliche Person erst „ab dem vierten Kind“. | Ergebnis `none`, Lesart im Kopf, `krippe_personal` ergänzt. |
+| Klasse 4: `SbgKBBG/Gruppen`: § 82 ist laut RIS seit 11. Juni 2026 in Kraft und nennt den Zeitraum ab 1. Juni. | Im Kopf genannt. |
+| Klasse 4: `SbgKBBG/Personal`: Der Befund zu sechs Gruppen hängt an der Lesart zur Staffel. | Vorbehalt ergänzt. |
