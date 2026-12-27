@@ -63,7 +63,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/TKBG/GruppenAusnahmen.lean"
+        "AustrianLawLean/TKBG/GruppenAusnahmen.lean",
+        "AustrianLawLean/TKBG/Versorgung.lean"
       ]
     },
     {
@@ -362,6 +363,136 @@
       "dateien": [
         "AustrianLawLean/TKBG/Errichtung.lean",
         "AustrianLawLean/TKBG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LTI40053202",
+      "hash": "sha256:f1bab74f13c3b278ed00bf45b59417196882156dca655f03c048e8cae4c3792c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TKBG/Versorgung.lean"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "22a",
+      "dokumentnummer": "LTI40053197",
+      "hash": "sha256:770bdc161728ce2660da4a6c316d0670e7a43e54e572825831760214cfc77c49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TKBG/Versorgung.lean"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "22d",
+      "dokumentnummer": "LTI40056467",
+      "hash": "sha256:c268c71bae248fb694cd9eaa5e3ecb6b3faec3592b9c1a584e7731d010bdf397",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TKBG/Anmeldung.lean"
+      ],
+      "historisch": [
+        "LTI40053200"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "22e",
+      "dokumentnummer": "LTI40056468",
+      "hash": "sha256:6a808d149333ea708a7a6aab335a6a3a6272e5f28fd3fb47802e067b1eef773c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TKBG/Aufnahme.lean"
+      ],
+      "historisch": [
+        "LTI40053201"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LTI40029289",
+      "hash": "sha256:3051231435b35d053274ab00ba1601bb141c64d1f184f9fc71e76992c2fe0cf5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TKBG/Besuch.lean"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LTI40029290",
+      "hash": "sha256:01102322e282b6a19960774302799ff49fda487a76c140175ed84139ea78e531",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TKBG/Besuch.lean"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LTI40047736",
+      "hash": "sha256:0a5879b0c89e545aa3c15238054849f810d2a6e4beb2149df62a5a01520dc271",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TKBG/Besuch.lean"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LTI40052626",
+      "hash": "sha256:339db5c8d3f497ad0bd5af9afe46b76bb591cef0a5219719fa82ce095e41bd6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/TKBG/Besuch.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "TKBG §24",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/TKBG/Aufnahme.lean",
+        "AustrianLawLean/TKBG/Besuch.lean",
+        "AustrianLawLean/TKBG/Versorgung.lean"
       ]
     }
   ]
