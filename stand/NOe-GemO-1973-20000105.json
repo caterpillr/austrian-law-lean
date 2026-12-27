@@ -252,6 +252,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/NOeGO/Aufsicht.lean",
         "AustrianLawLean/NOeGO/Haushalt.lean"
       ],
       "historisch": [
@@ -386,6 +387,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/NOeGO/Aufsicht.lean",
         "AustrianLawLean/NOeGO/Volksrechte.lean"
       ],
       "notiz": "Bruchzahlenberechnung",
@@ -455,6 +457,146 @@
       "hash": "sha256:b3942f92542bef041c359efadf637f009e8d982c8bd4ef0f409903fe2a0a5055",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26"
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "LNO40038726",
+      "hash": "sha256:2fe247f85262a08adf1721efd702bc29a5010386bfdb7c8c48a6713cee14214f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/GemeindeOrdnung/Provisorium.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "LNO40001761",
+      "hash": "sha256:fa91e74deed50fb3df74b7743197505a4944259a94a01e5f0958a03c76f05502",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "LNO40085268",
+      "hash": "sha256:753c14d3e42bef2fe008f5120015f7852bc3e712589bd33dc5dd2e006af52159",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "LNO40001763",
+      "hash": "sha256:81edb23a108c2d2a01807f77fa459b149b1f2b7ccd3bb0a4865c1cd95e276b88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "LNO40085270",
+      "hash": "sha256:b93051805ed6f9579eca10e22cd15b9459080a4b1d3ea0f50bb807acfaa8816e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "LNO40085271",
+      "hash": "sha256:9aa24bcd1d03bbab3fcd8f4feab5277f67ea3b525bb802fc66cd1e5d64169de2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "LNO40001767",
+      "hash": "sha256:4ffc6858e0b8dbbf8210772cad7298cf062e2b8c89665050ccab792af1098467",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "LNO40001768",
+      "hash": "sha256:c71f10a594f91b37044f96544f464014fa5e681bbd5a6766faa42716ccaf74a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "LNO40001769",
+      "hash": "sha256:a821693e9931ea4a03035f83f306cadfd207f6ec0c097a1fe4f705011d1f9858",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "LNO40001770",
+      "hash": "sha256:a691a2c1cd14f1172ae3bfbd37a502e1cf332243cb1b23d7f72b93535ce59d12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Aufsicht.lean"
+      ]
     }
   ]
 }

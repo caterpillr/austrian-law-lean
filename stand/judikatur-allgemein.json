@@ -2915,6 +2915,54 @@
       "dateien": [
         "AustrianLawLean/SchUG/Externistenpruefung.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdO OÖ 1990 §103",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdO NÖ 1973 §92",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdO Stmk 1967 §100",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StmkGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdO Stmk 1967 §101",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdO Stmk 1967 §103",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdO Bgld 2003 §91",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Aufsicht.lean"
+      ]
     }
   ]
 }
