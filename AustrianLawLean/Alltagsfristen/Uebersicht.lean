@@ -29,6 +29,7 @@ import AustrianLawLean.KSchG.Immobiliengeschaefte
 import AustrianLawLean.ABGB.DienstvertragAufloesung
 import AustrianLawLean.AussStrG.Rekurs
 import AustrianLawLean.UGB.OffenlegungJahresabschluss
+import AustrianLawLean.FSG.Meldungen
 import AustrianLawLean.WWFSG.Sanierung
 import AustrianLawLean.AZG.Zeitguthaben19e
 import AustrianLawLean.AZG.Aufzeichnungen25
@@ -147,7 +148,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `wirkt_theoriepruefung`, `dauer_passt_spital_tirol`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -183,6 +184,7 @@ inductive Zeile
   | stufenAnordnung
   | theoriepruefung
   | vorlaeufigerFuehrerschein
+  | verlustBestaetigung
   | feststellungsbescheid
   | weiterfahrenBefristung
   | gutachtenAlter
@@ -337,6 +339,7 @@ def dauer : Zeile → Dauer
   | .stufenAnordnung => .monate 4
   | .theoriepruefung => .monate 18
   | .vorlaeufigerFuehrerschein => .wochen 4
+  | .verlustBestaetigung => .wochen 8
   | .feststellungsbescheid => .wochen 2
   | .weiterfahrenBefristung => .monate 3
   | .gutachtenAlter => .monate 18
@@ -442,6 +445,7 @@ inductive Beginn
   | anordnungStufen
   | bestandeneTheorie
   | aushaendigung
+  | abhandenkommen
   | praktischePruefung
   | ablaufBefristung
   | ausfertigungGutachten
@@ -519,6 +523,7 @@ def beginn : Zeile → Beginn
   | .stufenAnordnung => .anordnungStufen
   | .theoriepruefung => .bestandeneTheorie
   | .vorlaeufigerFuehrerschein => .aushaendigung
+  | .verlustBestaetigung => .abhandenkommen
   | .feststellungsbescheid => .praktischePruefung
   | .weiterfahrenBefristung => .ablaufBefristung
   | .gutachtenAlter => .ausfertigungGutachten
@@ -589,7 +594,7 @@ def frei : Zeile → Frei
   | .geldstrafeZahlen | .steuerNachzahlung | .finanzAufhebung => .auchHeiligabend
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
   | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod | .selbstKasseWaehlen | .selbstBeitragWeiter | .selbstFreiwillig | .selbstErklaerung => .ohneHeiligabend
-  | .betretungsverbot | .beihilfeRueckwirkend | .vorlaeufigerFuehrerschein | .weiterfahrenBefristung | .gutachtenAlter => .keine
+  | .betretungsverbot | .beihilfeRueckwirkend | .vorlaeufigerFuehrerschein | .verlustBestaetigung | .weiterfahrenBefristung | .gutachtenAlter => .keine
   | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag => .keine
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
@@ -620,6 +625,20 @@ theorem wirkt_fuehrerschein_papiere (a antrag t : Datum) (ov : Grundlagen.Wertun
     FSG.Zuverlaessigkeit7.befundRechtzeitig a t =
       Grundlagen.MaterielleFrist.inFristVerschiebungOffen Grundlagen.Fristende.argKalender ((dauer .kontrollbefund).ab a) t := by
   exact ⟨rfl, rfl, rfl, rfl⟩
+
+/-- Führerschein: Die Bestätigung der Verlustanzeige (Abhandenkommen ab dem 1. September 2026) trägt das Fahren bis zum letzten Tag der Frist der
+    Tabelle, am Tag danach nicht mehr. Ob die Bestätigung im Ausland genügt, sagt § 14 Abs 3 nicht. -/
+theorem wirkt_verlustbestaetigung (v : Datum) (h : Datum.lt v ⟨2026, 9, 1⟩ = false) :
+    (dauer .verlustBestaetigung).ab v = Datum.plusTage v 56 ∧
+    FSG.Meldungen.bestaetigungGiltAm v 56 false = .ja ∧ FSG.Meldungen.bestaetigungGiltAm v 57 false = .nein := by
+  have hj : 2026 ≤ v.jahr := by
+    simp [Datum.lt] at h
+    omega
+  have h' : Datum.lt v ⟨2021, 1, 1⟩ = false := by
+    have a : ¬ v.jahr < 2021 := by omega
+    have b : v.jahr ≠ 2021 := by omega
+    simp [Datum.lt, a, b]
+  refine ⟨rfl, ?_, ?_⟩ <;> simp [FSG.Meldungen.bestaetigungGiltAm, FSG.Stichtag.seit, h, h']
 
 /-- Feststellungsbescheid: Am letzten Tag der zwei Wochen ist der Antrag rechtzeitig. -/
 theorem feststellung_zwei_wochen :
