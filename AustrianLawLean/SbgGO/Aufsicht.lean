@@ -17,7 +17,7 @@ CC BY 4.0. Die Gemeindeordnung gilt nicht für die Stadt Salzburg (§ 1 Abs 1). 
   zu behandeln nach Z 5 lit a bis d.
 * **§ 69** (`LSB40023484`): „Besondere Genehmigungen“ (Schwellen 7,5 %, 5 % und 30 %); ohne Genehmigung „keinerlei
   Rechtswirkung“; Entscheidung „längstens jedoch innerhalb von sechs Wochen ab Einlangen des Genehmigungsantrages“.
-* **§ 70** (`LSB40023485`): Aufhebung gesetzwidriger Maßnahmen und Verordnungen, Sistierung.
+* **§ 70** (`LSB40023485`): Aufhebung gesetzwidriger Maßnahmen und Verordnungen.
 * **§ 72 Abs 1 und 2** (`LSB40023487`): Auflösung der Gemeindevertretung unter der Hälfte der Mitglieder; Ausschreibung
   der Neuwahl „innerhalb einer Woche“, Wahltag „innerhalb von zehn Wochen“.
 
@@ -30,7 +30,9 @@ erfasst, die vorher eingebracht wurden, sagt keine Übergangsregel; das Modell n
 
 ## Rechtsprechung
 
-Abgefragt am 27. Dezember 2026 in den Rechtssätzen (VwGH, VfGH, LVwG) zur Salzburger Gemeindeordnung 2019 und 1994.
+Abgefragt am 27. Dezember 2026 in den Rechtssätzen: ‚GdO Slbg 2019‘ §§ 55 bis 61, 68, 70 und 72 (VwGH, LVwG; §§ 61 und 69
+auch Justiz und VfGH) und § 69: kein Treffer; ‚GdO Slbg 1994‘ § 84: kein Treffer. ‚GdO Slbg 2019‘ ohne Paragraph: je ein
+Treffer bei VwGH und LVwG, beide zu § 44. Die Entscheidungstexte wurden nicht durchsucht.
 
 ## Lesarten
 
@@ -54,7 +56,8 @@ Abgefragt am 27. Dezember 2026 in den Rechtssätzen (VwGH, VfGH, LVwG) zur Salzb
 
 ## Nicht modelliert
 
-* §§ 65 und 66 (Zweck der Aufsicht, Behörde), § 67 Abs 1, 2 und Abs 3 Satz 1 bis 3 Z 1 (Auskunft, Vorlage des Berichts).
+* §§ 65 und 66 (Zweck der Aufsicht, Behörde), § 67 Abs 1, 2 und Abs 3 Satz 1 bis 3 Z 1 (Auskunft, Vorlage des Berichts),
+  § 70 Abs 4 (Sistierung, ein Ermessen).
 * § 68 Abs 1 Z 1 bis 3 (Schriftform, Stellungnahme, Information), Abs 2 Z 1 (Übermittlung).
 * § 69 Abs 2 Satz 2 (Vollzugsverbot), § 70 Abs 2 im Einzelnen (Anhörung), Abs 3 (Parteistellung und Kosten im
   Gerichtsverfahren), § 71 (Ersatzvornahme: ‚angemessene Frist‘), § 72 Abs 3 und 4 (Gemeindeverwalter, Beirat), §§ 73
@@ -77,13 +80,17 @@ def beginn : Datum := ⟨2020, 1, 1⟩
 /-! ## § 67: Maßnahmen nach einer Überprüfung -/
 
 /-- § 67 Abs 3 Z 2: Mitteilung der getroffenen Maßnahmen an die Aufsichtsbehörde innerhalb von drei Monaten. Ausgangstag ist
-das Einlangen des Prüfungsberichtes (Lesart: der Satz nennt keinen anderen Beginn). -/
+das Einlangen des Prüfungsberichtes als frühester Beginn: bis drei Monate danach ist sicher rechtzeitig. Einen Beginn nennt
+Z 2 nicht, später ist die Antwort `offen`. -/
 def massnahmenMitgeteilt (einlangen mitteilung : Datum) : Option Wertung :=
-  seit beginn einlangen (binnenMonaten einlangen mitteilung 3)
+  seit beginn einlangen
+    (match binnenMonaten einlangen mitteilung 3 with
+     | .ja => .ja
+     | _ => .offen)
 
 /-- Beispiel. -/
 example : massnahmenMitgeteilt ⟨2027, 1, 15⟩ ⟨2027, 4, 15⟩ = some .ja ∧
-    massnahmenMitgeteilt ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = some .nein ∧
+    massnahmenMitgeteilt ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = some .offen ∧
     massnahmenMitgeteilt ⟨2019, 1, 15⟩ ⟨2019, 2, 1⟩ = none := by decide +kernel
 
 /-! ## § 68: Aufsichtsbeschwerde -/
@@ -209,26 +216,29 @@ inductive Geschaeft where
   /-- Z 6: Derivatvertrag; `zusatzschuldenMoeglich` ist die Bedingung der Ziffer. -/
   | derivat (zusatzschuldenMoeglich : Wertung)
 
-/-- § 69 Abs 1: Braucht das Geschäft nach dieser Vorschrift eine Genehmigung? „unbeschadet weitergehender
-Genehmigungsvorbehalte“: ein Nein heißt nur, dass § 69 nicht greift. Z 5 kommt bei fremder Währung neben die Art hinzu
-(`genehmigungZ5`). -/
-def genehmigungNoetig (g : Geschaeft) (stichtag : Datum) : Option Wertung :=
+/-- § 69 Abs 1: Braucht das Geschäft nach dieser Vorschrift eine Genehmigung? `z5` ist das Ergebnis der Z 5
+(`genehmigungZ5`; `.nein`, wenn kein Schuldverhältnis in fremder Währung eingegangen wird), es kommt neben die Art hinzu.
+„unbeschadet weitergehender Genehmigungsvorbehalte“: ein Nein heißt nur, dass § 69 nicht greift. -/
+def genehmigungNoetig (g : Geschaeft) (z5 : Wertung) (stichtag : Datum) : Option Wertung :=
   seit beginn stichtag
-    (match g with
+    (Wertung.oder z5 (match g with
      | .baurecht => .ja
      | .fremdfinanzierung e v n b => genehmigungZ2 e v n b
      | .kassenkredit n s b => genehmigungZ3 n s b
      | .unternehmen w => w
      | .beteiligung => .ja
-     | .derivat m => m)
+     | .derivat m => m))
 
 /-- Beispiel. -/
-example : genehmigungNoetig .baurecht ⟨2027, 1, 1⟩ = some .ja ∧ genehmigungNoetig .beteiligung ⟨2027, 1, 1⟩ = some .ja ∧
-    genehmigungNoetig (.unternehmen .nein) ⟨2027, 1, 1⟩ = some .nein ∧
-    genehmigungNoetig (.derivat .offen) ⟨2027, 1, 1⟩ = some .offen ∧
-    genehmigungNoetig (.kassenkredit 1 1 100) ⟨2027, 1, 1⟩ = some .nein ∧
-    genehmigungNoetig (.fremdfinanzierung false 100 0 1000) ⟨2027, 1, 1⟩ = some .ja ∧
-    genehmigungNoetig .baurecht ⟨2019, 12, 31⟩ = none := by decide +kernel
+example : genehmigungNoetig .baurecht .nein ⟨2027, 1, 1⟩ = some .ja ∧
+    genehmigungNoetig .beteiligung .nein ⟨2027, 1, 1⟩ = some .ja ∧
+    genehmigungNoetig (.unternehmen .nein) .nein ⟨2027, 1, 1⟩ = some .nein ∧
+    genehmigungNoetig (.derivat .offen) .nein ⟨2027, 1, 1⟩ = some .offen ∧
+    genehmigungNoetig (.kassenkredit 1 1 100) .nein ⟨2027, 1, 1⟩ = some .nein ∧
+    genehmigungNoetig (.fremdfinanzierung false 100 0 1000) .nein ⟨2027, 1, 1⟩ = some .ja ∧
+    genehmigungNoetig (.fremdfinanzierung false 200000 200000 1000000) (genehmigungZ5 true 31 100) ⟨2027, 1, 1⟩ = some .ja ∧
+    genehmigungNoetig (.fremdfinanzierung false 200000 200000 1000000) (genehmigungZ5 true 30 100) ⟨2027, 1, 1⟩ = some .nein ∧
+    genehmigungNoetig .baurecht .nein ⟨2019, 12, 31⟩ = none := by decide +kernel
 
 /-! ## § 69 Abs 2 und 3: Wirkung und Frist -/
 
@@ -240,13 +250,14 @@ def rechtswirksam (noetig : Wertung) (beurkundet : Bool) : Wertung :=
   | _, _ => .offen
 
 /-- Ein genehmigungspflichtiges Geschäft ohne beurkundete Genehmigung hat keine Rechtswirkung. -/
-theorem ohne_genehmigung_keine_wirkung (g : Geschaeft) (t : Datum) (h : genehmigungNoetig g t = some .ja) :
-    (genehmigungNoetig g t).map (fun n => rechtswirksam n false) = some .nein := by
+theorem ohne_genehmigung_keine_wirkung (g : Geschaeft) (z : Wertung) (t : Datum) (h : genehmigungNoetig g z t = some .ja) :
+    (genehmigungNoetig g z t).map (fun n => rechtswirksam n false) = some .nein := by
   rw [h]; rfl
 
 /-- § 69 Abs 3 Satz 1 und 2: Tag, mit dem die Sechswochenfrist beginnt. Wird binnen vier Wochen ab Einlangen die Behebung
-fehlender Unterlagen verlangt, beginnt sie erst, wenn alle vorliegen; `none`: noch nicht. Eine Aufforderung am Ende der
-Vierwochenfrist, wenn dieses auf einen freien Tag fällt, lässt beide Ergebnisse offen (`none` als innere Antwort). -/
+fehlender Unterlagen verlangt, beginnt sie erst, wenn alle vorliegen (`some none`: noch nicht begonnen). Liegt die
+Aufforderung am Ende der Vierwochenfrist an oder nach einem freien Tag und ist offen, ob sie rechtzeitig kam, ist die ganze
+Antwort `none`. -/
 def fristBeginn (einlangen : Datum) (aufforderung vollstaendig : Option Datum) : Option (Option Datum) :=
   match aufforderung with
   | none => some (some einlangen)

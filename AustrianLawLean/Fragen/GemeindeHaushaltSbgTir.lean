@@ -36,12 +36,12 @@ theorem frage_sbg_ein_mitglied_frueher :
 Interessentenbeiträge) will Kassenkredite von zusammen 50 000 Euro. Braucht sie dafür eine Genehmigung nach § 69?
 **Antwort:** Nein, bis 5 % ist nach Z 3 keine nötig; weitergehende Genehmigungsvorbehalte bleiben unberührt. -/
 theorem frage_sbg_kassenkredit :
-    SbgGO.Aufsicht.genehmigungNoetig (.kassenkredit 5000000 5000000 100000000) ⟨2027, 1, 4⟩ = some .nein := by decide +kernel
+    SbgGO.Aufsicht.genehmigungNoetig (.kassenkredit 5000000 5000000 100000000) .nein ⟨2027, 1, 4⟩ = some .nein := by decide +kernel
 
 /-- **Frage:** Eine Salzburger Gemeinde schließt ohne Genehmigung einen Baurechtsvertrag mit Generalmietvertrag. Wirkt er?
 **Antwort:** Nein, ohne beurkundete Genehmigung der Landesregierung hat er keine Rechtswirkung (§ 69 Abs 2). -/
 theorem frage_sbg_baurecht_ohne_genehmigung :
-    (SbgGO.Aufsicht.genehmigungNoetig .baurecht ⟨2027, 1, 4⟩).map (fun n => SbgGO.Aufsicht.rechtswirksam n false) =
+    (SbgGO.Aufsicht.genehmigungNoetig .baurecht .nein ⟨2027, 1, 4⟩).map (fun n => SbgGO.Aufsicht.rechtswirksam n false) =
       some .nein := by decide +kernel
 
 /-- **Frage:** Jemand bringt 2027 in Salzburg eine Aufsichtsbeschwerde ein, obwohl über dieselbe Sache ein Verwaltungsverfahren
