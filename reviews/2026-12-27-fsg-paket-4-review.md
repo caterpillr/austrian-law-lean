@@ -142,3 +142,45 @@ Vorschlag: Namen `…AlterErreicht`, Doc-Text entsprechend.
 * Keine eigene Rechtsprechungssuche zu § 18, § 19, § 20; die „0 Treffer“-Vermerke nicht nachgesucht; EuGH nicht abgefragt.
 * VO (EU) 2022/1280 in CELLAR; Vertragsparteien der vier Abkommen; bilaterale Verträge.
 * Kein Build, keine Mutation, kein Gate; die Sätze wurden nicht kompiliert.
+
+## Erledigung
+
+Alle 26 Befunde wurden am Normtext geprüft (RIS, 27. Dezember 2026); keiner wurde als unbegründet verworfen. Abweichungen vom Vorschlag stehen beim Befund.
+
+| Befund | Erledigung |
+|---|---|
+| K1-1 | `probezeitLaeuft` in `FSG/Motorrad18a` und `FSG/Vorgezogen19` hat die Eingabe `vorherSchonEine` und rechnet die reguläre Probezeit nur über `Probezeit4.unterliegtProbezeit`. Mit Vorbesitz unter 21 `offen` (der Wortlaut ‚jedenfalls bis zum vollendeten 21. Lebensjahr‘ sagt nicht, ob § 4 Abs 1 dann trotzdem gilt), sonst nein. Beispiel: B seit zehn Jahren, mit 30 A1 ergibt nein (`fsg_probezeit_a1_vorbesitz`). |
+| K1-2 | Eigener Zweig im Baum für Moped und Mopedauto ohne Wohnsitz; mit AM und 15 ‚Nicht sicher‘, sonst ‚Nein‘ (`ausland_baum_moped`). Vorher bekam eine 15-Jährige mit AM ohne Wohnsitz ‚Nein‘. |
+| K1-3 | Fristenzeilen (mit und ohne Wohnsitz), Befund und Altersgrenzen-Zeile nennen Ukraine mit vorübergehendem Schutz und Legitimationskarte. VO (EU) 2022/1280 in CELLAR gelesen; der Schutz ist nach dem Durchführungsbeschluss (EU) 2025/1460 bis 4. März 2027 verlängert, die Verordnung gilt also. |
+| K1-4 | Fristenzeile: ‚Der Führerschein ist abgelaufen; in Österreich dürfen Sie weiterfahren, außer eine andere Befristung ist abgelaufen‘. Beispiel: eine aus Gesundheitsgründen befristete, abgelaufene Berechtigung gibt `lenkenNachFuehrerscheinAblauf true = nichtGeklaert`. |
+| K2-1 | Ohne Einheit am Übungsplatz genügt die Ausbildung nicht (`ausbildungGenuegt` mit Platz 0 und Verkehr 8 ist `false`, mit Platz 1 und Verkehr 7 `true`). |
+| K2-2 | Umbenannt zu `einspurigSchulungFehlt`: `true` heißt Hindernis, `false` sagt nichts über die Berechtigung. |
+| K2-3 | `vorbesitzErfuellt` gibt `Option Bool`: BE nur mit B (`BE` ohne Besitz ist `some false`), die übrigen Anhängerklassen geprüft, andere Klassen `none`. § 3 Abs 1a im Kopf zitiert. |
+| K2-4 | Kopf berichtigt: § 41 Abs 13 nimmt nur den dritten Satz des § 18 Abs 1 aus. |
+| K2-5 | Zweite Frage ‚Erst mehr als 6 Monate danach erworben?‘ führt zu ‚Nein‘; Beispiel `ausland_jedes_blatt` (`zuSpaet`), Modell `erwerbPasst` gibt dort `nein`. |
+| K2-6 | Frage zur Fahrprüfung nennt den abgelaufenen Führerschein; Beispiel im Satz mit `befaehigung`. |
+| K2-7 | Befunde-Seite: ‚außer eine andere Befristung ist abgelaufen‘; Fristen-Seite, Frage und Modell gleichlautend. |
+| K2-8 | Umbenannt zu `fristVerstrichen`, Doc-Text: `false` sagt nicht, dass das Lenken erlaubt ist. |
+| K2-9 | Umbenannt zu `a2PruefungVorgezogenAlterErreicht` und `ausbildungAlterErreicht`, Doc-Text nennt die nicht geprüften Voraussetzungen. |
+| K3-1 | `@nicht-modelliert` begründet: Bewilligung nach § 122 KFG, dort unter anderem Begleiter seit sieben Jahren und 0,1 Promille auch für den Begleiter; das KFG wird eigens formalisiert. |
+| K3-2 | Stichtag (`FSG/Stichtag`) bei allen aufgezählten Funktionen mit Datumseingabe; `zuErteilen` vor dem 1. September 2023 `offen`. Ohne Datumseingabe (`erloschen`, Löschfristen, die beiden Nachweisfunktionen) steht ein Satz im Kopf; keine neue Eingabe. |
+| K3-3 | § 30 im Kopf von `FSG/AuslaendischerFuehrerschein23`, im Baum unter ‚Nicht modelliert‘ und im Text unter dem Bild; gerechnet wird er in Paket 5. |
+| K3-4 | Grenzfälle: Begründung am 31. August (`fsg_sechs_monate_monatsende`), 29. Februar in §§ 17 und 17a. |
+| K3-5 | Satz `ausland_baum_ewr` verbindet den EWR-Zweig mit § 1 Abs 4 und § 20 Abs 5; der Docstring von `ausland_jedes_blatt` behauptet nur noch die Stichproben. |
+| K3-6 | VwGH Ra 2025/11/0188 in den Köpfen von `FSG/AuslaendischerFuehrerschein23` und `FSG/Umschreibung23`. |
+| K4-1 | Wurzelfrage ‚Ist Ihre Lenkberechtigung gültig?‘, Hinweis unter dem Bild. |
+| K4-2 | ‚Gültige Legitimationskarte vom Außenministerium‘. |
+| K4-3 | ‚In Österreich‘; ‚Im Ausland verlassen Sie sich nicht darauf.‘ |
+| K4-4 | Zweite Ausbildungsphase ergänzt. |
+| K4-5 | ‚auf Ihren Antrag‘. |
+| K4-6 | Satz heißt `frage_abgelaufener_fuehrerschein`. |
+| K4-7 | Doc-Text von `lenkenNachFuehrerscheinAblauf` mit Vorbehalt Entziehung, Lenkverbot, Abnahme. |
+| Nachtrag | `FSG/Duplikat15` nennt § 17a nicht mehr ‚ein späteres Paket‘. |
+
+**Nicht geprüfte Entscheidungen, jetzt einzeln gelesen:** VwGH 2013/02/0010 X01, Ra 2025/11/0129 L01, Ra 2015/11/0019 L03 und Ra 2016/11/0117 L02 sowie die LVwG Vorarlberg, Wien und Tirol tragen die Aussagen im Kopf. Bei Ra 2016/11/0117 ist ergänzt, dass es um eine Entziehung unter der Grenze des § 28 Abs 1 Z 1 geht.
+
+**Geänderte Signaturen** (auch für FSG Paket 5): `Motorrad18a.probezeitLaeuft` und `Vorgezogen19.probezeitLaeuft` mit `vorherSchonEine`, Ergebnis `Wertung`; `Motorrad18a.code111Angerechnet`, `Moped18.einwilligungNoetig`, `Moped18.gutachtenNoetig`, `Moped18.verletztAlkoholGrenze`, `Heer22.heerKlasseDAlter`, `Heer22.probezeitNachUmschreibung`: Ergebnis `Wertung` statt `Bool`; `Lastwagen20.vorbesitzErfuellt`: `Option Bool`. Umbenannt: `nachFristUebertretung` zu `fristVerstrichen`, `a2PruefungVorgezogen` zu `a2PruefungVorgezogenAlterErreicht` (jetzt `Wertung`), `Vorgezogen19.ausbildungDarfBeginnen` zu `ausbildungAlterErreicht`, `Moped18.einspurigBerechtigt` zu `einspurigSchulungFehlt`, Satz `frage_fuenfzehn_jahre` zu `frage_abgelaufener_fuehrerschein`.
+
+**Offen:** X01 sagt auch, dass es bei einer Übertretung nach § 37 Abs 1 nicht auf die Gültigkeit der ausländischen Berechtigung ankommt; das Modell verlangt für die Erlaubnis weiter eine gültige Berechtigung (§ 1 Abs 3), das war kein Befund. Kein Gate, kein Vollbau, keine Linkprüfung der API.
+
+**Mutation** (`tools/mutiere.py`, `-j 1`, nur die neuen oder geänderten Definitionen in sieben Modulen): 175 Mutanten, 161 gültig, 14 ungültig; im ersten Lauf 154 getötet, 7 überlebt. Sechs zeigten fehlende Grenzfälle (Erwerbstag selbst bei Vorbesitz, B-Erwerb knapp vor 18, Alter 16 und 20 in `darfErteilt`); sie sind ergänzt, der Nachlauf über `probezeitLaeuft` und `darfErteilt` lässt keinen Mutanten überleben. Einer ist gleichwertig: In `ausbildungAlterErreicht` ändert der Lehrlingsschalter bei B mit L17 nichts. Der Entscheidungsbaum wurde nicht mutiert.

@@ -14,9 +14,9 @@
 <g id="node1" class="node">
 <title>gueltig</title>
 <g id="a_node1"><a xlink:href="docs/AustrianLawLean/FSG/AuslaendischerFuehrerschein23.html#AustrianLawLean.FSG.AuslaendischerFuehrerschein23.darfMitWohnsitz" xlink:title="Ist Ihre Lenkberechtigung gültig?">
-<path fill="#dbe9f7" stroke="black" d="M703.88,-905.75C703.88,-905.75 572.38,-905.75 572.38,-905.75 566.38,-905.75 560.38,-899.75 560.38,-893.75 560.38,-893.75 560.38,-881.75 560.38,-881.75 560.38,-875.75 566.38,-869.75 572.38,-869.75 572.38,-869.75 703.88,-869.75 703.88,-869.75 709.88,-869.75 715.88,-875.75 715.88,-881.75 715.88,-881.75 715.88,-893.75 715.88,-893.75 715.88,-899.75 709.88,-905.75 703.88,-905.75"/>
-<text xml:space="preserve" text-anchor="middle" x="638.12" y="-890.8" font-family="Helvetica,sans-Serif" font-size="11.00">Ist Ihre Lenkberechtigung</text>
-<text xml:space="preserve" text-anchor="middle" x="638.12" y="-877.3" font-family="Helvetica,sans-Serif" font-size="11.00">gültig?</text>
+<path fill="#dbe9f7" stroke="black" d="M704.88,-905.75C704.88,-905.75 573.38,-905.75 573.38,-905.75 567.38,-905.75 561.38,-899.75 561.38,-893.75 561.38,-893.75 561.38,-881.75 561.38,-881.75 561.38,-875.75 567.38,-869.75 573.38,-869.75 573.38,-869.75 704.88,-869.75 704.88,-869.75 710.88,-869.75 716.88,-875.75 716.88,-881.75 716.88,-881.75 716.88,-893.75 716.88,-893.75 716.88,-899.75 710.88,-905.75 704.88,-905.75"/>
+<text xml:space="preserve" text-anchor="middle" x="639.12" y="-890.8" font-family="Helvetica,sans-Serif" font-size="11.00">Ist Ihre Lenkberechtigung</text>
+<text xml:space="preserve" text-anchor="middle" x="639.12" y="-877.3" font-family="Helvetica,sans-Serif" font-size="11.00">gültig?</text>
 </a>
 </g>
 </g>
@@ -24,249 +24,250 @@
 <g id="node2" class="node">
 <title>ukraine</title>
 <g id="a_node2"><a xlink:href="docs/AustrianLawLean/FSG/AuslaendischerFuehrerschein23.html#AustrianLawLean.FSG.AuslaendischerFuehrerschein23.darfMitWohnsitz" xlink:title="Ist er aus der Ukraine, und haben Sie vorübergehenden Schutz?">
-<path fill="#f2f2f2" stroke="black" d="M616.38,-817C616.38,-817 439.88,-817 439.88,-817 433.88,-817 427.88,-811 427.88,-805 427.88,-805 427.88,-793 427.88,-793 427.88,-787 433.88,-781 439.88,-781 439.88,-781 616.38,-781 616.38,-781 622.38,-781 628.38,-787 628.38,-793 628.38,-793 628.38,-805 628.38,-805 628.38,-811 622.38,-817 616.38,-817"/>
-<text xml:space="preserve" text-anchor="middle" x="528.12" y="-802.05" font-family="Helvetica,sans-Serif" font-size="11.00">Ist er aus der Ukraine, und haben</text>
-<text xml:space="preserve" text-anchor="middle" x="528.12" y="-788.55" font-family="Helvetica,sans-Serif" font-size="11.00">Sie vorübergehenden Schutz?</text>
+<path fill="#f2f2f2" stroke="black" d="M617.38,-817C617.38,-817 440.88,-817 440.88,-817 434.88,-817 428.88,-811 428.88,-805 428.88,-805 428.88,-793 428.88,-793 428.88,-787 434.88,-781 440.88,-781 440.88,-781 617.38,-781 617.38,-781 623.38,-781 629.38,-787 629.38,-793 629.38,-793 629.38,-805 629.38,-805 629.38,-811 623.38,-817 617.38,-817"/>
+<text xml:space="preserve" text-anchor="middle" x="529.12" y="-802.05" font-family="Helvetica,sans-Serif" font-size="11.00">Ist er aus der Ukraine, und haben</text>
+<text xml:space="preserve" text-anchor="middle" x="529.12" y="-788.55" font-family="Helvetica,sans-Serif" font-size="11.00">Sie vorübergehenden Schutz?</text>
 </a>
 </g>
 </g>
 <!-- gueltig&#45;&gt;ukraine -->
 <g id="edge1" class="edge">
 <title>gueltig&#45;&gt;ukraine</title>
-<path fill="none" stroke="black" d="M616.13,-869.4C599.64,-856.4 576.88,-838.45 558.63,-824.06"/>
-<polygon fill="black" stroke="black" points="561.29,-821.7 551.27,-818.25 556.96,-827.19 561.29,-821.7"/>
-<text xml:space="preserve" text-anchor="middle" x="597.48" y="-842.25" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
+<path fill="none" stroke="black" d="M617.13,-869.4C600.64,-856.4 577.88,-838.45 559.63,-824.06"/>
+<polygon fill="black" stroke="black" points="562.29,-821.7 552.27,-818.25 557.96,-827.19 562.29,-821.7"/>
+<text xml:space="preserve" text-anchor="middle" x="598.48" y="-842.25" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
 </g>
 <!-- b&#45;ungueltig -->
 <g id="node14" class="node">
 <title>b&#45;ungueltig</title>
 <g id="a_node14"><a xlink:href="docs/AustrianLawLean/FSG/AuslaendischerFuehrerschein23.html#AustrianLawLean.FSG.AuslaendischerFuehrerschein23.darfMitWohnsitz" xlink:title="Nein. Ohne gültige Berechtigung dürfen Sie nicht fahren.">
-<path fill="#d0d0d0" stroke="black" d="M833.75,-817C833.75,-817 662.5,-817 662.5,-817 656.5,-817 650.5,-811 650.5,-805 650.5,-805 650.5,-793 650.5,-793 650.5,-787 656.5,-781 662.5,-781 662.5,-781 833.75,-781 833.75,-781 839.75,-781 845.75,-787 845.75,-793 845.75,-793 845.75,-805 845.75,-805 845.75,-811 839.75,-817 833.75,-817"/>
-<path fill="none" stroke="black" d="M837.75,-821C837.75,-821 658.5,-821 658.5,-821 652.5,-821 646.5,-815 646.5,-809 646.5,-809 646.5,-789 646.5,-789 646.5,-783 652.5,-777 658.5,-777 658.5,-777 837.75,-777 837.75,-777 843.75,-777 849.75,-783 849.75,-789 849.75,-789 849.75,-809 849.75,-809 849.75,-815 843.75,-821 837.75,-821"/>
-<text xml:space="preserve" text-anchor="middle" x="748.12" y="-802.05" font-family="Helvetica,sans-Serif" font-size="11.00">Nein. Ohne gültige Berechtigung</text>
-<text xml:space="preserve" text-anchor="middle" x="748.12" y="-788.55" font-family="Helvetica,sans-Serif" font-size="11.00">dürfen Sie nicht fahren.</text>
+<path fill="#d0d0d0" stroke="black" d="M834.75,-817C834.75,-817 663.5,-817 663.5,-817 657.5,-817 651.5,-811 651.5,-805 651.5,-805 651.5,-793 651.5,-793 651.5,-787 657.5,-781 663.5,-781 663.5,-781 834.75,-781 834.75,-781 840.75,-781 846.75,-787 846.75,-793 846.75,-793 846.75,-805 846.75,-805 846.75,-811 840.75,-817 834.75,-817"/>
+<path fill="none" stroke="black" d="M838.75,-821C838.75,-821 659.5,-821 659.5,-821 653.5,-821 647.5,-815 647.5,-809 647.5,-809 647.5,-789 647.5,-789 647.5,-783 653.5,-777 659.5,-777 659.5,-777 838.75,-777 838.75,-777 844.75,-777 850.75,-783 850.75,-789 850.75,-789 850.75,-809 850.75,-809 850.75,-815 844.75,-821 838.75,-821"/>
+<text xml:space="preserve" text-anchor="middle" x="749.12" y="-802.05" font-family="Helvetica,sans-Serif" font-size="11.00">Nein. Ohne gültige Berechtigung</text>
+<text xml:space="preserve" text-anchor="middle" x="749.12" y="-788.55" font-family="Helvetica,sans-Serif" font-size="11.00">dürfen Sie nicht fahren.</text>
 </a>
 </g>
 </g>
 <!-- gueltig&#45;&gt;b&#45;ungueltig -->
 <g id="edge2" class="edge">
 <title>gueltig&#45;&gt;b&#45;ungueltig</title>
-<path fill="none" stroke="black" d="M660.12,-869.4C675.07,-857.61 695.18,-841.75 712.41,-828.17"/>
-<polygon fill="black" stroke="black" points="714.23,-831.19 719.92,-822.25 709.9,-825.69 714.23,-831.19"/>
-<text xml:space="preserve" text-anchor="middle" x="706.92" y="-842.25" font-family="Helvetica,sans-Serif" font-size="10.00">nein</text>
+<path fill="none" stroke="black" d="M661.12,-869.4C676.07,-857.61 696.18,-841.75 713.41,-828.17"/>
+<polygon fill="black" stroke="black" points="715.23,-831.19 720.92,-822.25 710.9,-825.69 715.23,-831.19"/>
+<text xml:space="preserve" text-anchor="middle" x="707.92" y="-842.25" font-family="Helvetica,sans-Serif" font-size="10.00">nein</text>
 </g>
 <!-- ewr -->
 <g id="node3" class="node">
 <title>ewr</title>
 <g id="a_node3"><a xlink:href="docs/AustrianLawLean/FSG/Geltung1.html#AustrianLawLean.FSG.Geltung1.auslandsberechtigung" xlink:title="Ist er aus einem EWR&#45;Staat (EU, Island, Liechtenstein, Norwegen)?">
-<path fill="#f2f2f2" stroke="black" d="M498.88,-728.25C498.88,-728.25 355.38,-728.25 355.38,-728.25 349.38,-728.25 343.38,-722.25 343.38,-716.25 343.38,-716.25 343.38,-691.75 343.38,-691.75 343.38,-685.75 349.38,-679.75 355.38,-679.75 355.38,-679.75 498.88,-679.75 498.88,-679.75 504.88,-679.75 510.88,-685.75 510.88,-691.75 510.88,-691.75 510.88,-716.25 510.88,-716.25 510.88,-722.25 504.88,-728.25 498.88,-728.25"/>
-<text xml:space="preserve" text-anchor="middle" x="427.12" y="-713.8" font-family="Helvetica,sans-Serif" font-size="11.00">Ist er aus einem EWR&#45;Staat</text>
-<text xml:space="preserve" text-anchor="middle" x="427.12" y="-700.3" font-family="Helvetica,sans-Serif" font-size="11.00">(EU, Island, Liechtenstein,</text>
-<text xml:space="preserve" text-anchor="middle" x="427.12" y="-686.8" font-family="Helvetica,sans-Serif" font-size="11.00">Norwegen)?</text>
+<path fill="#f2f2f2" stroke="black" d="M499.88,-728.25C499.88,-728.25 356.38,-728.25 356.38,-728.25 350.38,-728.25 344.38,-722.25 344.38,-716.25 344.38,-716.25 344.38,-691.75 344.38,-691.75 344.38,-685.75 350.38,-679.75 356.38,-679.75 356.38,-679.75 499.88,-679.75 499.88,-679.75 505.88,-679.75 511.88,-685.75 511.88,-691.75 511.88,-691.75 511.88,-716.25 511.88,-716.25 511.88,-722.25 505.88,-728.25 499.88,-728.25"/>
+<text xml:space="preserve" text-anchor="middle" x="428.12" y="-713.8" font-family="Helvetica,sans-Serif" font-size="11.00">Ist er aus einem EWR&#45;Staat</text>
+<text xml:space="preserve" text-anchor="middle" x="428.12" y="-700.3" font-family="Helvetica,sans-Serif" font-size="11.00">(EU, Island, Liechtenstein,</text>
+<text xml:space="preserve" text-anchor="middle" x="428.12" y="-686.8" font-family="Helvetica,sans-Serif" font-size="11.00">Norwegen)?</text>
 </a>
 </g>
 </g>
 <!-- ukraine&#45;&gt;ewr -->
 <g id="edge4" class="edge">
 <title>ukraine&#45;&gt;ewr</title>
-<path fill="none" stroke="black" d="M509.13,-780.51C495.6,-768.05 477.05,-750.97 461.02,-736.21"/>
-<polygon fill="black" stroke="black" points="463.74,-733.96 454.01,-729.76 459,-739.11 463.74,-733.96"/>
-<text xml:space="preserve" text-anchor="middle" x="494.17" y="-749.5" font-family="Helvetica,sans-Serif" font-size="10.00">nein</text>
+<path fill="none" stroke="black" d="M510.13,-780.51C496.6,-768.05 478.05,-750.97 462.02,-736.21"/>
+<polygon fill="black" stroke="black" points="464.74,-733.96 455.01,-729.76 460,-739.11 464.74,-733.96"/>
+<text xml:space="preserve" text-anchor="middle" x="495.17" y="-749.5" font-family="Helvetica,sans-Serif" font-size="10.00">nein</text>
 </g>
 <!-- b&#45;ukraine -->
 <g id="node15" class="node">
 <title>b&#45;ukraine</title>
 <g id="a_node15"><a xlink:href="docs/AustrianLawLean/FSG/AuslaendischerFuehrerschein23.html#AustrianLawLean.FSG.AuslaendischerFuehrerschein23.darfMitWohnsitz" xlink:title="Ja, solange der vorübergehende Schutz dauert.">
-<path fill="#d0d0d0" stroke="black" d="M711.12,-722C711.12,-722 545.12,-722 545.12,-722 539.12,-722 533.12,-716 533.12,-710 533.12,-710 533.12,-698 533.12,-698 533.12,-692 539.12,-686 545.12,-686 545.12,-686 711.12,-686 711.12,-686 717.12,-686 723.12,-692 723.12,-698 723.12,-698 723.12,-710 723.12,-710 723.12,-716 717.12,-722 711.12,-722"/>
-<path fill="none" stroke="black" d="M715.12,-726C715.12,-726 541.12,-726 541.12,-726 535.12,-726 529.12,-720 529.12,-714 529.12,-714 529.12,-694 529.12,-694 529.12,-688 535.12,-682 541.12,-682 541.12,-682 715.12,-682 715.12,-682 721.12,-682 727.12,-688 727.12,-694 727.12,-694 727.12,-714 727.12,-714 727.12,-720 721.12,-726 715.12,-726"/>
-<text xml:space="preserve" text-anchor="middle" x="628.12" y="-707.05" font-family="Helvetica,sans-Serif" font-size="11.00">Ja, solange der</text>
-<text xml:space="preserve" text-anchor="middle" x="628.12" y="-693.55" font-family="Helvetica,sans-Serif" font-size="11.00">vorübergehende Schutz dauert.</text>
+<path fill="#d0d0d0" stroke="black" d="M712.12,-722C712.12,-722 546.12,-722 546.12,-722 540.12,-722 534.12,-716 534.12,-710 534.12,-710 534.12,-698 534.12,-698 534.12,-692 540.12,-686 546.12,-686 546.12,-686 712.12,-686 712.12,-686 718.12,-686 724.12,-692 724.12,-698 724.12,-698 724.12,-710 724.12,-710 724.12,-716 718.12,-722 712.12,-722"/>
+<path fill="none" stroke="black" d="M716.12,-726C716.12,-726 542.12,-726 542.12,-726 536.12,-726 530.12,-720 530.12,-714 530.12,-714 530.12,-694 530.12,-694 530.12,-688 536.12,-682 542.12,-682 542.12,-682 716.12,-682 716.12,-682 722.12,-682 728.12,-688 728.12,-694 728.12,-694 728.12,-714 728.12,-714 728.12,-720 722.12,-726 716.12,-726"/>
+<text xml:space="preserve" text-anchor="middle" x="629.12" y="-707.05" font-family="Helvetica,sans-Serif" font-size="11.00">Ja, solange der</text>
+<text xml:space="preserve" text-anchor="middle" x="629.12" y="-693.55" font-family="Helvetica,sans-Serif" font-size="11.00">vorübergehende Schutz dauert.</text>
 </a>
 </g>
 </g>
 <!-- ukraine&#45;&gt;b&#45;ukraine -->
 <g id="edge3" class="edge">
 <title>ukraine&#45;&gt;b&#45;ukraine</title>
-<path fill="none" stroke="black" d="M546.93,-780.51C561,-767.42 580.56,-749.24 596.95,-733.99"/>
-<polygon fill="black" stroke="black" points="599.14,-736.74 604.08,-727.36 594.37,-731.61 599.14,-736.74"/>
-<text xml:space="preserve" text-anchor="middle" x="585.62" y="-749.5" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
+<path fill="none" stroke="black" d="M547.93,-780.51C562,-767.42 581.56,-749.24 597.95,-733.99"/>
+<polygon fill="black" stroke="black" points="600.14,-736.74 605.08,-727.36 595.37,-731.61 600.14,-736.74"/>
+<text xml:space="preserve" text-anchor="middle" x="586.62" y="-749.5" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
 </g>
 <!-- ewrpasst -->
 <g id="node4" class="node">
 <title>ewrpasst</title>
 <g id="a_node4"><a xlink:href="docs/AustrianLawLean/FSG/Geltung1.html#AustrianLawLean.FSG.Geltung1.auslandsberechtigung" xlink:title="Sind Sie alt genug (B: 17), und bei C oder D: Wohnsitz hier höchstens fünf Jahre?">
-<path fill="#f2f2f2" stroke="black" d="M412.12,-631C412.12,-631 252.12,-631 252.12,-631 246.12,-631 240.12,-625 240.12,-619 240.12,-619 240.12,-594.5 240.12,-594.5 240.12,-588.5 246.12,-582.5 252.12,-582.5 252.12,-582.5 412.12,-582.5 412.12,-582.5 418.12,-582.5 424.12,-588.5 424.12,-594.5 424.12,-594.5 424.12,-619 424.12,-619 424.12,-625 418.12,-631 412.12,-631"/>
-<text xml:space="preserve" text-anchor="middle" x="332.12" y="-616.55" font-family="Helvetica,sans-Serif" font-size="11.00">Sind Sie alt genug (B: 17), und</text>
-<text xml:space="preserve" text-anchor="middle" x="332.12" y="-603.05" font-family="Helvetica,sans-Serif" font-size="11.00">bei C oder D: Wohnsitz hier</text>
-<text xml:space="preserve" text-anchor="middle" x="332.12" y="-589.55" font-family="Helvetica,sans-Serif" font-size="11.00">höchstens fünf Jahre?</text>
+<path fill="#f2f2f2" stroke="black" d="M413.12,-631C413.12,-631 253.12,-631 253.12,-631 247.12,-631 241.12,-625 241.12,-619 241.12,-619 241.12,-594.5 241.12,-594.5 241.12,-588.5 247.12,-582.5 253.12,-582.5 253.12,-582.5 413.12,-582.5 413.12,-582.5 419.12,-582.5 425.12,-588.5 425.12,-594.5 425.12,-594.5 425.12,-619 425.12,-619 425.12,-625 419.12,-631 413.12,-631"/>
+<text xml:space="preserve" text-anchor="middle" x="333.12" y="-616.55" font-family="Helvetica,sans-Serif" font-size="11.00">Sind Sie alt genug (B: 17), und</text>
+<text xml:space="preserve" text-anchor="middle" x="333.12" y="-603.05" font-family="Helvetica,sans-Serif" font-size="11.00">bei C oder D: Wohnsitz hier</text>
+<text xml:space="preserve" text-anchor="middle" x="333.12" y="-589.55" font-family="Helvetica,sans-Serif" font-size="11.00">höchstens fünf Jahre?</text>
 </a>
 </g>
 </g>
 <!-- ewr&#45;&gt;ewrpasst -->
 <g id="edge5" class="edge">
 <title>ewr&#45;&gt;ewrpasst</title>
-<path fill="none" stroke="black" d="M403.64,-679.46C391.54,-667.32 376.61,-652.35 363.53,-639.24"/>
-<polygon fill="black" stroke="black" points="366.28,-637.03 356.74,-632.43 361.32,-641.98 366.28,-637.03"/>
-<text xml:space="preserve" text-anchor="middle" x="389.81" y="-652.25" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
+<path fill="none" stroke="black" d="M404.64,-679.46C392.54,-667.32 377.61,-652.35 364.53,-639.24"/>
+<polygon fill="black" stroke="black" points="367.28,-637.03 357.74,-632.43 362.32,-641.98 367.28,-637.03"/>
+<text xml:space="preserve" text-anchor="middle" x="390.81" y="-652.25" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
 </g>
 <!-- karte -->
 <g id="node5" class="node">
 <title>karte</title>
 <g id="a_node5"><a xlink:href="docs/AustrianLawLean/FSG/AuslaendischerFuehrerschein23.html#AustrianLawLean.FSG.AuslaendischerFuehrerschein23.darfMitWohnsitz" xlink:title="Haben Sie eine gültige Legitimationskarte vom Außenministerium?">
-<path fill="#f2f2f2" stroke="black" d="M584.38,-631C584.38,-631 461.88,-631 461.88,-631 455.88,-631 449.88,-625 449.88,-619 449.88,-619 449.88,-594.5 449.88,-594.5 449.88,-588.5 455.88,-582.5 461.88,-582.5 461.88,-582.5 584.38,-582.5 584.38,-582.5 590.38,-582.5 596.38,-588.5 596.38,-594.5 596.38,-594.5 596.38,-619 596.38,-619 596.38,-625 590.38,-631 584.38,-631"/>
-<text xml:space="preserve" text-anchor="middle" x="523.12" y="-616.55" font-family="Helvetica,sans-Serif" font-size="11.00">Haben Sie eine gültige</text>
-<text xml:space="preserve" text-anchor="middle" x="523.12" y="-603.05" font-family="Helvetica,sans-Serif" font-size="11.00">Legitimationskarte vom</text>
-<text xml:space="preserve" text-anchor="middle" x="523.12" y="-589.55" font-family="Helvetica,sans-Serif" font-size="11.00">Außenministerium?</text>
+<path fill="#f2f2f2" stroke="black" d="M585.38,-631C585.38,-631 462.88,-631 462.88,-631 456.88,-631 450.88,-625 450.88,-619 450.88,-619 450.88,-594.5 450.88,-594.5 450.88,-588.5 456.88,-582.5 462.88,-582.5 462.88,-582.5 585.38,-582.5 585.38,-582.5 591.38,-582.5 597.38,-588.5 597.38,-594.5 597.38,-594.5 597.38,-619 597.38,-619 597.38,-625 591.38,-631 585.38,-631"/>
+<text xml:space="preserve" text-anchor="middle" x="524.12" y="-616.55" font-family="Helvetica,sans-Serif" font-size="11.00">Haben Sie eine gültige</text>
+<text xml:space="preserve" text-anchor="middle" x="524.12" y="-603.05" font-family="Helvetica,sans-Serif" font-size="11.00">Legitimationskarte vom</text>
+<text xml:space="preserve" text-anchor="middle" x="524.12" y="-589.55" font-family="Helvetica,sans-Serif" font-size="11.00">Außenministerium?</text>
 </a>
 </g>
 </g>
 <!-- ewr&#45;&gt;karte -->
 <g id="edge6" class="edge">
 <title>ewr&#45;&gt;karte</title>
-<path fill="none" stroke="black" d="M450.86,-679.46C463.09,-667.32 478.17,-652.35 491.39,-639.24"/>
-<polygon fill="black" stroke="black" points="493.63,-641.95 498.26,-632.42 488.7,-636.98 493.63,-641.95"/>
-<text xml:space="preserve" text-anchor="middle" x="491.37" y="-652.25" font-family="Helvetica,sans-Serif" font-size="10.00">nein</text>
+<path fill="none" stroke="black" d="M451.86,-679.46C464.09,-667.32 479.17,-652.35 492.39,-639.24"/>
+<polygon fill="black" stroke="black" points="494.63,-641.95 499.26,-632.42 489.7,-636.98 494.63,-641.95"/>
+<text xml:space="preserve" text-anchor="middle" x="492.37" y="-652.25" font-family="Helvetica,sans-Serif" font-size="10.00">nein</text>
 </g>
 <!-- b&#45;ewrja -->
 <g id="node16" class="node">
 <title>b&#45;ewrja</title>
 <g id="a_node16"><a xlink:href="docs/AustrianLawLean/FSG/Geltung1.html#AustrianLawLean.FSG.Geltung1.auslandsberechtigung" xlink:title="Ja, Sie dürfen damit fahren.">
-<path fill="#d0d0d0" stroke="black" d="M228.5,-529.75C228.5,-529.75 85.75,-529.75 85.75,-529.75 79.75,-529.75 73.75,-523.75 73.75,-517.75 73.75,-517.75 73.75,-505.75 73.75,-505.75 73.75,-499.75 79.75,-493.75 85.75,-493.75 85.75,-493.75 228.5,-493.75 228.5,-493.75 234.5,-493.75 240.5,-499.75 240.5,-505.75 240.5,-505.75 240.5,-517.75 240.5,-517.75 240.5,-523.75 234.5,-529.75 228.5,-529.75"/>
-<path fill="none" stroke="black" d="M232.5,-533.75C232.5,-533.75 81.75,-533.75 81.75,-533.75 75.75,-533.75 69.75,-527.75 69.75,-521.75 69.75,-521.75 69.75,-501.75 69.75,-501.75 69.75,-495.75 75.75,-489.75 81.75,-489.75 81.75,-489.75 232.5,-489.75 232.5,-489.75 238.5,-489.75 244.5,-495.75 244.5,-501.75 244.5,-501.75 244.5,-521.75 244.5,-521.75 244.5,-527.75 238.5,-533.75 232.5,-533.75"/>
-<text xml:space="preserve" text-anchor="middle" x="157.12" y="-508.05" font-family="Helvetica,sans-Serif" font-size="11.00">Ja, Sie dürfen damit fahren.</text>
+<path fill="#d0d0d0" stroke="black" d="M229.5,-529.75C229.5,-529.75 86.75,-529.75 86.75,-529.75 80.75,-529.75 74.75,-523.75 74.75,-517.75 74.75,-517.75 74.75,-505.75 74.75,-505.75 74.75,-499.75 80.75,-493.75 86.75,-493.75 86.75,-493.75 229.5,-493.75 229.5,-493.75 235.5,-493.75 241.5,-499.75 241.5,-505.75 241.5,-505.75 241.5,-517.75 241.5,-517.75 241.5,-523.75 235.5,-529.75 229.5,-529.75"/>
+<path fill="none" stroke="black" d="M233.5,-533.75C233.5,-533.75 82.75,-533.75 82.75,-533.75 76.75,-533.75 70.75,-527.75 70.75,-521.75 70.75,-521.75 70.75,-501.75 70.75,-501.75 70.75,-495.75 76.75,-489.75 82.75,-489.75 82.75,-489.75 233.5,-489.75 233.5,-489.75 239.5,-489.75 245.5,-495.75 245.5,-501.75 245.5,-501.75 245.5,-521.75 245.5,-521.75 245.5,-527.75 239.5,-533.75 233.5,-533.75"/>
+<text xml:space="preserve" text-anchor="middle" x="158.12" y="-508.05" font-family="Helvetica,sans-Serif" font-size="11.00">Ja, Sie dürfen damit fahren.</text>
 </a>
 </g>
 </g>
 <!-- ewrpasst&#45;&gt;b&#45;ewrja -->
 <g id="edge7" class="edge">
 <title>ewrpasst&#45;&gt;b&#45;ewrja</title>
-<path fill="none" stroke="black" d="M287.51,-582.04C263.13,-569.08 232.83,-552.98 207.59,-539.57"/>
-<polygon fill="black" stroke="black" points="209.28,-536.5 198.8,-534.9 205.99,-542.68 209.28,-536.5"/>
-<text xml:space="preserve" text-anchor="middle" x="254.37" y="-555" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
+<path fill="none" stroke="black" d="M288.51,-582.04C264.13,-569.08 233.83,-552.98 208.59,-539.57"/>
+<polygon fill="black" stroke="black" points="210.28,-536.5 199.8,-534.9 206.99,-542.68 210.28,-536.5"/>
+<text xml:space="preserve" text-anchor="middle" x="255.37" y="-555" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
 </g>
 <!-- b&#45;ewrnein -->
 <g id="node17" class="node">
 <title>b&#45;ewrnein</title>
 <g id="a_node17"><a xlink:href="docs/AustrianLawLean/FSG/Geltung1.html#AustrianLawLean.FSG.Geltung1.auslandsberechtigung" xlink:title="Nein, jedenfalls nicht ohne Weiteres.">
-<path fill="#d0d0d0" stroke="black" d="M385.88,-529.75C385.88,-529.75 278.38,-529.75 278.38,-529.75 272.38,-529.75 266.38,-523.75 266.38,-517.75 266.38,-517.75 266.38,-505.75 266.38,-505.75 266.38,-499.75 272.38,-493.75 278.38,-493.75 278.38,-493.75 385.88,-493.75 385.88,-493.75 391.88,-493.75 397.88,-499.75 397.88,-505.75 397.88,-505.75 397.88,-517.75 397.88,-517.75 397.88,-523.75 391.88,-529.75 385.88,-529.75"/>
-<path fill="none" stroke="black" d="M389.88,-533.75C389.88,-533.75 274.38,-533.75 274.38,-533.75 268.38,-533.75 262.38,-527.75 262.38,-521.75 262.38,-521.75 262.38,-501.75 262.38,-501.75 262.38,-495.75 268.38,-489.75 274.38,-489.75 274.38,-489.75 389.88,-489.75 389.88,-489.75 395.88,-489.75 401.88,-495.75 401.88,-501.75 401.88,-501.75 401.88,-521.75 401.88,-521.75 401.88,-527.75 395.88,-533.75 389.88,-533.75"/>
-<text xml:space="preserve" text-anchor="middle" x="332.12" y="-514.8" font-family="Helvetica,sans-Serif" font-size="11.00">Nein, jedenfalls nicht</text>
-<text xml:space="preserve" text-anchor="middle" x="332.12" y="-501.3" font-family="Helvetica,sans-Serif" font-size="11.00">ohne Weiteres.</text>
+<path fill="#d0d0d0" stroke="black" d="M386.88,-529.75C386.88,-529.75 279.38,-529.75 279.38,-529.75 273.38,-529.75 267.38,-523.75 267.38,-517.75 267.38,-517.75 267.38,-505.75 267.38,-505.75 267.38,-499.75 273.38,-493.75 279.38,-493.75 279.38,-493.75 386.88,-493.75 386.88,-493.75 392.88,-493.75 398.88,-499.75 398.88,-505.75 398.88,-505.75 398.88,-517.75 398.88,-517.75 398.88,-523.75 392.88,-529.75 386.88,-529.75"/>
+<path fill="none" stroke="black" d="M390.88,-533.75C390.88,-533.75 275.38,-533.75 275.38,-533.75 269.38,-533.75 263.38,-527.75 263.38,-521.75 263.38,-521.75 263.38,-501.75 263.38,-501.75 263.38,-495.75 269.38,-489.75 275.38,-489.75 275.38,-489.75 390.88,-489.75 390.88,-489.75 396.88,-489.75 402.88,-495.75 402.88,-501.75 402.88,-501.75 402.88,-521.75 402.88,-521.75 402.88,-527.75 396.88,-533.75 390.88,-533.75"/>
+<text xml:space="preserve" text-anchor="middle" x="333.12" y="-514.8" font-family="Helvetica,sans-Serif" font-size="11.00">Nein, jedenfalls nicht</text>
+<text xml:space="preserve" text-anchor="middle" x="333.12" y="-501.3" font-family="Helvetica,sans-Serif" font-size="11.00">ohne Weiteres.</text>
 </a>
 </g>
 </g>
 <!-- ewrpasst&#45;&gt;b&#45;ewrnein -->
 <g id="edge8" class="edge">
 <title>ewrpasst&#45;&gt;b&#45;ewrnein</title>
-<path fill="none" stroke="black" d="M332.12,-582.28C332.12,-571.03 332.12,-557.36 332.12,-545.14"/>
-<polygon fill="black" stroke="black" points="335.63,-545.5 332.13,-535.5 328.63,-545.5 335.63,-545.5"/>
-<text xml:space="preserve" text-anchor="middle" x="342.62" y="-555" font-family="Helvetica,sans-Serif" font-size="10.00">nein</text>
+<path fill="none" stroke="black" d="M333.12,-582.28C333.12,-571.03 333.12,-557.36 333.12,-545.14"/>
+<polygon fill="black" stroke="black" points="336.63,-545.5 333.13,-535.5 329.63,-545.5 336.63,-545.5"/>
+<text xml:space="preserve" text-anchor="middle" x="343.62" y="-555" font-family="Helvetica,sans-Serif" font-size="10.00">nein</text>
 </g>
 <!-- moped -->
 <g id="node6" class="node">
 <title>moped</title>
 <g id="a_node6"><a xlink:href="docs/AustrianLawLean/FSG/AuslaendischerFuehrerschein23.html#AustrianLawLean.FSG.AuslaendischerFuehrerschein23.darfMitWohnsitz" xlink:title="Fahren Sie Moped oder Mopedauto und wohnen nicht in Österreich?">
-<path fill="#f2f2f2" stroke="black" d="M614.75,-529.75C614.75,-529.75 431.5,-529.75 431.5,-529.75 425.5,-529.75 419.5,-523.75 419.5,-517.75 419.5,-517.75 419.5,-505.75 419.5,-505.75 419.5,-499.75 425.5,-493.75 431.5,-493.75 431.5,-493.75 614.75,-493.75 614.75,-493.75 620.75,-493.75 626.75,-499.75 626.75,-505.75 626.75,-505.75 626.75,-517.75 626.75,-517.75 626.75,-523.75 620.75,-529.75 614.75,-529.75"/>
-<text xml:space="preserve" text-anchor="middle" x="523.12" y="-514.8" font-family="Helvetica,sans-Serif" font-size="11.00">Fahren Sie Moped oder Mopedauto</text>
-<text xml:space="preserve" text-anchor="middle" x="523.12" y="-501.3" font-family="Helvetica,sans-Serif" font-size="11.00">und wohnen nicht in Österreich?</text>
+<path fill="#f2f2f2" stroke="black" d="M615.75,-529.75C615.75,-529.75 432.5,-529.75 432.5,-529.75 426.5,-529.75 420.5,-523.75 420.5,-517.75 420.5,-517.75 420.5,-505.75 420.5,-505.75 420.5,-499.75 426.5,-493.75 432.5,-493.75 432.5,-493.75 615.75,-493.75 615.75,-493.75 621.75,-493.75 627.75,-499.75 627.75,-505.75 627.75,-505.75 627.75,-517.75 627.75,-517.75 627.75,-523.75 621.75,-529.75 615.75,-529.75"/>
+<text xml:space="preserve" text-anchor="middle" x="524.12" y="-514.8" font-family="Helvetica,sans-Serif" font-size="11.00">Fahren Sie Moped oder Mopedauto</text>
+<text xml:space="preserve" text-anchor="middle" x="524.12" y="-501.3" font-family="Helvetica,sans-Serif" font-size="11.00">und wohnen nicht in Österreich?</text>
 </a>
 </g>
 </g>
 <!-- karte&#45;&gt;moped -->
 <g id="edge10" class="edge">
 <title>karte&#45;&gt;moped</title>
-<path fill="none" stroke="black" d="M523.12,-582.28C523.12,-569.84 523.12,-554.46 523.12,-541.32"/>
-<polygon fill="black" stroke="black" points="526.63,-541.56 523.13,-531.56 519.63,-541.56 526.63,-541.56"/>
-<text xml:space="preserve" text-anchor="middle" x="533.62" y="-555" font-family="Helvetica,sans-Serif" font-size="10.00">nein</text>
+<path fill="none" stroke="black" d="M524.12,-582.28C524.12,-569.84 524.12,-554.46 524.12,-541.32"/>
+<polygon fill="black" stroke="black" points="527.63,-541.56 524.13,-531.56 520.63,-541.56 527.63,-541.56"/>
+<text xml:space="preserve" text-anchor="middle" x="534.62" y="-555" font-family="Helvetica,sans-Serif" font-size="10.00">nein</text>
 </g>
 <!-- b&#45;karte -->
 <g id="node18" class="node">
 <title>b&#45;karte</title>
 <g id="a_node18"><a xlink:href="docs/AustrianLawLean/FSG/AuslaendischerFuehrerschein23.html#AustrianLawLean.FSG.AuslaendischerFuehrerschein23.darfMitWohnsitz" xlink:title="Ja, während Ihres ganzen Aufenthalts.">
-<path fill="#d0d0d0" stroke="black" d="M791.5,-529.75C791.5,-529.75 660.75,-529.75 660.75,-529.75 654.75,-529.75 648.75,-523.75 648.75,-517.75 648.75,-517.75 648.75,-505.75 648.75,-505.75 648.75,-499.75 654.75,-493.75 660.75,-493.75 660.75,-493.75 791.5,-493.75 791.5,-493.75 797.5,-493.75 803.5,-499.75 803.5,-505.75 803.5,-505.75 803.5,-517.75 803.5,-517.75 803.5,-523.75 797.5,-529.75 791.5,-529.75"/>
-<path fill="none" stroke="black" d="M795.5,-533.75C795.5,-533.75 656.75,-533.75 656.75,-533.75 650.75,-533.75 644.75,-527.75 644.75,-521.75 644.75,-521.75 644.75,-501.75 644.75,-501.75 644.75,-495.75 650.75,-489.75 656.75,-489.75 656.75,-489.75 795.5,-489.75 795.5,-489.75 801.5,-489.75 807.5,-495.75 807.5,-501.75 807.5,-501.75 807.5,-521.75 807.5,-521.75 807.5,-527.75 801.5,-533.75 795.5,-533.75"/>
-<text xml:space="preserve" text-anchor="middle" x="726.12" y="-514.8" font-family="Helvetica,sans-Serif" font-size="11.00">Ja, während Ihres ganzen</text>
-<text xml:space="preserve" text-anchor="middle" x="726.12" y="-501.3" font-family="Helvetica,sans-Serif" font-size="11.00">Aufenthalts.</text>
+<path fill="#d0d0d0" stroke="black" d="M792.5,-529.75C792.5,-529.75 661.75,-529.75 661.75,-529.75 655.75,-529.75 649.75,-523.75 649.75,-517.75 649.75,-517.75 649.75,-505.75 649.75,-505.75 649.75,-499.75 655.75,-493.75 661.75,-493.75 661.75,-493.75 792.5,-493.75 792.5,-493.75 798.5,-493.75 804.5,-499.75 804.5,-505.75 804.5,-505.75 804.5,-517.75 804.5,-517.75 804.5,-523.75 798.5,-529.75 792.5,-529.75"/>
+<path fill="none" stroke="black" d="M796.5,-533.75C796.5,-533.75 657.75,-533.75 657.75,-533.75 651.75,-533.75 645.75,-527.75 645.75,-521.75 645.75,-521.75 645.75,-501.75 645.75,-501.75 645.75,-495.75 651.75,-489.75 657.75,-489.75 657.75,-489.75 796.5,-489.75 796.5,-489.75 802.5,-489.75 808.5,-495.75 808.5,-501.75 808.5,-501.75 808.5,-521.75 808.5,-521.75 808.5,-527.75 802.5,-533.75 796.5,-533.75"/>
+<text xml:space="preserve" text-anchor="middle" x="727.12" y="-514.8" font-family="Helvetica,sans-Serif" font-size="11.00">Ja, während Ihres ganzen</text>
+<text xml:space="preserve" text-anchor="middle" x="727.12" y="-501.3" font-family="Helvetica,sans-Serif" font-size="11.00">Aufenthalts.</text>
 </a>
 </g>
 </g>
 <!-- karte&#45;&gt;b&#45;karte -->
 <g id="edge9" class="edge">
 <title>karte&#45;&gt;b&#45;karte</title>
-<path fill="none" stroke="black" d="M574.88,-582.04C603.67,-568.85 639.55,-552.41 669.15,-538.85"/>
-<polygon fill="black" stroke="black" points="670.32,-542.17 677.95,-534.82 667.4,-535.8 670.32,-542.17"/>
-<text xml:space="preserve" text-anchor="middle" x="641.28" y="-555" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
+<path fill="none" stroke="black" d="M575.88,-582.04C604.67,-568.85 640.55,-552.41 670.15,-538.85"/>
+<polygon fill="black" stroke="black" points="671.32,-542.17 678.95,-534.82 668.4,-535.8 671.32,-542.17"/>
+<text xml:space="preserve" text-anchor="middle" x="642.28" y="-555" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
 </g>
 <!-- mopedam -->
 <g id="node7" class="node">
 <title>mopedam</title>
-<g id="a_node7"><a xlink:href="docs/AustrianLawLean/FSG/AuslaendischerFuehrerschein23.html#AustrianLawLean.FSG.AuslaendischerFuehrerschein23.darfMitWohnsitz" xlink:title="Haben Sie mindestens die Klasse AM, und sind Sie 15?">
-<path fill="#f2f2f2" stroke="black" d="M475.38,-434.75C475.38,-434.75 328.88,-434.75 328.88,-434.75 322.88,-434.75 316.88,-428.75 316.88,-422.75 316.88,-422.75 316.88,-410.75 316.88,-410.75 316.88,-404.75 322.88,-398.75 328.88,-398.75 328.88,-398.75 475.38,-398.75 475.38,-398.75 481.38,-398.75 487.38,-404.75 487.38,-410.75 487.38,-410.75 487.38,-422.75 487.38,-422.75 487.38,-428.75 481.38,-434.75 475.38,-434.75"/>
-<text xml:space="preserve" text-anchor="middle" x="402.12" y="-419.8" font-family="Helvetica,sans-Serif" font-size="11.00">Haben Sie mindestens die</text>
-<text xml:space="preserve" text-anchor="middle" x="402.12" y="-406.3" font-family="Helvetica,sans-Serif" font-size="11.00">Klasse AM, und sind Sie 15?</text>
+<g id="a_node7"><a xlink:href="docs/AustrianLawLean/FSG/AuslaendischerFuehrerschein23.html#AustrianLawLean.FSG.AuslaendischerFuehrerschein23.darfMitWohnsitz" xlink:title="Haben Sie mindestens die Klasse AM, und sind Sie mindestens 15?">
+<path fill="#f2f2f2" stroke="black" d="M473.75,-441C473.75,-441 338.5,-441 338.5,-441 332.5,-441 326.5,-435 326.5,-429 326.5,-429 326.5,-404.5 326.5,-404.5 326.5,-398.5 332.5,-392.5 338.5,-392.5 338.5,-392.5 473.75,-392.5 473.75,-392.5 479.75,-392.5 485.75,-398.5 485.75,-404.5 485.75,-404.5 485.75,-429 485.75,-429 485.75,-435 479.75,-441 473.75,-441"/>
+<text xml:space="preserve" text-anchor="middle" x="406.12" y="-426.55" font-family="Helvetica,sans-Serif" font-size="11.00">Haben Sie mindestens die</text>
+<text xml:space="preserve" text-anchor="middle" x="406.12" y="-413.05" font-family="Helvetica,sans-Serif" font-size="11.00">Klasse AM, und sind Sie</text>
+<text xml:space="preserve" text-anchor="middle" x="406.12" y="-399.55" font-family="Helvetica,sans-Serif" font-size="11.00">mindestens 15?</text>
 </a>
 </g>
 </g>
 <!-- moped&#45;&gt;mopedam -->
 <g id="edge11" class="edge">
 <title>moped&#45;&gt;mopedam</title>
-<path fill="none" stroke="black" d="M500.37,-493.26C481.61,-478.84 454.79,-458.22 433.91,-442.18"/>
-<polygon fill="black" stroke="black" points="436.04,-439.41 425.98,-436.09 431.78,-444.96 436.04,-439.41"/>
-<text xml:space="preserve" text-anchor="middle" x="474.37" y="-462.25" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
+<path fill="none" stroke="black" d="M501.93,-493.26C485.98,-480.69 464.06,-463.41 445.21,-448.55"/>
+<polygon fill="black" stroke="black" points="447.45,-445.86 437.43,-442.42 443.11,-451.36 447.45,-445.86"/>
+<text xml:space="preserve" text-anchor="middle" x="476.69" y="-462.25" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
 </g>
 <!-- staat -->
 <g id="node8" class="node">
 <title>staat</title>
 <g id="a_node8"><a xlink:href="docs/AustrianLawLean/FSG/AuslaendischerFuehrerschein23.html#AustrianLawLean.FSG.AuslaendischerFuehrerschein23.darfMitWohnsitz" xlink:title="Ist der Staat bei einem Straßenverkehrsabkommen, und sind Sie 18 (Klasse A1: 16)?">
-<path fill="#f2f2f2" stroke="black" d="M688.75,-441C688.75,-441 517.5,-441 517.5,-441 511.5,-441 505.5,-435 505.5,-429 505.5,-429 505.5,-404.5 505.5,-404.5 505.5,-398.5 511.5,-392.5 517.5,-392.5 517.5,-392.5 688.75,-392.5 688.75,-392.5 694.75,-392.5 700.75,-398.5 700.75,-404.5 700.75,-404.5 700.75,-429 700.75,-429 700.75,-435 694.75,-441 688.75,-441"/>
-<text xml:space="preserve" text-anchor="middle" x="603.12" y="-426.55" font-family="Helvetica,sans-Serif" font-size="11.00">Ist der Staat bei einem</text>
-<text xml:space="preserve" text-anchor="middle" x="603.12" y="-413.05" font-family="Helvetica,sans-Serif" font-size="11.00">Straßenverkehrsabkommen, und</text>
-<text xml:space="preserve" text-anchor="middle" x="603.12" y="-399.55" font-family="Helvetica,sans-Serif" font-size="11.00">sind Sie 18 (Klasse A1: 16)?</text>
+<path fill="#f2f2f2" stroke="black" d="M686.75,-441C686.75,-441 515.5,-441 515.5,-441 509.5,-441 503.5,-435 503.5,-429 503.5,-429 503.5,-404.5 503.5,-404.5 503.5,-398.5 509.5,-392.5 515.5,-392.5 515.5,-392.5 686.75,-392.5 686.75,-392.5 692.75,-392.5 698.75,-398.5 698.75,-404.5 698.75,-404.5 698.75,-429 698.75,-429 698.75,-435 692.75,-441 686.75,-441"/>
+<text xml:space="preserve" text-anchor="middle" x="601.12" y="-426.55" font-family="Helvetica,sans-Serif" font-size="11.00">Ist der Staat bei einem</text>
+<text xml:space="preserve" text-anchor="middle" x="601.12" y="-413.05" font-family="Helvetica,sans-Serif" font-size="11.00">Straßenverkehrsabkommen, und</text>
+<text xml:space="preserve" text-anchor="middle" x="601.12" y="-399.55" font-family="Helvetica,sans-Serif" font-size="11.00">sind Sie 18 (Klasse A1: 16)?</text>
 </a>
 </g>
 </g>
 <!-- moped&#45;&gt;staat -->
 <g id="edge12" class="edge">
 <title>moped&#45;&gt;staat</title>
-<path fill="none" stroke="black" d="M538.17,-493.26C548.59,-481.14 562.77,-464.66 575.23,-450.18"/>
-<polygon fill="black" stroke="black" points="577.85,-452.49 581.72,-442.63 572.55,-447.93 577.85,-452.49"/>
-<text xml:space="preserve" text-anchor="middle" x="576.02" y="-462.25" font-family="Helvetica,sans-Serif" font-size="10.00">nein</text>
+<path fill="none" stroke="black" d="M538.61,-493.26C548.64,-481.14 562.29,-464.66 574.27,-450.18"/>
+<polygon fill="black" stroke="black" points="576.83,-452.58 580.51,-442.65 571.44,-448.12 576.83,-452.58"/>
+<text xml:space="preserve" text-anchor="middle" x="575.43" y="-462.25" font-family="Helvetica,sans-Serif" font-size="10.00">nein</text>
 </g>
 <!-- b&#45;mopedoffen -->
 <g id="node19" class="node">
 <title>b&#45;mopedoffen</title>
 <g id="a_node19"><a xlink:href="docs/AustrianLawLean/FSG/AuslaendischerFuehrerschein23.html#AustrianLawLean.FSG.AuslaendischerFuehrerschein23.darfMitWohnsitz" xlink:title="Nicht sicher. Das Gesetz nennt nur diese Mindestbedingung.">
-<path fill="#d0d0d0" stroke="black" d="M313.25,-339.75C313.25,-339.75 151,-339.75 151,-339.75 145,-339.75 139,-333.75 139,-327.75 139,-327.75 139,-315.75 139,-315.75 139,-309.75 145,-303.75 151,-303.75 151,-303.75 313.25,-303.75 313.25,-303.75 319.25,-303.75 325.25,-309.75 325.25,-315.75 325.25,-315.75 325.25,-327.75 325.25,-327.75 325.25,-333.75 319.25,-339.75 313.25,-339.75"/>
-<path fill="none" stroke="black" d="M317.25,-343.75C317.25,-343.75 147,-343.75 147,-343.75 141,-343.75 135,-337.75 135,-331.75 135,-331.75 135,-311.75 135,-311.75 135,-305.75 141,-299.75 147,-299.75 147,-299.75 317.25,-299.75 317.25,-299.75 323.25,-299.75 329.25,-305.75 329.25,-311.75 329.25,-311.75 329.25,-331.75 329.25,-331.75 329.25,-337.75 323.25,-343.75 317.25,-343.75"/>
-<text xml:space="preserve" text-anchor="middle" x="232.12" y="-324.8" font-family="Helvetica,sans-Serif" font-size="11.00">Nicht sicher. Das Gesetz nennt</text>
-<text xml:space="preserve" text-anchor="middle" x="232.12" y="-311.3" font-family="Helvetica,sans-Serif" font-size="11.00">nur diese Mindestbedingung.</text>
+<path fill="#d0d0d0" stroke="black" d="M314.25,-339.75C314.25,-339.75 152,-339.75 152,-339.75 146,-339.75 140,-333.75 140,-327.75 140,-327.75 140,-315.75 140,-315.75 140,-309.75 146,-303.75 152,-303.75 152,-303.75 314.25,-303.75 314.25,-303.75 320.25,-303.75 326.25,-309.75 326.25,-315.75 326.25,-315.75 326.25,-327.75 326.25,-327.75 326.25,-333.75 320.25,-339.75 314.25,-339.75"/>
+<path fill="none" stroke="black" d="M318.25,-343.75C318.25,-343.75 148,-343.75 148,-343.75 142,-343.75 136,-337.75 136,-331.75 136,-331.75 136,-311.75 136,-311.75 136,-305.75 142,-299.75 148,-299.75 148,-299.75 318.25,-299.75 318.25,-299.75 324.25,-299.75 330.25,-305.75 330.25,-311.75 330.25,-311.75 330.25,-331.75 330.25,-331.75 330.25,-337.75 324.25,-343.75 318.25,-343.75"/>
+<text xml:space="preserve" text-anchor="middle" x="233.12" y="-324.8" font-family="Helvetica,sans-Serif" font-size="11.00">Nicht sicher. Das Gesetz nennt</text>
+<text xml:space="preserve" text-anchor="middle" x="233.12" y="-311.3" font-family="Helvetica,sans-Serif" font-size="11.00">nur diese Mindestbedingung.</text>
 </a>
 </g>
 </g>
 <!-- mopedam&#45;&gt;b&#45;mopedoffen -->
 <g id="edge13" class="edge">
 <title>mopedam&#45;&gt;b&#45;mopedoffen</title>
-<path fill="none" stroke="black" d="M370.15,-398.26C345.03,-384.51 309.61,-365.14 280.95,-349.46"/>
-<polygon fill="black" stroke="black" points="282.9,-346.54 272.45,-344.81 279.54,-352.68 282.9,-346.54"/>
-<text xml:space="preserve" text-anchor="middle" x="326.72" y="-365" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
+<path fill="none" stroke="black" d="M362.02,-392.04C337.91,-379.08 307.97,-362.98 283.01,-349.57"/>
+<polygon fill="black" stroke="black" points="284.8,-346.56 274.34,-344.91 281.49,-352.72 284.8,-346.56"/>
+<text xml:space="preserve" text-anchor="middle" x="329.31" y="-365" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
 </g>
 <!-- b&#45;mopednein -->
 <g id="node20" class="node">
 <title>b&#45;mopednein</title>
 <g id="a_node20"><a xlink:href="docs/AustrianLawLean/FSG/AuslaendischerFuehrerschein23.html#AustrianLawLean.FSG.AuslaendischerFuehrerschein23.darfMitWohnsitz" xlink:title="Nein. Ohne Klasse AM oder unter 15 nicht.">
-<path fill="#d0d0d0" stroke="black" d="M477.25,-339.75C477.25,-339.75 363,-339.75 363,-339.75 357,-339.75 351,-333.75 351,-327.75 351,-327.75 351,-315.75 351,-315.75 351,-309.75 357,-303.75 363,-303.75 363,-303.75 477.25,-303.75 477.25,-303.75 483.25,-303.75 489.25,-309.75 489.25,-315.75 489.25,-315.75 489.25,-327.75 489.25,-327.75 489.25,-333.75 483.25,-339.75 477.25,-339.75"/>
-<path fill="none" stroke="black" d="M481.25,-343.75C481.25,-343.75 359,-343.75 359,-343.75 353,-343.75 347,-337.75 347,-331.75 347,-331.75 347,-311.75 347,-311.75 347,-305.75 353,-299.75 359,-299.75 359,-299.75 481.25,-299.75 481.25,-299.75 487.25,-299.75 493.25,-305.75 493.25,-311.75 493.25,-311.75 493.25,-331.75 493.25,-331.75 493.25,-337.75 487.25,-343.75 481.25,-343.75"/>
-<text xml:space="preserve" text-anchor="middle" x="420.12" y="-324.8" font-family="Helvetica,sans-Serif" font-size="11.00">Nein. Ohne Klasse AM</text>
-<text xml:space="preserve" text-anchor="middle" x="420.12" y="-311.3" font-family="Helvetica,sans-Serif" font-size="11.00">oder unter 15 nicht.</text>
+<path fill="#d0d0d0" stroke="black" d="M478.25,-339.75C478.25,-339.75 364,-339.75 364,-339.75 358,-339.75 352,-333.75 352,-327.75 352,-327.75 352,-315.75 352,-315.75 352,-309.75 358,-303.75 364,-303.75 364,-303.75 478.25,-303.75 478.25,-303.75 484.25,-303.75 490.25,-309.75 490.25,-315.75 490.25,-315.75 490.25,-327.75 490.25,-327.75 490.25,-333.75 484.25,-339.75 478.25,-339.75"/>
+<path fill="none" stroke="black" d="M482.25,-343.75C482.25,-343.75 360,-343.75 360,-343.75 354,-343.75 348,-337.75 348,-331.75 348,-331.75 348,-311.75 348,-311.75 348,-305.75 354,-299.75 360,-299.75 360,-299.75 482.25,-299.75 482.25,-299.75 488.25,-299.75 494.25,-305.75 494.25,-311.75 494.25,-311.75 494.25,-331.75 494.25,-331.75 494.25,-337.75 488.25,-343.75 482.25,-343.75"/>
+<text xml:space="preserve" text-anchor="middle" x="421.12" y="-324.8" font-family="Helvetica,sans-Serif" font-size="11.00">Nein. Ohne Klasse AM</text>
+<text xml:space="preserve" text-anchor="middle" x="421.12" y="-311.3" font-family="Helvetica,sans-Serif" font-size="11.00">oder unter 15 nicht.</text>
 </a>
 </g>
 </g>
 <!-- mopedam&#45;&gt;b&#45;mopednein -->
 <g id="edge14" class="edge">
 <title>mopedam&#45;&gt;b&#45;mopednein</title>
-<path fill="none" stroke="black" d="M405.51,-398.26C407.86,-386.13 411.05,-369.63 413.85,-355.15"/>
-<polygon fill="black" stroke="black" points="417.24,-356.05 415.71,-345.57 410.37,-354.72 417.24,-356.05"/>
-<text xml:space="preserve" text-anchor="middle" x="422.7" y="-365" font-family="Helvetica,sans-Serif" font-size="10.00">nein</text>
+<path fill="none" stroke="black" d="M409.91,-392.28C411.73,-381.03 413.93,-367.36 415.9,-355.14"/>
+<polygon fill="black" stroke="black" points="419.32,-355.91 417.46,-345.48 412.41,-354.79 419.32,-355.91"/>
+<text xml:space="preserve" text-anchor="middle" x="425.02" y="-365" font-family="Helvetica,sans-Serif" font-size="10.00">nein</text>
 </g>
 <!-- wohnsitz -->
 <g id="node9" class="node">
@@ -281,9 +282,9 @@
 <!-- staat&#45;&gt;wohnsitz -->
 <g id="edge15" class="edge">
 <title>staat&#45;&gt;wohnsitz</title>
-<path fill="none" stroke="black" d="M600.6,-392.28C599.26,-379.84 597.61,-364.46 596.2,-351.32"/>
-<polygon fill="black" stroke="black" points="599.7,-351.12 595.15,-341.55 592.74,-351.87 599.7,-351.12"/>
-<text xml:space="preserve" text-anchor="middle" x="602.92" y="-365" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
+<path fill="none" stroke="black" d="M599.11,-392.28C598.04,-379.84 596.71,-364.46 595.58,-351.32"/>
+<polygon fill="black" stroke="black" points="599.09,-351.22 594.74,-341.55 592.11,-351.82 599.09,-351.22"/>
+<text xml:space="preserve" text-anchor="middle" x="601.86" y="-365" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
 </g>
 <!-- b&#45;staat -->
 <g id="node21" class="node">
@@ -299,9 +300,9 @@
 <!-- staat&#45;&gt;b&#45;staat -->
 <g id="edge16" class="edge">
 <title>staat&#45;&gt;b&#45;staat</title>
-<path fill="none" stroke="black" d="M645.44,-392.04C668.47,-379.14 697.05,-363.13 720.94,-349.75"/>
-<polygon fill="black" stroke="black" points="722.52,-352.87 729.54,-344.93 719.1,-346.76 722.52,-352.87"/>
-<text xml:space="preserve" text-anchor="middle" x="706.56" y="-365" font-family="Helvetica,sans-Serif" font-size="10.00">nein</text>
+<path fill="none" stroke="black" d="M643.95,-392.04C667.26,-379.14 696.19,-363.13 720.36,-349.75"/>
+<polygon fill="black" stroke="black" points="722.02,-352.83 729.07,-344.92 718.63,-346.7 722.02,-352.83"/>
+<text xml:space="preserve" text-anchor="middle" x="705.68" y="-365" font-family="Helvetica,sans-Serif" font-size="10.00">nein</text>
 </g>
 <!-- schon -->
 <g id="node10" class="node">
