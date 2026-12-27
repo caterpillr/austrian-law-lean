@@ -1065,6 +1065,71 @@
         "AustrianLawLean/ASVG/Pflichtversicherung.lean"
       ],
       "notiz": "mehrfache geringfügige Beschäftigung"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "638",
+      "dokumentnummer": "NOR40102067",
+      "hash": "sha256:ee3fb2fb8c9af5d5a4aaff9ba8484c8e67ff84ba8c54f5810445cce50342b575",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Einmalzahlungen.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "759b",
+      "dokumentnummer": "NOR40244695",
+      "hash": "sha256:e5326d9220effe32e181b6475cad607b24217597b1f1da027159c29e6dacdb0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Einmalzahlungen.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "771",
+      "dokumentnummer": "NOR40245135",
+      "hash": "sha256:f06a3027c6afbcd9c7180b7b7d95f146dd51dc6adacb2f51c9f13235e1c00fb2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Einmalzahlungen.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "772a",
+      "dokumentnummer": "NOR40248150",
+      "hash": "sha256:8726379dd8cb9966166ab9f740d2f80b60211da739176eb3cf96bfa3477e57da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Einmalzahlungen.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "776",
+      "dokumentnummer": "NOR40252085",
+      "hash": "sha256:3a21407fb1568a639bc9939dde3c9dfe1038ff2acab6591630fc9cc7b92eb636",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/OFG/Einmalzahlungen.lean"
+      ]
     }
   ],
   "judikatur": [

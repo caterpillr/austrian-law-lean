@@ -1896,6 +1896,7 @@ FRAGEN_GRUPPE = {
     "Aufbewahren": 5,  # AustrianLawLean/Fragen/Aufbewahren.lean (Aufheben und Löschen)
     "Alltagsfristen": 6,  # AustrianLawLean/Fragen/Alltagsfristen.lean
     "Opferfuersorge": 2,  # AustrianLawLean/Fragen/Opferfuersorge.lean
+    "OpferfuersorgeLeistungen": 2,  # AustrianLawLean/Fragen/OpferfuersorgeLeistungen.lean
     "AlltagAlter": 1,  # AustrianLawLean/Fragen/AlltagAlter.lean (Radfahren, Feuerwerk, Tattoo)
     "AlterAbWann": 1,  # AustrianLawLean/Fragen/AlterAbWann.lean (Mitversicherung, Religion)
     "Zivildienst": 7,  # AustrianLawLean/Fragen/Zivildienst.lean (wie Wehrpflicht)

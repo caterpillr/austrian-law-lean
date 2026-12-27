@@ -2329,6 +2329,7 @@ import AustrianLawLean.Fragen.OoeLandesbedienstete
 import AustrianLawLean.Fragen.OoeLandesbedienstete2
 import AustrianLawLean.Fragen.OoeUferschutz
 import AustrianLawLean.Fragen.Opferfuersorge
+import AustrianLawLean.Fragen.OpferfuersorgeLeistungen
 import AustrianLawLean.Fragen.ORFBeitrag
 import AustrianLawLean.Fragen.Organspende
 import AustrianLawLean.Fragen.Ortsbild
@@ -3971,11 +3972,16 @@ import AustrianLawLean.OeZG.Geltung
 import AustrianLawLean.OeZG.Landesverbund
 import AustrianLawLean.OeZG.Offenhaltezeiten
 import AustrianLawLean.OeZG.Wochengrenze
+import AustrianLawLean.OFG.Anpassung
 import AustrianLawLean.OFG.Anspruch
+import AustrianLawLean.OFG.Beguenstigungen
+import AustrianLawLean.OFG.Einmalzahlungen
 import AustrianLawLean.OFG.Haftentschaedigung
+import AustrianLawLean.OFG.Heilfuersorge
 import AustrianLawLean.OFG.Leistungen
 import AustrianLawLean.OFG.Rentenfuersorge
 import AustrianLawLean.OFG.Tatbestaende
+import AustrianLawLean.OFG.Verfahren
 import AustrianLawLean.OoeAufzG.Betrieb
 import AustrianLawLean.OoeAufzG.Pruefung
 import AustrianLawLean.OoeAufzG.Sicherheitspruefung
