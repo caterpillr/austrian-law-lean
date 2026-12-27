@@ -12,7 +12,7 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 * **Gefahr im Verzug:** Hier gibt es die zwei Monate nicht. Die Erlaubnis nennt nur schwere Mängel.
 * **Pickerl unlesbar oder weg:** Ein Ersatz geht ohne neue Prüfung, solange die nächste noch nicht fällig ist.
 * **Nur im Auto liegen haben** genügt nicht. Das Pickerl muss angebracht sein.
-* **Seit wann:** § 57a gilt in dieser Fassung seit 30. Juli 2026. Für frühere Zeiten ist das Modell nicht geprüft, außer es steht etwas dabei.
+* **Seit wann:** § 57a gilt in dieser Fassung seit 30. Juli 2026. Die zwei Monate bei einem schweren Mangel (Abs 5a) gibt es seit 20. Mai 2018. Für frühere Zeiten ist das Modell nicht geprüft, außer es steht etwas dabei.
 
 ## Rechtsprechung
 
@@ -146,11 +146,11 @@ def pickerl (f : Fahrzeug) : Ergebnis → Bool
   | .schwererMangel | .gefahrImVerzug => false
   | .nichtVorschriftsmaessig => !auchVorschriften f
 
-/-- § 57a Abs 5a Satz 2 und 3: Darf das Fahrzeug nach einer Prüfung ohne Pickerl am Tag `heute` noch fahren? `altBis`: letzter Tag des Monats, der auf dem alten Pickerl gelocht ist. `nachfristBis`: letzter Tag einer Nachfrist, sonst gleich `altBis`. Zu den anderen Ergebnissen sagt Abs 5a nichts (`offen`).
+/-- § 57a Abs 5a Satz 2 und 3: Darf das Fahrzeug nach einer Prüfung ohne Pickerl am Tag `heute` noch fahren? `altBis`: letzter Tag des Monats, der auf dem alten Pickerl gelocht ist. `nachfristBis`: letzter Tag einer Nachfrist, sonst gleich `altBis`. Zu den anderen Ergebnissen sagt Abs 5a nichts (`offen`). `none`: vor der Prüfung oder bei einer Prüfung vor dem 20. Mai 2018, als es Abs 5a noch nicht gab.
     * @key 10011384/p57a/abs5a/satz2
     * @key 10011384/p57a/abs5a/satz3 -/
 def weiterfahren (e : Ergebnis) (pruefung altBis nachfristBis heute : Datum) : Option Wertung :=
-  if Datum.lt heute pruefung then none else some <| match e with
+  if Datum.lt heute pruefung || Datum.lt pruefung ⟨2018, 5, 20⟩ then none else some <| match e with
     | .schwererMangel =>
       Fristenhemmung.mitHemmung pruefung (pruefung.plusMonate 2) heute (if !Datum.le heute (pruefung.plusMonate 2) then .nein
       else if Datum.le heute altBis then .ja
@@ -181,8 +181,8 @@ inductive Abgemeldet where
 def abgemeldet (genehmigungsdokument inzwischenZugelassen : Bool) : Abgemeldet :=
   if !genehmigungsdokument then .keineBegutachtung else if inzwischenZugelassen then .gutachtenUndPickerl else .gutachtenPickerlSpaeter
 
-/-- § 36 lit e mit § 57a Abs 1 (VwGH 2485/77, 92/03/0099): Ist das Fahren oder Parken ohne gültiges Pickerl strafbar? Ohne Verwendung auf öffentlichen Straßen nicht. -/
-def strafbar (gueltigesAngebracht aufOeffentlicherStrasse : Bool) : Bool := aufOeffentlicherStrasse && !gueltigesAngebracht
+/-- § 36 lit e mit § 57a Abs 1 (VwGH 2485/77, 92/03/0099): Ist das Fahren oder Parken ohne gültiges Pickerl strafbar? Ohne Verwendung auf öffentlichen Straßen nicht, und auch nicht bei Fahrzeugen, die kein Pickerl brauchen. -/
+def strafbar (f : Fahrzeug) (gueltigesAngebracht aufOeffentlicherStrasse : Bool) : Bool := !zuLangsam f && aufOeffentlicherStrasse && !gueltigesAngebracht
 
 /-! ### Sätze -/
 
@@ -192,7 +192,8 @@ def pkw : Fahrzeug := ⟨.sonstiges, 190, 1900, false⟩
 /-- **Zwei Monate:** Ein Pkw fällt am 10. März 2027 mit einem schweren Mangel durch. Gilt das alte Pickerl bis Ende Juni, darf er bis 10. Mai fahren. -/
 theorem weiterfahren_zwei_monate :
     weiterfahren .schwererMangel ⟨2027, 3, 10⟩ ⟨2027, 6, 30⟩ ⟨2027, 6, 30⟩ ⟨2027, 5, 10⟩ = some .ja ∧ weiterfahren .schwererMangel ⟨2027, 3, 10⟩ ⟨2027, 6, 30⟩ ⟨2027, 6, 30⟩ ⟨2027, 5, 11⟩ = some .nein ∧
-    weiterfahren .schwererMangel ⟨2027, 3, 10⟩ ⟨2027, 6, 30⟩ ⟨2027, 6, 30⟩ ⟨2027, 3, 9⟩ = none := by decide +kernel
+    weiterfahren .schwererMangel ⟨2027, 3, 10⟩ ⟨2027, 6, 30⟩ ⟨2027, 6, 30⟩ ⟨2027, 3, 9⟩ = none ∧
+    weiterfahren .schwererMangel ⟨2018, 5, 19⟩ ⟨2018, 8, 31⟩ ⟨2018, 8, 31⟩ ⟨2018, 6, 1⟩ = none ∧ weiterfahren .schwererMangel ⟨2018, 5, 20⟩ ⟨2018, 8, 31⟩ ⟨2018, 8, 31⟩ ⟨2018, 6, 1⟩ = some .ja := by decide +kernel
 
 /-- **Altes Pickerl läuft vorher ab:** Ist März gelocht, ist das Fahren nur bis 31. März sicher erlaubt. Für die Nachfrist ist es offen, ohne Nachfrist verboten. -/
 theorem weiterfahren_altes_pickerl :
@@ -200,10 +201,10 @@ theorem weiterfahren_altes_pickerl :
     weiterfahren .schwererMangel ⟨2027, 3, 10⟩ ⟨2027, 3, 31⟩ ⟨2027, 7, 31⟩ ⟨2027, 5, 11⟩ = some .nein ∧ weiterfahren .schwererMangel ⟨2027, 3, 10⟩ ⟨2027, 3, 31⟩ ⟨2027, 3, 31⟩ ⟨2027, 4, 1⟩ = some .nein := by decide +kernel
 
 /-- **Nie länger als das Pickerl:** Mit einem schweren Mangel ist nach Ablauf von Lochung und Nachfrist kein Tag mehr sicher oder möglich, egal wann geprüft wurde (außer im Jahr 2020, siehe Zweifel). -/
-theorem weiterfahren_nie_laenger_als_pickerl (p a n h : Datum) (hp : Datum.lt h p = false) (ha : Datum.le h a = false) (hn : Datum.le h n = false)
+theorem weiterfahren_nie_laenger_als_pickerl (p a n h : Datum) (hp : Datum.lt h p = false) (h2018 : Datum.lt p ⟨2018, 5, 20⟩ = false) (ha : Datum.le h a = false) (hn : Datum.le h n = false)
     (h2020 : Fristenhemmung.vielleichtGehemmt p (p.plusMonate 2) h = false) :
     weiterfahren .schwererMangel p a n h = some .nein := by
-  simp [weiterfahren, hp, ha, hn, Fristenhemmung.mitHemmung, h2020]
+  simp [weiterfahren, hp, h2018, ha, hn, Fristenhemmung.mitHemmung, h2020]
 
 /-- **Andere Ergebnisse und 2020:** Zu einem Fahrzeug in Ordnung oder ohne passende Genehmigung sagt Abs 5a nichts. Eine Frist, die im April 2020 endete, kann gehemmt gewesen sein. -/
 theorem weiterfahren_offen :
@@ -211,9 +212,9 @@ theorem weiterfahren_offen :
     weiterfahren .schwererMangel ⟨2020, 2, 10⟩ ⟨2020, 6, 30⟩ ⟨2020, 6, 30⟩ ⟨2020, 4, 11⟩ = some .offen ∧ weiterfahren .schwererMangel ⟨2020, 1, 10⟩ ⟨2020, 6, 30⟩ ⟨2020, 6, 30⟩ ⟨2020, 4, 11⟩ = some .nein := by decide +kernel
 
 /-- **Gefahr im Verzug:** keine zwei Monate, kein Pickerl. -/
-theorem weiterfahren_gefahr_im_verzug (f : Fahrzeug) (p a n h : Datum) (hp : Datum.lt h p = false) :
+theorem weiterfahren_gefahr_im_verzug (f : Fahrzeug) (p a n h : Datum) (hp : Datum.lt h p = false) (h2018 : Datum.lt p ⟨2018, 5, 20⟩ = false) :
     weiterfahren .gefahrImVerzug p a n h = some .nein ∧ pickerl f .gefahrImVerzug = false := by
-  simp [weiterfahren, hp, pickerl]
+  simp [weiterfahren, hp, h2018, pickerl]
 
 /-- **Wer kein Pickerl braucht:** Traktoren, Motorkarren und Anhänger bis 25 km/h, Arbeitsmaschinen bis 30 km/h. Pkw, Motorräder und Mopeds brauchen immer eines. -/
 theorem pickerl_pflicht_grenzen :
@@ -237,7 +238,8 @@ theorem ersatzpickerl_ohne_pruefung : ohnePruefung true true = true ∧ ohnePrue
 /-- **Abgemeldetes Auto:** Es kann mit dem Genehmigungsdokument geprüft werden. Das Pickerl gibt es erst nach der Zulassung. -/
 theorem pickerl_abgemeldet : abgemeldet true false = .gutachtenPickerlSpaeter ∧ abgemeldet true true = .gutachtenUndPickerl ∧ abgemeldet false true = .keineBegutachtung := by decide
 
-/-- **Strafbar ist das Fahren und Parken**, nicht das Auto ohne Pickerl in der Garage. -/
-theorem ohne_pickerl_strafbar : strafbar false true = true ∧ strafbar false false = false ∧ strafbar true true = false := by decide
+/-- **Strafbar ist das Fahren und Parken**, nicht das Auto ohne Pickerl in der Garage. Ein Traktor bis 25 km/h braucht keines. -/
+theorem ohne_pickerl_strafbar :
+    strafbar pkw false true = true ∧ strafbar pkw false false = false ∧ strafbar pkw true true = false ∧ strafbar ⟨.zugmaschine, 25, 5000, false⟩ false true = false ∧ strafbar ⟨.zugmaschine, 26, 5000, false⟩ false true = true := by decide
 
 end AustrianLawLean.KFG.Pickerlpruefung

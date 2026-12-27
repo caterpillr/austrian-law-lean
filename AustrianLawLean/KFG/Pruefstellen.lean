@@ -24,7 +24,8 @@ Gesucht am 27. Dezember 2026 (Norm `KFG 1967 §57a Abs2` und `KFG 1967 §57` bei
 ## Zweifel
 
 * **Vertrauenswürdigkeit** ist eine Beurteilung des Einzelfalls und hier eine Eingabe.
-* **Eigene Autos:** Der VwGH sagt, dass die Duldung die Vertrauenswürdigkeit erschüttern kann, nicht, dass jede einzelne Begutachtung ungültig ist.
+* **Eigene Autos:** Der VwGH sagt, dass die Duldung die Vertrauenswürdigkeit erschüttern kann, nicht, dass jede einzelne Begutachtung ungültig ist. Ohne eigenes Auto kann die Objektivität aus anderen Gründen gefährdet sein; das Modell sagt `offen`.
+* **Umfang des Widerrufs:** Das Gesetz sagt „ganz oder nur hinsichtlich einzelner Arten“, ordnet die Fälle aber nicht zu. Dass bei fehlender Vertrauenswürdigkeit die ganze Ermächtigung wegfällt, ist eine Lesart.
 
 ## Nicht modelliert
 
@@ -37,6 +38,7 @@ Gesucht am 27. Dezember 2026 (Norm `KFG 1967 §57a Abs2` und `KFG 1967 §57` bei
 * @nicht-modelliert 10011384/p57a/abs2/satz6: Ausschluss einzelner Personen.
 * @nicht-modelliert 10011384/p57a/abs2/satz7: Verordnung über Personal und Einrichtungen.
 * @nicht-modelliert 10011384/p57a/abs2a/satz1: Regelmäßige Überprüfung der Prüfstellen.
+* @nicht-modelliert 10011384/p57a/abs2a/satz2: Der Landeshauptmann achtet auf die Objektivität. Eine Fallgruppe des VwGH dazu: `objektivitaetGefaehrdet`.
 * @nicht-modelliert 10011384/p57a/abs2a/satz3: Anordnungen des Landeshauptmanns.
 * @nicht-modelliert 10011384/p57a/abs2a/satz4: Sie sind unverzüglich zu befolgen.
 * @nicht-modelliert 10011384/p57a/abs2b/satz1: Verzeichnis der Prüfer und Bildungspass.
@@ -123,10 +125,9 @@ def widerruf (b : Betrieb) (nurFuerEinzelneArten : Bool) : Widerruf :=
     * @key 10011384/p57a/abs2/satz4 -/
 def anzeigen (fuerPickerl personalOderEinrichtung gewerbe : Bool) : Bool := personalOderEinrichtung || (fuerPickerl && gewerbe)
 
-/-- § 57a Abs 2a Satz 2 (VwGH Ra 2021/11/0100): Kann eine Begutachtung die Ermächtigung gefährden, weil der Prüfer nicht objektiv ist?
-    * @key 10011384/p57a/abs2a/satz2 -/
+/-- VwGH Ra 2021/11/0100 zur Vertrauenswürdigkeit: Kann eine Begutachtung die Ermächtigung gefährden, weil der Prüfer nicht objektiv ist? -/
 def objektivitaetGefaehrdet (eigenesAutoOderAngehoeriger unternehmensleitungDuldet : Bool) : Wertung :=
-  if eigenesAutoOderAngehoeriger then (if unternehmensleitungDuldet then .ja else .offen) else .nein
+  if eigenesAutoOderAngehoeriger && unternehmensleitungDuldet then .ja else .offen
 
 /-- § 57a Abs 2b letzter Satz: Bis wann müssen die Daten eines Prüfers gelöscht sein, der nicht mehr tätig sein darf?
     * @key 10011384/p57a/abs2b/s1/satz6 -/
@@ -193,7 +194,7 @@ theorem pickerl_ermaechtigung_voraussetzungen :
     pickerlErmaechtigung werkstatt = true ∧ pickerlErmaechtigung { werkstatt with wer := .andere } = false ∧ pickerlErmaechtigung { werkstatt with geeignetesPersonal := false } = false ∧
     pickerlErmaechtigung { werkstatt with einrichtungen := false } = false ∧ pickerlErmaechtigung { werkstatt with vertrauenswuerdig := false } = false ∧ pickerlErmaechtigung { werkstatt with wer := .verein } = true := by decide
 
-/-- **Widerruf:** Fehlt nur der Prüfstand für eine Fahrzeugart, geht es um diese Art. Fehlt die Vertrauenswürdigkeit, ist die ganze Ermächtigung weg. -/
+/-- **Widerruf:** Fehlt nur der Prüfstand für eine Fahrzeugart, geht es um diese Art. Fehlt die Vertrauenswürdigkeit, ist nach der Lesart des Modells die ganze Ermächtigung weg. -/
 theorem widerruf_auch_teilweise :
     widerruf { werkstatt with einrichtungen := false } true = .einzelneFahrzeugarten ∧ widerruf { werkstatt with einrichtungen := false } false = .ganz ∧
     widerruf { werkstatt with vertrauenswuerdig := false } true = .ganz ∧ widerruf werkstatt true = .keiner := by decide
@@ -207,8 +208,8 @@ theorem widerruf_spiegelt_erteilung (b : Betrieb) (n : Bool) : (widerruf b n = .
 /-- **Anzeigen:** Wechselt der Prüfer oder ein Gerät, ist das zu melden. Änderungen beim Gewerbe nennt nur die Regel zum Pickerl. -/
 theorem pruefstelle_anzeigen : anzeigen true true false = true ∧ anzeigen true false true = true ∧ anzeigen false true false = true ∧ anzeigen false false true = false ∧ anzeigen true false false = false := by decide
 
-/-- **Eigenes Auto:** Duldet der Chef, dass Mitarbeiter ihre eigenen Autos prüfen, ist die Ermächtigung in Gefahr. -/
-theorem eigenes_auto_pruefen : objektivitaetGefaehrdet true true = .ja ∧ objektivitaetGefaehrdet true false = .offen ∧ objektivitaetGefaehrdet false true = .nein := by decide
+/-- **Eigenes Auto:** Duldet der Chef, dass Mitarbeiter ihre eigenen Autos prüfen, ist die Ermächtigung in Gefahr. In den anderen Fällen kommt es auf die Umstände an. -/
+theorem eigenes_auto_pruefen : objektivitaetGefaehrdet true true = .ja ∧ objektivitaetGefaehrdet true false = .offen ∧ objektivitaetGefaehrdet false true = .offen := by decide
 
 /-- **Plaketten:** Hersteller brauchen drei Voraussetzungen. Eine einzelne vergessene Meldung kostet die Bewilligung noch nicht, eine wiederholte schon. -/
 theorem plakettenhersteller :

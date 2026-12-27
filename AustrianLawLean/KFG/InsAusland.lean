@@ -115,7 +115,7 @@ def vollstaendig (s : Schreiben) : Bool :=
     * @key 10011384/p84/abs3 -/
 def alsAnonymverfuegung (verordnung erfordernisse : Bool) : Bool := verordnung && erfordernisse
 
-/-- § 84 Abs 8 Satz 1: Muss die Behörde einem Vertragsstaat auf Verlangen Auskunft geben über den österreichischen Zulassungsbesitzer? Andere Rechtsgründe prüft die Funktion nicht. Nötig ist ein Unfall mit dem Auto oder eine strafbare Verkehrsübertretung des Lenkers.
+/-- § 84 Abs 8 Satz 1: Muss die Behörde einem Vertragsstaat auf Verlangen Auskunft geben über den österreichischen Zulassungsbesitzer? Andere Rechtsgründe und den Vorrang des automatischen Abrufs (Satz 2) prüft die Funktion nicht. Nötig ist ein Unfall mit dem Auto oder eine strafbare Verkehrsübertretung des Lenkers.
     * @key 10011384/p84/abs8/satz1 -/
 def auskunftAnAusland (vertragsstaat unfall strafbar : Bool) : Bool := vertragsstaat && (unfall || strafbar)
 

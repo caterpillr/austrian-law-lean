@@ -6,8 +6,9 @@ import AustrianLawLean.Grundlagen.Wertung
 Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung am 27. Dezember 2026. § 56 (`NOR40279589`), § 57 (`NOR40190163`), § 58 (`NOR40277034`).
 
 * **Vorladung zur Überprüfung:** Die Behörde muss ein Fahrzeug überprüfen, wenn es konkrete Bedenken gibt. Ist es seit mehr als zwölf Jahren zugelassen, kann sie es auch ohne Bedenken tun.
-* **Kosten:** Sie zahlen nur bei schweren Mängeln, auf eigenen Antrag, bei einem versäumten Termin oder wenn die Überprüfung das nächste Pickerl ersetzt.
+* **Kosten der Überprüfung:** Sie zahlen nur bei schweren Mängeln, auf eigenen Antrag, bei einem versäumten Termin oder wenn die Überprüfung das nächste Pickerl ersetzt.
 * **Kontrolle:** Die Polizei darf jederzeit an Ort und Stelle prüfen. Zu einem Prüfort müssen Sie fahren, wenn er höchstens 10 km neben Ihrem Weg liegt.
+* **Kosten der Kontrolle:** Auf der Straße zahlen Sie nur bei schweren Mängeln und nur, wenn Einrichtungen zum Prüfen benützt wurden.
 * **Kennzeichen weg:** Das geht sofort nur bei Gefahr im Verzug, auch bei einem unzulässig lauten Auto.
 * **Seit wann:** § 56 gilt in dieser Fassung seit 30. Juli 2026, § 57 seit 20. Mai 2018, § 58 seit 24. April 2026. Für frühere Zeiten ist das Modell nicht geprüft, außer es steht etwas dabei.
 
@@ -15,8 +16,8 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 
 Gesucht am 27. Dezember 2026 (Norm `KFG 1967 §56 Abs1`, `§57`, `§57 Abs7`, `§57 Abs8`, `§58 Abs1`, `§58 Abs2`, `§58 Abs3` beim VwGH, § 56 beim BVwG, nur Rechtssätze): 7, 13, 1, 8, 9, 1, 1 und 0 Treffer.
 
-* **VwGH 92/11/0182, 17. 11. 1992** (`ECLI:AT:VWGH:1992:1992110182.X02`): »Bedenken im Sinne des § 56 Abs 1 KFG müssen begründet sein, das heißt ihre Grundlage in konkreten Umständen haben«. Das Alter allein reicht dafür nicht (`X01`). Die Regel über zwölf Jahre alte Fahrzeuge kam erst später.
-* **VwGH 2012/11/0007, 24. 1. 2012** (`ECLI:AT:VWGH:2012:2012110007.X02`): Die Behörde hatte »lediglich auf den "optisch desolaten Zustand" des Fahrzeuges hingewiesen«. Das genügt nicht. Ob die Behörde nach versäumten Vorführungen die Zulassung aufhebt, liegt in ihrem Ermessen (`X01`).
+* **VwGH 92/11/0182, 17. 11. 1992** (`ECLI:AT:VWGH:1992:1992110182.X02`): »Bedenken im Sinne des § 56 Abs 1 KFG müssen begründet sein, das heißt ihre Grundlage in konkreten Umständen haben«. Das Alter allein reicht dafür nicht (`X01`). Die Beschwerde blieb dennoch erfolglos, weil ein älteres Gutachten Mängel zeigte. Die Regel über zwölf Jahre alte Fahrzeuge kam erst später.
+* **VwGH 2012/11/0007, 24. 1. 2012** (`ECLI:AT:VWGH:2012:2012110007.X02`): Die Behörde hatte »lediglich auf den "optisch desolaten Zustand" des Fahrzeuges hingewiesen«. Das allein genügt nicht. Die Beschwerde blieb dennoch erfolglos, weil das Fahrzeug über zwölf Jahre alt war und die Vorladung damit zulässig. Ob die Behörde nach versäumten Vorführungen die Zulassung aufhebt, liegt in ihrem Ermessen (`X01`).
 * **VwGH 2001/11/0037, 30. 5. 2001** (`ECLI:AT:VWGH:2001:2001110037.X02`): Kennzeichen und Zulassungsschein dürfen bei der Kontrolle nur weg, wenn der Mangel »sich augenscheinlich als so schwer erweist«, dass eine Unfallsituation zu befürchten ist. So auch VwGH 2005/11/0125, 29. 9. 2005 (`ECLI:AT:VWGH:2005:2005110125.X01`), zu einem auf 6 cm tiefergelegten Auto.
 
 ## Zweifel
@@ -196,12 +197,12 @@ inductive Zahler where
   | lenkerAlsVertreter
   deriving DecidableEq, Repr
 
-/-- § 58 Abs 4 Satz 1 bis 3: Wer zahlt an Ort und Stelle? Zahlt niemand, schreibt die Behörde den Betrag vor.
+/-- § 58 Abs 4 Satz 1 bis 3: Wer zahlt an Ort und Stelle für die Benützung der Prüfeinrichtungen? `einrichtungenBenuetzt`: Sie wurden zur Verfügung gestellt und benützt. Wird nicht gleich gezahlt, schreibt die Behörde den Betrag vor.
     * @key 10011384/p58/abs4/satz1
     * @key 10011384/p58/abs4/satz2
     * @key 10011384/p58/abs4/satz3 -/
-def zahler (schwereMaengel besitzerOderVertreterAnwesend : Bool) : Zahler :=
-  if !schwereMaengel then .niemand else if besitzerOderVertreterAnwesend then .zulassungsbesitzer else .lenkerAlsVertreter
+def zahler (schwereMaengel einrichtungenBenuetzt besitzerOderVertreterAnwesend : Bool) : Zahler :=
+  if !(schwereMaengel && einrichtungenBenuetzt) then .niemand else if besitzerOderVertreterAnwesend then .zulassungsbesitzer else .lenkerAlsVertreter
 
 /-! ### Sätze -/
 
@@ -241,7 +242,7 @@ theorem kontrolle_kennzeichen_weg :
 theorem kontrolle_zehn_kilometer :
     mussZumPruefort true true 10000 = true ∧ mussZumPruefort true true 10001 = false ∧ mussZumPruefort false true 500 = false ∧ mussZumPruefort true false 500 = false := by decide
 
-/-- **Wer zahlt bei der Kontrolle:** nur bei schweren Mängeln. Fährt jemand anderer, zahlt er für den Zulassungsbesitzer. -/
-theorem kontrolle_wer_zahlt : zahler false true = .niemand ∧ zahler false false = .niemand ∧ zahler true true = .zulassungsbesitzer ∧ zahler true false = .lenkerAlsVertreter := by decide
+/-- **Wer zahlt bei der Kontrolle:** nur bei schweren Mängeln und nur, wenn Prüfeinrichtungen benützt wurden. Fährt jemand anderer, zahlt er für den Zulassungsbesitzer. -/
+theorem kontrolle_wer_zahlt : (∀ e a, zahler false e a = .niemand) ∧ (∀ a, zahler true false a = .niemand) ∧ zahler true true true = .zulassungsbesitzer ∧ zahler true true false = .lenkerAlsVertreter := by decide
 
 end AustrianLawLean.KFG.Ueberpruefung

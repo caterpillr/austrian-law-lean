@@ -18,7 +18,7 @@ Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung
 Gesucht am 27. Dezember 2026 (Norm `KFG 1967 §61 Abs3` und `§61 Abs4` beim VwGH, `§61` beim OGH, nur Rechtssätze): 12, 5 und 13 Treffer.
 
 * **OGH 1 Ob 224/74, bestätigt in 7 Ob 34/04g, 30. 6. 2004** (RIS-Justiz `RS0065883`): Meldet der Versicherer nur, dass die Prämie nicht bezahlt ist, »haftet der Versicherer in Ansehung eines Dritten unbeschränkt weiter«. Die dort genannte Frist von einem Monat stammt aus dem alten Recht, heute sind es drei Monate.
-* **OGH 7 Ob 76/77, 1 Ob 37/79** (RIS-Justiz `RS0065656`): Nennt die Meldung ein falsches Kennzeichen, bleibt die Haftung bestehen.
+* **OGH 7 Ob 76/77, 26. 1. 1978, bestätigt in 1 Ob 37/79, 28. 11. 1979** (RIS-Justiz `RS0065656`, `ECLI:AT:OGH0002:1978:RS0065656`): Fehlt der Meldung der vorgeschriebene Inhalt, wird der Versicherer gegenüber dem Opfer nicht frei. »Bei Anführung eines falschen Kennzeichens bleibt die Haftung daher bestehen.« Auch hier stammt die Frist von einem Monat aus dem alten Recht.
 * **VwGH 2010/11/0232, 26. 9. 2013** (`ECLI:AT:VWGH:2013:2010110232.X01`): Für die Aufhebung der Zulassung zählt die Anzeige der Leistungsfreiheit und dass bis zum Bescheid keine Mitteilung kam, dass die Versicherung wieder leistet. Zur Fassung vor 2016.
 * **VwGH 86/11/0002, 12. 5. 1987** (`ECLI:AT:VWGH:1987:1986110002.X02`): Nach einer Anzeige des Vertragsendes prüft die Behörde nicht, ob die Versicherung in Wahrheit noch besteht.
 
@@ -54,7 +54,7 @@ open Grundlagen.Wertung (Wertung)
     * @key 10011384/p61/abs1 -/
 def bestaetigungBis (uebernahme : Datum) : Datum := uebernahme.plusTage 5
 
-/-- § 61 Abs 1a Satz 2 und 3: Wird die Bestätigung am Tag `heute` noch berücksichtigt? Das Jahr läuft ab dem Gültigkeitsbeginn, bei einem Beginn vor der Ausstellung ab der Ausstellung.
+/-- § 61 Abs 1a Satz 2 und 3: Wird die Bestätigung am Tag `heute` noch berücksichtigt? Das Gesetz stellt auf den Tag ab, an dem sie gereiht wird. Das Jahr läuft ab dem Gültigkeitsbeginn, bei einem Beginn vor der Ausstellung ab der Ausstellung.
     * @key 10011384/p61/abs1a/s1/satz1
     * @key 10011384/p61/abs1a/s1/satz2 -/
 def bestaetigungVerwendbar (gueltigAb ausgestellt heute : Datum) : Wertung :=

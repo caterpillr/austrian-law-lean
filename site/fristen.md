@@ -124,7 +124,7 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
   Antrag binnen einer Woche erledigen, sonst können Sie sich an die Behörde wenden
   ([§ 40b](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277023/NOR40277023.html), [Modell](AustrianLawLean/KFG/Zulassungsstelle.lean)).
 * **Ausländisches Kennzeichen:** Wohnen Sie im Ausland, dürfen Sie in Österreich ein Jahr ab der letzten Einreise fahren
-  ([§ 79 KFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279592/NOR40279592.html), [Modell](AustrianLawLean/KFG/AuslaendischesKennzeichen.lean)). Autos mit ukrainischem Kennzeichen, die Vertriebene schon am 30. Juli 2026 hier
+  ([§ 79 KFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279592/NOR40279592.html), [Modell](AustrianLawLean/KFG/AuslaendischesKennzeichen.lean)). Autos mit ukrainischem Kennzeichen, die Vertriebene schon vor dem 30. Juli 2026 hier
   verwendet haben, dürfen bei Hauptwohnsitz in Österreich bis 30. Mai 2027 fahren, sonst bis 30. Juli 2027 ([§ 132 Abs 38](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279604/NOR40279604.html)).
 * **Probeführerschein:** Die Probezeit dauert drei Jahre ab der Erteilung; wer vor dem 1. Juli 2017 den Führerschein bekommen hat, hatte zwei.
   Jede Nachschulung verlängert sie um ein Jahr ([§ 4 FSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277333/NOR40277333.html), [Modell](AustrianLawLean/FSG/Probezeit4.lean)).

@@ -70,7 +70,7 @@ inductive Stelle where
   | privat
   deriving DecidableEq, Repr
 
-/-- § 57c Abs 5: Darf die Stelle gespeicherte Gutachten eines bestimmten Fahrzeugs sehen? Beim Privaten zählt nur die Abfrage nach Abs 10. Prüfstellen sehen von anderen Prüfungen nur den Kilometerstand.
+/-- § 57c Abs 5: Darf die Stelle die vollständigen Gutachten eines bestimmten Fahrzeugs sehen, also nicht nur pseudonymisiert? Private sehen sie nur ohne Namen (Abs 10, `abfrageFuerAlle`). Prüfstellen sehen von anderen Prüfungen nur den Kilometerstand.
     * @key 10011384/p57c/abs5/satz1
     * @key 10011384/p57c/abs5/z1
     * @key 10011384/p57c/abs5/z2
@@ -154,7 +154,7 @@ def behoerdeVerstaendigt (gefahrImVerzug oldtimerZuOftGefahren : Bool) : Bool :=
 
 /-! ### Sätze -/
 
-/-- **Gebrauchtwagen:** Das Kennzeichen allein genügt nicht. Mit dem Datum der Erstzulassung reicht das Kennzeichen oder die Fahrgestellnummer. -/
+/-- **Gebrauchtwagen:** Das Kennzeichen allein genügt nicht. Mit dem Datum der Erstzulassung reicht das Kennzeichen oder die Fahrgestellnummer. Zu sehen sind die Gutachten dann ohne Namen, die vollständigen sieht ein Privater nicht. -/
 theorem gebrauchtwagen_abfrage :
     abfrageFuerAlle true true false = true ∧ abfrageFuerAlle true false true = true ∧ abfrageFuerAlle false true true = false ∧ abfrageFuerAlle true false false = false ∧ siehtGutachten .privat true = false := by decide
 

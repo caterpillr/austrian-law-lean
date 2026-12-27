@@ -21,8 +21,8 @@ namespace AustrianLawLean.Fragen.PickerlUndAusland
 open AustrianLawLean.KFG
 
 open Pickerlpruefung in
-/-- **Frage:** Mein Auto ist am 10. März 2027 in Österreich mit einem schweren Mangel durch das Pickerl gefallen. Darf ich noch damit fahren?
-    **Antwort:** Ja, höchstens zwei Monate, hier bis 10. Mai 2027 (§ 57a Abs 5a KFG). Das gilt nur, solange das alte Pickerl noch gilt. Ist dort der März gelocht, dürfen Sie sicher nur bis 31. März fahren; ob danach die Nachfrist hilft, ist nicht geklärt. Bei Gefahr im Verzug gibt es die zwei Monate nicht. -/
+/-- **Frage:** Mein Auto ist am 10. März 2027 in Österreich mit einem schweren Mangel durch das Pickerl gefallen. Mein altes Pickerl ist mit Juni 2027 gelocht. Darf ich noch damit fahren?
+    **Antwort:** Ja, höchstens zwei Monate, hier bis 10. Mai 2027 (§ 57a Abs 5a KFG). Das gilt nur, solange das alte Pickerl noch gilt. Ist dort schon der März gelocht, dürfen Sie sicher nur bis 31. März fahren; ob danach die Nachfrist hilft, ist nicht geklärt. Bei Gefahr im Verzug gibt es die zwei Monate nicht. -/
 theorem frage_durchgefallen_weiterfahren :
     weiterfahren .schwererMangel ⟨2027, 3, 10⟩ ⟨2027, 6, 30⟩ ⟨2027, 6, 30⟩ ⟨2027, 5, 10⟩ = some .ja ∧ weiterfahren .schwererMangel ⟨2027, 3, 10⟩ ⟨2027, 6, 30⟩ ⟨2027, 6, 30⟩ ⟨2027, 5, 11⟩ = some .nein ∧
     weiterfahren .schwererMangel ⟨2027, 3, 10⟩ ⟨2027, 3, 31⟩ ⟨2027, 7, 31⟩ ⟨2027, 3, 31⟩ = some .ja ∧ weiterfahren .schwererMangel ⟨2027, 3, 10⟩ ⟨2027, 3, 31⟩ ⟨2027, 7, 31⟩ ⟨2027, 4, 1⟩ = some .offen ∧
@@ -30,13 +30,13 @@ theorem frage_durchgefallen_weiterfahren :
 
 open Pickerlpruefung in
 /-- **Frage:** Mein Pickerl ist in Österreich unlesbar geworden. Muss ich das Auto neu prüfen lassen?
-    **Antwort:** Nein, solange die nächste Begutachtung noch nicht fällig ist und Sie das nachweisen (§ 57a Abs 6 KFG). Dann bekommen Sie ein Ersatzpickerl ohne Prüfung. Ist die Begutachtung schon fällig, geht es nicht ohne Prüfung. -/
+    **Antwort:** Nein, solange die nächste Begutachtung noch nicht fällig ist und Sie das nachweisen (§ 57a Abs 5 KFG). Dann bekommen Sie ein Ersatzpickerl ohne Prüfung. Ist die Begutachtung schon fällig, geht es nicht ohne Prüfung. -/
 theorem frage_pickerl_unlesbar : ohnePruefung true true = true ∧ ohnePruefung true false = false := by decide
 
 open Pickerlpruefung in
 /-- **Frage:** Mein Auto steht ohne gültiges Pickerl in meiner Garage in Österreich. Ist das strafbar?
     **Antwort:** Nein. Strafbar ist erst, wenn Sie es auf einer Straße mit öffentlichem Verkehr verwenden (VwGH 2485/77). Dazu zählt auch das Parken. Das Pickerl nur mitzuführen genügt nicht, es muss am Auto sein (VwGH 92/03/0099). -/
-theorem frage_ohne_pickerl_in_garage : strafbar false false = false ∧ strafbar false true = true ∧ strafbar true true = false ∧ Verwendung.erlaubt .parken .oeffentlicheStrasse { Verwendung.meinAuto with status := .keine } = .nein := by decide
+theorem frage_ohne_pickerl_in_garage : strafbar pkw false false = false ∧ strafbar pkw false true = true ∧ strafbar pkw true true = false ∧ Verwendung.erlaubt .parken .oeffentlicheStrasse { Verwendung.meinAuto with status := .keine } = .nein := by decide
 
 open Pickerlpruefung in
 /-- **Frage:** Braucht mein Moped in Österreich ein Pickerl?
@@ -64,7 +64,7 @@ theorem frage_kontrolle_pruefstelle :
 
 open Ueberpruefung in
 /-- **Frage:** Ich habe in Österreich einen Termin zur Überprüfung meines Autos vereinbart und kann nicht kommen. Was kostet das?
-    **Antwort:** Nicht sicher. Nichts kostet es, wenn Sie mindestens drei Werktage vorher absagen (§ 56 Abs 6 KFG). Sagen Sie später oder gar nicht ab, ist ein Kostenersatz zu zahlen. Wie viel das ist, beantwortet diese Seite nicht. -/
+    **Antwort:** Nichts, wenn Sie mindestens drei Werktage vorher absagen (§ 56 Abs 6 KFG). Sagen Sie später oder gar nicht ab, ist ein Kostenersatz zu zahlen. Wie viel das ist, beantwortet diese Seite nicht. -/
 theorem frage_termin_absagen : versaeumterTerminKostet (some 3) = false ∧ versaeumterTerminKostet (some 2) = true ∧ versaeumterTerminKostet none = true := by decide
 
 open Versicherungsanzeige in
@@ -79,7 +79,7 @@ open AuslaendischesKennzeichen in
     **Antwort:** Einen Monat, also bis 10. April 2027 (§ 82 Abs 8 KFG). Ein weiterer Monat kommt nur dazu, wenn Sie glaubhaft machen, dass die Zulassung in Österreich nicht früher möglich war. Danach müssen Sie Zulassungsschein und Kennzeichen abliefern. Anders ist es, wenn Sie beweisen, dass das Auto seinen Standort im Ausland hat: Dann ist es ein Jahr. -/
 theorem frage_auslandsauto_wie_lange :
     darfFahren .wohntHier .nein auto false ⟨2027, 4, 10⟩ = some .ja ∧ darfFahren .wohntHier .nein auto false ⟨2027, 4, 11⟩ = some .nein ∧ darfFahren .wohntHier .nein auto true ⟨2027, 5, 10⟩ = some .ja ∧
-    abliefern auto false ⟨2027, 4, 11⟩ = .ja ∧ darfFahren .wohntHier .nein auto true ⟨2027, 5, 11⟩ = some .nein ∧ darfFahren .wohntHier .ja auto false ⟨2028, 3, 10⟩ = some .ja ∧ darfFahren .wohntHier .ja auto false ⟨2028, 3, 11⟩ = some .nein := by decide +kernel
+    abliefern auto false ⟨2027, 4, 11⟩ = some .ja ∧ darfFahren .wohntHier .nein auto true ⟨2027, 5, 11⟩ = some .nein ∧ darfFahren .wohntHier .ja auto false ⟨2028, 3, 10⟩ = some .ja ∧ darfFahren .wohntHier .ja auto false ⟨2028, 3, 11⟩ = some .nein := by decide +kernel
 
 open AuslaendischesKennzeichen in
 /-- **Frage:** Ich wohne in Österreich und fahre ein Auto mit ausländischem Kennzeichen. Beginnt der Monat neu, wenn ich kurz über die Grenze fahre?
@@ -89,11 +89,18 @@ theorem frage_ueber_die_grenze :
 
 open AuslaendischesKennzeichen in
 /-- **Frage:** Ich bin aus der Ukraine geflüchtet und fahre in Österreich seit 2022 mein ukrainisches Auto. Darf ich das weiter?
-    **Antwort:** Ja, aber nicht mehr unbegrenzt. Haben Sie Ihren Hauptwohnsitz in Österreich, ist der 30. Mai 2027 der letzte sichere Tag, sonst der 30. Juli 2027 (§ 132 Abs 38 KFG). Um sicherzugehen, lassen Sie das Auto bis 30. Mai in Österreich zu. Kam das Auto erst nach dem 30. Juli 2026 nach Österreich, gelten die gewöhnlichen Fristen von einem Monat oder einem Jahr. -/
+    **Antwort:** Ja, aber nicht mehr unbegrenzt. Haben Sie Ihren Hauptwohnsitz in Österreich, ist der 30. Mai 2027 der letzte sichere Tag, sonst der 30. Juli 2027 (§ 132 Abs 38 KFG). Um sicherzugehen, lassen Sie das Auto bis 30. Mai in Österreich zu. Das gilt, wenn Sie ein Aufenthaltsrecht als Vertriebene haben und das Auto vor dem 30. Juli 2026 hier war. Kam es später, rechnen Sie sicherheitshalber mit den gewöhnlichen Fristen von einem Monat oder einem Jahr. -/
 theorem frage_ukrainisches_auto :
     darfFahren .wohntHier .nein ukrainischesAuto false ⟨2027, 5, 30⟩ = some .ja ∧ darfFahren .wohntHier .nein ukrainischesAuto false ⟨2027, 5, 31⟩ = some .nein ∧ darfFahren .wohntHier .nein ukrainischesAuto true ⟨2027, 5, 31⟩ = some .offen ∧
     darfFahren .wohntImAusland .nein ukrainischesAuto false ⟨2027, 7, 30⟩ = some .ja ∧ darfFahren .wohntImAusland .nein ukrainischesAuto false ⟨2027, 7, 31⟩ = some .nein ∧
-    monatsende ⟨true, ⟨2026, 7, 31⟩, ⟨2026, 7, 31⟩⟩ = ⟨2026, 8, 31⟩ ∧ jahresende ⟨true, ⟨2026, 7, 31⟩, ⟨2026, 7, 31⟩⟩ = ⟨2027, 7, 31⟩ := by decide +kernel
+    monatsende ⟨true, ⟨2026, 7, 31⟩, ⟨2026, 7, 31⟩⟩ = ⟨2026, 8, 31⟩ ∧ jahresende ⟨true, ⟨2026, 7, 31⟩, ⟨2026, 7, 31⟩⟩ = ⟨2027, 7, 31⟩ ∧ monatsende stichtagsauto = ⟨2026, 8, 30⟩ := by decide +kernel
+
+open AuslaendischesKennzeichen in
+/-- **Frage:** Ich wohne in Österreich und arbeite für eine Firma in Deutschland. Darf ich ihren Firmenwagen mit deutschem Kennzeichen hier fahren?
+    **Antwort:** Nur einen Monat ab dem ersten Tag in Österreich, wenn Sie auch privat über das Auto verfügen können (§ 82 Abs 8 KFG, VwGH Ra 2024/15/0001). Anders ist es, wenn Sie beweisen, dass das Auto seinen Standort im Ausland hat: Dann ist es ein Jahr. Dafür genügt es, dass das Auto weitaus überwiegend im Ausland gefahren wird. Fahren Sie es nur dienstlich, ist nicht geklärt, ob der Monat gilt. -/
+theorem frage_firmenwagen_ausland :
+    darfFahren .wohntHier .nein auto false ⟨2027, 4, 10⟩ = some .ja ∧ darfFahren .wohntHier .nein auto false ⟨2027, 4, 11⟩ = some .nein ∧ darfFahren .wohntHier .ja auto false ⟨2028, 3, 10⟩ = some .ja ∧
+    darfFahren .halterUnklar .nein auto false ⟨2027, 4, 11⟩ = some .offen := by decide +kernel
 
 open InsAusland in
 /-- **Frage:** Brauche ich für eine Fahrt ins Ausland ein „A“ auf meinem österreichischen Auto?

@@ -18,7 +18,7 @@ Gesucht am 27. Dezember 2026 (Norm `KFG 1967 §58a` beim VwGH, nur Rechtssätze)
 
 ## Zweifel
 
-* **Begriffe:** § 58a spricht von erheblichen und gefährlichen Mängeln, die §§ 57 und 57a von schweren Mängeln und Gefahr im Verzug. Das Modell verwendet hier die Wörter des § 58a. Den Kostenersatz knüpft Abs 8 Satz 6 aber an „schwere Mängel“. Ob ein erheblicher Mangel dazu zählt, ist `offen`.
+* **Begriffe:** § 58a spricht von erheblichen und gefährlichen Mängeln, die §§ 57 und 57a von schweren Mängeln und Gefahr im Verzug. Das Modell verwendet hier die Wörter des § 58a. Den Kostenersatz knüpft Abs 8 Satz 6 aber an „schwere Mängel“. Ob ein erheblicher Mangel dazu zählt, ist `offen`. Einen gefährlichen Mangel liest das Modell als Mangel mit Gefahr im Verzug, weil Abs 8 Satz 2 ihn mit einer direkten und unmittelbaren Gefahr beschreibt.
 * **Beheben oder Frist:** Abs 8 Satz 1 verlangt das Beheben vor jeder weiteren Fahrt. Satz 4 lässt bei Mängeln, die nicht unverzüglich zu beseitigen sind, eine Frist der Behörde zu. Das Modell liest Satz 4 als Ausnahme.
 * **Drei Monate:** Ob der Tag drei Monate nach der letzten Kontrolle noch zählt, sagt das Gesetz nicht. Das Modell zählt ihn mit.
 
@@ -141,13 +141,14 @@ def weiter (m : Mangel) (soweitBehoben : Bool) : Weiter :=
   | .erheblich => .erstBehebenOderFrist
   | .gefaehrlich => if soweitBehoben then .nurZurWerkstatt else .nurAbtransport
 
-/-- § 58a Abs 8 Satz 2: Können Zulassungsschein und Kennzeichentafeln abgenommen werden, bis der Mangel behoben ist? `offen`: Der Prüfer kann.
+/-- § 58a Abs 8 Satz 2: Können Zulassungsschein und Kennzeichentafeln abgenommen werden, bis der Mangel behoben ist? `offen`: Der Prüfer kann. Das `nein` gilt nur für § 58a; die Abnahme nach § 58 (`KFG.Ueberpruefung.sofortAbnehmen`) bleibt daneben möglich.
     * @key 10011384/p58a/abs8/satz2 -/
 def tafelnAbnehmen (m : Mangel) : Wertung := if m = .gefaehrlich then .offen else .nein
 
-/-- § 58a Abs 8 Satz 6: Ist ein Kostenersatz zu zahlen?
+/-- § 58a Abs 8 Satz 6: Ist ein Kostenersatz zu zahlen? Nur für die Benützung zur Verfügung gestellter Einrichtungen (§ 58 Abs 4).
     * @key 10011384/p58a/abs8/satz6 -/
-def kostenersatz : Mangel → Wertung
+def kostenersatz (einrichtungenBenuetzt : Bool) (m : Mangel) : Wertung :=
+  if !einrichtungenBenuetzt then .nein else match m with
   | .gefaehrlich => .ja
   | .erheblich => .offen
   | .keiner | .geringfuegig => .nein
@@ -186,9 +187,11 @@ theorem unterwegs_erst_beheben (b : Bool) :
     weiter .erheblich b = .erstBehebenOderFrist ∧ weiter .gefaehrlich true = .nurZurWerkstatt ∧ weiter .gefaehrlich false = .nurAbtransport ∧ weiter .geringfuegig b = .freieFahrt ∧ weiter .keiner b = .freieFahrt := by
   cases b <;> decide
 
-/-- **Kennzeichen:** Der Prüfer kann sie nur bei einem gefährlichen Mangel abnehmen. -/
+/-- **Kennzeichen:** Der Prüfer kann sie nach § 58a nur bei einem gefährlichen Mangel abnehmen. Kosten gibt es nur, wenn Prüfeinrichtungen benützt wurden. -/
 theorem unterwegs_kennzeichen :
-    tafelnAbnehmen .gefaehrlich = .offen ∧ tafelnAbnehmen .erheblich = .nein ∧ tafelnAbnehmen .geringfuegig = .nein ∧ tafelnAbnehmen .keiner = .nein ∧ kostenersatz .gefaehrlich = .ja ∧ kostenersatz .erheblich = .offen ∧ kostenersatz .geringfuegig = .nein ∧ kostenersatz .keiner = .nein := by decide
+    tafelnAbnehmen .gefaehrlich = .offen ∧ tafelnAbnehmen .erheblich = .nein ∧ tafelnAbnehmen .geringfuegig = .nein ∧ tafelnAbnehmen .keiner = .nein ∧ kostenersatz true .gefaehrlich = .ja ∧ kostenersatz true .erheblich = .offen ∧ kostenersatz true .geringfuegig = .nein ∧ kostenersatz true .keiner = .nein ∧
+    (∀ m, kostenersatz false m = .nein) := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, fun m => rfl⟩
 
 /-- **Fristen der Verwaltung:** Berichte bleiben mindestens 36 Monate gespeichert. Das Innenministerium berichtet bis 31. August und 28. Februar. -/
 theorem unterwegs_berichte :
