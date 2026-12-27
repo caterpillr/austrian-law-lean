@@ -40,8 +40,9 @@ gelesen: Jede Funktion, die ein Datum erhält, gibt davor `none`.
 
 ## Rechtsprechung
 
-RIS-Abfragen am 27. Dezember 2026 (nur Rechtssätze): Norm ‚Slbg Fischereigesetz‘ mit §§ 4, 5, 8 (VwGH): kein Treffer.
-Kein Rechtssatz ist zitiert.
+RIS-Abfragen am 27. Dezember 2026. Norm ‚FischereiG Slbg 2002‘ (VwGH, Rechtssätze; LVwG): kein Treffer. Norm ‚FischereiG Slbg 1969‘ (VwGH): drei
+Rechtssätze zum früheren Gesetz (dingliches Recht, Fischereibuch), keiner zu den hier gerechneten Regeln. Kein Rechtssatz
+ist zitiert.
 
 ## Befunde
 

@@ -39,8 +39,8 @@ nach dem Fischereigesetz 1951 gelten als Eigen- oder Gemeinschaftsreviere) wird 
 
 ## Rechtsprechung
 
-RIS-Abfragen am 27. Dezember 2026 (nur Rechtssätze): Norm ‚K-FG‘ §§ 5, 6, 7, 9 (VwGH) und Suchworte ‚Fischereirevier
-Kärnten‘: kein Treffer.
+RIS-Abfragen am 27. Dezember 2026. Norm ‚FischereiG Krnt 2000‘ (VwGH, Rechtssätze; LVwG): kein Rechtssatz und keine Entscheidung zu den
+§§ 5 bis 10. Suchworte ‚Fischereirevier‘ (VwGH): Rechtssätze zu Tirol und Oberösterreich, nicht zu diesem Gesetz.
 
 ## Befunde
 

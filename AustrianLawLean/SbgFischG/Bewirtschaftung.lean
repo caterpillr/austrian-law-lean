@@ -42,8 +42,9 @@ Bestimmungen sind nicht gelesen; Funktionen mit Datum sind einheitlich davor `no
 
 ## Rechtsprechung
 
-RIS-Abfragen am 27. Dezember 2026 (nur Rechtssätze): Norm ‚Slbg Fischereigesetz‘ mit §§ 9 und 27 (VwGH) und die
-Suchworte ‚Fischereigesetz Salzburg Bewirtschafter‘: kein Treffer.
+RIS-Abfragen am 27. Dezember 2026. Norm ‚FischereiG Slbg 2002‘ (VwGH, Rechtssätze; LVwG): kein Treffer. Norm ‚FischereiG Slbg 1969‘ (VwGH): drei
+Rechtssätze zum früheren Gesetz (dingliches Recht, Fischereibuch), keiner zu den hier gerechneten Regeln. Kein Rechtssatz
+ist zitiert.
 
 ## Befunde
 
