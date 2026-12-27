@@ -2948,6 +2948,8 @@ import AustrianLawLean.Gruppen.NotarstellenPruefung
 import AustrianLawLean.Gruppen.Rechnungsabschluesse
 import AustrianLawLean.Gruppen.RechnungsabschluesseDaten
 import AustrianLawLean.Gruppen.RechnungsabschluessePruefung
+import AustrianLawLean.Gruppen.Rechtshilfevertraege
+import AustrianLawLean.Gruppen.RechtshilfevertraegeListe
 import AustrianLawLean.Gruppen.Scheidemuenzen
 import AustrianLawLean.Gruppen.ScheidemuenzenDaten
 import AustrianLawLean.Gruppen.ScheidemuenzenPruefung
