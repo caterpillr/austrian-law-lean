@@ -76,10 +76,9 @@ nicht berücksichtigt. Funktionen ohne Datum rechnen die gelesene Fassung.
 
 ## Nicht modelliert
 
-* @nicht-modelliert p25/abs1/satz2: Verweis auf § 26 Abs 5a AZG, dort nicht modelliert.
+* @nicht-modelliert p25/abs1/satz2: Verweis auf § 26 Abs 5a AZG; gerechnet in `AZG.Aufzeichnungen25`.
 * @nicht-modelliert p25/abs2: Auskunfts- und Vorlagepflicht gegenüber der Arbeitsinspektion, ohne Voraussetzung außer dem Verlangen.
 * @nicht-modelliert p26/abs3: Gebührenbefreiung ohne weitere Voraussetzung.
-* § 26 Abs 5a des Arbeitszeitgesetzes (fixe Arbeitszeiteinteilung: Bestätigung statt laufender Aufzeichnung).
 * Die Öffnungszeiten der Länder und die Verordnungen nach §§ 12, 13 und Kollektivverträge nach § 12a ARG.
 
 Keine Rechtsauskunft. Siehe README.
