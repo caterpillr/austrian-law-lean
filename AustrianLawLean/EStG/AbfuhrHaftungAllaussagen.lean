@@ -9,7 +9,7 @@ zitiert keinen Gesetzestext neu, es beweist Aussagen über **alle** Eingaben, wo
 
 Was `EStG.AbfuhrHaftung` an Einzelwerten zeigt und dieses Modul für alle Eingaben beweist:
 * **Fälligkeit (§ 79 Abs 1 Satz 1):** Das Modell rechnet „15. Tag nach Ablauf des Kalendermonates“ als den 15. des Folgemonats. `faelligkeit_ist_15_tage_nach_monatsende`
-  beweist für jeden Monat ab dem Jahr 2000, dass das dasselbe Datum ist wie 15 Tage nach dem letzten Tag des Monats (Äquivalenzsatz zur Wortlaut-Formulierung);
+  beweist für jeden Monat ab dem Jahr 1600, dass das dasselbe Datum ist wie 15 Tage nach dem letzten Tag des Monats (Äquivalenzsatz zur Wortlaut-Formulierung);
   `faelligkeit_streng_monoton` zeigt, dass sich die Fälligkeitstage verschiedener Monate nie überholen.
 * **Zuordnung zum Kalendermonat (§ 79 Abs 1 Satz 2):** `einbehaltungsmonat_faelligkeit_nicht_vor_zahlung` beweist für jede Auszahlung, dass die Abfuhr nie vor der
   Auszahlung fällig wird; `einbehaltungsmonat_vormonat_gdw` beweist, wann (und nur dann) der Vormonat zählt.
@@ -21,16 +21,16 @@ Was `EStG.AbfuhrHaftung` an Einzelwerten zeigt und dieses Modul für alle Eingab
   Aufteilung der Haftungsbeträge verliert keinen Cent (`aufteilung_erhaelt_betrag`) und die Verrechnung ebenso (`lohnabgaben_verrechnung_summe`).
 
 **Lesarten und Annahmen:** (0) Die Zählweise der Betriebsstätte (§ 81) rechnet beide Tage mit (`plusMonate von 1 ≤ bis`; ob der letzte Tag mitzählt, sagt der Text nicht, siehe `Spannungen` in `EStG.AbfuhrHaftung`): 1. 2. bis 1. 3. 2027 ist im Modell ‚mehr als ein Monat‘, zählte der letzte Tag nicht mit, wäre es genau ein Monat. (0b) Die Rundung der Aufteilung nach § 82a Abs 5 (80 und 20 vH) sagt der Text nicht; das Modell rundet den ASVG-Anteil ab, der Rest geht an die Lohnsteuer (beim Aufrunden wäre ihr Anteil bei 1 001 Cent 200 statt 201). (1) Das Abrunden des Höchstbetrags auf ganze Cent ist die Lesart von `EStG.AbfuhrHaftung.haftungsHoechstbetragCent` (der Text nennt keine Rundung;
-`hoechstbetrag_rundung_scharf` zeigt, wie weit sie reicht). (2) Die Datumsätze gelten für gültige Daten ab dem Jahr 2000 (Tageszählung der Grundlagen). (3) Die Sätze zur Fälligkeit gelten für den rechnerischen Tag, hier ohne Verschiebung
+`hoechstbetrag_rundung_scharf` zeigt, wie weit sie reicht). (2) Die Datumsätze gelten für gültige Daten ab dem Jahr 1600 (Tageszählung der Grundlagen). (3) Die Sätze zur Fälligkeit gelten für den rechnerischen Tag, hier ohne Verschiebung
 gerechnet; nach § 210 Abs 3 BAO verschiebt sich eine Fälligkeit an einem Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember auf den nächsten anderen Tag.
 
 Rechtsprechung: keine eigene; die Sätze betreffen den Wortlaut (die Rechtssätze zu § 82 stehen im Kopf von `EStG.AbfuhrHaftung`; zu § 82a nennt es 0 Treffer).
 
 ## Befunde
 
-* **Der 15. des Folgemonats ist der 15. Tag nach Ablauf des Kalendermonats, in jedem Monat (`faelligkeit_ist_15_tage_nach_monatsende`).** Gilt für jeden Monat ab 2000
+* **Der 15. des Folgemonats ist der 15. Tag nach Ablauf des Kalendermonats, in jedem Monat (`faelligkeit_ist_15_tage_nach_monatsende`).** Gilt für jeden Monat ab 1600
   im rechnerischen Sinn (ohne Verschiebung bei freien Tagen); die Fälligkeitstage aufeinanderfolgender Monate stehen in strenger Reihenfolge.
-* **Die Abfuhr ist nie vor der Auszahlung fällig (`einbehaltungsmonat_faelligkeit_nicht_vor_zahlung`; Auszahlung ab 2000, Monat 1 bis 12, rechnerischer Tag).** Auch wenn ein regelmäßiger Bezug für den Vormonat in den Vormonat gezogen wird, endet
+* **Die Abfuhr ist nie vor der Auszahlung fällig (`einbehaltungsmonat_faelligkeit_nicht_vor_zahlung`; Auszahlung ab 1600, Monat 1 bis 12, rechnerischer Tag).** Auch wenn ein regelmäßiger Bezug für den Vormonat in den Vormonat gezogen wird, endet
   die Abfuhrfrist am 15. des Zahlungsmonats, also nicht vor einer Auszahlung bis zum 15.
 * **Haftbarmachung: ‚feststehend schlägt offen‘ für alle Eingaben (`haftbar_machen_faelle`; Lesart: die Erinnerung gehört zu beiden Fällen).** Ohne erfolglose Erinnerung ist das Ergebnis des Modells `nein` (die Pflicht nach Abs 3 tritt nicht ein; ob eine Inanspruchnahme auf anderem Weg offen bleibt, sagt Abs 3 nicht und führt das Modell nicht), gleich wie offen die Wertung
   „auffallend gering“ ist; bei unterbleibender Abfuhr und erfolgloser Erinnerung ist es `ja`.
@@ -66,11 +66,11 @@ theorem faelligkeit_gueltig (j m : Nat) :
   simp only [Datum.gueltig, Bool.and_eq_true, decide_eq_true_eq]
   omega
 
-/-- **Äquivalenzsatz zum Wortlaut „am 15. Tag nach Ablauf des Kalendermonates“.** Für jeden Monat ab dem Jahr 2000 ist die
+/-- **Äquivalenzsatz zum Wortlaut „am 15. Tag nach Ablauf des Kalendermonates“.** Für jeden Monat ab dem Jahr 1600 ist die
     Fälligkeit des Modells (der 15. des Folgemonats) dasselbe Datum wie 15 Tage nach dem letzten Tag des Kalendermonats
     (Tageszählung der Grundlagen). Das Modell rechnet den 15. des Folgemonats, der Text sagt „15. Tag nach Ablauf“: Der Satz zeigt, dass beides
     für alle Monate und Jahre übereinstimmt (rechnerischer Tag, ohne Verschiebung bei freien Tagen). -/
-theorem faelligkeit_ist_15_tage_nach_monatsende (j m : Nat) (hj : 2000 ≤ j) (h1 : 1 ≤ m) (h2 : m ≤ 12) :
+theorem faelligkeit_ist_15_tage_nach_monatsende (j m : Nat) (hj : 1600 ≤ j) (h1 : 1 ≤ m) (h2 : m ≤ 12) :
     abfuhrFaelligkeit j m = Datum.plusTage ⟨j, m, Datum.tageImMonat j m⟩ 15 := by
   have hl := Datum.tageImMonat_28_31 j m h1 h2
   have hv : (⟨j, m, Datum.tageImMonat j m⟩ : Datum).gueltig = true := by
@@ -129,7 +129,7 @@ example : abfuhrRechtzeitig 2026 5 ⟨2026, 6, 15⟩ = true ∧ abfuhrRechtzeiti
 
 /-! ## Zuordnung zum Kalendermonat (§ 79 Abs 1 Satz 2) -/
 
-/-- Der Einbehaltungsmonat ist ein Monat von 1 bis 12 (für jedes Datum mit Monat von 1 bis 12 und Jahr ab 2000). -/
+/-- Der Einbehaltungsmonat ist ein Monat von 1 bis 12 (für jedes Datum mit Monat von 1 bis 12 und Jahr ab 1600). -/
 theorem einbehaltungsmonat_monat (z : Datum) (f : Bool) (h1 : 1 ≤ z.monat) (h2 : z.monat ≤ 12) :
     1 ≤ (einbehaltungsmonat z f).2 ∧ (einbehaltungsmonat z f).2 ≤ 12 := by
   unfold einbehaltungsmonat
@@ -146,7 +146,7 @@ example : einbehaltungsmonat ⟨2027, 1, 15⟩ true = (2026, 12) ∧ einbehaltun
     einbehaltungsmonat ⟨2027, 1, 15⟩ false = (2027, 1) := by decide
 
 /-- Wird die Lohnsteuer nach Satz 2 dem Vormonat zugerechnet, ist sie am 15. des Zahlungsmonats fällig. -/
-theorem einbehaltungsmonat_faelligkeit_vormonat (z : Datum) (hj : 2000 ≤ z.jahr) (h1 : 1 ≤ z.monat) (h2 : z.monat ≤ 12)
+theorem einbehaltungsmonat_faelligkeit_vormonat (z : Datum) (hj : 1600 ≤ z.jahr) (h1 : 1 ≤ z.monat) (h2 : z.monat ≤ 12)
     (ht : z.tag ≤ 15) :
     abfuhrFaelligkeit (einbehaltungsmonat z true).1 (einbehaltungsmonat z true).2 = ⟨z.jahr, z.monat, 15⟩ := by
   simp only [einbehaltungsmonat, abfuhrFaelligkeit, fuenfzehnterDesFolgemonats, ht, Bool.true_and, decide_true, ite_true]
@@ -159,10 +159,10 @@ theorem einbehaltungsmonat_faelligkeit_vormonat (z : Datum) (hj : 2000 ≤ z.jah
     rw [a1, a2]
     rfl
 
-/-- **Die Abfuhr wird nie vor der Auszahlung fällig.** Für jede Auszahlung (gültiges Datum ab 2000) und jede Zuordnung nach Satz 2 liegt die Fälligkeit des
+/-- **Die Abfuhr wird nie vor der Auszahlung fällig.** Für jede Auszahlung (gültiges Datum ab 1600) und jede Zuordnung nach Satz 2 liegt die Fälligkeit des
     Einbehaltungsmonats am oder nach dem Tag der Auszahlung. Auch beim Vormonatsbezug bis zum 15. endet die Frist am 15. des Zahlungsmonats, nicht früher.
     Beispiel: Auszahlung am 15. 5. 2026, regelmäßig für den Vormonat: fällig am 15. 5. 2026, am selben Tag. -/
-theorem einbehaltungsmonat_faelligkeit_nicht_vor_zahlung (z : Datum) (f : Bool) (hj : 2000 ≤ z.jahr)
+theorem einbehaltungsmonat_faelligkeit_nicht_vor_zahlung (z : Datum) (f : Bool) (hj : 1600 ≤ z.jahr)
     (h1 : 1 ≤ z.monat) (h2 : z.monat ≤ 12) :
     Datum.le z (abfuhrFaelligkeit (einbehaltungsmonat z f).1 (einbehaltungsmonat z f).2) = true := by
   by_cases hf : f = true ∧ z.tag ≤ 15
@@ -232,16 +232,16 @@ example : anmeldung false 1000 = .nichtAngefordert ∧ anmeldung true 0 = .nullm
 
 /-! ## Betriebsstätte (§ 81) -/
 
-/-- **Die Monatsschwelle in Tagen (im Modell zählen beide Tage mit, Lesart 0).** Für jede gültige Zeitspanne ab 2000: Liegt das Ende weniger als 28 Tage nach dem Beginn, ist die Anlage nicht ‚mehr als einen Monat‘
+/-- **Die Monatsschwelle in Tagen (im Modell zählen beide Tage mit, Lesart 0).** Für jede gültige Zeitspanne ab 1600: Liegt das Ende weniger als 28 Tage nach dem Beginn, ist die Anlage nicht ‚mehr als einen Monat‘
     unterhalten; liegt es 31 Tage nach dem Beginn oder später, ist sie es immer. Dazwischen (28 bis 30 Tage Abstand) hängt es vom Monat ab (`Grundlagen.Datum`: die Monatsfrist ist 28 bis 31 Tage lang).
     Beispiel: 1. 2. 2027 bis 1. 3. 2027 (28 Tage Abstand): ja; 1. 1. 2027 bis 31. 1. 2027 (30 Tage Abstand): nein; 27 Tage Abstand (1. 2. bis 28. 2. 2027): nein; 31 Tage Abstand (1. 1. bis 1. 2. 2027): ja. -/
 theorem mehr_als_ein_monat_tage (von bis : Datum) (hv : von.gueltig = true) (hb : bis.gueltig = true)
-    (hj : 2000 ≤ von.jahr) (hj' : 2000 ≤ bis.jahr) :
+    (hj : 1600 ≤ von.jahr) (hj' : 1600 ≤ bis.jahr) :
     (Datum.toTag bis < Datum.toTag von + 28 → mehrAlsEinMonat von bis = false) ∧
     (Datum.toTag von + 31 ≤ Datum.toTag bis → mehrAlsEinMonat von bis = true) := by
   obtain ⟨h28, h31⟩ := Datum.monatsfrist_laenge von hv hj
   obtain ⟨hg, -⟩ := Datum.plusMonate_klemmt von 1 hv
-  have hpj : 2000 ≤ (Datum.plusMonate von 1).jahr := by simp only [Datum.plusMonate]; omega
+  have hpj : 1600 ≤ (Datum.plusMonate von 1).jahr := by simp only [Datum.plusMonate]; omega
   constructor
   · intro h
     have hl := Datum.lt_of_toTag_lt bis (Datum.plusMonate von 1) hb hg hpj (by omega)

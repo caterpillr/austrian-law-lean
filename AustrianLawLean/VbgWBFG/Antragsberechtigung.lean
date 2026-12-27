@@ -181,7 +181,7 @@ def ersterwerb (erstmalig vomErrichter benuetzungsbewilligungVor2002 : Bool) (me
   else some <|
     if !(erstmalig && vomErrichter) then .nein
     else if Datum.lt uebergang meldung then Wertung.oder .offen ausnahme
-    -- Meldungen vor 2000 liegen mehr als drei Jahre vor jedem Übergang ab 2015 (`Datum.toTag` zählt erst ab 2000).
+    -- Meldungen vor 2000 liegen mehr als drei Jahre vor jedem Übergang ab 2015 (gerechnet wird erst ab 2000).
     else if Datum.lt meldung ⟨2000, 1, 1⟩ then ausnahme
     else
       if Datum.le uebergang (meldung.plusJahre 3) then .ja

@@ -51,15 +51,15 @@ theorem frage_zweimonatsvignette_jahreswechsel :
 
 open BStMG.Vignette AVG.Fristen in
 /-- **Frage:** Berechtigt eine Zweimonatsvignette immer an mindestens 60 Tagen?
-    **Antwort:** Ja, für jeden ersten Gültigkeitstag ab dem Jahr 2000 (ein gültiges Datum) im Modell an 60 bis 63
+    **Antwort:** Ja, für jeden ersten Gültigkeitstag ab dem Jahr 1600 (ein gültiges Datum) im Modell an 60 bis 63
     Kalendertagen, der erste und der letzte Tag mitgezählt: zwei Monate nach § 11 Abs 1 Satz 2 bis 4 BStMG sind 59 bis 62
     Tage, dazu kommt der erste Tag (angenommen ist, dass die Vignette am ersten Gültigkeitstag schon ganz gilt; wann
     eine gekaufte digitale Vignette wirksam wird, ist nicht modelliert). 60 Tage sind es etwa ab 31. Dezember 2026, 63
     ab 1. Juli 2027. -/
-theorem frage_zweimonatsvignette_mindestens_60_tage (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+theorem frage_zweimonatsvignette_mindestens_60_tage (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     60 ≤ ({ typ := .zweimonats, erster := d } : Vignette).tage ∧
     ({ typ := .zweimonats, erster := d } : Vignette).tage ≤ 63 :=
-  tage_zweimonats d hd h2000
+  tage_zweimonats d hd h1600
 
 open BStMG.Vignette in
 /-- **Frage:** Berechtigt die Jahresvignette 2028 an mehr Tagen als die Jahresvignette 2027?

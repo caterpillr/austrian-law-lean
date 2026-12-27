@@ -123,7 +123,7 @@ def mindestzahlErfuellt (altvereinigung anerkannt31121993 : Bool) (zahl : Nat) :
     Vor `sicherVor` ja. Danach entscheidet die Verschiebung eines freien Endtags (Art 5 EuFrÜb, § 903 Satz 3 ABGB, `Regel.zivilrecht`):
     nach dem verschobenen Ende nein, bis dahin offen, weil entweder die Zählung des letzten Tages oder die Verschiebung bei dieser Frist
     nicht entschieden ist (Lesart). Ab 2000 bleibt der Karfreitag wie in `Grundlagen.Fristende` offen; davor gilt der Kalender
-    `GmbHG.Uebergang1980.kalender1980`, weil die Tageszählung `Datum.toTag` erst ab 2000 gilt. -/
+    `GmbHG.Uebergang1980.kalender1980`, weil `Datum.toTag` bis Dezember 2026 erst ab 2000 zählte. -/
 def fristBis (sicherVor rechnerisch tag : Datum) : Wertung :=
   if Datum.lt tag sicherVor then .ja
   else

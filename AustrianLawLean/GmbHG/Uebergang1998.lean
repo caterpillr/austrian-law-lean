@@ -64,7 +64,7 @@ Das Modul `Uebergang1998` bildet Art 10 §§ 5 und 6 in Definitionen und Sätzen
 **Annahmen:**
 
 * Kodierung: Befugnis (‚dürfen‘) und erreichte Mindestbeträge = `besteht`; Mindestbetrag nicht erreicht (‚muß mindestens‘) und fehlende Bedingung eines ‚nur dann …, wenn‘ = `ausgeschlossen`; Art 10 schweigt = ‚nicht geregelt‘. Z 3 ist eine notwendige Bedingung: erfüllt, sagt sie nichts über die übrigen Voraussetzungen der Eintragung.
-* Tage vor 2000: `Grundlagen.Datum.toTag` zählt erst ab dem 1. Jänner 2000 richtig. Das Modul vergleicht Tage deshalb nur mit `Datum.lt` (Jahr, Monat, Tag) und rechnet keine Tageszahl, kein `Grundlagen.Fristende` und keinen Rahmen; `Vertragsaenderung49.wirkung49` (das `toTag` benutzt) dient nur im Abgleich mit Tagen im Jahr 2002.
+* Tage vor 2000: Das Modul vergleicht Tage nur mit `Datum.lt` (Jahr, Monat, Tag) und rechnet keine Tageszahl, kein `Grundlagen.Fristende` und keinen Rahmen; `Vertragsaenderung49.wirkung49` (das `toTag` benutzt) dient nur im Abgleich mit Tagen im Jahr 2002.
 * Art 10 enthält keine Frist, nur Stichtage: ‚vor dem‘, ‚nach dem‘ und ‚spätestens zum‘ sind kalendarisch, nichts wird verschoben; ein Beispiel mit einem Fristende auf einem Feiertag gibt es deshalb nicht. Für Z 3 zählt der Tag der Eintragung durch das Gericht (‚sind nach dem … einzutragen‘), nicht der Tag des Beschlusses.
 * Die Gruppe ergibt sich aus dem Tag der Anmeldung und der Eintragung der Gesellschaft (Eingaben); eine Eintragung vor der Anmeldung ist unmöglich (`none`). ‚bisher geltende Fassung‘ ist die Fassung vom 1. Juni 1998, ‚Fassung dieses Bundesgesetzes‘ die ab 1. Jänner 1999 (nach den Metadaten des RIS durch BGBl. I Nr. 125/1998). Das Stammkapital ist die Summe der Stammeinlagen; keine Einlage oder eine von 0 S ist unmöglich (`none`).
 * Rückrechnung (§ 6 Z 3): Ein Schillingbetrag geht von einem Euro-Betrag aus, wenn er dessen Umrechnung nach Z 2 ist; geprüft werden die Euro-Beträge der §§ 6 Abs 1 und 10 Abs 1 Satz 2, die das Modul kennt.
@@ -107,7 +107,7 @@ def stichtag1998A10 : Datum := ⟨1998, 12, 31⟩
 /-- **Art 10 § 5 Z 3, § 6 Satz 1 und Z 3:** der 31. Dezember 2001 (‚nach dem …‘, ‚spätestens zum …‘). -/
 def stichtag2001A10 : Datum := ⟨2001, 12, 31⟩
 
-/-- **Art 10 § 5 Satz 1:** Ist die Gesellschaft vor dem 1. Jänner 1999 eingetragen (`eintragung`, `none`: nicht eingetragen) oder zur Eintragung angemeldet (`anmeldung`)? Kalendarisch mit `Datum.lt` (nicht über die Tageszählung, die erst 2000 beginnt).
+/-- **Art 10 § 5 Satz 1:** Ist die Gesellschaft vor dem 1. Jänner 1999 eingetragen (`eintragung`, `none`: nicht eingetragen) oder zur Eintragung angemeldet (`anmeldung`)? Kalendarisch mit `Datum.lt` (ohne Tageszahlen).
     * @key art10p5/t1/satz1 -/
 def erfasstA10p5 (anmeldung : KalenderTag) (eintragung : Option KalenderTag) : Bool :=
   Datum.lt anmeldung.val stichtag1999A10 ||

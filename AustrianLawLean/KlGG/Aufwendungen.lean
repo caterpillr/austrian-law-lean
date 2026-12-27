@@ -313,7 +313,7 @@ theorem klgg_abweichung_beispiele :
     einem freien Tag rückt nach der Regel `r` (im Zivilrecht `Regel.zivilrecht`). Eine Klage vor der Zurückstellung ist
     `offen` (RS0038466: Der Anspruch hängt von der Zurückstellung ab). Ein `nein` wird im Zeitraum `Hemmung.imCovidZeitraum` zu
     `offen`, aber nur, solange auch 40 zusätzliche Tage noch reichen könnten. Für eine Zurückstellung vor 2000 rechnet das
-    Modell nicht (`offen`): Die Tageszählung beginnt 2000. -/
+    Modell nicht (`offen`): Gerechnet wird erst ab 2000. -/
 def klageRechtzeitig (r : Fristende.Regel) (k : Fristende.Fristkalender) (zurueckstellung klage : Datum) : Wertung :=
   if zurueckstellung.jahr < 2000 || Datum.lt klage zurueckstellung then .offen
   else

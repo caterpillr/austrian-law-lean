@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.DatumJahre
 Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, AStG (Gesetzesnummer `20009242`): § 6 (`NOR40173787`), § 8 (`NOR40202322`), § 14 (`NOR40173795`).
 
 `AStG.Verfahren` rechnet die Fristen des Alternative-Streitbeilegung-Gesetzes (AStG, Gesetzesnummer 20009242) an einzelnen Daten
-durch. Dieses Modul sagt zu denselben Definitionen, was für **jedes** gültige Datum ab 2000 gilt: in wie viele Tage die
+durch. Dieses Modul sagt zu denselben Definitionen, was für **jedes** gültige Datum ab 1600 gilt: in wie viele Tage die
 Löschfrist des § 8 Abs 2 und die Einreichfrist des § 6 Abs 6 Z 4 fallen, dass die Lage der Löschung mit dem Tag nie zurückgeht, und
 wo die Grenzen scharf sind. Es ändert keine Definition und keinen Satz des Moduls `AStG.Verfahren`; der Wortlaut steht dort im Kopf.
 
@@ -24,7 +24,7 @@ wo die Grenzen scharf sind. Es ändert keine Definition und keinen Satz des Modu
 ## Befunde
 
 Alle Befunde gelten für die Rechnung des Modells (Tagesfrist ohne Eingangstag, Monats- und Jahresfrist mit Klemmregel nach
-`Datum.plusMonate`, **keine Verschiebung über freie Tage**; Lesarten siehe Kopf von `AStG.Verfahren`) und für gültige Daten ab 2000. Ob ein Fristende auf einem
+`Datum.plusMonate`, **keine Verschiebung über freie Tage**; Lesarten siehe Kopf von `AStG.Verfahren`) und für gültige Daten ab 1600. Ob ein Fristende auf einem
 Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt (§ 903 Satz 3 ABGB, Art 5 EuFrÜb), ist in `AStG.Verfahren` offen; ‚nie‘, ‚immer‘ und ‚sicher‘ meinen hier
 daher die rechnerischen Enden. Bei einem Ende an einem freien Tag kann das tatsächliche Ende nach einer Lesart später liegen. Das betrifft die Aussagen
 ‚nach mehr als … Tagen immer abgelaufen‘ (Löschfrist und Einreichfrist); die Aussagen ‚bis … Tage nie abgelaufen‘ bleiben dabei richtig. Beispiele in den Fragen wählen Daten, deren Enden Werktage sind.
@@ -55,7 +55,7 @@ Keine: zu §§ 6, 8 und 14 AStG gibt es nach `AStG.Verfahren` keine Entscheidung
 
 * Was `AStG.Verfahren` auslässt (Verschiebung über freie Tage, Zugangsbeschränkung nach § 6 Abs 6 letzter Satz, Verlängerung nach § 14 Abs 2
   ohne Grenze).
-* Daten vor 2000 und ungültige Daten: die Sätze setzen gültige Daten ab 2000 voraus, wo die Rechnung der Tage gilt.
+* Daten vor 2000 und ungültige Daten: die Sätze setzen gültige Daten ab 1600 voraus, wo die Rechnung der Tage gilt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -70,13 +70,13 @@ open AustrianLawLean.AStG.Verfahren
 
 /-! ## § 8 Abs 2: Löschzeitraum in Tagen -/
 
-/-- Hilfssatz: Der Ablauf der drei Jahre ist ein gültiges Datum ab 2000 und liegt 1095 bis 1096 Tage nach der Mitteilung
+/-- Hilfssatz: Der Ablauf der drei Jahre ist ein gültiges Datum ab 1600 und liegt 1095 bis 1096 Tage nach der Mitteilung
     (`Datum.jahre_laenge` mit `k = 3`). -/
-theorem plusJahre_drei (m : Datum) (hd : m.gueltig = true) (h2000 : 2000 ≤ m.jahr) :
-    (Datum.plusJahre m 3).gueltig = true ∧ 2000 ≤ (Datum.plusJahre m 3).jahr ∧
+theorem plusJahre_drei (m : Datum) (hd : m.gueltig = true) (h1600 : 1600 ≤ m.jahr) :
+    (Datum.plusJahre m 3).gueltig = true ∧ 1600 ≤ (Datum.plusJahre m 3).jahr ∧
     Datum.toTag m + 1095 ≤ Datum.toTag (Datum.plusJahre m 3) ∧
     Datum.toTag (Datum.plusJahre m 3) ≤ Datum.toTag m + 1096 := by
-  have h := Datum.jahre_laenge m 3 hd h2000 (by decide)
+  have h := Datum.jahre_laenge m 3 hd h1600 (by decide)
   have e1 : Datum.jahreUntergrenze 3 = 1095 := by decide
   have e2 : Datum.jahreObergrenze 3 = 1096 := by decide
   rw [e1, e2] at h
@@ -84,12 +84,12 @@ theorem plusJahre_drei (m : Datum) (hd : m.gueltig = true) (h2000 : 2000 ≤ m.j
   simp only [Datum.plusJahre, Datum.plusMonate]
   omega
 
-/-- **Satz (Beginn des Löschzeitraums; § 8 Abs 2 Satz 2, Rechnung des Modells):** Für jede gültige Mitteilung ab 2000 beginnt der
+/-- **Satz (Beginn des Löschzeitraums; § 8 Abs 2 Satz 2, Rechnung des Modells):** Für jede gültige Mitteilung ab 1600 beginnt der
     Zeitraum von drei Monaten 1096 oder 1097 Tage nach dem Tag der Mitteilung (der Tag nach dem Ablauf von 1095 oder 1096 Tagen). -/
-theorem loeschzeitraum_beginn_tage (m : Datum) (hd : m.gueltig = true) (h2000 : 2000 ≤ m.jahr) :
+theorem loeschzeitraum_beginn_tage (m : Datum) (hd : m.gueltig = true) (h1600 : 1600 ≤ m.jahr) :
     Datum.toTag m + 1096 ≤ Datum.toTag (loeschzeitraumBeginn m) ∧
     Datum.toTag (loeschzeitraumBeginn m) ≤ Datum.toTag m + 1097 := by
-  obtain ⟨hg, hj, hu, ho⟩ := plusJahre_drei m hd h2000
+  obtain ⟨hg, hj, hu, ho⟩ := plusJahre_drei m hd h1600
   have := Datum.toTag_folgetag _ hg hj
   unfold loeschzeitraumBeginn
   omega
@@ -97,10 +97,10 @@ theorem loeschzeitraum_beginn_tage (m : Datum) (hd : m.gueltig = true) (h2000 : 
 /-- **Satz (Länge des Löschzeitraums; § 8 Abs 2 Satz 2):** Der Zeitraum von drei Monaten reicht vom Beginn bis zu einem Ende, das 88 bis
     91 Tage nach dem Beginn liegt, er umfasst also (beide Enden mitgezählt) 89 bis 92 Tage. Beide Schranken werden erreicht
     (`loeschzeitraum_schranken_erreicht`). -/
-theorem loeschzeitraum_laenge (m : Datum) (hd : m.gueltig = true) (h2000 : 2000 ≤ m.jahr) :
+theorem loeschzeitraum_laenge (m : Datum) (hd : m.gueltig = true) (h1600 : 1600 ≤ m.jahr) :
     Datum.toTag (loeschzeitraumBeginn m) + 88 ≤ Datum.toTag (loeschzeitraumEnde m) ∧
     Datum.toTag (loeschzeitraumEnde m) ≤ Datum.toTag (loeschzeitraumBeginn m) + 91 := by
-  obtain ⟨hg, hj, hu, ho⟩ := plusJahre_drei m hd h2000
+  obtain ⟨hg, hj, hu, ho⟩ := plusJahre_drei m hd h1600
   have h3 := Datum.monate_laenge (Datum.plusJahre m 3) 3 hg hj
   have e1 : Datum.monateUntergrenze 3 = 89 := by decide
   have e2 : Datum.monateObergrenze 3 = 92 := by decide
@@ -111,17 +111,17 @@ theorem loeschzeitraum_laenge (m : Datum) (hd : m.gueltig = true) (h2000 : 2000 
 
 /-- **Satz (der Zeitraum ist nie leer):** Der Beginn liegt nicht nach dem Ende; am ersten Tag des Zeitraums ist die Löschung also
     ‚im Zeitraum‘ (nicht überfällig). -/
-theorem loeschzeitraum_nie_leer (m : Datum) (hd : m.gueltig = true) (h2000 : 2000 ≤ m.jahr) :
+theorem loeschzeitraum_nie_leer (m : Datum) (hd : m.gueltig = true) (h1600 : 1600 ≤ m.jahr) :
     Datum.toTag (loeschzeitraumBeginn m) ≤ Datum.toTag (loeschzeitraumEnde m) ∧
     loeschlage m (loeschzeitraumBeginn m) = .imZeitraum := by
-  have h := loeschzeitraum_laenge m hd h2000
+  have h := loeschzeitraum_laenge m hd h1600
   have hle : Datum.toTag (loeschzeitraumBeginn m) ≤ Datum.toTag (loeschzeitraumEnde m) := by omega
   refine ⟨hle, ?_⟩
   unfold loeschlage
   simp [hle]
 
 /-- **Satz (Lage genau dann; ausgewiesen: Entfaltung der Definition):** Die drei Lagen sind durch die Tageszahl von `heute`
-    gegenüber Beginn und Ende bestimmt, sofern der Beginn nicht nach dem Ende liegt (das gilt für jede gültige Mitteilung ab 2000,
+    gegenüber Beginn und Ende bestimmt, sofern der Beginn nicht nach dem Ende liegt (das gilt für jede gültige Mitteilung ab 1600,
     `loeschzeitraum_laenge`; ohne die Voraussetzung stimmt die dritte Aussage nicht). -/
 theorem loeschlage_gdw (m h : Datum)
     (hne : Datum.toTag (loeschzeitraumBeginn m) ≤ Datum.toTag (loeschzeitraumEnde m)) :
@@ -141,18 +141,18 @@ theorem loeschlage_gdw (m h : Datum)
       rw [e]
       refine ⟨?_, ?_, ?_⟩ <;> simp <;> omega
 
-/-- **Satz (sichere Bereiche der Lage, § 8 Abs 2 Satz 2):** Für jede gültige Mitteilung ab 2000 und jeden Tag `h`, gezählt in Tagen
+/-- **Satz (sichere Bereiche der Lage, § 8 Abs 2 Satz 2):** Für jede gültige Mitteilung ab 1600 und jeden Tag `h`, gezählt in Tagen
     nach dem Tag der Mitteilung: Bis 1095 Tage danach ist die Löschung noch nicht fällig; von 1097 bis 1184 Tagen danach ist sie im
     Zeitraum; nach mehr als 1188 Tagen ist sie überfällig. Dazwischen kann die Lage vom Datum der Mitteilung abhängen
     (`loeschlage_band_beispiele`; beide Ausgänge sind dort nur für den 1096. Tag belegt). Alles nach der Rechnung des Modells ohne Verschiebung: Endet der Ablauf der drei Jahre oder der
     Zeitraum an einem freien Tag und rückt das Ende nach einer offenen Lesart auf den nächsten Werktag, kann die Lage an einzelnen Tagen anders sein (`AStG.Verfahren`). -/
-theorem loeschlage_sicher (m h : Datum) (hd : m.gueltig = true) (h2000 : 2000 ≤ m.jahr) :
+theorem loeschlage_sicher (m h : Datum) (hd : m.gueltig = true) (h1600 : 1600 ≤ m.jahr) :
     (Datum.toTag h ≤ Datum.toTag m + 1095 → loeschlage m h = .nochNichtFaellig) ∧
     (Datum.toTag m + 1097 ≤ Datum.toTag h → Datum.toTag h ≤ Datum.toTag m + 1184 → loeschlage m h = .imZeitraum) ∧
     (Datum.toTag m + 1188 < Datum.toTag h → loeschlage m h = .ueberfaellig) := by
-  obtain ⟨hg, hj, hu, ho⟩ := plusJahre_drei m hd h2000
-  have hb := loeschzeitraum_beginn_tage m hd h2000
-  have hl := loeschzeitraum_laenge m hd h2000
+  obtain ⟨hg, hj, hu, ho⟩ := plusJahre_drei m hd h1600
+  have hb := loeschzeitraum_beginn_tage m hd h1600
+  have hl := loeschzeitraum_laenge m hd h1600
   have hgdw := loeschlage_gdw m h (by omega)
   refine ⟨fun a => ?_, fun a b => ?_, fun a => ?_⟩
   · exact hgdw.1.2 (by omega)
@@ -203,11 +203,11 @@ theorem ablehnbar_gdw (v e : Datum) (m : Nat) :
 
 /-- **Satz (365 Tage reichen immer; § 6 Abs 6 Z 4):** Geht die Beschwerde höchstens 365 Tage nach dem Vorbringen beim Unternehmer
     ein, ist sie nie wegen der Einreichfrist ablehnbar, welche Frist die Verfahrensregeln auch setzen (mit Fristen unter
-    zwölf Monaten trägt die Ablehnung ohnehin nicht, Lesart in `AStG.Verfahren`). Für ein gültiges Vorbringen ab 2000. -/
-theorem nicht_ablehnbar_binnen_365_tagen (v e : Datum) (m : Nat) (hd : v.gueltig = true) (h2000 : 2000 ≤ v.jahr)
+    zwölf Monaten trägt die Ablehnung ohnehin nicht, Lesart in `AStG.Verfahren`). Für ein gültiges Vorbringen ab 1600. -/
+theorem nicht_ablehnbar_binnen_365_tagen (v e : Datum) (m : Nat) (hd : v.gueltig = true) (h1600 : 1600 ≤ v.jahr)
     (h : Datum.toTag e ≤ Datum.toTag v + 365) : ablehnbarWegenFrist v e m = false := by
   by_cases hm : 12 ≤ m
-  · have hl := (Datum.monate_laenge v m hd h2000).1
+  · have hl := (Datum.monate_laenge v m hd h1600).1
     have hu : 365 ≤ Datum.monateUntergrenze m := by
       unfold Datum.monateUntergrenze
       have : 1 ≤ m / 12 := by omega
@@ -219,31 +219,31 @@ theorem nicht_ablehnbar_binnen_365_tagen (v e : Datum) (m : Nat) (hd : v.gueltig
   · exact unzulaessige_frist_nie_ablehnbar v e m (by omega)
 
 /-- **Satz (nach der scharfen Obergrenze immer ablehnbar; Folgerung aus `Datum.monate_obergrenze_scharf`):** Bei einer zulässigen Frist von `m` Monaten ist die Beschwerde im Modell immer
-    ablehnbar, wenn sie mehr als `Datum.monateObergrenzeScharf m` Tage nach dem Vorbringen eingeht (Daten ab 2000). **Ohne Verschiebung:** Das rechnerische Ende ist `Datum.plusMonate`; rückt es nach
+    ablehnbar, wenn sie mehr als `Datum.monateObergrenzeScharf m` Tage nach dem Vorbringen eingeht (Daten ab 1600). **Ohne Verschiebung:** Das rechnerische Ende ist `Datum.plusMonate`; rückt es nach
     einer offenen Lesart (Art 5 EuFrÜb, § 903 Satz 3 ABGB) von einem freien Tag auf den nächsten Werktag, ist die Beschwerde in den Tagen dazwischen noch rechtzeitig (`AStG.Verfahren`). -/
-theorem ablehnbar_nach_obergrenze (v e : Datum) (m : Nat) (hd : v.gueltig = true) (h2000 : 2000 ≤ v.jahr)
+theorem ablehnbar_nach_obergrenze (v e : Datum) (m : Nat) (hd : v.gueltig = true) (h1600 : 1600 ≤ v.jahr)
     (hm : 12 ≤ m) (h : Datum.toTag v + Datum.monateObergrenzeScharf m < Datum.toTag e) :
     ablehnbarWegenFrist v e m = true := by
-  have := Datum.monate_obergrenze_scharf v m hd h2000
+  have := Datum.monate_obergrenze_scharf v m hd h1600
   exact (ablehnbar_gdw v e m).2 ⟨hm, by omega⟩
 
 /-- **Satz (zwölf Monate: ab dem 367. Tag im Modell immer ablehnbar, bis 365 Tage nie):** Bei einer Einreichfrist von zwölf Monaten liegt die
     Grenze zwischen dem 365. und dem 367. Tag nach dem Vorbringen: der 366. Tag hängt davon ab, ob die Frist einen
     29. Februar enthält (`einreichfrist_schranken_erreicht`). Das ‚immer‘ der zweiten Aussage gilt ohne Verschiebung des rechnerischen Endes über freie Tage (offen, siehe `ablehnbar_nach_obergrenze`);
     die erste Aussage (bis 365 Tage nie ablehnbar) bleibt auch mit Verschiebung richtig, denn eine Verschiebung rückt ein Ende nie nach vorn (`Verfahren.verschobenesEnde_nie_frueher`). -/
-theorem ablehnbar_zwoelf_monate_nach_366 (v e : Datum) (hd : v.gueltig = true) (h2000 : 2000 ≤ v.jahr) :
+theorem ablehnbar_zwoelf_monate_nach_366 (v e : Datum) (hd : v.gueltig = true) (h1600 : 1600 ≤ v.jahr) :
     (Datum.toTag e ≤ Datum.toTag v + 365 → ablehnbarWegenFrist v e 12 = false) ∧
     (Datum.toTag v + 366 < Datum.toTag e → ablehnbarWegenFrist v e 12 = true) := by
-  refine ⟨nicht_ablehnbar_binnen_365_tagen v e 12 hd h2000, fun h => ?_⟩
+  refine ⟨nicht_ablehnbar_binnen_365_tagen v e 12 hd h1600, fun h => ?_⟩
   have e12 : Datum.monateObergrenzeScharf 12 = 366 := by decide
-  exact ablehnbar_nach_obergrenze v e 12 hd h2000 (by omega) (by omega)
+  exact ablehnbar_nach_obergrenze v e 12 hd h1600 (by omega) (by omega)
 
 /-- **Satz (ein späteres Vorbringen verschiebt die Ablehnbarkeit nie nach vorn):** Ist die Beschwerde bei Vorbringen am Tag `v'` ablehnbar
     und liegt `v` nicht nach `v'`, dann ist sie bei Vorbringen am Tag `v` auch ablehnbar (aus `Datum.plusMonate_mono`). -/
 theorem ablehnbar_spaeteres_vorbringen (v v' e : Datum) (m : Nat) (hv : v.gueltig = true) (hv' : v'.gueltig = true)
-    (h2000 : 2000 ≤ v.jahr) (hle : Datum.le v v' = true) (h : ablehnbarWegenFrist v' e m = true) :
+    (h1600 : 1600 ≤ v.jahr) (hle : Datum.le v v' = true) (h : ablehnbarWegenFrist v' e m = true) :
     ablehnbarWegenFrist v e m = true := by
-  have hm := Datum.plusMonate_mono v v' m hv hv' h2000 hle
+  have hm := Datum.plusMonate_mono v v' m hv hv' h1600 hle
   have := (ablehnbar_gdw v' e m).1 h
   exact (ablehnbar_gdw v e m).2 ⟨this.1, by omega⟩
 

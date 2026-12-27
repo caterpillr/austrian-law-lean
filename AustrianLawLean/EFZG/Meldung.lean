@@ -28,10 +28,6 @@ Siehe `EFZG.Krankenstand`; für diese Frist wurde keine eigene Entscheidung ausg
 
 Nur die genannte Frist ist modelliert.
 
-@nicht-modelliert 10008308/art1p4/abs1/satz2: keine Meldefrist dieses Moduls
-@nicht-modelliert 10008308/art1p4/abs2: keine Meldefrist dieses Moduls
-@nicht-modelliert 10008308/art1p4/abs3: keine Meldefrist dieses Moduls
-@nicht-modelliert 10008308/art1p4/abs4: in `EFZG.Krankenstand` modelliert
 
 Keine Rechtsauskunft. Siehe README.
 -/

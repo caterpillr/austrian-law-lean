@@ -533,7 +533,7 @@ theorem vergaberecht_vorarlberg_widerruf :
     widerrufUnwirksamVorarlberg ⟨2026, 1, 5⟩ true true .ja .offen .nein = some .offen := by
   decide +kernel
 
-/-- Ein Antragstag vor dem Jahr 2000 liegt außerhalb der Tageszählung: kein Ergebnis (31. Dezember 1999 gegen 1. Jänner 2000). -/
+/-- Ein Antragstag vor dem Jahr 2000 wird nicht gerechnet: kein Ergebnis (31. Dezember 1999 gegen 1. Jänner 2000). -/
 theorem vergaberecht_tageszaehlung :
     unwirksamkeitNochBeantragbar ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨1999, 12, 31⟩ = none ∧
     (unwirksamkeitNochBeantragbar ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2000, 1, 1⟩).isSome = true := by

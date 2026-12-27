@@ -10,7 +10,7 @@ von `TEG/Verschollenheit.lean`; dieses Modul ändert dort nichts, es beweist nur
 
 Das Grundmodul prüft die Fristen an einzelnen Tagen (beidseitig) und beweist, dass eine einmal verstrichene Frist
 verstrichen bleibt. Hier stehen Aussagen über die Rechnung des Grundmoduls (Lesarten dort), jeweils mit den
-Voraussetzungen, die der Satz trägt (§ 3: jedes `Datum`; §§ 4 Abs 2, 5, 6, 7: gültige Daten ab 2000):
+Voraussetzungen, die der Satz trägt (§ 3: jedes `Datum`; §§ 4 Abs 2, 5, 6, 7: gültige Daten ab 1600):
 
 **Lesart ‚Wartefrist ohne Verschiebung über freie Tage‘.** Das Grundmodul rechnet die Fristen als Wartefristen, nach
 deren Ablauf etwas zulässig wird, und verschiebt das Fristende nicht über Samstag, Sonntag, Feiertag, Karfreitag oder
@@ -35,7 +35,7 @@ die untere Schranke („nie vor“) richtig, weil die Verschiebung nur verlänge
   Todes begründen (Wertung im Grundmodul); der Satz sagt nichts darüber, ob sie vorliegen. Dass die frühere der beiden
   Fristen genüge, ist die Lesart des Grundmoduls.
 * **§§ 4 Abs 2, 5 Abs 1, 6, 7: Länge der Frist in Tagen** (`frist4Abs2_laenge`, `frist5_untergang_laenge`, `frist6_laenge`,
-  `frist7_laenge`; gültige Daten ab 2000; ohne Verschiebung des Fristendes über freie Tage, siehe oben). Der Tag, ab dem die
+  `frist7_laenge`; gültige Daten ab 1600; ohne Verschiebung des Fristendes über freie Tage, siehe oben). Der Tag, ab dem die
   Frist verstrichen ist, gemessen am Ereignistag: bei drei Monaten (§ 6) nie vor dem 90. und ab dem 93. Tag sicher, bei
   sechs Monaten (§ 5 Abs 1, Untergang feststellbar) nie vor dem 182. und ab dem 185. sicher, bei zwölf Monaten (§ 4 Abs 2,
   § 7) nie vor dem 366. und ab dem 367. sicher (die Frist selbst dauert 89 bis 92, 181 bis 184, 365 oder 366 Tage,
@@ -44,7 +44,7 @@ die untere Schranke („nie vor“) richtig, weil die Verschiebung nur verlänge
   geändert wird. Die Rechenwerte der Tatbestände sind sonst nicht verglichen (verschiedene Ereignisse, teils
   ausgeschlossen); die Monotonie in der Monatszahl (`monateSeit_mono_monate`, `fristenfolge`) ist nur ein Hilfssatz
   über die Hilfsfunktion `monateSeit`, kein Satz über die Tatbestände.
-* **§ 5 Abs 2** (`frist5_kuerzerer_vorlauf`; gültiges Datum ab 2000): Ein vom Gericht verkürzter Vorlauf (drei bis zwölf
+* **§ 5 Abs 2** (`frist5_kuerzerer_vorlauf`; gültiges Datum ab 1600): Ein vom Gericht verkürzter Vorlauf (drei bis zwölf
   Monate) lässt die Frist nie später enden als ein längerer, auch als der volle von zwölf Monaten.
 
 ## Rechtsprechung
@@ -65,10 +65,10 @@ Alle Befunde gelten für die Rechnung des Grundmoduls (Lesarten oben), nicht fü
   Jahr der Beendigung vermisst wurde (`frist4_abs2_nie_spaeter`; gültiges Vermisstendatum); ohne diese Voraussetzung kann
   sie später enden (`frist4_abs2_ohne_hv`).
 * **Die Monatsfristen der §§ 4 Abs 2, 5 Abs 1, 6 und 7 sind 89 bis 92, 181 bis 184 bzw. 365 oder 366 Tage lang**
-  (`frist6_laenge`, `frist5_untergang_laenge`, `frist7_laenge`, `frist4Abs2_laenge`; gültige Daten ab 2000, ohne
+  (`frist6_laenge`, `frist5_untergang_laenge`, `frist7_laenge`, `frist4Abs2_laenge`; gültige Daten ab 1600, ohne
   Verschiebung über freie Tage); mit Verschiebung gilt nur die untere Schranke (`monateSeit_laenge_mit_verschiebung`).
 * **Ein verkürzter Vorlauf nach § 5 Abs 2 lässt die Frist nie später enden als ein längerer**
-  (`frist5_kuerzerer_vorlauf`; gültiges Datum ab 2000).
+  (`frist5_kuerzerer_vorlauf`; gültiges Datum ab 1600).
 
 ## Nicht modelliert
 
@@ -79,7 +79,7 @@ Alle Befunde gelten für die Rechnung des Grundmoduls (Lesarten oben), nicht fü
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3 bis 7 TEG (Fristen für alle gültigen Daten ab 2000) | `frist3_nie_vor_sechs_jahren`, `frist3_spaetestens_nach_elf_jahren`, `frist4_abs2_nie_spaeter`, `frist6_laenge`, `frist7_laenge`, `frist5_kuerzerer_vorlauf`
+-- Modultabelle: §§ 3 bis 7 TEG (Fristen für alle gültigen Daten ab 1600) | `frist3_nie_vor_sechs_jahren`, `frist3_spaetestens_nach_elf_jahren`, `frist4_abs2_nie_spaeter`, `frist6_laenge`, `frist7_laenge`, `frist5_kuerzerer_vorlauf`
 
 namespace AustrianLawLean.TEG.VerschollenheitAllaussagen
 
@@ -177,9 +177,9 @@ example :
 
 /-! ## Monatsfristen (§ 4 Abs 2, §§ 5, 6, 7) -/
 
-/-- Hilfssatz: Hat `a` keine größere Tageszahl als `b` (beide gültig, `b` ab 2000), liegt `a` nicht nach `b`. -/
+/-- Hilfssatz: Hat `a` keine größere Tageszahl als `b` (beide gültig, `b` ab 1600), liegt `a` nicht nach `b`. -/
 theorem le_of_toTag_le (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true)
-    (hb2 : 2000 ≤ b.jahr) (h : toTag a ≤ toTag b) : le a b = true := by
+    (hb2 : 1600 ≤ b.jahr) (h : toTag a ≤ toTag b) : le a b = true := by
   by_cases hlt : lt b a = true
   · have := toTag_lt b a hb ha hb2 hlt
     omega
@@ -191,17 +191,17 @@ theorem jahr_le_of_lt {a b : Datum} (h : lt a b = true) : a.jahr ≤ b.jahr := b
   simp only [lt, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h
   omega
 
-/-- **Satz (mehr Monate, spätere Frist):** Für jeden gültigen Ereignistag `e` ab 2000, jedes `n ≤ n'` und jeden gültigen
-    Tag `t` ab 2000: Ist die Frist von `n'` Monaten am Tag `t` verstrichen, so auch die von `n` Monaten. -/
-theorem monateSeit_mono_monate (e : Datum) (n n' : Nat) (t : Datum) (he : e.gueltig = true) (he2 : 2000 ≤ e.jahr)
+/-- **Satz (mehr Monate, spätere Frist):** Für jeden gültigen Ereignistag `e` ab 1600, jedes `n ≤ n'` und jeden gültigen
+    Tag `t` ab 1600: Ist die Frist von `n'` Monaten am Tag `t` verstrichen, so auch die von `n` Monaten. -/
+theorem monateSeit_mono_monate (e : Datum) (n n' : Nat) (t : Datum) (he : e.gueltig = true) (he2 : 1600 ≤ e.jahr)
     (ht : t.gueltig = true) (h : n ≤ n') (hm : monateSeit e n' t = true) : monateSeit e n t = true := by
   unfold monateSeit at *
   have hk1 := (plusMonate_klemmt e n he).1
   have hk2 := (plusMonate_klemmt e n' he).1
   have hmono := plusMonate_mono_monate e n n' he he2 h
-  have hj2 : 2000 ≤ (plusMonate e n').jahr := by simp only [plusMonate]; omega
-  have hj1 : 2000 ≤ (plusMonate e n).jahr := by simp only [plusMonate]; omega
-  have ht2 : 2000 ≤ t.jahr := by
+  have hj2 : 1600 ≤ (plusMonate e n').jahr := by simp only [plusMonate]; omega
+  have hj1 : 1600 ≤ (plusMonate e n).jahr := by simp only [plusMonate]; omega
+  have ht2 : 1600 ≤ t.jahr := by
     have := jahr_le_of_lt hm
     omega
   have hlt := toTag_lt _ _ hk2 ht hj2 hm
@@ -210,14 +210,14 @@ theorem monateSeit_mono_monate (e : Datum) (n n' : Nat) (t : Datum) (he : e.guel
 /-- **Hilfssatz (Monotonie in der Monatszahl, kein Satz über die Tatbestände):** Für denselben Ereignistag der Hilfsfunktion
     `monateSeit`: Ist die Frist von zwölf Monaten verstrichen, so auch die von sechs und die von drei. Die Tatbestände der
     §§ 5 bis 7 haben verschiedene Ereignistage (Untergang, Zerstörung, Ende der Gefahr, § 5 Abs 2 zweistufig, § 8
-    Vorrang des § 4); „für denselben Ereignistag“ tritt zwischen ihnen nie ein. Für jeden Ereignistag ab 2000 und jeden
+    Vorrang des § 4); „für denselben Ereignistag“ tritt zwischen ihnen nie ein. Für jeden Ereignistag ab 1600 und jeden
     gültigen Tag. -/
-theorem fristenfolge (e t : Datum) (he : e.gueltig = true) (he2 : 2000 ≤ e.jahr) (ht : t.gueltig = true) :
+theorem fristenfolge (e t : Datum) (he : e.gueltig = true) (he2 : 1600 ≤ e.jahr) (ht : t.gueltig = true) :
     (monateSeit e 12 t = true → monateSeit e 6 t = true) ∧ (monateSeit e 6 t = true → monateSeit e 3 t = true) :=
   ⟨monateSeit_mono_monate e 6 12 t he he2 ht (by omega), monateSeit_mono_monate e 3 6 t he he2 ht (by omega)⟩
 
-/-- **Satz (Länge einer Monatsfrist in Tagen, Hilfsfunktion `monateSeit`):** Für jeden gültigen Ereignistag `e` ab 2000,
-    jedes `n` und jeden gültigen Tag `t` ab 2000 gilt: Ist die Frist von `n` Monaten verstrichen, liegt `t` mehr als
+/-- **Satz (Länge einer Monatsfrist in Tagen, Hilfsfunktion `monateSeit`):** Für jeden gültigen Ereignistag `e` ab 1600,
+    jedes `n` und jeden gültigen Tag `t` ab 1600 gilt: Ist die Frist von `n` Monaten verstrichen, liegt `t` mehr als
     `monateUntergrenze n` Tage nach `e`; liegt `t` mehr als `monateObergrenze n` Tage nach `e`, ist sie verstrichen. Für
     drei Monate: nie vor dem 90., ab dem 93. Tag sicher; für sechs Monate: nie vor dem 182., ab dem 185. Tag sicher; für
     zwölf: nie vor dem 366., ab dem 367. Tag nach dem Ereignis sicher. Lesart: Wartefrist **ohne Verschiebung** des
@@ -225,13 +225,13 @@ theorem fristenfolge (e t : Datum) (he : e.gueltig = true) (he2 : 2000 ≤ e.jah
     („nie vor“), die obere wächst um die freien Tage, ob eine Verschiebung überhaupt gilt, ist offen
     (`monateSeit_laenge_mit_verschiebung`). Die Sätze zu den Tatbeständen (`frist4Abs2_laenge`, `frist5_untergang_laenge`,
     `frist6_laenge`, `frist7_laenge`) folgen daraus. -/
-theorem monateSeit_laenge (e t : Datum) (n : Nat) (he : e.gueltig = true) (he2 : 2000 ≤ e.jahr)
-    (ht : t.gueltig = true) (ht2 : 2000 ≤ t.jahr) :
+theorem monateSeit_laenge (e t : Datum) (n : Nat) (he : e.gueltig = true) (he2 : 1600 ≤ e.jahr)
+    (ht : t.gueltig = true) (ht2 : 1600 ≤ t.jahr) :
     (monateSeit e n t = true → toTag e + monateUntergrenze n < toTag t) ∧
     (toTag e + monateObergrenze n < toTag t → monateSeit e n t = true) := by
   have hl := monate_laenge e n he he2
   have hk := (plusMonate_klemmt e n he).1
-  have hj2 : 2000 ≤ (plusMonate e n).jahr := by simp only [plusMonate]; omega
+  have hj2 : 1600 ≤ (plusMonate e n).jahr := by simp only [plusMonate]; omega
   constructor
   · intro h
     have := toTag_lt _ _ hk ht hj2 h
@@ -271,11 +271,11 @@ private theorem schranken_3_6_12 :
   decide
 
 /-- **Satz (§ 6, drei Monate Luft):** Für jedes Ereignis (oder, wenn es nicht feststellbar ist, den letzten Lebenstag) `e`
-    ab 2000 und jeden gültigen Tag `t` ab 2000: Ist die Frist des § 6 verstrichen, liegt `t` mehr als 89 Tage nach `e` (nie vor
+    ab 1600 und jeden gültigen Tag `t` ab 1600: Ist die Frist des § 6 verstrichen, liegt `t` mehr als 89 Tage nach `e` (nie vor
     dem 90. Tag); liegt `t` mehr als 92 Tage danach (ab dem 93. Tag), ist sie verstrichen. Hängt an der Definition `frist6`
     (drei Monate): Bei einer anderen Monatszahl ist der Satz nicht beweisbar. Lesart: ohne Verschiebung des Fristendes über freie Tage (Kopf). -/
 theorem frist6_laenge (f : Luft) (t : Datum) (he : (f.ereignis.getD f.zuletztLebend).gueltig = true)
-    (he2 : 2000 ≤ (f.ereignis.getD f.zuletztLebend).jahr) (ht : t.gueltig = true) (ht2 : 2000 ≤ t.jahr) :
+    (he2 : 1600 ≤ (f.ereignis.getD f.zuletztLebend).jahr) (ht : t.gueltig = true) (ht2 : 1600 ≤ t.jahr) :
     (frist6 f t = true → toTag (f.ereignis.getD f.zuletztLebend) + 89 < toTag t) ∧
     (toTag (f.ereignis.getD f.zuletztLebend) + 92 < toTag t → frist6 f t = true) := by
   have h := monateSeit_laenge (f.ereignis.getD f.zuletztLebend) t 3 he he2 ht ht2
@@ -283,12 +283,12 @@ theorem frist6_laenge (f : Luft) (t : Datum) (he : (f.ereignis.getD f.zuletztLeb
   rw [a, b] at h
   exact h
 
-/-- **Satz (§ 5 Abs 1, sechs Monate See, Untergang feststellbar):** Für jeden Untergangstag `u` ab 2000 und jeden gültigen
-    Tag `t` ab 2000: Ist die Frist verstrichen, liegt `t` mehr als 181 Tage nach `u` (nie vor dem 182. Tag); liegt `t` mehr
+/-- **Satz (§ 5 Abs 1, sechs Monate See, Untergang feststellbar):** Für jeden Untergangstag `u` ab 1600 und jeden gültigen
+    Tag `t` ab 1600: Ist die Frist verstrichen, liegt `t` mehr als 181 Tage nach `u` (nie vor dem 182. Tag); liegt `t` mehr
     als 184 Tage danach (ab dem 185. Tag), ist sie verstrichen. Hängt an `frist5` (sechs Monate, Fall `untergang = some u`).
     Lesart: ohne Verschiebung des Fristendes über freie Tage (Kopf). -/
-theorem frist5_untergang_laenge (u letzter zuerst : Datum) (m : Nat) (t : Datum) (he : u.gueltig = true) (he2 : 2000 ≤ u.jahr)
-    (ht : t.gueltig = true) (ht2 : 2000 ≤ t.jahr) :
+theorem frist5_untergang_laenge (u letzter zuerst : Datum) (m : Nat) (t : Datum) (he : u.gueltig = true) (he2 : 1600 ≤ u.jahr)
+    (ht : t.gueltig = true) (ht2 : 1600 ≤ t.jahr) :
     (frist5 ⟨some u, letzter, m, zuerst⟩ t = true → toTag u + 181 < toTag t) ∧
     (toTag u + 184 < toTag t → frist5 ⟨some u, letzter, m, zuerst⟩ t = true) := by
   have h := monateSeit_laenge u t 6 he he2 ht ht2
@@ -296,12 +296,12 @@ theorem frist5_untergang_laenge (u letzter zuerst : Datum) (m : Nat) (t : Datum)
   rw [a, b] at h
   exact h
 
-/-- **Satz (§ 7, ein Jahr Gefahr):** Für jedes Ende der Lebensgefahr `g.ende` ab 2000 und jeden gültigen Tag `t` ab 2000:
+/-- **Satz (§ 7, ein Jahr Gefahr):** Für jedes Ende der Lebensgefahr `g.ende` ab 1600 und jeden gültigen Tag `t` ab 1600:
     Ist die Frist verstrichen, liegt `t` mehr als 365 Tage nach dem Ende (nie vor dem 366. Tag); liegt `t` mehr als 366 Tage
     danach (ab dem 367. Tag), ist sie verstrichen. Hängt an der Definition `frist7` (zwölf Monate). Lesart: ohne Verschiebung des
     Fristendes über freie Tage (Kopf). -/
-theorem frist7_laenge (g : Gefahr) (t : Datum) (he : g.ende.gueltig = true) (he2 : 2000 ≤ g.ende.jahr)
-    (ht : t.gueltig = true) (ht2 : 2000 ≤ t.jahr) :
+theorem frist7_laenge (g : Gefahr) (t : Datum) (he : g.ende.gueltig = true) (he2 : 1600 ≤ g.ende.jahr)
+    (ht : t.gueltig = true) (ht2 : 1600 ≤ t.jahr) :
     (frist7 g t = true → toTag g.ende + 365 < toTag t) ∧
     (toTag g.ende + 366 < toTag t → frist7 g t = true) := by
   have h := monateSeit_laenge g.ende t 12 he he2 ht ht2
@@ -309,12 +309,12 @@ theorem frist7_laenge (g : Gefahr) (t : Datum) (he : g.ende.gueltig = true) (he2
   rw [a, b] at h
   exact h
 
-/-- **Satz (§ 4 Abs 2, ein Jahr ab dem Vermisstwerden):** Für jeden Vermisstentag `k.vermisstAm` ab 2000 und jeden gültigen
-    Tag `t` ab 2000: Ist die Frist verstrichen, liegt `t` mehr als 365 Tage nach dem Vermisstwerden (nie vor dem 366. Tag);
+/-- **Satz (§ 4 Abs 2, ein Jahr ab dem Vermisstwerden):** Für jeden Vermisstentag `k.vermisstAm` ab 1600 und jeden gültigen
+    Tag `t` ab 1600: Ist die Frist verstrichen, liegt `t` mehr als 365 Tage nach dem Vermisstwerden (nie vor dem 366. Tag);
     liegt `t` mehr als 366 Tage danach (ab dem 367. Tag), ist sie verstrichen. Hängt an der Definition `frist4Abs2` (zwölf
     Monate). Lesart: ohne Verschiebung des Fristendes über freie Tage (Kopf). -/
-theorem frist4Abs2_laenge (k : Krieg) (t : Datum) (he : k.vermisstAm.gueltig = true) (he2 : 2000 ≤ k.vermisstAm.jahr)
-    (ht : t.gueltig = true) (ht2 : 2000 ≤ t.jahr) :
+theorem frist4Abs2_laenge (k : Krieg) (t : Datum) (he : k.vermisstAm.gueltig = true) (he2 : 1600 ≤ k.vermisstAm.jahr)
+    (ht : t.gueltig = true) (ht2 : 1600 ≤ t.jahr) :
     (frist4Abs2 k t = true → toTag k.vermisstAm + 365 < toTag t) ∧
     (toTag k.vermisstAm + 366 < toTag t → frist4Abs2 k t = true) := by
   have h := monateSeit_laenge k.vermisstAm t 12 he he2 ht ht2
@@ -349,12 +349,12 @@ theorem monateSeit_laenge_mit_verschiebung :
 /-! ## § 5 Abs 2: Vorlauf -/
 
 /-- **Satz (§ 5 Abs 2, kürzerer Vorlauf):** Ist der Untergang nicht feststellbar, rechnet das Gericht mit einem Vorlauf von
-    `m` Monaten (drei bis zwölf) vor den sechs Monaten. Für jeden letzten intakten Tag ab 2000, jeden Vorlauf
+    `m` Monaten (drei bis zwölf) vor den sechs Monaten. Für jeden letzten intakten Tag ab 1600, jeden Vorlauf
     `m ≤ m'` im zulässigen Rahmen und jeden gültigen Tag: Ist die Frist mit dem Vorlauf `m'` verstrichen, so auch mit `m`.
     Ein vom Gericht verkürzter Vorlauf lässt die Frist also nie später enden als ein längerer, insbesondere nie
     später als der volle Vorlauf von zwölf Monaten (`frist5_kuerzerer_vorlauf_als_zwoelf`). -/
 theorem frist5_kuerzerer_vorlauf (letzter zuerst : Datum) (m m' : Nat) (t : Datum)
-    (hl : letzter.gueltig = true) (hl2 : 2000 ≤ letzter.jahr) (ht : t.gueltig = true)
+    (hl : letzter.gueltig = true) (hl2 : 1600 ≤ letzter.jahr) (ht : t.gueltig = true)
     (hm : vorlaufZulaessig m = true) (hm' : vorlaufZulaessig m' = true) (h : m ≤ m')
     (hf : frist5 ⟨none, letzter, m', zuerst⟩ t = true) : frist5 ⟨none, letzter, m, zuerst⟩ t = true := by
   have e1 : vorlauf m = m := by simp [vorlauf, hm]
@@ -362,16 +362,16 @@ theorem frist5_kuerzerer_vorlauf (letzter zuerst : Datum) (m m' : Nat) (t : Datu
   simp only [frist5, e1, e2, monateSeit] at hf ⊢
   have hk1 := (plusMonate_klemmt letzter m hl).1
   have hk2 := (plusMonate_klemmt letzter m' hl).1
-  have h1 : 2000 ≤ (plusMonate letzter m).jahr := by simp only [plusMonate]; omega
-  have h2 : 2000 ≤ (plusMonate letzter m').jahr := by simp only [plusMonate]; omega
+  have h1 : 1600 ≤ (plusMonate letzter m).jahr := by simp only [plusMonate]; omega
+  have h2 : 1600 ≤ (plusMonate letzter m').jahr := by simp only [plusMonate]; omega
   have hle : le (plusMonate letzter m) (plusMonate letzter m') = true :=
     le_of_toTag_le _ _ hk1 hk2 h2 (plusMonate_mono_monate letzter m m' hl hl2 h)
   have hmono := plusMonate_mono _ _ 6 hk1 hk2 h1 hle
   have hk3 := (plusMonate_klemmt (plusMonate letzter m) 6 hk1).1
   have hk4 := (plusMonate_klemmt (plusMonate letzter m') 6 hk2).1
-  have hj4 : 2000 ≤ (plusMonate (plusMonate letzter m') 6).jahr := by simp only [plusMonate]; omega
-  have hj3 : 2000 ≤ (plusMonate (plusMonate letzter m) 6).jahr := by simp only [plusMonate]; omega
-  have ht2 : 2000 ≤ t.jahr := by
+  have hj4 : 1600 ≤ (plusMonate (plusMonate letzter m') 6).jahr := by simp only [plusMonate]; omega
+  have hj3 : 1600 ≤ (plusMonate (plusMonate letzter m) 6).jahr := by simp only [plusMonate]; omega
+  have ht2 : 1600 ≤ t.jahr := by
     have := jahr_le_of_lt hf
     omega
   have hlt := toTag_lt _ _ hk4 ht hj4 hf
@@ -380,7 +380,7 @@ theorem frist5_kuerzerer_vorlauf (letzter zuerst : Datum) (m m' : Nat) (t : Datu
 /-- **Folgerung:** Jeder zulässige Vorlauf ergibt eine Frist, die nicht später endet als die mit dem gesetzlichen Jahr
     (zwölf Monate). -/
 theorem frist5_kuerzerer_vorlauf_als_zwoelf (letzter zuerst : Datum) (m : Nat) (t : Datum)
-    (hl : letzter.gueltig = true) (hl2 : 2000 ≤ letzter.jahr) (ht : t.gueltig = true)
+    (hl : letzter.gueltig = true) (hl2 : 1600 ≤ letzter.jahr) (ht : t.gueltig = true)
     (hm : vorlaufZulaessig m = true)
     (hf : frist5 ⟨none, letzter, 12, zuerst⟩ t = true) : frist5 ⟨none, letzter, m, zuerst⟩ t = true :=
   frist5_kuerzerer_vorlauf letzter zuerst m 12 t hl hl2 ht hm (by decide)

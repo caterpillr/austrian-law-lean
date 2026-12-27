@@ -5,7 +5,7 @@ import AustrianLawLean.FSG.Pruefung
 
 Fassung: wie `FSG/Pruefung.lean` (RIS, Führerscheingesetz, Gesetzesnummer 10012723: § 10 `NOR40172239`, § 11 `NOR40277401`, § 12 `NOR40277338`,
 § 13 `NOR40277339`; die Wortlaute stehen im Kopf von `FSG/Pruefung.lean`). Dieses Modul fügt Sätze hinzu und ändert keine Definition von dort.
-`FSG/Pruefung.lean` prüft einzelne Daten und Werte (`decide`); hier stehen Aussagen **für alle gültigen Daten ab dem Jahr 2000**, alle Klassen und alle
+`FSG/Pruefung.lean` prüft einzelne Daten und Werte (`decide`); hier stehen Aussagen **für alle gültigen Daten ab dem Jahr 1600**, alle Klassen und alle
 Wertungen.
 
 Wortlaut, auf den sich die Sätze beziehen (Auszüge, wie im Kopf von `FSG/Pruefung.lean`): § 10 Abs 2 („vor nicht länger als 18 Monaten abgeschlossen
@@ -55,7 +55,7 @@ Tageszahlen), keine Rechtsprechungssätze. Zur Frist des § 10 Abs 4 Z 1 siehe V
 
 ## Befunde
 
-Alle Befunde gelten für gültige Daten ab dem Jahr 2000 und unter den Lesarten von `FSG/Pruefung.lean` (Monatsfristen nach `Datum.plusMonate`, Tagesfristen ab dem Folgetag).
+Alle Befunde gelten für gültige Daten ab dem Jahr 1600 und unter den Lesarten von `FSG/Pruefung.lean` (Monatsfristen nach `Datum.plusMonate`, Tagesfristen ab dem Folgetag).
 
 * **Die 18 Monate sind je nach Datum 546 bis 550 Tage lang** (`frist_18_monate_laenge`): Wer am 31. Jänner 2026 abschließt, hat bis zum 31. Juli 2027 (546 Tage), wer am 1. März 2027 abschließt,
   bis zum 1. September 2028 (550 Tage). Das Gesetz sagt „18 Monate“ und nicht, wie sie gezählt werden (Lesart).
@@ -91,30 +91,30 @@ open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist inFristVerschiebungOffe
 
 /-! ## Hilfssätze zu Daten -/
 
-/-- Ein gültiges Datum ab dem Jahr 2000 (der Bereich, in dem `Datum.toTag` kalendarisch richtig zählt). -/
-def Brauchbar (d : Datum) : Prop := d.gueltig = true ∧ 2000 ≤ d.jahr
+/-- Ein gültiges Datum ab dem Jahr 1600 (der Bereich, in dem `Datum.toTag` kalendarisch richtig zählt). -/
+def Brauchbar (d : Datum) : Prop := d.gueltig = true ∧ 1600 ≤ d.jahr
 
-/-- `plusMonate` bleibt bei gültigen Daten ab 2000 gültig und ab 2000 (Hilfssatz). -/
+/-- `plusMonate` bleibt bei gültigen Daten ab 1600 gültig und ab 1600 (Hilfssatz). -/
 theorem brauchbar_plusMonate (d : Datum) (n : Nat) (h : Brauchbar d) : Brauchbar (Datum.plusMonate d n) := by
   refine ⟨(Datum.plusMonate_klemmt d n h.1).1, ?_⟩
   have := h.2
   simp only [Datum.plusMonate]
   omega
 
-/-- `plusTage` liefert ein Datum ab 2000 (Hilfssatz). -/
+/-- `plusTage` liefert ein Datum ab 1600 (Hilfssatz). -/
 theorem brauchbar_plusTage (d : Datum) (n : Nat) : Brauchbar (Datum.plusTage d n) :=
   ⟨Datum.plusTage_gueltig d n, (Datum.ofTag_spec _).2.1⟩
 
-/-- Der Folgetag eines Datums ab 2000 ist wieder ein solches, mit der nächsten Tageszahl (Hilfssatz). -/
+/-- Der Folgetag eines Datums ab 1600 ist wieder ein solches, mit der nächsten Tageszahl (Hilfssatz). -/
 theorem toTag_folgetag' (d : Datum) (h : Brauchbar d) : Datum.toTag (Datum.folgetag d) = Datum.toTag d + 1 :=
   Datum.toTag_folgetag d h.1 h.2
 
-/-- Für gültige Daten ab 2000 ist `lt` der Vergleich der Tageszahlen (Hilfssatz). -/
+/-- Für gültige Daten ab 1600 ist `lt` der Vergleich der Tageszahlen (Hilfssatz). -/
 theorem lt_iff_toTag (a b : Datum) (ha : Brauchbar a) (hb : Brauchbar b) :
     Datum.lt a b = true ↔ Datum.toTag a < Datum.toTag b :=
   ⟨fun h => Datum.toTag_lt a b ha.1 hb.1 ha.2 h, fun h => Datum.lt_of_toTag_lt a b ha.1 hb.1 hb.2 h⟩
 
-/-- Für gültige Daten ab 2000 ist `le` der Vergleich der Tageszahlen (Hilfssatz). -/
+/-- Für gültige Daten ab 1600 ist `le` der Vergleich der Tageszahlen (Hilfssatz). -/
 theorem le_iff_toTag (a b : Datum) (ha : Brauchbar a) (hb : Brauchbar b) :
     Datum.le a b = true ↔ Datum.toTag a ≤ Datum.toTag b := by
   have h1 : Datum.le a b = true ↔ ¬ Datum.lt b a = true := by
@@ -126,20 +126,21 @@ theorem le_iff_toTag (a b : Datum) (ha : Brauchbar a) (hb : Brauchbar b) :
 /-- Der letzte Tag, an dem eine Frist mit dem rechnerischen Ende `ende` nach einer Verschiebung enden kann (Karfreitag eingerechnet), als Tageszahl. -/
 def spaetestesEnde (ende : Datum) : Nat := (Regel.zivilrecht.ende (argKalender .offen) ende.toTag).spaet
 
-/-- Nach dem spätesten Ende ist die Frist abgelaufen (Hilfssatz; gültige Daten ab 2000). -/
-theorem inFrist_nein (ende tag : Datum) (he : Brauchbar ende) (ht : Brauchbar tag) (h : spaetestesEnde ende < Datum.toTag tag) :
+/-- Nach dem spätesten Ende ist die Frist abgelaufen (Hilfssatz; gültige Daten, Fristende ab 2000). -/
+theorem inFrist_nein (ende tag : Datum) (he : Brauchbar ende) (ht : Brauchbar tag) (h2000 : 2000 ≤ ende.jahr)
+    (h : spaetestesEnde ende < Datum.toTag tag) :
     inFrist (argKalender .offen) ende tag = .nein := by
   have h1 := Grundlagen.Fristende.ende_frueh_nie_frueher Regel.zivilrecht (argKalender .offen) ende.toTag
   have h2 := Grundlagen.Fristende.ende_frueh_le_spaet Regel.zivilrecht (argKalender .offen) ende.toTag
   have hlt : Datum.lt ende tag = true := (lt_iff_toTag _ _ he ht).2 (Nat.lt_of_le_of_lt (Nat.le_trans h1 h2) h)
-  exact Grundlagen.MaterielleFrist.nach_verschiebung_abgelaufen _ _ _ he.2 hlt h
+  exact Grundlagen.MaterielleFrist.nach_verschiebung_abgelaufen _ _ _ h2000 hlt h
 
 /-- Für Fristen, die nach dem 31. 5. 2020 beginnen, spielt § 41b keine Rolle (für alle Daten). -/
 theorem hemmung41b_nie_nach_mai_2020 (beginn ende tag : Datum) (h : Datum.le beginn ⟨2020, 5, 31⟩ = false) :
     hemmung41bMoeglich beginn ende tag = false := by
   simp [hemmung41bMoeglich, h]
 
-/-- Obergrenze der Hemmung: Kann eine Frist wegen § 41b am Tag `tag` noch offen sein, liegt `tag` höchstens 83 Tage nach dem rechnerischen Ende (gültiger Tag ab 2000): die 79 Tage vom 14. 3. bis 31. 5. 2020 und vier für einen freien letzten Tag. -/
+/-- Obergrenze der Hemmung: Kann eine Frist wegen § 41b am Tag `tag` noch offen sein, liegt `tag` höchstens 83 Tage nach dem rechnerischen Ende (gültiger Tag ab 1600): die 79 Tage vom 14. 3. bis 31. 5. 2020 und vier für einen freien letzten Tag. -/
 theorem hemmung41b_hoechstens (beginn ende tag : Datum) (ht : Brauchbar tag) (h : hemmung41bMoeglich beginn ende tag = true) :
     Datum.toTag tag ≤ Datum.toTag ende + 83 := by
   simp only [hemmung41bMoeglich, Bool.and_eq_true] at h
@@ -248,7 +249,13 @@ theorem zulassungPraxis_nach_frist (th : Bool) (u : Wertung) (abschluss heute : 
       have h3 : Datum.toTag ⟨2008, 1, 11⟩ ≤ Datum.toTag ⟨2020, 5, 31⟩ := by decide
       omega
   have hm := brauchbar_plusMonate abschluss 18 ha
-  have hn := inFrist_nein _ _ hm hh h
+  have h2000 : 2000 ≤ (Datum.plusMonate abschluss 18).jahr := by
+    have : 2020 ≤ abschluss.jahr := by
+      simp [Datum.le] at h41b
+      omega
+    simp only [Datum.plusMonate]
+    omega
+  have hn := inFrist_nein _ _ hm hh h2000 h
   have hle : Datum.le heute (Datum.plusMonate abschluss 18) = false := by
     cases hc : Datum.le heute (Datum.plusMonate abschluss 18)
     · rfl
@@ -259,7 +266,7 @@ theorem zulassungPraxis_nach_frist (th : Bool) (u : Wertung) (abschluss heute : 
   simp only [hle, hn, neinWirdOffen]
   cases th <;> cases u <;> simp [Wertung.und, Wertung.ofBool]
 
-/-- § 10 Abs 2 Satz 3: Am Tag des Fristendes oder davor (gültige Daten ab 2000) kommt es nur noch auf Theorie und Nachweis an: „ja“ genau dann, wenn die Theorie bestanden und der Nachweis „ja“ ist. -/
+/-- § 10 Abs 2 Satz 3: Am Tag des Fristendes oder davor (gültige Daten ab 1600) kommt es nur noch auf Theorie und Nachweis an: „ja“ genau dann, wenn die Theorie bestanden und der Nachweis „ja“ ist. -/
 theorem zulassungPraxis_ja_gdw (th : Bool) (u : Wertung) (abschluss heute : Datum) (ha : Brauchbar abschluss) (hh : Brauchbar heute)
     (h : Datum.toTag heute ≤ Datum.toTag (Datum.plusMonate abschluss 18)) :
     zulassungPraxis th u abschluss heute = .ja ↔ (th = true ∧ u = .ja) := by
@@ -269,7 +276,7 @@ theorem zulassungPraxis_ja_gdw (th : Bool) (u : Wertung) (abschluss heute : Datu
   rw [(fristVerschiebungOffen_ja_gdw _ _ _).2 hle]
   cases th <;> cases u <;> cases Datum.lt abschluss ⟨2008, 1, 11⟩ <;> decide
 
-/-- § 10 Abs 2 Satz 3: Das Ende der 18 Monate liegt für jedes gültige Datum ab 2000 546 bis 550 Tage nach dem Abschluss der Ausbildung
+/-- § 10 Abs 2 Satz 3: Das Ende der 18 Monate liegt für jedes gültige Datum ab 1600 546 bis 550 Tage nach dem Abschluss der Ausbildung
     (Lesart: Monatsfrist nach `Datum.plusMonate`; Folge von `Datum.monate_laenge`). -/
 theorem frist_18_monate_laenge (abschluss : Datum) (ha : Brauchbar abschluss) :
     Datum.toTag abschluss + 546 ≤ Datum.toTag (Datum.plusMonate abschluss 18) ∧
@@ -427,7 +434,7 @@ theorem theorie_gilt_vor_bestehen : theorieGiltNoch ⟨2026, 12, 10⟩ ⟨2026, 
   decide +kernel
 
 /-- § 11 Abs 6 Satz 3 (Lesart: frühester Tag ist der Folgetag des Endes der Monatsfrist `Datum.plusMonate`): Der früheste Tag der Wiederholung nach Täuschung liegt 547 bis 551 Tage nach dem Abbruch,
-    für jedes gültige Datum ab 2000 (die 18 Monate, 546 bis 550 Tage, plus der Folgetag). -/
+    für jedes gültige Datum ab 1600 (die 18 Monate, 546 bis 550 Tage, plus der Folgetag). -/
 theorem taeuschung_laenge (abbruch : Datum) (h : Brauchbar abbruch) :
     Datum.toTag abbruch + 547 ≤ Datum.toTag (taeuschungWiederholungFruehestens abbruch) ∧
     Datum.toTag (taeuschungWiederholungFruehestens abbruch) ≤ Datum.toTag abbruch + 551 := by
@@ -460,12 +467,18 @@ theorem wiedererteilung_zu_spaet (f k : Bool) (erloschen antrag : Datum) (b : We
     (h41b : Datum.le erloschen ⟨2020, 5, 31⟩ = false)
     (h : spaetestesEnde (Datum.plusMonate erloschen 18) < Datum.toTag antrag) :
     ohneGutachtenWiedererteilung f erloschen antrag k b = .nein := by
-  have hn := inFrist_nein _ _ (brauchbar_plusMonate erloschen 18 he) ha h
+  have h2000 : 2000 ≤ (Datum.plusMonate erloschen 18).jahr := by
+    have : 2020 ≤ erloschen.jahr := by
+      simp [Datum.le] at h41b
+      omega
+    simp only [Datum.plusMonate]
+    omega
+  have hn := inFrist_nein _ _ (brauchbar_plusMonate erloschen 18 he) ha h2000 h
   unfold ohneGutachtenWiedererteilung handlungsfrist
   rw [hemmung41b_nie_nach_mai_2020 _ _ _ h41b, hn]
   cases f <;> cases k <;> cases b <;> simp [Wertung.und, Wertung.ofBool, neinWirdOffen]
 
-/-- § 10 Abs 4: Innerhalb der Frist ist das Ergebnis genau die Befähigungsannahme (bei Fristablauf oder Verzicht und gleicher Klasse; gültige Daten ab 2000). -/
+/-- § 10 Abs 4: Innerhalb der Frist ist das Ergebnis genau die Befähigungsannahme (bei Fristablauf oder Verzicht und gleicher Klasse; gültige Daten ab 1600). -/
 theorem wiedererteilung_in_frist (erloschen antrag : Datum) (b : Wertung) (he : Brauchbar erloschen) (ha : Brauchbar antrag)
     (h : Datum.toTag antrag ≤ Datum.toTag (Datum.plusMonate erloschen 18)) :
     ohneGutachtenWiedererteilung true erloschen antrag true b = b := by
@@ -475,7 +488,7 @@ theorem wiedererteilung_in_frist (erloschen antrag : Datum) (b : Wertung) (he : 
   rw [Grundlagen.MaterielleFrist.bis_zum_ende_in_frist _ _ _ hle]
   cases b <;> simp [Wertung.und, Wertung.ofBool, neinWirdOffen]
 
-/-- § 10 Abs 4 Z 1: Das Ende der Antragsfrist liegt 546 bis 550 Tage nach dem Erlöschen (gültige Daten ab 2000; Lesart: Monatsfrist nach `Datum.plusMonate`). -/
+/-- § 10 Abs 4 Z 1: Das Ende der Antragsfrist liegt 546 bis 550 Tage nach dem Erlöschen (gültige Daten ab 1600; Lesart: Monatsfrist nach `Datum.plusMonate`). -/
 theorem wiedererteilung_frist (erloschen : Datum) (he : Brauchbar erloschen) :
     Datum.toTag erloschen + 546 ≤ Datum.toTag (Datum.plusMonate erloschen 18) ∧
     Datum.toTag (Datum.plusMonate erloschen 18) ≤ Datum.toTag erloschen + 550 :=
@@ -512,7 +525,7 @@ example : giltAlsErteilt .C true 17 true false = false ∧ giltAlsErteilt .C tru
   decide
 
 /-- § 13 Abs 2: Der vorläufige Führerschein gilt (ohne Zustellung, mit Ausweis) genau an den Tagen, deren Tageszahl von der der Aushändigung bis 28 Tage danach reicht:
-    **29 Kalendertage**, wenn der Tag der Aushändigung mitzählt (gültige Daten ab 2000; Lesart von `vorlaeufigLetzterTag`). -/
+    **29 Kalendertage**, wenn der Tag der Aushändigung mitzählt (gültige Daten ab 1600; Lesart von `vorlaeufigLetzterTag`). -/
 theorem vorlaeufig_tage (aush heute : Datum) (ha : Brauchbar aush) (hh : Brauchbar heute) :
     vorlaeufigGilt aush heute false true = true ↔
       (Datum.toTag aush ≤ Datum.toTag heute ∧ Datum.toTag heute ≤ Datum.toTag aush + 28) := by

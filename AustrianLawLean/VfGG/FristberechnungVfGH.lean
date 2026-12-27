@@ -58,7 +58,7 @@ Berechnung von Fristen nach § 35 VfGG und zur Frage, welche Fristregel dort gil
 * **§§ 33 und 34 VfGG:** Der Textabruf zu § 33 und § 34 lieferte im RIS-Zwischenspeicher keinen Text (kein Dokument in der Paketliste); sie sind hier weder gelesen noch modelliert.
 
 **Annahmen:**
-* Die Rechnung gilt für Tageszahlen ab 2000 (`Grundlagen.Datum.toTag`). Der Feiertagskalender ist der des § 7 Abs 2 ARG (`Grundlagen.Fristende.argKalender`); Landesfeiertage zählen nicht.
+* Die Rechnung ist für Tage ab 2000 gedacht (`Grundlagen.Datum.toTag`). Der Feiertagskalender ist der des § 7 Abs 2 ARG (`Grundlagen.Fristende.argKalender`); Landesfeiertage zählen nicht.
 * Die Ereignistage sind Eingaben des Aufrufers (Zustellung, Kenntnis, Auftreten).
 
 ## Mutationstest

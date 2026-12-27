@@ -73,15 +73,13 @@ open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist neinWirdOffen)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.VersVG.Form (Abgabe)
 
-/-! ## Tage zählen, auch vor 2000 -/
+/-! ## Tage zählen -/
 
-/-- Tage von `a` bis `b`; 0, wenn `b` nicht später ist. Der Kalender wiederholt sich alle 400 Jahre, darum stimmt das auch vor 2000. -/
-def tageZwischen (a b : Datum) : Nat := { b with jahr := b.jahr + 400 }.toTag - { a with jahr := a.jahr + 400 }.toTag
+/-- Tage von `a` bis `b`; 0, wenn `b` nicht später ist. -/
+def tageZwischen (a b : Datum) : Nat := b.toTag - a.toTag
 
-/-- `n` Tage nach `d`, auch vor 2000. -/
-def tageNach (d : Datum) (n : Nat) : Datum :=
-  let e := ({ d with jahr := d.jahr + 400 } : Datum).plusTage n
-  { e with jahr := e.jahr - 400 }
+/-- `n` Tage nach `d`. -/
+def tageNach (d : Datum) (n : Nat) : Datum := d.plusTage n
 
 /-- Der spätere von zwei Tagen. -/
 def spaeter (a b : Datum) : Datum := if Datum.lt a b then b else a

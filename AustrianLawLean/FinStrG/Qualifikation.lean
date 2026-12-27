@@ -47,7 +47,7 @@ Abfragen am 23. Dezember 2026 nach Norm: § 38 (Justiz 55 Treffer, die ersten zw
 ## Nicht modelliert
 
 * Ob die Beteiligten eine Bande sind, ob ein Beweismittel falsch ist, ob ein Betrugssystem besteht: Eingaben.
-* Ob eine frühere Bestrafung nach §§ 38a oder 39 zu den „in den §§ 33, 35 oder 37 Abs. 1 bezeichneten Finanzvergehen“ zählt: Eingabe `einschlaegig`. Die Tageszählung der Fünfjahresfrist gilt ab 1. Jänner 2000.
+* Ob eine frühere Bestrafung nach §§ 38a oder 39 zu den „in den §§ 33, 35 oder 37 Abs. 1 bezeichneten Finanzvergehen“ zählt: Eingabe `einschlaegig`. Die Fünfjahresfrist rechnet das Modell ab 1. Jänner 2000.
 * Ob von der Schärfung Gebrauch gemacht wird („kann“), und wie sie sich zum Zehntel des § 23 Abs 4 verhält.
 
 Keine Rechtsauskunft. Siehe README.
@@ -265,7 +265,7 @@ structure Vorstrafe where
   angehaltenTage : Nat
   deriving DecidableEq, Repr
 
-/-- §§ 41, 47 Abs 1 und 2: Zählt die Vorstrafe noch, wenn die neue Tat am `tat` begangen wird? Nicht mehr, wenn „mehr als fünf Jahre vergangen“ sind, Haftzeiten nicht gerechnet. Die Tageszählung gilt ab 1. Jänner 2000. -/
+/-- §§ 41, 47 Abs 1 und 2: Zählt die Vorstrafe noch, wenn die neue Tat am `tat` begangen wird? Nicht mehr, wenn „mehr als fünf Jahre vergangen“ sind, Haftzeiten nicht gerechnet. Gerechnet wird ab 1. Jänner 2000. -/
 def vorstrafeZaehlt (tat : Datum) (v : Vorstrafe) : Bool :=
   v.einschlaegig && v.vollzogen && !v.getilgt && !v.zusatzstrafe && Datum.le tat ((v.fristAb.plusJahre 5).plusTage v.angehaltenTage)
 

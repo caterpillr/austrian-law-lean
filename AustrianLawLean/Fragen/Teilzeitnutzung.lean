@@ -43,19 +43,19 @@ open TNG.Ruecktritt in
     **Antwort:** Nein. Nach § 9 Abs 1 TNG 2011 kann der Rücktritt nach dem Ablauf von drei Monaten und 14 Tagen, nach
     § 9 Abs 2 nach dem Ablauf von einem Jahr und 14 Tagen ab diesem Zeitpunkt nicht mehr ausgeübt werden, und ein Jahr
     hat höchstens 366 Tage. Im Modell gilt das in beiden Lesarten des Zusammentreffens zweier Mängel
-    (`Fristlage.frist_grenzen`; Annahme: der Zeitpunkt nach § 8 Abs 2 ist ein gültiges Datum ab 2000, die Grenze der
+    (`Fristlage.frist_grenzen`; Annahme: der Zeitpunkt nach § 8 Abs 2 ist ein gültiges Datum ab 1600, die Grenze der
     Kalenderrechnung). Erreicht werden die 380 Tage bei einem Abschluss am 10. Juli 2027 ohne Rücktrittsformular (Ende
     24. Juli 2028, das Jahr enthält den 29. Februar 2028). Ein Ende an einem Samstag, Sonntag oder Feiertag
     rückt im Modell nach Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen auf den nächsten Werktag
     (`TNG.Ruecktritt.verschobenesEnde`; § 903 Satz 3 ABGB nennt nur Sonntag und anerkannten Feiertag); die Grenze von
     380 Tagen gilt vor dieser Verschiebung. -/
 theorem frage_hoechstens_380_tage :
-    (∀ f : Fristlage, f.beginnDatum.gueltig = true → 2000 ≤ f.beginnDatum.jahr →
+    (∀ f : Fristlage, f.beginnDatum.gueltig = true → 1600 ≤ f.beginnDatum.jahr →
       endeKumulativ f.lage ≤ f.lage.beginn + 380 ∧ endeGetrennt f.lage ≤ f.lage.beginn + 380) ∧
     endeGetrennt { sofort with ruecktrittsformular := none }.lage =
       ({ sofort with ruecktrittsformular := none } : Fristlage).lage.beginn + 380 :=
-  ⟨fun f hd h2000 =>
-    let h := Fristlage.frist_grenzen f hd h2000
+  ⟨fun f hd h1600 =>
+    let h := Fristlage.frist_grenzen f hd h1600
     ⟨Nat.le_trans h.2.1 h.2.2, h.2.2⟩, by decide⟩
 
 open TNG.Ruecktritt TNG.Zahlung in

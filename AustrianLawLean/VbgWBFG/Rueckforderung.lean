@@ -135,7 +135,7 @@ def bezugsEnde (k : Fristkalender) (meldung : Datum) : Ende :=
   Ende.aus tag (Regel.zivilrecht.ende k tag).spaet
 
 /-- Ist zum Tag `heute` die Bezugsfrist versäumt, ohne dass bis dahin bezogen wurde? Eine Erstreckung verlängert, sie verkürzt nie.
-    Bei einer Meldung vor 2000 `offen` (die Tageszählung beginnt 2000). -/
+    Bei einer Meldung vor 2000 `offen` (gerechnet wird erst ab 2000). -/
 def bezugVersaeumt (k : Fristkalender) (heute meldung : Datum) (bezogen erstreckt : Option Datum) : Wertung :=
   if Datum.lt meldung ⟨2000, 1, 1⟩ then .offen else
   let ende := bezugsEnde k meldung

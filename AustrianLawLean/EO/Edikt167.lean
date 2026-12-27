@@ -654,13 +654,13 @@ inductive Zaehlung175 where
   | volleTage
   deriving DecidableEq, Repr
 
-/-- **§ 175 Satz 1 (Ende, eine Zählweise):** Bis wann hat sich das Gericht die Gewissheit zu verschaffen? Rückwärtsfrist ab dem Tag des Termins (14 oder 15 Tage, `Zaehlung175`); ob ein freier Tag das Ende auf den vorangehenden Werktag vorverlegt, sagt der Text nicht (`Fristfunktion.rueckwaerts`: `offen` dazwischen). Ein Termin, vor dem die Tageszählung (ab 1. 1. 2000) keine 14 oder 15 Tage hat: `none`.
+/-- **§ 175 Satz 1 (Ende, eine Zählweise):** Bis wann hat sich das Gericht die Gewissheit zu verschaffen? Rückwärtsfrist ab dem Tag des Termins (14 oder 15 Tage, `Zaehlung175`); ob ein freier Tag das Ende auf den vorangehenden Werktag vorverlegt, sagt der Text nicht (`Fristfunktion.rueckwaerts`: `offen` dazwischen). Ein Termin, vor dem seit dem 1. 1. 2000 keine 14 oder 15 Tage liegen: `none` (die freien Tage davor sind nicht belegt).
     * @key p175/t1/satz1 -/
 def pruefungEnde175 (z : Zaehlung175) (k : Fristkalender) (termin : KalenderTag) : Option Ende :=
   let tage := match z with
     | .abstand => 14
     | .volleTage => 15
-  if termin.val.toTag < tage then none
+  if termin.val.toTag < Datum.toTag ⟨2000, 1, 1⟩ + tage then none
   else some (Fristfunktion.rueckwaerts.ende k (termin.val.toTag - tage))
 
 /-- **§ 175 Satz 1 (beide Zählweisen):** War die Prüfung an diesem Tag rechtzeitig? Nach beiden Zählweisen gleich, dann diese Wertung; sonst `offen`. `none` wie `pruefungEnde175`.

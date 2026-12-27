@@ -15,12 +15,12 @@ Hier steht die scharfe Schranke für jedes `k`.
   für jedes `k` gibt es einen Beginn, bei dem es genau so viele sind (`schalttageMin_erreicht`). Das Ergebnis ist für `k` bis 103 die
   Zahl `(k − 4) / 4` aus `DatumJahre.lean` (`schalttageMin_eq_bis_103`) und für 400 Jahre 97 (`schalttageMin_periode`).
 * **Frist von `k` Jahren, scharfe untere Schranke für jedes `k` (`jahre_laenge_alle`, `jahre_untergrenze_scharf`):** Für jedes
-  gültige Datum `d` ab 2000 liegt `plusJahre d k` mindestens `jahreUntergrenzeAlle k = 365 · k + schalttageMin k` Tage nach `d`;
-  und für jedes `k` gibt es einen Beginn (am 1. Jänner eines Jahres 2000 bis 2399, `y < 400` in `schalttageMin_erreicht`), bei dem genau diese Länge herauskommt. Die Schranke
+  gültige Datum `d` ab 1600 liegt `plusJahre d k` mindestens `jahreUntergrenzeAlle k = 365 · k + schalttageMin k` Tage nach `d`;
+  und für jedes `k` gibt es einen Beginn (am 1. Jänner eines Jahres 1600 bis 1999, `y < 400` in `schalttageMin_erreicht`), bei dem genau diese Länge herauskommt. Die Schranke
   ist also scharf, für jedes `k`, auch dort, wo die einfache Formel nicht mehr gilt (104 Jahre 37 984, 400 Jahre 146 097 Tage).
 * **Obere Schranke:** `jahre_obergrenze` aus `DatumJahre.lean` gilt für jedes `k`; die für jedes `k` scharfe obere Schranke
   steht in `Grundlagen/DatumJahreObergrenze.lean` (`jahreObergrenzeAlle`).
-* **Annahme:** reines Kalendermodell ab dem Jahr 2000 (derselbe Tag im Jahr `k` später, 29. Februar im Nichtschaltjahr als
+* **Annahme:** reines Kalendermodell ab dem Jahr 1600 (derselbe Tag im Jahr `k` später, 29. Februar im Nichtschaltjahr als
   28. Februar); die Verschiebung über freie Tage steht in `AVG/Fristen.lean`.
 
 ## Nicht modelliert
@@ -104,7 +104,7 @@ theorem schalttageMin_erreicht_klein :
   decide +kernel
 
 /-- **Die untere Schranke `schalttageMin k` wird für jedes `k` erreicht:** Es gibt einen Beginn `y < 400` mit genau so vielen
-    Schaltjahren unter den `k` Jahren ab `2000 + y`. Die Verhältnisse wiederholen sich alle 400 Jahre
+    Schaltjahren unter den `k` Jahren ab `1600 + y`. Die Verhältnisse wiederholen sich alle 400 Jahre
     (`schaltjahreBis_periodisch`, `schalttageMin_periode`). -/
 theorem schalttageMin_erreicht (k : Nat) :
     ∃ y < 400, schaltjahreBis (y + k) = schalttageMin k + schaltjahreBis y := by
@@ -124,29 +124,29 @@ theorem schalttageMin_erreicht (k : Nat) :
 
 /-- Wie `jahre_kern` (Untergrenze), aber für jedes `k`: `k` Jahre weiter im selben Monat, mit Klemmung in beiden Jahren, sind
     mindestens `365 · k + schalttageMin k` Tage. -/
-theorem jahre_kern_untergrenze_alle (j m t k : Nat) (hj : 2000 ≤ j) (hm1 : 1 ≤ m) (hm2 : m ≤ 12) (ht : 1 ≤ t) :
+theorem jahre_kern_untergrenze_alle (j m t k : Nat) (hj : 1600 ≤ j) (hm1 : 1 ≤ m) (hm2 : m ≤ 12) (ht : 1 ≤ t) :
     toTag ⟨j, m, min t (tageImMonat j m)⟩ + 365 * k + schalttageMin k ≤
       toTag ⟨j + k, m, min t (tageImMonat (j + k) m)⟩ := by
-  obtain ⟨y, rfl⟩ : ∃ y, j = 2000 + y := ⟨j - 2000, by omega⟩
-  rw [show 2000 + y + k = 2000 + (y + k) by omega]
+  obtain ⟨y, rfl⟩ : ∃ y, j = 1600 + y := ⟨j - 1600, by omega⟩
+  rw [show 1600 + y + k = 1600 + (y + k) by omega]
   simp only [toTag, tageVorJahr_eq]
   have e0u := schaltjahre_untergrenze_alle y k
   have e1u := schaltjahre_untergrenze_alle (y + 1) k
   have s0 := schaltjahreBis_succ y
   have s1 := schaltjahreBis_succ (y + k)
   rw [show y + k + 1 = y + 1 + k by omega] at s1
-  have hm := tageImMonat_pos (2000 + y) m hm1 hm2
-  have hm' := tageImMonat_pos (2000 + (y + k)) m hm1 hm2
+  have hm := tageImMonat_pos (1600 + y) m hm1 hm2
+  have hm' := tageImMonat_pos (1600 + (y + k)) m hm1 hm2
   by_cases h3m : 3 ≤ m
-  · rw [← tageImMonat_nicht_februar (2000 + y) (2000 + (y + k)) m (by omega)]
+  · rw [← tageImMonat_nicht_februar (1600 + y) (1600 + (y + k)) m (by omega)]
     simp only [tageVorMonat]
-    by_cases a : schaltjahr (2000 + y) = true <;> by_cases b : schaltjahr (2000 + (y + k)) = true <;>
+    by_cases a : schaltjahr (1600 + y) = true <;> by_cases b : schaltjahr (1600 + (y + k)) = true <;>
       simp [a, b, h3m] at s0 s1 ⊢ <;> omega
   · obtain rfl | rfl : m = 1 ∨ m = 2 := by omega
     · simp [tageImMonat, tageVorMonat]
       omega
     · simp only [tageImMonat, tageVorMonat]
-      by_cases a : schaltjahr (2000 + y) = true <;> by_cases b : schaltjahr (2000 + (y + k)) = true <;>
+      by_cases a : schaltjahr (1600 + y) = true <;> by_cases b : schaltjahr (1600 + (y + k)) = true <;>
         simp [a, b] at s0 s1 ⊢ <;> omega
 
 /-- Untere Schranke in Tagen für eine Frist von `k` vollen Jahren, für jedes `k`: 365 Tage je Jahr und die wenigsten
@@ -158,15 +158,15 @@ theorem jahreUntergrenzeAlle_eq (k : Nat) (h : k ≤ 103) : jahreUntergrenzeAlle
   simp only [jahreUntergrenzeAlle, jahreUntergrenze, schalttageMin_eq_bis_103 k h]
 
 /-- **Eine Frist von `k` vollen Jahren ist für jedes `k` mindestens `jahreUntergrenzeAlle k` Tage lang** (Beginn ein gültiges
-    Datum ab 2000; derselbe Tag im Jahr `k` später, 29. Februar im Nichtschaltjahr als 28. Februar). Ersetzt für `k` von 104 bis 999
+    Datum ab 1600; derselbe Tag im Jahr `k` später, 29. Februar im Nichtschaltjahr als 28. Februar). Ersetzt für `k` von 104 bis 999
     die dort falsche Formel von `jahre_laenge` (`jahre_untergrenze_ab_104`); 104 Jahre: 37 984 Tage, 400 Jahre: 146 097. -/
-theorem jahre_laenge_alle (d : Datum) (k : Nat) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+theorem jahre_laenge_alle (d : Datum) (k : Nat) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     toTag d + jahreUntergrenzeAlle k ≤ toTag (plusJahre d k) := by
   obtain ⟨j, m, t⟩ := d
   simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hd
   obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hd
-  simp only at h1 h2 h3 h4 h2000
-  have h := jahre_kern_untergrenze_alle j m t k h2000 h1 h2 h3
+  simp only at h1 h2 h3 h4 h1600
+  have h := jahre_kern_untergrenze_alle j m t k h1600 h1 h2 h3
   rw [Nat.min_eq_left h4] at h
   have hp : plusJahre ⟨j, m, t⟩ k = ⟨j + k, m, min t (tageImMonat (j + k) m)⟩ := by
     simp only [plusJahre, plusMonate, mk.injEq]
@@ -176,23 +176,23 @@ theorem jahre_laenge_alle (d : Datum) (k : Nat) (hd : d.gueltig = true) (h2000 :
   simp only [jahreUntergrenzeAlle]
   omega
 
-/-- Zum Beginn am 1. Jänner: `k` Jahre sind `365 · k` Tage plus die Schaltjahre unter den Jahren `2000 + y` bis `2000 + y + k − 1`. -/
+/-- Zum Beginn am 1. Jänner: `k` Jahre sind `365 · k` Tage plus die Schaltjahre unter den Jahren `1600 + y` bis `1600 + y + k − 1`. -/
 theorem jahre_laenge_jaenner (y k : Nat) :
-    toTag (plusJahre ⟨2000 + y, 1, 1⟩ k) = toTag ⟨2000 + y, 1, 1⟩ + 365 * k + (schaltjahreBis (y + k) - schaltjahreBis y) := by
-  have hp : plusJahre ⟨2000 + y, 1, 1⟩ k = ⟨2000 + y + k, 1, 1⟩ := by
+    toTag (plusJahre ⟨1600 + y, 1, 1⟩ k) = toTag ⟨1600 + y, 1, 1⟩ + 365 * k + (schaltjahreBis (y + k) - schaltjahreBis y) := by
+  have hp : plusJahre ⟨1600 + y, 1, 1⟩ k = ⟨1600 + y + k, 1, 1⟩ := by
     simp only [plusJahre, plusMonate, mk.injEq]
     refine ⟨by omega, by omega, ?_⟩
     simp [tageImMonat]
   rw [hp]
   have := schaltjahreBis_mono y k
-  simp [toTag, tageVorMonat, tageVorJahr_eq, show 2000 + y + k = 2000 + (y + k) by omega]
+  simp [toTag, tageVorMonat, tageVorJahr_eq, show 1600 + y + k = 1600 + (y + k) by omega]
   omega
 
-/-- **Die untere Schranke ist für jedes `k` scharf:** Es gibt einen Beginn am 1. Jänner eines Jahres 2000 bis 2399, bei dem die Frist von
+/-- **Die untere Schranke ist für jedes `k` scharf:** Es gibt einen Beginn am 1. Jänner eines Jahres 1600 bis 1999, bei dem die Frist von
     `k` Jahren genau `jahreUntergrenzeAlle k` Tage lang ist. Zusammen mit `jahre_laenge_alle` ist `jahreUntergrenzeAlle k` die
     kleinste mögliche Länge einer Frist von `k` Jahren. -/
 theorem jahre_untergrenze_scharf (k : Nat) :
-    ∃ y < 400, toTag (plusJahre ⟨2000 + y, 1, 1⟩ k) = toTag ⟨2000 + y, 1, 1⟩ + jahreUntergrenzeAlle k := by
+    ∃ y < 400, toTag (plusJahre ⟨1600 + y, 1, 1⟩ k) = toTag ⟨1600 + y, 1, 1⟩ + jahreUntergrenzeAlle k := by
   obtain ⟨y, hy400, hy⟩ := schalttageMin_erreicht k
   refine ⟨y, hy400, ?_⟩
   rw [jahre_laenge_jaenner]

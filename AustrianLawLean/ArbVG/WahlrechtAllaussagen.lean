@@ -16,7 +16,7 @@ Aussagen für **alle** Eingaben:
   für Betriebe von 5 bis 100 Arbeitnehmern: `wahlvorschlag_iff` (gültig genau dann, wenn mindestens so viele Nicht-Wahlwerber unterschrieben haben, wie Mitglieder zu wählen sind, und alle
   Unterschriften zusammen die doppelte Mitgliederzahl erreichen), `wahlvorschlag_wahlwerber_allein`, `wahlvorschlag_wahlwerber_deckel`,
   `wahlvorschlag_mono`.
-* **Sechs Monate (§ 53 Abs 1 Z 2, Lesart des Moduls `ArbVG.Wahlrecht`; alle Sätze für gültige Daten ab dem Jahr 2000):** `sechsMonate_iff_tage` (Tageszahlen), `sechsMonate_mono_ausschreibung`,
+* **Sechs Monate (§ 53 Abs 1 Z 2, Lesart des Moduls `ArbVG.Wahlrecht`; alle Sätze für gültige Daten ab dem Jahr 1600):** `sechsMonate_iff_tage` (Tageszahlen), `sechsMonate_mono_ausschreibung`,
   `sechsMonate_mono_beginn`, `sechsMonate_unter_181`, `sechsMonate_ab_184`; die Schranken 181 und 184 Tage folgen aus `Grundlagen.Datum.monate_laenge`,
   sind dort für sechs Monate scharf (`Grundlagen.Datum.monate_untergrenze_erreicht`, `Grundlagen.Datum.monate_obergrenze_erreicht`).
 * **Wählbarkeit (§ 53 Abs 1 und Abs 3):** `wahlbar_unter_achtzehn`, `wahlbar_ausgeschlossen`, `wahlbar_kein_arbeitnehmer`, `wahlbar_arbeitnehmer_offen_nie_ja`.
@@ -174,20 +174,20 @@ theorem jahr_plusMonate (d : Datum) (n : Nat) : d.jahr ≤ (Datum.plusMonate d n
   simp only [Datum.plusMonate]
   omega
 
-/-- **Satz (§ 53 Abs 1 Z 2, in Tageszahlen):** Für gültige Daten ab 2000 ist ein Kandidat seit sechs Monaten beschäftigt (im Sinn des Moduls
+/-- **Satz (§ 53 Abs 1 Z 2, in Tageszahlen):** Für gültige Daten ab 1600 ist ein Kandidat seit sechs Monaten beschäftigt (im Sinn des Moduls
 `ArbVG.Wahlrecht`) genau dann, wenn die Tageszahl des Tages sechs Monate nach Beginn (Klemmregel) nicht nach der Tageszahl der Ausschreibung liegt. -/
 theorem sechsMonate_iff_tage (k : Kandidat) (h1 : k.beschaeftigtSeit.gueltig = true) (h2 : k.ausschreibung.gueltig = true)
-    (h3 : 2000 ≤ k.beschaeftigtSeit.jahr) (h4 : 2000 ≤ k.ausschreibung.jahr) :
+    (h3 : 1600 ≤ k.beschaeftigtSeit.jahr) (h4 : 1600 ≤ k.ausschreibung.jahr) :
     sechsMonateBeschaeftigt k = true ↔
       Datum.toTag (k.beschaeftigtSeit.plusMonate 6) ≤ Datum.toTag k.ausschreibung := by
   unfold sechsMonateBeschaeftigt
   exact AustrianLawLean.Grundlagen.Pflichtschablone.Pflicht.le_iff_toTag _ _ (Datum.plusMonate_klemmt _ _ h1).1 h2 (by have := jahr_plusMonate k.beschaeftigtSeit 6; omega) h4
 
 /-- **Satz (kürzer als 181 Tage reicht nie):** Liegt die Ausschreibung weniger als 181 Tage nach Beginn der Beschäftigung, ist die Sechsmonatsfrist
-(Lesart des Moduls `ArbVG.Wahlrecht`) nie erfüllt, für jedes gültige Datum ab 2000. Genau 181 Tage liegen etwa zwischen einem Beginn am 31. Jänner und
+(Lesart des Moduls `ArbVG.Wahlrecht`) nie erfüllt, für jedes gültige Datum ab 1600. Genau 181 Tage liegen etwa zwischen einem Beginn am 31. Jänner und
 einer Ausschreibung am 31. Juli eines Gemeinjahres (`Grundlagen.Datum.monate_untergrenze_erreicht`). -/
 theorem sechsMonate_unter_181 (k : Kandidat) (h1 : k.beschaeftigtSeit.gueltig = true) (h2 : k.ausschreibung.gueltig = true)
-    (h3 : 2000 ≤ k.beschaeftigtSeit.jahr) (h4 : 2000 ≤ k.ausschreibung.jahr)
+    (h3 : 1600 ≤ k.beschaeftigtSeit.jahr) (h4 : 1600 ≤ k.ausschreibung.jahr)
     (h : Datum.toTag k.ausschreibung < Datum.toTag k.beschaeftigtSeit + 181) : sechsMonateBeschaeftigt k = false := by
   have hl := (Datum.monate_laenge k.beschaeftigtSeit 6 h1 h3).1
   have hu : Datum.monateUntergrenze 6 = 181 := by decide
@@ -198,29 +198,29 @@ theorem sechsMonate_unter_181 (k : Kandidat) (h1 : k.beschaeftigtSeit.gueltig = 
     omega
 
 /-- **Satz (184 Tage genügen immer):** Liegt die Ausschreibung mindestens 184 Tage nach Beginn der Beschäftigung, ist die Sechsmonatsfrist (Lesart) erfüllt,
-für jedes gültige Datum ab 2000. 184 Tage braucht es etwa bei einem Beginn am 1. März (Ausschreibung 1. September, `Grundlagen.Datum.monate_obergrenze_erreicht`). -/
+für jedes gültige Datum ab 1600. 184 Tage braucht es etwa bei einem Beginn am 1. März (Ausschreibung 1. September, `Grundlagen.Datum.monate_obergrenze_erreicht`). -/
 theorem sechsMonate_ab_184 (k : Kandidat) (h1 : k.beschaeftigtSeit.gueltig = true) (h2 : k.ausschreibung.gueltig = true)
-    (h3 : 2000 ≤ k.beschaeftigtSeit.jahr) (h4 : 2000 ≤ k.ausschreibung.jahr)
+    (h3 : 1600 ≤ k.beschaeftigtSeit.jahr) (h4 : 1600 ≤ k.ausschreibung.jahr)
     (h : Datum.toTag k.beschaeftigtSeit + 184 ≤ Datum.toTag k.ausschreibung) : sechsMonateBeschaeftigt k = true := by
   have hl := (Datum.monate_laenge k.beschaeftigtSeit 6 h1 h3).2
   have hu : Datum.monateObergrenze 6 = 184 := by decide
   exact (sechsMonate_iff_tage k h1 h2 h3 h4).2 (by omega)
 
 /-- **Satz (spätere Ausschreibung):** Wer bei einer Ausschreibung seit sechs Monaten beschäftigt ist, ist es bei jeder späteren auch (gleicher Beginn,
-gültige Daten ab 2000). -/
+gültige Daten ab 1600). -/
 theorem sechsMonate_mono_ausschreibung (k : Kandidat) (a' : Datum) (h1 : k.beschaeftigtSeit.gueltig = true)
-    (h2 : k.ausschreibung.gueltig = true) (h2' : a'.gueltig = true) (h3 : 2000 ≤ k.beschaeftigtSeit.jahr)
-    (h4 : 2000 ≤ k.ausschreibung.jahr) (h4' : 2000 ≤ a'.jahr) (hle : Datum.le k.ausschreibung a' = true)
+    (h2 : k.ausschreibung.gueltig = true) (h2' : a'.gueltig = true) (h3 : 1600 ≤ k.beschaeftigtSeit.jahr)
+    (h4 : 1600 ≤ k.ausschreibung.jahr) (h4' : 1600 ≤ a'.jahr) (hle : Datum.le k.ausschreibung a' = true)
     (h : sechsMonateBeschaeftigt k = true) : sechsMonateBeschaeftigt { k with ausschreibung := a' } = true := by
   have e := (AustrianLawLean.Grundlagen.Pflichtschablone.Pflicht.le_iff_toTag _ _ h2 h2' h4 h4').1 hle
   have := (sechsMonate_iff_tage k h1 h2 h3 h4).1 h
   exact (sechsMonate_iff_tage { k with ausschreibung := a' } h1 h2' h3 h4').2 (by simp only; omega)
 
 /-- **Satz (früherer Beginn):** Wer früher zu arbeiten begonnen hat, hat die sechs Monate bei derselben Ausschreibung nicht später erreicht: Ist der
-Kandidat mit Beginn `b` seit sechs Monaten beschäftigt und liegt `b'` nicht nach `b`, ist er es mit Beginn `b'` auch (gültige Daten ab 2000). -/
+Kandidat mit Beginn `b` seit sechs Monaten beschäftigt und liegt `b'` nicht nach `b`, ist er es mit Beginn `b'` auch (gültige Daten ab 1600). -/
 theorem sechsMonate_mono_beginn (k : Kandidat) (b' : Datum) (h1 : k.beschaeftigtSeit.gueltig = true) (h1' : b'.gueltig = true)
-    (h2 : k.ausschreibung.gueltig = true) (h3' : 2000 ≤ b'.jahr) (h3 : 2000 ≤ k.beschaeftigtSeit.jahr)
-    (h4 : 2000 ≤ k.ausschreibung.jahr) (hle : Datum.le b' k.beschaeftigtSeit = true)
+    (h2 : k.ausschreibung.gueltig = true) (h3' : 1600 ≤ b'.jahr) (h3 : 1600 ≤ k.beschaeftigtSeit.jahr)
+    (h4 : 1600 ≤ k.ausschreibung.jahr) (hle : Datum.le b' k.beschaeftigtSeit = true)
     (h : sechsMonateBeschaeftigt k = true) : sechsMonateBeschaeftigt { k with beschaeftigtSeit := b' } = true := by
   have m := Datum.plusMonate_mono b' k.beschaeftigtSeit 6 h1' h1 h3' hle
   have := (sechsMonate_iff_tage k h1 h2 h3 h4).1 h

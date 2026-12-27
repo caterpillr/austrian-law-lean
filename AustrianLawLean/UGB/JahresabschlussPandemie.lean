@@ -252,8 +252,8 @@ theorem pandemie_kuerzer_als_neun_monate :
       Datum.le (s.plusMonate 9) (offenlegungEnden s).1) = true := by
   decide +kernel
 
-/-- Die verlängerte Offenlegungsfrist ist nie kürzer als die übliche (für die Stichtage, für die § 3a ganz gilt, ab dem Jahr 2000). -/
-theorem pandemie_nie_kuerzer (s : Datum) (hs : s.gueltig = true) (hj : 2000 ≤ s.jahr) (h : regel s = .verlaengert) :
+/-- Die verlängerte Offenlegungsfrist ist nie kürzer als die übliche (für die Stichtage, für die § 3a ganz gilt, ab dem Jahr 1600). -/
+theorem pandemie_nie_kuerzer (s : Datum) (hs : s.gueltig = true) (hj : 1600 ≤ s.jahr) (h : regel s = .verlaengert) :
     (s.plusMonate 9).toTag ≤ (offenlegungEnden s).1.toTag := by
   unfold offenlegungEnden
   rw [h]

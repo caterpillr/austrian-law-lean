@@ -41,7 +41,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil Rechtspre
 * **‚Sind anzuwenden, wenn‘ (Art. 3 Abs 2):** Der Text nennt die Voraussetzung (Schriftsatz nach dem 31. Dezember 2013), aber nicht, dass für frühere Verfahren das alte Recht gilt; das Modell rechnet daher nur ‚besteht‘ oder ‚nicht geregelt‘ (kein Umkehrschluss).
 * **Liste der genannten Bestimmungen (Art. 3 Abs 2):** ‚§ 616 Abs. 1‘ und ‚§ 617 Abs. 8 bis 11‘ nennen Absätze; ohne Absatzangabe steht von den §§ 616 und 617 keiner auf der Liste (`imArt3Abs2Genannt`: `false`); ein Absatz außerhalb der Liste ist nicht erfasst (‚nicht geregelt‘, nicht ‚ausgeschlossen‘).
 * **‚Gerichtsanhängig werden‘ (Art. 5 § 2 aus BGBl. Nr. 70/1985):** Der Tag der Gerichtsanhängigkeit ist Eingabe; ob er mit der Einbringung oder der Zustellung der Klage zusammenfällt, sagt die Bestimmung nicht.
-* **Daten vor dem Jahr 2000:** Die Tageszählung des Moduls `AVG.Fristen` gilt erst ab dem Jahr 2000; für Stichtage davor (1985, 1986) vergleicht das Modul die Daten kalendarisch (`Datum.le`, `Datum.lt`).
+* **Daten vor dem Jahr 2000:** Das Modul rechnet erst ab dem Jahr 2000; für Stichtage davor (1985, 1986) vergleicht das Modul die Daten kalendarisch (`Datum.le`, `Datum.lt`).
 
 ## Befunde
 
@@ -89,7 +89,7 @@ open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 
 /-! ## Stichtage -/
 
-/-- Ob der Tag `t` am oder nach dem Stichtag liegt (‚tritt mit … in Kraft‘: der Stichtag selbst zählt); die Daten vergleicht die kalendarische Ordnung `Datum.le` (die Tageszählung `toTag` gilt erst ab dem Jahr 2000, einzelne Stichtage liegen davor).
+/-- Ob der Tag `t` am oder nach dem Stichtag liegt (‚tritt mit … in Kraft‘: der Stichtag selbst zählt); die Daten vergleicht die kalendarische Ordnung `Datum.le` (einzelne Stichtage liegen vor 2000).
     * Keine Stelle des Gesetzes; Baustein. -/
 def amOderNach (stichtag t : Datum) : Wertung :=
   Wertung.ofBool (Datum.le stichtag t)

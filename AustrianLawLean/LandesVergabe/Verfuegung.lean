@@ -133,7 +133,7 @@ def Land.inkraft : Land → Datum
   | .burgenland => BgldVergRSG.Nachpruefung.inkraft
   | .steiermark => StmkVergRSG.Nachpruefung.inkraft
 
-/-- Ob die Tageszählung für das Datum gilt (`Datum.toTag` zählt ab 2000). Für frühere Tage geben die Funktionen kein Ergebnis. -/
+/-- Ob das Datum gerechnet wird (ab 2000). Für frühere Tage geben die Funktionen kein Ergebnis. -/
 def ab2000 (d : Datum) : Bool := decide (2000 ≤ d.jahr)
 
 /-- Die Handlung des Auftraggebers, deren Untersagung begehrt wird oder die er setzt. -/

@@ -91,7 +91,8 @@ inductive Entgeltart where
   deriving DecidableEq, Repr
 
 /-- Urlaubsentgelt in Cent nach § 6 Abs 2 bis 4 UrlG. Im Ausfallprinzip zählen regelmäßige Überstunden
-    mit, ausnahmsweise geleistete nicht (§ 6 Abs 3: „regelmäßiges Entgelt“). -/
+    mit, ausnahmsweise geleistete nicht (§ 6 Abs 3: „regelmäßiges Entgelt“).
+@key 10008376/p6/abs1, 10008376/p6/abs2, 10008376/p6/abs3/satz1, 10008376/p6/abs3/satz2, 10008376/p6/abs4 -/
 def urlaubsentgelt : Entgeltart → Nat
   | .fix e => e
   | .ausfall g r _ => g + r

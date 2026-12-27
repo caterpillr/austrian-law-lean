@@ -282,7 +282,7 @@ def beispielVollzug : Vollzug := { antritt := ⟨2027, 1, 1⟩, strafzeit := ⟨
 /-- Muster: Strafantritt vor 2000 (im Maßnahmenvollzug möglich). -/
 def beispielVollzugAlt : Vollzug := { antritt := ⟨1999, 12, 31⟩, strafzeit := ⟨480, 0⟩ }
 
-/-- § 166 Z 2 lit a: ohne Strafe nie (Z 1 und 2), die Überführung schon; sonst mit den Grenzen des § 99; vor 2000 keine Tageszählung. -/
+/-- § 166 Z 2 lit a: ohne Strafe nie (Z 1 und 2), die Überführung schon; sonst mit den Grenzen des § 99; vor 2000 keine Rechnung. -/
 theorem stvgUnterbrechungOhneStrafe :
     unterbrechungWieParagraph99 ⟨2028, 1, 1⟩ .forensischOhneStrafe .ja beispielVollzug .angehoerigeAufsuchen false 3 true = some .ausgeschlossen
       ∧ unterbrechungWieParagraph99 ⟨2028, 1, 1⟩ .forensischOhneStrafe .ja beispielVollzug .wirtschaftsbetrieb false 3 true = some .ausgeschlossen

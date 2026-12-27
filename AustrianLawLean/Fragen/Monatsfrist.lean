@@ -7,7 +7,7 @@ Beispielfragen zur Rechnung mit Monats- und Jahresfristen (§ 32 Abs 2 AVG, § 1
 allgemeinen Sätzen über diese Rechnung in `Grundlagen/Datum.lean` und `BAO/Beschwerde.lean`. „Rechnerisch“
 heißt: vor der Verschiebung, wenn das Ende auf einen Samstag, Sonntag, gesetzlichen Feiertag, Karfreitag oder
 24. Dezember fällt (§ 33 Abs 2 AVG, § 108 Abs 3 BAO); nach der Verschiebung kann eine Frist länger sein
-(`frage_verschoben_laenger`). Die Antworten gelten im Modell (siehe Dateikopf der Module), für Daten ab dem Jahr 2000.
+(`frage_verschoben_laenger`). Die Antworten gelten im Modell (siehe Dateikopf der Module), für Daten ab dem Jahr 1600.
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -29,14 +29,14 @@ theorem frage_31_jaenner :
 
 open Grundlagen.Datum in
 /-- **Frage:** Kann eine Frist von einem Monat rechnerisch je kürzer als vier Wochen oder länger als 31 Tage
-    sein, gleich an welchem Tag (ab dem Jahr 2000) sie beginnt?
-    **Antwort:** Nein. Für jedes gültige Datum ab 2000 liegt das rechnerische Ende mindestens 28 und höchstens
+    sein, gleich an welchem Tag (ab dem Jahr 1600) sie beginnt?
+    **Antwort:** Nein. Für jedes gültige Datum ab 1600 liegt das rechnerische Ende mindestens 28 und höchstens
     31 Tage nach dem Beginn; beide Grenzen kommen vor (`monatsfrist_grenzen`: 31. Jänner 2023 und 16. Jänner
     2026). Das gilt für das rechnerische Ende; nach der Verschiebung über freie Tage kann es länger dauern
     (`frage_verschoben_laenger`). -/
-theorem frage_monat_28_bis_31 (d : Grundlagen.Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+theorem frage_monat_28_bis_31 (d : Grundlagen.Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     toTag d + 28 ≤ toTag (plusMonate d 1) ∧ toTag (plusMonate d 1) ≤ toTag d + 31 :=
-  monatsfrist_laenge d hd h2000
+  monatsfrist_laenge d hd h1600
 
 open AVG.Fristen BAO.Beschwerde in
 /-- **Frage:** Am selben Tag werden mir ein Steuerbescheid (Beschwerdefrist ein Monat, § 245 Abs 1 BAO) und der
@@ -80,28 +80,28 @@ theorem frage_29_februar :
 
 open Grundlagen.Datum in
 /-- **Frage:** Kann eine Frist von zwei Monaten rechnerisch kürzer als 59 oder länger als 62 Tage sein, gleich an welchem
-    Tag (ab dem Jahr 2000) sie beginnt?
-    **Antwort:** Nein. Für jedes gültige Datum ab 2000 liegt das rechnerische Ende von zwei Monaten mindestens 59 und
+    Tag (ab dem Jahr 1600) sie beginnt?
+    **Antwort:** Nein. Für jedes gültige Datum ab 1600 liegt das rechnerische Ende von zwei Monaten mindestens 59 und
     höchstens 62 Tage nach dem Beginn (`monate_laenge`); acht Wochen (56 Tage) sind also immer kürzer. Beide Grenzen
     kommen vor: vom 31. Jänner 2026 bis 31. März 2026 sind es 59 Tage (die Frist endet am Tag gleicher Zahl, § 32 Abs 2
     AVG, § 108 Abs 2 BAO, und umfasst den kurzen Februar), vom 1. Juli 2027 bis 1. September 2027 sind es 62 (Juli und
     August).
     Gemeint ist das rechnerische Ende, vor der Verschiebung über freie Tage. -/
-theorem frage_zwei_monate (d : Grundlagen.Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+theorem frage_zwei_monate (d : Grundlagen.Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     (toTag d + 59 ≤ toTag (plusMonate d 2) ∧ toTag (plusMonate d 2) ≤ toTag d + 62) ∧
     toTag (plusMonate ⟨2026, 1, 31⟩ 2) = toTag ⟨2026, 1, 31⟩ + 59 ∧
     toTag (plusMonate ⟨2027, 7, 1⟩ 2) = toTag ⟨2027, 7, 1⟩ + 62 :=
-  ⟨monate_laenge d 2 hd h2000, by decide, by decide⟩
+  ⟨monate_laenge d 2 hd h1600, by decide, by decide⟩
 
 open Grundlagen.Datum in
 /-- **Frage:** Ist eine Frist von sechs Monaten rechnerisch immer mindestens 26 Wochen (182 Tage) lang?
     **Antwort:** Nein. Beginnt sie am 31. Jänner 2026, endet sie am 31. Juli 2026, nach 181 Tagen, einen Tag vor Ablauf
     von 26 Wochen. Allgemein ist eine Frist von sechs Monaten rechnerisch 181 bis 184 Tage lang (`monate_laenge`, für
-    gültige Daten ab 2000); 184 Tage sind es etwa vom 1. März 2027 bis 1. September 2027. -/
-theorem frage_sechs_monate (d : Grundlagen.Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+    gültige Daten ab 1600); 184 Tage sind es etwa vom 1. März 2027 bis 1. September 2027. -/
+theorem frage_sechs_monate (d : Grundlagen.Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     (toTag d + 181 ≤ toTag (plusMonate d 6) ∧ toTag (plusMonate d 6) ≤ toTag d + 184) ∧
     plusMonate ⟨2026, 1, 31⟩ 6 = ⟨2026, 7, 31⟩ ∧ toTag (plusMonate ⟨2026, 1, 31⟩ 6) = toTag ⟨2026, 1, 31⟩ + 181 ∧
     toTag (plusMonate ⟨2027, 3, 1⟩ 6) = toTag ⟨2027, 3, 1⟩ + 184 :=
-  ⟨monate_laenge d 6 hd h2000, by decide, by decide, by decide⟩
+  ⟨monate_laenge d 6 hd h1600, by decide, by decide, by decide⟩
 
 end AustrianLawLean.Fragen.Monatsfrist

@@ -5,7 +5,7 @@ import AustrianLawLean.UStG.Sonderregelungen
 
 Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, Umsatzsteuergesetz 1994 (UStG 1994, Gesetzesnummer `10004873`): § 25a (`NOR40218718`), § 25b (`NOR40246176`), § 26a (`NOR40278069`). Dieselbe Fassung wie `UStG.Sonderregelungen`; neu gelesen wurde nichts, die Zitate sind aus dessen Kopf übernommen.
 
-`UStG.Sonderregelungen` prüft die Fristen und Zeiträume der drei Sonderregelungen an einzelnen Tagen (die Beispiele dort stehen im Jahr 2026 und 2027). Dieses Modul beweist sie für **jedes** Jahr ab 2000 und jeden Zeitraum: den Abstand der Erklärungsfrist zum Ende des Erklärungszeitraums (Kalendermonat 28 bis 31 Tage, Kalendervierteljahr 30 oder 31 Tage), die Fälligkeit nach § 26a (immer 15 Tage), die Spannweite der Meldefrist (10 bis 40 Tage), den Abstand der beiden Lesarten der Fünfzehn-Tage-Frist (immer genau ein Tag, mit der Bedingung, wann sie auseinandergehen), die Dauer der Sperre (730 oder 731 Tage), die Eigenschaften von `Sonderregelungen.periodenbeginnNach` (Wirkung eines Ausschlusses, Beginn der Sonderregelung) und das Verhältnis der Sperre des Vertreters zu der des Unternehmers. Keine Definition des Moduls `UStG.Sonderregelungen` wird geändert; neu ist nur `Sonderregelungen.beendigungMoeglichB` (die zweite Lesart als Entscheidung, bisher nur als Tag `beendigungsfristLesartB`).
+`UStG.Sonderregelungen` prüft die Fristen und Zeiträume der drei Sonderregelungen an einzelnen Tagen (die Beispiele dort stehen im Jahr 2026 und 2027). Dieses Modul beweist sie für **jedes** Jahr ab 1600 und jeden Zeitraum: den Abstand der Erklärungsfrist zum Ende des Erklärungszeitraums (Kalendermonat 28 bis 31 Tage, Kalendervierteljahr 30 oder 31 Tage), die Fälligkeit nach § 26a (immer 15 Tage), die Spannweite der Meldefrist (10 bis 40 Tage), den Abstand der beiden Lesarten der Fünfzehn-Tage-Frist (immer genau ein Tag, mit der Bedingung, wann sie auseinandergehen), die Dauer der Sperre (730 oder 731 Tage), die Eigenschaften von `Sonderregelungen.periodenbeginnNach` (Wirkung eines Ausschlusses, Beginn der Sonderregelung) und das Verhältnis der Sperre des Vertreters zu der des Unternehmers. Keine Definition des Moduls `UStG.Sonderregelungen` wird geändert; neu ist nur `Sonderregelungen.beendigungMoeglichB` (die zweite Lesart als Entscheidung, bisher nur als Tag `beendigungsfristLesartB`).
 
 Zitate (aus dem Kopf von `UStG.Sonderregelungen` übernommen, dort gegen das RIS geprüft):
 * **§ 25a UStG:**
@@ -45,13 +45,13 @@ Keine eigene Abfrage; für §§ 25a, 25b und 26a UStG ist im RIS unter der Norm 
 
 ## Befunde
 
-* **Erklärungsfrist (`Sonderregelungen.erklaerungsfrist_abstand_monat`, `Sonderregelungen.erklaerungsfrist_abstand_quartal`, `Sonderregelungen.abstand_beispiele`).** Für jedes Jahr ab 2000 liegt die Frist beim Kalendermonat 28 bis 31 Tage, beim Kalendervierteljahr 30 oder 31 Tage nach dem Ende des Erklärungszeitraums; ein Februar als Folgemonat kommt beim Vierteljahr nie vor.
+* **Erklärungsfrist (`Sonderregelungen.erklaerungsfrist_abstand_monat`, `Sonderregelungen.erklaerungsfrist_abstand_quartal`, `Sonderregelungen.abstand_beispiele`).** Für jedes Jahr ab 1600 liegt die Frist beim Kalendermonat 28 bis 31 Tage, beim Kalendervierteljahr 30 oder 31 Tage nach dem Ende des Erklärungszeitraums; ein Februar als Folgemonat kommt beim Vierteljahr nie vor.
 * **Fälligkeit der Einfuhr-Steuer (`Sonderregelungen.faelligkeit26a_abstand`, `Sonderregelungen.faelligkeit26a_frueher`).** Der 15. des Folgemonats liegt immer 15 Tage nach dem Monatsende und im Modell 13 bis 16 Tage vor der Frist nach § 25b (Vergleich der Modellfristen).
 * **Meldefrist (`Sonderregelungen.meldefrist_laenge`).** Sie liegt 10 bis 40 Tage nach dem Ereignis.
 * **Beendigung (`Sonderregelungen.beendigung_gdw`, `Sonderregelungen.beendigung_lesarten_unterschied`).** Nach Lesart A muss die Erklärung mindestens 16, nach Lesart B mindestens 15 Tage vor der Wirkung liegen; die Lesarten unterscheiden sich nur bei genau 15 Tagen.
 * **Sperre und Ausschluss (`Sonderregelungen.sperre_laenge`, `Sonderregelungen.periodenbeginnNach_eigenschaften`, `Sonderregelungen.ausschluss_wirkt_spaeter`, `Sonderregelungen.vertretersperre_eigenschaften`).** Die Sperre dauert 730 oder 731 Tage; ein Ausschluss ohne Änderung des Ortes wirkt nie am Tag der Übermittlung; der letzte gesperrte Tag des Vertreters liegt 0 bis 30 Tage nach dem ersten freien Tag des Unternehmers (der Vertreter ist 1 bis 31 Tage länger gesperrt; Lesarten beider Enden).
 
-**Annahmen:** (1) Jahre ab 2000 (Tageszählung des Moduls `Grundlagen.Datum`), die Beendigungssätze ab 2001. (2) Die Lesarten der Fristen sind die von `UStG.Sonderregelungen` (Fristen ohne Verschiebung auf einen Werktag, Sperre bis zum Tag vor dem Jahrestag). (3) Die Aussagen gelten für die Rechenregeln des Modells, nicht für die Voraussetzungen der Sonderregelungen im Übrigen.
+**Annahmen:** (1) Jahre ab 1600 (Tageszählung des Moduls `Grundlagen.Datum`), die Beendigungssätze ab 2001. (2) Die Lesarten der Fristen sind die von `UStG.Sonderregelungen` (Fristen ohne Verschiebung auf einen Werktag, Sperre bis zum Tag vor dem Jahrestag). (3) Die Aussagen gelten für die Rechenregeln des Modells, nicht für die Voraussetzungen der Sonderregelungen im Übrigen.
 
 ## Mutationstest
 
@@ -73,8 +73,8 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Datum
 
 
-/-- Hilfssatz (für jedes Jahr ab 2000 und jeden Monat): Das Monatsende des Folgemonats liegt so viele Tage nach dem Monatsende, wie der Folgemonat lang ist (31 nach dem Dezember). -/
-theorem folgemonatsletzter_abstand (j m : Nat) (hj : 2000 ≤ j) (h1 : 1 ≤ m) (h2 : m ≤ 12) :
+/-- Hilfssatz (für jedes Jahr ab 1600 und jeden Monat): Das Monatsende des Folgemonats liegt so viele Tage nach dem Monatsende, wie der Folgemonat lang ist (31 nach dem Dezember). -/
+theorem folgemonatsletzter_abstand (j m : Nat) (hj : 1600 ≤ j) (h1 : 1 ≤ m) (h2 : m ≤ 12) :
     toTag (folgemonatsletzter j m) = toTag (monatsletzter j m) +
       (if m = 12 then 31 else tageImMonat j (m + 1)) := by
   by_cases hm : m = 12
@@ -94,8 +94,8 @@ theorem folgemonatsletzter_abstand (j m : Nat) (hj : 2000 ≤ j) (h1 : 1 ≤ m) 
     omega
 
 /-- Hilfssatz zu `Sonderregelungen.erklaerungsfrist_abstand_monat` und `Sonderregelungen.erklaerungsfrist_abstand_quartal`:
-    Abstand der Frist vom Monatsende für jedes Jahr ab 2000 und jeden Monat. -/
-theorem erklaerungsfrist_abstand_monatsende (j m : Nat) (hj : 2000 ≤ j) (h1 : 1 ≤ m) (h2 : m ≤ 12) :
+    Abstand der Frist vom Monatsende für jedes Jahr ab 1600 und jeden Monat. -/
+theorem erklaerungsfrist_abstand_monatsende (j m : Nat) (hj : 1600 ≤ j) (h1 : 1 ≤ m) (h2 : m ≤ 12) :
     toTag (monatsletzter j m) + 28 ≤ toTag (folgemonatsletzter j m) ∧
       toTag (folgemonatsletzter j m) ≤ toTag (monatsletzter j m) + 31 := by
   rw [folgemonatsletzter_abstand j m hj h1 h2]
@@ -104,19 +104,19 @@ theorem erklaerungsfrist_abstand_monatsende (j m : Nat) (hj : 2000 ≤ j) (h1 : 
   · have := tageImMonat_28_31 j (m + 1) (by omega) (by omega)
     simp only [hm, ite_false]; omega
 
-/-- **Abstand der Erklärungsfrist zum Ende des Kalendermonats, für jedes Jahr ab 2000 und jeden Monat:** Die Frist
+/-- **Abstand der Erklärungsfrist zum Ende des Kalendermonats, für jedes Jahr ab 1600 und jeden Monat:** Die Frist
     (letzter Tag des Folgemonats, § 25b Abs 3 Satz 1 und Satz 3) liegt 28 bis 31 Tage nach dem Ende des Erklärungszeitraums,
     so lang wie der Folgemonat. Ausgewiesen: Folgerung aus `Sonderregelungen.folgemonatsletzter_abstand`; beide Grenzen
     werden erreicht (`Sonderregelungen.abstand_beispiele`). -/
-theorem erklaerungsfrist_abstand_monat (j n : Nat) (hj : 2000 ≤ j) (h1 : 1 ≤ n) (h2 : n ≤ 12) :
+theorem erklaerungsfrist_abstand_monat (j n : Nat) (hj : 1600 ≤ j) (h1 : 1 ≤ n) (h2 : n ≤ 12) :
     toTag (periodenende .monat j n) + 28 ≤ toTag (erklaerungsfrist .monat j n) ∧
       toTag (erklaerungsfrist .monat j n) ≤ toTag (periodenende .monat j n) + 31 :=
   erklaerungsfrist_abstand_monatsende j n hj h1 h2
 
-/-- **Abstand der Erklärungsfrist zum Ende des Kalendervierteljahres, für jedes Jahr ab 2000 und jedes Vierteljahr:** Die
+/-- **Abstand der Erklärungsfrist zum Ende des Kalendervierteljahres, für jedes Jahr ab 1600 und jedes Vierteljahr:** Die
     Frist (§ 25a Abs 3 Satz 1 und Satz 4) liegt 30 oder 31 Tage nach dem Ende des Vierteljahres (der Folgemonat ist April,
     Juli, Oktober oder Jänner, nie ein Februar); beide Grenzen werden erreicht (`Sonderregelungen.abstand_beispiele`). -/
-theorem erklaerungsfrist_abstand_quartal (j n : Nat) (hj : 2000 ≤ j) (h1 : 1 ≤ n) (h2 : n ≤ 4) :
+theorem erklaerungsfrist_abstand_quartal (j n : Nat) (hj : 1600 ≤ j) (h1 : 1 ≤ n) (h2 : n ≤ 4) :
     toTag (periodenende .quartal j n) + 30 ≤ toTag (erklaerungsfrist .quartal j n) ∧
       toTag (erklaerungsfrist .quartal j n) ≤ toTag (periodenende .quartal j n) + 31 := by
   simp only [erklaerungsfrist, periodenende]
@@ -130,8 +130,8 @@ theorem erklaerungsfrist_abstand_quartal (j n : Nat) (hj : 2000 ≤ j) (h1 : 1 �
   · show toTag (monatsletzter j 12) + 30 ≤ toTag (folgemonatsletzter j 12) ∧ toTag (folgemonatsletzter j 12) ≤ toTag (monatsletzter j 12) + 31
     rw [folgemonatsletzter_abstand j 12 hj (by omega) (by omega)]; simp
 
-/-- **Fälligkeit der Einfuhr-Steuer nach § 26a Abs 5 Satz 4, für jedes Jahr ab 2000 und jeden Monat:** Der 15. des Folgemonats liegt genau 15 Tage nach dem Monatsende (unabhängig von der Länge des Monats). -/
-theorem faelligkeit26a_abstand (j m : Nat) (hj : 2000 ≤ j) (h1 : 1 ≤ m) (h2 : m ≤ 12) :
+/-- **Fälligkeit der Einfuhr-Steuer nach § 26a Abs 5 Satz 4, für jedes Jahr ab 1600 und jeden Monat:** Der 15. des Folgemonats liegt genau 15 Tage nach dem Monatsende (unabhängig von der Länge des Monats). -/
+theorem faelligkeit26a_abstand (j m : Nat) (hj : 1600 ≤ j) (h1 : 1 ≤ m) (h2 : m ≤ 12) :
     toTag (faelligkeit26a j m) = toTag (monatsletzter j m) + 15 := by
   by_cases hm : m = 12
   · subst hm
@@ -147,8 +147,8 @@ theorem faelligkeit26a_abstand (j m : Nat) (hj : 2000 ≤ j) (h1 : 1 ≤ m) (h2 
     simp only [faelligkeit26a, monatsletzter, toTag, hm, ite_false]
     omega
 
-/-- **Meldefrist (zehnter Tag des Folgemonats), für jedes gültige Datum ab 2000:** Der Abstand vom Ereignis zur Frist ist die Länge des Monats des Ereignisses, vermindert um den Tag des Ereignisses, plus zehn (Gleichung ohne Subtraktion: `toTag frist + Tag = toTag Ereignis + Monatslänge + 10`). -/
-theorem meldefrist_abstand (e : Datum) (hj : 2000 ≤ e.jahr) (he : e.gueltig = true) :
+/-- **Meldefrist (zehnter Tag des Folgemonats), für jedes gültige Datum ab 1600:** Der Abstand vom Ereignis zur Frist ist die Länge des Monats des Ereignisses, vermindert um den Tag des Ereignisses, plus zehn (Gleichung ohne Subtraktion: `toTag frist + Tag = toTag Ereignis + Monatslänge + 10`). -/
+theorem meldefrist_abstand (e : Datum) (hj : 1600 ≤ e.jahr) (he : e.gueltig = true) :
     toTag (meldefrist e) + e.tag = toTag e + tageImMonat e.jahr e.monat + 10 := by
   obtain ⟨j, m, t⟩ := e
   simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at he
@@ -167,14 +167,14 @@ theorem meldefrist_abstand (e : Datum) (hj : 2000 ≤ e.jahr) (he : e.gueltig = 
     simp only [meldefrist, zehnterFolgemonat, toTag, hm, ite_false]
     omega
 
-/-- `Datum.lt` ist auf gültigen Daten ab 2000 die Ordnung der Tageszahlen (Hilfssatz; gleichlautend in `MSchG.SchutzfristenAllgemein.lt_iff_toTag`, hier nicht importiert). -/
+/-- `Datum.lt` ist auf gültigen Daten ab 1600 die Ordnung der Tageszahlen (Hilfssatz; gleichlautend in `MSchG.SchutzfristenAllgemein.lt_iff_toTag`, hier nicht importiert). -/
 theorem lt_iff_toTag_sonder (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true)
-    (ha2 : 2000 ≤ a.jahr) (hb2 : 2000 ≤ b.jahr) : Datum.lt a b = true ↔ toTag a < toTag b :=
+    (ha2 : 1600 ≤ a.jahr) (hb2 : 1600 ≤ b.jahr) : Datum.lt a b = true ↔ toTag a < toTag b :=
   ⟨Datum.toTag_lt a b ha hb ha2, Datum.lt_of_toTag_lt a b ha hb hb2⟩
 
-/-- `Datum.le` ist auf gültigen Daten ab 2000 die Ordnung der Tageszahlen (Hilfssatz). -/
+/-- `Datum.le` ist auf gültigen Daten ab 1600 die Ordnung der Tageszahlen (Hilfssatz). -/
 theorem le_iff_toTag_sonder (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true)
-    (ha2 : 2000 ≤ a.jahr) (hb2 : 2000 ≤ b.jahr) : Datum.le a b = true ↔ toTag a ≤ toTag b := by
+    (ha2 : 1600 ≤ a.jahr) (hb2 : 1600 ≤ b.jahr) : Datum.le a b = true ↔ toTag a ≤ toTag b := by
   constructor
   · intro h
     have h1 : Datum.lt b a = false := Datum.lt_eq_false_of_le b a h
@@ -199,7 +199,7 @@ theorem le_iff_toTag_sonder (a b : Datum) (ha : a.gueltig = true) (hb : b.guelti
 theorem toTag_vortag_sonder (w : Datum) (hw : w.gueltig = true) (hj : 2001 ≤ w.jahr) :
     toTag (vortag w) + 1 = toTag w ∧ 366 ≤ toTag w := by
   have hm := tageVorJahr_mono 2001 w.jahr (by omega) hj
-  have h2001 : tageVorJahr 2001 = 366 := by decide
+  have h2001 : tageVorJahr 2001 = 146463 := by decide
   obtain ⟨j, m, t⟩ := w
   simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hw
   obtain ⟨⟨⟨a, b⟩, c⟩, d⟩ := hw
@@ -231,9 +231,9 @@ theorem beendigungsfrist_abstand (w : Datum) (hw : w.gueltig = true) (hj : 2001 
   simp only [beendigungsfrist, beendigungsfristLesartB, toTag_ofTag]
   omega
 
-/-- **Wann die Beendigung nach Lesart A möglich ist (für jede Wirkung ab 2001 und jede Erklärung ab 2000):** genau dann, wenn die Wirkung auf den Beginn einer Periode fällt und die Erklärung mindestens 16 Tage vor dem Tag der Wirkung abgegeben wird (Lesart A: die vorangehende Periode läuft mit ihrem letzten Tag ab; § 25a Abs 8 Satz 2 und 3, § 25b Abs 6 Satz 2 und 3). -/
+/-- **Wann die Beendigung nach Lesart A möglich ist (für jede Wirkung ab 2001 und jede Erklärung ab 1600):** genau dann, wenn die Wirkung auf den Beginn einer Periode fällt und die Erklärung mindestens 16 Tage vor dem Tag der Wirkung abgegeben wird (Lesart A: die vorangehende Periode läuft mit ihrem letzten Tag ab; § 25a Abs 8 Satz 2 und 3, § 25b Abs 6 Satz 2 und 3). -/
 theorem beendigung_gdw (p : Periode) (w e : Datum) (hw : w.gueltig = true) (hj : 2001 ≤ w.jahr)
-    (he : e.gueltig = true) (hej : 2000 ≤ e.jahr) :
+    (he : e.gueltig = true) (hej : 1600 ≤ e.jahr) :
     beendigungMoeglich p w e = true ↔ istPeriodenbeginn p w = true ∧ toTag e + 16 ≤ toTag w := by
   have ha := (beendigungsfrist_abstand w hw hj).1
   have hb := ofTag_spec (toTag (vortag w) - 15)
@@ -249,7 +249,7 @@ def beendigungMoeglichB (p : Periode) (wirkung erklaerung : Datum) : Bool :=
 
 /-- Wann die Beendigung nach Lesart B möglich ist: wenn die Wirkung auf einen Periodenbeginn fällt und die Erklärung mindestens 15 Tage vor dem Tag der Wirkung abgegeben wird. -/
 theorem beendigung_lesarten_gdw (p : Periode) (w e : Datum) (hw : w.gueltig = true) (hj : 2001 ≤ w.jahr)
-    (he : e.gueltig = true) (hej : 2000 ≤ e.jahr) :
+    (he : e.gueltig = true) (hej : 1600 ≤ e.jahr) :
     beendigungMoeglichB p w e = true ↔ istPeriodenbeginn p w = true ∧ toTag e + 15 ≤ toTag w := by
   have ha := (beendigungsfrist_abstand w hw hj).2
   have hb := ofTag_spec (toTag w - 15)
@@ -261,7 +261,7 @@ theorem beendigung_lesarten_gdw (p : Periode) (w e : Datum) (hw : w.gueltig = tr
 
 /-- **Wo die Lesarten auseinandergehen, für jede Wirkung und jede Erklärung:** Was nach Lesart A möglich ist, ist es auch nach Lesart B; nach Lesart B allein (und nicht nach A) ist die Beendigung genau dann möglich, wenn die Wirkung auf einen Periodenbeginn fällt und die Erklärung genau 15 Tage vor dem Tag der Wirkung abgegeben wird. Der Unterschied ist also genau ein Tag (`Sonderregelungen.lesarten_beendigung_ein_tag` zeigt ihn nur für den 1. 1. 2027). -/
 theorem beendigung_lesarten_unterschied (p : Periode) (w e : Datum) (hw : w.gueltig = true) (hj : 2001 ≤ w.jahr)
-    (he : e.gueltig = true) (hej : 2000 ≤ e.jahr) :
+    (he : e.gueltig = true) (hej : 1600 ≤ e.jahr) :
     (beendigungMoeglich p w e = true → beendigungMoeglichB p w e = true) ∧
     (beendigungMoeglichB p w e = true ∧ beendigungMoeglich p w e = false ↔
       istPeriodenbeginn p w = true ∧ toTag e + 15 = toTag w) := by
@@ -289,22 +289,22 @@ theorem beendigung_lesarten_unterschied (p : Periode) (w e : Datum) (hw : w.guel
       rintro ⟨_, c⟩
       omega
 
-/-- Hilfssatz: Eine Frist von `m` Monaten ab einem gültigen Datum ab 2000 endet an einem gültigen Datum ab 2000. -/
-theorem plusMonate_ok_sonder (b : Datum) (m : Nat) (hb : b.gueltig = true) (h2 : 2000 ≤ b.jahr) :
-    (plusMonate b m).gueltig = true ∧ 2000 ≤ (plusMonate b m).jahr :=
+/-- Hilfssatz: Eine Frist von `m` Monaten ab einem gültigen Datum ab 1600 endet an einem gültigen Datum ab 1600. -/
+theorem plusMonate_ok_sonder (b : Datum) (m : Nat) (hb : b.gueltig = true) (h2 : 1600 ≤ b.jahr) :
+    (plusMonate b m).gueltig = true ∧ 1600 ≤ (plusMonate b m).jahr :=
   ⟨(plusMonate_klemmt b m hb).1, by simp only [plusMonate]; omega⟩
 
-/-- Die Sperre (`Sonderregelungen.gesperrt`) gilt genau, solange die Tageszahl des Tages vor der Tageszahl des zweiten Jahrestags (`plusJahre _ 2`, Klemmregel) liegt (für gültige Daten ab 2000; ausgewiesen: Übersetzung von `Datum.lt` in Tageszahlen). 
+/-- Die Sperre (`Sonderregelungen.gesperrt`) gilt genau, solange die Tageszahl des Tages vor der Tageszahl des zweiten Jahrestags (`plusJahre _ 2`, Klemmregel) liegt (für gültige Daten ab 1600; ausgewiesen: Übersetzung von `Datum.lt` in Tageszahlen). 
     **Ohne Untergrenze:** `gesperrt` gibt auch für Tage vor der Wirksamkeit `true`, obwohl der Text ‚zwei Jahre ab Wirksamkeit‘ sagt; `sperre_laenge` betrachtet erst die Tage ab der Wirksamkeit. -/
-theorem gesperrt_gdw (w h : Datum) (hw : w.gueltig = true) (hwj : 2000 ≤ w.jahr)
-    (hh : h.gueltig = true) (hhj : 2000 ≤ h.jahr) :
+theorem gesperrt_gdw (w h : Datum) (hw : w.gueltig = true) (hwj : 1600 ≤ w.jahr)
+    (hh : h.gueltig = true) (hhj : 1600 ≤ h.jahr) :
     gesperrt w h = true ↔ toTag h < toTag (plusJahre w 2) := by
   obtain ⟨g, j⟩ := plusMonate_ok_sonder w 24 hw hwj
   exact lt_iff_toTag_sonder h _ hh g hhj j
 
-/-- **Dauer der Sperre in Tagen, für jede Wirksamkeit ab 2000 und jeden Tag ab der Wirksamkeit:** Die Sperre von zwei Jahren (§ 25a Abs 10 Satz 1, § 25b Abs 8 Z 1 Satz 1) dauert 730 oder 731 Tage (Schranken aus `Datum.zwei_jahre_laenge`): Vor Ablauf von 730 Tagen ist der Unternehmer gesperrt, ab 731 Tagen nicht mehr; dazwischen hängt es vom Beginn ab (31. 1. 2026 ergibt 730, 1. 3. 2027 ergibt 731; welche Beginne welche Länge haben, ist nicht bewiesen). Annahme zum Ende der Sperre: Kopf von `Sonderregelungen.gesperrt`. -/
-theorem sperre_laenge (w h : Datum) (hw : w.gueltig = true) (hwj : 2000 ≤ w.jahr)
-    (hh : h.gueltig = true) (hhj : 2000 ≤ h.jahr) :
+/-- **Dauer der Sperre in Tagen, für jede Wirksamkeit ab 1600 und jeden Tag ab der Wirksamkeit:** Die Sperre von zwei Jahren (§ 25a Abs 10 Satz 1, § 25b Abs 8 Z 1 Satz 1) dauert 730 oder 731 Tage (Schranken aus `Datum.zwei_jahre_laenge`): Vor Ablauf von 730 Tagen ist der Unternehmer gesperrt, ab 731 Tagen nicht mehr; dazwischen hängt es vom Beginn ab (31. 1. 2026 ergibt 730, 1. 3. 2027 ergibt 731; welche Beginne welche Länge haben, ist nicht bewiesen). Annahme zum Ende der Sperre: Kopf von `Sonderregelungen.gesperrt`. -/
+theorem sperre_laenge (w h : Datum) (hw : w.gueltig = true) (hwj : 1600 ≤ w.jahr)
+    (hh : h.gueltig = true) (hhj : 1600 ≤ h.jahr) :
     (toTag w ≤ toTag h → toTag h < toTag w + 730 → gesperrt w h = true) ∧ (toTag w + 731 ≤ toTag h → gesperrt w h = false) := by
   have hz := zwei_jahre_laenge w hw hwj
   have hg := gesperrt_gdw w h hw hwj hh hhj
@@ -380,7 +380,7 @@ theorem plusJahre_zwei (w : Datum) (hw : w.gueltig = true) :
 /-- **Die Sperre des Vertreters gegen die des Unternehmers, für jede Wirksamkeit:** Die Sperre des Vertreters (`Sonderregelungen.vertreterGesperrtBis`, § 25b Abs 8 Z 2: bis zum Ende des Monats, zwei Jahre später; Lesart: das Ende ist der letzte gesperrte Tag) endet an einem gültigen Datum, das nicht vor dem zweiten Jahrestag (`plusJahre _ 2`) liegt, höchstens 30 Tage danach. Der zweite Jahrestag ist der erste freie Tag des Unternehmers (`Sonderregelungen.gesperrt`, Annahme: Ende am Tag davor); der Vertreter ist also an diesem Tag noch gesperrt und insgesamt 1 bis 31 Tage länger als der Unternehmer bei gleicher Wirksamkeit. Der Vergleich hängt an den Lesarten beider Enden. -/
 theorem vertretersperre_eigenschaften (w : Datum) (hw : w.gueltig = true) :
     (vertreterGesperrtBis w).gueltig = true ∧ Datum.le (plusJahre w 2) (vertreterGesperrtBis w) = true ∧
-      (2000 ≤ w.jahr → toTag (plusJahre w 2) ≤ toTag (vertreterGesperrtBis w) ∧
+      (1600 ≤ w.jahr → toTag (plusJahre w 2) ≤ toTag (vertreterGesperrtBis w) ∧
         toTag (vertreterGesperrtBis w) ≤ toTag (plusJahre w 2) + 30) := by
   have hz := plusJahre_zwei w hw
   have hw' := hw
@@ -424,10 +424,10 @@ theorem ausschluss_wirkt_spaeter (u : Datum) (hu : u.gueltig = true) :
       · simp [folgetag, h3, h4, Datum.lt]
       · simp [folgetag, h3, h4, Datum.lt]
 
-/-- **Meldefrist, für jedes gültige Datum ab 2000:** Die Frist (zehnter Tag des Folgemonats, § 25a Abs 11, § 25b Abs 9) liegt
+/-- **Meldefrist, für jedes gültige Datum ab 1600:** Die Frist (zehnter Tag des Folgemonats, § 25a Abs 11, § 25b Abs 9) liegt
     mindestens 10 und höchstens 40 Tage nach dem Ereignis: 10 Tage bei einem Ereignis am letzten Tag eines Monats, 40 Tage
     bei einem Ereignis am Ersten eines 31-tägigen Monats (`Sonderregelungen.meldefrist_abstand_beispiele`). -/
-theorem meldefrist_laenge (e : Datum) (hj : 2000 ≤ e.jahr) (he : e.gueltig = true) :
+theorem meldefrist_laenge (e : Datum) (hj : 1600 ≤ e.jahr) (he : e.gueltig = true) :
     toTag e + 10 ≤ toTag (meldefrist e) ∧ toTag (meldefrist e) ≤ toTag e + 40 := by
   have h := meldefrist_abstand e hj he
   have h31 := tageImMonat_28_31 e.jahr e.monat (by simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at he; omega)
@@ -436,10 +436,10 @@ theorem meldefrist_laenge (e : Datum) (hj : 2000 ≤ e.jahr) (he : e.gueltig = t
     simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at he; omega
   omega
 
-/-- **Die Fälligkeit nach § 26a Abs 5 Satz 4 liegt vor der Erklärungsfrist nach § 25b Abs 3 Satz 1, für jedes Jahr ab 2000 und jeden
+/-- **Die Fälligkeit nach § 26a Abs 5 Satz 4 liegt vor der Erklärungsfrist nach § 25b Abs 3 Satz 1, für jedes Jahr ab 1600 und jeden
     Monat:** Der 15. des Folgemonats liegt 13 bis 16 Tage vor dem letzten Tag des Folgemonats (Vergleich der beiden Modellfristen für denselben
     Monat, keine Aussage des Gesetzes; die Fälligkeit der Steuer nach § 25b Abs 13 ist nicht verglichen). -/
-theorem faelligkeit26a_frueher (j n : Nat) (hj : 2000 ≤ j) (h1 : 1 ≤ n) (h2 : n ≤ 12) :
+theorem faelligkeit26a_frueher (j n : Nat) (hj : 1600 ≤ j) (h1 : 1 ≤ n) (h2 : n ≤ 12) :
     toTag (faelligkeit26a j n) + 13 ≤ toTag (erklaerungsfrist .monat j n) ∧
       toTag (erklaerungsfrist .monat j n) ≤ toTag (faelligkeit26a j n) + 16 := by
   have a := faelligkeit26a_abstand j n hj h1 h2

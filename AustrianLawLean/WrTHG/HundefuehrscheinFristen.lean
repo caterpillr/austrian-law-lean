@@ -199,8 +199,8 @@ theorem halterfrist_ohne_antwort :
 
 /-- Das Datum sechs Monate nach einem gültigen Datum ist gültig und liegt nicht vor 2000, wenn das Ausgangsdatum es nicht tut
     (Hilfssatz). -/
-theorem plusMonate_gueltig_2000 (d : Datum) (n : Nat) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
-    (d.plusMonate n).gueltig = true ∧ 2000 ≤ (d.plusMonate n).jahr :=
+theorem plusMonate_gueltig_2000 (d : Datum) (n : Nat) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
+    (d.plusMonate n).gueltig = true ∧ 1600 ≤ (d.plusMonate n).jahr :=
   ⟨(Datum.plusMonate_klemmt d n hd).1, by simp only [Datum.plusMonate]; omega⟩
 
 /-- Zwei Daten, die je nicht nach dem anderen liegen, sind gleich (für beliebige Werte; Hilfssatz). -/
@@ -240,9 +240,9 @@ theorem gleich_wenn_schon_sechs_monate (geb aufnahme : Datum) (h : Datum.le (sec
   simp only [halterFristEnde, halterFristEndeAbAufnahme, (beginn_spaeteres geb aufnahme).1 h]
 
 /-- **Befund: Die Frist nach der Lesart des Verwaltungsgerichts endet nie früher als drei Monate nach der Aufnahme.** Für jedes gültige
-    Geburtsdatum und jeden gültigen Tag der Aufnahme ab 2000 (in Tageszahlen). -/
+    Geburtsdatum und jeden gültigen Tag der Aufnahme ab 1600 (in Tageszahlen). -/
 theorem frist_nie_frueher_als_ab_aufnahme (geb aufnahme : Datum) (hg : geb.gueltig = true) (ha : aufnahme.gueltig = true)
-    (ha2 : 2000 ≤ aufnahme.jahr) :
+    (ha2 : 1600 ≤ aufnahme.jahr) :
     Datum.toTag (halterFristEndeAbAufnahme aufnahme) ≤ Datum.toTag (halterFristEnde geb aufnahme) := by
   have hb : (beginn geb aufnahme).gueltig = true := by
     simp only [beginn, spaeteres]
@@ -252,12 +252,12 @@ theorem frist_nie_frueher_als_ab_aufnahme (geb aufnahme : Datum) (hg : geb.guelt
   exact Datum.plusMonate_mono _ _ 3 ha hb ha2 (aufnahme_le_beginn geb aufnahme)
 
 /-- **Befund: Die Dreimonatsfrist ist 89 bis 92 Tage lang**, gerechnet ab ihrem Beginn, für jedes gültige Geburtsdatum und jeden gültigen
-    Tag der Aufnahme, beide ab 2000 (aus `Grundlagen.Datum.monate_laenge` mit drei Monaten). -/
-theorem halterfrist_laenge (geb aufnahme : Datum) (hg : geb.gueltig = true) (hg2 : 2000 ≤ geb.jahr)
-    (ha : aufnahme.gueltig = true) (ha2 : 2000 ≤ aufnahme.jahr) :
+    Tag der Aufnahme, beide ab 1600 (aus `Grundlagen.Datum.monate_laenge` mit drei Monaten). -/
+theorem halterfrist_laenge (geb aufnahme : Datum) (hg : geb.gueltig = true) (hg2 : 1600 ≤ geb.jahr)
+    (ha : aufnahme.gueltig = true) (ha2 : 1600 ≤ aufnahme.jahr) :
     Datum.toTag (beginn geb aufnahme) + 89 ≤ Datum.toTag (halterFristEnde geb aufnahme) ∧
     Datum.toTag (halterFristEnde geb aufnahme) ≤ Datum.toTag (beginn geb aufnahme) + 92 := by
-  have hb : (beginn geb aufnahme).gueltig = true ∧ 2000 ≤ (beginn geb aufnahme).jahr := by
+  have hb : (beginn geb aufnahme).gueltig = true ∧ 1600 ≤ (beginn geb aufnahme).jahr := by
     simp only [beginn, spaeteres]
     split
     · exact plusMonate_gueltig_2000 geb 6 hg hg2
@@ -332,13 +332,13 @@ def imFenster (erste : Datum) (beginnMonate : Nat) (w : Datum) : Option Grundlag
 
 /-- **Satz: Das Fenster ist nie leer**, solange die Auflage nicht über 24 Monate hinausgeht: Für jeden gültigen Tag der ersten Prüfung ab
     2000 und jede Zahl `beginnMonate ≤ 24` liegt der Beginn nicht nach dem Ende (aus `Grundlagen.Datum.plusMonate_mono_monate`). -/
-theorem fenster_nie_leer (erste : Datum) (beginnMonate : Nat) (he : erste.gueltig = true) (he2 : 2000 ≤ erste.jahr)
+theorem fenster_nie_leer (erste : Datum) (beginnMonate : Nat) (he : erste.gueltig = true) (he2 : 1600 ≤ erste.jahr)
     (hm : beginnMonate ≤ 24) :
     Datum.toTag (fensterBeginn erste beginnMonate) ≤ Datum.toTag (fensterEnde erste) :=
   Datum.plusMonate_mono_monate erste beginnMonate 24 he he2 hm
 
-/-- Eine verkürzende Auflage lässt das Fenster nie später beginnen (für jeden gültigen Tag der ersten Prüfung ab 2000). -/
-theorem fenster_auflage_verkuerzt (erste : Datum) (m m' : Nat) (he : erste.gueltig = true) (he2 : 2000 ≤ erste.jahr)
+/-- Eine verkürzende Auflage lässt das Fenster nie später beginnen (für jeden gültigen Tag der ersten Prüfung ab 1600). -/
+theorem fenster_auflage_verkuerzt (erste : Datum) (m m' : Nat) (he : erste.gueltig = true) (he2 : 1600 ≤ erste.jahr)
     (h : m ≤ m') : Datum.toTag (fensterBeginn erste m) ≤ Datum.toTag (fensterBeginn erste m') :=
   Datum.plusMonate_mono_monate erste m m' he he2 h
 
@@ -351,11 +351,11 @@ example : fensterBeginn ⟨2026, 5, 31⟩ 18 = ⟨2027, 11, 30⟩ ∧
   ⟨by decide, fenster_auflage_verkuerzt _ _ _ (by decide) (by decide) (by decide),
     fenster_nie_leer _ _ (by decide) (by decide) (by decide)⟩
 
-/-- **Befund: Das Wiederholungsfenster ist 89 bis 92 Tage lang.** Für jeden gültigen Tag der ersten positiven Prüfung ab 2000 liegt das Ende
+/-- **Befund: Das Wiederholungsfenster ist 89 bis 92 Tage lang.** Für jeden gültigen Tag der ersten positiven Prüfung ab 1600 liegt das Ende
     (24 Monate) mindestens 89 und höchstens 92 Tage nach dem Beginn (21 Monate). Das Fenster ist kein Dreimonatszeitraum ab seinem Beginn,
     weil beide Enden von der ersten Prüfung aus gerechnet und einzeln geklemmt werden (31. Mai 2026: Beginn 29. Februar 2028, Ende
     31. Mai 2028). Der Beweis geht die zwölf Monate der ersten Prüfung durch, mit und ohne Schaltjahr in den beiden Folgejahren. -/
-theorem fenster_laenge (erste : Datum) (he : erste.gueltig = true) (he2 : 2000 ≤ erste.jahr) :
+theorem fenster_laenge (erste : Datum) (he : erste.gueltig = true) (he2 : 1600 ≤ erste.jahr) :
     Datum.toTag (fensterBeginn erste 21) + 89 ≤ Datum.toTag (fensterEnde erste) ∧
     Datum.toTag (fensterEnde erste) ≤ Datum.toTag (fensterBeginn erste 21) + 92 := by
   obtain ⟨j, m, t⟩ := erste
@@ -435,8 +435,8 @@ theorem wiederholung_sonntag :
     wiederholungRechtzeitig true ⟨2024, 2, 7⟩ ⟨2024, 3, 1⟩ = none := by
   decide +kernel
 
-/-- **Befund (§ 5a Abs 8a): Der Verwahrer hat nie mehr Zeit als der Halter**, für jeden gültigen Tag des Nichtbestehens ab 2000. -/
-theorem verwahrer_nie_laenger (d : Datum) (hd : d.gueltig = true) (hd2 : 2000 ≤ d.jahr) :
+/-- **Befund (§ 5a Abs 8a): Der Verwahrer hat nie mehr Zeit als der Halter**, für jeden gültigen Tag des Nichtbestehens ab 1600. -/
+theorem verwahrer_nie_laenger (d : Datum) (hd : d.gueltig = true) (hd2 : 1600 ≤ d.jahr) :
     Datum.toTag (wiederholungBis false d) ≤ Datum.toTag (wiederholungBis true d) :=
   Datum.plusMonate_mono_monate d 3 6 hd hd2 (by decide)
 
@@ -489,11 +489,11 @@ theorem maulkorb_offen_und_weiterer :
     maulkorbFolgeAm ⟨2024, 2, 7⟩ none none ⟨2024, 3, 1⟩ = none := by
   decide +kernel
 
-/-- **Befund (§ 5a Abs 12 Satz 6): „binnen 2 Jahren“ in Tagen.** Für jeden gültigen ersten und zweiten Verstoß ab 2000: Liegt der zweite
+/-- **Befund (§ 5a Abs 12 Satz 6): „binnen 2 Jahren“ in Tagen.** Für jeden gültigen ersten und zweiten Verstoß ab 1600: Liegt der zweite
     nach dem ersten und höchstens 730 Tage danach, ist er „binnen 2 Jahren“; liegt er 732 Tage oder mehr danach, nicht (aus
     `Grundlagen.Datum.zwei_jahre_laenge`). -/
-theorem zweiter_verstoss_tage (erster zweiter : Datum) (he : erster.gueltig = true) (he2 : 2000 ≤ erster.jahr)
-    (hz : zweiter.gueltig = true) (hz2 : 2000 ≤ zweiter.jahr) :
+theorem zweiter_verstoss_tage (erster zweiter : Datum) (he : erster.gueltig = true) (he2 : 1600 ≤ erster.jahr)
+    (hz : zweiter.gueltig = true) (hz2 : 1600 ≤ zweiter.jahr) :
     (Datum.toTag erster < Datum.toTag zweiter → Datum.toTag zweiter ≤ Datum.toTag erster + 730 →
       binnenZweiJahren erster zweiter = true) ∧
     (Datum.toTag erster + 732 ≤ Datum.toTag zweiter → binnenZweiJahren erster zweiter = false) := by

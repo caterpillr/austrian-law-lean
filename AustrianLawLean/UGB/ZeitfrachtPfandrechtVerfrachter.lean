@@ -12,7 +12,7 @@ Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnu
 
 Aus den Übergangsbestimmungen ist nur § 907 Abs 18 herangezogen (Dokumentnummer `NOR40098026`, geltende Fassung).
 
-Fünftes Buch ‚Seehandel‘, Vierter Abschnitt ‚Frachtgeschäft zur Beförderung von Gütern‘, im Anschluss an Zahlung und Zurückbehaltung (§§ 614, 615). §§ 621 bis 624 stehen laut RIS seit 1. 3. 1939 in Kraft (dRGBl. S 219/1897); eine frühere Fassung ist nicht gespeichert. **Vorrang:** Die Hamburger Regeln (BGBl. Nr. 836/1993, für Österreich in Kraft seit 1. 8. 1994) gehen in ihrem Anwendungsbereich (Art. 2) vor. **Geltung:** Es gilt, was im Kopf des Moduls zu den Allgemeinen Vorschriften des Seehandels (Paket 10, §§ 474 bis 480) belegt ist: formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen). Das Modell rechnet nach dem RIS-Text; Daten vor dem 1. 1. 2000 werden nicht gerechnet. Wo der Text schweigt, ist das Ergebnis `offen` (oder kein Wert), nie ‚nein‘.
+Fünftes Buch ‚Seehandel‘, Vierter Abschnitt ‚Frachtgeschäft zur Beförderung von Gütern‘, im Anschluss an Zahlung und Zurückbehaltung (§§ 614, 615). §§ 621 bis 624 stehen laut RIS seit 1. 3. 1939 in Kraft (dRGBl. S 219/1897); eine frühere Fassung ist nicht gespeichert. **Vorrang:** Die Hamburger Regeln (BGBl. Nr. 836/1993, für Österreich in Kraft seit 1. 8. 1994) gehen in ihrem Anwendungsbereich (Art. 2) vor. **Geltung:** Es gilt, was im Kopf des Moduls zu den Allgemeinen Vorschriften des Seehandels (Paket 10, §§ 474 bis 480) belegt ist: formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen). Das Modell rechnet nach dem RIS-Text; Die Tage der Zeitfracht werden ab dem 1. 1. 1600 gezählt, die Frist mit Verschiebung am freien Tag (§ 623 Abs 2) erst ab dem 1. 1. 2000. Wo der Text schweigt, ist das Ergebnis `offen` (oder kein Wert), nie ‚nein‘.
 
 Zitate:
 * **§ 621 UGB:**
@@ -137,20 +137,20 @@ def beginnNachAnzeige (ballast : Bool) (anzeige antritt : Option Datum) : Option
       | none => d
   else anzeige.map fun a => Datum.plusTage a 1
 
-/-- § 622 Abs 1 und 2: Der Beginn der Zeitfracht. Ist Liegegeld oder Überliegezeit bedungen, beginnt sie erst mit dem Tag des Antritts der Reise; sonst gilt Abs 1. Bei einer anderen Abrede gibt das Gesetz keinen Tag (`none`). Ist offen, ob Liegegeld oder Überliegezeit bedungen ist, gilt der Tag nur, wenn beide Lesarten übereinstimmen. Daten vor 2000 werden nicht gerechnet.
+/-- § 622 Abs 1 und 2: Der Beginn der Zeitfracht. Ist Liegegeld oder Überliegezeit bedungen, beginnt sie erst mit dem Tag des Antritts der Reise; sonst gilt Abs 1. Bei einer anderen Abrede gibt das Gesetz keinen Tag (`none`). Ist offen, ob Liegegeld oder Überliegezeit bedungen ist, gilt der Tag nur, wenn beide Lesarten übereinstimmen. Daten vor 1600 werden nicht gerechnet.
     @key p622/abs1, p622/abs2 -/
 def zeitfrachtBeginn (andereAbrede liegegeldOderUeberliegezeitBedungen : Wertung) (ballast : Bool) (anzeige antritt : Option Datum) : Option Datum :=
-  if andereAbrede ≠ .nein ∨ anzeige.any (fun a => a.jahr < 2000) ∨ antritt.any (fun a => a.jahr < 2000) then none
+  if andereAbrede ≠ .nein ∨ anzeige.any (fun a => a.jahr < 1600) ∨ antritt.any (fun a => a.jahr < 1600) then none
   else
     match liegegeldOderUeberliegezeitBedungen with
     | .ja => antritt
     | .nein => beginnNachAnzeige ballast anzeige antritt
     | .offen => if antritt = beginnNachAnzeige ballast anzeige antritt then antritt else none
 
-/-- § 622 Abs 1 bis 3 mit § 637 Abs 2 und § 638 Satz 2: Die Tage der Zeitfracht vom Tag des Beginns bis einschließlich des Tags der vollendeten Löschung, ohne die Tage einer Verfügung von hoher Hand und ohne die Tage einer abgewarteten Ausbesserung. Kein Wert, wenn die Löschung vor dem Beginn endet, ein Datum vor 2000 liegt oder mehr Tage abzuziehen wären, als gezählt werden.
+/-- § 622 Abs 1 bis 3 mit § 637 Abs 2 und § 638 Satz 2: Die Tage der Zeitfracht vom Tag des Beginns bis einschließlich des Tags der vollendeten Löschung, ohne die Tage einer Verfügung von hoher Hand und ohne die Tage einer abgewarteten Ausbesserung. Kein Wert, wenn die Löschung vor dem Beginn endet, ein Datum vor 1600 liegt oder mehr Tage abzuziehen wären, als gezählt werden.
     @key p622/abs3, p637/abs2, p638/t1/satz2 -/
 def zeitfrachtTage (beginn loeschungVollendet : Datum) (tageHoheitlicherVerfuegung tageAusbesserung : Nat) : Option Nat :=
-  if beginn.jahr < 2000 ∨ Datum.lt loeschungVollendet beginn then none
+  if beginn.jahr < 1600 ∨ Datum.lt loeschungVollendet beginn then none
   else
     let n := loeschungVollendet.toTag - beginn.toTag + 1
     if n < tageHoheitlicherVerfuegung + tageAusbesserung then none
@@ -171,7 +171,7 @@ def zeitfrachtFuerZwischenzeit (grund : Verzoegerungsgrund) (ohneVerschuldenDesV
   | .sonstiger => nurJa ohneVerschuldenDesVerfrachters
 
 /-- **Befund (§ 622 Abs 1 und 2):** Ohne andere Abrede und ohne Liegegeld und Überliegezeit gilt Abs 1; mit Liegegeld oder Überliegezeit der Tag des Antritts, ob die Reise in Ballast geht oder nicht. -/
-theorem zeitfrachtbeginn_622 (b : Bool) (a d : Datum) (ha : ¬ a.jahr < 2000) (hd : ¬ d.jahr < 2000) :
+theorem zeitfrachtbeginn_622 (b : Bool) (a d : Datum) (ha : ¬ a.jahr < 1600) (hd : ¬ d.jahr < 1600) :
     zeitfrachtBeginn .nein .ja b (some a) (some d) = some d ∧
     zeitfrachtBeginn .nein .nein false (some a) (some d) = some (Datum.plusTage a 1) ∧
     zeitfrachtBeginn .ja .ja b (some a) (some d) = none ∧ zeitfrachtBeginn .offen .nein b (some a) (some d) = none := by
@@ -187,14 +187,15 @@ theorem zeitfrachtbeginn_622_beispiele :
     zeitfrachtBeginn .nein .nein false none (some ⟨2026, 3, 10⟩) = none ∧
     zeitfrachtBeginn .nein .offen false (some ⟨2026, 3, 9⟩) (some ⟨2026, 3, 10⟩) = some ⟨2026, 3, 10⟩ ∧
     zeitfrachtBeginn .nein .offen false (some ⟨2026, 3, 5⟩) (some ⟨2026, 3, 10⟩) = none ∧
-    zeitfrachtBeginn .nein .ja false (some ⟨1999, 3, 5⟩) (some ⟨2026, 3, 10⟩) = none ∧
+    zeitfrachtBeginn .nein .ja false (some ⟨1999, 3, 5⟩) (some ⟨2026, 3, 10⟩) = some ⟨2026, 3, 10⟩ ∧
+    zeitfrachtBeginn .nein .ja false (some ⟨1599, 3, 5⟩) (some ⟨2026, 3, 10⟩) = none ∧
     zeitfrachtBeginn .nein .offen false none (some ⟨2026, 3, 10⟩) = none := by decide +kernel
 
 theorem zeitfrachttage_beispiele :
     zeitfrachtTage ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ 0 0 = some 1 ∧ zeitfrachtTage ⟨2026, 3, 10⟩ ⟨2026, 3, 19⟩ 0 0 = some 10 ∧
     zeitfrachtTage ⟨2026, 3, 10⟩ ⟨2026, 3, 19⟩ 3 2 = some 5 ∧ zeitfrachtTage ⟨2026, 3, 10⟩ ⟨2026, 3, 19⟩ 6 4 = some 0 ∧
     zeitfrachtTage ⟨2026, 3, 10⟩ ⟨2026, 3, 19⟩ 7 4 = none ∧ zeitfrachtTage ⟨2026, 3, 10⟩ ⟨2026, 3, 9⟩ 0 0 = none ∧
-    zeitfrachtTage ⟨1999, 3, 10⟩ ⟨2026, 3, 9⟩ 0 0 = none ∧ zeitfrachtTage ⟨2000, 1, 1⟩ ⟨2000, 1, 2⟩ 0 0 = some 2 ∧
+    zeitfrachtTage ⟨1599, 3, 10⟩ ⟨2026, 3, 9⟩ 0 0 = none ∧ zeitfrachtTage ⟨1999, 12, 31⟩ ⟨2000, 1, 1⟩ 0 0 = some 2 ∧ zeitfrachtTage ⟨2000, 1, 1⟩ ⟨2000, 1, 2⟩ 0 0 = some 2 ∧
     zeitfrachtFuerZwischenzeit .sonstiger .ja = .ja ∧ zeitfrachtFuerZwischenzeit .sonstiger .nein = .offen ∧
     zeitfrachtFuerZwischenzeit .verfuegungVonHoherHand .ja = .nein ∧ zeitfrachtFuerZwischenzeit .abgewarteteAusbesserung .ja = .nein := by decide +kernel
 
@@ -226,7 +227,7 @@ def pfandrechtVorAblieferung (zurueckbehalten hinterlegt : Wertung) : Wertung :=
 def dreissigTageEnde (beendigung : Datum) : Ende :=
   Fristfunktion.zivilrecht.ende (argKalender .offen) (Datum.plusTage beendigung 30).toTag
 
-/-- § 623 Abs 2 zweiter Halbsatz: Das Pfandrecht dauert nach der Ablieferung fort, sofern es binnen dreißig Tagen nach deren Beendigung gerichtlich geltend gemacht wird und das Gut noch im Besitz des Empfängers ist. Ohne Geltendmachung ist es erloschen, sobald die Frist am `stichtag` abgelaufen ist, und `offen`, solange sie läuft. Daten vor 2000 werden nicht gerechnet.
+/-- § 623 Abs 2 zweiter Halbsatz: Das Pfandrecht dauert nach der Ablieferung fort, sofern es binnen dreißig Tagen nach deren Beendigung gerichtlich geltend gemacht wird und das Gut noch im Besitz des Empfängers ist. Ohne Geltendmachung ist es erloschen, sobald die Frist am `stichtag` abgelaufen ist, und `offen`, solange sie läuft. Daten vor 2000 werden nicht gerechnet: Die Frist rückt am freien Tag, und die Regeln dafür sind für diese Zeit nicht belegt.
     @key p623/abs2 -/
 def pfandrechtNachAblieferung (beendigung stichtag : Datum) (geltendGemachtAm : Option Datum) (gutImBesitzDesEmpfaengers : Wertung) : Wertung :=
   if beendigung.jahr < 2000 ∨ stichtag.jahr < 2000 ∨ geltendGemachtAm.any (fun t => t.jahr < 2000) then .offen

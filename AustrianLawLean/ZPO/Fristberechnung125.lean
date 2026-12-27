@@ -62,7 +62,7 @@ Abfragen `ris.py judikatur "ZPO §125"`, `"ZPO §126"` und `"ZPO §222"` (Justiz
 * **Anwendungsbereich (`hemmung222_notfrist_nur_im_rechtsmittelverfahren`, `hemmung222_ausnahmen`):** Nur Notfristen im Berufungs-, Revisions-, Rekurs- und Revisionsrekursverfahren werden gehemmt, nicht gegen Versäumungs- und Anerkenntnisurteile (Berufung, Revision) und nicht in den Verfahren der Z 1 bis 10.
 * **Erstreckung (`erstreckung222_beispiele`):** Urlaub und ein Antrag binnen einer Woche verwirklichen den Grund, soweit er unverzüglich gestellt wird (Wertung).
 
-**Annahmen:** Zeiten sind ganze Tage (`Tag`: Tageszahl, 0 ist der 1. Jänner 2000). Das Ende einer Frist ist der letzte Tag; die Tage der Hemmung zählen nicht mit. Das Fristende nach der Hemmung rückt nach `Regel.zpo126`. Die Verschiebung des Beginns durch einen Antrag auf Beigebung eines Rechtsanwalts (§ 464 Abs 3, § 73 Abs 2) steht in `Notfristen464`.
+**Annahmen:** Zeiten sind ganze Tage (`Tag`: Tageszahl, `AVG.Fristen.tagNr`, 0 ist der 1. Jänner 1600). Das Ende einer Frist ist der letzte Tag; die Tage der Hemmung zählen nicht mit. Das Fristende nach der Hemmung rückt nach `Regel.zpo126`. Die Verschiebung des Beginns durch einen Antrag auf Beigebung eines Rechtsanwalts (§ 464 Abs 3, § 73 Abs 2) steht in `Notfristen464`.
 
 ## Mutationstest
 

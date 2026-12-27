@@ -290,7 +290,7 @@ theorem rekursfrist123_beispiel :
       rekursRechtzeitig123 (.eigeneZustellung .inland (some ⟨2024, 2, 1⟩)) ⟨2024, 3, 2⟩ false false = .ja ∧
       rekursRechtzeitig123 (.eigeneZustellung .inland (some ⟨2024, 2, 1⟩)) ⟨2024, 3, 4⟩ false false = .ja ∧
       rekursRechtzeitig123 (.eigeneZustellung .inland (some ⟨2024, 2, 1⟩)) ⟨2024, 3, 5⟩ false false = .nein ∧
-      rekursRechtzeitig123 (.eigeneZustellung .inland (some ⟨2024, 2, 1⟩)) ⟨2024, 3, 5⟩ true false = .offen := by decide
+      rekursRechtzeitig123 (.eigeneZustellung .inland (some ⟨2024, 2, 1⟩)) ⟨2024, 3, 5⟩ true false = .offen := by decide +kernel
 
 /-- § 123 Abs 1, RS0105990, RS0020254 und RS0060727. -/
 theorem rekursRechtzeitig123_beispiele :

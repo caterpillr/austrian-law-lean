@@ -95,7 +95,7 @@ def inKraft : Datum := ⟨2019, 1, 1⟩
 def abInKraft {α : Type} (stichtag : Datum) (f : α) : Option α :=
   if Datum.le inKraft stichtag then some f else none
 
-/-- Liegt `d` im Zählbereich von `Datum.toTag` (ab dem 1. Jänner 2000)? -/
+/-- Liegt `d` in dem Bereich, den das Modul rechnet (ab dem 1. Jänner 2000)? -/
 def zaehlbar (d : Datum) : Bool := decide (2000 ≤ d.jahr)
 
 /-- **Rückwärtsfrist ‚mindestens `n` Monate vor `ende`‘** (Lesart, siehe Kopf): `ja`, wenn `tag` sowohl von `tag` vorwärts als auch
@@ -347,7 +347,7 @@ theorem rangfolge :
     berufen [⟨.ehegatte, true, true, false⟩] = none ∧
     berufen [⟨.lebensgefaehrte, true, false, false⟩, ⟨.partner, true, false, false⟩] = some .partner := by decide
 
-/-- Ein Datum vor dem Jahr 2000 liegt außerhalb der Zählung: offen. -/
+/-- Ein Datum vor dem Jahr 2000 wird nicht gerechnet: offen. -/
 example : erneuerungBinnenFrist ⟨2026, 3, 1⟩ ⟨1999, 12, 1⟩ ⟨2026, 3, 1⟩ = some .offen := by decide +kernel
 
 end AustrianLawLean.BgldLBG.Grab

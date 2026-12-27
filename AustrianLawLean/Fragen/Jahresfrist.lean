@@ -15,25 +15,25 @@ open Grundlagen.Datum in
     Schalttag je vier Jahre, abzüglich eines Jahrhundertjahres)?
     **Antwort:** Nein. Vom 1. März 2096 bis zum 1. März 2200 sind es 37 984 Tage, weil 2100 und 2200 keine Schaltjahre sind.
     Für jede Länge von `k` Jahren gilt die Untergrenze `365 · k + schalttageMin k` (`jahre_laenge_alle`), und sie wird bei
-    einem Beginn am 1. Jänner eines Jahres ab 2000 erreicht (`jahre_untergrenze_scharf`); für 104 Jahre ist sie 37 984. -/
-theorem frage_104_jahre (d : Grundlagen.Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+    einem Beginn am 1. Jänner eines Jahres ab 1600 erreicht (`jahre_untergrenze_scharf`); für 104 Jahre ist sie 37 984. -/
+theorem frage_104_jahre (d : Grundlagen.Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     toTag d + 37984 ≤ toTag (plusJahre d 104) ∧
     toTag (plusJahre ⟨2096, 3, 1⟩ 104) = toTag ⟨2096, 3, 1⟩ + 37984 := by
   refine ⟨?_, by decide⟩
-  have h := jahre_laenge_alle d 104 hd h2000
+  have h := jahre_laenge_alle d 104 hd h1600
   have e : jahreUntergrenzeAlle 104 = 37984 := by decide
   omega
 
 open Grundlagen.Datum in
 /-- **Frage:** Sind 400 Jahre rechnerisch immer mindestens 146 097 Tage lang (97 Schaltjahre)?
-    **Antwort:** Ja, für jedes gültige Datum ab 2000 (`jahre_laenge_alle`, `jahreUntergrenzeAlle 400`), und diese Länge kommt
+    **Antwort:** Ja, für jedes gültige Datum ab 1600 (`jahre_laenge_alle`, `jahreUntergrenzeAlle 400`), und diese Länge kommt
     vor: Vom 1. Jänner 2000 bis zum 1. Jänner 2400 sind es genau 146 097 Tage. Die Obergrenze von ebenfalls
     146 097 beweist nicht dieser Satz, sondern `jahre_laenge_obergrenze_alle` in `Grundlagen/DatumJahreObergrenze.lean`. -/
-theorem frage_400_jahre (d : Grundlagen.Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+theorem frage_400_jahre (d : Grundlagen.Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     toTag d + 146097 ≤ toTag (plusJahre d 400) ∧
     toTag (plusJahre ⟨2000, 1, 1⟩ 400) = toTag ⟨2000, 1, 1⟩ + 146097 := by
   refine ⟨?_, by decide⟩
-  have h := jahre_laenge_alle d 400 hd h2000
+  have h := jahre_laenge_alle d 400 hd h1600
   have e : jahreUntergrenzeAlle 400 = 146097 := by decide
   omega
 

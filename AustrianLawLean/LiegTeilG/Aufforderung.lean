@@ -191,7 +191,7 @@ def einspruchRechtzeitig (karfreitag : Wertung) (zustellung erhoben : Datum) : W
     let neu := (Regel.zivilrecht.ende k (AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020.beginnNach t (Regel.zivilrecht.ende k e).spaet + einspruchsfristTage)).rechtzeitig (Datum.toTag erhoben)
     if gehemmt = neu then gehemmt else .offen
 
-/-- **Grenze der Zählung:** Ab dem 1. Jänner 2000 wird gerechnet, davor bleibt die Antwort `offen`, auch wenn nur einer der beiden Tage
+/-- **Grenze der Rechnung:** Ab dem 1. Jänner 2000 wird gerechnet, davor bleibt die Antwort `offen`, auch wenn nur einer der beiden Tage
     davor liegt. -/
 theorem einspruch_vor_2000_offen :
     einspruchRechtzeitig .offen ⟨2000, 1, 1⟩ ⟨2000, 1, 1⟩ = .ja ∧ einspruchRechtzeitig .offen ⟨1999, 12, 31⟩ ⟨2000, 1, 1⟩ = .offen ∧
@@ -402,10 +402,10 @@ theorem gemeinschaft_beispiele :
     @key 10001787/p5/abs2 -/
 def loeschungSpaetestens (bewilligungAnmerkung : Datum) : Datum := Datum.plusJahre bewilligungAnmerkung 2
 
-/-- **Satz (§ 5 Abs 2):** Zwei Jahre sind 730 oder 731 Tage, für jedes gültige Datum ab dem Jahr 2000 (aus `Grundlagen.Datum.zwei_jahre_laenge`). -/
-theorem anmerkung_laenge (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+/-- **Satz (§ 5 Abs 2):** Zwei Jahre sind 730 oder 731 Tage, für jedes gültige Datum ab dem Jahr 1600 (aus `Grundlagen.Datum.zwei_jahre_laenge`). -/
+theorem anmerkung_laenge (d : Datum) (hd : d.gueltig = true) (h1600 : 1600 ≤ d.jahr) :
     Datum.toTag d + 730 ≤ Datum.toTag (loeschungSpaetestens d) ∧ Datum.toTag (loeschungSpaetestens d) ≤ Datum.toTag d + 731 :=
-  Datum.zwei_jahre_laenge d hd h2000
+  Datum.zwei_jahre_laenge d hd h1600
 
 /-- **Beispiel zu `anmerkung_laenge`, beide Grenzen:** Bewilligung am 1. März 2025: 730 Tage bis zum 1. März 2027; am 13. Dezember 2026: 731
     Tage bis zum 13. Dezember 2028 (der 29. Februar 2028 liegt dazwischen). -/
@@ -455,10 +455,10 @@ theorem verjaehrung_nach_rechtskraft (k : Datum) (rechtskraft entstanden : Datum
   simp only [verjaehrungRechnerischesEnde, Bool.false_eq_true, ↓reduceIte]
   exact Nat.le_max_right _ _
 
-/-- **Satz:** Wird der Schaden am oder nach dem Tag der Rechtskraft bekannt (beide gültig, ab 2000), so gelten die drei Jahre ab Kenntnis: das
+/-- **Satz:** Wird der Schaden am oder nach dem Tag der Rechtskraft bekannt (beide gültig, ab 1600), so gelten die drei Jahre ab Kenntnis: das
     ist dann der spätere der beiden Tage (kein Verbrechen; rechnerisches Ende). -/
 theorem verjaehrung_drei_jahre_dominiert (k rechtskraft entstanden : Datum) (hk : k.gueltig = true) (hr : rechtskraft.gueltig = true)
-    (hk2000 : 2000 ≤ k.jahr) (hr2000 : 2000 ≤ rechtskraft.jahr) (hle : Datum.le rechtskraft k = true) :
+    (hk2000 : 1600 ≤ k.jahr) (hr2000 : 1600 ≤ rechtskraft.jahr) (hle : Datum.le rechtskraft k = true) :
     verjaehrungRechnerischesEnde (some k) rechtskraft entstanden false = Datum.toTag (Datum.plusJahre k 3) := by
   simp only [verjaehrungRechnerischesEnde, Bool.false_eq_true, ↓reduceIte]
   apply Nat.max_eq_left

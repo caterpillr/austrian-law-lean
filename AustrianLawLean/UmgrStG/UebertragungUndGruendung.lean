@@ -196,7 +196,7 @@ inductive ErsatzZurechnung where
 
 /-- Ergebnis der Zurechnungsprüfung nach § 13 Abs 2 UmgrStG. Jeder Grund, aus dem kein Ersatzstichtag gilt, ist ein eigener Ausgang; keiner steht für „unmöglich“ oder „nicht geregelt“. -/
 inductive Ergebnis where
-  /-- Die Eingaben sind unmöglich: ein Datum ist kein gültiger Kalendertag oder liegt vor dem Jahr 2000 (die Tageszählung `Datum.toTag` beginnt 2000), die Meldung liegt vor dem Vertrag oder nach dem
+  /-- Die Eingaben sind unmöglich: ein Datum ist kein gültiger Kalendertag oder liegt vor dem Jahr 2000 (gerechnet wird erst ab 2000), die Meldung liegt vor dem Vertrag oder nach dem
       Beobachtungstag, oder der Beobachtungstag liegt vor dem Vertrag. -/
   | eingabeUngueltig
   /-- Satz 1 erfüllt: Das Vermögen war dem Einbringenden am Stichtag zuzurechnen; der vereinbarte Stichtag bleibt Einbringungsstichtag (die Fristen nach Abs 1 prüft `UmgrStG.Einbringung`). -/

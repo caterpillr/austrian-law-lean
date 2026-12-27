@@ -459,7 +459,7 @@ example : unterbrechungNach299 .wortlaut true .ja (.unterbrochen (kt 2027 2 28) 
   decide
 
 /-- **§ 502 Abs 1 Satz 2 EO:** Für ein Ende vor dem 1. Juli 2021 antwortet das Modul nicht, weder nach dem Wortlaut noch nach der Rechtsprechung;
-    am 1. Juli 2021 schon. Auch ein Ende vor dem Jahr 2000, für das die Tageszählung nicht gilt, bekommt keine Antwort. -/
+    am 1. Juli 2021 schon. Auch ein Ende vor dem Jahr 2000, für das das Modell nicht rechnet, bekommt keine Antwort. -/
 theorem unterbrechung299_vor_geltung :
     unterbrechung299 true .ja (.unterbrochen (kt 2021 6 30) (kt 2021 8 1)) = none ∧
     unterbrechung299 true .ja (.unterbrochen (kt 2021 7 1) (kt 2021 8 1)) = some .besteht ∧

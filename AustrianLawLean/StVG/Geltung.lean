@@ -85,7 +85,7 @@ def fassungAb (aeltesterStand wechsel tag : Datum) : Option Fassung :=
 /-- Die Weiche für die Regeln, die mit der Strafvollzugsnovelle 2026 neu gefasst wurden (§ 181 Abs 34). -/
 def fassung (aeltesterStand tag : Datum) : Option Fassung := fassungAb aeltesterStand novelle2026 tag
 
-/-- Die Tageszählung des Projekts (`Datum.toTag`) beginnt am 1. Jänner 2000; davor zählt sie falsch. -/
+/-- Erster Tag, den die StVG-Module rechnen; davor geben sie keine Antwort. -/
 def tageszaehlungBeginn : Datum := ⟨2000, 1, 1⟩
 
 /-- Liegen alle Daten nicht vor dem 1. Jänner 2000? Nur dann rechnet eine Funktion mit Tageszahlen; sonst gibt sie keine Antwort. -/

@@ -329,7 +329,7 @@ theorem sittlichkeit_ohne_strafbarkeit_offen :
     austrittZ1 .hauseigentuemer .sittlichkeit .hausbesorger false .nein .nein = .offen ∧
     austrittZ1 .hauseigentuemer .sittlichkeit .hausbesorger false .ja .nein = .ja := by decide
 
-/-- Liegt der Tag im Zeitraum, für den die Tageszählung rechnet (ab 2000, `Datum.toTag`)? -/
+/-- Liegt der Tag im Zeitraum, den das Modul rechnet (ab 2000)? -/
 def zaehlbar (d : Datum) : Bool := Datum.le ⟨2000, 1, 1⟩ d
 
 /-- § 21 Z 2, Beispiel: Ende der Frist von acht Tagen nach der Aufforderung (Art 5 EuFrÜb, **Lesart**). -/
