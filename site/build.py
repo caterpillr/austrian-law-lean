@@ -268,11 +268,13 @@ DIAGRAMM_SEITEN = [
     ("site/oelunfall-diagramm.md", "diagramme/oelunfall.html"),
     ("site/fristlos-diagramm.md", "diagramme/fristlos.html"),
     ("site/polizeikontrolle-diagramm.md", "diagramme/polizeikontrolle.html"),
+    ("site/sonntagsarbeit-diagramm.md", "diagramme/sonntagsarbeit.html"),
     ("site/ueberstunden-diagramm.md", "diagramme/ueberstunden.html"),
     ("site/amsteuer-diagramm.md", "diagramme/amsteuer.html"),
     ("site/krank-im-urlaub-diagramm.md", "diagramme/krank-im-urlaub.html"),
     ("site/fingerabdruecke-diagramm.md", "diagramme/fingerabdruecke.html"),
     ("site/polizei-beschwerde-diagramm.md", "diagramme/polizei-beschwerde.html"),
+    ("site/polizei-schuss-diagramm.md", "diagramme/polizei-schuss.html"),
 ]
 # Unterseiten unter „Verwandte Projekte“ (je Projekt oder Gruppe eine Seite): (Quelle, Ausgabe). Navigation „Verwandte Projekte“.
 VERWANDTE_SEITEN = [
@@ -408,7 +410,7 @@ THEMA_GESETZ = {
        "ElAbgG ErdgasAbgG KohleAbgG EnAbgVergG EKBSG EKBFG Energieabgaben TabStG AlkStG BierStG TabMG SchaumwStG KfzStG "
        "WrTanzG OoeTanzG StmkTanzG WKG AKG LWKammer WerbeAbgG KatFG DigiStG StabAbgG MinBestG ZuwAbgG VfGG VwGG BVwAbgV KGG PunzG TAeG ZTG FSchStG TourismusAbg GemeindeAbg AbgEO "
        "BgldBuG KtnBuG NOeBuG StmkBuG WrBuG Tanzschulen TSchischG SbgSSchG KtnSSchG KtnMSchG NOeMSchG OoeMSchG TirMSchG VbgOeffnV NOeOeffnV StmkOeffnV SbgOeffnV",
-    6: "AGesVG AVG VStG VwGVG ZustG StGB StPO GSchG JGG SMG SPG StVO FSG KFG WaffG PyroTG TSchG TTG TVG TilgG StRegG GSpG BStMG WrParkG WrVG "
+    6: "AGesVG AVG VStG VwGVG ZustG StGB StPO GSchG JGG SMG SPG WaffGG StVO FSG KFG WaffG PyroTG TSchG TTG TVG TilgG StRegG GSpG BStMG WrParkG WrVG "
        "NOeVAG StmkVAG KtnVAG TirVAG VbgVAG SbgVAG NOeHHG WrTHG TNRSG VOG LFG ZLPV GelverkG KflG GuetbefG SeilbG SchFG StVG BewHG EisbG WLSG StLSG OoePolStG Landespolizeistrafrecht OoeHHG BgldLSG KtnLSiG SbgLSG TirLPG VbgLSG "
        "FSGGV LandesProstitution OoeProstG KtnProstG NOeProstG StmkProstG WrProstG WrWettG StEG",
     7: "BVG EMRK StGG DSG DSGVO NRWO GemeindeWahl SbgGWO BgldGWO StmkGWO KtnLWO LTWO SbgLTWO TirLTWO WEviG BPraesWG EuWO PartG VAbstG VBefrG VoBG MeldeG StbG PassG AsylG IntG NAG FPG BFAVG IFG UIG ORFBeitrG ZDG WG HGG "
@@ -2029,6 +2031,7 @@ FRAGEN_GRUPPE = {
     "PolizeiBefugnisse": 6,  # AustrianLawLean/Fragen/PolizeiBefugnisse.lean
     "PolizeiDaten": 6,  # AustrianLawLean/Fragen/PolizeiDaten.lean
     "PolizeiStrafenBeschwerden": 6,  # AustrianLawLean/Fragen/PolizeiStrafenBeschwerden.lean
+    "PolizeiWaffen": 6,  # AustrianLawLean/Fragen/PolizeiWaffen.lean
     "StrafregisterAuskunft": 6,  # AustrianLawLean/Fragen/StrafregisterAuskunft.lean
     "WaldBegriff": 4, "WaldFlaechen": 4, "DienstgeberabgabeAllgemein": 5, "NationalratAnfragen": 7, "NationalratAblauf": 7, "Kriegsopfer": 2, "KriegsopferHinterbliebene": 2, "KriegsopferVerfahren": 2, "Heimopfer": 2, "HeimopferVerfahren": 2,
     "Buschenschank": 5,  # AustrianLawLean/Fragen/Buschenschank.lean
@@ -2055,6 +2058,7 @@ FRAGEN_GRUPPE = {
     "FamilienzeitbonusPersonen": 1,  # AustrianLawLean/Fragen/FamilienzeitbonusPersonen.lean
     "SteuererklaerungUndBetriebspruefung": 5,  # AustrianLawLean/Fragen/SteuererklaerungUndBetriebspruefung.lean
     "TendenzbetriebUndSchlichtung": 2,
+    "SonntagsarbeitImAlltag": 2,  # AustrianLawLean/Fragen/SonntagsarbeitImAlltag.lean (Arbeitsruhegesetz)
 }
 
 

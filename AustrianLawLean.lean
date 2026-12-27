@@ -559,7 +559,13 @@ import AustrianLawLean.ArbVG.Wirksamkeit272
 import AustrianLawLean.ArbVG.Wirtschaftseinspruch111
 import AustrianLawLean.ArbVG.ZentralbetriebsratGeschaeft83
 import AustrianLawLean.ArbVG.Zentralorgane76
+import AustrianLawLean.ARG.ArbeitsruheGeltung1
+import AustrianLawLean.ARG.BetriebsvereinbarungAusnahme12b
+import AustrianLawLean.ARG.DiagrammSonntagsarbeit
 import AustrianLawLean.ARG.Feiertage
+import AustrianLawLean.ARG.MaerkteMessen16
+import AustrianLawLean.ARG.SchichtUndErsatzruhe5
+import AustrianLawLean.ARG.SonntagsarbeitGruende10
 import AustrianLawLean.ARG.Wochenruhe
 import AustrianLawLean.ASchG.Bildschirmarbeit
 import AustrianLawLean.ASchG.Gefahrenermittlung
@@ -1537,6 +1543,7 @@ import AustrianLawLean.Faelle.Feuerwehreinsatz
 import AustrianLawLean.Faelle.FingerabdrueckeNachAnzeige
 import AustrianLawLean.Faelle.Flaechenwidmung
 import AustrianLawLean.Faelle.FlexCo
+import AustrianLawLean.Faelle.FluchtVorKontrolle
 import AustrianLawLean.Faelle.Freiwilligenjahr
 import AustrianLawLean.Faelle.Fremdenrecht
 import AustrianLawLean.Faelle.FuehrerscheinNachKrankheit
@@ -2279,6 +2286,7 @@ import AustrianLawLean.Fragen.PolizeiBefugnisse
 import AustrianLawLean.Fragen.PolizeiDaten
 import AustrianLawLean.Fragen.PolizeiStrafenBeschwerden
 import AustrianLawLean.Fragen.PolizeistrafTatbestaende
+import AustrianLawLean.Fragen.PolizeiWaffen
 import AustrianLawLean.Fragen.PraemienAllaussagen
 import AustrianLawLean.Fragen.Privatstiftung
 import AustrianLawLean.Fragen.Produkthaftung
@@ -2331,6 +2339,7 @@ import AustrianLawLean.Fragen.Schulversuche
 import AustrianLawLean.Fragen.Schutzgebiete
 import AustrianLawLean.Fragen.SeBetriebsrat
 import AustrianLawLean.Fragen.Sonderabgaben
+import AustrianLawLean.Fragen.SonntagsarbeitImAlltag
 import AustrianLawLean.Fragen.Sozialbeitraege
 import AustrianLawLean.Fragen.Sozialhilfe
 import AustrianLawLean.Fragen.SozialhilfeAnsprueche
@@ -5566,6 +5575,10 @@ import AustrianLawLean.WaffG.Registrierung
 import AustrianLawLean.WaffG.Verlaesslichkeit
 import AustrianLawLean.WaffG.Vorlaeufig
 import AustrianLawLean.WaffG.Waffenverbot
+import AustrianLawLean.WaffGG.DiagrammSchuss
+import AustrianLawLean.WaffGG.HundUndEinheit
+import AustrianLawLean.WaffGG.Lebensgefahr
+import AustrianLawLean.WaffGG.Waffengebrauch
 import AustrianLawLean.WAG.Aufzeichnung
 import AustrianLawLean.WAG.Beratung
 import AustrianLawLean.WAG.Kosten

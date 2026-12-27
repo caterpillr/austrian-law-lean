@@ -64,7 +64,7 @@ Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-04.md`).
 
 ## Nicht modelliert
 
-Der Verweis in § 93 Abs 5 Satz 3 auf das Waffengebrauchsgesetz 1969 ist gerechnet (für den Waffengebrauch gilt es, `waffengebrauchsgesetzGilt`); den Inhalt des Waffengebrauchsgesetzes rechnet das Modul nicht, weil es im Projekt nicht formalisiert ist.
+Der Verweis in § 93 Abs 5 Satz 3 auf das Waffengebrauchsgesetz 1969 ist gerechnet (für den Waffengebrauch gilt es, `waffengebrauchsgesetzGilt`); den Inhalt des Waffengebrauchsgesetzes rechnet das Modul nicht; er steht in `WaffGG.Waffengebrauch` und `WaffGG.Lebensgefahr`.
 
 * @nicht-modelliert p94/t1/satz1: Pflicht des Leiters der Amtshandlung, für Ordnung und Anstand zu sorgen; der Text nennt weder Voraussetzung noch Frist noch Rechtsfolge. Die Befugnisse dazu (Wegweisung) stehen in Satz 2 und sind modelliert.
 
@@ -245,7 +245,7 @@ def absehenVonAndrohungZulaessig (betroffenePersonAnwesend : Bool) (erfolgGefaeh
   if betroffenePersonAnwesend then vonWertungNotwendig erfolgGefaehrdet else .nichtGeregelt
 
 /-- § 93 Abs 5 Satz 3: Für den Waffengebrauch gelten die Bestimmungen des Waffengebrauchsgesetzes 1969: Handelt es sich um Waffengebrauch, gilt das Gesetz (`besteht`); für anderen Zwang sagt der Satz nichts (`nichtGeregelt`).
-    Den Inhalt des Waffengebrauchsgesetzes rechnet das Modul nicht (im Projekt nicht formalisiert).
+    Den Inhalt des Waffengebrauchsgesetzes rechnet das Modul nicht, siehe `WaffGG.Waffengebrauch`.
     * @key p93/abs5/satz3 -/
 def waffengebrauchsgesetzGilt (istWaffengebrauch : Bool) : Ausgang :=
   if istWaffengebrauch then .besteht else .nichtGeregelt

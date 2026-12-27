@@ -50,7 +50,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 20, 21, 22, 27
 * @nicht-modelliert p21/abs2a/satz2: Anmerkung des RIS zu einem aufgehobenen Absatz.
 * @nicht-modelliert p27/abs1/satz2: Die Polizei muss auf die Grundrechte besonders Bedacht nehmen; siehe `SPG.Verhaeltnismaessigkeit`.
 * @nicht-modelliert p28a/abs2, p28a/abs3: siehe `SPG.Verhaeltnismaessigkeit`; allgemeine Regeln für Eingriffe.
-* Die besonderen Befugnisse ab § 35 und der Waffengebrauch.
+* Die besonderen Befugnisse ab § 35 und der Waffengebrauch (siehe `WaffGG.Waffengebrauch`).
 
 Keine Rechtsauskunft. Siehe README.
 -/

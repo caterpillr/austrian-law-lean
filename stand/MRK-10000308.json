@@ -130,7 +130,9 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/EMRK/Ausweisung.lean",
-        "AustrianLawLean/EMRK/Leben.lean"
+        "AustrianLawLean/EMRK/Leben.lean",
+        "AustrianLawLean/WaffGG/DiagrammSchuss.lean",
+        "AustrianLawLean/WaffGG/Lebensgefahr.lean"
       ],
       "notiz": "Recht auf Leben"
     },

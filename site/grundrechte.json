@@ -783,7 +783,8 @@
      ],
      "module": [
       "EMRK/Leben.lean",
-      "EMRK/Ausweisung.lean"
+      "EMRK/Ausweisung.lean",
+      "WaffGG/Lebensgefahr.lean"
      ],
      "schablone": {
       "art": "katalog",

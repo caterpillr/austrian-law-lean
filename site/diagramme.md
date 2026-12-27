@@ -48,6 +48,10 @@ Abläufe und Zusammenhänge als Bild. Die Diagramme zeigen, was das Modell rechn
     <b>Fristlos entlassen oder ausgetreten</b>
     <span>Was steht mir nach dem Angestelltengesetz zu, und bis wann muss ich klagen? Entscheidungsbaum zu den §§ 26 bis 34 AngG.</span>
   </a>
+  <a class="entry-card" href="diagramme/sonntagsarbeit.html">
+    <b>Sonntagsarbeit</b>
+    <span>Muss ich am Sonntag oder Feiertag arbeiten? Entscheidungsbaum zum Arbeitsruhegesetz.</span>
+  </a>
   <a class="entry-card" href="diagramme/polizeikontrolle.html">
     <b>Polizeikontrolle</b>
     <span>Muss ich mich ausweisen? Entscheidungsbaum zum § 35 des Sicherheitspolizeigesetzes.</span>
@@ -68,6 +72,10 @@ Abläufe und Zusammenhänge als Bild. Die Diagramme zeigen, was das Modell rechn
   <a class="entry-card" href="diagramme/polizei-beschwerde.html">
     <b>Ärger mit der Polizei</b>
     <span>Wo kann ich mich beschweren, und bis wann? Entscheidungsbaum zu den §§ 88 bis 90 des Sicherheitspolizeigesetzes.</span>
+  </a>
+  <a class="entry-card" href="diagramme/polizei-schuss.html">
+    <b>Wann darf die Polizei schießen?</b>
+    <span>Entscheidungsbaum zu Schüssen auf Menschen: §§ 7 und 8 des Waffengebrauchsgesetzes und das Recht auf Leben.</span>
   </a>
   <a class="entry-card" href="diagramme/kurzzeitvermietung.html">
     <b>Kurzzeitvermietung der Eigentumswohnung</b>
