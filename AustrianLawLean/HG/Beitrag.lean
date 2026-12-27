@@ -78,6 +78,7 @@ Abgefragt am 27. Dezember 2026 (`ris.py judikatur`, Rechtssätze): „HG §69“
   sagt der Text nicht.
 * **„Mehr als zwei Monate“:** Der Hinderungszeitraum `beginn` bis `ende` (beide Tage mitgezählt) ist länger als zwei
   Monate, wenn `ende` frühestens auf dem Tag liegt, der zwei Monate nach dem Beginn folgt (`Datum.plusMonate`).
+  Gibt es diesen Tag nicht (Beginn 31. Juli), sind die zwei Monate mit dem Monatsletzten (30. September) gerade voll.
 * **„Insbesondere“:** Die Liste der Erlassgründe ist nicht abschließend; ohne genannten Grund steht `offen`, nicht
   `nein`.
 * **Befreiungsantrag (Abs 6):** Die vier Wochen ab Antragstellung werden ohne Verschiebung als Lesart gerechnet; an
@@ -233,8 +234,11 @@ example : lehrgangsbeitragFrei true true = .ja ∧ lehrgangsbeitragFrei true fal
 /-! ## § 71 Abs 1: Erlass -/
 
 /-- § 71 Abs 1 Z 6 HG: Ist der Hinderungszeitraum länger als zwei Monate? Annahme: Der Zeitraum liegt in einem
-    Semester (Z 6 gilt „für Semester“); ein Zeitraum über die Semestergrenze ist je Semester getrennt einzugeben. -/
-def mehrAlsZweiMonate (beginn ende : Datum) : Bool := Datum.le (Datum.plusMonate beginn 2) ende
+    Semester (Z 6 gilt „für Semester“); ein Zeitraum über die Semestergrenze ist je Semester getrennt einzugeben.
+    Fehlt der Tag des Beginns im Endmonat, enden die zwei Monate mit dessen letztem Tag. -/
+def mehrAlsZweiMonate (beginn ende : Datum) : Bool :=
+  let folgetag := Datum.plusMonate beginn 2
+  if folgetag.tag < beginn.tag then Datum.lt folgetag ende else Datum.le folgetag ende
 
 /-- Grund und Zeitraum einer Hinderung (Z 6). -/
 structure Hinderung where
@@ -305,6 +309,7 @@ theorem z6_z7_nur_abs1 (l : Erlasslage) (h : l.gruppe.abs1 = false) : erlassZ6 l
     49 % nicht; Studienbeihilfe genügt; ohne Grund `offen`. -/
 theorem beispiel_erlass :
     mehrAlsZweiMonate ⟨2027, 3, 1⟩ ⟨2027, 4, 30⟩ = false ∧ mehrAlsZweiMonate ⟨2027, 3, 1⟩ ⟨2027, 5, 1⟩ = true ∧
+    mehrAlsZweiMonate ⟨2027, 7, 31⟩ ⟨2027, 9, 30⟩ = false ∧ mehrAlsZweiMonate ⟨2027, 7, 30⟩ ⟨2027, 9, 30⟩ = true ∧
     zuErlassen ⟨true, .euEwr, .nein, .nein, .nein, none, some 50, false⟩ = .ja ∧
     zuErlassen ⟨true, .euEwr, .nein, .nein, .nein, none, some 49, false⟩ = .offen ∧
     zuErlassen ⟨true, .drittstaatStudierendenTitel, .nein, .nein, .nein, none, some 80, false⟩ = .offen ∧

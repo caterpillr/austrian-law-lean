@@ -87,6 +87,10 @@ Abgefragt am 27. Dezember 2026 (`ris.py judikatur`, Rechtssätze): „HG §43a�
   freien Tag rückt nach § 33 Abs 2 AVG; der Postlauf (§ 33 Abs 3 AVG) ist nicht gerechnet, der Antragstag ist
   Eingabe.
 
+* **Übergang bei § 44 Abs 1:** Wurde die Beurteilung vor dem 1. Oktober 2022 bekannt gegeben und der Antrag danach
+  gestellt, ist nicht gesagt, ob die alte Frist (zwei Wochen) oder die neue (vier Wochen) gilt; zwischen beiden Enden
+  steht `offen` (`uebergang44`).
+
 ## Befunde
 
 * **Letzte Prüfung (`letzte_pruefung_vierter_antritt`):** Bei der letzten Prüfung des Studiums gibt es nach vier
@@ -316,6 +320,13 @@ def praktikumWiederholbar (n : Nat) (unverschuldetVersaeumt : Wertung) (antragRe
     if antragRechtzeitig && nachweise then unverschuldetVersaeumt else .nein
   else .nein
 
+/-- § 80 Abs 20 Z 4 HG: § 43a Abs 4 in der am Tag `tag` anzuwendenden Fassung. Vor dem Studienjahr 2022/23 stand die
+    erste Wiederholung ebenso zu; eine zweite „kann … vorgesehen werden“ (`NOR40196629`), daher `offen`. -/
+def praktikumWiederholbarAm (tag : Datum) (n : Nat) (unverschuldetVersaeumt : Wertung)
+    (antragRechtzeitig nachweise : Bool) : Wertung :=
+  if Datum.le neuesRechtAb tag then praktikumWiederholbar n unverschuldetVersaeumt antragRechtzeitig nachweise
+  else if n = 1 then .ja else .offen
+
 /-- § 43a Abs 4 Satz 3 HG: Ende der zwei Wochen ab der Beurteilung, auf einem freien Tag verschoben
     (§ 33 Abs 2 AVG). -/
 def praktikumAntragEnde (beurteilung : Datum) : Datum :=
@@ -332,14 +343,18 @@ theorem praktikum_ohne_antrag_oder_nachweis (w : Wertung) (a n : Bool) (h : a = 
   rcases h with h | h <;> simp [h]
 
 /-- Beispiele: Beurteilung am Mittwoch, 2. Dezember 2026: Ende Mittwoch, 16. Dezember; Beurteilung am Freitag,
-    11. Dezember 2026: der 25. Dezember ist Feiertag, der 26. Feiertag und Samstag, das Ende ist Montag, 28. -/
+    11. Dezember 2026: der 25. Dezember ist Feiertag, der 26. Feiertag und Samstag, das Ende ist Montag, 28. Bis zum
+    30. September 2022 ist die zweite Wiederholung `offen`. -/
 theorem beispiel_praktikum :
     praktikumAntragRechtzeitig ⟨2026, 12, 2⟩ ⟨2026, 12, 16⟩ = true ∧
     praktikumAntragRechtzeitig ⟨2026, 12, 2⟩ ⟨2026, 12, 17⟩ = false ∧
     praktikumAntragEnde ⟨2026, 12, 11⟩ = ⟨2026, 12, 28⟩ ∧
     praktikumWiederholbar 1 .nein false false = .ja ∧ praktikumWiederholbar 2 .ja true true = .ja ∧
     praktikumWiederholbar 2 .offen true true = .offen ∧ praktikumWiederholbar 3 .ja true true = .nein ∧
-    praktikumWiederholbar 0 .ja true true = .offen := by decide +kernel
+    praktikumWiederholbar 0 .ja true true = .offen ∧
+    praktikumWiederholbarAm ⟨2022, 9, 30⟩ 1 .nein false false = .ja ∧
+    praktikumWiederholbarAm ⟨2022, 9, 30⟩ 2 .nein false false = .offen ∧
+    praktikumWiederholbarAm ⟨2022, 10, 1⟩ 2 .nein false false = .nein := by decide +kernel
 
 /-! ## § 44 Abs 1: Aufhebung einer negativ beurteilten Prüfung -/
 
@@ -354,11 +369,17 @@ def antragsfristEnde44 (bekanntgabe : Datum) : Datum :=
 def covidBeruehrt (bekanntgabe : Datum) : Bool :=
   Datum.le ⟨2020, 3, 22⟩ (antragsfristEnde44 bekanntgabe) && Datum.le bekanntgabe ⟨2020, 4, 30⟩
 
-/-- § 44 Abs 1 Satz 3 HG: Ist der Antrag am Tag `antrag` rechtzeitig? `offen`, wenn die Frist die COVID-Zeit 2020
-    berührt und der Antrag nach dem gerechneten Ende liegt. -/
+/-- Übergang zum Studienjahr 2022/23: Die Beurteilung wurde davor bekannt gegeben, der Antrag aber ab dem 1. Oktober 2022
+    und innerhalb von vier Wochen gestellt. Ob dann schon die vier Wochen gelten, sagt § 80 Abs 20 Z 4 HG nicht. -/
+def uebergang44 (bekanntgabe antrag : Datum) : Bool :=
+  Datum.lt bekanntgabe neuesRechtAb && Datum.le neuesRechtAb antrag &&
+    Datum.le antrag (Fristende.fristendeAvg33 (Datum.plusTage bekanntgabe 28))
+
+/-- § 44 Abs 1 Satz 3 HG: Ist der Antrag am Tag `antrag` rechtzeitig? Nach dem gerechneten Ende `offen`, wenn die Frist
+    die COVID-Zeit 2020 berührt oder der Fall in den Übergang zum Studienjahr 2022/23 fällt (`uebergang44`). -/
 def antrag44Rechtzeitig (bekanntgabe antrag : Datum) : Wertung :=
   if Datum.le antrag (antragsfristEnde44 bekanntgabe) then .ja
-  else if covidBeruehrt bekanntgabe then .offen else .nein
+  else if covidBeruehrt bekanntgabe || uebergang44 bekanntgabe antrag then .offen else .nein
 
 /-- § 44 Abs 1 Satz 2 HG: schwerer Mangel. Die Wertung `schwer` gilt nur, soweit der Mangel das Ergebnis ändern
     konnte (BVwG W129 2118950-1, siehe Kopf). -/
@@ -418,11 +439,14 @@ theorem verspaetet_nicht_aufzuheben (a : Aufhebungsantrag) (h : antrag44Rechtzei
   cases a.negativ <;> rfl
 
 /-- **Grenzfall und Geltungsbeginn:** Bekanntgabe am 30. 9. 2022 (alt, zwei Wochen) gegen 1. 10. 2022 (neu, vier
-    Wochen): Nach altem Recht ist ein Antrag am 20. 10. zu spät; nach neuem enden die vier Wochen am Samstag, 29. 10., also am
+    Wochen): Im ersten Fall ist ein Antrag am 20. 10.
+    `offen` (Übergang) und am 31. 10. zu spät; im zweiten enden die vier Wochen am Samstag, 29. 10., also am
     Montag, 31. 10. -/
 theorem frist44_alt_neu :
     antrag44Rechtzeitig ⟨2022, 9, 30⟩ ⟨2022, 10, 14⟩ = .ja ∧
-    antrag44Rechtzeitig ⟨2022, 9, 30⟩ ⟨2022, 10, 20⟩ = .nein ∧
+    antrag44Rechtzeitig ⟨2022, 9, 30⟩ ⟨2022, 10, 20⟩ = .offen ∧
+    antrag44Rechtzeitig ⟨2022, 9, 30⟩ ⟨2022, 10, 31⟩ = .nein ∧
+    antrag44Rechtzeitig ⟨2022, 9, 1⟩ ⟨2022, 9, 20⟩ = .nein ∧
     antrag44Rechtzeitig ⟨2022, 10, 1⟩ ⟨2022, 10, 31⟩ = .ja ∧
     antrag44Rechtzeitig ⟨2022, 10, 1⟩ ⟨2022, 11, 1⟩ = .nein ∧
     antrag44Rechtzeitig ⟨2020, 3, 20⟩ ⟨2020, 4, 20⟩ = .offen ∧

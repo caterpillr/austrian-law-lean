@@ -115,3 +115,11 @@ Eigene Antworten auf die Fragen stimmen im Ergebnis mit dem Modell überein (Aus
 | F8 | Befund berichtigt: die Eingabe ist nach `ausscheidenLoescht` zu setzen. |
 | F9 | Die Fragen nennen die Pädagogische Hochschule. |
 | F10 und weitere | Doppelte Satznamen umbenannt (`_ph`); Kopf zu § 71 Abs 5 und § 69 berichtigt; `rueckerstattung` und `kommissionell` klargestellt (erste Wiederholung: `offen`). |
+
+## Nachtrag (28. Dezember 2026, Schlussprüfung durch einen KI-Agenten)
+
+| Fund | Was geschah |
+|---|---|
+| `antrag44Rechtzeitig`: Bekanntgabe vor, Antrag nach dem 1. Oktober 2022 ergab `nein`, obwohl § 80 Abs 20 Z 4 nicht sagt, welche Frist dann gilt. | `offen` zwischen den Enden beider Fristen (`uebergang44`). |
+| `mehrAlsZweiMonate`: 31. Juli bis 30. September galt als „mehr als zwei Monate“. | Monatsende berichtigt, Beispiel ergänzt. |
+| `praktikumWiederholbar` kannte keinen Stichtag. | `praktikumWiederholbarAm`: vor dem Studienjahr 2022/23 ist die zweite Wiederholung `offen`. |

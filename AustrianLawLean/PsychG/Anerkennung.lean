@@ -94,7 +94,6 @@ während einer Aussetzung läuft, sagt § 12b nicht.
 * Strafen: § 47 Abs 4 nennt § 6 Abs 5, die §§ 20, 29 und 31 bis 39 und Verordnungen, nicht die §§ 12a bis 12j. Ob eine
   Verletzung der §§ 12g oder 12h sonst strafbar ist (etwa nach § 47 Abs 1), ist nicht modelliert (`PsychG.Strafen`).
 * @nicht-modelliert 20008552/p12b/abs2: Schriftlichkeit, elektronische Einbringung und beglaubigte Kopien: Form.
-* @nicht-modelliert 20008552/p12b/abs4: Verweis auf § 6 Dienstleistungsgesetz.
 * @nicht-modelliert 20008552/p12b/abs8: Amtshilfe.
 * @nicht-modelliert 20008552/p12e/abs2: Bestätigung der Ausbildungseinrichtung mit Unterschrift und Stampiglie.
 
