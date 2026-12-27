@@ -64,7 +64,7 @@ darf früher liegen.
 
 * **LVwG Burgenland, 2. 7. 2026, E 202/15/2026.001/008** (ECLI:AT:LVWGBU:2026:E.202.15.2026.001.008): § 41 iVm § 33 Abs 5 Z 4.
   Adressat ist nur, wer die gewerblichen Arbeiten durchführt; wer sie bloß beauftragt, begeht diese Übertretung nicht. Das
-  Verfahren wurde eingestellt, die Revision für unzulässig erklärt. § 33 ist nicht modelliert.
+  Verfahren wurde eingestellt, die Revision für unzulässig erklärt. Zu § 33 siehe `BgldLBG.Anlagen`.
 
 Sonst zu den modellierten Bestimmungen keine Entscheidung gefunden: Abfragen am 25. 12. 2026 bei Vwgh, Lvwg, Vfgh und Justiz nach dem Gesetzesnamen sowie nach
 ‚Enterdigung‘ (Vwgh mit Entscheidungstexten, Lvwg, Justiz) und ‚Benützungsrecht AND Grabstelle‘; in den gesichteten Treffern keine Entscheidung zu

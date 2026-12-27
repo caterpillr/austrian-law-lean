@@ -33,12 +33,13 @@ theorem frage_ooe_obduktion :
       = some .nein := by
   decide
 
-/-- **Frage:** Ein Angehöriger ist in Oberösterreich vor mehr als einem Tag zu Hause gestorben. Darf er dort ohne Zustimmung der
+/-- **Frage:** Ein Angehöriger ist in Oberösterreich vor mehr als einem Tag zu Hause gestorben. Die Totenbeschau ist schon
+gemacht. Darf er dort ohne Zustimmung der
 Totenbeschauerin oder des Totenbeschauers weiter aufgebahrt bleiben?
 **Antwort:** Nein. Ohne Zustimmung ist die Aufbahrung im Sterbehaus nur bis 24 Stunden nach dem Tod zulässig. -/
 theorem frage_ooe_aufbahrung :
-    AustrianLawLean.OoeLBG.Pflicht.aufbahrungZulaessig ⟨2026, 3, 1⟩ .sterbehaus 25 false .nein = some .nein ∧
-    AustrianLawLean.OoeLBG.Pflicht.aufbahrungZulaessig ⟨2026, 3, 1⟩ .sterbehaus 24 false .nein = some .ja := by
+    AustrianLawLean.OoeLBG.Pflicht.aufbahrungZulaessig ⟨2026, 3, 1⟩ .sterbehaus 25 true false false .nein = some .nein ∧
+    AustrianLawLean.OoeLBG.Pflicht.aufbahrungZulaessig ⟨2026, 3, 1⟩ .sterbehaus 24 true false false .nein = some .ja := by
   decide
 
 /-- **Frage:** Muss die Gemeinde in Oberösterreich die Kosten der Bestattung selbst tragen, wenn sie für eine verstorbene Person
@@ -55,15 +56,16 @@ bringen?
 **Antwort:** Nein, für die Urne nicht. War die Urne schon beigesetzt, gelten aber die Regeln, die auch für das Beisetzen oder
 Aufbewahren gelten. -/
 theorem frage_ooe_urne :
-    AustrianLawLean.OoeLBG.Ueberfuehrung.bewilligungNoetig ⟨2026, 3, 1⟩ .urne true true = some false := by
+    AustrianLawLean.OoeLBG.Ueberfuehrung.bewilligungNoetig ⟨2026, 3, 1⟩ .urne true true = some .nein := by
   decide
 
-/-- **Frage:** In Oberösterreich soll ein Verstorbener in eine andere Gemeinde gebracht werden. Braucht das immer eine
+/-- **Frage:** In Oberösterreich soll ein gerade Verstorbener (nicht aus einem Grab
+enterdigt) in eine andere Gemeinde gebracht werden. Braucht das immer eine
 Bewilligung?
 **Antwort:** Nein. Nötig ist sie nur, wenn im Totenbeschauschein gesundheitliche Bedenken gegen die Überführung stehen. -/
 theorem frage_ooe_ueberfuehrung :
-    AustrianLawLean.OoeLBG.Ueberfuehrung.bewilligungNoetig ⟨2026, 3, 1⟩ .leiche true false = some false ∧
-    AustrianLawLean.OoeLBG.Ueberfuehrung.bewilligungNoetig ⟨2026, 3, 1⟩ .leiche true true = some true := by
+    AustrianLawLean.OoeLBG.Ueberfuehrung.bewilligungNoetig ⟨2026, 3, 1⟩ .leiche true false = some .nein ∧
+    AustrianLawLean.OoeLBG.Ueberfuehrung.bewilligungNoetig ⟨2026, 3, 1⟩ .leiche true true = some .ja := by
   decide
 
 /-- **Frage:** Darf ein Gemeindefriedhof in Oberösterreich die Bestattung eines Menschen ablehnen, der aus dem Gebiet stammt,
@@ -74,7 +76,7 @@ theorem frage_ooe_aufnahme :
   decide
 
 /-- **Frage:** Ein privates Krematorium in Oberösterreich bekommt einen neuen Eigentümer. Muss die Behörde ausdrücklich
-zustimmen, bevor er es weiterführen darf?
+zustimmen, damit die Weiterführung als genehmigt gilt?
 **Antwort:** Nein. Der Wechsel ist anzuzeigen. Erlässt die Behörde nicht binnen drei Monaten einen anderslautenden Bescheid,
 gilt die Weiterführung als genehmigt. -/
 theorem frage_ooe_eigentuemerwechsel :
@@ -82,9 +84,9 @@ theorem frage_ooe_eigentuemerwechsel :
   decide +kernel
 
 /-- **Frage:** Sie wollen im Burgenland nach dem Tod eines Elternteils eine Thanatopraxie, also eine Aufbereitung zum
-Abschiednehmen. Die verstorbene Person hat dazu nichts erklärt, die nahen Angehörigen sind einverstanden. Braucht es dafür
-eine Bewilligung der Behörde?
-**Antwort:** Nein. Nötig sind die erfolgte Totenbeschau, ein befugter Betrieb, geeignete Räume, der Auftrag der nahen
+Abschiednehmen. Die verstorbene Person hat dazu nichts erklärt, die nahen Angehörigen sind einverstanden. Darf das
+gemacht werden?
+**Antwort:** Ja, ohne behördliche Bewilligung (§ 16 Abs 3 Satz 1, nicht Teil des Satzes), wenn alles Nötige vorliegt: die erfolgte Totenbeschau, ein befugter Betrieb, geeignete Räume, der Auftrag der nahen
 Angehörigen und deren Einverständnis (oder der erklärte Wille). -/
 theorem frage_bgld_thanatopraxie :
     AustrianLawLean.BgldLBG.Totenbeschau.thanatopraxieZulaessig ⟨2026, 3, 1⟩ true true true true .keiner .ja = some .ja := by
@@ -92,7 +94,8 @@ theorem frage_bgld_thanatopraxie :
 
 /-- **Frage:** Darf im Burgenland die Leiche eines nahen Angehörigen schon überführt werden, bevor der Totenbeschaubefund da
 ist?
-**Antwort:** Nein. Eine Überführung vor dem Befund ist unzulässig. -/
+**Antwort:** Nein. Eine Überführung vor dem Befund ist unzulässig. Der bloße Abtransport zur Totenbeschau nach § 5 Abs 2 ist
+eine eigene Frage. -/
 theorem frage_bgld_ueberfuehrung :
     AustrianLawLean.BgldLBG.Ueberfuehrung.ueberfuehrungZulaessig ⟨2026, 3, 1⟩ true false = some false := by
   decide
@@ -127,11 +130,12 @@ theorem frage_bgld_familiengrab :
   decide
 
 /-- **Frage:** Sie beauftragen im Burgenland einen Steinmetz mit Arbeiten am Grab, und er meldet sich nicht bei der
-Friedhofsverwaltung an. Machen Sie sich dadurch selbst strafbar?
-**Antwort:** Nein, nach dem Landesverwaltungsgericht Burgenland. Das Verbot trifft die Person, die die gewerblichen Arbeiten
-durchführt, nicht die, die sie nur beauftragt. -/
+Friedhofsverwaltung an. Sie haben das weder verlangt noch
+gewusst. Machen Sie sich selbst strafbar?
+**Antwort:** Nein. Das Verbot trifft die Person, die die gewerblichen Arbeiten durchführt (Landesverwaltungsgericht Burgenland).
+Anders, wenn Sie die unterlassene Anmeldung vorsätzlich veranlassen (§ 7 VStG). -/
 theorem frage_bgld_steinmetz :
-    AustrianLawLean.BgldLBG.Anlagen.grabarbeitVerbotTrifft ⟨2026, 3, 1⟩ false false = some false := by
+    AustrianLawLean.BgldLBG.Anlagen.grabarbeitStrafbar ⟨2026, 3, 1⟩ false false false = some false := by
   decide
 
 end AustrianLawLean.Fragen.BestattungOoeBgldRest

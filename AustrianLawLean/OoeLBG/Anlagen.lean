@@ -46,11 +46,13 @@ Tirol, eine zu § 33 Bgld. LBwG, siehe `BgldLBG.Anlagen`); nach Norm bei Vwgh un
 * § 30 Abs 3 (Umfang des privaten Betriebs), § 31 Abs 2 (Unterlagen), Abs 4 (Siedlungsgebiet), Abs 7 (dingliche Wirkung),
   Abs 8 (Aufsicht).
 * § 32 Abs 1 Satz 2 Z 1 bis 4 nur als eine Wertung je Ziffer; § 34 Abs 2 (Inhalt der Friedhofsordnung), Abs 3 (Rechtsweg).
+* § 33 Abs 3 (Platz für Leichenteile; deren Beerdigung oder Einäscherung darf nie verweigert werden): ohne Voraussetzung,
+  keine eigene Funktion.
 * § 36 Abs 2 (Auflagen), § 37, § 38a, § 38b (eigener Wirkungsbereich).
 * Was ein dauernder und pietätvoller Betrieb ist: Wertungen.
 -/
 
--- Modultabelle: §§ 30 bis 36 Oö. Leichenbestattungsgesetz 1985 | `fiktion_drei_monate`, `aufnahmepflicht_siedlungsgebiet`, `teile_nie_verweigern`
+-- Modultabelle: §§ 30 bis 36 Oö. Leichenbestattungsgesetz 1985 | `fiktion_drei_monate`, `aufnahmepflicht_siedlungsgebiet`, `bewilligung_nach_anlage`
 
 namespace AustrianLawLean.OoeLBG.Anlagen
 
@@ -120,11 +122,12 @@ def zifferZutreffend (a : Anlage) (z : Nat) : Bool :=
   | 8 => a == .feuerbestattung
   | _ => false
 
-/-- § 31 Abs 3: Ist die Bewilligung zur Errichtung oder wesentlichen Änderung zu erteilen? `erfuellt z` ist die Wertung zur
-Ziffer `z`; verlangt werden alle zutreffenden. -/
-def bewilligungZuErteilen (stichtag : Datum) (a : Anlage) (erfuellt : Nat → Wertung) : Option Wertung :=
+/-- § 31 Abs 3: Ist die Bewilligung zur Errichtung oder wesentlichen Änderung zu erteilen? `errichtung`: Errichtung, sonst
+wesentliche Änderung (Z 4 gilt nur für die Errichtung); `erfuellt z` ist die Wertung zur Ziffer `z`. -/
+def bewilligungZuErteilen (stichtag : Datum) (a : Anlage) (errichtung : Bool) (erfuellt : Nat → Wertung) : Option Wertung :=
   ab inKraft stichtag <|
-    ([1, 2, 3, 4, 5, 6, 7, 8, 9].filter (zifferZutreffend a)).foldl (fun w z => Wertung.und w (erfuellt z)) .ja
+    ([1, 2, 3, 4, 5, 6, 7, 8, 9].filter (fun z => zifferZutreffend a z && (z != 4 || errichtung))).foldl
+      (fun w z => Wertung.und w (erfuellt z)) .ja
 
 /-- § 31 Abs 5: Die Auflassung ist zu bewilligen, wenn die Anlage einem klaglosen und pietätvollen Betrieb nicht mehr
 entspricht. Zur Auflassung in anderen Fällen sagt der Satz nichts (`offen`). -/
@@ -180,10 +183,6 @@ Familiengrab oder wenn im Umkreis der Ortsgemeinde des Sterbe- oder Fundorts kei
 sagt der Absatz nichts (`none`). -/
 def religionsfriedhofPflicht (stichtag : Datum) (familiengrab eigenerFriedhofImUmkreis : Bool) : Option (Option Bool) :=
   ab inKraft stichtag (if familiengrab || !eigenerFriedhofImUmkreis then some true else none)
-
-/-- § 33 Abs 3: Leichenteile und abgetrennte Körperteile zu beerdigen oder einzuäschern darf der Inhaber nicht verweigern. -/
-def teilVerweigerungErlaubt (stichtag : Datum) : Option Bool :=
-  ab inKraft stichtag false
 
 /-- Was der Inhaber eines Friedhofs führen und erstellen muss (§§ 34 und 35). -/
 inductive Unterlage where
@@ -246,22 +245,16 @@ theorem verweigerung_faelle :
     religionsfriedhofPflicht ⟨2026, 1, 1⟩ false false = some (some true) ∧
     religionsfriedhofPflicht ⟨2026, 1, 1⟩ false true = some none := by decide
 
-/-- § 33 Abs 3: nie verweigern, für jeden Tag seit der Fassung. -/
-theorem teile_nie_verweigern (stichtag : Datum) (h : Datum.le inKraft stichtag = true) :
-    teilVerweigerungErlaubt stichtag = some false := by
-  simp [teilVerweigerungErlaubt, ab, h]
-
-example : teilVerweigerungErlaubt ⟨2030, 5, 5⟩ = some false := teile_nie_verweigern _ (by decide)
-
 /-- § 31 Abs 3 nach Anlagen: Ein Mangel in einer zutreffenden Ziffer versagt, einer in einer unzutreffenden nicht. -/
 theorem bewilligung_nach_anlage :
-    bewilligungZuErteilen ⟨2026, 1, 1⟩ .feuerbestattung (fun z => if z == 6 || z == 4 then .nein else .ja) = some .ja ∧
-    bewilligungZuErteilen ⟨2026, 1, 1⟩ .friedhof (fun z => if z == 6 then .nein else .ja) = some .nein ∧
-    bewilligungZuErteilen ⟨2026, 1, 1⟩ .friedhof (fun z => if z == 8 then .nein else .ja) = some .ja ∧
-    bewilligungZuErteilen ⟨2026, 1, 1⟩ .urnenstaette (fun z => if z == 7 || z == 6 || z == 8 then .nein else .ja) = some .ja ∧
-    bewilligungZuErteilen ⟨2026, 1, 1⟩ .urnenstaette (fun z => if z == 4 then .nein else .ja) = some .nein ∧
-    bewilligungZuErteilen ⟨2026, 1, 1⟩ .feuerbestattung (fun z => if z == 7 then .offen else .ja) = some .offen ∧
-    bewilligungZuErteilen ⟨2026, 1, 1⟩ .feuerbestattung (fun z => if z == 9 then .nein else .ja) = some .nein := by decide
+    bewilligungZuErteilen ⟨2026, 1, 1⟩ .feuerbestattung true (fun z => if z == 6 || z == 4 then .nein else .ja) = some .ja ∧
+    bewilligungZuErteilen ⟨2026, 1, 1⟩ .friedhof true (fun z => if z == 6 then .nein else .ja) = some .nein ∧
+    bewilligungZuErteilen ⟨2026, 1, 1⟩ .friedhof true (fun z => if z == 8 then .nein else .ja) = some .ja ∧
+    bewilligungZuErteilen ⟨2026, 1, 1⟩ .urnenstaette true (fun z => if z == 7 || z == 6 || z == 8 then .nein else .ja) = some .ja ∧
+    bewilligungZuErteilen ⟨2026, 1, 1⟩ .urnenstaette true (fun z => if z == 4 then .nein else .ja) = some .nein ∧
+    bewilligungZuErteilen ⟨2026, 1, 1⟩ .feuerbestattung true (fun z => if z == 7 then .offen else .ja) = some .offen ∧
+    bewilligungZuErteilen ⟨2026, 1, 1⟩ .feuerbestattung true (fun z => if z == 9 then .nein else .ja) = some .nein ∧
+    bewilligungZuErteilen ⟨2026, 1, 1⟩ .friedhof false (fun z => if z == 4 then .nein else .ja) = some .ja := by decide
 
 theorem anlagen_faelle :
     betreiberZulaessig ⟨2026, 1, 1⟩ .privat = some true ∧ betreiberZulaessig ⟨2026, 1, 1⟩ .sonst = some false ∧
@@ -277,6 +270,6 @@ theorem anlagen_faelle :
     traegerMussHalleErrichten ⟨2026, 1, 1⟩ true true = some false ∧ traegerMussHalleErrichten ⟨2026, 1, 1⟩ true false = some true ∧
     unterlagen ⟨2026, 1, 1⟩ = some [.friedhofsordnung, .graeberbuch, .uebersichtsplan] ∧
     sperre ⟨2026, 1, 1⟩ true true = some .sperrenOderSchliessen ∧ sperre ⟨2026, 1, 1⟩ true false = some .nachAnhoerung ∧
-    sperre ⟨2026, 1, 1⟩ false true = some .keine ∧ teilVerweigerungErlaubt ⟨2024, 4, 18⟩ = none := by decide
+    sperre ⟨2026, 1, 1⟩ false true = some .keine := by decide
 
 end AustrianLawLean.OoeLBG.Anlagen
