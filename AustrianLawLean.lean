@@ -1046,8 +1046,14 @@ import AustrianLawLean.BTVG.Uebergang
 import AustrianLawLean.BTVG.Vertrag
 import AustrianLawLean.BUAG.Abfertigung
 import AustrianLawLean.BUAG.Geltung
+import AustrianLawLean.BUAG.Strafen
+import AustrianLawLean.BUAG.Todesfall
+import AustrianLawLean.BUAG.UeberbrueckungsAbgeltung
+import AustrianLawLean.BUAG.Ueberbrueckungsgeld
 import AustrianLawLean.BUAG.Urlaub
 import AustrianLawLean.BUAG.Urlaubsentgelt
+import AustrianLawLean.BUAG.Winterfeiertage
+import AustrianLawLean.BUAG.Zuschlaege
 import AustrianLawLean.Buschenschank.Fristen
 import AustrianLawLean.BVergG.Direktvergabe
 import AustrianLawLean.BVergG.Schwellenwerte
@@ -1997,6 +2003,7 @@ import AustrianLawLean.Fragen.BlutEinrichtungen
 import AustrianLawLean.Fragen.BPGGAnspruchsuebergang
 import AustrianLawLean.Fragen.BPraesStimmabgabe
 import AustrianLawLean.Fragen.BPraesWahlTag
+import AustrianLawLean.Fragen.BUAGUeberbrueckung
 import AustrianLawLean.Fragen.BundesbahnPensionen
 import AustrianLawLean.Fragen.Bundesgebuehren
 import AustrianLawLean.Fragen.Bundespraesidentenwahl
