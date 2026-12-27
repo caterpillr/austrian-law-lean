@@ -21,10 +21,10 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 /-! ## Salzburg -/
 
 open SbgJagdG.Abschuss in
-/-- **Frage:** Sie jagen in Salzburg und erlegen im September leicht fahrlässig ein Reh zu wenig vom vorgeschriebenen Mindestabschuss. Ist
-    das eine Verwaltungsübertretung?
+/-- **Frage:** Sie sind in Salzburg Jagdinhaber und haben am Ende der Schusszeit leicht fahrlässig ein Reh weniger erlegt als vorgeschrieben.
+    Ist das eine Verwaltungsübertretung?
     **Antwort:** Nein. Bei leichter Fahrlässigkeit ist nach dem Gesetz beim verfehlten Mindestabschuss nur beim Rotwild und erst nach drei Jahren etwas strafbar. -/
-theorem frage_sbg_reh_leicht : mindestStrafbar ⟨2026, 9, 1⟩ .leicht false ⟨10, 9⟩ none nein = some nein := by decide
+theorem frage_sbg_reh_leicht : mindestStrafbar ⟨2026, 12, 31⟩ .leicht false ⟨10, 9⟩ none nein = some nein := by decide
 
 open SbgJagdG.Abschuss in
 /-- **Frage:** Sie finden in Salzburg am 1. Mai, in der Schonzeit, ein augenscheinlich krankes Reh. Verstoßen Sie gegen die Schonzeit, wenn
@@ -55,7 +55,7 @@ open WrJagdG.Abschuss in
 theorem frage_wien_begruendung : planVerstoss ⟨2026, 10, 1⟩ true true = some false := by decide
 
 open WrJagdG.Abschuss in
-/-- **Frage:** Ihr Abschussplan in Wien ist noch nicht genehmigt. Dürfen Sie schon ein Reh erlegen?
+/-- **Frage:** Ihr Abschussplan in Wien ist noch nicht genehmigt. Dürfen Sie auf Grund dieses Plans schon ein Reh erlegen?
     **Antwort:** Nein. Vor der Genehmigung ist ein Abschuss untersagt. -/
 theorem frage_wien_vor_genehmigung :
     planpflichtig ⟨2026, 5, 1⟩ .rehwild false = some true ∧ vorGenehmigungVerboten ⟨2026, 5, 1⟩ false = some true := by decide

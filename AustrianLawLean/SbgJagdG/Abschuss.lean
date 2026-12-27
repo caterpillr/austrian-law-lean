@@ -283,7 +283,8 @@ def angerechnet (d : Datum) : Abgang → Option Wertung
       | .gerissen nachweis => if nachweis then ja else offen
 
 /-- § 61 Abs 1: Ist bis zum 15. April kein neuer Jahresabschussplan erlassen, dürfen Abschüsse im Ausmaß der Mindestabschüsse
-    des letztgültigen Plans vorgenommen werden. `d`: ein Tag im Kalenderjahr des Plans. `none`, solange der 15. April nicht
+    des letztgültigen Plans vorgenommen werden. `d`: ein Tag im Kalenderjahr des Plans. **Annahme:** auch an diesem Tag ist noch kein neuer
+    Plan erlassen; danach gilt der neue. `none`, solange der 15. April nicht
     vorbei ist, wenn der Plan rechtzeitig erlassen ist, und vor dem 16. Oktober 2019.
     @key 10000930/p61/abs1 -/
 def freiOhnePlan (d : Datum) (planBis15April : Bool) (letzterMindest : Nat) : Option Nat :=

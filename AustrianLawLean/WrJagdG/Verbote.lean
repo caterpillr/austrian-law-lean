@@ -104,16 +104,16 @@ def nachtzielBefreit (schwarzwild jagdaufseher ausuebungsberechtigt kurs : Bool)
   schwarzwild && (jagdaufseher || (ausuebungsberechtigt && kurs))
 
 /-- § 90 Abs 1 und 2 mit § 89 Abs 2: Ist die Methode beim Fangen oder Erlegen verboten? Die Befreiung gilt für die Z 4, 6 und 7.
-    Steht die Methode für diese Wildart nicht auf der Liste, regeln Abs 1 und 2 sie nicht (`none`); ebenso vor 2014.
+    Steht die Methode für diese Wildart nicht auf der Liste, regeln Abs 1 und 2 sie nicht (`none`); ebenso vor 2014. § 89 Abs 2 gilt
+    in dieser Form erst ab dem 23. Juli 2020; davor ist die Bejagung von Schwarzwild mit den Mitteln der Z 4, 6 und 7 nicht erfasst (`none`).
     @key 20000437/p90/abs1
     @key 20000437/p90/abs2
     @key 20000437/p89/abs2 -/
 def methodeVerboten (d : Datum) (m : Methode) (federwild schwarzwild jagdaufseher ausuebungsberechtigt kurs : Bool) :
     Option Bool :=
-  if ¬ giltAb ⟨2014, 1, 1⟩ d ∨ !erfasst federwild m then none
-  else some <|
-    !(nachtzielBefreit schwarzwild jagdaufseher ausuebungsberechtigt kurs &&
-      (m = .lichtquelle || m = .zielbeleuchtung || m = .nachtzielvisier))
+  let nachtmittel := m = .lichtquelle || m = .zielbeleuchtung || m = .nachtzielvisier
+  if ¬ giltAb ⟨2014, 1, 1⟩ d ∨ !erfasst federwild m ∨ (schwarzwild && nachtmittel && !giltAb ⟨2020, 7, 23⟩ d) then none
+  else some (!(nachtzielBefreit schwarzwild jagdaufseher ausuebungsberechtigt kurs && nachtmittel))
 
 /-- Womit geschossen oder gefangen wird (§ 90 Abs 2 bis 4). -/
 inductive Lage where
@@ -174,9 +174,9 @@ def treibjagdGottesdienstVerboten (d : Datum) (sonnOderFeiertag waehrendVormitta
   if ¬ giltAb ⟨2014, 1, 1⟩ d then none
   else some ((Wertung.ofBool (sonnOderFeiertag && waehrendVormittagsGottesdienst)).und stoerungAusgeschlossen.nicht)
 
-/-- § 87 Satz 3: keine Treibjagd vor dem 15. September, ausgenommen Streifen auf Rebhühner und Wachteln. Gemeint ist der
+/-- § 87 Satz 3: keine Treibjagd vor dem 15. September, ausgenommen Streifen auf Rebhühner und Wachteln. **Lesart:** Gemeint ist der
     15. September des Jagdjahres; das Jagdjahr läuft vom 1. Jänner bis zum 31. Dezember (Wiener Jagdgesetz), auch ein Tag im Jänner
-    liegt also davor. Ob eine Treibjagd nach § 87 Abs 3 vorliegt, prüft `istTreibjagd`. `none` vor 2014.
+    liegt also davor. Nach der Gegenlesart (15. September als Beginn der Saison, die in den Jänner reicht) wäre er frei. Ob eine Treibjagd nach § 87 Abs 3 vorliegt, prüft `istTreibjagd`. `none` vor 2014.
     @key 20000437/p87/abs2/satz2 -/
 def treibjagdZuFrueh (d : Datum) (streifeRebhuhnWachtel : Bool) : Option Wertung :=
   if ¬ giltAb ⟨2014, 1, 1⟩ d then none
@@ -251,7 +251,10 @@ theorem nachtzielhilfe_schwarzwild :
     methodeVerboten ⟨2026, 7, 1⟩ .zielbeleuchtung false true false true true = some false ∧
     methodeVerboten ⟨2026, 7, 1⟩ .zielbeleuchtung false true false true false = some true ∧
     methodeVerboten ⟨2026, 7, 1⟩ .zielbeleuchtung false false true true true = some true ∧
-    methodeVerboten ⟨2026, 7, 1⟩ .sprengstoff false true true true true = some true := by decide
+    methodeVerboten ⟨2026, 7, 1⟩ .sprengstoff false true true true true = some true ∧
+    methodeVerboten ⟨2020, 7, 22⟩ .zielbeleuchtung false true true false false = none ∧
+    methodeVerboten ⟨2020, 7, 23⟩ .zielbeleuchtung false true true false false = some false ∧
+    methodeVerboten ⟨2020, 7, 22⟩ .sprengstoff false true true false false = some true := by decide
 
 theorem federwild_liste :
     methodeVerboten ⟨2026, 7, 1⟩ .armbrust true false false false false = none ∧
