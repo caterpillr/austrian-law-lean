@@ -160,3 +160,15 @@ Nachgelesen ohne Wirkung: § 106g Stmk. GemO (Berufungsverfahren, alte Energiege
 | 7 | Docstring nennt die Leistungspflicht nach § 91 Abs 1. |
 | 8 | Doppelte Lesart entfernt, Docstring `Lage` neu. |
 | 9 | § 99 Abs 2 Stmk. GemO unter „Nicht modelliert“. |
+
+## Schlussdurchsicht
+
+Definitionen und Fragen gegen die gespeicherten Gesetzestexte gelesen, dazu die Behebungen der zweiten Durchsicht. Beide Funde der
+Klasse 1 (`BgldGO.Aufsicht.ersatzvornahmeZulaessig`, `NOeGO.Aufsicht.aufloesung`) sind richtig behoben. Drei Ergänzungen im Text,
+keine Änderung an Definitionen:
+
+| Fund | Erledigung |
+|---|---|
+| Kopf von `NOeGO/Aufsicht.lean` nennt VwGH 92/12/0252 nicht | ergänzt, samt der Aussage zum Beschluss, der eine Verordnung ablehnt |
+| § 121 NÖ GemO gilt erst seit 27. Jänner 2026 ausdrücklich für alle Hauptstücke | Lesart im Kopf, Fassung davor gelesen (`LNO40001797`) |
+| § 101a Stmk. GemO (Ersatzvornahme) stand nicht unter „Nicht modelliert“ | ergänzt |

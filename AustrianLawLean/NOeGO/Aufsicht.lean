@@ -59,6 +59,10 @@ Abgefragt am 27. Dezember 2026 in den Rechtssätzen (VwGH, VfGH) zu `GdO NÖ 197
 * **VwGH 14. Dezember 2007, 2006/05/0152** (`ECLI:AT:VWGH:2007:2006050152.X14`): »Auch auf die Ausübung des Aufsichtsrechtes nach
   § 93 Abs. 1 NÖ Gemeindeordnung 1973 (Hinweis auf die zur OÖ Gemeindeordnung ergangenen hg. Beschlüsse vom 22. Jänner 1991, Zl.
   90/05/0240, und vom 18. Juni 1991, Zl. 91/05/0058) besteht daher kein Rechtsanspruch.« Zur damaligen Gliederung.
+* **VwGH 28. September 1993, 92/12/0252** (`ECLI:AT:VWGH:1993:1992120252.X02`): Beschlüsse, die einem Bescheid oder einer
+  Verordnung zugrunde liegen, sind nicht nach § 92 zu prüfen, sondern nach den §§ 88 und 93; »Hierunter fällt ein Beschluß
+  nicht, mit dem die Erlassung einer Verordnung abgelehnt wird.« Deshalb die Eingabe `bescheidOderVerordnung` in
+  `beschlussAufzuheben`.
 * §§ 88, 90, 92 und 94: die übrigen Treffer betreffen Raumordnung und frühere Fassungen; sie ändern an den Antworten nichts.
 
 * **Analogie:** Zur gleichlautenden Klausel des Burgenlands hat der VwGH die Verhältnismäßigkeit verlangt (2011/06/0213, 10. April
@@ -68,7 +72,9 @@ Abgefragt am 27. Dezember 2026 in den Rechtssätzen (VwGH, VfGH) zu `GdO NÖ 197
 
 * **Organwahlen (§ 94 Abs 2 Satz 2):** Der Satz steht im Absatz über die Pflicht, spricht aber von „Eine Auflösung“. Ohne
   Wahlen gibt das Modell ohne Gründe nach Abs 1 `nicht`, mit Gründen `offen`, gleich wie viele Mandate besetzt sind.
-* **Zwei Drittel (§ 121):** 23 Mandate ergeben 15.
+* **Zwei Drittel (§ 121):** 23 Mandate ergeben 15. Dass die Rundung in allen Hauptstücken gilt, sagt § 121 ausdrücklich erst seit
+  dem 27. Jänner 2026 (`LNO40085303`); die Fassung davor (`LNO40001797`) rundet gleich, ohne diesen Satz. Das Modell rundet auch
+  für Tage davor so.
 * **Frist des § 89 Abs 2:** Der Text nennt keinen Beginn; gerechnet ab Übermittlung nur `ja` oder `offen`.
 * **§ 90 Abs 5 Z 3 Satz 2** (keine Schmälerung bei Einnahmesteigerungen und anderen Vorteilen) ist Teil der Wertung
   `gefahrDauernderSchmaelerung`.
@@ -261,7 +267,8 @@ example : abhilfeZulaessig .ja .ja .nein .ja false ⟨2026, 1, 1⟩ = some .ja �
 
 /-- § 92 Abs 1: Muss die Aufsichtsbehörde den Beschluss eines Kollegialorgans aufheben? Sie „hat aufzuheben“, nicht mehr, wenn er
 vollzogen ist und ein Dritter gutgläubig Rechte erworben hat. Hat der Beschluss einen Bescheid oder eine Verordnung zum
-Gegenstand, gilt § 92 nicht (VwGH 92/12/0252): dann §§ 88 oder 93, hier `offen`. -/
+Gegenstand, gilt § 92 nicht (VwGH 92/12/0252): dann §§ 88 oder 93, hier `offen`.
+Ein Beschluss, der eine Verordnung ablehnt, zählt nicht dazu. -/
 def beschlussAufzuheben (bescheidOderVerordnung : Bool) (verletztGesetzOderVerordnung : Wertung) (vollzogen dritterGutglaeubigErworben : Bool) (stichtag : Datum) :
     Option Wertung :=
   seit ⟨2015, 1, 1⟩ stichtag

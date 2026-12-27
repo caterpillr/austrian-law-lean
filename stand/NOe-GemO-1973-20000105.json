@@ -391,7 +391,10 @@
         "AustrianLawLean/NOeGO/Volksrechte.lean"
       ],
       "notiz": "Bruchzahlenberechnung",
-      "land": "Niederösterreich"
+      "land": "Niederösterreich",
+      "historisch": [
+        "LNO40001797"
+      ]
     },
     {
       "kurz": "NÖ GemO 1973",

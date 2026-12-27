@@ -38,7 +38,7 @@ Alle Funktionen setzen eine Angelegenheit des eigenen Wirkungsbereichs aus dem B
 
 ## Geltungsbeginn
 
-§ 98a ab dem 3. Dezember 2019, §§ 100, 100a, 101a und 101b ab dem 1. Mai 2010, § 101 ab dem 1. Jänner 2014, § 103 ab dem
+§ 98a ab dem 3. Dezember 2019, §§ 100, 100a und 101b ab dem 1. Mai 2010, § 101 ab dem 1. Jänner 2014, § 103 ab dem
 3. Dezember 2019; § 102 führt das RIS ab 1967, das Modell rechnet ihn wie § 103 erst ab dem 3. Dezember 2019. Die Funktionen nehmen den Tag der Maßnahme und geben für einen früheren Tag `none`. Ältere Fassungen sind
 nicht gelesen.
 
@@ -83,6 +83,7 @@ Abgefragt am 27. Dezember 2026 in den Rechtssätzen (VwGH, VfGH) zu `GdO Stmk 19
 ## Nicht modelliert
 
 * § 58a (Ungültigkeit bestimmter Beschlüsse ohne Aufhebungsbescheid).
+* § 101a (Ersatzvornahme).
 * § 97 (Aufsichtsbehörde), § 98 (Auskunfts- und Prüfungsrecht), § 99 (Genehmigungsvorbehalte nach anderen Gesetzen; nach Abs 2 werden
   genehmigungsbedürftige Maßnahmen erst mit der Genehmigung rechtswirksam), § 101c
   (Verwaltungsstrafen), § 101d (Widmung der Geldstrafen), § 103 Abs 2, 3, 5 und 6 (Regierungskommissär), § 104 (Verfahren,

@@ -267,8 +267,8 @@ example : gegenleistungswert 20140101 12050 = some 241000 := by decide
 
 /-! ## § 83 Abs 2 und 3: Einstellung des Einzelteilungsverfahrens -/
 
-/-- § 83 Abs 2 und 3 K-FLG: Einzustellen ist, wenn unüberwindliche Hindernisse entgegenstehen (Undurchführbarkeit) oder
-die Teilung wegen Nichtvorliegens oder Wegfalls einer Voraussetzung des § 52 Abs 3 **unzulässig** ist (also auch kein
+/-- § 83 Abs 2 und 3 K-FLG (nur Einzelteilungsverfahren): Einzustellen ist, wenn unüberwindliche Hindernisse entgegenstehen
+(Undurchführbarkeit) oder die Teilung wegen Nichtvorliegens oder Wegfalls einer Voraussetzung des § 52 Abs 3 **unzulässig** ist (also auch kein
 Übereinkommen nach Abs 3a sie trägt); ein von Amts wegen eingeleitetes Verfahren auch, wenn die wirtschaftlichen oder
 rechtlichen Voraussetzungen fehlen. `none` vor dem 1. September 2013 (frühere Fassung nicht verglichen). -/
 def einstellung (stichtag : Nat) (vonAmtsWegen : Bool) (undurchfuehrbar : Wertung) (v : Voraussetzungen)
