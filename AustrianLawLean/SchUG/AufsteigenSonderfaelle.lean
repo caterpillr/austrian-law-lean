@@ -20,7 +20,7 @@ Das Aufsteigen im Regelfall (Abs 1 und 2) rechnet `SchUG.Aufsteigen`.
 Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim VwGH, `SchulunterrichtsG §…` beim VfGH, `SchUG §…` beim BVwG; nur Rechtssätze, beim BVwG Entscheidungen). Zu § 25: beim VwGH 79 und 63 Treffer, beim VfGH keiner, beim BVwG 349, davon 100 angezeigt. Gelesen sind 14 Rechtssätze des VwGH und drei Entscheidungen des BVwG.
 
 * **VwGH 2003/10/0262, 26. 2. 2007** (`ECLI:AT:VWGH:2007:2003100262.X01`): § 25 Abs 5a kann »das Aufsteigen auch im Falle der Benotung mehrerer Pflichtgegenstände mit "Nicht genügend"« ermöglichen. Die Behörde muss das prüfen, wenn ein Schüler mit sonderpädagogischem Förderbedarf sich darauf beruft.
-* **VwGH 2012/15/0037, 30. 1. 2014** (`ECLI:AT:VWGH:2014:2012150037.X03`): Das Gesetz sieht im begrenzten Schulbesuch im Ausland einen »eigenständigen Ausbildungswert«.
+* **VwGH 2012/15/0037, 30. 1. 2014** (`ECLI:AT:VWGH:2014:2012150037.X03`): eine Steuersache zum Pauschbetrag für die auswärtige Berufsausbildung (§ 34 Abs 8 EStG). Der Gerichtshof verweist auf § 25 Abs 9: Das Gesetz sieht im begrenzten Schulbesuch im Ausland einen »eigenständigen Ausbildungswert«.
 * **BVwG W227 2239730-1, 11. 3. 2021** (`ECLI:AT:BVWG:2021:W227.2239730.1.00`): zur früheren Fassung des Abs 10. Dort war das Aufsteigen mit drei negativen Beurteilungen ausdrücklich »höchstens einmal zulässig«. Diesen Satz gibt es heute nicht mehr.
 
 ## Zweifel
@@ -37,6 +37,7 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 * @nicht-modelliert 10009600/p25/abs3/satz4: Wechsel der Schulstufe während des Jahres (§ 17 Abs 5) und Aufsteigen an Sonderschulen (§ 20 Abs 8).
 * @nicht-modelliert 10009600/p25/abs5b: Lehrplan des Berufsvorbereitungsjahres im neunten Schuljahr, wenn das für Schüler mit Förderbedarf besser ist.
 * @nicht-modelliert 10009600/p25/abs6: Die Schulkonferenz entscheidet, ob der Schüler geeignet ist.
+* **Weiter in der Deutschförderklasse (Abs 5c):** Der Absatz gilt nur, wenn der Test nach § 18 Abs 14 den Schüler als ordentlichen Schüler oder in den Deutschförderkurs einstuft. Welche Stufe er sonst besucht, sagt er nicht: `offen`.
 * @nicht-modelliert 10009600/p25/abs7: Eine Prüfung über häuslichen Unterricht zählt wie ein Zeugnis.
 * @nicht-modelliert 10009600/p25/abs10/z2/satz2: Mitteilung an die Eltern.
 
@@ -78,11 +79,11 @@ def zaehltNichtFuerFuenfte : List String :=
     * @key 10009600/p25/abs4 -/
 def sonderschule (inDieFuenfte wiederholt : Bool) (z : Zeugnis) (konferenz : Bool) : Aufstieg :=
   let zaehlend := if inDieFuenfte then z.filter (fun g => !zaehltNichtFuerFuenfte.contains g.name) else z
-  aufsteigen ⟨.grundschule, wiederholt, false⟩ (zaehlend.map fun g => { g with ngImVorjahr := false }) konferenz
+  aufsteigen ⟨.grundschule, wiederholt, false, .keiner⟩ (zaehlend.map fun g => { g with ngImVorjahr := false }) konferenz
 
 /-! ### Leistungsniveaus und Förderbedarf (Abs 5 und 5a) -/
 
-/-- § 25 Abs 5: Steigt ein Schüler auf, der im höheren Leistungsniveau ein „Nicht genügend“ hat? `uebrige`: das Zeugnis ohne diese Fächer. Ist dort alles in Ordnung, ja. Braucht er dort zusätzlich eine Ausnahme nach Abs 1 oder 2, ist es offen.
+/-- § 25 Abs 5: Steigt ein Schüler auf, der im höheren Leistungsniveau ein „Nicht genügend“ hat? `uebrige`: das Zeugnis ohne diese Fächer; für sie gilt `ctx` ohne Sonderfall. Ist dort alles in Ordnung, ja. Braucht er dort zusätzlich eine Ausnahme nach Abs 1 oder 2, ist es offen.
     * @key 10009600/p25/abs5 -/
 def fuenferImHoeherenNiveau (ctx : Kontext) (uebrige : Zeugnis) (konferenz : Bool) : Wertung :=
   match aufsteigen ctx uebrige konferenz with
@@ -97,24 +98,38 @@ def mitFoerderbedarf (allgemeineSchule : Bool) (allgemein bessereEntwicklung : W
 
 /-! ### Deutschförderung (Abs 5c und 5d) -/
 
+/-- § 18 Abs 14: Was der Test am Ende der Deutschförderklasse für das nächste Schuljahr ergibt. -/
+inductive Deutschtest where
+  /-- Z 1: ordentlicher Schüler ohne besondere Sprachförderung. -/
+  | ordentlich
+  /-- Z 2: Deutschförderkurs. -/
+  | foerderkurs
+  /-- Z 3: weiter in der Deutschförderklasse. -/
+  | foerderklasse
+  deriving DecidableEq, Repr
+
 /-- Wie der Schüler Deutsch gelernt hat. -/
 inductive Deutschfoerderung where
   /-- Deutschförderklasse im zweiten Semester. -/
-  | klasse
+  | klasse (test : Deutschtest)
   /-- Deutschförderkurs. -/
   | kurs
   deriving DecidableEq, Repr
 
-/-- § 25 Abs 5c und 5d: Kommt der Schüler nächstes Jahr in die nächste Schulstufe? Nach einem Deutschförderkurs mit lauter positiven Noten ja. Sonst entscheidet die Klassenkonferenz oder Schulkonferenz (`feststellung`). `z`: die Noten in der Schulbesuchsbestätigung.
+/-- § 25 Abs 5c und 5d: Kommt der Schüler nächstes Jahr in die nächste Schulstufe? Nach einem Deutschförderkurs mit lauter positiven Noten ja. Sonst entscheidet die Klassenkonferenz oder Schulkonferenz (`feststellung`). Muss er nach dem Test weiter in die Deutschförderklasse, sagt Abs 5c nichts: offen. `z`: die Noten in der Schulbesuchsbestätigung.
     * @key 10009600/p25/abs5c/satz2
     * @key 10009600/p25/abs5d -/
 def nachDeutschfoerderung (d : Deutschfoerderung) (z : Zeugnis) (feststellung : Wertung) : Wertung :=
-  if d = .kurs ∧ alleBeurteilt z = true ∧ anzahlNG z = 0 then .ja else feststellung
+  match d with
+  | .klasse .foerderklasse => .offen
+  | .klasse _ => feststellung
+  | .kurs => if alleBeurteilt z = true ∧ anzahlNG z = 0 then .ja else feststellung
 
-/-- § 25 Abs 5c Satz 1: Darf er dieselbe Stufe noch einmal besuchen? Nach einer Deutschförderklasse ja. Für den Kurs sagt Abs 5d dazu nichts.
+/-- § 25 Abs 5c Satz 1: Darf er dieselbe Stufe noch einmal besuchen? Nach einer Deutschförderklasse ja, wenn er nach dem Test nicht weiter in die Deutschförderklasse muss; für diesen Fall sagt Abs 5c nichts. Für den Kurs sagt Abs 5d dazu nichts.
     * @key 10009600/p25/abs5c/satz1 -/
 def dieselbeStufe : Deutschfoerderung → Wertung
-  | .klasse => .ja
+  | .klasse .foerderklasse => .offen
+  | .klasse _ => .ja
   | .kurs => .offen
 
 /-! ### Pflichtpraktikum (Abs 8) -/
@@ -210,20 +225,21 @@ theorem sonderschule_fuenfte_stufe :
 theorem hoeheres_niveau_schadet_nicht :
     fuenferImHoeherenNiveau ahs lauterGenuegend false = .ja ∧ fuenferImHoeherenNiveau ahs zweiFuenfer true = .nein ∧
     fuenferImHoeherenNiveau ahs einFuenfer true = .offen ∧ fuenferImHoeherenNiveau ahs einFuenfer false = .nein ∧
-    fuenferImHoeherenNiveau ⟨.semestrierteOberstufe, false, false⟩ lauterGenuegend false = .offen ∧
-    fuenferImHoeherenNiveau ⟨.sekundar, true, false⟩ [{ pg "Deutsch" .nichtGenuegend with vorWiederholungMindestensBefriedigend := true }] false = .offen := by decide
+    fuenferImHoeherenNiveau ⟨.semestrierteOberstufe, false, false, .keiner⟩ lauterGenuegend false = .offen ∧
+    fuenferImHoeherenNiveau ⟨.sekundar, true, false, .keiner⟩ [{ pg "Deutsch" .nichtGenuegend with vorWiederholungMindestensBefriedigend := true }] false = .offen := by decide
 
 /-- **Förderbedarf:** An einer allgemeinen Schule genügt, dass das Aufsteigen für das Kind besser ist, auch mit mehreren Fünfern. -/
 theorem foerderbedarf_steigt_auf :
     mitFoerderbedarf true .nein .ja = .ja ∧ mitFoerderbedarf true .nein .nein = .nein ∧ mitFoerderbedarf false .nein .ja = .nein ∧
     mitFoerderbedarf false .ja .nein = .ja ∧ mitFoerderbedarf true .nein .offen = .offen := by decide
 
-/-- **Deutschförderung:** Nach dem Kurs mit lauter positiven Noten steigt der Schüler auf. Nach der Klasse oder mit einem Fünfer entscheidet die Konferenz. -/
+/-- **Deutschförderung:** Nach dem Kurs mit lauter positiven Noten steigt der Schüler auf. Nach der Klasse oder mit einem Fünfer entscheidet die Konferenz. Muss er nach dem Test weiter in die Deutschförderklasse, ist beides offen. -/
 theorem deutschfoerderung_aufsteigen :
     nachDeutschfoerderung .kurs lauterGenuegend .nein = .ja ∧ nachDeutschfoerderung .kurs einFuenfer .ja = .ja ∧
-    nachDeutschfoerderung .kurs einFuenfer .nein = .nein ∧ nachDeutschfoerderung .klasse lauterGenuegend .nein = .nein ∧
+    nachDeutschfoerderung .kurs einFuenfer .nein = .nein ∧ nachDeutschfoerderung (.klasse .ordentlich) lauterGenuegend .nein = .nein ∧
+    nachDeutschfoerderung (.klasse .foerderkurs) einFuenfer .ja = .ja ∧ nachDeutschfoerderung (.klasse .foerderklasse) lauterGenuegend .ja = .offen ∧
     nachDeutschfoerderung .kurs [⟨"Musik", none, false, true, false, false⟩] .nein = .nein ∧
-    dieselbeStufe .klasse = .ja ∧ dieselbeStufe .kurs = .offen := by decide
+    dieselbeStufe (.klasse .ordentlich) = .ja ∧ dieselbeStufe (.klasse .foerderkurs) = .ja ∧ dieselbeStufe (.klasse .foerderklasse) = .offen ∧ dieselbeStufe .kurs = .offen := by decide
 
 /-- **Pflichtpraktikum:** Ohne Praktikum kein Aufsteigen, außer es gab keine Stelle. In der Pflegeausbildung endet der Schulbesuch auch dann. -/
 theorem praktikum_fehlt :

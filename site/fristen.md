@@ -284,6 +284,10 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
 * **Schule wechseln:** Aus einer mittleren oder höheren Schule kann Ihr Kind während des Schuljahres nur bis 31. Dezember in die Polytechnische Schule
   wechseln ([§ 29 SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245005/NOR40245005.html)). Wer aus einer semestrierten Oberstufe an eine Schule ohne sie wechselt, kann offene Semesterprüfungen dort bis
   30. November als Ausgleichsprüfung nachholen, bei einem Wechsel in der letzten Schulstufe gelten eigene Termine ([§ 30 SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40230637/NOR40230637.html), [Modell](AustrianLawLean/SchUG/Schulwechsel.lean)).
+* **Unentschuldigt gefehlt:** Fehlt Ihr Kind an einer mittleren oder höheren Schule länger als eine Woche oder fünf einzelne Schultage oder 30 Unterrichtsstunden
+  im Unterrichtsjahr ohne Rechtfertigung, kann die Schule es schriftlich auffordern, sich zu rechtfertigen. Antwortet es nicht binnen einer Woche ab der Zustellung, gilt es als
+  abgemeldet. Das gilt nur, wenn es nicht mehr schulpflichtig ist. Ab 1. September 2027 muss die Antwort eine Rechtfertigung angeben, und die Regel gilt auch
+  im freiwilligen zehnten oder elften Schuljahr ([§ 45 SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245011/NOR40245011.html), [§ 33](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247615/NOR40247615.html), [Modell](AustrianLawLean/SchUG/Fernbleiben.lean)).
 * **Scheidung:** Die sechs Monate laufen nicht, solange die häusliche Gemeinschaft aufgehoben ist. Fordert der schuldige Teil Sie auf,
   zurückzukommen oder zu klagen, laufen sie ab dem Empfang dieser Aufforderung. Die zehn Jahre zählen ab dem Eintritt des Scheidungsgrundes.
 * **Irrtum:** Die drei Jahre gelten nur, wenn die andere Seite nicht arglistig getäuscht hat; die Anfechtung wegen Drohung ist hier nicht

@@ -327,7 +327,7 @@ inductive Zeile
   | wetten
   | bordellZutritt
   | ausbildungspflichtEnde
-  | freiwilligesSchuljahr
+  | freiwilligesJahrOhneAbschluss
   | arbeitsschutzEnde
   | familienbeihilfeGrund
   /-- Familienbeihilfe auf das eigene Konto beantragen (§ 14 FLAG 1967). -/
@@ -511,7 +511,7 @@ def alter : Zeile → Nat
   | .wetten => 18
   | .bordellZutritt => 18
   | .ausbildungspflichtEnde => 18
-  | .freiwilligesSchuljahr => 18
+  | .freiwilligesJahrOhneAbschluss => 18
   | .arbeitsschutzEnde => 18
   | .familienbeihilfeGrund => 18
   | .familienbeihilfeKonto => 18
@@ -601,7 +601,7 @@ def beginn : Zeile → Beginn
   | .vergehenPrivileg => .umGeburtstag
   | .schutz207b => .umGeburtstag
   | .ausbildungspflichtEnde => .umGeburtstag
-  | .freiwilligesSchuljahr => .umGeburtstag
+  | .freiwilligesJahrOhneAbschluss => .umGeburtstag
   | .arbeitsschutzEnde => .umGeburtstag
   | .mitversicherungOhneGrund => .umGeburtstag
   | .jungerErwachsenerEnde => .umGeburtstag
@@ -659,7 +659,7 @@ def beginn : Zeile → Beginn
 
 /-- Die Zeilen, die nur vom Alter abhängen. -/
 def nurAlter : Zeile → Bool
-  | .ungeboren | .kindergartenpflicht | .schulbeginn | .grundwehrdienstEnde | .behandlung | .schutz207b | .wehrpflicht | .schulpflichtEnde | .ausbildungspflichtEnde | .freiwilligesSchuljahr
+  | .ungeboren | .kindergartenpflicht | .schulbeginn | .grundwehrdienstEnde | .behandlung | .schutz207b | .wehrpflicht | .schulpflichtEnde | .ausbildungspflichtEnde | .freiwilligesJahrOhneAbschluss
   | .alkohol | .waehlenEU | .waehlenLandtag | .gemeindeWaehlen | .gemeindeWaehlbar | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
   | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte | .waffeMitBewilligung
   | .polizeiHeimbringen | .fingerabdruckLoeschungKind | .fingerabdruckLoeschungAlter | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radKindersitz | .tretrollerAllein | .radfahrausweis | .pflegeSpital | .radAllein | .rollschuheAllein | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .jungfamilieWien | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .nachtarbeitUntersuchung | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat => false
@@ -901,7 +901,7 @@ def alleZeilen : List Zeile :=
    .hundHalten, .schilehrerSalzburg, .waffeMitBewilligung, .l17, .wehrpflicht, .privatpilot, .sozialjahr, .kinderbetreuungTirol, .volljaehrig, .lehrvertrag, .eigenhaendigTestament,
    .ehe, .waehlbarNR, .auto, .motorradA2, .lkwC1, .spielbank, .tabak, .schusswaffe, .drohneBetreiber, .berufspilot,
    .betriebsratWaehlbar, .gewerbe, .beamte, .wanderfuehrerVbg, .bergsportfuehrerSbg, .assistenzKinderbetreuungVbg, .lebendspende, .sterbeverfuegung, .keimzellspende, .spitalsbeitrag,
-   .feuerwerkF3, .solarium, .landtagWaehlbar, .gemeindeWaehlbar, .wetten, .bordellZutritt, .ausbildungspflichtEnde, .freiwilligesSchuljahr, .arbeitsschutzEnde,
+   .feuerwerkF3, .solarium, .landtagWaehlbar, .gemeindeWaehlbar, .wetten, .bordellZutritt, .ausbildungspflichtEnde, .freiwilligesJahrOhneAbschluss, .arbeitsschutzEnde,
    .familienbeihilfeGrund, .familienbeihilfeKonto, .mitversicherungOhneGrund, .nachtruhe, .unterhaltsvorschuss, .hundGefaehrlich, .bestattung,
    .berufsreife, .motorradAVorbesitz, .studienberechtigungFH, .jungerErwachsenerEnde, .lkw, .dreiradB, .waffenKategorieC, .linienpilot, .jugendhilfeEnde, .schischuleKaernten, .jugendvertrauensrat,
    .motorradADirekt, .bus, .familienbeihilfeEnde, .freifahrtEnde, .fischereiausschussWien, .familienbeihilfeBehindert, .waffenbesitzkarte, .adoption,
@@ -981,7 +981,7 @@ def thema : Zeile → Thema
     .verfahrenSelbst | .abstammungAuskunft | .vergehenPrivileg | .schutz207b | .volljaehrig | .eigenhaendigTestament |
     .ehe | .bestattung | .jungerErwachsenerEnde | .jugendhilfeEnde | .adoption | .verjaehrung | .onlineEinwilligung => .familieRecht
   | .kindergartenpflicht | .schulbeginn | .schulpflichtEnde | .integrationskurs | .lehrvertrag |
-    .ausbildungspflichtEnde | .freiwilligesSchuljahr | .berufsreife | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH |
+    .ausbildungspflichtEnde | .freiwilligesJahrOhneAbschluss | .berufsreife | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH |
     .schischuleKaernten => .schuleAusbildung
   | .karenz | .elternteilzeit | .pflegeSpital | .pflegeKind | .leichteArbeit | .dienstvertrag | .jugendlich |
     .betriebsratWaehlen | .sozialjahr | .kinderbetreuungTirol | .berufspilot | .betriebsratWaehlbar | .jugendvertrauensrat | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .arbeitsschutzEnde |
@@ -1212,9 +1212,9 @@ theorem waisenpension_nur_auf_antrag (n : Nat) (h : alter .mitversicherungOhneGr
     ASVG.Kindeseigenschaft.ohneGrund, und, ofBool, h18]
 
 /-- § 32 Abs 2a und 2b SchUG: Ein freiwilliges zehntes oder elftes Schuljahr nur, wer an dessen Beginn noch keine 18 ist. -/
-theorem freiwilligesSchuljahr_unter (geburt beginn : Datum) (z b : Bool)
+theorem freiwilligesJahrOhneAbschluss_unter (geburt beginn : Datum) (z b : Bool)
     (h : SchUG.Schuldauer.freiwilligesJahr .mittelschuleOderPoly false 10 geburt beginn z b = true) :
-    Datum.lt beginn (geburt.plusJahre (alter .freiwilligesSchuljahr)) = true := by
+    Datum.lt beginn (geburt.plusJahre (alter .freiwilligesJahrOhneAbschluss)) = true := by
   simp only [SchUG.Schuldauer.freiwilligesJahr, Bool.and_eq_true] at h
   exact h.1.1.2
 

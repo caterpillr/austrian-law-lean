@@ -55,6 +55,7 @@ import AustrianLawLean.UStG.Veranlagung
 import AustrianLawLean.BMSVG.Abfertigung
 import AustrianLawLean.BMSVG.KassenAuswahl9
 import AustrianLawLean.BMSVG.AuszahlungFaellig15
+import AustrianLawLean.SchUG.Fernbleiben
 import AustrianLawLean.SchUG.Gegenstaende
 import AustrianLawLean.SchUG.Schulveranstaltungen
 import AustrianLawLean.SchUG.Widerspruch
@@ -1302,9 +1303,22 @@ theorem schulwechsel_hinweise :
     (TNRSG.Jugendliche.alleLaender.map fun bl => (SchUG.Leistungsniveaus.antragsschluss bl 2027).frueh) =
       TNRSG.Jugendliche.alleLaender.map (fun bl => if bl = .burgenland ∨ bl = .niederoesterreich ∨ bl = .wien then tagNr 2027 6 4 else tagNr 2027 6 11) ∧
     SchUG.Leistungsniveaus.anmeldeschluss false ⟨2027, 9, 22⟩ = .am (tagNr 2027 9 27) ∧
-    SchUG.Schulwechsel.inDiePolytechnische 2027 ⟨2027, 12, 31⟩ = .ja ∧ SchUG.Schulwechsel.inDiePolytechnische 2027 ⟨2028, 1, 3⟩ = .nein ∧
+    SchUG.Schulwechsel.polytechnischeNochMoeglich 2027 ⟨2027, 12, 31⟩ = .ja ∧ SchUG.Schulwechsel.polytechnischeNochMoeglich 2027 ⟨2028, 1, 3⟩ = .nein ∧
     SchUG.Schulwechsel.ausgleichspruefungRechtzeitig false ⟨2027, 9, 6⟩ ⟨2027, 11, 30⟩ = .ja ∧
     SchUG.Schulwechsel.ausgleichspruefungRechtzeitig false ⟨2027, 9, 6⟩ ⟨2027, 12, 1⟩ = .nein := by
+  decide +kernel
+
+/-- **Satz:** Der Hinweis zum unentschuldigten Fehlen: Wer an einer mittleren oder höheren Schule sechs Schultage hintereinander, sechs einzelne Schultage oder 31 Stunden
+    unentschuldigt fehlt und auf die Aufforderung nicht binnen einer Woche antwortet, gilt als abgemeldet; Schulpflichtige nie. Ab 1. September 2027 muss die Antwort eine
+    Rechtfertigung angeben, und auch das freiwillige zehnte oder elfte Schuljahr ist erfasst. -/
+theorem fernbleiben_hinweis :
+    SchUG.Fernbleiben.abgemeldetAm ⟨2027, 3, 1⟩ false true false { zusammenhaengend := 6 } = true ∧
+    SchUG.Fernbleiben.abgemeldetAm ⟨2027, 3, 1⟩ false true false { zusammenhaengend := 1, nichtZusammenhaengend := 6 } = true ∧
+    SchUG.Fernbleiben.abgemeldetAm ⟨2027, 3, 1⟩ false true false { zusammenhaengend := 1, stunden := 31 } = true ∧
+    SchUG.Fernbleiben.abgemeldetAm ⟨2027, 3, 1⟩ false true false { zusammenhaengend := 6, mitteilungBinnenWoche := true } = false ∧
+    SchUG.Fernbleiben.abgemeldetAm ⟨2027, 3, 1⟩ true true false { zusammenhaengend := 6 } = false ∧
+    SchUG.Fernbleiben.abgemeldetAm ⟨2027, 9, 1⟩ false true false { zusammenhaengend := 6, mitteilungBinnenWoche := true } = true ∧
+    [(⟨2027, 8, 31⟩ : Grundlagen.Datum), ⟨2027, 9, 1⟩].map (SchUG.Fernbleiben.abgemeldetAm · false false true { zusammenhaengend := 6 }) = [false, true] := by
   decide +kernel
 
 /-- **Satz:** Die Hinweise zum Fahrtgeld: Schulfahrtbeihilfe für das Schuljahr 2025/26 bis Mittwoch, 30. Juni 2027, Fahrtenbeihilfe für Lehrlinge

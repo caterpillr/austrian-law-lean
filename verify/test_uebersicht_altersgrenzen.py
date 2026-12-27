@@ -141,7 +141,7 @@ SOLL = [
     ("wetten", "§ 19 Wiener Wettengesetz + § 25 Wiener Wettengesetz", "LWI40012705 LWI40012683", "WrWettG/Spielerschutz", "235c6475b7"),
     ("bordellZutritt", "§ 8 Kärntner Prostitutionsgesetz + § 8 Oö. Sexualdienstleistungsgesetz + § 10 Steiermärkisches Prostitutionsgesetz", "LKT40008312 LOO40018709 LST40033178", "KtnProstG/Betrieb", "e6129802c5"),
     ("ausbildungspflichtEnde", "§ 3 Ausbildungspflichtgesetz", "NOR40262640", "APflG/Ausbildungspflicht", "ecddad03a1"),
-    ("freiwilligesSchuljahr", "§ 32 Schulunterrichtsgesetz", "NOR40212102", "SchUG/Schuldauer", "1368099cda"),
+    ("freiwilligesJahrOhneAbschluss", "§ 32 Schulunterrichtsgesetz", "NOR40212102", "SchUG/Schuldauer", "1368099cda"),
     ("arbeitsschutzEnde", "§ 3 Kinder- und Jugendbeschäftigungsgesetz", "NOR12113234", "KJBG/Altersgrenzen", "d84f4dd2ab"),
     ("familienbeihilfeGrund", "§ 2 Familienlastenausgleichsgesetz", "NOR40280887", "FLAG/Familienbeihilfe", "c1fd3af79b"),
     ("familienbeihilfeKonto", "§ 14 Familienlastenausgleichsgesetz", "NOR40246367", "FLAG/Auszahlung", "c99bd598c7"),
