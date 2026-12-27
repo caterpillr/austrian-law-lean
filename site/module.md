@@ -4813,9 +4813,12 @@
 | [`VbgBergfG/Bergfuehrer.lean`](AustrianLawLean/VbgBergfG/Bergfuehrer.lean) | § 4 Abs 1, 3, 4 Vorarlberger Bergführergesetz | `vbg_ausschluss_schlaegt_offen`, `konzession_ja_nur_wenn`, `widerruf_grenze_beidseitig`, `achtzehn_grenze_beidseitig`, `vbg_geltungsbeginn_grenze` |
 | [`VbgBergfG/Schulen.lean`](AustrianLawLean/VbgBergfG/Schulen.lean) | §§ 27, 29 Abs 4, 33, 48 Abs 3 des Vorarlberger Bergführergesetzes (Schulen) | `ruhen_beendet_nicht_mehr` |
 | [`VbgBergfG/Wanderfuehrer.lean`](AustrianLawLean/VbgBergfG/Wanderfuehrer.lean) | §§ 22, 23, 26, 47 Abs 4 des Vorarlberger Bergführergesetzes (Wanderführer) | `altberechtigung_enger`, `untersagung_braucht_beides` |
+| [`VbgBestG/Anlagen.lean`](AustrianLawLean/VbgBestG/Anlagen.lean) | §§ 4, 28, 29, 30, 34, 36, 37, 52, 53, 56, 59, 66 Vorarlberger Bestattungsgesetz (Anlagen, Fristen) | `friedhofPflicht_faelle`, `urnenstaette_alle_noetig`, `pauschale_grenzen` |
 | [`VbgBestG/Bestimmung.lean`](AustrianLawLean/VbgBestG/Bestimmung.lean) | §§ 3 Abs 2 und 6, 25 Abs 7 Vorarlberger Bestattungsgesetz (Bestimmungsrecht, Urne außerhalb) | `teil_auf_friedhof_noetig` |
 | [`VbgBestG/Fristen.lean`](AustrianLawLean/VbgBestG/Fristen.lean) | §§ 7 Abs 1, 22 Abs 1 Vbg. BestG: Totenbeschau, Bestattungspflicht 72 Stunden und zehn Tage, Genehmigung | `bestattung_grenze_mit_kuehlung`, `klaerung_offen_offen` |
+| [`VbgBestG/Gebuehren.lean`](AustrianLawLean/VbgBestG/Gebuehren.lean) | §§ 38 Abs 1, 39 Abs 1, 40 Abs 1 und 3, 41, 42, 46 bis 51 Vorarlberger Bestattungsgesetz (Gebühren, Benützungsrecht) | `uebertragung_faelle`, `faellig_faelle`, `privatEntgelt_nie` |
 | [`VbgBestG/Grab.lean`](AustrianLawLean/VbgBestG/Grab.lean) | §§ 26, 35, 38, 39, 40, 45, 66 Vorarlberger Bestattungsgesetz | `genehmigung_gebunden`, `altrecht_erloschen`, `auflassung_faelle` |
+| [`VbgBestG/Leiche.lean`](AustrianLawLean/VbgBestG/Leiche.lean) | §§ 3, 5, 6, 12, 13, 16, 18, 20, 24, 25 Vorarlberger Bestattungsgesetz (Umgang mit der Leiche) | `ueberlassung_faelle`, `obduktion_ohne_zustimmung`, `ueberfuehrung_faelle` |
 | [`VbgBestG/Strafen.lean`](AustrianLawLean/VbgBestG/Strafen.lean) | § 65 Vorarlberger Bestattungsgesetz, Verwaltungsstrafen | `ordnung_nur_groeblich` |
 | [`VbgBZG/Bienenstand.lean`](AustrianLawLean/VbgBZG/Bienenstand.lean) | §§ 2, 3, 10 Vbg. Bienenzuchtgesetz | `vbg_sensibel_sieben`, `vbg_wander_vierhundert_und_beeintraechtigung` |
 | [`VbgBZG/Strafen.lean`](AustrianLawLean/VbgBZG/Strafen.lean) | §§ 8, 9 Vbg. Bienenzuchtgesetz | `vbg_strafrahmen` |
