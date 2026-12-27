@@ -34,7 +34,7 @@ besteht und der Betreiber dieser Einrichtung die im ersten Satz normierte Verpfl
 §§ 20, 20a, 22, 22a, 23, 24 und 25 gelten in der verwendeten Fassung seit 7. Juli 2015, § 21 seit 1. Februar 2018. Für Tage davor
 sagen die Funktionen nichts (`none`). Vor dem 7. Juli 2015 kannte § 20 Naturbestattungsanlagen und Krematorien nicht in dieser
 Form, und § 22a gab es nicht. Nach § 44 Abs 1 bleiben die bei Inkrafttreten des Gesetzes bestehenden Betriebsrechte und
-Bewilligungen aufrecht; ein `ohneBewilligung` sagt nichts über solche alten Rechte.
+Bewilligungen aufrecht; `bewilligungZuErteilen` sagt nichts über solche alten Rechte.
 
 ## Lesarten
 
@@ -50,15 +50,15 @@ Bewilligungen aufrecht; ein `ohneBewilligung` sagt nichts über solche alten Rec
 * **Nachweis fehlt** (LVwG Niederösterreich, 11. 4. 2022, LVwG-AV-169/001-2022, ECLI:AT:LVWGNI:2022:LVwG.AV.169.001.2022):
   Ein fehlender Nachweis nach § 21 Abs 5 Z 4 ist ein Formgebrechen nach § 13 Abs 3 AVG und damit zur Verbesserung aufzutragen.
 * **Naturbestattungsanlage ohne Bewilligung** (VwGH 23. 9. 2026, Ro 2023/11/0017, ECLI:AT:VWGH:2026:RO2023110017.J00, Rz 48
-  und 49): Ob eine Anlage vorliegt, ist eine Gesamtbetrachtung; aus der Beisetzung einer einzigen Urne folgt sie nicht. Ob eine
-  Anlage vorliegt, ist darum Eingabe (`Wertung`).
-* Der LVwG hatte zuvor enger entschieden, eine Anlage liege schon vor, wenn mehr als eine Urne beigesetzt werden solle (6. 2.
+  und 49): Ob eine Anlage vorliegt, ist eine Gesamtbetrachtung; aus der Beisetzung einer einzigen Urne folgt sie nicht. Diese
+  Frage rechnet das Modell nicht; die Funktionen setzen die Art der Anlage voraus.
+* Der LVwG hatte zuvor weiter entschieden, eine Anlage liege schon vor, wenn mehr als eine Urne beigesetzt werden solle (6. 2.
   2019, LVwG-AV-819/001-2018); das Modell folgt dem VwGH.
 
 ## Nicht modelliert
 
 * § 20 Abs 1 und § 20a Abs 1 (Begriffe) außer als Art der Anlage; § 20 Abs 3 Satz 2 (Heranziehung Dritter).
-* § 21 Abs 3 (Auflagen), Abs 5a (Entfall der Urkunden), Abs 6 (Stellungnahme der Gemeinde) und Abs 7 (Fertigstellungsanzeige;
+* § 21 Abs 1 (dass eine Bewilligung nötig ist), Abs 3 (Auflagen), Abs 5a (Entfall der Urkunden), Abs 6 (Stellungnahme der Gemeinde) und Abs 7 (Fertigstellungsanzeige;
   Strafe in `NOeBestG.Strafen`).
 * § 22 Abs 2 und 4 (Auflagen, Aufbewahrung des Verzeichnisses).
 * § 23 Abs 1 Satz 3 (Zulassung aller Berechtigten beim Dritten), Abs 2 und 3 (Gestaltung).
@@ -84,22 +84,23 @@ inductive Anlage where
   | krematorium
   deriving DecidableEq, Repr
 
-/-- Wer betreibt. -/
-inductive Betreiber where
-  | gemeindeOderVerband
-  | kircheOderReligionsgesellschaft
-  | friedhofsbetreiber
-  | bestattungsunternehmen
-  | privatperson
-  deriving DecidableEq, Repr
+/-- Eigenschaften dessen, der betreiben will; sie schließen einander nicht aus (eine Gemeinde mit Friedhof hat zwei). -/
+structure Betreiber where
+  gemeindeOderVerband : Bool
+  kircheOderReligionsgesellschaft : Bool
+  /-- Betreibt schon einen Friedhof oder eine Naturbestattungsanlage. -/
+  betreibtFriedhofOderNaturanlage : Bool
+  befugtesBestattungsunternehmen : Bool
+  deriving DecidableEq
 
-/-- § 20 Abs 2 und § 20a Abs 2: Wer darf errichten und betreiben? Für private Begräbnisstätten nennt das Gesetz keinen Kreis
-(`none`). Als Friedhofsbetreiber zählen die Betreiber von Friedhöfen und Naturbestattungsanlagen. -/
+/-- § 20 Abs 2 und § 20a Abs 2: Wer darf errichten und betreiben? Friedhöfe und Naturbestattungsanlagen: Gemeinden, Verbände,
+anerkannte Kirchen. Krematorien: Betreiber von Friedhöfen und Naturbestattungsanlagen sowie befugte Bestattungsunternehmen. Für
+private Begräbnisstätten nennt das Gesetz keinen Kreis (`none`). -/
 def betreiberZulaessig (stichtag : Datum) (a : Anlage) (b : Betreiber) : Option Bool :=
   match a with
   | .privateBegraebnisstaette => none
-  | .krematorium => seit fassungJuli2015 stichtag (b == .friedhofsbetreiber || b == .bestattungsunternehmen)
-  | _ => seit fassungJuli2015 stichtag (b == .gemeindeOderVerband || b == .kircheOderReligionsgesellschaft)
+  | .krematorium => seit fassungJuli2015 stichtag (b.betreibtFriedhofOderNaturanlage || b.befugtesBestattungsunternehmen)
+  | _ => seit fassungJuli2015 stichtag (b.gemeindeOderVerband || b.kircheOderReligionsgesellschaft)
 
 /-- § 20 Abs 3: Muss die Gemeinde einen Friedhof betreiben? Wenn keiner den Bedarf deckt. -/
 def friedhofsPflicht (stichtag : Datum) (bedarfGedeckt : Wertung) : Option Wertung :=
@@ -219,14 +220,13 @@ example : bewilligungZuErteilen ⟨2026, 3, 1⟩ .privateBegraebnisstaette .eige
 
 /-- Betreiber, Bedarf und Gutachten. -/
 theorem betreiber_faelle :
-    betreiberZulaessig ⟨2026, 3, 1⟩ .friedhof .gemeindeOderVerband = some true ∧
-    betreiberZulaessig ⟨2026, 3, 1⟩ .friedhof .kircheOderReligionsgesellschaft = some true ∧
-    betreiberZulaessig ⟨2026, 3, 1⟩ .naturbestattungsanlage .bestattungsunternehmen = some false ∧
-    betreiberZulaessig ⟨2026, 3, 1⟩ .friedhof .privatperson = some false ∧
-    betreiberZulaessig ⟨2026, 3, 1⟩ .krematorium .bestattungsunternehmen = some true ∧
-    betreiberZulaessig ⟨2026, 3, 1⟩ .krematorium .friedhofsbetreiber = some true ∧
-    betreiberZulaessig ⟨2026, 3, 1⟩ .krematorium .gemeindeOderVerband = some false ∧
-    betreiberZulaessig ⟨2026, 3, 1⟩ .privateBegraebnisstaette .privatperson = none ∧
+    betreiberZulaessig ⟨2026, 3, 1⟩ .friedhof ⟨true, false, false, false⟩ = some true ∧
+    betreiberZulaessig ⟨2026, 3, 1⟩ .friedhof ⟨false, true, false, false⟩ = some true ∧
+    betreiberZulaessig ⟨2026, 3, 1⟩ .naturbestattungsanlage ⟨false, false, true, true⟩ = some false ∧
+    betreiberZulaessig ⟨2026, 3, 1⟩ .krematorium ⟨false, false, false, true⟩ = some true ∧
+    betreiberZulaessig ⟨2026, 3, 1⟩ .krematorium ⟨true, false, true, false⟩ = some true ∧
+    betreiberZulaessig ⟨2026, 3, 1⟩ .krematorium ⟨true, true, false, false⟩ = some false ∧
+    betreiberZulaessig ⟨2026, 3, 1⟩ .privateBegraebnisstaette ⟨false, false, false, false⟩ = none ∧
     friedhofsPflicht ⟨2026, 3, 1⟩ .nein = some .ja ∧ friedhofsPflicht ⟨2026, 3, 1⟩ .ja = some .nein ∧
     gutachtenNoetig ⟨2026, 3, 1⟩ .krematorium = some false ∧ gutachtenNoetig ⟨2026, 3, 1⟩ .privateBegraebnisstaette = some true ∧
     gutachtenNoetig ⟨2018, 1, 31⟩ .friedhof = none := by decide

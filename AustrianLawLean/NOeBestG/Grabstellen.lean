@@ -52,7 +52,8 @@ die Funktionen nichts (`none`); vor dem 7. Juli 2015 sprach § 26 von anderen Gr
   (`Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung`). Die Kundmachungsfrist des § 29 Abs 3 beginnt mit dem
   Tag der Kundmachung; der Text nennt keine eigene Zählweise.
 * § 29 Abs 3 und § 32 Abs 2 im Jahr 2020: Ob die COVID-19-Unterbrechung (22. März bis 30. April 2020) diese Fristen erfasst, ist
-  nicht geprüft; dann `offen`.
+  nicht geprüft. Was bis zum rechnerischen Ende geschieht, ist davon unberührt; danach bleibt es ohne obere Grenze `offen`.
+  Ein gar nicht entferntes Denkmal geht in jedem Fall auf die Gemeinde über.
 * § 33 Abs 3: Der Monatserste, mit dem die Frist beginnt, ist der erste Tag des Monats nach dem Tag des Anschlags an der
   Gemeindetafel.
 
@@ -66,13 +67,13 @@ ergab die Suche (27. Dezember 2026) keine Entscheidung.
 ## Nicht modelliert
 
 * § 26 Abs 1 bis 3 (Grabarten, Inhalt des Ansuchens und des Bescheids).
-* § 31 Abs 1 Satz 2 außer als Person der Anzeige; die Strafe steht in `NOeBestG.Strafen`.
+* § 31 Abs 1 (Anzeige der Bestattung und wer sie erstattet); die Strafe steht in `NOeBestG.Strafen`.
 * § 32 Abs 1 (Beilagen), Abs 3 (Gestattung vor Fristablauf), Abs 4 (Pflanzen und Bäume).
 * § 33 Abs 1 (Höchstfrist: `NOeBestG.Grab.instandsetzungsfristZulaessig`), Abs 2 (Sofortmaßnahmen) und Abs 5 (Mahnung:
   `NOeBestG.Grab.entzugMitEndeVon`).
 -/
 
--- Modultabelle: §§ 26, 29 Abs 3 bis 5, 31, 32, 33 NÖ Bestattungsgesetz 2007 (Grabstellen) | `gemeindemitglied_nie_abgelehnt`, `denkmal_bleibt_bei_rechtzeitiger_entfernung`
+-- Modultabelle: §§ 26, 29 Abs 3 bis 5, 31, 32, 33 NÖ Bestattungsgesetz 2007 (Grabstellen) | `sperre_wirkt_nicht_bei_bindung`, `denkmal_bleibt_bei_rechtzeitiger_entfernung`
 
 namespace AustrianLawLean.NOeBestG.Grabstellen
 
@@ -101,9 +102,9 @@ def ablehnbar (stichtag : Datum) (b : Bindung) (sperreBeschlossen kundgemacht au
   seit fassungJuli2015 stichtag (!b.irgendeine && sperreBeschlossen && kundgemacht && ausBelagsgrund)
 
 /-- § 26 Abs 5: Darf das Ansuchen um eine Grabstelle in einem bestimmten Friedhof abgelehnt werden? Bei nur einem Friedhof
-`none`. `teilgebietVorbehalten` und `ausTeilgebiet`: die Friedhofsordnung behält die Benützung der Bevölkerung eines Teilgebiets
+`none`. `false` heißt nur: Abs 5 gibt keinen Ablehnungsgrund; die Sperre nach Abs 4 (`ablehnbar`) bleibt daneben. `teilgebietVorbehalten` und `ausTeilgebiet`: die Friedhofsordnung behält die Benützung der Bevölkerung eines Teilgebiets
 vor, die Person kommt (nicht) daraus. -/
-def bestimmterFriedhofAblehnbar (stichtag : Datum) (mehrereFriedhoefe aufgelassen raummangelGesperrt teilgebietVorbehalten
+def friedhofAblehnbarNachAbs5 (stichtag : Datum) (mehrereFriedhoefe aufgelassen raummangelGesperrt teilgebietVorbehalten
     ausTeilgebiet : Bool) : Option Bool :=
   if !mehrereFriedhoefe then none
   else seit fassungJuli2015 stichtag (aufgelassen || raummangelGesperrt || (teilgebietVorbehalten && !ausTeilgebiet))
@@ -119,8 +120,10 @@ def kundmachungEnde (kundmachung : Datum) : Datum := kundmachung.plusMonate 4
 
 /-- Wem das Grabdenkmal gehört. -/
 inductive Denkmal where
-  /-- Die bisherige berechtigte Person behält es (entfernt oder an eine neue berechtigte Person übertragen). -/
+  /-- Die bisherige berechtigte Person behält es (rechtzeitig entfernt). -/
   | bleibtDerPerson
+  /-- Das Eigentum ist nachweislich an die neue berechtigte Person der Grabstelle übertragen. -/
+  | neueBerechtigtePerson
   /-- Das Eigentum geht auf die Gemeinde über; sie kann die Abtragungskosten vorschreiben. -/
   | gemeinde
   | offen
@@ -131,22 +134,23 @@ neue berechtigte Person der Grabstelle. `none` vor dem 7. Juli 2015 oder bei Ent
 def denkmalEigentum (kundmachung : Datum) (entfernt : Option Datum) (uebertragen : Bool) : Option Denkmal :=
   if (entfernt.any (fun t => Datum.lt t kundmachung)) then none
   else seit fassungJuli2015 kundmachung <|
-    if uebertragen then .bleibtDerPerson
+    if uebertragen then .neueBerechtigtePerson
     else match entfernt with
       | some t =>
-        if covidZeit kundmachung (kundmachungEnde kundmachung) then .offen
-        else match rechtzeitigMitOderOhneVerschiebung (kundmachungEnde kundmachung) t with
-          | .ja => .bleibtDerPerson
-          | .nein => .gemeinde
-          | .offen => .offen
-      | none => if covidZeit kundmachung (kundmachungEnde kundmachung) then .offen else .gemeinde
+        match rechtzeitigMitOderOhneVerschiebung (kundmachungEnde kundmachung) t with
+        | .ja => .bleibtDerPerson
+        | r =>
+          if covidZeit kundmachung (kundmachungEnde kundmachung) then .offen
+          else if r = .nein then .gemeinde else .offen
+      | none => .gemeinde
 
 /-- § 29 Abs 5: Darf die Gemeinde Leichenreste und Urnen in einer gemeindeeigenen Grabstelle beisetzen (nach Ablauf der
 Kundmachungsfrist)? -/
 def umbettungZulaessig (kundmachung tag : Datum) : Option Wertung :=
   seit fassungJuli2015 kundmachung
-    (if covidZeit kundmachung (kundmachungEnde kundmachung) then .offen
-     else Wertung.nicht (rechtzeitigMitOderOhneVerschiebung (kundmachungEnde kundmachung) tag))
+    (match rechtzeitigMitOderOhneVerschiebung (kundmachungEnde kundmachung) tag with
+     | .ja => .nein
+     | r => if covidZeit kundmachung (kundmachungEnde kundmachung) then .offen else Wertung.nicht r)
 
 /-! ## Bestattung in der Grabstelle (§ 31) -/
 
@@ -178,8 +182,9 @@ def untersagungsgrund (stichtag : Datum) (unwuerdig beeintraechtigt ordnungswidr
 def untersagungRechtzeitig (einlangen bescheid : Datum) : Option Wertung :=
   if Datum.lt bescheid einlangen then none
   else seit fassung2015 einlangen <|
-    if covidZeit einlangen (einlangen.plusTage 28) then .offen
-    else rechtzeitigMitOderOhneVerschiebung (einlangen.plusTage 28) bescheid
+    match rechtzeitigMitOderOhneVerschiebung (einlangen.plusTage 28) bescheid with
+    | .ja => .ja
+    | r => if covidZeit einlangen (einlangen.plusTage 28) then .offen else r
 
 /-! ## Instandsetzung bei unbekanntem Aufenthalt (§ 33 Abs 3 und 4) -/
 
@@ -195,38 +200,40 @@ def entzugsJahr (fristEnde : Datum) (instandgesetzt : Bool) : Option Nat :=
 
 /-! ## Sätze -/
 
-/-- Fristen, die die COVID-19-Zeit 2020 berühren, bleiben offen; eine vorher abgelaufene nicht. -/
+/-- Berührt die Frist die COVID-19-Zeit 2020, steht nur fest, was bis zum rechnerischen Ende geschieht; danach `offen`. -/
 theorem covid_offen :
-    denkmalEigentum ⟨2020, 3, 1⟩ (some ⟨2020, 6, 1⟩) false = some .offen ∧
-    denkmalEigentum ⟨2020, 3, 1⟩ none true = some .bleibtDerPerson ∧
+    denkmalEigentum ⟨2020, 3, 1⟩ (some ⟨2020, 6, 1⟩) false = some .bleibtDerPerson ∧
+    denkmalEigentum ⟨2020, 3, 1⟩ (some ⟨2020, 8, 1⟩) false = some .offen ∧
+    denkmalEigentum ⟨2020, 3, 1⟩ none false = some .gemeinde ∧
+    umbettungZulaessig ⟨2020, 1, 1⟩ ⟨2020, 4, 1⟩ = some .nein ∧
     umbettungZulaessig ⟨2020, 1, 1⟩ ⟨2020, 6, 1⟩ = some .offen ∧
-    untersagungRechtzeitig ⟨2020, 3, 2⟩ ⟨2020, 3, 20⟩ = some .offen ∧
+    untersagungRechtzeitig ⟨2020, 3, 2⟩ ⟨2020, 3, 20⟩ = some .ja ∧
+    untersagungRechtzeitig ⟨2020, 3, 2⟩ ⟨2020, 4, 10⟩ = some .offen ∧
     untersagungRechtzeitig ⟨2020, 2, 3⟩ ⟨2020, 3, 2⟩ = some .ja ∧
     covidZeit ⟨2020, 4, 30⟩ ⟨2020, 8, 30⟩ = true ∧ covidZeit ⟨2020, 5, 1⟩ ⟨2020, 9, 1⟩ = false ∧
     covidZeit ⟨2019, 11, 21⟩ ⟨2020, 3, 22⟩ = true ∧ covidZeit ⟨2019, 11, 21⟩ ⟨2020, 3, 21⟩ = false := by decide +kernel
 
-/-- Ein Gemeindemitglied, ein Todesfall im Gemeindegebiet oder eine Gemeinde ohne Friedhof: Der Antrag darf trotz Sperre nicht
-abgelehnt werden. -/
-theorem gemeindemitglied_nie_abgelehnt (stichtag : Datum) (b : Bindung) (s k a : Bool) (h : b.irgendeine = true)
+/-- Ein Gemeindemitglied, ein Todesfall im Gemeindegebiet oder eine Gemeinde ohne Friedhof: Wegen der Sperre darf der Antrag nicht
+abgelehnt werden (für einen bestimmten Friedhof kann Abs 5 greifen). -/
+theorem sperre_wirkt_nicht_bei_bindung (stichtag : Datum) (b : Bindung) (s k a : Bool) (h : b.irgendeine = true)
     (hd : Datum.le fassungJuli2015 stichtag = true) : ablehnbar stichtag b s k a = some false := by
   simp [ablehnbar, seit, h, hd]
 
 /-- Anwendung: Tod im Gemeindegebiet trotz beschlossener Sperre. -/
 example : ablehnbar ⟨2026, 3, 1⟩ ⟨false, false, true, false⟩ true true true = some false :=
-  gemeindemitglied_nie_abgelehnt _ _ _ _ _ rfl (by decide)
+  sperre_wirkt_nicht_bei_bindung _ _ _ _ _ rfl (by decide)
 
 /-- Wer das Denkmal vor dem rechnerischen Ende der vier Monate entfernt, behält es. -/
 theorem denkmal_bleibt_bei_rechtzeitiger_entfernung :
     denkmalEigentum ⟨2026, 3, 2⟩ (some ⟨2026, 7, 2⟩) false = some .bleibtDerPerson ∧
     denkmalEigentum ⟨2026, 3, 2⟩ (some ⟨2026, 7, 3⟩) false = some .gemeinde ∧
     denkmalEigentum ⟨2026, 3, 2⟩ none false = some .gemeinde ∧
-    denkmalEigentum ⟨2026, 3, 2⟩ none true = some .bleibtDerPerson ∧
+    denkmalEigentum ⟨2026, 3, 2⟩ none true = some .neueBerechtigtePerson ∧
     denkmalEigentum ⟨2026, 3, 2⟩ (some ⟨2026, 3, 1⟩) false = none ∧
     denkmalEigentum ⟨2015, 7, 6⟩ none false = none := by decide +kernel
 
-/-- Ende am Samstag: Vier Monate nach dem 4. April 2026 ist der 4. August (Dienstag); nach dem 5. April 2026 ist der 5. August.
-Endet die Frist an einem Samstag (Kundmachung 7. März 2026: 7. Juli, Dienstag; 11. April 2026: 11. August, Dienstag; 15. April
-2026: 15. August, Samstag und Feiertag), ist eine Entfernung am folgenden Montag (17. August) offen. -/
+/-- Kundmachung am 15. April 2026: Das rechnerische Ende, der 15. August, ist ein Samstag und Feiertag. Eine Entfernung bis
+dahin ist rechtzeitig, am Montag, dem 17. August, offen, am 18. August zu spät. -/
 theorem denkmal_grenze :
     denkmalEigentum ⟨2026, 4, 15⟩ (some ⟨2026, 8, 17⟩) false = some .offen ∧
     denkmalEigentum ⟨2026, 4, 15⟩ (some ⟨2026, 8, 15⟩) false = some .bleibtDerPerson ∧
@@ -244,12 +251,12 @@ theorem zuweisung_faelle :
     ablehnbar ⟨2026, 3, 1⟩ ⟨true, false, false, false⟩ true true true = some false ∧
     ablehnbar ⟨2026, 3, 1⟩ ⟨false, true, false, false⟩ true true true = some false ∧
     ablehnbar ⟨2026, 3, 1⟩ ⟨false, false, false, true⟩ true true true = some false ∧
-    bestimmterFriedhofAblehnbar ⟨2026, 3, 1⟩ false true true true false = none ∧
-    bestimmterFriedhofAblehnbar ⟨2026, 3, 1⟩ true true false false false = some true ∧
-    bestimmterFriedhofAblehnbar ⟨2026, 3, 1⟩ true false true false false = some true ∧
-    bestimmterFriedhofAblehnbar ⟨2026, 3, 1⟩ true false false true false = some true ∧
-    bestimmterFriedhofAblehnbar ⟨2026, 3, 1⟩ true false false true true = some false ∧
-    bestimmterFriedhofAblehnbar ⟨2026, 3, 1⟩ true false false false false = some false := by decide
+    friedhofAblehnbarNachAbs5 ⟨2026, 3, 1⟩ false true true true false = none ∧
+    friedhofAblehnbarNachAbs5 ⟨2026, 3, 1⟩ true true false false false = some true ∧
+    friedhofAblehnbarNachAbs5 ⟨2026, 3, 1⟩ true false true false false = some true ∧
+    friedhofAblehnbarNachAbs5 ⟨2026, 3, 1⟩ true false false true false = some true ∧
+    friedhofAblehnbarNachAbs5 ⟨2026, 3, 1⟩ true false false true true = some false ∧
+    friedhofAblehnbarNachAbs5 ⟨2026, 3, 1⟩ true false false false false = some false := by decide
 
 /-- § 31: Höchstbelag, Zusammenlegung, freie Grabstelle. -/
 theorem belegung_faelle :

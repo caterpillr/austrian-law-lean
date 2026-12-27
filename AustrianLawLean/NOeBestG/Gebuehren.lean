@@ -35,8 +35,6 @@ Friedhofsgebührenordnungen bis zu neuen weiter; die Höhe der Gebühren steht n
 
 ## Lesarten
 
-* § 36 Abs 4: Wie die anteilige Gebühr bei einer Verlängerung nach § 27 Abs 6 zu rechnen ist, sagt der Text nicht; das Modell
-  sagt nur, dass sie anteilig ist, und gibt keinen Betrag.
 * § 39: ‚anteilsmäßiges Guthaben‘ ohne Rechenweise. Das Modell gibt Grenzen: mindestens der Anteil der ganzen noch nicht
   begonnenen Kalenderjahre, höchstens der Anteil einschließlich des laufenden Jahres, bezogen auf die Dauer des Rechts.
 * § 37 Abs 1: ‚nach begonnenen Tagen‘ liest das Modell als Kalendertage oder als 24-Stunden-Abschnitte; der Betrag steht nur,
@@ -49,12 +47,15 @@ Friedhofsgebührenordnungen bis zu neuen weiter; die Höhe der Gebühren steht n
   Gemeinderates voraus.
 * **Eigenleistungen** (LVwG Niederösterreich, 29. 5. 2019, LVwG-AV-592/001-2019,
   ECLI:AT:LVWGNI:2019:LVwG.AV.592.001.2019): Die Beerdigungsgebühr entsteht mit der Beisetzung und trifft die
-  Vorsorgepflichtigen; eigene Arbeit mindert sie nicht.
+  Vorsorgepflichtigen. Für die Gebühr
+  ist eigene Arbeit (dort eines beauftragten Bestatters und Steinmetzen) ohne Bedeutung; über einen zivilrechtlichen
+  Ersatzanspruch ist damit nicht entschieden.
 
 ## Nicht modelliert
 
 * § 34 Abs 3 (verschiedene Höhen je Friedhof), § 35 Abs 2 (privatrechtliches Entgelt), § 36 Abs 2 und § 37 Abs 1 Sätze 2 und 3
   (Staffelung).
+* § 36 Abs 4 (anteilige Gebühr bei Verlängerung durch Belegung: ohne Rechenweise).
 * § 37 Abs 2 und 4 (Einäscherungs- und Enterdigungsgebühr außer der Art), Abs 3 Satz 2 (Herabsetzung für Kinder: nur ‚kann‘).
 * Höhe aller Gebühren (Verordnung der Gemeinde) und das Abgabenverfahren (BAO, Verjährung).
 -/
@@ -64,13 +65,16 @@ Friedhofsgebührenordnungen bis zu neuen weiter; die Höhe der Gebühren steht n
 namespace AustrianLawLean.NOeBestG.Gebuehren
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 open NOeBestG.Totenbeschau (seit fassung2015 fassungJuli2015)
 
 /-! ## Rahmen der Gebührenordnung (§§ 34 bis 36) -/
 
-/-- § 34 Abs 1 (LVwG-AV-639/001-2019): Eine Gebühr darf nur vorgeschrieben werden, wenn die Gemeinde die Anlage betreibt und der
-Gemeinderat die Gebühr beschlossen (verordnet) hat. -/
-def vorschreibbar (stichtag : Datum) (gemeindeBetreibt verordnungGemeinderat : Bool) : Option Bool :=
+/-- § 34 Abs 1 (LVwG-AV-639/001-2019): Gibt es die Grundlage, ohne die keine Gebühr vorgeschrieben werden darf (Anlage der
+Gemeinde, Verordnung des Gemeinderates)? Ob eine bestimmte Gebühr vorzuschreiben ist, hängt daneben an Art, Entstehen und
+Schuldner (§§ 35 bis 38). -/
+def vorschreibungsGrundlage (stichtag : Datum) (gemeindeBetreibt verordnungGemeinderat : Bool) : Option Bool :=
   seit fassung2015 stichtag (gemeindeBetreibt && verordnungGemeinderat)
 
 /-- § 34 Abs 2: Hält der voraussichtliche Jahresertrag die Grenze des doppelten Jahreserfordernisses? -/
@@ -93,10 +97,6 @@ inductive Gebuehrenart where
 /-- § 36 Abs 3: Die Verlängerungsgebühr darf nicht höher sein als die Grabstellengebühr. -/
 def verlaengerungsgebuehrZulaessig (stichtag : Datum) (grabstelleCent verlaengerungCent : Nat) : Option Bool :=
   seit fassungJuli2015 stichtag (decide (verlaengerungCent ≤ grabstelleCent))
-
-/-- § 36 Abs 4: Verlängert eine Belegung das Recht (§ 27 Abs 6), ist eine anteilige Gebühr festzusetzen. -/
-def anteiligeGebuehrNoetig (stichtag : Datum) (verlaengertDurchBelegung : Bool) : Option Bool :=
-  seit fassungJuli2015 stichtag verlaengertDurchBelegung
 
 /-- § 37 Abs 1: Die Zahl der begonnenen Tage aus Kalendertagen und 24-Stunden-Abschnitten: nur wenn beide gleich zählen. -/
 def kammerTage (stichtag : Datum) (kalendertage stunden : Nat) : Option Nat :=
@@ -133,9 +133,11 @@ def schuldEntsteht (stichtag : Datum) (g : Gebuehrenart) (e : Ereignis) : Option
     | .enterdigung, .bewilligungEnterdigung => true
     | _, _ => false
 
-/-- § 38 Abs 2: Letzter Tag für die Gebühr der anschließenden Verlängerung: der 31. Dezember des Endjahres. -/
-def verlaengerungFaelligBis (stichtag : Datum) (endeJahr : Nat) : Option Datum :=
-  seit fassungJuli2015 stichtag ⟨endeJahr, 12, 31⟩
+/-- § 38 Abs 2: Ist die Gebühr der anschließenden Verlängerung bis zum Ende der ablaufenden Benützungsdauer (31. Dezember)
+entrichtet? Fällt der 31. Dezember auf einen freien Tag, bleibt die Zeit bis zum nächsten Werktag `offen`. `nein` heißt nicht,
+dass das Recht schon erloschen ist (§ 27 Abs 7, § 29 Abs 2). -/
+def verlaengerungRechtzeitig (stichtag : Datum) (endeJahr : Nat) (zahlung : Datum) : Option Wertung :=
+  seit fassungJuli2015 stichtag (rechtzeitigMitOderOhneVerschiebung ⟨endeJahr, 12, 31⟩ zahlung)
 
 /-- Wer schuldet. -/
 inductive Schuldner where
@@ -158,6 +160,10 @@ def schuldner (stichtag : Datum) (g : Gebuehrenart) (eintrittNach28 : Bool) : Op
 def beerdigungsgebuehrCent (stichtag : Datum) (gebuehrCent _eigenleistungCent : Nat) : Option Nat :=
   seit fassungJuli2015 stichtag gebuehrCent
 
+/-- Die eigene Leistung ändert die Gebühr nicht. -/
+theorem eigenleistung_unerheblich (stichtag : Datum) (g a b : Nat) :
+    beerdigungsgebuehrCent stichtag g a = beerdigungsgebuehrCent stichtag g b := rfl
+
 /-! ## Rückerstattung (§ 39) -/
 
 /-- § 39: Besteht ein Anspruch auf Rückerstattung? Verzicht der berechtigten Person, Grabstelle unbelegt oder durch Enterdigung
@@ -168,18 +174,18 @@ def rueckerstattungAnspruch (verzicht : Datum) (endeJahr : Nat) (durchBerechtigt
     (durchBerechtigte && (unbelegt || leerDurchEnterdigung) && decide (verzicht.jahr ≤ endeJahr))
 
 /-- Grenzen des anteiligen Guthabens in Cent: `untergrenze` zählt nur die Kalenderjahre nach dem Jahr des Verzichts,
-`obergrenze` das Jahr des Verzichts mit. -/
+`obergrenze` das Jahr des Verzichts mit (höchstens die ganze Dauer). -/
 structure Spanne where
   untergrenze : Nat
   obergrenze : Nat
   deriving DecidableEq
 
-/-- § 39: Grenzen des Guthabens aus Gebühr, Dauer in Kalenderjahren und letztem Jahr (*Lesart*). `none` bei Dauer 0, einem
-Verzicht nach dem Ende oder vor Beginn der Dauer. -/
+/-- § 39: Grenzen des Guthabens aus Gebühr, Dauer in Kalenderjahren und letztem Jahr (*Lesart*). Ein Verzicht im Jahr vor Beginn
+der Dauer (§ 27 Abs 8) gibt die ganze Gebühr. `none` bei Dauer 0, einem Verzicht nach dem Ende oder noch früher. -/
 def guthabenSpanne (verzicht : Datum) (gebuehrCent dauerJahre endeJahr : Nat) : Option Spanne :=
-  if dauerJahre = 0 ∨ endeJahr < verzicht.jahr ∨ verzicht.jahr + dauerJahre < endeJahr + 1 then none
+  if dauerJahre = 0 ∨ endeJahr < verzicht.jahr ∨ verzicht.jahr + dauerJahre < endeJahr then none
   else seit fassung2015 verzicht
-    ⟨gebuehrCent * (endeJahr - verzicht.jahr) / dauerJahre, gebuehrCent * (endeJahr - verzicht.jahr + 1) / dauerJahre⟩
+    ⟨gebuehrCent * (endeJahr - verzicht.jahr) / dauerJahre, gebuehrCent * min dauerJahre (endeJahr - verzicht.jahr + 1) / dauerJahre⟩
 
 /-! ## Sätze -/
 
@@ -219,9 +225,8 @@ theorem rahmen_faelle :
     verlaengerungsgebuehrZulaessig ⟨2026, 3, 1⟩ 100 100 = some true ∧
     verlaengerungsgebuehrZulaessig ⟨2026, 3, 1⟩ 100 101 = some false ∧
     verlaengerungsgebuehrZulaessig ⟨2015, 7, 6⟩ 100 1 = none ∧
-    vorschreibbar ⟨2026, 3, 1⟩ true true = some true ∧ vorschreibbar ⟨2026, 3, 1⟩ true false = some false ∧
-    vorschreibbar ⟨2026, 3, 1⟩ false true = some false ∧ vorschreibbar ⟨2014, 12, 31⟩ true true = none ∧
-    anteiligeGebuehrNoetig ⟨2026, 3, 1⟩ true = some true ∧ anteiligeGebuehrNoetig ⟨2026, 3, 1⟩ false = some false := by decide
+    vorschreibungsGrundlage ⟨2026, 3, 1⟩ true true = some true ∧ vorschreibungsGrundlage ⟨2026, 3, 1⟩ true false = some false ∧
+    vorschreibungsGrundlage ⟨2026, 3, 1⟩ false true = some false ∧ vorschreibungsGrundlage ⟨2014, 12, 31⟩ true true = none := by decide
 
 /-- Leichenkammer: 3 Kalendertage und 49 bis 72 Stunden zählen gleich; bei 2 Kalendertagen und 49 Stunden nicht. -/
 theorem kammer_faelle :
@@ -240,7 +245,9 @@ theorem schuld_faelle :
     schuldEntsteht ⟨2026, 3, 1⟩ .beerdigung .beisetzung = some true ∧
     schuldEntsteht ⟨2026, 3, 1⟩ .enterdigung .bewilligungEnterdigung = some true ∧
     schuldEntsteht ⟨2026, 3, 1⟩ .enterdigung .beisetzung = some false ∧
-    verlaengerungFaelligBis ⟨2026, 3, 1⟩ 2030 = some ⟨2030, 12, 31⟩ ∧
+    verlaengerungRechtzeitig ⟨2026, 3, 1⟩ 2030 ⟨2030, 12, 31⟩ = some .ja ∧
+    verlaengerungRechtzeitig ⟨2026, 3, 1⟩ 2030 ⟨2031, 1, 2⟩ = some .nein ∧
+    verlaengerungRechtzeitig ⟨2026, 3, 1⟩ 2028 ⟨2029, 1, 2⟩ = some .offen ∧
     schuldner ⟨2026, 3, 1⟩ .grabstelle false = some .benuetzungsberechtigte ∧
     schuldner ⟨2026, 3, 1⟩ .verlaengerung true = some .antragsteller ∧
     schuldner ⟨2026, 3, 1⟩ .beerdigung false = some .vorsorgepflichtige ∧
@@ -248,7 +255,7 @@ theorem schuld_faelle :
     schuldner ⟨2026, 3, 1⟩ .einaescherung false = some .vorsorgepflichtige ∧
     schuldner ⟨2026, 3, 1⟩ .enterdigung false = some .bewilligungsinhaber ∧
     beerdigungsgebuehrCent ⟨2026, 3, 1⟩ 30000 0 = some 30000 ∧
-    beerdigungsgebuehrCent ⟨2026, 3, 1⟩ 30000 10000 = some 30000 := by decide
+    beerdigungsgebuehrCent ⟨2026, 3, 1⟩ 30000 10000 = some 30000 := by decide +kernel
 
 /-- § 39: Anspruch nur bei leerer Grabstelle vor Ablauf; 100 Euro für zehn Jahre bis 2035, Verzicht 2030: zwischen 50 und 60 Euro. -/
 theorem rueckerstattung_faelle :
@@ -261,7 +268,8 @@ theorem rueckerstattung_faelle :
     guthabenSpanne ⟨2030, 3, 1⟩ 10000 10 2035 = some ⟨5000, 6000⟩ ∧
     guthabenSpanne ⟨2035, 3, 1⟩ 10000 10 2035 = some ⟨0, 1000⟩ ∧
     guthabenSpanne ⟨2026, 3, 1⟩ 10000 10 2035 = some ⟨9000, 10000⟩ ∧
-    guthabenSpanne ⟨2025, 3, 1⟩ 10000 10 2035 = none ∧ guthabenSpanne ⟨2036, 1, 1⟩ 10000 10 2035 = none ∧
+    guthabenSpanne ⟨2025, 3, 1⟩ 10000 10 2035 = some ⟨10000, 10000⟩ ∧
+    guthabenSpanne ⟨2024, 3, 1⟩ 10000 10 2035 = none ∧ guthabenSpanne ⟨2036, 1, 1⟩ 10000 10 2035 = none ∧
     guthabenSpanne ⟨2030, 3, 1⟩ 10000 0 2035 = none := by decide
 
 end AustrianLawLean.NOeBestG.Gebuehren

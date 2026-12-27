@@ -28,7 +28,7 @@ Willen des oder der Verstorbenen mangels Kostendeckung nicht nachgekommen werden
 
 VwGH 23. 9. 2026, Ro 2023/11/0017 (ECLI:AT:VWGH:2026:RO2023110017.J00), Rz 39: § 17 Abs 2 hat ausschließlich die
 ausnahmsweise Beisetzung oder Aufbewahrung einzelner Urnen oder Aschenkapseln im Blick; `urneBewilligungW` ist nur für diesen
-Fall gemeint (`NOeBestG.Anlagen`). Für den Ort ohne Willenserklärung gilt, was der OGH in RS0009719
+Fall gemeint (die Anlage selbst: `NOeBestG.Anlagen`). Für den Ort ohne Willenserklärung gilt, was der OGH in RS0009719
 sagt (`Bestattung.Uebersicht`).
 
 ## Nicht modelliert

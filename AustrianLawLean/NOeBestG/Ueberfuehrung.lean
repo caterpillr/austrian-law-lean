@@ -55,7 +55,7 @@ nach dem Gesetzesnamen (27. Dezember 2026, VwGH und Landesverwaltungsgericht) ke
 ## Nicht modelliert
 
 * § 14 (Einsargung: Pietät und Umweltgefahr, Verordnung).
-* § 15 Abs 1 Satz 2 und Abs 3 Satz 2 über die Prüfung des bescheidmäßigen Zustands hinaus.
+* § 15 Abs 1 Satz 2; § 15 Abs 3 Satz 1 (Anzeige der Beisetzung in einer privaten Begräbnisstätte im Vorhinein).
 * § 16 Abs 1 (Begriff), Abs 3 (Inhalt des Einäscherungsverzeichnisses), Abs 5 (dichtes Behältnis), Abs 6 Satz 2 (Beschriftung),
   Abs 8 (symbolische Aschenmenge: keine Rechenregel).
 * § 17 Abs 2 (Bewilligung: `NOeBestG.Bestimmung.urneBewilligungW`) und Abs 3 (zuständige Gemeinde beim Gewässer).
@@ -127,10 +127,13 @@ def einaescherungZulaessig (stichtag : Datum) (krematoriumBewilligt : Bool) : Op
   seit fassungJuli2015 stichtag krematoriumBewilligt
 
 /-- § 16 Abs 4: Die Entfernung medizinischer Implantate kann der Betreiber aus Sicherheitsgründen veranlassen; vornehmen darf
-sie nur ein zur selbständigen Berufsausübung berechtigter Arzt. -/
+sie nur ein zur selbständigen Berufsausübung berechtigter Arzt. Ohne Arzt nein; die Befugnis des Betreibers deckt den Fall mit
+seinem Auftrag aus Sicherheitsgründen; sonst sagt der Absatz nichts (`none`). -/
 def implantatEntfernungZulaessig (stichtag : Datum) (vomBetreiberVeranlasst sicherheitsgruende arztBerechtigt : Bool) :
     Option Bool :=
-  seit fassungJuli2015 stichtag (vomBetreiberVeranlasst && sicherheitsgruende && arztBerechtigt)
+  if !arztBerechtigt then seit fassungJuli2015 stichtag false
+  else if vomBetreiberVeranlasst && sicherheitsgruende then seit fassungJuli2015 stichtag true
+  else none
 
 /-- Wohin die Urne kommt. -/
 inductive Urnenziel where
@@ -243,8 +246,8 @@ theorem bestattung_faelle :
     privatUntersagen ⟨2026, 3, 1⟩ .offen = some .offen ∧
     einaescherungZulaessig ⟨2026, 3, 1⟩ false = some false ∧ einaescherungZulaessig ⟨2026, 3, 1⟩ true = some true ∧
     implantatEntfernungZulaessig ⟨2026, 3, 1⟩ true true true = some true ∧
-    implantatEntfernungZulaessig ⟨2026, 3, 1⟩ false true true = some false ∧
-    implantatEntfernungZulaessig ⟨2026, 3, 1⟩ true false true = some false ∧
+    implantatEntfernungZulaessig ⟨2026, 3, 1⟩ false true true = none ∧
+    implantatEntfernungZulaessig ⟨2026, 3, 1⟩ true false true = none ∧
     implantatEntfernungZulaessig ⟨2026, 3, 1⟩ true true false = some false ∧
     verrottbarNoetig ⟨2026, 3, 1⟩ .erdgrab = some true ∧ verrottbarNoetig ⟨2026, 3, 1⟩ .naturbestattungsanlage = some true ∧
     verrottbarNoetig ⟨2026, 3, 1⟩ .gewaesser = some true ∧ verrottbarNoetig ⟨2026, 3, 1⟩ .sonst = some false ∧
