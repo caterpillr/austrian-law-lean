@@ -2404,6 +2404,7 @@ import AustrianLawLean.Fragen.SchulAufsteigen
 import AustrianLawLean.Fragen.Schulden
 import AustrianLawLean.Fragen.Schule
 import AustrianLawLean.Fragen.SchulfahrtSchulbuecher
+import AustrianLawLean.Fragen.SchulMatura
 import AustrianLawLean.Fragen.SchulNebengesetze
 import AustrianLawLean.Fragen.SchulNoten
 import AustrianLawLean.Fragen.Schulorganisation
@@ -4330,16 +4331,19 @@ import AustrianLawLean.SchOG.SchulversucheAllaussagen
 import AustrianLawLean.SchOG.Uebertritt
 import AustrianLawLean.SchOG.Zugang
 import AustrianLawLean.SchPflG.Schulpflicht
+import AustrianLawLean.SchUG.AbschliessendePruefung
 import AustrianLawLean.SchUG.Aufnahme
 import AustrianLawLean.SchUG.Aufsteigen
 import AustrianLawLean.SchUG.AufsteigenSonderfaelle
 import AustrianLawLean.SchUG.AusserordentlicheAufnahme
+import AustrianLawLean.SchUG.Externistenpruefung
 import AustrianLawLean.SchUG.Fernbleiben
 import AustrianLawLean.SchUG.Gegenstaende
 import AustrianLawLean.SchUG.Jahresbeurteilung
 import AustrianLawLean.SchUG.Kopftuchverbot
 import AustrianLawLean.SchUG.Leistungsniveaus
 import AustrianLawLean.SchUG.Noten
+import AustrianLawLean.SchUG.Pruefungsbeurteilung
 import AustrianLawLean.SchUG.Rueckwaertsfrist
 import AustrianLawLean.SchUG.Schuldauer
 import AustrianLawLean.SchUG.Schulveranstaltungen
