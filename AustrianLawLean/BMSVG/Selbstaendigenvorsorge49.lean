@@ -28,6 +28,9 @@ Zitate:
   * § 52 Abs 2 Satz 3: „Bereits an die BV-Kasse weitergeleitete Beiträge sind insbesondere bei einem rückwirkenden Wegfall der Pflichtversicherung im Sinne des § 49 Abs. 2 oder der Beitragspflicht gemäß Abs. 1a nicht zurückzuerstatten.“
   * § 52 Abs 3: „Als Beitragsgrundlage im Sinne des Abs. 1 ist die in der gesetzlichen Pflichtversicherung in der Krankenversicherung dieser Personen nach den §§ 25, 26 und 35b GSVG geltende Beitragsgrundlage heranzuziehen, wobei für die nach dem GSVG Pflichtversicherten im Falle der Anwendung einer vorläufigen Beitragsgrundlage gemäß § 25a GSVG diese Beitragsgrundlage ohne Nachbemessung maßgeblich ist.“
   * § 52 Abs 4 Satz 1: „Die Abtretung oder Verpfändung von Anwartschaften im Sinne des § 51 Z 2 ist rechtsunwirksam, soweit der Anwartschaftsberechtigte darüber nicht verfügen kann.“
+* **§ 73 BMSVG** (`NOR40280923`):
+  * § 73 Abs 23 Satz 4: „Personen, die zum Zeitpunkt des Inkrafttretens dieses Bundesgesetzes eine Eigenpension aus der gesetzlichen Pensionsversicherung beziehen und der Selbständigenvorsorge nach dem 4. Teil unterliegen, können bis zum 31. Dezember 2014 schriftlich gegenüber der Sozialversicherungsanstalt der Gewerblichen Wirtschaft erklären, keine Beiträge nach dem 4. Teil mehr zu leisten.“
+  * § 73 Abs 23 Satz 5: „Die Beitragspflicht endet mit Ende des Kalendermonats, in dem diese Erklärung bei der Sozialversicherungsanstalt der Gewerblichen Wirtschaft einlangt.“
 * **§ 53 BMSVG** (`NOR40263094`):
   * § 53 Abs 1 Satz 1: „Hat der Anwartschaftsberechtigte für die bei ihm beschäftigten Arbeitnehmer oder freien Dienstnehmer bereits eine BV-Kasse ausgewählt und einen Beitrittsvertrag abgeschlossen oder wurde ihm bereits eine BV-Kasse nach § 27a zugewiesen, hat er die Beiträge im Sinne des § 52 Abs. 1 im Wege der Sozialversicherungsanstalt der Selbständigen an diese BV-Kasse zu leisten.“
   * § 53 Abs 1 Satz 2: „Hat für den Anwartschaftsberechtigten noch keine Verpflichtung zur Auswahl einer BV-Kasse nach § 9 bestanden, hat der Anwartschaftsberechtigte mit einer von ihm ausgewählten BV-Kasse einen Beitrittsvertrag abzuschließen.“
@@ -64,7 +67,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 27. Dezember 2026: OGH zu ‚BMSVG § 52‘ 0 und Suchwort ‚Selbständigenvorsorge‘ 0; VwGH zu ‚Selbständigenvorsorge‘ 2 Rechtssätze, VfGH 2.
+Abgefragt am 27. Dezember 2026: OGH zu ‚BMSVG § 52‘ 0 (Normsuche in Rechtssätzen) und Suchwort ‚Selbständigenvorsorge‘ in Rechtssätzen 0, in den Entscheidungstexten 2 (10Ob49/24i, 2Ob180/24w; soweit angesehen zu diesen Paragrafen nichts); VwGH zu ‚Selbständigenvorsorge‘ 2 Rechtssätze, VfGH 2.
 
 * **Ra 2016/08/0059** (VwGH, 9. Dezember 2020; `ECLI:AT:VWGH:2020:RA2016080059.L04`): »Nach der soeben aufgezeigten Rechtslage hat die Sozialversicherungsanstalt der Selbständigen im übertragenen Wirkungsbereich die Beiträge zur Selbständigenvorsorge nach dem BMSVG festzustellen, vorzuschreiben, unter allfälliger Ausstellung von Rückstandsausweisen einzubringen und letztlich an die betreffende BV-Kasse zu überweisen.«
 * **B2038/08** (VfGH, 26. Februar 2009; `ECLI:AT:VFGH:2009:B2038.2008`), Beschluss über die aufschiebende Wirkung: »Kommt der Versicherte seiner Verpflichtung zur Auswahl der Betriebsvorsorge-Kasse nicht binnen sechs Monaten ab diesem Zeitpunkt nach, so ist das Zuweisungsverfahren nach §27a BMSVG einzuleiten.«
@@ -74,6 +77,7 @@ Abgefragt am 27. Dezember 2026: OGH zu ‚BMSVG § 52‘ 0 und Suchwort ‚Selbs
 
 * **Sechs Monate für die Kasse (`bmsvg_selbst_kasse_sechs_monate`):** Wer keine Kasse für Mitarbeiter hat, muss binnen sechs Monaten ab Beginn der Pflichtversicherung selbst wählen.
 * **Ende mit dem Tag vor der Pension (`bmsvg_beitrag_endet_vor_der_pension`):** Weiterzahlen nur, wer es binnen eines Monats ab Verständigung schriftlich erklärt.
+* **Pension schon vor 2014 (`bmsvg_altpensionist_zahlt_weiter`):** Dort ist es umgekehrt: Man zahlt weiter, außer man hat bis 31. Dezember 2014 schriftlich erklärt, nicht mehr zu zahlen.
 * **Vorläufige Grundlage gilt (`bmsvg_vorlaeufige_grundlage_ohne_nachbemessung`):** Der Beitrag wird nicht nachbemessen.
 * **Freiwillig nur ein Jahr lang (`bmsvg_freiberufler_ein_jahr`):** Freiberufler und Bauern können sich nur binnen eines Jahres ab dem erstmaligen Beginn verpflichten.
 
@@ -87,7 +91,7 @@ Abgefragt am 27. Dezember 2026: OGH zu ‚BMSVG § 52‘ 0 und Suchwort ‚Selbs
 
 ## Annahmen
 
-Beträge in Cent, der Beitrag wird wie bei den Arbeitnehmern abgerundet. Fristen rücken an freien Tagen nach der materiellen Fristenregel (`inFrist`). Die Vertragsangaben gelten für Verträge in der geltenden Fassung. Der Wortlaut von § 60 Abs 4 und 6 stimmt mit § 25 Abs 4 und 6 überein, dort wird gerechnet (`Kontonachricht25`).
+Ob jemand seine Eigenpension ‚zum Zeitpunkt des Inkrafttretens‘ (1. Jänner 2014) bezieht, liest das Modell so: Inanspruchnahme vor dem 1. Jänner 2014 fällt unter § 73 Abs 23, ab dem 2. Jänner 2014 unter § 52 Abs 1a; genau am 1. Jänner 2014 ist es `offen`. Beträge in Cent, der Beitrag wird wie bei den Arbeitnehmern abgerundet. Fristen rücken an freien Tagen nach der materiellen Fristenregel (`inFrist`). Die Vertragsangaben gelten für Verträge in der geltenden Fassung. Der Wortlaut von § 60 Abs 4 und 6 stimmt mit § 25 Abs 4 und 6 überein, dort wird gerechnet (`Kontonachricht25`).
 
 ## Nicht modelliert
 
@@ -99,7 +103,6 @@ Beträge in Cent, der Beitrag wird wie bei den Arbeitnehmern abgerundet. Fristen
 * @nicht-modelliert p52/abs2/satz4: Verweis auf die Meldepflichten des GSVG (§§ 18 bis 23 GSVG).
 * @nicht-modelliert p52/abs2/satz5: Verweis auf die Einziehung nach dem GSVG.
 * @nicht-modelliert p52/abs2/satz6: Verfahrensart für die Feststellung der Beitragspflicht.
-* @nicht-modelliert p52/abs2/satz7: Meldung der Dienstgeberkontonummern ohne Frist oder Folge.
 * @nicht-modelliert p52/abs4/satz2: Verweis auf die Exekutionsordnung für die Pfändung.
 * @nicht-modelliert p59/t1: Berechtigung der Kassen, Beiträge des 4. Teils anzunehmen.
 * @nicht-modelliert p60/abs1/satz1: Kontoführungspflicht der Kasse, ohne Voraussetzung oder Folge.
@@ -122,7 +125,7 @@ Beträge in Cent, der Beitrag wird wie bei den Arbeitnehmern abgerundet. Fristen
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 49 bis 54, 59 bis 66 BMSVG, VwGH Ra 2016/08/0059 | `bmsvg_selbst_kasse_sechs_monate`, `bmsvg_beitrag_endet_vor_der_pension`, `bmsvg_vorlaeufige_grundlage_ohne_nachbemessung`, `bmsvg_freiberufler_ein_jahr`
+-- Modultabelle: §§ 49 bis 54, 59 bis 66 BMSVG, VwGH Ra 2016/08/0059 | `bmsvg_selbst_kasse_sechs_monate`, `bmsvg_beitrag_endet_vor_der_pension`, `bmsvg_altpensionist_zahlt_weiter`, `bmsvg_vorlaeufige_grundlage_ohne_nachbemessung`, `bmsvg_freiberufler_ein_jahr`
 
 namespace AustrianLawLean.BMSVG.Selbstaendigenvorsorge49
 
@@ -199,13 +202,14 @@ inductive Teil where
   deriving DecidableEq, Repr
 
 /-- § 49 Abs 2 und § 62 Abs 2: Gilt eine Stelle des 2. Teils (§§ 18 bis 45a)? Ausgenommen sind § 18 Abs 3,
-    § 25 und § 27 Abs 1 bis 3 und 8, im 5. Teil auch § 27a.
+    § 25 und § 27 Abs 1 bis 3 und 8, im 5. Teil auch § 27a. Außerhalb des 2. Teils: `none`.
     @key p49/abs2
     @key p62/abs2/satz1 -/
-def zweiterTeilGilt (t : Teil) (paragraf absatz : Nat) (lit27a : Bool) : Bool :=
-  !((paragraf == 18 && absatz == 3) || paragraf == 25 ||
-    (paragraf == 27 && !lit27a && ([1, 2, 3, 8].contains absatz)) ||
-    (t == .fuenfter && paragraf == 27 && lit27a))
+def zweiterTeilGilt (t : Teil) (paragraf absatz : Nat) (lit27a : Bool) : Option Bool :=
+  if paragraf < 18 || 45 < paragraf then none else
+    some (!((paragraf == 18 && absatz == 3) || paragraf == 25 ||
+      (paragraf == 27 && !lit27a && ([1, 2, 3, 8].contains absatz)) ||
+      (t == .fuenfter && paragraf == 27 && lit27a)))
 
 /-- § 50 Abs 1 und § 62 Abs 3: Gilt eine Stelle des 1. Teils? Nur §§ 4 und 5, im 4. Teil auch § 11 Abs 3
     und 4; dazu § 12 Abs 1 bis 3, auf den §§ 53 Abs 4 und 65 Abs 3 verweisen.
@@ -243,7 +247,8 @@ def grundlageCent (vorlaeufigeCent : Option Nat) (krankenversicherungCent : Nat)
   vorlaeufigeCent.getD krankenversicherungCent
 
 /-- § 52 Abs 1 und § 64 Abs 1: monatlicher Beitrag von 1,53 vH der Grundlage (Cent, `Abfertigung`);
-    vor 2008 `none`.
+    vor 2008 `none`. `grundlage` ist die nach § 52 Abs 3 geltende Beitragsgrundlage nach dem GSVG, also
+    schon auf die dortige Höchstbeitragsgrundlage begrenzt (`GSVG.Beitragsgrundlage.hbgMonat`).
     @key p52/abs1 -/
 def beitragCent (monat : Datum) (grundlage : Nat) : Option Nat :=
   abStichtag beginnAb monat (Abfertigung.laufenderBeitrag grundlage)
@@ -253,6 +258,7 @@ structure Pension where
   inanspruchnahme : Datum
   verstaendigung : Option Datum
   weiterzahlenErklaert : Option Datum
+  ausstiegErklaert : Option Datum
   schriftlich : Bool
   weggefallen : Bool
   deriving DecidableEq, Repr
@@ -265,10 +271,30 @@ def weiterzahlenRechtzeitig (k : Fristkalender) (verstaendigung erklaert : Datum
   else if Datum.lt erklaert verstaendigung then .offen
   else inFrist k (verstaendigung.plusMonate 1) erklaert
 
-/-- § 52 Abs 1 und 1a: Besteht am Tag `tag` die Beitragspflicht? Nur für die nach § 49 Abs 2
-    Pflichtversicherten; mit Eigenpension endet sie mit dem Vortag, außer bei rechtzeitiger Erklärung;
-    fällt die Pension weg, tritt sie wieder ein. § 52 Abs 1a gilt ab 2014. Ohne Erklärung: Läuft die Monatsfrist
-    am Tag `heute` noch oder ist die Verständigung nicht erfolgt: `offen`. Vor 2008: `offen`.
+/-- § 73 Abs 23 Satz 4 und 5: Wer die Eigenpension vor 2014 bezog, zahlt weiter, außer bei einer
+    schriftlichen Erklärung bis 31. Dezember 2014; dann endet die Pflicht mit dem Ende des Monats, in dem
+    sie einlangt. Solange die Erklärung noch kommen kann und der Tag nach dem Monat von `heute` liegt:
+    `offen`. Eine Erklärung vor 2014: `offen`. -/
+def beitragspflichtAltpension (k : Fristkalender) (tag heute : Datum) (erklaert : Option Datum)
+    (schriftlich : Bool) : Wertung :=
+  let offeneWirkung : Wertung :=
+    if inFrist k ⟨2014, 12, 31⟩ heute = .nein || Datum.le tag (KassenAuswahl9.monatsEndeNach heute 0) then .ja
+    else .offen
+  match erklaert with
+  | some e =>
+    if !schriftlich then offeneWirkung
+    else if Datum.lt e ⟨2014, 1, 1⟩ then .offen
+    else if inFrist k ⟨2014, 12, 31⟩ e = .ja then
+      (if Datum.le tag (KassenAuswahl9.monatsEndeNach e 0) then .ja else .nein)
+    else offeneWirkung
+  | none => offeneWirkung
+
+/-- § 52 Abs 1 und 1a, § 73 Abs 23: Besteht am Tag `tag` die Beitragspflicht? Nur für die nach § 49 Abs 2
+    Pflichtversicherten. Bei Eigenpension vor 2014 gilt `beitragspflichtAltpension`. Ab 2014 bezogen: Sie
+    endet mit dem Vortag, außer bei rechtzeitiger Erklärung; fällt die Pension weg, tritt sie wieder ein.
+    Läuft die Monatsfrist am Tag `heute` noch, ist ohne wirksame Erklärung alles `offen` (auch nach einer
+    nur mündlichen), ebenso ohne Verständigung. Inanspruchnahme genau am 1. Jänner 2014: `offen`. Vor
+    2008: `offen`.
     @key p52/abs1
     @key p52/abs1a/satz1
     @key p52/abs1a/satz2 -/
@@ -279,9 +305,14 @@ def beitragspflicht (k : Fristkalender) (tag heute : Datum) (kv : Krankenversich
     | none => .ja
     | some r =>
       if Datum.lt tag ⟨2014, 1, 1⟩ || Datum.lt tag r.inanspruchnahme || r.weggefallen then .ja
+      else if Datum.lt r.inanspruchnahme ⟨2014, 1, 1⟩ then
+        beitragspflichtAltpension k tag heute r.ausstiegErklaert r.schriftlich
+      else if r.inanspruchnahme = ⟨2014, 1, 1⟩ then .offen
       else match r.verstaendigung, r.weiterzahlenErklaert with
         | none, _ => .offen
-        | some v, some e => weiterzahlenRechtzeitig k v e r.schriftlich
+        | some v, some e =>
+          let w := weiterzahlenRechtzeitig k v e r.schriftlich
+          if w = .nein && inFrist k (v.plusMonate 1) heute != .nein then .offen else w
         | some v, none => if inFrist k (v.plusMonate 1) heute = .nein then .nein else .offen
 
 /-- § 52 Abs 2 Satz 3: Weitergeleitete Beiträge werden bei rückwirkendem Wegfall der Pflichtversicherung
@@ -292,12 +323,19 @@ def erstattung (tag : Datum) (weitergeleitet rueckwirkenderWegfall : Bool) : Wer
   seit ⟨2014, 1, 1⟩ tag (if weitergeleitet && rueckwirkenderWegfall then .nein else .offen)
 
 /-- § 52 Abs 2 Satz 2 und § 64 Abs 5 Satz 4: Die Versicherungsanstalt führt bis zum 10. des
-    zweitfolgenden Monats nach der vollständigen Zahlung ab.
+    zweitfolgenden Monats nach der vollständigen Zahlung ab. Für die Zahlungen bis Jänner 2009 ordnet
+    § 73 Abs 8 anderes an (Beiträge für 2008 bis 10. Februar 2009): `none`.
     @key p52/abs2/satz2
     @key p64/abs5/satz4 -/
-def abfuehrenBis (bezahlt : Datum) : Datum :=
+def abfuehrenBis (bezahlt : Datum) : Option Datum :=
   let m := (⟨bezahlt.jahr, bezahlt.monat, 10⟩ : Datum).plusMonate 2
-  ⟨m.jahr, m.monat, 10⟩
+  abStichtag ⟨2009, 2, 1⟩ bezahlt ⟨m.jahr, m.monat, 10⟩
+
+/-- § 52 Abs 2 Satz 7: Wurde für die Mitarbeiter schon eine Kasse gewählt, sind alle zugeordneten
+    Dienstgeberkontonummern zu melden. Sonst sagt der Satz nichts (`offen`).
+    @key p52/abs2/satz7 -/
+def kontonummernMeldungErfuellt (kasseFuerMitarbeiterGewaehlt alleGemeldet : Bool) : Wertung :=
+  if kasseFuerMitarbeiterGewaehlt then Wertung.ofBool alleGemeldet else .offen
 
 /-- § 52 Abs 4 Satz 1 und § 64 Abs 9 Satz 1: Der Teil der Abtretung oder Verpfändung, über den man nicht
     verfügen kann, ist unwirksam.
@@ -408,8 +446,10 @@ def dauerNach : Gruppe → Dauer
   | .notar | .rechtsanwalt => .berufsausuebung
   | _ => .pflichtversicherung
 
-/-- § 64 Abs 2: Einstellen, Aussetzen oder Einschränken ist bis zur Eigenpension unzulässig, solange
-    die Pflichtversicherung oder Berufsausübung dauert; danach sagt der Absatz nichts.
+/-- § 64 Abs 2: Einstellen, Aussetzen oder Einschränken ist bis zur Inanspruchnahme einer Eigenpension
+    aus der gesetzlichen Pensionsversicherung oder einer Wohlfahrtseinrichtung einer Kammer der freien
+    Berufe (`eigenpension`) unzulässig, solange die Pflichtversicherung oder Berufsausübung dauert; danach
+    sagt der Absatz nichts.
     @key p64/abs2 -/
 def aussetzenZulaessig (verpflichtet dauertNoch eigenpension : Bool) : Wertung :=
   if verpflichtet && dauertNoch && !eigenpension then .nein else .offen
@@ -500,14 +540,20 @@ def fehlendeKontoangaben (versandt : Datum) (beiAuszahlung mitZinsgarantie : Boo
       (if beiAuszahlung then [] else [Kontoangabe.anwartschaftInsgesamt, Kontoangabe.veranlagungspolitik, Kontoangabe.veranlagungen])).filter
       (fun a => !enthalten.contains a)
 
-/-- § 60 Abs 2 Schlussteil Satz 4: Wurde der Zinsertrag nicht gutgeschrieben, ist darauf hinzuweisen.
+/-- § 60 Abs 2 Schlussteil Satz 4: Wurde der Zinsertrag ‚auf Basis der gewährten Zinsgarantie‘ (Z 5) nicht
+    gutgeschrieben, ist darauf hinzuweisen. Ohne Zinsgarantie, bei Gutschrift und vor dem 1. Oktober 2024
+    (Tag des Versands) sagt die Stelle nichts (`offen`).
     @key p60/abs2/s1/satz4 -/
-def zinsertragHinweisPflicht (gutgeschrieben : Bool) : Wertung := if gutgeschrieben then .offen else .ja
+def zinsertragHinweisPflicht (versandt : Datum) (mitZinsgarantie gutgeschrieben : Bool) : Wertung :=
+  seit fassung60Ab versandt (if mitZinsgarantie && !gutgeschrieben then .ja else .offen)
 
-/-- § 60 Abs 3 Satz 1: Die Information über die Verfügungen binnen eines Monats nach der Verständigung.
+/-- § 60 Abs 3 Satz 1: Die Information über die Verfügungen ‚zwei Jahre nach‘ dem Ruhen, Erlöschen oder
+    Ende (`ereignisAm`), ‚binnen eines Monats nach der Verständigung‘. Liegt die Verständigung vor dem
+    zweiten Jahrestag, fallen die beiden Anknüpfungen auseinander: `offen`.
     @key p60/abs3/satz1 -/
-def verfuegungsInfoRechtzeitig (k : Fristkalender) (verstaendigung informiert : Datum) : Wertung :=
-  seit fassung60Ab verstaendigung (inFrist k (verstaendigung.plusMonate 1) informiert)
+def verfuegungsInfoRechtzeitig (k : Fristkalender) (ereignisAm verstaendigung informiert : Datum) : Wertung :=
+  seit fassung60Ab verstaendigung (if Datum.lt verstaendigung (ereignisAm.plusJahre 2) then .offen
+    else inFrist k (verstaendigung.plusMonate 1) informiert)
 
 /-! ## Sätze und Beispiele -/
 
@@ -533,13 +579,42 @@ theorem bmsvg_vorlaeufige_grundlage_ohne_nachbemessung :
 /-- Pension ab 1. März: bis Ende Februar Beiträge; ab März nur mit rechtzeitiger schriftlicher
     Erklärung oder wenn die Pension wegfällt. -/
 theorem bmsvg_beitrag_endet_vor_der_pension :
-    let p : Pension := ⟨⟨2026, 3, 1⟩, some ⟨2026, 3, 10⟩, none, false, false⟩
+    let p : Pension := ⟨⟨2026, 3, 1⟩, some ⟨2026, 3, 10⟩, none, none, false, false⟩
     beitragspflicht argKalender ⟨2026, 2, 28⟩ ⟨2026, 5, 1⟩ .nach2 (some p) = .ja ∧
     beitragspflicht argKalender ⟨2026, 3, 1⟩ ⟨2026, 4, 10⟩ .nach2 (some p) = .offen ∧
     beitragspflicht argKalender ⟨2026, 3, 1⟩ ⟨2026, 4, 11⟩ .nach2 (some p) = .nein ∧
     beitragspflicht argKalender ⟨2026, 3, 1⟩ ⟨2026, 5, 1⟩ .nach2
       (some { p with weiterzahlenErklaert := some ⟨2026, 4, 10⟩, schriftlich := true }) = .ja ∧
-    beitragspflicht argKalender ⟨2026, 3, 1⟩ ⟨2026, 5, 1⟩ .nach2 (some { p with weggefallen := true }) = .ja := by
+    beitragspflicht argKalender ⟨2026, 3, 1⟩ ⟨2026, 5, 1⟩ .nach2 (some { p with weggefallen := true }) = .ja ∧
+    beitragspflicht argKalender ⟨2026, 3, 1⟩ ⟨2026, 3, 15⟩ .nach2
+      (some { p with weiterzahlenErklaert := some ⟨2026, 3, 12⟩, schriftlich := false }) = .offen ∧
+    beitragspflicht argKalender ⟨2026, 3, 1⟩ ⟨2026, 4, 11⟩ .nach2
+      (some { p with weiterzahlenErklaert := some ⟨2026, 3, 12⟩, schriftlich := false }) = .nein := by
+  decide +kernel
+
+/-- Pension seit 2013: Ohne Ausstiegserklärung wird weiter gezahlt; mit einer schriftlichen bis Ende 2014
+    endet die Pflicht mit dem Monatsletzten. -/
+theorem bmsvg_altpensionist_zahlt_weiter :
+    let p : Pension := ⟨⟨2013, 1, 1⟩, none, none, none, true, false⟩
+    let a : Pension := { p with ausstiegErklaert := some ⟨2014, 5, 12⟩ }
+    beitragspflicht argKalender ⟨2015, 1, 1⟩ ⟨2026, 1, 1⟩ .nach2 (some p) = .ja ∧
+    beitragspflicht argKalender ⟨2014, 5, 31⟩ ⟨2026, 1, 1⟩ .nach2 (some a) = .ja ∧
+    beitragspflicht argKalender ⟨2014, 6, 1⟩ ⟨2026, 1, 1⟩ .nach2 (some a) = .nein ∧
+    beitragspflicht argKalender ⟨2015, 1, 1⟩ ⟨2026, 1, 1⟩ .nach2 (some { a with schriftlich := false }) = .ja ∧
+    beitragspflicht argKalender ⟨2015, 2, 1⟩ ⟨2026, 1, 1⟩ .nach2
+      (some { p with ausstiegErklaert := some ⟨2014, 12, 31⟩ }) = .nein ∧
+    beitragspflicht argKalender ⟨2015, 2, 1⟩ ⟨2026, 1, 1⟩ .nach2
+      (some { p with ausstiegErklaert := some ⟨2015, 1, 2⟩ }) = .ja ∧
+    beitragspflicht argKalender ⟨2015, 2, 1⟩ ⟨2026, 1, 1⟩ .nach2
+      (some { p with ausstiegErklaert := some ⟨2013, 12, 31⟩ }) = .offen ∧
+    beitragspflicht argKalender ⟨2014, 6, 30⟩ ⟨2014, 6, 1⟩ .nach2 (some p) = .ja ∧
+    beitragspflicht argKalender ⟨2014, 7, 1⟩ ⟨2014, 6, 1⟩ .nach2 (some p) = .offen ∧
+    beitragspflicht argKalender ⟨2014, 1, 1⟩ ⟨2026, 1, 1⟩ .nach2 (some { p with inanspruchnahme := ⟨2013, 12, 31⟩ })
+      = .ja ∧
+    beitragspflicht argKalender ⟨2015, 1, 1⟩ ⟨2026, 1, 1⟩ .nach2 (some { p with inanspruchnahme := ⟨2014, 1, 1⟩ })
+      = .offen ∧
+    beitragspflicht argKalender ⟨2015, 1, 1⟩ ⟨2026, 1, 1⟩ .nach2
+      (some { p with inanspruchnahme := ⟨2014, 1, 2⟩, verstaendigung := some ⟨2014, 1, 10⟩ }) = .nein := by
   decide +kernel
 
 /-- Verpflichten kann man sich nur binnen eines Jahres nach dem erstmaligen Beginn (oder bis Ende 2008). -/
@@ -596,10 +671,13 @@ example :
     gruppen62 ⟨false, true, true, false, true, false, false, false, false⟩ = [.bauern] ∧
     gruppen62 ⟨false, false, false, false, false, true, true, true, true⟩
       = [.freiberuflerFsvg, .notar, .rechtsanwalt, .ziviltechniker] ∧
-    zweiterTeilGilt .vierter 18 3 false = false ∧ zweiterTeilGilt .vierter 18 2 false = true ∧
-    zweiterTeilGilt .vierter 25 1 false = false ∧ zweiterTeilGilt .vierter 27 2 false = false ∧
-    zweiterTeilGilt .vierter 27 8 false = false ∧ zweiterTeilGilt .vierter 27 4 false = true ∧
-    zweiterTeilGilt .vierter 27 1 true = true ∧ zweiterTeilGilt .fuenfter 27 1 true = false ∧
+    zweiterTeilGilt .vierter 18 3 false = some false ∧ zweiterTeilGilt .vierter 18 2 false = some true ∧
+    zweiterTeilGilt .vierter 25 1 false = some false ∧ zweiterTeilGilt .vierter 27 2 false = some false ∧
+    zweiterTeilGilt .vierter 27 8 false = some false ∧ zweiterTeilGilt .vierter 27 4 false = some true ∧
+    zweiterTeilGilt .vierter 27 1 true = some true ∧ zweiterTeilGilt .fuenfter 27 1 true = some false ∧
+    zweiterTeilGilt .vierter 6 1 false = none ∧ zweiterTeilGilt .vierter 14 2 false = none ∧
+    zweiterTeilGilt .vierter 17 1 false = none ∧ zweiterTeilGilt .vierter 45 1 false = some true ∧
+    zweiterTeilGilt .vierter 46 1 false = none ∧
     ersterTeilGilt .vierter 4 1 = true ∧ ersterTeilGilt .vierter 11 3 = true ∧ ersterTeilGilt .fuenfter 11 3 = false ∧
     ersterTeilGilt .fuenfter 5 1 = true ∧ ersterTeilGilt .vierter 14 2 = false ∧ ersterTeilGilt .fuenfter 12 1 = true ∧
     ersterTeilGilt .fuenfter 12 4 = false ∧ anwartschaftsberechtigt true true = true ∧
@@ -612,7 +690,10 @@ example :
     beitragCent ⟨2007, 12, 31⟩ 100000 = none ∧ beitragCent ⟨2008, 1, 1⟩ 100000 = some 1530 ∧
     erstattung ⟨2014, 1, 1⟩ true true = .nein ∧ erstattung ⟨2013, 12, 31⟩ true true = .offen ∧
     erstattung ⟨2026, 1, 1⟩ true false = .offen ∧ erstattung ⟨2026, 1, 1⟩ false true = .offen ∧
-    abfuehrenBis ⟨2026, 1, 31⟩ = ⟨2026, 3, 10⟩ ∧ abfuehrenBis ⟨2026, 11, 3⟩ = ⟨2027, 1, 10⟩ ∧
+    abfuehrenBis ⟨2026, 1, 31⟩ = some ⟨2026, 3, 10⟩ ∧ abfuehrenBis ⟨2026, 11, 3⟩ = some ⟨2027, 1, 10⟩ ∧
+    abfuehrenBis ⟨2009, 2, 1⟩ = some ⟨2009, 4, 10⟩ ∧ abfuehrenBis ⟨2009, 1, 31⟩ = none ∧
+    kontonummernMeldungErfuellt true true = .ja ∧ kontonummernMeldungErfuellt true false = .nein ∧
+    kontonummernMeldungErfuellt false false = .offen ∧
     unwirksamerTeilCent 500 300 = 200 ∧ unwirksamerTeilCent 200 300 = 0 ∧
     kassenWahl true false false = .offen ∧ kassenWahl false false true = .selbstWaehlen ∧
     zuweisungNoetig argKalender .offen ⟨2026, 1, 1⟩ ⟨2027, 1, 1⟩ none = .offen ∧
@@ -661,16 +742,21 @@ example :
     fehlendeKontoangaben ⟨2026, 1, 1⟩ true true [.anwartschaftZumStichtag] = some [.beitraegeDesJahres,
       .barauslagenUndKosten, .veranlagungsergebnisse, .zinsertrag] ∧
     fehlendeKontoangaben ⟨2024, 9, 30⟩ true true [] = none ∧
-    zinsertragHinweisPflicht false = .ja ∧ zinsertragHinweisPflicht true = .offen ∧
-    verfuegungsInfoRechtzeitig argKalender ⟨2026, 1, 15⟩ ⟨2026, 2, 16⟩ = .ja ∧
-    verfuegungsInfoRechtzeitig argKalender ⟨2026, 1, 15⟩ ⟨2026, 2, 17⟩ = .nein ∧
+    zinsertragHinweisPflicht ⟨2026, 1, 1⟩ true false = .ja ∧ zinsertragHinweisPflicht ⟨2026, 1, 1⟩ true true = .offen ∧
+    zinsertragHinweisPflicht ⟨2026, 1, 1⟩ false false = .offen ∧
+    zinsertragHinweisPflicht ⟨2024, 9, 30⟩ true false = .offen ∧
+    zinsertragHinweisPflicht ⟨2024, 10, 1⟩ true false = .ja ∧
+    verfuegungsInfoRechtzeitig argKalender ⟨2023, 1, 1⟩ ⟨2026, 1, 15⟩ ⟨2026, 2, 16⟩ = .ja ∧
+    verfuegungsInfoRechtzeitig argKalender ⟨2023, 1, 1⟩ ⟨2026, 1, 15⟩ ⟨2026, 2, 17⟩ = .nein ∧
+    verfuegungsInfoRechtzeitig argKalender ⟨2025, 1, 1⟩ ⟨2025, 1, 15⟩ ⟨2027, 1, 15⟩ = .offen ∧
+    verfuegungsInfoRechtzeitig argKalender ⟨2024, 1, 15⟩ ⟨2026, 1, 15⟩ ⟨2026, 2, 16⟩ = .ja ∧
     weiterzahlenRechtzeitig argKalender ⟨2026, 3, 10⟩ ⟨2026, 3, 9⟩ true = .offen ∧
     weiterzahlenRechtzeitig argKalender ⟨2026, 3, 10⟩ ⟨2026, 3, 20⟩ false = .nein ∧
     beitragspflicht argKalender ⟨2007, 12, 31⟩ ⟨2026, 6, 1⟩ .nach2 none = .offen ∧
     beitragspflicht argKalender ⟨2026, 1, 1⟩ ⟨2026, 6, 1⟩ .nach14a none = .nein ∧
     beitragspflicht argKalender ⟨2026, 1, 1⟩ ⟨2026, 6, 1⟩ .nach2 none = .ja ∧
-    beitragspflicht argKalender ⟨2013, 12, 31⟩ ⟨2026, 6, 1⟩ .nach2 (some ⟨⟨2013, 1, 1⟩, none, none, false, false⟩) = .ja ∧
-    beitragspflicht argKalender ⟨2026, 1, 1⟩ ⟨2026, 6, 1⟩ .nach2 (some ⟨⟨2025, 1, 1⟩, none, none, false, false⟩) = .offen := by
+    beitragspflicht argKalender ⟨2013, 12, 31⟩ ⟨2026, 6, 1⟩ .nach2 (some ⟨⟨2013, 1, 1⟩, none, none, none, false, false⟩) = .ja ∧
+    beitragspflicht argKalender ⟨2026, 1, 1⟩ ⟨2026, 6, 1⟩ .nach2 (some ⟨⟨2025, 1, 1⟩, none, none, none, false, false⟩) = .offen := by
   decide +kernel
 
 /-- Randfälle: ausgenommene Absätze und jeder Stichtag am ersten Tag. -/
@@ -682,14 +768,14 @@ example :
     weiterzahlenRechtzeitig argKalender ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ true = .ja ∧
     weiterzahlenRechtzeitig argKalender ⟨2026, 3, 10⟩ ⟨2026, 4, 14⟩ true = .nein ∧
     beitragspflicht argKalender ⟨2008, 1, 1⟩ ⟨2026, 6, 1⟩ .nach2 none = .ja ∧
-    beitragspflicht argKalender ⟨2014, 1, 1⟩ ⟨2026, 6, 1⟩ .nach2 (some ⟨⟨2013, 1, 1⟩, none, none, false, false⟩)
-      = .offen ∧
+    beitragspflicht argKalender ⟨2014, 1, 1⟩ ⟨2026, 6, 1⟩ .nach2 (some ⟨⟨2014, 6, 1⟩, none, none, none, false, false⟩)
+      = .ja ∧
     zuweisungNoetig argKalender .selbstWaehlen ⟨2008, 1, 1⟩ ⟨2008, 7, 2⟩ none = .ja ∧
     beitrittMoeglich argKalender .bauern ⟨2000, 1, 1⟩ ⟨2008, 1, 1⟩ = .ja ∧
     beitrittMoeglich argKalender .bauern ⟨2026, 1, 2⟩ ⟨2026, 1, 2⟩ = .ja ∧
     beitrittMoeglich argKalender .ziviltechniker ⟨2012, 6, 1⟩ ⟨2013, 1, 1⟩ = .ja ∧
     einhebungDurch .ziviltechniker ⟨2013, 1, 1⟩ = some .versicherungsanstaltNachGsvg ∧
     nachrichtRechtzeitig argKalender ⟨2024, 10, 1⟩ ⟨2024, 10, 2⟩ = .ja ∧
-    verfuegungsInfoRechtzeitig argKalender ⟨2024, 9, 30⟩ ⟨2024, 10, 1⟩ = .offen := by decide +kernel
+    verfuegungsInfoRechtzeitig argKalender ⟨2020, 1, 1⟩ ⟨2024, 9, 30⟩ ⟨2024, 10, 1⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.BMSVG.Selbstaendigenvorsorge49

@@ -91,7 +91,9 @@ im Modell, keine Rechtsauskunft.
 
 - **Nicht immer bekommt man mindestens das Eingezahlte.** Die Mindestsumme gilt bei Auszahlung, Übertragung, Überweisung, Pension und Tod. Sie gilt nicht, solange man nur weiter veranlagen lässt.
 
-- **Selbständige bekommen ihr Geld erst nach zwei Jahren.** Ist das Gewerbe ruhend gemeldet oder der Betrieb beendet, braucht es zwei Jahre Abstand und 36 Beitragsmonate (§ 55 BMSVG). Ab der Eigenpension kann man sofort verfügen. Wer nichts erklärt, verliert nichts, das Geld bleibt veranlagt.
+- **Nach Ruhen oder Ende bekommen Selbständige ihr Geld meist erst später.** Es braucht zwei Jahre Abstand und 36 Beitragsmonate seit der ersten Zahlung, oder fünf Jahre ohne Beiträge (§ 55 BMSVG). Wer dann nichts erklärt, verliert nichts, das Geld bleibt veranlagt.
+
+- **Bei der Pension zahlt die Vorsorgekasse von selbst aus.** Selbständige können ab der Eigenpension sofort verfügen. Tun sie nichts, kommt das Geld drei Monate nach der Verständigung der Kasse zum Ende des Folgemonats (§ 58 Abs 4 BMSVG).
 
 - **Freiberufler und Bauern haben nur ein Jahr Zeit.** Freiwillig in die Selbständigenvorsorge kann man nur innerhalb eines Jahres ab dem erstmaligen Beginn der Pflichtversicherung oder Berufsausübung; bis Ende 2008 ging es auch für schon länger Tätige (§ 64 Abs 1 BMSVG).
 

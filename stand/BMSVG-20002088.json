@@ -95,9 +95,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BMSVG/Selbstaendigenvorsorge49.lean",
         "AustrianLawLean/PKG/Standardprodukt.lean"
       ],
-      "notiz": "nur Abs 43 zitiert (Inkrafttreten von § 17 Abs 4 BMSVG am 1. 1. 2028, keine Übergangsregel)"
+      "notiz": "Abs 23 (Altpensionen, Selbstaendigenvorsorge49) und Abs 43 zitiert (Inkrafttreten von § 17 Abs 4 BMSVG am 1. 1. 2028, keine Übergangsregel)"
     },
     {
       "kurz": "BMSVG",

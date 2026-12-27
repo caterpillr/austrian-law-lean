@@ -18,22 +18,25 @@ open AustrianLawLean.Grundlagen.Fristende (argKalender)
 
 /-- **Frage:** Ich habe mein Gewerbe in Österreich vor einem Jahr ruhend gemeldet: Bekomme ich das Geld aus
     der Selbständigenvorsorge schon?
-    **Antwort:** Nein. Den Anspruch gibt es erst, wenn das Gewerbe mindestens zwei Jahre ruht und Sie
-    36 Beitragsmonate gesammelt haben. Wenn Sie schon eine Eigenpension beziehen, können Sie sofort
-    darüber verfügen. -/
+    **Antwort:** Nein. Nach zwei Jahren Ruhen geht es mit 36 Beitragsmonaten seit der ersten Zahlung oder
+    letzten Auszahlung, oder ohne diese Monate, wenn Sie seit fünf Jahren keine Beiträge mehr zu leisten
+    haben. Mit einer Eigenpension können Sie sofort verfügen. Ob Zeiten als Arbeitnehmer mitzählen, nennt
+    das Gesetz nicht. -/
 theorem frage_selbst_gewerbe_ruht_ein_jahr :
     SelbstaendigenAuszahlung55.anspruch ⟨2027, 3, 1⟩ none (some (.ruhenGewerbe, ⟨2026, 3, 1⟩)) 60 false false
       = .nein ∧
     SelbstaendigenAuszahlung55.anspruch ⟨2028, 3, 2⟩ none (some (.ruhenGewerbe, ⟨2026, 3, 1⟩)) 36 false false
       = .ja ∧
     SelbstaendigenAuszahlung55.anspruch ⟨2027, 3, 1⟩ (some ⟨2027, 1, 1⟩) (some (.ruhenGewerbe, ⟨2026, 3, 1⟩)) 6
-      false false = .ja := by decide
+      false false = .ja ∧
+    SelbstaendigenAuszahlung55.anspruch ⟨2032, 3, 2⟩ none (some (.ruhenGewerbe, ⟨2026, 3, 1⟩)) 6 true false = .ja := by
+  decide
 
 /-- **Frage:** Ich gehe in Österreich in Pension: Muss ich mich um die Auszahlung der Selbständigenvorsorge
     kümmern?
-    **Antwort:** Nicht unbedingt. Verfügen Sie nicht selbst, zahlt die Kasse drei Monate nach der
-    Verständigung über die Pension zum Ende des folgenden Monats aus. Sie können aber vorher etwas anderes
-    verlangen, etwa die Weiterveranlagung. -/
+    **Antwort:** Nein. Verfügen Sie nicht selbst, zahlt die Kasse von sich aus: drei Monate nachdem sie von
+    der Pension verständigt wurde, zum Ende des folgenden Monats. Wollen Sie etwas anderes, etwa die
+    Weiterveranlagung, müssen Sie es vorher verlangen. -/
 theorem frage_selbst_pension_auszahlung :
     AuszahlungFaellig15.pensionsAuszahlung ⟨2026, 3, 10⟩ false = some ⟨2026, 7, 31⟩ ∧
     AuszahlungFaellig15.pensionsAuszahlung ⟨2026, 3, 10⟩ true = none ∧
@@ -75,8 +78,8 @@ theorem frage_selbst_nur_teilweise_gewechselt :
     **Antwort:** Nein. Geben Sie binnen sechs Monaten nach dem Entstehen des Anspruchs keine Erklärung ab,
     wird es weiter veranlagt. -/
 theorem frage_selbst_ohne_erklaerung :
-    SelbstaendigenAuszahlung55.weiterveranlagt argKalender ⟨2026, 1, 15⟩ ⟨2026, 7, 16⟩ none = .ja ∧
-    SelbstaendigenAuszahlung55.weiterveranlagt argKalender ⟨2026, 1, 15⟩ ⟨2026, 7, 15⟩ none = .offen := by
+    SelbstaendigenAuszahlung55.weiterveranlagt argKalender .ruhenOderEnde ⟨2026, 1, 15⟩ ⟨2026, 7, 16⟩ none = .ja ∧
+    SelbstaendigenAuszahlung55.weiterveranlagt argKalender .ruhenOderEnde ⟨2026, 1, 15⟩ ⟨2026, 7, 15⟩ none = .offen := by
   decide +kernel
 
 end AustrianLawLean.Fragen.Selbstaendigenvorsorge

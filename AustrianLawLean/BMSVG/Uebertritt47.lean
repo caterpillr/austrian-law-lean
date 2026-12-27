@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Fassungsstichtag
 /-!
 # Wechsel von der alten in die neue Abfertigung (§§ 47, 48 BMSVG), Strafen (§ 45)
 
-Fassung: RIS, geltende Fassung vom 27. Dezember 2026, CC BY 4.0, BMSVG (Gesetzesnummer `20002088`): § 45 (`NOR40195791`), § 45a (`NOR40153744`), § 47 (`NOR40144759`), § 48 (`NOR40033064`). §§ 47 Abs 5 und 6 gelten in dieser Fassung seit 1. Jänner 2013 (§ 73 Abs 18); §§ 45 und 45a treten mit 1. Jänner 2028 außer Kraft (§ 73 Abs 43, BGBl. I Nr. 88/2026).
+Fassung: RIS, geltende Fassung vom 27. Dezember 2026, CC BY 4.0, BMSVG (Gesetzesnummer `20002088`): § 45 (`NOR40195791`), § 45a (`NOR40153744`), § 47 (`NOR40144759`), § 48 (`NOR40033064`). § 47 Abs 5 und 6 gelten in dieser Fassung seit 1. Jänner 2013 (§ 73 Abs 18); inhaltlich standen sie vorher als Abs 6 und 7. Neu war damals der Wegfall des alten Abs 5, der Übertragungen nach Abs 3 nur bis 31. Dezember 2012 zuließ. §§ 45 und 45a treten mit 1. Jänner 2028 außer Kraft (§ 73 Abs 43, BGBl. I Nr. 88/2026).
 
 Wer sein Arbeitsverhältnis am 31. Dezember 2002 schon hatte, kann mit dem Arbeitgeber schriftlich in die Abfertigung neu wechseln, niemand muss das. Entweder bleibt die alte Anwartschaft ‚eingefroren‘ (§ 47 Abs 2) oder sie wird mit einem vereinbarten Betrag in die Vorsorgekasse übertragen (Abs 3).
 
@@ -35,9 +35,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 27. Dezember 2026 (OGH, VwGH, VfGH). Zu ‚BMSVG § 47‘ 1 Rechtssatz, zu ‚BMVG § 47‘, ‚BMSVG § 48‘ und ‚BMVG § 48‘ je 0.
+Abgefragt am 27. Dezember 2026 (OGH, VwGH, VfGH). Normsuche in Rechtssätzen: zu ‚BMSVG § 47‘ 1 Rechtssatz, zu ‚BMVG § 47‘, ‚BMSVG § 48‘ und ‚BMVG § 48‘ je 0. Textsuche in Entscheidungstexten: ‚§ 47 BMSVG‘ 3 Treffer, ‚§ 48 BMSVG‘ 1 Treffer.
 
 * **RS0123581** (OGH 8ObA31/08d, 9ObA10/16k; `ECLI:AT:OGH0002:2008:RS0123581`): »Die Auffassung, dass vor dem 1.1.2003 geschlossene Vereinbarungen allein deswegen als (absolut) nichtig zu qualifizieren seien, entbehrt damit einer vom Gesetzeswortlaut des § 47 Abs 1 BMSVG getragenen Grundlage.«
+* **9ObA83/13s** (OGH, 27. September 2013; `ECLI:AT:OGH0002:2013:009OBA00083.13S.0927.000`), Zurückweisungsbeschluss: Die Revision stellte die Anfechtung einer Übertragungsvereinbarung wegen List nicht in Frage; der OGH hielt fest, »dass die Vereinbarung nach § 47 BMSVG der Schriftform bedarf«.
+* **10Ra66/12t** (OLG Wien, 28. November 2012; `ECLI:AT:OLG0009:2012:0100RA00066.12T.1128.000`): Ein subsidiärer kollektivvertraglicher Abfertigungsanspruch blieb neben dem BMSVG, die Kassenleistung wurde aber nach der Anrechnungsklausel des Kollektivvertrags angerechnet: »Auf den kollektivvertraglichen Abfertigungsanspruch war daher der Anspruch des Klägers gegenüber der Mitarbeitervorsorgekasse«. Es ging um Weitergeltung nach § 46 Abs 3 Z 1, nicht um die Rechnung des § 48 Abs 2; die Revision wurde zugelassen, ob sie erhoben wurde, ist nicht geprüft.
 * **9ObA10/16k** (OGH, 18. März 2016; `ECLI:AT:OGH0002:2016:009OBA00010.16K.0318.000`), Zurückweisungsbeschluss: Auch eine Klausel in einem vor 2003 neu abgeschlossenen Vertrag kann den Wechsel ab 1. Jänner 2003 festlegen; eine Regelung über die alte Anwartschaft braucht sie nicht, weil Abs 2 von selbst gilt.
 
 Ob es eine Untergrenze für den Übertragungsbetrag gibt, haben die Suchen nicht ergeben: ‚Altabfertigung Übertragung‘ (Rechtssätze) 0 Treffer, ‚Übertragungsbetrag sittenwidrig BV-Kasse Abfertigung‘ und ‚§ 47 BMSVG Übertragungsbetrag‘ (Entscheidungstexte) je 0; ‚Altabfertigungsanwartschaft‘ (Entscheidungstexte) 3 Treffer (8ObA96/21g zur Haftung der Kasse, 3Ob192/14b zum Mindestanspruch nach § 24, 9ObA10/16k oben). Der VfGH (E2536/2016) befasst sich mit der Steuer auf freiwillige Abfertigungen, nicht mit diesen Fragen.
@@ -57,15 +59,14 @@ Ob es eine Untergrenze für den Übertragungsbetrag gibt, haben die Suchen nicht
 
 ## Annahmen
 
-Beträge in Cent. Die Raten werden auf ganze Cent aufgerundet, die Zinsen ebenso. Jede Rate wird am Ende ihres Jahres gezahlt, die Zinsen laufen auf den Stand zu Jahresbeginn. Die eingefrorene Abfertigung rechnet Angestellte (§ 23 AngG, `AngG.AbfertigungAlt`); andere Gesetze sind nicht gerechnet. Die Monatsgehälter der günstigeren Vereinbarung nach § 48 sind Eingaben.
+Beträge in Cent. Die Raten werden auf ganze Cent aufgerundet, die Zinsen ebenso. Jede Rate wird am Ende ihres Jahres gezahlt, die Zinsen laufen auf den Stand zu Jahresbeginn. Die Grenzen des § 47 Abs 3 Z 4 beim Tod mit weniger als 36 Monaten sind offen (§ 14 Abs 5 gibt die Abfertigung unabhängig von Abs 2). Die eingefrorene Abfertigung rechnet Angestellte (§ 23 AngG, `AngG.AbfertigungAlt`); andere Gesetze sind nicht gerechnet. Die Monatsgehälter der günstigeren Vereinbarung nach § 48 sind Eingaben.
 
 ## Nicht modelliert
 
-Die Untergrenze des Übertragungsbetrags (Gesetz schweigt), die Strafverjährung, die Kosten der FMA (§ 45a) und die Fassungen vor den genannten Tagen.
+Die Untergrenze des Übertragungsbetrags (Gesetz schweigt), die Strafverjährung, die Höhe der FMA-Kosten (§ 45a) und die Fassungen vor den genannten Tagen.
 
 * @nicht-modelliert p45/abs2/satz1: Der Auftrag, die Handlung einzustellen, folgt jeder Zuwiderhandlung; es gibt nichts zu prüfen.
 * @nicht-modelliert p45/abs2/satz2: Vermerk des RIS zur Aufhebung des früheren Abs 3, kein Normtext.
-* @nicht-modelliert p45a/abs1/satz1: Wer die Kosten der FMA trägt, hängt am Verweis auf § 19 FMABG.
 * @nicht-modelliert p45a/abs1/satz2: Auftrag an die FMA, einen Rechnungskreis zu bilden.
 * @nicht-modelliert p45a/abs2/satz1: Vorschreibung mit Bescheid; die Höhe regelt die Verordnung.
 * @nicht-modelliert p45a/abs2/satz2: Verordnungsermächtigung.
@@ -88,13 +89,22 @@ open AustrianLawLean.Grundlagen.Fassungsstichtag (abStichtag)
 
 /-! ## § 45: Strafen -/
 
-/-- § 45 Abs 1: Höchste Geldstrafe in Euro für eine Tat gegen §§ 22 und 23 am Tag `tat`. Ohne eine
-    solche Tat sagt die Stelle nichts (`none`); ebenso vor dem 3. Jänner 2018 (§ 73 Abs 32) und ab
+/-- § 45 Abs 1: Höchste Geldstrafe in Euro für eine Tat gegen §§ 22 und 23 am Tag `tat`. `vorsaetzlich`
+    wählt zwischen Vorsatz und Fahrlässigkeit; eine Tat ohne Verschulden bildet die Funktion nicht ab
+    (`false` heißt fahrlässig). Ohne eine solche Tat sagt die Stelle nichts (`none`); ebenso vor dem 3. Jänner 2018 (§ 73 Abs 32) und ab
     2028 (§ 45 ist dann aufgehoben).
     @key p45/abs1 -/
 def hoechstStrafeEuro (tat : Datum) (gegenParagraph22oder23 vorsaetzlich : Bool) : Option Nat :=
   if Datum.lt tat ⟨2018, 1, 3⟩ || Datum.le ⟨2028, 1, 1⟩ tat || !gegenParagraph22oder23 then none
   else some (if vorsaetzlich then 60000 else 30000)
+
+/-- § 45a Abs 1 Satz 1: Tragen BV-Kassen die Kosten der FMA aus dem Rechnungskreis Wertpapieraufsicht?
+    Für Kassen nach § 18 ja; für andere sagt der Satz nichts (`offen`). Die Höhe folgt aus dem
+    verwiesenen § 19 FMABG und ist nicht gerechnet. Gilt vom 1. Jänner 2014 bis 31. Dezember 2027.
+    @key p45a/abs1/satz1 -/
+def fmaKostenTragen (tag : Datum) (bvKasseNach18 : Bool) : Wertung :=
+  if Datum.lt tag ⟨2014, 1, 1⟩ || Datum.le ⟨2028, 1, 1⟩ tag then .offen
+  else if bvKasseNach18 then .ja else .offen
 
 /-! ## § 47: Übertritt -/
 
@@ -167,11 +177,16 @@ def planZulaessig (betrag : Nat) (zahlungen : List Nat) : Wertung :=
     if jedesJahr then .ja else if kumuliert then .offen else .nein
 
 /-- § 47 Abs 3 Z 4: Wird der offene Rest mit dem Ende des Arbeitsverhältnisses sofort fällig? Ja, außer
-    in den Fällen des § 14 Abs 2 (`Abfertigung.ausschluss`: Selbstkündigung, verschuldete Entlassung,
-    unberechtigter Austritt oder weniger als 36 Beitragsmonate).
-    @key p47/abs3/z4 -/
-def restSofortFaellig (b : Beendigung) (beitragsmonate : Nat) : Bool :=
-  !Abfertigung.ausschluss { beendigung := b, beitragsmonate, pensionsfall := .keiner }
+    in den Fällen des § 14 Abs 2 (`BMSVG.Abfertigung.ausschluss`: Selbstkündigung, verschuldete Entlassung,
+    unberechtigter Austritt oder weniger als 36 Beitragsmonate). Bei den 36 Monaten zählt die Dienstzeit
+    vor dem Wechsel mit (Abs 6; der Plan setzt eine Übertragung voraus). Tod mit weniger als 36 Monaten:
+    `offen`, weil § 14 Abs 5 die Abfertigung ohne die Voraussetzungen des Abs 2 gibt.
+    @key p47/abs3/z4
+    @key p47/abs6 -/
+def restSofortFaellig (b : Beendigung) (monateVorUebertritt monateSeit : Nat) : Wertung :=
+  if b = .tod ∧ monateVorUebertritt + monateSeit < 36 then .offen
+  else Wertung.ofBool (!Abfertigung.ausschluss
+    { beendigung := b, beitragsmonate := monateVorUebertritt + monateSeit, pensionsfall := .keiner })
 
 /-- § 47 Abs 4 und 6: Die übertragene Anwartschaft folgt dem Leistungsrecht (§ 14). Für die 36
     Beitragsmonate zählt die Dienstzeit vor dem Wechsel nur beim vollen Übertritt (Abs 1 und 3).
@@ -201,13 +216,14 @@ def abweichungWirksam (beschraenktRechte : Bool) : Wertung :=
 inductive Lage48 where
   | altesSystem
   | neuBegonnen
-  | uebergetreten (ausdruecklichBeruecksichtigt : Bool) (beimUebertrittBeruecksichtigt : Nat)
+  | uebergetreten (beimUebertrittBeruecksichtigt : Nat)
   deriving DecidableEq, Repr
 
 /-- § 48 Abs 2: Wie viele Monatsgehälter aus einer am 1. Juli 2002 bestehenden günstigeren Regelung
-    bleiben? Im alten System alle (Satz 1). Sonst nur das Mehr über dem Gesetz (Satz 2); wurde es
-    beim Einfrieren ausdrücklich berücksichtigt, keines (Satz 3); bei Übertritt nur der Teil über dem
-    zum Stichtag berücksichtigten Ausmaß (Satz 4). `none`: die Regelung bestand damals nicht.
+    bleiben? Im alten System alle (Satz 1). Sonst nur das Mehr über dem Gesetz (Satz 2). Beim Übertritt
+    fällt davon weg, was beim Übertritt berücksichtigt wird (`beimUebertrittBeruecksichtigt`, in
+    Monatsgehältern): ausdrücklich beim Einfrieren (Satz 3, ‚insoweit‘) oder als zum Stichtag zu
+    berücksichtigendes Ausmaß (Satz 4). Beide Sätze rechnen gleich, darum kein eigener Schalter. `none`: die Regelung bestand damals nicht.
     @key p48/abs2/satz1
     @key p48/abs2/satz2
     @key p48/abs2/satz3
@@ -218,7 +234,7 @@ def bleibendeMonatsentgelte (bestand2002 : Bool) (l : Lage48) (vereinbart gesetz
     some (match l with
       | .altesSystem => vereinbart
       | .neuBegonnen => mehr
-      | .uebergetreten ausdruecklich ber => if ausdruecklich then 0 else mehr - ber)
+      | .uebergetreten ber => mehr - ber)
 
 /-! ## Sätze und Beispiele -/
 
@@ -262,15 +278,17 @@ theorem bmsvg_plan_zulaessig_faelle :
     planZulaessig 1001 [201, 201, 201, 201, 197] = .ja ∧
     planZulaessig 1001 [200, 201, 201, 201, 198] = .nein := by decide
 
-/-- Selbstkündigung oder weniger als drei Jahre lassen den Plan weiterlaufen, sonst wird der Rest
-    sofort fällig (auch beim Tod). -/
+/-- Selbstkündigung oder weniger als drei Jahre (samt der Zeit vor dem Wechsel) lassen den Plan
+    weiterlaufen, sonst wird der Rest sofort fällig; beim Tod mit weniger als drei Jahren ist es offen. -/
 theorem bmsvg_rest_bei_ende :
-    restSofortFaellig .kuendigungDurchArbeitgeber 36 = true ∧
-    restSofortFaellig .kuendigungDurchArbeitgeber 35 = false ∧
-    restSofortFaellig .kuendigungDurchArbeitnehmer 100 = false ∧
-    restSofortFaellig .entlassungVerschuldet 100 = false ∧
-    restSofortFaellig .austrittUnberechtigt 100 = false ∧
-    restSofortFaellig .tod 100 = true := by decide
+    restSofortFaellig .kuendigungDurchArbeitgeber 0 36 = .ja ∧
+    restSofortFaellig .kuendigungDurchArbeitgeber 35 1 = .ja ∧
+    restSofortFaellig .kuendigungDurchArbeitgeber 0 35 = .nein ∧
+    restSofortFaellig .kuendigungDurchArbeitnehmer 50 50 = .nein ∧
+    restSofortFaellig .entlassungVerschuldet 0 100 = .nein ∧
+    restSofortFaellig .austrittUnberechtigt 0 100 = .nein ∧
+    restSofortFaellig .tod 0 100 = .ja ∧ restSofortFaellig .tod 0 35 = .offen ∧
+    restSofortFaellig .tod 1 35 = .ja := by decide
 
 /-- Mit zwölf alten Dienstmonaten und 24 Monaten danach sind die 36 nur beim vollen Wechsel voll. -/
 theorem bmsvg_einzahlungsjahre_nur_beim_vollen_wechsel :
@@ -285,12 +303,12 @@ theorem bmsvg_zehnjahre_mit_zeit_danach :
     zehnJahreDienstzeit 60 60 = true ∧ zehnJahreDienstzeit 60 59 = false := by decide
 
 /-- Eine günstigere Vereinbarung von zwölf statt neun Monatsgehältern: im alten System zwölf, nach
-    einem neuen Beginn drei; nach einem Wechsel mit ein berücksichtigten Gehalt zwei. -/
+    einem neuen Beginn drei; nach einem Wechsel mit einem berücksichtigten Monatsgehalt zwei. -/
 theorem bmsvg_guenstigere_regelung :
     bleibendeMonatsentgelte true .altesSystem 12 9 = some 12 ∧
     bleibendeMonatsentgelte true .neuBegonnen 12 9 = some 3 ∧
-    bleibendeMonatsentgelte true (.uebergetreten false 1) 12 9 = some 2 ∧
-    bleibendeMonatsentgelte true (.uebergetreten true 1) 12 9 = some 0 ∧
+    bleibendeMonatsentgelte true (.uebergetreten 1) 12 9 = some 2 ∧
+    bleibendeMonatsentgelte true (.uebergetreten 3) 12 9 = some 0 ∧
     bleibendeMonatsentgelte true .neuBegonnen 6 9 = some 0 ∧
     bleibendeMonatsentgelte false .altesSystem 12 9 = none := by decide
 
@@ -304,6 +322,9 @@ example :
     uebertrittMoeglich true ⟨⟨2003, 1, 1⟩, false, true, true, none⟩ = .nein ∧
     uebertrittMoeglich true ⟨⟨2003, 1, 1⟩, true, false, true, none⟩ = .nein ∧
     uebertrittMoeglich true ⟨⟨2003, 1, 1⟩, true, true, false, none⟩ = .nein ∧
+    fmaKostenTragen ⟨2014, 1, 1⟩ true = .ja ∧ fmaKostenTragen ⟨2027, 12, 31⟩ true = .ja ∧
+    fmaKostenTragen ⟨2013, 12, 31⟩ true = .offen ∧ fmaKostenTragen ⟨2028, 1, 1⟩ true = .offen ∧
+    fmaKostenTragen ⟨2026, 1, 1⟩ false = .offen ∧
     ratenplan ⟨2026, 1, 1⟩ 0 = some [] ∧ rateCent 1001 1001 = 201 ∧ zinsenCent 1 = 1 ∧
     abweichungWirksam true = .nein ∧ abweichungWirksam false = .offen := by decide +kernel
 
