@@ -13,6 +13,9 @@ import AustrianLawLean.EStG.Kinderzuschlag
 import AustrianLawLean.EStG.Tarif
 import AustrianLawLean.FLAG.Familienbeihilfe
 import AustrianLawLean.FLAG.Mehrkindzuschlag
+import AustrianLawLean.FLAG.Lehrlingsfahrten
+import AustrianLawLean.FLAG.Schulfahrtbeihilfe
+import AustrianLawLean.FLAG.Schuelerfreifahrt
 import AustrianLawLean.FamZeitbG.Hoehe
 import AustrianLawLean.GebG.Reisedokumente
 import AustrianLawLean.KBGG.Kinderbetreuungsgeld
@@ -156,6 +159,20 @@ def familienzeitbonus : Jahr → List Nat
 def schulbeihilfe : Jahr → List Nat
   | .j2026 => ((SchBG.Hoehe.betraegeFuerSchuljahr 2026).map (·.grundSchul * 100)).toList
   | .j2027 => ((SchBG.Hoehe.betraegeFuerSchuljahr 2027).map (·.grundSchul * 100)).toList
+
+/-- Eigenanteil für die Freifahrt von Schülern und Lehrlingen im Schuljahr oder Lehrjahr, in Cent; für 2026 ab dem Schuljahr 2026/27. -/
+def freifahrtEigenanteil : Jahr → List Nat
+  | .j2026 | .j2027 => [FLAG.Schuelerfreifahrt.eigenanteilCent]
+
+/-- Schulfahrtbeihilfe je Monat bei fünf Schultagen in der Woche: bis 10 km, darüber, in Cent; für 2026 im November. -/
+def schulfahrtbeihilfe : Jahr → List Nat
+  | .j2026 => [10000, 10001].filterMap (FLAG.Schulfahrtbeihilfe.pauschbetragCent ⟨2026, 11, 1⟩ · 5)
+  | .j2027 => [10000, 10001].filterMap (FLAG.Schulfahrtbeihilfe.pauschbetragCent ⟨2027, 11, 1⟩ · 5)
+
+/-- Fahrtenbeihilfe für Lehrlinge je Monat ab drei Fahrten in der Woche: bis 10 km, darüber, in Cent. -/
+def lehrlingsfahrten : Jahr → List Nat
+  | .j2026 => [10000, 10001].filterMap (FLAG.Lehrlingsfahrten.lehrbetriebCent ⟨2026, 7, 1⟩ · 3)
+  | .j2027 => [10000, 10001].filterMap (FLAG.Lehrlingsfahrten.lehrbetriebCent ⟨2027, 7, 1⟩ · 3)
 
 /-- Heimbeihilfe je Schuljahr, das im genannten Jahr beginnt: Grundbetrag in Cent. -/
 def heimbeihilfe : Jahr → List Nat
@@ -344,6 +361,9 @@ theorem zeileKinderbetreuungsgeldEinkommen : kinderbetreuungsgeldEinkommen .j202
 theorem zeileFamilienzeitbonus : familienzeitbonus .j2026 = [5487] ∧ familienzeitbonus .j2027 = [5487] := by decide
 theorem zeileSchulbeihilfe : schulbeihilfe .j2026 = [189500] ∧ schulbeihilfe .j2027 = [] := by decide
 theorem zeileHeimbeihilfe : heimbeihilfe .j2026 = [231500] ∧ heimbeihilfe .j2027 = [] := by decide
+theorem zeileFreifahrtEigenanteil : freifahrtEigenanteil .j2026 = [2960] ∧ freifahrtEigenanteil .j2027 = [2960] := by decide
+theorem zeileSchulfahrtbeihilfe : schulfahrtbeihilfe .j2026 = [3000, 4500] ∧ schulfahrtbeihilfe .j2027 = [3000, 4500] := by decide
+theorem zeileLehrlingsfahrten : lehrlingsfahrten .j2026 = [2400, 3600] ∧ lehrlingsfahrten .j2027 = [2400, 3600] := by decide
 theorem zeileRichtsatzAlleinstehend : richtsatzAlleinstehend .j2026 = [130839] ∧ richtsatzAlleinstehend .j2027 = [135157] := by decide
 theorem zeileRichtsatzPaar : richtsatzPaar .j2026 = [206412] ∧ richtsatzPaar .j2027 = [213224] := by decide
 theorem zeileRichtsatzKind : richtsatzKind .j2026 = [20188] ∧ richtsatzKind .j2027 = [20854] := by decide

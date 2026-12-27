@@ -69,33 +69,17 @@ Anspruchsberechtigten tatsächlich belasten; dafür steht `Lage.aufwandEntstande
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10008220/p30b/abs1/satz2: Freie Strecke zwischen Hauptwohnort und Zweitunterkunft; der Weg zur
-  Zweitunterkunft wird in `anspruch` nicht geprüft (`monatlichCent` gibt dann ohne Anspruch für den Schulweg `none`).
-* @nicht-modelliert 10008220/p30d/abs2/satz2: Mehrere Pauschbeträge in einem Monat, nicht modelliert.
-* @nicht-modelliert 10008220/p30d/abs2/satz3: Mehrere Pauschbeträge in einem Monat, nicht modelliert.
-* @nicht-modelliert 10008220/p30d/abs3/satz3: Anrechnung eines schon bezahlten Eigenanteils, nicht modelliert.
-* @nicht-modelliert 10008220/p30d/abs4/satz2: Restschulweg neben der Beförderung zum Pauschalpreis, nicht modelliert.
-* @nicht-modelliert 10008220/p30d/abs4/satz3: Familienheimfahrten auf Reststrecken, nicht modelliert.
-* @nicht-modelliert 10008220/p30d/abs4/satz4: Anrechnung bei Reststrecken über 10 km, nicht modelliert.
-* @nicht-modelliert 10008220/p30e/abs1/satz1: Antragserfordernis; nur die Antragsfrist ist gerechnet.
-* @nicht-modelliert 10008220/p30e/abs1/satz3: Monatliche Auszahlung auf gesonderten Antrag, nicht modelliert.
 * @nicht-modelliert 10008220/p30e/abs1/satz4: Sinngemäße Anwendung des § 10 Abs 5, nicht modelliert.
 * @nicht-modelliert 10008220/p30a/abs2: Vollwaisen: Anspruch unter denselben Voraussetzungen, `Lage.familienbeihilfeGewaehrt` ist die Eingabe; keine eigene Prüfung.
 * @nicht-modelliert 10008220/p30a/abs3: Gleichgestellte Schulen: Teil der Eingabe `Lage.schulbesuchErfasst`.
 * @nicht-modelliert 10008220/p30a/abs4: Außerordentliche Schüler, die als ordentliche gelten: Teil der Eingabe `Lage.schulbesuchErfasst`.
 * @nicht-modelliert 10008220/p30a/abs5: Berufsschüler: Teil der Eingabe `Lage.schulbesuchErfasst`.
-* @nicht-modelliert 10008220/p30c/abs3: Höherer Kostenersatz nach nachgewiesenen Fahrtkosten mit Selbstbehalt; braucht Tarif und Monatskosten, nicht modelliert.
-* @nicht-modelliert 10008220/p30d/abs1: Nur einmal je Kind: die Funktionen rechnen je Kind, Doppelbezug ist keine Eingabe.
 * @nicht-modelliert 10008220/p30e/abs2: Zuständigkeit und Bescheid, ohne Rechtsfolge für die Höhe.
-* @nicht-modelliert 10008220/p30e/abs3: Schulbestätigung als Nachweis, nicht modelliert.
-* @nicht-modelliert 10008220/p30e/abs4: Einmalige Gewährung nach Ablauf des Unterrichtsjahres: im Kopf genannt, keine eigene Rechnung.
-* Schularten und Ausbildungen nach § 30a Abs 1 lit a bis e und Abs 3 bis 5 (Eingabe `schulbesuchErfasst`), Vollwaisen (Abs 2),
-  der höhere Kostenersatz nach § 30c Abs 3, die Rechnung nach § 30d Abs 3 und 4 bei möglicher Beförderung zum
-  Pauschalpreis (`monatlichCent` gibt dann `none`), mehrere Pauschbeträge in einem Monat (Abs 2 Satz 2
-  und 3: es gilt der höhere), die Schulbestätigung und Zuständigkeit nach § 30e Abs 2 und 3, die Freifahrten (§§ 30f ff).
+* Schularten und Ausbildungen nach § 30a Abs 1 lit a bis e und Abs 3 bis 5 (Eingabe `schulbesuchErfasst`) und Vollwaisen (Abs 2).
 * Die Beträge bis 31. August 2026 (frühere Fassungen der §§ 30c und 30d nicht gelesen): `monatlichCent` gibt `none`.
-* § 30e Abs 4: Die Schulfahrtbeihilfe wird für ein Schuljahr nur einmal, nach Ablauf des Unterrichtsjahres gewährt;
-  `monatlichCent` ist der Monatssatz, keine monatliche Zahlung.
+
+Höhere Kosten (§ 30c Abs 3), Verbundausweis und Reststrecken (§ 30d Abs 3 und 4), Heimfahrten bei einer Zweitunterkunft und die
+Auszahlung (§ 30e) rechnet `FLAG.SchulfahrtKosten`, die Freifahrt (§§ 30f ff) `FLAG.Schuelerfreifahrt`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

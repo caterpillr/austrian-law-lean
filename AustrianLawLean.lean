@@ -933,8 +933,10 @@ import AustrianLawLean.BgldVergRSG.Nachpruefung
 import AustrianLawLean.BgldWFG.Grundsaetze
 import AustrianLawLean.BgldWFG.Rueckforderung
 import AustrianLawLean.BglGVG.Auslaender
+import AustrianLawLean.BglGVG.Erwerber
 import AustrianLawLean.BglGVG.Genehmigung
 import AustrianLawLean.BglGVG.Verfahren
+import AustrianLawLean.BglGVG.Zwangsversteigerung
 import AustrianLawLean.BierStG.SchaumweinWein
 import AustrianLawLean.BierStG.Steuer
 import AustrianLawLean.BierStG.SteuerAllaussagen
@@ -1662,6 +1664,7 @@ import AustrianLawLean.Faelle.SchubhaftUndFolterverbot
 import AustrianLawLean.Faelle.Schulbeihilfe
 import AustrianLawLean.Faelle.SchuleKopftuchRechtsweg
 import AustrianLawLean.Faelle.Schulorganisation
+import AustrianLawLean.Faelle.SchulwegUndLehre
 import AustrianLawLean.Faelle.Sonnenbrot
 import AustrianLawLean.Faelle.SozialhilfeDritte
 import AustrianLawLean.Faelle.Spenderniere
@@ -1829,10 +1832,15 @@ import AustrianLawLean.FLAG.Dienstgeberbeitrag
 import AustrianLawLean.FLAG.ErhoehteBeihilfe
 import AustrianLawLean.FLAG.Familienbeihilfe
 import AustrianLawLean.FLAG.Freiwilligendienst
+import AustrianLawLean.FLAG.Haerteausgleich
 import AustrianLawLean.FLAG.Kalender
+import AustrianLawLean.FLAG.Lehrlingsfahrten
 import AustrianLawLean.FLAG.Mehrkindzuschlag
 import AustrianLawLean.FLAG.Rueckforderung
+import AustrianLawLean.FLAG.Schuelerfreifahrt
+import AustrianLawLean.FLAG.Schulbuecher
 import AustrianLawLean.FLAG.Schulfahrtbeihilfe
+import AustrianLawLean.FLAG.SchulfahrtKosten
 import AustrianLawLean.FLAG.Staatsbuergerschaft
 import AustrianLawLean.FLAG.Studienzeit
 import AustrianLawLean.FLAG.Ueberbrueckung
@@ -2112,6 +2120,7 @@ import AustrianLawLean.Fragen.Grundsteuer
 import AustrianLawLean.Fragen.Grundstuecksteilung
 import AustrianLawLean.Fragen.Grundverkehr
 import AustrianLawLean.Fragen.Grundverkehr4
+import AustrianLawLean.Fragen.GrundverkehrAusbau
 import AustrianLawLean.Fragen.GrundverkehrAuslaender
 import AustrianLawLean.Fragen.GrundverkehrDrei
 import AustrianLawLean.Fragen.GrundverkehrVerfahren
@@ -2192,6 +2201,7 @@ import AustrianLawLean.Fragen.Kindergarten
 import AustrianLawLean.Fragen.Kinderschutz
 import AustrianLawLean.Fragen.Kinderwunsch
 import AustrianLawLean.Fragen.Kinderzuschlag
+import AustrianLawLean.Fragen.KKBBGFoerderung
 import AustrianLawLean.Fragen.Kleingarten
 import AustrianLawLean.Fragen.KleingartenAnlagen
 import AustrianLawLean.Fragen.KleingartenAufkuendigung
@@ -2371,6 +2381,7 @@ import AustrianLawLean.Fragen.SchuelerbeihilfeVerfahren
 import AustrianLawLean.Fragen.Schuelervertretung
 import AustrianLawLean.Fragen.Schulden
 import AustrianLawLean.Fragen.Schule
+import AustrianLawLean.Fragen.SchulfahrtSchulbuecher
 import AustrianLawLean.Fragen.SchulNebengesetze
 import AustrianLawLean.Fragen.Schulorganisation
 import AustrianLawLean.Fragen.Schulversuche
@@ -2920,6 +2931,7 @@ import AustrianLawLean.Grundlagen.FristendeWerktag
 import AustrianLawLean.Grundlagen.Geregelt
 import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 import AustrianLawLean.Grundlagen.GrundverkehrFrist
+import AustrianLawLean.Grundlagen.GrundverkehrNeutermin
 import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 import AustrianLawLean.Grundlagen.Hoechstdauer
 import AustrianLawLean.Grundlagen.Jugendschutz
@@ -3319,8 +3331,10 @@ import AustrianLawLean.KGEG.Anspruch
 import AustrianLawLean.KGEG.Hoehe
 import AustrianLawLean.KGG.Konsulargebuehren
 import AustrianLawLean.KGVG.Auslaender
+import AustrianLawLean.KGVG.Erwerber
 import AustrianLawLean.KGVG.Genehmigung
 import AustrianLawLean.KGVG.Verfahren
+import AustrianLawLean.KGVG.Zwangsversteigerung
 import AustrianLawLean.KHVG.Direktanspruch
 import AustrianLawLean.KHVG.Laufzeit
 import AustrianLawLean.KHVG.LaufzeitAllaussagen
@@ -3332,8 +3346,11 @@ import AustrianLawLean.KJSG.Allaussagen
 import AustrianLawLean.KJSG.Querschnitt
 import AustrianLawLean.KKBBG.Besuchsausnahmen
 import AustrianLawLean.KKBBG.Besuchspflicht
+import AustrianLawLean.KKBBG.Foerderung
 import AustrianLawLean.KKBBG.Gruppen
 import AustrianLawLean.KKBBG.GruppenAusnahmen
+import AustrianLawLean.KKBBG.Personal
+import AustrianLawLean.KKBBG.Tagesbetreuung
 import AustrianLawLean.KKJHG.JungeErwachsene
 import AustrianLawLean.KlGG.Aufkuendigung
 import AustrianLawLean.KlGG.Aufwendungen
@@ -3809,8 +3826,10 @@ import AustrianLawLean.NOeGO.Volksrechte
 import AustrianLawLean.NOeGO.Vorstand
 import AustrianLawLean.NOeGRWO.Wahlrecht
 import AustrianLawLean.NoeGVG.Auslaender
+import AustrianLawLean.NoeGVG.Erwerber
 import AustrianLawLean.NoeGVG.Genehmigung
 import AustrianLawLean.NoeGVG.Verfahren
+import AustrianLawLean.NoeGVG.Zwangsversteigerung
 import AustrianLawLean.NOeHHG.Fuehren
 import AustrianLawLean.NOeHHG.FuehrenAllaussagen
 import AustrianLawLean.NOeHHG.Gefaehrlichkeit
@@ -3916,8 +3935,10 @@ import AustrianLawLean.OoeGO.Sitzung
 import AustrianLawLean.OoeGO.Volksrechte
 import AustrianLawLean.OoeGO.Vorstand
 import AustrianLawLean.OoeGVG.Auslaender
+import AustrianLawLean.OoeGVG.Erwerber
 import AustrianLawLean.OoeGVG.Genehmigung
 import AustrianLawLean.OoeGVG.Verfahren
+import AustrianLawLean.OoeGVG.Zwangsversteigerung
 import AustrianLawLean.OoeHHG.Hundehaltung
 import AustrianLawLean.OoeJagdG.Grund
 import AustrianLawLean.OoeJagdG.Jagdkarte

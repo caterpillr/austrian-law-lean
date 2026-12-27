@@ -7,7 +7,7 @@ Geburt bis zur Pension. Das Alter allein genügt oft nicht: Wer etwas darf, muss
 <b>Inoffiziell, keine Rechtsauskunft.</b> Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
 </div>
 
-**Nach Alter:** [Bis 13 (24)](#bis-13-jahre) · [14 (24)](#14-jahre) · [15 bis 17 (42)](#15-bis-17-jahre) · [18 (38)](#18-jahre) · [19 bis 28 (25)](#19-bis-28-jahre) · [Ab 30 (21)](#ab-30-jahren)
+**Nach Alter:** [Bis 13 (24)](#bis-13-jahre) · [14 (24)](#14-jahre) · [15 bis 17 (42)](#15-bis-17-jahre) · [18 (38)](#18-jahre) · [19 bis 28 (26)](#19-bis-28-jahre) · [Ab 30 (21)](#ab-30-jahren)
 
 **Weiter unten:** [Außerdem wissen](#was-sie-auerdem-wissen-sollten) · [Feuerwehr, Jagd, Fischerei](#feuerwehr-jagd-und-fischerei) · [„Mit 18“](#was-heit-mit-18) · [Pensionsalter der Frauen](#regelpensionsalter-der-frauen) · [Alkohol und Tabak](#jugendschutz-alkohol-und-tabak)
 
@@ -181,6 +181,7 @@ Mit 18 sind Sie volljährig; viele Gesetze knüpfen daran an.
 | 24 | Verkehr | Großes Motorrad (Klasse A) ohne Vorbesitz. | am Geburtstag | [§ 6 Führerscheingesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40188561/NOR40188561.html) · [Modell](AustrianLawLean/FSG/Mindestalter.lean) |
 | 24 | Verkehr | Bus-Führerschein (Klasse D). | am Geburtstag | [§ 6 Führerscheingesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40188561/NOR40188561.html) · [Modell](AustrianLawLean/FSG/Mindestalter.lean) |
 | 24 | Geld und Pension | Die Familienbeihilfe für die Ausbildung endet im Regelfall. | Monatsende | [§ 2 Familienlastenausgleichsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280887/NOR40280887.html) · [Modell](AustrianLawLean/FLAG/Familienbeihilfe.lean) |
+| 24 | Geld und Pension | Die Freifahrt für Lehrlinge endet. In der Schule bekommen Sie keine Bestätigung für die Freifahrt mehr, wenn Sie am Beginn des Schuljahres schon so alt sind. | Monatsende | [§ 30k](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40143525/NOR40143525.html) und [§ 30g Familienlastenausgleichsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124758/NOR40124758.html) · [Modell](AustrianLawLean/FLAG/Schuelerfreifahrt.lean) |
 | 24 | Wählen und Staat | Frühestens ab diesem Alter können Sie in den Wiener Fischereiausschuss gewählt werden (mit österreichischer Staatsbürgerschaft und Kenntnis der Fischerei in Wien). | am Wahltag | [§ 32 Wiener Fischereigesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40015038/LWI40015038.html) · [Modell](AustrianLawLean/WrFischG/Ausschuss.lean) |
 | 25 | Geld und Pension | Bei erheblicher Behinderung endet die Familienbeihilfe für die Ausbildung (Ausnahmen unten). | Monatsende | [§ 2 Familienlastenausgleichsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280887/NOR40280887.html) · [Modell](AustrianLawLean/FLAG/Familienbeihilfe.lean) |
 | 25 | Freizeit | Waffenbesitzkarte für Waffen der Kategorie B (etwa Faustfeuerwaffen). Früher nur Sportschützen (ab 21), bestimmte Soldaten (ab 18) und ausnahmsweise für Beruf oder Jagd. | am Geburtstag | [§ 21 Waffengesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271908/NOR40271908.html) und [§ 47 Waffengesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271946/NOR40271946.html) · [Modell](AustrianLawLean/WaffG/Dokumente.lean) · [Modell](AustrianLawLean/WaffG/AusnahmenVomWaffengesetz.lean) |

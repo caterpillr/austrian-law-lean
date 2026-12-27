@@ -110,3 +110,7 @@ Erster Durchgang (vor dem Review) siehe Verlauf. Nach der Erledigung des Reviews
   § 27 gilt und was ein Urteil ohne Grund nach § 27 bewirkt: offen (Modulköpfe).
 * § 23 vor den Stichtagen (ältere Fassungen) und § 37 vor dem 23. Juni 2004 werden nicht beantwortet.
 * § 40 hat weiterhin Stellen ohne Nennung (Modul `KarenzSchutz`, nicht Teil dieses Pakets).
+
+## Gate
+
+Volles Gate am 27. Dezember 2026 auf `9d6ab5d54`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).

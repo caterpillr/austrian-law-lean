@@ -110,9 +110,12 @@ endet erst am Donnerstag, 7. Jänner 2027.
 | Gewährleistung bei einer Ware (Verbraucherkauf) | 2 Jahre + 3 Monate | Übergabe | nächster Werktag, der 24.12. zählt | Rechte verjähren | [§ 10 VGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279639/NOR40279639.html), [§ 28](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237889/NOR40237889.html) · [Modell](AustrianLawLean/VGG/Frist.lean) |
 | Gewährleistung bei Haus oder Wohnung, auch bei Arbeiten daran (etwa Heizung, Fliesen) | 3 Jahre + 3 Monate | Übergabe | nächster Werktag, der 24.12. zählt | Rechte verjähren | [§ 933 ABGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237220/NOR40237220.html) · [Modell](AustrianLawLean/ABGB/VerjaehrungHemmung.lean) |
 | Gewährleistung bei Reparaturen beweglicher Sachen und beim Kauf von Privat | 2 Jahre + 3 Monate | Übergabe | nächster Werktag, der 24.12. zählt | Rechte verjähren | [§ 933 ABGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237220/NOR40237220.html) · [Modell](AustrianLawLean/ABGB/VerjaehrungHemmung.lean) |
+| Genehmigung für gekauften Acker oder Wald beantragen, wenn der Kauf eine braucht, in Kärnten und Oberösterreich (Burgenland und Niederösterreich: 3 Monate) | 4 Wochen | Vertragsabschluss | nicht sicher, früher handeln | Geldstrafe möglich; den Antrag rasch nachholen | [§ 9 K-GVG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40016620/LKT40016620.html), [§ 10 Oö. GVG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025107/LOO40025107.html), [§ 28 Bgld. GVG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007721/LBG40007721.html), [§ 10 NÖ GVG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40088270/LNO40088270.html) · [Modell](AustrianLawLean/KGVG/Verfahren.lean), [Modell](AustrianLawLean/OoeGVG/Verfahren.lean), [Modell](AustrianLawLean/BglGVG/Verfahren.lean), [Modell](AustrianLawLean/NoeGVG/Verfahren.lean) |
 
 * **Gewährleistung:** Die erste Zahl ist die Zeit, in der sich der Mangel zeigen muss, die zweite die Zeit danach für die Klage. Zeigen Sie
   den Mangel rechtzeitig an, können Sie ihn gegen eine noch offene Rechnung später noch einwenden.
+* **Grundkauf:** In Kärnten beginnt die Frist erst später, wenn auch eine Genehmigung für die Teilung oder die für Ausländer nötig ist. In
+  Oberösterreich zählt ab der Rechtskraft, wenn ein Bescheid erst feststellt, dass eine Genehmigung nötig ist.
 * **Rücktritt:** Es genügt, die Erklärung innerhalb der Frist abzusenden.
 * **Wann die 14 Tage beim Online-Kauf beginnen:** bei Dienstleistungen, Strom, Gas, Wasser und Downloads schon mit dem Vertragsschluss, bei
   regelmäßigen Lieferungen mit der ersten Ware ([§ 11 FAGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40162337/NOR40162337.html)).
@@ -253,6 +256,9 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
   geprüft.
 * **Erbantritt:** Eine gesetzliche Frist gibt es so nicht; das Gericht setzt eine Frist von mindestens vier Wochen
   ([§ 157 AußStrG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204947/NOR40204947.html)).
+* **Geld für den Schulweg:** Die Schulfahrtbeihilfe für das Schuljahr 2025/26 beantragen Sie bis Mittwoch, 30. Juni 2027, beim Finanzamt. Für
+  Lehrlinge läuft der Antrag nach Kalenderjahren: für 2026 von 1. Jänner bis Freitag, 31. Dezember 2027. Danach ist es zu spät
+  ([§ 30e](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217813/NOR40217813.html), [§ 30p FLAG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217817/NOR40217817.html), [Modell](AustrianLawLean/FLAG/Lehrlingsfahrten.lean)).
 * **Geerbte Pistole oder geerbtes Gewehr:** Ab dem Tag, an dem die Waffe Ihnen gehört, haben Sie zwölf Monate, um eine Berechtigung
   nachzuweisen, etwa eine Waffenbesitzkarte, oder jemanden zu nennen, der die Waffe haben darf. Ein Antrag in dieser Zeit genügt, bis
   darüber entschieden ist. Sonst fällt eine Waffe, die die Behörde sichergestellt hat, an den Bund. Liegt die Waffe bei Ihnen und bekommen
