@@ -42,7 +42,7 @@ Abgefragt am 27. Dezember 2026: `ris.py judikatur "SHG AusführungsG NÖ 2020 §
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 43 und 44 NÖ SAG | `gemeinden_zahlen_haelfte`, `stationaer_kein_beitrag`
+-- Modultabelle: §§ 43 und 44 NÖ SAG | `jahresbeitrag_beispiele`, `kostenbescheid_beispiele`
 
 namespace AustrianLawLean.NOeSHAG.Kostentragung
 
@@ -71,6 +71,7 @@ def beitragHauptwohnsitzgemeinde (stichtag : Datum) (f : Fall) (aufwandCent : Na
   else if f.ausgenommenePerson || f.behindertenmassnahme || f.nurStationaer then some 0
   else some ((aufwandCent : Rat) / 2)
 
+/-- Ein bloßer stationärer Aufenthalt begründet keinen Beitrag (ausgewiesen: folgt aus der Definition). -/
 theorem stationaer_kein_beitrag (tag : Datum) (f : Fall) (c : Nat) (h : gilt tag = true) (hs : f.nurStationaer = true) :
     beitragHauptwohnsitzgemeinde tag f c = some 0 := by
   simp [beitragHauptwohnsitzgemeinde, h, hs]
