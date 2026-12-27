@@ -23,6 +23,7 @@ fehler: list[str] = []
 # (`alter`, `beginn`). Wer eine Zeile ändert, ändert sie hier mit.
 SOLL = [
     ("ungeboren", "§ 22 ABGB", "NOR12017712", "ABGB/Rechtsfaehigkeit", "0e5d214ae6"),
+    ("kleinkindgruppeSbg", "§ 19a + § 19b S.KBBG", "LSB40030581 LSB40030204", "SbgKBBG/Gruppen", "b3300001c6"),
     ("karenz", "§ 15 + § 15a + § 15b Mutterschutzgesetz", "NOR40255811 NOR40255812 NOR40255813", "MSchG/Mutterschutz", "9a625ce290"),
     ("familienbeihilfeStufe", "§ 8 Familienlastenausgleichsgesetz", "NOR40269646", "FLAG/Familienbeihilfe", "e1902cad4e"),
     ("kindergartenpflicht", "Burgenland + Kärnten + Niederösterreich + Oberösterreich + Salzburg + Steiermark + Tirol + Vorarlberg + Wien", "LBG40026986 LKT40017880 LNO40064971 LOO40019756 LSB40030582 LST40036585 LTI40051531 LVB40043028 LWI40013501", "Altersgrenzen/Uebersicht", "acd238342c"),
@@ -69,6 +70,7 @@ SOLL = [
     ("mindestsicherungTirol", "§ 29 Tiroler Mindestsicherungsgesetz", "LTI40039855", "TMSG/Verfahren", "3135998638"),
     ("abstammungAuskunft", "§ 20 Fortpflanzungsmedizingesetz", "NOR40168506", "FMedG/Spende", "5b7c090dae"),
     ("idAustria", "§ 4a E-Government-Gesetz", "NOR40263222", "EGovG/Identifikation", "3eaa0eb872"),
+    ("schuelerkarte", "§ 57b Schulunterrichtsgesetz", "NOR40264632", "SchUG/Schulalltag", "127ff4e732"),
     ("piercing", "§ 2 Piercing- und Tätowierverordnung", "NOR40100339", "GewO/Koerper", "fdeb1deccb"),
     ("kindersitz", "§ 106 Kraftfahrgesetz", "NOR40251915", "KFG/Kindersitz", "dc4d1b02ce"),
     ("staatsbuergerschaft", "§ 27 Staatsbürgerschaftsgesetz", "NOR40205578", "StbG/Verlust", "3317534deb"),
@@ -212,7 +214,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "9652731cfbae2150"
+REST = "0b5bdbd7a44ef727"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),

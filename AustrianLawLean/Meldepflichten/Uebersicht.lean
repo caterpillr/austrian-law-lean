@@ -20,6 +20,7 @@ import AustrianLawLean.EFZG.Krankenstand
 import AustrianLawLean.EFZG.Meldung
 import AustrianLawLean.BPGG.AnrechnungRuhenRueckforderung
 import AustrianLawLean.StudFG.Meldung
+import AustrianLawLean.SchUG.Eltern
 import AustrianLawLean.PassG.Versagung
 import AustrianLawLean.PassG.Meldung
 import AustrianLawLean.WaffG.Meldungen
@@ -129,6 +130,9 @@ theorem umzug_ams :
 
 /-- Versicherungsträger: neuer Wohnsitz binnen zwei Wochen (ASVG § 40 Abs 1). -/
 theorem umzug_versicherung : ASVG.Meldungen.meldeFrist .sonstige .wohnsitz = .wochen 2 := by decide
+
+/-- Schule: Eltern melden eine erhebliche Änderung der Angaben unverzüglich (SchUG § 61 Abs 3). -/
+theorem umzug_schule : SchUG.Eltern.meldung true true = some .unverzueglich := by decide
 
 /-! ## Kind -/
 

@@ -46,6 +46,7 @@ import AustrianLawLean.PyroTG.Altersgrenzen
 import AustrianLawLean.SbgFischG.Fischkarte
 import AustrianLawLean.SbgFwG.Mitglieder
 import AustrianLawLean.SbgJagdG.Jagdkarte
+import AustrianLawLean.SbgKBBG.Gruppen
 import AustrianLawLean.SPG.ErkennungsdienstLoeschung
 import AustrianLawLean.SPG.Festnahme
 import AustrianLawLean.SchBG.Anspruch
@@ -105,6 +106,7 @@ import AustrianLawLean.PassG.Ausstellung
 import AustrianLawLean.RelKEG.Kindererziehung
 import AustrianLawLean.SchPflG.Schulpflicht
 import AustrianLawLean.SchUG.Schuldauer
+import AustrianLawLean.SchUG.Schulalltag
 import AustrianLawLean.StGB.SexuelleIntegritaet
 import AustrianLawLean.TNRSG.Jugendliche
 import AustrianLawLean.WG.Wehrpflicht
@@ -212,6 +214,7 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 /-- Die Zeilen der Tabelle. -/
 inductive Zeile
   | ungeboren
+  | kleinkindgruppeSbg
   | karenz
   | familienbeihilfeStufe
   | kindergartenpflicht
@@ -258,6 +261,7 @@ inductive Zeile
   | mindestsicherungTirol
   | abstammungAuskunft
   | idAustria
+  | schuelerkarte
   | piercing
   | kindersitz
   | staatsbuergerschaft
@@ -402,6 +406,7 @@ inductive Zeile
 /-- Das Alter jeder Zeile in vollendeten Jahren (bei einer Spanne der früheste Wert). -/
 def alter : Zeile → Nat
   | .ungeboren => 0
+  | .kleinkindgruppeSbg => 1
   | .karenz => 2
   | .familienbeihilfeStufe => 3
   | .kindergartenpflicht => 5
@@ -449,6 +454,7 @@ def alter : Zeile → Nat
   | .mindestsicherungTirol => 14
   | .abstammungAuskunft => 14
   | .idAustria => 14
+  | .schuelerkarte => 14
   | .piercing => 14
   | .kindersitz => 14
   | .staatsbuergerschaft => 14
@@ -687,7 +693,7 @@ def nurAlter : Zeile → Bool
   | .alkohol | .waehlenEU | .waehlenLandtag | .gemeindeWaehlen | .gemeindeWaehlbar | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
   | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte | .waffeMitBewilligung
   | .lehrlingFahrschule | .lehrlingTheorie | .lehrlingPraxis
-  | .polizeiHeimbringen | .fingerabdruckLoeschungKind | .fingerabdruckLoeschungAlter | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .tirHerabsetzungKind | .radKindersitz | .tretrollerAllein | .radfahrausweis | .pflegeSpital | .spitalSteiermarkGemeinde | .spitalSalzburgGemeinde | .radAllein | .rollschuheAllein | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .jungfamilieWien | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .nachtarbeitUntersuchung | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat => false
+  | .polizeiHeimbringen | .fingerabdruckLoeschungKind | .fingerabdruckLoeschungAlter | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .tirHerabsetzungKind | .radKindersitz | .tretrollerAllein | .radfahrausweis | .pflegeSpital | .spitalSteiermarkGemeinde | .spitalSalzburgGemeinde | .radAllein | .rollschuheAllein | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .schuelerkarte | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .jungfamilieWien | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .nachtarbeitUntersuchung | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat | .kleinkindgruppeSbg => false
   | _ => true
 
 /-- Ein Kind im Alter `n` in Ausbildung, ohne Hochschule. -/
@@ -933,12 +939,12 @@ theorem wirkt_ab (z : Zeile) (h : nurAlter z = true) (n : Nat) : wirkt z n = tru
 
 /-- Alle Zeilen der Tabelle in der Reihenfolge der Seite. -/
 def alleZeilen : List Zeile :=
-  [.ungeboren, .karenz, .familienbeihilfeStufe, .kindergartenpflicht, .schulbeginn, .familienbeihilfeSchulstart, .genehmigtesGeschaeft,
+  [.ungeboren, .kleinkindgruppeSbg, .karenz, .familienbeihilfeStufe, .kindergartenpflicht, .schulbeginn, .familienbeihilfeSchulstart, .genehmigtesGeschaeft,
    .fischerkarte, .elternteilzeit, .tirHerabsetzungKind, .radKindersitz, .tretrollerAllein, .radfahrausweis, .religionAnhoeren, .pflegeSpital, .spitalSteiermarkGemeinde, .religionNichtGegenWillen,
    .fingerabdruck, .radAllein, .rollschuheAllein, .feuerwerkF1, .pflegeKind, .radhelm, .fuhrwerkHof, .reitenHof, .leichteArbeit, .eigenesGeld, .dienstvertrag, .spitalSalzburgGemeinde,
    .notarTestament, .religionSelbst, .behandlung, .deliktsfaehig, .strafmuendig, .verwaltungsstraf, .passSelbst,
    .onlineEinwilligung, .aufenthaltstitelAusfolgung, .deutschVorZuzug,
-   .polizeiHeimbringen, .fingerabdruckLoeschungKind, .schutzUnmuendige, .alleinflugSegel, .verfahrenSelbst, .mindestsicherungTirol, .abstammungAuskunft, .idAustria, .piercing, .kindersitz,
+   .polizeiHeimbringen, .fingerabdruckLoeschungKind, .schutzUnmuendige, .alleinflugSegel, .verfahrenSelbst, .mindestsicherungTirol, .abstammungAuskunft, .idAustria, .schuelerkarte, .piercing, .kindersitz,
    .staatsbuergerschaft, .ebikeHelm, .moped, .jugendlich, .schulpflichtEnde, .paragleiter, .feuerwehr,
    .integrationskurs, .schilehrerKaernten, .waehlenNR, .waehlenEU, .waehlenLandtag, .gemeindeWaehlen, .motorradA1, .traktor, .langsamFahrzeug,
    .vergehenPrivileg, .schutz207b, .alkohol, .segelschein, .fernpilot, .jagdkarte, .tattoo, .schoenheit, .feuerwerkF2,
@@ -985,11 +991,19 @@ def abschnitt (z : Zeile) : Abschnitt :=
 /-- Die Zeilen eines Abschnitts in der Reihenfolge der Seite. -/
 def zeilenIn (a : Abschnitt) : List Zeile := alleZeilen.filter fun z => abschnitt z == a
 
-/-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_bis13 : (zeilenIn .bis13).length = 26 := by decide +kernel
+/-- Salzburg, Kleinkind- und alterserweiterte Gruppe (§§ 19a, 19b S.KBBG): mit zwölf Monaten immer, mit elf nur, wenn es
+    notwendig ist. -/
+theorem kleinkindgruppeSbg_ab (klein : Bool) :
+    SbgKBBG.Gruppen.mindestalterKlein ⟨2026, 12, 27⟩ klein (12 * alter .kleinkindgruppeSbg) .nein = some .ja ∧
+    SbgKBBG.Gruppen.mindestalterKlein ⟨2026, 12, 27⟩ klein (12 * alter .kleinkindgruppeSbg - 1) .nein = some .nein ∧
+    SbgKBBG.Gruppen.mindestalterKlein ⟨2026, 12, 27⟩ klein 10 .ja = some .ja := by
+  cases klein <;> decide
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_mit14 : (zeilenIn .mit14).length = 25 := by decide +kernel
+theorem anzahl_bis13 : (zeilenIn .bis13).length = 27 := by decide +kernel
+
+/-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
+theorem anzahl_mit14 : (zeilenIn .mit14).length = 26 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
 theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 45 := by decide +kernel
@@ -1025,7 +1039,7 @@ def thema : Zeile → Thema
     .notarTestament | .religionSelbst | .deliktsfaehig | .strafmuendig | .verwaltungsstraf | .polizeiHeimbringen | .fingerabdruckLoeschungKind | .fingerabdruckLoeschungAlter | .schutzUnmuendige |
     .verfahrenSelbst | .abstammungAuskunft | .vergehenPrivileg | .schutz207b | .volljaehrig | .eigenhaendigTestament |
     .ehe | .bestattung | .jungerErwachsenerEnde | .jugendhilfeEnde | .adoption | .verjaehrung | .onlineEinwilligung => .familieRecht
-  | .kindergartenpflicht | .schulbeginn | .schulpflichtEnde | .integrationskurs | .lehrvertrag |
+  | .kleinkindgruppeSbg | .kindergartenpflicht | .schulbeginn | .schuelerkarte | .schulpflichtEnde | .integrationskurs | .lehrvertrag |
     .ausbildungspflichtEnde | .freiwilligesJahrOhneAbschluss | .berufsreife | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH |
     .schischuleKaernten => .schuleAusbildung
   | .karenz | .elternteilzeit | .tirHerabsetzungKind | .pflegeSpital | .spitalSteiermarkGemeinde | .spitalSalzburgGemeinde | .pflegeKind | .leichteArbeit | .dienstvertrag | .jugendlich |
@@ -1612,6 +1626,12 @@ theorem abstammung_ab (g s : Datum) :
 /-- § 4a E-GovG: ID Austria ab 14. -/
 theorem idAustria_ab (a : EGovG.Identifikation.Antrag) :
     EGovG.Identifikation.mindestalter a = Datum.vollendetAmAnfang a.geburt a.stichtag (alter .idAustria) := rfl
+
+/-- § 57b Abs 3 SchUG: Die digitale Schülerkarte beantragt man ab 14 selbst. -/
+theorem schuelerkarte_ab (g s : Datum) (hg : g.gueltig = true) (hs : Datum.le g s = true) :
+    SchUG.Schulalltag.digicardSelbst g s = Datum.vollendetAmAnfang g s (alter .schuelerkarte) := by
+  rw [Bool.eq_iff_iff, SchUG.Schulalltag.digicardSelbst, decide_eq_true_eq]
+  exact (Datum.lebensalter_charakterisierung g s 14 hg hs).symm
 
 /-- § 2 Abs 1 Piercing-Verordnung: Piercen nie unter 14; ab 14 mit eigener Einwilligung und der der Eltern, ohne die Eltern unter
 18 nur bei rascher Heilung. -/

@@ -915,6 +915,9 @@ import AustrianLawLean.BgldJagdG.Pacht
 import AustrianLawLean.BgldJagdG.Wildschaden
 import AustrianLawLean.BgldJSchG.Querschnitt
 import AustrianLawLean.BgldKBBG.Besuchspflicht
+import AustrianLawLean.BgldKBBG.Betrieb
+import AustrianLawLean.BgldKBBG.Gruppen
+import AustrianLawLean.BgldKBBG.Personal
 import AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
 import AustrianLawLean.BgldLBG.Aussen
 import AustrianLawLean.BgldLBG.Fristen
@@ -2215,6 +2218,7 @@ import AustrianLawLean.Fragen.Kfzsteuern
 import AustrianLawLean.Fragen.KfzsteuernAllaussagen
 import AustrianLawLean.Fragen.Kfzversicherung
 import AustrianLawLean.Fragen.Kinderbetreuung
+import AustrianLawLean.Fragen.KinderbetreuungBetrieb
 import AustrianLawLean.Fragen.KinderbetreuungsgeldAllaussagen
 import AustrianLawLean.Fragen.KinderbetreuungVorarlberg
 import AustrianLawLean.Fragen.Kinderbildung
@@ -2309,6 +2313,7 @@ import AustrianLawLean.Fragen.Namensrecht
 import AustrianLawLean.Fragen.Nationalrat
 import AustrianLawLean.Fragen.NationalratAblauf
 import AustrianLawLean.Fragen.NationalratAnfragen
+import AustrianLawLean.Fragen.NationalratswahlVorgang
 import AustrianLawLean.Fragen.Naturabgaben
 import AustrianLawLean.Fragen.NOeLandesbedienstete
 import AustrianLawLean.Fragen.NotarAmt
@@ -2409,6 +2414,7 @@ import AustrianLawLean.Fragen.SchulAufsteigen
 import AustrianLawLean.Fragen.Schulden
 import AustrianLawLean.Fragen.Schule
 import AustrianLawLean.Fragen.SchulfahrtSchulbuecher
+import AustrianLawLean.Fragen.SchulLeben
 import AustrianLawLean.Fragen.SchulMatura
 import AustrianLawLean.Fragen.SchulNebengesetze
 import AustrianLawLean.Fragen.SchulNoten
@@ -3950,9 +3956,13 @@ import AustrianLawLean.NotariatsaktsG.Pflicht
 import AustrianLawLean.NoVAG.Abgabe
 import AustrianLawLean.NoVAG.Tarif
 import AustrianLawLean.NoVAG.TarifAllaussagen
+import AustrianLawLean.NRWO.Ausschluss
 import AustrianLawLean.NRWO.Mandatsverteilung
 import AustrianLawLean.NRWO.Nachruecken
+import AustrianLawLean.NRWO.Stimmzettel
 import AustrianLawLean.NRWO.Vorzugsstimmen
+import AustrianLawLean.NRWO.Waehlerverzeichnis
+import AustrianLawLean.NRWO.Wahlhandlung
 import AustrianLawLean.NRWO.Wahlkarte
 import AustrianLawLean.NRWO.Wahlrecht
 import AustrianLawLean.NRWO.Wahlvorschlag
@@ -4259,6 +4269,9 @@ import AustrianLawLean.SbgJagdG.Grund
 import AustrianLawLean.SbgJagdG.Jagdkarte
 import AustrianLawLean.SbgJagdG.Wildschaden
 import AustrianLawLean.SbgKBBG.Besuchspflicht
+import AustrianLawLean.SbgKBBG.Betrieb
+import AustrianLawLean.SbgKBBG.Gruppen
+import AustrianLawLean.SbgKBBG.Personal
 import AustrianLawLean.SbgLBG.Bestimmung
 import AustrianLawLean.SbgLBG.Fristen
 import AustrianLawLean.SbgLBG.Grab
@@ -4350,7 +4363,9 @@ import AustrianLawLean.SchUG.AbschliessendePruefung
 import AustrianLawLean.SchUG.Aufnahme
 import AustrianLawLean.SchUG.Aufsteigen
 import AustrianLawLean.SchUG.AufsteigenSonderfaelle
+import AustrianLawLean.SchUG.Ausschluss
 import AustrianLawLean.SchUG.AusserordentlicheAufnahme
+import AustrianLawLean.SchUG.Eltern
 import AustrianLawLean.SchUG.Externistenpruefung
 import AustrianLawLean.SchUG.Fernbleiben
 import AustrianLawLean.SchUG.Gegenstaende
@@ -4360,9 +4375,13 @@ import AustrianLawLean.SchUG.Leistungsniveaus
 import AustrianLawLean.SchUG.Noten
 import AustrianLawLean.SchUG.Pruefungsbeurteilung
 import AustrianLawLean.SchUG.Rueckwaertsfrist
+import AustrianLawLean.SchUG.Schuelervertretung
+import AustrianLawLean.SchUG.Schulalltag
 import AustrianLawLean.SchUG.Schuldauer
+import AustrianLawLean.SchUG.Schulpartner
 import AustrianLawLean.SchUG.Schulveranstaltungen
 import AustrianLawLean.SchUG.Schulwechsel
+import AustrianLawLean.SchUG.Suspendierung
 import AustrianLawLean.SchUG.Unterricht
 import AustrianLawLean.SchUG.Verstaendigung
 import AustrianLawLean.SchUG.Widerspruch
@@ -4684,6 +4703,9 @@ import AustrianLawLean.StmkJagdG.Pacht
 import AustrianLawLean.StmkJagdG.Verbote
 import AustrianLawLean.StmkJagdG.Wildschaden
 import AustrianLawLean.StmkKBBG.Besuchspflicht
+import AustrianLawLean.StmkKBBG.Betrieb
+import AustrianLawLean.StmkKBBG.Gruppen
+import AustrianLawLean.StmkKBBG.Personal
 import AustrianLawLean.StmkLBG.Angehoerige
 import AustrianLawLean.StmkLBG.Fristen
 import AustrianLawLean.StmkLBG.Grab
