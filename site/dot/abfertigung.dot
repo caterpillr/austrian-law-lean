@@ -1,0 +1,25 @@
+digraph "Abfertigung neu: Bekomme ich das Geld jetzt?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Abfertigung neu: Bekomme ich das Geld jetzt?"; labelloc=t; fontname="Helvetica";
+  "alt" [label="Hat Ihr Arbeitsverhältnis vor 2003 begonnen,\nund sind Sie nie in die neue\nAbfertigung gewechselt?", URL="docs/AustrianLawLean/BMSVG/Abfertigung.html#AustrianLawLean.BMSVG.Abfertigung.ergebnis", tooltip="Hat Ihr Arbeitsverhältnis vor 2003 begonnen, und sind Sie nie in die neue Abfertigung gewechselt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40094128/NOR40094128.html", fillcolor="#dbe9f7"];
+  "selbst" [label="Haben Sie selbst gekündigt\n(außer in Elternteilzeit), wurden Sie\nverschuldet entlassen oder sind Sie\nohne wichtigen Grund ausgetreten?", URL="docs/AustrianLawLean/BMSVG/Abfertigung.html#AustrianLawLean.BMSVG.Abfertigung.ergebnis", tooltip="Haben Sie selbst gekündigt (außer in Elternteilzeit), wurden Sie verschuldet entlassen oder sind Sie ohne wichtigen Grund ausgetreten?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270655/NOR40270655.html", fillcolor="#f2f2f2"];
+  "monate" [label="Sind seit Ihrer ersten Einzahlung oder\nletzten Auszahlung 36 Beitragsmonate\nzusammengekommen (alle Firmen,\nohne noch laufende Jobs)?", URL="docs/AustrianLawLean/BMSVG/Abfertigung.html#AustrianLawLean.BMSVG.Abfertigung.ergebnis", tooltip="Sind seit Ihrer ersten Einzahlung oder letzten Auszahlung 36 Beitragsmonate zusammengekommen (alle Firmen, ohne noch laufende Jobs)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270655/NOR40270655.html", fillcolor="#f2f2f2"];
+  "pension" [label="Haben Sie derzeit keinen Job und\ndazu eine Pension, das Alter für die\nfrühe Pension oder seit fünf\nJahren keine Beiträge?", URL="docs/AustrianLawLean/BMSVG/Abfertigung.html#AustrianLawLean.BMSVG.Abfertigung.ergebnis", tooltip="Haben Sie derzeit keinen Job und dazu eine Pension, das Alter für die frühe Pension oder seit fünf Jahren keine Beiträge?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270655/NOR40270655.html", fillcolor="#f2f2f2"];
+  "drei" [label="Ist seit dem Ende dieses Jobs\nmindestens drei Jahre lang nichts\nmehr eingezahlt worden?", URL="docs/AustrianLawLean/BMSVG/Abfertigung.html#AustrianLawLean.BMSVG.Abfertigung.ergebnis", tooltip="Ist seit dem Ende dieses Jobs mindestens drei Jahre lang nichts mehr eingezahlt worden?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168637/NOR40168637.html", fillcolor="#f2f2f2"];
+  "b-alt" [label="Abfertigung alt: Sie richtet sich\ngegen den Arbeitgeber, nicht\ngegen eine Vorsorgekasse.", URL="docs/AustrianLawLean/BMSVG/Abfertigung.html#AustrianLawLean.BMSVG.Abfertigung.ergebnis", tooltip="Abfertigung alt: Sie richtet sich gegen den Arbeitgeber, nicht gegen eine Vorsorgekasse.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40094128/NOR40094128.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-verfuegbar" [label="Ja. Auszahlen, liegen lassen, mitnehmen\noder in eine Pension geben. Erklären Sie\nes binnen sechs Monaten, sonst bleibt\ndas Geld veranlagt.", URL="docs/AustrianLawLean/BMSVG/Abfertigung.html#AustrianLawLean.BMSVG.Abfertigung.ergebnis", tooltip="Ja. Auszahlen, liegen lassen, mitnehmen oder in eine Pension geben. Erklären Sie es binnen sechs Monaten, sonst bleibt das Geld veranlagt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168637/NOR40168637.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-uebertragung" [label="Auszahlen noch nicht. Sie dürfen das\nGeld aber in eine andere\nVorsorgekasse übertragen.", URL="docs/AustrianLawLean/BMSVG/Abfertigung.html#AustrianLawLean.BMSVG.Abfertigung.ergebnis", tooltip="Auszahlen noch nicht. Sie dürfen das Geld aber in eine andere Vorsorgekasse übertragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168637/NOR40168637.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-bleibt" [label="Jetzt nicht. Verloren ist es nicht:\nEs bleibt in der Vorsorgekasse und\nkommt beim nächsten Anspruch dazu.", URL="docs/AustrianLawLean/BMSVG/Abfertigung.html#AustrianLawLean.BMSVG.Abfertigung.ergebnis", tooltip="Jetzt nicht. Verloren ist es nicht: Es bleibt in der Vorsorgekasse und kommt beim nächsten Anspruch dazu.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270655/NOR40270655.html", fillcolor="#d0d0d0", peripheries=2];
+  "alt" -> "b-alt" [label="ja"];
+  "alt" -> "selbst" [label="nein"];
+  "selbst" -> "pension" [label="ja"];
+  "selbst" -> "monate" [label="nein"];
+  "monate" -> "b-verfuegbar" [label="ja"];
+  "monate" -> "pension" [label="nein"];
+  "pension" -> "b-verfuegbar" [label="ja"];
+  "pension" -> "drei" [label="nein"];
+  "drei" -> "b-uebertragung" [label="ja"];
+  "drei" -> "b-bleibt" [label="nein"];
+}

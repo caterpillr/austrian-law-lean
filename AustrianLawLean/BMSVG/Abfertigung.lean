@@ -101,10 +101,11 @@ Fristbeginn sechs Monate später entspricht, ein freier letzter Tag rückt ihn (
 
 ## Nicht modelliert
 
-* Selbständigenvorsorge (§ 6a ff, § 40 ff), Beiträge bei Karenz, Präsenzdienst und Altersteilzeit
-  (§ 6 Abs 1a, 4; § 7), Nachzahlungen nach Prüfung (§ 6 Abs 3), Zuweisung von Kleinstanwartschaften
-  (§ 14 Abs 8 und 9), Verfügung bei verlängertem Verfahren (§ 17 Abs 2 Satz 2) und der
-  Zeitpunkt der Fälligkeit (§ 17 Abs 3).
+* Selbständigenvorsorge (§ 6a ff, § 40 ff). Beiträge ohne Entgelt (§ 7, § 6 Abs 1a bis 4) stehen in
+  `BMSVG.BesondereBeitraege7`; Fälligkeit, § 14 Abs 4a, 5, 8, 9 und § 17 Abs 2 Satz 2, Abs 3 in
+  `BMSVG.AuszahlungFaellig15`. `ergebnis` unterscheidet beim Tod nicht zwischen Angehörigen und
+  Verlassenschaft (§ 14 Abs 5 Satz 6, dort) und kennt die Beschränkung nach einer Eigenpension
+  (§ 14 Abs 4a, dort) nicht.
 * Wie die 36 Beitragsmonate gezählt werden (§ 14 Abs 2 Z 4 Satz 1 bis 4): Zählbeginn nach der
   letzten Verfügung, Zusammenrechnung bei mehreren Arbeitgebern, Nichteinrechnung aus noch
   aufrechten Arbeitsverhältnissen und die Anrechnung von Zeiten nach der Beendigung bei
@@ -234,7 +235,7 @@ def moeglicheVerfuegungen (l : Lage) : List Verfuegung :=
 /-- § 17 Abs 2 Satz 1: Wird die Erklärung „nicht binnen sechs Monaten nach Beendigung des Arbeitsverhältnisses oder nach den sich aus § 14 Abs. 4 Z 2
     oder 3 ergebenden Zeitpunkten“ abgegeben, ist weiter zu veranlagen. `beginn` ist der maßgebende dieser Zeitpunkte, `erklaertAm` der Tag der Erklärung
     (`none`: noch keine), `heute` der Tag der Prüfung. Das Ende rückt an freien Tagen (materielle Frist, `inFrist`); das Verfahren vor dem
-    Arbeitsgericht nach Satz 2 ist nicht modelliert. -/
+    Arbeitsgericht nach Satz 2 rechnet `BMSVG.AuszahlungFaellig15.erklaerungRechtzeitig`. -/
 def weiterveranlagtWeilFristVersaeumt (k : Fristkalender) (beginn heute : Datum) (erklaertAm : Option Datum) : Wertung :=
   Wertung.nicht (inFrist k (beginn.plusMonate 6) (erklaertAm.getD heute))
 
