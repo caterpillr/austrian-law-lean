@@ -968,6 +968,9 @@ import AustrianLawLean.BMSVG.KassenInsolvenz34
 import AustrianLawLean.BMSVG.Kassenkosten26
 import AustrianLawLean.BMSVG.KassenZuweisung27a
 import AustrianLawLean.BMSVG.Kontonachricht25
+import AustrianLawLean.BMSVG.SelbstaendigenAuszahlung55
+import AustrianLawLean.BMSVG.Selbstaendigenvorsorge49
+import AustrianLawLean.BMSVG.Uebertritt47
 import AustrianLawLean.BMSVG.Veranlagung28
 import AustrianLawLean.BMSVG.Vorsorgekasse18
 import AustrianLawLean.BoerseG.Beteiligungen
@@ -2423,6 +2426,7 @@ import AustrianLawLean.Fragen.Schulversuche
 import AustrianLawLean.Fragen.Schutzgebiete
 import AustrianLawLean.Fragen.SchwangerArbeiten
 import AustrianLawLean.Fragen.SeBetriebsrat
+import AustrianLawLean.Fragen.Selbstaendigenvorsorge
 import AustrianLawLean.Fragen.Sonderabgaben
 import AustrianLawLean.Fragen.SonntagsarbeitBranchen
 import AustrianLawLean.Fragen.SonntagsarbeitImAlltag

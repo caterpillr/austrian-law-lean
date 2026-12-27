@@ -91,6 +91,12 @@ im Modell, keine Rechtsauskunft.
 
 - **Nicht immer bekommt man mindestens das Eingezahlte.** Die Mindestsumme gilt bei Auszahlung, Übertragung, Überweisung, Pension und Tod. Sie gilt nicht, solange man nur weiter veranlagen lässt.
 
+- **Nach Ruhen oder Ende bekommen Selbständige ihr Geld meist erst später.** Es braucht zwei Jahre Abstand und 36 Beitragsmonate seit der ersten Zahlung, oder fünf Jahre ohne Beiträge (§ 55 BMSVG). Wer dann nichts erklärt, verliert nichts, das Geld bleibt veranlagt.
+
+- **Bei der Pension zahlt die Vorsorgekasse von selbst aus.** Selbständige können ab der Eigenpension sofort verfügen. Tun sie nichts, kommt das Geld drei Monate nach der Verständigung der Kasse zum Ende des Folgemonats (§ 58 Abs 4 BMSVG).
+
+- **Freiberufler und Bauern haben nur ein Jahr Zeit.** Freiwillig in die Selbständigenvorsorge kann man nur innerhalb eines Jahres ab dem erstmaligen Beginn der Pflichtversicherung oder Berufsausübung; bis Ende 2008 ging es auch für schon länger Tätige (§ 64 Abs 1 BMSVG).
+
 - **Beim Sonderwochengeld fehlt ein Halbsatz.** Die Beiträge sind geregelt. Die Ausnahme für fortgezahlte Sonderzahlungen nennt aber weiter nur den Wochengeldbezug.
 - **Geringfügig heißt nur unfallversichert.** Im Modell (Grenze 2026: 551,10 Euro, nach § 810 Abs 3 ASVG für 2026 nicht zu vervielfachen (`grenze2026_wert`), also unverändert gegenüber 2025) sind 500 Euro im Monat bei einem Dienstgeber nur unfallversichert (`fuenfhundert_euro_nur_unfallversichert`); zwei Jobs zu je 300 Euro zählen zusammen und sind vollversichert (`mehrere_jobs_zusammen`). Wer pflegt und auf geringfügig reduziert, verliert Kranken-, Pensions- und Arbeitslosenversicherung (`lena_versicherung`), kann sich aber bei Pflegegeld ab Stufe 3 nach § 18b ASVG in der Pensionsversicherung selbstversichern (`pflege_selbstversicherung_braucht_stufe3`, `lena_abhilfe`).
 - **Wohnbeihilfe oder Mindestsicherung, nie beides.** Wer in Wien Mindestsicherung bezieht, hat keinen Anspruch auf Wohnbeihilfe (§ 3 Abs 5 WWBG, `mindestsicherung_schliesst_aus`), wie es § 2 Abs 5 des Sozialhilfe-Grundsatzgesetzes verlangt. Dazu ist die Wiener Mindestsicherung ein Kontrollbeispiel: Die Beträge der WMG-VO 2026 entsprechen den Prozentsätzen des Gesetzes, auf den Cent gerundet (`vo2026_stimmt_mit_prozentsaetzen`), und der Vermögensfreibetrag ist genau das Sechsfache des Mindeststandards (`vermoegensfreibetrag_sechsfach`). Gilt im Modell für Wien und Oberösterreich; die übrigen sieben Länder sind nicht modelliert.

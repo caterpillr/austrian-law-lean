@@ -56,6 +56,8 @@ import AustrianLawLean.UStG.Veranlagung
 import AustrianLawLean.BMSVG.Abfertigung
 import AustrianLawLean.BMSVG.KassenAuswahl9
 import AustrianLawLean.BMSVG.AuszahlungFaellig15
+import AustrianLawLean.BMSVG.Selbstaendigenvorsorge49
+import AustrianLawLean.BMSVG.SelbstaendigenAuszahlung55
 import AustrianLawLean.SchUG.AbschliessendePruefung
 import AustrianLawLean.SchUG.Externistenpruefung
 import AustrianLawLean.SchUG.Fernbleiben
@@ -231,6 +233,10 @@ inductive Zeile
   | bvKasseBeitritt
   | bvKasseAufforderung
   | abfertigungTod
+  | selbstKasseWaehlen
+  | selbstBeitragWeiter
+  | selbstFreiwillig
+  | selbstErklaerung
   | pflichtteil
   | scheidungVerschulden
   | anfechtungIrrtum
@@ -350,6 +356,10 @@ def dauer : Zeile → Dauer
   | .bvKasseBeitritt => .monate 6
   | .bvKasseAufforderung => .monate 3
   | .abfertigungTod => .monate 3
+  | .selbstKasseWaehlen => .monate 6
+  | .selbstBeitragWeiter => .monate 1
+  | .selbstFreiwillig => .jahre 1
+  | .selbstErklaerung => .monate 6
   | .aufteilung => .jahre 1
   | .betretungsverbot => .wochen 2
   | .beihilfeRueckwirkend => .jahre 5
@@ -434,6 +444,10 @@ inductive Beginn
   | erteilung
   | aufforderungPraemie
   | zusendungSchreibenKasse
+  | beginnPflichtversicherung
+  | verstaendigungBeitragsende
+  | erstmaligerBeginn
+  | verfuegbarkeitSelbstaendige
   | mahnung
   | ablehnung
   | faelligkeit
@@ -529,6 +543,10 @@ def beginn : Zeile → Beginn
   | .bvKasseBeitritt => .beginnErstesArbeitsverhaeltnis
   | .bvKasseAufforderung => .zusendungSchreibenKasse
   | .abfertigungTod => .todAnwartschaft
+  | .selbstKasseWaehlen => .beginnPflichtversicherung
+  | .selbstBeitragWeiter => .verstaendigungBeitragsende
+  | .selbstFreiwillig => .erstmaligerBeginn
+  | .selbstErklaerung => .verfuegbarkeitSelbstaendige
   | .beihilfeRueckwirkend => .antragsmonat
   | .beihilfeMelden => .bekanntwerden
 
@@ -564,7 +582,7 @@ def frei : Zeile → Frei
   | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt => .offen
   | .geldstrafeZahlen | .steuerNachzahlung | .finanzAufhebung => .auchHeiligabend
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
-  | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod => .ohneHeiligabend
+  | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod | .selbstKasseWaehlen | .selbstBeitragWeiter | .selbstFreiwillig | .selbstErklaerung => .ohneHeiligabend
   | .betretungsverbot | .beihilfeRueckwirkend | .vorlaeufigerFuehrerschein | .weiterfahrenBefristung | .gutachtenAlter => .keine
   | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag => .keine
   | .schulwiderspruch => .ohneHeiligabend
@@ -849,6 +867,29 @@ theorem wirkt_abfertigung :
     BMSVG.AuszahlungFaellig15.anspruchRechtzeitig argKalender ⟨2027, 1, 12⟩ ((dauer .abfertigungTod).ab ⟨2027, 1, 12⟩) true = .ja ∧
     BMSVG.AuszahlungFaellig15.anspruchRechtzeitig argKalender ⟨2027, 1, 12⟩
       (Datum.ofTag (((dauer .abfertigungTod).ab ⟨2027, 1, 12⟩).toTag + 1)) true = .nein := by
+  decide +kernel
+
+/-- Selbständigenvorsorge: Kassenwahl, Weiterzahlen neben der Pension, freiwilliger Beitritt und die Erklärung
+    nach Ruhen oder Ende rechnen mit der Dauer der Tabelle; der Tag danach ist zu spät. -/
+theorem wirkt_selbstaendigenvorsorge :
+    BMSVG.Selbstaendigenvorsorge49.zuweisungNoetig argKalender .selbstWaehlen ⟨2027, 1, 12⟩
+      ((dauer .selbstKasseWaehlen).ab ⟨2027, 1, 12⟩) none = .nein ∧
+    BMSVG.Selbstaendigenvorsorge49.zuweisungNoetig argKalender .selbstWaehlen ⟨2027, 1, 12⟩
+      (Datum.ofTag (((dauer .selbstKasseWaehlen).ab ⟨2027, 1, 12⟩).toTag + 1)) none = .ja ∧
+    BMSVG.Selbstaendigenvorsorge49.weiterzahlenRechtzeitig argKalender ⟨2027, 1, 11⟩
+      ((dauer .selbstBeitragWeiter).ab ⟨2027, 1, 11⟩) true = .ja ∧
+    BMSVG.Selbstaendigenvorsorge49.weiterzahlenRechtzeitig argKalender ⟨2027, 1, 11⟩
+      (Datum.ofTag (((dauer .selbstBeitragWeiter).ab ⟨2027, 1, 11⟩).toTag + 1)) true = .nein ∧
+    BMSVG.Selbstaendigenvorsorge49.beitrittMoeglich argKalender .freiberuflerFsvg ⟨2027, 1, 11⟩
+      ((dauer .selbstFreiwillig).ab ⟨2027, 1, 11⟩) = .ja ∧
+    BMSVG.Selbstaendigenvorsorge49.beitrittMoeglich argKalender .freiberuflerFsvg ⟨2027, 1, 11⟩
+      (Datum.ofTag (((dauer .selbstFreiwillig).ab ⟨2027, 1, 11⟩).toTag + 1)) = .nein ∧
+    BMSVG.SelbstaendigenAuszahlung55.weiterveranlagt argKalender .ruhenOderEnde ⟨2027, 1, 12⟩
+      ((dauer .selbstErklaerung).ab ⟨2027, 1, 12⟩) none = .offen ∧
+    BMSVG.SelbstaendigenAuszahlung55.weiterveranlagt argKalender .ruhenOderEnde ⟨2027, 1, 12⟩
+      (Datum.ofTag (((dauer .selbstErklaerung).ab ⟨2027, 1, 12⟩).toTag + 1)) none = .ja ∧
+    BMSVG.SelbstaendigenAuszahlung55.weiterveranlagt argKalender .ruhenOderEnde ⟨2027, 1, 12⟩ ⟨2027, 12, 1⟩
+      (some ((dauer .selbstErklaerung).ab ⟨2027, 1, 12⟩, .auszahlung)) = .nein := by
   decide +kernel
 
 /-- Die neuen Zeilen, Beginn am Montag, 11. Jänner 2027: Die Frist endet genau nach Zahl und Einheit der Tabelle. -/
