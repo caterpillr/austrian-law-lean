@@ -102,17 +102,19 @@ theorem aufzuchtgewaesser_fischfang (w : Wertung) : inAufzuchtgewaesserZulaessig
 example : inAufzuchtgewaesserZulaessig false ja = ja := by decide
 
 /-- § 22 Abs 2: Dürfen auch fangfähige Fische besetzt werden? `drauUnterKm695` heißt Flussstau der Drau unterhalb der
-Mauthbrücke; `speicherseeAr` die Fläche eines künstlichen Speichersees in Ar (0, wenn keiner). Die Zustimmung des
-Fischereiberechtigten ist in beiden Fällen nötig. -/
-def fangfaehigeFischeOhneGenehmigung (drauUnterKm695 : Bool) (speicherseeAr : Nat) (zustimmung : Bool) : Bool :=
-  zustimmung && (drauUnterKm695 || decide (1000 < speicherseeAr))
+Mauthbrücke; `speicherseeAr` die Fläche eines künstlichen Speichersees in Ar (0, wenn keiner). Nur der
+Fischereiausübungsberechtigte darf besetzen, und die Zustimmung des Fischereiberechtigten ist in beiden Fällen nötig. -/
+def fangfaehigeFischeOhneGenehmigung (durchAusuebungsberechtigten drauUnterKm695 : Bool) (speicherseeAr : Nat)
+    (zustimmung : Bool) : Bool :=
+  durchAusuebungsberechtigten && zustimmung && (drauUnterKm695 || decide (1000 < speicherseeAr))
 
 /-- „überschreiten“: 10 ha (1000 Ar) genügen nicht, ein Ar mehr genügt. -/
 theorem fangfaehigeFische_flaeche :
-    fangfaehigeFischeOhneGenehmigung false 1000 true = false ∧
-    fangfaehigeFischeOhneGenehmigung false 1001 true = true ∧
-    fangfaehigeFischeOhneGenehmigung true 0 true = true ∧
-    fangfaehigeFischeOhneGenehmigung true 0 false = false := by decide
+    fangfaehigeFischeOhneGenehmigung true false 1000 true = false ∧
+    fangfaehigeFischeOhneGenehmigung true false 1001 true = true ∧
+    fangfaehigeFischeOhneGenehmigung true true 0 true = true ∧
+    fangfaehigeFischeOhneGenehmigung true true 0 false = false ∧
+    fangfaehigeFischeOhneGenehmigung false true 0 true = false := by decide
 
 /-- § 22 Abs 3: Der Grund der Genehmigung in anderen Revieren. -/
 inductive Besatzgrund where
@@ -183,29 +185,38 @@ theorem elektroBefristung_grenze : elektroBefristungZulaessig 3 = true ∧ elekt
 
 /-! ## Überflutung (§ 45 Abs 2) -/
 
-/-- § 45 Abs 2: Dürfen die Grundeigentümer die zurückgebliebenen Wassertiere fangen? Nur wenn der
-Fischereiausübungsberechtigte seine Berechtigung nicht „ohne unnötigen Aufschub, längstens innerhalb einer Woche“ ausübt.
-Das Ende der Woche wird nicht auf den nächsten Werktag verschoben (Lesart: materielle
-Frist). `ausgeuebt` ist der Tag der Ausübung (`none`: noch nicht), `unnoetigerAufschub` eine Wertung für die Ausübung binnen der
-Woche. -/
+/-- § 45 Abs 2: Dürfen die Grundeigentümer am Tag `heute` die zurückgebliebenen Wassertiere fangen? Erst nach dem Ablaufen
+des Wassers (`abgelaufen`) und nur, wenn der Fischereiausübungsberechtigte seine Berechtigung nicht „ohne unnötigen
+Aufschub, längstens innerhalb einer Woche“ ausübt. `ausgeuebt` ist der Tag der Ausübung (`none`: noch nicht); eine nach
+`heute` liegende Ausübung zählt noch nicht. `unnoetigerAufschub` ist die Wertung für die Zeit innerhalb der Woche. Das Ende
+der Woche wird nicht auf den nächsten Werktag verschoben (Lesart: materielle Frist). -/
 def grundeigentuemerDuerfenFangen (abgelaufen : Datum) (ausgeuebt : Option Datum) (heute : Datum)
-    (unnoetigerAufschub : Wertung) : Wertung :=
-  match ausgeuebt with
-  | some a => if a.toTag ≤ abgelaufen.toTag + 7 then unnoetigerAufschub else ja
-  | none => if abgelaufen.toTag + 7 < heute.toTag then ja else unnoetigerAufschub
+    (unnoetigerAufschub : Wertung) : Option Wertung :=
+  abGeltung abgelaufen
+    (if heute.toTag < abgelaufen.toTag then nein
+     else
+      let ohne := if abgelaufen.toTag + 7 < heute.toTag then ja else unnoetigerAufschub
+      match ausgeuebt with
+      | some a =>
+        if heute.toTag < a.toTag then ohne
+        else if a.toTag ≤ abgelaufen.toTag + 7 then unnoetigerAufschub else ja
+      | none => ohne)
 
 theorem ueberflutung_grenze :
-    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ (some ⟨2026, 6, 8⟩) ⟨2026, 6, 20⟩ nein = nein ∧
-    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ (some ⟨2026, 6, 9⟩) ⟨2026, 6, 20⟩ nein = ja ∧
-    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ none ⟨2026, 6, 8⟩ nein = nein ∧
-    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ none ⟨2026, 6, 9⟩ nein = ja := by decide +kernel
+    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ (some ⟨2026, 6, 8⟩) ⟨2026, 6, 20⟩ nein = some nein ∧
+    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ (some ⟨2026, 6, 9⟩) ⟨2026, 6, 20⟩ nein = some ja ∧
+    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ (some ⟨2026, 6, 10⟩) ⟨2026, 6, 2⟩ nein = some nein ∧
+    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ none ⟨2026, 6, 8⟩ nein = some nein ∧
+    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ none ⟨2026, 6, 9⟩ nein = some ja ∧
+    grundeigentuemerDuerfenFangen ⟨2026, 6, 1⟩ none ⟨2026, 5, 31⟩ ja = some nein := by decide +kernel
 
 /-! ## Änderung des Wasserstandes (§ 46 Abs 1, § 63 Abs 2 lit h) -/
 
 /-- § 46 Abs 1 mit § 63 Abs 2 lit h: Liegt eine Übertretung des Betreibers vor? `kenntnisNoetigFehlt`: ungeplante,
 störfallbedingte Änderung, von der der Betreiber (noch) nichts weiß (Satz 2). Sonst zählt, ob verständigt wurde und ob das
 so rechtzeitig war, dass der Bestand geborgen werden konnte (Wertung). Ob die Bergung tatsächlich gelungen wäre oder ein
-Schaden eintrat, ist keine Eingabe (VwGH Ra 2023/03/0014: Ungehorsamsdelikt). Verschulden wird nicht gerechnet. -/
+Schaden eintrat, ist keine Eingabe (VwGH Ra 2023/03/0014: Ungehorsamsdelikt). Verschulden wird nicht gerechnet; vorausgesetzt ist eine
+Trockenlegung oder sonstige erhebliche Änderung des Wasserstandes durch technische Maßnahmen. -/
 def uebertretung46 (kenntnisNoetigFehlt verstaendigt : Bool) (rechtzeitig : Wertung) : Wertung :=
   if kenntnisNoetigFehlt then nein
   else if !verstaendigt then ja

@@ -111,15 +111,15 @@ theorem beilagen_gdw (a b c d e : Bool) :
     beilagenVollstaendig a b c d e = true ↔ a = true ∧ b = true ∧ c = true ∧ d = true ∧ e = true := by
   cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> decide
 
-/-- § 6 Abs 1 lit a: Eigenrevier an einem Gewässer. `rechte` ist die Zahl der Fischereirechte; die Zahl der Personen ist
-gleichgültig und daher ein unbeachteter Teil der Tatsachen, den der Satz `eigenrevierA_personenzahl` zeigt. -/
+/-- § 6 Abs 1 lit a: Eigenrevier an einem Gewässer. `rechte` ist die Zahl der Fischereirechte; `personen` die Zahl der
+Inhaber, von der nur zählt, dass es jemanden gibt (`eigenrevierA_personenzahl`). -/
 def eigenrevierA (g : Gewaesser) (rechte personen : Nat) : Wertung :=
   if rechte = 1 ∧ 0 < personen then revierfaehig g else nein
 
-/-- Ob eine oder fünf Personen das eine Recht halten, macht keinen Unterschied. -/
-theorem eigenrevierA_personenzahl (g : Gewaesser) (r : Nat) :
-    eigenrevierA g r 1 = eigenrevierA g r 5 := by
-  simp [eigenrevierA]
+/-- Wie viele Personen das eine Recht halten, macht keinen Unterschied. -/
+theorem eigenrevierA_personenzahl (g : Gewaesser) (r p q : Nat) (hp : 0 < p) (hq : 0 < q) :
+    eigenrevierA g r p = eigenrevierA g r q := by
+  simp [eigenrevierA, hp, hq]
 
 theorem eigenrevierA_faelle :
     eigenrevierA musterGewaesser 1 3 = ja ∧ eigenrevierA musterGewaesser 2 1 = nein ∧
