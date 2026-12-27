@@ -50,6 +50,8 @@ import AustrianLawLean.VKG.Meldungen
 import AustrianLawLean.EheG.Aufteilung
 import AustrianLawLean.SPG.Betretungsverbot
 import AustrianLawLean.UStG.Veranlagung
+import AustrianLawLean.FLAG.Familienbeihilfe
+import AustrianLawLean.FLAG.Rueckforderung
 
 /-!
 # Fristen im Alltag: die Zeilen der Übersichtsseite
@@ -174,6 +176,8 @@ inductive Zeile
   | rekursAusserstreit
   | aufteilung
   | betretungsverbot
+  | beihilfeRueckwirkend
+  | beihilfeMelden
   | schadenersatz
   | rechnungen
   | allgemeineVerjaehrung
@@ -260,6 +264,8 @@ def dauer : Zeile → Dauer
   | .papamonat => .monate 3
   | .aufteilung => .jahre 1
   | .betretungsverbot => .wochen 2
+  | .beihilfeRueckwirkend => .jahre 5
+  | .beihilfeMelden => .monate 1
 
 /-- Der rechnerische letzte Tag der Dauer ab dem Tag `s` (ohne Verschiebung an freien Tagen). -/
 def Dauer.ab (s : Datum) : Dauer → Datum
@@ -337,6 +343,8 @@ inductive Beginn
   | geburtstermin
   | rechtskraftScheidung
   | anordnung
+  | antragsmonat
+  | bekanntwerden
   deriving DecidableEq, Repr
 
 def beginn : Zeile → Beginn
@@ -393,6 +401,8 @@ def beginn : Zeile → Beginn
   | .papamonat => .geburtstermin
   | .aufteilung => .rechtskraftScheidung
   | .betretungsverbot => .anordnung
+  | .beihilfeRueckwirkend => .antragsmonat
+  | .beihilfeMelden => .bekanntwerden
 
 /-- Was mit dem Ende geschieht, wenn es auf einen freien Tag fällt. -/
 inductive Frei
@@ -425,7 +435,8 @@ def frei : Zeile → Frei
   | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt => .offen
   | .geldstrafeZahlen | .steuerNachzahlung | .finanzAufhebung => .auchHeiligabend
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
-  | .betretungsverbot => .keine
+  | .betretungsverbot | .beihilfeRueckwirkend => .keine
+  | .beihilfeMelden => .auchHeiligabend
   | .lenkerauskunft | .abschleppen | .karenzMelden | .papamonat => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
@@ -977,6 +988,14 @@ theorem dauer_passt_arbeit_familie :
     EheG.Aufteilung.inJahresfrist95 argKalender ⟨2027, 1, 11⟩ ((dauer .aufteilung).ab ⟨2027, 1, 11⟩) false = .ja ∧
     EheG.Aufteilung.inJahresfrist95 argKalender ⟨2027, 1, 11⟩ (Datum.ofTag (((dauer .aufteilung).ab ⟨2027, 1, 11⟩).toTag + 1)) false = .nein ∧
     SPG.Betretungsverbot.ende (tagNr 2027 1 11) .keinAntrag = ((dauer .betretungsverbot).ab ⟨2027, 1, 11⟩).toTag := by decide +kernel
+
+/-- Familienbeihilfe: Die fünf Jahre rückwirkend sind 60 Monate vor dem Antragsmonat (§ 10 Abs 3 FLAG). Die Meldung an das Finanzamt ist binnen eines
+    Monats fällig (§ 25 FLAG); endet er am 24. Dezember, zählt der 28. -/
+theorem dauer_passt_familienbeihilfe :
+    FLAG.Familienbeihilfe.ersterBezugsmonat (12 * 2027 + 1) 0 + 12 * (dauer .beihilfeRueckwirkend).zahl = 12 * 2027 + 1 ∧
+    (frei .beihilfeRueckwirkend).nachHeiligabend = none ∧
+    FLAG.Rueckforderung.meldefristEnde AVG.Fristen.kalender2026 ⟨2027, 1, 11⟩ = some ((dauer .beihilfeMelden).ab ⟨2027, 1, 11⟩).toTag ∧
+    FLAG.Rueckforderung.meldefristEnde AVG.Fristen.kalender2026 ⟨2026, 11, 24⟩ = (frei .beihilfeMelden).nachHeiligabend := by decide +kernel
 
 /-- Der 24. Dezember bei den Behördenfristen des Nachholpakets: Er rückt das Ende auf den 28. Dezember. -/
 theorem frei_passt_nachhol_behoerde :

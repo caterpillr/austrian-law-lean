@@ -287,6 +287,7 @@ DIAGRAMM_SEITEN = [
     ("site/polizei-beschwerde-diagramm.md", "diagramme/polizei-beschwerde.html"),
     ("site/polizei-schuss-diagramm.md", "diagramme/polizei-schuss.html"),
     ("site/waffe-diagramm.md", "diagramme/waffe.html"),
+    ("site/familienbeihilfe-diagramm.md", "diagramme/familienbeihilfe.html"),
 ]
 # Unterseiten unter „Verwandte Projekte“ (je Projekt oder Gruppe eine Seite): (Quelle, Ausgabe). Navigation „Verwandte Projekte“.
 VERWANDTE_SEITEN = [
@@ -1887,6 +1888,7 @@ FRAGEN_GRUPPE = {
     "Aufzugsbetrieb": 2,  # AustrianLawLean/Fragen/Aufzugsbetrieb.lean (Landesrecht: Betrieb von Aufzügen)
     "AufzuegeVerfahren": 2,  # AustrianLawLean/Fragen/AufzuegeVerfahren.lean (Landesrecht: Einbau und Umbau von Aufzügen)
     "FamilienbeihilfeAnspruch": 1,  # AustrianLawLean/Fragen/FamilienbeihilfeAnspruch.lean
+    "FamilienbeihilfeAntrag": 1,  # AustrianLawLean/Fragen/FamilienbeihilfeAntrag.lean
     "GewaesserUndWasserrecht": 4,  # AustrianLawLean/Fragen/GewaesserUndWasserrecht.lean
     "WasserPlanungUndHochwasserkarten": 4,  # AustrianLawLean/Fragen/WasserPlanungUndHochwasserkarten.lean
     "WasserschutzUndHochwasser": 4,  # AustrianLawLean/Fragen/WasserschutzUndHochwasser.lean
