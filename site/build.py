@@ -1859,6 +1859,7 @@ FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "AbfertigungNeu": 2,  # AustrianLawLean/Fragen/AbfertigungNeu.lean (BMSVG §§ 7, 14 bis 17, 24)
     "Vorsorgekasse": 2,  # AustrianLawLean/Fragen/Vorsorgekasse.lean (BMSVG §§ 25 bis 38)
+    "Selbstaendigenvorsorge": 2,  # AustrianLawLean/Fragen/Selbstaendigenvorsorge.lean (BMSVG §§ 47, 52, 55, 58, 62, 64)
     "SchwangerArbeiten": 2,  # AustrianLawLean/Fragen/SchwangerArbeiten.lean (MSchG §§ 4 bis 14)
     "KarenzUndElternteilzeit": 2,  # AustrianLawLean/Fragen/KarenzUndElternteilzeit.lean (MSchG §§ 15c bis 15r)
     "MutterschutzOeffentlicherDienst": 2,  # AustrianLawLean/Fragen/MutterschutzOeffentlicherDienst.lean (MSchG §§ 16 bis 37)
@@ -2054,7 +2055,7 @@ FRAGEN_GRUPPE = {
     "Verkehrszeichen": 6,  # AustrianLawLean/Fragen/Verkehrszeichen.lean
     "RadUndFuss": 6,  # AustrianLawLean/Fragen/RadUndFuss.lean
     "StrasseUndStrafe": 6,  # AustrianLawLean/Fragen/StrasseUndStrafe.lean
-    "Unfall": 6, "Fahrregeln": 6, "Parken": 6, "HaltenParkenAllgemein": 6, "Lenkberechtigung": 6, "Vormerkungen": 6, "FuehrerscheinKlassen": 6, "ProbefuehrerscheinMehrphasen": 6, "Fahrpruefung": 6, "FuehrerscheinMachen": 6, "Geschwindigkeit": 6, "Gleichheit": 7,
+    "Unfall": 6, "Fahrregeln": 6, "Parken": 6, "HaltenParkenAllgemein": 6, "Lenkberechtigung": 6, "Vormerkungen": 6, "FuehrerscheinKlassen": 6, "ProbefuehrerscheinMehrphasen": 6, "Fahrpruefung": 6, "FuehrerscheinMachen": 6, "FuehrerscheinVerloren": 6, "Geschwindigkeit": 6, "Gleichheit": 7,
     "Pflichten": 4, "FischereiLaender": 4, "FischereiVertiefung": 4, "FischereiReviere": 4, "Baumschutz": 3, "Wohnbaufoerderung": 3, "WohnbaufoerderungLaender": 3, "Grundverkehr4": 3, "GrundverkehrAuslaender": 3, "GrundverkehrVerfahren": 3, "GrundverkehrAusbau": 3, "Wetten": 6, "Bausparen": 4, "JagdLaender": 4, "Bestattung": 1, "BestattungLaender": 1, "BestattungRest": 1, "VerwaltungspraxisWohnung": 5, "VerwaltungspraxisWertpapiere": 5, "VerwaltungspraxisWegzug": 5,
     "WettenBewilligung": 6,  # AustrianLawLean/Fragen/WettenBewilligung.lean
     "BestattungUebersicht": 1,  # AustrianLawLean/Fragen/BestattungUebersicht.lean

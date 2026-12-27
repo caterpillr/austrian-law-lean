@@ -22,7 +22,7 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 
 * **Zwei Eltern sind uneins (§ 60 Abs 2):** Das Modell folgt der Entscheidung aus 2021: Es gilt die letzte Erklärung vor der Entscheidung der Schule. Ob das auch für die Einwilligung oder die Abmeldung vom Unterricht gilt, hat das Gericht nicht gesagt.
 * **Erhebliche Änderung (§ 61 Abs 3):** Das Gesetz nennt keine Beispiele. Gemeint sind die Angaben für die Akten der Schule. Ob eine Änderung erheblich ist, ist eine Eingabe.
-* **Erklärungen des Kindes:** Gerechnet sind hier nur Erklärungen der Eltern. Ab der 9. Schulstufe kann ein minderjähriger Schüler in den Fällen des § 68 selbst handeln, etwa eine Befreiung oder das Wiederholen beantragen, wenn er entscheidungsfähig ist und die Eltern nachweislich davon wissen. Tut er das nicht, dürfen die Eltern handeln (§ 69).
+* **Erklärungen des Kindes:** Gerechnet sind hier nur Erklärungen der Eltern. Ab der 9. Schulstufe kann ein minderjähriger Schüler in den Fällen des § 68 selbst handeln, etwa eine Befreiung oder das Wiederholen beantragen, wenn er entscheidungsfähig ist und die Eltern nachweislich davon wissen. Tut er das nicht, dürfen die Eltern handeln (§ 69). Das rechnet `SchUG.Handlungsfaehigkeit`.
 * **Volljährige Schüler:** Sie handeln selbst. § 68 gilt nur für Minderjährige, und Erziehungsberechtigte haben Volljährige nicht mehr.
 
 ## Nicht modelliert
