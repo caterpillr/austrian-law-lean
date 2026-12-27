@@ -2,6 +2,7 @@ import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.ARG.Feiertage
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.DatumZurueck
 
 /-!
 # Bauarbeiter-Urlaubs- und Abfertigungsgesetz: Überbrückungsgeld (§§ 13l, 13n Abs 1 bis 3a BUAG, BUAG-Überbrückungsgeldverordnung)
@@ -24,6 +25,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Die §§ 13l Abs 1, 2, 2a und 7 in der geltenden Fassung (BGBl. I Nr. 71/2021) gelten für Antragstellungen nach dem 31. März 2021 (§ 40 Abs 46 BUAG); für ältere Anträge gibt `anspruch` `none` (die Vorfassung `NOR40217508` rechnete mit 52 statt 260 Wochen Einstufung und kannte das Sonderruhegeld und den Ausschluss
 bei Invaliditätspension nicht). Die Höchstdauer von 18 Monaten gilt für Zuerkennungen ab 1. Jänner 2016, Leistungen nach §§ 13l und 13m gebühren ab 1. Jänner 2015 (§ 40 Abs 25); davor `none`. § 13n Abs 3a gilt seit 1. April 2021.
+Auch Monatsbetrag (`monatsbetrag`), Ruhen, Unterbrechung, Verlust, Auszahlungstag und die Fristen des § 13n antworten erst für Anträge (bei den Fristen: Eingänge) ab dem 1. April 2021; die Fassungen davor sind für diese Regeln nicht geprüft. Daten vor 2000 bekommen keine Antwort (`zaehlbar`).
+`monatsbetragCent` und `monatsbetragTeilzeitCent` sind nur die Rechenformel.
 
 ## Rechtsprechung
 
@@ -35,7 +38,7 @@ Abgefragt am 27. Dezember 2026: `ris.py judikatur "BUAG §13l"` bei Justiz (auch
 * **Rundung:** Der Monatsbetrag wird kaufmännisch auf ganze Cent gerundet.
 * **Verordnung:** Die Verordnung stützt sich auf die Ermächtigung in § 13l Abs 5 (früher Abs 1, 3 und 6); das Modell wendet ihre 18 Monate an.
 * **Auszahlungstag (Abs 4):** Fällt der Erste auf Samstag, Sonntag oder einen Feiertag nach § 7 Abs 2 ARG, muss das Geld am nächsten früheren Tag, der keiner dieser Tage ist, zur Verfügung stehen.
-* **Antragsfrist (§ 13n Abs 1):** Zwei Monate rückwärts nach dem Kalender (`Datum.plusMonate` mit Klemmregel auf dem Vormonat); fällt das Ende auf einen freien Tag, ist offen, ob der frühere Werktag oder der Tag selbst gilt (§ 903 Satz 3 ABGB spiegelbildlich ist offen, OGH 10 ObS 90/20p).
+* **Antragsfrist (§ 13n Abs 1):** Zwei Monate rückwärts nach dem Kalender (`monateZurueck`, fehlt der Tag, dessen letzter Tag); fällt das Ende auf einen freien Tag, ist offen, ob der frühere Werktag oder der Tag selbst gilt (§ 903 Satz 3 ABGB spiegelbildlich ist offen, OGH 10 ObS 90/20p).
 * **Arbeitstag (§ 13n Abs 3, 3a):** Montag bis Freitag ohne Feiertage nach § 7 Abs 2 ARG; das Gesetz definiert den Begriff nicht.
 
 ## Befunde
@@ -59,6 +62,7 @@ namespace AustrianLawLean.BUAG.Ueberbrueckungsgeld
 open AustrianLawLean.AVG.Fristen (Datum Tag tagNr wtNr)
 open AustrianLawLean.Grundlagen (Datum.le Datum.lt Datum.vollendetAmAnfang)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.DatumZurueck (monateZurueck)
 
 /-! ## § 13l Abs 1: Anspruch -/
 
@@ -85,11 +89,17 @@ structure Antrag where
   deriving Repr
 
 /-- Der erste Tag, für den § 13l in der geltenden Fassung gilt (Antragstellung). -/
-def fassungAb : Datum := ⟨2021, 4, 1⟩
+def giltAb : Datum := ⟨2021, 4, 1⟩
+
+/-- Liegt der Tag ab 2000? Nur dort zählt `Datum.toTag` richtig. -/
+def zaehlbar (d : Datum) : Bool := decide (2000 ≤ d.jahr)
+
+/-- Gilt die modellierte Fassung am Tag `stichtag` (Antragstellung)? -/
+def erfasst (stichtag : Datum) : Bool := !Datum.lt stichtag giltAb
 
 /-- § 13l Abs 1: Besteht der Anspruch? `none` für Anträge vor dem 1. April 2021 (andere Fassung). -/
 def anspruch (a : Antrag) : Option Bool :=
-  if Datum.lt a.antragstellung fassungAb then none
+  if Datum.lt a.antragstellung giltAb then none
   else some (Datum.vollendetAmAnfang a.geburt a.beginn 58 && a.keinArbeitsverhaeltnis && a.anschlussAnspruch &&
     decide (520 ≤ a.wochenNach40) && decide (30 ≤ a.wochenNach56) && !a.invaliditaetspensionBisAnfallsalter && !a.schonBezogen)
 
@@ -141,6 +151,12 @@ theorem teilzeit_hoechstens_vollzeit (s eigene uebrige : Nat) (h : eigene ≤ ue
       rw [e, Nat.mul_div_mul_right _ _ (Nat.pos_of_ne_zero hu)]
     omega
 
+/-- § 13l Abs 2 und 2a: Der Monatsbetrag zum Antrag vom Tag `stichtag`; `none` vor dem 1. April 2021. Vollzeit: `eigene = uebrige`. -/
+def monatsbetrag (stichtag : Datum) (stundenlohnCent eigene uebrige : Nat) : Option Nat :=
+  if !erfasst stichtag then none
+  else if eigene = uebrige then some (monatsbetragCent stundenlohnCent)
+  else some (monatsbetragTeilzeitCent stundenlohnCent eigene uebrige)
+
 /-- § 13l Abs 2a Satz 2: Die durchschnittliche Stundenzahl bei wechselnden Zeiten, gewichtet nach den Wochen: Summe (Wochen mal Stunden) und Summe der Wochen. Bei mehr als 520 Wochen nennt der Aufrufer nur die 520 Wochen mit den höchsten Stunden (Satz 3). -/
 def durchschnittStunden (zeiten : List (Nat × Nat)) : Nat × Nat :=
   (zeiten.foldl (fun a z => a + z.1 * z.2) 0, zeiten.foldl (fun a z => a + z.1) 0)
@@ -148,7 +164,8 @@ def durchschnittStunden (zeiten : List (Nat × Nat)) : Nat × Nat :=
 /-- Beispiele (Nicht-Leerheit): 18 Euro geben 3 051,00 Euro; 20 von 39 Stunden geben 1 564,62 Euro; 260 Wochen mit 39 und 260 Wochen mit 19 Stunden ergeben im Schnitt 29 Stunden (15 080 durch 520). -/
 theorem beispiel_betrag :
     monatsbetragCent 1800 = 305100 ∧ monatsbetragTeilzeitCent 1800 20 39 = 156462 ∧ monatsbetragTeilzeitCent 1800 39 39 = 305100 ∧
-    monatsbetragTeilzeitCent 1800 20 0 = 0 ∧ durchschnittStunden [(260, 39), (260, 19)] = (15080, 520) := by
+    monatsbetragTeilzeitCent 1800 20 0 = 0 ∧
+    monatsbetrag ⟨2021, 3, 31⟩ 1800 39 39 = none ∧ monatsbetrag ⟨2021, 4, 1⟩ 1800 39 39 = some 305100 ∧ monatsbetrag ⟨2026, 3, 2⟩ 1800 20 39 = some 156462 ∧ durchschnittStunden [(260, 39), (260, 19)] = (15080, 520) := by
   decide
 
 /-! ## § 13l Abs 3 und Verordnung: Höchstdauer -/
@@ -181,17 +198,20 @@ structure Monat where
   krankheitsbezogeneLeistung : Bool
   deriving Repr
 
-/-- § 13l Abs 7: Ruht der Bezug in diesem Monat? Z 1 gilt nicht für die Wiederaufnahme nach Abs 6 (dort ruht nichts, sondern der Bezug ist unterbrochen); Z 2 erst über der Grenze. -/
-def ruht (m : Monat) : Bool :=
-  (m.buagArbeitsverhaeltnis && !m.unterbrechungNachAbs6) || decide (m.grenzeCent < m.andereEinkuenfteCent) || m.urlaubsersatzOderAbfindung || m.krankheitsbezogeneLeistung
+/-- § 13l Abs 7: Ruht der Bezug in diesem Monat? `stichtag` ist der Tag der Antragstellung, `none` vor dem 1. April 2021. Z 1 gilt nicht für die Wiederaufnahme nach Abs 6 (dort ruht nichts, sondern der Bezug ist unterbrochen); Z 2 erst über der Grenze. -/
+def ruht (stichtag : Datum) (m : Monat) : Option Bool :=
+  if !erfasst stichtag then none
+  else some <| (m.buagArbeitsverhaeltnis && !m.unterbrechungNachAbs6) || decide (m.grenzeCent < m.andereEinkuenfteCent) || m.urlaubsersatzOderAbfindung || m.krankheitsbezogeneLeistung
 
 /-- § 13l Abs 6: Die Unterbrechung ist einmal möglich, für ganze Kalendermonate, mit Wiederaufnahme beim letzten Arbeitgeber im vereinbarten Ausmaß. -/
-def unterbrechungZulaessig (schonUnterbrochen letzterArbeitgeber vereinbartesAusmass : Bool) (monate : Nat) : Bool :=
-  !schonUnterbrochen && letzterArbeitgeber && vereinbartesAusmass && decide (1 ≤ monate)
+def unterbrechungZulaessig (stichtag : Datum) (schonUnterbrochen letzterArbeitgeber vereinbartesAusmass : Bool) (monate : Nat) : Option Bool :=
+  if !erfasst stichtag then none
+  else some <| !schonUnterbrochen && letzterArbeitgeber && vereinbartesAusmass && decide (1 ≤ monate)
 
 /-- § 13l Abs 9: Der Anspruch geht verloren, wenn Einkommen aus Erwerbstätigkeit bezogen wird und der Bezieher weiß oder wissen musste, dass keine Anmeldung zur Sozialversicherung erfolgt ist. -/
-def anspruchVerloren (erwerbseinkommen anmeldungErfolgt : Bool) (wusste : Wertung) : Wertung :=
-  if erwerbseinkommen && !anmeldungErfolgt then wusste else .nein
+def anspruchVerloren (stichtag : Datum) (erwerbseinkommen anmeldungErfolgt : Bool) (wusste : Wertung) : Option Wertung :=
+  if !erfasst stichtag then none
+  else some <| if erwerbseinkommen && !anmeldungErfolgt then wusste else .nein
 
 /-- Ein gewöhnlicher Bezugsmonat ohne Ruhensgrund. -/
 def beispielMonat : Monat :=
@@ -199,11 +219,12 @@ def beispielMonat : Monat :=
 
 /-- Beispiele (Grenzen auf beiden Seiten): Einkommen genau in Höhe der Grenze ruht nicht, ein Cent darüber ruht; jeder der anderen Gründe lässt den Bezug ruhen; die Wiederaufnahme nach Abs 6 ist kein Ruhen. Die Unterbrechung geht nur einmal. -/
 theorem beispiel_ruhen :
-    ruht beispielMonat = false ∧ ruht { beispielMonat with andereEinkuenfteCent := 55122 } = false ∧ ruht { beispielMonat with andereEinkuenfteCent := 55123 } = true ∧
-    ruht { beispielMonat with buagArbeitsverhaeltnis := true } = true ∧ ruht { beispielMonat with buagArbeitsverhaeltnis := true, unterbrechungNachAbs6 := true } = false ∧
-    ruht { beispielMonat with urlaubsersatzOderAbfindung := true } = true ∧ ruht { beispielMonat with krankheitsbezogeneLeistung := true } = true ∧
-    unterbrechungZulaessig false true true 1 = true ∧ unterbrechungZulaessig true true true 1 = false ∧ unterbrechungZulaessig false true true 0 = false ∧ unterbrechungZulaessig false false true 1 = false ∧
-    anspruchVerloren true false .ja = .ja ∧ anspruchVerloren true false .nein = .nein ∧ anspruchVerloren true true .ja = .nein ∧ anspruchVerloren false false .ja = .nein := by
+    ruht ⟨2026, 3, 2⟩ beispielMonat = some false ∧ ruht ⟨2026, 3, 2⟩ { beispielMonat with andereEinkuenfteCent := 55122 } = some false ∧ ruht ⟨2026, 3, 2⟩ { beispielMonat with andereEinkuenfteCent := 55123 } = some true ∧
+    ruht ⟨2026, 3, 2⟩ { beispielMonat with buagArbeitsverhaeltnis := true } = some true ∧ ruht ⟨2026, 3, 2⟩ { beispielMonat with buagArbeitsverhaeltnis := true, unterbrechungNachAbs6 := true } = some false ∧
+    ruht ⟨2026, 3, 2⟩ { beispielMonat with urlaubsersatzOderAbfindung := true } = some true ∧ ruht ⟨2026, 3, 2⟩ { beispielMonat with krankheitsbezogeneLeistung := true } = some true ∧
+    unterbrechungZulaessig ⟨2026, 3, 2⟩ false true true 1 = some true ∧ unterbrechungZulaessig ⟨2026, 3, 2⟩ true true true 1 = some false ∧ unterbrechungZulaessig ⟨2026, 3, 2⟩ false true true 0 = some false ∧ unterbrechungZulaessig ⟨2026, 3, 2⟩ false false true 1 = some false ∧
+    anspruchVerloren ⟨2026, 3, 2⟩ true false .ja = some .ja ∧ anspruchVerloren ⟨2026, 3, 2⟩ true false .nein = some .nein ∧ anspruchVerloren ⟨2026, 3, 2⟩ true true .ja = some .nein ∧ anspruchVerloren ⟨2026, 3, 2⟩ false false .ja = some .nein  ∧
+    ruht ⟨2021, 3, 31⟩ beispielMonat = none ∧ unterbrechungZulaessig ⟨2021, 3, 31⟩ false true true 1 = none ∧ anspruchVerloren ⟨2021, 3, 31⟩ true false .ja = none := by
   decide
 
 /-! ## § 13l Abs 4: Auszahlungstag -/
@@ -217,29 +238,25 @@ def zurueck : Nat → Tag → Tag
   | 0, t => t
   | n + 1, t => if freierTag t then zurueck n (t - 1) else t
 
-/-- § 13l Abs 4: Der Tag, an dem das Geld für den Monat vor dem Ersten `erster` spätestens zur Verfügung stehen muss. -/
-def auszahlungstag (erster : Datum) : Tag := zurueck 10 erster.toTag
+/-- § 13l Abs 4: Der Tag, an dem das Geld für den Monat vor dem Ersten `erster` spätestens zur Verfügung stehen muss; `stichtag` ist der Tag der Antragstellung. `none` vor dem 1. April 2021. -/
+def auszahlungstag (stichtag erster : Datum) : Option Tag :=
+  if !erfasst stichtag || !zaehlbar erster then none else some (zurueck 10 erster.toTag)
 
 /-- Beispiele: Der 1. Juli 2026 (Mittwoch) bleibt; der 1. August 2026 (Samstag) rückt auf Freitag, 31. Juli; der 1. November 2026 (Sonntag, Allerheiligen) auf Freitag, 30. Oktober; der 1. Jänner 2027 (Feiertag) auf Donnerstag, 31. Dezember 2026. -/
 theorem beispiel_auszahlung :
-    auszahlungstag ⟨2026, 7, 1⟩ = tagNr 2026 7 1 ∧ auszahlungstag ⟨2026, 8, 1⟩ = tagNr 2026 7 31 ∧ auszahlungstag ⟨2026, 11, 1⟩ = tagNr 2026 10 30 ∧ auszahlungstag ⟨2027, 1, 1⟩ = tagNr 2026 12 31 := by
+    auszahlungstag ⟨2026, 3, 2⟩ ⟨2026, 7, 1⟩ = some (tagNr 2026 7 1) ∧ auszahlungstag ⟨2026, 3, 2⟩ ⟨2026, 8, 1⟩ = some (tagNr 2026 7 31) ∧ auszahlungstag ⟨2026, 3, 2⟩ ⟨2026, 11, 1⟩ = some (tagNr 2026 10 30) ∧ auszahlungstag ⟨2026, 3, 2⟩ ⟨2027, 1, 1⟩ = some (tagNr 2026 12 31) := by
   decide +kernel
 
 /-! ## § 13n Abs 1, 3 und 3a: Fristen -/
 
-/-- Der Tag zwei Monate vor `beginn` (gleiche Tageszahl im vorvorigen Monat, sonst dessen letzter Tag). -/
-def zweiMonateVor (beginn : Datum) : Datum :=
-  let m := beginn.monat
-  let j := if m ≤ 2 then beginn.jahr - 1 else beginn.jahr
-  let m' := if m ≤ 2 then m + 10 else m - 2
-  ⟨j, m', min beginn.tag (AustrianLawLean.Grundlagen.Datum.tageImMonat j m')⟩
-
-/-- § 13n Abs 1: Ist der Antrag am Tag `eingang` rechtzeitig (mindestens zwei Monate vor Beginn)? Fällt der letzte Tag auf einen freien Tag, ist offen, ob eine spätere Stellung reicht (Lesart). -/
-def antragRechtzeitig (beginn eingang : Datum) : Wertung :=
-  let letzter := (zweiMonateVor beginn).toTag
-  if eingang.toTag ≤ zurueck 10 letzter then .ja
-  else if eingang.toTag ≤ letzter then .offen
-  else .nein
+/-- § 13n Abs 1: Ist der Antrag am Tag `eingang` rechtzeitig (mindestens zwei Monate vor Beginn, gerechnet mit `monateZurueck`)? Fällt der letzte Tag auf einen freien Tag, ist offen, ob eine spätere Stellung reicht (Lesart). `none` für Anträge vor dem 1. April 2021. -/
+def antragRechtzeitig (beginn eingang : Datum) : Option Wertung :=
+  if !erfasst eingang || !zaehlbar beginn then none
+  else
+    let letzter := (monateZurueck beginn 2).toTag
+    some <| if eingang.toTag ≤ zurueck 10 letzter then .ja
+      else if eingang.toTag ≤ letzter then .offen
+      else .nein
 
 /-- § 13n Abs 3 und 3a: Der Tag, `n` Arbeitstage vor `t` (höchstens `fuel` Schritte). -/
 def arbeitstageVor : Nat → Nat → Tag → Tag
@@ -248,30 +265,31 @@ def arbeitstageVor : Nat → Nat → Tag → Tag
   | fuel + 1, n + 1, t => if freierTag (t - 1) then arbeitstageVor fuel (n + 1) (t - 1) else arbeitstageVor fuel n (t - 1)
 
 /-- § 13n Abs 3: Langt die Nachricht über die Verschiebung des Beginns spätestens drei Arbeitstage vor dem ursprünglich bekannt gegebenen Beginn ein? -/
-def verschiebungsMeldungRechtzeitig (urspruenglich eingang : Datum) : Bool :=
-  decide (eingang.toTag ≤ arbeitstageVor 20 3 urspruenglich.toTag)
+def verschiebungsMeldungRechtzeitig (urspruenglich eingang : Datum) : Option Bool :=
+  if !erfasst eingang || !zaehlbar urspruenglich then none else some (decide (eingang.toTag ≤ arbeitstageVor 20 3 urspruenglich.toTag))
 
 /-- § 13n Abs 3a: Ist die Bekanntgabe der Unterbrechung mindestens drei Arbeitstage vor der Wiederaufnahme des Arbeitsverhältnisses erfolgt? -/
-def unterbrechungsMeldungRechtzeitig (wiederaufnahme eingang : Datum) : Bool :=
-  decide (eingang.toTag ≤ arbeitstageVor 20 3 wiederaufnahme.toTag)
+def unterbrechungsMeldungRechtzeitig (wiederaufnahme eingang : Datum) : Option Bool :=
+  if !erfasst eingang || !zaehlbar wiederaufnahme then none else some (decide (eingang.toTag ≤ arbeitstageVor 20 3 wiederaufnahme.toTag))
 
 /-- § 13n Abs 3a: Ist der neuerliche Bezug zwei Wochen vor dem Ende der Unterbrechung bekannt gegeben? -/
-def neuerlicherBezugRechtzeitig (ende eingang : Datum) : Bool :=
-  decide (eingang.toTag + 14 ≤ ende.toTag)
+def neuerlicherBezugRechtzeitig (ende eingang : Datum) : Option Bool :=
+  if !erfasst eingang || !zaehlbar ende then none else some (decide (eingang.toTag + 14 ≤ ende.toTag))
 
 /-- Beispiele (§ 13n Abs 3a): Wiederaufnahme am Montag, 6. Juli 2026: bis Mittwoch, 1. Juli; Ende der Unterbrechung am 31. August: neuerlicher Bezug bis 17. August bekannt zu geben. -/
 theorem beispiel_unterbrechung :
-    unterbrechungsMeldungRechtzeitig ⟨2026, 7, 6⟩ ⟨2026, 7, 1⟩ = true ∧ unterbrechungsMeldungRechtzeitig ⟨2026, 7, 6⟩ ⟨2026, 7, 2⟩ = false ∧
-    neuerlicherBezugRechtzeitig ⟨2026, 8, 31⟩ ⟨2026, 8, 17⟩ = true ∧ neuerlicherBezugRechtzeitig ⟨2026, 8, 31⟩ ⟨2026, 8, 18⟩ = false := by
+    unterbrechungsMeldungRechtzeitig ⟨2026, 7, 6⟩ ⟨2026, 7, 1⟩ = some true ∧ unterbrechungsMeldungRechtzeitig ⟨2026, 7, 6⟩ ⟨2026, 7, 2⟩ = some false ∧
+    neuerlicherBezugRechtzeitig ⟨2026, 8, 31⟩ ⟨2026, 8, 17⟩ = some true ∧ neuerlicherBezugRechtzeitig ⟨2026, 8, 31⟩ ⟨2026, 8, 18⟩ = some false := by
   decide +kernel
 
 /-- Beispiele: Beginn 1. Juli 2026: zwei Monate davor ist der 1. Mai (Feiertag, Freitag): bis 30. April rechtzeitig, am 1. Mai offen, am 2. Mai zu spät. Beginn 10. Juni 2026: bis 10. April rechtzeitig (Freitag). Die Nachricht über die Verschiebung eines Beginns am Montag, 6. Juli 2026,
     muss bis Mittwoch, 1. Juli, einlangen. -/
 theorem beispiel_fristen :
-    antragRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 4, 30⟩ = .ja ∧ antragRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 5, 1⟩ = .offen ∧ antragRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 5, 2⟩ = .nein ∧
-    antragRechtzeitig ⟨2026, 6, 10⟩ ⟨2026, 4, 10⟩ = .ja ∧ antragRechtzeitig ⟨2026, 6, 10⟩ ⟨2026, 4, 11⟩ = .nein ∧
-    verschiebungsMeldungRechtzeitig ⟨2026, 7, 6⟩ ⟨2026, 7, 1⟩ = true ∧ verschiebungsMeldungRechtzeitig ⟨2026, 7, 6⟩ ⟨2026, 7, 2⟩ = false ∧
-    zweiMonateVor ⟨2026, 4, 30⟩ = ⟨2026, 2, 28⟩ ∧ zweiMonateVor ⟨2027, 2, 15⟩ = ⟨2026, 12, 15⟩ := by
+    antragRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 4, 30⟩ = some .ja ∧ antragRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 5, 1⟩ = some .offen ∧ antragRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 5, 2⟩ = some .nein ∧
+    antragRechtzeitig ⟨2026, 6, 10⟩ ⟨2026, 4, 10⟩ = some .ja ∧ antragRechtzeitig ⟨2026, 6, 10⟩ ⟨2026, 4, 11⟩ = some .nein ∧
+    verschiebungsMeldungRechtzeitig ⟨2026, 7, 6⟩ ⟨2026, 7, 1⟩ = some true ∧ verschiebungsMeldungRechtzeitig ⟨2026, 7, 6⟩ ⟨2026, 7, 2⟩ = some false ∧
+    monateZurueck ⟨2026, 4, 30⟩ 2 = ⟨2026, 2, 28⟩ ∧ monateZurueck ⟨2027, 2, 15⟩ 2 = ⟨2026, 12, 15⟩ ∧
+    antragRechtzeitig ⟨2021, 6, 1⟩ ⟨2021, 3, 31⟩ = none ∧ verschiebungsMeldungRechtzeitig ⟨1999, 7, 6⟩ ⟨2026, 7, 1⟩ = none := by
   decide +kernel
 
 end AustrianLawLean.BUAG.Ueberbrueckungsgeld

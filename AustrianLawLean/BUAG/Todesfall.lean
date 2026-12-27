@@ -47,7 +47,7 @@ open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel argKalender)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Die Fassung gilt für Todesfälle ab dem 1. April 2021. -/
-def fassungAb : Datum := ⟨2021, 4, 1⟩
+def giltAb : Datum := ⟨2021, 4, 1⟩
 
 /-- Die Ansprüche, die es im BUAG gibt. -/
 inductive Anspruch where
@@ -78,7 +78,7 @@ theorem uebergehend (a : Anspruch) (h : a = .abgeltungArbeitgeber) (b : Bool) : 
 
 /-- § 3c letzter Satz vor der Frist: Die Zahl, durch die geteilt wird: Ehegatte oder Partner und Kinder, je ein gleicher Teil. `none` vor dem 1. April 2021 und ohne solche Person. -/
 def anteilNenner (todestag : Datum) (ehegatten kinder : Nat) : Option Nat :=
-  if AustrianLawLean.Grundlagen.Datum.lt todestag fassungAb || min ehegatten 1 + kinder = 0 then none
+  if AustrianLawLean.Grundlagen.Datum.lt todestag giltAb || min ehegatten 1 + kinder = 0 then none
   else some (min ehegatten 1 + kinder)
 
 /-- § 3c: Die Teile ergeben zusammen das Ganze: Der Nenner zählt jede berechtigte Person einmal. -/
@@ -88,9 +88,12 @@ theorem kreis_teilt_alles (d : Datum) (e k n : Nat) (h : anteilNenner d e k = so
   · simp at h
   · exact (Option.some.inj h).symm
 
+/-- Liegt der Tag ab 2000? Nur dort zählt `Datum.toTag` richtig. -/
+def zaehlbar (d : Datum) : Bool := decide (2000 ≤ d.jahr)
+
 /-- § 3c: Ist der schriftliche Antrag am Tag `eingang` innerhalb von drei Monaten ab dem Tod? `none` vor dem 1. April 2021. -/
 def antragRechtzeitig (todestag eingang : Datum) (k : Fristkalender := argKalender) : Option Wertung :=
-  if AustrianLawLean.Grundlagen.Datum.lt todestag fassungAb then none
+  if AustrianLawLean.Grundlagen.Datum.lt todestag giltAb || !zaehlbar eingang then none
   else some ((Regel.zivilrecht.ende k (AustrianLawLean.Grundlagen.Datum.plusMonate todestag 3).toTag).rechtzeitig eingang.toTag)
 
 /-- Wohin die Ansprüche gehen. -/
@@ -105,7 +108,7 @@ inductive Zuordnung where
 
 /-- § 3c: Wer bekommt den Anspruch, wenn der Antrag am Tag `eingang` einlangt (`none`: keiner gestellt)? Ohne Antrag in der Frist fällt er in die Verlassenschaft. `none` auch, wenn es weder Ehegatten noch Partner noch Kinder gibt (`angehoerigeVorhanden`): dazu sagt der Text nichts. -/
 def zuordnung (todestag : Datum) (angehoerigeVorhanden : Bool) (eingang : Option Datum) (k : Fristkalender := argKalender) : Option Zuordnung :=
-  if AustrianLawLean.Grundlagen.Datum.lt todestag fassungAb || !angehoerigeVorhanden then none
+  if AustrianLawLean.Grundlagen.Datum.lt todestag giltAb || !angehoerigeVorhanden then none
   else match eingang with
     | none => some .verlassenschaft
     | some e => (antragRechtzeitig todestag e k).map fun
