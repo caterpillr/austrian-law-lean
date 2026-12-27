@@ -92,7 +92,7 @@ wird entweder der Blut- oder der Atemluftwert; das Modell nimmt **eine** Messung
 * Ob jemand **unter 0,8 ‰ beeinträchtigt** ist (§ 5 Abs 1 Satz 1 StVO), ist Wertung und ein
   Parameter (`sonstBeeintraechtigt`).
 * Verhältnis zwischen Atemluft- und Blutwert, wenn beide gemessen wurden.
-* Die Strafe für Verstöße gegen § 20 Abs 4 FSG (allgemeine Strafbestimmung § 37 FSG), das
+* Die Strafe für Verstöße gegen § 20 Abs 4 FSG (§ 37 FSG, siehe `FSG/Strafen37`), das
   Alkoholverbot während der Fahrt (§ 4 Abs 7 Satz 2 FSG), Strafbemessung im Rahmen,
   Ersatzfreiheitsstrafen, Vormerkung (siehe `FSG/Vormerksystem.lean`), gerichtliche Strafbarkeit
   (§ 99 Abs 6 lit c StVO, §§ 81, 89 StGB; siehe `StGB/FahrlaessigeToetung.lean` und `StGB/Verkehrsunfall.lean`
@@ -248,7 +248,7 @@ inductive Sanktion where
   | geldstrafe (r : Strafrahmen)
   /-- § 4 Abs 7 Satz 3 FSG: nur Anordnung einer Nachschulung. -/
   | nurNachschulung
-  /-- Verstoß gegen § 20 Abs 4 FSG: Strafe nach § 37 FSG, nicht modelliert. -/
+  /-- Verstoß gegen § 20 Abs 4 FSG: Strafe nach § 37 FSG (`FSG/Strafen37`). -/
   | nichtModelliert
   deriving DecidableEq, Repr
 

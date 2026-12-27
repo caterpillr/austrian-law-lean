@@ -328,7 +328,7 @@ theorem nachschulung_ab_2020 :
 @nicht-modelliert 10012723/p4/abs3/satz5: Ablieferung und Neuherstellung des Führerscheines (Verfahren)
 @nicht-modelliert 10012723/p4/abs3/satz6: aufgehobener Absatz 4
 @nicht-modelliert 10012723/p4/abs8/satz1: Die Kosten trägt der Nachzuschulende (keine Rechnung)
-@nicht-modelliert 10012723/p4/abs9/satz1: Ermächtigte Einrichtungen (§ 36, späteres Paket)
+@nicht-modelliert 10012723/p4/abs9/satz1: Ermächtigte Einrichtungen (§ 36, `FSG/Ermaechtigungen36`)
 @nicht-modelliert 10012723/p4/abs9/satz2: Verordnungsermächtigung, Liste in den Z 1 bis 5
 @nicht-modelliert 10012723/p4/abs9/z1: Verordnungsermächtigung
 @nicht-modelliert 10012723/p4/abs9/z2: Verordnungsermächtigung

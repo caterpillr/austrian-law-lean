@@ -659,7 +659,152 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
+        "AustrianLawLean/FSG/AlteFuehrerscheine40.lean",
+        "AustrianLawLean/FSG/Fahrpruefer34.lean",
         "AustrianLawLean/FSG/Gueltigkeit17a.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40277417",
+      "hash": "sha256:e42086fee972282441d601595d8c9c334129f52a3270a0a80e170c72f178744b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Strafen37.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40216169",
+      "hash": "sha256:59c884321a03aed02979dd98e9a28bc1612b7754bf6b22c7129bb44abe1d0cca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/VorlaeufigeAbnahme39.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40277354",
+      "hash": "sha256:a0cbe72234816e33215c0e1e7b39ce747aa8584fd494ec06766e8a634cbd1fdb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Fahrpruefer34.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40151191",
+      "hash": "sha256:78baa51664b477481a784c52deac633c6dc42dcaea564c55703e29a7a8e56023",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Ermaechtigungen36.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40172260",
+      "hash": "sha256:e3d683858d96caf6ee788bc87480408a381f4b8424244df1f60b5ab544e0a49f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/AlteFuehrerscheine40.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40277418",
+      "hash": "sha256:e2778f313d6330025e47d72bcefe2878c2b1d89a7cfa59a29223a4bc68bad50a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/VorlaeufigeAbnahme39.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "34a",
+      "dokumentnummer": "NOR40277355",
+      "hash": "sha256:478dfa0050b97e07bf5beb22f5606088490043eebc13db37bfcc56f84f0856aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Fahrpruefer34.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "34b",
+      "dokumentnummer": "NOR40277416",
+      "hash": "sha256:c816cb3a0006a77ac3d9cffcd7910f696424e9c6f38fbff999cd261faf5f2331",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Fahrpruefer34.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40277357",
+      "hash": "sha256:1701a30c92f14f2a65fb8e3bf1ada53a729450b024f54274d415e5cb6979fd4a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Ermaechtigungen36.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR12157963",
+      "hash": "sha256:a8923bf459c423220d7e57e75f36f5015d4105c87ad197ac7303391e3c6f8c64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Ermaechtigungen36.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40277359",
+      "hash": "sha256:db458b00f0dd004884570a3ac19c4140237a0d2821d1b593b12e8285b6f4f233",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Ermaechtigungen36.lean"
       ]
     }
   ],

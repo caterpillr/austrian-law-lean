@@ -111,6 +111,10 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
 
 * **Alte Führerscheine:** Wurde Ihr Führerschein vor dem 19. Jänner 2013 ausgestellt, lassen Sie ihn bis 19. Jänner 2033 auf einen neuen umschreiben
   ([§ 41a FSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40185002/NOR40185002.html), [Modell](AustrianLawLean/FSG/Gueltigkeit17a.lean)).
+* **Abgenommener Führerschein:** Hat die Polizei Ihren Führerschein vorläufig abgenommen, beantragen Sie die Rückgabe bei der Behörde binnen
+  drei Tagen ab der Abnahme. Nach der Rechtsprechung geht das auch später, solange kein Entziehungsverfahren läuft. Waren Sie übermüdet oder
+  stark erregt und sind vor Ablauf von zwei Tagen wieder fit, ist er Ihnen zurückzugeben. Fahren Sie vor der Rückgabe nicht
+  ([§ 39 FSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277418/NOR40277418.html), [Modell](AustrianLawLean/FSG/VorlaeufigeAbnahme39.lean)).
 * **Probeführerschein:** Die Probezeit dauert drei Jahre ab der Erteilung; wer vor dem 1. Juli 2017 den Führerschein bekommen hat, hatte zwei.
   Jede Nachschulung verlängert sie um ein Jahr ([§ 4 FSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277333/NOR40277333.html), [Modell](AustrianLawLean/FSG/Probezeit4.lean)).
   Die Stufen der zweiten Ausbildungsphase haben jede ihren eigenen Zeitraum; die Tabelle nennt nur das Ende, ab dem die Folgen beginnen

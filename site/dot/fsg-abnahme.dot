@@ -1,0 +1,26 @@
+digraph "Die Polizei hat mir den Führerschein abgenommen: Was jetzt?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Die Polizei hat mir den Führerschein abgenommen: Was jetzt?"; labelloc=t; fontname="Helvetica";
+  "entzogen" [label="War Ihnen die Lenkberechtigung\nschon vorher mit Bescheid\nvollstreckbar entzogen\nworden?", URL="docs/AustrianLawLean/FSG/VorlaeufigeAbnahme39.html#AustrianLawLean.FSG.VorlaeufigeAbnahme39.lenkverbot", tooltip="War Ihnen die Lenkberechtigung schon vorher mit Bescheid vollstreckbar entzogen worden?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277418/NOR40277418.html", fillcolor="#dbe9f7"];
+  "erschoepfung" [label="Wurde er wegen Übermüdung oder\nErregung abgenommen (nicht\nwegen Alkohol, Drogen, Tempo)?", URL="docs/AustrianLawLean/FSG/VorlaeufigeAbnahme39.html#AustrianLawLean.FSG.VorlaeufigeAbnahme39.lenkverbot", tooltip="Wurde er wegen Übermüdung oder Erregung abgenommen (nicht wegen Alkohol, Drogen, Tempo)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277418/NOR40277418.html", fillcolor="#f2f2f2"];
+  "erholt" [label="Waren Sie am selben oder\nnächsten Tag wieder voll\nfahrtüchtig?", URL="docs/AustrianLawLean/FSG/VorlaeufigeAbnahme39.html#AustrianLawLean.FSG.VorlaeufigeAbnahme39.lenkverbot", tooltip="Waren Sie am selben oder nächsten Tag wieder voll fahrtüchtig?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277418/NOR40277418.html", fillcolor="#f2f2f2"];
+  "verfahren" [label="Ist ein Entziehungsverfahren\neingeleitet?", URL="docs/AustrianLawLean/FSG/VorlaeufigeAbnahme39.html#AustrianLawLean.FSG.VorlaeufigeAbnahme39.lenkverbot", tooltip="Ist ein Entziehungsverfahren eingeleitet?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277418/NOR40277418.html", fillcolor="#f2f2f2"];
+  "frist" [label="Sind seit dem Tag der Abnahme\nhöchstens zwei Tage vergangen?", URL="docs/AustrianLawLean/FSG/VorlaeufigeAbnahme39.html#AustrianLawLean.FSG.VorlaeufigeAbnahme39.lenkverbot", tooltip="Sind seit dem Tag der Abnahme höchstens zwei Tage vergangen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277418/NOR40277418.html", fillcolor="#f2f2f2"];
+  "b-entzogen" [label="Nicht fahren: mindestens\n726 Euro Geldstrafe. Den\nSchein bekommen Sie jetzt\nnicht zurück.", URL="docs/AustrianLawLean/FSG/VorlaeufigeAbnahme39.html#AustrianLawLean.FSG.VorlaeufigeAbnahme39.lenkverbot", tooltip="Nicht fahren: mindestens 726 Euro Geldstrafe. Den Schein bekommen Sie jetzt nicht zurück.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277418/NOR40277418.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-zurueck" [label="Er ist Ihnen zurückzugeben.\nBis dahin nicht fahren.", URL="docs/AustrianLawLean/FSG/VorlaeufigeAbnahme39.html#AustrianLawLean.FSG.VorlaeufigeAbnahme39.lenkverbot", tooltip="Er ist Ihnen zurückzugeben. Bis dahin nicht fahren.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277418/NOR40277418.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-verfahren" [label="Keine Rückgabe auf Antrag.\nNicht fahren: sonst mindestens\n363 Euro Geldstrafe.", URL="docs/AustrianLawLean/FSG/VorlaeufigeAbnahme39.html#AustrianLawLean.FSG.VorlaeufigeAbnahme39.lenkverbot", tooltip="Keine Rückgabe auf Antrag. Nicht fahren: sonst mindestens 363 Euro Geldstrafe.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277418/NOR40277418.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-antrag" [label="Rückgabe beantragen. Die Behörde\nmuss ihn zurückgeben, außer sie\nleitet ein Verfahren ein.\nBis dahin nicht fahren.", URL="docs/AustrianLawLean/FSG/VorlaeufigeAbnahme39.html#AustrianLawLean.FSG.VorlaeufigeAbnahme39.lenkverbot", tooltip="Rückgabe beantragen. Die Behörde muss ihn zurückgeben, außer sie leitet ein Verfahren ein. Bis dahin nicht fahren.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277418/NOR40277418.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-spaeter" [label="Antrag auch jetzt noch möglich.\nNicht fahren, bis Sie ihn\nzurückhaben.", URL="docs/AustrianLawLean/FSG/VorlaeufigeAbnahme39.html#AustrianLawLean.FSG.VorlaeufigeAbnahme39.lenkverbot", tooltip="Antrag auch jetzt noch möglich. Nicht fahren, bis Sie ihn zurückhaben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277418/NOR40277418.html", fillcolor="#d0d0d0", peripheries=2];
+  "entzogen" -> "b-entzogen" [label="ja"];
+  "entzogen" -> "erschoepfung" [label="nein"];
+  "erschoepfung" -> "erholt" [label="ja"];
+  "erschoepfung" -> "verfahren" [label="nein"];
+  "erholt" -> "b-zurueck" [label="ja"];
+  "erholt" -> "verfahren" [label="nein"];
+  "verfahren" -> "b-verfahren" [label="ja"];
+  "verfahren" -> "frist" [label="nein"];
+  "frist" -> "b-antrag" [label="ja"];
+  "frist" -> "b-spaeter" [label="nein"];
+}
