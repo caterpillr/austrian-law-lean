@@ -31,6 +31,10 @@ auch am Karfreitag), endet sie erst am nächsten Werktag. Ob der 24. Dezember da
 | Nachzahlung aus einem Steuerbescheid | 1 Monat | Bekanntgabe | nächster Werktag, auch nach dem 24.12. | Säumniszuschlag | [§ 210 BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40013957/NOR40013957.html) · [Modell](AustrianLawLean/BAO/Saeumnis.lean) |
 | Falschen Finanzamtsbescheid ohne Beschwerde aufheben lassen (Antrag) | 1 Jahr | Bekanntgabe | nächster Werktag, auch nach dem 24.12. | Die Aufhebung ist in der Regel nicht mehr möglich | [§ 299 BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40145131/NOR40145131.html), [§ 302](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40145133/NOR40145133.html) · [Modell](AustrianLawLean/BAO/Aufhebung299.lean) |
 | Entscheidung der Schule bekämpfen, etwa kein Aufsteigen oder eine nicht bestandene Prüfung (Widerspruch) | 5 Tage | Zustellung oder mündliche Verkündung | nächster Werktag, der 24.12. zählt | Die Entscheidung der Schule bleibt | [§ 71 SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256599/NOR40256599.html), [§ 74](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12124161/NOR12124161.html) · [Modell](AustrianLawLean/SchUG/Widerspruch.lean) |
+| In der Probezeit angeordnete Nachschulung machen | 4 Monate | Anordnung der Nachschulung | nicht sicher, früher handeln | Die Lenkberechtigung wird bis zur Nachschulung entzogen | [§ 4 FSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277333/NOR40277333.html) · [Modell](AustrianLawLean/FSG/Probezeit4.lean) |
+| Alle Stufen der zweiten Ausbildungsphase machen (B) | 12 Monate | Erteilung der Lenkberechtigung | nicht sicher, früher handeln | Verständigung; nach 4 Monaten Nachfrist Anordnung und ein Jahr mehr Probezeit | [§ 4c FSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277400/NOR40277400.html) · [Modell](AustrianLawLean/FSG/Mehrphasen4a.lean) |
+| Alle Stufen der zweiten Ausbildungsphase machen (Motorrad) | 14 Monate | Erteilung der Lenkberechtigung | nicht sicher, früher handeln | Verständigung; nach 4 Monaten Nachfrist Anordnung und ein Jahr mehr Probezeit | [§ 4c FSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277400/NOR40277400.html) · [Modell](AustrianLawLean/FSG/Mehrphasen4a.lean) |
+| Fehlende Stufen der zweiten Ausbildungsphase nach der Anordnung machen | 4 Monate | Anordnung, die fehlenden Stufen zu machen | nicht sicher, früher handeln | Die Lenkberechtigung wird bis zur Absolvierung entzogen | [§ 4c FSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277400/NOR40277400.html) · [Modell](AustrianLawLean/FSG/Mehrphasen4a.lean) |
 
 | Steuererklärung | Bis wann | Beispiel | Freie Tage | Versäumt? | Paragraph und Modell |
 |---|---|---|---|---|---|
@@ -48,17 +52,23 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
   ([§ 49a](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280810/NOR40280810.html), [§ 50 VStG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280811/NOR40280811.html)). Überweisen Sie ein paar Tage früher.
 * **Lenkerauskunft:** Für die Frist genügt die Aufgabe bei der Post am letzten Tag. Erfüllt ist die Pflicht aber erst, wenn die Antwort ankommt;
   geht sie verloren, haben Sie keine Auskunft erteilt. Werden Sie mündlich gefragt, antworten Sie sofort.
-* **Schule:** Der Widerspruch geht schriftlich an die Schule, nicht per E-Mail. Begründen müssen Sie ihn nicht. Schicken Sie ihn mit der Post, zählt
+* **Schule:** Der Widerspruch geht schriftlich an die Schule, nicht per E-Mail. Bei Externistenprüfungen geht er an die Prüfungskommission. Begründen müssen Sie ihn nicht. Schicken Sie ihn mit der Post, zählt
   der Tag der Aufgabe. Ist der fünfte Tag der Karfreitag, handeln Sie bis dahin: Ob die Frist dann länger dauert, ist offen.
 * **Wiederholungsprüfung:** Sie findet in der Regel an den ersten beiden Unterrichtstagen des neuen Schuljahres statt. Die Schule kann sie auf Donnerstag oder
-  Freitag der letzten Ferienwoche vorziehen. Für Berufsschulen gelten eigene Termine, in der semestrierten Oberstufe gibt es sie ab der 10. Schulstufe nicht ([§ 23 SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40281990/NOR40281990.html)). Sind Sie mit der Entscheidung vom Juni
-  nicht einverstanden, erheben Sie schon dagegen Widerspruch und warten Sie nicht auf die Prüfung.
+  Freitag der letzten Ferienwoche vorziehen. Für Berufsschulen gelten eigene Termine, in der semestrierten Oberstufe gibt es sie ab der 10. Schulstufe nicht ([§ 23 SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40281990/NOR40281990.html)). In der letzten Klasse vor der Matura findet
+  sie auf Antrag schon vor der Klausur statt. Sind Sie mit der Entscheidung vom Juni nicht einverstanden, erheben Sie zusätzlich schon dagegen Widerspruch.
 * **Sozialversicherung:** Gegen einen Bescheid etwa über Pension oder Krankengeld klagen Sie beim Arbeits- und Sozialgericht, binnen vier
   Wochen ab Zustellung, bei Pension und Pflegegeld binnen drei Monaten ([§ 67 ASGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html)).
 * **Waffen nach der Reform 2026:** Haben Sie Ihr erstes Gewehr der Kategorie C erst ab 16. Oktober 2023 registriert und weder Jagdkarte noch
   Waffenpapier, beantragen Sie bis 28. April 2028 eine Waffenbesitzkarte oder geben das Gewehr einem Berechtigten. Dasselbe gilt für ältere
   Gewehre, wenn Sie am 28. April 2026 noch nicht 21 waren. Griffstücke und andere Teile, die erst seither zählen, melden Sie bis
   28. April 2027 ([§ 58 WaffG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271965/NOR40271965.html), [Modell](AustrianLawLean/WaffG/AlteWaffenBehalten.lean)).
+
+* **Probeführerschein:** Die Probezeit dauert drei Jahre ab der Erteilung; wer vor dem 1. Juli 2017 den Führerschein bekommen hat, hatte zwei.
+  Jede Nachschulung verlängert sie um ein Jahr ([§ 4 FSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277333/NOR40277333.html), [Modell](AustrianLawLean/FSG/Probezeit4.lean)).
+  Die Stufen der zweiten Ausbildungsphase haben jede ihren eigenen Zeitraum; die Tabelle nennt nur das Ende, ab dem die Folgen beginnen
+  ([§ 4b](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277399/NOR40277399.html)). Die vier Monate für die Nachschulung gelten nicht, wenn sie bei einer Entziehung angeordnet wird: Dann gilt die Frist im
+  Bescheid, und die Entziehung endet nicht vor der Nachschulung ([§ 24](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277349/NOR40277349.html)).
 
 **Beispiel:** Eine Strafverfügung wird Ihnen am Donnerstag, 10. Dezember 2026, zugestellt. Die zwei Wochen enden rechnerisch am
 24. Dezember; der Einspruch ist noch bis Montag, 28. Dezember 2026, rechtzeitig, am 29. Dezember nicht mehr.
@@ -106,9 +116,12 @@ endet erst am Donnerstag, 7. Jänner 2027.
 | Gewährleistung bei einer Ware (Verbraucherkauf) | 2 Jahre + 3 Monate | Übergabe | nächster Werktag, der 24.12. zählt | Rechte verjähren | [§ 10 VGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279639/NOR40279639.html), [§ 28](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237889/NOR40237889.html) · [Modell](AustrianLawLean/VGG/Frist.lean) |
 | Gewährleistung bei Haus oder Wohnung, auch bei Arbeiten daran (etwa Heizung, Fliesen) | 3 Jahre + 3 Monate | Übergabe | nächster Werktag, der 24.12. zählt | Rechte verjähren | [§ 933 ABGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237220/NOR40237220.html) · [Modell](AustrianLawLean/ABGB/VerjaehrungHemmung.lean) |
 | Gewährleistung bei Reparaturen beweglicher Sachen und beim Kauf von Privat | 2 Jahre + 3 Monate | Übergabe | nächster Werktag, der 24.12. zählt | Rechte verjähren | [§ 933 ABGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237220/NOR40237220.html) · [Modell](AustrianLawLean/ABGB/VerjaehrungHemmung.lean) |
+| Genehmigung für gekauften Acker oder Wald beantragen, wenn der Kauf eine braucht, in Kärnten und Oberösterreich (Burgenland und Niederösterreich: 3 Monate) | 4 Wochen | Vertragsabschluss | nicht sicher, früher handeln | Geldstrafe möglich; den Antrag rasch nachholen | [§ 9 K-GVG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40016620/LKT40016620.html), [§ 10 Oö. GVG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025107/LOO40025107.html), [§ 28 Bgld. GVG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007721/LBG40007721.html), [§ 10 NÖ GVG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40088270/LNO40088270.html) · [Modell](AustrianLawLean/KGVG/Verfahren.lean), [Modell](AustrianLawLean/OoeGVG/Verfahren.lean), [Modell](AustrianLawLean/BglGVG/Verfahren.lean), [Modell](AustrianLawLean/NoeGVG/Verfahren.lean) |
 
 * **Gewährleistung:** Die erste Zahl ist die Zeit, in der sich der Mangel zeigen muss, die zweite die Zeit danach für die Klage. Zeigen Sie
   den Mangel rechtzeitig an, können Sie ihn gegen eine noch offene Rechnung später noch einwenden.
+* **Grundkauf:** In Kärnten beginnt die Frist erst später, wenn auch eine Genehmigung für die Teilung oder die für Ausländer nötig ist. In
+  Oberösterreich zählt ab der Rechtskraft, wenn ein Bescheid erst feststellt, dass eine Genehmigung nötig ist.
 * **Rücktritt:** Es genügt, die Erklärung innerhalb der Frist abzusenden.
 * **Wann die 14 Tage beim Online-Kauf beginnen:** bei Dienstleistungen, Strom, Gas, Wasser und Downloads schon mit dem Vertragsschluss, bei
   regelmäßigen Lieferungen mit der ersten Ware ([§ 11 FAGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40162337/NOR40162337.html)).
@@ -250,9 +263,13 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
 * **Erbantritt:** Eine gesetzliche Frist gibt es so nicht; das Gericht setzt eine Frist von mindestens vier Wochen
   ([§ 157 AußStrG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204947/NOR40204947.html)).
 * **Nachmittagsbetreuung in der Schule:** Während des Unterrichtsjahres können Sie Ihr Kind nur zum Ende des ersten Semesters abmelden, und
-  zwar spätestens drei Wochen davor. Endet das Semester am Freitag, 5. Februar 2027, geht das bis Freitag, 15. Jänner 2027. Zu einem anderen
-  Zeitpunkt brauchen Sie besonders berücksichtigungswürdige Gründe
+  zwar spätestens drei Wochen davor. Das Semester endet mit dem Beginn der Semesterferien. Sicher rechtzeitig ist die Abmeldung deshalb in
+  Wien und Niederösterreich bis Freitag, 8. Jänner 2027, in Oberösterreich und der Steiermark bis Freitag, 22. Jänner, sonst bis Freitag,
+  15. Jänner. Sind die Ferien verlegt, verschiebt sich der Tag. Zu einem anderen Zeitpunkt brauchen Sie besonders berücksichtigungswürdige Gründe
   ([§ 12a SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40130084/NOR40130084.html), [Modell](AustrianLawLean/SchUG/Gegenstaende.lean)).
+* **Reihe von schulbezogenen Veranstaltungen:** Hat sich Ihr Kind angemeldet, kann es sich nach der ersten Veranstaltung wieder abmelden, spätestens
+  vier Wochen vor einer weiteren. Ist die nächste am Montag, 8. März 2027, geht das bis Montag, 8. Februar
+  ([§ 13a SchUG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275505/NOR40275505.html), [Modell](AustrianLawLean/SchUG/Schulveranstaltungen.lean)).
 * **Geld für den Schulweg:** Die Schulfahrtbeihilfe für das Schuljahr 2025/26 beantragen Sie bis Mittwoch, 30. Juni 2027, beim Finanzamt. Für
   Lehrlinge läuft der Antrag nach Kalenderjahren: für 2026 von 1. Jänner bis Freitag, 31. Dezember 2027. Danach ist es zu spät
   ([§ 30e](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217813/NOR40217813.html), [§ 30p FLAG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217817/NOR40217817.html), [Modell](AustrianLawLean/FLAG/Lehrlingsfahrten.lean)).

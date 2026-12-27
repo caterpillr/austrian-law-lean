@@ -365,9 +365,23 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-18",
       "dateien": [
+        "AustrianLawLean/FSG/Anhaenger2.lean",
         "AustrianLawLean/KHVG/VersicherungssummeAllaussagen.lean"
       ],
       "notiz": "Z 7 Omnibus (Begriffsbestimmung) zitiert; Geltung für das KHVG nicht geprüft"
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40277066",
+      "hash": "sha256:b4caa8ab1a753d7e3f43413a65b56cade4e90160775c3bcb11a7417cc5e85701",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/FSG/Geltung1.lean"
+      ]
     }
   ],
   "judikatur": [
