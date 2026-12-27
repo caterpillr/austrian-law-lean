@@ -192,7 +192,8 @@ def Fall.unternehmenZahltVorher : Fall → Bool
 /-- Drei Stufen, jede baut auf der vorigen auf. -/
 theorem spg_su_stufen :
     stufe true true false false = .vertraulich ∧ stufe true true true false = .geheim ∧ stufe true true true true = .strengGeheim ∧ stufe false true true true = .keine ∧ stufe true false true true = .keine ∧
-    stufe true true false true = .vertraulich ∧ vertrauenswuerdig nein = ja ∧ vertrauenswuerdig ja = nein := by
+    stufe true true false true = .vertraulich ∧ vertrauenswuerdig nein = ja ∧ vertrauenswuerdig ja = nein ∧
+    [Stufe.keine, .vertraulich, .geheim, .strengGeheim].map Stufe.rang = [0, 1, 2, 3] := by
   decide
 
 /-- Befund: Wer überprüft werden kann. Ein gewöhnlicher Job gehört nicht dazu. -/
