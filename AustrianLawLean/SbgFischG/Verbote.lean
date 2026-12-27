@@ -1,0 +1,176 @@
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
+
+/-!
+# Salzburger Fischereigesetz 2002: verbotene Fangarten und Elektrobefischung (§§ 23, 24)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Landesrecht Salzburg, Fischereigesetz 2002 (Gesetzesnummer 20000203), geltende Fassung am 27. Dezember 2026:
+§ 23 (`LSB40023726`), § 24 (`LSB40023727`), beide ab 24. März 2020.
+
+Zitate (Wortlaut aus dem RIS-Text):
+* **§ 23 Abs 3 Z 1:** „bei Verwendung von a) Sprengstoffen, Schusswaffen, Harpunen, Betäubungsmitteln, Giften,
+  Fischstechern und Schlingen; b) elektrischem Strom, soweit § 24 nicht anders bestimmt; c) lebenden Wirbeltieren als
+  Köder;“ Z 1 lit d: „allen Arten von lebenden oder toten Decapoden oder Teilen davon als Köder;“
+* **§ 23 Abs 3 Z 2 bis 4:** „bei Anwendung der Fangmethoden des Stechens, Anreißens, Prellens oder Keulens; 3. bei Einsatz
+  künstlicher Lichtquellen oder chemischer Leuchtstoffe; 4. aus Flugzeugen und fahrenden Kraftfahrzeugen.“
+* **§ 23 Abs 5 Z 2:** „das Anbringen von ständigen Fangvorrichtungen oder von Absperrungen in fließenden Gewässern oder an
+  deren Mündungen oder in oder an stehenden Gewässern, außer sie reichen nicht über die halbe Breite des Wasserlaufes
+  hinaus oder sie sind von einem oder von beiden Ufern aus voneinander so weit entfernt, wie die halbe Wasserbreite
+  beträgt.“
+* **§ 23 Abs 6:** „Fischereigerät, ausgenommen Reusen und Kiemennetze, darf nicht ohne Beisein des Fischers ausliegen.“
+* **§ 24 Abs 1:** „Die Bewilligung darf nur für ein bestimmtes Fischwasser und für einen Zeitraum von höchstens fünf Jahren
+  erteilt werden.“
+* **§ 24 Abs 5 Satz 1:** „Der Bewilligungsinhaber, der nicht Fischereiberechtigter oder Bewirtschafter ist, hat diesen den
+  genauen Zeitpunkt der Elektrobefischung eine Woche im Voraus mitzuteilen.“
+* **§ 24 Abs 6:** „Der Landesfischereiverband ist von Maßnahmen gemäß dem ersten Satz mindestens eine Woche im Voraus, von
+  solchen gemäß dem zweiten Satz spätestens am Vortag zu informieren.“
+
+## Geltungsbeginn
+
+Die modellierten Fassungen gelten seit 24. März 2020 (`inkraft`). Frühere Fassungen sind nicht gelesen: `none`.
+
+## Rechtsprechung
+
+RIS-Abfragen am 27. Dezember 2026 (nur Rechtssätze): Norm ‚Slbg Fischereigesetz‘ §24 (VwGH) und Suchwort
+‚Elektrobefischung‘: kein Treffer.
+
+## Befunde
+
+* **Lebende Wirbeltiere nur mit Gestattung (`koeder_wirbeltier`):** Die Landesregierung kann Bewirtschaftern das befristet
+  gestatten; Krebse (Decapoden) sind als Köder nie erlaubt (`koeder_decapoden`).
+* **Die Halbbreite-Ausnahme hat zwei Wege (`absperrungErlaubt`):** Reicht die Absperrung höchstens bis zur Mitte, ist sie
+  nicht verboten; „so weit entfernt, wie die halbe Wasserbreite beträgt“ liest das Modell für einen größeren Abstand als
+  `offen`.
+
+## Nicht modelliert
+
+* § 23 Abs 1 und 2 (sachgemäß und weidgerecht im Übrigen: Wertungen), Abs 4 (Verordnung), Abs 5 Z 1 (Reusen in Wehren mit
+  den Ausnahmen für Untersuchungen).
+* § 23 Abs 5 Z 2 letzter Satz (Fangnetze während des Abfischens), § 24 Abs 6 (Befreiung von der Bewilligung: nur die
+  Informationsfristen).
+* § 24 Abs 2 (Parteien), Abs 3 Z 3 bis 5 (Eignung des Geräts, Hilfseinrichtungen, Zielverträglichkeit: als Wertung
+  `uebrige`), Abs 5 Satz 2 (Mitführen), Abs 7 (Neubesatz nach gänzlichem Ausfang).
+* § 25 (Schutz vor freilebenden Tieren).
+-/
+
+-- Modultabelle: Slbg FischereiG 2002 §§ 23, 24 (verbotene Fangarten, Elektrobefischung) | `koeder_decapoden`, `elektroBewilligung`
+
+namespace AustrianLawLean.SbgFischG.Verbote
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+
+/-- Ab diesem Tag gelten die modellierten Fassungen. -/
+def inkraft : Datum := ⟨2020, 3, 24⟩
+
+/-- `none` vor dem Geltungsbeginn der gelesenen Fassung. -/
+def abGeltung {α : Type} (stichtag : Datum) (x : α) : Option α :=
+  if Datum.lt stichtag inkraft then none else some x
+
+/-- Womit oder wie gefangen wird (§ 23 Abs 3). -/
+inductive Mittel where
+  /-- Sprengstoffe, Schusswaffen, Harpunen, Betäubungsmittel, Gifte, Fischstecher, Schlingen (Z 1 lit a). -/
+  | sprengstoffUndCo
+  | elektrischerStrom
+  | lebendesWirbeltierAlsKoeder
+  | decapodenAlsKoeder
+  /-- Stechen, Anreißen, Prellen, Keulen (Z 2). -/
+  | stechenAnreissen
+  /-- Künstliche Lichtquellen oder chemische Leuchtstoffe (Z 3). -/
+  | lichtquelle
+  /-- Aus Flugzeugen und fahrenden Kraftfahrzeugen (Z 4). -/
+  | ausFahrzeug
+  deriving DecidableEq, Repr
+
+/-- § 23 Abs 3: Ist der Fang so nicht weidgerecht? `elektroBewilligt` betrifft nur den Strom (§ 24), `wirbeltierGestattet`
+nur den Köder. Andere Mittel sind damit nicht erlaubt, sie stehen nur nicht in dieser Aufzählung. -/
+def nichtWeidgerecht : Mittel → (elektroBewilligt wirbeltierGestattet : Bool) → Bool
+  | .elektrischerStrom, b, _ => !b
+  | .lebendesWirbeltierAlsKoeder, _, g => !g
+  | _, _, _ => true
+
+/-- Die Bewilligung nach § 24 hebt nur das Stromverbot auf, die Gestattung nur das Köderverbot. -/
+theorem ausnahmen_wirken_einzeln :
+    nichtWeidgerecht .elektrischerStrom true false = false ∧ nichtWeidgerecht .elektrischerStrom false true = true ∧
+    nichtWeidgerecht .sprengstoffUndCo true true = true ∧ nichtWeidgerecht .stechenAnreissen true true = true ∧
+    nichtWeidgerecht .lichtquelle true true = true ∧ nichtWeidgerecht .ausFahrzeug true true = true := by decide
+
+theorem koeder_wirbeltier (e : Bool) :
+    nichtWeidgerecht .lebendesWirbeltierAlsKoeder e true = false ∧
+    nichtWeidgerecht .lebendesWirbeltierAlsKoeder e false = true := by cases e <;> decide
+
+theorem koeder_decapoden (e g : Bool) : nichtWeidgerecht .decapodenAlsKoeder e g = true := rfl
+
+/-- § 23 Abs 5 Z 2: Ist die ständige Fangvorrichtung oder Absperrung nach den Maßen vom Verbot ausgenommen? Breite,
+Ausdehnung und Abstand der Vorrichtungen in Zentimetern. `ja`, wenn sie nicht über die halbe Breite hinausreicht oder der
+Abstand genau die halbe Breite ist; ein größerer Abstand ist `offen` (der Text sagt „so weit …, wie“). -/
+def absperrungErlaubt (breite ausdehnung abstand : Nat) : Wertung :=
+  if 2 * ausdehnung ≤ breite ∨ 2 * abstand = breite then ja
+  else if 2 * abstand > breite then offen
+  else nein
+
+theorem absperrung_grenze :
+    absperrungErlaubt 1000 500 0 = ja ∧ absperrungErlaubt 1000 501 0 = nein ∧
+    absperrungErlaubt 1000 800 500 = ja ∧ absperrungErlaubt 1000 800 499 = nein ∧
+    absperrungErlaubt 1000 800 501 = offen := by decide
+
+/-- Das Fischereigerät des § 23 Abs 6. -/
+inductive Geraet where
+  | reuse
+  | kiemennetz
+  | sonstiges
+  deriving DecidableEq, Repr
+
+/-- § 23 Abs 6: Darf das Gerät ohne Beisein des Fischers ausliegen? Nur Reusen und Kiemennetze. -/
+def darfOhneFischerAusliegen (g : Geraet) : Bool := decide (g ≠ .sonstiges)
+
+theorem ausliegen_nur_reuse_kiemennetz :
+    darfOhneFischerAusliegen .reuse = true ∧ darfOhneFischerAusliegen .kiemennetz = true ∧
+    darfOhneFischerAusliegen .sonstiges = false := by decide
+
+/-! ## Elektrobefischung (§ 24) -/
+
+/-- § 24 Abs 3 Z 1 und letzter Satz: Ist die Zustimmung des Bewirtschafters nachzuweisen? Nicht, wenn der Antragsteller
+selbst Bewirtschafter ist, und nicht bei behördlich vorgeschriebenen Untersuchungen (Abs 4). -/
+def zustimmungNoetig (antragstellerBewirtschafter vorgeschriebeneUntersuchung : Bool) : Bool :=
+  !(antragstellerBewirtschafter || vorgeschriebeneUntersuchung)
+
+/-- § 24 Abs 1 und 3: Darf die Bewilligung erteilt werden? Feststehende Mängel gehen vor offenen Wertungen: Dauer über
+fünf Jahre, fehlende Zustimmung, fehlende Kenntnisse führen zu `nein`. -/
+def elektroBewilligung (bestimmtesWasser : Bool) (jahre : Nat) (zustimmung antragstellerBewirtschafter
+    vorgeschriebeneUntersuchung kenntnisse : Bool) (uebrige : Wertung) : Wertung :=
+  if !bestimmtesWasser || decide (5 < jahre) || !kenntnisse
+      || (zustimmungNoetig antragstellerBewirtschafter vorgeschriebeneUntersuchung && !zustimmung) then nein
+  else uebrige
+
+/-- Fünf Jahre sind das Höchstmaß. -/
+theorem elektro_dauer :
+    elektroBewilligung true 5 true false false true ja = ja ∧
+    elektroBewilligung true 6 true false false true ja = nein := by decide
+
+/-- Ohne Zustimmung geht es nur beim Bewirtschafter selbst oder bei vorgeschriebenen Untersuchungen. -/
+theorem elektro_zustimmung :
+    elektroBewilligung true 3 false false false true ja = nein ∧
+    elektroBewilligung true 3 false true false true ja = ja ∧
+    elektroBewilligung true 3 false false true true ja = ja ∧
+    elektroBewilligung true 3 true false false false ja = nein ∧
+    elektroBewilligung false 3 true false false true ja = nein ∧
+    elektroBewilligung true 3 true false false true offen = offen := by decide
+
+/-- § 24 Abs 5 Satz 1 und Abs 6 erster Fall: Mitteilung mindestens eine Woche (7 Tage) im Voraus. -/
+def eineWocheVoraus (mitteilung befischung : Datum) : Option Wertung :=
+  abGeltung befischung (ofBool (mitteilung.toTag + 7 ≤ befischung.toTag))
+
+/-- § 24 Abs 6 zweiter Fall (Vermeidung ernster Schäden durch den Bewirtschafter): spätestens am Vortag. -/
+def spaetestensAmVortag (mitteilung befischung : Datum) : Option Wertung :=
+  abGeltung befischung (ofBool (mitteilung.toTag + 1 ≤ befischung.toTag))
+
+theorem mitteilung_grenzen :
+    eineWocheVoraus ⟨2026, 6, 1⟩ ⟨2026, 6, 8⟩ = some ja ∧ eineWocheVoraus ⟨2026, 6, 2⟩ ⟨2026, 6, 8⟩ = some nein ∧
+    spaetestensAmVortag ⟨2026, 6, 7⟩ ⟨2026, 6, 8⟩ = some ja ∧
+    spaetestensAmVortag ⟨2026, 6, 8⟩ ⟨2026, 6, 8⟩ = some nein := by decide +kernel
+
+end AustrianLawLean.SbgFischG.Verbote
