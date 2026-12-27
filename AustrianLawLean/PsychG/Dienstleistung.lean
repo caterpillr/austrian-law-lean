@@ -29,7 +29,7 @@ Abgefragt am 27. Dezember 2026: `ris.py judikatur "PlG 2013 §12a"` und `"Psycho
 
 ## Befunde
 
-* **Die Meldung muss vorher kommen, außer bei Dringlichkeit (`dringlich_nachher`):** Ist eine vorherige Anzeige wegen
+* **Die Meldung muss vorher kommen, außer bei Dringlichkeit (ausgewiesen):** Ist eine vorherige Anzeige wegen
   Dringlichkeit nicht möglich, ist sie unverzüglich danach zu erstatten.
 * **Untersagt wird nur bei gefährlichem Unterschied (`nur_bei_gefahr`):** Ein wesentlicher Unterschied, der die
   Gesundheit nicht gefährden kann, führt nicht zur Untersagung.
@@ -50,12 +50,16 @@ Abgefragt am 27. Dezember 2026: `ris.py judikatur "PlG 2013 §12a"` und `"Psycho
 
 ## Annahmen
 
-Fristen der Behörde rechnet das Modell nach §§ 32 und 33 AVG. Die zwölf Monate der Bescheinigung nach § 12h Abs 2 Z 1
+Bei Höchstfristen der Behörde ist offen, ob ein Ende an einem freien Tag nach § 33 Abs 2 AVG rückt (*Lesart* und
+Gegenlesart). Die zwölf Monate der Bescheinigung nach § 12h Abs 2 Z 1
 sind wie die Nachweise in § 12f behandelt (*Lesart* und Gegenlesart zur Verschiebung). Die Wochenfrist des § 12j Abs 2
 ist zurückgerechnet: rechnerischer Tag oder der vorangehende Werktag (*Lesart* und Gegenlesart).
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20008552/p12h/abs4: Befugnis zur Nachprüfung vor der Aufnahme („kann“), ohne weitere Voraussetzung
+  außer der Wertung, dass eine schwerwiegende Beeinträchtigung zu verhindern ist.
+* @nicht-modelliert 20008552/p12h/abs7: Berufspflichten gelten; Verstöße sind der Herkunftsbehörde anzuzeigen.
 * @nicht-modelliert 20008552/p12h/abs8: Auskünfte über das IMI.
 * @nicht-modelliert 20008552/p12h/abs10: Übermittlung von Informationen über das IMI.
 * Die Entziehung der Bescheinigung nach § 12a Abs 8 Satz 2 im Verfahren des VVG und die Vorschrift über die Haftpflicht
@@ -63,30 +67,27 @@ ist zurückgerechnet: rechnerischer Tag oder der vorangehende Werktag (*Lesart* 
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 12a Abs 8, 12h, 12j Psychologengesetz 2013 (Dienstleistung, Lehre auf Zeit) | `dringlich_nachher`, `nur_bei_gefahr`, `ankuendigung_grenzen`
+-- Modultabelle: §§ 12a Abs 8, 12h, 12j Psychologengesetz 2013 (Dienstleistung, Lehre auf Zeit) | `nur_bei_gefahr`, `nachpruefung_fristen`, `ankuendigung_grenzen`
 
 namespace AustrianLawLean.PsychG.Dienstleistung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.HebG.Pflichten (abStichtag)
-open AustrianLawLean.PsychG.Anerkennung (inkraft behoerdenfrist nichtAelterAls)
+open AustrianLawLean.PsychG.Anerkennung (inkraft hoechstfrist nichtAelterAls)
 
 /-- § 12h Abs 1 und § 12a Abs 6: rechtmäßige berufsmäßige Ausübung in einem anderen Staat der EU, des EWR oder der
 Schweiz, vorübergehend und vom ausländischen Arbeitsort aus. Für Personen ohne EU-, EWR- oder Schweizer
 Staatsangehörigkeit ist offen, ob die Gleichstellung des § 12a Abs 6 hier gilt.
 @key 20008552/p12h/abs1 -/
-def dienstleistungZulaessig (staatsangehoerigEwrCh rechtmaessigDort voruebergehend : Bool) : Wertung :=
-  if !(rechtmaessigDort && voruebergehend) then .nein
+def dienstleistungZulaessig (staatsangehoerigEwrCh rechtmaessigDort voruebergehend vomAuslaendischenArbeitsort : Bool) :
+    Wertung :=
+  if !(rechtmaessigDort && voruebergehend && vomAuslaendischenArbeitsort) then .nein
   else if staatsangehoerigEwrCh then .ja else .offen
 
-example : dienstleistungZulaessig true true true = .ja ∧ dienstleistungZulaessig false true true = .offen ∧
-    dienstleistungZulaessig true false true = .nein ∧ dienstleistungZulaessig true true false = .nein ∧
-    dienstleistungZulaessig false false true = .nein := by decide
-
-/-- § 12h Abs 2 Satz 1: Vorzulegen ist vor einer Tätigkeit, die einen vorübergehenden Aufenthalt im Bundesgebiet
-erfordert. -/
-def meldepflichtig (erfordertAufenthalt : Bool) : Bool := erfordertAufenthalt
+example : dienstleistungZulaessig true true true true = .ja ∧ dienstleistungZulaessig false true true true = .offen ∧
+    dienstleistungZulaessig true false true true = .nein ∧ dienstleistungZulaessig true true false true = .nein ∧
+    dienstleistungZulaessig true true true false = .nein := by decide
 
 /-- § 12h Abs 2 Z 2: die Unterlagen neben der Bescheinigung. -/
 structure Meldung where
@@ -121,22 +122,25 @@ example : meldungVollstaendig .ja musterMeldung = .ja ∧
     meldungVollstaendig .ja { musterMeldung with staatsangehoerigkeit := false } = .nein ∧
     meldungVollstaendig .ja { musterMeldung with keineUntersagungUndVorstrafen := false } = .nein ∧
     meldungVollstaendig .ja { musterMeldung with deutschErklaerung := false } = .nein ∧
-    meldungVollstaendig .offen musterMeldung = .offen ∧ meldepflichtig true = true ∧ meldepflichtig false = false := by
+    meldungVollstaendig .offen musterMeldung = .offen := by
   decide
 
-/-- § 12h Abs 2 Satz 1 und 2: Ist der Zeitpunkt der Meldung in Ordnung? Vor der Tätigkeit ja. Danach nur, wenn eine
-vorherige Anzeige wegen Dringlichkeit nicht möglich war und die Verständigung unverzüglich (Wertung) folgt.
+/-- § 12h Abs 2 Satz 1 und 2: Ist der Zeitpunkt der Meldung in Ordnung? Die Vorlage vorab verlangt das Gesetz vor einer
+Tätigkeit, die einen vorübergehenden Aufenthalt im Bundesgebiet erfordert; sonst `none`. Danach genügt sie nur, wenn
+eine vorherige Anzeige wegen Dringlichkeit nicht möglich war und die Verständigung unverzüglich (Wertung) folgt.
 @key 20008552/p12h/abs2 -/
-def meldungZeitgerecht (vorDerTaetigkeit dringlichUnmoeglich : Bool) (unverzueglich : Wertung) : Wertung :=
-  if vorDerTaetigkeit then .ja
-  else if dringlichUnmoeglich then unverzueglich else .nein
+def meldungZeitgerecht (erfordertAufenthalt vorDerTaetigkeit dringlichUnmoeglich : Bool) (unverzueglich : Wertung) :
+    Option Wertung :=
+  if !erfordertAufenthalt then none
+  else if vorDerTaetigkeit then some .ja
+  else if dringlichUnmoeglich then some unverzueglich else some .nein
 
-/-- Ohne Dringlichkeit genügt die nachträgliche Meldung nie. -/
+/-- Ohne Dringlichkeit genügt die nachträgliche Meldung nie (ausgewiesen). -/
 theorem dringlich_nachher (u : Wertung) :
-    meldungZeitgerecht false false u = .nein ∧ meldungZeitgerecht false true u = u := ⟨rfl, rfl⟩
+    meldungZeitgerecht true false false u = some .nein ∧ meldungZeitgerecht true false true u = some u := ⟨rfl, rfl⟩
 
-example : meldungZeitgerecht true false .nein = .ja ∧ meldungZeitgerecht false false .ja = .nein ∧
-    meldungZeitgerecht false true .ja = .ja ∧ meldungZeitgerecht false true .offen = .offen := by decide
+example : meldungZeitgerecht true true false .nein = some .ja ∧ meldungZeitgerecht true false false .ja = some .nein ∧
+    meldungZeitgerecht true false true .ja = some .ja ∧ meldungZeitgerecht false false false .ja = none := by decide
 
 /-- § 12h Abs 3: Zu erneuern ist einmal jährlich, wenn in dem Jahr Tätigkeiten beabsichtigt sind, und bei wesentlicher
 Änderung unverzüglich.
@@ -152,20 +156,21 @@ Verzögerungsgründe und den Zeitplan) zu unterrichten.
 @key 20008552/p12h/abs5 -/
 def unterrichtungRechtzeitig (vollstaendig tag : Datum) : Option Wertung :=
   if Datum.lt tag vollstaendig then none else
-  abStichtag inkraft vollstaendig ((behoerdenfrist vollstaendig 1).rechtzeitig tag.toTag)
+  abStichtag inkraft vollstaendig (hoechstfrist vollstaendig 1 tag)
 
 /-- § 12h Abs 5 Satz 3: Entscheidung spätestens zwei Monate nach Vorlage der vollständigen Unterlagen.
 @key 20008552/p12h/abs5 -/
 def nachpruefungRechtzeitig (vollstaendig tag : Datum) : Option Wertung :=
   if Datum.lt tag vollstaendig then none else
-  abStichtag inkraft vollstaendig ((behoerdenfrist vollstaendig 2).rechtzeitig tag.toTag)
+  abStichtag inkraft vollstaendig (hoechstfrist vollstaendig 2 tag)
 
-/-- Vollständig am 2. März 2026: die Unterrichtung bis 2. April, die Entscheidung bis Montag, 4. Mai (der 2. Mai ist
-ein Samstag). -/
+/-- Vollständig am 2. März 2026: die Unterrichtung bis 2. April, der 2. Mai für die Entscheidung ist ein Samstag, am
+Montag, 4. Mai, ist offen, ob die Frist gewahrt ist. -/
 theorem nachpruefung_fristen :
     unterrichtungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some .ja ∧
-    unterrichtungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ = some .nein ∧
-    nachpruefungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ = some .ja ∧
+    unterrichtungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 8⟩ = some .nein ∧
+    nachpruefungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 5, 2⟩ = some .ja ∧
+    nachpruefungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ = some .offen ∧
     nachpruefungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 5, 5⟩ = some .nein ∧
     nachpruefungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none ∧
     unterrichtungRechtzeitig ⟨2024, 12, 2⟩ ⟨2025, 1, 2⟩ = none := by decide +kernel
@@ -196,47 +201,39 @@ zu geben. `none` vor der Zustellung.
 @key 20008552/p12h/abs6 -/
 def gelegenheitRechtzeitig (zustellung tag : Datum) : Option Wertung :=
   if Datum.lt tag zustellung then none else
-  abStichtag inkraft zustellung ((behoerdenfrist zustellung 1).rechtzeitig tag.toTag)
+  abStichtag inkraft zustellung (hoechstfrist zustellung 1 tag)
 
 example : gelegenheitRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some .ja ∧
-    gelegenheitRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ = some .nein ∧
+    gelegenheitRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 8⟩ = some .nein ∧
     gelegenheitRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none := by decide +kernel
-
-/-- § 12h Abs 7: Verstöße gegen die Berufspflichten sind unverzüglich bei der Herkunftsbehörde anzuzeigen.
-@key 20008552/p12h/abs7 -/
-def anzeigeAnHerkunftsstaat (pflichtverletzung : Wertung) : Wertung := pflichtverletzung
-
-/-- § 12h Abs 4: Vor Aufnahme kann nachgeprüft werden, um eine schwerwiegende Gesundheitsbeeinträchtigung durch
-mangelnde Qualifikation zu verhindern (Befugnis, keine Pflicht).
-@key 20008552/p12h/abs4 -/
-def nachpruefungMoeglich (gefahrDurchMangelndeQualifikation : Wertung) : Wertung := gefahrDurchMangelndeQualifikation
-
-example : anzeigeAnHerkunftsstaat .ja = .ja ∧ anzeigeAnHerkunftsstaat .nein = .nein ∧
-    nachpruefungMoeglich .offen = .offen ∧ nachpruefungMoeglich .ja = .ja := by decide
 
 /-! ## Bescheinigungen (§ 12a Abs 8, § 12h Abs 9) -/
 
-/-- § 12h Abs 9: Bescheinigung für Eingetragene, die hier rechtmäßig ausüben und denen die Berechtigung nicht, auch
-nicht vorübergehend, entzogen ist.
+/-- § 12h Abs 9: Bescheinigung zum Zweck der vorübergehenden Dienstleistung in einem anderen Staat, auf Antrag, für
+Eingetragene, die hier rechtmäßig ausüben und denen die Berechtigung nicht, auch nicht vorübergehend, entzogen ist.
 @key 20008552/p12h/abs9 -/
-def bescheinigung12h (eingetragen uebtRechtmaessigAus entzogen : Bool) : Bool :=
-  eingetragen && uebtRechtmaessigAus && !entzogen
+def bescheinigung12h (antrag zumZweckDerDienstleistung eingetragen uebtRechtmaessigAus entzogen : Bool) : Bool :=
+  antrag && zumZweckDerDienstleistung && eingetragen && uebtRechtmaessigAus && !entzogen
 
-/-- § 12a Abs 8 Satz 1: Bescheinigung für Staatsangehörige, die den Beruf in Österreich berufsmäßig rechtmäßig ausüben
-und den Qualifikationsnachweis besitzen. Für andere Personen ist offen, ob § 12a Abs 6 hier gilt.
+/-- § 12a Abs 8 Satz 1: Bescheinigung zum Zweck der Dienstleistung in einem anderen Staat, auf Antrag, für
+Staatsangehörige, die den Beruf in Österreich berufsmäßig rechtmäßig ausüben und den Qualifikationsnachweis besitzen.
+Für andere Personen ist offen, ob § 12a Abs 6 hier gilt.
 @key 20008552/p12a/abs8 -/
-def bescheinigung12a (staatsangehoerigEwrCh uebtRechtmaessigAus qualifikationsnachweis : Bool) : Wertung :=
-  if !(uebtRechtmaessigAus && qualifikationsnachweis) then .nein
+def bescheinigung12a (antrag zumZweckDerDienstleistung staatsangehoerigEwrCh uebtRechtmaessigAus
+    qualifikationsnachweis : Bool) : Wertung :=
+  if !(antrag && zumZweckDerDienstleistung && uebtRechtmaessigAus && qualifikationsnachweis) then .nein
   else if staatsangehoerigEwrCh then .ja else .offen
 
 /-- § 12a Abs 8 Satz 2: Erlischt die Berufsberechtigung, wird die Bescheinigung erforderlichenfalls eingezogen.
 @key 20008552/p12a/abs8 -/
 def einzuziehen (berechtigungErloschen erforderlich : Bool) : Bool := berechtigungErloschen && erforderlich
 
-example : bescheinigung12h true true false = true ∧ bescheinigung12h true true true = false ∧
-    bescheinigung12h false true false = false ∧ bescheinigung12h true false false = false ∧
-    bescheinigung12a true true true = .ja ∧ bescheinigung12a false true true = .offen ∧
-    bescheinigung12a true false true = .nein ∧ bescheinigung12a true true false = .nein ∧
+example : bescheinigung12h true true true true false = true ∧ bescheinigung12h true true true true true = false ∧
+    bescheinigung12h false true true true false = false ∧ bescheinigung12h true false true true false = false ∧
+    bescheinigung12h true true false true false = false ∧ bescheinigung12h true true true false false = false ∧
+    bescheinigung12a true true true true true = .ja ∧ bescheinigung12a true true false true true = .offen ∧
+    bescheinigung12a false true true true true = .nein ∧ bescheinigung12a true false true true true = .nein ∧
+    bescheinigung12a true true true false true = .nein ∧ bescheinigung12a true true true true false = .nein ∧
     einzuziehen true true = true ∧ einzuziehen true false = false ∧ einzuziehen false true = false := by decide
 
 /-! ## Lehre, Forschung und Fortbildung auf Zeit (§ 12j) -/
@@ -251,7 +248,8 @@ structure Gastlehre where
   lehreForschungFortbildung : Bool
   imRahmenAnerkannterAusbildungseinrichtung : Bool
 
-/-- § 12j Abs 1 Satz 1: Darf die Person den Beruf hier ohne Anerkennung und ohne Meldung nach § 12h ausüben?
+/-- § 12j Abs 1 Satz 1: Erlaubt § 12j die Ausübung ohne Anerkennung und ohne Meldung nach § 12h? `false` heißt nur,
+dass § 12j sie nicht trägt; andere Wege bleiben.
 @key 20008552/p12j/abs1 -/
 def gastlehreZulaessig (g : Gastlehre) : Bool :=
   g.qualifikationAusEwrCh && !g.berufssitzInOesterreich && g.berufssitzInEwrCh && g.voruebergehend &&

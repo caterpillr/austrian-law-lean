@@ -7,14 +7,16 @@ import AustrianLawLean.PsychG.Berufsliste
 Fassung: RIS, geltende Fassung am 27. Dezember 2026. BGBl. I Nr. 182/2013 (PlG 2013), Gesetzesnummer 20008552.
 Dokumentnummern: § 12a `NOR40261883`, § 12b `NOR40261884`, § 12c `NOR40261885`, § 12d `NOR40261886`, § 12e
 `NOR40261887`, § 12f `NOR40261888`, § 12g `NOR40261889`, § 12i `NOR40261891`; dazu § 12 `NOR40155198` und § 50
-`NOR40271123`. Die §§ 12h und 12j stehen in `PsychG.Dienstleistung`.
+`NOR40271123`, § 51 `NOR40261899`. Die §§ 12h und 12j stehen in `PsychG.Dienstleistung`.
 
 ## Geltungsbeginn
 
 Die §§ 12a bis 12j traten in der Fassung BGBl. I Nr. 49/2024 mit 1. Jänner 2025 in Kraft (§ 50 Abs 9). Die Funktionen
 mit einem Tag geben für frühere Tage `none`. Das Recht davor ist nicht gelesen. § 49a betrifft nur anhängige Verfahren
 nach den §§ 21a, 21b, 30a und 30b; eine Übergangsregel für Anerkennungsanträge, die am 1. Jänner 2025 anhängig waren,
-steht in den gelesenen §§ 48, 49a und 50 nicht. Für sie sagt das Modell nichts.
+steht in den gelesenen §§ 48, 49a und 50 nicht. Für sie sagt das Modell nichts. Nach § 51 traten das
+EWR-Psychologengesetz (BGBl. I Nr. 113/1999) und die EWR-Psychologenverordnung mit Ablauf des 31. Dezember 2024
+außer Kraft; beide sind nicht gelesen.
 
 ## Wortlaut (Auszug)
 
@@ -40,12 +42,15 @@ LVwG, Entscheidungstexte) und `"Psychologengesetz 2013"` (Vwgh, Rechtssätze): j
 
 ## Befunde
 
-* **Die Staatsangehörigkeit entscheidet nicht (`staatsangehoerigkeit_unerheblich`):** § 12a Abs 1 nennt Staatsangehörige
+* **Beim Nachweis entscheidet die Staatsangehörigkeit nicht (ausgewiesen):** § 12a Abs 1 nennt Staatsangehörige
   der EU, des EWR und der Schweiz, Abs 6 stellt alle anderen gleich.
 * **Drei Antritte zur Ausgleichsmaßnahme, vier zur Abschlussprüfung (`antritte_genau_drei`, `ein_antritt_weniger`):**
-  § 12e Abs 1 erlaubt zwei Wiederholungen, § 12 Abs 7 bei der Abschlussprüfung drei.
-* **Die Erfüllung der Ausgleichsmaßnahme berechtigt noch nicht (`ohne_eintragung_keine_berechtigung`):** Die
+  § 12e Abs 1 erlaubt höchstens zwei Wiederholungen, § 12 Abs 7 bei der Abschlussprüfung drei.
+* **Die Erfüllung der Ausgleichsmaßnahme berechtigt noch nicht (ausgewiesen):** Die
   Berechtigung entsteht erst mit der Eintragung in die Berufsliste (§ 12b Abs 6).
+* **Beim Einheitlichen Ansprechpartner kann die Entscheidungsfrist später beginnen (`ansprechpartner_offen`):**
+  § 12b Abs 3 rechnet ab dem Einlangen, Abs 4 verweist auf § 6 DLG, nach dessen Abs 4 Entscheidungsfristen später
+  beginnen. Wo beides auseinandergeht, ist das Ergebnis `offen`.
 * **Vertrauenswürdigkeit und Gesundheit: Nachweise höchstens drei Monate alt (`zeugnis_drei_monate`):** Bei
   Vorlage darf weder das ärztliche Zeugnis noch die Strafregisterbescheinigung älter sein.
 
@@ -63,15 +68,29 @@ LVwG, Entscheidungstexte) und `"Psychologengesetz 2013"` (Vwgh, Rechtssätze): j
 
 ## Annahmen
 
-Die Praxiszeiten gehen in vollen Monaten in Vollzeit ein (Teilzeit umgerechnet). Behördenfristen rechnet das Modell
-nach §§ 32 und 33 AVG (Verschiebung eines Endes an Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember). Beim
-Höchstalter von Nachweisen ist offen, ob ein rechnerisches Ende an einem freien Tag auf den nächsten Werktag rückt
-(*Lesart* und Gegenlesart).
+§ 6 Abs 4 Dienstleistungsgesetz ist in der Fassung des RIS-Dokuments NOR40202675 gelesen.
+
+Die Praxiszeiten gehen in vollen Monaten ein. Nach Abs 7 ist Teilzeit in Vollzeit umgerechnet; Abs 5 sagt zur Teilzeit
+nichts, dort ist sie `offen`. Bei Höchstfristen der Behörde und beim Höchstalter von Nachweisen ist offen, ob ein
+rechnerisches Ende an einem freien Tag auf den nächsten Werktag rückt (*Lesart* nach § 33 Abs 2 AVG und Gegenlesart).
+Die Frist des Antragstellers zur Fortsetzung (§ 12b Abs 5) rückt nach § 33 Abs 2 AVG. Ob die Entscheidungsfrist
+während einer Aussetzung läuft, sagt § 12b nicht.
 
 ## Nicht modelliert
 
 * Die Prüfung, ob eine Berufsqualifikation der Richtlinie 2005/36/EG entspricht und welches Niveau sie hat, das
-  Sachverständigengutachten und die Verhältnismäßigkeit (§ 12a Abs 4 Satz 1): Wertungen oder Eingaben.
+  Sachverständigengutachten: Wertungen oder Eingaben.
+* @nicht-modelliert 20008552/p12/abs1-4: Prüfungen und Nachweise der Ausbildung im Inland.
+* @nicht-modelliert 20008552/p12/abs5-6: Abschlussprüfung und Prüfungskommission.
+* @nicht-modelliert 20008552/p12/abs8-10: Öffentlichkeit, Zertifikat und Wechsel der Einrichtung.
+* @nicht-modelliert 20008552/p50/abs1-8: Vollziehung und Inkrafttreten anderer Bestimmungen.
+* @nicht-modelliert 20008552/p50/abs10: Inkrafttreten des § 43 Abs 2.
+* @nicht-modelliert 20008552/p12b/abs5/satz2: Fortsetzung auf Antrag; die Folge des Unterbleibens steht in `einzustellen`.
+* @nicht-modelliert 20008552/p12b/abs7/satz2: Unterrichtung und Antrag auf Überprüfung der Meldung.
+* @nicht-modelliert 20008552/p12b/abs7/satz3: Richtigstellung einer rechtswidrigen Meldung, ohne weitere Voraussetzung.
+* @nicht-modelliert 20008552/p12c/abs1/z2: Zusatzausbildung, „sofern dies fachlich erforderlich ist“: eine Wertung ohne weitere Folge.
+* @nicht-modelliert 20008552/p12d/abs1: Umschreibung der Eignungsprüfung.
+* @nicht-modelliert 20008552/p51/t1: Außerkrafttreten des früheren Rechts.
 * Strafen: § 47 Abs 4 nennt § 6 Abs 5, die §§ 20, 29 und 31 bis 39 und Verordnungen, nicht die §§ 12a bis 12j. Ob eine
   Verletzung der §§ 12g oder 12h sonst strafbar ist (etwa nach § 47 Abs 1), ist nicht modelliert (`PsychG.Strafen`).
 * @nicht-modelliert 20008552/p12b/abs2: Schriftlichkeit, elektronische Einbringung und beglaubigte Kopien: Form.
@@ -81,7 +100,7 @@ Höchstalter von Nachweisen ist offen, ob ein rechnerisches Ende an einem freien
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 12a bis 12g, 12i Psychologengesetz 2013 (Anerkennung ausländischer Qualifikationen) | `staatsangehoerigkeit_unerheblich`, `antritte_genau_drei`, `ohne_eintragung_keine_berechtigung`, `zeugnis_drei_monate`
+-- Modultabelle: §§ 12a bis 12g, 12i Psychologengesetz 2013 (Anerkennung ausländischer Qualifikationen) | `ansprechpartner_offen`, `antritte_genau_drei`, `einstellung_beispiele`, `zeugnis_drei_monate`
 
 namespace AustrianLawLean.PsychG.Anerkennung
 
@@ -89,7 +108,8 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.HebG.Pflichten (abStichtag)
 
-/-- § 50 Abs 9: Inkrafttreten der §§ 12a bis 12j (der Tag der Fassung BGBl. I Nr. 49/2024). -/
+/-- § 50 Abs 9: Inkrafttreten der §§ 12a bis 12j (der Tag der Fassung BGBl. I Nr. 49/2024).
+@key 20008552/p50/abs9 -/
 def inkraft : Datum := PsychG.Berufsliste.inkraft2025
 
 /-- Die Buchstaben des Art 11 der Richtlinie 2005/36/EG, die § 12a nennt. -/
@@ -102,8 +122,9 @@ inductive Nachweis where
   /-- Abs 1: Nachweis für den reglementierten Beruf, ausgestellt in der EU, im EWR oder in der Schweiz. -/
   | ewr
   /-- Abs 5: Drittlanddiplom. `berechtigt`: in einem Staat der EU, des EWR oder der Schweiz zur Ausübung berechtigt;
-  `monatePraxis`: dort bescheinigte rechtmäßige Ausübung in vollen Monaten. -/
-  | drittland (berechtigt : Bool) (monatePraxis : Nat)
+  `monatePraxis`: dort bescheinigte rechtmäßige Ausübung in vollen Monaten; `teilzeit`: ganz oder teilweise in
+  Teilzeit (Abs 5 sagt dazu nichts). -/
+  | drittland (berechtigt : Bool) (monatePraxis : Nat) (teilzeit : Bool)
   /-- Abs 7: Nachweis aus einem Staat, in dem der Beruf nicht reglementiert ist. `monatePraxis`: Ausübung dort in den
   zehn Jahren davor, in Monaten Vollzeit; `reglementierteAusbildung`: der Nachweis bestätigt eine reglementierte
   Ausbildung. -/
@@ -126,8 +147,8 @@ reglementierte Ausbildung. Ein gleichgestellter Nachweis mit Niveau a ist `offen
 def nachweisGilt (a : Antrag) : Wertung :=
   match a.nachweis with
   | .ewr => Wertung.ofBool (a.niveau != .a)
-  | .drittland berechtigt monate =>
-    if berechtigt && decide (36 ≤ monate) then (if a.niveau = .a then .offen else .ja) else .nein
+  | .drittland berechtigt monate teilzeit =>
+    if berechtigt && decide (36 ≤ monate) then (if teilzeit || a.niveau == .a then .offen else .ja) else .nein
   | .nichtReglementiert monate reglementiert =>
     if reglementiert || decide (12 ≤ monate) then (if a.niveau = .a then .offen else .ja) else .nein
 
@@ -136,7 +157,7 @@ def nachweisGilt (a : Antrag) : Wertung :=
 def nachweisGiltAm (stichtag : Datum) (a : Antrag) : Option Wertung :=
   abStichtag inkraft stichtag (nachweisGilt a)
 
-/-- § 12a Abs 6: Die Staatsangehörigkeit ändert nichts am Ergebnis. -/
+/-- § 12a Abs 6 (ausgewiesen): Die Staatsangehörigkeit ändert am Nachweis nichts. -/
 theorem staatsangehoerigkeit_unerheblich (n : Nachweis) (niv : Niveau) :
     nachweisGilt ⟨true, n, niv⟩ = nachweisGilt ⟨false, n, niv⟩ := rfl
 
@@ -147,14 +168,24 @@ example : nachweisGilt ⟨false, .ewr, .d⟩ = .ja ∧ nachweisGilt ⟨true, .ew
 und der 31. Dezember 2024. -/
 theorem nachweis_beispiele :
     nachweisGilt ⟨true, .ewr, .a⟩ = .nein ∧ nachweisGilt ⟨true, .ewr, .b⟩ = .ja ∧
-    nachweisGilt ⟨true, .drittland true 36, .d⟩ = .ja ∧ nachweisGilt ⟨true, .drittland true 35, .d⟩ = .nein ∧
-    nachweisGilt ⟨true, .drittland false 120, .d⟩ = .nein ∧ nachweisGilt ⟨true, .drittland true 36, .a⟩ = .offen ∧
+    nachweisGilt ⟨true, .drittland true 36 false, .d⟩ = .ja ∧ nachweisGilt ⟨true, .drittland true 35 false, .d⟩ = .nein ∧
+    nachweisGilt ⟨true, .drittland false 120 false, .d⟩ = .nein ∧ nachweisGilt ⟨true, .drittland true 36 false, .a⟩ = .offen ∧
+    nachweisGilt ⟨true, .drittland true 36 true, .d⟩ = .offen ∧
     nachweisGilt ⟨true, .nichtReglementiert 12 false, .c⟩ = .ja ∧
     nachweisGilt ⟨true, .nichtReglementiert 11 false, .c⟩ = .nein ∧
     nachweisGilt ⟨true, .nichtReglementiert 0 true, .c⟩ = .ja ∧
     nachweisGilt ⟨true, .nichtReglementiert 0 true, .a⟩ = .offen ∧
     nachweisGiltAm ⟨2025, 1, 1⟩ ⟨true, .ewr, .d⟩ = some .ja ∧
     nachweisGiltAm ⟨2024, 12, 31⟩ ⟨true, .ewr, .d⟩ = none := by decide
+
+/-- § 12a Abs 3: Ein Unterschied ist wesentlich, wenn Kenntnisse, Fertigkeiten und Kompetenzen eine wesentliche
+Voraussetzung der Berufsausübung sind und die Ausbildung darin inhaltlich wesentlich abweicht.
+@key 20008552/p12a/abs3 -/
+def wesentlicherUnterschied (wesentlicheVoraussetzung inhaltlichAbweichend : Wertung) : Wertung :=
+  Wertung.und wesentlicheVoraussetzung inhaltlichAbweichend
+
+example : wesentlicherUnterschied .ja .ja = .ja ∧ wesentlicherUnterschied .nein .ja = .nein ∧
+    wesentlicherUnterschied .ja .nein = .nein ∧ wesentlicherUnterschied .offen .ja = .offen := by decide
 
 /-- § 12a Abs 2 und 4: was für die Ausgleichsmaßnahme zählt. -/
 structure Vergleich where
@@ -167,30 +198,37 @@ structure Vergleich where
   /-- Abs 4: Berufspraxis oder lebenslanges Lernen, von einer einschlägigen Stelle formell anerkannt, gleicht den
   Unterschied ganz aus. -/
   ausgeglichen : Wertung
+  /-- Abs 4 Satz 1: Die Vorschreibung wahrt die Verhältnismäßigkeit. -/
+  verhaeltnismaessig : Wertung
 
 /-- § 12a Abs 2 und 4: Ist die Anerkennung an einen Anpassungslehrgang oder eine Eignungsprüfung zu knüpfen?
 @key 20008552/p12a/abs2/satz1
+@key 20008552/p12a/abs2/z1
+@key 20008552/p12a/abs2/z2
 @key 20008552/p12a/abs4 -/
 def massnahmeNoetig (v : Vergleich) : Wertung :=
   Wertung.und
     (Wertung.oder v.wesentlichAndereInhalte
       (Wertung.und (Wertung.ofBool v.taetigkeitenFehlenDort) v.abweichungDafuer))
-    (Wertung.nicht v.ausgeglichen)
+    (Wertung.und (Wertung.nicht v.ausgeglichen) v.verhaeltnismaessig)
 
 /-- Gleicht die anerkannte Praxis den Unterschied aus, entfällt die Maßnahme. -/
 theorem ausgeglichen_keine_massnahme (v : Vergleich) (h : v.ausgeglichen = .ja) : massnahmeNoetig v = .nein := by
   simp only [massnahmeNoetig, h]
   cases Wertung.oder v.wesentlichAndereInhalte
-      (Wertung.und (Wertung.ofBool v.taetigkeitenFehlenDort) v.abweichungDafuer) <;> rfl
+      (Wertung.und (Wertung.ofBool v.taetigkeitenFehlenDort) v.abweichungDafuer) <;>
+    cases v.verhaeltnismaessig <;> rfl
 
-example : massnahmeNoetig ⟨.ja, false, .nein, .nein⟩ = .ja ∧ massnahmeNoetig ⟨.nein, false, .ja, .nein⟩ = .nein ∧
-    massnahmeNoetig ⟨.nein, true, .ja, .nein⟩ = .ja ∧ massnahmeNoetig ⟨.nein, true, .nein, .nein⟩ = .nein ∧
-    massnahmeNoetig ⟨.ja, false, .nein, .ja⟩ = .nein ∧ massnahmeNoetig ⟨.ja, false, .nein, .offen⟩ = .offen ∧
-    massnahmeNoetig ⟨.offen, false, .nein, .nein⟩ = .offen := by decide
+example : massnahmeNoetig ⟨.ja, false, .nein, .nein, .ja⟩ = .ja ∧ massnahmeNoetig ⟨.nein, false, .ja, .nein, .ja⟩ = .nein ∧
+    massnahmeNoetig ⟨.nein, true, .ja, .nein, .ja⟩ = .ja ∧ massnahmeNoetig ⟨.nein, true, .nein, .nein, .ja⟩ = .nein ∧
+    massnahmeNoetig ⟨.ja, false, .nein, .ja, .ja⟩ = .nein ∧ massnahmeNoetig ⟨.ja, false, .nein, .offen, .ja⟩ = .offen ∧
+    massnahmeNoetig ⟨.offen, false, .nein, .nein, .ja⟩ = .offen ∧
+    massnahmeNoetig ⟨.ja, false, .nein, .nein, .nein⟩ = .nein ∧
+    massnahmeNoetig ⟨.ja, false, .nein, .nein, .offen⟩ = .offen := by decide
 
 /-- § 12a Abs 2 Satz 2: Wählt der Antragsteller zwischen Lehrgang und Prüfung? Bei Niveau c, d und e ja; sonst sagt
 der Text nichts (`none`).
-@key 20008552/p12a/abs2/satz2 -/
+@key 20008552/p12a/abs2/s1/satz1 -/
 def wahlrechtAntragsteller : Niveau → Option Bool
   | .c | .d | .e => some true
   | .a | .b => none
@@ -233,46 +271,70 @@ example : vollstaendig musterUnterlagen = true ∧ vollstaendig { musterUnterlag
     vollstaendig { musterUnterlagen with keineUntersagung := false } = false ∧
     vollstaendig { musterUnterlagen with wohnsitzOderZustellbevollmaechtigter := false } = false := by decide
 
-/-- Ende einer Frist von `monate` Monaten ab `beginn` im Verfahren vor dem Bundesminister (§§ 32, 33 AVG). -/
+/-- Ende einer Frist von `monate` Monaten ab `beginn` mit der Verschiebung nach §§ 32, 33 AVG. -/
 def behoerdenfrist (beginn : Datum) (monate : Nat) : Fristende.Ende :=
   Fristende.Regel.avg33.ende Fristende.argKalender (beginn.plusMonate monate).toTag
+
+/-- Höchstfrist der Behörde: `ja` bis zum rechnerischen Ende, `nein` nach dem nach § 33 Abs 2 AVG verschobenen,
+dazwischen offen (*Lesart* und Gegenlesart). -/
+def hoechstfrist (beginn : Datum) (monate : Nat) (tag : Datum) : Wertung :=
+  Fristende.rechtzeitigMitOderOhneVerschiebung (beginn.plusMonate monate) tag
 
 /-- § 12b Abs 3 Satz 1: Empfangsbestätigung und Mitteilung fehlender Unterlagen binnen eines Monats ab `einlangen`.
 `none` vor dem 1. Jänner 2025 und vor dem Einlangen.
 @key 20008552/p12b/abs3/satz1 -/
 def bestaetigungRechtzeitig (einlangen tag : Datum) : Option Wertung :=
   if Datum.lt tag einlangen then none else
-  abStichtag inkraft einlangen ((behoerdenfrist einlangen 1).rechtzeitig tag.toTag)
+  abStichtag inkraft einlangen (hoechstfrist einlangen 1 tag)
 
 /-- § 12b Abs 3 Satz 2 und 3: Die Entscheidung hat binnen vier Monaten ab Einlangen der vollständigen Dokumente zu
-erfolgen; ein Verlangen beglaubigter Kopien (Abs 2) verschiebt diesen Beginn nicht. `none` vor dem 1. Jänner 2025 und
-vor dem Einlangen.
+erfolgen; ein Verlangen beglaubigter Kopien verschiebt diesen Beginn nicht. Wurde beim Einheitlichen Ansprechpartner
+eingebracht, ist `beginnNachDlg` der Tag, mit dem nach § 6 Abs 4 DLG (über § 12b Abs 4) die Frist beginnt; wo das
+Ergebnis davon abhängt, ist es `offen`. `ausgesetzt`: Das Verfahren wurde nach Abs 5 ausgesetzt; wie die Frist dann
+läuft, sagt § 12b nicht (`offen`). `none` vor dem 1. Jänner 2025 und vor dem Einlangen.
 @key 20008552/p12b/abs3/satz2
-@key 20008552/p12b/abs3/satz3 -/
-def entscheidungRechtzeitig (vollstaendigAm tag : Datum) : Option Wertung :=
+@key 20008552/p12b/abs3/satz3
+@key 20008552/p12b/abs4 -/
+def entscheidungRechtzeitig (vollstaendigAm : Datum) (ausgesetzt : Bool) (beginnNachDlg : Option Datum) (tag : Datum) :
+    Option Wertung :=
   if Datum.lt tag vollstaendigAm then none else
-  abStichtag inkraft vollstaendigAm ((behoerdenfrist vollstaendigAm 4).rechtzeitig tag.toTag)
+  let direkt := hoechstfrist vollstaendigAm 4 tag
+  let ergebnis := match beginnNachDlg with
+    | none => direkt
+    | some b =>
+      let spaeter := hoechstfrist (if Datum.lt vollstaendigAm b then b else vollstaendigAm) 4 tag
+      if direkt = spaeter then direkt else .offen
+  abStichtag inkraft vollstaendigAm (if ausgesetzt then .offen else ergebnis)
 
 /-- Grenzen: Vollständig am 2. Februar 2026, vier Monate bis Dienstag, 2. Juni; vollständig am 3. Jänner 2026 endet die
-Frist rechnerisch am Sonntag, 3. Mai, also am Montag, 4. Mai. -/
+Frist rechnerisch am Sonntag, 3. Mai. -/
 theorem fristen_beispiele :
-    entscheidungRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 6, 2⟩ = some .ja ∧
-    entscheidungRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 6, 3⟩ = some .nein ∧
-    entscheidungRechtzeitig ⟨2026, 1, 3⟩ ⟨2026, 5, 4⟩ = some .ja ∧
-    entscheidungRechtzeitig ⟨2026, 1, 3⟩ ⟨2026, 5, 5⟩ = some .nein ∧
+    entscheidungRechtzeitig ⟨2026, 2, 2⟩ false none ⟨2026, 6, 2⟩ = some .ja ∧
+    entscheidungRechtzeitig ⟨2026, 2, 2⟩ false none ⟨2026, 6, 3⟩ = some .nein ∧
+    entscheidungRechtzeitig ⟨2026, 2, 2⟩ true none ⟨2026, 6, 3⟩ = some .offen ∧
+    entscheidungRechtzeitig ⟨2026, 1, 3⟩ false none ⟨2026, 5, 3⟩ = some .ja ∧
+    entscheidungRechtzeitig ⟨2026, 1, 3⟩ false none ⟨2026, 5, 4⟩ = some .offen ∧
+    entscheidungRechtzeitig ⟨2026, 1, 3⟩ false none ⟨2026, 5, 5⟩ = some .nein ∧
     bestaetigungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some .ja ∧
-    bestaetigungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ = some .nein ∧
+    bestaetigungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 8⟩ = some .nein ∧
     bestaetigungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none ∧
-    entscheidungRechtzeitig ⟨2024, 12, 31⟩ ⟨2025, 1, 2⟩ = none := by decide +kernel
+    entscheidungRechtzeitig ⟨2024, 12, 31⟩ false none ⟨2025, 1, 2⟩ = none := by decide +kernel
 
-/-- § 12b Abs 5 Satz 1: Aussetzung bis zum Nachholen ist zu beantragen, wenn wesentliche Unterschiede Ausgleichsmaßnahmen
-erfordern.
+/-- Vollständig am 2. Februar 2026 beim Einheitlichen Ansprechpartner, Beginn nach § 6 Abs 4 DLG am 5. Februar: Am
+3. Juni ist offen, ob die Frist um ist; nach dem 5. Juni ist sie es nach beiden Lesarten. -/
+theorem ansprechpartner_offen :
+    entscheidungRechtzeitig ⟨2026, 2, 2⟩ false (some ⟨2026, 2, 5⟩) ⟨2026, 6, 2⟩ = some .ja ∧
+    entscheidungRechtzeitig ⟨2026, 2, 2⟩ false (some ⟨2026, 2, 5⟩) ⟨2026, 6, 3⟩ = some .offen ∧
+    entscheidungRechtzeitig ⟨2026, 2, 2⟩ false (some ⟨2026, 2, 5⟩) ⟨2026, 6, 8⟩ = some .nein := by decide +kernel
+
+/-- § 12b Abs 5 Satz 1: Erfordern wesentliche Unterschiede Ausgleichsmaßnahmen, ist der Antragsteller berechtigt, die
+Aussetzung zu beantragen.
 @key 20008552/p12b/abs5/satz1 -/
 def aussetzungBeantragbar (v : Vergleich) : Wertung := massnahmeNoetig v
 
 /-- § 12b Abs 5 Satz 3: War das Verfahren länger als sechs Monate ausgesetzt, sind beim Antrag auf Fortsetzung neue
 Nachweise zur Gesundheit und Vertrauenswürdigkeit (Z 3, 4) vorzulegen und bei Änderungen die zur Staatsangehörigkeit
-und zur Untersagung (Z 1, 5). Sechs Monate sind Zeitablauf und werden nicht verschoben (*Lesart*; Gegenlesart: § 33
+und zur Untersagung (Z 1, 5), jeweils zusätzlich zu den ergänzenden Qualifikationsnachweisen. Sechs Monate sind Zeitablauf und werden nicht verschoben (*Lesart*; Gegenlesart: § 33
 Abs 2 AVG). `none` bei unmöglicher Reihenfolge.
 @key 20008552/p12b/abs5/satz3 -/
 def neueNachweiseNoetig (ausgesetztAm fortsetzungAm : Datum) : Option Bool :=
@@ -282,15 +344,16 @@ def neueNachweiseNoetig (ausgesetztAm fortsetzungAm : Datum) : Option Bool :=
 /-- § 12b Abs 5 Satz 3 Z 1 und 2: die neuen Nachweise. `gesundheitUndVertrauen` nach Z 1 immer, `aktualisiert` nach
 Z 2 nur bei Änderungen.
 @key 20008552/p12b/abs5/satz3 -/
-def fortsetzungVollstaendig (lang geaendert gesundheitUndVertrauen aktualisiert : Bool) : Bool :=
-  !lang || (gesundheitUndVertrauen && (!geaendert || aktualisiert))
+def fortsetzungVollstaendig (lang geaendert ergaenzendeNachweise gesundheitUndVertrauen aktualisiert : Bool) : Bool :=
+  !lang || (ergaenzendeNachweise && gesundheitUndVertrauen && (!geaendert || aktualisiert))
 
 example : neueNachweiseNoetig ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ = some false ∧
     neueNachweiseNoetig ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ = some true ∧
     neueNachweiseNoetig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none ∧
-    fortsetzungVollstaendig true false true false = true ∧ fortsetzungVollstaendig true true true false = false ∧
-    fortsetzungVollstaendig true true true true = true ∧ fortsetzungVollstaendig true false false false = false ∧
-    fortsetzungVollstaendig false true false false = true := by decide +kernel
+    fortsetzungVollstaendig true false true true false = true ∧ fortsetzungVollstaendig true true true true false = false ∧
+    fortsetzungVollstaendig true true true true true = true ∧ fortsetzungVollstaendig true false true false false = false ∧
+    fortsetzungVollstaendig false true true false false = true ∧
+    fortsetzungVollstaendig true false false true false = false := by decide +kernel
 
 /-- § 12b Abs 5 Satz 4: Zwei Jahre ab Einbringung des Aussetzungsantrags; der Antrag auf Fortsetzung ist eine
 Handlung, sein Ende rückt nach § 33 Abs 2 AVG. -/
@@ -299,7 +362,7 @@ def fortsetzungsfrist (aussetzungsantrag : Datum) : Fristende.Ende := behoerdenf
 /-- § 12b Abs 5 Satz 4: Ist das Verfahren am Tag `tag` formlos einzustellen? Ein Fortsetzungsantrag bis zum Fristende
 verhindert das. `none` vor dem 1. Jänner 2025 und wenn der Fortsetzungsantrag oder der Tag `tag` vor dem
 Aussetzungsantrag liegt.
-@key 20008552/p12b/abs5/satz4 -/
+@key 20008552/p12b/abs5/s1/satz2 -/
 def einzustellen (aussetzungsantrag : Datum) (fortsetzungsantrag : Option Datum) (tag : Datum) : Option Wertung :=
   if Datum.lt tag aussetzungsantrag then none else
   match fortsetzungsantrag with
@@ -322,34 +385,33 @@ theorem einstellung_beispiele :
     einzustellen ⟨2024, 3, 2⟩ none ⟨2029, 1, 1⟩ = none ∧
     einzustellen ⟨2026, 3, 2⟩ none ⟨2026, 3, 1⟩ = none := by decide +kernel
 
-/-- § 12b Abs 6: Die Berechtigung entsteht erst mit der Eintragung in die Berufsliste, nicht schon mit der erfüllten
-Ausgleichsmaßnahme.
+/-- § 12b Abs 6: Die Berechtigung entsteht erst mit der Eintragung in die Berufsliste. Vorausgesetzt ist die
+Anerkennung, und eine vorgeschriebene Ausgleichsmaßnahme muss nachgewiesen sein.
 @key 20008552/p12b/abs6 -/
-def berechtigtNachAnerkennung (massnahmeErfuellt eingetragen : Bool) : Bool := massnahmeErfuellt && eingetragen
+def berechtigtNachAnerkennung (anerkannt massnahmeVorgeschrieben massnahmeErfuellt eingetragen : Bool) : Bool :=
+  anerkannt && (!massnahmeVorgeschrieben || massnahmeErfuellt) && eingetragen
 
-/-- Ohne Eintragung besteht keine Berechtigung. -/
-theorem ohne_eintragung_keine_berechtigung (m : Bool) : berechtigtNachAnerkennung m false = false := by
-  cases m <;> rfl
+/-- Ohne Eintragung besteht keine Berechtigung (ausgewiesen). -/
+theorem ohne_eintragung_keine_berechtigung (a v m : Bool) : berechtigtNachAnerkennung a v m false = false := by
+  simp [berechtigtNachAnerkennung]
 
-example : berechtigtNachAnerkennung true true = true ∧ berechtigtNachAnerkennung false true = false := by decide
+example : berechtigtNachAnerkennung true true true true = true ∧ berechtigtNachAnerkennung true false false true = true ∧
+    berechtigtNachAnerkennung true true false true = false ∧ berechtigtNachAnerkennung false false true true = false := by
+  decide
 
 /-- § 12b Abs 7 Satz 1: Wurden gefälschte Nachweise verwendet, ist binnen drei Tagen nach der rechtskräftigen
-Entscheidung des ordentlichen Gerichts über das IMI zu informieren (§ 33 Abs 2 AVG).
+Entscheidung des ordentlichen Gerichts über das IMI zu informieren (Höchstfrist der Behörde).
 @key 20008552/p12b/abs7/satz1 -/
 def imiMeldungRechtzeitig (rechtskraft tag : Datum) : Option Wertung :=
   if Datum.lt tag rechtskraft then none else
   abStichtag inkraft rechtskraft
-    ((Fristende.Regel.avg33.ende Fristende.argKalender (rechtskraft.plusTage 3).toTag).rechtzeitig tag.toTag)
+    (Fristende.rechtzeitigMitOderOhneVerschiebung (rechtskraft.plusTage 3) tag)
 
-/-- § 12b Abs 7 Satz 3: Wird die Meldung als rechtswidrig festgestellt, ist sie richtigzustellen oder zurückzuziehen.
-@key 20008552/p12b/abs7/satz3 -/
-def meldungZuKorrigieren (rechtswidrigFestgestellt : Bool) : Bool := rechtswidrigFestgestellt
-
-/-- Rechtskraft am Mittwoch, 1. April 2026: der dritte Tag ist Samstag, 4. April; Ostermontag, 6. April, ist frei. -/
-example : imiMeldungRechtzeitig ⟨2026, 4, 1⟩ ⟨2026, 4, 7⟩ = some .ja ∧
+/-- Rechtskraft am Mittwoch, 1. April 2026: Der dritte Tag ist Samstag, 4. April; der Ostermontag, 6. April, ist frei. -/
+example : imiMeldungRechtzeitig ⟨2026, 4, 1⟩ ⟨2026, 4, 4⟩ = some .ja ∧
+    imiMeldungRechtzeitig ⟨2026, 4, 1⟩ ⟨2026, 4, 7⟩ = some .offen ∧
     imiMeldungRechtzeitig ⟨2026, 4, 1⟩ ⟨2026, 4, 8⟩ = some .nein ∧
-    imiMeldungRechtzeitig ⟨2026, 4, 1⟩ ⟨2026, 3, 31⟩ = none ∧
-    meldungZuKorrigieren true = true ∧ meldungZuKorrigieren false = false := by decide +kernel
+    imiMeldungRechtzeitig ⟨2026, 4, 1⟩ ⟨2026, 3, 31⟩ = none := by decide +kernel
 
 /-! ## Anpassungslehrgang und Eignungsprüfung (§§ 12c bis 12e) -/
 
@@ -368,11 +430,6 @@ def taetigkeitImLehrgangErlaubt (unmittelbarerZusammenhang : Wertung) (unselbsta
     Wertung :=
   Wertung.und unmittelbarerZusammenhang (Wertung.ofBool (unselbstaendig && unterAnleitung))
 
-/-- § 12c Abs 1 Z 2: Die Zusatzausbildung an einer Ausbildungseinrichtung tritt dazu, wenn sie fachlich erforderlich
-ist.
-@key 20008552/p12c/abs1 -/
-def zusatzausbildungNoetig (fachlichErforderlich : Wertung) : Wertung := fachlichErforderlich
-
 /-- § 12c Abs 3 Satz 2: Aufzeichnungen über die Tätigkeiten, abgezeichnet mit Kurzbeurteilung.
 @key 20008552/p12c/abs3/satz2 -/
 def aufzeichnungenOrdentlich (gefuehrt abgezeichnetMitKurzbeurteilung : Bool) : Bool :=
@@ -382,12 +439,10 @@ example : zustimmungZuErteilen .ja .ja = .ja ∧ zustimmungZuErteilen .ja .nein 
     zustimmungZuErteilen .offen .ja = .offen ∧
     taetigkeitImLehrgangErlaubt .ja true true = .ja ∧ taetigkeitImLehrgangErlaubt .ja false true = .nein ∧
     taetigkeitImLehrgangErlaubt .ja true false = .nein ∧ taetigkeitImLehrgangErlaubt .nein true true = .nein ∧
-    zusatzausbildungNoetig .ja = .ja ∧ zusatzausbildungNoetig .offen = .offen ∧
     aufzeichnungenOrdentlich true true = true ∧ aufzeichnungenOrdentlich true false = false := by decide
 
 /-- § 12d Abs 2: Ein Sachgebiet wird geprüft, wenn die eigene Ausbildung es nicht abdeckt (Z 1) und seine Kenntnis
 Voraussetzung der Berufsausübung ist (Z 2).
-@key 20008552/p12d/abs1
 @key 20008552/p12d/abs2 -/
 def sachgebietZuPruefen (nichtAbgedeckt voraussetzungDerAusuebung : Wertung) : Wertung :=
   Wertung.und nichtAbgedeckt voraussetzungDerAusuebung
@@ -403,8 +458,8 @@ inductive Beurteilung where
   deriving DecidableEq, Repr
 
 /-- § 12e Abs 1 Satz 2: Nach `fehlversuche` nicht bestandenen Antritten ist ein weiterer zulässig, solange höchstens
-zwei Wiederholungen entstehen.
-@key 20008552/p12e/abs1/satz2 -/
+zwei Wiederholungen entstehen („höchstens zweimal“).
+@key 20008552/p12e/abs1/s1/satz2 -/
 def weitererAntrittZulaessig (fehlversuche : Nat) : Bool := decide (fehlversuche ≤ 2)
 
 /-- Zur Ausgleichsmaßnahme gibt es genau drei Antritte. -/
@@ -499,8 +554,10 @@ structure Teilzugang where
   /-- Z 3: zwingende Gründe des Allgemeininteresses stehen entgegen. -/
   zwingendeGruendeDagegen : Wertung
 
-/-- § 12g Abs 1: Ist der partielle Zugang zu gewähren?
-@key 20008552/p12g/abs1 -/
+/-- § 12g Abs 1: Ist der partielle Zugang zu gewähren? Nach Abs 2 sind die §§ 12a bis 12f anzuwenden; die
+Funktionen dieses Moduls gelten dafür ebenso.
+@key 20008552/p12g/abs1
+@key 20008552/p12g/abs2 -/
 def teilzugangZuGewaehren (t : Teilzugang) : Wertung :=
   Wertung.und (Wertung.ofBool t.teilqualifikationUneingeschraenkt)
     (Wertung.und t.ausgleichWieVollausbildung
