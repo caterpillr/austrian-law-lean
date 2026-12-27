@@ -199,3 +199,8 @@ Vorschlag: als Lesart benennen (Strafbarkeit nach § 162 Abs 2 Z 14 und Begründ
 | Bgld/Vbg K3 | behoben: Eingabe Schonzeitbeginn, Listen „Nicht modelliert“, unmögliche Eingaben (`unmoeglich`, Monat, Meldung vor Abschuss) |
 | Bgld/Vbg K4 | behoben |
 | Prüfblatt | §§ 82 (NÖ), 42, 47 bis 55, 57 (OÖ) und Rechtsprechungszeilen berichtigt |
+
+## Nach dem Review ergänzt
+
+Die Funktionen ohne Datum haben je eine Form `…Am` mit Stichtag bekommen, die vor dem Beginn der gerechneten Fassung `none`
+liefert, samt einem Grenzbeispiel je Modul. Diese Ergänzung wurde nicht unabhängig geprüft.

@@ -57,9 +57,8 @@ der gelesenen entscheidet die Verschiebung der Fristen des § 81.
 ## Geltungsbeginn
 
 Gerechnet wird die am Abfragetag geltende Fassung; die jüngsten verwendeten Fassungen (§§ 83 und 135) gelten seit 3. Februar 2026.
-`vorlageRechtzeitig`, `verfuegung` und `listeRechtzeitig` geben für frühere Tage `none`; die übrigen Funktionen haben kein Datum,
-für sie prüft der Aufrufer, dass der Fall nach diesem Tag liegt.
-
+`vorlageRechtzeitig`, `verfuegung`, `listeRechtzeitig` und die Formen `…Am` geben für frühere Tage `none`. Die Funktionen ohne
+Tag geben nur die Regel dieser Fassung wieder.
 
 ## Nicht modelliert
 
@@ -320,5 +319,45 @@ example :
     abschussVerstoss none 1 0 false = .ohneVerfuegung ∧ abschussVerstoss none 1 1 false = .keiner ∧
     abschussVerstoss none 1 0 true = .ohneVerfuegung := by
   decide
+
+/-! ## Antwort für einen bestimmten Tag
+
+Die Funktionen oben geben die Regel der gerechneten Fassung wieder. Für einen Fall nimmt man die Form `…Am`. -/
+
+/-- Ein Ergebnis gilt nur ab `geltungAb`; für frühere Tage `none`. -/
+def amStichtag {α : Type} (stichtag : Datum) (x : α) : Option α :=
+  if Datum.le geltungAb stichtag then some x else none
+
+/-- `planPflicht` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def planPflichtAm (stichtag : Datum) (w : Wild) (jahr : Nat) (imWildgehege : Bool) : Option Bool :=
+  amStichtag stichtag (planPflicht w jahr imWildgehege)
+
+/-- `verfuegungNoetig` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def verfuegungNoetigAm (stichtag : Datum) (w : Wild) (imWildgehege : Bool) : Option Bool :=
+  amStichtag stichtag (verfuegungNoetig w imWildgehege)
+
+/-- `ueberschreitungErlaubt` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def ueberschreitungErlaubtAm (stichtag : Datum) (s : Mehrstueck) : Option Bool :=
+  amStichtag stichtag (ueberschreitungErlaubt s)
+
+/-- `klassenTauschErlaubt` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def klassenTauschErlaubtAm (stichtag : Datum) (trophaeentraeger zielIstJuengste verfuegungAbs6 ausserKraft82 : Bool) : Option Bool :=
+  amStichtag stichtag (klassenTauschErlaubt trophaeentraeger zielIstJuengste verfuegungAbs6 ausserKraft82)
+
+/-- `notabschussErlaubt` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def notabschussErlaubtAm (stichtag : Datum) (verletztUndQualen krankOderSeuche : Bool) : Option Bool :=
+  amStichtag stichtag (notabschussErlaubt verletztUndQualen krankOderSeuche)
+
+/-- `tierarztBestaetigungNoetig` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def tierarztBestaetigungNoetigAm (stichtag : Datum) (wegenVerletzung : Bool) : Option Bool :=
+  amStichtag stichtag (tierarztBestaetigungNoetig wegenVerletzung)
+
+/-- `abschussVerstoss` für den Tag `stichtag`; `none` vor `geltungAb`. -/
+def abschussVerstossAm (stichtag : Datum) (verfuegt : Option Nat) (erlegt gedeckt : Nat) (begruendet : Bool) : Option Verstoss :=
+  amStichtag stichtag (abschussVerstoss verfuegt erlegt gedeckt begruendet)
+
+/-- Letzter Tag davor und erster Tag der gerechneten Fassung. -/
+theorem stichtag_grenze :
+    notabschussErlaubtAm ⟨2026, 2, 2⟩ true false = none ∧ notabschussErlaubtAm ⟨2026, 2, 3⟩ true false = some true := by decide
 
 end AustrianLawLean.NOeJagdG.Abschuss
