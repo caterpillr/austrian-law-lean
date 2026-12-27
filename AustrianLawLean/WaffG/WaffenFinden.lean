@@ -240,7 +240,7 @@ theorem waffg_deaktiviert :
     deaktiviert true true = true ∧ deaktiviert true false = false ∧ deaktiviert false true = false ∧
     darfKennzeichnen false true false true false = true ∧ darfKennzeichnen false true false false true = true ∧ darfKennzeichnen false true false false false = false ∧ darfKennzeichnen false false true true true = false ∧
     darfKennzeichnen true true true false true = true ∧ darfKennzeichnen true true true true false = false ∧ darfKennzeichnen true true false false true = false ∧ darfKennzeichnen true false true false true = false ∧
-    kennzeichnungRechtzeitigGemeldet ⟨2027, 3, 1⟩ ⟨2027, 4, 12⟩ = ja ∧ kennzeichnungRechtzeitigGemeldet ⟨2027, 3, 1⟩ ⟨2027, 4, 13⟩ = nein := by
+    kennzeichnungRechtzeitigGemeldet ⟨2027, 3, 2⟩ ⟨2027, 4, 13⟩ = ja ∧ kennzeichnungRechtzeitigGemeldet ⟨2027, 3, 2⟩ ⟨2027, 4, 14⟩ = nein := by
   decide +kernel
 
 end AustrianLawLean.WaffG.WaffenFinden
