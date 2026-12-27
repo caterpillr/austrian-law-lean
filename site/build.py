@@ -1971,7 +1971,7 @@ FRAGEN_GRUPPE = {
     "TirGemeindedienst": 2,  # AustrianLawLean/Fragen/TirGemeindedienst.lean
     "Todeserklaerung": 1,  # AustrianLawLean/Fragen/Todeserklaerung.lean
     "Gemeindevorstand": 7,  # AustrianLawLean/Fragen/Gemeindevorstand.lean
-    "GemeindeSitzung": 7, "Gemeindehaushalt": 7,  # AustrianLawLean/Fragen/GemeindeSitzung.lean (Landesrecht: Gemeindeorgane)
+    "GemeindeSitzung": 7, "Gemeindehaushalt": 7, "GemeindeHaushaltSbgTir": 7,  # AustrianLawLean/Fragen/GemeindeSitzung.lean (Landesrecht: Gemeindeorgane)
     "GemeindeVolksrechte": 7,  # AustrianLawLean/Fragen/GemeindeVolksrechte.lean (Landesrecht: Gemeindeorgane)
     "Verschollenheitsfristen": 1,  # AustrianLawLean/Fragen/Verschollenheitsfristen.lean
     "Verbraucherkauf, Fernabsatz und Gewährleistung": 4, "Erbrecht und Pflichtteil": 1, "Arbeitsrecht": 2,

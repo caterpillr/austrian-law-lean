@@ -2083,6 +2083,7 @@ import AustrianLawLean.Fragen.GemeindeBediensteteTirol
 import AustrianLawLean.Fragen.GemeindedienstUrlaubAufloesung
 import AustrianLawLean.Fragen.Gemeindegrundabgabe
 import AustrianLawLean.Fragen.Gemeindehaushalt
+import AustrianLawLean.Fragen.GemeindeHaushaltSbgTir
 import AustrianLawLean.Fragen.Gemeinderat
 import AustrianLawLean.Fragen.GemeindeSitzung
 import AustrianLawLean.Fragen.GemeindeVertragsbedienstete
@@ -4171,7 +4172,9 @@ import AustrianLawLean.SbgFischG.Eignung
 import AustrianLawLean.SbgFischG.Fischkarte
 import AustrianLawLean.SbgFwG.Kosten
 import AustrianLawLean.SbgFwG.Mitglieder
+import AustrianLawLean.SbgGO.Aufsicht
 import AustrianLawLean.SbgGO.Gemeinderat
+import AustrianLawLean.SbgGO.Haushalt
 import AustrianLawLean.SbgGO.Sitzung
 import AustrianLawLean.SbgGO.Volksrechte
 import AustrianLawLean.SbgGO.Vorstand
@@ -4974,7 +4977,9 @@ import AustrianLawLean.TirCampG.Verfahren
 import AustrianLawLean.TirFischG.Fischkarte
 import AustrianLawLean.TirFischG.Gastkarte
 import AustrianLawLean.TirFischG.Versagung
+import AustrianLawLean.TirGO.Aufsicht
 import AustrianLawLean.TirGO.Gemeinderat
+import AustrianLawLean.TirGO.Haushalt
 import AustrianLawLean.TirGO.Sitzung
 import AustrianLawLean.TirGO.Volksrechte
 import AustrianLawLean.TirGO.Vorstand
