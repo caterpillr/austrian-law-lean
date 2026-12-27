@@ -1,0 +1,223 @@
+import AustrianLawLean.NOeJagdG.Verbote
+
+/-!
+# Oö. Jagdgesetz 2024: Sachliche und örtliche Verbote, Fallen (§§ 56, 60, 61, 89)
+
+Fassung: RIS, Landesrecht Oberösterreich, Oö. Jagdgesetz 2024, Gesetzesnummer 20001285, abgefragt am 27. Dezember 2026:
+§ 56 (`LOO40024780`), § 57 (`LOO40024781`), § 60 (`LOO40024784`), § 61 (`LOO40024785`), § 89 (`LOO40024813`).
+
+Zitate:
+* **§ 56 Abs 1:** „Das Legen von Selbstschüssen und Schlingen und die Verwendung von Tellereisen (Tritteisen), Fangeisen (Abzugeisen) und
+  von tierquälerischen Fanggeräten ist verboten.“
+* **§ 56 Abs 4:** „mindestens einmal täglich zu überprüfen.“
+* **§ 60 Abs 1 Z 1:** „der Schrot- und Postenschuss - ausgenommen der Fangschuss - auf Schalenwild; das Verbot erfasst nicht den
+  Postenschuss auf Schwarzwild;“
+* **§ 60 Abs 1 Z 2:** „mit Patronen, bei denen die Auftreffenergie auf 100 m Entfernung weniger als 2.000 Joule, bei Rehwild weniger als
+  1.000 Joule beträgt;“
+* **§ 60 Abs 1 Z 5:** „als Nachtzeit gilt die Zeit von einer Stunde nach Sonnenuntergang bis eine Stunde vor Sonnenaufgang; das Verbot
+  erfasst nicht die Jagd auf Wild im Sinn des § 57, Wildgänse, Wildenten und Schnepfen sowie auf den Auer- und Birkhahn;“
+* **§ 60 Abs 1 Z 11:** „das Erlegen von Schalenwild bei Futterplätzen in einem Umkreis von 100 m rund um die Fütterung und in Ruhezonen
+  gemäß § 52;“
+* **§ 60 Abs 2:** „wenn diese 1. in den letzten drei Jahren durchgehend im Besitz einer gültigen Jagdkarte waren oder 2. einen vom Oö.
+  Landesjagdverband abzuhaltenden Ausbildungskurs betreffend die Handhabung von Waffen mit künstlichen Nachtzielhilfen besucht haben.“
+* **§ 61 Abs 4:** „spätestens drei Stunden vor Beginn der Bewegungsjagd das betroffene Gebiet an öffentlichen Wegen und Straßen durch
+  Hinweistafeln entsprechend kenntlich zu machen.“
+* **§ 89 Abs 5:** „Der Versuch ist strafbar.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Keine zitiert. Abgefragt am 27. Dezember 2026 (VwGH, Rechtssätze): ‚JagdG OÖ 2024 § 60‘ kein Treffer; ‚JagdG OÖ 2024‘ 11 Treffer
+(10 gelesen: §§ 9, 43, 45, 84), keiner zu den §§ 56, 60 oder 61. ‚JagdG OÖ 1964 § 61‘ 2 Treffer, beide zum Verfahren.
+
+## Befunde
+
+* **Schrot auf Schwarzwild (`posten_auf_schwarzwild`):** Der Postenschuss auf Schwarzwild ist frei, der Schrotschuss nicht.
+* **Nachtzielhilfen für Schwarzwild (`schwarzwild_nachtzielhilfe_ohne_seuche`):** Mit Jagdkarte, drei Jahren Besitz oder Kurs und
+  schriftlicher Zustimmung ist die Verwendung auch ohne festgestellten Ausbruch der Afrikanischen Schweinepest erlaubt.
+
+Die Verbote des § 60 Abs 1 sind ohne die Ausnahmen gerechnet, die ein Bescheid (§ 60 Abs 3; Verordnung oder Bescheid nach §§ 43 und
+44, Abs 4) zulassen kann, und das Nachtverbot ohne die Bewilligung für Rotwild (Abs 1 Z 5).
+
+## Geltungsbeginn
+
+Das Gesetz gilt seit 1. April 2024 (§ 91 Abs 1); für frühere Tage geben die Funktionen `none`.
+
+## Nicht modelliert
+
+* § 56 Abs 2, 3 und 5 (Ausnahmebewilligung, Aufstellungsorte, Verordnung), § 60 Abs 1 Z 3 (welche Waffen ‚nicht üblich‘ sind,
+  außer dem Magazin), Z 4, 6 bis 10, 13 bis 14, § 60 Abs 3 und 4 (Bewilligungen), § 61 Abs 2 und 3 (ruhende Jagd, Felder),
+  § 57 Abs 3 (Besitzer).
+* Welche Tiere Wild im Sinn des § 57 sind (Eingabe `beutegreiferOderSchwarzwild`), Verschulden, Strafbemessung, Verfall.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 56, 60, 61, 89 Oö. Jagdgesetz 2024: Nachtjagd, Schrot- und Kugelschuss auf Schalenwild, Fütterung 100 m, Fallen, Bewegungsjagd | `posten_auf_schwarzwild`, `schwarzwild_nachtzielhilfe_ohne_seuche`
+
+namespace AustrianLawLean.OoeJagdG.Verbote
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.NOeJagdG.Verbote (nachtzeitAb)
+
+/-- Inkrafttreten (§ 91 Abs 1). -/
+def geltungAb : Datum := ⟨2024, 4, 1⟩
+
+/-- Wird für den Tattag gerechnet? -/
+def modelliert (tattag : Datum) : Bool := Datum.le geltungAb tattag
+
+/-- Wildarten, soweit §§ 60 und 57 sie hier unterscheiden. -/
+inductive Wild where
+  | rehwild
+  /-- Anderes Schalenwild als Reh- und Schwarzwild. -/
+  | sonstSchalenwild
+  | schwarzwild
+  | fuchsSteinBaummarder
+  /-- Sonstiger Beutegreifer im Sinn des § 57. -/
+  | beutegreiferSonst
+  /-- Auer- und Birkhahn, Wildgänse, Wildenten, Schnepfen. -/
+  | federwildAusgenommen
+  | sonstiges
+  deriving DecidableEq, Repr
+
+/-- Schalenwild. -/
+def schalenwild : Wild → Bool
+  | .rehwild | .sonstSchalenwild | .schwarzwild => true
+  | _ => false
+
+/-- § 60 Abs 1 Z 5: Das Nachtjagdverbot erfasst diese Arten nicht (Wild des § 57, Federwild der Aufzählung). -/
+def nachtAusgenommen : Wild → Bool
+  | .schwarzwild | .fuchsSteinBaummarder | .beutegreiferSonst | .federwildAusgenommen => true
+  | _ => false
+
+/-- § 60 Abs 1 Z 5: Greift das Nachtjagdverbot? Eine Stunde nach Sonnenuntergang bis eine Stunde vor Sonnenaufgang; am
+    Grenzzeitpunkt offen. -/
+def nachtverbot (w : Wild) (seitUntergang bisAufgang : Nat) : Wertung :=
+  if nachtAusgenommen w then .nein else nachtzeitAb 60 seitUntergang bisAufgang
+
+/-- § 60 Abs 1 Z 1: Schrot (`posten := false`) oder Posten auf Schalenwild. -/
+def schrotVerbot (w : Wild) (posten fangschuss : Bool) : Bool :=
+  schalenwild w && !fangschuss && !(posten && w == .schwarzwild)
+
+/-- § 60 Abs 1 Z 2: Kugelschuss auf Schalenwild mit Randfeuer oder zu wenig Energie auf 100 m. -/
+def kugelVerbot (w : Wild) (randfeuer fangschuss : Bool) (e100Joule : Nat) : Bool :=
+  schalenwild w && !fangschuss && (randfeuer || decide (e100Joule < (if w == .rehwild then 1000 else 2000)))
+
+/-- § 60 Abs 1 Z 3: Halbautomatische Waffe mit Magazin für mehr als zwei Patronen; nur gegenüber den Wildarten des § 43 Abs 5. -/
+def halbautomatVerboten (artDes43Abs5 : Bool) (magazin : Nat) : Bool := artDes43Abs5 && decide (2 < magazin)
+
+/-- Wer eine Nachtzielhilfe verwenden will (§ 60 Abs 2). -/
+structure Schuetze where
+  /-- Gültige Jagdkarte. -/
+  jagdkarte : Bool
+  /-- Vollendete Jahre durchgehenden Besitzes. -/
+  jahreDurchgehend : Nat
+  /-- Ausbildungskurs des Oö. Landesjagdverbandes. -/
+  kurs : Bool
+  /-- Schriftliche Zustimmung des Jagdausübungsberechtigten bzw. Jagdleiters. -/
+  zustimmung : Bool
+
+/-- § 60 Abs 2: Voraussetzungen der Person. -/
+def nachtzielhilfePerson (p : Schuetze) : Bool :=
+  p.jagdkarte && (decide (3 ≤ p.jahreDurchgehend) || p.kurs) && p.zustimmung
+
+/-- § 60 Abs 1 Z 3 und Z 5, Abs 2: Ist eine Waffe mit künstlicher Nachtzielhilfe erlaubt? Bei Schwarzwild bei festgestelltem
+    Ausbruch der Afrikanischen Schweinepest oder nach Abs 2; bei Füchsen und Stein- und Baummardern im Jänner und Februar; sonst nur
+    mit Bewilligung nach Z 5. -/
+def nachtzielhilfeErlaubt (w : Wild) (monat : Nat) (aspAusbruch bewilligungZ5 : Bool) (p : Schuetze) : Bool :=
+  bewilligungZ5 || (w == .schwarzwild && (aspAusbruch || nachtzielhilfePerson p)) ||
+    (w == .fuchsSteinBaummarder && (monat == 1 || monat == 2))
+
+/-- § 60 Abs 1 Z 11: Schalenwild in 100 m um die Fütterung oder in einer Ruhezone. -/
+def futterplatzVerbot (w : Wild) (meter : Nat) (ruhezone : Bool) : Bool :=
+  schalenwild w && (decide (meter ≤ 100) || ruhezone)
+
+/-- § 60 Abs 1 Z 12: Jagd von Kraftfahrzeugen (auch stehenden) und sich bewegenden anderen Fahrzeugen aus. -/
+def fahrzeugVerbot (kraftfahrzeug anderesFahrzeugInBewegung : Bool) : Bool := kraftfahrzeug || anderesFahrzeugInBewegung
+
+/-- § 60 Abs 1 Z 15: Bleischrot (mindestens 1 % Blei) in oder bis 100 m um Feuchtgebiete: Verschießen verboten; das Mitführen ist
+    verboten, wenn nicht dargelegt werden kann, dass die Munition nur außerhalb verwendet wird. `meter` ist der Abstand, 0 darin. -/
+def bleischrotVerbot (bleiProzent meter : Nat) (verschiessen nurAusserhalbDargelegt : Bool) : Bool :=
+  decide (1 ≤ bleiProzent) && decide (meter ≤ 100) && (verschiessen || !nurAusserhalbDargelegt)
+
+/-- Fanggeräte nach § 56 Abs 1. -/
+inductive Geraet where
+  | selbstschuss
+  | schlinge
+  | tellereisen
+  | fangeisen
+  | tierquaelerisch
+  | lebendfangfalle
+  deriving DecidableEq, Repr
+
+/-- § 56 Abs 1 und 2: Ist das Gerät verboten? `bewilligt` ist die Ausnahme der Landesregierung nach Abs 2 (nur Fangeisen und
+    Schlingen), `ausnahme4344` eine Ausnahme in einem Bescheid oder einer Verordnung nach §§ 43 und 44 (Abs 1 Satz 2). -/
+def fangVerboten (g : Geraet) (bewilligt ausnahme4344 : Bool) : Bool :=
+  match g with
+  | .selbstschuss | .tellereisen | .tierquaelerisch => !ausnahme4344
+  | .schlinge | .fangeisen => !(bewilligt || ausnahme4344)
+  | .lebendfangfalle => false
+
+/-- § 56 Abs 4: Tägliche Kontrolle vor Ort; sie entfällt, wenn ein elektronisches System die Funktion nachweislich gewährleistet. -/
+def taeglicheKontrolleNoetig (elektronischGewaehrleistet : Bool) : Bool := !elektronischGewaehrleistet
+
+/-- § 61 Abs 4: Wurde das Gebiet spätestens drei Stunden vor Beginn der Bewegungsjagd kenntlich gemacht? -/
+def warnungRechtzeitig (stundenVorher : Nat) : Bool := decide (3 ≤ stundenVorher)
+
+/-- § 89 Abs 2: Geldstrafe bis 20 000 Euro (Z 16 und 19), Ersatzfreiheitsstrafe bis zwei Wochen. -/
+def strafrahmen : Nat × Nat := (20000, 14)
+
+/-- § 60 Abs 1 Z 1: Posten auf Schwarzwild erlaubt das Verbot nicht zu, Schrot schon. -/
+theorem posten_auf_schwarzwild :
+    schrotVerbot .schwarzwild true false = false ∧ schrotVerbot .schwarzwild false false = true ∧
+    schrotVerbot .rehwild true false = true := by
+  decide
+
+/-- § 60 Abs 2: Ohne Seuchenfall genügen für Schwarzwild die Voraussetzungen der Person. -/
+theorem schwarzwild_nachtzielhilfe_ohne_seuche (m : Nat) (p : Schuetze) (h : nachtzielhilfePerson p = true) :
+    nachtzielhilfeErlaubt .schwarzwild m false false p = true := by
+  simp [nachtzielhilfeErlaubt, h]
+
+/-- § 60 Abs 1 Z 2: Ein Fangschuss unterliegt nicht den Energiegrenzen. -/
+theorem fangschuss_ohne_energiegrenze (w : Wild) (r : Bool) (e : Nat) : kugelVerbot w r true e = false := by
+  simp [kugelVerbot]
+
+/-- § 60 Abs 1 Z 5: Für die ausgenommenen Arten greift das Nachtverbot nicht. -/
+theorem ausgenommene_ohne_nachtverbot (w : Wild) (h : nachtAusgenommen w = true) (a b : Nat) : nachtverbot w a b = .nein := by
+  simp [nachtverbot, h]
+
+/-- Grenzfälle. -/
+example :
+    nachtverbot .rehwild 59 500 = .nein ∧ nachtverbot .rehwild 60 500 = .offen ∧ nachtverbot .rehwild 61 500 = .ja ∧
+    nachtverbot .schwarzwild 500 500 = .nein ∧ nachtverbot .federwildAusgenommen 500 500 = .nein ∧
+    kugelVerbot .rehwild false false 999 = true ∧ kugelVerbot .rehwild false false 1000 = false ∧
+    kugelVerbot .sonstSchalenwild false false 1999 = true ∧ kugelVerbot .sonstSchalenwild false false 2000 = false ∧
+    kugelVerbot .rehwild true false 5000 = true ∧ kugelVerbot .sonstiges true false 0 = false ∧
+    halbautomatVerboten true 2 = false ∧ halbautomatVerboten true 3 = true ∧ halbautomatVerboten false 9 = false ∧
+    futterplatzVerbot .rehwild 100 false = true ∧ futterplatzVerbot .rehwild 101 false = false ∧
+    futterplatzVerbot .rehwild 500 true = true ∧ futterplatzVerbot .sonstiges 0 true = false := by
+  decide
+
+/-- Nachtzielhilfen, Fahrzeuge, Bleischrot, Fallen. -/
+example :
+    nachtzielhilfePerson ⟨true, 3, false, true⟩ = true ∧ nachtzielhilfePerson ⟨true, 2, false, true⟩ = false ∧
+    nachtzielhilfePerson ⟨true, 0, true, true⟩ = true ∧ nachtzielhilfePerson ⟨true, 9, true, false⟩ = false ∧
+    nachtzielhilfePerson ⟨false, 9, true, true⟩ = false ∧
+    nachtzielhilfeErlaubt .fuchsSteinBaummarder 2 false false ⟨false, 0, false, false⟩ = true ∧
+    nachtzielhilfeErlaubt .fuchsSteinBaummarder 3 false false ⟨false, 0, false, false⟩ = false ∧
+    nachtzielhilfeErlaubt .rehwild 1 true false ⟨true, 9, true, true⟩ = false ∧
+    nachtzielhilfeErlaubt .rehwild 5 false true ⟨false, 0, false, false⟩ = true ∧
+    nachtzielhilfeErlaubt .schwarzwild 5 true false ⟨false, 0, false, false⟩ = true ∧
+    fahrzeugVerbot true false = true ∧ fahrzeugVerbot false true = true ∧ fahrzeugVerbot false false = false ∧
+    bleischrotVerbot 1 100 true true = true ∧ bleischrotVerbot 1 101 true false = false ∧ bleischrotVerbot 0 0 true false = false ∧
+    bleischrotVerbot 1 0 false true = false ∧ bleischrotVerbot 1 0 false false = true ∧
+    fangVerboten .tellereisen true false = true ∧ fangVerboten .tellereisen false true = false ∧ fangVerboten .schlinge false false = true ∧ fangVerboten .schlinge true false = false ∧
+    fangVerboten .fangeisen true false = false ∧ fangVerboten .lebendfangfalle false false = false ∧
+    taeglicheKontrolleNoetig false = true ∧ taeglicheKontrolleNoetig true = false ∧
+    warnungRechtzeitig 3 = true ∧ warnungRechtzeitig 2 = false ∧ strafrahmen = (20000, 14) ∧
+    modelliert ⟨2024, 4, 1⟩ = true ∧ modelliert ⟨2024, 3, 31⟩ = false := by
+  decide
+
+end AustrianLawLean.OoeJagdG.Verbote

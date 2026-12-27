@@ -1,0 +1,205 @@
+import AustrianLawLean.Grundlagen.Fristende
+
+/-!
+# Vorarlberger Jagdgesetz: Abschussplanung, Erfüllung, Meldung und Strafen (§§ 37 bis 40, 42, 68)
+
+Fassung: RIS, Landesrecht Vorarlberg, Gesetz über das Jagdwesen, Gesetzesnummer 20000567, abgefragt am 27. Dezember 2026:
+§ 37 (`LVB40007376`), § 38 (`LVB40045087`), § 39 (`LVB40045700`), § 40 (`LVB40045701`), § 42 (`LVB40041914`), § 68 (`LVB40045704`).
+
+Zitate:
+* **§ 37 Abs 1:** „Der Abschuß des Rot-, Reh-, Gams- und Steinwildes hat jedenfalls im Rahmen eines Abschußplanes zu erfolgen.“
+* **§ 38 Abs 4:** „Beim Rotwild ist von dem gemäß Abs. 1 festgesetzten Mindestabschuss auszugehen. Dieser darf um höchstens 5 v.H.
+  unterschritten werden.“
+* **§ 38 Abs 4:** „Die Behörde hat bis zum 30. April jedes zweiten Jahres“
+* **§ 39 Abs 1:** „Der Jagdnutzungsberechtigte hat den für sein Jagdgebiet festgesetzten Mindestabschuss bis zum Beginn der Schonzeit zu
+  erfüllen.“
+* **§ 40 Abs 1:** „Augenscheinlich krankes oder verletztes Wild, dessen Überleben nicht zu erwarten ist, darf ungeachtet der Schonzeit und
+  des Abschussplanes erlegt werden, wenn dies zur Beendigung seiner Qualen notwendig ist“
+* **§ 42 Abs 1:** „Die Abschussliste für das abgelaufene Jagdjahr ist bis spätestens 10. April der Behörde zu übermitteln.“
+* **§ 42 Abs 2:** „Jeder Abschuss von Wild, welcher dem Abschussplan unterliegt, ist innerhalb einer Woche der Behörde schriftlich zu
+  melden.“
+* **§ 68 Abs 1:** „Mit einer Geldstrafe bis zu 7.000 Euro ist von der Behörde zu bestrafen, wer“
+* **§ 68 Abs 2:** „Mit einer Geldstrafe bis zu 700 Euro ist von der Behörde zu bestrafen, wer“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+VwGH 7. 11. 2022, Ra 2022/03/0160 (ECLI:AT:VWGH:2022:RA2022030160.L01): »Ein Verschulden an der Nichterfüllung des bewilligten
+(vorgeschriebenen) Abschusses ist dann nicht gegeben, wenn die Erfüllung des Abschusses objektiv unmöglich ist.« Das Modell führt
+die objektive Unmöglichkeit als Eingabe (`nichterfuellungStrafbar`); ob sie vorliegt, ist eine jagdfachliche Frage.
+VwGH 24. 1. 2001, 97/03/0186 (ECLI:AT:VWGH:2001:1997030186.X01): Die Nichterfüllung ist ein Ungehorsamsdelikt.
+
+Abgefragt am 27. Dezember 2026 (VwGH, ‚JagdG Vlbg §38‘ 4 Treffer, ‚JagdG Vlbg 1988 §39‘ 6 Treffer).
+
+## Befunde
+
+* **Höchstens 5 % unter dem Rotwild-Mindestabschuss (`fuenf_prozent_grenze`):** Bei 100 Stück darf die Behörde 95 festlegen, 94 nicht;
+  bei 10 Stück nur 10.
+* **Vorzeigepflicht (`vorzeigen_maennlich_nur_einjaehrig_vor_august`):** Männliches Schalenwild über einem Jahr muss nur dann
+  vorgezeigt werden, wenn es einjähriges Rotwild ist, das vor dem 1. August erlegt wurde.
+
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* Ob ‚einjähriges Rotwild‘ in lit a ein Stück im zweiten Lebensjahr meint; das Modell nimmt `einjaehrigesRotwild` als Eingabe.
+* Ob die 5 % auf den Wert je Geschlecht und Altersklasse oder auf die Summe gehen; das Modell rechnet die Zahlen, die man ihm gibt.
+
+## Geltungsbeginn
+
+Gerechnet wird die seit 22. April 2026 geltende Fassung der §§ 39, 40 und 68; für frühere Tage `none`. Die Meldepflicht und
+Abschussliste (§ 42, seit 8. Dezember 2021) und die Planung (§ 38, seit 16. Juli 2025) rechnen von ihren Tagen an.
+
+## Nicht modelliert
+
+* § 38 Abs 1 bis 3, 5 bis 8 (Verordnungsverfahren, Mehrabschuss, Besprechungen), § 39 Abs 1a und 2 (Reihenfolge, Nachfrist), § 41 und
+  § 41a (Schadwild), § 42 Abs 3 bis 5 (Kontrollorgane), § 68 Abs 3 und 4 (Verfall und Entzug).
+* Verschulden, Strafbemessung, Verjährung; die Gebote und Verbote des § 27 stehen in einer Verordnung.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 37 bis 40, 42, 68 Vorarlberger Jagdgesetz: Abschussplan, 5 % beim Rotwild, Meldung binnen einer Woche, Vorzeigepflicht, Strafen | `fuenf_prozent_grenze`, `vorzeigen_maennlich_nur_einjaehrig_vor_august`
+
+namespace AustrianLawLean.VbgJagdG.Abschuss
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+
+/-- Ab wann die §§ 39, 40 und 68 gerechnet werden. -/
+def geltungAb : Datum := ⟨2026, 4, 22⟩
+
+/-- Ab wann § 42 gerechnet wird. -/
+def geltungAb42 : Datum := ⟨2021, 12, 8⟩
+
+/-- Ab wann § 38 gerechnet wird. -/
+def geltungAb38 : Datum := ⟨2025, 7, 16⟩
+
+/-- Wildarten in § 37. -/
+inductive Wild where
+  | rot
+  | reh
+  | gams
+  | stein
+  | sonstiges
+  deriving DecidableEq, Repr
+
+/-- § 37 Abs 1: Muss der Abschuss im Rahmen eines Abschussplanes erfolgen (außerhalb von Freizonen)? Für Rot-, Reh-, Gams- und
+    Steinwild jedenfalls, für sonstige Wildarten nur, wenn die Verordnung es festlegt (`perVerordnung`). -/
+def planNoetig (w : Wild) (inFreizone perVerordnung : Bool) : Bool :=
+  !inFreizone && (w != .sonstiges || perVerordnung)
+
+/-- § 38 Abs 4: Darf die Behörde beim Rotwild `neu` als Mindestabschuss festsetzen, wenn die Verordnung der Landesregierung
+    `vorgabe` vorsieht? Nicht mehr als 5 % darunter. -/
+def unterschreitungZulaessig (vorgabe neu : Nat) : Bool := decide (vorgabe * 95 ≤ neu * 100)
+
+/-- § 38 Abs 4: Erlass des Abschussplans bis 30. April. -/
+def planErlassRechtzeitig (jahr : Nat) (tag : Datum) : Option Wertung :=
+  if Datum.le geltungAb38 tag then some (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 4, 30⟩ tag) else none
+
+/-- § 39 Abs 1 und § 68 Abs 1 lit h: Ist die Nichterfüllung des Mindestabschusses strafbar? `objektivUnmoeglich` schließt das
+    Verschulden aus (VwGH Ra 2022/03/0160); ob der Jagdnutzungsberechtigte sonst entlastet ist, ist offen (Ungehorsamsdelikt,
+    § 5 Abs 1 VStG). -/
+def nichterfuellungStrafbar (mindest erlegt : Nat) (objektivUnmoeglich : Wertung) : Wertung :=
+  if decide (mindest ≤ erlegt) then .nein
+  else match objektivUnmoeglich with
+    | .ja => .nein
+    | _ => .offen
+
+/-- § 40 Abs 1: Hegeabschuss: augenscheinlich krankes oder verletztes Wild, dessen Überleben nicht zu erwarten ist, wenn es zur
+    Beendigung der Qualen notwendig ist; verwaistes Wild ebenso, außer Großraubwild. -/
+def hegeabschussErlaubt (krankOderVerletztOhneUeberleben notwendig verwaist grossraubwild : Bool) : Bool :=
+  (krankOderVerletztOhneUeberleben || (verwaist && !grossraubwild)) && notwendig
+
+/-- § 42 Abs 1: Abschussliste bis 10. April an die Behörde. -/
+def listeRechtzeitig (jahr : Nat) (tag : Datum) : Option Wertung :=
+  if Datum.le geltungAb42 tag then some (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 4, 10⟩ tag) else none
+
+/-- § 42 Abs 2 Satz 1: Meldung binnen einer Woche ab dem Abschuss, für Wild, das dem Abschussplan unterliegt (Voraussetzung). -/
+def meldungRechtzeitig (abschuss meldung : Datum) : Option Wertung :=
+  if Datum.le geltungAb42 abschuss then
+    some (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage abschuss 7) meldung)
+  else none
+
+/-- Ein Stück Schalenwild, das vorzuzeigen sein kann (§ 42 Abs 2). -/
+structure Stueck where
+  maennlich : Bool
+  /-- Älter als ein Jahr. -/
+  aelterAlsEinJahr : Bool
+  /-- Einjähriges Rotwild. -/
+  einjaehrigesRotwild : Bool
+  /-- Erlegungstag vor dem 1. August. -/
+  vorAugust : Bool
+  /-- Gams- oder Steinwild. -/
+  gamsOderStein : Bool
+  /-- Kitz. -/
+  kitz : Bool
+
+/-- § 42 Abs 2: Muss das erlegte Schalenwild dem Kontrollorgan vorgezeigt werden? Ausgenommen: männliches Schalenwild über einem
+    Jahr (außer einjähriges Rotwild, vor dem 1. August erlegt) und weibliches Gams- und Steinwild (außer Kitze). -/
+def vorzeigenNoetig (s : Stueck) : Bool :=
+  if s.maennlich then !(s.aelterAlsEinJahr && !(s.einjaehrigesRotwild && s.vorAugust))
+  else !(s.gamsOderStein && !s.kitz)
+
+/-- Art eines Verstoßes nach § 68. -/
+inductive Tat where
+  /-- Abs 1 lit h und i: Höchstabschuss, Mindestabschuss, Schadwild. -/
+  | abschussplan
+  /-- Abs 2 lit k und l: Hegeabschuss, Abschussliste, Vorzeigen, Meldung. -/
+  | meldung
+  deriving DecidableEq, Repr
+
+/-- § 68: Höchststrafe in Euro. -/
+def strafeMaxEuro : Tat → Nat
+  | .abschussplan => 7000
+  | .meldung => 700
+
+/-- § 38 Abs 4: 95 von 100 ja, 94 nein; bei zehn Stück keine Unterschreitung. -/
+theorem fuenf_prozent_grenze :
+    unterschreitungZulaessig 100 95 = true ∧ unterschreitungZulaessig 100 94 = false ∧
+    unterschreitungZulaessig 20 19 = true ∧ unterschreitungZulaessig 10 9 = false ∧ unterschreitungZulaessig 10 10 = true := by
+  decide
+
+/-- § 38 Abs 4: Mehr festsetzen als die Vorgabe ist immer innerhalb der Grenze. -/
+theorem vorgabe_eingehalten (v n : Nat) (h : v ≤ n) : unterschreitungZulaessig v n = true := by
+  simp only [unterschreitungZulaessig, decide_eq_true_eq]
+  omega
+
+/-- § 42 Abs 2: Älteres männliches Wild ist nur als einjähriges Rotwild vor August vorzuzeigen. -/
+theorem vorzeigen_maennlich_nur_einjaehrig_vor_august (s : Stueck) (hm : s.maennlich = true) (ha : s.aelterAlsEinJahr = true) :
+    vorzeigenNoetig s = (s.einjaehrigesRotwild && s.vorAugust) := by
+  simp [vorzeigenNoetig, hm, ha]
+
+/-- § 39 Abs 1: Ein erfüllter Mindestabschuss ist nie strafbar. -/
+theorem erfuellt_nie_strafbar (m e : Nat) (u : Wertung) (h : m ≤ e) : nichterfuellungStrafbar m e u = .nein := by
+  simp [nichterfuellungStrafbar, h]
+
+/-- Pflichten und Strafen. -/
+example :
+    planNoetig .rot false false = true ∧ planNoetig .stein false false = true ∧ planNoetig .rot true false = false ∧
+    planNoetig .sonstiges false false = false ∧ planNoetig .sonstiges false true = true ∧
+    nichterfuellungStrafbar 5 4 .ja = .nein ∧ nichterfuellungStrafbar 5 4 .nein = .offen ∧
+    nichterfuellungStrafbar 5 4 .offen = .offen ∧ nichterfuellungStrafbar 5 5 .nein = .nein ∧
+    hegeabschussErlaubt true true false false = true ∧ hegeabschussErlaubt true false false false = false ∧
+    hegeabschussErlaubt false true true false = true ∧ hegeabschussErlaubt false true true true = false ∧
+    vorzeigenNoetig ⟨true, false, false, true, false, false⟩ = true ∧
+    vorzeigenNoetig ⟨true, true, true, false, false, false⟩ = false ∧
+    vorzeigenNoetig ⟨true, true, true, true, false, false⟩ = true ∧
+    vorzeigenNoetig ⟨false, true, false, false, true, false⟩ = false ∧
+    vorzeigenNoetig ⟨false, false, false, false, true, true⟩ = true ∧
+    vorzeigenNoetig ⟨false, true, false, false, false, false⟩ = true ∧
+    strafeMaxEuro .abschussplan = 7000 ∧ strafeMaxEuro .meldung = 700 := by
+  decide
+
+/-- Fristen: 10. April 2027 ist ein Samstag. -/
+example :
+    listeRechtzeitig 2027 ⟨2027, 4, 10⟩ = some .ja ∧ listeRechtzeitig 2027 ⟨2027, 4, 12⟩ = some .offen ∧
+    listeRechtzeitig 2027 ⟨2027, 4, 13⟩ = some .nein ∧
+    meldungRechtzeitig ⟨2027, 10, 4⟩ ⟨2027, 10, 11⟩ = some .ja ∧ meldungRechtzeitig ⟨2027, 10, 4⟩ ⟨2027, 10, 12⟩ = some .nein ∧
+    meldungRechtzeitig ⟨2021, 12, 7⟩ ⟨2021, 12, 8⟩ = none ∧
+    planErlassRechtzeitig 2027 ⟨2027, 4, 30⟩ = some .ja ∧ planErlassRechtzeitig 2025 ⟨2025, 4, 30⟩ = none := by
+  decide +kernel
+
+end AustrianLawLean.VbgJagdG.Abschuss
