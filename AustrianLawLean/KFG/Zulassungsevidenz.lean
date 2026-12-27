@@ -52,7 +52,7 @@ Gesucht am 27. Dezember 2026 (Norm `KFG 1967 §47`, nur Rechtssätze): VwGH 40 T
 * @nicht-modelliert 10011384/p47/abs4b/satz3: Reihenfolge mehrerer Bestätigungen.
 * @nicht-modelliert 10011384/p47/abs4b/satz4: Abgelaufene Bestätigungen.
 * @nicht-modelliert 10011384/p47/abs4b/satz5: Verweis auf das KHVG.
-* @nicht-modelliert 10011384/p47/abs4b/satz6: Bestätigung bei der Zulassung.
+* @nicht-modelliert 10011384/p47/abs4b/satz6: Mitteilung des festgestellten Versicherers an die Behörde.
 * @nicht-modelliert 10011384/p47/abs4b/satz7: Anzeige, wenn kein Versicherer haftet; die Aufhebung steht in `KFG.Zulassung`.
 * @nicht-modelliert 10011384/p47/abs4c/satz3: Aufbewahrung der Einwilligung.
 * @nicht-modelliert 10011384/p47/abs4c/satz4: Technische Sicherung.

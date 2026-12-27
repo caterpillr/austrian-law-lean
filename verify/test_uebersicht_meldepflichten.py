@@ -14,7 +14,7 @@ MODUL = (ROOT / "AustrianLawLean/Meldepflichten/Uebersicht.lean").read_text(enco
 KOPF = "| Was ist passiert | Wem melden | Bis wann | Wer muss | Gesetz und Modell |"
 ABSCHNITTE = ["Umzug", "Kind", "Heirat, Scheidung, Name", "Arbeit und Krankheit", "Änderungen bei Leistungen", "Todesfall",
               "Fund, Schenkung, Verlust", "Jagd"]
-ZEILEN_JE_ABSCHNITT = [10, 12, 7, 7, 6, 7, 22, 2]
+ZEILEN_JE_ABSCHNITT = [10, 12, 7, 7, 6, 7, 23, 2]
 
 # (Abschnitt, Zeile in diesem Abschnitt ab 1) → (Satz des Moduls, was er enthalten muss, was in „Bis wann“ stehen muss).
 # Zeilen ohne Eintrag stützen sich nur auf den RIS-Verweis (siehe SOLL_NUR_RIS).
@@ -71,24 +71,25 @@ AUS_MODUL = {
     (6, 2): ("fund_schenkung", "tagNr 2026 4 15", "drei Monaten"),
     (6, 3): ("verlust_unverzueglich", "FSG.Meldungen.verlustFrist = .unverzueglich", "höchstens acht Wochen"),
     (6, 4): ("verlust_unverzueglich", "KFG.Meldungen.verlustFrist = .unverzueglich", "unverzüglich"),
-    (6, 5): ("verlust_unverzueglich", "vorlageZurEntwertung true = true", "zur Entwertung vorlegen"),
-    (6, 6): ("fund_passverlust", "verlustBekanntgeben", "Verlust bekannt geben"),
-    (6, 7): ("verlust_unverzueglich", "NAG.Meldungen.verlustFrist", "unverzüglich"),
-    (6, 8): ("verlust_unverzueglich", "WaffG.Meldungen.verlustFrist", "unverzüglich"),
-    (6, 9): ("fund_schaden", ".unverzueglich", "unverzüglich"),
-    (6, 10): ("fund_doppelversicherung", "false true true = false", "unverzüglich, mit Namen und Versicherungssumme"),
-    (6, 11): ("fund_verkauf", "VersVG.Transport.mussMelden .verkauf = some false", "Nicht nötig bei Ware mit Transportversicherung"),
-    (6, 12): ("fund_brand", "⟨2026, 10, 9⟩ false = .nein", "binnen drei Tagen"),
-    (6, 13): ("fund_hagel", "⟨2026, 7, 13⟩ false = .nein", "binnen vier Tagen"),
-    (6, 14): ("fund_tier", "true false true = true", "unverzüglich, sobald Sie davon wissen"),
-    (6, 15): ("fund_schiff", "true true false = true", "auch wenn Sie selbst nichts bekommen"),
-    (6, 16): ("fund_haftpflicht", "⟨2026, 10, 14⟩ false = .nein", "binnen einer Woche absenden"),
-    (6, 17): ("fund_geschaedigt", "⟨2026, 10, 21⟩ ⟨2026, 10, 21⟩ false (.text true) = .nein", "binnen zwei Wochen ankommen"),
-    (6, 18): ("fund_unfall", "⟨2026, 9, 2⟩, false, false, false, false⟩ = some .nein", "meist binnen 15 Monaten"),
-    (6, 19): ("fund_waffe", "⟨2027, 3, 4⟩ .ja = .nein", "spätestens binnen zwei Tagen"),
-    (6, 20): ("waffe_weitergegeben", "geborgt 4).pflicht = .beideMelden", "schriftlich"),
-    (6, 21): ("waffe_weitergegeben", "aufReise.melden = .nein", "Für eine Reise melden Sie nichts"),
-    (6, 22): ("waffe_griffstueck", "⟨2027, 4, 29⟩ = .nein", "bis 28. April 2027"),
+    (6, 5): ("verlust_zulassungsschein", "neuBeantragen ⟨true, false, false⟩ = true", "unverzüglich einen neuen beantragen"),
+    (6, 6): ("verlust_unverzueglich", "vorlageZurEntwertung true = true", "zur Entwertung vorlegen"),
+    (6, 7): ("fund_passverlust", "verlustBekanntgeben", "Verlust bekannt geben"),
+    (6, 8): ("verlust_unverzueglich", "NAG.Meldungen.verlustFrist", "unverzüglich"),
+    (6, 9): ("verlust_unverzueglich", "WaffG.Meldungen.verlustFrist", "unverzüglich"),
+    (6, 10): ("fund_schaden", ".unverzueglich", "unverzüglich"),
+    (6, 11): ("fund_doppelversicherung", "false true true = false", "unverzüglich, mit Namen und Versicherungssumme"),
+    (6, 12): ("fund_verkauf", "VersVG.Transport.mussMelden .verkauf = some false", "Nicht nötig bei Ware mit Transportversicherung"),
+    (6, 13): ("fund_brand", "⟨2026, 10, 9⟩ false = .nein", "binnen drei Tagen"),
+    (6, 14): ("fund_hagel", "⟨2026, 7, 13⟩ false = .nein", "binnen vier Tagen"),
+    (6, 15): ("fund_tier", "true false true = true", "unverzüglich, sobald Sie davon wissen"),
+    (6, 16): ("fund_schiff", "true true false = true", "auch wenn Sie selbst nichts bekommen"),
+    (6, 17): ("fund_haftpflicht", "⟨2026, 10, 14⟩ false = .nein", "binnen einer Woche absenden"),
+    (6, 18): ("fund_geschaedigt", "⟨2026, 10, 21⟩ ⟨2026, 10, 21⟩ false (.text true) = .nein", "binnen zwei Wochen ankommen"),
+    (6, 19): ("fund_unfall", "⟨2026, 9, 2⟩, false, false, false, false⟩ = some .nein", "meist binnen 15 Monaten"),
+    (6, 20): ("fund_waffe", "⟨2027, 3, 4⟩ .ja = .nein", "spätestens binnen zwei Tagen"),
+    (6, 21): ("waffe_weitergegeben", "geborgt 4).pflicht = .beideMelden", "schriftlich"),
+    (6, 22): ("waffe_weitergegeben", "aufReise.melden = .nein", "Für eine Reise melden Sie nichts"),
+    (6, 23): ("waffe_griffstueck", "⟨2027, 4, 29⟩ = .nein", "bis 28. April 2027"),
     (7, 1): ("jagd_abschuss_stmk", "⟨2026, 11, 5⟩ = some .nein", "sieben Werktagen"),
     (7, 2): ("jagd_abschuss_tirol", "⟨2026, 10, 13⟩ = some .nein", "zehn Tagen"),
 }
@@ -158,12 +159,13 @@ SOLL_SAETZE = {
     "waffe_griffstueck": "WaffG.AlteWaffenBehalten.teilRechtzeitig ⟨2027, 4, 28⟩ = .ja ∧ WaffG.AlteWaffenBehalten.teilRechtzeitig ⟨2027, 4, 29⟩ = .nein ∧ WaffG.AlteWaffenBehalten.Teil.kategorieB.meldestelle = .waffenbehoerde ∧ WaffG.AlteWaffenBehalten.Teil.kategorieC.meldestelle = .haendler ∧ WaffG.AlteWaffenBehalten.Teil.kriegsmaterial.meldestelle = .verteidigungsminister",
     "fund_passverlust": "PassG.Meldung.verlustSchritt false = .verlustBekanntgeben ∧ PassG.Meldung.verlustSchritt true = .anzeigebestaetigungVorlegen",
     "verlust_unverzueglich": "FSG.Meldungen.verlustFrist = .unverzueglich ∧ KFG.Meldungen.verlustFrist = .unverzueglich ∧ PassG.Meldung.wiederfindenFrist ⟨.gewoehnlicherReisepass, ⟨2030, 1, 1⟩⟩ ⟨2027, 1, 1⟩ = some .unverzueglich ∧ PassG.Meldung.vorlageZurEntwertung true = true ∧ NAG.Meldungen.verlustFrist = .unverzueglich ∧ WaffG.Meldungen.verlustFrist = .unverzueglich",
+    "verlust_zulassungsschein": "KFG.Zulassungsschein.neuBeantragen ⟨true, false, false⟩ = true ∧ KFG.Zulassungsschein.alterSchein true = .abliefern",
     "jagd_abschuss_stmk": "StmkJagdG.Abschuss.meldungRechtzeitig ⟨2026, 10, 23⟩ ⟨2026, 11, 2⟩ = some .ja ∧ StmkJagdG.Abschuss.meldungRechtzeitig ⟨2026, 10, 23⟩ ⟨2026, 11, 3⟩ = some .offen ∧ StmkJagdG.Abschuss.meldungRechtzeitig ⟨2026, 10, 23⟩ ⟨2026, 11, 5⟩ = some .nein",
     "jagd_abschuss_tirol": "TirJagdG.Abschuss.meldungRechtzeitig ⟨2026, 10, 1⟩ ⟨2026, 10, 11⟩ = some .ja ∧ TirJagdG.Abschuss.meldungRechtzeitig ⟨2026, 10, 1⟩ ⟨2026, 10, 13⟩ = some .nein",
 }
 
 # SHA-256 (10 Stellen) je Tabellenzeile in Seitenreihenfolge. Wer eine Zeile ändert, ändert sie hier mit (nach neuem Lesen).
-SOLL_ZEILEN: list[str] = ["d904e5c57b", "2ec30970c0", "a3bc44c180", "441ae91afb", "1dd3119597", "3dc5bcec56", "c7082c88a2", "a1f524109a", "d4bfe4b3d4", "4d237190bb", "bdc849ad14", "d9f0a6b8a4", "5cc1e9a8a7", "cc82314d76", "369fa77755", "c1e5bdb39b", "4d5c71ee2c", "23ddac8a70", "aa5180a0ec", "d835f8ed85", "2ba4d37968", "e45a3af7da", "01aa3c137e", "9e6a22ab77", "1c2ec8adc7", "78483890fc", "99684e5262", "b8344f016c", "0fed6e0af9", "00a8e8fb8a", "3861d8ac55", "eb722d772c", "8ea0fe411c", "f65828ae64", "f1138c623a", "1691afa48c", "694b0192ba", "0d4ee66c58", "1d18a51169", "cb65f34e68", "354a9d4bf5", "150604934e", "2803ff97b1", "63c56956b0", "4aeccc3311", "3e038eaf50", "92025e55b2", "9556515eb5", "2e615041b2", "d7a7ac5b10", "aecab24930", "380fa1cd18", "a1a9580a6f", "8bb65e9a3e", "b15e8b7059", "ff909230d1", "c452d7bade", "654fc5f180", "67e2e18f0a", "4cedf0c2bb", "53e5779079", "711acfcc5f", "58bcfecd1f", "0881ee1823", "741cd3efe5", "914b6e08c9", "52c99e6623", "19e20aefd9", "ae2b53e6f0", "6872a792bf", "33ac823a13", "258c5ba0ab", "aa1068b957"]
+SOLL_ZEILEN: list[str] = ["d904e5c57b", "2ec30970c0", "a3bc44c180", "441ae91afb", "1dd3119597", "3dc5bcec56", "c7082c88a2", "a1f524109a", "d4bfe4b3d4", "4d237190bb", "bdc849ad14", "d9f0a6b8a4", "5cc1e9a8a7", "cc82314d76", "369fa77755", "c1e5bdb39b", "4d5c71ee2c", "23ddac8a70", "aa5180a0ec", "d835f8ed85", "2ba4d37968", "e45a3af7da", "01aa3c137e", "9e6a22ab77", "1c2ec8adc7", "78483890fc", "99684e5262", "b8344f016c", "0fed6e0af9", "00a8e8fb8a", "3861d8ac55", "eb722d772c", "8ea0fe411c", "f65828ae64", "f1138c623a", "1691afa48c", "694b0192ba", "0d4ee66c58", "1d18a51169", "cb65f34e68", "354a9d4bf5", "150604934e", "2803ff97b1", "63c56956b0", "4aeccc3311", "3e038eaf50", "92025e55b2", "9556515eb5", "2e615041b2", "d7a7ac5b10", "aecab24930", "380fa1cd18", "a1a9580a6f", "bcd68fe08b", "8bb65e9a3e", "b15e8b7059", "ff909230d1", "c452d7bade", "654fc5f180", "67e2e18f0a", "4cedf0c2bb", "53e5779079", "711acfcc5f", "58bcfecd1f", "0881ee1823", "741cd3efe5", "914b6e08c9", "52c99e6623", "19e20aefd9", "ae2b53e6f0", "6872a792bf", "33ac823a13", "258c5ba0ab", "aa1068b957"]
 # SHA-256 des Textes außerhalb der Tabellen (Einleitung, Hinweise, Verweise, Zahlen).
 SOLL_REST = "8dbdc5b787"
 

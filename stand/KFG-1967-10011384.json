@@ -15,6 +15,7 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/KFG/Meldungen.lean",
+        "AustrianLawLean/KFG/Zulassungsschein.lean",
         "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ]
     },
@@ -28,6 +29,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/KFG/Kennzeichentafeln.lean",
         "AustrianLawLean/KFG/Meldungen.lean",
         "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ]
@@ -110,6 +112,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/KFG/Abmeldung.lean",
         "AustrianLawLean/KFG/Zulassung.lean"
       ],
       "notiz": "Abs 1, 2 (gekürzt) und 2a zitiert"
@@ -124,9 +127,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/KFG/Zulassung.lean",
         "AustrianLawLean/Faelle/Lenkerauskunft.lean",
+        "AustrianLawLean/KFG/Abmeldung.lean",
         "AustrianLawLean/KFG/Meldungen.lean",
+        "AustrianLawLean/KFG/Zulassung.lean",
         "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ],
       "notiz": "Abs 1 Satz 1, 3 und 4 zitiert"
@@ -141,8 +145,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/KFG/Zulassung.lean",
-        "AustrianLawLean/Faelle/Lenkerauskunft.lean"
+        "AustrianLawLean/Faelle/Lenkerauskunft.lean",
+        "AustrianLawLean/KFG/Abmeldung.lean",
+        "AustrianLawLean/KFG/Zulassung.lean"
       ],
       "notiz": "Abs 1, 2, 3, 3a zitiert (gekürzt)"
     },
@@ -276,8 +281,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/KFG/Zulassungsstelle.lean",
-        "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean",
+        "AustrianLawLean/KFG/Zulassungskosten.lean",
+        "AustrianLawLean/KFG/Zulassungsstelle.lean"
       ]
     },
     {
@@ -323,8 +329,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean",
         "AustrianLawLean/KFG/Kennzeichen.lean",
-        "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
+        "AustrianLawLean/KFG/Kennzeichentafeln.lean",
+        "AustrianLawLean/KFG/Ueberstellung.lean"
       ]
     },
     {
@@ -352,7 +360,8 @@
       "hash_stand": "2026-12-13",
       "notiz": "Nur lit e (Begutachtungsplakette) zitiert.",
       "dateien": [
-        "AustrianLawLean/KFG/Begutachtung.lean"
+        "AustrianLawLean/KFG/Begutachtung.lean",
+        "AustrianLawLean/KFG/Verwendung.lean"
       ]
     },
     {
@@ -381,6 +390,188 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/FSG/Geltung1.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "44a",
+      "dokumentnummer": "NOR40213178",
+      "hash": "sha256:ccdbb4f686807197e8b016b0f8922ebed4f22caca6bbc8ebeb8b3138da6a0bcf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/Abmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40030616",
+      "hash": "sha256:0f5a1fda09db757083467ffe5d9c5aefb1b7462b3f46aadac4fcf159cbe958dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/Kennzeichentafeln.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40180865",
+      "hash": "sha256:b19e0a4a18b289279b14c31c5e44299098697f0162a1a63b6e1ceaa0f979c784",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/Kennzeichentafeln.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40227837",
+      "hash": "sha256:b79f8304c39af1cb6718695539ad64e2d0dc057d84ec6a076e117a10c0340eb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/Kennzeichentafeln.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40227838",
+      "hash": "sha256:262790f81c7cafc2b5988eea2e4988c6d70ac7e87d26469231fc1cfd3f9d8443",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/Kennzeichentafeln.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40213179",
+      "hash": "sha256:2cca14aa09d8ac9132df8dfe742bd3d880a4a6465af01895e3ae639cc1f26c45",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/Probefahrten.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40251904",
+      "hash": "sha256:7ff554ff39172fafb326fd28569aff7dc9c343a6601ad6000b43f0b4cb1fa21c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/Ueberstellung.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR12155312",
+      "hash": "sha256:02ce3eeac1136e376bd64b3c60b7422737e847b75138c22e6f589c1284a7749b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/Verwendung.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40147613",
+      "hash": "sha256:accb349782294b091f7c028144f3f69f5c214a69dc1b6fe413b48f9c0e0cbedd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/Verwendung.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40279587",
+      "hash": "sha256:bc80cabbeebf8b9e6ef7b89e8b4111bc84ef4c1e5a9bdb464d4385efb0bbfe9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassungsevidenz.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "47a",
+      "dokumentnummer": "NOR40204146",
+      "hash": "sha256:847d8c9ac8fcd90e499291c98cba4a9e4241e9e41c8487800e2b8b901a7efaee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassungsevidenz.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "47b",
+      "dokumentnummer": "NOR40180887",
+      "hash": "sha256:20c2f2a5134fc059049f567f05547855d792ccba331417beed8900fcc1757ff9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassungsevidenz.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40277024",
+      "hash": "sha256:aca88797bb50e41d6ed85aa696fa5cef91666990acfabe632c4703eea6d4848e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassungsschein.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "41a",
+      "dokumentnummer": "NOR40277025",
+      "hash": "sha256:c12d6686c38f71c755651a7c68b9310662c47de8c1fb25b20eaaa046a615b2c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassungsschein.lean"
       ]
     }
   ],

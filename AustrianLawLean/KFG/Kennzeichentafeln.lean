@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Fristende
 /-!
 # Kennzeichentafeln: Anbringung, Verlust, Hinterlegung (§§ 49 bis 54 KFG)
 
-Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung am 27. Dezember 2026. § 49 (`NOR40277030`), § 50 (`NOR40030616`), § 51 (`NOR40089384`), § 52 (`NOR40180865`), § 53 (`NOR40227837`), § 54 (`NOR40227838`); für die Pflichten des Lenkers § 102 (`NOR40279609`).
+Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung am 27. Dezember 2026. § 49 (`NOR40277030`), § 50 (`NOR40030616`), § 51 (`NOR40089384`), § 52 (`NOR40180865`), § 53 (`NOR40227837`), § 54 (`NOR40227838`).
 
 * **Verloren oder gestohlen:** unverzüglich anzeigen. Danach darf man eine Woche ab dem Verlust mit einer behelfsmäßigen Ersatztafel fahren, die der echten möglichst gleicht. Das Auto bekommt ein neues Kennzeichen.
 * **Hinterlegen:** Schein und Tafeln kann man bis zu einem Jahr bei der Zulassungsstelle lassen. Wer sie nicht rechtzeitig abholt oder neu hinterlegt, verliert die Zulassung.

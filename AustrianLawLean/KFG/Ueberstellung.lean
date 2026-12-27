@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Überstellungsfahrten und grüne Kennzeichen (§ 46, § 49 Abs 1 KFG)
 
-Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung am 27. Dezember 2026. § 46 (`NOR40251904`), § 49 (`NOR40277030`); für Zulassungsstelle und Kosten §§ 40a (`NOR40277022`) und 40b (`NOR40277023`).
+Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung am 27. Dezember 2026. § 46 (`NOR40251904`), § 49 (`NOR40277030`). Die Kosten rechnet `KFG.Zulassungskosten`.
 
 * **Wozu:** ein nicht zugelassenes Fahrzeug an einen anderen Ort bringen, höchstens drei Wochen lang. Das geht auch für Privatpersonen.
 * **Wo:** bei der Zulassungsstelle am Ort des Aufenthalts.

@@ -120,11 +120,13 @@ Für Unterhaltsschulden gelten strengere Regeln.
 | Jahresvignette Motorrad | 42,70 € | noch nicht kundgemacht | [§ 12 BStMG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272739/NOR40272739.html), Verordnung 2025 [§ 1](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272304/NOR40272304.html) · [Modell](AustrianLawLean/BStMG/Vignette.lean) |
 | Zehntagesvignette Pkw | 12,80 € | noch nicht kundgemacht | [§ 12 BStMG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272739/NOR40272739.html), Verordnung 2025 [§ 3](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272306/NOR40272306.html) · [Modell](AustrianLawLean/BStMG/Vignette.lean) |
 | Eintagesvignette Pkw | 9,60 € | noch nicht kundgemacht | [§ 12 BStMG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272739/NOR40272739.html), Verordnung 2025 [§ 4](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272307/NOR40272307.html) · [Modell](AustrianLawLean/BStMG/Vignette.lean) |
+| Auto zulassen: höchstens dieser Kostenersatz an die Zulassungsstelle | 65,60 € | noch nicht kundgemacht | [§ 40b KFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277023/NOR40277023.html) · [Modell](AustrianLawLean/KFG/Zulassungskosten.lean) |
 | Reisepass, ab 12 und unter 12 Jahren | 112 €; unter 12: 44 € | unverändert | [§ 14 GebG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278450/NOR40278450.html) · [Modell](AustrianLawLean/GebG/Reisedokumente.lean) |
 | Personalausweis, ab 16 und unter 16 Jahren | 91 €; unter 16: 39 € | unverändert | [§ 14 GebG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278450/NOR40278450.html) · [Modell](AustrianLawLean/GebG/Reisedokumente.lean) |
 | ORF-Beitrag je Adresse | 15,30 € je Monat | unverändert | [§ 31 ORF-G](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277103/NOR40277103.html) · [Modell](AustrianLawLean/ORFBeitrG/Beitragspflicht.lean) |
 
 **Vignette 2027:** Die Jahresvignette 2027 gilt schon ab 1. Dezember 2026 ([§ 11](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272738/NOR40272738.html)), seither nur noch digital. Solange keine neue Verordnung kundgemacht ist, gilt nach unserer Lesart die von 2025 weiter, sie nennt kein Ende ([§ 6](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272309/NOR40272309.html)). Prüfen Sie den Preis beim Kauf.
+**Auto zulassen:** Die 65,60 € gelten, bis ein neuer Betrag kundgemacht wird. Damit ist auch das Abmelden bezahlt. Tafeln, Pickerl und Scheckkarte kosten extra, dazu kommen eigene Gebühren.
 Bei Ausweisen zählt das Alter am Tag des Antrags. Einige Länder verlangen zum ORF-Beitrag zusätzlich eine Landesabgabe ([Modell](AustrianLawLean/LandesAbg/Sonderabgaben.lean)).
 
 ## Welche Beträge sich von selbst ändern

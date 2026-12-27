@@ -1,6 +1,7 @@
 import AustrianLawLean.MeldeG.Meldepflicht
 import AustrianLawLean.MeldeG.Amtswege
 import AustrianLawLean.KFG.Meldungen
+import AustrianLawLean.KFG.Zulassungsschein
 import AustrianLawLean.FSG.Meldungen
 import AustrianLawLean.ORFBeitrG.Meldung
 import AustrianLawLean.AlVG.KontrollmeldungAuszahlung
@@ -419,6 +420,10 @@ theorem verlust_unverzueglich :
     PassG.Meldung.wiederfindenFrist ⟨.gewoehnlicherReisepass, ⟨2030, 1, 1⟩⟩ ⟨2027, 1, 1⟩ = some .unverzueglich ∧
     PassG.Meldung.vorlageZurEntwertung true = true ∧
     NAG.Meldungen.verlustFrist = .unverzueglich ∧ WaffG.Meldungen.verlustFrist = .unverzueglich := by decide
+
+/-- Zulassungsschein verloren: unverzüglich einen neuen beantragen; taucht der alte wieder auf, ist er abzuliefern (KFG § 41 Abs 4). -/
+theorem verlust_zulassungsschein :
+    KFG.Zulassungsschein.neuBeantragen ⟨true, false, false⟩ = true ∧ KFG.Zulassungsschein.alterSchein true = .abliefern := by decide
 
 /-- Gefundene Waffe: spätestens am zweiten Tag bei der Polizei; Kriegsmaterial wird nur gemeldet (WaffG § 42 Abs 1 und 4). -/
 theorem fund_waffe :

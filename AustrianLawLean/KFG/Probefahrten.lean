@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Probefahrten und blaue Probekennzeichen (§ 45 KFG)
 
-Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung am 27. Dezember 2026. § 45 (`NOR40213179`); für die Mitführpflicht § 102 (`NOR40279609`).
+Fassung: RIS, Kraftfahrgesetz 1967 (Gesetzesnummer `10011384`), geltende Fassung am 27. Dezember 2026. § 45 (`NOR40213179`).
 
 * **Probekennzeichen** gibt es nur mit einer Bewilligung, und die bekommen nur bestimmte Betriebe und Sachverständige, keine Privatpersonen.
 * **Erlaubte Zwecke:** das Fahrzeug erproben oder vorführen, es im Geschäftsbetrieb überführen, es als Käufer abholen, zur Begutachtung fahren.
@@ -23,6 +23,10 @@ Gesucht am 27. Dezember 2026 (Normen `KFG 1967 §45` beim VwGH 47 Treffer, beim 
 * **VwGH 2013/02/0143, 4. 5. 2015** (`ECLI:AT:VWGH:2015:2013020143.X01`): Die Bescheinigung muss nur beim Überlassen an Kaufinteressenten im geparkten Fahrzeug liegen.
 * **VwGH 2004/11/0183, 27. 9. 2007** (`ECLI:AT:VWGH:2007:2004110183.X01`): Die Liste der Betriebe ist abschließend. Wer Fahrzeuge nur auf eigener Achse überstellt, »befördert« sie nicht.
 * **VwGH Ra 2016/11/0144, 8. 11. 2016** (`ECLI:AT:VWGH:2016:RA2016110144.L03`): Ob die Behörde die Bewilligung wegen Verstößen aufhebt, ist »eine Ermessensentscheidung«.
+
+* **VwGH 2001/11/0048, 30. 5. 2001** (`ECLI:AT:VWGH:2001:2001110048.X02`): Die Aufhebung der Bewilligung kann sich nicht auf die Gründe des § 44 Abs 2 stützen. Sie sind für die Zulassung gedacht.
+* **OGH 7 Ob 81/15k, 2. 7. 2015** (RS0065904, `ECLI:AT:OGH0002:1984:RS0065904`): Die Fahrt »zum Mittagessen nach Hause« ist »auch dann unzulässig, wenn mit dieser Fahrt ein geschäftlicher Zweck« verbunden ist. Der VwGH lässt 2022 einen Nebenzweck zu, aber bei einer echten Probefahrt. Im Modell entscheidet beides der Zusammenhang, den man angeben muss.
+* **OGH 7 Ob 34/26i, 15. 4. 2026** (RS0065654, `ECLI:AT:OGH0002:1972:RS0065654`): Wer Probekennzeichen für andere Fahrten benützt, riskiert den Versicherungsschutz: »Die Versicherung ist daher dann leistungsfrei.« Der Rechtssatz stammt aus 1972 und dem KFG 1955. Ob das im Einzelfall so ist, richtet sich nach dem Versicherungsvertrag und ist hier nicht gerechnet.
 
 ## Zweifel
 

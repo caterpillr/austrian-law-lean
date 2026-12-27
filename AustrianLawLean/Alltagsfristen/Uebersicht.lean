@@ -36,6 +36,9 @@ import AustrianLawLean.MSchG.KarenzErsatzAustritt15m
 import AustrianLawLean.VStG.GeldstrafenKosten54b
 import AustrianLawLean.KFG.Lenkerauskunft
 import AustrianLawLean.StVO.Abschleppen
+import AustrianLawLean.KFG.Kennzeichentafeln
+import AustrianLawLean.KFG.Abmeldung
+import AustrianLawLean.KFG.Zulassungsstelle
 import AustrianLawLean.BAO.Saeumnis
 import AustrianLawLean.BAO.Aufhebung299
 import AustrianLawLean.ZPO.Versaeumungsurteil396
@@ -106,7 +109,7 @@ Fachfunktion macht, wenn die Frist rechnerisch am 24. Dezember 2026 (Donnerstag)
 (`beispiel`, `beispiel_…`). Die Test-Datei vergleicht die Seite mit diesem Modul.
 
 Nur gelesen, ohne Lean-Rechnung zum freien Tag: die Zellen ‚hier nicht geprüft‘ (Arbeitnehmerveranlagung, Verbraucherkredit,
-Kündigungsentschädigung; offen gerechnet: Lenkerauskunft, Abschleppen, Karenz, Papamonat, Grundverkehr) und die Spalten ‚Anlass‘, ‚Ab wann‘ und ‚Versäumt?‘.
+Kündigungsentschädigung; offen gerechnet: Lenkerauskunft, Abschleppen, hinterlegte Kennzeichen, Karenz, Papamonat, Grundverkehr) und die Spalten ‚Anlass‘, ‚Ab wann‘ und ‚Versäumt?‘.
 
 ## Rechtsprechung
 
@@ -170,6 +173,7 @@ inductive Zeile
   | geldstrafeZahlen
   | lenkerauskunft
   | abschleppen
+  | kennzeichenHinterlegt
   | steuerNachzahlung
   | finanzAufhebung
   | schulwiderspruch
@@ -323,6 +327,7 @@ def dauer : Zeile → Dauer
   | .wahlkarteAntrag => .tage 4
   | .lenkerauskunft => .wochen 2
   | .abschleppen => .monate 6
+  | .kennzeichenHinterlegt => .jahre 1
   | .steuerNachzahlung => .monate 1
   | .finanzAufhebung => .jahre 1
   | .schulwiderspruch => .tage 5
@@ -433,6 +438,7 @@ inductive Beginn
   | geschaeftsjahrEnde
   | rechtskraft
   | aufforderungAbholen
+  | hinterlegungKennzeichen
   | anordnungNachschulung
   | anordnungStufen
   | bestandeneTheorie
@@ -505,6 +511,7 @@ def beginn : Zeile → Beginn
   | .geldstrafeZahlen => .rechtskraft
   | .lenkerauskunft => .zustellung
   | .abschleppen => .aufforderungAbholen
+  | .kennzeichenHinterlegt => .hinterlegungKennzeichen
   | .steuerNachzahlung => .bekanntgabe
   | .finanzAufhebung => .bekanntgabe
   | .schulwiderspruch => .zustellungOderVerkuendung
@@ -587,7 +594,7 @@ def frei : Zeile → Frei
   | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag => .keine
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden => .offen
+  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .karenzMelden | .karenzNachAblehnung | .papamonat | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -1544,6 +1551,22 @@ theorem sanierungsrechnung_hinweis :
     WWFSG.Sanierung.rechnungJungGenug ⟨2026, 9, 1⟩ ⟨2026, 1, 10⟩ ⟨2026, 7, 10⟩ false = some .ja ∧
     WWFSG.Sanierung.rechnungJungGenug ⟨2026, 9, 1⟩ ⟨2026, 1, 10⟩ ⟨2026, 7, 11⟩ false = some .nein ∧
     WWFSG.Sanierung.rechnungJungGenug ⟨2026, 9, 1⟩ ⟨2026, 1, 10⟩ ⟨2026, 7, 11⟩ true = some .ja := by
+  decide +kernel
+
+/-- **Satz:** Hinterlegte Kennzeichen: Hinterlegt am Montag, 11. Jänner 2027. Mit dem Ende der Dauer in der Tabelle, dem 11. Jänner 2028, ist
+    die Zulassung noch aufrecht, am Tag danach nicht mehr. Endet das Jahr am 24. Dezember 2027, ist der Montag danach offen. -/
+theorem dauer_passt_kennzeichen :
+    KFG.Kennzeichentafeln.zulassungAufrecht ⟨2027, 1, 11⟩ none ((dauer .kennzeichenHinterlegt).ab ⟨2027, 1, 11⟩) = .ja ∧
+    KFG.Kennzeichentafeln.zulassungAufrecht ⟨2027, 1, 11⟩ none (((dauer .kennzeichenHinterlegt).ab ⟨2027, 1, 11⟩).plusTage 1) = .nein ∧
+    KFG.Kennzeichentafeln.zulassungAufrecht ⟨2026, 12, 24⟩ none ⟨2027, 12, 27⟩ = .offen ∧ (frei .kennzeichenHinterlegt).nachHeiligabend = none := by
+  decide +kernel
+
+/-- **Satz:** Der Hinweis zu Auto und Kennzeichen: abmelden spätestens am Tag der Übergabe; Ersatztafel nach einem Verlust am 5. März 2027 sicher
+    bis 11. März, der 12. ist offen; die Zulassungsstelle hat für einen Antrag vom 2. März 2027 bis 9. März Zeit. -/
+theorem auto_kennzeichen_hinweis :
+    KFG.Abmeldung.rechtzeitigAbgemeldet ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = true ∧ KFG.Abmeldung.rechtzeitigAbgemeldet ⟨2027, 3, 10⟩ ⟨2027, 3, 11⟩ = false ∧
+    KFG.Kennzeichentafeln.fahrenNachVerlust .ersatztafel ⟨2027, 3, 5⟩ ⟨2027, 3, 11⟩ = some .ja ∧ KFG.Kennzeichentafeln.fahrenNachVerlust .ersatztafel ⟨2027, 3, 5⟩ ⟨2027, 3, 12⟩ = some .offen ∧
+    KFG.Zulassungsstelle.behoerdeAnrufbar ⟨2027, 3, 2⟩ (tagNr 2027 3 9) true = false ∧ KFG.Zulassungsstelle.behoerdeAnrufbar ⟨2027, 3, 2⟩ (tagNr 2027 3 10) true = true := by
   decide +kernel
 
 end AustrianLawLean.Alltagsfristen.Uebersicht
