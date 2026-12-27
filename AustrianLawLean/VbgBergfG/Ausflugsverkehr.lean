@@ -1,5 +1,4 @@
 import AustrianLawLean.VbgBergfG.Befugnis
-import AustrianLawLean.VbgBergfG.Wanderfuehrer
 
 /-!
 # Vorarlberger Bergführergesetz: Ausflugsverkehr der Führer und Schulen (§§ 21 und 34)
@@ -36,9 +35,12 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * Die Anzeige nach Abs 4 ist nach dem Wortlaut nur für lit b und c vorgesehen. Wer nach lit a fachlich befähigt ist, braucht keine
   Anzeige; wer zugleich lit a und b oder c erfüllt, kann sich auf lit a stützen (**Lesart**).
 * „im Vorhinein“: Anzeige spätestens am Tag vor der ersten Tätigkeit; am selben Tag `offen`.
+* § 21 Abs 5: Maßgeblich ist die zuletzt eingelangte Anzeige; nach dem zweiten Jahrestag ohne Erneuerung darf nach lit b oder c nicht
+  weiter tätig sein, wer sie braucht (**Lesart**).
+* Der „wesentliche Unterschied“ ist der nicht durch Berufspraxis oder Eignungsprüfung ausgeglichene (Abs 4).
 * „gelegentlicher Ausflüge vorübergehend“ ist eine Wertung.
-* Der Wortlaut sagt nicht, ob nach der Anzeige bis zur Entscheidung des Bergführerverbandes tätig sein darf, wer lit b oder c für
-  sich in Anspruch nimmt; das Modell stellt nur auf den Bescheid ab.
+* Ob bis zur Entscheidung des Bergführerverbandes nach der Anzeige tätig sein darf, sagt der Wortlaut nicht ausdrücklich; das Modell
+  verlangt keinen Bescheid (**Lesart**).
 
 ## Befunde
 
@@ -49,6 +51,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Nicht modelliert
 
+* § 21 Abs 4 Sätze 6 und 7 (Eignungsprüfung binnen eines Monats), Abs 9 (Europäischer Berufsausweis).
 * § 21 Abs 3 Satz 2 (internationaler Ausweis, nur bei Verordnung), Abs 6 (Verordnungsermächtigung), Abs 7 (Ausweisen; die
   Übertretung steht in `VbgBergfG.Strafen`), Abs 8 (Berufsbezeichnung).
 * § 34 Abs 3 (Ausweisen) und Abs 4 (Anzeigepflicht nur bei Verordnung, die nicht gelesen ist).
@@ -56,6 +59,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 21, 34 Vbg. Bergführergesetz | `lit_a_ohne_anzeige`, `praxis_grenze`
 
 namespace AustrianLawLean.VbgBergfG.Ausflugsverkehr
 
@@ -85,14 +89,16 @@ def anzeigepflichtig : Grundlage → Bool
   | _ => true
 
 /-- § 21 Abs 1, 2 und 4: Darf die Person (Führer oder nach Abs 10 Anwärter) am Tag `tag` im Ausflugsverkehr tätig sein?
-    `angezeigt`: Tag des Einlangens der ersten Anzeige. `gelegentlich`: gelegentlicher, vorübergehender Ausflug. -/
+    `angezeigt`: Tag des Einlangens der zuletzt erstatteten Anzeige. `gelegentlich`: gelegentlicher, vorübergehender Ausflug. -/
 def fuehrerDarf (tag : Datum) (g : Grundlage) (gelegentlich : Wertung) (angezeigt : Option Datum) : Option Wertung :=
   ab geltungsbeginn2016 tag <|
     let meldung : Wertung :=
       if !anzeigepflichtig g then .ja
       else match angezeigt with
         | none => .nein
-        | some a => if Datum.lt a tag then .ja else if a = tag then .offen else .nein
+        | some a =>
+          if Datum.lt (a.plusJahre 2) tag then .nein
+          else if Datum.lt a tag then .ja else if a = tag then .offen else .nein
     ((befaehigung g).und gelegentlich).und meldung
 
 /-- § 21 Abs 1 lit c: ein Jahr Praxis in zehn Jahren, beide Seiten. -/
@@ -118,14 +124,19 @@ theorem lit_a_ohne_anzeige (tag : Datum) (w g : Wertung) (a b : Option Datum) :
 
 example : fuehrerDarf ⟨2026, 7, 2⟩ (.befaehigt .ja) .ja none = some .ja := by decide
 
-/-- § 21 Abs 5: Muss die Anzeige am Tag `tag` erneuert worden sein? Wie bei der Meldung der Wanderführer. -/
+/-- § 21 Abs 5: Muss die Anzeige am Tag `tag` erneuert worden sein? `none` vor dem Einlangen. -/
 def anzeigeErneuernNoetig (einlangen tag : Datum) : Option Bool :=
-  Wanderfuehrer.meldungErneuernNoetig einlangen tag
+  if Datum.lt tag einlangen then none else
+  ab geltungsbeginn2016 tag (Datum.lt (einlangen.plusJahre 2) tag)
 
-/-- § 21 Abs 5: Zwei Jahre ab dem Einlangen; der zweite Jahrestag liegt noch innerhalb (**Lesart** wie in `VbgBergfG.Wanderfuehrer`). -/
+/-- § 21 Abs 5: Zwei Jahre ab dem Einlangen; der zweite Jahrestag liegt noch innerhalb (**Lesart**). Ohne Erneuerung darf nach lit b
+    nicht weiter tätig sein. -/
 theorem anzeige_erneuern_grenze :
     anzeigeErneuernNoetig ⟨2024, 3, 1⟩ ⟨2026, 3, 1⟩ = some false ∧
-    anzeigeErneuernNoetig ⟨2024, 3, 1⟩ ⟨2026, 3, 2⟩ = some true := by decide +kernel
+    anzeigeErneuernNoetig ⟨2024, 3, 1⟩ ⟨2026, 3, 2⟩ = some true ∧
+    anzeigeErneuernNoetig ⟨2024, 3, 1⟩ ⟨2024, 2, 1⟩ = none ∧
+    fuehrerDarf ⟨2026, 3, 1⟩ (.reglementiert true .nein) .ja (some ⟨2024, 3, 1⟩) = some .ja ∧
+    fuehrerDarf ⟨2026, 3, 2⟩ (.reglementiert true .nein) .ja (some ⟨2024, 3, 1⟩) = some .nein := by decide +kernel
 
 /-- § 21 Abs 4 Satz 5: Hat der Bergführerverband den wesentlichen Unterschied fristgerecht (ein Monat ab Einlangen der vollständigen
     Anzeige) mit Bescheid festgestellt? -/

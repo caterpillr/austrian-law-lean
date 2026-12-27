@@ -1,7 +1,7 @@
 import AustrianLawLean.VbgBergfG.Befugnis
 
 /-!
-# Vorarlberger Bergführerverband: Mitgliedschaft, Wirkungsbereiche, Organe, Satzung und Aufsicht (§§ 36 Abs 2 und 3, 37 Abs 1 und 2, 39 bis 42)
+# Vorarlberger Bergführerverband: Mitgliedschaft, Wirkungsbereiche, Organe, Satzung und Aufsicht (§§ 36 Abs 3, 37 Abs 1 und 2, 39 bis 42)
 
 Fassung: RIS, Landesrecht Vorarlberg, Gesetzesnummer `20000436` (Abruf 27. Dezember 2026). Dokumentnummern: § 36 `LVB40039733`,
 § 37 `LVB40039734`, § 42 `LVB40039736` (ab 1. März 2020), § 39 `LVB40011857`, § 40 `LVB40011858`, § 41 `LVB40011859` (ab 13. Mai 2016).
@@ -36,6 +36,9 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * § 42 Abs 6: Der Antrag braucht mindestens ein Zehntel der bei der Wahl Anwesenden; die Frist läuft vom Tag der Wahl, das Ende an
   einem freien Tag bleibt `offen`. Von Amts wegen ist keine Frist genannt.
 
+* `zweidrittel` rechnet ohne Tag; den Stichtag setzt `satzungWirksam`.
+* § 42 Abs 6: Die Aufhebung von Amts wegen ist eine Pflicht; der Antrag (`wahlantragWirksam`) ändert an ihr nichts.
+
 ## Befunde
 
 * **Verzicht und Mitgliedschaft:** Die Mitgliedschaft endet nach dem Wortlaut mit dem „Erlöschen“; für Verzicht und Widerruf, die § 18
@@ -46,10 +49,11 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Nicht modelliert
 
 * § 36 Abs 1 und 4, § 37 Abs 3 und 4 (Datenverarbeitung, Dachorganisation), § 38 (Überwachung ohne Zahl oder Frist), § 39 Abs 2 und 3,
-  § 40 Abs 3, § 41 Abs 1, 2 und 4 (Inhalt der Satzung), § 42 Abs 2, 7 und 8, § 43 (nicht im Bestand).
+  § 40 Abs 3, § 41 Abs 1 bis 4 (Inhalt der Satzung, Stimmrecht), § 42 Abs 2, 3, 7 und 8, § 43 (nicht im Bestand).
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 36–42 Vbg. Bergführergesetz | `aufsicht_wirkungsbereich`, `wahlantrag_grenzen`
 
 namespace AustrianLawLean.VbgBergfG.Verband
 
@@ -206,27 +210,28 @@ theorem einberufung_frist :
     einberufungRechtzeitig ⟨2026, 2, 28⟩ ⟨2026, 3, 16⟩ = some .offen ∧
     einberufungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 3, 2⟩ = none := by decide +kernel
 
-/-- § 42 Abs 6 Satz 2: Ist die Wahl aufzuheben? `antragsteller`/`anwesend`: Zahl der Mitglieder des Antrags und der bei der Wahl
-    Anwesenden. `vonAmtsWegen`: die Landesregierung geht selbst vor. `antragstag`: Tag des Antrags. -/
-def wahlAufheben (wahl : Datum) (rechtswidrig koennteBeeinflusst : Wertung) (vonAmtsWegen : Bool) (antragsteller anwesend : Nat)
-    (antragstag : Datum) : Option Wertung :=
-  if antragsteller > anwesend || anwesend == 0 then none else
+/-- § 42 Abs 6 Satz 2: Hat die Landesregierung die Wahl aufzuheben? Sie hat rechtswidrige Wahlen auch von Amts wegen aufzuheben, wenn
+    die Rechtswidrigkeit das Ergebnis beeinflusst haben könnte; ein Antrag ändert daran nichts. -/
+def wahlAufzuheben (wahl : Datum) (rechtswidrig koennteBeeinflusst : Wertung) : Option Wertung :=
+  ab geltungsbeginn2020 wahl (rechtswidrig.und koennteBeeinflusst)
+
+/-- § 42 Abs 6 Satz 2: Ist der Antrag der Mitglieder wirksam? Mindestens ein Zehntel der bei der Wahl Anwesenden, binnen vier Wochen. -/
+def wahlantragWirksam (wahl : Datum) (antragsteller anwesend : Nat) (antragstag : Datum) : Option Wertung :=
+  if antragsteller > anwesend || anwesend == 0 || Datum.lt antragstag wahl then none else
   ab geltungsbeginn2020 wahl <|
-    let antrag : Wertung :=
-      if vonAmtsWegen then .ja
-      else if decide (anwesend ≤ 10 * antragsteller) && Datum.le wahl antragstag then
-        rechtzeitigMitOderOhneVerschiebung (wahl.plusTage 28) antragstag
-      else .nein
-    (rechtswidrig.und koennteBeeinflusst).und antrag
+    if decide (anwesend ≤ 10 * antragsteller) then rechtzeitigMitOderOhneVerschiebung (wahl.plusTage 28) antragstag else .nein
+
+/-- Die Pflicht zur Aufhebung. -/
+theorem wahl_aufzuheben_faelle :
+    wahlAufzuheben ⟨2026, 5, 8⟩ .ja .ja = some .ja ∧ wahlAufzuheben ⟨2026, 5, 8⟩ .ja .nein = some .nein ∧
+    wahlAufzuheben ⟨2026, 5, 8⟩ .offen .ja = some .offen ∧ wahlAufzuheben ⟨2020, 2, 29⟩ .ja .ja = none := by decide
 
 /-- Ein Zehntel und vier Wochen, beide Seiten. -/
-theorem wahl_aufheben_grenzen :
-    wahlAufheben ⟨2026, 5, 8⟩ .ja .ja false 5 50 ⟨2026, 6, 5⟩ = some .ja ∧
-    wahlAufheben ⟨2026, 5, 8⟩ .ja .ja false 4 50 ⟨2026, 6, 5⟩ = some .nein ∧
-    wahlAufheben ⟨2026, 5, 8⟩ .ja .ja false 5 50 ⟨2026, 6, 6⟩ = some .nein ∧
-    wahlAufheben ⟨2026, 5, 8⟩ .ja .ja true 0 50 ⟨2027, 1, 1⟩ = some .ja ∧
-    wahlAufheben ⟨2026, 5, 8⟩ .ja .nein false 50 50 ⟨2026, 5, 9⟩ = some .nein ∧
-    wahlAufheben ⟨2026, 5, 8⟩ .offen .ja false 50 50 ⟨2026, 5, 9⟩ = some .offen ∧
-    wahlAufheben ⟨2026, 5, 8⟩ .ja .ja false 51 50 ⟨2026, 5, 9⟩ = none := by decide +kernel
+theorem wahlantrag_grenzen :
+    wahlantragWirksam ⟨2026, 5, 8⟩ 5 50 ⟨2026, 6, 5⟩ = some .ja ∧
+    wahlantragWirksam ⟨2026, 5, 8⟩ 4 50 ⟨2026, 6, 5⟩ = some .nein ∧
+    wahlantragWirksam ⟨2026, 5, 8⟩ 5 50 ⟨2026, 6, 6⟩ = some .nein ∧
+    wahlantragWirksam ⟨2026, 5, 8⟩ 51 50 ⟨2026, 5, 9⟩ = none ∧
+    wahlantragWirksam ⟨2026, 5, 8⟩ 5 50 ⟨2026, 5, 7⟩ = none := by decide +kernel
 
 end AustrianLawLean.VbgBergfG.Verband

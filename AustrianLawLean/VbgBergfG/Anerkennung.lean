@@ -37,6 +37,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * „drei Jahre die Tätigkeit … ausgeübt“: volle Jahre; die Jahre als Bergführer und als Sportkletterlehrer werden bei lit c nicht
   zusammengerechnet (Lesart: „eines Bergführers oder eines Sportkletterlehrers“, bei nur zusammen ausreichend `offen`).
 
+* § 11 Abs 4 gilt nach § 20 Abs 3 nicht für die Anerkennung der Anwärter; `anerkennungBesteht` ist für sie nicht gedacht.
+
 ## Befunde
 
 * **Anpassungslehrgang und Bedingung:** Für den Wanderführer, der statt der Eignungsprüfung den Anpassungslehrgang wählt, sagt § 11
@@ -47,10 +49,11 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * § 8 Abs 1 Satz 2, 4 und 5 (Vertreter des Landes, Bestellung auf fünf Jahre, Befangenheit nach § 7 Abs 1 AVG), Abs 3 (Abberufung),
   Abs 4 (Prüfungsverordnung, nicht gelesen).
 * §§ 5 bis 7 (Prüfungsgegenstände), § 9 (Ausbildungskurse durch Verordnung), § 10 (Ersatz durch Verordnung oder Bescheid), § 11 Abs 1,
-  2, 6 und 7, § 24 Abs 1 bis 4.
+  2, 6 und 7, § 24 Abs 1 bis 4; § 24 Abs 5 lit b (Wahlrecht des Wanderführers zwischen Prüfung und Lehrgang) ohne eigene Funktion.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 8, 11, 44 Vbg. Bergführergesetz | `vier_jahre`, `anpassungslehrgang_offen`
 
 namespace AustrianLawLean.VbgBergfG.Anerkennung
 
@@ -66,9 +69,10 @@ inductive Pruefung where
   | sportkletterlehrer
   deriving DecidableEq, Repr
 
-/-- § 8 Abs 2: Darf die Person weiteres Mitglied der Kommission sein? Volle Jahre je Tätigkeit. -/
-def weiteresMitglied (tag : Datum) (p : Pruefung) (alsBergfuehrer alsCanyoning alsSportklettern : Nat) : Option Wertung :=
-  ab geltungsbeginn2016 tag <|
+/-- § 8 Abs 1 Satz 3 und Abs 2 (Befangenheit ist je Fall zu prüfen und nicht erfasst): Darf die Person weiteres Mitglied der Kommission sein? Volle Jahre je Tätigkeit. -/
+def weiteresMitglied (tag : Datum) (p : Pruefung) (alsBergfuehrer alsCanyoning alsSportklettern : Nat) (geeignet : Wertung) :
+    Option Wertung :=
+  ab geltungsbeginn2016 tag <| geeignet.und <|
     match p with
     | .bergfuehrer => Wertung.ofBool (decide (3 ≤ alsBergfuehrer))
     | .canyoningfuehrer => Wertung.ofBool (decide (3 ≤ alsCanyoning))
@@ -78,15 +82,17 @@ def weiteresMitglied (tag : Datum) (p : Pruefung) (alsBergfuehrer alsCanyoning a
 
 /-- Drei Jahre, beide Seiten; beim Sportklettern zählt auch die Zeit als Bergführer. -/
 theorem mitglied_grenzen :
-    weiteresMitglied ⟨2026, 1, 1⟩ .bergfuehrer 3 0 0 = some .ja ∧
-    weiteresMitglied ⟨2026, 1, 1⟩ .bergfuehrer 2 9 9 = some .nein ∧
-    weiteresMitglied ⟨2026, 1, 1⟩ .canyoningfuehrer 9 3 0 = some .ja ∧
-    weiteresMitglied ⟨2026, 1, 1⟩ .canyoningfuehrer 9 2 9 = some .nein ∧
-    weiteresMitglied ⟨2026, 1, 1⟩ .sportkletterlehrer 3 0 0 = some .ja ∧
-    weiteresMitglied ⟨2026, 1, 1⟩ .sportkletterlehrer 0 0 3 = some .ja ∧
-    weiteresMitglied ⟨2026, 1, 1⟩ .sportkletterlehrer 2 0 2 = some .offen ∧
-    weiteresMitglied ⟨2026, 1, 1⟩ .sportkletterlehrer 1 0 1 = some .nein ∧
-    weiteresMitglied ⟨2016, 5, 12⟩ .bergfuehrer 9 9 9 = none := by decide
+    weiteresMitglied ⟨2026, 1, 1⟩ .bergfuehrer 3 0 0 .nein = some .nein ∧
+    weiteresMitglied ⟨2026, 1, 1⟩ .bergfuehrer 3 0 0 .offen = some .offen ∧
+    weiteresMitglied ⟨2026, 1, 1⟩ .bergfuehrer 3 0 0 .ja = some .ja ∧
+    weiteresMitglied ⟨2026, 1, 1⟩ .bergfuehrer 2 9 9 .ja = some .nein ∧
+    weiteresMitglied ⟨2026, 1, 1⟩ .canyoningfuehrer 9 3 0 .ja = some .ja ∧
+    weiteresMitglied ⟨2026, 1, 1⟩ .canyoningfuehrer 9 2 9 .ja = some .nein ∧
+    weiteresMitglied ⟨2026, 1, 1⟩ .sportkletterlehrer 3 0 0 .ja = some .ja ∧
+    weiteresMitglied ⟨2026, 1, 1⟩ .sportkletterlehrer 0 0 3 .ja = some .ja ∧
+    weiteresMitglied ⟨2026, 1, 1⟩ .sportkletterlehrer 2 0 2 .ja = some .offen ∧
+    weiteresMitglied ⟨2026, 1, 1⟩ .sportkletterlehrer 1 0 1 .ja = some .nein ∧
+    weiteresMitglied ⟨2016, 5, 12⟩ .bergfuehrer 9 9 9 .ja = none := by decide
 
 /-- § 8 Abs 1 Satz 3: Vorsitzender und mindestens zwei weitere, alle fachlich geeignet. -/
 def kommissionVollzaehlig (tag : Datum) (vorsitz : Bool) (weitere : Nat) (alleGeeignet : Wertung) : Option Wertung :=
@@ -134,16 +140,6 @@ theorem anpassungslehrgang_offen (anerkannt tag : Datum) (g : Option Datum) (h :
 
 example : anerkennungBesteht ⟨2022, 3, 2⟩ ⟨2030, 1, 1⟩ .anpassungslehrgang none = some .offen :=
   anpassungslehrgang_offen _ _ _ (by decide) (by decide)
-
-/-- § 24 Abs 5 lit b und § 11 Abs 3: Wer wählt zwischen Eignungsprüfung und Anpassungslehrgang? Beim Wanderführer die antragstellende
-    Person; bei den Führern schreibt die Landesregierung die Eignungsprüfung vor. -/
-def wahlrecht (tag : Datum) (wanderfuehrer : Bool) : Option Bool :=
-  ab geltungsbeginn2016 tag wanderfuehrer
-
-/-- Die Antwort folgt nur dem Beruf. -/
-theorem wahlrecht_faelle :
-    wahlrecht ⟨2026, 1, 1⟩ true = some true ∧ wahlrecht ⟨2026, 1, 1⟩ false = some false ∧ wahlrecht ⟨2016, 5, 12⟩ true = none := by
-  decide
 
 /-- § 44 Abs 3: Hat die Behörde den Eingang innerhalb eines Monats bestätigt? Nur für die Verfahren nach § 11 und nach §§ 20 und 24 in
     Verbindung mit § 11 (`unionsnachweis`). -/

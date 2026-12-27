@@ -36,7 +36,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 VwGH 20. 12. 2024, Ra 2024/08/0138 (Entscheidungstext, ergangen zur Pflichtversicherung einer Canyoning-Führerin nach § 4 Abs 2 ASVG):
 
 * ECLI:AT:VWGH:2024:RA2024080138.L00 zu § 13 Abs 3: »Dass die Touren gemäß § 13 Abs. 3 des Vorarlberger Bergführergesetzes persönlich durchzuführen sind, bedeutet zwar, dass für Bergführer stets die persönliche Arbeitspflicht zu bejahen ist.« Persönliche Abhängigkeit folgt daraus für sich noch nicht. Modelliert in
-  `persoenlicheAbhaengigkeit`. Zu § 14 sagt der VwGH, die Bestimmung regle nur, wie für die Sicherheit zu sorgen ist, und schließe
+  `persoenlicheArbeitspflicht`; die Abhängigkeit selbst ist nicht gerechnet. Zu § 14 sagt der VwGH, die Bestimmung regle nur, wie für die Sicherheit zu sorgen ist, und schließe
   Weisungsgebundenheit nicht aus.
 
 Suche im RIS am 27. 12. 2026 (‚Bergführergesetz UND Vorarlberg‘, Volltext der Entscheidungen): Justiz 0, VwGH 1 (diese), LVwG 1
@@ -56,11 +56,13 @@ Suche im RIS am 27. 12. 2026 (‚Bergführergesetz UND Vorarlberg‘, Volltext d
 
 ## Nicht modelliert
 
+* § 13 Abs 1 Satz 1 und Satz 2 über Teilnehmerzahl und weitere Führer, § 14 Abs 1 und 3, § 15 Abs 1 (nur als Pflicht benannt).
 * § 12 Abs 1 und 3 (Ausstellung des Ausweises, Verordnung), § 15 Abs 2 bis 4 (nur als Pflicht benannt, ohne eigene Rechnung), § 16 Abs 2
   (Mindestversicherungssumme durch Verordnung, nicht gelesen), § 18 Abs 1 (Verzicht schriftlich).
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 12–16, 18, 19, 25 Vbg. Bergführergesetz, VwGH Ra 2024/08/0138 | `abbruch_faelle`, `wanderfuehrer_pflichten`
 
 namespace AustrianLawLean.VbgBergfG.Fuehrerpflichten
 
@@ -69,8 +71,8 @@ open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.VbgBergfG.Befugnis (ab geltungsbeginn2016 geltungsbeginn2020)
 
 /-- § 13 Abs 1: Muss die Führung dieser Person abgelehnt werden? -/
-def ablehnen (tag : Datum) (offensichtlichUeberfordert mangelhaftAusgeruestet : Wertung) : Option Wertung :=
-  ab geltungsbeginn2016 tag (offensichtlichUeberfordert.oder mangelhaftAusgeruestet)
+def ablehnen (tag : Datum) (offensichtlichUeberfordert offensichtlichMangelhaftAusgeruestet : Wertung) : Option Wertung :=
+  ab geltungsbeginn2016 tag (offensichtlichUeberfordert.oder offensichtlichMangelhaftAusgeruestet)
 
 /-- Eines der beiden Merkmale genügt. -/
 theorem ablehnen_faelle :
@@ -106,13 +108,26 @@ theorem abbruch_faelle :
     abbruch ⟨2026, 7, 1⟩ .nein .nein = some .keiner ∧ abbruch ⟨2026, 7, 1⟩ .offen .ja = some .offen ∧
     abbruch ⟨2026, 7, 1⟩ .nein .offen = some .offen ∧ abbruch ⟨2016, 5, 12⟩ .ja .nein = none := by decide
 
-/-- § 14 Abs 2 Satz 3: Darf sich der Führer von den Geführten trennen? Nur wenn sie dadurch keinen Gefahren ausgesetzt werden. -/
-def trennen (tag : Datum) (gefahrFuerGefuehrte : Wertung) : Option Wertung :=
-  ab geltungsbeginn2016 tag gefahrFuerGefuehrte.nicht
+/-- § 14 Abs 2 Satz 2 und 1 zusammen: Steht fest, dass abgebrochen werden darf? Pflicht oder Befugnis genügt. -/
+def darfAbbrechen (tag : Datum) (unverantwortbar anordnungenMissachtet : Wertung) : Option Wertung :=
+  ab geltungsbeginn2016 tag (unverantwortbar.oder anordnungenMissachtet)
 
-/-- Beide Seiten. -/
+/-- Missachtete Anordnungen genügen, auch wenn die Verantwortbarkeit offen ist. -/
+theorem darf_abbrechen_faelle :
+    darfAbbrechen ⟨2026, 7, 1⟩ .offen .ja = some .ja ∧ darfAbbrechen ⟨2026, 7, 1⟩ .nein .nein = some .nein ∧
+    darfAbbrechen ⟨2026, 7, 1⟩ .ja .nein = some .ja ∧ darfAbbrechen ⟨2016, 5, 12⟩ .ja .ja = none := by decide
+
+/-- § 14 Abs 2 Satz 3 (‚nur … wenn‘): Werden die Geführten durch die Trennung Gefahren ausgesetzt, darf sich der Führer nicht trennen;
+    sonst ist nicht ausgeschlossen, dass er darf, aber der Satz allein erlaubt es nicht (`offen`). -/
+def trennen (tag : Datum) (gefahrFuerGefuehrte : Wertung) : Option Wertung :=
+  ab geltungsbeginn2016 tag <|
+    match gefahrFuerGefuehrte with
+    | .ja => .nein
+    | _ => .offen
+
+/-- Gefahr schließt die Trennung aus. -/
 theorem trennen_faelle :
-    trennen ⟨2026, 7, 1⟩ .nein = some .ja ∧ trennen ⟨2026, 7, 1⟩ .ja = some .nein ∧ trennen ⟨2026, 7, 1⟩ .offen = some .offen := by
+    trennen ⟨2026, 7, 1⟩ .nein = some .offen ∧ trennen ⟨2026, 7, 1⟩ .ja = some .nein ∧ trennen ⟨2026, 7, 1⟩ .offen = some .offen := by
   decide
 
 /-- Art der Führung. -/
@@ -145,7 +160,7 @@ def gilt (tag : Datum) (a : Art) (v : Vorschrift) : Option Bool :=
       | .ausweisMitfuehren | .ausweisVorlegen | .persoenlichFuehren => false
     | _ => true
 
-/-- § 25: Wanderführer sind nur an § 13 Abs 1 und 5 sowie §§ 14 bis 16 gebunden. -/
+/-- § 25 (für in Vorarlberg berechtigte Wanderführer; im Ausflugsverkehr gilt § 12 Abs 2 nach § 23 Abs 6 sinngemäß): Wanderführer sind nur an § 13 Abs 1 und 5 sowie §§ 14 bis 16 gebunden. -/
 theorem wanderfuehrer_pflichten :
     gilt ⟨2026, 7, 1⟩ .wanderfuehrer .p13Abs1 = some true ∧
     gilt ⟨2026, 7, 1⟩ .wanderfuehrer .paragraph14 = some true ∧
@@ -156,17 +171,18 @@ theorem wanderfuehrer_pflichten :
     gilt ⟨2026, 7, 1⟩ .bergfuehrer .persoenlichFuehren = some true ∧
     gilt ⟨2016, 5, 12⟩ .wanderfuehrer .p13Abs1 = none := by decide
 
-/-- § 13 Abs 4: Darf zur Vorbereitung einer geplanten Schitour beim Schilaufen unterrichtet werden? Nur Bergführer, und nur die für
+/-- § 13 Abs 4: Darf zur Vorbereitung einer geplanten Schitour beim Schilaufen unterrichtet werden? Nur Bergführer, nur gegenüber den zu führenden Personen, und nur die für
     diese Schitour erforderlichen Fertigkeiten. -/
-def schiunterricht (tag : Datum) (a : Art) (geplanteSchitour noetigDafuer : Bool) : Option Bool :=
-  ab geltungsbeginn2016 tag (decide (a = .bergfuehrer) && geplanteSchitour && noetigDafuer)
+def schiunterricht (tag : Datum) (a : Art) (zuFuehrendePerson geplanteSchitour noetigDafuer : Bool) : Option Bool :=
+  ab geltungsbeginn2016 tag (decide (a = .bergfuehrer) && zuFuehrendePerson && geplanteSchitour && noetigDafuer)
 
 /-- Beide Voraussetzungen; andere Führer nicht. -/
 theorem schiunterricht_faelle :
-    schiunterricht ⟨2026, 1, 10⟩ .bergfuehrer true true = some true ∧
-    schiunterricht ⟨2026, 1, 10⟩ .bergfuehrer false true = some false ∧
-    schiunterricht ⟨2026, 1, 10⟩ .bergfuehrer true false = some false ∧
-    schiunterricht ⟨2026, 1, 10⟩ .sportkletterlehrer true true = some false := by decide
+    schiunterricht ⟨2026, 1, 10⟩ .bergfuehrer false true true = some false ∧
+    schiunterricht ⟨2026, 1, 10⟩ .bergfuehrer true true true = some true ∧
+    schiunterricht ⟨2026, 1, 10⟩ .bergfuehrer true false true = some false ∧
+    schiunterricht ⟨2026, 1, 10⟩ .bergfuehrer true true false = some false ∧
+    schiunterricht ⟨2026, 1, 10⟩ .sportkletterlehrer true true true = some false := by decide
 
 /-- Was mit dem Ausweis zu geschehen hat. -/
 inductive Ausweisfolge where
@@ -194,17 +210,17 @@ theorem ausweisfolge_faelle :
     ausweisfolge ⟨2026, 1, 1⟩ .ruhen = some .hinterlegen ∧ ausweisfolge ⟨2020, 2, 29⟩ .widerruf = none ∧
     ausweisfolge ⟨2016, 5, 13⟩ .ruhen = some .hinterlegen := by decide
 
-/-- VwGH Ra 2024/08/0138 (**Anwendung** nur auf Führer, für die § 13 Abs 3 gilt): Die Pflicht zur persönlichen Führung begründet die
-    persönliche Arbeitspflicht, aber für sich noch keine persönliche Abhängigkeit im Sinn des § 4 Abs 2 ASVG. `ueberwiegen`: die
-    übrigen Merkmale der Abhängigkeit überwiegen. Für Wanderführer (§ 25 verweist nicht auf § 13 Abs 3) antwortet das Modell mit `none`. -/
-def persoenlicheAbhaengigkeit (a : Art) (ueberwiegen : Wertung) : Option Wertung :=
-  if a = .wanderfuehrer then none else some ueberwiegen
+/-- VwGH Ra 2024/08/0138: § 13 Abs 3 begründet die persönliche Arbeitspflicht. Für Wanderführer (§ 25 verweist nicht auf § 13 Abs 3)
+    antwortet das Modell mit `none`. Ob persönliche Abhängigkeit im Sinn des § 4 Abs 2 ASVG vorliegt, folgt daraus allein nicht und wird
+    nicht gerechnet. -/
+def persoenlicheArbeitspflicht (tag : Datum) (a : Art) : Option Bool :=
+  if a = .wanderfuehrer then none else ab geltungsbeginn2016 tag true
 
-/-- Die persönliche Arbeitspflicht allein entscheidet nichts. -/
-theorem arbeitspflicht_allein_offen :
-    persoenlicheAbhaengigkeit .canyoningfuehrer .offen = some .offen ∧
-    persoenlicheAbhaengigkeit .bergfuehrer .nein = some .nein ∧
-    persoenlicheAbhaengigkeit .sportkletterlehrer .ja = some .ja ∧
-    persoenlicheAbhaengigkeit .wanderfuehrer .ja = none := by decide
+/-- Ein Fall je Art. -/
+theorem arbeitspflicht_faelle :
+    persoenlicheArbeitspflicht ⟨2019, 7, 1⟩ .canyoningfuehrer = some true ∧
+    persoenlicheArbeitspflicht ⟨2019, 7, 1⟩ .bergfuehrer = some true ∧
+    persoenlicheArbeitspflicht ⟨2019, 7, 1⟩ .wanderfuehrer = none ∧
+    persoenlicheArbeitspflicht ⟨2016, 5, 12⟩ .bergfuehrer = none := by decide
 
 end AustrianLawLean.VbgBergfG.Fuehrerpflichten

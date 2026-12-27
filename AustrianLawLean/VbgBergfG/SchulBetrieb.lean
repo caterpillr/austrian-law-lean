@@ -1,7 +1,7 @@
 import AustrianLawLean.VbgBergfG.Befugnis
 
 /-!
-# Vorarlberger Bergführergesetz: Betrieb der Schulen (§§ 27 Abs 3 und 6, 28, 29 Abs 1 bis 3, 30 Abs 2, 31, 33 Abs 1 und 4)
+# Vorarlberger Bergführergesetz: Betrieb der Schulen (§§ 27 Abs 3 und 6, 28, 29 Abs 1 bis 3, 31, 33 Abs 1 und 4)
 
 Fassung: RIS, Landesrecht Vorarlberg, Gesetzesnummer `20000436` (Abruf 27. Dezember 2026). Dokumentnummern: § 27 `LVB40039725`,
 § 28 `LVB40039726`, § 29 `LVB40039727`, § 30 `LVB40039728`, § 33 `LVB40039730` (je ab 1. März 2020), § 31 `LVB40011850` (ab 13. Mai
@@ -41,14 +41,15 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Nicht modelliert
 
-* § 28 Abs 2 und 3 (Anzeigen ohne Frist), § 30 Abs 1 (Verweis auf §§ 13 bis 15, siehe `VbgBergfG.Fuehrerpflichten`), § 30 Abs 2
-  nur als Pflicht ohne Frist, § 30 Abs 3 (Ausweisen), § 31 Abs 2 und 3 (Mindestsumme durch Verordnung, Überwachung), § 32
+* § 28 Abs 2 und 3 (Anzeigen ohne Frist), § 30 Abs 1 (Verweis auf §§ 13 bis 15, nicht gerechnet), § 30 Abs 2
+  (Anzeige ohne Frist, ohne Funktion), § 30 Abs 3 (Ausweisen), § 31 Abs 2 und 3 (Mindestsumme durch Verordnung, Überwachung), § 32
   (Lehrstoff: Katalog).
-* Die fachliche Befähigung selbst (§§ 5 bis 11, 24) steht in `VbgBergfG.Anerkennung`; die Gehilfen an Kletterwänden mit ihrer
+* Die fachliche Befähigung selbst (§§ 5 bis 11, 24) ist Eingabe (Teile in `VbgBergfG.Anerkennung`); die Gehilfen an Kletterwänden mit ihrer
   Anzeigefrist in `VbgBergfG.Schulen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 27–31, 33 Vbg. Bergführergesetz | `leitung_faelle`, `uebergang_faelle`
 
 namespace AustrianLawLean.VbgBergfG.SchulBetrieb
 
@@ -68,33 +69,34 @@ theorem gemeinsam_faelle :
     gemeinsam ⟨2026, 1, 1⟩ [.ja, .offen] = some .offen ∧ gemeinsam ⟨2026, 1, 1⟩ [] = none ∧
     gemeinsam ⟨2020, 2, 29⟩ [.ja] = none := by decide
 
-/-- § 27 Abs 6: Darf die Bezeichnung verwendet werden? Vorbehalten sind die vier Namen und jede Bezeichnung, die auf die Vermittlung
+/-- § 27 Abs 6 (nur der Vorbehalt; § 27 Abs 4 über den Namen ist nicht geprüft): Ist die Bezeichnung nicht vorbehalten? Vorbehalten sind die vier Namen und jede Bezeichnung, die auf die Vermittlung
     in diesen Bereichen hinweist. -/
-def bezeichnungZulaessig (tag : Datum) (bewilligt : Bool) (einerDerVierNamen : Bool) (weistHin : Wertung) : Option Wertung :=
+def bezeichnungNichtVorbehalten (tag : Datum) (bewilligt : Bool) (einerDerVierNamen : Bool) (weistHin : Wertung) : Option Wertung :=
   ab geltungsbeginn2020 tag <|
     if bewilligt then .ja else (Wertung.ofBool einerDerVierNamen |>.oder weistHin).nicht
 
 /-- Ohne Bewilligung ist jede hinweisende Bezeichnung unzulässig. -/
 theorem bezeichnung_faelle :
-    bezeichnungZulaessig ⟨2026, 1, 1⟩ true true .ja = some .ja ∧
-    bezeichnungZulaessig ⟨2026, 1, 1⟩ false true .nein = some .nein ∧
-    bezeichnungZulaessig ⟨2026, 1, 1⟩ false false .ja = some .nein ∧
-    bezeichnungZulaessig ⟨2026, 1, 1⟩ false false .nein = some .ja ∧
-    bezeichnungZulaessig ⟨2026, 1, 1⟩ false false .offen = some .offen := by decide
+    bezeichnungNichtVorbehalten ⟨2026, 1, 1⟩ true true .ja = some .ja ∧
+    bezeichnungNichtVorbehalten ⟨2026, 1, 1⟩ false true .nein = some .nein ∧
+    bezeichnungNichtVorbehalten ⟨2026, 1, 1⟩ false false .ja = some .nein ∧
+    bezeichnungNichtVorbehalten ⟨2026, 1, 1⟩ false false .nein = some .ja ∧
+    bezeichnungNichtVorbehalten ⟨2026, 1, 1⟩ false false .offen = some .offen := by decide
 
-/-- § 28 Abs 1: Ist die Leitung in Ordnung? Der Inhaber leitet selbst und hat einen Stellvertreter, der § 27 Abs 2 erfüllt. -/
-def leitungOrdnungsgemaess (tag : Datum) (leitetSelbst stellvertreterBestellt : Bool) (stellvertreterErfuellt27 : Wertung) :
+/-- § 28 Abs 1: Ist die Leitung in Ordnung? Der Inhaber leitet selbst (oder ist verhindert) und hat einen Stellvertreter, der § 27 Abs 2 erfüllt. -/
+def leitungOrdnungsgemaess (tag : Datum) (leitetSelbst verhindert stellvertreterBestellt : Bool) (stellvertreterErfuellt27 : Wertung) :
     Option Wertung :=
   ab geltungsbeginn2020 tag <|
-    if leitetSelbst && stellvertreterBestellt then stellvertreterErfuellt27 else .nein
+    if (leitetSelbst || verhindert) && stellvertreterBestellt then stellvertreterErfuellt27 else .nein
 
 /-- Alle drei Voraussetzungen. -/
 theorem leitung_faelle :
-    leitungOrdnungsgemaess ⟨2026, 1, 1⟩ true true .ja = some .ja ∧
-    leitungOrdnungsgemaess ⟨2026, 1, 1⟩ false true .ja = some .nein ∧
-    leitungOrdnungsgemaess ⟨2026, 1, 1⟩ true false .ja = some .nein ∧
-    leitungOrdnungsgemaess ⟨2026, 1, 1⟩ true true .offen = some .offen ∧
-    leitungOrdnungsgemaess ⟨2026, 1, 1⟩ true true .nein = some .nein := by decide
+    leitungOrdnungsgemaess ⟨2026, 1, 1⟩ false true true .ja = some .ja ∧
+    leitungOrdnungsgemaess ⟨2026, 1, 1⟩ true false true .ja = some .ja ∧
+    leitungOrdnungsgemaess ⟨2026, 1, 1⟩ false false true .ja = some .nein ∧
+    leitungOrdnungsgemaess ⟨2026, 1, 1⟩ true false false .ja = some .nein ∧
+    leitungOrdnungsgemaess ⟨2026, 1, 1⟩ true false true .offen = some .offen ∧
+    leitungOrdnungsgemaess ⟨2026, 1, 1⟩ true false true .nein = some .nein := by decide
 
 /-- Wer in der Schule eingesetzt werden soll. -/
 inductive Lehrperson where

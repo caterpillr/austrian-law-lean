@@ -35,8 +35,9 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Lesarten
 
 * Der Katalog des § 46 Abs 1 ist abschließend: Nennt er eine Pflicht für eine Rolle nicht, ist deren Verletzung nach § 46 nicht
-  strafbar (`false`); Übertretungen nach anderen Gesetzen und lit p (Verordnungen) bleiben unberührt.
-* lit n: Die Aufzählung wird nach Rollen gelesen (Führer § 21 Abs 7, Wanderführer § 23 Abs 6, Betreiber § 34 Abs 3).
+  strafbar (`nein`); Übertretungen nach anderen Gesetzen und lit p (Verordnungen) bleiben unberührt.
+* lit n: Sicher erfasst sind Führer mit § 21 Abs 7, Wanderführer mit § 23 Abs 6 und Betreiber mit § 34 Abs 3; andere Zuordnungen
+  und die übrigen Pflichten im Ausflugsverkehr bleiben `offen`.
 * Ein Bewilligungsinhaber, der zugleich als Führer tätig ist, wird nur nach der angegebenen Rolle beurteilt.
 
 ## Befunde
@@ -58,6 +59,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 45, 46 Vbg. Bergführergesetz | `sicherheitspflicht_abs1`, `persoenlich_ohne_strafe`
 
 namespace AustrianLawLean.VbgBergfG.Strafen
 
@@ -94,94 +96,112 @@ inductive Pflicht where
   deriving DecidableEq, Repr
 
 /-- Ob § 46 Abs 1 lit d bis h, k, l oder n die Verletzung dieser Pflicht in dieser Rolle nennt. Die Pflicht muss die Person in
-    ihrer Rolle überhaupt treffen; das prüft die Funktion nicht. -/
-def genannt : Rolle → Pflicht → Bool
+    ihrer Rolle überhaupt treffen; das prüft die Funktion nicht. Im Ausflugsverkehr ordnet lit n die drei Absätze den Personen nicht
+    ausdrücklich einzeln zu, und ob die Pflichten der §§ 12 bis 19 auswärtige Führer treffen, sagt § 21 nicht: dort `offen`. -/
+def genannt : Rolle → Pflicht → Wertung
   | .fuehrer, p =>
     match p with
-    | .p12Abs2 | .p13Abs1 | .p13Abs2 | .p14Abs2 | .p14Abs3 | .p15Abs1 | .p15Abs2bis4 | .p16Abs1 | .p18Abs4 | .p19 => true
-    | _ => false
-  | .anwaerter, p => decide (p = .p20Abs5)
+    | .p12Abs2 | .p13Abs1 | .p13Abs2 | .p14Abs2 | .p14Abs3 | .p15Abs1 | .p15Abs2bis4 | .p16Abs1 | .p18Abs4 | .p19 => .ja
+    | _ => .nein
+  | .anwaerter, p => Wertung.ofBool (decide (p = .p20Abs5))
   | .wanderfuehrer, p =>
     match p with
-    | .p13Abs1 | .p14Abs2 | .p14Abs3 | .p15Abs1 | .p15Abs2bis4 | .p16Abs1 | .p26Abs3 => true
-    | _ => false
+    | .p13Abs1 | .p14Abs2 | .p14Abs3 | .p15Abs1 | .p15Abs2bis4 | .p16Abs1 | .p26Abs3 => .ja
+    | _ => .nein
   | .inhaber, p =>
     match p with
-    | .p28 | .p29 | .p30Abs3 | .p31 | .p13Abs1 | .p13Abs5 | .p14Abs1 | .p14Abs2 | .p14Abs3 | .p15Abs2bis4 => true
-    | _ => false
+    | .p28 | .p29 | .p30Abs3 | .p31 | .p13Abs1 | .p13Abs5 | .p14Abs1 | .p14Abs2 | .p14Abs3 | .p15Abs2bis4 => .ja
+    | _ => .nein
   | .stellvertreter, p =>
     match p with
-    | .p29 | .p30Abs3 | .p31 | .p13Abs1 | .p13Abs5 | .p14Abs1 | .p14Abs2 | .p14Abs3 | .p15Abs2bis4 => true
-    | _ => false
+    | .p29 | .p30Abs3 | .p31 | .p13Abs1 | .p13Abs5 | .p14Abs1 | .p14Abs2 | .p14Abs3 | .p15Abs2bis4 => .ja
+    | _ => .nein
   | .lehrkraft, p =>
     match p with
-    | .p30Abs3 | .p13Abs1 | .p13Abs5 | .p14Abs1 | .p14Abs2 | .p14Abs3 | .p15Abs2bis4 => true
-    | _ => false
-  | .ausflugFuehrer, p => decide (p = .p21Abs7)
-  | .ausflugWanderfuehrer, p => decide (p = .p23Abs6)
-  | .ausflugBetreiber, p => decide (p = .p34Abs3)
+    | .p30Abs3 | .p13Abs1 | .p13Abs5 | .p14Abs1 | .p14Abs2 | .p14Abs3 | .p15Abs2bis4 => .ja
+    | _ => .nein
+  | .ausflugFuehrer, p =>
+    match p with
+    | .p21Abs7 => .ja
+    | _ => .offen
+  | .ausflugWanderfuehrer, p =>
+    match p with
+    | .p23Abs6 => .ja
+    | _ => .offen
+  | .ausflugBetreiber, p =>
+    match p with
+    | .p34Abs3 => .ja
+    | _ => .offen
 
 /-- § 46 Abs 1: Ist die Verletzung der Pflicht am Tattag strafbar? -/
-def strafbar (tattag : Datum) (r : Rolle) (p : Pflicht) : Option Bool :=
+def strafbar (tattag : Datum) (r : Rolle) (p : Pflicht) : Option Wertung :=
   ab geltungsbeginn2020 tattag (genannt r p)
 
 /-- § 14 Abs 1: Führer nicht (lit d bis f), Lehrkräfte, Stellvertreter und Inhaber ja (lit l). -/
 theorem sicherheitspflicht_abs1 :
-    strafbar ⟨2026, 7, 1⟩ .fuehrer .p14Abs1 = some false ∧
-    strafbar ⟨2026, 7, 1⟩ .fuehrer .p14Abs2 = some true ∧
-    strafbar ⟨2026, 7, 1⟩ .lehrkraft .p14Abs1 = some true ∧
-    strafbar ⟨2026, 7, 1⟩ .stellvertreter .p14Abs1 = some true ∧
-    strafbar ⟨2026, 7, 1⟩ .inhaber .p14Abs1 = some true ∧
+    strafbar ⟨2026, 7, 1⟩ .fuehrer .p14Abs1 = some .nein ∧
+    strafbar ⟨2026, 7, 1⟩ .fuehrer .p14Abs2 = some .ja ∧
+    strafbar ⟨2026, 7, 1⟩ .lehrkraft .p14Abs1 = some .ja ∧
+    strafbar ⟨2026, 7, 1⟩ .stellvertreter .p14Abs1 = some .ja ∧
+    strafbar ⟨2026, 7, 1⟩ .inhaber .p14Abs1 = some .ja ∧
     strafbar ⟨2020, 2, 29⟩ .fuehrer .p14Abs2 = none := by decide
 
 /-- § 13 Abs 3 (persönlich führen) nennt kein Buchstabe. -/
-theorem persoenlich_ohne_strafe (r : Rolle) : genannt r .p13Abs3 = false := by cases r <;> rfl
+theorem persoenlich_ohne_strafe (r : Rolle) (h : r ≠ .ausflugFuehrer ∧ r ≠ .ausflugWanderfuehrer ∧ r ≠ .ausflugBetreiber) :
+    genannt r .p13Abs3 = .nein := by
+  cases r <;> first | rfl | simp at h
 
-example : strafbar ⟨2026, 7, 1⟩ .fuehrer .p13Abs3 = some false := by decide
+example : genannt .fuehrer .p13Abs3 = .nein := persoenlich_ohne_strafe _ (by decide)
+
+example : strafbar ⟨2026, 7, 1⟩ .fuehrer .p13Abs3 = some .nein := by decide
 
 /-- § 30 Abs 2 (Unterbrechung und Wiederaufnahme anzeigen) nennt kein Buchstabe. -/
-theorem unterbrechung_ohne_strafe (r : Rolle) : genannt r .p30Abs2 = false := by cases r <;> rfl
+theorem unterbrechung_ohne_strafe (r : Rolle) (h : r ≠ .ausflugFuehrer ∧ r ≠ .ausflugWanderfuehrer ∧ r ≠ .ausflugBetreiber) :
+    genannt r .p30Abs2 = .nein := by
+  cases r <;> first | rfl | simp at h
 
-example : strafbar ⟨2026, 7, 1⟩ .inhaber .p30Abs2 = some false := by decide
+example : genannt .inhaber .p30Abs2 = .nein := unterbrechung_ohne_strafe _ (by decide)
+
+example : strafbar ⟨2026, 7, 1⟩ .inhaber .p30Abs2 = some .nein := by decide
 
 /-- § 20 Abs 6 mit § 16: Anwärter müssen versichert sein, lit g nennt das nicht. -/
 theorem anwaerter_versicherung_ohne_strafe :
-    strafbar ⟨2026, 7, 1⟩ .anwaerter .p16Abs1 = some false ∧
-    strafbar ⟨2026, 7, 1⟩ .anwaerter .p20Abs5 = some true ∧
-    strafbar ⟨2026, 7, 1⟩ .fuehrer .p16Abs1 = some true := by decide
+    strafbar ⟨2026, 7, 1⟩ .anwaerter .p16Abs1 = some .nein ∧
+    strafbar ⟨2026, 7, 1⟩ .anwaerter .p20Abs5 = some .ja ∧
+    strafbar ⟨2026, 7, 1⟩ .fuehrer .p16Abs1 = some .ja := by decide
 
 /-- lit d bis h: Stichproben je Buchstabe. -/
 theorem fuehrer_und_wanderfuehrer :
-    strafbar ⟨2026, 7, 1⟩ .fuehrer .p12Abs2 = some true ∧
-    strafbar ⟨2026, 7, 1⟩ .fuehrer .p13Abs2 = some true ∧
-    strafbar ⟨2026, 7, 1⟩ .fuehrer .p18Abs4 = some true ∧
-    strafbar ⟨2026, 7, 1⟩ .fuehrer .p19 = some true ∧
-    strafbar ⟨2026, 7, 1⟩ .fuehrer .p13Abs5 = some false ∧
-    strafbar ⟨2026, 7, 1⟩ .fuehrer .p20Abs5 = some false ∧
-    strafbar ⟨2026, 7, 1⟩ .wanderfuehrer .p13Abs1 = some true ∧
-    strafbar ⟨2026, 7, 1⟩ .wanderfuehrer .p13Abs2 = some false ∧
-    strafbar ⟨2026, 7, 1⟩ .wanderfuehrer .p12Abs2 = some false ∧
-    strafbar ⟨2026, 7, 1⟩ .wanderfuehrer .p14Abs1 = some false ∧
-    strafbar ⟨2026, 7, 1⟩ .wanderfuehrer .p26Abs3 = some true := by decide
+    strafbar ⟨2026, 7, 1⟩ .fuehrer .p12Abs2 = some .ja ∧
+    strafbar ⟨2026, 7, 1⟩ .fuehrer .p13Abs2 = some .ja ∧
+    strafbar ⟨2026, 7, 1⟩ .fuehrer .p18Abs4 = some .ja ∧
+    strafbar ⟨2026, 7, 1⟩ .fuehrer .p19 = some .ja ∧
+    strafbar ⟨2026, 7, 1⟩ .fuehrer .p13Abs5 = some .nein ∧
+    strafbar ⟨2026, 7, 1⟩ .fuehrer .p20Abs5 = some .nein ∧
+    strafbar ⟨2026, 7, 1⟩ .wanderfuehrer .p13Abs1 = some .ja ∧
+    strafbar ⟨2026, 7, 1⟩ .wanderfuehrer .p13Abs2 = some .nein ∧
+    strafbar ⟨2026, 7, 1⟩ .wanderfuehrer .p12Abs2 = some .nein ∧
+    strafbar ⟨2026, 7, 1⟩ .wanderfuehrer .p14Abs1 = some .nein ∧
+    strafbar ⟨2026, 7, 1⟩ .wanderfuehrer .p26Abs3 = some .ja := by decide
 
 /-- lit k und l: § 28 trifft nur den Inhaber, §§ 29 und 31 auch den Stellvertreter, § 30 Abs 3 alle drei. -/
 theorem schule_rollen :
-    strafbar ⟨2026, 7, 1⟩ .inhaber .p28 = some true ∧
-    strafbar ⟨2026, 7, 1⟩ .stellvertreter .p28 = some false ∧
-    strafbar ⟨2026, 7, 1⟩ .stellvertreter .p29 = some true ∧
-    strafbar ⟨2026, 7, 1⟩ .stellvertreter .p31 = some true ∧
-    strafbar ⟨2026, 7, 1⟩ .lehrkraft .p29 = some false ∧
-    strafbar ⟨2026, 7, 1⟩ .lehrkraft .p30Abs3 = some true ∧
-    strafbar ⟨2026, 7, 1⟩ .lehrkraft .p15Abs1 = some false ∧
-    strafbar ⟨2026, 7, 1⟩ .lehrkraft .p15Abs2bis4 = some true := by decide
+    strafbar ⟨2026, 7, 1⟩ .inhaber .p28 = some .ja ∧
+    strafbar ⟨2026, 7, 1⟩ .stellvertreter .p28 = some .nein ∧
+    strafbar ⟨2026, 7, 1⟩ .stellvertreter .p29 = some .ja ∧
+    strafbar ⟨2026, 7, 1⟩ .stellvertreter .p31 = some .ja ∧
+    strafbar ⟨2026, 7, 1⟩ .lehrkraft .p29 = some .nein ∧
+    strafbar ⟨2026, 7, 1⟩ .lehrkraft .p30Abs3 = some .ja ∧
+    strafbar ⟨2026, 7, 1⟩ .lehrkraft .p15Abs1 = some .nein ∧
+    strafbar ⟨2026, 7, 1⟩ .lehrkraft .p15Abs2bis4 = some .ja := by decide
 
 /-- lit n: je Rolle im Ausflugsverkehr ihr Absatz. -/
 theorem ausflug_ausweisen :
-    strafbar ⟨2026, 7, 1⟩ .ausflugFuehrer .p21Abs7 = some true ∧
-    strafbar ⟨2026, 7, 1⟩ .ausflugWanderfuehrer .p23Abs6 = some true ∧
-    strafbar ⟨2026, 7, 1⟩ .ausflugBetreiber .p34Abs3 = some true ∧
-    strafbar ⟨2026, 7, 1⟩ .ausflugFuehrer .p23Abs6 = some false ∧
-    strafbar ⟨2026, 7, 1⟩ .ausflugBetreiber .p21Abs7 = some false := by decide
+    strafbar ⟨2026, 7, 1⟩ .ausflugFuehrer .p21Abs7 = some .ja ∧
+    strafbar ⟨2026, 7, 1⟩ .ausflugWanderfuehrer .p23Abs6 = some .ja ∧
+    strafbar ⟨2026, 7, 1⟩ .ausflugBetreiber .p34Abs3 = some .ja ∧
+    strafbar ⟨2026, 7, 1⟩ .ausflugFuehrer .p23Abs6 = some .offen ∧
+    strafbar ⟨2026, 7, 1⟩ .ausflugBetreiber .p21Abs7 = some .offen := by decide
 
 /-- Der Buchstabe des § 46 Abs 1, soweit es für die Mitwirkung der Bundespolizei darauf ankommt. -/
 inductive Delikt where
