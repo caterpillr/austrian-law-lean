@@ -281,10 +281,11 @@ theorem nicht_beurteilt_ab_herbst_2027 :
     nochmals ⟨2027, 8, 31⟩ { beispielVerlauf with grund := .andersNichtBeurteilt } = .offen ∧ nochmals ⟨2027, 9, 1⟩ { beispielVerlauf with grund := .andersNichtBeurteilt } = .ja ∧
     nochmals ⟨2027, 8, 31⟩ { beispielVerlauf with grund := .andersNichtBeurteilt, wiederholt := 3 } = .nein := by decide +kernel
 
-/-- **Antrag auf Wiederholung:** Ist die Prüfung am Mittwoch, 22. September 2027, geht der Antrag bis Mittwoch, 25. August. Bei einer Prüfung am Montag, 27. September, ist es sicher bis Montag, 30. August. -/
+/-- **Antrag auf Wiederholung:** Ist die Prüfung am Mittwoch, 22. September 2027, geht der Antrag bis Mittwoch, 25. August. Bei einer Prüfung am Montag, 27. September, ist es sicher bis Montag, 30. August. Fällt der Tag auf den Nationalfeiertag, ist der Tag danach offen. -/
 theorem antrag_vier_wochen_vorher :
     antragRechtzeitig ⟨2027, 9, 22⟩ ⟨2027, 8, 25⟩ = .ja ∧ antragRechtzeitig ⟨2027, 9, 22⟩ ⟨2027, 8, 26⟩ = .nein ∧ antragRechtzeitig ⟨2027, 9, 27⟩ ⟨2027, 8, 30⟩ = .ja ∧
-    antragRechtzeitig ⟨2027, 11, 29⟩ ⟨2027, 11, 1⟩ = .offen ∧ antragRechtzeitig ⟨2027, 11, 29⟩ ⟨2027, 10, 29⟩ = .ja ∧ antragRechtzeitig ⟨2027, 11, 29⟩ ⟨2027, 11, 3⟩ = .nein := by decide +kernel
+    antragRechtzeitig ⟨2027, 11, 29⟩ ⟨2027, 11, 1⟩ = .offen ∧ antragRechtzeitig ⟨2027, 11, 29⟩ ⟨2027, 10, 29⟩ = .ja ∧ antragRechtzeitig ⟨2027, 11, 29⟩ ⟨2027, 11, 3⟩ = .nein ∧
+    [25, 27, 28].map (fun t => antragRechtzeitig ⟨2027, 11, 23⟩ ⟨2027, 10, t⟩) = [.ja, .offen, .nein] := by decide +kernel
 
 /-- **Drei Jahre für die abschließende Arbeit:** Erster Termin am 19. Februar 2027, also bis Dienstag, 19. Februar 2030. Für Prüfungen vor dem Haupttermin 2027 ist es offen. -/
 theorem drei_jahre_fuer_die_arbeit :
