@@ -2423,6 +2423,7 @@ import AustrianLawLean.Fragen.SozialhilfeLaender
 import AustrianLawLean.Fragen.SozialhilfeLaender3
 import AustrianLawLean.Fragen.SozialhilfeNiederoesterreich
 import AustrianLawLean.Fragen.SozialhilfeOberoesterreich
+import AustrianLawLean.Fragen.SozialhilfeSalzburg
 import AustrianLawLean.Fragen.Sozialversicherung
 import AustrianLawLean.Fragen.Spaltung
 import AustrianLawLean.Fragen.Staatsbuergerschaft
@@ -4271,6 +4272,11 @@ import AustrianLawLean.SbgSG.Pflichten
 import AustrianLawLean.SbgSG.Sammlung
 import AustrianLawLean.SbgSHG.Ansprueche
 import AustrianLawLean.SbgSHG.Ersatz
+import AustrianLawLean.SbgSHG.Heim
+import AustrianLawLean.SbgSHG.Kostentragung
+import AustrianLawLean.SbgSHG.Leistungsanspruch
+import AustrianLawLean.SbgSHG.Richtsatz
+import AustrianLawLean.SbgSHG.Rueckerstattung
 import AustrianLawLean.SbgSSchG.Ausbildung
 import AustrianLawLean.SbgSSchG.Befugnis
 import AustrianLawLean.SbgSSchG.Begleiter
