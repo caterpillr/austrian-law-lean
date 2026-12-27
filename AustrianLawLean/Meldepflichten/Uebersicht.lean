@@ -54,12 +54,13 @@ import AustrianLawLean.StmkJagdG.Abschuss
 import AustrianLawLean.TirJagdG.Abschuss
 import AustrianLawLean.StmkGVBG.Freistellung
 import AustrianLawLean.SbgGVBG.Freistellung
+import AustrianLawLean.SbgFischG.Bewirtschaftung
 
 /-!
 # Meldepflichten im Überblick: die Zeilen der Übersichtsseite
 
 Die Seite `meldepflichten.html` ordnet nach dem Ereignis (Umzug, Geburt, Heirat, Arbeit, Leistungen, Todesfall, Fund und
-Verlust, Jagd), wem was bis wann zu melden ist. Dieses Modul rechnet nichts neu: Jeder Satz wertet die Funktion des Gesetzesmoduls
+Verlust, Jagd, Fischen), wem was bis wann zu melden ist. Dieses Modul rechnet nichts neu: Jeder Satz wertet die Funktion des Gesetzesmoduls
 an den Grenzen aus, auf die sich die Zelle „Bis wann“ stützt. Quellen mit Wortlaut und RIS-Nummer stehen in den
 Gesetzesmodulen. Ohne Satz bleiben nur Zeilen, deren Inhalt ein RIS-Verweis ist (Abmeldung nach einem Tod).
 
@@ -475,5 +476,10 @@ theorem jagd_krankes_wild_sbg :
 /-- Krankes Wild in Kärnten: unverzüglich der Bezirksverwaltungsbehörde und dem Bezirksjägermeister (§ 52 Abs 4 K-JG). -/
 theorem jagd_krankes_wild_ktn :
     KtnJG.Abschuss.notfallAnzeigeStellen ⟨2026, 5, 1⟩ = some [.bezirksverwaltungsbehoerde, .bezirksjaegermeister] := by decide +kernel
+
+/-- Fangverzeichnis in Salzburg: bis 31. Jänner des folgenden Jahres (§ 10 Abs 1 Sbg. Fischereigesetz 2002). -/
+theorem fischen_fangverzeichnis_sbg :
+    SbgFischG.Bewirtschaftung.fangverzeichnisRechtzeitig 2027 ⟨2028, 1, 31⟩ = some .ja ∧
+    SbgFischG.Bewirtschaftung.fangverzeichnisRechtzeitig 2027 ⟨2028, 2, 1⟩ = some .nein := by decide +kernel
 
 end AustrianLawLean.Meldepflichten.Uebersicht

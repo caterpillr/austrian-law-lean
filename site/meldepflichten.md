@@ -14,7 +14,7 @@ versäumt, muss je nach Gesetz mit einer Strafe, einer Rückforderung oder dem V
 
 [Umzug](#umzug) · [Kind](#kind) · [Heirat, Scheidung, Name](#heirat-scheidung-name) · [Arbeit und Krankheit](#arbeit-und-krankheit) ·
 [Änderungen bei Leistungen](#anderungen-bei-leistungen) · [Todesfall](#todesfall) · [Fund, Schenkung, Verlust](#fund-schenkung-verlust) ·
-[Jagd](#jagd)
+[Jagd](#jagd) · [Fischen](#fischen)
 
 ## Umzug
 
@@ -174,6 +174,12 @@ mit dem die Grenze zum ersten Mal überschritten wird. Grundstücke zählen hier
 | Sie haben in Kärnten planpflichtiges Wild, Schwarzwild oder Damwild erlegt, gefangen oder tot gefunden. | Kärntner Jägerschaft, elektronisch im Jagdinformationssystem | Pflicht: binnen einer Woche. Bei zusätzlichem Abschuss für mehrere Jagdgebiete unverzüglich. | Jagdausübungsberechtigte | [§ 58 Kärntner Jagdgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020203/LKT40020203.html) · [Modell](AustrianLawLean/KtnJG/Abschuss.lean) |
 | Sie haben in Salzburg Wild erlegt, das an großen Qualen litt, seuchenverdächtig oder augenscheinlich krank war. | Hegemeisterin oder Hegemeister; bei Seuchenverdacht auch die Jagdbehörde | Pflicht: unverzüglich, mit den näheren Umständen. | – | [§ 56 Abs 1 Salzburger Jagdgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40004072/LSB40004072.html) · [Modell](AustrianLawLean/SbgJagdG/Abschuss.lean) |
 | Sie haben in Kärnten Wild erlegt, das an großen Qualen oder Siechtum litt, krank oder seuchenverdächtig war. | Bezirksverwaltungsbehörde und Bezirksjägermeisterin oder Bezirksjägermeister | Pflicht: unverzüglich, mit den Gründen. | – | [§ 52 Abs 4 Kärntner Jagdgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015332/LKT40015332.html) · [Modell](AustrianLawLean/KtnJG/Abschuss.lean) |
+
+## Fischen
+
+| Was ist passiert | Wem melden | Bis wann | Wer muss | Gesetz und Modell |
+|---|---|---|---|---|
+| Sie haben in Salzburg eine Jahresfischerkarte und haben Fische oder Krebse gefangen. | Bewirtschafter des Fischwassers | Pflicht: Fangverzeichnis je Fischwasser bis spätestens 31. Jänner des folgenden Jahres. Fällt dieser Tag auf ein Wochenende, geben Sie es vorher ab. | wer die Jahresfischerkarte hat | [§ 10 Abs 1 Salzburger Fischereigesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40004129/LSB40004129.html) · [Modell](AustrianLawLean/SbgFischG/Bewirtschaftung.lean) |
 
 Weitere Antworten: [Meldepflicht](fragen/besuch-hotel-und-anmeldung.html), [Geburt, Tod und Namen](fragen/personenstandsgesetz-2013.html),
 [Was Sie melden müssen](fragen/was-sie-melden-muessen.html).
