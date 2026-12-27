@@ -121,6 +121,7 @@ der Zulassungsbesitzer weiter verpflichtet bleibt; das Modell sagt dazu `none`.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10011384/p103a/abs3: Vertretung des Mieters nach § 103 Abs 9.
 * Die einzelnen Pflichten der Z 1 bis 3 (Inhalt von § 45 Abs 2, § 56 Abs 1, § 57a, § 102, § 103 Abs 1
   Z 1 bis 3, § 104 Abs 3), die sinngemäße Geltung von § 103 Abs 9 (Abs 3), die Anfrage der Behörde an den
   Mieter und deren Frist, die Haftung nach Strafen (siehe `KFG/Strafen`), Tatort und Spruch
@@ -193,7 +194,11 @@ inductive Traeger where
   | mieterGleichgestellt
   deriving DecidableEq, Repr
 
-/-- § 103a Abs 1 Z 1 bis 3 KFG: Träger der Pflicht, wenn ohne Lenker vermietet wird. -/
+/-- § 103a Abs 1 Z 1 bis 3 KFG: Träger der Pflicht, wenn ohne Lenker vermietet wird.
+    * @key 10011384/p103a/abs1/satz1
+    * @key 10011384/p103a/abs1/z1
+    * @key 10011384/p103a/abs1/z2
+    * @key 10011384/p103a/abs1/z3 -/
 def traegerBeiMiete : Pflicht → Traeger
   | .par45Abs2 | .par56Abs1 | .par57aAbs5 => .mieterGleichgestellt
   | .par33Abs2FSG | .par102Abs1Satz2 | .par102Abs7 | .par102Abs8 => .mieter
@@ -279,7 +284,16 @@ inductive LkwNachweis where
   | fahrschule
   deriving DecidableEq, Repr
 
-/-- § 103 Abs 1 Z 5 KFG: Darf der Lastkraftwagen vermietet werden? Nur gegen einen der Nachweise. -/
+/-- § 103 Abs 1 Z 5 KFG: Darf der Lastkraftwagen vermietet werden? Nur gegen einen der Nachweise.
+    * @key 10011384/p103/abs1/z5/satz1
+    * @key 10011384/p103/abs1/z5/lita/satz1
+    * @key 10011384/p103/abs1/z5/lita/litaa
+    * @key 10011384/p103/abs1/z5/lita/litbb
+    * @key 10011384/p103/abs1/z5/litb
+    * @key 10011384/p103/abs1/z5/litc
+    * @key 10011384/p103/abs1/z5/litd
+    * @key 10011384/p103/abs1/z5/lite
+    * @key 10011384/p103/abs1/z5/litf -/
 def lkwVermietungErlaubt (nachweise : List LkwNachweis) : Bool := !nachweise.isEmpty
 
 /-- Nachweise der Mieter eines Omnibusses (Z 4 lit a bis d). -/
@@ -296,11 +310,19 @@ inductive OmnibusNachweis where
   | fahrschule
   deriving DecidableEq, Repr
 
-/-- § 103 Abs 1 Z 4 KFG: Darf der Omnibus vermietet werden? Nur gegen einen der Nachweise. -/
+/-- § 103 Abs 1 Z 4 KFG: Darf der Omnibus vermietet werden? Nur gegen einen der Nachweise.
+    * @key 10011384/p103/abs1/z4/satz1
+    * @key 10011384/p103/abs1/z4/lita/satz1
+    * @key 10011384/p103/abs1/z4/lita/litaa
+    * @key 10011384/p103/abs1/z4/lita/litbb
+    * @key 10011384/p103/abs1/z4/litb
+    * @key 10011384/p103/abs1/z4/litc
+    * @key 10011384/p103/abs1/z4/litd -/
 def omnibusVermietungErlaubt (nachweise : List OmnibusNachweis) : Bool := !nachweise.isEmpty
 
 /-- § 103a Abs 4 KFG: Die Regeln der Abs 1 bis 3 gelten nicht bei Mietverträgen nach Z 4 lit c, also dem
-    Nachweis der unentgeltlichen privaten Personenbeförderung. -/
+    Nachweis der unentgeltlichen privaten Personenbeförderung.
+    * @key 10011384/p103a/abs4 -/
 def ausnahmeAbs4 (n : OmnibusNachweis) : Bool := decide (n = .privatUnentgeltlich)
 
 /-- Beispiele für Z 5: Ein Nachweis genügt, kein Nachweis nicht. -/
@@ -344,7 +366,9 @@ inductive Adressat where
   deriving DecidableEq, Repr
 
 /-- § 103a Abs 2 Satz 2 KFG: Bei der Miete aus einem anderen EU-Mitgliedstaat geht die Anfrage direkt an
-    den Mieter; sonst an den Zulassungsbesitzer. -/
+    den Mieter; sonst an den Zulassungsbesitzer.
+    * @key 10011384/p103a/abs2/satz1
+    * @key 10011384/p103a/abs2/satz2 -/
 def anfrageAn (v : Vermietung) : Adressat :=
   if v.mieterfall && v.ausAnderemEuStaat then .mieter else .zulassungsbesitzer
 

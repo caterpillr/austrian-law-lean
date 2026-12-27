@@ -19,6 +19,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH `KFG 1967 §98a` 27 Treffe
 * **VwGH Ra 2020/02/0063, 13. 10. 2020:** Das Gerät muss mit allen nötigen Teilen vorhanden und in diesem Moment geeignet sein. Das erging zur Fassung vor dem 16. Dezember 2020, die einzelne Teile nicht nannte.
 * **VwGH Ra 2020/02/0259, 21. 3. 2022:** Bleibt unklar, ob Teile gefehlt haben, darf nicht gestraft werden (alte Fassung).
 * **VwGH Ra 2020/02/0028, 21. 7. 2020:** Die Polizei darf verlangen, dass der Lenker die Motorhaube öffnet.
+* **VwGH Ra 2020/02/0064, 21. 4. 2021** (`ECLI:AT:VWGH:2021:RA2020020064.L02`): Bestraft werden kann jeder, der ein solches Gerät einbaut, auch in ein fremdes Auto (`.L09`).
 * **VwGH Ra 2025/02/0176, 10. 11. 2025:** Eine misslungene Messung darf als Hinweis auf die Eignung des Geräts gewertet werden.
 
 ## Zweifel
