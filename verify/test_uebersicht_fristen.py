@@ -24,6 +24,19 @@ AB_WANN = {
     "karenzEnde": "rückwärts vom Ende der Karenz", "kenntnisScheidungsgrund": "Kenntnis des Scheidungsgrundes",
     "vertragsabschluss": "Vertragsabschluss", "kenntnisSchaden": "Kenntnis von Schaden und Schädiger",
     "rechnung": "Tag, an dem eine Rechnung möglich war", "nichtgebrauch": "erste Möglichkeit, das Recht auszuüben",
+    "rechtskraft": "Eintritt der Rechtskraft",
+    "aufforderungAbholen": "Zustellung der Aufforderung zum Abholen",
+    "aufforderungPraemie": "Aufforderung zur Zahlung, frühestens ab Vertragsschluss",
+    "mahnung": "Zugang der Mahnung",
+    "ablehnung": "Zugang der begründeten Ablehnung",
+    "faelligkeit": "Fälligkeit der Leistung",
+    "anschlag": "Anschlag des Beschlusses im Haus",
+    "mietende": "Ihre Kündigung oder die Einigung über das Mietende",
+    "rueckstellung": "Rückgabe der Wohnung",
+    "entbindung": "Geburt",
+    "geburtstermin": "rückwärts vom errechneten Geburtstermin",
+    "rechtskraftScheidung": "Rechtskraft der Scheidung",
+    "anordnung": "Anordnung durch die Polizei",
     "jahresende": "Ende des Veranlagungsjahres", "geschaeftsjahrEnde": "Ende des Geschäftsjahrs",
 }
 FREI = {
@@ -55,10 +68,22 @@ SOLL = [
      "§ 264 BAO", "NOR40189978", "BAO/Beschwerde"),
     ("arbeitnehmerveranlagung", "Arbeitnehmerveranlagung beantragen", "Der Antrag ist verspätet",
      "§ 41 EStG", "NOR40274881", "EStG/Veranlagung"),
+    ("geldstrafeZahlen", "Verwaltungsstrafe bezahlen, wenn sie rechtskräftig ist", "Mahnung, dann wird vollstreckt",
+     "§ 54b VStG", "NOR40280812", "VStG/GeldstrafenKosten54b"),
+    ("lenkerauskunft", "Schriftlich gefragt, wer Ihr Auto gelenkt hat: Lenkerauskunft geben", "Geldstrafe bis 10 000 Euro",
+     "§ 103 KFG", "NOR40253991", "KFG/Lenkerauskunft"),
+    ("abschleppen", "Abgeschlepptes Auto abholen (ohne Kennzeichen, weggeworfen oder aus der Abschleppzone: nur 2 Monate)", "Das Auto kann dem Straßenerhalter gehören",
+     "§ 89a StVO", "NOR40245692", "StVO/Abschleppen"),
+    ("steuerNachzahlung", "Nachzahlung aus einem Steuerbescheid", "Säumniszuschlag",
+     "§ 210 BAO", "NOR40013957", "BAO/Saeumnis"),
+    ("finanzAufhebung", "Falschen Finanzamtsbescheid ohne Beschwerde aufheben lassen (Antrag)", "Die Aufhebung ist in der Regel nicht mehr möglich",
+     "§ 299 BAO + § 302", "NOR40145131 NOR40145133", "BAO/Aufhebung299"),
     ("zahlungsbefehl", "Einspruch gegen einen Zahlungsbefehl", "Der Zahlungsbefehl kann vollstreckt werden; Wiedereinsetzung",
      "§ 248 ZPO", "NOR40030230", "ZPO/Notfristen464"),
     ("klagebeantwortung", "Klagebeantwortung", "Versäumungsurteil auf Antrag der Gegenseite",
      "§ 230 ZPO", "NOR40030213", "ZPO/Klage226"),
+    ("versaeumungWiderspruch", "Widerspruch gegen ein Versäumungsurteil, weil die Klagebeantwortung fehlte", "Das Urteil bleibt; Wiedereinsetzung",
+     "§ 397a ZPO", "NOR40030256", "ZPO/Versaeumungsurteil396"),
     ("berufung", "Berufung gegen ein Urteil", "Das Urteil wird rechtskräftig; Wiedereinsetzung",
      "§ 464 ZPO", "NOR12039811", "ZPO/Notfristen464"),
     ("rekurs", "Rekurs gegen einen Beschluss (Regelfall)", "Wiedereinsetzung",
@@ -69,6 +94,10 @@ SOLL = [
      "§ 454 ZPO", "NOR12020595", "ZPO/Besitzstoerung454"),
     ("strafurteil", "Strafurteil: Berufung oder Nichtigkeitsbeschwerde anmelden", "Das Rechtsmittel ist verloren",
      "§ 284 StPO + § 466", "NOR40267192 NOR40267205", "StPO/Beendigung"),
+    ("exekutionEinspruch", "Einspruch gegen eine vereinfacht bewilligte Exekution (Titel fehlt oder passt nicht)", "Einspruch nicht mehr möglich",
+     "§ 54c EO", "NOR40234037", "EO/Bewilligungsverfahren54b"),
+    ("exekutionRekurs", "Rekurs gegen einen Beschluss im Exekutionsverfahren (Regelfall)", "Der Rekurs ist verspätet",
+     "§ 65 EO", "NOR40234042", "EO/Rekurs65"),
     ("onlineKauf", "Rücktritt beim Online-Kauf und beim Vertrag außerhalb der Geschäftsräume", "Ohne Belehrung läuft die Frist länger",
      "§ 11 FAGG", "NOR40162337", "FAGG/Ruecktrittsfrist"),
     ("ruecktrittUmstaende", "Rücktritt, weil ein Umstand ausbleibt, den der Unternehmer als wahrscheinlich dargestellt hat (etwa eine Förderung)", "Rücktritt nicht mehr möglich",
@@ -81,6 +110,16 @@ SOLL = [
      "§ 933 ABGB", "NOR40237220", "ABGB/VerjaehrungHemmung"),
     ("gewaehrleistungSonstige", "Gewährleistung bei Reparaturen beweglicher Sachen und beim Kauf von Privat", "Rechte verjähren",
      "§ 933 ABGB", "NOR40237220", "ABGB/VerjaehrungHemmung"),
+    ("versRuecktritt", "Vom Versicherungsvertrag zurücktreten (Lebensversicherung: 30 Tage; online oder telefonisch abgeschlossen gilt anderes)", "Rücktritt nicht mehr möglich",
+     "§ 5c VersVG", "NOR40279617", "VersVG/Beendigung"),
+    ("erstpraemie", "Erste Prämie bezahlen (Polizze erhalten, Versicherung hat zur Zahlung aufgefordert und auf die Folgen hingewiesen)", "Rücktritt der Versicherung, kein Schutz",
+     "§ 38 VersVG", "NOR12037672", "VersVG/Praemienverzug"),
+    ("folgepraemie", "Laufende Prämie nach der Mahnung bezahlen (Frist laut Mahnung, mindestens; Gebäude-Feuer: mindestens 1 Monat)", "Kein Schutz, die Versicherung darf kündigen",
+     "§ 39 VersVG", "NOR12037674", "VersVG/Praemienverzug"),
+    ("versKlage", "Versicherung klagen, die schriftlich begründet abgelehnt und auf die Frist hingewiesen hat (nur noch bis Mai 2027; dann unsicher, früher klagen)", "Die Versicherung muss nicht zahlen",
+     "§ 12 VersVG", "NOR40138454", "VersVG/Verjaehrung"),
+    ("versVerjaehrung", "Geld aus einem Versicherungsvertrag einfordern", "Der Anspruch ist verjährt",
+     "§ 12 VersVG", "NOR40138454", "VersVG/Verjaehrung"),
     ("mieterKuendigung", "Kündigung bei monatlicher Miete (wenn nichts anderes vereinbart ist): so lange vor dem Kündigungstermin zustellen", "Zu diesem Termin ist es zu spät",
      "§ 560 ZPO", "NOR12020706", "ZPO/Aufkuendigung560"),
     ("aufkuendigungEinwendungen", "Einwendungen gegen eine gerichtliche Aufkündigung", "Die Aufkündigung wird rechtskräftig; Wiedereinsetzung",
@@ -89,6 +128,16 @@ SOLL = [
      "§ 16 MRG", "NOR40273694", "MRG/Mietzins"),
     ("wohnungszusage", "Wohnung oder Haus am Tag der ersten Besichtigung zugesagt: zurücktreten", "Rücktritt nicht mehr möglich",
      "§ 30a KSchG", "NOR40162138", "KSchG/Immobiliengeschaefte"),
+    ("wegBeschluss", "Beschluss der Wohnungseigentümer anfechten (Formfehler, Gesetzwidrigkeit, fehlende Mehrheit)", "Der Beschluss bleibt",
+     "§ 24 WEG", "NOR40240614", "WEG/Minderheit"),
+    ("wegVerwaltung", "Beschluss über eine außerordentliche Verwaltung bekämpfen (nicht vorher verständigt: 6 Monate)", "Der Beschluss bleibt",
+     "§ 29 WEG", "NOR40240617", "WEG/Minderheit"),
+    ("mietErsatz", "Als Mieter Ersatz für wesentliche Verbesserungen (Heizung, Bad) beim Vermieter schriftlich mit Rechnungen anzeigen", "Kein Ersatz mehr",
+     "§ 10 MRG", "NOR40080532", "MRG/VeraenderungErsatz"),
+    ("mieterAufwand", "Als Mieter eigene Ausgaben einklagen, die der Vermieter hätte tragen müssen oder die ihm nützen", "Der Anspruch ist verloren",
+     "§ 1097 ABGB", "NOR12018826", "ABGB/BestandGebrauch"),
+    ("vermieterSchaden", "Als Vermieter Schäden an der Wohnung einklagen", "Der Anspruch ist verloren",
+     "§ 1111 ABGB", "NOR12018840", "ABGB/BestandGebrauch"),
     ("kuendigungsanfechtung", "Kündigung anfechten", "Anfechtung nicht mehr möglich",
      "§ 105 ArbVG", "NOR40245727", "ArbVG/Kuendigungsverfahren"),
     ("urlaubVerjaehrt", "Urlaub verjährt", "Der Urlaub ist verjährt",
@@ -99,6 +148,10 @@ SOLL = [
      "Der gewünschte Beginn ist nicht gesichert", "§ 15j MSchG", "NOR40178140", "MSchG/Mutterschutz"),
     ("karenzAustritt", "Nach der Karenz wegen der Geburt vorzeitig austreten", "Das besondere Austrittsrecht ist weg",
      "§ 15r MSchG", "NOR40111599", "MSchG/KarenzErsatzAustritt15m"),
+    ("karenzMelden", "Karenz als Mutter melden (Früh-, Mehrlings- oder Kaiserschnittgeburt: 12 Wochen)", "Karenz vielleicht nur noch mit Einverständnis des Arbeitgebers",
+     "§ 15 MSchG", "NOR40255811", "MSchG/Meldungen"),
+    ("papamonat", "Papamonat beim Arbeitgeber ankündigen", "Der Anspruch ist nicht gesichert",
+     "§ 1a VKG", "NOR40216903", "VKG/Meldungen"),
     ("pflichtteil", "Pflichtteil einklagen", "Der Anspruch ist verjährt",
      "§ 1487a ABGB", "NOR40173068", "ABGB/VerjaehrungKurzeFristen"),
     ("scheidungVerschulden", "Scheidung wegen Verschuldens", "Dieser Scheidungsgrund zählt nicht mehr",
@@ -107,6 +160,10 @@ SOLL = [
      "§ 1487 ABGB", "NOR40173066", "ABGB/VerjaehrungKlage"),
     ("rekursAusserstreit", "Rekurs in Familien-, Erb- und anderen Außerstreitsachen (Regelfall)", "Der Rekurs ist verspätet",
      "§ 46 AußStrG", "NOR40124991", "AussStrG/Rekurs"),
+    ("aufteilung", "Nach der Scheidung Vermögen und Ersparnisse aufteilen (Vereinbarung oder Antrag bei Gericht)", "Der Anspruch ist weg",
+     "§ 95 EheG", "NOR12024836", "EheG/Aufteilung"),
+    ("betretungsverbot", "Nach einem Betretungsverbot länger geschützt bleiben: einstweilige Verfügung so früh beantragen, dass das Gericht die Polizei noch rechtzeitig verständigt", "Das Verbot endet",
+     "§ 38a SPG", "NOR40235793", "SPG/Betretungsverbot"),
     ("schadenersatz", "Schadenersatz", "Der Anspruch ist verjährt",
      "§ 1489 ABGB", "NOR12019236", "ABGB/VerjaehrungSchadenersatz"),
     ("rechnungen", "Rechnungen für Waren und Leistungen eines Betriebs", "Der Anspruch ist verjährt",
@@ -157,22 +214,23 @@ MODELL_ERKLAERUNG = '[Modell](AustrianLawLean/BAO/Erklaerung133.lean)'
 SOLL_ERKLAERUNG = [
     '| Einkommen-, Körperschaft-, Umsatzsteuer, Feststellung | bis Ende Juni über FinanzOnline; Papier nur bei Unzumutbarkeit, dann Ende April, jeweils im Folgejahr | für 2026: Mittwoch, 30. Juni 2027 (Papier: Freitag, 30. April 2027) | nächster Werktag | Verspätungszuschlag bis 10 % möglich, unter 50 Euro keiner | [§ 134 BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263545/NOR40263545.html), [§ 135](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40043933/NOR40043933.html) · [Modell](AustrianLawLean/BAO/Erklaerung133.lean) |',
     '| Dasselbe mit Steuerberatung in der Quote | 31. März des zweitfolgenden Jahres, bei Verlängerung 30. Juni; betriebliche Feststellung früher | für 2025: Mittwoch, 31. März 2027 | nächster Werktag | Abberufung | [§ 134a BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40258397/NOR40258397.html), [Quotenregelungsverordnung](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40262391/NOR40262391.html) · [Modell](AustrianLawLean/BAO/Erklaerung133.lean) |',
+    '| Umsatzsteuer-Voranmeldung samt Zahlung (wenn Sie eine abgeben müssen) | bis zum 15. des zweitfolgenden Monats | für Jänner 2027: Montag, 15. März 2027 | nächster Werktag, auch nach dem 24.12. | Säumniszuschlag | [§ 21 UStG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40265464/NOR40265464.html), [§ 210 BAO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40013957/NOR40013957.html) · [Modell](AustrianLawLean/UStG/Veranlagung.lean) |',
 ]
 # Absätze nach der COVID-Tabelle, deren Daten in einem Satz des Moduls stehen müssen.
 DATEN_SAETZE = {"* **Jahresversammlung:**": ("jahresabschluss_covid_versammlung", set()),
                 "* **1. bis 30. Oktober 2022:**": ("jahresabschluss_covid_tabelle", set())}
 # Zahlen, Einheiten und Monatsnamen aller Texte außerhalb der Tabellen, und die Dokumentnummern ihrer Links, je in der Reihenfolge der Seite.
-ZAHLEN = "ein ein ein eine Tagen ein keine 25 Dezember 2026 Tage Werktag einem Werktag 24 Dezember Tage eine ein höchstens ein zwei Wochen 71 33 drei Monate 308 49 50 ein Tage einen vier Wochen drei Monaten 67 2026 16 Oktober 2023 28 April 2028 eine einem 28 April 2026 nicht 21 28 April 2027 58 10 Dezember 2026 zwei Wochen 24 Dezember 28 Dezember 2026 29 Dezember nicht 14 Tagen 461 2 15 Juli 17 August 24 Dezember 6 Jänner 222 39 4 23 ein eine einen 27 nicht vier Wochen 14 Tage 521 nicht ein einen 14 Tagen 397 einer 26 November 2026 24 Dezember 6 Jänner 7 Jänner 2027 eine 14 Tage 11 kein einem 18 50 Euro 1 höchstens zwölf Monate 12 nicht ein 3 nicht spätestens einen Monat nicht 3 keine 14 Tage ein zwei Werktagen 13 zwei Jahre ein Jahr ein Jahr 10 4 933 4 nicht 9 14 Tagen 30 Tagen 5 12 März 2027 14 Tage 26 März 30 März nicht 26 März Tag nicht 33 1 Tag spätestens einen Monat 30 frühestens sechs Monate einem Jahr drei Monaten 29 einer nicht 31 Jänner 2027 spätestens 31 Dezember 2026 Monate drei Jahren zwei Wochen einer 107 nicht zwei Wochen einem nicht 106 34 Tag nicht nicht Tagen eine drei Monate einer drei Monaten zwei Monate höchstens ein Monat 19 20 1159 mindestens zwei Wochen Woche 19 nicht nicht sechs Monaten vier Wochen 26 Wochen vier Wochen 13 Wochen 19 nicht 31 Dezember 2024 31 Dezember 2026 nicht 1 Jänner 2027 drei Jahre frühestens ein Jahr dreißig Jahre sechs Monate nicht zehn Jahre drei Jahre nicht nicht nicht eine mindestens vier Wochen 157 Tag zwölf Monate eine eine eine keine spätestens zwölf Monaten einer zwei Wochen 28 April 2026 nicht 43 12 März 2026 drei Jahre 12 März 2027 12 März 2030 drei Jahren 1486 spätestens 10 Jahren 6 10 Jahre 13 eine nicht 3 Dezember 2026 3 Dezember 2029 4 Dezember 2029 nicht einen 31 Dezember Tag einen nicht nicht 278 279 fünf Monate acht Monaten 27 ein neun Monaten 22 Monate 21 22 fünf Monate nicht 18 31 Dezember 2026 31 Mai 2027 31 August 2027 30 September 2027 Tag 31 Dezember nicht einem Tag 31 Oktober 2022 22 Juli 2019 30 Juni 2022 zwölf Monate 31 Oktober 2022 nicht 2 19 1 30 Oktober 2022 30 Juni 2023 neun Monate neun Monate nicht Tage Tag nicht Wochen eine Monaten Monats nicht 33 eine nicht einer Tag 169 einer ein Tag nicht 17 24 Dezember eine 33 2 108 3 nicht eine nicht Tage nicht Tagen"
-BELEGE = "NOR40254634 NOR40235311 NOR40145137 NOR40280810 NOR40280811 NOR40150743 NOR40271965 NOR40124567 NOR40124564 NOR40124905 NOR40124990 NOR40106053 NOR40105052 NOR40030256 NOR40162337 NOR40245435 NOR40279239 NOR40162338 NOR40204682 NOR40204683 NOR40176283 NOR40279639 NOR40237220 NOR40237226 NOR40279617 NOR40105103 NOR40162138 NOR40273695 NOR40123098 NOR12097081 NOR12092403 NOR12092388 NOR40198599 NOR40273789 NOR12113709 NOR40243247 NOR40204947 NOR40271925 NOR40108842 NOR40153328 NOR12036592 NOR40214165 NOR40167724 NOR12160322 NOR40275603 NOR40029832 NOR40167773 NOR12037024 NOR40249084 NOR40254631 NOR12112274 NOR40096031"
+ZAHLEN = "ein ein ein eine Tagen ein keine 27 Dezember 2026 Tage Werktag einem Werktag 24 Dezember Tage eine ein höchstens ein zwei Wochen 71 33 drei Monate 308 49 50 ein Tage Tag keine einen vier Wochen drei Monaten 67 2026 16 Oktober 2023 28 April 2028 eine einem 28 April 2026 nicht 21 28 April 2027 58 10 Dezember 2026 zwei Wochen 24 Dezember 28 Dezember 2026 29 Dezember nicht 14 Tagen 461 2 15 Juli 17 August 24 Dezember 6 Jänner 222 39 4 23 ein eine einen 27 nicht vier Wochen 14 Tage 521 eine ein nicht 54 keine einer 26 November 2026 24 Dezember 6 Jänner 7 Jänner 2027 eine 14 Tage 11 kein einem 18 50 Euro 1 höchstens zwölf Monate 12 nicht ein 3 nicht spätestens einen Monat nicht 3 keine 14 Tage ein zwei Werktagen 13 zwei Jahre ein Jahr ein Jahr 10 4 933 4 nicht 9 12 März 2027 14 Tage 26 März 30 März nicht 26 März einer 31 Mai 2027 5 März 2027 5 März 2030 Tag nicht 33 1 Tag spätestens einen Monat 30 frühestens sechs Monate einem Jahr drei Monaten 29 einer nicht 31 Jänner 2027 spätestens 31 Dezember 2026 Monate drei Jahren zwei Wochen einer 107 nicht zwei Wochen einem nicht 106 34 Tag nicht nicht Tagen eine drei Monate einer drei Monaten zwei Monate spätestens fünf 10 2 4 höchstens ein Monat 19 20 1159 mindestens zwei Wochen Woche 19 nicht nicht sechs Monaten vier Wochen 26 Wochen vier Wochen 13 Wochen 19 nicht 31 Dezember 2024 31 Dezember 2026 nicht 1 Jänner 2027 drei Jahre frühestens ein Jahr dreißig Jahre sechs Monate nicht zehn Jahre drei Jahre nicht nicht nicht eine mindestens vier Wochen 157 Tag zwölf Monate eine eine eine keine spätestens zwölf Monaten einer zwei Wochen 28 April 2026 nicht 43 12 März 2026 drei Jahre 12 März 2027 12 März 2030 drei Jahren 1486 spätestens 10 Jahren 6 10 Jahre 13 eine nicht 3 Dezember 2026 3 Dezember 2029 4 Dezember 2029 nicht einen 31 Dezember Tag einen nicht nicht 278 279 fünf Monate acht Monaten 27 ein neun Monaten 22 Monate 21 22 fünf Monate nicht 18 31 Dezember 2026 31 Mai 2027 31 August 2027 30 September 2027 Tag 31 Dezember nicht einem Tag 31 Oktober 2022 22 Juli 2019 30 Juni 2022 zwölf Monate 31 Oktober 2022 nicht 2 19 1 30 Oktober 2022 30 Juni 2023 neun Monate neun Monate nicht Tage Tag nicht Wochen eine Monaten Monats nicht 33 eine nicht einer Tag 169 einer ein Tag nicht 17 24 Dezember eine 33 2 108 3 nicht eine nicht Tage nicht Tagen"
+BELEGE = "NOR40254634 NOR40235311 NOR40145137 NOR40280810 NOR40280811 NOR40150743 NOR40271965 NOR40124567 NOR40124564 NOR40124905 NOR40124990 NOR40106053 NOR40105052 NOR40234037 NOR40162337 NOR40245435 NOR40279239 NOR40162338 NOR40204682 NOR40204683 NOR40176283 NOR40279639 NOR40237220 NOR40237226 NOR40105103 NOR40162138 NOR40273695 NOR40123098 NOR12097081 NOR12092403 NOR40178133 NOR12097392 NOR12092388 NOR40198599 NOR40273789 NOR12113709 NOR40243247 NOR40204947 NOR40271925 NOR40108842 NOR40153328 NOR12036592 NOR40214165 NOR40167724 NOR12160322 NOR40275603 NOR40029832 NOR40167773 NOR12037024 NOR40249084 NOR40254631 NOR12112274 NOR40096031"
 ZAHLWORT = (r"\d+|\b(?:ein(?:e[rmn]?)?|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|vierzehn|dreißig)\b"
             r"|\b(?:Tag(?:e|en)?|Werktag(?:e|en)?|Woche(?:n)?|Monat(?:e|en|s)?|Jahr(?:e|en|s)?|Euro|Uhr|Jänner|Februar|März|April|Mai|Juni"
             r"|Juli|August|September|Oktober|November|Dezember|frühestens|spätestens|höchstens|mindestens|nicht|kein(?:e)?)\b")
 MONATE = "Jänner Februar März April Mai Juni Juli August September Oktober November Dezember".split()
-BEREICH = {"behoerde": "Behörde und Steuer", "gericht": "Gericht", "kauf": "Kauf und Vertrag", "wohnen": "Wohnen",
+BEREICH = {"behoerde": "Behörde und Steuer", "gericht": "Gericht", "kauf": "Kauf und Vertrag", "versicherung": "Versicherung", "wohnen": "Wohnen",
            "arbeit": "Arbeit", "familieErbe": "Familie und Erbe", "schaden": "Schaden und Verjährung", "firma": "Firma: Jahresabschluss"}
 # Daten im Beispieltext, die nicht als Literal im Satz stehen: rechnerisches Ende und Grenzen der Hemmung.
-SOLL_SUMMEN = "7f98368aef 5e0332b33d 73dbc771d8 6324f89e25 43f6406b4c b70d19fb79 4d2dfedc52 3eb21dae51 2f6e5dcdd2 bc1ecb9290 f8134dea75 74f2231e7f 5a60476a27 2b3931a799 7f98368aef 6cb44e4181 af9156807a 108687b4a2 b457d2018e 230b8c49e7 3f64b586ab df63ab9639 7f98368aef edeeb1db8f b3c81d6c58 13f1c423f5 964008dcbd 8100915d44 7c4b6499b6 7f98368aef 7cec280e26 796257c33c ae9d8a4a0a e0ae945207 7f98368aef 05a19cff13 2514cc5a51 502ac4d923 12029fbb3a 130f969a5a 7f98368aef 8681d2e1d2 5d36afffe2 7b4b252f85 d4219c36ac 7f98368aef 84a3c51d60 f321942b8d e6fd16942d 7f98368aef fcba77d778 d899fdf240 e9e4e3b35d b341d50ce0 f0cf6f237a c9adeb5d12 fe04c572c0 3b6123f5f2 7d01b0e718 e9bf925829 e99d82dfdb 1b1b9675f0"
-SOLL_REST = "2f038b2609"
+SOLL_SUMMEN = "7f98368aef 5e0332b33d 73dbc771d8 6324f89e25 43f6406b4c b70d19fb79 4d2dfedc52 3eb21dae51 2f6e5dcdd2 bc1ecb9290 f8134dea75 7176923382 f3d5391184 19328d398c 2abe8433c7 ef9e08beac 74f2231e7f 5a60476a27 2b3931a799 5ac9ea2612 7f98368aef 6cb44e4181 af9156807a 23f41e85fe 108687b4a2 b457d2018e 230b8c49e7 3f64b586ab df63ab9639 05c5e1ee85 2d70477df9 7f98368aef edeeb1db8f b3c81d6c58 13f1c423f5 964008dcbd 8100915d44 7c4b6499b6 7f98368aef 603c9a7cee 7fa43e9638 e0506fedd7 1e0c72f7e7 f0d5813ced 7f98368aef 7cec280e26 796257c33c ae9d8a4a0a e0ae945207 58e7132983 e5f4f820bc 3e1c718da1 eb0b010a69 bcb9ad7d73 7f98368aef 05a19cff13 2514cc5a51 502ac4d923 12029fbb3a 130f969a5a 3b8419316d cb8157cc6e 7f98368aef 8681d2e1d2 5d36afffe2 7b4b252f85 d4219c36ac 5ae9ed5752 7346d7747f 7f98368aef 84a3c51d60 f321942b8d e6fd16942d 7f98368aef fcba77d778 d899fdf240 e9e4e3b35d b341d50ce0 f0cf6f237a c9adeb5d12 fe04c572c0 3b6123f5f2 7d01b0e718 e9bf925829 e99d82dfdb 1b1b9675f0"
+SOLL_REST = "b0d07b1be9"
 # Die Fehlerseite zu § 4 Abs 3 COVID-19-GesG, als Ganzes.
 SOLL_FEHLERSEITE = "ccada39ab1"
 ZUSAETZLICH = {"behoerde": {(2026, 12, 24), (None, 12, 24)}, "gericht": {(None, 12, 24), (None, 1, 6)}, "kauf": {(None, 3, 26)},
@@ -363,7 +421,7 @@ for text, name, extra in pruefen:
 
 # Jedes Datum der Tabelle zur Steuererklärung steht als `tagNr` im Modul.
 ERKLAERUNG = (ROOT / "AustrianLawLean/BAO/Erklaerung133.lean").read_text(encoding="utf-8")
-belegt = {(int(j), int(m), int(t)) for j, m, t in re.findall(r"tagNr (\d{4}) (\d+) (\d+)", ERKLAERUNG)}
+belegt = {(int(j), int(m), int(t)) for j, m, t in re.findall(r"tagNr (\d{4}) (\d+) (\d+)", ERKLAERUNG + abschnitt("theorem beispiel_voranmeldung ", "decide +kernel"))}
 fremd = {d for d in daten("\n".join(SOLL_ERKLAERUNG)) if d[0] is not None and d not in belegt}
 if fremd:
     fehler.append(f"Daten zur Steuererklärung ohne Satz: {sorted(fremd)}")
