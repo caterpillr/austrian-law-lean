@@ -9,7 +9,8 @@ import AustrianLawLean.FSG.Stichtag
 Wer beim Bundesheer oder in der Heeresverwaltung einen Heeresführerschein erworben hat, kann ein Jahr nach dem Ausscheiden den zivilen Führerschein beantragen.
 
 Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0: § 22 (`NOR40277347`) FSG, Gesetzesnummer `10012723`. § 1 Abs 1a Z 6 lässt für Heeresfahrzeuge §§ 22, 37 und 38 gelten (`FSG/Geltung1`). Die Regeln werden ab dem
-1. Oktober 2015 gerechnet: Die Fassung dieses Tages (`NOR40172248`) unterscheidet sich von der geltenden nur in den Bezeichnungen der Ministerien.
+1. Oktober 2015 gerechnet: Die Fassung dieses Tages (`NOR40172248`) unterscheidet sich von der geltenden nur in den Bezeichnungen der Ministerien. Die Regel über das Erlöschen (Abs 7a) nimmt keinen Tag und gilt für den
+heutigen Text.
 
 § 22 Abs 7 FSG: „Der Besitzer einer Heereslenkberechtigung kann bis zum Ablauf eines Jahres nach seinem Ausscheiden aus dem Präsenzstand des Bundesheeres oder aus der Heeresverwaltung beantragen, eine Lenkberechtigung
 gemäß diesem Bundesgesetz erteilt zu bekommen. Diese Lenkberechtigung gilt als Ersterteilung und unterliegt den Bestimmungen des § 4 über den Probeführerschein sowie den Bestimmungen der §§ 4a bis 4c über die zweite
@@ -60,10 +61,10 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 def anderesFahrzeug (erforderlichImEinzelfall : Wertung) (bescheinigungMit klasseDeckt : Bool) : Wertung :=
   und erforderlichImEinzelfall (ofBool (bescheinigungMit && klasseDeckt))
 
-/-- § 22 Abs 3 Satz 6: Die Heereslenkberechtigung D darf ab dem 20. Lebensjahr erteilt werden.
+/-- § 22 Abs 3 Satz 6: Ist das Alter für die Heereslenkberechtigung D erreicht (20. Lebensjahr vollendet)? Vor dem 1. Oktober 2015 `offen`.
 
 * @key 10012723/p22/abs3/satz6 -/
-def heerKlasseDAlter (geburt tag : Datum) : Bool := Datum.vollendetAmAnfang geburt tag 20
+def heerKlasseDAlter (geburt tag : Datum) : Wertung := FSG.Stichtag.seit ⟨2015, 10, 1⟩ tag (ofBool (Datum.vollendetAmAnfang geburt tag 20))
 
 /-- § 22 Abs 7 Satz 1: Ist der Antrag auf den zivilen Führerschein noch rechtzeitig? Bis ein Jahr nach dem Ausscheiden; in den vier Tagen danach offen (freie Tage).
 
@@ -72,10 +73,11 @@ def antragRechtzeitig (ausscheiden antrag : Datum) : Wertung :=
   FSG.Stichtag.seit ⟨2015, 10, 1⟩ antrag
     (Grundlagen.MaterielleFrist.inFristVerschiebungOffen Grundlagen.Fristende.argKalender (ausscheiden.plusJahre 1) antrag)
 
-/-- § 22 Abs 7 Satz 2: Die neue Lenkberechtigung gilt als Ersterteilung; die Probezeit läuft ab ihr (`FSG/Probezeit4`), auch wenn schon der Heeresführerschein bestand.
+/-- § 22 Abs 7 Satz 2: Die neue Lenkberechtigung gilt als Ersterteilung; die Probezeit läuft ab ihr (`FSG/Probezeit4`), auch wenn schon der Heeresführerschein bestand. Die zweite Ausbildungsphase (§§ 4a bis 4c) gehört dazu,
+    rechnet aber nicht hier. Vor dem 1. Oktober 2015 (Erteilung) `offen`.
 
 * @key 10012723/p22/abs7/satz2 -/
-def probezeitNachUmschreibung (erteilung tag : Datum) : Bool := (Probezeit4.probezeit erteilung).enthaelt tag
+def probezeitNachUmschreibung (erteilung tag : Datum) : Wertung := FSG.Stichtag.seit ⟨2015, 10, 1⟩ erteilung (ofBool ((Probezeit4.probezeit erteilung).enthaelt tag))
 
 /-- § 22 Abs 7a: Ist die Heereslenkberechtigung erloschen? Nach einer Entziehung über 18 Monate, durch Zeitablauf oder durch Tod.
 
@@ -89,13 +91,15 @@ def erloschen (entziehungMonate : Nat) (entziehungAbgelaufen zeitablauf tod : Bo
 /-- Zivilfahrt nur mit allen drei Bedingungen; D ab 20. -/
 theorem fsg_heer_faelle :
     anderesFahrzeug .ja true true = .ja ∧ anderesFahrzeug .nein true true = .nein ∧ anderesFahrzeug .ja false true = .nein ∧ anderesFahrzeug .ja true false = .nein ∧
-    anderesFahrzeug .offen true true = .offen ∧ heerKlasseDAlter ⟨2006, 3, 1⟩ ⟨2026, 3, 1⟩ = true ∧ heerKlasseDAlter ⟨2006, 3, 2⟩ ⟨2026, 3, 1⟩ = false := by
+    anderesFahrzeug .offen true true = .offen ∧ heerKlasseDAlter ⟨2006, 3, 1⟩ ⟨2026, 3, 1⟩ = .ja ∧ heerKlasseDAlter ⟨2006, 3, 2⟩ ⟨2026, 3, 1⟩ = .nein ∧
+    heerKlasseDAlter ⟨1990, 1, 1⟩ ⟨2015, 10, 1⟩ = .ja ∧ heerKlasseDAlter ⟨1990, 1, 1⟩ ⟨2015, 9, 30⟩ = .offen := by
   decide
 
 /-- Ein Jahr nach dem Ausscheiden noch rechtzeitig; vier Tage offen; danach zu spät. Die Probezeit läuft drei Jahre ab der neuen Erteilung. -/
 theorem fsg_heer_frist :
     antragRechtzeitig ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ = .ja ∧ antragRechtzeitig ⟨2026, 3, 2⟩ ⟨2027, 3, 20⟩ = .nein ∧ antragRechtzeitig ⟨2015, 3, 1⟩ ⟨2015, 9, 30⟩ = .offen ∧
-    probezeitNachUmschreibung ⟨2026, 3, 1⟩ ⟨2029, 3, 1⟩ = true ∧ probezeitNachUmschreibung ⟨2026, 3, 1⟩ ⟨2029, 3, 2⟩ = false := by
+    probezeitNachUmschreibung ⟨2026, 3, 1⟩ ⟨2029, 3, 1⟩ = .ja ∧ probezeitNachUmschreibung ⟨2026, 3, 1⟩ ⟨2029, 3, 2⟩ = .nein ∧
+    probezeitNachUmschreibung ⟨2015, 10, 1⟩ ⟨2016, 1, 1⟩ = .ja ∧ probezeitNachUmschreibung ⟨2015, 9, 30⟩ ⟨2016, 1, 1⟩ = .offen := by
   decide +kernel
 
 /-- Entziehung: genau 18 Monate löschen nicht; mehr erst nach ihrem Ablauf; Zeitablauf und Tod immer. -/

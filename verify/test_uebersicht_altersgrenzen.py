@@ -128,7 +128,7 @@ SOLL = [
     ("waehlbarNR", "Art 26 B-VG", "NOR40188240", "NRWO/Wahlrecht", "40b29ff7e1"),
     ("auto", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "8ad2f242cd"),
     ("motorradA2", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "21093d5549"),
-    ("auslandsFuehrerschein", "§ 23 Führerscheingesetz", "NOR40277411", "FSG/AuslaendischerFuehrerschein23", "b50cb63060"),
+    ("auslandsFuehrerschein", "§ 23 Führerscheingesetz", "NOR40277411", "FSG/AuslaendischerFuehrerschein23", "d809571aeb"),
     ("lkwC1", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "8df332be00"),
     ("spielbank", "§ 25 Glücksspielgesetz", "NOR40250726", "GSpG/Spielbank", "cee48b72fe"),
     ("tabak", "§ 2b Tabakgesetz + Jugendschutz", "NOR40279792", "TNRSG/Jugendliche", "d2eabdc85f"),

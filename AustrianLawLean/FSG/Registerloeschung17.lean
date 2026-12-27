@@ -5,7 +5,8 @@ import AustrianLawLean.Grundlagen.Datum
 
 Fristen für die Löschung im Führerscheinregister: Führerscheindaten bis zum Tod oder 100 Jahre, Entziehung fünf Jahre (außer über 18 Monate Dauer).
 
-Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0: § 17 (`NOR40277406`) FSG, Gesetzesnummer `10012723`. Gerechnet wird nach dieser Fassung (§ 43 Abs 36: seit 1. September 2026).
+Fassung: RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0: § 17 (`NOR40277406`) FSG, Gesetzesnummer `10012723`. Gerechnet wird nach dieser Fassung (§ 43 Abs 36: seit 1. September 2026). Alle Funktionen geben Termine nach dem heutigen Text; die Rechtslage davor beurteilen sie nicht, auch wenn das Ergebnis oder das Ereignis
+früher liegt.
 
 § 17 Abs 2 Z 3 FSG: „Daten gemäß § 16a Abs. 1 Z 4 lit. c bis e, Z 5 lit. a bis e und Z 8 lit. d fünf Jahre nach Begehung der dem Verfahren zugrundeliegenden strafbaren Handlung oder fünf Jahre nach Zustellung des
 Entziehungsbescheides oder Bescheides mit dem ein Lenkverbot ausgesprochen wurde; eine Löschung hat jedoch nicht zu erfolgen, wenn die Entziehung einer Lenkberechtigung oder der Ausspruch eines Lenkverbotes für die
@@ -24,7 +25,7 @@ Abgefragt am 27. 12. 2026: VwGH zur Norm „FSG 1997 §17“ und OGH „FSG §17
 ## Annahmen
 
 * **Lesart:** Der Tag der Frist ist der gleiche Monatstag der genannten Jahre; die logische Löschung darf bis dahin erfolgen.
-* Löschungen vor dem 1. September 2026 sind nicht beurteilt.
+* Ein 29. Februar wird in einem Jahr ohne Schalttag zum 28. Februar.
 
 ## Nicht modelliert
 
@@ -117,7 +118,8 @@ theorem fsg_loesch_grenzen :
     begleiterBis ⟨2027, 1, 1⟩ ⟨2026, 1, 1⟩ = ⟨2028, 1, 1⟩ ∧ begleiterBis ⟨2031, 1, 1⟩ ⟨2026, 1, 1⟩ = ⟨2031, 1, 1⟩ ∧
     sonstigeBis ⟨2026, 1, 1⟩ = ⟨2036, 1, 1⟩ ∧ physischBis ⟨2026, 3, 1⟩ = ⟨2027, 3, 1⟩ ∧
     verfahrensdatenBis ⟨2026, 1, 1⟩ none = ⟨2036, 1, 1⟩ ∧ verfahrensdatenBis ⟨2026, 1, 1⟩ (some ⟨2100, 1, 1⟩) = ⟨2100, 1, 1⟩ ∧
-    verfahrensdatenBis ⟨2026, 1, 1⟩ (some ⟨2030, 1, 1⟩) = ⟨2036, 1, 1⟩ ∧ verfahrensdatenPhysischBis ⟨2026, 3, 1⟩ = ⟨2026, 12, 31⟩ := by
+    verfahrensdatenBis ⟨2026, 1, 1⟩ (some ⟨2030, 1, 1⟩) = ⟨2036, 1, 1⟩ ∧ verfahrensdatenPhysischBis ⟨2026, 3, 1⟩ = ⟨2026, 12, 31⟩ ∧
+    fuehrerscheindatenBis ⟨2000, 2, 29⟩ none = ⟨2100, 2, 28⟩ ∧ nachschulungBis ⟨2028, 2, 29⟩ = ⟨2033, 2, 28⟩ := by
   decide +kernel
 
 /-- Entziehung: genau 18 Monate wird gelöscht, mehr nicht; Tat und Zustellung können zwei Tage geben. -/

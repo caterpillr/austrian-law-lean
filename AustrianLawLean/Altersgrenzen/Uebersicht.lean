@@ -761,9 +761,9 @@ def wirkt : Zeile → Nat → Bool
   | .arbeitsschutzEnde, n => decide (KJBG.Altersgrenzen.status n true = .volljaehrig)
   | .studienbeihilfe, n => !StudFG.Beihilfe.altersgrenzeEingehalten {} n none
   | .motorradADirekt, n => Altersgrenzen.erreicht .fuehrerscheinADirekt n
-  | .mopedOhneEinwilligung, n => !FSG.Moped18.einwilligungNoetig ⟨2000, 1, 1⟩ ⟨2000 + n, 1, 1⟩
-  | .mopedGutachten, n => FSG.Moped18.gutachtenNoetig ⟨2000, 1, 1⟩ ⟨2000 + n, 1, 1⟩
-  | .mopedAlkohol, n => !FSG.Moped18.verletztAlkoholGrenze ⟨2000, 1, 1⟩ ⟨2000 + n, 1, 1⟩ (.blut 20)
+  | .mopedOhneEinwilligung, n => decide (FSG.Moped18.einwilligungNoetig ⟨2010, 1, 1⟩ ⟨2010 + n, 1, 1⟩ = nein)
+  | .mopedGutachten, n => decide (FSG.Moped18.gutachtenNoetig ⟨2010, 1, 1⟩ ⟨2010 + n, 1, 1⟩ = ja)
+  | .mopedAlkohol, n => decide (FSG.Moped18.verletztAlkoholGrenze ⟨2010, 1, 1⟩ ⟨2010 + n, 1, 1⟩ (.blut 20) = nein)
   | .auslandsFuehrerschein, n => decide (FSG.AuslaendischerFuehrerschein23.darfMitWohnsitz
       { FSG.AuslaendischerFuehrerschein23.beispiel with geburt := ⟨2010, 1, 1⟩, begruendung := ⟨2010 + n, 1, 1⟩, erworben := ⟨2010 + n, 1, 1⟩ } ⟨2010 + n, 1, 1⟩ = ja)
   | .bus, n => Altersgrenzen.erreicht .fuehrerscheinD n
@@ -884,15 +884,21 @@ def istFuehrerscheinZusatz : Zeile → Bool
   | .mopedOhneEinwilligung | .auslandsFuehrerschein | .mopedGutachten | .mopedAlkohol => true
   | _ => false
 
-/-- Einwilligung, Gutachten und 0,1 Promille beim Moped und der Führerschein aus einem Nicht-EWR-Staat wechseln an dem Alter, das die Tabelle nennt; beim
-    ausländischen Führerschein für Geburtsjahr 2010 (unter 14 liegt der Tag vor dem gerechneten Stand, die Antwort ist nicht ‚ja‘). -/
+/-- Einwilligung, Gutachten und 0,1 Promille beim Moped und der Führerschein aus einem Nicht-EWR-Staat wechseln an dem Alter, das die Tabelle nennt, gerechnet für
+    Geburtsjahr 2010 (in den frühen Jahren liegt der Tag vor dem gerechneten Stand, die Antwort ist dann offen). -/
 theorem fuehrerschein_zusatz_ab (z : Zeile) (h : istFuehrerscheinZusatz z = true) (n : Nat) : wirkt z n = true ↔ alter z ≤ n := by
   have hv : ∀ j a : Nat, Datum.vollendetAmAnfang ⟨j, 1, 1⟩ ⟨j + n, 1, 1⟩ a = decide (a ≤ n) := by
     intro j a
     have hg : Datum.geburtstag ⟨j, 1, 1⟩ a = ⟨j + a, 1, 1⟩ := by simp [Datum.geburtstag, Datum.tageImMonat]
     by_cases h : a ≤ n <;> simp [Datum.vollendetAmAnfang, hg, Datum.le, h] <;> omega
+  have vor : n < 8 → Datum.lt ⟨2010 + n, 1, 1⟩ ⟨2017, 3, 1⟩ = true := by
+    intro h; simp [Datum.lt]; omega
+  have nach : ¬ n < 8 → Datum.lt ⟨2010 + n, 1, 1⟩ ⟨2017, 3, 1⟩ = false := by
+    intro h; simp [Datum.lt]; omega
   cases z <;> simp [istFuehrerscheinZusatz] at h <;> simp only [wirkt, alter]
-  · simp [FSG.Moped18.einwilligungNoetig, hv]
+  · by_cases h8 : n < 8
+    · simp [FSG.Moped18.einwilligungNoetig, FSG.Stichtag.seit, vor h8]; omega
+    · by_cases h16 : 16 ≤ n <;> simp [FSG.Moped18.einwilligungNoetig, FSG.Stichtag.seit, nach h8, hv, ofBool, h16]
   · by_cases h14 : n < 14
     · have hs : Datum.lt ⟨2010 + n, 1, 1⟩ ⟨2023, 9, 1⟩ = true := by
         simp [Datum.lt]; omega
@@ -905,8 +911,12 @@ theorem fuehrerschein_zusatz_ab (z : Zeile) (h : istFuehrerscheinZusatz z = true
       by_cases h18 : 18 ≤ n <;>
         simp [FSG.AuslaendischerFuehrerschein23.darfMitWohnsitz, FSG.AuslaendischerFuehrerschein23.beispiel, FSG.AuslaendischerFuehrerschein23.erwerbPasst,
           FSG.AuslaendischerFuehrerschein23.mindestalterJahre, FSG.Stichtag.seit, hs, he, hf, hv, h18, und, ofBool]
-  · simp [FSG.Moped18.gutachtenNoetig, hv]
-  · simp [FSG.Moped18.verletztAlkoholGrenze, hv, StVO.Alkohol.uebersteigt, StVO.Alkohol.Grenzwert.blut]
+  · by_cases h8 : n < 8
+    · simp [FSG.Moped18.gutachtenNoetig, FSG.Stichtag.seit, vor h8]; omega
+    · by_cases h20 : 20 ≤ n <;> simp [FSG.Moped18.gutachtenNoetig, FSG.Stichtag.seit, nach h8, hv, ofBool, h20]
+  · by_cases h8 : n < 8
+    · simp [FSG.Moped18.verletztAlkoholGrenze, FSG.Stichtag.seit, vor h8]; omega
+    · by_cases h20 : 20 ≤ n <;> simp [FSG.Moped18.verletztAlkoholGrenze, FSG.Stichtag.seit, nach h8, hv, ofBool, h20, StVO.Alkohol.uebersteigt, StVO.Alkohol.Grenzwert.blut]
 
 /-- **Hauptsatz:** Jede Zeile, die nur vom Alter abhängt, wechselt genau an dem Alter, das die Tabelle nennt. -/
 theorem wirkt_ab (z : Zeile) (h : nurAlter z = true) (n : Nat) : wirkt z n = true ↔ alter z ≤ n := by
