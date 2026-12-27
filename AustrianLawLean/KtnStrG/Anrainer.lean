@@ -39,11 +39,9 @@ ohne frühere Fassung), für § 56 vor dem 1. 7. 2023 (frühere Fassung ab 10. 3
 
 ## Nicht modelliert
 
-* @nicht-modelliert 20000303/p50/t1/satz1: Gestaltungsgebot (nicht gefährdend, nicht störend), in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000303/p54/abs2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * @nicht-modelliert 20000303/p56/abs2a: Behinderungsverbot; die Strafe dafür steht in `KtnStrG/Strafen.lean` (§ 72 Abs 1 lit b)
-* § 50 Satz 1 (Ausführung, die die Straße nicht gefährdet und das Straßenbild nicht stört).
-* § 54 Abs 2 (Abstand bei Materiallagerung als Wertung der Beeinträchtigung), § 56 Abs 2a (Behinderung des Gemeingebrauchs; nur Tatsache der Tat).
+* § 50 Satz 1 und § 54 Abs 2 stehen in `KtnStrG.Schutz`.
+* § 56 Abs 2a (Behinderung des Gemeingebrauchs; nur Tatsache der Tat).
 * § 51 (Pflanzungen) steht in `KtnStrG/Pflichten.lean`, § 55 sowie § 56 Abs 1 und 3 in `KtnStrG/Benuetzung.lean`.
 -/
 

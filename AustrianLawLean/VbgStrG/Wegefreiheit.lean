@@ -46,27 +46,23 @@ Die Funktionen nehmen den Tag (`tag`) und sagen davor `none`: §§ 33, 34, 37 ab
 
 ## Nicht modelliert
 
-* § 33 Abs 3 (Böschung, Markierung an der Schnittstelle), Abs 5 (Verlegung nach Naturereignissen: nur die Fristen der Abs 6 und 7),
-  Abs 8 (Pfade: die sinngemäße Anwendung ist im Feld `wanderweg` enthalten, ein Pfad nach Abs 8 zählt als Wanderweg).
-* § 36 Abs 2 (Ausnahmebewilligung: nur als Tatsache `bewilligteAusnahme`); die Lage des Streifens nach dem Wasserstand.
-* § 37 Abs 2 und 3 (Kundmachung; Pfade); ob eine Verordnung nach § 37 wirksam erlassen ist, ist die Tatsache `beschraenkt`.
+* § 33 Abs 3, 5 und 6 Satz 3 und § 36 Abs 2 stehen in `VbgStrG.Zustimmung`.
+* § 33 Abs 8 (Pfade: die sinngemäße Anwendung ist im Feld `wanderweg` enthalten, ein Pfad nach Abs 8 zählt als Wanderweg).
+* Die Lage des Streifens nach dem Wasserstand (§ 36 Abs 1 Satz 2).
+* § 37 Abs 2 und 3 (Kundmachung; Pfade); Abs 1 steht in `VbgStrG.Zustimmung`; ob eine Verordnung nach § 37 wirksam erlassen ist, ist die Tatsache `beschraenkt`.
 * Jagd-, Forst- und Naturschutzrecht, die daneben gelten; insbesondere das Betretungsrecht des Waldes nach § 33 ForstG 1975.
 
 Zuordnung der übrigen Stellen:
 * @nicht-modelliert 20000752/p33/abs1/satz2: Verordnungsermächtigung zur Gestaltung der Zeichen
 * @nicht-modelliert 20000752/p34/abs2/satz2: Verordnungsermächtigung zur Gestaltung der Zeichen
 * @nicht-modelliert 20000752/p34/abs2/satz3: Verordnungsermächtigung zur Gestaltung der Zeichen
-* @nicht-modelliert 20000752/p33/abs3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p33/abs5: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p33/abs6/satz1: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p33/abs6/satz3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p33/abs7/satz1: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p33/abs7/satz3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p34/abs2/satz1: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p36/abs1/satz2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p36/abs2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p37/abs2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p37/abs3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p33/abs6/satz1: Einvernehmen und Niederschrift ohne genannte Folge
+* @nicht-modelliert 20000752/p33/abs7/satz1: angemessene Höhe (Wertung)
+* @nicht-modelliert 20000752/p33/abs7/satz3: Zuständigkeit und Form
+* @nicht-modelliert 20000752/p34/abs2/satz1: Duldungspflicht ohne weitere Voraussetzung
+* @nicht-modelliert 20000752/p36/abs1/satz2: der Wasserstand steckt in der Eingabe `abstandCm`
+* @nicht-modelliert 20000752/p37/abs2: Ersichtlichmachung ohne genannte Folge
+* @nicht-modelliert 20000752/p37/abs3: sinngemäße Anwendung des § 33 Abs 2 auf Pfade
 -/
 
 -- Modultabelle: §§ 33 bis 37 Vorarlberger Straßengesetz (Wanderwege, Wegefreiheit in unproduktivem und land- und forstwirtschaftlichem Gebiet und am Bodenseeufer) | `bodensee_zu_fuss_gedeckt`, `radfahren_nicht_gedeckt`

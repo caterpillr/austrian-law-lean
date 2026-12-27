@@ -127,13 +127,14 @@ dort § 25 Abs 5 SchUG: Aufsteigen trotz „Nicht genügend“ im höheren Nivea
 
 ## Nicht modelliert
 
-* Die semestrierte Oberstufe (§ 25 Abs 10 und 11, ab der 10. Schulstufe von AHS und BMHS), die 1. und 2.
-  Schulstufe (Abs 3), Sonderschulen (Abs 4, 5a, 5b, 6), leistungsdifferenzierte Pflichtgegenstände (Abs 5),
-  Deutschförderklassen und -kurse (Abs 5c, 5d), Pflichtpraktika (Abs 8), Auslandsaufenthalt (Abs 9). Das
-  Modell gibt hier `ausserhalbDesModells` zurück und sagt nicht „berechtigt“ oder „nicht berechtigt“.
+* Die semestrierte Oberstufe, die 1. und 2. Schulstufe, Sonderschulen, Leistungsniveaus, Deutschförderung, Pflichtpraktikum
+  und Schulbesuch im Ausland (§ 25 Abs 3 bis 11): Das rechnet `SchUG.AufsteigenSonderfaelle`. `aufsteigen` rechnet nur Abs 1
+  und 2. Der Sonderfall ist eine Eingabe (`Kontext.sonderfall`), dann ist das Ergebnis `ausserhalbDesModells`
+  (`sonderfall_ohne_antwort`).
 * Die Wiederholungsprüfung beim Übertritt in eine andere Schulart, in Freigegenständen, mit Leistungsniveaus und ihre
   Termine (§ 23 Abs 1a bis 4): Das rechnet `SchUG.Wiederholungspruefung`.
-* Höchstdauer des Schulbesuches (§ 32) und Beendigung des Schulbesuchs (§ 33): nur als Parameter.
+* Höchstdauer des Schulbesuches (§ 32) und Beendigung des Schulbesuchs (§ 33): hier nur als Parameter, gerechnet in
+  `SchUG.Schuldauer`. Überspringen und freiwillig wiederholen (§§ 26, 27 Abs 2): `SchUG.Wiederholen`.
 * Die Leistungsbeurteilung (§§ 18, 20): Noten sind hier Eingabe, siehe `SchUG.Noten` und `SchUG.Jahresbeurteilung`. Wen die
   Schule bei einer Frühwarnung verständigt (§ 19 Abs 3a), rechnet `SchUG.Zeugnisse`.
 
@@ -213,8 +214,8 @@ inductive Schulform where
   | grundschule
   /-- Ganzjährige Sekundarstufe ohne leistungsdifferenzierte Pflichtgegenstände (AHS ab 5.
       Schulstufe, ausgenommen die semestrierte Oberstufe). Die Mittelschule hat in Deutsch, Mathematik
-      und Lebender Fremdsprache der 6. bis 8. Schulstufe Leistungsniveaus (§ 21b Abs 2 SchOG); dort
-      gilt § 25 Abs 5 SchUG, was das Modell nicht abbildet. -/
+      und Lebender Fremdsprache der 6. bis 8. Schulstufe Leistungsniveaus (§ 21b Abs 2 SchOG); für ein
+      „Nicht genügend“ im höheren Niveau siehe `Sonderfall.hoeheresNiveau`. -/
   | sekundar
   /-- 10. bis 13. Schulstufe mit semestrierter Oberstufe (§ 25 Abs 10 und 11): nicht modelliert. -/
   | semestrierteOberstufe
@@ -230,6 +231,25 @@ def Schulform.gedeckt : Schulform → Bool
   | .semestrierteOberstufe => false
   | .andere => false
 
+/-- § 25 Abs 3 bis 9: Umstände, für die eigene Regeln gelten. Sie rechnet `SchUG.AufsteigenSonderfaelle`. -/
+inductive Sonderfall where
+  | keiner
+  /-- 1. oder 2. Schulstufe der Volksschule (Abs 3). -/
+  | volksschulanfang
+  /-- Sonderschule (Abs 4). -/
+  | sonderschule
+  /-- „Nicht genügend“ im höheren Leistungsniveau (Abs 5). -/
+  | hoeheresNiveau
+  /-- Sonderpädagogischer Förderbedarf (Abs 5a). -/
+  | foerderbedarf
+  /-- Deutschförderklasse oder Deutschförderkurs (Abs 5c und 5d). -/
+  | deutschfoerderung
+  /-- Ein vorgeschriebenes Pflichtpraktikum fehlt (Abs 8). -/
+  | praktikumFehlt
+  /-- Schulbesuch im Ausland (Abs 9). -/
+  | ausland
+  deriving DecidableEq, Repr
+
 /-- Der Rahmen der Entscheidung. -/
 structure Kontext where
   form : Schulform
@@ -237,7 +257,12 @@ structure Kontext where
   wiederholt : Bool := false
   /-- § 25 Abs 2 lit b: Berufsschule (dort entfällt die Voraussetzung der höheren Schulstufe). -/
   berufsschule : Bool := false
+  /-- Gilt eine eigene Regel aus § 25 Abs 3 bis 9? Dann gibt `aufsteigen` keine Antwort. -/
+  sonderfall : Sonderfall
   deriving DecidableEq, Repr
+
+/-- Rechnet das Modell diesen Fall nach § 25 Abs 1 und 2? -/
+def Kontext.gedeckt (ctx : Kontext) : Bool := ctx.form.gedeckt && decide (ctx.sonderfall = .keiner)
 
 /-- Das Ergebnis der Entscheidung über das Aufsteigen. -/
 inductive Aufstieg where
@@ -250,7 +275,7 @@ inductive Aufstieg where
   | berechtigtMitEinemNG
   /-- Keine Berechtigung: Die Schulstufe darf wiederholt werden (§ 27 Abs 1). -/
   | nichtBerechtigt
-  /-- Das Modell regelt diese Schulform nicht (siehe „Nicht modelliert“): keine Aussage. -/
+  /-- Andere Schulform oder Sonderfall (siehe „Nicht modelliert“): keine Aussage. -/
   | ausserhalbDesModells
   deriving DecidableEq, Repr
 
@@ -280,10 +305,10 @@ def abs2 (ctx : Kontext) (z : Zeugnis) (konferenz : Bool) : Bool :=
      | [g] => !g.ngImVorjahr && (g.inHoehererStufe || ctx.berufsschule) && konferenz
      | _ => false)
 
-/-- § 25 Abs 1 und 2: Ist die Schülerin zum Aufsteigen berechtigt? `konferenz` ist die Feststellung der
+/-- § 25 Abs 1 und 2: Ist die Schülerin im Regelfall zum Aufsteigen berechtigt? Gilt eine eigene Regel (`Kontext.sonderfall`), gibt es hier keine Antwort. `konferenz` ist die Feststellung der
     Klassenkonferenz nach Abs 2 lit c. -/
 def aufsteigen (ctx : Kontext) (z : Zeugnis) (konferenz : Bool) : Aufstieg :=
-  if !ctx.form.gedeckt then .ausserhalbDesModells
+  if !ctx.gedeckt then .ausserhalbDesModells
   else if alleBeurteilt z && (nichtGenuegend z).isEmpty then .erfolgreich
   else if abs1Satz3 ctx z then .berechtigtTrotzNGWiederholer
   else if abs2 ctx z konferenz then .berechtigtMitEinemNG
@@ -302,10 +327,10 @@ theorem ohne_konferenz_kein_abs2 (ctx : Kontext) (z : Zeugnis) :
 
 /-- Befund (§ 25 Abs 1 Satz 3): Wer die Schulstufe wiederholt und nur in einem Gegenstand ein „Nicht
     genügend“ hat, der vor der Wiederholung mindestens „Befriedigend“ war, ist auch ohne
-    Feststellung der Klassenkonferenz berechtigt (in einer gedeckten Schulform, alle Gegenstände
+    Feststellung der Klassenkonferenz berechtigt (im Regelfall einer gedeckten Schulform, alle Gegenstände
     beurteilt). -/
 theorem wiederholer_ohne_konferenz (ctx : Kontext) (z : Zeugnis) (g : Pflichtgegenstand)
-    (hf : ctx.form.gedeckt = true) (hw : ctx.wiederholt = true) (hb : alleBeurteilt z = true)
+    (hf : ctx.gedeckt = true) (hw : ctx.wiederholt = true) (hb : alleBeurteilt z = true)
     (hg : nichtGenuegend z = [g]) (hv : g.vorWiederholungMindestensBefriedigend = true) :
     aufsteigen ctx z false = .berechtigtTrotzNGWiederholer := by
   simp [aufsteigen, abs1Satz3, hf, hw, hb, hg, hv]
@@ -313,7 +338,7 @@ theorem wiederholer_ohne_konferenz (ctx : Kontext) (z : Zeugnis) (g : Pflichtgeg
 /-- Befund: Mit zwei oder mehr „Nicht genügend“ im Jahreszeugnis gibt es keine Berechtigung, was immer
     die Klassenkonferenz feststellt. -/
 theorem zwei_nicht_genuegend_nie (ctx : Kontext) (z : Zeugnis) (k : Bool)
-    (hf : ctx.form.gedeckt = true) (hz : 2 ≤ anzahlNG z) :
+    (hf : ctx.gedeckt = true) (hz : 2 ≤ anzahlNG z) :
     aufsteigen ctx z k = .nichtBerechtigt := by
   unfold anzahlNG at hz
   match h : nichtGenuegend z, hz with
@@ -328,7 +353,7 @@ theorem konferenz_hilft_nur (ctx : Kontext) (z : Zeugnis)
     (h : (aufsteigen ctx z false).berechtigt? = some true) :
     (aufsteigen ctx z true).berechtigt? = some true := by
   unfold aufsteigen at h ⊢
-  by_cases h1 : (!ctx.form.gedeckt) = true
+  by_cases h1 : (!ctx.gedeckt) = true
   · simp [h1, Aufstieg.berechtigt?] at h
   · by_cases h2 : (alleBeurteilt z && (nichtGenuegend z).isEmpty) = true
     · simp [h1, h2, Aufstieg.berechtigt?]
@@ -340,7 +365,7 @@ theorem konferenz_hilft_nur (ctx : Kontext) (z : Zeugnis)
     wiederholt sie nicht die Schulstufe), gibt es keine Berechtigung nach Abs 2, auch bei zustimmender
     Klassenkonferenz. -/
 theorem vorjahr_nicht_genuegend_verhindert (ctx : Kontext) (z : Zeugnis) (g : Pflichtgegenstand)
-    (k : Bool) (hf : ctx.form.gedeckt = true) (hw : ctx.wiederholt = false)
+    (k : Bool) (hf : ctx.gedeckt = true) (hw : ctx.wiederholt = false)
     (hg : nichtGenuegend z = [g]) (hv : g.ngImVorjahr = true) :
     aufsteigen ctx z k = .nichtBerechtigt := by
   simp [aufsteigen, abs1Satz3, abs2, hf, hw, hg, hv]
@@ -389,19 +414,6 @@ def wiederholung (a : Aufstieg) (hoechstdauerUeberschritten : Bool) : Wiederholu
   | .ausserhalbDesModells => .ausserhalbDesModells
   | _ => .nichtErforderlich
 
-/-- § 27 Abs 2 und 3: Freiwillige Wiederholung bei Berechtigung zum Aufsteigen: auf Ansuchen,
-    mit Bewilligung der Klassenkonferenz (Ermessen, Parameter), nur einmal im Bildungsgang, nicht in der
-    letzten Stufe einer Schulart und nicht bei Überschreiten der Höchstdauer. -/
-def freiwilligeWiederholung (berechtigtAufzusteigen antrag bewilligt bereitsEinmalFreiwillig
-    letzteStufe hoechstdauerUeberschritten : Bool) : Bool :=
-  berechtigtAufzusteigen && antrag && bewilligt && !bereitsEinmalFreiwillig && !letzteStufe &&
-    !hoechstdauerUeberschritten
-
-/-- Befund: Wer schon einmal freiwillig wiederholt hat, darf es kein zweites Mal. -/
-theorem freiwillig_nur_einmal (a b c d e : Bool) :
-    freiwilligeWiederholung a b c true d e = false := by
-  simp [freiwilligeWiederholung]
-
 /-! ## Beispiele (Nicht-Leerheit) -/
 
 /-- Ein Jahreszeugnis einer AHS (9. Schulstufe) mit lauter Genügend. -/
@@ -419,7 +431,7 @@ def dreiFuenfer : Zeugnis :=
   [pg "Deutsch" .nichtGenuegend, pg "Mathematik" .nichtGenuegend, pg "Latein" .nichtGenuegend]
 
 /-- Der Rahmen einer AHS (9. Schulstufe, ganzjährig). -/
-def ahs : Kontext := { form := .sekundar }
+def ahs : Kontext := { form := .sekundar, sonderfall := .keiner }
 
 /-- Jede Ausgangsart von `aufsteigen` wird erreicht. -/
 theorem aufsteigen_alle_ausgaenge :
@@ -431,8 +443,16 @@ theorem aufsteigen_alle_ausgaenge :
       [pg "Deutsch" .genuegend,
        { name := "Mathematik", note := some .nichtGenuegend,
          vorWiederholungMindestensBefriedigend := true }] false = .berechtigtTrotzNGWiederholer ∧
-    aufsteigen { form := .semestrierteOberstufe } einFuenfer true = .ausserhalbDesModells := by
+    aufsteigen { ahs with form := .semestrierteOberstufe } einFuenfer true = .ausserhalbDesModells := by
   decide
+
+/-- **Sonderfälle:** Gilt eine eigene Regel des § 25 Abs 3 bis 9, sagt `aufsteigen` weder ja noch nein, etwa bei einem Kind in der ersten Klasse Volksschule mit zwei „Nicht genügend“. -/
+theorem sonderfall_ohne_antwort (ctx : Kontext) (z : Zeugnis) (k : Bool) (h : ctx.sonderfall ≠ .keiner) :
+    aufsteigen ctx z k = .ausserhalbDesModells ∧
+    aufsteigen { form := .grundschule, sonderfall := .volksschulanfang } zweiFuenfer false = .ausserhalbDesModells ∧
+    aufsteigen { form := .grundschule, sonderfall := .keiner } zweiFuenfer false = .nichtBerechtigt := by
+  refine ⟨?_, by decide, by decide⟩
+  simp [aufsteigen, Kontext.gedeckt, h]
 
 /-- Randfälle: Ein zweites „Nicht genügend“ im selben Fach (Vorjahr) verhindert Abs 2; ein Gegenstand,
     der in keiner höheren Schulstufe mehr vorkommt, ebenso (außer an Berufsschulen); eine
@@ -454,17 +474,23 @@ theorem abs2_voraussetzungen :
       { name := "Musik", note := none }] true = .nichtBerechtigt := by
   decide
 
-/-- Wiederholen: Wer nicht aufsteigen darf, darf wiederholen, außer bei Überschreiten der Höchstdauer;
-    freiwillig nur mit Bewilligung. -/
+/-- Wiederholen: Wer nicht aufsteigen darf, darf wiederholen, außer bei Überschreiten der Höchstdauer. Freiwillig wiederholen
+    rechnet `SchUG.Wiederholen`. -/
 theorem wiederholen_beispiele :
     wiederholung .nichtBerechtigt false = .darfWiederholen ∧
     wiederholung .nichtBerechtigt true = .verbotenHoechstdauer ∧
     wiederholung .erfolgreich false = .nichtErforderlich ∧
-    wiederholung .ausserhalbDesModells false = .ausserhalbDesModells ∧
-    freiwilligeWiederholung true true true false false false = true ∧
-    freiwilligeWiederholung true true false false false false = false ∧
-    freiwilligeWiederholung false true true false false false = false ∧
-    freiwilligeWiederholung true true true false true false = false := by
+    wiederholung .ausserhalbDesModells false = .ausserhalbDesModells := by
   decide
+
+example : [Note.sehrGut, .gut, .befriedigend, .genuegend, .nichtGenuegend].map Note.wert = [1, 2, 3, 4, 5] ∧
+    [Schulform.grundschule, .sekundar, .semestrierteOberstufe, .andere].map Schulform.gedeckt = [true, true, false, false] ∧
+    [Aufstieg.erfolgreich, .berechtigtTrotzNGWiederholer, .berechtigtMitEinemNG, .nichtBerechtigt, .ausserhalbDesModells].map Aufstieg.berechtigt? =
+      [some true, some true, some true, some false, none] ∧
+    aufsteigenMitVerfahren true ahs einFuenfer true = .berechtigtMitEinemNG ∧ aufsteigenMitVerfahren true ahs einFuenfer false = .nichtBerechtigt := by decide
+
+example : lauterGenuegend.map (·.note) = [some .genuegend, some .gut, some .befriedigend] ∧ einFuenfer.length = 2 ∧
+    zweiFuenfer.length = 3 ∧ anzahlNG zweiFuenfer = 2 ∧ anzahlNG dreiFuenfer = 3 ∧
+    (nachPruefung einFuenfer [("Mathematik", .genuegend)]).map (·.note) = [some .genuegend, some .genuegend] := by decide
 
 end AustrianLawLean.SchUG.Aufsteigen

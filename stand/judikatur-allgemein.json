@@ -2772,6 +2772,149 @@
       "dateien": [
         "AustrianLawLean/SchUG/Zeugnisse.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §25",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Aufsteigen.lean",
+        "AustrianLawLean/SchUG/AufsteigenSonderfaelle.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §26",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Wiederholen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §26a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Wiederholen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §27",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Wiederholen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §28",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Schulwechsel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §29",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Schulwechsel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §30",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Schulwechsel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §30a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Schulwechsel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §31",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Schulwechsel.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JFR_20210608_21G00039_01@2026-12-27"
+      ],
+      "norm": "SchulunterrichtsG §31a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Leistungsniveaus.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JFR_20210608_21G00039_01@2026-12-27"
+      ],
+      "norm": "SchulunterrichtsG §31b",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Leistungsniveaus.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §31c",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Leistungsniveaus.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §31e",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Schuldauer.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JFR_20240313_23G00259_01@2026-12-27"
+      ],
+      "norm": "SchulunterrichtsG §32",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Schuldauer.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JFR_20201008_20G00136_01@2026-12-27"
+      ],
+      "norm": "SchulunterrichtsG §33",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Schuldauer.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JFR_10188979_80B00557_01@2026-12-27",
+        "JFR_10188985_81V00011_01@2026-12-27",
+        "JFR_20230921_23G00224_01@2026-12-27",
+        "JFR_20231127_23G00763_01@2026-12-27",
+        "JFR_20240625_23G03494_01@2026-12-27"
+      ],
+      "norm": "SchulunterrichtsG §42",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Externistenpruefung.lean"
+      ]
     }
   ]
 }
