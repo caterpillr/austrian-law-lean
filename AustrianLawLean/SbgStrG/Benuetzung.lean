@@ -35,6 +35,20 @@ Stichtagseingabe wiedergegeben. Die frühere Fassung des § 40 ist nicht gelesen
   die Ausschließung nicht an diesen Bedingungen gehindert.
 * **§ 28 Abs 2:** Der Beitrag ist ‚bis zur Höhe‘ der genannten Kosten eine Obergrenze, kein fester Betrag.
 
+## Rechtsprechung
+
+Abfrage vom 27. 12. 2026 (nur Rechtssätze; die Zählung ist die des RIS): VwGH zu ‚LStG Slbg 1972‘ § 7: 11 Treffer, § 8: 1, § 10: 0,
+§ 28: 2, § 32: 0, § 33: 0, § 40: 76 (die ersten zehn gelesen); Justiz zu allen sieben: 0. Die Treffer zu § 7 betreffen Abs 3 (nicht
+modelliert) oder die Parteistellung, § 8 die Vertretung der Stadt Salzburg, § 28 ein Feststellungsverfahren. Zu § 40 (ergangen zur
+Fassung vor LGBl. Nr. 78/2025, die nicht gelesen ist):
+
+* VwGH 2017-11-22, Ro 2014/06/0080 (ECLI:AT:VWGH:2017:RO2014060080.J02): Benützung auf Grund von Servituten zählt nicht zur Übung.
+  Die Eingabe `uebung` meint daher nur die allgemeine Benützung.
+* VwGH 2017-11-22, Ra 2014/06/0038 (ECLI:AT:VWGH:2017:RA2014060038.L03): Für Hinderungshandlungen nach Ablauf der zwanzig Jahre ist
+  § 1488 ABGB analog heranzuziehen. Das steht nicht im Wortlaut; das Modell führt es als Wertung `verlorenDurchHinderung`.
+* VwGH 2018-11-29, Ra 2017/06/0155 (ECLI:AT:VWGH:2018:RA2017060155.L03): Benützung und dringendes Verkehrsbedürfnis müssen beide
+  vorliegen; die Eingabe `uebung` setzt beides voraus.
+
 ## Nicht modelliert
 
 * § 7 Abs 3: Aufteilung bei Kreuzungen ohne Vereinbarung nach Interessen, Verkehr und Breiten, ohne Gewichtung
@@ -137,45 +151,54 @@ structure Privatstrasse where
   dauerndGewidmet : Bool
   /-- Beginn und Ende der allgemeinen und ungehinderten Benützung aus dringendem Verkehrsbedürfnis. -/
   uebung : Option (Datum × Datum)
+  /-- Ist die durch Übung erworbene Öffentlichkeit nach den zwanzig Jahren wieder verloren gegangen (Hinderung und Zeitablauf analog
+      § 1488 ABGB, VwGH Ra 2014/06/0038)? Die Frist und die Hinderungshandlungen prüft das Modell nicht. -/
+  verlorenDurchHinderung : Wertung
 
 /-- Hat die Übung mindestens zwanzig Jahre gedauert? -/
 def zwanzigJahre : Option (Datum × Datum) → Bool
   | none => false
   | some (seit, bis) => !Datum.lt bis (seit.plusJahre 20)
 
-/-- **§ 40 Abs 1 Satz 2**: Darf der öffentliche Verkehr nicht ausgeschlossen werden? Bei dauernder Widmung oder zwanzigjähriger Übung, außer
-    bei Bringungsanlagen. `none` vor dem 1. 8. 2025 und für ein damals anhängiges Verfahren. -/
-def ausschlussUnzulaessig (stichtag : Datum) (damalsAnhaengig : Bool) (s : Privatstrasse) : Option Bool :=
+/-- **§ 40 Abs 1 Satz 2**: Darf der öffentliche Verkehr nicht ausgeschlossen werden? Bei dauernder Widmung, oder bei zwanzigjähriger Übung,
+    soweit sie nicht wieder verloren ging (Analogie zu § 1488 ABGB nach der Rechtsprechung, nicht Wortlaut); nie bei Bringungsanlagen.
+    `none` vor dem 1. 8. 2025 und für ein damals anhängiges Verfahren. -/
+def ausschlussUnzulaessig (stichtag : Datum) (damalsAnhaengig : Bool) (s : Privatstrasse) : Option Wertung :=
   if stichtag.lt geltung40 || damalsAnhaengig then none
-  else some (!s.bringungsanlage && (s.dauerndGewidmet || zwanzigJahre s.uebung))
+  else some (Wertung.und (Wertung.ofBool (!s.bringungsanlage))
+    (Wertung.oder (Wertung.ofBool s.dauerndGewidmet)
+      (Wertung.und (Wertung.ofBool (zwanzigJahre s.uebung)) (Wertung.nicht s.verlorenDurchHinderung))))
 
-/-- **§ 40 Abs 1 Satz 1**: Dient die Privatstraße dem öffentlichen Verkehr? Ohne Kennzeichen ja. Mit Kennzeichen nur, soweit die Ausschließung
-    unzulässig war; über Zulässigkeit und Umfang entscheidet die Behörde (Abs 2), das Modell sagt dann `offen`. -/
+/-- **§ 40 Abs 1 Satz 1**: Dient die Privatstraße dem öffentlichen Verkehr? Ohne Kennzeichen ja. Mit Kennzeichen nein, wenn die Ausschließung
+    erlaubt war; sonst entscheidet über Zulässigkeit und Umfang die Behörde (Abs 2), das Modell sagt dann `offen`. -/
 def dientOeffentlichemVerkehr (stichtag : Datum) (damalsAnhaengig : Bool) (s : Privatstrasse) : Option Wertung :=
   match ausschlussUnzulaessig stichtag damalsAnhaengig s with
   | none => none
-  | some u => some (if !s.gesperrt then ja else if u then offen else nein)
+  | some u => some (if !s.gesperrt then ja else match u with | nein => nein | _ => offen)
 
-/-- **Zwanzigjährige Übung sperrt die Ausschließung** (keine Bringungsanlage, ab der modellierten Fassung). -/
+/-- **Zwanzigjährige Übung sperrt die Ausschließung**, wenn sie nicht wieder verloren ging (keine Bringungsanlage, ab der modellierten
+    Fassung). -/
 theorem privatstrasse_nach_20_jahren (d seit bis : Datum) (s : Privatstrasse) (hg : d.lt geltung40 = false)
-    (hb : s.bringungsanlage = false) (hu : s.uebung = some (seit, bis)) (h : Datum.lt bis (seit.plusJahre 20) = false) :
-    ausschlussUnzulaessig d false s = some true := by
-  simp [ausschlussUnzulaessig, hg, hb, hu, zwanzigJahre, h]
+    (hb : s.bringungsanlage = false) (hu : s.uebung = some (seit, bis)) (h : Datum.lt bis (seit.plusJahre 20) = false)
+    (hv : s.verlorenDurchHinderung = nein) : ausschlussUnzulaessig d false s = some ja := by
+  cases hd : s.dauerndGewidmet <;> simp [ausschlussUnzulaessig, hg, hb, hu, zwanzigJahre, h, hv, hd, Wertung.ofBool, Wertung.und, Wertung.oder, Wertung.nicht]
 
 /-- Eine gesperrte Zufahrt ohne Widmung, 19 Jahre benützt (Beispiel). -/
 def beispiel : Privatstrasse :=
-  { gesperrt := true, bringungsanlage := false, dauerndGewidmet := false, uebung := some (⟨2006, 8, 2⟩, ⟨2026, 8, 1⟩) }
+  { gesperrt := true, bringungsanlage := false, dauerndGewidmet := false, uebung := some (⟨2006, 8, 2⟩, ⟨2026, 8, 1⟩),
+    verlorenDurchHinderung := nein }
 
-example : ausschlussUnzulaessig ⟨2026, 8, 1⟩ false beispiel = some false
-    ∧ ausschlussUnzulaessig ⟨2026, 8, 2⟩ false { beispiel with uebung := some (⟨2006, 8, 2⟩, ⟨2026, 8, 2⟩) } = some true
-    ∧ ausschlussUnzulaessig ⟨2026, 8, 1⟩ false { beispiel with dauerndGewidmet := true } = some true
-    ∧ ausschlussUnzulaessig ⟨2026, 8, 1⟩ false { beispiel with dauerndGewidmet := true, bringungsanlage := true } = some false
+example : ausschlussUnzulaessig ⟨2026, 8, 1⟩ false beispiel = some nein
+    ∧ ausschlussUnzulaessig ⟨2026, 8, 2⟩ false { beispiel with uebung := some (⟨2006, 8, 2⟩, ⟨2026, 8, 2⟩) } = some ja
+    ∧ ausschlussUnzulaessig ⟨2026, 8, 2⟩ false { beispiel with uebung := some (⟨2006, 8, 2⟩, ⟨2026, 8, 2⟩), verlorenDurchHinderung := offen } = some offen
+    ∧ ausschlussUnzulaessig ⟨2026, 8, 1⟩ false { beispiel with dauerndGewidmet := true, verlorenDurchHinderung := ja } = some ja
+    ∧ ausschlussUnzulaessig ⟨2026, 8, 1⟩ false { beispiel with dauerndGewidmet := true, bringungsanlage := true } = some nein
     ∧ ausschlussUnzulaessig ⟨2025, 7, 31⟩ false beispiel = none ∧ ausschlussUnzulaessig ⟨2026, 8, 1⟩ true beispiel = none
     ∧ dientOeffentlichemVerkehr ⟨2026, 8, 1⟩ false beispiel = some nein
     ∧ dientOeffentlichemVerkehr ⟨2026, 8, 1⟩ false { beispiel with gesperrt := false } = some ja
     ∧ dientOeffentlichemVerkehr ⟨2026, 8, 1⟩ false { beispiel with dauerndGewidmet := true } = some offen
     ∧ dientOeffentlichemVerkehr ⟨2025, 7, 31⟩ false beispiel = none := by decide +kernel
-example : ausschlussUnzulaessig ⟨2026, 9, 1⟩ false { beispiel with uebung := some (⟨2000, 1, 1⟩, ⟨2026, 9, 1⟩) } = some true :=
-  privatstrasse_nach_20_jahren _ ⟨2000, 1, 1⟩ ⟨2026, 9, 1⟩ _ (by decide) rfl rfl (by decide +kernel)
+example : ausschlussUnzulaessig ⟨2026, 9, 1⟩ false { beispiel with uebung := some (⟨2000, 1, 1⟩, ⟨2026, 9, 1⟩) } = some ja :=
+  privatstrasse_nach_20_jahren _ ⟨2000, 1, 1⟩ ⟨2026, 9, 1⟩ _ (by decide) rfl rfl (by decide +kernel) rfl
 
 end AustrianLawLean.SbgStrG.Benuetzung

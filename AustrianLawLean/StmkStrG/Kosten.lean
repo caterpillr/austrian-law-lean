@@ -27,6 +27,9 @@ Die modellierten Bestimmungen gelten in dieser Fassung seit 5. 7. 2008 (LGBl. Nr
 Fristbeginns und sagt `none` davor; die übrigen Funktionen geben die Fassung ohne Stichtag wieder. Frühere Fassungen nennt der Fußtext des RIS
 (LGBl. Nr. 195/1969); ihr Wortlaut ist nicht gelesen.
 
+Die Funktionen mit dem Namen `…Am` nehmen den Stichtag; die gleichnamigen ohne `Am` geben nur den Inhalt der
+modellierten Fassung wieder und sind nicht für frühere Fälle gedacht.
+
 ## Lesarten
 
 * **§ 28 Abs 1 Satz 2:** Beide Bedingungen (‚in den besonderen Bedürfnissen der Ortsbewohner seinen Grund‘ **und** ‚im unverbauten Gebiet
@@ -34,6 +37,10 @@ Fristbeginns und sagt `none` davor; die übrigen Funktionen geben die Fassung oh
 * **§ 28 Abs 4:** Womit die vier Wochen beginnen, sagt das Gesetz nicht (etwa Kundmachung oder Zustellung der Kostenberechnung). Der Beginn ist
   Eingabe; das Ende wird mit der Regel des Aufrufers verschoben.
 * **§ 33 Abs 2:** Die Anteile sind Drittel; wie auf Cent gerundet wird, sagt das Gesetz nicht, daher rechnet das Modell in Dritteln.
+
+## Rechtsprechung
+
+Abfrage vom 27. 12. 2026 (nur Rechtssätze). VwGH zu ‚LStVwG Stmk 1964‘ §§ 28, 33, 36: 0 Treffer; die übrigen Paragraphen des Moduls wurden nicht einzeln abgefragt. Das Modell folgt dem Wortlaut.
 
 ## Nicht modelliert
 
@@ -165,5 +172,34 @@ theorem drittel_summe (n : Bool) :
 example : herstellung true = ⟨1, 1, 1⟩ ∧ herstellung false = ⟨1, 2, 0⟩ ∧ erhaltungBahnDrittel false = some 1
     ∧ erhaltungBahnDrittel true = none := by decide
 example : (herstellung false).bahn = 1 := (drittel_summe false).2
+
+/-! ## Mit Stichtag -/
+
+/-- Ab diesem Tag sagen die Funktionen mit Stichtag etwas. -/
+def inkraftAb : Datum := ⟨2008, 7, 5⟩
+
+/-- Das Ergebnis der modellierten Fassung am Tag `stichtag`; `none` davor. -/
+def amStichtag {α : Type} (stichtag : Datum) (x : α) : Option α := if stichtag.lt inkraftAb then none else some x
+
+/-- **Vor dem Geltungsbeginn sagt das Modell nichts.** -/
+theorem vorher_nichts {α : Type} (stichtag : Datum) (x : α) (h : stichtag.lt inkraftAb = true) : amStichtag stichtag x = none := by
+  simp [amStichtag, h]
+
+/-- **§ 28 Abs 1 Satz 2**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
+def gemeindeTraegtMehrkostenAm (stichtag : Datum) (beduerfnisseDerOrtsbewohner imUnverbautenEntbehrlich : Wertung) : Option (Wertung) := amStichtag stichtag (gemeindeTraegtMehrkosten beduerfnisseDerOrtsbewohner imUnverbautenEntbehrlich)
+
+/-- **§§ 29 bis 32**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
+def traegerAm (stichtag : Datum) (a : Aufgabe) : Option (Traeger) := amStichtag stichtag (traeger a)
+
+/-- **§ 33 Abs 2**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
+def herstellungAm (stichtag : Datum) (nurGemeinden : Bool) : Option (Drittel) := amStichtag stichtag (herstellung nurGemeinden)
+
+/-- **§ 36 Abs 2**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
+def erhaltungBahnDrittelAm (stichtag : Datum) (frueherRechtskraeftig : Bool) : Option (Option Nat) := amStichtag stichtag (erhaltungBahnDrittel frueherRechtskraeftig)
+
+example : gemeindeTraegtMehrkostenAm ⟨2008, 7, 4⟩ .ja .ja = none ∧ gemeindeTraegtMehrkostenAm ⟨2008, 7, 5⟩ .ja .ja = some (Wertung.ja) := by decide
+example : traegerAm ⟨2008, 7, 4⟩ .winterdienst = none ∧ traegerAm ⟨2008, 7, 5⟩ .winterdienst = some (Traeger.strassenverwaltung) := by decide
+example : herstellungAm ⟨2008, 7, 4⟩ false = none ∧ herstellungAm ⟨2008, 7, 5⟩ false = some (⟨1, 2, 0⟩) := by decide
+example : erhaltungBahnDrittelAm ⟨2008, 7, 4⟩ false = none ∧ erhaltungBahnDrittelAm ⟨2008, 7, 5⟩ false = some (some 1) := by decide
 
 end AustrianLawLean.StmkStrG.Kosten

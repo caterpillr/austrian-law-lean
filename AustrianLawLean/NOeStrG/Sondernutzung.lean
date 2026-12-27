@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -19,12 +20,19 @@ Keine Rechtsauskunft. Siehe README.
 2026 wieder; Die Vorfassung des § 5 (`LNO40007530`, gelesen zum 1. 5. 2015) hat in Abs 3
 dieselben drei Voraussetzungen. § 26 Abs 1 lässt Bescheide aus der Zeit vor dem Gesetz bestehen.
 
+Die Funktionen mit dem Namen `…Am` nehmen den Stichtag; die gleichnamigen ohne `Am` geben nur den Inhalt der
+modellierten Fassung wieder und sind nicht für frühere Fälle gedacht.
+
 ## Lesarten
 
 * **§ 5 Abs 3:** Die drei Voraussetzungen sind durch ‚oder‘ verbunden: eine genügt. Die erste ist verneinend formuliert (kein Ortsbereich
   verliert seine direkte Verbindung), sodass sie auch bei Straßen ohne angeschlossenen Ortsbereich erfüllt ist. Ob das gewollt ist, ist nicht
   untersucht.
 * **§ 18 Abs 2:** Die beiden Bedingungen stehen durch ‚und‘; die Ausnahme befreit nur von der Vereinbarung, nicht von der StVO.
+
+## Rechtsprechung
+
+Abfrage vom 27. 12. 2026 (nur Rechtssätze). Norm ‚NÖ StraßenG 1999‘ §§ 5, 16 (VwGH) sowie §§ 6, 15, 17, 18 (auch ‚StraßenG NÖ 1999‘): 0 Treffer; Wortsuche ‚Straßengesetz Niederösterreich Sondernutzung Hauszufahrt‘ (VwGH, Justiz): 0. Das Modell folgt dem Wortlaut.
 
 ## Nicht modelliert
 
@@ -37,6 +45,7 @@ dieselben drei Voraussetzungen. § 26 Abs 1 lässt Bescheide aus der Zeit vor de
 
 namespace AustrianLawLean.NOeStrG.Sondernutzung
 
+open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
@@ -117,5 +126,30 @@ theorem auflassung_eine_genuegt (a b c : Wertung) (h : a = ja ∨ b = ja ∨ c =
 example : auflassungZulaessig nein nein nein = nein ∧ auflassungZulaessig nein ja nein = ja ∧ auflassungZulaessig offen nein nein = offen
     := by decide
 example : auflassungZulaessig nein nein ja = ja := auflassung_eine_genuegt _ _ _ (.inr (.inr rfl))
+
+/-! ## Mit Stichtag -/
+
+/-- Ab diesem Tag sagen die Funktionen mit Stichtag etwas. -/
+def inkraftAb : Datum := ⟨2015, 6, 9⟩
+
+/-- Das Ergebnis der modellierten Fassung am Tag `stichtag`; `none` davor. -/
+def amStichtag {α : Type} (stichtag : Datum) (x : α) : Option α := if stichtag.lt inkraftAb then none else some x
+
+/-- **Vor dem Geltungsbeginn sagt das Modell nichts.** -/
+theorem vorher_nichts {α : Type} (stichtag : Datum) (x : α) (h : stichtag.lt inkraftAb = true) : amStichtag stichtag x = none := by
+  simp [amStichtag, h]
+
+/-- **§ 18 Abs 1 und 2**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
+def vereinbarungsbedarfAm (stichtag : Datum) (b : Benuetzung) : Option (Bedarf) := amStichtag stichtag (vereinbarungsbedarf b)
+
+/-- **§ 18 Abs 4**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
+def gehtAufNachfolgerUeberAm (stichtag : Datum) (andersVereinbart : Bool) : Option (Bool) := amStichtag stichtag (gehtAufNachfolgerUeber andersVereinbart)
+
+/-- **§ 5 Abs 3**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
+def auflassungZulaessigAm (stichtag : Datum) (keinOrtsbereichVerliert uebernimmtAndererErhalter keinVerkehrsbeduerfnis : Wertung) : Option (Wertung) := amStichtag stichtag (auflassungZulaessig keinOrtsbereichVerliert uebernimmtAndererErhalter keinVerkehrsbeduerfnis)
+
+example : vereinbarungsbedarfAm ⟨2015, 6, 8⟩ beispiel = none ∧ vereinbarungsbedarfAm ⟨2015, 6, 9⟩ beispiel = some (Bedarf.ausgenommen) := by decide
+example : gehtAufNachfolgerUeberAm ⟨2015, 6, 8⟩ false = none ∧ gehtAufNachfolgerUeberAm ⟨2015, 6, 9⟩ false = some (true) := by decide
+example : auflassungZulaessigAm ⟨2015, 6, 8⟩ .ja .nein .nein = none ∧ auflassungZulaessigAm ⟨2015, 6, 9⟩ .ja .nein .nein = some (Wertung.ja) := by decide
 
 end AustrianLawLean.NOeStrG.Sondernutzung

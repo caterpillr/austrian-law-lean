@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -22,6 +23,9 @@ nach der alten Rechtslage weiter. `darfGebildetWerden` und `obmannGewaehlt` hän
 Stichtag ohne Stichtagseingabe wiedergegeben. Die Vorfassung des § 15 (`LNO40007545`, gelesen zum 1. 5. 2015) hat in Abs 2 und 4 Z 5 dieselben Regeln;
 geändert ist der Verweis auf das Raumordnungsgesetz.
 
+Die Funktionen mit dem Namen `…Am` nehmen den Stichtag; die gleichnamigen ohne `Am` geben nur den Inhalt der
+modellierten Fassung wieder und sind nicht für frühere Fälle gedacht.
+
 ## Lesarten
 
 * **§ 15 Abs 2:** Die Ausnahme für die 2002 übertragenen Straßen nimmt nur die Pflicht zum Grunderwerb; wer dann zahlt, sagt Abs 1 (der
@@ -29,6 +33,10 @@ geändert ist der Verweis auf das Raumordnungsgesetz.
 * **§ 16 Abs 2:** ‚erhebliche Steigerung‘ ist eine Wertung; die bloße Benützung der besonderen Art genügt nicht.
 * **§ 17 Abs 5:** Ob ‚einfache Mehrheit der abgegebenen gültigen Stimmen‘ mehr als die Hälfte oder bloß mehr als jeder andere Kandidat heißt,
   sagt das Gesetz nicht. Das Modell verlangt mehr als die Hälfte (Lesart); Stimmengleichheit ist danach keine Wahl.
+
+## Rechtsprechung
+
+Abfrage vom 27. 12. 2026 (nur Rechtssätze). Norm ‚NÖ StraßenG 1999‘ §§ 5, 16 (VwGH) sowie §§ 6, 15, 17, 18 (auch ‚StraßenG NÖ 1999‘): 0 Treffer; Wortsuche ‚Straßengesetz Niederösterreich Sondernutzung Hauszufahrt‘ (VwGH, Justiz): 0. Das Modell folgt dem Wortlaut.
 
 ## Nicht modelliert
 
@@ -44,6 +52,7 @@ geändert ist der Verweis auf das Raumordnungsgesetz.
 
 namespace AustrianLawLean.NOeStrG.Kosten
 
+open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
@@ -142,5 +151,38 @@ example : darfGebildetWerden true ja false = ja ∧ darfGebildetWerden true ja t
     ∧ darfGebildetWerden true offen false = offen ∧ obmannGewaehlt 6 11 = some true ∧ obmannGewaehlt 5 11 = some false
     ∧ obmannGewaehlt 5 10 = some false ∧ obmannGewaehlt 12 10 = none := by decide
 example : obmannGewaehlt 5 (2 * 5) = some false := gleichstand_waehlt_nicht 5
+
+/-! ## Mit Stichtag -/
+
+/-- Ab diesem Tag sagen die Funktionen mit Stichtag etwas. -/
+def inkraftAb : Datum := ⟨2015, 6, 9⟩
+
+/-- Das Ergebnis der modellierten Fassung am Tag `stichtag`; `none` davor. -/
+def amStichtag {α : Type} (stichtag : Datum) (x : α) : Option α := if stichtag.lt inkraftAb then none else some x
+
+/-- **Vor dem Geltungsbeginn sagt das Modell nichts.** -/
+theorem vorher_nichts {α : Type} (stichtag : Datum) (x : α) (h : stichtag.lt inkraftAb = true) : amStichtag stichtag x = none := by
+  simp [amStichtag, h]
+
+/-- **§ 15 Abs 2**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
+def grunderwerbAm (stichtag : Datum) (imOrtsbereichOderUmfahrung uebertragen2002 : Bool) : Option (Traeger) := amStichtag stichtag (grunderwerb imOrtsbereichOderUmfahrung uebertragen2002)
+
+/-- **§ 15 Abs 1**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
+def allgemeineBaulastAm (stichtag : Datum) (vereinbarungOderDrittertitel : Bool) : Option (Traeger) := amStichtag stichtag (allgemeineBaulast vereinbarungOderDrittertitel)
+
+/-- **§ 15 Abs 4 Z 5**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
+def landesbeitragAm (stichtag : Datum) (wiederherstellung : Bool) (einfacheBaukostenCent : Nat) : Option (Nat) := amStichtag stichtag (landesbeitragHoechstensCent wiederherstellung einfacheBaukostenCent)
+
+/-- **§ 16 Abs 1 und 2**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
+def unternehmenTraegtMehrkostenAm (stichtag : Datum) (durchDasUnternehmen : Wertung) (fall : Fall) : Option (Wertung) := amStichtag stichtag (unternehmenTraegtMehrkosten durchDasUnternehmen fall)
+
+/-- **§ 17 Abs 1**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
+def darfGebildetWerdenAm (stichtag : Datum) (oeffentlich : Bool) (ueberwiegendBestimmbar : Wertung) (entsprichtAllenBewohnern : Bool) : Option (Wertung) := amStichtag stichtag (darfGebildetWerden oeffentlich ueberwiegendBestimmbar entsprichtAllenBewohnern)
+
+example : grunderwerbAm ⟨2015, 6, 8⟩ true false = none ∧ grunderwerbAm ⟨2015, 6, 9⟩ true false = some (Traeger.gemeinde) := by decide
+example : allgemeineBaulastAm ⟨2015, 6, 8⟩ false = none ∧ allgemeineBaulastAm ⟨2015, 6, 9⟩ false = some (Traeger.strassenerhalter) := by decide
+example : landesbeitragAm ⟨2015, 6, 8⟩ false 10 = none ∧ landesbeitragAm ⟨2015, 6, 9⟩ false 10 = some (5) := by decide
+example : unternehmenTraegtMehrkostenAm ⟨2015, 6, 8⟩ .ja (.bauOderAusbau .ja) = none ∧ unternehmenTraegtMehrkostenAm ⟨2015, 6, 9⟩ .ja (.bauOderAusbau .ja) = some (Wertung.ja) := by decide
+example : darfGebildetWerdenAm ⟨2015, 6, 8⟩ true .ja false = none ∧ darfGebildetWerdenAm ⟨2015, 6, 9⟩ true .ja false = some (Wertung.ja) := by decide
 
 end AustrianLawLean.NOeStrG.Kosten

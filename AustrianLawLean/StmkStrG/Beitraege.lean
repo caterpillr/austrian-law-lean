@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -21,6 +22,9 @@ Keine Rechtsauskunft. Siehe README.
 geben diese Fassung wieder. Die Vorfassung des § 23 (`LST40000929`, gelesen zum 1. 6. 2013) gab in Abs 3 dieselbe Zuständigkeit und dazu
 eine Berufung an die Landesregierung; über andere frühere Fassungen sagt das Modell nichts.
 
+Die Funktionen mit dem Namen `…Am` nehmen den Stichtag; die gleichnamigen ohne `Am` geben nur den Inhalt der
+modellierten Fassung wieder und sind nicht für frühere Fälle gedacht.
+
 ## Lesarten
 
 * **§ 19 Abs 2 Satz 1:** Wer in die Erhaltungskonkurrenz einbezogen ist, ist nur befreit, solange seine Benützung dem Konkurrenzbeitrag
@@ -28,6 +32,10 @@ eine Berufung an die Landesregierung; über andere frühere Fassungen sagt das M
 * **§ 19 Abs 1:** ‚kann‘ gibt eine Befugnis, keine Pflicht: das Ergebnis `heranziehbar` sagt nicht, dass ein Beitrag zu leisten ist.
 * **Militärfahrzeuge:** befreit sind die Fahrzeuge, nicht eine Unternehmung; der Aufrufer sagt, ob die Benützung mit Fahrzeugen der
   Militärverwaltung geschieht.
+
+## Rechtsprechung
+
+Abfrage vom 27. 12. 2026 (nur Rechtssätze). VwGH zu ‚LStVwG Stmk 1964‘ §§ 19, 20: 0 Treffer; §§ 18 und 23: je 1, nämlich VwGH 1980-03-14, 2555/79 (kein Anliegerbeitrag ohne besonderen Rechtstitel, wenn ein Interessentenweg öffentliche Gemeindestraße wird). Er betrifft die Umwandlung einer Straße, die das Modul nicht regelt. Wortsuche ‚Landes-Straßenverwaltungsgesetz Steiermark Erhaltungsbeitrag Unternehmung‘ (VwGH, Justiz): 0.
 
 ## Nicht modelliert
 
@@ -43,6 +51,7 @@ eine Berufung an die Landesregierung; über andere frühere Fassungen sagt das M
 
 namespace AustrianLawLean.StmkStrG.Beitraege
 
+open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
@@ -179,14 +188,39 @@ inductive Behoerde where
 /-- **§ 23 Abs 3**: Wer über Verpflichtungen nach Abs 1 und 2 und die Mehrkosten nach § 18 entscheidet. `privatrechtstitelVorGericht`: die
     Verpflichtung beruht auf einem privaten Rechtstitel und ist vor den ordentlichen Gerichten auszutragen; dann `none`.
     @key 20000068/p23/abs3 -/
-def entscheidetUeberVerpflichtung (landesEisenbahnZufahrtOderKonkurrenz privatrechtstitelVorGericht : Bool) : Option Behoerde :=
-  if privatrechtstitelVorGericht then none
+def entscheidetUeberVerpflichtung (stichtag : Datum) (landesEisenbahnZufahrtOderKonkurrenz privatrechtstitelVorGericht : Bool) : Option Behoerde :=
+  if stichtag.lt ⟨2014, 1, 1⟩ || privatrechtstitelVorGericht then none
   else some (if landesEisenbahnZufahrtOderKonkurrenz then .landesregierung else .bezirksverwaltungsbehoerde)
 
 example : verkehrsverbotZulaessig ja true = ja ∧ verkehrsverbotZulaessig ja false = nein ∧ verkehrsverbotZulaessig offen true = offen
-    ∧ entscheidetUeberVerpflichtung true false = some .landesregierung
-    ∧ entscheidetUeberVerpflichtung false false = some .bezirksverwaltungsbehoerde
-    ∧ entscheidetUeberVerpflichtung true true = none := by decide
+    ∧ entscheidetUeberVerpflichtung ⟨2026, 1, 1⟩ true false = some .landesregierung
+    ∧ entscheidetUeberVerpflichtung ⟨2026, 1, 1⟩ false false = some .bezirksverwaltungsbehoerde
+    ∧ entscheidetUeberVerpflichtung ⟨2026, 1, 1⟩ true true = none := by decide
 example : verkehrsverbotZulaessig ja false = nein := verkehrsverbot_nur_nach_androhung ja
+
+/-! ## Mit Stichtag -/
+
+/-- Ab diesem Tag sagen die Funktionen mit Stichtag etwas. -/
+def inkraftAb : Datum := ⟨2008, 7, 5⟩
+
+/-- Das Ergebnis der modellierten Fassung am Tag `stichtag`; `none` davor. -/
+def amStichtag {α : Type} (stichtag : Datum) (x : α) : Option α := if stichtag.lt inkraftAb then none else some x
+
+/-- **Vor dem Geltungsbeginn sagt das Modell nichts.** -/
+theorem vorher_nichts {α : Type} (stichtag : Datum) (x : α) (h : stichtag.lt inkraftAb = true) : amStichtag stichtag x = none := by
+  simp [amStichtag, h]
+
+/-- **§ 19 Abs 1 und 2**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
+def heranziehungAm (stichtag : Datum) (l : Lage) : Option (Heranziehung) := amStichtag stichtag (heranziehung l)
+
+/-- **§ 18 Abs 1**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
+def mehrkostenNeubauAm (stichtag : Datum) (einvernehmen : Bool) (zuVorteil kostspieliger : Wertung) (kostenCent notwendigCent : Nat) : Option (Option Nat) := amStichtag stichtag (mehrkostenNeubauCent einvernehmen zuVorteil kostspieliger kostenCent notwendigCent)
+
+/-- **§ 20 Abs 3**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
+def verkehrsverbotZulaessigAm (stichtag : Datum) (nichtGeleistet : Wertung) (angedroht : Bool) : Option (Wertung) := amStichtag stichtag (verkehrsverbotZulaessig nichtGeleistet angedroht)
+
+example : heranziehungAm ⟨2008, 7, 4⟩ beispiel = none ∧ heranziehungAm ⟨2008, 7, 5⟩ beispiel = some (Heranziehung.heranziehbar) := by decide
+example : mehrkostenNeubauAm ⟨2008, 7, 4⟩ true .ja .ja 9 7 = none ∧ mehrkostenNeubauAm ⟨2008, 7, 5⟩ true .ja .ja 9 7 = some (some 2) := by decide
+example : verkehrsverbotZulaessigAm ⟨2008, 7, 4⟩ .ja true = none ∧ verkehrsverbotZulaessigAm ⟨2008, 7, 5⟩ .ja true = some (Wertung.ja) := by decide
 
 end AustrianLawLean.StmkStrG.Beitraege

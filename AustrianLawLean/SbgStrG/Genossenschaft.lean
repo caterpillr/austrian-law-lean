@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -22,6 +23,9 @@ Die modellierten Bestimmungen gelten in diesen Fassungen seit 1. 10. 2001 (§ 33
 § 47 Abs 5 bis 7 lassen für Weggenossenschaften und Konkurrenzstraßen, die am 1. 10. 2001 bestanden, Übergangsrecht gelten; § 47 Abs 6 wendet
 das alte Recht auf damals beschlossene Satzungen an. Für solche Altfälle sagt das Modell nichts.
 
+Die Funktionen mit dem Namen `…Am` nehmen den Stichtag; die gleichnamigen ohne `Am` geben nur den Inhalt der
+modellierten Fassung wieder und sind nicht für frühere Fälle gedacht.
+
 ## Lesarten
 
 * **§ 32 Abs 5 Satz 1:** Gelesen werden zwei Erfordernisse: mehr als die Hälfte der Interessenten (Köpfe) und die Zustimmenden halten mehr als
@@ -44,6 +48,7 @@ das alte Recht auf damals beschlossene Satzungen an. Für solche Altfälle sagt 
 
 namespace AustrianLawLean.SbgStrG.Genossenschaft
 
+open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
@@ -137,5 +142,34 @@ def neufestsetzung (wesentlichGeaendert : Wertung) (antrag : Bool) : Neufestsetz
 
 example : neufestsetzung ja true = .muss ∧ neufestsetzung ja false = .kann ∧ neufestsetzung nein true = .keine
     ∧ neufestsetzung offen true = .offen := by decide
+
+/-! ## Mit Stichtag -/
+
+/-- Ab diesem Tag sagen die Funktionen mit Stichtag etwas. -/
+def inkraftAb : Datum := ⟨2002, 10, 18⟩
+
+/-- Das Ergebnis der modellierten Fassung am Tag `stichtag`; `none` davor. -/
+def amStichtag {α : Type} (stichtag : Datum) (x : α) : Option α := if stichtag.lt inkraftAb then none else some x
+
+/-- **Vor dem Geltungsbeginn sagt das Modell nichts.** -/
+theorem vorher_nichts {α : Type} (stichtag : Datum) (x : α) (h : stichtag.lt inkraftAb = true) : amStichtag stichtag x = none := by
+  simp [amStichtag, h]
+
+/-- **§ 32 Abs 5 Satz 1**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
+def bildungPflichtAm (stichtag : Datum) (a : Antrag) : Option (Option Wertung) := amStichtag stichtag (bildungPflicht a)
+
+/-- **§ 32 Abs 4**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
+def vonAmtsWegenZulaessigAm (stichtag : Datum) (verkehrsbedeutung vorteilFuerAlle : Wertung) : Option (Wertung) := amStichtag stichtag (vonAmtsWegenZulaessig verkehrsbedeutung vorteilFuerAlle)
+
+/-- **§ 33 Abs 3**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
+def grundstuecksStimmeAm (stichtag : Datum) (satzungRegeltAnders : Bool) (stimmen : List Bool) : Option (Option Bool) := amStichtag stichtag (grundstuecksStimme satzungRegeltAnders stimmen)
+
+/-- **§ 34 Abs 3**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
+def neufestsetzungAm (stichtag : Datum) (wesentlichGeaendert : Wertung) (antrag : Bool) : Option (Neufestsetzung) := amStichtag stichtag (neufestsetzung wesentlichGeaendert antrag)
+
+example : bildungPflichtAm ⟨2002, 10, 17⟩ beispiel = none ∧ bildungPflichtAm ⟨2002, 10, 18⟩ beispiel = some (some Wertung.ja) := by decide
+example : vonAmtsWegenZulaessigAm ⟨2002, 10, 17⟩ .ja .ja = none ∧ vonAmtsWegenZulaessigAm ⟨2002, 10, 18⟩ .ja .ja = some (Wertung.ja) := by decide
+example : grundstuecksStimmeAm ⟨2002, 10, 17⟩ false [true] = none ∧ grundstuecksStimmeAm ⟨2002, 10, 18⟩ false [true] = some (some true) := by decide
+example : neufestsetzungAm ⟨2002, 10, 17⟩ .ja true = none ∧ neufestsetzungAm ⟨2002, 10, 18⟩ .ja true = some (Neufestsetzung.muss) := by decide
 
 end AustrianLawLean.SbgStrG.Genossenschaft

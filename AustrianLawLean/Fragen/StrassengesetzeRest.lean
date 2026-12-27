@@ -42,25 +42,25 @@ theorem frage_bgld_gehsteig :
 /-- **Frage:** Sie stellen in Niederösterreich die Ausfahrt Ihres Hauses im Einvernehmen mit der Straßenverwaltung her, diese verzichtet aber nicht auf eine Vereinbarung. Geht es trotzdem ohne schriftliche Vereinbarung?
 **Antwort:** Nein. Die Ausnahme braucht beides: die Herstellung im Einvernehmen und den Verzicht der Straßenverwaltung. -/
 theorem frage_noe_ausfahrt :
-    NOeStrG.Sondernutzung.vereinbarungsbedarf ⟨.ja, true, true, false⟩ = .vereinbarungNoetig := by
+    NOeStrG.Sondernutzung.vereinbarungsbedarfAm ⟨2026, 6, 1⟩ ⟨.ja, true, true, false⟩ = some .vereinbarungNoetig := by
   decide
 
 /-- **Frage:** Ihr Betrieb in Niederösterreich fährt eine Zeit lang mit schweren Lastwagen über eine bestehende Straße, die Erhaltungskosten steigen aber nicht erheblich. Müssen Sie Mehrkosten zahlen?
 **Antwort:** Nein, bei einer bestehenden Straße müssen die Erhaltungskosten erheblich steigen. -/
 theorem frage_noe_lastwagen :
-    NOeStrG.Kosten.unternehmenTraegtMehrkosten .ja (.bestehend .ja .nein) = .nein := by
+    NOeStrG.Kosten.unternehmenTraegtMehrkostenAm ⟨2026, 6, 1⟩ .ja (.bestehend .ja .nein) = some .nein := by
   decide
 
 /-- **Frage:** Sie sind eine Gemeinde in der Steiermark und wollen von einem Linienbusunternehmen einen Beitrag zur Erhaltung Ihrer Gemeindestraße verlangen. Geht das?
 **Antwort:** Nein. Unternehmen mit linienmäßigem Autobusverkehr sind von der Beitragsleistung ausgenommen. Für schuldhaft verursachte Schäden haben sie trotzdem Ersatz zu leisten. -/
 theorem frage_stmk_bus :
-    StmkStrG.Beitraege.heranziehung { StmkStrG.Beitraege.beispiel with wer := .linienbus } = .nicht := by
+    StmkStrG.Beitraege.heranziehungAm ⟨2026, 6, 1⟩ { StmkStrG.Beitraege.beispiel with wer := .linienbus } = some .nicht := by
   decide
 
 /-- **Frage:** Sie sind eine Gemeinde in der Steiermark und haben von einem Unternehmen eine Sicherheit für den Beitrag verlangt. Die Frist ist verstrichen, aber Sie haben nichts angedroht. Dürfen Sie jetzt den Fahrzeugverkehr untersagen?
 **Antwort:** Nein, erst nach vorheriger Androhung. -/
 theorem frage_stmk_verbot :
-    StmkStrG.Beitraege.verkehrsverbotZulaessig .ja false = .nein := by
+    StmkStrG.Beitraege.verkehrsverbotZulaessigAm ⟨2026, 6, 1⟩ .ja false = some .nein := by
   decide
 
 /-- **Frage:** In der Steiermark ist ein Kostenbeitrag der Gemeinde für eine Ortsdurchfahrt am 2. März 2026 ermittelt worden. Sie bringen Ihre Einwendungen am 31. März 2026 ein, gerechnet ab dem 2. März. Ist das rechtzeitig?
@@ -74,19 +74,19 @@ theorem frage_stmk_einwendung :
 **Antwort:** Nein. Nach zwanzig Jahren allgemeiner Benützung wegen eines dringenden Verkehrsbedürfnisses darf nicht ausgeschlossen werden, außer bei Bringungsanlagen. -/
 theorem frage_sbg_zufahrt :
     SbgStrG.Benuetzung.ausschlussUnzulaessig ⟨2026, 9, 1⟩ false
-      { SbgStrG.Benuetzung.beispiel with uebung := some (⟨2001, 9, 1⟩, ⟨2026, 9, 1⟩) } = some true := by
+      { SbgStrG.Benuetzung.beispiel with uebung := some (⟨2001, 9, 1⟩, ⟨2026, 9, 1⟩) } = some .ja := by
   decide +kernel
 
 /-- **Frage:** In Salzburg stimmen drei von fünf Interessenten der Bildung einer Straßengenossenschaft zu, sie halten aber nur 40 Prozent der Beitragsanteile. Muss die Behörde sie bilden?
 **Antwort:** Nein, die Zustimmenden müssen mehr als 50 Prozent der Beitragsanteile halten. Ob die Behörde von Amts wegen bilden kann, ist eine andere Frage. -/
 theorem frage_sbg_genossenschaft :
-    SbgStrG.Genossenschaft.bildungPflicht ⟨.ja, 5, 3, 400⟩ = some .nein := by
+    SbgStrG.Genossenschaft.bildungPflichtAm ⟨2026, 6, 1⟩ ⟨.ja, 5, 3, 400⟩ = some (some .nein) := by
   decide
 
 /-- **Frage:** Sie und Ihre Schwester sind Miteigentümer eines Grundstücks an einer Salzburger Interessentenstraße und stimmen verschieden ab; die Satzung sagt dazu nichts. Zählt das Grundstück als Zustimmung?
 **Antwort:** Nein, verschiedene Stimmen der Miteigentümer zählen als Ablehnung. -/
 theorem frage_sbg_miteigentum :
-    SbgStrG.Genossenschaft.grundstuecksStimme false [true, false] = some false := by
+    SbgStrG.Genossenschaft.grundstuecksStimmeAm ⟨2026, 6, 1⟩ false [true, false] = some (some false) := by
   decide
 
 end AustrianLawLean.Fragen.StrassengesetzeRest

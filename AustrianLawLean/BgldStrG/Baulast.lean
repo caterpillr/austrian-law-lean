@@ -27,12 +27,19 @@ sagen für frühere Tage `none`. Die §§ 7, 10, 11, 13 und 14 werden ohne Stich
 § 7 gilt in dieser Fassung seit 23. 5. 2025; die Vorfassung (`LBG40007623`, gelesen zum 1. 1. 2025) hat in Abs 5 und 6
 denselben Wortlaut.
 
+Die Funktionen mit dem Namen `…Am` nehmen den Stichtag; die gleichnamigen ohne `Am` geben nur den Inhalt der
+modellierten Fassung wieder und sind nicht für frühere Fälle gedacht.
+
 ## Lesarten
 
 * **§ 12 Abs 2 lit b und § 42 Abs 2:** Der Oberbau der Anlagen des Abs 1 lit f fällt der Gemeinde nur für nach dem 1. 10. 2005 fertiggestellte
   Bestandteile zu. Gelesen wird ‚nach dem Inkrafttreten‘ als ab dem 2. 10. 2005; der 1. 10. 2005 selbst bleibt `none`. Für ältere Bestandteile
   sagt das Modell nicht, wer zahlt (`nichtGeregelt`).
 * **§ 12 Abs 2 letzter Satz:** Die Einschränkung nennt lit c bis e, nicht lit a, b und f.
+
+## Rechtsprechung
+
+Abfrage vom 27. 12. 2026 (nur Rechtssätze). Norm ‚Bgld StraßenG 2005‘ §§ 7, 10, 18, 26 (VwGH) sowie §§ 12, 14, 19, 35, 37, 41 (VwGH, auch ‚StraßenG Bgld 2005‘ §§ 12, 14, 37): 0 Treffer; Wortsuche ‚Straßengesetz Burgenland Sondernutzung‘ (VwGH, Justiz): 0. Die übrigen Paragraphen dieses Moduls wurden nicht einzeln abgefragt. Das Modell folgt dem Wortlaut.
 
 ## Nicht modelliert
 
@@ -195,17 +202,17 @@ theorem grenzstrasse_haelften (k : Nat) :
     (samt Kundschaften und Zulieferern) aufwändiger gebaut oder erhalten werden, als der allgemeine Verkehr verlangt, so sind die Mehrkosten zu
     vergüten. `aufwaendiger` und `durchSie` sind Tatsachen der Lage.
     @key 20000352/p14/abs1 -/
-def mehrkostenZuVerguetenCent (durchSie aufwaendiger : Wertung) (aufwaendigCent ueblichCent : Nat) : Option Nat :=
-  match Wertung.und durchSie aufwaendiger with
+def mehrkostenZuVerguetenCent (stichtag : Datum) (durchSie aufwaendiger : Wertung) (aufwaendigCent ueblichCent : Nat) : Option Nat :=
+  if stichtag.lt ⟨2005, 10, 1⟩ then none else match Wertung.und durchSie aufwaendiger with
   | .ja => some (aufwaendigCent - ueblichCent)
   | .nein => some 0
   | .offen => none
 
-example : mehrkostenZuVerguetenCent ja ja 500000 300000 = some 200000
-    ∧ mehrkostenZuVerguetenCent nein offen 500000 300000 = some 0
-    ∧ mehrkostenZuVerguetenCent ja nein 500000 300000 = some 0
-    ∧ mehrkostenZuVerguetenCent offen ja 500000 300000 = none
-    ∧ mehrkostenZuVerguetenCent ja ja 300000 500000 = some 0
+example : mehrkostenZuVerguetenCent ⟨2026, 1, 1⟩ ja ja 500000 300000 = some 200000
+    ∧ mehrkostenZuVerguetenCent ⟨2026, 1, 1⟩ nein offen 500000 300000 = some 0
+    ∧ mehrkostenZuVerguetenCent ⟨2026, 1, 1⟩ ja nein 500000 300000 = some 0
+    ∧ mehrkostenZuVerguetenCent ⟨2026, 1, 1⟩ offen ja 500000 300000 = none
+    ∧ mehrkostenZuVerguetenCent ⟨2026, 1, 1⟩ ja ja 300000 500000 = some 0
     ∧ allgemeineBaulast false false = .strassenerhalter ∧ allgemeineBaulast true false = .nichtGeregelt
     ∧ allgemeineBaulast false true = .nichtGeregelt
     ∧ asphaltierungFreiland true = .gemeinde ∧ asphaltierungFreiland false = .nichtGeregelt
@@ -229,5 +236,34 @@ example : winterdienstEntfallMoeglich ja false = ja ∧ winterdienstEntfallMoegl
     ∧ winterdienstEntfallMoeglich offen false = offen ∧ winterdienstEntfallMoeglich offen true = nein := by decide
 example : winterdienstEntfallMoeglich ja true ≠ ja := fun h => by
   have := (winterdienstEntfallMoeglich_gdw _ _).1 h; simp at this
+
+/-! ## Mit Stichtag -/
+
+/-- Ab diesem Tag sagen die Funktionen mit Stichtag etwas. -/
+def inkraftAb : Datum := ⟨2005, 10, 1⟩
+
+/-- Das Ergebnis der modellierten Fassung am Tag `stichtag`; `none` davor. -/
+def amStichtag {α : Type} (stichtag : Datum) (x : α) : Option α := if stichtag.lt inkraftAb then none else some x
+
+/-- **Vor dem Geltungsbeginn sagt das Modell nichts.** -/
+theorem vorher_nichts {α : Type} (stichtag : Datum) (x : α) (h : stichtag.lt inkraftAb = true) : amStichtag stichtag x = none := by
+  simp [amStichtag, h]
+
+/-- **§ 10 Satz 1**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
+def allgemeineBaulastAm (stichtag : Datum) (sonderbestimmung dritterMitTitel : Bool) : Option (Traeger) := amStichtag stichtag (allgemeineBaulast sonderbestimmung dritterMitTitel)
+
+/-- **§ 11 Abs 2**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
+def asphaltierungFreilandAm (stichtag : Datum) (wunschDerGemeinde : Bool) : Option (Traeger) := amStichtag stichtag (asphaltierungFreiland wunschDerGemeinde)
+
+/-- **§ 13 Abs 2**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
+def grenzstrasseAnteileAm (stichtag : Datum) (kostenCent : Nat) : Option (Nat × Nat) := amStichtag stichtag (grenzstrasseAnteileCent kostenCent)
+
+/-- **§ 7 Abs 6**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
+def winterdienstEntfallAm (stichtag : Datum) (untergeordnet : Wertung) (bewohnteGebaeude : Bool) : Option (Wertung) := amStichtag stichtag (winterdienstEntfallMoeglich untergeordnet bewohnteGebaeude)
+
+example : winterdienstEntfallAm ⟨2005, 9, 30⟩ .ja false = none ∧ winterdienstEntfallAm ⟨2005, 10, 1⟩ .ja false = some (Wertung.ja) := by decide
+example : allgemeineBaulastAm ⟨2005, 9, 30⟩ false false = none ∧ allgemeineBaulastAm ⟨2005, 10, 1⟩ false false = some (Traeger.strassenerhalter) := by decide
+example : asphaltierungFreilandAm ⟨2005, 9, 30⟩ true = none ∧ asphaltierungFreilandAm ⟨2005, 10, 1⟩ true = some (Traeger.gemeinde) := by decide
+example : grenzstrasseAnteileAm ⟨2005, 9, 30⟩ 2 = none ∧ grenzstrasseAnteileAm ⟨2005, 10, 1⟩ 2 = some ((1, 1)) := by decide
 
 end AustrianLawLean.BgldStrG.Baulast
