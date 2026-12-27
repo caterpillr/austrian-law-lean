@@ -71,6 +71,51 @@ der Wortlaut „betraglich festzusetzen“ nennt keine Summe.
 * § 17q Abs 3 nimmt „Abs. 1 letzter Satz“ sinngemäß: Basis ist die laufende Rente (Eingabe).
 * Rundung der Prozentrechnungen: Das Gesetz sagt nichts; die Ergebnisse sind Brüche (Zähler und Nenner in Cent).
 
+## Stellen ohne Modell
+
+@nicht-modelliert 10008113/p17c/abs3: Befreiung bzw. Nichtanrechnung der Zahlung; sie ändert keinen der hier gerechneten Beträge, und die Abgaben- und Einkommensregeln, die sie durchbricht, sind nicht im Modell
+@nicht-modelliert 10008113/p17h/abs2: Tag bzw. Weg der Auszahlung; das Modell rechnet nur den Betrag
+@nicht-modelliert 10008113/p17h/abs3: Befreiung bzw. Nichtanrechnung der Zahlung; sie ändert keinen der hier gerechneten Beträge, und die Abgaben- und Einkommensregeln, die sie durchbricht, sind nicht im Modell
+@nicht-modelliert 10008113/p17i/abs2: Tag bzw. Weg der Auszahlung; das Modell rechnet nur den Betrag
+@nicht-modelliert 10008113/p17i/abs3: Befreiung bzw. Nichtanrechnung der Zahlung; sie ändert keinen der hier gerechneten Beträge, und die Abgaben- und Einkommensregeln, die sie durchbricht, sind nicht im Modell
+@nicht-modelliert 10008113/p17k/abs2: Tag bzw. Weg der Auszahlung; das Modell rechnet nur den Betrag
+@nicht-modelliert 10008113/p17k/abs3: Befreiung bzw. Nichtanrechnung der Zahlung; sie ändert keinen der hier gerechneten Beträge, und die Abgaben- und Einkommensregeln, die sie durchbricht, sind nicht im Modell
+@nicht-modelliert 10008113/p17q/abs4: Tag bzw. Weg der Auszahlung; das Modell rechnet nur den Betrag
+@nicht-modelliert 10008113/p17q/abs5: Befreiung bzw. Nichtanrechnung der Zahlung; sie ändert keinen der hier gerechneten Beträge, und die Abgaben- und Einkommensregeln, die sie durchbricht, sind nicht im Modell
+@nicht-modelliert 10008147/p638/abs3: Auszahlung und Bemessung des Bundesbeitrags; kein Anspruch der berechtigten Person
+@nicht-modelliert 10008147/p638/abs4: Befreiung bzw. Nichtanrechnung der Zahlung; sie ändert keinen der hier gerechneten Beträge, und die Abgaben- und Einkommensregeln, die sie durchbricht, sind nicht im Modell
+@nicht-modelliert 10008147/p638/abs5: Bescheid nur bei Ablehnung und auf Verlangen: Verfahrensregel, die § 17f nur entsprechend übernimmt und die das Modul nicht rechnet
+@nicht-modelliert 10008147/p772a/abs2: Gesamtpensionseinkommen aus der Pensionsversicherung; § 17q Abs 1 letzter Satz OFG setzt an seine Stelle die laufende Rente
+@nicht-modelliert 10008147/p772a/abs3: Tag bzw. Weg der Auszahlung; das Modell rechnet nur den Betrag
+@nicht-modelliert 10008147/p772a/abs4: Befreiung bzw. Nichtanrechnung der Zahlung; sie ändert keinen der hier gerechneten Beträge, und die Abgaben- und Einkommensregeln, die sie durchbricht, sind nicht im Modell
+@nicht-modelliert 10008147/p776/abs2: Gesamtpensionseinkommen; an seine Stelle tritt nach § 17q Abs 3 OFG die laufende Rente
+@nicht-modelliert 10008147/p776/abs3: Tag bzw. Weg der Auszahlung; das Modell rechnet nur den Betrag
+@nicht-modelliert 10008147/p776/abs4: Befreiung bzw. Nichtanrechnung der Zahlung; sie ändert keinen der hier gerechneten Beträge, und die Abgaben- und Einkommensregeln, die sie durchbricht, sind nicht im Modell
+@nicht-modelliert 10008147/p759b/abs1/z1: § 17q Abs 2 OFG verweist auf § 759b nur für die betragliche Festsetzung; die Ansprüche nach dem ASVG selbst sind nicht Gegenstand des Moduls
+@nicht-modelliert 10008147/p759b/abs1/z2: § 17q Abs 2 OFG verweist auf § 759b nur für die betragliche Festsetzung; die Ansprüche nach dem ASVG selbst sind nicht Gegenstand des Moduls
+@nicht-modelliert 10008147/p759b/abs1/z3: § 17q Abs 2 OFG verweist auf § 759b nur für die betragliche Festsetzung; die Ansprüche nach dem ASVG selbst sind nicht Gegenstand des Moduls
+@nicht-modelliert 10008147/p759b/abs1/s1: § 17q Abs 2 OFG verweist auf § 759b nur für die betragliche Festsetzung; die Ansprüche nach dem ASVG selbst sind nicht Gegenstand des Moduls
+@nicht-modelliert 10008147/p759b/abs1a: § 17q Abs 2 OFG verweist auf § 759b nur für die betragliche Festsetzung; die Ansprüche nach dem ASVG selbst sind nicht Gegenstand des Moduls
+@nicht-modelliert 10008147/p759b/abs2: § 17q Abs 2 OFG verweist auf § 759b nur für die betragliche Festsetzung; die Ansprüche nach dem ASVG selbst sind nicht Gegenstand des Moduls
+@nicht-modelliert 10008147/p759b/abs3: § 17q Abs 2 OFG verweist auf § 759b nur für die betragliche Festsetzung; die Ansprüche nach dem ASVG selbst sind nicht Gegenstand des Moduls
+@nicht-modelliert 10008147/p759b/abs4: § 17q Abs 2 OFG verweist auf § 759b nur für die betragliche Festsetzung; die Ansprüche nach dem ASVG selbst sind nicht Gegenstand des Moduls
+@nicht-modelliert 10008147/p759b/abs5: § 17q Abs 2 OFG verweist auf § 759b nur für die betragliche Festsetzung; die Ansprüche nach dem ASVG selbst sind nicht Gegenstand des Moduls
+@nicht-modelliert 10008147/p759b/abs6: § 17q Abs 2 OFG verweist auf § 759b nur für die betragliche Festsetzung; die Ansprüche nach dem ASVG selbst sind nicht Gegenstand des Moduls
+@nicht-modelliert 10008147/p759b/abs7: § 17q Abs 2 OFG verweist auf § 759b nur für die betragliche Festsetzung; die Ansprüche nach dem ASVG selbst sind nicht Gegenstand des Moduls
+@nicht-modelliert 10008147/p771/abs1/z1: § 17q Abs 2 OFG verweist auf § 771 nur für die betragliche Festsetzung; die Ansprüche nach dem ASVG selbst sind nicht Gegenstand des Moduls
+@nicht-modelliert 10008147/p771/abs1/z2: § 17q Abs 2 OFG verweist auf § 771 nur für die betragliche Festsetzung; die Ansprüche nach dem ASVG selbst sind nicht Gegenstand des Moduls
+@nicht-modelliert 10008147/p771/abs1/z3: § 17q Abs 2 OFG verweist auf § 771 nur für die betragliche Festsetzung; die Ansprüche nach dem ASVG selbst sind nicht Gegenstand des Moduls
+@nicht-modelliert 10008147/p771/abs1/z4: § 17q Abs 2 OFG verweist auf § 771 nur für die betragliche Festsetzung; die Ansprüche nach dem ASVG selbst sind nicht Gegenstand des Moduls
+@nicht-modelliert 10008147/p771/abs1/z5: § 17q Abs 2 OFG verweist auf § 771 nur für die betragliche Festsetzung; die Ansprüche nach dem ASVG selbst sind nicht Gegenstand des Moduls
+@nicht-modelliert 10008147/p771/abs1/s1: § 17q Abs 2 OFG verweist auf § 771 nur für die betragliche Festsetzung; die Ansprüche nach dem ASVG selbst sind nicht Gegenstand des Moduls
+@nicht-modelliert 10008147/p771/abs2: § 17q Abs 2 OFG verweist auf § 771 nur für die betragliche Festsetzung; die Ansprüche nach dem ASVG selbst sind nicht Gegenstand des Moduls
+@nicht-modelliert 10008147/p771/abs3: § 17q Abs 2 OFG verweist auf § 771 nur für die betragliche Festsetzung; die Ansprüche nach dem ASVG selbst sind nicht Gegenstand des Moduls
+@nicht-modelliert 10008147/p771/abs4: § 17q Abs 2 OFG verweist auf § 771 nur für die betragliche Festsetzung; die Ansprüche nach dem ASVG selbst sind nicht Gegenstand des Moduls
+@nicht-modelliert 10008147/p771/abs5: § 17q Abs 2 OFG verweist auf § 771 nur für die betragliche Festsetzung; die Ansprüche nach dem ASVG selbst sind nicht Gegenstand des Moduls
+@nicht-modelliert 10008147/p771/abs6: § 17q Abs 2 OFG verweist auf § 771 nur für die betragliche Festsetzung; die Ansprüche nach dem ASVG selbst sind nicht Gegenstand des Moduls
+@nicht-modelliert 10008147/p771/abs7: § 17q Abs 2 OFG verweist auf § 771 nur für die betragliche Festsetzung; die Ansprüche nach dem ASVG selbst sind nicht Gegenstand des Moduls
+@nicht-modelliert 10008147/p771/abs8: § 17q Abs 2 OFG verweist auf § 771 nur für die betragliche Festsetzung; die Ansprüche nach dem ASVG selbst sind nicht Gegenstand des Moduls
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -147,12 +192,15 @@ theorem offen_bei_gleicher_hoehe : zusatz2001 { paar with andere := 50000 } = no
 /-- § 17f OFG mit § 638 Abs 1 ASVG: 210 € im November 2008. `l.bezug`: einkommensabhängige Leistung nach dem OFG;
 `l.ausgleichszulage`: die Person oder ihr Ehegatte hat eine Ausgleichszulage oder eine einkommensabhängige Leistung nach dem
 KOVG. Haben beide Ehegatten im gemeinsamen Haushalt Anspruch, gebührt der Zuschuss nur zur höheren Leistung (§ 638 Abs 1 Satz 3,
-entsprechend angewendet). -/
+entsprechend angewendet).
+@key 10008113/p17f
+@key 10008147/p638/abs1 -/
 def energiezuschuss (l : Haushaltslage) : Option Nat := zusatz 21000 21000 l
 
 /-- § 17f mit § 638 Abs 2 ASVG: 30 € je Monat ab dem erstmaligen Bezug (Dezember 2008 bis April 2009) bis April 2009.
 `monat`: 12 für Dezember 2008, 1 bis 4 für 2009. `ausgeschlossen`: Ausgleichszulage oder KOVG-Leistung der Person oder des
-Ehegatten (§ 17f). Andere Monate: `none`. -/
+Ehegatten (§ 17f). Andere Monate: `none`.
+@key 10008147/p638/abs2 -/
 def energiezuschussErstmals (ausgeschlossen : Bool) (monat : Nat) : Option Nat :=
   if ausgeschlossen then some 0
   else match monat with
@@ -190,7 +238,8 @@ theorem einmal_werte :
 
 /-- § 772a Abs 1 ASVG: Einmalzahlung nach der Höhe `x` (Cent) als Bruch in Cent (Zähler, Nenner). Sätze in
 Hundertstelprozent: 14,2 % bis 960 €; linear von 14,2 % auf 41,67 % bis 1 199,99 €; 500 € bis 1 799,99 €; linear von 27,77 %
-auf 0 % bis 2 250 €; darüber nichts. -/
+auf 0 % bis 2 250 €; darüber nichts.
+@key 10008147/p772a/abs1 -/
 def tabelle772a (x : Nat) : Nat × Nat :=
   if x ≤ 96000 then (x * 1420, 10000)
   else if x ≤ 119999 then (x * (1420 * (119999 - x) + 4167 * (x - 96000)), 23999 * 10000)
@@ -199,7 +248,8 @@ def tabelle772a (x : Nat) : Nat × Nat :=
   else (0, 1)
 
 /-- § 776 Abs 1 ASVG: Direktzahlung 2023 nach `x` (Cent) als Bruch in Cent: 30 % bis 1 666,66 €, 500 € bis 2 000 €, linear von
-500 € auf 0 € bis 2 500 €, darüber nichts. -/
+500 € auf 0 € bis 2 500 €, darüber nichts.
+@key 10008147/p776/abs1 -/
 def tabelle776 (x : Nat) : Nat × Nat :=
   if x ≤ 166666 then (x * 30, 100)
   else if x ≤ 200000 then (50000, 1)
@@ -219,7 +269,9 @@ def direkt2023 (renteAnspruch anrechenbar : Bool) (rente : Nat) : Nat × Nat :=
   if berechtigt17q renteAnspruch anrechenbar then tabelle776 rente else (0, 1)
 
 /-- § 17q Abs 2 OFG: Teuerungsausgleich in Cent, 450 € (**Lesart**, Annahme 4), wenn die Voraussetzungen des Abs 1 vorliegen
-und die Rente den Richtsatz des § 293 ASVG nicht überschreitet. @key 10008113/p17q/abs2 -/
+und die Rente den Richtsatz des § 293 ASVG nicht überschreitet. @key 10008113/p17q/abs2
+@key 10008147/p759b/abs1/satz1
+@key 10008147/p771/abs1/satz1 -/
 def teuerungsausgleich (renteAnspruch anrechenbar : Bool) (rente richtsatz : Nat) : Nat :=
   if berechtigt17q renteAnspruch anrechenbar && decide (rente ≤ richtsatz) then 45000 else 0
 

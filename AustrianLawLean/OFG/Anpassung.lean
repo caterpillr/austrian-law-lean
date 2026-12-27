@@ -65,6 +65,12 @@ angewendet (§ 11a Abs 3 Satz 2).
 * Die Faktoren 2002 bis 2008 und 2010 bis 2017 (Verordnungen nach § 11a Abs 1); `anpassen` nimmt jeden Faktor als Eingabe.
 * Der Anpassungsfaktor des ASVG selbst und der Richtsatz nach § 293 ASVG (Höhe der besonderen Erhöhung ist Eingabe).
 
+## Stellen ohne Modell
+
+@nicht-modelliert 10008113/p11a/abs1/satz1: Verordnungsermächtigung für den Faktor; die Faktoren der Verordnungen sind Eingaben, soweit das Gesetz sie nicht selbst nennt
+@nicht-modelliert 10008113/p11a/abs4: Feststellung der gerechneten Beträge durch Verordnung; kein eigener Rechengehalt
+@nicht-modelliert 10008113/p11a/abs5: „kann gewährt werden“: Ermessen, und die Höhe folgt § 299a ASVG, der nicht im Modell ist
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -75,7 +81,8 @@ namespace AustrianLawLean.OFG.Anpassung
 open AustrianLawLean.Grundlagen (Datum)
 
 /-- § 11a Abs 3 OFG: Betrag in Cent mal Faktor in Tausendstel, auf volle 10 Cent gerundet (unter 5 Cent vernachlässigt, ab
-5 Cent ergänzt). Die Rechnung läuft in Tausendstelcent: `betragCent * faktor`. -/
+5 Cent ergänzt). Die Rechnung läuft in Tausendstelcent: `betragCent * faktor`.
+@key 10008113/p11a/abs1/satz2 -/
 def anpassen (betragCent faktor : Nat) : Nat := (betragCent * faktor + 5000) / 10000 * 10
 
 /-- § 11a Abs 3 OFG: Ergebnis ist ein Vielfaches von 10 Cent. @key 10008113/p11a/abs3 -/
@@ -99,7 +106,13 @@ theorem anpassen_mono {a b f g : Nat} (h : a ≤ b) (k : f ≤ g) : anpassen a f
 
 example : anpassen 100000 1000 ≤ anpassen 100000 1010 := anpassen_mono (Nat.le_refl _) (by decide)
 
-/-- Die Faktoren in Tausendstel, die das OFG selbst (§§ 17g, 17l bis 17p) oder die Anmerkung zu § 17p nennt. -/
+/-- Die Faktoren in Tausendstel, die das OFG selbst (§§ 17g, 17l bis 17p) oder die Anmerkung zu § 17p nennt.
+@key 10008113/p17g
+@key 10008113/p17l
+@key 10008113/p17m
+@key 10008113/p17n
+@key 10008113/p17o
+@key 10008113/p17p -/
 def faktorGesetz : Nat → Option Nat
   | 2009 => some 1034
   | 2018 => some 1022
@@ -122,7 +135,8 @@ def faktorRechnerisch : Nat → Option Nat
   | j => faktorGesetz j
 
 /-- § 17e OFG: ab wann die Unterhaltsrenten für das Jahr `jahr` angepasst werden (§ 11a Abs 1: ab 1. Jänner; 2009 schon ab
-1. November 2008). -/
+1. November 2008).
+@key 10008113/p17e -/
 def unterhaltsrenteWirksamAb (jahr : Nat) : Datum :=
   if jahr = 2009 then ⟨2008, 11, 1⟩ else ⟨jahr, 1, 1⟩
 
@@ -132,7 +146,8 @@ theorem vorgezogen_2009 :
 /-- § 11a Abs 2 OFG: Unterhaltsrente des neuen Jahres. `besondereErhoehung` ist `some betrag`, wenn der Richtsatz des § 293
 ASVG über die Vervielfachung hinaus erhöht wird (dann der Erhöhungsbetrag: sublit bb für lit a und b, sublit aa für lit c),
 sonst `none` (dann Vervielfachung nach Abs 3). Gerundet wird in beiden Fällen (Abs 3: ‚zu vervielfachen bzw. zu erhöhen
-und … zu runden‘). -/
+und … zu runden‘).
+@key 10008113/p11a/abs2 -/
 def unterhaltsrenteNeu (alt faktor : Nat) (besondereErhoehung : Option Nat) : Nat :=
   match besondereErhoehung with
   | some betrag => (alt + betrag + 5) / 10 * 10
@@ -151,7 +166,8 @@ theorem unterhaltsrente_2023_besondere_erhoehung :
     anpassen 133770 1058 = 141530 ∧ unterhaltsrenteNeu 133770 1058 (some 7980) = 141750 ∧ (141750 : Nat) ≠ 141530 := by decide
 
 /-- § 6 Z 5 OFG: der bereitgestellte Gesamtbetrag in Cent je Jahr nach der Anmerkung des RIS. 2001: 645 546,61 € (der
-Gesetzesbetrag). -/
+Gesetzesbetrag).
+@key 10008113/p6/z6/satz3 -/
 def fondsJahr : Nat → Option Nat
   | 2001 => some 64554661
   | 2002 => some 65264760 | 2003 => some 65591080 | 2004 => some 66246990 | 2005 => some 67240690
@@ -163,7 +179,8 @@ def fondsJahr : Nat → Option Nat
   | 2026 => some 122487980
   | _ => none
 
-/-- Stimmt der Betrag von `jahr` mit dem angepassten Betrag des Vorjahres? `none`, wenn ein Wert fehlt. -/
+/-- Stimmt der Betrag von `jahr` mit dem angepassten Betrag des Vorjahres? `none`, wenn ein Wert fehlt.
+@key 10008113/p6/z5/satz2 -/
 def folgtRegel (reihe : Nat → Option Nat) (jahr : Nat) : Option Bool :=
   match reihe (jahr - 1), reihe jahr, faktorRechnerisch jahr with
   | some vor, some nach, some f => some (decide (anpassen vor f = nach))

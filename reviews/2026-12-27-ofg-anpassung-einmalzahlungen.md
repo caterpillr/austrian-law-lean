@@ -116,3 +116,7 @@ oder 6.“
 | 12 | § 12 Abs 2 Satz 1 unter „Nicht modelliert“; Frage umformuliert. |
 | 13 bis 18 | Texte berichtigt (`direktzahlung_grenzen`, Viertel, Versicherung, § 18 Abs 13 und 15, Initiativantrag, erschlossene Faktoren). |
 | 19 | Prüfblatt-Einordnungen präzisiert: § 2 Abs 2 (Verweise auf das KOVG wirken und sind nicht gerechnet), § 17a Abs 2 (betrifft §§ 1, 6, 11, 12a und 15), § 11b Abs 2 (Zustimmungsfiktion, nicht modelliert). |
+
+Nachtrag (Satzabdeckung): Jede Stelle der zitierten Paragraphen ist jetzt mit `@key` oder `@nicht-modelliert` zugeordnet.
+Dabei kam `Verfahren.opferrenteAbAnhaengig` (§ 18 Abs 15) dazu, und § 18 Abs 13 Satz 3 ist dem Fenster `.abs12` zugeordnet
+(gleiche Frist, gleicher Stichtag). Dieser Nachtrag hatte kein zweites Review.
