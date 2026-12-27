@@ -50,9 +50,9 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 ## Nicht modelliert
 
 * Wer Gutachter sein darf und wie das Gutachten abläuft (§ 41 Abs 4 und Verordnung).
-* Die Ergebnisse der Stellung beim Bundesheer, die Antragsteller beibringen müssen (§ 58 Abs 38).
-* Die Übergangsregeln des § 58.
-* Strafen (§ 51).
+* Die Ergebnisse der Stellung beim Bundesheer, die Antragsteller beibringen müssen (§ 58 Abs 38); siehe `WaffG.AlteWaffenBehalten`.
+* Die Übergangsregeln des § 58; siehe `WaffG.AlteWaffenBehalten`.
+* Strafen (§ 51); siehe `WaffG.Strafen`.
 
 @nicht-modelliert p41/abs1/satz1: Prüfung der Verlässlichkeit, siehe Verlaesslichkeit
 @nicht-modelliert p41/abs1/satz3: Angabe des Gutachters im Antrag

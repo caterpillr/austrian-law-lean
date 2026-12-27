@@ -52,7 +52,7 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 * Welche Waffen eine Verordnung nach § 45 Z 5 nennt.
 * Die Verordnung nach § 47 Abs 5 für ausländische Polizisten.
 * Welche Gewerbeberechtigung ein Betrieb braucht (Gewerbeordnung).
-* Strafen (§§ 50, 51). Für minderwirksame Waffen gelten sie nur zum Teil.
+* Strafen (§§ 50, 51); siehe `WaffG.Strafen`. Für minderwirksame Waffen gelten sie nur zum Teil.
 
 @nicht-modelliert p47/abs3/satz3: Verfahren bei der Botschaft
 @nicht-modelliert p47/abs4b/s1/satz2: Nachweis gegenüber der Behörde

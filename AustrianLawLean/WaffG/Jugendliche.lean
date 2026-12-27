@@ -45,7 +45,7 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 
 * Was minderwirksam ist (§ 45) und wer sonst Schusswaffen der Kategorie C besitzen darf (§§ 33 bis 34).
 * Ausnahmen für bestimmte Personen (§ 47), etwa für Dienstwaffen und für Beschäftigte im Waffengewerbe.
-* Die Strafen (§§ 50, 51) und die Folgen für den, der die Waffe überlässt.
+* Die Strafen (§§ 50, 51), auch für den, der die Waffe überlässt; siehe `WaffG.Strafen`.
 * Welche Strafe einem Menschen unter 18 droht; dafür gelten auch die Regeln des Verwaltungsstrafrechts für Jugendliche.
 
 Keine Rechtsauskunft. Siehe README.
