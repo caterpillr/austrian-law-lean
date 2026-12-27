@@ -260,8 +260,8 @@ def kaufoption (programmJahr : Nat) (antrag : Datum) (eigenCent herstellungCent 
   else if eigenmittelReichen eigenCent herstellungCent then .keine
   else if Datum.lt antrag ⟨2023, 1, 1⟩ then .fuenfOderZehn else .nachJahren 5
 
-/-- § 10 Abs 1: rückzahlbare Annuitätenzuschüsse höchstens 20 Jahre. -/
-def annuitaetenDauerZulaessig (jahre : Nat) : Bool := decide (jahre ≤ 20)
+/-- § 10 Abs 1: rückzahlbare Annuitätenzuschüsse auf die Dauer von höchstens 20 Jahren (hier in Monaten, 240). -/
+def annuitaetenDauerZulaessig (monate : Nat) : Bool := decide (monate ≤ 240)
 
 /-! ## Beispiele -/
 
@@ -298,7 +298,7 @@ example : hoechstKreditCent 80000000 90000000 = 64000000 := by decide
 example : uebertragung true true true = ⟨true, true⟩ := by decide
 example : uebertragung true false true = ⟨true, false⟩ := by decide
 example : uebertragung false true true = ⟨false, false⟩ := by decide
-example : annuitaetenDauerZulaessig 20 = true ∧ annuitaetenDauerZulaessig 21 = false := by decide
+example : annuitaetenDauerZulaessig 240 = true ∧ annuitaetenDauerZulaessig 241 = false := by decide
 example : eigenmittelReichen 500000 10000000 = true ∧ eigenmittelReichen 499999 10000000 = false := by decide
 example : kaufoption 2017 ⟨2019, 1, 1⟩ 0 10000000 = .altesRecht := by decide
 example : kaufoption 2018 ⟨2017, 12, 31⟩ 0 10000000 = .fuenfOderZehn := by decide
