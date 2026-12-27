@@ -54,9 +54,9 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 
 * Die Registrierung und die Wartefrist (§§ 33, 41f) sowie Munition für Kategorie C (§ 31); siehe `WaffG.Registrierung`. Wer ein Gewehr länger als drei Werktage borgt, muss es auf sich registrieren lassen.
 * Was der Händler beim privaten Verkauf prüft (§ 34 Abs 4 Satz 2 bis 4). Es ist dasselbe wie bei Kategorie B, siehe `WaffG.UeberlassenKategorieB`.
-* Luftdruckgewehre unter 6 mm und andere Waffen nach § 45: Für sie gilt § 34 nur beim Führen.
+* Luftdruckgewehre unter 6 mm und andere Waffen nach § 45: Für sie gilt § 34 nur beim Führen; siehe `WaffG.AusnahmenVomWaffengesetz`.
 * Wann Jugendliche ab 16 eine Bewilligung bekommen (§ 11 Abs 2); siehe `WaffG.Jugendliche`.
-* Die übrigen Ausnahmen des § 47: Behörden und Dienstwaffen, Waffengewerbe, Lehre und Ausbildung.
+* Die übrigen Ausnahmen des § 47: Behörden und Dienstwaffen, Waffengewerbe, Lehre und Ausbildung; siehe `WaffG.AusnahmenVomWaffengesetz`.
 * Übergangsregeln (§ 58) und Strafen (§§ 50, 51).
 
 @nicht-modelliert p33a/abs3: Einsicht der Behörde in das Register
@@ -64,14 +64,14 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 @nicht-modelliert p34/abs4/satz3: Entgelt des Händlers
 @nicht-modelliert p34/abs4/satz4: gleich wie § 28 Abs 3 Satz 3, dort modelliert
 @nicht-modelliert p35/abs1/satz2: Rechtfertigung bei befristeter Waffenbesitzkarte
-@nicht-modelliert p47/abs1: Ausnahme, die nicht das Mindestalter oder traditionelle Schützen betrifft
-@nicht-modelliert p47/abs2: Ausnahme, die nicht das Mindestalter oder traditionelle Schützen betrifft
-@nicht-modelliert p47/abs3: Ausnahme, die nicht das Mindestalter oder traditionelle Schützen betrifft
-@nicht-modelliert p47/abs4: Ausnahme, die nicht das Mindestalter oder traditionelle Schützen betrifft
-@nicht-modelliert p47/abs4a: Ausnahme, die nicht das Mindestalter oder traditionelle Schützen betrifft
+@nicht-modelliert p47/abs1: siehe AusnahmenVomWaffengesetz
+@nicht-modelliert p47/abs2: siehe AusnahmenVomWaffengesetz
+@nicht-modelliert p47/abs3: siehe AusnahmenVomWaffengesetz
+@nicht-modelliert p47/abs4: siehe PruefungUndUrkunden
+@nicht-modelliert p47/abs4a: siehe PruefungUndUrkunden
 @nicht-modelliert p47/abs4b/s1/satz2: Nachweis gegenüber der Behörde
-@nicht-modelliert p47/abs4c/satz1: Mindestalter für Kategorie B
-@nicht-modelliert p47/abs4d: Lehre und Ausbildung
+@nicht-modelliert p47/abs4c/satz1: siehe AusnahmenVomWaffengesetz
+@nicht-modelliert p47/abs4d: siehe AusnahmenVomWaffengesetz
 @nicht-modelliert p47/abs4e/satz2: Verantwortung der Vereinigung für die Verwahrung
 @nicht-modelliert p47/abs4e/satz3: Verweis auf die Registrierung
 @nicht-modelliert p47/abs5: Verordnungsermächtigung
