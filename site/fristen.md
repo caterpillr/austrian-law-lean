@@ -158,6 +158,12 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
 * **Kündigungsfristen:** für Angestellte in [§ 20 AngG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198599/NOR40198599.html), für
   Arbeiter in [§ 1159 ABGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273789/NOR40273789.html). Kollektivverträge können Abweichendes
   vorsehen.
+* **Neuer Dienstplan:** Ihr Arbeitgeber muss Ihnen die neuen Arbeitszeiten in der Regel mindestens zwei Wochen vor der betroffenen Woche mitteilen
+  ([§ 19c AZG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12113709/NOR12113709.html) · [Modell](AustrianLawLean/AZG/Dienstplan19b.lean)).
+* **Zeitausgleich für Überstunden:** Ist der Zeitpunkt nicht vorher vereinbart und gibt es den Ausgleich nicht binnen sechs Monaten, bestimmen Sie ihn mit vier Wochen Vorankündigung selbst oder verlangen Geld,
+  außer zwingende betriebliche Gründe stehen dem Zeitpunkt entgegen. Bei langer Durchrechnung (mehr als 26 Wochen) gilt: binnen vier Wochen festlegen oder binnen 13 Wochen ausgleichen
+  ([§ 19f AZG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40243247/NOR40243247.html) · [Modell](AustrianLawLean/AZG/Zeitguthaben19e.lean)).
+  Kollektivverträge können anderes regeln; im Landes- oder Gemeindedienst gilt das nicht.
 
 **Beispiel:** Ihr Urlaubsjahr endete am 31. Dezember 2024. Am Donnerstag, 31. Dezember 2026, ist der Urlaub noch nicht verjährt, am
 1. Jänner 2027 schon.

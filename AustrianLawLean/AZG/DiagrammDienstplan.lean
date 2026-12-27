@@ -47,6 +47,10 @@ structure Lage where
   vorbehalt : Wertung
   sachlich : Wertung
   frist : Wertung
+  /-- Eigene Ankündigungsfrist aus Kollektivvertrag oder Betriebsvereinbarung wegen der Besonderheiten der Arbeit, eingehalten. -/
+  eigeneFrist : Wertung
+  /-- § 19c Abs 3 Satz 1, alle drei Bedingungen. -/
+  notfall : Wertung
   dagegen : Wertung
 
 structure Frage where
@@ -72,13 +76,18 @@ def auswerten (v : Lage) : Baum → Blatt
     | .nein => auswerten v n
     | .offen => .nachfragen
 
-def fragAusgenommen : Frage := ⟨"ausgenommen", "Gehören Sie zu einer Ausnahme?\nLandes- oder Gemeindedienst,\nBund ohne Kollektivvertrag,\nleitende Stelle mit freier Zeit,\nnahe Angehörige mit freier Zeit,\nHeimarbeit, Hausbesorgung,\nArbeit in der Land-\nund Forstwirtschaft.", Lage.ausgenommen, "NOR40243246"⟩
+def fragAusgenommen : Frage := ⟨"ausgenommen", "Gehören Sie zu einer Ausnahme?\nLandes- oder Gemeindedienst,\nBund ohne Kollektivvertrag,\nleitende Stelle mit freier Zeit,\nnahe Angehörige mit freier Zeit,\nHeimarbeit, Hausbesorgung nach\ndem Hausbesorgergesetz,\nArbeiterin oder Arbeiter in der\nLand- und Forstwirtschaft.", Lage.ausgenommen, "NOR40243246"⟩
 def fragEltern : Frage := ⟨"eltern", "Sind Sie in Elternteilzeit?", Lage.elternteilzeit, "NOR40259173"⟩
 def fragKollektiv : Frage := ⟨"kollektiv", "Legt ein Kollektivvertrag oder eine\nBetriebsvereinbarung Ihre\nArbeitszeiten selbst fest?", Lage.kollektiv, "NOR12113709"⟩
 def fragVorbehalt : Frage := ⟨"vorbehalt", "Haben Sie ausdrücklich vereinbart,\ndass der Arbeitgeber Ihre\nZeiten ändern darf?", Lage.vorbehalt, "NOR12113709"⟩
 def fragSachlich : Frage := ⟨"sachlich", "Gibt es einen sachlichen Grund,\nder in der Art Ihrer Arbeit liegt?", Lage.sachlich, "NOR12113709"⟩
-def fragFrist : Frage := ⟨"frist", "Haben Sie die neuen Zeiten\nspätestens zwei Wochen vor der\nbetroffenen Woche erfahren?\n(Oder ist es ein echter Notfall,\nbei dem niemand sonst einspringen\nkann?)", Lage.frist, "NOR12113709"⟩
+def fragFrist : Frage := ⟨"frist", "Haben Sie die neuen Zeiten\nspätestens zwei Wochen vor der\nbetroffenen Woche erfahren?", Lage.frist, "NOR12113709"⟩
+def fragEigeneFrist : Frage := ⟨"eigenefrist", "Erlaubt ein Kollektivvertrag oder eine\nBetriebsvereinbarung wegen der\nBesonderheiten Ihrer Arbeit eine\neigene Frist, und wurde sie\neingehalten?", Lage.eigeneFrist, "NOR12113709"⟩
+def fragNotfall : Frage := ⟨"notfall", "Ist es unvorhersehbar, droht sonst\nein unverhältnismäßiger Schaden\nund ist nichts anderes zumutbar?", Lage.notfall, "NOR12113709"⟩
 def fragDagegen : Frage := ⟨"dagegen", "Spricht etwas Wichtiges dagegen,\netwa Kinderbetreuung,\noder eine andere Abmachung?", Lage.dagegen, "NOR12113709"⟩
+
+/-- Ab der Frage, ob Wichtiges dagegen spricht. -/
+def nachDerFrist : Baum := .frage fragDagegen (.blatt .nichtHinnehmen) (.blatt .hinnehmen)
 
 def baum : Baum :=
   .frage fragAusgenommen (.blatt .anderesRecht)
@@ -86,46 +95,49 @@ def baum : Baum :=
       (.frage fragKollektiv (.blatt .nachfragen)
         (.frage fragVorbehalt
           (.frage fragSachlich
-            (.frage fragFrist
-              (.frage fragDagegen (.blatt .nichtHinnehmen) (.blatt .hinnehmen))
-              (.blatt .nichtHinnehmen))
+            (.frage fragFrist nachDerFrist
+              (.frage fragEigeneFrist nachDerFrist (.frage fragNotfall nachDerFrist (.blatt .nichtHinnehmen))))
             (.blatt .nichtHinnehmen))
           (.blatt .nichtHinnehmen))))
 
 def Blatt.text : Blatt → String
   | .anderesRecht => "Diese Regeln gelten für Sie nicht.\nFür Sie gilt anderes Recht.\nFragen Sie Ihre Personalvertretung\noder die Kammer."
-  | .hinnehmen => "Nach Ihren Angaben ja:\nDie Zeiten dürfen für diese\nWoche geändert werden."
+  | .hinnehmen => "Nach Ihren Angaben ja:\nDie Zeiten dürfen für diese\nWoche geändert werden.\nVerbote für Nacht, Sonntag und\nSchutz (etwa Schwangere oder\nJugendliche) gelten trotzdem."
   | .nichtHinnehmen => "Nach Ihren Angaben nein.\nBleiben Sie nicht einfach weg:\nIrren Sie sich, droht Ärger\nbis zur Entlassung. Widersprechen\nSie schriftlich und holen Sie\nvorher Rat bei Betriebsrat\noder Arbeiterkammer."
   | .nachfragen => "Das lässt sich hier nicht sagen.\nFragen Sie Betriebsrat oder\nArbeiterkammer. Bleiben Sie bis\ndahin nicht ohne Rat einfach weg."
 
 /-! ## Vergleich mit dem Modell -/
 
-/-- Die Lage aus sieben Antworten mit ‚ja‘ oder ‚nein‘. -/
-def lageZu (a e k v s f d : Bool) : Lage :=
-  ⟨.ofBool a, .ofBool e, .ofBool k, .ofBool v, .ofBool s, .ofBool f, .ofBool d⟩
+/-- Die Lage aus neun Antworten mit ‚ja‘ oder ‚nein‘. -/
+def lageZu (a e k v s f ef n d : Bool) : Lage :=
+  ⟨.ofBool a, .ofBool e, .ofBool k, .ofBool v, .ofBool s, .ofBool f, .ofBool ef, .ofBool n, .ofBool d⟩
 
 /-- Ergebnis nach dem Modell, für die Woche ab 15. März 2027 (‚rechtzeitig‘: Mitteilung am 1. März, sonst am 2. März). -/
-def nachModell (a e k v s f d : Bool) : Blatt :=
+def nachModell (a e k v s f ef n d : Bool) : Blatt :=
   match Dienstplan19b.einseitigeAenderung ⟨2027, 3, 1⟩
     (if a then ⟨.landGemeindeOderVerband, [], []⟩ else Dienstplan19b.muster) e
     { Dienstplan19b.musterAenderung with
       festlegung := if k then .kollektiveNorm else .vereinbarung, vorbehalt := .ofBool v, sachlich := .ofBool s,
-      mitgeteilt := if f then ⟨2027, 3, 1⟩ else ⟨2027, 3, 2⟩, interessenEntgegen := .ofBool d } with
+      mitgeteilt := if f then ⟨2027, 3, 1⟩ else ⟨2027, 3, 2⟩, interessenEntgegen := .ofBool d,
+      eilfall := ⟨.ofBool n, .ofBool n, .ofBool n⟩, kollektivfrist := ⟨.ofBool ef, .ofBool ef⟩ } with
   | .nichtNachAzg => .anderesRecht
   | .zulaessig => .hinnehmen
   | .unzulaessig => .nichtHinnehmen
   | .offen => .nachfragen
 
 /-- **Satz:** Der Baum antwortet wie das Modell. -/
-theorem azg_dienstplan_wie_modell (a e k v s f d : Bool) : auswerten (lageZu a e k v s f d) baum = nachModell a e k v s f d := by
-  cases a <;> cases e <;> cases k <;> cases v <;> cases s <;> cases f <;> cases d <;> decide +kernel
+theorem azg_dienstplan_wie_modell (a e k v s f ef n d : Bool) :
+    auswerten (lageZu a e k v s f ef n d) baum = nachModell a e k v s f ef n d := by
+  cases a <;> cases e <;> cases k <;> cases v <;> cases s <;> cases f <;> cases ef <;> cases n <;> cases d <;> decide +kernel
 
 /-- **Satz:** Jedes Ergebnis ist erreichbar; ‚weiß nicht‘ führt zum Nachfragen. -/
 theorem azg_dienstplan_jedes_blatt :
-    [lageZu true false false false false false false, lageZu false false false true true true false,
-      lageZu false false false false true true false, lageZu false true false true true true false,
-      ⟨.nein, .nein, .nein, .offen, .ja, .ja, .nein⟩].map (auswerten · baum) =
-      [.anderesRecht, .hinnehmen, .nichtHinnehmen, .nachfragen, .nachfragen] := by
+    [lageZu true false false false false false false false false, lageZu false false false true true true false false false,
+      lageZu false false false false true true false false false, lageZu false true false true true true false false false,
+      lageZu false false false true true false true false false, lageZu false false false true true false false true false,
+      lageZu false false false true true false false false false,
+      ⟨.nein, .nein, .nein, .offen, .ja, .ja, .nein, .nein, .nein⟩].map (auswerten · baum) =
+      [.anderesRecht, .hinnehmen, .nichtHinnehmen, .nachfragen, .hinnehmen, .hinnehmen, .nichtHinnehmen, .nachfragen] := by
   decide +kernel
 
 /-! ## Die Zeichnung -/
@@ -148,7 +160,7 @@ def Blatt.nor : Blatt → String
 
 def blaetter : List Blatt := [.anderesRecht, .hinnehmen, .nichtHinnehmen, .nachfragen]
 
-def fragen : List Frage := [fragAusgenommen, fragEltern, fragKollektiv, fragVorbehalt, fragSachlich, fragFrist, fragDagegen]
+def fragen : List Frage := [fragAusgenommen, fragEltern, fragKollektiv, fragVorbehalt, fragSachlich, fragFrist, fragEigeneFrist, fragNotfall, fragDagegen]
 
 def Baum.teilbaeume : Baum → List Baum
   | .blatt b => [.blatt b]

@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.AZG.LenkerArbeitszeit13b
 
 /-!
 # Öffentlicher Verkehr: Personengruppen, Ruhezeiten, Flugpersonal (§§ 18 bis 18e AZG)
@@ -129,10 +130,8 @@ Eingabe.
 
 ## Nicht modelliert
 
-* @nicht-modelliert p18a/abs2: verweist auf § 13c Abs 1 bis 4 und § 14 (Lenkzeiten), die eigene Module rechnen
 * @nicht-modelliert p18b/abs2: legt nur fest, dass Abs 3 bis 9 für Schifffahrtsunternehmen gelten (Teil der Funktionen dort)
 * @nicht-modelliert p18c/abs2/satz1: Form der Dienstpläne und Aufzeichnungen (Sprache, Muster der Richtlinie 1999/95/EG)
-* @nicht-modelliert p18d/t1/satz2: § 12 Abs 2 bleibt unberührt
 * @nicht-modelliert p18e/abs2/s1/satz2: Soll-Vorschrift ‚möglichst gleichmäßig‘
 * @nicht-modelliert p18e/abs2/s1/satz3: allgemeiner Grundsatz zur Arbeitsorganisation
 * @nicht-modelliert p18e/abs4: Aufzeichnungspflichten des § 26 und der Unionsvorschriften
@@ -177,7 +176,8 @@ inductive Gruppe where
   deriving DecidableEq, Repr
 
 /-- § 18 Abs 1: Die Gruppe. `vomAzgAusgenommen`: nach § 1 Abs 2 ausgenommen. Kurzfristig andere Tätigkeiten ändern nichts, sie sind
-    keine Eingabe. `none` = keine Gruppe oder unklar.
+    keine Eingabe. `dientOeffentlichemVerkehr`: das Unternehmen dient dem öffentlichen Verkehr (gemeinsame Voraussetzung aller Ziffern).
+    `none` = keine Gruppe oder unklar.
     @key p18/abs1/satz1
     @key p18/abs1/z1/satz1
     @key p18/abs1/z1/lita
@@ -200,8 +200,8 @@ inductive Gruppe where
     @key p18/abs1/z6/litc
     @key p18/abs1/z6/s1
     @key p18/abs1/s1 -/
-def gruppe (vomAzgAusgenommen : Bool) (t : Taetigkeit) : Option Gruppe :=
-  if vomAzgAusgenommen then none
+def gruppe (dientOeffentlichemVerkehr : Wertung) (vomAzgAusgenommen : Bool) (t : Taetigkeit) : Option Gruppe :=
+  if vomAzgAusgenommen || dientOeffentlichemVerkehr != .ja then none
   else match t with
     | .bahnZugpersonal | .bahnFahrplangebunden => some .z1Bahn
     | .strassenbahnFahrpersonal | .strassenbahnFahrplangebunden | .strassenbahnKontinuitaet => some .z2Strassenbahn
@@ -262,16 +262,18 @@ inductive Ruhe where
   | unzulaessig
   deriving DecidableEq, Repr
 
-/-- § 18a Abs 1: Straßenbahn und Seilbahn, über § 18g Abs 2 auch Bahnpersonal, das nicht grenzüberschreitend eingesetzt ist. `verkuerzungUnterAchtInDerWoche`: die wievielte Verkürzung unter acht Stunden in dieser
-    Woche (1 oder 2). Andere Gruppen fallen unter § 12 (`unzulaessig` unter elf Stunden).
+/-- § 18a Abs 1: Straßenbahn und Seilbahn, über § 18g Abs 2 auch Bahnpersonal, das nicht grenzüberschreitend eingesetzt ist.
+    `zAcht`: Zulassung der Verkürzung auf mindestens acht Stunden (Satz 1); `zSechs`: die eigene Zulassung auf mindestens sechs Stunden an
+    höchstens zwei Tagen (Satz 3). `verkuerzungUnterAchtInDerWoche`: die wievielte Verkürzung unter acht Stunden in dieser Woche (1 oder 2).
+    Andere Gruppen fallen unter § 12 (`unzulaessig` unter elf Stunden).
     @key p18a/abs1/satz1
     @key p18a/abs1/satz2
     @key p18a/abs1/satz3 -/
-def ruheNach18a (g : Gruppe) (z : Zulassung) (minuten verkuerzungUnterAchtInDerWoche : Nat) : Ruhe :=
+def ruheNach18a (g : Gruppe) (zAcht zSechs : Zulassung) (minuten verkuerzungUnterAchtInDerWoche : Nat) : Ruhe :=
   if 660 ≤ minuten then .voll
-  else if (g != .z1Bahn && g != .z2Strassenbahn && g != .z3Seilbahn) || !zugelassen z then .unzulaessig
-  else if 480 ≤ minuten then .verkuerzt 21
-  else if 360 ≤ minuten then
+  else if g != .z1Bahn && g != .z2Strassenbahn && g != .z3Seilbahn then .unzulaessig
+  else if 480 ≤ minuten then if zugelassen zAcht then .verkuerzt 21 else .unzulaessig
+  else if 360 ≤ minuten && zugelassen zSechs then
     match verkuerzungUnterAchtInDerWoche with
     | 1 => .verkuerzt 7
     | 2 => .verkuerzt 14
@@ -384,14 +386,35 @@ def kopieInOrdnung (vomArbeitgeberBestaetigt vomArbeitnehmerBestaetigt ausgehaen
   vomArbeitgeberBestaetigt && vomArbeitnehmerBestaetigt && ausgehaendigt
 
 /-- § 18d: Flughafen und Flugsicherung: zehn Stunden, wenn in der folgenden Arbeitszeit spätestens nach sechs Stunden zusätzlich
-    30 Minuten Pause gewährt werden. `pauseNach`: Minuten nach Arbeitsbeginn; `none`: keine zusätzliche Pause.
-    @key p18d/t1/satz1 -/
-def ruheLuftverkehr (z : Zulassung) (minuten folgendeArbeit : Nat) (pauseNach : Option Nat) : Option Ruhe :=
+    30 Minuten Pause gewährt werden. `pauseNach`: Minuten nach Arbeitsbeginn; `none`: keine zusätzliche Pause. Daneben bleibt § 12 Abs 2
+    (Satz 2): `kvNach12`: der Kollektivvertrag verkürzt auf mindestens acht Stunden, mit Ausgleich in zehn Kalendertagen; unter zehn Stunden
+    nur, wenn er `weitereMassnahmen` zur Erholung vorsieht.
+    @key p18d/t1/satz1
+    @key p18d/t1/satz2 -/
+def ruheLuftverkehr (z : Zulassung) (kvNach12 weitereMassnahmen : Bool) (minuten folgendeArbeit : Nat) (pauseNach : Option Nat) :
+    Option Ruhe :=
   if 660 ≤ minuten then some .voll
+  else if kvNach12 && decide (480 ≤ minuten) && (decide (600 ≤ minuten) || weitereMassnahmen) then some (.verkuerzt 10)
   else if !zugelassen z || decide (minuten < 600) then some .unzulaessig
   else match pauseNach with
     | some p => if p ≤ 360 then some .zulaessig else some .unzulaessig
     | none => if folgendeArbeit ≤ 360 then none else some .unzulaessig
+
+/-! ## § 18a Abs 2: Oberleitungsomnibus -/
+
+/-- § 18a Abs 2: Für Lenkerinnen und Lenker in Obus-Unternehmen gelten zusätzlich die Ruhepausen des § 13c Abs 1 bis 4. Für andere
+    sagt die Stelle nichts (`offen`).
+    @key p18a/abs2 -/
+def obusPausenOk (oberleitungsbusLenker : Bool) (tagesArbeitszeit vorErsterPause : Nat) (teile : List Nat)
+    (linieZugelassen : Wertung) : Wertung :=
+  if !oberleitungsbusLenker then .offen
+  else LenkerArbeitszeit13b.pausenOk tagesArbeitszeit vorErsterPause teile linieZugelassen
+
+/-- § 18a Abs 2 mit § 14: Höchste Tagesarbeitszeit für Obus-Lenker. `offen` für andere. -/
+def obusTagHoechst (oberleitungsbusLenker : Bool) (tag : Datum) (nachtarbeit : Bool) (abweichung zulassung13b : Wertung) :
+    LenkerArbeitszeit13b.Tagesgrenze :=
+  if !oberleitungsbusLenker then .offen
+  else LenkerArbeitszeit13b.tagHoechstLenker tag nachtarbeit abweichung zulassung13b
 
 /-! ## § 18e: Fliegendes Personal -/
 
@@ -456,10 +479,11 @@ def bvTrotzKv : Zulassung := ⟨false, true, true⟩
 
 /-- **Satz:** Gruppen; Piste und Flughafen nur unter ihrer Bedingung; Ausgenommene fallen heraus. -/
 theorem azg_gruppe_bleibt :
-    gruppe false .seilbahnEinUndAusstieg = some .z3Seilbahn ∧ gruppe false (.seilbahnPiste .ja) = some .z3Seilbahn ∧
-    gruppe false (.seilbahnPiste .nein) = none ∧ gruppe false (.flughafenOderFlugsicherung .offen) = none ∧
-    gruppe false .strassenbahnKontinuitaet = some .z2Strassenbahn ∧ gruppe true .hafen = none ∧
-    gruppe false .sonstige = none := by
+    gruppe .ja false .seilbahnEinUndAusstieg = some .z3Seilbahn ∧ gruppe .ja false (.seilbahnPiste .ja) = some .z3Seilbahn ∧
+    gruppe .ja false (.seilbahnPiste .nein) = none ∧ gruppe .ja false (.flughafenOderFlugsicherung .offen) = none ∧
+    gruppe .ja false .strassenbahnKontinuitaet = some .z2Strassenbahn ∧ gruppe .ja true .hafen = none ∧
+    gruppe .ja false .sonstige = none ∧ gruppe .nein false .hafen = none ∧
+    gruppe .offen false .hafen = none := by
   decide
 
 /-- **Satz:** Die Betriebsvereinbarung nur ohne wirksamen Kollektivvertrag; Tagesarbeitszeit über zehn nur bei Bedarf. -/
@@ -474,14 +498,16 @@ theorem azg_bv_nur_ohne_kv :
 
 /-- **Satz:** Bahn, Straßen- und Seilbahn: ab acht Stunden 21 Tage, ab sechs Stunden zweimal wöchentlich mit 7 und 14 Tagen. -/
 theorem azg_ruhezeit_seilbahn :
-    ruheNach18a .z3Seilbahn kv 660 0 = .voll ∧ ruheNach18a .z3Seilbahn kv 659 0 = .verkuerzt 21 ∧
-    ruheNach18a .z2Strassenbahn kv 480 0 = .verkuerzt 21 ∧
-    ruheNach18a .z2Strassenbahn kv 479 1 = .verkuerzt 7 ∧
-    ruheNach18a .z2Strassenbahn kv 360 2 = .verkuerzt 14 ∧
-    ruheNach18a .z2Strassenbahn kv 360 3 = .unzulaessig ∧
-    ruheNach18a .z2Strassenbahn kv 359 1 = .unzulaessig ∧
-    ruheNach18a .z1Bahn kv 600 0 = .verkuerzt 21 ∧ ruheNach18a .z4Hafen kv 600 0 = .unzulaessig ∧
-    ruheNach18a .z2Strassenbahn bvTrotzKv 600 0 = .unzulaessig := by
+    ruheNach18a .z3Seilbahn kv kv 660 0 = .voll ∧ ruheNach18a .z3Seilbahn kv kv 659 0 = .verkuerzt 21 ∧
+    ruheNach18a .z2Strassenbahn kv kv 480 0 = .verkuerzt 21 ∧
+    ruheNach18a .z2Strassenbahn kv kv 479 1 = .verkuerzt 7 ∧
+    ruheNach18a .z2Strassenbahn kv kv 360 2 = .verkuerzt 14 ∧
+    ruheNach18a .z2Strassenbahn kv kv 360 3 = .unzulaessig ∧
+    ruheNach18a .z2Strassenbahn kv kv 359 1 = .unzulaessig ∧
+    ruheNach18a .z1Bahn kv kv 600 0 = .verkuerzt 21 ∧ ruheNach18a .z4Hafen kv kv 600 0 = .unzulaessig ∧
+    ruheNach18a .z2Strassenbahn bvTrotzKv bvTrotzKv 600 0 = .unzulaessig ∧
+    ruheNach18a .z2Strassenbahn kv bvTrotzKv 360 1 = .unzulaessig ∧ ruheNach18a .z2Strassenbahn kv bvTrotzKv 480 0 = .verkuerzt 21 ∧
+    ruheNach18a .z2Strassenbahn bvTrotzKv kv 479 1 = .verkuerzt 7 := by
   decide
 
 /-- **Satz:** Hafen und Schiff: Verkürzung, Teilung und Grenzen. -/
@@ -505,9 +531,15 @@ theorem azg_aufzeichnungen_und_luftverkehr :
     anBord true false = false ∧ kopieNochMitzufuehren ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = true ∧
     kopieNochMitzufuehren ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ = false ∧ nochAnBordAufzubewahren ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = true ∧
     bestaetigungFrist 2027 1 = .offen (Datum.mk 2027 1 31).toTag (Datum.mk 2027 2 28).toTag ∧
-    kopieInOrdnung true true false = false ∧ ruheLuftverkehr kv 600 480 (some 360) = some .zulaessig ∧
-    ruheLuftverkehr kv 600 480 (some 361) = some .unzulaessig ∧ ruheLuftverkehr kv 600 480 none = some .unzulaessig ∧
-    ruheLuftverkehr kv 600 360 none = none ∧ ruheLuftverkehr kv 599 480 (some 360) = some .unzulaessig := by
+    kopieInOrdnung true true false = false ∧ ruheLuftverkehr kv false false 600 480 (some 360) = some .zulaessig ∧
+    ruheLuftverkehr kv false false 600 480 (some 361) = some .unzulaessig ∧ ruheLuftverkehr kv false false 600 480 none = some .unzulaessig ∧
+    ruheLuftverkehr kv false false 600 360 none = none ∧ ruheLuftverkehr kv false false 599 480 (some 360) = some .unzulaessig ∧
+    ruheLuftverkehr kv true false 600 480 none = some (.verkuerzt 10) ∧ ruheLuftverkehr kv true false 599 480 none = some .unzulaessig ∧
+    ruheLuftverkehr kv true true 540 480 none = some (.verkuerzt 10) ∧ ruheLuftverkehr kv true true 480 480 none = some (.verkuerzt 10) ∧
+    ruheLuftverkehr kv true true 479 480 none = some .unzulaessig ∧
+    obusPausenOk true 480 360 [30] .nein = .ja ∧ obusPausenOk true 480 360 [] .nein = .nein ∧
+    obusPausenOk false 480 360 [30] .nein = .offen ∧ obusTagHoechst false ⟨2027, 1, 1⟩ false .nein .nein = .offen ∧
+    obusTagHoechst true ⟨2027, 1, 1⟩ true .nein .nein = .hoechstens 600 := by
   decide +kernel
 
 /-- **Satz:** Flugpersonal: Blockzeit, Jahresgrenzen, ausgenommene Teile, Regelwerk. -/
@@ -521,9 +553,9 @@ theorem azg_flugpersonal :
 
 /-- **Satz:** Jede Ziffer führt zu ihrer Gruppe. -/
 theorem azg_alle_gruppen :
-    gruppe false .bahnZugpersonal = some .z1Bahn ∧ gruppe false .bahnFahrplangebunden = some .z1Bahn ∧
-    gruppe false .hafen = some .z4Hafen ∧ gruppe false .binnenschiff = some .z4Schiff ∧
-    gruppe false .seeschiff = some .z5Seeschiff ∧ gruppe false (.flughafenOderFlugsicherung .ja) = some .z6Luftverkehr := by
+    gruppe .ja false .bahnZugpersonal = some .z1Bahn ∧ gruppe .ja false .bahnFahrplangebunden = some .z1Bahn ∧
+    gruppe .ja false .hafen = some .z4Hafen ∧ gruppe .ja false .binnenschiff = some .z4Schiff ∧
+    gruppe .ja false .seeschiff = some .z5Seeschiff ∧ gruppe .ja false (.flughafenOderFlugsicherung .ja) = some .z6Luftverkehr := by
   decide
 
 /-- **Satz:** Grenzwerte beidseitig. -/
@@ -541,8 +573,8 @@ theorem azg_verkehr_grenzen :
     ruheSeeschiffGeteilt kv 360 239 100 = .unzulaessig ∧ ruheSeeschiffGeteilt kv 359 359 100 = .unzulaessig ∧
     siebenTageRuhe [660, 660, 660, 660, 660, 660] = .offen ∧ kopieInOrdnung true true true = true ∧
     kopieInOrdnung false true true = false ∧ kopieInOrdnung true false true = false ∧
-    ruheLuftverkehr kv 660 480 none = some .voll ∧ ruheLuftverkehr kv 659 480 none = some .unzulaessig ∧
-    ruheLuftverkehr kv 600 361 none = some .unzulaessig ∧
+    ruheLuftverkehr kv false false 660 480 none = some .voll ∧ ruheLuftverkehr kv false false 659 480 none = some .unzulaessig ∧
+    ruheLuftverkehr kv false false 600 361 none = some .unzulaessig ∧
     siebenTageRuhe [660, 660, 660, 660, 660, 660, 659, 700] = .nein := by
   decide +kernel
 

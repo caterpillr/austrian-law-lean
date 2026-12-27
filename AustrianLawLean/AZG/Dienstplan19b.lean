@@ -346,7 +346,7 @@ def oeffnet : Oeffnung → Quelle → Bool
   | _, _ => false
 
 /-- § 19g: Wirkt eine Regelung? Günstigeres immer; Nachteiliges nie durch den Arbeitsvertrag, durch Kollektivvertrag und
-    Betriebsvereinbarung, soweit die Stelle das zulässt. Sonst sagt § 19g nichts (`offen`).
+    Betriebsvereinbarung, soweit die Stelle das zulässt. Sonst sagt § 19g nichts (`offen`). Setzt voraus, dass Abschnitt 6a gilt (`gilt`).
     @key p19g/t1 -/
 def abweichungWirkt (quelle : Quelle) (nachteilig : Bool) (stelle : Option Oeffnung) : Wertung :=
   if !nachteilig then .ja

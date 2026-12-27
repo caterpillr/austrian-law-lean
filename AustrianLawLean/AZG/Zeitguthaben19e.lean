@@ -64,14 +64,19 @@ Keine eigenen. **Wortlautfragen.**
   (`azg_wahlrecht_nach_frist`).
 
 **Annahmen:** Zeiten in Minuten, Geld in Cent (abgerundet). Ein Guthaben an Überstunden wird nach § 10 AZG bewertet, nicht hier.
-Der bloße Fristablauf verschiebt sich nicht auf den nächsten Werktag. Verjährung und Verfall (§ 1486 ABGB, § 26 AZG) sind nicht geprüft.
+Die Fristen des § 19f (‚binnen vier Wochen festzulegen‘, ‚binnen 13 Wochen zu gewähren‘, ‚binnen sechs Monaten … zu gewähren‘) verlangen eine
+Erklärung oder Leistung des Arbeitgebers; endet eine an einem freien Tag, tritt der nächste Werktag an seine Stelle (§ 903 Satz 3 ABGB,
+`Grundlagen.Fristende`, Regel `zivilrecht`: Art 5 EuFrÜb, samstags wie in der Rechtsprechung; `Regel` ist ein Parameter). Der Karfreitag bleibt
+dabei zwischen beiden Lesarten `offen`. Ob der Ablauf eines Durchrechnungszeitraums selbst verschoben wird, stellt sich nicht: Er ist bloßer
+Zeitablauf. **Eingangsprüfung:** Funktionen, die etwas für ein Arbeitsverhältnis feststellen, fragen `Dienstplan19b.gilt` (§ 19b). Die reine Rechnung
+`abgeltungCent` setzt das voraus. Verjährung und Verfall (§ 1486 ABGB, § 26 AZG) sind nicht geprüft.
 
 ## Nicht modelliert
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 19e, 19f AZG, OGH RS0119870, RS0119871, RS0121637 | `azg_austritt_grundbetrag_bleibt`, `azg_wahlrecht_nach_frist`, `azg_abbau_durchrechnung`
+-- Modultabelle: §§ 19e, 19f AZG, OGH RS0119870, RS0119871, RS0121637 | `azg_austritt_grundbetrag_bleibt`, `azg_wahlrecht_nach_frist`, `azg_abbau_durchrechnung`, `azg_abbau_freier_tag`
 
 set_option autoImplicit false
 
@@ -79,7 +84,7 @@ namespace AustrianLawLean.AZG.Zeitguthaben19e
 
 open Grundlagen (Datum)
 open Grundlagen.Wertung (Wertung)
-open Grundlagen.Fristende (Ende)
+open Grundlagen.Fristende (Ende Regel argKalender)
 open Dienstplan19b (Verhaeltnis gilt)
 
 /-! ## § 19e: Abgeltung beim Ende -/
@@ -91,11 +96,14 @@ inductive Beendigung where
   deriving DecidableEq, Repr
 
 /-- § 19e Abs 1: Abzugeltende Minuten: das Guthaben, abzüglich dessen, was während einer vom Kollektivvertrag vorgesehenen
-    Verlängerung der Kündigungsfrist verbraucht wurde. Gilt ebenso beim Ende einer Überlassung.
+    Verlängerung der Kündigungsfrist verbraucht wurde. Gilt ebenso beim Ende einer Überlassung. `none`: Abschnitt 6a oder §§ 19e, 19f
+    gelten nicht (§ 19b).
     @key p19e/abs1/satz1
     @key p19e/abs1/satz2 -/
-def abzugeltendeMinuten (guthaben : Nat) (kvVerlaengertKuendigungsfrist : Bool) (darinVerbraucht : Nat) : Nat :=
-  guthaben - (if kvVerlaengertKuendigungsfrist then min darinVerbraucht guthaben else 0)
+def abzugeltendeMinuten (tag : Datum) (v : Verhaeltnis) (guthaben : Nat) (kvVerlaengertKuendigungsfrist : Bool) (darinVerbraucht : Nat) :
+    Option Nat :=
+  if gilt tag v .p19e != .ja then none
+  else some (guthaben - (if kvVerlaengertKuendigungsfrist then min darinVerbraucht guthaben else 0))
 
 /-- § 19e Abs 2: Zuschlag in Prozent für Guthaben an Normalarbeitszeit. `kvProzent`: abweichende Regel des Kollektivvertrags.
     `none` = `offen` (Abschnitt 6a nicht anwendbar oder wichtiger Grund ungeklärt).
@@ -112,7 +120,7 @@ def zuschlagNormal (tag : Datum) (v : Verhaeltnis) (ende : Beendigung) (kvProzen
       | .vorzeitigerAustritt .nein => some 0
       | .vorzeitigerAustritt .offen => none
 
-/-- Abgeltung in Cent mit dem Normallohn je Stunde bei Beendigung (RS0119871). -/
+/-- Abgeltung in Cent mit dem Normallohn je Stunde bei Beendigung (RS0119871). Reine Rechnung; setzt voraus, dass § 19e gilt. -/
 def abgeltungCent (normallohnJeStundeCent minuten prozent : Nat) : Nat := normallohnJeStundeCent * minuten * (100 + prozent) / 6000
 
 /-! ## § 19f Abs 1: Abbau bei langer Durchrechnung -/
@@ -139,26 +147,38 @@ structure Durchrechnung where
   abweichendGeregelt : Bool
   deriving Repr
 
-def bis (t : Option Datum) (letzter : Nat) : Bool := match t with | some d => decide (d.toTag ≤ letzter) | none => false
+/-- Ende einer Frist des § 19f nach der Regel `r` (Feiertage des ARG, Karfreitag offen). -/
+def fristEnde (r : Regel) (t : Nat) : Ende := r.ende (argKalender .offen) t
+
+/-- War das Ereignis bis zum Ende `e`? Ohne Tag: nein. -/
+def bisEnde (e : Ende) : Option Datum → Wertung
+  | none => .nein
+  | some d => e.rechtzeitig d.toTag
 
 /-- § 19f Abs 1: Hat der Arbeitnehmer am Tag `heute` die Wahl? Erst, wenn weder binnen vier Wochen der Zeitpunkt festgelegt noch binnen
-    13 Wochen der Ausgleich gewährt wurde.
+    13 Wochen der Ausgleich gewährt wurde. Endet eine der beiden Fristen an einem freien Tag, rückt ihr Ende nach der Regel `r` auf den
+    nächsten Werktag (§ 903 ABGB).
     @key p19f/abs1/satz1
     @key p19f/abs1/s1/satz1
     @key p19f/abs1/s1/satz3 -/
-def wahlrechtAbs1 (tag : Datum) (v : Verhaeltnis) (d : Durchrechnung) (heute : Datum) : Wertung :=
+def wahlrechtAbs1 (tag : Datum) (v : Verhaeltnis) (d : Durchrechnung) (heute : Datum) (r : Regel := Regel.zivilrecht) : Wertung :=
   if gilt tag v .p19f != .ja || d.abweichendGeregelt then .offen
   else if d.zeitpunktImVorhineinFestgelegt || !d.guthabenBesteht then .nein
   else match abschnittsEnde d.beginn d.wochen with
     | none => .nein
     | some ende =>
-      .ofBool (decide (ende + 91 < heute.toTag) && !bis d.festgelegtAm (ende + 28) && !bis d.gewaehrtAm (ende + 91))
+      let festlegen := fristEnde r (ende + 28)
+      let gewaehren := fristEnde r (ende + 91)
+      .und (.nicht (gewaehren.rechtzeitig heute.toTag))
+        (.und (.nicht (bisEnde festlegen d.festgelegtAm)) (.nicht (bisEnde gewaehren d.gewaehrtAm)))
 
 /-- § 19f Abs 1 und Abs 3: Selbst bestimmter Zeitpunkt: vier Wochen Vorankündigung und keine zwingenden betrieblichen Erfordernisse.
-    Statt dessen kann immer Geld verlangt werden.
+    Statt dessen kann immer Geld verlangt werden. `offen`, wenn §§ 19e, 19f nicht gelten.
     @key p19f/abs1/s1/satz2 -/
-def zeitpunktWirksam (angekuendigtAm beginnAusgleich : Datum) (zwingendeErfordernisse : Wertung) : Wertung :=
-  .und (.ofBool (decide (angekuendigtAm.toTag + 28 ≤ beginnAusgleich.toTag))) (.nicht zwingendeErfordernisse)
+def zeitpunktWirksam (tag : Datum) (v : Verhaeltnis) (angekuendigtAm beginnAusgleich : Datum) (zwingendeErfordernisse : Wertung) :
+    Wertung :=
+  if gilt tag v .p19f != .ja then .offen
+  else .und (.ofBool (decide (angekuendigtAm.toTag + 28 ≤ beginnAusgleich.toTag))) (.nicht zwingendeErfordernisse)
 
 /-! ## § 19f Abs 2 und 3: Überstunden -/
 
@@ -174,27 +194,29 @@ def bezugsEnde : Herkunft → Datum
   | .zeitraum e => e
   | .kalendermonat j m => ⟨j, m, Datum.tageImMonat j m⟩
 
-/-- § 19f Abs 2: Letzter Tag, an dem der Zeitausgleich zu gewähren ist.
+/-- § 19f Abs 2: Letzter Tag, an dem der Zeitausgleich zu gewähren ist; an einem freien Tag rückt er nach der Regel `r` weiter.
     @key p19f/abs2/satz1
     @key p19f/abs2/z1
     @key p19f/abs2/z2 -/
-def fristAusgleich (h : Herkunft) : Ende :=
+def fristAusgleich (h : Herkunft) (r : Regel := Regel.zivilrecht) : Ende :=
   let e := bezugsEnde h
-  let a := (Datum.plusMonate e 6).toTag
-  let b := (Datum.vortag (Datum.plusMonate (Datum.folgetag e) 6)).toTag
-  Ende.aus (min a b) (max a b)
+  let a := fristEnde r (Datum.plusMonate e 6).toTag
+  let b := fristEnde r (Datum.vortag (Datum.plusMonate (Datum.folgetag e) 6)).toTag
+  Ende.aus (min a.frueh b.frueh) (max a.spaet b.spaet)
 
-/-- § 19f Abs 2 und 3: Kann der Arbeitnehmer am Tag `heute` Zeitpunkt oder Geld wählen? `gewaehrt`: Tag, an dem vollständig ausgeglichen
-    war. Nur bei Überstunden, für die der Zeitpunkt nicht im Vorhinein vereinbart ist. Abweichender Kollektivvertrag: `offen`.
+/-- § 19f Abs 2 und 3: Kann der Arbeitnehmer am Tag `heute` Zeitpunkt oder Geld wählen? `zeitausgleichGebuehrt`: Für die Überstunden
+    gebührt Zeitausgleich (sonst Geld, § 19f Abs 2 gilt dann nicht). `gewaehrt`: Tag, an dem vollständig ausgeglichen war. Nur bei
+    Überstunden, für die der Zeitpunkt nicht im Vorhinein vereinbart ist. Abweichender Kollektivvertrag: `offen`.
     @key p19f/abs2/s1
     @key p19f/abs3 -/
-def wahlrechtAbs3 (tag : Datum) (v : Verhaeltnis) (h : Herkunft) (vorabVereinbart kvAbweichend : Bool) (gewaehrt : Option Datum)
-    (heute : Datum) : Wertung :=
+def wahlrechtAbs3 (tag : Datum) (v : Verhaeltnis) (h : Herkunft) (zeitausgleichGebuehrt : Wertung) (vorabVereinbart kvAbweichend : Bool)
+    (gewaehrt : Option Datum) (heute : Datum) (r : Regel := Regel.zivilrecht) : Wertung :=
   if gilt tag v .p19f != .ja || kvAbweichend then .offen
   else if vorabVereinbart then .nein
   else
-    let e := fristAusgleich h
-    .und (match gewaehrt with | none => .ja | some g => .nicht (e.rechtzeitig g.toTag)) (.nicht (e.rechtzeitig heute.toTag))
+    let e := fristAusgleich h r
+    .und zeitausgleichGebuehrt
+      (.und (match gewaehrt with | none => .ja | some g => .nicht (e.rechtzeitig g.toTag)) (.nicht (e.rechtzeitig heute.toTag)))
 
 /-! ## Sätze -/
 
@@ -208,8 +230,10 @@ theorem azg_austritt_grundbetrag_bleibt :
     zuschlagNormal ⟨2027, 1, 1⟩ muster (.vorzeitigerAustritt .offen) none = none ∧
     zuschlagNormal ⟨2027, 1, 1⟩ muster .sonstige (some 0) = some 0 ∧
     abgeltungCent 2000 600 50 = 30000 ∧ abgeltungCent 2000 600 0 = 20000 ∧
-    abzugeltendeMinuten 600 false 600 = 600 ∧ abzugeltendeMinuten 600 true 200 = 400 ∧
-    abzugeltendeMinuten 600 true 700 = 0 := by
+    abzugeltendeMinuten ⟨2027, 1, 1⟩ muster 600 false 600 = some 600 ∧
+    abzugeltendeMinuten ⟨2027, 1, 1⟩ muster 600 true 200 = some 400 ∧
+    abzugeltendeMinuten ⟨2027, 1, 1⟩ muster 600 true 700 = some 0 ∧
+    abzugeltendeMinuten ⟨2027, 1, 1⟩ ⟨.landGemeindeOderVerband, [], []⟩ 600 false 0 = none := by
   decide +kernel
 
 /-- **Satz:** Lange Durchrechnung: erst nach 13 Wochen ohne Festlegung binnen vier Wochen und ohne Ausgleich. -/
@@ -223,20 +247,22 @@ theorem azg_abbau_durchrechnung :
     wahlrechtAbs1 ⟨2027, 1, 1⟩ muster { d with gewaehrtAm := some ⟨2027, 9, 30⟩ } ⟨2027, 12, 1⟩ = .nein ∧
     wahlrechtAbs1 ⟨2027, 1, 1⟩ muster { d with guthabenBesteht := false } ⟨2027, 12, 1⟩ = .nein ∧
     wahlrechtAbs1 ⟨2027, 1, 1⟩ muster { d with abweichendGeregelt := true } ⟨2027, 12, 1⟩ = .offen ∧
-    zeitpunktWirksam ⟨2027, 10, 1⟩ ⟨2027, 10, 29⟩ .nein = .ja ∧ zeitpunktWirksam ⟨2027, 10, 1⟩ ⟨2027, 10, 28⟩ .nein = .nein ∧
-    zeitpunktWirksam ⟨2027, 10, 1⟩ ⟨2027, 10, 29⟩ .ja = .nein := by
+    zeitpunktWirksam ⟨2027, 1, 1⟩ muster ⟨2027, 10, 1⟩ ⟨2027, 10, 29⟩ .nein = .ja ∧
+    zeitpunktWirksam ⟨2027, 1, 1⟩ muster ⟨2027, 10, 1⟩ ⟨2027, 10, 28⟩ .nein = .nein ∧
+    zeitpunktWirksam ⟨2027, 1, 1⟩ muster ⟨2027, 10, 1⟩ ⟨2027, 10, 29⟩ .ja = .nein ∧
+    zeitpunktWirksam ⟨2027, 1, 1⟩ ⟨.landGemeindeOderVerband, [], []⟩ ⟨2027, 10, 1⟩ ⟨2027, 10, 29⟩ .nein = .offen := by
   decide +kernel
 
 /-- **Satz:** Überstunden: sechs Monate nach Monats- oder Zeitraumende; danach Wahlrecht, am Monatsende zwischen den Lesarten offen. -/
 theorem azg_wahlrecht_nach_frist :
     fristAusgleich (.kalendermonat 2027 3) = .am (Datum.mk 2027 9 30).toTag ∧
-    wahlrechtAbs3 ⟨2027, 1, 1⟩ muster (.kalendermonat 2027 3) false false none ⟨2027, 9, 30⟩ = .nein ∧
-    wahlrechtAbs3 ⟨2027, 1, 1⟩ muster (.kalendermonat 2027 3) false false none ⟨2027, 10, 1⟩ = .ja ∧
-    wahlrechtAbs3 ⟨2027, 1, 1⟩ muster (.kalendermonat 2027 6) false false none ⟨2027, 12, 31⟩ = .offen ∧
-    wahlrechtAbs3 ⟨2027, 1, 1⟩ muster (.kalendermonat 2027 6) false false (some ⟨2027, 12, 30⟩) ⟨2028, 2, 1⟩ = .nein ∧
-    wahlrechtAbs3 ⟨2027, 1, 1⟩ muster (.zeitraum ⟨2027, 3, 15⟩) false false none ⟨2027, 9, 16⟩ = .ja ∧
-    wahlrechtAbs3 ⟨2027, 1, 1⟩ muster (.kalendermonat 2027 3) true false none ⟨2028, 1, 1⟩ = .nein ∧
-    wahlrechtAbs3 ⟨2027, 1, 1⟩ muster (.kalendermonat 2027 3) false true none ⟨2028, 1, 1⟩ = .offen := by
+    wahlrechtAbs3 ⟨2027, 1, 1⟩ muster (.kalendermonat 2027 3) .ja false false none ⟨2027, 9, 30⟩ = .nein ∧
+    wahlrechtAbs3 ⟨2027, 1, 1⟩ muster (.kalendermonat 2027 3) .ja false false none ⟨2027, 10, 1⟩ = .ja ∧
+    wahlrechtAbs3 ⟨2027, 1, 1⟩ muster (.kalendermonat 2027 6) .ja false false none ⟨2027, 12, 31⟩ = .offen ∧
+    wahlrechtAbs3 ⟨2027, 1, 1⟩ muster (.kalendermonat 2027 6) .ja false false (some ⟨2027, 12, 30⟩) ⟨2028, 2, 1⟩ = .nein ∧
+    wahlrechtAbs3 ⟨2027, 1, 1⟩ muster (.zeitraum ⟨2027, 3, 15⟩) .ja false false none ⟨2027, 9, 16⟩ = .ja ∧
+    wahlrechtAbs3 ⟨2027, 1, 1⟩ muster (.kalendermonat 2027 3) .ja true false none ⟨2028, 1, 1⟩ = .nein ∧
+    wahlrechtAbs3 ⟨2027, 1, 1⟩ muster (.kalendermonat 2027 3) .ja false true none ⟨2028, 1, 1⟩ = .offen := by
   decide +kernel
 
 /-- **Satz:** Grenzen 26 und 52 Wochen und der Frist von 13 Wochen. -/
@@ -247,6 +273,26 @@ theorem azg_abschnitt_grenzen :
     abschnittsEnde ⟨2027, 1, 1⟩ 53 = some ((Datum.mk 2027 1 1).toTag + 181) ∧
     wahlrechtAbs1 ⟨2027, 1, 1⟩ muster ⟨⟨2027, 1, 1⟩, 26, false, true, none, none, false⟩ ⟨2028, 1, 1⟩ = .nein ∧
     wahlrechtAbs1 ⟨2027, 1, 1⟩ muster ⟨⟨2027, 1, 1⟩, 52, false, true, none, some ⟨2027, 10, 1⟩, false⟩ ⟨2027, 12, 1⟩ = .ja := by
+  decide +kernel
+
+/-- **Satz:** Endet eine Frist des § 19f an einem freien Tag, rückt sie auf den nächsten Werktag: April 2027 läuft die Frist am
+    Samstag, 30. Oktober (bzw. Sonntag, 31. Oktober) ab, der 1. November ist Feiertag, also bis Dienstag, 2. November. Die vier Wochen
+    nach einem Abschnittsende am Sonntag, 4. Juli, enden erst Montag, 2. August, die 13 Wochen Montag, 4. Oktober. Geld statt
+    Zeitausgleich: keine Wahl nach Abs 3. -/
+theorem azg_abbau_freier_tag :
+    let t : Datum := ⟨2027, 1, 1⟩
+    fristAusgleich (.kalendermonat 2027 4) = .am (Datum.mk 2027 11 2).toTag ∧
+    wahlrechtAbs3 t muster (.kalendermonat 2027 4) .ja false false none ⟨2027, 11, 1⟩ = .nein ∧
+    wahlrechtAbs3 t muster (.kalendermonat 2027 4) .ja false false none ⟨2027, 11, 2⟩ = .nein ∧
+    wahlrechtAbs3 t muster (.kalendermonat 2027 4) .ja false false none ⟨2027, 11, 3⟩ = .ja ∧
+    wahlrechtAbs3 t muster (.kalendermonat 2027 4) .ja false false (some ⟨2027, 11, 2⟩) ⟨2027, 12, 1⟩ = .nein ∧
+    wahlrechtAbs3 t muster (.kalendermonat 2027 4) .nein false false none ⟨2027, 12, 1⟩ = .nein ∧
+    wahlrechtAbs3 t muster (.kalendermonat 2027 4) .offen false false none ⟨2027, 12, 1⟩ = .offen ∧
+    abschnittsEnde ⟨2027, 1, 4⟩ 52 = some (Datum.mk 2027 7 4).toTag ∧
+    wahlrechtAbs1 t muster ⟨⟨2027, 1, 4⟩, 52, false, true, some ⟨2027, 8, 2⟩, none, false⟩ ⟨2027, 12, 1⟩ = .nein ∧
+    wahlrechtAbs1 t muster ⟨⟨2027, 1, 4⟩, 52, false, true, some ⟨2027, 8, 3⟩, none, false⟩ ⟨2027, 12, 1⟩ = .ja ∧
+    wahlrechtAbs1 t muster ⟨⟨2027, 1, 4⟩, 52, false, true, none, none, false⟩ ⟨2027, 10, 4⟩ = .nein ∧
+    wahlrechtAbs1 t muster ⟨⟨2027, 1, 4⟩, 52, false, true, none, none, false⟩ ⟨2027, 10, 5⟩ = .ja := by
   decide +kernel
 
 end AustrianLawLean.AZG.Zeitguthaben19e

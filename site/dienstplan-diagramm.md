@@ -14,6 +14,9 @@ Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index
 
 * **Verweigern Sie nicht ohne Rat.** Irren Sie sich, kann das Fernbleiben den Arbeitsplatz kosten.
 * **Die zwei Wochen** zählen bis zum ersten Tag der Woche, die sich ändert.
+* **Kürzer geht es nur selten:** bei einem unvorhersehbaren Notfall (mit drohendem unverhältnismäßigem Schaden und ohne andere zumutbare
+  Lösung) oder mit einer eingehaltenen eigenen Frist im Kollektivvertrag oder in der Betriebsvereinbarung.
+* **Verbote bleiben:** Nacht-, Sonntags- und Schutzverbote, etwa für Schwangere und Jugendliche, gelten auch bei rechtzeitiger Ankündigung.
 * **Ob ein Grund sachlich ist** oder persönliche Interessen schwerer wiegen, ist eine Wertung. Darüber kann man streiten.
 * **Nicht im Baum:** Elternteilzeit, Versetzung, Überstunden und die Zahl Ihrer Wochenstunden.
 

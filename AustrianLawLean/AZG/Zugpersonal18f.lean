@@ -186,9 +186,15 @@ def ruhefolgeZulaessig (tag : Datum) (folge : List Ruhezeit) : Wertung :=
 
 /-- § 18g Abs 2: Für anderes Zugpersonal und sonstige fahrplangebundene Tätigkeiten gilt § 18a.
     @key p18g/abs2 -/
-def ruheSonstiges (z : OeffentlicherVerkehr18.Zulassung) (minuten verkuerzungUnterAchtInDerWoche : Nat) :
+def ruheSonstiges (zAcht zSechs : OeffentlicherVerkehr18.Zulassung) (minuten verkuerzungUnterAchtInDerWoche : Nat) :
     OeffentlicherVerkehr18.Ruhe :=
-  OeffentlicherVerkehr18.ruheNach18a .z1Bahn z minuten verkuerzungUnterAchtInDerWoche
+  OeffentlicherVerkehr18.ruheNach18a .z1Bahn zAcht zSechs minuten verkuerzungUnterAchtInDerWoche
+
+/-! ## § 18j: Abweichung durch Kollektivvertrag -/
+
+/-- § 18j: Nur für nicht grenzüberschreitend eingesetztes Zugpersonal kann der Kollektivvertrag von §§ 18h und 18i Abs 1 abweichen.
+    @key p18j/t1 -/
+def kvKannAbweichen (grenzueberschreitendEingesetzt : Bool) : Bool := !grenzueberschreitendEingesetzt
 
 /-! ## § 18h: Ruhepausen -/
 
@@ -203,10 +209,13 @@ def mindestpause : Funktion → Nat → Nat
   | .triebfahrzeugfuehrer, a => if 480 < a then 45 else if 360 < a then 30 else 0
   | .zugbegleitung, a => if 360 < a then 30 else 0
 
-/-- § 18h Abs 4: Länge und Lage müssen eine wirksame Erholung sichern.
+/-- § 18h Abs 4: Länge und Lage müssen eine wirksame Erholung sichern. Weicht für nicht grenzüberschreitend eingesetztes Zugpersonal der
+    Kollektivvertrag ab (§ 18j), ist es `offen`.
     @key p18h/abs4 -/
-def pauseGenuegt (f : Funktion) (arbeitszeit pause : Nat) (erholsam : Wertung) : Wertung :=
-  if mindestpause f arbeitszeit = 0 then .ja else .und (.ofBool (decide (mindestpause f arbeitszeit ≤ pause))) erholsam
+def pauseGenuegt (grenzueberschreitendEingesetzt kvWeichtAb : Bool) (f : Funktion) (arbeitszeit pause : Nat) (erholsam : Wertung) :
+    Wertung :=
+  if kvKannAbweichen grenzueberschreitendEingesetzt && kvWeichtAb then .offen
+  else if mindestpause f arbeitszeit = 0 then .ja else .und (.ofBool (decide (mindestpause f arbeitszeit ≤ pause))) erholsam
 
 /-! ## § 18i: Fahrzeit -/
 
@@ -219,18 +228,17 @@ def nachtfahrMinuten (fahrten : List (Nat × Nat)) : Nat :=
     @key p18i/abs1/satz2 -/
 def fahrzeitHoechstens (fahrten : List (Nat × Nat)) : Nat := if 180 ≤ nachtfahrMinuten fahrten then 480 else 540
 
-def fahrzeitZulaessig (fahrten : List (Nat × Nat)) : Bool :=
-  decide (fahrten.foldl (fun s f => s + f.2) 0 ≤ fahrzeitHoechstens fahrten)
+/-- § 18i Abs 1: Ist die Fahrzeit zulässig? Weicht für nicht grenzüberschreitend eingesetztes Zugpersonal der Kollektivvertrag ab (§ 18j),
+    ist es `offen`. -/
+def fahrzeitZulaessig (grenzueberschreitendEingesetzt kvWeichtAb : Bool) (fahrten : List (Nat × Nat)) : Wertung :=
+  if kvKannAbweichen grenzueberschreitendEingesetzt && kvWeichtAb then .offen
+  else .ofBool (decide (fahrten.foldl (fun s f => s + f.2) 0 ≤ fahrzeitHoechstens fahrten))
 
 /-- § 18i Abs 2: Grenzüberschreitend höchstens 80 Stunden in zwei aufeinanderfolgenden Wochen.
     @key p18i/abs2 -/
 def zweiWochenFahrzeit (woche1 woche2 : Nat) : Bool := decide (woche1 + woche2 ≤ 4800)
 
-/-! ## §§ 18j, 18k -/
-
-/-- § 18j: Nur für nicht grenzüberschreitend eingesetztes Zugpersonal kann der Kollektivvertrag von §§ 18h und 18i Abs 1 abweichen.
-    @key p18j/t1 -/
-def kvKannAbweichen (grenzueberschreitendEingesetzt : Bool) : Bool := !grenzueberschreitendEingesetzt
+/-! ## § 18k -/
 
 /-- § 18k: Aufzeichnungen mindestens ein Jahr aufbewahren.
     @key p18k/t1 -/
@@ -270,18 +278,21 @@ theorem azg_ruhefolge :
 theorem azg_bahn_pausen :
     mindestpause .triebfahrzeugfuehrer 360 = 0 ∧ mindestpause .triebfahrzeugfuehrer 361 = 30 ∧
     mindestpause .triebfahrzeugfuehrer 480 = 30 ∧ mindestpause .triebfahrzeugfuehrer 481 = 45 ∧
-    mindestpause .zugbegleitung 600 = 30 ∧ pauseGenuegt .triebfahrzeugfuehrer 500 45 .ja = .ja ∧
-    pauseGenuegt .triebfahrzeugfuehrer 500 44 .ja = .nein ∧ pauseGenuegt .zugbegleitung 500 30 .nein = .nein ∧
-    pauseGenuegt .zugbegleitung 360 0 .nein = .ja ∧ kvKannAbweichen false = true ∧ kvKannAbweichen true = false ∧
+    mindestpause .zugbegleitung 600 = 30 ∧ pauseGenuegt true false .triebfahrzeugfuehrer 500 45 .ja = .ja ∧
+    pauseGenuegt true false .triebfahrzeugfuehrer 500 44 .ja = .nein ∧ pauseGenuegt true false .zugbegleitung 500 30 .nein = .nein ∧
+    pauseGenuegt true false .zugbegleitung 360 0 .nein = .ja ∧ kvKannAbweichen false = true ∧ kvKannAbweichen true = false ∧
     nochAufzubewahren ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ = true ∧ nochAufzubewahren ⟨2027, 1, 1⟩ ⟨2028, 1, 2⟩ = false := by
   decide +kernel
 
 /-- **Satz:** Neun Stunden Fahrzeit, acht bei drei Nachtstunden; 80 Stunden in zwei Wochen. -/
 theorem azg_fahrzeit :
-    fahrzeitZulaessig [(480, 540)] = true ∧ fahrzeitZulaessig [(480, 541)] = false ∧ fahrzeitHoechstens [(1320, 180)] = 480 ∧
-    fahrzeitHoechstens [(1320, 179)] = 540 ∧ fahrzeitZulaessig [(1320, 180), (480, 300)] = true ∧
-    fahrzeitZulaessig [(1320, 180), (480, 301)] = false ∧ zweiWochenFahrzeit 2400 2400 = true ∧
-    zweiWochenFahrzeit 2400 2401 = false := by
+    fahrzeitZulaessig true false [(480, 540)] = .ja ∧ fahrzeitZulaessig true false [(480, 541)] = .nein ∧ fahrzeitHoechstens [(1320, 180)] = 480 ∧
+    fahrzeitHoechstens [(1320, 179)] = 540 ∧ fahrzeitZulaessig true false [(1320, 180), (480, 300)] = .ja ∧
+    fahrzeitZulaessig true false [(1320, 180), (480, 301)] = .nein ∧ zweiWochenFahrzeit 2400 2400 = true ∧
+    zweiWochenFahrzeit 2400 2401 = false ∧
+    fahrzeitZulaessig false true [(480, 600)] = .offen ∧ fahrzeitZulaessig false false [(480, 600)] = .nein ∧
+    fahrzeitZulaessig true true [(480, 600)] = .nein ∧ pauseGenuegt false true .triebfahrzeugfuehrer 500 30 .ja = .offen ∧
+    pauseGenuegt false false .triebfahrzeugfuehrer 500 30 .ja = .nein ∧ pauseGenuegt true true .triebfahrzeugfuehrer 500 30 .ja = .nein := by
   decide
 
 /-- **Satz:** Stichtag, Grenze von zwölf Stunden, verkürzte auswärtige Ruhezeiten und das Verweisen auf § 18a. -/
@@ -293,8 +304,8 @@ theorem azg_bahn_grenzen :
     ruhefolgeZulaessig t [⟨719, false, 1⟩] = .offen ∧
     ruhefolgeZulaessig t [⟨719, false, 1⟩, ⟨721, false, 1⟩, ⟨719, false, 1⟩, ⟨721, false, 1⟩] = .nein ∧
     mindestpause .zugbegleitung 361 = 30 ∧ mindestpause .zugbegleitung 360 = 0 ∧
-    ruheSonstiges OeffentlicherVerkehr18.kv 480 0 = .verkuerzt 21 ∧
-    ruheSonstiges OeffentlicherVerkehr18.kv 360 1 = .verkuerzt 7 := by
+    ruheSonstiges OeffentlicherVerkehr18.kv OeffentlicherVerkehr18.kv 480 0 = .verkuerzt 21 ∧
+    ruheSonstiges OeffentlicherVerkehr18.kv OeffentlicherVerkehr18.kv 360 1 = .verkuerzt 7 := by
   decide +kernel
 
 end AustrianLawLean.AZG.Zugpersonal18f

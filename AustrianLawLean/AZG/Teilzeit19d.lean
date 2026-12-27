@@ -5,8 +5,13 @@ import AustrianLawLean.AZG.Dienstplan19b
 # Teilzeit (§ 19d AZG)
 
 Fassung: RIS, geltende Fassung vom 27. Dezember 2026, CC BY 4.0, AZG (Gesetzesnummer `10008238`): § 19d (`NOR40259173`).
-Diese Fassung gilt ab 1. Jänner 2024. Die Information nach Abs 2a über ‚neue‘ Arbeitsplätze und der Schadenersatz nach Abs 2b kommen aus BGBl. I Nr.
-189/2023 (§ 34 Abs 39). Für frühere Tage geben diese beiden Funktionen dazu keine Antwort.
+Diese Fassung gilt ab 1. Jänner 2024. Die Information nach Abs 2a bei ‚frei werdenden‘ Arbeitsplätzen gibt es seit 1. Jänner 2016 (BGBl. I Nr. 152/2015,
+§ 34 Abs 30; die Fassung davor, `NOR40090341`, hat keinen Abs 2a). Die Information über ‚neue‘ Arbeitsplätze und der Schadenersatz nach Abs 2b kommen
+aus BGBl. I Nr. 189/2023 (§ 34 Abs 39). Für frühere Tage geben diese Funktionen dazu keine Antwort.
+
+**Eingangsprüfung:** Alle Funktionen, die ein Ergebnis für ein Arbeitsverhältnis feststellen, fragen zuerst `AZG.Dienstplan19b.gilt` (§ 19b) und
+geben ohne ein `ja` kein Ja und kein Nein. Die reinen Rechenfunktionen (Zuschlag in Cent, Gleitzeit, Zeitausgleich, Abgeltungsart, KV-Satz-Minuten,
+Ausgleich im Dreimonatszeitraum, Mehrarbeits- und Überstundenminuten) setzen voraus, dass § 19b erfüllt ist.
 
 Zitate:
 * **§ 19d AZG:**
@@ -79,6 +84,10 @@ Abgefragt am 27. Dezember 2026. Justiz: ‚AZG §19d‘ 16 Treffer, ‚Arbeitsze
 * **RS0109526** (`ECLI:AT:OGH0002:1998:RS0109526`): »Der Urlaubsanspruch steht einem Teilzeitarbeiter im Verhältnis zur jährlich zu
   leistenden Arbeit zu.«
 
+Zum VwGH: Ra 2020/08/0042 (17. 11. 2021, Altersteilzeitgeld) und Ro 2021/03/0010 (13. 12. 2021, Kurzarbeit und anwaltliche Ausbildungszeit)
+nennen § 19d nach den gelesenen Rechtssätzen nur am Rande (Begriff der Normalarbeitszeit und der Teilzeit); zum Anspruch nach § 19d
+ergibt sich daraus nichts.
+
 RS0109525 (Urlaubsausmaß) und RS0128171, RS0116790 (Vorlagen an den EuGH) sind hier nicht modelliert.
 
 ## Spannungen
@@ -95,7 +104,9 @@ Richtlinie 97/81/EG, im zweiten Fall auch mittelbare Geschlechterdiskriminierung
 dazu: Volltextsuchen nach den Aktenzahlen und nach ‚Mehrarbeitszuschlag Teilzeit‘ 0 Treffer.
 
 **Modell:** Rechnet die österreichischen Sätze. Ob die Stufung 25 % / 50 % und die Ausnahmen der Abs 3b und 3c dem Unionsrecht
-genügen, entscheidet das Modell nicht.
+genügen, entscheidet das Modell nicht. C-660/20 sagt im zweiten Leitsatz, dass § 4 Nr. 1 und 2 der Rahmenvereinbarung einer solchen
+einheitlichen Schwelle für eine Zusatzvergütung »entgegensteht«, die eine besondere Belastung ausgleichen soll. Für den österreichischen Zuschlag
+kann das im Einzelfall mehr Anspruch bedeuten, als das Modell rechnet.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * Abs 2 Satz 2 sagt nicht, was bei fehlender Schriftform gilt: `offen` (9ObA57/22f offen gelassen).
@@ -103,6 +114,8 @@ genügen, entscheidet das Modell nicht.
 * Abs 3a gilt für Mehrarbeit ‚gemäß Abs. 3‘, Abs 8 nimmt die Elternteilzeit von Abs 3 aus. Ob dort ein Zuschlag gebührt: `offen`.
 * Abs 3b Z 1 nennt neben dem Kalendervierteljahr einen ‚anderen festgelegten Zeitraum‘. Ist einer festgelegt, zählt er; liegt der
   Ausgleich nur im Kalendervierteljahr, ist es `offen`.
+* Abs 3c sagt ‚im selben Ausmaß‘, aber nicht, welche Mehrarbeitsstunden den KV-Satz haben. `minutenMitKvSatz` zählt nur die Zahl (höchstens die
+  Differenz zu 40 Stunden); dass es die zuerst geleisteten sind, ist eine Lesart.
 
 ## Befunde
 
@@ -125,7 +138,7 @@ Die Überstunden werden je Woche ohne Durchrechnung und Gleitzeit aus den Tagesm
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 19d AZG, OGH RS0128955, RS0130178, RS0129112, OGH 9ObA57/22f | `azg_stundenaenderung`, `azg_mehrarbeit_pflicht`, `azg_ausgleich_im_vierteljahr`, `azg_benachteiligung`
+-- Modultabelle: § 19d AZG, OGH RS0128955, RS0130178, RS0129112, OGH 9ObA57/22f | `azg_stundenaenderung`, `azg_mehrarbeit_pflicht`, `azg_ausgleich_im_vierteljahr`, `azg_teilzeit_benachteiligung`
 
 set_option autoImplicit false
 
@@ -207,6 +220,8 @@ def informiert : Information → Bool
 structure Stelle where
   freiWerdend : Bool
   neu : Bool
+  /-- Die Stelle ist ausgeschrieben; Abs 2a knüpft die Information an die Ausschreibung. -/
+  ausgeschrieben : Bool
   /-- Kann zu einem höheren Arbeitszeitausmaß führen. -/
   hoeheresAusmass : Wertung
   information : Information
@@ -214,11 +229,15 @@ structure Stelle where
 
 def neuFassungTag : Datum := ⟨2024, 1, 1⟩
 
-/-- § 19d Abs 2a: Ist die Pflicht zur Information verletzt? Neue Stellen erst ab 1. Jänner 2024, davor `offen`.
+/-- § 19d Abs 2a: Ist die Pflicht zur Information verletzt? Ohne Ausschreibung (die Norm sagt dazu nichts) `offen`, bei bloß neuen Stellen
+    vor 1. Jänner 2024 `offen` (die Information bei frei werdenden gibt es schon seit 1. Jänner 2016), ebenso, wenn Abschnitt 6a
+    nicht gilt (also auch vor 1. September 2018).
     @key p19d/abs2a/satz1 -/
-def informationVerletzt (tag : Datum) (s : Stelle) : Wertung :=
-  if Datum.lt tag neuFassungTag && !s.freiWerdend then .offen
-  else .und (.und (.ofBool (s.freiWerdend || s.neu)) s.hoeheresAusmass) (.ofBool (!informiert s.information))
+def informationVerletzt (tag : Datum) (v : Verhaeltnis) (s : Stelle) : Wertung :=
+  if gilt tag v .p19d != .ja then .offen
+  else if !s.freiWerdend && s.neu && Datum.lt tag neuFassungTag then .offen
+  else .und (.ofBool (s.freiWerdend || s.neu))
+      (.und s.hoeheresAusmass (.und (.ofBool (!informiert s.information)) (if s.ausgeschrieben then .ja else .offen)))
 
 /-- Der Schadenersatz nach Abs 2b. -/
 inductive Ersatz where
@@ -226,12 +245,12 @@ inductive Ersatz where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 19d Abs 2b: 100 Euro. Bei mehreren übergangenen Stellen, abweichendem Kollektivvertrag und vor dem 1. Jänner 2024 `offen`.
-    Andere Ansprüche bleiben daneben möglich.
+/-- § 19d Abs 2b: 100 Euro. Wenn Abschnitt 6a nicht gilt, bei mehreren übergangenen Stellen, abweichendem Kollektivvertrag und vor dem
+    1. Jänner 2024 `offen`. Andere Ansprüche bleiben daneben möglich.
     @key p19d/abs2b/satz1
     @key p19d/abs2b/satz3 -/
-def schadenersatz (tag : Datum) (uebergangeneStellen : Nat) (kvRegeltAnderes : Bool) : Ersatz :=
-  if Datum.lt tag neuFassungTag || kvRegeltAnderes then .offen
+def schadenersatz (tag : Datum) (v : Verhaeltnis) (uebergangeneStellen : Nat) (kvRegeltAnderes : Bool) : Ersatz :=
+  if gilt tag v .p19d != .ja || Datum.lt tag neuFassungTag || kvRegeltAnderes then .offen
   else match uebergangeneStellen with
     | 0 => .cent 0
     | 1 => .cent 10000
@@ -281,10 +300,11 @@ def mehrarbeitMinuten (tagesgrenze vereinbart : Nat) (tage : List Nat) : Nat :=
 def selbesVierteljahr (a b : Datum) : Bool := a.jahr == b.jahr && (a.monat - 1) / 3 == (b.monat - 1) / 3
 
 /-- § 19d Abs 3b Z 1: Ausgleich 1:1 im Kalendervierteljahr des Anfallens oder in einem anderen festgelegten Zeitraum von drei Monaten
-    (`beginn` = Beginn dieses Zeitraums).
+    (`beginn` = Beginn dieses Zeitraums). Ein Ausgleich vor dem Anfallen ist `offen`. Setzt voraus, dass Abschnitt 6a gilt.
     @key p19d/abs3b/z1 -/
 def ausgleichImDreimonatszeitraum (angefallen ausgeglichen : Datum) (einsZuEins : Bool) (beginn : Option Datum) : Wertung :=
   if !einsZuEins then .nein
+  else if Datum.lt ausgeglichen angefallen then .offen
   else match beginn with
     | none => .ofBool (selbesVierteljahr angefallen ausgeglichen)
     | some b =>
@@ -294,45 +314,50 @@ def ausgleichImDreimonatszeitraum (angefallen ausgeglichen : Datum) (einsZuEins 
       else .nein
 
 /-- § 19d Abs 3b Z 2: Bei Gleitzeit zuschlagspflichtig ist nur, was die vereinbarte Zeit der Periode übersteigt und nicht nach der
-    Gleitzeitvereinbarung übertragen werden darf (§ 6 Abs 1a).
+    Gleitzeitvereinbarung übertragen werden darf (§ 6 Abs 1a). Reine Rechnung; setzt voraus, dass Abschnitt 6a gilt.
     @key p19d/abs3b/z2/satz1
     @key p19d/abs3b/z2/satz2 -/
 def gleitzeitZuschlagspflichtig (geleistet vereinbartInDerPeriode uebertragbar : Nat) : Nat :=
   geleistet - vereinbartInDerPeriode - uebertragbar
 
 /-- § 19d Abs 3c: Wie viele Mehrarbeitsminuten einer Woche den geringeren Satz des Kollektivvertrags haben (bei kürzerer KV-Zeit und
-    Satz unter 25 %). `kvProzent` 0 heißt zuschlagsfrei.
+    Satz unter 25 %). `kvProzent` 0 heißt zuschlagsfrei. Reine Rechnung; setzt voraus, dass Abschnitt 6a gilt. Dass es die zuerst
+    geleisteten Stunden sind, ist eine Lesart (siehe Dateikopf).
     @key p19d/abs3c -/
 def minutenMitKvSatz (kvNormalzeit kvProzent mehrarbeit : Nat) : Nat :=
   if kvNormalzeit < 2400 && kvProzent < 25 then min mehrarbeit (2400 - kvNormalzeit) else 0
 
 /-- § 19d Abs 3a, 3b, 3d, 3f: Der Satz in Prozent. `frei`: eine Ausnahme des Abs 3b trifft zu; `kvNach3f`: der Kollektivvertrag weicht
-    ab; `andere`: weitere gesetzliche oder kollektivvertragliche Zuschläge für dieselbe Stunde. Nur der höchste gebührt.
-    `none` = `offen`.
+    ab; `andere`: weitere gesetzliche oder kollektivvertragliche Zuschläge für dieselbe Stunde. Nur der höchste gebührt (auch neben dem
+    abweichenden KV-Satz; ein anderer Zuschlag ab 25 % steht auch bei offener Ausnahme fest). `none` = `offen`, auch wenn Abschnitt 6a
+    nicht gilt.
     @key p19d/abs3a/satz1
     @key p19d/abs3b/satz1
     @key p19d/abs3d
     @key p19d/abs3f -/
-def zuschlagProzent (elternteilzeit : Bool) (frei : Wertung) (kvNach3f : Option Nat) (andere : List Nat) : Option Nat :=
-  if elternteilzeit then none
+def zuschlagProzent (tag : Datum) (v : Verhaeltnis) (elternteilzeit : Bool) (frei : Wertung) (kvNach3f : Option Nat)
+    (andere : List Nat) : Option Nat :=
+  if gilt tag v .p19d != .ja || elternteilzeit then none
   else match kvNach3f with
-    | some p => some p
+    | some p => some (andere.foldl max p)
     | none =>
       match frei with
       | .ja => some (andere.foldl max 0)
       | .nein => some (andere.foldl max 25)
-      | .offen => none
+      | .offen => if 25 ≤ andere.foldl max 0 then some (andere.foldl max 0) else none
 
-/-- § 19d Abs 3a Satz 2 mit § 10 Abs 3: Zuschlag vom Normallohn je Stunde, in Cent (abgerundet).
+/-- § 19d Abs 3a Satz 2 mit § 10 Abs 3: Zuschlag vom Normallohn je Stunde, in Cent (abgerundet). Reine Rechnung; setzt voraus, dass
+    Abschnitt 6a gilt.
     @key p19d/abs3a/satz2 -/
 def zuschlagCent (normallohnJeStundeCent minuten prozent : Nat) : Nat := normallohnJeStundeCent * minuten * prozent / 6000
 
-/-- § 19d Abs 3e: Geld oder Zeitausgleich, nach § 10 Abs 2 AZG.
+/-- § 19d Abs 3e: Geld oder Zeitausgleich, nach § 10 Abs 2 AZG. Setzt voraus, dass Abschnitt 6a gilt.
     @key p19d/abs3e/satz1
     @key p19d/abs3e/satz4 -/
 def abgeltungsart (vereinbarung kv bv : Option AZG.Arbeitszeit.Abgeltung) : AZG.Arbeitszeit.Abgeltung := AZG.Arbeitszeit.abgeltungOhneWahl vereinbarung kv bv
 
-/-- § 19d Abs 3e Satz 2 und 3: Zeitausgleich in Minuten und gesondert zu zahlende Cent. Der Satz `prozent` kommt aus Abs 3b bis 3d.
+/-- § 19d Abs 3e Satz 2 und 3: Zeitausgleich in Minuten und gesondert zu zahlende Cent. Der Satz `prozent` kommt aus Abs 3b bis 3d. Reine Rechnung;
+    setzt voraus, dass Abschnitt 6a gilt.
     @key p19d/abs3e/satz2
     @key p19d/abs3e/satz3 -/
 def zeitausgleich (zuschlagInZeit : Bool) (normallohnJeStundeCent minuten prozent : Nat) : Nat × Nat :=
@@ -341,22 +366,28 @@ def zeitausgleich (zuschlagInZeit : Bool) (normallohnJeStundeCent minuten prozen
 /-! ## Abs 4 und 6: Sonderzahlungen und Gleichbehandlung -/
 
 /-- § 19d Abs 4: Die Stunden, nach denen ein bestehender Anspruch (etwa auf Sonderzahlungen) bemessen wird. `none`: es gibt keinen
-    Anspruch, der nach dem Ausmaß bemessen wird (Abs 4 schafft keinen, RS0111976).
+    Anspruch, der nach dem Ausmaß bemessen wird (Abs 4 schafft keinen, RS0111976), oder Abschnitt 6a gilt nicht.
     @key p19d/abs4/satz1 -/
-def bemessungsMinuten (anspruchNachArbeitszeit : Bool) (vereinbart regelmaessigeMehrarbeit : Nat) : Option Nat :=
-  if anspruchNachArbeitszeit then some (vereinbart + regelmaessigeMehrarbeit) else none
+def bemessungsMinuten (tag : Datum) (v : Verhaeltnis) (anspruchNachArbeitszeit : Bool) (vereinbart regelmaessigeMehrarbeit : Nat) :
+    Option Nat :=
+  if gilt tag v .p19d != .ja then none
+  else if anspruchNachArbeitszeit then some (vereinbart + regelmaessigeMehrarbeit) else none
 
 /-- § 19d Abs 6 Satz 1 und 3: Verbotene Benachteiligung. `arbeitgeberBeweistAnderenGrund`: die Behandlung erfolgt nicht wegen der
     Teilzeit (Beweislast beim Arbeitgeber).
     @key p19d/abs6/satz1
     @key p19d/abs6/satz3 -/
-def verboteneBenachteiligung (schlechter sachlicheGruende : Wertung) (arbeitgeberBeweistAnderenGrund : Bool) : Wertung :=
-  .und schlechter (.und (.nicht sachlicheGruende) (.ofBool (!arbeitgeberBeweistAnderenGrund)))
+def verboteneBenachteiligung (tag : Datum) (v : Verhaeltnis) (schlechter sachlicheGruende : Wertung)
+    (arbeitgeberBeweistAnderenGrund : Bool) : Wertung :=
+  if gilt tag v .p19d != .ja then .offen
+  else .und schlechter (.und (.nicht sachlicheGruende) (.ofBool (!arbeitgeberBeweistAnderenGrund)))
 
 /-- § 19d Abs 6 Satz 2: Freiwillige Sozialleistungen mindestens im Verhältnis der regelmäßig geleisteten zur Normalarbeitszeit,
-    auf volle Cent aufgerundet.
+    auf volle Cent aufgerundet. `none`: Abschnitt 6a gilt nicht oder keine Normalarbeitszeit angegeben.
     @key p19d/abs6/satz2 -/
-def sozialleistungMindestCent (vollCent regelmaessig normal : Nat) : Nat := (vollCent * regelmaessig + (normal - 1)) / normal
+def sozialleistungMindestCent (tag : Datum) (v : Verhaeltnis) (vollCent regelmaessig normal : Nat) : Option Nat :=
+  if gilt tag v .p19d != .ja || normal == 0 then none
+  else some ((vollCent * regelmaessig + (normal - 1)) / normal)
 
 /-! ## Sätze -/
 
@@ -411,10 +442,16 @@ theorem azg_ausgleich_im_vierteljahr :
     ausgleichImDreimonatszeitraum ⟨2027, 2, 15⟩ ⟨2027, 5, 14⟩ true (some ⟨2027, 2, 15⟩) = .ja ∧
     ausgleichImDreimonatszeitraum ⟨2027, 2, 15⟩ ⟨2027, 5, 15⟩ true (some ⟨2027, 2, 15⟩) = .nein ∧
     ausgleichImDreimonatszeitraum ⟨2027, 1, 10⟩ ⟨2027, 2, 10⟩ true (some ⟨2027, 2, 1⟩) = .offen ∧
-    zuschlagProzent false .ja none [] = some 0 ∧ zuschlagProzent false .nein none [] = some 25 ∧
-    zuschlagProzent false .nein none [100] = some 100 ∧ zuschlagProzent false .ja none [50] = some 50 ∧
-    zuschlagProzent false .nein (some 0) [] = some 0 ∧ zuschlagProzent true .nein none [] = none ∧
-    zuschlagProzent false .offen none [] = none := by
+    zuschlagProzent ⟨2027, 1, 1⟩ Dienstplan19b.muster false .ja none [] = some 0 ∧ zuschlagProzent ⟨2027, 1, 1⟩ Dienstplan19b.muster false .nein none [] = some 25 ∧
+    zuschlagProzent ⟨2027, 1, 1⟩ Dienstplan19b.muster false .nein none [100] = some 100 ∧ zuschlagProzent ⟨2027, 1, 1⟩ Dienstplan19b.muster false .ja none [50] = some 50 ∧
+    zuschlagProzent ⟨2027, 1, 1⟩ Dienstplan19b.muster false .nein (some 0) [] = some 0 ∧ zuschlagProzent ⟨2027, 1, 1⟩ Dienstplan19b.muster true .nein none [] = none ∧
+    zuschlagProzent ⟨2027, 1, 1⟩ Dienstplan19b.muster false .offen none [] = none ∧
+    zuschlagProzent ⟨2027, 1, 1⟩ Dienstplan19b.muster false .nein (some 50) [100] = some 100 ∧
+    zuschlagProzent ⟨2027, 1, 1⟩ Dienstplan19b.muster false .offen none [100] = some 100 ∧
+    zuschlagProzent ⟨2027, 1, 1⟩ Dienstplan19b.muster false .offen none [20] = none ∧
+    zuschlagProzent ⟨2027, 1, 1⟩ Dienstplan19b.muster false .offen none [25] = some 25 ∧
+    zuschlagProzent ⟨2027, 1, 1⟩ ⟨.landGemeindeOderVerband, [], []⟩ false .nein none [] = none ∧
+    ausgleichImDreimonatszeitraum ⟨2027, 3, 31⟩ ⟨2027, 3, 1⟩ true none = .offen := by
   decide +kernel
 
 /-- **Satz:** KV-Zeit 38,5 Stunden: die ersten 90 Minuten bekommen den KV-Satz. Zuschlag und Zeitausgleich rechnen. -/
@@ -428,23 +465,37 @@ theorem azg_kv_differenz :
 
 /-- **Satz:** 100 Euro erst ab 2024, bei mehreren Stellen offen. -/
 theorem azg_stellen_information :
-    schadenersatz ⟨2024, 1, 1⟩ 1 false = .cent 10000 ∧ schadenersatz ⟨2023, 12, 31⟩ 1 false = .offen ∧
-    schadenersatz ⟨2027, 1, 1⟩ 2 false = .offen ∧ schadenersatz ⟨2027, 1, 1⟩ 1 true = .offen ∧
-    informationVerletzt ⟨2027, 1, 1⟩ ⟨false, true, .ja, .keine⟩ = .ja ∧
-    informationVerletzt ⟨2027, 1, 1⟩ ⟨false, true, .ja, .allgemeinImBetrieb true true⟩ = .nein ∧
-    informationVerletzt ⟨2027, 1, 1⟩ ⟨true, false, .ja, .allgemeinImBetrieb true false⟩ = .ja ∧
-    informationVerletzt ⟨2027, 1, 1⟩ ⟨true, false, .nein, .keine⟩ = .nein ∧
-    informationVerletzt ⟨2023, 6, 1⟩ ⟨false, true, .ja, .keine⟩ = .offen := by
+    let m := Dienstplan19b.muster
+    let gemeinde : Verhaeltnis := ⟨.landGemeindeOderVerband, [], []⟩
+    schadenersatz ⟨2024, 1, 1⟩ m 1 false = .cent 10000 ∧ schadenersatz ⟨2023, 12, 31⟩ m 1 false = .offen ∧
+    schadenersatz ⟨2027, 1, 1⟩ m 2 false = .offen ∧ schadenersatz ⟨2027, 1, 1⟩ m 1 true = .offen ∧
+    schadenersatz ⟨2027, 1, 1⟩ gemeinde 1 false = .offen ∧
+    informationVerletzt ⟨2027, 1, 1⟩ m ⟨false, true, true, .ja, .keine⟩ = .ja ∧
+    informationVerletzt ⟨2027, 1, 1⟩ m ⟨false, true, true, .ja, .allgemeinImBetrieb true true⟩ = .nein ∧
+    informationVerletzt ⟨2027, 1, 1⟩ m ⟨true, false, true, .ja, .allgemeinImBetrieb true false⟩ = .ja ∧
+    informationVerletzt ⟨2027, 1, 1⟩ m ⟨true, false, true, .nein, .keine⟩ = .nein ∧
+    informationVerletzt ⟨2027, 1, 1⟩ m ⟨true, false, false, .ja, .keine⟩ = .offen ∧
+    informationVerletzt ⟨2027, 1, 1⟩ gemeinde ⟨true, false, true, .ja, .keine⟩ = .offen ∧
+    informationVerletzt ⟨2023, 6, 1⟩ m ⟨false, true, true, .ja, .keine⟩ = .offen ∧
+    informationVerletzt ⟨2018, 9, 1⟩ m ⟨true, false, true, .ja, .keine⟩ = .ja ∧
+    informationVerletzt ⟨2018, 8, 31⟩ m ⟨true, false, true, .ja, .keine⟩ = .offen ∧
+    informationVerletzt ⟨2023, 12, 31⟩ m ⟨true, true, true, .ja, .keine⟩ = .ja ∧
+    informationVerletzt ⟨2023, 6, 1⟩ m ⟨false, false, true, .ja, .keine⟩ = .nein := by
   decide +kernel
 
 /-- **Satz:** Schlechter ohne sachlichen Grund ist verboten, außer der Arbeitgeber beweist einen anderen Grund. -/
-theorem azg_benachteiligung :
-    verboteneBenachteiligung .ja .nein false = .ja ∧ verboteneBenachteiligung .ja .ja false = .nein ∧
-    verboteneBenachteiligung .ja .nein true = .nein ∧ verboteneBenachteiligung .nein .nein false = .nein ∧
-    verboteneBenachteiligung .ja .offen false = .offen ∧ sozialleistungMindestCent 10000 1200 2400 = 5000 ∧
-    sozialleistungMindestCent 10000 1000 2400 = 4167 ∧ bemessungsMinuten true 1200 120 = some 1320 ∧
-    bemessungsMinuten false 1200 120 = none := by
-  decide
+theorem azg_teilzeit_benachteiligung :
+    let t : Datum := ⟨2027, 1, 1⟩
+    let m := Dienstplan19b.muster
+    let gemeinde : Verhaeltnis := ⟨.landGemeindeOderVerband, [], []⟩
+    verboteneBenachteiligung t m .ja .nein false = .ja ∧ verboteneBenachteiligung t m .ja .ja false = .nein ∧
+    verboteneBenachteiligung t m .ja .nein true = .nein ∧ verboteneBenachteiligung t m .nein .nein false = .nein ∧
+    verboteneBenachteiligung t m .ja .offen false = .offen ∧ verboteneBenachteiligung t gemeinde .ja .nein false = .offen ∧
+    sozialleistungMindestCent t m 10000 1200 2400 = some 5000 ∧ sozialleistungMindestCent t m 10000 1000 2400 = some 4167 ∧
+    sozialleistungMindestCent t m 10000 1000 0 = none ∧ sozialleistungMindestCent t gemeinde 10000 1200 2400 = none ∧
+    bemessungsMinuten t m true 1200 120 = some 1320 ∧ bemessungsMinuten t m false 1200 120 = none ∧
+    bemessungsMinuten t gemeinde true 1200 120 = none := by
+  decide +kernel
 
 /-- **Satz:** Grenzfälle der Vergleichszeit, der Lage, der Information, der Mehrarbeit und des Zuschlags. -/
 theorem azg_teilzeit_grenzfaelle :
@@ -452,19 +503,21 @@ theorem azg_teilzeit_grenzfaelle :
     vergleichsMinuten ⟨none, some 2500⟩ = 2400 ∧ vergleichsMinuten ⟨some 2500, some 2500⟩ = 2400 ∧
     lageAenderung ⟨2027, 3, 1⟩ Dienstplan19b.muster false Dienstplan19b.musterAenderung = .zulaessig ∧
     lageAenderung ⟨2027, 3, 1⟩ Dienstplan19b.muster true Dienstplan19b.musterAenderung = .offen ∧
-    informiert .einzeln = true ∧ informationVerletzt neuFassungTag ⟨false, true, .ja, .keine⟩ = .ja ∧
-    schadenersatz ⟨2027, 1, 1⟩ 0 false = .cent 0 ∧ ueberstundenMinuten 480 [600, 600, 600, 600, 60] = 480 ∧
+    informiert .einzeln = true ∧
+    informationVerletzt neuFassungTag Dienstplan19b.muster ⟨false, true, true, .ja, .keine⟩ = .ja ∧
+    schadenersatz ⟨2027, 1, 1⟩ Dienstplan19b.muster 0 false = .cent 0 ∧ ueberstundenMinuten 480 [600, 600, 600, 600, 60] = 480 ∧
     selbesVierteljahr ⟨2027, 4, 1⟩ ⟨2027, 6, 30⟩ = true ∧ selbesVierteljahr ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = false ∧
     selbesVierteljahr ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = true ∧ selbesVierteljahr ⟨2027, 4, 1⟩ ⟨2027, 5, 1⟩ = true ∧
     selbesVierteljahr ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ = false ∧
-    ausgleichImDreimonatszeitraum ⟨2027, 5, 1⟩ ⟨2027, 3, 1⟩ true (some ⟨2027, 2, 1⟩) = .nein ∧
+    ausgleichImDreimonatszeitraum ⟨2027, 5, 1⟩ ⟨2027, 3, 1⟩ true (some ⟨2027, 2, 1⟩) = .offen ∧
     ausgleichImDreimonatszeitraum ⟨2027, 2, 1⟩ ⟨2027, 2, 1⟩ true (some ⟨2027, 2, 1⟩) = .ja ∧
-    ausgleichImDreimonatszeitraum ⟨2027, 5, 1⟩ ⟨2027, 4, 30⟩ true (some ⟨2027, 2, 1⟩) = .offen ∧
+    ausgleichImDreimonatszeitraum ⟨2027, 4, 30⟩ ⟨2027, 5, 1⟩ true (some ⟨2027, 2, 1⟩) = .offen ∧
     minutenMitKvSatz 2399 24 100 = 1 ∧ minutenMitKvSatz 2400 24 100 = 0 ∧ minutenMitKvSatz 2398 24 100 = 2 ∧
     zuschlagCent 6000 1000 100 = 100000 ∧ zeitausgleich true 1600 1000 100 = (2000, 0) ∧
     abgeltungsart none (some .zeitausgleich) (some .geld) = .zeitausgleich ∧
     abgeltungsart none none (some .zeitausgleich) = .zeitausgleich ∧
-    sozialleistungMindestCent 2400 1 2400 = 1 ∧ sozialleistungMindestCent 2401 1 2400 = 2 := by
+    sozialleistungMindestCent ⟨2027, 1, 1⟩ Dienstplan19b.muster 2400 1 2400 = some 1 ∧
+    sozialleistungMindestCent ⟨2027, 1, 1⟩ Dienstplan19b.muster 2401 1 2400 = some 2 := by
   decide +kernel
 
 end AustrianLawLean.AZG.Teilzeit19d
