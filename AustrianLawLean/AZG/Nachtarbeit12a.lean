@@ -39,7 +39,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 27. Dezember 2026. Justiz: ‚AZG §12a‘, ‚§12b‘, ‚§12c‘, ‚§12d‘ je 0 Treffer; VwGH ‚AZG §12a‘ 0 Treffer. Damit ist nicht
-geprüft, ob Rechtsprechung die Bestimmungen anders zitiert. Zum Begriff der Nacht und der Nachtarbeit nach dem Nachtschwerarbeitsgesetz
+geprüft, ob Rechtsprechung die Bestimmungen anders zitiert. In den Entscheidungstexten:
+
+* OGH 24. Februar 2009, 9ObA3/08v (`ECLI:AT:OGH0002:2009:009OBA00003.08V.0224.000`, zu § 12c): Ein Kollektivvertrag über Nachtarbeit,
+  der Arbeitnehmern mehr gibt als § 12c (Austritt, wenn die Versetzung nicht möglich ist oder nicht binnen 14 Tagen erfolgt), gilt
+  weiter. Das Gericht sah kein zwingendes Recht, das dieser günstigeren Bestimmung entgegensteht. Solche Regeln rechnet das Modell
+  nicht.
+
+Zum Begriff der Nacht und der Nachtarbeit nach dem Nachtschwerarbeitsgesetz
 siehe `NSchG.Nachtschwerarbeit`; dort gilt eine andere Regel.
 
 ## Spannungen
@@ -121,26 +128,35 @@ def ueber (tage : List Nat) : Nat := (tage.map (fun d => d - 480)).foldl (· + �
 /-- Summe aller Unterschreitungen der acht Stunden. -/
 def unter (tage : List Nat) : Nat := (tage.map (fun d => 480 - d)).foldl (· + ·) 0
 
-/-- § 12a Abs 4: Bei Arbeitsbereitschaft nach § 5 und durchschnittlich mehr als acht Stunden Normalarbeitszeit im
-    Durchrechnungszeitraum von 26 Wochen zwei Drittel der Überschreitungen minus Unterschreitungen, in Sekunden. `tage`: tägliche
-    Normalarbeitszeit in Minuten; `none` ohne Tage.
+/-- § 12a Abs 4: Für Nachtarbeitnehmer bei Arbeitsbereitschaft nach § 5 und durchschnittlich mehr als acht Stunden Normalarbeitszeit
+    im Durchrechnungszeitraum von 26 Wochen zwei Drittel der Überschreitungen minus Unterschreitungen, in Sekunden. `tage`: tägliche
+    Normalarbeitszeit in Minuten. `none` ohne Tage und, wenn nicht feststeht, dass es ein Nachtarbeitnehmer ist (der Absatz gibt dann
+    nichts und sagt zu anderen nichts).
     @key p12a/abs4/satz1
     @key p12a/abs4/satz2 -/
-def zusatzRuheSekunden4 (arbeitsbereitschaft : Bool) (tage : List Nat) : Option Nat :=
-  if tage.isEmpty then none
+def zusatzRuheSekunden4 (nachtarbeitnehmerIst : Wertung) (arbeitsbereitschaft : Bool) (tage : List Nat) : Option Nat :=
+  if tage.isEmpty || nachtarbeitnehmerIst != .ja then none
   else if arbeitsbereitschaft && decide (480 * tage.length < tage.foldl (· + ·) 0) then some ((ueber tage - unter tage) * 40)
   else some 0
 
 /-- § 12a Abs 5 Satz 1: Darf die durchschnittliche Arbeitszeit der Nachtschwerarbeiter an Nachtarbeitstagen acht Stunden überschreiten?
-    Nur durch Normen der kollektiven Rechtsgestaltung. `tage`: Arbeitszeit samt Überstunden je Nachtarbeitstag in Minuten.
+    Nur durch Normen der kollektiven Rechtsgestaltung. `tage`: Arbeitszeit samt Überstunden je Nachtarbeitstag in Minuten. Steht nicht
+    fest, dass es ein Nachtschwerarbeiter ist, sagt der Absatz zu einem Schnitt über acht Stunden nichts (`offen`).
     @key p12a/abs5/satz1 -/
-def schnittUeberAchtZulaessig (tage : List Nat) (kollektivnorm : Bool) : Bool :=
-  decide (tage.foldl (· + ·) 0 ≤ 480 * tage.length) || kollektivnorm
+def schnittUeberAchtZulaessig (nachtschwerarbeiterIst : Wertung) (tage : List Nat) (kollektivnorm : Bool) : Wertung :=
+  if tage.foldl (· + ·) 0 ≤ 480 * tage.length then .ja
+  else match nachtschwerarbeiterIst with
+    | .ja => .ofBool kollektivnorm
+    | _ => .offen
 
-/-- § 12a Abs 5 Satz 2: In diesen Fällen die ganze Differenz als zusätzliche Ruhezeit, in Minuten.
+/-- § 12a Abs 5 Satz 2: In diesen Fällen (zugelassene Überschreitung durch Nachtschwerarbeiter) die ganze Differenz als zusätzliche
+    Ruhezeit, in Minuten. `none`, wenn nicht feststeht, dass es ein Nachtschwerarbeiter ist, oder wenn der Schnitt ohne kollektive
+    Norm überschritten wird: Zum unzulässigen Überschreiten sagt der Satz nichts.
     @key p12a/abs5/satz2 -/
-def zusatzRuheMinuten5 (tage : List Nat) (kollektivnorm : Bool) : Nat :=
-  if kollektivnorm && decide (480 * tage.length < tage.foldl (· + ·) 0) then ueber tage - unter tage else 0
+def zusatzRuheMinuten5 (nachtschwerarbeiterIst : Wertung) (tage : List Nat) (kollektivnorm : Bool) : Option Nat :=
+  if nachtschwerarbeiterIst != .ja then none
+  else if tage.foldl (· + ·) 0 ≤ 480 * tage.length then some 0
+  else if kollektivnorm then some (ueber tage - unter tage) else none
 
 /-- § 12a Abs 6 Satz 1: Gewährung bis zum Ablauf von vier Kalenderwochen nach Ende des Durchrechnungszeitraums (bei Schichtarbeit
     bis zum Ende des nächstfolgenden Schichtturnusses). `endeTag` und `tag` als Tageszahlen mit Wochentag 0 = Montag bei Vielfachen von 7;
@@ -228,11 +244,21 @@ theorem azg_untersuchung_intervall :
     Stunden, davon zwei Drittel (80 Minuten); bei Nachtschwerarbeit mit Kollektivnorm die vollen 2 Stunden. Ohne Überschreitung im
     Schnitt nichts. -/
 theorem azg_zusatzruhe :
-    zusatzRuheSekunden4 true [600, 600, 360] = some (80 * 60) ∧ zusatzRuheSekunden4 false [600, 600, 360] = some 0 ∧
-    zusatzRuheSekunden4 true [600, 360] = some 0 ∧ zusatzRuheSekunden4 true [] = none ∧
-    zusatzRuheMinuten5 [600, 600, 360] true = 120 ∧ zusatzRuheMinuten5 [600, 600, 360] false = 0 ∧
-    schnittUeberAchtZulaessig [600, 600, 360] false = false ∧ schnittUeberAchtZulaessig [600, 360] false = true ∧
-    schnittUeberAchtZulaessig [600, 600] true = true := by
+    zusatzRuheSekunden4 .ja true [600, 600, 360] = some (80 * 60) ∧ zusatzRuheSekunden4 .ja false [600, 600, 360] = some 0 ∧
+    zusatzRuheSekunden4 .ja true [600, 360] = some 0 ∧ zusatzRuheSekunden4 .ja true [] = none ∧
+    zusatzRuheMinuten5 .ja [600, 600, 360] true = some 120 ∧ zusatzRuheMinuten5 .ja [600, 360] true = some 0 ∧
+    schnittUeberAchtZulaessig .ja [600, 600, 360] false = .nein ∧ schnittUeberAchtZulaessig .ja [600, 360] false = .ja ∧
+    schnittUeberAchtZulaessig .ja [600, 600] true = .ja := by
+  decide
+
+/-- § 12a Abs 4 und 5: Wer nicht (oder nicht sicher) Nachtarbeitnehmer oder Nachtschwerarbeiter ist, bekommt daraus keine Zahl; bei
+    unzulässigem Überschreiten sagt der Satz nichts über die Ruhe. -/
+theorem azg_zusatzruhe_nur_nachtarbeit :
+    zusatzRuheSekunden4 .nein true [600, 600, 360] = none ∧ zusatzRuheSekunden4 .offen true [600, 600, 360] = none ∧
+    zusatzRuheMinuten5 .nein [600, 600, 360] true = none ∧ zusatzRuheMinuten5 .offen [600, 600, 360] true = none ∧
+    zusatzRuheMinuten5 .ja [600, 600, 360] false = none ∧
+    schnittUeberAchtZulaessig .nein [600, 600] false = .offen ∧ schnittUeberAchtZulaessig .offen [600, 600] true = .offen ∧
+    schnittUeberAchtZulaessig .nein [480] false = .ja := by
   decide
 
 /-- Befund (§ 12a Abs 6, 7): Bis 28 Tage rechtzeitig, nach der vierten folgenden Kalenderwoche verspätet, dazwischen offen; bei
@@ -260,7 +286,9 @@ theorem azg_versetzung :
     über acht Stunden zählt; ohne Kind trägt die Betreuung nichts. -/
 theorem azg_nacht_grenzen :
     minutenInDerNacht 1439 1440 = 420 ∧ minutenInDerUntersuchungsNacht (5 * 60) 120 = 60 ∧
-    zusatzRuheSekunden4 true [481] = some 40 ∧ zusatzRuheMinuten5 [481] true = 1 ∧ schnittUeberAchtZulaessig [481] false = false ∧
+    zusatzRuheSekunden4 .ja true [481] = some 40 ∧ zusatzRuheMinuten5 .ja [480] false = some 0 ∧
+    zusatzRuheMinuten5 .ja [480, 480] false = some 0 ∧ zusatzRuheMinuten5 .ja [481] true = some 1 ∧
+    schnittUeberAchtZulaessig .ja [481] false = .nein ∧
     versetzung .ja .ja .ja .nein .ja none = .nein := by
   decide
 

@@ -4,24 +4,25 @@ import AustrianLawLean.AZG.Ueberstunden7
 /-!
 # Entscheidungsbaum ‚Muss ich heute länger arbeiten?‘
 
-Der Baum folgt §§ 1, 6, 7 und 9 AZG. Er nimmt an, dass es um Überstunden bei erhöhtem Arbeitsbedarf oder um Vor- und Abschlussarbeiten
-geht (§§ 7 und 8 AZG). Die Fragen nach dem Vertrag und den persönlichen Gründen stimmen mit `Ueberstunden7.pflicht` überein
-(`azg_baum_wie_modell`). Unbekannte Antworten führen zu `nachfragen`.
+Der Baum folgt §§ 1, 6, 7, 9 und 20 Abs 1 AZG. Er nimmt an, dass Überstunden bei erhöhtem Arbeitsbedarf oder Vor- und
+Abschlussarbeiten verlangt werden (§§ 7 und 8 AZG). Die Fragen nach Notfall, Vertrag und persönlichen Gründen stimmen mit
+`Ueberstunden7` überein (`azg_baum_wie_modell`). Unbekannte Antworten führen zu `nachfragen`.
 
 ## Befunde
 
-* **Befund:** Über zehn Stunden am Tag oder 50 in der Woche darf man ohne Begründung ablehnen (`azg_baum_wie_modell`).
+* **Befund:** Die Stunden über zehn am Tag oder 50 in der Woche darf man ohne Begründung ablehnen (`azg_baum_wie_modell`).
+* **Befund:** Im echten Notfall gilt dieses Ablehnungsrecht nicht (`azg_baum_wie_modell`).
 * **Befund:** Ein persönlicher Grund führt nicht zu ‚nein‘, sondern zur Abwägung.
 
 ## Nicht modelliert
 
 * Ob die Überstunden sonst zulässig sind (20 je Woche, Schnitt 48 Stunden, erhöhter Bedarf): Das sagt nur das Kästchen am Ende.
-* Sonderregeln für Branchen (§§ 13 bis 19 AZG), Jugendliche und Lehrlinge unter 18, Mutterschutz und Teilzeit.
+* Sonderregeln für Branchen (§§ 13 bis 19 AZG), Jugendliche und Lehrlinge unter 18, Teilzeit, Schwangere und Stillende.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 6, 7, 9 AZG als Entscheidungsbaum | `azg_baum_wie_modell`, `azg_baum_jedes_blatt`, `azg_baum_antwort_hat_pfeil`
+-- Modultabelle: §§ 1, 6, 7, 9, 20 AZG als Entscheidungsbaum | `azg_baum_wie_modell`, `azg_baum_jedes_blatt`, `azg_baum_antwort_hat_pfeil`
 
 set_option autoImplicit false
 
@@ -34,6 +35,8 @@ open Grundlagen.Wertung (Wertung)
 /-- Die Ergebnisse. `nachfragen` ist der Ausgang bei unbekannter Antwort. -/
 inductive Blatt where
   | anderesRecht
+  | keineUeberstunde
+  | notfall
   | nurAusnahmen
   | darfAblehnen
   | keinePflicht
@@ -45,6 +48,8 @@ inductive Blatt where
 /-- Was man über den Arbeitstag weiß; alles darf unbekannt sein (`offen`). -/
 structure Lage where
   azg : Wertung
+  ueberstunde : Wertung
+  notfall : Wertung
   ueberGrenze : Wertung
   ueberSchwelle : Wertung
   vereinbart : Wertung
@@ -74,25 +79,32 @@ def auswerten (v : Lage) : Baum → Blatt
     | .nein => auswerten v n
     | .offen => .nachfragen
 
-def fragAzg : Frage := ⟨"azg", "Gilt für Sie das Arbeitszeitgesetz?\n(Ab 18 Jahren. Nicht z. B. bei Landarbeit,\nim Haushalt oder mit freier Einteilung\nals leitende Person.)", Lage.azg, "NOR40243238"⟩
+def fragAzg : Frage := ⟨"azg", "Gilt für Sie das Arbeitszeitgesetz?\nDer Baum gilt nicht für Teilzeit,\nSchwangere, Stillende und unter 18.\n(Auch nicht z. B. bei Landarbeit,\nim Haushalt, für leitende Personen.)", Lage.azg, "NOR40243238"⟩
+def fragUeberstunde : Frage := ⟨"ueberstunde", "Wären es Überstunden,\nalso mehr als Ihre normale\nArbeitszeit?", Lage.ueberstunde, "NOR40090336"⟩
+def fragNotfall : Frage := ⟨"notfall", "Ist es ein echter Notfall?\n(Gefahr für Menschen, Störung\nim Betrieb oder großer Schaden,\nund es kann nicht warten)", Lage.notfall, "NOR40243248"⟩
 def fragGrenze : Frage := ⟨"grenze", "Wären es heute mehr als 12 Stunden\noder diese Woche mehr als 60?", Lage.ueberGrenze, "NOR40206201"⟩
 def fragSchwelle : Frage := ⟨"schwelle", "Wären es heute mehr als 10 Stunden\noder diese Woche mehr als 50?", Lage.ueberSchwelle, "NOR40206200"⟩
-def fragVereinbart : Frage := ⟨"vereinbart", "Sind Sie zu Überstunden verpflichtet\n(Vertrag, Kollektivvertrag,\nBetriebsvereinbarung) oder ist im\nBetrieb ein Notfall?", Lage.vereinbart, "NOR40090336"⟩
+def fragVereinbart : Frage := ⟨"vereinbart", "Sind Sie zu Überstunden verpflichtet\n(Vertrag, Kollektivvertrag,\nBetriebsvereinbarung)?", Lage.vereinbart, "NOR40090336"⟩
 def fragGrund : Frage := ⟨"grund", "Haben Sie einen wichtigen\npersönlichen Grund?\n(z. B. Kind abholen, Arzttermin)", Lage.grund, "NOR40090336"⟩
 
 def baum : Baum :=
   .frage fragAzg
-    (.frage fragGrenze (.blatt .nurAusnahmen)
-      (.frage fragSchwelle (.blatt .darfAblehnen)
-        (.frage fragVereinbart
-          (.frage fragGrund (.blatt .abwaegen) (.blatt .pflicht))
-          (.blatt .keinePflicht))))
+    (.frage fragUeberstunde
+      (.frage fragNotfall (.blatt .notfall)
+        (.frage fragGrenze (.blatt .nurAusnahmen)
+          (.frage fragSchwelle (.blatt .darfAblehnen)
+            (.frage fragVereinbart
+              (.frage fragGrund (.blatt .abwaegen) (.blatt .pflicht))
+              (.blatt .keinePflicht)))))
+      (.blatt .keineUeberstunde))
     (.blatt .anderesRecht)
 
 def Blatt.text : Blatt → String
   | .anderesRecht => "Offen.\nFür Sie gelten andere Regeln."
-  | .nurAusnahmen => "Meist ist das nicht erlaubt.\nAusnahmen gibt es. Fragen Sie\nBetriebsrat oder Arbeiterkammer."
-  | .darfAblehnen => "Nein. Sie dürfen die Überstunden\nohne Grund ablehnen. Wer deshalb\nkündigt: binnen zwei Wochen klagen."
+  | .keineUeberstunde => "Offen.\nDas ist keine Überstunde.\nVertrag und Kollektivvertrag\nentscheiden."
+  | .notfall => "Ohne Grund ablehnen geht\ndann nicht. Ob Sie müssen,\nhängt von Vertrag und\nIhren Gründen ab."
+  | .nurAusnahmen => "Meist nicht erlaubt.\nDie Stunden über 10 bzw. 50\ndürfen Sie auch dann\nohne Grund ablehnen."
+  | .darfAblehnen => "Die Stunden über zehn bzw. 50\ndürfen Sie ohne Grund ablehnen.\nFür die Stunden davor zählen\nVertrag und Gründe.\nWerden Sie deshalb gekündigt:\nbinnen zwei Wochen klagen."
   | .keinePflicht => "Nein, Sie müssen nicht.\nSchauen Sie vorher in Vertrag\nund Kollektivvertrag."
   | .abwaegen => "Offen: Abwägung.\nNennen Sie Ihren Grund.\nBei Ablehnung droht Streit."
   | .pflicht => "In der Regel ja, wenn sonst erlaubt\n(höchstens 20 Überstunden je Woche,\nim Schnitt 48 Stunden)."
@@ -101,37 +113,45 @@ def Blatt.text : Blatt → String
 /-! ## Vergleich mit dem Modell -/
 
 /-- Die Antworten auf die Fragen bei `t` Stunden heute und `w` in der Woche. -/
-def lageZu (t w : Nat) (vereinbart grund : Bool) : Lage :=
-  ⟨.ja, .ofBool (decide (12 < t) || decide (60 < w)), .ofBool (decide (10 < t) || decide (50 < w)), .ofBool vereinbart, .ofBool grund⟩
+def lageZu (t w : Nat) (ueberstunde notfall vereinbart grund : Bool) : Lage :=
+  ⟨.ja, .ofBool ueberstunde, .ofBool notfall, .ofBool (decide (12 < t) || decide (60 < w)),
+    .ofBool (decide (10 < t) || decide (50 < w)), .ofBool vereinbart, .ofBool grund⟩
 
 /-- Ergebnis nach dem Modell `Ueberstunden7`: Ein persönlicher Grund ist offen (Abwägung). -/
-def nachModell (t w : Nat) (vereinbart grund : Bool) : Blatt :=
-  if 12 < t ∨ 60 < w then .nurAusnahmen
-  else match Ueberstunden7.ablehnung ⟨2026, 1, 1⟩ true t w with
+def nachModell (t w : Nat) (ueberstunde notfall vereinbart grund : Bool) : Blatt :=
+  if !ueberstunde then .keineUeberstunde
+  else if Ueberstunden7.ablehnung ⟨2026, 1, 1⟩ (.ofBool notfall) true t w = .paragraf20 then .notfall
+  else if 12 < t ∨ 60 < w then .nurAusnahmen
+  else match Ueberstunden7.ablehnung ⟨2026, 1, 1⟩ .nein true t w with
     | .ohneGrund => .darfAblehnen
-    | _ => match Ueberstunden7.pflicht ⟨2026, 1, 1⟩ true t w .ja (if grund then .offen else .nein) (.ofBool vereinbart) .nein false with
+    | _ => match Ueberstunden7.pflicht ⟨2026, 1, 1⟩ .nein true t w .ja (if grund then .offen else .nein) (.ofBool vereinbart) .nein false with
       | .ja => .pflicht
       | .nein => .keinePflicht
       | .offen => .abwaegen
 
 /-- **Satz:** Der Baum antwortet für jede Stundenzahl wie das Modell. -/
-theorem azg_baum_wie_modell (t w : Nat) (v g : Bool) : auswerten (lageZu t w v g) baum = nachModell t w v g := by
+theorem azg_baum_wie_modell (t w : Nat) (u n v g : Bool) :
+    auswerten (lageZu t w u n v g) baum = nachModell t w u n v g := by
   have h : Grundlagen.Datum.lt ⟨2026, 1, 1⟩ Geltungsbereich1.reformTag = false := by decide
-  by_cases h1 : 12 < t <;> by_cases h2 : 60 < w <;> by_cases h3 : 10 < t <;> by_cases h4 : 50 < w <;> cases v <;> cases g <;>
-    simp [lageZu, nachModell, baum, auswerten, fragAzg, fragGrenze, fragSchwelle, fragVereinbart, fragGrund, Ueberstunden7.ablehnung,
-      Ueberstunden7.pflicht, Ueberstunden7.heranziehungZulaessig, Wertung.ofBool, Wertung.und, Wertung.oder, Wertung.nicht, h, h1, h2, h3, h4]
+  by_cases h1 : 12 < t <;> by_cases h2 : 60 < w <;> by_cases h3 : 10 < t <;> by_cases h4 : 50 < w <;> cases u <;> cases n <;>
+    cases v <;> cases g <;>
+    simp [lageZu, nachModell, baum, auswerten, fragAzg, fragUeberstunde, fragNotfall, fragGrenze, fragSchwelle, fragVereinbart,
+      fragGrund, Ueberstunden7.ablehnung, Ueberstunden7.pflicht, Ueberstunden7.heranziehungZulaessig, Wertung.ofBool, Wertung.und,
+      Wertung.oder, Wertung.nicht, h, h1, h2, h3, h4]
 
 /-- **Satz:** Jedes Ergebnis ist erreichbar. -/
 theorem azg_baum_jedes_blatt :
-    [(⟨.nein, .nein, .nein, .nein, .nein⟩ : Lage), lageZu 13 40 true false, lageZu 11 40 true false, lageZu 9 41 false false,
-      lageZu 9 41 true true, lageZu 9 41 true false, ⟨.offen, .nein, .nein, .nein, .nein⟩].map (auswerten · baum) =
-      [.anderesRecht, .nurAusnahmen, .darfAblehnen, .keinePflicht, .abwaegen, .pflicht, .nachfragen] := by
+    [(⟨.nein, .nein, .nein, .nein, .nein, .nein, .nein⟩ : Lage), lageZu 9 40 false false true false,
+      lageZu 11 40 true true true false, lageZu 13 40 true false true false, lageZu 11 40 true false true false,
+      lageZu 9 41 true false false false, lageZu 9 41 true false true true, lageZu 9 41 true false true false,
+      ⟨.offen, .nein, .nein, .nein, .nein, .nein, .nein⟩].map (auswerten · baum) =
+      [.anderesRecht, .keineUeberstunde, .notfall, .nurAusnahmen, .darfAblehnen, .keinePflicht, .abwaegen, .pflicht, .nachfragen] := by
   decide +kernel
 
 /-! ## Die Zeichnung -/
 
 def blattId : Blatt → String
-  | .anderesRecht => "b-anderes" | .nurAusnahmen => "b-ausnahmen" | .darfAblehnen => "b-ablehnen" | .keinePflicht => "b-keinepflicht"
+  | .anderesRecht => "b-anderes" | .keineUeberstunde => "b-keineueberstunde" | .notfall => "b-notfall" | .nurAusnahmen => "b-ausnahmen" | .darfAblehnen => "b-ablehnen" | .keinePflicht => "b-keinepflicht"
   | .abwaegen => "b-abwaegen" | .pflicht => "b-pflicht" | .nachfragen => "b-nachfragen"
 
 def Baum.kennung : Baum → String
@@ -143,12 +163,13 @@ def knoten (id beschriftung : String) (art : Knotenart) (nor : String) : Knoten 
 
 def Blatt.nor : Blatt → String
   | .anderesRecht => "NOR40243238"
+  | .notfall => "NOR40243248"
   | .nurAusnahmen => "NOR40206201"
   | .darfAblehnen => "NOR40206200"
   | _ => "NOR40090336"
 
 /-- Die Ergebnisse im Bild; `nachfragen` steht in der Überschrift. -/
-def blaetter : List Blatt := [.anderesRecht, .nurAusnahmen, .darfAblehnen, .keinePflicht, .abwaegen, .pflicht]
+def blaetter : List Blatt := [.anderesRecht, .keineUeberstunde, .notfall, .nurAusnahmen, .darfAblehnen, .keinePflicht, .abwaegen, .pflicht]
 
 def Baum.fragen : Baum → List Frage
   | .blatt _ => []

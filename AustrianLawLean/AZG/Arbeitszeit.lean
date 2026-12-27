@@ -79,7 +79,8 @@ Abgefragt: OGH zu § 10 AZG (114 Treffer am 4. 12. 2026).
 
 **Annahmen:** Arbeitszeit in ganzen Stunden; die Woche hat die Tage Montag bis Sonntag in dieser
 Reihenfolge. Die vereinbarte tägliche und wöchentliche Normalarbeitszeit (`tn`, `wn`) kommt aus dem
-Vertrag; die Zulässigkeit prüft `normalarbeitszeitZulaessig`. Zuschläge und Normallohn in ganzen Cent.
+Vertrag; ob sie im Grundfall des § 3 Abs 1 zulässig ist, prüft `normalarbeitszeitImGrundfall`, die anderen Verteilungen der §§ 4 bis
+5a prüft `Normalarbeitszeit4.hoechstNormal`. Zuschläge und Normallohn in ganzen Cent.
 Ausnahmen von der Höchstgrenze (§ 9 Abs 2, 3, 5), Gleitzeit und Durchrechnung der Normalarbeitszeit sind
 nicht eingearbeitet.
 
@@ -89,8 +90,8 @@ nicht eingearbeitet.
   Dekadenarbeit (§ 4c), Überstundengrenzen nach § 7 (Höchstzahl im Jahr), die Zumutbarkeit nach § 6 Abs 2
   („berücksichtigungswürdige Interessen“) und Sonderbranchen (§§ 13b, 18, 19a).
 * @nicht-modelliert p3/abs2/satz1: Lohnausgleich bei der Verkürzung der Normalarbeitszeit, Regelung von 1970.
-* @nicht-modelliert p3/abs2/satz2: Akkord-, Stück- und Gedinglöhne beim Lohnausgleich von 1970.
-* @nicht-modelliert p3/abs2/satz3: Leistungsbezogene Prämien und Entgelte beim Lohnausgleich von 1970.
+* @nicht-modelliert p3/abs2/satz2: Erhöhung eines nach Stunden bemessenen Entgelts beim Lohnausgleich von 1970.
+* @nicht-modelliert p3/abs2/satz3: Berichtigung von Akkord-, Stück-, Geding- und Leistungslöhnen beim Lohnausgleich von 1970.
 * @nicht-modelliert p3/abs2/satz4: Abweichende Berechnung des Lohnausgleichs durch Kollektivvertrag.
 * Der Lohnausgleich nach § 3 Abs 2, die Berechnung des Normallohns bei Akkord (§ 10 Abs 3 Satz 2), die
   Verfallsfristen für Überstundenentgelt (RS0034408) und die Ausübung des Wahlrechts nach Abs 4 Satz 2.
@@ -112,10 +113,12 @@ def summe : List Nat → Nat
   | [] => 0
   | x :: xs => x + summe xs
 
-/-- § 3 Abs 1: Ist die vereinbarte Normalarbeitszeit zulässig? Wöchentlich höchstens 40 Stunden; täglich
-    höchstens 8 Stunden, soweit nicht eine andere Verteilung zulässig ist (`andereVerteilung`, §§ 4 ff).
+/-- § 3 Abs 1: Hält die vereinbarte Normalarbeitszeit den Grundfall ein? Wöchentlich höchstens 40 Stunden; täglich
+    höchstens 8 Stunden, soweit nicht eine andere Verteilung zulässig ist (`andereVerteilung`, §§ 4 ff). `false` heißt nur: nicht
+    nach dem Grundfall. Die §§ 4 bis 5a lassen mehr zu, etwa 44 oder 50 Stunden in einzelnen Wochen
+    (`Normalarbeitszeit4.hoechstNormal`).
     @key p3/abs1 -/
-def normalarbeitszeitZulaessig (tn wn : Nat) (andereVerteilung : Bool) : Bool :=
+def normalarbeitszeitImGrundfall (tn wn : Nat) (andereVerteilung : Bool) : Bool :=
   decide (wn ≤ 40) && (andereVerteilung || decide (tn ≤ 8))
 
 /-- Stunden über der täglichen Normalarbeitszeit `tn`, über die Woche summiert (§ 6 Abs 1 Z 2). -/
@@ -141,9 +144,15 @@ def zuschlagCent (stundenlohnCent stunden : Nat) : Nat := stundenlohnCent * stun
 
 /-- § 10 Abs 1 Z 2 mit RS0052428: Der Zeitausgleich für `stunden` Überstunden beträgt Normalarbeitszeit
     mit dem Zuschlag von 50 Prozent, also 90 Minuten je Überstunde.
-    @key p10/abs1/z2/satz1
-    @key p10/abs1/z2/satz2 -/
+    @key p10/abs1/z2/satz1 -/
 def zeitausgleichMinuten (stunden : Nat) : Nat := stunden * 90
+
+/-- § 10 Abs 1 Z 2 Satz 2: Der Zuschlag ist beim Zeitausgleich zu berücksichtigen oder gesondert auszuzahlen. Ergebnis: Minuten
+    Zeitausgleich und gesondert zu zahlender Zuschlag in Cent. `gesondert`: Der Zuschlag wird ausbezahlt, dann eine Stunde je
+    Überstunde.
+    @key p10/abs1/z2/satz2 -/
+def zeitausgleich (gesondert : Bool) (stundenlohnCent stunden : Nat) : Nat × Nat :=
+  if gesondert then (stunden * 60, zuschlagCent stundenlohnCent stunden) else (zeitausgleichMinuten stunden, 0)
 
 /-- Wie Überstunden abgegolten werden (§ 10 Abs 1). -/
 inductive Abgeltung where
@@ -168,8 +177,8 @@ def abgeltungOhneWahl (vereinbarung kv bv : Option Abgeltung) : Abgeltung :=
       | none => .geld
 
 /-- § 10 Abs 4: Für Überstunden, die die Schwelle von zehn Stunden am Tag oder 50 Stunden in der Woche
-    überschreiten, bestimmt der Arbeitnehmer (`wahl`); sonst gilt § 10 Abs 2.
-    @key p10/abs4/satz1 -/
+    überschreiten, bestimmt der Arbeitnehmer (`wahl`); sonst gilt § 10 Abs 2. Welche Stunden das sind, rechnet `wahlrechtsStunden`.
+    Günstigere Regelungen in Kollektivverträgen und Betriebsvereinbarungen bleiben unberührt (§ 32c Abs 10). -/
 def abgeltung (ueberWahlschwelle : Bool) (wahl ohneWahl : Abgeltung) : Abgeltung :=
   if ueberWahlschwelle then wahl else ohneWahl
 
@@ -181,7 +190,8 @@ def wahlrechtsStundenAb (c : Nat) : Woche → Nat
   | [] => 0
   | h :: t => max (h - 10) (min h ((c + h) - 50)) + wahlrechtsStundenAb (c + h) t
 
-/-- Stunden einer Woche mit Wahlrecht nach § 10 Abs 4 (`wahlrechtsStundenAb` ab Wochenbeginn). -/
+/-- Stunden einer Woche mit Wahlrecht nach § 10 Abs 4 (`wahlrechtsStundenAb` ab Wochenbeginn).
+    @key p10/abs4/satz1 -/
 def wahlrechtsStunden (w : Woche) : Nat := wahlrechtsStundenAb 0 w
 
 /-- RS0051431: Anspruch auf Überstundenbezahlung, wenn die Überstunden angeordnet wurden (ausdrücklich oder
@@ -225,8 +235,8 @@ def durchschnittEingehalten (wochen : List Nat) (kv26 kv52MitGruenden : Bool) : 
 /-- Beispiel: 8 Stunden und 40 Stunden sind zulässig; 9 Stunden täglich nur bei anderer Verteilung; 41
     Stunden nie. -/
 example :
-    normalarbeitszeitZulaessig 8 40 false = true ∧ normalarbeitszeitZulaessig 9 40 false = false ∧
-    normalarbeitszeitZulaessig 9 40 true = true ∧ normalarbeitszeitZulaessig 8 41 true = false := by
+    normalarbeitszeitImGrundfall 8 40 false = true ∧ normalarbeitszeitImGrundfall 9 40 false = false ∧
+    normalarbeitszeitImGrundfall 9 40 true = true ∧ normalarbeitszeitImGrundfall 8 41 true = false := by
   decide
 
 /-- Beispiel (zugleich Beleg für beide Fälle des Maximums): Woche 10, 11, 9, 8, 12, 4, 0 Stunden (54
@@ -245,6 +255,10 @@ example :
 /-- Beispiel zu § 10 Abs 1 und 3: Bei 18 Euro Normallohn (1 800 Cent) sind 14 Überstunden mit 126 Euro
     (12 600 Cent) Zuschlag zu bezahlen oder mit 21 Stunden Zeitausgleich (1 260 Minuten) abzugelten. -/
 example : zuschlagCent 1800 14 = 12600 ∧ zeitausgleichMinuten 14 = 1260 := by decide
+
+/-- Beispiel zu § 10 Abs 1 Z 2: Entweder 21 Stunden Zeitausgleich ohne Geld oder 14 Stunden und gesondert 126 Euro. -/
+theorem zeitausgleich_zwei_wege :
+    zeitausgleich false 1800 14 = (1260, 0) ∧ zeitausgleich true 1800 14 = (840, 12600) := by decide
 
 /-- Beispiel zu § 10 Abs 4: Dieselbe Woche (10, 11, 9, 8, 12, 4, 0) hat 7 Stunden mit Wahlrecht (1 Stunde
     am zweiten Tag, 2 am fünften, 4 am sechsten); eine Woche mit zehn Stunden an fünf Tagen (50 Stunden)

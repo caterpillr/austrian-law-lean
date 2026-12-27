@@ -1,12 +1,21 @@
 import AustrianLawLean.AZG.Geltungsbereich1
+import AustrianLawLean.AZG.Nachtarbeit12a
 
 /-!
 # Andere Verteilung der Normalarbeitszeit, Gleitzeit, Dekade, Arbeitsbereitschaft (§§ 4 bis 5a AZG)
 
 Fassung: RIS, geltende Fassung vom 27. Dezember 2026, CC BY 4.0, AZG (Gesetzesnummer `10008238`): § 4 (`NOR40206198`), § 4a
-(`NOR40090333`), § 4b (`NOR40206199`), § 4c (`NOR12095956`), § 5 (`NOR12113692`), § 5a (`NOR40090335`), § 6 (`NOR40090336`). § 4b Abs 4
-und 5 gelten ab 1. September 2018 (§ 34 Abs 37, BGBl. I Nr. 53/2018); frühere Fassungen dieser Sätze sind nicht gelesen, davor
-antwortet das Modell nicht. § 1a gilt seit 1. Jänner 2008 (§ 34 Abs 21).
+(`NOR40090333`), § 4b (`NOR40206199`), § 4c (`NOR12095956`), § 5 (`NOR12113692`), § 5a (`NOR40090335`), § 6 (`NOR40090336`), § 32c (`NOR40206211`).
+
+Stichtage: `hoechstNormal`, `schichtTag`, `schichtWochenHoechst` und `zweiterArzt` antworten ab dem 1. Jänner 2008 (§ 1a, § 4, § 4a
+Abs 2 und 4, § 5a Abs 4 in der Fassung BGBl. I Nr. 61/2007, § 34 Abs 21); `gleitzeitTag`, `gleitzeitSchnittOk`, `gleitzeitUeberstunden`
+und `guthabenKeineUeberstunde` ab dem 1. September 2018 (§ 4 Abs 7, § 4b Abs 4 und 5 in der Fassung BGBl. I Nr. 53/2018, § 34 Abs 37).
+Davor geben sie `none`; alte Fassungen werden nicht nachgerechnet. Die übrigen Funktionen sind Hilfsrechnungen ohne Datum.
+
+Übergang (§ 32c Abs 10): „Bestehende Gleitzeitvereinbarungen bleiben aufrecht.“ Günstigere Regelungen in Kollektivverträgen und
+Betriebsvereinbarungen bleiben unberührt. `gleitzeitTag` fragt daher, ob eine ältere Vereinbarung die Tagesgrenze bei zehn Stunden
+hält; die Begründung des Abänderungsantrags AA-34 XXVI. GP (zu I) sagt, dass eine solche Begrenzung nicht von selbst auf zwölf Stunden
+steigt.
 
 Zitate:
 * **§ 4 AZG:**
@@ -111,6 +120,7 @@ Paragraphen nicht abgefragt. Zur Frage, was eine unvollständige Gleitzeitverein
   zweiten Satzes des Schlussteils; bei 53 Wochen ist das Ergebnis `offen`.
 * § 4a Abs 4 Z 2 Satz 2 sagt nicht, was gilt, wenn der zweite Arbeitsmediziner die Unbedenklichkeit verneint.
 * § 4b Abs 3 sagt nicht, was gilt, wenn eine Pflichtangabe fehlt: `offen`.
+* § 4 Abs 2 Satz 1 sagt nur, dass gekürzt werden ‚kann‘, nicht, wer das darf; `ebenen` nennt dort keine Ebene.
 
 ## Befunde
 
@@ -129,7 +139,17 @@ durch Kollektivvertrag verkürzter Normalarbeitszeit rechnet, gibt sie als vergl
 
 * Die Lage der Arbeitszeit im Einzelnen, die Änderung eines Schichtplans (RS0051196) und der Schichtplan selbst (§ 4a Abs 1 Satz 1
   ist als Pflicht ohne Rechenfolge nur zitiert).
+* @nicht-modelliert p32c/abs1: Übergangsrecht zu früheren Novellen ohne Bedeutung für die §§ 4 bis 6.
+* @nicht-modelliert p32c/abs2: Übergangsrecht zu früheren Novellen ohne Bedeutung für die §§ 4 bis 6.
+* @nicht-modelliert p32c/abs3: Übergangsrecht zu früheren Novellen ohne Bedeutung für die §§ 4 bis 6.
+* @nicht-modelliert p32c/abs4: Übergangsrecht zu früheren Novellen ohne Bedeutung für die §§ 4 bis 6.
+* @nicht-modelliert p32c/abs5: Übergangsrecht zu früheren Novellen ohne Bedeutung für die §§ 4 bis 6.
+* @nicht-modelliert p32c/abs6: Übergangsrecht zu früheren Novellen ohne Bedeutung für die §§ 4 bis 6.
+* @nicht-modelliert p32c/abs7: Übergangsrecht zu früheren Novellen ohne Bedeutung für die §§ 4 bis 6.
+* @nicht-modelliert p32c/abs9: Übergangsrecht zu früheren Novellen ohne Bedeutung für die §§ 4 bis 6.
 * @nicht-modelliert p4a/abs1/satz1: Pflicht zum Schichtplan ohne Rechenregel.
+* @nicht-modelliert p4/abs7: Ermächtigung an den Kollektivvertrag zur mehrmaligen Übertragung; die Mehrmaligkeit und die Zeitschulden
+  haben keine Rechenfolge, ob ein Guthaben übertragbar ist, wird eingegeben (`guthabenKeineUeberstunde`).
 * @nicht-modelliert p5a/abs2: Die Pflicht von Kollektivvertrag und Betriebsvereinbarung, alle Bedingungen festzulegen, ist als
   Voraussetzung `alleBedingungenFestgelegt` geführt; ihr Inhalt wird nicht nachgeprüft.
 
@@ -153,6 +173,9 @@ structure Grenze where
   woechentlich : Option Nat
   deriving DecidableEq, Repr
 
+/-- Ab diesem Tag gelten §§ 1a, 4, 4a Abs 2 und 4 und 5a Abs 4 in der Fassung BGBl. I Nr. 61/2007 (§ 34 Abs 21). -/
+def reform2008 : Datum := ⟨2008, 1, 1⟩
+
 /-- § 3 Abs 1: acht Stunden täglich, vierzig wöchentlich. -/
 def regel : Grenze := ⟨8, some 40⟩
 
@@ -168,12 +191,13 @@ inductive Modell where
   /-- § 4 Abs 2 Satz 2: andere Verteilung durch Betriebsvereinbarung, ohne Betriebsrat durch das Arbeitsinspektorat, soweit die Art des
       Betriebs sie erfordert. -/
   | artDesBetriebes (zugelassen erfordert : Bool)
-  /-- § 4 Abs 3 und 9: Einarbeiten von Werktagen rund um Feiertage. -/
-  | einarbeiten (wochen : Nat) (kv : KvLage) (feiertagsausfall bau : Bool)
-  /-- § 4 Abs 4: Verkaufsstellen und Handel. -/
-  | handel (wochen : Nat) (kvVerlaengert : KvLage)
-  /-- § 4 Abs 6: Durchrechnung für die übrigen Arbeitnehmer. -/
-  | durchrechnung (wochen : Nat) (kv : KvLage) (ausgleichInWochenbloecken : Bool)
+  /-- § 4 Abs 3 und 9: Einarbeiten von Werktagen rund um Feiertage; `laengereFreizeit`: Der Ausfall soll eine längere
+      zusammenhängende Freizeit ermöglichen. -/
+  | einarbeiten (wochen : Nat) (kv : KvLage) (feiertagsausfall bau : Bool) (laengereFreizeit : Wertung)
+  /-- § 4 Abs 4: Verkaufsstellen und Handel; `zehn`: Zulassung von zehn Stunden durch Kollektivvertrag (§ 4 Abs 1). -/
+  | handel (wochen : Nat) (kvVerlaengert zehn : KvLage)
+  /-- § 4 Abs 6: Durchrechnung für Arbeitnehmer, die nicht unter Abs 4 fallen; `zehn` wie bei `handel`. -/
+  | durchrechnung (wochen : Nat) (kv zehn : KvLage) (ausgleichInWochenbloecken faelltUnterAbs4 : Bool)
   /-- § 4 Abs 8 und 9: Viertagewoche. -/
   | viertage (betriebsrat betriebsvereinbarung schriftlich : Bool) (aufVierTage : Wertung) (bau : Bool)
   /-- § 4c: Dekadenarbeit auf Großbaustellen oder bei der Wildbach- und Lawinenverbauung. -/
@@ -181,7 +205,7 @@ inductive Modell where
   /-- § 5 Abs 1 und 2: Arbeitsbereitschaft. -/
   | arbeitsbereitschaft (kvLaesstZu bvLaesstZu kvErmaechtigtBv keinKvWirksam : Bool) (regelmaessigErheblich : Wertung)
   /-- § 5 Abs 3: Zulassung durch das Arbeitsinspektorat in Betrieben ohne Betriebsrat. -/
-  | arbeitsbereitschaftAmt (zugelassen betriebsrat keinKvWirksam : Bool) (regelmaessigErheblich : Wertung)
+  | arbeitsbereitschaftAmt (zugelassen betriebsrat keinKvWirksam : Bool) (regelmaessigErheblich nachtarbeitnehmer : Wertung)
   /-- § 5a: besondere Erholungsmöglichkeiten. -/
   | erholung (ueberwiegendBereitschaft erholungsmoeglichkeiten : Wertung) (kvErmaechtigtBv keineKvFaehigeKoerperschaft bvLaesstZu gutachten alleBedingungenFestgelegt : Bool)
   deriving DecidableEq, Repr
@@ -212,7 +236,17 @@ def durchrechnungZeitraum (wochen : Nat) (kv : KvLage) (ausgleichInWochenbloecke
   .und (.ofBool (kvOderBv kv && decide (0 < wochen)))
     (if wochen ≤ 52 then .ja else if wochen = 53 then .offen else .ofBool ausgleichInWochenbloecken)
 
-/-- Die höchste Normalarbeitszeit je Modell. Fehlt eine Voraussetzung, bleibt es bei `regel`; ist sie offen, ist das Ergebnis `none`.
+/-- § 4 Abs 1 Satz 2: Verlängerungen über Abs 1 hinaus bleiben unberührt: Von zwei Tagesgrenzen gilt die höhere.
+    @key p4/abs1/satz2 -/
+def mitWeiterer (kvGrenze weitere : Nat) : Nat := max kvGrenze weitere
+
+/-- § 4 Abs 1 Satz 1 mit Satz 2: Die höhere von zwei Tagesgrenzen (`mitWeiterer`): Lässt der Kollektivvertrag zehn Stunden zu,
+    gelten zehn statt neun. -/
+def tagesgrenzeMitKv (zehn : KvLage) : Nat := if kvOderBv zehn then mitWeiterer 10 9 else 9
+
+/-- Die höchste Normalarbeitszeit je Modell am Tag `tag`. Fehlt eine Voraussetzung, bleibt es bei `regel`; ist sie offen, oder liegt der
+    Tag vor dem 1. Jänner 2008, ist das Ergebnis `none`. Beim Handel ist ein Zeitraum unter vier Wochen nicht erfasst (`none`).
+    § 12a Abs 7: § 5 Abs 3 gilt nicht für Nachtarbeitnehmer.
     @key p4/abs1/satz1
     @key p4/abs2/satz1
     @key p4/abs2/satz2
@@ -237,7 +271,8 @@ def durchrechnungZeitraum (wochen : Nat) (kv : KvLage) (ausgleichInWochenbloecke
     @key p5a/abs1
     @key p5a/abs3
     @key p5a/abs4 -/
-def hoechstNormal : Modell → Option Grenze
+def hoechstNormal (tag : Datum) : Modell → Option Grenze
+  | m => if Datum.lt tag reform2008 then none else match m with
   | .standard => some regel
   | .kvZehn kv => some (if kvOderBv kv then ⟨10, some 40⟩ else regel)
   | .freizeitVerteilung r z =>
@@ -247,12 +282,17 @@ def hoechstNormal : Modell → Option Grenze
       | .offen => none
     else some regel
   | .artDesBetriebes zu erf => some (if zu && erf then ⟨9, some 40⟩ else regel)
-  | .einarbeiten w kv aus bau =>
-    some (if aus then (match einarbeitenTag w kv bau with | some t => ⟨t, none⟩ | none => regel) else regel)
-  | .handel w kv => some (if w ≤ 4 || kvOderBv kv then ⟨9, some 44⟩ else regel)
-  | .durchrechnung w kv block =>
-    match durchrechnungZeitraum w kv block with
-    | .ja => some ⟨9, some (durchrechnungWoche w)⟩
+  | .einarbeiten w kv aus bau zweck =>
+    if aus then match zweck with
+      | .ja => some (match einarbeitenTag w kv bau with | some t => ⟨t, none⟩ | none => regel)
+      | .nein => some regel
+      | .offen => none
+    else some regel
+  | .handel w kv zehn =>
+    if w < 4 then none else some (if w ≤ 4 || kvOderBv kv then ⟨tagesgrenzeMitKv zehn, some 44⟩ else regel)
+  | .durchrechnung w kv zehn block abs4 =>
+    if abs4 then some regel else match durchrechnungZeitraum w kv block with
+    | .ja => some ⟨tagesgrenzeMitKv zehn, some (durchrechnungWoche w)⟩
     | .nein => some regel
     | .offen => none
   | .viertage br bv schr vier bau =>
@@ -268,8 +308,8 @@ def hoechstNormal : Modell → Option Grenze
       | .nein => some regel
       | .offen => none
     else some regel
-  | .arbeitsbereitschaftAmt zu br kein bereit =>
-    if zu && !br && kein then match bereit with
+  | .arbeitsbereitschaftAmt zu br kein bereit nacht =>
+    if zu && !br && kein then match Wertung.und bereit (Nachtarbeit12a.paragraf5Abs3Anwendbar nacht) with
       | .ja => some ⟨12, some 60⟩
       | .nein => some regel
       | .offen => none
@@ -281,20 +321,19 @@ def hoechstNormal : Modell → Option Grenze
       | .offen => none
     else some regel
 
-/-- Welche Ebenen die Verlängerung zulassen oder vereinbaren können. § 4 Abs 2 Satz 1 nennt keine besondere Zulassung. -/
+/-- Welche Ebenen die Verlängerung zulassen oder vereinbaren können. `[]`: Die Bestimmung nennt keine (§ 4 Abs 2 Satz 1).
+    § 4 Abs 4 Satz 1 erlaubt vier Wochen unmittelbar; nur die Verlängerung des Zeitraums braucht den Kollektivvertrag. -/
 def ebenen : Modell → List Regelungsebene
-  | .standard | .freizeitVerteilung .. => [.gesetz]
-  | .kvZehn _ | .handel .. | .durchrechnung .. | .dekade .. => [.kollektivvertrag, .betriebsvereinbarung]
+  | .standard => [.gesetz]
+  | .freizeitVerteilung .. => []
+  | .handel w .. => if w ≤ 4 then [.gesetz] else [.kollektivvertrag, .betriebsvereinbarung]
+  | .kvZehn _ | .durchrechnung .. | .dekade .. => [.kollektivvertrag, .betriebsvereinbarung]
   | .einarbeiten w .. => if w ≤ 13 then [.gesetz] else [.kollektivvertrag, .betriebsvereinbarung]
   | .artDesBetriebes .. => [.betriebsvereinbarung, .arbeitsinspektorat]
   | .viertage br .. => if br then [.betriebsvereinbarung] else [.einzelvereinbarung]
   | .arbeitsbereitschaft .. => [.kollektivvertrag, .betriebsvereinbarung]
   | .arbeitsbereitschaftAmt .. => [.arbeitsinspektorat]
   | .erholung .. => [.kollektivvertrag, .betriebsvereinbarung]
-
-/-- § 4 Abs 1 Satz 2: Verlängerungen über Abs 1 hinaus bleiben unberührt: Von zwei Tagesgrenzen gilt die höhere.
-    @key p4/abs1/satz2 -/
-def mitWeiterer (kvGrenze weitere : Nat) : Nat := max kvGrenze weitere
 
 /-! ## Durchschnitte über Wochenlisten -/
 
@@ -339,11 +378,12 @@ def zeitausgleichTeilungOk (teile : List Nat) : Bool :=
   | [a, b] => decide (4 < a + b) && (decide (4 ≤ a) || decide (4 ≤ b))
   | _ => false
 
-/-- § 4 Abs 7 und § 6 Abs 1a: Ein übertragbares Zeitguthaben am Ende des Zeitraums ist keine Überstunde; übertragbar ist es bei
-    Gleitzeit nach der Vereinbarung, bei Abs 4 und 6, wenn der Kollektivvertrag es zulässt.
-    @key p4/abs7
+/-- § 6 Abs 1a: Wie viele Stunden eines Zeitguthabens am Ende des Zeitraums gelten nicht als Überstunden? Die übertragbaren (bei
+    Gleitzeit nach der Vereinbarung, bei § 4 Abs 4 und 6, wenn der Kollektivvertrag es zulässt, § 4 Abs 7). Über den Rest sagt der
+    Absatz nichts. Vor dem 1. September 2018 `none`.
     @key p6/abs1a -/
-def guthabenIstUeberstunde (guthaben uebertragbar : Nat) : Nat := guthaben - uebertragbar
+def guthabenKeineUeberstunde (tag : Datum) (guthaben uebertragbar : Nat) : Option Nat :=
+  if Datum.lt tag reformTag then none else some (min guthaben uebertragbar)
 
 /-! ## § 4a: tägliche Normalarbeitszeit bei Schichtarbeit -/
 
@@ -356,19 +396,24 @@ def guthabenIstUeberstunde (guthaben uebertragbar : Nat) : Nat := guthaben - ueb
     @key p4a/abs3/z2
     @key p4a/abs4/satz1
     @key p4a/abs4/z2/satz1 -/
-def schichtTag (nachParagraph4 : Nat) (durchlaufend wochenendeMitBv schichtwechsel : Bool) (kv : KvLage) (unbedenklich : Bool) :
-    Nat :=
-  if (durchlaufend && (wochenendeMitBv || schichtwechsel)) || (kvOderBv kv && unbedenklich) then 12 else max 9 nachParagraph4
+def schichtTag (tag : Datum) (nachParagraph4 : Nat) (durchlaufend wochenendeMitBv schichtwechsel : Bool) (kv : KvLage)
+    (unbedenklich : Bool) : Option Nat :=
+  if Datum.lt tag reform2008 then none
+  else some (if (durchlaufend && (wochenendeMitBv || schichtwechsel)) || (kvOderBv kv && unbedenklich) then 12
+    else max 9 nachParagraph4)
 
-/-- § 4a Abs 4 Z 1: In einzelnen Wochen bis 56 Stunden, wenn der Kollektivvertrag es zulässt; sonst 40.
+/-- § 4a Abs 4 Z 1: In einzelnen Wochen bis 56 Stunden, wenn der Kollektivvertrag es zulässt. Ohne ihn gibt es aus dieser Ziffer keine
+    Wochengrenze (`none`): Abs 1 begrenzt nur den Durchschnitt (`schichtDurchschnittOk`). Vor dem 1. Jänner 2008 ebenfalls `none`.
     @key p4a/abs4/z1 -/
-def schichtWochenHoechst (kv : KvLage) : Nat := if kvOderBv kv then 56 else 40
+def schichtWochenHoechst (tag : Datum) (kv : KvLage) : Option Nat :=
+  if Datum.lt tag reform2008 then none else if kvOderBv kv then some 56 else none
 
 /-- § 4a Abs 4 Z 2 Satz 2: Ein zweiter, einvernehmlich bestellter Arbeitsmediziner ist auf Verlangen des Betriebsrats, ohne Betriebsrat
-    auf Verlangen der Mehrheit der Betroffenen zu befassen.
+    auf Verlangen der Mehrheit der Betroffenen zu befassen (`verlangende` von `betroffene`). Vor dem 1. Jänner 2008 `none`.
     @key p4a/abs4/z2/satz2 -/
-def zweiterArzt (betriebsrat brVerlangt mehrheitVerlangt : Bool) : Bool :=
-  if betriebsrat then brVerlangt else mehrheitVerlangt
+def zweiterArzt (tag : Datum) (betriebsrat brVerlangt : Bool) (verlangende betroffene : Nat) : Option Bool :=
+  if Datum.lt tag reform2008 then none
+  else some (if betriebsrat then brVerlangt else decide (betroffene < 2 * verlangende))
 
 /-! ## § 4b: Gleitende Arbeitszeit -/
 
@@ -399,18 +444,24 @@ def gleitzeitLiegtVor (selbstBestimmt betriebsrat betriebsvereinbarung schriftli
   else .nein
 
 /-- § 4b Abs 4 Satz 1 und 2 (ab 1. September 2018): höchste tägliche Normalarbeitszeit in der Gleitzeit; vor dem Reformtag keine
-    Antwort.
+    Antwort. `aeltereBegrenztZehn`: Eine ältere Gleitzeitvereinbarung oder günstigere Regelung hält die Grenze bei zehn Stunden
+    (§ 32c Abs 10); ist das offen und das neue Recht erlaubte zwölf, ist das Ergebnis `none`.
     @key p4b/abs4/satz1
-    @key p4b/abs4/satz2 -/
-def gleitzeitTag (tag : Datum) (ganztaegigVerbrauch amWochenendeNichtAusgeschlossen : Bool) : Option Nat :=
+    @key p4b/abs4/satz2
+    @key p32c/abs10/satz1
+    @key p32c/abs10/satz2 -/
+def gleitzeitTag (tag : Datum) (ganztaegigVerbrauch amWochenendeNichtAusgeschlossen : Bool) (aeltereBegrenztZehn : Wertung) :
+    Option Nat :=
   if Datum.lt tag reformTag then none
-  else some (if ganztaegigVerbrauch && amWochenendeNichtAusgeschlossen then 12 else 10)
+  else if ganztaegigVerbrauch && amWochenendeNichtAusgeschlossen then
+    (match aeltereBegrenztZehn with | .ja => some 10 | .nein => some 12 | .offen => none)
+  else some 10
 
 /-- § 4b Abs 4 Satz 3: Die Wochenarbeitszeit darf in der Gleitzeitperiode im Schnitt 40 Stunden nur insoweit überschreiten, als
-    Übertragungsmöglichkeiten vorgesehen sind (`uebertragStunden` je Periode).
+    Übertragungsmöglichkeiten vorgesehen sind (`uebertragStunden` je Periode). Vor dem 1. September 2018 `none`.
     @key p4b/abs4/satz3 -/
-def gleitzeitSchnittOk (wochen : List Nat) (uebertragStunden : Nat) : Bool :=
-  decide (summe wochen ≤ 40 * wochen.length + uebertragStunden)
+def gleitzeitSchnittOk (tag : Datum) (wochen : List Nat) (uebertragStunden : Nat) : Option Bool :=
+  if Datum.lt tag reformTag then none else some (decide (summe wochen ≤ 40 * wochen.length + uebertragStunden))
 
 /-- § 4b Abs 5: Angeordnete Stunden über acht am Tag oder vierzig in der Woche sind Überstunden (ab 1. September 2018); `woche` sind die
     Tage mit den angeordneten Zeiten.
@@ -420,11 +471,13 @@ def gleitzeitUeberstunden (tag : Datum) (angeordnet : Arbeitszeit.Woche) : Optio
 
 /-! ## Sätze -/
 
-/-- Befund (§ 4b Abs 4): Zwölf Stunden verlangen beide Bedingungen; vor dem 1. September 2018 keine Antwort. -/
+/-- Befund (§ 4b Abs 4): Zwölf Stunden verlangen beide Bedingungen und keine ältere Begrenzung; vor dem 1. September 2018 keine
+    Antwort. -/
 theorem azg_gleitzeit_zwoelf_braucht_beides :
-    gleitzeitTag ⟨2026, 1, 1⟩ true true = some 12 ∧ gleitzeitTag ⟨2026, 1, 1⟩ true false = some 10 ∧
-    gleitzeitTag ⟨2026, 1, 1⟩ false true = some 10 ∧ gleitzeitTag ⟨2018, 9, 1⟩ false false = some 10 ∧
-    gleitzeitTag ⟨2018, 8, 31⟩ true true = none := by
+    gleitzeitTag ⟨2026, 1, 1⟩ true true .nein = some 12 ∧ gleitzeitTag ⟨2026, 1, 1⟩ true false .nein = some 10 ∧
+    gleitzeitTag ⟨2026, 1, 1⟩ false true .nein = some 10 ∧ gleitzeitTag ⟨2018, 9, 1⟩ false false .nein = some 10 ∧
+    gleitzeitTag ⟨2018, 8, 31⟩ true true .nein = none ∧ gleitzeitTag ⟨2026, 1, 1⟩ true true .ja = some 10 ∧
+    gleitzeitTag ⟨2026, 1, 1⟩ true true .offen = none ∧ gleitzeitTag ⟨2026, 1, 1⟩ false true .offen = some 10 := by
   decide
 
 /-- Befund (§ 4b Abs 5): Angeordnete Stunden über acht am Tag oder 40 in der Woche sind Überstunden. -/
@@ -438,51 +491,76 @@ theorem azg_gleitzeit_angeordnet :
 /-- Befund (§ 4 Abs 8, 9): Mit Betriebsrat braucht die Viertagewoche die Betriebsvereinbarung, ohne ihn die schriftliche Vereinbarung;
     für Baubetriebe gibt es sie nicht. -/
 theorem azg_viertagewoche :
-    hoechstNormal (.viertage false false true .ja false) = some ⟨10, some 40⟩ ∧
-    hoechstNormal (.viertage false true false .ja false) = some regel ∧
-    hoechstNormal (.viertage true true false .ja false) = some ⟨10, some 40⟩ ∧
-    hoechstNormal (.viertage true false true .ja false) = some regel ∧
-    hoechstNormal (.viertage false false true .ja true) = some regel ∧
-    hoechstNormal (.viertage false false true .nein false) = some regel ∧
-    hoechstNormal (.viertage false false true .offen false) = none ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.viertage false false true .ja false) = some ⟨10, some 40⟩ ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.viertage false true false .ja false) = some regel ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.viertage true true false .ja false) = some ⟨10, some 40⟩ ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.viertage true false true .ja false) = some regel ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.viertage false false true .ja true) = some regel ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.viertage false false true .nein false) = some regel ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.viertage false false true .offen false) = none ∧
     ebenen (.viertage false false true .ja false) = [.einzelvereinbarung] := by
   decide
 
 /-- Befund: Ohne die Voraussetzungen bleibt es bei acht Stunden am Tag und vierzig in der Woche. -/
 theorem azg_ohne_voraussetzung_acht_vierzig :
-    hoechstNormal (.kvZehn ⟨false, true, false, false⟩) = some regel ∧
-    hoechstNormal (.freizeitVerteilung .ja false) = some regel ∧
-    hoechstNormal (.artDesBetriebes true false) = some regel ∧
-    hoechstNormal (.einarbeiten 14 ⟨false, false, false, false⟩ true false) = some regel ∧
-    hoechstNormal (.einarbeiten 13 ⟨false, false, false, false⟩ false false) = some regel ∧
-    hoechstNormal (.handel 5 ⟨false, false, false, false⟩) = some regel ∧
-    hoechstNormal (.dekade ⟨true, false, false, false⟩ false) = some regel ∧
-    hoechstNormal (.arbeitsbereitschaft false true false false .ja) = some regel ∧
-    hoechstNormal (.arbeitsbereitschaftAmt true true true .ja) = some regel ∧
-    hoechstNormal (.erholung .ja .ja false false true true true) = some regel := by
+    hoechstNormal ⟨2026, 1, 1⟩ (.kvZehn ⟨false, true, false, false⟩) = some regel ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.freizeitVerteilung .ja false) = some regel ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.artDesBetriebes true false) = some regel ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.einarbeiten 14 ⟨false, false, false, false⟩ true false .ja) = some regel ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.einarbeiten 13 ⟨false, false, false, false⟩ false false .ja) = some regel ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.einarbeiten 13 ⟨true, false, false, false⟩ true false .nein) = some regel ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.einarbeiten 13 ⟨true, false, false, false⟩ true false .offen) = none ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.handel 5 ⟨false, false, false, false⟩ ⟨true, false, false, false⟩) = some regel ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.durchrechnung 8 ⟨true, false, false, false⟩ ⟨true, false, false, false⟩ false true) = some regel ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.dekade ⟨true, false, false, false⟩ false) = some regel ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.arbeitsbereitschaft false true false false .ja) = some regel ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.arbeitsbereitschaftAmt true true true .ja .nein) = some regel ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.erholung .ja .ja false false true true true) = some regel := by
+  decide
+
+/-- Befund (§ 12a Abs 7): Für Nachtarbeitnehmer gibt es die Verlängerung durch das Arbeitsinspektorat nach § 5 Abs 3 nicht. -/
+theorem azg_amt_nachtarbeit :
+    hoechstNormal ⟨2026, 1, 1⟩ (.arbeitsbereitschaftAmt true false true .ja .nein) = some ⟨12, some 60⟩ ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.arbeitsbereitschaftAmt true false true .ja .ja) = some regel ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.arbeitsbereitschaftAmt true false true .ja .offen) = none ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.arbeitsbereitschaftAmt true false true .nein .offen) = some regel := by
+  decide
+
+/-- Befund (§ 4 Abs 1): Lässt der Kollektivvertrag zehn Stunden zu, gelten sie auch im Handel und bei Durchrechnung. -/
+theorem azg_kv_zehn_bei_handel_und_durchrechnung :
+    hoechstNormal ⟨2026, 1, 1⟩ (.handel 4 ⟨false, false, false, false⟩ ⟨true, false, false, false⟩) = some ⟨10, some 44⟩ ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.durchrechnung 8 ⟨true, false, false, false⟩ ⟨true, false, false, false⟩ false false) = some ⟨10, some 50⟩ ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.handel 3 ⟨true, false, false, false⟩ ⟨true, false, false, false⟩) = none := by
+  decide
+
+/-- Stichtag: Vor dem 1. Jänner 2008 antwortet die Tabelle nicht. -/
+theorem azg_normalzeit_stichtag :
+    hoechstNormal ⟨2007, 12, 31⟩ .standard = none ∧ hoechstNormal ⟨2008, 1, 1⟩ .standard = some regel ∧
+    schichtTag ⟨2007, 12, 31⟩ 9 true true true ⟨false, false, false, false⟩ false = none ∧ schichtTag ⟨2008, 1, 1⟩ 9 true true true ⟨false, false, false, false⟩ false = some 12 ∧
+    schichtWochenHoechst ⟨2007, 12, 31⟩ ⟨true, false, false, false⟩ = none ∧ schichtWochenHoechst ⟨2008, 1, 1⟩ ⟨true, false, false, false⟩ = some 56 ∧
+    zweiterArzt ⟨2007, 12, 31⟩ true true 0 0 = none ∧ zweiterArzt ⟨2008, 1, 1⟩ true true 0 0 = some true := by
   decide
 
 /-- Beispiele zur Tabelle der §§ 4 bis 5a, je Modell die zulässigen Höchstwerte. -/
 theorem azg_tabelle_beispiele :
-    hoechstNormal (.kvZehn ⟨true, false, false, false⟩) = some ⟨10, some 40⟩ ∧
-    hoechstNormal (.freizeitVerteilung .ja true) = some ⟨9, some 40⟩ ∧
-    hoechstNormal (.artDesBetriebes true true) = some ⟨9, some 40⟩ ∧
-    hoechstNormal (.einarbeiten 13 ⟨false, false, false, false⟩ true false) = some ⟨10, none⟩ ∧
-    hoechstNormal (.einarbeiten 14 ⟨true, false, false, false⟩ true false) = some ⟨9, none⟩ ∧
-    hoechstNormal (.einarbeiten 14 ⟨true, false, false, false⟩ true true) = some ⟨10, none⟩ ∧
-    hoechstNormal (.handel 4 ⟨false, false, false, false⟩) = some ⟨9, some 44⟩ ∧
-    hoechstNormal (.durchrechnung 8 ⟨true, false, false, false⟩ false) = some ⟨9, some 50⟩ ∧
-    hoechstNormal (.durchrechnung 9 ⟨true, false, false, false⟩ false) = some ⟨9, some 48⟩ ∧
-    hoechstNormal (.durchrechnung 52 ⟨true, false, false, false⟩ false) = some ⟨9, some 48⟩ ∧
-    hoechstNormal (.durchrechnung 53 ⟨true, false, false, false⟩ true) = none ∧
-    hoechstNormal (.durchrechnung 54 ⟨true, false, false, false⟩ false) = some regel ∧
-    hoechstNormal (.durchrechnung 54 ⟨true, false, false, false⟩ true) = some ⟨9, some 48⟩ ∧
-    hoechstNormal (.dekade ⟨true, false, false, false⟩ true) = some ⟨9, none⟩ ∧
-    hoechstNormal (.arbeitsbereitschaft false true true false .ja) = some ⟨12, some 60⟩ ∧
-    hoechstNormal (.arbeitsbereitschaft false true false true .ja) = some ⟨12, some 60⟩ ∧
-    hoechstNormal (.arbeitsbereitschaftAmt true false true .ja) = some ⟨12, some 60⟩ ∧
-    hoechstNormal (.erholung .ja .ja true false true true true) = some ⟨24, some 72⟩ ∧
-    hoechstNormal (.erholung .ja .offen true false true true true) = none := by
+    hoechstNormal ⟨2026, 1, 1⟩ (.kvZehn ⟨true, false, false, false⟩) = some ⟨10, some 40⟩ ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.freizeitVerteilung .ja true) = some ⟨9, some 40⟩ ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.artDesBetriebes true true) = some ⟨9, some 40⟩ ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.einarbeiten 13 ⟨false, false, false, false⟩ true false .ja) = some ⟨10, none⟩ ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.einarbeiten 14 ⟨true, false, false, false⟩ true false .ja) = some ⟨9, none⟩ ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.einarbeiten 14 ⟨true, false, false, false⟩ true true .ja) = some ⟨10, none⟩ ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.handel 4 ⟨false, false, false, false⟩ ⟨false, false, false, false⟩) = some ⟨9, some 44⟩ ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.durchrechnung 8 ⟨true, false, false, false⟩ ⟨false, false, false, false⟩ false false) = some ⟨9, some 50⟩ ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.durchrechnung 9 ⟨true, false, false, false⟩ ⟨false, false, false, false⟩ false false) = some ⟨9, some 48⟩ ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.durchrechnung 52 ⟨true, false, false, false⟩ ⟨false, false, false, false⟩ false false) = some ⟨9, some 48⟩ ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.durchrechnung 53 ⟨true, false, false, false⟩ ⟨false, false, false, false⟩ true false) = none ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.durchrechnung 54 ⟨true, false, false, false⟩ ⟨false, false, false, false⟩ false false) = some regel ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.durchrechnung 54 ⟨true, false, false, false⟩ ⟨false, false, false, false⟩ true false) = some ⟨9, some 48⟩ ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.dekade ⟨true, false, false, false⟩ true) = some ⟨9, none⟩ ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.arbeitsbereitschaft false true true false .ja) = some ⟨12, some 60⟩ ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.arbeitsbereitschaft false true false true .ja) = some ⟨12, some 60⟩ ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.erholung .ja .ja true false true true true) = some ⟨24, some 72⟩ ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.erholung .ja .offen true false true true true) = none := by
   decide
 
 /-- Beispiele zu den Durchschnitten, beidseitig an der Grenze. -/
@@ -497,23 +575,25 @@ theorem azg_durchschnitt_beispiele :
     zeitausgleichTeilungOk [8] = true ∧ zeitausgleichTeilungOk [4, 1] = true ∧ zeitausgleichTeilungOk [2, 2] = false ∧
     zeitausgleichTeilungOk [3, 3] = false ∧ zeitausgleichTeilungOk [1, 4] = true ∧ zeitausgleichTeilungOk [2, 2, 2] = false ∧
     zeitausgleichTeilungOk [] = false ∧
-    guthabenIstUeberstunde 10 10 = 0 ∧ guthabenIstUeberstunde 10 6 = 4 ∧
+    guthabenKeineUeberstunde ⟨2026, 1, 1⟩ 10 10 = some 10 ∧ guthabenKeineUeberstunde ⟨2026, 1, 1⟩ 10 6 = some 6 ∧
+    guthabenKeineUeberstunde ⟨2026, 1, 1⟩ 6 10 = some 6 ∧ guthabenKeineUeberstunde ⟨2018, 8, 31⟩ 10 6 = none ∧
+    guthabenKeineUeberstunde ⟨2018, 9, 1⟩ 10 6 = some 6 ∧
     mitWeiterer 10 12 = 12 ∧ mitWeiterer 10 9 = 10 := by
   decide
 
 /-- Beispiele zu § 4a: neun Stunden in der Schicht, zwölf am Wochenende (mit Betriebsvereinbarung) oder beim Schichtwechsel der
     durchlaufenden Schichtarbeit, oder mit Kollektivvertrag und ärztlicher Unbedenklichkeit; 56 Stunden nur mit Kollektivvertrag. -/
 theorem azg_schicht_beispiele :
-    schichtTag 9 false true true ⟨false, false, false, false⟩ true = 9 ∧
-    schichtTag 9 true true false ⟨false, false, false, false⟩ false = 12 ∧
-    schichtTag 9 true false true ⟨false, false, false, false⟩ false = 12 ∧
-    schichtTag 9 true false false ⟨false, false, false, false⟩ false = 9 ∧
-    schichtTag 9 false false false ⟨true, false, false, false⟩ true = 12 ∧
-    schichtTag 9 false false false ⟨true, false, false, false⟩ false = 9 ∧
-    schichtTag 10 false false false ⟨false, false, false, false⟩ false = 10 ∧
-    schichtWochenHoechst ⟨true, false, false, false⟩ = 56 ∧ schichtWochenHoechst ⟨false, false, false, false⟩ = 40 ∧
-    zweiterArzt true true false = true ∧ zweiterArzt true false true = false ∧
-    zweiterArzt false false true = true ∧ zweiterArzt false true false = false := by
+    schichtTag ⟨2026, 1, 1⟩ 9 false true true ⟨false, false, false, false⟩ true = some 9 ∧
+    schichtTag ⟨2026, 1, 1⟩ 9 true true false ⟨false, false, false, false⟩ false = some 12 ∧
+    schichtTag ⟨2026, 1, 1⟩ 9 true false true ⟨false, false, false, false⟩ false = some 12 ∧
+    schichtTag ⟨2026, 1, 1⟩ 9 true false false ⟨false, false, false, false⟩ false = some 9 ∧
+    schichtTag ⟨2026, 1, 1⟩ 9 false false false ⟨true, false, false, false⟩ true = some 12 ∧
+    schichtTag ⟨2026, 1, 1⟩ 9 false false false ⟨true, false, false, false⟩ false = some 9 ∧
+    schichtTag ⟨2026, 1, 1⟩ 10 false false false ⟨false, false, false, false⟩ false = some 10 ∧
+    schichtWochenHoechst ⟨2026, 1, 1⟩ ⟨true, false, false, false⟩ = some 56 ∧ schichtWochenHoechst ⟨2026, 1, 1⟩ ⟨false, false, false, false⟩ = none ∧
+    zweiterArzt ⟨2026, 1, 1⟩ true true 0 10 = some true ∧ zweiterArzt ⟨2026, 1, 1⟩ true false 10 10 = some false ∧
+    zweiterArzt ⟨2026, 1, 1⟩ false false 6 10 = some true ∧ zweiterArzt ⟨2026, 1, 1⟩ false true 5 10 = some false := by
   decide
 
 /-- Beispiele zu § 4b Abs 1 bis 3 und 4 Satz 3. -/
@@ -526,18 +606,20 @@ theorem azg_gleitzeit_beispiele :
     gleitzeitLiegtVor true false false true ⟨true, false, true, true⟩ = .offen ∧
     gleitzeitLiegtVor true false false true ⟨true, true, false, true⟩ = .offen ∧
     gleitzeitLiegtVor true false false true ⟨true, true, true, false⟩ = .offen ∧
-    gleitzeitSchnittOk [50, 40, 40, 40] 10 = true ∧ gleitzeitSchnittOk [50, 41, 40, 40] 10 = false ∧
-    gleitzeitSchnittOk [40, 40, 40, 40] 0 = true ∧ gleitzeitSchnittOk [40, 40, 40, 41] 0 = false := by
+    gleitzeitSchnittOk ⟨2026, 1, 1⟩ [50, 40, 40, 40] 10 = some true ∧ gleitzeitSchnittOk ⟨2026, 1, 1⟩ [50, 41, 40, 40] 10 = some false ∧
+    gleitzeitSchnittOk ⟨2026, 1, 1⟩ [40, 40, 40, 40] 0 = some true ∧ gleitzeitSchnittOk ⟨2026, 1, 1⟩ [40, 40, 40, 41] 0 = some false ∧
+    gleitzeitSchnittOk ⟨2018, 8, 31⟩ [40] 0 = none ∧
+    gleitzeitSchnittOk ⟨2018, 9, 1⟩ [40] 0 = some true := by
   decide
 
 /-- § 3 Abs 1 ist die Regel; wo ein Modell an einem `nein` scheitert, bleibt es bei acht und vierzig Stunden. -/
 theorem azg_regel_bleibt :
-    regel = ⟨8, some 40⟩ ∧ hoechstNormal .standard = some ⟨8, some 40⟩ ∧
-    hoechstNormal (.freizeitVerteilung .nein true) = some ⟨8, some 40⟩ ∧
-    hoechstNormal (.durchrechnung 8 ⟨false, false, false, false⟩ false) = some ⟨8, some 40⟩ ∧
-    hoechstNormal (.arbeitsbereitschaft true false false false .nein) = some ⟨8, some 40⟩ ∧
-    hoechstNormal (.arbeitsbereitschaftAmt true false true .nein) = some ⟨8, some 40⟩ ∧
-    hoechstNormal (.erholung .ja .nein true false true true true) = some ⟨8, some 40⟩ ∧
+    regel = ⟨8, some 40⟩ ∧ hoechstNormal ⟨2026, 1, 1⟩ .standard = some ⟨8, some 40⟩ ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.freizeitVerteilung .nein true) = some ⟨8, some 40⟩ ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.durchrechnung 8 ⟨false, false, false, false⟩ ⟨false, false, false, false⟩ false false) = some ⟨8, some 40⟩ ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.arbeitsbereitschaft true false false false .nein) = some ⟨8, some 40⟩ ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.arbeitsbereitschaftAmt true false true .nein .nein) = some ⟨8, some 40⟩ ∧
+    hoechstNormal ⟨2026, 1, 1⟩ (.erholung .ja .nein true false true true true) = some ⟨8, some 40⟩ ∧
     durchrechnungZeitraum 1 ⟨true, false, false, false⟩ false = .ja ∧ durchrechnungZeitraum 0 ⟨true, false, false, false⟩ false = .nein ∧
     durchrechnungZeitraum 8 ⟨false, false, false, false⟩ false = .nein := by
   decide
@@ -545,8 +627,10 @@ theorem azg_regel_bleibt :
 /-- Welche Ebene je Modell entscheidet. -/
 theorem azg_ebenen_beispiele :
     ebenen (.kvZehn ⟨true, false, false, false⟩) = [.kollektivvertrag, .betriebsvereinbarung] ∧
-    ebenen (.einarbeiten 13 ⟨true, false, false, false⟩ true false) = [.gesetz] ∧
-    ebenen (.einarbeiten 14 ⟨true, false, false, false⟩ true false) = [.kollektivvertrag, .betriebsvereinbarung] ∧
+    ebenen (.freizeitVerteilung .ja true) = [] ∧
+    ebenen (.handel 4 ⟨false, false, false, false⟩ ⟨false, false, false, false⟩) = [.gesetz] ∧ ebenen (.handel 5 ⟨true, false, false, false⟩ ⟨false, false, false, false⟩) = [.kollektivvertrag, .betriebsvereinbarung] ∧
+    ebenen (.einarbeiten 13 ⟨true, false, false, false⟩ true false .ja) = [.gesetz] ∧
+    ebenen (.einarbeiten 14 ⟨true, false, false, false⟩ true false .ja) = [.kollektivvertrag, .betriebsvereinbarung] ∧
     ebenen (.artDesBetriebes true true) = [.betriebsvereinbarung, .arbeitsinspektorat] ∧
     ebenen (.arbeitsbereitschaft true false false false .ja) = [.kollektivvertrag, .betriebsvereinbarung] ∧
     ebenen (.erholung .ja .ja true false true true true) = [.kollektivvertrag, .betriebsvereinbarung] := by
@@ -555,7 +639,7 @@ theorem azg_ebenen_beispiele :
 /-- Grenzen: vier Stunden sind nicht mehr als vier; neun Stunden in der Schicht auch bei kürzerer Zeit nach § 4; die neunte Stunde ist
     bei angeordneter Gleitzeit eine Überstunde, ab dem 1. September 2018. -/
 theorem azg_normalzeit_grenzen :
-    zeitausgleichTeilungOk [4, 0] = false ∧ schichtTag 8 false false false ⟨false, false, false, false⟩ false = 9 ∧
+    zeitausgleichTeilungOk [4, 0] = false ∧ schichtTag ⟨2026, 1, 1⟩ 8 false false false ⟨false, false, false, false⟩ false = some 9 ∧
     gleitzeitUeberstunden ⟨2026, 1, 1⟩ [9] = some 1 ∧ gleitzeitUeberstunden ⟨2018, 9, 1⟩ [9] = some 1 ∧
     gleitzeitUeberstunden ⟨2018, 8, 31⟩ [9] = none := by
   decide

@@ -54,7 +54,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 27. Dezember 2026. Justiz, Norm ‚AZG §1‘: 22 Treffer (alle gelesen); ‚AZG §1a‘: 0 Treffer; ‚AZG §2‘: 22 Treffer
 (10 gelesen). VwGH, Norm ‚AZG §1 Abs2 Z8‘: 27 Treffer (10 gelesen), ‚AZG §1 Abs2 Z7‘: 0 Treffer, ‚AZG §2‘: 39 Treffer (10 gelesen).
-VfGH, ‚AZG §1‘: 0 Treffer (Langform nicht gesucht).
+VfGH, ‚AZG §1‘: 0 Treffer (Langform nicht gesucht). Dazu aus den Entscheidungstexten: OLG Innsbruck 15 Ra 28/25t.
 
 * **RS0051249** (`ECLI:AT:OGH0002:1992:RS0051249`, 1992): »Der öffentlich - rechtlichen Kontroverse um den Begriff der
   Gebietskörperschaft kommt für die den privatrechtlichen Bereich betreffende Frage des Regelungsbereiches arbeitszeitrechtlicher
@@ -65,7 +65,12 @@ VfGH, ‚AZG §1‘: 0 Treffer (Langform nicht gesucht).
 * **RS0116255** (`ECLI:AT:OGH0002:2002:RS0116255`, 2002): »Die Ausnahmebestimmung des § 1 Abs 2 Z 6 AZG gilt nicht für den Abschnitt
   6a des AZG.« (Die §§ 19b bis 19g folgen in Paket 3.)
 * **RS0051284** (`ECLI:AT:OGH0002:1975:RS0051284`, zur alten Z 8): »Leitender Angestellter auch dann, wenn er an Weisungen der
-  Geschäftsleitung gebunden war, weil es eine völlige Entscheidungsfreiheit im Rahmen eines Arbeitsverhältnisses gar nicht geben kann.«
+  Geschäftsleitung gebunden war, weil es eine völlige Entscheidungsfreiheit im Rahmen eines Arbeitsverhältnisses gar nicht geben kann.
+  Die Weisungen dürfen aber nicht so weit gehen, dass damit praktisch die Entscheidungsbefugnis auf das bei sonstigen Arbeitnehmern
+  übliche Maß eingeschränkt würde.« Die Entscheidungskette reicht bis 2024.
+* OLG Innsbruck 29. Oktober 2025, 15 Ra 28/25t (`ECLI:AT:OLG0819:2025:0150RA00028.25T.1029.000`, zu Z 8 in der geltenden Fassung):
+  Das Gericht sagt, das AZG fasse den Begriff des leitenden Angestellten weiter als das ArbVG; die Einordnung nach Z 8 prüfte es nicht
+  nach, weil die Rechtsrüge dazu nichts ausführte.
 * **RS0051309** (`ECLI:AT:OGH0002:1992:RS0051309`, zur alten Z 8): »Führungsaufgaben liegen nicht nur dann vor, wenn einem Angestellten
   Vorgesetztenfunktion zukommt, sondern auch, wenn ihn Entscheidungen auf kaufmännischem oder technischem Gebiet obliegen.«
 * **RS0051261** (`ECLI:AT:OGH0002:1992:RS0051261`, zur alten Z 8): »Auch bezüglich eines von der Geltung des AZG ausgenommenen
@@ -98,11 +103,15 @@ VfGH, ‚AZG §1‘: 0 Treffer (Langform nicht gesucht).
   die ‚sonstigen‘ sie brauchen.
 * Z 7: ‚im gemeinsamen Haushalt lebende Ehegattin oder Ehegatte, eingetragene Partnerin oder Partner‘. Ob der gemeinsame Haushalt
   auch für die eingetragene Partnerschaft verlangt ist, lässt der Satz offen; lebt sie getrennt, ist das Ergebnis `offen`.
+* Z 6 gilt nur, ‚soweit sie nicht unter Z. 1 fallen‘. Das Modell wendet Z 6 nicht an, wenn ein Arbeitsverhältnis zu einer Einrichtung
+  der Z 1 vorliegt, auch wenn die Gegenausnahme der Z 1 das AZG gelten lässt. Gelesen werden kann der Halbsatz auch so, dass nur die von
+  Z 1 ausgenommenen Personen nicht unter Z 6 fallen.
 * Z 5 lit b sublit aa nennt Häuser ‚soweit‘ im Eigentum des Hauseigentümers: Bei nur teilweise eigenen Häusern ist das Ergebnis `offen`.
 
 ## Befunde
 
-* **Unter 18 gilt das Gesetz nicht (`azg_unter_18_nie`):** Dann gilt das Kinder- und Jugendlichen-Beschäftigungsgesetz.
+* **Unter 18 gilt das Gesetz nicht (`azg_unter_18_nie`):** Ob das Kinder- und Jugendlichen-Beschäftigungsgesetz gilt, hängt von dessen
+  eigenem Geltungsbereich ab.
 * **Eine zutreffende Ausnahme genügt (`azg_ausnahme_schliesst_aus`).**
 * **Leitende Angestellte brauchen beides (`azg_z8_braucht_beides`):** Entscheidungsbefugnis und eine Arbeitszeit, die nicht gemessen
   oder nicht im Voraus festgelegt wird oder selbst bestimmbar ist. Wer nur den Titel trägt, ist nicht ausgenommen.
@@ -209,7 +218,7 @@ def arbeitszeitFrei (aufGrundDerMerkmale nichtGemessen selbstFestlegbar : Wertun
   .und aufGrundDerMerkmale (.oder nichtGemessen selbstFestlegbar)
 
 /-- Trifft die Ausnahme am Tag `tag` zu? Z 6 stellt ‚Lehr- oder Erziehungskraft‘ an ‚Unterrichts- oder Erziehungsanstalten‘ alternativ
-    (RS0129760); die Einschränkung ‚soweit sie nicht unter Z. 1 fallen‘ ordnet nur den Vorrang.
+    (RS0129760); die Einschränkung ‚soweit sie nicht unter Z. 1 fallen‘ setzt `azgGilt` um.
     @key p1/abs2/satz1
     @key p1/abs2/z1
     @key p1/abs2/z2
@@ -245,11 +254,25 @@ def paragraf19Bleibt : Ausnahme → Bool
   | .z5Hausbesorger | .z5Hausbetreuung _ => true
   | _ => false
 
-/-- § 1 Abs 1 und 2: Gilt das AZG? Ab dem vollendeten 18. Lebensjahr, außer eine der genannten Ausnahmen trifft zu.
-    @key p1/abs1 -/
+/-- § 1 Abs 2 Z 1: Steht die Person in einem Arbeitsverhältnis zu einer Einrichtung der Z 1? Eine Stiftung, ein Fonds oder eine Anstalt
+    zählt nur, wenn Organe einer Gebietskörperschaft oder von ihnen Bestellte sie verwalten. -/
+def unterZ1 : Ausnahme → Bool
+  | .z1 (.stiftungFondsAnstalt false) _ _ => false
+  | .z1 .. => true
+  | _ => false
+
+/-- § 1 Abs 2 Z 6: Die Ausnahme gilt nur, ‚soweit sie nicht unter Z. 1 fallen‘: Neben einer Einrichtung der Z 1 entscheidet allein Z 1
+    mit ihrer Gegenausnahme. -/
+def wirksameAusnahmen (ausnahmen : List Ausnahme) : List Ausnahme :=
+  if ausnahmen.any unterZ1 then ausnahmen.filter (fun a => match a with | .z6 .. => false | _ => true) else ausnahmen
+
+/-- § 1 Abs 1 und 2: Gilt das AZG? Ab dem vollendeten 18. Lebensjahr, außer eine der genannten Ausnahmen trifft zu; Z 6 neben Z 1
+    wird nicht angewendet.
+    @key p1/abs1
+    @key p1/abs2/z6 -/
 def azgGilt (tag : Datum) (alter : Nat) (ausnahmen : List Ausnahme) : Wertung :=
   .und (.ofBool (decide (18 ≤ alter)))
-    (ausnahmen.foldl (fun w a => .und w (.nicht (trifftZu tag a))) .ja)
+    ((wirksameAusnahmen ausnahmen).foldl (fun w a => .und w (.nicht (trifftZu tag a))) .ja)
 
 /-! ## § 1a: Regelungsebenen -/
 
@@ -347,10 +370,11 @@ def plus : Arbeitszeit.Woche → Arbeitszeit.Woche → Arbeitszeit.Woche
 def gesamtWoche (b : List Beschaeftigung) : Arbeitszeit.Woche :=
   (b.filter (fun x => decide (x.art = .arbeitsverhaeltnis))).foldl (fun w x => plus w x.woche) []
 
-/-- § 2 Abs 2 Satz 2 mit § 9 Abs 1: Verstöße der Summe gegen die Höchstgrenzen von 12 Stunden täglich und 60 wöchentlich. Ob auch der
-    Durchschnitt des § 9 Abs 4 über alle Arbeitsverhältnisse zu rechnen ist, ist nicht entschieden. -/
-def zusammenVerstoesse (b : List Beschaeftigung) : List Arbeitszeit.Verstoss :=
-  Arbeitszeit.hoechstgrenzenVerstoesse (gesamtWoche b)
+/-- § 2 Abs 2 Satz 2 mit § 9 Abs 1: Verstöße der Summe gegen die Höchstgrenzen von 12 Stunden täglich und 60 wöchentlich. Die
+    Höchstgrenzen gelten so ab dem 1. September 2018 (§ 34 Abs 37); vor diesem Tag keine Antwort (`none`). Ob auch der Durchschnitt des
+    § 9 Abs 4 über alle Arbeitsverhältnisse zu rechnen ist, ist nicht entschieden. -/
+def zusammenVerstoesse (tag : Datum) (b : List Beschaeftigung) : Option (List Arbeitszeit.Verstoss) :=
+  if Datum.lt tag reformTag then none else some (Arbeitszeit.hoechstgrenzenVerstoesse (gesamtWoche b))
 
 /-! ## Sätze -/
 
@@ -414,12 +438,28 @@ theorem azg_paragraf_1a :
 
 /-- Befund (§ 2 Abs 2 Satz 2): Zwei Arbeitsverhältnisse werden tageweise addiert; ein freier Dienstvertrag daneben zählt nicht. -/
 theorem azg_zwei_jobs :
-    zusammenVerstoesse [⟨.arbeitsverhaeltnis, [8, 8, 8, 8, 8, 0, 0]⟩, ⟨.arbeitsverhaeltnis, [5, 0, 0, 0, 0, 0, 0]⟩]
-      = [.tagesarbeitszeit] ∧
-    zusammenVerstoesse [⟨.arbeitsverhaeltnis, [8, 8, 8, 8, 8, 0, 0]⟩, ⟨.freierDienstvertrag, [5, 0, 0, 0, 0, 0, 0]⟩] = [] ∧
-    zusammenVerstoesse [⟨.arbeitsverhaeltnis, [10, 10, 10, 10, 10, 0, 0]⟩, ⟨.arbeitsverhaeltnis, [0, 0, 0, 0, 0, 10, 1]⟩]
-      = [.wochenarbeitszeit] ∧
-    zusammenVerstoesse [⟨.arbeitsverhaeltnis, [10, 10, 10, 10, 10, 0, 0]⟩, ⟨.arbeitsverhaeltnis, [0, 0, 0, 0, 0, 10, 0]⟩] = [] := by
+    zusammenVerstoesse ⟨2026, 1, 1⟩ [⟨.arbeitsverhaeltnis, [8, 8, 8, 8, 8, 0, 0]⟩, ⟨.arbeitsverhaeltnis, [5, 0, 0, 0, 0, 0, 0]⟩]
+      = some [.tagesarbeitszeit] ∧
+    zusammenVerstoesse ⟨2026, 1, 1⟩ [⟨.arbeitsverhaeltnis, [8, 8, 8, 8, 8, 0, 0]⟩, ⟨.freierDienstvertrag, [5, 0, 0, 0, 0, 0, 0]⟩]
+      = some [] ∧
+    zusammenVerstoesse ⟨2026, 1, 1⟩ [⟨.arbeitsverhaeltnis, [10, 10, 10, 10, 10, 0, 0]⟩, ⟨.arbeitsverhaeltnis, [0, 0, 0, 0, 0, 10, 1]⟩]
+      = some [.wochenarbeitszeit] ∧
+    zusammenVerstoesse ⟨2026, 1, 1⟩ [⟨.arbeitsverhaeltnis, [10, 10, 10, 10, 10, 0, 0]⟩, ⟨.arbeitsverhaeltnis, [0, 0, 0, 0, 0, 10, 0]⟩]
+      = some [] ∧
+    zusammenVerstoesse ⟨2018, 9, 1⟩ [⟨.arbeitsverhaeltnis, [13]⟩] = some [.tagesarbeitszeit] ∧
+    zusammenVerstoesse ⟨2018, 8, 31⟩ [⟨.arbeitsverhaeltnis, [13]⟩] = none := by
+  decide
+
+/-- Befund (§ 1 Abs 2 Z 6 neben Z 1): Wer in einem Arbeitsverhältnis zu einer Gemeinde mit Kollektivvertrag und außerhalb der
+    Hoheitsverwaltung lehrt, ist nicht nach Z 6 ausgenommen; ohne Z 1 schon. Eine Anstalt ohne Verwaltung durch die Gebietskörperschaft
+    fällt nicht unter Z 1. -/
+theorem azg_z6_neben_z1 :
+    azgGilt ⟨2026, 1, 1⟩ 30 [.z1 .gebietskoerperschaft false true, .z6 .ja .ja] = .ja ∧
+    azgGilt ⟨2026, 1, 1⟩ 30 [.z6 .ja .ja, .z1 .gebietskoerperschaft false true] = .ja ∧
+    azgGilt ⟨2026, 1, 1⟩ 30 [.z6 .ja .ja] = .nein ∧
+    azgGilt ⟨2026, 1, 1⟩ 30 [.z1 .gebietskoerperschaft false false, .z6 .ja .ja] = .nein ∧
+    azgGilt ⟨2026, 1, 1⟩ 30 [.z1 (.stiftungFondsAnstalt false) false false, .z6 .ja .ja] = .nein ∧
+    unterZ1 (.z1 (.stiftungFondsAnstalt true) false false) = true ∧ unterZ1 .z9Heimarbeit = false := by
   decide
 
 /-- Befund (§ 2 Abs 2 Satz 1): Der Ort der Arbeit ändert an der Arbeitszeit nichts. -/

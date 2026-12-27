@@ -321,6 +321,32 @@
       "dateien": [
         "AustrianLawLean/AZG/Nachtarbeit12a.lean"
       ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40243248",
+      "hash": "sha256:f716fb397e17aaef9acb0cc33dc57f2a2ecb00ed1a9adaf7b7265026f5a9d13d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Ueberstunden7.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "32c",
+      "dokumentnummer": "NOR40206211",
+      "hash": "sha256:6055317b07f381631b2327ba9dae7c91d5d692ffeabd285a558efc8a71e8e01d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Normalarbeitszeit4.lean"
+      ]
     }
   ],
   "judikatur": [
