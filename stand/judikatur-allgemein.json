@@ -1585,6 +1585,7 @@
       "norm": "WettenG Wr",
       "gericht": "Vwgh",
       "dateien": [
+        "AustrianLawLean/WrWettG/Aufsicht.lean",
         "AustrianLawLean/WrWettG/Bewilligung.lean",
         "AustrianLawLean/WrWettG/Spielerschutz.lean",
         "AustrianLawLean/WrWettG/Uebergang.lean",
