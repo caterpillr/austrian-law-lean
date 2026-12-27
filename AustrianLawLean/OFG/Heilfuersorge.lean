@@ -29,17 +29,18 @@ Pflichtversicherten und Kostenersatz nach Abs 5; keine entscheidet die Verbindun
 ## Befunde
 
 * **Die Verbindung in § 12 Abs 1 ist offen (`oegk_offen_bei_einer_alternative`):** Der Satz verbindet ‚weder einer
-  gesetzlichen Krankenversicherung unterliegen noch freiwillig versichert‘ mit ‚oder sofern für sie nicht als
+  gesetzlichen Krankenversicherung unterliegen noch freiwillig krankenversichert‘ mit ‚oder sofern für sie nicht als
   Familienangehörige ein Anspruch besteht‘. Wörtlich genügt eine der beiden Alternativen; sinngemäß liegt nahe, dass beide
   verlangt sind, weil die Leistung sonst neben einen bestehenden Anspruch träte. Das Modell antwortet `ja`, wenn beide
   vorliegen, `nein`, wenn keine vorliegt, sonst `offen`.
-* **Krankengeld für die eigenen Opfer mit Amtsbescheinigung bleibt möglich; Hinterbliebene und Ausweisinhaber haben keines
-  (`kein_krankengeld`).**
+* **Kein Krankengeld haben Hinterbliebene mit Amtsbescheinigung, Inhaber eines Opferausweises und Bezieher einer
+  Rentenfürsorge nach § 11 Abs 5 oder 6 (`kein_krankengeld`):** Auch eigene Opfer mit Unterhaltsrente sind ausgeschlossen.
 
 **Annahmen:** Die Merkmale der Person sind Eingaben.
 
 ## Nicht modelliert
 
+* § 12 Abs 2 Satz 1 (Mehrleistung aller Krankenversicherungsträger im Umfang der Pflichtversicherten der ÖGK).
 * § 12 Abs 3 und 4 (Ermessen: „kann … gewähren“), Abs 5 und 6 (Kostenersatz des Bundes und Pauschbeträge).
 * Die Bemessungsgrundlage des Krankengelds nach § 12 Abs 2 Satz 2 und 3 (Höchstbeitragsgrundlage nach § 45 Abs 1 und
   § 54 Abs 1 ASVG).

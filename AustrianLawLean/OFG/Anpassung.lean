@@ -45,7 +45,8 @@ Anrechnung von Einkommen (`ECLI:AT:VWGH:2000:1998090098.X03`, `…X04`), nicht z
   ist zudem monoton (`anpassen_mono`).
 * **Die Beträge des RIS folgen der Regel (`sterbegeld_reihe_2007_bis_2026`, `sterbegeld_deckel_reihe`):** Das volle
   Sterbegeld ab 2007, der Deckel ab 2002 und der Fondsbetrag des § 6 Z 5 (außer 2009 und 2010) sind aus dem Vorjahr mit einem
-  einheitlichen Faktor nachgerechnet; 2009 und 2018 bis 2026 ist es der Faktor des Gesetzes oder der Anmerkung.
+  einheitlichen Faktor nachgerechnet; 2009 und 2018 bis 2026 ist es der Faktor des Gesetzes oder der Anmerkung, für die anderen
+  Jahre (auch 1,015 für 2005) ist er aus den Beträgen erschlossen.
 * **Zwei Werte der Anmerkungen weichen ab (`sterbegeld_2005_weicht_ab`, `fonds_2009_weicht_ab`):** Nach der Rundungsregel
   wäre das volle Sterbegeld 2005 1 003,40 € und nicht 1 003,90 € wie in der Anmerkung des RIS zu § 12a; der Wert für 2006
   (1 028,50 €) baut auf 1 003,40 € auf. Der Fondsbetrag 2009 wäre 736 361,90 € und nicht 735 361,90 €; der Wert für 2010
@@ -130,13 +131,17 @@ theorem vorgezogen_2009 :
 
 /-- § 11a Abs 2 OFG: Unterhaltsrente des neuen Jahres. `besondereErhoehung` ist `some betrag`, wenn der Richtsatz des § 293
 ASVG über die Vervielfachung hinaus erhöht wird (dann der Erhöhungsbetrag: sublit bb für lit a und b, sublit aa für lit c),
-sonst `none` (dann Vervielfachung nach Abs 3). -/
+sonst `none` (dann Vervielfachung nach Abs 3). Gerundet wird in beiden Fällen (Abs 3: ‚zu vervielfachen bzw. zu erhöhen
+und … zu runden‘). -/
 def unterhaltsrenteNeu (alt faktor : Nat) (besondereErhoehung : Option Nat) : Nat :=
   match besondereErhoehung with
-  | some betrag => alt + betrag
+  | some betrag => (alt + betrag + 5) / 10 * 10
   | none => anpassen alt faktor
 
-theorem unterhaltsrente_besonders (alt f betrag : Nat) : unterhaltsrenteNeu alt f (some betrag) = alt + betrag := rfl
+theorem unterhaltsrente_besonders (alt f betrag : Nat) : unterhaltsrenteNeu alt f (some betrag) % 10 = 0 := by
+  show (alt + betrag + 5) / 10 * 10 % 10 = 0; omega
+
+example : unterhaltsrenteNeu 133770 1058 (some 7977) = 141750 ∧ unterhaltsrenteNeu 133770 1058 (some 7974) = 141740 := by decide
 
 /-- Die Anmerkungen zu § 11 Abs 5 (lit a) folgen 2026 dem Faktor. -/
 theorem unterhaltsrente_2026_nach_faktor : unterhaltsrenteNeu 162650 1027 none = 167040 := by decide

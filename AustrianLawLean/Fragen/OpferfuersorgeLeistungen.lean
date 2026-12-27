@@ -23,15 +23,16 @@ theorem frage_rundung : OFG.Anpassung.anpassen 1001 1005 = 1010 ∧ OFG.Anpassun
 /-- **Frage:** Ich hatte im Oktober 2022 eine einkommensabhängige Rente von 1 100 € nach dem Opferfürsorgegesetz, keine
 anrechenbare Pension, und mein Richtsatz lag darüber. Gab es 450 € Teuerungsausgleich?
 **Antwort:** Ja, im Modell (Lesart: die Summe der beiden Ausgleiche von 150 € und 300 € aus dem ASVG; § 17q Abs 2 OFG nennt
-keinen Betrag). Die Begründung des Antrags nennt diese beiden Ausgleiche. -/
+keinen Betrag). Die Begründung des Initiativantrags 3013/A nennt
+diese beiden Ausgleiche. -/
 theorem frage_teuerungsausgleich : OFG.Einmalzahlungen.teuerungsausgleich true false 110000 120000 = 45000 := by decide
 
 /-- **Frage:** Kann mein Ausweis nach dem Opferfürsorgegesetz eine gewerbliche Begünstigung zweimal verschaffen?
 **Antwort:** Nein. Sie kann nur einmal beansprucht werden (§ 6 Z 1 OFG). -/
-theorem frage_nur_einmal : OFG.Beguenstigungen.gewerbeBeguenstigung true true .nein = .nein := rfl
+theorem frage_nur_einmal : OFG.Beguenstigungen.gewerbeBeguenstigung true true .nein .nein = .nein := rfl
 
 /-- **Frage:** Ich bin Inhaber einer Amtsbescheinigung und als Angehörige mitversichert. Muss die Österreichische
-Gesundheitskasse zusätzlich leisten?
+Gesundheitskasse mir die Leistungen wie einer Pflichtversicherten gewähren?
 **Antwort:** Offen. Nach dem Wortlaut könnte schon das Fehlen einer eigenen Versicherung genügen; sinngemäß liegt nahe, dass
 auch kein Angehörigenanspruch bestehen darf (§ 12 Abs 1 OFG). -/
 theorem frage_mitversichert :
