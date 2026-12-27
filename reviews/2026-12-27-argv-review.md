@@ -189,3 +189,35 @@ Vorschlag: aufnehmen, bei `blumenFriedhofKrankenhaus` und `sonntagsverkauf` dara
 * Überschriften und Art der Zeitangabe in `katalog` nur überflogen.
 * Die Justiz-Volltexte (außer über die Rechtssätze) und die VwGH-Entscheidungen außer den genannten Rechtssätzen nicht gelesen.
 * KJBG § 18 nicht gelesen.
+
+## Erledigung
+
+Alle 17 Befunde am Normtext nachgeprüft; keiner war zu verwerfen.
+
+* **K1.1** Je Buchstabe eine Zeile (neues Modul `ARGV.Industrie`, dazu Buchstaben in den übrigen); Deckungssatz
+  `jeder_buchstabe_hat_zeile`, Vergleich mit dem Text in `verify/test_argv_anlage.py`. 265 Buchstabenstellen. VIII Z 14 lit b
+  ist im RIS-Text falsch ausgezeichnet und im Vergleich von Hand berichtigt.
+* **K1.2** Eigene Zeilen mit Bedingungen für die Kampagne (VIII Z 2, 6, 9), XIII Z 10 und 11, XV Z 8, VIII Z 9 lit b.
+* **K1.3** Zwei Zeilen für Ziviltechniker (`ziviltechniker_und_expressgut`).
+* **K1.4** Höchstens zwei Wochenenden in Folge als Maß, höchstens 14 im Jahr als Zahl (`polycarbonat_grenzen`).
+* **K1.5** Eigene Zeile für Expressgut mit der Ortsbedingung; Tabelle der Bedingungswörter im Paketbericht.
+* **K1.6** `antwortArgv` verlangt die Personengruppe: Jugendliche offen, werdende und stillende Mütter nach § 7 MSchG an
+  Sonn- und Feiertagen (`argv_personengruppen`); Hinweis in den Fragen und Befunden.
+* **K1.7** `strafrahmenNachVO` reicht die Ruhe durch; die Feiertagsruhe bleibt, sie ändert bei Abs 2b das Ergebnis
+  (`strafe_nach_arg`).
+* **K2.1** Liegt nur der Samstag oder nur der folgende Sonntag zwischen 12. und 24. Dezember, ist die Antwort offen.
+* **K2.2** `beschaeftigungNachVO` reicht die Zahlen durch wie das ARG-Modul; die Wortlautfrage steht unter Spannungen.
+* **K2.3, K4.1** Fragen und Befunde neu gefasst: klare Antwort zuerst, andere Gründe genannt.
+* **K3.1** Fünf Rechtssätze und VwGH Ra 2015/11/0056 aufgenommen, Suchvermerk mit ‚ARG VO‘ berichtigt; Sachbezug als
+  Bedingung beim Theaterverkauf.
+* **K3.2** Kein `@key` mehr an der Liste `katalog`; was ohne Rechnung bleibt, ist `@nicht-modelliert` mit Grund.
+* **K3.3** Die Sätze zu Hotel und Call Center zeigen die Antworten mit und ohne Bedingung.
+* **K4.2** Umbenannt in `argv_ohne_grund_offen`.
+* **K4.3** Gästetaxe und Betriebszeitengesetz im Kopf genannt.
+* **K4.4** Verweise auf `sonntagsarbeit-diagramm.md` und `feiertage.md`.
+* **Nicht geprüft, nachgeholt:** § 18 KJBG gelesen; künftige Fassung im RIS (Abfrage zum 1. Juli 2027: keine);
+  Vorfassung `NOR40213905` verglichen (Unterschiede wie angegeben); alle 239 Überschriften in `katalog` maschinell gegen
+  den Text geprüft, nur die drei von Hand geschriebenen weichen ab.
+
+Mutation und Prüfungen: siehe Paketbericht. Offen: § 18 KJBG ist nicht gerechnet; Webseite nicht gebaut oder angesehen;
+kein Gate und kein Vollbau.
