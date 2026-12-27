@@ -26,7 +26,7 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 ## Befunde
 
 * **Die Jagdkarte genügt** (`waffg_c_papier`), ebenso eine Waffenbesitzkarte für Pistolen.
-* **Traditionelle Schützen brauchen kein Papier** (`waffg_c_schuetzen`): Ab 18 genügt es, wenn ihre Vereinigung bestätigt, dass das Gewehr für das feierliche Ausrücken verwendet wird. Die Vereinigung ist dann für die sichere Verwahrung verantwortlich (§ 47 Abs 4e).
+* **Traditionelle Schützen brauchen kein Papier** (`waffg_c_schuetzen`): Ab 18 genügt es, wenn ihre Vereinigung bestätigt, dass das Gewehr für das feierliche Ausrücken verwendet wird. Die Vereinigung ist dann für die sichere Verwahrung verantwortlich (§ 47 Abs 4e). Mit einem Waffenverbot gilt das nicht.
 * **Waffenbesitzkarte schon ab 18** (`waffg_c_mindestalter`): Sportschützen nach § 11b und Berufssoldaten haben mit einer Rechtfertigung schon ab 18 Anspruch, andere erst ab 21 (§ 47 Abs 4b und 4c).
 * **Kein privater Verkauf ohne Händler** (`waffg_c_weitergabe`), auch nicht an die eigenen Kinder.
 * **Nichtig beim Händler** (`waffg_c_weitergabe`): Zeigt die Abfrage ein Waffenverbot gegen den Käufer, ist der Kauf beim Händler nichtig. Für Kategorie B und für den Verkauf unter Privaten steht das so nicht im Gesetz.
@@ -39,6 +39,8 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 * **Alte Gewehre:** Wer am 28. April 2026 mindestens 21 war oder eine gültige Jagdkarte hatte und sein Gewehr schon mehr als zwei Jahre vor der Kundmachung der Novelle 2025 registriert hat, darf es ohne Papier behalten (§ 58 Abs 31). Neue Gewehre darf man ihm nach dem Ausschussbericht (AB 204 BlgNR XXVIII. GP) nicht überlassen. Für andere Besitzer gibt es Übergangsfristen. Das Modell rechnet ohne diese Ausnahmen.
 * **Frist nach der Jagdkarte:** Das Modell zählt Kalendermonate ab dem Tag, an dem die Jagdkarte endet oder entzogen ist. Der letzte Tag gehört noch dazu.
 * **Mindestalter nach § 47 Abs 4b und 4c:** Dort gilt für § 35 Abs 1 das vollendete 18. Lebensjahr. Im Ermessen steht die Karte ohnehin allen ab 18 offen. Das Modell bezieht die Ausnahme deshalb auf den Anspruch, der sonst mit 21 beginnt.
+* **Miliz:** Der Gesetzestext nennt auch Offiziere und Unteroffiziere der Miliz. Der Ausschussbericht (AB 204 BlgNR XXVIII. GP) sagt dagegen: ‚Milizsoldaten sollen von dieser Norm jedoch nicht umfasst sein.‘ Das Modell folgt dem Gesetzestext.
+* **Traditionelle Schützen mit Waffenverbot:** § 47 Abs 4e erwähnt das Waffenverbot nicht. Nach dem Ausschussbericht dürfen sie auch dann ‚keine Schusswaffen besitzen‘. Das folgt schon aus § 12.
 * **Beruflicher Bedarf unter 21:** Auch eine Polizistin mit 20 bekommt den Waffenpass für Kategorie C nur nach Ermessen, weil der Anspruch erst mit 21 beginnt.
 
 ## Zeitlicher Bereich
@@ -104,7 +106,7 @@ def darfBesitzen (papiere : List Papier) : Bool := papiere.any Papier.besitz
 
 /-- § 47 Abs 4e: Darf ein Angehöriger einer traditionellen Schützenvereinigung das Gewehr auch ohne Papier erwerben, besitzen und bekommen?
     `bestaetigt`: Die Vereinigung bestätigt, dass es für das Ausrücken aus feierlichem oder festlichem Anlass verwendet wird. -/
-def schuetzeOhnePapier (alter : Nat) (angehoeriger bestaetigt : Bool) : Bool := 18 ≤ alter && angehoeriger && bestaetigt
+def schuetzeOhnePapier (alter : Nat) (angehoeriger bestaetigt waffenverbot : Bool) : Bool := 18 ≤ alter && angehoeriger && bestaetigt && !waffenverbot
 
 /-- Wo der Empfänger lebt und was er dem Überlasser vorlegt. -/
 inductive Lebt where
@@ -280,7 +282,8 @@ theorem waffg_c_papier :
 
 /-- Befund: Wer einer traditionellen Schützenvereinigung angehört, darf ab 18 mit ihrer Bestätigung ein Gewehr der Kategorie C auch ohne Papier haben. -/
 theorem waffg_c_schuetzen :
-    schuetzeOhnePapier 18 true true = true ∧ schuetzeOhnePapier 17 true true = false ∧ schuetzeOhnePapier 40 true false = false ∧ schuetzeOhnePapier 40 false true = false ∧ darfBesitzen [] = false := by
+    schuetzeOhnePapier 18 true true false = true ∧ schuetzeOhnePapier 17 true true false = false ∧ schuetzeOhnePapier 40 true false false = false ∧ schuetzeOhnePapier 40 false true false = false ∧
+    schuetzeOhnePapier 40 true true true = false ∧ darfBesitzen [] = false := by
   decide
 
 /-- Befund: Sportschützen und Berufssoldaten haben schon ab 18 Anspruch auf die Waffenbesitzkarte für Kategorie C, wenn sie verlässlich sind und eine Rechtfertigung haben. -/
