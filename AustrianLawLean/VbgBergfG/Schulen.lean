@@ -59,7 +59,7 @@ kein Treffer.
 ## Nicht modelliert
 
 * § 27 Abs 1, 3 Satz 2 zweiter Halbsatz (Verantwortung) und Abs 4 (Name).
-* §§ 27 Abs 6, 28, 29 Abs 1 bis 3, 30 Abs 2, 31 und 33 Abs 4 stehen in `VbgBergfG.SchulBetrieb`; § 32 (Lehrstoff, Katalog),
+* §§ 27 Abs 6, 28, 29 Abs 1 bis 3, 31 und 33 Abs 4 stehen in `VbgBergfG.SchulBetrieb`; § 30, § 32 (Lehrstoff, Katalog),
   § 33 Abs 1 (Verzicht) und Abs 5 (Anhörung) sind nicht modelliert.
 * § 34 (Ausflugsverkehr) steht in `VbgBergfG.Ausflugsverkehr`.
 * § 48 Abs 4 (Erleichterung für Sportkletterschulen): `VbgBergfG.Befugnis.erleichterungKletterschule`.

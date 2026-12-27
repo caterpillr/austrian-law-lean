@@ -59,6 +59,7 @@ Rechtssätze oben; zu §§ 17 bis 20, 44 und 47, 48 nichts.
 
 ## Nicht modelliert
 
+* § 2 Abs 1 lit a und c (Umfang der Berechtigung des Bergführers und des Sportkletterlehrers): `berechtigt` ist eine Eingabe.
 * §§ 12 bis 16 und 25 stehen in `VbgBergfG.Fuehrerpflichten`, §§ 21 und 34 in `VbgBergfG.Ausflugsverkehr`, §§ 8, 11 und 24 in
   `VbgBergfG.Anerkennung`, §§ 22, 23 und 26 in `VbgBergfG.Wanderfuehrer`, §§ 27 bis 33 in `VbgBergfG.Schulen` und
   `VbgBergfG.SchulBetrieb`, §§ 36 bis 42 in `VbgBergfG.Verband`; § 35 ist nicht modelliert.
