@@ -511,6 +511,20 @@
       "dateien": [
         "AustrianLawLean/BgldLBG/Anlagen.lean"
       ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LBG40020426",
+      "hash": "sha256:61c87daaafbea5b425a50be6e8ba60c238f8e273618c21fcf6358f638fff70b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Anlagen.lean"
+      ]
     }
   ]
 }
