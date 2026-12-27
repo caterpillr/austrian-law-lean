@@ -72,13 +72,16 @@ Paragraphen geprüft.
 * **Ein Drittel heißt „mindestens“ (`bmsvg_drittel_grenze`):** Bei neun Arbeitnehmern reichen drei
   Einwände, zwei nicht.
 * **Die Schlichtungsstelle hält die Frist an (`bmsvg_hemmung_beispiel`):** Danach bleiben mindestens
-  14 Tage nach Zugang des Beschlusses.
+  14 Tage nach Zugang des Beschlusses; ein freier letzter Tag rückt sie.
 * **Wechsel nur zum Bilanzstichtag (`bmsvg_kuendigung_sechs_monate`).**
 
 **Annahmen:** Die Frist zur Information (§ 9 Abs 2 Satz 2) zählt ab dem Tag, an dem die beabsichtigte
 Wahl feststeht; der Wortlaut nennt keinen Beginn. Die Frist des § 10 Abs 1 läuft ab dem Beginn des
 ersten beitragspflichtigen Arbeitsverhältnisses; die Hemmung umfasst den Tag der Antragstellung und
-den Tag des Verfahrensendes. Bankarbeitstage sind Montag bis Freitag ohne die eingegebenen Feiertage.
+den Tag des Verfahrensendes. Für freie Dienstverhältnisse gelten § 9 Abs 2 Satz 4 bis 6, Abs 3 und 4
+und § 10 Abs 2 und 3 nicht (§ 1 Abs 1a Z 2, `BMSVG.GeltungBegriffe2.anwendbar`); `vertretungBeizuziehen`,
+`meldepflichtSchlichtung`, `ablaufNachHemmung` und `vertragNachBeschlussRechtzeitig` rechnen nur für
+Arbeitsverhältnisse. Bankarbeitstage sind Montag bis Freitag ohne die eingegebenen Feiertage.
 
 ## Nicht modelliert
 
@@ -142,14 +145,20 @@ def schlichtungsstelleEntscheidet (beigezogen einvernehmen zweiWochenVorbei antr
   if einvernehmen then .nein
   else if beigezogen && zweiWochenVorbei && antrag then .ja else .offen
 
-/-- § 9 Abs 2 Satz 6: die Streitteile vor der Schlichtungsstelle. -/
-inductive Streitteil where
+/-- Wer vor der Schlichtungsstelle auftreten könnte. -/
+inductive Beteiligter where
   | arbeitgeber
   | interessenvertretung
+  | betriebsrat
+  | arbeitnehmer
   deriving DecidableEq, Repr
 
-/-- @key p9/abs2/satz6 -/
-def streitteile : List Streitteil := [.arbeitgeber, .interessenvertretung]
+/-- § 9 Abs 2 Satz 6: Streitteile sind der Arbeitgeber und die freiwillige Interessenvertretung der
+    Arbeitnehmer, sonst niemand. Für freie Dienstverhältnisse gilt der Satz nicht (§ 1 Abs 1a Z 2).
+    @key p9/abs2/satz6 -/
+def istStreitteil : Beteiligter → Bool
+  | .arbeitgeber | .interessenvertretung => true
+  | .betriebsrat | .arbeitnehmer => false
 
 /-- § 9 Abs 3: Das Verfahren ist dem Träger der Krankenversicherung unverzüglich zu melden.
     @key p9/abs3 -/
@@ -189,20 +198,25 @@ def ablaufNachHemmung (altesEnde antrag verfahrensende : Datum) : Datum :=
     verfahrensende.plusTage (altesEnde.toTag - antrag.toTag + 1)
   else altesEnde
 
-/-- § 10 Abs 3: 14 Tage ab Zugang des Beschlusses, oder die verbliebene Frist, wenn sie länger ist.
-    Ohne Vertrag bis dahin gilt § 27a Abs 6 und 7.
+/-- § 10 Abs 3: Ist der Beitrittsvertrag rechtzeitig? Frist: 14 Tage ab Zugang des Beschlusses oder,
+    wenn länger, die verbliebene Frist nach Abs 1 (`verbliebenBis`); ein freier letzter Tag rückt
+    (`inFrist`). Ohne Vertrag bis dahin gilt § 27a Abs 6 und 7.
     @key p10/abs3 -/
-def fristNachBeschluss (zugang verbliebenBis : Datum) : Datum :=
-  if Datum.lt (zugang.plusTage 14) verbliebenBis then verbliebenBis else zugang.plusTage 14
+def vertragNachBeschlussRechtzeitig (k : Fristkalender) (zugang verbliebenBis abschluss : Datum) : Wertung :=
+  Wertung.oder (inFrist k (zugang.plusTage 14) abschluss) (inFrist k verbliebenBis abschluss)
 
-/-- § 11 Abs 1: Parteien des Beitrittsvertrags. -/
+/-- Wer als Partei eines Beitrittsvertrags in Frage kommt. -/
 inductive Vertragspartei where
   | bvKasse
   | arbeitgeber
+  | arbeitnehmer
   deriving DecidableEq, Repr
 
-/-- @key p11/abs1 -/
-def beitrittsparteien : List Vertragspartei := [.bvKasse, .arbeitgeber]
+/-- § 11 Abs 1: Der Beitrittsvertrag ist zwischen BV-Kasse und beitretendem Arbeitgeber zu schließen.
+    @key p11/abs1 -/
+def istVertragspartei : Vertragspartei → Bool
+  | .bvKasse | .arbeitgeber => true
+  | .arbeitnehmer => false
 
 /-- § 11 Abs 2 Z 1 bis 8: die Mindestangaben. -/
 inductive Angabe where
@@ -322,8 +336,9 @@ theorem bmsvg_drittel_grenze :
 theorem bmsvg_hemmung_beispiel :
     ablaufNachHemmung ⟨2026, 7, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ = ⟨2026, 10, 2⟩ ∧
     ablaufNachHemmung ⟨2026, 7, 1⟩ ⟨2026, 7, 2⟩ ⟨2026, 9, 1⟩ = ⟨2026, 7, 1⟩ ∧
-    fristNachBeschluss ⟨2026, 9, 1⟩ ⟨2026, 10, 2⟩ = ⟨2026, 10, 2⟩ ∧
-    fristNachBeschluss ⟨2026, 9, 1⟩ ⟨2026, 9, 3⟩ = ⟨2026, 9, 15⟩ := by decide +kernel
+    vertragNachBeschlussRechtzeitig argKalender ⟨2026, 9, 1⟩ ⟨2026, 10, 2⟩ ⟨2026, 10, 2⟩ = .ja ∧
+    vertragNachBeschlussRechtzeitig argKalender ⟨2026, 9, 1⟩ ⟨2026, 9, 3⟩ ⟨2026, 9, 15⟩ = .ja ∧
+    vertragNachBeschlussRechtzeitig argKalender ⟨2026, 9, 1⟩ ⟨2026, 9, 3⟩ ⟨2026, 9, 16⟩ = .nein := by decide +kernel
 
 /-- Kündigung zum 31. Dezember: Sie muss spätestens am 30. Juni zugehen. -/
 theorem bmsvg_kuendigung_sechs_monate :
@@ -337,9 +352,10 @@ example :
     auswahlweg true false = .betriebsvereinbarung ∧ auswahlweg false false = .arbeitgeberwahl ∧
     auswahlweg true true = .keineNeueWahl ∧ vertretungBeizuziehen true true = .ja ∧
     schlichtungsstelleEntscheidet true false true true = .ja ∧
-    schlichtungsstelleEntscheidet true true true true = .nein ∧ streitteile.length = 2 ∧
+    schlichtungsstelleEntscheidet true true true true = .nein ∧ istStreitteil .arbeitgeber = true ∧
+    istStreitteil .interessenvertretung = true ∧
     meldepflichtSchlichtung true = .ja ∧ nachzahlungAnBisherigeKasse true = .ja ∧
-    zwischenveranlagung false = .ja ∧ beitrittsparteien.length = 2 ∧
+    zwischenveranlagung false = .ja ∧ istVertragspartei .bvKasse = true ∧ istVertragspartei .arbeitgeber = true ∧
     (pflichtangaben false).length = 7 ∧ (pflichtangaben true).length = 8 ∧
     fehlendeAngaben [.kasse] false ≠ [] ∧ kontrahierungszwang true true true = .ja ∧
     kontrahierungszwang true true false = .nein ∧ differenzArbeitgeber 20 15 = 5 ∧
@@ -370,7 +386,7 @@ example :
     schlichtungsstelleEntscheidet false false true true = .offen ∧
     schlichtungsstelleEntscheidet true false false true = .offen ∧
     schlichtungsstelleEntscheidet true false true false = .offen ∧
-    streitteile = [.arbeitgeber, .interessenvertretung] ∧ beitrittsparteien = [.bvKasse, .arbeitgeber] ∧
+    istStreitteil .betriebsrat = false ∧ istStreitteil .arbeitnehmer = false ∧ istVertragspartei .arbeitnehmer = false ∧
     meldepflichtSchlichtung false = .offen ∧ nachzahlungAnBisherigeKasse false = .offen ∧
     zwischenveranlagung true = .offen ∧ nachtragsueberweisung false = .offen ∧
     pflichtangaben true = [.kasse, .veranlagungsgrundsaetze, .kuendigungsvoraussetzungen, .verwaltungskosten,
@@ -381,9 +397,9 @@ example :
 
 example :
     ablaufNachHemmung ⟨2026, 7, 1⟩ ⟨2026, 7, 1⟩ ⟨2026, 9, 1⟩ = ⟨2026, 9, 2⟩ ∧
-    fristNachBeschluss ⟨2026, 9, 1⟩ ⟨2026, 9, 15⟩ = ⟨2026, 9, 15⟩ ∧
-    fristNachBeschluss ⟨2026, 9, 1⟩ ⟨2026, 9, 16⟩ = ⟨2026, 9, 16⟩ ∧
-    fristNachBeschluss ⟨2026, 9, 1⟩ ⟨2026, 9, 14⟩ = ⟨2026, 9, 15⟩ ∧
+    -- Zugang am 19. September: 14 Tage enden am Samstag, 3. Oktober, also am Montag, 5. Oktober.
+    vertragNachBeschlussRechtzeitig argKalender ⟨2026, 9, 19⟩ ⟨2026, 9, 1⟩ ⟨2026, 10, 5⟩ = .ja ∧
+    vertragNachBeschlussRechtzeitig argKalender ⟨2026, 9, 19⟩ ⟨2026, 9, 1⟩ ⟨2026, 10, 6⟩ = .nein ∧
     ueberpruefungRechtzeitig argKalender ⟨2026, 1, 15⟩ ⟨2026, 7, 16⟩ = .nein ∧
     monatsEndeNach ⟨2024, 1, 31⟩ 1 = ⟨2024, 2, 29⟩ ∧
     beendigungWirksam .einvernehmlich true true true ⟨2026, 10, 1⟩ ⟨2026, 12, 31⟩ = .nein ∧

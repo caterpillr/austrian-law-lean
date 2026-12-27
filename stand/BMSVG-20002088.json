@@ -74,6 +74,20 @@
       "kurz": "BMSVG",
       "gesetzesnummer": "20002088",
       "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40144759",
+      "hash": "sha256:e3a579efe77daec119a556a66019e871e34c17578bc9589f1c3fdf583dbfe851",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/BMSVG/DiagrammAbfertigung.lean"
+      ],
+      "notiz": "Abs 2 (eingefrorene Altabfertigung)"
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
       "nummer": "73",
       "dokumentnummer": "NOR40280923",
       "hash": "sha256:d31107beab52eb82f49ca93a8a0105b60813c77ca5ce0b8aa5ca0c277e4619b2",

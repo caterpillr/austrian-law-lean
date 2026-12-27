@@ -1,5 +1,7 @@
 import AustrianLawLean.BMSVG.Abfertigung
 import AustrianLawLean.BMSVG.KassenAuswahl9
+import AustrianLawLean.BMSVG.GeltungBegriffe2
+import AustrianLawLean.Grundlagen.Fassungsstichtag
 
 /-!
 # Verfügung, Fälligkeit und Mindestanspruch (§§ 15 bis 17, 24 Abs 1, Teile des § 14 BMSVG)
@@ -46,8 +48,11 @@ auch `BMSVG.Abfertigung`.
 ## Übergangsregeln
 
 * § 73 Abs 26: § 16 Abs 1 und § 14 Abs 8, 9 in der Fassung BGBl. I Nr. 79/2015 ab 1. Jänner 2019,
-  § 16 für Beitragszeiträume nach dem 31. Dezember 2018.
-* § 73 Abs 13: § 14 Abs 5 in der Fassung BGBl. I Nr. 135/2009 ab 1. Jänner 2010.
+  § 16 für Beitragszeiträume nach dem 31. Dezember 2018. Für frühere Tage geben `faelligAm`,
+  `zahlungBis`, `rueckzahlungspflicht` und `zuweisungAnErtraege` `offen` (die Vorfassungen sind nicht
+  gelesen).
+* § 73 Abs 13: § 14 Abs 5 in der Fassung BGBl. I Nr. 135/2009 ab 1. Jänner 2010; für einen
+  früheren Todestag geben die Funktionen zum Todesfall `offen`.
 
 ## Rechtsprechung
 
@@ -95,20 +100,25 @@ Rechtssatz stammt aus der Zeit davor; ob er daneben noch gilt, ist hier nicht en
 * **Verfahren vor dem Arbeitsgericht (`bmsvg_verfahren_verlaengert`).**
 * **Weiterveranlagung hat keine Garantie (`bmsvg_garantie_nur_bei_ausscheiden`).**
 
-**Annahmen:** Beträge in Cent. Die Fristen des § 14 Abs 5 und § 17 enden mit dem entsprechenden
+**Annahmen:** Beträge in Cent. Ob ein Anspruch zu einem Beitragszeitraum vor 2019 gehört, sagt die
+Eingabe. Die Fristen des § 14 Abs 5 und § 17 enden mit dem entsprechenden
 Monatstag; bei Fristen, die der Anwartschaftsberechtigte wahren muss, rückt ein freier letzter Tag
 (`inFrist`). Bankarbeitstage sind Montag bis Freitag ohne die eingegebenen Feiertage. Beim Wechsel
 der BV-Kasse nach § 12 zählen die bei der alten Kasse zugeflossenen Beiträge (§ 24 Abs 1
-Schlussteil), nicht zusätzlich der übertragene Betrag.
+Schlussteil), nicht zusätzlich der übertragene Betrag. Ein früher übertragener Altabfertigungsbetrag
+fällt dabei aus der Garantie (Lesart, `mindestNachWechselCent`). Für freie Dienstverhältnisse gilt
+§ 14 Abs 2 Z 4 letzter Satz nicht (`BMSVG.GeltungBegriffe2.anwendbar`), siehe `beitragsmonate`.
 
 ## Nicht modelliert
 
 * @nicht-modelliert p16/abs1/satz2: Verkürzung der Fälligkeit bei Abfuhr nach § 27 Abs 8.
+* @nicht-modelliert p14/abs3: Aufschub der Verfügung bis zu einem späteren Anspruch; das
+  Grundmodul gibt dafür die Weiterveranlagung, gerechnet wird der spätere Anspruch nicht mit.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 14 bis 17, 24 Abs 1 BMSVG | `bmsvg_faelligkeit_beispiel`, `bmsvg_garantie_nur_bei_ausscheiden`, `bmsvg_verfahren_verlaengert`
+-- Modultabelle: §§ 14 bis 17, 24 Abs 1 BMSVG | `bmsvg_faelligkeit_beispiel`, `bmsvg_garantie_nur_bei_ausscheiden`, `bmsvg_verfahren_verlaengert`, `bmsvg_wechsel_lesarten`, `bmsvg_stichtage_offen`
 
 namespace AustrianLawLean.BMSVG.AuszahlungFaellig15
 
@@ -117,6 +127,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
 open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist)
 open AustrianLawLean.BMSVG.Abfertigung (Beendigung Lage)
+open AustrianLawLean.Grundlagen.Fassungsstichtag (seit abStichtag)
 open AustrianLawLean.BMSVG.KassenAuswahl9 (monatsEndeNach)
 
 /-- Der Anlass, aus dem über die Abfertigung verfügt wird. -/
@@ -146,10 +157,18 @@ def mindestanspruchCent (beitraegeZugeflossen altabfertigung uebertragen : Nat) 
   beitraegeZugeflossen + altabfertigung + uebertragen
 
 /-- § 24 Abs 1 Schlussteil: Nach einem Wechsel der Kasse (§ 12 Abs 3) zählen gegen die neue Kasse
-    auch die der alten zugeflossenen Beiträge.
+    auch die der alten zugeflossenen Beiträge. **Lesart:** Gezählt werden die neuen und die alten
+    Beiträge, nicht der übertragene Betrag. Ein früher übertragener Altabfertigungsbetrag (Z 2) fällt
+    damit aus der Garantie, obwohl der Schlussteil den Anspruch nur „erhöht“; nach der anderen Lesart
+    bliebe er darin (`bmsvg_wechsel_lesarten`).
     @key p24/abs1/s1 -/
 def mindestNachWechselCent (neueBeitraege alteZugeflosseneBeitraege : Nat) : Nat :=
   neueBeitraege + alteZugeflosseneBeitraege
+
+/-- § 15: Die Anwartschaft zählt zum Ende des Monats, zu dem der Anspruch nach § 16 ermittelt
+    wurde.
+    @key p15/t1 -/
+def ermittlungsStichtag (ermittelt : Datum) : Datum := monatsEndeNach ermittelt 0
 
 /-- § 15: Höhe der Abfertigung ist die Anwartschaft zum Ende des Monats der Ermittlung, mit
     allfälliger Garantie (§ 24); bei Weiterveranlagung ohne sie.
@@ -162,15 +181,21 @@ def hoeheCent (a : Anlass) (anwartschaft mindest : Nat) : Nat :=
 def fristBeginn (geltendmachung frueheste : Datum) : Datum :=
   if Datum.lt geltendmachung frueheste then frueheste else geltendmachung
 
-/-- § 16 Abs 1 Satz 1: fällig am Ende des zweitfolgenden Kalendermonats.
-    @key p16/abs1/satz1 -/
-def faelligAm (geltendmachung frueheste : Datum) : Datum :=
-  monatsEndeNach (fristBeginn geltendmachung frueheste) 2
+/-- § 73 Abs 26: § 16 Abs 1 in der geltenden Fassung gilt für Beitragszeiträume nach dem 31.
+    Dezember 2018. -/
+def fassung16Ab : Datum := ⟨2019, 1, 1⟩
 
-/-- § 16 Abs 1 Satz 1: Leistung binnen fünf Bankarbeitstagen nach der Fälligkeit.
+/-- § 16 Abs 1 Satz 1: fällig am Ende des zweitfolgenden Kalendermonats (`none`: Beitragszeitraum vor
+    2019, Vorfassung nicht gelesen).
     @key p16/abs1/satz1 -/
-def zahlungBis (feiertage : List Datum) (faellig : Datum) : Datum :=
-  ESAEG.Erstattung.plusArbeitstage feiertage 5 faellig
+def faelligAm (beitragszeitraum geltendmachung frueheste : Datum) : Option Datum :=
+  abStichtag fassung16Ab beitragszeitraum (monatsEndeNach (fristBeginn geltendmachung frueheste) 2)
+
+/-- § 16 Abs 1 Satz 1: Leistung binnen fünf Bankarbeitstagen nach der Fälligkeit (`none`: vor 2019
+    galt eine andere Zahlungsfrist).
+    @key p16/abs1/satz1 -/
+def zahlungBis (beitragszeitraum : Datum) (feiertage : List Datum) (faellig : Datum) : Option Datum :=
+  abStichtag fassung16Ab beitragszeitraum (ESAEG.Erstattung.plusArbeitstage feiertage 5 faellig)
 
 /-- § 16 Abs 1 Satz 3: Nachträglich hervorkommende Beträge sind unverzüglich fällig.
     @key p16/abs1/satz3 -/
@@ -179,13 +204,16 @@ def nachtragSofortFaellig (spaeterHervorgekommen : Bool) : Wertung :=
 
 /-- § 16 Abs 1 Satz 4: Rückzahlung, wenn sich die Bemessungsgrundlage binnen zwölf Monaten nach der
     Beendigung zum Nachteil ändert, bei Verfügung nach Z 1, 3, 4 oder Auszahlung nach Abs 3, und
-    § 69 ASVG nicht anwendbar ist.
+    § 69 ASVG nicht anwendbar ist. Vor der Beendigung liegende Änderungen zählen nicht; ob der Tag der
+    Beendigung selbst zählt, ist eine Lesart (er zählt hier nicht: „nach Beendigung“).
     @key p16/abs1/satz4 -/
-def rueckzahlungspflicht (a : Anlass) (zuVielGezahlt paragraph69 : Bool) (beendigung aenderung : Datum) :
-    Wertung :=
-  if paragraph69 then .nein
-  else if a = .weiterveranlagung || a = .tod || a = .nachDreiJahren then .offen
-  else if zuVielGezahlt && Datum.le aenderung (beendigung.plusMonate 12) then .ja else .offen
+def rueckzahlungspflicht (a : Anlass) (zuVielGezahlt paragraph69 : Bool)
+    (beitragszeitraum beendigung aenderung : Datum) : Wertung :=
+  seit fassung16Ab beitragszeitraum <|
+    if paragraph69 then .nein
+    else if a = .weiterveranlagung || a = .tod || a = .nachDreiJahren then .offen
+    else if zuVielGezahlt && Datum.lt beendigung aenderung && Datum.le aenderung (beendigung.plusMonate 12)
+    then .ja else .offen
 
 /-- § 16 Abs 1 Satz 5: Rückzahlungen, die nach § 69 ASVG nicht an den Arbeitgeber zurückgehen, sind
     den Veranlagungserträgen zuzuweisen.
@@ -229,8 +257,8 @@ def zielZulaessig (z : Ziel) (dortSchonBerechtigtOderVersichert abgeschlossen : 
   | .pensionszusatzversicherung => Wertung.ofBool abgeschlossen
   | _ => Wertung.ofBool dortSchonBerechtigtOderVersichert
 
-/-- § 17 Abs 1 Satz 1 und Z 1 bis 3, § 14 Abs 2 und 3: die Verfügungen nach dem Grundmodul
-    (`Abfertigung.moeglicheVerfuegungen`); § 14 Abs 4a beschränkt nach einer Eigenpension auf
+/-- § 17 Abs 1 Satz 1 und Z 1 bis 3, § 14 Abs 2 und 4a: die Verfügungen, gerechnet im Grundmodul
+    (`Abfertigung.moeglicheVerfuegungen`); § 14 Abs 4a (`Lage.pensionsfall`) beschränkt auf
     Auszahlung und Überweisung, ohne die Voraussetzungen des Abs 2.
     @key p17/abs1/satz1
     @key p17/abs1/z1
@@ -238,10 +266,7 @@ def zielZulaessig (z : Ziel) (dortSchonBerechtigtOderVersichert abgeschlossen : 
     @key p17/abs1/z3
     @key p14/abs4a/satz1
     @key p14/abs4a/satz2 -/
-def verfuegungen (l : Lage) (nachEigenpension : Bool) : List Abfertigung.Verfuegung :=
-  if nachEigenpension && decide (l.beendigung ≠ .tod) then
-    [.auszahlung, .ueberweisungAnVersicherungOderPensionskasse]
-  else Abfertigung.moeglicheVerfuegungen l
+def verfuegungen (l : Lage) : List Abfertigung.Verfuegung := Abfertigung.moeglicheVerfuegungen l
 
 /-- § 14 Abs 2 Z 2 und 3 und Z 4 Satz 1, Abs 4 Z 1 und 3: der Ausschluss und die Ausnahmen, wie im
     Grundmodul gerechnet.
@@ -250,13 +275,21 @@ def verfuegungen (l : Lage) (nachEigenpension : Bool) : List Abfertigung.Verfueg
     @key p14/abs2/z1
     @key p14/abs2/z2
     @key p14/abs2/z3
-    @key p14/abs2/z4/satz1
-    @key p14/abs3
     @key p14/abs4/z2
     @key p14/abs4/satz1
     @key p14/abs4/z1
     @key p14/abs4/z3 -/
 def ohneVoraussetzungen (l : Lage) : Bool := Abfertigung.ausschluss l && !Abfertigung.ausnahmeAbs4 l
+
+/-- § 14 Abs 2 Z 4 Satz 1: Beginnt nach dieser Verfügung die Zählung der 36 Beitragsmonate neu?
+    Ausgenommen sind Weiterveranlagung (Z 2), Übertragung (Z 3) und die nach Abs 2a; nach Auszahlung
+    und Überweisung ja. Zur Auszahlung der Kasse bei Pension (§ 17 Abs 3) und zum Tod sagt die
+    Stelle nichts.
+    @key p14/abs2/z4/satz1 -/
+def setztZaehlungNeu : Anlass → Wertung
+  | .auszahlung | .ueberweisung => .ja
+  | .weiterveranlagung | .uebertragung | .nachDreiJahren => .nein
+  | .pension | .tod => .offen
 
 /-- Zeiten eines Arbeitsverhältnisses für die 36 Beitragsmonate. `weiterAufrecht`: bei
     Geltendmachung noch aufrecht; `nachEnde`: Monate nach der Beendigung, die durch
@@ -268,17 +301,23 @@ structure Zeit where
   deriving DecidableEq, Repr
 
 /-- § 14 Abs 2 Z 4 Sätze 2 bis 4: über alle Arbeitgeber zusammen, ohne noch aufrechte
-    Arbeitsverhältnisse, mit den Zeiten nach der Beendigung.
+    Arbeitsverhältnisse, mit den Zeiten nach der Beendigung. Der letzte Satz (Zeiten nach der
+    Beendigung) gilt nicht für freie Dienstverhältnisse (§ 1 Abs 1a Z 2,
+    `GeltungBegriffe2.anwendbar`); dort gibt die Eingabe `nachEnde` 0 an.
     @key p14/abs2/z4/satz2
     @key p14/abs2/z4/satz3
     @key p14/abs2/z4/satz4 -/
 def beitragsmonate (zeiten : List Zeit) : Nat :=
   zeiten.foldr (fun z s => if z.weiterAufrecht then s else s + z.monate + z.nachEnde) 0
 
+/-- § 73 Abs 13: § 14 Abs 5 in der geltenden Fassung ab 1. Jänner 2010. -/
+def fassung145Ab : Datum := ⟨2010, 1, 1⟩
+
 /-- Welche Personen die Abfertigung nach dem Tod bekommen. -/
 inductive Nachfolge where
   | angehoerige
   | verlassenschaft
+  | offen
   deriving DecidableEq, Repr
 
 /-- Wer nach dem Tod der Person in Betracht kommt. -/
@@ -291,39 +330,63 @@ inductive Angehoerig where
 
 /-- § 14 Abs 5 Satz 1 und 2: direkt bezugsberechtigt (nur Auszahlung) sind Ehegatte, eingetragener
     Partner und Kinder, für die beim Tod Familienbeihilfe bezogen wird; Lebensgefährten nennt die
-    Stelle nicht.
+    Stelle nicht. Vor dem 1. Jänner 2010 (`todestag`) offen.
     @key p14/abs5/satz1
     @key p14/abs5/satz2 -/
-def direktBerechtigt (a : Angehoerig) (familienbeihilfeBeimTod : Bool) : Bool :=
-  match a with
-  | .ehegatte | .eingetragenerPartner => true
-  | .kind => familienbeihilfeBeimTod
-  | .lebensgefaehrte => false
+def direktBerechtigt (todestag : Datum) (a : Angehoerig) (familienbeihilfeBeimTod : Bool) : Wertung :=
+  seit fassung145Ab todestag <|
+    match a with
+    | .ehegatte | .eingetragenerPartner => .ja
+    | .kind => Wertung.ofBool familienbeihilfeBeimTod
+    | .lebensgefaehrte => .nein
+
+/-- § 14 Abs 5 Satz 1: „zu gleichen Teilen“, der Anteil je Berechtigten in Cent (abgerundet; `none`:
+    niemand berechtigt oder Todestag vor 2010).
+    @key p14/abs5/satz1 -/
+def anteilCent (todestag : Datum) (abfertigungCent berechtigte : Nat) : Option Nat :=
+  if berechtigte = 0 then none else abStichtag fassung145Ab todestag (abfertigungCent / berechtigte)
 
 /-- § 14 Abs 5 Satz 6: Meldet sich niemand binnen drei Monaten, fällt sie in die Verlassenschaft.
     @key p14/abs5/satz6 -/
-def nachTod (jemandGemeldet : Bool) : Nachfolge :=
-  if jemandGemeldet then .angehoerige else .verlassenschaft
+def nachTod (todestag : Datum) (jemandGemeldet : Bool) : Nachfolge :=
+  if Datum.lt todestag fassung145Ab then .offen
+  else if jemandGemeldet then .angehoerige else .verlassenschaft
 
 /-- § 14 Abs 5 Satz 3: schriftliche Geltendmachung binnen drei Monaten ab dem Tod.
     @key p14/abs5/satz3 -/
 def anspruchRechtzeitig (k : Fristkalender) (tod geltendmachung : Datum) (schriftlich : Bool) : Wertung :=
-  if schriftlich then inFrist k (tod.plusMonate 3) geltendmachung else .nein
+  seit fassung145Ab tod (if schriftlich then inFrist k (tod.plusMonate 3) geltendmachung else .nein)
 
-/-- § 14 Abs 5 Satz 4: binnen fünf Bankarbeitstagen nach dem ersten Monatsletzten, der nach Ablauf
-    der drei Monate liegt.
+/-- Der erste Monatsletzte nach dem Tag `ablauf`. -/
+def monatsLetzterNach (ablauf : Datum) : Datum :=
+  let letzter := monatsEndeNach ablauf 0
+  if Datum.le letzter ablauf then monatsEndeNach ablauf 1 else letzter
+
+/-- Ende der drei Monate ab dem Tod als Fristbaustein: ein freier letzter Tag rückt. -/
+def todFristEnde (k : Fristkalender) (tod : Datum) : Grundlagen.Fristende.Ende :=
+  Grundlagen.Fristende.Regel.zivilrecht.ende k (tod.plusMonate 3).toTag
+
+/-- § 14 Abs 5 Satz 4: binnen fünf Bankarbeitstagen nach dem nächstfolgenden Monatsletzten nach Ablauf
+    der (verschobenen) Frist. `none`: Todestag vor 2010, oder das Fristende ist offen (Karfreitag) und
+    die beiden Enden führen zu verschiedenen Monatsletzten.
     @key p14/abs5/satz4 -/
-def todAuszahlungBis (feiertage : List Datum) (tod : Datum) : Datum :=
-  let fristende := tod.plusMonate 3
-  let letzter := monatsEndeNach fristende 0
-  let erster := if Datum.le letzter fristende then monatsEndeNach fristende 1 else letzter
-  ESAEG.Erstattung.plusArbeitstage feiertage 5 erster
+def todAuszahlungBis (k : Fristkalender) (feiertage : List Datum) (tod : Datum) : Option Datum :=
+  let e := todFristEnde k tod
+  let frueh := monatsLetzterNach (Datum.ofTag e.frueh)
+  let spaet := monatsLetzterNach (Datum.ofTag e.spaet)
+  if frueh = spaet then
+    abStichtag fassung145Ab tod (ESAEG.Erstattung.plusArbeitstage feiertage 5 frueh)
+  else none
 
-/-- § 14 Abs 5 Satz 5: Wer die Frist versäumt hat, kann anteilig von denen verlangen, an die
-    ausgezahlt wurde.
+/-- § 14 Abs 5 Satz 5: Wer anspruchsberechtigt ist (`direktBerechtigt`), die Frist versäumt hat, kann
+    anteilig von denen verlangen, an die schon ausgezahlt wurde. Ohne Anspruchsberechtigung sagt der
+    Satz nichts, die Antwort ist `nein` nur, wenn die Berechtigung `nein` ist.
     @key p14/abs5/satz5 -/
-def spaetBerechtigt (rechtzeitig ausgezahlt : Bool) : Wertung :=
-  if !rechtzeitig && ausgezahlt then .ja else .offen
+def spaetBerechtigt (berechtigt : Wertung) (rechtzeitig ausgezahlt : Bool) : Wertung :=
+  match berechtigt with
+  | .nein => .nein
+  | .offen => .offen
+  | .ja => if !rechtzeitig && ausgezahlt then .ja else .offen
 
 /-- § 14 Abs 6 Satz 1 und 2: Die beabsichtigte Verfügung ist schriftlich bekannt zu geben; dabei
     darf die Kasse beauftragt werden, Verfügungen über Abfertigungen aus anderen Kassen zu
@@ -340,12 +403,13 @@ def anTraegerWeiter (begruendet ursacheBeiKasse : Bool) : Wertung :=
 
 /-- § 14 Abs 8 und 9: Zuweisung von Kleinstanwartschaften zu den Veranlagungserträgen: weniger als
     36 Beitragsmonate, zehn Jahre ohne Beiträge, höchstens 2,5 vH der 30-fachen Höchstbeitragsgrundlage
-    (`tagesHbglCent`), keine Auszahlung verlangt und beide Aufforderungen dokumentiert.
+    (`tagesHbglCent`), keine Auszahlung verlangt und beide Aufforderungen dokumentiert. `fristAblauf`:
+    Ablauf der Zehn-Jahres-Frist; vor 2019 (§ 73 Abs 26) offen.
     @key p14/abs8
     @key p14/abs9 -/
-def zuweisungAnErtraege (monate anwartschaftCent tagesHbglCent : Nat)
+def zuweisungAnErtraege (fristAblauf : Datum) (monate anwartschaftCent tagesHbglCent : Nat)
     (zehnJahreOhneBeitraege auszahlungVerlangt beideAufforderungen : Bool) : Wertung :=
-  Wertung.ofBool (decide (monate < 36) && zehnJahreOhneBeitraege &&
+  seit fassung16Ab fristAblauf <| Wertung.ofBool (decide (monate < 36) && zehnJahreOhneBeitraege &&
     decide (anwartschaftCent ≤ 30 * tagesHbglCent * 25 / 1000) && !auszahlungVerlangt &&
     beideAufforderungen)
 
@@ -355,7 +419,8 @@ def zuweisungAm (zehnJahresAblauf : Datum) : Datum := monatsEndeNach zehnJahresA
 /-- § 17 Abs 2 Satz 1 und 2: Erklärung rechtzeitig? Ohne Verfahren binnen sechs Monaten
     (`Abfertigung.weiterveranlagtWeilFristVersaeumt`). Wurde innerhalb dieser Frist ein
     arbeitsgerichtliches Verfahren über abfertigungsrelevante Umstände eingeleitet, auch binnen sechs
-    Monaten ab Rechtskraft; zwischen Fristablauf und Rechtskraft sagt der Wortlaut nichts.
+    Monaten ab Rechtskraft; zwischen Fristablauf und Rechtskraft sagt der Wortlaut nichts, und eine
+    nach Fristablauf, aber vor der Rechtskraft abgegebene Erklärung ist `offen`.
     @key p17/abs2/satz1
     @key p17/abs2/satz2 -/
 def erklaerungRechtzeitig (k : Fristkalender) (beginn : Datum) (verfahren : Option Datum)
@@ -367,7 +432,7 @@ def erklaerungRechtzeitig (k : Fristkalender) (beginn : Datum) (verfahren : Opti
     match inFrist k (beginn.plusMonate 6) e with
     | .ja =>
       match rechtskraft with
-      | some r => Wertung.oder grund (if Datum.le r erklaertAm then inFrist k (r.plusMonate 6) erklaertAm else .nein)
+      | some r => Wertung.oder grund (if Datum.le r erklaertAm then inFrist k (r.plusMonate 6) erklaertAm else .offen)
       | none => Wertung.oder grund .offen
     | .nein => grund
     | .offen => Wertung.oder grund .offen
@@ -391,9 +456,9 @@ def pensionsAuszahlung (verstaendigung : Datum) (vorherVerfuegt : Bool) : Option
 /-- Geltendmachung am 10. Juni: fällig am 31. August, gezahlt bis 7. September. Geltendmachung
     vor dem Ende des Arbeitsverhältnisses zählt ab dem Ende. -/
 theorem bmsvg_faelligkeit_beispiel :
-    faelligAm ⟨2026, 6, 10⟩ ⟨2026, 5, 31⟩ = ⟨2026, 8, 31⟩ ∧
-    zahlungBis [] ⟨2026, 8, 31⟩ = ⟨2026, 9, 7⟩ ∧
-    faelligAm ⟨2026, 4, 1⟩ ⟨2026, 6, 30⟩ = ⟨2026, 8, 31⟩ := by decide +kernel
+    faelligAm ⟨2026, 5, 31⟩ ⟨2026, 6, 10⟩ ⟨2026, 5, 31⟩ = some ⟨2026, 8, 31⟩ ∧
+    zahlungBis ⟨2026, 5, 31⟩ [] ⟨2026, 8, 31⟩ = some ⟨2026, 9, 7⟩ ∧
+    faelligAm ⟨2026, 6, 30⟩ ⟨2026, 4, 1⟩ ⟨2026, 6, 30⟩ = some ⟨2026, 8, 31⟩ := by decide +kernel
 
 /-- Garantie gibt es bei Auszahlung, Übertragung, Überweisung, Tod; nicht bei Weiterveranlagung. -/
 theorem bmsvg_garantie_nur_bei_ausscheiden :
@@ -407,64 +472,102 @@ theorem bmsvg_verfahren_verlaengert :
     erklaerungRechtzeitig argKalender ⟨2025, 1, 31⟩ (some ⟨2025, 9, 1⟩) (some ⟨2026, 3, 2⟩) ⟨2026, 9, 1⟩ = .nein := by
   decide +kernel
 
+/-- Die zwei Lesarten beim Kassenwechsel: Mit einer früher übertragenen Altabfertigung von 5 gibt die
+    gewählte Lesart 30, die Gegenlesart (der Altbetrag bleibt in der Garantie) 35. -/
+theorem bmsvg_wechsel_lesarten :
+    mindestNachWechselCent 10 20 = 30 ∧ mindestanspruchCent 10 5 20 = 35 := by decide
+
+/-- Vor den Stichtagen antwortet das Modell `offen`, nie mit der geltenden Regel. -/
+theorem bmsvg_stichtage_offen :
+    rueckzahlungspflicht .auszahlung true false ⟨2010, 1, 31⟩ ⟨2010, 1, 31⟩ ⟨2010, 3, 1⟩ = .offen ∧
+    faelligAm ⟨2018, 12, 31⟩ ⟨2019, 1, 10⟩ ⟨2018, 12, 31⟩ = none ∧
+    zahlungBis ⟨2018, 12, 31⟩ [] ⟨2019, 3, 31⟩ = none ∧
+    direktBerechtigt ⟨2009, 12, 31⟩ .ehegatte false = .offen ∧
+    nachTod ⟨2009, 12, 31⟩ false = .offen ∧
+    todAuszahlungBis argKalender [] ⟨2009, 6, 1⟩ = none := by decide +kernel
+
 example :
-    direktBerechtigt .ehegatte false = true ∧ direktBerechtigt .kind false = false ∧
-    direktBerechtigt .lebensgefaehrte true = false ∧ garantiert .tod = true ∧ mindestanspruchCent 10 20 30 = 60 ∧ mindestNachWechselCent 10 20 = 30 ∧
+    direktBerechtigt ⟨2026, 3, 1⟩ .ehegatte false = .ja ∧ direktBerechtigt ⟨2026, 3, 1⟩ .kind false = .nein ∧
+    direktBerechtigt ⟨2026, 3, 1⟩ .kind true = .ja ∧ direktBerechtigt ⟨2026, 3, 1⟩ .lebensgefaehrte true = .nein ∧
+    direktBerechtigt ⟨2010, 1, 1⟩ .eingetragenerPartner false = .ja ∧ garantiert .tod = true ∧
+    mindestanspruchCent 10 20 30 = 60 ∧ mindestNachWechselCent 10 20 = 30 ∧
     nachtragSofortFaellig true = .ja ∧ rueckzahlungZuErtraegen true = .ja ∧
-    nachTod false = .verlassenschaft ∧ nachTod true = .angehoerige ∧ erklaerungFormgerecht false = .nein ∧
-    anTraegerWeiter true false = .ja ∧ spaetBerechtigt false true = .ja ∧
+    nachTod ⟨2026, 3, 1⟩ false = .verlassenschaft ∧ nachTod ⟨2026, 3, 1⟩ true = .angehoerige ∧
+    erklaerungFormgerecht false = .nein ∧ anTraegerWeiter true false = .ja ∧
+    spaetBerechtigt .ja false true = .ja ∧ spaetBerechtigt .nein false true = .nein ∧
+    spaetBerechtigt .offen false true = .offen ∧
+    anteilCent ⟨2026, 3, 1⟩ 100 3 = some 33 ∧ anteilCent ⟨2026, 3, 1⟩ 100 0 = none ∧
+    anteilCent ⟨2009, 3, 1⟩ 100 3 = none ∧
+    ermittlungsStichtag ⟨2026, 6, 10⟩ = ⟨2026, 6, 30⟩ ∧
+    setztZaehlungNeu .auszahlung = .ja ∧ setztZaehlungNeu .ueberweisung = .ja ∧
+    setztZaehlungNeu .uebertragung = .nein ∧ setztZaehlungNeu .weiterveranlagung = .nein ∧
+    setztZaehlungNeu .nachDreiJahren = .nein ∧ setztZaehlungNeu .pension = .offen ∧
+    setztZaehlungNeu .tod = .offen ∧
     beitragsmonate [⟨24, false, 0⟩, ⟨10, true, 0⟩, ⟨11, false, 1⟩] = 36 ∧
     zielZulaessig .pensionskasse false false = .nein ∧ zielZulaessig .pensionszusatzversicherung false true = .ja ∧
-    verfuegungen { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 3 } true
+    verfuegungen { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 3,
+                   pensionsfall := .nachPensionBegruendet }
       = [.auszahlung, .ueberweisungAnVersicherungOderPensionskasse] ∧
-    verfuegungen { beendigung := .tod, beitragsmonate := 3 } true = [.auszahlung] ∧
-    ohneVoraussetzungen { beendigung := .entlassungVerschuldet, beitragsmonate := 99 } = true := by
+    verfuegungen { beendigung := .tod, beitragsmonate := 3, pensionsfall := .nachPensionBegruendet } = [.auszahlung] ∧
+    ohneVoraussetzungen { beendigung := .entlassungVerschuldet, beitragsmonate := 99, pensionsfall := .keiner } = true := by
   decide
 
 example :
-    rueckzahlungspflicht .auszahlung true false ⟨2026, 1, 31⟩ ⟨2027, 1, 31⟩ = .ja ∧
-    rueckzahlungspflicht .auszahlung true true ⟨2026, 1, 31⟩ ⟨2026, 2, 1⟩ = .nein ∧
-    rueckzahlungspflicht .auszahlung true false ⟨2026, 1, 31⟩ ⟨2027, 2, 1⟩ = .offen ∧
+    rueckzahlungspflicht .auszahlung true false ⟨2026, 1, 31⟩ ⟨2026, 1, 31⟩ ⟨2027, 1, 31⟩ = .ja ∧
+    rueckzahlungspflicht .auszahlung true true ⟨2026, 1, 31⟩ ⟨2026, 1, 31⟩ ⟨2026, 2, 1⟩ = .nein ∧
+    rueckzahlungspflicht .auszahlung true false ⟨2026, 1, 31⟩ ⟨2026, 1, 31⟩ ⟨2027, 2, 1⟩ = .offen ∧
+    rueckzahlungspflicht .auszahlung true false ⟨2026, 1, 31⟩ ⟨2026, 1, 31⟩ ⟨2020, 1, 1⟩ = .offen ∧
+    rueckzahlungspflicht .auszahlung true false ⟨2026, 1, 31⟩ ⟨2026, 1, 31⟩ ⟨2026, 1, 31⟩ = .offen ∧
+    rueckzahlungspflicht .auszahlung true false ⟨2026, 1, 31⟩ ⟨2026, 1, 31⟩ ⟨2026, 2, 1⟩ = .ja ∧
     aufschubWirksam .auszahlung 6 true ⟨2026, 8, 17⟩ ⟨2026, 8, 31⟩ = .ja ∧
     aufschubWirksam .auszahlung 6 true ⟨2026, 8, 18⟩ ⟨2026, 8, 31⟩ = .nein ∧
     aufschubWirksam .auszahlung 7 true ⟨2026, 8, 1⟩ ⟨2026, 8, 31⟩ = .nein ∧
     aufschubWirksam .pension 2 true ⟨2026, 8, 1⟩ ⟨2026, 8, 31⟩ = .nein ∧
     ergebniszuweisungNachAufschub ⟨2026, 8, 31⟩ 2 = ⟨2026, 10, 31⟩ ∧
-    zuweisungAnErtraege 20 100000 6000 true false true = .nein ∧
-    zuweisungAnErtraege 20 4000 6000 true false true = .ja ∧
-    zuweisungAnErtraege 20 4000 6000 true true true = .nein ∧
+    zuweisungAnErtraege ⟨2030, 3, 15⟩ 20 100000 6000 true false true = .nein ∧
+    zuweisungAnErtraege ⟨2030, 3, 15⟩ 20 4000 6000 true false true = .ja ∧
+    zuweisungAnErtraege ⟨2030, 3, 15⟩ 20 4000 6000 true true true = .nein ∧
+    zuweisungAnErtraege ⟨2018, 12, 31⟩ 20 4000 6000 true false true = .offen ∧
     zuweisungAm ⟨2030, 3, 15⟩ = ⟨2030, 9, 30⟩ ∧
     uebertragungNachDreiJahren ⟨2023, 5, 31⟩ ⟨2026, 5, 31⟩ true = .nein ∧
     uebertragungNachDreiJahren ⟨2023, 5, 31⟩ ⟨2026, 6, 1⟩ true = .ja ∧
     pensionsAuszahlung ⟨2026, 3, 10⟩ false = some ⟨2026, 7, 31⟩ ∧ pensionsAuszahlung ⟨2026, 3, 10⟩ true = none ∧
     anspruchRechtzeitig argKalender ⟨2026, 3, 16⟩ ⟨2026, 6, 16⟩ true = .ja ∧
     anspruchRechtzeitig argKalender ⟨2026, 3, 16⟩ ⟨2026, 6, 17⟩ true = .nein ∧
-    todAuszahlungBis [] ⟨2026, 3, 16⟩ = ⟨2026, 7, 7⟩ := by
+    anspruchRechtzeitig argKalender ⟨2009, 3, 16⟩ ⟨2009, 4, 1⟩ true = .offen ∧
+    todAuszahlungBis argKalender [] ⟨2026, 3, 16⟩ = some ⟨2026, 7, 7⟩ := by
   decide +kernel
 
 /-! ### Grenzfälle -/
 
 example :
     nachtragSofortFaellig false = .offen ∧ rueckzahlungZuErtraegen false = .offen ∧
-    rueckzahlungspflicht .weiterveranlagung true false ⟨2026, 1, 31⟩ ⟨2026, 2, 1⟩ = .offen ∧
-    rueckzahlungspflicht .tod true false ⟨2026, 1, 31⟩ ⟨2026, 2, 1⟩ = .offen ∧
-    rueckzahlungspflicht .nachDreiJahren true false ⟨2026, 1, 31⟩ ⟨2026, 2, 1⟩ = .offen ∧
-    rueckzahlungspflicht .uebertragung true false ⟨2026, 1, 31⟩ ⟨2026, 2, 1⟩ = .ja ∧
-    rueckzahlungspflicht .pension true false ⟨2026, 1, 31⟩ ⟨2026, 2, 1⟩ = .ja ∧
+    rueckzahlungspflicht .weiterveranlagung true false ⟨2026, 1, 31⟩ ⟨2026, 1, 31⟩ ⟨2026, 2, 1⟩ = .offen ∧
+    rueckzahlungspflicht .tod true false ⟨2026, 1, 31⟩ ⟨2026, 1, 31⟩ ⟨2026, 2, 1⟩ = .offen ∧
+    rueckzahlungspflicht .nachDreiJahren true false ⟨2026, 1, 31⟩ ⟨2026, 1, 31⟩ ⟨2026, 2, 1⟩ = .offen ∧
+    rueckzahlungspflicht .uebertragung true false ⟨2026, 1, 31⟩ ⟨2026, 1, 31⟩ ⟨2026, 2, 1⟩ = .ja ∧
+    rueckzahlungspflicht .pension true false ⟨2026, 1, 31⟩ ⟨2026, 1, 31⟩ ⟨2026, 2, 1⟩ = .ja ∧
     aufschubWirksam .uebertragung 1 true ⟨2026, 8, 1⟩ ⟨2026, 8, 31⟩ = .ja ∧
     aufschubWirksam .auszahlung 0 true ⟨2026, 8, 1⟩ ⟨2026, 8, 31⟩ = .nein ∧
-    ohneVoraussetzungen { beendigung := .kuendigungDurchArbeitgeber, beitragsmonate := 99 } = false ∧
-    spaetBerechtigt true true = .offen ∧ spaetBerechtigt false false = .offen ∧
+    ohneVoraussetzungen { beendigung := .kuendigungDurchArbeitgeber, beitragsmonate := 99, pensionsfall := .keiner } = false ∧
+    spaetBerechtigt .ja true true = .offen ∧ spaetBerechtigt .ja false false = .offen ∧
     anTraegerWeiter false false = .offen ∧ anTraegerWeiter true true = .offen ∧
-    zuweisungAnErtraege 35 4500 6000 true false true = .ja ∧ zuweisungAnErtraege 36 4500 6000 true false true = .nein ∧
-    zuweisungAnErtraege 20 4500 6000 true false true = .ja ∧ zuweisungAnErtraege 20 4501 6000 true false true = .nein ∧
-    zuweisungAnErtraege 20 4500000 6000000 true false true = .ja ∧
-    zuweisungAnErtraege 20 4500001 6000000 true false true = .nein := by
+    zuweisungAnErtraege ⟨2030, 1, 1⟩ 35 4500 6000 true false true = .ja ∧
+    zuweisungAnErtraege ⟨2030, 1, 1⟩ 36 4500 6000 true false true = .nein ∧
+    zuweisungAnErtraege ⟨2019, 1, 1⟩ 20 4500 6000 true false true = .ja ∧
+    zuweisungAnErtraege ⟨2030, 1, 1⟩ 20 4501 6000 true false true = .nein ∧
+    zuweisungAnErtraege ⟨2030, 1, 1⟩ 20 4500000 6000000 true false true = .ja ∧
+    zuweisungAnErtraege ⟨2030, 1, 1⟩ 20 4500001 6000000 true false true = .nein := by
   decide
 
 example :
     anspruchRechtzeitig argKalender ⟨2026, 3, 16⟩ ⟨2026, 4, 1⟩ false = .nein ∧
-    todAuszahlungBis [] ⟨2026, 3, 31⟩ = ⟨2026, 8, 7⟩ ∧
+    todAuszahlungBis argKalender [] ⟨2026, 3, 31⟩ = some ⟨2026, 8, 7⟩ ∧
+    -- Tod am 30. Oktober: die Frist endet am Samstag, 30. Jänner 2027, also am 1. Februar; der nächste
+    -- Monatsletzte danach ist der 28. Februar.
+    todAuszahlungBis argKalender [] ⟨2026, 10, 30⟩ = some ⟨2027, 3, 5⟩ ∧
+    anspruchRechtzeitig argKalender ⟨2026, 10, 30⟩ ⟨2027, 2, 1⟩ true = .ja ∧
+    erklaerungRechtzeitig argKalender ⟨2025, 1, 31⟩ (some ⟨2025, 3, 3⟩) (some ⟨2026, 3, 2⟩) ⟨2025, 9, 1⟩ = .offen ∧
     erklaerungRechtzeitig argKalender ⟨2025, 1, 31⟩ none none ⟨2025, 7, 31⟩ = .ja ∧
     erklaerungRechtzeitig argKalender ⟨2025, 1, 31⟩ none none ⟨2025, 8, 1⟩ = .nein ∧
     erklaerungRechtzeitig argKalender ⟨2025, 1, 31⟩ (some ⟨2025, 7, 31⟩) none ⟨2025, 9, 1⟩ = .offen ∧

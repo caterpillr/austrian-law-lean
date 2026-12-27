@@ -1,4 +1,5 @@
 import AustrianLawLean.BMSVG.Abfertigung
+import AustrianLawLean.Grundlagen.Fassungsstichtag
 
 /-!
 # Beiträge ohne Entgelt und Sonderfälle (§ 7, § 6 Abs 1 bis 4 BMSVG)
@@ -35,13 +36,15 @@ Nr. 53/2016“: § 3 Abs 1 KBGG 14,53 Euro täglich, § 5b Abs 1 KBGG
 
 ## Übergangsregeln
 
-* § 73 Abs 39: § 7 Abs 4 in der Fassung BGBl. I Nr. 64/2024 gilt ab 1. September 2022 für
-  Versicherungsfälle nach dem 31. August 2022.
+* § 73 Abs 39: § 7 Abs 4 in der Fassung BGBl. I Nr. 64/2024 gilt für Versicherungsfälle nach dem 31.
+  August 2022; lag der Zeitpunkt vor der Kundmachung (4. Juli 2024), nur bei einem nach § 800 Abs 2
+  ASVG bewilligten Antrag. Sonst gibt das Modell `offen`.
 * § 73 Abs 41: § 7 Abs 6a (Bildungskarenz) ist mit Ende des 31. März 2025 aufgehoben, gilt aber für
   bis dahin vereinbarte Bildungskarenzen mit Weiterbildungsgeld nach § 81 Abs 19 AlVG weiter.
 * § 73 Abs 36: § 7 in der Fassung BGBl. I Nr. 71/2021 ab 1. Jänner 2020.
-* § 73 Abs 31: Für Geburten vor dem 1. März 2017 gilt § 7 Abs 5 alt (nicht modelliert).
-* § 73 Abs 23: § 7 Abs 6 für Freistellungen, die nach dem 31. Dezember 2013 beginnen.
+* § 73 Abs 31: Für Geburten vor dem 1. März 2017 gilt § 7 Abs 5 alt (nicht modelliert, `offen`).
+* § 73 Abs 23: § 7 Abs 6 für Freistellungen, die nach dem 31. Dezember 2013 beginnen (davor `offen`).
+* § 73 Abs 41: § 6 Abs 4 erster Satz in der geltenden Fassung ab 1. April 2025 (davor `offen`).
 
 ## Rechtsprechung
 
@@ -63,6 +66,14 @@ Entscheidungstexte `Mitarbeitervorsorge Beitrag Wochengeld` beim VwGH: 0 Treffer
 
 ## Spannungen
 
+### § 6 Abs 3 Satz 2: Arbeitgeber (Bund)
+**Art:** Höchstgericht
+Der Wortlaut spricht vom „Arbeitgeber (Bund)“. Der OGH wendet den Satz auf private Arbeitgeber an:
+RS0125125 sagt, § 6 Abs 3 Satz 2 verschaffe einem Arbeitnehmer in der Insolvenz des Arbeitgebers
+keinen Anspruch auf Insolvenz-Entgelt, wenn sein Anspruch weder auf einem rechtskräftigen Urteil noch
+auf einem Vergleich beruht. Ob der Satz außerhalb des Bundes gilt, entscheidet das Modell nicht
+(`BMSVG.BesondereBeitraege7.nachzahlungAn` gibt dann `offen`).
+
 ### § 7 Abs 1: Zeitraum über zwölf Monate beim Einsatz- und Aufschubpräsenzdienst
 **Art:** Wortlaut
 Satz 2 nimmt nur den Zeitsoldaten (Z 5), den Auslandseinsatzpräsenzdienst (Z 9) und den
@@ -82,17 +93,22 @@ Sonderwochengeldes fortgezahlt werden, in die Bemessungsgrundlage gehören, läs
 ## Befunde
 
 * **Wochengeld und Sonderwochengeld unterscheiden sich (`sonderwochengeld_offen`).**
+* **Nachzahlung an den Arbeitnehmer nur beim Bund sicher (`bmsvg_nachzahlung_nur_bund`).**
 * **Karenz ohne Kinderbetreuungsgeld:** § 7 kennt dafür keinen Beitrag; § 6 rechnet nach dem
   Entgelt, das dann nicht anfällt.
 * **Beitrag beim Kinderbetreuungsgeld nur bei höchstens drei Jahren Abstand
   (`kbg_dreiJahre_grenze`).**
 
 **Annahmen:** Beträge in Cent, ganzzahlig abgerundet. Die fiktiven Tagesbeträge gelten je Tag des
-Dienstes oder der Freistellung. `monat` ist der wievielte Monat des jeweiligen Dienstes (ab 1); mehr
+Dienstes oder der Freistellung. Für freie Dienstverhältnisse gelten § 6 Abs 4 und § 7 Abs 6 nicht (§ 1
+Abs 1a Z 2, `BMSVG.GeltungBegriffe2.anwendbar`); `bemessung4` und `freistellungBeitragCent` rechnen
+nur für Arbeitsverhältnisse. `monat` ist der wievielte Monat des jeweiligen Dienstes (ab 1); mehr
 als zwölf Monate liegen ab dem 13. vor.
 
 ## Nicht modelliert
 
+* @nicht-modelliert p7/abs8/satz1: Verweis auf § 6 Abs 1 bis 3 für die Einhebung; kein eigener
+  Tatbestand.
 * @nicht-modelliert p6/abs1b/satz1-3: Meldungen an den Krankenversicherungsträger.
 * @nicht-modelliert p6/abs2/satz1-3: Eintreibung, Verzugszinsen und Prüfung nach ASVG.
 * @nicht-modelliert p6/abs2a/satz2: Vereinbarung nach § 58 Abs 8 ASVG.
@@ -105,13 +121,22 @@ als zwölf Monate liegen ab dem 13. vor.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6, 7 BMSVG (Beiträge ohne Entgelt) | `wehrdienstSchuldner`, `kbgBeitragAnspruch`, `sonderwochengeld_offen`
+-- Modultabelle: §§ 6, 7 BMSVG (Beiträge ohne Entgelt) | `wehrdienstSchuldner`, `kbgBeitragAnspruch`, `sonderwochengeld_offen`, `bmsvg_nachzahlung_nur_bund`
 
 namespace AustrianLawLean.BMSVG.BesondereBeitraege7
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.BMSVG.Abfertigung (laufenderBeitrag)
+open AustrianLawLean.Grundlagen.Fassungsstichtag (seit abStichtag)
+
+/-- § 73 Abs 39: § 7 Abs 4 neu für Versicherungsfälle nach dem 31. August 2022; vor der Kundmachung
+    (4. Juli 2024) nur mit bewilligtem Antrag nach § 800 Abs 2 ASVG (`antragBewilligt`). `ja`: die
+    geltende Fassung ist anzuwenden, sonst `offen`. -/
+def fassung39 (versicherungsfall : Datum) (antragBewilligt : Bool) : Wertung :=
+  if Datum.lt ⟨2022, 8, 31⟩ versicherungsfall &&
+      (Datum.le ⟨2024, 7, 4⟩ versicherungsfall || antragBewilligt)
+  then .ja else .offen
 
 /-- § 3 Abs 1 KBGG alte Fassung: 14,53 Euro täglich (Cent). -/
 def kbgAltTagCent : Nat := 1453
@@ -175,16 +200,21 @@ def krankengeldBeitrag (aufrecht : Bool) (vormonatOhneSonderzahlungenCent : Nat)
   if aufrecht then some (laufenderBeitrag (vormonatOhneSonderzahlungenCent / 2)) else none
 
 /-- Ob Sonderzahlungen in die Grundlage beim Wochengeld oder Sonderwochengeld gehören
-    (§ 7 Abs 4 Satz 1).
+    (§ 7 Abs 4 Satz 1). `offen`, wenn die geltende Fassung nicht anzuwenden ist (`fassung39`).
     @key p7/abs4/satz1 -/
-def sonderzahlungenInBasis (sonderwochengeld fortgezahlt : Bool) : Wertung :=
-  if fortgezahlt then (if sonderwochengeld then .offen else .nein) else .ja
+def sonderzahlungenInBasis (versicherungsfall : Datum) (antragBewilligt sonderwochengeld fortgezahlt : Bool) :
+    Wertung :=
+  if fassung39 versicherungsfall antragBewilligt ≠ .ja then .offen
+  else if fortgezahlt then (if sonderwochengeld then .offen else .nein) else .ja
 
 /-- § 7 Abs 4 Satz 1: Monatsentgelt aus den letzten drei Kalendermonaten vor dem Versicherungsfall:
     Entgelt der drei Monate samt anteiliger Sonderzahlungen (wenn sie hineingehören), durch drei.
+    `none`: geltende Fassung nicht anzuwenden (`fassung39`).
     @key p7/abs4/satz1 -/
-def wochengeldBasis (entgelt3MonateCent anteiligeSz3MonateCent : Nat) (szHinein : Bool) : Nat :=
-  (entgelt3MonateCent + if szHinein then anteiligeSz3MonateCent else 0) / 3
+def wochengeldBasis (versicherungsfall : Datum) (antragBewilligt : Bool)
+    (entgelt3MonateCent anteiligeSz3MonateCent : Nat) (szHinein : Bool) : Option Nat :=
+  if fassung39 versicherungsfall antragBewilligt ≠ .ja then none
+  else some ((entgelt3MonateCent + if szHinein then anteiligeSz3MonateCent else 0) / 3)
 
 /-- Lage beim neuerlichen Beschäftigungsverbot (§ 7 Abs 4 Z 1 bis 3). `monate`: Dauer der
     Beschäftigung dazwischen in ganzen Kalendermonaten. -/
@@ -225,13 +255,15 @@ inductive Letztes where
 
 /-- § 7 Abs 5: Beitrag zu Lasten des FLAF, wenn der Zeitraum zwischen dem Ende des letzten
     Arbeitsverhältnisses und dem Beginn des Kinderbetreuungsgeldes nicht mehr als drei Jahre
-    beträgt. Es ist ein Zeitraum, keine Frist: kein Verschieben an freien Tagen.
+    beträgt. Es ist ein Zeitraum, keine Frist: kein Verschieben an freien Tagen. Für Geburten vor dem
+    1. März 2017 (§ 73 Abs 31) `offen`.
     @key p7/abs5 -/
-def kbgBeitragAnspruch (letztes : Letztes) (kbgBeginn : Datum) : Wertung :=
-  match letztes with
-  | .aufrecht => .ja
-  | .beendet ende => Wertung.ofBool (Datum.le kbgBeginn (ende.plusJahre 3))
-  | .keines => .nein
+def kbgBeitragAnspruch (geburt : Datum) (letztes : Letztes) (kbgBeginn : Datum) : Wertung :=
+  seit ⟨2017, 3, 1⟩ geburt <|
+    match letztes with
+    | .aufrecht => .ja
+    | .beendet ende => Wertung.ofBool (Datum.le kbgBeginn (ende.plusJahre 3))
+    | .keines => .nein
 
 /-- § 7 Abs 5: 1,53 vH des bezogenen Tagesbetrages.
     @key p7/abs5 -/
@@ -239,9 +271,10 @@ def kbgBeitragCent (bezogenerTagesbetragCent tage : Nat) : Nat :=
   beitragAusTagsatzCent bezogenerTagesbetragCent tage
 
 /-- § 7 Abs 6 Satz 1: Freistellung nach §§ 14a, 14b AVRAG oder Pflegekarenz nach § 14c: Beitrag zu
-    Lasten des Bundes aus 26,60 Euro täglich.
+    Lasten des Bundes aus 26,60 Euro täglich. `beginn` der Freistellung; vor 2014 (§ 73 Abs 23) `none`.
     @key p7/abs6/satz1 -/
-def freistellungBeitragCent (tage : Nat) : Nat := beitragAusTagsatzCent kbgPauschalAltTagCent tage
+def freistellungBeitragCent (beginn : Datum) (tage : Nat) : Option Nat :=
+  abStichtag ⟨2014, 1, 1⟩ beginn (beitragAusTagsatzCent kbgPauschalAltTagCent tage)
 
 /-- § 73 Abs 41: Der aufgehobene § 7 Abs 6a gilt nur noch für Bildungskarenzen, die bis Ende des
     31. März 2025 vereinbart wurden, mit Weiterbildungsgeld nach § 81 Abs 19 AlVG. -/
@@ -265,10 +298,6 @@ def ueberweiser56 (buakBereich : Bool) : Ueberweiser :=
     @key p7/abs7/satz2 -/
 def kbgBeitragZurueck (kbgZurueckgefordert : Bool) : Wertung :=
   if kbgZurueckgefordert then .ja else .offen
-
-/-- § 7 Abs 8 Satz 1: Für die Einhebung der Beiträge nach Abs 1 bis 6 gilt § 6 Abs 1 bis 3.
-    @key p7/abs8/satz1 -/
-def einhebungsAbsaetze : List Nat := [1, 2, 3]
 
 /-! ## § 6 -/
 
@@ -301,21 +330,28 @@ def zahlungsweiseAenderbarZum (stichtag : Datum) : Wertung :=
 inductive Nachzahlungsempfaenger where
   | bvKasse
   | arbeitnehmerDirekt
+  | offen
   deriving DecidableEq, Repr
 
 /-- § 6 Abs 3: Nach einer Prüfung an die BV-Kasse; aus beendetem Arbeitsverhältnis aufgrund eines
-    rechtskräftigen Urteils oder Vergleichs direkt an den Arbeitnehmer als Abfertigung.
+    rechtskräftigen Urteils oder Vergleichs direkt an den Arbeitnehmer als Abfertigung. Der Satz nennt
+    den „Arbeitgeber (Bund)“; für andere Arbeitgeber `offen` (Spannungen, RS0125125).
     @key p6/abs3/satz1
     @key p6/abs3/satz2 -/
-def nachzahlungAn (urteilOderVergleich arbeitsverhaeltnisBeendet : Bool) : Nachzahlungsempfaenger :=
-  if urteilOderVergleich && arbeitsverhaeltnisBeendet then .arbeitnehmerDirekt else .bvKasse
+def nachzahlungAn (urteilOderVergleich arbeitsverhaeltnisBeendet arbeitgeberIstBund : Bool) :
+    Nachzahlungsempfaenger :=
+  if urteilOderVergleich && arbeitsverhaeltnisBeendet then
+    (if arbeitgeberIstBund then .arbeitnehmerDirekt else .offen)
+  else .bvKasse
 
 /-- § 6 Abs 4 Satz 1 und 2: Bei Altersteilzeit, Teilpension, Wiedereingliederungsteilzeit u. a.
-    zählt das Entgelt vor der Herabsetzung; bei Kurzarbeit zählt das höhere von beiden.
+    zählt das Entgelt vor der Herabsetzung; bei Kurzarbeit zählt das höhere von beiden. `stichtag` der
+    Beitragsmonat; vor dem 1. April 2025 (§ 73 Abs 41) `none`.
     @key p6/abs4/satz1
     @key p6/abs4/satz2 -/
-def bemessung4 (vorHerabsetzungCent waehrendCent : Nat) (kurzarbeit : Bool) : Nat :=
-  if kurzarbeit then max vorHerabsetzungCent waehrendCent else vorHerabsetzungCent
+def bemessung4 (stichtag : Datum) (vorHerabsetzungCent waehrendCent : Nat) (kurzarbeit : Bool) : Option Nat :=
+  abStichtag ⟨2025, 4, 1⟩ stichtag
+    (if kurzarbeit then max vorHerabsetzungCent waehrendCent else vorHerabsetzungCent)
 
 /-! ## Sätze und Beispiele -/
 
@@ -326,16 +362,31 @@ theorem bmsvg_zeitsoldat_nach_zwoelf :
 
 /-- Sonderwochengeld mit fortgezahlten Sonderzahlungen ist offen, Wochengeld nicht. -/
 theorem sonderwochengeld_offen :
-    sonderzahlungenInBasis true true = .offen ∧ sonderzahlungenInBasis false true = .nein := by decide
+    sonderzahlungenInBasis ⟨2026, 1, 1⟩ false true true = .offen ∧
+    sonderzahlungenInBasis ⟨2026, 1, 1⟩ false false true = .nein := by decide
+
+/-- Nach einem Urteil aus einem beendeten Arbeitsverhältnis zahlt der Bund direkt; für andere
+    Arbeitgeber ist das offen. -/
+theorem bmsvg_nachzahlung_nur_bund :
+    nachzahlungAn true true true = .arbeitnehmerDirekt ∧ nachzahlungAn true true false = .offen ∧
+    nachzahlungAn true false true = .bvKasse ∧ nachzahlungAn false true false = .bvKasse := by decide
 
 /-- Genau drei Jahre Abstand reichen noch, ein Tag mehr nicht. -/
 theorem kbg_dreiJahre_grenze :
-    kbgBeitragAnspruch (.beendet ⟨2023, 6, 30⟩) ⟨2026, 6, 30⟩ = .ja ∧
-    kbgBeitragAnspruch (.beendet ⟨2023, 6, 30⟩) ⟨2026, 7, 1⟩ = .nein := by decide
+    kbgBeitragAnspruch ⟨2026, 1, 1⟩ (.beendet ⟨2023, 6, 30⟩) ⟨2026, 6, 30⟩ = .ja ∧
+    kbgBeitragAnspruch ⟨2026, 1, 1⟩ (.beendet ⟨2023, 6, 30⟩) ⟨2026, 7, 1⟩ = .nein := by decide
 
 /-- Krankengeld: Grundlage ist die Hälfte des Vormonats, ohne Arbeitsverhältnis nichts. -/
 theorem bmsvg_krankengeld_haelfte :
     krankengeldBeitrag true 300000 = some 2295 ∧ krankengeldBeitrag false 300000 = none := by decide
+
+/-- § 73 Abs 39: ab 4. Juli 2024 ohne Antrag, davor (nach dem 31. August 2022) nur mit Antrag. -/
+example :
+    fassung39 ⟨2024, 7, 4⟩ false = .ja ∧ fassung39 ⟨2024, 7, 3⟩ false = .offen ∧
+    fassung39 ⟨2024, 7, 3⟩ true = .ja ∧ fassung39 ⟨2022, 9, 1⟩ true = .ja ∧
+    fassung39 ⟨2022, 8, 31⟩ true = .offen ∧
+    wochengeldBasis ⟨2022, 8, 31⟩ true 900000 0 false = none ∧
+    sonderzahlungenInBasis ⟨2022, 8, 31⟩ true false false = .offen := by decide
 
 example :
     wehrdienstSchuldner (.praesenz 6) 13 true = ⟨.offen, .ja⟩ ∧
@@ -343,21 +394,23 @@ example :
     wehrdienstSchuldner .ausbildung 13 true = ⟨.nein, .nein⟩ ∧
     wehrdienstSchuldner (.praesenz 1) 6 false = ⟨.nein, .nein⟩ ∧
     zivildienstArbeitgeber true = .ja ∧ rechtstraegerSchuldet false = .offen ∧
-    beitragAusTagsatzCent kbgAltTagCent 30 = 666 ∧ freistellungBeitragCent 30 = 1220 ∧
-    wochengeldBasis 900000 150000 true = 350000 ∧ wochengeldBasis 900000 150000 false = 300000 ∧
+    beitragAusTagsatzCent kbgAltTagCent 30 = 666 ∧ freistellungBeitragCent ⟨2026, 1, 1⟩ 30 = some 1220 ∧
+    wochengeldBasis ⟨2026, 1, 1⟩ false 900000 150000 true = some 350000 ∧
+    wochengeldBasis ⟨2026, 1, 1⟩ false 900000 150000 false = some 300000 ∧
     grundlage4 .unmittelbarNachKarenz = .monatVorFrueheremVerbot ∧
     grundlage4 (.beschaeftigungImSelben 2) = .monatVorFrueheremVerbot ∧
     grundlage4 (.beschaeftigungImSelben 3) = .dreiMonate ∧
     grundlage4 (.beschaeftigungImNeuen 2) = .letzterVollerMonatVorNeuemVerbot ∧
-    kbgBeitragAnspruch .aufrecht ⟨2026, 1, 1⟩ = .ja ∧ kbgBeitragAnspruch .keines ⟨2026, 1, 1⟩ = .nein ∧
+    kbgBeitragAnspruch ⟨2026, 1, 1⟩ .aufrecht ⟨2026, 1, 1⟩ = .ja ∧
+    kbgBeitragAnspruch ⟨2026, 1, 1⟩ .keines ⟨2026, 1, 1⟩ = .nein ∧
     altAbs6aAnwendbar ⟨2025, 3, 31⟩ true = .ja ∧ altAbs6aAnwendbar ⟨2025, 4, 1⟩ true = .nein ∧
     ueberweiser56 true = .urlaubsUndAbfertigungskasse ∧ kbgBeitragZurueck true = .ja ∧
-    einhebungsAbsaetze = [1, 2, 3] ∧ laufend 2 true false 300000 = 4590 ∧
+    laufend 2 true false 300000 = 4590 ∧
     jaehrlicherBetragCent true 10000 = some 10250 ∧ jaehrlicherBetragCent false 10000 = none ∧
     jaehrlichFaelligBeiEnde ⟨2026, 12, 3⟩ = ⟨2027, 1, 15⟩ ∧
     zahlungsweiseAenderbarZum ⟨2026, 6, 30⟩ = .nein ∧
-    nachzahlungAn true true = .arbeitnehmerDirekt ∧ nachzahlungAn true false = .bvKasse ∧
-    bemessung4 300000 200000 false = 300000 ∧ bemessung4 300000 310000 true = 310000 ∧
+    bemessung4 ⟨2026, 1, 1⟩ 300000 200000 false = some 300000 ∧
+    bemessung4 ⟨2026, 1, 1⟩ 300000 310000 true = some 310000 ∧
     kbgBeitragCent 1453 30 = 666 := by
   decide
 
@@ -368,11 +421,17 @@ example :
     wehrdienstSchuldner (.praesenz 9) 13 false = ⟨.nein, .offen⟩ ∧
     wehrdienstSchuldner (.praesenz 8) 13 true = ⟨.offen, .ja⟩ ∧ wehrdienstSchuldner (.praesenz 8) 13 false = ⟨.nein, .offen⟩ ∧
     wehrdienstSchuldner (.praesenz 7) 13 true = ⟨.ja, .nein⟩ ∧ wehrdienstSchuldner (.praesenz 7) 13 false = ⟨.nein, .nein⟩ ∧
-    rechtstraegerSchuldet true = .ja ∧ sonderzahlungenInBasis true false = .ja ∧ sonderzahlungenInBasis false false = .ja ∧
-    wochengeldBasis 900000 150000 true = 350000 ∧ wochengeldBasis 3 0 false = 1 ∧
+    rechtstraegerSchuldet true = .ja ∧ sonderzahlungenInBasis ⟨2026, 1, 1⟩ false true false = .ja ∧
+    sonderzahlungenInBasis ⟨2026, 1, 1⟩ false false false = .ja ∧
+    wochengeldBasis ⟨2026, 1, 1⟩ false 3 0 false = some 1 ∧
+    kbgBeitragAnspruch ⟨2017, 2, 28⟩ .aufrecht ⟨2017, 3, 1⟩ = .offen ∧
+    kbgBeitragAnspruch ⟨2017, 3, 1⟩ .aufrecht ⟨2017, 3, 1⟩ = .ja ∧
+    freistellungBeitragCent ⟨2013, 12, 31⟩ 1 = none ∧ freistellungBeitragCent ⟨2014, 1, 1⟩ 1 = some 40 ∧
+    bemessung4 ⟨2025, 3, 31⟩ 1 1 false = none ∧ bemessung4 ⟨2025, 4, 1⟩ 1 2 false = some 1 ∧
     grundlage4 .sonst = .dreiMonate ∧ grundlage4 (.beschaeftigungImNeuen 3) = .dreiMonate ∧
-    freistellungBeitragCent 1 = 40 ∧ ueberweiser56 false = .krankenversicherungstraeger ∧
-    kbgBeitragZurueck false = .offen ∧ laufend 1 true true 300000 = 4590 ∧ laufend 1 true false 300000 = 0 ∧
+    ueberweiser56 false = .krankenversicherungstraeger ∧
+    kbgBeitragZurueck false = .offen ∧ laufend 1 true true 300000 = 4590 ∧
+    laufend 1 false true 300000 = 4590 ∧ laufend 1 true false 300000 = 0 ∧
     jaehrlicherBetragCent true 40 = some 41 ∧
     jaehrlichFaelligBeiEnde ⟨2026, 11, 3⟩ = ⟨2026, 12, 15⟩ ∧
     zahlungsweiseAenderbarZum ⟨2026, 12, 31⟩ = .ja ∧ zahlungsweiseAenderbarZum ⟨2026, 11, 30⟩ = .nein ∧

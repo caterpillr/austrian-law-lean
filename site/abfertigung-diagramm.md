@@ -2,7 +2,7 @@
 
 [← Alle Diagramme](diagramme.md)
 
-Seit 2003 zahlt der Arbeitgeber für die Abfertigung laufend in eine Vorsorgekasse ein. Ob Sie das Geld beim Ende eines Jobs schon haben können, hängt davon ab, wie und wann der Job endet. Der Baum folgt §§ 14 und 17 des Betrieblichen Mitarbeiter- und Selbständigenvorsorgegesetzes.
+Seit 2003 zahlt der Arbeitgeber für die Abfertigung laufend in eine Vorsorgekasse ein. Ob Sie das Geld beim Ende eines Jobs schon haben können, hängt davon ab, wie und wann der Job endet. Der Baum folgt §§ 14, 17 und 47 des Betrieblichen Mitarbeiter- und Selbständigenvorsorgegesetzes.
 
 Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index.html#haftungsausschluss)).
 
@@ -11,10 +11,11 @@ Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index
 ## Was Sie wissen sollten
 
 * **Selbst gekündigt heißt nicht verloren.** Das Geld bleibt in der Kasse. Sie können später darüber verfügen, wenn bei einem folgenden Job ein Anspruch besteht.
+* **Alte Ansprüche:** Wer in die neue Abfertigung gewechselt ist und die alten Ansprüche nicht mitgenommen hat, kann daneben weiter nach den alten Regeln etwas vom Arbeitgeber bekommen. Der Baum rechnet das nicht.
 * **Die 36 Monate** zählen über alle Arbeitgeber zusammen. Monate aus Jobs, die noch laufen, zählen nicht.
-* **Sechs Monate Zeit:** Wer nichts erklärt, verliert nichts. Das Geld wird weiter veranlagt. Ein Gerichtsverfahren über den Job kann die Frist verlängern.
+* **Sechs Monate Zeit:** Wer nichts erklärt, verliert nichts. Das Geld wird weiter veranlagt. Anders bei Pension: Dann zahlt die Kasse von selbst aus, wenn Sie nichts anderes verlangen. Ein Gerichtsverfahren über den Job kann die Frist verlängern.
 * **Wann kommt das Geld?** Fällig ist es am Ende des zweitfolgenden Monats nach Ihrer Erklärung, dann folgen fünf Bankarbeitstage.
-* **Job nach einer Pension:** Dann geht nur die Auszahlung oder die Überweisung in eine Pensionsvorsorge, ohne die obigen Voraussetzungen.
+* **Job nach einer Pension:** Dann geht nur die Auszahlung oder die Überweisung in eine Pensionsvorsorge, ohne die übrigen Voraussetzungen. Das gilt auch für einen geringfügigen Job, den Sie schon vor der Pension hatten.
 * **Todesfall:** Ehegatten, eingetragene Partner und Kinder mit Familienbeihilfe können die Auszahlung binnen drei Monaten verlangen.
 
 ## Was bewiesen ist

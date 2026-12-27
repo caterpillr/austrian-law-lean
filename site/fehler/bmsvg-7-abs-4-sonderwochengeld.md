@@ -21,7 +21,7 @@ Der erste Teil ist im Text durchgeführt. Zum zweiten vermerkt das RIS, die Anwe
 
 ## Folge
 
-Der erste Halbsatz gilt ausdrücklich auch für das Sonderwochengeld, die Ausnahme am Ende nennt es nicht. Ob Sonderzahlungen, die während des Sonderwochengeldes fortgezahlt werden, in die Bemessungsgrundlage gehören, ist offen. Die Absicht der Novelle spricht dafür, sie wie beim Wochengeld außer Acht zu lassen.
+Der erste Halbsatz gilt ausdrücklich auch für das Sonderwochengeld, die Ausnahme am Ende nennt es nicht. Ob Sonderzahlungen, die während des Sonderwochengeldes fortgezahlt werden, in die Bemessungsgrundlage gehören, ist offen. Dass die Novelle die Ausnahme ausdehnen wollte, zeigt nur die Änderungsanweisung selbst; die Materialien wurden nicht gelesen. Die Anweisung spricht dafür, sie wie beim Wochengeld außer Acht zu lassen.
 
 ## Rechtsprechung
 
@@ -29,4 +29,4 @@ Nicht gefunden. OGH, Normsuche `BMSVG §7` am 27. Dezember 2026: 0 Treffer.
 
 ## Was das Modell tut
 
-`BMSVG.BesondereBeitraege7.sonderzahlungenInBasis` gibt beim Sonderwochengeld mit fortgezahlten Sonderzahlungen `offen`.
+`BMSVG.BesondereBeitraege7.sonderzahlungenInBasis` gibt beim Sonderwochengeld mit fortgezahlten Sonderzahlungen `offen`, ebenso für Versicherungsfälle, für die die neue Fassung nicht gilt.

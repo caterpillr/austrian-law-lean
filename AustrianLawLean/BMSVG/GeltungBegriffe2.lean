@@ -40,13 +40,17 @@ Treffer (RS0130236, siehe `BMSVG.BesondereBeitraege7`); Volltextsuche zu § 1 ni
 
 ## Befunde
 
+* **Freie Dienstverhältnisse nur Teil 1 und 2 (`bmsvg_freie_teil1und2`):** und nur die drei in § 1
+  Abs 1a genannten Arten; einige Stellen gelten für sie nicht.
 * **Bauarbeiter gehen über das BUAG (`bmsvg_buag_eigener_weg`).**
 * **Abtreten und verpfänden geht nicht, solange man nicht verfügen kann
   (`bmsvg_abtretung_unwirksam`):** Ob sie danach wirksam sind, sagt § 8 nicht.
 
 **Annahmen:** Die Ausnahmen des § 1 Abs 2 sind Eingaben; ob jemand zum Kreis gehört, wird nicht
-geprüft. Für freie Dienstverhältnisse gelten § 1 Abs 1a Z 1 (Begriffe) und Z 2 (Ausschlüsse) wie
-aufgezählt.
+geprüft. Die Vertragsart ist eine Eingabe; freie Dienstverträge außerhalb der drei genannten Arten
+fallen nicht darunter. Die Ausschlüsse des § 1 Abs 1a Z 2 gibt `anwendbar`; die Funktionen, die
+die betroffenen Stellen rechnen, nennen das in ihrem Kopf (`BMSVG.BesondereBeitraege7`,
+`BMSVG.KassenAuswahl9`, `BMSVG.AuszahlungFaellig15`).
 
 ## Nicht modelliert
 
@@ -62,7 +66,7 @@ aufgezählt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 bis 5, 8 BMSVG | `bmsvg_buag_eigener_weg`, `bmsvg_abtretung_unwirksam`
+-- Modultabelle: §§ 1 bis 5, 8 BMSVG | `bmsvg_buag_eigener_weg`, `bmsvg_abtretung_unwirksam`, `bmsvg_freie_teil1und2`
 
 namespace AustrianLawLean.BMSVG.GeltungBegriffe2
 
@@ -77,15 +81,26 @@ inductive Ausnahme where
   | bundesforsteKollektivvertrag
   deriving DecidableEq, Repr
 
-/-- Wie weit das BMSVG gilt. -/
+/-- Die Vertragsart. Freie Dienstverhältnisse nennt § 1 Abs 1a nur in drei Arten. -/
+inductive Vertragsart where
+  | arbeitsverhaeltnis
+  | freiAsvg4Abs4
+  | freiGeringfuegig
+  | freiVorstandsmitglied
+  | freiSonstiges
+  deriving DecidableEq, Repr
+
+/-- Wie weit das BMSVG gilt. `alleTeile`: die Teile 1 bis 3; `teil1und2`: Teile 1 und 2 samt § 48 Abs 1. -/
 inductive Geltung where
   | alleTeile
+  | teil1und2
   | nurTeilZwei
   | nicht
   deriving DecidableEq, Repr
 
 /-- § 1 Abs 1, Abs 1a Satz 1 und 2 und Abs 2: privatrechtliche Arbeitsverhältnisse und freie
-    Dienstverhältnisse; Ausnahmen; bei land- und forstwirtschaftlichen Arbeitern nur der 2. Teil.
+    Dienstverhältnisse; Ausnahmen (auch für freie); bei land- und forstwirtschaftlichen Arbeitern
+    nur der 2. Teil.
     @key p1/abs1/satz1
     @key p1/abs1/satz2
     @key p1/abs1a/satz1
@@ -96,10 +111,16 @@ inductive Geltung where
     @key p1/abs2/z3
     @key p1/abs2/z4
     @key p1/abs2/z5 -/
-def geltung (privatrechtlich : Bool) : Option Ausnahme → Geltung
+def geltung (art : Vertragsart) (privatrechtlich : Bool) : Option Ausnahme → Geltung
   | some .landForstArbeiter => .nurTeilZwei
   | some _ => .nicht
-  | none => if privatrechtlich then .alleTeile else .nicht
+  | none =>
+    if privatrechtlich then
+      match art with
+      | .arbeitsverhaeltnis => .alleTeile
+      | .freiAsvg4Abs4 | .freiGeringfuegig | .freiVorstandsmitglied => .teil1und2
+      | .freiSonstiges => .nicht
+    else .nicht
 
 /-- § 1 Abs 1a Z 2: Stellen, die für freie Dienstverhältnisse nicht gelten. -/
 inductive Ausschluss where
@@ -112,11 +133,17 @@ inductive Ausschluss where
   | zeitenNachEnde14abs2
   deriving DecidableEq, Repr
 
-/-- @key p1/abs1a/z2/satz1
-    @key p1/abs1a/z2/satz2 -/
+/-- § 1 Abs 1a Z 2: die aufgezählten Stellen. -/
 def freieOhne : List Ausschluss :=
   [.altersteilzeit6abs4, .freistellung7abs6, .bildungskarenz7abs6a, .schlichtung9abs2,
     .schlichtung9abs3und4, .hemmung10abs2und3, .zeitenNachEnde14abs2]
+
+/-- § 1 Abs 1a Z 2: Gilt die Stelle für diese Vertragsart? Für Arbeitsverhältnisse jede, für freie
+    Dienstverhältnisse die aufgezählten nicht (ob das BMSVG überhaupt gilt, sagt `geltung`).
+    @key p1/abs1a/z2/satz1
+    @key p1/abs1a/z2/satz2 -/
+def anwendbar (art : Vertragsart) (stelle : Ausschluss) : Bool :=
+  art == .arbeitsverhaeltnis || !freieOhne.contains stelle
 
 /-- Welche Regeln für Arbeitsverhältnisse nach dem BUAG gelten. -/
 inductive Regelwerk where
@@ -164,12 +191,22 @@ def abtretungWirksam (verfuegbarAlsAbfertigung : Bool) : Wertung :=
 /-- Bauarbeiter nach dem BUAG haben ihr eigenes Regelwerk. -/
 theorem bmsvg_buag_eigener_weg : regelwerk true = .nachBuag ∧ regelwerk false = .bmsvg := by decide
 
+/-- Ein freies Dienstverhältnis der genannten Arten unterliegt den Teilen 1 und 2; ein sonstiger
+    freier Vertrag nicht, und § 14 Abs 2 Z 4 letzter Satz gilt für freie Dienstverhältnisse nicht. -/
+theorem bmsvg_freie_teil1und2 :
+    geltung .freiGeringfuegig true none = .teil1und2 ∧ geltung .freiSonstiges true none = .nicht ∧
+    anwendbar .freiGeringfuegig .zeitenNachEnde14abs2 = false ∧
+    anwendbar .arbeitsverhaeltnis .zeitenNachEnde14abs2 = true := by decide
+
 /-- Solange man nicht verfügen kann, ist die Abtretung unwirksam. -/
 theorem bmsvg_abtretung_unwirksam : abtretungWirksam false = .nein ∧ abtretungWirksam true = .offen := by decide
 
 example :
-    geltung true none = .alleTeile ∧ geltung false none = .nicht ∧
-    geltung true (some .landForstArbeiter) = .nurTeilZwei ∧ geltung true (some .laenderGemeinden) = .nicht ∧
+    geltung .arbeitsverhaeltnis true none = .alleTeile ∧ geltung .arbeitsverhaeltnis false none = .nicht ∧
+    geltung .freiAsvg4Abs4 true none = .teil1und2 ∧ geltung .freiVorstandsmitglied true none = .teil1und2 ∧
+    geltung .freiAsvg4Abs4 false none = .nicht ∧
+    geltung .arbeitsverhaeltnis true (some .landForstArbeiter) = .nurTeilZwei ∧
+    geltung .freiAsvg4Abs4 true (some .laenderGemeinden) = .nicht ∧
     freieOhne.length = 7 ∧ anwartschaftsberechtigt false true = true ∧
     anwartschaftCent ⟨1000, 20, 500, 10, 5, 7, -100⟩ = 1382 := by
   decide

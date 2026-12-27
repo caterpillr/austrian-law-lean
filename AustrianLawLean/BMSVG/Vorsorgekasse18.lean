@@ -60,27 +60,36 @@ Volltextsuche `Kapitalgarantie Vorsorgekasse`: 0 Treffer.
 
 ## Befunde
 
+* **Eigenmittel und Rücklage werden aufgerundet (`bmsvg_mindestbetraege_aufgerundet`):** Ein
+  Mindestbetrag darf durch Rundung nicht kleiner werden.
 * **Keine Zinsgarantie ohne Zusage (`bmsvg_zinsgarantie_keine_pflicht`):** Das Gesetz erlaubt sie,
   verlangt sie nicht.
 * **Rücklage bis 1 vH (`bmsvg_ruecklage_deckel`).**
 
-**Annahmen:** Beträge in Cent, abgerundet; Zinssätze in Basispunkten. Ob die Zuführung zur Rücklage
+**Annahmen:** Beträge in Cent; Mindestbeträge (Eigenmittel, Zuführung, Deckel) aufgerundet, sonst
+abgerundet; Zinssätze in Basispunkten. Ob die Zuführung zur Rücklage
 jährlich erfolgt, sagt § 20 Abs 2 nicht; `zufuehrungCent` rechnet eine Zuführung.
 
 ## Nicht modelliert
 
+* @nicht-modelliert p18/abs2: Wem die Beiträge gehören (Eigentum der BV-Kasse als offene
+  Verwaltungstreuhand); ein Tatbestand mit Rechtsfolge ist an der Stelle nicht genannt.
 * @nicht-modelliert p18/abs3: MVK-Leitzahl und Meldung an den Dachverband.
 * @nicht-modelliert p20/abs4/satz4: Prüfung der Absicherung durch den Bankprüfer.
 * @nicht-modelliert p21/abs2: Mitbestimmung nach § 110 ArbVG über den Betriebsrat (nur die Sitzzahl
   in `aufsichtsratSitze`).
 * @nicht-modelliert p21/abs5: Information und Beratung über die Veranlagungspolitik.
-* @nicht-modelliert p22a/abs1-2, p22a/abs3, p22a/abs4: Offenlegung nach den Nachhaltigkeits-
-  Verordnungen der EU (2019/2088 und 2020/852); Unionsrecht außerhalb des Pakets.
+* @nicht-modelliert p22a/abs1-2: Offenlegung nach den Nachhaltigkeits-Verordnungen der EU
+  (2019/2088 und 2020/852); Unionsrecht außerhalb des Pakets.
+* @nicht-modelliert p22a/abs3: Veröffentlichung der Informationen auf der Website (österreichisches
+  Recht); im Paket noch nicht gerechnet.
+* @nicht-modelliert p22a/abs4: Aufsicht der FMA samt ihren Befugnissen nach dem BWG (österreichisches
+  Recht); im Paket noch nicht gerechnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 18 bis 23, 24 Abs 2 BMSVG | `bmsvg_ruecklage_deckel`, `bmsvg_zinsgarantie_keine_pflicht`
+-- Modultabelle: §§ 18 bis 23, 24 Abs 2 BMSVG | `bmsvg_ruecklage_deckel`, `bmsvg_zinsgarantie_keine_pflicht`, `bmsvg_mindestbetraege_aufgerundet`
 
 namespace AustrianLawLean.BMSVG.Vorsorgekasse18
 
@@ -90,16 +99,6 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
     @key p18/abs1 -/
 def istBvKasse (berechtigtZumVorsorgekassengeschaeft : Bool) : Wertung :=
   Wertung.ofBool berechtigtZumVorsorgekassengeschaeft
-
-/-- Wem die überwiesenen Beiträge gehören. -/
-inductive Eigentum where
-  | bvKasseTreuhaendig
-  deriving DecidableEq, Repr
-
-/-- § 18 Abs 2: Eigentum der BV-Kasse, treuhändig gehalten (offene Verwaltungstreuhand). Über die
-    Folgen in der Insolvenz sagt die Stelle nichts.
-    @key p18/abs2 -/
-def beitragsEigentum : Eigentum := .bvKasseTreuhaendig
 
 /-- § 19 Abs 1: Rechtsformen. -/
 inductive Rechtsform where
@@ -121,14 +120,15 @@ def geschaeftZulaessig (vorsorgekassengeschaeft : Bool) : Wertung := Wertung.ofB
     @key p19/abs3 -/
 def beteiligungZulaessig (operativOderVerbunden : Bool) : Wertung := Wertung.ofBool operativOderVerbunden
 
-/-- § 20 Abs 1: Eigenmittel 0,25 vH der Summe der Anwartschaften.
+/-- § 20 Abs 1: Eigenmittel 0,25 vH der Summe der Anwartschaften (auf Cent aufgerundet).
     @key p20/abs1 -/
-def eigenmittelMindestCent (summeAnwartschaften : Nat) : Nat := summeAnwartschaften * 25 / 10000
+def eigenmittelMindestCent (summeAnwartschaften : Nat) : Nat := (summeAnwartschaften * 25 + 9999) / 10000
 
-/-- § 20 Abs 2 Satz 1: Zuführung von mindestens 0,1 vH, bis 1 vH erreicht ist.
+/-- § 20 Abs 2 Satz 1: Zuführung von mindestens 0,1 vH, bis 1 vH erreicht ist (beides auf Cent
+    aufgerundet).
     @key p20/abs2/satz1 -/
 def zufuehrungCent (summeAnwartschaften vorhanden : Nat) : Nat :=
-  min (summeAnwartschaften / 1000) (summeAnwartschaften / 100 - vorhanden)
+  min ((summeAnwartschaften + 999) / 1000) ((summeAnwartschaften + 99) / 100 - vorhanden)
 
 /-- § 20 Abs 2 Satz 2: Diese Rücklage nur für die Kapitalgarantie.
     @key p20/abs2/satz2 -/
@@ -167,15 +167,19 @@ inductive Zustimmungsgeschaeft where
   | veranlagungsbestimmungen
   | zinsgarantie
   | dienstleistungsvertrag
+  | sonstiges
   deriving DecidableEq, Repr
 
-/-- @key p21/abs3/satz1
+/-- § 21 Abs 3: Braucht das Geschäft die Zustimmung des Aufsichtsrats? Für die drei genannten `ja`,
+    für andere `offen` (§ 95 Abs 5 AktG und die Satzung können sie verlangen).
+    @key p21/abs3/satz1
     @key p21/abs3/z1
     @key p21/abs3/z2
     @key p21/abs3/z3/satz1
     @key p21/abs3/z3/satz2 -/
-def zustimmungsgeschaefte : List Zustimmungsgeschaeft :=
-  [.veranlagungsbestimmungen, .zinsgarantie, .dienstleistungsvertrag]
+def brauchtZustimmung : Zustimmungsgeschaeft → Wertung
+  | .veranlagungsbestimmungen | .zinsgarantie | .dienstleistungsvertrag => .ja
+  | .sonstiges => .offen
 
 /-- § 21 Abs 4: Arbeitnehmervertreter ehrenamtlich, nur Barauslagen; die von der Versammlung
     Gewählten dürfen zusätzlich ein angemessenes, von ihr festgelegtes Entgelt bekommen.
@@ -219,8 +223,22 @@ def erwerbOderVerkaufErlaubt (r : Rolle) (mitVeranlagungsvermoegen : Bool) : Wer
     @key p24/abs2/satz1 -/
 def zinsgarantiePflicht : Wertung := .nein
 
-/-- § 24 Abs 2 Z 1 bis 7: die Angaben („insbesondere“), transparent mit Beispielrechnung in den
-    Veranlagungsbestimmungen.
+/-- § 24 Abs 2 Z 1 bis 7 samt Beispielrechnung: Angaben zur Zinsgarantie in den
+    Veranlagungsbestimmungen. -/
+inductive Zinsangabe where
+  | berechnungsbasis
+  | berechnungsmethode
+  | verbuchungszeitpunkt
+  | auszahlungsvoraussetzungen
+  | zinssatz
+  | hinweisNegativ
+  | einstellung
+  | beispielrechnung
+  deriving DecidableEq, Repr
+
+/-- § 24 Abs 2: Was „insbesondere“ (nicht abschließend) anzugeben ist. Die Voraussetzungen der
+    Auszahlung (Z 4) nur, wenn es welche gibt; der Hinweis (Z 6) nur, wenn die Garantie negativ werden
+    kann.
     @key p24/abs2/satz2
     @key p24/abs2/z1
     @key p24/abs2/z2
@@ -230,7 +248,15 @@ def zinsgarantiePflicht : Wertung := .nein
     @key p24/abs2/z6
     @key p24/abs2/z7
     @key p24/abs2/s1/satz1 -/
-def zinsgarantieAngaben : Nat := 7
+def zinsgarantiePflichtangaben (mitVoraussetzungen kannNegativ : Bool) : List Zinsangabe :=
+  [.berechnungsbasis, .berechnungsmethode, .verbuchungszeitpunkt] ++
+    (if mitVoraussetzungen then [.auszahlungsvoraussetzungen] else []) ++ [.zinssatz] ++
+    (if kannNegativ then [.hinweisNegativ] else []) ++ [.einstellung, .beispielrechnung]
+
+/-- Fehlende Angaben. -/
+def fehlendeZinsangaben (enthalten : List Zinsangabe) (mitVoraussetzungen kannNegativ : Bool) :
+    List Zinsangabe :=
+  (zinsgarantiePflichtangaben mitVoraussetzungen kannNegativ).filter (fun a => !enthalten.contains a)
 
 /-- § 24 Abs 2 Schlussteil Satz 2: gleicher Zinssatz für alle, Änderung nur für ein folgendes
     Geschäftsjahr.
@@ -248,26 +274,36 @@ theorem bmsvg_ruecklage_deckel :
 /-- Eine Zinsgarantie ist keine Pflicht. -/
 theorem bmsvg_zinsgarantie_keine_pflicht : zinsgarantiePflicht = .nein := rfl
 
+/-- Aufgerundet: Bei 9 999 Cent Anwartschaften sind 25 Cent Eigenmittel nötig, nicht 24. -/
+theorem bmsvg_mindestbetraege_aufgerundet :
+    eigenmittelMindestCent 9999 = 25 ∧ eigenmittelMindestCent 10000 = 25 ∧
+    zufuehrungCent 1001 0 = 2 ∧ zufuehrungCent 1001 11 = 0 ∧ zufuehrungCent 1001 10 = 1 := by decide
+
 example :
-    istBvKasse true = .ja ∧ beitragsEigentum = .bvKasseTreuhaendig ∧ rechtsformZulaessig .gmbh = true ∧
+    istBvKasse true = .ja ∧ rechtsformZulaessig .gmbh = true ∧
     rechtsformZulaessig .sonstige = false ∧ geschaeftZulaessig false = .nein ∧
     beteiligungZulaessig true = .ja ∧ eigenmittelMindestCent 1000000 = 2500 ∧
     ruecklageVerwendbar false = .nein ∧ zinsgarantieRuecklageCent 1000000 100 = 5000 ∧
     ruecklagePflicht true = .nein ∧ ausschuettbarCent 100 40 = 60 ∧ ausschuettbarCent 30 40 = 0 ∧
-    aufsichtsratSitze false = 6 ∧ aufsichtsratSitze true = 7 ∧ zustimmungsgeschaefte.length = 3 ∧
+    aufsichtsratSitze false = 6 ∧ aufsichtsratSitze true = 7 ∧ brauchtZustimmung .zinsgarantie = .ja ∧
+    brauchtZustimmung .sonstiges = .offen ∧
     entgeltZulaessig true = .nein ∧ entgeltZulaessig false = .ja ∧
     bezeichnungZulaessig false false = .nein ∧ werbungZulaessig true true true true = .nein ∧
     erwerbOderVerkaufErlaubt .depotbankOderDeren true = .nein ∧
-    erwerbOderVerkaufErlaubt .sonstige true = .offen ∧ zinsgarantieAngaben = 7 ∧
+    erwerbOderVerkaufErlaubt .sonstige true = .offen ∧ (zinsgarantiePflichtangaben true true).length = 8 ∧
+    (zinsgarantiePflichtangaben false false).length = 6 ∧
     zinsaenderungZulaessig true 2027 2026 = .ja ∧ zinsaenderungZulaessig true 2026 2026 = .nein := by
   decide
 
 /-! ### Grenzfälle -/
 
 example :
-    eigenmittelMindestCent 9999 = 24 ∧ eigenmittelMindestCent 10000 = 25 ∧
+    eigenmittelMindestCent 1 = 1 ∧ eigenmittelMindestCent 0 = 0 ∧
     zinsgarantieRuecklageCent 19999 1 = 0 ∧ zinsgarantieRuecklageCent 20000 1 = 1 ∧
-    zustimmungsgeschaefte = [.veranlagungsbestimmungen, .zinsgarantie, .dienstleistungsvertrag] ∧
+    brauchtZustimmung .veranlagungsbestimmungen = .ja ∧ brauchtZustimmung .dienstleistungsvertrag = .ja ∧
+    fehlendeZinsangaben (zinsgarantiePflichtangaben true true) true true = [] ∧
+    fehlendeZinsangaben (zinsgarantiePflichtangaben false false) true true =
+      [.auszahlungsvoraussetzungen, .hinweisNegativ] ∧
     bezeichnungZulaessig true false = .ja ∧ bezeichnungZulaessig false true = .ja ∧
     werbungZulaessig true true true false = .ja ∧ werbungZulaessig false true true false = .nein ∧
     werbungZulaessig true false true false = .nein ∧ werbungZulaessig true true false false = .nein ∧
