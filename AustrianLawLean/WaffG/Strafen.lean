@@ -22,13 +22,15 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 * **VwGH 2008/03/0127** (Dokumentnummern `JWR_2008030127_20090923X01`, `JWR_2008030127_20090923X03`): Überlassen heißt, »das Hantieren mit der Waffe zu ermöglichen«. Strafbar ist es nur, wenn der andere die Waffe nicht haben darf.
 * **VwGH Ra 2026/03/0050** (Dokumentnummer `JWR_2026030050_20261109L03`): § 51 Abs 1 Z 9 gilt nicht für »Waffen, die keine Schusswaffen sind«.
 * **VwGH 2005/03/0127** (Dokumentnummer `JWR_2005030127_20060328X02`): Auch wenn die Waffe sicher im Tresor liegt, ist die verspätete Meldung nach einem Todesfall strafbar.
+* **LVwG Tirol LVwG-2023/26/0072-4** (`ECLI:AT:LVWGTI:2023:LVwG.2023.26.0072.4`), zur alten Fassung: Ein Fünfzehnjähriger hatte die Federdruckpistole seines Vaters im Schrank und musste 50 Euro zahlen (§ 51 Abs 2). Auf § 45 geht die Entscheidung nicht ein.
+* **LVwG Tirol LVwG-2025/30/3068-7** (`ECLI:AT:LVWGTI:2026:LVwG.2025.30.3068.7`): Wer die entzogene Waffenbesitzkarte nicht binnen zwei Wochen abliefert, wird nach § 51 Abs 2 bestraft, damals mit 100 Euro. Behält er auch die Pistolen, ist dafür das Gericht zuständig.
 
 ## Befunde
 
 * **Schlagring milder als Pistole** (`waffg_strafe_gericht`): Der unbefugte Besitz einer verbotenen Waffe ist mit höchstens einem Jahr bedroht, der einer Pistole mit zwei.
 * **Großes Magazin** (`waffg_strafe_magazin`): Wer es unbefugt besitzt, zahlt eine Verwaltungsstrafe. Wer es einem Unbefugten gibt, kommt vor Gericht, weil § 50 Abs 1 Z 5 keine Ausnahme für Magazine macht.
 * **Griffstück einer Pistole** (`waffg_strafe_bestandteil`): Ohne Papier ist der Besitz nur eine Verwaltungsübertretung, mit Waffenverbot ebenso. Das Weitergeben an einen Unbefugten kommt vor Gericht.
-* **Luftdruckgewehr unter 18** (`waffg_strafe_luftdruck`): Der Besitz ist verboten. Ob er strafbar ist, ist unklar: § 45 nimmt solche Waffen vom allgemeinen Straftatbestand (§ 51 Abs 2) aus, und die Bestimmungen für Kategorie C passen nicht sicher.
+* **Luftdruckgewehr unter 18** (`waffg_strafe_luftdruck`): Der Besitz ist verboten. Ob er strafbar ist, ist unklar: § 45 nimmt solche Waffen vom allgemeinen Straftatbestand (§ 51 Abs 2) aus, und die Bestimmungen für Kategorie C passen nicht sicher. Das Landesverwaltungsgericht Tirol hat bei einer Federdruckpistole nach § 51 Abs 2 gestraft, ohne § 45 zu erörtern.
 
 ## Auslegung
 
@@ -36,6 +38,7 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 * **Größere Zahl** (§ 50 Abs 1a): Die Regierungsvorlage 2002 (ErläutRV 1166 BlgNR XXI. GP) geht von der ‚im strafrechtlichen Kontext üblichen Größenordnung (zirka 10)‘ aus. Das Modell sagt ab zehn `ja`, bei einer oder zwei `nein`, dazwischen `offen`.
 * **Luftdruckgewehre und andere Waffen nach § 45:** Dort sind nur § 50 Abs 1 Z 3, Abs 2 und 3 sowie § 51 Abs 1 Z 1, 3 bis 3c, 5a und 9 bis 11 genannt. Die Straffreiheit nach § 51 Abs 3 fehlt in dieser Liste; das Modell sagt dort `offen`.
 * **Straffreiheit:** Nach dem Ausschussbericht 2025 (AB 204 BlgNR XXVIII. GP) ist sie bei Taten denkbar, ‚die den Besitz von Schusswaffen oder Munition kriminalisieren und nicht etwa das Führen oder die Überlassung‘. Der Wortlaut des § 51 Abs 3 sagt das nicht. Das Modell sagt bei Führen und Überlassen `offen`.
+* **Verbot für Drittstaatsangehörige:** § 50 Abs 1 Z 6 nennt nur Schusswaffen und Munition. Bei verbotenen Waffen und Kriegsmaterial zählt das Modell Z 6 nicht mit, auch wenn es Schusswaffen sind. Die Höchststrafe ändert sich dadurch nicht.
 * **Vollmantelpatronen für Gewehre** sind Kriegsmaterial, aber von § 50 Abs 1 Z 4 und 5 ausgenommen. Das Modell behandelt sie wie andere Munition.
 
 ## Zeitlicher Bereich
@@ -49,12 +52,12 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 * Andere Straftaten, die mit einer Waffe begangen werden, und das Ansammeln von Kampfmitteln (§ 280 StGB).
 
 @nicht-modelliert p51/abs4: Verhältnis zweier Übertretungen bei derselben Tat
-@nicht-modelliert artX: Übergangsregel für Urteile aus der Zeit vor Oktober 2002
+@nicht-modelliert art10/t1: Übergangsregel für Urteile aus der Zeit vor Oktober 2002
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: @@
+-- Modultabelle: §§ 45, 50, 51 WaffG, OGH 11 Os 132/14t, 13 Os 61/15t, 13 Os 73/22t, VwGH 2008/03/0127, Ra 2026/03/0050, 2005/03/0127, LVwG Tirol LVwG-2023/26/0072-4, LVwG-2025/30/3068-7 | `waffg_strafe_gericht`, `waffg_strafe_mehrere`, `waffg_strafe_verwaltung`, `waffg_strafe_magazin`, `waffg_strafe_bestandteil`, `waffg_strafe_luftdruck`, `waffg_strafe_drei_jahre`, `waffg_strafe_pflichten`, `waffg_freiwillig_abgeben`, `waffg_abgegeben_verfallen`
 
 namespace AustrianLawLean.WaffG.Strafen
 
@@ -220,6 +223,8 @@ inductive Verstoss where
   | meldungVersaeumt
   /-- Waffe vor Ablauf der Wartefrist ausgefolgt (§ 41f). -/
   | wartefristMissachtet
+  /-- Entzogene Waffenbesitzkarte oder entzogenen Waffenpass nicht abgeliefert (§ 41b). -/
+  | papierNichtAbgeliefert
   deriving DecidableEq, Repr
 
 /-- § 51 Abs 1 und 2: Welche Strafe droht für diesen Verstoß?
@@ -231,7 +236,7 @@ inductive Verstoss where
     * @key p51/abs1/z10
     * @key p51/abs1/z11 -/
 def Verstoss.folge : Verstoss → Folge
-  | .andereWaffeUnsicherVerwahrt | .meldungVersaeumt | .wartefristMissachtet => .niedrigeVerwaltungsstrafe
+  | .andereWaffeUnsicherVerwahrt | .meldungVersaeumt | .wartefristMissachtet | .papierNichtAbgeliefert => .niedrigeVerwaltungsstrafe
   | _ => .hoheVerwaltungsstrafe
 
 /-! ### Freiwillige Abgabe (§ 50 Abs 3 und 4, § 51 Abs 3) -/
@@ -311,7 +316,7 @@ theorem waffg_strafe_drei_jahre :
 /-- Befund: Unsicher verwahrte Schusswaffen und eine fehlende Registrierung kosten 900 bis 5 000 Euro, ein zu spät gemeldeter Fund bis 3 600 Euro. -/
 theorem waffg_strafe_pflichten :
     Verstoss.schusswaffeUnsicherVerwahrt.folge = .hoheVerwaltungsstrafe ∧ Verstoss.andereWaffeUnsicherVerwahrt.folge = .niedrigeVerwaltungsstrafe ∧ Verstoss.nichtRegistriert.folge = .hoheVerwaltungsstrafe ∧ Verstoss.vieleWaffenNichtGemeldet.folge = .hoheVerwaltungsstrafe ∧
-    Verstoss.wissentlichAnVerbotenen.folge = .hoheVerwaltungsstrafe ∧ Verstoss.gefahrenbereich.folge = .hoheVerwaltungsstrafe ∧ Verstoss.meldungVersaeumt.folge = .niedrigeVerwaltungsstrafe ∧ Verstoss.wartefristMissachtet.folge = .niedrigeVerwaltungsstrafe := by
+    Verstoss.wissentlichAnVerbotenen.folge = .hoheVerwaltungsstrafe ∧ Verstoss.gefahrenbereich.folge = .hoheVerwaltungsstrafe ∧ Verstoss.meldungVersaeumt.folge = .niedrigeVerwaltungsstrafe ∧ Verstoss.wartefristMissachtet.folge = .niedrigeVerwaltungsstrafe ∧ Verstoss.papierNichtAbgeliefert.folge = .niedrigeVerwaltungsstrafe := by
   decide
 
 /-- Befund: Wer die unerlaubte Pistole freiwillig der Waffenbehörde bringt, bevor die Behörden von seinem Verschulden wissen, wird dafür nicht bestraft. Danach hilft es nicht mehr. -/

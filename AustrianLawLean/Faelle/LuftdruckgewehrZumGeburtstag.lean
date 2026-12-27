@@ -29,7 +29,7 @@ RIS, geltende Fassung am 27. Dezember 2026, CC BY 4.0. Waffengesetz 1996 (Gesetz
 
 ## Nicht modelliert
 
-* Die Strafen für den Großvater und für Lukas (§ 51 WaffG).
+* Die Strafen für den Großvater und für Lukas (§ 51 WaffG). Beim Luftdruckgewehr ist offen, ob der Besitz strafbar ist; siehe `WaffG.Strafen`.
 * Ob der Verein die Vorgaben des Vereinsrechts oder der Schießstättengenehmigung für Jugendliche einhält.
 
 Keine Rechtsauskunft. Siehe README.

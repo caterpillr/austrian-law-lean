@@ -7,7 +7,7 @@ Fassung: RIS, Waffengesetz 1996 (Gesetzesnummer `10006016`), geltende Fassung am
 
 Seit 28. April 2026 gelten strengere Regeln. Wer davor schon Waffen hatte, für den gilt:
 
-* **Gewehr der Kategorie C, vor dem 16. Oktober 2023 registriert:** Man darf es ohne Papier behalten, wenn man am 28. April 2026 mindestens 21 war oder eine gültige Jagdkarte hatte.
+* **Gewehr der Kategorie C, vor dem 16. Oktober 2023 registriert:** Man darf es ohne Papier behalten, wenn man es rechtmäßig besaß und am 28. April 2026 mindestens 21 war oder eine gültige Jagdkarte hatte.
 * **Später registriert oder damals unter 21,** und ohne Papier oder Jagdkarte: Bis 28. April 2028 eine Waffenbesitzkarte beantragen oder das Gewehr einem Berechtigten geben. Weist die Behörde den Antrag ab, bleiben zwei Wochen ab Rechtskraft.
 * **Griffstück und andere Teile,** die erst seither als wesentliche Bestandteile zählen: Bis 28. April 2027 melden oder einem Berechtigten geben, Teile für Kategorie C registrieren lassen.
 * **Unter 25 mit Waffenbesitzkarte oder Waffenpass:** Das Papier gilt weiter wie bisher.
@@ -25,6 +25,7 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 
 * **Ein altes Gewehr deckt auch neuere** (`waffg_alt_gewehr_dauer`): Hat jemand ein Gewehr vor dem 16. Oktober 2023 registriert, darf er alle behalten, die am 28. April 2026 auf ihn registriert waren.
 * **Neue Gewehre** darf man ihm ohne Papier nicht geben. Die Ausnahme erlaubt nur den Besitz der alten.
+* **Lücke bei getauschten Gewehren** (`waffg_alt_luecke`): Jemand hat 2015 sein erstes Gewehr registriert, es später verkauft und erst 2024 das jetzige gekauft. Abs 31 passt nicht, weil er kein Gewehr mehr hat, das vor dem 16. Oktober 2023 registriert wurde. Abs 32 passt nicht, weil seine „erste Registrierung“ älter ist. Ob er ohne Papier einen Antrag stellen muss, ist offen. Wer bis 28. April 2028 einen Antrag stellt, ist besser abgesichert.
 * **Zwei Fristen für dasselbe Teil** (`waffg_alt_teile`): Wer ein Griffstück für ein Gewehr der Kategorie C erst seit 2024 hat und kein Papier, muss es binnen einem Jahr registrieren lassen und binnen zwei Jahren die Waffenbesitzkarte beantragen.
 * **Gesetz und Ausschussbericht widersprechen sich:** § 58 Abs 23 bis 28 gibt für Teile ein Jahr. Der Ausschussbericht (AB 204 BlgNR XXVIII. GP) spricht von einer ‚Meldefrist von zwei Jahren‘. Es gilt das Gesetz.
 * **Teil einer verbotenen Waffe leichter als Teil einer Pistole** (`waffg_alt_teile_melden`): Für ein Teil der Kategorie A schreibt das Gesetz auch ohne jedes Papier vor, dass die Behörde den Besitz bewilligt. Für ein Teil der Kategorie B gilt die Meldung nur als Antrag auf eine Waffenbesitzkarte.
@@ -74,6 +75,7 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 @nicht-modelliert p58/abs17: Bestandteile für Waffen, die 2019 verboten wurden
 @nicht-modelliert p58/abs18/satz2: Meldung an den Verteidigungsminister
 @nicht-modelliert p58/abs18/satz3: Bewilligung nach der Meldung
+@nicht-modelliert p58/abs18/satz4: alte Frist zur Registrierung von Gehäusen der Kategorie C, wie Satz 1 abgelaufen
 @nicht-modelliert p58/abs19: alte Bewilligungen für halbautomatische Karabiner
 @nicht-modelliert p58/abs20: Inhalt der Meldung
 @nicht-modelliert p58/abs21: Weitergeltung von Verordnungen
@@ -101,7 +103,7 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 57–62 WaffG, VwGH Ra 2023/03/0066, Ro 2023/03/0028, Ra 2023/03/0168 | `waffg_alt_gewehr_dauer`, `waffg_alt_gewehr_antrag`, `waffg_alt_gewehr_frist`, `waffg_alt_gewehr_verbot`, `waffg_alt_teile_melden`, `waffg_alt_teil_ab_frist`, `waffg_alt_teile`, `waffg_alt_unter25`, `waffg_alt_gutachten`, `waffg_alt_prangerstutzen`, `waffg_alt_2019`, `waffg_stellungsergebnis`
+-- Modultabelle: §§ 57–62 WaffG, VwGH Ra 2023/03/0066, Ro 2023/03/0028, Ra 2023/03/0168 | `waffg_alt_gewehr_dauer`, `waffg_alt_luecke`, `waffg_alt_gewehr_antrag`, `waffg_alt_gewehr_frist`, `waffg_alt_gewehr_verbot`, `waffg_alt_teile_melden`, `waffg_alt_teil_ab_frist`, `waffg_alt_teile`, `waffg_alt_unter25`, `waffg_alt_gutachten`, `waffg_alt_prangerstutzen`, `waffg_alt_2019`, `waffg_stellungsergebnis`
 
 namespace AustrianLawLean.WaffG.AlteWaffenBehalten
 
@@ -127,8 +129,10 @@ structure Besitzer where
   jagdkarte : Bool
   /-- Waffenbesitzkarte, Waffenpass oder andere Bewilligung nach dem Waffengesetz. -/
   papier : Bool
-  /-- Bei Gewehren: erste Registrierung eines Gewehrs der Kategorie C, das er noch hat. Bei Teilen: seit wann er das Teil glaubhaft besitzt. -/
+  /-- Bei Gewehren: älteste Registrierung unter den Gewehren der Kategorie C, die er noch hat. Bei Teilen: seit wann er das Teil glaubhaft besitzt. -/
   seit : Datum
+  /-- Seine allererste Registrierung eines Gewehrs der Kategorie C, auch wenn er dieses nicht mehr hat (Abs 32). Bei Teilen gleich wie `seit`. -/
+  ersteRegistrierung : Datum
   deriving DecidableEq, Repr
 
 /-- Was für ihn gilt. -/
@@ -139,6 +143,8 @@ inductive Weg where
   | mitPapier
   /-- Bis 28. April 2028 Antrag stellen oder weitergeben. -/
   | antragOderWeitergeben
+  /-- Weder Abs 31 noch Abs 32 passt, siehe „Befunde“ (Lücke). -/
+  | ungeregelt
   deriving DecidableEq, Repr
 
 /-- § 58 Abs 31 bis 36: Was gilt für ein Gewehr der Kategorie C oder ein Teil davon, das er am 28. April 2026 schon hatte?
@@ -149,7 +155,10 @@ inductive Weg where
     * @key p58/abs35/satz1
     * @key p58/abs36/satz1 -/
 def Besitzer.weg (b : Besitzer) : Weg :=
-  if (decide (21 ≤ b.alter) || b.jagdkarte) && altGenug b.seit then .aufDauer else if b.papier || b.jagdkarte then .mitPapier else .antragOderWeitergeben
+  if (decide (21 ≤ b.alter) || b.jagdkarte) && altGenug b.seit then .aufDauer
+  else if b.papier || b.jagdkarte then .mitPapier
+  else if 21 ≤ b.alter && altGenug b.ersteRegistrierung then .ungeregelt
+  else .antragOderWeitergeben
 
 /-- Darf er es bis zum Ende der Frist und danach wegen eines Antrags noch haben? Nach einer Ablehnung bleiben zwei Wochen ab Rechtskraft.
     * @key p58/abs25/satz4
@@ -171,11 +180,11 @@ def inFristOderMitAntrag (fristende heute : Datum) : Option (Datum × Antragssta
   | some (am, .abgewiesen rechtskraft) => und (rechtzeitigAvgOderArt5 fristende am) (rechtzeitigAvgOderArt5 (rechtskraft.plusTage 14) heute)
 
 /-- § 58 Abs 31 bis 36: Darf er das alte Gewehr oder Teil heute noch haben? `m`: wie er heute dasteht. `papierHeute`: Papier oder Jagdkarte gilt heute. `antrag`: Tag und Stand seines Antrags.
-    Endete Papier oder Jagdkarte seit dem 28. April 2026, gelten eigene Regeln, etwa `GewehreKategorieC.nochErlaubt`; dann ist es `offen`. -/
+    Endete Papier oder Jagdkarte seit dem 28. April 2026, gelten eigene Regeln, etwa `GewehreKategorieC.nochErlaubt`; dann ist es `offen`. Offen ist auch die Lücke zwischen Abs 31 und 32. -/
 def Besitzer.darfBehalten (b : Besitzer) (m : Mensch) (papierHeute : Bool) (heute : Datum) (antrag : Option (Datum × Antragsstand)) : Wertung :=
   und (nicht (m.verboten (.schusswaffe .c))) (if papierHeute then ja else match b.weg with
     | .aufDauer => ja
-    | .mitPapier => offen
+    | .mitPapier | .ungeregelt => offen
     | .antragOderWeitergeben => inFristOderMitAntrag (inKraft.plusJahre 2) heute antrag)
 
 /-! ### Teile, die erst seit 2026 zählen (§ 58 Abs 23 bis 28) -/
@@ -282,18 +291,28 @@ def Sache2019.behalten (s : Sache2019) (gemeldet : Option Datum) : Wertung :=
 /-! ### Sätze -/
 
 /-- Eine Frau, am 28. April 2026 40 Jahre alt, ohne Papier und Jagdkarte, die ihr Gewehr 2015 registrieren ließ. -/
-def besitzerinSeit2015 : Besitzer := { alter := 40, jagdkarte := false, papier := false, seit := ⟨2015, 5, 4⟩ }
+def besitzerinSeit2015 : Besitzer := { alter := 40, jagdkarte := false, papier := false, seit := ⟨2015, 5, 4⟩, ersteRegistrierung := ⟨2015, 5, 4⟩ }
+
+/-- Dieselbe Frau, aber ihr erstes und einziges Gewehr ist erst seit 5. März 2024 registriert. -/
+def besitzerinSeit2024 : Besitzer := { besitzerinSeit2015 with seit := ⟨2024, 3, 5⟩, ersteRegistrierung := ⟨2024, 3, 5⟩ }
 
 /-- Befund: Wer sein Gewehr vor dem 16. Oktober 2023 registriert hat, darf es auch ohne Papier auf Dauer behalten, wenn er am 28. April 2026 mindestens 21 war oder eine gültige Jagdkarte hatte. -/
 theorem waffg_alt_gewehr_dauer :
-    besitzerinSeit2015.weg = .aufDauer ∧ { besitzerinSeit2015 with seit := ⟨2023, 10, 15⟩ }.weg = .aufDauer ∧ { besitzerinSeit2015 with seit := ⟨2023, 10, 16⟩ }.weg = .antragOderWeitergeben ∧ { besitzerinSeit2015 with alter := 21 }.weg = .aufDauer ∧
+    besitzerinSeit2015.weg = .aufDauer ∧ { besitzerinSeit2015 with seit := ⟨2023, 10, 15⟩ }.weg = .aufDauer ∧ { besitzerinSeit2015 with seit := ⟨2023, 10, 16⟩, ersteRegistrierung := ⟨2023, 10, 16⟩ }.weg = .antragOderWeitergeben ∧ { besitzerinSeit2015 with alter := 21 }.weg = .aufDauer ∧
     { besitzerinSeit2015 with alter := 20 }.weg = .antragOderWeitergeben ∧ { besitzerinSeit2015 with alter := 20, jagdkarte := true }.weg = .aufDauer ∧ { besitzerinSeit2015 with alter := 20, papier := true }.weg = .mitPapier ∧
     { besitzerinSeit2015 with seit := ⟨2025, 1, 7⟩, jagdkarte := true }.weg = .mitPapier ∧ { besitzerinSeit2015 with seit := ⟨2025, 1, 7⟩, papier := true }.weg = .mitPapier := by
   decide
 
+/-- Befund: Wer sein erstes Gewehr vor dem 16. Oktober 2023 registriert hat, es aber nicht mehr hat, fällt mit einem späteren Gewehr weder unter Abs 31 noch unter Abs 32. War er unter 21, gilt für ihn Abs 33. -/
+theorem waffg_alt_luecke :
+    { besitzerinSeit2024 with ersteRegistrierung := ⟨2015, 5, 4⟩ }.weg = .ungeregelt ∧ { besitzerinSeit2024 with ersteRegistrierung := ⟨2023, 10, 15⟩ }.weg = .ungeregelt ∧ { besitzerinSeit2024 with ersteRegistrierung := ⟨2023, 10, 16⟩ }.weg = .antragOderWeitergeben ∧
+    { besitzerinSeit2024 with ersteRegistrierung := ⟨2015, 5, 4⟩, alter := 21 }.weg = .ungeregelt ∧ { besitzerinSeit2024 with ersteRegistrierung := ⟨2021, 5, 4⟩, alter := 20 }.weg = .antragOderWeitergeben ∧ { besitzerinSeit2024 with ersteRegistrierung := ⟨2015, 5, 4⟩, papier := true }.weg = .mitPapier ∧
+    { besitzerinSeit2024 with ersteRegistrierung := ⟨2015, 5, 4⟩ }.darfBehalten erwachsen false ⟨2027, 1, 11⟩ none = offen := by
+  decide +kernel
+
 /-- Befund: Wer das Gewehr später registriert hat und kein Papier hat, darf es bis 28. April 2028 behalten, danach nur mit rechtzeitigem Antrag. -/
 theorem waffg_alt_gewehr_antrag :
-    let b : Besitzer := { besitzerinSeit2015 with seit := ⟨2024, 3, 5⟩ }
+    let b := besitzerinSeit2024
     b.darfBehalten erwachsen false ⟨2028, 4, 28⟩ none = ja ∧ b.darfBehalten erwachsen false ⟨2028, 4, 29⟩ none = nein ∧ b.darfBehalten erwachsen false ⟨2029, 1, 8⟩ (some (⟨2028, 4, 28⟩, .laeuft)) = ja ∧ b.darfBehalten erwachsen false ⟨2029, 1, 8⟩ (some (⟨2028, 5, 2⟩, .laeuft)) = nein ∧
     b.darfBehalten erwachsen false ⟨2029, 1, 8⟩ (some (⟨2028, 4, 28⟩, .bewilligt)) = ja ∧ b.darfBehalten erwachsen true ⟨2029, 1, 8⟩ none = ja ∧ besitzerinSeit2015.darfBehalten erwachsen false ⟨2040, 1, 9⟩ none = ja ∧
     { b with papier := true }.darfBehalten erwachsen false ⟨2029, 1, 8⟩ none = offen := by
@@ -325,7 +344,7 @@ theorem waffg_alt_teil_ab_frist :
 
 /-- Befund: Wer ein Griffstück für Kategorie C erst seit 2024 hat und kein Papier, muss es bis 28. April 2027 registrieren lassen und bis 28. April 2028 die Waffenbesitzkarte beantragen. -/
 theorem waffg_alt_teile :
-    let b : Besitzer := { besitzerinSeit2015 with seit := ⟨2024, 3, 5⟩ }
+    let b := besitzerinSeit2024
     Teil.kategorieC.meldestelle = .haendler ∧ teilRechtzeitig ⟨2027, 5, 3⟩ = nein ∧ b.weg = .antragOderWeitergeben ∧ b.darfBehalten erwachsen false ⟨2027, 5, 3⟩ none = ja := by
   decide +kernel
 

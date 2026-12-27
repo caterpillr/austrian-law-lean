@@ -57,7 +57,7 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 * Luftdruckgewehre unter 6 mm und andere Waffen nach § 45: Für sie gilt § 34 nur beim Führen; siehe `WaffG.AusnahmenVomWaffengesetz`.
 * Wann Jugendliche ab 16 eine Bewilligung bekommen (§ 11 Abs 2); siehe `WaffG.Jugendliche`.
 * Die übrigen Ausnahmen des § 47: Behörden und Dienstwaffen, Waffengewerbe, Lehre und Ausbildung; siehe `WaffG.AusnahmenVomWaffengesetz`.
-* Übergangsregeln (§ 58) und Strafen (§§ 50, 51).
+* Übergangsregeln (§ 58; siehe `WaffG.AlteWaffenBehalten`) und Strafen (§§ 50, 51; siehe `WaffG.Strafen`).
 
 @nicht-modelliert p33a/abs3: Einsicht der Behörde in das Register
 @nicht-modelliert p34/abs4/satz2: gleich wie § 28 Abs 3 Satz 2, dort modelliert

@@ -41,6 +41,10 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
   ([§ 49a](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280810/NOR40280810.html), [§ 50 VStG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280811/NOR40280811.html)). Überweisen Sie ein paar Tage früher.
 * **Sozialversicherung:** Gegen einen Bescheid etwa über Pension oder Krankengeld klagen Sie beim Arbeits- und Sozialgericht, binnen vier
   Wochen ab Zustellung, bei Pension und Pflegegeld binnen drei Monaten ([§ 67 ASGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html)).
+* **Waffen nach der Reform 2026:** Haben Sie Ihr erstes Gewehr der Kategorie C erst ab 16. Oktober 2023 registriert und weder Jagdkarte noch
+  Waffenpapier, beantragen Sie bis 28. April 2028 eine Waffenbesitzkarte oder geben das Gewehr einem Berechtigten. Dasselbe gilt für ältere
+  Gewehre, wenn Sie am 28. April 2026 noch nicht 21 waren. Griffstücke und andere Teile, die erst seither zählen, melden Sie bis
+  28. April 2027 ([§ 58 WaffG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271965/NOR40271965.html), [Modell](AustrianLawLean/WaffG/AlteWaffenBehalten.lean)).
 
 **Beispiel:** Eine Strafverfügung wird Ihnen am Donnerstag, 10. Dezember 2026, zugestellt. Die zwei Wochen enden rechnerisch am
 24. Dezember; der Einspruch ist noch bis Montag, 28. Dezember 2026, rechtzeitig, am 29. Dezember nicht mehr.

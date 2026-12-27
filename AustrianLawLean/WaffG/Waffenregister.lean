@@ -205,7 +205,8 @@ inductive Strafverfahren where
     * @key p56b/abs1/z1
     * @key p56b/abs1/z2
     * @key p56b/abs1/z3
-    * @key p56b/abs1/z4 -/
+    * @key p56b/abs1/z4
+    * @key p56b/abs1/s1 -/
 def Strafverfahren.meldung (s : Strafverfahren) (vorsatztat fall13 fall12 : Bool) : Bool := vorsatztat && match s with
   | .ermittlungBegonnen | .ermittlungBeendet => fall13
   | .anklage | .rechtskraeftigVerurteilt => fall12

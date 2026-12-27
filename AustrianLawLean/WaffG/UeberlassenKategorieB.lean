@@ -47,7 +47,7 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 * Weitergabe auf Schießstätten; siehe `WaffG.SportschuetzeUndSchiessstaette`.
 * Die Wartefrist von vier Wochen (§ 41f) und Munition für Kategorie C (§ 31); siehe `WaffG.Registrierung`.
 * Die Ausnahmen des § 47 für Behörden, Dienstwaffen und das Waffengewerbe.
-* Die Strafen (§§ 50, 51).
+* Die Strafen (§§ 50, 51); siehe `WaffG.Strafen`.
 
 @nicht-modelliert p28/abs1/satz3: Inhalt der Meldung
 @nicht-modelliert p28/abs1/satz4: Beilagen der Meldung bei Wohnsitz in einem anderen EU-Staat
@@ -111,7 +111,8 @@ def Papier.schusswaffeB : Papier → Bool
 def Empfaenger.darfMunition (e : Empfaenger) (passtInSeineWaffe : Bool) : Wertung := und (nicht (e.toMensch.verboten (.munition passtInSeineWaffe))) (ofBool (e.papier.munitionB passtInSeineWaffe))
 
 /-- § 28 Abs 1 Satz 1 mit §§ 11, 11a, 12 und § 58 Abs 29: Darf ihm eine Schusswaffe der Kategorie B überlassen werden?
-    * @key p28/abs1/satz1 -/
+    * @key p28/abs1/satz1
+    * @key p58/abs29 -/
 def Empfaenger.darfPistole (e : Empfaenger) : Wertung := und (nicht (e.toMensch.verboten (.schusswaffe .b))) (ofBool (e.papier.schusswaffeB && e.platzFrei && !e.einwilligungFehlt))
 
 /-- § 29: Zählt die Weitergabe überhaupt als Überlassen? Nicht, wenn die Ware direkt ins Ausland geht und im Inland niemand sie bekommt,

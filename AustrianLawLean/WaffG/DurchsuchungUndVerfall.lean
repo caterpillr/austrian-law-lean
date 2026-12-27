@@ -29,8 +29,8 @@ Gesucht in der Judikatur des OGH, des VwGH, des VfGH und der Landesverwaltungsge
 
 * **100 Meter um Schulen und Kindergärten:** § 53 nennt diesen Umkreis mit „insbesondere“. Er ist ein Beispiel, keine Voraussetzung, und ersetzt den Verdacht nicht.
 * **Früheres Waffenverbot oder Eintrag in einer Datenbank:** Ob das allein für einen Verdacht genügt, hängt vom Fall ab. Die Regierungsvorlage 1996 (ErläutRV 457 BlgNR XX. GP) lässt ‚keine jederzeitige anlaßlose Kontrolle zu‘.
-* **Kein Ort mehr nötig:** Nach dem Ausschussbericht 2025 (AB 204 BlgNR XXVIII. GP) stellt die Ermächtigung ‚nicht mehr auf den Ortsbezug und einen ‚dringenden‘ Verdacht‘ ab.
-* **Unbeteiligter Eigentümer ohne Papier:** Nach der Regierungsvorlage 1996 verfällt die Waffe auch ihm, wenn er sie nicht besitzen darf. Das Landesverwaltungsgericht Niederösterreich verlangt dagegen allgemein eine Beteiligung. Das Modell folgt dem Gesetzestext; er verlangt sie nur in Z 1.
+* **Kein Ort mehr nötig:** Nach dem Ausschussbericht 2025 (AB 204 BlgNR XXVIII. GP) stellt die Ermächtigung ‚nicht mehr auf den Ortsbezug‘ ab, und der Verdacht muss nicht mehr dringend sein.
+* **Unbeteiligter Eigentümer ohne Papier:** Nach der Regierungsvorlage 1996 verfällt die Waffe auch ihm, wenn er sie nicht besitzen darf. Das Landesverwaltungsgericht Niederösterreich verlangt dagegen allgemein eine Beteiligung. Das Modell folgt dem Gesetzestext; dieser verlangt sie nur in Z 1.
 * **Gleiches Geschlecht:** § 121 Abs 3 StPO verlangt das für die Besichtigung des unbekleideten Körpers. Ob es auch beim Abtasten der Kleidung gelten soll, sagt er nicht; das Modell verlangt es dort nicht.
 
 ## Zeitlicher Bereich
@@ -69,7 +69,7 @@ inductive Ziel where
   deriving DecidableEq, Repr
 
 /-- § 53 Satz 1: Gibt es den nötigen Verdacht? `anhaltspunkt`: Es gibt einen konkreten Hinweis oder andere bestimmte Tatsachen. `verstoss`: Sie sprechen dafür, dass jemand Waffen, Munition oder Kriegsmaterial verbotenerweise besitzt, führt, einführt oder ausführt.
-    * @key p53/satz1 -/
+    * @key p53/t1/satz1 -/
 def verdacht (anhaltspunkt verstoss : Wertung) : Wertung := und anhaltspunkt verstoss
 
 /-- Wer durchsucht. -/
@@ -80,7 +80,7 @@ inductive Durchsucher where
   deriving DecidableEq, Repr
 
 /-- § 53 mit § 40 Abs 4 SPG und § 121 Abs 3 StPO: Darf die Polizei nach dem Waffengesetz durchsuchen? `versteckt`: Es ist anzunehmen, dass jemand die Waffe im Körper versteckt. `schonend`: Aufsehen, Belästigung und Störung bleiben so gering wie möglich.
-    * @key p53/satz2 -/
+    * @key p53/t1/satz2 -/
 def Ziel.durchsuchen (z : Ziel) (verdacht versteckt schonend : Wertung) (wer : Durchsucher) : Wertung := und schonend (match z with
   | .mensch umfang => und (ofBool (umfang == .kleidung || wer != .andererPolizist)) (umfang.erlaubt verdacht versteckt (wer == .arzt))
   | .mitgefuehrteTasche | .fahrzeug => verdacht
