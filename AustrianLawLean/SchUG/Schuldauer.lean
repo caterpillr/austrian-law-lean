@@ -2,20 +2,20 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
-# Wie lange man in eine Schule gehen darf und wann der Schulbesuch endet (§§ 31e, 32, 33 SchUG)
+# Wie lange man in eine Schule gehen darf und wann der Schulbesuch endet (§§ 31e, 32, 33, 82a SchUG)
 
-Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), geltende Fassung am 27. Dezember 2026. § 31e (`NOR40212101`), § 32 (`NOR40212102`), § 33 (`NOR40247615`).
+Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), geltende Fassung am 27. Dezember 2026. § 31e (`NOR40212101`), § 32 (`NOR40212102`), § 33 (`NOR40247615`), § 82a (`NOR40185164`).
 
 Ab 1. September 2027 gelten § 32 (`NOR40275514`) und § 33 (`NOR40275515`) neu. Aufbaugymnasium und Aufbaurealgymnasium entfallen; gerechnet ist das beim Wechsel nach Überschreiten der Höchstdauer.
 
 * **Höchstdauer:** Für eine Schule mit vier bis neun Stufen hat man zwei Jahre mehr als Stufen, mit höchstens drei Stufen ein Jahr mehr. Krankheit oder freiwilliges Wiederholen können ein weiteres Jahr bringen.
 * **Erste Stufe:** Für die erste Stufe des Gymnasiums und einer berufsbildenden mittleren oder höheren Schule hat man höchstens zwei Jahre.
-* **Vier Fünfer:** Wer die erste Stufe einer berufsbildenden mittleren oder höheren Schule mit vier oder mehr „Nicht genügend“ abschließt, muss die Schule verlassen.
+* **Vier Fünfer:** Wer die erste Stufe einer berufsbildenden mittleren oder höheren Schule mit vier oder mehr „Nicht genügend“ abschließt, muss die Schule verlassen. Ausnahme (§ 82a): Können an dieser Schule alle Bewerber für die erste Stufe aufgenommen werden, darf er wiederholen.
 * **Freiwilliges zehntes oder elftes Jahr ohne Abschluss:** nur unter 18, mit Zustimmung des Schulerhalters und Bewilligung der Behörde.
 
 ## Rechtsprechung
 
-Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim VwGH, `SchulunterrichtsG §…` beim VfGH, `SchUG §…` beim BVwG; nur Rechtssätze, beim BVwG Entscheidungen). § 31e: keiner. § 32: beim VwGH je ein Treffer, beim VfGH einer, beim BVwG 21. § 33: beim VwGH 3 und 2, beim VfGH einer, beim BVwG 17. Gelesen sind die Rechtssätze und fünf Entscheidungen des BVwG.
+Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim VwGH, `SchulunterrichtsG §…` beim VfGH, `SchUG §…` beim BVwG; nur Rechtssätze, beim BVwG Entscheidungen). § 31e: keiner. § 32: beim VwGH je ein Treffer, beim VfGH einer, beim BVwG 21. § 33: beim VwGH 3 und 2, beim VfGH einer, beim BVwG 17. § 82a: keiner. Gelesen sind die Rechtssätze und fünf Entscheidungen des BVwG.
 
 * **BVwG W227 2239730-1, 11. 3. 2021** (`ECLI:AT:BVWG:2021:W227.2239730.1.00`): Ein Schüler besuchte »die Schule im sechsten Schulbesuchsjahr auf der vierten der insgesamt fünf Schulstufen«. Er hätte drei Jahre länger gebraucht als vorgesehen und war deshalb kein Schüler mehr. Das rechnet `sechstes_jahr_vierte_stufe`.
 * **VfGH G 259/2023, 13. 3. 2024** (`ECLI:AT:VFGH:2024:G259.2023`): Bei Kindern mit sonderpädagogischem Förderbedarf darf die Zustimmung zum 11. und 12. Schuljahr nur »versagt werden, wenn im Einzelfall nachgewiesen ist«, dass der Schulerhalter seine Pflichten sonst nicht erfüllen kann. »Ein bloßer Hinweis« auf Platzmangel genügt nicht. Verweigert er die Zustimmung, kann das Verwaltungsgericht den Schulbesuch »auch ohne Zustimmung des Schulerhalters« bewilligen.
@@ -26,6 +26,8 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 
 * **Fehlende Zustimmung beim freiwilligen elften Jahr (§ 32 Abs 2a):** Die Entscheidung G 259/2023 betrifft den Förderbedarf (Abs 2). Ob das Gericht auch hier ohne Zustimmung bewilligen kann, ist `offen`.
 * **Betreuungsbeitrag nicht bezahlt (§ 33 Abs 7a):** Der Text sagt „trotz Mahnung durch drei Monate nicht bezahlt“. Ob die drei Monate ab der Fälligkeit oder ab der Mahnung zählen, ist offen.
+
+* **Platz für alle Bewerber (§ 82a):** Ob alle aufgenommen werden können, weiß man am Ende des Schuljahres oft noch nicht. Wann das feststehen muss, sagt das Gesetz nicht. Die Eingabe kann deshalb `offen` sein.
 
 ## Nicht modelliert
 
@@ -48,7 +50,7 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 31e, 32, 33 SchUG: Mindestdauer und Höchstdauer des Schulbesuchs, freiwilliges 10. und 11. Schuljahr, Ende des Schulbesuchs | `hoechstdauer_je_schule`, `sechstes_jahr_vierte_stufe`, `vier_fuenfer_im_ersten_jahr`, `freiwilliges_jahr_unter_achtzehn`
+-- Modultabelle: §§ 31e, 32, 33, 82a SchUG: Mindestdauer und Höchstdauer des Schulbesuchs, vier Fünfer, freiwilliges 10. und 11. Schuljahr, Ende des Schulbesuchs | `hoechstdauer_je_schule`, `sechstes_jahr_vierte_stufe`, `vier_fuenfer_im_ersten_jahr`, `freiwilliges_jahr_unter_achtzehn`
 
 namespace AustrianLawLean.SchUG.Schuldauer
 
@@ -146,10 +148,11 @@ def pflichtschuleInHoechstdauer (jahr : Nat) (w : Weiterbesuch) : Wertung :=
 
 /-! ### Ende des Schulbesuchs (§ 33) -/
 
-/-- § 33 Abs 2 lit f: Endet der Schulbesuch, weil der Schüler die erste Stufe einer berufsbildenden mittleren oder höheren Schule mit so vielen „Nicht genügend“ in Pflichtgegenständen abgeschlossen hat?
-    * @key 10009600/p33/abs2/litf -/
-def endetNachErsterStufe (berufsbildendMittlereOderHoehere ersteStufe : Bool) (fuenfer : Nat) : Bool :=
-  berufsbildendMittlereOderHoehere && ersteStufe && decide (4 ≤ fuenfer)
+/-- § 33 Abs 2 lit f und § 82a: Endet der Schulbesuch, weil der Schüler die erste Stufe einer berufsbildenden mittleren oder höheren Schule mit so vielen „Nicht genügend“ in Pflichtgegenständen abgeschlossen hat? `alleBewerberAufnehmbar`: An dieser Schule können alle Bewerber für die erste Stufe aufgenommen werden. Dann darf er sie wiederholen.
+    * @key 10009600/p33/abs2/litf
+    * @key 10009600/p82a -/
+def endetNachErsterStufe (berufsbildendMittlereOderHoehere ersteStufe : Bool) (fuenfer : Nat) (alleBewerberAufnehmbar : Wertung) : Wertung :=
+  und (ofBool (berufsbildendMittlereOderHoehere && ersteStufe && decide (4 ≤ fuenfer))) (nicht alleBewerberAufnehmbar)
 
 /-- Warum der Schulbesuch geendet hat, soweit es für die Aufnahme an einer anderen Schule zählt. -/
 inductive Endegrund where
@@ -252,10 +255,10 @@ theorem pflichtschule_nach_dem_zehnten_jahr :
     pflichtschuleInHoechstdauer 11 (.ohneAbschluss .mittelschuleOderPoly false ⟨2009, 9, 7⟩ ⟨2027, 9, 6⟩ true false) = .nein ∧
     pflichtschuleInHoechstdauer 11 (.ohneAbschluss .hoehereSchuleImNeunten true ⟨2010, 9, 7⟩ ⟨2027, 9, 6⟩ true true) = .nein := by decide +kernel
 
-/-- **Vier Fünfer im ersten Jahr einer berufsbildenden Schule:** Der Schulbesuch endet. Mit drei Fünfern nicht, am Gymnasium und in höheren Stufen auch nicht. -/
+/-- **Vier Fünfer im ersten Jahr einer berufsbildenden Schule:** Der Schulbesuch endet, außer an dieser Schule können alle Bewerber aufgenommen werden. Mit drei Fünfern endet er nicht, am Gymnasium und in höheren Stufen auch nicht. -/
 theorem vier_fuenfer_im_ersten_jahr :
-    endetNachErsterStufe true true 4 = true ∧ endetNachErsterStufe true true 3 = false ∧ endetNachErsterStufe true false 5 = false ∧
-    endetNachErsterStufe false true 5 = false := by decide
+    endetNachErsterStufe true true 4 .nein = .ja ∧ endetNachErsterStufe true true 4 .ja = .nein ∧ endetNachErsterStufe true true 4 .offen = .offen ∧
+    endetNachErsterStufe true true 3 .nein = .nein ∧ endetNachErsterStufe true false 5 .nein = .nein ∧ endetNachErsterStufe false true 5 .nein = .nein := by decide
 
 /-- **Danach an eine andere Schule:** Nach vier Fünfern ist nur dieselbe Fachrichtung gesperrt. Wer am Gymnasium die Höchstdauer überschreitet, kommt an kein anderes Gymnasium. Die Ausnahme für Aufbauformen endet am 31. August 2027. -/
 theorem wechsel_nach_dem_ende :
