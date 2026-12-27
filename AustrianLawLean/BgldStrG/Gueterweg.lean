@@ -32,6 +32,10 @@ Anzeigen.
 * **§ 19 Abs 4:** Das Ende der vier Wochen wird mit der Regel des Aufrufers verschoben; welches Verfahrensrecht für das Untersagen gilt, sagt das
   Gesetz nicht. Zwischen dem rechnerischen und dem verschobenen Ende ist die Genehmigung `offen`.
 
+## Rechtsprechung
+
+Abfrage vom 27. 12. 2026 (nur Rechtssätze). Norm ‚Bgld StraßenG 2005‘ §§ 7, 10, 18, 26 (VwGH) sowie §§ 12, 14, 19, 35, 37, 41 (VwGH, auch ‚StraßenG Bgld 2005‘ §§ 12, 14, 37): 0 Treffer; Wortsuche ‚Straßengesetz Burgenland Sondernutzung‘ (VwGH, Justiz): 0. Die übrigen Paragraphen dieses Moduls wurden nicht einzeln abgefragt. Das Modell folgt dem Wortlaut.
+
 ## Nicht modelliert
 
 * @nicht-modelliert 20000352/p18/abs2: Kostenbeteiligung der Gemeinde durch Beschluss in Prozenten, Ermessen (‚können‘) ohne Grenze

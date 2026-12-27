@@ -22,11 +22,18 @@ Keine Rechtsauskunft. Siehe README.
 §§ 26 und 37 gelten in dieser Fassung seit 1. 10. 2005, § 35 seit 10. 2. 2007. `sondernutzungZustimmung` nimmt den Tag der Benützung und sagt
 `none` vor dem 1. 10. 2005; `anschlussAenderungKosten` sagt `none` vor dem 10. 2. 2007.
 
+Die Funktionen mit dem Namen `…Am` nehmen den Stichtag; die gleichnamigen ohne `Am` geben nur den Inhalt der
+modellierten Fassung wieder und sind nicht für frühere Fälle gedacht.
+
 ## Lesarten
 
 * **Wahlfenster (§ 37 Abs 2 Satz 2):** Zehn Wochen sind 70 Tage, zwei Wochen 14 Tage; beide Randtage zählen mit (Lesart: ‚im Zeitraum von …
   vor bis … nach‘ schließt sie ein). Es ist ein bloßer Zeitraum, ohne Verschiebung auf Werktage.
 * **Die Ausnahme ist eine von ‚dieser Regelung‘** (der Zustimmungspflicht des Satzes 1). Sie befreit nicht von StVO und KFG.
+
+## Rechtsprechung
+
+Abfrage vom 27. 12. 2026 (nur Rechtssätze). Norm ‚Bgld StraßenG 2005‘ §§ 7, 10, 18, 26 (VwGH) sowie §§ 12, 14, 19, 35, 37, 41 (VwGH, auch ‚StraßenG Bgld 2005‘ §§ 12, 14, 37): 0 Treffer; Wortsuche ‚Straßengesetz Burgenland Sondernutzung‘ (VwGH, Justiz): 0. Die übrigen Paragraphen dieses Moduls wurden nicht einzeln abgefragt. Das Modell folgt dem Wortlaut.
 
 ## Nicht modelliert
 
@@ -52,7 +59,7 @@ def geltung : Datum := ⟨2005, 10, 1⟩
 /-- **§ 37 Abs 2 Satz 2**: Liegt der Tag `t` im Zeitraum von zehn Wochen vor bis zwei Wochen nach dem Wahltag (oder Abstimmungstag)?
     @key 20000352/p37/abs2/satz2 -/
 def imWahlfenster (wahltag t : Datum) : Bool :=
-  decide (wahltag.toTag ≤ t.toTag + 70) && decide (t.toTag ≤ wahltag.toTag + 14)
+  decide (2000 ≤ wahltag.jahr) && decide (wahltag.toTag ≤ t.toTag + 70) && decide (t.toTag ≤ wahltag.toTag + 14)
 
 /-- Was eine Einrichtung ist. -/
 inductive Einrichtung where
@@ -198,5 +205,30 @@ example : wegeerhaltungZuDulden true true true true false = true ∧ wegeerhaltu
     ∧ wegeerhaltungZuDulden true false true true false = false ∧ wegeerhaltungZuDulden true true false true false = false
     ∧ wegeerhaltungZuDulden true true true false false = false ∧ wegeerhaltungZuDulden false true true true false = false := by decide
 example : wegeerhaltungZuDulden true true true true true = false := forst_nie _ _ _ _
+
+/-! ## Mit Stichtag -/
+
+/-- Ab diesem Tag sagen die Funktionen mit Stichtag etwas. -/
+def inkraftAb : Datum := ⟨2005, 10, 1⟩
+
+/-- Das Ergebnis der modellierten Fassung am Tag `stichtag`; `none` davor. -/
+def amStichtag {α : Type} (stichtag : Datum) (x : α) : Option α := if stichtag.lt inkraftAb then none else some x
+
+/-- **Vor dem Geltungsbeginn sagt das Modell nichts.** -/
+theorem vorher_nichts {α : Type} (stichtag : Datum) (x : α) (h : stichtag.lt inkraftAb = true) : amStichtag stichtag x = none := by
+  simp [amStichtag, h]
+
+/-- **§ 37 Abs 2 Satz 4**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
+def sondernutzungZustimmungAm (stichtag : Datum) (schaeden bauvorhabenErschwert : Wertung) : Option (Zustimmung) := amStichtag stichtag (sondernutzungZustimmung schaeden bauvorhabenErschwert)
+
+/-- **§ 37 Abs 3**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
+def aenderungVerlangbarAm (stichtag : Datum) (umbau verkehrsruecksichten : Wertung) (bedingungWidersprichtDem : Bool) : Option (Wertung) := amStichtag stichtag (aenderungVerlangbar umbau verkehrsruecksichten bedingungWidersprichtDem)
+
+/-- **§ 26 Abs 1 und 4**. Mit Stichtag; `none` vor dem Geltungsbeginn. -/
+def wegeerhaltungZuDuldenAm (stichtag : Datum) (oeffentlichePrivatstrasse radFussTier gemeindeOderWanderverein imBisherigenUmfang forstlich : Bool) : Option (Bool) := amStichtag stichtag (wegeerhaltungZuDulden oeffentlichePrivatstrasse radFussTier gemeindeOderWanderverein imBisherigenUmfang forstlich)
+
+example : sondernutzungZustimmungAm ⟨2005, 9, 30⟩ .ja .nein = none ∧ sondernutzungZustimmungAm ⟨2005, 10, 1⟩ .ja .nein = some (Zustimmung.zuVersagen) := by decide
+example : aenderungVerlangbarAm ⟨2005, 9, 30⟩ .ja .nein false = none ∧ aenderungVerlangbarAm ⟨2005, 10, 1⟩ .ja .nein false = some (Wertung.ja) := by decide
+example : wegeerhaltungZuDuldenAm ⟨2005, 9, 30⟩ true true true true false = none ∧ wegeerhaltungZuDuldenAm ⟨2005, 10, 1⟩ true true true true false = some (true) := by decide
 
 end AustrianLawLean.BgldStrG.Benuetzung
