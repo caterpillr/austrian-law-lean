@@ -845,6 +845,230 @@
       "dateien": [
         "AustrianLawLean/AZG/HausbetreuungApotheken19.lean"
       ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "20a",
+      "dokumentnummer": "NOR40206207",
+      "hash": "sha256:a73faf3118908deca1b88c4e793de2f36369c88a1895988e60d63efba243f166",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Rufbereitschaft20a.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "20b",
+      "dokumentnummer": "NOR40206208",
+      "hash": "sha256:b505e3121512292109219295704857ea0e13e8dcef7d8aa0d8753331d280b6f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Rufbereitschaft20a.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR12095940",
+      "hash": "sha256:ac3743087bef9c8c4594b0057563540768a4610effa6f2d34c071f252549e154",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/GefaehrlicheArbeiten21.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR12095941",
+      "hash": "sha256:4b8932ba2e3d70b8df3ed5a2b9ed52ca06ece8dd16460d47ff5e412acd890099",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/GefaehrlicheArbeiten21.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40188874",
+      "hash": "sha256:b5b8b2b976d97e144fa897d82122af7e967859c7d279dbdfe6cbb76c92c4046e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/GefaehrlicheArbeiten21.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40034231",
+      "hash": "sha256:2c524a2de1c9812836c6229206a3a6516d627332e86b7f61ff141329d978f5c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Aufzeichnungen25.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40206209",
+      "hash": "sha256:eb15d3b69a1c849563e3fa5ab14d8043d67295bf6119c190609d61d37c280a30",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Aufzeichnungen25.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40177207",
+      "hash": "sha256:d95650c6dc7f05f621e802ee9c200279542662b26fa39b5e3451059ae4414eb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Aufzeichnungen25.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40269387",
+      "hash": "sha256:bb4edcf563fbf925f798c440bf3a7fdb934d6d84a0799346efc6c2a1817aa4ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Strafen28.lean"
+      ],
+      "historisch": [
+        "NOR40243249"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR12113176",
+      "hash": "sha256:62cbdbd8b34329aca79ee1a10d93812b15edb2b75ad17ea6641d4e83b5ac41ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Uebergang29.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR12095949",
+      "hash": "sha256:141067441715a285df6aa05049c1d0c87c6460ad523fa7853c78aa7de7d838cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Uebergang29.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR12095950",
+      "hash": "sha256:69bd42d73054565df6a3adb70eddc3f0eb81c0f37a70fb96bce63edbe40f847d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Uebergang29.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40269388",
+      "hash": "sha256:d35efec585a56d4fae478c5c038fabe779f75675cb3b9e434b319aeb0ebf054d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Uebergang29.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "32a",
+      "dokumentnummer": "NOR12113720",
+      "hash": "sha256:0f57f40dfe5005fd7457ca917e3d7252e39513c5cb0c29881c42738e3a438f01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Uebergang29.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "32b",
+      "dokumentnummer": "NOR40081016",
+      "hash": "sha256:6d92c3288ae7145786bbeb19b81b59f2a84f2a73dd3e1eeaca4504d441bc0f75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Uebergang29.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40243251",
+      "hash": "sha256:2c623696539fea4295de5a4407aae12cab6ede55d7ed20cddb5c394aba16e5b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Uebergang29.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40269389",
+      "hash": "sha256:7171a469f79c51c7b3dc7aecbbb5e23bd9ba388bc124152dc1c43a932e554a73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/AZG/Uebergang29.lean"
+      ]
     }
   ],
   "judikatur": [

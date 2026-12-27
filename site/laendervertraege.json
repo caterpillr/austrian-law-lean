@@ -1,5 +1,5 @@
 {
- "hinweis": "Daten der Seiten vertraege.html und rechtshilfe.html (tools/laendervertraege.py). Titel und Typ kommen aus site/umfang.json, Fundstellen aus den Kopfdaten des RIS (Abruf 27. 12. 2026).",
+ "hinweis": "Daten der Seiten vertraege.html, rechtshilfe.html, steuervertraege.html, sozialvertraege.html und reisevertraege.html (tools/laendervertraege.py). Titel und Typ kommen aus site/umfang.json, Fundstellen aus den Kopfdaten des RIS (Abruf 27. 12. 2026).",
  "stand": "2026-12-27",
  "laender": {
   "BRD": {
@@ -853,25 +853,29 @@
    "id": "steuern",
    "name": "Steuern und Zoll",
    "worum": "Doppelbesteuerung, Auskünfte in Steuersachen, Zollhilfe",
-   "muster": "(?i:steuer)|Zoll|Abgaben|Finanzsachen|zollamtlich|FATCA|Versandverfahren|Gemeinschaftszoll"
+   "muster": "(?i:steuer)|Zoll|Abgaben|Finanzsachen|zollamtlich|FATCA|Versandverfahren|Gemeinschaftszoll",
+   "seite": "steuern"
   },
   {
    "id": "soziales",
    "name": "Soziale Sicherheit",
    "worum": "Pensions-, Kranken- und Unfallversicherung, Fürsorge",
-   "muster": "(?i:soziale[nr]? sicherheit)|Sozialversicherung|Sozialhilfe|Fürsorge|Jugendwohlfahrt|Arbeitslosen|Unfallversicherung|Pension|Rentenversicherung|Krankenversicherung|Kriegsopfer|Versicherungszeiten|Familienbeihilfe|Kriegsbeschädigte|Sachleistungen|Gesundheitswesen"
+   "muster": "(?i:soziale[nr]? sicherheit)|Sozialversicherung|Sozialhilfe|Fürsorge|Jugendwohlfahrt|Arbeitslosen|Unfallversicherung|Pension|Rentenversicherung|Krankenversicherung|Kriegsopfer|Versicherungszeiten|Familienbeihilfe|Kriegsbeschädigte|Sachleistungen|Gesundheitswesen",
+   "seite": "sozial"
   },
   {
    "id": "reisen",
    "name": "Reisen, Visum und Aufenthalt",
    "worum": "Sichtvermerke, Grenzübertritt, Rückübernahme",
-   "muster": "Sichtvermerk|(?i:visum|visa)|Abkommen über den Personenverkehr|Visen|Aufenthalt(?!sabkommen)|Rückübernahme|Übernahme von (Personen|illegal)|Rücknahme|Reisepass|Reisepäss|Reisedokument|Reiseverkehr|Grenzübertritt|Grenzverkehr|Personalausweis|Mobilitätspartnerschaft|Migration|Einreise|Niederlassung|Flüchtling|Schubabkommen|Durchbeförderung|Ausflugsverkehr|Touristenverkehr|Pa(ß|ss)zwang|343/2003|Asyl|Einbürgerung|Staatsangehörigkeits|touristischen Wegen"
+   "muster": "Sichtvermerk|(?i:visum|visa)|Abkommen über den Personenverkehr|Visen|Aufenthalt(?!sabkommen)|Rückübernahme|Übernahme von (Personen|illegal)|Rücknahme|Reisepass|Reisepäss|Reisedokument|Reiseverkehr|Grenzübertritt|Grenzverkehr|Personalausweis|Mobilitätspartnerschaft|Migration|Einreise|Niederlassung|Flüchtling|Schubabkommen|Durchbeförderung|Ausflugsverkehr|Touristenverkehr|Pa(ß|ss)zwang|343/2003|Asyl|Einbürgerung|Staatsangehörigkeits|touristischen Wegen",
+   "seite": "reisen"
   },
   {
    "id": "arbeit",
    "name": "Arbeit und Jugendaustausch",
    "worum": "Gastarbeit, Praktika, Ferienarbeit junger Menschen",
-   "muster": "Gastarbeit|Praktikant|Arbeitskräfte|Beschäftigung|Jugendaustausch|Working Holiday|Ferialarbeit|Arbeitsprogramm für junge|Jugendmobilität|Austausch junger|Erwerbstätigkeit|Arbeitnehmer|Anwerbung|Ferien-Arbeit|Urlaubsarbeit|Arbeitsaufnahme|Schwarzarbeit"
+   "muster": "Gastarbeit|Praktikant|Arbeitskräfte|Beschäftigung|Jugendaustausch|Working Holiday|Ferialarbeit|Arbeitsprogramm für junge|Jugendmobilität|Austausch junger|Erwerbstätigkeit|Arbeitnehmer|Anwerbung|Ferien-Arbeit|Urlaubsarbeit|Arbeitsaufnahme|Schwarzarbeit",
+   "auf_seite": "reisen"
   },
   {
    "id": "luft",
@@ -967,7 +971,33 @@
   "20005587": "polizei",
   "20007471": "katastrophe",
   "20004556": "diplomaten",
-  "20004187": "diplomaten"
+  "20004187": "diplomaten",
+  "10005436": "grenze",
+  "10005368": "grenze",
+  "20000929": "diplomaten",
+  "20009800": "polizei",
+  "10008137": "arbeit",
+  "10008149": "arbeit",
+  "10008159": "arbeit",
+  "10008160": "arbeit",
+  "10008148": "arbeit",
+  "10008198": "arbeit",
+  "10008171": "arbeit",
+  "10008089": "arbeit",
+  "10009135": "arbeit",
+  "20004103": "arbeit",
+  "10006064": "arbeit",
+  "20004172": "arbeit",
+  "10006065": "arbeit",
+  "20008419": "arbeit",
+  "10008176": "arbeit",
+  "10009038": "arbeit",
+  "10009039": "arbeit",
+  "10009040": "arbeit",
+  "10009041": "arbeit",
+  "10009054": "arbeit",
+  "10009055": "arbeit",
+  "10009094": "arbeit"
  },
  "partner_abweichend": {
   "10002535": "Bahamas"
@@ -2437,6 +2467,5217 @@
      "spalte": "zivil",
      "name": "Europäisches Sorgerechtsübereinkommen",
      "fundstelle": "BGBl. Nr. 321/1985"
+    }
+   ],
+   "lean": {
+    "modul": "Rechtshilfevertraege",
+    "seite": "Rechtshilfe und Auslieferung",
+    "arten": {
+     "straf": "rechtshilfeStraf",
+     "auslieferung": "auslieferung",
+     "ueberstellung": "ueberstellung",
+     "zivil": "zivil"
+    },
+    "merkmale": {
+     "zusatz": "ergänzt ein Europäisches oder das Haager Übereinkommen"
+    }
+   }
+  },
+  "steuern": {
+   "datei": "steuervertraege.html",
+   "lean": {
+    "modul": "Steuervertraege",
+    "seite": "Steuern und Zoll mit anderen Ländern",
+    "arten": {
+     "einkommen": "einkommen",
+     "erbschaft": "erbschaft",
+     "auskunft": "auskunft",
+     "zoll": "zoll",
+     "sonstiges": "sonstiges"
+    },
+    "merkmale": {
+     "nachtrag": "Protokoll, Änderung oder Anwendung eines Vertrags",
+     "gebiet": "gilt für ein anderes Gebiet, nicht für den Staat selbst",
+     "nurFrueher": "nur noch für frühere Zeiträume oder Fälle",
+     "suspendiert": "das RIS führt Teile als suspendiert"
+    }
+   },
+   "spalten": [
+    {
+     "id": "einkommen",
+     "name": "Einkommen und Vermögen"
+    },
+    {
+     "id": "erbschaft",
+     "name": "Erbschaft und Schenkung"
+    },
+    {
+     "id": "auskunft",
+     "name": "Auskünfte und Amtshilfe"
+    },
+    {
+     "id": "zoll",
+     "name": "Zoll"
+    },
+    {
+     "id": "sonstiges",
+     "name": "Sonstiges"
+    }
+   ],
+   "eintraege": {
+    "10003747": {
+     "spalten": [
+      "auskunft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 287/1923",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10003761": {
+     "spalten": [
+      "erbschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 152/1928",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10003767": {
+     "spalten": [
+      "zoll"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 32/1931",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10003857": {
+     "spalten": [
+      "auskunft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 249/1955",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10003866": {
+     "spalten": [
+      "erbschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 214/1956",
+     "zusatz": null,
+     "vor": "",
+     "nach": "im RIS stehen davon die Artikel zur Erbschaftssteuer"
+    },
+    "10003867": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 215/1956",
+     "zusatz": null,
+     "vor": "Rückerstattung von Quellensteuer",
+     "nach": ""
+    },
+    "10003920": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 143/1960",
+     "zusatz": null,
+     "vor": "Entlastung bei Quellensteuern",
+     "nach": ""
+    },
+    "10003921": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 39/1960",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10003961": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 127/1963",
+     "zusatz": null,
+     "vor": "",
+     "nach": "durch das Abkommen von 2018 abgelöst, nur noch für frühere Zeiträume",
+     "nurFrueher": true
+    },
+    "10003962": {
+     "spalten": [
+      "erbschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 212/1963",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10003963": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 293/1963",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10003974": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 54/1964",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10003975": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 143/1964",
+     "zusatz": null,
+     "vor": "Rückerstattung von Quellensteuer",
+     "nach": ""
+    },
+    "10004008": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 395/1967",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004030": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 66/1968",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004088": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 24/1971",
+     "zusatz": null,
+     "vor": "",
+     "nach": "zuletzt geändert durch BGBl. III Nr. 8/2017"
+    },
+    "10004089": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 437/1971",
+     "zusatz": null,
+     "vor": "Rückerstattung von Quellensteuer",
+     "nach": ""
+    },
+    "10004091": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 191/1971",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004093": {
+     "spalten": [
+      "zoll"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 430/1971",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004113": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 298/1972",
+     "zusatz": null,
+     "vor": "Entlastung bei Dividenden und Zinsen",
+     "nach": ""
+    },
+    "10004117": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 85/1972",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004142": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 415/1973",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004201": {
+     "spalten": [
+      "erbschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 63/1975",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004202": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 64/1975",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004203": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 65/1975",
+     "zusatz": null,
+     "vor": "Entlastung bei Dividenden, Zinsen und Lizenzen",
+     "nach": ""
+    },
+    "10004233": {
+     "spalten": [
+      "erbschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 51/1976",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004234": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 52/1976",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004235": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 431/1976",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004270": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 516/1978",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004273": {
+     "spalten": [
+      "zoll"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 278/1978",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004274": {
+     "spalten": [
+      "zoll"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 588/1978",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004283": {
+     "spalten": [
+      "zoll"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 289/1979",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004293": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 294/1979",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004294": {
+     "spalten": [
+      "zoll"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 289/1979",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004295": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 34/1979",
+     "zusatz": null,
+     "vor": "",
+     "nach": "Vertrag mit der Tschechoslowakei"
+    },
+    "10004298": {
+     "spalten": [
+      "zoll"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 289/1979",
+     "zusatz": null,
+     "vor": "",
+     "nach": "Vertrag mit Jugoslawien"
+    },
+    "10004308": {
+     "spalten": [
+      "zoll"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 289/1979",
+     "zusatz": null,
+     "vor": "",
+     "nach": "Vertrag mit Jugoslawien"
+    },
+    "10004336": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 77/1981",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004338": {
+     "spalten": [
+      "zoll"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 126/1981",
+     "zusatz": null,
+     "vor": "Änderung",
+     "nach": "",
+     "nachtrag": true
+    },
+    "10004358": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 107/1982",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004359": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 411/1982",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004360": {
+     "spalten": [
+      "zoll"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 376/1982",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004390": {
+     "spalten": [
+      "erbschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 269/1983",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004402": {
+     "spalten": [
+      "zoll"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 410/1984",
+     "zusatz": null,
+     "vor": "",
+     "nach": "Vertrag mit der Tschechoslowakei"
+    },
+    "10004430": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 125/1985",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004433": {
+     "spalten": [
+      "zoll"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 240/1985",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004470": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 263/1986",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004516": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 486/1987",
+     "zusatz": null,
+     "vor": "",
+     "nach": "zuletzt geändert durch BGBl. III Nr. 6/2023"
+    },
+    "10004521": {
+     "spalten": [
+      "zoll"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 466/1987",
+     "zusatz": null,
+     "vor": "Anwendung",
+     "nach": "",
+     "nachtrag": true
+    },
+    "10004578": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 480/1988",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004579": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 454/1988",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004634": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 12/1989",
+     "zusatz": null,
+     "vor": "Protokoll",
+     "nach": "",
+     "nachtrag": true
+    },
+    "10004638": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 709/1990",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004639": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 709/1990",
+     "zusatz": null,
+     "vor": "Protokoll",
+     "nach": "",
+     "nachtrag": true
+    },
+    "10004662": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 664/1990",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004755": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 679/1992",
+     "zusatz": null,
+     "vor": "",
+     "nach": "zuletzt geändert durch BGBl. III Nr. 2/2025"
+    },
+    "10004906": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 613/1994",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004907": {
+     "spalten": [
+      "erbschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 614/1994",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10004918": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 835/1994",
+     "zusatz": null,
+     "vor": "Protokoll zum Abkommen von 1969",
+     "nach": "nur noch für frühere Zeiträume",
+     "nachtrag": true,
+     "nurFrueher": true
+    },
+    "10004996": {
+     "spalten": [
+      "zoll"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 708/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10005080": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 1/1997",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10005082": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 40/1997",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10005110": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 6/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10005147": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 4/1999",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10005170": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 113/1999",
+     "zusatz": null,
+     "vor": "",
+     "nach": "zuletzt geändert durch BGBl. III Nr. 98/2021"
+    },
+    "10011358": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 166/1962",
+     "zusatz": null,
+     "vor": "Güterverkehr",
+     "nach": ""
+    },
+    "10011390": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 299/1967",
+     "zusatz": null,
+     "vor": "Güterverkehr",
+     "nach": "Vertrag mit der Tschechoslowakei"
+    },
+    "10011392": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 299/1967",
+     "zusatz": null,
+     "vor": "Güterverkehr",
+     "nach": "Vertrag mit der Tschechoslowakei"
+    },
+    "10011394": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 23/1968",
+     "zusatz": null,
+     "vor": "Straßenverkehr",
+     "nach": ""
+    },
+    "10011395": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 280/1968",
+     "zusatz": null,
+     "vor": "Güterverkehr",
+     "nach": ""
+    },
+    "10011417": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 128/1971",
+     "zusatz": null,
+     "vor": "Kraftfahrzeuge",
+     "nach": ""
+    },
+    "10011444": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 237/1973",
+     "zusatz": null,
+     "vor": "Güterverkehr",
+     "nach": ""
+    },
+    "10011447": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 479/1973",
+     "zusatz": null,
+     "vor": "Güterverkehr",
+     "nach": ""
+    },
+    "10011461": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 58/1974",
+     "zusatz": null,
+     "vor": "Güterverkehr",
+     "nach": ""
+    },
+    "10011581": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 221/1984",
+     "zusatz": null,
+     "vor": "Straßenfahrzeuge",
+     "nach": ""
+    },
+    "20000390": {
+     "spalten": [
+      "erbschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 17/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20000551": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 336/1969",
+     "zusatz": null,
+     "vor": "Änderung",
+     "nach": "",
+     "nachtrag": true
+    },
+    "20001206": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 42/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20001397": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 119/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20001449": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 150/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20001545": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 176/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20001584": {
+     "spalten": [
+      "zoll"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 194/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20001629": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 231/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20001836": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 26/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20001984": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 69/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "Dividenden, Zinsen und Veräußerungsgewinne (Art. 10, 11, 13) vom 28. 6. 2024 bis 31. 12. 2026 suspendiert, BGBl. III Nr. 100/2024",
+     "suspendiert": true
+    },
+    "20002157": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 182/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "zuletzt geändert durch BGBl. III Nr. 12/2024"
+    },
+    "20002345": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 248/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20002580": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 11/2003",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20002582": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 10/2003",
+     "zusatz": null,
+     "vor": "",
+     "nach": "großteils suspendiert seit 6. 12. 2023, BGBl. III Nr. 200/2023",
+     "suspendiert": true
+    },
+    "20002586": {
+     "spalten": [
+      "erbschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 13/2003",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20002855": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 89/2003",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20003135": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 132/2003",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20003365": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 29/2004",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20003366": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 30/2004",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20003486": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 81/2004",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20003488": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 88/2004",
+     "zusatz": null,
+     "vor": "",
+     "nach": "zuletzt geändert durch BGBl. III Nr. 211/2022"
+    },
+    "20003515": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 92/2004",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20003869": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 142/2004",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20003882": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 160/2004",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20003964": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 12/2005",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20004245": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 134/2005",
+     "zusatz": null,
+     "vor": "Zinserträge, Montserrat",
+     "nach": "",
+     "gebiet": true
+    },
+    "20004248": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 136/2005",
+     "zusatz": null,
+     "vor": "Zinserträge, Britische Jungferninseln",
+     "nach": "",
+     "gebiet": true
+    },
+    "20004251": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 139/2005",
+     "zusatz": null,
+     "vor": "Zinserträge, Cayman Islands",
+     "nach": "",
+     "gebiet": true
+    },
+    "20004252": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 140/2005",
+     "zusatz": null,
+     "vor": "Zinserträge, Anguilla",
+     "nach": "",
+     "gebiet": true
+    },
+    "20004498": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 208/2005",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20004500": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 209/2005",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20004609": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 29/2006",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20004675": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 60/2006",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20004729": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 69/2006",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20005011": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 149/2006",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20005133": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 168/2006",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20005149": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 176/2006",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20005285": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 33/2007",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20005295": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 39/2007",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20005296": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 40/2007",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20005314": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 49/2007",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20005353": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 62/2007",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20005383": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 76/2007",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20005489": {
+     "spalten": [
+      "zoll"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 111/2007",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20005557": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 127/2007",
+     "zusatz": null,
+     "vor": "",
+     "nach": "zuletzt geändert durch BGBl. III Nr. 183/2024"
+    },
+    "20005561": {
+     "spalten": [
+      "zoll"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 289/1979",
+     "zusatz": null,
+     "vor": "",
+     "nach": "Vertrag mit Jugoslawien"
+    },
+    "20005703": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 9/2008",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20005786": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 41/2008",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20005939": {
+     "spalten": [
+      "zoll"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 100/2008",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20005944": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 107/2008",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20006231": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 16/2009",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20006481": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 96/2009",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20006495": {
+     "spalten": [
+      "erbschaft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 115/2009",
+     "zusatz": null,
+     "vor": "",
+     "nach": "nur für Todesfälle vom 1. 1. bis 31. 7. 2008",
+     "nurFrueher": true
+    },
+    "20006502": {
+     "spalten": [
+      "zoll"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 114/2009",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20006631": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 135/2009",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20006744": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 27/2010",
+     "zusatz": null,
+     "vor": "Protokoll",
+     "nach": "",
+     "nachtrag": true
+    },
+    "20006763": {
+     "spalten": [
+      "auskunft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 35/2010",
+     "zusatz": null,
+     "vor": "Gibraltar",
+     "nach": "",
+     "gebiet": true
+    },
+    "20006774": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 38/2010",
+     "zusatz": null,
+     "vor": "Protokoll",
+     "nach": "",
+     "nachtrag": true
+    },
+    "20006776": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 39/2010",
+     "zusatz": null,
+     "vor": "Protokoll",
+     "nach": "",
+     "nachtrag": true
+    },
+    "20006817": {
+     "spalten": [
+      "auskunft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 54/2010",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20006979": {
+     "spalten": [
+      "auskunft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 129/2010",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20007106": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 135/2010",
+     "zusatz": null,
+     "vor": "Protokoll zum Abkommen von 1969",
+     "nach": "nur noch für frühere Zeiträume",
+     "nachtrag": true,
+     "nurFrueher": true
+    },
+    "20007116": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 8/2011",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20007120": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 9/2011",
+     "zusatz": null,
+     "vor": "Hongkong",
+     "nach": "",
+     "gebiet": true
+    },
+    "20007148": {
+     "spalten": [
+      "zoll"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 289/1979",
+     "zusatz": null,
+     "vor": "",
+     "nach": "Vertrag mit Jugoslawien"
+    },
+    "20007164": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 14/2011",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20007199": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 30/2011",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20007494": {
+     "spalten": [
+      "auskunft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 158/2011",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20007535": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 168/2011",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20007728": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 52/2012",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20007812": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 76/2012",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20008367": {
+     "spalten": [
+      "auskunft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 107/2013",
+     "zusatz": null,
+     "vor": "Jersey",
+     "nach": "",
+     "gebiet": true
+    },
+    "20008589": {
+     "spalten": [
+      "zoll"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 257/2013",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20008617": {
+     "spalten": [
+      "zoll"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 278/2013",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20008639": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 301/2013",
+     "zusatz": null,
+     "vor": "Zusammenarbeit in Steuerfragen",
+     "nach": ""
+    },
+    "20009026": {
+     "spalten": [
+      "auskunft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 222/2014",
+     "zusatz": null,
+     "vor": "Guernsey",
+     "nach": "",
+     "gebiet": true
+    },
+    "20009087": {
+     "spalten": [
+      "auskunft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 16/2015",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20009148": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 51/2015",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20009311": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 140/2015",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20009322": {
+     "spalten": [
+      "zoll"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 148/2015",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20009329": {
+     "spalten": [
+      "auskunft"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 157/2015",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20009402": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 185/2015",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20009801": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 6/2017",
+     "zusatz": null,
+     "vor": "Aufhebung des Abkommens von 2012",
+     "nach": ""
+    },
+    "20009815": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 25/2017",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20010139": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 8/2018",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20010340": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 167/2018",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20010574": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 2/2019",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20010606": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 32/2019",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20012201": {
+     "spalten": [
+      "zoll"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 289/1979",
+     "zusatz": null,
+     "vor": "",
+     "nach": "Vertrag mit Jugoslawien"
+    },
+    "20013204": {
+     "spalten": [
+      "einkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 77/2026",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    }
+   },
+   "weitere": {
+    "10000979": "Einkommensteuer ehemaliger Bediensteter",
+    "10003727": "Zollanschluss der Gemeinde Jungholz an Bayern",
+    "10003734": "Zollanschluss der Gemeinde Mittelberg an Deutschland",
+    "10003753": "Einzelne Zollfragen (1925)",
+    "10003755": "Zoll für niederländische Käsespezialitäten",
+    "10003768": "Umrechnungskurse in der Rechtshilfe in Zollsachen (1931)",
+    "10003816": "Handelsreisende und Warenmuster",
+    "10003980": "Zoll im kleinen Grenzverkehr und im Durchgangsverkehr",
+    "10003981": "Zoll für Donauschiffe",
+    "10004037": "Begünstigte Zollsätze (1968)",
+    "10004038": "Begünstigte Zollsätze (1968)",
+    "10004122": "Abgabenfreiheit für Fernmeldeanlagen im Grenzgebiet",
+    "10004175": "Umsatzsteuer in Jungholz und Mittelberg",
+    "10004641": "Einkommensteuer ehemaliger Bediensteter",
+    "10005049": "Kündigung eines Abkommens über Zollsätze (1996)",
+    "10005215": "Zolldienst in den Bahnhöfen St. Margrethen und Buchs",
+    "10005677": "Mietbedingungen für das Zollamt Arnoldstein",
+    "10006922": "Versandverfahren auf der Donau",
+    "10007427": "Versandverfahren zwischen Salzburg und Kufstein",
+    "20006920": "Einkommensteuer ehemaliger Bediensteter",
+    "20007658": "Einkommensteuer ehemaliger Bediensteter"
+   },
+   "mehrseitig": [
+    {
+     "nr": "20010221",
+     "spalte": "einkommen",
+     "name": "Mehrseitiges Übereinkommen gegen Gewinnverkürzung und Gewinnverlagerung (MLI, BEPS)",
+     "fundstelle": "BGBl. III Nr. 93/2018"
+    },
+    {
+     "nr": "20000270",
+     "spalte": "einkommen",
+     "name": "Übereinkommen über die Beseitigung der Doppelbesteuerung bei Gewinnberichtigungen zwischen verbundenen Unternehmen",
+     "fundstelle": "BGBl. III Nr. 199/1999"
+    },
+    {
+     "nr": "20008955",
+     "spalte": "auskunft",
+     "name": "Übereinkommen über die gegenseitige Amtshilfe in Steuersachen",
+     "fundstelle": "BGBl. III Nr. 193/2014"
+    },
+    {
+     "nr": "20010025",
+     "spalte": "auskunft",
+     "name": "Automatischer Austausch von Informationen über Finanzkonten",
+     "fundstelle": "BGBl. III Nr. 182/2017"
+    },
+    {
+     "nr": "20010161",
+     "spalte": "auskunft",
+     "name": "Austausch länderbezogener Berichte von Unternehmensgruppen",
+     "fundstelle": "BGBl. III Nr. 27/2018"
+    },
+    {
+     "nr": "20004827",
+     "spalte": "zoll",
+     "name": "Amtshilfe und Zusammenarbeit der Zollverwaltungen (EU)",
+     "fundstelle": "BGBl. III Nr. 100/2006"
+    },
+    {
+     "nr": "10005166",
+     "spalte": "zoll",
+     "name": "Gegenseitige Unterstützung der Zollverwaltungen",
+     "fundstelle": "BGBl. III Nr. 98/1999"
+    },
+    {
+     "nr": "10004271",
+     "spalte": "zoll",
+     "name": "Warentransport mit Carnets TIR (TIR-Abkommen 1975)",
+     "fundstelle": "BGBl. Nr. 112/1978"
+    },
+    {
+     "nr": "10005087",
+     "spalte": "zoll",
+     "name": "Vorübergehende Einfuhr von Waren mit Carnet A.T.A.",
+     "fundstelle": "BGBl. Nr. 239/1963"
+    }
+   ]
+  },
+  "sozial": {
+   "datei": "sozialvertraege.html",
+   "spalten": [
+    {
+     "id": "abkommen",
+     "name": "Soziale Sicherheit (Abkommen)"
+    },
+    {
+     "id": "durchfuehrung",
+     "name": "Durchführung"
+    },
+    {
+     "id": "arbeitslos",
+     "name": "Arbeitslosenversicherung"
+    },
+    {
+     "id": "kosten",
+     "name": "Kosten und Abrechnung"
+    },
+    {
+     "id": "sonstiges",
+     "name": "Sonstiges"
+    }
+   ],
+   "zusatzspalte": {
+    "feld": "umfasst",
+    "name": "In Österreich erfasst (außerhalb EU, EWR, Schweiz)",
+    "nach": "abkommen"
+   },
+   "eintraege": {
+    "20010327": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 154/2018",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit · Unfall",
+     "arbeitslosengeld": false
+    },
+    "20009817": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 22/2017",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit* · Unfall*",
+     "arbeitslosengeld": false
+    },
+    "20001627": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 229/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit · Unfall · Arbeitslosengeld",
+     "arbeitslosengeld": true
+    },
+    "20013094": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 12/2026",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit* · Unfall*",
+     "arbeitslosengeld": false
+    },
+    "20000271": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 200/1999",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit* · Unfall*",
+     "arbeitslosengeld": false
+    },
+    "20009155": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 60/2015",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit* · Unfall*",
+     "arbeitslosengeld": false
+    },
+    "10008339": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 6/1975",
+     "zusatz": null,
+     "vor": "",
+     "nach": "geändert: BGBl. III Nr. 30/2002",
+     "nachtrag": true,
+     "umfasst": "Pension · Mutterschaft · Unfall · Arbeitslosengeld · Familienbeihilfe",
+     "arbeitslosengeld": true
+    },
+    "20012964": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 134/2025",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit* · Unfall* · Arbeitslosengeld*",
+     "arbeitslosengeld": false
+    },
+    "20012208": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 47/2023",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit* · Unfall*",
+     "arbeitslosengeld": false
+    },
+    "20012504": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 199/2023",
+     "zusatz": null,
+     "vor": "Québec",
+     "nach": "",
+     "umfasst": "Pension · Unfall · Krankheit*",
+     "arbeitslosengeld": false
+    },
+    "20006903": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 83/2010",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit* · Unfall*",
+     "arbeitslosengeld": false
+    },
+    "20007149": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 100/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "seit 29. 8. 2012 sonst suspendiert, BGBl. III Nr. 132/2012",
+     "suspendiert": true,
+     "umfasst": "nur: welches Recht gilt",
+     "arbeitslosengeld": false
+    },
+    "20008174": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 174/2012",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit* · Unfall*",
+     "arbeitslosengeld": false
+    },
+    "20013185": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 66/2026",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit* · Unfall*",
+     "arbeitslosengeld": false
+    },
+    "20007233": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 51/2011",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit · Unfall · Arbeitslosengeld",
+     "arbeitslosengeld": true
+    },
+    "10009108": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 46/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": "geändert: BGBl. III Nr. 141/1998",
+     "umfasst": "Pension · Krankheit · Unfall · Arbeitslosengeld",
+     "arbeitslosengeld": true,
+     "nachtrag": true
+    },
+    "10008518": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 116/1982",
+     "zusatz": null,
+     "vor": "",
+     "nach": "geändert: BGBl. III Nr. 32/2004",
+     "nachtrag": true,
+     "umfasst": "Pension · Unfall · Krankheit*",
+     "arbeitslosengeld": false
+    },
+    "20008057": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 155/2012",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit · Unfall · Arbeitslosengeld",
+     "arbeitslosengeld": true
+    },
+    "20000999": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 197/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit · Unfall",
+     "arbeitslosengeld": false
+    },
+    "20001089": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 219/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit · Unfall",
+     "arbeitslosengeld": false
+    },
+    "20007481": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 154/2011",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit* · Unfall*",
+     "arbeitslosengeld": false
+    },
+    "10008772": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 511/1991",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "umfasst": "Pension · Krankheit* · Unfall*",
+     "arbeitslosengeld": false
+    },
+    "10009000": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 779/1996",
+     "zusatz": null,
+     "vor": "Zusatzabkommen",
+     "nach": "",
+     "nachtrag": true
+    },
+    "10008494": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 117/1981",
+     "zusatz": null,
+     "vor": "",
+     "nach": "für England, Schottland, Wales und Nordirland nicht mehr für Personen unter den EU-Regeln, mit Ausnahmen",
+     "umfasst": "Pension · Krankheit · Unfall · Arbeitslosengeld · Familienbeihilfe",
+     "arbeitslosengeld": true
+    },
+    "10008842": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 50/1993",
+     "zusatz": null,
+     "vor": "2. Zusatzabkommen",
+     "nach": "",
+     "nachtrag": true
+    },
+    "10008425": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 612/1978",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20004676": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 61/2006",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008662": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 76/1988",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10009130": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 138/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008625": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 349/1987",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008266": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 383/1972",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008496": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 420/1981",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008686": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 486/1989",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10009003": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 62/1996",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008533": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 307/1983",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10009133": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 162/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20008890": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 124/2014",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20000053": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 156/1999",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20000509": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 47/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10009113": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 202/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20001082": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 212/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20001015": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 205/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20005147": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 174/2006",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10009069": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 72/1997",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008231": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 4/1969",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20002778": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 60/2003",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10009085": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 103/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008531": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 305/1983",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20001336": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 95/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20001009": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 199/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008823": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 670/1992",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008893": {
+     "spalten": [
+      "abkommen"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 15/1994",
+     "zusatz": null,
+     "vor": "Zusatzabkommen",
+     "nach": "",
+     "nachtrag": true
+    },
+    "20010328": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 155/2018",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20009816": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 23/2017",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008426": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 613/1978",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20001628": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 230/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20013093": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 13/2026",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20004677": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 62/2006",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20000111": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 224/1999",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008661": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 77/1988",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008626": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 350/1987",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008267": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 384/1972",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008497": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 421/1981",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20009156": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 61/2015",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008687": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 487/1989",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008340": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 7/1975",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008534": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 308/1983",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20012997": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 166/2025",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20012209": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 48/2023",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20006924": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 96/2010",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10009134": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 163/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20008216": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 191/2012",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20013184": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 67/2026",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20007232": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 52/2011",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20008055": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 156/2012",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10009086": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 104/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008532": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 306/1983",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20005148": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 175/2006",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20001440": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 144/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20001001": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 198/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20001090": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 220/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20007480": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 155/2011",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008773": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 512/1991",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008495": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 118/1981",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20002779": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 61/2003",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20001083": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 213/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20001012": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 200/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008824": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 671/1992",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008519": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 117/1982",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10009131": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 142/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008232": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 5/1969",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20012430": {
+     "spalten": [
+      "durchfuehrung"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 198/2023",
+     "zusatz": null,
+     "vor": "Québec",
+     "nach": ""
+    },
+    "10008449": {
+     "spalten": [
+      "arbeitslos"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 392/1979",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008450": {
+     "spalten": [
+      "arbeitslos"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 393/1979",
+     "zusatz": null,
+     "vor": "Durchführung",
+     "nach": ""
+    },
+    "10008451": {
+     "spalten": [
+      "arbeitslos"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 515/1979",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008452": {
+     "spalten": [
+      "arbeitslos"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 516/1979",
+     "zusatz": null,
+     "vor": "Durchführung",
+     "nach": ""
+    },
+    "20002867": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 92/2003",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20000571": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 58/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008956": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 171/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008918": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 898/1994",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20000730": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 99/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008968": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 551/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10009002": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 61/1996",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008969": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 552/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008916": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 896/1994",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10009062": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 10/1997",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20000273": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 210/1999",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008917": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 897/1994",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "10008953": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 67/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": ""
+    },
+    "20006157": {
+     "spalten": [
+      "kosten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 174/2008",
+     "zusatz": null,
+     "vor": "",
+     "nach": "geändert: BGBl. III Nr. 175/2008"
+    },
+    "10008233": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 258/1969",
+     "zusatz": null,
+     "vor": "Fürsorge und Jugendwohlfahrt",
+     "nach": ""
+    },
+    "10008234": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 259/1969",
+     "zusatz": null,
+     "vor": "Durchführung Fürsorge",
+     "nach": ""
+    },
+    "10008094": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. I Nr. 33/1934",
+     "zusatz": null,
+     "vor": "Arbeitsunfälle (1933)",
+     "nach": ""
+    }
+   },
+   "weitere": {
+    "10008070": "Kriegsopfer und Kriegsbeschädigte",
+    "10008200": "Kriegsopfer und Kriegsbeschädigte",
+    "10008245": "Kriegsopfer und Kriegsbeschädigte",
+    "10010381": "Zusammenarbeit im Gesundheitswesen",
+    "10010399": "Zusammenarbeit im Gesundheitswesen",
+    "10010400": "Zusammenarbeit im Gesundheitswesen",
+    "10010412": "Zusammenarbeit im Gesundheitswesen",
+    "10010428": "Zusammenarbeit im Gesundheitswesen",
+    "10010431": "Zusammenarbeit im Gesundheitswesen",
+    "10010437": "Zusammenarbeit im Gesundheitswesen",
+    "10010448": "Zusammenarbeit im Gesundheitswesen",
+    "10010621": "Zusammenarbeit im Gesundheitswesen",
+    "20006042": "Zusammenarbeit im Gesundheitswesen",
+    "10008199": "Rückführung hilfsbedürftiger Personen (1964)",
+    "10008202": "Rückführung hilfsbedürftiger Personen (1964)",
+    "10009011": "Kündigung eines früheren Abkommens (Kundmachung 1996)",
+    "10009012": "Kündigung eines früheren Abkommens (Kundmachung 1996)",
+    "10009013": "Kündigung eines früheren Abkommens (Kundmachung 1996)",
+    "10009014": "Kündigung eines früheren Abkommens (Kundmachung 1996)",
+    "10009017": "Kündigung eines früheren Abkommens (Kundmachung 1996)",
+    "10008988": "Kündigung eines früheren Abkommens (Kundmachung 1996)",
+    "10008989": "Kündigung eines früheren Abkommens (Kundmachung 1996)",
+    "20005569": "Montenegro: früheres Abkommen, bis 31. Mai 2011",
+    "10008321": "Beschäftigte internationaler Organisationen",
+    "20000981": "Beschäftigte internationaler Organisationen",
+    "20000049": "Beschäftigte internationaler Organisationen",
+    "20006937": "Beschäftigte internationaler Organisationen",
+    "20006938": "Beschäftigte internationaler Organisationen",
+    "20008560": "Beschäftigte internationaler Organisationen"
+   },
+   "mehrseitig": [
+    {
+     "nr": "10008408",
+     "spalte": "abkommen",
+     "name": "Europäisches Abkommen über Soziale Sicherheit (Vertragsparteien laut RIS: Belgien, Italien, Luxemburg, Niederlande, Portugal, Spanien, Türkei und Österreich)",
+     "fundstelle": "BGBl. Nr. 428/1977"
+    },
+    {
+     "nr": "20005063",
+     "spalte": "abkommen",
+     "name": "Zusatzvereinbarung dazu",
+     "fundstelle": "BGBl. Nr. 428/1977"
+    },
+    {
+     "nr": "10008477",
+     "spalte": "abkommen",
+     "name": "Übereinkommen mit Deutschland, Liechtenstein und der Schweiz",
+     "fundstelle": "BGBl. Nr. 464/1980"
+    },
+    {
+     "nr": "10008478",
+     "spalte": "abkommen",
+     "name": "Durchführung dieses Übereinkommens",
+     "fundstelle": "BGBl. Nr. 465/1980"
+    },
+    {
+     "nr": "10008530",
+     "spalte": "abkommen",
+     "name": "Europäisches Abkommen über den sozialen Schutz der Landwirte",
+     "fundstelle": "BGBl. Nr. 224/1983"
+    },
+    {
+     "nr": "10008243",
+     "spalte": "abkommen",
+     "name": "IAO-Übereinkommen Nr. 102 über die Mindestnormen der Sozialen Sicherheit",
+     "fundstelle": "BGBl. Nr. 33/1970"
+    },
+    {
+     "nr": "10008244",
+     "spalte": "abkommen",
+     "name": "IAO-Übereinkommen Nr. 128 über Leistungen bei Invalidität und Alter und an Hinterbliebene",
+     "fundstelle": "BGBl. Nr. 34/1970"
+    },
+    {
+     "nr": "10008085",
+     "spalte": "abkommen",
+     "name": "IAO-Übereinkommen Nr. 19 über die Gleichbehandlung bei Entschädigung von Betriebsunfällen",
+     "fundstelle": "BGBl. Nr. 288/1928"
+    },
+    {
+     "nr": "10008096",
+     "spalte": "abkommen",
+     "name": "IAO-Übereinkommen Nr. 42 über die Entschädigung bei Berufskrankheiten",
+     "fundstelle": "BGBl. Nr. 278/1936"
+    }
+   ],
+   "lean": {
+    "modul": "Sozialvertraege",
+    "seite": "Pension und Krankenversicherung mit anderen Ländern",
+    "arten": {
+     "abkommen": "abkommen",
+     "durchfuehrung": "durchfuehrung",
+     "arbeitslos": "arbeitslos",
+     "kosten": "kosten",
+     "sonstiges": "sonstiges"
+    },
+    "merkmale": {
+     "nachtrag": "Zusatzabkommen oder Änderung",
+     "suspendiert": "das RIS führt Teile als suspendiert",
+     "arbeitslosengeld": "Art. 2 nennt in Österreich das Arbeitslosengeld oder die Arbeitslosenversicherung für die Leistungen (nur bei Staaten außerhalb von EU, EWR und Schweiz geprüft)"
+    }
+   }
+  },
+  "reisen": {
+   "datei": "reisevertraege.html",
+   "spalten": [
+    {
+     "id": "visum",
+     "name": "Visum (auch gewöhnliche Pässe)"
+    },
+    {
+     "id": "diplomaten",
+     "name": "Visum (nur Diplomaten- und Dienstpässe)"
+    },
+    {
+     "id": "rueck",
+     "name": "Rückübernahme"
+    },
+    {
+     "id": "arbeit",
+     "name": "Arbeiten und Aufenthalt"
+    },
+    {
+     "id": "grenze",
+     "name": "Grenzübertritt"
+    },
+    {
+     "id": "sonstiges",
+     "name": "Sonstiges"
+    }
+   ],
+   "lean": {
+    "modul": "Reisevertraege",
+    "seite": "Reisen, Visum und Aufenthalt",
+    "arten": {
+     "visum": "visumAllePaesse",
+     "diplomaten": "visumDienstpaesse",
+     "rueck": "rueckuebernahme",
+     "arbeit": "arbeit",
+     "grenze": "grenzuebertritt",
+     "sonstiges": "sonstiges"
+    },
+    "merkmale": {
+     "nachtrag": "Änderung, Protokoll, Durchführung, Teilkündigung oder sonst ein Nachtrag",
+     "eingeschraenkt": "teilweise gekündigt, aufgehoben oder ausgesetzt",
+     "ungleich": "gilt für die beiden Richtungen verschieden (Text oder Teilkündigung)"
+    }
+   },
+   "eintraege": {
+    "20012344": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 126/2023",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20013178": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 60/2026",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20013099": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 16/2026",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005816": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 434/1992",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005697": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 18/1990",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20000047": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 141/1999",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10006032": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 34/1997",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005574": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 298/1985",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005757": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 122/1991",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005702": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 110/1990",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20005256": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 20/2007",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20006041": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 146/2008",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20002798": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 79/2003",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20002214": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 205/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005974": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 2/1996",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20005573": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 4/2006",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20004539": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 4/2006",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005512": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 246/1982",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005263": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 53/1960",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005276": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 34/1964",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20012897": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 68/2025",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20007111": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 145/2010",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20006705": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 18/2010",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20008770": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 19/2014",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005266": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 216/1960",
+     "zusatz": null,
+     "vor": "",
+     "nach": "geändert: BGBl. III Nr. 47/2007",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005952": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 687/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20013331": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 153/2026",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20005912": {
+     "spalten": [
+      "diplomaten"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 74/2008",
+     "zusatz": null,
+     "vor": "Aussetzung aufgehoben",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005229": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 27/1952",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005237": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 173/1955",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005240": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 192/1955",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005241": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 47/1956",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005234": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 194/1955",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005255": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 85/1958",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005259": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 44/1959",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005265": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 215/1960",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005290": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 254/1965",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005317": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 64/1968",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005319": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 135/1968",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005320": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 438/1968",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005336": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 344/1968",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005342": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 92/1969",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005387": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 259/1972",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005441": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 435/1977",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005465": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 212/1979",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005488": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 320/1981",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005535": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 155/1983",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005536": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 193/1983",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005750": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 47/1990",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005914": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 487/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10006100": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 36/1999",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20001328": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 83/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20001395": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 223/1959",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005260": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 29/1959",
+     "zusatz": null,
+     "vor": "Änderung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005261": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 31/1959",
+     "zusatz": null,
+     "vor": "Änderung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005264": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 189/1960",
+     "zusatz": null,
+     "vor": "gewöhnliche Pässe",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005304": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 332/1967",
+     "zusatz": null,
+     "vor": "gewöhnliche Pässe",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005272": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 223/1963",
+     "zusatz": null,
+     "vor": "gewöhnliche Pässe",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005510": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 23/1982",
+     "zusatz": null,
+     "vor": "",
+     "nach": "für bahamische gewöhnliche Pässe 1998 gekündigt",
+     "nachtrag": false,
+     "eingeschraenkt": true,
+     "ungleich": true
+    },
+    "10006072": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 126/1998",
+     "zusatz": null,
+     "vor": "Teilkündigung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": true,
+     "ungleich": true
+    },
+    "10005392": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 248/1973",
+     "zusatz": null,
+     "vor": "",
+     "nach": "für barbadische gewöhnliche Pässe 1997 gekündigt",
+     "nachtrag": false,
+     "eingeschraenkt": true,
+     "ungleich": true
+    },
+    "10006015": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 215/1997",
+     "zusatz": null,
+     "vor": "Teilkündigung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": true,
+     "ungleich": true
+    },
+    "10005572": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 355/1984",
+     "zusatz": null,
+     "vor": "",
+     "nach": "für gewöhnliche Pässe der Seychellen 1997 gekündigt",
+     "nachtrag": false,
+     "eingeschraenkt": true,
+     "ungleich": true
+    },
+    "10006063": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 28/1998",
+     "zusatz": null,
+     "vor": "Teilkündigung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": true,
+     "ungleich": true
+    },
+    "10005430": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 197/1976",
+     "zusatz": null,
+     "vor": "",
+     "nach": "für gewöhnliche Pässe aus Trinidad und Tobago aufgehoben, BGBl. III Nr. 12/1998",
+     "nachtrag": false,
+     "eingeschraenkt": true,
+     "ungleich": true
+    },
+    "10005442": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 573/1977",
+     "zusatz": null,
+     "vor": "",
+     "nach": "Art. 1 und 2 (Visumfreiheit) vorübergehend ausgesetzt, BGBl. Nr. 405/1981",
+     "nachtrag": false,
+     "eingeschraenkt": true,
+     "ungleich": false
+    },
+    "10005357": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 306/1970",
+     "zusatz": null,
+     "vor": "",
+     "nach": "visumfrei: Österreicher mit allen Pässen, Jamaikaner nur mit Diplomaten- oder Dienstpass",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": true
+    },
+    "10005243": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 146/1956",
+     "zusatz": null,
+     "vor": "",
+     "nach": "Australier visumfrei; Österreicher: Visum ohne Gebühr",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": true
+    },
+    "10005242": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 124/1956",
+     "zusatz": null,
+     "vor": "",
+     "nach": "Kanadier visumfrei; Österreicher: Visum ohne Gebühr",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": true
+    },
+    "10005257": {
+     "spalten": [
+      "visum"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 230/1958",
+     "zusatz": null,
+     "vor": "",
+     "nach": "Neuseeländer visumfrei; Österreicher: Visum ohne Gebühr",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": true
+    },
+    "10006111": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 122/1999",
+     "zusatz": null,
+     "vor": "Änderung einer Visumbefreiung (Passarten: siehe Text)",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005415": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 489/1975",
+     "zusatz": null,
+     "vor": "Visumgebühren",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005426": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 178/1976",
+     "zusatz": null,
+     "vor": "Visa für Journalisten",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005427": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 178/1976",
+     "zusatz": null,
+     "vor": "Visa für Journalisten",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005429": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 178/1976",
+     "zusatz": null,
+     "vor": "Visa für Journalisten",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20009024": {
+     "spalten": [
+      "sonstiges"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 217/2014",
+     "zusatz": null,
+     "vor": "Visa für Flugpersonal",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20013165": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 47/2026",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20007952": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 116/2012",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20007175": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 21/2011",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20003438": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 66/2004",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20005571": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 66/2004",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20005523": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 117/2007",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20002258": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 227/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20005245": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 11/2007",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20004040": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 56/2005",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20007248": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 55/2011",
+     "zusatz": null,
+     "vor": "Protokoll zum EU-Abkommen",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20001586": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 202/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20004384": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 187/2005",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20005457": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 100/2007",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20006978": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 128/2010",
+     "zusatz": null,
+     "vor": "Protokoll zum EU-Abkommen",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20013109": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 24/2026",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10006076": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 189/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10006089": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 160/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20000330": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 12/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20000861": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 144/2000",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20001837": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 27/2002",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20001126": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 1/2001",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20007274": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 60/2011",
+     "zusatz": null,
+     "vor": "Protokoll zum EU-Abkommen",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20007463": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 146/2011",
+     "zusatz": null,
+     "vor": "Protokoll",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20008757": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 318/2013",
+     "zusatz": null,
+     "vor": "Protokoll zum EU-Abkommen",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20009075": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 9/2015",
+     "zusatz": null,
+     "vor": "Protokoll zum EU-Abkommen",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20012566": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 59/2024",
+     "zusatz": null,
+     "vor": "Protokoll zum EU-Abkommen",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20007456": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 140/2011",
+     "zusatz": null,
+     "vor": "Protokoll zum EU-Abkommen",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20007717": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 50/2012",
+     "zusatz": null,
+     "vor": "Protokoll zum EU-Abkommen",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10006066": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 19/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20004623": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 39/2006",
+     "zusatz": null,
+     "vor": "Protokoll",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005865": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 623/1993",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005934": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 315/1995",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005280": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 255/1965",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10006083": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 177/1998",
+     "zusatz": null,
+     "vor": "",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20008348": {
+     "spalten": [
+      "rueck"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 99/2013",
+     "zusatz": null,
+     "vor": "Durchführung",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005343": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 329/1969",
+     "zusatz": null,
+     "vor": "Personenverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005453": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 308/1978",
+     "zusatz": null,
+     "vor": "Personenverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005410": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 263/1975",
+     "zusatz": null,
+     "vor": "Personenverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005547": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 404/1983",
+     "zusatz": null,
+     "vor": "Personenverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005451": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 127/1978",
+     "zusatz": null,
+     "vor": "Personenverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10003829": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 253/1951",
+     "zusatz": null,
+     "vor": "Grenzverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10003815": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 116/1948",
+     "zusatz": null,
+     "vor": "Grenzverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005653": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 167/1988",
+     "zusatz": null,
+     "vor": "Grenzverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005399": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 164/1974",
+     "zusatz": null,
+     "vor": "Grenzverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10004046": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 379/1968",
+     "zusatz": null,
+     "vor": "Grenzverkehr",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20004745": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 85/2006",
+     "zusatz": null,
+     "vor": "Touristen an der Grenze",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20004746": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 86/2006",
+     "zusatz": null,
+     "vor": "Touristen an der Grenze",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005596": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 43/1985",
+     "zusatz": null,
+     "vor": "Touristen an der Grenze",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005600": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 43/1985",
+     "zusatz": null,
+     "vor": "Touristen an der Grenze",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20000923": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 160/2000",
+     "zusatz": null,
+     "vor": "Touristen an der Grenze",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10005251": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 159/1957",
+     "zusatz": null,
+     "vor": "Passzwang aufgehoben",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20009405": {
+     "spalten": [
+      "grenze"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 184/2015",
+     "zusatz": null,
+     "vor": "Grenzübergänge",
+     "nach": "geändert: BGBl. III Nr. 48/2026",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20012341": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 127/2023",
+     "zusatz": null,
+     "vor": "Migration und Mobilität",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20013332": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 152/2026",
+     "zusatz": null,
+     "vor": "Migration und Mobilität",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10008137": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 10/1953",
+     "zusatz": null,
+     "vor": "Gastarbeitnehmer",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10008149": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 176/1955",
+     "zusatz": null,
+     "vor": "Gastarbeitnehmer",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10008159": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 117/1956",
+     "zusatz": null,
+     "vor": "Gastarbeitnehmer",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10008160": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 141/1956",
+     "zusatz": null,
+     "vor": "Gastarbeitnehmer",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10008148": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 74/1955",
+     "zusatz": null,
+     "vor": "Zusatz",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10008198": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 164/1964",
+     "zusatz": null,
+     "vor": "Anwerbung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10008171": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 122/1958",
+     "zusatz": null,
+     "vor": "Arbeitsaufnahme",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10008089": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 259/1930",
+     "zusatz": null,
+     "vor": "Fortbildung im Beruf",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10009135": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 175/1998",
+     "zusatz": null,
+     "vor": "junge Arbeitskräfte",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20004103": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 71/2005",
+     "zusatz": null,
+     "vor": "Praktikum",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10006064": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 27/1998",
+     "zusatz": null,
+     "vor": "Praktikum",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "20004172": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 83/2005",
+     "zusatz": null,
+     "vor": "Beschäftigung in Grenzzonen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10006065": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 26/1998",
+     "zusatz": null,
+     "vor": "Beschäftigung in Grenzzonen",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10000422": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 45/1966",
+     "zusatz": null,
+     "vor": "Niederlassung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10000075": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 392/1924",
+     "zusatz": null,
+     "vor": "Niederlassung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10000121": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 362/1929",
+     "zusatz": null,
+     "vor": "Niederlassung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10000008": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "RGBl. Nr. 70/1876",
+     "zusatz": null,
+     "vor": "Niederlassung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10000091": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 55/1926",
+     "zusatz": null,
+     "vor": "Niederlassung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10000241": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. Nr. 204/1951",
+     "zusatz": null,
+     "vor": "Niederlassung",
+     "nach": "",
+     "nachtrag": false,
+     "eingeschraenkt": false,
+     "ungleich": false
+    },
+    "10001489": {
+     "spalten": [
+      "arbeit"
+     ],
+     "art": "",
+     "fundstelle": "BGBl. III Nr. 180/1997",
+     "zusatz": null,
+     "vor": "Niederlassung, Zusatz",
+     "nach": "",
+     "nachtrag": true,
+     "eingeschraenkt": false,
+     "ungleich": false
+    }
+   },
+   "weitere": {
+    "20006740": "Vertretung bei Visa",
+    "20008268": "Vertretung bei Visa",
+    "20007811": "Vertretung bei Visa",
+    "20008302": "Vertretung bei Visa",
+    "20009086": "Vertretung bei Visa",
+    "20005328": "Vertretung bei Visa",
+    "20006543": "Vertretung bei Visa",
+    "20007360": "Vertretung bei Visa",
+    "20006061": "Vertretung bei Visa",
+    "20007316": "Vertretung bei Visa",
+    "20008909": "Vertretung bei Visa",
+    "20006443": "Vertretung bei Visa",
+    "20006748": "Vertretung bei Visa",
+    "20006749": "Vertretung bei Visa",
+    "20007101": "Vertretung bei Visa",
+    "20007185": "Vertretung bei Visa",
+    "20007250": "Vertretung bei Visa",
+    "20007301": "Vertretung bei Visa",
+    "20007313": "Vertretung bei Visa",
+    "20007359": "Vertretung bei Visa",
+    "20008519": "Vertretung bei Visa",
+    "20009072": "Vertretung bei Visa",
+    "20009617": "Vertretung bei Visa",
+    "20009994": "Vertretung bei Visa",
+    "20010144": "Vertretung bei Visa",
+    "20007109": "Vertretung bei Visa",
+    "20007965": "Vertretung bei Visa",
+    "20008947": "Vertretung bei Visa",
+    "20009023": "Vertretung bei Visa",
+    "20009154": "Vertretung bei Visa",
+    "20009563": "Vertretung bei Visa",
+    "20005702": "Vertretung bei Visa",
+    "20004857": "Vertretung bei Visa",
+    "20004262": "Zuständigkeit im Asylverfahren",
+    "20004743": "Zuständigkeit im Asylverfahren",
+    "20005505": "Zuständigkeit im Asylverfahren",
+    "20005534": "Datenaustausch zu Migration und Asyl",
+    "20005762": "Zuständigkeit im Asylverfahren",
+    "20008457": "Datenaustausch zu Migration und Asyl",
+    "20006837": "Zuständigkeit im Asylverfahren",
+    "20003785": "Datenaustausch zu Migration und Asyl",
+    "20003916": "Datenaustausch zu Migration und Asyl",
+    "10005258": "Mitteilungen über Einbürgerungen",
+    "10005274": "Mitteilungen über Einbürgerungen",
+    "10005405": "Flüchtlinge",
+    "10006068": "Exekutive und Häftlinge",
+    "20008419": "Schwarzarbeit und Leiharbeit",
+    "10008176": "Beschäftigte bei einem Unternehmen",
+    "10009038": "Kundmachung: Abkommen erloschen",
+    "10009039": "Kundmachung: Abkommen erloschen",
+    "10009040": "Kundmachung: Abkommen erloschen",
+    "10009041": "Kundmachung: Abkommen erloschen",
+    "10009054": "Kundmachung: Abkommen erloschen",
+    "10009055": "Kundmachung: Abkommen erloschen",
+    "10009094": "Kundmachung: Abkommen erloschen",
+    "10006098": "Kündigung (Gebühren für Visa)",
+    "10005198": "alte Visumbefreiung von 1931; ob sie noch angewendet wird, ist offen"
+   },
+   "mehrseitig": [
+    {
+     "nr": "10006040",
+     "spalte": "grenze",
+     "name": "Schengener Übereinkommen",
+     "fundstelle": "BGBl. III Nr. 90/1997"
+    },
+    {
+     "nr": "10006037",
+     "spalte": "grenze",
+     "name": "Beitritt Österreichs zum Durchführungsübereinkommen von Schengen",
+     "fundstelle": "BGBl. III Nr. 90/1997"
+    },
+    {
+     "nr": "10005253",
+     "spalte": "grenze",
+     "name": "Europäisches Abkommen über die Regelung des Personenverkehrs zwischen den Mitgliedsstaaten des Europarates",
+     "fundstelle": "BGBl. Nr. 175/1958"
+    },
+    {
+     "nr": "10005279",
+     "spalte": "rueck",
+     "name": "Übernahme von Personen an der Grenze (Österreich, Belgien, Luxemburg, Niederlande)",
+     "fundstelle": "BGBl. Nr. 51/1965"
     }
    ]
   }

@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.AVG.Fristen
 
 /-!
 # Schülerfreifahrt (§§ 30f bis 30i FLAG 1967)
@@ -179,9 +180,10 @@ def strafbar (w : Vorteil) (v : Verschulden) (strengerStrafbar : Wertung) : Wert
 /-- Höchste Geldstrafe in Euro. -/
 def hoechststrafeEuro : Nat := 360
 
-/-- § 30h Abs 4 Satz 3: Ist die Verfolgung verjährt? Hier gelten zwei Jahre.
+/-- § 30h Abs 4 Satz 3: Ist die Verfolgung verjährt, wenn die Behörde erst an diesem Tag damit beginnt? Die Frist dauert zwei Jahre. `tatEnde`: Tag, an dem das strafbare Verhalten aufhörte (§ 31 VStG). Am letzten Tag ist die Verfolgung noch rechtzeitig.
     * @key 10008220/p30h/abs4/satz3 -/
-def verfolgungVerjaehrt (tatEnde ersteVerfolgung : Datum) : Bool := !(Datum.lt ersteVerfolgung (tatEnde.plusJahre 2))
+def verfolgungVerjaehrt (k : AVG.Fristen.Kalender) (tatEnde ersteVerfolgung : Datum) : Bool :=
+  decide (AVG.Fristen.fristEndeMonate k tatEnde 24 < ersteVerfolgung.toTag)
 
 /-! ### Sätze -/
 
@@ -237,9 +239,10 @@ theorem freifahrt_strafe :
     strafbar (.freifahrt .fremderIrrtum) .vorsatz nein = nein ∧ hoechststrafeEuro = 360 ∧ eigenanteilCent = 2960 := by
   decide
 
-/-- Nach zwei Jahren ist die Verfolgung verjährt. -/
+/-- Nach zwei Jahren ist die Verfolgung verjährt. Am letzten Tag geht sie noch. Fällt er auf einen Samstag, zählt der Montag. -/
 theorem freifahrt_strafe_verjaehrt :
-    verfolgungVerjaehrt ⟨2024, 3, 5⟩ ⟨2026, 3, 4⟩ = false ∧ verfolgungVerjaehrt ⟨2024, 3, 5⟩ ⟨2026, 3, 5⟩ = true := by
-  decide
+    verfolgungVerjaehrt AVG.Fristen.kalender2026 ⟨2024, 3, 5⟩ ⟨2026, 3, 5⟩ = false ∧ verfolgungVerjaehrt AVG.Fristen.kalender2026 ⟨2024, 3, 5⟩ ⟨2026, 3, 6⟩ = true ∧
+    verfolgungVerjaehrt AVG.Fristen.kalender2026 ⟨2024, 3, 7⟩ ⟨2026, 3, 9⟩ = false ∧ verfolgungVerjaehrt AVG.Fristen.kalender2026 ⟨2024, 3, 7⟩ ⟨2026, 3, 10⟩ = true := by
+  decide +kernel
 
 end AustrianLawLean.FLAG.Schuelerfreifahrt

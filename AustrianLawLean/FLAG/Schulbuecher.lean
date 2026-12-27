@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.AVG.Fristen
 
 /-!
 # Gratis-Schulbücher (§§ 31 bis 31h FLAG 1967)
@@ -207,9 +208,10 @@ inductive Verschulden where
 def belegMissbrauchStrafbar (v : Verschulden) (strengerStrafbar : Wertung) : Wertung :=
   und (ofBool (v != .leichtFahrlaessig)) (nicht strengerStrafbar)
 
-/-- § 31h Satz 3: Ist die Verfolgung verjährt? Zwei Jahre.
+/-- § 31h Satz 3: Ist die Verfolgung verjährt, wenn die Behörde erst an diesem Tag damit beginnt? Die Frist dauert zwei Jahre. `tatEnde`: Tag, an dem das strafbare Verhalten aufhörte (§ 31 VStG). Am letzten Tag ist die Verfolgung noch rechtzeitig.
     * @key 10008220/p31h/t1/satz3 -/
-def verfolgungVerjaehrt (tatEnde ersteVerfolgung : Datum) : Bool := !(Datum.lt ersteVerfolgung (tatEnde.plusJahre 2))
+def verfolgungVerjaehrt (k : AVG.Fristen.Kalender) (tatEnde ersteVerfolgung : Datum) : Bool :=
+  decide (AVG.Fristen.fristEndeMonate k tatEnde 24 < ersteVerfolgung.toTag)
 
 /-! ### Sätze -/
 
@@ -252,10 +254,11 @@ theorem schulbuch_schulerhalter :
     verzichtMoeglich 200000 6000 = true ∧ verzichtMoeglich 200000 6001 = false ∧ verzichtMoeglich 1000000 10000 = true ∧ verzichtMoeglich 1000000 10001 = false := by
   decide
 
-/-- Strafbar sind grobe Fahrlässigkeit und Vorsatz, verjährt nach zwei Jahren. -/
+/-- Strafbar sind grobe Fahrlässigkeit und Vorsatz, verjährt nach zwei Jahren. Fällt der letzte Tag auf einen Samstag, zählt der Montag. -/
 theorem schulbuch_strafe :
     belegMissbrauchStrafbar .vorsatz .nein = .ja ∧ belegMissbrauchStrafbar .grobFahrlaessig .nein = .ja ∧ belegMissbrauchStrafbar .leichtFahrlaessig .nein = .nein ∧ belegMissbrauchStrafbar .vorsatz .ja = .nein ∧
-    verfolgungVerjaehrt ⟨2024, 3, 5⟩ ⟨2026, 3, 4⟩ = false ∧ verfolgungVerjaehrt ⟨2024, 3, 5⟩ ⟨2026, 3, 5⟩ = true := by
-  decide
+    verfolgungVerjaehrt AVG.Fristen.kalender2026 ⟨2024, 3, 5⟩ ⟨2026, 3, 5⟩ = false ∧ verfolgungVerjaehrt AVG.Fristen.kalender2026 ⟨2024, 3, 5⟩ ⟨2026, 3, 6⟩ = true ∧
+    verfolgungVerjaehrt AVG.Fristen.kalender2026 ⟨2024, 3, 7⟩ ⟨2026, 3, 9⟩ = false ∧ verfolgungVerjaehrt AVG.Fristen.kalender2026 ⟨2024, 3, 7⟩ ⟨2026, 3, 10⟩ = true := by
+  decide +kernel
 
 end AustrianLawLean.FLAG.Schulbuecher

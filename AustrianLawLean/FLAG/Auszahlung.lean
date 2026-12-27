@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.AVG.Fristen
 
 /-!
 # Familienbeihilfe bekommen: Antrag, Bescheid, Konto, Strafe (§§ 1, 7, 10a bis 15, 27 bis 29 FLAG 1967)
@@ -34,10 +35,12 @@ Gesucht in der Judikatur des VwGH (Norm `FamLAG 1967 §7`, `§10a` bis `§15`, `
 
 * **Volljährig** ist man mit 18 (§ 21 Abs 2 ABGB).
 * **Teilweise Ablehnung:** „nicht oder nicht vollinhaltlich“ heißt, dass schon ein Monat oder ein Cent weniger als beantragt einen Bescheid verlangt.
-* **Unpfändbar** ist nach § 27 Abs 2 und § 290 Abs 1 Z 9 EO der Anspruch gegen das Finanzamt. Was gilt, wenn das Geld schon auf dem Konto liegt, regelt § 292i EO, siehe `EO.Kontenschutz292i`.
+* **Unpfändbar** ist nach § 27 Abs 2 und § 290 Abs 1 Z 9 EO der Anspruch gegen das Finanzamt. Was gilt, wenn das Geld schon auf dem Konto liegt, regelt § 292i EO: Das Exekutionsgericht hebt die Pfändung des Guthabens nur auf Antrag auf, siehe `EO.Kontenschutz292i`.
+* **Verjährung der Strafe:** Die drei Jahre enden mit Ablauf des Tages, der dem Ende der Tat entspricht (§ 32 Abs 2 AVG), an einem Wochenende oder freien Tag erst am nächsten Werktag (§ 33 Abs 2 AVG). So rechnet auch `VStG.Verjaehrung` die Jahresfrist des § 31 VStG.
 
 ## Nicht modelliert
 
+* Die Hemmung der Verjährung im Frühjahr 2020 und wann eine Handlung der Behörde als Verfolgung zählt; siehe `VStG.Verjaehrung`.
 * Welche Daten zwischen den Behörden fließen (§ 46a).
 * Die Beschwerde gegen den Bescheid; siehe `BAO.Beschwerde`.
 * @nicht-modelliert 10008220/p1/t1: Ziel des Gesetzes
@@ -82,10 +85,11 @@ inductive Schreiben where
     * @key 10008220/p13/t1/satz2 -/
 def antwortAufAntrag (beantragt zuerkannt : Nat) : Schreiben := if zuerkannt < beantragt then .bescheid else .mitteilung
 
-/-- § 12 Abs 1 Satz 2 und Abs 2: Muss das Finanzamt den Beziehenden schriftlich informieren? Bei Einstellung immer, sonst auf begründetes Ersuchen.
+/-- § 12: Muss das Finanzamt informieren? Ja, wenn der Anspruch entsteht oder wegfällt, wenn es die Auszahlung einstellt und auf begründetes Ersuchen.
+    * @key 10008220/p12/abs1/satz1
     * @key 10008220/p12/abs1/satz2
     * @key 10008220/p12/abs2 -/
-def informieren (eingestellt begruendetesErsuchen : Bool) : Bool := eingestellt || begruendetesErsuchen
+def informieren (entstandenOderWeggefallen eingestellt begruendetesErsuchen : Bool) : Bool := entstandenOderWeggefallen || eingestellt || begruendetesErsuchen
 
 /-! ### Auf welches Konto? (§§ 11, 14) -/
 
@@ -182,16 +186,19 @@ def Strafe.imRahmen (besondersErschwerend : Wertung) : Strafe → Wertung
   | .arrest tage => ofBool (decide (tage ≤ 14))
   | .beides euro tage => und (ofBool (decide (euro ≤ hoechststrafeEuro) && decide (tage ≤ 14))) besondersErschwerend
 
-/-- § 29 Abs 2: Ist die Verfolgung verjährt? `tatEnde`: Tag, an dem das strafbare Verhalten aufhörte (§ 31 VStG).
+/-- § 29 Abs 2: Ist die Verfolgung verjährt, wenn die Behörde erst an diesem Tag damit beginnt? `tatEnde`: Tag, an dem das strafbare Verhalten aufhörte (§ 31 VStG). Am letzten Tag der drei Jahre ist die Verfolgung noch rechtzeitig.
     * @key 10008220/p29/abs2 -/
-def verfolgungVerjaehrt (tatEnde ersteVerfolgung : Datum) : Bool := !(Datum.lt ersteVerfolgung (tatEnde.plusJahre 3))
+def verfolgungVerjaehrt (k : AVG.Fristen.Kalender) (tatEnde ersteVerfolgung : Datum) : Bool :=
+  decide (AVG.Fristen.fristEndeMonate k tatEnde 36 < ersteVerfolgung.toTag)
 
 /-! ### COVID-Regel (§ 15) -/
 
-/-- § 15 Abs 1: Galt der Anspruch bis März 2021 weiter? `anspruchImZeitraum`: mindestens ein Monat Anspruch von März 2020 bis Februar 2021.
+/-- § 15 Abs 1: Galt der Anspruch in diesem Monat weiter? `letzterMonat`: letzter Monat mit Anspruch, Jahr und Monat. Er muss ab März 2020 liegen. Die Regel wirkt nur für die Monate danach, bis März 2021; damit liegt er spätestens im Februar 2021.
     * @key 10008220/p15/abs1 -/
-def covidVerlaengert (anspruchImZeitraum anderePersonBerechtigt : Bool) (jahr monat : Nat) : Bool :=
-  anspruchImZeitraum && !anderePersonBerechtigt && (jahr == 2020 && 3 ≤ monat || jahr == 2021 && monat ≤ 3)
+def covidVerlaengert (letzterMonat : Nat × Nat) (anderePersonBerechtigt : Bool) (jahr monat : Nat) : Bool :=
+  let nr (j m : Nat) : Nat := 12 * j + m
+  let letzter := nr letzterMonat.1 letzterMonat.2
+  !anderePersonBerechtigt && decide (nr 2020 3 ≤ letzter) && decide (letzter < nr jahr monat) && decide (nr jahr monat ≤ nr 2021 3)
 
 /-! ### Sätze -/
 
@@ -203,9 +210,9 @@ theorem flag_ohne_antrag :
     ohneAntragMoeglich true true true = true ∧ ohneAntragMoeglich false true true = false ∧ ohneAntragMoeglich true false true = false ∧ ohneAntragMoeglich true true false = false := by
   decide
 
-/-- Schon ein Cent weniger als beantragt verlangt einen Bescheid. Eine Einstellung muss das Finanzamt mitteilen. -/
+/-- Schon ein Cent weniger als beantragt verlangt einen Bescheid. Das Finanzamt muss mitteilen, dass ein Anspruch entsteht oder wegfällt. -/
 theorem flag_bescheid :
-    antwortAufAntrag 20040 20040 = .mitteilung ∧ antwortAufAntrag 20040 20039 = .bescheid ∧ antwortAufAntrag 20040 0 = .bescheid ∧ informieren true false = true ∧ informieren false true = true ∧ informieren false false = false := by
+    antwortAufAntrag 20040 20040 = .mitteilung ∧ antwortAufAntrag 20040 20039 = .bescheid ∧ antwortAufAntrag 20040 0 = .bescheid ∧ informieren true false false = true ∧ informieren false true false = true ∧ informieren false false true = true ∧ informieren false false false = false := by
   decide
 
 /-- Befund: Das volljährige Kind braucht die Zustimmung. Der Elternteil kann es auch von sich aus beantragen, sogar für ein jüngeres Kind. -/
@@ -236,14 +243,16 @@ theorem flag_auszahlungsweg :
     [Auszahlungsweg.girokonto true, .girokonto false, .baranweisung nein, .baranweisung offen, .baranweisung ja].map (·.vorgesehen) = [ja, ja, nein, offen, ja] := by
   decide
 
-/-- Nach drei Jahren ist die Verfolgung verjährt. -/
+/-- Nach drei Jahren ist die Verfolgung verjährt. Am letzten Tag geht sie noch. Fällt er auf einen Samstag, zählt der Montag. -/
 theorem flag_strafe_verjaehrt :
-    verfolgungVerjaehrt ⟨2024, 3, 5⟩ ⟨2027, 3, 4⟩ = false ∧ verfolgungVerjaehrt ⟨2024, 3, 5⟩ ⟨2027, 3, 5⟩ = true := by
-  decide
+    verfolgungVerjaehrt AVG.Fristen.kalender2026 ⟨2024, 3, 5⟩ ⟨2027, 3, 5⟩ = false ∧ verfolgungVerjaehrt AVG.Fristen.kalender2026 ⟨2024, 3, 5⟩ ⟨2027, 3, 6⟩ = true ∧
+    verfolgungVerjaehrt AVG.Fristen.kalender2026 ⟨2024, 3, 6⟩ ⟨2027, 3, 8⟩ = false ∧ verfolgungVerjaehrt AVG.Fristen.kalender2026 ⟨2024, 3, 6⟩ ⟨2027, 3, 9⟩ = true := by
+  decide +kernel
 
-/-- Die COVID-Regel galt bis einschließlich März 2021. -/
+/-- Die COVID-Regel verlängerte den Anspruch ab dem Monat nach seinem Ende, bis einschließlich März 2021. Für frühere Monate brachte sie nichts. -/
 theorem flag_covid_verlaengerung :
-    covidVerlaengert true false 2021 3 = true ∧ covidVerlaengert true false 2021 4 = false ∧ covidVerlaengert true false 2020 3 = true ∧ covidVerlaengert true false 2020 2 = false ∧ covidVerlaengert true true 2021 1 = false ∧ covidVerlaengert false false 2021 1 = false := by
+    covidVerlaengert (2020, 3) false 2020 4 = true ∧ covidVerlaengert (2020, 3) false 2020 3 = false ∧ covidVerlaengert (2020, 2) false 2020 3 = false ∧ covidVerlaengert (2021, 2) false 2021 3 = true ∧ covidVerlaengert (2021, 2) false 2020 3 = false ∧
+    covidVerlaengert (2020, 12) false 2021 1 = true ∧ covidVerlaengert (2020, 9) false 2021 3 = true ∧ covidVerlaengert (2020, 9) false 2021 4 = false ∧ covidVerlaengert (2021, 3) false 2021 4 = false ∧ covidVerlaengert (2020, 9) true 2020 10 = false := by
   decide
 
 end AustrianLawLean.FLAG.Auszahlung

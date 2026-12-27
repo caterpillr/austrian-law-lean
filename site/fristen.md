@@ -211,6 +211,11 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
   außer zwingende betriebliche Gründe stehen dem Zeitpunkt entgegen. Bei langer Durchrechnung (mehr als 26 Wochen) gilt: binnen vier Wochen festlegen oder binnen 13 Wochen ausgleichen
   ([§ 19f AZG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40243247/NOR40243247.html) · [Modell](AustrianLawLean/AZG/Zeitguthaben19e.lean)).
   Kollektivverträge können anderes regeln; im Landes- oder Gemeindedienst gilt das nicht.
+* **Stundenaufzeichnungen:** Verlangen Sie sie nachweislich, am besten schriftlich; das geht einmal im Monat kostenlos. Solange Sie
+  sie dann nicht bekommen, oder wenn man ohne Aufzeichnungen Ihre Arbeitszeit nicht zumutbar feststellen kann, steht eine Verfallsfrist
+  still. Eine schon abgelaufene Frist lebt nicht wieder auf, und von der Verjährung sagt die Regel nichts
+  ([§ 26 AZG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40206209/NOR40206209.html) · [Modell](AustrianLawLean/AZG/Aufzeichnungen25.lean)).
+  Auch der Anspruch auf die Aufzeichnungen selbst kann nach dem Kollektivvertrag verfallen.
 
 **Beispiel:** Ihr Urlaubsjahr endete am 31. Dezember 2024. Am Donnerstag, 31. Dezember 2026, ist der Urlaub noch nicht verjährt, am
 1. Jänner 2027 schon.
@@ -225,6 +230,8 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
 | Rekurs in Familien-, Erb- und anderen Außerstreitsachen (Regelfall) | 14 Tage | Zustellung | nächster Werktag, der 24.12. zählt | Der Rekurs ist verspätet | [§ 46 AußStrG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124991/NOR40124991.html) · [Modell](AustrianLawLean/AussStrG/Rekurs.lean) |
 | Nach der Scheidung Vermögen und Ersparnisse aufteilen (Vereinbarung oder Antrag bei Gericht) | 1 Jahr | Rechtskraft der Scheidung | nächster Werktag, der 24.12. zählt | Der Anspruch ist weg | [§ 95 EheG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12024836/NOR12024836.html) · [Modell](AustrianLawLean/EheG/Aufteilung.lean) |
 | Nach einem Betretungsverbot länger geschützt bleiben: einstweilige Verfügung so früh beantragen, dass das Gericht die Polizei noch rechtzeitig verständigt | 2 Wochen | Anordnung durch die Polizei | rückt nicht | Das Verbot endet | [§ 38a SPG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235793/NOR40235793.html) · [Modell](AustrianLawLean/SPG/Betretungsverbot.lean) |
+| Familienbeihilfe rückwirkend beantragen: So weit zurück zahlt das Finanzamt | 5 Jahre | rückwärts vom Beginn des Monats, in dem Sie den Antrag stellen | rückt nicht | Ältere Monate sind verloren | [§ 10 FLAG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40169865/NOR40169865.html) · [Modell](AustrianLawLean/FLAG/Familienbeihilfe.lean) |
+| Dem Finanzamt melden, wenn die Familienbeihilfe wegfallen kann oder sich Name oder Anschrift ändert | 1 Monat | Tag, an dem Sie davon erfahren | nächster Werktag, auch nach dem 24.12. | Zu viel Bezahltes zurückzahlen; bei Vorsatz oder grober Fahrlässigkeit auch eine Strafe | [§ 25 FLAG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217811/NOR40217811.html) · [Modell](AustrianLawLean/FLAG/Rueckforderung.lean) |
 
 * **Pflichtteil:** Die drei Jahre beginnen frühestens ein Jahr nach dem Tod. Die dreißig Jahre laufen ab dem Tod.
 * **Scheidung:** Die sechs Monate laufen nicht, solange die häusliche Gemeinschaft aufgehoben ist. Fordert der schuldige Teil Sie auf,

@@ -15,6 +15,7 @@ Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index
 * **Ersatzruhe:** Wer in der wöchentlichen Ruhezeit arbeitet, bekommt in der folgenden Woche freie Zeit, soweit die Arbeit in den 36 Stunden vor dem nächsten Arbeitsbeginn lag. Diese Zeit zählt zur Arbeitszeit.
 * **Feiertag, der kein Sonntag ist:** Sie behalten das Entgelt für den Feiertag und bekommen die geleistete Arbeit dazu bezahlt, außer Sie haben Zeitausgleich vereinbart.
 * **Religiöse Pflichten:** Wer in der Ruhezeit arbeitet, kann dafür freie Zeit verlangen, wenn es außerhalb der Arbeitszeit nicht geht und der Betrieb es verträgt. Verlangen Sie das schon bei der Vereinbarung, spätestens zwei Tage vorher. Wird die Arbeit erst später vereinbart, dann sofort.
+* **Welche Branchen sonntags arbeiten dürfen,** regelt die Arbeitsruhegesetz-Verordnung; [Beispiele](fragen/sonntagsarbeit-je-branche.html).
 
 ## Was bewiesen ist
 

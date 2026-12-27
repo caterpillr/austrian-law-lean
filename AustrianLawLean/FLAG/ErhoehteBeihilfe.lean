@@ -33,6 +33,7 @@ Gesucht in der Judikatur des VwGH (Norm `FamLAG 1967 §8 Abs6`: 69 Treffer, 20 g
 ## Auslegung
 
 * **Andere Nachweise:** Ein Befund des eigenen Arztes ersetzt die Bescheinigung nicht. Er hilft aber dem Gutachter.
+* **Ab 2029** steigt die Einkommensgrenze wieder (§ 16 Abs 1a, § 55 Abs 68). Den Betrag kennt noch niemand, das Modell gibt deshalb `none`.
 * **Unschlüssiges Gutachten:** Das Ergebnis ist `offen`, weil Finanzamt und Gericht dann ergänzen lassen oder davon abgehen können.
 * **Fünf Jahre** rechnet das Modell ab dem Tag der letzten Feststellung.
 
@@ -108,11 +109,13 @@ def bekommtGutachten : Beteiligter → Bool
 def neuePruefungBis (letzteFeststellung : Datum) (aenderungMoeglich dauerzustand : Bool) : Option Datum :=
   if aenderungMoeglich && !dauerzustand then some (letzteFeststellung.plusJahre 5) else none
 
-/-- § 8 Abs 6a Satz 1 und 2: Steht der Zuschlag für ein dauernd erwerbsunfähiges Kind in diesem Kalenderjahr zu, soweit es auf dessen Einkommen ankommt? `vorherWeggefallen`: Im Jahr davor lag das Einkommen über der Grenze.
+/-- § 8 Abs 6a Satz 1 und 2: Steht der Zuschlag in diesem Kalenderjahr zu, soweit es nach Abs 6a auf das Einkommen des Kindes ankommt? `erwerbsunfaehigFestgestellt`: Die dauernde Erwerbsunfähigkeit nach § 2 Abs 1 lit c ist festgestellt; nur dann gilt Abs 6a. `vorherWeggefallen`: Im Jahr davor lag das Einkommen über der Grenze. `none` vor 2026 und ab 2029.
     * @key 10008220/p8/abs6a/satz1
     * @key 10008220/p8/abs6a/satz2 -/
-def zuschlagNachEinkommen (jahr einkommenEuro : Nat) (vorherWeggefallen : Bool) : Option Wertung :=
-  (Ausschluss.erhoehungBleibt jahr einkommenEuro).map (fun bleibt => if bleibt && vorherWeggefallen && einkommenEuro == 17212 then offen else ofBool bleibt)
+def zuschlagNachEinkommen (jahr : Nat) (erwerbsunfaehigFestgestellt : Bool) (einkommenEuro : Nat) (vorherWeggefallen : Bool) : Option Wertung :=
+  if 2028 < jahr then none
+  else (Ausschluss.erhoehungBleibt jahr einkommenEuro).map (fun bleibt =>
+    if !erwerbsunfaehigFestgestellt then ja else if bleibt && vorherWeggefallen && einkommenEuro == 17212 then offen else ofBool bleibt)
 
 /-- § 8 Abs 9 und 10: Einmalzahlung je Kind in Euro in diesem Monat.
     * @key 10008220/p8/abs9/satz1
@@ -140,9 +143,10 @@ theorem erhoeht_neue_pruefung :
     neuePruefungBis ⟨2024, 6, 12⟩ true false = some ⟨2029, 6, 12⟩ ∧ neuePruefungBis ⟨2024, 6, 12⟩ false false = none ∧ neuePruefungBis ⟨2024, 6, 12⟩ true true = none := by
   decide
 
-/-- Befund: Mit genau 17 212 Euro bleibt der Zuschlag, wenn er bisher zustand. Ob er nach einem Wegfall damit wieder auflebt, ist offen. -/
+/-- Befund: Mit genau 17 212 Euro bleibt der Zuschlag, wenn er bisher zustand. Ob er nach einem Wegfall damit wieder auflebt, ist offen. Ohne festgestellte dauernde Erwerbsunfähigkeit nimmt Abs 6a den Zuschlag nicht. -/
 theorem erhoeht_genau_an_der_grenze :
-    zuschlagNachEinkommen 2027 17212 false = some ja ∧ zuschlagNachEinkommen 2027 17213 false = some nein ∧ zuschlagNachEinkommen 2027 17212 true = some offen ∧ zuschlagNachEinkommen 2027 17211 true = some ja ∧ zuschlagNachEinkommen 2027 17213 true = some nein := by
+    zuschlagNachEinkommen 2027 true 17212 false = some ja ∧ zuschlagNachEinkommen 2027 true 17213 false = some nein ∧ zuschlagNachEinkommen 2027 true 17212 true = some offen ∧ zuschlagNachEinkommen 2027 true 17211 true = some ja ∧ zuschlagNachEinkommen 2027 true 17213 true = some nein ∧
+    zuschlagNachEinkommen 2027 false 17213 true = some ja ∧ zuschlagNachEinkommen 2025 false 1 false = none ∧ zuschlagNachEinkommen 2028 true 17300 false = some nein ∧ zuschlagNachEinkommen 2029 true 17300 false = none := by
   decide
 
 /-- Im September 2020 gab es 360 Euro je Kind, im August 2022 180 Euro. -/

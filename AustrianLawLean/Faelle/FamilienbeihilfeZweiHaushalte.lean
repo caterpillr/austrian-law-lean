@@ -71,7 +71,7 @@ theorem jonas_zuschlag :
 
 /-- Heute gibt es für Elif nichts, mit einem Aufenthaltstitel aber rückwirkend. -/
 theorem elif_rueckwirkend :
-    aminaElif.anspruch = nein ∧ { aminaElif with kindStatus := .aufenthaltstitel }.anspruch = ja ∧ Staatsbuergerschaft.rueckwirkendFuerNachgeborene .aufenthaltstitel ⟨2025, 3, 10⟩ ⟨2026, 8, 5⟩ = ja := by
+    aminaElif.anspruch = nein ∧ { aminaElif with kindStatus := .aufenthaltstitel }.anspruch = ja ∧ Staatsbuergerschaft.rueckwirkendFuerNachgeborene .aufenthaltstitel .aufenthaltstitel ⟨2025, 3, 10⟩ ⟨2026, 8, 5⟩ = ja := by
   decide
 
 end AustrianLawLean.Faelle.FamilienbeihilfeZweiHaushalte
