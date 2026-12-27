@@ -120,20 +120,22 @@ def neuesRechtAb : Datum := ⟨2022, 10, 1⟩
 /-! ## § 43 Abs 3: Teilprüfungen -/
 
 /-- § 43 Abs 3 HG: Eine Prüfung aus mehreren Fächern oder Teilen ist nur positiv, wenn jeder Teil positiv ist.
-    `teile` sind die Ergebnisse je Teil (`true` = positiv). -/
-def gesamtPositiv (teile : List Bool) : Bool := teile.all (fun p => p)
+    `teile` sind die Ergebnisse je Teil (`true` = positiv). Ein negativer Teil ergibt `nein`; sind alle positiv, ist damit
+    nur eine notwendige Bedingung erfüllt (`offen`). -/
+def gesamtPositiv (teile : List Bool) : Wertung := if teile.all (fun p => p) then .offen else .nein
 
 /-- **Satz (Allaussage):** Ein negativer Teil macht die Gesamtprüfung negativ. -/
-theorem ein_negativer_teil (teile : List Bool) (h : false ∈ teile) : gesamtPositiv teile = false := by
-  unfold gesamtPositiv
-  induction teile with
-  | nil => cases h
-  | cons a l ih =>
-    cases h with
-    | head => simp
-    | tail _ h => simp [ih h]
+theorem ein_negativer_teil (teile : List Bool) (h : false ∈ teile) : gesamtPositiv teile = .nein := by
+  have : teile.all (fun p => p) = false := by
+    induction teile with
+    | nil => cases h
+    | cons a l ih =>
+      cases h with
+      | head => simp
+      | tail _ h => simp [ih h]
+  simp [gesamtPositiv, this]
 
-example : gesamtPositiv [true, true] = true ∧ gesamtPositiv [true, false, true] = false := by decide
+example : gesamtPositiv [true, true] = .offen ∧ gesamtPositiv [true, false, true] = .nein := by decide
 
 /-! ## § 43a Abs 1: Wiederholung einer positiv beurteilten Prüfung -/
 
@@ -205,7 +207,7 @@ def weitererAntrittAm (antritt : Datum) (n : Negativ) : Wertung :=
   if Datum.le neuesRechtAb antritt then weitererAntritt n else weitererAntrittAlt n
 
 /-- **Satz (Allaussage):** Die ersten drei Wiederholungen stehen immer zu, was immer die Satzung sagt. -/
-theorem drei_wiederholungen (n : Negativ) (h : n.antritte ≤ 3) : weitererAntritt n = .ja := by
+theorem drei_wiederholungen_ph (n : Negativ) (h : n.antritte ≤ 3) : weitererAntritt n = .ja := by
   unfold weitererAntritt gesetzlicheAntritte
   have h4 : n.antritte < 4 := by omega
   simp [h4]
@@ -288,15 +290,15 @@ example : nichtigZuErklaeren .ja .offen = .ja ∧ nichtigZuErklaeren .nein .offe
 /-! ## § 43a Abs 3: kommissionelle Prüfung -/
 
 /-- § 43a Abs 3 HG: Ist die Wiederholung Nr. `nr` (1 = erste Wiederholung) kommissionell abzuhalten? Die dritte
-    bei einem einzigen Prüfungsvorgang; die zweite auch, wenn die oder der Studierende es beantragt. Für die erste
-    `nein`; zu einer vierten oder späteren sagt Abs 3 nichts (`offen`). -/
+    bei einem einzigen Prüfungsvorgang; die zweite auch, wenn die oder der Studierende es beantragt. Zur ersten und
+    zu einer vierten oder späteren sagt Abs 3 nichts (`offen`). -/
 def kommissionell (nr : Nat) (einPruefungsvorgang antrag : Bool) : Wertung :=
-  if nr ≤ 1 then .nein
+  if nr ≤ 1 then .offen
   else if nr = 2 then .ofBool (einPruefungsvorgang && antrag)
   else if nr = 3 then .ofBool einPruefungsvorgang
   else .offen
 
-example : kommissionell 1 true true = .nein ∧ kommissionell 2 true false = .nein ∧
+example : kommissionell 1 true true = .offen ∧ kommissionell 2 true false = .nein ∧
     kommissionell 2 true true = .ja ∧ kommissionell 2 false true = .nein ∧
     kommissionell 3 true false = .ja ∧ kommissionell 3 false true = .nein ∧ kommissionell 4 true true = .offen := by
   decide

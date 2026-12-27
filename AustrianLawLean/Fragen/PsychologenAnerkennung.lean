@@ -45,7 +45,7 @@ theorem frage_vier_monate :
 /-- **Frage:** Sie haben die Ausgleichsmaßnahme bestanden, stehen aber noch nicht in der Berufsliste. Dürfen Sie
 als Klinische Psychologin arbeiten?
     **Antwort:** Nein. Die Berechtigung entsteht erst mit der Eintragung. -/
-theorem frage_ohne_eintragung : berechtigtNachAnerkennung true true true false = false := by decide
+theorem frage_ohne_eintragung : entstehungNachAnerkennung true true true false = false := by decide
 
 /-- **Frage:** Ihr Strafregisterauszug ist am 2. März 2026 ausgestellt. Reicht er noch, wenn Sie ihn am 10. Juni 2026
 vorlegen?
@@ -71,6 +71,6 @@ theorem frage_anmeldung_gastlehre :
 gleichwertig anerkannt und Sie haben alle Bedingungen erfüllt. Dürfen Sie zur mündlichen Abschlussprüfung antreten?
     **Antwort:** Ja. -/
 theorem frage_drittland_abschlusspruefung :
-    zugangZurAbschlusspruefung false true true true = some true := by decide
+    zugangZurAbschlusspruefung true false true true true = some true := by decide
 
 end AustrianLawLean.Fragen.PsychologenAnerkennung

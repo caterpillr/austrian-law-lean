@@ -32,7 +32,9 @@ Zitate:
 * **§ 61 Abs 1 HG (Auszug):** „6. die im Curriculum eines Hochschullehrganges festgelegte Höchststudiendauer
   überschreitet“ und „8. im Hochschullehrgang für Absolventinnen und Absolventen für das Lehramt Sekundarstufe
   (Allgemeinbildung) aus dem Dienstverhältnis als Lehrerin oder Lehrer ausscheidet mit Ausnahme des Falls der
-  Beendigung eines auf bestimmte Zeit eingegangenen Dienstverhältnisses durch Zeitablauf“.
+  Beendigung eines auf bestimmte Zeit eingegangenen Dienstverhältnisses durch Zeitablauf“; „die Zulassung erlischt mit Ende des Semesters des
+  Ausscheidens, bei vorzeitiger Auflösung gemäß § 34 Abs. 3 des Vertragsbedienstetengesetzes 1948 jedoch mit dem
+  Zeitpunkt der Auflösung.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -66,14 +68,16 @@ Treffer, beim BVwG zu § 58 eine Entscheidung.
 
 * **Vor dem 3. Dezember 2026 kostet die eigene Kündigung die Zulassung nicht (`eigene_kuendigung_alt_neu`):** Beim
   Ausscheiden aus dem Dienst nach § 59 Abs 1 Z 9 und § 61 Abs 1 Z 8 hat BGBl. I Nr. 105/2026 den Tatbestand
-  erweitert. Die Funktion `Erloeschen.gruende` rechnet die neue Fassung und nimmt das Ausscheiden als Tatsache; für
-  Fälle vor dem 3. Dezember 2026 prüft sie `ausscheidenLoescht`.
+  erweitert. `Erloeschen.gruende` rechnet die neue Fassung und nimmt das Ausscheiden als Tatsache; für Fälle vor dem
+  3. Dezember 2026 muss die Eingabe nach `ausscheidenLoescht` gesetzt werden.
 
 ## Nicht modelliert
 
 * Die weiteren Beurlaubungsgründe der Satzung im Einzelnen (Eingabe `satzung`).
 * Ob ein Grund unvorhergesehen und unabwendbar ist, ob eine Erkrankung hindert und ob eine Beeinträchtigung
   vorübergehend ist: Eingaben.
+* Der Zeitpunkt des Erlöschens beim Ausscheiden aus dem Dienst (§ 61 Abs 1 Z 8: Ende des Semesters, bei vorzeitiger
+  Auflösung sofort).
 * § 61 Abs 2 außer der Mitteilungspflicht (Feststellungsbescheid auf Antrag).
 
 Keine Rechtsauskunft. Siehe README.
@@ -85,7 +89,7 @@ namespace AustrianLawLean.HG.Beurlaubung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
-open AustrianLawLean.HG.Fristen (Semesterart nachfristEnde bisStichtag)
+open AustrianLawLean.HG.Fristen (Semesterart bisStichtag)
 
 /-- § 80 Abs 20 Z 4 HG: Beginn des Studienjahres 2022/23. -/
 def neuesRechtAb : Datum := ⟨2022, 10, 1⟩
@@ -146,8 +150,8 @@ structure Antrag where
   unvorhergesehen : Wertung
 
 /-- § 58 Abs 2 HG: Ist der Antrag rechtzeitig? Bis zum Semesterbeginn `ja`; danach nur bei unvorhergesehenem Grund
-    nach Z 2 bis 4 oder 6 und nur während des Semesters (vor dem Studienjahr 2022/23: gesetzlicher Grund, bis zum
-    Ende der Nachfrist). Für Gründe
+    nach Z 2 bis 4 oder 6 und nur während des Semesters. Vor dem Studienjahr 2022/23 lief die Frist bei gesetzlichen
+    Gründen bis zum Ende der Nachfrist; deren damalige Dauer ist nicht gelesen (`offen` bis zum Semesterende). Für Gründe
     der Satzung nach Semesterbeginn sagt Abs 2 nichts (`nein` für den Weg während des Semesters). -/
 def rechtzeitig (a : Antrag) : Wertung :=
   let beginn := semesterBeginn a.semester a.jahr
@@ -157,7 +161,7 @@ def rechtzeitig (a : Antrag) : Wertung :=
     if a.grund.waehrendMoeglich && Datum.le a.antrag (semesterEnde a.semester a.jahr)
     then spaet.oder a.unvorhergesehen else spaet
   else if a.grund.gesetzlichAlt then
-    a.unvorhergesehen.und (bisStichtag (nachfristEnde a.semester a.jahr) a.antrag)
+    if Datum.le a.antrag (semesterEnde a.semester a.jahr) then .offen else .nein
   else .nein
 
 /-- **Satz (Allaussage):** Ein Antrag bis zum Semesterbeginn ist immer rechtzeitig, für jeden Grund. -/
@@ -172,16 +176,16 @@ theorem wehrdienst_nicht_waehrend (u : Wertung) :
   cases u <;> decide +kernel
 
 /-- Beispiele: bis 1. Oktober `ja`; später bei Erkrankung nur, wenn unvorhergesehen; bei Sozialjahr nie (ab
-    nächstem Werktag); nach altem Recht (2021) bis zur Nachfrist. -/
+    nächstem Werktag); nach altem Recht (2021) im Semester `offen`. -/
 theorem beispiel_antrag :
     rechtzeitig ⟨.erkrankung, .winter, 2026, ⟨2026, 10, 1⟩, .nein⟩ = .ja ∧
     rechtzeitig ⟨.erkrankung, .winter, 2026, ⟨2026, 11, 2⟩, .ja⟩ = .ja ∧
     rechtzeitig ⟨.erkrankung, .winter, 2026, ⟨2026, 11, 2⟩, .nein⟩ = .nein ∧
     rechtzeitig ⟨.erkrankung, .winter, 2026, ⟨2026, 11, 2⟩, .offen⟩ = .offen ∧
     rechtzeitig ⟨.freiwilligesSozialjahr, .winter, 2026, ⟨2026, 11, 2⟩, .ja⟩ = .nein ∧
-    rechtzeitig ⟨.praesenzZivildienst, .winter, 2021, ⟨2021, 10, 29⟩, .ja⟩ = .ja ∧
-    rechtzeitig ⟨.praesenzZivildienst, .winter, 2021, ⟨2021, 11, 8⟩, .ja⟩ = .nein ∧
-    rechtzeitig ⟨.behinderung, .winter, 2021, ⟨2021, 10, 29⟩, .ja⟩ = .ja ∧
+    rechtzeitig ⟨.praesenzZivildienst, .winter, 2021, ⟨2021, 10, 29⟩, .ja⟩ = .offen ∧
+    rechtzeitig ⟨.praesenzZivildienst, .winter, 2021, ⟨2022, 3, 1⟩, .ja⟩ = .nein ∧
+    rechtzeitig ⟨.behinderung, .winter, 2021, ⟨2021, 10, 29⟩, .ja⟩ = .offen ∧
     rechtzeitig ⟨.satzung, .winter, 2021, ⟨2021, 10, 29⟩, .ja⟩ = .nein ∧
     rechtzeitig ⟨.erkrankung, .winter, 2026, ⟨2027, 2, 26⟩, .ja⟩ = .ja ∧
     rechtzeitig ⟨.erkrankung, .winter, 2026, ⟨2027, 5, 3⟩, .ja⟩ = .nein := by decide +kernel
@@ -207,10 +211,13 @@ example : leistungGueltig ⟨2026, 10, 20⟩ ⟨2026, 11, 2⟩ = .ja ∧ leistun
 /-- § 52 Abs 6 letzter Satz HG: Ist nach dem Erlöschen nach § 59 Abs 1 Z 2a am Tag `erloschen` eine neue Zulassung
     zu demselben Studium an derselben Hochschule am Tag `antrag` gesperrt? `ja` vor dem 1. Oktober zwei Jahre nach
     Beginn des Studienjahres des Erlöschens, `nein` ab dem 1. Oktober drei Jahre danach, dazwischen `offen` (Lesart).
+    `offen` auch bei einem Erlöschen vor dem 1. Oktober 2022 (§ 52 Abs 6 gilt ab 2022/23) und bei einem Antrag vor dem
+    Erlöschen.
     Für die Sperre nach den anderen Gründen siehe `HG.Zulassung`. -/
 def gesperrtNachMindestleistung (erloschen antrag : Datum) : Wertung :=
   let j := studienjahrBeginn erloschen
-  if Datum.lt antrag ⟨j + 2, 10, 1⟩ then .ja
+  if Datum.lt erloschen neuesRechtAb || Datum.lt antrag erloschen then .offen
+  else if Datum.lt antrag ⟨j + 2, 10, 1⟩ then .ja
   else if Datum.lt antrag ⟨j + 3, 10, 1⟩ then .offen
   else .nein
 
@@ -221,7 +228,9 @@ theorem wartezeit_grenzen :
     gesperrtNachMindestleistung ⟨2026, 11, 1⟩ ⟨2028, 10, 1⟩ = .offen ∧
     gesperrtNachMindestleistung ⟨2026, 11, 1⟩ ⟨2029, 9, 30⟩ = .offen ∧
     gesperrtNachMindestleistung ⟨2026, 11, 1⟩ ⟨2029, 10, 1⟩ = .nein ∧
-    gesperrtNachMindestleistung ⟨2027, 4, 1⟩ ⟨2028, 9, 30⟩ = .ja := by decide
+    gesperrtNachMindestleistung ⟨2027, 4, 1⟩ ⟨2028, 9, 30⟩ = .ja ∧
+    gesperrtNachMindestleistung ⟨2020, 3, 1⟩ ⟨2021, 3, 1⟩ = .offen ∧
+    gesperrtNachMindestleistung ⟨2026, 11, 1⟩ ⟨2026, 10, 1⟩ = .offen := by decide
 
 /-! ## § 59 Abs 1 Z 9 und § 61 Abs 1 Z 8: Ausscheiden aus dem Dienstverhältnis -/
 
@@ -242,37 +251,48 @@ inductive Beendigung where
   | zeitablaufBefristet
   deriving DecidableEq
 
+/-- § 80 Abs 21 Z 1 HG: § 59 Abs 1 Z 9 und § 61 Abs 1 Z 8 in der Fassung BGBl. I Nr. 177/2021 traten mit
+    1. Oktober 2021 in Kraft. -/
+def ausscheidenAb : Datum := ⟨2021, 10, 1⟩
+
 /-- § 59 Abs 1 Z 9 und § 61 Abs 1 Z 8 HG: Löst die Beendigung am Tag `tag` das Erlöschen aus? Vorausgesetzt ist, dass
     das Studium unter die Ziffer fällt (Z 9: Bachelorstudium Sekundarstufe (Berufsbildung) in den dort genannten
     Fachbereichen oder ergänzende Studien; Z 8: Hochschullehrgang für das Lehramt Sekundarstufe (Allgemeinbildung)).
-    Seit dem
-    3. Dezember 2026 jede außer dem Zeitablauf; davor nur Entlassung und Kündigung durch den Dienstgeber. -/
-def ausscheidenLoescht (tag : Datum) (b : Beendigung) : Bool :=
-  if Datum.le ausscheidenNeuAb tag then b != .zeitablaufBefristet
-  else b == .entlassung || b == .kuendigungDienstgeber
+    Seit dem 3. Dezember 2026 jede außer dem Zeitablauf; davor nur Entlassung und Kündigung durch den Dienstgeber.
+    `none` vor dem 1. Oktober 2021. -/
+def ausscheidenLoescht (tag : Datum) (b : Beendigung) : Option Bool :=
+  if Datum.lt tag ausscheidenAb then none
+  else if Datum.le ausscheidenNeuAb tag then some (b != .zeitablaufBefristet)
+  else some (b == .entlassung || b == .kuendigungDienstgeber)
 
 /-- **Befund:** Die eigene Kündigung löst am 2. Dezember 2026 kein Erlöschen aus, am 3. Dezember schon. -/
 theorem eigene_kuendigung_alt_neu :
-    ausscheidenLoescht ⟨2026, 12, 2⟩ .eigeneKuendigung = false ∧
-    ausscheidenLoescht ⟨2026, 12, 3⟩ .eigeneKuendigung = true := by decide
+    ausscheidenLoescht ⟨2026, 12, 2⟩ .eigeneKuendigung = some false ∧
+    ausscheidenLoescht ⟨2026, 12, 3⟩ .eigeneKuendigung = some true := by decide
 
 /-- **Satz (Allaussage):** Der Zeitablauf löst zu keinem Zeitpunkt ein Erlöschen aus. -/
-theorem zeitablauf_nie (d : Datum) : ausscheidenLoescht d .zeitablaufBefristet = false := by
+theorem zeitablauf_nie (d : Datum) : ausscheidenLoescht d .zeitablaufBefristet ≠ some true := by
   unfold ausscheidenLoescht
-  split <;> rfl
+  split
+  · simp
+  · split <;> decide
 
 /-- **Satz (Allaussage):** Was vor dem 3. Dezember 2026 zum Erlöschen führte, führt auch danach dazu. -/
 theorem neu_umfasst_alt (b : Beendigung) (alt neu : Datum) (ha : Datum.le ausscheidenNeuAb alt = false)
-    (hn : Datum.le ausscheidenNeuAb neu = true) (h : ausscheidenLoescht alt b = true) :
-    ausscheidenLoescht neu b = true := by
+    (hn : Datum.le ausscheidenNeuAb neu = true) (hab : Datum.lt neu ausscheidenAb = false)
+    (h : ausscheidenLoescht alt b = some true) : ausscheidenLoescht neu b = some true := by
   unfold ausscheidenLoescht at *
-  rw [ha] at h
-  rw [hn]
-  cases b <;> simp_all
+  split at h
+  · simp at h
+  · rw [ha] at h
+    rw [hab, hn]
+    cases b <;> simp_all
 
-example : ausscheidenLoescht ⟨2026, 12, 2⟩ .entlassung = true ∧ ausscheidenLoescht ⟨2026, 12, 2⟩ .einvernehmlich = false ∧
-    ausscheidenLoescht ⟨2026, 12, 3⟩ .einvernehmlich = true ∧
-    ausscheidenLoescht ⟨2025, 1, 1⟩ .kuendigungDienstgeber = true := by decide
+example : ausscheidenLoescht ⟨2026, 12, 2⟩ .entlassung = some true ∧
+    ausscheidenLoescht ⟨2026, 12, 2⟩ .einvernehmlich = some false ∧
+    ausscheidenLoescht ⟨2026, 12, 3⟩ .einvernehmlich = some true ∧
+    ausscheidenLoescht ⟨2025, 1, 1⟩ .kuendigungDienstgeber = some true ∧
+    ausscheidenLoescht ⟨2021, 9, 30⟩ .entlassung = none := by decide
 
 /-! ## § 61 Abs 1: Erlöschen bei außerordentlichen Studien -/
 
@@ -310,7 +330,8 @@ structure Ausserordentlich where
   /-- Z 8: Ende des Dienstverhältnisses, wenn im betreffenden Hochschullehrgang, mit Tag. -/
   dienstende : Option (Datum × Beendigung)
 
-/-- § 61 Abs 1 HG: die erfüllten Gründe. -/
+/-- § 61 Abs 1 HG: die erfüllten Gründe, soweit das Modell sie feststellt (ein Ausscheiden vor dem 1. Oktober 2021 wird
+    nicht beurteilt). Der Zeitpunkt des Erlöschens ist nicht gerechnet. -/
 def gruende61 (s : Ausserordentlich) : List Grund61 :=
   (if s.abgemeldet then [Grund61.abmeldung] else []) ++
   (if s.meldungUnterlassen then [Grund61.meldungUnterlassen] else []) ++
@@ -319,15 +340,16 @@ def gruende61 (s : Ausserordentlich) : List Grund61 :=
   (if s.abgeschlossen then [Grund61.abschluss] else []) ++
   (if s.hoechstdauer.any (fun h => decide (h < s.semester)) then [Grund61.hoechststudiendauer] else []) ++
   (if s.ausgeschlossen then [Grund61.ausschluss] else []) ++
-  (if s.dienstende.any (fun p => ausscheidenLoescht p.1 p.2) then [Grund61.ausscheidenDienst] else [])
+  (if s.dienstende.any (fun p => ausscheidenLoescht p.1 p.2 == some true) then [Grund61.ausscheidenDienst] else [])
 
-/-- § 61 Abs 2 HG: Ist das Erlöschen aus diesem Grund schriftlich mitzuteilen (Z 3, 4, 6 und 8)? -/
-def mitteilungspflichtig : Grund61 → Bool
-  | .letzteWiederholung | .ordentlichesStudiumErloschen | .hoechststudiendauer | .ausscheidenDienst => true
-  | .abmeldung | .meldungUnterlassen | .abschluss | .ausschluss => false
+/-- § 61 Abs 2 HG: Ist das Erlöschen aus diesem Grund schriftlich mitzuteilen? Für Z 3, 4, 6 und 8 `some true`; zu den
+    anderen Gründen sagt Abs 2 nichts (`none`). -/
+def mitteilungspflichtig : Grund61 → Option Bool
+  | .letzteWiederholung | .ordentlichesStudiumErloschen | .hoechststudiendauer | .ausscheidenDienst => some true
+  | .abmeldung | .meldungUnterlassen | .abschluss | .ausschluss => none
 
-/-- **Satz (Allaussage, ausgewiesen):** Mitzuteilen sind genau die vier genannten Gründe. -/
-theorem mitteilung_61 (g : Grund61) : mitteilungspflichtig g = true ↔
+/-- **Satz (Allaussage, ausgewiesen):** Mitzuteilen sind jedenfalls die vier genannten Gründe. -/
+theorem mitteilung_61 (g : Grund61) : mitteilungspflichtig g = some true ↔
     g = .letzteWiederholung ∨ g = .ordentlichesStudiumErloschen ∨ g = .hoechststudiendauer ∨
     g = .ausscheidenDienst := by
   cases g <;> simp [mitteilungspflichtig]

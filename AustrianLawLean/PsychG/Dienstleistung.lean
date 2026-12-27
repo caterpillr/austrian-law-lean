@@ -78,16 +78,20 @@ open AustrianLawLean.PsychG.Anerkennung (inkraft hoechstfrist nichtAelterAls)
 
 /-- § 12h Abs 1 und § 12a Abs 6: rechtmäßige berufsmäßige Ausübung in einem anderen Staat der EU, des EWR oder der
 Schweiz, vorübergehend und vom ausländischen Arbeitsort aus. Für Personen ohne EU-, EWR- oder Schweizer
-Staatsangehörigkeit ist offen, ob die Gleichstellung des § 12a Abs 6 hier gilt.
+Staatsangehörigkeit ist offen, ob die Gleichstellung des § 12a Abs 6 hier gilt. `untersagt`: Die Behörde hat die
+Dienstleistung nach § 12h Abs 6 untersagt. Die Meldung wird gesondert geprüft; `nein` heißt nur, dass § 12h sie nicht trägt.
 @key 20008552/p12h/abs1 -/
-def dienstleistungZulaessig (staatsangehoerigEwrCh rechtmaessigDort voruebergehend vomAuslaendischenArbeitsort : Bool) :
+def dienstleistungZulaessig (staatsangehoerigEwrCh rechtmaessigDort voruebergehend vomAuslaendischenArbeitsort untersagt : Bool) :
     Wertung :=
-  if !(rechtmaessigDort && voruebergehend && vomAuslaendischenArbeitsort) then .nein
+  if untersagt || !(rechtmaessigDort && voruebergehend && vomAuslaendischenArbeitsort) then .nein
   else if staatsangehoerigEwrCh then .ja else .offen
 
-example : dienstleistungZulaessig true true true true = .ja ∧ dienstleistungZulaessig false true true true = .offen ∧
-    dienstleistungZulaessig true false true true = .nein ∧ dienstleistungZulaessig true true false true = .nein ∧
-    dienstleistungZulaessig true true true false = .nein := by decide
+example : dienstleistungZulaessig true true true true false = .ja ∧
+    dienstleistungZulaessig false true true true false = .offen ∧
+    dienstleistungZulaessig true false true true false = .nein ∧
+    dienstleistungZulaessig true true false true false = .nein ∧
+    dienstleistungZulaessig true true true false false = .nein ∧
+    dienstleistungZulaessig true true true true true = .nein := by decide
 
 /-- § 12h Abs 2 Z 2: die Unterlagen neben der Bescheinigung. -/
 structure Meldung where
@@ -97,7 +101,8 @@ structure Meldung where
   keineUntersagungUndVorstrafen : Bool
   deutschErklaerung : Bool
 
-/-- § 12h Abs 2 Z 2: Sind die Unterlagen vollständig?
+/-- § 12h Abs 2 Z 2: Sind die Unterlagen vollständig? Annahme: Die Bescheinigung nach Z 1 hat den verlangten Inhalt
+(rechtmäßige Ausübung im Herkunftsstaat); geprüft wird hier nur ihr Alter (`bescheinigungAktuell`).
 @key 20008552/p12h/abs2 -/
 def meldungVollstaendig (bescheinigungAktuell : Wertung) (m : Meldung) : Wertung :=
   Wertung.und bescheinigungAktuell
@@ -238,7 +243,8 @@ example : bescheinigung12h true true true true false = true ∧ bescheinigung12h
 
 /-! ## Lehre, Forschung und Fortbildung auf Zeit (§ 12j) -/
 
-/-- § 12j Abs 1: die Voraussetzungen. -/
+/-- § 12j Abs 1: die Voraussetzungen. Die Felder `berufssitzInOesterreich` und `berufssitzInEwrCh` meinen jeweils
+„Berufssitz oder Dienstort“. -/
 structure Gastlehre where
   qualifikationAusEwrCh : Bool
   berufssitzInOesterreich : Bool

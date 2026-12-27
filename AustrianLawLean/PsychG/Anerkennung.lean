@@ -166,7 +166,7 @@ example : nachweisGilt ⟨false, .ewr, .d⟩ = .ja ∧ nachweisGilt ⟨true, .ew
 
 /-- Die Grenzen: Niveau a, 35 und 36 Monate Praxis im Drittlandfall, 11 und 12 Monate bei unreglementiertem Beruf,
 und der 31. Dezember 2024. -/
-theorem nachweis_beispiele :
+theorem nachweis_beispiele_plg12 :
     nachweisGilt ⟨true, .ewr, .a⟩ = .nein ∧ nachweisGilt ⟨true, .ewr, .b⟩ = .ja ∧
     nachweisGilt ⟨true, .drittland true 36 false, .d⟩ = .ja ∧ nachweisGilt ⟨true, .drittland true 35 false, .d⟩ = .nein ∧
     nachweisGilt ⟨true, .drittland false 120 false, .d⟩ = .nein ∧ nachweisGilt ⟨true, .drittland true 36 false, .a⟩ = .offen ∧
@@ -291,9 +291,10 @@ def bestaetigungRechtzeitig (einlangen tag : Datum) : Option Wertung :=
 erfolgen; ein Verlangen beglaubigter Kopien verschiebt diesen Beginn nicht. Wurde beim Einheitlichen Ansprechpartner
 eingebracht, ist `beginnNachDlg` der Tag, mit dem nach § 6 Abs 4 DLG (über § 12b Abs 4) die Frist beginnt; wo das
 Ergebnis davon abhängt, ist es `offen`. `ausgesetzt`: Das Verfahren wurde nach Abs 5 ausgesetzt; wie die Frist dann
-läuft, sagt § 12b nicht (`offen`). `none` vor dem 1. Jänner 2025 und vor dem Einlangen.
+läuft, sagt § 12b nicht: Nach dem Ende der nicht ausgesetzten Frist ist das Ergebnis `offen`; innerhalb
+dieser Frist `ja` (Annahme: eine Aussetzung verkürzt die Frist nicht). `none` vor dem 1. Jänner 2025 und vor dem Einlangen.
 @key 20008552/p12b/abs3/satz2
-@key 20008552/p12b/abs3/satz3
+@nicht-modelliert 20008552/p12b/abs3/satz3: ohne eigene Rechenfolge, der Beginn bleibt `vollstaendigAm`
 @key 20008552/p12b/abs4 -/
 def entscheidungRechtzeitig (vollstaendigAm : Datum) (ausgesetzt : Bool) (beginnNachDlg : Option Datum) (tag : Datum) :
     Option Wertung :=
@@ -304,13 +305,14 @@ def entscheidungRechtzeitig (vollstaendigAm : Datum) (ausgesetzt : Bool) (beginn
     | some b =>
       let spaeter := hoechstfrist (if Datum.lt vollstaendigAm b then b else vollstaendigAm) 4 tag
       if direkt = spaeter then direkt else .offen
-  abStichtag inkraft vollstaendigAm (if ausgesetzt then .offen else ergebnis)
+  abStichtag inkraft vollstaendigAm (if ausgesetzt && ergebnis != .ja then .offen else ergebnis)
 
 /-- Grenzen: Vollständig am 2. Februar 2026, vier Monate bis Dienstag, 2. Juni; vollständig am 3. Jänner 2026 endet die
 Frist rechnerisch am Sonntag, 3. Mai. -/
-theorem fristen_beispiele :
+theorem fristen_beispiele_plg12 :
     entscheidungRechtzeitig ⟨2026, 2, 2⟩ false none ⟨2026, 6, 2⟩ = some .ja ∧
     entscheidungRechtzeitig ⟨2026, 2, 2⟩ false none ⟨2026, 6, 3⟩ = some .nein ∧
+    entscheidungRechtzeitig ⟨2026, 2, 2⟩ true none ⟨2026, 6, 2⟩ = some .ja ∧
     entscheidungRechtzeitig ⟨2026, 2, 2⟩ true none ⟨2026, 6, 3⟩ = some .offen ∧
     entscheidungRechtzeitig ⟨2026, 1, 3⟩ false none ⟨2026, 5, 3⟩ = some .ja ∧
     entscheidungRechtzeitig ⟨2026, 1, 3⟩ false none ⟨2026, 5, 4⟩ = some .offen ∧
@@ -335,25 +337,27 @@ def aussetzungBeantragbar (v : Vergleich) : Wertung := massnahmeNoetig v
 /-- § 12b Abs 5 Satz 3: War das Verfahren länger als sechs Monate ausgesetzt, sind beim Antrag auf Fortsetzung neue
 Nachweise zur Gesundheit und Vertrauenswürdigkeit (Z 3, 4) vorzulegen und bei Änderungen die zur Staatsangehörigkeit
 und zur Untersagung (Z 1, 5), jeweils zusätzlich zu den ergänzenden Qualifikationsnachweisen. Sechs Monate sind Zeitablauf und werden nicht verschoben (*Lesart*; Gegenlesart: § 33
-Abs 2 AVG). `none` bei unmöglicher Reihenfolge.
+Abs 2 AVG). `none` bei unmöglicher Reihenfolge und bei Aussetzung vor dem 1. Jänner 2025.
 @key 20008552/p12b/abs5/satz3 -/
 def neueNachweiseNoetig (ausgesetztAm fortsetzungAm : Datum) : Option Bool :=
-  if Datum.lt fortsetzungAm ausgesetztAm then none else
+  if Datum.lt fortsetzungAm ausgesetztAm || Datum.lt ausgesetztAm inkraft then none else
   some (Datum.lt (ausgesetztAm.plusMonate 6) fortsetzungAm)
 
-/-- § 12b Abs 5 Satz 3 Z 1 und 2: die neuen Nachweise. `gesundheitUndVertrauen` nach Z 1 immer, `aktualisiert` nach
+/-- § 12b Abs 5 Satz 3 Z 1 und 2: Sind die Zusatznachweise erfüllt, die dieser Satz verlangt? Nach einer Aussetzung bis
+sechs Monate verlangt er keine; `true` heißt dann nicht, dass der Antrag im Übrigen vollständig ist. `gesundheitUndVertrauen` nach Z 1 immer, `aktualisiert` nach
 Z 2 nur bei Änderungen.
 @key 20008552/p12b/abs5/satz3 -/
-def fortsetzungVollstaendig (lang geaendert ergaenzendeNachweise gesundheitUndVertrauen aktualisiert : Bool) : Bool :=
+def zusatznachweiseErfuellt (lang geaendert ergaenzendeNachweise gesundheitUndVertrauen aktualisiert : Bool) : Bool :=
   !lang || (ergaenzendeNachweise && gesundheitUndVertrauen && (!geaendert || aktualisiert))
 
 example : neueNachweiseNoetig ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ = some false ∧
     neueNachweiseNoetig ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ = some true ∧
     neueNachweiseNoetig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none ∧
-    fortsetzungVollstaendig true false true true false = true ∧ fortsetzungVollstaendig true true true true false = false ∧
-    fortsetzungVollstaendig true true true true true = true ∧ fortsetzungVollstaendig true false true false false = false ∧
-    fortsetzungVollstaendig false true true false false = true ∧
-    fortsetzungVollstaendig true false false true false = false := by decide +kernel
+    zusatznachweiseErfuellt true false true true false = true ∧ zusatznachweiseErfuellt true true true true false = false ∧
+    zusatznachweiseErfuellt true true true true true = true ∧ zusatznachweiseErfuellt true false true false false = false ∧
+    zusatznachweiseErfuellt false true true false false = true ∧
+    zusatznachweiseErfuellt true false false true false = false ∧
+    neueNachweiseNoetig ⟨2019, 1, 1⟩ ⟨2020, 1, 1⟩ = none := by decide +kernel
 
 /-- § 12b Abs 5 Satz 4: Zwei Jahre ab Einbringung des Aussetzungsantrags; der Antrag auf Fortsetzung ist eine
 Handlung, sein Ende rückt nach § 33 Abs 2 AVG. -/
@@ -376,7 +380,7 @@ def einzustellen (aussetzungsantrag : Datum) (fortsetzungsantrag : Option Datum)
 
 /-- Aussetzung am 2. März 2026: eingestellt wird erst nach dem 2. März 2028, und nie, wenn rechtzeitig fortgesetzt
 wird. -/
-theorem einstellung_beispiele :
+theorem einstellung_beispiele_plg12 :
     einzustellen ⟨2026, 3, 2⟩ none ⟨2028, 3, 2⟩ = some .nein ∧
     einzustellen ⟨2026, 3, 2⟩ none ⟨2028, 3, 3⟩ = some .ja ∧
     einzustellen ⟨2026, 3, 2⟩ (some ⟨2028, 3, 2⟩) ⟨2029, 1, 1⟩ = some .nein ∧
@@ -386,17 +390,18 @@ theorem einstellung_beispiele :
     einzustellen ⟨2026, 3, 2⟩ none ⟨2026, 3, 1⟩ = none := by decide +kernel
 
 /-- § 12b Abs 6: Die Berechtigung entsteht erst mit der Eintragung in die Berufsliste. Vorausgesetzt ist die
-Anerkennung, und eine vorgeschriebene Ausgleichsmaßnahme muss nachgewiesen sein.
+Anerkennung, und eine vorgeschriebene Ausgleichsmaßnahme muss nachgewiesen sein. `true` heißt nur, dass die
+Berechtigung mit der Eintragung entstanden ist; spätere Entziehung oder Ruhen sind nicht geprüft.
 @key 20008552/p12b/abs6 -/
-def berechtigtNachAnerkennung (anerkannt massnahmeVorgeschrieben massnahmeErfuellt eingetragen : Bool) : Bool :=
+def entstehungNachAnerkennung (anerkannt massnahmeVorgeschrieben massnahmeErfuellt eingetragen : Bool) : Bool :=
   anerkannt && (!massnahmeVorgeschrieben || massnahmeErfuellt) && eingetragen
 
 /-- Ohne Eintragung besteht keine Berechtigung (ausgewiesen). -/
-theorem ohne_eintragung_keine_berechtigung (a v m : Bool) : berechtigtNachAnerkennung a v m false = false := by
-  simp [berechtigtNachAnerkennung]
+theorem ohne_eintragung_keine_berechtigung (a v m : Bool) : entstehungNachAnerkennung a v m false = false := by
+  simp [entstehungNachAnerkennung]
 
-example : berechtigtNachAnerkennung true true true true = true ∧ berechtigtNachAnerkennung true false false true = true ∧
-    berechtigtNachAnerkennung true true false true = false ∧ berechtigtNachAnerkennung false false true true = false := by
+example : entstehungNachAnerkennung true true true true = true ∧ entstehungNachAnerkennung true false false true = true ∧
+    entstehungNachAnerkennung true true false true = false ∧ entstehungNachAnerkennung false false true true = false := by
   decide
 
 /-- § 12b Abs 7 Satz 1: Wurden gefälschte Nachweise verwendet, ist binnen drei Tagen nach der rechtskräftigen
@@ -423,7 +428,7 @@ def zustimmungZuErteilen (vermitteltKompetenzen anleitungGeeignet : Wertung) : W
 
 /-- § 12c Abs 3 Satz 1 und Abs 4: Während des Lehrgangs nur Tätigkeiten mit unmittelbarem Zusammenhang mit den zu
 erlernenden Kompetenzen und nur unselbständig unter Anleitung und Aufsicht.
-@key 20008552/p12c/abs1
+@nicht-modelliert 20008552/p12c/abs1: die Funktion bildet nur die Abs 3 und 4 ab
 @key 20008552/p12c/abs3/satz1
 @key 20008552/p12c/abs4 -/
 def taetigkeitImLehrgangErlaubt (unmittelbarerZusammenhang : Wertung) (unselbstaendig unterAnleitung : Bool) :
@@ -557,7 +562,7 @@ structure Teilzugang where
 /-- § 12g Abs 1: Ist der partielle Zugang zu gewähren? Nach Abs 2 sind die §§ 12a bis 12f anzuwenden; die
 Funktionen dieses Moduls gelten dafür ebenso.
 @key 20008552/p12g/abs1
-@key 20008552/p12g/abs2 -/
+@nicht-modelliert 20008552/p12g/abs2: Verweis, es gelten die Funktionen zu den §§ 12a bis 12f -/
 def teilzugangZuGewaehren (t : Teilzugang) : Wertung :=
   Wertung.und (Wertung.ofBool t.teilqualifikationUneingeschraenkt)
     (Wertung.und t.ausgleichWieVollausbildung
@@ -581,17 +586,20 @@ example : teilzugangPflichtenErfuellt true false false true = true ∧ teilzugan
 
 /-- § 12i Abs 1: Eine im Ausland erworbene Urkunde über eine postgraduelle Ausbildung eröffnet den Zugang zur
 mündlichen Abschlussprüfung (§ 12 Abs 5), wenn sie nicht unter §§ 12a oder 12g fällt, die Ausbildungseinrichtung die
-Gleichwertigkeit anerkannt hat und allfällige Bedingungen erfüllt sind.
+Gleichwertigkeit anerkannt hat und allfällige Bedingungen erfüllt sind. `none`, wo § 12i nichts sagt (keine im Ausland
+erworbene postgraduelle Urkunde, oder §§ 12a, 12g); `some false` heißt nur, dass § 12i den Zugang nicht eröffnet.
 @key 20008552/p12i/abs1 -/
-def zugangZurAbschlusspruefung (unterPar12aOder12g postgraduell gleichwertigkeitAnerkannt bedingungenErfuellt : Bool) :
-    Option Bool :=
-  if unterPar12aOder12g then none else some (postgraduell && gleichwertigkeitAnerkannt && bedingungenErfuellt)
+def zugangZurAbschlusspruefung
+    (imAusland unterPar12aOder12g postgraduell gleichwertigkeitAnerkannt bedingungenErfuellt : Bool) : Option Bool :=
+  if !imAusland || unterPar12aOder12g || !postgraduell then none
+  else some (gleichwertigkeitAnerkannt && bedingungenErfuellt)
 
 /-- Fällt die Urkunde unter §§ 12a oder 12g, sagt § 12i nichts (`none`, nicht `nein`). -/
-example : zugangZurAbschlusspruefung true true true true = none ∧
-    zugangZurAbschlusspruefung false true true true = some true ∧
-    zugangZurAbschlusspruefung false false true true = some false ∧
-    zugangZurAbschlusspruefung false true false true = some false ∧
-    zugangZurAbschlusspruefung false true true false = some false := by decide
+example : zugangZurAbschlusspruefung true true true true true = none ∧
+    zugangZurAbschlusspruefung false false true true true = none ∧
+    zugangZurAbschlusspruefung true false false true true = none ∧
+    zugangZurAbschlusspruefung true false true true true = some true ∧
+    zugangZurAbschlusspruefung true false true false true = some false ∧
+    zugangZurAbschlusspruefung true false true true false = some false := by decide
 
 end AustrianLawLean.PsychG.Anerkennung

@@ -54,8 +54,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Kraft; Z 4 verschiebt die Anwendung der studienrechtlichen Bestimmungen auf das Studienjahr 2022/23. Ob die
 Beitragsregeln studienrechtliche Bestimmungen in diesem Sinn sind, entscheidet das Modell nicht: Es rechnet Semester ab
 dem 1. Oktober 2022 (`neuesRechtAb`) und gibt für frühere `none`. Die frühere Fassung von § 69 Abs 1 (`NOR40224763`, bis
-30. 9. 2021) erhöhte den Beitrag in der Nachfrist um 10 vH, § 71 Abs 5 kannte dort keine Rückerstattung. § 69 in der
-Fassung seit 1. Oktober 2024 (BGBl. I Nr. 50/2024) nennt die Erweiterungsstudien nach § 38d nicht mehr.
+30. 9. 2021) erhöhte den Beitrag in der Nachfrist um 10 vH. § 69 in der Fassung seit 1. Oktober 2024 (BGBl. I
+Nr. 50/2024) nennt die Erweiterungsstudien nach § 38d nicht mehr; das Modell wendet diese Fassung auch auf Semester
+2022 bis 2024 an.
 
 ## Rechtsprechung
 
@@ -86,7 +87,7 @@ Abgefragt am 27. Dezember 2026 (`ris.py judikatur`, Rechtssätze): „HG §69“
 
 * **Wer die Studienzeit nur um zwei Semester überschreitet, zahlt nichts (`grenze_zwei_semester`).**
 * **Die Drittstaatsangehörigen mit Aufenthaltsberechtigung für Studierende zahlen ab dem ersten Semester den doppelten
-  Betrag (`drittstaat_ab_erstem_semester`).**
+  Betrag (`drittstaat_ab_erstem_semester`).** Erlass (§ 71 Abs 1) und Beurlaubung (§ 71 Abs 5) bleiben möglich.
 
 ## Nicht modelliert
 
@@ -231,7 +232,8 @@ example : lehrgangsbeitragFrei true true = .ja ∧ lehrgangsbeitragFrei true fal
 
 /-! ## § 71 Abs 1: Erlass -/
 
-/-- § 71 Abs 1 Z 6 HG: Ist der Hinderungszeitraum länger als zwei Monate? -/
+/-- § 71 Abs 1 Z 6 HG: Ist der Hinderungszeitraum länger als zwei Monate? Annahme: Der Zeitraum liegt in einem
+    Semester (Z 6 gilt „für Semester“); ein Zeitraum über die Semestergrenze ist je Semester getrennt einzugeben. -/
 def mehrAlsZweiMonate (beginn ende : Datum) : Bool := Datum.le (Datum.plusMonate beginn 2) ende
 
 /-- Grund und Zeitraum einer Hinderung (Z 6). -/
@@ -342,7 +344,8 @@ theorem beurlaubt_kein_beitrag (b : Nat) : mitBeurlaubung b true = 0 := rfl
 /-- § 71 Abs 5 Satz 2 HG: Ist ein bereits bezahlter Beitrag auf Antrag rückzuerstatten? Beurlaubung während des
     Semesters wegen unvorhergesehenen und unabwendbaren Grundes, und die beurlaubten Vorlesungstage sind mehr als
     die Hälfte der Vorlesungstage des Semesters (die lehrveranstaltungsfreie Zeit zählt nicht). `none` vor dem
-    Studienjahr 2022/23 (keine Regel im Modell, siehe Kopf). -/
+    Studienjahr 2022/23 (keine Regel im Modell, siehe Kopf). `some false` heißt nur: nicht nach Abs 5 (Abs 5a ist nicht
+    modelliert). -/
 def rueckerstattung (stichtag : Datum) (unvorhergesehenUnabwendbar waehrendSemester antrag bezahlt : Bool)
     (tageBeurlaubt tageVorlesung : Nat) : Option Bool :=
   if Datum.lt stichtag neuesRechtAb then none
